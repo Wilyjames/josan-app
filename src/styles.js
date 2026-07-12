@@ -824,6 +824,8 @@ html{scrollbar-width:thin;scrollbar-color:#C6CDD6 transparent}
  .addr-row{flex-wrap:wrap}.addr-row .hinweis-in{flex:1 1 100%}
  .hinweis-row{flex-wrap:wrap}
  .fin-form{flex-direction:column;align-items:stretch}
+ .fin-form .inp{flex:0 0 auto;width:100%}
+ .drow .w150{width:100%}
  .plan-toolbar{flex-wrap:wrap;gap:8px}
  .ed-line2{flex-direction:column}
  .edp-row{flex-wrap:wrap}
