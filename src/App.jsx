@@ -3408,6 +3408,9 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
     setBusyK(p.id);try{await callAdmin({action:"setRole",userId:p.id,drole:newRole});
       toast&&toast(tt("Rolle geändert"));await loadKonten();}catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
   const toggleActive=async(p)=>{setBusyK(p.id);try{await callAdmin({action:"setActive",userId:p.id,aktiv:p.aktiv===false});await loadKonten();}catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
+  const deleteAcc=async(p)=>{if(!p||!p.id||mine(p))return;
+    if(!confirm(tt("Diesen Zugang endgültig löschen? Die Person kann sich danach nicht mehr anmelden.")))return;
+    setBusyK(p.id);try{await callAdmin({action:"delete",userId:p.id});toast&&toast(tt("Zugang gelöscht"));await loadKonten();}catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
   const resetPw=async(acc)=>{if(!acc||!acc.id){toast&&toast("Noch kein Konto — zuerst einladen.","warn");return;}
     const temp="J"+Math.random().toString(36).slice(2,8)+Math.floor(10+Math.random()*89);
     setBusyK(acc.email);
@@ -3464,6 +3467,7 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
             <td style={{whiteSpace:"nowrap"}}>
               <button className="linkbtn" disabled={busyK===p.email} onClick={()=>resetPw(p)}>Reset</button>
               {!mine(p)&&<button className="linkbtn" disabled={busyK===p.id} onClick={()=>toggleActive(p)} style={{marginLeft:10}}>{p.aktiv===false?tt("Aktivieren"):tt("Deaktivieren")}</button>}
+              {!mine(p)&&<button className="linkbtn del" style={{color:C.red,marginLeft:10}} disabled={busyK===p.id} onClick={()=>deleteAcc(p)}>{tt("Löschen")}</button>}
             </td></tr>)):
             <tr><td colSpan={4} className="hint">Noch keine Rollen-Zugänge.</td></tr>}</tbody></table></div>}
       <div className="hint" style={{marginTop:8}}>Die Rolle wird sofort gespeichert. Die Person sieht die neue Rolle beim nächsten Öffnen der App.</div>
@@ -3629,6 +3633,9 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
     try{await callAdmin({action:"resetPassword",userId:acc.id,newPassword:temp});
       alert(`Neues Passwort für ${acc.email}:\n\n   ${temp}\n\nBitte der Person mitteilen. Sie kann es danach im Profil unter „Passwort ändern" selbst ändern.`);}
     catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
+  const deleteAcc=async(acc)=>{if(!acc||!acc.id)return;
+    if(!confirm(tt("Login-Zugang dieser Person löschen? Der Mitarbeiter bleibt in der Liste, kann sich aber nicht mehr anmelden.")))return;
+    setBusyK(acc.email);try{await callAdmin({action:"delete",userId:acc.id});toast&&toast(tt("Zugang gelöscht"));await loadKonten();}catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
 
   return(<div>
     {isAdmin&&<Sec n="🎭" t="DEMO-MODUS" sub="Zeigt Beispiel-Daten zum Vorführen & Testen. Änderungen im Demo-Modus werden NICHT gespeichert und berühren die echten Daten nicht — nur Administrator & Geschäftsführung.">
@@ -3684,7 +3691,7 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
           <td><input className="inp cell" type="date" value={m.geburtstag||""} onChange={e=>upd(i,"geburtstag",e.target.value)}/></td>
           <td><input className="inp cell" type="email" value={m.email||""} placeholder="—" onChange={e=>upd(i,"email",e.target.value)}/></td>
           {isAdmin&&<td>{(()=>{const a=accOf(m);
-            if(a)return(<span className="konto-st">{a.aktiv===false?"⛔":a.confirmed?"✓ Aktiv":"⏳ Eingel."}<button className="linkbtn" disabled={busyK===m.email} onClick={()=>resetPw(a)}>Reset</button></span>);
+            if(a)return(<span className="konto-st">{a.aktiv===false?"⛔":a.confirmed?"✓ Aktiv":"⏳ Eingel."}<button className="linkbtn" disabled={busyK===m.email} onClick={()=>resetPw(a)}>Reset</button><button className="linkbtn del" style={{color:C.red}} disabled={busyK===a.email} onClick={()=>deleteAcc(a)}>{tt("Löschen")}</button></span>);
             return(<button className="btn-ghost sm" disabled={!m.email||busyK===m.id} onClick={()=>inviteMA(m)}>{busyK===m.id?"…":"Einladen"}</button>);})()}</td>}
           <td><button className="edp-del" onClick={()=>del(i)}>×</button></td></tr>))}</tbody></table></div>
       <button className="btn-addp" style={{marginTop:10}} onClick={add}>+ Mitarbeiter</button>
