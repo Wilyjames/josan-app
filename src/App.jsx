@@ -1252,11 +1252,12 @@ function DemoRolePicker({value,label,icon,mitarbeiter,onPick}){
 }
 
 // Modal réutilisable : changer son propre mot de passe (Supabase)
-function PasswordModal({onClose,toast}){
+function PasswordModal({onClose,toast,demo}){
   const[p1,setP1]=useState("");const[p2,setP2]=useState("");const[show,setShow]=useState(false);
   const[busy,setBusy]=useState(false);const[err,setErr]=useState("");
   const save=async()=>{if(p1.length<6){setErr(tt("Passwort: mindestens 6 Zeichen"));return;}
     if(p1!==p2){setErr(tt("Passwörter stimmen nicht überein"));return;}
+    if(demo){toast&&toast(tt("Passwort geändert"));onClose();return;}   // démo : simulation, aucun vrai changement
     setBusy(true);const{error}=await supabase.auth.updateUser({password:p1});setBusy(false);
     if(error){setErr(error.message);return;}toast&&toast(tt("Passwort geändert"));onClose();};
   return(<div className="modal-bg" onClick={e=>e.target===e.currentTarget&&onClose()}>
@@ -3412,7 +3413,7 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
     try{await callAdmin({action:"resetPassword",userId:acc.id,newPassword:temp});
       alert(`Neues Passwort für ${acc.email}:\n\n   ${temp}\n\nBitte der Person mitteilen. Sie kann es danach unter „Mein Konto → Passwort ändern" selbst ändern.`);}
     catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
-  const openPw=()=>{if(demoOn){toast&&toast(tt("Im Demo-Modus deaktiviert"),"warn");return;}setPwOpen(true);};
+  const openPw=()=>setPwOpen(true);
 
   return(<div>
     <Sec n={DROLE_IC[drole]||"🔑"} t={tt("Mein Zugang")}
@@ -3467,7 +3468,7 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
       <div className="hint" style={{marginTop:8}}>Die Rolle wird sofort gespeichert. Die Person sieht die neue Rolle beim nächsten Öffnen der App.</div>
     </Sec>}
 
-    {pwOpen&&<PasswordModal onClose={()=>setPwOpen(false)} toast={toast}/>}
+    {pwOpen&&<PasswordModal onClose={()=>setPwOpen(false)} toast={toast} demo={demoOn}/>}
   </div>);
 }
 // ================================================================
