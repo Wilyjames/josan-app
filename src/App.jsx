@@ -3978,6 +3978,8 @@ function FirstLogin({me,sd,setStammdaten,toast}){
   const[nfTel,setNfTel]=useState(me.notfallTel||"");
   const[gb,setGb]=useState(me.geburtstag||"");
   const patch=(extra)=>setStammdaten({...sd,mitarbeiter:(sd.mitarbeiter||[]).map(m=>m.id===me.id?{...m,...extra,setupOk:true}:m)});
+  // Change la langue en direct : met à jour la langue du Mitarbeiter → l'app se réaffiche aussitôt.
+  const updLang=(k)=>{setLang(k);setStammdaten({...sd,mitarbeiter:(sd.mitarbeiter||[]).map(m=>m.id===me.id?{...m,sprache:k}:m)});};
   const save=()=>{
     patch({sprache:lang,notfallName:clean(nfName),notfallTel:normTel(nfTel),geburtstag:gb||""});
     toast(tt("Willkommen an Bord! Profil eingerichtet ✓"));};
@@ -3995,7 +3997,7 @@ function FirstLogin({me,sd,setStammdaten,toast}){
       {step===0&&<>
         <div className="fl-h">{tt("Deine Sprache")} 🌍</div>
         <div className="fl-langs">
-          {LANGS.map(([k,l])=>(<button key={k} className={"fl-lang"+(lang===k?" on":"")} onClick={()=>{setLang(k);}}>
+          {LANGS.map(([k,l])=>(<button key={k} className={"fl-lang"+(lang===k?" on":"")} onClick={()=>updLang(k)}>
             {{de:"🇩🇪",fr:"🇫🇷",en:"🇬🇧",tr:"🇹🇷",pl:"🇵🇱",ro:"🇷🇴"}[k]}<span>{l}</span></button>))}
         </div>
         <div className="fl-h" style={{marginTop:16}}>{tt("Dein Geburtstag")} 🎂</div>
