@@ -130,6 +130,21 @@ export default function AuthGate() {
         <button onClick={signOut} style={{ marginTop: 8, padding: "11px 22px", border: "1px solid rgba(255,255,255,.2)", borderRadius: 12, background: "rgba(255,255,255,.08)", color: "#fff", fontWeight: 800, cursor: "pointer", fontFamily: "inherit" }}>Abmelden</button>
       </div>
     );
+    // Le bouche choisi (Disposition / Mitarbeiter) doit correspondre au rôle du compte
+    if (profile.role !== mode) {
+      const gewaehlt = mode === "disposition" ? "Disposition" : "Mitarbeiter";
+      const konto = profile.role === "disposition" ? "Disposition" : "Mitarbeiter";
+      return (
+        <div style={{ minHeight: "100vh", background: "#0A1523", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 16, padding: 24, textAlign: "center", color: "#D8DFE9", fontFamily: "Inter, sans-serif" }}>
+          <div style={{ fontSize: 44 }}>🚫</div>
+          <div style={{ fontWeight: 800, fontSize: 18 }}>Kein Zugriff auf „{gewaehlt}"</div>
+          <div style={{ color: "#8A97A6", maxWidth: 360, fontSize: 14, lineHeight: 1.5 }}>
+            Dieses Konto ({profile.email}) ist ein <b style={{ color: "#C7D0DB" }}>{konto}</b>-Zugang und hat keinen Zugriff auf den Bereich „{gewaehlt}". Bitte über „{konto}" anmelden.
+          </div>
+          <button onClick={() => { setMode(profile.role); signOut(); }} style={{ marginTop: 8, padding: "11px 22px", border: "none", borderRadius: 12, background: "linear-gradient(135deg,#D4BC85,#B99A56)", color: "#12253D", fontWeight: 900, cursor: "pointer", fontFamily: "inherit" }}>Zurück zur Anmeldung</button>
+        </div>
+      );
+    }
     return <App account={profile} onSignOut={signOut} />;
   }
 

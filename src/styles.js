@@ -95,6 +95,23 @@ textarea.inp{resize:vertical}
 .mvs-grp{margin-top:8px;padding-top:4px;border-top:1px solid rgba(255,255,255,.08)}
 .mvs-grp .side-grp-items button{padding-top:8px;padding-bottom:8px}
 .mvs-grp .side-grp-items .av,.mvs-grp .side-grp-items .av-img{flex:0 0 auto;border-radius:50%}
+/* Accueil premium à la connexion (WelcomeSplash) — responsive téléphone + ordi */
+.wsplash{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;background:#0A1523;overflow:hidden;cursor:pointer;animation:wsIn .45s ease,wsOut .55s ease 2.35s forwards}
+.wsplash-bg{position:absolute;inset:0;background:radial-gradient(circle at 30% 28%,rgba(194,154,75,.22),transparent 46%),radial-gradient(circle at 72% 74%,rgba(49,89,138,.32),transparent 54%);animation:wsGlow 12s ease-in-out infinite}
+.wsplash-rays{position:absolute;inset:0;background:repeating-linear-gradient(100deg,rgba(194,154,75,.05) 0 2px,transparent 2px 48px);opacity:.6;animation:wsRays 10s linear infinite}
+.wsplash-in{position:relative;text-align:center;padding:26px;animation:wsPop .7s cubic-bezier(.2,.8,.25,1.2) both}
+.wsplash-ava{width:fit-content;margin:0 auto 22px}
+.wsplash-ava .av,.wsplash-ava .av-img{border-radius:50%;box-shadow:0 0 0 3px rgba(194,154,75,.55),0 16px 38px rgba(0,0,0,.55)}
+.wsplash-greet{color:#C7D0DB;font-size:clamp(14px,3.6vw,19px);font-weight:600;letter-spacing:.4px;margin-bottom:6px}
+.wsplash-name{margin:0;color:#fff;font-size:clamp(34px,9.5vw,66px);font-weight:900;letter-spacing:-1.5px;line-height:1}
+.wsplash-name .wsplash-wave{color:#C29A4B;display:inline-block;transform-origin:70% 70%;animation:wsWave 1.4s ease-in-out infinite}
+.wsplash-sub{margin-top:14px;color:#8A97A6;font-size:clamp(13px,3vw,16px);font-weight:600}
+@keyframes wsIn{from{opacity:0}to{opacity:1}}
+@keyframes wsOut{to{opacity:0;visibility:hidden}}
+@keyframes wsPop{from{opacity:0;transform:translateY(18px) scale(.95)}to{opacity:1;transform:none}}
+@keyframes wsWave{0%,60%,100%{transform:rotate(0)}20%{transform:rotate(20deg)}40%{transform:rotate(-10deg)}}
+@keyframes wsGlow{0%,100%{transform:translate(-6%,-4%) scale(1)}50%{transform:translate(6%,4%) scale(1.12)}}
+@keyframes wsRays{to{background-position:-1400px 0}}
 .side-nav button{display:flex;align-items:center;gap:11px;background:transparent;border:none;color:#9BA6B2;padding:11px 12px;border-radius:11px;font-size:13.5px;font-weight:700;position:relative;transition:background .13s,color .13s}
 .side-nav button:hover{background:${C.shell2};color:#D5DBE2}
 .side-nav button.on{background:linear-gradient(90deg,rgba(194,154,75,.16),transparent);color:#fff}

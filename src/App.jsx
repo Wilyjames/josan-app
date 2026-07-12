@@ -801,6 +801,23 @@ function Avatar({id,name,size=44}){
     :<div className="av" style={{width:size,height:size,fontSize:Math.round(size*0.36)}}>{initials(name||"?")}</div>;}
 function LogoChip({h=26}){return<span className="logo-chip"><img src={LOGO} alt="Josan-Bahnbetrieb" style={{height:h}}/></span>;}
 
+// Accueil premium affiché à chaque connexion (salutation selon l'heure, avatar, animation).
+function WelcomeSplash({name,id,role,onDone}){
+  const vor=role?name:((name||"").split(" ")[0]||name);
+  const h=new Date().getHours();
+  const greet=h<5?tt("Schöne Nacht"):h<11?tt("Guten Morgen"):h<14?tt("Hallo"):h<18?tt("Guten Tag"):tt("Guten Abend");
+  useEffect(()=>{const t=setTimeout(onDone,2800);return()=>clearTimeout(t);},[]);
+  return(<div className="wsplash" onClick={onDone}>
+    <div className="wsplash-bg"/><div className="wsplash-rays"/>
+    <div className="wsplash-in">
+      <div className="wsplash-ava">{id?<Avatar id={id} name={name} size={96}/>:<LogoChip h={56}/>}</div>
+      <div className="wsplash-greet">{greet},</div>
+      <h1 className="wsplash-name">{vor} <span className="wsplash-wave">👋</span></h1>
+      <div className="wsplash-sub">{role?tt("Willkommen im Josan Cockpit."):tt("Schön, dass du da bist.")}</div>
+    </div>
+  </div>);
+}
+
 // ================================================================
 // ROOT
 // ================================================================
@@ -810,6 +827,8 @@ export default function App({account,onSignOut}={}){
   const[screen,setScreen]=useState("landing");
   const[session,setSession]=useState(null);
   const[viewAsMa,setViewAsMa]=useState(null);   // Master/Chefin : voir la vue d'un Mitarbeiter précis
+  const[welcome,setWelcome]=useState(null);     // accueil premium à la connexion
+  const welcomedRef=useRef(false);
   const[wi,setWi]=useState(0);
   const[antraege,setAntraegeS]=useState([]);
   const[hinweise,setHinweiseS]=useState({});
@@ -853,6 +872,17 @@ export default function App({account,onSignOut}={}){
       if(m){setSession({role:"ma",name:m.name});setScreen("ma");}
     }
   },[account,data]);
+
+  // Accueil premium une fois par connexion (l'app se remonte à chaque login)
+  useEffect(()=>{
+    if(welcomedRef.current||!session)return;
+    if(session.role==="ma"){if(!data)return;
+      const m=data.stammdaten?.mitarbeiter?.find(x=>x.name===session.name);
+      setWelcome({name:session.name,id:m?.id||null});}
+    else if(session.role==="dispo"){setWelcome({name:DROLE_LABEL[session.drole]||"Team",role:true});}
+    else return;
+    welcomedRef.current=true;
+  },[session,data]);
 
   // Dev-only : injecte la démo EN LOCAL (setters bruts = aucune écriture Supabase). Jamais actif en prod.
   useEffect(()=>{
@@ -1032,6 +1062,7 @@ export default function App({account,onSignOut}={}){
       <div style={{minHeight:"100svh",display:"flex",alignItems:"center",justifyContent:"center",color:"#8894A2",fontFamily:"Inter, sans-serif"}}>Lädt …</div></div>);
 
   return(<div className="app-bg"><style>{css}</style>
+    {welcome&&<WelcomeSplash {...welcome} onDone={()=>setWelcome(null)}/>}
     {screen==="landing"&&<Login data={data} ui={ui} setUi={setUi} onFile={()=>fileRef.current.click()} onDemo={useDemo} onSharePoint={importSharePoint}
       onDispo={(pin,role)=>{const p=String(pin||"");if(!p)return "Bitte PIN eingeben.";
         const sd=data?.stammdaten;
