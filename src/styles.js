@@ -853,8 +853,10 @@ img,svg,canvas,video{max-width:100%;height:auto}
 @media(max-width:1020px){
  .burger{display:inline-flex}
  .shell{grid-template-columns:1fr!important;display:block}
- .mainbar{display:flex!important;align-items:center;gap:8px;flex-wrap:nowrap;position:sticky;top:0;z-index:60}
- .mainbar-t{flex:0 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ /* wrap : si le contenu de gauche (ex. sélecteur de semaine WhatsApp) est trop large,
+    les outils (thème/langue/déconnexion) passent à la ligne au lieu de sortir de l'écran. */
+ .mainbar{display:flex!important;align-items:center;gap:8px;flex-wrap:wrap;row-gap:8px;position:sticky;top:0;z-index:60}
+ .mainbar-t{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
  .mainbar-tools{display:flex!important;align-items:center;gap:6px;margin-left:auto;flex:0 0 auto}
  .mbt{width:37px;height:37px;border-radius:10px;border:1.5px solid rgba(19,26,38,.13);background:rgba(255,255,255,.92);font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#12253D;flex:0 0 auto;padding:0}
  .mbt:active{transform:scale(.94)}

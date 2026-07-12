@@ -16,6 +16,12 @@ const CSS = `
 .jg-inp::placeholder{color:rgba(255,255,255,.5)}
 .jg-inp:focus{outline:none;border-color:#B99A56;background:rgba(255,255,255,.14)}
 .jg-btn:hover{filter:brightness(1.06)}
+/* 100svh = plus petite hauteur visible (barre d'URL affichée) : plein écran mobile
+   SANS débordement/scroll. 100vh en repli pour les vieux navigateurs. */
+.jg-root{min-height:100vh;min-height:100svh}
+.jg-wrap{min-height:100vh;min-height:100svh}
+/* Vidéo de fond : couvre tout l'écran (desktop + mobile), sans son, en boucle. */
+.jg-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
 `;
 
 export default function AuthGate() {
@@ -44,24 +50,29 @@ export default function AuthGate() {
   };
 
   return (
-    <div style={{ position: "relative", minHeight: "100vh", overflow: "hidden", background: "#0A1523", fontFamily: "Inter, system-ui, sans-serif" }}>
+    <div className="jg-root" style={{ position: "relative", overflow: "hidden", background: "#0A1523", fontFamily: "Inter, system-ui, sans-serif" }}>
       <style>{CSS}</style>
 
-      {/* Fond animé navy/or */}
+      {/* Vidéo de fond (train sur voie ferrée) — muette, en boucle, autoplay ; poster affiché le temps du chargement */}
+      <video className="jg-video" autoPlay muted loop playsInline poster="/rail-bg.jpg" aria-hidden="true">
+        <source src="/rail-bg.mp4" type="video/mp4" />
+      </video>
+
+      {/* Fond animé navy/or (par-dessus la vidéo) */}
       <div style={{ position: "absolute", inset: 0, background: "radial-gradient(circle at 30% 30%, rgba(185,154,86,.20), transparent 45%), radial-gradient(circle at 75% 70%, rgba(49,89,138,.28), transparent 50%)", animation: "josanGlow 16s ease-in-out infinite" }} />
       <div style={{ position: "absolute", inset: 0, background: "repeating-linear-gradient(100deg, rgba(185,154,86,.06) 0 2px, transparent 2px 46px)", animation: "josanRails 9s linear infinite", opacity: .7 }} />
-      <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(10,21,35,.45) 0%, rgba(10,21,35,.3) 40%, rgba(10,21,35,.72) 100%)" }} />
+      <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(8,16,28,.68) 0%, rgba(8,16,28,.5) 42%, rgba(8,16,28,.86) 100%)" }} />
 
       {/* Contenu */}
-      <div style={{ position: "relative", minHeight: "100vh", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "40px 20px", textAlign: "center" }}>
-        <img className="jg-in" src={LOGO_GOLD} alt="Josan-Bahnbetrieb" style={{ width: "min(310px, 76vw)", height: "auto", display: "block", margin: "0 auto 22px", filter: "drop-shadow(0 14px 24px rgba(0,0,0,.62)) drop-shadow(0 3px 6px rgba(0,0,0,.5))" }} />
-        <h1 className="jg-in" style={{ margin: 0, lineHeight: .92, fontWeight: 900, letterSpacing: -2, color: "#fff", fontSize: "clamp(52px, 12vw, 92px)" }}>
+      <div className="jg-wrap" style={{ position: "relative", zIndex: 2, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "clamp(20px, 4vh, 40px) 20px", textAlign: "center" }}>
+        <img className="jg-in" src={LOGO_GOLD} alt="Josan-Bahnbetrieb" style={{ width: "min(250px, 62vw)", height: "auto", display: "block", margin: "0 auto 14px", filter: "drop-shadow(0 14px 24px rgba(0,0,0,.62)) drop-shadow(0 3px 6px rgba(0,0,0,.5))" }} />
+        <h1 className="jg-in" style={{ margin: 0, lineHeight: .92, fontWeight: 900, letterSpacing: -2, color: "#fff", fontSize: "clamp(40px, 10.5vw, 84px)" }}>
           <span style={{ color: "#B99A56" }}>Josan</span> Cockpit
         </h1>
-        <p className="jg-in2" style={{ color: "#C7D0DB", fontSize: "clamp(15px, 3.5vw, 19px)", fontWeight: 500, margin: "18px 0 4px", maxWidth: 480 }}>
+        <p className="jg-in2" style={{ color: "#C7D0DB", fontSize: "clamp(15px, 3.5vw, 19px)", fontWeight: 500, margin: "14px 0 3px", maxWidth: 480 }}>
           Willkommen zurück.
         </p>
-        <p className="jg-in2" style={{ color: "#8A97A6", fontSize: "clamp(12.5px, 3vw, 14.5px)", fontWeight: 600, letterSpacing: .3, margin: "0 0 30px" }}>
+        <p className="jg-in2" style={{ color: "#8A97A6", fontSize: "clamp(12.5px, 3vw, 14.5px)", fontWeight: 600, letterSpacing: .3, margin: "0 0 20px" }}>
           Planung · Sicherheit · Team — alles im Blick.
         </p>
 
