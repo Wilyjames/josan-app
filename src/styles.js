@@ -91,6 +91,10 @@ textarea.inp{resize:vertical}
 .side-brand b{color:#fff;font-size:16px;font-weight:900;letter-spacing:1.5px;display:block}
 .side-brand span{color:${C.primSoft};font-size:10.5px;font-weight:700;display:block;margin-top:1px}
 .side-nav{display:flex;flex-direction:column;gap:3px;flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#3A4656 transparent;padding-bottom:6px}
+/* "Mitarbeiter-Ansicht" = groupe de nav identique aux autres, séparé par un filet subtil */
+.mvs-grp{margin-top:8px;padding-top:4px;border-top:1px solid rgba(255,255,255,.08)}
+.mvs-grp .side-grp-items button{padding-top:8px;padding-bottom:8px}
+.mvs-grp .side-grp-items .av,.mvs-grp .side-grp-items .av-img{flex:0 0 auto;border-radius:50%}
 .side-nav button{display:flex;align-items:center;gap:11px;background:transparent;border:none;color:#9BA6B2;padding:11px 12px;border-radius:11px;font-size:13.5px;font-weight:700;position:relative;transition:background .13s,color .13s}
 .side-nav button:hover{background:${C.shell2};color:#D5DBE2}
 .side-nav button.on{background:linear-gradient(90deg,rgba(194,154,75,.16),transparent);color:#fff}

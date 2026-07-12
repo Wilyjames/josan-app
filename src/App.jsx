@@ -1044,7 +1044,7 @@ export default function App({account,onSignOut}={}){
         return "PIN falsch.";}}
       onMA={(name,pin)=>{const m=data?.stammdaten?.mitarbeiter.find(x=>x.name===name);
         if(!m||pin!==(m.pin||"0000"))return false;setSession({role:"ma",name});setScreen("ma");return true;}}/>}
-    {screen==="dispo"&&viewAsMa&&data&&<MA {...shared} name={viewAsMa}
+    {screen==="dispo"&&viewAsMa&&data&&<MA {...shared} name={viewAsMa} viewAs
       onHome={()=>setViewAsMa(null)}/>}
     {screen==="dispo"&&!viewAsMa&&data&&<Dispo {...shared} drole={session?.drole||"master"}
       updateWeek={updateWeek} addWeek={addWeek} copyWeek={copyWeek}
@@ -1139,6 +1139,15 @@ const NAVG=[
  ["PLANUNG",[["plan","Wochenplan",I.plan],["quartal","Wochen-Übersicht",I.grid],["bilanz","Wochenbilanz",I.rows],["fuel","Kraftstoff",I.fuel],["material","Material",I.box],["ln","Leistungsnachweise",I.check]]],
  ["KOMMUNIKATION",[["wa","WhatsApp",I.send],["msgs","Mitteilungen",I.mail],["antr","Anträge",I.inbox]]],
  ["VERWALTUNG",[["lohn","Lohnabrechnungen",I.doc],["lohnmonat","Lohn-Monat",I.calc],["loehne","Stundenlöhne",I.wallet],["speicher","Speicher",I.grid],["stamm","Stammdaten",I.users]]]];
+// "Mitarbeiter-Ansicht" (Master/Chefin) — groupe de nav identique aux autres, avec avatars
+function MaViewSwitch({list,onPick}){
+  const[open,setOpen]=useState(false);
+  return(<div className={"side-grp mvs-grp"+(open?" gopen":"")}>
+    <button className="side-grp-h" onClick={()=>setOpen(o=>!o)}><span>{tt("Mitarbeiter-Ansicht")}</span><i className="grp-caret">›</i></button>
+    <div className="side-grp-items">
+      {list.map(m=><button key={m.id} onClick={()=>onPick(m.name)}><Avatar id={m.id} name={m.name} size={22}/><span>{m.name}</span></button>)}</div>
+  </div>);
+}
 function Dispo(props){
   const{data,wi,setWi,antraege,msgs,onHome,drole,ui,setUi,onViewAsMa}=props;
   const allow=DISPO_ALLOW[drole]||DISPO_ALLOW.master;
@@ -1163,17 +1172,14 @@ function Dispo(props){
     <aside className={"side no-print"+(menuOpen?" open":"")}>
       <div className="side-brand"><LogoChip h={30}/></div>
       <nav className="side-nav">
-      {onViewAsMa&&(drole==="master"||drole==="chefin")&&(data?.stammdaten?.mitarbeiter?.length>0)&&
-        <div className="side-va no-print" style={{padding:"0 12px 10px",marginBottom:4,borderBottom:"1px solid rgba(255,255,255,.06)"}}>
-          <select className="inp" style={{fontSize:13,padding:"9px 10px"}} value="" onChange={e=>{if(e.target.value){onViewAsMa(e.target.value);setMenuOpen(false);}}}>
-            <option value="">👤 {tt("Als Mitarbeiter ansehen")} …</option>
-            {data.stammdaten.mitarbeiter.map(m=><option key={m.id} value={m.name}>{m.name}</option>)}
-          </select></div>}
       {NAV.map(([grp,items])=>{const gopen=openGrp===grp;const gb=items.reduce((s,it)=>s+badge(it[0]),0);return(<div key={grp} className={"side-grp"+(gopen?" gopen":"")}>
         <button className="side-grp-h" onClick={()=>setOpenGrp(gopen?null:grp)}><span>{tt(grp)}</span>{gb>0&&<i className="grp-alert">{gb}</i>}<i className="grp-caret">›</i></button>
         <div className="side-grp-items">{items.map(([id,lbl,ic])=>(<button key={id} className={view===id?"on":""} onClick={()=>{setView(id);setMenuOpen(false);}}>
           {ic}<span>{tt(lbl)}</span>{badge(id)>0&&<i className="badge">{badge(id)}</i>}</button>))}</div>
-      </div>);})}</nav>
+      </div>);})}
+      {onViewAsMa&&(drole==="master"||drole==="chefin")&&(data?.stammdaten?.mitarbeiter?.length>0)&&
+        <MaViewSwitch list={data.stammdaten.mitarbeiter} onPick={(name)=>{onViewAsMa(name);setMenuOpen(false);}}/>}
+      </nav>
       <div className="side-foot">
         <div className="role-chip" title={tt("Angemeldete Rolle")}>🔑 {tt(DROLE_LABEL[drole]||"Master")}</div>
         <div className="ui-tgl no-print">
@@ -3271,7 +3277,7 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
 // ================================================================
 // MITARBEITER — 5 Tabs: Plan · Geld · Chat · Anträge · Profil
 // ================================================================
-function MA({data,name,wi,setWi,antraege,setAntraege,hinweise,conf,setConf,msgs,setMsgs,lohn,setStammdaten,toast,onHome,qualis,setQualis,lnState,setLnState,ist,setIst,psaq,setPsaq,anwesen,setAnwesen,verf,setVerf,brett,brettAck,setBrettAck,ui,setUi}){
+function MA({data,name,wi,setWi,antraege,setAntraege,hinweise,conf,setConf,msgs,setMsgs,lohn,setStammdaten,toast,onHome,qualis,setQualis,lnState,setLnState,ist,setIst,psaq,setPsaq,anwesen,setAnwesen,verf,setVerf,brett,brettAck,setBrettAck,ui,setUi,viewAs}){
   const[tab,setTab]=useState("plan");
   const week=data.weeks[wi];
   const me=data.stammdaten.mitarbeiter.find(m=>m.name===name);
@@ -3319,7 +3325,7 @@ function MA({data,name,wi,setWi,antraege,setAntraege,hinweise,conf,setConf,msgs,
       {tab==="geld"&&<MaGeld data={data} name={name} me={me} antraege={antraege} ist={ist}/>}
       {tab==="chat"&&<MaChat data={data} name={name} me={me} msgs={msgs} setMsgs={setMsgs} toast={toast} brett={brett} brettAck={brettAck} setBrettAck={setBrettAck}/>}
       {tab==="antr"&&<MaAntraege antraege={antraege} name={name} setModal={setModal}/>}
-      {tab==="profil"&&<MaProfil me={me} data={data} lohn={lohn} setStammdaten={setStammdaten} toast={toast} qualis={qualis} setQualis={setQualis} verf={verf} setVerf={setVerf}/>}
+      {tab==="profil"&&<MaProfil me={me} data={data} lohn={lohn} setStammdaten={setStammdaten} toast={toast} qualis={qualis} setQualis={setQualis} verf={verf} setVerf={setVerf} viewAs={viewAs}/>}
     </div>
     <nav className="tabbar">
       {[["plan",tt("Plan"),I.plan],["geld",tt("Geld"),I.wallet],["chat",tt("Chat"),I.chat],["antr",tt("Anträge"),I.inbox],["profil",tt("Profil"),I.user]].map(([id,l,ic])=>(
@@ -3711,7 +3717,7 @@ function MaAntraege({antraege,name,setModal}){
 }
 
 // ---------- MA · PROFIL (Foto · Lohnabrechnungen · PIN) ----------
-function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVerf}){
+function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVerf,viewAs}){
   const updMe=(extra)=>setStammdaten({...data.stammdaten,mitarbeiter:data.stammdaten.mitarbeiter.map(m=>m.id===me.id?{...m,...extra}:m)});
   const cycVerf=(iso)=>{const my={...((verf||{})[me.id]||{})};
     const cur=my[iso];const nx=cur==="plus"?"nein":cur==="nein"?undefined:"plus";
@@ -3737,10 +3743,12 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
   const down=async(l)=>{const f=await getFile(l.fileId);
     if(!f)return toast(tt("Datei nicht gefunden"),"err");
     downloadDataUrl(f.name||`Lohn_${l.monat}.pdf`,f.data);};
-  const savePin=()=>{if(p1.length<4)return toast(tt("PIN: mindestens 4 Zeichen"),"warn");
-    if(p1!==p2)return toast(tt("PINs stimmen nicht überein"),"warn");
-    setStammdaten({...data.stammdaten,mitarbeiter:data.stammdaten.mitarbeiter.map(m=>m.id===me.id?{...m,pin:p1}:m)});
-    setP1("");setP2("");toast(tt("PIN geändert"));};
+  const[busyPw,setBusyPw]=useState(false);
+  const savePassword=async()=>{if(p1.length<6)return toast(tt("Passwort: mindestens 6 Zeichen"),"warn");
+    if(p1!==p2)return toast(tt("Passwörter stimmen nicht überein"),"warn");
+    setBusyPw(true);const{error}=await supabase.auth.updateUser({password:p1});setBusyPw(false);
+    if(error)return toast(error.message,"warn");
+    setP1("");setP2("");toast(tt("Passwort geändert"));};
   return(<div>
     <Sec n="☺" t="PROFILFOTO">
       <div className="prof-photo" key={bump}>
@@ -3802,10 +3810,11 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
             <span className="vd-s">{v==="nein"?"✕":v==="plus"?"✚":"✓"}</span></button>);})}
       </div>
       <div className="hint" style={{marginTop:8}}>✓ frei · ✚ möchte gern zusätzlich arbeiten · ✕ nicht verfügbar. Kein Ersatz für einen Urlaubsantrag!</div></Sec>
-    <Sec n="✱" t="PIN ÄNDERN">
-      <label className="lbl">Neuer PIN<input className="inp" type="password" inputMode="numeric" value={p1} onChange={e=>setP1(e.target.value)}/></label>
-      <label className="lbl">Wiederholen<input className="inp" type="password" inputMode="numeric" value={p2} onChange={e=>setP2(e.target.value)}/></label>
-      <button className="btn-prim" style={{marginTop:10}} onClick={savePin}>{tt("PIN speichern")}</button></Sec>
+    {!viewAs&&<Sec n="✱" t={tt("Passwort ändern")}>
+      <label className="lbl">{tt("Neues Passwort")}<input className="inp" type="password" value={p1} onChange={e=>setP1(e.target.value)} autoComplete="new-password"/></label>
+      <label className="lbl">{tt("Wiederholen")}<input className="inp" type="password" value={p2} onChange={e=>setP2(e.target.value)} autoComplete="new-password"/></label>
+      <button className="btn-prim" style={{marginTop:10}} disabled={busyPw} onClick={savePassword}>{busyPw?"…":tt("Passwort speichern")}</button>
+      <div className="hint" style={{marginTop:8}}>{tt("Mindestens 6 Zeichen. Ändert dein Login-Passwort.")}</div></Sec>}
   </div>);
 }
 
