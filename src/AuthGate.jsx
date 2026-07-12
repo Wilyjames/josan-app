@@ -1,6 +1,6 @@
 // Écran d'accueil premium (verrou d'app). Demande UNE fois email + mot de passe par appareil.
-// Fond : vidéo optionnelle (déposer /public/train.mp4) + superbe fond animé navy/or par défaut.
-import React, { useState, useEffect, useRef } from "react";
+// Fond : superbe dégradé animé navy/or (aucune vidéo, aucun poids).
+import React, { useState, useEffect } from "react";
 import { supabase } from "./supabase.js";
 import App from "./App.jsx";
 
@@ -22,9 +22,6 @@ export default function AuthGate() {
   const [pw, setPw] = useState("");
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
-  const [hasVideo, setHasVideo] = useState(true);
-  const [muted, setMuted] = useState(true);
-  const videoRef = useRef(null);
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => setSession(data.session));
@@ -43,30 +40,15 @@ export default function AuthGate() {
     setBusy(false);
     if (error) setErr("Zugang verweigert: " + error.message);
   };
-  const toggleSound = () => {
-    const v = videoRef.current; if (!v) return;
-    v.muted = !v.muted; setMuted(v.muted);
-    if (!v.muted) v.play().catch(() => {});
-  };
 
   return (
     <div style={{ position: "relative", minHeight: "100vh", overflow: "hidden", background: "#0A1523", fontFamily: "Inter, system-ui, sans-serif" }}>
       <style>{CSS}</style>
 
-      {/* Fond animé (toujours présent) */}
+      {/* Fond animé navy/or */}
       <div style={{ position: "absolute", inset: 0, background: "radial-gradient(circle at 30% 30%, rgba(185,154,86,.20), transparent 45%), radial-gradient(circle at 75% 70%, rgba(49,89,138,.28), transparent 50%)", animation: "josanGlow 16s ease-in-out infinite" }} />
       <div style={{ position: "absolute", inset: 0, background: "repeating-linear-gradient(100deg, rgba(185,154,86,.06) 0 2px, transparent 2px 46px)", animation: "josanRails 9s linear infinite", opacity: .7 }} />
-
-      {/* Vidéo optionnelle : déposer /public/train.mp4 */}
-      {hasVideo && (
-        <video ref={videoRef} autoPlay muted loop playsInline onError={() => setHasVideo(false)}
-          style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", opacity: .45 }}>
-          <source src="/train.mp4" type="video/mp4" />
-        </video>
-      )}
-
-      {/* Voile pour la lisibilité */}
-      <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(10,21,35,.55) 0%, rgba(10,21,35,.35) 40%, rgba(10,21,35,.82) 100%)" }} />
+      <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(10,21,35,.45) 0%, rgba(10,21,35,.3) 40%, rgba(10,21,35,.72) 100%)" }} />
 
       {/* Contenu */}
       <div style={{ position: "relative", minHeight: "100vh", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "40px 20px", textAlign: "center" }}>
@@ -82,10 +64,8 @@ export default function AuthGate() {
         </p>
 
         <form onSubmit={login} className="jg-in3" style={{ width: "100%", maxWidth: 380, background: "rgba(255,255,255,.07)", backdropFilter: "blur(16px)", WebkitBackdropFilter: "blur(16px)", border: "1px solid rgba(255,255,255,.16)", borderRadius: 20, padding: 24, boxShadow: "0 30px 80px rgba(0,0,0,.5)" }}>
-          <input className="jg-inp" type="email" placeholder="E-Mail" value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="username"
-            style={inp} />
-          <input className="jg-inp" type="password" placeholder="Passwort" value={pw} onChange={(e) => setPw(e.target.value)} required autoComplete="current-password"
-            style={inp} />
+          <input className="jg-inp" type="email" placeholder="E-Mail" value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="username" style={inp} />
+          <input className="jg-inp" type="password" placeholder="Passwort" value={pw} onChange={(e) => setPw(e.target.value)} required autoComplete="current-password" style={inp} />
           {err && <div style={{ color: "#F1B0AB", background: "rgba(139,30,30,.35)", fontSize: 12.5, fontWeight: 600, padding: "9px 12px", borderRadius: 10, margin: "4px 0 10px" }}>{err}</div>}
           <button className="jg-btn" type="submit" disabled={busy}
             style={{ width: "100%", padding: 14, marginTop: 8, border: "none", borderRadius: 12, background: "linear-gradient(135deg,#D4BC85,#B99A56)", color: "#12253D", fontSize: 15.5, fontWeight: 900, cursor: "pointer", opacity: busy ? .6 : 1, boxShadow: "0 8px 24px rgba(185,154,86,.35)" }}>
@@ -96,13 +76,6 @@ export default function AuthGate() {
           </div>
         </form>
       </div>
-
-      {/* Bouton son (apparaît si une vidéo est présente) */}
-      {hasVideo && (
-        <button onClick={toggleSound} title="Ton" style={{ position: "fixed", bottom: 18, right: 18, width: 44, height: 44, borderRadius: 999, border: "1px solid rgba(255,255,255,.2)", background: "rgba(10,21,35,.6)", backdropFilter: "blur(8px)", color: "#fff", fontSize: 18, cursor: "pointer" }}>
-          {muted ? "🔇" : "🔊"}
-        </button>
-      )}
     </div>
   );
 }

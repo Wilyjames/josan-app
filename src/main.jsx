@@ -1,7 +1,7 @@
-// supabase.js d'abord (installe window.storage + le mode Team), puis le verrou d'app.
-import "./supabase.js";
+// Point de démarrage : Vite branche l'app Josan sur la page.
+// (Remplace l'ancienne ligne "ReactDOM.createRoot(...)" du fichier unique.)
 import React from "react";
 import { createRoot } from "react-dom/client";
-import AuthGate from "./AuthGate.jsx";
+import App from "./App.jsx";
 
-createRoot(document.getElementById("root")).render(<AuthGate />);
+createRoot(document.getElementById("root")).render(<App />);
