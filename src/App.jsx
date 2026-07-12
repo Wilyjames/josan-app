@@ -635,6 +635,7 @@ function fmtCountdown(ms){const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e
 function demoData(){
   const monday=(()=>{const t=today0();t.setDate(t.getDate()-((t.getDay()+6)%7));return t;})();
   const nm=new Date(monday);nm.setDate(monday.getDate()+7);
+  const TD=(today0().getDay()+6)%7;
   const B=(name,acts,addr)=>{const b=emptyBlock();b.addr=addr||"";
     Object.entries(acts).forEach(([d,cfg])=>{d=+d;b.titles[d]=name;
       Object.assign(b.days[d],{uhrzeit:cfg.u,kunde:cfg.k||"",anr:cfg.a||"",ln:cfg.ln||"",status:cfg.st||"",kritisch:cfg.kr||"",tp:cfg.tp||"",ap:cfg.ap||""});
@@ -644,13 +645,14 @@ function demoData(){
     B("Kaiserslautern Hbf",{0:{u:"07:00-19:00",k:"InfraGo",a:"A-2291",ln:"X",st:"Erfolgreich",
         tp:"Parkplatz Gleis 1, KL Hbf",ap:"Hr. Weber · 0170 5551212",
         p:[["100 SiPO","Daniel Hebinger",1],["150 SA","Franck Nami"]]},
-      2:{u:"08:00-16:00",k:"InfraGo",a:"A-2291",st:"Ausfallschicht",p:[["325 BÜP","Daniel Hebinger",1]]},
-      4:{u:"07:00-17:00",k:"InfraGo",a:"A-2291",kr:"JA",tp:"Stellwerk Süd",
+      2:{u:"08:00-16:00",k:"InfraGo",a:"A-2291",st:"Erfolgreich",p:[["325 BÜP","Daniel Hebinger",1]]},
+      4:{u:"07:00-17:00",k:"InfraGo",a:"A-2291",tp:"Stellwerk Süd",
         p:[["100 SiPO","Daniel Hebinger",1],["300 SAS","Teddy Noumsi"]]}},"Hauptbahnhof Kaiserslautern"),
     B("Bf Bruchsal",{0:{u:"10:00-18:00",k:"Fwd",a:"A-2288",ap:"Fr. Kaiser · 0151 2233445",
         p:[["300 SAS","Teddy Noumsi"]]},
-      1:{u:"08:00-16:00",k:"Fwd",a:"A-2288",st:"Problem",p:[["300 SAS","Teddy Noumsi"],["200 ARB","Mesut Akbas"]]},
-      4:{u:"09:00-17:00",k:"Fwd",a:"A-2288",p:[["150 SA","Teddy Noumsi"]]}},"Bahnhof Bruchsal")]};
+      1:{u:"08:00-16:00",k:"Fwd",a:"A-2288",st:"Erfolgreich",p:[["300 SAS","Teddy Noumsi"],["200 ARB","Mesut Akbas"]]},
+      4:{u:"09:00-17:00",k:"Fwd",a:"A-2288",p:[["150 SA","Teddy Noumsi"]]}},"Bahnhof Bruchsal"),
+    B("Kaiserslautern Hbf",{[TD]:{u:"07:00-16:00",k:"InfraGo",a:"A-2295",st:"Erfolgreich",tp:"Treffpunkt Gleis 3, KL Hbf",ap:"Hr. Vogel \u00b7 0170 4448899",p:[["100 SiPO","Bertan Bogazkaya",1],["150 SA","Franck Nami"],["300 SAS","Mesut Akbas"]]}},"Hauptbahnhof Kaiserslautern")]};
   const w2={tag:weekTagFor(nm),monday:nm.toISOString(),blocks:[
     B("Mannheim Strecke",{0:{u:"06:00-18:00",k:"DB Bahnbau",a:"A-2301",tp:"BÜ km 12,4",
         p:[["325 BÜP","Bertan Bogazkaya",1],["100 SiPO","Daniel Hebinger",1]]},

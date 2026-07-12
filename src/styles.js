@@ -788,4 +788,17 @@ html{scrollbar-width:thin;scrollbar-color:#C6CDD6 transparent}
  .cbar{max-width:780px}
 }
 @media(min-width:1400px){.mdays{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:620px){
+ .row2{grid-template-columns:1fr!important}
+ .addr-row{flex-wrap:wrap}.addr-row .hinweis-in{flex:1 1 100%}
+ .hinweis-row{flex-wrap:wrap}
+ .fin-form{flex-direction:column;align-items:stretch}
+ .plan-toolbar{flex-wrap:wrap;gap:8px}
+ .ed-line2{flex-direction:column}
+ .edp-row{flex-wrap:wrap}
+ .content{padding:14px 12px 118px}
+ .side-foot .role-chip{display:none}
+ .lg-card{padding:20px}
+ .mainbar-t{font-size:14px}
+}
 `;
