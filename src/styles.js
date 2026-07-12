@@ -581,8 +581,11 @@ html{scrollbar-width:thin;scrollbar-color:#C6CDD6 transparent}
 .modal-h .m-x:hover{background:rgba(255,255,255,.12);color:#fff}
 .modal>.lbl,.modal>div>.lbl{margin-top:12px}
 .modal .lbl{color:${C.slate}}
-.modal>.inp,.modal>.row2,.modal>.hint,.modal>.filebtn{margin-left:22px;margin-right:22px}
+.modal>.inp,.modal>.row2,.modal>.hint,.modal>.filebtn,.modal>.linkbtn{margin-left:22px;margin-right:22px}
 .modal>.lbl{margin-left:22px;margin-right:22px}
+/* Les champs pleine largeur (width:100%) enfants directs du modal débordaient
+   du cadre : 100% + 44px de marges. On retranche les marges pour qu'ils tiennent. */
+.modal>.inp,.modal>.filebtn.full{width:calc(100% - 44px)}
 .modal>.m-actions{margin:18px 0 0;padding:14px 22px calc(16px + env(safe-area-inset-bottom));border-top:1px solid rgba(19,26,38,.07);background:linear-gradient(180deg,rgba(246,247,249,.6),rgba(241,243,246,.9))}
 .m-actions .btn-prim{background:var(--gold);min-width:150px}
 @media(min-width:720px){
@@ -651,6 +654,11 @@ html{scrollbar-width:thin;scrollbar-color:#C6CDD6 transparent}
 .mi-meta time{font-size:10px;color:${C.slate};font-weight:700}
 .mi-dot{width:8px;height:8px;border-radius:50%}
 .thread-head{display:flex;gap:10px;align-items:center;padding:10px 14px;border-bottom:1px solid ${C.lineSoft};background:linear-gradient(180deg,#FBFCFD,#F6F8FA);border-radius:14px 14px 0 0}
+/* En-tête du fil : avatar + (nom au-dessus, tél·nombre en-dessous). min-width:0
+   permet la troncature « … » au lieu que le nom passe à la ligne et se tasse. */
+.th-info{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.th-name{font-size:14.5px;font-weight:800;color:${C.ink};white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.th-meta{font-size:11px;font-weight:600;color:${C.slate};white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .day-sep{display:flex;align-items:center;gap:10px;margin:14px 0 8px;color:${C.slate};font-size:10.5px;font-weight:900;letter-spacing:.6px;text-transform:uppercase}
 .day-sep:before,.day-sep:after{content:"";flex:1;height:1px;background:${C.lineSoft}}
 .bub-who{font-size:9.5px;font-weight:900;letter-spacing:.4px;color:${C.slate};margin-bottom:3px;text-transform:uppercase}
@@ -703,6 +711,8 @@ html{scrollbar-width:thin;scrollbar-color:#C6CDD6 transparent}
 [data-theme=dark] .tchip{background:#1B222D;border-color:#303C4C;color:#96A2B2}
 [data-theme=dark] .tchip.on{background:${C.prim};border-color:${C.prim};color:#221A08}
 [data-theme=dark] .thread-head{background:#161C26;border-color:#232D3A}
+[data-theme=dark] .th-name{color:#E4EAF2}
+[data-theme=dark] .th-meta{color:#9AA6B4}
 [data-theme=dark] .bst-card{background:#1B222D;border-color:#28323F}
 [data-theme=dark] .frei-strip{background:#182219;border-color:#2A3D2C}
 [data-theme=dark] .fs-day{background:#1B222D;border-color:#2A3D2C;color:#C4CEDA}
@@ -921,11 +931,13 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .msg-back{display:none;align-items:center;justify-content:center;width:34px;height:34px;margin-right:2px;border:none;background:${C.paper};border-radius:10px;font-size:22px;font-weight:800;color:${C.prim};cursor:pointer;font-family:inherit;flex:0 0 auto;line-height:1;padding:0}
 .msg-back:active{transform:scale(.92)}
 @media(max-width:820px){
- .msgs-layout{grid-template-columns:1fr}
+ /* minmax(0,1fr) : sans le 0, la piste grid ne descend pas sous la largeur
+    mini du contenu et déborde de l'écran (Mitteilungen Disposition). */
+ .msgs-layout{grid-template-columns:minmax(0,1fr)}
  .msgs-layout.m-list .msg-thread{display:none}
  .msgs-layout.m-thread .msgs-list{display:none}
  .msg-back{display:inline-flex}
- .msg-thread{min-height:auto;padding:10px}
+ .msg-thread{min-height:auto;padding:10px;min-width:0}
  .bubbles{max-height:64vh}
  .msgs-list{max-height:none}
  .msg-toolbar{gap:5px}

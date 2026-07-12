@@ -1867,10 +1867,11 @@ function MsgsView({data,msgs,setMsgs,toast,topics,drole,brett,setBrett,brettAck}
     <div className="msg-thread">
       <div className="thread-head">
         <button className="msg-back" onClick={()=>setMobV("list")} aria-label={tt("Zurück zur Liste")}>‹</button>
-        {selMa&&<><Avatar id={selMa.id} name={selMa.name} size={30}/>
-          <b>{selMa.name}</b><span className="fns">{selMa.tel?"+"+selMa.tel:"kein Telefon"}</span>
-          <span className="grow"/>
-          <span className="fns">{thread.length} Nachrichten</span></>}
+        {selMa&&<><Avatar id={selMa.id} name={selMa.name} size={36}/>
+          <div className="th-info">
+            <b className="th-name">{selMa.name}</b>
+            <span className="th-meta">{selMa.tel?"+"+selMa.tel:"kein Telefon"} · {thread.length} Nachrichten</span>
+          </div></>}
       </div>
       <div className="bubbles">
         {thread.length?thread.map(m=>{const mine=m.from==="dispo";
