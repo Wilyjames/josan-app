@@ -1313,10 +1313,12 @@ function Dispo(props){
       if(!rec||rec.st==="abgelehnt")n++;}});return n;})();
   const badge=(id)=>id==="antr"&&openA>0?openA:id==="msgs"&&unread>0?unread:id==="ln"&&lnOffen>0?lnOffen:0;
   const label=NAVG.flatMap(g=>g[1]).find(n=>n[0]===view)?.[1]||"";
+  const idName=((props.dispoProfiles||{})[emLow(props.account?.email)]?.name)||tt(DROLE_LABEL[drole]||"Master");
   const go=(v)=>{if(allow.includes(v))setView(v);};
   return(<div className="shell">
     <aside className={"side no-print"+(menuOpen?" open":"")}>
       <div className="side-brand"><LogoChip h={30}/>
+        <div className="side-wordmark"><b>JOSAN</b><span>Cockpit</span></div>
         <button className="side-close no-print" onClick={()=>setMenuOpen(false)} aria-label="Menü schließen">✕</button></div>
       <nav className="side-nav">
       {NAV.map(([grp,items])=>{const gopen=openGrp===grp;const gb=items.reduce((s,it)=>s+badge(it[0]),0);return(<div key={grp} className={"side-grp"+(gopen?" gopen":"")}>
@@ -1328,7 +1330,9 @@ function Dispo(props){
         <MaViewSwitch list={data.stammdaten.mitarbeiter} onPick={(name)=>{onViewAsMa(name);setMenuOpen(false);}}/>}
       </nav>
       <div className="side-foot">
-        <div className="role-chip" title={tt("Angemeldete Rolle")}>🔑 {tt(DROLE_LABEL[drole]||"Master")}</div>
+        <div className="side-id" title={props.account?.email||tt("Angemeldete Rolle")}>
+          <Avatar id={dpAvatarId(props.account?.email)} name={idName} size={34}/>
+          <div className="side-id-txt"><b>{idName}</b><span>{DROLE_IC[drole]||"🔑"} {tt(DROLE_LABEL[drole]||"Master")}</span></div></div>
         <div className="ui-tgl no-print">
           <button title={tt("Hell / Dunkel")} onClick={()=>setUi({...ui,theme:ui.theme==="dunkel"?"hell":"dunkel"})}>{ui.theme==="dunkel"?"☀️":"🌙"}</button>
           <button title={tt("Schriftgröße")} onClick={()=>setUi({...ui,fs:ui.fs==="gross"?"normal":"gross"})}>{ui.fs==="gross"?"🔡":"🔠"}</button>
