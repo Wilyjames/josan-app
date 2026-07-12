@@ -22,32 +22,108 @@ const CSS = `
 .jg-wrap{min-height:100vh;min-height:100svh}
 /* Vidéo de fond : couvre tout l'écran (desktop + mobile), sans son, en boucle. */
 .jg-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+/* Onglets Disposition / Mitarbeiter (choix cosmetique — les droits viennent du compte) */
+.jg-tabs{display:flex;gap:6px;margin-bottom:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:4px}
+.jg-tab{flex:1;padding:10px 8px;border:none;border-radius:9px;background:transparent;color:#B9C4D2;font-weight:800;font-size:13.5px;cursor:pointer;font-family:inherit;transition:all .15s}
+.jg-tab.on{background:linear-gradient(135deg,#D4BC85,#B99A56);color:#12253D;box-shadow:0 6px 16px rgba(185,154,86,.3)}
+.jg-link{display:block;width:100%;background:none;border:none;color:#AEB9C6;font-size:12px;font-weight:700;text-decoration:underline;cursor:pointer;font-family:inherit;margin-top:12px}
+.jg-link:hover{color:#fff}
 `;
 
 export default function AuthGate() {
   const [session, setSession] = useState(undefined);
+  const [profile, setProfile] = useState(undefined);   // undefined = en cours, null = aucun, objet = trouvé
+  const [mode, setMode] = useState("mitarbeiter");       // choix cosmétique Disposition / Mitarbeiter
+  const [recovery, setRecovery] = useState(false);       // arrivé via un lien « mot de passe oublié »
   const [email, setEmail] = useState("");
   const [pw, setPw] = useState("");
+  const [np, setNp] = useState("");                      // nouveau mot de passe (mode recovery)
   const [err, setErr] = useState("");
+  const [info, setInfo] = useState("");
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => setSession(data.session));
-    const { data: sub } = supabase.auth.onAuthStateChange((_e, s) => setSession(s));
+    const { data: sub } = supabase.auth.onAuthStateChange((event, s) => {
+      setSession(s);
+      if (event === "PASSWORD_RECOVERY") setRecovery(true);
+    });
     return () => sub.subscription.unsubscribe();
   }, []);
 
-  if (session === undefined)
-    return <div style={{ minHeight: "100vh", background: "#0C1826", display: "flex", alignItems: "center", justifyContent: "center", color: "#8894A2", fontFamily: "Inter, sans-serif" }}>Lädt …</div>;
-  if (session) return <App />;
+  // Charge le profil (rôle) du compte connecté — SEULE source de vérité des droits
+  useEffect(() => {
+    if (!session) { setProfile(undefined); return; }
+    let cancel = false;
+    supabase.from("profiles").select("role,drole,mitarbeiter_id,email,aktiv").eq("id", session.user.id).maybeSingle()
+      .then(({ data, error }) => { if (!cancel) setProfile(error ? null : (data || null)); });
+    return () => { cancel = true; };
+  }, [session]);
 
   const login = async (e) => {
     e.preventDefault();
-    setErr(""); setBusy(true);
+    setErr(""); setInfo(""); setBusy(true);
     const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password: pw });
     setBusy(false);
-    if (error) setErr("Zugang verweigert: " + error.message);
+    if (error) setErr("E-Mail oder Passwort falsch.");
   };
+  const signOut = async () => { setProfile(undefined); setRecovery(false); await supabase.auth.signOut(); };
+  const forgot = async () => {
+    if (!email.trim()) { setErr("Bitte zuerst deine E-Mail eingeben."); return; }
+    setErr(""); setBusy(true);
+    const { error } = await supabase.auth.resetPasswordForEmail(email.trim());
+    setBusy(false);
+    if (error) setErr(error.message);
+    else setInfo("Falls ein Konto existiert, wurde eine E-Mail zum Zurücksetzen gesendet.");
+  };
+  const setNewPassword = async (e) => {
+    e.preventDefault();
+    if (np.length < 6) { setErr("Passwort: mindestens 6 Zeichen."); return; }
+    setErr(""); setBusy(true);
+    const { error } = await supabase.auth.updateUser({ password: np });
+    setBusy(false);
+    if (error) setErr(error.message);
+    else { setRecovery(false); setNp(""); setInfo("Passwort geändert."); }
+  };
+
+  const loadingScreen = (txt) => (
+    <div style={{ minHeight: "100vh", background: "#0C1826", display: "flex", alignItems: "center", justifyContent: "center", color: "#8894A2", fontFamily: "Inter, sans-serif" }}>{txt}</div>
+  );
+
+  // 1) Session en cours de chargement
+  if (session === undefined) return loadingScreen("Lädt …");
+
+  // 2) Retour d'un lien « mot de passe oublié » → définir un nouveau mot de passe
+  if (recovery && session) return (
+    <div className="jg-root" style={{ position: "relative", overflow: "hidden", background: "#0A1523", fontFamily: "Inter, system-ui, sans-serif" }}>
+      <style>{CSS}</style>
+      <video className="jg-video" autoPlay muted loop playsInline poster="/rail-bg.jpg" aria-hidden="true"><source src="/rail-bg.mp4" type="video/mp4" /></video>
+      <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(8,16,28,.8) 0%, rgba(8,16,28,.72) 50%, rgba(8,16,28,.9) 100%)" }} />
+      <div className="jg-wrap" style={{ position: "relative", zIndex: 2, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "clamp(20px,4vh,40px) 20px", textAlign: "center" }}>
+        <form onSubmit={setNewPassword} className="jg-in3" style={formStyle}>
+          <div style={{ color: "#fff", fontWeight: 900, fontSize: 19, marginBottom: 10 }}>Neues Passwort</div>
+          <input className="jg-inp" type="password" placeholder="Neues Passwort" value={np} onChange={(e) => setNp(e.target.value)} required autoComplete="new-password" style={inp} />
+          {err && <div style={errStyle}>{err}</div>}
+          <button className="jg-btn" type="submit" disabled={busy} style={btnStyle(busy)}>{busy ? "…" : "Speichern"}</button>
+          <button type="button" className="jg-link" onClick={signOut}>Abbrechen</button>
+        </form>
+      </div>
+    </div>
+  );
+
+  // 3) Connecté → router selon le RÔLE DU COMPTE (profiles), jamais selon le bouton choisi
+  if (session) {
+    if (profile === undefined) return loadingScreen("Profil wird geladen …");
+    if (!profile || profile.aktiv === false) return (
+      <div style={{ minHeight: "100vh", background: "#0A1523", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 16, padding: 24, textAlign: "center", color: "#D8DFE9", fontFamily: "Inter, sans-serif" }}>
+        <div style={{ fontSize: 44 }}>🔒</div>
+        <div style={{ fontWeight: 800, fontSize: 18 }}>Konto noch nicht freigeschaltet</div>
+        <div style={{ color: "#8A97A6", maxWidth: 340, fontSize: 14, lineHeight: 1.5 }}>Dieses Konto ist noch keiner Rolle zugeordnet. Bitte wende dich an die Disposition.</div>
+        <button onClick={signOut} style={{ marginTop: 8, padding: "11px 22px", border: "1px solid rgba(255,255,255,.2)", borderRadius: 12, background: "rgba(255,255,255,.08)", color: "#fff", fontWeight: 800, cursor: "pointer", fontFamily: "inherit" }}>Abmelden</button>
+      </div>
+    );
+    return <App account={profile} onSignOut={signOut} />;
+  }
 
   return (
     <div className="jg-root" style={{ position: "relative", overflow: "hidden", background: "#0A1523", fontFamily: "Inter, system-ui, sans-serif" }}>
@@ -76,16 +152,21 @@ export default function AuthGate() {
           Planung · Sicherheit · Team — alles im Blick.
         </p>
 
-        <form onSubmit={login} className="jg-in3" style={{ width: "100%", maxWidth: 380, background: "rgba(255,255,255,.07)", backdropFilter: "blur(16px)", WebkitBackdropFilter: "blur(16px)", border: "1px solid rgba(255,255,255,.16)", borderRadius: 20, padding: 24, boxShadow: "0 30px 80px rgba(0,0,0,.5)" }}>
+        <form onSubmit={login} className="jg-in3" style={formStyle}>
+          <div className="jg-tabs">
+            <button type="button" className={"jg-tab" + (mode === "mitarbeiter" ? " on" : "")} onClick={() => { setMode("mitarbeiter"); setErr(""); }}>Mitarbeiter</button>
+            <button type="button" className={"jg-tab" + (mode === "disposition" ? " on" : "")} onClick={() => { setMode("disposition"); setErr(""); }}>Disposition</button>
+          </div>
           <input className="jg-inp" type="email" placeholder="E-Mail" value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="username" style={inp} />
           <input className="jg-inp" type="password" placeholder="Passwort" value={pw} onChange={(e) => setPw(e.target.value)} required autoComplete="current-password" style={inp} />
-          {err && <div style={{ color: "#F1B0AB", background: "rgba(139,30,30,.35)", fontSize: 12.5, fontWeight: 600, padding: "9px 12px", borderRadius: 10, margin: "4px 0 10px" }}>{err}</div>}
-          <button className="jg-btn" type="submit" disabled={busy}
-            style={{ width: "100%", padding: 14, marginTop: 8, border: "none", borderRadius: 12, background: "linear-gradient(135deg,#D4BC85,#B99A56)", color: "#12253D", fontSize: 15.5, fontWeight: 900, cursor: "pointer", opacity: busy ? .6 : 1, boxShadow: "0 8px 24px rgba(185,154,86,.35)" }}>
-            {busy ? "…" : "Freischalten"}
+          {err && <div style={errStyle}>{err}</div>}
+          {info && <div style={infoStyle}>{info}</div>}
+          <button className="jg-btn" type="submit" disabled={busy} style={btnStyle(busy)}>
+            {busy ? "…" : "Anmelden"}
           </button>
-          <div style={{ color: "#7E8B9C", fontSize: 12, marginTop: 14, lineHeight: 1.5 }}>
-            Einmalig pro Gerät. Danach wie gewohnt mit <b style={{ color: "#AEB9C6" }}>Name &amp; PIN</b>.
+          <button type="button" className="jg-link" onClick={forgot}>Passwort vergessen?</button>
+          <div style={{ color: "#7E8B9C", fontSize: 12, marginTop: 12, lineHeight: 1.5 }}>
+            Anmeldung mit E-Mail und Passwort.
           </div>
         </form>
       </div>
@@ -98,3 +179,13 @@ const inp = {
   border: "1.5px solid rgba(255,255,255,.18)", borderRadius: 12, fontSize: 15,
   fontFamily: "inherit", background: "rgba(255,255,255,.09)", color: "#fff",
 };
+
+const formStyle = {
+  width: "100%", maxWidth: 380, background: "rgba(255,255,255,.07)",
+  backdropFilter: "blur(16px)", WebkitBackdropFilter: "blur(16px)",
+  border: "1px solid rgba(255,255,255,.16)", borderRadius: 20, padding: 24,
+  boxShadow: "0 30px 80px rgba(0,0,0,.5)",
+};
+const errStyle = { color: "#F1B0AB", background: "rgba(139,30,30,.35)", fontSize: 12.5, fontWeight: 600, padding: "9px 12px", borderRadius: 10, margin: "4px 0 10px" };
+const infoStyle = { color: "#B9E6C8", background: "rgba(30,110,60,.30)", fontSize: 12.5, fontWeight: 600, padding: "9px 12px", borderRadius: 10, margin: "4px 0 10px" };
+const btnStyle = (busy) => ({ width: "100%", padding: 14, marginTop: 8, border: "none", borderRadius: 12, background: "linear-gradient(135deg,#D4BC85,#B99A56)", color: "#12253D", fontSize: 15.5, fontWeight: 900, cursor: "pointer", opacity: busy ? .6 : 1, boxShadow: "0 8px 24px rgba(185,154,86,.35)" });

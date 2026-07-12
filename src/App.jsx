@@ -803,7 +803,7 @@ function LogoChip({h=26}){return<span className="logo-chip"><img src={LOGO} alt=
 // ================================================================
 // ROOT
 // ================================================================
-export default function App(){
+export default function App({account,onSignOut}={}){
   const[data,setData]=useState(null);
   const[loaded,setLoaded]=useState(false);
   const[screen,setScreen]=useState("landing");
@@ -835,6 +835,22 @@ export default function App(){
   const toast=useCallback((msg,type="ok")=>{const id=uid();
     setToasts(t=>[...t,{id,msg,type}]);
     setTimeout(()=>setToasts(t=>t.filter(x=>x.id!==id)),2600);},[]);
+
+  // Auto-connexion via le compte Supabase (login email/mot de passe).
+  // Le rôle vient du COMPTE (table profiles), jamais d'un choix à l'écran.
+  useEffect(()=>{
+    if(!account)return;
+    if(account.role==="disposition"){
+      setSession({role:"dispo",drole:account.drole||"master"});
+      setScreen("dispo");
+    }else if(account.role==="mitarbeiter"){
+      if(!data)return; // on retrouve le nom une fois les données chargées
+      const mas=data.stammdaten?.mitarbeiter||[];
+      const m=mas.find(x=>x.id===account.mitarbeiter_id)
+           ||mas.find(x=>x.email&&account.email&&x.email===account.email);
+      if(m){setSession({role:"ma",name:m.name});setScreen("ma");}
+    }
+  },[account,data]);
 
   useEffect(()=>{(async()=>{
     let idx=await sGet("plan:index",null);
@@ -981,6 +997,25 @@ export default function App(){
   setActiveLang((screen==="ma"&&session?.name)
     ?((data?.stammdaten?.mitarbeiter.find(m=>m.name===session.name)?.sprache)||ui.lang||"de")
     :(ui.lang||"de"));
+
+  // Connecté via un compte, mais AUCUNE donnée en base → import (Disposition) ou patienter (Mitarbeiter)
+  if(account&&!data)
+    return(<div className="app-bg"><style>{css}</style>
+      <div style={{minHeight:"100svh",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:14,padding:24,textAlign:"center",fontFamily:"Inter, sans-serif"}}>
+        <div style={{fontWeight:900,fontSize:20}}>Noch keine Daten</div>
+        {account.role==="disposition"?<>
+          <div style={{color:"#7E8B9C",maxWidth:340,fontSize:14,lineHeight:1.5}}>Bitte einen Einsatzplan importieren, um zu starten.</div>
+          <button className="btn-prim" style={{maxWidth:240}} onClick={()=>fileRef.current.click()}>{tt("Excel importieren")}</button>
+        </>:<div style={{color:"#7E8B9C",maxWidth:340,fontSize:14,lineHeight:1.5}}>Dein Plan ist noch nicht verfügbar. Bitte später erneut versuchen.</div>}
+        {onSignOut&&<button className="linkbtn" onClick={onSignOut}>{tt("Abmelden")}</button>}
+      </div>
+      <input ref={fileRef} type="file" accept=".xlsx" style={{display:"none"}} onChange={(e)=>{if(e.target.files[0])loadFile(e.target.files[0]);e.target.value="";}}/>
+    </div>);
+  // Auto-connexion en cours (données présentes, session en attribution)
+  if(account&&!session)
+    return(<div className="app-bg"><style>{css}</style>
+      <div style={{minHeight:"100svh",display:"flex",alignItems:"center",justifyContent:"center",color:"#8894A2",fontFamily:"Inter, sans-serif"}}>Lädt …</div></div>);
+
   return(<div className="app-bg"><style>{css}</style>
     {screen==="landing"&&<Login data={data} ui={ui} setUi={setUi} onFile={()=>fileRef.current.click()} onDemo={useDemo} onSharePoint={importSharePoint}
       onDispo={(pin,role)=>{const p=String(pin||"");if(!p)return "Bitte PIN eingeben.";
@@ -997,9 +1032,9 @@ export default function App(){
     {screen==="dispo"&&data&&<Dispo {...shared} drole={session?.drole||"master"}
       updateWeek={updateWeek} addWeek={addWeek} copyWeek={copyWeek}
       onExport={()=>{exportWorkbook(data);toast(tt("Excel exportiert"));}} onImport={()=>fileRef.current.click()}
-      onHome={()=>{setScreen("landing");setSession(null);}}/>}
+      onHome={()=>{if(onSignOut)onSignOut();else{setScreen("landing");setSession(null);}}}/>}
     {screen==="ma"&&data&&<MA {...shared} name={session.name}
-      onHome={()=>{setScreen("landing");setSession(null);}}/>}
+      onHome={()=>{if(onSignOut)onSignOut();else{setScreen("landing");setSession(null);}}}/>}
     <input ref={fileRef} type="file" accept=".xlsx" style={{display:"none"}}
       onChange={(e)=>{if(e.target.files[0])loadFile(e.target.files[0]);e.target.value="";}}/>
     <div className="toasts">{toasts.map(t=><div key={t.id} className={"toast "+t.type}>{t.msg}</div>)}</div>
