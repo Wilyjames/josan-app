@@ -185,7 +185,9 @@ textarea.inp{resize:vertical}
 .bt{flex:1;height:18px;background:${C.lineSoft};border-radius:6px;overflow:hidden}
 .bf{height:100%;border-radius:6px;transition:width .3s}
 .bv{font-size:12px;color:${C.slate};font-weight:700;width:100px;text-align:right;font-variant-numeric:tabular-nums}
-.table-scroll{overflow-x:auto}
+/* Tableaux bornés : hauteur max + défilement interne + en-tête collant (lisible quand c'est long) */
+.table-scroll{overflow:auto;max-height:62vh}
+.table-scroll thead th{position:sticky;top:0;z-index:2;background:#fff;border-bottom:none;box-shadow:inset 0 -2px 0 ${C.prim}}
 td.r,th.r{white-space:nowrap}
 .tbl{width:100%;border-collapse:collapse;font-size:13px}
 .tbl th{text-align:left;font-size:10.5px;color:${C.slate};text-transform:uppercase;letter-spacing:.5px;padding:7px 8px;border-bottom:2px solid ${C.prim};white-space:nowrap}
@@ -365,6 +367,8 @@ td.r,th.r{white-space:nowrap}
 @media print{
  .no-print,.side,.mainbar,.toasts{display:none!important}
  .shell{display:block}.content{padding:0;max-width:none}
+ .table-scroll{max-height:none!important;overflow:visible!important}
+ .table-scroll thead th{position:static!important}
  .app-bg{background:#fff}
  .print-title{display:block;font-size:16px;font-weight:900;margin-bottom:12px}
  .bcard{box-shadow:none;border:1px solid #bbb;break-inside:avoid}
@@ -574,6 +578,7 @@ html{scrollbar-width:thin;scrollbar-color:#C6CDD6 transparent}
 .lbl{font-size:10.5px;letter-spacing:.6px}
 /* — Tabellen — */
 .tbl th{font-size:9.5px;letter-spacing:.8px;border-bottom:2px solid rgba(194,154,75,.35)}
+[data-theme=dark] .table-scroll thead th{background:#1B222D;box-shadow:inset 0 -2px 0 rgba(194,154,75,.4)}
 .tbl td{padding:9px 10px}
 .tbl tbody tr{transition:background .12s}
 .tbl tbody tr:hover td{background:rgba(194,154,75,.05)}
@@ -888,7 +893,8 @@ img,svg,canvas,video{max-width:100%;height:auto}
  .lg-kpis{flex-wrap:wrap;gap:8px 16px}
  .lg-form{padding:24px 18px}
  .mode-badge,.mode-badge.team{max-width:100%;white-space:normal;height:auto;line-height:1.4}
- .table-scroll,.matrix-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+ .matrix-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+ .table-scroll{overflow:auto;-webkit-overflow-scrolling:touch;max-width:100%;max-height:70vh}
  .content{overflow-x:hidden}
 }
 @media(max-width:540px){
