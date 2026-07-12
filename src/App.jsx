@@ -1128,7 +1128,7 @@ function Dispo(props){
         <div className="mainbar-tools no-print">
           <button className="mbt" title={tt("Hell / Dunkel")} onClick={()=>setUi({...ui,theme:ui.theme==="dunkel"?"hell":"dunkel"})}>{ui.theme==="dunkel"?"☀️":"🌙"}</button>
           <select className="mbt-lang" value={ui.lang||"de"} title={tt("Sprache / Language")} onChange={e=>setUi({...ui,lang:e.target.value})}>{LANGS.map(([k,l])=><option key={k} value={k}>{l}</option>)}</select>
-          <button className="mbt" title={tt("Abmelden")} onClick={onHome}>⏻</button>
+          <button className="mbt" title={tt("Abmelden")} onClick={onHome}>{I.logout}</button>
         </div>
       </header>
       <div className="content">
