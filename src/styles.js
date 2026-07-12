@@ -315,8 +315,8 @@ td.r,th.r{white-space:nowrap}
 .st-chip.abgelehnt{background:${C.redSoft};color:${C.red}}
 .prof-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid ${C.lineSoft};font-size:13.5px}
 .prof-row span{color:${C.slate};font-weight:600}
-.modal-bg{position:fixed;inset:0;background:rgba(16,19,25,.55);display:flex;align-items:flex-end;justify-content:center;z-index:50;backdrop-filter:blur(3px)}
-.modal{background:#fff;border-radius:22px 22px 0 0;width:100%;max-width:520px;max-height:88vh;overflow:auto;animation:up .18s ease}
+.modal-bg{position:fixed;inset:0;background:rgba(16,19,25,.55);display:flex;align-items:center;justify-content:center;z-index:50;backdrop-filter:blur(3px);padding:14px;box-sizing:border-box}
+.modal{background:#fff;border-radius:22px;width:100%;max-width:520px;max-height:92vh;overflow:auto;animation:flIn .26s cubic-bezier(.2,.9,.3,1.15)}
 @keyframes up{from{transform:translateY(30px);opacity:.6}to{transform:none;opacity:1}}
 .modal-h{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid ${C.lineSoft};font-size:16px}
 .modal-x{margin-left:auto;background:none;border:none;font-size:24px;color:${C.slate};line-height:1}
@@ -425,7 +425,7 @@ td.r,th.r{white-space:nowrap}
 .mc-sakra{margin-top:6px;background:#FFF3CF;color:#7a5f12;font-size:12px;font-weight:700;padding:6px 10px;border-radius:9px}
 .mc-sakra.self{background:linear-gradient(135deg,${C.primDeep},${C.prim});color:#fff}
 .m-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:16px}
-@media(max-width:980px){.msgs-layout{grid-template-columns:1fr}.ed-line2{padding-left:0;flex-wrap:wrap}.lohn-form{grid-template-columns:1fr 1fr}}
+@media(max-width:980px){.ed-line2{padding-left:0;flex-wrap:wrap}.lohn-form{grid-template-columns:1fr 1fr}}
 
 .psa-row{display:grid;grid-template-columns:150px 1fr 1fr;gap:10px;margin-bottom:12px;align-items:start}
 .psa-fn{font-weight:900;font-size:12px;color:${C.ink};padding-top:8px}
@@ -571,7 +571,7 @@ html{scrollbar-width:thin;scrollbar-color:#C6CDD6 transparent}
 .mode-badge{border-radius:999px}
 /* — Modals: Premium-Hero wie Erst-Login — */
 .modal-bg{backdrop-filter:blur(7px);background:rgba(10,15,24,.58)}
-.modal{border-radius:24px 24px 0 0;box-shadow:0 -10px 60px rgba(8,14,24,.5);animation:flIn .32s cubic-bezier(.2,.9,.3,1.15)}
+.modal{border-radius:24px;box-shadow:0 30px 80px rgba(8,14,24,.55);animation:flIn .3s cubic-bezier(.2,.9,.3,1.15)}
 .modal-h{background:var(--navy);color:#fff;padding:20px 22px;border-bottom:none;position:relative;overflow:hidden;font-size:16.5px}
 .modal-h:before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;right:-70px;top:-110px;background:radial-gradient(circle,rgba(194,154,75,.30),transparent 70%)}
 .modal-h:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2.5px;background:var(--gold)}
@@ -900,5 +900,58 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .pause-in{width:82px!important;flex:0 0 auto;text-align:center}
 .pause-lbl{font-size:12.5px;font-weight:800;color:#5B6B82}
 [data-theme=dark] .pause-lbl{color:#AEB9C6}
+
+/* ===== V18 · Größere Nachrichten-Box + Bearbeiten/Löschen (30 Min) ===== */
+.chat-input.big{flex-direction:column;align-items:stretch;gap:8px}
+.chat-ta{width:100%;min-height:82px;max-height:220px;resize:vertical;line-height:1.45;font-family:inherit;box-sizing:border-box}
+.chat-send-row{display:flex;align-items:center;gap:8px}
+.chat-send-row .tsel{flex:0 0 auto;width:auto;min-width:118px;max-width:190px}
+.chat-send-row .sendbtn{margin-left:auto}
+.ist-form.ed{display:flex;align-items:flex-start;gap:6px;flex-wrap:wrap;width:100%}
+.chat-ta-ed{width:100%;min-width:180px;min-height:54px;max-height:170px;resize:vertical;line-height:1.4;font-family:inherit;box-sizing:border-box}
+.bub .linkbtn.del{color:#E1616A}
+.bub.me .linkbtn{color:rgba(255,255,255,.94)}
+.bub.me .linkbtn.del{color:#FFD9DC}
+.msg-editbar{display:inline-flex;gap:8px;align-items:center}
+.chat-note{font-size:10.5px;font-weight:700;color:${C.slate};opacity:.85;margin-top:6px;display:flex;align-items:center;gap:5px}
+[data-theme=dark] .chat-ta,[data-theme=dark] .chat-ta-ed{background:rgba(20,26,35,.92);color:#E7EAF0;border-color:rgba(194,154,75,.3)}
+[data-theme=dark] .chat-note{color:#9aa6b4}
+
+/* ===== V19 · Mitteilungen mobil (Master-Detail) ===== */
+.msg-back{display:none;align-items:center;justify-content:center;width:34px;height:34px;margin-right:2px;border:none;background:${C.paper};border-radius:10px;font-size:22px;font-weight:800;color:${C.prim};cursor:pointer;font-family:inherit;flex:0 0 auto;line-height:1;padding:0}
+.msg-back:active{transform:scale(.92)}
+@media(max-width:820px){
+ .msgs-layout{grid-template-columns:1fr}
+ .msgs-layout.m-list .msg-thread{display:none}
+ .msgs-layout.m-thread .msgs-list{display:none}
+ .msg-back{display:inline-flex}
+ .msg-thread{min-height:auto;padding:10px}
+ .bubbles{max-height:64vh}
+ .msgs-list{max-height:none}
+ .msg-toolbar{gap:5px}
+ .thread-head{padding:9px 8px}
+}
+[data-theme=dark] .msg-back{background:rgba(24,30,40,.9);color:#E7CE8E}
+
+/* ===== V20 · Filet de sécurité responsive (tous les onglets) ===== */
+@media(max-width:820px){
+ .content table{min-width:0}
+ .table-scroll,.matrix-scroll,.tblwrap,.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+ .kpis,.kpis.big{gap:10px}
+ .sec-b{overflow-x:hidden}
+ .toolbar,.rowbtns,.fin-form,.mat-msg,.addr-row,.hinweis-row,.plan-toolbar,.edday-h,.wa-head,.antr-btns,.lg-src,.filters,.mp{flex-wrap:wrap}
+ .inp,select.inp,textarea.inp,.tsel{max-width:100%}
+ h1,h2,h3,.mainbar-t,.sec-h,.gh-v{overflow-wrap:break-word;word-break:break-word}
+ .modal,.fl-card{max-width:100%}
+ .antr-btns.four,.antr-btns{grid-template-columns:repeat(2,1fr)}
+ .antrag-row{flex-wrap:wrap}
+ .antrag-btns{flex:1 1 100%;justify-content:flex-end;margin-top:6px}
+ .antrag-btns .ok,.antrag-btns .no{flex:0 0 auto}
+}
+@media(max-width:540px){
+ .kpis,.kpis.big{grid-template-columns:1fr 1fr}
+ .antr-btns.four,.antr-btns{grid-template-columns:1fr 1fr}
+ .chat-send-row .tsel{min-width:96px}
+}
 
 `;

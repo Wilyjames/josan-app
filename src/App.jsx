@@ -1794,6 +1794,7 @@ function MsgsView({data,msgs,setMsgs,toast,topics,drole,brett,setBrett,brettAck}
   const[q,setQ]=useState("");
   const[fTopic,setFTopic]=useState("");
   const[brettOpen,setBrettOpen]=useState(false);
+  const[mobV,setMobV]=useState("list");
   const endRef=useRef();
   const visF=(m)=>vis(m)&&(!fTopic||msgTopic(m)===fTopic);
   const unreadOf=(id)=>msgs.filter(m=>m.maId===id&&m.from==="ma"&&!m.rd&&visF(m)).length;
@@ -1848,11 +1849,11 @@ function MsgsView({data,msgs,setMsgs,toast,topics,drole,brett,setBrett,brettAck}
         return(<div key={b.id} className="warnrow" style={{borderLeftColor:C.prim}}>📌 {b.text}
           <span className="fns" style={{marginLeft:8}}>{acks}/{data.stammdaten.mitarbeiter.length} gelesen</span>
           <button className="edp-del" style={{float:"right"}} onClick={()=>setBrett((brett||[]).filter(x=>x.id!==b.id))}>×</button></div>);})}</div>}
-    <div className="msgs-layout">
+    <div className={"msgs-layout m-"+mobV}>
     <div className="msgs-list">
       <input className="inp msearch" placeholder={tt("🔎 Mitarbeiter suchen …")} value={q} onChange={e=>setQ(e.target.value)}/>
       {list.map(({m,u,last})=>(
-        <button key={m.id} className={"msgs-item"+(sel===m.id?" on":"")} onClick={()=>setSel(m.id)}>
+        <button key={m.id} className={"msgs-item"+(sel===m.id?" on":"")} onClick={()=>{setSel(m.id);setMobV("thread");}}>
           <Avatar id={m.id} name={m.name} size={36}/>
           <span className="mi-body"><b>{m.name}{u>0?" •":""}</b>
             <em>{last?(last.from==="dispo"?"Du: ":"")+last.text.slice(0,34):"— noch keine Nachrichten —"}</em></span>
@@ -1865,6 +1866,7 @@ function MsgsView({data,msgs,setMsgs,toast,topics,drole,brett,setBrett,brettAck}
     </div>
     <div className="msg-thread">
       <div className="thread-head">
+        <button className="msg-back" onClick={()=>setMobV("list")} aria-label={tt("Zurück zur Liste")}>‹</button>
         {selMa&&<><Avatar id={selMa.id} name={selMa.name} size={30}/>
           <b>{selMa.name}</b><span className="fns">{selMa.tel?"+"+selMa.tel:"kein Telefon"}</span>
           <span className="grow"/>
@@ -1879,21 +1881,27 @@ function MsgsView({data,msgs,setMsgs,toast,topics,drole,brett,setBrett,brettAck}
           <div className={"bub"+(mine?" me":"")}>
           <div className="bub-who">{mine?(m.von||"Disposition"):m.name}</div>
           {editId===m.id
-            ?<span className="ist-form"><input className="inp cell" style={{minWidth:200}} value={editTxt} onChange={e=>setEditTxt(e.target.value)}/>
-              <button className="linkbtn" onClick={()=>{setMsgs(msgs.map(x=>x.id===m.id?{...x,text:editTxt,edit:new Date().toISOString()}:x));setEditId(null);}}>OK</button></span>
-            :<div className="bub-t">{m.text}{m.edit&&<i className="fns" style={{fontSize:9}}> (bearbeitet)</i>}</div>}
+            ?<span className="ist-form ed"><textarea className="inp cell chat-ta-ed" rows={2} value={editTxt} onChange={e=>setEditTxt(e.target.value)}/>
+              <button className="linkbtn" onClick={()=>{const t=clean(editTxt);if(!t)return;setMsgs(msgs.map(x=>x.id===m.id?{...x,text:t,edit:new Date().toISOString()}:x));setEditId(null);}}>OK</button>
+              <button className="linkbtn" onClick={()=>setEditId(null)}>✕</button></span>
+            :<div className="bub-t">{m.text}{m.edit&&<i className="fns" style={{fontSize:9}}> ({tt("bearbeitet")})</i>}</div>}
           <div className="bub-m"><i className="topic-chip" style={{background:TOPIC_C[msgTopic(m)]}}>{TOPICS[msgTopic(m)]}</i>{new Date(m.ts).toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"})}
-            {frisch&&editId!==m.id&&<button className="linkbtn" style={{marginLeft:8,fontSize:10}} onClick={()=>{setEditId(m.id);setEditTxt(m.text);}}>✎ bearbeiten</button>}</div>
+            {frisch&&editId!==m.id&&<span className="msg-editbar"><button className="linkbtn" style={{marginLeft:8,fontSize:10}} onClick={()=>{setEditId(m.id);setEditTxt(m.text);}}>✎ {tt("bearbeiten")}</button>
+              <button className="linkbtn del" style={{fontSize:10}} onClick={()=>{if(confirm(tt("Diese Nachricht löschen?")))setMsgs(msgs.filter(x=>x.id!==m.id));}}>🗑 {tt("löschen")}</button></span>}</div>
           </div></React.Fragment>);}):<Empty>Noch keine Nachrichten — schreib die erste.</Empty>}
         <div ref={endRef}/>
       </div>
-      <div className="chat-input no-print">
-        {allowed.length>1&&<select className="inp tsel" value={topic} onChange={e=>setTopic(e.target.value)}>
-          {allowed.map(t=><option key={t} value={t}>{TOPICS[t]}</option>)}</select>}
-        <input className="inp" placeholder={`Mitteilung (${TOPICS[topic]}) an den Mitarbeiter …`} value={txt}
-          onChange={e=>setTxt(e.target.value)} onKeyDown={e=>e.key==="Enter"&&send()}/>
-        <button className="btn-prim sendbtn" onClick={send}>{I.send}</button>
+      <div className="chat-input big no-print">
+        <textarea className="inp chat-ta" rows={3} placeholder={`Mitteilung (${TOPICS[topic]}) an den Mitarbeiter …`} value={txt}
+          onChange={e=>setTxt(e.target.value)} onKeyDown={e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send();}}}/>
+        <div className="chat-send-row">
+          {allowed.length>1&&<select className="inp tsel" value={topic} onChange={e=>setTopic(e.target.value)}>
+            {allowed.map(t=><option key={t} value={t}>{TOPICS[t]}</option>)}</select>}
+          <span className="grow"/>
+          <button className="btn-prim sendbtn" onClick={send}>{I.send}</button>
+        </div>
       </div>
+      <div className="chat-note">✎ {tt("Eigene Nachrichten kannst du 30 Minuten lang bearbeiten oder löschen.")}</div>
     </div>
     </div>
   </div>);
@@ -3516,6 +3524,12 @@ function MaChat({data,name,me,msgs,setMsgs,toast,brett,brettAck,setBrettAck}){
   const sendDispo=()=>{const t=clean(txt);if(!t||!me)return;
     setMsgs([...msgs,{id:uid(),maId:me.id,name,from:"ma",topic:dtopic,text:t,ts:new Date().toISOString(),rd:false,rm:true}]);
     setTxt("");toast(`Gesendet (${TOPICS[dtopic]}) — die zuständige Stelle sieht es sofort`);};
+  const saveTeamEdit=async(id)=>{const t=clean(edT);if(!t||!chatKey)return;
+    const list=await sGet(chatKey,[]);const nl=list.map(x=>x.id===id?{...x,text:t,edit:new Date().toISOString()}:x);
+    await sSet(chatKey,nl);setChat(nl);setEdD(null);};
+  const delTeam=async(id)=>{if(!chatKey||!confirm(tt("Diese Nachricht löschen?")))return;
+    const list=await sGet(chatKey,[]);const nl=list.filter(x=>x.id!==id);
+    await sSet(chatKey,nl);setChat(nl);setEdD(null);};
   const thread=msgs.filter(m=>m.maId===me?.id).sort((a,b)=>a.ts.localeCompare(b.ts));
   return(<div className="chatwrap">
     <div className="seg2 wide">
@@ -3537,16 +3551,24 @@ function MaChat({data,name,me,msgs,setMsgs,toast,brett,brettAck,setBrettAck}){
             return<span key={n} className="team-pill"><Avatar id={m?.id} name={n} size={22}/><em>{n.split(" ")[0]}</em></span>;})}
           {members.length<=1&&<span className="fns">Diese Woche bist nur du eingeplant.</span>}</div>
         <div className="bubbles">
-          {chat.length?chat.map(m=>(<div key={m.id} className={"bub"+(m.name===name?" me":"")}>
-            {m.name!==name&&<div className="bub-n"><Avatar id={m.maId} name={m.name} size={20}/>{m.name}</div>}
-            <div className="bub-t">{m.text}</div>
-            <div className="bub-m">{new Date(m.ts).toLocaleString("de-DE",{weekday:"short",hour:"2-digit",minute:"2-digit"})}</div>
-          </div>)):<Empty>Noch keine Nachrichten im Team dieser Woche — schreib die erste! 👋</Empty>}
+          {chat.length?chat.map(m=>{const mine=m.name===name;const frisch=mine&&(new Date()-new Date(m.ts))<30*60000;
+            return(<div key={m.id} className={"bub"+(mine?" me":"")}>
+            {!mine&&<div className="bub-n"><Avatar id={m.maId} name={m.name} size={20}/>{m.name}</div>}
+            {edD===m.id
+              ?<span className="ist-form ed"><textarea className="inp cell chat-ta-ed" rows={2} value={edT} onChange={e=>setEdT(e.target.value)}/>
+                <button className="linkbtn" onClick={()=>saveTeamEdit(m.id)}>OK</button>
+                <button className="linkbtn" onClick={()=>setEdD(null)}>✕</button></span>
+              :<div className="bub-t">{m.text}{m.edit&&<i className="fns" style={{fontSize:9}}> ({tt("bearbeitet")})</i>}</div>}
+            <div className="bub-m">{new Date(m.ts).toLocaleString("de-DE",{weekday:"short",hour:"2-digit",minute:"2-digit"})}
+              {frisch&&edD!==m.id&&<span className="msg-editbar"><button className="linkbtn" style={{marginLeft:8,fontSize:10}} onClick={()=>{setEdD(m.id);setEdT(m.text);}}>✎</button>
+                <button className="linkbtn del" style={{fontSize:10}} onClick={()=>delTeam(m.id)}>🗑</button></span>}</div>
+          </div>);}):<Empty>Noch keine Nachrichten im Team dieser Woche — schreib die erste! 👋</Empty>}
           <div ref={endRef}/></div>
-        <div className="chat-input">
-          <input className="inp" placeholder={`Nachricht an dein Wochen-Team (${members.length}) …`} value={txt}
-            onChange={e=>setTxt(e.target.value)} onKeyDown={e=>e.key==="Enter"&&sendTeam()}/>
-          <button className="btn-prim sendbtn" onClick={sendTeam}>{I.send}</button></div>
+        <div className="chat-input big">
+          <textarea className="inp chat-ta" rows={3} placeholder={`Nachricht an dein Wochen-Team (${members.length}) …`} value={txt}
+            onChange={e=>setTxt(e.target.value)} onKeyDown={e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendTeam();}}}/>
+          <div className="chat-send-row"><span className="grow"/><button className="btn-prim sendbtn" onClick={sendTeam}>{I.send}</button></div></div>
+        <div className="chat-note">✎ {tt("Eigene Nachrichten kannst du 30 Minuten lang bearbeiten oder löschen.")}</div>
         <div className="hint">Sichtbar für alle, die diese Woche eingeplant sind. Nächste Woche startet automatisch ein neuer Team-Chat mit der neuen Besetzung.</div>
        </>)}
     </>):(<>
@@ -3555,19 +3577,24 @@ function MaChat({data,name,me,msgs,setMsgs,toast,brett,brettAck,setBrettAck}){
           const frisch=mine&&(new Date()-new Date(m.ts))<30*60000;
           return(<div key={m.id} className={"bub"+(mine?" me":"")}>
           {edD===m.id
-            ?<span className="ist-form"><input className="inp cell" style={{minWidth:180}} value={edT} onChange={e=>setEdT(e.target.value)}/>
-              <button className="linkbtn" onClick={()=>{setMsgs(msgs.map(x=>x.id===m.id?{...x,text:edT,edit:new Date().toISOString()}:x));setEdD(null);}}>OK</button></span>
-            :<div className="bub-t">{m.text}{m.edit&&<i className="fns" style={{fontSize:9}}> (bearbeitet)</i>}</div>}
+            ?<span className="ist-form ed"><textarea className="inp cell chat-ta-ed" rows={2} value={edT} onChange={e=>setEdT(e.target.value)}/>
+              <button className="linkbtn" onClick={()=>{const t=clean(edT);if(!t)return;setMsgs(msgs.map(x=>x.id===m.id?{...x,text:t,edit:new Date().toISOString()}:x));setEdD(null);}}>OK</button>
+              <button className="linkbtn" onClick={()=>setEdD(null)}>✕</button></span>
+            :<div className="bub-t">{m.text}{m.edit&&<i className="fns" style={{fontSize:9}}> ({tt("bearbeitet")})</i>}</div>}
           <div className="bub-m">{m.from==="dispo"?"Disposition · ":""}<i className="topic-chip" style={{background:TOPIC_C[msgTopic(m)]}}>{TOPICS[msgTopic(m)]}</i>{new Date(m.ts).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}
-            {frisch&&edD!==m.id&&<button className="linkbtn" style={{marginLeft:8,fontSize:10}} onClick={()=>{setEdD(m.id);setEdT(m.text);}}>✎</button>}</div>
+            {frisch&&edD!==m.id&&<span className="msg-editbar"><button className="linkbtn" style={{marginLeft:8,fontSize:10}} onClick={()=>{setEdD(m.id);setEdT(m.text);}}>✎</button>
+              <button className="linkbtn del" style={{fontSize:10}} onClick={()=>{if(confirm(tt("Diese Nachricht löschen?")))setMsgs(msgs.filter(x=>x.id!==m.id));}}>🗑</button></span>}</div>
         </div>);}):<Empty>Noch keine Mitteilungen mit der Disposition.</Empty>}
         <div ref={endRef}/></div>
-      <div className="chat-input">
-        <select className="inp tsel" value={dtopic} onChange={e=>setDtopic(e.target.value)}>
-          {Object.keys(TOPICS).map(t=><option key={t} value={t}>{TOPICS[t]}</option>)}</select>
-        <input className="inp" placeholder={`Mitteilung (${TOPICS[dtopic]}) an die Disposition …`} value={txt}
-          onChange={e=>setTxt(e.target.value)} onKeyDown={e=>e.key==="Enter"&&sendDispo()}/>
-        <button className="btn-prim sendbtn" onClick={sendDispo}>{I.send}</button></div>
+      <div className="chat-input big">
+        <textarea className="inp chat-ta" rows={3} placeholder={`Mitteilung (${TOPICS[dtopic]}) an die Disposition …`} value={txt}
+          onChange={e=>setTxt(e.target.value)} onKeyDown={e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendDispo();}}}/>
+        <div className="chat-send-row">
+          <select className="inp tsel" value={dtopic} onChange={e=>setDtopic(e.target.value)}>
+            {Object.keys(TOPICS).map(t=><option key={t} value={t}>{TOPICS[t]}</option>)}</select>
+          <span className="grow"/>
+          <button className="btn-prim sendbtn" onClick={sendDispo}>{I.send}</button></div></div>
+      <div className="chat-note">✎ {tt("Eigene Nachrichten kannst du 30 Minuten lang bearbeiten oder löschen.")}</div>
       <div className="hint">Das Thema steuert, wer antwortet: Lohn → Lohnbüro · Kraftstoff → Kraftstoff-Verantwortlicher · Material → Materialverwaltung · Allgemein/Problem → Einsatzleitung.</div>
     </>)}
   </div>);
@@ -3785,7 +3812,7 @@ function AntragModal({typ,onClose,onSubmit,shifts}){
         <div className="row2"><div><label className="lbl">{tt("Von")}</label><input type="date" className="inp" value={von} onChange={e=>setVon(e.target.value)}/></div>
           <div><label className="lbl">{tt("Bis")}</label><input type="date" className="inp" value={bis} onChange={e=>setBis(e.target.value)}/></div></div>
         <label className="lbl">{tt("Anmerkung (optional)")}</label>
-        <input className="inp" value={detail} onChange={e=>setDetail(e.target.value)} placeholder={tt("z. B. Familienfeier")}/></>}
+        <textarea className="inp ta" rows={3} value={detail} onChange={e=>setDetail(e.target.value)} placeholder={tt("z. B. Familienfeier")}/></>}
       {typ==="krank"&&<>
         <div className="row2"><div><label className="lbl">Krank von</label><input type="date" className="inp" value={von} onChange={e=>setVon(e.target.value)}/></div>
           <div><label className="lbl">Bis (voraussichtlich)</label><input type="date" className="inp" value={bis} onChange={e=>setBis(e.target.value)}/></div></div>
@@ -3795,16 +3822,16 @@ function AntragModal({typ,onClose,onSubmit,shifts}){
             onChange={e=>setFname(e.target.files?.[0]?.name||"")}/></label>
         {fname&&<button type="button" className="linkbtn" style={{color:C.red}} onClick={()=>{if(fRef.current)fRef.current.value="";setFname("");}}>✕ Datei entfernen</button>}
         <label className="lbl">{tt("Anmerkung (optional)")}</label>
-        <input className="inp" value={detail} onChange={e=>setDetail(e.target.value)} placeholder={tt("z. B. Arzttermin Montag")}/>
+        <textarea className="inp ta" rows={3} value={detail} onChange={e=>setDetail(e.target.value)} placeholder={tt("z. B. Arzttermin Montag")}/>
         <div className="hint" style={{marginTop:8}}>Geht direkt an die Disposition. Nach Bestätigung wirst du im Plan automatisch als abwesend geführt. Die AU kannst du auch später nachreichen.</div></>}
       {typ==="gespraech"&&<>
         <label className="lbl">Thema / Wunschtermin</label>
-        <input className="inp" value={detail} onChange={e=>setDetail(e.target.value)} placeholder={tt("z. B. Gespräch über Einsatzgebiet, gern Di/Mi")}/></>}
+        <textarea className="inp ta" rows={3} value={detail} onChange={e=>setDetail(e.target.value)} placeholder={tt("z. B. Gespräch über Einsatzgebiet, gern Di/Mi")}/></>}
       {typ==="vorschuss"&&<>
         <label className="lbl">Betrag (€)</label>
         <input className="inp" type="number" value={betrag} onChange={e=>setBetrag(e.target.value)} placeholder={tt("z. B. 300")}/>
         <label className="lbl">{tt("Anmerkung (optional)")}</label>
-        <input className="inp" value={detail} onChange={e=>setDetail(e.target.value)}/></>}
+        <textarea className="inp ta" rows={3} value={detail} onChange={e=>setDetail(e.target.value)} placeholder={tt("Optional …")}/></>}
       {typ==="tausch"&&<>
         <label className="lbl">Welche Schicht?</label>
         <select className="inp" value={von} onChange={e=>setVon(e.target.value)}>
@@ -3812,7 +3839,7 @@ function AntragModal({typ,onClose,onSubmit,shifts}){
           {(shifts||[]).map((s,i)=>{const lbl=`${tt(DAYS_S[s.tag])} ${dateLabel(s.start)} · ${s.baustelle} (${s.funktion||"—"})`;
             return<option key={i} value={lbl}>{lbl}</option>;})}</select>
         <label className="lbl">Tausch-Wunsch (mit wem / warum)</label>
-        <input className="inp" value={detail} onChange={e=>setDetail(e.target.value)} placeholder={tt("z. B. mit Saad tauschen — Familientermin")}/>
+        <textarea className="inp ta" rows={3} value={detail} onChange={e=>setDetail(e.target.value)} placeholder={tt("z. B. mit Saad tauschen — Familientermin")}/>
         <div className="hint" style={{marginTop:8}}>Die Einsatzleitung entscheidet und trägt den Plan um — die Antwort siehst du hier unter „Anträge“.</div></>}
       <div className="m-actions">
         <button className="btn-ghost" onClick={onClose} disabled={busy}>{tt("Abbrechen")}</button>
