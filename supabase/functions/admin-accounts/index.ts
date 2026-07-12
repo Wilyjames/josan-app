@@ -41,7 +41,7 @@ Deno.serve(async (req) => {
     // 2) Vérifier qu'il est Master/Chefin
     const { data: prof } = await admin.from("profiles").select("role,drole").eq("id", u.user.id).maybeSingle();
     const isAdmin = prof?.role === "disposition" && (prof?.drole === "master" || prof?.drole === "chefin");
-    if (!isAdmin) return json({ error: "Keine Berechtigung" }, 403);
+    if (!isAdmin) return json({ error: `Keine Berechtigung (role=${prof?.role ?? "null"}, drole=${prof?.drole ?? "null"}, uid=${u.user.id})` }, 403);
 
     const body = await req.json().catch(() => ({}));
     const action = body.action as string;
