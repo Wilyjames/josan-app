@@ -10,7 +10,7 @@ import App from "./App.jsx";
 //  ?dev=ma&mid=<id>  → compte Mitarbeiter + données démo locales
 const dev = import.meta.env.DEV ? new URLSearchParams(location.search).get("dev") : null;
 let tree;
-if (dev === "dispo") tree = <App account={{ role: "disposition", drole: "master", __devDemo: true }} />;
+if (dev === "dispo") tree = <App account={{ role: "disposition", drole: "master", email: "master@josan.local", __devDemo: true }} />;
 else if (dev === "ma") tree = <App account={{ role: "mitarbeiter", mitarbeiter_id: new URLSearchParams(location.search).get("mid") || "", __devDemo: true }} />;
 else tree = <AuthGate />;
 

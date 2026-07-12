@@ -149,15 +149,27 @@ const DROLE_DESC={chefin:"voller Zugriff (wie Master)",einsatzleiter:"Cockpit ·
   statistiker:"Statistik & Gewinn-Cockpit · Übersichten · Bilanz (Lesen)",kraftstoff:"nur Kraftstoff-Auswertung",
   lohn:"Lohnabrechnungen & Stundenlöhne",material:"nur Material je Woche",
   lnb:"Leistungsnachweise prüfen & verwalten"};
+// Identité d'un accès Disposition (pour messagerie & Showroom) — clés par e-mail
+function emLow(e){return String(e||"").trim().toLowerCase();}
+function dpAvatarId(email){return "d:"+emLow(email);}       // clé photo réutilisant le mécanisme foto:
+function dispoName(email,dispoProfiles,konten){
+  const p=(dispoProfiles||{})[emLow(email)];
+  if(p&&p.name)return p.name;
+  const k=(konten||[]).find(x=>emLow(x.email)===emLow(email));
+  return (k&&(DROLE_LABEL[k.drole]||k.email))||email||"—";}
+function tsLabel(ts){try{const d=new Date(ts);const t=new Date();
+  const sameDay=d.toDateString()===t.toDateString();
+  const time=d.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"});
+  return sameDay?time:d.toLocaleDateString("de-DE",{day:"2-digit",month:"2-digit"})+" "+time;}catch{return "";}}
 const DISPO_ALLOW={
- master:["cockpit","monat","finanzen","plan","quartal","bilanz","fuel","material","ln","wa","msgs","antr","lohn","lohnmonat","loehne","speicher","stamm","konto"],
- chefin:["cockpit","monat","finanzen","plan","quartal","bilanz","fuel","material","ln","wa","msgs","antr","lohn","lohnmonat","loehne","speicher","stamm","konto"],
- einsatzleiter:["cockpit","plan","quartal","bilanz","wa","msgs","antr","konto"],
- statistiker:["monat","quartal","bilanz","finanzen","konto"],
- kraftstoff:["fuel","msgs","konto"],
- lohn:["lohnmonat","lohn","loehne","bilanz","monat","msgs","konto"],
- material:["material","msgs","konto"],
- lnb:["ln","speicher","msgs","konto"]};
+ master:["cockpit","monat","finanzen","plan","quartal","bilanz","fuel","material","ln","wa","msgs","antr","lohn","lohnmonat","loehne","speicher","stamm","konto","showroom"],
+ chefin:["cockpit","monat","finanzen","plan","quartal","bilanz","fuel","material","ln","wa","msgs","antr","lohn","lohnmonat","loehne","speicher","stamm","konto","showroom"],
+ einsatzleiter:["cockpit","plan","quartal","bilanz","wa","msgs","antr","konto","showroom"],
+ statistiker:["monat","quartal","bilanz","finanzen","konto","showroom"],
+ kraftstoff:["fuel","msgs","konto","showroom"],
+ lohn:["lohnmonat","lohn","loehne","bilanz","monat","msgs","konto","showroom"],
+ material:["material","msgs","konto","showroom"],
+ lnb:["ln","speicher","msgs","konto","showroom"]};
 const BILANZ_SECS={
  master:["01","02","03","04","05","06","07","08","09"],
  chefin:["01","02","03","04","05","06","07","08","09"],
@@ -719,7 +731,19 @@ function demoData(){
            {id:"dq2",maId:"teddy-noumsi",name:"Tauglichkeit",ablauf:isoDay(new Date(heute.getTime()+200*86400000))}],
    fuelwk:{[w0.tag]:{l:212,eur:424,km:2650,ts:iso2(heute)}},
    hinweise:{"0_0":"Zufahrt über Tor 3 — Schlüssel beim Fahrdienstleiter."},
-   conf:{[w1.tag+"_Daniel Hebinger"]:iso2(heute)}
+   conf:{[w1.tag+"_Daniel Hebinger"]:iso2(heute)},
+   dispoprofiles:{
+    "master@josan.local":{email:"master@josan.local",drole:"master",name:"Wilfrid"},
+    "annie@josan.app":{email:"annie@josan.app",drole:"chefin",name:"Annie",tel:"+49 151 2345678"},
+    "thierry@josan.app":{email:"thierry@josan.app",drole:"einsatzleiter",name:"Thierry",tel:"+49 160 1122334"},
+    "medard@josan.app":{email:"medard@josan.app",drole:"lohn",name:"Medard",tel:"+49 160 9988776"},
+    "leo.ln@josan.app":{email:"leo.ln@josan.app",drole:"lnb",name:"Leo"},
+    "leo.fuel@josan.app":{email:"leo.fuel@josan.app",drole:"kraftstoff",name:"Leo"}},
+   dispomsgs:[
+    {id:"dm-demo1",from:"thierry@josan.app",fromName:"Thierry",to:["master@josan.local"],cc:["annie@josan.app"],text:"Kannst du den Wochenplan für KW28 gegenprüfen? Danke!",ts:iso2(heute),readBy:["thierry@josan.app"]}],
+   showroom:[
+    {id:"sr-demo1",from:"annie@josan.app",fromName:"Annie",drole:"chefin",text:"Willkommen im neuen Showroom! Hier tauschen wir uns als ganzes Dispo-Team aus. 👋",ts:iso2(new Date(heute.getTime()-5400000)),pinned:true,replies:[]},
+    {id:"sr-demo2",from:"thierry@josan.app",fromName:"Thierry",drole:"einsatzleiter",text:"Wer kann Freitag früh die Baustelle Kaiserslautern übernehmen?",ts:iso2(new Date(heute.getTime()-1800000)),pinned:false,replies:[{id:"sr-r1",from:"medard@josan.app",fromName:"Medard",text:"Ich frage nach — melde mich gleich.",ts:iso2(new Date(heute.getTime()-900000))}]}]
   };
   return{weeks:[w0,w1,w2],demoStates,stammdaten:{verbrauch:8,preis:2,dispoPin:"2026",psa:{},
     rollen:{chefin:"1111",einsatzleiter:"2222",statistiker:"3333",lohn:"4444",kraftstoff:"5555",material:"6666",lnb:"7777"},
@@ -862,6 +886,9 @@ export default function App({account,onSignOut}={}){
   const[brettAck,setBrettAckS]=useState({});
   const[psaq,setPsaqS]=useState({});
   const[anwesen,setAnwesenS]=useState({});
+  const[dispoProfiles,setDispoProfilesS]=useState({}); // infos perso des accès Disposition (nom, tel, anniversaire) — partagé
+  const[dispoMsgs,setDispoMsgsS]=useState([]);          // messages directs Dispo ↔ Dispo (avec copie/CC)
+  const[showroom,setShowroomS]=useState([]);            // Showroom : fil d'échange commun de la Disposition
   const[ui,setUiS]=useState({theme:"hell",fs:"normal",lang:"de"});
   const[toasts,setToasts]=useState([]);
   const fileRef=useRef();const saveT=useRef({});
@@ -908,9 +935,10 @@ export default function App({account,onSignOut}={}){
     setLnStateS(S.ln||{});setIstS(S.ist||{});setVerfS(S.verf||{});setAnwesenS(S.anwesen||{});setPsaqS(S.psaq||{});
     setQualisS(S.qualis||[]);setFuelwkS(S.fuelwk||{});setHinweiseS(S.hinweise||{});setConfS(S.conf||{});
     setRechnregS(S.rechnreg||{stand:"",rows:[]});setFinS(normFin(S.finanzen||null));
+    setDispoProfilesS(S.dispoprofiles||{});setDispoMsgsS(S.dispomsgs||[]);setShowroomS(S.showroom||[]);
   },[account,data]);
 
-  useEffect(()=>{(async()=>{
+  useEffect(()=>{if(DEMO){setLoaded(true);return;}(async()=>{
     let idx=await sGet("plan:index",null);
     if((!idx||!idx.length)&&typeof window!=="undefined"&&window.__SEED__){
       try{const S=window.__SEED__;
@@ -945,16 +973,22 @@ export default function App({account,onSignOut}={}){
     setBrettAckS(await sGet("state:brettack",{}));
     setPsaqS(await sGet("state:psaq",{}));
     setAnwesenS(await sGet("state:anwesen",{}));
+    setDispoProfilesS(await sGet("state:dispoprofiles",{}));
+    setDispoMsgsS(await sGet("state:dispomsgs",[]));
+    setShowroomS(await sGet("state:showroom",[]));
     const u=await sGet("app:ui",{theme:"hell",fs:"normal"});setUiS(u);applyUi(u);
     setLoaded(true);})();},[]);
 
-  useEffect(()=>{if(!HAS_WS)return;
+  useEffect(()=>{if(!HAS_WS||DEMO)return;   // pas de sync temps réel en mode démo (sinon écrase les données de démonstration)
     const refresh=async()=>{
       setAntraegeS(await sGet("state:antraege",[]));
       setConfS(await sGet("state:conf",{}));
       setHinweiseS(await sGet("state:hinweise",{}));
       setMsgsS(await sGet("state:msgs",[]));
-      setLohnS(await sGet("state:lohn",[]));};
+      setLohnS(await sGet("state:lohn",[]));
+      setDispoMsgsS(await sGet("state:dispomsgs",[]));
+      setShowroomS(await sGet("state:showroom",[]));
+      setDispoProfilesS(await sGet("state:dispoprofiles",{}));};
     const t=setInterval(refresh,15000);                 // filet de sécurité
     const unsub=(window.storage&&window.storage.subscribe)?window.storage.subscribe(refresh):null; // temps réel instantané
     return()=>{clearInterval(t);if(unsub)unsub();};},[]);
@@ -978,6 +1012,9 @@ export default function App({account,onSignOut}={}){
   const setBrettAck=(v)=>{setBrettAckS(v);sSet("state:brettack",v);};
   const setPsaq=(v)=>{setPsaqS(v);sSet("state:psaq",v);};
   const setAnwesen=(v)=>{setAnwesenS(v);sSet("state:anwesen",v);};
+  const setDispoProfiles=(v)=>{setDispoProfilesS(v);sSet("state:dispoprofiles",v);};
+  const setDispoMsgs=(v)=>{setDispoMsgsS(v);sSet("state:dispomsgs",v);};
+  const setShowroom=(v)=>{setShowroomS(v);sSet("state:showroom",v);};
   const setUi=(v)=>{setUiS(v);applyUi(v);sSet("app:ui",v);};
   const persistAll=async(d)=>{await sSet("plan:index",d.weeks.map(w=>w.tag));
     for(const w of d.weeks)await sSet("plan:week:"+w.tag,packWeek(w));
@@ -1043,6 +1080,7 @@ export default function App({account,onSignOut}={}){
     setLnState(S.ln||{});setIst(S.ist||{});setVerf(S.verf||{});setAnwesen(S.anwesen||{});setPsaq(S.psaq||{});
     setQualis(S.qualis||[]);setFuelwk(S.fuelwk||{});setHinweise(S.hinweise||{});setConf(S.conf||{});
     setRechnreg(S.rechnreg||{stand:"",rows:[]});setFin(normFin(S.finanzen||null));
+    setDispoProfiles(S.dispoprofiles||{});setDispoMsgs(S.dispomsgs||[]);setShowroom(S.showroom||[]);
     toast("Demo geladen — alle Rollen & Szenarien aktiv (Rollen-PINs 1111–7777, Master 2026)");};
 
   if(!loaded)return<div className="boot"><style>{css}</style><div className="boot-in"><span className="dot"/>Josan Einsatzplanung lädt …</div></div>;
@@ -1101,6 +1139,8 @@ export default function App({account,onSignOut}={}){
     {screen==="dispo"&&viewAsMa&&data&&<MA {...shared} name={viewAsMa} viewAs
       onHome={()=>setViewAsMa(null)}/>}
     {screen==="dispo"&&!viewAsMa&&data&&<Dispo {...shared} drole={session?.drole||"master"} account={account}
+      dispoProfiles={dispoProfiles} setDispoProfiles={setDispoProfiles}
+      dispoMsgs={dispoMsgs} setDispoMsgs={setDispoMsgs} showroom={showroom} setShowroom={setShowroom}
       updateWeek={updateWeek} addWeek={addWeek} copyWeek={copyWeek}
       onExport={()=>{exportWorkbook(data);toast(tt("Excel exportiert"));}} onImport={()=>fileRef.current.click()}
       onViewAsMa={setViewAsMa}
@@ -1193,7 +1233,7 @@ const NAVG=[
  ["PLANUNG",[["plan","Wochenplan",I.plan],["quartal","Wochen-Übersicht",I.grid],["bilanz","Wochenbilanz",I.rows],["fuel","Kraftstoff",I.fuel],["material","Material",I.box],["ln","Leistungsnachweise",I.check]]],
  ["KOMMUNIKATION",[["wa","WhatsApp",I.send],["msgs","Mitteilungen",I.mail],["antr","Anträge",I.inbox]]],
  ["VERWALTUNG",[["lohn","Lohnabrechnungen",I.doc],["lohnmonat","Lohn-Monat",I.calc],["loehne","Stundenlöhne",I.wallet],["speicher","Speicher",I.grid],["stamm","Stammdaten",I.users]]],
- ["KONTO",[["konto","Mein Konto",I.user]]]];
+ ["TEAM",[["konto","Mein Konto",I.user],["showroom","Showroom",I.chat]]]];
 // Sélecteur de rôle en démo — menu déroulant raffiné (sections + icônes + avatars)
 function DemoRolePicker({value,label,icon,mitarbeiter,onPick}){
   const[open,setOpen]=useState(false);
@@ -1246,6 +1286,15 @@ function MaViewSwitch({list,onPick}){
 function Dispo(props){
   const{data,wi,setWi,antraege,msgs,onHome,drole,ui,setUi,onViewAsMa}=props;
   const[pwModal,setPwModal]=useState(false);
+  // Auto-inscription dans l'annuaire Dispo (partagé) : chaque accès apparaît pour la
+  // messagerie & le Showroom, même sans être Master. N'écrit que si absent / rôle changé.
+  useEffect(()=>{const em=emLow(props.account?.email);
+    if(!em||!props.setDispoProfiles)return;
+    const cur=(props.dispoProfiles||{})[em];
+    if(!cur||cur.drole!==drole){
+      props.setDispoProfiles({...(props.dispoProfiles||{}),[em]:{...(cur||{}),email:props.account.email,drole}});}
+  // eslint-disable-next-line
+  },[props.account?.email,drole,props.dispoProfiles]);
   const allow=DISPO_ALLOW[drole]||DISPO_ALLOW.master;
   const NAV=NAVG.map(([grp,items])=>[grp,items.filter(it=>allow.includes(it[0]))]).filter(g=>g[1].length);
   const[view,setView]=useState(allow[0]||"cockpit");
@@ -1320,7 +1369,12 @@ function Dispo(props){
         {view==="ln"&&<LNView {...props} week={week} drole={drole}/>}
         {view==="speicher"&&<SpeicherView {...props}/>}
         {view==="stamm"&&<Stammdaten {...props} onExport={props.onExport} onImport={props.onImport}/>}
-        {view==="konto"&&<KontoView account={props.account} drole={drole} data={data} toast={props.toast} demoOn={props.demoOn}/>}
+        {view==="konto"&&<KontoView account={props.account} drole={drole} data={data} toast={props.toast} demoOn={props.demoOn}
+          dispoProfiles={props.dispoProfiles} setDispoProfiles={props.setDispoProfiles}/>}
+        {view==="showroom"&&<ShowroomView account={props.account} drole={drole} toast={props.toast} demoOn={props.demoOn}
+          dispoProfiles={props.dispoProfiles} setDispoProfiles={props.setDispoProfiles}
+          dispoMsgs={props.dispoMsgs} setDispoMsgs={props.setDispoMsgs}
+          showroom={props.showroom} setShowroom={props.setShowroom}/>}
       </div>
     </main>
     {pwModal&&<PasswordModal onClose={()=>setPwModal(false)} toast={props.toast}/>}
@@ -3311,10 +3365,26 @@ async function demoAdmin(body,sd){
 // Ein Bereich wie das „Profil" beim Mitarbeiter. Jeder sieht seinen Zugang;
 // Master/Chefin vergeben & ändern hier die Rollen des Dispositions-Teams.
 // ================================================================
-function KontoView({account,drole,data,toast,demoOn}){
+function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfiles}){
   const isAdmin=drole==="master"||drole==="chefin";
   const sd=data?.stammdaten;
   const[pwOpen,setPwOpen]=useState(false);
+  // Infos perso de l'accès connecté (nom, tél, anniversaire, photo) — partagées au sein de la Dispo
+  const em=emLow(account?.email);
+  const myProfile=(dispoProfiles||{})[em]||{};
+  const[pName,setPName]=useState(myProfile.name||"");
+  const[pTel,setPTel]=useState(myProfile.tel||"");
+  const[pGeb,setPGeb]=useState(myProfile.geburtstag||"");
+  const[bump,setBump]=useState(0);
+  useEffect(()=>{const mp=(dispoProfiles||{})[em]||{};setPName(mp.name||"");setPTel(mp.tel||"");setPGeb(mp.geburtstag||"");
+    /* eslint-disable-next-line */},[em]);
+  const saveInfo=()=>{if(!em){toast&&toast(tt("Kein Konto"),"warn");return;}
+    setDispoProfiles&&setDispoProfiles({...(dispoProfiles||{}),[em]:{...(dispoProfiles||{})[em],email:account?.email,drole,name:pName.trim(),tel:pTel.trim(),geburtstag:pGeb}});
+    toast&&toast(tt("Gespeichert"));};
+  const upFoto=async(e)=>{const f=e.target.files?.[0];if(!f)return;
+    try{const d=await compressImage(f,256,0.85);await sSet("foto:"+dpAvatarId(em),d);FOTO[dpAvatarId(em)]=d;setBump(b=>b+1);toast&&toast(tt("Profilfoto gespeichert"));}
+    catch(_){toast&&toast(tt("Foto konnte nicht verarbeitet werden"),"err");}e.target.value="";};
+  const delFoto=async()=>{await sSet("foto:"+dpAvatarId(em),null);delete FOTO[dpAvatarId(em)];setBump(b=>b+1);toast&&toast(tt("Profilfoto entfernt"));};
   const[konten,setKonten]=useState(null);   // liste des comptes ; null = pas encore chargé
   const[busyK,setBusyK]=useState("");
   const[nrEmail,setNrEmail]=useState("");const[nrRole,setNrRole]=useState("einsatzleiter");
@@ -3346,16 +3416,29 @@ function KontoView({account,drole,data,toast,demoOn}){
 
   return(<div>
     <Sec n={DROLE_IC[drole]||"🔑"} t={tt("Mein Zugang")}
-      sub="Dein persönlicher Zugang zu dieser App. Die Rolle bestimmt, welche Bereiche du siehst — vergeben durch Administrator/Geschäftsführung.">
-      <div style={{display:"flex",flexDirection:"column",gap:12,maxWidth:520}}>
-        <div style={{display:"flex",alignItems:"center",gap:14,flexWrap:"wrap"}}>
-          <span style={{color:C.slate,minWidth:74,fontWeight:700}}>{tt("Rolle")}</span>
-          <span className="role-chip" style={{margin:0}}>{DROLE_IC[drole]||"🔑"} {tt(DROLE_LABEL[drole]||"Master")}</span></div>
-        <div style={{display:"flex",alignItems:"center",gap:14,flexWrap:"wrap"}}>
-          <span style={{color:C.slate,minWidth:74,fontWeight:700}}>E-Mail</span>
-          <b style={{wordBreak:"break-all"}}>{account?.email||(demoOn?"demo@josan.app":"—")}</b></div>
-        <div className="rowbtns" style={{marginTop:4}}>
-          <button className="btn-prim" style={{width:"auto"}} onClick={openPw}>🔑 {tt("Passwort ändern")}</button></div>
+      sub="Deine Infos sehen deine Kolleginnen und Kollegen der Disposition im Showroom und in Nachrichten. Die Rolle wird von Administrator/Geschäftsführung vergeben.">
+      <div style={{display:"flex",gap:18,flexWrap:"wrap",alignItems:"flex-start"}}>
+        <div style={{textAlign:"center"}} key={bump}>
+          <Avatar id={dpAvatarId(em)} name={pName||DROLE_LABEL[drole]||"?"} size={84}/>
+          <div className="rowbtns" style={{justifyContent:"center",marginTop:8}}>
+            <label className="btn-ghost filebtn sm">{I.camera}<span>{tt("Foto")}</span>
+              <input type="file" accept="image/*" style={{display:"none"}} onChange={upFoto}/></label></div>
+          {FOTO[dpAvatarId(em)]&&<button className="linkbtn" style={{color:C.red}} onClick={delFoto}>🗑 {tt("entfernen")}</button>}
+        </div>
+        <div style={{flex:"1 1 260px",display:"flex",flexDirection:"column",gap:10,minWidth:220}}>
+          <label className="lbl" style={{margin:0}}>{tt("Name")}<input className="inp" value={pName} onChange={e=>setPName(e.target.value)} placeholder={tt("Vor- und Nachname")}/></label>
+          <div style={{display:"flex",gap:10,flexWrap:"wrap"}}>
+            <label className="lbl" style={{flex:"1 1 130px",margin:0}}>{tt("Telefon")}<input className="inp" value={pTel} onChange={e=>setPTel(e.target.value)} placeholder="+49 …"/></label>
+            <label className="lbl" style={{flex:"1 1 130px",margin:0}}>{tt("Geburtstag")}<input className="inp" type="date" value={pGeb} onChange={e=>setPGeb(e.target.value)}/></label>
+          </div>
+          <div style={{display:"flex",alignItems:"center",gap:12,flexWrap:"wrap"}}>
+            <span className="role-chip" style={{margin:0}}>{DROLE_IC[drole]||"🔑"} {tt(DROLE_LABEL[drole]||"Master")}</span>
+            <span style={{color:C.slate,fontSize:13,wordBreak:"break-all"}}>{account?.email||(demoOn?"demo@josan.app":"—")}</span>
+          </div>
+          <div className="rowbtns" style={{marginTop:2}}>
+            <button className="btn-prim" style={{width:"auto"}} onClick={saveInfo}>{tt("Speichern")}</button>
+            <button className="btn-ghost" style={{width:"auto"}} onClick={openPw}>🔑 {tt("Passwort ändern")}</button></div>
+        </div>
       </div>
     </Sec>
 
@@ -3385,6 +3468,133 @@ function KontoView({account,drole,data,toast,demoOn}){
     </Sec>}
 
     {pwOpen&&<PasswordModal onClose={()=>setPwOpen(false)} toast={toast}/>}
+  </div>);
+}
+// ================================================================
+// SHOWROOM (Disposition) — EINE Verfassen-Box mit Empfängerauswahl:
+// ans ganze Team (öffentlich) ODER privat an Personen und/oder Funktionen (+CC).
+// Darunter: öffentlicher Team-Feed (angepinnt + Antworten) und privater Posteingang.
+// ================================================================
+function ShowroomView({account,drole,toast,dispoProfiles,dispoMsgs,setDispoMsgs,showroom,setShowroom}){
+  const isAdmin=drole==="master"||drole==="chefin";
+  const me=emLow(account?.email);
+  const meName=dispoName(account?.email,dispoProfiles,null);
+  const roster=Object.values(dispoProfiles||{}).filter(p=>p&&p.email&&emLow(p.email)!==me);
+  const roles=[...new Set(roster.map(p=>p.drole).filter(Boolean))];   // im Team vorhandene Funktionen
+  const nameOf=(e)=>dispoName(e,dispoProfiles,null);
+  const emailsOfRole=(r)=>roster.filter(p=>p.drole===r).map(p=>emLow(p.email));
+  const[view,setView]=useState("feed");                 // feed (öffentlich) | privat
+  const unreadDM=(dispoMsgs||[]).filter(m=>emLow(m.from)!==me&&[...(m.to||[]),...(m.cc||[])].map(emLow).includes(me)&&!(m.readBy||[]).map(emLow).includes(me)).length;
+
+  // -------- Verfassen : Empfänger = ganzes Team ODER Personen/Funktionen (privat) --------
+  const[team,setTeam]=useState(true);
+  const[toPeople,setToPeople]=useState([]);const[toRoles,setToRoles]=useState([]);const[cc,setCc]=useState([]);
+  const[txt,setTxt]=useState("");
+  const tog=(setter,list,v)=>setter(list.includes(v)?list.filter(x=>x!==v):[...list,v]);
+  const resolveTo=()=>{const s=new Set(toPeople);toRoles.forEach(r=>emailsOfRole(r).forEach(e=>s.add(e)));return [...s];};
+  const send=()=>{const t=txt.trim();if(!t)return toast&&toast(tt("Nachricht eingeben"),"warn");
+    if(!me)return toast&&toast(tt("Kein Konto"),"warn");
+    if(team){setShowroom([...(showroom||[]),{id:uid(),from:account.email,fromName:meName,drole,text:t,ts:new Date().toISOString(),pinned:false,replies:[]}]);
+      setTxt("");toast&&toast(tt("An das Team gesendet"));setView("feed");return;}
+    const tos=resolveTo();if(!tos.length)return toast&&toast(tt("Empfänger wählen"),"warn");
+    setDispoMsgs([...(dispoMsgs||[]),{id:uid(),from:account.email,fromName:meName,to:tos,cc:cc.filter(e=>!tos.includes(e)),text:t,ts:new Date().toISOString(),readBy:[me]}]);
+    setTxt("");setToPeople([]);setToRoles([]);setCc([]);toast&&toast(tt("Private Nachricht gesendet"));setView("privat");};
+  const recipientCount=team?0:resolveTo().length;
+
+  // -------- Feed (öffentlich) : anpinnen + antworten --------
+  const[replyOpen,setReplyOpen]=useState(null);const[replyTxt,setReplyTxt]=useState("");
+  const addReply=(pid)=>{const t=replyTxt.trim();if(!t)return;
+    setShowroom((showroom||[]).map(p=>p.id===pid?{...p,replies:[...(p.replies||[]),{id:uid(),from:account.email,fromName:meName,text:t,ts:new Date().toISOString()}]}:p));setReplyTxt("");setReplyOpen(null);};
+  const togglePin=(pid)=>setShowroom((showroom||[]).map(p=>p.id===pid?{...p,pinned:!p.pinned}:p));
+  const delPost=(pid)=>{if(confirm(tt("Beitrag wirklich löschen?")))setShowroom((showroom||[]).filter(p=>p.id!==pid));};
+  const canManage=(p)=>isAdmin||emLow(p.from)===me;
+  const clearFeed=()=>{if(confirm(tt("Alle nicht angepinnten Beiträge im Team-Feed löschen? Angepinnte Mitteilungen bleiben erhalten.")))
+    setShowroom((showroom||[]).filter(p=>p.pinned));};
+  const feed=[...(showroom||[])].sort((a,b)=>String(b.ts).localeCompare(String(a.ts)));
+  const pinned=feed.filter(p=>p.pinned);
+  const hasUnpinned=feed.some(p=>!p.pinned);
+  const PostCard=(p)=>(<div key={p.id} style={{display:"flex",gap:10,alignItems:"flex-start",padding:"12px 0",borderTop:`1px solid ${C.line}`}}>
+    <Avatar id={dpAvatarId(p.from)} name={p.fromName} size={36}/>
+    <div style={{flex:1,minWidth:0}}>
+      <div style={{display:"flex",alignItems:"baseline",gap:8,flexWrap:"wrap"}}>
+        <b style={{fontSize:13.5}}>{p.fromName||p.from}</b>
+        {p.drole&&<span style={{fontSize:10.5,color:C.slate}}>{DROLE_IC[p.drole]||""} {tt(DROLE_LABEL[p.drole]||"")}</span>}
+        <span style={{fontSize:11,color:C.slate,marginLeft:"auto"}}>{tsLabel(p.ts)}{p.pinned?" · 📌":""}</span></div>
+      <div style={{whiteSpace:"pre-wrap",fontSize:14,lineHeight:1.5,marginTop:3}}>{p.text}</div>
+      <div className="msg-editbar" style={{marginTop:6}}>
+        <button className="linkbtn" onClick={()=>{setReplyOpen(replyOpen===p.id?null:p.id);setReplyTxt("");}}>{tt("Antworten")}</button>
+        {canManage(p)&&<button className="linkbtn" onClick={()=>togglePin(p.id)}>{p.pinned?tt("Lösen"):tt("Anpinnen")}</button>}
+        {canManage(p)&&<button className="linkbtn del" style={{color:C.red}} onClick={()=>delPost(p.id)}>{tt("Löschen")}</button>}</div>
+      {(p.replies||[]).length>0&&<div style={{marginTop:8,paddingLeft:12,borderLeft:"2px solid rgba(120,132,150,.25)",display:"flex",flexDirection:"column",gap:8}}>
+        {p.replies.map(r=>(<div key={r.id} style={{display:"flex",gap:8,alignItems:"flex-start"}}>
+          <Avatar id={dpAvatarId(r.from)} name={r.fromName} size={26}/>
+          <div style={{flex:1,minWidth:0}}><div style={{display:"flex",gap:6,alignItems:"baseline",flexWrap:"wrap"}}><b style={{fontSize:12.5}}>{r.fromName||r.from}</b><span style={{fontSize:10.5,color:C.slate}}>{tsLabel(r.ts)}</span></div>
+            <div style={{whiteSpace:"pre-wrap",fontSize:13.5,lineHeight:1.45}}>{r.text}</div></div></div>))}</div>}
+      {replyOpen===p.id&&<div className="chat-send-row" style={{marginTop:8}}>
+        <input className="inp" placeholder={tt("Antwort schreiben …")} value={replyTxt} onChange={e=>setReplyTxt(e.target.value)} onKeyDown={e=>e.key==="Enter"&&addReply(p.id)}/>
+        <button className="btn-prim sendbtn" style={{width:"auto"}} onClick={()=>addReply(p.id)}>{tt("Senden")}</button></div>}
+    </div></div>);
+
+  // -------- Privat : Posteingang + als gelesen markieren --------
+  const inbox=(dispoMsgs||[]).filter(m=>{const all=[emLow(m.from),...(m.to||[]).map(emLow),...(m.cc||[]).map(emLow)];return all.includes(me);}).sort((a,b)=>String(b.ts).localeCompare(String(a.ts)));
+  useEffect(()=>{if(view!=="privat")return;
+    const upd=(dispoMsgs||[]).map(m=>{const rcpt=[...(m.to||[]),...(m.cc||[])].map(emLow);
+      return(emLow(m.from)!==me&&rcpt.includes(me)&&!(m.readBy||[]).map(emLow).includes(me))?{...m,readBy:[...(m.readBy||[]),me]}:m;});
+    if(upd.some((m,i)=>m!==(dispoMsgs||[])[i]))setDispoMsgs(upd);
+  /* eslint-disable-next-line */},[view]);
+
+  const ChipPerson=(p,list,setter)=>{const e=emLow(p.email);const dis=setter===setCc&&toPeople.includes(e);
+    return(<button key={e} disabled={dis} className={"chip-pick"+(list.includes(e)?" on":"")} onClick={()=>tog(setter,list,e)}>
+      <Avatar id={dpAvatarId(e)} name={nameOf(p.email)} size={20}/> {nameOf(p.email)}</button>);};
+
+  return(<div>
+    <Sec n="✍️" t="NEUE NACHRICHT" sub="Schreib dem ganzen Team (öffentlicher Showroom) oder privat an bestimmte Personen und/oder Funktionen — mit optionaler Kopie.">
+      <div style={{display:"flex",gap:8,marginBottom:12,flexWrap:"wrap"}}>
+        <button className={"chip-pick"+(team?" on":"")} onClick={()=>setTeam(true)}>🌐 {tt("Ganzes Team")}</button>
+        <button className={"chip-pick"+(!team?" on":"")} onClick={()=>setTeam(false)}>🔒 {tt("Privat auswählen")}</button>
+      </div>
+      {!team&&(roster.length===0
+        ?<div className="hint" style={{marginBottom:10}}>Noch keine weiteren Dispositions-Zugänge angemeldet. Sobald sich Kolleginnen/Kollegen einmal anmelden, erscheinen sie hier.</div>
+        :<div style={{marginBottom:10}}>
+          <div className="lbl" style={{marginBottom:4}}>{tt("An")} — {tt("Personen")}</div>
+          <div style={{display:"flex",flexWrap:"wrap",gap:8,marginBottom:10}}>{roster.map(p=>ChipPerson(p,toPeople,setToPeople))}</div>
+          {roles.length>0&&<><div className="lbl" style={{marginBottom:4}}>{tt("An")} — {tt("Funktionen")}</div>
+          <div style={{display:"flex",flexWrap:"wrap",gap:8,marginBottom:10}}>
+            {roles.map(r=><button key={r} className={"chip-pick"+(toRoles.includes(r)?" on":"")} onClick={()=>tog(setToRoles,toRoles,r)}>{DROLE_IC[r]||"•"} {tt(DROLE_LABEL[r]||r)}</button>)}</div></>}
+          <div className="lbl" style={{marginBottom:4}}>{tt("Kopie (CC)")}</div>
+          <div style={{display:"flex",flexWrap:"wrap",gap:8}}>{roster.map(p=>ChipPerson(p,cc,setCc))}</div>
+        </div>)}
+      <textarea className="inp chat-ta" placeholder={team?tt("Nachricht an das ganze Team …"):tt("Private Nachricht …")} value={txt} onChange={e=>setTxt(e.target.value)}/>
+      <div className="rowbtns" style={{marginTop:8,alignItems:"center"}}>
+        <button className="btn-prim" style={{width:"auto"}} onClick={send}>{team?"📢 "+tt("An das Team senden"):"🔒 "+tt("Privat senden")}</button>
+        {!team&&recipientCount>0&&<span className="hint" style={{margin:0}}>{recipientCount} {tt("Empfänger")}</span>}</div>
+    </Sec>
+
+    <div className="seg2" style={{margin:"4px 0 14px"}}>
+      <button className={view==="feed"?"on":""} onClick={()=>setView("feed")}>💬 {tt("Team-Feed")}</button>
+      <button className={view==="privat"?"on":""} onClick={()=>setView("privat")}>📥 {tt("Privat")}{unreadDM>0?" ("+unreadDM+")":""}</button></div>
+
+    {view==="feed"?<>
+      {pinned.length>0&&<Sec n="📌" t={tt("Angepinnte Mitteilungen")}>{pinned.map(PostCard)}</Sec>}
+      <Sec n="💬" t="TEAM-FEED" sub="Öffentlicher Austausch der ganzen Disposition — alle Zugänge sehen alles."
+        actions={isAdmin&&hasUnpinned?<button className="linkbtn" style={{color:C.red}} onClick={clearFeed}>🗑 {tt("Feed leeren")}</button>:null}>
+        {feed.length?<div className="feed-scroll">{feed.map(PostCard)}</div>:<Empty>Noch keine Beiträge — schreib den ersten!</Empty>}
+      </Sec>
+    </>:
+      <Sec n="📥" t="PRIVATE NACHRICHTEN" sub="Nachrichten, bei denen du Empfänger, in Kopie oder Absender bist.">
+        {inbox.length?<div className="feed-scroll">{inbox.map(m=>{const mine=emLow(m.from)===me;const unread=!mine&&!(m.readBy||[]).map(emLow).includes(me);
+          return(<div key={m.id} style={{padding:"11px 0",borderTop:`1px solid ${C.line}`}}>
+            <div style={{display:"flex",gap:9,alignItems:"flex-start"}}>
+              <Avatar id={dpAvatarId(m.from)} name={m.fromName} size={32}/>
+              <div style={{flex:1,minWidth:0}}>
+                <div style={{display:"flex",gap:8,alignItems:"baseline",flexWrap:"wrap"}}>
+                  <b style={{fontSize:13}}>{mine?tt("Du"):(m.fromName||m.from)}</b>
+                  <span style={{fontSize:11,color:C.slate,marginLeft:"auto"}}>{tsLabel(m.ts)}</span>
+                  {unread&&<span className="tab-badge" style={{position:"static"}}>{tt("neu")}</span>}</div>
+                <div style={{fontSize:11,color:C.slate,marginTop:1}}>{tt("An")}: {(m.to||[]).map(nameOf).join(", ")}{(m.cc||[]).length?" · CC: "+(m.cc||[]).map(nameOf).join(", "):""}</div>
+                <div style={{whiteSpace:"pre-wrap",fontSize:14,lineHeight:1.5,marginTop:3}}>{m.text}</div></div></div>
+          </div>);})}</div>:<Empty>Noch keine privaten Nachrichten.</Empty>}
+      </Sec>}
   </div>);
 }
 function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,qualis,setQualis,clearWeeks,importSharePoint,demoOn,setDemoMode}){

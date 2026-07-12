@@ -989,6 +989,20 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .chat-note{font-size:10.5px;font-weight:700;color:${C.slate};opacity:.85;margin-top:6px;display:flex;align-items:center;gap:5px}
 [data-theme=dark] .chat-ta,[data-theme=dark] .chat-ta-ed{background:rgba(20,26,35,.92);color:#E7EAF0;border-color:rgba(194,154,75,.3)}
 [data-theme=dark] .chat-note{color:#9aa6b4}
+/* Puces de sélection de destinataires (Direktnachricht An / CC) */
+.chip-pick{display:inline-flex;align-items:center;gap:7px;padding:5px 12px 5px 6px;border-radius:999px;border:1.5px solid ${C.line};background:transparent;color:inherit;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;transition:border-color .12s,background .12s}
+.chip-pick .av,.chip-pick .av-img{border-radius:50%}
+.chip-pick:hover:not(:disabled){border-color:${C.prim}}
+.chip-pick.on{background:linear-gradient(135deg,${C.primSoft},${C.prim});color:#12253D;border-color:transparent}
+.chip-pick:disabled{opacity:.4;cursor:not-allowed}
+[data-theme=dark] .chip-pick{border-color:rgba(255,255,255,.16);color:#C7D0DB}
+[data-theme=dark] .chip-pick.on{color:#1a1206}
+/* Feed / Posteingang défilables quand c'est long */
+.feed-scroll{max-height:58vh;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:rgba(120,132,150,.45) transparent;padding-right:4px}
+.feed-scroll::-webkit-scrollbar{width:8px}
+.feed-scroll::-webkit-scrollbar-track{background:transparent}
+.feed-scroll::-webkit-scrollbar-thumb{background:rgba(120,132,150,.35);border-radius:8px}
+.feed-scroll::-webkit-scrollbar-thumb:hover{background:rgba(120,132,150,.55)}
 
 /* ===== V19 · Mitteilungen mobil (Master-Detail) ===== */
 .msg-back{display:none;align-items:center;justify-content:center;width:34px;height:34px;margin-right:2px;border:none;background:${C.paper};border-radius:10px;font-size:22px;font-weight:800;color:${C.prim};cursor:pointer;font-family:inherit;flex:0 0 auto;line-height:1;padding:0}
