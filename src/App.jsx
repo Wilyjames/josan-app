@@ -255,10 +255,15 @@ function rateFor(sd,maId,fn){const l=sd.loehne?.[maId];if(!l)return 0;
 // ---------- Storage (Team via window.storage / Lokal) ----------
 const HAS_WS=typeof window!=="undefined"&&!!window.storage;
 const MEM={};
+// Mode DÉMO : tout se passe en mémoire — aucune lecture/écriture vers Supabase.
+let DEMO=false;
+function setDemo(v){DEMO=v;}
 async function sGet(key,fb){
+  if(DEMO)return MEM[key]!==undefined?MEM[key]:fb;
   if(HAS_WS){try{const r=await window.storage.get(key,true);return r&&r.value!=null?JSON.parse(r.value):fb;}catch{return fb;}}
   try{const v=localStorage.getItem(key);return v!=null?JSON.parse(v):fb;}catch{return MEM[key]??fb;}}
 async function sSet(key,val){MEM[key]=val;
+  if(DEMO)return;
   if(HAS_WS){try{await window.storage.set(key,JSON.stringify(val),true);}catch(e){console.error("storage",e);}return;}
   try{localStorage.setItem(key,JSON.stringify(val));}catch{}}
 const MODE=HAS_WS?"team":"lokal";
@@ -801,20 +806,15 @@ function Avatar({id,name,size=44}){
     :<div className="av" style={{width:size,height:size,fontSize:Math.round(size*0.36)}}>{initials(name||"?")}</div>;}
 function LogoChip({h=26}){return<span className="logo-chip"><img src={LOGO} alt="Josan-Bahnbetrieb" style={{height:h}}/></span>;}
 
-// Accueil premium affiché à chaque connexion (salutation selon l'heure, avatar, animation).
+// Salutation subtile à chaque connexion : petite pastille translucide en haut, qui s'efface.
 function WelcomeSplash({name,id,role,onDone}){
   const vor=role?name:((name||"").split(" ")[0]||name);
   const h=new Date().getHours();
   const greet=h<5?tt("Schöne Nacht"):h<11?tt("Guten Morgen"):h<14?tt("Hallo"):h<18?tt("Guten Tag"):tt("Guten Abend");
-  useEffect(()=>{const t=setTimeout(onDone,2800);return()=>clearTimeout(t);},[]);
-  return(<div className="wsplash" onClick={onDone}>
-    <div className="wsplash-bg"/><div className="wsplash-rays"/>
-    <div className="wsplash-in">
-      <div className="wsplash-ava">{id?<Avatar id={id} name={name} size={96}/>:<LogoChip h={56}/>}</div>
-      <div className="wsplash-greet">{greet},</div>
-      <h1 className="wsplash-name">{vor} <span className="wsplash-wave">👋</span></h1>
-      <div className="wsplash-sub">{role?tt("Willkommen im Josan Cockpit."):tt("Schön, dass du da bist.")}</div>
-    </div>
+  useEffect(()=>{const t=setTimeout(onDone,2400);return()=>clearTimeout(t);},[]);
+  return(<div className="wtoast" onClick={onDone}>
+    {id&&<Avatar id={id} name={name} size={28}/>}
+    <span className="wtoast-t"><b>{greet}, {vor}</b> <span className="wtoast-wave">👋</span></span>
   </div>);
 }
 
@@ -829,6 +829,11 @@ export default function App({account,onSignOut}={}){
   const[viewAsMa,setViewAsMa]=useState(null);   // Master/Chefin : voir la vue d'un Mitarbeiter précis
   const[welcome,setWelcome]=useState(null);     // accueil premium à la connexion
   const welcomedRef=useRef(false);
+  // Mode démo : interrupteur (Master/Chefin) persisté en session ; rechargement propre au bascule.
+  const demoOn=typeof sessionStorage!=="undefined"&&sessionStorage.getItem("josan_demo")==="1";
+  const setDemoMode=(on)=>{try{if(on)sessionStorage.setItem("josan_demo","1");else sessionStorage.removeItem("josan_demo");}catch(_){}location.reload();};
+  // Isole le mode démo AVANT les effets de chargement (rien n'est lu/écrit vers Supabase)
+  useMemo(()=>{setDemo(demoOn||!!(account&&account.__devDemo));},[account,demoOn]);
   const[wi,setWi]=useState(0);
   const[antraege,setAntraegeS]=useState([]);
   const[hinweise,setHinweiseS]=useState({});
@@ -884,9 +889,9 @@ export default function App({account,onSignOut}={}){
     welcomedRef.current=true;
   },[session,data]);
 
-  // Dev-only : injecte la démo EN LOCAL (setters bruts = aucune écriture Supabase). Jamais actif en prod.
+  // Charge la DÉMO en local (interrupteur Master/Chefin, ou ?dev en local) — aucune écriture Supabase.
   useEffect(()=>{
-    if(!(account&&account.__devDemo)||data)return;
+    if(!(demoOn||(account&&account.__devDemo))||data)return;
     const d=demoData();
     setData({weeks:d.weeks.map(w=>unpackWeek(packWeek(w))),stammdaten:normSd(d.stammdaten)});
     setWi(d.weeks.length>1?1:0);
@@ -1037,7 +1042,7 @@ export default function App({account,onSignOut}={}){
   const shared={data,wi,setWi,antraege,setAntraege,hinweise,setHinweise,conf,setConf,waState,setWaState,
     msgs,setMsgs,lohn,setLohn,fin,setFin,fuelwk,setFuelwk,lohnAb,setLohnAb,abschluss,setAbschluss,
     qualis,setQualis,rechnreg,setRechnreg,lnState,setLnState,ist,setIst,verf,setVerf,
-    brett,setBrett,brettAck,setBrettAck,psaq,setPsaq,anwesen,setAnwesen,ui,setUi,toast,setStammdaten,clearWeeks,importSharePoint};
+    brett,setBrett,brettAck,setBrettAck,psaq,setPsaq,anwesen,setAnwesen,ui,setUi,toast,setStammdaten,clearWeeks,importSharePoint,demoOn,setDemoMode};
 
   setActiveLang((screen==="ma"&&session?.name)
     ?((data?.stammdaten?.mitarbeiter.find(m=>m.name===session.name)?.sprache)||ui.lang||"de")
@@ -1063,6 +1068,7 @@ export default function App({account,onSignOut}={}){
 
   return(<div className="app-bg"><style>{css}</style>
     {welcome&&<WelcomeSplash {...welcome} onDone={()=>setWelcome(null)}/>}
+    {demoOn&&<button className="demo-pill no-print" onClick={()=>setDemoMode(false)} title={tt("Demo-Modus beenden")}>🎭 DEMO&nbsp;· {tt("beenden")}</button>}
     {screen==="landing"&&<Login data={data} ui={ui} setUi={setUi} onFile={()=>fileRef.current.click()} onDemo={useDemo} onSharePoint={importSharePoint}
       onDispo={(pin,role)=>{const p=String(pin||"");if(!p)return "Bitte PIN eingeben.";
         const sd=data?.stammdaten;
@@ -3247,7 +3253,7 @@ function ZertPflege({sd,qualis,setQualis,toast}){
         <button className="edp-del" onClick={()=>setQualis((qualis||[]).filter(x=>x.id!==q.id))}>×</button></div>);})
       :<Empty>Noch keine Nachweise für diese Person.</Empty>}
   </div>);}
-function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,qualis,setQualis,clearWeeks,importSharePoint}){
+function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,qualis,setQualis,clearWeeks,importSharePoint,demoOn,setDemoMode}){
   const sd=data.stammdaten;
   const upd=(i,f,v)=>{const list=sd.mitarbeiter.slice();list[i]={...list[i],[f]:f==="tel"?normTel(v):v};
     setStammdaten({...sd,mitarbeiter:list});};
@@ -3282,6 +3288,13 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
   const roleKonten=(konten||[]).filter(p=>p.role==="disposition");
 
   return(<div>
+    {isAdmin&&<Sec n="🎭" t="DEMO-MODUS" sub="Zeigt Beispiel-Daten zum Vorführen & Testen. Änderungen im Demo-Modus werden NICHT gespeichert und berühren die echten Daten nicht — nur Administrator & Geschäftsführung.">
+      <div className="rowbtns">
+        {demoOn
+          ? <button className="btn-prim" onClick={()=>setDemoMode&&setDemoMode(false)}>🎭 {tt("Demo-Modus beenden")}</button>
+          : <button className="btn-ghost" onClick={()=>{if(confirm(tt("Demo-Modus starten? Die App zeigt Beispiel-Daten. Deine echten Daten bleiben unberührt.")))setDemoMode&&setDemoMode(true);}}>🎭 {tt("Demo-Modus starten")}</button>}
+      </div>
+      {demoOn&&<div className="hint" style={{marginTop:8,color:C.prim,fontWeight:700}}>🎭 Demo-Modus ist aktiv.</div>}</Sec>}
     <Sec n="⇄" t="EXCEL · EXPORT / IMPORT · APP-WEITERGABE">
       <div className="rowbtns"><button className="btn-dark" onClick={onExport}>{I.excel}<span>Excel exportieren</span></button>
         <button className="btn-ghost" onClick={onImport}>Excel importieren</button>
