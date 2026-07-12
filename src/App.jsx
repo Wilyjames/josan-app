@@ -2243,6 +2243,19 @@ function SpeicherView({data,lnState,setLnState,antraege,setAntraege,lohn,setLohn
     for(const l of lohnD)await sSet("file:"+l.fileId,null);
     setLohn(lohn.map(l=>l.fileId?{...l,fileId:null,freigegeben:true}:l));
     toast(tt("Lohn-Dateien freigegeben"));};
+  // Tout supprimer d'un coup (uploads reçus visibles pour ce rôle)
+  const freigebenAlle=async()=>{const lnAll=Object.values(wochenLN).flat();
+    const n=lnAll.length+(vollzugriff?auAlt.length+lohnD.length:0);
+    if(!n)return toast(tt("Keine Dateien zum Löschen"),"warn");
+    if(!confirm(`ALLE ${n} empfangenen Upload-Dateien löschen? (Status, Namen & Nachweise bleiben erhalten)`))return;
+    const ns={...lnState};for(const x of lnAll){await sSet("file:"+x.rec.fileId,null);ns[x.k]={...x.rec,fileId:null,freigegeben:true,freiTs:new Date().toISOString()};}setLnState(ns);
+    if(vollzugriff){for(const a of auAlt)await sSet("file:"+a.fileId,null);setAntraege(antraege.map(a=>a.fileId?{...a,fileId:null,freigegeben:true}:a));
+      for(const l of lohnD)await sSet("file:"+l.fileId,null);setLohn(lohn.map(l=>l.fileId?{...l,fileId:null,freigegeben:true}:l));}
+    setSizes(null);toast(tt("Alle Upload-Dateien gelöscht"));};
+  // Vider le cache local + recharger (les données de la base restent intactes)
+  const clearCache=()=>{if(!confirm(tt("App-Cache leeren und neu laden? Deine Daten in der Datenbank bleiben erhalten.")))return;
+    try{Object.keys(localStorage).forEach(k=>{if(/^(app:|state:|plan:|file:|josan)/i.test(k))localStorage.removeItem(k);});}catch(e){}
+    location.reload();};
   return(<div>
     <Sec n="💾" t="SPEICHER-ÜBERSICHT" sub="Der Browser-Speicher ist begrenzt. „Freigeben“ löscht nur die Dateien — Status, Namen und Nachweise (wer/wann/geprüft) bleiben dauerhaft erhalten."
       actions={<button className="linkbtn" onClick={messen} disabled={busy}>{busy?"messe …":(sizes?"↻ neu messen":"Größen messen")}</button>}>
@@ -2267,6 +2280,12 @@ function SpeicherView({data,lnState,setLnState,antraege,setAntraege,lohn,setLohn
         {lohnD.length>0&&<button className="linkbtn" onClick={freigebenLohn}>freigeben</button>}</div>
       <div className="drow"><span className="b w150">Nachweise (Qualis)</span>
         <span className="fns">{qualisD.length} Datei(en) — bleiben (laufende Gültigkeit)</span></div></>}
+    </Sec>
+    <Sec n="🧹" t="WARTUNG · CACHE & UPLOADS"
+      sub="Alle empfangenen Dateien (Krankmeldungen, Leistungsnachweise, Lohn) auf einmal löschen, oder den lokalen App-Cache leeren. Plan, Namen und Status in der Datenbank bleiben immer erhalten.">
+      <div className="rowbtns">
+        <button className="btn-ghost" style={{color:C.red}} onClick={freigebenAlle}>🗑 {tt("Alle empfangenen Uploads löschen")}</button>
+        <button className="btn-ghost" onClick={clearCache}>↻ {tt("App-Cache leeren & neu laden")}</button></div>
     </Sec>
   </div>);
 }
