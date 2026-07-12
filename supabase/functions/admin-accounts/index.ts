@@ -1,0 +1,114 @@
+// Edge Function "admin-accounts" — gestion des comptes RÉSERVÉE à Master/Chefin.
+// Accès à l'application UNIQUEMENT sur invitation (pas d'inscription libre).
+//
+// Sécurité : cette fonction tourne côté serveur et détient la clé "service_role"
+// (jamais exposée au navigateur). Elle vérifie que l'appelant est bien
+// Disposition/master ou Disposition/chefin avant toute action.
+//
+// Actions (POST { action, ... }) :
+//   - list           : liste tous les comptes (profiles) + statut
+//   - invite         : invite un e-mail (Mitarbeiter lié à un nom, ou rôle Dispo)
+//   - resetPassword  : envoie un e-mail de réinitialisation
+//   - setActive      : active/désactive un compte
+//   - delete         : supprime un compte (auth + profils)
+
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+const CORS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, content-type",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+};
+
+const json = (obj: unknown, status = 200) =>
+  new Response(JSON.stringify(obj), { status, headers: { ...CORS, "Content-Type": "application/json" } });
+
+Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
+  if (req.method !== "POST") return json({ error: "POST attendu" }, 405);
+
+  try {
+    const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
+    const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+    const admin = createClient(SUPABASE_URL, SERVICE_KEY, { auth: { persistSession: false } });
+
+    // 1) Authentifier l'appelant à partir de son jeton
+    const jwt = (req.headers.get("Authorization") || "").replace("Bearer ", "");
+    if (!jwt) return json({ error: "Nicht angemeldet" }, 401);
+    const { data: u, error: uErr } = await admin.auth.getUser(jwt);
+    if (uErr || !u?.user) return json({ error: "Nicht angemeldet" }, 401);
+
+    // 2) Vérifier qu'il est Master/Chefin
+    const { data: prof } = await admin.from("profiles").select("role,drole").eq("id", u.user.id).maybeSingle();
+    const isAdmin = prof?.role === "disposition" && (prof?.drole === "master" || prof?.drole === "chefin");
+    if (!isAdmin) return json({ error: "Keine Berechtigung" }, 403);
+
+    const body = await req.json().catch(() => ({}));
+    const action = body.action as string;
+
+    // --- LISTE ---
+    if (action === "list") {
+      const { data, error } = await admin.from("profiles").select("*").order("created_at", { ascending: true });
+      if (error) throw error;
+      // Statut de confirmation (invité / actif) depuis auth
+      const { data: users } = await admin.auth.admin.listUsers({ page: 1, perPage: 1000 });
+      const byId = new Map((users?.users || []).map((x) => [x.id, x]));
+      const rows = (data || []).map((p) => {
+        const au = byId.get(p.id);
+        return { ...p, confirmed: !!au?.email_confirmed_at, last_sign_in_at: au?.last_sign_in_at || null };
+      });
+      return json({ profiles: rows });
+    }
+
+    // --- INVITATION ---
+    if (action === "invite") {
+      const { email, role, drole, mitarbeiter_id, redirectTo } = body;
+      if (!email || !role) return json({ error: "email und role erforderlich" }, 400);
+      if (role === "mitarbeiter" && !mitarbeiter_id)
+        return json({ error: "Ein Mitarbeiter-Konto muss einem Namen zugeordnet sein." }, 400);
+
+      // Envoie l'e-mail d'invitation + crée l'utilisateur (sans mot de passe)
+      const { data: inv, error: invErr } = await admin.auth.admin.inviteUserByEmail(email, redirectTo ? { redirectTo } : undefined);
+      if (invErr) return json({ error: invErr.message }, 400);
+
+      // Crée/actualise la ligne profiles (rôle porté par le compte)
+      const { error: pErr } = await admin.from("profiles").upsert({
+        id: inv.user.id, email, role, drole: drole || null,
+        mitarbeiter_id: mitarbeiter_id || null, aktiv: true,
+      });
+      if (pErr) return json({ error: pErr.message }, 400);
+      return json({ ok: true, userId: inv.user.id });
+    }
+
+    // --- RÉINITIALISATION MOT DE PASSE ---
+    if (action === "resetPassword") {
+      const { email, redirectTo } = body;
+      if (!email) return json({ error: "email erforderlich" }, 400);
+      const { error } = await admin.auth.resetPasswordForEmail(email, redirectTo ? { redirectTo } : undefined);
+      if (error) return json({ error: error.message }, 400);
+      return json({ ok: true });
+    }
+
+    // --- ACTIVER / DÉSACTIVER ---
+    if (action === "setActive") {
+      const { userId, aktiv } = body;
+      if (!userId) return json({ error: "userId erforderlich" }, 400);
+      const { error } = await admin.from("profiles").update({ aktiv: !!aktiv }).eq("id", userId);
+      if (error) return json({ error: error.message }, 400);
+      return json({ ok: true });
+    }
+
+    // --- SUPPRESSION ---
+    if (action === "delete") {
+      const { userId } = body;
+      if (!userId) return json({ error: "userId erforderlich" }, 400);
+      await admin.from("profiles").delete().eq("id", userId);
+      await admin.auth.admin.deleteUser(userId);
+      return json({ ok: true });
+    }
+
+    return json({ error: "Unbekannte Aktion" }, 400);
+  } catch (e) {
+    return json({ error: String(e) }, 500);
+  }
+});
