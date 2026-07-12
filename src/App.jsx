@@ -1170,6 +1170,29 @@ const NAVG=[
  ["PLANUNG",[["plan","Wochenplan",I.plan],["quartal","Wochen-Übersicht",I.grid],["bilanz","Wochenbilanz",I.rows],["fuel","Kraftstoff",I.fuel],["material","Material",I.box],["ln","Leistungsnachweise",I.check]]],
  ["KOMMUNIKATION",[["wa","WhatsApp",I.send],["msgs","Mitteilungen",I.mail],["antr","Anträge",I.inbox]]],
  ["VERWALTUNG",[["lohn","Lohnabrechnungen",I.doc],["lohnmonat","Lohn-Monat",I.calc],["loehne","Stundenlöhne",I.wallet],["speicher","Speicher",I.grid],["stamm","Stammdaten",I.users]]]];
+// Modal réutilisable : changer son propre mot de passe (Supabase)
+function PasswordModal({onClose,toast}){
+  const[p1,setP1]=useState("");const[p2,setP2]=useState("");const[show,setShow]=useState(false);
+  const[busy,setBusy]=useState(false);const[err,setErr]=useState("");
+  const save=async()=>{if(p1.length<6){setErr(tt("Passwort: mindestens 6 Zeichen"));return;}
+    if(p1!==p2){setErr(tt("Passwörter stimmen nicht überein"));return;}
+    setBusy(true);const{error}=await supabase.auth.updateUser({password:p1});setBusy(false);
+    if(error){setErr(error.message);return;}toast&&toast(tt("Passwort geändert"));onClose();};
+  return(<div className="modal-bg" onClick={e=>e.target===e.currentTarget&&onClose()}>
+    <div className="modal">
+      <div className="modal-h"><span className="antrag-ic" style={{background:C.prim}}>🔑</span>
+        <b>{tt("Passwort ändern")}</b><button className="m-x" onClick={onClose}>×</button></div>
+      <label className="lbl">{tt("Neues Passwort")}</label>
+      <input className="inp" type={show?"text":"password"} value={p1} onChange={e=>{setP1(e.target.value);setErr("");}} autoComplete="new-password"/>
+      <label className="lbl">{tt("Wiederholen")}</label>
+      <input className="inp" type={show?"text":"password"} value={p2} onChange={e=>{setP2(e.target.value);setErr("");}} autoComplete="new-password"/>
+      <button type="button" className="linkbtn" onClick={()=>setShow(s=>!s)}>{show?"🙈 "+tt("verbergen"):"👁 "+tt("Passwort anzeigen")}</button>
+      {err&&<div className="hint" style={{color:C.red}}>{err}</div>}
+      <div className="m-actions"><button className="btn-ghost" onClick={onClose} disabled={busy}>{tt("Abbrechen")}</button>
+        <button className="btn-prim" style={{width:"auto"}} disabled={busy} onClick={save}>{busy?"…":tt("Passwort speichern")}</button></div>
+    </div></div>);
+}
+
 // "Mitarbeiter-Ansicht" (Master/Chefin) — groupe de nav identique aux autres, avec avatars
 function MaViewSwitch({list,onPick}){
   const[open,setOpen]=useState(false);
@@ -1181,6 +1204,7 @@ function MaViewSwitch({list,onPick}){
 }
 function Dispo(props){
   const{data,wi,setWi,antraege,msgs,onHome,drole,ui,setUi,onViewAsMa}=props;
+  const[pwModal,setPwModal]=useState(false);
   const allow=DISPO_ALLOW[drole]||DISPO_ALLOW.master;
   const NAV=NAVG.map(([grp,items])=>[grp,items.filter(it=>allow.includes(it[0]))]).filter(g=>g[1].length);
   const[view,setView]=useState(allow[0]||"cockpit");
@@ -1215,7 +1239,8 @@ function Dispo(props){
         <div className="role-chip" title={tt("Angemeldete Rolle")}>🔑 {tt(DROLE_LABEL[drole]||"Master")}</div>
         <div className="ui-tgl no-print">
           <button title={tt("Hell / Dunkel")} onClick={()=>setUi({...ui,theme:ui.theme==="dunkel"?"hell":"dunkel"})}>{ui.theme==="dunkel"?"☀️":"🌙"}</button>
-          <button title={tt("Schriftgröße")} onClick={()=>setUi({...ui,fs:ui.fs==="gross"?"normal":"gross"})}>{ui.fs==="gross"?"🔡":"🔠"}</button></div>
+          <button title={tt("Schriftgröße")} onClick={()=>setUi({...ui,fs:ui.fs==="gross"?"normal":"gross"})}>{ui.fs==="gross"?"🔡":"🔠"}</button>
+          <button title={tt("Passwort ändern")} onClick={()=>setPwModal(true)}>🔑</button></div>
         <select className="lang-sel no-print" value={ui.lang||"de"} title={tt("Sprache / Language")}
           onChange={e=>setUi({...ui,lang:e.target.value})}>
           {LANGS.map(([k,l])=><option key={k} value={k}>{l}</option>)}</select>
@@ -1231,6 +1256,7 @@ function Dispo(props){
         <div className="mainbar-tools no-print">
           <button className="mbt" title={tt("Hell / Dunkel")} onClick={()=>setUi({...ui,theme:ui.theme==="dunkel"?"hell":"dunkel"})}>{ui.theme==="dunkel"?"☀️":"🌙"}</button>
           <select className="mbt-lang" value={ui.lang||"de"} title={tt("Sprache / Language")} onChange={e=>setUi({...ui,lang:e.target.value})}>{LANGS.map(([k,l])=><option key={k} value={k}>{l}</option>)}</select>
+          <button className="mbt" title={tt("Passwort ändern")} onClick={()=>setPwModal(true)}>🔑</button>
           <button className="mbt" title={tt("Abmelden")} onClick={onHome}>{I.logout}</button>
         </div>
       </header>
@@ -1253,7 +1279,9 @@ function Dispo(props){
         {view==="speicher"&&<SpeicherView {...props}/>}
         {view==="stamm"&&<Stammdaten {...props} onExport={props.onExport} onImport={props.onImport}/>}
       </div>
-    </main></div>);
+    </main>
+    {pwModal&&<PasswordModal onClose={()=>setPwModal(false)} toast={props.toast}/>}
+  </div>);
 }
 
 // ---------- COCKPIT ----------
