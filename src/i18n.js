@@ -5,6 +5,11 @@ let LANG="de";
 const LANGS=[["de","Deutsch"],["fr","Français"],["en","English"],["tr","Türkçe"],["pl","Polski"],["ro","Română"]];
 const I18N={};
 I18N.fr={
+"JOSAN FOLGEN":"SUIVRE JOSAN",
+"Bleib mit Josan-Bahnbetrieb in Verbindung — Neuigkeiten, Einblicke und mehr.":"Reste en contact avec Josan-Bahnbetrieb — actualités, coulisses et plus encore.",
+"JOSAN — SOZIALE MEDIEN":"JOSAN — RÉSEAUX SOCIAUX",
+"Links zu Facebook, Instagram & TikTok. Erscheinen im Profil jedes Mitarbeiters unter „Josan folgen“ — leer lassen = ausgeblendet.":"Liens vers Facebook, Instagram & TikTok. Apparaissent dans le profil de chaque collaborateur sous « Suivre Josan » — laisser vide = masqué.",
+
 "+49 …":"+49 …",
 "ab":"à partir de",
 "abgelaufen":"expiré",
@@ -287,6 +292,11 @@ I18N.fr={
 "bitte neu hochladen.":"merci de la téléverser à nouveau.","danke!":"merci !","Status wählen":"Choisir le statut","hochgeladen":"téléversée","geprüft ✓":"contrôlée ✓","fehlt":"manquante","digital erfasst":"saisie numérique","per WhatsApp erhalten":"reçue par WhatsApp"
 };
 I18N.en={
+"JOSAN FOLGEN":"FOLLOW JOSAN",
+"Bleib mit Josan-Bahnbetrieb in Verbindung — Neuigkeiten, Einblicke und mehr.":"Stay in touch with Josan-Bahnbetrieb — news, insights and more.",
+"JOSAN — SOZIALE MEDIEN":"JOSAN — SOCIAL MEDIA",
+"Links zu Facebook, Instagram & TikTok. Erscheinen im Profil jedes Mitarbeiters unter „Josan folgen“ — leer lassen = ausgeblendet.":"Links to Facebook, Instagram & TikTok. Shown in every employee's profile under \"Follow Josan\" — leave empty = hidden.",
+
 "+49 …":"+49 …",
 "ab":"from",
 "abgelaufen":"expired",
@@ -539,6 +549,11 @@ I18N.en={
 "bitte neu hochladen.":"please upload it again.","danke!":"thank you!","Status wählen":"Choose status","hochgeladen":"uploaded","geprüft ✓":"checked ✓","fehlt":"missing","digital erfasst":"recorded digitally","per WhatsApp erhalten":"received via WhatsApp"
 };
 I18N.tr={
+"JOSAN FOLGEN":"JOSAN'I TAKİP ET",
+"Bleib mit Josan-Bahnbetrieb in Verbindung — Neuigkeiten, Einblicke und mehr.":"Josan-Bahnbetrieb ile bağlantıda kal — haberler, kesitler ve daha fazlası.",
+"JOSAN — SOZIALE MEDIEN":"JOSAN — SOSYAL MEDYA",
+"Links zu Facebook, Instagram & TikTok. Erscheinen im Profil jedes Mitarbeiters unter „Josan folgen“ — leer lassen = ausgeblendet.":"Facebook, Instagram ve TikTok bağlantıları. Her çalışanın profilinde \"Josan'ı takip et\" altında görünür — boş bırak = gizli.",
+
 "+49 …":"+49 …",
 "ab":"itibaren",
 "abgelaufen":"süresi doldu",
@@ -713,6 +728,11 @@ I18N.tr={
 "bitte neu hochladen.":"lütfen yeniden yükle.","danke!":"teşekkürler!","Abbrechen":"İptal","Senden":"Gönder","Jetzt melden":"Şimdi bildir","Anmerkung (optional)":"Not (isteğe bağlı)"
 };
 I18N.pl={
+"JOSAN FOLGEN":"OBSERWUJ JOSAN",
+"Bleib mit Josan-Bahnbetrieb in Verbindung — Neuigkeiten, Einblicke und mehr.":"Bądź w kontakcie z Josan-Bahnbetrieb — nowości, kulisy i więcej.",
+"JOSAN — SOZIALE MEDIEN":"JOSAN — MEDIA SPOŁECZNOŚCIOWE",
+"Links zu Facebook, Instagram & TikTok. Erscheinen im Profil jedes Mitarbeiters unter „Josan folgen“ — leer lassen = ausgeblendet.":"Linki do Facebooka, Instagrama i TikToka. Widoczne w profilu każdego pracownika w sekcji „Obserwuj Josan” — puste = ukryte.",
+
 "+49 …":"+49 …",
 "ab":"od",
 "abgelaufen":"wygasło",
@@ -887,6 +907,11 @@ I18N.pl={
 "bitte neu hochladen.":"prześlij je ponownie.","danke!":"dziękujemy!","Abbrechen":"Anuluj","Senden":"Wyślij","Jetzt melden":"Zgłoś teraz","Anmerkung (optional)":"Uwaga (opcjonalnie)"
 };
 I18N.ro={
+"JOSAN FOLGEN":"URMĂREȘTE JOSAN",
+"Bleib mit Josan-Bahnbetrieb in Verbindung — Neuigkeiten, Einblicke und mehr.":"Rămâi în legătură cu Josan-Bahnbetrieb — noutăți, imagini din culise și altele.",
+"JOSAN — SOZIALE MEDIEN":"JOSAN — REȚELE SOCIALE",
+"Links zu Facebook, Instagram & TikTok. Erscheinen im Profil jedes Mitarbeiters unter „Josan folgen“ — leer lassen = ausgeblendet.":"Linkuri către Facebook, Instagram & TikTok. Apar în profilul fiecărui angajat la „Urmărește Josan” — gol = ascuns.",
+
 "+49 …":"+49 …",
 "ab":"de la",
 "abgelaufen":"expirat",

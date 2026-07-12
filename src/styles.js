@@ -1012,6 +1012,14 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .feed-scroll::-webkit-scrollbar-track{background:transparent}
 .feed-scroll::-webkit-scrollbar-thumb{background:rgba(120,132,150,.35);border-radius:8px}
 .feed-scroll::-webkit-scrollbar-thumb:hover{background:rgba(120,132,150,.55)}
+/* Réseaux sociaux Josan (profil Mitarbeiter) */
+.soc-row{display:flex;flex-wrap:wrap;gap:10px}
+.soc{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;color:#fff;font-weight:800;font-size:13.5px;text-decoration:none;box-shadow:0 4px 14px rgba(18,37,61,.12);transition:transform .12s,filter .12s,box-shadow .12s}
+.soc:hover{transform:translateY(-1px);filter:brightness(1.07);box-shadow:0 7px 20px rgba(18,37,61,.18)}
+.soc svg{flex:0 0 auto}
+.soc-fb{background:#1877F2}
+.soc-ig{background:linear-gradient(45deg,#F58529 0%,#DD2A7B 45%,#8134AF 72%,#515BD4 100%)}
+.soc-tt{background:#111}
 
 /* ===== V19 · Mitteilungen mobil (Master-Detail) ===== */
 .msg-back{display:none;align-items:center;justify-content:center;width:34px;height:34px;margin-right:2px;border:none;background:${C.paper};border-radius:10px;font-size:22px;font-weight:800;color:${C.prim};cursor:pointer;font-family:inherit;flex:0 0 auto;line-height:1;padding:0}
