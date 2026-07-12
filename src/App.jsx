@@ -852,6 +852,19 @@ export default function App({account,onSignOut}={}){
     }
   },[account,data]);
 
+  // Dev-only : injecte la démo EN LOCAL (setters bruts = aucune écriture Supabase). Jamais actif en prod.
+  useEffect(()=>{
+    if(!(account&&account.__devDemo)||data)return;
+    const d=demoData();
+    setData({weeks:d.weeks.map(w=>unpackWeek(packWeek(w))),stammdaten:normSd(d.stammdaten)});
+    setWi(d.weeks.length>1?1:0);
+    const S=d.demoStates||{};
+    setAntraegeS(S.antraege||[]);setMsgsS(S.msgs||[]);setBrettS(S.brett||[]);setBrettAckS(S.brettack||{});
+    setLnStateS(S.ln||{});setIstS(S.ist||{});setVerfS(S.verf||{});setAnwesenS(S.anwesen||{});setPsaqS(S.psaq||{});
+    setQualisS(S.qualis||[]);setFuelwkS(S.fuelwk||{});setHinweiseS(S.hinweise||{});setConfS(S.conf||{});
+    setRechnregS(S.rechnreg||{stand:"",rows:[]});setFinS(normFin(S.finanzen||null));
+  },[account,data]);
+
   useEffect(()=>{(async()=>{
     let idx=await sGet("plan:index",null);
     if((!idx||!idx.length)&&typeof window!=="undefined"&&window.__SEED__){
@@ -1145,7 +1158,7 @@ function Dispo(props){
     <aside className={"side no-print"+(menuOpen?" open":"")}>
       <div className="side-brand"><LogoChip h={30}/></div>
       <nav className="side-nav">{NAV.map(([grp,items])=>{const gopen=openGrp===grp;const gb=items.reduce((s,it)=>s+badge(it[0]),0);return(<div key={grp} className={"side-grp"+(gopen?" gopen":"")}>
-        <button className="side-grp-h" onClick={()=>setOpenGrp(gopen?null:grp)}><span>{tt(grp)}</span>{gb>0&&<i className="grp-alert">{gb}</i>}<i className="grp-badge" title={tt("Untermenüs")}>{items.length}</i><i className="grp-caret">›</i></button>
+        <button className="side-grp-h" onClick={()=>setOpenGrp(gopen?null:grp)}><span>{tt(grp)}</span>{gb>0&&<i className="grp-alert">{gb}</i>}<i className="grp-caret">›</i></button>
         <div className="side-grp-items">{items.map(([id,lbl,ic])=>(<button key={id} className={view===id?"on":""} onClick={()=>{setView(id);setMenuOpen(false);}}>
           {ic}<span>{tt(lbl)}</span>{badge(id)>0&&<i className="badge">{badge(id)}</i>}</button>))}</div>
       </div>);})}</nav>
@@ -3142,7 +3155,7 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
   const sd=data.stammdaten;
   const upd=(i,f,v)=>{const list=sd.mitarbeiter.slice();list[i]={...list[i],[f]:f==="tel"?normTel(v):v};
     setStammdaten({...sd,mitarbeiter:list});};
-  const add=()=>setStammdaten({...sd,mitarbeiter:[...sd.mitarbeiter,{id:uid(),name:"Neuer Mitarbeiter",start:"",tel:"",pin:"0000"}]});
+  const add=()=>setStammdaten({...sd,mitarbeiter:[...sd.mitarbeiter,{id:uid(),name:"Neuer Mitarbeiter",start:"",tel:"",email:""}]});
   const del=(i)=>{if(confirm("Mitarbeiter entfernen?"))setStammdaten({...sd,mitarbeiter:sd.mitarbeiter.filter((_,x)=>x!==i)});};
   return(<div>
     <Sec n="⇄" t="EXCEL · EXPORT / IMPORT · APP-WEITERGABE">
@@ -3157,8 +3170,8 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
         onChange={e=>setStammdaten({...sd,verbrauch:+e.target.value||8})}/></label>
       <label className="lbl">Kraftstoffpreis €/l<input className="inp" type="number" step="0.01" value={sd.preis}
         onChange={e=>setStammdaten({...sd,preis:+e.target.value||2})}/></label>
-      <label className="lbl">Dispo-PIN (Master)<input className="inp" value={sd.dispoPin||"2026"}
-        onChange={e=>setStammdaten({...sd,dispoPin:e.target.value})}/></label>
+      <label className="lbl">Telefon Chefin (WhatsApp-Berichte)<input className="inp" value={sd.chefTel||""} placeholder="+49 …"
+        onChange={e=>setStammdaten({...sd,chefTel:e.target.value})}/></label>
       <label className="lbl">Ziel-Stunden/Woche (Auslastung)<input className="inp" type="number" value={sd.zielStunden||40}
         onChange={e=>setStammdaten({...sd,zielStunden:+e.target.value||40})}/></label></div></Sec>
     <Sec n="⏸" t="PAUSENREGEL — FREI WÄHLBAR" sub={'Eigene Stufen: „ab X Std Arbeit → Y Min Pause". Wirkt direkt auf die NETTO-Stunden (Brutto − Pause) in allen Bilanzen und der Lohnberechnung. Standard: ab 5h→30, ab 9h→45, ab 10h→60.'}>
@@ -3173,26 +3186,15 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
         <button className="btn-ghost" onClick={()=>{const cur=(sd.pausenregel&&sd.pausenregel.length?sd.pausenregel:[{h:5,min:30},{h:9,min:45},{h:10,min:60}]);const nr=[...cur,{h:0,min:0}];setStammdaten({...sd,pausenregel:nr});setPausenregel(nr);}}>＋ {tt("Stufe hinzufügen")}</button>
         <button className="btn-ghost" onClick={()=>{const nr=[{h:5,min:30},{h:9,min:45},{h:10,min:60}];setStammdaten({...sd,pausenregel:nr});setPausenregel(nr);}}>{tt("Standard")}</button></div>
       <div className="hint" style={{marginTop:6}}>Beispiel: Schicht 07:00–19:00 = 12h brutto → bei „ab 10h→60" = 11:00 Netto. Änderungen wirken sofort.</div></Sec>
-    {(drole==="master"||drole==="chefin")&&<Sec n="🔑" t="ZUGRIFF & ROLLEN — PIN JE ROLLE"
-      sub={'Ein Login-Feld für alle: Der eingegebene PIN bestimmt die Rolle. Leeres Feld = Rolle deaktiviert. Master-PIN = Feld "Dispo-PIN (Master)" unter Parameter.'}>
-      <div className="zug-grid">
-        {DROLE_ORDER.map(k=>(<label key={k} className="lbl">{DROLE_LABEL[k]}
-          <input className="inp" value={(sd.rollen||{})[k]||""} placeholder={tt("PIN — leer = deaktiviert")}
-            onChange={e=>setStammdaten(normSd({...sd,rollen:{...(sd.rollen||{}),[k]:e.target.value}}))}/>
-          <span className="role-desc">{DROLE_DESC[k]}</span></label>))}
-      </div>
-      <label className="lbl" style={{maxWidth:340,display:"block",marginTop:12}}>Telefon Chefin (Empfängerin der WhatsApp-Berichte)
-        <input className="inp" value={sd.chefTel||""} placeholder={tt("+49 …")} onChange={e=>setStammdaten({...sd,chefTel:e.target.value})}/></label>
-      <div className="hint">Bei gleichem PIN gilt die Reihenfolge Master → Chefin → Einsatzleiter → Statistiker → Lohnbüro → Kraftstoff → Material. Rollen-PINs bleiben beim Excel-Import erhalten und werden nicht in die Excel-Datei exportiert.</div></Sec>}
     <Sec n="MA" t={`MITARBEITER (${sd.mitarbeiter.length})`}>
       <div className="table-scroll"><table className="tbl">
-        <thead><tr><th>{tt("Name")}</th><th>{tt("Startpunkt")}</th><th>{tt("Telefon")}</th><th>{tt("Geburtstag")}</th><th>{tt("PIN")}</th><th/></tr></thead>
+        <thead><tr><th>{tt("Name")}</th><th>{tt("Startpunkt")}</th><th>{tt("Telefon")}</th><th>{tt("Geburtstag")}</th><th>E-Mail</th><th/></tr></thead>
         <tbody>{sd.mitarbeiter.map((m,i)=>(<tr key={m.id||i}>
           <td><input className="inp cell" value={m.name} onChange={e=>upd(i,"name",e.target.value)}/></td>
           <td><input className="inp cell" value={m.start||""} onChange={e=>upd(i,"start",e.target.value)}/></td>
           <td><input className="inp cell" value={m.tel||""} onChange={e=>upd(i,"tel",e.target.value)}/></td>
           <td><input className="inp cell" type="date" value={m.geburtstag||""} onChange={e=>upd(i,"geburtstag",e.target.value)}/></td>
-          <td><input className="inp cell pin" value={m.pin||""} onChange={e=>upd(i,"pin",e.target.value)}/></td>
+          <td><input className="inp cell" type="email" value={m.email||""} placeholder="—" onChange={e=>upd(i,"email",e.target.value)}/></td>
           <td><button className="edp-del" onClick={()=>del(i)}>×</button></td></tr>))}</tbody></table></div>
       <button className="btn-addp" style={{marginTop:10}} onClick={add}>+ Mitarbeiter</button></Sec>
     <Sec n="🎓" t="NACHWEISE & ZERTIFIKATE JE MITARBEITER"

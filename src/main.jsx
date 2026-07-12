@@ -3,5 +3,15 @@ import "./supabase.js";
 import React from "react";
 import { createRoot } from "react-dom/client";
 import AuthGate from "./AuthGate.jsx";
+import App from "./App.jsx";
 
-createRoot(document.getElementById("root")).render(<AuthGate />);
+// Harnais de dev — DÉSACTIVÉ en production (import.meta.env.DEV = false au build).
+//  ?dev=dispo        → compte Disposition/master + données démo locales
+//  ?dev=ma&mid=<id>  → compte Mitarbeiter + données démo locales
+const dev = import.meta.env.DEV ? new URLSearchParams(location.search).get("dev") : null;
+let tree;
+if (dev === "dispo") tree = <App account={{ role: "disposition", drole: "master", __devDemo: true }} />;
+else if (dev === "ma") tree = <App account={{ role: "mitarbeiter", mitarbeiter_id: new URLSearchParams(location.search).get("mid") || "", __devDemo: true }} />;
+else tree = <AuthGate />;
+
+createRoot(document.getElementById("root")).render(tree);
