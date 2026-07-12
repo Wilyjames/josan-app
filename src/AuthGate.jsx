@@ -43,6 +43,9 @@ export default function AuthGate() {
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
+    // Lien d'invitation ou de réinitialisation → écran "définir mon mot de passe"
+    const hash = window.location.hash || "";
+    if (hash.includes("type=invite") || hash.includes("type=recovery")) setRecovery(true);
     supabase.auth.getSession().then(({ data }) => setSession(data.session));
     const { data: sub } = supabase.auth.onAuthStateChange((event, s) => {
       setSession(s);

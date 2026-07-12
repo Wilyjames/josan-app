@@ -6,6 +6,7 @@ import React from "react";
 import * as XLSX from "xlsx";
 import { C, css } from "./styles.js";
 import { LANG, tt, ttFor, LANGS, setActiveLang } from "./i18n.js";
+import { supabase } from "./supabase.js";
 
 
 const {useState,useMemo,useRef,useEffect,useCallback}=React;
@@ -808,6 +809,7 @@ export default function App({account,onSignOut}={}){
   const[loaded,setLoaded]=useState(false);
   const[screen,setScreen]=useState("landing");
   const[session,setSession]=useState(null);
+  const[viewAsMa,setViewAsMa]=useState(null);   // Master/Chefin : voir la vue d'un Mitarbeiter précis
   const[wi,setWi]=useState(0);
   const[antraege,setAntraegeS]=useState([]);
   const[hinweise,setHinweiseS]=useState({});
@@ -1042,9 +1044,12 @@ export default function App({account,onSignOut}={}){
         return "PIN falsch.";}}
       onMA={(name,pin)=>{const m=data?.stammdaten?.mitarbeiter.find(x=>x.name===name);
         if(!m||pin!==(m.pin||"0000"))return false;setSession({role:"ma",name});setScreen("ma");return true;}}/>}
-    {screen==="dispo"&&data&&<Dispo {...shared} drole={session?.drole||"master"}
+    {screen==="dispo"&&viewAsMa&&data&&<MA {...shared} name={viewAsMa}
+      onHome={()=>setViewAsMa(null)}/>}
+    {screen==="dispo"&&!viewAsMa&&data&&<Dispo {...shared} drole={session?.drole||"master"}
       updateWeek={updateWeek} addWeek={addWeek} copyWeek={copyWeek}
       onExport={()=>{exportWorkbook(data);toast(tt("Excel exportiert"));}} onImport={()=>fileRef.current.click()}
+      onViewAsMa={setViewAsMa}
       onHome={()=>{if(onSignOut)onSignOut();else{setScreen("landing");setSession(null);}}}/>}
     {screen==="ma"&&data&&<MA {...shared} name={session.name}
       onHome={()=>{if(onSignOut)onSignOut();else{setScreen("landing");setSession(null);}}}/>}
@@ -1135,7 +1140,7 @@ const NAVG=[
  ["KOMMUNIKATION",[["wa","WhatsApp",I.send],["msgs","Mitteilungen",I.mail],["antr","Anträge",I.inbox]]],
  ["VERWALTUNG",[["lohn","Lohnabrechnungen",I.doc],["lohnmonat","Lohn-Monat",I.calc],["loehne","Stundenlöhne",I.wallet],["speicher","Speicher",I.grid],["stamm","Stammdaten",I.users]]]];
 function Dispo(props){
-  const{data,wi,setWi,antraege,msgs,onHome,drole,ui,setUi}=props;
+  const{data,wi,setWi,antraege,msgs,onHome,drole,ui,setUi,onViewAsMa}=props;
   const allow=DISPO_ALLOW[drole]||DISPO_ALLOW.master;
   const NAV=NAVG.map(([grp,items])=>[grp,items.filter(it=>allow.includes(it[0]))]).filter(g=>g[1].length);
   const[view,setView]=useState(allow[0]||"cockpit");
@@ -1157,7 +1162,14 @@ function Dispo(props){
   return(<div className="shell">
     <aside className={"side no-print"+(menuOpen?" open":"")}>
       <div className="side-brand"><LogoChip h={30}/></div>
-      <nav className="side-nav">{NAV.map(([grp,items])=>{const gopen=openGrp===grp;const gb=items.reduce((s,it)=>s+badge(it[0]),0);return(<div key={grp} className={"side-grp"+(gopen?" gopen":"")}>
+      <nav className="side-nav">
+      {onViewAsMa&&(drole==="master"||drole==="chefin")&&(data?.stammdaten?.mitarbeiter?.length>0)&&
+        <div className="side-va no-print" style={{padding:"0 12px 10px",marginBottom:4,borderBottom:"1px solid rgba(255,255,255,.06)"}}>
+          <select className="inp" style={{fontSize:13,padding:"9px 10px"}} value="" onChange={e=>{if(e.target.value){onViewAsMa(e.target.value);setMenuOpen(false);}}}>
+            <option value="">👤 {tt("Als Mitarbeiter ansehen")} …</option>
+            {data.stammdaten.mitarbeiter.map(m=><option key={m.id} value={m.name}>{m.name}</option>)}
+          </select></div>}
+      {NAV.map(([grp,items])=>{const gopen=openGrp===grp;const gb=items.reduce((s,it)=>s+badge(it[0]),0);return(<div key={grp} className={"side-grp"+(gopen?" gopen":"")}>
         <button className="side-grp-h" onClick={()=>setOpenGrp(gopen?null:grp)}><span>{tt(grp)}</span>{gb>0&&<i className="grp-alert">{gb}</i>}<i className="grp-caret">›</i></button>
         <div className="side-grp-items">{items.map(([id,lbl,ic])=>(<button key={id} className={view===id?"on":""} onClick={()=>{setView(id);setMenuOpen(false);}}>
           {ic}<span>{tt(lbl)}</span>{badge(id)>0&&<i className="badge">{badge(id)}</i>}</button>))}</div>
@@ -3157,6 +3169,27 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
     setStammdaten({...sd,mitarbeiter:list});};
   const add=()=>setStammdaten({...sd,mitarbeiter:[...sd.mitarbeiter,{id:uid(),name:"Neuer Mitarbeiter",start:"",tel:"",email:""}]});
   const del=(i)=>{if(confirm("Mitarbeiter entfernen?"))setStammdaten({...sd,mitarbeiter:sd.mitarbeiter.filter((_,x)=>x!==i)});};
+
+  // ---- Gestion des comptes (Master/Chefin) via l'Edge Function "admin-accounts" ----
+  const isAdmin=drole==="master"||drole==="chefin";
+  const[konten,setKonten]=useState(null);   // liste des comptes ; null = pas encore chargé
+  const[busyK,setBusyK]=useState("");        // action en cours
+  const[nrEmail,setNrEmail]=useState("");const[nrRole,setNrRole]=useState("einsatzleiter");
+  const callAdmin=async(body)=>{const{data:d,error}=await supabase.functions.invoke("admin-accounts",{body});
+    if(error)throw new Error(error.message||"Serverfehler");if(d&&d.error)throw new Error(d.error);return d;};
+  const loadKonten=async()=>{try{const d=await callAdmin({action:"list"});setKonten(d.profiles||[]);}catch(e){setKonten([]);toast&&toast(e.message,"warn");}};
+  useEffect(()=>{if(isAdmin)loadKonten();/* eslint-disable-next-line */},[]);
+  const accOf=(m)=>(konten||[]).find(p=>p.mitarbeiter_id===m.id||(p.email&&m.email&&p.email.toLowerCase()===(m.email||"").toLowerCase()));
+  const inviteMA=async(m)=>{if(!m.email)return toast&&toast("Zuerst E-Mail eintragen","warn");
+    setBusyK(m.id);try{await callAdmin({action:"invite",email:m.email.trim(),role:"mitarbeiter",mitarbeiter_id:m.id,redirectTo:location.origin});
+      toast&&toast("Einladung gesendet an "+m.email);await loadKonten();}catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
+  const inviteRole=async()=>{if(!nrEmail)return toast&&toast("E-Mail eingeben","warn");
+    setBusyK("role");try{await callAdmin({action:"invite",email:nrEmail.trim(),role:"disposition",drole:nrRole,redirectTo:location.origin});
+      toast&&toast("Einladung gesendet");setNrEmail("");await loadKonten();}catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
+  const resetPw=async(email)=>{if(!email)return;setBusyK(email);try{await callAdmin({action:"resetPassword",email:email.trim(),redirectTo:location.origin});
+    toast&&toast("Passwort-Reset-E-Mail gesendet");}catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
+  const roleKonten=(konten||[]).filter(p=>p.role==="disposition");
+
   return(<div>
     <Sec n="⇄" t="EXCEL · EXPORT / IMPORT · APP-WEITERGABE">
       <div className="rowbtns"><button className="btn-dark" onClick={onExport}>{I.excel}<span>Excel exportieren</span></button>
@@ -3188,15 +3221,35 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
       <div className="hint" style={{marginTop:6}}>Beispiel: Schicht 07:00–19:00 = 12h brutto → bei „ab 10h→60" = 11:00 Netto. Änderungen wirken sofort.</div></Sec>
     <Sec n="MA" t={`MITARBEITER (${sd.mitarbeiter.length})`}>
       <div className="table-scroll"><table className="tbl">
-        <thead><tr><th>{tt("Name")}</th><th>{tt("Startpunkt")}</th><th>{tt("Telefon")}</th><th>{tt("Geburtstag")}</th><th>E-Mail</th><th/></tr></thead>
+        <thead><tr><th>{tt("Name")}</th><th>{tt("Startpunkt")}</th><th>{tt("Telefon")}</th><th>{tt("Geburtstag")}</th><th>E-Mail</th>{isAdmin&&<th>Konto</th>}<th/></tr></thead>
         <tbody>{sd.mitarbeiter.map((m,i)=>(<tr key={m.id||i}>
           <td><input className="inp cell" value={m.name} onChange={e=>upd(i,"name",e.target.value)}/></td>
           <td><input className="inp cell" value={m.start||""} onChange={e=>upd(i,"start",e.target.value)}/></td>
           <td><input className="inp cell" value={m.tel||""} onChange={e=>upd(i,"tel",e.target.value)}/></td>
           <td><input className="inp cell" type="date" value={m.geburtstag||""} onChange={e=>upd(i,"geburtstag",e.target.value)}/></td>
           <td><input className="inp cell" type="email" value={m.email||""} placeholder="—" onChange={e=>upd(i,"email",e.target.value)}/></td>
+          {isAdmin&&<td>{(()=>{const a=accOf(m);
+            if(a)return(<span className="konto-st">{a.aktiv===false?"⛔":a.confirmed?"✓ Aktiv":"⏳ Eingel."}<button className="linkbtn" disabled={busyK===m.email} onClick={()=>resetPw(m.email)}>Reset</button></span>);
+            return(<button className="btn-ghost sm" disabled={!m.email||busyK===m.id} onClick={()=>inviteMA(m)}>{busyK===m.id?"…":"Einladen"}</button>);})()}</td>}
           <td><button className="edp-del" onClick={()=>del(i)}>×</button></td></tr>))}</tbody></table></div>
-      <button className="btn-addp" style={{marginTop:10}} onClick={add}>+ Mitarbeiter</button></Sec>
+      <button className="btn-addp" style={{marginTop:10}} onClick={add}>+ Mitarbeiter</button>
+      {isAdmin&&<div className="hint" style={{marginTop:8}}>„Einladen“ sendet eine E-Mail; die Person legt selbst ihr Passwort fest. Ein Mitarbeiter-Konto ist strikt an diesen Namen gebunden.</div>}</Sec>
+    {isAdmin&&<Sec n="🔐" t="DISPOSITION-ZUGÄNGE — TEAM-ROLLEN"
+      sub="Einsatzleitung, Controlling, Lohn, Kraftstoff, Material oder LN-Management per E-Mail einladen. Die Person legt selbst ihr Passwort fest. Zugang nur auf Einladung — niemand kann sich selbst registrieren.">
+      <div className="rowbtns" style={{alignItems:"flex-end",flexWrap:"wrap",gap:10}}>
+        <label className="lbl" style={{flex:"1 1 200px",margin:0}}>E-Mail<input className="inp" type="email" value={nrEmail} placeholder="name@…" onChange={e=>setNrEmail(e.target.value)}/></label>
+        <label className="lbl" style={{flex:"0 1 200px",margin:0}}>Rolle<select className="inp" value={nrRole} onChange={e=>setNrRole(e.target.value)}>
+          {["master",...DROLE_ORDER].map(k=><option key={k} value={k}>{tt(DROLE_LABEL[k])}</option>)}</select></label>
+        <button className="btn-prim" style={{width:"auto"}} disabled={busyK==="role"} onClick={inviteRole}>{busyK==="role"?"…":"Einladen"}</button>
+      </div>
+      {konten===null?<div className="hint" style={{marginTop:10}}>Lädt …</div>:
+        <div className="table-scroll" style={{marginTop:12}}><table className="tbl">
+          <thead><tr><th>E-Mail</th><th>Rolle</th><th>Status</th><th/></tr></thead>
+          <tbody>{roleKonten.length?roleKonten.map(p=>(<tr key={p.id}>
+            <td>{p.email}</td><td>{tt(DROLE_LABEL[p.drole]||"—")}</td>
+            <td>{p.aktiv===false?"⛔ Deaktiviert":p.confirmed?"✓ Aktiv":"⏳ Eingeladen"}</td>
+            <td><button className="linkbtn" disabled={busyK===p.email} onClick={()=>resetPw(p.email)}>Reset</button></td></tr>)):
+            <tr><td colSpan={4} className="hint">Noch keine Rollen-Zugänge.</td></tr>}</tbody></table></div>}</Sec>}
     <Sec n="🎓" t="NACHWEISE & ZERTIFIKATE JE MITARBEITER"
       sub="Sehtest, Tauglichkeit, ärztliche Atteste / Krankenhaus-Zertifikate, Schulungen … Mit Ablaufdatum pflegen — 30 Tage vor Ablauf warnt das Cockpit automatisch. Der Mitarbeiter sieht seine Nachweise im Profil.">
       <ZertPflege sd={sd} qualis={qualis} setQualis={setQualis} toast={toast}/></Sec>
