@@ -162,11 +162,18 @@ const BILANZ_SECS={
  statistiker:["01","02","03","04","05","06","07","08","09"],
  einsatzleiter:["01","02","03","05","06","07","08","09"],
  lohn:["01","02","03","05","09"]};
-const normSd=(sd)=>({...sd,rollen:{...ROLLEN_DEF,...((sd&&sd.rollen)||{})},
+// Pausenregel (konfigurierbar in Stammdaten): frei wählbare Stufen "ab X Std Arbeit -> Y Min Pause"
+let PAUSENREGEL=[{h:5,min:30},{h:9,min:45},{h:10,min:60}];
+const PAUSE_DEF=()=>[{h:5,min:30},{h:9,min:45},{h:10,min:60}];
+const normPausen=(arr)=>(Array.isArray(arr)&&arr.length)?arr.map(r=>({h:+r.h||0,min:Math.max(0,Math.round(+r.min||0))})).filter(r=>r.h>0).sort((a,b)=>a.h-b.h):PAUSE_DEF();
+function setPausenregel(rules){PAUSENREGEL=normPausen(rules);}
+function pauseMinFor(grossMin){let p=0;const gh=grossMin/60;for(const r of PAUSENREGEL){if(gh>=r.h)p=r.min;}return p;}
+const normSd=(sd)=>{const pr=normPausen(sd&&sd.pausenregel);setPausenregel(pr);
+  return{...sd,rollen:{...ROLLEN_DEF,...((sd&&sd.rollen)||{})},
   zuschlaege:{regeln:(sd&&sd.zuschlaege&&sd.zuschlaege.regeln)||ZUSCHLAG_DEF.regeln.map(r=>({...r})),
     feiertage:(sd&&sd.zuschlaege&&sd.zuschlaege.feiertage)||[...ZUSCHLAG_DEF.feiertage]},
   chefTel:(sd&&sd.chefTel)||"",fuelBudget:(sd&&sd.fuelBudget)||0,zielStunden:(sd&&sd.zielStunden)||40,
-  istToleranz:(sd&&sd.istToleranz)||15,urlaubTage:(sd&&sd.urlaubTage)||25});
+  istToleranz:(sd&&sd.istToleranz)||15,urlaubTage:(sd&&sd.urlaubTage)||25,pausenregel:pr};};
 
 // ---------- Mitteilungs-Themen je Rolle (V10.1) ----------
 const TOPICS={allgemein:"Allgemein",problem:"Problem",lohn:"Lohn",kraftstoff:"Kraftstoff",material:"Material",ln:"LN"};
@@ -210,11 +217,10 @@ const isX=(x)=>["x","X","1","ja","JA","Ja","✓"].includes(clean(x));
 const euro=(n)=>`${Number(n||0).toFixed(2).replace(".",",")} €`;
 const parseHM=(s)=>{const m=/^(\d{1,2})[:.](\d{2})/.exec(clean(s));return m?(+m[1])*60+(+m[2]):null;};
 function splitUhrzeit(u){const m=/^(\d{1,2}[:.]\d{2})\s*[-–]\s*(\d{1,2}[:.]\d{2})/.exec(clean(u));return m?[m[1].replace(".",":"),m[2].replace(".",":")]:[null,null];}
-// NEUE Pausenregel: ≤5h → 0 · 5h01–8h59 → 30 · 9h00–9h59 → 45 · ab 10h → 60
+// Pause = konfigurierbar via Stammdaten (PAUSENREGEL). Standard: ab 5h→30, ab 9h→45, ab 10h→60.
 function netMinutes(von,bis){const a=parseHM(von),b=parseHM(bis);if(a==null||b==null)return 0;
   let d=b-a;if(d<=0)d+=1440;
-  if(d>=600)d-=60;else if(d>=540)d-=45;else if(d>300)d-=30;
-  return d;}
+  return Math.max(0,d-pauseMinFor(d));}
 const fmtH=(min)=>`${Math.floor((min||0)/60)}:${String((min||0)%60).padStart(2,"0")}`;
 const initials=(n)=>clean(n).split(" ").filter(Boolean).map(w=>w[0]).join("").slice(0,2).toUpperCase();
 function isoWeek(d){const t=new Date(d);t.setHours(0,0,0,0);t.setDate(t.getDate()+3-((t.getDay()+6)%7));const w1=new Date(t.getFullYear(),0,4);return 1+Math.round(((t-w1)/86400000-3+((w1.getDay()+6)%7))/7);}
@@ -3111,6 +3117,18 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
         onChange={e=>setStammdaten({...sd,dispoPin:e.target.value})}/></label>
       <label className="lbl">Ziel-Stunden/Woche (Auslastung)<input className="inp" type="number" value={sd.zielStunden||40}
         onChange={e=>setStammdaten({...sd,zielStunden:+e.target.value||40})}/></label></div></Sec>
+    <Sec n="⏸" t="PAUSENREGEL — FREI WÄHLBAR" sub={'Eigene Stufen: „ab X Std Arbeit → Y Min Pause". Wirkt direkt auf die NETTO-Stunden (Brutto − Pause) in allen Bilanzen und der Lohnberechnung. Standard: ab 5h→30, ab 9h→45, ab 10h→60.'}>
+      {(sd.pausenregel&&sd.pausenregel.length?sd.pausenregel:[{h:5,min:30},{h:9,min:45},{h:10,min:60}]).map((r,i,arr)=>(<div key={i} className="pause-row">
+        <span className="pause-lbl">{tt("ab")}</span>
+        <input className="inp pause-in" type="number" step="0.5" min="0" value={r.h} onChange={e=>{const nr=arr.map((x,j)=>j===i?{...x,h:+e.target.value||0}:x);setStammdaten({...sd,pausenregel:nr});setPausenregel(nr);}}/>
+        <span className="pause-lbl">Std →</span>
+        <input className="inp pause-in" type="number" step="5" min="0" value={r.min} onChange={e=>{const nr=arr.map((x,j)=>j===i?{...x,min:+e.target.value||0}:x);setStammdaten({...sd,pausenregel:nr});setPausenregel(nr);}}/>
+        <span className="pause-lbl">Min {tt("Pause")}</span>
+        <button className="edp-del" title={tt("Stufe entfernen")} onClick={()=>{const nr=arr.filter((_,j)=>j!==i);setStammdaten({...sd,pausenregel:nr});setPausenregel(nr);}}>×</button></div>))}
+      <div className="rowbtns" style={{marginTop:8}}>
+        <button className="btn-ghost" onClick={()=>{const cur=(sd.pausenregel&&sd.pausenregel.length?sd.pausenregel:[{h:5,min:30},{h:9,min:45},{h:10,min:60}]);const nr=[...cur,{h:0,min:0}];setStammdaten({...sd,pausenregel:nr});setPausenregel(nr);}}>＋ {tt("Stufe hinzufügen")}</button>
+        <button className="btn-ghost" onClick={()=>{const nr=[{h:5,min:30},{h:9,min:45},{h:10,min:60}];setStammdaten({...sd,pausenregel:nr});setPausenregel(nr);}}>{tt("Standard")}</button></div>
+      <div className="hint" style={{marginTop:6}}>Beispiel: Schicht 07:00–19:00 = 12h brutto → bei „ab 10h→60" = 11:00 Netto. Änderungen wirken sofort.</div></Sec>
     {(drole==="master"||drole==="chefin")&&<Sec n="🔑" t="ZUGRIFF & ROLLEN — PIN JE ROLLE"
       sub={'Ein Login-Feld für alle: Der eingegebene PIN bestimmt die Rolle. Leeres Feld = Rolle deaktiviert. Master-PIN = Feld "Dispo-PIN (Master)" unter Parameter.'}>
       <div className="zug-grid">
