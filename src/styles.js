@@ -139,12 +139,6 @@ textarea.inp{resize:vertical}
 .mode-pill.team{background:rgba(47,107,51,.25);color:#A5DBAA}.mode-pill.lokal{background:rgba(255,255,255,.08);color:#9BA6B2}
 .side-out{display:flex;align-items:center;gap:9px;background:transparent;border:1px solid #2A3140;color:#9BA6B2;padding:9px 12px;border-radius:11px;font-size:12.5px;font-weight:700}
 .side-out:hover{background:${C.shell2}}
-/* Bloc identité premium en pied de sidebar */
-.side-id{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:12px;background:rgba(255,255,255,.045);border:1px solid rgba(194,154,75,.15)}
-.side-id .av,.side-id .av-img{border-radius:50%;box-shadow:0 0 0 2px rgba(194,154,75,.4);flex:0 0 auto}
-.side-id-txt{min-width:0;flex:1}
-.side-id-txt b{display:block;color:#EAF0F6;font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
-.side-id-txt span{display:block;color:${C.primSoft};font-size:10px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
 .main{min-width:0}
 .mainbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 26px;background:rgba(244,246,249,.85);backdrop-filter:blur(8px);position:sticky;top:0;z-index:20;border-bottom:1px solid ${C.line}}
 .mainbar-t{font-size:19px;font-weight:900;letter-spacing:-.3px}
