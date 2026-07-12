@@ -1104,7 +1104,7 @@ function Dispo(props){
     <aside className={"side no-print"+(menuOpen?" open":"")}>
       <div className="side-brand"><LogoChip h={30}/></div>
       <nav className="side-nav">{NAV.map(([grp,items])=>{const gopen=openGrp===grp;const gb=items.reduce((s,it)=>s+badge(it[0]),0);return(<div key={grp} className={"side-grp"+(gopen?" gopen":"")}>
-        <button className="side-grp-h" onClick={()=>setOpenGrp(gopen?null:grp)}><span>{tt(grp)}</span>{gb>0&&<i className="grp-badge">{gb}</i>}<i className="grp-caret">›</i></button>
+        <button className="side-grp-h" onClick={()=>setOpenGrp(gopen?null:grp)}><span>{tt(grp)}</span>{gb>0&&<i className="grp-alert">{gb}</i>}<i className="grp-badge" title={tt("Untermenüs")}>{items.length}</i><i className="grp-caret">›</i></button>
         <div className="side-grp-items">{items.map(([id,lbl,ic])=>(<button key={id} className={view===id?"on":""} onClick={()=>{setView(id);setMenuOpen(false);}}>
           {ic}<span>{tt(lbl)}</span>{badge(id)>0&&<i className="badge">{badge(id)}</i>}</button>))}</div>
       </div>);})}</nav>
