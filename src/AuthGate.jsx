@@ -84,9 +84,14 @@ export default function AuthGate() {
     if (np.length < 6) { setErr("Passwort: mindestens 6 Zeichen."); return; }
     setErr(""); setBusy(true);
     const { error } = await supabase.auth.updateUser({ password: np });
+    if (error) { setBusy(false); setErr(error.message); return; }
+    // Sortie propre de la session "recovery" : on nettoie l'URL, on déconnecte,
+    // puis l'utilisateur se reconnecte normalement avec son nouveau mot de passe.
+    setRecovery(false); setNp("");
+    try { window.history.replaceState(null, "", window.location.pathname); } catch (_) {}
+    await supabase.auth.signOut();
     setBusy(false);
-    if (error) setErr(error.message);
-    else { setRecovery(false); setNp(""); setInfo("Passwort geändert."); }
+    setInfo("Passwort gesetzt. Bitte melde dich jetzt mit deinem neuen Passwort an.");
   };
 
   const loadingScreen = (txt) => (

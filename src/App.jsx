@@ -3201,7 +3201,10 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
   const[busyK,setBusyK]=useState("");        // action en cours
   const[nrEmail,setNrEmail]=useState("");const[nrRole,setNrRole]=useState("einsatzleiter");
   const callAdmin=async(body)=>{const{data:d,error}=await supabase.functions.invoke("admin-accounts",{body});
-    if(error)throw new Error(error.message||"Serverfehler");if(d&&d.error)throw new Error(d.error);return d;};
+    if(error){let msg=error.message||"Serverfehler";
+      try{const b=await error.context.json();if(b&&b.error)msg=b.error;}catch(_){}
+      throw new Error(msg);}
+    if(d&&d.error)throw new Error(d.error);return d;};
   const loadKonten=async()=>{try{const d=await callAdmin({action:"list"});setKonten(d.profiles||[]);}catch(e){setKonten([]);toast&&toast(e.message,"warn");}};
   useEffect(()=>{if(isAdmin)loadKonten();/* eslint-disable-next-line */},[]);
   const accOf=(m)=>(konten||[]).find(p=>p.mitarbeiter_id===m.id||(p.email&&m.email&&p.email.toLowerCase()===(m.email||"").toLowerCase()));
@@ -3211,8 +3214,12 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
   const inviteRole=async()=>{if(!nrEmail)return toast&&toast("E-Mail eingeben","warn");
     setBusyK("role");try{await callAdmin({action:"invite",email:nrEmail.trim(),role:"disposition",drole:nrRole,redirectTo:location.origin});
       toast&&toast("Einladung gesendet");setNrEmail("");await loadKonten();}catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
-  const resetPw=async(email)=>{if(!email)return;setBusyK(email);try{await callAdmin({action:"resetPassword",email:email.trim(),redirectTo:location.origin});
-    toast&&toast("Passwort-Reset-E-Mail gesendet");}catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
+  const resetPw=async(acc)=>{if(!acc||!acc.id){toast&&toast("Noch kein Konto — zuerst einladen.","warn");return;}
+    const temp="J"+Math.random().toString(36).slice(2,8)+Math.floor(10+Math.random()*89);
+    setBusyK(acc.email);
+    try{await callAdmin({action:"resetPassword",userId:acc.id,newPassword:temp});
+      alert(`Neues Passwort für ${acc.email}:\n\n   ${temp}\n\nBitte der Person mitteilen. Sie kann es danach im Profil unter „Passwort ändern" selbst ändern.`);}
+    catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
   const roleKonten=(konten||[]).filter(p=>p.role==="disposition");
 
   return(<div>
@@ -3254,7 +3261,7 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
           <td><input className="inp cell" type="date" value={m.geburtstag||""} onChange={e=>upd(i,"geburtstag",e.target.value)}/></td>
           <td><input className="inp cell" type="email" value={m.email||""} placeholder="—" onChange={e=>upd(i,"email",e.target.value)}/></td>
           {isAdmin&&<td>{(()=>{const a=accOf(m);
-            if(a)return(<span className="konto-st">{a.aktiv===false?"⛔":a.confirmed?"✓ Aktiv":"⏳ Eingel."}<button className="linkbtn" disabled={busyK===m.email} onClick={()=>resetPw(m.email)}>Reset</button></span>);
+            if(a)return(<span className="konto-st">{a.aktiv===false?"⛔":a.confirmed?"✓ Aktiv":"⏳ Eingel."}<button className="linkbtn" disabled={busyK===m.email} onClick={()=>resetPw(a)}>Reset</button></span>);
             return(<button className="btn-ghost sm" disabled={!m.email||busyK===m.id} onClick={()=>inviteMA(m)}>{busyK===m.id?"…":"Einladen"}</button>);})()}</td>}
           <td><button className="edp-del" onClick={()=>del(i)}>×</button></td></tr>))}</tbody></table></div>
       <button className="btn-addp" style={{marginTop:10}} onClick={add}>+ Mitarbeiter</button>
@@ -3273,7 +3280,7 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
           <tbody>{roleKonten.length?roleKonten.map(p=>(<tr key={p.id}>
             <td>{p.email}</td><td>{tt(DROLE_LABEL[p.drole]||"—")}</td>
             <td>{p.aktiv===false?"⛔ Deaktiviert":p.confirmed?"✓ Aktiv":"⏳ Eingeladen"}</td>
-            <td><button className="linkbtn" disabled={busyK===p.email} onClick={()=>resetPw(p.email)}>Reset</button></td></tr>)):
+            <td><button className="linkbtn" disabled={busyK===p.email} onClick={()=>resetPw(p)}>Reset</button></td></tr>)):
             <tr><td colSpan={4} className="hint">Noch keine Rollen-Zugänge.</td></tr>}</tbody></table></div>}</Sec>}
     <Sec n="🎓" t="NACHWEISE & ZERTIFIKATE JE MITARBEITER"
       sub="Sehtest, Tauglichkeit, ärztliche Atteste / Krankenhaus-Zertifikate, Schulungen … Mit Ablaufdatum pflegen — 30 Tage vor Ablauf warnt das Cockpit automatisch. Der Mitarbeiter sieht seine Nachweise im Profil.">

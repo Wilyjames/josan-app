@@ -49,10 +49,13 @@ Deno.serve(async (req) => {
     // --- LISTE ---
     if (action === "list") {
       const { data, error } = await admin.from("profiles").select("*").order("created_at", { ascending: true });
-      if (error) throw error;
-      // Statut de confirmation (invité / actif) depuis auth
-      const { data: users } = await admin.auth.admin.listUsers({ page: 1, perPage: 1000 });
-      const byId = new Map((users?.users || []).map((x) => [x.id, x]));
+      if (error) return json({ error: error.message }, 400);
+      // Statut de confirmation (invité / actif) — résilient si listUsers échoue
+      let byId = new Map();
+      try {
+        const { data: users } = await admin.auth.admin.listUsers({ page: 1, perPage: 200 });
+        byId = new Map((users?.users || []).map((x) => [x.id, x]));
+      } catch (_) { /* on renvoie quand même les comptes */ }
       const rows = (data || []).map((p) => {
         const au = byId.get(p.id);
         return { ...p, confirmed: !!au?.email_confirmed_at, last_sign_in_at: au?.last_sign_in_at || null };
@@ -81,9 +84,16 @@ Deno.serve(async (req) => {
     }
 
     // --- RÉINITIALISATION MOT DE PASSE ---
+    // Priorité : l'admin fixe directement un mot de passe temporaire (sans e-mail, non
+    // limité par le quota). Repli : e-mail de réinitialisation si seulement l'e-mail est fourni.
     if (action === "resetPassword") {
-      const { email, redirectTo } = body;
-      if (!email) return json({ error: "email erforderlich" }, 400);
+      const { userId, newPassword, email, redirectTo } = body;
+      if (userId && newPassword) {
+        const { error } = await admin.auth.admin.updateUserById(userId, { password: newPassword });
+        if (error) return json({ error: error.message }, 400);
+        return json({ ok: true });
+      }
+      if (!email) return json({ error: "userId+newPassword oder email erforderlich" }, 400);
       const { error } = await admin.auth.resetPasswordForEmail(email, redirectTo ? { redirectTo } : undefined);
       if (error) return json({ error: error.message }, 400);
       return json({ ok: true });
@@ -109,6 +119,7 @@ Deno.serve(async (req) => {
 
     return json({ error: "Unbekannte Aktion" }, 400);
   } catch (e) {
-    return json({ error: String(e) }, 500);
+    console.error("admin-accounts error:", e);
+    return json({ error: String(e && e.message || e) }, 500);
   }
 });
