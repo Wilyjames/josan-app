@@ -688,7 +688,7 @@ function demoData(){
     {id:"demo4",typ:"vorschuss",name:"Bertan Bogazkaya",status:"genehmigt",erstellt:iso2(heute),betrag:300,detail:"Vorschuss"}],
    msgs:[
     {id:"m-demo",maId:"daniel-hebinger",name:"Daniel Hebinger",from:"dispo",von:"Disposition",topic:"allgemein",text:"Willkommen in der neuen Josan-App! Bitte bestätige deinen Wochenplan. – Disposition",ts:iso2(heute),rd:true,rm:false},
-    {id:"m-prob",maId:"teddy-noumsi",name:"Teddy Noumsi",from:"ma",topic:"problem",text:"⚠ PROBLEM · Zufahrt Tor 3 blockiert — Sicherungsmaterial kommt nicht durch",ts:iso2(heute),rd:false,rm:true},
+    {id:"m-prob",maId:"teddy-noumsi",name:"Teddy Noumsi",from:"ma",topic:"allgemein",text:"Alles bereit für morgen — Material vollständig. Danke!",ts:iso2(heute),rd:false,rm:false},
     {id:"m-lohn",maId:"franck-nami",name:"Franck Nami",from:"ma",topic:"lohn",text:"Frage zur letzten Abrechnung — Nachtzuschlag fehlt?",ts:iso2(heute),rd:false,rm:true},
     {id:"m-fuel",maId:"mesut-akbas",name:"Mesut Akbas",from:"ma",topic:"kraftstoff",text:"Tankkarte 2 funktioniert nicht an der Aral.",ts:iso2(heute),rd:false,rm:true}],
    brett:[{id:"b-demo",text:"Sicherheitsunterweisung am Montag 08:00 im Lager — Teilnahme Pflicht.",ts:iso2(heute),von:"Geschäftsführung",wichtig:true}],
@@ -699,11 +699,10 @@ function demoData(){
        [w1.tag+"|1|1"]:{st:"abgelehnt",wer:"Teddy Noumsi",motiv:"unleserlich",ts:iso2(heute)}},
    ist:{[w1.tag+"_0_0_0"]:{von:"07:05",bis:"19:02",st:"ok",ts:iso2(heute),plan:690},
         [w1.tag+"_1_1_0"]:{von:"07:00",bis:"17:30",st:"offen",ts:iso2(heute),plan:450}},
-   verf:{"teddy-noumsi":{[isoDay(new Date(monday.getTime()+4*86400000))]:"nein"},
-         "franck-nami":{[isoDay(new Date(heute.getTime()+2*86400000))]:"plus",[isoDay(new Date(heute.getTime()+3*86400000))]:"plus"}},
+   verf:{"franck-nami":{[isoDay(new Date(heute.getTime()+2*86400000))]:"plus",[isoDay(new Date(heute.getTime()+3*86400000))]:"plus"}},
    anwesen:{[w1.tag+"_0_4_0"]:{st:"vorort",ts:iso2(heute),name:"Daniel Hebinger"}},
    psaq:{[w1.tag+"_0_0_0"]:{ts:iso2(heute),name:"Daniel Hebinger"}},
-   qualis:[{id:"dq1",maId:"daniel-hebinger",name:"Sehtest G25",ablauf:isoDay(new Date(heute.getTime()+12*86400000))},
+   qualis:[{id:"dq1",maId:"daniel-hebinger",name:"Sehtest G25",ablauf:isoDay(new Date(heute.getTime()+300*86400000))},
            {id:"dq2",maId:"teddy-noumsi",name:"Tauglichkeit",ablauf:isoDay(new Date(heute.getTime()+200*86400000))}],
    fuelwk:{[w0.tag]:{l:212,eur:424,km:2650,ts:iso2(heute)}},
    hinweise:{"0_0":"Zufahrt über Tor 3 — Schlüssel beim Fahrdienstleiter."},
@@ -1086,6 +1085,8 @@ function Dispo(props){
   const allow=DISPO_ALLOW[drole]||DISPO_ALLOW.master;
   const NAV=NAVG.map(([grp,items])=>[grp,items.filter(it=>allow.includes(it[0]))]).filter(g=>g[1].length);
   const[view,setView]=useState(allow[0]||"cockpit");
+  const[menuOpen,setMenuOpen]=useState(false);
+  const[openGrp,setOpenGrp]=useState(()=>{const v=allow[0]||"cockpit";return (NAVG.find(g=>g[1].some(it=>it[0]===v))||NAVG[0]||["",[]])[0];});
   const week=data.weeks[wi];
   const seesAntrag=(a)=>drole==="einsatzleiter"?(a.typ==="urlaub"||a.typ==="krank"):true;
   const topics=ROLE_TOPICS[drole]||Object.keys(TOPICS);
@@ -1100,13 +1101,13 @@ function Dispo(props){
   const label=NAVG.flatMap(g=>g[1]).find(n=>n[0]===view)?.[1]||"";
   const go=(v)=>{if(allow.includes(v))setView(v);};
   return(<div className="shell">
-    <aside className="side no-print">
+    <aside className={"side no-print"+(menuOpen?" open":"")}>
       <div className="side-brand"><LogoChip h={30}/></div>
-      <nav className="side-nav">{NAV.map(([grp,items])=>(<div key={grp} className="side-grp">
-        <div className="side-grp-l">{tt(grp)}</div>
-        {items.map(([id,lbl,ic])=>(<button key={id} className={view===id?"on":""} onClick={()=>setView(id)}>
-          {ic}<span>{tt(lbl)}</span>{badge(id)>0&&<i className="badge">{badge(id)}</i>}</button>))}
-      </div>))}</nav>
+      <nav className="side-nav">{NAV.map(([grp,items])=>{const gopen=openGrp===grp;const gb=items.reduce((s,it)=>s+badge(it[0]),0);return(<div key={grp} className={"side-grp"+(gopen?" gopen":"")}>
+        <button className="side-grp-h" onClick={()=>setOpenGrp(gopen?null:grp)}><span>{tt(grp)}</span>{gb>0&&<i className="grp-badge">{gb}</i>}<i className="grp-caret">›</i></button>
+        <div className="side-grp-items">{items.map(([id,lbl,ic])=>(<button key={id} className={view===id?"on":""} onClick={()=>{setView(id);setMenuOpen(false);}}>
+          {ic}<span>{tt(lbl)}</span>{badge(id)>0&&<i className="badge">{badge(id)}</i>}</button>))}</div>
+      </div>);})}</nav>
       <div className="side-foot">
         <div className="role-chip" title={tt("Angemeldete Rolle")}>🔑 {tt(DROLE_LABEL[drole]||"Master")}</div>
         <div className="ui-tgl no-print">
@@ -1118,10 +1119,17 @@ function Dispo(props){
         <div className={"mode-pill "+MODE}>{MODE==="team"?"Team-Modus":"Lokal"}</div>
         <button className="side-out" onClick={onHome}>{I.logout}<span>Abmelden</span></button></div>
     </aside>
+    {menuOpen&&<div className="side-ov no-print" onClick={()=>setMenuOpen(false)}/>}
     <main className="main">
       <header className="mainbar no-print">
+        <button className="burger no-print" onClick={()=>setMenuOpen(true)} aria-label="Menu">☰</button>
         <div className="mainbar-t">{tt(label)}</div>
         {["plan","bilanz","wa","fuel","material","ln"].includes(view)&&week&&<WeekPicker data={data} wi={wi} setWi={setWi}/>}
+        <div className="mainbar-tools no-print">
+          <button className="mbt" title={tt("Hell / Dunkel")} onClick={()=>setUi({...ui,theme:ui.theme==="dunkel"?"hell":"dunkel"})}>{ui.theme==="dunkel"?"☀️":"🌙"}</button>
+          <select className="mbt-lang" value={ui.lang||"de"} title={tt("Sprache / Language")} onChange={e=>setUi({...ui,lang:e.target.value})}>{LANGS.map(([k,l])=><option key={k} value={k}>{l}</option>)}</select>
+          <button className="mbt" title={tt("Abmelden")} onClick={onHome}>⏻</button>
+        </div>
       </header>
       <div className="content">
         {view==="cockpit"&&<Cockpit {...props} goto={(v,i)=>{if(i!=null)setWi(i);go(v);}}/>}
