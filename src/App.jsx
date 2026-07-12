@@ -3887,9 +3887,7 @@ function FirstLogin({me,sd,setStammdaten,toast}){
   const[gb,setGb]=useState(me.geburtstag||"");
   const patch=(extra)=>setStammdaten({...sd,mitarbeiter:(sd.mitarbeiter||[]).map(m=>m.id===me.id?{...m,...extra,setupOk:true}:m)});
   const save=()=>{
-    if(p1&&!/^[0-9]{4,8}$/.test(p1))return toast(tt("PIN: 4–8 Ziffern"),"warn");
-    if(p1!==p2)return toast(tt("PINs stimmen nicht überein"),"warn");
-    patch({...(p1?{pin:p1}:{}),sprache:lang,notfallName:clean(nfName),notfallTel:normTel(nfTel),geburtstag:gb||""});
+    patch({sprache:lang,notfallName:clean(nfName),notfallTel:normTel(nfTel),geburtstag:gb||""});
     toast(tt("Willkommen an Bord! Profil eingerichtet ✓"));};
   const vor=(me.name||"").split(" ")[0];
   return(<div className="modal-bg fl-bg"><div className="fl-card">
@@ -3899,7 +3897,7 @@ function FirstLogin({me,sd,setStammdaten,toast}){
       <div className="fl-ava"><Avatar id={me.id} name={me.name} size={72}/></div>
       <h2>{tt("Willkommen")}, {vor}! <span className="fl-wave">👋</span></h2>
       <p>{tt("Schön, dass du da bist. Zwei Minuten — dann ist deine App startklar.")}</p>
-      <div className="fl-steps">{[0,1,2].map(i=><i key={i} className={"fl-dot"+(i===step?" on":i<step?" done":"")}/>)}</div>
+      <div className="fl-steps">{[0,1].map(i=><i key={i} className={"fl-dot"+(i===step?" on":i<step?" done":"")}/>)}</div>
     </div>
     <div className="fl-body">
       {step===0&&<>
@@ -3913,14 +3911,6 @@ function FirstLogin({me,sd,setStammdaten,toast}){
         <div className="hint">{tt("Damit das Team dir gratulieren kann — und für die Personalakte.")}</div>
       </>}
       {step===1&&<>
-        <div className="fl-h">{tt("Eigene PIN wählen (optional, 4–8 Ziffern)")} 🔐</div>
-        <div className="fl-grid2">
-          <input className="inp" type="password" inputMode="numeric" value={p1} onChange={e=>setP1(e.target.value)} placeholder={tt("neue PIN")}/>
-          <input className="inp" type="password" inputMode="numeric" value={p2} onChange={e=>setP2(e.target.value)} placeholder={tt("PIN wiederholen")}/>
-        </div>
-        <div className="hint">{tt("Leer lassen = aktuelle PIN behalten.")}</div>
-      </>}
-      {step===2&&<>
         <div className="fl-h">{tt("Notfallkontakt")} 🚨</div>
         <input className="inp" value={nfName} onChange={e=>setNfName(e.target.value)} placeholder={tt("Name (z. B. Ehepartner, Eltern …)")}/>
         <input className="inp" style={{marginTop:8}} inputMode="tel" value={nfTel} onChange={e=>setNfTel(e.target.value)} placeholder="+49 …"/>
@@ -3928,7 +3918,7 @@ function FirstLogin({me,sd,setStammdaten,toast}){
       </>}
       <div className="fl-nav">
         {step>0?<button className="btn-ghost" onClick={()=>setStep(step-1)}>‹ {tt("Zurück")}</button>:<span/>}
-        {step<2?<button className="fl-cta" onClick={()=>setStep(step+1)}>{tt("Weiter")} ›</button>
+        {step<1?<button className="fl-cta" onClick={()=>setStep(step+1)}>{tt("Weiter")} ›</button>
                :<button className="fl-cta" onClick={save}>🚀 {tt("Los geht's!")}</button>}
       </div>
       <button className="fl-skip" onClick={()=>patch({sprache:lang})}>{tt("Später einrichten — direkt zur App")}</button>
