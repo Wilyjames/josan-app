@@ -144,6 +144,7 @@ function lohnVoll(sd,e,date,istRec){
 const ROLLEN_DEF={chefin:"",einsatzleiter:"",statistiker:"",kraftstoff:"",lohn:"",material:"",lnb:""};
 const DROLE_ORDER=["chefin","einsatzleiter","statistiker","lohn","kraftstoff","material","lnb"];
 const DROLE_LABEL={master:"Administrator",chefin:"Geschäftsführung",einsatzleiter:"Einsatzleitung",statistiker:"Controlling",kraftstoff:"Fuhrpark & Kraftstoff",lohn:"Lohnbuchhaltung",material:"Materialwirtschaft",lnb:"LN-Management"};
+const DROLE_IC={master:"👑",chefin:"💼",einsatzleiter:"🧭",statistiker:"📊",lohn:"💶",kraftstoff:"⛽",material:"📦",lnb:"✅"};
 const DROLE_DESC={chefin:"voller Zugriff (wie Master)",einsatzleiter:"Cockpit · Planung · Bilanz · WhatsApp · Mitteilungen · Anträge (nur Urlaub/Krank/Tausch)",
   statistiker:"Statistik & Gewinn-Cockpit · Übersichten · Bilanz (Lesen)",kraftstoff:"nur Kraftstoff-Auswertung",
   lohn:"Lohnabrechnungen & Stundenlöhne",material:"nur Material je Woche",
@@ -829,9 +830,16 @@ export default function App({account,onSignOut}={}){
   const[viewAsMa,setViewAsMa]=useState(null);   // Master/Chefin : voir la vue d'un Mitarbeiter précis
   const[welcome,setWelcome]=useState(null);     // accueil premium à la connexion
   const welcomedRef=useRef(false);
+  const routedRef=useRef(false);
   // Mode démo : interrupteur (Master/Chefin) persisté en session ; rechargement propre au bascule.
   const demoOn=typeof sessionStorage!=="undefined"&&sessionStorage.getItem("josan_demo")==="1";
   const setDemoMode=(on)=>{try{if(on)sessionStorage.setItem("josan_demo","1");else sessionStorage.removeItem("josan_demo");}catch(_){}location.reload();};
+  // Démo : basculer vers n'importe quel rôle Dispo, un Mitarbeiter, ou l'onboarding d'un nouveau MA
+  const applyDemoRole=(v)=>{setViewAsMa(null);setWelcome(null);
+    if(v==="new"){const mas=data?.stammdaten?.mitarbeiter||[];const m=mas[0];
+      if(m){setStammdaten({...data.stammdaten,mitarbeiter:mas.map(x=>x.id===m.id?{...x,setupOk:false}:x)});setSession({role:"ma",name:m.name});setScreen("ma");}return;}
+    if(v.startsWith("d:")){setSession({role:"dispo",drole:v.slice(2)});setScreen("dispo");}
+    else if(v.startsWith("m:")){setSession({role:"ma",name:v.slice(2)});setScreen("ma");}};
   // Isole le mode démo AVANT les effets de chargement (rien n'est lu/écrit vers Supabase)
   useMemo(()=>{setDemo(demoOn||!!(account&&account.__devDemo));},[account,demoOn]);
   const[wi,setWi]=useState(0);
@@ -865,16 +873,16 @@ export default function App({account,onSignOut}={}){
   // Auto-connexion via le compte Supabase (login email/mot de passe).
   // Le rôle vient du COMPTE (table profiles), jamais d'un choix à l'écran.
   useEffect(()=>{
-    if(!account)return;
+    if(routedRef.current||!account)return; // router UNE seule fois (sinon écrase les bascules démo)
     if(account.role==="disposition"){
       setSession({role:"dispo",drole:account.drole||"master"});
-      setScreen("dispo");
+      setScreen("dispo");routedRef.current=true;
     }else if(account.role==="mitarbeiter"){
       if(!data)return; // on retrouve le nom une fois les données chargées
       const mas=data.stammdaten?.mitarbeiter||[];
       const m=mas.find(x=>x.id===account.mitarbeiter_id)
            ||mas.find(x=>x.email&&account.email&&x.email===account.email);
-      if(m){setSession({role:"ma",name:m.name});setScreen("ma");}
+      if(m){setSession({role:"ma",name:m.name});setScreen("ma");routedRef.current=true;}
     }
   },[account,data]);
 
@@ -1066,9 +1074,18 @@ export default function App({account,onSignOut}={}){
     return(<div className="app-bg"><style>{css}</style>
       <div style={{minHeight:"100svh",display:"flex",alignItems:"center",justifyContent:"center",color:"#8894A2",fontFamily:"Inter, sans-serif"}}>Lädt …</div></div>);
 
-  return(<div className="app-bg"><style>{css}</style>
+  return(<div className={"app-bg"+(demoOn?" demoact":"")}><style>{css}</style>
+    {demoOn&&<div className="demo-bar no-print">
+      <span className="demo-badge">🎭 Demo</span>
+      <DemoRolePicker
+        value={session?.role==="ma"?("m:"+session.name):("d:"+(session?.drole||"master"))}
+        label={session?.role==="ma"?(session.name||"Mitarbeiter"):tt(DROLE_LABEL[session?.drole||"master"])}
+        icon={session?.role==="ma"?"👤":DROLE_IC[session?.drole||"master"]}
+        mitarbeiter={data?.stammdaten?.mitarbeiter}
+        onPick={applyDemoRole}/>
+      <button className="demo-exit" onClick={()=>setDemoMode(false)} title={tt("Demo-Modus beenden")}>✕</button>
+    </div>}
     {welcome&&<WelcomeSplash {...welcome} onDone={()=>setWelcome(null)}/>}
-    {demoOn&&<button className="demo-pill no-print" onClick={()=>setDemoMode(false)} title={tt("Demo-Modus beenden")}>🎭 DEMO&nbsp;· {tt("beenden")}</button>}
     {screen==="landing"&&<Login data={data} ui={ui} setUi={setUi} onFile={()=>fileRef.current.click()} onDemo={useDemo} onSharePoint={importSharePoint}
       onDispo={(pin,role)=>{const p=String(pin||"");if(!p)return "Bitte PIN eingeben.";
         const sd=data?.stammdaten;
@@ -1176,6 +1193,23 @@ const NAVG=[
  ["PLANUNG",[["plan","Wochenplan",I.plan],["quartal","Wochen-Übersicht",I.grid],["bilanz","Wochenbilanz",I.rows],["fuel","Kraftstoff",I.fuel],["material","Material",I.box],["ln","Leistungsnachweise",I.check]]],
  ["KOMMUNIKATION",[["wa","WhatsApp",I.send],["msgs","Mitteilungen",I.mail],["antr","Anträge",I.inbox]]],
  ["VERWALTUNG",[["lohn","Lohnabrechnungen",I.doc],["lohnmonat","Lohn-Monat",I.calc],["loehne","Stundenlöhne",I.wallet],["speicher","Speicher",I.grid],["stamm","Stammdaten",I.users]]]];
+// Sélecteur de rôle en démo — menu déroulant raffiné (sections + icônes + avatars)
+function DemoRolePicker({value,label,icon,mitarbeiter,onPick}){
+  const[open,setOpen]=useState(false);
+  const roles=["master",...DROLE_ORDER];
+  return(<div className={"drp"+(open?" open":"")}>
+    <button className="drp-btn" onClick={()=>setOpen(o=>!o)}><span className="drp-cur"><span className="drp-ic">{icon}</span><span className="drp-lbl">{label}</span></span><i>▾</i></button>
+    {open&&<><div className="drp-ov" onClick={()=>setOpen(false)}/>
+    <div className="drp-panel">
+      <div className="drp-sec">Disposition</div>
+      {roles.map(k=><button key={k} className={"drp-item"+(value==="d:"+k?" on":"")} onClick={()=>{onPick("d:"+k);setOpen(false);}}><span className="drp-ic">{DROLE_IC[k]}</span>{tt(DROLE_LABEL[k])}</button>)}
+      <div className="drp-sec">Mitarbeiter</div>
+      <button className={"drp-item"+(value==="new"?" on":"")} onClick={()=>{onPick("new");setOpen(false);}}><span className="drp-ic">🆕</span>{tt("Neuer Mitarbeiter (Einrichtung)")}</button>
+      {(mitarbeiter||[]).map(m=><button key={m.id} className={"drp-item"+(value==="m:"+m.name?" on":"")} onClick={()=>{onPick("m:"+m.name);setOpen(false);}}><Avatar id={m.id} name={m.name} size={22}/>{m.name}</button>)}
+    </div></>}
+  </div>);
+}
+
 // Modal réutilisable : changer son propre mot de passe (Supabase)
 function PasswordModal({onClose,toast}){
   const[p1,setP1]=useState("");const[p2,setP2]=useState("");const[show,setShow]=useState(false);
@@ -3253,6 +3287,21 @@ function ZertPflege({sd,qualis,setQualis,toast}){
         <button className="edp-del" onClick={()=>setQualis((qualis||[]).filter(x=>x.id!==q.id))}>×</button></div>);})
       :<Empty>Noch keine Nachweise für diese Person.</Empty>}
   </div>);}
+// Simulation de la gestion des comptes en mode DÉMO (aucun vrai compte / e-mail)
+let DEMO_KONTEN=null;
+async function demoAdmin(body,sd){
+  if(DEMO_KONTEN===null){
+    const mas=(sd?.mitarbeiter||[]);
+    DEMO_KONTEN=mas.slice(0,2).map((m,i)=>({id:"dk-"+m.id,email:m.email||slug(m.name)+"@josan.app",role:"mitarbeiter",drole:null,mitarbeiter_id:m.id,aktiv:true,confirmed:i===0,created_at:""}));
+    DEMO_KONTEN.push({id:"dk-el",email:"einsatzleitung@josan.app",role:"disposition",drole:"einsatzleiter",aktiv:true,confirmed:true,created_at:""});
+  }
+  const a=body.action;
+  if(a==="list")return{profiles:DEMO_KONTEN.slice()};
+  if(a==="invite"){DEMO_KONTEN=[...DEMO_KONTEN,{id:"dk-"+uid(),email:body.email,role:body.role,drole:body.drole||null,mitarbeiter_id:body.mitarbeiter_id||null,aktiv:true,confirmed:false,created_at:""}];return{ok:true};}
+  if(a==="setActive"){DEMO_KONTEN=DEMO_KONTEN.map(p=>p.id===body.userId?{...p,aktiv:!!body.aktiv}:p);return{ok:true};}
+  if(a==="delete"){DEMO_KONTEN=DEMO_KONTEN.filter(p=>p.id!==body.userId);return{ok:true};}
+  return{ok:true};
+}
 function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,qualis,setQualis,clearWeeks,importSharePoint,demoOn,setDemoMode}){
   const sd=data.stammdaten;
   const upd=(i,f,v)=>{const list=sd.mitarbeiter.slice();list[i]={...list[i],[f]:f==="tel"?normTel(v):v};
@@ -3265,7 +3314,9 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
   const[konten,setKonten]=useState(null);   // liste des comptes ; null = pas encore chargé
   const[busyK,setBusyK]=useState("");        // action en cours
   const[nrEmail,setNrEmail]=useState("");const[nrRole,setNrRole]=useState("einsatzleiter");
-  const callAdmin=async(body)=>{const{data:d,error}=await supabase.functions.invoke("admin-accounts",{body});
+  const callAdmin=async(body)=>{
+    if(demoOn)return demoAdmin(body,sd);
+    const{data:d,error}=await supabase.functions.invoke("admin-accounts",{body});
     if(error){let msg=error.message||"Serverfehler";
       try{const b=await error.context.json();if(b&&b.error)msg=b.error;}catch(_){}
       throw new Error(msg);}

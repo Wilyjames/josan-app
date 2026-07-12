@@ -104,9 +104,28 @@ textarea.inp{resize:vertical}
 @keyframes wtIn{from{opacity:0;transform:translate(-50%,-14px)}to{opacity:1;transform:translate(-50%,0)}}
 @keyframes wtOut{to{opacity:0;transform:translate(-50%,-14px)}}
 @keyframes wsWave{0%,60%,100%{transform:rotate(0)}20%{transform:rotate(20deg)}40%{transform:rotate(-10deg)}}
-/* Badge persistant "DEMO" (bas-droit) pour sortir du mode démo de partout */
-.demo-pill{position:fixed;bottom:calc(72px + env(safe-area-inset-bottom));right:12px;z-index:8800;display:inline-flex;align-items:center;gap:6px;padding:9px 15px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:linear-gradient(135deg,#C29A4B,#9E7C36);color:#1A130A;font-family:inherit;font-size:12px;font-weight:900;letter-spacing:.4px;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.34);text-transform:uppercase}
-.demo-pill:hover{filter:brightness(1.07)}
+/* Barre démo raffinée : bandeau sombre glassy + menu déroulant élégant (bac à sable) */
+.demo-bar{position:sticky;top:0;z-index:9500;display:flex;align-items:center;gap:10px;padding:7px 14px;min-height:40px;box-sizing:border-box;background:rgba(11,17,26,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(194,154,75,.32);box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.demo-badge{font-size:10px;font-weight:900;letter-spacing:.8px;text-transform:uppercase;color:#12253D;background:linear-gradient(135deg,#D4BC85,#B99A56);padding:5px 11px;border-radius:999px;flex:0 0 auto;box-shadow:0 3px 10px rgba(194,154,75,.4)}
+.demo-exit{flex:0 0 auto;margin-left:auto;width:28px;height:28px;border-radius:9px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#C7D0DB;font-size:14px;cursor:pointer;line-height:1}
+.demo-exit:hover{background:rgba(255,255,255,.13);color:#fff}
+.demoact .mainbar{top:40px}
+.drp{position:relative;flex:1 1 auto;max-width:280px;min-width:0}
+.drp-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-radius:11px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#EAF0F6;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.drp-btn:hover{background:rgba(255,255,255,.1)}
+.drp-cur{display:flex;align-items:center;gap:8px;min-width:0}
+.drp-lbl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.drp-btn>i{font-style:normal;color:#C29A4B;font-size:11px;transition:transform .2s;flex:0 0 auto}
+.drp.open .drp-btn>i{transform:rotate(180deg)}
+.drp-ov{position:fixed;inset:0;z-index:15}
+.drp-panel{position:absolute;top:calc(100% + 7px);left:0;right:0;background:rgba(17,23,33,.98);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.1);border-radius:15px;box-shadow:0 24px 56px rgba(0,0,0,.55);padding:7px;max-height:64vh;overflow-y:auto;z-index:20;animation:drpIn .18s ease}
+@keyframes drpIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.drp-sec{font-size:9.5px;font-weight:900;letter-spacing:.7px;text-transform:uppercase;color:#7E8B9C;padding:9px 10px 4px}
+.drp-item{width:100%;display:flex;align-items:center;gap:10px;padding:9px 10px;border:none;border-radius:10px;background:none;color:#C7D0DB;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;text-align:left;transition:background .12s,color .12s}
+.drp-item:hover{background:rgba(255,255,255,.07);color:#fff}
+.drp-item.on{background:rgba(194,154,75,.15);color:#EAD9AE}
+.drp-item .av,.drp-item .av-img{border-radius:50%;flex:0 0 auto}
+.drp-ic{width:22px;text-align:center;font-size:15px;flex:0 0 auto}
 .side-nav button{display:flex;align-items:center;gap:11px;background:transparent;border:none;color:#9BA6B2;padding:11px 12px;border-radius:11px;font-size:13.5px;font-weight:700;position:relative;transition:background .13s,color .13s}
 .side-nav button:hover{background:${C.shell2};color:#D5DBE2}
 .side-nav button.on{background:linear-gradient(90deg,rgba(194,154,75,.16),transparent);color:#fff}
