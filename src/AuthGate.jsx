@@ -38,6 +38,7 @@ export default function AuthGate() {
   const [email, setEmail] = useState("");
   const [pw, setPw] = useState("");
   const [np, setNp] = useState("");                      // nouveau mot de passe (mode recovery)
+  const [showPw, setShowPw] = useState(false);           // afficher / masquer le mot de passe
   const [err, setErr] = useState("");
   const [info, setInfo] = useState("");
   const [busy, setBusy] = useState(false);
@@ -110,7 +111,10 @@ export default function AuthGate() {
       <div className="jg-wrap" style={{ position: "relative", zIndex: 2, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "clamp(20px,4vh,40px) 20px", textAlign: "center" }}>
         <form onSubmit={setNewPassword} className="jg-in3" style={formStyle}>
           <div style={{ color: "#fff", fontWeight: 900, fontSize: 19, marginBottom: 10 }}>Neues Passwort</div>
-          <input className="jg-inp" type="password" placeholder="Neues Passwort" value={np} onChange={(e) => setNp(e.target.value)} required autoComplete="new-password" style={inp} />
+          <div style={{ position: "relative" }}>
+            <input className="jg-inp" type={showPw ? "text" : "password"} placeholder="Neues Passwort" value={np} onChange={(e) => setNp(e.target.value)} required autoComplete="new-password" style={{ ...inp, paddingRight: 46 }} />
+            <button type="button" onClick={() => setShowPw((s) => !s)} title={showPw ? "Passwort verbergen" : "Passwort anzeigen"} style={eyeBtn}>{showPw ? "🙈" : "👁"}</button>
+          </div>
           {err && <div style={errStyle}>{err}</div>}
           <button className="jg-btn" type="submit" disabled={busy} style={btnStyle(busy)}>{busy ? "…" : "Speichern"}</button>
           <button type="button" className="jg-link" onClick={signOut}>Abbrechen</button>
@@ -181,7 +185,10 @@ export default function AuthGate() {
             <button type="button" className={"jg-tab" + (mode === "disposition" ? " on" : "")} onClick={() => { setMode("disposition"); setErr(""); }}>Disposition</button>
           </div>
           <input className="jg-inp" type="email" placeholder="E-Mail" value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="username" style={inp} />
-          <input className="jg-inp" type="password" placeholder="Passwort" value={pw} onChange={(e) => setPw(e.target.value)} required autoComplete="current-password" style={inp} />
+          <div style={{ position: "relative" }}>
+            <input className="jg-inp" type={showPw ? "text" : "password"} placeholder="Passwort" value={pw} onChange={(e) => setPw(e.target.value)} required autoComplete="current-password" style={{ ...inp, paddingRight: 46 }} />
+            <button type="button" onClick={() => setShowPw((s) => !s)} title={showPw ? "Passwort verbergen" : "Passwort anzeigen"} style={eyeBtn}>{showPw ? "🙈" : "👁"}</button>
+          </div>
           {err && <div style={errStyle}>{err}</div>}
           {info && <div style={infoStyle}>{info}</div>}
           <button className="jg-btn" type="submit" disabled={busy} style={btnStyle(busy)}>
@@ -203,6 +210,7 @@ const inp = {
   fontFamily: "inherit", background: "rgba(255,255,255,.09)", color: "#fff",
 };
 
+const eyeBtn = { position: "absolute", right: 8, top: "50%", transform: "translateY(-50%)", background: "none", border: "none", cursor: "pointer", fontSize: 17, opacity: .75, padding: 4, lineHeight: 1 };
 const formStyle = {
   width: "100%", maxWidth: 380, background: "rgba(255,255,255,.07)",
   backdropFilter: "blur(16px)", WebkitBackdropFilter: "blur(16px)",

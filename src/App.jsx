@@ -3800,7 +3800,7 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
   const down=async(l)=>{const f=await getFile(l.fileId);
     if(!f)return toast(tt("Datei nicht gefunden"),"err");
     downloadDataUrl(f.name||`Lohn_${l.monat}.pdf`,f.data);};
-  const[busyPw,setBusyPw]=useState(false);
+  const[busyPw,setBusyPw]=useState(false);const[showP,setShowP]=useState(false);
   const savePassword=async()=>{if(p1.length<6)return toast(tt("Passwort: mindestens 6 Zeichen"),"warn");
     if(p1!==p2)return toast(tt("Passwörter stimmen nicht überein"),"warn");
     setBusyPw(true);const{error}=await supabase.auth.updateUser({password:p1});setBusyPw(false);
@@ -3868,8 +3868,9 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
       </div>
       <div className="hint" style={{marginTop:8}}>✓ frei · ✚ möchte gern zusätzlich arbeiten · ✕ nicht verfügbar. Kein Ersatz für einen Urlaubsantrag!</div></Sec>
     {!viewAs&&<Sec n="✱" t={tt("Passwort ändern")}>
-      <label className="lbl">{tt("Neues Passwort")}<input className="inp" type="password" value={p1} onChange={e=>setP1(e.target.value)} autoComplete="new-password"/></label>
-      <label className="lbl">{tt("Wiederholen")}<input className="inp" type="password" value={p2} onChange={e=>setP2(e.target.value)} autoComplete="new-password"/></label>
+      <label className="lbl">{tt("Neues Passwort")}<input className="inp" type={showP?"text":"password"} value={p1} onChange={e=>setP1(e.target.value)} autoComplete="new-password"/></label>
+      <label className="lbl">{tt("Wiederholen")}<input className="inp" type={showP?"text":"password"} value={p2} onChange={e=>setP2(e.target.value)} autoComplete="new-password"/></label>
+      <button type="button" className="linkbtn" onClick={()=>setShowP(s=>!s)}>{showP?"🙈 "+tt("verbergen"):"👁 "+tt("Passwort anzeigen")}</button>
       <button className="btn-prim" style={{marginTop:10}} disabled={busyPw} onClick={savePassword}>{busyPw?"…":tt("Passwort speichern")}</button>
       <div className="hint" style={{marginTop:8}}>{tt("Mindestens 6 Zeichen. Ändert dein Login-Passwort.")}</div></Sec>}
   </div>);
