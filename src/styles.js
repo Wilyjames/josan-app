@@ -856,6 +856,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .burger{display:none;align-items:center;justify-content:center;width:42px;height:42px;border-radius:12px;border:1.5px solid rgba(19,26,38,.14);background:rgba(255,255,255,.92);font-size:19px;line-height:1;cursor:pointer;color:#12253D;flex:0 0 auto;padding:0}
 .burger:active{transform:scale(.94)}
 .mainbar-tools{display:none}
+.side-close{display:none}
 .side-ov{position:fixed;inset:0;background:rgba(6,12,22,.5);z-index:8500;backdrop-filter:blur(2px);animation:ovIn .2s ease}
 @keyframes ovIn{from{opacity:0}to{opacity:1}}
 .side-grp{border-bottom:1px solid rgba(255,255,255,.05)}
@@ -904,20 +905,43 @@ img,svg,canvas,video{max-width:100%;height:auto}
  .seg2 button{flex:1 1 auto;white-space:nowrap}
  .rowbtns,.fin-form,.mat-msg,.addr-row,.hinweis-row{flex-wrap:wrap}
  select.inp,.tsel,.inp{max-width:100%}
- .side.no-print{position:fixed!important;top:0;left:0;right:auto;bottom:0;width:82vw;max-width:320px;height:100vh;flex-direction:column!important;align-items:stretch;transform:translateX(-105%);transition:transform .3s cubic-bezier(.4,0,.2,1);z-index:9000;overflow-y:auto;padding:16px 12px calc(20px + env(safe-area-inset-bottom));box-shadow:12px 0 48px rgba(0,0,0,.45);border-top:none;gap:0}
+ /* ---- Tiroir mobile élégant : sections toujours dépliées (fini les taps), gros boutons ---- */
+ .side.no-print{position:fixed!important;top:0;left:0;right:auto;bottom:0;width:86vw;max-width:344px;height:100dvh;flex-direction:column!important;align-items:stretch;transform:translateX(-106%);transition:transform .32s cubic-bezier(.32,.72,0,1);z-index:9000;overflow:hidden;padding:0;box-shadow:26px 0 64px rgba(0,0,0,.5);border-top:none;gap:0;background:linear-gradient(184deg,#17212F 0%,#111926 55%,#0C131C 100%)}
  .side.open{transform:translateX(0)!important}
- .side-brand{display:flex!important;padding:4px 8px 14px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:8px}
- .side-nav{flex-direction:column!important;flex:1 1 auto!important;width:100%;overflow-x:visible;overflow-y:auto;gap:0}
- .side-grp{display:block!important;margin-bottom:2px;border-bottom:1px solid rgba(255,255,255,.06)}
- .side-grp-h{font-size:12.5px;letter-spacing:.5px;padding:14px 12px;color:#AEB9C6;border-radius:11px;cursor:pointer}
- .side-grp-h:active{background:rgba(255,255,255,.05)}
- .grp-caret{display:inline-block;transform:rotate(90deg)}
- .side-grp.gopen .grp-caret{transform:rotate(-90deg)}
- .side-grp-items{max-height:0;transition:max-height .3s ease}
- .side-grp.gopen .side-grp-items{max-height:720px}
- .side-nav button:not(.side-grp-h){flex-direction:row!important;justify-content:flex-start;gap:12px;font-size:14px;padding:12px 12px 12px 20px;min-width:0;width:100%;white-space:normal;text-align:left}
- .side-nav button.on:before{left:6px;right:auto;top:8px;bottom:8px;width:3px;height:auto}
- .side-foot{display:none!important}
+ .side-brand{display:flex!important;align-items:center;gap:12px;padding:calc(14px + env(safe-area-inset-top)) 16px 14px;border-bottom:1px solid rgba(194,154,75,.16);margin:0;flex:0 0 auto}
+ .side-close{display:inline-flex!important;align-items:center;justify-content:center;margin-left:auto;width:38px;height:38px;border-radius:11px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#C4CEDA;font-size:16px;cursor:pointer;flex:0 0 auto;padding:0;line-height:1}
+ .side-close:active{transform:scale(.93)}
+ .side-nav{flex-direction:column!important;flex:1 1 auto!important;width:100%;overflow-x:hidden;overflow-y:auto;gap:0;padding:8px 10px 10px;-webkit-overflow-scrolling:touch}
+ .side-grp{display:block!important;margin:0 0 4px;border-bottom:none}
+ /* En-tête des sections régulières = simple étiquette (non cliquable) */
+ .side-nav .side-grp:not(.mvs-grp) button.side-grp-h{flex-direction:row!important;justify-content:flex-start;align-items:center;gap:8px;width:100%;font-size:10.5px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#68788C;padding:15px 12px 6px;background:none!important;cursor:default;text-align:left}
+ .side-nav .side-grp:not(.mvs-grp) button.side-grp-h:before{content:none!important}
+ .side-nav .side-grp:not(.mvs-grp) .side-grp-h span{flex:0 0 auto}
+ .side-nav .side-grp:not(.mvs-grp) .grp-caret{display:none!important}
+ .side-grp-h .grp-alert{margin-left:8px}
+ /* Sections régulières toujours visibles */
+ .side-grp:not(.mvs-grp) .side-grp-items{max-height:none!important;overflow:visible!important;display:flex!important;flex-direction:column;gap:3px}
+ /* « Mitarbeiter-Ansicht » reste un accordéon (longue liste d'avatars) */
+ .mvs-grp button.side-grp-h{flex-direction:row!important;justify-content:flex-start;align-items:center;gap:10px;width:100%;font-size:13.5px;font-weight:800;color:#C7D0DB;padding:13px 14px;border-radius:13px;cursor:pointer}
+ .mvs-grp button.side-grp-h:before{content:none!important}
+ .mvs-grp .side-grp-h span{flex:1 1 auto}
+ .mvs-grp .grp-caret{display:inline-block!important;transform:rotate(90deg)}
+ .mvs-grp.gopen .grp-caret{transform:rotate(-90deg)}
+ .mvs-grp .side-grp-items{max-height:0;overflow:hidden;transition:max-height .3s ease}
+ .mvs-grp.gopen .side-grp-items{max-height:2000px}
+ /* Boutons de navigation : grands, lisibles, avec accent doré sur l'actif */
+ .side-nav button:not(.side-grp-h){flex-direction:row!important;justify-content:flex-start;gap:14px;font-size:15px;font-weight:700;padding:13px 14px;min-width:0;width:100%;white-space:normal;text-align:left;border-radius:13px;color:#C7D0DB;position:relative}
+ .side-nav button:not(.side-grp-h) svg{width:21px;height:21px;flex:0 0 auto;opacity:.82}
+ .side-nav button:not(.side-grp-h):active{background:rgba(255,255,255,.06)}
+ .side-nav button.on{background:linear-gradient(90deg,rgba(194,154,75,.26),rgba(194,154,75,.05))!important;color:#fff}
+ .side-nav button.on svg{opacity:1}
+ .side-nav button.on:before{left:0;right:auto;top:9px;bottom:9px;width:3.5px;height:auto;border-radius:0 2px 2px 0}
+ .side-nav .badge{margin-left:auto}
+ /* Pied : bouton Abmelden net en bas du tiroir */
+ .side-foot{display:flex!important;flex-direction:column;gap:0;padding:8px 12px calc(12px + env(safe-area-inset-bottom));border-top:1px solid rgba(194,154,75,.14);margin:0;flex:0 0 auto}
+ .side-foot .role-chip,.side-foot .ui-tgl,.side-foot .mode-pill,.side-foot .lang-sel{display:none!important}
+ .side-foot .side-out{display:flex!important;justify-content:center;border:1px solid rgba(255,255,255,.14);padding:12px;border-radius:12px;font-size:14px;color:#D8DFE9}
+ .side-foot .side-out span{display:inline!important}
  .content{padding:16px 14px 40px!important}
  .main{padding-bottom:0!important}
 }

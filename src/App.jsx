@@ -150,14 +150,14 @@ const DROLE_DESC={chefin:"voller Zugriff (wie Master)",einsatzleiter:"Cockpit ·
   lohn:"Lohnabrechnungen & Stundenlöhne",material:"nur Material je Woche",
   lnb:"Leistungsnachweise prüfen & verwalten"};
 const DISPO_ALLOW={
- master:["cockpit","monat","finanzen","plan","quartal","bilanz","fuel","material","ln","wa","msgs","antr","lohn","lohnmonat","loehne","speicher","stamm"],
- chefin:["cockpit","monat","finanzen","plan","quartal","bilanz","fuel","material","ln","wa","msgs","antr","lohn","lohnmonat","loehne","speicher","stamm"],
- einsatzleiter:["cockpit","plan","quartal","bilanz","wa","msgs","antr"],
- statistiker:["monat","quartal","bilanz","finanzen"],
- kraftstoff:["fuel","msgs"],
- lohn:["lohnmonat","lohn","loehne","bilanz","monat","msgs"],
- material:["material","msgs"],
- lnb:["ln","speicher","msgs"]};
+ master:["cockpit","monat","finanzen","plan","quartal","bilanz","fuel","material","ln","wa","msgs","antr","lohn","lohnmonat","loehne","speicher","stamm","konto"],
+ chefin:["cockpit","monat","finanzen","plan","quartal","bilanz","fuel","material","ln","wa","msgs","antr","lohn","lohnmonat","loehne","speicher","stamm","konto"],
+ einsatzleiter:["cockpit","plan","quartal","bilanz","wa","msgs","antr","konto"],
+ statistiker:["monat","quartal","bilanz","finanzen","konto"],
+ kraftstoff:["fuel","msgs","konto"],
+ lohn:["lohnmonat","lohn","loehne","bilanz","monat","msgs","konto"],
+ material:["material","msgs","konto"],
+ lnb:["ln","speicher","msgs","konto"]};
 const BILANZ_SECS={
  master:["01","02","03","04","05","06","07","08","09"],
  chefin:["01","02","03","04","05","06","07","08","09"],
@@ -1100,7 +1100,7 @@ export default function App({account,onSignOut}={}){
         if(!m||pin!==(m.pin||"0000"))return false;setSession({role:"ma",name});setScreen("ma");return true;}}/>}
     {screen==="dispo"&&viewAsMa&&data&&<MA {...shared} name={viewAsMa} viewAs
       onHome={()=>setViewAsMa(null)}/>}
-    {screen==="dispo"&&!viewAsMa&&data&&<Dispo {...shared} drole={session?.drole||"master"}
+    {screen==="dispo"&&!viewAsMa&&data&&<Dispo {...shared} drole={session?.drole||"master"} account={account}
       updateWeek={updateWeek} addWeek={addWeek} copyWeek={copyWeek}
       onExport={()=>{exportWorkbook(data);toast(tt("Excel exportiert"));}} onImport={()=>fileRef.current.click()}
       onViewAsMa={setViewAsMa}
@@ -1192,7 +1192,8 @@ const NAVG=[
  ["STEUERUNG",[["cockpit","Cockpit",I.cockpit],["monat","Monat & Statistik",I.chart],["finanzen","Kosten & Erlöse",I.euro]]],
  ["PLANUNG",[["plan","Wochenplan",I.plan],["quartal","Wochen-Übersicht",I.grid],["bilanz","Wochenbilanz",I.rows],["fuel","Kraftstoff",I.fuel],["material","Material",I.box],["ln","Leistungsnachweise",I.check]]],
  ["KOMMUNIKATION",[["wa","WhatsApp",I.send],["msgs","Mitteilungen",I.mail],["antr","Anträge",I.inbox]]],
- ["VERWALTUNG",[["lohn","Lohnabrechnungen",I.doc],["lohnmonat","Lohn-Monat",I.calc],["loehne","Stundenlöhne",I.wallet],["speicher","Speicher",I.grid],["stamm","Stammdaten",I.users]]]];
+ ["VERWALTUNG",[["lohn","Lohnabrechnungen",I.doc],["lohnmonat","Lohn-Monat",I.calc],["loehne","Stundenlöhne",I.wallet],["speicher","Speicher",I.grid],["stamm","Stammdaten",I.users]]],
+ ["KONTO",[["konto","Mein Konto",I.user]]]];
 // Sélecteur de rôle en démo — menu déroulant raffiné (sections + icônes + avatars)
 function DemoRolePicker({value,label,icon,mitarbeiter,onPick}){
   const[open,setOpen]=useState(false);
@@ -1265,7 +1266,8 @@ function Dispo(props){
   const go=(v)=>{if(allow.includes(v))setView(v);};
   return(<div className="shell">
     <aside className={"side no-print"+(menuOpen?" open":"")}>
-      <div className="side-brand"><LogoChip h={30}/></div>
+      <div className="side-brand"><LogoChip h={30}/>
+        <button className="side-close no-print" onClick={()=>setMenuOpen(false)} aria-label="Menü schließen">✕</button></div>
       <nav className="side-nav">
       {NAV.map(([grp,items])=>{const gopen=openGrp===grp;const gb=items.reduce((s,it)=>s+badge(it[0]),0);return(<div key={grp} className={"side-grp"+(gopen?" gopen":"")}>
         <button className="side-grp-h" onClick={()=>setOpenGrp(gopen?null:grp)}><span>{tt(grp)}</span>{gb>0&&<i className="grp-alert">{gb}</i>}<i className="grp-caret">›</i></button>
@@ -1318,6 +1320,7 @@ function Dispo(props){
         {view==="ln"&&<LNView {...props} week={week} drole={drole}/>}
         {view==="speicher"&&<SpeicherView {...props}/>}
         {view==="stamm"&&<Stammdaten {...props} onExport={props.onExport} onImport={props.onImport}/>}
+        {view==="konto"&&<KontoView account={props.account} drole={drole} data={data} toast={props.toast} demoOn={props.demoOn}/>}
       </div>
     </main>
     {pwModal&&<PasswordModal onClose={()=>setPwModal(false)} toast={props.toast}/>}
@@ -3298,9 +3301,91 @@ async function demoAdmin(body,sd){
   const a=body.action;
   if(a==="list")return{profiles:DEMO_KONTEN.slice()};
   if(a==="invite"){DEMO_KONTEN=[...DEMO_KONTEN,{id:"dk-"+uid(),email:body.email,role:body.role,drole:body.drole||null,mitarbeiter_id:body.mitarbeiter_id||null,aktiv:true,confirmed:false,created_at:""}];return{ok:true};}
+  if(a==="setRole"){DEMO_KONTEN=DEMO_KONTEN.map(p=>p.id===body.userId?{...p,role:"disposition",drole:body.drole}:p);return{ok:true};}
   if(a==="setActive"){DEMO_KONTEN=DEMO_KONTEN.map(p=>p.id===body.userId?{...p,aktiv:!!body.aktiv}:p);return{ok:true};}
   if(a==="delete"){DEMO_KONTEN=DEMO_KONTEN.filter(p=>p.id!==body.userId);return{ok:true};}
   return{ok:true};
+}
+// ================================================================
+// MEIN KONTO (Disposition) — persönlicher Zugang + Passwort + Team-Rollen
+// Ein Bereich wie das „Profil" beim Mitarbeiter. Jeder sieht seinen Zugang;
+// Master/Chefin vergeben & ändern hier die Rollen des Dispositions-Teams.
+// ================================================================
+function KontoView({account,drole,data,toast,demoOn}){
+  const isAdmin=drole==="master"||drole==="chefin";
+  const sd=data?.stammdaten;
+  const[pwOpen,setPwOpen]=useState(false);
+  const[konten,setKonten]=useState(null);   // liste des comptes ; null = pas encore chargé
+  const[busyK,setBusyK]=useState("");
+  const[nrEmail,setNrEmail]=useState("");const[nrRole,setNrRole]=useState("einsatzleiter");
+  const callAdmin=async(body)=>{
+    if(demoOn)return demoAdmin(body,sd);
+    const{data:d,error}=await supabase.functions.invoke("admin-accounts",{body});
+    if(error){let msg=error.message||"Serverfehler";
+      try{const b=await error.context.json();if(b&&b.error)msg=b.error;}catch(_){}
+      throw new Error(msg);}
+    if(d&&d.error)throw new Error(d.error);return d;};
+  const loadKonten=async()=>{try{const d=await callAdmin({action:"list"});setKonten(d.profiles||[]);}catch(e){setKonten([]);toast&&toast(e.message,"warn");}};
+  useEffect(()=>{if(isAdmin)loadKonten();/* eslint-disable-next-line */},[]);
+  const roleKonten=(konten||[]).filter(p=>p.role==="disposition");
+  const mine=(p)=>!!(account?.email&&p.email&&p.email.toLowerCase()===account.email.toLowerCase());
+  const inviteRole=async()=>{if(!nrEmail)return toast&&toast("E-Mail eingeben","warn");
+    setBusyK("role");try{await callAdmin({action:"invite",email:nrEmail.trim(),role:"disposition",drole:nrRole,redirectTo:location.origin});
+      toast&&toast(tt("Einladung gesendet"));setNrEmail("");await loadKonten();}catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
+  const changeRole=async(p,newRole)=>{if(!newRole||newRole===p.drole)return;
+    setBusyK(p.id);try{await callAdmin({action:"setRole",userId:p.id,drole:newRole});
+      toast&&toast(tt("Rolle geändert"));await loadKonten();}catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
+  const toggleActive=async(p)=>{setBusyK(p.id);try{await callAdmin({action:"setActive",userId:p.id,aktiv:p.aktiv===false});await loadKonten();}catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
+  const resetPw=async(acc)=>{if(!acc||!acc.id){toast&&toast("Noch kein Konto — zuerst einladen.","warn");return;}
+    const temp="J"+Math.random().toString(36).slice(2,8)+Math.floor(10+Math.random()*89);
+    setBusyK(acc.email);
+    try{await callAdmin({action:"resetPassword",userId:acc.id,newPassword:temp});
+      alert(`Neues Passwort für ${acc.email}:\n\n   ${temp}\n\nBitte der Person mitteilen. Sie kann es danach unter „Mein Konto → Passwort ändern" selbst ändern.`);}
+    catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
+  const openPw=()=>{if(demoOn){toast&&toast(tt("Im Demo-Modus deaktiviert"),"warn");return;}setPwOpen(true);};
+
+  return(<div>
+    <Sec n={DROLE_IC[drole]||"🔑"} t={tt("Mein Zugang")}
+      sub="Dein persönlicher Zugang zu dieser App. Die Rolle bestimmt, welche Bereiche du siehst — vergeben durch Administrator/Geschäftsführung.">
+      <div style={{display:"flex",flexDirection:"column",gap:12,maxWidth:520}}>
+        <div style={{display:"flex",alignItems:"center",gap:14,flexWrap:"wrap"}}>
+          <span style={{color:C.slate,minWidth:74,fontWeight:700}}>{tt("Rolle")}</span>
+          <span className="role-chip" style={{margin:0}}>{DROLE_IC[drole]||"🔑"} {tt(DROLE_LABEL[drole]||"Master")}</span></div>
+        <div style={{display:"flex",alignItems:"center",gap:14,flexWrap:"wrap"}}>
+          <span style={{color:C.slate,minWidth:74,fontWeight:700}}>E-Mail</span>
+          <b style={{wordBreak:"break-all"}}>{account?.email||(demoOn?"demo@josan.app":"—")}</b></div>
+        <div className="rowbtns" style={{marginTop:4}}>
+          <button className="btn-prim" style={{width:"auto"}} onClick={openPw}>🔑 {tt("Passwort ändern")}</button></div>
+      </div>
+    </Sec>
+
+    {isAdmin&&<Sec n="🔐" t="TEAM & ROLLEN"
+      sub="Zugänge der Disposition: neue Rolle per E-Mail einladen, die Rolle eines bestehenden Zugangs ändern, Passwort zurücksetzen oder Zugang deaktivieren. Zugang nur auf Einladung — niemand kann sich selbst registrieren.">
+      <div className="rowbtns" style={{alignItems:"flex-end",flexWrap:"wrap",gap:10}}>
+        <label className="lbl" style={{flex:"1 1 200px",margin:0}}>E-Mail<input className="inp" type="email" value={nrEmail} placeholder="name@…" onChange={e=>setNrEmail(e.target.value)}/></label>
+        <label className="lbl" style={{flex:"0 1 210px",margin:0}}>{tt("Rolle")}<select className="inp" value={nrRole} onChange={e=>setNrRole(e.target.value)}>
+          {["master",...DROLE_ORDER].map(k=><option key={k} value={k}>{tt(DROLE_LABEL[k])}</option>)}</select></label>
+        <button className="btn-prim" style={{width:"auto"}} disabled={busyK==="role"} onClick={inviteRole}>{busyK==="role"?"…":tt("Einladen")}</button>
+      </div>
+      {konten===null?<div className="hint" style={{marginTop:10}}>Lädt …</div>:
+        <div className="table-scroll" style={{marginTop:12}}><table className="tbl">
+          <thead><tr><th>E-Mail</th><th>{tt("Rolle")}</th><th>Status</th><th/></tr></thead>
+          <tbody>{roleKonten.length?roleKonten.map(p=>(<tr key={p.id}>
+            <td>{p.email}{mine(p)&&<span className="hint" style={{marginLeft:6}}>({tt("du")})</span>}</td>
+            <td><select className="inp cell" value={p.drole||"einsatzleiter"} disabled={mine(p)||busyK===p.id}
+              onChange={e=>changeRole(p,e.target.value)} title={mine(p)?tt("Die eigene Rolle kann nicht geändert werden"):tt("Rolle zuweisen")}>
+              {["master",...DROLE_ORDER].map(k=><option key={k} value={k}>{tt(DROLE_LABEL[k])}</option>)}</select></td>
+            <td>{p.aktiv===false?"⛔ Deaktiviert":p.confirmed?"✓ Aktiv":"⏳ Eingeladen"}</td>
+            <td style={{whiteSpace:"nowrap"}}>
+              <button className="linkbtn" disabled={busyK===p.email} onClick={()=>resetPw(p)}>Reset</button>
+              {!mine(p)&&<button className="linkbtn" disabled={busyK===p.id} onClick={()=>toggleActive(p)} style={{marginLeft:10}}>{p.aktiv===false?tt("Aktivieren"):tt("Deaktivieren")}</button>}
+            </td></tr>)):
+            <tr><td colSpan={4} className="hint">Noch keine Rollen-Zugänge.</td></tr>}</tbody></table></div>}
+      <div className="hint" style={{marginTop:8}}>Die Rolle wird sofort gespeichert. Die Person sieht die neue Rolle beim nächsten Öffnen der App.</div>
+    </Sec>}
+
+    {pwOpen&&<PasswordModal onClose={()=>setPwOpen(false)} toast={toast}/>}
+  </div>);
 }
 function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,qualis,setQualis,clearWeeks,importSharePoint,demoOn,setDemoMode}){
   const sd=data.stammdaten;
@@ -3313,7 +3398,6 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
   const isAdmin=drole==="master"||drole==="chefin";
   const[konten,setKonten]=useState(null);   // liste des comptes ; null = pas encore chargé
   const[busyK,setBusyK]=useState("");        // action en cours
-  const[nrEmail,setNrEmail]=useState("");const[nrRole,setNrRole]=useState("einsatzleiter");
   const callAdmin=async(body)=>{
     if(demoOn)return demoAdmin(body,sd);
     const{data:d,error}=await supabase.functions.invoke("admin-accounts",{body});
@@ -3327,16 +3411,12 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
   const inviteMA=async(m)=>{if(!m.email)return toast&&toast("Zuerst E-Mail eintragen","warn");
     setBusyK(m.id);try{await callAdmin({action:"invite",email:m.email.trim(),role:"mitarbeiter",mitarbeiter_id:m.id,redirectTo:location.origin});
       toast&&toast("Einladung gesendet an "+m.email);await loadKonten();}catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
-  const inviteRole=async()=>{if(!nrEmail)return toast&&toast("E-Mail eingeben","warn");
-    setBusyK("role");try{await callAdmin({action:"invite",email:nrEmail.trim(),role:"disposition",drole:nrRole,redirectTo:location.origin});
-      toast&&toast("Einladung gesendet");setNrEmail("");await loadKonten();}catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
   const resetPw=async(acc)=>{if(!acc||!acc.id){toast&&toast("Noch kein Konto — zuerst einladen.","warn");return;}
     const temp="J"+Math.random().toString(36).slice(2,8)+Math.floor(10+Math.random()*89);
     setBusyK(acc.email);
     try{await callAdmin({action:"resetPassword",userId:acc.id,newPassword:temp});
       alert(`Neues Passwort für ${acc.email}:\n\n   ${temp}\n\nBitte der Person mitteilen. Sie kann es danach im Profil unter „Passwort ändern" selbst ändern.`);}
     catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
-  const roleKonten=(konten||[]).filter(p=>p.role==="disposition");
 
   return(<div>
     {isAdmin&&<Sec n="🎭" t="DEMO-MODUS" sub="Zeigt Beispiel-Daten zum Vorführen & Testen. Änderungen im Demo-Modus werden NICHT gespeichert und berühren die echten Daten nicht — nur Administrator & Geschäftsführung.">
@@ -3390,21 +3470,8 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
       <button className="btn-addp" style={{marginTop:10}} onClick={add}>+ Mitarbeiter</button>
       {isAdmin&&<div className="hint" style={{marginTop:8}}>„Einladen“ sendet eine E-Mail; die Person legt selbst ihr Passwort fest. Ein Mitarbeiter-Konto ist strikt an diesen Namen gebunden.</div>}</Sec>
     {isAdmin&&<Sec n="🔐" t="DISPOSITION-ZUGÄNGE — TEAM-ROLLEN"
-      sub="Einsatzleitung, Controlling, Lohn, Kraftstoff, Material oder LN-Management per E-Mail einladen. Die Person legt selbst ihr Passwort fest. Zugang nur auf Einladung — niemand kann sich selbst registrieren.">
-      <div className="rowbtns" style={{alignItems:"flex-end",flexWrap:"wrap",gap:10}}>
-        <label className="lbl" style={{flex:"1 1 200px",margin:0}}>E-Mail<input className="inp" type="email" value={nrEmail} placeholder="name@…" onChange={e=>setNrEmail(e.target.value)}/></label>
-        <label className="lbl" style={{flex:"0 1 200px",margin:0}}>Rolle<select className="inp" value={nrRole} onChange={e=>setNrRole(e.target.value)}>
-          {["master",...DROLE_ORDER].map(k=><option key={k} value={k}>{tt(DROLE_LABEL[k])}</option>)}</select></label>
-        <button className="btn-prim" style={{width:"auto"}} disabled={busyK==="role"} onClick={inviteRole}>{busyK==="role"?"…":"Einladen"}</button>
-      </div>
-      {konten===null?<div className="hint" style={{marginTop:10}}>Lädt …</div>:
-        <div className="table-scroll" style={{marginTop:12}}><table className="tbl">
-          <thead><tr><th>E-Mail</th><th>Rolle</th><th>Status</th><th/></tr></thead>
-          <tbody>{roleKonten.length?roleKonten.map(p=>(<tr key={p.id}>
-            <td>{p.email}</td><td>{tt(DROLE_LABEL[p.drole]||"—")}</td>
-            <td>{p.aktiv===false?"⛔ Deaktiviert":p.confirmed?"✓ Aktiv":"⏳ Eingeladen"}</td>
-            <td><button className="linkbtn" disabled={busyK===p.email} onClick={()=>resetPw(p)}>Reset</button></td></tr>)):
-            <tr><td colSpan={4} className="hint">Noch keine Rollen-Zugänge.</td></tr>}</tbody></table></div>}</Sec>}
+      sub="Umgezogen: Team-Rollen einladen, zuweisen und verwalten jetzt gebündelt im Bereich Mein Konto.">
+      <div className="hint">👉 Die Verwaltung der Dispositions-Rollen (Einladen, Rolle zuweisen, Passwort zurücksetzen, aktivieren/deaktivieren) findest du jetzt im Menüpunkt <b>Mein Konto</b>.</div></Sec>}
     <Sec n="🎓" t="NACHWEISE & ZERTIFIKATE JE MITARBEITER"
       sub="Sehtest, Tauglichkeit, ärztliche Atteste / Krankenhaus-Zertifikate, Schulungen … Mit Ablaufdatum pflegen — 30 Tage vor Ablauf warnt das Cockpit automatisch. Der Mitarbeiter sieht seine Nachweise im Profil.">
       <ZertPflege sd={sd} qualis={qualis} setQualis={setQualis} toast={toast}/></Sec>

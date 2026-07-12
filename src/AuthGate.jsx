@@ -33,8 +33,7 @@ const CSS = `
 export default function AuthGate() {
   const [session, setSession] = useState(undefined);
   const [profile, setProfile] = useState(undefined);   // undefined = en cours, null = aucun, objet = trouvé
-  const [mode, setMode] = useState("mitarbeiter");       // onglet choisi Disposition / Mitarbeiter
-  const [activeMode, setActiveMode] = useState(null);    // onglet effectivement utilisé pour SE connecter (null = session déjà ouverte)
+  const [mode, setMode] = useState("mitarbeiter");       // onglet choisi Disposition / Mitarbeiter (purement cosmétique — les droits viennent du COMPTE)
   const [recovery, setRecovery] = useState(false);       // arrivé via un lien « mot de passe oublié »
   const [email, setEmail] = useState("");
   const [pw, setPw] = useState("");
@@ -68,12 +67,11 @@ export default function AuthGate() {
   const login = async (e) => {
     e.preventDefault();
     setErr(""); setInfo(""); setBusy(true);
-    setActiveMode(mode); // onglet réellement utilisé pour cette connexion
     const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password: pw });
     setBusy(false);
     if (error) setErr("E-Mail oder Passwort falsch.");
   };
-  const signOut = async () => { setProfile(undefined); setRecovery(false); setActiveMode(null); await supabase.auth.signOut(); };
+  const signOut = async () => { setProfile(undefined); setRecovery(false); await supabase.auth.signOut(); };
   const forgot = async () => {
     if (!email.trim()) { setErr("Bitte zuerst deine E-Mail eingeben."); return; }
     setErr(""); setBusy(true);
@@ -136,22 +134,8 @@ export default function AuthGate() {
         <button onClick={signOut} style={{ marginTop: 8, padding: "11px 22px", border: "1px solid rgba(255,255,255,.2)", borderRadius: 12, background: "rgba(255,255,255,.08)", color: "#fff", fontWeight: 800, cursor: "pointer", fontFamily: "inherit" }}>Abmelden</button>
       </div>
     );
-    // L'onglet utilisé POUR SE CONNECTER doit correspondre au rôle du compte.
-    // (activeMode = null pour une session déjà ouverte / un rechargement → aucun blocage)
-    if (activeMode && profile.role !== activeMode) {
-      const gewaehlt = activeMode === "disposition" ? "Disposition" : "Mitarbeiter";
-      const konto = profile.role === "disposition" ? "Disposition" : "Mitarbeiter";
-      return (
-        <div style={{ minHeight: "100vh", background: "#0A1523", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 16, padding: 24, textAlign: "center", color: "#D8DFE9", fontFamily: "Inter, sans-serif" }}>
-          <div style={{ fontSize: 44 }}>🚫</div>
-          <div style={{ fontWeight: 800, fontSize: 18 }}>Kein Zugriff auf „{gewaehlt}"</div>
-          <div style={{ color: "#8A97A6", maxWidth: 360, fontSize: 14, lineHeight: 1.5 }}>
-            Dieses Konto ({profile.email}) ist ein <b style={{ color: "#C7D0DB" }}>{konto}</b>-Zugang und hat keinen Zugriff auf den Bereich „{gewaehlt}". Bitte über „{konto}" anmelden.
-          </div>
-          <button onClick={() => { setMode(profile.role); signOut(); }} style={{ marginTop: 8, padding: "11px 22px", border: "none", borderRadius: 12, background: "linear-gradient(135deg,#D4BC85,#B99A56)", color: "#12253D", fontWeight: 900, cursor: "pointer", fontFamily: "inherit" }}>Zurück zur Anmeldung</button>
-        </div>
-      );
-    }
+    // Le rôle vient UNIQUEMENT du compte (profiles.role). L'onglet Disposition/Mitarbeiter
+    // est purement cosmétique : aucun blocage selon l'onglet choisi à la connexion.
     return <App account={profile} onSignOut={signOut} />;
   }
 

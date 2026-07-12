@@ -8,6 +8,7 @@
 // Actions (POST { action, ... }) :
 //   - list           : liste tous les comptes (profiles) + statut
 //   - invite         : invite un e-mail (Mitarbeiter lié à un nom, ou rôle Dispo)
+//   - setRole        : change le rôle (drole) d'un accès Disposition existant
 //   - resetPassword  : envoie un e-mail de réinitialisation
 //   - setActive      : active/désactive un compte
 //   - delete         : supprime un compte (auth + profils)
@@ -81,6 +82,21 @@ Deno.serve(async (req) => {
       });
       if (pErr) return json({ error: pErr.message }, 400);
       return json({ ok: true, userId: inv.user.id });
+    }
+
+    // --- ATTRIBUER / CHANGER LE RÔLE (drole) D'UN COMPTE DISPOSITION ---
+    // Réservé Master/Chefin (déjà vérifié plus haut). Le rôle est porté par le compte
+    // (table profiles) : on le met à jour ici pour un accès Disposition existant.
+    if (action === "setRole") {
+      const { userId, drole } = body;
+      if (!userId || !drole) return json({ error: "userId und drole erforderlich" }, 400);
+      const ALLOWED = ["master", "chefin", "einsatzleiter", "statistiker", "lohn", "kraftstoff", "material", "lnb"];
+      if (!ALLOWED.includes(drole)) return json({ error: "Unbekannte Rolle" }, 400);
+      // Sécurité : on ne se retire pas soi-même les droits (évite de se bloquer hors de l'admin).
+      if (userId === u.user.id) return json({ error: "Die eigene Rolle kann nicht geändert werden." }, 400);
+      const { error } = await admin.from("profiles").update({ role: "disposition", drole }).eq("id", userId);
+      if (error) return json({ error: error.message }, 400);
+      return json({ ok: true });
     }
 
     // --- RÉINITIALISATION MOT DE PASSE ---
