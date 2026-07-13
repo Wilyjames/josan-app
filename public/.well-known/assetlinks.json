@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "de.josan_cockpit.twa",
+    "sha256_cert_fingerprints": ["06:48:D1:E0:6E:BB:76:AE:63:E8:97:9B:A2:0E:03:C4:4F:42:82:A8:44:62:9C:E9:66:1C:36:7C:06:72:8B:EC"]
+  }
+}]
