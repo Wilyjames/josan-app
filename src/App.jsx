@@ -184,6 +184,8 @@ function setPausenregel(rules){PAUSENREGEL=normPausen(rules);}
 function pauseMinFor(grossMin){let p=0;const gh=grossMin/60;for(const r of PAUSENREGEL){if(gh>=r.h)p=r.min;}return p;}
 const normSd=(sd)=>{const pr=normPausen(sd&&sd.pausenregel);setPausenregel(pr);
   return{...sd,rollen:{...ROLLEN_DEF,...((sd&&sd.rollen)||{})},
+  mitarbeiter:(sd&&sd.mitarbeiter)||[],psa:(sd&&sd.psa)||{},loehne:(sd&&sd.loehne)||{},
+  verbrauch:(sd&&sd.verbrauch)||8,preis:(sd&&sd.preis)||2,
   zuschlaege:{regeln:(sd&&sd.zuschlaege&&sd.zuschlaege.regeln)||ZUSCHLAG_DEF.regeln.map(r=>({...r})),
     feiertage:(sd&&sd.zuschlaege&&sd.zuschlaege.feiertage)||[...ZUSCHLAG_DEF.feiertage]},
   chefTel:(sd&&sd.chefTel)||"",fuelBudget:(sd&&sd.fuelBudget)||0,zielStunden:(sd&&sd.zielStunden)||40,
@@ -950,11 +952,13 @@ export default function App({account,onSignOut}={}){
           if(S.hinweise){setHinweiseS(S.hinweise);sSet("state:hinweise",S.hinweise);}
           idx=weeks.map(w=>w.tag);}
       }catch(e){console.error("seed",e);}}
-    if(idx&&idx.length){const weeks=[];
-      for(const tag of idx){const p=await sGet("plan:week:"+tag,null);if(p)weeks.push(unpackWeek(p));}
-      const sd=await sGet("app:stammdaten",null);
-      setData({weeks,stammdaten:normSd(sd||demoData().stammdaten)});
-      const t=weekIndexForDate({weeks},today0());if(t>=0)setWi(t);}
+    // On charge TOUJOURS (même sans données) : l'app doit être accessible pour importer ensuite.
+    // JAMAIS de repli sur les données de démo — hors démo, l'app ne montre QUE le vrai Excel.
+    const weeks=[];
+    if(idx&&idx.length){for(const tag of idx){const p=await sGet("plan:week:"+tag,null);if(p)weeks.push(unpackWeek(p));}}
+    const sd=await sGet("app:stammdaten",null);
+    setData({weeks,stammdaten:normSd(sd)});
+    const t=weekIndexForDate({weeks},today0());if(t>=0)setWi(t);
     setAntraegeS(await sGet("state:antraege",[]));
     setHinweiseS(await sGet("state:hinweise",{}));
     setConfS(await sGet("state:conf",{}));
@@ -1354,6 +1358,9 @@ function Dispo(props){
         </div>
       </header>
       <div className="content">
+        {!data.weeks.length&&(drole==="master"||drole==="chefin")&&<div className="import-banner no-print">
+          <span>📥 {tt("Noch kein Einsatzplan geladen — importiere deine Excel-Datei, um zu starten.")}</span>
+          <button className="btn-prim" style={{width:"auto"}} onClick={props.onImport}>{tt("Excel importieren")}</button></div>}
         {view==="cockpit"&&<Cockpit {...props} goto={(v,i)=>{if(i!=null)setWi(i);go(v);}}/>}
         {view==="monat"&&<MonatView {...props}/>}
         {view==="plan"&&<PlanEdit {...props} week={week}/>}

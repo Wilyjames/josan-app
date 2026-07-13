@@ -5,6 +5,8 @@ let LANG="de";
 const LANGS=[["de","Deutsch"],["fr","Français"],["en","English"],["tr","Türkçe"],["pl","Polski"],["ro","Română"]];
 const I18N={};
 I18N.fr={
+"Noch kein Einsatzplan geladen — importiere deine Excel-Datei, um zu starten.":"Aucun plan d'affectation chargé — importe ton fichier Excel pour commencer.",
+
 "Zugang gelöscht":"Accès supprimé",
 "Diesen Zugang endgültig löschen? Die Person kann sich danach nicht mehr anmelden.":"Supprimer définitivement cet accès ? La personne ne pourra plus se connecter.",
 "Login-Zugang dieser Person löschen? Der Mitarbeiter bleibt in der Liste, kann sich aber nicht mehr anmelden.":"Supprimer l'accès de connexion de cette personne ? Le collaborateur reste dans la liste, mais ne pourra plus se connecter.",
@@ -296,6 +298,8 @@ I18N.fr={
 "bitte neu hochladen.":"merci de la téléverser à nouveau.","danke!":"merci !","Status wählen":"Choisir le statut","hochgeladen":"téléversée","geprüft ✓":"contrôlée ✓","fehlt":"manquante","digital erfasst":"saisie numérique","per WhatsApp erhalten":"reçue par WhatsApp"
 };
 I18N.en={
+"Noch kein Einsatzplan geladen — importiere deine Excel-Datei, um zu starten.":"No deployment plan loaded — import your Excel file to get started.",
+
 "Zugang gelöscht":"Access deleted",
 "Diesen Zugang endgültig löschen? Die Person kann sich danach nicht mehr anmelden.":"Permanently delete this access? The person will no longer be able to sign in.",
 "Login-Zugang dieser Person löschen? Der Mitarbeiter bleibt in der Liste, kann sich aber nicht mehr anmelden.":"Delete this person's login access? The employee stays in the list but can no longer sign in.",
@@ -557,6 +561,8 @@ I18N.en={
 "bitte neu hochladen.":"please upload it again.","danke!":"thank you!","Status wählen":"Choose status","hochgeladen":"uploaded","geprüft ✓":"checked ✓","fehlt":"missing","digital erfasst":"recorded digitally","per WhatsApp erhalten":"received via WhatsApp"
 };
 I18N.tr={
+"Noch kein Einsatzplan geladen — importiere deine Excel-Datei, um zu starten.":"Henüz görev planı yüklenmedi — başlamak için Excel dosyanı içe aktar.",
+
 "Zugang gelöscht":"Erişim silindi",
 "Diesen Zugang endgültig löschen? Die Person kann sich danach nicht mehr anmelden.":"Bu erişim kalıcı olarak silinsin mi? Kişi artık giriş yapamayacak.",
 "Login-Zugang dieser Person löschen? Der Mitarbeiter bleibt in der Liste, kann sich aber nicht mehr anmelden.":"Bu kişinin giriş erişimi silinsin mi? Çalışan listede kalır ancak artık giriş yapamaz.",
@@ -740,6 +746,8 @@ I18N.tr={
 "bitte neu hochladen.":"lütfen yeniden yükle.","danke!":"teşekkürler!","Abbrechen":"İptal","Senden":"Gönder","Jetzt melden":"Şimdi bildir","Anmerkung (optional)":"Not (isteğe bağlı)"
 };
 I18N.pl={
+"Noch kein Einsatzplan geladen — importiere deine Excel-Datei, um zu starten.":"Brak wczytanego planu — zaimportuj plik Excel, aby zacząć.",
+
 "Zugang gelöscht":"Dostęp usunięty",
 "Diesen Zugang endgültig löschen? Die Person kann sich danach nicht mehr anmelden.":"Trwale usunąć ten dostęp? Ta osoba nie będzie mogła się już zalogować.",
 "Login-Zugang dieser Person löschen? Der Mitarbeiter bleibt in der Liste, kann sich aber nicht mehr anmelden.":"Usunąć dostęp logowania tej osoby? Pracownik pozostaje na liście, ale nie będzie mógł się zalogować.",
@@ -923,6 +931,8 @@ I18N.pl={
 "bitte neu hochladen.":"prześlij je ponownie.","danke!":"dziękujemy!","Abbrechen":"Anuluj","Senden":"Wyślij","Jetzt melden":"Zgłoś teraz","Anmerkung (optional)":"Uwaga (opcjonalnie)"
 };
 I18N.ro={
+"Noch kein Einsatzplan geladen — importiere deine Excel-Datei, um zu starten.":"Niciun plan încărcat — importă fișierul Excel pentru a începe.",
+
 "Zugang gelöscht":"Acces șters",
 "Diesen Zugang endgültig löschen? Die Person kann sich danach nicht mehr anmelden.":"Ștergi definitiv acest acces? Persoana nu se va mai putea conecta.",
 "Login-Zugang dieser Person löschen? Der Mitarbeiter bleibt in der Liste, kann sich aber nicht mehr anmelden.":"Ștergi accesul de conectare al acestei persoane? Angajatul rămâne în listă, dar nu se va mai putea conecta.",

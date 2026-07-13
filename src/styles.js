@@ -1026,6 +1026,8 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .soc-fb{background:#1877F2}
 .soc-ig{background:linear-gradient(45deg,#F58529 0%,#DD2A7B 45%,#8134AF 72%,#515BD4 100%)}
 .soc-tt{background:#111}
+/* Bandeau d'import quand aucun plan n'est chargé */
+.import-banner{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:14px 18px;margin-bottom:16px;border-radius:14px;background:linear-gradient(135deg,rgba(194,154,75,.16),rgba(194,154,75,.04));border:1px solid rgba(194,154,75,.4);font-weight:700}
 
 /* ===== V19 · Mitteilungen mobil (Master-Detail) ===== */
 .msg-back{display:none;align-items:center;justify-content:center;width:34px;height:34px;margin-right:2px;border:none;background:${C.paper};border-radius:10px;font-size:22px;font-weight:800;color:${C.prim};cursor:pointer;font-family:inherit;flex:0 0 auto;line-height:1;padding:0}
