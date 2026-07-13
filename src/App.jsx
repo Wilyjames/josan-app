@@ -1059,11 +1059,19 @@ export default function App({account,onSignOut}={}){
         merged.rollen={...ROLLEN_DEF,...(oldSd.rollen||{})};
         if(oldSd.zuschlaege)merged.zuschlaege=oldSd.zuschlaege;
         merged.chefTel=oldSd.chefTel||"";merged.fuelBudget=oldSd.fuelBudget||0;merged.zielStunden=oldSd.zielStunden||40;
-        merged.mitarbeiter=merged.mitarbeiter.map(m=>{const o=oldSd.mitarbeiter.find(x=>x.id===m.id);return o?{...m,pin:o.pin||m.pin}:m;});}
-      const nd={weeks:p.weeks.map(u=>unpackWeek(packWeek(u))),stammdaten:normSd(merged)};
+        // Union des Mitarbeiter : aucun perdu entre les imports (le fichier gagne, PIN existant conservé).
+        const byId=new Map((oldSd.mitarbeiter||[]).map(m=>[m.id,m]));
+        merged.mitarbeiter.forEach(m=>{const o=byId.get(m.id);byId.set(m.id,o?{...m,pin:o.pin||m.pin}:m);});
+        merged.mitarbeiter=[...byId.values()];}
+      // Fusion des SEMAINES : on ACCUMULE les trimestres (continuité annuelle des calculs).
+      // Une semaine ré-importée (même tag) est remplacée ; les autres semaines déjà chargées sont conservées.
+      const impTags=new Set(p.weeks.map(w=>w.tag));
+      const kept=(data?.weeks||[]).filter(w=>!impTags.has(w.tag));
+      const allWeeks=[...kept,...p.weeks].sort((a,b)=>String(a.monday||"").localeCompare(String(b.monday||"")));
+      const nd={weeks:allWeeks.map(u=>unpackWeek(packWeek(u))),stammdaten:normSd(merged)};
       setData(nd);const t=weekIndexForDate(nd,today0());setWi(t>=0?t:0);
       await persistAll(nd);
-      toast(`Import: ${p.weeks.length} Wochen · ${merged.mitarbeiter.length} MA`);}
+      toast(`Import: ${p.weeks.length} Wochen geladen · insgesamt ${nd.weeks.length} Wochen · ${merged.mitarbeiter.length} MA`);}
       catch(err){toast("Import-Fehler: "+err.message,"err");}};
     rd.readAsArrayBuffer(f);};
   const importSharePoint=async()=>{try{
