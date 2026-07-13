@@ -185,6 +185,7 @@ function pauseMinFor(grossMin){let p=0;const gh=grossMin/60;for(const r of PAUSE
 const normSd=(sd)=>{const pr=normPausen(sd&&sd.pausenregel);setPausenregel(pr);
   return{...sd,rollen:{...ROLLEN_DEF,...((sd&&sd.rollen)||{})},
   mitarbeiter:(sd&&sd.mitarbeiter)||[],psa:(sd&&sd.psa)||{},loehne:(sd&&sd.loehne)||{},
+  baustellenAdr:(sd&&sd.baustellenAdr)||{},
   verbrauch:(sd&&sd.verbrauch)||8,preis:(sd&&sd.preis)||2,
   zuschlaege:{regeln:(sd&&sd.zuschlaege&&sd.zuschlaege.regeln)||ZUSCHLAG_DEF.regeln.map(r=>({...r})),
     feiertage:(sd&&sd.zuschlaege&&sd.zuschlaege.feiertage)||[...ZUSCHLAG_DEF.feiertage]},
@@ -594,7 +595,7 @@ async function calcFuelWeek(data,sd,wt,fuelwk,setFuelwk,toast){
   const autos=weekEinsaetze(week).filter(e=>e.auto&&e.wirk.fuel);
   let km2=0,fails=0;
   for(const e of autos){const st=maByName(sd,e.name)?.start||"";
-    const zl=clean(week.blocks[e.block]?.addr)||e.baustelle;
+    const zl=clean(week.blocks[e.block]?.addr)||clean(sd.baustellenAdr?.[e.baustelle])||e.baustelle;
     if(!st||!zl){fails++;continue;}
     const km=await distanceKm(st,zl);
     if(km==null){fails++;continue;}
@@ -749,6 +750,7 @@ function demoData(){
   };
   return{weeks:[w0,w1,w2],demoStates,stammdaten:{verbrauch:8,preis:2,dispoPin:"2026",psa:{},
     social:{facebook:"https://facebook.com/josanbahnbetrieb",instagram:"https://instagram.com/josanbahnbetrieb",tiktok:"https://tiktok.com/@josanbahnbetrieb"},
+    imports:[{name:"Einsatzplanung_2026_Q3_JulSep.xlsx",ts:iso2(heute),n:3}],
     rollen:{chefin:"1111",einsatzleiter:"2222",statistiker:"3333",lohn:"4444",kraftstoff:"5555",material:"6666",lnb:"7777"},
     loehne:{"daniel-hebinger":{std:18,"100 SiPO":19.5,"325 BÜP":20.5},
       "teddy-noumsi":{std:17.5,"300 SAS":21},
@@ -1056,6 +1058,7 @@ export default function App({account,onSignOut}={}){
       const p=parseWorkbook(wb);if(!p.weeks.length)throw new Error("Keine Wochenblätter gefunden");
       const oldSd=data?.stammdaten;const merged=p.stammdaten;
       if(oldSd){merged.dispoPin=oldSd.dispoPin||"2026";merged.loehne=oldSd.loehne||{};merged.psa=oldSd.psa||{};
+        merged.baustellenAdr=oldSd.baustellenAdr||{};
         merged.rollen={...ROLLEN_DEF,...(oldSd.rollen||{})};
         if(oldSd.zuschlaege)merged.zuschlaege=oldSd.zuschlaege;
         merged.chefTel=oldSd.chefTel||"";merged.fuelBudget=oldSd.fuelBudget||0;merged.zielStunden=oldSd.zielStunden||40;
@@ -1063,6 +1066,10 @@ export default function App({account,onSignOut}={}){
         const byId=new Map((oldSd.mitarbeiter||[]).map(m=>[m.id,m]));
         merged.mitarbeiter.forEach(m=>{const o=byId.get(m.id);byId.set(m.id,o?{...m,pin:o.pin||m.pin}:m);});
         merged.mitarbeiter=[...byId.values()];}
+      // Journal des fichiers importés (nom + nb de semaines + date) — pour savoir quels trimestres sont déjà là.
+      const fname=(f&&f.name)||"Import";
+      const prevImp=(oldSd&&oldSd.imports)||[];
+      merged.imports=[...prevImp.filter(x=>x.name!==fname),{name:fname,ts:new Date().toISOString(),n:p.weeks.length}];
       // Fusion des SEMAINES : on ACCUMULE les trimestres (continuité annuelle des calculs).
       // Une semaine ré-importée (même tag) est remplacée ; les autres semaines déjà chargées sont conservées.
       const impTags=new Set(p.weeks.map(w=>w.tag));
@@ -1084,7 +1091,7 @@ export default function App({account,onSignOut}={}){
     loadFile(new Blob([buf]));
   }catch(e){toast("SharePoint-Fehler: "+(e&&e.message||e),"err");}};
   const clearWeeks=()=>{if(!confirm("Alle importierten Wochen (Einsatzplanung) wirklich entfernen? Mitarbeiter, Löhne und Einstellungen bleiben erhalten."))return;
-    const nd={weeks:[],stammdaten:data.stammdaten};setData(nd);setWi(0);persistAll(nd);toast("Einsatzplanung entfernt — Wochen geleert");};
+    const nd={weeks:[],stammdaten:{...data.stammdaten,imports:[]}};setData(nd);setWi(0);persistAll(nd);toast("Einsatzplanung entfernt — Wochen geleert");};
   const useDemo=async()=>{const d=demoData();
     const nd={weeks:d.weeks.map(w=>unpackWeek(packWeek(w))),stammdaten:normSd(d.stammdaten)};
     setData(nd);setWi(d.weeks.length>1?1:0);await persistAll(nd);
@@ -1704,7 +1711,7 @@ function FuelSec({week,sd,drole,setStammdaten}){
   const[fail,setFail]=useState(0);
   const busy=useRef(false);
   const startOf=(n)=>sd.mitarbeiter.find(m=>m.name===n)?.start||"";
-  const endOf=(e)=>clean(week.blocks[e.block]?.addr)||e.baustelle;
+  const endOf=(e)=>clean(week.blocks[e.block]?.addr)||clean(sd.baustellenAdr?.[e.baustelle])||e.baustelle;
   // Start effectif = surcharge libre de la ligne, sinon adresse du Stammdaten
   const effStart=(k,n)=>{const m=manStart[k];return (m!=null&&m!=="")?m:startOf(n);};
   const recalcRow=async(k,n,e)=>{const s=effStart(k,n),z=endOf(e);if(!s||!z){setAkm(a=>({...a,[k]:null}));return;}const km=await distanceKm(s,z);setAkm(a=>({...a,[k]:km}));};
@@ -2471,6 +2478,12 @@ function KraftstoffView({data,week,wi,setWi,fuelwk,setFuelwk,toast,drole,setStam
   const months=useMemo(()=>[...new Set(data.weeks.map(w=>{const m=revDate(w.monday);return m?monthKey(m):null;}).filter(Boolean))].sort(),[data]);
   const[selM,setSelM]=useState(months[months.length-1]||monthKey(new Date()));
   useEffect(()=>{if(months.length&&!months.includes(selM))setSelM(months[months.length-1]);},[months.join("|")]);
+  // Carnet d'adresses des chantiers (toutes les semaines) — pour un km plus précis, réutilisé chaque semaine.
+  const baustellen=useMemo(()=>{const m=new Map();
+    allEinsaetze(data).forEach(e=>{const b=clean(e.baustelle);if(!b||b==="—")return;m.set(b,(m.get(b)||0)+1);});
+    return[...m.entries()].map(([name,count])=>({name,count})).sort((a,b)=>a.name.localeCompare(b.name));},[data]);
+  const setAdr=(name,val)=>setStammdaten({...sd,baustellenAdr:{...(sd.baustellenAdr||{}),[name]:clean(val)}});
+  const adrCount=baustellen.filter(b=>clean((sd.baustellenAdr||{})[b.name])).length;
   const calc=async(wt)=>{if(busyW)return;setBusyW(wt);
     try{await calcFuelWeek(data,sd,wt,fuelwk,setFuelwk,toast);}finally{setBusyW("");}};
   const rowsAll=data.weeks.map(w=>{const E=weekEinsaetze(w).filter(e=>e.auto&&e.wirk.fuel);
@@ -2511,8 +2524,10 @@ function KraftstoffView({data,week,wi,setWi,fuelwk,setFuelwk,toast,drole,setStam
     <div className="plan-toolbar no-print">
       <div className="seg2">
         <button className={seg==="woche"?"on":""} onClick={()=>setSeg("woche")}>{tt("Woche")}</button>
-        <button className={seg==="verlauf"?"on":""} onClick={()=>setSeg("verlauf")}>{tt("Verlauf & Bericht")}</button></div>
+        <button className={seg==="verlauf"?"on":""} onClick={()=>setSeg("verlauf")}>{tt("Verlauf & Bericht")}</button>
+        <button className={seg==="adressen"?"on":""} onClick={()=>setSeg("adressen")}>📍 {tt("Adressen")}</button></div>
       {seg==="verlauf"&&<div className="conf-pill">{known.length}/{rowsAll.length} Wochen berechnet</div>}
+      {seg==="adressen"&&<div className="conf-pill">{adrCount}/{baustellen.length} {tt("Adressen erfasst")}</div>}
     </div>
     {seg==="woche"&&(week?<div className="fuel-cols">
       <FuelSec week={week} sd={sd} drole={drole} setStammdaten={setStammdaten}/>
@@ -2554,6 +2569,18 @@ function KraftstoffView({data,week,wi,setWi,fuelwk,setFuelwk,toast,drole,setStam
           placeholder={tt("0 = aus")} onChange={e=>setStammdaten({...sd,fuelBudget:e.target.value===""?0:+e.target.value})}/></label>
       </div>}
     </Sec></>}
+    {seg==="adressen"&&<Sec n="📍" t="BAUSTELLEN-ADRESSEN"
+      sub="Vollständige Adresse je Baustelle (Straße, PLZ, Ort) → genauere km-Schätzung. Gilt für ALLE Wochen, auch künftige.">
+      {baustellen.length?<div className="table-scroll"><table className="tbl">
+        <thead><tr><th>{tt("Baustelle")}</th><th>{tt("Vollständige Adresse (Straße Nr., PLZ Ort)")}</th><th className="r">{tt("Einsätze")}</th></tr></thead>
+        <tbody>{baustellen.map(b=>(<tr key={b.name}>
+          <td className="b">{b.name}</td>
+          <td><input className="inp cell" defaultValue={(sd.baustellenAdr||{})[b.name]||""} placeholder="z. B. Bahnhofstr. 1, 67655 Kaiserslautern"
+            onBlur={e=>{if(clean(e.target.value)!==clean((sd.baustellenAdr||{})[b.name]))setAdr(b.name,e.target.value);}}/></td>
+          <td className="r fns">{b.count}</td></tr>))}</tbody></table></div>
+        :<Empty>{tt("Noch keine Baustellen — zuerst einen Einsatzplan importieren.")}</Empty>}
+      <div className="hint" style={{marginTop:8}}>Genutzt für die km-Berechnung (Wohnort Mitarbeiter → Baustelle, Hin &amp; Rück). Je genauer die Adresse, desto genauer der Kraftstoff. Eine für eine Woche gesetzte Kasten-Adresse hat Vorrang.</div>
+    </Sec>}
   </div>);
 }
 
@@ -3666,6 +3693,12 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
         {importSharePoint&&<button className="btn-ghost" onClick={importSharePoint}>☁ SharePoint importieren</button>}
         {data.weeks.length>0&&<button className="btn-ghost" style={{color:C.red}} onClick={clearWeeks}>🗑 Einsatzplanung entfernen</button>}
         {(drole==="master"||drole==="chefin")&&<button className="btn-ghost" onClick={()=>exportSeedApp(data,hinweise,toast)}>📲 App-Datei mit Daten (für Mitarbeiter)</button>}</div>
+      {(sd.imports||[]).length>0&&<div className="import-log">
+        <div className="lbl" style={{marginBottom:6}}>📥 {tt("Importierte Dateien")} ({(sd.imports||[]).length}) — {data.weeks.length} {tt("Wochen")} {tt("insgesamt")}:</div>
+        {sd.imports.slice().sort((a,b)=>String(a.ts).localeCompare(String(b.ts))).map((im,i)=>(
+          <div key={i} className="import-log-item"><span>📄 <b>{im.name}</b></span>
+            <span className="fns">{im.n} {tt("Wochen")} · {(()=>{try{return new Date(im.ts).toLocaleDateString("de-DE")}catch{return"";}})()}</span></div>))}
+      </div>}
       <div className="hint" style={{marginTop:10}}>Export enthält Stammdaten, alle Wochen (Marker-Struktur inkl. Treffpunkt & Ansprechpartner — re-importierbar) und eine flache Einsatzliste. „App-Datei mit Daten“: erzeugt eine HTML-Datei mit eingebettetem Plan — Mitarbeiter öffnen sie direkt und brauchen kein Excel; Rollen- und Master-PIN werden dabei entfernt.</div></Sec>
     <Sec n="€" t="PARAMETER"><div className="param-grid">
       <label className="lbl">Verbrauch l/100 km<input className="inp" type="number" value={sd.verbrauch}

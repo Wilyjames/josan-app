@@ -5,6 +5,12 @@ let LANG="de";
 const LANGS=[["de","Deutsch"],["fr","Français"],["en","English"],["tr","Türkçe"],["pl","Polski"],["ro","Română"]];
 const I18N={};
 I18N.fr={
+"Adressen":"Adresses","BAUSTELLEN-ADRESSEN":"ADRESSES DES CHANTIERS","Adressen erfasst":"adresses saisies",
+"Vollständige Adresse je Baustelle (Straße, PLZ, Ort) → genauere km-Schätzung. Gilt für ALLE Wochen, auch künftige.":"Adresse complète par chantier (rue, CP, ville) → estimation km plus précise. Vaut pour TOUTES les semaines, même futures.",
+"Vollständige Adresse (Straße Nr., PLZ Ort)":"Adresse complète (rue n°, CP ville)",
+"Genutzt für die km-Berechnung (Wohnort Mitarbeiter → Baustelle, Hin & Rück). Je genauer die Adresse, desto genauer der Kraftstoff. Eine für eine Woche gesetzte Kasten-Adresse hat Vorrang.":"Utilisée pour le calcul des km (domicile du collaborateur → chantier, aller-retour). Plus l'adresse est précise, plus le carburant l'est. Une adresse saisie dans une case de semaine est prioritaire.",
+"Noch keine Baustellen — zuerst einen Einsatzplan importieren.":"Aucun chantier pour l'instant — importe d'abord un plan d'affectation.",
+"Importierte Dateien":"Fichiers importés","insgesamt":"au total",
 "Noch kein Einsatzplan geladen — importiere deine Excel-Datei, um zu starten.":"Aucun plan d'affectation chargé — importe ton fichier Excel pour commencer.",
 
 "Zugang gelöscht":"Accès supprimé",
@@ -298,6 +304,12 @@ I18N.fr={
 "bitte neu hochladen.":"merci de la téléverser à nouveau.","danke!":"merci !","Status wählen":"Choisir le statut","hochgeladen":"téléversée","geprüft ✓":"contrôlée ✓","fehlt":"manquante","digital erfasst":"saisie numérique","per WhatsApp erhalten":"reçue par WhatsApp"
 };
 I18N.en={
+"Adressen":"Addresses","BAUSTELLEN-ADRESSEN":"SITE ADDRESSES","Adressen erfasst":"addresses entered",
+"Vollständige Adresse je Baustelle (Straße, PLZ, Ort) → genauere km-Schätzung. Gilt für ALLE Wochen, auch künftige.":"Full address per site (street, ZIP, city) → more accurate km estimate. Applies to ALL weeks, including future ones.",
+"Vollständige Adresse (Straße Nr., PLZ Ort)":"Full address (street no., ZIP city)",
+"Genutzt für die km-Berechnung (Wohnort Mitarbeiter → Baustelle, Hin & Rück). Je genauer die Adresse, desto genauer der Kraftstoff. Eine für eine Woche gesetzte Kasten-Adresse hat Vorrang.":"Used for the km calculation (employee home → site, round trip). The more precise the address, the more accurate the fuel. An address set in a week cell takes priority.",
+"Noch keine Baustellen — zuerst einen Einsatzplan importieren.":"No sites yet — import a deployment plan first.",
+"Importierte Dateien":"Imported files","insgesamt":"in total",
 "Noch kein Einsatzplan geladen — importiere deine Excel-Datei, um zu starten.":"No deployment plan loaded — import your Excel file to get started.",
 
 "Zugang gelöscht":"Access deleted",
@@ -561,6 +573,12 @@ I18N.en={
 "bitte neu hochladen.":"please upload it again.","danke!":"thank you!","Status wählen":"Choose status","hochgeladen":"uploaded","geprüft ✓":"checked ✓","fehlt":"missing","digital erfasst":"recorded digitally","per WhatsApp erhalten":"received via WhatsApp"
 };
 I18N.tr={
+"Adressen":"Adresler","BAUSTELLEN-ADRESSEN":"ŞANTİYE ADRESLERİ","Adressen erfasst":"adres girildi",
+"Vollständige Adresse je Baustelle (Straße, PLZ, Ort) → genauere km-Schätzung. Gilt für ALLE Wochen, auch künftige.":"Şantiye başına tam adres (sokak, posta kodu, şehir) → daha doğru km tahmini. TÜM haftalar için geçerlidir, gelecek dahil.",
+"Vollständige Adresse (Straße Nr., PLZ Ort)":"Tam adres (sokak no, posta kodu şehir)",
+"Genutzt für die km-Berechnung (Wohnort Mitarbeiter → Baustelle, Hin & Rück). Je genauer die Adresse, desto genauer der Kraftstoff. Eine für eine Woche gesetzte Kasten-Adresse hat Vorrang.":"Km hesaplaması için kullanılır (çalışan evi → şantiye, gidiş-dönüş). Adres ne kadar kesinse yakıt o kadar doğru olur. Bir hafta hücresine girilen adres önceliklidir.",
+"Noch keine Baustellen — zuerst einen Einsatzplan importieren.":"Henüz şantiye yok — önce bir görev planı içe aktar.",
+"Importierte Dateien":"İçe aktarılan dosyalar","insgesamt":"toplam",
 "Noch kein Einsatzplan geladen — importiere deine Excel-Datei, um zu starten.":"Henüz görev planı yüklenmedi — başlamak için Excel dosyanı içe aktar.",
 
 "Zugang gelöscht":"Erişim silindi",
@@ -746,6 +764,12 @@ I18N.tr={
 "bitte neu hochladen.":"lütfen yeniden yükle.","danke!":"teşekkürler!","Abbrechen":"İptal","Senden":"Gönder","Jetzt melden":"Şimdi bildir","Anmerkung (optional)":"Not (isteğe bağlı)"
 };
 I18N.pl={
+"Adressen":"Adresy","BAUSTELLEN-ADRESSEN":"ADRESY BUDÓW","Adressen erfasst":"adresów wprowadzono",
+"Vollständige Adresse je Baustelle (Straße, PLZ, Ort) → genauere km-Schätzung. Gilt für ALLE Wochen, auch künftige.":"Pełny adres na budowę (ulica, kod, miasto) → dokładniejsze oszacowanie km. Dotyczy WSZYSTKICH tygodni, także przyszłych.",
+"Vollständige Adresse (Straße Nr., PLZ Ort)":"Pełny adres (ulica nr, kod miasto)",
+"Genutzt für die km-Berechnung (Wohnort Mitarbeiter → Baustelle, Hin & Rück). Je genauer die Adresse, desto genauer der Kraftstoff. Eine für eine Woche gesetzte Kasten-Adresse hat Vorrang.":"Używane do obliczenia km (dom pracownika → budowa, tam i z powrotem). Im dokładniejszy adres, tym dokładniejsze paliwo. Adres wpisany w komórce tygodnia ma pierwszeństwo.",
+"Noch keine Baustellen — zuerst einen Einsatzplan importieren.":"Brak budów — najpierw zaimportuj plan.",
+"Importierte Dateien":"Zaimportowane pliki","insgesamt":"łącznie",
 "Noch kein Einsatzplan geladen — importiere deine Excel-Datei, um zu starten.":"Brak wczytanego planu — zaimportuj plik Excel, aby zacząć.",
 
 "Zugang gelöscht":"Dostęp usunięty",
@@ -931,6 +955,12 @@ I18N.pl={
 "bitte neu hochladen.":"prześlij je ponownie.","danke!":"dziękujemy!","Abbrechen":"Anuluj","Senden":"Wyślij","Jetzt melden":"Zgłoś teraz","Anmerkung (optional)":"Uwaga (opcjonalnie)"
 };
 I18N.ro={
+"Adressen":"Adrese","BAUSTELLEN-ADRESSEN":"ADRESE ȘANTIERE","Adressen erfasst":"adrese introduse",
+"Vollständige Adresse je Baustelle (Straße, PLZ, Ort) → genauere km-Schätzung. Gilt für ALLE Wochen, auch künftige.":"Adresă completă pe șantier (stradă, cod poștal, oraș) → estimare km mai precisă. Valabil pentru TOATE săptămânile, inclusiv viitoare.",
+"Vollständige Adresse (Straße Nr., PLZ Ort)":"Adresă completă (stradă nr., cod oraș)",
+"Genutzt für die km-Berechnung (Wohnort Mitarbeiter → Baustelle, Hin & Rück). Je genauer die Adresse, desto genauer der Kraftstoff. Eine für eine Woche gesetzte Kasten-Adresse hat Vorrang.":"Folosită pentru calculul km (domiciliul angajatului → șantier, dus-întors). Cu cât adresa e mai precisă, cu atât carburantul e mai exact. O adresă setată într-o celulă de săptămână are prioritate.",
+"Noch keine Baustellen — zuerst einen Einsatzplan importieren.":"Încă niciun șantier — importă mai întâi un plan.",
+"Importierte Dateien":"Fișiere importate","insgesamt":"în total",
 "Noch kein Einsatzplan geladen — importiere deine Excel-Datei, um zu starten.":"Niciun plan încărcat — importă fișierul Excel pentru a începe.",
 
 "Zugang gelöscht":"Acces șters",
