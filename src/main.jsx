@@ -15,3 +15,11 @@ else if (dev === "ma") tree = <App account={{ role: "mitarbeiter", mitarbeiter_i
 else tree = <AuthGate />;
 
 createRoot(document.getElementById("root")).render(tree);
+
+// PWA : app installable sur téléphone (icône écran d'accueil, plein écran).
+// Uniquement en production — évite d'interférer avec le HMR en développement.
+if (import.meta.env.PROD && "serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/sw.js").catch(() => {});
+  });
+}
