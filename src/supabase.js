@@ -2,8 +2,12 @@
 // L'app stocke ses données dans app_state (clé -> valeur), centralisé et partagé.
 import { createClient } from "@supabase/supabase-js";
 
-const url = import.meta.env.VITE_SUPABASE_URL;
-const key = import.meta.env.VITE_SUPABASE_KEY;
+// Valeurs par défaut = clé PUBLIABLE Supabase (conçue pour être exposée côté
+// navigateur ; les données sont protégées par les règles RLS). Elles servent
+// de repli quand l'hébergeur ne fournit pas les variables d'environnement,
+// pour que le déploiement fonctionne sans configuration supplémentaire.
+const url = import.meta.env.VITE_SUPABASE_URL || "https://uvtruhrykxkvjutbzkup.supabase.co";
+const key = import.meta.env.VITE_SUPABASE_KEY || "sb_publishable_rNpfDvgme61xLb1KDhi6UQ_dastRMte";
 
 export const supabase = createClient(url, key);
 

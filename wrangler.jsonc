@@ -1,0 +1,11 @@
+{
+  // Déploiement d'un site statique (SPA Vite) sur Cloudflare Workers.
+  // `npm run build` génère ./dist, que Wrangler publie comme "static assets".
+  "name": "josan-app",
+  "compatibility_date": "2024-11-01",
+  "assets": {
+    "directory": "./dist",
+    // Toute route inconnue renvoie index.html (routage côté client de la SPA).
+    "not_found_handling": "single-page-application"
+  }
+}
