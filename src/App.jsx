@@ -506,6 +506,8 @@ function weekIndexForDate(data,date){const t=date.getTime();
 // ---------- Geld-Motor (V12): Register (eingegangenes Netto) + A-Nummer + Rechnungs-Nr am Kasten ----------
 // Statut « storniert » d'une facture Rechnungsausgang : racine « storn » (storniert, storno, stornierung…), insensible à la casse.
 const isRegStorno=(s)=>String(s||"").toLowerCase().startsWith("storn");
+// Nom de Baustelle normalisé (trim + minuscules + espaces compactés) pour l'appariement facture ↔ chantier
+const nrmBst=(s)=>String(s==null?"":s).trim().toLowerCase().replace(/\s+/g," ");
 function parseZeitraum(v){
   if(v instanceof Date)return{von:v,bis:v};
   const s=clean(v);if(!s)return{von:null,bis:null};
@@ -565,14 +567,18 @@ function buildGeld(data,fin,opts){
   reg.forEach(r=>{
     if(isRegStorno(r.status))return;
     usedNr.add(r.nr);
-    const ov=F.regZeit[r.nr]||null;
+    const ov=F.regZeit[r.nr]||null;const hasOv=!!(ov&&(ov.von||ov.bis));
     const von=ov&&ov.von?revDate(ov.von):(r.von?new Date(r.von):null),bis=ov&&ov.bis?revDate(ov.bis):(r.bis?new Date(r.bis):null);
     const inZ=(e)=>{if(von&&e.date<new Date(von.getTime()-86399000))return false;
       if(bis&&e.date>new Date(bis.getTime()+86399000))return false;return true;};
-    let base=valid.filter(e=>rnOf(e)===r.nr&&inZ(e)&&(!r.anr||e.anr===r.anr));
-    if(!base.length)base=valid.filter(e=>rnOf(e)===r.nr&&inZ(e));
+    // 1) Rechnungs-Nr am Kasten = maßgebliche, explizite Zuordnung → greift IMMER; der Leistungszeitraum begrenzt nur, wenn er manuell überschrieben wurde
+    const byNr=valid.filter(e=>rnOf(e)===r.nr);
+    let base=byNr.length?(hasOv?byNr.filter(inZ):byNr):[];
+    // 2) Sonst automatische Vermutungen (A-Nummer / manuelle Verknüpfung / Baustellen-Name) — hier gilt der Leistungszeitraum
+    if(!base.length&&r.anr)base=valid.filter(e=>e.anr&&clean(e.anr)===clean(r.anr)&&inZ(e));
     const manB=F.reglinks[r.nr];
     if(!base.length&&manB)base=valid.filter(e=>e.baustelle===manB&&inZ(e));
+    if(!base.length&&r.baustelle){const bn=nrmBst(r.baustelle);if(bn)base=valid.filter(e=>nrmBst(e.baustelle)===bn&&inZ(e));}
     if(r.offen>0.005)forderungen.push({...r,quelle:"register"});
     if(r.eingNetto>0&&!alloc(r.eingNetto,base))unmatched.push({...r,quelle:"register"});});
   F.rechnungen.forEach(r=>{
@@ -3283,6 +3289,12 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
   useEffect(()=>{if(months.length&&!months.includes(selM))setSelM(months[months.length-1]);},[months.join("|")]);
   useEffect(()=>{if(weekTags.length&&!weekTags.includes(selW))setSelW(weekTags[0]);},[weekTags.join("|")]);
   const pe=useMemo(()=>G.valid.filter(e=>mode==="monat"?monthKey(e.date)===selM:data.weeks[e.wi]?.tag===selW),[G,mode,selM,selW]);
+  // Kraftstoff der Baustellen: Wochen im Zeitraum mit Auto-Einsätzen, aber noch nicht berechnet
+  const[busyFuel,setBusyFuel]=useState(false);
+  const fuelMissing=useMemo(()=>[...new Set(pe.filter(e=>e.auto&&e.wirk.fuel).map(e=>e.wi))].map(wi=>data.weeks[wi]).filter(w=>w&&!fuelwk[w.tag]),[pe,fuelwk,data]);
+  const computeFuel=async()=>{if(busyFuel||!setFuelwk)return;setBusyFuel(true);const acc={...fuelwk};
+    try{for(const w of fuelMissing){const rec=await calcFuelWeek(data,sd,w.tag,acc,()=>{},toast);if(rec)acc[w.tag]=rec;}setFuelwk(acc);}
+    finally{setBusyFuel(false);}};
   const propagateNrBst=(nrv,bst,von,bis)=>{if(!updateWeek||!clean(nrv))return 0;
     const v=von?revDate(von):null,b2=bis?revDate(bis):null;
     const hit={};
@@ -3471,6 +3483,9 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
           <Kpi l="noch ohne Erlös" v={offenB.length} c={offenB.length?C.amber:C.green}/>
           <Kpi l="Erlös der Periode" v={euro(sum.ein)} c={C.green}/>
         </div>
+        {fuelMissing.length>0&&<div className="hint" style={{display:"flex",alignItems:"center",gap:10,margin:"0 0 12px"}}>
+          <span style={{flex:1}}>⛽ Kraftstoff für {fuelMissing.length} Woche(n) im Zeitraum noch nicht berechnet — bis dahin bleibt die Kraftstoff-Spalte leer und die Marge zu hoch.</span>
+          <button className="btn-ghost sm" disabled={busyFuel} onClick={computeFuel} style={{flex:"0 0 auto"}}>{busyFuel?"berechne …":"Jetzt berechnen"}</button></div>}
         {rowsB.map(r=>{const kastenNr=clean((data.weeks[r.wi].blocks[r.bi]||{}).rechnr||"");
           const reg=kastenNr?regByNr[kastenNr]:null;
           const anrArr=[...r.anrs];
