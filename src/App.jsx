@@ -1735,6 +1735,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       <button className="btn-dark" onClick={addB}>{I.plus}<span>Baustelle</span></button>
       <button className="btn-ghost" onClick={()=>copyWeek(wi)}>{I.copy}<span>Woche kopieren → +7 {tt("Tage")}</span></button>
       <button className="btn-ghost" onClick={()=>window.print()}>{I.print}<span>Drucken</span></button>
+      <button className="btn-ghost" onClick={()=>printEinsatzplan(week)}>📄<span>{tt("Plan als PDF")}</span></button>
       <div className="conf-pill">✓ {confN}/{withE.length} bestätigt</div>
       <div className="addweek"><input type="date" className="inp" value={newMon} onChange={e=>setNewMon(e.target.value)}/>
         <button className="btn-ghost" disabled={!newMon} onClick={()=>{addWeek(newMon)?toast(tt("Woche angelegt")):toast(tt("Woche existiert schon"),"warn");setNewMon("");}}>{tt("+ Woche")}</button></div>
@@ -2876,6 +2877,46 @@ function ZuschlagConfig({sd,setStammdaten}){
         {d}<button className="edp-del" style={{fontSize:13}} onClick={()=>delF(d)}>×</button></span>))}</div>
     </Sec>
   </div>);
+}
+// Prestige-Dokument: Einsatzplan der Woche als brandiertes PDF (Baukasten-Format)
+function printEinsatzplan(week){
+  if(!week||!(week.blocks||[]).length){alert("Keine Baustellen in dieser Woche.");return;}
+  const mon=revDate(week.monday);const kw=mon?isoWeek(mon):"";
+  const dstr=mon?mon.toLocaleDateString("de-DE")+" – "+new Date(mon.getTime()+6*86400000).toLocaleDateString("de-DE"):week.tag;
+  const cards=(week.blocks||[]).map(b=>{
+    const title=(b.titles||[]).find(Boolean)||"—";
+    const act=[];for(let d=0;d<7;d++){const D=b.days[d];if(D.uhrzeit||D.kunde||D.anr)act.push(d);}
+    if(!act.length)return "";
+    const span=act.length>=2?"<span class=km>"+DAYS_S[act[0]]+" → "+DAYS_S[act[act.length-1]]+"</span>":"";
+    const days=act.map(d=>{const D=b.days[d];
+      const team=(b.pers||[]).map(p=>p.perDay[d]).filter(pd=>(pd.gemeldet||pd.abgerechnet||pd.funktion));
+      const rows=team.map(pd=>"<tr><td>"+(pd.funktion||"—")+"</td><td>"+(pd.gemeldet||"—")+"</td><td>"+(pd.abgerechnet||"<i style=color:#9AA5B2>wie gemeldet</i>")+"</td><td class=c>"+(isX(pd.auto)?"🚗":"")+"</td></tr>").join("");
+      const logi=[D.tp?"📍 "+D.tp:"",D.ap?"👤 "+D.ap:""].filter(Boolean).join(" &nbsp;·&nbsp; ");
+      return "<div class=kd><div class=kdh><b>"+tt(DAYS[d])+"</b> <span>"+[D.uhrzeit,D.kunde,D.anr].filter(Boolean).join(" · ")+"</span>"+(D.status?" <span class=stt>"+D.status+"</span>":"")+"</div>"+(logi?"<div class=logi>"+logi+"</div>":"")+(rows?"<table class=tm><thead><tr><th>Funktion</th><th>Gemeldet als</th><th>Abgerechnet als</th><th class=c>🚗</th></tr></thead><tbody>"+rows+"</tbody></table>":"")+"</div>";
+    }).join("");
+    return "<div class=k><div class=kh><span class=kn>"+title+"</span>"+span+"</div>"+days+"</div>";
+  }).join("");
+  const now=new Date().toLocaleDateString("de-DE");
+  const html="<!doctype html><html lang=de><head><meta charset=utf-8><title>Einsatzplan KW "+kw+"</title><style>"
+    +"*{box-sizing:border-box;margin:0;padding:0}body{font-family:Inter,-apple-system,Segoe UI,Roboto,sans-serif;color:#12253D;padding:30px 34px;font-size:12px}"
+    +".head{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(120deg,#0C1826,#13233A);color:#fff;padding:18px 24px;border-radius:12px;margin-bottom:18px}"
+    +".brand{font-size:20px;font-weight:900;letter-spacing:2px;color:#D4BC85}.brand small{display:block;font-size:9px;letter-spacing:3px;color:#9DB0C4;font-weight:700;margin-top:2px}"
+    +".doc{text-align:right}.doc h1{font-size:16px;font-weight:900;color:#D4BC85}.doc div{font-size:11px;color:#CFE0F0;margin-top:3px}"
+    +".k{border:1px solid #E3E7ED;border-radius:11px;overflow:hidden;margin-bottom:13px;break-inside:avoid}"
+    +".kh{background:linear-gradient(120deg,#13233A,#1B324E);padding:9px 14px;display:flex;align-items:center;gap:10px}.kn{color:#D4BC85;font-size:15px;font-weight:900}"
+    +".km{color:#D4BC85;font-size:10px;font-weight:800;border:1px solid rgba(185,154,86,.5);padding:1px 8px;border-radius:20px}"
+    +".kd{padding:9px 14px;border-top:1px solid #EEF1F5}.kd:first-of-type{border-top:none}.kdh{font-size:12px;margin-bottom:5px}.kdh b{color:#12253D}.kdh span{color:#5A6572}"
+    +".stt{background:#F6EFDD;color:#8F7434;font-size:9.5px;font-weight:800;padding:1px 7px;border-radius:20px;margin-left:4px}"
+    +".logi{font-size:10.5px;color:#5A6572;margin-bottom:5px}"
+    +".tm{width:100%;border-collapse:collapse}.tm th{font-size:8.5px;text-transform:uppercase;letter-spacing:.4px;color:#76828F;text-align:left;padding:2px 7px;border-bottom:1px solid #B99A56}.tm th.c,.tm td.c{text-align:center;width:34px}"
+    +".tm td{padding:3px 7px;font-size:11px;border-bottom:1px solid #F1F3F7}.tm td:first-child{font-weight:800;color:#8F7434}"
+    +".foot{margin-top:16px;padding-top:10px;border-top:1px solid #E3E7ED;font-size:9px;color:#76828F}@media print{body{padding:0}@page{margin:13mm}}"
+    +"</style></head><body>"
+    +"<div class=head><div class=brand>JOSAN<small>BAHNBETRIEB</small></div><div class=doc><h1>Einsatzplan · KW "+kw+"</h1><div>"+dstr+"</div></div></div>"
+    +cards
+    +"<div class=foot>Erstellt am "+now+" · Josan-Bahnbetrieb · Disposition</div></body></html>";
+  const w=window.open("","_blank");if(!w){alert("Bitte Pop-ups erlauben, um die PDF zu erzeugen.");return;}
+  w.document.write(html);w.document.close();setTimeout(()=>{try{w.focus();w.print();}catch(err){}},400);
 }
 // Prestige-Dokument: Lohnabrechnung als brandiertes PDF (Druck → als PDF speichern)
 function printLohnabrechnung(data,sd,name,mk,ist){
