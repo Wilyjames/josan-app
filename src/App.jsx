@@ -673,17 +673,34 @@ function demoData(){
       (cfg.p||[]).forEach(([fn,who,auto])=>{const row={perDay:Array(7).fill(null).map(()=>({funktion:"",gemeldet:"",abgerechnet:"",auto:""}))};
         row.perDay[d]={funktion:fn,gemeldet:who,abgerechnet:"",auto:auto?"X":""};b.pers.push(row);});});return b;};
   const w1={tag:weekTagFor(monday),monday:monday.toISOString(),blocks:[
-    B("Kaiserslautern Hbf",{0:{u:"07:00-19:00",k:"InfraGo",a:"A-2291",ln:"X",st:"Erfolgreich",
-        tp:"Parkplatz Gleis 1, KL Hbf",ap:"Hr. Weber · 0170 5551212",
-        p:[["100 SiPO","Daniel Hebinger",1],["150 SA","Franck Nami"]]},
-      2:{u:"08:00-16:00",k:"InfraGo",a:"A-2291",st:"Erfolgreich",p:[["325 BÜP","Daniel Hebinger",1]]},
-      4:{u:"07:00-17:00",k:"InfraGo",a:"A-2291",tp:"Stellwerk Süd",
-        p:[["100 SiPO","Daniel Hebinger",1],["300 SAS","Teddy Noumsi"]]}},"Hauptbahnhof Kaiserslautern"),
-    B("Bf Bruchsal",{0:{u:"10:00-18:00",k:"Fwd",a:"A-2288",ap:"Fr. Kaiser · 0151 2233445",
-        p:[["300 SAS","Teddy Noumsi"]]},
-      1:{u:"08:00-16:00",k:"Fwd",a:"A-2288",st:"Erfolgreich",p:[["300 SAS","Teddy Noumsi"],["200 ARB","Mesut Akbas"]]},
-      4:{u:"09:00-17:00",k:"Fwd",a:"A-2288",p:[["150 SA","Teddy Noumsi"]]}},"Bahnhof Bruchsal"),
-    B("Kaiserslautern Hbf",{[TD]:{u:"07:00-16:00",k:"InfraGo",a:"A-2295",st:"Erfolgreich",tp:"Treffpunkt Gleis 3, KL Hbf",ap:"Hr. Vogel \u00b7 0170 4448899",p:[["100 SiPO","Bertan Bogazkaya",1],["150 SA","Franck Nami"],["300 SAS","Mesut Akbas"]]}},"Hauptbahnhof Kaiserslautern")]};
+    B("Kaiserslautern Hbf",{
+      0:{u:"07:00-19:00",k:"InfraGo",a:"A-2291",ln:"X",st:"Erfolgreich",tp:"Parkplatz Gleis 1, KL Hbf",ap:"Hr. Weber · 0170 5551212",p:[["100 SiPO","Daniel Hebinger",1],["150 SA","Franck Nami"]]},
+      1:{u:"07:00-17:00",k:"InfraGo",a:"A-2291",st:"Erfolgreich",p:[["100 SiPO","Daniel Hebinger",1],["150 SA","Franck Nami"]]},
+      2:{u:"08:00-16:00",k:"InfraGo",a:"A-2291",p:[["325 BÜP","Daniel Hebinger",1]]}},"Hauptbahnhof Kaiserslautern"),
+    B("Mannheim Rbf",{
+      1:{u:"06:00-16:00",k:"DB Netz",a:"A-2301",tp:"Gleis 7, Rangierbahnhof",p:[["300 SAS","Teddy Noumsi",1],["200 ARB","Mesut Akbas"]]},
+      2:{u:"06:00-16:00",k:"DB Netz",a:"A-2301",p:[["300 SAS","Teddy Noumsi",1],["200 ARB","Mesut Akbas"]]},
+      3:{u:"06:00-14:00",k:"DB Netz",a:"A-2301",p:[["300 SAS","Teddy Noumsi",1]]}},"Mannheim Hauptbahnhof"),
+    B("Karlsruhe Gbf",{
+      0:{u:"06:00-15:00",k:"InfraGo",a:"A-2305",st:"Problem",tp:"Einfahrt Gbf West",p:[["100 SiPO","Franck Nami"],["325 BÜP","Bertan Bogazkaya",1]]}},"Güterbahnhof Karlsruhe"),
+    B("Homburg (Saar)",{
+      0:{u:"08:00-16:00",k:"Fwd",a:"A-2316",st:"Storniert",p:[["200 ARB","Mesut Akbas"]]}},"Bahnhof Homburg (Saar)"),
+    B("Bf Bruchsal",{
+      2:{u:"22:00-06:00",k:"Fwd",a:"A-2288",st:"Kritisch",kr:"JA",tp:"BÜ km 4,2",ap:"Fr. Kaiser · 0151 2233445",p:[["300 SAS","Teddy Noumsi"],["100 SiPO","Daniel Hebinger",1]]}},"Bahnhof Bruchsal"),
+    B("Ludwigshafen Rbf",{
+      3:{u:"07:00-15:00",k:"InfraGo",a:"A-2312",st:"Ausfallschicht bezahlt",p:[["150 SA","Mesut Akbas"]]}},"Rangierbahnhof Ludwigshafen"),
+    B("BÜ Wiesloch",{
+      3:{u:"05:00-13:00",k:"Fwd",a:"A-2280",ln:"X",st:"Erfolgreich",p:[["325 BÜP","Bertan Bogazkaya",1]]},
+      4:{u:"13:00-21:00",k:"Fwd",a:"A-2280",p:[["325 BÜP","Bertan Bogazkaya",1]]}},"Bahnübergang Wiesloch"),
+    B("Neustadt (Weinstr.)",{
+      4:{u:"08:00-16:00",k:"DB Bahnbau",a:"A-2314",tp:"Stellwerk Nord",p:[["100 SiPO","Franck Nami",1],["300 SAS","Teddy Noumsi"]]}},"Bahnhof Neustadt (Weinstraße)"),
+    B("Wörth Hafen",{
+      4:{u:"06:00-14:00",k:"InfraGo",a:"A-2318",ln:"X",st:"Erfolgreich",p:[["100 SiPO","Daniel Hebinger",1],["200 ARB","Mesut Akbas"]]}},"Hafenbahn Wörth"),
+    B("Speyer Bf",{
+      1:{u:"09:00-17:00",k:"Fwd",a:"A-2320",p:[["150 SA","Franck Nami"],["200 ARB","Mesut Akbas"]]}},"Bahnhof Speyer")]};
+  w1.blocks[0].rechnr="26010"; // Kaiserslautern -> facture payee (Erloes)
+  w1.blocks[2].rechnr="26011"; // Karlsruhe -> facture STORNIERT (garde-fou)
+  w1.blocks[6].rechnr="26005";
   const w2={tag:weekTagFor(nm),monday:nm.toISOString(),blocks:[
     B("Mannheim Strecke",{0:{u:"06:00-18:00",k:"DB Bahnbau",a:"A-2301",tp:"BÜ km 12,4",
         p:[["325 BÜP","Bertan Bogazkaya",1],["100 SiPO","Daniel Hebinger",1]]},
@@ -707,6 +724,8 @@ function demoData(){
    rechnreg:{stand:iso2(heute),rows:[
     {nr:"26001",anr:"A-2270",von:null,bis:null,netto:2400,brutto:2856,eingB:2856,eingNetto:2400,offen:0,status:"bez.",kunde:"InfraGo",baustelle:"Karlsruhe Gbf",datum:iso2(heute),faellig:iso2(heute),jahr:heute.getFullYear(),blatt:"Demo"},
     {nr:"26005",anr:"A-2280",von:null,bis:null,netto:900,brutto:1071,eingB:0,eingNetto:0,offen:1071,status:"offen",kunde:"Fwd",baustelle:"BÜ Wiesloch",datum:iso2(new Date(heute.getTime()-45*86400000)),faellig:iso2(new Date(heute.getTime()-38*86400000)),jahr:heute.getFullYear(),blatt:"Demo"},
+    {nr:"26010",anr:"A-2291",von:null,bis:null,netto:3200,brutto:3808,eingB:3808,eingNetto:3200,offen:0,status:"bez.",kunde:"InfraGo",baustelle:"Kaiserslautern Hbf",datum:iso2(heute),faellig:iso2(heute),jahr:heute.getFullYear(),blatt:"Demo"},
+    {nr:"26011",anr:"A-2305",von:null,bis:null,netto:1800,brutto:2142,eingB:0,eingNetto:0,offen:0,status:"Storniert",kunde:"InfraGo",baustelle:"Karlsruhe Gbf",datum:iso2(heute),faellig:null,jahr:heute.getFullYear(),blatt:"Demo"},
     {nr:"25040",anr:"ALT",von:null,bis:null,netto:2100,brutto:2499,eingB:2499,eingNetto:2100,offen:0,status:"bez.",kunde:"InfraGo",baustelle:"Alt 2025",datum:iso2(new Date(heute.getFullYear()-1,heute.getMonth(),12)),faellig:null,jahr:heute.getFullYear()-1,blatt:"2025"}]},
    finanzen:{rechnungen:[{id:"dr1",nr:"M-77",anr:"A-2291",baustelle:"Kaiserslautern Hbf",betrag:850,datum:isoDay(heute),von:isoDay(monday),bis:isoDay(new Date(monday.getTime()+6*86400000)),bezahlt:false}],
     ausgaben:[{id:"da1",typ:"Miete/Lager",betrag:800,monatlich:true,notiz:"Halle Rodgau"},{id:"da2",typ:"Material",betrag:240,datum:isoDay(heute),notiz:"Sicherungsmittel"}],
