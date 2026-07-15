@@ -1492,4 +1492,40 @@ img,svg,canvas,video{max-width:100%;height:auto}
 [data-theme=dark] .geld-banner{background:linear-gradient(180deg,#1B2430,#161F2C);color:#AAB6C4;border-color:#28323F}
 [data-theme=dark] .geld-banner b{color:#EAF0F6}
 
+/* ===== V26 · Finitions Atelier — derniers gaps froids & dark-mode (audit multi-agents) ===== */
+/* Mitteilungen : trou dark-mode complet (panneaux + aperçus + bulles reçues) */
+[data-theme=dark] .msgs-list{background:#1B222D;border-color:#28323F}
+[data-theme=dark] .msgs-item{background:#1B222D;border-bottom-color:#242E3B}
+[data-theme=dark] .msgs-item.on{background:rgba(194,154,75,.14)}
+[data-theme=dark] .msgs-item:not(.on):hover{background:#1F2835}
+[data-theme=dark] .mi-body b{color:#E4EAF2}
+[data-theme=dark] .mi-body em{color:#9AA6B4}
+[data-theme=dark] .msg-thread{background:#1B222D;border-color:#28323F}
+[data-theme=dark] .bub:not(.me){background:#222C3A;color:#E4EAF2}
+[data-theme=dark] .bub:not(.me) .bub-who{color:#9AA6B4}
+.thread-head{background:linear-gradient(180deg,#FDFBF6,#F6F1E7)}
+/* Stammdaten / Mein Zugang : role-chip (règle sidebar) illisible sur carte ivoire → jeton or */
+.sec .role-chip{background:#F4EBD6;border:1px solid #E4D3A6;color:#8F6E2C}
+[data-theme=dark] .sec .role-chip{background:#221D12;border-color:#4A3D22;color:#E4C98D}
+/* Lohn-Monat : ligne de détail dépliée, pendant dark manquant */
+[data-theme=dark] .lm-det td{background:#201B12;border-bottom-color:#3A3320;color:#CDD6E2}
+/* LineChart : quadrillage + étiquettes d'axe froids → tièdes (grille = <line>, axes = <g> text) */
+.chartbox svg line{stroke:#E7E0D2}
+[data-theme=dark] .chartbox svg line{stroke:#2A3340}
+.chartbox svg g text{fill:#9C927F}
+[data-theme=dark] .chartbox svg g text{fill:#8C8676}
+/* Cartes bilan (.bst-card) : dégradé bleuté froid → blanc chaud */
+.bst-card{background:linear-gradient(180deg,#FFFFFF,#FCFAF5)}
+/* Stunden-Matrix : bordures internes de cellules, pendant dark manquant */
+[data-theme=dark] .matrix th,[data-theme=dark] .matrix td{border-color:#28323F}
+/* Matrix : sous-libellé KW froid → or discret (fond navy inchangé) */
+.kwcol small{color:rgba(212,188,133,.7)}
+/* App Mitarbeiter : pendants dark manquants (accordéon, encarts, bandeau auto, bouton problème) */
+[data-theme=dark] .acc{background:#161C26;color:#C4CEDA}
+[data-theme=dark] .mc-hinweis{background:#221D12;color:#E4C98D}
+[data-theme=dark] .ma-warn{background:#241719;color:#D97C77}
+[data-theme=dark] .autochip{background:#1F1A2B;color:#C3B2DE}
+[data-theme=dark] .btn-problem{background:#241719;border-color:#41262A;color:#D97C77}
+[data-theme=dark] .btn-problem:hover{background:#2E1D1B}
+
 `;
