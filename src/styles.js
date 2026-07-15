@@ -1,14 +1,16 @@
 // Theme (couleurs) + CSS de l'app — extrait tel quel de la v15_1.
 
+// Palette « Atelier » : ivoire chaud + or profond + neutres tièdes + statuts raffinés.
+// (Recolore toute l'app d'un coup — toutes les règles CSS passent par cet objet.)
 export const C={
   shell:"#0C1826", shell2:"#13233A", shell3:"#1B324E",
-  ink:"#12253D", ink2:"#22354D", body:"#3E4C61",
-  prim:"#B99A56", primSoft:"#D4BC85", primPale:"#F6EFDD", primDeep:"#8F7434",
-  sky:"#E8D7AC", skyPale:"#FBF6EA",
-  paper:"#F4F5F7", card:"#FFFFFF", line:"#E3E7ED", lineSoft:"#EEF1F5",
-  slate:"#76828F", slate2:"#98A3B3",
-  green:"#2F6B33", greenSoft:"#E9F3EA", red:"#8B1E1E", redSoft:"#FBEBEB",
-  amber:"#B45A1B", amberSoft:"#FCF2E7", blue:"#31598A", lilac:"#5B3E7A", lilacSoft:"#F0EBF7"
+  ink:"#1A2738", ink2:"#28384B", body:"#45505F",
+  prim:"#B0893C", primSoft:"#D4BC85", primPale:"#F4EBD6", primDeep:"#8F7434",
+  sky:"#E4D3A6", skyPale:"#F7F1E3",
+  paper:"#FAF8F4", card:"#FFFFFF", line:"#EAE5DB", lineSoft:"#F1ECE2",
+  slate:"#72767E", slate2:"#9AA0A8",
+  green:"#3E7A4C", greenSoft:"#EAF2EB", red:"#A2332F", redSoft:"#F7E9E7",
+  amber:"#B06A22", amberSoft:"#F8EFE3", blue:"#3C6598", lilac:"#5B3E7A", lilacSoft:"#F0EBF7"
 };
 
 export const css=`
@@ -1324,5 +1326,46 @@ img,svg,canvas,video{max-width:100%;height:auto}
  .k2-name{min-width:0}
  .k2-hbtns{margin-left:auto}
 }
+
+/* ===== V23 · Look « Atelier » — éditorial ivoire chaud, serif d'affichage, en-têtes calmes ===== */
+:root{
+ --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,ui-serif,serif;
+ --gold:linear-gradient(135deg,#CBA75F 0%,#B0893C 52%,#8C6C2B 100%);
+ --sh:0 1px 2px rgba(26,39,56,.04),0 6px 20px rgba(26,39,56,.06);
+ --sh2:0 3px 10px rgba(26,39,56,.06),0 22px 50px rgba(26,39,56,.13);
+}
+/* Fond ivoire chaud */
+.app-bg{background-image:
+ radial-gradient(1200px 540px at 88% -12%,rgba(176,137,60,.09),transparent 60%),
+ radial-gradient(900px 460px at -8% 0%,rgba(40,56,75,.05),transparent 55%),
+ linear-gradient(180deg,#FBF9F5,#F6F2EA)}
+[data-theme=dark] .app-bg{background:linear-gradient(180deg,#0E141B,#121821)}
+/* Serif éditorial : uniquement les grands affichages, jamais les données opérationnelles */
+.mainbar-t,.cock-date{font-family:var(--serif);font-weight:600;text-transform:none;letter-spacing:.01em}
+.cock-date{font-size:22px}
+.geld-hero .gh-v,.fl-hero h2,.next-main b{font-family:var(--serif);font-weight:600}
+/* En-têtes de section : calmes & éditoriaux (fini le bloc navy) */
+.sec-h{background:linear-gradient(180deg,#FFFFFF,#FBF7EF);border-bottom:1px solid #EBE4D7}
+.sec-h:after{left:0;right:auto;width:56px;height:2px;background:#B0893C;opacity:.95}
+.sec-n{background:transparent;color:#8F6E2C;font-family:var(--serif);font-weight:700;font-size:16px;box-shadow:none;border-radius:0}
+.sec-t{color:#1A2738;font-family:var(--serif);text-transform:none;letter-spacing:.01em;font-size:14.5px;font-weight:600;text-shadow:none}
+.sec-act .linkbtn{color:#8F6E2C}
+.sec-sub{color:#72767E}
+[data-theme=dark] .sec-h{background:linear-gradient(180deg,#1E2836,#18212D);border-bottom:1px solid #2A3543}
+[data-theme=dark] .sec-h:after{background:#D8B978;opacity:.9}
+[data-theme=dark] .sec-n{color:#E4C98D}
+[data-theme=dark] .sec-t{color:#EAF0F6}
+/* KPI : surfaces tièdes */
+.kpi{background:linear-gradient(180deg,#FFFFFF,#FCFAF5);border-color:#ECE6DA}
+[data-theme=dark] .kpi{background:linear-gradient(180deg,#1B2430,#17202B);border-color:#28323F}
+/* Cartes & hero : bords tièdes */
+.sec,.cock-head,.bcard,.wa-card,.msgs-list,.msg-thread{border-color:#ECE6DA}
+[data-theme=dark] .sec,[data-theme=dark] .cock-head,[data-theme=dark] .bcard{border-color:#28323F}
+/* Boutons : ghost tiède */
+.btn-ghost{border-color:#E2D9C8;background:#FFFEFC}
+[data-theme=dark] .btn-ghost{background:#1F2835;border-color:#303C4C}
+/* Tableaux : filet or discret */
+.tbl th{border-bottom-color:rgba(176,137,60,.34)}
+.tbl tbody tr:hover td{background:rgba(176,137,60,.05)}
 
 `;
