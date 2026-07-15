@@ -2877,6 +2877,43 @@ function ZuschlagConfig({sd,setStammdaten}){
     </Sec>
   </div>);
 }
+// Prestige-Dokument: Lohnabrechnung als brandiertes PDF (Druck → als PDF speichern)
+function printLohnabrechnung(data,sd,name,mk,ist){
+  const all=allEinsaetze(data).map(e=>({...e,date:dayDate(e.monday,e.tag)})).filter(e=>e.date&&e.wirk.zaehlt&&e.name===name&&monthKey(e.date)===mk).sort((a,b)=>a.date-b.date);
+  if(!all.length){alert("Keine Einsätze für "+name+" in "+monthLabel(mk)+".");return;}
+  const eF=(n)=>(n||0).toLocaleString("de-DE",{minimumFractionDigits:2,maximumFractionDigits:2})+" €";
+  const hF=(min)=>((min||0)/60).toLocaleString("de-DE",{minimumFractionDigits:2,maximumFractionDigits:2});
+  let grund=0,zusum=0,brutto=0,neth=0;const zuAgg={};
+  const trs=all.map(e=>{const L=lohnVoll(sd,e,e.date,ist&&ist[e.id]);
+    grund+=L.grund;zusum+=L.zu.sum;brutto+=L.total;neth+=e.net;
+    L.zu.list.forEach(z=>{zuAgg[z.name]=(zuAgg[z.name]||0)+z.eur;});
+    const zt=L.zu.list.length?L.zu.list.map(z=>z.name.split(" ")[0]+" "+eF(z.eur)).join("<br>"):"–";
+    return "<tr><td>"+dateLabel(e.date)+" · <b>"+(e.baustelle||"—")+"</b></td><td>"+(e.funktion||"—")+"</td><td class=r>"+(e.uhrzeit||"—")+"</td><td class=r>"+hF(e.net)+"</td><td class=r>"+(L.rate?eF(L.rate):"—")+"</td><td class=r>"+eF(L.grund)+"</td><td class=r>"+zt+"</td><td class=r b>"+eF(L.total)+"</td></tr>";
+  }).join("");
+  const zuBreak=Object.entries(zuAgg).map(([n,v])=>"<div class=srow><span>"+n+"</span><span>"+eF(v)+"</span></div>").join("");
+  const now=new Date().toLocaleDateString("de-DE");
+  const html="<!doctype html><html lang=de><head><meta charset=utf-8><title>Lohnabrechnung "+name+" "+mk+"</title><style>"
+    +"*{box-sizing:border-box;margin:0;padding:0}body{font-family:Inter,-apple-system,Segoe UI,Roboto,sans-serif;color:#12253D;padding:32px 36px;font-size:12px}"
+    +".head{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(120deg,#0C1826,#13233A);color:#fff;padding:20px 26px;border-radius:12px}"
+    +".brand{font-size:21px;font-weight:900;letter-spacing:2px;color:#D4BC85}.brand small{display:block;font-size:10px;letter-spacing:3px;color:#9DB0C4;font-weight:700;margin-top:2px}"
+    +".doc{text-align:right}.doc h1{font-size:17px;font-weight:900;color:#D4BC85}.doc div{font-size:11px;color:#CFE0F0;margin-top:3px}"
+    +".meta{display:flex;gap:26px;margin:22px 2px 12px;flex-wrap:wrap}.meta div span{display:block;font-size:9px;text-transform:uppercase;letter-spacing:.6px;color:#76828F;font-weight:800}.meta div b{font-size:14px;color:#12253D}"
+    +"table{width:100%;border-collapse:collapse;margin-top:6px}th{font-size:9px;text-transform:uppercase;letter-spacing:.4px;color:#76828F;text-align:left;padding:7px 8px;border-bottom:2px solid #B99A56}th.r,td.r{text-align:right}"
+    +"td{padding:7px 8px;border-bottom:1px solid #EEF1F5;font-size:11px;vertical-align:top}td.b{font-weight:900}tr.tot td{border-top:2px solid #B99A56;background:#F6EFDD;font-weight:900;font-size:12px;padding:9px 8px}"
+    +".sum{margin:20px 0 0 auto;width:320px;border:1px solid #E3E7ED;border-radius:12px;overflow:hidden}.srow{display:flex;justify-content:space-between;padding:8px 14px;font-size:12px;border-bottom:1px solid #EEF1F5}"
+    +".srow.h{background:#0C1826;color:#D4BC85;font-weight:900;text-transform:uppercase;letter-spacing:.5px;font-size:10.5px}.srow.big{background:#F6EFDD;font-weight:900;font-size:15px;color:#12253D;border-bottom:none}"
+    +".foot{margin-top:24px;padding-top:12px;border-top:1px solid #E3E7ED;font-size:9px;color:#76828F;line-height:1.5}@media print{body{padding:0}@page{margin:15mm}}"
+    +"</style></head><body>"
+    +"<div class=head><div class=brand>JOSAN<small>BAHNBETRIEB</small></div><div class=doc><h1>Lohnabrechnung</h1><div>"+monthLabel(mk)+"</div></div></div>"
+    +"<div class=meta><div><span>Mitarbeiter</span><b>"+name+"</b></div><div><span>Zeitraum</span><b>"+monthLabel(mk)+"</b></div><div><span>Einsätze</span><b>"+all.length+"</b></div><div><span>Netto-Stunden</span><b>"+hF(neth)+" h</b></div></div>"
+    +"<table><thead><tr><th>Datum · Baustelle</th><th>Funktion</th><th class=r>Uhrzeit</th><th class=r>Netto h</th><th class=r>Satz</th><th class=r>Grundlohn</th><th class=r>Zuschläge</th><th class=r>Gesamt</th></tr></thead><tbody>"
+    +trs+"<tr class=tot><td colspan=5>Summe "+monthLabel(mk)+"</td><td class=r>"+eF(grund)+"</td><td class=r>"+eF(zusum)+"</td><td class=r>"+eF(brutto)+"</td></tr></tbody></table>"
+    +"<div class=sum><div class='srow h'><span>Abrechnung</span><span></span></div><div class=srow><span>Grundlohn</span><span>"+eF(grund)+"</span></div>"+zuBreak+"<div class=srow><span><b>Zuschläge gesamt</b></span><span><b>"+eF(zusum)+"</b></span></div><div class='srow big'><span>Brutto gesamt</span><span>"+eF(brutto)+"</span></div></div>"
+    +"<div class=foot>Erstellt am "+now+" · Josan-Bahnbetrieb · Grundlage: Einsatzplanung, Stundenlöhne und Zuschlagsregeln (Nacht/Sonntag/Feiertag). Diese Aufstellung dient der Kalkulation und ersetzt keine amtliche Lohn- und Gehaltsabrechnung.</div>"
+    +"</body></html>";
+  const w=window.open("","_blank");if(!w){alert("Bitte Pop-ups erlauben, um die PDF zu erzeugen.");return;}
+  w.document.write(html);w.document.close();setTimeout(()=>{try{w.focus();w.print();}catch(err){}},400);
+}
 function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist}){
   const sd=data.stammdaten;
   const[seg,setSeg]=useState("alle");
@@ -2976,6 +3013,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
     <div className="plan-toolbar no-print">
       <select className="inp" style={{maxWidth:260}} value={selMa} onChange={e=>setSelMa(e.target.value)}>
         {sd.mitarbeiter.map(m=><option key={m.id} value={m.name}>{m.name}</option>)}</select>
+      <button className="btn-dark sm" onClick={()=>printLohnabrechnung(data,sd,selMa,mk,ist)}>📄 <span>{tt("Lohnabrechnung als PDF")}</span></button>
     </div>
     <Sec n="W" t={`WOCHEN-VERLAUF — ${selMa.toUpperCase()}`} sub="Alle Wochen, in denen der Mitarbeiter gearbeitet hat.">
       {Object.keys(maWochen).length?<div className="table-scroll"><table className="tbl">
