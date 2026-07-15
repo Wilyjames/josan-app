@@ -1529,6 +1529,11 @@ function wbStatus(D){
   if(s==="Storniert")return"x";
   return"b";
 }
+// Wochenplan « Atelier » : pastilles d'équipe + libellés de statut
+const WM_AVA=["linear-gradient(135deg,#3C6598,#294B72)","linear-gradient(135deg,#3E7A4C,#255233)","linear-gradient(135deg,#7A5CA8,#4A3670)","linear-gradient(135deg,#B06A22,#7C4713)","linear-gradient(135deg,#B0893C,#7A5B20)","linear-gradient(135deg,#46616E,#2C3E46)"];
+function wmInitials(n){if(!n)return"–";const p=String(n).trim().split(/\s+/).filter(Boolean);if(!p.length)return"–";return((p[0][0]||"")+(p.length>1?(p[p.length-1][0]||""):(p[0][1]||""))).toUpperCase();}
+function wmAva(n){let h=0;const s=String(n||"");for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return WM_AVA[h%WM_AVA.length];}
+const WM_LABEL={g:"Erfolg",b:"Geplant",a:"Problem",r:"Kritisch",x:"Offen"};
 function WochenboardGrid({week,wi,conf,search,filters,maxH,qualis,arbzg,onOpen,onAddDay,onDelSchicht}){
   if(!week)return null;
   const dayActive=(b,d)=>{const D=b.days[d];return !!(clean(D.uhrzeit)||clean(D.kunde)||clean(D.anr)||clean(b.titles[d]));};
@@ -1552,7 +1557,7 @@ function WochenboardGrid({week,wi,conf,search,filters,maxH,qualis,arbzg,onOpen,o
       .map(pd=>({fn:clean(pd.funktion),nm:clean(pd.gemeldet||pd.abgerechnet),auto:isX(pd.auto)}));
     const names=team.map(t=>t.nm).filter(Boolean);const dd=dayDate(week.monday,d);
     const warn=team.some(t=>t.nm&&((qualis?expiredCerts(qualis,t.nm,dd).length:0)||((arbzg&&arbzg[t.nm+"|"+d])||[]).length));
-    return{bi,cls:wbStatus(D),title:clean(b.titles[d])||b.titles.find(Boolean)||"—",kunde:clean(D.kunde),uhrzeit:clean(D.uhrzeit),warn,
+    return{bi,cls:wbStatus(D),title:clean(b.titles[d])||b.titles.find(Boolean)||"—",kunde:clean(D.kunde),anr:clean(D.anr),uhrzeit:clean(D.uhrzeit),warn,
       team,multi:sp.length>=2,from:sp[0],to:sp[sp.length-1],names:names.length,
       confd:names.filter(n=>conf&&conf[`${week.tag}_${n}`]).length,ln:isX(D.ln),re:isX(D.re),lo:isX(D.lo)};};
   const grid=days.map(({d})=>{const list=[];(week.blocks||[]).forEach((b,bi)=>{if(dayActive(b,d)&&matchCard(b,d))list.push(card(b,bi,d));});return list;});
@@ -1566,26 +1571,32 @@ function WochenboardGrid({week,wi,conf,search,filters,maxH,qualis,arbzg,onOpen,o
     <div className="wm-scroll" style={maxH?{maxHeight:maxH+"px"}:undefined}><div className="wm-grid">
       {days.map(({d,dt},di)=>{const cards=grid[di];
         return(<div key={d} className={"wm-col"+(d>=5?" we":"")+(dt&&isoDay(dt)===todayISO?" today":"")}>
-          <div className="wm-dh"><span className="wm-d">{DAYS_S[d]}</span><span className="wm-n">{dt?String(dt.getDate()).padStart(2,"0")+".":""}</span></div>
+          <div className="wm-dh"><span className="wm-n">{dt?String(dt.getDate()).padStart(2,"0"):""}</span><span className="wm-d">{DAYS_S[d]}</span>{dt&&isoDay(dt)===todayISO&&<span className="wm-today">{tt("Heute")}</span>}</div>
           {cards.map(c=>(
             <div key={c.bi} className={"wm-card st-"+c.cls} role="button" tabIndex={0}
               onClick={()=>onOpen(c.bi)} onKeyDown={e=>{if(e.key==="Enter")onOpen(c.bi);}}>
-              <div className="wm-card-h"><span className="wm-rail"/><span className="wm-name">{c.title}</span>{c.multi&&<span className="wm-multi">{DAYS_S[c.from]}→{DAYS_S[c.to]}</span>}{c.warn&&<span className="wm-warn" title={tt("Hinweis: Zertifikat / Arbeitszeit prüfen")}>⚠</span>}
-                {onDelSchicht&&<button className="wm-del" title={tt("Schicht löschen")} onClick={e=>{e.stopPropagation();onDelSchicht(c.bi,d);}}>×</button>}</div>
-              <div className="wm-card-b">
-                <div className="wm-meta">{[c.kunde,c.uhrzeit].filter(Boolean).join(" · ")||"—"}</div>
-                {c.team.length>0&&<div className="wm-team">{c.team.slice(0,3).map((t,i)=>(
-                  <div key={i} className="wm-prow"><span className="wm-fn">{t.fn||"—"}</span><span className="wm-nm">{t.nm||tt("(offen)")}</span>{t.auto&&<span className="wm-car">🚗</span>}</div>))}
-                  {c.team.length>3&&<div className="wm-more">+{c.team.length-3} …</div>}</div>}
-                <div className="wm-foot"><span className={"wm-conf"+(c.names?"":" muted")}>✓ {c.confd}/{c.names}</span>
-                  <span className="wm-flags"><span className={"wm-fl"+(c.ln?" on":"")}>LN</span><span className={"wm-fl"+(c.re?" on":"")}>RE</span><span className={"wm-fl"+(c.lo?" on":"")}>LO</span></span></div>
+              <span className="wm-spine"/>
+              {c.multi&&<span className="wm-span">⇥ {DAYS_S[c.from]}–{DAYS_S[c.to]} · {tt("durchgehend")}</span>}
+              <div className="wm-top">
+                <span className="wm-name">{c.title}</span>
+                <span className={"wm-state st-"+c.cls}><span className="wm-sd"/>{tt(WM_LABEL[c.cls]||"Offen")}</span>
+                {c.warn&&<span className="wm-warn" title={tt("Hinweis: Zertifikat / Arbeitszeit prüfen")}>⚠</span>}
+                {onDelSchicht&&<button className="wm-del" title={tt("Schicht löschen")} onClick={e=>{e.stopPropagation();onDelSchicht(c.bi,d);}}>×</button>}
+              </div>
+              <div className="wm-meta">{c.uhrzeit&&<b>{c.uhrzeit}</b>}{c.uhrzeit&&(c.kunde||c.anr)&&<i className="wm-dot"/>}{c.kunde&&<span className="wm-kunde">{c.kunde}</span>}{c.anr&&<span className="wm-anr">{c.anr}</span>}</div>
+              {c.team.length>0&&<div className="wm-crew">{c.team.slice(0,3).map((t,i)=>(
+                <div key={i} className="wm-crow"><span className="wm-ava" style={{backgroundImage:wmAva(t.nm||t.fn)}}>{wmInitials(t.nm)}</span>
+                  <span className="wm-ci"><b>{t.nm||tt("(offen)")}</b><em>{t.fn||"—"}</em></span>{t.auto&&<span className="wm-car">🚗</span>}</div>))}
+                {c.team.length>3&&<div className="wm-more">+{c.team.length-3} {tt("weitere")}</div>}</div>}
+              <div className="wm-foot">
+                <span className="wm-ticks"><span className={"wm-tick"+(c.ln?" on":"")}>LN</span><span className={"wm-tick"+(c.re?" on":"")}>RE</span><span className={"wm-tick"+(c.lo?" on":"")}>LO</span></span>
+                <span className={"wm-conf"+(c.names&&c.confd===c.names?" done":"")}>{c.names&&c.confd===c.names?"✓ ":""}{c.confd}/{c.names}</span>
               </div>
             </div>))}
           {!hasFilter&&Array.from({length:Math.max(0,3-cards.length)}).map((_,i)=>(
             <div key={"e"+i} className="wm-slot" role="button" tabIndex={0} title={tt("Baustelle hinzufügen")}
               onClick={()=>onAddDay&&onAddDay(d)} onKeyDown={e=>{if(e.key==="Enter"&&onAddDay)onAddDay(d);}}>
-              <div className="wm-slot-h"><span className="wm-rail"/><span className="wm-slot-hn">{tt("Neue Baustelle")}</span></div>
-              <div className="wm-slot-b"><span className="wm-slot-ic">＋</span><span className="wm-slot-t">{tt("Hinzufügen")}</span></div></div>))}
+              <span className="wm-slot-ic">＋</span><span className="wm-slot-t">{tt("Baustelle")}</span></div>))}
           {!hasFilter&&cards.length>=3&&onAddDay&&<button className="wm-add no-print" onClick={()=>onAddDay(d)}>+ {tt("Schicht")}</button>}
           {hasFilter&&!cards.length&&<div className="wm-free">—</div>}
         </div>);})}
