@@ -1469,4 +1469,27 @@ img,svg,canvas,video{max-width:100%;height:auto}
 [data-theme=dark] .wm-slot-ic{border-color:#4A3D22;color:#C9A75F}
 [data-theme=dark] .wm-slot-t{color:#7B8695}
 
+/* ===== V25 · Atelier — éditeur Kasten dessiné + bandeau stats calmés ===== */
+/* En-tête de l'éditeur : fini le navy → clair, nom serif encre, accents or */
+.k2-head{background:linear-gradient(180deg,#FFFFFF,#FBF7EF);border-bottom:1px solid #EBE4D7}
+.k2-rail{background:linear-gradient(180deg,#B0893C,#8F6E2C)}
+.k2-name{color:#1A2738;font-family:var(--serif);font-weight:600;font-size:19px;letter-spacing:.005em}
+.k2-name::placeholder{color:#B7AE9E}
+.k2-name:focus{border-bottom:1px solid #B0893C}
+.k2-span{background:#F4EBD6;border:1px solid #E4D3A6;color:#8F6E2C}
+.k2-mini{background:#F1ECE2;color:#8F6E2C}
+.k2-mini:hover{background:#EAE1D0}
+.k2-mini.danger{color:#A2332F}
+[data-theme=dark] .k2-head{background:linear-gradient(180deg,#1E2836,#18212D);border-bottom-color:#2A3543}
+[data-theme=dark] .k2-name{color:#EAF0F6}
+[data-theme=dark] .k2-name::placeholder{color:#6C7784}
+[data-theme=dark] .k2-span{background:#221D12;border-color:#4A3D22;color:#E4C98D}
+[data-theme=dark] .k2-mini{background:#222E3C;color:#E4C98D}
+[data-theme=dark] .k2-mini:hover{background:#2A3644}
+/* Bandeau stats du Wochenplan : navy → strip clair raffiné */
+.geld-banner{background:linear-gradient(180deg,#FFFFFF,#FBF7EF);color:#45505F;border:1px solid #EBE4D7;box-shadow:var(--sh)}
+.geld-banner b{color:#1A2738}
+[data-theme=dark] .geld-banner{background:linear-gradient(180deg,#1B2430,#161F2C);color:#AAB6C4;border-color:#28323F}
+[data-theme=dark] .geld-banner b{color:#EAF0F6}
+
 `;
