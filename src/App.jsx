@@ -2985,6 +2985,15 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
       const id=maByName(sd,n)?.id||n;
       out+=[esc(n),v.count,(v.net/60).toFixed(2),v.grund.toFixed(2),v.zu.toFixed(2),v.brutto.toFixed(2),abM[id]?"ja":"nein"].join(";")+"\n";});
     downloadText(`Josan_Lohn_${mk}.csv`,out,"text/csv");toast(tt("Lohn-CSV exportiert"));};
+  const datev=()=>{const esc=(x)=>String(x??"").replace(/[;\n"]/g," ").trim();
+    const laMap={};let laNext=8100;const laFor=(nm)=>{if(!laMap[nm])laMap[nm]=laNext++;return laMap[nm];};
+    let out="Personalnummer;Name;Monat;Lohnart;Bezeichnung;Stunden;Betrag\n";
+    Object.entries(rows).sort((a,b)=>a[0].localeCompare(b[0])).forEach(([n,v])=>{
+      const ma=maByName(sd,n);const pnr=(ma&&(ma.personalnr||ma.id))||n;let hSum=0;const zAgg={};
+      v.rows.forEach(r=>{hSum+=r.net;(r.L.zu.list||[]).forEach(z=>{zAgg[z.name]=zAgg[z.name]||{h:0,eur:0};zAgg[z.name].h+=z.h;zAgg[z.name].eur+=z.eur;});});
+      out+=[esc(pnr),esc(n),mk,1000,"Grundlohn",(hSum/60).toFixed(2),v.grund.toFixed(2)].join(";")+"\n";
+      Object.entries(zAgg).forEach(([zn,zv])=>{out+=[esc(pnr),esc(n),mk,laFor(zn),esc(zn),zv.h.toFixed(2),zv.eur.toFixed(2)].join(";")+"\n";});});
+    downloadText("Josan_DATEV_Lohn_"+mk+".csv",out,"text/csv");toast(tt("DATEV-Export erstellt"));};
   // MA-Verlauf: Wochen + Monat des gewählten MA
   const maAll=all.filter(e=>e.name===selMa);
   const maWochen=useMemo(()=>{const m={};maAll.forEach(e=>{const t=data.weeks[e.wi]?.tag||"?";
@@ -3005,6 +3014,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
       {seg==="alle"&&<label className="chk" style={{whiteSpace:"nowrap"}}>
         <input type="checkbox" checked={nurOk} onChange={e=>setNurOk(e.target.checked)}/>nur Erfolgreich / Ausfall bezahlt</label>}
       {seg==="alle"&&<button className="btn-ghost sm" onClick={csv}>CSV exportieren</button>}
+      {seg==="alle"&&<button className="btn-ghost sm" onClick={datev} title={tt("Eine Zeile je Mitarbeiter und Lohnart — für das Lohnbüro/DATEV")}>DATEV-Export</button>}
       {seg==="alle"&&<button className="btn-ghost sm" onClick={()=>window.print()}>{I.print}<span>Drucken</span></button>}
     </div>
     {seg==="alle"&&<>
