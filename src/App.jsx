@@ -2031,6 +2031,9 @@ function buildMessage(name,week,eins,wi,hinweise,sd){
         :`⭐ Sakra: ${sak.name}${sak.tel?` (+${sak.tel})`:""}`);}
       const team=[...new Set(eins.filter(x=>x.block===e.block&&x.tag===d&&x.name!==name).map(x=>x.name))];
       if(team.length)L.push(`👥 Team: ${team.map(n=>{const tm=maByName(sd,n);return tm&&tm.tel?`${n} (+${tm.tel})`:n;}).join(", ")}`);
+      const drivers=[...new Set(eins.filter(x=>x.block===e.block&&x.tag===d&&x.auto).map(x=>x.name))];
+      if(e.auto)L.push("🚗 Fahrzeug: Du fährst (Auto) — bitte Fahrgemeinschaft koordinieren");
+      else if(drivers.length)L.push(`🚗 Fahrgemeinschaft: mit ${drivers.map(n=>{const tm=maByName(sd,n);return tm&&tm.tel?`${n} (+${tm.tel})`:n;}).join(", ")}`);
       const mat=(blk.mat||[]).filter(mm=>+mm.tag===d);
       if(mat.length)L.push(`🧰 Material: ${mat.map(mm=>`${mm.name}${mm.menge?` ×${mm.menge}`:""}${mm.standort?` (${mm.standort})`:""}`).join(" · ")}`);
       if(e.kritisch)L.push(`⚠️ KRITISCHER EINSATZ — besondere Vorsicht!`);
