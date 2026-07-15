@@ -1736,6 +1736,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       <button className="btn-ghost" onClick={()=>copyWeek(wi)}>{I.copy}<span>Woche kopieren → +7 {tt("Tage")}</span></button>
       <button className="btn-ghost" onClick={()=>window.print()}>{I.print}<span>Drucken</span></button>
       <button className="btn-ghost" onClick={()=>printEinsatzplan(week)}>📄<span>{tt("Plan als PDF")}</span></button>
+      <button className="btn-ghost" onClick={()=>exportBaukastenExcel(data,toast)}>📊<span>{tt("Excel (Baukasten)")}</span></button>
       <div className="conf-pill">✓ {confN}/{withE.length} bestätigt</div>
       <div className="addweek"><input type="date" className="inp" value={newMon} onChange={e=>setNewMon(e.target.value)}/>
         <button className="btn-ghost" disabled={!newMon} onClick={()=>{addWeek(newMon)?toast(tt("Woche angelegt")):toast(tt("Woche existiert schon"),"warn");setNewMon("");}}>{tt("+ Woche")}</button></div>
@@ -2877,6 +2878,44 @@ function ZuschlagConfig({sd,setStammdaten}){
         {d}<button className="edp-del" style={{fontSize:13}} onClick={()=>delF(d)}>×</button></span>))}</div>
     </Sec>
   </div>);
+}
+// Prestige-Export: Einsatzplan als formatiertes Excel (Baukasten-Format) via ExcelJS (dynamischer Import)
+async function exportBaukastenExcel(data,toast){
+  try{
+    const M=await import("exceljs");const ExcelJS=M.default||M;
+    const wb=new ExcelJS.Workbook();wb.creator="Josan-Bahnbetrieb";
+    const NAVY="FF0C1826",NAVY2="FF1B324E",GOLD="FFD4BC85",GOLDD="FF8F7434",CREAM="FFF6EFDD",LINE="FFE3E7ED";
+    (data.weeks||[]).forEach(w=>{
+      const m=revDate(w.monday);const kw=m?isoWeek(m):"?";
+      const ws=wb.addWorksheet((w.tag||"KW").slice(0,31));
+      ws.columns=[{width:16},{width:24},{width:24},{width:7},{width:14},{width:14}];
+      ws.mergeCells("A1:F1");const t=ws.getCell("A1");
+      t.value="JOSAN-BAHNBETRIEB    ·    Einsatzplan    ·    KW "+kw+"    ·    "+(w.tag||"");
+      t.fill={type:"pattern",pattern:"solid",fgColor:{argb:NAVY}};t.font={color:{argb:GOLD},bold:true,size:14};t.alignment={vertical:"middle",indent:1};ws.getRow(1).height=28;
+      let r=3;
+      (w.blocks||[]).forEach(b=>{
+        const act=[];for(let d=0;d<7;d++){const D=b.days[d];if(D.uhrzeit||D.kunde||D.anr)act.push(d);}
+        if(!act.length)return;
+        const title=(b.titles||[]).find(Boolean)||"—";
+        ws.mergeCells(r,1,r,6);const bh=ws.getCell(r,1);bh.value="   "+title;
+        bh.fill={type:"pattern",pattern:"solid",fgColor:{argb:NAVY2}};bh.font={color:{argb:GOLD},bold:true,size:12};bh.alignment={vertical:"middle"};ws.getRow(r).height=22;r++;
+        act.forEach(d=>{const D=b.days[d];
+          const dr=ws.getRow(r);const dv=[tt(DAYS[d]),D.uhrzeit||"",D.kunde||"",D.anr||"",D.status||"",clean(D.kritisch).toUpperCase()==="JA"?"KRITISCH":""];
+          dv.forEach((v,i)=>{const cc=dr.getCell(i+1);cc.value=v;cc.fill={type:"pattern",pattern:"solid",fgColor:{argb:CREAM}};cc.font={bold:true,color:{argb:i===5&&v?"FF8B1E1E":GOLDD},size:10};});r++;
+          if(D.tp||D.ap){const lr=ws.getRow(r);lr.getCell(1).value="Treffpunkt / AP";lr.getCell(2).value=D.tp||"";ws.mergeCells(r,3,r,6);lr.getCell(3).value=D.ap||"";lr.eachCell(c=>{c.font={size:9,color:{argb:"FF5A6572"},italic:true};});r++;}
+          const th=ws.getRow(r);["Funktion","Gemeldet als","Abgerechnet als","Auto"].forEach((h,i)=>{const cc=th.getCell(i+1);cc.value=h;cc.font={bold:true,size:8.5,color:{argb:"FF76828F"}};cc.border={bottom:{style:"medium",color:{argb:"FFB99A56"}}};});r++;
+          (b.pers||[]).forEach(p=>{const pd=p.perDay[d];if(!(clean(pd.gemeldet)||clean(pd.abgerechnet)||clean(pd.funktion)))return;
+            const pr=ws.getRow(r);pr.getCell(1).value=pd.funktion||"";pr.getCell(2).value=pd.gemeldet||"";pr.getCell(3).value=pd.abgerechnet||"";pr.getCell(4).value=isX(pd.auto)?"🚗":"";
+            pr.getCell(1).font={bold:true,color:{argb:GOLDD},size:10};pr.getCell(4).alignment={horizontal:"center"};
+            for(let c=1;c<=4;c++)pr.getCell(c).border={bottom:{style:"hair",color:{argb:LINE}}};r++;});
+          r++;});
+        r++;});
+    });
+    const buf=await wb.xlsx.writeBuffer();
+    const blob=new Blob([buf],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
+    const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="Josan_Einsatzplan_Baukasten_"+new Date().toISOString().slice(0,10)+".xlsx";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+    toast&&toast(tt("Excel (Baukasten-Format) erstellt"));
+  }catch(err){toast&&toast("Excel-Export fehlgeschlagen: "+(err&&err.message||err),"err");}
 }
 // Prestige-Dokument: Einsatzplan der Woche als brandiertes PDF (Baukasten-Format)
 function printEinsatzplan(week){
