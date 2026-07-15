@@ -495,6 +495,8 @@ function weekIndexForDate(data,date){const t=date.getTime();
   return data.weeks.findIndex(w=>{const m=revDate(w.monday);if(!m)return false;
     return t>=m.getTime()&&t<m.getTime()+7*86400000;});}
 // ---------- Geld-Motor (V12): Register (eingegangenes Netto) + A-Nummer + Rechnungs-Nr am Kasten ----------
+// Statut « storniert » d'une facture Rechnungsausgang : racine « storn » (storniert, storno, stornierung…), insensible à la casse.
+const isRegStorno=(s)=>String(s||"").toLowerCase().startsWith("storn");
 function parseZeitraum(v){
   if(v instanceof Date)return{von:v,bis:v};
   const s=clean(v);if(!s)return{von:null,bis:null};
@@ -552,7 +554,7 @@ function buildGeld(data,fin,opts){
   const alloc=(betrag,base)=>{const tot=base.reduce((s,e)=>s+e.net,0);if(!tot)return false;
     base.forEach(e=>{erloes[e.id]=(erloes[e.id]||0)+betrag*e.net/tot;});return true;};
   reg.forEach(r=>{
-    if((r.status||"").startsWith("storno"))return;
+    if(isRegStorno(r.status))return;
     usedNr.add(r.nr);
     const ov=F.regZeit[r.nr]||null;
     const von=ov&&ov.von?revDate(ov.von):(r.von?new Date(r.von):null),bis=ov&&ov.bis?revDate(ov.bis):(r.bis?new Date(r.bis):null);
@@ -583,7 +585,7 @@ function buildGeld(data,fin,opts){
     autos.forEach(e=>{fuelBy[e.id]=eur*e.net/tot;});});
   const lohnBy={};const zuBy={};const netBy={};
   all.forEach(e=>{const L=lohnVoll(sd,e,e.date,istMap[e.id]);lohnBy[e.id]=L.total;zuBy[e.id]=L.zu.sum;netBy[e.id]=L.net;});
-  const regAnrs=new Set(reg.filter(r=>!(r.status||"").startsWith("storno")).map(r=>r.anr).filter(Boolean));
+  const regAnrs=new Set(reg.filter(r=>!isRegStorno(r.status)).map(r=>r.anr).filter(Boolean));
   F.rechnungen.forEach(r=>{if(r.anr)regAnrs.add(clean(r.anr));});
   const anrOffen=(()=>{const m={};valid.forEach(e=>{if(e.anr&&!regAnrs.has(e.anr)){
     m[e.anr]=m[e.anr]||{anr:e.anr,baustelle:e.baustelle,kunde:e.kunde||"",net:0,n:0,letzter:e.date};
@@ -3218,10 +3220,11 @@ function kostenmodellRechnen(F,pe,mode,sd){
     base.forEach(e=>{kmBy[e.id]=(kmBy[e.id]||0)+soll*e.net/tot;});
     zeilen.push({...km,soll});});
   return{kmBy,zeilen};}
-function BstManuell({r,anrArr,F,setFin,toast,propagateNr}){
+function BstManuell({r,anrArr,F,setFin,toast,propagateNr,stornoNr}){
   const[openM,setOpenM]=useState(false);
   const[m,setM]=useState({nr:"",betrag:"",von:isoDay(r.von),bis:isoDay(r.bis),bezahlt:true});
   const add=()=>{if(!(+m.betrag))return toast(tt("Betrag angeben"),"warn");
+    if(stornoNr&&clean(m.nr)&&stornoNr(m.nr))return toast(`Rechnung ${clean(m.nr)} ist storniert — kann nicht erfasst werden`,"err");
     setFin({...F,rechnungen:[...F.rechnungen,{id:uid(),nr:clean(m.nr),anr:anrArr[0]||"",baustelle:r.title,
       betrag:+m.betrag,datum:isoDay(new Date()),von:m.von,bis:m.bis,bezahlt:!!m.bezahlt}]});
     const n=clean(m.nr)?propagateNr(m.nr,anrArr[0]||"",m.von,m.bis,r.title):0;
@@ -3324,7 +3327,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
   const vorjahr=useMemo(()=>{const y=(selM||"").slice(0,4);const mm=(selM||"").slice(5,7);
     if(!y)return null;
     const rows=((rechnreg&&rechnreg.rows)||[]).filter(r=>{const d=r.datum?new Date(r.datum):null;
-      return d&&d.getFullYear()===+y-1&&String(d.getMonth()+1).padStart(2,"0")===mm&&!(r.status||"").startsWith("storno");});
+      return d&&d.getFullYear()===+y-1&&String(d.getMonth()+1).padStart(2,"0")===mm&&!isRegStorno(r.status);});
     if(!rows.length)return null;
     return{ein:rows.reduce((s,r)=>s+r.eingNetto,0),n:rows.length};},[rechnreg,selM]);
   // Radar
@@ -3414,8 +3417,11 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
     </div>
     {(rechnreg&&rechnreg.stand)?null:<div className="hint" style={{marginBottom:12}}>Noch kein Rechnungsausgang geladen — Tab „Daten“ → Register hochladen. Bis dahin zählen nur manuell erfasste, bezahlte Rechnungen.</div>}
     {tab==="baustellen"&&(()=>{
-      const regRows=((rechnreg&&rechnreg.rows)||[]).filter(r=>!(r.status||"").startsWith("storno"));
+      const regRows=((rechnreg&&rechnreg.rows)||[]).filter(r=>!isRegStorno(r.status));
       const regByNr={};regRows.forEach(r=>{regByNr[r.nr]=r;});
+      // Toutes les factures du Register (storno inclus) — pour détecter une facture stornée après coup
+      const regAll={};((rechnreg&&rechnreg.rows)||[]).forEach(r=>{regAll[r.nr]=r;});
+      const stornoNr=(nr)=>{const rr=regAll[clean(nr)];return rr&&isRegStorno(rr.status)?rr:null;};
       // Baustellen-Liste der Periode: je (Woche, Kasten)
       const kmap={};
       pe.forEach(e=>{const k=e.wi+"|"+e.block;
@@ -3425,7 +3431,9 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
         if(e.date<o.von)o.von=e.date;if(e.date>o.bis)o.bis=e.date;
         o.net+=e.net;o.n++;o.ein+=G.erloes[e.id]||0;o.ids.push(e.id);});
       const rowsB=Object.values(kmap).sort((a,b)=>a.wtag.localeCompare(b.wtag)||a.title.localeCompare(b.title));
-      const setKasten=(r,nr)=>{if(!updateWeek)return;updateWeek(r.wi,w=>{w.blocks[r.bi].rechnr=clean(nr);});};
+      const setKasten=(r,nr)=>{if(!updateWeek)return;
+        if(clean(nr)&&stornoNr(nr)){toast(`Rechnung ${clean(nr)} ist storniert — kann nicht zugeordnet werden`,"err");return;}
+        updateWeek(r.wi,w=>{w.blocks[r.bi].rechnr=clean(nr);});};
       const offenB=rowsB.filter(r=>r.ein<=0.005);
       return(<>
       <Sec n="🏗" t={`ERLÖS JE BAUSTELLE · ${label.toUpperCase()}`}
@@ -3441,6 +3449,8 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
           const anrArr=[...r.anrs];
           const vorschlaege=!kastenNr?regRows.filter(x=>(x.anr&&anrArr.includes(x.anr))||(F.reglinks[x.nr]===r.title)):[];
           const manuelle=F.rechnungen.filter(x=>(x.baustelle===r.title)||(x.anr&&anrArr.includes(clean(x.anr))));
+          const kastenStorno=kastenNr?stornoNr(kastenNr):null;
+          const manuStorno=manuelle.filter(m=>stornoNr(m.nr));
           const es=pe.filter(e=>e.wi===r.wi&&e.block===r.bi);
           const kost={lohn:0,fuel:0,aus:0};const tage={};
           es.forEach(e=>{const k=isoDay(e.date);
@@ -3460,6 +3470,10 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
               <span className="wchip" style={gwB>=0?{background:"#E9F3EA",color:C.green}:{background:C.redSoft,color:C.red}}>
                 {gwB>=0?"Gewinn":"Verlust"} {euro(gwB)}</span>
             </div>
+            {(kastenStorno||manuStorno.length>0)&&<div className="bst-storno">
+              ⚠ {kastenStorno
+                ?`Rechnung ${kastenNr} ist im Rechnungsausgang STORNIERT (${kastenStorno.status}) — sie darf diesem Chantier nicht mehr zugeordnet sein. Bitte Rechnungs-Nr. ändern oder entfernen.`
+                :`${manuStorno.length} manuell erfasste Rechnung(en) sind inzwischen storniert (${manuStorno.map(m=>m.nr).join(", ")}) — bitte prüfen und ändern.`}</div>}
             <div className="table-scroll" style={{margin:"4px 0 2px"}}><table className="tbl bst-days">
               <thead><tr><th>{tt("Tag")}</th><th className="r">⬇ {tt("Einnahmen")}</th><th className="r">{tt("Lohn")}</th><th className="r">{tt("Kraftstoff")}</th><th className="r">{tt("Ausg./Pausch.")}</th><th className="r">+/−</th></tr></thead>
               <tbody>{Object.entries(tage).sort((x,y)=>x[0].localeCompare(y[0])).map(([k,T])=>{const dd=revDate(k);const g=T.ein-T.lohn-T.fuel-T.aus;
@@ -3473,7 +3487,8 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
               <span className="fns">Rechnungs-Nr. (Kasten)</span>
               <input className="inp cell" style={{width:130}} defaultValue={kastenNr} placeholder={tt("z. B. 26001")}
                 onBlur={e=>{const v=clean(e.target.value);if(v!==kastenNr){setKasten(r,v);toast(v?`Rechnungs-Nr. ${v} am Kasten gespeichert`:"Rechnungs-Nr. entfernt");}}}/>
-              {reg?<span className="wchip" style={{background:"#E9F3EA",color:C.green}}>
+              {kastenStorno?<span className="wchip red">⚠ Nr. {kastenNr} STORNIERT ({kastenStorno.status}) — bitte ändern</span>
+                :reg?<span className="wchip" style={{background:"#E9F3EA",color:C.green}}>
                   ✓ im Register: {euro(reg.eingNetto)} eingegangen{reg.offen>0.005?` · ${euro(reg.offen)} offen`:""} · {reg.status||"—"}</span>
                 :kastenNr?<span className="wchip red">Nr. {kastenNr} nicht im Register</span>:null}
               {kastenNr&&<span className="fns lz-edit" style={{display:"inline-flex",alignItems:"center",gap:6,flexWrap:"wrap"}}>
@@ -3493,10 +3508,10 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
                   toast(`Rechnung ${v0.nr} zugeordnet${n>0?` — auf ${n+1} Kasten übertragen`:""}`);}}>
                 Vorschlag: Nr. {v0.nr} ({euro(v0.eingNetto)}) übernehmen</button>))}
             </div>
-            <BstManuell r={r} anrArr={anrArr} F={F} setFin={setFin} toast={toast} propagateNr={propagateNr}/>
+            <BstManuell r={r} anrArr={anrArr} F={F} setFin={setFin} toast={toast} propagateNr={propagateNr} stornoNr={stornoNr}/>
             {manuelle.length>0&&<div className="bst-r"><span className="fns">Manuell erfasst:</span>
-              {manuelle.map(m=><span key={m.id} className="wchip" style={m.bezahlt?{background:"#E9F3EA",color:C.green}:{background:C.amberSoft,color:C.amber}}>
-                Nr. {m.nr||"—"} · {euro(m.betrag)} · {m.bezahlt?"bezahlt":"offen"}
+              {manuelle.map(m=><span key={m.id} className="wchip" style={stornoNr(m.nr)?{background:C.redSoft,color:C.red}:m.bezahlt?{background:"#E9F3EA",color:C.green}:{background:C.amberSoft,color:C.amber}}>
+                Nr. {m.nr||"—"} · {euro(m.betrag)} · {stornoNr(m.nr)?"⚠ STORNIERT — ändern":(m.bezahlt?"bezahlt":"offen")}
                 <button className="linkbtn" style={{marginLeft:6,fontSize:10}} onClick={()=>setFin({...F,rechnungen:F.rechnungen.map(x=>x.id===m.id?{...x,bezahlt:!x.bezahlt}:x)})}>{m.bezahlt?"→ offen":"→ bezahlt"}</button>
                 <button className="edp-del" style={{fontSize:12}} onClick={()=>setFin({...F,rechnungen:F.rechnungen.filter(x=>x.id!==m.id)})}>×</button></span>)}</div>}
           </div>);})}

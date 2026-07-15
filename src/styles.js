@@ -1528,4 +1528,8 @@ img,svg,canvas,video{max-width:100%;height:auto}
 [data-theme=dark] .btn-problem{background:#241719;border-color:#41262A;color:#D97C77}
 [data-theme=dark] .btn-problem:hover{background:#2E1D1B}
 
+/* Erlös je Baustelle : bandeau d'alerte facture stornée */
+.bst-storno{background:#F7E9E7;border:1px solid #EBC9C6;border-left:3px solid #A2332F;color:#8A2A26;border-radius:10px;padding:9px 12px;margin:2px 0 8px;font-size:12.5px;font-weight:700;line-height:1.45}
+[data-theme=dark] .bst-storno{background:#271615;border-color:#4A2B27;color:#E4A6A2}
+
 `;
