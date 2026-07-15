@@ -3855,13 +3855,14 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
       <div className="hint" style={{marginTop:6}}>Beispiel: Schicht 07:00–19:00 = 12h brutto → bei „ab 10h→60" = 11:00 Netto. Änderungen wirken sofort.</div></Sec>
     <Sec n="MA" t={`MITARBEITER (${sd.mitarbeiter.length})`}>
       <div className="table-scroll"><table className="tbl">
-        <thead><tr><th>{tt("Name")}</th><th>{tt("Startpunkt")}</th><th>{tt("Telefon")}</th><th>{tt("Geburtstag")}</th><th>E-Mail</th>{isAdmin&&<th>Konto</th>}<th/></tr></thead>
+        <thead><tr><th>{tt("Name")}</th><th>{tt("Startpunkt")}</th><th>{tt("Telefon")}</th><th>{tt("Geburtstag")}</th><th>E-Mail</th><th>{tt("Urlaub/J.")}</th>{isAdmin&&<th>Konto</th>}<th/></tr></thead>
         <tbody>{sd.mitarbeiter.map((m,i)=>(<tr key={m.id||i}>
           <td><input className="inp cell" value={m.name} onChange={e=>upd(i,"name",e.target.value)}/></td>
           <td><input className="inp cell" value={m.start||""} onChange={e=>upd(i,"start",e.target.value)}/></td>
           <td><input className="inp cell" value={m.tel||""} onChange={e=>upd(i,"tel",e.target.value)}/></td>
           <td><input className="inp cell" type="date" value={m.geburtstag||""} onChange={e=>upd(i,"geburtstag",e.target.value)}/></td>
           <td><input className="inp cell" type="email" value={m.email||""} placeholder="—" onChange={e=>upd(i,"email",e.target.value)}/></td>
+          <td><input className="inp cell" type="number" min="0" style={{width:62}} value={m.urlaubTage??""} placeholder={String(sd.urlaubTage||25)} title={tt("Urlaubsanspruch pro Jahr (leer = Standard)")} onChange={e=>upd(i,"urlaubTage",e.target.value===""?"":+e.target.value)}/></td>
           {isAdmin&&<td>{(()=>{const a=accOf(m);
             if(a)return(<span className="konto-st">{a.aktiv===false?"⛔":a.confirmed?"✓ Aktiv":"⏳ Eingel."}<button className="linkbtn" disabled={busyK===m.email} onClick={()=>resetPw(a)}>Reset</button><button className="linkbtn del" style={{color:C.red}} disabled={busyK===a.email} onClick={()=>deleteAcc(a)}>{tt("Löschen")}</button></span>);
             return(<button className="btn-ghost sm" disabled={!m.email||busyK===m.id} onClick={()=>inviteMA(m)}>{busyK===m.id?"…":"Einladen"}</button>);})()}</td>}
@@ -4163,22 +4164,26 @@ function MaGeld({data,name,me,antraege,ist}){
       <Spark values={perWeek} color={C.prim} h={56}/>
       <div className="spark-legend"><span>{data.weeks[0]?.tag||""}</span><span>{data.weeks[data.weeks.length-1]?.tag||""}</span></div></Sec>
     <Sec n="U" t="URLAUB & STUNDENKONTO">
-      {(()=>{const total=+sd.urlaubTage||25;
-        const yr=String(new Date().getFullYear());
-        let used=0;(antraege||[]).filter(a=>a.typ==="urlaub"&&a.status==="genehmigt"&&a.name===name&&a.von).forEach(a=>{
+      {(()=>{const ma=maByName(sd,name);const total=+(ma&&ma.urlaubTage)||+sd.urlaubTage||25;
+        const now=new Date();const yr=now.getFullYear();
+        const cntYear=(y)=>{let n=0;(antraege||[]).filter(a=>a.typ==="urlaub"&&a.status==="genehmigt"&&a.name===name&&a.von).forEach(a=>{
           const s0=new Date(a.von),e0=new Date(a.bis||a.von);
-          for(let d=new Date(s0);d<=e0;d.setDate(d.getDate()+1))if(String(d.getFullYear())===yr)used++;});
-        const rest=total-used;
+          for(let d=new Date(s0);d<=e0;d.setDate(d.getDate()+1))if(d.getFullYear()===y)n++;});return n;};
+        const usedThis=cntYear(yr),usedLast=cntYear(yr-1);
+        const vorMaerz=now<=new Date(yr,2,31,23,59,59);
+        const uebertrag=vorMaerz?Math.max(0,total-usedLast):0;
+        const rest=total-usedThis+uebertrag;
         const ziel=+sd.zielStunden||40;
         const soll=data.weeks.length*ziel*60;const saldo=qNet-soll;
         return(<>
           <div className="drow"><span className="grow b">{tt("Urlaubsanspruch")} {yr}</span><span className="mono">{total} {tt("Tage")}</span></div>
-          <div className="drow"><span className="grow b">{tt("In der App genehmigt")}</span><span className="mono">{used} {tt("Tage")}</span></div>
-          <div className="drow"><span className="grow b">{tt("Resturlaub")}</span><span className="b" style={{color:rest<5?C.amber:C.green}}>{rest} {tt("Tage")}</span></div>
+          <div className="drow"><span className="grow b">{tt("Genommen")} {yr}</span><span className="mono">{usedThis} {tt("Tage")}</span></div>
+          {uebertrag>0&&<div className="drow"><span className="grow b">{tt("Übertrag aus")} {yr-1} <span className="fns">({tt("verfällt")} 31.03.{yr})</span></span><span className="mono" style={{color:C.amber}}>+{uebertrag} {tt("Tage")}</span></div>}
+          <div className="drow"><span className="grow b">{tt("Resturlaub verfügbar")}</span><span className="b" style={{color:rest<5?C.amber:C.green}}>{rest} {tt("Tage")}</span></div>
           <div className="drow" style={{marginTop:6,borderTop:"1px solid "+C.lineSoft,paddingTop:8}}>
             <span className="grow b">Stundenkonto — {data.weeks.length} Wochen × {ziel} h Ziel</span>
             <span className="b" style={{color:saldo>=0?C.green:C.red}}>{saldo>=0?"+":"−"}{fmtH(Math.abs(saldo))} h</span></div>
-          <div className="hint">Zählt genehmigte Urlaubsanträge aus der App ({yr}). Extern Vereinbartes steht in der Personalakte.</div>
+          <div className="hint">{tt("Resturlaub aus dem Vorjahr verfällt am 31.03. — zählt genehmigte Urlaubsanträge aus der App.")}</div>
         </>);})()}</Sec>
     <Sec n="%" t="ZUSCHLAG-RECHNER" sub="Was würde eine Schicht bringen? Datum + Zeiten wählen — Nacht-, Sonntags- & Feiertagsregeln kommen live aus den Firmeneinstellungen.">
       {(()=>{const fns=[...new Set(all.map(e=>e.funktion).filter(Boolean))];
