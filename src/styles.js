@@ -1309,4 +1309,20 @@ img,svg,canvas,video{max-width:100%;height:auto}
 [data-theme=dark] .wax-rn{color:#E4EAF2}
 [data-theme=dark] .wax-rc{background:#232D3A;color:#9AA6B4}
 
+/* ===== V22 · Micro-interactions cohérentes + garde-fou mobile en-tête Kasten ===== */
+/* — Feedback survol/pression aligné sur le reste de l'app — */
+.btn-prim{transition:transform .13s,box-shadow .13s}
+.iconbtn{transition:background .14s,color .14s,transform .1s}
+.iconbtn:hover{background:#24405F;color:#fff}
+.iconbtn:active{transform:scale(.94)}
+.k2-mini,.k2-close,.fsearch-fbtn{transition:background .13s,border-color .13s,color .13s}
+.cbtn{transition:transform .12s,box-shadow .12s}
+.cbtn:active:not(:disabled){transform:scale(.98)}
+/* — Mobile : en-tête du Kasten ouvert — éviter que les boutons soient rognés sous ~375px — */
+@media(max-width:620px){
+ .k2-head{flex-wrap:wrap}
+ .k2-name{min-width:0}
+ .k2-hbtns{margin-left:auto}
+}
+
 `;

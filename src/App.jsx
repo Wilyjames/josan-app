@@ -1999,7 +1999,7 @@ function QuartalView({data,openWeek}){
         <td className="sumcol">{fmtH(tot)}</td></tr>;})}
       <tr className="totrow"><td className="stick">Σ Schichten</td>
         {grid.totals.map((t,i)=><td key={i} className="mcell tot">{t.schichten||""}</td>)}<td className="sumcol"/></tr></tbody></table></div>
-    {!grid.rows.length&&<Empty>Noch keine Einsätze.</Empty>}</div>);
+    {!rows.length&&<Empty>{grid.rows.length?"Keine Treffer.":"Noch keine Einsätze."}</Empty>}</div>);
 }
 function heat(net){const h=net/60;const a=0.10+Math.min(0.45,h/70*0.45);return`rgba(185,154,86,${a.toFixed(2)})`;}
 
@@ -2985,11 +2985,11 @@ function printLohnabrechnung(data,sd,name,mk,ist){
     +".bl{display:flex;align-items:center;gap:13px}.logo{height:44px}.brand{font-size:20px;font-weight:900;letter-spacing:2px;color:#D4BC85}.brand small{display:block;font-size:10px;letter-spacing:3px;color:#9DB0C4;font-weight:700;margin-top:2px}"
     +".doc{text-align:right}.doc h1{font-size:17px;font-weight:900;color:#D4BC85}.doc div{font-size:11px;color:#CFE0F0;margin-top:3px}"
     +".meta{display:flex;gap:26px;margin:22px 2px 12px;flex-wrap:wrap}.meta div span{display:block;font-size:9px;text-transform:uppercase;letter-spacing:.6px;color:#76828F;font-weight:800}.meta div b{font-size:14px;color:#12253D}"
-    +"table{width:100%;border-collapse:collapse;margin-top:6px}th{font-size:9px;text-transform:uppercase;letter-spacing:.4px;color:#76828F;text-align:left;padding:7px 8px;border-bottom:2px solid #B99A56}th.r,td.r{text-align:right}"
-    +"td{padding:7px 8px;border-bottom:1px solid #EEF1F5;font-size:11px;vertical-align:top}td.b{font-weight:900}tr.tot td{border-top:2px solid #B99A56;background:#F6EFDD;font-weight:900;font-size:12px;padding:9px 8px}"
-    +".sum{margin:20px 0 0 auto;width:320px;border:1px solid #E3E7ED;border-radius:12px;overflow:hidden}.srow{display:flex;justify-content:space-between;padding:8px 14px;font-size:12px;border-bottom:1px solid #EEF1F5}"
+    +"table{width:100%;border-collapse:collapse;margin-top:6px}thead{display:table-header-group}th{font-size:9px;text-transform:uppercase;letter-spacing:.4px;color:#76828F;text-align:left;padding:7px 8px;border-bottom:2px solid #B99A56}th.r,td.r{text-align:right}"
+    +"td{padding:7px 8px;border-bottom:1px solid #EEF1F5;font-size:11px;vertical-align:top}tr{break-inside:avoid}td.b{font-weight:900}tr.tot td{border-top:2px solid #B99A56;background:#F6EFDD;font-weight:900;font-size:12px;padding:9px 8px}"
+    +".sum{margin:20px 0 0 auto;width:320px;border:1px solid #E3E7ED;border-radius:12px;overflow:hidden;break-inside:avoid}.srow{display:flex;justify-content:space-between;padding:8px 14px;font-size:12px;border-bottom:1px solid #EEF1F5}"
     +".srow.h{background:#0C1826;color:#D4BC85;font-weight:900;text-transform:uppercase;letter-spacing:.5px;font-size:10.5px}.srow.big{background:#F6EFDD;font-weight:900;font-size:15px;color:#12253D;border-bottom:none}"
-    +".foot{margin-top:24px;padding-top:12px;border-top:1px solid #E3E7ED;font-size:9px;color:#76828F;line-height:1.5}@media print{body{padding:0}@page{margin:15mm}}"
+    +".foot{margin-top:24px;padding-top:12px;border-top:1px solid #E3E7ED;font-size:9px;color:#76828F;line-height:1.5}@media print{body{padding:0}@page{margin:13mm}}"
     +"</style></head><body>"
     +"<div class=head><div class=bl><img class=logo src=\""+LOGO+"\"><div class=brand>JOSAN<small>BAHNBETRIEB</small></div></div><div class=doc><h1>Lohnabrechnung</h1><div>"+monthLabel(mk)+"</div></div></div>"
     +"<div class=meta><div><span>Mitarbeiter</span><b>"+name+"</b></div><div><span>Zeitraum</span><b>"+monthLabel(mk)+"</b></div><div><span>Einsätze</span><b>"+all.length+"</b></div><div><span>Netto-Stunden</span><b>"+hF(neth)+" h</b></div></div>"
@@ -4225,6 +4225,7 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
                 {open[ok+"s"]&&<ul className="acc-list safe">{safeFor(data.stammdaten,e.funktion).map((x,i)=><li key={i}>{x}</li>)}</ul>}
               </div></div>);})}
         </div>);}):<Empty>Noch keine Wochen geplant.</Empty>}
+      {week&&!eins.length&&!DAYS.some((_,d)=>isAbsent(abs,name,dayDate(week.monday,d)))&&<Empty>Diese Woche hast du keine Einsätze — genieß die freie Zeit. 🌿</Empty>}
     </div>
     <div className="cbar">{week&&(conf[key]
       ?<div className="cok">{tt("✓ Plan bestätigt · danke")}</div>
