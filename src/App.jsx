@@ -2946,7 +2946,7 @@ function printEinsatzplan(week){
   const html="<!doctype html><html lang=de><head><meta charset=utf-8><title>Einsatzplan KW "+kw+"</title><style>"
     +"*{box-sizing:border-box;margin:0;padding:0}body{font-family:Inter,-apple-system,Segoe UI,Roboto,sans-serif;color:#12253D;padding:30px 34px;font-size:12px}"
     +".head{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(120deg,#0C1826,#13233A);color:#fff;padding:18px 24px;border-radius:12px;margin-bottom:18px}"
-    +".brand{font-size:20px;font-weight:900;letter-spacing:2px;color:#D4BC85}.brand small{display:block;font-size:9px;letter-spacing:3px;color:#9DB0C4;font-weight:700;margin-top:2px}"
+    +".bl{display:flex;align-items:center;gap:12px}.logo{height:40px}.brand{font-size:19px;font-weight:900;letter-spacing:2px;color:#D4BC85}.brand small{display:block;font-size:9px;letter-spacing:3px;color:#9DB0C4;font-weight:700;margin-top:2px}"
     +".doc{text-align:right}.doc h1{font-size:16px;font-weight:900;color:#D4BC85}.doc div{font-size:11px;color:#CFE0F0;margin-top:3px}"
     +".k{border:1px solid #E3E7ED;border-radius:11px;overflow:hidden;margin-bottom:13px;break-inside:avoid}"
     +".kh{background:linear-gradient(120deg,#13233A,#1B324E);padding:9px 14px;display:flex;align-items:center;gap:10px}.kn{color:#D4BC85;font-size:15px;font-weight:900}"
@@ -2958,7 +2958,7 @@ function printEinsatzplan(week){
     +".tm td{padding:3px 7px;font-size:11px;border-bottom:1px solid #F1F3F7}.tm td:first-child{font-weight:800;color:#8F7434}"
     +".foot{margin-top:16px;padding-top:10px;border-top:1px solid #E3E7ED;font-size:9px;color:#76828F}@media print{body{padding:0}@page{margin:13mm}}"
     +"</style></head><body>"
-    +"<div class=head><div class=brand>JOSAN<small>BAHNBETRIEB</small></div><div class=doc><h1>Einsatzplan · KW "+kw+"</h1><div>"+dstr+"</div></div></div>"
+    +"<div class=head><div class=bl><img class=logo src=\""+LOGO+"\"><div class=brand>JOSAN<small>BAHNBETRIEB</small></div></div><div class=doc><h1>Einsatzplan · KW "+kw+"</h1><div>"+dstr+"</div></div></div>"
     +cards
     +"<div class=foot>Erstellt am "+now+" · Josan-Bahnbetrieb · Disposition</div></body></html>";
   const w=window.open("","_blank");if(!w){alert("Bitte Pop-ups erlauben, um die PDF zu erzeugen.");return;}
@@ -2982,7 +2982,7 @@ function printLohnabrechnung(data,sd,name,mk,ist){
   const html="<!doctype html><html lang=de><head><meta charset=utf-8><title>Lohnabrechnung "+name+" "+mk+"</title><style>"
     +"*{box-sizing:border-box;margin:0;padding:0}body{font-family:Inter,-apple-system,Segoe UI,Roboto,sans-serif;color:#12253D;padding:32px 36px;font-size:12px}"
     +".head{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(120deg,#0C1826,#13233A);color:#fff;padding:20px 26px;border-radius:12px}"
-    +".brand{font-size:21px;font-weight:900;letter-spacing:2px;color:#D4BC85}.brand small{display:block;font-size:10px;letter-spacing:3px;color:#9DB0C4;font-weight:700;margin-top:2px}"
+    +".bl{display:flex;align-items:center;gap:13px}.logo{height:44px}.brand{font-size:20px;font-weight:900;letter-spacing:2px;color:#D4BC85}.brand small{display:block;font-size:10px;letter-spacing:3px;color:#9DB0C4;font-weight:700;margin-top:2px}"
     +".doc{text-align:right}.doc h1{font-size:17px;font-weight:900;color:#D4BC85}.doc div{font-size:11px;color:#CFE0F0;margin-top:3px}"
     +".meta{display:flex;gap:26px;margin:22px 2px 12px;flex-wrap:wrap}.meta div span{display:block;font-size:9px;text-transform:uppercase;letter-spacing:.6px;color:#76828F;font-weight:800}.meta div b{font-size:14px;color:#12253D}"
     +"table{width:100%;border-collapse:collapse;margin-top:6px}th{font-size:9px;text-transform:uppercase;letter-spacing:.4px;color:#76828F;text-align:left;padding:7px 8px;border-bottom:2px solid #B99A56}th.r,td.r{text-align:right}"
@@ -2991,7 +2991,7 @@ function printLohnabrechnung(data,sd,name,mk,ist){
     +".srow.h{background:#0C1826;color:#D4BC85;font-weight:900;text-transform:uppercase;letter-spacing:.5px;font-size:10.5px}.srow.big{background:#F6EFDD;font-weight:900;font-size:15px;color:#12253D;border-bottom:none}"
     +".foot{margin-top:24px;padding-top:12px;border-top:1px solid #E3E7ED;font-size:9px;color:#76828F;line-height:1.5}@media print{body{padding:0}@page{margin:15mm}}"
     +"</style></head><body>"
-    +"<div class=head><div class=brand>JOSAN<small>BAHNBETRIEB</small></div><div class=doc><h1>Lohnabrechnung</h1><div>"+monthLabel(mk)+"</div></div></div>"
+    +"<div class=head><div class=bl><img class=logo src=\""+LOGO+"\"><div class=brand>JOSAN<small>BAHNBETRIEB</small></div></div><div class=doc><h1>Lohnabrechnung</h1><div>"+monthLabel(mk)+"</div></div></div>"
     +"<div class=meta><div><span>Mitarbeiter</span><b>"+name+"</b></div><div><span>Zeitraum</span><b>"+monthLabel(mk)+"</b></div><div><span>Einsätze</span><b>"+all.length+"</b></div><div><span>Netto-Stunden</span><b>"+hF(neth)+" h</b></div></div>"
     +"<table><thead><tr><th>Datum · Baustelle</th><th>Funktion</th><th class=r>Uhrzeit</th><th class=r>Netto h</th><th class=r>Satz</th><th class=r>Grundlohn</th><th class=r>Zuschläge</th><th class=r>Gesamt</th></tr></thead><tbody>"
     +trs+"<tr class=tot><td colspan=5>Summe "+monthLabel(mk)+"</td><td class=r>"+eF(grund)+"</td><td class=r>"+eF(zusum)+"</td><td class=r>"+eF(brutto)+"</td></tr></tbody></table>"
