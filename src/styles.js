@@ -1220,4 +1220,93 @@ img,svg,canvas,video{max-width:100%;height:auto}
  .chat-send-row .tsel{min-width:96px}
 }
 
+/* ===== V21 · Finition premium : Dark-Mode complet des composants récents + accessibilité mouvement + contrastes AA ===== */
+
+/* — Accessibilité : respect de « Réduire les animations » (OS) — */
+@media (prefers-reduced-motion: reduce){
+ *,*::before,*::after{animation-duration:.001ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;transition-delay:0ms!important;scroll-behavior:auto!important}
+ html{scroll-behavior:auto!important}
+ .boot-in .dot{animation:none!important;transform:none!important;opacity:1!important}
+}
+
+/* — Contrastes (mode clair) : liens & libellés discrets remontés au niveau AA — */
+.linkbtn{color:${C.primDeep}}
+.tabbar button{color:${C.slate}}
+.frei{color:${C.slate}}
+.wm-more{color:${C.slate}}
+.wm-dh .wm-n{color:${C.slate}}
+
+/* — Cohérence or : suppression des halos turquoise hérités de l'ancien thème — */
+.daychip.on{box-shadow:0 3px 10px rgba(194,154,75,.3)}
+.tabbar button.on svg{filter:drop-shadow(0 2px 5px rgba(194,154,75,.4))}
+
+/* — Unification radius/ombres (WhatsApp & plan alignés sur --r2/--sh) — */
+.bcard,.wa-card,.msg-thread,.msgs-list{border-radius:var(--r2)}
+.kpi,.wa-card,.msg-thread,.msgs-list{box-shadow:var(--sh)}
+
+/* — Feedback d'interaction (survol/pression) — */
+.btn-ghost{transition:border-color .13s,color .13s,transform .13s}
+.btn-dark:active{transform:translateY(0);box-shadow:var(--sh)}
+.fsearch-fbtn:not(.on):hover{border-color:${C.slate2};color:${C.ink}}
+.msgs-item:not(.on):hover{background:${C.lineSoft}}
+.chip-pick{transition:border-color .12s,background .12s,color .12s}
+.k2-chk:not(.on):hover{border-color:${C.slate2}}
+
+/* ================= DARK-MODE : composants premium récents ================= */
+/* — Cockpit — */
+[data-theme=dark] .cock-head{background:#1B222D;border-color:#28323F}
+[data-theme=dark] .cock-date{color:#E4EAF2}
+[data-theme=dark] .warnrow{background:#161C26;color:#CDD6E2}
+[data-theme=dark] .time-pill{background:rgba(194,154,75,.16);color:#E7D9B6}
+/* — Sélecteur de semaine + pastilles jour MA — */
+[data-theme=dark] .wp select,[data-theme=dark] .wp button{background:#1B222D;border-color:#303C4C;color:#D8DFE9}
+[data-theme=dark] .mday-date{background:#1B222D;border-color:#303C4C}
+/* — Recherche Baustelle (barre + facettes) — */
+[data-theme=dark] .fsearch-bar,[data-theme=dark] .fsearch-facets{background:#1B222D;border-color:#28323F}
+[data-theme=dark] .fsearch-bar input{color:#E0E6EF}
+[data-theme=dark] .fsearch-bar input::placeholder{color:#7E8B9C}
+[data-theme=dark] .fsearch-facets select{background:#151B24;border-color:#303C4C;color:#E0E6EF}
+[data-theme=dark] .fsearch-fbtn,[data-theme=dark] .fsearch-x,[data-theme=dark] .fsearch-chk{background:#151B24;border-color:#303C4C;color:#C4CEDA}
+[data-theme=dark] .fsearch-fbtn.on{background:rgba(194,154,75,.16);border-color:rgba(194,154,75,.5);color:#E7D9B6}
+/* — Wochen-Mosaik (colonnes + cartes + en-têtes) — */
+[data-theme=dark] .wm-kw{color:#EFE6CE}
+[data-theme=dark] .wm-range{color:#9AA6B4}
+[data-theme=dark] .wm-col{background:#161C26;border-color:#28323F}
+[data-theme=dark] .wm-col.we{background:#12171F;border-color:#242E3B}
+[data-theme=dark] .wm-dh{border-bottom-color:#28323F}
+[data-theme=dark] .wm-dh .wm-d{color:#E4EAF2}
+[data-theme=dark] .wm-card,[data-theme=dark] .wm-slot{background:#1B222D;border-color:#28323F}
+[data-theme=dark] .wm-nm{color:#C4CEDA}
+[data-theme=dark] .wm-meta{color:#9AA6B4}
+[data-theme=dark] .wm-more,[data-theme=dark] .wm-dh .wm-n,[data-theme=dark] .frei{color:#9AA6B4}
+[data-theme=dark] .wm-foot{border-top-color:#28323F}
+[data-theme=dark] .wm-fl{background:#161C26;color:#8D99A8}
+[data-theme=dark] .wm-add{border-color:#303C4C;color:#9AA6B4}
+[data-theme=dark] .wm-slot-ic{background:rgba(194,154,75,.14);border-color:rgba(194,154,75,.4);color:#E7D9B6}
+/* — Kasten dessiné (carte + strips + inputs + pied) — */
+[data-theme=dark] .bcard{background:#1B222D;border-color:#28323F;color:#D8DFE9}
+[data-theme=dark] .k2-strip{background:#231F16;border-bottom-color:#3A3320}
+[data-theme=dark] .k2-ic{color:#E7D9B6}
+[data-theme=dark] .k2-in{background:#151B24;border-color:#303C4C;color:#E0E6EF}
+[data-theme=dark] .k2-in.flat{background:transparent}
+[data-theme=dark] .k2-dn,[data-theme=dark] .k2-day{color:#E4EAF2}
+[data-theme=dark] .k2-days,[data-theme=dark] .k2-day{border-bottom-color:#242E3B}
+[data-theme=dark] .k2-team td{border-bottom-color:#242E3B}
+[data-theme=dark] .k2-foot{background:#161C26;border-top-color:#28323F}
+[data-theme=dark] .k2-chk{background:#1B222D;border-color:#303C4C;color:#C4CEDA}
+[data-theme=dark] .k2-close{background:rgba(194,154,75,.14);border-color:rgba(194,154,75,.4);color:#E7D9B6}
+[data-theme=dark] .k2-ph,[data-theme=dark] .k2-empty{background:#1B222D;border-color:#2E3947;color:#8D99A8}
+[data-theme=dark] .daychip{background:#161C26;border-color:#303C4C;color:#9AA6B4}
+/* — Stunden-Matrix — */
+[data-theme=dark] .matrix-scroll{background:#1B222D;border-color:#28323F}
+[data-theme=dark] .matrix .mcell.tot,[data-theme=dark] .matrix .sumcol{background:#161C26;color:#96A2B2}
+/* — WhatsApp : châssis assombri, aperçu de chat volontairement conservé (look WhatsApp) — */
+[data-theme=dark] .wax-detail{background:#1B222D;border-color:#28323F}
+[data-theme=dark] .wax-dhead{border-bottom-color:#242E3B}
+[data-theme=dark] .wax-dname,[data-theme=dark] .wax-prog b{color:#E4EAF2}
+[data-theme=dark] .wax-row{background:#1B222D;border-color:#28323F}
+[data-theme=dark] .wax-row.on{background:rgba(194,154,75,.14);border-color:${C.prim}}
+[data-theme=dark] .wax-rn{color:#E4EAF2}
+[data-theme=dark] .wax-rc{background:#232D3A;color:#9AA6B4}
+
 `;
