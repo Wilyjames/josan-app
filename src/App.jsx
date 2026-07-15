@@ -288,6 +288,11 @@ const MODE=HAS_WS?"team":"lokal";
 const GEO={};let GEO_LAST=0;
 async function geoPause(){const w=Math.max(0,GEO_LAST+1100-Date.now());
   if(w)await new Promise(r=>setTimeout(r,w));GEO_LAST=Date.now();}
+// Adresse « ferroviaire » vague → ne garde que le lieu (ville) pour un géocodage de repli
+function simplifyAddr(s){return clean(s)
+  .replace(/\b(Bahnübergang|Hauptbahnhof|Güterbahnhof|Rangierbahnhof|Bahnbetriebswerk|Hafenbahn|Stellwerk|Bahnhof|Haltepunkt|BÜ|Hbf|Gbf|Rbf|Bf|Bw)\b\.?/gi," ")
+  .replace(/\bGleis\s*\d+\w*/gi," ").replace(/\bkm\s*[\d.,]+/gi," ")
+  .replace(/[·,]+/g," ").replace(/\s{2,}/g," ").trim();}
 async function geocode(q){q=clean(q);if(!q)return null;
   const key="geo:"+slug(q);
   if(GEO[key]!==undefined)return GEO[key];
@@ -301,6 +306,10 @@ async function geocode(q){q=clean(q);if(!q)return null;
     const r=await fetch("https://photon.komoot.io/api/?limit=1&lang=de&q="+encodeURIComponent(q));
     const j=await r.json();const f=j.features&&j.features[0];
     if(f)p={lat:f.geometry.coordinates[1],lon:f.geometry.coordinates[0]};}catch(e){}}
+  if(!p){const simp=simplifyAddr(q);
+    if(simp&&simp.toLowerCase()!==q.toLowerCase()){try{await geoPause();
+      const r=await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=de&q="+encodeURIComponent(simp));
+      const j=await r.json();if(j&&j[0])p={lat:+j[0].lat,lon:+j[0].lon};}catch(e){}}}
   GEO[key]=p;if(p)sSet(key,p);
   return p;}
 function hav(a,b){const R=6371,t=x=>x*Math.PI/180;
@@ -754,7 +763,7 @@ function demoData(){
    psaq:{[w1.tag+"_0_0_0"]:{ts:iso2(heute),name:"Daniel Hebinger"}},
    qualis:[{id:"dq1",maId:"daniel-hebinger",name:"Sehtest G25",ablauf:isoDay(new Date(heute.getTime()+300*86400000))},
            {id:"dq2",maId:"teddy-noumsi",name:"Tauglichkeit",ablauf:isoDay(new Date(heute.getTime()+200*86400000))}],
-   fuelwk:{[w0.tag]:{l:212,eur:424,km:2650,ts:iso2(heute)}},
+   fuelwk:{[w0.tag]:{l:31.2,eur:62.4,km:390,ts:iso2(heute)}},
    hinweise:{"0_0":"Zufahrt über Tor 3 — Schlüssel beim Fahrdienstleiter."},
    conf:{[w1.tag+"_Daniel Hebinger"]:iso2(heute)},
    dispoprofiles:{
