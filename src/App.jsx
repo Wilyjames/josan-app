@@ -199,9 +199,9 @@ const ROLE_TOPICS={master:Object.keys(TOPICS),chefin:Object.keys(TOPICS),
  einsatzleiter:["allgemein","problem"],lohn:["lohn"],kraftstoff:["kraftstoff"],material:["material"],statistiker:[],lnb:["ln"]};
 const msgTopic=(m)=>(m&&m.topic)||"allgemein";
 const AUSGABE_TYPEN=["Schulung/Fortbildung","Kraftstoff","Verpflegung","Ausrüstung/PSA","Unterkunft","Lohn/Gehalt","Versicherung","Sonstiges"];
-const FIN_DEF={rechnungen:[],ausgaben:[],margeZiel:20,matpreise:{},kostenmodell:[],reglinks:{}};
+const FIN_DEF={rechnungen:[],ausgaben:[],margeZiel:20,matpreise:{},kostenmodell:[],reglinks:{},regZeit:{}};
 const normFin=(f)=>({...FIN_DEF,...(f||{}),rechnungen:(f&&f.rechnungen)||[],ausgaben:(f&&f.ausgaben)||[],
-  matpreise:(f&&f.matpreise)||{},kostenmodell:(f&&f.kostenmodell)||[],reglinks:(f&&f.reglinks)||{}});
+  matpreise:(f&&f.matpreise)||{},kostenmodell:(f&&f.kostenmodell)||[],reglinks:(f&&f.reglinks)||{},regZeit:(f&&f.regZeit)||{}});
 const KM_EINHEIT={h:"€/Stunde",tag:"€/Einsatztag",monat_ma:"€/Monat je MA",jahr_ma:"€/Jahr je MA",auto_tag:"€/Auto-Einsatztag"};
 const KM_KAT=["Ausbildung/Fortbildung","PSA/Kleidung","Schuhe","Sicherheitsausrüstung","Verpflegung","Fahrzeug (Leasing/Vers./Steuer)","Handy/Funk","Sonstiges"];
 const isSakraFn=(fn)=>{const s=" "+String(fn||"").toUpperCase()+" ";return s.includes("SA-UV")||(/\sSA[\s-]/.test(s)&&!s.includes("SAS"));};
@@ -554,7 +554,8 @@ function buildGeld(data,fin,opts){
   reg.forEach(r=>{
     if((r.status||"").startsWith("storno"))return;
     usedNr.add(r.nr);
-    const von=r.von?new Date(r.von):null,bis=r.bis?new Date(r.bis):null;
+    const ov=F.regZeit[r.nr]||null;
+    const von=ov&&ov.von?revDate(ov.von):(r.von?new Date(r.von):null),bis=ov&&ov.bis?revDate(ov.bis):(r.bis?new Date(r.bis):null);
     const inZ=(e)=>{if(von&&e.date<new Date(von.getTime()-86399000))return false;
       if(bis&&e.date>new Date(bis.getTime()+86399000))return false;return true;};
     let base=valid.filter(e=>rnOf(e)===r.nr&&inZ(e)&&(!r.anr||e.anr===r.anr));
@@ -3475,6 +3476,17 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
               {reg?<span className="wchip" style={{background:"#E9F3EA",color:C.green}}>
                   ✓ im Register: {euro(reg.eingNetto)} eingegangen{reg.offen>0.005?` · ${euro(reg.offen)} offen`:""} · {reg.status||"—"}</span>
                 :kastenNr?<span className="wchip red">Nr. {kastenNr} nicht im Register</span>:null}
+              {kastenNr&&<span className="fns lz-edit" style={{display:"inline-flex",alignItems:"center",gap:6,flexWrap:"wrap"}}>
+                📅 {tt("Leistungszeitraum")}:
+                <input className="inp cell" type="date" style={{width:150}}
+                  value={((F.regZeit||{})[kastenNr]&&F.regZeit[kastenNr].von)||(reg&&reg.von?isoDay(new Date(reg.von)):isoDay(r.von))||""}
+                  onChange={e=>setFin({...F,regZeit:{...(F.regZeit||{}),[kastenNr]:{...((F.regZeit||{})[kastenNr]||{}),von:e.target.value}}})}/>
+                <span>–</span>
+                <input className="inp cell" type="date" style={{width:150}}
+                  value={((F.regZeit||{})[kastenNr]&&F.regZeit[kastenNr].bis)||(reg&&reg.bis?isoDay(new Date(reg.bis)):isoDay(r.bis))||""}
+                  onChange={e=>setFin({...F,regZeit:{...(F.regZeit||{}),[kastenNr]:{...((F.regZeit||{})[kastenNr]||{}),bis:e.target.value}}})}/>
+                {(F.regZeit||{})[kastenNr]&&<button className="linkbtn" style={{fontSize:10}} onClick={()=>{const n={...(F.regZeit||{})};delete n[kastenNr];setFin({...F,regZeit:n});}}>{tt("zurücksetzen")}</button>}
+              </span>}
               {vorschlaege.slice(0,3).map(v0=>(<button key={v0.nr} className="linkbtn"
                 onClick={()=>{setKasten(r,v0.nr);
                   const n=propagateNr(v0.nr,v0.anr,v0.von,v0.bis,r.title);
