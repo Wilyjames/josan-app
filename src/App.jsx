@@ -1518,12 +1518,104 @@ function Cockpit({data,antraege,conf,msgs,goto,qualis,drole,waState,fin,fuelwk,a
   </div>);
 }
 
+// ---------- Wochenboard (Kalender-Ansicht · Phase 1) ----------
+function wbStatus(D){
+  if(!D)return"b";
+  if(clean(D.kritisch).toUpperCase()==="JA")return"r";
+  const s=clean(D.status);
+  if(s==="Erfolgreich")return"g";
+  if(s==="Problem"||s==="Ausfallschicht bezahlt")return"a";
+  if(/^Ausfallschicht/i.test(s))return"r";
+  if(s==="Storniert")return"x";
+  return"b";
+}
+function WochenboardGrid({week,wi,conf,search,filters,maxH,qualis,arbzg,onOpen,onAddDay,onDelSchicht}){
+  if(!week)return null;
+  const dayActive=(b,d)=>{const D=b.days[d];return !!(clean(D.uhrzeit)||clean(D.kunde)||clean(D.anr)||clean(b.titles[d]));};
+  const span=(b)=>{const a=[];for(let d=0;d<7;d++)if(dayActive(b,d))a.push(d);return a;};
+  const todayISO=isoDay(new Date());
+  const days=Array.from({length:7},(_,d)=>({d,dt:dayDate(week.monday,d)}));
+  const F=filters||{};const query=(search||"").trim().toLowerCase();
+  const hasFilter=!!(query||F.status||F.kunde||F.ma||F.funktion||F.auto);
+  const matchCard=(b,d)=>{const D=b.days[d];const tp=b.pers.map(p=>p.perDay[d]);
+    if(query){const hay=[b.titles[d],b.titles.find(Boolean),D.kunde,D.anr,D.tp,D.ap,b.rechnr,
+      ...tp.flatMap(pd=>[pd.gemeldet,pd.abgerechnet,pd.funktion]),...(b.mat||[]).map(m=>m.name)].map(x=>clean(x)).join(" ").toLowerCase();
+      if(!hay.includes(query))return false;}
+    if(F.status&&clean(D.status)!==F.status)return false;
+    if(F.kunde&&clean(D.kunde)!==F.kunde)return false;
+    if(F.ma&&!tp.some(pd=>clean(pd.gemeldet)===F.ma||clean(pd.abgerechnet)===F.ma))return false;
+    if(F.funktion&&!tp.some(pd=>clean(pd.funktion)===F.funktion))return false;
+    if(F.auto&&!tp.some(pd=>isX(pd.auto)&&(clean(pd.gemeldet)||clean(pd.abgerechnet))))return false;
+    return true;};
+  const card=(b,bi,d)=>{const D=b.days[d];const sp=span(b);
+    const team=b.pers.map(p=>p.perDay[d]).filter(pd=>clean(pd.gemeldet)||clean(pd.abgerechnet)||clean(pd.funktion))
+      .map(pd=>({fn:clean(pd.funktion),nm:clean(pd.gemeldet||pd.abgerechnet),auto:isX(pd.auto)}));
+    const names=team.map(t=>t.nm).filter(Boolean);const dd=dayDate(week.monday,d);
+    const warn=team.some(t=>t.nm&&((qualis?expiredCerts(qualis,t.nm,dd).length:0)||((arbzg&&arbzg[t.nm+"|"+d])||[]).length));
+    return{bi,cls:wbStatus(D),title:clean(b.titles[d])||b.titles.find(Boolean)||"—",kunde:clean(D.kunde),uhrzeit:clean(D.uhrzeit),warn,
+      team,multi:sp.length>=2,from:sp[0],to:sp[sp.length-1],names:names.length,
+      confd:names.filter(n=>conf&&conf[`${week.tag}_${n}`]).length,ln:isX(D.ln),re:isX(D.re),lo:isX(D.lo)};};
+  const grid=days.map(({d})=>{const list=[];(week.blocks||[]).forEach((b,bi)=>{if(dayActive(b,d)&&matchCard(b,d))list.push(card(b,bi,d));});return list;});
+  const totalMatch=grid.reduce((s,l)=>s+l.length,0);
+  const mon=days[0].dt,sun=days[6].dt;const kw=mon?isoWeek(mon):"";
+  const fmt=(dt)=>dt?String(dt.getDate()).padStart(2,"0")+"."+String(dt.getMonth()+1).padStart(2,"0")+".":"";
+  return(<div className="wm no-print">
+    <div className="wm-head"><span className="wm-kw">KW {kw}</span>
+      <span className="wm-range">{mon?`${tt(DAYS[0])} ${fmt(mon)} – ${tt(DAYS[6])} ${fmt(sun)}${sun?sun.getFullYear():""}`:""}</span>
+      {hasFilter&&<span className="wm-found">{totalMatch} {tt("Treffer")}</span>}</div>
+    <div className="wm-scroll" style={maxH?{maxHeight:maxH+"px"}:undefined}><div className="wm-grid">
+      {days.map(({d,dt},di)=>{const cards=grid[di];
+        return(<div key={d} className={"wm-col"+(d>=5?" we":"")+(dt&&isoDay(dt)===todayISO?" today":"")}>
+          <div className="wm-dh"><span className="wm-d">{DAYS_S[d]}</span><span className="wm-n">{dt?String(dt.getDate()).padStart(2,"0")+".":""}</span></div>
+          {cards.map(c=>(
+            <div key={c.bi} className={"wm-card st-"+c.cls} role="button" tabIndex={0}
+              onClick={()=>onOpen(c.bi)} onKeyDown={e=>{if(e.key==="Enter")onOpen(c.bi);}}>
+              <div className="wm-card-h"><span className="wm-rail"/><span className="wm-name">{c.title}</span>{c.multi&&<span className="wm-multi">{DAYS_S[c.from]}→{DAYS_S[c.to]}</span>}{c.warn&&<span className="wm-warn" title={tt("Hinweis: Zertifikat / Arbeitszeit prüfen")}>⚠</span>}
+                {onDelSchicht&&<button className="wm-del" title={tt("Schicht löschen")} onClick={e=>{e.stopPropagation();onDelSchicht(c.bi,d);}}>×</button>}</div>
+              <div className="wm-card-b">
+                <div className="wm-meta">{[c.kunde,c.uhrzeit].filter(Boolean).join(" · ")||"—"}</div>
+                {c.team.length>0&&<div className="wm-team">{c.team.slice(0,3).map((t,i)=>(
+                  <div key={i} className="wm-prow"><span className="wm-fn">{t.fn||"—"}</span><span className="wm-nm">{t.nm||tt("(offen)")}</span>{t.auto&&<span className="wm-car">🚗</span>}</div>))}
+                  {c.team.length>3&&<div className="wm-more">+{c.team.length-3} …</div>}</div>}
+                <div className="wm-foot"><span className={"wm-conf"+(c.names?"":" muted")}>✓ {c.confd}/{c.names}</span>
+                  <span className="wm-flags"><span className={"wm-fl"+(c.ln?" on":"")}>LN</span><span className={"wm-fl"+(c.re?" on":"")}>RE</span><span className={"wm-fl"+(c.lo?" on":"")}>LO</span></span></div>
+              </div>
+            </div>))}
+          {!hasFilter&&Array.from({length:Math.max(0,3-cards.length)}).map((_,i)=>(
+            <div key={"e"+i} className="wm-slot" role="button" tabIndex={0} title={tt("Baustelle hinzufügen")}
+              onClick={()=>onAddDay&&onAddDay(d)} onKeyDown={e=>{if(e.key==="Enter"&&onAddDay)onAddDay(d);}}>
+              <div className="wm-slot-h"><span className="wm-rail"/><span className="wm-slot-hn">{tt("Neue Baustelle")}</span></div>
+              <div className="wm-slot-b"><span className="wm-slot-ic">＋</span><span className="wm-slot-t">{tt("Hinzufügen")}</span></div></div>))}
+          {!hasFilter&&cards.length>=3&&onAddDay&&<button className="wm-add no-print" onClick={()=>onAddDay(d)}>+ {tt("Schicht")}</button>}
+          {hasFilter&&!cards.length&&<div className="wm-free">—</div>}
+        </div>);})}
+    </div></div>
+  </div>);
+}
+
 // ---------- PLAN (editierbar · Gemeldet/Abgerechnet · Treffpunkt/Ansprechpartner) ----------
-function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise,conf,antraege,toast,fin,fuelwk,drole,verf,ist}){
+// Hinweise (KEIN Blocker): abgelaufene Zertifikate + Arbeitszeitgesetz (11h Ruhe, >10h)
+function expiredCerts(qualis,name,dd){if(!qualis||!name||!dd)return[];const id=slug(name),today=isoDay(dd);
+  return qualis.filter(q=>q.maId===id&&q.ablauf&&String(q.ablauf)<today).map(q=>q.name||"Zertifikat");}
+function arbzgMap(week){const out={};if(!week)return out;
+  const E=weekEinsaetze(week).filter(e=>e.name&&e.von&&e.bis);const byName={};E.forEach(e=>{(byName[e.name]=byName[e.name]||[]).push(e);});
+  Object.values(byName).forEach(list=>{const nm=list[0].name;const perDay={};list.forEach(e=>{perDay[e.tag]=(perDay[e.tag]||0)+(e.net||0);});
+    Object.entries(perDay).forEach(([d,mins])=>{if(mins>600){const k=nm+"|"+d;out[k]=out[k]||[];if(!out[k].includes(">10h"))out[k].push(">10h");}});
+    const seg=list.map(e=>{const[vh,vm]=(e.von||"0:0").split(":").map(Number);const[bh,bm]=(e.bis||"0:0").split(":").map(Number);
+      let s=e.tag*1440+vh*60+vm,en=e.tag*1440+bh*60+bm;if(en<=s)en+=1440;return{tag:e.tag,s,en};}).sort((a,b)=>a.s-b.s);
+    for(let i=1;i<seg.length;i++){const gap=seg[i].s-seg[i-1].en;if(gap>=0&&gap<660){const k=nm+"|"+seg[i].tag;out[k]=out[k]||[];if(!out[k].includes("<11h Ruhe"))out[k].push("<11h Ruhe");}}});
+  return out;}
+function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise,conf,antraege,toast,fin,fuelwk,drole,verf,ist,qualis}){
   const[newMon,setNewMon]=useState("");
   const[freiOpen,setFreiOpen]=useState({});
+  const[search,setSearch]=useState("");
+  const[openBi,setOpenBi]=useState(null);
+  const[mosaicH,setMosaicH]=useState(300);
+  const[filters,setFilters]=useState({status:"",kunde:"",ma:"",funktion:"",auto:false});
+  const[filterOpen,setFilterOpen]=useState(false);
   const maNames=data.stammdaten.mitarbeiter.map(m=>m.name);
   const abs=useMemo(()=>buildAbsences(antraege),[antraege]);
+  const arbzg=useMemo(()=>arbzgMap(week),[week]);
   if(!week)return(<Empty>
     <p style={{marginTop:0,fontWeight:700}}>Noch keine Woche vorhanden.</p>
     <div className="row2" style={{maxWidth:380,margin:"0 auto"}}>
@@ -1543,10 +1635,21 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       .sort((a,b)=>((vOf(b)==="plus")-(vOf(a)==="plus"))||((monthH[a]||0)-(monthH[b]||0)));};
 
   const mut=(fn)=>updateWeek(wi,fn);
-  const addB=()=>mut(w=>w.blocks.push(emptyBlock()));
+  const scrollDetail=()=>setTimeout(()=>{const el=typeof document!=="undefined"&&document.getElementById("k2-detail");el&&el.scrollIntoView({behavior:"smooth",block:"start"});},70);
+  const openKasten=(bi)=>{setOpenBi(bi);scrollDetail();};
+  const closeDetail=()=>{const b=openBi!=null&&week.blocks[openBi];if(b&&!b.days.some(D=>D.uhrzeit||D.kunde||D.anr))mut(w=>{if(w.blocks[openBi])w.blocks.splice(openBi,1);});setOpenBi(null);};
+  const addB=()=>{const idx=week.blocks.length;mut(w=>w.blocks.push(emptyBlock()));openKasten(idx);};
+  const addForDay=(d)=>{const idx=week.blocks.length;mut(w=>{const nb=emptyBlock();nb.days[d].uhrzeit="07:00-15:00";w.blocks.push(nb);});openKasten(idx);};
+  const startResize=(e)=>{e.preventDefault();const y0=(e.touches?e.touches[0].clientY:e.clientY),h0=mosaicH;
+    const move=(ev)=>{const y=ev.touches?ev.touches[0].clientY:ev.clientY;setMosaicH(Math.max(160,Math.min(760,h0+(y-y0))));};
+    const up=()=>{window.removeEventListener("mousemove",move);window.removeEventListener("mouseup",up);window.removeEventListener("touchmove",move);window.removeEventListener("touchend",up);};
+    window.addEventListener("mousemove",move);window.addEventListener("mouseup",up);window.addEventListener("touchmove",move,{passive:false});window.addEventListener("touchend",up);};
+  const delSchicht=(bi,d)=>{if(!confirm(tt("Diese Schicht wirklich löschen?")))return;
+    mut(w=>{const b=w.blocks[bi];if(!b)return;Object.assign(b.days[d],{uhrzeit:"",kunde:"",anr:"",ln:"",lo:"",re:"",status:"",kritisch:"",tp:"",ap:""});b.titles[d]="";b.pers.forEach(p=>Object.assign(p.perDay[d],{funktion:"",gemeldet:"",abgerechnet:"",auto:""}));if(!b.days.some(x=>x.uhrzeit||x.kunde||x.anr))w.blocks.splice(bi,1);});
+    setOpenBi(null);};
   const dupB=(bi)=>mut(w=>{const cp=JSON.parse(JSON.stringify(w.blocks[bi]));
     cp.days.forEach(D=>{D.status="";D.kritisch="";D.ln="";D.lo="";D.re="";});w.blocks.splice(bi+1,0,cp);});
-  const delB=(bi)=>{if(confirm("Baustelle wirklich löschen?"))mut(w=>w.blocks.splice(bi,1));};
+  const delB=(bi)=>{if(confirm("Baustelle wirklich löschen?")){mut(w=>w.blocks.splice(bi,1));setOpenBi(null);}};
   const setTitle=(bi,val)=>mut(w=>{const b=w.blocks[bi];
     for(let d=0;d<7;d++)if(b.titles[d]||b.days[d].uhrzeit||b.days[d].kunde||b.days[d].anr)b.titles[d]=val;
     if(!b.titles.some(Boolean))b.titles[0]=val;});
@@ -1560,6 +1663,72 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   const setP=(bi,pi,d,f,v)=>mut(w=>{w.blocks[bi].pers[pi].perDay[d][f]=v;});
   const delP=(bi,pi,d)=>mut(w=>{const b=w.blocks[bi];Object.assign(b.pers[pi].perDay[d],{funktion:"",gemeldet:"",abgerechnet:"",auto:""});
     if(!b.pers[pi].perDay.some(x=>x.gemeldet||x.abgerechnet))b.pers.splice(pi,1);});
+  const renderKasten=(b,bi)=>{
+    const hk=`${wi}_${bi}`;const title=b.titles.find(Boolean)||"";
+    const act=[];for(let d=0;d<7;d++){const D=b.days[d];if(D.uhrzeit||D.kunde||D.anr)act.push(d);}
+    return(<div key={bi} id={`kasten-${wi}-${bi}`} className="bcard k2">
+      <div className="k2-head"><span className="k2-rail"/>
+        <input className="k2-name" placeholder={tt("Baustellen-Name …")} value={title} onChange={e=>setTitle(bi,e.target.value)}/>
+        {act.length>=2&&<span className="k2-span">{DAYS_S[act[0]]} → {DAYS_S[act[act.length-1]]}</span>}
+        <div className="k2-hbtns">
+          <button className="k2-mini" title={tt("Duplizieren")} onClick={()=>dupB(bi)}>{I.copy}</button>
+          <button className="k2-mini danger" title={tt("Löschen")} onClick={()=>delB(bi)}>×</button>
+          <button className="k2-close" onClick={closeDetail}>✕ {tt("Zuklappen")}</button></div></div>
+      <div className="k2-strip"><span className="k2-ic">⚑</span>
+        <input className="k2-in flat" placeholder={tt("Besondere Anforderungen (z. B. Sehtest · Zufahrt Tor 3) …")}
+          value={hinweise[hk]||""} onChange={e=>setHinweise({...hinweise,[hk]:e.target.value})}/></div>
+      <div className="k2-strip"><span className="k2-ic">📍</span>
+        <input className="k2-in flat" placeholder={tt("Baustellen-Adresse / Ort (für km- & Kraftstoffberechnung) …")}
+          value={b.addr||""} onChange={e=>setAddr(bi,e.target.value)}/>
+        <span className="k2-ic" title="Rechnungs-Nr. — verteilt die Rechnung des Registers auf diesen Kasten (und alle Kästen mit gleicher Baustelle + A-Nummer)">🧾</span>
+        <input className="k2-in flat k2-rechnr" placeholder={tt("Rechnungs-Nr. (optional)")}
+          value={b.rechnr||""} onChange={e=>mut(w=>{w.blocks[bi].rechnr=e.target.value;})}/></div>
+      <div className="k2-days">{DAYS_S.map((ds,d)=>{const D=b.days[d];const on=!!(D.uhrzeit||D.kunde||D.anr);
+        return<button key={d} className={"daychip"+(on?" on":"")} onClick={()=>toggleDay(bi,d)}>{ds}</button>;})}</div>
+      {!act.length&&<div className="k2-empty"><span className="k2-empty-ic">🗓</span><span>{tt("Oben die Tage wählen — dann Mitarbeiter, Material und Status planen.")}</span></div>}
+      {b.days.map((D,d)=>{const on=D.uhrzeit||D.kunde||D.anr;if(!on)return null;
+        const kr=clean(D.kritisch).toUpperCase()==="JA";
+        const stC=kr?C.red:D.status==="Erfolgreich"?C.green:D.status==="Ausfallschicht bezahlt"?C.amber:String(D.status||"").startsWith("Ausfallschicht")?C.red:D.status==="Problem"?C.amber:D.status==="Storniert"?C.slate:C.line;
+        const dd=dayDate(week.monday,d);
+        return(<div key={d} className="k2-day" style={{borderLeft:`4px solid ${stC}`}}>
+          <div className="k2-dayh"><b className="k2-dn">{tt(DAYS[d])}</b>
+            <input className="k2-in t" value={D.uhrzeit} placeholder={tt("07:00-15:00")} onChange={e=>setDay(bi,d,"uhrzeit",e.target.value)}/>
+            <input className="k2-in" value={D.kunde} placeholder={tt("Kunde")} onChange={e=>setDay(bi,d,"kunde",e.target.value)}/>
+            <input className="k2-in s" value={D.anr} placeholder={tt("A-Nr.")} onChange={e=>setDay(bi,d,"anr",e.target.value)}/>
+            <button className="linkbtn" style={{marginLeft:"auto"}} title={tt("Freie Mitarbeiter an diesem Tag (fair sortiert: wenigste Monats-Stunden zuerst)")}
+              onClick={()=>setFreiOpen({...freiOpen,[d]:!freiOpen[d]})}>frei: {freiFor(d).length}</button></div>
+          {freiOpen[d]&&<div className="frei-list">{freiFor(d).slice(0,10).map(n=>
+            <span key={n} className="team-pill">{n}<em className="fns" style={{marginLeft:5,fontStyle:"normal"}}>{fmtH(monthH[n]||0)} h/M</em></span>)}
+            {!freiFor(d).length&&<span className="fns">niemand frei</span>}</div>}
+          <div className="k2-logi">
+            <input className="k2-in grow" value={D.tp} placeholder={tt("📍 Treffpunkt")} onChange={e=>setDay(bi,d,"tp",e.target.value)}/>
+            <input className="k2-in grow" value={D.ap} placeholder={tt("👤 Ansprechpartner (Name · Tel)")} onChange={e=>setDay(bi,d,"ap",e.target.value)}/></div>
+          <div className="k2-teamwrap"><table className="k2-team"><thead><tr>
+            <th>{tt("Funktion")}</th><th>{tt("Gemeldet als")}</th><th>{tt("Abgerechnet als")}</th><th className="c">🚗</th><th className="c"/></tr></thead>
+            <tbody>{b.pers.map((p,pi)=>{const pd=p.perDay[d];const has=clean(pd.gemeldet)||clean(pd.abgerechnet)||clean(pd.funktion);if(!has)return null;
+              const nmw=pd.gemeldet||pd.abgerechnet;const a=isAbsent(abs,nmw,dd);const dbl=pd.gemeldet&&dayCount[pd.gemeldet+"|"+d]>1;
+              const exp=expiredCerts(qualis,nmw,dd);const az=(arbzg[nmw+"|"+d])||[];
+              return(<tr key={pi}>
+                <td><select className="k2-in cell" value={pd.funktion} onChange={e=>setP(bi,pi,d,"funktion",e.target.value)}>
+                  <option value="">{tt("— Funktion —")}</option>{[...new Set([pd.funktion,...FUNKTIONEN])].filter(Boolean).map(f=><option key={f}>{f}</option>)}</select>{isSakraFn(pd.funktion)&&<span className="sakra-chip">⭐</span>}</td>
+                <td><input list="k2-manames" className="k2-in cell" value={pd.gemeldet||""} placeholder={tt("Name …")} onChange={e=>setP(bi,pi,d,"gemeldet",e.target.value)}/>{a&&<span className="wchip red">{a}!</span>}{dbl&&<span className="wchip amber">Doppel</span>}{exp.length>0&&<span className="wchip red" title={exp.join(", ")}>⚠ {tt("Zert. abgelaufen")}</span>}{az.map((w,wj)=><span key={wj} className="wchip amber" title="Arbeitszeitgesetz">⚠ {w}</span>)}</td>
+                <td><input list="k2-manames" className="k2-in cell" value={pd.abgerechnet||""} placeholder={tt("wie gemeldet")} onChange={e=>setP(bi,pi,d,"abgerechnet",e.target.value)}/></td>
+                <td className="c"><input type="checkbox" checked={isX(pd.auto)} onChange={e=>setP(bi,pi,d,"auto",e.target.checked?"X":"")}/></td>
+                <td className="c"><button className="edp-del" onClick={()=>delP(bi,pi,d)}>×</button></td></tr>);})}
+            </tbody></table>
+            <button className="btn-addp" onClick={()=>addP(bi,d)}>+ {tt("Mitarbeiter")}</button></div>
+          <div className="k2-foot">
+            <select className="k2-in st-sel" value={D.status} onChange={e=>setDay(bi,d,"status",e.target.value)}>
+              {[...new Set([D.status||"",...STATUS])].map(s=><option key={s} value={s}>{s||"— Status —"}</option>)}</select>
+            {statusWirkung(D.status).pending&&<span className="wchip red">Entscheidung offen: bezahlt / unbezahlt?</span>}
+            <label className={"k2-chk kr"+(kr?" on":"")}><input type="checkbox" checked={kr} onChange={e=>setDay(bi,d,"kritisch",e.target.checked?"JA":"NEIN")}/>Kritisch</label>
+            <span className="k2-flags">
+              <label className="k2-chk"><input type="checkbox" checked={isX(D.ln)} onChange={e=>setDay(bi,d,"ln",e.target.checked?"X":"")}/>LN</label>
+              <label className="k2-chk"><input type="checkbox" checked={isX(D.re)} onChange={e=>setDay(bi,d,"re",e.target.checked?"X":"")}/>RE</label>
+              <label className="k2-chk"><input type="checkbox" checked={isX(D.lo)} onChange={e=>setDay(bi,d,"lo",e.target.checked?"X":"")}/>LO</label></span></div>
+        </div>);})}
+    </div>);
+  };
 
   return(<div>
     <div className="plan-toolbar no-print">
@@ -1570,6 +1739,22 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       <div className="addweek"><input type="date" className="inp" value={newMon} onChange={e=>setNewMon(e.target.value)}/>
         <button className="btn-ghost" disabled={!newMon} onClick={()=>{addWeek(newMon)?toast(tt("Woche angelegt")):toast(tt("Woche existiert schon"),"warn");setNewMon("");}}>{tt("+ Woche")}</button></div>
     </div>
+    {(()=>{const kunden=[...new Set((week.blocks||[]).flatMap(b=>b.days.map(D=>clean(D.kunde))).filter(Boolean))].sort();
+      const nf=[filters.status,filters.kunde,filters.ma,filters.funktion,filters.auto].filter(v=>v&&v!==false).length;
+      const clearAll=()=>{setSearch("");setFilters({status:"",kunde:"",ma:"",funktion:"",auto:false});};
+      return(<div className="fsearch no-print">
+        <div className="fsearch-bar"><span className="fsearch-ic">🔍</span>
+          <input value={search} onChange={e=>setSearch(e.target.value)} placeholder={tt("Suchen — Baustelle · A-Nr. · Mitarbeiter · Material · Treffpunkt · Funktion …")}/>
+          <button className={"fsearch-fbtn"+(filterOpen||nf?" on":"")} onClick={()=>setFilterOpen(!filterOpen)}>⚙ {tt("Filter")}{nf?` · ${nf}`:""}</button>
+          {(search||nf)&&<button className="fsearch-x" onClick={clearAll} title={tt("Zurücksetzen")}>×</button>}</div>
+        {filterOpen&&<div className="fsearch-facets">
+          <select value={filters.status} onChange={e=>setFilters({...filters,status:e.target.value})}><option value="">{tt("Status: alle")}</option>{STATUS.filter(Boolean).map(s=><option key={s} value={s}>{s}</option>)}</select>
+          <select value={filters.kunde} onChange={e=>setFilters({...filters,kunde:e.target.value})}><option value="">{tt("Kunde: alle")}</option>{kunden.map(k=><option key={k} value={k}>{k}</option>)}</select>
+          <select value={filters.ma} onChange={e=>setFilters({...filters,ma:e.target.value})}><option value="">{tt("Mitarbeiter: alle")}</option>{maNames.map(n=><option key={n} value={n}>{n}</option>)}</select>
+          <select value={filters.funktion} onChange={e=>setFilters({...filters,funktion:e.target.value})}><option value="">{tt("Funktion: alle")}</option>{FUNKTIONEN.map(f=><option key={f} value={f}>{f}</option>)}</select>
+          <label className="fsearch-chk"><input type="checkbox" checked={filters.auto} onChange={e=>setFilters({...filters,auto:e.target.checked})}/>🚗 {tt("mit Auto")}</label>
+        </div>}
+      </div>);})()}
     {["master","chefin","einsatzleiter"].includes(drole||"")&&(()=>{
       const EV=E.filter(x=>x.wirk.zaehlt);
       const lohnS=EV.reduce((s,x)=>s+lohnVoll(data.stammdaten,x,dayDate(week.monday,x.tag),ist&&ist[x.id]).total,0);
@@ -1582,72 +1767,11 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         {rech?<> · Rechnungen (A-Nr. der Woche) <b>{euro(rech)}</b> · Saldo <b style={{color:saldo>=0?"#A5DBAA":"#E3A0A0"}}>{euro(saldo)}</b></>
           :<span style={{color:"#8894A2"}}> · noch keine Rechnung zu den A-Nummern dieser Woche</span>}
       </div>);})()}
+    <WochenboardGrid week={week} wi={wi} conf={conf} search={search} filters={filters} maxH={openBi!=null?mosaicH:null} qualis={qualis} arbzg={arbzg} onOpen={openKasten} onAddDay={addForDay} onDelSchicht={delSchicht}/>
     <div className="print-title">Einsatzplan · {weekLabel(week)} · Josan-Bahnbetrieb</div>
-    {week.blocks.map((b,bi)=>{
-      const hk=`${wi}_${bi}`;const title=b.titles.find(Boolean)||"";
-      return(<div key={bi} className="bcard">
-        <div className="bhead">
-          <input className="bname-in" placeholder={tt("Baustellen-Name …")} value={title} onChange={e=>setTitle(bi,e.target.value)}/>
-          <div className="bhead-btns no-print">
-            <button className="mini" title={tt("Duplizieren")} onClick={()=>dupB(bi)}>{I.copy}</button>
-            <button className="mini danger" title={tt("Löschen")} onClick={()=>delB(bi)}>×</button></div></div>
-        <div className="hinweis-row no-print"><span className="hinweis-ic">⚑</span>
-          <input className="hinweis-in" placeholder={tt("Besondere Anforderungen (z. B. Sehtest · Zufahrt Tor 3) …")}
-            value={hinweise[hk]||""} onChange={e=>setHinweise({...hinweise,[hk]:e.target.value})}/></div>
-        <div className="addr-row no-print"><span className="addr-ic">📍</span>
-          <input className="hinweis-in" placeholder={tt("Baustellen-Adresse / Ort (für km- & Kraftstoffberechnung) …")}
-            value={b.addr||""} onChange={e=>setAddr(bi,e.target.value)}/>
-          <span className="addr-ic" title="Rechnungs-Nr. — verteilt die Rechnung des Registers auf diesen Kasten (und alle Kästen mit gleicher Baustelle + A-Nummer)">🧾</span>
-          <input className="hinweis-in" style={{maxWidth:170,flex:"0 1 170px"}} placeholder={tt("Rechnungs-Nr. (optional)")}
-            value={b.rechnr||""} onChange={e=>mut(w=>{w.blocks[bi].rechnr=e.target.value;})}/></div>
-        <div className="daychips no-print">{DAYS_S.map((ds,d)=>{const D=b.days[d];const on=!!(D.uhrzeit||D.kunde||D.anr);
-          return<button key={d} className={"daychip"+(on?" on":"")} onClick={()=>toggleDay(bi,d)}>{ds}</button>;})}</div>
-        {b.days.map((D,d)=>{const on=D.uhrzeit||D.kunde||D.anr;if(!on)return null;
-          const kr=clean(D.kritisch).toUpperCase()==="JA";
-          const stC=kr?C.red:D.status==="Erfolgreich"?C.green:D.status==="Ausfallschicht bezahlt"?C.amber:String(D.status||"").startsWith("Ausfallschicht")?C.red:D.status==="Problem"?C.amber:D.status==="Storniert"?C.slate:C.line;
-          const dd=dayDate(week.monday,d);
-          return(<div key={d} className="edday" style={{borderLeft:`4px solid ${stC}`}}>
-            <div className="edday-h"><b>{tt(DAYS[d])}</b>
-              <input className="ed-in t" value={D.uhrzeit} placeholder={tt("07:00-15:00")} onChange={e=>setDay(bi,d,"uhrzeit",e.target.value)}/>
-              <input className="ed-in" value={D.kunde} placeholder={tt("Kunde")} onChange={e=>setDay(bi,d,"kunde",e.target.value)}/>
-              <input className="ed-in s" value={D.anr} placeholder={tt("A-Nr.")} onChange={e=>setDay(bi,d,"anr",e.target.value)}/>
-              <label className="chk"><input type="checkbox" checked={isX(D.ln)} onChange={e=>setDay(bi,d,"ln",e.target.checked?"X":"")}/>LN</label>
-              <label className="chk"><input type="checkbox" checked={isX(D.re)} onChange={e=>setDay(bi,d,"re",e.target.checked?"X":"")}/>RE</label>
-              <select className="ed-in st-sel" value={D.status} onChange={e=>setDay(bi,d,"status",e.target.value)}>
-                {[...new Set([D.status||"",...STATUS])].map(s=><option key={s} value={s}>{s||"— Status —"}</option>)}</select>
-              {statusWirkung(D.status).pending&&<span className="wchip red">Entscheidung offen: bezahlt / unbezahlt?</span>}
-              <label className={"chk kr"+(kr?" on":"")}><input type="checkbox" checked={kr} onChange={e=>setDay(bi,d,"kritisch",e.target.checked?"JA":"NEIN")}/>Kritisch</label>
-              <button className="linkbtn no-print" style={{marginLeft:"auto"}} title={tt("Freie Mitarbeiter an diesem Tag (fair sortiert: wenigste Monats-Stunden zuerst)")}
-                onClick={()=>setFreiOpen({...freiOpen,[d]:!freiOpen[d]})}>frei: {freiFor(d).length}</button>
-            </div>
-            {freiOpen[d]&&<div className="frei-list no-print">{freiFor(d).slice(0,10).map(n=>
-              <span key={n} className="team-pill">{n}<em className="fns" style={{marginLeft:5,fontStyle:"normal"}}>{fmtH(monthH[n]||0)} h/M</em></span>)}
-              {!freiFor(d).length&&<span className="fns">niemand frei</span>}</div>}
-            <div className="ed-line2">
-              <input className="ed-in grow" value={D.tp} placeholder={tt("📍 Treffpunkt")} onChange={e=>setDay(bi,d,"tp",e.target.value)}/>
-              <input className="ed-in grow" value={D.ap} placeholder={tt("👤 Ansprechpartner (Name · Tel)")} onChange={e=>setDay(bi,d,"ap",e.target.value)}/>
-            </div>
-            <div className="edpers">
-              {b.pers.map((p,pi)=>{const pd=p.perDay[d];const nm=pd.gemeldet||pd.abgerechnet;if(!nm)return null;
-                const a=isAbsent(abs,pd.gemeldet||nm,dd);const dbl=pd.gemeldet&&dayCount[pd.gemeldet+"|"+d]>1;
-                return(<div key={pi} className="edp-row">
-                  <select className="ed-in" value={pd.gemeldet||""} onChange={e=>setP(bi,pi,d,"gemeldet",e.target.value)}>
-                    <option value="">{tt("— Gemeldet als —")}</option>
-                    {[...new Set([pd.gemeldet,...maNames])].filter(Boolean).map(n=>{const na=isAbsent(abs,n,dd);
-                      return<option key={n} value={n}>{n}{na?` · ${na}!`:""}</option>;})}</select>
-                  <select className="ed-in" value={pd.abgerechnet||""} onChange={e=>setP(bi,pi,d,"abgerechnet",e.target.value)}>
-                    <option value="">{tt("Abger.: wie gemeldet")}</option>
-                    {[...new Set([pd.abgerechnet,...maNames])].filter(Boolean).map(n=><option key={n} value={n}>{n}</option>)}</select>
-                  <select className="ed-in s" value={pd.funktion} onChange={e=>setP(bi,pi,d,"funktion",e.target.value)}>
-                    <option value="">{tt("— Funktion —")}</option>{[...new Set([pd.funktion,...FUNKTIONEN])].filter(Boolean).map(f=><option key={f}>{f}</option>)}</select>
-                  {isSakraFn(pd.funktion)&&<span className="sakra-chip">⭐</span>}
-                  <label className="chk">🚗<input type="checkbox" checked={isX(pd.auto)} onChange={e=>setP(bi,pi,d,"auto",e.target.checked?"X":"")}/></label>
-                  {a&&<span className="wchip red">{a}!</span>}
-                  {dbl&&<span className="wchip amber">Doppel</span>}
-                  <button className="edp-del no-print" onClick={()=>delP(bi,pi,d)}>×</button></div>);})}
-              <button className="btn-addp no-print" onClick={()=>addP(bi,d)}>+ Mitarbeiter</button>
-            </div></div>);})}
-      </div>);})}
+    <datalist id="k2-manames">{maNames.map(n=><option key={n} value={n}/>)}</datalist>
+    {openBi!=null&&<div className="wm-resize no-print" onMouseDown={startResize} onTouchStart={startResize} title={tt("Ziehen, um die Grösse anzupassen")}><span className="wm-resize-grip"/></div>}
+    {openBi!=null&&week.blocks[openBi]&&<div className="k2-detail" id="k2-detail">{renderKasten(week.blocks[openBi],openBi)}</div>}
     {!week.blocks.length&&<Empty>Noch keine Baustelle — oben „+ Baustelle".</Empty>}
   </div>);
 }
