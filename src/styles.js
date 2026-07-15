@@ -692,11 +692,13 @@ html{scrollbar-width:thin;scrollbar-color:#C6CDD6 transparent}
  radial-gradient(1200px 520px at 88% -10%,rgba(194,154,75,.09),transparent 60%),
  radial-gradient(900px 460px at -10% 0%,rgba(38,80,115,.07),transparent 55%),
  linear-gradient(180deg,#F6F7F9,#F1F3F6)}
+/* — Finitions globales — */
+html{scroll-behavior:smooth}
 /* — Sections / Karten — */
 .sec{border-radius:var(--r2);border:1px solid rgba(19,26,38,.07);box-shadow:var(--sh);overflow:hidden;transition:box-shadow .22s}
 .sec:hover{box-shadow:0 3px 6px rgba(13,18,28,.05),0 12px 34px rgba(13,18,28,.09)}
 .sec-h{background:var(--navy);border-bottom:none;position:relative}
-.sec-h:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2.5px;background:var(--gold);opacity:.9}
+.sec-h:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2.5px;background:linear-gradient(90deg,${C.primDeep},var(--gold) 42%,${C.primSoft});opacity:.95}
 .sec-n{background:var(--gold);color:#221A08;border-radius:0 0 12px 0;font-size:12px;box-shadow:2px 2px 8px rgba(0,0,0,.18)}
 .sec-t{letter-spacing:1.1px;font-size:12px;text-shadow:0 1px 2px rgba(0,0,0,.25)}
 .sec-b{padding:17px 20px}
