@@ -2077,36 +2077,40 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
   const curTel=telOf(cur);const curKey=`${week.tag}_${cur}`;
   const curSent=!!waState[curKey];const curOk=!!conf[curKey];
   const curCount=eins.filter(e=>e.name===cur).length;
-  return(<div>
-    <div className="plan-toolbar">
-      {["master","chefin","einsatzleiter"].includes(drole||"")&&
-        <button className="btn-dark" onClick={sendAll}>📨 Plan an alle senden (1 Klick)</button>}
-      {["master","chefin","einsatzleiter"].includes(drole||"")&&unbest.length>0&&
-        <button className="btn-ghost" onClick={nachfass}>⏰ Unbestätigte erinnern ({unbest.length})</button>}
-      <button className="btn-ghost" onClick={()=>copy(allText)}>Alle Texte kopieren</button>
-      <button className="btn-ghost" onClick={()=>downloadText("whatsapp_kw.txt",allText)}>TXT Export</button></div>
-    {names.length?<>
-      <div style={{display:"flex",alignItems:"center",gap:12,flexWrap:"wrap",margin:"2px 0 14px"}}>
-        <label style={{fontWeight:800,fontSize:12.5,color:C.slate}}>Mitarbeiter wählen:</label>
-        <select className="inp" style={{maxWidth:340,fontWeight:700}} value={cur} onChange={e=>setSelName(e.target.value)}>
-          {names.map(n=>{const sent=!!waState[`${week.tag}_${n}`];
-            return<option key={n} value={n}>{sent?"✓ ":"• "}{n}{sent?"  —  bereits gesendet":""}</option>;})}
-        </select>
-        <span style={{fontSize:12,fontWeight:700,color:C.slate}}>{names.filter(n=>waState[`${week.tag}_${n}`]).length}/{names.length} gesendet</span>
+  const nSent=names.filter(n=>waState[`${week.tag}_${n}`]).length;
+  const nOk=names.filter(n=>conf[`${week.tag}_${n}`]).length;
+  return(<div className="wax">
+    <div className="wax-bar no-print">
+      {darfConf&&<button className="btn-dark" onClick={sendAll}>📨 <span>Plan an alle senden</span></button>}
+      {darfConf&&unbest.length>0&&<button className="btn-ghost" onClick={nachfass}>⏰ <span>Unbestätigte erinnern ({unbest.length})</span></button>}
+      <button className="btn-ghost" onClick={()=>copy(allText)}>{tt("Alle Texte kopieren")}</button>
+      <button className="btn-ghost" onClick={()=>downloadText("whatsapp_kw.txt",allText)}>TXT</button>
+      <div className="wax-prog">
+        <span><span className="wax-pd sent"/><b>{nSent}</b>/{names.length} {tt("gesendet")}</span>
+        <span><span className="wax-pd ok"/><b>{nOk}</b>/{names.length} {tt("bestätigt")}</span></div>
+    </div>
+    {names.length?<div className="wax-grid">
+      <div className="wax-list">
+        {names.map(n=>{const sent=!!waState[`${week.tag}_${n}`];const ok=!!conf[`${week.tag}_${n}`];const cnt=eins.filter(e=>e.name===n).length;
+          return(<button key={n} className={"wax-row"+(n===cur?" on":"")} onClick={()=>setSelName(n)}>
+            <span className={"wax-dot"+(ok?" ok":sent?" sent":"")}/>
+            <span className="wax-rn">{n}</span>
+            <span className="wax-rc">{cnt}</span>
+            {ok?<span className="wax-tag ok">✓ best.</span>:sent?<span className="wax-tag sent">gesendet</span>:<span className="wax-tag off">offen</span>}
+          </button>);})}
       </div>
-      <div className={`wa-card ${curSent?"sent":""}`}>
-        <div className="wa-head"><div>
-          <div className="wa-name" style={curSent?{color:C.red}:undefined}>{cur} {curOk&&<span className="conf-badge">✓ bestätigt</span>}</div>
-          <div className="wa-meta">{curCount} Einsätze · {curTel?"+"+curTel:"kein Telefon"} · {curSent?"gesendet":"offen"}</div></div>
-          {curSent&&<span className="wchip red">⚠ bereits gesendet</span>}</div>
-        <div className="wa-btns">
-          {darfConf&&<button className="btn-ghost sm" title={tt("Bestätigung kam per WhatsApp / Telefon? Hier manuell setzen.")}
-            onClick={()=>toggleConf(cur)}>{curOk?"↩ Bestätigung zurücknehmen":"✓ als bestätigt markieren"}</button>}
-          <button className="btn-ghost sm" onClick={()=>copy(curMsg)}>{tt("Kopieren")}</button>
-          <a className="btn-wa" href={waLink(curTel,curMsg)} target="_blank" rel="noreferrer"
-            onClick={()=>setWaState({...waState,[curKey]:new Date().toISOString()})}>{I.send}<span>WhatsApp</span></a></div>
-        <pre className="wa-msg">{curMsg}</pre></div>
-    </>:<Empty>Keine Einsätze in dieser Woche.</Empty>}</div>);
+      <div className="wax-detail">
+        <div className="wax-dhead">
+          <div><div className="wax-dname">{cur}{curOk&&<span className="conf-badge">✓ bestätigt</span>}{curSent&&!curOk&&<span className="wax-sentchip">✓ gesendet</span>}</div>
+            <div className="wax-dmeta">{curCount} Einsätze · {curTel?"+"+curTel:tt("kein Telefon")}</div></div>
+          <div className="wax-dbtns no-print">
+            {darfConf&&<button className="btn-ghost sm" title={tt("Bestätigung kam per WhatsApp / Telefon? Hier manuell setzen.")} onClick={()=>toggleConf(cur)}>{curOk?"↩ zurücknehmen":"✓ bestätigt"}</button>}
+            <button className="btn-ghost sm" onClick={()=>copy(curMsg)}>{tt("Kopieren")}</button>
+            <a className="btn-wa" href={waLink(curTel,curMsg)} target="_blank" rel="noreferrer" onClick={()=>setWaState({...waState,[curKey]:new Date().toISOString()})}>{I.send}<span>WhatsApp</span></a></div>
+        </div>
+        <div className="wax-phone"><div className="wax-bubble">{curMsg}<span className="wax-time">{curSent?"✓✓":""}</span></div></div>
+      </div>
+    </div>:<Empty>Keine Einsätze in dieser Woche.</Empty>}</div>);
 }
 
 // ---------- ANTRÄGE (inkl. Krankmeldung mit AU-Datei) ----------
