@@ -210,7 +210,7 @@ export function seedeDemoLnManagement(weeks, basis = {}) {
 
   // Semaine « courante » (celle que le LN-Manager regarde) ; repli : la plus fournie.
   let wi = -1;
-  try { wi = weekIndexForDate({ weeks }, today0()); } catch { wi = -1; }
+  try { wi = weekIndexForDate({ weeks }, today0()); } catch { /* wi bleibt -1 */ }
   if (wi < 0) {
     let best = -1;
     weeks.forEach((w, i) => { const n = (w.blocks || []).length; if (n > best) { best = n; wi = i; } });
@@ -246,14 +246,14 @@ export function seedeDemoLnManagement(weeks, basis = {}) {
   }
 
   // Verlauf de démo (une seule fois) — « qui a fait quoi ».
-  seedVerlaufEinmal(now);
+  seedVerlaufEinmal();
 
   sSet(LN_KEY, merged);
   try { queryClient.invalidateQueries({ queryKey: ["ln"] }); } catch { /* hors React */ }
   return merged;
 }
 
-async function seedVerlaufEinmal(now) {
+async function seedVerlaufEinmal() {
   try {
     const cur = await sGet(EVENTLOG_KEY, []);
     if (Array.isArray(cur) && cur.some((e) => e.demo && e.domaene === "ln")) return; // déjà semé

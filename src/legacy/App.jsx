@@ -3627,6 +3627,7 @@ function MA({data,name,wi,setWi,antraege,setAntraege,hinweise,conf,setConf,msgs,
   const me=data.stammdaten.mitarbeiter.find(m=>m.name===name);
   const abs=useMemo(()=>buildAbsences(antraege),[antraege]);
   const[modal,setModal]=useState(null);
+  const[antrOeffne,setAntrOeffne]=useState(null); // signal ziel.bereich → ouvre le Fall dans Anträge (Wortlaut : la notif ouvre la partie concernée)
   const dispoUnread=msgs.filter(m=>m.maId===me?.id&&m.from==="dispo"&&!m.rm).length;
   const submit=async(typ,payload)=>{
     try{
@@ -3659,9 +3660,10 @@ function MA({data,name,wi,setWi,antraege,setAntraege,hinweise,conf,setConf,msgs,
             setStammdaten({...data.stammdaten,mitarbeiter:data.stammdaten.mitarbeiter.map(x=>x.id===me?.id?{...x,sprache:v}:x)});}}>
           {LANGS.map(([k])=><option key={k} value={k}>{{de:"🇩🇪",fr:"🇫🇷",en:"🇬🇧",tr:"🇹🇷",pl:"🇵🇱",ro:"🇷🇴"}[k]} {k.toUpperCase()}</option>)}</select>
         <button className="iconbtn" title={tt("Hell / Dunkel")} onClick={()=>setUi({...ui,theme:ui.theme==="dunkel"?"hell":"dunkel"})}>{ui.theme==="dunkel"?"☀️":"🌙"}</button>
-        {/* P2 : cloche unifiée du Mitarbeiter — le ziel ouvre l'onglet concerné */}
+        {/* P2 : cloche unifiée du Mitarbeiter — le ziel ouvre l'onglet ET la partie concernée (Wortlaut 17.07) */}
         {me&&<NotificationBell who={{art:"ma",id:me.id}}
-          onOpen={(n)=>{const z=n&&n.ziel;if(z&&z.tab)setTab(z.tab);}}/>}
+          onOpen={(n)=>{const z=n&&n.ziel;if(!z)return;if(z.tab)setTab(z.tab);
+            if(z.bereich)setAntrOeffne({bereich:z.bereich,t:Date.now()});}}/>}
         <Avatar id={me?.id} name={name} size={36}/>
         <button className="iconbtn" title={tt("Abmelden")} onClick={onHome}>{I.logout}</button></div></header>
     <div className="macontent">
@@ -3671,7 +3673,7 @@ function MA({data,name,wi,setWi,antraege,setAntraege,hinweise,conf,setConf,msgs,
         anwesen={anwesen} setAnwesen={setAnwesen}/>}
       {tab==="stunden"&&<MaStunden data={data} name={name} antraege={antraege}/>}
       {tab==="chat"&&<MaChat data={data} name={name} me={me} msgs={msgs} setMsgs={setMsgs} toast={toast} brett={brett} brettAck={brettAck} setBrettAck={setBrettAck}/>}
-      {tab==="antr"&&<MaAntraege antraege={antraege} name={name} setModal={setModal} me={me} data={data} toast={toast} setLnState={setLnState}/>}
+      {tab==="antr"&&<MaAntraege antraege={antraege} name={name} setModal={setModal} me={me} data={data} toast={toast} setLnState={setLnState} oeffne={antrOeffne}/>}
       {tab==="profil"&&<MaProfil me={me} data={data} lohn={lohn} setStammdaten={setStammdaten} toast={toast} qualis={qualis} setQualis={setQualis} verf={verf} setVerf={setVerf} viewAs={viewAs}/>}
     </div>
     <nav className="tabbar">
@@ -4064,10 +4066,12 @@ function MaChat({data,name,me,msgs,setMsgs,toast,brett,brettAck,setBrettAck}){
 }
 
 // ---------- MA · ANTRÄGE (+ entrée Kraftstoff v2 — module P3) ----------
-function MaAntraege({antraege,name,setModal,me,data,toast,setLnState}){
+function MaAntraege({antraege,name,setModal,me,data,toast,setLnState,oeffne}){
   const[bereich,setBereich]=useState(null); // null | "kraftstoff" | "ln" — monte le module v2
   const meine=antraege.filter(a=>a.name===name).sort((a,b)=>b.erstellt.localeCompare(a.erstellt));
   const sakra=istSakra(data,name); // Bereich LN visible seulement pour un Sakra
+  // Notification LN/Kraftstoff cliquée (ziel.bereich) → ouvre directement le Fall.
+  useEffect(()=>{if(oeffne&&oeffne.bereich)setBereich(oeffne.bereich);},[oeffne]);
   // Resync de l'état React legacy après une écriture du module (clé state:ln partagée avec la vue v1).
   const lnSync=async()=>{if(setLnState)setLnState(await sGet("state:ln",{}));};
   if(bereich==="kraftstoff")
