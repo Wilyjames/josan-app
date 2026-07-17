@@ -68,3 +68,11 @@ Autres décisions actées :
 « celui qui s occuppe du material doit avoir acces au wochenplannung parceque son travail ne commence que quand le EZP a planifier un material.. »
 
 « le materiel s ajoute par jour de baustelle meme si le baustelle s etend sur plusieurs jours le Einsatzleiter doit pouvoir planifier le materiel jour apres jour..pas de planification regroupée »
+
+« je t ai dit que le LN bearbeiter doit avoir l information du Ansprechspartner avec son numero et son mail. il doit pouvoir avoir ces infos pour pourvoir les contacter aussi si le LN est manquant » [→ le champ Ansprechpartner doit capturer NOM + TÉLÉPHONE + MAIL, et le LN-Manager doit les voir et les contacter, notamment si le LN est manquant]
+
+« je t ai dit que chaque baustellebox doit avoir un LN zugeordnet et un lN comme un Rechnung peuvent avoir un leistungszeitraum. si le ln est sur un zeitraum le leistungsnachweis manager doit pouvoir accepter le vorschag ou le zuordnen manuellement » [→ un LN (comme un Rechnung) peut porter sur un LEISTUNGSZEITRAUM (période de plusieurs jours) ; chaque Baustellenbox a UN LN zugeordnet ; l'app propose un Vorschlag sur la période, le LN-Manager accepte OU zuordnet manuellement]
+
+« fuhrpark est un profil a lui tt seul il ne doit pas etre melanger a krafstoff...il doit avoir son profil » [→ SÉPARER en deux profils DISTINCTS : « Kraftstoff » et « Fuhrpark ». Ne plus jamais les fusionner.]
+
+« et ses menus doivent etre ultra detaillé pas contracté en 1 petit menu » [→ le profil Fuhrpark (et les profils en général) doit avoir une navigation RICHE et DÉTAILLÉE : plusieurs sections/sous-menus explicites, pas tout compressé dans un seul petit menu]
