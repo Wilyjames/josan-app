@@ -21,7 +21,7 @@ import { queryClient } from "../data/queryClient.js";
 import { NotificationBell, PushOptIn } from "../modules/notifications/index.js";
 import { useBestaetigung, useUnbestaetigt, SchichtBestaetigung, GanzeWocheLeiste, UnbestaetigtBoard, seedeDemoBestaetigung, bestaetigungRepository } from "../modules/bestaetigung/index.js";
 import { KraftstoffBereich, KraftstoffLeitstand, MitAutoRecap, useLeitstand, useLeitstandBadge, seedeDemoKraftstoff, wocheDynamisch, besondereFahrten, schichtTag } from "../modules/kraftstoff/index.js";
-import { SakraLnBereich, seedeDemoLn, istSakra } from "../modules/ln/index.js";
+import { SakraLnBereich, LnManagementView, seedeDemoLn, seedeDemoLnManagement, istSakra } from "../modules/ln/index.js";
 import { FuhrparkBereich } from "../modules/fuhrpark/index.js";
 import { parseWorkbook, exportWorkbook, parseRegister, exportBaukastenExcel } from "../lib/excel.js";
 import { AUSGABE_TYPEN, FIN_DEF, normFin, KM_EINHEIT, KM_KAT, isRegStorno, buildGeld, calcFuelWeek, kostenmodellRechnen } from "../lib/geld.js";
@@ -425,7 +425,8 @@ export default function App({account,onSignOut}={}){
     seedeDemoKraftstoff(d.weeks);
     // P4 : LN du Sakra (angefordert/eingereicht/abgelehnt) — merge dans state:ln
     // et resync React (une seule clé partagée par la vue v1 et le module).
-    setLnStateS(seedeDemoLn(d.weeks,S.ln||{}));
+    // + LN-Management : re-Zuordnung + Verlauf « qui a fait quoi ».
+    setLnStateS(seedeDemoLnManagement(d.weeks,seedeDemoLn(d.weeks,S.ln||{})));
   },[account,data]);
 
   useEffect(()=>{if(DEMO){setLoaded(true);return;}(async()=>{
@@ -593,7 +594,7 @@ export default function App({account,onSignOut}={}){
     setDispoProfiles(S.dispoprofiles||{});setDispoMsgs(S.dispomsgs||[]);setShowroom(S.showroom||[]);
     seedeDemoBestaetigung(d.weeks[d.weeks.length>1?1:0]); // 4 états de Bestätigung visibles
     seedeDemoKraftstoff(d.weeks); // P3 : Anfragen Kraftstoff + Fuhrpark + saldo
-    setLnState(seedeDemoLn(d.weeks,S.ln||{})); // P4 : LN Sakra (angefordert/eingereicht/abgelehnt)
+    setLnState(seedeDemoLnManagement(d.weeks,seedeDemoLn(d.weeks,S.ln||{}))); // P4 : LN Sakra + LN-Management (re-Zuordnung, Verlauf)
     toast("Demo geladen — alle Rollen & Szenarien aktiv (Rollen-PINs 1111–7777, Master 2026)");};
 
   if(!loaded)return<div className="boot"><style>{css}</style><div className="boot-in"><span className="dot"/>Josan Einsatzplanung lädt …</div></div>;
@@ -896,7 +897,9 @@ function Dispo(props){
         {view==="lohnmonat"&&<LohnMonatView {...props}/>}
         {view==="loehne"&&<LohnSaetzeView {...props}/>}
         {view==="finanzen"&&<FinanzenView {...props}/>}
-        {view==="ln"&&<LNView {...props} week={week} drole={drole}/>}
+        {view==="ln"&&<LnManagementView {...props} week={week} wi={wi} drole={drole}
+          akteur={DROLE_LABEL[drole]||"LN-Management"}
+          klassisch={<LNView {...props} week={week} drole={drole}/>}/>}
         {view==="speicher"&&<SpeicherView {...props}/>}
         {view==="stamm"&&<Stammdaten {...props} onExport={props.onExport} onImport={props.onImport}/>}
         {view==="konto"&&<KontoView account={props.account} drole={drole} data={data} toast={props.toast} demoOn={props.demoOn}

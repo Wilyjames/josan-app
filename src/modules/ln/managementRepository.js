@@ -1,0 +1,273 @@
+// ============================================================
+//  Repository LN-Management (PLAN-V2 §2.4 / §7 P4, cahier §13/§14).
+//  Actions du LN-Manager sur le rec v1 de state:ln (rétrocompatible) :
+//    akzeptieren / ablehnen(grund+note) / neuZuordnen / erhalten /
+//    dateiLoeschen  — + un event_log KV « qui a fait quoi » (Wortlaut).
+//
+//  Le haken LN/RE (week.blocks[bi].days[d].ln/.re) N'est PAS écrit ici :
+//  il vit dans le plan (React/updateWeek) — le hook s'en charge, exactement
+//  comme le LNView v1. Ici : les recs state:ln + l'event_log + les RPC P4
+//  best-effort (tant que le mapping clé KV ↔ ln_id n'est pas câblé).
+//
+//  Backends :
+//    'kv'     → state:ln (format v1 strict) + state:eventlog (append-only).
+//    'tables' → RPC P4 (ln_pruefen / ln_neu_zuordnen) EN PLUS, best-effort.
+//  Mode DÉMO : backend 'kv' en mémoire — le banc de recette exerce le code réel.
+// ============================================================
+import { sGet, sSet, DEMO } from "../../lib/storage.js";
+import { queryClient } from "../../data/queryClient.js";
+import { LN_KEY } from "./repository.js";
+import { grundLabel } from "./management.js";
+
+export const EVENTLOG_KEY = "state:eventlog";       // Verlauf global (§2.9)
+export const LN_ESKALATION_SCHWELLE = 2;            // seuil escalade (décision actée, app_config)
+const EVENTLOG_MAX = 500;                           // borne de rétention KV
+
+const rid = () =>
+  (typeof crypto !== "undefined" && crypto.randomUUID)
+    ? crypto.randomUUID()
+    : "rid-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
+
+async function sb() {
+  const m = await import("../../supabase.js");
+  return m.supabase;
+}
+function tablesAktiv() {
+  if (DEMO) return false;
+  try {
+    return typeof localStorage !== "undefined" && localStorage.getItem("v2:read_from") === "tables";
+  } catch { return false; }
+}
+
+// ============================================================
+//  Event log KV — colonne vertébrale « qui a fait quoi » (§2.9). Lecture
+//  réservée (côté UI) à Administrator / GF / Teamleiter.
+// ============================================================
+export async function logEreignis({ aktion, akteur, domaene = "ln", ref = null, details = null, demo = false }) {
+  const log = await sGet(EVENTLOG_KEY, []);
+  const ev = {
+    id: rid(), ts: new Date().toISOString(),
+    domaene, aktion, akteur: akteur || "LN-Management",
+    ref, details, demo: !!demo,
+  };
+  const neu = [...(Array.isArray(log) ? log : []), ev].slice(-EVENTLOG_MAX);
+  await sSet(EVENTLOG_KEY, neu);
+  try { queryClient.invalidateQueries({ queryKey: ["eventlog"] }); } catch { /* hors React */ }
+  return ev;
+}
+
+/** Verlauf le plus récent d'abord ; filtrable par domaine. */
+export async function verlaufListe(domaene = null) {
+  const log = await sGet(EVENTLOG_KEY, []);
+  const arr = (Array.isArray(log) ? log : []).slice().reverse();
+  return domaene ? arr.filter((e) => e.domaene === domaene) : arr;
+}
+
+// ============================================================
+//  Écriture des recs state:ln (format v1 strict)
+// ============================================================
+async function setRec(key, rec) {
+  const ln = await sGet(LN_KEY, {});
+  const neu = { ...ln, [key]: rec };
+  await sSet(LN_KEY, neu);
+  return neu;
+}
+
+// ---- RPC P4 best-effort (skip tant que l'id table n'est pas mappé) ----
+async function rpcPruefen({ lnId, akzeptiert, grundId, note }) {
+  if (!lnId) { console.warn("[ln-mgmt] RPC ln_pruefen übersprungen — ln_id fehlt"); return null; }
+  const supabase = await sb();
+  const { data, error } = await supabase.rpc("ln_pruefen", {
+    p_ln_id: lnId, p_akzeptiert: !!akzeptiert, p_grund_id: grundId || null,
+    p_note: note || null, p_request_id: rid(),
+  });
+  if (error) throw new Error("ln_pruefen: " + error.message);
+  return data;
+}
+
+// ============================================================
+//  Façade LN-Management
+// ============================================================
+export const lnManagementRepository = {
+  async list() { return sGet(LN_KEY, {}); },
+
+  /** Akzeptieren : coche le LN (le haken est posé par le hook via updateWeek).
+   *  Écrit le rec v1 'geprueft' — le LNView v1 le relit à l'identique. */
+  async akzeptieren({ key, rec, akteur, baustelle, wer }) {
+    if (tablesAktiv())
+      await rpcPruefen({ lnId: rec && rec.lnId, akzeptiert: true }).catch((e) => console.error("[ln-mgmt] RPC", e));
+    const neuRec = {
+      ...(rec && rec.st !== "excel" ? rec : {}),
+      st: "geprueft",
+      pruefer: akteur || "LN-Management",
+      pruefTs: new Date().toISOString(),
+    };
+    delete neuRec.verdachtFalschZugeordnet;
+    const ln = await setRec(key, neuRec);
+    await logEreignis({ aktion: "ln_akzeptiert", akteur, ref: key, details: { baustelle, wer } });
+    return { ln, rec: neuRec };
+  },
+
+  /** Ablehnen avec motif standardisé + note libre → le Sakra est sommé de
+   *  corriger. Compte les rejets ; escalade Teamleiter à partir du 2ᵉ. */
+  async ablehnen({ key, rec, grundId, note, akteur, baustelle, wer }) {
+    if (tablesAktiv())
+      await rpcPruefen({ lnId: rec && rec.lnId, akzeptiert: false, grundId, note }).catch((e) => console.error("[ln-mgmt] RPC", e));
+    const anzahl = ((rec && rec.anzahlAblehnungen) || 0) + 1;
+    const neuRec = {
+      ...(rec && rec.st !== "excel" ? rec : {}),
+      st: "abgelehnt",
+      motiv: grundLabel(grundId),
+      grundId: grundId || "",
+      note: note || "",
+      anzahlAblehnungen: anzahl,
+      pruefer: akteur || "LN-Management",
+      pruefTs: new Date().toISOString(),
+    };
+    delete neuRec.verdachtFalschZugeordnet;
+    const ln = await setRec(key, neuRec);
+    const eskalation = anzahl >= LN_ESKALATION_SCHWELLE;
+    await logEreignis({ aktion: "ln_abgelehnt", akteur, ref: key, details: { baustelle, wer, grundId, note, anzahl, eskalation } });
+    return { ln, rec: neuRec, eskalation, anzahl };
+  },
+
+  /** Re-Zuordnung : un LN juste mais mal affecté est déplacé vers le bon
+   *  Baustellen-Tag. Le statut redevient « à prüfen » (le nouveau haken sera
+   *  posé après acceptation) ; l'ancien haken est retiré par le hook. */
+  async neuZuordnen({ vonKey, zielKey, rec, akteur, vonBaustelle, zielBaustelle }) {
+    if (vonKey === zielKey) return { ln: await sGet(LN_KEY, {}), rec, unveraendert: true };
+    const ln = await sGet(LN_KEY, {});
+    const neu = { ...ln };
+    const moved = {
+      ...(rec || {}),
+      st: rec && ["digital", "whatsapp"].includes(rec.st) ? rec.st : "hochgeladen",
+      pruefer: undefined, pruefTs: undefined,
+      umgehaengtVon: vonKey, umgehaengtVonBaustelle: vonBaustelle || "",
+      umgehaengtAm: new Date().toISOString(),
+    };
+    delete moved.verdachtFalschZugeordnet;
+    delete neu[vonKey];
+    neu[zielKey] = moved;
+    await sSet(LN_KEY, neu);
+    await logEreignis({
+      aktion: "ln_neu_zugeordnet", akteur, ref: zielKey,
+      details: { vonKey, zielKey, vonBaustelle, zielBaustelle },
+    });
+    return { ln: neu, rec: moved };
+  },
+
+  /** « per WhatsApp / analog erhalten » : LN reçu hors app → rec 'whatsapp',
+   *  le haken est posé par le hook (comme LNView v1). */
+  async alsErhalten({ key, rec, akteur, baustelle, wer }) {
+    const neuRec = {
+      ...(rec && rec.st !== "excel" ? rec : {}),
+      st: "whatsapp", wer: (rec && rec.wer) || wer || "",
+      pruefer: akteur || "LN-Management", ts: new Date().toISOString(),
+    };
+    const ln = await setRec(key, neuRec);
+    await logEreignis({ aktion: "ln_erhalten", akteur, ref: key, details: { baustelle, wer } });
+    return { ln, rec: neuRec };
+  },
+
+  /** Gestion des fichiers reçus (Wortlaut) : bearbeiten & löschen. Supprime le
+   *  fichier, garde les métadonnées (statut/nom/Nachweis) — miroir SpeicherView. */
+  async dateiLoeschen({ key, rec, akteur, baustelle, art = "ln" }) {
+    if (rec && rec.fileId) { try { await sSet("file:" + rec.fileId, null); } catch { /* déjà libéré */ } }
+    const neuRec = { ...(rec || {}), fileId: null, freigegeben: true, freiTs: new Date().toISOString() };
+    const ln = await setRec(key, neuRec);
+    await logEreignis({ aktion: "datei_geloescht", akteur, ref: key, details: { baustelle, art } });
+    return { ln, rec: neuRec };
+  },
+
+  /** Löschen d'un fichier Tankbeleg transmis (le beleg reste, sans fichier). */
+  async tankbelegDateiLoeschen({ belegId, dateiId, akteur }) {
+    if (dateiId) { try { await sSet("file:" + dateiId, null); } catch { /* déjà libéré */ } }
+    await logEreignis({ aktion: "datei_geloescht", akteur, ref: belegId, details: { art: "tankbeleg" } });
+    return { ok: true };
+  },
+
+  logEreignis, verlaufListe,
+};
+
+// ============================================================
+//  Seed DÉMO — enrichit la recette du LN-Management (après seedeDemoLn) :
+//    · 1 LN « eingereicht » supplémentaire soupçonné mal zugeordnet
+//      (→ démonstration de la re-Zuordnung),
+//    · un event_log réaliste (akzeptiert / abgelehnt / neu_zugeordnet) pour
+//      que le Verlauf « qui a fait quoi » ne soit pas vide.
+//  Idempotent : merge par clé dans state:ln ; le Verlauf n'est semé qu'une fois.
+// ============================================================
+import { weekEinsaetze as _weekEinsaetze } from "../../lib/woche.js";
+import { statusWirkung as _statusWirkung, isSakraFn as _isSakraFn } from "../../lib/lohn.js";
+import { isX as _isX, slug as _slug } from "../../lib/format.js";
+import { weekIndexForDate } from "../../lib/woche.js";
+import { today0 } from "../../lib/dates.js";
+import { lnKey as _lnKey } from "./logic.js";
+
+export function seedeDemoLnManagement(weeks, basis = {}) {
+  const merged = { ...(basis || {}) };
+  if (!weeks || !weeks.length) return merged;
+
+  // Semaine « courante » (celle que le LN-Manager regarde) ; repli : la plus fournie.
+  let wi = -1;
+  try { wi = weekIndexForDate({ weeks }, today0()); } catch { wi = -1; }
+  if (wi < 0) {
+    let best = -1;
+    weeks.forEach((w, i) => { const n = (w.blocks || []).length; if (n > best) { best = n; wi = i; } });
+  }
+  const week = weeks[wi] || weeks[0];
+  const eins = _weekEinsaetze(week);
+  const now = new Date().toISOString();
+
+  // Candidat re-Zuordnung : un Baustellen-Tag zählend, avec Sakra, sans rec ni
+  // haken → on y pose un LN « reçu mais peut-être mal affecté ».
+  let ziel = null;
+  (week.blocks || []).some((b, bi) => {
+    for (let d = 0; d < 7; d++) {
+      const D = (b.days && b.days[d]) || {};
+      if (!(D.uhrzeit || D.kunde || D.anr)) continue;
+      if (!_statusWirkung(D.status).zaehlt) continue;
+      if (_isX(D.ln)) continue;
+      const key = _lnKey(week.tag, bi, d);
+      if (merged[key]) continue;
+      const sak = eins.find((e) => e.block === bi && e.tag === d && _isSakraFn(e.funktion));
+      if (!sak) continue;
+      ziel = { key, baustelle: (b.titles && b.titles[d]) || "Baustelle", sakra: sak.name };
+      return true;
+    }
+    return false;
+  });
+  if (ziel) {
+    merged[ziel.key] = {
+      st: "hochgeladen", wer: ziel.sakra, fileId: null,
+      fname: `LN_${_slug(ziel.baustelle) || "baustelle"}.jpg`,
+      verdachtFalschZugeordnet: true, ts: now,
+    };
+  }
+
+  // Verlauf de démo (une seule fois) — « qui a fait quoi ».
+  seedVerlaufEinmal(now);
+
+  sSet(LN_KEY, merged);
+  try { queryClient.invalidateQueries({ queryKey: ["ln"] }); } catch { /* hors React */ }
+  return merged;
+}
+
+async function seedVerlaufEinmal(now) {
+  try {
+    const cur = await sGet(EVENTLOG_KEY, []);
+    if (Array.isArray(cur) && cur.some((e) => e.demo && e.domaene === "ln")) return; // déjà semé
+    const t = (minAgo) => new Date(Date.now() - minAgo * 60000).toISOString();
+    const demoEvents = [
+      { aktion: "ln_akzeptiert", ref: "demo", akteur: "LN-Management",
+        details: { baustelle: "Wörth Hafen", wer: "Daniel Hebinger" }, ts: t(180) },
+      { aktion: "ln_abgelehnt", ref: "demo", akteur: "LN-Management",
+        details: { baustelle: "Kaiserslautern Hbf", wer: "Franck Nami", grundId: "unleserlich", anzahl: 1 }, ts: t(95) },
+      { aktion: "ln_neu_zugeordnet", ref: "demo", akteur: "LN-Management",
+        details: { vonBaustelle: "Speyer Bf", zielBaustelle: "Mannheim Rbf" }, ts: t(40) },
+    ].map((e) => ({ id: rid(), domaene: "ln", demo: true, ...e }));
+    const neu = [...(Array.isArray(cur) ? cur : []), ...demoEvents].slice(-EVENTLOG_MAX);
+    await sSet(EVENTLOG_KEY, neu);
+    try { queryClient.invalidateQueries({ queryKey: ["eventlog"] }); } catch { /* hors React */ }
+  } catch (e) { console.warn("[ln-mgmt] seed verlauf", e); }
+}

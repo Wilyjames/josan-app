@@ -10,8 +10,19 @@ import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
 import { prepFile, saveFile } from "../../lib/files.js";
 import { uid } from "../../lib/format.js";
+import { sGet } from "../../lib/storage.js";
+import { maByName } from "../../lib/lohn.js";
+import { dateLabel, DAYS } from "../../lib/dates.js";
+import { tt, ttFor } from "../../i18n.js";
+import { notificationsRepository } from "../notifications/repository.js";
+import { FUELREQ_KEY } from "../kraftstoff/repository.js";
 import { lnRepository } from "./repository.js";
 import { lnEintraege, lnBilanz, istSakra } from "./logic.js";
+import {
+  lnManagementListe, arbeitsliste, pruefliste, mgmtBilanz, sakraQualitaet,
+  tankbelegDateien, grundLabel,
+} from "./management.js";
+import { lnManagementRepository, logEreignis } from "./managementRepository.js";
 
 export function useSakraLn(data, name, { onSync } = {}) {
   const q = useQuery({
@@ -62,4 +73,191 @@ export function useSakraLn(data, name, { onSync } = {}) {
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [q.isLoading, eintraege, data, name]);
+}
+
+// ============================================================
+//  Hook LN-Management (Dispo) — orchestration des actions du LN-Manager
+//  au-dessus du repository. Les recs state:ln passent par le repository
+//  (+ event_log + RPC best-effort) ; le haken LN/RE du plan passe par
+//  `updateWeek` (React), exactement comme le LNView v1. La cloche du Sakra
+//  et les Mitteilungen réutilisent l'infra existante.
+//
+//  Paramètres React fournis par App : { lnState, setLnState, updateWeek,
+//    msgs, setMsgs, akteur, toast }.
+// ============================================================
+async function melde(n) {
+  try { await notificationsRepository.sende(n); }
+  catch (e) { console.warn("[ln-mgmt] notification", e); }
+}
+
+export function useLnManagement(data, week, wi, opts = {}) {
+  const { lnState = {}, setLnState, updateWeek, msgs = [], setMsgs, akteur = "LN-Management", toast } = opts;
+  const sd = data && data.stammdaten;
+
+  // Verlauf « qui a fait quoi » (event_log KV) + Tankbelege reçus (sidecar P3).
+  const verlaufQ = useQuery({ queryKey: ["eventlog", "ln"], queryFn: () => lnManagementRepository.verlaufListe("ln") });
+  const fuelreqQ = useQuery({ queryKey: ["ln", "fuelreq"], queryFn: () => sGet(FUELREQ_KEY, null) });
+
+  const liste = useMemo(() => lnManagementListe(week, lnState, sd),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [week, lnState, sd]);
+  const qualitaet = useMemo(() => sakraQualitaet(data, lnState),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [data, lnState]);
+  const tankbelege = useMemo(() => tankbelegDateien(fuelreqQ.data, sd),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [fuelreqQ.data, sd]);
+
+  // Refs pour garder des callbacks stables malgré le flux de props legacy.
+  const ref = useRef({});
+  ref.current = { lnState, setLnState, updateWeek, msgs, setMsgs, akteur, sd, wi };
+
+  return useMemo(() => {
+    const sakraId = (name) => { const m = maByName(ref.current.sd || { mitarbeiter: [] }, name); return m ? m.id : null; };
+    const sakraSprache = (name) => { const m = maByName(ref.current.sd || { mitarbeiter: [] }, name); return (m && m.sprache) || "de"; };
+    const sync = (ln) => { if (ref.current.setLnState) ref.current.setLnState(ln); };
+    const setHaken = (e, feld, on) => {
+      const { updateWeek: uw, wi: w } = ref.current;
+      if (uw) uw(w, (ww) => { ww.blocks[e.bi].days[e.d][feld] = on ? "X" : ""; });
+    };
+    const wo = (e, L) => `${e.title} · ${ttFor(L, DAYS[e.d])}${e.dd ? " " + dateLabel(e.dd) : ""}`;
+
+    // --- Notifications Sakra (cloche v2, routage strict ma:<id>) ---
+    const notifySakra = async (e, ok, motiv, note) => {
+      const id = sakraId(e.sakra || e.rec?.wer || e.team[0]);
+      if (!id) return;
+      const L = sakraSprache(e.sakra || e.rec?.wer || e.team[0]);
+      if (ok) {
+        await melde({ an: "ma:" + id, typ: "ln_akzeptiert", prioritaet: "info",
+          titel: ttFor(L, "Leistungsnachweis akzeptiert"),
+          text: `${ttFor(L, "Dein Leistungsnachweis wurde akzeptiert")} · ${wo(e, L)}`,
+          ziel: { tab: "antr", bereich: "ln" } });
+      } else {
+        await melde({ an: "ma:" + id, typ: "ln_abgelehnt", prioritaet: "wichtig",
+          titel: ttFor(L, "Leistungsnachweis abgelehnt"),
+          text: `${ttFor(L, "Dein Leistungsnachweis wurde abgelehnt")} · ${wo(e, L)}${motiv ? ": " + motiv : ""}${note ? " — „" + note + "“" : ""}`,
+          ziel: { tab: "antr", bereich: "ln" } });
+      }
+    };
+
+    // --- Message ciblé au Sakro/Team du chantier ohne LN (Mitteilungen) ---
+    const sendMitteilung = (e, text, topic = "ln") => {
+      const { msgs: M, setMsgs: setM, akteur: who } = ref.current;
+      if (!setM) return 0;
+      const ziele = e.sakra ? [e.sakra] : [...new Set(e.team)];
+      const now = new Date().toISOString();
+      const add = [];
+      ziele.forEach((n) => {
+        const m = maByName(ref.current.sd || { mitarbeiter: [] }, n);
+        if (!m) return;
+        const L = (m && m.sprache) || "de";
+        add.push({ id: uid(), maId: m.id, name: n, from: "dispo", von: who, topic,
+          text: text || `📄 ${ttFor(L, "LN fehlt")}: ${e.title} · ${e.dd ? dateLabel(e.dd) : ""} — ${ttFor(L, "bitte den Leistungsnachweis in der App hochladen. Danke!")}`,
+          ts: now, rd: true, rm: false });
+      });
+      if (add.length) setM([...(M || []), ...add]);
+      return add.length;
+    };
+
+    // ============ Actions ============
+    const akzeptieren = async (e) => {
+      const r = await lnManagementRepository.akzeptieren({ key: e.key, rec: e.rec, akteur: ref.current.akteur, baustelle: e.title, wer: e.sakra || (e.rec && e.rec.wer) });
+      setHaken(e, "ln", true);
+      sync(r.ln);
+      await notifySakra(e, true);
+      verlaufQ.refetch();
+      toast && toast(tt("LN akzeptiert — Haken auf der Baustelle gesetzt ✓"));
+    };
+
+    const ablehnen = async (e, grundId, note) => {
+      const r = await lnManagementRepository.ablehnen({ key: e.key, rec: e.rec, grundId, note, akteur: ref.current.akteur, baustelle: e.title, wer: e.sakra || (e.rec && e.rec.wer) });
+      setHaken(e, "ln", false);
+      sync(r.ln);
+      await notifySakra(e, false, grundLabel(grundId), note);
+      // Escalade Teamleiter à partir du 2ᵉ rejet — le rôle teamleiter arrive en
+      // P5 ; en attendant, fallback documenté vers GF (geschaeftsfuehrung).
+      // TODO(P5) : cibler an:"dispo:teamleiter" une fois le rôle créé.
+      if (r.eskalation)
+        await melde({ an: "dispo:chefin", typ: "ln_eskalation", prioritaet: "kritisch",
+          titel: `LN ${r.anzahl}× abgelehnt — Eskalation`,
+          text: `${e.title} · ${e.sakra || "?"} — ${r.anzahl} Ablehnungen. Bitte prüfen.`,
+          ziel: { view: "ln" } });
+      verlaufQ.refetch();
+      toast && toast(tt("Abgelehnt — Sakra informiert, bitte korrigieren"));
+    };
+
+    const neuZuordnen = async (e, ziel) => {
+      const r = await lnManagementRepository.neuZuordnen({ vonKey: e.key, zielKey: ziel.key, rec: e.rec, akteur: ref.current.akteur, vonBaustelle: e.title, zielBaustelle: ziel.title });
+      if (r.unveraendert) return;
+      setHaken(e, "ln", false); // l'ancien Tag n'a plus le LN
+      sync(r.ln);
+      verlaufQ.refetch();
+      toast && toast(`${tt("LN neu zugeordnet")} → ${ziel.title}`);
+    };
+
+    const alsErhalten = async (e) => {
+      const r = await lnManagementRepository.alsErhalten({ key: e.key, rec: e.rec, akteur: ref.current.akteur, baustelle: e.title, wer: e.sakra });
+      setHaken(e, "ln", true);
+      sync(r.ln);
+      await notifySakra(e, true);
+      verlaufQ.refetch();
+      toast && toast(tt("LN als erhalten markiert — Haken gesetzt ✓"));
+    };
+
+    const reSetzen = async (e, on = true) => {
+      setHaken(e, "re", on);
+      await logEreignis({ aktion: "re_gesetzt", akteur: ref.current.akteur, ref: e.key, details: { baustelle: e.title, on } });
+      verlaufQ.refetch();
+      toast && toast(on ? tt("RE gesetzt ✓") : tt("RE entfernt"));
+    };
+
+    const sakraAnschreiben = async (e, text) => {
+      const n = sendMitteilung(e, text);
+      if (!n) { toast && toast(tt("Kein Mitarbeiter gefunden"), "warn"); return 0; }
+      await logEreignis({ aktion: "sakra_angeschrieben", akteur: ref.current.akteur, ref: e.key, details: { baustelle: e.title, sakra: e.sakra || null } });
+      verlaufQ.refetch();
+      toast && toast(`${tt("Nachricht gesendet an")} ${e.sakra || (n + " " + tt("Teammitglieder"))}`);
+      return n;
+    };
+
+    const anmahnen = async () => {
+      const offen = arbeitsliste(liste).filter((e) => e.needsLn);
+      let total = 0;
+      for (const e of offen) total += sendMitteilung(e);
+      if (total) {
+        await logEreignis({ aktion: "sakra_angeschrieben", akteur: ref.current.akteur, ref: "sammel", details: { anzahl: total } });
+        verlaufQ.refetch();
+      }
+      toast && toast(total ? `${total} ${tt("Erinnerung(en) gesendet")}` : tt("Nichts anzumahnen"), total ? undefined : "warn");
+      return total;
+    };
+
+    const dateiLoeschen = async (e) => {
+      const r = await lnManagementRepository.dateiLoeschen({ key: e.key, rec: e.rec, akteur: ref.current.akteur, baustelle: e.title });
+      sync(r.ln);
+      verlaufQ.refetch();
+      toast && toast(tt("Datei gelöscht — Nachweis bleibt erhalten"));
+    };
+
+    const tankbelegDateiLoeschen = async (b) => {
+      await lnManagementRepository.tankbelegDateiLoeschen({ belegId: b.belegId, dateiId: b.dateiId, akteur: ref.current.akteur });
+      fuelreqQ.refetch();
+      verlaufQ.refetch();
+      toast && toast(tt("Tankbeleg-Datei gelöscht"));
+    };
+
+    return {
+      liste,
+      arbeit: arbeitsliste(liste),
+      pruef: pruefliste(liste),
+      bilanz: mgmtBilanz(liste),
+      qualitaet,
+      tankbelege,
+      verlauf: verlaufQ.data || [],
+      laedt: verlaufQ.isLoading,
+      akzeptieren, ablehnen, neuZuordnen, alsErhalten, reSetzen,
+      sakraAnschreiben, anmahnen, dateiLoeschen, tankbelegDateiLoeschen,
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [liste, qualitaet, tankbelege, verlaufQ.data, verlaufQ.isLoading]);
 }

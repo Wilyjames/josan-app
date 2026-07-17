@@ -1803,6 +1803,36 @@ img,svg,canvas,video{max-width:100%;height:auto}
 [data-theme=dark] .kfs-dot i{background:#1B222D;color:#93A0AF}
 [data-theme=dark] .kfs-bar{background:#232C39}
 
+/* ---------- P4 · LN-Management (file ohne LN/RE, Prüfung, Ansprechpartner, Re-Zuordnung, Verlauf) ---------- */
+.wchip.green{background:${C.greenSoft};color:${C.green}}
+.ln-mgmt{display:flex;flex-direction:column;gap:12px}
+.ln-card{background:#fff;border:1px solid ${C.line};border-left:4px solid ${C.slate2};border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;box-shadow:var(--sh)}
+.ln-card-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ln-card-tag{font-size:11px;font-weight:800;color:${C.slate2};white-space:nowrap}
+.ln-card-t{font-size:14px}
+.ln-card-g{font-size:12px;color:${C.slate};font-style:italic}
+.ln-card-z{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:${C.body}}
+.ln-sakra{font-weight:700;display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ln-contact{display:inline-flex;gap:10px;flex-wrap:wrap;margin-left:6px}
+.ln-contact a{font-size:12px}
+.ln-abl{background:${C.redSoft};border:1px solid #F0C9C9;border-radius:10px;padding:8px 11px;font-size:12px;color:${C.red};font-weight:700}
+.ln-card-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:2px}
+.ln-panel{background:${C.lineSoft};border:1px solid ${C.line};border-radius:11px;padding:10px;display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.ln-panel-t{font-size:12.5px;font-weight:800;color:${C.ink}}
+.ln-panel .inp{width:100%}
+.btn-mini{border:none;border-radius:9px;padding:7px 13px;font-size:12.5px;font-weight:800;cursor:pointer;background:${C.ink};color:#fff}
+.btn-mini:disabled{opacity:.4;cursor:not-allowed}
+.btn-mini.green{background:${C.green}}
+.btn-mini.red{background:${C.red}}
+.ln-h4{margin:14px 0 6px;font-size:12px;letter-spacing:.5px;color:${C.slate}}
+.ln-verlauf{display:flex;flex-direction:column;gap:2px}
+.ln-vrow{display:flex;align-items:center;gap:10px;padding:8px 2px;border-bottom:1px solid ${C.lineSoft};font-size:13px}
+.seg2.wrap{flex-wrap:wrap}
+[data-theme=dark] .ln-card{background:#151B24;border-color:#232C39}
+[data-theme=dark] .ln-panel{background:#1B222D;border-color:#2E3947}
+[data-theme=dark] .ln-card-t,[data-theme=dark] .ln-panel-t{color:#D8DFE9}
+[data-theme=dark] .ln-vrow{border-color:#232C39}
+
 /* ---------- P3 · Kraftstoff-Leitstand (gestionnaire : file, Prüfung, saldi, Bericht) ---------- */
 .kf-lt{display:flex;flex-direction:column;gap:12px}
 .seg2 .seg-badge{display:inline-flex;align-items:center;justify-content:center;min-width:17px;height:17px;margin-left:6px;padding:0 4px;border-radius:999px;background:${C.red};color:#fff;font-size:10px;font-weight:900;font-style:normal;vertical-align:1px}
