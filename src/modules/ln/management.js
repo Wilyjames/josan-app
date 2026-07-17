@@ -133,6 +133,10 @@ export function lnManagementListe(week, lnState = {}, sd = null) {
         sakraMail: (sakM && sakM.email) || "",
         ap: parseAnsprechpartner(D.ap) || boxAp,
         rec,
+        // Provenance du LN (Wortlaut §92 : 3 sources — Sakra / Mitarbeiter /
+        // upload direct par le LN-Manager). Vide tant qu'aucun LN n'est arrivé
+        // (angefordert). Un rec v1 sans champ `quelle` = fourni par le Sakra.
+        quelle: rec ? (rec.quelle || "sakra") : "",
         fileId: (rec && rec.fileId) || null,
         fname: (rec && rec.fname) || "",
         lnId: (rec && rec.lnId) || null,
@@ -203,11 +207,15 @@ function boxStatus(week, bi, zaehlendTage, aktiveTage, lnState) {
   const b = week.blocks[bi];
   const boxRec = lnState[boxKey(week.tag, bi)] || null;
   const alleGecoched = zaehlendTage.length > 0 && zaehlendTage.every((d) => isX((b.days[d] || {}).ln));
-  if ((boxRec && boxRec.bestaetigt) || alleGecoched) return { lnStatus: "akzeptiert", boxRec };
+  if ((boxRec && boxRec.bestaetigt) || alleGecoched)
+    return { lnStatus: "akzeptiert", boxRec, quelle: (boxRec && boxRec.quelle) || "" };
   const recs = aktiveTage.map((d) => lnState[lnKey(week.tag, bi, d)]).filter(Boolean);
-  if (recs.some((r) => mapStatus(r) === "eingereicht")) return { lnStatus: "eingereicht", boxRec };
-  if (recs.some((r) => r.st === "abgelehnt")) return { lnStatus: "abgelehnt", boxRec };
-  return { lnStatus: "angefordert", boxRec };
+  // Provenance du LN de la box = celle du rec porteur du statut (§92 : 3 sources).
+  const eing = recs.find((r) => mapStatus(r) === "eingereicht");
+  if (eing) return { lnStatus: "eingereicht", boxRec, quelle: eing.quelle || "sakra" };
+  const abg = recs.find((r) => r.st === "abgelehnt");
+  if (abg) return { lnStatus: "abgelehnt", boxRec, quelle: abg.quelle || "sakra" };
+  return { lnStatus: "angefordert", boxRec, quelle: "" };
 }
 
 /** Baustellenboxen d'une semaine (un bloc = une box). Chaque box porte SON
@@ -246,7 +254,7 @@ export function lnBaustellenboxen(week, lnState = {}, sd = null) {
     let ap = null;
     for (const d of aktiveTage) { const parsed = parseAnsprechpartner((b.days[d] || {}).ap); if (parsed) { ap = parsed; break; } }
 
-    const { lnStatus, boxRec } = boxStatus(week, bi, zaehlendTage, aktiveTage, lnState);
+    const { lnStatus, boxRec, quelle } = boxStatus(week, bi, zaehlendTage, aktiveTage, lnState);
     const zaehlt = zaehlendTage.length > 0;
     const reFlag = zaehlt && zaehlendTage.every((d) => isX((b.days[d] || {}).re));
 
@@ -273,7 +281,7 @@ export function lnBaustellenboxen(week, lnState = {}, sd = null) {
       sakra: sak ? sak.name : "",
       sakraTel: (sakM && sakM.tel) || (sak && sak.tel) || "",
       sakraMail: (sakM && sakM.email) || "",
-      ap, boxRec, lnStatus, reFlag, zaehlt,
+      ap, boxRec, lnStatus, quelle, reFlag, zaehlt,
       needsLn: zaehlt && lnStatus !== "akzeptiert",
       needsRe: zaehlt && !reFlag,
       zuordnungTyp: (boxRec && boxRec.typ) || (lnStatus === "akzeptiert" ? "manuell" : "vorschlag"),

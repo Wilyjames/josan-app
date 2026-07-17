@@ -16,7 +16,7 @@ import { tt } from "../../../i18n.js";
 import { C } from "../../../styles.js";
 import { DAYS_S, dateLabel } from "../../../lib/dates.js";
 import { getFile, downloadDataUrl } from "../../../lib/files.js";
-import { LN_STATUS_META } from "../logic.js";
+import { LN_STATUS_META, quelleMeta } from "../logic.js";
 import {
   ABLEHNUNG_GRUENDE, reZuordnungZiele, telHref, mailHref, verlaufMeta, grundLabel,
   wochenTage, boxenImZeitraum, kaestenDerWoche, tankbelegeProKasten,
@@ -42,6 +42,15 @@ function Kpi({ l, v, c }) {
   return (<div className="kpi"><div className="ka" style={{ background: c || C.ink }} />
     <div className="kpi-row"><div className="kv" style={{ color: c || C.ink }}>{v}</div></div>
     <div className="kl">{tt(l)}</div></div>);
+}
+// Provenance d'un LN (Wortlaut §92 : 3 sources — Sakra, Mitarbeiter, ou upload
+// direct par le LN-Manager). Affichée dès qu'un LN est arrivé (rien à montrer
+// tant qu'il est seulement « angefordert »).
+function QuelleChip({ quelle }) {
+  if (!quelle) return null;
+  const m = quelleMeta(quelle);
+  return <span className="wchip" style={{ background: C.primPale, color: C.prim }}
+    title={tt("Herkunft des Leistungsnachweises")}>{tt("Quelle")}: {m.ic} {tt(m.label)}</span>;
 }
 function ContactActions({ tel, mail }) {
   if (!tel && !mail) return null;
@@ -174,6 +183,7 @@ export default function LnManagementView(props) {
           <span className="ln-card-tag">{tt(DAYS_S[e.d])} {e.dd ? dateLabel(e.dd) : ""}</span>
           <b className="ln-card-t">🛠 {e.title}</b>
           <span className={"wchip " + chip}>{meta.ic} {tt(meta.label)}</span>
+          <QuelleChip quelle={e.quelle} />
           <span className="grow" />
           {e.needsLn && <span className="wchip red">{tt("ohne LN")}</span>}
           {e.needsRe && <span className="wchip amber">{tt("ohne RE")}</span>}
@@ -297,6 +307,7 @@ export default function LnManagementView(props) {
           <span className="ln-card-tag">🗓 {zr}{!einTag ? ` · ${box.anzahlTage} ${tt("Tage")}` : ""}</span>
           <b className="ln-card-t">🛠 {box.title}</b>
           <span className={"wchip " + chip}>{meta.ic} {tt(meta.label)}</span>
+          <QuelleChip quelle={box.quelle} />
           <span className="grow" />
           {box.needsLn && <span className="wchip red">{tt("ohne LN")}</span>}
           {box.needsRe && <span className="wchip amber">{tt("ohne RE")}</span>}
