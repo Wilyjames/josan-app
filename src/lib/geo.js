@@ -1,0 +1,50 @@
+import { clean, slug } from "./format.js";
+import { sGet, sSet } from "./storage.js";
+
+// ---------- Geo: Distanz Startpunkt → Baustelle (OpenStreetMap) ----------
+export const GEO={};let GEO_LAST=0;
+export async function geoPause(){const w=Math.max(0,GEO_LAST+1100-Date.now());
+  if(w)await new Promise(r=>setTimeout(r,w));GEO_LAST=Date.now();}
+// Adresse « ferroviaire » vague → ne garde que le lieu (ville) pour un géocodage de repli
+export function simplifyAddr(s){return clean(s)
+  .replace(/\b(Bahnübergang|Hauptbahnhof|Güterbahnhof|Rangierbahnhof|Bahnbetriebswerk|Hafenbahn|Stellwerk|Bahnhof|Haltepunkt|BÜ|Hbf|Gbf|Rbf|Bf|Bw)\b\.?/gi," ")
+  .replace(/\bGleis\s*\d+\w*/gi," ").replace(/\bkm\s*[\d.,]+/gi," ")
+  .replace(/[·,]+/g," ").replace(/\s{2,}/g," ").trim();}
+export async function geocode(q){q=clean(q);if(!q)return null;
+  const key="geo:"+slug(q);
+  if(GEO[key]!==undefined)return GEO[key];
+  const st=await sGet(key,undefined);
+  if(st!==undefined&&st!==null){GEO[key]=st;return st;}
+  let p=null;
+  try{await geoPause();
+    const r=await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=de&q="+encodeURIComponent(q));
+    const j=await r.json();if(j&&j[0])p={lat:+j[0].lat,lon:+j[0].lon};}catch(e){}
+  if(!p){try{
+    const r=await fetch("https://photon.komoot.io/api/?limit=1&lang=de&q="+encodeURIComponent(q));
+    const j=await r.json();const f=j.features&&j.features[0];
+    if(f)p={lat:f.geometry.coordinates[1],lon:f.geometry.coordinates[0]};}catch(e){}}
+  if(!p){const simp=simplifyAddr(q);
+    if(simp&&simp.toLowerCase()!==q.toLowerCase()){try{await geoPause();
+      const r=await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=de&q="+encodeURIComponent(simp));
+      const j=await r.json();if(j&&j[0])p={lat:+j[0].lat,lon:+j[0].lon};}catch(e){}}}
+  GEO[key]=p;if(p)sSet(key,p);
+  return p;}
+export function hav(a,b){const R=6371,t=x=>x*Math.PI/180;
+  const dA=t(b.lat-a.lat),dO=t(b.lon-a.lon);
+  const h=Math.sin(dA/2)**2+Math.cos(t(a.lat))*Math.cos(t(b.lat))*Math.sin(dO/2)**2;
+  return 2*R*Math.asin(Math.sqrt(h));}
+export async function routeKm(a,b){
+  const key=`route:${a.lat.toFixed(4)},${a.lon.toFixed(4)}_${b.lat.toFixed(4)},${b.lon.toFixed(4)}`;
+  if(GEO[key]!==undefined)return GEO[key];
+  const st=await sGet(key,undefined);
+  if(st!==undefined&&st!==null){GEO[key]=st;return st;}
+  let km=null;
+  try{const r=await fetch(`https://router.project-osrm.org/route/v1/driving/${a.lon},${a.lat};${b.lon},${b.lat}?overview=false`);
+    const j=await r.json();if(j.routes&&j.routes[0])km=Math.round(j.routes[0].distance/100)/10;}catch(e){}
+  if(km==null)km=Math.round(hav(a,b)*1.3*10)/10;
+  GEO[key]=km;sSet(key,km);
+  return km;}
+export async function distanceKm(start,ziel){
+  const A=await geocode(start);if(!A)return null;
+  const B=await geocode(ziel);if(!B)return null;
+  return routeKm(A,B);}

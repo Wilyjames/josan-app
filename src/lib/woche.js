@@ -1,0 +1,104 @@
+import { clean, isX, splitUhrzeit, parseHM, slug } from "./format.js";
+import { revDate, dayDate, isoDay } from "./dates.js";
+import { netMinutes, statusWirkung, maByName, isSakraFn } from "./lohn.js";
+import { psaFor, safeFor } from "./psa.js";
+
+export const FUNKTIONEN=["100 SiPO","150 SA","175 SA W","200 ARB","225 ARB W","250 BE","275 MO LF","300 SAS","325 BÜP","350 HBÜP","375 HIBa","ATWS-BED","HFE","Helfer FA","SA-UV","Koordinator"];
+export const STATUS=["","Erfolgreich","Ausfallschicht bezahlt","Ausfallschicht unbezahlt","Storniert","Problem"];
+export const MAT_STATUS=["","auf Baustelle","bei Mitarbeiter","im Lager","in Rückgabe","defekt"];
+// ---------- Wochen-Serialisierung ----------
+export function packWeek(w){return {tag:w.tag,monday:revDate(w.monday)?.toISOString()||null,
+  blocks:w.blocks.map(b=>({a:b.addr||"",rn:b.rechnr||"",t:b.titles,
+    d:b.days.map(D=>[D.uhrzeit,D.kunde,D.anr,D.ln,D.lo,D.re,D.status,D.kritisch,D.tp||"",D.ap||""]),
+    p:b.pers.map(p=>p.perDay.map(x=>[x.funktion,x.gemeldet,x.abgerechnet,x.auto])),
+    m:b.mat.map(m=>[m.tag,m.name,m.menge,m.status,m.standort])}))};}
+export function unpackWeek(x){return {tag:x.tag,monday:x.monday,
+  blocks:(x.blocks||[]).map(b=>({addr:b.a||"",rechnr:b.rn||"",titles:b.t||Array(7).fill(""),
+    days:(b.d||[]).map(a=>({uhrzeit:a[0]||"",kunde:a[1]||"",anr:a[2]||"",ln:a[3]||"",lo:a[4]||"",re:a[5]||"",status:a[6]||"",kritisch:a[7]||"",tp:a[8]||"",ap:a[9]||""})),
+    pers:(b.p||[]).map(r=>({perDay:r.map(x=>({funktion:x[0]||"",gemeldet:x[1]||"",abgerechnet:x[2]||"",auto:x[3]||""}))})),
+    mat:(b.m||[]).map(a=>({tag:a[0],name:a[1],menge:a[2],status:a[3],standort:a[4]}))}))};}
+export function emptyBlock(){return {addr:"",rechnr:"",titles:Array(7).fill(""),
+  days:Array(7).fill(null).map(()=>({uhrzeit:"",kunde:"",anr:"",ln:"",lo:"",re:"",status:"",kritisch:"",tp:"",ap:""})),pers:[],mat:[]};}
+// ---------- Flatten & Compute (Name = ABGERECHNET ALS ueberall - Ausnahme: Doppelschicht = GEMELDET ALS) ----------
+export function weekEinsaetze(week){const out=[];if(!week)return out;
+  week.blocks.forEach((b,bi)=>{for(let d=0;d<7;d++){const D=b.days[d];
+    if(!(D.uhrzeit||D.kunde||D.anr||b.titles[d]))continue;
+    const[von,bis]=splitUhrzeit(D.uhrzeit);
+    b.pers.forEach((p,pi)=>{const pd=p.perDay[d];
+      const gm=clean(pd.gemeldet),ab=clean(pd.abgerechnet);
+      const name=ab||gm;if(!name)return;
+      out.push({id:`${week.tag}_${bi}_${d}_${pi}`,tag:d,name,gm,ab,funktion:pd.funktion,von,bis,
+        net:(von&&bis)?netMinutes(von,bis):0,baustelle:(b.titles[d]||b.titles.find(Boolean)||"—"),
+        kunde:D.kunde,anr:clean(D.anr),tp:D.tp||"",ap:D.ap||"",auto:isX(pd.auto),ln:isX(D.ln),lo:isX(D.lo),re:isX(D.re),
+        status:D.status,kritisch:clean(D.kritisch).toUpperCase()==="JA",block:bi,pi,uhrzeit:D.uhrzeit,
+        wirk:statusWirkung(D.status)});});}});
+  return out;}
+export function blockDays(week){const out=[];if(!week)return out;
+  week.blocks.forEach((b,bi)=>{for(let d=0;d<7;d++){const D=b.days[d];
+    if(D.uhrzeit||D.kunde||D.anr)out.push({tag:d,name:(b.titles[d]||b.titles.find(Boolean)||"—"),
+      uhrzeit:D.uhrzeit,kunde:D.kunde,anr:D.anr,ln:isX(D.ln),lo:isX(D.lo),re:isX(D.re),
+      status:D.status,kritisch:clean(D.kritisch).toUpperCase()==="JA",block:bi});}});return out;}
+export function computeWeek(week,nameOf){const E0=weekEinsaetze(week),BD=blockDays(week);const perMA={},perFn={},status={};
+  const nm=nameOf||((e)=>e.name); // Standard: Gemeldet-first · Wochenbilanz-Tabellen: Abgerechnet-first (Ausnahme Doppelschicht)
+  const E=E0.filter(e=>e.wirk.zaehlt); // Storniert / Ausfall unbezahlt / Ausfall offen zählen nirgends
+  E.forEach(e=>{const n=nm(e);perMA[n]=perMA[n]||{count:0,net:0,fns:new Set()};perMA[n].count++;perMA[n].net+=e.net;
+    if(e.funktion){perMA[n].fns.add(e.funktion);perFn[e.funktion]=perFn[e.funktion]||{count:0,net:0};perFn[e.funktion].count++;perFn[e.funktion].net+=e.net;}});
+  BD.forEach(b=>{if(b.status)status[b.status]=(status[b.status]||0)+1;});
+  const dk={};E.forEach(e=>{if(!e.gm)return;const k=`${e.gm}|${e.tag}`;(dk[k]=dk[k]||[]).push(e);});
+  const doppel=Object.entries(dk).filter(([,l])=>l.length>1).map(([k,list])=>({name:k.split("|")[0],tag:+k.split("|")[1],list}));
+  const pend=BD.filter(b=>statusWirkung(b.status).pending);
+  return{schichten:E.length,net:E.reduce((s,e)=>s+e.net,0),bstTage:BD.length,maCount:new Set(E.map(e=>nm(e))).size,
+    perMA,perFn,status,kritisch:BD.filter(b=>b.kritisch).length,oLN:BD.filter(b=>!b.ln).length,oRE:BD.filter(b=>!b.re).length,doppel,pend};}
+export function allEinsaetze(data){return data.weeks.flatMap((w,wi)=>weekEinsaetze(w).map(e=>({...e,wi,monday:w.monday})));}
+export function weekIndexForDate(data,date){const t=date.getTime();
+  return data.weeks.findIndex(w=>{const m=revDate(w.monday);if(!m)return false;
+    return t>=m.getTime()&&t<m.getTime()+7*86400000;});}
+export function sakraOf(week,bi,d,sd,eins){
+  const list=(eins||weekEinsaetze(week)).filter(x=>x.block===bi&&x.tag===d&&isSakraFn(x.funktion));
+  if(!list.length)return null;const s=list[0];
+  const m=maByName(sd,s.name);return{name:s.name,tel:m?.tel||"",funktion:s.funktion};}
+
+// ---------- Ruhezeit-Radar (V11): < 11 h zwischen Schichtende und nächstem Beginn ----------
+export function ruheVerstoesse(data,fromD,toD){
+  const out=[];const byName={};
+  allEinsaetze(data).forEach(e=>{if(!e.wirk.zaehlt||!e.monday)return;
+    const d=dayDate(e.monday,e.tag);if(!d)return;
+    const a=parseHM(e.von||""),b=parseHM(e.bis||"");if(a==null||b==null)return;
+    const s=new Date(d.getTime()+a*60000);let en=new Date(d.getTime()+b*60000);
+    if(en<=s)en=new Date(en.getTime()+86400000);
+    (byName[e.name]=byName[e.name]||[]).push({s,en,e});});
+  Object.entries(byName).forEach(([n,list])=>{list.sort((x,y)=>x.s-y.s);
+    for(let i=1;i<list.length;i++){const gap=(list[i].s-list[i-1].en)/36e5;
+      if(gap>=0&&gap<11&&(!fromD||list[i].s>=fromD)&&(!toD||list[i].s<=toD))
+        out.push({name:n,gap,vonE:list[i-1].e,zuE:list[i].e});}});
+  return out;}
+
+// ---------- Abwesenheiten (Urlaub + Krankmeldung, genehmigt) ----------
+export function buildAbsences(antraege){const map=new Map();
+  antraege.filter(a=>(a.typ==="urlaub"||a.typ==="krank")&&a.status==="genehmigt"&&a.von).forEach(a=>{
+    const s=new Date(a.von),e=new Date(a.bis||a.von);
+    for(let d=new Date(s);d<=e;d.setDate(d.getDate()+1))map.set(`${a.name}|${isoDay(d)}`,a.typ==="krank"?"Krank":(a.art||"Abwesend"));});
+  return map;}
+export const isAbsent=(abs,name,date)=>date?abs.get(`${name}|${isoDay(date)}`):null;
+
+// ---------- ICS (mit Treffpunkt & Ansprechpartner) ----------
+export function nextShifts(data,name,now=new Date()){
+  return allEinsaetze(data).filter(e=>e.name===name&&e.monday&&e.wirk.zaehlt).map(e=>{
+    const d=dayDate(e.monday,e.tag);const[von]=splitUhrzeit(e.uhrzeit);const t=parseHM(von||"07:00");
+    const start=new Date(d);start.setHours(Math.floor(t/60),t%60,0,0);return{...e,start};})
+    .filter(e=>e.start>=new Date(now.getTime()-6*36e5)).sort((a,b)=>a.start-b.start);}
+export function icsStamp(d){const p=n=>String(n).padStart(2,"0");return`${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}T${p(d.getHours())}${p(d.getMinutes())}00`;}
+export function buildICS(name,data,hinweise){
+  const items=nextShifts(data,name,new Date(0));
+  let ics="BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Josan-Bahnbetrieb//Einsatzplanung//DE\r\n";
+  items.forEach((e,i)=>{const[von,bis]=splitUhrzeit(e.uhrzeit);const s=new Date(e.start);
+    const en=new Date(s);const tb=parseHM(bis||"16:00"),tv=parseHM(von||"07:00");
+    en.setHours(Math.floor(tb/60),tb%60,0,0);if(tb<=tv)en.setDate(en.getDate()+1);
+    const hw=hinweise[`${e.wi}_${e.block}`]||"";
+    const desc=[`Funktion: ${e.funktion}`,e.tp?`Treffpunkt: ${e.tp}`:"",e.ap?`Ansprechpartner: ${e.ap}`:"",
+      `Kunde: ${e.kunde||"-"}${e.anr?` · A-Nr. ${e.anr}`:""}`,hw?`HINWEIS: ${hw}`:"","",
+      "PSA:",...psaFor(data.stammdaten,e.funktion).map(x=>"• "+x),"","SICHERHEIT:",...safeFor(data.stammdaten,e.funktion).slice(0,4).map(x=>"• "+x)]
+      .filter(Boolean).join("\\n");
+    ics+=`BEGIN:VEVENT\r\nUID:josan-${slug(name)}-${i}@josan\r\nDTSTAMP:${icsStamp(new Date())}\r\nDTSTART:${icsStamp(s)}\r\nDTEND:${icsStamp(en)}\r\nSUMMARY:Schicht ${e.baustelle} (${e.funktion})\r\nLOCATION:${(e.tp||e.baustelle).replace(/[,;]/g," ")}\r\nDESCRIPTION:${desc}\r\n`;
+    ics+="BEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:Schicht in 3 Tagen\r\nTRIGGER:-P3D\r\nEND:VALARM\r\nBEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:Schicht MORGEN — PSA bereitlegen\r\nTRIGGER:-P1D\r\nEND:VALARM\r\nBEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:Schicht in 2 Stunden\r\nTRIGGER:-PT2H\r\nEND:VALARM\r\nEND:VEVENT\r\n";});
+  return ics+"END:VCALENDAR\r\n";}

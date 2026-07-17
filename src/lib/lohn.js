@@ -1,0 +1,82 @@
+import { clean, parseHM } from "./format.js";
+import { revDate, isoDay } from "./dates.js";
+import { ROLLEN_DEF } from "./roles.js";
+
+// ---------- Status-Wirkung (V11): Storniert & Ausfall steuern Lohn/Erlös/Kraftstoff ----------
+export function statusWirkung(st){st=clean(st);
+  if(st==="Storniert")return{zaehlt:false,lohn:false,zuschl:false,fuel:false,pending:false,label:"Storniert"};
+  if(st==="Ausfallschicht unbezahlt")return{zaehlt:false,lohn:false,zuschl:false,fuel:false,pending:false,label:"Ausfall · unbezahlt"};
+  if(st==="Ausfallschicht bezahlt")return{zaehlt:true,lohn:true,zuschl:false,fuel:false,pending:false,label:"Ausfall · bezahlt"};
+  if(st==="Ausfallschicht")return{zaehlt:false,lohn:false,zuschl:false,fuel:false,pending:true,label:"Ausfall · Entscheidung offen"};
+  return{zaehlt:true,lohn:true,zuschl:true,fuel:true,pending:false,label:""};}
+
+// ---------- Zuschläge (V11): frei programmierbare Regeln — Beginn/Ende/Prozent/Tage in den Einstellungen ----------
+export const ZUSCHLAG_DEF={regeln:[
+ {id:"z-nacht",name:"Nachtzuschlag",proz:25,typ:"nacht",von:"22:00",bis:"06:00",tage:[],aktiv:true},
+ {id:"z-so",name:"Sonntagszuschlag",proz:50,typ:"tag",von:"",bis:"",tage:[6],aktiv:true},
+ {id:"z-fei",name:"Feiertagszuschlag",proz:125,typ:"feiertag",von:"",bis:"",tage:[],aktiv:true},
+ {id:"z-sa",name:"Samstagszuschlag",proz:20,typ:"tag",von:"",bis:"",tage:[5],aktiv:false}],
+ feiertage:["2026-01-01","2026-04-03","2026-04-06","2026-05-01","2026-05-14","2026-05-25","2026-10-03","2026-12-25","2026-12-26"]};
+export const ZUSCHLAG_TYP={nacht:"Zeitfenster (Nacht)",tag:"Wochentag(e)",feiertag:"Feiertage",immer:"Immer"};
+export function zuschlaegeFuer(sd,e,date,rate){
+  const Z=(sd&&sd.zuschlaege)||ZUSCHLAG_DEF;
+  if(!e.von||!e.bis||!rate||!e.net)return{list:[],sum:0};
+  const a=parseHM(e.von),b0=parseHM(e.bis);
+  if(a==null||b0==null)return{list:[],sum:0};
+  let brut=b0-a;if(brut<=0)brut+=1440;
+  const ratio=e.net/brut;
+  const fey=new Set(Z.feiertage||[]);
+  const base=revDate(date);
+  const res=[];
+  for(const r of (Z.regeln||[])){
+    if(!r.aktiv||!(+r.proz))continue;
+    const v=r.von?parseHM(r.von):null,b=r.bis?parseHM(r.bis):null;
+    const inWin=(t)=>{if(v==null||b==null)return true;return v<=b?(t>=v&&t<b):(t>=v||t<b);};
+    let m=0;
+    for(let i=0;i<brut;i++){
+      const t=(a+i)%1440;const off=Math.floor((a+i)/1440);
+      let hit=false;
+      if(r.typ==="nacht")hit=inWin(t);
+      else{const d=base?new Date(base.getTime()+off*86400000):null;
+        const wd=d?(d.getDay()+6)%7:0;
+        if(r.typ==="tag")hit=!!d&&(r.tage||[]).includes(wd)&&inWin(t);
+        else if(r.typ==="feiertag")hit=!!d&&fey.has(isoDay(d))&&inWin(t);
+        else if(r.typ==="immer")hit=inWin(t);}
+      if(hit)m++;}
+    if(m>0){const h=m*ratio/60;res.push({name:r.name,proz:+r.proz,h,eur:h*rate*(+r.proz)/100});}}
+  return{list:res,sum:res.reduce((s,x)=>s+x.eur,0)};}
+export function lohnVoll(sd,e,date,istRec){
+  const w=e.wirk||statusWirkung(e.status);
+  const id=maByName(sd,e.name)?.id;
+  const rate=id?rateFor(sd,id,e.funktion):0;
+  if(!w.lohn)return{rate,grund:0,zu:{list:[],sum:0},total:0,wirk:w,net:0,ist:false};
+  let eff=e;let useIst=false;
+  if(istRec&&istRec.st==="ok"&&istRec.von&&istRec.bis){
+    const n=netMinutes(istRec.von,istRec.bis);
+    if(n>0){eff={...e,von:istRec.von,bis:istRec.bis,net:n};useIst=true;}}
+  const grund=eff.net/60*rate;
+  const zu=w.zuschl?zuschlaegeFuer(sd,eff,date,rate):{list:[],sum:0};
+  return{rate,grund,zu,total:grund+zu.sum,wirk:w,net:eff.net,ist:useIst};}
+// Pausenregel (konfigurierbar in Stammdaten): frei wählbare Stufen "ab X Std Arbeit -> Y Min Pause"
+export let PAUSENREGEL=[{h:5,min:30},{h:9,min:45},{h:10,min:60}];
+export const PAUSE_DEF=()=>[{h:5,min:30},{h:9,min:45},{h:10,min:60}];
+export const normPausen=(arr)=>(Array.isArray(arr)&&arr.length)?arr.map(r=>({h:+r.h||0,min:Math.max(0,Math.round(+r.min||0))})).filter(r=>r.h>0).sort((a,b)=>a.h-b.h):PAUSE_DEF();
+export function setPausenregel(rules){PAUSENREGEL=normPausen(rules);}
+export function pauseMinFor(grossMin){let p=0;const gh=grossMin/60;for(const r of PAUSENREGEL){if(gh>=r.h)p=r.min;}return p;}
+export const normSd=(sd)=>{const pr=normPausen(sd&&sd.pausenregel);setPausenregel(pr);
+  return{...sd,rollen:{...ROLLEN_DEF,...((sd&&sd.rollen)||{})},
+  mitarbeiter:(sd&&sd.mitarbeiter)||[],psa:(sd&&sd.psa)||{},loehne:(sd&&sd.loehne)||{},
+  baustellenAdr:(sd&&sd.baustellenAdr)||{},
+  verbrauch:(sd&&sd.verbrauch)||8,preis:(sd&&sd.preis)||2,
+  zuschlaege:{regeln:(sd&&sd.zuschlaege&&sd.zuschlaege.regeln)||ZUSCHLAG_DEF.regeln.map(r=>({...r})),
+    feiertage:(sd&&sd.zuschlaege&&sd.zuschlaege.feiertage)||[...ZUSCHLAG_DEF.feiertage]},
+  chefTel:(sd&&sd.chefTel)||"",fuelBudget:(sd&&sd.fuelBudget)||0,zielStunden:(sd&&sd.zielStunden)||40,
+  istToleranz:(sd&&sd.istToleranz)||15,urlaubTage:(sd&&sd.urlaubTage)||25,pausenregel:pr};};
+export const isSakraFn=(fn)=>{const s=" "+String(fn||"").toUpperCase()+" ";return s.includes("SA-UV")||(/\sSA[\s-]/.test(s)&&!s.includes("SAS"));};
+// Pause = konfigurierbar via Stammdaten (PAUSENREGEL). Standard: ab 5h→30, ab 9h→45, ab 10h→60.
+export function netMinutes(von,bis){const a=parseHM(von),b=parseHM(bis);if(a==null||b==null)return 0;
+  let d=b-a;if(d<=0)d+=1440;
+  return Math.max(0,d-pauseMinFor(d));}
+export const maByName=(sd,name)=>sd.mitarbeiter.find(m=>m.name===name);
+export function rateFor(sd,maId,fn){const l=sd.loehne?.[maId];if(!l)return 0;
+  const v=l[fn]!=null&&l[fn]!==""?l[fn]:l.std;return Number(v||0);}

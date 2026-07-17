@@ -1,0 +1,116 @@
+import { clean, euro } from "./format.js";
+import { revDate, dayDate } from "./dates.js";
+import { lohnVoll, maByName } from "./lohn.js";
+import { allEinsaetze, weekEinsaetze } from "./woche.js";
+import { distanceKm } from "./geo.js";
+
+export const AUSGABE_TYPEN=["Schulung/Fortbildung","Kraftstoff","Verpflegung","Ausrüstung/PSA","Unterkunft","Lohn/Gehalt","Versicherung","Sonstiges"];
+export const FIN_DEF={rechnungen:[],ausgaben:[],margeZiel:20,matpreise:{},kostenmodell:[],reglinks:{},regZeit:{}};
+export const normFin=(f)=>({...FIN_DEF,...(f||{}),rechnungen:(f&&f.rechnungen)||[],ausgaben:(f&&f.ausgaben)||[],
+  matpreise:(f&&f.matpreise)||{},kostenmodell:(f&&f.kostenmodell)||[],reglinks:(f&&f.reglinks)||{},regZeit:(f&&f.regZeit)||{}});
+export const KM_EINHEIT={h:"€/Stunde",tag:"€/Einsatztag",monat_ma:"€/Monat je MA",jahr_ma:"€/Jahr je MA",auto_tag:"€/Auto-Einsatztag"};
+export const KM_KAT=["Ausbildung/Fortbildung","PSA/Kleidung","Schuhe","Sicherheitsausrüstung","Verpflegung","Fahrzeug (Leasing/Vers./Steuer)","Handy/Funk","Sonstiges"];
+// ---------- Geld-Motor (V12): Register (eingegangenes Netto) + A-Nummer + Rechnungs-Nr am Kasten ----------
+// Statut « storniert » d'une facture Rechnungsausgang : racine « storn » (storniert, storno, stornierung…), insensible à la casse.
+export const isRegStorno=(s)=>String(s||"").toLowerCase().startsWith("storn");
+// Nom de Baustelle normalisé (trim + minuscules + espaces compactés) pour l'appariement facture ↔ chantier
+export const nrmBst=(s)=>String(s==null?"":s).trim().toLowerCase().replace(/\s+/g," ");
+export function buildGeld(data,fin,opts){
+  const sd=data.stammdaten;const F=normFin(fin);
+  const O=opts||{};
+  const fuelwk=O.fuelwk||{};const istMap=O.ist||{};
+  const reg=(O.rechnreg&&O.rechnreg.rows)||[];
+  const all=allEinsaetze(data).map(e=>({...e,date:dayDate(e.monday,e.tag)})).filter(e=>e.date);
+  const valid=all.filter(e=>e.wirk.zaehlt&&e.net>0);
+  const rnProp={};
+  data.weeks.forEach((w,wi)=>w.blocks.forEach((b,bi)=>{const rn=clean(b.rechnr||"");if(!rn)return;
+    weekEinsaetze(w).filter(e=>e.block===bi&&e.wirk.zaehlt).forEach(e=>{if(e.anr)rnProp[e.baustelle+"|"+e.anr]=rn;});}));
+  const rnOf=(e)=>{const b=data.weeks[e.wi]&&data.weeks[e.wi].blocks[e.block];
+    const own=clean((b&&b.rechnr)||"");return own||rnProp[e.baustelle+"|"+e.anr]||"";};
+  const erloes={};const unmatched=[];const forderungen=[];
+  const usedNr=new Set();
+  const alloc=(betrag,base)=>{const tot=base.reduce((s,e)=>s+e.net,0);if(!tot)return false;
+    base.forEach(e=>{erloes[e.id]=(erloes[e.id]||0)+betrag*e.net/tot;});return true;};
+  reg.forEach(r=>{
+    if(isRegStorno(r.status))return;
+    usedNr.add(r.nr);
+    const ov=F.regZeit[r.nr]||null;const hasOv=!!(ov&&(ov.von||ov.bis));
+    const von=ov&&ov.von?revDate(ov.von):(r.von?new Date(r.von):null),bis=ov&&ov.bis?revDate(ov.bis):(r.bis?new Date(r.bis):null);
+    const inZ=(e)=>{if(von&&e.date<new Date(von.getTime()-86399000))return false;
+      if(bis&&e.date>new Date(bis.getTime()+86399000))return false;return true;};
+    // 1) Rechnungs-Nr am Kasten = maßgebliche, explizite Zuordnung → greift IMMER; der Leistungszeitraum begrenzt nur, wenn er manuell überschrieben wurde
+    const byNr=valid.filter(e=>rnOf(e)===r.nr);
+    let base=byNr.length?(hasOv?byNr.filter(inZ):byNr):[];
+    // 2) Sonst automatische Vermutungen (A-Nummer / manuelle Verknüpfung / Baustellen-Name) — hier gilt der Leistungszeitraum
+    if(!base.length&&r.anr)base=valid.filter(e=>e.anr&&clean(e.anr)===clean(r.anr)&&inZ(e));
+    const manB=F.reglinks[r.nr];
+    if(!base.length&&manB)base=valid.filter(e=>e.baustelle===manB&&inZ(e));
+    if(!base.length&&r.baustelle){const bn=nrmBst(r.baustelle);if(bn)base=valid.filter(e=>nrmBst(e.baustelle)===bn&&inZ(e));}
+    if(r.offen>0.005)forderungen.push({...r,quelle:"register"});
+    if(r.eingNetto>0&&!alloc(r.eingNetto,base))unmatched.push({...r,quelle:"register"});});
+  F.rechnungen.forEach(r=>{
+    const nrm=clean(String(r.nr||r.anr||""));
+    if(nrm&&usedNr.has(nrm))return;
+    const zv=r.von?revDate(r.von):null,zb=r.bis?revDate(r.bis):null;
+    const inZ=(e)=>{if(zv&&e.date<zv)return false;if(zb&&e.date>new Date(zb.getTime()+86399000))return false;return true;};
+    let base=nrm?valid.filter(e=>rnOf(e)===nrm&&inZ(e)):[];
+    if(!base.length&&r.anr)base=valid.filter(e=>e.anr===clean(r.anr)&&inZ(e));
+    if(!base.length&&r.baustelle)base=valid.filter(e=>e.baustelle===r.baustelle&&inZ(e));
+    if(r.bezahlt){if((+r.betrag||0)>0&&!alloc(+r.betrag,base))unmatched.push({nr:nrm||"manuell",anr:r.anr||"",baustelle:r.baustelle||"",eingNetto:+r.betrag||0,kunde:"",quelle:"manuell",id:r.id});}
+    else forderungen.push({nr:nrm||"manuell",anr:r.anr||"",baustelle:r.baustelle||"",offen:+r.betrag||0,eingNetto:0,kunde:"",faellig:null,datum:r.datum||null,status:"offen",quelle:"manuell",id:r.id});});
+  const fuelBy={};
+  data.weeks.forEach((w,wi)=>{const rec=fuelwk[w.tag];if(!rec)return;
+    const eur=(O.fuelPreis&&rec.l!=null)?rec.l*O.fuelPreis:(rec.eur||0);
+    if(!eur)return;
+    const autos=valid.filter(e=>e.wi===wi&&e.auto&&e.wirk.fuel);
+    const tot=autos.reduce((s,e)=>s+e.net,0);if(!tot)return;
+    autos.forEach(e=>{fuelBy[e.id]=eur*e.net/tot;});});
+  const lohnBy={};const zuBy={};const netBy={};
+  all.forEach(e=>{const L=lohnVoll(sd,e,e.date,istMap[e.id]);lohnBy[e.id]=L.total;zuBy[e.id]=L.zu.sum;netBy[e.id]=L.net;});
+  const regAnrs=new Set(reg.filter(r=>!isRegStorno(r.status)).map(r=>r.anr).filter(Boolean));
+  F.rechnungen.forEach(r=>{if(r.anr)regAnrs.add(clean(r.anr));});
+  const anrOffen=(()=>{const m={};valid.forEach(e=>{if(e.anr&&!regAnrs.has(e.anr)){
+    m[e.anr]=m[e.anr]||{anr:e.anr,baustelle:e.baustelle,kunde:e.kunde||"",net:0,n:0,letzter:e.date};
+    m[e.anr].net+=e.net;m[e.anr].n++;if(e.date>m[e.anr].letzter)m[e.anr].letzter=e.date;}});
+    return Object.values(m);})();
+  return{all,valid,erloes,lohnBy,zuBy,netBy,fuelBy,unmatched,forderungen,anrOffen,F,rnOf};}
+
+export async function calcFuelWeek(data,sd,wt,fuelwk,setFuelwk,toast){
+  const week=data.weeks.find(x=>x.tag===wt);if(!week)return null;
+  const autos=weekEinsaetze(week).filter(e=>e.auto&&e.wirk.fuel);
+  let km2=0,fails=0;
+  for(const e of autos){const st=maByName(sd,e.name)?.start||"";
+    const zl=clean(week.blocks[e.block]?.addr)||clean(sd.baustellenAdr?.[e.baustelle])||e.baustelle;
+    if(!st||!zl){fails++;continue;}
+    const km=await distanceKm(st,zl);
+    if(km==null){fails++;continue;}
+    km2+=km*2;}
+  const l=km2*sd.verbrauch/100;
+  const rec={km:Math.round(km2*10)/10,l:Math.round(l*10)/10,eur:Math.round(l*sd.preis*100)/100,n:autos.length,fails,ts:new Date().toISOString()};
+  setFuelwk({...fuelwk,[wt]:rec});
+  toast&&toast(`Kraftstoff ${wt}: ${rec.km} km · ${euro(rec.eur)}${fails?` · ${fails} ohne Route`:""}`);
+  return rec;}
+export function kostenmodellRechnen(F,pe,mode,sd){
+  const kmBy={};const zeilen=[];
+  const fnH={},fnTage={},fnMA={},autoE=[];
+  pe.forEach(e=>{const f=e.funktion||"—";
+    fnH[f]=(fnH[f]||0)+e.net/60;fnTage[f]=(fnTage[f]||0)+1;
+    (fnMA[f]=fnMA[f]||new Set()).add(e.name);
+    if(e.auto&&e.wirk.fuel)autoE.push(e);});
+  const wf=mode==="woche"?12/52:1;
+  (F.kostenmodell||[]).forEach(km=>{
+    const betrag=+km.betrag||0;if(!betrag)return;
+    let base=[],soll=0;
+    if(km.einheit==="auto_tag"){base=km.funktion?autoE.filter(e=>e.funktion===km.funktion):autoE;soll=betrag*base.length;}
+    else{const fns=km.funktion?[km.funktion]:Object.keys(fnH);
+      fns.forEach(f=>{const sub=pe.filter(e=>(e.funktion||"—")===f);if(!sub.length)return;
+        base=base.concat(sub);
+        if(km.einheit==="h")soll+=betrag*(fnH[f]||0);
+        else if(km.einheit==="tag")soll+=betrag*(fnTage[f]||0);
+        else if(km.einheit==="monat_ma")soll+=betrag*(fnMA[f]?fnMA[f].size:0)*wf;
+        else if(km.einheit==="jahr_ma")soll+=betrag/12*(fnMA[f]?fnMA[f].size:0)*wf;});}
+    if(!base.length||!soll)return;
+    const tot=base.reduce((s,e)=>s+e.net,0);if(!tot)return;
+    base.forEach(e=>{kmBy[e.id]=(kmBy[e.id]||0)+soll*e.net/tot;});
+    zeilen.push({...km,soll});});
+  return{kmBy,zeilen};}
