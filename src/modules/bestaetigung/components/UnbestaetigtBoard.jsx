@@ -1,0 +1,241 @@
+// ============================================================
+//  UnbestaetigtBoard — vue Dispo « Wer hat nicht bestätigt »
+//  (PLAN-V2 §5/§7 P2, cahier §3 + §19). Trois volets :
+//   1. MA en attente (offen/pendeln/geändert) : ancienneté de la
+//      demande (envoi du plan, state:wa), deadline 24 h, stufe de
+//      relance — + relance groupée en un clic (Mitteilungen in-app
+//      comme le nachfass legacy + liens wa.me pré-remplis).
+//   2. Saisie du retour WhatsApp (bestätigt/abgelehnt, semaine ou
+//      Schicht) → file de VALIDATION Einsatzleiter : valider applique
+//      le statut (quelle:'whatsapp'), refuser rejette — tout horodaté.
+//      La décision app la plus récente garde priorité (conflit →
+//      planungs_fall documenté, volet 3).
+//   3. Planungs-Fälle de la semaine (miroir KV de la table P1).
+// ============================================================
+import { useState } from "react";
+import { tt, ttFor } from "../../../i18n.js";
+import { waLink, uid } from "../../../lib/format.js";
+import { maByName } from "../../../lib/lohn.js";
+import { DROLE_LABEL } from "../../../lib/roles.js";
+import { weekEinsaetze } from "../../../lib/woche.js";
+import { sKey, wKey, wochenStatus, legacyProjektion } from "../logic.js";
+import { neueRueckmeldung, gedeckteEinsaetze, vorZeit } from "../rueck.js";
+import { bestaetigungRepository, rueckRepository } from "../repository.js";
+import { useUnbestaetigt } from "../hooks.js";
+
+const TAGE = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
+const schichtLabel = (e) => `${TAGE[e.tag] || "?"} ${e.uhrzeit || ""} · ${e.baustelle || "Einsatz"}`;
+
+export default function UnbestaetigtBoard({ week, data, drole, waState, conf, setConf, msgs, setMsgs, toast }) {
+  const ub = useUnbestaetigt(week, { waState });
+  const [erfassenFuer, setErfassenFuer] = useState(null); // nom du MA (panneau inline)
+  const [grund, setGrund] = useState("");
+  const [busy, setBusy] = useState(false);
+  const darf = ["master", "chefin", "einsatzleiter"].includes(drole || "");
+  const wer = DROLE_LABEL[drole] || "Disposition";
+  const sd = data.stammdaten;
+  const telOf = (n) => { const m = maByName(sd, n); return (m && m.tel) || ""; };
+
+  if (!week) return null;
+  const alleVon = (name) => weekEinsaetze(week).filter((e) => e.wirk.zaehlt && e.name === name);
+
+  // ---- Projection v1 (state:conf) après validation — même contrat que le
+  //      hook MA : la clé v1 garde son écrivain historique (setConf legacy).
+  const projiziere = async (name) => {
+    const d2 = await bestaetigungRepository.list(week.tag);
+    const gruen = legacyProjektion(week, name, wochenStatus(week, d2.conf, d2.conf2));
+    const key = wKey(week.tag, name);
+    if (gruen && !conf[key]) setConf({ ...conf, [key]: new Date().toISOString() + "|whatsapp" });
+    else if (!gruen && conf[key]) { const n = { ...conf }; delete n[key]; setConf(n); }
+  };
+
+  // ---- 1) Relance groupée : Mitteilung in-app (comme le nachfass legacy)
+  //      + Erinnerung horodatée (stufe) + liens wa.me pré-remplis.
+  const erinnerText = (z) => {
+    const liste = [...z.offen, ...z.pendeln, ...z.geaendert].sort((a, b) => a.tag - b.tag)
+      .map((e) => `• ${schichtLabel(e)}`).join("\n");
+    return `⏰ *Erinnerung — Einsatzplan ${week.tag}*\n\nHallo ${z.name}, bitte bestätige deinen Wochenplan (${z.wartend} offen):\n${liste}\n\nBitte kurz in der App bestätigen oder hier antworten. Danke!\nJosan-Bahnbetrieb · Disposition`;
+  };
+  const alleErinnern = async () => {
+    if (!ub.zeilen.length || busy) return;
+    if (!confirm(`${ub.zeilen.length} Mitarbeiter erinnern (In-App-Mitteilung + WhatsApp)?`)) return;
+    setBusy(true);
+    try {
+      const now = new Date().toISOString(); const add = [];
+      ub.zeilen.forEach((z) => { const m = maByName(sd, z.name); if (!m) return;
+        add.push({ id: uid(), maId: m.id, name: z.name, from: "dispo", topic: "allgemein",
+          text: "⏰ " + ttFor(m.sprache || "de", "Wochenplan bestätigen") + " · " + week.tag +
+            ` · ${z.wartend} ` + ttFor(m.sprache || "de", "offen"), ts: now, rd: true, rm: false }); });
+      setMsgs([...(msgs || []), ...add]);
+      await rueckRepository.erinnern(week.tag, ub.zeilen.map((z) => z.name));
+      // liens wa.me pré-remplis — un onglet par MA joignable (comme l'envoi legacy)
+      ub.zeilen.forEach((z) => { const tel = telOf(z.name);
+        if (tel) window.open(waLink(tel, erinnerText(z)), "_blank", "noopener"); });
+      toast(`${tt("Erinnerung gesendet")} — ${add.length} MA · Stufe +1`);
+      ub.refresh();
+    } finally { setBusy(false); }
+  };
+
+  // ---- 2) Erfassen du retour WhatsApp (file de validation, RIEN d'appliqué)
+  const erfasse = async (name, umfang, antwort, schichtKey) => {
+    if (busy) return;
+    setBusy(true);
+    try {
+      await rueckRepository.erfassen(neueRueckmeldung({
+        tag: week.tag, name, umfang, schichtKey: schichtKey || null, antwort,
+        grund: antwort === "abgelehnt" ? grund.trim() || null : null, erfasstVon: wer }));
+      setErfassenFuer(null); setGrund("");
+      toast(tt("Rückmeldung erfasst — wartet auf Validierung durch die Einsatzleitung"));
+      ub.refresh();
+    } finally { setBusy(false); }
+  };
+
+  // ---- Validation / refus Einsatzleiter (horodaté, tracé)
+  const validiere = async (r) => {
+    if (busy) return;
+    setBusy(true);
+    try {
+      const res = await rueckRepository.validieren({ id: r.id, week, entschiedenVon: wer });
+      if (res) {
+        await projiziere(r.name);
+        toast(`${res.angewendet.length} ${tt("Schichten übernommen")}` +
+          (res.konflikte.length ? ` · ${res.konflikte.length} ${tt("Konflikt → Planungs-Fall")}` : ""),
+          res.konflikte.length ? "warn" : undefined);
+      }
+      ub.refresh();
+    } finally { setBusy(false); }
+  };
+  const verwerfe = async (r) => {
+    if (busy) return;
+    setBusy(true);
+    try {
+      await rueckRepository.verwerfen({ id: r.id, entschiedenVon: wer });
+      toast(tt("Rückmeldung verworfen — nichts wurde geändert"));
+      ub.refresh();
+    } finally { setBusy(false); }
+  };
+
+  // Aperçu de conflit AVANT validation : décision définitive plus récente
+  // que la réception du retour et contradictoire → l'app gardera priorité.
+  const konfliktVorschau = (r) => gedeckteEinsaetze(week, r).filter((e) => {
+    const s = ub.statusMap.get(e.id);
+    return s && ["bestaetigt", "abgelehnt"].includes(s.st) && s.st !== r.antwort &&
+      String(s.ts || "") > String(r.empfangen_am || "");
+  });
+
+  const chip = (n, cls, lbl) => n > 0 && <span className={"ub-chip " + cls}>{n} {tt(lbl)}</span>;
+  const entschiedene = ub.rueck.filter((r) => r.st !== "offen")
+    .sort((a, b) => String(b.entschieden_am || "").localeCompare(String(a.entschieden_am || ""))).slice(0, 6);
+  const erledigteFaelle = ub.faelle.filter((f) => f.status !== "offen").length;
+
+  return (<div className="ub">
+    {/* ---------- 1) Wer hat nicht bestätigt ---------- */}
+    <section className="sec">
+      <div className="sec-h"><span className="sec-n">!</span>
+        <span className="sec-t">{tt("WER HAT NICHT BESTÄTIGT")} ({ub.zeilen.length})</span>
+        {darf && ub.zeilen.length > 0 && <span className="sec-act">
+          <button className="btn-dark" disabled={busy} onClick={alleErinnern}>
+            ⏰ <span>{tt("Alle erinnern")} ({ub.zeilen.length})</span></button></span>}
+      </div>
+      {ub.zeilen.length ? ub.zeilen.map((z) => {
+        const offenPanel = erfassenFuer === z.name;
+        const tel = telOf(z.name);
+        return (<div key={z.name} className={"ub-row" + (z.ueberfaellig ? " late" : "")}>
+          <div className="ub-main">
+            <div className="ub-name"><b>{z.name}</b>
+              {chip(z.offen.length, "rot", "offen")}
+              {chip(z.pendeln.length, "orange", "unsicher")}
+              {chip(z.geaendert.length, "orange", "neu zu bestätigen")}
+              {chip(z.abgelehnt.length, "rot2", "abgelehnt")}
+            </div>
+            <div className="ub-meta">
+              {z.gesendetAm
+                ? <>📤 {tt("Plan gesendet")} {vorZeit(z.gesendetAm)} · ⏳ {tt("Deadline")}{" "}
+                    {new Date(z.deadline).toLocaleString("de-DE", { weekday: "short", hour: "2-digit", minute: "2-digit" })}
+                    {z.ueberfaellig && <b className="ub-late"> · {tt("überfällig")}</b>}</>
+                : <i>📤 {tt("Plan noch nicht gesendet")}</i>}
+              <span className={"ub-stufe s" + z.stufe} title={tt("Eskalationsstufe der Erinnerungen")}>
+                {tt("Stufe")} {z.stufe}{z.erinnerungen.length > 0 && ` · ${z.erinnerungen.length}× ${tt("erinnert")}`}
+                {z.stufe >= 3 && " · " + tt("Eskalation Teamleitung")}</span>
+            </div>
+          </div>
+          <div className="ub-btns no-print">
+            <a className="btn-wa sm" href={waLink(tel, erinnerText(z))} target="_blank" rel="noreferrer"
+              onClick={() => rueckRepository.erinnern(week.tag, [z.name]).then(ub.refresh)}>WhatsApp</a>
+            {darf && <button className={"btn-ghost sm" + (offenPanel ? " on" : "")}
+              onClick={() => { setErfassenFuer(offenPanel ? null : z.name); setGrund(""); }}>
+              💬 {tt("Rückmeldung erfassen")}</button>}
+          </div>
+          {offenPanel && <div className="ub-erf">
+            <div className="ub-erf-h">{tt("Antwort aus WhatsApp übernehmen")} — {tt("wartet danach auf Validierung durch die Einsatzleitung")}</div>
+            <div className="ub-erf-row">
+              <button className="bst-ok" disabled={busy} onClick={() => erfasse(z.name, "woche", "bestaetigt")}>
+                ✓ {tt("Ganze Woche bestätigt")}</button>
+              <button className="bst-nein solid" disabled={busy} onClick={() => erfasse(z.name, "woche", "abgelehnt")}>
+                ✕ {tt("Ganze Woche abgelehnt")}</button>
+              <input className="inp" value={grund} maxLength={140} placeholder={tt("Grund (optional)")}
+                onChange={(ev) => setGrund(ev.target.value)} />
+            </div>
+            {alleVon(z.name).map((e) => (<div key={e.id} className="ub-erf-s">
+              <span>{schichtLabel(e)}</span>
+              <button className="bst-ok mini" disabled={busy}
+                onClick={() => erfasse(z.name, "schicht", "bestaetigt", sKey(e))}>✓</button>
+              <button className="bst-nein mini" disabled={busy}
+                onClick={() => erfasse(z.name, "schicht", "abgelehnt", sKey(e))}>✕</button>
+            </div>))}
+          </div>}
+        </div>);
+      }) : <div className="hint">✓ {tt("Alle eingeplanten Mitarbeiter haben ihre Woche bestätigt.")}</div>}
+    </section>
+
+    {/* ---------- 2) File de validation Einsatzleiter ---------- */}
+    <section className="sec">
+      <div className="sec-h"><span className="sec-n">✓</span>
+        <span className="sec-t">{tt("WHATSAPP-RÜCKMELDUNGEN — VALIDIERUNG EINSATZLEITUNG")} ({ub.offeneRueck.length})</span></div>
+      {ub.offeneRueck.length ? ub.offeneRueck.map((r) => {
+        const kf = konfliktVorschau(r);
+        const einsatz = r.umfang === "schicht"
+          ? weekEinsaetze(week).find((e) => e.name === r.name && sKey(e) === r.schichtKey)
+          : null;
+        return (<div key={r.id} className="ub-rk">
+          <div className="ub-rk-main">
+            <div><b>{r.name}</b> · {r.umfang === "woche" ? tt("Ganze Woche") : (einsatz ? schichtLabel(einsatz) : r.schichtKey)}
+              <span className={"bst-pill " + (r.antwort === "bestaetigt" ? "gruen" : "rot")} style={{ marginLeft: 8 }}>
+                {r.antwort === "bestaetigt" ? "✓ " + tt("bestätigt") : "✕ " + tt("abgelehnt")}</span>
+              {r.grund && <span className="bst-grund"> „{r.grund}“</span>}</div>
+            <div className="ub-meta">📩 {tt("empfangen")} {vorZeit(r.empfangen_am)} · {tt("erfasst von")} {r.erfasst_von || "—"} ({new Date(r.erfasst_am).toLocaleString("de-DE", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })})</div>
+            {kf.length > 0 && <div className="ub-konflikt">⚠ {tt("Konflikt — neuere App-Entscheidung hat Vorrang")}:{" "}
+              {kf.map((e) => schichtLabel(e)).join(" · ")} → {tt("wird als Planungs-Fall dokumentiert")}</div>}
+          </div>
+          {darf && <div className="ub-btns no-print">
+            <button className="bst-ok" disabled={busy} onClick={() => validiere(r)}>✓ {tt("Validieren & übernehmen")}</button>
+            <button className="bst-nein" disabled={busy} onClick={() => verwerfe(r)}>✕ {tt("Verwerfen")}</button>
+          </div>}
+        </div>);
+      }) : <div className="hint">{tt("Keine offenen Rückmeldungen.")}</div>}
+      {entschiedene.length > 0 && <div className="ub-hist">
+        <b>{tt("Zuletzt entschieden")}:</b>
+        {entschiedene.map((r) => (<span key={r.id} className={"ub-hist-i " + r.st}>
+          {r.st === "validiert" ? "✓" : "✕"} {r.name} · {r.umfang === "woche" ? tt("Ganze Woche") : tt("Schicht")} {r.antwort === "bestaetigt" ? tt("bestätigt") : tt("abgelehnt")}
+          {" — "}{r.st === "validiert" ? tt("validiert") : tt("verworfen")} · {r.entschieden_von || "—"} ·{" "}
+          {new Date(r.entschieden_am).toLocaleString("de-DE", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}
+          {(r.konflikte || []).length > 0 && ` · ⚠ ${r.konflikte.length}`}</span>))}
+      </div>}
+    </section>
+
+    {/* ---------- 3) Planungs-Fälle documentés ---------- */}
+    <section className="sec">
+      <div className="sec-h"><span className="sec-n">⚠</span>
+        <span className="sec-t">{tt("PLANUNGS-FÄLLE")} ({ub.offeneFaelle.length})</span></div>
+      {ub.offeneFaelle.length ? ub.offeneFaelle.map((f) => (<div key={f.id} className="ub-fall">
+        <div className="ub-fall-t"><b>{f.name}</b> · {new Date(f.created_at).toLocaleString("de-DE", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}</div>
+        <div className="ub-fall-b">{f.beschreibung}</div>
+        {darf && <button className="btn-ghost sm no-print" disabled={busy}
+          onClick={async () => { await rueckRepository.fallErledigt(f.id, wer); toast(tt("Fall als entschieden markiert")); ub.refresh(); }}>
+          ✓ {tt("Als entschieden markieren")}</button>}
+      </div>)) : <div className="hint">{tt("Keine offenen Planungs-Fälle.")}{erledigteFaelle > 0 && ` (${erledigteFaelle} ${tt("entschieden")})`}</div>}
+    </section>
+
+    <div className="hint">{tt("Ablauf: Der Einsatzplaner erfasst die WhatsApp-Antwort — die Einsatzleitung prüft und validiert, erst dann wird der Plan aktualisiert. Bei Widerspruch behält die neuere App-Entscheidung Vorrang und der Fall wird dokumentiert.")}</div>
+  </div>);
+}

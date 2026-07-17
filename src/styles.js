@@ -1640,4 +1640,48 @@ img,svg,canvas,video{max-width:100%;height:auto}
 [data-theme=dark] .wm-ci b.bst-nm-orange{color:#D9A05B}
 [data-theme=dark] .wm-ci b.bst-nm-rot{color:#D98080}
 
+/* ---------- P2 · Wer hat nicht bestätigt + Rückmeldung WhatsApp ---------- */
+.ub{display:flex;flex-direction:column;gap:4px}
+.ub-row{background:#fff;border:1px solid ${C.line};border-left:4px solid ${C.amber};border-radius:14px;padding:12px 14px;margin-bottom:9px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ub-row.late{border-left-color:${C.red}}
+.ub-main{flex:1;min-width:230px;display:flex;flex-direction:column;gap:5px}
+.ub-name{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:14px}
+.ub-chip{font-size:10.5px;font-weight:900;padding:3px 8px;border-radius:8px;white-space:nowrap}
+.ub-chip.rot{background:${C.redSoft};color:${C.red}}
+.ub-chip.rot2{background:#fff;border:1px solid #E8C9C7;color:${C.red}}
+.ub-chip.orange{background:${C.amberSoft};color:${C.amber}}
+.ub-meta{font-size:11.5px;color:${C.slate};display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.ub-late{color:${C.red}}
+.ub-stufe{font-weight:800;padding:2px 8px;border-radius:8px;background:${C.lineSoft};color:${C.slate}}
+.ub-stufe.s2{background:${C.amberSoft};color:${C.amber}}
+.ub-stufe.s3{background:${C.redSoft};color:${C.red}}
+.ub-btns{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.ub-btns .btn-wa.sm{padding:7px 12px;font-size:12px;border-radius:10px}
+.ub-btns .btn-ghost.on{border-color:${C.prim};color:${C.prim}}
+.ub-erf{width:100%;border-top:1px dashed ${C.line};padding-top:10px;display:flex;flex-direction:column;gap:7px}
+.ub-erf-h{font-size:11.5px;font-weight:700;color:${C.slate}}
+.ub-erf-row{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.ub-erf-row .inp{flex:1;min-width:160px}
+.ub-erf-s{display:flex;align-items:center;gap:8px;font-size:12.5px;padding:4px 0}
+.ub-erf-s span{flex:1;min-width:180px}
+.bst-ok.mini,.bst-nein.mini{padding:5px 11px;font-size:12px}
+.ub-rk{background:#fff;border:1px solid ${C.line};border-left:4px solid ${C.blue};border-radius:14px;padding:12px 14px;margin-bottom:9px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ub-rk-main{flex:1;min-width:250px;display:flex;flex-direction:column;gap:5px;font-size:13px}
+.ub-konflikt{background:${C.amberSoft};border:1px solid #EFD8BD;color:#7C4713;border-radius:10px;padding:7px 10px;font-size:11.5px;font-weight:700}
+.ub-hist{font-size:11.5px;color:${C.slate};display:flex;flex-direction:column;gap:4px;padding:4px 2px}
+.ub-hist-i.verworfen{opacity:.7}
+.ub-fall{background:#fff;border:1px solid #E8C9C7;border-left:4px solid ${C.red};border-radius:14px;padding:12px 14px;margin-bottom:9px;display:flex;flex-direction:column;gap:6px}
+.ub-fall-t{font-size:12.5px}
+.ub-fall-b{font-size:12px;color:${C.slate};line-height:1.5}
+.ub-fall .btn-ghost{align-self:flex-start}
+[data-theme=dark] .ub-row,[data-theme=dark] .ub-rk,[data-theme=dark] .ub-fall{background:#151B24;border-color:#232C39}
+[data-theme=dark] .ub-chip.rot{background:#2E1717;color:#D98080}
+[data-theme=dark] .ub-chip.rot2{background:transparent;border-color:#4A2222;color:#D98080}
+[data-theme=dark] .ub-chip.orange{background:#2E2213;color:#D9A05B}
+[data-theme=dark] .ub-stufe{background:#1B222D;color:#93A0AF}
+[data-theme=dark] .ub-stufe.s2{background:#2E2213;color:#D9A05B}
+[data-theme=dark] .ub-stufe.s3{background:#2E1717;color:#D98080}
+[data-theme=dark] .ub-erf{border-top-color:#28323F}
+[data-theme=dark] .ub-konflikt{background:#2E2213;border-color:#4A3A1E;color:#E3C089}
+
 `;

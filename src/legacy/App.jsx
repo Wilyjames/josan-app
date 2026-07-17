@@ -19,7 +19,7 @@ import { FUNKTIONEN, STATUS, MAT_STATUS, packWeek, unpackWeek, emptyBlock, weekE
 import { planungRepository } from "../data/repositories/planung.js";
 import { queryClient } from "../data/queryClient.js";
 import { NotificationBell } from "../modules/notifications/index.js";
-import { useBestaetigung, SchichtBestaetigung, GanzeWocheLeiste, seedeDemoBestaetigung, bestaetigungRepository } from "../modules/bestaetigung/index.js";
+import { useBestaetigung, useUnbestaetigt, SchichtBestaetigung, GanzeWocheLeiste, UnbestaetigtBoard, seedeDemoBestaetigung, bestaetigungRepository } from "../modules/bestaetigung/index.js";
 import { parseWorkbook, exportWorkbook, parseRegister, exportBaukastenExcel } from "../lib/excel.js";
 import { AUSGABE_TYPEN, FIN_DEF, normFin, KM_EINHEIT, KM_KAT, isRegStorno, buildGeld, calcFuelWeek, kostenmodellRechnen } from "../lib/geld.js";
 
@@ -733,7 +733,7 @@ function WeekPicker({data,wi,setWi}){
 const NAVG=[
  ["STEUERUNG",[["cockpit","Cockpit",I.cockpit],["monat","Monat & Statistik",I.chart],["finanzen","Kosten & Erlöse",I.euro]]],
  ["PLANUNG",[["plan","Wochenplan",I.plan],["quartal","Wochen-Übersicht",I.grid],["bilanz","Wochenbilanz",I.rows],["fuel","Kraftstoff",I.fuel],["material","Material",I.box],["ln","Leistungsnachweise",I.check]]],
- ["KOMMUNIKATION",[["wa","WhatsApp",I.send],["msgs","Mitteilungen",I.mail],["antr","Anträge",I.inbox]]],
+ ["KOMMUNIKATION",[["wa","WhatsApp",I.send],["unbest","Bestätigungen",I.clock],["msgs","Mitteilungen",I.mail],["antr","Anträge",I.inbox]]],
  ["VERWALTUNG",[["lohn","Lohnabrechnungen",I.doc],["lohnmonat","Lohn-Monat",I.calc],["loehne","Stundenlöhne",I.wallet],["speicher","Speicher",I.grid],["stamm","Stammdaten",I.users]]],
  ["TEAM",[["konto","Mein Konto",I.user],["showroom","Showroom",I.chat]]]];
 // Sélecteur de rôle en démo — menu déroulant raffiné (sections + icônes + avatars)
@@ -813,7 +813,11 @@ function Dispo(props){
       if(!(D.uhrzeit||D.kunde||D.anr))continue;
       const rec=(props.lnState||{})[lnKey(week.tag,bi,d)];
       if(!rec||rec.st==="abgelehnt")n++;}});return n;})();
-  const badge=(id)=>id==="antr"&&openA>0?openA:id==="msgs"&&unread>0?unread:id==="ln"&&lnOffen>0?lnOffen:0;
+  // P2 : badge « Wer hat nicht bestätigt » — MA en attente + retours WhatsApp
+  // à valider + planungs_faelle offen (le hook rend 0 sans semaine).
+  const ub=useUnbestaetigt(week,{waState:props.waState});
+  const ubBadge=allow.includes("unbest")?ub.badge:0;
+  const badge=(id)=>id==="antr"&&openA>0?openA:id==="msgs"&&unread>0?unread:id==="ln"&&lnOffen>0?lnOffen:id==="unbest"&&ubBadge>0?ubBadge:0;
   const label=NAVG.flatMap(g=>g[1]).find(n=>n[0]===view)?.[1]||"";
   const go=(v)=>{if(allow.includes(v))setView(v);};
   return(<div className="shell">
@@ -846,7 +850,7 @@ function Dispo(props){
       <header className="mainbar no-print">
         <button className="burger no-print" onClick={()=>setMenuOpen(true)} aria-label="Menu">☰</button>
         <div className="mainbar-t">{tt(label)}</div>
-        {["plan","bilanz","wa","fuel","material","ln"].includes(view)&&week&&<WeekPicker data={data} wi={wi} setWi={setWi}/>}
+        {["plan","bilanz","wa","unbest","fuel","material","ln"].includes(view)&&week&&<WeekPicker data={data} wi={wi} setWi={setWi}/>}
         <div className="mainbar-tools no-print">
           {/* P2 : cloche unifiée (PLAN-V2 §5) — le ziel navigue vers la vue legacy concernée */}
           <NotificationBell who={{art:"dispo",drole}}
@@ -871,6 +875,7 @@ function Dispo(props){
         {view==="fuel"&&<KraftstoffView {...props} week={week} drole={drole}/>}
         {view==="material"&&<MaterialView {...props} week={week}/>}
         {view==="wa"&&(week?<WhatsAppExport {...props} week={week} drole={drole}/>:<Empty>Keine Woche vorhanden.</Empty>)}
+        {view==="unbest"&&(week?<UnbestaetigtBoard {...props} week={week} drole={drole}/>:<Empty>Keine Woche vorhanden.</Empty>)}
         {view==="msgs"&&<MsgsView {...props} topics={topics}/>}
         {view==="antr"&&<Antraege {...props}/>}
         {view==="lohn"&&<LohnView {...props}/>}

@@ -12,7 +12,8 @@
 import { useEffect, useMemo, useRef } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
-import { bestaetigungRepository } from "./repository.js";
+import { bestaetigungRepository, rueckRepository } from "./repository.js";
+import { unbestaetigteZeilen } from "./rueck.js";
 import {
   wochenStatus, legacyProjektion, offeneVon, geaenderteVon, abgelehnteVon,
   alleSchichtenVon, wochenBilanz, farbeFuer, sKey, schnappschuss,
@@ -90,4 +91,45 @@ export function useBestaetigung(week, name, { onLegacy } = {}) {
     // tag + statusMap résument week/données ; onLegacy est stable côté appelant.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tag, statusMap, q.isLoading, name]);
+}
+
+// ============================================================
+//  useUnbestaetigt — board Einsatzplaner « Wer hat nicht bestätigt »
+//  + file de validation des retours WhatsApp + planungs_faelle.
+//  Sert aussi le badge du header Dispo (MA en attente + retours offen).
+// ============================================================
+export function useUnbestaetigt(week, { waState } = {}) {
+  const tag = (week && week.tag) || null;
+  const best = useBestaetigung(week); // tri-état lecture seule (couleurs & statuts)
+  const q = useQuery({
+    queryKey: ["unbestaetigt", tag || "?"],
+    queryFn: () => rueckRepository.uebersicht(tag),
+    enabled: !!tag,
+  });
+  const daten = q.data || { rueck: [], faelle: [], erinnerungen: {} };
+
+  const zeilen = useMemo(
+    () => unbestaetigteZeilen(week, best.statusMap, { waState: waState || {}, erinnerungen: daten.erinnerungen }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [week, best.statusMap, q.data, waState]
+  );
+
+  return useMemo(() => {
+    const refresh = () => {
+      queryClient.invalidateQueries({ queryKey: ["unbestaetigt", tag || "?"] });
+      queryClient.invalidateQueries({ queryKey: ["bestaetigung", tag || "?"] });
+    };
+    const offeneRueck = daten.rueck.filter((r) => r.st === "offen");
+    const offeneFaelle = daten.faelle.filter((f) => f.status === "offen");
+    return {
+      laedt: q.isLoading || best.laedt,
+      zeilen,                       // MA en attente (offen/pendeln/geändert)
+      rueck: daten.rueck, offeneRueck,
+      faelle: daten.faelle, offeneFaelle,
+      statusMap: best.statusMap,
+      badge: zeilen.length + offeneRueck.length + offeneFaelle.length,
+      refresh,
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tag, zeilen, q.data, q.isLoading, best.laedt, best.statusMap]);
 }

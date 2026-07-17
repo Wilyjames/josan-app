@@ -17,9 +17,9 @@ export function dispoName(email,dispoProfiles,konten){
   const k=(konten||[]).find(x=>emLow(x.email)===emLow(email));
   return (k&&(DROLE_LABEL[k.drole]||k.email))||email||"—";}
 export const DISPO_ALLOW={
- master:["cockpit","monat","finanzen","plan","quartal","bilanz","fuel","material","ln","wa","msgs","antr","lohn","lohnmonat","loehne","speicher","stamm","konto","showroom"],
- chefin:["cockpit","monat","finanzen","plan","quartal","bilanz","fuel","material","ln","wa","msgs","antr","lohn","lohnmonat","loehne","speicher","stamm","konto","showroom"],
- einsatzleiter:["cockpit","plan","quartal","bilanz","wa","msgs","antr","konto","showroom"],
+ master:["cockpit","monat","finanzen","plan","quartal","bilanz","fuel","material","ln","wa","unbest","msgs","antr","lohn","lohnmonat","loehne","speicher","stamm","konto","showroom"],
+ chefin:["cockpit","monat","finanzen","plan","quartal","bilanz","fuel","material","ln","wa","unbest","msgs","antr","lohn","lohnmonat","loehne","speicher","stamm","konto","showroom"],
+ einsatzleiter:["cockpit","plan","quartal","bilanz","wa","unbest","msgs","antr","konto","showroom"],
  statistiker:["monat","quartal","bilanz","finanzen","konto","showroom"],
  kraftstoff:["fuel","msgs","konto","showroom"],
  lohn:["lohnmonat","lohn","loehne","bilanz","monat","msgs","konto","showroom"],

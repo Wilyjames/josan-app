@@ -4,6 +4,7 @@
 // ============================================================
 export { default as SchichtBestaetigung } from "./components/SchichtBestaetigung.jsx";
 export { default as GanzeWocheLeiste } from "./components/GanzeWocheLeiste.jsx";
-export { useBestaetigung } from "./hooks.js";
-export { bestaetigungRepository, bestaetigungBackend, seedeDemoBestaetigung } from "./repository.js";
+export { default as UnbestaetigtBoard } from "./components/UnbestaetigtBoard.jsx";
+export { useBestaetigung, useUnbestaetigt } from "./hooks.js";
+export { bestaetigungRepository, rueckRepository, bestaetigungBackend, seedeDemoBestaetigung } from "./repository.js";
 export { farbeFuer, wochenStatus, wochenBilanz } from "./logic.js";

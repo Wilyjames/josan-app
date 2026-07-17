@@ -25,9 +25,13 @@ import { isoWeek } from "../../lib/dates.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 import { queryClient } from "../../data/queryClient.js";
 import { fingerprint, schnappschuss, sKey, wKey, leseLegacyConf } from "./logic.js";
+import { wendeRueckAn, gedeckteEinsaetze, fallText } from "./rueck.js";
 
 export const CONF_KEY = "state:conf";   // v1 — lecture seule ici
 export const CONF2_KEY = "state:conf2"; // extension tri-état (sidecar)
+export const RUECK_KEY = "state:warueck";         // retours WhatsApp erfasst (sidecar v2)
+export const FAELLE_KEY = "state:planungsfaelle"; // miroir KV de planungs_faelle (table P1)
+export const ERINNER_KEY = "state:erinner";       // relances par TAG_Name (stufe = 1 + länge)
 
 export function bestaetigungBackend() {
   if (DEMO) return "kv"; // démo = adapter kv sur la mémoire (recette réelle)
@@ -177,6 +181,109 @@ export const bestaetigungRepository = {
 };
 
 // ============================================================
+//  Repository Rückmeldung WhatsApp + relances + planungs_faelle
+//  (cahier §19 : erfasst par l'Einsatzplaner, PRÜFUNG et validation
+//  par l'Einsatzleiter AVANT tout update du tableau — tout horodaté).
+//  Sidecars KV purs (state:warueck / state:planungsfaelle /
+//  state:erinner) — aucune clé v1 touchée ; en backend 'tables' les
+//  conflits sont EN PLUS documentés dans la table P1 planungs_faelle
+//  (best-effort : zuweisung_id nullable tant que le mapping P3 manque).
+// ============================================================
+export const rueckRepository = {
+  /** Tout ce que voit le board d'une semaine : retours, fälle, relances. */
+  async uebersicht(tag) {
+    const [rueck, faelle, erinner] = await Promise.all([
+      sGet(RUECK_KEY, []), sGet(FAELLE_KEY, []), sGet(ERINNER_KEY, {})]);
+    return {
+      rueck: (rueck || []).filter((r) => r.tag === tag),
+      faelle: (faelle || []).filter((f) => f.tag === tag),
+      erinnerungen: nurWoche(erinner, tag),
+    };
+  },
+
+  /** Erfassen (Einsatzplaner) : le retour rejoint la file — RIEN n'est appliqué. */
+  async erfassen(rueck) {
+    const all = await sGet(RUECK_KEY, []);
+    await sSet(RUECK_KEY, [...(all || []), rueck]);
+    return rueck;
+  },
+
+  /** Relance groupée : horodate une Erinnerung par MA (stufe = 1 + länge). */
+  async erinnern(tag, namen, jetzt = new Date()) {
+    const erinner = await sGet(ERINNER_KEY, {});
+    const ts = jetzt.toISOString();
+    const neu = { ...(erinner || {}) };
+    for (const n of namen || []) { const k = wKey(tag, n); neu[k] = [...(neu[k] || []), ts]; }
+    await sSet(ERINNER_KEY, neu);
+    return (namen || []).length;
+  },
+
+  /** Validation Einsatzleiter : applique le statut (quelle:'whatsapp') sur les
+   *  Schichten couvertes — SAUF conflit (décision app définitive plus récente,
+   *  qui garde priorité) → chaque conflit devient un planungs_fall documenté. */
+  async validieren({ id, week, entschiedenVon }) {
+    const all = await sGet(RUECK_KEY, []);
+    const rueck = (all || []).find((r) => r.id === id && r.st === "offen");
+    if (!rueck || !week) return null;
+    const [conf, conf2] = await Promise.all([sGet(CONF_KEY, {}), sGet(CONF2_KEY, {})]);
+    const k = wKey(rueck.tag, rueck.name);
+    const alt = conf2[k] || { schichten: {} };
+    const alle = weekEinsaetze(week)
+      .filter((e) => e.wirk.zaehlt && e.name === rueck.name)
+      .map((e) => ({ schichtKey: sKey(e), snap: schnappschuss(e, week.monday) }));
+    const anwendungen = gedeckteEinsaetze(week, rueck)
+      .map((e) => ({ schichtKey: sKey(e), snap: schnappschuss(e, week.monday) }));
+    const basis = materialisiereLegacy({ ...alt.schichten }, conf[k], alle);
+    const jetzt = new Date();
+    const { schichten, angewendet, konflikte } = wendeRueckAn(basis, rueck, anwendungen, jetzt);
+    if (angewendet.length)
+      await sSet(CONF2_KEY, { ...conf2, [k]: { ...alt, ts: jetzt.toISOString(), schichten } });
+    // décision horodatée / tracée sur le retour
+    const ts = jetzt.toISOString();
+    await sSet(RUECK_KEY, (all || []).map((r) => r.id === id
+      ? { ...r, st: "validiert", entschieden_von: entschiedenVon || "", entschieden_am: ts, angewendet, konflikte }
+      : r));
+    // conflits → planungs_fall documenté (miroir KV + best-effort table P1)
+    let faelle = [];
+    if (konflikte.length) {
+      const bestand = await sGet(FAELLE_KEY, []);
+      faelle = konflikte.map((kf) => ({
+        id: uid(), tag: rueck.tag, name: rueck.name, schichtKey: kf.schichtKey,
+        beschreibung: fallText(rueck, kf), status: "offen",
+        quelle: "whatsapp_rueckmeldung", rueck_id: rueck.id, created_at: ts,
+      }));
+      await sSet(FAELLE_KEY, [...(bestand || []), ...faelle]);
+      if (bestaetigungBackend() === "tables") {
+        try {
+          const supabase = await sb();
+          await supabase.from("planungs_faelle")
+            .insert(faelle.map((f) => ({ beschreibung: f.beschreibung, status: "offen" })));
+        } catch (e) { console.error("[rueck] planungs_faelle", e); }
+      }
+    }
+    return { rueck: { ...rueck, st: "validiert", entschieden_am: ts }, angewendet, konflikte, faelle };
+  },
+
+  /** Refus Einsatzleiter : le retour est rejeté, rien n'est appliqué (tracé). */
+  async verwerfen({ id, entschiedenVon }) {
+    const all = await sGet(RUECK_KEY, []);
+    const ts = new Date().toISOString();
+    await sSet(RUECK_KEY, (all || []).map((r) => r.id === id && r.st === "offen"
+      ? { ...r, st: "verworfen", entschieden_von: entschiedenVon || "", entschieden_am: ts }
+      : r));
+  },
+
+  /** Clôture d'un planungs_fall (aligné sur l'enum P1 offen/entschieden). */
+  async fallErledigt(id, entschiedenVon) {
+    const all = await sGet(FAELLE_KEY, []);
+    const ts = new Date().toISOString();
+    await sSet(FAELLE_KEY, (all || []).map((f) => f.id === id
+      ? { ...f, status: "entschieden", entschieden_von: entschiedenVon || "", entschieden_am: ts }
+      : f));
+  },
+};
+
+// ============================================================
 //  Seed DÉMO — la semaine courante montre les 4 états (recette) :
 //    Daniel Hebinger  → bestätigt (vert, cohérent avec state:conf seedé)
 //    Teddy Noumsi     → pendeln (orange)
@@ -220,5 +327,25 @@ export function seedeDemoBestaetigung(week, jetzt = new Date()) {
   }
   // Bertan Bogazkaya : volontairement absent → offen.
   sSet(CONF2_KEY, conf2);
-  try { queryClient.invalidateQueries({ queryKey: ["bestaetigung"] }); } catch { /* hors React */ }
+  // ---- Retours WhatsApp en attente de validation (recette Einsatzleiter) :
+  //   Teddy — « Woche bestätigt » reçu APRÈS son pendeln → validable sans conflit.
+  //   Mesut — « bestätigt » reçu AVANT son refus app (vor 2 h, plus récent)
+  //           → à la validation : conflit → planungs_fall documenté.
+  const rueck = [];
+  if (E.some((e) => e.name === "Teddy Noumsi"))
+    rueck.push({ id: "wr-demo-teddy", tag: week.tag, name: "Teddy Noumsi",
+      umfang: "woche", schichtKey: null, antwort: "bestaetigt", grund: null,
+      empfangen_am: vor(1), erfasst_von: "Einsatzplanung (Demo)", erfasst_am: vor(1), st: "offen" });
+  const mesut = E.find((e) => e.name === "Mesut Akbas");
+  if (mesut)
+    rueck.push({ id: "wr-demo-mesut", tag: week.tag, name: "Mesut Akbas",
+      umfang: "schicht", schichtKey: sKey(mesut), antwort: "bestaetigt", grund: null,
+      empfangen_am: vor(4), erfasst_von: "Einsatzplanung (Demo)", erfasst_am: vor(4), st: "offen" });
+  sSet(RUECK_KEY, rueck);
+  sSet(FAELLE_KEY, []);
+  sSet(ERINNER_KEY, {});
+  try {
+    queryClient.invalidateQueries({ queryKey: ["bestaetigung"] });
+    queryClient.invalidateQueries({ queryKey: ["unbestaetigt"] });
+  } catch { /* hors React */ }
 }
