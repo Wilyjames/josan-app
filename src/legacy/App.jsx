@@ -16,6 +16,7 @@ import { DROLE_LABEL, DROLE_IC, dpAvatarId, dispoName, DISPO_ALLOW, BILANZ_SECS,
 import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, zuschlaegeFuer, lohnVoll, setPausenregel, normSd, isSakraFn, netMinutes, maByName, rateFor } from "../lib/lohn.js";
 import { PSA_BASE, PSA, SAFE_BASE, SAFE, psaFor, safeFor } from "../lib/psa.js";
 import { FUNKTIONEN, STATUS, MAT_STATUS, packWeek, unpackWeek, emptyBlock, weekEinsaetze, blockDays, computeWeek, allEinsaetze, weekIndexForDate, sakraOf, ruheVerstoesse, buildAbsences, isAbsent, nextShifts, buildICS } from "../lib/woche.js";
+import { planungRepository } from "../data/repositories/planung.js";
 import { parseWorkbook, exportWorkbook, parseRegister, exportBaukastenExcel } from "../lib/excel.js";
 import { AUSGABE_TYPEN, FIN_DEF, normFin, KM_EINHEIT, KM_KAT, isRegStorno, buildGeld, calcFuelWeek, kostenmodellRechnen } from "../lib/geld.js";
 
@@ -414,7 +415,7 @@ export default function App({account,onSignOut}={}){
   },[account,data]);
 
   useEffect(()=>{if(DEMO){setLoaded(true);return;}(async()=>{
-    let idx=await sGet("plan:index",null);
+    let idx=await planungRepository.listWeeks();
     if((!idx||!idx.length)&&typeof window!=="undefined"&&window.__SEED__){
       try{const S=window.__SEED__;
         const weeks=(S.weeks||[]).map(unpackWeek);
@@ -427,7 +428,7 @@ export default function App({account,onSignOut}={}){
     // On charge TOUJOURS (même sans données) : l'app doit être accessible pour importer ensuite.
     // JAMAIS de repli sur les données de démo — hors démo, l'app ne montre QUE le vrai Excel.
     const weeks=[];
-    if(idx&&idx.length){for(const tag of idx){const p=await sGet("plan:week:"+tag,null);if(p)weeks.push(unpackWeek(p));}}
+    if(idx&&idx.length){for(const tag of idx){const w=await planungRepository.readWeek(tag);if(w)weeks.push(w);}}
     const sd=await sGet("app:stammdaten",null);
     setData({weeks,stammdaten:normSd(sd)});
     const t=weekIndexForDate({weeks},today0());if(t>=0)setWi(t);
@@ -493,11 +494,14 @@ export default function App({account,onSignOut}={}){
   const setDispoMsgs=(v)=>{setDispoMsgsS(v);sSet("state:dispomsgs",v);};
   const setShowroom=(v)=>{setShowroomS(v);sSet("state:showroom",v);};
   const setUi=(v)=>{setUiS(v);applyUi(v);sSet("app:ui",v);};
-  const persistAll=async(d)=>{await sSet("plan:index",d.weeks.map(w=>w.tag));
-    for(const w of d.weeks)await sSet("plan:week:"+w.tag,packWeek(w));
+  // Persistance des semaines : UN SEUL point de passage — le repository planung
+  // (PLAN-V2 §4.1 palier 2). Flag 'kv' (défaut) = délégation pure vers sSet
+  // ("plan:week:"+tag, packWeek) : comportement strictement identique.
+  const persistAll=async(d)=>{await planungRepository.writeIndex(d.weeks.map(w=>w.tag));
+    for(const w of d.weeks)await planungRepository.writeWeek(w.tag,w);
     await sSet("app:stammdaten",d.stammdaten);};
   const saveWeekDebounced=(w)=>{clearTimeout(saveT.current[w.tag]);
-    saveT.current[w.tag]=setTimeout(()=>sSet("plan:week:"+w.tag,packWeek(w)),400);};
+    saveT.current[w.tag]=setTimeout(()=>planungRepository.writeWeek(w.tag,w),400);};
 
   const updateWeek=useCallback((i,mut)=>{setData(d=>{const weeks=d.weeks.slice();
     const w=JSON.parse(JSON.stringify(weeks[i]));mut(w);weeks[i]=w;saveWeekDebounced(w);

@@ -1,0 +1,399 @@
+// ============================================================
+//  Repository Planung — point de passage UNIQUE des semaines.
+//  PLAN-V2 §4.1 palier 2 + §6 (double-écriture par domaine).
+//
+//  Interface : readWeek(tag) / writeWeek(tag, week) / listWeeks()
+//  (+ writeIndex(tags), pendant que plan:index existe encore).
+//  `week` est toujours la forme DÉPLIÉE (unpackWeek) ; le repository
+//  gère pack/unpack et le mapping vers les tables P1.
+//
+//  Backends, sélectionnés par flag (défaut 'kv' = code path actuel) :
+//    'kv'     → window.storage / app_state (délégation pure, STRICTEMENT
+//               identique au comportement historique — y compris démo/local
+//               via sGet/sSet qui gèrent déjà MEM et localStorage).
+//    'dual'   → KV d'abord (source de vérité), PUIS tables best-effort
+//               (erreurs -> console + journal local de réconciliation).
+//    'tables' → lit/écrit les tables P1 (baustellen/schichten/zuweisungen/
+//               material_bewegungen) via supabase-js.
+//
+//  Flag : localStorage 'v2:read_from', sinon app_config('read_from_planung')
+//  (lu une fois, best-effort), sinon 'kv'. En mode DÉMO : toujours 'kv'
+//  (= l'implémentation mémoire actuelle, aucune requête réseau).
+// ============================================================
+import { sGet, sSet, DEMO } from "../../lib/storage.js";
+import { packWeek, unpackWeek, emptyBlock } from "../../lib/woche.js";
+import { clean, isX, slug, splitUhrzeit } from "../../lib/format.js";
+import { dayDate, isoDay } from "../../lib/dates.js";
+
+// ------------------------------------------------------------
+//  Flag de sélection du backend
+// ------------------------------------------------------------
+export const FLAG_KEY = "v2:read_from";
+const BACKENDS = ["kv", "dual", "tables"];
+let appConfigFlag = null;   // rempli (une fois, best-effort) depuis app_config
+let appConfigGeladen = false;
+
+export function planungBackend() {
+  if (DEMO) return "kv"; // démo : toujours l'implémentation mémoire actuelle
+  try {
+    const v = typeof localStorage !== "undefined" ? localStorage.getItem(FLAG_KEY) : null;
+    if (BACKENDS.includes(v)) return v;
+  } catch { /* localStorage indisponible */ }
+  ladeAppConfigFlag(); // asynchrone, best-effort — le défaut reste 'kv' en attendant
+  return BACKENDS.includes(appConfigFlag) ? appConfigFlag : "kv";
+}
+
+function ladeAppConfigFlag() {
+  if (appConfigGeladen || DEMO || typeof window === "undefined" || !window.storage) return;
+  appConfigGeladen = true;
+  (async () => {
+    try {
+      const supabase = await sb();
+      const { data } = await supabase
+        .from("app_config").select("value").eq("key", "read_from_planung").maybeSingle();
+      const v = data && data.value;
+      if (BACKENDS.includes(v)) appConfigFlag = v;
+    } catch { /* app_config absente ou RLS : on reste sur 'kv' */ }
+  })();
+}
+
+// Import paresseux du client Supabase : src/supabase.js a des side effects
+// (window.storage) et ne doit être tiré que si un backend tables est actif.
+async function sb() {
+  const m = await import("../../supabase.js");
+  return m.supabase;
+}
+
+// ------------------------------------------------------------
+//  Journal local de réconciliation (double-écriture, PLAN-V2 §6)
+// ------------------------------------------------------------
+export const SYNC_LOG_KEY = "v2:planung:sync_fehler";
+function logSyncFehler(tag, err) {
+  console.error("[planung] Double-écriture tables échouée pour", tag, err);
+  try {
+    const log = JSON.parse(localStorage.getItem(SYNC_LOG_KEY) || "[]");
+    log.push({ tag, am: new Date().toISOString(), fehler: String((err && err.message) || err) });
+    localStorage.setItem(SYNC_LOG_KEY, JSON.stringify(log.slice(-50)));
+  } catch { /* pas de localStorage : la console suffit */ }
+}
+export function leseSyncFehler() {
+  try { return JSON.parse(localStorage.getItem(SYNC_LOG_KEY) || "[]"); } catch { return []; }
+}
+
+// ============================================================
+//  Backend KV — délégation pure vers l'existant (app_state)
+// ============================================================
+const kv = {
+  async readWeek(tag) {
+    const p = await sGet("plan:week:" + tag, null);
+    return p ? unpackWeek(p) : null;
+  },
+  async writeWeek(tag, week) { await sSet("plan:week:" + tag, packWeek(week)); },
+  async listWeeks() { return await sGet("plan:index", null); },
+  async writeIndex(tags) { await sSet("plan:index", tags); },
+};
+
+// ============================================================
+//  Mapping semaine ↔ lignes des tables P1 (fonctions pures, testées)
+// ============================================================
+// Un Schicht par (block, jour) « occupé » ; sa colonne notiz porte un sidecar
+// JSON `v2kv` avec tout ce que les tables P1 ne modélisent pas encore
+// (kunde/anr/ln/lo/re/tp/ap, titres, distinction gemeldet/abgerechnet, ordre
+// des lignes pers) → le round-trip readWeek(tables) reste sans perte pour
+// tous les jours occupés. Clés d'idempotence : source_key (unique en base).
+
+export const schichtStatusEnum = (s) => ({
+  "Erfolgreich": "abgeschlossen",
+  "Ausfallschicht bezahlt": "ausfall_bezahlt",
+  "Ausfallschicht unbezahlt": "ausfall_unbezahlt",
+  "Storniert": "storniert",
+}[clean(s)] || "geplant"); // "" et "Problem" → geplant (statut v1 conservé dans v2kv)
+
+export const matStatusEnum = (s) => ({
+  "auf Baustelle": "auf_baustelle",
+  "bei Mitarbeiter": "bei_mitarbeiter",
+  "im Lager": "im_lager",
+  "in Rückgabe": "in_rueckgabe",
+  "defekt": "defekt",
+}[clean(s)] || "geplant");
+
+const persLeer = (pd) => !(pd && (pd.funktion || pd.gemeldet || pd.abgerechnet || pd.auto));
+
+/** Semaine dépliée → lignes { baustellen, schichten } prêtes pour l'upsert.
+ *  Retourne null si la semaine n'a pas de monday exploitable (pas de datum). */
+export function weekToRows(week) {
+  if (!week || !week.tag || !week.monday) return null;
+  const baustellen = new Map(); // source_key -> ligne
+  const schichten = [];
+  (week.blocks || []).forEach((b, bi) => {
+    const titel1 = (b.titles || []).find(Boolean) || "";
+    const bstName = titel1 || b.addr || `Baustelle ${week.tag} #${bi + 1}`;
+    const bstKey = "bst:" + (slug(b.addr || titel1) || `woche-${week.tag}-b${bi}`);
+    if (!baustellen.has(bstKey)) {
+      baustellen.set(bstKey, {
+        source_key: bstKey, name: bstName,
+        adresse: b.addr || null, auftrag_nr: b.rechnr || null,
+      });
+    }
+    for (let d = 0; d < 7; d++) {
+      const D = (b.days || [])[d] || {};
+      const titel = (b.titles || [])[d] || "";
+      const persTag = (b.pers || []).map((p) => (p.perDay || [])[d]);
+      const matTag = (b.mat || []).filter((m) => m.tag === d);
+      const belegt = D.uhrzeit || D.kunde || D.anr || titel ||
+        persTag.some((pd) => !persLeer(pd)) || matTag.length;
+      if (!belegt) continue;
+      const datum = isoDay(dayDate(week.monday, d));
+      if (!datum) continue;
+      const [von, bis] = splitUhrzeit(D.uhrzeit || "");
+      schichten.push({
+        source_key: `plan:${week.tag}:b${bi}:t${d}`,
+        baustelle_source_key: bstKey,
+        datum, von, bis,
+        typ: titel || null,
+        status: schichtStatusEnum(D.status),
+        kritisch: clean(D.kritisch).toUpperCase() === "JA",
+        // Sidecar v1 : permet le round-trip exact + la réconciliation KV↔tables.
+        notiz: JSON.stringify({ v2kv: {
+          monday: week.monday, bi, t: d,
+          addr: b.addr || "", rechnr: b.rechnr || "", titel,
+          uhrzeit: D.uhrzeit || "", kunde: D.kunde || "", anr: D.anr || "",
+          ln: D.ln || "", lo: D.lo || "", re: D.re || "",
+          status: D.status || "", kritisch: D.kritisch || "",
+          tp: D.tp || "", ap: D.ap || "",
+          p: (b.pers || []).map((p) => {
+            const x = (p.perDay || [])[d] || {};
+            return [x.funktion || "", x.gemeldet || "", x.abgerechnet || "", x.auto || ""];
+          }),
+          m: matTag.map((m) => [m.name, m.menge, m.status, m.standort]),
+        } }),
+        // Dérivés pour zuweisungen / material (pas des colonnes de schichten) :
+        _zuweisungen: persTag.map((pd, pi) => {
+          if (persLeer(pd)) return null;
+          const name = clean(pd.abgerechnet) || clean(pd.gemeldet);
+          if (!name) return null;
+          return { pi, name, funktion: pd.funktion || null, mit_auto: isX(pd.auto) };
+        }).filter(Boolean),
+        _material: matTag.map((m) => ({
+          name: clean(m.name), menge: Number(m.menge) || 1,
+          status: matStatusEnum(m.status), standort: m.standort || null,
+        })).filter((m) => m.name),
+      });
+    }
+  });
+  return { baustellen: [...baustellen.values()], schichten };
+}
+
+/** Lignes schichten (avec notiz sidecar) → semaine dépliée (forme unpackWeek). */
+export function rowsToWeek(tag, schichtRows) {
+  if (!schichtRows || !schichtRows.length) return null;
+  const parsed = [];
+  for (const r of schichtRows) {
+    try {
+      const x = JSON.parse(r.notiz || "{}").v2kv;
+      if (x && Number.isInteger(x.bi) && Number.isInteger(x.t)) { parsed.push(x); continue; }
+    } catch { /* notiz non-sidecar : reconstruction minimale ci-dessous */ }
+    // Ligne écrite hors repository (P2+) : reconstruction depuis les colonnes.
+    const d = r.datum ? new Date(r.datum + "T00:00:00") : null;
+    const mon = d ? new Date(d.getTime() - ((d.getDay() + 6) % 7) * 86400000) : null;
+    parsed.push({
+      monday: mon ? mon.toISOString() : null, bi: 0,
+      t: d && mon ? Math.round((d - mon) / 86400000) : 0,
+      addr: "", rechnr: "", titel: r.typ || "",
+      uhrzeit: r.von && r.bis ? `${String(r.von).slice(0, 5)} - ${String(r.bis).slice(0, 5)}` : "",
+      kunde: "", anr: "", ln: "", lo: "", re: "",
+      status: { abgeschlossen: "Erfolgreich", ausfall_bezahlt: "Ausfallschicht bezahlt",
+        ausfall_unbezahlt: "Ausfallschicht unbezahlt", storniert: "Storniert" }[r.status] || "",
+      kritisch: r.kritisch ? "JA" : "", tp: "", ap: "", p: [], m: [],
+    });
+  }
+  const monday = parsed.map((x) => x.monday).find(Boolean) || null;
+  const blocks = [];
+  for (const x of parsed) {
+    const b = (blocks[x.bi] = blocks[x.bi] || { ...emptyBlock(), pers: [], mat: [] });
+    b.addr = b.addr || x.addr; b.rechnr = b.rechnr || x.rechnr;
+    b.titles[x.t] = x.titel || "";
+    b.days[x.t] = { uhrzeit: x.uhrzeit, kunde: x.kunde, anr: x.anr, ln: x.ln, lo: x.lo,
+      re: x.re, status: x.status, kritisch: x.kritisch, tp: x.tp, ap: x.ap };
+    (x.p || []).forEach((row, pi) => {
+      while (b.pers.length <= pi) b.pers.push({ perDay: Array(7).fill(null)
+        .map(() => ({ funktion: "", gemeldet: "", abgerechnet: "", auto: "" })) });
+      b.pers[pi].perDay[x.t] = { funktion: row[0] || "", gemeldet: row[1] || "",
+        abgerechnet: row[2] || "", auto: row[3] || "" };
+    });
+    (x.m || []).forEach((m) => b.mat.push({ tag: x.t, name: m[0], menge: m[1],
+      status: m[2], standort: m[3] }));
+  }
+  // Les trous d'index de blocks (blocs sans aucun jour occupé) sont retirés.
+  return { tag, monday, blocks: blocks.filter(Boolean) };
+}
+
+// ============================================================
+//  Backend TABLES — écrit/lit baustellen/schichten/zuweisungen (+ material)
+// ============================================================
+const inList = (keys) => `(${keys.map((k) => `"${String(k).replace(/"/g, "")}"`).join(",")})`;
+const wurf = (error, wo) => { if (error) throw new Error(`${wo}: ${error.message || error}`); };
+
+async function writeWeekTables(week) {
+  const rows = weekToRows(week);
+  if (!rows) return; // semaine sans monday : rien à projeter
+  const supabase = await sb();
+
+  // 1) Baustellen (idempotent par source_key).
+  const { data: bsts, error: e1 } = await supabase.from("baustellen")
+    .upsert(rows.baustellen, { onConflict: "source_key" }).select("id,source_key");
+  wurf(e1, "baustellen");
+  const bstId = new Map((bsts || []).map((b) => [b.source_key, b.id]));
+
+  // 2) Schichten (idempotent par source_key) — on récupère id + version
+  //    (la version courante sert de bestaetigte_version : Zuweisungen vertes,
+  //    conformément à §6.3 « Zuweisungen migrées = bestaetigt »).
+  const schichtRows = rows.schichten.map((s) => ({
+    source_key: s.source_key, baustelle_id: bstId.get(s.baustelle_source_key),
+    datum: s.datum, von: s.von, bis: s.bis, typ: s.typ,
+    status: s.status, kritisch: s.kritisch, notiz: s.notiz,
+  }));
+  let schichtIds = new Map(), schichtVersion = new Map();
+  if (schichtRows.length) {
+    const { data: schs, error: e2 } = await supabase.from("schichten")
+      .upsert(schichtRows, { onConflict: "source_key" }).select("id,source_key,version");
+    wurf(e2, "schichten");
+    schichtIds = new Map((schs || []).map((s) => [s.source_key, s.id]));
+    schichtVersion = new Map((schs || []).map((s) => [s.source_key, s.version]));
+  }
+
+  // 3) Schichten disparus de la semaine → suppression (cascade zuweisungen).
+  const del = supabase.from("schichten").delete().like("source_key", `plan:${week.tag}:%`);
+  const { error: e3 } = rows.schichten.length
+    ? await del.not("source_key", "in", inList(rows.schichten.map((s) => s.source_key)))
+    : await del;
+  wurf(e3, "schichten (purge)");
+
+  const ids = [...schichtIds.values()];
+  if (!ids.length) return;
+
+  // 4) Mitarbeiter : résolution par nom, fiches minimales sinon (§6 :
+  //    quelle='migration', source_key idempotent, fusion des doublons en P5).
+  const namen = [...new Set(rows.schichten.flatMap((s) => s._zuweisungen.map((z) => z.name)))];
+  const maId = new Map();
+  if (namen.length) {
+    const { data: mas, error: e4 } = await supabase.from("mitarbeiter")
+      .select("id,name").in("name", namen).is("deleted_at", null);
+    wurf(e4, "mitarbeiter");
+    (mas || []).forEach((m) => maId.set(m.name, m.id));
+    const fehlend = namen.filter((n) => !maId.has(n));
+    if (fehlend.length) {
+      const { data: neu, error: e5 } = await supabase.from("mitarbeiter")
+        .upsert(fehlend.map((n) => ({ name: n, quelle: "migration",
+          migration_status: "review", source_key: "ma:" + slug(n) })),
+          { onConflict: "source_key" }).select("id,name");
+      wurf(e5, "mitarbeiter (anlegen)");
+      (neu || []).forEach((m) => maId.set(m.name, m.id));
+    }
+  }
+
+  // 5) Zuweisungen : miroir complet de la semaine (KV = vérité) — remplacement.
+  const { error: e6 } = await supabase.from("zuweisungen").delete().in("schicht_id", ids);
+  wurf(e6, "zuweisungen (purge)");
+  const zuwRows = [];
+  for (const s of rows.schichten) {
+    const sid = schichtIds.get(s.source_key);
+    const gesehen = new Set();
+    for (const z of s._zuweisungen) {
+      const mid = maId.get(z.name);
+      if (!sid || !mid || gesehen.has(mid)) continue; // unique(schicht, ma)
+      gesehen.add(mid);
+      zuwRows.push({ schicht_id: sid, mitarbeiter_id: mid, funktion: z.funktion,
+        mit_auto: z.mit_auto, status: "bestaetigt",
+        bestaetigte_version: schichtVersion.get(s.source_key) || 1 });
+    }
+  }
+  if (zuwRows.length) {
+    const { error: e7 } = await supabase.from("zuweisungen").insert(zuwRows);
+    wurf(e7, "zuweisungen");
+  }
+
+  // 6) Matériel : catalogue par nom (unique), puis mouvements en remplacement.
+  const matNamen = [...new Set(rows.schichten.flatMap((s) => s._material.map((m) => m.name)))];
+  const { error: e8 } = await supabase.from("material_bewegungen").delete().in("schicht_id", ids);
+  wurf(e8, "material_bewegungen (purge)");
+  if (matNamen.length) {
+    const { data: kat, error: e9 } = await supabase.from("material_katalog")
+      .upsert(matNamen.map((n) => ({ name: n })), { onConflict: "name" }).select("id,name");
+    wurf(e9, "material_katalog");
+    const katId = new Map((kat || []).map((k) => [k.name, k.id]));
+    const bewRows = rows.schichten.flatMap((s) => s._material.map((m) => ({
+      material_id: katId.get(m.name), schicht_id: schichtIds.get(s.source_key),
+      baustelle_id: bstId.get(s.baustelle_source_key),
+      richtung: "hin", menge: m.menge, status: m.status, standort: m.standort,
+    })).filter((r) => r.material_id && r.schicht_id));
+    if (bewRows.length) {
+      const { error: e10 } = await supabase.from("material_bewegungen").insert(bewRows);
+      wurf(e10, "material_bewegungen");
+    }
+  }
+}
+
+async function readWeekTables(tag) {
+  const supabase = await sb();
+  const { data, error } = await supabase.from("schichten")
+    .select("source_key,datum,von,bis,typ,status,kritisch,notiz")
+    .like("source_key", `plan:${tag}:%`).order("source_key");
+  wurf(error, "schichten (lecture)");
+  return rowsToWeek(tag, data || []);
+}
+
+async function listWeeksTables() {
+  const supabase = await sb();
+  const { data, error } = await supabase.from("schichten")
+    .select("source_key,datum").like("source_key", "plan:%");
+  wurf(error, "schichten (index)");
+  const minDatum = new Map(); // tag -> plus petit datum (ordre chronologique)
+  for (const r of data || []) {
+    const tag = String(r.source_key).split(":")[1];
+    if (!tag) continue;
+    if (!minDatum.has(tag) || r.datum < minDatum.get(tag)) minDatum.set(tag, r.datum);
+  }
+  const tags = [...minDatum.keys()].sort((a, b) => (minDatum.get(a) < minDatum.get(b) ? -1 : 1));
+  return tags.length ? tags : null; // même contrat que plan:index absent
+}
+
+// ============================================================
+//  Façade — sérialise les écritures tables par tag (dual best-effort)
+// ============================================================
+const tablesQueue = new Map(); // tag -> promesse de la dernière écriture
+
+function queueTablesWrite(tag, week) {
+  const prev = tablesQueue.get(tag) || Promise.resolve();
+  const next = prev
+    .catch(() => {}) // une erreur précédente ne bloque pas la suite
+    .then(() => writeWeekTables(week));
+  tablesQueue.set(tag, next.catch(() => {}));
+  return next;
+}
+
+export const planungRepository = {
+  /** Semaine dépliée (unpackWeek) ou null. */
+  async readWeek(tag) {
+    return planungBackend() === "tables" ? readWeekTables(tag) : kv.readWeek(tag);
+  },
+
+  /** `week` est la semaine dépliée. 'kv' = comportement historique exact ;
+   *  'dual' = KV (vérité) puis tables best-effort ; 'tables' = tables seules. */
+  async writeWeek(tag, week) {
+    const backend = planungBackend();
+    if (backend === "tables") { await queueTablesWrite(tag, week); return; }
+    await kv.writeWeek(tag, week);
+    if (backend === "dual") queueTablesWrite(tag, week).catch((e) => logSyncFehler(tag, e));
+  },
+
+  /** Liste ordonnée des tags de semaines (null si aucune, comme plan:index). */
+  async listWeeks() {
+    return planungBackend() === "tables" ? listWeeksTables() : kv.listWeeks();
+  },
+
+  /** plan:index — n'existe qu'en KV (dérivé des source_keys côté tables). */
+  async writeIndex(tags) {
+    if (planungBackend() !== "tables") await kv.writeIndex(tags);
+  },
+};

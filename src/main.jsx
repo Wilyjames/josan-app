@@ -2,9 +2,11 @@
 import "./supabase.js";
 import React from "react";
 import { createRoot } from "react-dom/client";
+import { QueryClientProvider } from "@tanstack/react-query";
 import AuthGate from "./AuthGate.jsx";
 import App from "./legacy/App.jsx";
 import AppRouter from "./router.jsx";
+import { queryClient } from "./data/queryClient.js";
 
 // Harnais de dev — DÉSACTIVÉ en production (import.meta.env.DEV = false au build).
 //  ?dev=dispo        → compte Disposition/master + données démo locales
@@ -15,7 +17,13 @@ if (dev === "dispo") tree = <App account={{ role: "disposition", drole: "master"
 else if (dev === "ma") tree = <App account={{ role: "mitarbeiter", mitarbeiter_id: new URLSearchParams(location.search).get("mid") || "", __devDemo: true }} />;
 else tree = <AuthGate />;
 
-createRoot(document.getElementById("root")).render(<AppRouter legacy={tree} />);
+// QueryClientProvider (PLAN-V2 §4.1) : inoffensif tant que rien n'appelle useQuery —
+// prépare le data layer v2 (repositories + broadcast → invalidateQueries).
+createRoot(document.getElementById("root")).render(
+  <QueryClientProvider client={queryClient}>
+    <AppRouter legacy={tree} />
+  </QueryClientProvider>
+);
 
 // PWA : app installable sur téléphone (icône écran d'accueil, plein écran).
 // Uniquement en production — évite d'interférer avec le HMR en développement.
