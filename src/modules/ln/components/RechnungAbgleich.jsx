@@ -6,13 +6,13 @@
 //  Rétrocompatibilité : confirmer écrit rechnr + haken RE exactement comme
 //  FinanzenView / LNView v1 (source de vérité `week.blocks[bi].rechnr`).
 // ============================================================
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { C } from "../../../styles.js";
 import { clean } from "../../../lib/format.js";
 import { DAYS_S, dateLabel } from "../../../lib/dates.js";
 import { manuellGrundLabel, vorschlagListe, manuellListe, zugeordnetListe, offenListe,
-  ausgangNummern, baustellenImZeitraum } from "../rechnung.js";
+  ausgangNummern, baustellenImZeitraum, rechnungZeitraum, zeitraumAlsTage } from "../rechnung.js";
 import { wochenTage } from "../management.js";
 
 function Sec({ n, t, sub, children }) {
@@ -36,8 +36,12 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast }) {
   const [pickFor, setPickFor] = useState(null); // key ciblée pour la sélection manuelle
   const [pickNr, setPickNr] = useState("");
   // Rechnung per Leistungszeitraum (§88) : Nr aus Ausgang + von/bis über die Woche.
-  const [zrOffen, setZrOffen] = useState(false);
-  const [zrNr, setZrNr] = useState("");
+  // Section IMMER sichtbar (nicht mehr eingeklappt) : Nr direkt aus dem Ausgang,
+  // Von/Bis = Einsatzzeitraum der Rechnung (vorbelegt) oder manuell.
+  const [zrNr, setZrNr] = useState(() => {
+    const a = ausgangNummern(rechnreg);
+    return a[0] ? clean(a[0].nr) : "";
+  });
   const [zrVon, setZrVon] = useState(null);
   const [zrBis, setZrBis] = useState(null);
 
@@ -48,6 +52,30 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast }) {
   const offen = offenListe(eintraege);
   const wTage = week ? wochenTage(week) : [];
   const ausgang = ausgangNummern(rechnreg);
+
+  // Einsatzzeitraum der gewählten Rechnung (aus der Ausgangstabelle gelesen).
+  const zrRow = alleRows.find((r) => clean(r.nr) === clean(zrNr)) || null;
+  const zrInfo = rechnungZeitraum(zrRow); // { hat, von, bis }
+  // Fällt der Leistungszeitraum der Rechnung in die angezeigte Woche? Nur dann
+  // sind Von/Bis wirklich vorbelegt; sonst muss der Manager die Woche wechseln.
+  const zrMapped = zrInfo.hat ? zeitraumAlsTage(week, zrInfo.von, zrInfo.bis) : null;
+
+  // PRÉ-REMPLISSAGE : dès qu'une Rechnung est choisie, si elle porte un
+  // Leistungszeitraum → Von/Bis vorbelegt (auf die Woche gemappt) ; sonst →
+  // Vorgabe = ganze Woche, der Manager wählt manuell.
+  useEffect(() => {
+    const row = alleRows.find((r) => clean(r.nr) === clean(zrNr));
+    const zr = rechnungZeitraum(row);
+    if (zr.hat) {
+      const t = zeitraumAlsTage(week, zr.von, zr.bis);
+      if (t) { setZrVon(t.vonD); setZrBis(t.bisD); return; }
+    }
+    setZrVon(wTage[0] ? wTage[0].d : null);
+    setZrBis(wTage.length ? wTage[wTage.length - 1].d : null);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [zrNr, week]);
+
+  const covered = (zrVon != null && zrBis != null) ? baustellenImZeitraum(week, zrVon, zrBis) : [];
 
   const startPick = (e) => {
     setPickFor(e.key);
@@ -65,7 +93,6 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast }) {
     if (zrVon == null || zrBis == null) return toast && toast(tt("Bitte einen Zeitraum wählen"), "warn");
     const row = alleRows.find((r) => clean(r.nr) === clean(zrNr));
     await rechnungZeitraumZuordnen(clean(zrNr), row ? row.eingNetto : null, zrVon, zrBis);
-    setZrOffen(false); setZrNr("");
   };
 
   // Sélecteur : d'abord les candidats de la Baustelle, puis tout le registre.
@@ -93,48 +120,59 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast }) {
         <Kpi l="Ohne Rechnung" v={bilanz.offen || 0} c={bilanz.offen ? C.amber : C.green} />
       </div>
 
-      {/* ---------- Rechnung per Leistungszeitraum → alle Baustellen (§88) ---------- */}
+      {/* ---------- Rechnung per Leistungszeitraum → alle Baustellen (§88) ----------
+          IMMER sichtbar (nicht eingeklappt) : die Rechnungs-Nr. kommt direkt aus
+          der Ausgangstabelle; trägt die Rechnung einen Leistungszeitraum, sind
+          Von/Bis vorbelegt (Einsatzzeitraum lt. Rechnung), sonst manuell. */}
       <Sec n="🗓" t="RECHNUNG PER LEISTUNGSZEITRAUM ZUORDNEN"
-        sub="Trägt eine Rechnung einen Leistungszeitraum, wird die Rechnungs-Nr. (immer aus der Ausgangstabelle, nie von Hand) allen Baustellen zugeordnet, deren Tag in [von–bis] fällt. Jede erhält dieselbe Nr. + RE-Haken.">
-        {!zrOffen
-          ? <div className="rg-actions no-print">
-              <button className="btn-mini" onClick={() => { setZrOffen(true); setZrNr(ausgang[0] ? clean(ausgang[0].nr) : ""); setZrVon(wTage[0] ? wTage[0].d : null); setZrBis(wTage.length ? wTage[wTage.length - 1].d : null); }}>
-                🗓 {tt("Leistungszeitraum zuordnen …")}</button>
-            </div>
-          : (() => {
-              const covered = (zrVon != null && zrBis != null) ? baustellenImZeitraum(week, zrVon, zrBis) : [];
-              return (
-                <div className="ln-panel" style={{ borderColor: C.prim }}>
-                  <div className="ln-panel-t">🗓 {tt("Rechnung aus dem Ausgang + Zeitraum wählen")}</div>
-                  {ausgang.length
-                    ? <select className="inp" value={zrNr} onChange={(ev) => setZrNr(ev.target.value)}>
-                        <option value="">{tt("— Rechnungs-Nr. aus dem Ausgang —")}</option>
-                        {ausgang.map((r) => <option key={r.nr} value={clean(r.nr)}>
-                          {`Nr. ${r.nr} · ${eur(r.eingNetto)} · ${r.kunde || "—"}${r.baustelle ? " · " + r.baustelle : ""}`}
-                        </option>)}
-                      </select>
-                    : <div className="hint">{tt("Kein Rechnungsausgang geladen — Tab „Daten“ → Register hochladen.")}</div>}
-                  <div className="rowbtns">
-                    <label className="fns">{tt("Von")} <select className="inp" value={zrVon ?? ""} onChange={(ev) => setZrVon(+ev.target.value)}>
-                      {wTage.map((t) => <option key={t.d} value={t.d}>{tt(DAYS_S[t.d])} {t.dd ? dateLabel(t.dd) : ""}</option>)}
-                    </select></label>
-                    <label className="fns">{tt("Bis")} <select className="inp" value={zrBis ?? ""} onChange={(ev) => setZrBis(+ev.target.value)}>
-                      {wTage.map((t) => <option key={t.d} value={t.d}>{tt(DAYS_S[t.d])} {t.dd ? dateLabel(t.dd) : ""}</option>)}
-                    </select></label>
+        sub="Die Rechnungs-Nr. kommt immer aus der Ausgangstabelle (nie von Hand). Trägt die Rechnung einen Leistungszeitraum, werden Von/Bis automatisch vorbelegt (Einsatzzeitraum lt. Rechnung). Die Nr. wird allen Baustellen zugeordnet, deren Tag in [von–bis] fällt — jede erhält dieselbe Nr. + RE-Haken.">
+        <div className="ln-panel" style={{ borderColor: C.prim }}>
+          <div className="ln-panel-t">🗓 {tt("Einsatzzeitraum der Rechnung")}</div>
+          {ausgang.length
+            ? <select className="inp" value={zrNr} onChange={(ev) => setZrNr(ev.target.value)}>
+                <option value="">{tt("— Rechnungs-Nr. aus dem Ausgang —")}</option>
+                {ausgang.map((r) => {
+                  const zr = rechnungZeitraum(r);
+                  return <option key={r.nr} value={clean(r.nr)}>
+                    {`Nr. ${r.nr} · ${eur(r.eingNetto)} · ${r.kunde || "—"}${r.baustelle ? " · " + r.baustelle : ""}${zr.hat ? ` · 🗓 ${dateLabel(zr.von)}–${dateLabel(zr.bis)}` : ""}`}
+                  </option>;
+                })}
+              </select>
+            : <div className="hint">{tt("Kein Rechnungsausgang geladen — Tab „Daten“ → Register hochladen.")}</div>}
+
+          {/* Einsatzzeitraum lt. Rechnung : vorbelegt (in dieser Woche), außerhalb
+              der Woche, oder gar kein Zeitraum → manuell */}
+          {zrNr && (zrInfo.hat
+            ? (zrMapped
+                ? <div className="fns" style={{ color: C.green, margin: "6px 0" }}>
+                    🗓 {tt("Einsatzzeitraum lt. Rechnung")}: <b>{dateLabel(zrInfo.von)} – {dateLabel(zrInfo.bis)}</b> · {tt("Von/Bis vorbelegt")}
                   </div>
-                  <div className="fns" style={{ margin: "4px 0" }}>{tt("Betroffene Baustellen")} ({covered.length}):</div>
-                  <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
-                    {covered.length
-                      ? covered.map((c) => <span key={c.key} className="wchip blue">🏗 {c.title} · {c.gedeckteTage.length} {tt("Tage")}</span>)
-                      : <span className="fns">{tt("Keine Baustelle in diesem Zeitraum")}</span>}
-                  </div>
-                  <div className="rowbtns no-print" style={{ marginTop: 6 }}>
-                    <button className="btn-mini green" disabled={!zrNr || !covered.length} onClick={sendZeitraum}>
-                      ✓ {tt("Nr. allen zuordnen")} ({covered.length})</button>
-                    <button className="linkbtn" onClick={() => setZrOffen(false)}>{tt("Abbrechen")}</button>
-                  </div>
-                </div>);
-            })()}
+                : <div className="fns" style={{ color: C.amber, margin: "6px 0" }}>
+                    🗓 {tt("Einsatzzeitraum lt. Rechnung")}: <b>{dateLabel(zrInfo.von)} – {dateLabel(zrInfo.bis)}</b> · {tt("liegt außerhalb dieser Woche — Woche wechseln oder manuell wählen")}
+                  </div>)
+            : <div className="fns" style={{ color: C.amber, margin: "6px 0" }}>
+                ⚠ {tt("Kein Zeitraum in der Rechnung — bitte manuell wählen")}
+              </div>)}
+
+          <div className="rowbtns">
+            <label className="fns">{tt("Von")} <select className="inp" value={zrVon ?? ""} onChange={(ev) => setZrVon(+ev.target.value)}>
+              {wTage.map((t) => <option key={t.d} value={t.d}>{tt(DAYS_S[t.d])} {t.dd ? dateLabel(t.dd) : ""}</option>)}
+            </select></label>
+            <label className="fns">{tt("Bis")} <select className="inp" value={zrBis ?? ""} onChange={(ev) => setZrBis(+ev.target.value)}>
+              {wTage.map((t) => <option key={t.d} value={t.d}>{tt(DAYS_S[t.d])} {t.dd ? dateLabel(t.dd) : ""}</option>)}
+            </select></label>
+          </div>
+          <div className="fns" style={{ margin: "4px 0" }}>{tt("Betroffene Baustellen")} ({covered.length}):</div>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+            {covered.length
+              ? covered.map((c) => <span key={c.key} className="wchip blue">🏗 {c.title} · {c.gedeckteTage.length} {tt("Tage")}</span>)
+              : <span className="fns">{tt("Keine Baustelle in diesem Zeitraum")}</span>}
+          </div>
+          <div className="rowbtns no-print" style={{ marginTop: 6 }}>
+            <button className="btn-mini green" disabled={!zrNr || !covered.length} onClick={sendZeitraum}>
+              ✓ {tt("Nr. allen zuordnen")} ({covered.length})</button>
+          </div>
+        </div>
       </Sec>
 
       {/* ---------- Vorschläge 1:1 à confirmer ---------- */}

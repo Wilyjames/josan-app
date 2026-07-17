@@ -9,6 +9,7 @@ import {
   baustellenDerWoche, rechnungAbgleich,
   vorschlagListe, manuellListe, zugeordnetListe, offenListe,
   baustellenImZeitraum, ausgangNummern,
+  rechnungZeitraum, zeitraumAlsTage,
 } from "../rechnung.js";
 
 // --- Fabrique de semaine ---------------------------------------------------
@@ -173,5 +174,70 @@ describe("Rechnung per Leistungszeitraum — baustellenImZeitraum / ausgangNumme
     ] };
     const nums = ausgangNummern(reg);
     expect(nums.map((r) => r.nr)).toEqual(["26030", "26001"]); // Storno exclu, tri desc
+  });
+});
+
+describe("Einsatzzeitraum aus der Rechnung — rechnungZeitraum / zeitraumAlsTage (§88)", () => {
+  // Dates absolues telles que stockées dans rechnreg.rows (colonne leistungszeitraum).
+  const iso = (y, m, d) => new Date(y, m, d).toISOString();
+
+  it("rechnungZeitraum : von/bis absents → kein Zeitraum (hat=false)", () => {
+    expect(rechnungZeitraum(row({})).hat).toBe(false);
+    expect(rechnungZeitraum(row({ von: null, bis: null })).hat).toBe(false);
+    expect(rechnungZeitraum(null).hat).toBe(false);
+  });
+
+  it("rechnungZeitraum : von/bis présents → hat=true, bornes ordonnées", () => {
+    const z = rechnungZeitraum(row({ von: iso(2026, 6, 14), bis: iso(2026, 6, 16) }));
+    expect(z.hat).toBe(true);
+    expect(z.von instanceof Date && z.bis instanceof Date).toBe(true);
+    expect(z.von <= z.bis).toBe(true);
+    // von > bis dans la ligne → normalisé (ordre croissant)
+    const z2 = rechnungZeitraum(row({ von: iso(2026, 6, 16), bis: iso(2026, 6, 14) }));
+    expect(z2.von <= z2.bis).toBe(true);
+  });
+
+  // Semaine dont le lundi = 13.07.2026 (index 0..6 = 13..19.07).
+  it("zeitraumAlsTage : dates de la Rechnung → indices de jour (pré-remplissage)", () => {
+    const week = mkWeek([
+      mkBlock("Mo", { 0: { a: "A-1" } }),
+      mkBlock("Di", { 1: { a: "A-2" } }),
+      mkBlock("Mi", { 2: { a: "A-3" } }),
+      mkBlock("Do", { 3: { a: "A-4" } }),
+      mkBlock("Fr", { 4: { a: "A-5" } }),
+    ]);
+    expect(zeitraumAlsTage(week, iso(2026, 6, 14), iso(2026, 6, 16))).toEqual({ vonD: 1, bisD: 3 });
+    expect(zeitraumAlsTage(week, iso(2026, 6, 13), iso(2026, 6, 17))).toEqual({ vonD: 0, bisD: 4 });
+  });
+
+  it("zeitraumAlsTage : snap sur les jours actifs (lacunes/week-end)", () => {
+    const week = mkWeek([
+      mkBlock("Mo", { 0: { a: "A-1" } }),
+      mkBlock("Mi", { 2: { a: "A-3" } }),
+      mkBlock("Fr", { 4: { a: "A-5" } }),
+    ]);
+    // Di–Do → Von remonte à Mi(2), Bis redescend à Mi(2).
+    expect(zeitraumAlsTage(week, iso(2026, 6, 14), iso(2026, 6, 16))).toEqual({ vonD: 2, bisD: 2 });
+  });
+
+  it("zeitraumAlsTage : zeitraum hors semaine ou vide → null (saisie manuelle)", () => {
+    const week = mkWeek([mkBlock("Mo", { 0: { a: "A-1" } })]);
+    expect(zeitraumAlsTage(week, iso(2026, 6, 6), iso(2026, 6, 8))).toBe(null); // semaine précédente
+    expect(zeitraumAlsTage(week, null, null)).toBe(null);
+  });
+
+  it("flux complet : Rechnung avec zeitraum → pré-rempli → Baustellen couverts", () => {
+    const week = mkWeek([
+      mkBlock("Mo-Baustelle", { 0: { a: "A-1" } }),
+      mkBlock("Mi-Baustelle", { 2: { a: "A-2" } }),
+      mkBlock("Fr-Baustelle", { 4: { a: "A-3" } }),
+    ]);
+    const rechnung = row({ nr: "26030", von: iso(2026, 6, 13), bis: iso(2026, 6, 15) }); // Mo–Mi
+    const z = rechnungZeitraum(rechnung);
+    expect(z.hat).toBe(true);
+    const t = zeitraumAlsTage(week, z.von, z.bis);
+    expect(t).toEqual({ vonD: 0, bisD: 2 });
+    const cov = baustellenImZeitraum(week, t.vonD, t.bisD).map((o) => o.title).sort();
+    expect(cov).toEqual(["Mi-Baustelle", "Mo-Baustelle"]); // Fr hors période
   });
 });

@@ -20,6 +20,7 @@
 import { statusWirkung } from "../../lib/lohn.js";
 import { isRegStorno } from "../../lib/geld.js";
 import { clean } from "../../lib/format.js";
+import { revDate } from "../../lib/dates.js";
 
 // ------------------------------------------------------------
 //  Prédicats sur une ligne du Rechnungsausgang (rechnreg.rows)
@@ -198,6 +199,69 @@ export function ausgangNummern(rechnreg) {
     .filter((r) => r && r.nr != null && String(r.nr).trim() !== "" && !istStorno(r))
     .slice()
     .sort((a, b) => String(b.nr).localeCompare(String(a.nr), undefined, { numeric: true }));
+}
+
+// ------------------------------------------------------------
+//  Einsatzzeitraum PORTÉ PAR LA RECHNUNG (Wortlaut §88 : « si le Rechnung a un
+//  Leistungszeitraum il doit pouvoir saisir le einsatzzeitraum et l'attribuer a
+//  un baustelle..ainsi le baustelle innerhalb ce leistungszeitraum recevrons
+//  tous ce Rechnungsnummer »). La ligne de l'Ausgangstabelle porte (ou non) un
+//  Leistungszeitraum dans ses colonnes von/bis (dates absolues, remplies à
+//  l'import depuis la colonne « leistungszeitraum » ; null si absente). On lit
+//  ce zeitraum tel quel pour PRÉ-REMPLIR Von/Bis dès que la facture est choisie.
+// ------------------------------------------------------------
+/** Einsatzzeitraum lu directement sur la ligne du Rechnungsausgang.
+ *  @returns { hat:boolean, von:Date|null, bis:Date|null } — hat=false quand la
+ *  facture ne porte aucun Leistungszeitraum (→ saisie manuelle par le Manager). */
+export function rechnungZeitraum(row) {
+  const von = row && row.von ? revDate(row.von) : null;
+  const bis = row && row.bis ? revDate(row.bis) : null;
+  if (!von && !bis) return { hat: false, von: null, bis: null };
+  const a = von || bis, b = bis || von;
+  if (!a || !b) return { hat: false, von: null, bis: null };
+  return a <= b ? { hat: true, von: a, bis: b } : { hat: true, von: b, bis: a };
+}
+
+/** Jours actifs (index 0..6) d'une semaine — union de tous les blocs avec
+ *  contenu (domaine des sélecteurs Von/Bis d'un Leistungszeitraum). */
+function aktiveTageIndizes(week) {
+  const set = new Set();
+  ((week && week.blocks) || []).forEach((b) => {
+    for (let d = 0; d < 7; d++) {
+      const D = (b.days && b.days[d]) || {};
+      if (D.uhrzeit || D.kunde || D.anr) set.add(d);
+    }
+  });
+  return [...set].sort((a, b) => a - b);
+}
+const tagStart = (d) => { const x = new Date(d); x.setHours(0, 0, 0, 0); return x.getTime(); };
+
+/** Mappe l'Einsatzzeitraum d'une Rechnung (dates absolues von/bis) sur les index
+ *  de jour [0..6] de la semaine affichée, borné à ses jours actifs. Sert à
+ *  PRÉ-REMPLIR les sélecteurs Von/Bis quand la facture choisie porte un
+ *  Leistungszeitraum.
+ *  @returns { vonD, bisD } (index de jour actif) ou null si le zeitraum ne
+ *  recoupe pas la semaine / aucune date exploitable. */
+export function zeitraumAlsTage(week, von, bis) {
+  const tage = aktiveTageIndizes(week);
+  const monday = revDate(week && week.monday);
+  if (!tage.length || !monday || (!von && !bis)) return null;
+  const idx = (dt) => {
+    const d = revDate(dt);
+    return d ? Math.round((tagStart(d) - tagStart(monday)) / 86400000) : null;
+  };
+  let vi = idx(von), bi = idx(bis);
+  if (vi == null) vi = bi;
+  if (bi == null) bi = vi;
+  if (vi == null || bi == null) return null;
+  if (vi > bi) { const t = vi; vi = bi; bi = t; }
+  const lo = tage[0], hi = tage[tage.length - 1];
+  if (bi < lo || vi > hi) return null; // hors semaine
+  // Snap sur les jours actifs : Von → premier actif ≥ vi ; Bis → dernier actif ≤ bi.
+  const vonD = tage.find((d) => d >= vi);
+  const bisD = [...tage].reverse().find((d) => d <= bi);
+  if (vonD == null || bisD == null) return null;
+  return { vonD: Math.min(vonD, bisD), bisD: Math.max(vonD, bisD) };
 }
 
 /** Sous-listes prêtes à afficher (ordre : à traiter d'abord). */
