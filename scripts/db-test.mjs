@@ -57,6 +57,15 @@
 //      kraftstoff rw (via RPC) ; GF/TL/Statistiker ro ; écriture directe
 //      impossible (aucun GRANT) ; agg_kraftstoff inaccessible aux clients.
 //
+// P4 (PLAN-V2.md §2.4, cahier §12/§13/§14 — LN, motifs de rejet, escalade,
+// rapprochement Rechnung) :
+//   R. Cycle LN : déclenchement auto à la planif Sakra (pas pour un non-Sakra) ;
+//      einreichen (ownership) → pruefen ; akzeptiert coche schichten.ln_status ;
+//      rejet motivé standardisé incrémente anzahl_ablehnungen + notifie le
+//      Sakra + relance, escalade au 2ᵉ rejet ; re-Zuordnung ; Vorschlag Rechnung
+//      1:1 nécessite confirmation ; RLS par rôle ; notifications ciblées au seul
+//      profil concerné (Sakra / LN-Manager / rôle d'escalade — routage strict).
+//
 // Code retour 0 = toutes les assertions vertes. Aucune connexion réseau.
 // =============================================================================
 import { PGlite } from "@electric-sql/pglite";
@@ -1618,6 +1627,217 @@ await db.query(`reset role`);
 await db.query(`set role anon`);
 await erwarteFehler("anon n'accède pas aux fahrzeuge", `select count(*) from public.fahrzeuge`, [], "permission denied");
 await erwarteFehler("anon n'accède pas aux anfragen", `select count(*) from public.kraftstoff_anfragen`, [], "permission denied");
+await alsServer();
+
+// ===========================================================================
+// R. P4 — LN/RE : cycle, motifs de rejet, escalade, rapprochement Rechnung
+// ===========================================================================
+abschnitt("R. P4 — LN/RE (cycle, rejet motivé, escalade, Rechnung 1:1)");
+
+// Profil LN-Manager (rw LN/rechnungen via RPC). Le Sakra = M2 (funktionen SAKRA),
+// compte U.ma2 ; l'escalade des rejets vise le Teamleiter (U.tl).
+U.lnman = "00000000-0000-4000-8000-000000000025";
+await db.exec(`
+  insert into auth.users (id, email) values ('${U.lnman}', 'lnman@test');
+  insert into public.profiles (id, email, role, rolle) values
+    ('${U.lnman}', 'lnman@test', 'dispo', 'ln_manager');
+`);
+
+// --- 1) Déclenchement auto du LN à la planification d'un Sakra --------------
+const BL = await wert(
+  `insert into public.baustellen (name, kunde, auftrag_nr) values ('BS LN', 'ACME Rail', 'AUF-4711') returning id`
+);
+const SLN1 = await wert(
+  `insert into public.schichten (baustelle_id, datum, von, bis) values ($1, date '2026-09-14', time '07:00', time '15:00') returning id`,
+  [BL]
+);
+await db.query(`insert into public.zuweisungen (schicht_id, mitarbeiter_id, funktion) values ($1, $2, '100 SiPO')`, [SLN1, M1]);
+await erwarte("planif d'un non-Sakra → aucun LN demandé", `select count(*) from public.leistungsnachweise where schicht_id = $1`, [SLN1], 0);
+await db.query(`insert into public.zuweisungen (schicht_id, mitarbeiter_id, funktion) values ($1, $2, 'SAKRA')`, [SLN1, M2]);
+const LN1 = await wert(`select id from public.leistungsnachweise where schicht_id = $1`, [SLN1]);
+await erwarte("planif d'un Sakra → LN 'angefordert' créé automatiquement", `select status from public.leistungsnachweise where id = $1`, [LN1], "angefordert");
+await erwarte("… rattaché à la bonne Baustelle et au bon Sakra", `select baustelle_id = $2 and sakra_mitarbeiter_id = $3 from public.leistungsnachweise where id = $1`, [LN1, BL, M2], "true");
+await erwarte("un 2ᵉ Sakra sur le même Schicht ne recrée pas de LN (idempotent)", `select count(*) from public.leistungsnachweise where schicht_id = $1`, [SLN1], 1);
+await erwarte(
+  "notification ciblée au SEUL Sakra concerné (ln_angefordert, §5)",
+  `select count(*) from public.notifications where empfaenger_id = $1 and typ = 'ln_angefordert' and ref_id = $2`,
+  [U.ma2, LN1], 1
+);
+await erwarte(
+  "… routage strict : aucun autre destinataire pour ce LN",
+  `select count(*) from public.notifications where typ = 'ln_angefordert' and ref_id = $1 and empfaenger_id <> $2`,
+  [LN1, U.ma2], 0
+);
+await erwarte(
+  "relance ln_korrektur posée (J+1, escalade teamleiter, empfänger Sakra)",
+  `select naechste_am::date = date '2026-09-15' and eskalation_rolle = 'teamleiter' and empfaenger_id = $2 and aktiv
+   from public.erinnerungen where typ = 'ln_korrektur' and ref_tabelle = 'leistungsnachweise' and ref_id = $1`,
+  [LN1, U.ma2], "true"
+);
+
+// --- 2) ln_einreichen : ownership + coupe la relance + notifie le LN-Manager -
+await als("mitarbeiter", U.ma1);
+await erwarteFehler("un autre MA ne dépose pas le LN d'autrui", `select public.ln_einreichen('${LN1}', null)`, [], "gehört nicht");
+await als("mitarbeiter", U.ma2);
+const DLN = await wert(`insert into public.dateien (pfad, klassifikation) values ('ln/ln1.pdf', 'leistungsnachweis') returning id`);
+const rE1 = js(await un(`select public.ln_einreichen($1, $2, 'req-p4-e1') as r`, [LN1, DLN]));
+await alsServer();
+await erwarte("LN eingereicht (datei rattachée, eingereicht_am posé)", `select status = 'eingereicht' and datei_id = $2 and eingereicht_am is not null from public.leistungsnachweise where id = $1`, [LN1, DLN], "true");
+await erwarte("la relance ln_korrektur est coupée", `select aktiv from public.erinnerungen where typ = 'ln_korrektur' and ref_id = $1`, [LN1], "false");
+await erwarte(
+  "file de Prüfung : notification au SEUL ln_manager (ln_eingereicht)",
+  `select count(*) from public.notifications where empfaenger_id = $1 and typ = 'ln_eingereicht' and ref_id = $2`,
+  [U.lnman, LN1], 1
+);
+await als("mitarbeiter", U.ma2);
+const rE1b = js(await un(`select public.ln_einreichen($1, $2, 'req-p4-e1') as r`, [LN1, DLN]));
+await alsServer();
+if (rE1b.bereits_verarbeitet === true) ok("rejeu ln_einreichen → bereits_verarbeitet");
+else ko("rejeu ln_einreichen — aurait dû être ignoré");
+
+// --- 3) ln_pruefen akzeptiert : coche le Schicht ---------------------------
+await als("mitarbeiter", U.ma2);
+await erwarteFehler("un Sakra ne prüft pas son LN", `select public.ln_pruefen('${LN1}', true)`, [], "ln.bearbeiten");
+await als("ln_manager", U.lnman);
+await un(`select public.ln_pruefen($1, true, null, null, 'req-p4-pr1') as r`, [LN1]);
+await alsServer();
+await erwarte("LN akzeptiert, geprueft_von documenté", `select status = 'akzeptiert' and geprueft_von = $2 from public.leistungsnachweise where id = $1`, [LN1, U.lnman], "true");
+await erwarte("… le LN se coche sur le Schicht (schichten.ln_status = 'X')", `select ln_status from public.schichten where id = $1`, [SLN1], "X");
+await erwarte(
+  "notification d'acceptation au Sakra",
+  `select count(*) from public.notifications where empfaenger_id = $1 and typ = 'ln_akzeptiert' and ref_id = $2`,
+  [U.ma2, LN1], 1
+);
+
+// --- 4) Rejet motivé standardisé + escalade au 2ᵉ rejet --------------------
+const SLN2 = await wert(
+  `insert into public.schichten (baustelle_id, datum, von, bis) values ($1, date '2026-09-15', time '07:00', time '15:00') returning id`,
+  [BL]
+);
+await db.query(`insert into public.zuweisungen (schicht_id, mitarbeiter_id, funktion) values ($1, $2, 'SAKRA')`, [SLN2, M2]);
+const LN2 = await wert(`select id from public.leistungsnachweise where schicht_id = $1`, [SLN2]);
+const GRUND = await wert(`select id from public.ln_ablehnungsgruende where code = 'unleserlich'`);
+await als("mitarbeiter", U.ma2);
+await db.query(`select public.ln_einreichen($1, null, 'req-p4-e2') as r`, [LN2]);
+await als("ln_manager", U.lnman);
+await un(`select public.ln_pruefen($1, false, $2, 'Foto zu dunkel', 'req-p4-pr2') as r`, [LN2, GRUND]);
+await alsServer();
+await erwarte("1er rejet → abgelehnt, anzahl_ablehnungen = 1", `select status = 'abgelehnt' and anzahl_ablehnungen = 1 from public.leistungsnachweise where id = $1`, [LN2], "true");
+await erwarte("… version incrémentée (nouvelle demande de correction)", `select version from public.leistungsnachweise where id = $1`, [LN2], 2);
+await erwarte(
+  "motif standardisé + note enregistrés (ln_ablehnungen)",
+  `select count(*) from public.ln_ablehnungen where ln_id = $1 and grund_id = $2 and note like '%dunkel%'`,
+  [LN2, GRUND], 1
+);
+await erwarte(
+  "le Sakra est sommé de corriger (ln_abgelehnt, wichtig)",
+  `select count(*) from public.notifications where empfaenger_id = $1 and typ = 'ln_abgelehnt' and prioritaet = 'wichtig' and ref_id = $2`,
+  [U.ma2, LN2], 1
+);
+await erwarte("relance ln_korrektur réactivée", `select aktiv from public.erinnerungen where typ = 'ln_korrektur' and ref_id = $1`, [LN2], "true");
+await erwarte("1er rejet (< seuil 2) → pas d'escalade", `select count(*) from public.notifications where typ = 'ln_eskalation' and ref_id = $1`, [LN2], 0);
+// Re-soumission puis 2ᵉ rejet → escalade au rôle d'escalade.
+await als("mitarbeiter", U.ma2);
+await db.query(`select public.ln_einreichen($1, null, 'req-p4-e2b') as r`, [LN2]);
+await als("ln_manager", U.lnman);
+const rPr2 = js(await un(`select public.ln_pruefen($1, false, $2, 'Immer noch unleserlich', 'req-p4-pr2b') as r`, [LN2, GRUND]));
+await alsServer();
+await erwarte("2ᵉ rejet → anzahl_ablehnungen = 2", `select anzahl_ablehnungen from public.leistungsnachweise where id = $1`, [LN2], 2);
+if (rPr2.eskaliert === true) ok("… l'escalade est signalée par la RPC (eskaliert = true)");
+else ko("… la RPC aurait dû signaler l'escalade");
+await erwarte(
+  "escalade kritisch au SEUL rôle d'escalade (teamleiter)",
+  `select count(*) from public.notifications where empfaenger_id = $1 and typ = 'ln_eskalation' and prioritaet = 'kritisch' and ref_id = $2`,
+  [U.tl, LN2], 1
+);
+await erwarte(
+  "… routage strict : le ln_manager ne reçoit pas l'escalade",
+  `select count(*) from public.notifications where typ = 'ln_eskalation' and ref_id = $1 and empfaenger_id = $2`,
+  [LN2, U.lnman], 0
+);
+
+// --- 5) ln_neu_zuordnen : rattacher un LN mal affecté ----------------------
+const BL2 = await wert(`insert into public.baustellen (name, kunde) values ('BS LN Alt', 'ACME Nord') returning id`);
+await als("ln_manager", U.lnman);
+await un(`select public.ln_neu_zuordnen($1, $2, 'req-p4-nz1') as r`, [LN2, BL2]);
+await alsServer();
+await erwarte("LN re-zugeordnet à la bonne Baustelle", `select baustelle_id from public.leistungsnachweise where id = $1`, [LN2], BL2);
+await als("ln_manager", U.lnman);
+const rNz = js(await un(`select public.ln_neu_zuordnen($1, $2, 'req-p4-nz1') as r`, [LN2, BL2]));
+await alsServer();
+if (rNz.bereits_verarbeitet === true) ok("rejeu ln_neu_zuordnen → bereits_verarbeitet");
+else ko("rejeu ln_neu_zuordnen — aurait dû être ignoré");
+
+// --- 6) Rechnung importée → Vorschlag 1:1 auto (confirmation obligatoire) ---
+const R1 = await wert(
+  `insert into public.rechnungen (nummer, betrag, kunde, quelle) values ('AUF-4711', 1500.00, 'ACME Rail', 'import') returning id`
+);
+const RZ1 = await wert(`select id from public.rechnung_zuordnungen where rechnung_id = $1`, [R1]);
+await erwarte(
+  "import → Vorschlag auto créé (auto_vorschlag, NON confirmé)",
+  `select typ = 'auto_vorschlag' and bestaetigt_am is null and betrag_anteil = 1500.00 from public.rechnung_zuordnungen where id = $1`,
+  [RZ1], "true"
+);
+await erwarte("… rapproché 1:1 de la bonne Baustelle (via numéro auftrag_nr)", `select baustelle_id from public.rechnung_zuordnungen where id = $1`, [RZ1], BL);
+await erwarte("Rechnung encore 'offen' tant que le Vorschlag n'est pas confirmé", `select status from public.rechnungen where id = $1`, [R1], "offen");
+await erwarte(
+  "notification au SEUL ln_manager (Rechnung à confirmer)",
+  `select count(*) from public.notifications where empfaenger_id = $1 and typ = 'rechnung_zuordnung_vorschlag' and ref_id = $2`,
+  [U.lnman, RZ1], 1
+);
+await erwarte(
+  "… routage strict : pas de diffusion générale",
+  `select count(*) from public.notifications where typ = 'rechnung_zuordnung_vorschlag' and ref_id = $1 and empfaenger_id <> $2`,
+  [RZ1, U.lnman], 0
+);
+
+// --- 7) Confirmation du LN-Manager → le Vorschlag devient définitif ---------
+await als("ln_manager", U.lnman);
+await un(`select public.rechnung_zuordnung_bestaetigen($1, 'req-p4-cb1') as r`, [RZ1]);
+await alsServer();
+await erwarte("confirmation → Vorschlag définitif (bestaetigt_von/am posés)", `select bestaetigt_von = $2 and bestaetigt_am is not null from public.rechnung_zuordnungen where id = $1`, [RZ1, U.lnman], "true");
+await erwarte("… la Rechnung passe 'zugeordnet'", `select status from public.rechnungen where id = $1`, [R1], "zugeordnet");
+await als("ln_manager", U.lnman);
+const rCb = js(await un(`select public.rechnung_zuordnung_bestaetigen($1, 'req-p4-cb1') as r`, [RZ1]));
+await alsServer();
+if (rCb.bereits_verarbeitet === true) ok("rejeu de la confirmation → bereits_verarbeitet");
+else ko("rejeu de la confirmation — aurait dû être ignoré");
+
+// --- 8) File manuelle (multi-chantiers) + garde Storno ---------------------
+const R2 = await wert(
+  `insert into public.rechnungen (nummer, betrag, kunde, quelle) values ('RE-9002', 800.00, 'Sammelkunde', 'manuell') returning id`
+);
+await erwarte("Rechnung manuelle → aucun Vorschlag auto généré", `select count(*) from public.rechnung_zuordnungen where rechnung_id = $1`, [R2], 0);
+await als("ln_manager", U.lnman);
+await un(`select public.rechnung_zuordnen($1, $2, 400.00, 'req-p4-rz1') as r`, [R2, BL]);
+await alsServer();
+await erwarte(
+  "Zuordnung manuelle confirmée d'emblée (part imputée)",
+  `select typ = 'manuell' and bestaetigt_am is not null and betrag_anteil = 400.00 from public.rechnung_zuordnungen where rechnung_id = $1`,
+  [R2], "true"
+);
+await erwarte("… la Rechnung manuelle passe 'zugeordnet'", `select status from public.rechnungen where id = $1`, [R2], "zugeordnet");
+const R3 = await wert(`insert into public.rechnungen (nummer, quelle, storno) values ('RE-STORNO', 'manuell', true) returning id`);
+await als("ln_manager", U.lnman);
+await erwarteFehler("une Rechnung stornierte ne peut pas être zugeordnet", `select public.rechnung_zuordnen('${R3}', '${BL}')`, [], "Stornierte");
+await alsServer();
+
+// --- 9) RLS : Sakra propres LN, ln_manager rw, direction ro, autres rien ----
+const totLN = await wert(`select count(*) from public.leistungsnachweise`);
+await als("mitarbeiter", U.ma2);
+await erwarte(`le Sakra ne voit que SES LN (${totLN} — tous sont à lui)`, `select count(*) from public.leistungsnachweise`, [], totLN);
+await erwarte("… le Sakra ne voit aucune Rechnung", `select count(*) from public.rechnungen`, [], 0);
+await als("mitarbeiter", U.ma1);
+await erwarte("un MA non-Sakra ne voit aucun LN", `select count(*) from public.leistungsnachweise`, [], 0);
+await als("ln_manager", U.lnman);
+await erwarte(`le LN-Manager lit tous les LN (${totLN})`, `select count(*) from public.leistungsnachweise`, [], totLN);
+await erwarteFehler("… mais aucune écriture directe (RPC only)", `update public.leistungsnachweise set status = 'akzeptiert' where id = '${LN2}'`, [], "permission denied");
+await als("geschaeftsfuehrung", U.gf);
+await erwarte("la GF lit les Rechnungen (ro, rentabilité)", `select count(*) >= 1 from public.rechnungen`, [], "true");
+await als("statistiker", U.stat);
+await erwarte("le Statistiker lit les Zuordnungen (remontée des coûts)", `select count(*) >= 1 from public.rechnung_zuordnungen`, [], "true");
+await als("einsatzplaner", U.planer);
+await erwarte("l'Einsatzplaner (hors périmètre LN) ne voit aucune Rechnung", `select count(*) from public.rechnungen`, [], 0);
 await alsServer();
 
 // ---------------------------------------------------------------------------

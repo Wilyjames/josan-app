@@ -231,14 +231,31 @@ insert into public.role_permissions (rolle, permission) values
 on conflict do nothing;
 
 -- P3 — dateien : les rôles de traitement voient tout le registre ; chacun
--- voit par ailleurs ses propres uploads (policy).
+-- voit par ailleurs ses propres uploads (policy). Le LN-Management reçoit
+-- aussi les Tankbelege et gère ses fichiers (« Speicher », Wortlaut §P4).
 insert into public.role_permissions (rolle, permission) values
   ('administrator',      'dateien.select'),
   ('geschaeftsfuehrung', 'dateien.select'),
   ('teamleiter',         'dateien.select'),
   ('kraftstoff',         'dateien.select'),
   ('fuhrpark',           'dateien.select'),
-  ('verwaltung',         'dateien.select')
+  ('verwaltung',         'dateien.select'),
+  ('ln_manager',         'dateien.select')
+on conflict do nothing;
+
+-- P4 — LN & Rechnungen (§2.4, cahier §12/§13/§14) : le ln_manager traite
+-- (rw via RPC) leistungsnachweise/rechnungen/zuordnungen ; lecture (ro) pour
+-- GF/Chefin, Teamleiter, Statistiker (rentabilité) et Admin. Le Sakra passe
+-- par les policies « propres lignes » (sakra_mitarbeiter_id). L'escalade des
+-- rejets répétés vise le Teamleiter (décision actée) ; le rôle existe côté v2.
+insert into public.role_permissions (rolle, permission) values
+  ('ln_manager',         'ln.select'),
+  ('administrator',      'ln.select'),
+  ('geschaeftsfuehrung', 'ln.select'),
+  ('teamleiter',         'ln.select'),
+  ('statistiker',        'ln.select'),
+  ('ln_manager',         'ln.bearbeiten'),
+  ('administrator',      'ln.bearbeiten')
 on conflict do nothing;
 
 -- ---------------------------------------------------------------------------
@@ -291,8 +308,9 @@ on conflict do nothing;
 insert into public.app_config (key, value) values
   -- Bestätigung des Schichten : deadline en heures, escalade des relances (§5).
   ('deadline_bestaetigung_h',        '24'),
-  -- LN : escalade Teamleiter à partir de N rejets (§2.4).
+  -- LN : escalade à partir de N rejets (§2.4) vers le rôle d'escalade.
   ('ln_eskalation_ablehnungen',      '2'),
+  ('ln_eskalation_rolle',            '"teamleiter"'),
   -- Kraftstoff : consommations programmables (Auto/Bus) + prix (§2.3).
   ('kraftstoff_verbrauch_auto_l100', '8'),
   ('kraftstoff_verbrauch_bus_l100',  '12'),
