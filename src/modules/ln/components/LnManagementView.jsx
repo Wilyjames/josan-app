@@ -21,6 +21,8 @@ import {
   ABLEHNUNG_GRUENDE, reZuordnungZiele, telHref, mailHref, verlaufMeta, grundLabel,
 } from "../management.js";
 import { useLnManagement } from "../hooks.js";
+import RechnungAbgleich from "./RechnungAbgleich.jsx";
+import SakraKanal from "./SakraKanal.jsx";
 
 // Mapping statut v2 → classe wchip (couleurs du design system, styles.js).
 const CHIP = { angefordert: "amber", eingereicht: "blue", abgelehnt: "red", akzeptiert: "green" };
@@ -50,11 +52,14 @@ function ContactActions({ tel, mail }) {
 
 export default function LnManagementView(props) {
   const { data, week, wi, updateWeek, lnState = {}, setLnState, msgs, setMsgs, toast,
-    akteur = "LN-Management", klassisch } = props;
+    akteur = "LN-Management", klassisch, rechnreg = null, drole } = props;
   const [seg, setSeg] = useState("offen");
 
-  const mgmt = useLnManagement(data, week, wi, { lnState, setLnState, updateWeek, msgs, setMsgs, akteur, toast });
+  const mgmt = useLnManagement(data, week, wi, { lnState, setLnState, updateWeek, msgs, setMsgs, akteur, toast, rechnreg });
   const { bilanz, arbeit, qualitaet, tankbelege, verlauf } = mgmt;
+  const rgBilanz = (mgmt.rechnung && mgmt.rechnung.bilanz) || {};
+  // Identité du membre courant pour le Sakra-Kanal (rôle Dispo → écrit comme rôle).
+  const mich = { name: akteur, drole: drole || "lnb" };
 
   // États d'interaction (panneaux inline)
   const [ablehnZiel, setAblehnZiel] = useState(null);   // key ciblée
@@ -231,6 +236,10 @@ export default function LnManagementView(props) {
       <div className="plan-toolbar no-print">
         <div className="seg2 wrap">
           <button className={seg === "offen" ? "on" : ""} onClick={() => setSeg("offen")}>{tt("Ohne LN/RE")}</button>
+          <button className={seg === "rechnung" ? "on" : ""} onClick={() => setSeg("rechnung")}>{tt("Rechnungen")}
+            {(rgBilanz.vorschlag > 0 || rgBilanz.manuell > 0) &&
+              <span className="seg-badge">{(rgBilanz.vorschlag || 0) + (rgBilanz.manuell || 0)}</span>}</button>
+          <button className={seg === "kanal" ? "on" : ""} onClick={() => setSeg("kanal")}>{tt("Sakra-Kanal")}</button>
           <button className={seg === "qualitaet" ? "on" : ""} onClick={() => setSeg("qualitaet")}>{tt("Sakra-Qualität")}</button>
           <button className={seg === "dateien" ? "on" : ""} onClick={() => setSeg("dateien")}>{tt("Dateien")}</button>
           <button className={seg === "verlauf" ? "on" : ""} onClick={() => setSeg("verlauf")}>{tt("Verlauf")}</button>
@@ -248,6 +257,14 @@ export default function LnManagementView(props) {
             ? arbeit.map((e) => EintragCard(e))
             : <div className="okrow">✓ <span>{tt("Alle Baustellen dieser Woche haben LN und RE.")}</span></div>}
         </Sec>}
+
+      {/* ---------- Rapprochement Rechnung (Vorschlag 1:1 + file manuelle) ---------- */}
+      {seg === "rechnung" &&
+        <RechnungAbgleich mgmt={mgmt} rechnreg={rechnreg} toast={toast} />}
+
+      {/* ---------- Canal groupe Sakras (Wortlaut §14) ---------- */}
+      {seg === "kanal" &&
+        <SakraKanal data={data} mich={mich} toast={toast} />}
 
       {/* ---------- Qualité par Sakra ---------- */}
       {seg === "qualitaet" &&

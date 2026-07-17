@@ -1,0 +1,93 @@
+// ============================================================
+//  Repository Sakra-Kanal (PLAN-V2 §2.6, P4, cahier §14). Fil de groupe unique
+//  entre le LN-Management et tous les Sakras (Geschäftsführung / Administrator /
+//  Teamleiter membres). Version légère : un seul store KV state:sakrakanal.
+//
+//  Backends :
+//    'kv'     → state:sakrakanal = { messages:[…] } (append-only borné).
+//    'tables' → réservé (konversationen/nachrichten P5) — non câblé ici.
+//  Mode DÉMO : backend 'kv' en mémoire, seedé par seedeDemoSakraKanal().
+// ============================================================
+import { sGet, sSet } from "../../lib/storage.js";
+import { queryClient } from "../../data/queryClient.js";
+import { baueNachricht, sakraKanalMitglieder } from "./kanal.js";
+
+export const SAKRA_KANAL_KEY = "state:sakrakanal";
+export const KANAL_QK = ["ln", "sakrakanal"];
+const KANAL_MAX = 300; // borne de rétention KV
+
+function invalidate() {
+  try { queryClient.invalidateQueries({ queryKey: KANAL_QK }); } catch { /* hors React */ }
+}
+
+export const kanalRepository = {
+  async list() { return sGet(SAKRA_KANAL_KEY, { messages: [] }); },
+
+  /** Poster un message (LN-Manager, rôle Dispo ou Sakra). */
+  async senden({ text, vonName, vonRolle, vonId }) {
+    const t = String(text || "").trim();
+    if (!t) return { store: await sGet(SAKRA_KANAL_KEY, { messages: [] }), leer: true };
+    const store = await sGet(SAKRA_KANAL_KEY, { messages: [] });
+    const msg = baueNachricht({ text: t, vonName, vonRolle, vonId });
+    const messages = [...((store && store.messages) || []), msg].slice(-KANAL_MAX);
+    const neu = { ...store, messages };
+    await sSet(SAKRA_KANAL_KEY, neu);
+    invalidate();
+    return { store: neu, msg };
+  },
+
+  /** Marquer lus par ce lecteur (idempotent) — alimente le badge non lus. */
+  async alsGelesen({ michId }) {
+    if (!michId) return { store: await sGet(SAKRA_KANAL_KEY, { messages: [] }) };
+    const store = await sGet(SAKRA_KANAL_KEY, { messages: [] });
+    let geaendert = false;
+    const messages = ((store && store.messages) || []).map((m) => {
+      if (m.vonId === michId) return m;
+      const gel = m.gelesenVon || [];
+      if (gel.includes(michId)) return m;
+      geaendert = true;
+      return { ...m, gelesenVon: [...gel, michId] };
+    });
+    if (!geaendert) return { store };
+    const neu = { ...store, messages };
+    await sSet(SAKRA_KANAL_KEY, neu);
+    invalidate();
+    return { store: neu };
+  },
+};
+
+// ============================================================
+//  Seed DÉMO — un fil réaliste : le LN-Manager relance sur les LN manquants,
+//  deux Sakras répondent, la Geschäftsführung appuie. Idempotent (ne seed
+//  qu'une fois, repérable au flag `demo` du 1er message).
+// ============================================================
+export function seedeDemoSakraKanal(data) {
+  const store = sGet(SAKRA_KANAL_KEY, { messages: [] });
+  const apply = (s) => {
+    if (s && Array.isArray(s.messages) && s.messages.some((m) => m.demo)) return s; // déjà semé
+    const sakras = sakraNamenAus(data);
+    const s1 = sakras[0] || "Daniel Hebinger";
+    const s2 = sakras[1] || "Teddy Noumsi";
+    const t = (min) => new Date(Date.now() - min * 60000).toISOString();
+    const mk = (o) => ({ ...baueNachricht(o), demo: true });
+    const messages = [
+      mk({ text: "Hallo zusammen 👋 — bitte die Leistungsnachweise dieser Woche zeitnah hochladen. Bei Fragen einfach hier melden.",
+        vonName: "LN-Management", vonRolle: "lnb", ts: t(240) }),
+      mk({ text: "Alles klar, meine LNs von Kaiserslautern lade ich heute Abend hoch.",
+        vonName: s1, vonRolle: "sakra", ts: t(180) }),
+      mk({ text: "Bei Wörth Hafen fehlte mir gestern die Unterschrift des Ansprechpartners — hole ich morgen früh nach.",
+        vonName: s2, vonRolle: "sakra", ts: t(90) }),
+      mk({ text: "Danke euch. Saubere LNs sparen uns allen viel Zeit bei der Abrechnung. 🙏",
+        vonName: "Geschäftsführung", vonRolle: "chefin", ts: t(30) }),
+    ];
+    return { ...(s || {}), messages: [...((s && s.messages) || []), ...messages] };
+  };
+  const neu = apply(store);
+  if (neu !== store) sSet(SAKRA_KANAL_KEY, neu);
+  invalidate();
+  return neu;
+}
+
+function sakraNamenAus(data) {
+  return sakraKanalMitglieder(data).map((m) => m.name);
+}

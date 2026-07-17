@@ -1,0 +1,79 @@
+// ============================================================
+//  SakraKanal — canal groupe LN-Management ↔ tous les Sakras (P4, cahier §14).
+//  « comme un groupe » : le LN-Manager écrit à tous les Sakras ; la
+//  Geschäftsführung, l'Administrator et le (futur) Teamleiter y participent.
+//  Version légère : un seul fil (state:sakrakanal), pas de sous-conversations.
+// ============================================================
+import { useEffect, useRef, useState } from "react";
+import { tt } from "../../../i18n.js";
+import { useSakraKanal } from "../hooks.js";
+
+const ROLLE_LABEL = { lnb: "LN-Management", chefin: "Geschäftsführung", master: "Administrator",
+  teamleiter: "Teamleitung", sakra: "Sakra" };
+const ROLLE_IC = { lnb: "✅", chefin: "💼", master: "👑", teamleiter: "🧭", sakra: "⭐" };
+
+export default function SakraKanal({ data, mich, toast }) {
+  const kanal = useSakraKanal(data, mich);
+  const [txt, setTxt] = useState("");
+  const endRef = useRef(null);
+
+  // Marquer lus à l'ouverture, défiler en bas quand le fil change.
+  useEffect(() => { kanal.alsGelesen(); /* eslint-disable-next-line */ }, []);
+  useEffect(() => { if (endRef.current) endRef.current.scrollIntoView({ block: "end" }); },
+    [kanal.nachrichten.length]);
+
+  const senden = async () => {
+    const t = txt.trim();
+    if (!t) return;
+    setTxt("");
+    await kanal.senden(t);
+    toast && toast(tt("Nachricht an den Sakra-Kanal gesendet"));
+  };
+  const onKey = (e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); senden(); } };
+
+  const zeit = (ts) => { try { return new Date(ts).toLocaleString("de-DE", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }); } catch { return ""; } };
+
+  return (
+    <section className="sec">
+      <div className="sec-h"><span className="sec-n">💬</span><span className="sec-t">{tt("SAKRA-KANAL — GRUPPE MIT ALLEN SAKRAS")}</span></div>
+      <div className="sec-sub">{tt("Gemeinsamer Kanal des LN-Managements mit allen Sakras des Unternehmens. Geschäftsführung, Administrator und Teamleitung sind Mitglieder und können mitschreiben.")}</div>
+      <div className="sec-b">
+        <div className="kanal">
+          <div className="kanal-head">
+            <b>{kanal.mitglieder.length}</b> {tt("Sakras")}
+            <span className="grow" />
+            <span className="kanal-mem">
+              {["lnb", "chefin", "master"].map((r) => <span key={r} className="wchip">{ROLLE_IC[r]} {tt(ROLLE_LABEL[r])}</span>)}
+            </span>
+          </div>
+
+          <div className="kanal-thread">
+            <div className="kanal-msgs">
+              {kanal.nachrichten.length
+                ? kanal.nachrichten.map((m) => {
+                    const mine = kanal.michId && m.vonId === kanal.michId;
+                    const rolle = m.vonRolle && m.vonRolle !== "sakra";
+                    return (
+                      <div key={m.id} className={"kanal-b" + (mine ? " mine" : rolle ? " rolle" : "")}>
+                        <div className="kanal-b-h">
+                          <span className="kanal-b-von">{ROLLE_IC[m.vonRolle] || "⭐"} {m.vonName}
+                            {rolle ? ` · ${tt(ROLLE_LABEL[m.vonRolle] || m.vonRolle)}` : ""}</span>
+                          <span className="kanal-b-ts">{zeit(m.ts)}</span>
+                        </div>
+                        <div>{m.text}</div>
+                      </div>);
+                  })
+                : <div className="empty">{tt("Noch keine Nachrichten — starte die Unterhaltung mit den Sakras.")}</div>}
+              <div ref={endRef} />
+            </div>
+            <div className="kanal-compose no-print">
+              <textarea className="inp" rows={2} value={txt} onChange={(e) => setTxt(e.target.value)} onKeyDown={onKey}
+                placeholder={tt("Nachricht an alle Sakras … (Strg/⌘ + Enter zum Senden)")} />
+              <button className="btn-mini" disabled={!txt.trim()} onClick={senden}>{tt("Senden")}</button>
+            </div>
+          </div>
+          <div className="hint">{tt("Hinweis: Anrufe folgen in einer späteren Ausbaustufe. Dieser Kanal ersetzt keine dringenden Einzelabsprachen.")}</div>
+        </div>
+      </div>
+    </section>);
+}

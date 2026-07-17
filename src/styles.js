@@ -1833,6 +1833,43 @@ img,svg,canvas,video{max-width:100%;height:auto}
 [data-theme=dark] .ln-card-t,[data-theme=dark] .ln-panel-t{color:#D8DFE9}
 [data-theme=dark] .ln-vrow{border-color:#232C39}
 
+/* ---------- P4 · Rapprochement Rechnung (Vorschlag 1:1 + file manuelle) ---------- */
+.rg-card{background:#fff;border:1px solid ${C.line};border-left:4px solid ${C.slate2};border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:7px;box-shadow:var(--sh)}
+.rg-card.vorschlag{border-left-color:${C.green}}
+.rg-card.manuell{border-left-color:${C.amber}}
+.rg-card.offen{border-left-color:${C.slate2}}
+.rg-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rg-t{font-size:14px;font-weight:800}
+.rg-g{font-size:12px;color:${C.slate};font-style:italic}
+.rg-vs{background:${C.greenSoft};border:1px solid #BFE0C4;border-radius:11px;padding:9px 12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px}
+.rg-vs b{font-size:15px;color:${C.ink}}
+.rg-vs .rg-num{font-family:ui-monospace,Menlo,monospace;font-weight:800}
+.rg-man{background:${C.amberSoft};border:1px solid #EAD5A6;border-radius:11px;padding:9px 12px;font-size:12.5px;color:${C.ink}}
+.rg-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:1px}
+.rg-pick{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:2px}
+.rg-pick .inp{min-width:180px}
+[data-theme=dark] .rg-card{background:#151B24;border-color:#232C39}
+
+/* ---------- P4 · Sakra-Kanal (canal groupe LN-Management ↔ Sakras) ---------- */
+.kanal{display:flex;flex-direction:column;gap:10px}
+.kanal-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;color:${C.body}}
+.kanal-mem{display:flex;gap:6px;flex-wrap:wrap}
+.kanal-mem .wchip{background:${C.primPale};color:${C.prim}}
+.kanal-thread{background:#fff;border:1px solid ${C.line};border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--sh)}
+.kanal-msgs{display:flex;flex-direction:column;gap:8px;max-height:52vh;overflow:auto;padding:2px}
+.kanal-b{max-width:80%;border-radius:14px;padding:8px 12px;font-size:13px;line-height:1.4;background:${C.lineSoft};align-self:flex-start;border:1px solid ${C.line}}
+.kanal-b.mine{align-self:flex-end;background:${C.primPale};border-color:${C.primSoft}}
+.kanal-b.rolle{background:#EEF3FA;border-color:#D8E4F1}
+.kanal-b-h{display:flex;gap:8px;align-items:baseline;margin-bottom:2px}
+.kanal-b-von{font-weight:800;font-size:12px;color:${C.ink}}
+.kanal-b-ts{font-size:10.5px;color:${C.slate}}
+.kanal-compose{display:flex;gap:8px;align-items:flex-end;border-top:1px dashed ${C.line};padding-top:9px}
+.kanal-compose textarea{flex:1;min-height:42px}
+[data-theme=dark] .kanal-thread{background:#1B222D;border-color:#28323F}
+[data-theme=dark] .kanal-b{background:#212a36;border-color:#2E3947}
+[data-theme=dark] .kanal-b.mine{background:#243247;border-color:#33465f}
+[data-theme=dark] .kanal-b.rolle{background:#1e2937;border-color:#2c3a4d}
+
 /* ---------- P3 · Kraftstoff-Leitstand (gestionnaire : file, Prüfung, saldi, Bericht) ---------- */
 .kf-lt{display:flex;flex-direction:column;gap:12px}
 .seg2 .seg-badge{display:inline-flex;align-items:center;justify-content:center;min-width:17px;height:17px;margin-left:6px;padding:0 4px;border-radius:999px;background:${C.red};color:#fff;font-size:10px;font-weight:900;font-style:normal;vertical-align:1px}

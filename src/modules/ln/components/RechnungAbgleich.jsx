@@ -1,0 +1,175 @@
+// ============================================================
+//  RechnungAbgleich — vue du rapprochement Rechnung ↔ Baustelle (P4,
+//  cahier §12/§13). Détection auto → Vorschlag 1:1 confirmé ou corrigé par le
+//  LN-Manager ; Storno / avoirs / multi-chantiers en file manuelle distincte.
+//
+//  Rétrocompatibilité : confirmer écrit rechnr + haken RE exactement comme
+//  FinanzenView / LNView v1 (source de vérité `week.blocks[bi].rechnr`).
+// ============================================================
+import { useState } from "react";
+import { tt } from "../../../i18n.js";
+import { C } from "../../../styles.js";
+import { clean } from "../../../lib/format.js";
+import { manuellGrundLabel, vorschlagListe, manuellListe, zugeordnetListe, offenListe } from "../rechnung.js";
+
+function Sec({ n, t, sub, children }) {
+  return (
+    <section className="sec">
+      <div className="sec-h"><span className="sec-n">{n}</span><span className="sec-t">{tt(t)}</span></div>
+      {sub && <div className="sec-sub">{tt(sub)}</div>}
+      <div className="sec-b">{children}</div>
+    </section>);
+}
+function Kpi({ l, v, c }) {
+  return (<div className="kpi"><div className="ka" style={{ background: c || C.ink }} />
+    <div className="kpi-row"><div className="kv" style={{ color: c || C.ink }}>{v}</div></div>
+    <div className="kl">{tt(l)}</div></div>);
+}
+const eur = (v) => (v == null || v === "") ? "—" : (Math.round(+v) + " €");
+
+export default function RechnungAbgleich({ mgmt, rechnreg, toast }) {
+  const { rechnung, rechnungBestaetigen, rechnungManuellZuordnen, rechnungAufheben } = mgmt;
+  const { eintraege, bilanz } = rechnung || { eintraege: [], bilanz: {} };
+  const [pickFor, setPickFor] = useState(null); // key ciblée pour la sélection manuelle
+  const [pickNr, setPickNr] = useState("");
+
+  const alleRows = ((rechnreg && rechnreg.rows) || []);
+  const vorschlaege = vorschlagListe(eintraege);
+  const manuelle = manuellListe(eintraege);
+  const zugeordnet = zugeordnetListe(eintraege);
+  const offen = offenListe(eintraege);
+
+  const startPick = (e) => {
+    setPickFor(e.key);
+    const first = (e.kandidaten && e.kandidaten[0]) || null;
+    setPickNr(first ? clean(first.nr) : "");
+  };
+  const sendPick = async (e) => {
+    if (!pickNr) return toast && toast(tt("Bitte eine Rechnung wählen"), "warn");
+    const row = alleRows.find((r) => clean(r.nr) === clean(pickNr));
+    await rechnungManuellZuordnen(e, clean(pickNr), row ? row.eingNetto : null);
+    setPickFor(null); setPickNr("");
+  };
+
+  // Sélecteur : d'abord les candidats de la Baustelle, puis tout le registre.
+  const optionsFor = (e) => {
+    const kandNr = new Set((e.kandidaten || []).map((r) => clean(r.nr)));
+    const kand = (e.kandidaten || []);
+    const rest = alleRows.filter((r) => !kandNr.has(clean(r.nr)));
+    return { kand, rest };
+  };
+
+  if (!rechnreg || !rechnreg.stand)
+    return <div className="hint">{tt("Noch kein Rechnungsausgang geladen — Tab „Daten“ → Register hochladen. Ohne Register kann keine Rechnung automatisch erkannt werden.")}</div>;
+
+  const RowOpt = (r) => (
+    <option key={r.nr} value={clean(r.nr)}>
+      {`Nr. ${r.nr} · ${eur(r.eingNetto)} · ${r.kunde || "—"} · ${r.status || "—"}${r.baustelle ? " · " + r.baustelle : ""}`}
+    </option>);
+
+  return (
+    <div className="ln-mgmt">
+      <div className="kpis">
+        <Kpi l="Zugeordnet" v={`${bilanz.zugeordnet || 0}/${bilanz.gesamt || 0}`} c={C.green} />
+        <Kpi l="Vorschläge (1:1)" v={bilanz.vorschlag || 0} c={bilanz.vorschlag ? C.blue : C.slate} />
+        <Kpi l="Manuell (Storno/Sammel)" v={bilanz.manuell || 0} c={bilanz.manuell ? C.amber : C.green} />
+        <Kpi l="Ohne Rechnung" v={bilanz.offen || 0} c={bilanz.offen ? C.amber : C.green} />
+      </div>
+
+      {/* ---------- Vorschläge 1:1 à confirmer ---------- */}
+      <Sec n="€" t={`AUTOMATISCHE VORSCHLÄGE 1:1 — BESTÄTIGEN (${vorschlaege.length})`}
+        sub="Aus dem Rechnungsausgang automatisch erkannt (A-Nr. / Kunde). Bestätigen setzt die Rechnungs-Nr. am Kasten und den RE-Haken auf der Baustelle — oder korrigieren.">
+        {vorschlaege.length ? vorschlaege.map((e) => (
+          <div key={e.key} className="rg-card vorschlag">
+            <div className="rg-h">
+              <b className="rg-t">🏗 {e.title}</b>
+              <span className="wchip blue">{e.vorschlag.konfidenz === "hoch" ? tt("A-Nr. exakt") : tt("Kunde/Name")}</span>
+              <span className="grow" />
+              <span className="wchip amber">{tt("zu bestätigen")}</span>
+            </div>
+            <div className="rg-g">{e.anrs.join(", ") || tt("ohne A-Nr.")}{e.kunden.length ? " · " + e.kunden.join(", ") : ""}</div>
+            <div className="rg-vs">
+              <span className="rg-num">Nr. {e.vorschlag.nr}</span>
+              <b>{eur(e.vorschlag.betrag)}</b>
+              <span className="fns">{e.vorschlag.kunde || ""} · {e.vorschlag.status || "—"}</span>
+            </div>
+            <div className="rg-actions no-print">
+              <button className="btn-mini green" onClick={() => rechnungBestaetigen(e)}>✓ {tt("Bestätigen & RE setzen")}</button>
+              <button className="linkbtn" onClick={() => startPick(e)}>↔ {tt("Andere Rechnung wählen")}</button>
+            </div>
+            {pickFor === e.key && renderPick(e)}
+          </div>
+        )) : <div className="okrow">✓ <span>{tt("Keine offenen Vorschläge — alles zugeordnet oder in der manuellen Liste.")}</span></div>}
+      </Sec>
+
+      {/* ---------- File manuelle ---------- */}
+      <Sec n="✋" t={`MANUELLE ZUORDNUNG — STORNO · SAMMEL · MEHRDEUTIG (${manuelle.length})`}
+        sub="Kein automatisches 1:1 möglich (stornierte Rechnung, Sammelrechnung über mehrere Baustellen, Gutschrift oder mehrere Treffer). Hier ordnet das LN-Management manuell zu.">
+        {manuelle.length ? manuelle.map((e) => (
+          <div key={e.key} className="rg-card manuell">
+            <div className="rg-h">
+              <b className="rg-t">🏗 {e.title}</b>
+              <span className="grow" />
+              {e.rechnr && <span className="wchip red">Nr. {e.rechnr}</span>}
+              <span className="wchip amber">{tt("manuell")}</span>
+            </div>
+            <div className="rg-g">{e.anrs.join(", ") || tt("ohne A-Nr.")}{e.kunden.length ? " · " + e.kunden.join(", ") : ""}</div>
+            <div className="rg-man">⚠ {tt(manuellGrundLabel(e.manuellGrund))}</div>
+            <div className="rg-actions no-print">
+              <button className="btn-mini" onClick={() => startPick(e)}>€ {tt("Rechnung zuordnen …")}</button>
+              {e.rechnr && <button className="linkbtn del" onClick={() => rechnungAufheben(e)}>✕ {tt("Zuordnung aufheben")}</button>}
+            </div>
+            {pickFor === e.key && renderPick(e)}
+          </div>
+        )) : <div className="okrow">✓ <span>{tt("Nichts in der manuellen Liste.")}</span></div>}
+      </Sec>
+
+      {/* ---------- Déjà zugeordnet ---------- */}
+      <Sec n="✓" t={`ZUGEORDNET (${zugeordnet.length})`}
+        sub="Baustellen mit bestätigter Rechnung. RE-Haken fehlt? Hier nachsetzen.">
+        {zugeordnet.length ? zugeordnet.map((e) => (
+          <div key={e.key} className="drow">
+            <span className="b w150">{e.title}</span>
+            <span className="wchip green" style={{ fontFamily: "ui-monospace" }}>Nr. {e.rechnr}</span>
+            <span className="grow fns">{e.imRegister ? `${eur(e.betrag)} · ${tt("im Register")}` : tt("nicht im Register")}
+              {e.bestaetigt && e.zrec ? ` · ${e.zrec.manuell ? tt("manuell") : tt("bestätigt")} · ${e.zrec.von}` : ""}</span>
+            {e.reGesetzt ? <span className="wchip green">RE ✓</span>
+              : <span className="wchip amber">{tt("RE fehlt")}</span>}
+            <button className="linkbtn del" onClick={() => rechnungAufheben(e)}>✕ {tt("aufheben")}</button>
+          </div>
+        )) : <div className="empty">{tt("Noch keine bestätigten Rechnungen.")}</div>}
+      </Sec>
+
+      {/* ---------- Sans facture au registre ---------- */}
+      {offen.length > 0 &&
+        <Sec n="○" t={`OHNE RECHNUNG IM REGISTER (${offen.length})`}
+          sub="Für diese Baustellen liegt (noch) keine Rechnung im Ausgang. Sobald sie erscheint, wird sie hier automatisch vorgeschlagen — oder manuell zuordnen.">
+          {offen.map((e) => (
+            <div key={e.key} className="drow">
+              <span className="b w150">{e.title}</span>
+              <span className="grow fns">{e.anrs.join(", ") || tt("ohne A-Nr.")}{e.kunden.length ? " · " + e.kunden.join(", ") : ""}</span>
+              <button className="linkbtn" onClick={() => startPick(e)}>€ {tt("manuell zuordnen …")}</button>
+            </div>
+          ))}
+          {offen.map((e) => pickFor === e.key && <div key={e.key + "-p"} className="rg-card offen">{renderPick(e)}</div>)}
+        </Sec>}
+    </div>);
+
+  // Panneau de sélection manuelle d'une Rechnung.
+  function renderPick(e) {
+    const { kand, rest } = optionsFor(e);
+    return (
+      <div className="ln-panel">
+        <div className="ln-panel-t">€ {tt("Rechnung für")} {e.title} {tt("wählen")}</div>
+        <div className="rg-pick">
+          <select className="inp" value={pickNr} onChange={(ev) => setPickNr(ev.target.value)}>
+            <option value="">{tt("— Rechnung wählen —")}</option>
+            {kand.length > 0 && <optgroup label={tt("Vorschläge (passt zur Baustelle)")}>{kand.map(RowOpt)}</optgroup>}
+            {rest.length > 0 && <optgroup label={tt("Alle Rechnungen")}>{rest.map(RowOpt)}</optgroup>}
+          </select>
+          <button className="btn-mini" onClick={() => sendPick(e)}>{tt("Zuordnen & RE setzen")}</button>
+          <button className="linkbtn" onClick={() => { setPickFor(null); setPickNr(""); }}>{tt("Abbrechen")}</button>
+        </div>
+      </div>);
+  }
+}

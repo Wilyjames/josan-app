@@ -260,6 +260,9 @@ export const VERLAUF_LABEL = {
   re_gesetzt:        { label: "RE gesetzt", ic: "€", farbe: "green" },
   sakra_angeschrieben: { label: "Sakra angeschrieben", ic: "📨", farbe: "amber" },
   datei_geloescht:   { label: "Datei gelöscht", ic: "🗑", farbe: "amber" },
+  rechnung_zugeordnet:          { label: "Rechnung bestätigt", ic: "€", farbe: "green" },
+  rechnung_manuell_zugeordnet:  { label: "Rechnung manuell zugeordnet", ic: "€", farbe: "blue" },
+  rechnung_zuordnung_aufgehoben:{ label: "Rechnungs-Zuordnung aufgehoben", ic: "€", farbe: "amber" },
 };
 export const verlaufMeta = (aktion) =>
   VERLAUF_LABEL[aktion] || { label: aktion || "Aktion", ic: "•", farbe: "slate" };

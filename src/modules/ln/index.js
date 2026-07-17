@@ -7,7 +7,20 @@
 // ============================================================
 export { default as SakraLnBereich } from "./components/SakraLnBereich.jsx";
 export { default as LnManagementView } from "./components/LnManagementView.jsx";
-export { useSakraLn, useLnManagement } from "./hooks.js";
+export { default as RechnungAbgleich } from "./components/RechnungAbgleich.jsx";
+export { default as SakraKanal } from "./components/SakraKanal.jsx";
+export { useSakraLn, useLnManagement, useSakraKanal } from "./hooks.js";
+export {
+  rechnungAbgleich, baustellenDerWoche, istStorno, istGutschrift, rowAnrs,
+  istSammelZeile, MANUELL_GRUND, manuellGrundLabel,
+  vorschlagListe, manuellListe, zugeordnetListe, offenListe,
+} from "./rechnung.js";
+export { rechnungRepository, RECHNUNG_ZUORDNUNG_KEY } from "./rechnungRepository.js";
+export {
+  sakraKanalMitglieder, kanalNachrichten, kanalBilanz, baueNachricht,
+  istKanalRolle, KANAL_ROLLEN,
+} from "./kanal.js";
+export { kanalRepository, seedeDemoSakraKanal, SAKRA_KANAL_KEY } from "./kanalRepository.js";
 export { lnRepository, lnBackend, seedeDemoLn, LN_KEY } from "./repository.js";
 export {
   lnManagementRepository, seedeDemoLnManagement, verlaufListe, logEreignis,

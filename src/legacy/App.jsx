@@ -21,7 +21,7 @@ import { queryClient } from "../data/queryClient.js";
 import { NotificationBell, PushOptIn } from "../modules/notifications/index.js";
 import { useBestaetigung, useUnbestaetigt, SchichtBestaetigung, GanzeWocheLeiste, UnbestaetigtBoard, seedeDemoBestaetigung, bestaetigungRepository } from "../modules/bestaetigung/index.js";
 import { KraftstoffBereich, KraftstoffLeitstand, MitAutoRecap, useLeitstand, useLeitstandBadge, seedeDemoKraftstoff, wocheDynamisch, besondereFahrten, schichtTag } from "../modules/kraftstoff/index.js";
-import { SakraLnBereich, LnManagementView, seedeDemoLn, seedeDemoLnManagement, istSakra } from "../modules/ln/index.js";
+import { SakraLnBereich, LnManagementView, seedeDemoLn, seedeDemoLnManagement, seedeDemoSakraKanal, istSakra } from "../modules/ln/index.js";
 import { FuhrparkBereich } from "../modules/fuhrpark/index.js";
 import { parseWorkbook, exportWorkbook, parseRegister, exportBaukastenExcel } from "../lib/excel.js";
 import { AUSGABE_TYPEN, FIN_DEF, normFin, KM_EINHEIT, KM_KAT, isRegStorno, buildGeld, calcFuelWeek, kostenmodellRechnen } from "../lib/geld.js";
@@ -182,7 +182,11 @@ function demoData(){
     {nr:"26005",anr:"A-2280",von:null,bis:null,netto:900,brutto:1071,eingB:0,eingNetto:0,offen:1071,status:"offen",kunde:"Fwd",baustelle:"BÜ Wiesloch",datum:iso2(new Date(heute.getTime()-45*86400000)),faellig:iso2(new Date(heute.getTime()-38*86400000)),jahr:heute.getFullYear(),blatt:"Demo"},
     {nr:"26010",anr:"A-2291",von:null,bis:null,netto:3200,brutto:3808,eingB:3808,eingNetto:3200,offen:0,status:"bez.",kunde:"InfraGo",baustelle:"Kaiserslautern Hbf",datum:iso2(heute),faellig:iso2(heute),jahr:heute.getFullYear(),blatt:"Demo"},
     {nr:"26011",anr:"A-2305",von:null,bis:null,netto:1800,brutto:2142,eingB:0,eingNetto:0,offen:0,status:"Storniert",kunde:"InfraGo",baustelle:"Karlsruhe Gbf",datum:iso2(heute),faellig:null,jahr:heute.getFullYear(),blatt:"Demo"},
-    {nr:"25040",anr:"ALT",von:null,bis:null,netto:2100,brutto:2499,eingB:2499,eingNetto:2100,offen:0,status:"bez.",kunde:"InfraGo",baustelle:"Alt 2025",datum:iso2(new Date(heute.getFullYear()-1,heute.getMonth(),12)),faellig:null,jahr:heute.getFullYear()-1,blatt:"2025"}]},
+    {nr:"25040",anr:"ALT",von:null,bis:null,netto:2100,brutto:2499,eingB:2499,eingNetto:2100,offen:0,status:"bez.",kunde:"InfraGo",baustelle:"Alt 2025",datum:iso2(new Date(heute.getFullYear()-1,heute.getMonth(),12)),faellig:null,jahr:heute.getFullYear()-1,blatt:"2025"},
+    // P4 : rapprochement Rechnung — 1 facture 1:1 à confirmer (Mannheim Rbf, A-2301)
+    {nr:"26020",anr:"A-2301",von:null,bis:null,netto:2650,brutto:3153,eingB:3153,eingNetto:2650,offen:0,status:"bez.",kunde:"DB Netz",baustelle:"Mannheim Rbf",datum:iso2(heute),faellig:iso2(heute),jahr:heute.getFullYear(),blatt:"Demo"},
+    // P4 : 1 Sammelrechnung multi-chantiers → file manuelle (Neustadt A-2314 + Wörth A-2318)
+    {nr:"26021",anr:"A-2314, A-2318",sammel:true,von:null,bis:null,netto:4100,brutto:4879,eingB:4879,eingNetto:4100,offen:0,status:"bez.",kunde:"InfraGo",baustelle:"Sammelrechnung Neustadt + Wörth",datum:iso2(heute),faellig:iso2(heute),jahr:heute.getFullYear(),blatt:"Demo"}]},
    finanzen:{rechnungen:[{id:"dr1",nr:"M-77",anr:"A-2291",baustelle:"Kaiserslautern Hbf",betrag:850,datum:isoDay(heute),von:isoDay(monday),bis:isoDay(new Date(monday.getTime()+6*86400000)),bezahlt:false}],
     ausgaben:[{id:"da1",typ:"Miete/Lager",betrag:800,monatlich:true,notiz:"Halle Rodgau"},{id:"da2",typ:"Material",betrag:240,datum:isoDay(heute),notiz:"Sicherungsmittel"}],
     margeZiel:20,matpreise:{},reglinks:{},
@@ -427,6 +431,7 @@ export default function App({account,onSignOut}={}){
     // et resync React (une seule clé partagée par la vue v1 et le module).
     // + LN-Management : re-Zuordnung + Verlauf « qui a fait quoi ».
     setLnStateS(seedeDemoLnManagement(d.weeks,seedeDemoLn(d.weeks,S.ln||{})));
+    seedeDemoSakraKanal(d); // P4 : canal groupe LN-Management ↔ Sakras (Wortlaut §14)
   },[account,data]);
 
   useEffect(()=>{if(DEMO){setLoaded(true);return;}(async()=>{
@@ -595,6 +600,7 @@ export default function App({account,onSignOut}={}){
     seedeDemoBestaetigung(d.weeks[d.weeks.length>1?1:0]); // 4 états de Bestätigung visibles
     seedeDemoKraftstoff(d.weeks); // P3 : Anfragen Kraftstoff + Fuhrpark + saldo
     setLnState(seedeDemoLnManagement(d.weeks,seedeDemoLn(d.weeks,S.ln||{}))); // P4 : LN Sakra + LN-Management (re-Zuordnung, Verlauf)
+    seedeDemoSakraKanal(d); // P4 : canal groupe LN-Management ↔ Sakras (Wortlaut §14)
     toast("Demo geladen — alle Rollen & Szenarien aktiv (Rollen-PINs 1111–7777, Master 2026)");};
 
   if(!loaded)return<div className="boot"><style>{css}</style><div className="boot-in"><span className="dot"/>Josan Einsatzplanung lädt …</div></div>;

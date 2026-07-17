@@ -1,0 +1,190 @@
+// ============================================================
+//  Rapprochement Rechnung ↔ Baustelle — logique pure (PLAN-V2 §2.4
+//  « rechnungen / rechnung_zuordnungen », P4 ; cahier §12/§13).
+//
+//  Wortlaut (docs/ANFORDERUNGEN-WORTLAUT.md) :
+//    « Chaque baustelle doit avoir un Rechnung qui lui es attribuer […] »
+//    « Le Rechnung sera detecter automatiquement dans le tableau de
+//      Ausgangsrechnung .. mais sera soumis a une approuvance de LN manager.. »
+//    Décision actée : « Rechnung : cas simple 1 RE = 1 Baustelle rapproché
+//    automatiquement ; factures multi-chantiers/Storno/avoirs en file manuelle. »
+//
+//  RÉTROCOMPATIBILITÉ : la SOURCE de vérité du rapprochement reste le legacy —
+//    · l'attribution = `week.blocks[bi].rechnr` (le même champ que FinanzenView),
+//    · le registre = `rechnreg.rows` (Rechnungsausgang, format v1 inchangé),
+//    · le haken RE = `week.blocks[bi].days[d].re` (posé à la confirmation).
+//  Cette couche v2 ne fait que LIRE ces sources et proposer un rapprochement ;
+//  la confirmation écrit rechnr + RE exactement comme le fait la vue v1.
+//  Fonctions pures, testables sans React.
+// ============================================================
+import { statusWirkung } from "../../lib/lohn.js";
+import { isRegStorno } from "../../lib/geld.js";
+import { clean } from "../../lib/format.js";
+
+// ------------------------------------------------------------
+//  Prédicats sur une ligne du Rechnungsausgang (rechnreg.rows)
+// ------------------------------------------------------------
+/** Facture stornée (garde-fou legacy : ne jamais rapprocher automatiquement). */
+export const istStorno = (row) => isRegStorno(row && row.status);
+
+/** Avoir / Gutschrift : montant négatif ou statut explicite. Va en file manuelle. */
+export function istGutschrift(row) {
+  if (!row) return false;
+  const s = String(row.status || "").toLowerCase();
+  if (/gutschr|avoir|gut\.?\s|storno-?gut/.test(s)) return true;
+  return Number(row.netto) < 0 || Number(row.eingNetto) < 0 || Number(row.brutto) < 0;
+}
+
+/** A-Nummern d'une ligne (une facture Sammel peut en porter plusieurs). */
+export function rowAnrs(row) {
+  return String((row && row.anr) || "")
+    .split(/[,;/]+/).map((x) => clean(x)).filter(Boolean);
+}
+
+/** Sammelrechnung (multi-Auftrag) déclarée sur la ligne elle-même. */
+export const istSammelZeile = (row) => rowAnrs(row).length > 1 || !!(row && row.sammel);
+
+// ------------------------------------------------------------
+//  Motifs de mise en file manuelle (pas de rapprochement auto)
+// ------------------------------------------------------------
+export const MANUELL_GRUND = {
+  storno_konflikt: "Zugeordnete Rechnung ist storniert — bitte ändern",
+  storno:          "Nur stornierte Treffer im Register",
+  mehrere:         "Mehrere mögliche Rechnungen — manuell wählen",
+  multi:           "Sammelrechnung (mehrere Baustellen)",
+  gutschrift:      "Gutschrift / Storno-Gutschrift",
+  mehr_anr:        "Baustelle mit mehreren Auftragsnummern",
+};
+export const manuellGrundLabel = (id) => MANUELL_GRUND[id] || id || "";
+
+// ------------------------------------------------------------
+//  Baustellen (Kästen) d'une semaine — l'unité « chantier » est le bloc,
+//  exactement comme FinanzenView (kmap keyée wi|block). Seuls les blocs avec
+//  au moins un jour zählend requièrent une Rechnung (Storno/Ausfall exclus).
+// ------------------------------------------------------------
+export function baustellenDerWoche(week) {
+  if (!week || !week.blocks) return [];
+  const out = [];
+  week.blocks.forEach((b, bi) => {
+    const anrs = new Set(), kunden = new Set();
+    const tage = []; // indices des jours zählenden (support du haken RE)
+    let hatContent = false;
+    for (let d = 0; d < 7; d++) {
+      const D = (b.days && b.days[d]) || {};
+      if (!(D.uhrzeit || D.kunde || D.anr)) continue;
+      hatContent = true;
+      if (D.anr) anrs.add(clean(D.anr));
+      if (D.kunde) kunden.add(clean(D.kunde));
+      if (statusWirkung(D.status).zaehlt) tage.push(d);
+    }
+    if (!hatContent || !tage.length) return;
+    const title = (b.titles && b.titles.find(Boolean)) || "Baustelle " + (bi + 1);
+    const reGesetzt = tage.every((d) => clean(((b.days && b.days[d]) || {}).re) === "X");
+    out.push({
+      bi, key: `${week.tag}|${bi}`, title,
+      anrs: [...anrs], kunden: [...kunden], tage,
+      rechnr: clean(b.rechnr || ""),
+      reGesetzt,
+    });
+  });
+  return out;
+}
+
+// ------------------------------------------------------------
+//  Rapprochement complet d'une semaine.
+//    @param week       semaine legacy (blocks/days/rechnr)
+//    @param rechnreg   { stand, rows } — Rechnungsausgang (v1)
+//    @param zuordnung  sidecar state:rechnungzuordnung (audit « bestätigt von »)
+//  Renvoie { eintraege, bilanz }. Classes d'une Baustelle :
+//    · 'zugeordnet' : rechnr posé, facture valide au registre → OK (RE à cocher)
+//    · 'vorschlag'  : rechnr vide, EXACTEMENT une facture valide 1:1 → à confirmer
+//    · 'manuell'    : Storno / avoir / Sammel / plusieurs candidats → file manuelle
+//    · 'offen'      : aucune facture au registre → rien à proposer
+// ------------------------------------------------------------
+export function rechnungAbgleich(week, rechnreg, zuordnung = {}) {
+  const bst = baustellenDerWoche(week);
+  const rows = (rechnreg && rechnreg.rows) || [];
+  const regByNr = {};
+  rows.forEach((r) => { if (r && r.nr != null) regByNr[clean(r.nr)] = r; });
+
+  // Combien de Baustellen distinctes chaque facture (par nr) touche → multi-chantier.
+  const nrTreffer = new Map(); // nr -> Set(bi)
+  const matchtBaustelle = (r, o) =>
+    rowAnrs(r).some((a) => o.anrs.includes(a)) ||
+    (r.baustelle && clean(r.baustelle).toLowerCase() === clean(o.title).toLowerCase());
+  bst.forEach((o) => rows.forEach((r) => {
+    if (istStorno(r)) return;
+    if (!matchtBaustelle(r, o)) return;
+    const nr = clean(r.nr);
+    if (!nrTreffer.has(nr)) nrTreffer.set(nr, new Set());
+    nrTreffer.get(nr).add(o.bi);
+  }));
+  const istMultiChantier = (r) =>
+    istSammelZeile(r) || (nrTreffer.get(clean(r.nr)) || new Set()).size > 1;
+
+  const eintraege = bst.map((o) => {
+    const zrec = zuordnung[o.key] || null;
+    const bestaetigt = !!(zrec && zrec.bestaetigt);
+    const alle = rows.filter((r) => matchtBaustelle(r, o));
+    const valide = alle.filter((r) => !istStorno(r) && !istGutschrift(r) && !istMultiChantier(r));
+    const base = { ...o, kandidaten: alle, bestaetigt, zrec };
+
+    // 1) Déjà attribué au Kasten (rechnr posé).
+    if (o.rechnr) {
+      const reg = regByNr[o.rechnr] || null;
+      if (reg && istStorno(reg))
+        return { ...base, klasse: "manuell", manuellGrund: "storno_konflikt", reg, betrag: null };
+      return { ...base, klasse: "zugeordnet", reg, betrag: reg ? reg.eingNetto : null,
+        imRegister: !!reg };
+    }
+
+    // 2) Non attribué → chercher un rapprochement 1:1.
+    if (o.anrs.length > 1 && valide.length !== 1)
+      // Bloc à plusieurs A-Nr sans candidat unique → prudence, file manuelle.
+      return { ...base, klasse: "manuell", manuellGrund: "mehr_anr" };
+
+    if (valide.length === 1) {
+      const r = valide[0];
+      const anrTreffer = rowAnrs(r).some((a) => o.anrs.includes(a));
+      return { ...base, klasse: "vorschlag",
+        vorschlag: { nr: clean(r.nr), betrag: r.eingNetto, brutto: r.brutto,
+          kunde: r.kunde, status: r.status, datum: r.datum,
+          konfidenz: anrTreffer ? "hoch" : "mittel" } };
+    }
+    if (valide.length > 1)
+      return { ...base, klasse: "manuell", manuellGrund: "mehrere" };
+
+    // 3) Que des cas non automatisables ?
+    if (alle.some(istMultiChantier))
+      return { ...base, klasse: "manuell", manuellGrund: "multi" };
+    if (alle.some(istGutschrift))
+      return { ...base, klasse: "manuell", manuellGrund: "gutschrift" };
+    if (alle.length && alle.every(istStorno))
+      return { ...base, klasse: "manuell", manuellGrund: "storno" };
+
+    // 4) Aucune facture au registre.
+    return { ...base, klasse: "offen" };
+  });
+
+  const bilanz = eintraege.reduce((z, e) => {
+    z.gesamt++; z[e.klasse] = (z[e.klasse] || 0) + 1;
+    if (e.klasse === "zugeordnet" && !e.reGesetzt) z.ohneRe++;
+    return z;
+  }, { gesamt: 0, zugeordnet: 0, vorschlag: 0, manuell: 0, offen: 0, ohneRe: 0 });
+  return { eintraege, bilanz };
+}
+
+/** Sous-listes prêtes à afficher (ordre : à traiter d'abord). */
+export const vorschlagListe = (eintraege) => (eintraege || []).filter((e) => e.klasse === "vorschlag");
+export const manuellListe   = (eintraege) => (eintraege || []).filter((e) => e.klasse === "manuell");
+export const zugeordnetListe = (eintraege) => (eintraege || []).filter((e) => e.klasse === "zugeordnet");
+export const offenListe     = (eintraege) => (eintraege || []).filter((e) => e.klasse === "offen");
+
+// ------------------------------------------------------------
+//  Libellés du Verlauf pour les actions Rechnung (event_log domaine 'ln').
+// ------------------------------------------------------------
+export const RECHNUNG_VERLAUF = {
+  rechnung_zugeordnet:          { label: "Rechnung bestätigt", ic: "€", farbe: "green" },
+  rechnung_manuell_zugeordnet:  { label: "Rechnung manuell zugeordnet", ic: "€", farbe: "blue" },
+  rechnung_zuordnung_aufgehoben:{ label: "Rechnungs-Zuordnung aufgehoben", ic: "€", farbe: "amber" },
+};

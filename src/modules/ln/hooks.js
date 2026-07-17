@@ -23,6 +23,11 @@ import {
   tankbelegDateien, grundLabel,
 } from "./management.js";
 import { lnManagementRepository, logEreignis } from "./managementRepository.js";
+import { rechnungAbgleich } from "./rechnung.js";
+import { rechnungRepository, RECHNUNG_QK } from "./rechnungRepository.js";
+import { kanalNachrichten, kanalBilanz, sakraKanalMitglieder, istKanalRolle } from "./kanal.js";
+import { kanalRepository, KANAL_QK } from "./kanalRepository.js";
+import { DROLE_LABEL } from "../../lib/roles.js";
 
 export function useSakraLn(data, name, { onSync } = {}) {
   const q = useQuery({
@@ -91,12 +96,15 @@ async function melde(n) {
 }
 
 export function useLnManagement(data, week, wi, opts = {}) {
-  const { lnState = {}, setLnState, updateWeek, msgs = [], setMsgs, akteur = "LN-Management", toast } = opts;
+  const { lnState = {}, setLnState, updateWeek, msgs = [], setMsgs, akteur = "LN-Management", toast,
+    rechnreg = null } = opts;
   const sd = data && data.stammdaten;
 
   // Verlauf « qui a fait quoi » (event_log KV) + Tankbelege reçus (sidecar P3).
   const verlaufQ = useQuery({ queryKey: ["eventlog", "ln"], queryFn: () => lnManagementRepository.verlaufListe("ln") });
   const fuelreqQ = useQuery({ queryKey: ["ln", "fuelreq"], queryFn: () => sGet(FUELREQ_KEY, null) });
+  // Sidecar d'audit du rapprochement Rechnung (state:rechnungzuordnung).
+  const zuordnungQ = useQuery({ queryKey: RECHNUNG_QK, queryFn: () => rechnungRepository.list() });
 
   const liste = useMemo(() => lnManagementListe(week, lnState, sd),
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -107,6 +115,9 @@ export function useLnManagement(data, week, wi, opts = {}) {
   const tankbelege = useMemo(() => tankbelegDateien(fuelreqQ.data, sd),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [fuelreqQ.data, sd]);
+  const abgleich = useMemo(() => rechnungAbgleich(week, rechnreg, zuordnungQ.data || {}),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [week, rechnreg, zuordnungQ.data]);
 
   // Refs pour garder des callbacks stables malgré le flux de props legacy.
   const ref = useRef({});
@@ -119,6 +130,17 @@ export function useLnManagement(data, week, wi, opts = {}) {
     const setHaken = (e, feld, on) => {
       const { updateWeek: uw, wi: w } = ref.current;
       if (uw) uw(w, (ww) => { ww.blocks[e.bi].days[e.d][feld] = on ? "X" : ""; });
+    };
+    // Attribution Rechnung au Kasten + haken RE sur les jours zählenden du bloc
+    // (« le RE se coche sur le chantier ») — même écriture que FinanzenView/LNView v1.
+    const setRechnung = (e, nr, reOn) => {
+      const { updateWeek: uw, wi: w } = ref.current;
+      if (!uw) return;
+      uw(w, (ww) => {
+        const b = ww.blocks[e.bi];
+        b.rechnr = nr || "";
+        (e.tage || []).forEach((d) => { if (b.days[d]) b.days[d].re = reOn ? "X" : ""; });
+      });
     };
     const wo = (e, L) => `${e.title} · ${ttFor(L, DAYS[e.d])}${e.dd ? " " + dateLabel(e.dd) : ""}`;
 
@@ -246,6 +268,35 @@ export function useLnManagement(data, week, wi, opts = {}) {
       toast && toast(tt("Tankbeleg-Datei gelöscht"));
     };
 
+    // ============ Rapprochement Rechnung ============
+    // Confirmer le Vorschlag 1:1 : pose rechnr + RE sur la Baustelle, note l'audit.
+    const rechnungBestaetigen = async (e) => {
+      const nr = e.vorschlag && e.vorschlag.nr;
+      if (!nr) return;
+      setRechnung(e, nr, true);
+      await rechnungRepository.bestaetigen({ key: e.key, nr, betrag: e.vorschlag.betrag, akteur: ref.current.akteur, baustelle: e.title, manuell: false });
+      zuordnungQ.refetch();
+      verlaufQ.refetch();
+      toast && toast(`${tt("Rechnung bestätigt")} ${nr} — ${tt("RE auf der Baustelle gesetzt ✓")}`);
+    };
+    // Corriger / attribuer manuellement une facture choisie (file manuelle, multi-chantiers…).
+    const rechnungManuellZuordnen = async (e, nr, betrag = null) => {
+      if (!nr) { toast && toast(tt("Bitte eine Rechnung wählen"), "warn"); return; }
+      setRechnung(e, nr, true);
+      await rechnungRepository.bestaetigen({ key: e.key, nr, betrag, akteur: ref.current.akteur, baustelle: e.title, manuell: true });
+      zuordnungQ.refetch();
+      verlaufQ.refetch();
+      toast && toast(`${tt("Rechnung manuell zugeordnet")} ${nr} ✓`);
+    };
+    // Retirer une Zuordnung (rechnr + RE) — corrige un rapprochement erroné.
+    const rechnungAufheben = async (e) => {
+      setRechnung(e, "", false);
+      await rechnungRepository.aufheben({ key: e.key, akteur: ref.current.akteur, baustelle: e.title });
+      zuordnungQ.refetch();
+      verlaufQ.refetch();
+      toast && toast(tt("Rechnungs-Zuordnung aufgehoben"));
+    };
+
     return {
       liste,
       arbeit: arbeitsliste(liste),
@@ -257,7 +308,54 @@ export function useLnManagement(data, week, wi, opts = {}) {
       laedt: verlaufQ.isLoading,
       akzeptieren, ablehnen, neuZuordnen, alsErhalten, reSetzen,
       sakraAnschreiben, anmahnen, dateiLoeschen, tankbelegDateiLoeschen,
+      // Rechnung
+      rechnung: abgleich,
+      rechnungBestaetigen, rechnungManuellZuordnen, rechnungAufheben,
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [liste, qualitaet, tankbelege, verlaufQ.data, verlaufQ.isLoading]);
+  }, [liste, qualitaet, tankbelege, verlaufQ.data, verlaufQ.isLoading, abgleich]);
+}
+
+// ============================================================
+//  Hook Sakra-Kanal — canal groupe (Wortlaut §14). Fil KV state:sakrakanal,
+//  membres calculés depuis les Stammdaten. `mich` = { name, drole, id? } du
+//  membre courant (LN-Manager, Geschäftsführung, Administrator ou Sakra).
+// ============================================================
+export function useSakraKanal(data, mich = {}) {
+  const storeQ = useQuery({ queryKey: KANAL_QK, queryFn: () => kanalRepository.list() });
+  const mitglieder = useMemo(() => sakraKanalMitglieder(data), [data]);
+
+  const michId = mich && (mich.id || (mich.drole ? "drole:" + mich.drole : null));
+  const nachrichten = useMemo(() => kanalNachrichten(storeQ.data), [storeQ.data]);
+  const bilanz = useMemo(() => kanalBilanz(storeQ.data, michId), [storeQ.data, michId]);
+
+  const ref = useRef({});
+  ref.current = { mich, michId };
+
+  return useMemo(() => {
+    const senden = async (text) => {
+      const { mich: m, michId: id } = ref.current;
+      const vonRolle = m && m.drole && istKanalRolle(m.drole) ? m.drole
+        : (m && m.rolle) || (m && m.istSakra ? "sakra" : null);
+      const vonName = (m && m.name) || (m && m.drole && DROLE_LABEL[m.drole]) || "—";
+      const r = await kanalRepository.senden({ text, vonName, vonRolle, vonId: id });
+      storeQ.refetch();
+      return r;
+    };
+    const alsGelesen = async () => {
+      const { michId: id } = ref.current;
+      if (!id) return;
+      await kanalRepository.alsGelesen({ michId: id });
+      storeQ.refetch();
+    };
+    return {
+      laedt: storeQ.isLoading,
+      mitglieder,
+      nachrichten,
+      bilanz,
+      michId,
+      senden, alsGelesen,
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mitglieder, nachrichten, bilanz, michId, storeQ.isLoading]);
 }

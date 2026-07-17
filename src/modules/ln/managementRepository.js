@@ -265,6 +265,10 @@ async function seedVerlaufEinmal(now) {
         details: { baustelle: "Kaiserslautern Hbf", wer: "Franck Nami", grundId: "unleserlich", anzahl: 1 }, ts: t(95) },
       { aktion: "ln_neu_zugeordnet", ref: "demo", akteur: "LN-Management",
         details: { vonBaustelle: "Speyer Bf", zielBaustelle: "Mannheim Rbf" }, ts: t(40) },
+      { aktion: "rechnung_zugeordnet", ref: "demo", akteur: "LN-Management",
+        details: { baustelle: "Kaiserslautern Hbf", nr: "26010", betrag: 3200 }, ts: t(70) },
+      { aktion: "rechnung_manuell_zugeordnet", ref: "demo", akteur: "Geschäftsführung",
+        details: { baustelle: "BÜ Wiesloch", nr: "26005", betrag: 900, manuell: true }, ts: t(55) },
     ].map((e) => ({ id: rid(), domaene: "ln", demo: true, ...e }));
     const neu = [...(Array.isArray(cur) ? cur : []), ...demoEvents].slice(-EVENTLOG_MAX);
     await sSet(EVENTLOG_KEY, neu);

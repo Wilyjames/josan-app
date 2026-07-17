@@ -1,0 +1,75 @@
+// ============================================================
+//  Sakra-Kanal — logique pure du canal groupe (PLAN-V2 §2.6 « konversationen
+//  typ sakra_kanal », P4 ; cahier §14). Version légère : un fil de groupe unique
+//  où le LN-Manager communique avec TOUS les Sakras de l'entreprise ; la
+//  Geschäftsführung, l'Administrator et le (futur) Teamleiter en sont membres et
+//  peuvent interagir.
+//
+//  Wortlaut (docs/ANFORDERUNGEN-WORTLAUT.md §14) :
+//    « son profil doit egalement lui permetre de communiquer avec tout les sakra
+//      de l entreprise.. dans cette communication ( comme un groupe) la chefin ,
+//      ladministrator , chef d equipe. est egalement presente elle peut
+//      egalement interargir. »
+//
+//  Le fil vit dans state:sakrakanal ; ces fonctions sont pures/testables.
+// ============================================================
+import { weekEinsaetze } from "../../lib/woche.js";
+import { isSakraFn, maByName } from "../../lib/lohn.js";
+
+// Rôles Dispo membres du canal (au-delà des Sakras). Le Teamleiter arrive en P5 ;
+// tant que le rôle n'existe pas, l'Administrator (master) tient ce fallback.
+export const KANAL_ROLLEN = [
+  { drole: "lnb",    label: "LN-Management" },
+  { drole: "chefin", label: "Geschäftsführung" },
+  { drole: "master", label: "Administrator" },
+  // TODO(P5) : { drole: "teamleiter", label: "Teamleitung" } — cf. escalade LN.
+];
+
+/** true si ce rôle Dispo peut écrire dans le canal (membres non-Sakra). */
+export const istKanalRolle = (drole) => KANAL_ROLLEN.some((r) => r.drole === drole);
+
+/** Tous les Sakras de l'entreprise (fonction Sakra sur ≥1 Schicht), dédupliqués
+ *  et enrichis du tel/mail des Stammdaten quand disponible. Triés par nom. */
+export function sakraKanalMitglieder(data) {
+  const namen = new Set();
+  (data && data.weeks || []).forEach((week) =>
+    weekEinsaetze(week).forEach((e) => { if (isSakraFn(e.funktion)) namen.add(e.name); }));
+  const sd = (data && data.stammdaten) || { mitarbeiter: [] };
+  return [...namen].sort((a, b) => a.localeCompare(b)).map((name) => {
+    const m = maByName(sd, name);
+    return { name, id: (m && m.id) || null, tel: (m && m.tel) || "", mail: (m && m.email) || "", sprache: (m && m.sprache) || "de" };
+  });
+}
+
+/** Messages triés du plus ancien au plus récent (affichage type chat). */
+export function kanalNachrichten(store) {
+  const arr = (store && Array.isArray(store.messages) ? store.messages : []).slice();
+  arr.sort((a, b) => String(a.ts || "").localeCompare(String(b.ts || "")));
+  return arr;
+}
+
+/** Bilan pour le badge : total + non lus par CE lecteur (`michId`). Un message
+ *  écrit par le lecteur lui-même n'est jamais compté comme non lu. */
+export function kanalBilanz(store, michId = null) {
+  const msgs = kanalNachrichten(store);
+  let ungelesen = 0;
+  for (const m of msgs) {
+    if (michId && m.vonId === michId) continue;
+    const gel = m.gelesenVon || [];
+    if (!michId || !gel.includes(michId)) ungelesen++;
+  }
+  return { gesamt: msgs.length, ungelesen };
+}
+
+/** Fabrique un message normalisé (rôle-émetteur OU Sakra). */
+export function baueNachricht({ id, text, vonName, vonRolle, vonId, ts }) {
+  return {
+    id: id || ("k-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8)),
+    text: String(text || "").trim(),
+    vonName: vonName || "—",
+    vonRolle: vonRolle || null, // 'lnb' | 'chefin' | 'master' | 'teamleiter' | 'sakra'
+    vonId: vonId || null,
+    ts: ts || new Date().toISOString(),
+    gelesenVon: [],
+  };
+}
