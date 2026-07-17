@@ -4,6 +4,7 @@ import { describe, it, expect } from "vitest";
 import {
   istOffen, gruppiere, vergleicheZuErledigen, filterePeriode,
   zaehleUngelesen, relZeit, relFrist, hinweiseZuNotifications, wendeStatusAn,
+  passtZuWho,
 } from "../logic.js";
 import { demoSeed, notifKey } from "../repository.js";
 
@@ -156,8 +157,39 @@ describe("seed démo & clé de cache", () => {
     expect(seed.every((n) => n.ziel && (n.ziel.view || n.ziel.tab))).toBe(true);
     expect(new Set(seed.map((n) => n.id)).size).toBe(seed.length);
   });
-  it("notifKey distingue Dispo et chaque Mitarbeiter", () => {
-    expect(notifKey({ art: "dispo", drole: "master" })).toBe("dispo");
+  it("notifKey distingue chaque profil Dispo et chaque Mitarbeiter", () => {
+    expect(notifKey({ art: "dispo", drole: "master" })).toBe("dispo:master");
+    expect(notifKey({ art: "dispo", drole: "kraftstoff" })).toBe("dispo:kraftstoff");
     expect(notifKey({ art: "ma", id: "daniel-hebinger" })).toBe("ma:daniel-hebinger");
+  });
+});
+
+describe("routage strict par profil (Wortlaut 17.07, commit 4a23046)", () => {
+  it("une notification de domaine n'atteint QUE son profil — jamais tous les Dispo", () => {
+    const tank = { an: "dispo:kraftstoff", typ: "tankbeleg_fehlt" };
+    expect(passtZuWho(tank, { art: "dispo", drole: "kraftstoff" })).toBe(true);
+    for (const drole of ["master", "chefin", "einsatzleiter", "lohn", "lnb", "material", "statistiker"])
+      expect(passtZuWho(tank, { art: "dispo", drole })).toBe(false);
+  });
+  it("le tronc commun an:'dispo' reste visible pour chaque profil Dispo", () => {
+    const plan = { an: "dispo", typ: "schicht_kritisch" };
+    expect(passtZuWho(plan, { art: "dispo", drole: "master" })).toBe(true);
+    expect(passtZuWho(plan, { art: "dispo", drole: "kraftstoff" })).toBe(true);
+  });
+  it("un profil Dispo ne voit jamais les notifications MA (et inversement)", () => {
+    expect(passtZuWho({ an: "ma:*" }, { art: "dispo", drole: "master" })).toBe(false);
+    expect(passtZuWho({ an: "dispo:kraftstoff" }, { art: "ma", id: "daniel-hebinger" })).toBe(false);
+    expect(passtZuWho({ an: "ma:daniel-hebinger" }, { art: "ma", id: "daniel-hebinger" })).toBe(true);
+    expect(passtZuWho({ an: "ma:daniel-hebinger" }, { art: "ma", id: "teddy-noumsi" })).toBe(false);
+  });
+  it("le seed démo applique la règle : Tank→kraftstoff, LN→lnb, Lohn→lohn", () => {
+    const seed = demoSeed(NOW);
+    expect(seed.find((n) => n.typ === "tankbeleg_fehlt").an).toBe("dispo:kraftstoff");
+    expect(seed.find((n) => n.typ === "ln_eskalation").an).toBe("dispo:lnb");
+    expect(seed.find((n) => n.id === "dn08").an).toBe("dispo:lohn");
+    // Un profil non concerné (Lohn) ne reçoit pas la notification Tank.
+    const fuerLohn = seed.filter((n) => passtZuWho(n, { art: "dispo", drole: "lohn" }));
+    expect(fuerLohn.some((n) => n.typ === "tankbeleg_fehlt")).toBe(false);
+    expect(fuerLohn.some((n) => n.typ === "ln_eskalation")).toBe(false);
   });
 });

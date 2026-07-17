@@ -15,6 +15,19 @@ import { tt } from "../../i18n.js";
 
 export const PRIO_RANG = { kritisch: 0, wichtig: 1, info: 2 };
 
+/** Routage strict par profil (Wortlaut 17.07, commit 4a23046) :
+ *  une notification d'un domaine (Tankbelege→kraftstoff, LN→lnb,
+ *  Lohn→lohn, …) porte `an:'dispo:<drole>'` et n'est délivrée QU'À
+ *  ce profil — jamais en diffusion générale à tous les Dispo.
+ *  `an:'dispo'` reste réservé au tronc commun (planning, urgences).
+ *  Côté MA : 'ma:*' = tous les Mitarbeiter, 'ma:<id>' = ciblé. */
+export function passtZuWho(n, who) {
+  if (!n || !who) return false;
+  if (who.art === "dispo")
+    return n.an === "dispo" || n.an === "dispo:" + (who.drole || "");
+  return n.an === "ma:*" || n.an === "ma:" + who.id;
+}
+
 /** « À traiter » : kritisch tant que l'accusé bestaetigt_am manque (§5),
  *  wichtig tant que non lue. Les 'info' ne bloquent jamais. */
 export function istOffen(n) {

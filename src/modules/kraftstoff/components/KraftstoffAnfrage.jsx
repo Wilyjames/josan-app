@@ -1,0 +1,375 @@
+// ============================================================
+//  KraftstoffAnfrage — Stepper 5 étapes du Mitarbeiter (P3,
+//  cahier §1, PLAN-V2 §4.4). Mobile-first, brouillon persistant
+//  (localStorage), estimation km/€ INDICATIVE à l'étape ⑤ :
+//  « Vorschlag — wird von der Disposition geprüft » ; hors-ligne
+//  l'Anfrage part sans km (« Berechnung folgt »).
+// ============================================================
+import { useEffect, useMemo, useRef, useState } from "react";
+import { tt } from "../../../i18n.js";
+import { euro, clean, uid } from "../../../lib/format.js";
+import { DAYS, dateLabel } from "../../../lib/dates.js";
+import { prepFile, saveFile } from "../../../lib/files.js";
+import { schrittFehler, ersteOffeneStufe, verbrauchFuer, betragVorschlag, routenPunkte, umwegGueltig } from "../logic.js";
+import { schaetzeRoute } from "../km.js";
+import { useKraftstoff, useFahrzeuge, useMeineSchichten } from "../hooks.js";
+
+const SCHRITTE = ["Schicht", "Start", "Umwege", "Fahrzeug", "Senden"];
+
+const LEERER_ENTWURF = {
+  besonderheit: false, besonderheitGrund: "", schichtId: null, schichtInfo: null,
+  startAdresse: "", zielAdresse: "", umwege: [],
+  fahrzeugTyp: "auto", fahrzeugId: null, hinRueck: true,
+};
+
+const entwurfKey = (maId) => "v2:kraftstoff:entwurf:" + (maId || "?");
+
+function ladeEntwurf(maId) {
+  try {
+    const raw = localStorage.getItem(entwurfKey(maId));
+    if (raw) return { ...LEERER_ENTWURF, ...JSON.parse(raw) };
+  } catch { /* localStorage indisponible */ }
+  return { ...LEERER_ENTWURF };
+}
+
+export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig }) {
+  const maId = me && me.id;
+  const [entwurf, setEntwurf] = useState(() => ladeEntwurf(maId));
+  const [schritt, setSchritt] = useState(() => Math.min(4, ersteOffeneStufe(ladeEntwurf(maId))));
+  const [fehler, setFehler] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [route, setRoute] = useState(null);       // { kmEinfach, umwege, kmGesamt } | null
+  const [routeLaedt, setRouteLaedt] = useState(false);
+  const [datei, setDatei] = useState(null);       // { name, type, data } (optionnel)
+  const dateiRef = useRef();
+
+  const { schichten, laedt: schichtenLaedt } = useMeineSchichten(name, sd);
+  const { fahrzeuge } = useFahrzeuge();
+  const kraftstoff = useKraftstoff(me);
+
+  // Brouillon persistant : chaque changement est sauvegardé.
+  useEffect(() => {
+    try { localStorage.setItem(entwurfKey(maId), JSON.stringify(entwurf)); }
+    catch { /* localStorage indisponible */ }
+  }, [entwurf, maId]);
+
+  const patch = (p) => { setFehler(""); setEntwurf((e) => ({ ...e, ...p })); };
+
+  // ④ : le véhicule zugeordnet du MA est proposé d'office.
+  const meinFahrzeug = useMemo(
+    () => fahrzeuge.find((f) => f.mitarbeiterId && f.mitarbeiterId === maId) || null,
+    [fahrzeuge, maId]);
+  useEffect(() => {
+    if (meinFahrzeug && !entwurf.fahrzeugId)
+      setEntwurf((e) => e.fahrzeugId ? e : { ...e, fahrzeugId: meinFahrzeug.id, fahrzeugTyp: meinFahrzeug.typ || "auto" });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [meinFahrzeug]);
+
+  // ⑤ : estimation km client (indicative) — recalculée à l'entrée du récap.
+  useEffect(() => {
+    if (schritt !== 5) return;
+    let aktiv = true;
+    setRoute(null);
+    if (!clean(entwurf.startAdresse) || !clean(entwurf.zielAdresse)) return;
+    setRouteLaedt(true);
+    schaetzeRoute({
+      startAdresse: entwurf.startAdresse, zielAdresse: entwurf.zielAdresse,
+      umwege: entwurf.umwege, hinRueck: entwurf.hinRueck,
+    }).then((r) => { if (aktiv) { setRoute(r); setRouteLaedt(false); } })
+      .catch(() => { if (aktiv) setRouteLaedt(false); });
+    return () => { aktiv = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [schritt]);
+
+  const fahrzeug = fahrzeuge.find((f) => f.id === entwurf.fahrzeugId) || null;
+  const verbrauch = verbrauchFuer(entwurf.fahrzeugTyp, fahrzeug, { auto: sd && sd.verbrauch, bus: sd && sd.verbrauchBus });
+  const preis = (sd && +sd.preis) || 2;
+  const vorschlag = route && route.kmGesamt != null ? betragVorschlag(route.kmGesamt, verbrauch, preis) : null;
+
+  const weiter = () => {
+    const f = schrittFehler(schritt, entwurf);
+    if (f) { setFehler(f); return; }
+    setSchritt((s) => Math.min(5, s + 1));
+  };
+  const zurueck = () => { setFehler(""); setSchritt((s) => Math.max(1, s - 1)); };
+
+  const waehleSchicht = (s) => patch({
+    besonderheit: false, besonderheitGrund: "",
+    schichtId: s.schichtId, zielAdresse: s.zielAdresse,
+    schichtInfo: { baustelle: s.baustelle, uhrzeit: s.uhrzeit, tagLabel: DAYS[s.tag], datum: dateLabel(s.datum) },
+  });
+
+  const dateiWaehlen = async (ev) => {
+    const f = ev.target.files && ev.target.files[0];
+    ev.target.value = "";
+    if (!f) return;
+    try { setDatei(await prepFile(f, 1600)); }
+    catch (err) { toast && toast(err.message, "err"); }
+  };
+
+  const senden = async () => {
+    for (let s = 1; s <= 4; s++) {
+      const f = schrittFehler(s, entwurf);
+      if (f) { setFehler(f); setSchritt(s); return; }
+    }
+    setBusy(true);
+    try {
+      let dateiId = null;
+      if (datei) { dateiId = uid(); await saveFile(dateiId, datei); }
+      await kraftstoff.einreichen({
+        name,
+        schichtId: entwurf.besonderheit ? null : entwurf.schichtId,
+        schichtInfo: entwurf.besonderheit ? null : entwurf.schichtInfo,
+        besonderheit: entwurf.besonderheit,
+        besonderheitGrund: entwurf.besonderheit ? clean(entwurf.besonderheitGrund) : null,
+        fahrzeugId: entwurf.fahrzeugId, fahrzeugTyp: entwurf.fahrzeugTyp,
+        startAdresse: clean(entwurf.startAdresse), zielAdresse: clean(entwurf.zielAdresse),
+        hinRueck: entwurf.hinRueck,
+        umwege: (route ? route.umwege : entwurf.umwege).map((u) => ({ adresse: clean(u.adresse), grund: clean(u.grund), km: u.km == null ? null : u.km })),
+        kmEinfach: route ? route.kmEinfach : null,
+        kmBerechnet: route ? route.kmGesamt : null,
+        betragVorschlag: vorschlag,
+        dateiId,
+      });
+      try { localStorage.removeItem(entwurfKey(maId)); } catch { /* ok */ }
+      setEntwurf({ ...LEERER_ENTWURF, startAdresse: (me && me.start) || "" });
+      setDatei(null); setSchritt(1);
+      toast && toast(tt("Anfrage gesendet — die Disposition prüft"));
+      onFertig && onFertig();
+    } catch (err) { toast && toast(err.message, "err"); }
+    setBusy(false);
+  };
+
+  // ② pré-rempli depuis le profil au premier passage.
+  useEffect(() => {
+    if (!clean(entwurf.startAdresse) && me && me.start)
+      setEntwurf((e) => clean(e.startAdresse) ? e : { ...e, startAdresse: me.start });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [me && me.start]);
+
+  return (
+    <div className="kfs">
+      {/* ---- Tête premium : progression 5 étapes ---- */}
+      <div className="kfs-head no-print">
+        {SCHRITTE.map((s, i) => {
+          const n = i + 1;
+          return (
+            <button key={s} className={"kfs-dot" + (n === schritt ? " on" : n < schritt ? " done" : "")}
+              onClick={() => { if (n < schritt) { setFehler(""); setSchritt(n); } }}>
+              <i>{n < schritt ? "✓" : n}</i><span>{tt(s)}</span>
+            </button>
+          );
+        })}
+        <div className="kfs-bar"><div style={{ width: ((schritt - 1) / 4) * 100 + "%" }} /></div>
+      </div>
+
+      {/* ---- ① Schicht ou Besonderheit ---- */}
+      {schritt === 1 && (
+        <div className="kfs-body">
+          <div className="kfs-t">{tt("Wofür brauchst du Kraftstoff?")}</div>
+          <div className="kfs-opts">
+            <button className={"kfs-opt" + (!entwurf.besonderheit ? " on" : "")}
+              onClick={() => patch({ besonderheit: false })}>
+              🛠 <b>{tt("Schicht")}</b><span>{tt("Fahrt zu einem geplanten Einsatz")}</span>
+            </button>
+            <button className={"kfs-opt" + (entwurf.besonderheit ? " on" : "")}
+              onClick={() => patch({ besonderheit: true, schichtId: null, schichtInfo: null })}>
+              ⭐ <b>{tt("Besonderheit")}</b><span>{tt("Fahrt ohne Schicht — Grund ist Pflicht")}</span>
+            </button>
+          </div>
+          {!entwurf.besonderheit ? (
+            <div className="kfs-list">
+              {schichtenLaedt && <div className="hint">{tt("Schichten werden geladen …")}</div>}
+              {!schichtenLaedt && !schichten.length &&
+                <div className="hint">{tt("Keine anstehende Schicht gefunden — wähle Besonderheit und beschreibe die Fahrt.")}</div>}
+              {schichten.map((s) => (
+                <button key={s.schichtId}
+                  className={"kfs-schicht" + (entwurf.schichtId === s.schichtId ? " on" : "")}
+                  onClick={() => waehleSchicht(s)}>
+                  <span className="kfs-sd"><b>{dateLabel(s.datum)}</b><em>{tt(DAYS[s.tag])}</em></span>
+                  <span className="kfs-sm"><b>{s.baustelle}</b><span>{s.uhrzeit} · {s.funktion}</span></span>
+                  {entwurf.schichtId === s.schichtId && <span className="kfs-check">✓</span>}
+                </button>
+              ))}
+            </div>
+          ) : (
+            <>
+              <label className="lbl">{tt("Grund der Besonderheit (Pflicht)")}</label>
+              <textarea className="inp ta" rows={3} value={entwurf.besonderheitGrund}
+                placeholder={tt("z. B. Material vom Lager zur Baustelle bringen …")}
+                onChange={(e) => patch({ besonderheitGrund: e.target.value })} />
+              <label className="lbl">{tt("Ziel-Adresse")}</label>
+              <input className="inp" value={entwurf.zielAdresse}
+                placeholder={tt("Wohin ging die Fahrt?")}
+                onChange={(e) => patch({ zielAdresse: e.target.value })} />
+            </>
+          )}
+        </div>
+      )}
+
+      {/* ---- ② Startadresse ---- */}
+      {schritt === 2 && (
+        <div className="kfs-body">
+          <div className="kfs-t">{tt("Von wo startest du?")}</div>
+          <label className="lbl">{tt("Startadresse")}</label>
+          <input className="inp" value={entwurf.startAdresse}
+            placeholder={tt("Straße Nr., PLZ Ort")}
+            onChange={(e) => patch({ startAdresse: e.target.value })} />
+          {me && me.start && clean(entwurf.startAdresse) !== clean(me.start) &&
+            <button className="linkbtn mt" onClick={() => patch({ startAdresse: me.start })}>
+              ↩ {tt("Adresse aus dem Profil übernehmen")}
+            </button>}
+          <div className="hint">{tt("Vorausgefüllt aus deinem Profil — für diese Fahrt anpassbar.")}</div>
+        </div>
+      )}
+
+      {/* ---- ③ Umwege ---- */}
+      {schritt === 3 && (
+        <div className="kfs-body">
+          <div className="kfs-t">{tt("Gab es Umwege?")}</div>
+          {!entwurf.umwege.length &&
+            <div className="hint">{tt("Keine Umwege? Einfach weiter. Jeder Umweg braucht Adresse UND Begründung.")}</div>}
+          {entwurf.umwege.map((u, i) => (
+            <div key={i} className={"kfs-umweg" + (umwegGueltig(u) ? "" : " miss")}>
+              <div className="kfs-un">{tt("Umweg")} {i + 1}</div>
+              <input className="inp" value={u.adresse} placeholder={tt("Adresse des Umwegs")}
+                onChange={(e) => patch({ umwege: entwurf.umwege.map((x, j) => j === i ? { ...x, adresse: e.target.value } : x) })} />
+              <input className="inp" value={u.grund} placeholder={tt("Warum dieser Umweg? (Pflicht)")}
+                onChange={(e) => patch({ umwege: entwurf.umwege.map((x, j) => j === i ? { ...x, grund: e.target.value } : x) })} />
+              <button className="linkbtn del" onClick={() => patch({ umwege: entwurf.umwege.filter((_, j) => j !== i) })}>
+                ✕ {tt("entfernen")}
+              </button>
+            </div>
+          ))}
+          <button className="btn-ghost sm" onClick={() => patch({ umwege: [...entwurf.umwege, { adresse: "", grund: "", km: null }] })}>
+            + {tt("Umweg hinzufügen")}
+          </button>
+        </div>
+      )}
+
+      {/* ---- ④ Fahrzeug ---- */}
+      {schritt === 4 && (
+        <div className="kfs-body">
+          <div className="kfs-t">{tt("Womit bist du gefahren?")}</div>
+          <div className="kfs-opts">
+            {[["auto", "🚗", "Auto"], ["bus", "🚐", "Bus"]].map(([typ, ic, lbl]) => (
+              <button key={typ} className={"kfs-opt" + (entwurf.fahrzeugTyp === typ ? " on" : "")}
+                onClick={() => patch({ fahrzeugTyp: typ, fahrzeugId: null })}>
+                {ic} <b>{tt(lbl)}</b>
+              </button>
+            ))}
+          </div>
+          {(() => {
+            const passend = fahrzeuge.filter((f) => (f.typ || "auto") === entwurf.fahrzeugTyp);
+            if (!passend.length)
+              return <div className="hint">{tt("Kein Fahrzeug im Fuhrpark hinterlegt — der Typ genügt.")}</div>;
+            return (
+              <div className="kfs-list">
+                <label className="lbl">{tt("Fahrzeug aus dem Fuhrpark")}</label>
+                {passend.map((f) => (
+                  <button key={f.id} className={"kfs-schicht" + (entwurf.fahrzeugId === f.id ? " on" : "")}
+                    onClick={() => patch({ fahrzeugId: entwurf.fahrzeugId === f.id ? null : f.id })}>
+                    <span className="kfs-sm">
+                      <b>{f.kennzeichen}{f.name ? " · " + f.name : ""}</b>
+                      <span>
+                        {f.verbrauch ? `${String(f.verbrauch).replace(".", ",")} l/100 km` : tt("Standard-Verbrauch")}
+                        {f.mitarbeiterId === (me && me.id) ? " · ⭐ " + tt("Dir zugeordnet") : ""}
+                      </span>
+                    </span>
+                    {entwurf.fahrzeugId === f.id && <span className="kfs-check">✓</span>}
+                  </button>
+                ))}
+              </div>
+            );
+          })()}
+          <div className="kfs-hr">
+            <span className="lbl" style={{ margin: 0 }}>{tt("Hin & zurück?")}</span>
+            <div className="kfs-opts sm2">
+              <button className={"kfs-opt" + (entwurf.hinRueck ? " on" : "")} onClick={() => patch({ hinRueck: true })}>
+                ⇄ <b>{tt("Hin & zurück")}</b>
+              </button>
+              <button className={"kfs-opt" + (!entwurf.hinRueck ? " on" : "")} onClick={() => patch({ hinRueck: false })}>
+                → <b>{tt("Nur Hinfahrt")}</b>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ---- ⑤ Récapitulatif + envoi ---- */}
+      {schritt === 5 && (
+        <div className="kfs-body">
+          <div className="kfs-t">{tt("Alles prüfen & senden")}</div>
+          <div className="kfs-recap">
+            <div className="kf-row">
+              <span className="kf-k">{entwurf.besonderheit ? "⭐ " + tt("Besonderheit") : "🛠 " + tt("Schicht")}</span>
+              <span className="kf-v">
+                {entwurf.besonderheit
+                  ? entwurf.besonderheitGrund
+                  : entwurf.schichtInfo && `${entwurf.schichtInfo.baustelle} · ${tt(entwurf.schichtInfo.tagLabel || "")} ${entwurf.schichtInfo.datum || ""} · ${entwurf.schichtInfo.uhrzeit || ""}`}
+              </span>
+            </div>
+            <div className="kf-route">
+              {routenPunkte(entwurf).map((p, i) => (
+                <div key={i} className={"kf-pt " + p.art}>
+                  <i>{p.art === "start" ? "●" : p.art === "ziel" ? "◉" : "○"}</i>
+                  <span>{p.adresse}{p.grund ? <em> — {p.grund}</em> : null}</span>
+                </div>
+              ))}
+              {entwurf.hinRueck && <div className="kf-pt rueck"><i>↩</i><span>{tt("… und zurück")}</span></div>}
+            </div>
+            <div className="kf-row">
+              <span className="kf-k">🚗 {tt("Fahrzeug")}</span>
+              <span className="kf-v">
+                {tt(entwurf.fahrzeugTyp === "bus" ? "Bus" : "Auto")}
+                {fahrzeug ? ` · ${fahrzeug.kennzeichen}` : ""}
+                {` · ${String(verbrauch).replace(".", ",")} l/100 km`}
+              </span>
+            </div>
+            <div className="kf-row">
+              <span className="kf-k">📏 km</span>
+              <span className="kf-v">
+                {routeLaedt ? tt("wird berechnet …")
+                  : route && route.kmGesamt != null ? `≈ ${String(route.kmGesamt).replace(".", ",")} km`
+                  : tt("Berechnung folgt (offline eingereicht)")}
+              </span>
+            </div>
+          </div>
+          <div className="kf-vorschlag">
+            <div className="kf-vt">{tt("Geschätzter Betrag")}</div>
+            <div className="kf-vv">{vorschlag != null ? euro(vorschlag) : "—"}</div>
+            <div className="kf-vh">💡 {tt("Vorschlag — wird von der Disposition geprüft")}</div>
+          </div>
+          <div className="kfs-upl">
+            {datei
+              ? <span className="kfs-upok">📎 {datei.name}
+                  <button className="linkbtn del" onClick={() => setDatei(null)}>✕</button></span>
+              : <button className="btn-ghost sm" onClick={() => dateiRef.current && dateiRef.current.click()}>
+                  📎 {tt("Dokument anhängen (optional)")}
+                </button>}
+            <input ref={dateiRef} type="file" accept="image/*,application/pdf" style={{ display: "none" }} onChange={dateiWaehlen} />
+          </div>
+          <button className="btn-prim" disabled={busy} onClick={senden}>
+            {busy ? tt("Wird gesendet …") : "⛽ " + tt("Anfrage senden")}
+          </button>
+        </div>
+      )}
+
+      {fehler && <div className="errbox">{tt(fehler)}</div>}
+
+      {/* ---- Navigation ---- */}
+      {schritt < 5 && (
+        <div className="kfs-nav no-print">
+          {schritt > 1 && <button className="btn-ghost" onClick={zurueck}>‹ {tt("Zurück")}</button>}
+          <span className="grow" />
+          <button className="btn-prim kfs-weiter" onClick={weiter}>{tt("Weiter")} ›</button>
+        </div>
+      )}
+      {schritt === 5 && (
+        <div className="kfs-nav no-print">
+          <button className="btn-ghost" onClick={zurueck}>‹ {tt("Zurück")}</button>
+        </div>
+      )}
+    </div>
+  );
+}

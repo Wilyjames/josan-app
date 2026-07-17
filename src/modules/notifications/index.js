@@ -7,4 +7,5 @@ export { default as NotificationCenter } from "./components/NotificationCenter.j
 export { default as PushOptIn } from "./components/PushOptIn.jsx";
 export { useNotifications, useUnreadCount } from "./hooks.js";
 export { notificationsRepository, notificationsBackend, notifKey } from "./repository.js";
+export { passtZuWho } from "./logic.js";
 export { subscribeToPush, unsubscribeFromPush, getPushStatus, pushSupport } from "./push.js";

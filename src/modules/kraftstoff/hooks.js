@@ -1,0 +1,94 @@
+// ============================================================
+//  Hooks Kraftstoff — TanStack Query autour du repository (P3).
+//    useKraftstoff(me)        : anfragen + saldo + actions du MA.
+//    useFahrzeuge()           : Fuhrpark (étape ④ du Stepper).
+//    useMeineSchichten(name)  : Schichten du MA via le repository
+//                               planung (étape ① du Stepper).
+// ============================================================
+import { useMemo } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { queryClient } from "../../data/queryClient.js";
+import { planungRepository } from "../../data/repositories/planung.js";
+import { weekEinsaetze } from "../../lib/woche.js";
+import { dayDate } from "../../lib/dates.js";
+import { clean } from "../../lib/format.js";
+import { kraftstoffRepository } from "./repository.js";
+
+export function useKraftstoff(me) {
+  const maId = (me && me.id) || null;
+  const q = useQuery({
+    queryKey: ["kraftstoff", "uebersicht", maId || "?"],
+    queryFn: () => kraftstoffRepository.uebersicht(maId),
+    enabled: !!maId,
+  });
+  const daten = q.data || { anfragen: [], bewegungen: [], saldo: 0 };
+
+  return useMemo(() => {
+    const refresh = () =>
+      queryClient.invalidateQueries({ queryKey: ["kraftstoff", "uebersicht", maId || "?"] });
+    return {
+      laedt: q.isLoading,
+      anfragen: daten.anfragen,
+      bewegungen: daten.bewegungen,
+      saldo: daten.saldo,
+      refresh,
+      einreichen: async (anfrage) => {
+        const r = await kraftstoffRepository.einreichen({ ...anfrage, maId });
+        refresh();
+        return r;
+      },
+      belegEinreichen: async (args) => {
+        const r = await kraftstoffRepository.belegEinreichen({ ...args, maId });
+        refresh();
+        return r;
+      },
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [maId, q.data, q.isLoading]);
+}
+
+export function useFahrzeuge() {
+  const q = useQuery({
+    queryKey: ["kraftstoff", "fahrzeuge"],
+    queryFn: () => kraftstoffRepository.fahrzeuge(),
+  });
+  return { fahrzeuge: q.data || [], laedt: q.isLoading };
+}
+
+/** Adresse cible d'un Einsatz — même priorité que calcFuelWeek (v1) :
+ *  adresse du Kasten > adresse Baustelle des Stammdaten > nom de la Baustelle. */
+export function zielAdresseVon(week, e, sd) {
+  return clean(week && week.blocks[e.block] && week.blocks[e.block].addr)
+    || clean(sd && sd.baustellenAdr && sd.baustellenAdr[e.baustelle])
+    || e.baustelle;
+}
+
+/** Schichten à venir du MA (J-1 inclus), chargées via le repository planung —
+ *  le Stepper ① ne dépend pas de l'état legacy. `sd` sert au repli d'adresse. */
+export function useMeineSchichten(name, sd) {
+  const q = useQuery({
+    queryKey: ["kraftstoff", "schichten", name || "?"],
+    enabled: !!name,
+    queryFn: async () => {
+      const tags = (await planungRepository.listWeeks()) || [];
+      const ab = new Date(Date.now() - 36 * 3600000); // J-1 : Anfrage juste après la Schicht
+      const out = [];
+      for (const tag of tags.slice(-8)) { // les 8 dernières semaines suffisent (courante + futures)
+        const week = await planungRepository.readWeek(tag);
+        if (!week) continue;
+        for (const e of weekEinsaetze(week)) {
+          if (e.name !== name || !e.wirk.zaehlt) continue;
+          const datum = dayDate(week.monday, e.tag);
+          if (!datum || datum < ab) continue;
+          out.push({
+            schichtId: e.id, datum, baustelle: e.baustelle, uhrzeit: e.uhrzeit,
+            funktion: e.funktion, tag: e.tag,
+            zielAdresse: zielAdresseVon(week, e, sd),
+          });
+        }
+      }
+      return out.sort((a, b) => a.datum - b.datum).slice(0, 15);
+    },
+  });
+  return { schichten: q.data || [], laedt: q.isLoading };
+}

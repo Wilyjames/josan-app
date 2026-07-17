@@ -18,7 +18,8 @@
 //  ('tables' → tables, tout le reste → kv, comme le repository planung).
 // ============================================================
 import { sGet, sSet, DEMO } from "../../lib/storage.js";
-import { hinweiseZuNotifications, wendeStatusAn } from "./logic.js";
+import { DISPO_ALLOW } from "../../lib/roles.js";
+import { hinweiseZuNotifications, wendeStatusAn, passtZuWho } from "./logic.js";
 
 export function notificationsBackend() {
   if (DEMO) return "demo";
@@ -29,15 +30,10 @@ export function notificationsBackend() {
   return "kv";
 }
 
-/** Clé de cache TanStack Query pour un destinataire. */
+/** Clé de cache TanStack Query pour un destinataire — par PROFIL côté
+ *  Dispo (routage strict Wortlaut 17.07 : chaque drole a SA liste). */
 export const notifKey = (who) =>
-  who && who.art === "ma" ? "ma:" + (who.id || "?") : "dispo";
-
-const passtZuWho = (n, who) => {
-  if (!who) return false;
-  if (who.art === "dispo") return n.an === "dispo";
-  return n.an === "ma:*" || n.an === "ma:" + who.id;
-};
+  who && who.art === "ma" ? "ma:" + (who.id || "?") : "dispo:" + ((who && who.drole) || "master");
 
 // ============================================================
 //  Backend DÉMO — seed réaliste, muté en mémoire (banc de recette).
@@ -49,7 +45,9 @@ export function demoSeed(now = new Date()) {
   const vor = (h) => new Date(t - h * 3600000).toISOString();
   const in_ = (h) => new Date(t + h * 3600000).toISOString();
   return [
-    // ---- Disposition (toutes rôles Dispo partagent la cloche du Cockpit) ----
+    // ---- Disposition — an:'dispo' = tronc commun (planning/urgences) ;
+    //      an:'dispo:<drole>' = domaine → SEUL ce profil le reçoit
+    //      (routage strict Wortlaut 17.07 : Tank→kraftstoff, LN→lnb, Lohn→lohn) ----
     { id: "dn01", an: "dispo", typ: "schicht_kritisch", prioritaet: "kritisch",
       titel: "Kritische Schicht unbesetzt", created_at: vor(1), deadline: in_(9),
       text: "Bf Bruchsal · Mi 22:00–06:00 — SiPO-Besetzung prüfen (kritisch markiert).",
@@ -62,11 +60,11 @@ export function demoSeed(now = new Date()) {
       titel: "Neue Krankmeldung", created_at: vor(2), deadline: in_(4),
       text: "Mesut Akbas hat sich krankgemeldet — Ersatz für Speyer Bf prüfen.",
       ziel: { view: "antr" } },
-    { id: "dn04", an: "dispo", typ: "ln_eskalation", prioritaet: "kritisch",
+    { id: "dn04", an: "dispo:lnb", typ: "ln_eskalation", prioritaet: "kritisch",
       titel: "LN zum 2. Mal abgelehnt", created_at: vor(20), deadline: in_(24),
       text: "Teddy Noumsi · Mannheim Rbf — Leistungsnachweis unleserlich, Eskalation an Teamleiter.",
       ziel: { view: "ln" } },
-    { id: "dn05", an: "dispo", typ: "tankbeleg_fehlt", prioritaet: "wichtig",
+    { id: "dn05", an: "dispo:kraftstoff", typ: "tankbeleg_fehlt", prioritaet: "wichtig",
       titel: "Tankbeleg fehlt", created_at: vor(26), deadline: in_(48),
       text: "Transaktion vom Montag (62,40 €) ohne Beleg — Daniel Hebinger erinnern.",
       ziel: { view: "fuel" } },
@@ -78,7 +76,7 @@ export function demoSeed(now = new Date()) {
       titel: "Dokument läuft ab", created_at: vor(30), deadline: in_(30 * 24),
       text: "Sehtest G25 von Daniel Hebinger läuft in 30 Tagen ab — Verlängerung anstoßen.",
       ziel: { view: "stamm" } },
-    { id: "dn08", an: "dispo", typ: "nachricht", prioritaet: "info",
+    { id: "dn08", an: "dispo:lohn", typ: "nachricht", prioritaet: "info",
       titel: "Neue Mitteilung", created_at: vor(7),
       text: "Franck Nami: Frage zur letzten Abrechnung — Nachtzuschlag fehlt?",
       ziel: { view: "msgs" } },
@@ -158,6 +156,9 @@ export const KV_STATUS_KEY = "state:notifstatus";
 const kv = {
   async list(who) {
     if (!who || who.art !== "dispo") return []; // MA : rien en KV v1 (serveur P2+)
+    // Routage strict (Wortlaut 17.07) : les Baustellen-Hinweise sont du domaine
+    // Planung — seuls les profils qui voient le Plan les reçoivent, pas tous.
+    if (!(DISPO_ALLOW[who.drole || "master"] || []).includes("plan")) return [];
     const [hinweise, weeksIdx, status] = await Promise.all([
       sGet("state:hinweise", {}),
       sGet("plan:index", null),

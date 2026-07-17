@@ -1,0 +1,13 @@
+// ============================================================
+//  Module kraftstoff (PLAN-V2 §4.1 : un module par domaine, P3).
+//  Surface publique : composants MA, hooks, repository, seed démo.
+//  Le tableau Kraftstoff v1 (state:fuelwk) n'est pas touché — les
+//  nouveautés v2 s'affichent EN PLUS, via ce module.
+// ============================================================
+export { default as KraftstoffBereich } from "./components/KraftstoffBereich.jsx";
+export { default as KraftstoffAnfrage } from "./components/KraftstoffAnfrage.jsx";
+export { default as MeineAnfragen } from "./components/MeineAnfragen.jsx";
+export { useKraftstoff, useFahrzeuge, useMeineSchichten } from "./hooks.js";
+export { kraftstoffRepository, kraftstoffBackend, seedeDemoKraftstoff, FUELREQ_KEY, FUHRPARK_KEY } from "./repository.js";
+export { statusInfo, belegFehlt, gesamtKm, betragVorschlag, verbrauchFuer, ocrBetragAusText, saldoAus } from "./logic.js";
+export { erkenneBetrag } from "./ocr.js";

@@ -20,6 +20,7 @@ import { planungRepository } from "../data/repositories/planung.js";
 import { queryClient } from "../data/queryClient.js";
 import { NotificationBell, PushOptIn } from "../modules/notifications/index.js";
 import { useBestaetigung, useUnbestaetigt, SchichtBestaetigung, GanzeWocheLeiste, UnbestaetigtBoard, seedeDemoBestaetigung, bestaetigungRepository } from "../modules/bestaetigung/index.js";
+import { KraftstoffBereich, seedeDemoKraftstoff } from "../modules/kraftstoff/index.js";
 import { parseWorkbook, exportWorkbook, parseRegister, exportBaukastenExcel } from "../lib/excel.js";
 import { AUSGABE_TYPEN, FIN_DEF, normFin, KM_EINHEIT, KM_KAT, isRegStorno, buildGeld, calcFuelWeek, kostenmodellRechnen } from "../lib/geld.js";
 
@@ -417,6 +418,8 @@ export default function App({account,onSignOut}={}){
     setDispoProfilesS(S.dispoprofiles||{});setDispoMsgsS(S.dispomsgs||[]);setShowroomS(S.showroom||[]);
     // P2 : la semaine COURANTE de la démo montre les 4 états de Bestätigung
     seedeDemoBestaetigung(d.weeks[d.weeks.length>1?1:0]);
+    // P3 : Kraftstoff-Anfragen (3 statuts + Beleg manquant + saldo) + Fuhrpark
+    seedeDemoKraftstoff(d.weeks);
   },[account,data]);
 
   useEffect(()=>{if(DEMO){setLoaded(true);return;}(async()=>{
@@ -583,6 +586,7 @@ export default function App({account,onSignOut}={}){
     setRechnreg(S.rechnreg||{stand:"",rows:[]});setFin(normFin(S.finanzen||null));
     setDispoProfiles(S.dispoprofiles||{});setDispoMsgs(S.dispomsgs||[]);setShowroom(S.showroom||[]);
     seedeDemoBestaetigung(d.weeks[d.weeks.length>1?1:0]); // 4 états de Bestätigung visibles
+    seedeDemoKraftstoff(d.weeks); // P3 : Anfragen Kraftstoff + Fuhrpark + saldo
     toast("Demo geladen — alle Rollen & Szenarien aktiv (Rollen-PINs 1111–7777, Master 2026)");};
 
   if(!loaded)return<div className="boot"><style>{css}</style><div className="boot-in"><span className="dot"/>Josan Einsatzplanung lädt …</div></div>;
@@ -1868,7 +1872,7 @@ function LohnSaetze({data,setStammdaten}){
           </tr>);})}</tbody></table></div></Sec>);}
 function LohnSaetzeView(props){return(<div>
   <LohnSaetze data={props.data} setStammdaten={props.setStammdaten}/>
-  <div className="hint">Änderungen wirken sofort auf alle Verdienst-Schätzungen (Monat & Statistik · Mitarbeiter-Ansicht „Geld“).</div></div>);}
+  <div className="hint">Änderungen wirken sofort auf alle Verdienst-Schätzungen (Monat & Statistik). Der Mitarbeiter sieht nur seine Netto-Arbeitsstunden — nie Geldbeträge.</div></div>);}
 
 // ---------- LEISTUNGSNACHWEISE (Sakra lädt hoch · LN-Management prüft) ----------
 const lnKey=(tag,bi,d)=>`${tag}|${bi}|${d}`;
@@ -3509,7 +3513,9 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
 }
 
 // ================================================================
-// MITARBEITER — 5 Tabs: Plan · Geld · Chat · Anträge · Profil
+// MITARBEITER — 5 Tabs: Plan · Stunden · Chat · Anträge · Profil
+// (P3/cahier §23 : « Geld » ersetzt durch « Stunden » — Netto-
+//  Arbeitsstunden + Verlauf Tag/Woche/Monat, KEIN Geld/Brutto)
 // ================================================================
 function MA({data,name,wi,setWi,antraege,setAntraege,hinweise,conf,setConf,msgs,setMsgs,lohn,setStammdaten,toast,onHome,qualis,setQualis,lnState,setLnState,ist,setIst,psaq,setPsaq,anwesen,setAnwesen,verf,setVerf,brett,brettAck,setBrettAck,ui,setUi,viewAs}){
   const[tab,setTab]=useState("plan");
@@ -3559,13 +3565,13 @@ function MA({data,name,wi,setWi,antraege,setAntraege,hinweise,conf,setConf,msgs,
         hinweise={hinweise} conf={conf} setConf={setConf} abs={abs} toast={toast} msgs={msgs} setMsgs={setMsgs}
         lnState={lnState} setLnState={setLnState} ist={ist} setIst={setIst} psaq={psaq} setPsaq={setPsaq}
         anwesen={anwesen} setAnwesen={setAnwesen}/>}
-      {tab==="geld"&&<MaGeld data={data} name={name} me={me} antraege={antraege} ist={ist}/>}
+      {tab==="stunden"&&<MaStunden data={data} name={name} antraege={antraege}/>}
       {tab==="chat"&&<MaChat data={data} name={name} me={me} msgs={msgs} setMsgs={setMsgs} toast={toast} brett={brett} brettAck={brettAck} setBrettAck={setBrettAck}/>}
-      {tab==="antr"&&<MaAntraege antraege={antraege} name={name} setModal={setModal}/>}
+      {tab==="antr"&&<MaAntraege antraege={antraege} name={name} setModal={setModal} me={me} data={data} toast={toast}/>}
       {tab==="profil"&&<MaProfil me={me} data={data} lohn={lohn} setStammdaten={setStammdaten} toast={toast} qualis={qualis} setQualis={setQualis} verf={verf} setVerf={setVerf} viewAs={viewAs}/>}
     </div>
     <nav className="tabbar">
-      {[["plan",tt("Plan"),I.plan],["geld",tt("Geld"),I.wallet],["chat",tt("Chat"),I.chat],["antr",tt("Anträge"),I.inbox],["profil",tt("Profil"),I.user]].map(([id,l,ic])=>(
+      {[["plan",tt("Plan"),I.plan],["stunden",tt("Stunden"),I.clock],["chat",tt("Chat"),I.chat],["antr",tt("Anträge"),I.inbox],["profil",tt("Profil"),I.user]].map(([id,l,ic])=>(
         <button key={id} className={tab===id?"on":""} onClick={()=>setTab(id)}>{ic}<span>{l}</span>
           {id==="chat"&&dispoUnread>0&&<i className="tab-badge">{dispoUnread}</i>}</button>))}
     </nav>
@@ -3775,46 +3781,52 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
   </>);
 }
 
-// ---------- MA · GELD (Monats-Verdienst live) ----------
-function MaGeld({data,name,me,antraege,ist}){
-  const[rD,setRD]=useState(isoDay(new Date()));const[rV,setRV]=useState("22:00");const[rB,setRB]=useState("06:00");const[rFn,setRFn]=useState("");
+// ---------- MA · STUNDEN (Netto-Arbeitsstunden · Verlauf Tag/Woche/Monat — KEIN Geld, cahier §23) ----------
+function MaStunden({data,name,antraege}){
   const sd=data.stammdaten;
+  const[seg,setSeg]=useState("woche");
   const all=useMemo(()=>allEinsaetze(data).filter(e=>e.name===name)
     .map(e=>({...e,date:dayDate(e.monday,e.tag)})).filter(e=>e.date&&e.wirk.zaehlt),[data,name]);
-  const months=useMemo(()=>[...new Set(all.map(e=>monthKey(e.date)))].sort(),[all]);
-  const[mk,setMk]=useState(()=>{const c=monthKey(new Date());
-    return months.includes(c)?c:(months[months.length-1]||c);});
-  useEffect(()=>{if(months.length&&!months.includes(mk))setMk(months[months.length-1]);},[months.join("|")]);
-  const mi=months.indexOf(mk);
-  const list=all.filter(e=>monthKey(e.date)===mk);
-  const perFn={};let net=0,eur=0,zuSum=0;
-  list.forEach(e=>{const L=lohnVoll(sd,e,e.date,ist&&ist[e.id]);net+=e.net;eur+=L.total;zuSum+=L.zu.sum;
-    const F=perFn[e.funktion||"—"]=perFn[e.funktion||"—"]||{net:0,eur:0,rate:L.rate};F.net+=e.net;F.eur+=L.total;F.rate=L.rate;});
-  const qEur=all.reduce((s,e)=>s+lohnVoll(sd,e,e.date,ist&&ist[e.id]).total,0);
   const qNet=all.reduce((s,e)=>s+e.net,0);
-  const perWeek=data.weeks.map(w=>weekEinsaetze(w).filter(e=>e.name===name).reduce((s,e)=>s+e.net,0));
+  const mkNow=monthKey(new Date());
+  const monat=all.filter(e=>monthKey(e.date)===mkNow);
+  const mNet=monat.reduce((s,e)=>s+e.net,0);
+  // Verlauf — réutilise l'agrégat computeWeek existant (perMA) + regroupements Tag/Monat
+  const proWoche=useMemo(()=>data.weeks.map(w=>{const p=computeWeek(w).perMA[name];
+    return{tag:w.tag,label:weekLabel(w),n:p?p.count:0,net:p?p.net:0};}),[data,name]);
+  const proTag=useMemo(()=>{const m={};all.forEach(e=>{const k=isoDay(e.date);
+    const o=m[k]=m[k]||{date:e.date,net:0,n:0,bst:new Set()};o.net+=e.net;o.n++;o.bst.add(e.baustelle);});
+    return Object.values(m).sort((a,b)=>b.date-a.date).slice(0,21);},[all]);
+  const proMonat=useMemo(()=>{const m={};all.forEach(e=>{const k=monthKey(e.date);
+    const o=m[k]=m[k]||{mk:k,net:0,n:0};o.net+=e.net;o.n++;});
+    return Object.values(m).sort((a,b)=>b.mk.localeCompare(a.mk));},[all]);
   return(<div>
-    <div className="mp center">
-      <button onClick={()=>setMk(months[Math.max(0,mi-1)])} disabled={mi<=0}>‹</button>
-      <span className="mp-l">{monthLabel(mk)}</span>
-      <button onClick={()=>setMk(months[Math.min(months.length-1,mi+1)])} disabled={mi<0||mi>=months.length-1}>›</button></div>
     <div className="geld-hero">
-      <div className="gh-l">{tt("VORAUSSICHTLICHER VERDIENST · BRUTTO")}</div>
-      <div className="gh-v">{euro(eur)}</div>
-      <div className="gh-m">{list.length} {tt("Einsätze")} · {fmtH(net)} h {tt("netto")}{net>0?` · Ø ${euro(eur/(net/60))}/h`:""}</div>
+      <div className="gh-l">{tt("NETTO-ARBEITSSTUNDEN")} · {monthLabel(mkNow)}</div>
+      <div className="gh-v">{fmtH(mNet)} h</div>
+      <div className="gh-m">{monat.length} {tt("Einsätze")} · {tt("Gesamt")} {fmtH(qNet)} h</div>
     </div>
-    <Sec n="FN" t="AUFSCHLÜSSELUNG NACH FUNKTION">
-      {Object.entries(perFn).sort((a,b)=>b[1].eur-a[1].eur).map(([fn,v])=>(
-        <div key={fn} className="drow"><span className="tagfn">{fn}{isSakraFn(fn)?" ⭐":""}</span>
-          <span className="grow fns">{fmtH(v.net)} h × {euro(v.rate)}/h</span>
-          <span className="b">{euro(v.eur)}</span></div>))}
-      {zuSum>0&&<div className="drow"><span className="grow b">{tt("davon Zuschläge (Nacht / Sonntag / Feiertag …)")}</span><span className="b">{euro(zuSum)}</span></div>}
-      {!list.length&&<Empty>In diesem Monat keine Einsätze.</Empty>}
-      <div className="hint" style={{marginTop:8}}>Live-Schätzung: Netto-Stunden × dein Stundenlohn je Funktion + Zuschläge nach den Firmenregeln. Storniert & unbezahlte Ausfälle zählen nicht (0 €), bezahlte Ausfälle ohne Zuschläge. Brutto — maßgeblich ist die Lohnabrechnung.</div></Sec>
-    <Sec n="Q" t="GESAMT — ALLE GELADENEN WOCHEN">
-      <div className="drow"><span className="grow b">{tt("Netto-Stunden")}</span><span className="pet mono">{fmtH(qNet)}</span></div>
-      <div className="drow"><span className="grow b">{tt("Verdienst (brutto, geschätzt)")}</span><span className="b">{euro(qEur)}</span></div>
-      <Spark values={perWeek} color={C.prim} h={56}/>
+    <div className="seg2 wide">
+      {[["tag",tt("Tag")],["woche",tt("Woche")],["monat",tt("Monat")]].map(([id,l])=>(
+        <button key={id} className={seg===id?"on":""} onClick={()=>setSeg(id)}>{l}</button>))}
+    </div>
+    <Sec n="⏱" t="VERLAUF" sub="Geleistete Netto-Stunden (ohne Pausen) — dein Arbeits-Verlauf pro Tag, Woche oder Monat. Storniert & unbezahlte Ausfälle zählen nicht.">
+      {seg==="tag"&&(proTag.length?proTag.map(r=>(
+        <div key={isoDay(r.date)} className="drow"><span className="b" style={{minWidth:62}}>{dateLabel(r.date)}</span>
+          <span className="grow fns">{[...r.bst].join(" · ")}</span>
+          <span className="b mono">{fmtH(r.net)} h</span></div>)):<Empty>Noch keine Einsätze.</Empty>)}
+      {seg==="woche"&&(proWoche.length?proWoche.map(r=>(
+        <div key={r.tag} className={"drow"+(r.n?"":" dim")}><span className="grow b">{r.label}</span>
+          <span className="fns">{r.n} {tt("Einsätze")}</span>
+          <span className="b mono">{fmtH(r.net)} h</span></div>)):<Empty>Noch keine Wochen geplant.</Empty>)}
+      {seg==="monat"&&(proMonat.length?proMonat.map(r=>(
+        <div key={r.mk} className="drow"><span className="grow b">{monthLabel(r.mk)}</span>
+          <span className="fns">{r.n} {tt("Einsätze")}</span>
+          <span className="b mono">{fmtH(r.net)} h</span></div>)):<Empty>Noch keine Einsätze.</Empty>)}
+    </Sec>
+    <Sec n="Q" t="NETTO-STUNDEN JE WOCHE" sub="Geleistete Netto-Stunden (ohne Pausen) je geladener Woche — erkennbar, ob Auslastung wächst oder fällt.">
+      <div className="drow"><span className="grow b">{tt("Netto-Stunden")}</span><span className="b mono">{fmtH(qNet)} h</span></div>
+      <Spark values={proWoche.map(r=>r.net)} color={C.prim} h={56}/>
       <div className="spark-legend"><span>{data.weeks[0]?.tag||""}</span><span>{data.weeks[data.weeks.length-1]?.tag||""}</span></div></Sec>
     <Sec n="U" t="URLAUB & STUNDENKONTO">
       {(()=>{const ma=maByName(sd,name);const total=+(ma&&ma.urlaubTage)||+sd.urlaubTage||25;
@@ -3837,29 +3849,6 @@ function MaGeld({data,name,me,antraege,ist}){
             <span className="grow b">Stundenkonto — {data.weeks.length} Wochen × {ziel} h Ziel</span>
             <span className="b" style={{color:saldo>=0?C.green:C.red}}>{saldo>=0?"+":"−"}{fmtH(Math.abs(saldo))} h</span></div>
           <div className="hint">{tt("Resturlaub aus dem Vorjahr verfällt am 31.03. — zählt genehmigte Urlaubsanträge aus der App.")}</div>
-        </>);})()}</Sec>
-    <Sec n="%" t="ZUSCHLAG-RECHNER" sub="Was würde eine Schicht bringen? Datum + Zeiten wählen — Nacht-, Sonntags- & Feiertagsregeln kommen live aus den Firmeneinstellungen.">
-      {(()=>{const fns=[...new Set(all.map(e=>e.funktion).filter(Boolean))];
-        const fn=rFn||fns[0]||"";
-        const rate=me&&fn?rateFor(sd,me.id,fn):0;
-        const net=netMinutes(rV,rB);
-        const dd=rD?new Date(rD+"T12:00:00"):null;
-        const zu=(rate&&net>0&&dd)?zuschlaegeFuer(sd,{von:rV,bis:rB,net,name,funktion:fn},dd,rate):{list:[],sum:0};
-        const grund=net/60*rate;
-        return(<>
-          <div className="fin-form">
-            <input className="inp" type="date" value={rD} onChange={e=>setRD(e.target.value)}/>
-            <input className="inp" type="time" value={rV} onChange={e=>setRV(e.target.value)}/>
-            <input className="inp" type="time" value={rB} onChange={e=>setRB(e.target.value)}/>
-            <select className="inp" value={fn} onChange={e=>setRFn(e.target.value)}>
-              {(fns.length?fns:[""]).map(f=><option key={f} value={f}>{f||"— Funktion —"}</option>)}</select></div>
-          {rate>0&&net>0&&dd?(<>
-            <div className="drow"><span className="grow b">{tt("Grundlohn")}</span><span className="mono">{fmtH(net)} h × {euro(rate)}/h</span><span className="b">{euro(grund)}</span></div>
-            {zu.list.map((z,i)=>(<div key={i} className="drow"><span className="grow">{z.name} (+{z.proz} %)</span>
-              <span className="mono">{fmtH(Math.round(z.h*60))} h</span><span className="b">{euro(z.eur)}</span></div>))}
-            <div className="drow" style={{borderTop:"1px solid "+C.line,paddingTop:6}}>
-              <span className="grow b">{tt("Gesamt (brutto, geschätzt)")}</span><span className="b" style={{fontSize:16}}>{euro(grund+zu.sum)}</span></div>
-          </>):<Empty>Datum, Zeiten und Funktion wählen — die App rechnet sofort.</Empty>}
         </>);})()}</Sec>
   </div>);
 }
@@ -3970,11 +3959,16 @@ function MaChat({data,name,me,msgs,setMsgs,toast,brett,brettAck,setBrettAck}){
   </div>);
 }
 
-// ---------- MA · ANTRÄGE ----------
-function MaAntraege({antraege,name,setModal}){
+// ---------- MA · ANTRÄGE (+ entrée Kraftstoff v2 — module P3) ----------
+function MaAntraege({antraege,name,setModal,me,data,toast}){
+  const[bereich,setBereich]=useState(null); // null | "kraftstoff" — monte le module v2
   const meine=antraege.filter(a=>a.name===name).sort((a,b)=>b.erstellt.localeCompare(a.erstellt));
+  if(bereich==="kraftstoff")
+    return<KraftstoffBereich me={me} name={name} sd={data.stammdaten} toast={toast}
+      onZurueck={()=>setBereich(null)}/>;
   return(<div>
     <div className="antr-btns four">
+      <button className="kf-entry" onClick={()=>setBereich("kraftstoff")}>⛽<span>{tt("Kraftstoff")}</span></button>
       <button onClick={()=>setModal("urlaub")}>🏖<span>{tt("Urlaub")}</span></button>
       <button onClick={()=>setModal("krank")}>🤒<span>{tt("Krankmeldung")}</span></button>
       <button onClick={()=>setModal("gespraech")}>💬<span>{tt("Gespräch")}</span></button>
