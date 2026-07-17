@@ -48,3 +48,13 @@ Autres décisions actées :
 « les notifications doivent etre dynamique..quand on clicke sur la notification ca doit proposer un handlung , (un rappel , ecrire au concerner etc tjrs selon la notification...) »
 
 « les notification qui concerne exclusivement un profil particulier ( tank , LN , lohn )ne doivent etre recu que par le profil en particulier pas par tout le monde.. »
+
+« dans le auswertung (wochen tabelle . les umwegs entres par les mitarbeiter qui ont ete accepter par le kraftstoß doivent modifier le tableau..cet a dire que le tableau des auto kraftstoß doit etre dynamique et s update egalement en fonction des anfrages des mitarbeiter.. il doi aussi prendre en compte les besondersfahrten qui n ont rien avoir avec ls schicht. . on doit aussi pouvoir einstellen le verbrauch de la voiture et du bus. les chiffres du tableau relatif au schicht doit pouvoir supdate dynamiquement ainsi que les startpunkt et endpunkt en fonction du anfrage du mitarbeiter qui a ete genehmig.. le verauf m bericht prend doncen compte des donnees dynamique des anfrages de carburant qui ont ete accepter..ainsi que leur startpunkt et endpunkt »
+
+« il doit aussi avoir acces a un recapitulatif de tout les mitarbeiter qui ont la voirture pour aller au schicht. il peut filtrer par jour par semaine et par moi..et chaque afrage accepter doit avoir son tankbeleg. chaque anfrage accepter change dynamiquement le tableau de carburant correspondant..soitle tableau de carburant relatif aux schichts soit le tableau de carburant relatif aux besondere fahrten »
+
+« comme il lit deja le wochen plan..a plan PLAN DER WOCHE (LESEN) ·ca ne doit etre qu le recapitulatif des mitarbeiter mit auto »
+
+« chaquenotification doit ouvrir la partie correspondante pour le bearbeitung du fall ca doit proposer une action a faire »
+
+« je le ditet je le repete ..dans le baustelle kasten design un endroit ou le Einsatzleiter ecrit le material necessaire pour le chantier..il nya une liste de materiel deja dans le excel tabelle ou le stammdaten..il ya le statut ou le materiel peut se trouver..et c est apres cela que le material management commence son travail »
