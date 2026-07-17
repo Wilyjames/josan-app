@@ -1,0 +1,167 @@
+// Tests de CARACTÉRISATION : comportement ACTUEL de src/lib/lohn.js.
+// Pauses, Zuschläge (nuit/dimanche/férié), statuts et taux — valeurs dérivées du code.
+import { describe, it, expect, beforeEach } from "vitest";
+import {
+  statusWirkung, zuschlaegeFuer, lohnVoll, pauseMinFor, netMinutes,
+  normPausen, setPausenregel, PAUSE_DEF, normSd, rateFor, maByName, isSakraFn,
+  ZUSCHLAG_DEF,
+} from "../lohn.js";
+
+// PAUSENREGEL est un état de module muté par setPausenregel/normSd → on le remet au défaut.
+beforeEach(() => setPausenregel(PAUSE_DEF()));
+
+describe("statusWirkung — effet des statuts sur Lohn/Erlös/Kraftstoff", () => {
+  it("statut vide (normal) : tout compte", () => {
+    expect(statusWirkung("")).toEqual({ zaehlt: true, lohn: true, zuschl: true, fuel: true, pending: false, label: "" });
+  });
+  it("Storniert : rien ne compte", () => {
+    expect(statusWirkung("Storniert")).toEqual({ zaehlt: false, lohn: false, zuschl: false, fuel: false, pending: false, label: "Storniert" });
+  });
+  it("Ausfallschicht bezahlt : Lohn OUI mais SANS Zuschläge ni Kraftstoff", () => {
+    expect(statusWirkung("Ausfallschicht bezahlt")).toEqual({ zaehlt: true, lohn: true, zuschl: false, fuel: false, pending: false, label: "Ausfall · bezahlt" });
+  });
+  it("Ausfallschicht unbezahlt : rien", () => {
+    expect(statusWirkung("Ausfallschicht unbezahlt").zaehlt).toBe(false);
+    expect(statusWirkung("Ausfallschicht unbezahlt").lohn).toBe(false);
+  });
+  it("Ausfallschicht (sans précision) : en attente de décision", () => {
+    const w = statusWirkung("Ausfallschicht");
+    expect(w.pending).toBe(true);
+    expect(w.zaehlt).toBe(false);
+  });
+});
+
+describe("Pausenregel — paliers par défaut : ab 5h→30, ab 9h→45, ab 10h→60 (seuils INCLUSIFS sur le brut)", () => {
+  it("299 min brut → 0 pause ; 300 min (5h pile) → 30", () => {
+    expect(pauseMinFor(299)).toBe(0);
+    expect(pauseMinFor(300)).toBe(30);
+  });
+  it("9h → 45 ; 10h → 60", () => {
+    expect(pauseMinFor(540)).toBe(45);
+    expect(pauseMinFor(600)).toBe(60);
+  });
+  it("normPausen : filtre h<=0, arrondit min, trie par h ; liste vide → défauts", () => {
+    expect(normPausen([{ h: 6, min: 20 }, { h: 0, min: 99 }, { h: 10, min: 60.4 }]))
+      .toEqual([{ h: 6, min: 20 }, { h: 10, min: 60 }]);
+    expect(normPausen([])).toEqual([{ h: 5, min: 30 }, { h: 9, min: 45 }, { h: 10, min: 60 }]);
+  });
+});
+
+describe("netMinutes — brut moins pause", () => {
+  it("07:00-15:00 : 480 brut − 30 pause = 450", () => {
+    expect(netMinutes("07:00", "15:00")).toBe(450);
+  });
+  it("nuit à cheval sur minuit 22:00-06:00 → 450", () => {
+    expect(netMinutes("22:00", "06:00")).toBe(450);
+  });
+  it("4h sans pause", () => {
+    expect(netMinutes("07:00", "11:00")).toBe(240);
+  });
+  it("BIZARRERIE : heures identiques 07:00-07:00 = poste de 24h (1440 − 60 = 1380)", () => {
+    expect(netMinutes("07:00", "07:00")).toBe(1380);
+  });
+  it("entrées non parsables → 0", () => {
+    expect(netMinutes("frei", "")).toBe(0);
+  });
+});
+
+describe("zuschlaegeFuer — règles par défaut (sd=null → ZUSCHLAG_DEF), taux 20 €/h", () => {
+  const mkE = (von, bis) => ({ von, bis, net: netMinutes(von, bis) });
+
+  it("Nachtzuschlag 25% : 22:00-06:00 un mercredi → 7,5 h (ratio net/brut appliqué) = 37,50 €", () => {
+    const z = zuschlaegeFuer(null, mkE("22:00", "06:00"), new Date(2026, 6, 15), 20);
+    expect(z.list).toHaveLength(1);
+    expect(z.list[0].name).toBe("Nachtzuschlag");
+    expect(z.list[0].h).toBeCloseTo(7.5, 5);
+    expect(z.sum).toBeCloseTo(37.5, 5);
+  });
+  it("Sonntagszuschlag 50% : 08:00-16:00 dimanche 19.07.2026 → 75 €", () => {
+    const z = zuschlaegeFuer(null, mkE("08:00", "16:00"), new Date(2026, 6, 19), 20);
+    expect(z.list.map(x => x.name)).toEqual(["Sonntagszuschlag"]);
+    expect(z.sum).toBeCloseTo(75, 5);
+  });
+  it("Samstagszuschlag existe mais est INACTIF par défaut → samedi = 0", () => {
+    const z = zuschlaegeFuer(null, mkE("08:00", "16:00"), new Date(2026, 6, 18), 20);
+    expect(z.list).toEqual([]);
+    expect(z.sum).toBe(0);
+  });
+  it("Feiertagszuschlag 125% le 1er mai 2026 (fériés 2026 codés en dur) → 187,50 €", () => {
+    expect(ZUSCHLAG_DEF.feiertage).toContain("2026-05-01");
+    const z = zuschlaegeFuer(null, mkE("08:00", "16:00"), new Date(2026, 4, 1), 20);
+    expect(z.list.map(x => x.name)).toEqual(["Feiertagszuschlag"]);
+    expect(z.sum).toBeCloseTo(187.5, 5);
+  });
+  it("les Zuschläge se CUMULENT : samedi 22:00 → dimanche 06:00 = nuit 25% (7,5 h) + dimanche 50% (5,625 h) = 93,75 €", () => {
+    const z = zuschlaegeFuer(null, mkE("22:00", "06:00"), new Date(2026, 6, 18), 20);
+    expect(z.list.map(x => x.name)).toEqual(["Nachtzuschlag", "Sonntagszuschlag"]);
+    expect(z.list[0].h).toBeCloseTo(7.5, 5);
+    expect(z.list[1].h).toBeCloseTo(5.625, 5);
+    expect(z.sum).toBeCloseTo(93.75, 5);
+  });
+  it("jour de semaine en journée → aucun Zuschlag", () => {
+    expect(zuschlaegeFuer(null, mkE("08:00", "16:00"), new Date(2026, 6, 15), 20).sum).toBe(0);
+  });
+  it("sans von/bis/rate/net → vide", () => {
+    expect(zuschlaegeFuer(null, { von: "", bis: "", net: 0 }, new Date(), 20)).toEqual({ list: [], sum: 0 });
+  });
+});
+
+describe("rateFor / maByName / lohnVoll", () => {
+  const sd = normSd({ mitarbeiter: [{ id: "m1", name: "Max Muster" }], loehne: { m1: { std: 18, "100 SiPO": 21 } } });
+  const e1 = { name: "Max Muster", funktion: "100 SiPO", von: "07:00", bis: "15:00", net: 450, status: "" };
+
+  it("taux par fonction, repli sur std ; chaîne vide = repli", () => {
+    expect(rateFor(sd, "m1", "100 SiPO")).toBe(21);
+    expect(rateFor(sd, "m1", "200 ARB")).toBe(18);
+    const sd2 = normSd({ mitarbeiter: [{ id: "m1", name: "X" }], loehne: { m1: { std: 18, "150 SA": "" } } });
+    expect(rateFor(sd2, "m1", "150 SA")).toBe(18);
+    expect(rateFor(sd, "inconnu", "100 SiPO")).toBe(0);
+  });
+  it("maByName : correspondance EXACTE sur le nom", () => {
+    expect(maByName(sd, "Max Muster")?.id).toBe("m1");
+    expect(maByName(sd, "max muster")).toBeUndefined();
+  });
+  it("lohnVoll normal : 450 min × 21 €/h = 157,50 €, pas de Zuschlag en semaine", () => {
+    const L = lohnVoll(sd, e1, new Date(2026, 6, 15), null);
+    expect(L.rate).toBe(21);
+    expect(L.grund).toBeCloseTo(157.5, 5);
+    expect(L.total).toBeCloseTo(157.5, 5);
+    expect(L.ist).toBe(false);
+  });
+  it("lohnVoll Storniert : total 0 mais le taux reste renseigné", () => {
+    const L = lohnVoll(sd, { ...e1, status: "Storniert" }, new Date(2026, 6, 15), null);
+    expect(L.total).toBe(0);
+    expect(L.net).toBe(0);
+    expect(L.rate).toBe(21);
+  });
+  it("lohnVoll avec pointage IST validé : les heures réelles remplacent le plan (07-17 → 540 net → 189 €)", () => {
+    const L = lohnVoll(sd, e1, new Date(2026, 6, 15), { st: "ok", von: "07:00", bis: "17:00" });
+    expect(L.ist).toBe(true);
+    expect(L.net).toBe(540);
+    expect(L.total).toBeCloseTo(189, 5);
+  });
+  it("Ausfall bezahlt un DIMANCHE : payé 157,50 € SANS Sonntagszuschlag", () => {
+    const L = lohnVoll(sd, { ...e1, status: "Ausfallschicht bezahlt" }, new Date(2026, 6, 19), null);
+    expect(L.total).toBeCloseTo(157.5, 5);
+    expect(L.zu.sum).toBe(0);
+  });
+});
+
+describe("isSakraFn — détection fonction Sakra", () => {
+  it("'150 SA', '175 SA W', 'SA-UV' → oui ; '300 SAS', '100 SiPO' → non", () => {
+    expect(isSakraFn("150 SA")).toBe(true);
+    expect(isSakraFn("175 SA W")).toBe(true);
+    expect(isSakraFn("SA-UV")).toBe(true);
+    expect(isSakraFn("300 SAS")).toBe(false);
+    expect(isSakraFn("100 SiPO")).toBe(false);
+  });
+});
+
+describe("normSd — valeurs par défaut des Stammdaten", () => {
+  it("verbrauch 8, preis 2, urlaubTage 25, istToleranz 15, zielStunden 40", () => {
+    const nd = normSd(null);
+    expect([nd.verbrauch, nd.preis, nd.urlaubTage, nd.istToleranz, nd.zielStunden]).toEqual([8, 2, 25, 15, 40]);
+    expect(nd.mitarbeiter).toEqual([]);
+    expect(nd.zuschlaege.regeln).toHaveLength(4);
+  });
+});

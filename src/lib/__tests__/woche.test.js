@@ -1,0 +1,150 @@
+// Tests de CARACTÉRISATION : comportement ACTUEL de src/lib/woche.js
+// (sérialisation semaine, flatten des Einsätze, agrégats, Ruhezeit-Radar, absences).
+import { describe, it, expect } from "vitest";
+import {
+  FUNKTIONEN, STATUS, emptyBlock, packWeek, unpackWeek,
+  weekEinsaetze, blockDays, computeWeek, allEinsaetze, weekIndexForDate,
+  ruheVerstoesse, buildAbsences, isAbsent, nextShifts,
+} from "../woche.js";
+
+const mkPers = () => ({ perDay: Array(7).fill(null).map(() => ({ funktion: "", gemeldet: "", abgerechnet: "", auto: "" })) });
+
+function mkWeek() {
+  const b = emptyBlock();
+  b.titles[0] = "Köln Süd";
+  b.rechnr = "R-100";
+  b.days[0] = { ...b.days[0], uhrzeit: "07:00 - 15:00", kunde: "DB Netz", anr: "A123", ln: "x", status: "" };
+  b.pers = [mkPers(), mkPers()];
+  b.pers[0].perDay[0] = { funktion: "100 SiPO", gemeldet: "Max Muster", abgerechnet: "", auto: "x" };
+  b.pers[1].perDay[0] = { funktion: "150 SA", gemeldet: "Eva Beispiel", abgerechnet: "Ole Ersatz", auto: "" };
+  return { tag: "13.07-19.07.26", monday: new Date(2026, 6, 13).toISOString(), blocks: [b] };
+}
+
+describe("constantes métier", () => {
+  it("catalogue des fonctions et statuts inchangé", () => {
+    expect(FUNKTIONEN).toContain("100 SiPO");
+    expect(FUNKTIONEN).toContain("SA-UV");
+    expect(STATUS).toEqual(["", "Erfolgreich", "Ausfallschicht bezahlt", "Ausfallschicht unbezahlt", "Storniert", "Problem"]);
+  });
+});
+
+describe("packWeek / unpackWeek — aller-retour sans perte", () => {
+  it("unpack(pack(w)) restitue la semaine à l'identique", () => {
+    const w = mkWeek();
+    expect(unpackWeek(packWeek(w))).toEqual(w);
+  });
+  it("unpackWeek tolère un objet minimal (blocks manquants)", () => {
+    expect(unpackWeek({ tag: "x", monday: null })).toEqual({ tag: "x", monday: null, blocks: [] });
+  });
+});
+
+describe("weekEinsaetze — flatten ; le nom est ABGERECHNET puis repli GEMELDET", () => {
+  it("2 Einsätze le lundi, net 450 chacun (07:00-15:00, pause 30)", () => {
+    const E = weekEinsaetze(mkWeek());
+    expect(E).toHaveLength(2);
+    expect(E[0]).toMatchObject({
+      id: "13.07-19.07.26_0_0_0", tag: 0, name: "Max Muster", gm: "Max Muster", ab: "",
+      funktion: "100 SiPO", von: "07:00", bis: "15:00", net: 450,
+      baustelle: "Köln Süd", anr: "A123", auto: true, ln: true, re: false,
+    });
+    expect(E[1].name).toBe("Ole Ersatz"); // abgerechnet prime sur gemeldet
+    expect(E[1].gm).toBe("Eva Beispiel");
+    expect(E[1].auto).toBe(false);
+  });
+  it("jour sans uhrzeit/kunde/anr/titre → ignoré", () => {
+    const w = mkWeek();
+    expect(weekEinsaetze(w).filter(e => e.tag === 1)).toHaveLength(0);
+  });
+});
+
+describe("computeWeek — agrégats de la semaine", () => {
+  it("compteurs de base", () => {
+    const c = computeWeek(mkWeek());
+    expect(c.schichten).toBe(2);
+    expect(c.net).toBe(900);
+    expect(c.bstTage).toBe(1);
+    expect(c.maCount).toBe(2);
+    expect(c.oLN).toBe(0);  // LN coché
+    expect(c.oRE).toBe(1);  // RE non coché
+    expect(c.kritisch).toBe(0);
+    expect(c.doppel).toEqual([]);
+    expect(c.perMA["Max Muster"].net).toBe(450);
+    expect(c.perFn["150 SA"].count).toBe(1);
+  });
+  it("Doppelschicht : détectée sur le GEMELDET, même jour", () => {
+    const w = mkWeek();
+    w.blocks[0].pers.push(mkPers());
+    w.blocks[0].pers[2].perDay[0] = { funktion: "200 ARB", gemeldet: "Max Muster", abgerechnet: "", auto: "" };
+    const c = computeWeek(w);
+    expect(c.doppel).toHaveLength(1);
+    expect(c.doppel[0]).toMatchObject({ name: "Max Muster", tag: 0 });
+  });
+  it("Einsatz Storniert ne compte nulle part", () => {
+    const w = mkWeek();
+    w.blocks[0].days[0].status = "Storniert";
+    const c = computeWeek(w);
+    expect(c.schichten).toBe(0);
+    expect(c.net).toBe(0);
+    expect(c.bstTage).toBe(1); // le jour de chantier reste listé
+    expect(c.status).toEqual({ Storniert: 1 });
+  });
+});
+
+describe("weekIndexForDate / allEinsaetze", () => {
+  const data = { weeks: [mkWeek()] };
+  it("date dans la semaine → index ; hors semaine → -1", () => {
+    expect(weekIndexForDate(data, new Date(2026, 6, 15))).toBe(0);
+    expect(weekIndexForDate(data, new Date(2026, 6, 25))).toBe(-1);
+  });
+  it("allEinsaetze enrichit avec wi + monday", () => {
+    const all = allEinsaetze(data);
+    expect(all).toHaveLength(2);
+    expect(all[0].wi).toBe(0);
+    expect(all[0].monday).toBe(data.weeks[0].monday);
+  });
+});
+
+describe("ruheVerstoesse — repos < 11 h entre deux Schichten", () => {
+  it("nuit 22:00-06:00 puis reprise 12:00 le lendemain → écart 6 h signalé", () => {
+    const w = mkWeek();
+    w.blocks[0].days[1] = { ...w.blocks[0].days[1], uhrzeit: "12:00 - 20:00", kunde: "DB Netz" };
+    w.blocks[0].days[0].uhrzeit = "22:00 - 06:00";
+    w.blocks[0].pers[0].perDay[1] = { funktion: "100 SiPO", gemeldet: "Max Muster", abgerechnet: "", auto: "" };
+    const v = ruheVerstoesse({ weeks: [w] });
+    expect(v).toHaveLength(1);
+    expect(v[0].name).toBe("Max Muster");
+    expect(v[0].gap).toBeCloseTo(6, 5);
+  });
+  it("journées normales espacées → aucun signalement", () => {
+    expect(ruheVerstoesse({ weeks: [mkWeek()] })).toEqual([]);
+  });
+});
+
+describe("buildAbsences / isAbsent — seuls urlaub/krank GENEHMIGT comptent", () => {
+  const abs = buildAbsences([
+    { typ: "urlaub", status: "genehmigt", von: "2026-07-13", bis: "2026-07-15", name: "Max", art: "Urlaub" },
+    { typ: "krank", status: "genehmigt", von: "2026-07-14", name: "Eva" },
+    { typ: "urlaub", status: "offen", von: "2026-07-13", name: "Ole" },
+  ]);
+  it("plage d'Urlaub jour par jour, libellé = art", () => {
+    expect(isAbsent(abs, "Max", new Date(2026, 6, 14))).toBe("Urlaub");
+    expect(isAbsent(abs, "Max", new Date(2026, 6, 16))).toBeUndefined();
+  });
+  it("Krank sur un seul jour → 'Krank'", () => {
+    expect(isAbsent(abs, "Eva", new Date(2026, 6, 14))).toBe("Krank");
+  });
+  it("demande non genehmigt → ignorée ; date null → null", () => {
+    expect(isAbsent(abs, "Ole", new Date(2026, 6, 13))).toBeUndefined();
+    expect(isAbsent(abs, "Max", null)).toBeNull();
+  });
+});
+
+describe("nextShifts", () => {
+  it("liste triée des prochaines Schichten d'un employé (heure de début résolue)", () => {
+    const data = { weeks: [mkWeek()] };
+    const list = nextShifts(data, "Max Muster", new Date(2026, 6, 1));
+    expect(list).toHaveLength(1);
+    expect(list[0].start.getHours()).toBe(7);
+    expect(nextShifts(data, "Personne", new Date(2026, 6, 1))).toEqual([]);
+  });
+});
