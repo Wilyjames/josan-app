@@ -24,6 +24,20 @@
 //      agrégats ni le Verlauf ; l'Einsatzplaner lit tout le planning ;
 //      anon n'a aucun accès.
 //
+// P2 (PLAN-V2.md §2.8, §5 — notifications, Bestätigung, relances) :
+//   H. triggers de notification : Zuweisung créée / Schicht modifié → MA
+//      (wichtig) + erinnerung ; réponse du MA → Einsatzleiter ET Einsatzplaner ;
+//      storniert/ausfall → « Baustelle storniert » ; presence→pendeln notifié.
+//   I. RPC idempotents : schicht_bestaetigen/ablehnen/pendeln,
+//      woche_bestaetigen atomique (chaque Schicht à SA version courante),
+//      rejeu client_request_id sans double application.
+//   J. Retours WhatsApp : erfassen (Dispo) → file Einsatzleiter ; validieren
+//      applique le statut, l'horodatage le plus récent fait foi.
+//   K. erinnerungen_verarbeiten() : échue stufe 1 → rappel empfänger +
+//      Einsatzplaner ; échue stufe 2 → escalade eskalation_rolle (kritisch).
+//   L. RLS notifications/push (empfänger seul, gelesen/bestaetigt uniquement)
+//      + created_by forcé à auth.uid() à l'INSERT pour les clients JWT.
+//
 // Code retour 0 = toutes les assertions vertes. Aucune connexion réseau.
 // =============================================================================
 import { PGlite } from "@electric-sql/pglite";
@@ -665,6 +679,454 @@ await db.query(`set role anon`);
 await erwarteFehler("anon n'accède à rien (schichten)", `select count(*) from public.schichten`, [], "permission denied");
 await erwarteFehler("anon n'accède à rien (zuweisungen)", `select count(*) from public.zuweisungen`, [], "permission denied");
 await alsServer();
+
+// ===========================================================================
+// H. P2 — triggers de notification (§5) : Zuweisung / Schicht / presence
+// ===========================================================================
+abschnitt("H. P2 — notifications : Zuweisung créée, Schicht modifié, statut, storno");
+
+const B3 = await wert(`insert into public.baustellen (name, adresse, kunde) values ('BS Ost', 'Gleisweg 3', 'DB InfraGO') returning id`);
+const SH1 = await wert(
+  `insert into public.schichten (baustelle_id, datum, von, bis, typ) values ($1, date '2026-08-03', time '07:00', time '15:00', 'Tagschicht') returning id`,
+  [B3]
+);
+const ZH1 = await wert(`insert into public.zuweisungen (schicht_id, mitarbeiter_id) values ($1, $2) returning id`, [SH1, M1]);
+
+await erwarte(
+  "Zuweisung créée (offen) → notification au MA",
+  `select count(*) from public.notifications where empfaenger_id = $1 and typ = 'schicht_zuweisung' and ref_id = $2`,
+  [U.ma1, ZH1], 1
+);
+await erwarte(
+  "… prioritaet wichtig",
+  `select prioritaet from public.notifications where empfaenger_id = $1 and typ = 'schicht_zuweisung' and ref_id = $2`,
+  [U.ma1, ZH1], "wichtig"
+);
+await erwarte(
+  "… erinnerung bestaetigung créée (stufe 1, aktiv, empfänger = profil du MA)",
+  `select count(*) from public.erinnerungen where typ = 'bestaetigung' and ref_tabelle = 'zuweisungen' and ref_id = $1 and stufe = 1 and aktiv and empfaenger_id = $2`,
+  [ZH1, U.ma1], 1
+);
+await erwarte(
+  "… échéance de l'erinnerung = deadline_am de la Zuweisung",
+  `select e.naechste_am = z.deadline_am from public.erinnerungen e join public.zuweisungen z on z.id = e.ref_id where e.ref_id = $1 and e.typ = 'bestaetigung'`,
+  [ZH1], "true"
+);
+
+// Modification matérielle du Schicht → version++ → re-Bestätigung exigée
+await db.query(`update public.schichten set von = time '07:30' where id = $1`, [SH1]);
+await erwarte(
+  "Schicht modifié (version++) → notification « bitte neu bestätigen » au MA",
+  `select count(*) from public.notifications where empfaenger_id = $1 and typ = 'schicht_geaendert' and ref_id = $2`,
+  [U.ma1, ZH1], 1
+);
+await erwarte(
+  "… deadline de Bestätigung repartie (~24 h, app_config)",
+  `select deadline_am between now() + interval '23 hours' and now() + interval '25 hours' from public.zuweisungen where id = $1`,
+  [ZH1], "true"
+);
+await erwarte(
+  "… erinnerung resynchronisée sur la nouvelle deadline (stufe 1, aktiv)",
+  `select e.naechste_am = z.deadline_am and e.stufe = 1 and e.aktiv from public.erinnerungen e join public.zuweisungen z on z.id = e.ref_id where e.ref_id = $1 and e.typ = 'bestaetigung'`,
+  [ZH1], "true"
+);
+
+// Réponse du MA → notification Einsatzleiter ET Einsatzplaner (§19)
+await db.query(`update public.zuweisungen set status = 'bestaetigt', bestaetigte_version = 2, antwort_am = now() where id = $1`, [ZH1]);
+await erwarte(
+  "statut → bestaetigt : notification à l'Einsatzleiter",
+  `select count(*) from public.notifications where empfaenger_id = $1 and typ = 'zuweisung_status' and ref_id = $2`,
+  [U.leiter, ZH1], 1
+);
+await erwarte(
+  "statut → bestaetigt : notification à l'Einsatzplaner",
+  `select count(*) from public.notifications where empfaenger_id = $1 and typ = 'zuweisung_status' and ref_id = $2`,
+  [U.planer, ZH1], 1
+);
+await erwarte(
+  "… prioritaet info pour une Bestätigung",
+  `select prioritaet from public.notifications where empfaenger_id = $1 and typ = 'zuweisung_status' and ref_id = $2`,
+  [U.leiter, ZH1], "info"
+);
+await erwarte(
+  "réponse définitive → erinnerung désactivée",
+  `select aktiv from public.erinnerungen where typ = 'bestaetigung' and ref_id = $1`,
+  [ZH1], "false"
+);
+
+// Refus d'un second MA → notification wichtig ; storno n'écrit qu'aux non-refusés
+const ZH2 = await wert(`insert into public.zuweisungen (schicht_id, mitarbeiter_id) values ($1, $2) returning id`, [SH1, M2]);
+await db.query(`update public.zuweisungen set status = 'abgelehnt', antwort_am = now(), ablehnungsgrund = 'krank' where id = $1`, [ZH2]);
+await erwarte(
+  "statut → abgelehnt : notification wichtig à l'Einsatzleiter (motif inclus)",
+  `select count(*) from public.notifications where empfaenger_id = $1 and typ = 'zuweisung_status' and ref_id = $2 and prioritaet = 'wichtig' and text like '%krank%'`,
+  [U.leiter, ZH2], 1
+);
+
+await db.query(`update public.schichten set status = 'storniert' where id = $1`, [SH1]);
+await erwarte(
+  "Schicht storniert → notification « Baustelle storniert » au MA bestätigt",
+  `select count(*) from public.notifications where empfaenger_id = $1 and typ = 'schicht_storniert' and titel = 'Baustelle storniert' and ref_id = $2`,
+  [U.ma1, ZH1], 1
+);
+await erwarte(
+  "… mais pas au MA qui avait refusé",
+  `select count(*) from public.notifications where empfaenger_id = $1 and typ = 'schicht_storniert' and ref_id = $2`,
+  [U.ma2, ZH2], 0
+);
+
+// presence genehmigt × Zuweisung verte → pendeln (P1) → notification (P2)
+const SH2 = await wert(
+  `insert into public.schichten (baustelle_id, datum, von, bis) values ($1, date '2026-08-04', time '07:00', time '15:00') returning id`,
+  [B3]
+);
+const ZH4 = await wert(`insert into public.zuweisungen (schicht_id, mitarbeiter_id) values ($1, $2) returning id`, [SH2, M2]);
+await db.query(`update public.zuweisungen set status = 'bestaetigt', bestaetigte_version = 1, antwort_am = now() where id = $1`, [ZH4]);
+await db.query(
+  `insert into public.presence (mitarbeiter_id, typ, von, bis, status) values ($1, 'urlaub', date '2026-08-04', date '2026-08-04', 'genehmigt')`,
+  [M2]
+);
+await erwarte("presence genehmigt → la Zuweisung passe pendeln (P1)", `select status from public.zuweisungen where id = $1`, [ZH4], "pendeln");
+await erwarte(
+  "… et l'Einsatzleiter est notifié du pendeln (wichtig)",
+  `select count(*) from public.notifications where empfaenger_id = $1 and typ = 'zuweisung_status' and ref_id = $2 and prioritaet = 'wichtig'`,
+  [U.leiter, ZH4], 1
+);
+
+// ===========================================================================
+// I. P2 — RPC idempotents : schicht_* et woche_bestaetigen
+// ===========================================================================
+abschnitt("I. P2 — RPC schicht_bestaetigen/ablehnen/pendeln + woche_bestaetigen");
+
+const WOCHE = await un(`select extract(isoyear from date '2026-08-03')::int as jahr, extract(week from date '2026-08-03')::int as kw`);
+
+const SR1 = await wert(`insert into public.schichten (baustelle_id, datum, von, bis) values ($1, date '2026-08-03', time '07:00', time '15:00') returning id`, [B3]);
+const ZR1 = await wert(`insert into public.zuweisungen (schicht_id, mitarbeiter_id) values ($1, $2) returning id`, [SR1, M1]);
+
+await als("mitarbeiter", U.ma1);
+await erwarte(
+  "RPC schicht_bestaetigen → status bestaetigt",
+  `select (public.schicht_bestaetigen($1, 'req-i1')) ->> 'status'`,
+  [ZR1], "bestaetigt"
+);
+await alsServer();
+await erwarte("… la Zuweisung est verte", `select ist_gruen from public.zuweisungen where id = $1`, [ZR1], "true");
+await erwarte(
+  "… quelle = app, antwort_am posée",
+  `select quelle = 'app' and antwort_am is not null from public.zuweisungen where id = $1`,
+  [ZR1], "true"
+);
+await erwarte("… bestaetigte_version = version courante (1)", `select bestaetigte_version from public.zuweisungen where id = $1`, [ZR1], 1);
+await erwarte("… événement rpc.schicht_bestaetigen journalisé", `select count(*) from public.event_log where typ = 'rpc.schicht_bestaetigen' and ref_id = $1`, [ZR1], 1);
+
+// Idempotence : le Schicht change (v2), le REJEU du même request_id ne
+// ré-applique rien (sinon la Zuweisung serait re-verte à la v2).
+await db.query(`update public.schichten set bis = time '16:00' where id = $1`, [SR1]);
+await als("mitarbeiter", U.ma1);
+await erwarte(
+  "rejeu du même request_id → bereits_verarbeitet",
+  `select (public.schicht_bestaetigen($1, 'req-i1')) ->> 'bereits_verarbeitet'`,
+  [ZR1], "true"
+);
+await alsServer();
+await erwarte("… rien ré-appliqué : la Zuweisung reste rouge (v1 ≠ v2)", `select ist_gruen from public.zuweisungen where id = $1`, [ZR1], "false");
+await erwarte("… un seul événement pour ce request_id", `select count(*) from public.event_log where typ = 'rpc.schicht_bestaetigen' and ref_id = $1`, [ZR1], 1);
+
+await als("mitarbeiter", U.ma1);
+await erwarte(
+  "nouveau request_id → re-Bestätigung effective",
+  `select (public.schicht_bestaetigen($1, 'req-i2')) ->> 'bestaetigte_version'`,
+  [ZR1], 2
+);
+await alsServer();
+await erwarte("… re-verte à la version 2", `select ist_gruen from public.zuweisungen where id = $1`, [ZR1], "true");
+
+// Garde-fous
+await als("mitarbeiter", U.ma2);
+await erwarteFehler("un autre MA ne bestätigt pas la Zuweisung d'autrui", `select public.schicht_bestaetigen('${ZR1}', 'req-i3')`, [], "gehört nicht");
+await als("einsatzplaner", U.planer);
+await erwarteFehler("compte sans fiche Mitarbeiter → refus", `select public.schicht_bestaetigen('${ZR1}', 'req-i4')`, [], "Kein Mitarbeiter-Profil");
+await alsServer();
+
+// ablehnen (motif) + pendeln
+const SR2 = await wert(`insert into public.schichten (baustelle_id, datum, von, bis) values ($1, date '2026-08-04', time '07:00', time '15:00') returning id`, [B3]);
+const ZR2 = await wert(`insert into public.zuweisungen (schicht_id, mitarbeiter_id) values ($1, $2) returning id`, [SR2, M1]);
+const SR3 = await wert(`insert into public.schichten (baustelle_id, datum, von, bis) values ($1, date '2026-08-05', time '07:00', time '15:00') returning id`, [B3]);
+const ZR3 = await wert(`insert into public.zuweisungen (schicht_id, mitarbeiter_id) values ($1, $2) returning id`, [SR3, M1]);
+
+await als("mitarbeiter", U.ma1);
+await erwarte("RPC schicht_ablehnen → abgelehnt", `select (public.schicht_ablehnen($1, 'Familienfeier', 'req-i5')) ->> 'status'`, [ZR2], "abgelehnt");
+await erwarte("RPC schicht_pendeln → pendeln", `select (public.schicht_pendeln($1, 'req-i6')) ->> 'status'`, [ZR3], "pendeln");
+await alsServer();
+await erwarte("motif du refus stocké", `select ablehnungsgrund from public.zuweisungen where id = $1`, [ZR2], "Familienfeier");
+await erwarte("refus → aucune heure comptée le 04.08", aggMin(M1, "2026-08-04"), [], 0);
+
+// Bestätigung impossible sur un Schicht storniert
+const SR5 = await wert(`insert into public.schichten (baustelle_id, datum, von, bis) values ($1, date '2026-08-06', time '07:00', time '15:00') returning id`, [B3]);
+await db.query(`update public.schichten set status = 'storniert' where id = $1`, [SR5]);
+const ZR5 = await wert(`insert into public.zuweisungen (schicht_id, mitarbeiter_id) values ($1, $2) returning id`, [SR5, M1]);
+await als("mitarbeiter", U.ma1);
+await erwarteFehler("bestätigen d'un Schicht storniert → refus", `select public.schicht_bestaetigen('${ZR5}', 'req-i7')`, [], "storniert");
+await alsServer();
+
+// woche_bestaetigen : ZR3 pendeln (v1) + ZR6 offen (v2, version bumpée) sont
+// confirmés chacun à SA version ; abgelehnt / storniert / autre semaine / autre
+// MA ne bougent pas.
+const SR6 = await wert(`insert into public.schichten (baustelle_id, datum, von, bis) values ($1, date '2026-08-07', time '06:00', time '18:00') returning id`, [B3]);
+const ZR6 = await wert(`insert into public.zuweisungen (schicht_id, mitarbeiter_id) values ($1, $2) returning id`, [SR6, M1]);
+await db.query(`update public.schichten set von = time '06:30' where id = $1`, [SR6]);   // version 2
+const SR7 = await wert(`insert into public.schichten (baustelle_id, datum, von, bis) values ($1, date '2026-08-10', time '07:00', time '15:00') returning id`, [B3]);
+const ZR7 = await wert(`insert into public.zuweisungen (schicht_id, mitarbeiter_id) values ($1, $2) returning id`, [SR7, M1]); // semaine suivante
+const ZR8 = await wert(`insert into public.zuweisungen (schicht_id, mitarbeiter_id) values ($1, $2) returning id`, [SR6, M2]); // autre MA
+
+await als("mitarbeiter", U.ma1);
+const wocheRes = await un(`select public.woche_bestaetigen($1, $2, 'req-w1') as r`, [WOCHE.jahr, WOCHE.kw]);
+const wr = typeof wocheRes.r === "string" ? JSON.parse(wocheRes.r) : wocheRes.r;
+await alsServer();
+if (Number(wr.bestaetigt_anzahl) === 2) ok("woche_bestaetigen confirme exactement les 2 Zuweisungen offen/pendeln de la semaine");
+else ko(`woche_bestaetigen — attendu 2 confirmations, obtenu ${wr.bestaetigt_anzahl}`);
+if (Array.isArray(wr.schichten) && wr.schichten.length === 2) ok("… détail par Schicht retourné (2 entrées)");
+else ko("… détail par Schicht manquant ou incomplet");
+await erwarte("ZR3 (pendeln) → verte à la version 1 de son Schicht", `select ist_gruen and bestaetigte_version = 1 from public.zuweisungen where id = $1`, [ZR3], "true");
+await erwarte("ZR6 (offen) → verte à la version 2 de SON Schicht", `select ist_gruen and bestaetigte_version = 2 from public.zuweisungen where id = $1`, [ZR6], "true");
+await erwarte("ZR2 (abgelehnt) n'est pas touchée", `select status from public.zuweisungen where id = $1`, [ZR2], "abgelehnt");
+await erwarte("ZR5 (Schicht storniert) n'est pas touchée", `select status from public.zuweisungen where id = $1`, [ZR5], "offen");
+await erwarte("ZR7 (semaine suivante) n'est pas touchée", `select status from public.zuweisungen where id = $1`, [ZR7], "offen");
+await erwarte("ZR8 (autre Mitarbeiter) n'est pas touchée", `select status from public.zuweisungen where id = $1`, [ZR8], "offen");
+await erwarte("heures de ZR3 comptées après confirmation (450)", aggMin(M1, "2026-08-05"), [], 450);
+
+// Idempotence de la semaine : bump de version puis rejeu du même request_id
+await db.query(`update public.schichten set von = time '07:00' where id = $1`, [SR6]);   // version 3 → coche saute, statut reste bestaetigt
+await als("mitarbeiter", U.ma1);
+await erwarte(
+  "rejeu woche_bestaetigen (même request_id) → bereits_verarbeitet",
+  `select (public.woche_bestaetigen($1, $2, 'req-w1')) ->> 'bereits_verarbeitet'`,
+  [WOCHE.jahr, WOCHE.kw], "true"
+);
+await alsServer();
+await erwarte("… rien ré-appliqué : ZR6 reste rouge (v2 ≠ v3)", `select ist_gruen from public.zuweisungen where id = $1`, [ZR6], "false");
+
+// ===========================================================================
+// J. P2 — retours WhatsApp : erfassen (Dispo) → validieren (Einsatzleiter)
+// ===========================================================================
+abschnitt("J. P2 — WhatsApp-Rückmeldungen (saisie, validation, horodatage)");
+
+const SJ1 = await wert(`insert into public.schichten (baustelle_id, datum, von, bis) values ($1, date '2026-08-05', time '08:00', time '16:00') returning id`, [B3]);
+const ZJ1 = await wert(`insert into public.zuweisungen (schicht_id, mitarbeiter_id) values ($1, $2) returning id`, [SJ1, M2]);
+
+await als("einsatzplaner", U.planer);
+const waRes = await un(
+  `select public.whatsapp_rueckmeldung_erfassen($1, 'bestaetigt', now() - interval '1 hour', 'per WhatsApp OK', 'req-wa1') as r`,
+  [ZJ1]
+);
+const wa1 = typeof waRes.r === "string" ? JSON.parse(waRes.r) : waRes.r;
+await alsServer();
+await erwarte(
+  "erfassen → Rückmeldung enregistrée (erfasst_von = Einsatzplaner)",
+  `select count(*) from public.whatsapp_rueckmeldungen where id = $1 and erfasst_von = $2 and antwort = 'bestaetigt'`,
+  [wa1.id, U.planer], 1
+);
+await erwarte(
+  "erfassen → notification « zu prüfen » à l'Einsatzleiter",
+  `select count(*) from public.notifications where empfaenger_id = $1 and typ = 'whatsapp_eingang' and ref_id = $2`,
+  [U.leiter, wa1.id], 1
+);
+await erwarte("AVANT validation : la Zuweisung reste offen", `select status from public.zuweisungen where id = $1`, [ZJ1], "offen");
+
+await als("mitarbeiter", U.ma2);
+await erwarteFehler("un Mitarbeiter ne saisit pas de retour WhatsApp", `select public.whatsapp_rueckmeldung_erfassen('${ZJ1}', 'bestaetigt')`, [], "whatsapp.erfassen");
+await erwarteFehler("… et ne valide pas non plus", `select public.whatsapp_rueckmeldung_validieren('${wa1.id}', true)`, [], "whatsapp.validieren");
+await erwarte("… et ne lit pas la file (RLS → 0 ligne)", `select count(*) from public.whatsapp_rueckmeldungen`, [], 0);
+await als("einsatzplaner", U.planer);
+await erwarte("l'Einsatzplaner lit la file (whatsapp.select)", `select count(*) >= 1 from public.whatsapp_rueckmeldungen`, [], "true");
+
+// Validation → statut appliqué (quelle whatsapp, antwort_am = zeitpunkt WhatsApp)
+await als("einsatzleiter", U.leiter);
+await erwarte(
+  "validieren (akzeptiert) → angewendet",
+  `select (public.whatsapp_rueckmeldung_validieren($1, true, 'req-wa2')) ->> 'angewendet'`,
+  [wa1.id], "true"
+);
+await alsServer();
+await erwarte("… Zuweisung bestaetigt et verte", `select status = 'bestaetigt' and ist_gruen from public.zuweisungen where id = $1`, [ZJ1], "true");
+await erwarte(
+  "… quelle whatsapp + validé par l'Einsatzleiter",
+  `select quelle = 'whatsapp' and whatsapp_validiert_von = $2 from public.zuweisungen where id = $1`,
+  [ZJ1, U.leiter], "true"
+);
+await erwarte(
+  "… antwort_am = horodatage WhatsApp (zeitpunkt)",
+  `select z.antwort_am = w.zeitpunkt from public.zuweisungen z join public.whatsapp_rueckmeldungen w on w.zuweisung_id = z.id where w.id = $1`,
+  [wa1.id], "true"
+);
+await als("einsatzleiter", U.leiter);
+await erwarte(
+  "re-validation de la même Rückmeldung → bereits_verarbeitet (état)",
+  `select (public.whatsapp_rueckmeldung_validieren($1, true, 'req-wa3')) ->> 'bereits_verarbeitet'`,
+  [wa1.id], "true"
+);
+await alsServer();
+
+// L'horodatage le plus récent fait foi : réponse app APRÈS le message WhatsApp
+const SJ2 = await wert(`insert into public.schichten (baustelle_id, datum, von, bis) values ($1, date '2026-08-06', time '08:00', time '16:00') returning id`, [B3]);
+const ZJ2 = await wert(`insert into public.zuweisungen (schicht_id, mitarbeiter_id) values ($1, $2) returning id`, [SJ2, M2]);
+await als("mitarbeiter", U.ma2);
+await db.query(`select public.schicht_ablehnen($1, 'kann nicht', 'req-j2')`, [ZJ2]);
+await als("einsatzplaner", U.planer);
+const waRes2 = await un(
+  `select public.whatsapp_rueckmeldung_erfassen($1, 'bestaetigt', now() - interval '2 hours', null, 'req-wa4') as r`,
+  [ZJ2]
+);
+const wa2 = typeof waRes2.r === "string" ? JSON.parse(waRes2.r) : waRes2.r;
+await als("einsatzleiter", U.leiter);
+await erwarte(
+  "retour WhatsApp PLUS ANCIEN que la réponse app → non appliqué",
+  `select (public.whatsapp_rueckmeldung_validieren($1, true, 'req-wa5')) ->> 'angewendet'`,
+  [wa2.id], "false"
+);
+await alsServer();
+await erwarte("… la réponse app (abgelehnt) fait foi", `select status from public.zuweisungen where id = $1`, [ZJ2], "abgelehnt");
+await erwarte(
+  "… Rückmeldung validée mais marquée non appliquée",
+  `select validiert_am is not null and angewendet = false from public.whatsapp_rueckmeldungen where id = $1`,
+  [wa2.id], "true"
+);
+
+// Validation refusée (verworfen) : rien n'est appliqué
+const SJ3 = await wert(`insert into public.schichten (baustelle_id, datum, von, bis) values ($1, date '2026-08-07', time '08:00', time '16:00') returning id`, [B3]);
+const ZJ3 = await wert(`insert into public.zuweisungen (schicht_id, mitarbeiter_id) values ($1, $2) returning id`, [SJ3, M2]);
+await als("einsatzplaner", U.planer);
+const waRes3 = await un(`select public.whatsapp_rueckmeldung_erfassen($1, 'abgelehnt') as r`, [ZJ3]);
+const wa3 = typeof waRes3.r === "string" ? JSON.parse(waRes3.r) : waRes3.r;
+await als("einsatzleiter", U.leiter);
+await erwarte(
+  "validieren (verworfen) → non appliqué",
+  `select (public.whatsapp_rueckmeldung_validieren($1, false)) ->> 'angewendet'`,
+  [wa3.id], "false"
+);
+await alsServer();
+await erwarte("… la Zuweisung reste offen", `select status from public.zuweisungen where id = $1`, [ZJ3], "offen");
+await erwarte("… mais la Rückmeldung est marquée traitée", `select validiert_am is not null from public.whatsapp_rueckmeldungen where id = $1`, [wa3.id], "true");
+
+// ===========================================================================
+// K. P2 — erinnerungen_verarbeiten : relances escaladantes
+// ===========================================================================
+abschnitt("K. P2 — erinnerungen (rappel → Einsatzplaner → escalade Teamleiter)");
+
+const SK1 = await wert(`insert into public.schichten (baustelle_id, datum, von, bis) values ($1, date '2026-08-07', time '07:00', time '15:00') returning id`, [B3]);
+const ZK1 = await wert(`insert into public.zuweisungen (schicht_id, mitarbeiter_id) values ($1, $2) returning id`, [SK1, M1]);
+await db.query(`update public.erinnerungen set naechste_am = now() - interval '1 hour' where typ = 'bestaetigung' and ref_id = $1`, [ZK1]);
+
+await als("teamleiter", U.tl);
+await erwarte("scan : exactement 1 erinnerung échue traitée", `select public.erinnerungen_verarbeiten()`, [], 1);
+await alsServer();
+await erwarte(
+  "échue en stufe 1 → passe stufe 2, reste active",
+  `select stufe = 2 and aktiv from public.erinnerungen where typ = 'bestaetigung' and ref_id = $1`,
+  [ZK1], "true"
+);
+await erwarte(
+  "… prochaine échéance reposée (~12 h, app_config erinnerung_stufen_intervall_h)",
+  `select naechste_am between now() + interval '11 hours' and now() + interval '13 hours' from public.erinnerungen where typ = 'bestaetigung' and ref_id = $1`,
+  [ZK1], "true"
+);
+await erwarte(
+  "… rappel envoyé à l'empfänger (MA)",
+  `select count(*) from public.notifications where empfaenger_id = $1 and typ = 'erinnerung_bestaetigung' and ref_id = $2`,
+  [U.ma1, ZK1], 1
+);
+await erwarte(
+  "… et l'Einsatzplaner voit l'impayé (erinnerung_offen)",
+  `select count(*) from public.notifications where empfaenger_id = $1 and typ = 'erinnerung_offen' and ref_id = $2`,
+  [U.planer, ZK1], 1
+);
+await erwarte("re-scan immédiat : rien d'échu → 0", `select public.erinnerungen_verarbeiten()`, [], 0);
+
+await db.query(`update public.erinnerungen set naechste_am = now() - interval '1 minute' where typ = 'bestaetigung' and ref_id = $1`, [ZK1]);
+await erwarte("scan suivant : l'échue stufe 2 est traitée", `select public.erinnerungen_verarbeiten()`, [], 1);
+await erwarte(
+  "échue en stufe 2 → escalade : stufe 3, relance terminée",
+  `select stufe = 3 and not aktiv from public.erinnerungen where typ = 'bestaetigung' and ref_id = $1`,
+  [ZK1], "true"
+);
+await erwarte(
+  "… le Teamleiter (eskalation_rolle) est notifié en KRITISCH",
+  `select count(*) from public.notifications where empfaenger_id = $1 and typ = 'eskalation_bestaetigung' and prioritaet = 'kritisch' and ref_id = $2`,
+  [U.tl, ZK1], 1
+);
+await erwarte(
+  "… escalade journalisée (erinnerung.eskaliert)",
+  `select count(*) from public.event_log where typ = 'erinnerung.eskaliert' and payload ->> 'ref_id' = $1`,
+  [ZK1], 1
+);
+
+// Visibilité RLS des erinnerungen
+await als("mitarbeiter", U.ma1);
+await erwarte("le MA ne lit pas les erinnerungen (RLS → 0)", `select count(*) from public.erinnerungen`, [], 0);
+await als("einsatzplaner", U.planer);
+await erwarte("l'Einsatzplaner lit les erinnerungen", `select count(*) > 0 from public.erinnerungen`, [], "true");
+await alsServer();
+
+// ===========================================================================
+// L. P2 — RLS notifications & push + created_by forcé (durcissement P1)
+// ===========================================================================
+abschnitt("L. P2 — RLS notifications/push_subscriptions + created_by forcé");
+
+const NID = await wert(`select id from public.notifications where empfaenger_id = $1 order by created_at limit 1`, [U.ma1]);
+const NIDP = await wert(`select id from public.notifications where empfaenger_id = $1 order by created_at limit 1`, [U.planer]);
+
+await als("mitarbeiter", U.ma1);
+await erwarte("le MA ne voit AUCUNE notification d'autrui", `select count(*) from public.notifications where empfaenger_id <> $1`, [U.ma1], 0);
+await erwarte("… mais bien les siennes", `select count(*) > 0 from public.notifications`, [], "true");
+await erwarteAffected("le MA marque sa notification comme lue", `update public.notifications set gelesen_am = now() where id = $1`, [NID], 1);
+await erwarteAffected("le MA accuse réception (bestaetigt_am)", `update public.notifications set bestaetigt_am = now() where id = $1`, [NID], 1);
+await erwarteFehler("le MA ne réécrit pas le titre", `update public.notifications set titel = 'gefälscht' where id = '${NID}'`, [], "gelesen_am");
+await erwarteFehler("le MA ne forge pas push_gesendet_am", `update public.notifications set push_gesendet_am = now() where id = '${NID}'`, [], "gelesen_am");
+await erwarteAffected("la notification d'un autre est intouchable (0 ligne)", `update public.notifications set gelesen_am = now() where id = $1`, [NIDP], 0);
+await erwarteFehler("le MA ne crée pas de notification (privilège retiré)", `insert into public.notifications (empfaenger_id, typ, titel) values ('${U.ma1}', 'forge', 'x')`, [], "permission denied");
+
+// push_subscriptions : chacun les siennes
+await erwarteAffected(
+  "le MA enregistre SA subscription push",
+  `insert into public.push_subscriptions (profile_id, endpoint, keys, user_agent) values ($1, 'https://push.example/ma1', '{"p256dh":"k","auth":"a"}', 'test')`,
+  [U.ma1], 1
+);
+await erwarteFehler(
+  "… pas celle d'un autre profil (RLS)",
+  `insert into public.push_subscriptions (profile_id, endpoint, keys) values ('${U.ma2}', 'https://push.example/fremd', '{}')`,
+  [], "row-level security"
+);
+await als("mitarbeiter", U.ma2);
+await erwarte("l'autre MA ne voit pas cette subscription", `select count(*) from public.push_subscriptions`, [], 0);
+await als("mitarbeiter", U.ma1);
+await erwarte("le propriétaire voit la sienne", `select count(*) from public.push_subscriptions`, [], 1);
+await erwarteAffected("… et peut la supprimer", `delete from public.push_subscriptions where endpoint = 'https://push.example/ma1'`, [], 1);
+
+// created_by forcé à auth.uid() pour les clients JWT (durcissement P1)
+await als("einsatzplaner", U.planer);
+await erwarte(
+  "INSERT schichten : created_by forgé → écrasé par auth.uid()",
+  `insert into public.schichten (baustelle_id, datum, created_by) values ('${B3}', date '2026-08-20', '${U.ma1}') returning created_by`,
+  [], U.planer
+);
+const SL1 = await wert(`select id from public.schichten where baustelle_id = $1 and datum = date '2026-08-20'`, [B3]);
+await erwarte(
+  "INSERT zuweisungen : created_by forgé → écrasé par auth.uid()",
+  `insert into public.zuweisungen (schicht_id, mitarbeiter_id, created_by) values ('${SL1}', '${M3}', '${U.ma1}') returning created_by`,
+  [], U.planer
+);
+await als("einsatzleiter", U.leiter);
+await erwarte(
+  "INSERT material_bewegungen : created_by forgé → écrasé par auth.uid()",
+  `insert into public.material_bewegungen (material_id, schicht_id, menge, created_by) values ('${MK1}', '${SL1}', 1, '${U.ma1}') returning created_by`,
+  [], U.leiter
+);
+await alsServer();
+await erwarte(
+  "INSERT serveur (sans JWT) : created_by explicite conservé (migration §6)",
+  `insert into public.schichten (baustelle_id, datum, created_by) values ('${B3}', date '2026-08-21', '${U.tl}') returning created_by`,
+  [], U.tl
+);
 
 // ---------------------------------------------------------------------------
 // Bilan

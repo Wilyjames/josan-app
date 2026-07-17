@@ -168,6 +168,36 @@ insert into public.role_permissions (rolle, permission) values
   ('teamleiter',         'verlauf.select')
 on conflict do nothing;
 
+-- P2 — Retours WhatsApp (§19 du cahier) : saisie par les profils de
+-- planification, VALIDATION par l'Einsatzleiter (et la direction) ; la file
+-- est lisible par ces mêmes profils Dispo.
+insert into public.role_permissions (rolle, permission) values
+  ('administrator',      'whatsapp.erfassen'),
+  ('geschaeftsfuehrung', 'whatsapp.erfassen'),
+  ('teamleiter',         'whatsapp.erfassen'),
+  ('einsatzplaner',      'whatsapp.erfassen'),
+  ('einsatzleiter',      'whatsapp.erfassen'),
+  ('administrator',      'whatsapp.validieren'),
+  ('geschaeftsfuehrung', 'whatsapp.validieren'),
+  ('teamleiter',         'whatsapp.validieren'),
+  ('einsatzleiter',      'whatsapp.validieren'),
+  ('administrator',      'whatsapp.select'),
+  ('geschaeftsfuehrung', 'whatsapp.select'),
+  ('teamleiter',         'whatsapp.select'),
+  ('einsatzplaner',      'whatsapp.select'),
+  ('einsatzleiter',      'whatsapp.select')
+on conflict do nothing;
+
+-- P2 — Erinnerungen : lecture Dispo (vue « qui n'a pas répondu » de
+-- l'Einsatzplaner, escalades Teamleiter). Écriture : système uniquement.
+insert into public.role_permissions (rolle, permission) values
+  ('administrator',      'erinnerungen.select'),
+  ('geschaeftsfuehrung', 'erinnerungen.select'),
+  ('teamleiter',         'erinnerungen.select'),
+  ('einsatzplaner',      'erinnerungen.select'),
+  ('einsatzleiter',      'erinnerungen.select')
+on conflict do nothing;
+
 -- ---------------------------------------------------------------------------
 -- 2) plan_spalten_rechte — droits d'écriture colonne par colonne (§3.2.3).
 --    Standard : Einsatzplaner/-leiter (et direction) → tout, y compris le
@@ -226,6 +256,8 @@ insert into public.app_config (key, value) values
   ('kraftstoff_preis_eur_l',         '2'),
   -- Tankbeleg : délai de rappel (rappels sans blocage, §5).
   ('tankbeleg_erinnerung_tage',      '3'),
+  -- P2 — intervalle entre deux stufen de relance (erinnerungen_verarbeiten).
+  ('erinnerung_stufen_intervall_h',  '12'),
   -- Pausenregel configurable (mêmes paliers que la v1).
   ('pausenregeln',                   '[{"ab_h":5,"pause_min":30},{"ab_h":9,"pause_min":45},{"ab_h":10,"pause_min":60}]'),
   -- Zuschläge (mêmes règles que ZUSCHLAG_DEF de la v1) — exploités en P7.
