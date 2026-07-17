@@ -66,3 +66,5 @@ Autres décisions actées :
 « tu doit trouver un endroit pour mettre egalement mon nom : pour dire que le logiciel a ete devellopé par Romuald Wilfrid Nya »
 
 « celui qui s occuppe du material doit avoir acces au wochenplannung parceque son travail ne commence que quand le EZP a planifier un material.. »
+
+« le materiel s ajoute par jour de baustelle meme si le baustelle s etend sur plusieurs jours le Einsatzleiter doit pouvoir planifier le materiel jour apres jour..pas de planification regroupée »
