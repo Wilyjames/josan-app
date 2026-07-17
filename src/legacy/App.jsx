@@ -186,7 +186,9 @@ function demoData(){
     // P4 : rapprochement Rechnung — 1 facture 1:1 à confirmer (Mannheim Rbf, A-2301)
     {nr:"26020",anr:"A-2301",von:null,bis:null,netto:2650,brutto:3153,eingB:3153,eingNetto:2650,offen:0,status:"bez.",kunde:"DB Netz",baustelle:"Mannheim Rbf",datum:iso2(heute),faellig:iso2(heute),jahr:heute.getFullYear(),blatt:"Demo"},
     // P4 : 1 Sammelrechnung multi-chantiers → file manuelle (Neustadt A-2314 + Wörth A-2318)
-    {nr:"26021",anr:"A-2314, A-2318",sammel:true,von:null,bis:null,netto:4100,brutto:4879,eingB:4879,eingNetto:4100,offen:0,status:"bez.",kunde:"InfraGo",baustelle:"Sammelrechnung Neustadt + Wörth",datum:iso2(heute),faellig:iso2(heute),jahr:heute.getFullYear(),blatt:"Demo"}]},
+    {nr:"26021",anr:"A-2314, A-2318",sammel:true,von:null,bis:null,netto:4100,brutto:4879,eingB:4879,eingNetto:4100,offen:0,status:"bez.",kunde:"InfraGo",baustelle:"Sammelrechnung Neustadt + Wörth",datum:iso2(heute),faellig:iso2(heute),jahr:heute.getFullYear(),blatt:"Demo"},
+    // P4 : 1 Rechnung mit LEISTUNGSZEITRAUM — vom LN-Manager per Einsatzzeitraum allen Baustellen der Woche zuzuordnen (Wortlaut §88)
+    {nr:"26030",anr:"A-2270, A-2280",sammel:true,von:isoDay(monday),bis:isoDay(new Date(monday.getTime()+6*86400000)),netto:5400,brutto:6426,eingB:6426,eingNetto:5400,offen:0,status:"bez.",kunde:"InfraGo",baustelle:"Rahmenrechnung KW (Leistungszeitraum)",datum:iso2(heute),faellig:iso2(heute),jahr:heute.getFullYear(),blatt:"Demo"}]},
    finanzen:{rechnungen:[{id:"dr1",nr:"M-77",anr:"A-2291",baustelle:"Kaiserslautern Hbf",betrag:850,datum:isoDay(heute),von:isoDay(monday),bis:isoDay(new Date(monday.getTime()+6*86400000)),bezahlt:false}],
     ausgaben:[{id:"da1",typ:"Miete/Lager",betrag:800,monatlich:true,notiz:"Halle Rodgau"},{id:"da2",typ:"Material",betrag:240,datum:isoDay(heute),notiz:"Sicherungsmittel"}],
     margeZiel:20,matpreise:{},reglinks:{},

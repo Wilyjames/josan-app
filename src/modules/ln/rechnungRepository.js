@@ -48,6 +48,28 @@ export const rechnungRepository = {
     return { zuordnung: neu, rec };
   },
 
+  /** Rechnung sur un LEISTUNGSZEITRAUM (Wortlaut §88) : la même Rechnungs-Nr
+   *  (reprise de l'Ausgangstabelle) est attribuée à TOUTES les Baustellen dont un
+   *  jour tombe dans [von,bis]. Le hook pose rechnr + RE sur chaque Baustelle
+   *  (updateWeek) ; ici on écrit l'audit de chaque Zuordnung + UN Verlauf
+   *  récapitulatif. Miroir KV du RPC rechnung_zeitraum_zuordnen. */
+  async zeitraumZuordnen({ keys = [], nr, betrag, von, bis, akteur, baustellen = [] }) {
+    if (!nr || !keys.length) return { zuordnung: await sGet(RECHNUNG_ZUORDNUNG_KEY, {}) };
+    const z = await sGet(RECHNUNG_ZUORDNUNG_KEY, {});
+    const neu = { ...(z || {}) };
+    const ts = new Date().toISOString();
+    for (const key of keys) {
+      neu[key] = { nr, betrag: betrag == null ? null : betrag, bestaetigt: true,
+        manuell: true, zeitraum: true, von: akteur || "LN-Management", ts };
+    }
+    await sSet(RECHNUNG_ZUORDNUNG_KEY, neu);
+    await logEreignis({ aktion: "rechnung_zeitraum_zugeordnet", akteur, ref: `zeitraum|${nr}`,
+      details: { nr, betrag, von: von || null, bis: bis || null,
+        anzahlBaustellen: baustellen.length, baustellen } });
+    invalidate();
+    return { zuordnung: neu };
+  },
+
   /** Annulation d'une Zuordnung (le hook retire rechnr + RE en parallèle). */
   async aufheben({ key, akteur, baustelle }) {
     const z = await sGet(RECHNUNG_ZUORDNUNG_KEY, {});

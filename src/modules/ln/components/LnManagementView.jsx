@@ -19,6 +19,7 @@ import { getFile, downloadDataUrl } from "../../../lib/files.js";
 import { LN_STATUS_META } from "../logic.js";
 import {
   ABLEHNUNG_GRUENDE, reZuordnungZiele, telHref, mailHref, verlaufMeta, grundLabel,
+  wochenTage, boxenImZeitraum, kaestenDerWoche, tankbelegeProKasten,
 } from "../management.js";
 import { useLnManagement } from "../hooks.js";
 import RechnungAbgleich from "./RechnungAbgleich.jsx";
@@ -73,8 +74,19 @@ export default function LnManagementView(props) {
   const [zeitraumZiel, setZeitraumZiel] = useState(null); // box.key ciblée
   const [mVon, setMVon] = useState(null);                 // jour von choisi (index)
   const [mBis, setMBis] = useState(null);                 // jour bis choisi (index)
+  // P4 : « Leistungszeitraum auf alle Baustellen anwenden » (multi-Baustelle).
+  const [alleZiel, setAlleZiel] = useState(null);         // box.key ciblée
+  const [aVon, setAVon] = useState(null);
+  const [aBis, setABis] = useState(null);
+  // P4 : réassignation d'une Baustellenbox à une autre box.
+  const [boxZuordZiel, setBoxZuordZiel] = useState(null); // box.key ciblée
+  const [boxZielKey, setBoxZielKey] = useState("");
+  const uploadBox = useRef(null);                          // box ciblée par l'upload
+  const fileInput = useRef(null);
   const geoeffnet = useRef(new Set());
   const [, bump] = useState(0);
+
+  const wTage = week ? wochenTage(week) : [];
 
   if (!week) return <div className="empty">{tt("Keine Woche vorhanden.")}</div>;
 
@@ -121,6 +133,35 @@ export default function LnManagementView(props) {
     await mgmt.boxManuellZuordnen(box, von, bis);
     setZeitraumZiel(null);
   };
+  // « Leistungszeitraum auf alle Baustellen anwenden » (Wortlaut §86).
+  const alleStart = (box) => { setAlleZiel(box.key); setAVon(box.vonD); setABis(box.bisD); };
+  const alleSenden = async () => {
+    const von = aVon, bis = aBis;
+    if (von == null || bis == null || von > bis) return toast && toast(tt("Bitte einen gültigen Zeitraum wählen"), "warn");
+    await mgmt.zeitraumAufAlleAnwenden(von, bis);
+    setAlleZiel(null);
+  };
+  // Réassignation d'une box à une autre Baustellenbox.
+  const boxZuordnenStart = (box) => {
+    const ziele = (boxen || []).filter((b) => b.zaehlt && b.key !== box.key);
+    setBoxZuordZiel(box.key); setBoxZielKey(ziele[0] ? ziele[0].key : "");
+  };
+  const boxZuordnenSenden = async (box) => {
+    const ziel = (boxen || []).find((b) => b.key === boxZielKey);
+    if (!ziel) return toast && toast(tt("Bitte ein Ziel wählen"), "warn");
+    await mgmt.boxNeuZuordnen(box, ziel);
+    setBoxZuordZiel(null);
+  };
+  // Source (c) : le LN-Manager uploade lui-même le LN de la box.
+  const lnUploadStart = (box) => { uploadBox.current = box; fileInput.current && fileInput.current.click(); };
+  const onFilePicked = async (ev) => {
+    const f = ev.target.files && ev.target.files[0];
+    ev.target.value = "";
+    const box = uploadBox.current;
+    if (!f || !box) return;
+    await mgmt.lnSelbstHochladen(box, f);
+    uploadBox.current = null;
+  };
 
   // -------------------- Carte d'un Baustellen-Tag --------------------
   const EintragCard = (e) => {
@@ -149,11 +190,13 @@ export default function LnManagementView(props) {
             : <span className="fns">{tt("Kein Sakra — ganzes Team")}: {e.team.join(", ") || "—"}</span>}
         </div>
 
-        {/* Ligne Ansprechpartner du Baustelle (Wortlaut : tel/mail cliquables) */}
+        {/* Ligne Ansprechpartner du Baustelle (Wortlaut §72 : tel/mail cliquables,
+            « Kontakt bei fehlendem LN ») */}
         {e.ap && (e.ap.name || e.ap.tel || e.ap.mail) &&
           <div className="ln-card-z ln-ap">
             👤 {tt("Ansprechpartner")}: <b>{e.ap.name || "—"}</b>
             <ContactActions tel={e.ap.tel} mail={e.ap.mail} />
+            {e.needsLn && <span className="fns"> · {tt("Kontakt bei fehlendem LN")}</span>}
           </div>}
 
         {/* Bandeau de rejet */}
@@ -272,6 +315,7 @@ export default function LnManagementView(props) {
           <div className="ln-card-z ln-ap">
             👤 {tt("Ansprechpartner")}: <b>{box.ap.name || "—"}</b>
             <ContactActions tel={box.ap.tel} mail={box.ap.mail} />
+            {box.needsLn && <span className="fns"> · {tt("Kontakt bei fehlendem LN")}</span>}
           </div>}
 
         {/* Statut par jour du Zeitraum */}
@@ -283,16 +327,51 @@ export default function LnManagementView(props) {
           })}
         </div>
 
-        {/* Vorschlag de Leistungszeitraum + 2 actions (Wortlaut) */}
+        {/* Vorschlag de Leistungszeitraum + actions (Wortlaut §74/§86) */}
         {box.needsLn &&
           <div className="ln-panel" style={{ borderColor: C.prim }}>
             <div className="ln-panel-t">🗓 {tt("Vorschlag Leistungszeitraum")}: <b>{zr}</b>{!einTag ? ` · ${box.anzahlTage} ${tt("Tage")}` : ""}</div>
-            <div className="fns">{tt("Ein LN je Baustellenbox über den ganzen Zeitraum. Vorschlag akzeptieren oder Zeitraum manuell anpassen.")}</div>
+            <div className="fns">{tt("Ein LN je Baustellenbox über den ganzen Zeitraum. Vorschlag akzeptieren, Zeitraum manuell anpassen — oder einen Leistungszeitraum auf ALLE Baustellen der Periode anwenden.")}</div>
             <div className="rowbtns no-print">
               <button className="btn-mini green" onClick={() => mgmt.boxAkzeptieren(box)}>✓ {tt("Vorschlag akzeptieren")}</button>
               <button className="btn-mini" onClick={() => zeitraumManuellStart(box)}>🗓 {tt("Manuell zuordnen")}</button>
+              <button className="btn-mini" onClick={() => alleStart(box)}>🗓 {tt("Zeitraum auf alle Baustellen")}</button>
+              <button className="linkbtn" onClick={() => lnUploadStart(box)}>🗂 {tt("LN selbst hochladen")}</button>
             </div>
           </div>}
+
+        {/* Panneau : Leistungszeitraum auf alle Baustellen anwenden (§86) */}
+        {alleZiel === box.key &&
+          (() => {
+            const von = aVon ?? box.vonD, bis = aBis ?? box.bisD;
+            const covered = boxenImZeitraum(boxen, von, bis);
+            return (
+              <div className="ln-panel" style={{ borderColor: C.prim }}>
+                <div className="ln-panel-t">🗓 {tt("Leistungszeitraum einstellen → auf alle Baustellen der Periode")}</div>
+                <div className="rowbtns">
+                  <label className="fns">{tt("Von")} <select className="inp" value={von} onChange={(ev) => setAVon(+ev.target.value)}>
+                    {wTage.map((t) => <option key={t.d} value={t.d}>{tt(DAYS_S[t.d])} {t.dd ? dateLabel(t.dd) : ""}</option>)}
+                  </select></label>
+                  <label className="fns">{tt("Bis")} <select className="inp" value={bis} onChange={(ev) => setABis(+ev.target.value)}>
+                    {wTage.map((t) => <option key={t.d} value={t.d}>{tt(DAYS_S[t.d])} {t.dd ? dateLabel(t.dd) : ""}</option>)}
+                  </select></label>
+                </div>
+                <div className="fns" style={{ margin: "4px 0" }}>
+                  {tt("Betroffene Baustellen")} ({covered.length}):
+                </div>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+                  {covered.length
+                    ? covered.map((c) => <span key={c.key} className={"wchip " + (c.vollGedeckt ? "green" : "amber")}>
+                        🛠 {c.title} · {c.gedeckteTage.length} {tt("Tage")}{!c.vollGedeckt ? " ⚠" : ""}</span>)
+                    : <span className="fns">{tt("Keine Baustelle in diesem Zeitraum")}</span>}
+                </div>
+                <div className="rowbtns no-print" style={{ marginTop: 6 }}>
+                  <button className="btn-mini green" disabled={!covered.length} onClick={alleSenden}>
+                    ✓ {tt("Auf alle anwenden")} ({covered.length})</button>
+                  <button className="linkbtn" onClick={() => setAlleZiel(null)}>{tt("Abbrechen")}</button>
+                </div>
+              </div>);
+          })()}
 
         {/* Panneau : Manuell zuordnen (édition période) */}
         {zeitraumZiel === box.key &&
@@ -311,11 +390,43 @@ export default function LnManagementView(props) {
               <button className="linkbtn" onClick={() => setZeitraumZiel(null)}>{tt("Abbrechen")}</button>
             </div>
           </div>}
+
+        {/* Box déjà zugeordnet : Prüfung « geprüft? » + réassignation (§86) */}
+        {!box.needsLn && box.zaehlt &&
+          <div className="ln-card-actions no-print">
+            <span className="wchip amber">{tt("geprüft?")}</span>
+            <span className="fns">{tt("Ist dieser LN der richtigen Baustelle zugeordnet?")}</span>
+            <button className="linkbtn" onClick={() => boxZuordnenStart(box)}>↔ {tt("Anderer Baustelle zuordnen")}</button>
+          </div>}
+
+        {/* Panneau : réassigner la box à une autre Baustellenbox */}
+        {boxZuordZiel === box.key &&
+          (() => {
+            const ziele = (boxen || []).filter((b) => b.zaehlt && b.key !== box.key);
+            return (
+              <div className="ln-panel">
+                <div className="ln-panel-t">↔ {tt("An welche Baustelle gehört dieser LN?")}</div>
+                {ziele.length
+                  ? <select className="inp" value={boxZielKey} onChange={(ev) => setBoxZielKey(ev.target.value)}>
+                      {ziele.map((z) => <option key={z.key} value={z.key}>
+                        {`${z.title} · ${z.von ? dateLabel(z.von) : ""}${z.bisD !== z.vonD ? "–" + (z.bis ? dateLabel(z.bis) : "") : ""}${!z.needsLn ? " ✓" : ""}`}
+                      </option>)}
+                    </select>
+                  : <div className="hint">{tt("Keine andere Baustelle in dieser Woche.")}</div>}
+                <div className="rowbtns">
+                  <button className="btn-mini" disabled={!ziele.length} onClick={() => boxZuordnenSenden(box)}>{tt("Verschieben")}</button>
+                  <button className="linkbtn" onClick={() => setBoxZuordZiel(null)}>{tt("Abbrechen")}</button>
+                </div>
+              </div>);
+          })()}
       </div>);
   };
 
   return (
     <div className="ln-mgmt">
+      {/* Input caché — upload direct d'un LN par le LN-Manager (source c, §92) */}
+      <input ref={fileInput} type="file" accept="image/*,application/pdf" style={{ display: "none" }} onChange={onFilePicked} />
+
       {/* KPI-Bandeau */}
       <div className="kpis">
         <Kpi l="Ohne LN" v={bilanz.ohneLn} c={bilanz.ohneLn ? C.red : C.green} />
@@ -332,6 +443,9 @@ export default function LnManagementView(props) {
           <button className={seg === "rechnung" ? "on" : ""} onClick={() => setSeg("rechnung")}>{tt("Rechnungen")}
             {(rgBilanz.vorschlag > 0 || rgBilanz.manuell > 0) &&
               <span className="seg-badge">{(rgBilanz.vorschlag || 0) + (rgBilanz.manuell || 0)}</span>}</button>
+          <button className={seg === "tankbelege" ? "on" : ""} onClick={() => setSeg("tankbelege")}>{tt("Tankbelege")}
+            {tankbelege.filter((b) => !b.zugeordnet).length > 0 &&
+              <span className="seg-badge">{tankbelege.filter((b) => !b.zugeordnet).length}</span>}</button>
           <button className={seg === "kanal" ? "on" : ""} onClick={() => setSeg("kanal")}>{tt("Sakra-Kanal")}</button>
           <button className={seg === "qualitaet" ? "on" : ""} onClick={() => setSeg("qualitaet")}>{tt("Sakra-Qualität")}</button>
           <button className={seg === "dateien" ? "on" : ""} onClick={() => setSeg("dateien")}>{tt("Dateien")}</button>
@@ -368,7 +482,11 @@ export default function LnManagementView(props) {
 
       {/* ---------- Rapprochement Rechnung (Vorschlag 1:1 + file manuelle) ---------- */}
       {seg === "rechnung" &&
-        <RechnungAbgleich mgmt={mgmt} rechnreg={rechnreg} toast={toast} />}
+        <RechnungAbgleich mgmt={mgmt} rechnreg={rechnreg} week={week} toast={toast} />}
+
+      {/* ---------- Tankbelege → Baustellenkasten (Wortlaut §94) ---------- */}
+      {seg === "tankbelege" &&
+        <TankbelegZuordnung mgmt={mgmt} kaesten={kaestenDerWoche(week)} tankbelege={tankbelege} toast={toast} />}
 
       {/* ---------- Canal groupe Sakras (Wortlaut §14) ---------- */}
       {seg === "kanal" &&
@@ -461,5 +579,108 @@ export default function LnManagementView(props) {
 
       {/* ---------- Vue classique v1 (inchangée, préservée) ---------- */}
       {seg === "klassisch" && klassisch}
+    </div>);
+}
+
+// ============================================================
+//  TankbelegZuordnung — le LN-Manager reçoit les Tankbelege (Wortlaut §12) et
+//  les attribue à un Baustellenkasten avec une note explicative. Plusieurs
+//  Tankbelege peuvent aller au MÊME Kasten (§94). Öffnen/löschen des fichiers.
+// ============================================================
+function TankbelegZuordnung({ mgmt, kaesten = [], tankbelege = [], toast }) {
+  const [pickFor, setPickFor] = useState(null);   // belegId ciblé
+  const [pickKey, setPickKey] = useState("");
+  const [note, setNote] = useState("");
+  const offen = tankbelege.filter((b) => !b.zugeordnet);
+  const proKasten = tankbelegeProKasten(tankbelege);
+  const kastenTitel = (key) => (kaesten.find((k) => k.key === key) || {}).title || "";
+
+  const start = (b) => { setPickFor(b.belegId); setPickKey(b.baustelleKey || (kaesten[0] ? kaesten[0].key : "")); setNote(b.note || ""); };
+  const senden = async (b) => {
+    if (!pickKey) return toast && toast(tt("Bitte einen Baustellenkasten wählen"), "warn");
+    await mgmt.tankbelegZuordnen(b, pickKey, kastenTitel(pickKey), note.trim());
+    setPickFor(null); setNote("");
+  };
+  const oeffnen = async (b) => {
+    const f = await getFile(b.dateiId);
+    if (!f) return toast && toast(tt("Datei nicht gefunden"), "err");
+    downloadDataUrl("Tankbeleg", f.data);
+  };
+  const eur = (v) => (v == null || v === "") ? "—" : (Math.round(+v) + " €");
+
+  const PickPanel = (b) => (pickFor !== b.belegId ? null :
+    <div className="ln-panel">
+      <div className="ln-panel-t">🛠 {tt("Tankbeleg einem Baustellenkasten zuordnen")}</div>
+      {kaesten.length
+        ? <select className="inp" value={pickKey} onChange={(ev) => setPickKey(ev.target.value)}>
+            {kaesten.map((k) => <option key={k.key} value={k.key}>{k.title}</option>)}
+          </select>
+        : <div className="hint">{tt("Keine Baustelle in dieser Woche.")}</div>}
+      <textarea className="inp" rows={2} placeholder={tt("Erklärende Notiz (z. B. „Diesel Materialfahrt Lager → Baustelle“)")}
+        value={note} onChange={(ev) => setNote(ev.target.value)} />
+      <div className="rowbtns">
+        <button className="btn-mini" disabled={!kaesten.length} onClick={() => senden(b)}>{tt("Zuordnen")}</button>
+        <button className="linkbtn" onClick={() => setPickFor(null)}>{tt("Abbrechen")}</button>
+      </div>
+    </div>);
+
+  const Row = (b) => (
+    <div className="ln-card">
+      <div className="ln-card-h">
+        <b className="ln-card-t">⛽ {b.maName}</b>
+        <span className="wchip blue">Beleg {eur(b.belegBetrag)}</span>
+        <span className="grow" />
+        {b.zugeordnet
+          ? <span className="wchip green">🛠 {b.baustelle}</span>
+          : <span className="wchip amber">{tt("ohne Kasten")}</span>}
+      </div>
+      {b.fahrt && <div className="ln-card-g">{b.fahrt}</div>}
+      {b.zugeordnet && b.note && <div className="ln-card-z">📝 „{b.note}“</div>}
+      <div className="ln-card-actions no-print">
+        <button className="btn-mini" onClick={() => start(b)}>{b.zugeordnet ? "✎ " + tt("Zuordnung ändern") : "🛠 " + tt("Baustellenkasten zuordnen")}</button>
+        {b.zugeordnet && <button className="linkbtn del" onClick={() => mgmt.tankbelegAufheben(b)}>✕ {tt("Zuordnung aufheben")}</button>}
+        <button className="linkbtn" onClick={() => oeffnen(b)}>⬇ {tt("öffnen")}</button>
+        <button className="linkbtn del" onClick={() => mgmt.tankbelegDateiLoeschen(b)}>🗑 {tt("Datei löschen")}</button>
+      </div>
+      {PickPanel(b)}
+    </div>);
+
+  return (
+    <div className="ln-mgmt">
+      <div className="kpis">
+        <Kpi l="Tankbelege gesamt" v={tankbelege.length} c={C.prim} />
+        <Kpi l="Ohne Kasten" v={offen.length} c={offen.length ? C.amber : C.green} />
+        <Kpi l="Baustellenkästen belegt" v={proKasten.length} c={C.blue} />
+      </div>
+
+      <Sec n="⛽" t="TANKBELEGE OHNE KASTEN — ZUORDNEN"
+        sub="Vom Kraftstoff übergebene Tankbelege. Jeder Tankbeleg wird einem Baustellenkasten zugeordnet — mit erklärender Notiz. Mehrere Tankbelege dürfen zum selben Kasten gehören.">
+        {offen.length
+          ? offen.map((b) => Row(b))
+          : <div className="okrow">✓ <span>{tt("Alle Tankbelege sind einem Baustellenkasten zugeordnet.")}</span></div>}
+      </Sec>
+
+      {proKasten.length > 0 &&
+        <Sec n="🛠" t={`TANKBELEGE PRO BAUSTELLENKASTEN (${proKasten.length})`}
+          sub="Mehrere Tankbelege je Baustellenkasten — mit Notiz. Bearbeiten oder Zuordnung aufheben jederzeit möglich.">
+          {proKasten.map((g) => (
+            <div key={g.key} className="ln-card">
+              <div className="ln-card-h">
+                <b className="ln-card-t">🛠 {g.baustelle}</b>
+                <span className="grow" />
+                <span className="wchip green">{g.belege.length} {tt("Tankbelege")}</span>
+              </div>
+              {g.belege.map((b) => (
+                <div key={b.belegId} className="drow">
+                  <span className="b w150">⛽ {b.maName}</span>
+                  <span>{eur(b.belegBetrag)}</span>
+                  <span className="grow fns">{b.note ? "📝 „" + b.note + "“" : b.fahrt || ""}</span>
+                  <button className="linkbtn" onClick={() => start(b)}>✎ {tt("ändern")}</button>
+                  <button className="linkbtn" onClick={() => oeffnen(b)}>⬇ {tt("öffnen")}</button>
+                  <button className="linkbtn del" onClick={() => mgmt.tankbelegAufheben(b)}>✕ {tt("aufheben")}</button>
+                </div>))}
+              {g.belege.map((b) => <div key={b.belegId + "-p"}>{PickPanel(b)}</div>)}
+            </div>))}
+        </Sec>}
     </div>);
 }

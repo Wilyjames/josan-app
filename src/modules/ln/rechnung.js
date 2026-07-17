@@ -174,6 +174,32 @@ export function rechnungAbgleich(week, rechnreg, zuordnung = {}) {
   return { eintraege, bilanz };
 }
 
+// ------------------------------------------------------------
+//  Rechnung sur un LEISTUNGSZEITRAUM (Wortlaut §88 : « si le Rechnung a un
+//  Leistungszeitraum il doit pouvoir saisir le einsatzzeitraum et l attribuer a
+//  un baustelle..ainsi le baustelle innerhalb ce leistungszeitraum recevrons
+//  tous ce Rechnungsnummer »). Miroir KV du RPC rechnung_zeitraum_zuordnen.
+// ------------------------------------------------------------
+/** Baustellen (Kästen) dont un jour zählend tombe dans [vonD,bisD] — elles
+ *  reçoivent toutes la Rechnungs-Nr saisie pour le Leistungszeitraum. */
+export function baustellenImZeitraum(week, vonD, bisD) {
+  const lo = Math.min(vonD, bisD), hi = Math.max(vonD, bisD);
+  return baustellenDerWoche(week)
+    .map((o) => ({ ...o, gedeckteTage: (o.tage || []).filter((d) => d >= lo && d <= hi) }))
+    .filter((o) => o.gedeckteTage.length > 0);
+}
+
+/** Lignes sélectionnables de l'Ausgangstabelle (registre Rechnungsausgang) — la
+ *  Rechnungs-Nr est TOUJOURS reprise d'ici, jamais saisie à la main (Wortlaut
+ *  §90). Storno exclus. Triées Nr décroissante (les plus récentes d'abord). */
+export function ausgangNummern(rechnreg) {
+  const rows = (rechnreg && rechnreg.rows) || [];
+  return rows
+    .filter((r) => r && r.nr != null && String(r.nr).trim() !== "" && !istStorno(r))
+    .slice()
+    .sort((a, b) => String(b.nr).localeCompare(String(a.nr), undefined, { numeric: true }));
+}
+
 /** Sous-listes prêtes à afficher (ordre : à traiter d'abord). */
 export const vorschlagListe = (eintraege) => (eintraege || []).filter((e) => e.klasse === "vorschlag");
 export const manuellListe   = (eintraege) => (eintraege || []).filter((e) => e.klasse === "manuell");

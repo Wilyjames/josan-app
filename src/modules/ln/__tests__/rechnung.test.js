@@ -8,6 +8,7 @@ import {
   istStorno, istGutschrift, rowAnrs, istSammelZeile,
   baustellenDerWoche, rechnungAbgleich,
   vorschlagListe, manuellListe, zugeordnetListe, offenListe,
+  baustellenImZeitraum, ausgangNummern,
 } from "../rechnung.js";
 
 // --- Fabrique de semaine ---------------------------------------------------
@@ -145,5 +146,32 @@ describe("rechnungAbgleich — classement", () => {
     const week = mkWeek([mkBlock("K", { 0: { a: "A-1" } })]);
     const { eintraege } = rechnungAbgleich(week, { stand: "", rows: [] }, {});
     expect(eintraege[0].klasse).toBe("offen");
+  });
+});
+
+describe("Rechnung per Leistungszeitraum — baustellenImZeitraum / ausgangNummern (§88)", () => {
+  it("baustellenImZeitraum = Baustellen dont un jour tombe dans [von,bis]", () => {
+    const week = mkWeek([
+      mkBlock("Mo-Baustelle", { 0: { a: "A-1" } }),
+      mkBlock("Mi-Baustelle", { 2: { a: "A-2" } }),
+      mkBlock("Fr-Baustelle", { 4: { a: "A-3" } }),
+    ]);
+    const cov = baustellenImZeitraum(week, 0, 2);
+    expect(cov.map((o) => o.title).sort()).toEqual(["Mi-Baustelle", "Mo-Baustelle"]);
+    expect(cov.some((o) => o.title === "Fr-Baustelle")).toBe(false);
+    expect(cov.find((o) => o.title === "Mi-Baustelle").gedeckteTage).toEqual([2]);
+  });
+  it("baustellenImZeitraum exclut les jours stornierten (non zählenden)", () => {
+    const week = mkWeek([mkBlock("Storno", { 1: { a: "A-9", st: "Storniert" } })]);
+    expect(baustellenImZeitraum(week, 0, 6)).toHaveLength(0);
+  });
+  it("ausgangNummern = lignes du registre sélectionnables (Storno exclu), Nr décroissante", () => {
+    const reg = { stand: "x", rows: [
+      row({ nr: "26001", anr: "A-1" }),
+      row({ nr: "26030", anr: "A-2" }),
+      row({ nr: "26011", anr: "A-3", status: "Storniert" }),
+    ] };
+    const nums = ausgangNummern(reg);
+    expect(nums.map((r) => r.nr)).toEqual(["26030", "26001"]); // Storno exclu, tri desc
   });
 });

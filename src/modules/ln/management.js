@@ -294,6 +294,66 @@ export function lnBaustellenboxen(week, lnState = {}, sd = null) {
 export const boxenArbeitsliste = (boxen) =>
   (boxen || []).filter((e) => e.zaehlt && (e.needsLn || e.needsRe));
 
+// ------------------------------------------------------------
+//  Leistungszeitraum sur PLUSIEURS Baustellen (Wortlaut §86 : « il doit aussi
+//  pouvoir einstellen le leistungzeitraum de ce LN et cela sera attribuer a tout
+//  les chantier de ce LN »). Un LN peut couvrir plusieurs Baustellen sur sa
+//  période : einstellen von→bis attribue le LN à TOUTES les Baustellen dont un
+//  jour zählend tombe dans [von,bis]. Miroir KV du RPC ln_zeitraum_zuordnen.
+// ------------------------------------------------------------
+/** Jours actifs de la semaine (union de tous les blocs), triés, avec date —
+ *  domaine des sélecteurs von/bis d'un Leistungszeitraum couvrant la semaine. */
+export function wochenTage(week) {
+  if (!week || !week.blocks) return [];
+  const set = new Set();
+  week.blocks.forEach((b) => {
+    for (let d = 0; d < 7; d++) {
+      const D = (b.days && b.days[d]) || {};
+      if (D.uhrzeit || D.kunde || D.anr) set.add(d);
+    }
+  });
+  return [...set].sort((a, b) => a - b).map((d) => ({ d, dd: dayDate(week.monday, d) }));
+}
+
+/** Baustellenboxen couvertes par un Leistungszeitraum [vonD,bisD] : celles qui
+ *  ont au moins un jour zählend dans la période. Chaque box porte `gedeckteTage`
+ *  (ses jours zählenden dans la période) et `vollGedeckt` (tous ses jours
+ *  zählenden y sont). Base de « attribuer à tous les chantiers du LN ». */
+export function boxenImZeitraum(boxen, vonD, bisD) {
+  const lo = Math.min(vonD, bisD), hi = Math.max(vonD, bisD);
+  return (boxen || [])
+    .filter((box) => box.zaehlt)
+    .map((box) => {
+      const gedeckteTage = (box.zaehlendTage || []).filter((d) => d >= lo && d <= hi);
+      return { ...box, gedeckteTage, vollGedeckt: gedeckteTage.length === (box.zaehlendTage || []).length };
+    })
+    .filter((box) => box.gedeckteTage.length > 0);
+}
+
+// ------------------------------------------------------------
+//  Baustellenkästen de la semaine — TOUS les blocs avec du contenu (zählend ou
+//  non). Sert de cible d'attribution pour les Tankbelege (Wortlaut : « le
+//  tankbeleg doit aussi etre attribuer a un baustelleksten »).
+// ------------------------------------------------------------
+export function kaestenDerWoche(week) {
+  if (!week || !week.blocks) return [];
+  const out = [];
+  week.blocks.forEach((b, bi) => {
+    const tage = [];
+    for (let d = 0; d < 7; d++) {
+      const D = (b.days && b.days[d]) || {};
+      if (D.uhrzeit || D.kunde || D.anr) tage.push(d);
+    }
+    if (!tage.length) return;
+    out.push({
+      key: `${week.tag}|${bi}`, bi,
+      title: (b.titles && b.titles.find(Boolean)) || "Baustelle " + (bi + 1),
+      tage, von: dayDate(week.monday, tage[0]), bis: dayDate(week.monday, tage[tage.length - 1]),
+    });
+  });
+  return out;
+}
+
 /** Compteurs par box pour le bandeau (parallèle à mgmtBilanz, mais par box). */
 export function boxenBilanz(boxen) {
   const z = { gesamt: 0, ohneLn: 0, ohneRe: 0, komplett: 0 };
@@ -361,8 +421,9 @@ export function sakraQualitaet(data, lnState = {}) {
 //  recu par le LN management […] bearbeiten les fichier recu et pouvoir les
 //  löschen »). Vue à partir du sidecar Kraftstoff (state:fuelreq, P3).
 // ------------------------------------------------------------
-export function tankbelegDateien(fuelreq, sd = null) {
+export function tankbelegDateien(fuelreq, sd = null, zuordnung = {}) {
   const S = fuelreq || {};
+  const Z = zuordnung || {};
   const belege = Array.isArray(S.belege) ? S.belege : [];
   const txById = new Map((S.transaktionen || []).map((t) => [t.id, t]));
   const anfById = new Map((S.anfragen || []).map((a) => [a.id, a]));
@@ -372,14 +433,35 @@ export function tankbelegDateien(fuelreq, sd = null) {
       const tx = txById.get(b.transaktionId) || null;
       const anf = tx ? anfById.get(tx.anfrageId) || null : null;
       const m = anf && sd && anf.maId ? (sd.mitarbeiter || []).find((x) => x.id === anf.maId) : null;
+      const z = Z[b.id] || null; // Zuordnung à un Baustellenkasten (+ note)
       return {
         belegId: b.id, dateiId: b.dateiId,
         maName: (m && m.name) || (anf && anf.name) || (anf && anf.maId) || "—",
         belegBetrag: b.belegBetrag, betragGesendet: b.betragGesendet,
         status: b.status || "eingereicht", createdAt: b.createdAt || "",
+        fahrt: (anf && (anf.zielAdresse || anf.besonderheitGrund)) || "",
+        // Attribution à un Baustellenkasten (Wortlaut §94 : plusieurs Tankbelege
+        // → un même Kasten, avec une note explicative).
+        baustelleKey: z ? z.baustelleKey || null : null,
+        baustelle: z ? z.baustelle || "" : "",
+        note: z ? z.note || "" : "",
+        zugeordnet: !!(z && z.baustelleKey),
       };
     })
     .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+}
+
+/** Regroupe les Tankbelege attribués par Baustellenkasten (plusieurs par Kasten
+ *  → Wortlaut). Renvoie [{ key, baustelle, belege:[...] }] triés. */
+export function tankbelegeProKasten(dateien) {
+  const map = new Map();
+  for (const d of dateien || []) {
+    if (!d.baustelleKey) continue;
+    const g = map.get(d.baustelleKey) || { key: d.baustelleKey, baustelle: d.baustelle, belege: [] };
+    g.belege.push(d);
+    map.set(d.baustelleKey, g);
+  }
+  return [...map.values()].sort((a, b) => String(a.baustelle).localeCompare(String(b.baustelle)));
 }
 
 // ------------------------------------------------------------
@@ -391,6 +473,7 @@ export const VERLAUF_LABEL = {
   ln_neu_zugeordnet: { label: "LN neu zugeordnet", ic: "↔", farbe: "blue" },
   ln_zeitraum_akzeptiert: { label: "LN-Zeitraum akzeptiert (Vorschlag)", ic: "✓", farbe: "green" },
   ln_zeitraum_manuell:    { label: "LN-Zeitraum manuell zugeordnet", ic: "🗓", farbe: "blue" },
+  ln_zeitraum_alle:  { label: "LN-Zeitraum auf alle Baustellen angewendet", ic: "🗓", farbe: "green" },
   ln_erhalten:       { label: "LN als erhalten markiert", ic: "📱", farbe: "green" },
   ln_hochgeladen:    { label: "LN vom LN-Management hochgeladen", ic: "🗂", farbe: "blue" },
   re_gesetzt:        { label: "RE gesetzt", ic: "€", farbe: "green" },
@@ -398,7 +481,10 @@ export const VERLAUF_LABEL = {
   datei_geloescht:   { label: "Datei gelöscht", ic: "🗑", farbe: "amber" },
   rechnung_zugeordnet:          { label: "Rechnung bestätigt", ic: "€", farbe: "green" },
   rechnung_manuell_zugeordnet:  { label: "Rechnung manuell zugeordnet", ic: "€", farbe: "blue" },
+  rechnung_zeitraum_zugeordnet: { label: "Rechnung per Leistungszeitraum zugeordnet", ic: "€", farbe: "green" },
   rechnung_zuordnung_aufgehoben:{ label: "Rechnungs-Zuordnung aufgehoben", ic: "€", farbe: "amber" },
+  tankbeleg_zugeordnet:  { label: "Tankbeleg einem Baustellenkasten zugeordnet", ic: "⛽", farbe: "blue" },
+  tankbeleg_aufgehoben:  { label: "Tankbeleg-Zuordnung aufgehoben", ic: "⛽", farbe: "amber" },
 };
 export const verlaufMeta = (aktion) =>
   VERLAUF_LABEL[aktion] || { label: aktion || "Aktion", ic: "•", farbe: "slate" };

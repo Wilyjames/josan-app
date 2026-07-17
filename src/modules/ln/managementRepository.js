@@ -17,9 +17,11 @@
 import { sGet, sSet, DEMO } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
 import { LN_KEY } from "./repository.js";
-import { grundLabel, boxKey } from "./management.js";
+import { grundLabel, boxKey, kaestenDerWoche } from "./management.js";
 
 export const EVENTLOG_KEY = "state:eventlog";       // Verlauf global (§2.9)
+export const TANKBELEG_ZUORDNUNG_KEY = "state:tankbelegzuordnung"; // Beleg → Baustellenkasten (+ note)
+export const TANKBELEG_ZUORDNUNG_QK = ["ln", "tankbelegzuordnung"];
 export const LN_ESKALATION_SCHWELLE = 2;            // seuil escalade (décision actée, app_config)
 const EVENTLOG_MAX = 500;                           // borne de rétention KV
 
@@ -209,6 +211,44 @@ export const lnManagementRepository = {
     return { ln, rec };
   },
 
+  /** P4-Korr — Leistungszeitraum sur PLUSIEURS Baustellen (Wortlaut §86 :
+   *  einstellen le Zeitraum → attribué à TOUS les chantiers de la période). Le
+   *  hook a déjà coché le haken LN sur les jours couverts de chaque box (via
+   *  updateWeek) ; ici on persiste EN UNE PASSE les box recs des boxes
+   *  entièrement couvertes (confirmation manuelle) + le Verlauf. Miroir KV du
+   *  RPC ln_zeitraum_zuordnen. */
+  async zeitraumAlleZuordnen({ tag, von, bis, boxRecs = [], baustellen = [], anzahlTage = 0, akteur }) {
+    const ln = await sGet(LN_KEY, {});
+    const neu = { ...ln };
+    for (const { key, rec } of boxRecs) neu[key] = rec;
+    await sSet(LN_KEY, neu);
+    await logEreignis({ aktion: "ln_zeitraum_alle", akteur, ref: `${tag}|zeitraum`,
+      details: { von: von || null, bis: bis || null, anzahlBaustellen: baustellen.length,
+        baustellen, anzahlTage } });
+    return { ln: neu };
+  },
+
+  /** P4-Korr — réassignation d'un LN de Baustellenbox à une AUTRE Baustellenbox
+   *  (Wortlaut §86 : « sil est deja assigné … reassigner a un nouveau
+   *  chantier »). Le hook décoche l'ancienne box et coche la nouvelle (updateWeek) ;
+   *  ici on déplace le box rec et journalise. */
+  async boxNeuZuordnen({ vonBoxKey, zielBoxKey, rec, akteur, vonBaustelle, zielBaustelle }) {
+    if (vonBoxKey === zielBoxKey) return { ln: await sGet(LN_KEY, {}), unveraendert: true };
+    const ln = await sGet(LN_KEY, {});
+    const neu = { ...ln };
+    const moved = {
+      ...(rec || {}), typ: "manuell", bestaetigt: true,
+      umgehaengtVon: vonBoxKey, umgehaengtVonBaustelle: vonBaustelle || "",
+      umgehaengtAm: new Date().toISOString(), akteur: akteur || "LN-Management",
+    };
+    delete neu[vonBoxKey];
+    neu[zielBoxKey] = moved;
+    await sSet(LN_KEY, neu);
+    await logEreignis({ aktion: "ln_neu_zugeordnet", akteur, ref: zielBoxKey,
+      details: { vonKey: vonBoxKey, zielKey: zielBoxKey, vonBaustelle, zielBaustelle, art: "box" } });
+    return { ln: neu, rec: moved };
+  },
+
   /** Source (c) — le LN-Manager uploade LUI-MÊME un LN (Wortlaut : « soit le LN
    *  manager peut lui meme l upload et le zuordnen a un chantier selon le
    *  einsatzzeitraum »). Crée un rec quelle='ln_manager' à la clé cible (jour ou
@@ -259,6 +299,37 @@ export const lnManagementRepository = {
     if (dateiId) { try { await sSet("file:" + dateiId, null); } catch { /* déjà libéré */ } }
     await logEreignis({ aktion: "datei_geloescht", akteur, ref: belegId, details: { art: "tankbeleg" } });
     return { ok: true };
+  },
+
+  // ---- Tankbeleg → Baustellenkasten (+ note explicative), sidecar KV ----
+  /** Map des attributions de Tankbelege : belegId → { baustelleKey, baustelle, note }. */
+  async tankbelegZuordnungList() { return sGet(TANKBELEG_ZUORDNUNG_KEY, {}); },
+
+  /** Attribue un Tankbeleg reçu à un Baustellenkasten avec une note explicative
+   *  (Wortlaut §94 : plusieurs Tankbelege → un même Kasten). Ré-appel =
+   *  réattribution (note mise à jour). Miroir KV du RPC tankbeleg_baustelle_zuordnen. */
+  async tankbelegZuordnen({ belegId, baustelleKey, baustelle, note, akteur }) {
+    if (!belegId || !baustelleKey) return { zuordnung: await sGet(TANKBELEG_ZUORDNUNG_KEY, {}) };
+    const z = await sGet(TANKBELEG_ZUORDNUNG_KEY, {});
+    const rec = { baustelleKey, baustelle: baustelle || "", note: note || "",
+      von: akteur || "LN-Management", ts: new Date().toISOString() };
+    const neu = { ...(z || {}), [belegId]: rec };
+    await sSet(TANKBELEG_ZUORDNUNG_KEY, neu);
+    await logEreignis({ aktion: "tankbeleg_zugeordnet", akteur, ref: belegId,
+      details: { baustelle, note, art: "tankbeleg" } });
+    try { queryClient.invalidateQueries({ queryKey: TANKBELEG_ZUORDNUNG_QK }); } catch { /* hors React */ }
+    return { zuordnung: neu, rec };
+  },
+
+  /** Annule l'attribution d'un Tankbeleg à un Baustellenkasten. */
+  async tankbelegAufheben({ belegId, akteur, baustelle }) {
+    const z = await sGet(TANKBELEG_ZUORDNUNG_KEY, {});
+    const neu = { ...(z || {}) };
+    delete neu[belegId];
+    await sSet(TANKBELEG_ZUORDNUNG_KEY, neu);
+    await logEreignis({ aktion: "tankbeleg_aufgehoben", akteur, ref: belegId, details: { baustelle, art: "tankbeleg" } });
+    try { queryClient.invalidateQueries({ queryKey: TANKBELEG_ZUORDNUNG_QK }); } catch { /* hors React */ }
+    return { zuordnung: neu };
   },
 
   logEreignis, verlaufListe,
@@ -330,10 +401,75 @@ export function seedeDemoLnManagement(weeks, basis = {}) {
 
   // Verlauf de démo (une seule fois) — « qui a fait quoi ».
   seedVerlaufEinmal();
+  // Tankbelege : 2 Tankbelege sur un MÊME Baustellenkasten, chacun avec une note.
+  seedTankbelegDemoEinmal(week);
 
   sSet(LN_KEY, merged);
   try { queryClient.invalidateQueries({ queryKey: ["ln"] }); } catch { /* hors React */ }
   return merged;
+}
+
+// ------------------------------------------------------------
+//  Seed DÉMO Tankbelege → Baustellenkasten (Wortlaut §94 : plusieurs Tankbelege
+//  sur un même Kasten, chacun avec une note explicative). Non destructif : ajoute
+//  un 2ᵉ Tankbeleg avec fichier au sidecar Kraftstoff (state:fuelreq) — sans
+//  toucher les scénarios existants — et attribue les DEUX au 1er Kasten de la
+//  semaine dans state:tankbelegzuordnung. Idempotent (clé de garde).
+// ------------------------------------------------------------
+const FUELREQ_KEY_LN = "state:fuelreq";
+const DEMO_TB_PNG = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==";
+async function seedTankbelegDemoEinmal(week) {
+  try {
+    const S = await sGet(FUELREQ_KEY_LN, null);
+    if (!S) return; // Kraftstoff pas encore seedé
+    // Kasten cible = 1er Baustellenkasten de la semaine courante.
+    const kaesten = kaestenDerWoche(week);
+    const kasten = kaesten[0] || null;
+    if (!kasten) return;
+
+    // Ajoute un 2ᵉ Tankbeleg AVEC fichier (self-contained : anfrage terminale
+    // 'beleg_erhalten' → n'affecte pas la file « eingereicht » du Kraftstoff).
+    const belege = Array.isArray(S.belege) ? S.belege : [];
+    if (!belege.some((b) => b.id === "kfb-demo-ln7")) {
+      await sSet("file:kfd-demo-ln7", { name: "tankbeleg_material.png", type: "image/png", data: DEMO_TB_PNG });
+      const a7 = { id: "kfa-demo-ln7", maId: "franck-nami", name: "Franck Nami",
+        schichtId: null, schichtInfo: null, besonderheit: true,
+        besonderheitGrund: "Diesel für Materialtransport zur Baustelle",
+        fahrzeugId: "fz-corsa", fahrzeugTyp: "auto",
+        startAdresse: "Lager Rodgau", zielAdresse: kasten.title, hinRueck: true, umwege: [],
+        kmEinfach: 44.2, kmBerechnet: 88.4, betragVorschlag: 26.5, betragFreigegeben: 27,
+        status: "beleg_erhalten", bearbeitungNotiz: "Materialfahrt — freigegeben (Demo)",
+        createdAt: new Date(Date.now() - 20 * 3600000).toISOString(), clientRequestId: "demo-kf-ln7" };
+      const tx7 = { id: "kft-demo-ln7", anfrageId: a7.id, betrag: 27, gesendetAm: new Date(Date.now() - 19 * 3600000).toISOString() };
+      const b7 = { id: "kfb-demo-ln7", transaktionId: tx7.id, dateiId: "kfd-demo-ln7",
+        belegBetrag: 26.9, betragGesendet: 27, ocrBetrag: 26.9, ocrStatus: "vorschlag",
+        status: "eingereicht", erinnerungsStufe: 0,
+        createdAt: new Date(Date.now() - 18 * 3600000).toISOString(), verbuchtDifferenz: 0 };
+      await sSet(FUELREQ_KEY_LN, {
+        ...S,
+        anfragen: [...(S.anfragen || []), a7],
+        transaktionen: [...(S.transaktionen || []), tx7],
+        belege: [...belege, b7],
+      });
+    }
+
+    // Attribue kfb-demo-6 (Teddy) ET kfb-demo-ln7 (Franck) au MÊME Kasten,
+    // chacun avec une note explicative (idempotent : merge par belegId).
+    const z = await sGet(TANKBELEG_ZUORDNUNG_KEY, {});
+    if (!(z && z["kfb-demo-ln7"])) {
+      const ts = new Date().toISOString();
+      await sSet(TANKBELEG_ZUORDNUNG_KEY, {
+        ...(z || {}),
+        "kfb-demo-6": { baustelleKey: kasten.key, baustelle: kasten.title,
+          note: "Ersatzteilfahrt Sicherungstechnik — dem Chantier zugeordnet.", von: "LN-Management", ts },
+        "kfb-demo-ln7": { baustelleKey: kasten.key, baustelle: kasten.title,
+          note: "Materialtransport Lager → Baustelle — selber Chantier.", von: "LN-Management", ts },
+      });
+    }
+    try { queryClient.invalidateQueries({ queryKey: TANKBELEG_ZUORDNUNG_QK }); } catch { /* hors React */ }
+    try { queryClient.invalidateQueries({ queryKey: ["kraftstoff"] }); } catch { /* hors React */ }
+    try { queryClient.invalidateQueries({ queryKey: ["ln", "fuelreq"] }); } catch { /* hors React */ }
+  } catch (e) { console.warn("[ln-mgmt] seed tankbeleg", e); }
 }
 
 async function seedVerlaufEinmal() {

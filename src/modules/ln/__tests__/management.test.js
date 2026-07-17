@@ -10,8 +10,11 @@ import {
   lnManagementListe, arbeitsliste, pruefliste, mgmtBilanz, reZuordnungZiele,
   sakraQualitaet, tankbelegDateien,
   lnBaustellenboxen, boxenArbeitsliste, boxenBilanz, boxKey,
+  wochenTage, boxenImZeitraum, kaestenDerWoche, tankbelegeProKasten,
 } from "../management.js";
-import { seedeDemoLnManagement, lnManagementRepository } from "../managementRepository.js";
+import { seedeDemoLnManagement, lnManagementRepository, TANKBELEG_ZUORDNUNG_KEY } from "../managementRepository.js";
+import { rechnungRepository, RECHNUNG_ZUORDNUNG_KEY } from "../rechnungRepository.js";
+import { sGet } from "../../../lib/storage.js";
 import { quelleVon } from "../logic.js";
 
 const mkPers = () => ({ perDay: Array(7).fill(null).map(() => ({ funktion: "", gemeldet: "", abgerechnet: "", auto: "" })) });
@@ -189,6 +192,99 @@ describe("P4-Korr — lnBaustellenboxen (1 LN par Baustellenbox sur un Leistungs
     expect(kl.lnStatus).toBe("akzeptiert");
     expect(kl.needsLn).toBe(false);
     expect(kl.zuordnungTyp).toBe("manuell");
+  });
+});
+
+describe("Leistungszeitraum multi-Baustelle — wochenTage / boxenImZeitraum / kaestenDerWoche", () => {
+  const week = mkWeek();
+  it("wochenTage = union triée des jours actifs de tous les blocs (contenu, même storniert)", () => {
+    const wt = wochenTage(week);
+    // Mo+Di Kaiserslautern, Mi Homburg (a du contenu même storniert), Do Speyer
+    expect(wt.map((t) => t.d)).toEqual([0, 1, 2, 3]);
+  });
+  it("boxenImZeitraum(0,1) = seule Kaiserslautern, entièrement couverte", () => {
+    const boxen = lnBaustellenboxen(week, lnState, sd);
+    const cov = boxenImZeitraum(boxen, 0, 1);
+    expect(cov.map((b) => b.title)).toEqual(["Kaiserslautern Hbf"]);
+    expect(cov[0].gedeckteTage).toEqual([0, 1]);
+    expect(cov[0].vollGedeckt).toBe(true);
+  });
+  it("boxenImZeitraum(0,3) couvre Kaiserslautern + Speyer (storniert Homburg exclu)", () => {
+    const boxen = lnBaustellenboxen(week, lnState, sd);
+    const cov = boxenImZeitraum(boxen, 0, 3);
+    expect(cov.map((b) => b.title).sort()).toEqual(["Kaiserslautern Hbf", "Speyer Bf"]);
+    expect(cov.some((b) => b.title === "Homburg")).toBe(false);
+  });
+  it("boxenImZeitraum partiel : bornes qui ne couvrent qu'un jour de la box", () => {
+    const boxen = lnBaustellenboxen(week, lnState, sd);
+    const cov = boxenImZeitraum(boxen, 1, 1); // seul Di → Kaiserslautern partiellement couvert
+    const kl = cov.find((b) => b.title === "Kaiserslautern Hbf");
+    expect(kl.gedeckteTage).toEqual([1]);
+    expect(kl.vollGedeckt).toBe(false);
+  });
+  it("kaestenDerWoche = tous les blocs avec contenu (Homburg inclus)", () => {
+    const k = kaestenDerWoche(week);
+    expect(k.map((x) => x.title)).toEqual(["Kaiserslautern Hbf", "Homburg", "Speyer Bf"]);
+    expect(k[0].key).toBe(`${TAG}|0`);
+  });
+});
+
+describe("tankbelegDateien + Zuordnung au Baustellenkasten (§94)", () => {
+  const fuelreq = {
+    belege: [
+      { id: "b1", transaktionId: "t1", dateiId: "d1", belegBetrag: 40, betragGesendet: 50, status: "eingereicht", createdAt: "2026-07-15" },
+      { id: "b2", transaktionId: "t2", dateiId: "d2", belegBetrag: 30, betragGesendet: 30, status: "eingereicht", createdAt: "2026-07-16" },
+    ],
+    transaktionen: [{ id: "t1", anfrageId: "a1" }, { id: "t2", anfrageId: "a2" }],
+    anfragen: [{ id: "a1", maId: "ben", zielAdresse: "Kaiserslautern" }, { id: "a2", maId: "ben" }],
+  };
+  it("attache baustelle/note depuis la map de zuordnung ; zugeordnet=true", () => {
+    const z = { b1: { baustelleKey: `${TAG}|0`, baustelle: "Kaiserslautern Hbf", note: "Materialfahrt" } };
+    const dl = tankbelegDateien(fuelreq, sd, z);
+    const t1 = dl.find((d) => d.belegId === "b1");
+    expect(t1.zugeordnet).toBe(true);
+    expect(t1.baustelle).toBe("Kaiserslautern Hbf");
+    expect(t1.note).toBe("Materialfahrt");
+    expect(t1.fahrt).toBe("Kaiserslautern"); // zielAdresse de l'anfrage
+    const t2 = dl.find((d) => d.belegId === "b2");
+    expect(t2.zugeordnet).toBe(false);
+  });
+  it("tankbelegeProKasten regroupe plusieurs Tankbelege sur un même Kasten", () => {
+    const z = {
+      b1: { baustelleKey: `${TAG}|0`, baustelle: "Kaiserslautern Hbf", note: "n1" },
+      b2: { baustelleKey: `${TAG}|0`, baustelle: "Kaiserslautern Hbf", note: "n2" },
+    };
+    const dl = tankbelegDateien(fuelreq, sd, z);
+    const groups = tankbelegeProKasten(dl);
+    expect(groups).toHaveLength(1);
+    expect(groups[0].belege).toHaveLength(2); // 2 Tankbelege sur le même chantier
+  });
+});
+
+describe("lnManagementRepository.tankbelegZuordnen — Tankbeleg → Kasten (+ note)", () => {
+  it("écrit la map, attribue baustelle + note, aufheben supprime", async () => {
+    setDemo(true);
+    await lnManagementRepository.tankbelegZuordnen({ belegId: "bx", baustelleKey: `${TAG}|1`, baustelle: "Homburg", note: "Diesel", akteur: "LN-Management" });
+    let z = await sGet(TANKBELEG_ZUORDNUNG_KEY, {});
+    expect(z.bx.baustelle).toBe("Homburg");
+    expect(z.bx.note).toBe("Diesel");
+    await lnManagementRepository.tankbelegAufheben({ belegId: "bx", akteur: "LN-Management" });
+    z = await sGet(TANKBELEG_ZUORDNUNG_KEY, {});
+    expect(z.bx).toBeUndefined();
+  });
+});
+
+describe("rechnungRepository.zeitraumZuordnen — Nr à toutes les Baustellen du Zeitraum (§88)", () => {
+  it("écrit un audit zeitraum:true par Baustelle + est idempotent au merge", async () => {
+    setDemo(true);
+    const keys = [`${TAG}|0`, `${TAG}|2`];
+    await rechnungRepository.zeitraumZuordnen({ keys, nr: "26030", betrag: 5400, von: "2026-07-13", bis: "2026-07-19",
+      baustellen: ["Kaiserslautern Hbf", "Speyer Bf"], akteur: "LN-Management" });
+    const z = await sGet(RECHNUNG_ZUORDNUNG_KEY, {});
+    expect(z[`${TAG}|0`].nr).toBe("26030");
+    expect(z[`${TAG}|0`].zeitraum).toBe(true);
+    expect(z[`${TAG}|2`].nr).toBe("26030");
+    expect(z[`${TAG}|2`].manuell).toBe(true);
   });
 });
 

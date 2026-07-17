@@ -10,7 +10,10 @@ import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { C } from "../../../styles.js";
 import { clean } from "../../../lib/format.js";
-import { manuellGrundLabel, vorschlagListe, manuellListe, zugeordnetListe, offenListe } from "../rechnung.js";
+import { DAYS_S, dateLabel } from "../../../lib/dates.js";
+import { manuellGrundLabel, vorschlagListe, manuellListe, zugeordnetListe, offenListe,
+  ausgangNummern, baustellenImZeitraum } from "../rechnung.js";
+import { wochenTage } from "../management.js";
 
 function Sec({ n, t, sub, children }) {
   return (
@@ -27,17 +30,24 @@ function Kpi({ l, v, c }) {
 }
 const eur = (v) => (v == null || v === "") ? "—" : (Math.round(+v) + " €");
 
-export default function RechnungAbgleich({ mgmt, rechnreg, toast }) {
-  const { rechnung, rechnungBestaetigen, rechnungManuellZuordnen, rechnungAufheben } = mgmt;
+export default function RechnungAbgleich({ mgmt, rechnreg, week, toast }) {
+  const { rechnung, rechnungBestaetigen, rechnungManuellZuordnen, rechnungAufheben, rechnungZeitraumZuordnen } = mgmt;
   const { eintraege, bilanz } = rechnung || { eintraege: [], bilanz: {} };
   const [pickFor, setPickFor] = useState(null); // key ciblée pour la sélection manuelle
   const [pickNr, setPickNr] = useState("");
+  // Rechnung per Leistungszeitraum (§88) : Nr aus Ausgang + von/bis über die Woche.
+  const [zrOffen, setZrOffen] = useState(false);
+  const [zrNr, setZrNr] = useState("");
+  const [zrVon, setZrVon] = useState(null);
+  const [zrBis, setZrBis] = useState(null);
 
   const alleRows = ((rechnreg && rechnreg.rows) || []);
   const vorschlaege = vorschlagListe(eintraege);
   const manuelle = manuellListe(eintraege);
   const zugeordnet = zugeordnetListe(eintraege);
   const offen = offenListe(eintraege);
+  const wTage = week ? wochenTage(week) : [];
+  const ausgang = ausgangNummern(rechnreg);
 
   const startPick = (e) => {
     setPickFor(e.key);
@@ -49,6 +59,13 @@ export default function RechnungAbgleich({ mgmt, rechnreg, toast }) {
     const row = alleRows.find((r) => clean(r.nr) === clean(pickNr));
     await rechnungManuellZuordnen(e, clean(pickNr), row ? row.eingNetto : null);
     setPickFor(null); setPickNr("");
+  };
+  const sendZeitraum = async () => {
+    if (!zrNr) return toast && toast(tt("Bitte eine Rechnung aus dem Ausgang wählen"), "warn");
+    if (zrVon == null || zrBis == null) return toast && toast(tt("Bitte einen Zeitraum wählen"), "warn");
+    const row = alleRows.find((r) => clean(r.nr) === clean(zrNr));
+    await rechnungZeitraumZuordnen(clean(zrNr), row ? row.eingNetto : null, zrVon, zrBis);
+    setZrOffen(false); setZrNr("");
   };
 
   // Sélecteur : d'abord les candidats de la Baustelle, puis tout le registre.
@@ -75,6 +92,50 @@ export default function RechnungAbgleich({ mgmt, rechnreg, toast }) {
         <Kpi l="Manuell (Storno/Sammel)" v={bilanz.manuell || 0} c={bilanz.manuell ? C.amber : C.green} />
         <Kpi l="Ohne Rechnung" v={bilanz.offen || 0} c={bilanz.offen ? C.amber : C.green} />
       </div>
+
+      {/* ---------- Rechnung per Leistungszeitraum → alle Baustellen (§88) ---------- */}
+      <Sec n="🗓" t="RECHNUNG PER LEISTUNGSZEITRAUM ZUORDNEN"
+        sub="Trägt eine Rechnung einen Leistungszeitraum, wird die Rechnungs-Nr. (immer aus der Ausgangstabelle, nie von Hand) allen Baustellen zugeordnet, deren Tag in [von–bis] fällt. Jede erhält dieselbe Nr. + RE-Haken.">
+        {!zrOffen
+          ? <div className="rg-actions no-print">
+              <button className="btn-mini" onClick={() => { setZrOffen(true); setZrNr(ausgang[0] ? clean(ausgang[0].nr) : ""); setZrVon(wTage[0] ? wTage[0].d : null); setZrBis(wTage.length ? wTage[wTage.length - 1].d : null); }}>
+                🗓 {tt("Leistungszeitraum zuordnen …")}</button>
+            </div>
+          : (() => {
+              const covered = (zrVon != null && zrBis != null) ? baustellenImZeitraum(week, zrVon, zrBis) : [];
+              return (
+                <div className="ln-panel" style={{ borderColor: C.prim }}>
+                  <div className="ln-panel-t">🗓 {tt("Rechnung aus dem Ausgang + Zeitraum wählen")}</div>
+                  {ausgang.length
+                    ? <select className="inp" value={zrNr} onChange={(ev) => setZrNr(ev.target.value)}>
+                        <option value="">{tt("— Rechnungs-Nr. aus dem Ausgang —")}</option>
+                        {ausgang.map((r) => <option key={r.nr} value={clean(r.nr)}>
+                          {`Nr. ${r.nr} · ${eur(r.eingNetto)} · ${r.kunde || "—"}${r.baustelle ? " · " + r.baustelle : ""}`}
+                        </option>)}
+                      </select>
+                    : <div className="hint">{tt("Kein Rechnungsausgang geladen — Tab „Daten“ → Register hochladen.")}</div>}
+                  <div className="rowbtns">
+                    <label className="fns">{tt("Von")} <select className="inp" value={zrVon ?? ""} onChange={(ev) => setZrVon(+ev.target.value)}>
+                      {wTage.map((t) => <option key={t.d} value={t.d}>{tt(DAYS_S[t.d])} {t.dd ? dateLabel(t.dd) : ""}</option>)}
+                    </select></label>
+                    <label className="fns">{tt("Bis")} <select className="inp" value={zrBis ?? ""} onChange={(ev) => setZrBis(+ev.target.value)}>
+                      {wTage.map((t) => <option key={t.d} value={t.d}>{tt(DAYS_S[t.d])} {t.dd ? dateLabel(t.dd) : ""}</option>)}
+                    </select></label>
+                  </div>
+                  <div className="fns" style={{ margin: "4px 0" }}>{tt("Betroffene Baustellen")} ({covered.length}):</div>
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+                    {covered.length
+                      ? covered.map((c) => <span key={c.key} className="wchip blue">🏗 {c.title} · {c.gedeckteTage.length} {tt("Tage")}</span>)
+                      : <span className="fns">{tt("Keine Baustelle in diesem Zeitraum")}</span>}
+                  </div>
+                  <div className="rowbtns no-print" style={{ marginTop: 6 }}>
+                    <button className="btn-mini green" disabled={!zrNr || !covered.length} onClick={sendZeitraum}>
+                      ✓ {tt("Nr. allen zuordnen")} ({covered.length})</button>
+                    <button className="linkbtn" onClick={() => setZrOffen(false)}>{tt("Abbrechen")}</button>
+                  </div>
+                </div>);
+            })()}
+      </Sec>
 
       {/* ---------- Vorschläge 1:1 à confirmer ---------- */}
       <Sec n="€" t={`AUTOMATISCHE VORSCHLÄGE 1:1 — BESTÄTIGEN (${vorschlaege.length})`}
