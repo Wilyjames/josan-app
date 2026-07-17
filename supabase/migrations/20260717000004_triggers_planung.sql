@@ -364,3 +364,28 @@ end $$;
 
 create trigger trg_60_presence_konflikt after insert or update on public.presence
   for each row execute function public.presence_genehmigt_pruefen();
+
+-- ---------------------------------------------------------------------------
+-- 8) checkins : les valeurs d'un check-in CLIENT sont posées par le serveur
+--    (am = now(), quelle = 'app', created_by = auth.uid()) — un Mitarbeiter ne
+--    peut pas antidater son « je suis sur place » (l'écart am vs schichten.von
+--    alimente le critère puenktlichkeit de la notation, §2.6). Les écritures
+--    serveur (service_role / migration, jwt_rolle() null) gardent leurs
+--    valeurs : rejeu d'historique possible.
+-- ---------------------------------------------------------------------------
+create function public.checkin_basis()
+returns trigger
+language plpgsql
+security definer set search_path = public, pg_temp
+as $$
+begin
+  if public.jwt_rolle() is not null then
+    new.am := now();
+    new.quelle := 'app';
+    new.created_by := auth.uid();
+  end if;
+  return new;
+end $$;
+
+create trigger trg_05_basis before insert on public.checkins
+  for each row execute function public.checkin_basis();

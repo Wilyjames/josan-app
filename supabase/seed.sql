@@ -176,7 +176,9 @@ on conflict do nothing;
 --    localisation du matériel SEULEMENT ; LN-Manager → ln/re ; Kraftstoff →
 --    mit_auto + fahrzeug_id ; Fuhrpark → fahrzeug_id ; Mitarbeiter → famille
 --    « status » de SA Zuweisung (bestätigen/ablehnen — la RLS le limite à ses
---    propres lignes). Les spalten ln/re s'appliqueront aux tables LN/RE (P4).
+--    propres lignes), PAS la famille « bestaetigung_meta » (deadline_am,
+--    quelle, whatsapp_validiert_von : réservée aux profils Dispo).
+--    Les spalten ln/re s'appliqueront aux tables LN/RE (P4).
 -- ---------------------------------------------------------------------------
 insert into public.plan_spalten_rechte (rolle, spalte, darf_schreiben)
 select r.rolle, s.spalte, true
@@ -190,7 +192,8 @@ from (values
 cross join (values
   ('datum'), ('uhrzeit'), ('baustelle'), ('typ'), ('status'), ('kritisch'),
   ('notiz'), ('funktion'), ('mitarbeiter'), ('material'), ('material_status'),
-  ('material_standort'), ('ln'), ('re'), ('mit_auto'), ('fahrzeug_id')
+  ('material_standort'), ('ln'), ('re'), ('mit_auto'), ('fahrzeug_id'),
+  ('bestaetigung_meta')
 ) as s (spalte)
 on conflict do nothing;
 

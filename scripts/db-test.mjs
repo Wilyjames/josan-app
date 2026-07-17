@@ -543,9 +543,26 @@ await erwarteAffected(
 );
 await erwarteFehler("MA ne change PAS sa funktion", `update public.zuweisungen set funktion = 'Chef' where id = '${Z1}'`, [], "funktion");
 await erwarteFehler("MA ne coche PAS mit_auto lui-même", `update public.zuweisungen set mit_auto = false where id = '${Z1}'`, [], "mit_auto");
+await erwarteFehler("MA ne repousse PAS sa deadline (famille bestaetigung_meta)", `update public.zuweisungen set deadline_am = now() + interval '90 days' where id = '${Z1}'`, [], "bestaetigung_meta");
+await erwarteFehler("MA ne se « valide » pas un retour WhatsApp", `update public.zuweisungen set quelle = 'whatsapp', whatsapp_validiert_von = '${U.ma1}' where id = '${Z1}'`, [], "bestaetigung_meta");
+await erwarteFehler("MA ne forge PAS verbucht_min (colonne technique)", `update public.zuweisungen set verbucht_min = 99999 where id = '${Z1}'`, [], "Technische Spalten");
+await erwarteFehler("MA ne forge PAS aktuelle_schicht_version (colonne technique)", `update public.zuweisungen set aktuelle_schicht_version = 999, bestaetigte_version = 999 where id = '${Z1}'`, [], "Technische Spalten");
 await alsServer();
 await erwarte("re-Bestätigung MA comptée avec les horaires courants (07:05–16:00 = 505)", aggMin(M1, "2026-07-20"), [], 505);
 await erwarte("total M1 après toute la séquence = 1615", aggTotal(M1), [], 1615);
+
+// — einsatzplaner : métadonnées de Bestätigung OUI, colonnes techniques NON —
+await als("einsatzplaner", U.planer);
+await erwarteAffected("einsatzplaner repousse une deadline (bestaetigung_meta)", `update public.zuweisungen set deadline_am = now() + interval '2 days' where id = $1`, [Z1], 1);
+await erwarteFehler("PERSONNE ne force la version d'un Schicht (technique)", `update public.schichten set version = 99 where id = '${S1}'`, [], "Technische Spalten");
+await erwarteFehler("… ni son source_key", `update public.schichten set source_key = 'plan:forge' where id = '${S1}'`, [], "Technische Spalten");
+
+// — chemin dual du repository (§6) : fiches minimales & catalogue à la volée —
+await erwarteAffected("einsatzplaner crée une fiche minimale quelle='migration'", `insert into public.mitarbeiter (name, quelle, migration_status, source_key) values ('Neu Ausdemplan', 'migration', 'review', 'ma:neu-ausdemplan')`, [], 1);
+await erwarteFehler("… mais pas de fiche régulière (réservé mitarbeiter.write)", `insert into public.mitarbeiter (name) values ('Regulaer')`, [], "row-level security");
+await erwarteAffected("einsatzplaner crée une entrée de catalogue (material.planen)", `insert into public.material_katalog (name) values ('Schrankenzaun')`, [], 1);
+await erwarteAffected("… mais ne gère pas le catalogue (min_bestand : 0 ligne)", `update public.material_katalog set min_bestand = 5 where name = 'Schrankenzaun'`, [], 0);
+await alsServer();
 
 // ===========================================================================
 // G. RLS : visibilité par rôle
@@ -594,7 +611,10 @@ await erwarte(`MA ne voit que ses Zuweisungen + celles de ses équipes (${erwZwM
 await erwarte(`MA voit les collègues de SES Schichten uniquement (${erwKollegenZw})`, `select count(*) from public.zuweisungen where mitarbeiter_id <> $1`, [M1], erwKollegenZw);
 await erwarte(`MA ne voit que SES Schichten (${erwSchichtenM1}/${totS})`, `select count(*) from public.schichten`, [], erwSchichtenM1);
 await erwarte(`MA ne voit que SES Baustellen (${erwBaustellenM1}/${totB})`, `select count(*) from public.baustellen`, [], erwBaustellenM1);
-await erwarte(`MA voit sa fiche + ses collègues (${erwMitarbeiterM1})`, `select count(*) from public.mitarbeiter`, [], erwMitarbeiterM1);
+await erwarte("MA ne voit que SA fiche complète (table mitarbeiter)", `select count(*) from public.mitarbeiter`, [], 1);
+await erwarte(`MA voit ses contacts d'équipe via team_kontakte (${erwMitarbeiterM1})`, `select count(*) from public.team_kontakte`, [], erwMitarbeiterM1);
+await erwarteFehler("team_kontakte n'expose pas la note (§3.3)", `select zuverlaessigkeit from public.team_kontakte`, [], "does not exist");
+await erwarteFehler("team_kontakte n'expose pas l'adresse privée", `select start_adresse from public.team_kontakte`, [], "does not exist");
 await erwarte(`MA ne voit que SES presences (${erwPresenceM1}/${totP})`, `select count(*) from public.presence`, [], erwPresenceM1);
 await erwarte("MA ne voit que SON urlaub_konto", `select count(*) from public.urlaub_konto`, [], 1);
 await erwarteFehler("MA ne lit pas agg_ma_stunden (§3.4 : jamais d'accès direct aux agg)", `select count(*) from public.agg_ma_stunden`, [], "permission denied");
@@ -611,6 +631,9 @@ await erwarteFehler("MA ne s'auto-genehmigt pas (RLS)", `insert into public.pres
 await erwarteFehler("MA ne dépose pas de presence pour un autre (RLS)", `insert into public.presence (mitarbeiter_id, typ, von, bis) values ('${M2}', 'krank', date '2026-09-01', date '2026-09-02')`, [], "row-level security");
 await erwarteAffected("MA fait son check-in sur SA Zuweisung", `insert into public.checkins (zuweisung_id, created_by) values ($1, $2)`, [Z1, U.ma1], 1);
 await erwarteFehler("MA ne pointe pas pour un collègue (RLS)", `insert into public.checkins (zuweisung_id) values ('${ZD}')`, [], "row-level security");
+await erwarte("check-in horodaté par le serveur (am = maintenant)", `select am > now() - interval '1 minute' from public.checkins where zuweisung_id = $1`, [Z1], "true");
+await erwarteAffected("MA tente d'antidater un check-in (Z3)", `insert into public.checkins (zuweisung_id, am) values ($1, timestamptz '2020-01-01 07:00+00')`, [Z3], 1);
+await erwarte("… l'antidatage est écrasé côté serveur (puenktlichkeit fiable)", `select am > now() - interval '1 minute' from public.checkins where zuweisung_id = $1`, [Z3], "true");
 
 // — einsatzplaner : lit TOUT le planning, mais ni Verlauf ni agrégats —
 await alsServer();

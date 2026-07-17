@@ -16,9 +16,10 @@
 //    'tables' → lit/écrit les tables P1 (baustellen/schichten/zuweisungen/
 //               material_bewegungen) via supabase-js.
 //
-//  Flag : localStorage 'v2:read_from', sinon app_config('read_from_planung')
-//  (lu une fois, best-effort), sinon 'kv'. En mode DÉMO : toujours 'kv'
-//  (= l'implémentation mémoire actuelle, aucune requête réseau).
+//  Flag : localStorage 'v2:read_from', sinon app_config 'read_from' (objet
+//  par domaine, PLAN-V2 §6 — clé 'planung', lu une fois, best-effort),
+//  sinon 'kv'. En mode DÉMO : toujours 'kv' (= l'implémentation mémoire
+//  actuelle, aucune requête réseau).
 // ============================================================
 import { sGet, sSet, DEMO } from "../../lib/storage.js";
 import { packWeek, unpackWeek, emptyBlock } from "../../lib/woche.js";
@@ -49,9 +50,11 @@ function ladeAppConfigFlag() {
   (async () => {
     try {
       const supabase = await sb();
+      // Clé unique 'read_from' = objet par domaine (§6), seedée par seed.sql :
+      // { "planung": "kv" | "dual" | "tables", ... }.
       const { data } = await supabase
-        .from("app_config").select("value").eq("key", "read_from_planung").maybeSingle();
-      const v = data && data.value;
+        .from("app_config").select("value").eq("key", "read_from").maybeSingle();
+      const v = data && data.value && data.value.planung;
       if (BACKENDS.includes(v)) appConfigFlag = v;
     } catch { /* app_config absente ou RLS : on reste sur 'kv' */ }
   })();
@@ -283,10 +286,13 @@ async function writeWeekTables(week) {
     (mas || []).forEach((m) => maId.set(m.name, m.id));
     const fehlend = namen.filter((n) => !maId.has(n));
     if (fehlend.length) {
+      // INSERT simple (pas d'upsert DO UPDATE : les rôles planificateurs n'ont
+      // que la policy INSERT scoped quelle='migration' — un conflit source_key
+      // résiduel remonte dans le journal de réconciliation, c'est voulu).
       const { data: neu, error: e5 } = await supabase.from("mitarbeiter")
-        .upsert(fehlend.map((n) => ({ name: n, quelle: "migration",
-          migration_status: "review", source_key: "ma:" + slug(n) })),
-          { onConflict: "source_key" }).select("id,name");
+        .insert(fehlend.map((n) => ({ name: n, quelle: "migration",
+          migration_status: "review", source_key: "ma:" + slug(n) })))
+        .select("id,name");
       wurf(e5, "mitarbeiter (anlegen)");
       (neu || []).forEach((m) => maId.set(m.name, m.id));
     }
@@ -318,10 +324,20 @@ async function writeWeekTables(week) {
   const { error: e8 } = await supabase.from("material_bewegungen").delete().in("schicht_id", ids);
   wurf(e8, "material_bewegungen (purge)");
   if (matNamen.length) {
+    // Catalogue : select puis insert des manquants (pas d'upsert DO UPDATE —
+    // les planificateurs n'ont que l'INSERT via material.planen, le catalogue
+    // lui-même appartient à la Materialwirtschaft).
     const { data: kat, error: e9 } = await supabase.from("material_katalog")
-      .upsert(matNamen.map((n) => ({ name: n })), { onConflict: "name" }).select("id,name");
+      .select("id,name").in("name", matNamen);
     wurf(e9, "material_katalog");
     const katId = new Map((kat || []).map((k) => [k.name, k.id]));
+    const katFehlend = matNamen.filter((n) => !katId.has(n));
+    if (katFehlend.length) {
+      const { data: neuKat, error: e9b } = await supabase.from("material_katalog")
+        .insert(katFehlend.map((n) => ({ name: n }))).select("id,name");
+      wurf(e9b, "material_katalog (anlegen)");
+      (neuKat || []).forEach((k) => katId.set(k.name, k.id));
+    }
     const bewRows = rows.schichten.flatMap((s) => s._material.map((m) => ({
       material_id: katId.get(m.name), schicht_id: schichtIds.get(s.source_key),
       baustelle_id: bstId.get(s.baustelle_source_key),

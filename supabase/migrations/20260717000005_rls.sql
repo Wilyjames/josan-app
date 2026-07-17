@@ -147,6 +147,36 @@ begin
     return new;
   end if;
 
+  -- Colonnes TECHNIQUES : réservées aux triggers et au serveur (service_role /
+  -- scripts de migration, jwt_rolle() null). AUCUN rôle applicatif ne les
+  -- modifie directement — sinon un client pourrait forger la version d'un
+  -- Schicht (règle verte) ou corrompre la mémoire d'agrégat verbucht_*
+  -- (le retrait au prochain delta utiliserait des valeurs falsifiées).
+  if tg_table_name = 'schichten' then
+    if new.version       is distinct from old.version
+       or new.source_key is distinct from old.source_key
+       or new.created_by is distinct from old.created_by
+       or new.created_at is distinct from old.created_at then
+      raise exception 'Technische Spalten von »schichten« sind für Clients gesperrt'
+        using errcode = '42501';
+    end if;
+  elsif tg_table_name = 'zuweisungen' then
+    if new.aktuelle_schicht_version is distinct from old.aktuelle_schicht_version
+       or new.verbucht_tag is distinct from old.verbucht_tag
+       or new.verbucht_min is distinct from old.verbucht_min
+       or new.created_by   is distinct from old.created_by
+       or new.created_at   is distinct from old.created_at then
+      raise exception 'Technische Spalten von »zuweisungen« sind für Clients gesperrt'
+        using errcode = '42501';
+    end if;
+  elsif tg_table_name = 'material_bewegungen' then
+    if new.created_by    is distinct from old.created_by
+       or new.created_at is distinct from old.created_at then
+      raise exception 'Technische Spalten von »material_bewegungen« sind für Clients gesperrt'
+        using errcode = '42501';
+    end if;
+  end if;
+
   if tg_table_name = 'schichten' then
     perform public.spalte_pruefen(v_rolle, 'datum',     new.datum        is distinct from old.datum);
     perform public.spalte_pruefen(v_rolle, 'uhrzeit',   new.von          is distinct from old.von);
@@ -164,9 +194,12 @@ begin
     perform public.spalte_pruefen(v_rolle, 'status',      new.status                 is distinct from old.status);
     perform public.spalte_pruefen(v_rolle, 'status',      new.bestaetigte_version    is distinct from old.bestaetigte_version);
     perform public.spalte_pruefen(v_rolle, 'status',      new.antwort_am             is distinct from old.antwort_am);
-    perform public.spalte_pruefen(v_rolle, 'status',      new.deadline_am            is distinct from old.deadline_am);
-    perform public.spalte_pruefen(v_rolle, 'status',      new.quelle                 is distinct from old.quelle);
-    perform public.spalte_pruefen(v_rolle, 'status',      new.whatsapp_validiert_von is distinct from old.whatsapp_validiert_von);
+    -- Métadonnées de Bestätigung : réservées aux profils Dispo — le MA (famille
+    -- « status » seulement) ne repousse pas sa deadline et ne se « valide »
+    -- pas lui-même un retour WhatsApp.
+    perform public.spalte_pruefen(v_rolle, 'bestaetigung_meta', new.deadline_am            is distinct from old.deadline_am);
+    perform public.spalte_pruefen(v_rolle, 'bestaetigung_meta', new.quelle                 is distinct from old.quelle);
+    perform public.spalte_pruefen(v_rolle, 'bestaetigung_meta', new.whatsapp_validiert_von is distinct from old.whatsapp_validiert_von);
     perform public.spalte_pruefen(v_rolle, 'mit_auto',    new.mit_auto    is distinct from old.mit_auto);
     perform public.spalte_pruefen(v_rolle, 'fahrzeug_id', new.fahrzeug_id is distinct from old.fahrzeug_id);
 
@@ -244,21 +277,51 @@ create policy plan_spalten_rechte_schreiben on public.plan_spalten_rechte
   using ((select public.authorize('rechte.write')))
   with check ((select public.authorize('rechte.write')));
 
--- mitarbeiter : profils Dispo (mitarbeiter.select) + sa propre fiche +
--- les collègues de ses Schichten (fiche équipe §4.2). Écriture Verwaltung/Admin/GF.
--- NOTE §3.3 : la restriction de zuverlaessigkeit à Dispo/direction se fera par
--- des vues dédiées (le front v2 n'expose pas encore ces tables).
+-- mitarbeiter : profils Dispo (mitarbeiter.select) + sa propre fiche.
+-- Les COLLÈGUES d'un Schicht passent par la vue team_kontakte (ci-dessous) :
+-- la ligne complète expose start_adresse/geo/zuverlaessigkeit/migration_status,
+-- interdits au MA par §3.3 (notes invisibles au MA) et inutiles à la fiche
+-- équipe. NOTE §3.3 : la restriction de zuverlaessigkeit aux seuls profils
+-- Dispo/direction (colonne par colonne) se fera par les vues stats/mitarbeiter
+-- de P5 — la colonne reste vide (null) jusqu'à P5.
 create policy mitarbeiter_select on public.mitarbeiter
   for select to authenticated
   using (
     (select public.authorize('mitarbeiter.select'))
     or id = (select public.eigene_mitarbeiter_id())
-    or public.ist_kollege(id)
   );
 create policy mitarbeiter_schreiben on public.mitarbeiter
   for all to authenticated
   using ((select public.authorize('mitarbeiter.write')))
   with check ((select public.authorize('mitarbeiter.write')));
+-- Fiches minimales à la volée (double-écriture du repository planung, §6) :
+-- les rôles qui construisent le planning créent des fiches quelle='migration'
+-- marquées 'review' (écran de fusion des doublons en P5) — rien d'autre.
+create policy mitarbeiter_migration_insert on public.mitarbeiter
+  for insert to authenticated
+  with check (
+    (select public.authorize('plan.anlegen'))
+    and quelle = 'migration'
+    and migration_status = 'review'
+  );
+
+-- team_kontakte : la fiche ÉQUIPE du Mitarbeiter (§4.2 ContactActions) —
+-- uniquement les colonnes de contact, pour soi-même + les collègues de ses
+-- Schichten (les profils Dispo y voient tout le monde). Vue « definer »
+-- (owner = postgres, la RLS de mitarbeiter ne s'applique pas au propriétaire) :
+-- le filtre WHERE est la sécurité, security_barrier empêche les fuites par
+-- pushdown de fonctions.
+create view public.team_kontakte
+with (security_barrier = true) as
+select m.id, m.name, m.tel, m.email, m.funktionen, m.aktiv
+from public.mitarbeiter m
+where m.deleted_at is null
+  and (
+    m.id = public.eigene_mitarbeiter_id()
+    or public.ist_kollege(m.id)
+    or public.authorize('mitarbeiter.select')
+  );
+grant select on public.team_kontakte to authenticated;
 
 -- baustellen / ansprechpartner : lecture Dispo (plan.select) + MA planifié dessus.
 create policy baustellen_select on public.baustellen
@@ -403,6 +466,13 @@ create policy material_katalog_schreiben on public.material_katalog
   for all to authenticated
   using ((select public.authorize('material.katalog.write')))
   with check ((select public.authorize('material.katalog.write')));
+-- Les planificateurs (material.planen) créent des entrées de catalogue à la
+-- volée quand un nom de matériel du plan v1 n'existe pas encore (double-
+-- écriture §6) ; la gestion du catalogue (min_bestand, einheit, désactivation)
+-- reste à la Materialwirtschaft.
+create policy material_katalog_planen_insert on public.material_katalog
+  for insert to authenticated
+  with check ((select public.authorize('material.planen')));
 
 create policy material_bestand_select on public.material_bestand
   for select to authenticated using ((select public.authorize('material.select')));
