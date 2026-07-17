@@ -278,10 +278,15 @@ begin
          and new.bestaetigte_version = new.aktuelle_schicht_version
          and public.schicht_zaehlt(s.status);
 
-  -- a) Retirer l'ancienne comptabilisation si la Zuweisung cesse d'être verte
-  --    ou change de Mitarbeiter.
+  -- a) Retirer l'ancienne comptabilisation si la Zuweisung cesse d'être verte,
+  --    change de Mitarbeiter OU de Schicht (Tausch §2.2 : le jour et les
+  --    minutes comptabilisés doivent toujours être ceux du Schicht COURANT —
+  --    sans cette condition, une Zuweisung restée verte après déplacement
+  --    garderait ses heures sur l'ancienne date).
   if tg_op = 'UPDATE' and old.verbucht_tag is not null
-     and (not v_gruen or new.mitarbeiter_id is distinct from old.mitarbeiter_id) then
+     and (not v_gruen
+          or new.mitarbeiter_id is distinct from old.mitarbeiter_id
+          or new.schicht_id is distinct from old.schicht_id) then
     perform public.agg_ma_stunden_delta(old.mitarbeiter_id, old.verbucht_tag, -old.verbucht_min, -1);
     new.verbucht_tag := null;
     new.verbucht_min := null;

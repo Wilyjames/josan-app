@@ -1,0 +1,655 @@
+// =============================================================================
+// scripts/db-test.mjs — P1 : tests d'invariants de la base (PGlite, sans Docker)
+// =============================================================================
+// Lancement :  npm run test:db   (= node scripts/db-test.mjs)
+//
+// Monte un Postgres WASM en mémoire (@electric-sql/pglite), applique
+// baseline + migrations + seed, puis vérifie les invariants du socle P1
+// (PLAN-V2.md §2.2, §2.9, §3) avec des assertions comptées :
+//
+//   A. version++ : seule une modification MATÉRIELLE (datum/uhrzeit/baustelle)
+//      incrémente la version du Schicht ; synchronisation vers zuweisungen.
+//   B. règle verte : bestaetigt @ version courante = verte ; la modification
+//      du Schicht fait sauter la coche ; re-Bestätigung reverdit ; heures
+//      comptées dans agg_ma_stunden UNIQUEMENT si verte.
+//   C. agg_ma_stunden par delta : confirmation, invalidation, refus,
+//      changement de Mitarbeiter, déplacement de Schicht (Tausch), statuts
+//      du Schicht (storniert/ausfall/abgeschlossen), suppressions en cascade.
+//   D. event_log : audit générique + événements dédiés, idempotenz_key,
+//      acteur/rôle capturés, log_event inaccessible aux clients.
+//   E. presence genehmigt × Zuweisung verte → pendeln + planungs_fall.
+//   F. plan_spalten_rechte : droits d'écriture colonne par colonne sous JWT
+//      simulé (materialwirtschaft, kraftstoff, einsatzleiter, mitarbeiter).
+//   G. RLS : le Mitarbeiter ne voit que ses lignes (+ équipe), ne lit ni les
+//      agrégats ni le Verlauf ; l'Einsatzplaner lit tout le planning ;
+//      anon n'a aucun accès.
+//
+// Code retour 0 = toutes les assertions vertes. Aucune connexion réseau.
+// =============================================================================
+import { PGlite } from "@electric-sql/pglite";
+import { readdir, readFile } from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const MIGRATIONS = path.join(ROOT, "supabase", "migrations");
+const SEED = path.join(ROOT, "supabase", "seed.sql");
+
+let bestanden = 0;
+let fehler = 0;
+const ok = (msg) => { bestanden++; console.log(`  ✓ ${msg}`); };
+const ko = (msg, e) => {
+  fehler++;
+  console.error(`  ✗ ${msg}`);
+  if (e) console.error(`    ${String(e.message || e).split("\n")[0]}`);
+};
+const abschnitt = (t) => console.log(`\n— ${t} —`);
+
+const db = new PGlite(); // en mémoire
+
+// ---------------------------------------------------------------------------
+// Helpers SQL
+// ---------------------------------------------------------------------------
+async function un(sql, params = []) {
+  const r = await db.query(sql, params);
+  return r.rows[0] ?? null;
+}
+async function wert(sql, params = []) {
+  const row = await un(sql, params);
+  return row ? Object.values(row)[0] : null;
+}
+async function erwarte(bez, sql, params, soll) {
+  try {
+    const ist = await wert(sql, params);
+    if (`${ist}` === `${soll}`) ok(`${bez} (= ${soll})`);
+    else ko(`${bez} — attendu ${soll}, obtenu ${ist}`);
+  } catch (e) {
+    ko(bez, e);
+  }
+}
+async function erwarteFehler(bez, sql, params = [], msgTeil = "") {
+  try {
+    await db.query(sql, params);
+    ko(`${bez} — aurait dû être refusé`);
+  } catch (e) {
+    const msg = String(e.message || e);
+    if (!msgTeil || msg.includes(msgTeil)) ok(`${bez} (refusé : ${msg.split("\n")[0].slice(0, 90)})`);
+    else ko(`${bez} — refusé mais pour une autre raison`, e);
+  }
+}
+// UPDATE/DELETE silencieusement filtré par la RLS : 0 ligne touchée.
+async function erwarteAffected(bez, sql, params, soll) {
+  try {
+    const r = await db.query(sql, params);
+    const n = r.affectedRows ?? 0;
+    if (Number(n) === Number(soll)) ok(`${bez} (${n} ligne(s))`);
+    else ko(`${bez} — attendu ${soll} ligne(s), obtenu ${n}`);
+  } catch (e) {
+    ko(bez, e);
+  }
+}
+// Simule un client Supabase : rôle Postgres authenticated + claims JWT.
+async function als(rolle, sub) {
+  await db.query(`reset role`);
+  const claims = JSON.stringify({ sub, user_role: rolle, role: "authenticated" });
+  await db.query(`select set_config('request.jwt.claims', $1, false)`, [claims]);
+  await db.query(`set role authenticated`);
+}
+async function alsServer() {
+  await db.query(`reset role`);
+  await db.query(`select set_config('request.jwt.claims', '', false)`);
+}
+
+// ---------------------------------------------------------------------------
+// 0) Application baseline + migrations + seed (prérequis, non compté)
+// ---------------------------------------------------------------------------
+abschnitt("Application des migrations + seed (prérequis)");
+{
+  let anwendungsFehler = 0;
+  const dateien = (await readdir(MIGRATIONS)).filter((f) => f.endsWith(".sql")).sort();
+  for (const f of dateien) {
+    try {
+      await db.exec(await readFile(path.join(MIGRATIONS, f), "utf8"));
+      console.log(`  · ${f}`);
+    } catch (e) {
+      anwendungsFehler++;
+      console.error(`  ✗ ${f} : ${String(e.message || e).split("\n")[0]}`);
+    }
+  }
+  try {
+    await db.exec(await readFile(SEED, "utf8"));
+    console.log("  · seed.sql");
+  } catch (e) {
+    anwendungsFehler++;
+    console.error(`  ✗ seed.sql : ${String(e.message || e).split("\n")[0]}`);
+  }
+  if (anwendungsFehler) {
+    console.error(`\n${anwendungsFehler} erreur(s) à l'application — tests non exécutés.`);
+    process.exit(1);
+  }
+}
+
+await erwarte("enum rolle : 13 profils", `select count(*) from pg_enum e join pg_type t on t.oid = e.enumtypid where t.typname = 'rolle'`, [], 13);
+await erwarte("app_config seedée", `select count(*) >= 10 from public.app_config`, [], "true");
+await erwarte("partitions event_log préparées (12 mois + default)", `select count(*) >= 13 from pg_tables where tablename like 'event_log_%'`, [], "true");
+
+// ---------------------------------------------------------------------------
+// Jeu de données (côté serveur, sans JWT — superuser = pas de RLS)
+// ---------------------------------------------------------------------------
+const U = {
+  planer: "00000000-0000-4000-8000-000000000001",
+  leiter: "00000000-0000-4000-8000-000000000002",
+  tl:     "00000000-0000-4000-8000-000000000003",
+  mat:    "00000000-0000-4000-8000-000000000004",
+  kraft:  "00000000-0000-4000-8000-000000000005",
+  ma1:    "00000000-0000-4000-8000-000000000011",
+  ma2:    "00000000-0000-4000-8000-000000000012",
+};
+
+await db.exec(`
+  insert into auth.users (id, email) values
+    ('${U.planer}', 'planer@test'), ('${U.leiter}', 'leiter@test'), ('${U.tl}', 'tl@test'),
+    ('${U.mat}', 'mat@test'), ('${U.kraft}', 'kraft@test'),
+    ('${U.ma1}', 'ma1@test'), ('${U.ma2}', 'ma2@test');
+  insert into public.profiles (id, email, role) values
+    ('${U.planer}', 'planer@test', 'dispo'), ('${U.leiter}', 'leiter@test', 'dispo'),
+    ('${U.tl}', 'tl@test', 'dispo'), ('${U.mat}', 'mat@test', 'dispo'),
+    ('${U.kraft}', 'kraft@test', 'dispo'),
+    ('${U.ma1}', 'ma1@test', 'mitarbeiter'), ('${U.ma2}', 'ma2@test', 'mitarbeiter');
+`);
+
+const M1 = await wert(`insert into public.mitarbeiter (name, funktionen) values ('Anna Test', '{SIPO}') returning id`);
+const M2 = await wert(`insert into public.mitarbeiter (name, funktionen) values ('Bernd Test', '{SAKRA}') returning id`);
+const M3 = await wert(`insert into public.mitarbeiter (name) values ('Carla Test') returning id`);
+
+await db.query(`update public.profiles set rolle = 'einsatzplaner' where id = $1`, [U.planer]);
+await db.query(`update public.profiles set rolle = 'einsatzleiter' where id = $1`, [U.leiter]);
+await db.query(`update public.profiles set rolle = 'teamleiter' where id = $1`, [U.tl]);
+await db.query(`update public.profiles set rolle = 'materialwirtschaft' where id = $1`, [U.mat]);
+await db.query(`update public.profiles set rolle = 'kraftstoff' where id = $1`, [U.kraft]);
+await db.query(`update public.profiles set rolle = 'mitarbeiter', mitarbeiter_uuid = $1 where id = $2`, [M1, U.ma1]);
+await db.query(`update public.profiles set rolle = 'mitarbeiter', mitarbeiter_uuid = $1 where id = $2`, [M2, U.ma2]);
+
+await db.query(`insert into public.urlaub_konto (mitarbeiter_id, jahr, anspruch) values ($1, 2026, 30), ($2, 2026, 28)`, [M1, M2]);
+
+const B1 = await wert(`insert into public.baustellen (name, adresse, kunde) values ('BS Nord', 'Musterweg 1', 'DB') returning id`);
+const B2 = await wert(`insert into public.baustellen (name, adresse, kunde) values ('BS Süd', 'Bahnweg 2', 'DB Netz') returning id`);
+
+// Raccourcis agrégat (lectures côté serveur — les clients n'ont pas accès aux agg_*)
+const aggMin = (ma, tag) => `select coalesce(sum(netto_min), 0) from public.agg_ma_stunden where mitarbeiter_id = '${ma}' and tag = date '${tag}'`;
+const aggCnt = (ma, tag) => `select coalesce(sum(bestaetigt), 0) from public.agg_ma_stunden where mitarbeiter_id = '${ma}' and tag = date '${tag}'`;
+const aggTotal = (ma) => `select coalesce(sum(netto_min), 0) from public.agg_ma_stunden where mitarbeiter_id = '${ma}'`;
+
+// ===========================================================================
+// A. version++ : modifications matérielles vs non-matérielles
+// ===========================================================================
+abschnitt("A. version++ (modification matérielle) & synchronisation");
+
+const S1 = await wert(
+  `insert into public.schichten (baustelle_id, datum, von, bis, typ) values ($1, date '2026-07-20', time '07:00', time '15:00', 'Tagschicht') returning id`,
+  [B1]
+);
+const Z1 = await wert(`insert into public.zuweisungen (schicht_id, mitarbeiter_id, funktion) values ($1, $2, '100 SiPO') returning id`, [S1, M1]);
+
+await erwarte("Schicht créé en version 1", `select version from public.schichten where id = $1`, [S1], 1);
+await erwarte("Zuweisung : deadline_am posée automatiquement", `select deadline_am is not null from public.zuweisungen where id = $1`, [Z1], "true");
+await erwarte("Zuweisung : verbucht_tag null tant que pas verte", `select verbucht_tag is null from public.zuweisungen where id = $1`, [Z1], "true");
+
+await db.query(`update public.schichten set notiz = 'Hinweis' where id = $1`, [S1]);
+await erwarte("notiz (non-matérielle) → version inchangée", `select version from public.schichten where id = $1`, [S1], 1);
+await db.query(`update public.schichten set kritisch = true where id = $1`, [S1]);
+await erwarte("kritisch (non-matérielle) → version inchangée", `select version from public.schichten where id = $1`, [S1], 1);
+await db.query(`update public.schichten set status = 'bestaetigt' where id = $1`, [S1]);
+await erwarte("status (non-matérielle) → version inchangée", `select version from public.schichten where id = $1`, [S1], 1);
+await db.query(`update public.schichten set status = 'geplant' where id = $1`, [S1]);
+
+await db.query(`update public.schichten set datum = date '2026-07-21' where id = $1`, [S1]);
+await erwarte("datum → version 2", `select version from public.schichten where id = $1`, [S1], 2);
+await db.query(`update public.schichten set von = time '07:30' where id = $1`, [S1]);
+await erwarte("von (uhrzeit) → version 3", `select version from public.schichten where id = $1`, [S1], 3);
+await db.query(`update public.schichten set bis = time '15:30' where id = $1`, [S1]);
+await erwarte("bis (uhrzeit) → version 4", `select version from public.schichten where id = $1`, [S1], 4);
+await db.query(`update public.schichten set baustelle_id = $1 where id = $2`, [B2, S1]);
+await erwarte("baustelle → version 5", `select version from public.schichten where id = $1`, [S1], 5);
+await db.query(`update public.schichten set datum = date '2026-07-21' where id = $1`, [S1]);
+await erwarte("datum identique (pas de vraie modif) → version inchangée", `select version from public.schichten where id = $1`, [S1], 5);
+await db.query(
+  `update public.schichten set datum = date '2026-07-20', von = time '07:00', bis = time '15:00', baustelle_id = $1 where id = $2`,
+  [B1, S1]
+);
+await erwarte("modif multi-champs = UNE seule incrémentation → version 6", `select version from public.schichten where id = $1`, [S1], 6);
+await erwarte("aktuelle_schicht_version synchronisée sur la Zuweisung", `select aktuelle_schicht_version from public.zuweisungen where id = $1`, [Z1], 6);
+
+// ===========================================================================
+// B. Règle verte + heures comptées ssi verte
+// ===========================================================================
+abschnitt("B. Règle verte (bestaetigt @ version courante) & agg_ma_stunden");
+
+await erwarte("netto_minuten 07:00–15:00 = 450 (480 − 30 Pause)", `select public.netto_minuten(time '07:00', time '15:00')`, [], 450);
+await erwarte("netto_minuten 22:00–06:00 = 450 (passage minuit)", `select public.netto_minuten(time '22:00', time '06:00')`, [], 450);
+await erwarte("netto_minuten 06:00–18:00 = 660 (720 − 60 Pause ab 10 h)", `select public.netto_minuten(time '06:00', time '18:00')`, [], 660);
+await erwarte("netto_minuten sans horaires = 0", `select public.netto_minuten(null, null)`, [], 0);
+
+await erwarte("Zuweisung offen → pas verte", `select ist_gruen from public.zuweisungen where id = $1`, [Z1], "false");
+await erwarte("offen → aucune heure comptée", aggTotal(M1), [], 0);
+
+await db.query(`update public.zuweisungen set status = 'bestaetigt', bestaetigte_version = 5, antwort_am = now() where id = $1`, [Z1]);
+await erwarte("bestaetigt à une ANCIENNE version → pas verte", `select ist_gruen from public.zuweisungen where id = $1`, [Z1], "false");
+await erwarte("mauvaise version → aucune heure comptée", aggTotal(M1), [], 0);
+
+await db.query(`update public.zuweisungen set bestaetigte_version = 6 where id = $1`, [Z1]);
+await erwarte("bestaetigt à la version courante → verte", `select ist_gruen from public.zuweisungen where id = $1`, [Z1], "true");
+await erwarte("verte → 450 min comptées le 20.07", aggMin(M1, "2026-07-20"), [], 450);
+await erwarte("verte → compteur bestaetigt = 1", aggCnt(M1, "2026-07-20"), [], 1);
+
+// Nachtschicht (passage minuit)
+const S2 = await wert(
+  `insert into public.schichten (baustelle_id, datum, von, bis, typ) values ($1, date '2026-07-21', time '22:00', time '06:00', 'Nachtschicht') returning id`,
+  [B1]
+);
+const Z2 = await wert(`insert into public.zuweisungen (schicht_id, mitarbeiter_id, funktion) values ($1, $2, '100 SiPO') returning id`, [S2, M1]);
+await db.query(`update public.zuweisungen set status = 'bestaetigt', bestaetigte_version = 1, antwort_am = now() where id = $1`, [Z2]);
+await erwarte("Nachtschicht verte → 450 min le 21.07", aggMin(M1, "2026-07-21"), [], 450);
+
+// Chemin migration §6 : INSERT directement bestaetigt (bestaetigte_version = 1)
+const S3 = await wert(
+  `insert into public.schichten (baustelle_id, datum, von, bis) values ($1, date '2026-07-22', time '06:00', time '18:00') returning id`,
+  [B2]
+);
+const Z3 = await wert(
+  `insert into public.zuweisungen (schicht_id, mitarbeiter_id, status, bestaetigte_version, antwort_am) values ($1, $2, 'bestaetigt', 1, now()) returning id`,
+  [S3, M1]
+);
+await erwarte("INSERT déjà bestaetigt (migration) → verte immédiatement", `select ist_gruen from public.zuweisungen where id = $1`, [Z3], "true");
+await erwarte("… et comptée : 660 min le 22.07", aggMin(M1, "2026-07-22"), [], 660);
+
+// Schicht sans horaires : compte 0 min mais 1 Bestätigung
+const S4 = await wert(`insert into public.schichten (baustelle_id, datum) values ($1, date '2026-07-23') returning id`, [B2]);
+const Z4 = await wert(`insert into public.zuweisungen (schicht_id, mitarbeiter_id) values ($1, $2) returning id`, [S4, M2]);
+await db.query(`update public.zuweisungen set status = 'bestaetigt', bestaetigte_version = 1 where id = $1`, [Z4]);
+await erwarte("Schicht sans horaires → 0 min", aggMin(M2, "2026-07-23"), [], 0);
+await erwarte("… mais 1 Bestätigung comptée", aggCnt(M2, "2026-07-23"), [], 1);
+
+// Modification matérielle → la coche saute → heures décomptées
+await db.query(`update public.schichten set bis = time '16:00' where id = $1`, [S1]);
+await erwarte("modif matérielle → version 7", `select version from public.schichten where id = $1`, [S1], 7);
+await erwarte("la Bestätigung saute (rouge)", `select ist_gruen from public.zuweisungen where id = $1`, [Z1], "false");
+await erwarte("… et le statut Zuweisung reste bestaetigt (seule la version diverge)", `select status from public.zuweisungen where id = $1`, [Z1], "bestaetigt");
+await erwarte("heures décomptées le 20.07", aggMin(M1, "2026-07-20"), [], 0);
+
+// Re-Bestätigung à la nouvelle version → recompte avec les NOUVEAUX horaires
+await db.query(`update public.zuweisungen set bestaetigte_version = 7, antwort_am = now() where id = $1`, [Z1]);
+await erwarte("re-Bestätigung v7 → verte", `select ist_gruen from public.zuweisungen where id = $1`, [Z1], "true");
+await erwarte("recomptée avec les nouveaux horaires : 07:00–16:00 = 495 (540 − 45)", aggMin(M1, "2026-07-20"), [], 495);
+
+// Modification non-matérielle → la coche NE saute PAS
+await db.query(`update public.schichten set notiz = 'Anfahrt geändert? Nein.' where id = $1`, [S1]);
+await erwarte("modif non-matérielle → la coche reste verte", `select ist_gruen from public.zuweisungen where id = $1`, [Z1], "true");
+await erwarte("… et l'agg est inchangée", aggMin(M1, "2026-07-20"), [], 495);
+
+// pendeln à version identique → pas verte
+await db.query(`update public.zuweisungen set status = 'pendeln' where id = $1`, [Z1]);
+await erwarte("pendeln → pas verte (même à la bonne version)", `select ist_gruen from public.zuweisungen where id = $1`, [Z1], "false");
+await erwarte("pendeln → heures décomptées", aggMin(M1, "2026-07-20"), [], 0);
+await db.query(`update public.zuweisungen set status = 'bestaetigt' where id = $1`, [Z1]);
+await erwarte("retour bestaetigt → recomptée", aggMin(M1, "2026-07-20"), [], 495);
+
+await erwarte("total M1 cohérent (495 + 450 + 660)", aggTotal(M1), [], 1605);
+
+// ===========================================================================
+// C. agg_ma_stunden : deltas avancés
+// ===========================================================================
+abschnitt("C. agg_ma_stunden par delta (refus, transferts, statuts, suppressions)");
+
+// Refus
+await db.query(`update public.zuweisungen set status = 'abgelehnt' where id = $1`, [Z2]);
+await erwarte("abgelehnt → heures décomptées le 21.07", aggMin(M1, "2026-07-21"), [], 0);
+await erwarte("abgelehnt → compteur à 0", aggCnt(M1, "2026-07-21"), [], 0);
+await db.query(`update public.zuweisungen set status = 'bestaetigt' where id = $1`, [Z2]);
+await erwarte("re-bestaetigt → recomptée", aggMin(M1, "2026-07-21"), [], 450);
+
+// Changement de Mitarbeiter sur une Zuweisung verte : les heures suivent
+await db.query(`update public.zuweisungen set mitarbeiter_id = $1 where id = $2`, [M3, Z3]);
+await erwarte("changement de MA → heures retirées à M1 (22.07)", aggMin(M1, "2026-07-22"), [], 0);
+await erwarte("changement de MA → heures créditées à M3 (22.07)", aggMin(M3, "2026-07-22"), [], 660);
+await db.query(`update public.zuweisungen set mitarbeiter_id = $1 where id = $2`, [M1, Z3]);
+await erwarte("retour à M1 → heures re-créditées", aggMin(M1, "2026-07-22"), [], 660);
+await erwarte("retour à M1 → M3 à zéro", aggMin(M3, "2026-07-22"), [], 0);
+
+// Déplacement vers un autre Schicht (Tausch) : le jour comptabilisé suit
+const S5 = await wert(
+  `insert into public.schichten (baustelle_id, datum, von, bis) values ($1, date '2026-07-24', time '08:00', time '17:00') returning id`,
+  [B2]
+);
+await db.query(`update public.zuweisungen set schicht_id = $1 where id = $2`, [S5, Z2]);
+await erwarte("Zuweisung déplacée S2→S5 : plus rien le 21.07", aggMin(M1, "2026-07-21"), [], 0);
+await erwarte("… et comptée le 24.07 avec les horaires de S5 (540 − 45 = 495)", aggMin(M1, "2026-07-24"), [], 495);
+await db.query(`update public.zuweisungen set schicht_id = $1 where id = $2`, [S2, Z2]);
+await erwarte("retour S5→S2 : recomptée le 21.07", aggMin(M1, "2026-07-21"), [], 450);
+await erwarte("retour S5→S2 : plus rien le 24.07", aggMin(M1, "2026-07-24"), [], 0);
+
+// Statuts du Schicht : storniert / ausfall sortent les heures, abgeschlossen compte
+await db.query(`update public.schichten set status = 'storniert' where id = $1`, [S3]);
+await erwarte("Schicht storniert → heures décomptées (22.07)", aggMin(M1, "2026-07-22"), [], 0);
+await db.query(`update public.schichten set status = 'geplant' where id = $1`, [S3]);
+await erwarte("réactivé (version inchangée) → heures recomptées", aggMin(M1, "2026-07-22"), [], 660);
+await db.query(`update public.schichten set status = 'ausfall_bezahlt' where id = $1`, [S3]);
+await erwarte("ausfall_bezahlt → heures hors agg (règle Lohn §2.7 = P7)", aggMin(M1, "2026-07-22"), [], 0);
+await db.query(`update public.schichten set status = 'abgeschlossen' where id = $1`, [S3]);
+await erwarte("abgeschlossen → les heures comptent", aggMin(M1, "2026-07-22"), [], 660);
+await db.query(`update public.schichten set status = 'geplant' where id = $1`, [S3]);
+
+// DELETE d'une Zuweisung verte
+const ZT = await wert(
+  `insert into public.zuweisungen (schicht_id, mitarbeiter_id, status, bestaetigte_version) values ($1, $2, 'bestaetigt', 1) returning id`,
+  [S5, M2]
+);
+await erwarte("Zuweisung temporaire verte comptée (M2, 24.07)", aggMin(M2, "2026-07-24"), [], 495);
+await db.query(`delete from public.zuweisungen where id = $1`, [ZT]);
+await erwarte("DELETE Zuweisung → heures décomptées", aggMin(M2, "2026-07-24"), [], 0);
+await erwarte("DELETE Zuweisung → compteur décrémenté", aggCnt(M2, "2026-07-24"), [], 0);
+
+// DELETE d'un Schicht : cascade sur les Zuweisungen → heures décomptées
+const S6 = await wert(
+  `insert into public.schichten (baustelle_id, datum, von, bis) values ($1, date '2026-07-25', time '07:00', time '12:00') returning id`,
+  [B1]
+);
+await db.query(
+  `insert into public.zuweisungen (schicht_id, mitarbeiter_id, status, bestaetigte_version) values ($1, $2, 'bestaetigt', 1)`,
+  [S6, M2]
+);
+await erwarte("Zuweisung sur S6 comptée (300 − 30 = 270)", aggMin(M2, "2026-07-25"), [], 270);
+await db.query(`delete from public.schichten where id = $1`, [S6]);
+await erwarte("DELETE Schicht (cascade) → heures décomptées", aggMin(M2, "2026-07-25"), [], 0);
+
+// Contrainte d'unicité (schicht_id, mitarbeiter_id)
+await erwarteFehler(
+  "doublon (schicht, mitarbeiter) interdit",
+  `insert into public.zuweisungen (schicht_id, mitarbeiter_id) values ('${S1}', '${M1}')`,
+  [],
+  "duplicate key"
+);
+
+// Deadline de Bestätigung pilotée par app_config
+await db.query(`update public.app_config set value = '48'::jsonb where key = 'deadline_bestaetigung_h'`);
+const ZD = await wert(`insert into public.zuweisungen (schicht_id, mitarbeiter_id) values ($1, $2) returning id`, [S1, M2]);
+await erwarte(
+  "deadline_bestaetigung_h = 48 → deadline posée à ~48 h",
+  `select deadline_am between now() + interval '47 hours' and now() + interval '49 hours' from public.zuweisungen where id = $1`,
+  [ZD],
+  "true"
+);
+await db.query(`update public.app_config set value = '24'::jsonb where key = 'deadline_bestaetigung_h'`);
+
+// ===========================================================================
+// D. event_log : audit, événements dédiés, idempotence, acteur
+// ===========================================================================
+abschnitt("D. event_log (audit, idempotence, acteur)");
+
+await erwarte("INSERT Schicht journalisé (schichten.insert)", `select count(*) from public.event_log where typ = 'schichten.insert' and ref_id = $1`, [S1], 1);
+await erwarte("chaque bump de version journalisé (schicht.version_erhoeht ×6)", `select count(*) from public.event_log where typ = 'schicht.version_erhoeht' and ref_id = $1`, [S1], 6);
+await erwarte("UPDATE de Zuweisung journalisé", `select count(*) > 0 from public.event_log where typ = 'zuweisungen.update' and ref_id = $1`, [Z1], "true");
+await erwarte(
+  "modification d'app_config journalisée (ref non-uuid → payload)",
+  `select count(*) from public.event_log where typ = 'app_config.update' and payload -> 'neu' ->> 'key' = 'deadline_bestaetigung_h'`,
+  [],
+  2
+);
+
+const ev1 = await wert(`select public.log_event('test.idem', null, null, '{"n":1}'::jsonb, 'clef-idem-1')`);
+if (ev1 !== null) ok("log_event : 1er appel avec idempotenz_key → événement créé");
+else ko("log_event : 1er appel aurait dû créer un événement");
+const ev2 = await wert(`select public.log_event('test.idem', null, null, '{"n":2}'::jsonb, 'clef-idem-1')`);
+if (ev2 === null) ok("log_event : 2e appel même clé → rejeté (retourne null)");
+else ko("log_event : le doublon aurait dû être rejeté");
+await erwarte("un seul événement pour la clé", `select count(*) from public.event_log where idempotenz_key = 'clef-idem-1'`, [], 1);
+await erwarte("clé enregistrée dans event_idempotenz", `select count(*) from public.event_idempotenz where idempotenz_key = 'clef-idem-1'`, [], 1);
+
+// Acteur + rôle capturés depuis le JWT
+await als("mitarbeiter", U.ma1);
+await db.query(`update public.zuweisungen set antwort_am = now() where id = $1`, [Z1]);
+await alsServer();
+await erwarte(
+  "acteur (auth.uid) et rôle (user_role) capturés dans l'événement",
+  `select count(*) > 0 from public.event_log where tabelle = 'zuweisungen' and ref_id = $1 and akteur = $2 and rolle = 'mitarbeiter'`,
+  [Z1, U.ma1],
+  "true"
+);
+
+// Un client ne forge pas d'événement
+await als("mitarbeiter", U.ma1);
+await erwarteFehler(
+  "log_event inaccessible aux clients (EXECUTE révoqué)",
+  `select public.log_event('forge', null, null, '{}'::jsonb, null)`,
+  [],
+  "permission denied"
+);
+await alsServer();
+
+// ===========================================================================
+// E. presence genehmigt × Zuweisung verte → pendeln + planungs_fall
+// ===========================================================================
+abschnitt("E. presence genehmigt → pendeln + planungs_fall");
+
+// beantragt : aucun effet
+const Pbea = await wert(
+  `insert into public.presence (mitarbeiter_id, typ, von, bis) values ($1, 'urlaub', date '2026-07-20', date '2026-07-20') returning id`,
+  [M1]
+);
+await erwarte("presence beantragt → la Zuweisung reste bestaetigt", `select status from public.zuweisungen where id = $1`, [Z1], "bestaetigt");
+await erwarte("presence beantragt → aucun planungs_fall", `select count(*) from public.planungs_faelle where presence_id = $1`, [Pbea], 0);
+
+// beantragt → genehmigt (chemin UPDATE)
+await db.query(`update public.presence set status = 'genehmigt', genehmigt_von = $1 where id = $2`, [U.tl, Pbea]);
+await erwarte("genehmigt chevauchant → Zuweisung pendeln", `select status from public.zuweisungen where id = $1`, [Z1], "pendeln");
+await erwarte("genehmigt chevauchant → 1 planungs_fall offen", `select count(*) from public.planungs_faelle where presence_id = $1 and status = 'offen'`, [Pbea], 1);
+await erwarte("… heures ressorties de l'agg (20.07)", aggMin(M1, "2026-07-20"), [], 0);
+await erwarte(
+  "événement planungs_fall.angelegt journalisé",
+  `select count(*) from public.event_log where typ = 'planungs_fall.angelegt' and payload ->> 'presence_id' = $1`,
+  [Pbea],
+  1
+);
+
+// Ré-update d'une presence déjà genehmigt : pas de doublon
+await db.query(`update public.presence set kommentar = 'Notiz' where id = $1`, [Pbea]);
+await erwarte("re-UPDATE d'une presence déjà genehmigt → pas de doublon", `select count(*) from public.planungs_faelle where presence_id = $1`, [Pbea], 1);
+
+// genehmigt SANS chevauchement : aucun effet
+const Pweit = await wert(
+  `insert into public.presence (mitarbeiter_id, typ, von, bis, status) values ($1, 'urlaub', date '2026-08-10', date '2026-08-11', 'genehmigt') returning id`,
+  [M1]
+);
+await erwarte("genehmigt sans chevauchement → aucun planungs_fall", `select count(*) from public.planungs_faelle where presence_id = $1`, [Pweit], 0);
+
+// genehmigt chevauchant une Zuweisung NON verte (offen) : aucun effet
+const Pm2 = await wert(
+  `insert into public.presence (mitarbeiter_id, typ, von, bis, status) values ($1, 'urlaub', date '2026-07-20', date '2026-07-20', 'genehmigt') returning id`,
+  [M2]
+);
+await erwarte("chevauche une Zuweisung offen → elle reste offen", `select status from public.zuweisungen where id = $1`, [ZD], "offen");
+await erwarte("… et aucun planungs_fall", `select count(*) from public.planungs_faelle where presence_id = $1`, [Pm2], 0);
+
+// Restauration de Z1 (décision du planungs_fall simulée)
+const vS1a = await wert(`select version from public.schichten where id = $1`, [S1]);
+await db.query(`update public.zuweisungen set status = 'bestaetigt', bestaetigte_version = $1 where id = $2`, [vS1a, Z1]);
+
+// Chevauchement multiple : 2 Zuweisungen vertes (21 + 22.07) → 2 planungs_faelle
+const Pmulti = await wert(
+  `insert into public.presence (mitarbeiter_id, typ, von, bis, status) values ($1, 'schulung', date '2026-07-21', date '2026-07-22', 'genehmigt') returning id`,
+  [M1]
+);
+await erwarte("chevauchement multiple → 2 planungs_faelle", `select count(*) from public.planungs_faelle where presence_id = $1`, [Pmulti], 2);
+await erwarte("les deux Zuweisungen passent pendeln", `select count(*) from public.zuweisungen where id in ('${Z2}', '${Z3}') and status = 'pendeln'`, [], 2);
+await erwarte("il ne reste que les heures du 20.07 (495)", aggTotal(M1), [], 495);
+
+// Restauration Z2/Z3 (versions courantes)
+const vS2 = await wert(`select version from public.schichten where id = $1`, [S2]);
+const vS3 = await wert(`select version from public.schichten where id = $1`, [S3]);
+await db.query(`update public.zuweisungen set status = 'bestaetigt', bestaetigte_version = $1 where id = $2`, [vS2, Z2]);
+await db.query(`update public.zuweisungen set status = 'bestaetigt', bestaetigte_version = $1 where id = $2`, [vS3, Z3]);
+await erwarte("après restauration : total M1 = 1605", aggTotal(M1), [], 1605);
+
+// ===========================================================================
+// F. plan_spalten_rechte : droits colonne par colonne sous JWT simulé
+// ===========================================================================
+abschnitt("F. plan_spalten_rechte (JWT simulé, colonne par colonne)");
+
+const MK1 = await wert(`insert into public.material_katalog (name, einheit, min_bestand) values ('Warnzaun', 'm', 100) returning id`);
+const MB1 = await wert(
+  `insert into public.material_bewegungen (material_id, schicht_id, baustelle_id, richtung, menge, status) values ($1, $2, $3, 'hin', 2, 'geplant') returning id`,
+  [MK1, S1, B1]
+);
+
+// — materialwirtschaft : statuts & localisation OUI, le reste NON —
+await als("materialwirtschaft", U.mat);
+await erwarteAffected("materialwirtschaft change le statut du matériel", `update public.material_bewegungen set status = 'auf_baustelle' where id = $1`, [MB1], 1);
+await erwarteAffected("materialwirtschaft change la localisation", `update public.material_bewegungen set standort = 'BS Nord' where id = $1`, [MB1], 1);
+await erwarteFehler("materialwirtschaft ne change PAS la quantité planifiée", `update public.material_bewegungen set menge = 5 where id = '${MB1}'`, [], "material");
+await erwarteFehler("materialwirtschaft ne change PAS l'uhrzeit du Schicht", `update public.schichten set von = time '07:10' where id = '${S1}'`, [], "uhrzeit");
+await erwarteFehler("materialwirtschaft ne change PAS la funktion", `update public.zuweisungen set funktion = 'X' where id = '${Z1}'`, [], "funktion");
+await erwarteFehler("materialwirtschaft ne PLANIFIE pas de matériel (RLS)", `insert into public.material_bewegungen (material_id, schicht_id, menge) values ('${MK1}', '${S1}', 1)`, [], "row-level security");
+
+// — kraftstoff : mit_auto/fahrzeug_id OUI, le reste NON —
+await als("kraftstoff", U.kraft);
+await erwarteAffected("kraftstoff coche mit_auto", `update public.zuweisungen set mit_auto = true where id = $1`, [Z1], 1);
+await alsServer();
+await erwarte("mit_auto ne perturbe pas l'agg (la Zuweisung reste verte)", aggMin(M1, "2026-07-20"), [], 495);
+await als("kraftstoff", U.kraft);
+await erwarteAffected("kraftstoff pose fahrzeug_id", `update public.zuweisungen set fahrzeug_id = '00000000-0000-4000-8000-0000000000aa' where id = $1`, [Z1], 1);
+await erwarteFehler("kraftstoff ne change PAS le statut de la Zuweisung", `update public.zuweisungen set status = 'abgelehnt' where id = '${Z1}'`, [], "status");
+await erwarteFehler("kraftstoff ne change PAS l'uhrzeit du Schicht", `update public.schichten set bis = time '16:30' where id = '${S1}'`, [], "uhrzeit");
+await erwarteAffected("kraftstoff ne touche PAS le matériel (RLS : 0 ligne)", `update public.material_bewegungen set status = 'im_lager' where id = $1`, [MB1], 0);
+await erwarteFehler("kraftstoff ne crée pas de Baustelle (RLS)", `insert into public.baustellen (name) values ('interdit')`, [], "row-level security");
+
+// — einsatzleiter : planifie tout, y compris le matériel (amendement 17.07) —
+await als("einsatzleiter", U.leiter);
+await erwarteAffected("einsatzleiter modifie la notiz", `update public.schichten set notiz = 'vom Leiter' where id = $1`, [S1], 1);
+await erwarteAffected("einsatzleiter modifie l'uhrzeit (matériel → version++)", `update public.schichten set von = time '07:05' where id = $1`, [S1], 1);
+await erwarteAffected("einsatzleiter PLANIFIE le matériel (mosaïque)", `insert into public.material_bewegungen (material_id, schicht_id, baustelle_id, menge) values ('${MK1}', '${S1}', '${B1}', 3)`, [], 1);
+
+await alsServer();
+const vS1b = await wert(`select version from public.schichten where id = $1`, [S1]);
+await erwarte("le bump de l'einsatzleiter a invalidé la coche", `select ist_gruen from public.zuweisungen where id = $1`, [Z1], "false");
+await erwarte("… et décompté les heures du 20.07", aggMin(M1, "2026-07-20"), [], 0);
+
+// — mitarbeiter : famille « status » de SA Zuweisung, rien d'autre —
+await als("mitarbeiter", U.ma1);
+await erwarteAffected(
+  "MA re-bestätigt SA Zuweisung à la version courante",
+  `update public.zuweisungen set status = 'bestaetigt', bestaetigte_version = $1, antwort_am = now() where id = $2`,
+  [vS1b, Z1],
+  1
+);
+await erwarteFehler("MA ne change PAS sa funktion", `update public.zuweisungen set funktion = 'Chef' where id = '${Z1}'`, [], "funktion");
+await erwarteFehler("MA ne coche PAS mit_auto lui-même", `update public.zuweisungen set mit_auto = false where id = '${Z1}'`, [], "mit_auto");
+await alsServer();
+await erwarte("re-Bestätigung MA comptée avec les horaires courants (07:05–16:00 = 505)", aggMin(M1, "2026-07-20"), [], 505);
+await erwarte("total M1 après toute la séquence = 1615", aggTotal(M1), [], 1615);
+
+// ===========================================================================
+// G. RLS : visibilité par rôle
+// ===========================================================================
+abschnitt("G. RLS (mitarbeiter / einsatzplaner / teamleiter / anon)");
+
+// Schicht d'équipe : M1 et M2 ensemble (visibilité collègues)
+const STEAM = await wert(
+  `insert into public.schichten (baustelle_id, datum, von, bis) values ($1, date '2026-07-26', time '08:00', time '16:00') returning id`,
+  [B1]
+);
+await db.query(`insert into public.zuweisungen (schicht_id, mitarbeiter_id) values ($1, $2), ($1, $3)`, [STEAM, M1, M2]);
+
+// Valeurs attendues calculées CÔTÉ SERVEUR (robustes à l'état accumulé)
+const totS = await wert(`select count(*) from public.schichten`);
+const totZ = await wert(`select count(*) from public.zuweisungen`);
+const totB = await wert(`select count(*) from public.baustellen`);
+const totP = await wert(`select count(*) from public.presence`);
+const totMB = await wert(`select count(*) from public.material_bewegungen`);
+const totFaelle = await wert(`select count(*) from public.planungs_faelle`);
+const erwSchichtenM1 = await wert(`select count(distinct schicht_id) from public.zuweisungen where mitarbeiter_id = $1`, [M1]);
+const erwZwM1 = await wert(
+  `select count(*) from public.zuweisungen z where z.mitarbeiter_id = $1 or z.schicht_id in (select schicht_id from public.zuweisungen where mitarbeiter_id = $1)`,
+  [M1]
+);
+const erwKollegenZw = await wert(
+  `select count(*) from public.zuweisungen z where z.mitarbeiter_id <> $1 and z.schicht_id in (select schicht_id from public.zuweisungen where mitarbeiter_id = $1)`,
+  [M1]
+);
+const erwBaustellenM1 = await wert(
+  `select count(distinct s.baustelle_id) from public.zuweisungen z join public.schichten s on s.id = z.schicht_id where z.mitarbeiter_id = $1`,
+  [M1]
+);
+const erwMitarbeiterM1 = await wert(
+  `select count(distinct m.id) from public.mitarbeiter m
+   where m.id = $1
+      or exists (select 1 from public.zuweisungen z1 join public.zuweisungen z2 on z2.schicht_id = z1.schicht_id
+                 where z1.mitarbeiter_id = $1 and z2.mitarbeiter_id = m.id)`,
+  [M1]
+);
+const erwPresenceM1 = await wert(`select count(*) from public.presence where mitarbeiter_id = $1`, [M1]);
+
+// — mitarbeiter (M1) —
+await als("mitarbeiter", U.ma1);
+await erwarte(`MA ne voit que ses Zuweisungen + celles de ses équipes (${erwZwM1})`, `select count(*) from public.zuweisungen`, [], erwZwM1);
+await erwarte(`MA voit les collègues de SES Schichten uniquement (${erwKollegenZw})`, `select count(*) from public.zuweisungen where mitarbeiter_id <> $1`, [M1], erwKollegenZw);
+await erwarte(`MA ne voit que SES Schichten (${erwSchichtenM1}/${totS})`, `select count(*) from public.schichten`, [], erwSchichtenM1);
+await erwarte(`MA ne voit que SES Baustellen (${erwBaustellenM1}/${totB})`, `select count(*) from public.baustellen`, [], erwBaustellenM1);
+await erwarte(`MA voit sa fiche + ses collègues (${erwMitarbeiterM1})`, `select count(*) from public.mitarbeiter`, [], erwMitarbeiterM1);
+await erwarte(`MA ne voit que SES presences (${erwPresenceM1}/${totP})`, `select count(*) from public.presence`, [], erwPresenceM1);
+await erwarte("MA ne voit que SON urlaub_konto", `select count(*) from public.urlaub_konto`, [], 1);
+await erwarteFehler("MA ne lit pas agg_ma_stunden (§3.4 : jamais d'accès direct aux agg)", `select count(*) from public.agg_ma_stunden`, [], "permission denied");
+await erwarte("MA ne lit pas le Verlauf (event_log → 0 ligne)", `select count(*) from public.event_log`, [], 0);
+await erwarteFehler("MA ne lit pas geo_cache (réservé serveur)", `select count(*) from public.geo_cache`, [], "permission denied");
+await erwarteFehler("MA ne lit pas event_idempotenz (réservé serveur)", `select count(*) from public.event_idempotenz`, [], "permission denied");
+await erwarte("MA ne lit pas le matériel (pas de material.select)", `select count(*) from public.material_bewegungen`, [], 0);
+await erwarte("MA ne voit pas les planungs_faelle", `select count(*) from public.planungs_faelle`, [], 0);
+await erwarteFehler("MA ne crée pas de Schicht (RLS)", `insert into public.schichten (baustelle_id, datum) values ('${B1}', date '2026-07-30')`, [], "row-level security");
+await erwarteFehler("MA ne crée pas de Zuweisung (RLS)", `insert into public.zuweisungen (schicht_id, mitarbeiter_id) values ('${STEAM}', '${M1}')`, [], "row-level security");
+await erwarteAffected("MA ne modifie PAS la Zuweisung d'un collègue (0 ligne)", `update public.zuweisungen set status = 'abgelehnt' where mitarbeiter_id = $1`, [M2], 0);
+await erwarteAffected("MA dépose sa propre presence (beantragt)", `insert into public.presence (mitarbeiter_id, typ, von, bis) values ($1, 'krank', date '2026-08-20', date '2026-08-21')`, [M1], 1);
+await erwarteFehler("MA ne s'auto-genehmigt pas (RLS)", `insert into public.presence (mitarbeiter_id, typ, von, bis, status) values ('${M1}', 'urlaub', date '2026-09-01', date '2026-09-02', 'genehmigt')`, [], "row-level security");
+await erwarteFehler("MA ne dépose pas de presence pour un autre (RLS)", `insert into public.presence (mitarbeiter_id, typ, von, bis) values ('${M2}', 'krank', date '2026-09-01', date '2026-09-02')`, [], "row-level security");
+await erwarteAffected("MA fait son check-in sur SA Zuweisung", `insert into public.checkins (zuweisung_id, created_by) values ($1, $2)`, [Z1, U.ma1], 1);
+await erwarteFehler("MA ne pointe pas pour un collègue (RLS)", `insert into public.checkins (zuweisung_id) values ('${ZD}')`, [], "row-level security");
+
+// — einsatzplaner : lit TOUT le planning, mais ni Verlauf ni agrégats —
+await alsServer();
+const totP2 = await wert(`select count(*) from public.presence`); // le MA vient d'en déposer une
+await als("einsatzplaner", U.planer);
+await erwarte(`einsatzplaner lit tous les Schichten (${totS})`, `select count(*) from public.schichten`, [], totS);
+await erwarte(`einsatzplaner lit toutes les Zuweisungen (${totZ})`, `select count(*) from public.zuweisungen`, [], totZ);
+await erwarte(`einsatzplaner lit toutes les Baustellen (${totB})`, `select count(*) from public.baustellen`, [], totB);
+await erwarte(`einsatzplaner lit toutes les presences (${totP2}, y c. la nouvelle du MA)`, `select count(*) from public.presence`, [], totP2);
+await erwarte(`einsatzplaner lit le matériel (${totMB})`, `select count(*) from public.material_bewegungen`, [], totMB);
+await erwarte("einsatzplaner ne lit pas le Verlauf global (0 ligne)", `select count(*) from public.event_log`, [], 0);
+await erwarteFehler("einsatzplaner ne lit pas les tables agg_* (§3.4 — vues stats plus tard)", `select count(*) from public.agg_ma_stunden`, [], "permission denied");
+await erwarte("einsatzplaner ne voit pas les planungs_faelle (réservés Einsatzleiter/direction)", `select count(*) from public.planungs_faelle`, [], 0);
+
+// — einsatzleiter : voit et traite les planungs_faelle —
+await als("einsatzleiter", U.leiter);
+await erwarte(`einsatzleiter voit les planungs_faelle (${totFaelle})`, `select count(*) from public.planungs_faelle`, [], totFaelle);
+await erwarteAffected("einsatzleiter décide un planungs_fall", `update public.planungs_faelle set status = 'entschieden', entschieden_von = $1, entschieden_am = now() where presence_id = $2`, [U.leiter, Pbea], 1);
+
+// — teamleiter : Verlauf global lisible —
+await als("teamleiter", U.tl);
+const verlaufTL = await wert(`select count(*) from public.event_log`);
+if (Number(verlaufTL) > 0) ok(`teamleiter lit le Verlauf global (${verlaufTL} événements)`);
+else ko("teamleiter ne voit pas event_log");
+
+// — anon : aucun accès —
+await db.query(`reset role`);
+await db.query(`set role anon`);
+await erwarteFehler("anon n'accède à rien (schichten)", `select count(*) from public.schichten`, [], "permission denied");
+await erwarteFehler("anon n'accède à rien (zuweisungen)", `select count(*) from public.zuweisungen`, [], "permission denied");
+await alsServer();
+
+// ---------------------------------------------------------------------------
+// Bilan
+// ---------------------------------------------------------------------------
+console.log(`\n${bestanden + fehler} assertions — ${bestanden} vertes, ${fehler} en échec.`);
+if (fehler) {
+  console.error("✗ Des invariants ne tiennent pas.");
+  process.exit(1);
+}
+console.log("✓ Tous les invariants de la base tiennent.");
+process.exit(0);
