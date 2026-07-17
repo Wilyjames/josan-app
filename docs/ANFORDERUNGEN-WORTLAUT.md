@@ -62,3 +62,7 @@ Autres décisions actées :
 « [sur N2] le verwaltung gere..mais les chiffres remontent chez le statistiker qui peut egalement erfassen d autres kosten. il doit etre flexible . [sur N3] oui pour le mois c est bon »
 
 « dans les besondere trajet..le style est frei wählbar ( c est a dire startpunkt , umweg , endpunkt) il peut meme avoir la combinaison des 2.. parcequ un mitarbeiter peut aller chercher le materiel ou faire une tache precise pour l entreprise sans que cel a n est trait a un chantier... tout les anfrages de carburant qui n ont pas trait aux chantier doivent etre des kosten qui seront pauschaliser et redistruibuer a tout les chantiers lorsque nous voulons savoir si un chanitier a ete deficitatireou pas..mais le tank pour un baustelle n est rien qu attribuer a ce baustelle »
+
+« tu doit trouver un endroit pour mettre egalement mon nom : pour dire que le logiciel a ete devellopé par Romuald Wilfrid Nya »
+
+« celui qui s occuppe du material doit avoir acces au wochenplannung parceque son travail ne commence que quand le EZP a planifier un material.. »
