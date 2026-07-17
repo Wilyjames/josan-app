@@ -467,7 +467,23 @@ I18N.fr={
 "TÜV-Ampel: grün > 30 Tage · orange ≤ 30 · rot ≤ 7 oder abgelaufen.":"Feu CT : vert > 30 jours · orange ≤ 30 · rouge ≤ 7 ou expiré.",
 "Die Zuordnung ist historisiert — jeder Wechsel schließt die alte Periode und öffnet eine neue.":"L'attribution est historisée — chaque changement clôt l'ancienne période et en ouvre une nouvelle.",
 "Kennzeichen ist Pflicht":"L'immatriculation est obligatoire","Verbrauch muss größer 0 sein":"La consommation doit être supérieure à 0",
-"Kennzeichen bereits vergeben":"Immatriculation déjà attribuée","Unbekannter Status":"Statut inconnu","Fahrzeug nicht gefunden":"Véhicule introuvable"
+"Kennzeichen bereits vergeben":"Immatriculation déjà attribuée","Unbekannter Status":"Statut inconnu","Fahrzeug nicht gefunden":"Véhicule introuvable",
+"Angefordert":"Demandé","Eingereicht":"Envoyé","Akzeptiert":"Accepté",
+"Leistungsnachweis(e) abgelehnt — bitte korrigieren":"Attestation(s) refusée(s) — merci de corriger",
+"Leistungsnachweis(e) angefordert — bitte hochladen":"Attestation(s) demandée(s) — merci de téléverser",
+"Leistungsnachweis hochgeladen — danke!":"Attestation téléversée — merci !",
+"Bereits geprüft — kann nicht entfernt werden":"Déjà vérifiée — impossible de supprimer",
+"Upload entfernt":"Téléversement supprimé",
+"offene Nachweise — bitte hochladen bzw. korrigieren":"attestations en attente — à téléverser ou corriger",
+"Alles erledigt — keine offenen Leistungsnachweise.":"Tout est fait — aucune attestation en attente.",
+"Für dich als Sakra sind aktuell keine Schichten mit Leistungsnachweis geplant.":"En tant que Sakra, aucune vacation avec attestation n'est planifiée pour l'instant.",
+"Nachweis ansehen":"Voir l'attestation","Leistungsnachweis hochladen":"Téléverser l'attestation",
+"Korrigieren & neu hochladen":"Corriger & téléverser à nouveau",
+"Wird vom LN-Management geprüft":"En cours de vérification par le LN-Management",
+"neu hochladen":"téléverser à nouveau","Wird hochgeladen …":"Téléversement en cours …",
+"Akzeptiert — LN auf der Baustelle gesetzt":"Accepté — LN coché sur le chantier",
+"Zu jeder Schicht, in der du Sakra bist, wird dein Leistungsnachweis angefordert. Lade ein Foto oder PDF hoch; das LN-Management prüft und hakt den LN auf der Baustelle ab.":"Pour chaque vacation où tu es Sakra, ton attestation de prestation est demandée. Téléverse une photo ou un PDF ; le LN-Management vérifie et coche le LN sur le chantier.",
+"Datei nicht gefunden":"Fichier introuvable"
 };
 I18N.en={
 "Adressen":"Addresses","BAUSTELLEN-ADRESSEN":"SITE ADDRESSES","Adressen erfasst":"addresses entered",
@@ -902,7 +918,23 @@ I18N.en={
 "TÜV-Ampel: grün > 30 Tage · orange ≤ 30 · rot ≤ 7 oder abgelaufen.":"MOT traffic light: green > 30 days · orange ≤ 30 · red ≤ 7 or expired.",
 "Die Zuordnung ist historisiert — jeder Wechsel schließt die alte Periode und öffnet eine neue.":"Assignments are historized — every change closes the old period and opens a new one.",
 "Kennzeichen ist Pflicht":"License plate is required","Verbrauch muss größer 0 sein":"Consumption must be greater than 0",
-"Kennzeichen bereits vergeben":"License plate already in use","Unbekannter Status":"Unknown status","Fahrzeug nicht gefunden":"Vehicle not found"
+"Kennzeichen bereits vergeben":"License plate already in use","Unbekannter Status":"Unknown status","Fahrzeug nicht gefunden":"Vehicle not found",
+"Angefordert":"Requested","Eingereicht":"Submitted","Akzeptiert":"Accepted",
+"Leistungsnachweis(e) abgelehnt — bitte korrigieren":"Performance record(s) rejected — please correct",
+"Leistungsnachweis(e) angefordert — bitte hochladen":"Performance record(s) requested — please upload",
+"Leistungsnachweis hochgeladen — danke!":"Performance record uploaded — thank you!",
+"Bereits geprüft — kann nicht entfernt werden":"Already reviewed — cannot be removed",
+"Upload entfernt":"Upload removed",
+"offene Nachweise — bitte hochladen bzw. korrigieren":"open records — please upload or correct",
+"Alles erledigt — keine offenen Leistungsnachweise.":"All done — no open performance records.",
+"Für dich als Sakra sind aktuell keine Schichten mit Leistungsnachweis geplant.":"As Sakra, no shifts with a performance record are currently planned for you.",
+"Nachweis ansehen":"View record","Leistungsnachweis hochladen":"Upload performance record",
+"Korrigieren & neu hochladen":"Correct & re-upload",
+"Wird vom LN-Management geprüft":"Being reviewed by LN management",
+"neu hochladen":"re-upload","Wird hochgeladen …":"Uploading …",
+"Akzeptiert — LN auf der Baustelle gesetzt":"Accepted — LN checked on the site",
+"Zu jeder Schicht, in der du Sakra bist, wird dein Leistungsnachweis angefordert. Lade ein Foto oder PDF hoch; das LN-Management prüft und hakt den LN auf der Baustelle ab.":"For every shift where you are Sakra, your performance record is requested. Upload a photo or PDF; LN management reviews it and checks the LN on the site.",
+"Datei nicht gefunden":"File not found"
 };
 I18N.tr={
 "Adressen":"Adresler","BAUSTELLEN-ADRESSEN":"ŞANTİYE ADRESLERİ","Adressen erfasst":"adres girildi",
@@ -1244,7 +1276,23 @@ I18N.tr={
 "TÜV-Ampel: grün > 30 Tage · orange ≤ 30 · rot ≤ 7 oder abgelaufen.":"TÜV lambası: yeşil > 30 gün · turuncu ≤ 30 · kırmızı ≤ 7 veya süresi geçmiş.",
 "Die Zuordnung ist historisiert — jeder Wechsel schließt die alte Periode und öffnet eine neue.":"Atamalar geçmişe kaydedilir — her değişiklik eski dönemi kapatır ve yenisini açar.",
 "Kennzeichen ist Pflicht":"Plaka zorunludur","Verbrauch muss größer 0 sein":"Tüketim 0'dan büyük olmalı",
-"Kennzeichen bereits vergeben":"Plaka zaten kullanımda","Unbekannter Status":"Bilinmeyen durum","Fahrzeug nicht gefunden":"Araç bulunamadı"
+"Kennzeichen bereits vergeben":"Plaka zaten kullanımda","Unbekannter Status":"Bilinmeyen durum","Fahrzeug nicht gefunden":"Araç bulunamadı",
+"Angefordert":"İstendi","Eingereicht":"Gönderildi","Akzeptiert":"Kabul edildi",
+"Leistungsnachweis(e) abgelehnt — bitte korrigieren":"Hizmet belgesi reddedildi — lütfen düzeltin",
+"Leistungsnachweis(e) angefordert — bitte hochladen":"Hizmet belgesi istendi — lütfen yükleyin",
+"Leistungsnachweis hochgeladen — danke!":"Hizmet belgesi yüklendi — teşekkürler!",
+"Bereits geprüft — kann nicht entfernt werden":"Zaten kontrol edildi — kaldırılamaz",
+"Upload entfernt":"Yükleme kaldırıldı",
+"offene Nachweise — bitte hochladen bzw. korrigieren":"bekleyen belgeler — lütfen yükleyin veya düzeltin",
+"Alles erledigt — keine offenen Leistungsnachweise.":"Her şey tamam — bekleyen hizmet belgesi yok.",
+"Für dich als Sakra sind aktuell keine Schichten mit Leistungsnachweis geplant.":"Sakra olarak şu anda hizmet belgesi gereken bir vardiyan planlanmadı.",
+"Nachweis ansehen":"Belgeyi görüntüle","Leistungsnachweis hochladen":"Hizmet belgesi yükle",
+"Korrigieren & neu hochladen":"Düzelt & yeniden yükle",
+"Wird vom LN-Management geprüft":"LN yönetimi tarafından kontrol ediliyor",
+"neu hochladen":"yeniden yükle","Wird hochgeladen …":"Yükleniyor …",
+"Akzeptiert — LN auf der Baustelle gesetzt":"Kabul edildi — LN şantiyede işaretlendi",
+"Zu jeder Schicht, in der du Sakra bist, wird dein Leistungsnachweis angefordert. Lade ein Foto oder PDF hoch; das LN-Management prüft und hakt den LN auf der Baustelle ab.":"Sakra olduğun her vardiya için hizmet belgen istenir. Bir fotoğraf veya PDF yükle; LN yönetimi kontrol eder ve LN'yi şantiyede işaretler.",
+"Datei nicht gefunden":"Dosya bulunamadı"
 };
 I18N.pl={
 "Adressen":"Adresy","BAUSTELLEN-ADRESSEN":"ADRESY BUDÓW","Adressen erfasst":"adresów wprowadzono",
@@ -1586,7 +1634,23 @@ I18N.pl={
 "TÜV-Ampel: grün > 30 Tage · orange ≤ 30 · rot ≤ 7 oder abgelaufen.":"Światła przeglądu: zielone > 30 dni · pomarańczowe ≤ 30 · czerwone ≤ 7 lub po terminie.",
 "Die Zuordnung ist historisiert — jeder Wechsel schließt die alte Periode und öffnet eine neue.":"Przypisania są historyzowane — każda zmiana zamyka stary okres i otwiera nowy.",
 "Kennzeichen ist Pflicht":"Rejestracja jest obowiązkowa","Verbrauch muss größer 0 sein":"Zużycie musi być większe od 0",
-"Kennzeichen bereits vergeben":"Rejestracja już zajęta","Unbekannter Status":"Nieznany status","Fahrzeug nicht gefunden":"Nie znaleziono pojazdu"
+"Kennzeichen bereits vergeben":"Rejestracja już zajęta","Unbekannter Status":"Nieznany status","Fahrzeug nicht gefunden":"Nie znaleziono pojazdu",
+"Angefordert":"Zażądano","Eingereicht":"Przesłano","Akzeptiert":"Zaakceptowano",
+"Leistungsnachweis(e) abgelehnt — bitte korrigieren":"Poświadczenie odrzucone — proszę poprawić",
+"Leistungsnachweis(e) angefordert — bitte hochladen":"Poświadczenie wymagane — proszę przesłać",
+"Leistungsnachweis hochgeladen — danke!":"Poświadczenie przesłane — dziękujemy!",
+"Bereits geprüft — kann nicht entfernt werden":"Już sprawdzone — nie można usunąć",
+"Upload entfernt":"Przesłany plik usunięty",
+"offene Nachweise — bitte hochladen bzw. korrigieren":"oczekujące poświadczenia — prześlij lub popraw",
+"Alles erledigt — keine offenen Leistungsnachweise.":"Wszystko gotowe — brak oczekujących poświadczeń.",
+"Für dich als Sakra sind aktuell keine Schichten mit Leistungsnachweis geplant.":"Jako Sakra nie masz obecnie zaplanowanych zmian z poświadczeniem.",
+"Nachweis ansehen":"Zobacz poświadczenie","Leistungsnachweis hochladen":"Prześlij poświadczenie",
+"Korrigieren & neu hochladen":"Popraw i prześlij ponownie",
+"Wird vom LN-Management geprüft":"Sprawdzane przez LN-Management",
+"neu hochladen":"prześlij ponownie","Wird hochgeladen …":"Przesyłanie …",
+"Akzeptiert — LN auf der Baustelle gesetzt":"Zaakceptowano — LN zaznaczony na budowie",
+"Zu jeder Schicht, in der du Sakra bist, wird dein Leistungsnachweis angefordert. Lade ein Foto oder PDF hoch; das LN-Management prüft und hakt den LN auf der Baustelle ab.":"Dla każdej zmiany, na której jesteś Sakra, wymagane jest Twoje poświadczenie. Prześlij zdjęcie lub PDF; LN-Management sprawdza i zaznacza LN na budowie.",
+"Datei nicht gefunden":"Nie znaleziono pliku"
 };
 I18N.ro={
 "Adressen":"Adrese","BAUSTELLEN-ADRESSEN":"ADRESE ȘANTIERE","Adressen erfasst":"adrese introduse",
@@ -1928,7 +1992,23 @@ I18N.ro={
 "TÜV-Ampel: grün > 30 Tage · orange ≤ 30 · rot ≤ 7 oder abgelaufen.":"Semafor ITP: verde > 30 zile · portocaliu ≤ 30 · roșu ≤ 7 sau expirat.",
 "Die Zuordnung ist historisiert — jeder Wechsel schließt die alte Periode und öffnet eine neue.":"Atribuirile sunt istorizate — fiecare schimbare închide perioada veche și deschide una nouă.",
 "Kennzeichen ist Pflicht":"Numărul de înmatriculare este obligatoriu","Verbrauch muss größer 0 sein":"Consumul trebuie să fie mai mare de 0",
-"Kennzeichen bereits vergeben":"Număr deja atribuit","Unbekannter Status":"Stare necunoscută","Fahrzeug nicht gefunden":"Vehiculul nu a fost găsit"
+"Kennzeichen bereits vergeben":"Număr deja atribuit","Unbekannter Status":"Stare necunoscută","Fahrzeug nicht gefunden":"Vehiculul nu a fost găsit",
+"Angefordert":"Solicitat","Eingereicht":"Trimis","Akzeptiert":"Acceptat",
+"Leistungsnachweis(e) abgelehnt — bitte korrigieren":"Dovadă respinsă — te rugăm corectează",
+"Leistungsnachweis(e) angefordert — bitte hochladen":"Dovadă solicitată — te rugăm încarcă",
+"Leistungsnachweis hochgeladen — danke!":"Dovadă încărcată — mulțumim!",
+"Bereits geprüft — kann nicht entfernt werden":"Deja verificată — nu poate fi ștearsă",
+"Upload entfernt":"Încărcare ștearsă",
+"offene Nachweise — bitte hochladen bzw. korrigieren":"dovezi în așteptare — încarcă sau corectează",
+"Alles erledigt — keine offenen Leistungsnachweise.":"Totul e gata — nicio dovadă în așteptare.",
+"Für dich als Sakra sind aktuell keine Schichten mit Leistungsnachweis geplant.":"Ca Sakra, momentan nu ai ture planificate cu dovadă de prestație.",
+"Nachweis ansehen":"Vezi dovada","Leistungsnachweis hochladen":"Încarcă dovada",
+"Korrigieren & neu hochladen":"Corectează și reîncarcă",
+"Wird vom LN-Management geprüft":"Se verifică de către LN-Management",
+"neu hochladen":"reîncarcă","Wird hochgeladen …":"Se încarcă …",
+"Akzeptiert — LN auf der Baustelle gesetzt":"Acceptat — LN bifat pe șantier",
+"Zu jeder Schicht, in der du Sakra bist, wird dein Leistungsnachweis angefordert. Lade ein Foto oder PDF hoch; das LN-Management prüft und hakt den LN auf der Baustelle ab.":"Pentru fiecare tură în care ești Sakra, ți se solicită dovada de prestație. Încarcă o poză sau un PDF; LN-Management verifică și bifează LN pe șantier.",
+"Datei nicht gefunden":"Fișier negăsit"
 };
 
 function ttFor(lang,str){if(!str||!lang||lang==="de")return str;

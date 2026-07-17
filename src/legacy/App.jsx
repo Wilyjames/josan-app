@@ -21,6 +21,7 @@ import { queryClient } from "../data/queryClient.js";
 import { NotificationBell, PushOptIn } from "../modules/notifications/index.js";
 import { useBestaetigung, useUnbestaetigt, SchichtBestaetigung, GanzeWocheLeiste, UnbestaetigtBoard, seedeDemoBestaetigung, bestaetigungRepository } from "../modules/bestaetigung/index.js";
 import { KraftstoffBereich, KraftstoffLeitstand, MitAutoRecap, useLeitstand, useLeitstandBadge, seedeDemoKraftstoff, wocheDynamisch, besondereFahrten, schichtTag } from "../modules/kraftstoff/index.js";
+import { SakraLnBereich, seedeDemoLn, istSakra } from "../modules/ln/index.js";
 import { FuhrparkBereich } from "../modules/fuhrpark/index.js";
 import { parseWorkbook, exportWorkbook, parseRegister, exportBaukastenExcel } from "../lib/excel.js";
 import { AUSGABE_TYPEN, FIN_DEF, normFin, KM_EINHEIT, KM_KAT, isRegStorno, buildGeld, calcFuelWeek, kostenmodellRechnen } from "../lib/geld.js";
@@ -422,6 +423,9 @@ export default function App({account,onSignOut}={}){
     seedeDemoBestaetigung(d.weeks[d.weeks.length>1?1:0]);
     // P3 : Kraftstoff-Anfragen (3 statuts + Beleg manquant + saldo) + Fuhrpark
     seedeDemoKraftstoff(d.weeks);
+    // P4 : LN du Sakra (angefordert/eingereicht/abgelehnt) — merge dans state:ln
+    // et resync React (une seule clé partagée par la vue v1 et le module).
+    setLnStateS(seedeDemoLn(d.weeks,S.ln||{}));
   },[account,data]);
 
   useEffect(()=>{if(DEMO){setLoaded(true);return;}(async()=>{
@@ -589,6 +593,7 @@ export default function App({account,onSignOut}={}){
     setDispoProfiles(S.dispoprofiles||{});setDispoMsgs(S.dispomsgs||[]);setShowroom(S.showroom||[]);
     seedeDemoBestaetigung(d.weeks[d.weeks.length>1?1:0]); // 4 états de Bestätigung visibles
     seedeDemoKraftstoff(d.weeks); // P3 : Anfragen Kraftstoff + Fuhrpark + saldo
+    setLnState(seedeDemoLn(d.weeks,S.ln||{})); // P4 : LN Sakra (angefordert/eingereicht/abgelehnt)
     toast("Demo geladen — alle Rollen & Szenarien aktiv (Rollen-PINs 1111–7777, Master 2026)");};
 
   if(!loaded)return<div className="boot"><style>{css}</style><div className="boot-in"><span className="dot"/>Josan Einsatzplanung lädt …</div></div>;
@@ -3657,7 +3662,7 @@ function MA({data,name,wi,setWi,antraege,setAntraege,hinweise,conf,setConf,msgs,
         anwesen={anwesen} setAnwesen={setAnwesen}/>}
       {tab==="stunden"&&<MaStunden data={data} name={name} antraege={antraege}/>}
       {tab==="chat"&&<MaChat data={data} name={name} me={me} msgs={msgs} setMsgs={setMsgs} toast={toast} brett={brett} brettAck={brettAck} setBrettAck={setBrettAck}/>}
-      {tab==="antr"&&<MaAntraege antraege={antraege} name={name} setModal={setModal} me={me} data={data} toast={toast}/>}
+      {tab==="antr"&&<MaAntraege antraege={antraege} name={name} setModal={setModal} me={me} data={data} toast={toast} setLnState={setLnState}/>}
       {tab==="profil"&&<MaProfil me={me} data={data} lohn={lohn} setStammdaten={setStammdaten} toast={toast} qualis={qualis} setQualis={setQualis} verf={verf} setVerf={setVerf} viewAs={viewAs}/>}
     </div>
     <nav className="tabbar">
@@ -4050,15 +4055,22 @@ function MaChat({data,name,me,msgs,setMsgs,toast,brett,brettAck,setBrettAck}){
 }
 
 // ---------- MA · ANTRÄGE (+ entrée Kraftstoff v2 — module P3) ----------
-function MaAntraege({antraege,name,setModal,me,data,toast}){
-  const[bereich,setBereich]=useState(null); // null | "kraftstoff" — monte le module v2
+function MaAntraege({antraege,name,setModal,me,data,toast,setLnState}){
+  const[bereich,setBereich]=useState(null); // null | "kraftstoff" | "ln" — monte le module v2
   const meine=antraege.filter(a=>a.name===name).sort((a,b)=>b.erstellt.localeCompare(a.erstellt));
+  const sakra=istSakra(data,name); // Bereich LN visible seulement pour un Sakra
+  // Resync de l'état React legacy après une écriture du module (clé state:ln partagée avec la vue v1).
+  const lnSync=async()=>{if(setLnState)setLnState(await sGet("state:ln",{}));};
   if(bereich==="kraftstoff")
     return<KraftstoffBereich me={me} name={name} sd={data.stammdaten} toast={toast}
+      onZurueck={()=>setBereich(null)}/>;
+  if(bereich==="ln")
+    return<SakraLnBereich data={data} name={name} toast={toast} onSync={lnSync}
       onZurueck={()=>setBereich(null)}/>;
   return(<div>
     <div className="antr-btns four">
       <button className="kf-entry" onClick={()=>setBereich("kraftstoff")}>⛽<span>{tt("Kraftstoff")}</span></button>
+      {sakra&&<button className="kf-entry" onClick={()=>setBereich("ln")}>⭐<span>{tt("Leistungsnachweise")}</span></button>}
       <button onClick={()=>setModal("urlaub")}>🏖<span>{tt("Urlaub")}</span></button>
       <button onClick={()=>setModal("krank")}>🤒<span>{tt("Krankmeldung")}</span></button>
       <button onClick={()=>setModal("gespraech")}>💬<span>{tt("Gespräch")}</span></button>

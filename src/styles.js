@@ -1778,6 +1778,8 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .kf-chip.blau{background:#E7EEF6;color:${C.blue}}
 .kf-chip.grau{background:${C.lineSoft};color:${C.slate}}
 .kf-abl{background:${C.redSoft};border:1px solid #F0C9C9;border-radius:10px;padding:8px 11px;font-size:12px;color:${C.red};font-weight:700}
+.ln-ok{font-size:11.5px;font-weight:800;color:${C.green}}
+.linkbtn.warn{color:${C.red}}
 .kf-beleg{border:1.5px dashed ${C.amber};background:${C.amberSoft};border-radius:13px;padding:11px;display:flex;flex-direction:column;gap:8px}
 .kf-beleg-h{font-size:12.5px;color:#7C4713}
 .kf-beleg-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}

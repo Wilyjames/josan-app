@@ -1,0 +1,149 @@
+// ============================================================
+//  SakraLnBereich — Bereich « Leistungsnachweise » du Konto Sakra
+//  (P4, cahier §12). Mobile-first. Chaque Schicht du Sakra affiche
+//  son statut LN (angefordert / eingereicht / abgelehnt+Motiv /
+//  akzeptiert) ; upload photo/PDF → einreichen ; après un rejet, un
+//  bandeau rouge (motif + note du LN-Managers) et « Korrigieren &
+//  neu hochladen ». Notification récapitulative à l'ouverture.
+// ============================================================
+import { useEffect, useRef, useState } from "react";
+import { tt } from "../../../i18n.js";
+import { dateLabel, DAYS_S } from "../../../lib/dates.js";
+import { getFile, downloadDataUrl } from "../../../lib/files.js";
+import { LN_STATUS_META } from "../logic.js";
+import { useSakraLn } from "../hooks.js";
+
+export default function SakraLnBereich({ data, name, toast, onSync, onZurueck }) {
+  const { laedt, eintraege, bilanz, einreichen, entfernen } = useSakraLn(data, name, { onSync });
+  const fileRef = useRef();
+  const [ziel, setZiel] = useState(null);   // eintrag ciblé par le sélecteur de fichier
+  const [busy, setBusy] = useState("");      // key en cours d'upload
+
+  // ---- Notification récapitulative à l'ouverture (une fois) ----
+  const gemeldet = useRef(false);
+  useEffect(() => {
+    if (gemeldet.current || laedt) return;
+    gemeldet.current = true;
+    if (!toast) return;
+    if (bilanz.abgelehnt > 0)
+      toast(`❗ ${bilanz.abgelehnt} ${tt("Leistungsnachweis(e) abgelehnt — bitte korrigieren")}`, "warn");
+    else if (bilanz.angefordert > 0)
+      toast(`📄 ${bilanz.angefordert} ${tt("Leistungsnachweis(e) angefordert — bitte hochladen")}`);
+  }, [laedt]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const dateiWaehlen = async (ev) => {
+    const f = ev.target.files && ev.target.files[0];
+    ev.target.value = "";
+    if (!f || !ziel) { setZiel(null); return; }
+    setBusy(ziel.key);
+    try {
+      await einreichen(ziel, f);
+      toast && toast(tt("Leistungsnachweis hochgeladen — danke!"));
+    } catch (err) { toast && toast(err.message, "err"); }
+    setBusy(""); setZiel(null);
+  };
+
+  const hochladen = (eintrag) => {
+    setZiel(eintrag);
+    setTimeout(() => fileRef.current && fileRef.current.click(), 0);
+  };
+
+  const oeffnen = async (eintrag) => {
+    if (!eintrag.fileId) return;
+    const f = await getFile(eintrag.fileId);
+    if (!f) return toast && toast(tt("Datei nicht gefunden"), "err");
+    downloadDataUrl(eintrag.fname || "Leistungsnachweis", f.data);
+  };
+
+  const zuruecknehmen = async (eintrag) => {
+    const r = await entfernen(eintrag);
+    if (r && r.verweigert) toast && toast(tt("Bereits geprüft — kann nicht entfernt werden"), "warn");
+    else toast && toast(tt("Upload entfernt"));
+  };
+
+  return (
+    <div className="kf-bereich">
+      <div className="kf-head no-print">
+        {onZurueck && <button className="linkbtn" onClick={onZurueck}>‹ {tt("Zurück zu den Anträgen")}</button>}
+      </div>
+
+      {/* ---- Récapitulatif ---- */}
+      <div className={"kf-saldo" + (bilanz.offen > 0 ? " neg" : "")}>
+        <div className="kf-saldo-l">
+          <span className="lbl" style={{ margin: 0 }}>⭐ {tt("Leistungsnachweise")}</span>
+          <b className="kf-saldo-v">{bilanz.offen > 0 ? bilanz.offen : "✓"}</b>
+          <span className="kf-saldo-h">
+            {bilanz.offen > 0
+              ? tt("offene Nachweise — bitte hochladen bzw. korrigieren")
+              : tt("Alles erledigt — keine offenen Leistungsnachweise.")}
+          </span>
+        </div>
+      </div>
+
+      <div className="kf-liste">
+        {laedt && <div className="hint">{tt("Wird geladen …")}</div>}
+        {!laedt && !eintraege.length &&
+          <div className="empty">{tt("Für dich als Sakra sind aktuell keine Schichten mit Leistungsnachweis geplant.")}</div>}
+
+        {eintraege.map((e) => {
+          const meta = LN_STATUS_META[e.status] || LN_STATUS_META.angefordert;
+          const laueft = busy === e.key;
+          return (
+            <div key={e.key} className={"kf-item " + meta.farbe}>
+              <div className="kf-item-h">
+                <b className="kf-item-t">🛠 {e.baustelle || tt("Schicht")}</b>
+                <span className={"kf-chip " + meta.farbe}>{meta.ic} {tt(meta.label)}</span>
+                <span className="kf-item-d">{e.dd ? `${tt(DAYS_S[e.d])} ${dateLabel(e.dd)}` : ""}</span>
+              </div>
+              <div className="kf-item-g">
+                {e.uhrzeit || ""}{e.funktion ? ` · ${e.funktion}` : ""}{e.kunde ? ` · ${e.kunde}` : ""}
+              </div>
+
+              {/* Bandeau de rejet — motif + note du LN-Managers */}
+              {e.status === "abgelehnt" &&
+                <div className="kf-abl">
+                  ✕ {tt("Abgelehnt")}{e.motiv ? `: ${e.motiv}` : ""}
+                  {e.note && <div style={{ fontWeight: 600, marginTop: 3 }}>„{e.note}“</div>}
+                </div>}
+
+              {/* Fichier déposé (consultable) */}
+              {e.fileId &&
+                <div className="kf-item-z">
+                  <button className="linkbtn" onClick={() => oeffnen(e)}>📎 {e.fname || tt("Nachweis ansehen")}</button>
+                </div>}
+
+              {/* Actions selon statut */}
+              <div className="kf-item-z no-print">
+                {e.status === "angefordert" &&
+                  <button className="btn-prim" disabled={laueft} onClick={() => hochladen(e)}>
+                    {laueft ? tt("Wird hochgeladen …") : `📤 ${tt("Leistungsnachweis hochladen")}`}
+                  </button>}
+
+                {e.status === "abgelehnt" &&
+                  <button className="btn-prim" disabled={laueft} onClick={() => hochladen(e)}>
+                    {laueft ? tt("Wird hochgeladen …") : `🔄 ${tt("Korrigieren & neu hochladen")}`}
+                  </button>}
+
+                {e.status === "eingereicht" && <>
+                  <span className="kf-vh">⏳ {tt("Wird vom LN-Management geprüft")}</span>
+                  <button className="linkbtn" onClick={() => hochladen(e)}>{tt("neu hochladen")}</button>
+                  <button className="linkbtn warn" onClick={() => zuruecknehmen(e)}>{tt("entfernen")}</button>
+                </>}
+
+                {e.status === "akzeptiert" &&
+                  <span className="ln-ok">✓ {tt("Akzeptiert — LN auf der Baustelle gesetzt")}</span>}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      <input ref={fileRef} type="file" accept="image/*,application/pdf" capture="environment"
+        style={{ display: "none" }} onChange={dateiWaehlen} />
+
+      <div className="hint">
+        {tt("Zu jeder Schicht, in der du Sakra bist, wird dein Leistungsnachweis angefordert. Lade ein Foto oder PDF hoch; das LN-Management prüft und hakt den LN auf der Baustelle ab.")}
+      </div>
+    </div>
+  );
+}
