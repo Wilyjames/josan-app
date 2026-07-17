@@ -1937,6 +1937,143 @@ await als("mitarbeiter", U.ma1);
 await erwarte("un MA non concerné ne voit aucune liaison ln_schichten (LN sans Sakra)", `select count(*) from public.ln_schichten`, [], 0);
 await alsServer();
 
+// ===========================================================================
+// T. LN/Rechnung/Tankbeleg — Leistungszeitraum + Baustelle (multi-chantiers).
+//    Wortlaut (ajouts 17.07) : 3 sources d'un LN (sakra/mitarbeiter/ln_manager) ;
+//    einstellen le Leistungszeitraum → attribué à TOUTES les Baustellen de la
+//    période (un LN → plusieurs Baustellen) ; même logique Rechnung (Nr prise de
+//    l'Ausgangstabelle, distribuée à toutes les Baustellen du Zeitraum) ; un
+//    Tankbeleg s'attribue à un Baustellenkasten, plusieurs par Baustelle + note.
+// ===========================================================================
+abschnitt("T. LN/Rechnung/Tankbeleg — Leistungszeitraum + Baustelle (multi-chantiers)");
+
+// Baustellen SANS Sakra (pas de LN « 1 Schicht » auto) — fenêtre isolée (nov.).
+// BLA/BLB se chevauchent dans [03→05.11] ; BLC (20.11) est HORS période.
+const BLA = await wert(`insert into public.baustellen (name, kunde) values ('BS Zeit A', 'Netz DUS') returning id`);
+const BLB = await wert(`insert into public.baustellen (name, kunde) values ('BS Zeit B', 'Netz DUS') returning id`);
+const BLC = await wert(`insert into public.baustellen (name, kunde) values ('BS Zeit C', 'Netz DUS') returning id`);
+await db.exec(`
+  insert into public.schichten (baustelle_id, datum, von, bis) values
+    ('${BLA}', date '2026-11-03', time '07:00', time '15:00'),
+    ('${BLA}', date '2026-11-04', time '07:00', time '15:00'),
+    ('${BLB}', date '2026-11-04', time '07:00', time '15:00'),
+    ('${BLB}', date '2026-11-05', time '07:00', time '15:00'),
+    ('${BLC}', date '2026-11-20', time '07:00', time '15:00');
+`);
+
+// --- 1) LN : 3 sources (sakra / mitarbeiter / ln_manager) -------------------
+await als("mitarbeiter", U.ma1);
+await erwarteFehler("un non-LN-Manager ne peut pas erfassen un LN (ln.bearbeiten)", `select public.ln_erfassen('sakra'::public.ln_quelle)`, [], "ln.bearbeiten");
+await als("ln_manager", U.lnman);
+const LNq_s = js(await un(`select public.ln_erfassen('sakra'::public.ln_quelle, null, '${M2}', 'req-t-es') as r`)).ln_id;
+const LNq_m = js(await un(`select public.ln_erfassen('mitarbeiter'::public.ln_quelle, null, '${M1}', 'req-t-em') as r`)).ln_id;
+const DLNq = await wert(`insert into public.dateien (pfad, klassifikation) values ('ln/upload-lnman.pdf', 'leistungsnachweis') returning id`);
+const LNq_l = js(await un(`select public.ln_erfassen('ln_manager'::public.ln_quelle, '${DLNq}', null, 'req-t-el') as r`)).ln_id;
+await alsServer();
+await erwarte("(a) LN fourni par le Sakra → quelle 'sakra', LN nu (schicht/baustelle NULL), angefordert", `select quelle = 'sakra' and schicht_id is null and baustelle_id is null and status = 'angefordert' from public.leistungsnachweise where id = $1`, [LNq_s], "true");
+await erwarte("(b) LN fourni par le Mitarbeiter → quelle 'mitarbeiter'", `select quelle from public.leistungsnachweise where id = $1`, [LNq_m], "mitarbeiter");
+await erwarte("(c) LN uploadé par le LN-Manager (avec Datei) → quelle 'ln_manager', eingereicht, Datei rattachée", `select quelle = 'ln_manager' and status = 'eingereicht' and datei_id = $2 from public.leistungsnachweise where id = $1`, [LNq_l, DLNq], "true");
+await erwarte("… les 3 sources d'un LN sont distinctes", `select count(distinct quelle) from public.leistungsnachweise where id in ($1, $2, $3)`, [LNq_s, LNq_m, LNq_l], 3);
+
+// --- 2) einstellen le Leistungszeitraum → attribué à TOUTES les Baustellen ---
+await als("mitarbeiter", U.ma1);
+await erwarteFehler("un non-LN-Manager ne zuordnet pas par Zeitraum (ln.bearbeiten)", `select public.ln_zeitraum_zuordnen('${LNq_l}', date '2026-11-03', date '2026-11-05')`, [], "ln.bearbeiten");
+await als("ln_manager", U.lnman);
+const rTz = js(await un(`select public.ln_zeitraum_zuordnen($1, date '2026-11-03', date '2026-11-05', 'req-t-z1') as r`, [LNq_l]));
+await alsServer();
+if (rTz.anzahl_baustellen === 2 && rTz.anzahl_schichten === 4) ok("Zeitraum [03→05.11] → 2 Baustellen (A,B) et 4 Schichten couvertes (RPC)");
+else ko(`Zeitraum → attendu 2 Baustellen / 4 Schichten, obtenu ${rTz.anzahl_baustellen}/${rTz.anzahl_schichten}`);
+await erwarte("… von/bis posés, status akzeptiert, typ 'manuell', Zuordnung confirmée", `select von_datum = date '2026-11-03' and bis_datum = date '2026-11-05' and status = 'akzeptiert' and zuordnung_typ = 'manuell' and zuordnung_bestaetigt_am is not null from public.leistungsnachweise where id = $1`, [LNq_l], "true");
+await erwarte("un LN couvre PLUSIEURS Baustellen : ln_baustellen = 2", `select count(*) from public.ln_baustellen where ln_id = $1`, [LNq_l], 2);
+await erwarte("… la Baustelle A est rattachée", `select count(*) from public.ln_baustellen where ln_id = $1 and baustelle_id = $2`, [LNq_l, BLA], 1);
+await erwarte("… la Baustelle B est rattachée", `select count(*) from public.ln_baustellen where ln_id = $1 and baustelle_id = $2`, [LNq_l, BLB], 1);
+await erwarte("… la Baustelle C (hors période) N'EST PAS rattachée", `select count(*) from public.ln_baustellen where ln_id = $1 and baustelle_id = $2`, [LNq_l, BLC], 0);
+await erwarte("… ln_schichten couvre les 4 Schichten des 2 Baustellen", `select count(*) from public.ln_schichten where ln_id = $1`, [LNq_l], 4);
+await erwarte("… le LN se coche sur les Schichten de A (2)", cochX(BLA), [], 2);
+await erwarte("… le LN se coche sur les Schichten de B (2)", cochX(BLB), [], 2);
+await erwarte("… la Baustelle hors période (C) reste non cochée (0)", cochX(BLC), [], 0);
+await als("ln_manager", U.lnman);
+const rTzb = js(await un(`select public.ln_zeitraum_zuordnen($1, date '2026-11-03', date '2026-11-05', 'req-t-z1') as r`, [LNq_l]));
+await alsServer();
+if (rTzb.bereits_verarbeitet === true) ok("rejeu ln_zeitraum_zuordnen → bereits_verarbeitet");
+else ko("rejeu ln_zeitraum_zuordnen — aurait dû être ignoré");
+
+// --- 3) réassignation dynamique : élargir la période inclut C ---------------
+await als("ln_manager", U.lnman);
+const rTzc = js(await un(`select public.ln_zeitraum_zuordnen($1, date '2026-11-03', date '2026-11-20', 'req-t-z2') as r`, [LNq_l]));
+await alsServer();
+if (rTzc.anzahl_baustellen === 3) ok("période élargie [03→20.11] → 3 Baustellen (A,B,C) désormais couvertes");
+else ko(`période élargie → attendu 3 Baustellen, obtenu ${rTzc.anzahl_baustellen}`);
+await erwarte("… la Baustelle C entre maintenant dans ln_baustellen", `select count(*) from public.ln_baustellen where ln_id = $1 and baustelle_id = $2`, [LNq_l, BLC], 1);
+await erwarte("… et sa Schicht (20.11) est cochée à son tour", cochX(BLC), [], 1);
+
+// --- 4) réassignation manuelle (§14) : ln_baustellen suit ------------------
+await als("ln_manager", U.lnman);
+await un(`select public.ln_neu_zuordnen($1, $2, 'req-t-nz') as r`, [LNq_l, BLA]);
+await alsServer();
+await erwarte("ln_neu_zuordnen → ln_baustellen ne pointe plus que la Baustelle réassignée (1)", `select count(*) from public.ln_baustellen where ln_id = $1`, [LNq_l], 1);
+await erwarte("… et c'est bien la bonne Baustelle (A)", `select baustelle_id from public.ln_baustellen where ln_id = $1`, [LNq_l], BLA);
+
+// --- 5) Rechnung : Nr prise de l'Ausgangstabelle + Zeitraum → toutes les Baustellen
+// RBA/RBB dans [10→11.11] ; RBC (25.11) hors période.
+const RBA = await wert(`insert into public.baustellen (name, kunde) values ('BS RE A', 'Bahn West') returning id`);
+const RBB = await wert(`insert into public.baustellen (name, kunde) values ('BS RE B', 'Bahn West') returning id`);
+const RBC = await wert(`insert into public.baustellen (name, kunde) values ('BS RE C', 'Bahn West') returning id`);
+await db.exec(`
+  insert into public.schichten (baustelle_id, datum, von, bis) values
+    ('${RBA}', date '2026-11-10', time '07:00', time '15:00'),
+    ('${RBA}', date '2026-11-11', time '07:00', time '15:00'),
+    ('${RBB}', date '2026-11-11', time '07:00', time '15:00'),
+    ('${RBC}', date '2026-11-25', time '07:00', time '15:00');
+`);
+// Rechnungsnummer TOUJOURS reprise de l'Ausgangstabelle (jamais saisie à la main).
+const RED = await wert(`insert into public.rechnungen (nummer, betrag, kunde, quelle, source_ausgang, ausgang_ref) values ('RE-2026-5001', 3200.00, 'Bahn West', 'import', true, 'AUSG#2026-5001') returning id`);
+const REZ = await wert(`insert into public.rechnungen (nummer, betrag, kunde, quelle, source_ausgang, ausgang_ref) values ('RE-2026-5002', 4100.00, 'Bahn West', 'import', true, 'AUSG#2026-5002') returning id`);
+await erwarte("Rechnungsnummer provient DIRECTEMENT de l'Ausgangstabelle (source_ausgang + ausgang_ref)", `select source_ausgang and ausgang_ref = 'AUSG#2026-5001' from public.rechnungen where id = $1`, [RED], "true");
+await als("ln_manager", U.lnman);
+const rNr = js(await un(`select public.rechnung_nr_zuordnen($1, $2, 'req-t-nr') as r`, [RED, RBA]));
+await alsServer();
+await erwarte("attribution DIRECTE d'une Rechnungs-Nr à une Baustelle (manuell, confirmée)", `select typ = 'manuell' and bestaetigt_am is not null from public.rechnung_zuordnungen where rechnung_id = $1 and baustelle_id = $2`, [RED, RBA], "true");
+await erwarte("… la Rechnung directe passe 'zugeordnet'", `select status from public.rechnungen where id = $1`, [RED], "zugeordnet");
+await als("mitarbeiter", U.ma1);
+await erwarteFehler("un non-LN-Manager ne zuordnet pas une Rechnung par Zeitraum (ln.bearbeiten)", `select public.rechnung_zeitraum_zuordnen('${REZ}', date '2026-11-10', date '2026-11-11')`, [], "ln.bearbeiten");
+await als("ln_manager", U.lnman);
+const rReZ = js(await un(`select public.rechnung_zeitraum_zuordnen($1, date '2026-11-10', date '2026-11-11', 'req-t-rz') as r`, [REZ]));
+await alsServer();
+if (rReZ.anzahl_baustellen === 2) ok("Rechnung sur Zeitraum [10→11.11] → 2 Baustellen (RBA,RBB) reçoivent la Nr");
+else ko(`Rechnung Zeitraum → attendu 2 Baustellen, obtenu ${rReZ.anzahl_baustellen}`);
+await erwarte("… la Baustelle RBA reçoit CE Rechnungsnummer (via la Zuordnung)", `select r.nummer from public.rechnung_zuordnungen z join public.rechnungen r on r.id = z.rechnung_id where z.baustelle_id = $1 and z.rechnung_id = $2`, [RBA, REZ], "RE-2026-5002");
+await erwarte("… la Baustelle RBB reçoit aussi CE Rechnungsnummer", `select count(*) from public.rechnung_zuordnungen where baustelle_id = $1 and rechnung_id = $2`, [RBB, REZ], 1);
+await erwarte("… la Baustelle RBC (hors période) ne reçoit PAS la Rechnung", `select count(*) from public.rechnung_zuordnungen where baustelle_id = $1 and rechnung_id = $2`, [RBC, REZ], 0);
+await erwarte("… Leistungszeitraum posé sur la Rechnung + status zugeordnet", `select von_datum = date '2026-11-10' and bis_datum = date '2026-11-11' and status = 'zugeordnet' from public.rechnungen where id = $1`, [REZ], "true");
+await als("ln_manager", U.lnman);
+const rReZb = js(await un(`select public.rechnung_zeitraum_zuordnen($1, date '2026-11-10', date '2026-11-11', 'req-t-rz') as r`, [REZ]));
+await alsServer();
+if (rReZb.bereits_verarbeitet === true) ok("rejeu rechnung_zeitraum_zuordnen → bereits_verarbeitet");
+else ko("rejeu rechnung_zeitraum_zuordnen — aurait dû être ignoré");
+
+// --- 6) Tankbeleg : attribuable à un Baustellenkasten, plusieurs + note ------
+const BTK = await wert(`insert into public.baustellen (name, kunde) values ('BS Tank', 'Netz DUS') returning id`);
+await als("mitarbeiter", U.ma1);
+await erwarteFehler("un non-LN-Manager n'attribue pas un Tankbeleg à une Baustelle (ln.bearbeiten)", `select public.tankbeleg_baustelle_zuordnen('${BLG1}', '${BTK}', 'x')`, [], "ln.bearbeiten");
+await als("ln_manager", U.lnman);
+await un(`select public.tankbeleg_baustelle_zuordnen($1, $2, 'Tankbeleg Hinfahrt — Umleitung', 'req-t-tb1') as r`, [BLG1, BTK]);
+await un(`select public.tankbeleg_baustelle_zuordnen($1, $2, 'Tankbeleg Rückfahrt — Materialabholung', 'req-t-tb2') as r`, [BLG2, BTK]);
+await alsServer();
+await erwarte("le 1er Tankbeleg est attribué au Baustellenkasten avec sa note", `select baustelle_id = $2 and note like '%Hinfahrt%' from public.tankbelege where id = $1`, [BLG1, BTK], "true");
+await erwarte("PLUSIEURS Tankbelege sur UN MÊME Baustellenkasten (2)", `select count(*) from public.tankbelege where baustelle_id = $1`, [BTK], 2);
+await erwarte("… chacun garde sa note explicative distincte", `select count(distinct note) from public.tankbelege where baustelle_id = $1`, [BTK], 2);
+await als("ln_manager", U.lnman);
+await erwarte("le LN-Manager LIT les Tankbelege reçus (RLS ln.select)", `select count(*) from public.tankbelege where baustelle_id = $1`, [BTK], 2);
+await als("mitarbeiter", U.ma2);
+await erwarte("un MA non concerné ne voit pas ces Tankbelege (RLS)", `select count(*) from public.tankbelege where baustelle_id = $1`, [BTK], 0);
+await alsServer();
+await als("ln_manager", U.lnman);
+const rTbb = js(await un(`select public.tankbeleg_baustelle_zuordnen($1, $2, 'Tankbeleg Hinfahrt — Umleitung', 'req-t-tb1') as r`, [BLG1, BTK]));
+await alsServer();
+if (rTbb.bereits_verarbeitet === true) ok("rejeu tankbeleg_baustelle_zuordnen → bereits_verarbeitet");
+else ko("rejeu tankbeleg_baustelle_zuordnen — aurait dû être ignoré");
+
 // ---------------------------------------------------------------------------
 // Bilan
 // ---------------------------------------------------------------------------
