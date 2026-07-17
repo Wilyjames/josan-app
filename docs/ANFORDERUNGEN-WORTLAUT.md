@@ -76,3 +76,5 @@ Autres décisions actées :
 « fuhrpark est un profil a lui tt seul il ne doit pas etre melanger a krafstoff...il doit avoir son profil » [→ SÉPARER en deux profils DISTINCTS : « Kraftstoff » et « Fuhrpark ». Ne plus jamais les fusionner.]
 
 « et ses menus doivent etre ultra detaillé pas contracté en 1 petit menu » [→ le profil Fuhrpark (et les profils en général) doit avoir une navigation RICHE et DÉTAILLÉE : plusieurs sections/sous-menus explicites, pas tout compressé dans un seul petit menu]
+
+« je t ai aussi dit que le systeme doit pouvoir recenser les choses a faire et les proposer au profil..et ce travail et tache son dispenser par les mitarbeit[er] » [→ le système RECENSE automatiquement les choses à faire (tâches) et les PROPOSE au profil concerné ; ces tâches sont GÉNÉRÉES par l'activité des Mitarbeiter (leurs Anfragen, LN, Bestätigungen, absences, Belege manquants, docs expirants…) qui alimentent la todo de chaque profil Dispo — cf. §17-18 todo intelligent]
