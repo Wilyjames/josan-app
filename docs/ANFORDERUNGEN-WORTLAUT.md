@@ -100,3 +100,5 @@ Autres décisions actées :
 ## Décisions tranchées (18.07.2026)
 
 « einsatzleiter et einsatzplanner c est la mm personne » [→ DÉCISION : Einsatzleiter et Einsatzplaner = UN SEUL profil (pas deux). Garder le rôle unique « einsatzleiter » qui fait à la fois la planification (Wochenplanung, Bestätigung, relances, notation, heures) ET l'exécution (Baustellenkasten, matériel, Stellungnahme, validation WhatsApp). Ne PAS scinder. Résout la question ouverte du doc profils.]
+
+« les 3 nouveaux profils sont profil teamleiter(pas einsatzleiter ) , verwaltung et fuhrpark » [→ DÉCISION : exactement 3 nouveaux profils à créer en P5 = TEAMLEITER, VERWALTUNG, FUHRPARK. L'Einsatzleiter n'est PAS un nouveau profil (il existe déjà). Tous les autres profils existent déjà (à refondre, pas à créer).]
