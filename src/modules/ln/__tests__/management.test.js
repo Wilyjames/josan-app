@@ -9,6 +9,7 @@ import {
   ABLEHNUNG_GRUENDE, grundLabel, parseAnsprechpartner, telHref, mailHref,
   lnManagementListe, arbeitsliste, pruefliste, mgmtBilanz, reZuordnungZiele,
   sakraQualitaet, tankbelegDateien,
+  lnBaustellenboxen, boxenArbeitsliste, boxenBilanz, boxKey,
 } from "../management.js";
 import { seedeDemoLnManagement } from "../managementRepository.js";
 
@@ -120,6 +121,62 @@ describe("arbeitsliste / pruefliste / mgmtBilanz", () => {
     expect(b.zuPruefen).toBe(1); // Speyer
     expect(b.komplett).toBe(1);  // Di
     expect(b.offen).toBe(4);
+  });
+});
+
+describe("P4-Korr — lnBaustellenboxen (1 LN par Baustellenbox sur un Leistungszeitraum)", () => {
+  const boxen = lnBaustellenboxen(mkWeek(), lnState, sd);
+  it("une box par bloc ; Homburg (storniert) non zählend", () => {
+    expect(boxen).toHaveLength(3); // Kaiserslautern, Homburg, Speyer
+    expect(boxen.find((b) => b.title === "Homburg").zaehlt).toBe(false);
+  });
+  it("Kaiserslautern = box multi-jours (Mo→Di) avec Vorschlag de Zeitraum", () => {
+    const kl = boxen.find((b) => b.title === "Kaiserslautern Hbf");
+    expect(kl.vonD).toBe(0);
+    expect(kl.bisD).toBe(1);
+    expect(kl.anzahlTage).toBe(2);
+    expect(kl.vorschlag.tage).toEqual([0, 1]);
+    expect(kl.needsLn).toBe(true);       // Mo pas coché → box ohne LN
+    expect(kl.sakra).toBe("Ben");
+    expect(kl.ap.name).toBe("Hr. Weber");
+    expect(kl.key).toBe(boxKey(TAG, 0));
+  });
+  it("Speyer = box mono-jour avec LN eingereicht (Prüfung en attente)", () => {
+    const sp = boxen.find((b) => b.title === "Speyer Bf");
+    expect(sp.anzahlTage).toBe(1);
+    expect(sp.lnStatus).toBe("eingereicht");
+    expect(sp.needsLn).toBe(true);
+  });
+  it("boxenArbeitsliste = boxes zählendes ohne LN/RE (storniert exclu)", () => {
+    const a = boxenArbeitsliste(boxen);
+    expect(a.map((b) => b.title).sort()).toEqual(["Kaiserslautern Hbf", "Speyer Bf"]);
+    expect(a.some((b) => b.title === "Homburg")).toBe(false);
+  });
+  it("boxenBilanz compte les boxes zählendes", () => {
+    const z = boxenBilanz(boxen);
+    expect(z.gesamt).toBe(2);   // Kaiserslautern + Speyer
+    expect(z.ohneLn).toBe(2);
+    expect(z.komplett).toBe(0);
+  });
+  it("une box dont tous les jours zählenden portent le haken LN → akzeptiert (Vorschlag déjà couvert)", () => {
+    const b0 = emptyBlock();
+    b0.titles[0] = "Wörth"; b0.titles[1] = "Wörth";
+    b0.days[0] = { ...b0.days[0], uhrzeit: "07:00-15:00", kunde: "InfraGo", ln: "X", re: "X" };
+    b0.days[1] = { ...b0.days[1], uhrzeit: "07:00-15:00", kunde: "InfraGo", ln: "X", re: "X" };
+    const week = { tag: "01.01-07.01.26", monday: new Date(2026, 0, 5).toISOString(), blocks: [b0] };
+    const [box] = lnBaustellenboxen(week, {}, sd);
+    expect(box.lnStatus).toBe("akzeptiert");
+    expect(box.needsLn).toBe(false);
+    expect(box.needsRe).toBe(false);
+    expect(boxenArbeitsliste([box])).toHaveLength(0);
+  });
+  it("box rec (Zuordnung confirmée) rend la box akzeptiert même sans haken", () => {
+    const week = mkWeek();
+    const state = { ...lnState, [boxKey(TAG, 0)]: { typ: "manuell", bestaetigt: true, tage: [0, 1] } };
+    const kl = lnBaustellenboxen(week, state, sd).find((b) => b.title === "Kaiserslautern Hbf");
+    expect(kl.lnStatus).toBe("akzeptiert");
+    expect(kl.needsLn).toBe(false);
+    expect(kl.zuordnungTyp).toBe("manuell");
   });
 });
 

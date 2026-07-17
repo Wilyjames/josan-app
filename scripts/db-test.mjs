@@ -1840,6 +1840,103 @@ await als("einsatzplaner", U.planer);
 await erwarte("l'Einsatzplaner (hors périmètre LN) ne voit aucune Rechnung", `select count(*) from public.rechnungen`, [], 0);
 await alsServer();
 
+// ===========================================================================
+// S. P4-Korrektur — LN sur Leistungszeitraum (1 LN/Baustellenbox, Vorschlag +
+//    Zuordnung manuelle). Wortlaut : « chaque baustellebox doit avoir un LN
+//    zugeordnet et un lN comme un Rechnung peuvent avoir un leistungszeitraum.
+//    si le ln est sur un zeitraum le leistungsnachweis manager doit pouvoir
+//    accepter le vorschag ou le zuordnen manuellement »
+// ===========================================================================
+abschnitt("S. P4-Korrektur — LN sur Leistungszeitraum (Baustellenbox, Vorschlag + Zuordnung manuelle)");
+
+// Baustellenbox multi-jours SANS Sakra planifié (pas de LN « 1 Schicht » auto —
+// on isole le modèle Zeitraum). BZ = 3 Schichten sur 05→07.10.
+const BZ = await wert(`insert into public.baustellen (name, kunde) values ('BS Zeitraum', 'Rheinbahn') returning id`);
+const SZ1 = await wert(`insert into public.schichten (baustelle_id, datum, von, bis) values ($1, date '2026-10-05', time '07:00', time '15:00') returning id`, [BZ]);
+const SZ2 = await wert(`insert into public.schichten (baustelle_id, datum, von, bis) values ($1, date '2026-10-06', time '07:00', time '15:00') returning id`, [BZ]);
+const SZ3 = await wert(`insert into public.schichten (baustelle_id, datum, von, bis) values ($1, date '2026-10-07', time '07:00', time '15:00') returning id`, [BZ]);
+const cochX = (b) => `select count(*) from public.schichten where baustelle_id = '${b}' and ln_status = 'X'`;
+
+// --- 1) Vorschlag : l'app propose le span de la box (von→bis) ----------------
+await als("mitarbeiter", U.ma1);
+await erwarteFehler("un non-LN-Manager ne génère pas de Vorschlag (ln.bearbeiten)", `select public.ln_zeitraum_vorschlag('${BZ}', date '2026-10-05', date '2026-10-07')`, [], "ln.bearbeiten");
+await als("ln_manager", U.lnman);
+const rV = js(await un(`select public.ln_zeitraum_vorschlag($1, date '2026-10-05', date '2026-10-07', 'req-korr-v1') as r`, [BZ]));
+const LNZ = rV.ln_id;
+await alsServer();
+await erwarte("Vorschlag → LN de Zeitraum créé (schicht_id NULL, von/bis posés)", `select schicht_id is null and von_datum = date '2026-10-05' and bis_datum = date '2026-10-07' from public.leistungsnachweise where id = $1`, [LNZ], "true");
+await erwarte("… zuordnung_typ = 'vorschlag', NON confirmé (bestaetigt_am null), status angefordert", `select zuordnung_typ = 'vorschlag' and zuordnung_bestaetigt_am is null and status = 'angefordert' from public.leistungsnachweise where id = $1`, [LNZ], "true");
+await erwarte("… le Vorschlag couvre TOUT le span de la box (3 Schichten)", `select count(*) from public.ln_schichten where ln_id = $1`, [LNZ], 3);
+await erwarte("… les Schichten ne sont PAS encore cochées (tant que non accepté)", cochX(BZ), [], 0);
+await erwarte("1 LN par Baustellenbox : un seul LN de Zeitraum pour cette Baustelle", `select count(*) from public.leistungsnachweise where baustelle_id = $1 and schicht_id is null`, [BZ], 1);
+
+// --- 2) Re-appel : maj de la période, toujours UN seul LN (pas de doublon) ---
+await als("ln_manager", U.lnman);
+await un(`select public.ln_zeitraum_vorschlag($1, date '2026-10-05', date '2026-10-06', 'req-korr-v2') as r`, [BZ]);
+await alsServer();
+await erwarte("re-Vorschlag (période réduite) → span recalculé à 2 Schichten", `select count(*) from public.ln_schichten where ln_id = $1`, [LNZ], 2);
+await erwarte("… toujours 1 LN par Baustellenbox (pas de second LN)", `select count(*) from public.leistungsnachweise where baustelle_id = $1 and schicht_id is null`, [BZ], 1);
+await als("ln_manager", U.lnman);
+await un(`select public.ln_zeitraum_vorschlag($1, date '2026-10-05', date '2026-10-07', 'req-korr-v3') as r`, [BZ]);
+await alsServer();
+await erwarte("re-Vorschlag (span complet) → 3 Schichten de nouveau", `select count(*) from public.ln_schichten where ln_id = $1`, [LNZ], 3);
+
+// --- 3) Vorschlag akzeptieren : coche le LN sur TOUTES les Schichten du span -
+await als("mitarbeiter", U.ma1);
+await erwarteFehler("un non-LN-Manager n'accepte pas le Vorschlag (ln.bearbeiten)", `select public.ln_zuordnung_bestaetigen('${LNZ}')`, [], "ln.bearbeiten");
+await als("ln_manager", U.lnman);
+const rB = js(await un(`select public.ln_zuordnung_bestaetigen($1, 'req-korr-b1') as r`, [LNZ]));
+await alsServer();
+await erwarte("Vorschlag accepté → status akzeptiert + Zuordnung confirmée (von/am)", `select status = 'akzeptiert' and zuordnung_bestaetigt_von = $2 and zuordnung_bestaetigt_am is not null from public.leistungsnachweise where id = $1`, [LNZ, U.lnman], "true");
+if (rB.anzahl_gecheckt === 3) ok("… la RPC signale 3 Schichten cochées (anzahl_gecheckt)");
+else ko(`… anzahl_gecheckt attendu 3, obtenu ${rB.anzahl_gecheckt}`);
+await erwarte("… le LN se coche sur les 3 Schichten du Zeitraum", cochX(BZ), [], 3);
+await als("ln_manager", U.lnman);
+const rBb = js(await un(`select public.ln_zuordnung_bestaetigen($1, 'req-korr-b1') as r`, [LNZ]));
+await alsServer();
+if (rBb.bereits_verarbeitet === true) ok("rejeu de l'acceptation → bereits_verarbeitet");
+else ko("rejeu de l'acceptation — aurait dû être ignoré");
+
+// --- 4) Zuordnung manuelle : ajuste période ET Baustelle --------------------
+const BZ2 = await wert(`insert into public.baustellen (name, kunde) values ('BS Zeitraum Alt', 'Rheinbahn Nord') returning id`);
+const SZ2a = await wert(`insert into public.schichten (baustelle_id, datum, von, bis) values ($1, date '2026-10-11', time '06:00', time '14:00') returning id`, [BZ2]);
+const SZ2b = await wert(`insert into public.schichten (baustelle_id, datum, von, bis) values ($1, date '2026-10-12', time '06:00', time '14:00') returning id`, [BZ2]);
+await als("ln_manager", U.lnman);
+const rM = js(await un(`select public.ln_zuordnung_manuell($1, $2, date '2026-10-11', date '2026-10-12', 'req-korr-m1') as r`, [LNZ, BZ2]));
+await alsServer();
+await erwarte("Zuordnung manuelle → Baustelle + période ajustées, typ 'manuell', confirmé", `select baustelle_id = $2 and von_datum = date '2026-10-11' and bis_datum = date '2026-10-12' and zuordnung_typ = 'manuell' from public.leistungsnachweise where id = $1`, [LNZ, BZ2], "true");
+await erwarte("… ln_schichten recalculé sur la nouvelle Baustelle (2 Schichten)", `select count(*) from public.ln_schichten where ln_id = $1`, [LNZ], 2);
+await erwarte("… les Schichten de la nouvelle Baustelle sont cochées (2)", cochX(BZ2), [], 2);
+await erwarte("… les anciennes Schichten (Baustelle d'origine) sont décochées (0)", cochX(BZ), [], 0);
+await als("ln_manager", U.lnman);
+const rMb = js(await un(`select public.ln_zuordnung_manuell($1, $2, date '2026-10-11', date '2026-10-12', 'req-korr-m1') as r`, [LNZ, BZ2]));
+await alsServer();
+if (rMb.bereits_verarbeitet === true) ok("rejeu de la Zuordnung manuelle → bereits_verarbeitet");
+else ko("rejeu de la Zuordnung manuelle — aurait dû être ignoré");
+
+// --- 5) Zuordnung manuelle directe sur un Vorschlag (narrowing de la période) -
+const BZ3 = await wert(`insert into public.baustellen (name, kunde) values ('BS Zeitraum Drei', 'Rheinbahn Süd') returning id`);
+const SZ31 = await wert(`insert into public.schichten (baustelle_id, datum, von, bis) values ($1, date '2026-10-15', time '07:00', time '15:00') returning id`, [BZ3]);
+const SZ32 = await wert(`insert into public.schichten (baustelle_id, datum, von, bis) values ($1, date '2026-10-16', time '07:00', time '15:00') returning id`, [BZ3]);
+const SZ33 = await wert(`insert into public.schichten (baustelle_id, datum, von, bis) values ($1, date '2026-10-17', time '07:00', time '15:00') returning id`, [BZ3]);
+await als("ln_manager", U.lnman);
+const rV3 = js(await un(`select public.ln_zeitraum_vorschlag($1, date '2026-10-15', date '2026-10-17', 'req-korr-v4') as r`, [BZ3]));
+const LNZ3 = rV3.ln_id;
+await un(`select public.ln_zuordnung_manuell($1, $2, date '2026-10-15', date '2026-10-16', 'req-korr-m3') as r`, [LNZ3, BZ3]);
+await alsServer();
+await erwarte("manuell directement sur un Vorschlag → typ 'manuell', période resserrée (15→16)", `select zuordnung_typ = 'manuell' and von_datum = date '2026-10-15' and bis_datum = date '2026-10-16' from public.leistungsnachweise where id = $1`, [LNZ3], "true");
+await erwarte("… ln_schichten = 2 (la Schicht du 17.10 est hors Zeitraum)", `select count(*) from public.ln_schichten where ln_id = $1`, [LNZ3], 2);
+await erwarte("… seules les 2 Schichten du Zeitraum sont cochées (17.10 non cochée)", cochX(BZ3), [], 2);
+await erwarte("… la Schicht hors Zeitraum (17.10) reste non cochée", `select ln_status is null from public.schichten where id = $1`, [SZ33], "true");
+
+// --- 6) Comptage global + RLS de ln_schichten -------------------------------
+await erwarte("2 LN de Zeitraum au total (schicht_id NULL, von_datum posé)", `select count(*) from public.leistungsnachweise where schicht_id is null and von_datum is not null`, [], 2);
+await als("ln_manager", U.lnman);
+await erwarte("le LN-Manager lit les liaisons ln_schichten", `select count(*) >= 4 from public.ln_schichten`, [], "true");
+await als("mitarbeiter", U.ma1);
+await erwarte("un MA non concerné ne voit aucune liaison ln_schichten (LN sans Sakra)", `select count(*) from public.ln_schichten`, [], 0);
+await alsServer();
+
 // ---------------------------------------------------------------------------
 // Bilan
 // ---------------------------------------------------------------------------

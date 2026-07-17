@@ -174,6 +174,132 @@ export function mgmtBilanz(liste) {
   return z;
 }
 
+// ------------------------------------------------------------
+//  P4-KORREKTUR — LN sur Leistungszeitraum (1 LN par Baustellenbox).
+//  Wortlaut : « chaque baustellebox doit avoir un LN zugeordnet et un lN comme
+//  un Rechnung peuvent avoir un leistungszeitraum. si le ln est sur un zeitraum
+//  le leistungsnachweis manager doit pouvoir accepter le vorschag ou le zuordnen
+//  manuellement ». Un Baustellenbox = un bloc `b` du Kasten qui couvre une
+//  Baustelle sur un span de jours ; on regroupe ses jours actifs en UN
+//  Leistungszeitraum (von→bis) porteur d'UN LN, plutôt que par jour isolé.
+//
+//  Rétrocompatibilité KV : la Zuordnung de la box est stockée dans state:ln
+//  sous une clé `${tag}|${bi}|box` (jamais un index de jour → inerte pour les
+//  lecteurs v1 qui itèrent d = 0..6). Le haken LN (days[d].ln='X') sur chaque
+//  jour du Zeitraum reste la source de vérité « LN liegt vor » du plan.
+// ------------------------------------------------------------
+/** Clé de la Zuordnung de box (Leistungszeitraum) dans state:ln. */
+export const boxKey = (tag, bi) => `${tag}|${bi}|box`;
+
+/** Statut LN d'une box à partir des jours (haken plan + recs v1 + box rec). */
+function boxStatus(week, bi, zaehlendTage, aktiveTage, lnState) {
+  const b = week.blocks[bi];
+  const boxRec = lnState[boxKey(week.tag, bi)] || null;
+  const alleGecoched = zaehlendTage.length > 0 && zaehlendTage.every((d) => isX((b.days[d] || {}).ln));
+  if ((boxRec && boxRec.bestaetigt) || alleGecoched) return { lnStatus: "akzeptiert", boxRec };
+  const recs = aktiveTage.map((d) => lnState[lnKey(week.tag, bi, d)]).filter(Boolean);
+  if (recs.some((r) => mapStatus(r) === "eingereicht")) return { lnStatus: "eingereicht", boxRec };
+  if (recs.some((r) => r.st === "abgelehnt")) return { lnStatus: "abgelehnt", boxRec };
+  return { lnStatus: "angefordert", boxRec };
+}
+
+/** Baustellenboxen d'une semaine (un bloc = une box). Chaque box porte SON
+ *  Leistungszeitraum proposé (Vorschlag von→bis = span des jours zählenden), son
+ *  statut LN, le Sakra, l'Ansprechpartner et la liste de ses jours. Triées « à
+ *  traiter d'abord » (ohne LN, puis ohne RE, puis komplett, puis non zählend). */
+export function lnBaustellenboxen(week, lnState = {}, sd = null) {
+  if (!week || !week.blocks) return [];
+  const eins = weekEinsaetze(week);
+  const out = [];
+  week.blocks.forEach((b, bi) => {
+    const fallback = (b.titles || []).find(Boolean) || "Baustelle " + (bi + 1);
+    const aktiveTage = [];
+    for (let d = 0; d < 7; d++) {
+      const D = (b.days && b.days[d]) || {};
+      if (D.uhrzeit || D.kunde || D.anr) aktiveTage.push(d);
+    }
+    if (!aktiveTage.length) return;
+    const zaehlendTage = aktiveTage.filter((d) => statusWirkung((b.days[d] || {}).status).zaehlt);
+    const spanTage = zaehlendTage.length ? zaehlendTage : aktiveTage;
+    const vonD = spanTage[0], bisD = spanTage[spanTage.length - 1];
+    const von = dayDate(week.monday, vonD), bis = dayDate(week.monday, bisD);
+
+    const d0 = aktiveTage[0];
+    const D0 = (b.days && b.days[d0]) || {};
+    const title = (b.titles && (b.titles[vonD] || b.titles[d0])) || fallback;
+
+    // Sakra désigné de la box (1er trouvé par ordre de jour).
+    let sak = null;
+    for (const d of aktiveTage) {
+      const s = eins.find((e) => e.block === bi && e.tag === d && isSakraFn(e.funktion));
+      if (s) { sak = s; break; }
+    }
+    const sakM = sak && sd ? maByName(sd, sak.name) : null;
+    // Ansprechpartner de la box : 1er jour renseigné (nom · tél · mail).
+    let ap = null;
+    for (const d of aktiveTage) { const parsed = parseAnsprechpartner((b.days[d] || {}).ap); if (parsed) { ap = parsed; break; } }
+
+    const { lnStatus, boxRec } = boxStatus(week, bi, zaehlendTage, aktiveTage, lnState);
+    const zaehlt = zaehlendTage.length > 0;
+    const reFlag = zaehlt && zaehlendTage.every((d) => isX((b.days[d] || {}).re));
+
+    // Jours de la box (pour l'affichage détaillé + Prüfung par jour).
+    const tage = aktiveTage.map((d) => {
+      const D = (b.days && b.days[d]) || {};
+      const rec = lnState[lnKey(week.tag, bi, d)] || null;
+      const dz = statusWirkung(D.status).zaehlt;
+      return {
+        d, key: lnKey(week.tag, bi, d), dd: dayDate(week.monday, d),
+        uhrzeit: D.uhrzeit || "", kunde: D.kunde || "", anr: D.anr || "",
+        statusLabel: statusWirkung(D.status).label || D.status || "",
+        zaehlt: !!dz, planX: isX(D.ln), reFlag: isX(D.re),
+        lnStatus: mapStatus(rec, isX(D.ln)),
+        title: (b.titles && b.titles[d]) || fallback,
+      };
+    });
+
+    out.push({
+      bi, key: boxKey(week.tag, bi), title,
+      kunde: D0.kunde || "", anr: D0.anr || "", uhrzeit: D0.uhrzeit || "",
+      vonD, bisD, von, bis, dd: von,
+      zaehlendTage, aktiveTage, tage, anzahlTage: zaehlendTage.length,
+      sakra: sak ? sak.name : "",
+      sakraTel: (sakM && sakM.tel) || (sak && sak.tel) || "",
+      sakraMail: (sakM && sakM.email) || "",
+      ap, boxRec, lnStatus, reFlag, zaehlt,
+      needsLn: zaehlt && lnStatus !== "akzeptiert",
+      needsRe: zaehlt && !reFlag,
+      zuordnungTyp: (boxRec && boxRec.typ) || (lnStatus === "akzeptiert" ? "manuell" : "vorschlag"),
+      bestaetigt: !!(boxRec && boxRec.bestaetigt) || lnStatus === "akzeptiert",
+      // Vorschlag = span de jours zählenden proposé par l'app (von→bis).
+      vorschlag: { vonD, bisD, von, bis, tage: zaehlendTage },
+    });
+  });
+  out.forEach((e) => { e.rang = !e.zaehlt ? 6 : e.needsLn ? 0 : e.needsRe ? 1 : 3; });
+  out.sort((a, b) =>
+    (a.rang - b.rang) ||
+    (((a.von && a.von.getTime()) || 0) - ((b.von && b.von.getTime()) || 0)) ||
+    a.title.localeCompare(b.title));
+  return out;
+}
+
+/** File de travail par box : ce qui reste à zuordnen (LN et/ou RE manquant). */
+export const boxenArbeitsliste = (boxen) =>
+  (boxen || []).filter((e) => e.zaehlt && (e.needsLn || e.needsRe));
+
+/** Compteurs par box pour le bandeau (parallèle à mgmtBilanz, mais par box). */
+export function boxenBilanz(boxen) {
+  const z = { gesamt: 0, ohneLn: 0, ohneRe: 0, komplett: 0 };
+  for (const e of boxen || []) {
+    if (!e.zaehlt) continue;
+    z.gesamt++;
+    if (e.needsLn) z.ohneLn++;
+    if (e.needsRe) z.ohneRe++;
+    if (!e.needsLn && !e.needsRe) z.komplett++;
+  }
+  return z;
+}
+
 /** Cibles possibles d'une re-Zuordnung : les autres Baustellen-Tage zählenden
  *  de la même semaine (un LN juste mais mal affecté est déplacé vers le bon). */
 export function reZuordnungZiele(week, current, lnState = {}, sd = null) {
@@ -256,6 +382,8 @@ export const VERLAUF_LABEL = {
   ln_akzeptiert:     { label: "LN akzeptiert", ic: "✓", farbe: "green" },
   ln_abgelehnt:      { label: "LN abgelehnt",  ic: "✕", farbe: "red" },
   ln_neu_zugeordnet: { label: "LN neu zugeordnet", ic: "↔", farbe: "blue" },
+  ln_zeitraum_akzeptiert: { label: "LN-Zeitraum akzeptiert (Vorschlag)", ic: "✓", farbe: "green" },
+  ln_zeitraum_manuell:    { label: "LN-Zeitraum manuell zugeordnet", ic: "🗓", farbe: "blue" },
   ln_erhalten:       { label: "LN als erhalten markiert", ic: "📱", farbe: "green" },
   re_gesetzt:        { label: "RE gesetzt", ic: "€", farbe: "green" },
   sakra_angeschrieben: { label: "Sakra angeschrieben", ic: "📨", farbe: "amber" },

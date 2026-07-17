@@ -17,7 +17,7 @@
 import { sGet, sSet, DEMO } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
 import { LN_KEY } from "./repository.js";
-import { grundLabel } from "./management.js";
+import { grundLabel, boxKey } from "./management.js";
 
 export const EVENTLOG_KEY = "state:eventlog";       // Verlauf global (§2.9)
 export const LN_ESKALATION_SCHWELLE = 2;            // seuil escalade (décision actée, app_config)
@@ -82,6 +82,24 @@ async function rpcPruefen({ lnId, akzeptiert, grundId, note }) {
     p_note: note || null, p_request_id: rid(),
   });
   if (error) throw new Error("ln_pruefen: " + error.message);
+  return data;
+}
+
+// ---- RPC P4-Korr : Zuordnung du LN sur un Leistungszeitraum (best-effort) ----
+async function rpcZeitraumBestaetigen({ lnId }) {
+  if (!lnId) { console.warn("[ln-mgmt] RPC ln_zuordnung_bestaetigen übersprungen — ln_id fehlt"); return null; }
+  const supabase = await sb();
+  const { data, error } = await supabase.rpc("ln_zuordnung_bestaetigen", { p_ln_id: lnId, p_request_id: rid() });
+  if (error) throw new Error("ln_zuordnung_bestaetigen: " + error.message);
+  return data;
+}
+async function rpcZeitraumManuell({ lnId, baustelleId, von, bis }) {
+  if (!lnId || !baustelleId) { console.warn("[ln-mgmt] RPC ln_zuordnung_manuell übersprungen — id fehlt"); return null; }
+  const supabase = await sb();
+  const { data, error } = await supabase.rpc("ln_zuordnung_manuell", {
+    p_ln_id: lnId, p_baustelle_id: baustelleId, p_von: von, p_bis: bis, p_request_id: rid(),
+  });
+  if (error) throw new Error("ln_zuordnung_manuell: " + error.message);
   return data;
 }
 
@@ -154,6 +172,41 @@ export const lnManagementRepository = {
       details: { vonKey, zielKey, vonBaustelle, zielBaustelle },
     });
     return { ln: neu, rec: moved };
+  },
+
+  /** P4-Korr — accepte le Vorschlag de Leistungszeitraum d'une Baustellenbox :
+   *  la Zuordnung couvre TOUT le span (les haken LN de chaque jour du Zeitraum
+   *  sont posés par le hook via updateWeek). Écrit la box rec `${tag}|${bi}|box`
+   *  (inerte pour les lecteurs v1) + Verlauf. En 'tables' : RPC best-effort. */
+  async boxAkzeptieren({ tag, bi, von, bis, vonD, bisD, tage, baustelle, akteur, lnId }) {
+    if (tablesAktiv())
+      await rpcZeitraumBestaetigen({ lnId }).catch((e) => console.error("[ln-mgmt] RPC", e));
+    const rec = {
+      typ: "vorschlag", bestaetigt: true, von: von || null, bis: bis || null,
+      vonD, bisD, tage: tage || [], akteur: akteur || "LN-Management",
+      ts: new Date().toISOString(), baustelle: baustelle || "",
+    };
+    const ln = await setRec(boxKey(tag, bi), rec);
+    await logEreignis({ aktion: "ln_zeitraum_akzeptiert", akteur, ref: boxKey(tag, bi),
+      details: { baustelle, von, bis, anzahl: (tage || []).length } });
+    return { ln, rec };
+  },
+
+  /** P4-Korr — Zuordnung manuelle d'une Baustellenbox : la période (et, côté
+   *  tables, la Baustelle) est ajustée par le LN-Manager puis confirmée d'emblée.
+   *  Les jours retenus sont cochés, les autres décochés (par le hook). */
+  async boxManuellZuordnen({ tag, bi, von, bis, vonD, bisD, tage, baustelle, baustelleId, akteur, lnId }) {
+    if (tablesAktiv())
+      await rpcZeitraumManuell({ lnId, baustelleId, von, bis }).catch((e) => console.error("[ln-mgmt] RPC", e));
+    const rec = {
+      typ: "manuell", bestaetigt: true, von: von || null, bis: bis || null,
+      vonD, bisD, tage: tage || [], akteur: akteur || "LN-Management",
+      ts: new Date().toISOString(), baustelle: baustelle || "",
+    };
+    const ln = await setRec(boxKey(tag, bi), rec);
+    await logEreignis({ aktion: "ln_zeitraum_manuell", akteur, ref: boxKey(tag, bi),
+      details: { baustelle, von, bis, anzahl: (tage || []).length } });
+    return { ln, rec };
   },
 
   /** « per WhatsApp / analog erhalten » : LN reçu hors app → rec 'whatsapp',

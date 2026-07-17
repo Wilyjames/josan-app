@@ -53,10 +53,10 @@ function ContactActions({ tel, mail }) {
 export default function LnManagementView(props) {
   const { data, week, wi, updateWeek, lnState = {}, setLnState, msgs, setMsgs, toast,
     akteur = "LN-Management", klassisch, rechnreg = null, drole } = props;
-  const [seg, setSeg] = useState("offen");
+  const [seg, setSeg] = useState("zeitraum");
 
   const mgmt = useLnManagement(data, week, wi, { lnState, setLnState, updateWeek, msgs, setMsgs, akteur, toast, rechnreg });
-  const { bilanz, arbeit, qualitaet, tankbelege, verlauf } = mgmt;
+  const { bilanz, arbeit, qualitaet, tankbelege, verlauf, boxen = [], boxArbeit = [], boxBilanz = {} } = mgmt;
   const rgBilanz = (mgmt.rechnung && mgmt.rechnung.bilanz) || {};
   // Identité du membre courant pour le Sakra-Kanal (rôle Dispo → écrit comme rôle).
   const mich = { name: akteur, drole: drole || "lnb" };
@@ -69,6 +69,10 @@ export default function LnManagementView(props) {
   const [zielKey, setZielKey] = useState("");
   const [schreibZiel, setSchreibZiel] = useState(null);  // key ciblée
   const [schreibTxt, setSchreibTxt] = useState("");
+  // P4-Korr : panneau « Manuell zuordnen » d'une Baustellenbox (édition période).
+  const [zeitraumZiel, setZeitraumZiel] = useState(null); // box.key ciblée
+  const [mVon, setMVon] = useState(null);                 // jour von choisi (index)
+  const [mBis, setMBis] = useState(null);                 // jour bis choisi (index)
   const geoeffnet = useRef(new Set());
   const [, bump] = useState(0);
 
@@ -108,6 +112,14 @@ export default function LnManagementView(props) {
   const schreibenSenden = async (e) => {
     await mgmt.sakraAnschreiben(e, schreibTxt.trim() || undefined);
     setSchreibZiel(null); setSchreibTxt("");
+  };
+  // P4-Korr : ouverture/validation du panneau « Manuell zuordnen » d'une box.
+  const zeitraumManuellStart = (box) => { setZeitraumZiel(box.key); setMVon(box.vonD); setMBis(box.bisD); };
+  const zeitraumManuellSenden = async (box) => {
+    const von = mVon ?? box.vonD, bis = mBis ?? box.bisD;
+    if (von > bis) return toast && toast(tt("Bitte einen gültigen Zeitraum wählen"), "warn");
+    await mgmt.boxManuellZuordnen(box, von, bis);
+    setZeitraumZiel(null);
   };
 
   // -------------------- Carte d'un Baustellen-Tag --------------------
@@ -223,6 +235,85 @@ export default function LnManagementView(props) {
       </div>);
   };
 
+  // -------------------- Carte d'une Baustellenbox (Leistungszeitraum) --------------------
+  const BoxCard = (box) => {
+    const meta = LN_STATUS_META[box.lnStatus] || LN_STATUS_META.angefordert;
+    const chip = CHIP[box.lnStatus] || "amber";
+    const einTag = box.vonD === box.bisD;
+    const zr = einTag
+      ? (box.von ? dateLabel(box.von) : "")
+      : `${box.von ? dateLabel(box.von) : ""} – ${box.bis ? dateLabel(box.bis) : ""}`;
+    const tageOpts = box.zaehlendTage || [];
+    const dLabel = (d) => {
+      const t = (box.tage || []).find((x) => x.d === d);
+      return `${tt(DAYS_S[d])} ${t && t.dd ? dateLabel(t.dd) : ""}`;
+    };
+    return (
+      <div key={box.key} className="ln-card">
+        <div className="ln-card-h">
+          <span className="ln-card-tag">🗓 {zr}{!einTag ? ` · ${box.anzahlTage} ${tt("Tage")}` : ""}</span>
+          <b className="ln-card-t">🛠 {box.title}</b>
+          <span className={"wchip " + chip}>{meta.ic} {tt(meta.label)}</span>
+          <span className="grow" />
+          {box.needsLn && <span className="wchip red">{tt("ohne LN")}</span>}
+          {box.needsRe && <span className="wchip amber">{tt("ohne RE")}</span>}
+          {box.bestaetigt && box.zuordnungTyp === "manuell" && <span className="wchip blue">{tt("manuell")}</span>}
+        </div>
+        <div className="ln-card-g">
+          {box.uhrzeit}{box.kunde ? ` · ${box.kunde}` : ""}{box.anr ? ` · ${box.anr}` : ""}
+        </div>
+
+        <div className="ln-card-z">
+          {box.sakra
+            ? <span className="ln-sakra">⭐ {box.sakra}<ContactActions tel={box.sakraTel} mail={box.sakraMail} /></span>
+            : <span className="fns">{tt("Kein Sakra — ganzes Team")}</span>}
+        </div>
+        {box.ap && (box.ap.name || box.ap.tel || box.ap.mail) &&
+          <div className="ln-card-z ln-ap">
+            👤 {tt("Ansprechpartner")}: <b>{box.ap.name || "—"}</b>
+            <ContactActions tel={box.ap.tel} mail={box.ap.mail} />
+          </div>}
+
+        {/* Statut par jour du Zeitraum */}
+        <div className="ln-card-z" style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+          {tageOpts.map((d) => {
+            const t = (box.tage || []).find((x) => x.d === d) || {};
+            return <span key={d} className={"wchip " + (t.planX ? "green" : "amber")}>
+              {tt(DAYS_S[d])} {t.planX ? "✓" : "LN?"}</span>;
+          })}
+        </div>
+
+        {/* Vorschlag de Leistungszeitraum + 2 actions (Wortlaut) */}
+        {box.needsLn &&
+          <div className="ln-panel" style={{ borderColor: C.prim }}>
+            <div className="ln-panel-t">🗓 {tt("Vorschlag Leistungszeitraum")}: <b>{zr}</b>{!einTag ? ` · ${box.anzahlTage} ${tt("Tage")}` : ""}</div>
+            <div className="fns">{tt("Ein LN je Baustellenbox über den ganzen Zeitraum. Vorschlag akzeptieren oder Zeitraum manuell anpassen.")}</div>
+            <div className="rowbtns no-print">
+              <button className="btn-mini green" onClick={() => mgmt.boxAkzeptieren(box)}>✓ {tt("Vorschlag akzeptieren")}</button>
+              <button className="btn-mini" onClick={() => zeitraumManuellStart(box)}>🗓 {tt("Manuell zuordnen")}</button>
+            </div>
+          </div>}
+
+        {/* Panneau : Manuell zuordnen (édition période) */}
+        {zeitraumZiel === box.key &&
+          <div className="ln-panel">
+            <div className="ln-panel-t">🗓 {tt("Leistungszeitraum anpassen")} — {box.title}</div>
+            <div className="rowbtns">
+              <label className="fns">{tt("Von")} <select className="inp" value={mVon ?? box.vonD} onChange={(ev) => setMVon(+ev.target.value)}>
+                {tageOpts.map((d) => <option key={d} value={d}>{dLabel(d)}</option>)}
+              </select></label>
+              <label className="fns">{tt("Bis")} <select className="inp" value={mBis ?? box.bisD} onChange={(ev) => setMBis(+ev.target.value)}>
+                {tageOpts.map((d) => <option key={d} value={d}>{dLabel(d)}</option>)}
+              </select></label>
+            </div>
+            <div className="rowbtns">
+              <button className="btn-mini" onClick={() => zeitraumManuellSenden(box)}>{tt("Zuordnen")}</button>
+              <button className="linkbtn" onClick={() => setZeitraumZiel(null)}>{tt("Abbrechen")}</button>
+            </div>
+          </div>}
+      </div>);
+  };
+
   return (
     <div className="ln-mgmt">
       {/* KPI-Bandeau */}
@@ -235,7 +326,9 @@ export default function LnManagementView(props) {
 
       <div className="plan-toolbar no-print">
         <div className="seg2 wrap">
-          <button className={seg === "offen" ? "on" : ""} onClick={() => setSeg("offen")}>{tt("Ohne LN/RE")}</button>
+          <button className={seg === "zeitraum" ? "on" : ""} onClick={() => setSeg("zeitraum")}>{tt("Ohne LN (Zeitraum)")}
+            {boxBilanz.ohneLn > 0 && <span className="seg-badge">{boxBilanz.ohneLn}</span>}</button>
+          <button className={seg === "offen" ? "on" : ""} onClick={() => setSeg("offen")}>{tt("Nach Tag")}</button>
           <button className={seg === "rechnung" ? "on" : ""} onClick={() => setSeg("rechnung")}>{tt("Rechnungen")}
             {(rgBilanz.vorschlag > 0 || rgBilanz.manuell > 0) &&
               <span className="seg-badge">{(rgBilanz.vorschlag || 0) + (rgBilanz.manuell || 0)}</span>}</button>
@@ -245,11 +338,26 @@ export default function LnManagementView(props) {
           <button className={seg === "verlauf" ? "on" : ""} onClick={() => setSeg("verlauf")}>{tt("Verlauf")}</button>
           {klassisch && <button className={seg === "klassisch" ? "on" : ""} onClick={() => setSeg("klassisch")}>{tt("Klassisch")}</button>}
         </div>
-        {seg === "offen" && <button className="btn-dark" onClick={() => mgmt.anmahnen()}>⏰ {tt("Fehlende anmahnen")}</button>}
+        {(seg === "offen" || seg === "zeitraum") && <button className="btn-dark" onClick={() => mgmt.anmahnen()}>⏰ {tt("Fehlende anmahnen")}</button>}
+        {seg === "zeitraum" && <div className="conf-pill">{boxBilanz.komplett}/{boxBilanz.gesamt} {tt("Boxen komplett")}</div>}
         {seg === "offen" && <div className="conf-pill">{bilanz.komplett}/{bilanz.gesamt} {tt("komplett")}</div>}
       </div>
 
-      {/* ---------- File de travail « ohne LN/RE » ---------- */}
+      {/* ---------- File par Baustellenbox : LN sur Leistungszeitraum (P4-Korr) ---------- */}
+      {seg === "zeitraum" &&
+        <Sec n="06" t={`BAUSTELLEN­BOXEN OHNE LN · ${week.tag}`}
+          sub="Jede Baustellenbox trägt EINEN Leistungsnachweis über ihren Leistungszeitraum (von→bis) — wie eine Rechnung. Die App schlägt den Zeitraum vor; annehmen oder manuell anpassen. Beim Akzeptieren wird der LN auf allen Schichten des Zeitraums gesetzt.">
+          {boxArbeit.length
+            ? boxArbeit.map((box) => BoxCard(box))
+            : <div className="okrow">✓ <span>{tt("Alle Baustellenboxen dieser Woche haben ihren LN-Zeitraum zugeordnet.")}</span></div>}
+          {boxen.some((b) => b.zaehlt && !b.needsLn) &&
+            <details className="ln-done">
+              <summary className="fns">{tt("Bereits zugeordnete Boxen anzeigen")}</summary>
+              {boxen.filter((b) => b.zaehlt && !b.needsLn).map((box) => BoxCard(box))}
+            </details>}
+        </Sec>}
+
+      {/* ---------- File de travail « ohne LN/RE » (par jour) ---------- */}
       {seg === "offen" &&
         <Sec n="07" t={`BAUSTELLEN OHNE LN/RE · ${week.tag}`}
           sub="Alle Baustellen-Tage dieser Woche ohne Leistungsnachweis und/oder ohne Rechnungsfreigabe. Prüfen, Sakra anschreiben, Ansprechpartner kontaktieren, neu zuordnen — alles direkt hier.">

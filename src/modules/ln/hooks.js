@@ -12,7 +12,7 @@ import { prepFile, saveFile } from "../../lib/files.js";
 import { uid } from "../../lib/format.js";
 import { sGet } from "../../lib/storage.js";
 import { maByName } from "../../lib/lohn.js";
-import { dateLabel, DAYS } from "../../lib/dates.js";
+import { dateLabel, DAYS, dayDate } from "../../lib/dates.js";
 import { tt, ttFor } from "../../i18n.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { FUELREQ_KEY } from "../kraftstoff/repository.js";
@@ -21,6 +21,7 @@ import { lnEintraege, lnBilanz, istSakra } from "./logic.js";
 import {
   lnManagementListe, arbeitsliste, pruefliste, mgmtBilanz, sakraQualitaet,
   tankbelegDateien, grundLabel,
+  lnBaustellenboxen, boxenArbeitsliste, boxenBilanz,
 } from "./management.js";
 import { lnManagementRepository, logEreignis } from "./managementRepository.js";
 import { rechnungAbgleich } from "./rechnung.js";
@@ -107,6 +108,10 @@ export function useLnManagement(data, week, wi, opts = {}) {
   const zuordnungQ = useQuery({ queryKey: RECHNUNG_QK, queryFn: () => rechnungRepository.list() });
 
   const liste = useMemo(() => lnManagementListe(week, lnState, sd),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [week, lnState, sd]);
+  // P4-Korr : file par Baustellenbox (1 LN sur un Leistungszeitraum von→bis).
+  const boxen = useMemo(() => lnBaustellenboxen(week, lnState, sd),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [week, lnState, sd]);
   const qualitaet = useMemo(() => sakraQualitaet(data, lnState),
@@ -217,6 +222,52 @@ export function useLnManagement(data, week, wi, opts = {}) {
       toast && toast(`${tt("LN neu zugeordnet")} → ${ziel.title}`);
     };
 
+    // --- P4-Korr : Zuordnung du LN sur un Leistungszeitraum (Baustellenbox) ---
+    // Pose (ou retire) le haken LN sur une liste de jours d'un bloc en une passe.
+    const setHakenTage = (bi, cochen = [], loeschen = []) => {
+      const { updateWeek: uw, wi: w } = ref.current;
+      if (!uw) return;
+      uw(w, (ww) => {
+        const b = ww.blocks[bi];
+        if (!b) return;
+        cochen.forEach((d) => { if (b.days[d]) b.days[d].ln = "X"; });
+        loeschen.forEach((d) => { if (b.days[d]) b.days[d].ln = ""; });
+      });
+    };
+    const isoTag = (dd) => (dd instanceof Date ? dd.toISOString().slice(0, 10) : dd || null);
+
+    // « Vorschlag akzeptieren » : le LN couvre TOUT le Zeitraum proposé → haken
+    // LN sur chaque jour zählend de la box (Wortlaut : « le ln se coche sur tout
+    // le Zeitraum »).
+    const boxAkzeptieren = async (box) => {
+      const tage = box.vorschlag?.tage || box.zaehlendTage || [];
+      setHakenTage(box.bi, tage, []);
+      const r = await lnManagementRepository.boxAkzeptieren({
+        tag: week.tag, bi: box.bi, von: isoTag(box.von), bis: isoTag(box.bis),
+        vonD: box.vonD, bisD: box.bisD, tage, baustelle: box.title, akteur: ref.current.akteur, lnId: box.lnId,
+      });
+      sync(r.ln);
+      verlaufQ.refetch();
+      toast && toast(`${tt("LN-Zeitraum akzeptiert")} · ${box.title} (${tage.length} ${tt("Tage")}) ✓`);
+    };
+
+    // « Manuell zuordnen » : le LN-Manager ajuste la période (jours vonD→bisD) ;
+    // les jours retenus sont cochés, les autres jours zählenden de la box décochés.
+    const boxManuellZuordnen = async (box, vonD, bisD) => {
+      const zaehl = box.zaehlendTage || [];
+      const behalten = zaehl.filter((d) => d >= vonD && d <= bisD);
+      const entfernen = zaehl.filter((d) => d < vonD || d > bisD);
+      if (!behalten.length) { toast && toast(tt("Bitte einen gültigen Zeitraum wählen"), "warn"); return; }
+      setHakenTage(box.bi, behalten, entfernen);
+      const r = await lnManagementRepository.boxManuellZuordnen({
+        tag: week.tag, bi: box.bi, von: isoTag(dayDate(week.monday, vonD)), bis: isoTag(dayDate(week.monday, bisD)),
+        vonD, bisD, tage: behalten, baustelle: box.title, akteur: ref.current.akteur, lnId: box.lnId,
+      });
+      sync(r.ln);
+      verlaufQ.refetch();
+      toast && toast(`${tt("LN-Zeitraum manuell zugeordnet")} · ${box.title} (${behalten.length} ${tt("Tage")}) ✓`);
+    };
+
     const alsErhalten = async (e) => {
       const r = await lnManagementRepository.alsErhalten({ key: e.key, rec: e.rec, akteur: ref.current.akteur, baustelle: e.title, wer: e.sakra });
       setHaken(e, "ln", true);
@@ -302,6 +353,11 @@ export function useLnManagement(data, week, wi, opts = {}) {
       arbeit: arbeitsliste(liste),
       pruef: pruefliste(liste),
       bilanz: mgmtBilanz(liste),
+      // P4-Korr : file par Baustellenbox (LN sur Leistungszeitraum).
+      boxen,
+      boxArbeit: boxenArbeitsliste(boxen),
+      boxBilanz: boxenBilanz(boxen),
+      boxAkzeptieren, boxManuellZuordnen,
       qualitaet,
       tankbelege,
       verlauf: verlaufQ.data || [],
@@ -313,7 +369,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       rechnungBestaetigen, rechnungManuellZuordnen, rechnungAufheben,
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [liste, qualitaet, tankbelege, verlaufQ.data, verlaufQ.isLoading, abgleich]);
+  }, [liste, boxen, qualitaet, tankbelege, verlaufQ.data, verlaufQ.isLoading, abgleich]);
 }
 
 // ============================================================
