@@ -23,6 +23,8 @@
 import { sGet, sSet, DEMO } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
 import { packWeek } from "../../lib/woche.js";
+import { clean, euro } from "../../lib/format.js";
+import { notificationsRepository } from "../notifications/repository.js";
 import { rund2, belegDifferenz, saldoAus } from "./logic.js";
 
 export const FUELREQ_KEY = "state:fuelreq";    // sidecar v2 (jamais state:fuelwk)
@@ -42,8 +44,24 @@ const uid = () =>
     ? crypto.randomUUID()
     : "kf-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
 
-const LEER = { anfragen: [], transaktionen: [], belege: [], bewegungen: [] };
+const LEER = { anfragen: [], transaktionen: [], belege: [], bewegungen: [], konten: {}, chats: [] };
 const norm = (s) => ({ ...LEER, ...(s || {}) });
+
+/** Notification best-effort (miroir des benachrichtige_* serveur) — un échec
+ *  de cloche ne doit jamais faire échouer l'action métier. */
+async function melde(n) {
+  try { await notificationsRepository.sende(n); }
+  catch (e) { console.warn("[kraftstoff] notification", e); }
+}
+
+// Montants überwacht (§15 / §3.3) : GF (Chefin) & Statistiker sont informés
+// de chaque Freigabe — routage strict, jamais de diffusion générale.
+async function meldeUeberwachung(a, betrag) {
+  const text = `${a.name || a.maId} — Vorschlag ${a.betragVorschlag != null ? euro(a.betragVorschlag) : "—"} → freigegeben ${euro(betrag)}.`;
+  for (const drole of ["chefin", "statistiker"])
+    await melde({ an: "dispo:" + drole, typ: "kraftstoff_freigabe", prioritaet: "info",
+      titel: `Kraftstoff-Freigabe: ${euro(betrag)}`, text, ziel: { view: "fuel" } });
+}
 
 // ============================================================
 //  Backend KV — sidecar state:fuelreq (source de lecture partout)
@@ -104,6 +122,7 @@ const kv = {
       ocrBetrag: ocrBetrag == null ? null : rund2(ocrBetrag),
       ocrStatus: ocrBetrag == null ? null : "vorschlag",
       status: "eingereicht", createdAt: jetzt,
+      verbuchtDifferenz: Math.min(diff, 0), // pour le rebooking de la Prüfung
     };
     const bewegungen = diff < 0
       ? [...S.bewegungen, { id: uid(), maId, betrag: diff, grund: "tankbeleg_differenz",
@@ -115,7 +134,192 @@ const kv = {
       anfragen: S.anfragen.map((a) => a.id === tx.anfrageId ? { ...a, status: "beleg_erhalten" } : a),
       bewegungen,
     });
+    // Miroir des notifications serveur : différence au MA, Prüfung au gestionnaire.
+    if (diff < 0)
+      await melde({ an: "ma:" + maId, typ: "tankbeleg_differenz", prioritaet: "wichtig",
+        titel: `Tankbeleg-Differenz: ${euro(diff)}`,
+        text: `Beleg ${euro(rund2(belegBetrag))} < gesendet ${euro(tx.betrag)} — die Differenz wird deinem Konto belastet.`,
+        ziel: { tab: "antr" } });
+    await melde({ an: "dispo:kraftstoff", typ: "tankbeleg_eingereicht", prioritaet: "info",
+      titel: "Tankbeleg eingereicht — bitte prüfen",
+      text: `Beleg ${euro(rund2(belegBetrag))} (gesendet ${euro(tx.betrag)})`
+        + (ocrBetrag != null ? ` — OCR-Vorschlag ${euro(rund2(ocrBetrag))}` : "") + ".",
+      ziel: { view: "fuel" } });
     return { beleg, differenz: diff };
+  },
+
+  // ==========================================================
+  //  Côté GESTIONNAIRE (Leitstand) — miroir exact des RPCs P3.
+  // ==========================================================
+
+  /** Tout ce que voit le gestionnaire : TOUTES les anfragen (jointes
+   *  transaction + beleg), les konten, les bewegungen et les chats. */
+  async leitstand() {
+    const S = norm(await sGet(FUELREQ_KEY, null));
+    const txVon = new Map(S.transaktionen.map((t) => [t.anfrageId, t]));
+    const belegVon = new Map(S.belege.map((b) => [b.transaktionId, b]));
+    const anfragen = S.anfragen.map((a) => {
+      const transaktion = txVon.get(a.id) || null;
+      return { ...a, transaktion, beleg: transaktion ? belegVon.get(transaktion.id) || null : null };
+    });
+    return { anfragen, bewegungen: S.bewegungen, konten: S.konten || {}, chats: S.chats || [] };
+  },
+
+  /** Miroir de la RPC anfrage_annehmen : notiz OBLIGATOIRE, betrag fixé par
+   *  le gestionnaire (les DEUX montants restent stockés), transaction +
+   *  Beleg 'fehlt', Aufrechnung du saldo négatif si freigeschaltet. */
+  async annehmen({ anfrageId, betragFreigegeben, notiz, bearbeiter }) {
+    const S = norm(await sGet(FUELREQ_KEY, null));
+    const a = S.anfragen.find((x) => x.id === anfrageId);
+    if (!a) throw new Error("Anfrage nicht gefunden");
+    if (a.status !== "eingereicht") throw new Error("Anfrage bereits bearbeitet (Status " + a.status + ")");
+    if (!clean(notiz)) throw new Error("Bearbeitungs-Notiz ist Pflicht (Dokumentation der Annahme)");
+    const betrag = rund2(betragFreigegeben);
+    if (!(betrag >= 0)) throw new Error("Freigegebener Betrag fehlt oder ist negativ");
+
+    // Aufrechnung (cahier §15) : saldo négatif défalqué UNIQUEMENT si freigeschaltet.
+    const konto = (S.konten || {})[a.maId] || {};
+    const saldo = saldoAus(S.bewegungen.filter((b) => b.maId === a.maId));
+    const aufrechnung = konto.aufrechnungFreigeschaltet && saldo < 0
+      ? rund2(Math.min(betrag, -saldo)) : 0;
+    const auszahlung = rund2(betrag - aufrechnung);
+
+    const jetzt = new Date().toISOString();
+    const tx = { id: uid(), anfrageId, betrag: auszahlung, gesendetAm: jetzt, gesendetVon: bearbeiter || null };
+    const beleg = { id: uid(), transaktionId: tx.id, dateiId: null,
+      belegBetrag: null, betragGesendet: auszahlung, ocrBetrag: null, ocrStatus: null,
+      status: "fehlt", erinnerungsStufe: 1, createdAt: jetzt, verbuchtDifferenz: 0 };
+    await sSet(FUELREQ_KEY, {
+      ...S,
+      anfragen: S.anfragen.map((x) => x.id === anfrageId
+        ? { ...x, status: "angenommen", betragFreigegeben: betrag, bearbeitungNotiz: clean(notiz), bearbeiter: bearbeiter || null }
+        : x),
+      transaktionen: [...S.transaktionen, tx],
+      belege: [...S.belege, beleg],
+      bewegungen: aufrechnung > 0
+        ? [...S.bewegungen, { id: uid(), maId: a.maId, betrag: aufrechnung, grund: "aufrechnung",
+            refId: tx.id, notiz: null, createdAt: jetzt }]
+        : S.bewegungen,
+    });
+    await melde({ an: "ma:" + a.maId, typ: "kraftstoff_anfrage_angenommen", prioritaet: "wichtig",
+      titel: `Kraftstoff freigegeben: ${euro(betrag)}`,
+      text: `Gesendet: ${euro(auszahlung)}.`
+        + (aufrechnung > 0 ? ` Aufrechnung offener Differenzen: ${euro(aufrechnung)}.` : "")
+        + " Bitte Tankbeleg einreichen.",
+      ziel: { tab: "antr" } });
+    await meldeUeberwachung(a, betrag);
+    return { anfrageId, transaktionId: tx.id, tankbelegId: beleg.id,
+      betragFreigegeben: betrag, auszahlung, aufrechnung };
+  },
+
+  /** Miroir de la RPC anfrage_ablehnen : motif OBLIGATOIRE, notification MA. */
+  async ablehnen({ anfrageId, grund, bearbeiter }) {
+    const S = norm(await sGet(FUELREQ_KEY, null));
+    const a = S.anfragen.find((x) => x.id === anfrageId);
+    if (!a) throw new Error("Anfrage nicht gefunden");
+    if (a.status !== "eingereicht") throw new Error("Anfrage bereits bearbeitet (Status " + a.status + ")");
+    if (!clean(grund)) throw new Error("Ablehnungsgrund ist Pflicht");
+    await sSet(FUELREQ_KEY, {
+      ...S,
+      anfragen: S.anfragen.map((x) => x.id === anfrageId
+        ? { ...x, status: "abgelehnt", ablehnungsgrund: clean(grund), bearbeiter: bearbeiter || null }
+        : x),
+    });
+    await melde({ an: "ma:" + a.maId, typ: "kraftstoff_anfrage_abgelehnt", prioritaet: "wichtig",
+      titel: "Kraftstoff-Anfrage abgelehnt", text: `Grund: ${clean(grund)}`, ziel: { tab: "antr" } });
+    return { anfrageId, status: "abgelehnt" };
+  },
+
+  /** Miroir de la RPC tankbeleg_pruefen : le gestionnaire TRANCHE — OCR repris
+   *  seulement sur décision explicite (ocrUebernommen), correction manuelle
+   *  (betragFinal), sinon la saisie du MA reste. L'écart avec la différence
+   *  déjà portée au saldo est rebooké (bewegung 'korrektur'). */
+  async belegPruefen({ belegId, betragFinal, ocrUebernommen, bearbeiter }) {
+    const S = norm(await sGet(FUELREQ_KEY, null));
+    const b = S.belege.find((x) => x.id === belegId);
+    if (!b) throw new Error("Tankbeleg nicht gefunden");
+    if (b.status !== "eingereicht") throw new Error("Tankbeleg nicht prüfbar (Status " + b.status + ")");
+    if (ocrUebernommen && b.ocrBetrag == null) throw new Error("Kein OCR-Betrag vorhanden — Übernahme nicht möglich");
+    const tx = S.transaktionen.find((t) => t.id === b.transaktionId);
+    const a = tx && S.anfragen.find((x) => x.id === tx.anfrageId);
+    if (!a) throw new Error("Anfrage zum Tankbeleg nicht gefunden");
+
+    const final = ocrUebernommen ? rund2(b.ocrBetrag)
+      : betragFinal != null ? rund2(betragFinal)
+      : b.belegBetrag;
+    const verbucht = b.verbuchtDifferenz != null ? b.verbuchtDifferenz
+      : Math.min(belegDifferenz(b.belegBetrag, b.betragGesendet), 0);
+    const neu = Math.min(rund2(final - b.betragGesendet), 0);
+    const delta = rund2(neu - verbucht);
+
+    const jetzt = new Date().toISOString();
+    await sSet(FUELREQ_KEY, {
+      ...S,
+      belege: S.belege.map((x) => x.id === belegId
+        ? { ...x, belegBetrag: final,
+            ocrStatus: x.ocrBetrag == null ? x.ocrStatus : (ocrUebernommen ? "uebernommen" : "korrigiert"),
+            status: "geprueft", geprueftVon: bearbeiter || null, geprueftAm: jetzt,
+            verbuchtDifferenz: neu }
+        : x),
+      anfragen: S.anfragen.map((x) => x.id === a.id ? { ...x, status: "abgeschlossen" } : x),
+      bewegungen: delta !== 0
+        ? [...S.bewegungen, { id: uid(), maId: a.maId, betrag: delta, grund: "korrektur",
+            refId: belegId, notiz: `Prüfung: Beleg ${euro(final)}`, createdAt: jetzt }]
+        : S.bewegungen,
+    });
+    if (delta !== 0)
+      await melde({ an: "ma:" + a.maId, typ: "tankbeleg_korrektur", prioritaet: "info",
+        titel: "Tankbeleg korrigiert",
+        text: `Geprüfter Betrag: ${euro(final)} — Konto um ${euro(delta)} angepasst.`,
+        ziel: { tab: "antr" } });
+    return { belegId, betragFinal: final, differenz: rund2(final - b.betragGesendet), korrektur: delta };
+  },
+
+  /** Freischaltung de l'Aufrechnung par MA (cahier §15) — miroir de la RPC. */
+  async aufrechnungFreischalten({ maId, an }) {
+    const S = norm(await sGet(FUELREQ_KEY, null));
+    await sSet(FUELREQ_KEY, {
+      ...S,
+      konten: { ...(S.konten || {}), [maId]: { ...((S.konten || {})[maId] || {}), aufrechnungFreigeschaltet: !!an } },
+    });
+    return { maId, aufrechnungFreigeschaltet: !!an,
+      saldo: saldoAus(S.bewegungen.filter((b) => b.maId === maId)) };
+  },
+
+  /** Relance « Tankbeleg fehlt » — SANS blocage (§2.3) : notification au MA,
+   *  stufe +1 sur le Beleg. Le MA peut toujours soumettre d'autres Anfragen. */
+  async erinnern({ belegId }) {
+    const S = norm(await sGet(FUELREQ_KEY, null));
+    const b = S.belege.find((x) => x.id === belegId);
+    if (!b) throw new Error("Tankbeleg nicht gefunden");
+    if (b.status !== "fehlt") throw new Error("Beleg liegt bereits vor");
+    const tx = S.transaktionen.find((t) => t.id === b.transaktionId);
+    const a = tx && S.anfragen.find((x) => x.id === tx.anfrageId);
+    if (!a) throw new Error("Anfrage zum Tankbeleg nicht gefunden");
+    const jetzt = new Date().toISOString();
+    const stufe = (b.erinnerungsStufe || 1) + 1;
+    await sSet(FUELREQ_KEY, {
+      ...S,
+      belege: S.belege.map((x) => x.id === belegId
+        ? { ...x, erinnerungsStufe: stufe, letzteErinnerungAm: jetzt } : x),
+    });
+    await melde({ an: "ma:" + a.maId, typ: "tankbeleg_fehlt", prioritaet: "wichtig",
+      titel: "Tankbeleg fehlt — bitte einreichen",
+      text: `Für die Zahlung von ${euro(b.betragGesendet)} fehlt noch der Beleg. Bitte Foto + Betrag einreichen.`,
+      ziel: { tab: "antr" } });
+    return { belegId, stufe };
+  },
+
+  /** Chat léger par transaction (fil attaché à la transaction). */
+  async chatSenden({ transaktionId, von, name, text }) {
+    const S = norm(await sGet(FUELREQ_KEY, null));
+    if (!S.transaktionen.some((t) => t.id === transaktionId))
+      throw new Error("Transaktion nicht gefunden");
+    if (!clean(text)) throw new Error("Leere Nachricht");
+    const msg = { id: uid(), transaktionId, von: von || "kraftstoff", name: name || null,
+      text: clean(text), createdAt: new Date().toISOString() };
+    await sSet(FUELREQ_KEY, { ...S, chats: [...(S.chats || []), msg] });
+    return msg;
   },
 
   /** Fuhrpark (embryon P3) : liste des véhicules pour l'étape ④. */
@@ -166,6 +370,20 @@ async function rpcBeleg({ transaktionUuid, dateiUuid, belegBetrag, ocrBetrag, re
   return data;
 }
 
+/** RPC générique best-effort du Leitstand : tant que le mapping des ids
+ *  v1 ↔ uuid n'est pas câblé (bascule tables), l'appel est sauté proprement
+ *  — le sidecar KV reste le modèle de lecture (même contrat que rpcBeleg). */
+async function rpcLeitstand(name, params, uuidNoetig) {
+  if (uuidNoetig != null && !uuidNoetig) {
+    console.warn(`[kraftstoff] RPC ${name} übersprungen — uuid fehlt (Mapping kommt mit der Bascule tables)`);
+    return null;
+  }
+  const supabase = await sb();
+  const { data, error } = await supabase.rpc(name, params);
+  if (error) throw new Error(name + ": " + error.message);
+  return data;
+}
+
 async function tablesFahrzeuge() {
   const supabase = await sb();
   const { data, error } = await supabase.from("fahrzeuge")
@@ -210,21 +428,72 @@ export const kraftstoffRepository = {
     }
     return kv.fahrzeuge();
   },
+
+  // ---- Leitstand (gestionnaire) : RPC best-effort EN PLUS du sidecar KV ----
+  async leitstand() { return kv.leitstand(); },
+
+  async annehmen(args) {
+    if (kraftstoffBackend() === "tables")
+      await rpcLeitstand("anfrage_annehmen", {
+        p_anfrage_id: args.anfrageUuid, p_betrag_freigegeben: args.betragFreigegeben,
+        p_notiz: args.notiz, p_request_id: uid(),
+      }, !!args.anfrageUuid).catch((e) => console.error("[kraftstoff] RPC", e));
+    return kv.annehmen(args);
+  },
+
+  async ablehnen(args) {
+    if (kraftstoffBackend() === "tables")
+      await rpcLeitstand("anfrage_ablehnen", {
+        p_anfrage_id: args.anfrageUuid, p_grund: args.grund, p_request_id: uid(),
+      }, !!args.anfrageUuid).catch((e) => console.error("[kraftstoff] RPC", e));
+    return kv.ablehnen(args);
+  },
+
+  async belegPruefen(args) {
+    if (kraftstoffBackend() === "tables")
+      await rpcLeitstand("tankbeleg_pruefen", {
+        p_tankbeleg_id: args.belegUuid,
+        p_betrag_final: args.ocrUebernommen ? null : (args.betragFinal == null ? null : args.betragFinal),
+        p_ocr_uebernommen: !!args.ocrUebernommen, p_request_id: uid(),
+      }, !!args.belegUuid).catch((e) => console.error("[kraftstoff] RPC", e));
+    return kv.belegPruefen(args);
+  },
+
+  async aufrechnungFreischalten(args) {
+    if (kraftstoffBackend() === "tables")
+      await rpcLeitstand("aufrechnung_freischalten", {
+        p_mitarbeiter_id: args.mitarbeiterUuid, p_an: !!args.an, p_request_id: uid(),
+      }, !!args.mitarbeiterUuid).catch((e) => console.error("[kraftstoff] RPC", e));
+    return kv.aufrechnungFreischalten(args);
+  },
+
+  // Relance & chat-transaction : côté serveur, la relance vit dans
+  // `erinnerungen` (pg_cron) et le chat dans `konversationen` (P6) —
+  // le KV porte la version légère jusqu'à ces bascules.
+  async erinnern(args) { return kv.erinnern(args); },
+  async chatSenden(args) { return kv.chatSenden(args); },
 };
 
 // ============================================================
-//  Seed DÉMO — recette réaliste pour le MA principal de la démo
-//  (Daniel Hebinger) : les 3 statuts visibles + le cycle Beleg.
+//  Seed DÉMO — recette réaliste, DEUX perspectives :
+//  · MA (Daniel Hebinger) : les 3 statuts visibles + le cycle Beleg.
 //    a1 eingereicht  → chip orange, « wird geprüft »
 //    a2 angenommen   → chip verte, Vorschlag 24,80 € / freigegeben 24,00 €,
 //                      transaction 24,00 € SANS Beleg → badge rouge
 //                      « Tankbeleg fehlt » + upload (photo + OCR Vorschlag)
 //    a3 abgelehnt    → chip rouge + motif du gestionnaire
 //    saldo −12,40 €  → bewegung tankbeleg_differenz d'un cycle passé
+//  · Gestionnaire (Leitstand) : 3 anfragen EINGEREICHT traitables de bout
+//    en bout (a1 Daniel · a4 Mesut avec Schicht · a5 Franck avec Umweg +
+//    pièce jointe), 1 Beleg fehlt seit 5 Tagen à relancer (a2), 1 Beleg
+//    zu prüfen avec écart MA↔OCR (a6 Teddy : 32,50 € saisi / 23,50 € OCR),
+//    saldi (Daniel −12,40 €) + Freischaltung, chat sur la transaction a2.
 //  Seed aussi : Fuhrpark (3 véhicules, 1 zugeordnet) et les clés
 //  plan:index / plan:week:* en mémoire — le Stepper liste les
 //  Schichten via le repository planung (le vrai code path).
 // ============================================================
+// Pièce jointe démo : mini-PNG (1×1) — montre le flux « Dokument ansehen ».
+const DEMO_PNG = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==";
 export function seedeDemoKraftstoff(weeks, jetzt = new Date()) {
   const vor = (h) => new Date(jetzt.getTime() - h * 3600000).toISOString();
   const maId = "daniel-hebinger";
@@ -264,7 +533,7 @@ export function seedeDemoKraftstoff(weeks, jetzt = new Date()) {
     zielAdresse: "Hafenbahn Wörth", hinRueck: true, umwege: [],
     kmEinfach: 82.7, kmBerechnet: 165.4, betragVorschlag: 24.8, betragFreigegeben: 24,
     status: "angenommen", bearbeitungNotiz: "Materialfahrt Wörth — freigegeben (Demo)",
-    createdAt: vor(26), clientRequestId: "demo-kf-2" };
+    createdAt: vor(5 * 24 + 2), clientRequestId: "demo-kf-2" };
 
   const a3 = { id: "kfa-demo-3", maId, name: "Daniel Hebinger",
     schichtId: null, schichtInfo: null,
@@ -276,20 +545,69 @@ export function seedeDemoKraftstoff(weeks, jetzt = new Date()) {
     status: "abgelehnt", ablehnungsgrund: "Privatfahrten werden nicht erstattet.",
     createdAt: vor(50), clientRequestId: "demo-kf-3" };
 
-  const tx = { id: "kft-demo-2", anfrageId: a2.id, betrag: 24, gesendetAm: vor(25) };
+  // a2 : transaction envoyée il y a 5 jours, toujours SANS Beleg → badge
+  // « Beleg fehlt seit 5 Tagen » + bouton de relance côté gestionnaire.
+  const tx = { id: "kft-demo-2", anfrageId: a2.id, betrag: 24, gesendetAm: vor(5 * 24) };
   const beleg = { id: "kfb-demo-2", transaktionId: tx.id, dateiId: null,
     belegBetrag: null, betragGesendet: 24, ocrBetrag: null, ocrStatus: null,
-    status: "fehlt", createdAt: vor(25) };
+    status: "fehlt", erinnerungsStufe: 1, createdAt: vor(5 * 24), verbuchtDifferenz: 0 };
 
   // Saldo −12,40 € : différence d'un Tankbeleg passé (18,60 € < 31,00 €).
   const bewegung = { id: "kfw-demo-1", maId, betrag: -12.4, grund: "tankbeleg_differenz",
     refId: "kfb-demo-alt", notiz: "Beleg 18,60 € < gesendet 31,00 €", createdAt: vor(7 * 24) };
 
+  // ---- File du gestionnaire : 2 anfragen eingereicht d'autres MA ----
+  sSet("file:kfd-demo-5", { name: "lieferschein_lager.png", type: "image/png", data: DEMO_PNG });
+  const a4 = { id: "kfa-demo-4", maId: "mesut-akbas", name: "Mesut Akbas",
+    schichtId: woche ? woche.tag + "_1_1_1" : null,
+    schichtInfo: woche ? { baustelle: "Mannheim Rbf", tagLabel: "Dienstag", uhrzeit: "06:00-16:00" } : null,
+    besonderheit: !woche, besonderheitGrund: woche ? null : "Fahrt Mannheim Rbf (Demo)",
+    fahrzeugId: null, fahrzeugTyp: "auto",
+    startAdresse: "Heidelberger Str. 15, Rodgau",
+    zielAdresse: "Mannheim Hauptbahnhof", hinRueck: true, umwege: [],
+    kmEinfach: 62.3, kmBerechnet: 124.6, betragVorschlag: 18.69, betragFreigegeben: null,
+    status: "eingereicht", createdAt: vor(8), clientRequestId: "demo-kf-4" };
+  const a5 = { id: "kfa-demo-5", maId: "franck-nami", name: "Franck Nami",
+    schichtId: null, schichtInfo: null,
+    besonderheit: true, besonderheitGrund: "Werkzeug von der Baustelle zurück ins Lager bringen",
+    fahrzeugId: "fz-corsa", fahrzeugTyp: "auto",
+    startAdresse: "Pfungstädter Str. 23, Griesheim",
+    zielAdresse: "Lager Rodgau", hinRueck: false,
+    umwege: [{ adresse: "Güterbahnhof Karlsruhe", grund: "Absperrmaterial einsammeln", km: 12.6 }],
+    kmEinfach: 48.9, kmBerechnet: 61.5, betragVorschlag: 9.22, betragFreigegeben: null,
+    status: "eingereicht", dateiId: "kfd-demo-5", dateiName: "lieferschein_lager.png",
+    createdAt: vor(30), clientRequestId: "demo-kf-5" };
+
+  // ---- Prüfung : Beleg eingereicht avec ÉCART saisie MA ↔ OCR ----
+  sSet("file:kfd-demo-6", { name: "tankbeleg_teddy.png", type: "image/png", data: DEMO_PNG });
+  const a6 = { id: "kfa-demo-6", maId: "teddy-noumsi", name: "Teddy Noumsi",
+    schichtId: null, schichtInfo: null,
+    besonderheit: true, besonderheitGrund: "Ersatzteile für die Sicherungstechnik abholen",
+    fahrzeugId: "fz-crafter", fahrzeugTyp: "bus",
+    startAdresse: "Langgasse 27, Messel",
+    zielAdresse: "Fachhandel Mannheim", hinRueck: true, umwege: [],
+    kmEinfach: 58.4, kmBerechnet: 116.8, betragVorschlag: 29.2, betragFreigegeben: 30,
+    status: "beleg_erhalten", bearbeitungNotiz: "Ersatzteilfahrt — freigegeben (Demo)",
+    createdAt: vor(48), clientRequestId: "demo-kf-6" };
+  const tx6 = { id: "kft-demo-6", anfrageId: a6.id, betrag: 30, gesendetAm: vor(46) };
+  const beleg6 = { id: "kfb-demo-6", transaktionId: tx6.id, dateiId: "kfd-demo-6",
+    belegBetrag: 32.5, betragGesendet: 30, ocrBetrag: 23.5, ocrStatus: "vorschlag",
+    status: "eingereicht", erinnerungsStufe: 1, createdAt: vor(6), verbuchtDifferenz: 0 };
+
   sSet(FUELREQ_KEY, {
-    anfragen: [a1, a2, a3],
-    transaktionen: [tx],
-    belege: [beleg],
+    anfragen: [a1, a2, a3, a4, a5, a6],
+    transaktionen: [tx, tx6],
+    belege: [beleg, beleg6],
     bewegungen: [bewegung],
+    konten: { [maId]: { aufrechnungFreigeschaltet: false } },
+    chats: [
+      { id: "kfc-demo-1", transaktionId: tx.id, von: "kraftstoff", name: "Leo (Kraftstoff)",
+        text: "Hallo Daniel, der Tankbeleg zur Materialfahrt Wörth fehlt noch — kannst du ihn hochladen?",
+        createdAt: vor(28) },
+      { id: "kfc-demo-2", transaktionId: tx.id, von: "ma", name: "Daniel Hebinger",
+        text: "Sorry — die Tankstelle hat keinen Bon gedruckt. Ich hole morgen einen Ersatzbeleg.",
+        createdAt: vor(26) },
+    ],
   });
 
   try {

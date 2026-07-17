@@ -1,0 +1,156 @@
+// ============================================================
+//  LeitstandAnfragen — file du gestionnaire (P3 étape 3, §15) :
+//  eingereicht d'abord (FIFO), chaque carte montre MA, Schicht ou
+//  Besonderheit + grund, l'itinéraire COMPLET (Umwege + raisons),
+//  véhicule, km, betrag_vorschlag vs champ betrag_freigegeben
+//  ÉDITABLE, pièce jointe — actions Annehmen (notiz Pflicht) /
+//  Ablehnen (grund Pflicht).
+// ============================================================
+import { useState } from "react";
+import { tt } from "../../../i18n.js";
+import { euro, clean, tsLabel } from "../../../lib/format.js";
+import { statusInfo, leitstandSortiert, routenPunkte } from "../logic.js";
+import DateiLink from "./DateiLink.jsx";
+
+function fahrzeugLabel(a, fahrzeuge) {
+  const f = (fahrzeuge || []).find((x) => x.id === a.fahrzeugId);
+  const typ = a.fahrzeugTyp === "bus" ? "🚐 " + tt("Bus") : "🚗 " + tt("Auto");
+  return f ? `${typ} · ${f.kennzeichen}${f.name ? " · " + f.name : ""}` : typ;
+}
+
+function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast }) {
+  const st = statusInfo(a.status);
+  const offen = a.status === "eingereicht";
+  const [modus, setModus] = useState(null); // null | 'annehmen' | 'ablehnen'
+  const [betrag, setBetrag] = useState(a.betragVorschlag != null ? String(a.betragVorschlag) : "");
+  const [notiz, setNotiz] = useState("");
+  const [grund, setGrund] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  const tuAnnehmen = async () => {
+    const b = parseFloat(String(betrag).replace(",", "."));
+    if (!(b >= 0)) { toast && toast(tt("Freigegebenen Betrag angeben"), "warn"); return; }
+    if (!clean(notiz)) { toast && toast(tt("Bearbeitungs-Notiz ist Pflicht"), "warn"); return; }
+    setBusy(true);
+    try {
+      const r = await annehmen({ anfrageId: a.id, betragFreigegeben: b, notiz });
+      toast && toast(`✓ ${tt("Angenommen")} — ${euro(r.betragFreigegeben)}`
+        + (r.aufrechnung > 0 ? ` · ${tt("Aufrechnung")} ${euro(r.aufrechnung)} → ${tt("gesendet")} ${euro(r.auszahlung)}` : ""));
+      setModus(null);
+    } catch (e) { toast && toast(e.message, "err"); }
+    setBusy(false);
+  };
+
+  const tuAblehnen = async () => {
+    if (!clean(grund)) { toast && toast(tt("Ablehnungsgrund ist Pflicht"), "warn"); return; }
+    setBusy(true);
+    try {
+      await ablehnen({ anfrageId: a.id, grund });
+      toast && toast("✕ " + tt("Anfrage abgelehnt — der Mitarbeiter wurde benachrichtigt"));
+      setModus(null);
+    } catch (e) { toast && toast(e.message, "err"); }
+    setBusy(false);
+  };
+
+  return (
+    <div className={"kf-item " + st.farbe}>
+      <div className="kf-item-h">
+        <b className="kf-item-t">{a.name || a.maId}</b>
+        <span className={"kf-chip " + st.farbe}>{tt(st.label)}</span>
+        <span className="kf-item-d">{tsLabel(a.createdAt)}</span>
+      </div>
+      <div className="kf-item-g">
+        {a.besonderheit
+          ? <>⭐ {tt("Besonderheit")}: „{a.besonderheitGrund}“</>
+          : <>🛠 {tt("Schicht")}: {(a.schichtInfo && `${a.schichtInfo.baustelle} · ${tt(a.schichtInfo.tagLabel || "")} ${a.schichtInfo.datum || ""} · ${a.schichtInfo.uhrzeit || ""}`) || "—"}</>}
+      </div>
+      <div className="kf-route sm">
+        {routenPunkte(a).map((p, i) => (
+          <div key={i} className={"kf-pt " + p.art}>
+            <i>{p.art === "start" ? "●" : p.art === "ziel" ? "◉" : "○"}</i>
+            <span>{p.adresse}{p.grund ? <em> — {p.grund}</em> : null}</span>
+          </div>
+        ))}
+        {a.hinRueck && <div className="kf-pt rueck"><i>↩</i><span>{tt("… und zurück")}</span></div>}
+      </div>
+      <div className="kf-item-z">
+        <span>{fahrzeugLabel(a, fahrzeuge)}</span>
+        {a.kmBerechnet != null
+          ? <span>≈ {String(a.kmBerechnet).replace(".", ",")} km</span>
+          : <span>{tt("Berechnung folgt (offline eingereicht)")}</span>}
+        {a.dateiId && <DateiLink dateiId={a.dateiId} name={a.dateiName} />}
+      </div>
+
+      {/* ---- Les DEUX montants, toujours côte à côte (§2.3) ---- */}
+      <div className="kf-lt-betraege">
+        <div className="kf-lt-b">
+          <span className="kf-k">{tt("Vorschlag")}</span>
+          <b>{a.betragVorschlag != null ? euro(a.betragVorschlag) : "—"}</b>
+        </div>
+        <div className="kf-lt-b frei">
+          <span className="kf-k">{tt("Freigegeben")}</span>
+          {offen
+            ? <input className="inp kf-betrag" type="number" step="0.01" min="0" inputMode="decimal"
+                value={betrag} placeholder={tt("Betrag €")}
+                onChange={(e) => setBetrag(e.target.value)} />
+            : <b>{a.betragFreigegeben != null ? euro(a.betragFreigegeben) : "—"}</b>}
+        </div>
+      </div>
+
+      {!offen && a.bearbeitungNotiz && <div className="hint">📝 {a.bearbeitungNotiz}</div>}
+      {a.status === "abgelehnt" && a.ablehnungsgrund &&
+        <div className="kf-abl">✕ {tt("Ablehnungsgrund")}: {a.ablehnungsgrund}</div>}
+
+      {offen && (
+        <div className="kf-lt-akt no-print">
+          {modus === null && <>
+            <button className="bst-ok" onClick={() => setModus("annehmen")}>✓ {tt("Annehmen")}</button>
+            <button className="bst-nein" onClick={() => setModus("ablehnen")}>✕ {tt("Ablehnen")}</button>
+          </>}
+          {modus === "annehmen" && <div className="kf-lt-form">
+            <label className="lbl">{tt("Bearbeitungs-Notiz (Pflicht — dokumentiert die Annahme)")}</label>
+            <textarea className="inp ta" rows={2} value={notiz}
+              placeholder={tt("z. B. Materialfahrt bestätigt, Betrag auf Standardroute angepasst …")}
+              onChange={(e) => setNotiz(e.target.value)} />
+            <div className="kf-lt-akt">
+              <button className="bst-ok" disabled={busy} onClick={tuAnnehmen}>
+                ✓ {tt("Annehmen & senden")} {(() => { const b = parseFloat(String(betrag).replace(",", ".")); return b >= 0 ? "· " + euro(b) : ""; })()}
+              </button>
+              <button className="btn-ghost sm" disabled={busy} onClick={() => setModus(null)}>{tt("Abbrechen")}</button>
+            </div>
+          </div>}
+          {modus === "ablehnen" && <div className="kf-lt-form">
+            <label className="lbl">{tt("Ablehnungsgrund (Pflicht — der Mitarbeiter sieht ihn)")}</label>
+            <textarea className="inp ta" rows={2} value={grund}
+              placeholder={tt("z. B. Privatfahrten werden nicht erstattet …")}
+              onChange={(e) => setGrund(e.target.value)} />
+            <div className="kf-lt-akt">
+              <button className="bst-nein solid" disabled={busy} onClick={tuAblehnen}>✕ {tt("Ablehnen")}</button>
+              <button className="btn-ghost sm" disabled={busy} onClick={() => setModus(null)}>{tt("Abbrechen")}</button>
+            </div>
+          </div>}
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default function LeitstandAnfragen({ lt, fahrzeuge, toast }) {
+  const sortiert = leitstandSortiert(lt.anfragen);
+  const offen = sortiert.filter((a) => a.status === "eingereicht").length;
+  return (
+    <section className="sec">
+      <div className="sec-h"><span className="sec-n">⛽</span>
+        <span className="sec-t">{tt("ANFRAGEN — FREIGABE")} ({offen} {tt("offen")})</span></div>
+      {lt.laedt && <div className="hint">{tt("Wird geladen …")}</div>}
+      {!lt.laedt && !sortiert.length && <div className="hint">{tt("Keine Kraftstoff-Anfragen.")}</div>}
+      <div className="kf-liste">
+        {sortiert.map((a) => (
+          <AnfrageKarte key={a.id} a={a} fahrzeuge={fahrzeuge}
+            annehmen={lt.annehmen} ablehnen={lt.ablehnen} toast={toast} />
+        ))}
+      </div>
+      <div className="hint">{tt("Reihenfolge: älteste offene Anfrage zuerst. Beide Beträge bleiben dauerhaft gespeichert — der Vorschlag ist eine Rechenhilfe, freigegeben wird, was du einträgst.")}</div>
+    </section>
+  );
+}

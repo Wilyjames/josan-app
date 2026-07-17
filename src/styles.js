@@ -1799,4 +1799,74 @@ img,svg,canvas,video{max-width:100%;height:auto}
 [data-theme=dark] .kfs-dot i{background:#1B222D;color:#93A0AF}
 [data-theme=dark] .kfs-bar{background:#232C39}
 
+/* ---------- P3 · Kraftstoff-Leitstand (gestionnaire : file, Prüfung, saldi, Bericht) ---------- */
+.kf-lt{display:flex;flex-direction:column;gap:12px}
+.seg2 .seg-badge{display:inline-flex;align-items:center;justify-content:center;min-width:17px;height:17px;margin-left:6px;padding:0 4px;border-radius:999px;background:${C.red};color:#fff;font-size:10px;font-weight:900;font-style:normal;vertical-align:1px}
+.kf-lt-betraege{display:flex;gap:10px;flex-wrap:wrap}
+.kf-lt-b{flex:1;min-width:150px;display:flex;flex-direction:column;gap:3px;border:1px solid ${C.lineSoft};border-radius:12px;padding:9px 12px;background:${C.skyPale}}
+.kf-lt-b b{font-size:17px;color:${C.ink}}
+.kf-lt-b.frei{background:${C.primPale};border-color:${C.primSoft}}
+.kf-lt-b.frei .inp.kf-betrag{width:130px}
+.kf-lt-akt{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.kf-lt-form{flex:1 1 100%;display:flex;flex-direction:column;gap:6px;border-top:1px dashed ${C.line};padding-top:9px}
+.kf-datei{display:inline-flex;flex-direction:column;gap:6px}
+.kf-datei-bild{max-width:min(340px,100%);border:1px solid ${C.line};border-radius:11px;box-shadow:var(--sh)}
+.kf-pruef{border:1.5px dashed ${C.blue};background:#F3F7FC;border-radius:13px;padding:11px;display:flex;flex-direction:column;gap:8px}
+.kf-pruef-h{font-size:12.5px;color:${C.blue}}
+.kf-pruef-vs{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.kf-pruef-box{display:flex;flex-direction:column;gap:2px;border:1px solid ${C.line};border-radius:11px;padding:8px 14px;background:#fff}
+.kf-pruef-box b{font-size:18px;color:${C.ink}}
+.kf-pruef-box.ocr b{color:${C.blue}}
+.kf-pruef-mitte{font-size:16px;font-weight:900;color:${C.slate}}
+.kf-pruef-vs.weicht .kf-pruef-box{border-color:${C.red};background:${C.redSoft}}
+.kf-pruef-vs.weicht .kf-pruef-mitte{color:${C.red}}
+.kf-pruef-abw{font-size:11.5px;font-weight:900;color:${C.red};background:${C.redSoft};border-radius:9px;padding:5px 9px}
+.kf-txchat{display:flex;flex-direction:column;gap:6px}
+.kf-txchat-b{display:flex;flex-direction:column;gap:6px;border:1px solid ${C.lineSoft};border-radius:12px;padding:9px;background:${C.skyPale}}
+.kf-txmsg{display:flex;flex-direction:column;gap:1px;background:#fff;border:1px solid ${C.lineSoft};border-radius:10px;padding:6px 10px;max-width:88%}
+.kf-txmsg.ma{align-self:flex-end;background:${C.primPale};border-color:${C.primSoft}}
+.kf-txmsg-w{font-size:10px;font-weight:900;color:${C.slate};text-transform:uppercase;letter-spacing:.3px}
+.kf-txmsg-t{font-size:12.5px;color:${C.ink}}
+.kf-txmsg-d{font-size:10px;color:${C.slate2}}
+.kf-saldozeile{display:flex;align-items:center;gap:11px;flex-wrap:wrap;background:#fff;border:1px solid ${C.line};border-radius:12px;padding:9px 13px;margin-bottom:7px;box-shadow:var(--sh)}
+.kf-saldozeile-n{flex:1;min-width:140px}
+.kf-saldozeile .kf-bew-b{font-size:14.5px}
+.kf-frei-tgl{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;color:${C.slate};border:1.5px solid ${C.line};border-radius:999px;padding:5px 11px;cursor:pointer;transition:border-color .13s,color .13s}
+.kf-frei-tgl.on{border-color:${C.green};color:${C.green};background:${C.greenSoft}}
+.kf-saldozeile-verlauf{flex-basis:100%;display:flex;flex-direction:column;gap:5px}
+[data-theme=dark] .kf-lt-b,[data-theme=dark] .kf-txchat-b{background:#1B222D;border-color:#28323F}
+[data-theme=dark] .kf-lt-b b,[data-theme=dark] .kf-pruef-box b,[data-theme=dark] .kf-txmsg-t{color:#D8DFE9}
+[data-theme=dark] .kf-lt-b.frei{background:#26221A;border-color:#4A3A1E}
+[data-theme=dark] .kf-pruef{background:#16202B;border-color:#2E5E8C}
+[data-theme=dark] .kf-pruef-box,[data-theme=dark] .kf-txmsg,[data-theme=dark] .kf-saldozeile{background:#151B24;border-color:#232C39}
+[data-theme=dark] .kf-txmsg.ma{background:#26221A;border-color:#4A3A1E}
+[data-theme=dark] .kf-pruef-vs.weicht .kf-pruef-box{background:#2E1717;border-color:#7A2E2E}
+[data-theme=dark] .kf-datei-bild{border-color:#28323F}
+
+/* ---------- Wortlaut 17.07 : récap « Mitarbeiter mit Auto » + Bericht dynamique ---------- */
+.kf-per{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.kf-per-nav{display:inline-flex;align-items:center;gap:7px}
+.kf-per-nav .btn-ghost.sm{min-width:32px;justify-content:center;font-weight:900}
+.kf-per-lbl{font-size:12.5px;color:${C.ink};min-width:110px;text-align:center}
+.kf-recap-sum{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:${C.slate};margin-bottom:9px}
+.kf-recap-sum b{color:${C.ink}}
+.kf-recap-sum .rot,.kf-recap-sum .rot b{color:${C.red}}
+.kf-recap{display:flex;flex-direction:column;gap:6px}
+.kf-recap-z{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff;border:1px solid ${C.line};border-radius:12px;padding:8px 12px;box-shadow:var(--sh)}
+.kf-recap-d{font-size:11px;font-weight:900;color:${C.slate};min-width:86px}
+.kf-recap-n{font-size:13px;color:${C.ink};min-width:130px}
+.kf-recap-b{flex:1;min-width:120px;font-size:12px;color:${C.slate}}
+.kf-recap-u{font-size:11.5px;font-weight:800;color:${C.slate}}
+.kf-recap-c{display:inline-flex;gap:5px;flex-wrap:wrap}
+.kf-ber-z{cursor:pointer}
+.kf-ber-z:hover td{background:${C.skyPale}}
+.kf-ber-z.on td{background:${C.primPale}}
+.kf-ber-detail{margin-top:12px;display:flex;flex-direction:column;gap:7px}
+.kf-fahrten{display:flex;flex-direction:column;gap:7px}
+.kf-fahrt{background:#fff;border:1px solid ${C.line};border-radius:12px;padding:9px 12px;box-shadow:var(--sh)}
+[data-theme=dark] .kf-recap-z,[data-theme=dark] .kf-fahrt{background:#151B24;border-color:#232C39}
+[data-theme=dark] .kf-per-lbl,[data-theme=dark] .kf-recap-n,[data-theme=dark] .kf-recap-sum b{color:#D8DFE9}
+[data-theme=dark] .kf-ber-z:hover td{background:#1B222D}
+[data-theme=dark] .kf-ber-z.on td{background:#26221A}
+
 `;

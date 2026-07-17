@@ -143,3 +143,293 @@ export function routenPunkte(entwurf) {
   if (clean(e.zielAdresse)) pts.push({ art: "ziel", adresse: clean(e.zielAdresse) });
   return pts;
 }
+
+// ============================================================
+//  Côté GESTIONNAIRE (Leitstand, P3 étape 3) — fonctions pures.
+// ============================================================
+
+/** File des Anfragen : les eingereicht d'abord (FIFO — la plus ancienne
+ *  en tête), puis le reste (plus récent d'abord). */
+export function leitstandSortiert(anfragen) {
+  const A = [...(anfragen || [])];
+  const t = (x) => String(x.createdAt || "");
+  return A.sort((a, b) => {
+    const ea = a.status === "eingereicht", eb = b.status === "eingereicht";
+    if (ea !== eb) return ea ? -1 : 1;
+    return ea ? t(a).localeCompare(t(b)) : t(b).localeCompare(t(a));
+  });
+}
+
+/** Phase de la file Transaktionen & Belege (cahier §15) :
+ *  eingereicht → freigegeben (transaction envoyée, Beleg fehlt)
+ *  → beleg_erhalten (à prüfen) → abgeschlossen. abgelehnt à part. */
+export function transaktionsPhase(a) {
+  if (!a) return null;
+  switch (a.status) {
+    case "eingereicht":    return "eingereicht";
+    case "abgelehnt":      return "abgelehnt";
+    case "angenommen":
+    case "ausgezahlt":     return "freigegeben";
+    case "beleg_erhalten": return "beleg_erhalten";
+    case "abgeschlossen":  return "abgeschlossen";
+    default:               return null;
+  }
+}
+
+export const PHASEN = ["eingereicht", "freigegeben", "beleg_erhalten", "abgeschlossen"];
+
+/** Regroupe la file par phase — l'ordre des groupes est celui du cycle. */
+export function nachPhasen(anfragen) {
+  const out = { eingereicht: [], freigegeben: [], beleg_erhalten: [], abgeschlossen: [] };
+  for (const a of leitstandSortiert(anfragen)) {
+    const p = transaktionsPhase(a);
+    if (out[p]) out[p].push(a);
+  }
+  return out;
+}
+
+/** Jours entiers depuis l'envoi de la transaction sans Beleg (badge
+ *  « Beleg fehlt seit X Tagen »). null si pas de transaction en attente. */
+export function belegFehltSeitTagen(anfrage, now = new Date()) {
+  if (!belegFehlt(anfrage)) return null;
+  const ab = (anfrage.transaktion && anfrage.transaktion.gesendetAm)
+    || (anfrage.beleg && anfrage.beleg.createdAt) || null;
+  if (!ab) return null;
+  const d = new Date(ab);
+  if (isNaN(d)) return null;
+  return Math.max(0, Math.floor((now - d) / 86400000));
+}
+
+/** Écart montant saisi MA ↔ montant lu OCR (surligné, jamais arbitré
+ *  automatiquement — amendement 17.07.2026). null sans OCR. */
+export function ocrAbweichung(beleg) {
+  if (!beleg || beleg.ocrBetrag == null || beleg.belegBetrag == null) return null;
+  const differenz = rund2(beleg.ocrBetrag - beleg.belegBetrag);
+  return { differenz, weicht: Math.abs(differenz) >= 0.01 };
+}
+
+/** Saldi par Mitarbeiter (dérivés des bewegungen — jamais stockés) +
+ *  Freischaltung de l'Aufrechnung. Inclut chaque MA qui a une Anfrage,
+ *  une bewegung ou un konto. */
+export function saldenListe({ anfragen, bewegungen, konten } = {}) {
+  const namen = new Map();
+  for (const a of anfragen || []) if (a.maId && a.name) namen.set(a.maId, a.name);
+  const ids = new Set([
+    ...(anfragen || []).map((a) => a.maId),
+    ...(bewegungen || []).map((b) => b.maId),
+    ...Object.keys(konten || {}),
+  ].filter(Boolean));
+  return [...ids].map((maId) => {
+    const bew = (bewegungen || []).filter((b) => b.maId === maId)
+      .sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")));
+    return {
+      maId,
+      name: namen.get(maId) || maId,
+      saldo: saldoAus(bew),
+      aufrechnung: !!((konten || {})[maId] || {}).aufrechnungFreigeschaltet,
+      bewegungen: bew,
+    };
+  }).sort((a, b) => a.saldo - b.saldo || a.name.localeCompare(b.name));
+}
+
+// ---------- Bericht : volets Baustellen vs Besonderheiten ----------
+//  PeriodSwitch Tag/Woche/Monat/Jahr (PLAN-V2 §1.6) — agrégats au
+//  CENTIME (sommes en centimes entiers, jamais de flottant cumulé).
+export const PERIODEN = ["tag", "woche", "monat", "jahr"];
+
+function kwJahr(d) {
+  // Année ISO de la semaine = année du jeudi de cette semaine.
+  const t = new Date(d);
+  t.setHours(0, 0, 0, 0);
+  t.setDate(t.getDate() + 3 - ((t.getDay() + 6) % 7));
+  return t.getFullYear();
+}
+
+const p2 = (x) => String(x).padStart(2, "0");
+
+/** Clé de regroupement triable pour une période donnée. */
+export function periodenKey(iso, periode) {
+  const d = new Date(iso);
+  if (!iso || isNaN(d)) return null;
+  if (periode === "tag") return `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`;
+  if (periode === "woche") {
+    const t = new Date(d);
+    t.setHours(0, 0, 0, 0);
+    t.setDate(t.getDate() + 3 - ((t.getDay() + 6) % 7));
+    const w1 = new Date(t.getFullYear(), 0, 4);
+    const kw = 1 + Math.round(((t - w1) / 86400000 - 3 + ((w1.getDay() + 6) % 7)) / 7);
+    return `${kwJahr(d)}-W${p2(kw)}`;
+  }
+  if (periode === "monat") return `${d.getFullYear()}-${p2(d.getMonth() + 1)}`;
+  return String(d.getFullYear());
+}
+
+/** Libellé humain d'une clé de période. */
+export function periodenLabel(key, periode) {
+  if (!key) return "—";
+  if (periode === "tag") {
+    const [y, m, t] = key.split("-");
+    return `${t}.${m}.${y}`;
+  }
+  if (periode === "woche") {
+    const [y, w] = key.split("-W");
+    return `KW ${w}/${y}`;
+  }
+  if (periode === "monat") {
+    const [y, m] = key.split("-").map(Number);
+    return new Date(y, m - 1, 1).toLocaleDateString("de-DE", { month: "long", year: "numeric" });
+  }
+  return key;
+}
+
+const leererVolet = () => ({ n: 0, offen: 0, vorschlagCt: 0, freigegebenCt: 0 });
+const ct = (x) => Math.round((+x || 0) * 100);
+
+function voletFertig(v) {
+  return { n: v.n, offen: v.offen, vorschlag: v.vorschlagCt / 100, freigegeben: v.freigegebenCt / 100 };
+}
+
+/** Agrégat du Bericht : par période, volets Baustellen (Anfragen liées à
+ *  une Schicht) vs Besonderheiten — montants proposés ET freigegeben
+ *  toujours côte à côte ; les abgelehnt ne coûtent rien et sont exclues. */
+export function berichtAggregat(anfragen, periode = "woche") {
+  const map = new Map();
+  const summe = { baustellen: leererVolet(), besonderheiten: leererVolet() };
+  for (const a of anfragen || []) {
+    if (!a || a.status === "abgelehnt") continue;
+    const key = periodenKey(a.createdAt, periode);
+    if (!key) continue;
+    if (!map.has(key))
+      map.set(key, { key, label: periodenLabel(key, periode),
+        baustellen: leererVolet(), besonderheiten: leererVolet() });
+    const zeile = map.get(key);
+    for (const v of [a.besonderheit ? zeile.besonderheiten : zeile.baustellen,
+                     a.besonderheit ? summe.besonderheiten : summe.baustellen]) {
+      v.n += 1;
+      if (a.betragVorschlag != null) v.vorschlagCt += ct(a.betragVorschlag);
+      if (a.betragFreigegeben != null) v.freigegebenCt += ct(a.betragFreigegeben);
+      else v.offen += 1;
+    }
+  }
+  const zeilen = [...map.values()]
+    .sort((a, b) => b.key.localeCompare(a.key))
+    .map((z) => ({ key: z.key, label: z.label,
+      baustellen: voletFertig(z.baustellen), besonderheiten: voletFertig(z.besonderheiten),
+      gesamtFreigegeben: (z.baustellen.freigegebenCt + z.besonderheiten.freigegebenCt) / 100 }));
+  return {
+    zeilen,
+    summe: {
+      baustellen: voletFertig(summe.baustellen),
+      besonderheiten: voletFertig(summe.besonderheiten),
+      gesamtFreigegeben: (summe.baustellen.freigegebenCt + summe.besonderheiten.freigegebenCt) / 100,
+    },
+  };
+}
+
+// ============================================================
+//  Wortlaut 17.07 (Ajouts) — le tableau Kraftstoff est DYNAMIQUE :
+//  chaque Anfrage GENEHMIGT (avec Umwege, Start- & Endpunkt) modifie
+//  les chiffres du volet correspondant — Schichten OU Besondere
+//  Fahrten — et le récapitulatif « Mitarbeiter mit Auto » remplace
+//  le « Plan der Woche (lesen) » du profil Kraftstoff.
+// ============================================================
+
+/** Statuts qui comptent comme « genehmigt » (l'argent est engagé). */
+export const GENEHMIGT_STATUS = ["angenommen", "ausgezahlt", "beleg_erhalten", "abgeschlossen"];
+export const istGenehmigt = (status) => GENEHMIGT_STATUS.includes(status);
+
+/** Anfragen genehmigt liées à une Schicht — par schichtId, optionnellement
+ *  restreintes à une semaine (schichtId = `${week.tag}_${bi}_${d}_${pi}`). */
+export function genehmigteJeSchicht(anfragen, weekTag) {
+  const map = new Map();
+  for (const a of anfragen || []) {
+    if (!istGenehmigt(a.status) || !a.schichtId) continue;
+    if (weekTag && !String(a.schichtId).startsWith(weekTag + "_")) continue;
+    map.set(a.schichtId, a);
+  }
+  return map;
+}
+
+/** Volet SCHICHTEN dynamique (Wortlaut a) : les lignes « mit Auto » du plan
+ *  fusionnées avec les Anfragen genehmigt — une Anfrage genehmigt OVERRIDE
+ *  km/Start/Ziel de sa ligne, et une Anfrage genehmigt sur une Schicht sans
+ *  ligne auto AJOUTE sa propre ligne (le tableau suit la réalité). */
+export function wocheDynamisch({ autos, anfragen, weekTag }) {
+  const je = genehmigteJeSchicht(anfragen, weekTag);
+  const zeilen = (autos || []).map((e) => {
+    const a = (e && e.id && je.get(e.id)) || null;
+    if (a) je.delete(e.id);
+    return { einsatz: e, anfrage: a };
+  });
+  for (const a of je.values()) zeilen.push({ einsatz: null, anfrage: a });
+  return zeilen;
+}
+
+/** Jour (0–6) d'une schichtId `${tag}_${bi}_${d}_${pi}` — parsé depuis la FIN
+ *  (le week.tag contient lui-même des tirets/points). null si inconnu. */
+export function schichtTag(schichtId) {
+  const teile = String(schichtId || "").split("_");
+  if (teile.length < 4) return null;
+  const d = +teile[teile.length - 2];
+  return Number.isInteger(d) && d >= 0 && d <= 6 ? d : null;
+}
+
+/** Volet BESONDERE FAHRTEN (Wortlaut a) : Anfragen genehmigt SANS Schicht
+ *  de la semaine ISO de `ankerIso` — plus récentes d'abord. */
+export function besondereFahrten(anfragen, ankerIso) {
+  const key = periodenKey(ankerIso, "woche");
+  if (!key) return [];
+  return (anfragen || [])
+    .filter((a) => a.besonderheit && istGenehmigt(a.status)
+      && periodenKey(a.createdAt, "woche") === key)
+    .sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")));
+}
+
+/** Anfragen (non abgelehnt) d'une période du Bericht — pour le détail
+ *  « Fahrten » avec Start-/Endpunkte & Umwege réels. */
+export function anfragenImZeitraum(anfragen, periode, key) {
+  return (anfragen || [])
+    .filter((a) => a.status !== "abgelehnt" && periodenKey(a.createdAt, periode) === key)
+    .sort((a, b) => String(a.createdAt || "").localeCompare(String(b.createdAt || "")));
+}
+
+/** Récapitulatif « MITARBEITER MIT AUTO » (Wortlaut b/c) : tous les Einsätze
+ *  mit Auto, filtrables Tag/Woche/Monat, joints à leur Anfrage (et son
+ *  Tankbeleg — « chaque anfrage accepter doit avoir son tankbeleg »).
+ *  fahrten : [{ schichtId, name, datumIso, baustelle, uhrzeit, funktion,
+ *  auto, zaehlt }] — anfragen : liste jointe du leitstand. */
+export function mitAutoRecap({ fahrten, anfragen, periode = "woche", ankerIso }) {
+  const key = periodenKey(ankerIso, periode);
+  const jeSchicht = new Map();
+  for (const a of anfragen || []) {
+    if (!a.schichtId) continue;
+    const alt = jeSchicht.get(a.schichtId);
+    // Priorité : genehmigt > autre ; à égalité la plus récente.
+    if (!alt || (istGenehmigt(a.status) && !istGenehmigt(alt.status))
+      || (istGenehmigt(a.status) === istGenehmigt(alt.status)
+        && String(a.createdAt || "").localeCompare(String(alt.createdAt || "")) > 0))
+      jeSchicht.set(a.schichtId, a);
+  }
+  const zeilen = (fahrten || [])
+    .filter((f) => f && f.auto && f.zaehlt !== false && f.datumIso
+      && key != null && periodenKey(f.datumIso, "tag") != null
+      && periodenKey(f.datumIso, periode) === key)
+    .map((f) => {
+      const anfrage = (f.schichtId && jeSchicht.get(f.schichtId)) || null;
+      return { ...f, anfrage,
+        belegFehlt: !!(anfrage && istGenehmigt(anfrage.status)
+          && (!anfrage.beleg || anfrage.beleg.status === "fehlt")) };
+    })
+    .sort((a, b) => a.datumIso.localeCompare(b.datumIso) || a.name.localeCompare(b.name));
+  const genehmigt = zeilen.filter((z) => z.anfrage && istGenehmigt(z.anfrage.status));
+  return {
+    zeilen,
+    summe: {
+      einsaetze: zeilen.length,
+      mitAnfrage: genehmigt.length,
+      freigegeben: genehmigt.reduce(
+        (s, z) => s + Math.round((+z.anfrage.betragFreigegeben || 0) * 100), 0) / 100,
+      belegFehlt: zeilen.filter((z) => z.belegFehlt).length,
+    },
+  };
+}

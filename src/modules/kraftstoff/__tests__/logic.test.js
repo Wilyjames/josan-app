@@ -7,6 +7,10 @@ import {
   gesamtKm, umwegKmSumme, umwegMehrKm, betragVorschlag, verbrauchFuer,
   schrittFehler, ersteOffeneStufe, umwegGueltig, statusInfo, belegFehlt,
   saldoAus, belegDifferenz, ocrBetragAusText, routenPunkte, rund2,
+  leitstandSortiert, transaktionsPhase, nachPhasen, belegFehltSeitTagen,
+  ocrAbweichung, saldenListe, berichtAggregat, periodenKey, periodenLabel,
+  istGenehmigt, genehmigteJeSchicht, wocheDynamisch, schichtTag,
+  besondereFahrten, anfragenImZeitraum, mitAutoRecap,
 } from "../logic.js";
 
 describe("gesamtKm — miroir exact de la RPC (km_einfach × 2 + Umwege)", () => {
@@ -152,5 +156,297 @@ describe("routenPunkte — récapitulatif itinéraire", () => {
     });
     expect(pts.map((p) => p.art)).toEqual(["start", "umweg", "ziel"]);
     expect(pts[1].grund).toBe("Material");
+  });
+});
+
+// ============================================================
+//  Côté GESTIONNAIRE (Leitstand, P3 étape 3)
+// ============================================================
+
+describe("leitstandSortiert — file : eingereicht d'abord (FIFO), reste plus récent d'abord", () => {
+  const A = [
+    { id: "n1", status: "angenommen", createdAt: "2026-07-16T10:00:00Z" },
+    { id: "e2", status: "eingereicht", createdAt: "2026-07-17T09:00:00Z" },
+    { id: "e1", status: "eingereicht", createdAt: "2026-07-15T08:00:00Z" },
+    { id: "n2", status: "abgelehnt", createdAt: "2026-07-17T11:00:00Z" },
+  ];
+  it("les eingereicht en tête, la plus ANCIENNE d'abord", () => {
+    expect(leitstandSortiert(A).map((a) => a.id)).toEqual(["e1", "e2", "n2", "n1"]);
+  });
+  it("ne mute pas l'entrée", () => {
+    const kopie = A.map((a) => a.id);
+    leitstandSortiert(A);
+    expect(A.map((a) => a.id)).toEqual(kopie);
+  });
+});
+
+describe("transaktionsPhase / nachPhasen — file par statut du cycle", () => {
+  it("mappe chaque statut sur sa phase", () => {
+    expect(transaktionsPhase({ status: "eingereicht" })).toBe("eingereicht");
+    expect(transaktionsPhase({ status: "angenommen" })).toBe("freigegeben");
+    expect(transaktionsPhase({ status: "ausgezahlt" })).toBe("freigegeben");
+    expect(transaktionsPhase({ status: "beleg_erhalten" })).toBe("beleg_erhalten");
+    expect(transaktionsPhase({ status: "abgeschlossen" })).toBe("abgeschlossen");
+    expect(transaktionsPhase({ status: "abgelehnt" })).toBe("abgelehnt");
+  });
+  it("regroupe le cycle — les abgelehnt n'entrent dans aucune file", () => {
+    const g = nachPhasen([
+      { id: "a", status: "eingereicht", createdAt: "1" },
+      { id: "b", status: "angenommen", createdAt: "2" },
+      { id: "c", status: "abgelehnt", createdAt: "3" },
+      { id: "d", status: "abgeschlossen", createdAt: "4" },
+    ]);
+    expect(g.eingereicht.map((x) => x.id)).toEqual(["a"]);
+    expect(g.freigegeben.map((x) => x.id)).toEqual(["b"]);
+    expect(g.abgeschlossen.map((x) => x.id)).toEqual(["d"]);
+    expect(g.beleg_erhalten).toEqual([]);
+  });
+});
+
+describe("belegFehltSeitTagen — badge « Beleg fehlt seit X Tagen »", () => {
+  const now = new Date("2026-07-17T12:00:00Z");
+  it("jours ENTIERS depuis l'envoi de la transaction", () => {
+    const a = { status: "angenommen",
+      transaktion: { id: "t", gesendetAm: "2026-07-12T11:00:00Z" },
+      beleg: { status: "fehlt" } };
+    expect(belegFehltSeitTagen(a, now)).toBe(5);
+  });
+  it("null quand le Beleg est là (rien à relancer)", () => {
+    const a = { status: "beleg_erhalten",
+      transaktion: { id: "t", gesendetAm: "2026-07-12T11:00:00Z" },
+      beleg: { status: "eingereicht" } };
+    expect(belegFehltSeitTagen(a, now)).toBe(null);
+  });
+  it("jamais négatif (horloges décalées)", () => {
+    const a = { status: "angenommen",
+      transaktion: { id: "t", gesendetAm: "2026-07-18T11:00:00Z" },
+      beleg: { status: "fehlt" } };
+    expect(belegFehltSeitTagen(a, now)).toBe(0);
+  });
+});
+
+describe("ocrAbweichung — écart MA↔OCR surligné, jamais arbitré", () => {
+  it("écart réel (OCR < saisie)", () => {
+    expect(ocrAbweichung({ belegBetrag: 32.5, ocrBetrag: 23.5 }))
+      .toEqual({ differenz: -9, weicht: true });
+  });
+  it("accord au centime → pas d'alerte", () => {
+    expect(ocrAbweichung({ belegBetrag: 20.5, ocrBetrag: 20.5 }))
+      .toEqual({ differenz: 0, weicht: false });
+  });
+  it("sans OCR → null (rien à comparer)", () => {
+    expect(ocrAbweichung({ belegBetrag: 20.5, ocrBetrag: null })).toBe(null);
+    expect(ocrAbweichung(null)).toBe(null);
+  });
+});
+
+describe("saldenListe — saldi par MA (dérivés) + Freischaltung", () => {
+  it("agrège bewegungen + konten + noms, tri saldo croissant (dettes d'abord)", () => {
+    const rows = saldenListe({
+      anfragen: [{ maId: "m1", name: "Daniel", status: "angenommen" },
+                 { maId: "m2", name: "Teddy", status: "eingereicht" }],
+      bewegungen: [
+        { id: "b1", maId: "m1", betrag: -12.4, createdAt: "2" },
+        { id: "b2", maId: "m1", betrag: -3.5, createdAt: "3" },
+        { id: "b3", maId: "m2", betrag: 2, createdAt: "1" },
+      ],
+      konten: { m1: { aufrechnungFreigeschaltet: true } },
+    });
+    expect(rows.map((r) => r.maId)).toEqual(["m1", "m2"]);
+    expect(rows[0]).toMatchObject({ name: "Daniel", saldo: -15.9, aufrechnung: true });
+    expect(rows[1]).toMatchObject({ name: "Teddy", saldo: 2, aufrechnung: false });
+    expect(rows[0].bewegungen.map((b) => b.id)).toEqual(["b2", "b1"]); // plus récent d'abord
+  });
+  it("un MA avec konto mais sans bewegung apparaît (saldo 0)", () => {
+    const rows = saldenListe({ anfragen: [], bewegungen: [], konten: { mx: { aufrechnungFreigeschaltet: false } } });
+    expect(rows).toHaveLength(1);
+    expect(rows[0].saldo).toBe(0);
+  });
+});
+
+describe("periodenKey / periodenLabel — PeriodSwitch Tag/Woche/Monat/Jahr", () => {
+  const iso = "2026-07-17T10:00:00";
+  it("clés triables par période", () => {
+    expect(periodenKey(iso, "tag")).toBe("2026-07-17");
+    expect(periodenKey(iso, "woche")).toBe("2026-W29");
+    expect(periodenKey(iso, "monat")).toBe("2026-07");
+    expect(periodenKey(iso, "jahr")).toBe("2026");
+  });
+  it("année ISO de la semaine (le 29.12. peut appartenir à la KW 01 suivante)", () => {
+    expect(periodenKey("2025-12-29T08:00:00", "woche")).toBe("2026-W01");
+  });
+  it("libellés humains", () => {
+    expect(periodenLabel("2026-07-17", "tag")).toBe("17.07.2026");
+    expect(periodenLabel("2026-W29", "woche")).toBe("KW 29/2026");
+    expect(periodenLabel("2026", "jahr")).toBe("2026");
+  });
+  it("date invalide → null (ligne ignorée, pas de crash)", () => {
+    expect(periodenKey(null, "tag")).toBe(null);
+    expect(periodenKey("quatsch", "monat")).toBe(null);
+  });
+});
+
+describe("berichtAggregat — volets Baustellen vs Besonderheiten, AU CENTIME", () => {
+  const A = [
+    { status: "angenommen", besonderheit: false, createdAt: "2026-07-13T08:00:00", betragVorschlag: 24.87, betragFreigegeben: 24 },
+    { status: "abgeschlossen", besonderheit: false, createdAt: "2026-07-14T08:00:00", betragVorschlag: 10.1, betragFreigegeben: 10.1 },
+    { status: "eingereicht", besonderheit: true, createdAt: "2026-07-14T09:00:00", betragVorschlag: 9.22, betragFreigegeben: null },
+    { status: "angenommen", besonderheit: true, createdAt: "2026-07-06T09:00:00", betragVorschlag: 29.2, betragFreigegeben: 30 },
+    { status: "abgelehnt", besonderheit: true, createdAt: "2026-07-14T10:00:00", betragVorschlag: 99, betragFreigegeben: null },
+  ];
+  it("sommes par volet — les abgelehnt sont EXCLUES", () => {
+    const { summe } = berichtAggregat(A, "jahr");
+    expect(summe.baustellen).toEqual({ n: 2, offen: 0, vorschlag: 34.97, freigegeben: 34.1 });
+    expect(summe.besonderheiten).toEqual({ n: 2, offen: 1, vorschlag: 38.42, freigegeben: 30 });
+    expect(summe.gesamtFreigegeben).toBe(64.1);
+  });
+  it("regroupe par semaine, la plus récente d'abord", () => {
+    const { zeilen } = berichtAggregat(A, "woche");
+    expect(zeilen.map((z) => z.key)).toEqual(["2026-W29", "2026-W28"]);
+    expect(zeilen[0].baustellen.freigegeben).toBe(34.1);
+    expect(zeilen[1].besonderheiten.freigegeben).toBe(30);
+  });
+  it("pas de dérive flottante : 0,10 + 0,20 sommés en centimes", () => {
+    const { summe } = berichtAggregat([
+      { status: "angenommen", besonderheit: false, createdAt: "2026-07-13", betragVorschlag: 0.1, betragFreigegeben: 0.1 },
+      { status: "angenommen", besonderheit: false, createdAt: "2026-07-13", betragVorschlag: 0.2, betragFreigegeben: 0.2 },
+    ], "jahr");
+    expect(summe.baustellen.vorschlag).toBe(0.3);   // pas 0.30000000000000004
+    expect(summe.baustellen.freigegeben).toBe(0.3);
+  });
+});
+
+// ============================================================
+//  Wortlaut 17.07 (Ajouts) — tableau DYNAMIQUE + récap mit Auto.
+// ============================================================
+describe("istGenehmigt / genehmigteJeSchicht — seules les Anfragen genehmigt comptent", () => {
+  it("les 4 statuts « engagés » sont genehmigt, les autres non", () => {
+    for (const s of ["angenommen", "ausgezahlt", "beleg_erhalten", "abgeschlossen"])
+      expect(istGenehmigt(s)).toBe(true);
+    for (const s of ["eingereicht", "abgelehnt", null, undefined])
+      expect(istGenehmigt(s)).toBe(false);
+  });
+  it("map par schichtId, restreinte à la semaine (le tag contient des points/tirets)", () => {
+    const tag = "13.07-19.07.26";
+    const A = [
+      { id: "a", status: "angenommen", schichtId: tag + "_0_0_0" },
+      { id: "b", status: "eingereicht", schichtId: tag + "_1_1_1" },     // pas genehmigt
+      { id: "c", status: "abgeschlossen", schichtId: "20.07-26.07.26_0_0_0" }, // autre semaine
+      { id: "d", status: "angenommen", schichtId: null },                // Besonderheit
+    ];
+    const m = genehmigteJeSchicht(A, tag);
+    expect([...m.keys()]).toEqual([tag + "_0_0_0"]);
+    expect(genehmigteJeSchicht(A).size).toBe(2); // sans filtre semaine : a + c
+  });
+});
+
+describe("wocheDynamisch — l'Anfrage genehmigt OVERRIDE sa ligne ou en AJOUTE une", () => {
+  const tag = "13.07-19.07.26";
+  const autos = [{ id: tag + "_0_0_0", name: "Daniel", tag: 0 }, { id: tag + "_2_3_0", name: "Franck", tag: 3 }];
+  it("ligne appariée : einsatz + anfrage ; ligne sans anfrage : anfrage null", () => {
+    const A = [{ id: "x", status: "angenommen", schichtId: tag + "_0_0_0", kmBerechnet: 165.8 }];
+    const z = wocheDynamisch({ autos, anfragen: A, weekTag: tag });
+    expect(z).toHaveLength(2);
+    expect(z[0].anfrage.id).toBe("x");
+    expect(z[1].anfrage).toBeNull();
+  });
+  it("Anfrage genehmigt sur une Schicht SANS ligne auto → ligne ajoutée à la fin", () => {
+    const A = [{ id: "y", status: "beleg_erhalten", schichtId: tag + "_1_1_1", name: "Mesut" }];
+    const z = wocheDynamisch({ autos, anfragen: A, weekTag: tag });
+    expect(z).toHaveLength(3);
+    expect(z[2].einsatz).toBeNull();
+    expect(z[2].anfrage.name).toBe("Mesut");
+  });
+  it("eingereicht/abgelehnt ne changent RIEN au tableau", () => {
+    const A = [
+      { id: "e", status: "eingereicht", schichtId: tag + "_0_0_0" },
+      { id: "r", status: "abgelehnt", schichtId: tag + "_1_1_1" },
+    ];
+    const z = wocheDynamisch({ autos, anfragen: A, weekTag: tag });
+    expect(z).toHaveLength(2);
+    expect(z.every((x) => x.anfrage === null)).toBe(true);
+  });
+});
+
+describe("schichtTag — jour extrait depuis la FIN de la schichtId", () => {
+  it("parse `${tag}_${bi}_${d}_${pi}` malgré les points/tirets du tag", () => {
+    expect(schichtTag("13.07-19.07.26_1_4_2")).toBe(4);
+    expect(schichtTag("13.07-19.07.26_0_0_0")).toBe(0);
+  });
+  it("invalide → null", () => {
+    expect(schichtTag(null)).toBeNull();
+    expect(schichtTag("kaputt")).toBeNull();
+    expect(schichtTag("a_b_9_c")).toBeNull(); // jour hors 0–6
+  });
+});
+
+describe("besondereFahrten — volet 2 : genehmigt + besonderheit + même semaine ISO", () => {
+  const lundi = "2026-07-13"; // une semaine ISO précise
+  it("filtre besonderheit + genehmigt + semaine, tri plus récent d'abord", () => {
+    const A = [
+      { id: "b1", besonderheit: true, status: "angenommen", createdAt: "2026-07-14T08:00:00Z" },
+      { id: "b2", besonderheit: true, status: "abgeschlossen", createdAt: "2026-07-16T08:00:00Z" },
+      { id: "n1", besonderheit: false, status: "angenommen", createdAt: "2026-07-14T09:00:00Z" }, // Schicht
+      { id: "n2", besonderheit: true, status: "eingereicht", createdAt: "2026-07-14T10:00:00Z" }, // pas genehmigt
+      { id: "n3", besonderheit: true, status: "angenommen", createdAt: "2026-07-21T08:00:00Z" },  // semaine suivante
+    ];
+    expect(besondereFahrten(A, lundi).map((a) => a.id)).toEqual(["b2", "b1"]);
+  });
+  it("anker invalide → liste vide (pas de crash)", () => {
+    expect(besondereFahrten([{ besonderheit: true, status: "angenommen", createdAt: "2026-07-14" }], "quatsch")).toEqual([]);
+  });
+});
+
+describe("anfragenImZeitraum — détail « Fahrten » du Bericht (routes réelles)", () => {
+  it("période exacte, abgelehnt exclues, tri chronologique", () => {
+    const A = [
+      { id: "f2", status: "angenommen", createdAt: "2026-07-15T10:00:00Z" },
+      { id: "f1", status: "eingereicht", createdAt: "2026-07-13T06:00:00Z" },
+      { id: "ab", status: "abgelehnt", createdAt: "2026-07-14T06:00:00Z" },
+      { id: "au", status: "angenommen", createdAt: "2026-08-02T06:00:00Z" },
+    ];
+    const key = periodenKey("2026-07-15", "woche");
+    expect(anfragenImZeitraum(A, "woche", key).map((a) => a.id)).toEqual(["f1", "f2"]);
+  });
+});
+
+describe("mitAutoRecap — « Plan der Woche (lesen) » = UNIQUEMENT les MA mit Auto", () => {
+  const F = [
+    { schichtId: "s1", name: "Daniel", datumIso: "2026-07-13", baustelle: "KL Hbf", auto: true, zaehlt: true },
+    { schichtId: "s2", name: "Teddy", datumIso: "2026-07-14", baustelle: "Mannheim", auto: true, zaehlt: true },
+    { schichtId: "s3", name: "Franck", datumIso: "2026-07-14", baustelle: "Mannheim", auto: false, zaehlt: true }, // SANS auto
+    { schichtId: "s4", name: "Bertan", datumIso: "2026-07-13", baustelle: "Wiesloch", auto: true, zaehlt: false }, // storniert
+    { schichtId: "s5", name: "Mesut", datumIso: "2026-08-04", baustelle: "Speyer", auto: true, zaehlt: true },     // autre mois
+  ];
+  const A = [
+    { schichtId: "s1", status: "angenommen", betragFreigegeben: 24, createdAt: "b",
+      beleg: { status: "fehlt" } },
+    { schichtId: "s2", status: "eingereicht", createdAt: "a" },
+  ];
+  it("semaine : SEULS les mit Auto de la semaine, joints à leur Anfrage + Beleg", () => {
+    const { zeilen, summe } = mitAutoRecap({ fahrten: F, anfragen: A, periode: "woche", ankerIso: "2026-07-15" });
+    expect(zeilen.map((z) => z.name)).toEqual(["Daniel", "Teddy"]); // ni Franck (ohne Auto), ni Bertan (storniert), ni Mesut (autre période)
+    expect(zeilen[0].anfrage.status).toBe("angenommen");
+    expect(zeilen[0].belegFehlt).toBe(true); // « chaque anfrage accepter doit avoir son tankbeleg »
+    expect(zeilen[1].belegFehlt).toBe(false); // eingereicht : pas encore d'argent engagé
+    expect(summe).toEqual({ einsaetze: 2, mitAnfrage: 1, freigegeben: 24, belegFehlt: 1 });
+  });
+  it("Tag : seul le jour de l'ancre reste", () => {
+    const { zeilen } = mitAutoRecap({ fahrten: F, anfragen: A, periode: "tag", ankerIso: "2026-07-13" });
+    expect(zeilen.map((z) => z.name)).toEqual(["Daniel"]);
+  });
+  it("Monat : les deux semaines de juillet, pas août", () => {
+    const { zeilen } = mitAutoRecap({ fahrten: F, anfragen: A, periode: "monat", ankerIso: "2026-07-01" });
+    expect(zeilen).toHaveLength(2);
+  });
+  it("la jointure préfère l'Anfrage GENEHMIGT à une plus récente non genehmigt", () => {
+    const A2 = [
+      { schichtId: "s1", status: "eingereicht", createdAt: "2026-07-14" },
+      { schichtId: "s1", status: "abgeschlossen", betragFreigegeben: 30, createdAt: "2026-07-13",
+        beleg: { status: "geprueft" } },
+    ];
+    const { zeilen } = mitAutoRecap({ fahrten: F, anfragen: A2, periode: "tag", ankerIso: "2026-07-13" });
+    expect(zeilen[0].anfrage.status).toBe("abgeschlossen");
+    expect(zeilen[0].belegFehlt).toBe(false);
   });
 });

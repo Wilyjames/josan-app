@@ -144,6 +144,18 @@ const demo = {
   },
   async deletePushSubscription(endpoint) { demoPush.delete(endpoint); },
   async hatPushSubscription(endpoint) { return demoPush.has(endpoint); },
+  /** Émission côté client (miroir des benachrichtige_* serveur) — la démo
+   *  pousse dans le store en mémoire : la cloche du destinataire la voit. */
+  async sende(n) {
+    const neu = {
+      id: "nx-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8),
+      created_at: new Date().toISOString(),
+      prioritaet: "info",
+      ...n,
+    };
+    demoStore = [...demoListe(), neu];
+    return neu;
+  },
 };
 
 // ============================================================
@@ -152,22 +164,25 @@ const demo = {
 //  JAMAIS écrit ici ; l'état lu/accusé vit dans state:notifstatus.
 // ============================================================
 export const KV_STATUS_KEY = "state:notifstatus";
+// Sidecar v2 : notifications émises PAR l'app (relances Tankbeleg, Freigaben …)
+// — jamais dans state:hinweise, qui reste la clé v1 intouchée.
+export const KV_NOTIF_V2_KEY = "state:notifv2";
 
 const kv = {
   async list(who) {
-    if (!who || who.art !== "dispo") return []; // MA : rien en KV v1 (serveur P2+)
-    // Routage strict (Wortlaut 17.07) : les Baustellen-Hinweise sont du domaine
-    // Planung — seuls les profils qui voient le Plan les reçoivent, pas tous.
-    if (!(DISPO_ALLOW[who.drole || "master"] || []).includes("plan")) return [];
-    const [hinweise, weeksIdx, status] = await Promise.all([
-      sGet("state:hinweise", {}),
-      sGet("plan:index", null),
+    const [v2, status] = await Promise.all([
+      sGet(KV_NOTIF_V2_KEY, []),
       sGet(KV_STATUS_KEY, {}),
     ]);
-    // Résolution BEST-EFFORT des noms de Baustelle : on évite de recharger
-    // toutes les semaines — le libellé retombe sur "#n" sans elles.
-    void weeksIdx;
-    return wendeStatusAn(hinweiseZuNotifications(hinweise, null), status);
+    // Routage strict (Wortlaut 17.07) : chaque notification v2 porte son
+    // destinataire ('ma:<id>' ou 'dispo:<drole>') — filtrée par passtZuWho.
+    const eigene = wendeStatusAn((v2 || []).filter((n) => passtZuWho(n, who)), status);
+    if (!who || who.art !== "dispo") return eigene; // MA : seulement le sidecar v2
+    // Baustellen-Hinweise v1 = domaine Planung — seuls les profils qui voient
+    // le Plan les reçoivent, pas tous.
+    if (!(DISPO_ALLOW[who.drole || "master"] || []).includes("plan")) return eigene;
+    const hinweise = await sGet("state:hinweise", {});
+    return [...eigene, ...wendeStatusAn(hinweiseZuNotifications(hinweise, null), status)];
   },
   async _setStatus(id, patch) {
     const status = await sGet(KV_STATUS_KEY, {});
@@ -191,6 +206,18 @@ const kv = {
   async savePushSubscription() {},
   async deletePushSubscription() {},
   async hatPushSubscription() { return false; },
+  /** Émission côté client → sidecar state:notifv2 (les clés v1 restent intactes). */
+  async sende(n) {
+    const neu = {
+      id: "nx-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8),
+      created_at: new Date().toISOString(),
+      prioritaet: "info",
+      ...n,
+    };
+    const alt = await sGet(KV_NOTIF_V2_KEY, []);
+    await sSet(KV_NOTIF_V2_KEY, [...(alt || []), neu].slice(-200)); // borné
+    return neu;
+  },
 };
 
 // ============================================================
@@ -263,6 +290,9 @@ const tables = {
     if (error) return false;
     return !!data;
   },
+  /** En mode tables, les notifications sont créées PAR LE SERVEUR (triggers
+   *  + benachrichtige_* dans les RPCs P2/P3) — l'émission client est un no-op. */
+  async sende() { return null; },
 };
 
 // ============================================================
@@ -278,4 +308,5 @@ export const notificationsRepository = {
   async savePushSubscription(sub, userAgent) { return backends[notificationsBackend()].savePushSubscription(sub, userAgent); },
   async deletePushSubscription(endpoint) { return backends[notificationsBackend()].deletePushSubscription(endpoint); },
   async hatPushSubscription(endpoint) { return backends[notificationsBackend()].hatPushSubscription(endpoint); },
+  async sende(n) { return backends[notificationsBackend()].sende(n); },
 };

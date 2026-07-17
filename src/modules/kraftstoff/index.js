@@ -7,7 +7,13 @@
 export { default as KraftstoffBereich } from "./components/KraftstoffBereich.jsx";
 export { default as KraftstoffAnfrage } from "./components/KraftstoffAnfrage.jsx";
 export { default as MeineAnfragen } from "./components/MeineAnfragen.jsx";
-export { useKraftstoff, useFahrzeuge, useMeineSchichten } from "./hooks.js";
+export { default as KraftstoffLeitstand } from "./components/KraftstoffLeitstand.jsx";
+export { default as MitAutoRecap } from "./components/MitAutoRecap.jsx";
+export { useKraftstoff, useFahrzeuge, useMeineSchichten, useLeitstand, useLeitstandBadge } from "./hooks.js";
 export { kraftstoffRepository, kraftstoffBackend, seedeDemoKraftstoff, FUELREQ_KEY, FUHRPARK_KEY } from "./repository.js";
-export { statusInfo, belegFehlt, gesamtKm, betragVorschlag, verbrauchFuer, ocrBetragAusText, saldoAus } from "./logic.js";
+export { statusInfo, belegFehlt, gesamtKm, betragVorschlag, verbrauchFuer, ocrBetragAusText, saldoAus,
+  leitstandSortiert, transaktionsPhase, nachPhasen, belegFehltSeitTagen, ocrAbweichung,
+  saldenListe, berichtAggregat, periodenKey, periodenLabel,
+  istGenehmigt, genehmigteJeSchicht, wocheDynamisch, schichtTag,
+  besondereFahrten, anfragenImZeitraum, mitAutoRecap } from "./logic.js";
 export { erkenneBetrag } from "./ocr.js";

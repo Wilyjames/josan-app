@@ -3,10 +3,11 @@ import { emLow } from "./format.js";
 // ---------- Rollen & Zugriff Disposition (V10) ----------
 export const ROLLEN_DEF={chefin:"",einsatzleiter:"",statistiker:"",kraftstoff:"",lohn:"",material:"",lnb:""};
 export const DROLE_ORDER=["chefin","einsatzleiter","statistiker","lohn","kraftstoff","material","lnb"];
-export const DROLE_LABEL={master:"Administrator",chefin:"Geschäftsführung",einsatzleiter:"Einsatzleitung",statistiker:"Controlling",kraftstoff:"Fuhrpark & Kraftstoff",lohn:"Lohnbuchhaltung",material:"Materialwirtschaft",lnb:"LN-Management"};
+// P3 : « Fuhrpark & Kraftstoff » → « Kraftstoff » (le profil Fuhrpark v2 est séparé, §3.1)
+export const DROLE_LABEL={master:"Administrator",chefin:"Geschäftsführung",einsatzleiter:"Einsatzleitung",statistiker:"Controlling",kraftstoff:"Kraftstoff",lohn:"Lohnbuchhaltung",material:"Materialwirtschaft",lnb:"LN-Management"};
 export const DROLE_IC={master:"👑",chefin:"💼",einsatzleiter:"🧭",statistiker:"📊",lohn:"💶",kraftstoff:"⛽",material:"📦",lnb:"✅"};
 export const DROLE_DESC={chefin:"voller Zugriff (wie Master)",einsatzleiter:"Cockpit · Planung · Bilanz · WhatsApp · Mitteilungen · Anträge (nur Urlaub/Krank/Tausch)",
-  statistiker:"Statistik & Gewinn-Cockpit · Übersichten · Bilanz (Lesen)",kraftstoff:"nur Kraftstoff-Auswertung",
+  statistiker:"Statistik & Gewinn-Cockpit · Übersichten · Bilanz (Lesen)",kraftstoff:"Kraftstoff-Anfragen · Belege & Konten · Bericht · Wochenplan (nur Lesen, Spalte „mit Auto“)",
   lohn:"Lohnabrechnungen & Stundenlöhne",material:"nur Material je Woche",
   lnb:"Leistungsnachweise prüfen & verwalten"};
 // Identité d'un accès Disposition (pour messagerie & Showroom) — clés par e-mail
@@ -21,7 +22,9 @@ export const DISPO_ALLOW={
  chefin:["cockpit","monat","finanzen","plan","quartal","bilanz","fuel","material","ln","wa","unbest","msgs","antr","lohn","lohnmonat","loehne","speicher","stamm","konto","showroom"],
  einsatzleiter:["cockpit","plan","quartal","bilanz","wa","unbest","msgs","antr","konto","showroom"],
  statistiker:["monat","quartal","bilanz","finanzen","konto","showroom"],
- kraftstoff:["fuel","msgs","konto","showroom"],
+ // P3 : + "plan" en LECTURE SEULE (PlanEdit gèle toute mutation pour ce rôle,
+ // sauf la colonne « mit Auto » — plan_spalten_rechte §3.2).
+ kraftstoff:["fuel","plan","msgs","konto","showroom"],
  lohn:["lohnmonat","lohn","loehne","bilanz","monat","msgs","konto","showroom"],
  material:["material","msgs","konto","showroom"],
  lnb:["ln","speicher","msgs","konto","showroom"]};

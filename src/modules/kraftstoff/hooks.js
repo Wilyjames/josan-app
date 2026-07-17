@@ -55,6 +55,57 @@ export function useFahrzeuge() {
   return { fahrzeuge: q.data || [], laedt: q.isLoading };
 }
 
+/** Vue GESTIONNAIRE (Leitstand P3) : toutes les anfragen + konten + chats
+ *  + les actions miroir des RPCs. Chaque action invalide kraftstoff ET
+ *  notifications (les cloches MA/Dispo reflètent l'action tout de suite). */
+export function useLeitstand({ enabled = true, bearbeiter } = {}) {
+  const q = useQuery({
+    queryKey: ["kraftstoff", "leitstand"],
+    queryFn: () => kraftstoffRepository.leitstand(),
+    enabled: !!enabled,
+  });
+  const daten = q.data || { anfragen: [], bewegungen: [], konten: {}, chats: [] };
+
+  return useMemo(() => {
+    const refresh = () => {
+      queryClient.invalidateQueries({ queryKey: ["kraftstoff"] });
+      queryClient.invalidateQueries({ queryKey: ["notifications"] });
+    };
+    const aktion = (fn) => async (args) => {
+      const r = await fn({ bearbeiter, ...args });
+      refresh();
+      return r;
+    };
+    return {
+      laedt: q.isLoading,
+      anfragen: daten.anfragen,
+      bewegungen: daten.bewegungen,
+      konten: daten.konten,
+      chats: daten.chats,
+      refresh,
+      annehmen: aktion((a) => kraftstoffRepository.annehmen(a)),
+      ablehnen: aktion((a) => kraftstoffRepository.ablehnen(a)),
+      belegPruefen: aktion((a) => kraftstoffRepository.belegPruefen(a)),
+      aufrechnungFreischalten: aktion((a) => kraftstoffRepository.aufrechnungFreischalten(a)),
+      erinnern: aktion((a) => kraftstoffRepository.erinnern(a)),
+      chatSenden: aktion((a) => kraftstoffRepository.chatSenden(a)),
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [q.data, q.isLoading, bearbeiter]);
+}
+
+/** Badge de la sidebar Dispo : anfragen eingereicht + Belege zu prüfen. */
+export function useLeitstandBadge(enabled) {
+  const q = useQuery({
+    queryKey: ["kraftstoff", "leitstand"],
+    queryFn: () => kraftstoffRepository.leitstand(),
+    enabled: !!enabled,
+  });
+  const A = (q.data && q.data.anfragen) || [];
+  return A.filter((a) => a.status === "eingereicht"
+    || (a.beleg && a.beleg.status === "eingereicht")).length;
+}
+
 /** Adresse cible d'un Einsatz — même priorité que calcFuelWeek (v1) :
  *  adresse du Kasten > adresse Baustelle des Stammdaten > nom de la Baustelle. */
 export function zielAdresseVon(week, e, sd) {

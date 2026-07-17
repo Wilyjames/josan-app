@@ -20,7 +20,7 @@ import { planungRepository } from "../data/repositories/planung.js";
 import { queryClient } from "../data/queryClient.js";
 import { NotificationBell, PushOptIn } from "../modules/notifications/index.js";
 import { useBestaetigung, useUnbestaetigt, SchichtBestaetigung, GanzeWocheLeiste, UnbestaetigtBoard, seedeDemoBestaetigung, bestaetigungRepository } from "../modules/bestaetigung/index.js";
-import { KraftstoffBereich, seedeDemoKraftstoff } from "../modules/kraftstoff/index.js";
+import { KraftstoffBereich, KraftstoffLeitstand, MitAutoRecap, useLeitstand, useLeitstandBadge, seedeDemoKraftstoff, wocheDynamisch, besondereFahrten, schichtTag } from "../modules/kraftstoff/index.js";
 import { parseWorkbook, exportWorkbook, parseRegister, exportBaukastenExcel } from "../lib/excel.js";
 import { AUSGABE_TYPEN, FIN_DEF, normFin, KM_EINHEIT, KM_KAT, isRegStorno, buildGeld, calcFuelWeek, kostenmodellRechnen } from "../lib/geld.js";
 
@@ -821,7 +821,10 @@ function Dispo(props){
   // à valider + planungs_faelle offen (le hook rend 0 sans semaine).
   const ub=useUnbestaetigt(week,{waState:props.waState});
   const ubBadge=allow.includes("unbest")?ub.badge:0;
-  const badge=(id)=>id==="antr"&&openA>0?openA:id==="msgs"&&unread>0?unread:id==="ln"&&lnOffen>0?lnOffen:id==="unbest"&&ubBadge>0?ubBadge:0;
+  // P3 : badge Kraftstoff (anfragen eingereicht + Belege zu prüfen) — seulement
+  // pour les rôles qui traitent la file (gestionnaire, Master, Chefin).
+  const kfBadge=useLeitstandBadge(allow.includes("fuel")&&["master","chefin","kraftstoff"].includes(drole||""));
+  const badge=(id)=>id==="antr"&&openA>0?openA:id==="msgs"&&unread>0?unread:id==="ln"&&lnOffen>0?lnOffen:id==="unbest"&&ubBadge>0?ubBadge:id==="fuel"&&kfBadge>0?kfBadge:0;
   const label=NAVG.flatMap(g=>g[1]).find(n=>n[0]===view)?.[1]||"";
   const go=(v)=>{if(allow.includes(v))setView(v);};
   return(<div className="shell">
@@ -876,7 +879,7 @@ function Dispo(props){
         {view==="plan"&&<PlanEdit {...props} week={week}/>}
         {view==="quartal"&&<QuartalView data={data} openWeek={(i)=>{setWi(i);go("plan");}}/>}
         {view==="bilanz"&&(week?<Bilanz week={week} sd={data.stammdaten} drole={drole}/>:<Empty>Keine Woche vorhanden.</Empty>)}
-        {view==="fuel"&&<KraftstoffView {...props} week={week} drole={drole}/>}
+        {view==="fuel"&&<KraftstoffFuelView {...props} week={week} drole={drole}/>}
         {view==="material"&&<MaterialView {...props} week={week}/>}
         {view==="wa"&&(week?<WhatsAppExport {...props} week={week} drole={drole}/>:<Empty>Keine Woche vorhanden.</Empty>)}
         {view==="unbest"&&(week?<UnbestaetigtBoard {...props} week={week} drole={drole}/>:<Empty>Keine Woche vorhanden.</Empty>)}
@@ -1131,7 +1134,10 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   // vert = bestätigt à la version courante ; les heures « bestätigt »
   // ne comptent QUE le vert ; les totaux computeWeek/Lohn restent inchangés).
   const best=useBestaetigung(week);
-  if(!week)return(<Empty>
+  // P3 : le profil Kraftstoff voit le Wochenboard en LECTURE SEULE — sa seule
+  // colonne écrivable est « mit Auto » (plan_spalten_rechte, PLAN-V2 §3.2).
+  const nurLesen=drole==="kraftstoff";
+  if(!week)return nurLesen?<Empty>Noch keine Woche vorhanden.</Empty>:(<Empty>
     <p style={{marginTop:0,fontWeight:700}}>Noch keine Woche vorhanden.</p>
     <div className="row2" style={{maxWidth:380,margin:"0 auto"}}>
       <input type="date" className="inp" value={newMon} onChange={e=>setNewMon(e.target.value)}/>
@@ -1148,7 +1154,10 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     return maNames.filter(n=>!busy.has(n)&&!isAbsent(abs,n,dd)&&vOf(n)!=="nein")
       .sort((a,b)=>((vOf(b)==="plus")-(vOf(a)==="plus"))||((monthH[a]||0)-(monthH[b]||0)));};
 
-  const mut=(fn)=>updateWeek(wi,fn);
+  // nurLesen : toute mutation est gelée — SAUF la colonne « mit Auto »
+  // (mutAuto), qui reste la colonne du profil Kraftstoff.
+  const mut=(fn)=>{if(nurLesen)return;updateWeek(wi,fn);};
+  const mutAuto=(fn)=>updateWeek(wi,fn);
   const scrollDetail=()=>setTimeout(()=>{const el=typeof document!=="undefined"&&document.getElementById("k2-detail");el&&el.scrollIntoView({behavior:"smooth",block:"start"});},70);
   const openKasten=(bi)=>{setOpenBi(bi);scrollDetail();};
   const closeDetail=()=>{const b=openBi!=null&&week.blocks[openBi];if(b&&!b.days.some(D=>D.uhrzeit||D.kunde||D.anr))mut(w=>{if(w.blocks[openBi])w.blocks.splice(openBi,1);});setOpenBi(null);};
@@ -1174,7 +1183,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   const setDay=(bi,d,f,v)=>mut(w=>{w.blocks[bi].days[d][f]=v;});
   const addP=(bi,d)=>mut(w=>{const row={perDay:Array(7).fill(null).map(()=>({funktion:"",gemeldet:"",abgerechnet:"",auto:""}))};
     row.perDay[d]={funktion:FUNKTIONEN[0],gemeldet:maNames[0]||"",abgerechnet:"",auto:""};w.blocks[bi].pers.push(row);});
-  const setP=(bi,pi,d,f,v)=>mut(w=>{w.blocks[bi].pers[pi].perDay[d][f]=v;});
+  const setP=(bi,pi,d,f,v)=>(f==="auto"?mutAuto:mut)(w=>{w.blocks[bi].pers[pi].perDay[d][f]=v;});
   const delP=(bi,pi,d)=>mut(w=>{const b=w.blocks[bi];Object.assign(b.pers[pi].perDay[d],{funktion:"",gemeldet:"",abgerechnet:"",auto:""});
     if(!b.pers[pi].perDay.some(x=>x.gemeldet||x.abgerechnet))b.pers.splice(pi,1);});
   const renderKasten=(b,bi)=>{
@@ -1185,12 +1194,12 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         <input className="k2-name" placeholder={tt("Baustellen-Name …")} value={title} onChange={e=>setTitle(bi,e.target.value)}/>
         {act.length>=2&&<span className="k2-span">{DAYS_S[act[0]]} → {DAYS_S[act[act.length-1]]}</span>}
         <div className="k2-hbtns">
-          <button className="k2-mini" title={tt("Duplizieren")} onClick={()=>dupB(bi)}>{I.copy}</button>
-          <button className="k2-mini danger" title={tt("Löschen")} onClick={()=>delB(bi)}>×</button>
+          {!nurLesen&&<button className="k2-mini" title={tt("Duplizieren")} onClick={()=>dupB(bi)}>{I.copy}</button>}
+          {!nurLesen&&<button className="k2-mini danger" title={tt("Löschen")} onClick={()=>delB(bi)}>×</button>}
           <button className="k2-close" onClick={closeDetail}>✕ {tt("Zuklappen")}</button></div></div>
       <div className="k2-strip"><span className="k2-ic">⚑</span>
         <input className="k2-in flat" placeholder={tt("Besondere Anforderungen (z. B. Sehtest · Zufahrt Tor 3) …")}
-          value={hinweise[hk]||""} onChange={e=>setHinweise({...hinweise,[hk]:e.target.value})}/></div>
+          value={hinweise[hk]||""} readOnly={nurLesen} onChange={e=>{if(!nurLesen)setHinweise({...hinweise,[hk]:e.target.value});}}/></div>
       <div className="k2-strip"><span className="k2-ic">📍</span>
         <input className="k2-in flat" placeholder={tt("Baustellen-Adresse / Ort (für km- & Kraftstoffberechnung) …")}
           value={b.addr||""} onChange={e=>setAddr(bi,e.target.value)}/>
@@ -1228,9 +1237,9 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                 <td><input list="k2-manames" className="k2-in cell" value={pd.gemeldet||""} placeholder={tt("Name …")} onChange={e=>setP(bi,pi,d,"gemeldet",e.target.value)}/>{a&&<span className="wchip red">{a}!</span>}{dbl&&<span className="wchip amber">Doppel</span>}{exp.length>0&&<span className="wchip red" title={exp.join(", ")}>⚠ {tt("Zert. abgelaufen")}</span>}{az.map((w,wj)=><span key={wj} className="wchip amber" title="Arbeitszeitgesetz">⚠ {w}</span>)}</td>
                 <td><input list="k2-manames" className="k2-in cell" value={pd.abgerechnet||""} placeholder={tt("wie gemeldet")} onChange={e=>setP(bi,pi,d,"abgerechnet",e.target.value)}/></td>
                 <td className="c"><input type="checkbox" checked={isX(pd.auto)} onChange={e=>setP(bi,pi,d,"auto",e.target.checked?"X":"")}/></td>
-                <td className="c"><button className="edp-del" onClick={()=>delP(bi,pi,d)}>×</button></td></tr>);})}
+                <td className="c">{!nurLesen&&<button className="edp-del" onClick={()=>delP(bi,pi,d)}>×</button>}</td></tr>);})}
             </tbody></table>
-            <button className="btn-addp" onClick={()=>addP(bi,d)}>+ {tt("Mitarbeiter")}</button></div>
+            {!nurLesen&&<button className="btn-addp" onClick={()=>addP(bi,d)}>+ {tt("Mitarbeiter")}</button>}</div>
           <div className="k2-foot">
             <select className="k2-in st-sel" value={D.status} onChange={e=>setDay(bi,d,"status",e.target.value)}>
               {[...new Set([D.status||"",...STATUS])].map(s=><option key={s} value={s}>{s||"— Status —"}</option>)}</select>
@@ -1246,15 +1255,16 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
 
   return(<div>
     <div className="plan-toolbar no-print">
-      <button className="btn-dark" onClick={addB}>{I.plus}<span>Baustelle</span></button>
-      <button className="btn-ghost" onClick={()=>copyWeek(wi)}>{I.copy}<span>Woche kopieren → +7 {tt("Tage")}</span></button>
+      {!nurLesen&&<button className="btn-dark" onClick={addB}>{I.plus}<span>Baustelle</span></button>}
+      {!nurLesen&&<button className="btn-ghost" onClick={()=>copyWeek(wi)}>{I.copy}<span>Woche kopieren → +7 {tt("Tage")}</span></button>}
       <button className="btn-ghost" onClick={()=>window.print()}>{I.print}<span>Drucken</span></button>
       <button className="btn-ghost" onClick={()=>printEinsatzplan(week)}>📄<span>{tt("Plan als PDF")}</span></button>
-      <button className="btn-ghost" onClick={()=>exportBaukastenExcel(data,toast)}>📊<span>{tt("Excel (Baukasten)")}</span></button>
+      {!nurLesen&&<button className="btn-ghost" onClick={()=>exportBaukastenExcel(data,toast)}>📊<span>{tt("Excel (Baukasten)")}</span></button>}
       <div className="conf-pill" title={tt("Nur grün bestätigte Schichten zählen in die bestätigten Stunden")}>✓ {best.bilanz.gruen}/{withE.length} {tt("bestätigt")} · {fmtH(best.bilanz.minuten)} h</div>
-      <div className="addweek"><input type="date" className="inp" value={newMon} onChange={e=>setNewMon(e.target.value)}/>
-        <button className="btn-ghost" disabled={!newMon} onClick={()=>{addWeek(newMon)?toast(tt("Woche angelegt")):toast(tt("Woche existiert schon"),"warn");setNewMon("");}}>{tt("+ Woche")}</button></div>
+      {!nurLesen&&<div className="addweek"><input type="date" className="inp" value={newMon} onChange={e=>setNewMon(e.target.value)}/>
+        <button className="btn-ghost" disabled={!newMon} onClick={()=>{addWeek(newMon)?toast(tt("Woche angelegt")):toast(tt("Woche existiert schon"),"warn");setNewMon("");}}>{tt("+ Woche")}</button></div>}
     </div>
+    {nurLesen&&<div className="hint no-print" style={{margin:"0 0 10px"}}>🔒 {tt("Nur Lesen — der Wochenplan wird von der Einsatzplanung gepflegt. Deine Spalte: „mit Auto“ 🚗 (im Kasten-Detail änderbar).")}</div>}
     {(()=>{const kunden=[...new Set((week.blocks||[]).flatMap(b=>b.days.map(D=>clean(D.kunde))).filter(Boolean))].sort();
       const nf=[filters.status,filters.kunde,filters.ma,filters.funktion,filters.auto].filter(v=>v&&v!==false).length;
       const clearAll=()=>{setSearch("");setFilters({status:"",kunde:"",ma:"",funktion:"",auto:false});};
@@ -1283,7 +1293,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         {rech?<> · Rechnungen (A-Nr. der Woche) <b>{euro(rech)}</b> · Saldo <b style={{color:saldo>=0?"#A5DBAA":"#E3A0A0"}}>{euro(saldo)}</b></>
           :<span style={{color:"#8894A2"}}> · noch keine Rechnung zu den A-Nummern dieser Woche</span>}
       </div>);})()}
-    <WochenboardGrid week={week} wi={wi} conf={conf} bestVon={(bi,d,pi)=>best.farbeVonId(`${week.tag}_${bi}_${d}_${pi}`)} search={search} filters={filters} maxH={openBi!=null?mosaicH:null} qualis={qualis} arbzg={arbzg} onOpen={openKasten} onAddDay={addForDay} onDelSchicht={delSchicht}/>
+    <WochenboardGrid week={week} wi={wi} conf={conf} bestVon={(bi,d,pi)=>best.farbeVonId(`${week.tag}_${bi}_${d}_${pi}`)} search={search} filters={filters} maxH={openBi!=null?mosaicH:null} qualis={qualis} arbzg={arbzg} onOpen={openKasten} onAddDay={nurLesen?null:addForDay} onDelSchicht={nurLesen?null:delSchicht}/>
     <div className="print-title">Einsatzplan · {weekLabel(week)} · Josan-Bahnbetrieb</div>
     <datalist id="k2-manames">{maNames.map(n=><option key={n} value={n}/>)}</datalist>
     {openBi!=null&&<div className="wm-resize no-print" onMouseDown={startResize} onTouchStart={startResize} title={tt("Ziehen, um die Grösse anzupassen")}><span className="wm-resize-grip"/></div>}
@@ -1341,9 +1351,16 @@ function Missing({items}){return items.length?<ByDay items={items} render={(x,i)
   :<div className="okrow">{I.check}<span>Alles vollständig.</span></div>;}
 
 // ---------- Kraftstoff: automatische Distanz ----------
-function FuelSec({week,sd,drole,setStammdaten}){
+function FuelSec({week,sd,drole,setStammdaten,anfragen}){
   const E=useMemo(()=>weekEinsaetze(week),[week]);
   const autos=useMemo(()=>E.filter(e=>e.auto&&e.wirk.fuel),[E]);
+  // Wortlaut 17.07 (a) : die Tabelle ist DYNAMISCH — jede GENEHMIGTE Anfrage
+  // (mit Umwegen, Start- & Endpunkt) überschreibt ihre Schicht-Zeile oder
+  // fügt eine hinzu; Besondere Fahrten (ohne Schicht) = zweiter Volet unten.
+  const zeilen=useMemo(()=>wocheDynamisch({autos,anfragen,weekTag:week.tag}),[autos,anfragen,week.tag]);
+  const besondere=useMemo(()=>besondereFahrten(anfragen,week.monday),[anfragen,week.monday]);
+  // Wortlaut 17.07 (b) : Verbrauch von Auto UND Bus einstellbar.
+  const vbFuer=(a)=>a&&a.fahrzeugTyp==="bus"?(+sd.verbrauchBus||12):(+sd.verbrauch||8);
   const[man,setMan]=useState({});
   const[manStart,setManStart]=useState({});
   const[akm,setAkm]=useState({});
@@ -1371,52 +1388,72 @@ function FuelSec({week,sd,drole,setStammdaten}){
     // eslint-disable-next-line
   },[week.tag]);
   const effKm=(k)=>{const m=man[k];if(m!=null&&m!=="")return +m;const a=akm[k];return a!=null?Math.round(a*2*10)/10:null;};
-  const tot=autos.reduce((s,e,i)=>{const km=effKm(i+"_"+e.name);if(km==null)return s;
-    const l=km*sd.verbrauch/100;return{km:s.km+km,l:s.l+l,c:s.c+l*sd.preis};},{km:0,l:0,c:0});
+  // km einer Zeile : Anfrage genehmigt → ihre km (inkl. Umwege, H+R) — sonst v1.
+  const kmVon=(z,i)=>z.anfrage?(z.anfrage.kmBerechnet!=null?+z.anfrage.kmBerechnet:null):(z.einsatz?effKm(i+"_"+z.einsatz.name):null);
+  const tot=zeilen.reduce((s,z,i)=>{const km=kmVon(z,i);if(km==null)return s;
+    const l=km*vbFuer(z.anfrage)/100;
+    const c=z.anfrage&&z.anfrage.betragFreigegeben!=null?+z.anfrage.betragFreigegeben:l*sd.preis;
+    return{km:s.km+km,l:s.l+l,c:s.c+c};},{km:0,l:0,c:0});
   const canParam=setStammdaten&&["master","chefin","kraftstoff"].includes(drole||"");
   return(<Sec n="04" t="AUTO · KRAFTSTOFF"
-    sub={`Angezeigte km = HIN- & RÜCKFAHRT (Straßenroute OpenStreetMap × 2) · Liter = km × ${sd.verbrauch} l/100 · Kosten = Liter × ${euro(sd.preis)} · Start je Zeile frei änderbar (nur hier — Stammdaten bleibt unberührt) · km manuell überschreibbar (Eingabe = Hin+Rück)`}
+    sub={`Angezeigte km = HIN- & RÜCKFAHRT (Straßenroute OpenStreetMap × 2) · Liter = km × ${sd.verbrauch} l/100 (Bus ${+sd.verbrauchBus||12} l/100) · Kosten = Liter × ${euro(sd.preis)} · Start je Zeile frei änderbar (nur hier — Stammdaten bleibt unberührt) · km manuell überschreibbar (Eingabe = Hin+Rück) · GENEHMIGTE ANFRAGEN überschreiben ihre Zeile: km inkl. Umwege, echter Start & Ziel, Kosten = freigegebener Betrag`}
     actions={autos.length>0&&<button className="linkbtn" onClick={()=>calc(true)}>{run?"Berechne …":"↻ km neu berechnen"}</button>}>
     {canParam&&<div className="fuel-params no-print">
       <label className="lbl">Verbrauch l/100 km<input className="inp" type="number" step="0.1" value={sd.verbrauch}
         onChange={e=>setStammdaten({...sd,verbrauch:+e.target.value||8})}/></label>
+      <label className="lbl">{tt("Verbrauch Bus l/100 km")}<input className="inp" type="number" step="0.1" value={sd.verbrauchBus??12}
+        onChange={e=>setStammdaten({...sd,verbrauchBus:+e.target.value||12})}/></label>
       <label className="lbl">Kraftstoffpreis €/l<input className="inp" type="number" step="0.01" value={sd.preis}
         onChange={e=>setStammdaten({...sd,preis:+e.target.value||2})}/></label>
     </div>}
-    {autos.length?<><div className="table-scroll"><table className="tbl">
+    {zeilen.length?<><div className="table-scroll"><table className="tbl">
       <thead><tr><th>{tt("Tag")}</th><th>{tt("Mitarbeiter")}</th><th>{tt("Start")}</th><th>{tt("Ziel")}</th><th className="r">{tt("km H+R")}</th><th className="r">{tt("Liter")}</th><th className="r">{tt("Kosten")}</th></tr></thead>
-      <tbody>{autos.map((e,i)=>{const k=i+"_"+e.name;const km=effKm(k);
-        const l=km!=null?km*sd.verbrauch/100:null;
-        return(<tr key={i}><td>{tt(DAYS_S[e.tag])}</td><td className="b">{e.name}</td>
-          <td className="fns"><input className="inp" style={{minWidth:130,fontSize:11.5,padding:"5px 7px"}} value={manStart[k]??""} placeholder={startOf(e.name)||tt("Startadresse")} onChange={ev=>{setManStart({...manStart,[k]:ev.target.value});setAkm(a=>({...a,[k]:null}));}} onBlur={()=>recalcRow(k,e.name,e)}/></td><td className="fns">{endOf(e)}</td>
-          <td className="r"><span className="kmwrap">
+      <tbody>{zeilen.map((z,i)=>{const e=z.einsatz,a=z.anfrage;const k=e?i+"_"+e.name:"a_"+(a?a.id:i);
+        const km=kmVon(z,i);
+        const l=km!=null?km*vbFuer(a)/100:null;
+        const kosten=a&&a.betragFreigegeben!=null?+a.betragFreigegeben:(l!=null?l*sd.preis:null);
+        const tagIdx=e?e.tag:schichtTag(a&&a.schichtId);
+        return(<tr key={k}><td>{tagIdx!=null?tt(DAYS_S[tagIdx]):"—"}</td>
+          <td className="b">{e?e.name:(a&&a.name)||"—"}{a&&a.fahrzeugTyp==="bus"&&<span className="wchip amber" style={{marginLeft:6}}>🚐 Bus</span>}</td>
+          <td className="fns">{a?<>{a.startAdresse}{(a.umwege||[]).length>0&&<span className="wchip amber" style={{marginLeft:6}} title={(a.umwege||[]).map(u=>`${u.adresse} — ${u.grund}`).join(" · ")}>+{a.umwege.length} {tt("Umweg(e)")}</span>}</>
+            :<input className="inp" style={{minWidth:130,fontSize:11.5,padding:"5px 7px"}} value={manStart[k]??""} placeholder={startOf(e.name)||tt("Startadresse")} onChange={ev=>{setManStart({...manStart,[k]:ev.target.value});setAkm(x=>({...x,[k]:null}));}} onBlur={()=>recalcRow(k,e.name,e)}/>}</td>
+          <td className="fns">{a?a.zielAdresse:endOf(e)}</td>
+          <td className="r">{a?<span className="kmwrap"><b>{km!=null?String(km).replace(".",","):"–"}</b><i className="kmauto">⛽ {tt("aus Anfrage")}</i></span>
+            :<span className="kmwrap">
             <input className="km" type="number" value={man[k]??(akm[k]!=null?Math.round(akm[k]*2*10)/10:"")} placeholder={run&&akm[k]==null?"…":"km"}
               onChange={ev=>setMan({...man,[k]:ev.target.value})}/>
-            {man[k]==null&&akm[k]!=null&&<i className="kmauto">auto ↔</i>}</span></td>
+            {man[k]==null&&akm[k]!=null&&<i className="kmauto">auto ↔</i>}</span>}</td>
           <td className="r">{l!=null?l.toFixed(1):"–"}</td>
-          <td className="r pet">{km!=null?euro(l*sd.preis):"–"}</td></tr>);})}
+          <td className="r pet">{kosten!=null?euro(kosten):"–"}</td></tr>);})}
       <tr className="totrow2"><td colSpan="4" className="b">Summe (Hin & Rück)</td>
         <td className="r b">{tot.km?tot.km.toFixed(1):"–"}</td>
         <td className="r b">{tot.km?tot.l.toFixed(1):"–"}</td>
         <td className="r pet">{tot.km?euro(tot.c):"–"}</td></tr></tbody></table></div>
       {fail>0&&!run&&<div className="hint" style={{marginTop:10}}>{fail} Strecke(n) nicht automatisch ermittelbar — Baustellen-Adresse prüfen oder km manuell eintragen (Automatik benötigt Internet).</div>}
       </>
-      :<Empty>Kein Auto-Einsatz.</Empty>}</Sec>);
+      :<Empty>Kein Auto-Einsatz.</Empty>}
+    {/* Wortlaut 17.07 (a) : Volet BESONDERE FAHRTEN — genehmigte Anfragen ohne Schicht dieser Woche. */}
+    {besondere.length>0&&(()=>{const bkm=besondere.reduce((s,a)=>s+(+a.kmBerechnet||0),0);
+      const beur=besondere.reduce((s,a)=>s+Math.round((+a.betragFreigegeben||0)*100),0)/100;
+      return(<div style={{marginTop:14}}>
+      <div className="lbl">⭐ {tt("BESONDERE FAHRTEN (OHNE SCHICHT) — FREIGEGEBEN")}</div>
+      <div className="table-scroll"><table className="tbl">
+        <thead><tr><th>{tt("Mitarbeiter")}</th><th>{tt("Besonderheit")}</th><th>{tt("Route")}</th><th className="r">km</th><th className="r">{tt("Kosten")}</th></tr></thead>
+        <tbody>{besondere.map(a=>(<tr key={a.id}>
+          <td className="b">{a.name}{a.fahrzeugTyp==="bus"&&<span className="wchip amber" style={{marginLeft:6}}>🚐 Bus</span>}</td>
+          <td className="fns">{a.besonderheitGrund}</td>
+          <td className="fns">{a.startAdresse} → {a.zielAdresse}{(a.umwege||[]).length>0&&` (+${a.umwege.length} ${tt("Umweg(e)")})`}{a.hinRueck&&" ↩"}</td>
+          <td className="r">{a.kmBerechnet!=null?String(a.kmBerechnet).replace(".",","):"–"}</td>
+          <td className="r pet">{a.betragFreigegeben!=null?euro(a.betragFreigegeben):"–"}</td></tr>))}
+        <tr className="totrow2"><td colSpan="3" className="b">{tt("Summe Besondere Fahrten")}</td>
+          <td className="r b">{bkm?bkm.toFixed(1):"–"}</td>
+          <td className="r pet">{euro(beur)}</td></tr></tbody></table></div>
+      </div>);})()}</Sec>);
 }
 
-// ---------- Wochenplan kompakt (Lesen) — neben der Kraftstoff-Berechnung ----------
-function WeekMini({week}){
-  const E=useMemo(()=>weekEinsaetze(week),[week]);
-  return(<Sec n="🗓" t={`PLAN DER WOCHE (LESEN) · ${weekLabel(week)}`}>
-    {DAYS.map((day,d)=>{const list=E.filter(e=>e.tag===d);if(!list.length)return null;
-      const dd=dayDate(week.monday,d);
-      return(<div key={d} className="dayblk"><div className="dayname">{day}{dd?` · ${dateLabel(dd)}`:""}</div>
-        {list.map((e,i)=>(<div key={i} className="drow"><span className="time-pill">{e.uhrzeit||"—"}</span>
-          <span className="b w150">{e.name}</span><span className="tagfn">{e.funktion}</span>
-          <span className="grow fns">{e.baustelle}</span>{e.auto&&<span title={tt("Fahrzeug")}>🚗</span>}</div>))}
-      </div>);})}
-    {!E.length&&<Empty>Keine Einsätze diese Woche.</Empty>}</Sec>);
-}
+// ---------- « Plan der Woche (lesen) » : Wortlaut 17.07 (c) — UNIQUEMENT le
+// récapitulatif des Mitarbeiter mit Auto (module kraftstoff/MitAutoRecap),
+// plus le plan complet ici. L'ancien WeekMini (plan entier) est supprimé.
 
 // ---------- MONAT & STATISTIK (mit Quartal-Modus) ----------
 function MonatView({data,antraege,ist}){
@@ -2120,7 +2157,31 @@ function SpeicherView({data,lnState,setLnState,antraege,setAntraege,lohn,setLohn
 }
 
 // ---------- KRAFTSTOFF-ANSICHT: Woche · Verlauf · WhatsApp-Bericht an die Chefin ----------
-function KraftstoffView({data,week,wi,setWi,fuelwk,setFuelwk,toast,drole,setStammdaten}){
+// P3 : vue « Kraftstoff » de la Dispo — le LEITSTAND v2 (file des Anfragen,
+// Belege+OCR, saldi, Bericht) s'affiche EN PLUS de l'Auswertung v1
+// (state:fuelwk, intouchée). Deux volets ; les rôles sans droit de
+// traitement (Statistiker & co n'ont pas la vue) gardent la v1 seule.
+function KraftstoffFuelView(props){
+  const{drole,account,dispoProfiles}=props;
+  const kann=["master","chefin","kraftstoff"].includes(drole||"");
+  // Wortlaut 17.07 (a) : l'Auswertung est DYNAMIQUE — elle lit les Anfragen
+  // genehmigt du repository (même query que le Leitstand, invalidée à chaque
+  // Freigabe → la Wochen-Tabelle s'actualise sans recharger).
+  const lt=useLeitstand({enabled:kann});
+  const[seg,setSeg]=useState(kann?"leitstand":"v1");
+  if(!kann)return<KraftstoffView {...props}/>;
+  const wer=(dispoProfiles&&account&&(dispoProfiles[emLow(account.email)]||{}).name)||tt(DROLE_LABEL[drole]||"Kraftstoff");
+  return(<div>
+    <div className="seg2 wide no-print">
+      <button className={seg==="leitstand"?"on":""} onClick={()=>setSeg("leitstand")}>⛽ {tt("Leitstand (Anfragen & Belege)")}</button>
+      <button className={seg==="v1"?"on":""} onClick={()=>setSeg("v1")}>📊 {tt("Auswertung (Wochen-Tabelle)")}</button>
+    </div>
+    {seg==="leitstand"
+      ?<KraftstoffLeitstand wer={wer} toast={props.toast}/>
+      :<KraftstoffView {...props} anfragen={lt.anfragen}/>}
+  </div>);
+}
+function KraftstoffView({data,week,wi,setWi,fuelwk,setFuelwk,toast,drole,setStammdaten,anfragen}){
   const sd=data.stammdaten;
   const[seg,setSeg]=useState("woche");
   const[busyW,setBusyW]=useState("");
@@ -2179,8 +2240,8 @@ function KraftstoffView({data,week,wi,setWi,fuelwk,setFuelwk,toast,drole,setStam
       {seg==="adressen"&&<div className="conf-pill">{adrCount}/{baustellen.length} {tt("Adressen erfasst")}</div>}
     </div>
     {seg==="woche"&&(week?<div className="fuel-cols">
-      <FuelSec week={week} sd={sd} drole={drole} setStammdaten={setStammdaten}/>
-      <WeekMini week={week}/></div>:<Empty>Keine Woche vorhanden.</Empty>)}
+      <FuelSec week={week} sd={sd} drole={drole} setStammdaten={setStammdaten} anfragen={anfragen}/>
+      <MitAutoRecap weeks={data.weeks} anfragen={anfragen} startIso={isoDay(revDate(week.monday))}/></div>:<Empty>Keine Woche vorhanden.</Empty>)}
     {seg==="verlauf"&&<>
     <Sec n="↔" t="VERBRAUCHS-VERLAUF — WOCHE FÜR WOCHE"
       sub={`Je Woche einmal „berechnen“ (Straßenroute, Hin & Rück) — Ergebnis bleibt gespeichert. Anomalie-Markierung ab +30 % über dem Schnitt der berechneten Wochen (${avg?avg.toFixed(0)+" km":"–"}).`}>
@@ -3449,6 +3510,8 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
     <Sec n="€" t="PARAMETER"><div className="param-grid">
       <label className="lbl">Verbrauch l/100 km<input className="inp" type="number" value={sd.verbrauch}
         onChange={e=>setStammdaten({...sd,verbrauch:+e.target.value||8})}/></label>
+      <label className="lbl">{tt("Verbrauch Bus l/100 km")}<input className="inp" type="number" step="0.1" value={sd.verbrauchBus??12}
+        onChange={e=>setStammdaten({...sd,verbrauchBus:+e.target.value||12})}/></label>
       <label className="lbl">Kraftstoffpreis €/l<input className="inp" type="number" step="0.01" value={sd.preis}
         onChange={e=>setStammdaten({...sd,preis:+e.target.value||2})}/></label>
       <label className="lbl">Telefon Chefin (WhatsApp-Berichte)<input className="inp" value={sd.chefTel||""} placeholder="+49 …"

@@ -1,0 +1,257 @@
+// ============================================================
+//  LeitstandBelege — transactions & Tankbelege du gestionnaire :
+//  file par statut (freigegeben → Beleg fehlt · beleg erhalten →
+//  Prüfung · abgeschlossen), badge « Beleg fehlt seit X Tagen »
+//  + relance (notification, SANS blocage), Prüfung montant MA vs
+//  OCR côte à côte (écart surligné — le gestionnaire tranche),
+//  saldi des MA + Freischaltung Aufrechnung, chat par transaction.
+// ============================================================
+import { useState } from "react";
+import { tt } from "../../../i18n.js";
+import { euro, clean, tsLabel } from "../../../lib/format.js";
+import { nachPhasen, belegFehltSeitTagen, ocrAbweichung, saldenListe } from "../logic.js";
+import DateiLink from "./DateiLink.jsx";
+
+const BEWEGUNG_LABEL = {
+  tankbeleg_differenz: "Tankbeleg-Differenz",
+  aufrechnung: "Aufrechnung",
+  korrektur: "Korrektur",
+  auszahlung: "Auszahlung",
+};
+
+// ---------- Chat léger attaché à la transaction ----------
+function TransaktionsChat({ transaktionId, chats, chatSenden, wer, toast }) {
+  const [offen, setOffen] = useState(false);
+  const [text, setText] = useState("");
+  const [busy, setBusy] = useState(false);
+  const faden = (chats || []).filter((c) => c.transaktionId === transaktionId)
+    .sort((a, b) => String(a.createdAt).localeCompare(String(b.createdAt)));
+
+  const senden = async () => {
+    if (!clean(text) || busy) return;
+    setBusy(true);
+    try {
+      await chatSenden({ transaktionId, von: "kraftstoff", name: wer, text });
+      setText("");
+    } catch (e) { toast && toast(e.message, "err"); }
+    setBusy(false);
+  };
+
+  return (
+    <div className="kf-txchat no-print">
+      <button className="linkbtn" onClick={() => setOffen((o) => !o)}>
+        💬 {tt("Chat zur Transaktion")} ({faden.length}) {offen ? "▴" : "▾"}
+      </button>
+      {offen && <div className="kf-txchat-b">
+        {faden.map((c) => (
+          <div key={c.id} className={"kf-txmsg" + (c.von === "ma" ? " ma" : "")}>
+            <span className="kf-txmsg-w">{c.name || (c.von === "ma" ? tt("Mitarbeiter") : tt("Kraftstoff"))}</span>
+            <span className="kf-txmsg-t">{c.text}</span>
+            <span className="kf-txmsg-d">{tsLabel(c.createdAt)}</span>
+          </div>
+        ))}
+        {!faden.length && <div className="hint">{tt("Noch keine Nachrichten zu dieser Transaktion.")}</div>}
+        <div className="kf-beleg-row">
+          <input className="inp" value={text} placeholder={tt("Nachricht schreiben …")}
+            onChange={(e) => setText(e.target.value)}
+            onKeyDown={(e) => { if (e.key === "Enter") senden(); }} />
+          <button className="btn-ghost sm" disabled={busy || !clean(text)} onClick={senden}>{tt("Senden")}</button>
+        </div>
+      </div>}
+    </div>
+  );
+}
+
+// ---------- Prüfung : saisie MA vs OCR côte à côte ----------
+function BelegPruefung({ a, belegPruefen, toast }) {
+  const b = a.beleg;
+  const abw = ocrAbweichung(b);
+  const [korrektur, setKorrektur] = useState("");
+  const [korrOffen, setKorrOffen] = useState(false);
+  const [busy, setBusy] = useState(false);
+
+  const pruefe = async (args, meldung) => {
+    setBusy(true);
+    try {
+      const r = await belegPruefen({ belegId: b.id, ...args });
+      toast && toast(`✓ ${meldung} — ${tt("geprüfter Betrag")} ${euro(r.betragFinal)}`
+        + (r.korrektur ? ` · ${tt("Konto")} ${r.korrektur > 0 ? "+" : ""}${euro(r.korrektur)}` : ""));
+    } catch (e) { toast && toast(e.message, "err"); }
+    setBusy(false);
+  };
+
+  return (
+    <div className="kf-pruef">
+      <div className="kf-pruef-h">🔍 <b>{tt("Prüfung")}</b> — {tt("du entscheidest, welcher Betrag gilt")}</div>
+      <div className={"kf-pruef-vs" + (abw && abw.weicht ? " weicht" : "")}>
+        <div className="kf-pruef-box">
+          <span className="kf-k">{tt("Eingabe Mitarbeiter")}</span>
+          <b>{euro(b.belegBetrag)}</b>
+        </div>
+        <span className="kf-pruef-mitte">{abw && abw.weicht ? "≠" : "="}</span>
+        <div className="kf-pruef-box ocr">
+          <span className="kf-k">{tt("OCR gelesen")}</span>
+          <b>{b.ocrBetrag != null ? euro(b.ocrBetrag) : "—"}</b>
+        </div>
+        {abw && abw.weicht &&
+          <span className="kf-pruef-abw">⚠ {tt("Abweichung")} {euro(abw.differenz)}</span>}
+      </div>
+      <div className="kf-item-z">
+        <span>{tt("Gesendet")}: <b>{euro(b.betragGesendet)}</b></span>
+        {b.dateiId && <DateiLink dateiId={b.dateiId} name={tt("Beleg-Foto")} />}
+      </div>
+      <div className="kf-lt-akt no-print">
+        <button className="bst-ok" disabled={busy} onClick={() => pruefe({}, tt("Eingabe übernommen"))}>
+          ✓ {tt("Eingabe behalten")} ({euro(b.belegBetrag)})
+        </button>
+        {b.ocrBetrag != null &&
+          <button className="btn-ghost sm" disabled={busy}
+            onClick={() => pruefe({ ocrUebernommen: true }, tt("OCR übernommen"))}>
+            🔍 {tt("OCR übernehmen")} ({euro(b.ocrBetrag)})
+          </button>}
+        <button className={"btn-ghost sm" + (korrOffen ? " on" : "")} disabled={busy}
+          onClick={() => setKorrOffen((o) => !o)}>✎ {tt("Korrigieren")}</button>
+        {korrOffen && <>
+          <input className="inp kf-betrag" type="number" step="0.01" min="0" inputMode="decimal"
+            value={korrektur} placeholder={tt("Betrag €")} onChange={(e) => setKorrektur(e.target.value)} />
+          <button className="bst-ok" disabled={busy || !String(korrektur).trim()}
+            onClick={() => {
+              const v = parseFloat(String(korrektur).replace(",", "."));
+              if (!(v >= 0)) { toast && toast(tt("Betrag angeben"), "warn"); return; }
+              pruefe({ betragFinal: v }, tt("Manuell korrigiert"));
+            }}>✓ {euro(parseFloat(String(korrektur).replace(",", ".")) || 0)}</button>
+        </>}
+      </div>
+      <div className="hint">{tt("Der OCR-Wert ist nur ein Vorschlag — er wird nie automatisch übernommen. Liegt der geprüfte Betrag unter dem gesendeten, wird die Differenz dem Mitarbeiter-Konto belastet (bereits Verbuchtes wird korrigiert).")}</div>
+    </div>
+  );
+}
+
+// ---------- Une transaction dans la file ----------
+function TransaktionsKarte({ a, phase, lt, wer, toast }) {
+  const tage = belegFehltSeitTagen(a);
+  const [busy, setBusy] = useState(false);
+  const erinnere = async () => {
+    setBusy(true);
+    try {
+      const r = await lt.erinnern({ belegId: a.beleg.id });
+      toast && toast(`🔔 ${tt("Erinnerung gesendet")} — ${a.name || a.maId} · ${tt("Stufe")} ${r.stufe}`);
+    } catch (e) { toast && toast(e.message, "err"); }
+    setBusy(false);
+  };
+
+  return (
+    <div className={"kf-item " + (phase === "freigegeben" ? "orange" : phase === "beleg_erhalten" ? "blau" : "grau")}>
+      <div className="kf-item-h">
+        <b className="kf-item-t">{a.name || a.maId}</b>
+        <span className="kf-item-g" style={{ margin: 0 }}>
+          {a.besonderheit ? "⭐ " + (a.besonderheitGrund || tt("Besonderheit"))
+            : "🛠 " + ((a.schichtInfo && a.schichtInfo.baustelle) || tt("Schicht"))}
+        </span>
+        {phase === "freigegeben" && tage != null &&
+          <span className="kf-chip rot">🧾 {tt("Beleg fehlt seit")} {tage} {tage === 1 ? tt("Tag") : tt("Tagen")}</span>}
+        <span className="kf-item-d">{a.transaktion ? tsLabel(a.transaktion.gesendetAm) : ""}</span>
+      </div>
+      <div className="kf-item-z">
+        <span>{tt("Vorschlag")}: <b>{a.betragVorschlag != null ? euro(a.betragVorschlag) : "—"}</b></span>
+        <span className="kf-frei">{tt("Freigegeben")}: <b>{a.betragFreigegeben != null ? euro(a.betragFreigegeben) : "—"}</b></span>
+        {a.transaktion && <span>{tt("Gesendet")}: <b>{euro(a.transaktion.betrag)}</b></span>}
+        {a.beleg && a.beleg.status !== "fehlt" && a.beleg.belegBetrag != null &&
+          <span>🧾 {tt("Beleg")}: <b>{euro(a.beleg.belegBetrag)}</b></span>}
+      </div>
+      {phase === "freigegeben" && <div className="kf-lt-akt no-print">
+        <button className="btn-ghost sm" disabled={busy} onClick={erinnere}>
+          🔔 {tt("Erinnern")}{a.beleg && a.beleg.erinnerungsStufe > 1 ? ` (${a.beleg.erinnerungsStufe - 1}× ${tt("erinnert")})` : ""}
+        </button>
+        <span className="hint" style={{ margin: 0 }}>{tt("Erinnerung ohne Blockade — neue Anfragen bleiben möglich.")}</span>
+      </div>}
+      {phase === "beleg_erhalten" && a.beleg &&
+        <BelegPruefung a={a} belegPruefen={lt.belegPruefen} toast={toast} />}
+      {phase === "abgeschlossen" && a.beleg && (
+        <div className="kf-belegok">
+          ✓ {tt("geprüft")}{a.beleg.geprueftAm ? " · " + tsLabel(a.beleg.geprueftAm) : ""}
+          {a.beleg.ocrStatus === "uebernommen" && " · " + tt("OCR übernommen")}
+          {a.beleg.ocrStatus === "korrigiert" && " · " + tt("Eingabe/Korrektur des Prüfers")}
+        </div>
+      )}
+      {a.transaktion &&
+        <TransaktionsChat transaktionId={a.transaktion.id} chats={lt.chats}
+          chatSenden={lt.chatSenden} wer={wer} toast={toast} />}
+    </div>
+  );
+}
+
+const PHASEN_UI = [
+  ["eingereicht", "⏳", "NOCH NICHT FREIGEGEBEN"],
+  ["freigegeben", "🧾", "FREIGEGEBEN — BELEG FEHLT"],
+  ["beleg_erhalten", "🔍", "BELEG ERHALTEN — PRÜFUNG"],
+  ["abgeschlossen", "✓", "ABGESCHLOSSEN"],
+];
+
+export default function LeitstandBelege({ lt, wer, toast }) {
+  const phasen = nachPhasen(lt.anfragen);
+  const salden = saldenListe(lt);
+  const [verlaufVon, setVerlaufVon] = useState(null);
+
+  return (<>
+    {PHASEN_UI.map(([phase, ic, titel]) => {
+      const liste = phasen[phase] || [];
+      if (phase === "eingereicht")
+        return (
+          <div key={phase} className="hint">
+            {ic} {liste.length} {tt("Anfrage(n) warten auf Freigabe — Reiter „Anfragen“.")}
+          </div>
+        );
+      return (
+        <section key={phase} className="sec">
+          <div className="sec-h"><span className="sec-n">{ic}</span>
+            <span className="sec-t">{tt(titel)} ({liste.length})</span></div>
+          {liste.length
+            ? <div className="kf-liste">{liste.map((a) => (
+                <TransaktionsKarte key={a.id} a={a} phase={phase} lt={lt} wer={wer} toast={toast} />
+              ))}</div>
+            : <div className="hint">{tt("Nichts in dieser Stufe.")}</div>}
+        </section>
+      );
+    })}
+
+    {/* ---------- Saldi & Freischaltung Aufrechnung (§15) ---------- */}
+    <section className="sec">
+      <div className="sec-h"><span className="sec-n">€</span>
+        <span className="sec-t">{tt("MITARBEITER-KONTEN — SALDEN & AUFRECHNUNG")} ({salden.length})</span></div>
+      {salden.length ? salden.map((s) => (
+        <div key={s.maId} className="kf-saldozeile">
+          <b className="kf-saldozeile-n">{s.name}</b>
+          <b className={"kf-bew-b " + (s.saldo < 0 ? "neg" : "pos")}>{euro(s.saldo)}</b>
+          <button className="linkbtn" onClick={() => setVerlaufVon(verlaufVon === s.maId ? null : s.maId)}>
+            {tt("Verlauf")} ({s.bewegungen.length}) {verlaufVon === s.maId ? "▴" : "▾"}
+          </button>
+          <label className={"kf-frei-tgl no-print" + (s.aufrechnung ? " on" : "")}>
+            <input type="checkbox" checked={s.aufrechnung}
+              onChange={async (e) => {
+                try {
+                  await lt.aufrechnungFreischalten({ maId: s.maId, an: e.target.checked });
+                  toast && toast(e.target.checked
+                    ? `✓ ${tt("Aufrechnung freigeschaltet")} — ${s.name}`
+                    : `${tt("Aufrechnung gestoppt")} — ${s.name}`);
+                } catch (err) { toast && toast(err.message, "err"); }
+              }} />
+            {tt("Aufrechnung")}
+          </label>
+          {verlaufVon === s.maId && <div className="kf-saldozeile-verlauf">
+            {s.bewegungen.map((b) => (
+              <div key={b.id} className="kf-bew">
+                <span className="kf-bew-g">{tt(BEWEGUNG_LABEL[b.grund] || b.grund)}</span>
+                <span className="kf-bew-n">{b.notiz || ""}</span>
+                <span className="kf-bew-d">{tsLabel(b.createdAt)}</span>
+                <b className={"kf-bew-b" + (b.betrag < 0 ? " neg" : " pos")}>{b.betrag > 0 ? "+" : ""}{euro(b.betrag)}</b>
+              </div>
+            ))}
+            {!s.bewegungen.length && <div className="hint">{tt("Keine Bewegungen.")}</div>}
+          </div>}
+        </div>
+      )) : <div className="hint">{tt("Noch keine Konten oder Bewegungen.")}</div>}
+      <div className="hint">{tt("Negativer Saldo = offene Tankbeleg-Differenzen. Freigeschaltete Aufrechnung zieht den Saldo automatisch von der NÄCHSTEN Freigabe ab — pro Mitarbeiter steuerbar.")}</div>
+    </section>
+  </>);
+}
