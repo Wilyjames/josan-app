@@ -1,0 +1,240 @@
+// ============================================================
+//  Repository Notifications — point de passage unique de la cloche
+//  (PLAN-V2 §2.8 / §5, phase P2 front).
+//
+//  Interface : list(who) / markGelesen(who, id) / markAlleGelesen(who)
+//              / bestaetigen(who, id)
+//  `who` identifie le destinataire côté client :
+//    { art:'dispo', drole }  — un accès Disposition (cloche du Cockpit)
+//    { art:'ma', id }        — un Mitarbeiter (cloche de la barre MA)
+//
+//  Backends :
+//    'demo'   → in-memory seedé (le banc de recette : cloche vivante).
+//    'kv'     → adapter minimal LECTURE SEULE sur state:hinweise existant
+//               (aucune écriture sur les clés v1 — l'état lu/accusé vit
+//               dans une clé À PART, state:notifstatus). Ne casse rien.
+//    'tables' → table P2 `notifications` via supabase-js (RLS empfänger).
+//  Sélection : DEMO → 'demo' ; sinon flag localStorage 'v2:read_from'
+//  ('tables' → tables, tout le reste → kv, comme le repository planung).
+// ============================================================
+import { sGet, sSet, DEMO } from "../../lib/storage.js";
+import { hinweiseZuNotifications, wendeStatusAn } from "./logic.js";
+
+export function notificationsBackend() {
+  if (DEMO) return "demo";
+  try {
+    if (typeof localStorage !== "undefined" && localStorage.getItem("v2:read_from") === "tables")
+      return "tables";
+  } catch { /* localStorage indisponible */ }
+  return "kv";
+}
+
+/** Clé de cache TanStack Query pour un destinataire. */
+export const notifKey = (who) =>
+  who && who.art === "ma" ? "ma:" + (who.id || "?") : "dispo";
+
+const passtZuWho = (n, who) => {
+  if (!who) return false;
+  if (who.art === "dispo") return n.an === "dispo";
+  return n.an === "ma:*" || n.an === "ma:" + who.id;
+};
+
+// ============================================================
+//  Backend DÉMO — seed réaliste, muté en mémoire (banc de recette).
+// ============================================================
+let demoStore = null;
+
+export function demoSeed(now = new Date()) {
+  const t = now.getTime();
+  const vor = (h) => new Date(t - h * 3600000).toISOString();
+  const in_ = (h) => new Date(t + h * 3600000).toISOString();
+  return [
+    // ---- Disposition (toutes rôles Dispo partagent la cloche du Cockpit) ----
+    { id: "dn01", an: "dispo", typ: "schicht_kritisch", prioritaet: "kritisch",
+      titel: "Kritische Schicht unbesetzt", created_at: vor(1), deadline: in_(9),
+      text: "Bf Bruchsal · Mi 22:00–06:00 — SiPO-Besetzung prüfen (kritisch markiert).",
+      ziel: { view: "plan" } },
+    { id: "dn02", an: "dispo", typ: "bestaetigung_offen", prioritaet: "wichtig",
+      titel: "3 Zuweisungen unbestätigt", created_at: vor(3), deadline: in_(6),
+      text: "Franck Nami, Mesut Akbas & Bertan Bogazkaya haben ihre Woche noch nicht bestätigt.",
+      ziel: { view: "wa" } },
+    { id: "dn03", an: "dispo", typ: "antrag_krank", prioritaet: "wichtig",
+      titel: "Neue Krankmeldung", created_at: vor(2), deadline: in_(4),
+      text: "Mesut Akbas hat sich krankgemeldet — Ersatz für Speyer Bf prüfen.",
+      ziel: { view: "antr" } },
+    { id: "dn04", an: "dispo", typ: "ln_eskalation", prioritaet: "kritisch",
+      titel: "LN zum 2. Mal abgelehnt", created_at: vor(20), deadline: in_(24),
+      text: "Teddy Noumsi · Mannheim Rbf — Leistungsnachweis unleserlich, Eskalation an Teamleiter.",
+      ziel: { view: "ln" } },
+    { id: "dn05", an: "dispo", typ: "tankbeleg_fehlt", prioritaet: "wichtig",
+      titel: "Tankbeleg fehlt", created_at: vor(26), deadline: in_(48),
+      text: "Transaktion vom Montag (62,40 €) ohne Beleg — Daniel Hebinger erinnern.",
+      ziel: { view: "fuel" } },
+    { id: "dn06", an: "dispo", typ: "whatsapp_rueckmeldung", prioritaet: "info",
+      titel: "WhatsApp-Rückmeldung erfasst", created_at: vor(5),
+      text: "Teddy Noumsi hat per WhatsApp bestätigt — Validierung durch die Einsatzleitung offen.",
+      ziel: { view: "wa" } },
+    { id: "dn07", an: "dispo", typ: "dokument_ablauf", prioritaet: "wichtig",
+      titel: "Dokument läuft ab", created_at: vor(30), deadline: in_(30 * 24),
+      text: "Sehtest G25 von Daniel Hebinger läuft in 30 Tagen ab — Verlängerung anstoßen.",
+      ziel: { view: "stamm" } },
+    { id: "dn08", an: "dispo", typ: "nachricht", prioritaet: "info",
+      titel: "Neue Mitteilung", created_at: vor(7),
+      text: "Franck Nami: Frage zur letzten Abrechnung — Nachtzuschlag fehlt?",
+      ziel: { view: "msgs" } },
+    { id: "dn09", an: "dispo", typ: "plan_import", prioritaet: "info",
+      titel: "Einsatzplan importiert", created_at: vor(50), gelesen_am: vor(48),
+      text: "Einsatzplanung_2026_Q3_JulSep.xlsx — 3 Wochen · 5 Mitarbeiter.",
+      ziel: { view: "quartal" } },
+    { id: "dn10", an: "dispo", typ: "rechnung_bezahlt", prioritaet: "info",
+      titel: "Rechnung bezahlt", created_at: vor(52), gelesen_am: vor(48),
+      text: "Nr. 26010 · Kaiserslautern Hbf — 3.808 € eingegangen.",
+      ziel: { view: "finanzen" } },
+    // ---- Mitarbeiter (ma:* = tous, sinon ciblé) ----
+    { id: "mn01", an: "ma:*", typ: "schicht_zuweisung", prioritaet: "wichtig",
+      titel: "Neue Schicht zugewiesen", created_at: vor(4), deadline: in_(24),
+      text: "Dein Wochenplan wurde aktualisiert — bitte bestätigen.",
+      ziel: { tab: "plan" } },
+    { id: "mn02", an: "ma:*", typ: "schicht_aenderung", prioritaet: "kritisch",
+      titel: "Schicht geändert — neu bestätigen", created_at: vor(2), deadline: in_(12),
+      text: "Bf Bruchsal · Mittwoch: Uhrzeit jetzt 22:00–06:00. Deine Bestätigung ist erloschen.",
+      ziel: { tab: "plan" } },
+    { id: "mn03", an: "ma:*", typ: "anschlag", prioritaet: "info",
+      titel: "Schwarzes Brett", created_at: vor(28),
+      text: "Sicherheitsunterweisung am Montag 08:00 im Lager — Teilnahme Pflicht.",
+      ziel: { tab: "chat" } },
+    { id: "mn04", an: "ma:teddy-noumsi", typ: "ln_abgelehnt", prioritaet: "wichtig",
+      titel: "Leistungsnachweis abgelehnt", created_at: vor(21), deadline: in_(24),
+      text: "Grund: unleserlich — bitte neu fotografieren und hochladen.",
+      ziel: { tab: "plan" } },
+    { id: "mn05", an: "ma:daniel-hebinger", typ: "lohn_verfuegbar", prioritaet: "info",
+      titel: "Lohnabrechnung verfügbar", created_at: vor(70), gelesen_am: vor(60),
+      text: "Deine Abrechnung für den Vormonat liegt im Profil bereit.",
+      ziel: { tab: "profil" } },
+  ];
+}
+
+function demoListe() {
+  if (!demoStore) demoStore = demoSeed(new Date());
+  return demoStore;
+}
+// Tests : réinitialiser le seed en mémoire.
+export function _resetDemo() { demoStore = null; }
+
+const demo = {
+  async list(who) { return demoListe().filter((n) => passtZuWho(n, who)); },
+  async markGelesen(who, id) {
+    const jetzt = new Date().toISOString();
+    demoStore = demoListe().map((n) =>
+      n.id === id && !n.gelesen_am ? { ...n, gelesen_am: jetzt } : n);
+  },
+  async markAlleGelesen(who) {
+    const jetzt = new Date().toISOString();
+    demoStore = demoListe().map((n) =>
+      passtZuWho(n, who) && !n.gelesen_am ? { ...n, gelesen_am: jetzt } : n);
+  },
+  async bestaetigen(who, id) {
+    const jetzt = new Date().toISOString();
+    demoStore = demoListe().map((n) =>
+      n.id === id ? { ...n, bestaetigt_am: n.bestaetigt_am || jetzt, gelesen_am: n.gelesen_am || jetzt } : n);
+  },
+};
+
+// ============================================================
+//  Backend KV — v1 réel : les Baustellen-Hinweise deviennent des
+//  notifications 'info' pour la Disposition. state:hinweise n'est
+//  JAMAIS écrit ici ; l'état lu/accusé vit dans state:notifstatus.
+// ============================================================
+export const KV_STATUS_KEY = "state:notifstatus";
+
+const kv = {
+  async list(who) {
+    if (!who || who.art !== "dispo") return []; // MA : rien en KV v1 (serveur P2+)
+    const [hinweise, weeksIdx, status] = await Promise.all([
+      sGet("state:hinweise", {}),
+      sGet("plan:index", null),
+      sGet(KV_STATUS_KEY, {}),
+    ]);
+    // Résolution BEST-EFFORT des noms de Baustelle : on évite de recharger
+    // toutes les semaines — le libellé retombe sur "#n" sans elles.
+    void weeksIdx;
+    return wendeStatusAn(hinweiseZuNotifications(hinweise, null), status);
+  },
+  async _setStatus(id, patch) {
+    const status = await sGet(KV_STATUS_KEY, {});
+    await sSet(KV_STATUS_KEY, { ...status, [id]: { ...(status[id] || {}), ...patch } });
+  },
+  async markGelesen(who, id) { await this._setStatus(id, { g: new Date().toISOString() }); },
+  async markAlleGelesen(who) {
+    const [liste, status] = await Promise.all([this.list(who), sGet(KV_STATUS_KEY, {})]);
+    const jetzt = new Date().toISOString();
+    const neu = { ...status };
+    for (const n of liste) if (!n.gelesen_am) neu[n.id] = { ...(neu[n.id] || {}), g: jetzt };
+    await sSet(KV_STATUS_KEY, neu);
+  },
+  async bestaetigen(who, id) {
+    const jetzt = new Date().toISOString();
+    await this._setStatus(id, { b: jetzt, g: jetzt });
+  },
+};
+
+// ============================================================
+//  Backend TABLES — table P2 `notifications` (RLS : l'empfänger seul).
+// ============================================================
+async function sb() {
+  const m = await import("../../supabase.js");
+  return m.supabase;
+}
+
+const tables = {
+  async list() {
+    const supabase = await sb();
+    const { data: auth } = await supabase.auth.getUser();
+    const uid = auth && auth.user && auth.user.id;
+    if (!uid) return [];
+    const { data, error } = await supabase.from("notifications")
+      .select("id,typ,prioritaet,titel,text,ref_tabelle,ref_id,gelesen_am,bestaetigt_am,created_at")
+      .eq("empfaenger_id", uid)
+      .order("created_at", { ascending: false })
+      .limit(100);
+    if (error) throw new Error("notifications: " + error.message);
+    return data || [];
+  },
+  async markGelesen(who, id) {
+    const supabase = await sb();
+    const { error } = await supabase.from("notifications")
+      .update({ gelesen_am: new Date().toISOString() })
+      .eq("id", id).is("gelesen_am", null);
+    if (error) throw new Error("notifications (gelesen): " + error.message);
+  },
+  async markAlleGelesen() {
+    const supabase = await sb();
+    const { data: auth } = await supabase.auth.getUser();
+    const uid = auth && auth.user && auth.user.id;
+    if (!uid) return;
+    const { error } = await supabase.from("notifications")
+      .update({ gelesen_am: new Date().toISOString() })
+      .eq("empfaenger_id", uid).is("gelesen_am", null);
+    if (error) throw new Error("notifications (alle gelesen): " + error.message);
+  },
+  async bestaetigen(who, id) {
+    const supabase = await sb();
+    const jetzt = new Date().toISOString();
+    const { error } = await supabase.from("notifications")
+      .update({ bestaetigt_am: jetzt }).eq("id", id).is("bestaetigt_am", null);
+    if (error) throw new Error("notifications (bestätigt): " + error.message);
+    await tables.markGelesen(who, id); // best-effort : .is() ne touche que les non-lues
+  },
+};
+
+// ============================================================
+//  Façade
+// ============================================================
+const backends = { demo, kv, tables };
+
+export const notificationsRepository = {
+  async list(who) { return backends[notificationsBackend()].list(who); },
+  async markGelesen(who, id) { return backends[notificationsBackend()].markGelesen(who, id); },
+  async markAlleGelesen(who) { return backends[notificationsBackend()].markAlleGelesen(who); },
+  async bestaetigen(who, id) { return backends[notificationsBackend()].bestaetigen(who, id); },
+};

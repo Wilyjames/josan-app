@@ -1535,4 +1535,66 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .bst-storno{background:#F7E9E7;border:1px solid #EBC9C6;border-left:3px solid #A2332F;color:#8A2A26;border-radius:10px;padding:9px 12px;margin:2px 0 8px;font-size:12.5px;font-weight:700;line-height:1.45}
 [data-theme=dark] .bst-storno{background:#271615;border-color:#4A2B27;color:#E4A6A2}
 
+/* ---------- P2 · Cloche unifiée & centre de notifications ---------- */
+.nbell-wrap{position:relative;flex:0 0 auto}
+.nbell{position:relative;width:37px;height:37px;border-radius:10px;border:1.5px solid rgba(19,26,38,.13);background:rgba(255,255,255,.92);color:#12253D;display:inline-flex;align-items:center;justify-content:center;padding:0;transition:border-color .13s,background .13s,color .13s,transform .13s}
+.nbell:hover{border-color:${C.slate2};transform:translateY(-1px)}
+.nbell:active{transform:scale(.94)}
+.nbell.has{color:${C.primDeep};border-color:${C.primSoft};background:${C.primPale}}
+.nbell-badge{position:absolute;top:-5px;right:-5px;background:${C.red};color:#fff;font-size:9.5px;font-weight:900;min-width:16px;height:16px;border-radius:9px;display:flex;align-items:center;justify-content:center;padding:0 4px;font-style:normal;box-shadow:0 0 0 2px ${C.paper};font-variant-numeric:tabular-nums}
+.nbell-ov{position:fixed;inset:0;z-index:40}
+.nbell-panel{position:absolute;top:calc(100% + 9px);right:0;width:384px;max-width:calc(100vw - 24px);background:${C.card};border:1px solid ${C.line};border-radius:16px;box-shadow:var(--sh2);z-index:45;overflow:hidden;animation:ncIn .18s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes ncIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.nc-head{display:flex;align-items:center;gap:10px;padding:13px 15px 10px;border-bottom:1px solid ${C.lineSoft}}
+.nc-head b{font-size:14px;font-weight:900;letter-spacing:-.2px;color:${C.ink}}
+.nc-alle{margin-left:auto;background:none;border:none;color:${C.prim};font-weight:800;font-size:11px;padding:0;white-space:nowrap;transition:color .13s}
+.nc-alle:hover{color:${C.primDeep}}
+.nc-filter{display:flex;gap:5px;padding:9px 13px;border-bottom:1px solid ${C.lineSoft}}
+.nc-filter button{border:1.5px solid ${C.line};background:#fff;color:${C.slate};font-weight:800;font-size:10.5px;padding:5px 10px;border-radius:999px;transition:all .13s}
+.nc-filter button:hover{border-color:${C.slate2}}
+.nc-filter button.on{background:${C.shell};border-color:${C.shell};color:#fff}
+.nc-body{max-height:min(58vh,480px);overflow-y:auto;padding:5px 8px 10px}
+.nc-sec{font-size:9.5px;font-weight:900;letter-spacing:.7px;text-transform:uppercase;color:${C.slate};padding:10px 8px 5px;display:flex;align-items:center;gap:7px}
+.nc-sec i{font-style:normal;background:${C.redSoft};color:${C.red};min-width:16px;height:16px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;padding:0 4px;font-size:9.5px}
+.nc-item{display:flex;gap:9px;padding:10px 11px 10px 9px;border-radius:11px;border-left:3px solid transparent;cursor:pointer;transition:background .13s}
+.nc-item:hover,.nc-item:focus-visible{background:${C.skyPale}}
+.nc-item.p-kritisch{border-left-color:${C.red}}
+.nc-item.p-wichtig{border-left-color:${C.amber}}
+.nc-item.p-info{border-left-color:${C.line}}
+.nc-item.erledigt{opacity:.6}
+.nc-dot{flex:0 0 auto;width:8px;height:8px;border-radius:50%;margin-top:5px;background:${C.slate2};box-shadow:0 0 0 3px ${C.lineSoft}}
+.p-kritisch>.nc-dot{background:${C.red};box-shadow:0 0 0 3px ${C.redSoft}}
+.p-wichtig>.nc-dot{background:${C.amber};box-shadow:0 0 0 3px ${C.amberSoft}}
+.nc-main{min-width:0;flex:1}
+.nc-t{font-size:13px;font-weight:800;color:${C.ink};display:flex;align-items:center;gap:6px}
+.nc-neu{width:7px;height:7px;border-radius:50%;background:${C.prim};display:inline-block;flex:0 0 auto}
+.nc-x{font-size:12px;color:${C.body};line-height:1.45;margin-top:2px}
+.nc-meta{display:flex;gap:8px;align-items:center;margin-top:4px;font-size:10.5px;color:${C.slate};font-weight:700}
+.nc-frist{background:${C.amberSoft};color:${C.amber};padding:2px 7px;border-radius:8px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+.nc-frist.ueber{background:${C.redSoft};color:${C.red}}
+.nc-ack{margin-top:7px;background:linear-gradient(180deg,${C.primSoft},${C.prim});color:#221A08;border:none;padding:7px 12px;border-radius:9px;font-weight:900;font-size:11.5px;box-shadow:0 3px 10px rgba(176,137,60,.3);transition:transform .13s}
+.nc-ack:hover{transform:translateY(-1px)}
+.nc-leer{padding:26px 14px;text-align:center;color:${C.slate};font-size:12.5px}
+.nc-leer b{display:block;font-size:22px;margin-bottom:6px;filter:grayscale(.3);opacity:.8}
+/* Barre Mitarbeiter (navy) : cloche assortie aux .iconbtn, mobile-first */
+.mahead .nbell{background:${C.shell3};border:none;color:#B9C2CC;width:38px;height:38px;border-radius:11px}
+.mahead .nbell:hover{background:#24405F;color:#fff;transform:none}
+.mahead .nbell.has{background:#24405F;color:${C.primSoft}}
+.mahead .nbell-badge{box-shadow:0 0 0 2px ${C.shell}}
+@media(max-width:620px){.nbell-panel{position:fixed;top:calc(60px + env(safe-area-inset-top));left:10px;right:10px;width:auto;max-width:none}.nc-body{max-height:min(64vh,560px)}}
+/* Thème sombre */
+[data-theme=dark] .nbell{background:rgba(27,34,45,.9);color:#C4CEDA;border-color:#2A3442}
+[data-theme=dark] .nbell.has{color:#E7CE8E;border-color:rgba(194,154,75,.4);background:rgba(194,154,75,.12)}
+[data-theme=dark] .nbell-badge{box-shadow:0 0 0 2px #10151D}
+[data-theme=dark] .nbell-panel{background:#151B24;border-color:#2A3442}
+[data-theme=dark] .nc-head b{color:#E8EDF3}
+[data-theme=dark] .nc-head,[data-theme=dark] .nc-filter{border-bottom-color:#232C39}
+[data-theme=dark] .nc-filter button{background:#1B222D;border-color:#2A3442;color:#93A0AF}
+[data-theme=dark] .nc-filter button.on{background:${C.primSoft};border-color:${C.primSoft};color:#221A08}
+[data-theme=dark] .nc-item:hover,[data-theme=dark] .nc-item:focus-visible{background:#1B2430}
+[data-theme=dark] .nc-item.p-info{border-left-color:#2A3442}
+[data-theme=dark] .nc-dot{box-shadow:0 0 0 3px #232C39}
+[data-theme=dark] .nc-t{color:#E8EDF3}
+[data-theme=dark] .nc-x{color:#A7B2BF}
+
 `;

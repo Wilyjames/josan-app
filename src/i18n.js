@@ -301,7 +301,20 @@ I18N.fr={
 "An ALLE":"À TOUS","Ans Schwarze Brett":"Au tableau d'affichage","Schwarzes Brett":"Tableau d'affichage","gelesen":"lu",
 "Dein Leistungsnachweis wurde geprüft und akzeptiert":"Ton attestation de prestation (LN) a été contrôlée et acceptée",
 "Dein Leistungsnachweis wurde abgelehnt":"Ton attestation de prestation (LN) a été refusée",
-"bitte neu hochladen.":"merci de la téléverser à nouveau.","danke!":"merci !","Status wählen":"Choisir le statut","hochgeladen":"téléversée","geprüft ✓":"contrôlée ✓","fehlt":"manquante","digital erfasst":"saisie numérique","per WhatsApp erhalten":"reçue par WhatsApp"
+"bitte neu hochladen.":"merci de la téléverser à nouveau.","danke!":"merci !","Status wählen":"Choisir le statut","hochgeladen":"téléversée","geprüft ✓":"contrôlée ✓","fehlt":"manquante","digital erfasst":"saisie numérique","per WhatsApp erhalten":"reçue par WhatsApp",
+
+// P2 — cloche unifiée & centre de notifications
+"Benachrichtigungen":"Notifications","Zu erledigen":"À traiter","Infos":"Infos",
+"Keine Benachrichtigungen":"Aucune notification","Alle als gelesen markieren":"Tout marquer comme lu",
+"Zur Kenntnis genommen":"Pris en compte","Ungelesen":"Non lue","Zeitraum":"Période",
+"Heute":"Aujourd'hui","Jetzt":"À l'instant","überfällig":"en retard","Baustellen-Hinweis":"Consigne de chantier",
+"Kritische Schicht unbesetzt":"Poste critique non pourvu","3 Zuweisungen unbestätigt":"3 affectations non confirmées",
+"Neue Krankmeldung":"Nouvel arrêt maladie","LN zum 2. Mal abgelehnt":"LN refusée pour la 2e fois",
+"Tankbeleg fehlt":"Reçu de carburant manquant","WhatsApp-Rückmeldung erfasst":"Retour WhatsApp saisi",
+"Dokument läuft ab":"Document bientôt expiré","Neue Mitteilung":"Nouveau message",
+"Einsatzplan importiert":"Plan d'affectation importé","Rechnung bezahlt":"Facture payée",
+"Neue Schicht zugewiesen":"Nouvelle mission attribuée","Schicht geändert — neu bestätigen":"Mission modifiée — à reconfirmer",
+"Leistungsnachweis abgelehnt":"Attestation de prestation refusée","Lohnabrechnung verfügbar":"Fiche de paie disponible"
 };
 I18N.en={
 "Adressen":"Addresses","BAUSTELLEN-ADRESSEN":"SITE ADDRESSES","Adressen erfasst":"addresses entered",
@@ -570,7 +583,20 @@ I18N.en={
 "Schwarzes Brett":"Notice board","gelesen":"read",
 "Dein Leistungsnachweis wurde geprüft und akzeptiert":"Your proof-of-work sheet (LN) was checked and accepted",
 "Dein Leistungsnachweis wurde abgelehnt":"Your proof-of-work sheet (LN) was rejected",
-"bitte neu hochladen.":"please upload it again.","danke!":"thank you!","Status wählen":"Choose status","hochgeladen":"uploaded","geprüft ✓":"checked ✓","fehlt":"missing","digital erfasst":"recorded digitally","per WhatsApp erhalten":"received via WhatsApp"
+"bitte neu hochladen.":"please upload it again.","danke!":"thank you!","Status wählen":"Choose status","hochgeladen":"uploaded","geprüft ✓":"checked ✓","fehlt":"missing","digital erfasst":"recorded digitally","per WhatsApp erhalten":"received via WhatsApp",
+
+// P2 — unified bell & notification center
+"Benachrichtigungen":"Notifications","Zu erledigen":"To do","Infos":"Info",
+"Keine Benachrichtigungen":"No notifications","Alle als gelesen markieren":"Mark all as read",
+"Zur Kenntnis genommen":"Acknowledged","Ungelesen":"Unread","Zeitraum":"Period",
+"Heute":"Today","Jetzt":"Just now","überfällig":"overdue","Baustellen-Hinweis":"Site note",
+"Kritische Schicht unbesetzt":"Critical shift unstaffed","3 Zuweisungen unbestätigt":"3 assignments unconfirmed",
+"Neue Krankmeldung":"New sick note","LN zum 2. Mal abgelehnt":"LN rejected for the 2nd time",
+"Tankbeleg fehlt":"Fuel receipt missing","WhatsApp-Rückmeldung erfasst":"WhatsApp reply recorded",
+"Dokument läuft ab":"Document expiring","Neue Mitteilung":"New message",
+"Einsatzplan importiert":"Schedule imported","Rechnung bezahlt":"Invoice paid",
+"Neue Schicht zugewiesen":"New shift assigned","Schicht geändert — neu bestätigen":"Shift changed — confirm again",
+"Leistungsnachweis abgelehnt":"Proof of work rejected","Lohnabrechnung verfügbar":"Payslip available"
 };
 I18N.tr={
 "Adressen":"Adresler","BAUSTELLEN-ADRESSEN":"ŞANTİYE ADRESLERİ","Adressen erfasst":"adres girildi",
@@ -761,7 +787,15 @@ I18N.tr={
 "Urlaub / Abwesenheit":"İzin / devamsızlık","Krankmeldung (AU)":"Hastalık raporu (AU)","Mitarbeitergespräch":"Çalışan görüşmesi","Schwarzes Brett":"Duyuru panosu",
 "Dein Leistungsnachweis wurde geprüft und akzeptiert":"Hizmet belgen (LN) kontrol edildi ve kabul edildi",
 "Dein Leistungsnachweis wurde abgelehnt":"Hizmet belgen (LN) reddedildi",
-"bitte neu hochladen.":"lütfen yeniden yükle.","danke!":"teşekkürler!","Abbrechen":"İptal","Senden":"Gönder","Jetzt melden":"Şimdi bildir","Anmerkung (optional)":"Not (isteğe bağlı)"
+"bitte neu hochladen.":"lütfen yeniden yükle.","danke!":"teşekkürler!","Abbrechen":"İptal","Senden":"Gönder","Jetzt melden":"Şimdi bildir","Anmerkung (optional)":"Not (isteğe bağlı)",
+
+// P2 — bildirim zili & bildirim merkezi
+"Benachrichtigungen":"Bildirimler","Zu erledigen":"Yapılacaklar","Infos":"Bilgiler",
+"Keine Benachrichtigungen":"Bildirim yok","Alle als gelesen markieren":"Tümünü okundu işaretle",
+"Zur Kenntnis genommen":"Görüldü","Ungelesen":"Okunmadı","Zeitraum":"Dönem",
+"Heute":"Bugün","Jetzt":"Şimdi","überfällig":"gecikmiş","Baustellen-Hinweis":"Şantiye notu",
+"Neue Schicht zugewiesen":"Yeni vardiya atandı","Schicht geändert — neu bestätigen":"Vardiya değişti — yeniden onayla",
+"Leistungsnachweis abgelehnt":"Hizmet belgesi reddedildi","Lohnabrechnung verfügbar":"Maaş bordrosu hazır"
 };
 I18N.pl={
 "Adressen":"Adresy","BAUSTELLEN-ADRESSEN":"ADRESY BUDÓW","Adressen erfasst":"adresów wprowadzono",
@@ -952,7 +986,15 @@ I18N.pl={
 "Urlaub / Abwesenheit":"Urlop / nieobecność","Krankmeldung (AU)":"Zwolnienie (AU)","Mitarbeitergespräch":"Rozmowa pracownicza","Schwarzes Brett":"Tablica ogłoszeń",
 "Dein Leistungsnachweis wurde geprüft und akzeptiert":"Twoje potwierdzenie pracy (LN) zostało sprawdzone i zaakceptowane",
 "Dein Leistungsnachweis wurde abgelehnt":"Twoje potwierdzenie pracy (LN) zostało odrzucone",
-"bitte neu hochladen.":"prześlij je ponownie.","danke!":"dziękujemy!","Abbrechen":"Anuluj","Senden":"Wyślij","Jetzt melden":"Zgłoś teraz","Anmerkung (optional)":"Uwaga (opcjonalnie)"
+"bitte neu hochladen.":"prześlij je ponownie.","danke!":"dziękujemy!","Abbrechen":"Anuluj","Senden":"Wyślij","Jetzt melden":"Zgłoś teraz","Anmerkung (optional)":"Uwaga (opcjonalnie)",
+
+// P2 — dzwonek & centrum powiadomień
+"Benachrichtigungen":"Powiadomienia","Zu erledigen":"Do zrobienia","Infos":"Informacje",
+"Keine Benachrichtigungen":"Brak powiadomień","Alle als gelesen markieren":"Oznacz wszystkie jako przeczytane",
+"Zur Kenntnis genommen":"Przyjęto do wiadomości","Ungelesen":"Nieprzeczytane","Zeitraum":"Okres",
+"Heute":"Dziś","Jetzt":"Teraz","überfällig":"po terminie","Baustellen-Hinweis":"Wskazówka budowy",
+"Neue Schicht zugewiesen":"Przydzielono nową zmianę","Schicht geändert — neu bestätigen":"Zmiana zmodyfikowana — potwierdź ponownie",
+"Leistungsnachweis abgelehnt":"Potwierdzenie pracy odrzucone","Lohnabrechnung verfügbar":"Rozliczenie płacy dostępne"
 };
 I18N.ro={
 "Adressen":"Adrese","BAUSTELLEN-ADRESSEN":"ADRESE ȘANTIERE","Adressen erfasst":"adrese introduse",
@@ -1143,7 +1185,15 @@ I18N.ro={
 "Urlaub / Abwesenheit":"Concediu / absență","Krankmeldung (AU)":"Concediu medical (AU)","Mitarbeitergespräch":"Discuție cu angajatul","Schwarzes Brett":"Avizier",
 "Dein Leistungsnachweis wurde geprüft und akzeptiert":"Dovada ta de prestație (LN) a fost verificată și acceptată",
 "Dein Leistungsnachweis wurde abgelehnt":"Dovada ta de prestație (LN) a fost respinsă",
-"bitte neu hochladen.":"te rugăm să o încarci din nou.","danke!":"mulțumim!","Abbrechen":"Anulează","Senden":"Trimite","Jetzt melden":"Raportează acum","Anmerkung (optional)":"Notă (opțional)"
+"bitte neu hochladen.":"te rugăm să o încarci din nou.","danke!":"mulțumim!","Abbrechen":"Anulează","Senden":"Trimite","Jetzt melden":"Raportează acum","Anmerkung (optional)":"Notă (opțional)",
+
+// P2 — clopoțel & centru de notificări
+"Benachrichtigungen":"Notificări","Zu erledigen":"De rezolvat","Infos":"Informații",
+"Keine Benachrichtigungen":"Nicio notificare","Alle als gelesen markieren":"Marchează tot ca citit",
+"Zur Kenntnis genommen":"Luat la cunoștință","Ungelesen":"Necitit","Zeitraum":"Perioadă",
+"Heute":"Azi","Jetzt":"Acum","überfällig":"întârziat","Baustellen-Hinweis":"Indicație de șantier",
+"Neue Schicht zugewiesen":"Tură nouă atribuită","Schicht geändert — neu bestätigen":"Tură modificată — confirmă din nou",
+"Leistungsnachweis abgelehnt":"Dovadă de prestație respinsă","Lohnabrechnung verfügbar":"Fluturaș de salariu disponibil"
 };
 
 function ttFor(lang,str){if(!str||!lang||lang==="de")return str;

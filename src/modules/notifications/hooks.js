@@ -1,0 +1,51 @@
+// ============================================================
+//  Hooks Notifications — TanStack Query + broadcast `user:{id}`
+//  (PLAN-V2 §4.1 : invalidations par broadcast debouncé, jamais
+//  de polling). En démo/local le broadcast est un no-op propre.
+// ============================================================
+import { useEffect, useMemo } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { queryClient } from "../../data/queryClient.js";
+import { subscribeBroadcast } from "../../data/broadcast.js";
+import { notificationsRepository, notifKey } from "./repository.js";
+import { zaehleUngelesen } from "./logic.js";
+
+/**
+ * Liste de notifications du destinataire `who` ({art:'dispo'} ou
+ * {art:'ma', id}) + actions. `userId` (uuid profil) branche le topic
+ * Broadcast privé `user:{id}` → invalidation debouncée 500 ms.
+ */
+export function useNotifications(who, { userId } = {}) {
+  const key = notifKey(who);
+  const q = useQuery({
+    queryKey: ["notifications", key],
+    queryFn: () => notificationsRepository.list(who),
+    enabled: !!who,
+  });
+
+  useEffect(() => {
+    if (!userId) return undefined;
+    return subscribeBroadcast("user:" + userId, [["notifications", key]]);
+  }, [userId, key]);
+
+  return useMemo(() => {
+    const refresh = () => queryClient.invalidateQueries({ queryKey: ["notifications", key] });
+    return {
+      list: q.data || [],
+      laedt: q.isLoading,
+      fehler: q.error || null,
+      refresh,
+      markGelesen: async (id) => { await notificationsRepository.markGelesen(who, id); refresh(); },
+      markAlleGelesen: async () => { await notificationsRepository.markAlleGelesen(who); refresh(); },
+      bestaetigen: async (id) => { await notificationsRepository.bestaetigen(who, id); refresh(); },
+    };
+    // key résume `who` (art+id) — l'objet inline peut changer d'identité à chaque rendu.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [q.data, q.isLoading, q.error, key]);
+}
+
+/** Compteur du badge de la cloche (non-lues + kritisch sans accusé). */
+export function useUnreadCount(who, opts) {
+  const { list } = useNotifications(who, opts);
+  return zaehleUngelesen(list);
+}

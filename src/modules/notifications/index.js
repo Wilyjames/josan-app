@@ -1,0 +1,8 @@
+// ============================================================
+//  Module notifications (PLAN-V2 §4.1 : un module par domaine).
+//  Surface publique : la cloche, le centre, les hooks, le repository.
+// ============================================================
+export { default as NotificationBell } from "./components/NotificationBell.jsx";
+export { default as NotificationCenter } from "./components/NotificationCenter.jsx";
+export { useNotifications, useUnreadCount } from "./hooks.js";
+export { notificationsRepository, notificationsBackend, notifKey } from "./repository.js";

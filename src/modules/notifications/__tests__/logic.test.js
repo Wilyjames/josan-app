@@ -1,0 +1,163 @@
+// Tests du module notifications (P2) : regroupement, tri par deadline,
+// filtre de période, compteur, temps relatifs et adapter KV state:hinweise.
+import { describe, it, expect } from "vitest";
+import {
+  istOffen, gruppiere, vergleicheZuErledigen, filterePeriode,
+  zaehleUngelesen, relZeit, relFrist, hinweiseZuNotifications, wendeStatusAn,
+} from "../logic.js";
+import { demoSeed, notifKey } from "../repository.js";
+
+const NOW = new Date("2026-07-17T12:00:00Z");
+const iso = (h) => new Date(NOW.getTime() + h * 3600000).toISOString();
+
+const mk = (over = {}) => ({
+  id: "n1", typ: "test", prioritaet: "info", titel: "T", text: "",
+  created_at: iso(-1), gelesen_am: null, bestaetigt_am: null, ...over,
+});
+
+describe("istOffen — règles « Zu erledigen » (§5)", () => {
+  it("kritisch reste ouverte tant que l'accusé manque, même lue", () => {
+    expect(istOffen(mk({ prioritaet: "kritisch", gelesen_am: iso(-0.5) }))).toBe(true);
+    expect(istOffen(mk({ prioritaet: "kritisch", bestaetigt_am: iso(-0.2) }))).toBe(false);
+  });
+  it("wichtig est ouverte tant que non lue", () => {
+    expect(istOffen(mk({ prioritaet: "wichtig" }))).toBe(true);
+    expect(istOffen(mk({ prioritaet: "wichtig", gelesen_am: iso(-0.5) }))).toBe(false);
+  });
+  it("info n'est jamais « à traiter »", () => {
+    expect(istOffen(mk({ prioritaet: "info" }))).toBe(false);
+  });
+});
+
+describe("gruppiere / vergleicheZuErledigen", () => {
+  it("sépare Zu erledigen (ouvertes) et Infos (le reste)", () => {
+    const { zuErledigen, infos } = gruppiere([
+      mk({ id: "a", prioritaet: "kritisch" }),
+      mk({ id: "b", prioritaet: "wichtig", gelesen_am: iso(-1) }),
+      mk({ id: "c", prioritaet: "info" }),
+    ]);
+    expect(zuErledigen.map((n) => n.id)).toEqual(["a"]);
+    expect(infos.map((n) => n.id).sort()).toEqual(["b", "c"]);
+  });
+  it("trie Zu erledigen par deadline croissante, sans deadline en dernier", () => {
+    const { zuErledigen } = gruppiere([
+      mk({ id: "spaet", prioritaet: "wichtig", deadline: iso(48) }),
+      mk({ id: "ohne", prioritaet: "wichtig" }),
+      mk({ id: "frueh", prioritaet: "kritisch", deadline: iso(2) }),
+    ]);
+    expect(zuErledigen.map((n) => n.id)).toEqual(["frueh", "spaet", "ohne"]);
+  });
+  it("à deadline égale : kritisch avant wichtig", () => {
+    const a = mk({ id: "w", prioritaet: "wichtig", deadline: iso(5) });
+    const b = mk({ id: "k", prioritaet: "kritisch", deadline: iso(5) });
+    expect(vergleicheZuErledigen(a, b)).toBeGreaterThan(0);
+    expect(vergleicheZuErledigen(b, a)).toBeLessThan(0);
+  });
+  it("les Infos sont triées de la plus récente à la plus ancienne", () => {
+    const { infos } = gruppiere([
+      mk({ id: "alt", created_at: iso(-50) }),
+      mk({ id: "neu", created_at: iso(-1) }),
+    ]);
+    expect(infos.map((n) => n.id)).toEqual(["neu", "alt"]);
+  });
+});
+
+describe("filterePeriode", () => {
+  const liste = [
+    mk({ id: "jetzt", created_at: iso(-2) }),           // aujourd'hui
+    mk({ id: "gestern", created_at: iso(-30) }),        // hier (< 7 j)
+    mk({ id: "vor20t", created_at: iso(-20 * 24) }),    // < 31 j
+    mk({ id: "vor60t", created_at: iso(-60 * 24) }),    // au-delà
+    mk({ id: "ohne", created_at: null }),               // sans date : jamais masquée
+  ];
+  it("'tag' = même jour calendaire", () => {
+    expect(filterePeriode(liste, "tag", NOW).map((n) => n.id)).toEqual(["jetzt", "ohne"]);
+  });
+  it("'woche' = 7 jours glissants", () => {
+    expect(filterePeriode(liste, "woche", NOW).map((n) => n.id)).toEqual(["jetzt", "gestern", "ohne"]);
+  });
+  it("'monat' = 31 jours glissants", () => {
+    expect(filterePeriode(liste, "monat", NOW).map((n) => n.id))
+      .toEqual(["jetzt", "gestern", "vor20t", "ohne"]);
+  });
+  it("'alle' (ou absent) ne filtre rien", () => {
+    expect(filterePeriode(liste, "alle", NOW)).toHaveLength(5);
+    expect(filterePeriode(liste, null, NOW)).toHaveLength(5);
+  });
+});
+
+describe("zaehleUngelesen — badge de la cloche", () => {
+  it("compte non-lues + kritisch sans accusé (lue mais non accusée compte)", () => {
+    expect(zaehleUngelesen([
+      mk({ id: "a" }),                                                    // non lue → 1
+      mk({ id: "b", gelesen_am: iso(-1) }),                               // lue info → 0
+      mk({ id: "c", prioritaet: "kritisch", gelesen_am: iso(-1) }),       // lue mais pas accusée → 1
+      mk({ id: "d", prioritaet: "kritisch", gelesen_am: iso(-1), bestaetigt_am: iso(-1) }), // 0
+    ])).toBe(2);
+    expect(zaehleUngelesen(null)).toBe(0);
+  });
+});
+
+describe("relZeit / relFrist", () => {
+  it("échelle compacte : Jetzt / Min. / Std. / Tg. / date", () => {
+    expect(relZeit(iso(-0.005), NOW)).toBe("Jetzt");
+    expect(relZeit(iso(-0.5), NOW)).toBe("30 Min.");
+    expect(relZeit(iso(-3), NOW)).toBe("3 Std.");
+    expect(relZeit(iso(-2 * 24), NOW)).toBe("2 Tg.");
+    expect(relZeit("2026-07-01T10:00:00Z", NOW)).toBe("01.07.");
+    expect(relZeit(null, NOW)).toBe("");
+  });
+  it("relFrist : temps restant, ou überfällig quand la deadline est passée", () => {
+    expect(relFrist(iso(6), NOW)).toEqual({ ueber: false, text: "6 Std." });
+    expect(relFrist(iso(0.5), NOW)).toEqual({ ueber: false, text: "30 Min." });
+    expect(relFrist(iso(3 * 24), NOW)).toEqual({ ueber: false, text: "3 Tg." });
+    expect(relFrist(iso(-1), NOW)).toEqual({ ueber: true, text: "überfällig" });
+    expect(relFrist(null, NOW)).toBeNull();
+  });
+});
+
+describe("adapter KV — state:hinweise → notifications (lecture seule)", () => {
+  const weeks = [{ monday: "2026-07-13T00:00:00.000Z", blocks: [
+    { titles: ["Kaiserslautern Hbf", "", "", "", "", "", ""], addr: "Hbf KL" },
+  ] }];
+  it("mappe chaque Hinweis en notification info avec ziel plan+wi", () => {
+    const out = hinweiseZuNotifications({ "0_0": "Zufahrt über Tor 3." }, weeks);
+    expect(out).toHaveLength(1);
+    expect(out[0]).toMatchObject({
+      id: "hinweis:0_0", prioritaet: "info", titel: "Baustellen-Hinweis",
+      text: "Kaiserslautern Hbf — Zufahrt über Tor 3.",
+      ziel: { view: "plan", wi: 0 },
+    });
+  });
+  it("ignore les textes vides et les clés invalides ; tolère weeks absent", () => {
+    const out = hinweiseZuNotifications({ "0_0": "  ", "x_y": "?", "1_2": "Helm Pflicht" }, null);
+    expect(out).toHaveLength(1);
+    expect(out[0].id).toBe("hinweis:1_2");
+    expect(out[0].text).toBe("#3 — Helm Pflicht");
+  });
+  it("wendeStatusAn applique le journal lu/accusé sans toucher au reste", () => {
+    const [n] = wendeStatusAn(
+      [mk({ id: "hinweis:0_0" })],
+      { "hinweis:0_0": { g: "2026-07-17T09:00:00Z" } });
+    expect(n.gelesen_am).toBe("2026-07-17T09:00:00Z");
+    expect(n.bestaetigt_am).toBeNull();
+  });
+});
+
+describe("seed démo & clé de cache", () => {
+  it("le seed est varié : ≥ 10 notifications, 3 priorités, Dispo + MA", () => {
+    const seed = demoSeed(NOW);
+    expect(seed.length).toBeGreaterThanOrEqual(10);
+    expect(new Set(seed.map((n) => n.prioritaet))).toEqual(new Set(["info", "wichtig", "kritisch"]));
+    expect(seed.some((n) => n.an === "dispo")).toBe(true);
+    expect(seed.some((n) => n.an === "ma:*")).toBe(true);
+    expect(seed.some((n) => String(n.an).startsWith("ma:") && n.an !== "ma:*")).toBe(true);
+    // Chaque notification navigue quelque part et a un id unique.
+    expect(seed.every((n) => n.ziel && (n.ziel.view || n.ziel.tab))).toBe(true);
+    expect(new Set(seed.map((n) => n.id)).size).toBe(seed.length);
+  });
+  it("notifKey distingue Dispo et chaque Mitarbeiter", () => {
+    expect(notifKey({ art: "dispo", drole: "master" })).toBe("dispo");
+    expect(notifKey({ art: "ma", id: "daniel-hebinger" })).toBe("ma:daniel-hebinger");
+  });
+});
