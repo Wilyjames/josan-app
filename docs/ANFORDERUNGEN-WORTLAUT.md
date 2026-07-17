@@ -40,3 +40,7 @@ Autres décisions actées :
 - Tankbeleg manquant : rappels après délai, PAS de blocage automatique ; le gestionnaire décide au cas par cas.
 - OCR des Tankbelege (ajouté le 17.07) : lecture automatique du montant sur la photo, mais ça doit être un Vorschlag validé par celui qui s'occupe des carburants.
 - Matériel (précision du 17.07) : la source de la planification du matériel vient de l'Einsatzleiter — il programme le matériel dans l'Einsatz-Tabelle (mosaïque) et dit quel matériel est planifié pour le chantier ; celui qui s'occupe du matériel ajoute les statuts et s'occupe du matériel planifié par l'Einsatzleiter selon le chantier.
+
+## Ajout du 17.07.2026 (après lancement de l'audit de traçabilité)
+
+« le mitarbeiter doit etre capable d envoyer un message groupe au gens de son schicht du jour..ou meme les ecrires en privée » « bref choisir une personne en particulier planifier avec lui pour l ecrire »
