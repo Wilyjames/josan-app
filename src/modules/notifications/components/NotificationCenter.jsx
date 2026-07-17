@@ -45,7 +45,7 @@ function Eintrag({ n, now, onOeffnen, onBestaetigen }) {
  * Centre de notifications (contenu du panneau de la cloche).
  * `onOeffnen(n)` : marquer lue + naviguer vers l'élément concerné.
  */
-export default function NotificationCenter({ list, laedt, onOeffnen, onBestaetigen, onAlleGelesen }) {
+export default function NotificationCenter({ list, laedt, onOeffnen, onBestaetigen, onAlleGelesen, onClose }) {
   const [periode, setPeriode] = useState("woche");
   const now = new Date();
   const gefiltert = filterePeriode(list || [], periode, now);
@@ -58,6 +58,9 @@ export default function NotificationCenter({ list, laedt, onOeffnen, onBestaetig
         <b>{tt("Benachrichtigungen")}</b>
         {ungelesen && (
           <button className="nc-alle" onClick={onAlleGelesen}>{tt("Alle als gelesen markieren")}</button>
+        )}
+        {onClose && (
+          <button className="nc-close" aria-label={tt("Schließen")} title={tt("Schließen")} onClick={onClose}>✕</button>
         )}
       </div>
       <div className="nc-filter" role="tablist" aria-label={tt("Zeitraum")}>

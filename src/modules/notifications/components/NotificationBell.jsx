@@ -7,7 +7,7 @@
 //  l'élément concerné (n.ziel = { view, wi } côté Dispo legacy,
 //  { tab } côté MA, { route } quand le module v2 existera).
 // ============================================================
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { tt } from "../../../i18n.js";
 import { useNotifications } from "../hooks.js";
 import { zaehleUngelesen } from "../logic.js";
@@ -23,8 +23,26 @@ const GLOCKE = (
 
 export default function NotificationBell({ who, userId, onOpen }) {
   const [open, setOpen] = useState(false);
+  const wrapRef = useRef(null);
   const { list, laedt, markGelesen, markAlleGelesen, bestaetigen } = useNotifications(who, { userId });
   const anzahl = zaehleUngelesen(list);
+
+  // Fermeture fiable : l'overlay CSS peut être confiné par un contexte
+  // d'empilement du header (backdrop-filter) — on écoute donc au niveau
+  // document : clic/touche hors du panneau ou Échap → fermé.
+  useEffect(() => {
+    if (!open) return;
+    const aufKlick = (e) => {
+      if (wrapRef.current && !wrapRef.current.contains(e.target)) setOpen(false);
+    };
+    const aufTaste = (e) => { if (e.key === "Escape") setOpen(false); };
+    document.addEventListener("pointerdown", aufKlick, true);
+    document.addEventListener("keydown", aufTaste);
+    return () => {
+      document.removeEventListener("pointerdown", aufKlick, true);
+      document.removeEventListener("keydown", aufTaste);
+    };
+  }, [open]);
 
   const oeffne = (n) => {
     if (!n.gelesen_am) markGelesen(n.id);
@@ -33,7 +51,7 @@ export default function NotificationBell({ who, userId, onOpen }) {
   };
 
   return (
-    <div className="nbell-wrap">
+    <div className="nbell-wrap" ref={wrapRef}>
       <button
         className={"nbell" + (anzahl > 0 ? " has" : "")}
         title={tt("Benachrichtigungen")}
@@ -51,7 +69,8 @@ export default function NotificationBell({ who, userId, onOpen }) {
               list={list} laedt={laedt}
               onOeffnen={oeffne}
               onBestaetigen={bestaetigen}
-              onAlleGelesen={markAlleGelesen} />
+              onAlleGelesen={markAlleGelesen}
+              onClose={() => setOpen(false)} />
           </div>
         </>
       )}

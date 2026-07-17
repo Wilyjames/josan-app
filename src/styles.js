@@ -1549,6 +1549,9 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .nc-head b{font-size:14px;font-weight:900;letter-spacing:-.2px;color:${C.ink}}
 .nc-alle{margin-left:auto;background:none;border:none;color:${C.prim};font-weight:800;font-size:11px;padding:0;white-space:nowrap;transition:color .13s}
 .nc-alle:hover{color:${C.primDeep}}
+.nc-close{margin-left:auto;flex:0 0 auto;width:26px;height:26px;border-radius:8px;border:1px solid ${C.lineSoft};background:none;color:${C.slate2};font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;padding:0;transition:color .13s,border-color .13s}
+.nc-alle+.nc-close{margin-left:0}
+.nc-close:hover{color:${C.ink};border-color:${C.slate2}}
 .nc-filter{display:flex;gap:5px;padding:9px 13px;border-bottom:1px solid ${C.lineSoft}}
 .nc-filter button{border:1.5px solid ${C.line};background:#fff;color:${C.slate};font-weight:800;font-size:10.5px;padding:5px 10px;border-radius:999px;transition:all .13s}
 .nc-filter button:hover{border-color:${C.slate2}}
