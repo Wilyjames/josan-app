@@ -1,0 +1,163 @@
+// Tests du repository bestaetigung (backend kv sur la mémoire — même code
+// que la démo/recette) : extension rétrocompatible de state:conf,
+// matérialisation d'une confirmation v1, « Ganze Woche bestätigen »,
+// seed démo avec les 4 états, et garantie « state:conf jamais écrit ici ».
+import { describe, it, expect, beforeEach } from "vitest";
+import { MEM, setDemo } from "../../../lib/storage.js";
+import { emptyBlock, weekEinsaetze } from "../../../lib/woche.js";
+import {
+  bestaetigungRepository, bestaetigungBackend,
+  seedeDemoBestaetigung, CONF_KEY, CONF2_KEY,
+} from "../repository.js";
+import {
+  sKey, wKey, schnappschuss, wochenStatus, legacyProjektion, alleSchichtenVon, farbeFuer,
+} from "../logic.js";
+
+const mkPers = () => ({ perDay: Array(7).fill(null).map(() => ({ funktion: "", gemeldet: "", abgerechnet: "", auto: "" })) });
+
+/** Semaine « démo » minimale avec les 5 noms du mode démo. */
+function mkDemoWeek() {
+  const mk = (titel, tage) => {
+    const b = emptyBlock();
+    for (const [d, cfg] of Object.entries(tage)) {
+      b.titles[+d] = titel;
+      b.days[+d] = { ...b.days[+d], uhrzeit: cfg.u, kunde: "InfraGo", status: cfg.st || "", tp: cfg.tp || "" };
+      (cfg.p || []).forEach(([fn, who]) => {
+        const row = mkPers();
+        row.perDay[+d] = { funktion: fn, gemeldet: who, abgerechnet: "", auto: "" };
+        b.pers.push(row);
+      });
+    }
+    return b;
+  };
+  return { tag: "13.07-19.07.26", monday: new Date(2026, 6, 13).toISOString(), blocks: [
+    mk("Kaiserslautern Hbf", {
+      0: { u: "07:00-19:00", tp: "Gleis 1", p: [["100 SiPO", "Daniel Hebinger"], ["150 SA", "Franck Nami"]] },
+      1: { u: "07:00-17:00", p: [["100 SiPO", "Daniel Hebinger"], ["150 SA", "Franck Nami"]] } }),
+    mk("Mannheim Rbf", {
+      1: { u: "06:00-16:00", p: [["300 SAS", "Teddy Noumsi"], ["200 ARB", "Mesut Akbas"]] } }),
+    mk("BÜ Wiesloch", {
+      3: { u: "05:00-13:00", p: [["325 BÜP", "Bertan Bogazkaya"]] } }),
+  ] };
+}
+
+beforeEach(() => {
+  for (const k of Object.keys(MEM)) delete MEM[k];
+  setDemo(true); // backend kv sur MEM — exactement le chemin de la recette
+});
+
+describe("sélection de backend", () => {
+  it("DEMO → kv (l'implémentation mémoire, aucune requête réseau)", () => {
+    expect(bestaetigungBackend()).toBe("kv");
+  });
+});
+
+describe("rétrocompat state:conf (l'ancien format reste lisible)", () => {
+  it("une entrée v1 existante rend la semaine du MA verte via list()", async () => {
+    const w = mkDemoWeek();
+    MEM[CONF_KEY] = { [wKey(w.tag, "Daniel Hebinger")]: "2026-07-16T10:00:00Z" };
+    const { conf, conf2 } = await bestaetigungRepository.list(w.tag);
+    const map = wochenStatus(w, conf, conf2);
+    for (const e of weekEinsaetze(w).filter((x) => x.name === "Daniel Hebinger"))
+      expect(map.get(e.id).st).toBe("bestaetigt");
+    expect(legacyProjektion(w, "Daniel Hebinger", map)).toBe(true);
+  });
+
+  it("le repository n'écrit JAMAIS state:conf (la projection reste au setConf legacy)", async () => {
+    const w = mkDemoWeek();
+    const vorher = { [wKey(w.tag, "Daniel Hebinger")]: "2026-07-16T10:00:00Z" };
+    MEM[CONF_KEY] = vorher;
+    const e = weekEinsaetze(w).find((x) => x.name === "Daniel Hebinger");
+    await bestaetigungRepository.antwort({ tag: w.tag, name: e.name, schichtKey: sKey(e),
+      status: "abgelehnt", grund: "Termin", snap: schnappschuss(e, w.monday),
+      alleSchichten: alleSchichtenVon(w, e.name) });
+    expect(MEM[CONF_KEY]).toBe(vorher);          // même référence : intouché
+    expect(MEM[CONF2_KEY]).toBeDefined();        // le tri-état vit dans la clé à part
+  });
+
+  it("matérialisation : refuser UNE Schicht d'une semaine confirmée v1 laisse les AUTRES vertes", async () => {
+    const w = mkDemoWeek();
+    MEM[CONF_KEY] = { [wKey(w.tag, "Daniel Hebinger")]: "2026-07-16T10:00:00Z" };
+    const eigene = weekEinsaetze(w).filter((x) => x.name === "Daniel Hebinger");
+    await bestaetigungRepository.antwort({ tag: w.tag, name: "Daniel Hebinger",
+      schichtKey: sKey(eigene[0]), status: "abgelehnt", grund: "krank",
+      snap: schnappschuss(eigene[0], w.monday), alleSchichten: alleSchichtenVon(w, "Daniel Hebinger") });
+    // le refus est plus récent que l'entrée v1 → il gagne SUR CETTE Schicht,
+    // l'autre reste verte (matérialisée depuis la confirmation v1)
+    const { conf2 } = await bestaetigungRepository.list(w.tag);
+    const map = wochenStatus(w, {}, conf2); // même sans l'entrée v1 : tout est matérialisé
+    expect(map.get(eigene[0].id)).toMatchObject({ st: "abgelehnt", grund: "krank" });
+    expect(map.get(eigene[1].id).st).toBe("bestaetigt");
+    expect(legacyProjektion(w, "Daniel Hebinger", map)).toBe(false); // → le composant retire l'entrée v1
+  });
+});
+
+describe("réponses tri-état & « Ganze Woche bestätigen »", () => {
+  it("bestaetigt écrit version (fingerprint) + snapshot ; ablehnen porte le motif", async () => {
+    const w = mkDemoWeek();
+    const e = weekEinsaetze(w).find((x) => x.name === "Teddy Noumsi");
+    await bestaetigungRepository.antwort({ tag: w.tag, name: e.name, schichtKey: sKey(e),
+      status: "bestaetigt", snap: schnappschuss(e, w.monday), alleSchichten: alleSchichtenVon(w, e.name) });
+    const eintrag = MEM[CONF2_KEY][wKey(w.tag, e.name)].schichten[sKey(e)];
+    expect(eintrag.st).toBe("bestaetigt");
+    expect(eintrag.v).toContain("2026-07-14|06:00-16:00|Mannheim Rbf");
+    expect(eintrag.snap.u).toBe("06:00-16:00");
+  });
+
+  it("wocheBestaetigen confirme offen+pendeln à la version courante et NE touche PAS un refus", async () => {
+    const w = mkDemoWeek();
+    const franck = weekEinsaetze(w).filter((x) => x.name === "Franck Nami");
+    // tag 0 : abgelehnt ; tag 1 : pendeln
+    await bestaetigungRepository.antwort({ tag: w.tag, name: "Franck Nami", schichtKey: sKey(franck[0]),
+      status: "abgelehnt", grund: "privat", snap: schnappschuss(franck[0], w.monday) });
+    await bestaetigungRepository.antwort({ tag: w.tag, name: "Franck Nami", schichtKey: sKey(franck[1]),
+      status: "pendeln", snap: schnappschuss(franck[1], w.monday) });
+    const { conf2 } = await bestaetigungRepository.list(w.tag);
+    const map = wochenStatus(w, {}, conf2);
+    const faellige = franck.filter((e) => ["offen", "pendeln"].includes(map.get(e.id).st))
+      .map((e) => ({ schichtKey: sKey(e), snap: schnappschuss(e, w.monday) }));
+    expect(faellige).toHaveLength(1); // seul le pendeln
+    await bestaetigungRepository.wocheBestaetigen({ tag: w.tag, name: "Franck Nami",
+      monday: w.monday, faellige, alleSchichten: alleSchichtenVon(w, "Franck Nami") });
+    const map2 = wochenStatus(w, {}, (await bestaetigungRepository.list(w.tag)).conf2);
+    expect(map2.get(franck[0].id).st).toBe("abgelehnt");   // intouché
+    expect(map2.get(franck[1].id).st).toBe("bestaetigt");  // confirmé à la version courante
+  });
+});
+
+describe("zuruecknehmen (Dispo) — le retrait v1 efface aussi le tri-état", () => {
+  it("après zurücknehmen, la semaine du MA retombe à offen", async () => {
+    const w = mkDemoWeek();
+    const e = weekEinsaetze(w).find((x) => x.name === "Teddy Noumsi");
+    await bestaetigungRepository.antwort({ tag: w.tag, name: e.name, schichtKey: sKey(e),
+      status: "bestaetigt", snap: schnappschuss(e, w.monday), alleSchichten: alleSchichtenVon(w, e.name) });
+    await bestaetigungRepository.zuruecknehmen(w.tag, e.name);
+    const map = wochenStatus(w, {}, (await bestaetigungRepository.list(w.tag)).conf2);
+    expect(map.get(e.id).st).toBe("offen");
+  });
+});
+
+describe("seed démo — les 4 états visibles pour la recette", () => {
+  it("bestätigt / pendeln / abgelehnt / geändert (+ offen non répondu)", async () => {
+    const w = mkDemoWeek();
+    MEM[CONF_KEY] = { [wKey(w.tag, "Daniel Hebinger")]: "2026-07-16T10:00:00Z" }; // comme demoData()
+    seedeDemoBestaetigung(w);
+    const { conf, conf2 } = await bestaetigungRepository.list(w.tag);
+    const map = wochenStatus(w, conf, conf2);
+    const stVon = (name) => weekEinsaetze(w).filter((e) => e.name === name && e.wirk.zaehlt)
+      .map((e) => map.get(e.id).st);
+    expect(stVon("Daniel Hebinger").every((s) => s === "bestaetigt")).toBe(true);
+    expect(stVon("Teddy Noumsi").every((s) => s === "pendeln")).toBe(true);
+    expect(stVon("Mesut Akbas").every((s) => s === "abgelehnt")).toBe(true);
+    expect(stVon("Franck Nami")).toContain("geaendert");                    // ancienne version confirmée
+    expect(stVon("Bertan Bogazkaya").every((s) => s === "offen")).toBe(true); // non répondu
+    // et le Wochenboard les colore vert / orange / rouge
+    expect(farbeFuer(stVon("Daniel Hebinger")[0])).toBe("gruen");
+    expect(farbeFuer(stVon("Teddy Noumsi")[0])).toBe("orange");
+    expect(farbeFuer(stVon("Mesut Akbas")[0])).toBe("rot");
+    expect(farbeFuer(stVon("Bertan Bogazkaya")[0])).toBe("rot");
+    // le motif du refus est visible (carte MA + futur écran Dispo)
+    const mesut = weekEinsaetze(w).find((e) => e.name === "Mesut Akbas");
+    expect(map.get(mesut.id).grund).toBe("Bin krank — AU kommt");
+  });
+});

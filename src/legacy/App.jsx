@@ -17,7 +17,9 @@ import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, zuschlaegeFuer, lohnVoll, se
 import { PSA_BASE, PSA, SAFE_BASE, SAFE, psaFor, safeFor } from "../lib/psa.js";
 import { FUNKTIONEN, STATUS, MAT_STATUS, packWeek, unpackWeek, emptyBlock, weekEinsaetze, blockDays, computeWeek, allEinsaetze, weekIndexForDate, sakraOf, ruheVerstoesse, buildAbsences, isAbsent, nextShifts, buildICS } from "../lib/woche.js";
 import { planungRepository } from "../data/repositories/planung.js";
+import { queryClient } from "../data/queryClient.js";
 import { NotificationBell } from "../modules/notifications/index.js";
+import { useBestaetigung, SchichtBestaetigung, GanzeWocheLeiste, seedeDemoBestaetigung, bestaetigungRepository } from "../modules/bestaetigung/index.js";
 import { parseWorkbook, exportWorkbook, parseRegister, exportBaukastenExcel } from "../lib/excel.js";
 import { AUSGABE_TYPEN, FIN_DEF, normFin, KM_EINHEIT, KM_KAT, isRegStorno, buildGeld, calcFuelWeek, kostenmodellRechnen } from "../lib/geld.js";
 
@@ -413,6 +415,8 @@ export default function App({account,onSignOut}={}){
     setQualisS(S.qualis||[]);setFuelwkS(S.fuelwk||{});setHinweiseS(S.hinweise||{});setConfS(S.conf||{});
     setRechnregS(S.rechnreg||{stand:"",rows:[]});setFinS(normFin(S.finanzen||null));
     setDispoProfilesS(S.dispoprofiles||{});setDispoMsgsS(S.dispomsgs||[]);setShowroomS(S.showroom||[]);
+    // P2 : la semaine COURANTE de la démo montre les 4 états de Bestätigung
+    seedeDemoBestaetigung(d.weeks[d.weeks.length>1?1:0]);
   },[account,data]);
 
   useEffect(()=>{if(DEMO){setLoaded(true);return;}(async()=>{
@@ -467,14 +471,16 @@ export default function App({account,onSignOut}={}){
       setLohnS(await sGet("state:lohn",[]));
       setDispoMsgsS(await sGet("state:dispomsgs",[]));
       setShowroomS(await sGet("state:showroom",[]));
-      setDispoProfilesS(await sGet("state:dispoprofiles",{}));};
+      setDispoProfilesS(await sGet("state:dispoprofiles",{}));
+      queryClient.invalidateQueries({queryKey:["bestaetigung"]});}; // réponses MA ↔ board Dispo
     const t=setInterval(refresh,15000);                 // filet de sécurité
     const unsub=(window.storage&&window.storage.subscribe)?window.storage.subscribe(refresh):null; // temps réel instantané
     return()=>{clearInterval(t);if(unsub)unsub();};},[]);
 
   const setAntraege=(v)=>{setAntraegeS(v);sSet("state:antraege",v);};
   const setHinweise=(v)=>{setHinweiseS(v);sSet("state:hinweise",v);};
-  const setConf=(v)=>{setConfS(v);sSet("state:conf",v);};
+  const setConf=(v)=>{setConfS(v);sSet("state:conf",v);
+    queryClient.invalidateQueries({queryKey:["bestaetigung"]});}; // P2 : tri-état à jour (Wochenboard/MA)
   const setWaState=(v)=>{setWaStateS(v);sSet("state:wa",v);};
   const setMsgs=(v)=>{setMsgsS(v);sSet("state:msgs",v);};
   const setLohn=(v)=>{setLohnS(v);sSet("state:lohn",v);};
@@ -576,6 +582,7 @@ export default function App({account,onSignOut}={}){
     setQualis(S.qualis||[]);setFuelwk(S.fuelwk||{});setHinweise(S.hinweise||{});setConf(S.conf||{});
     setRechnreg(S.rechnreg||{stand:"",rows:[]});setFin(normFin(S.finanzen||null));
     setDispoProfiles(S.dispoprofiles||{});setDispoMsgs(S.dispomsgs||[]);setShowroom(S.showroom||[]);
+    seedeDemoBestaetigung(d.weeks[d.weeks.length>1?1:0]); // 4 états de Bestätigung visibles
     toast("Demo geladen — alle Rollen & Szenarien aktiv (Rollen-PINs 1111–7777, Master 2026)");};
 
   if(!loaded)return<div className="boot"><style>{css}</style><div className="boot-in"><span className="dot"/>Josan Einsatzplanung lädt …</div></div>;
@@ -1014,7 +1021,7 @@ const WM_AVA=["linear-gradient(135deg,#3C6598,#294B72)","linear-gradient(135deg,
 function wmInitials(n){if(!n)return"–";const p=String(n).trim().split(/\s+/).filter(Boolean);if(!p.length)return"–";return((p[0][0]||"")+(p.length>1?(p[p.length-1][0]||""):(p[0][1]||""))).toUpperCase();}
 function wmAva(n){let h=0;const s=String(n||"");for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return WM_AVA[h%WM_AVA.length];}
 const WM_LABEL={g:"Erfolg",b:"Geplant",a:"Problem",r:"Kritisch",x:"Offen"};
-function WochenboardGrid({week,wi,conf,search,filters,maxH,qualis,arbzg,onOpen,onAddDay,onDelSchicht}){
+function WochenboardGrid({week,wi,conf,bestVon,search,filters,maxH,qualis,arbzg,onOpen,onAddDay,onDelSchicht}){
   if(!week)return null;
   const dayActive=(b,d)=>{const D=b.days[d];return !!(clean(D.uhrzeit)||clean(D.kunde)||clean(D.anr)||clean(b.titles[d]));};
   const span=(b)=>{const a=[];for(let d=0;d<7;d++)if(dayActive(b,d))a.push(d);return a;};
@@ -1033,13 +1040,18 @@ function WochenboardGrid({week,wi,conf,search,filters,maxH,qualis,arbzg,onOpen,o
     if(F.auto&&!tp.some(pd=>isX(pd.auto)&&(clean(pd.gemeldet)||clean(pd.abgerechnet))))return false;
     return true;};
   const card=(b,bi,d)=>{const D=b.days[d];const sp=span(b);
-    const team=b.pers.map(p=>p.perDay[d]).filter(pd=>clean(pd.gemeldet)||clean(pd.abgerechnet)||clean(pd.funktion))
-      .map(pd=>({fn:clean(pd.funktion),nm:clean(pd.gemeldet||pd.abgerechnet),auto:isX(pd.auto)}));
+    // P2 : farbe = tri-état par (Schicht, Person) — règle verte (bestVon),
+    // repli sur l'ancien state:conf (semaine entière) sans le module.
+    const team=b.pers.map((p,pi)=>({pd:p.perDay[d],pi})).filter(({pd})=>clean(pd.gemeldet)||clean(pd.abgerechnet)||clean(pd.funktion))
+      .map(({pd,pi})=>({fn:clean(pd.funktion),nm:clean(pd.gemeldet||pd.abgerechnet),auto:isX(pd.auto),
+        farbe:bestVon?bestVon(bi,d,pi):null}));
     const names=team.map(t=>t.nm).filter(Boolean);const dd=dayDate(week.monday,d);
     const warn=team.some(t=>t.nm&&((qualis?expiredCerts(qualis,t.nm,dd).length:0)||((arbzg&&arbzg[t.nm+"|"+d])||[]).length));
     return{bi,cls:wbStatus(D),title:clean(b.titles[d])||b.titles.find(Boolean)||"—",kunde:clean(D.kunde),anr:clean(D.anr),uhrzeit:clean(D.uhrzeit),warn,
       team,multi:sp.length>=2,from:sp[0],to:sp[sp.length-1],names:names.length,
-      confd:names.filter(n=>conf&&conf[`${week.tag}_${n}`]).length,ln:isX(D.ln),re:isX(D.re),lo:isX(D.lo)};};
+      confd:bestVon?team.filter(t=>t.nm&&t.farbe==="gruen").length
+        :names.filter(n=>conf&&conf[`${week.tag}_${n}`]).length,
+      ln:isX(D.ln),re:isX(D.re),lo:isX(D.lo)};};
   const grid=days.map(({d})=>{const list=[];(week.blocks||[]).forEach((b,bi)=>{if(dayActive(b,d)&&matchCard(b,d))list.push(card(b,bi,d));});return list;});
   const totalMatch=grid.reduce((s,l)=>s+l.length,0);
   const mon=days[0].dt,sun=days[6].dt;const kw=mon?isoWeek(mon):"";
@@ -1066,7 +1078,7 @@ function WochenboardGrid({week,wi,conf,search,filters,maxH,qualis,arbzg,onOpen,o
               <div className="wm-meta">{c.uhrzeit&&<b>{c.uhrzeit}</b>}{c.uhrzeit&&(c.kunde||c.anr)&&<i className="wm-dot"/>}{c.kunde&&<span className="wm-kunde">{c.kunde}</span>}{c.anr&&<span className="wm-anr">{c.anr}</span>}</div>
               {c.team.length>0&&<div className="wm-crew">{c.team.map((t,i)=>(
                 <div key={i} className="wm-crow"><span className="wm-ava" style={{backgroundImage:wmAva(t.nm||t.fn)}}>{wmInitials(t.nm)}</span>
-                  <span className="wm-ci"><b>{t.nm||tt("(offen)")}</b><em>{t.fn||"—"}</em></span>{t.auto&&<span className="wm-car">🚗</span>}</div>))}</div>}
+                  <span className="wm-ci"><b className={t.nm&&t.farbe?"bst-nm-"+t.farbe:""}>{t.nm||tt("(offen)")}</b><em>{t.fn||"—"}</em></span>{t.auto&&<span className="wm-car">🚗</span>}</div>))}</div>}
               <div className="wm-foot">
                 <span className="wm-ticks"><span className={"wm-tick"+(c.ln?" on":"")}>LN</span><span className={"wm-tick"+(c.re?" on":"")}>RE</span><span className={"wm-tick"+(c.lo?" on":"")}>LO</span></span>
                 <span className={"wm-conf"+(c.names&&c.confd===c.names?" done":"")}>{c.names&&c.confd===c.names?"✓ ":""}{c.confd}/{c.names}</span>
@@ -1106,6 +1118,10 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   const maNames=data.stammdaten.mitarbeiter.map(m=>m.name);
   const abs=useMemo(()=>buildAbsences(antraege),[antraege]);
   const arbzg=useMemo(()=>arbzgMap(week),[week]);
+  // P2 : tri-état lecture seule pour le Wochenboard (règle verte —
+  // vert = bestätigt à la version courante ; les heures « bestätigt »
+  // ne comptent QUE le vert ; les totaux computeWeek/Lohn restent inchangés).
+  const best=useBestaetigung(week);
   if(!week)return(<Empty>
     <p style={{marginTop:0,fontWeight:700}}>Noch keine Woche vorhanden.</p>
     <div className="row2" style={{maxWidth:380,margin:"0 auto"}}>
@@ -1115,7 +1131,6 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
 
   const E=weekEinsaetze(week);
   const withE=[...new Set(E.map(e=>e.name))];
-  const confN=withE.filter(n=>conf[`${week.tag}_${n}`]).length;
   const dayCount={};E.forEach(e=>{if(!e.gm)return;const k=e.gm+"|"+e.tag;dayCount[k]=(dayCount[k]||0)+1;});
   const monthH={};allEinsaetze(data).forEach(x=>{if(!x.wirk.zaehlt)return;const dd=dayDate(x.monday,x.tag);
     if(dd&&week.monday&&monthKey(dd)===monthKey(revDate(week.monday)||dd))monthH[x.name]=(monthH[x.name]||0)+x.net;});
@@ -1227,7 +1242,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       <button className="btn-ghost" onClick={()=>window.print()}>{I.print}<span>Drucken</span></button>
       <button className="btn-ghost" onClick={()=>printEinsatzplan(week)}>📄<span>{tt("Plan als PDF")}</span></button>
       <button className="btn-ghost" onClick={()=>exportBaukastenExcel(data,toast)}>📊<span>{tt("Excel (Baukasten)")}</span></button>
-      <div className="conf-pill">✓ {confN}/{withE.length} bestätigt</div>
+      <div className="conf-pill" title={tt("Nur grün bestätigte Schichten zählen in die bestätigten Stunden")}>✓ {best.bilanz.gruen}/{withE.length} {tt("bestätigt")} · {fmtH(best.bilanz.minuten)} h</div>
       <div className="addweek"><input type="date" className="inp" value={newMon} onChange={e=>setNewMon(e.target.value)}/>
         <button className="btn-ghost" disabled={!newMon} onClick={()=>{addWeek(newMon)?toast(tt("Woche angelegt")):toast(tt("Woche existiert schon"),"warn");setNewMon("");}}>{tt("+ Woche")}</button></div>
     </div>
@@ -1259,7 +1274,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         {rech?<> · Rechnungen (A-Nr. der Woche) <b>{euro(rech)}</b> · Saldo <b style={{color:saldo>=0?"#A5DBAA":"#E3A0A0"}}>{euro(saldo)}</b></>
           :<span style={{color:"#8894A2"}}> · noch keine Rechnung zu den A-Nummern dieser Woche</span>}
       </div>);})()}
-    <WochenboardGrid week={week} wi={wi} conf={conf} search={search} filters={filters} maxH={openBi!=null?mosaicH:null} qualis={qualis} arbzg={arbzg} onOpen={openKasten} onAddDay={addForDay} onDelSchicht={delSchicht}/>
+    <WochenboardGrid week={week} wi={wi} conf={conf} bestVon={(bi,d,pi)=>best.farbeVonId(`${week.tag}_${bi}_${d}_${pi}`)} search={search} filters={filters} maxH={openBi!=null?mosaicH:null} qualis={qualis} arbzg={arbzg} onOpen={openKasten} onAddDay={addForDay} onDelSchicht={delSchicht}/>
     <div className="print-title">Einsatzplan · {weekLabel(week)} · Josan-Bahnbetrieb</div>
     <datalist id="k2-manames">{maNames.map(n=><option key={n} value={n}/>)}</datalist>
     {openBi!=null&&<div className="wm-resize no-print" onMouseDown={startResize} onTouchStart={startResize} title={tt("Ziehen, um die Grösse anzupassen")}><span className="wm-resize-grip"/></div>}
@@ -1535,8 +1550,10 @@ function buildMessage(name,week,eins,wi,hinweise,sd){
 function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,toast,msgs,setMsgs,drole}){
   const darfConf=["master","chefin","einsatzleiter"].includes(drole||"");
   const[selName,setSelName]=useState("");
-  const toggleConf=(name)=>{const key=`${week.tag}_${name}`;
-    if(conf[key]){const n={...conf};delete n[key];setConf(n);toast(`Bestätigung von ${name} zurückgenommen`);}
+  const toggleConf=async(name)=>{const key=`${week.tag}_${name}`;
+    if(conf[key]){const n={...conf};delete n[key];
+      await bestaetigungRepository.zuruecknehmen(week.tag,name); // P2 : le tri-état repart à « offen »
+      setConf(n);toast(`Bestätigung von ${name} zurückgenommen`);}
     else{setConf({...conf,[key]:new Date().toISOString()+"|whatsapp"});toast(`${name}: als bestätigt markiert (WhatsApp) ✓`);}};
   const eins=useMemo(()=>weekEinsaetze(week).filter(e=>e.wirk.zaehlt),[week]);
   const names=[...new Set(eins.map(e=>e.name))].sort();
@@ -3571,6 +3588,31 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
     toast(st==="ok"?"Ist-Zeit gespeichert (automatisch bestätigt)":"Ist-Zeit gespeichert — Einsatzleitung prüft");};
   const all=useMemo(()=>week?weekEinsaetze(week):[],[week]);
   const eins=useMemo(()=>all.filter(e=>e.name===name),[all,name]);
+  // P2 : Bestätigung tri-état versionnée — remplace l'ancien bouton
+  // « Wochenplan bestätigen » (state:conf reste la projection semaine :
+  // l'entrée n'existe que si TOUTES les Schichten sont vertes).
+  const best=useBestaetigung(week,name,{onLegacy:(alleGruen)=>{
+    const k=`${week.tag}_${name}`;
+    if(alleGruen&&!conf[k])setConf({...conf,[k]:new Date().toISOString()});
+    else if(!alleGruen&&conf[k]){const n={...conf};delete n[k];setConf(n);}
+  }});
+  const[bstBusy,setBstBusy]=useState(false);
+  const antworte=async(e2,status,grund)=>{setBstBusy(true);
+    try{await best.antworten(e2,status,grund);
+      if(status==="abgelehnt"){const dd2=dayDate(week.monday,e2.tag);
+        setMsgs([...msgs,{id:uid(),maId:me?.id,name,from:"ma",topic:"allgemein",
+          text:`✕ ABGELEHNT · ${e2.baustelle} · ${tt(DAYS[e2.tag])}${dd2?" "+dateLabel(dd2):""}${grund?": "+grund:""}`,
+          ts:new Date().toISOString(),rd:false,rm:true}]);}
+      toast(status==="bestaetigt"?tt("Schicht bestätigt ✓")
+        :status==="abgelehnt"?tt("Schicht abgelehnt — Einsatzleitung ist informiert")
+        :tt("Als unsicher gespeichert"));}
+    catch(err){toast(err.message,"err");}
+    setBstBusy(false);};
+  const wocheOk=async()=>{setBstBusy(true);
+    try{const n=await best.wocheBestaetigen();
+      if(n)toast(tt("Alle offenen Schichten bestätigt ✓"));}
+    catch(err){toast(err.message,"err");}
+    setBstBusy(false);};
   const[open,setOpen]=useState({});
   const[prob,setProb]=useState(null);const[ptxt,setPtxt]=useState("");
   const sendProblem=()=>{const t=clean(ptxt);if(!t||!me||!prob)return;
@@ -3610,6 +3652,7 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
         <span className="fs-l">🌿 {tt("Freie Tage:")}</span>
         {freie.map(x=>(<span key={x.d} className="fs-day">{tt(DAYS_S[x.d])} {x.dd?String(x.dd.getDate()).padStart(2,"0")+"."+(x.dd.getMonth()+1)+".":""}</span>))}
       </div>):null;})()}
+    {week&&<GanzeWocheLeiste anzahl={best.offene.length} busy={bstBusy} onAlle={wocheOk}/>}
     <div className="mdays">
       {week?DAYS.map((day,d)=>{const list=eins.filter(e=>e.tag===d);
         const dd=dayDate(week.monday,d);const isToday=dd&&dd.toDateString()===now.toDateString();
@@ -3622,7 +3665,8 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
           {list.map(e=>{const hw=hinweise[`${wi}_${e.block}`];const ok=key+"_"+e.id;
             const kollegen=[...new Set(all.filter(x=>x.block===e.block&&x.tag===d&&x.name!==name).map(x=>x.name))];
             const sak=sakraOf(week,e.block,d,data.stammdaten,all);
-            return(<div key={e.id} className={"mcard"+(!e.wirk.zaehlt?" storno":"")}>
+            const bst=best.statusVon(e);
+            return(<div key={e.id} className={"mcard"+(!e.wirk.zaehlt?" storno":"")+(e.wirk.zaehlt&&bst.st==="geaendert"?" bst-geaendert":e.wirk.zaehlt&&bst.st==="abgelehnt"?" bst-abgelehnt":"")}>
               <div className="mc-t"><b>{e.baustelle}</b><span className="mc-time">{e.uhrzeit}</span>
                 {e.wirk.label&&<span className={"wchip "+(e.status==="Ausfallschicht bezahlt"?"amber":"red")}>{tt(e.wirk.label)}</span>}</div>
               <div className="mc-r"><span className="tagfn">{e.funktion}</span><span className="mc-k">{e.kunde}{e.anr?` · ${e.anr}`:""}</span></div>
@@ -3634,6 +3678,7 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
               {kollegen.length>0&&<div className="mc-kollegen">👥 Mit: {kollegen.join(", ")}</div>}
               {hw&&<div className="mc-hinweis">⚑ {hw}</div>}
               {e.kritisch&&<div className="ma-warn">Einsatz als KRITISCH markiert — besondere Vorsicht.</div>}
+              <SchichtBestaetigung e={e} status={bst} busy={bstBusy} onAntwort={antworte}/>
               <div className="mc-actions no-print">
                 {e.tp&&<a className="linkbtn" href={"https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(e.tp)} target="_blank" rel="noreferrer">🗺 Route</a>}
                 {(()=>{const t=(e.ap||"").replace(/[^0-9+]/g,"");return t.length>=8?<a className="linkbtn" href={"tel:"+t}>📞 Ansprechpartner</a>:null;})()}
@@ -3691,10 +3736,13 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
         </div>);}):<Empty>Noch keine Wochen geplant.</Empty>}
       {week&&!eins.length&&!DAYS.some((_,d)=>isAbsent(abs,name,dayDate(week.monday,d)))&&<Empty>Diese Woche hast du keine Einsätze — genieß die freie Zeit. 🌿</Empty>}
     </div>
-    <div className="cbar">{week&&(conf[key]
-      ?<div className="cok">{tt("✓ Plan bestätigt · danke")}</div>
-      :<button className="cbtn" disabled={!eins.length} onClick={()=>{setConf({...conf,[key]:new Date().toISOString()});toast(tt("Plan bestätigt"));}}>
-        {eins.length?tt("Wochenplan bestätigen"):tt("Diese Woche keine Einsätze")}</button>)}</div>
+    <div className="cbar">{week&&(()=>{  /* P2 : barre récap du tri-état (l'action passe par le repository) */
+      if(!eins.some(e=>e.wirk.zaehlt))return<button className="cbtn" disabled>{tt("Diese Woche keine Einsätze")}</button>;
+      if(best.alleGruen)return<div className="cok">{tt("✓ Plan bestätigt · danke")}</div>;
+      if(best.offene.length)return<button className="cbtn" disabled={bstBusy} onClick={wocheOk}>{tt("Wochenplan bestätigen")} ({best.offene.length})</button>;
+      if(best.geaenderte.length)return<div className="cbar-hint">⚠ {tt("Geänderte Schichten bitte neu bestätigen")}</div>;
+      return<div className="cbar-hint rot">✕ {best.abgelehnte.length} {tt("abgelehnt")} — {tt("Einsatzleitung ist informiert")}</div>;})()}
+    </div>
     <div className="notfall no-print">
       <b>🚨 {tt("Notfall")}</b>
       <a href="tel:112" className="btn-wa" style={{background:C.red}}>112</a>

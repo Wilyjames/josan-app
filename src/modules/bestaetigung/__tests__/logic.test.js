@@ -1,0 +1,199 @@
+// Tests du module bestaetigung (P2) : mapping des statuts tri-état,
+// rétrocompatibilité de l'ancien format state:conf, détection de
+// changement de version (règle verte), projections & bilans.
+import { describe, it, expect } from "vitest";
+import { emptyBlock, weekEinsaetze, packWeek, unpackWeek } from "../../../lib/woche.js";
+import { netMinutes } from "../../../lib/lohn.js";
+import {
+  sKey, wKey, schnappschuss, fingerprint, fingerprintVon, vergleicheSchnappschuss,
+  leseLegacyConf, statusFuer, wochenStatus, farbeFuer,
+  legacyProjektion, offeneVon, geaenderteVon, abgelehnteVon, wochenBilanz,
+} from "../logic.js";
+
+const mkPers = () => ({ perDay: Array(7).fill(null).map(() => ({ funktion: "", gemeldet: "", abgerechnet: "", auto: "" })) });
+
+/** Semaine de test : 2 blocs, 3 MA — Anna 2 Einsätze, Ben 1, Cem 1 storniert. */
+function mkWeek() {
+  const b1 = emptyBlock();
+  b1.titles[0] = "Kaiserslautern Hbf";
+  b1.days[0] = { ...b1.days[0], uhrzeit: "07:00-19:00", kunde: "InfraGo", tp: "Gleis 1" };
+  b1.days[1] = { ...b1.days[1], uhrzeit: "07:00-17:00", kunde: "InfraGo" };
+  b1.pers = [mkPers(), mkPers()];
+  b1.pers[0].perDay[0] = { funktion: "100 SiPO", gemeldet: "Anna", abgerechnet: "", auto: "X" };
+  b1.pers[0].perDay[1] = { funktion: "100 SiPO", gemeldet: "Anna", abgerechnet: "", auto: "" };
+  b1.pers[1].perDay[0] = { funktion: "150 SA", gemeldet: "Ben", abgerechnet: "", auto: "" };
+  const b2 = emptyBlock();
+  b2.titles[2] = "Homburg";
+  b2.days[2] = { ...b2.days[2], uhrzeit: "08:00-16:00", kunde: "Fwd", status: "Storniert" };
+  b2.pers = [mkPers()];
+  b2.pers[0].perDay[2] = { funktion: "200 ARB", gemeldet: "Cem", abgerechnet: "", auto: "" };
+  return { tag: "13.07-19.07.26", monday: new Date(2026, 6, 13).toISOString(), blocks: [b1, b2] };
+}
+const eVon = (week, name, tag) => weekEinsaetze(week).find((e) => e.name === name && e.tag === tag);
+
+describe("clés & fingerprint (version KV)", () => {
+  it("sKey identifie le Schicht comme e.id (block/tag/pers)", () => {
+    const w = mkWeek();
+    const e = eVon(w, "Anna", 0);
+    expect(e.id).toBe(`${w.tag}_0_0_0`);
+    expect(sKey(e)).toBe("b0:t0:p0");
+    expect(wKey(w.tag, "Anna")).toBe(`${w.tag}_Anna`);
+  });
+  it("le fingerprint couvre date, heure et lieu — stable si rien ne change", () => {
+    const w = mkWeek();
+    const e = eVon(w, "Anna", 0);
+    const snap = schnappschuss(e, w.monday);
+    expect(snap).toEqual({ d: "2026-07-13", u: "07:00-19:00", b: "Kaiserslautern Hbf", t: "Gleis 1" });
+    expect(fingerprintVon(e, w.monday)).toBe(fingerprint(snap));
+  });
+  it("vergleicheSchnappschuss liste ce qui a changé (Datum/Uhrzeit/Ort)", () => {
+    const alt = { d: "2026-07-13", u: "06:00-14:00", b: "KL Hbf", t: "" };
+    const neu = { d: "2026-07-14", u: "07:00-19:00", b: "KL Hbf", t: "" };
+    expect(vergleicheSchnappschuss(alt, neu).map((a) => a.feld)).toEqual(["Datum", "Uhrzeit"]);
+    expect(vergleicheSchnappschuss({ ...alt, u: neu.u, d: neu.d, t: "Tor 3" }, neu))
+      .toEqual([{ feld: "Treffpunkt", alt: "Tor 3", neu: "" }]);
+  });
+});
+
+describe("rétrocompat — l'ancien format state:conf reste lisible", () => {
+  it("chaîne v1 « iso » et « iso|whatsapp » → bestätigt sans version", () => {
+    expect(leseLegacyConf("2026-07-16T10:00:00Z")).toMatchObject({ st: "bestaetigt", ts: "2026-07-16T10:00:00Z", v: null, quelle: "app" });
+    expect(leseLegacyConf("2026-07-16T10:00:00Z|whatsapp").quelle).toBe("whatsapp");
+    expect(leseLegacyConf(undefined)).toBeNull();
+  });
+  it("une entrée v1 seule rend TOUS les Einsätze du MA verts, sans détection de changement (comportement v1 exact)", () => {
+    const w = mkWeek();
+    const map = wochenStatus(w, { [`${w.tag}_Anna`]: "2026-07-16T10:00:00Z" }, {});
+    expect(map.get(`${w.tag}_0_0_0`).st).toBe("bestaetigt");
+    expect(map.get(`${w.tag}_0_1_0`).st).toBe("bestaetigt");
+    // même après modification du plan : pas de snapshot v1 → pas de « geändert »
+    w.blocks[0].days[0].uhrzeit = "09:00-17:00";
+    const map2 = wochenStatus(w, { [`${w.tag}_Anna`]: "2026-07-16T10:00:00Z" }, {});
+    expect(map2.get(`${w.tag}_0_0_0`).st).toBe("bestaetigt");
+  });
+});
+
+describe("statusFuer — fusion v1 + tri-état, l'horodatage le plus récent fait foi", () => {
+  const w = mkWeek();
+  const e = eVon(w, "Anna", 0);
+  const eintragBest = () => ({ st: "bestaetigt", ts: "2026-07-16T12:00:00Z", quelle: "app",
+    v: fingerprintVon(e, w.monday), snap: schnappschuss(e, w.monday) });
+
+  it("bestätigt à la version courante → bestätigt (vert)", () => {
+    expect(statusFuer(e, w.monday, undefined, eintragBest()).st).toBe("bestaetigt");
+  });
+  it("abgelehnt (avec motif) et pendeln passent tels quels", () => {
+    expect(statusFuer(e, w.monday, undefined, { st: "abgelehnt", ts: "2026-07-16T12:00:00Z", grund: "krank" }))
+      .toMatchObject({ st: "abgelehnt", grund: "krank" });
+    expect(statusFuer(e, w.monday, undefined, { st: "pendeln", ts: "2026-07-16T12:00:00Z" }).st).toBe("pendeln");
+  });
+  it("aucune entrée → offen", () => {
+    expect(statusFuer(e, w.monday, undefined, null).st).toBe("offen");
+  });
+  it("marquage v1 (dispo/WhatsApp) PLUS RÉCENT qu'un refus → bestätigt", () => {
+    const st = statusFuer(e, w.monday, "2026-07-16T15:00:00Z|whatsapp",
+      { st: "abgelehnt", ts: "2026-07-16T12:00:00Z" });
+    expect(st).toMatchObject({ st: "bestaetigt", quelle: "whatsapp" });
+  });
+  it("refus PLUS RÉCENT que le marquage v1 → abgelehnt", () => {
+    const st = statusFuer(e, w.monday, "2026-07-16T10:00:00Z",
+      { st: "abgelehnt", ts: "2026-07-16T12:00:00Z", grund: "Termin" });
+    expect(st.st).toBe("abgelehnt");
+  });
+});
+
+describe("détection de changement de version (règle verte)", () => {
+  it("Uhrzeit modifiée après confirmation → geaendert + liste des changements", () => {
+    const w = mkWeek();
+    const e = eVon(w, "Anna", 0);
+    const eintrag = { st: "bestaetigt", ts: "2026-07-16T12:00:00Z",
+      v: fingerprintVon(e, w.monday), snap: schnappschuss(e, w.monday) };
+    w.blocks[0].days[0].uhrzeit = "22:00-06:00";
+    const e2 = eVon(w, "Anna", 0);
+    const st = statusFuer(e2, w.monday, undefined, eintrag);
+    expect(st.st).toBe("geaendert");
+    expect(st.aenderungen).toEqual([{ feld: "Uhrzeit", alt: "07:00-19:00", neu: "22:00-06:00" }]);
+    expect(farbeFuer(st.st)).toBe("orange");
+  });
+  it("backend tables : bestaetigte_version ≠ version courante → geaendert", () => {
+    const w = mkWeek();
+    const e = eVon(w, "Ben", 0);
+    const st = statusFuer(e, w.monday, undefined,
+      { st: "bestaetigt", ts: "2026-07-16T12:00:00Z", v: 2, aktuelleVersion: 3 });
+    expect(st.st).toBe("geaendert");
+  });
+  it("couleurs : vert seulement bestätigt@courant ; pendeln/geaendert orange ; abgelehnt/offen rouge", () => {
+    expect(farbeFuer("bestaetigt")).toBe("gruen");
+    expect(farbeFuer("pendeln")).toBe("orange");
+    expect(farbeFuer("geaendert")).toBe("orange");
+    expect(farbeFuer("abgelehnt")).toBe("rot");
+    expect(farbeFuer("offen")).toBe("rot");
+  });
+});
+
+describe("projections & bilans", () => {
+  const conf2Fuer = (w, name, st) => {
+    const schichten = {};
+    for (const e of weekEinsaetze(w)) {
+      if (e.name !== name || !e.wirk.zaehlt) continue;
+      schichten[sKey(e)] = { st, ts: "2026-07-16T12:00:00Z",
+        ...(st === "bestaetigt" ? { v: fingerprintVon(e, w.monday), snap: schnappschuss(e, w.monday) } : {}) };
+    }
+    return { ts: "2026-07-16T12:00:00Z", schichten };
+  };
+
+  it("legacyProjektion : entrée state:conf ⟺ TOUTES les Schichten vertes", () => {
+    const w = mkWeek();
+    const c2 = { [`${w.tag}_Anna`]: conf2Fuer(w, "Anna", "bestaetigt") };
+    expect(legacyProjektion(w, "Anna", wochenStatus(w, {}, c2))).toBe(true);
+    // une des deux repasse pendeln → plus de projection
+    c2[`${w.tag}_Anna`].schichten["b0:t1:p0"] = { st: "pendeln", ts: "2026-07-16T13:00:00Z" };
+    expect(legacyProjektion(w, "Anna", wochenStatus(w, {}, c2))).toBe(false);
+  });
+  it("les Einsätze storniert sont hors périmètre (pas de Bestätigung, pas de projection)", () => {
+    const w = mkWeek();
+    const map = wochenStatus(w, {}, {});
+    expect(map.has(`${w.tag}_1_2_0`)).toBe(false);      // Cem, storniert
+    expect(legacyProjektion(w, "Cem", map)).toBe(false); // rien à confirmer → pas d'entrée
+  });
+  it("offene/geaenderte/abgelehnte listent par statut", () => {
+    const w = mkWeek();
+    const c2 = { [`${w.tag}_Anna`]: conf2Fuer(w, "Anna", "bestaetigt") };
+    w.blocks[0].days[0].uhrzeit = "09:00-17:00"; // Anna tag 0 → geaendert
+    const map = wochenStatus(w, {}, c2);
+    expect(geaenderteVon(w, "Anna", map).map((e) => e.tag)).toEqual([0]);
+    expect(offeneVon(w, "Ben", map)).toHaveLength(1);
+    expect(abgelehnteVon(w, "Ben", map)).toHaveLength(0);
+  });
+  it("wochenBilanz : les heures bestätigt ne comptent QUE le vert (computeWeek/Lohn inchangés à côté)", () => {
+    const w = mkWeek();
+    const c2 = { [`${w.tag}_Anna`]: conf2Fuer(w, "Anna", "bestaetigt") };
+    const b = wochenBilanz(w, wochenStatus(w, {}, c2));
+    // Anna verte sur ses 2 Einsätze ; Ben offen → ses minutes ne comptent pas
+    const erwartet = netMinutes("07:00", "19:00") + netMinutes("07:00", "17:00");
+    expect(b).toEqual({ gruen: 1, gesamt: 2, minuten: erwartet });
+  });
+});
+
+describe("Excel round-trip — les statuts vivent HORS de la semaine", () => {
+  it("pack/unpack ne change pas les fingerprints : statuts stables après export/import à l'identique", () => {
+    const w = mkWeek();
+    const e = eVon(w, "Anna", 0);
+    const eintrag = { st: "bestaetigt", ts: "2026-07-16T12:00:00Z",
+      v: fingerprintVon(e, w.monday), snap: schnappschuss(e, w.monday) };
+    const w2 = unpackWeek(packWeek(w)); // aller-retour Excel/KV
+    const e2 = eVon(w2, "Anna", 0);
+    expect(fingerprintVon(e2, w2.monday)).toBe(eintrag.v);
+    expect(statusFuer(e2, w2.monday, undefined, eintrag).st).toBe("bestaetigt");
+  });
+  it("un ré-import qui CHANGE la Schicht fait retomber le vert en geaendert", () => {
+    const w = mkWeek();
+    const e = eVon(w, "Anna", 0);
+    const eintrag = { st: "bestaetigt", ts: "2026-07-16T12:00:00Z",
+      v: fingerprintVon(e, w.monday), snap: schnappschuss(e, w.monday) };
+    const p = packWeek(w);
+    p.blocks[0].d[0][0] = "06:00-18:00"; // uhrzeit modifiée dans l'import
+    const w2 = unpackWeek(p);
+    expect(statusFuer(eVon(w2, "Anna", 0), w2.monday, undefined, eintrag).st).toBe("geaendert");
+  });
+});

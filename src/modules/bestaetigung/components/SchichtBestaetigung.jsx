@@ -1,0 +1,72 @@
+// ============================================================
+//  SchichtBestaetigung — bloc tri-état d'une carte Schicht (vue MA,
+//  mobile-first). Statut + Bestätigen / Ablehnen (motif optionnel,
+//  « Noch unsicher » = pendeln) ; bandeau « Geändert — bitte neu
+//  bestätigen » listant ce qui a changé (Datum / Uhrzeit / Ort).
+// ============================================================
+import { useState } from "react";
+import { tt } from "../../../i18n.js";
+import { farbeFuer } from "../logic.js";
+
+const LABEL = {
+  bestaetigt: ["✓", "bestätigt"],
+  abgelehnt: ["✕", "abgelehnt"],
+  pendeln: ["⏳", "unsicher"],
+  geaendert: ["⚠", "neu zu bestätigen"],
+  offen: ["·", "offen"],
+};
+
+export default function SchichtBestaetigung({ e, status, onAntwort, busy }) {
+  const [ablehnenOffen, setAblehnenOffen] = useState(false);
+  const [grund, setGrund] = useState("");
+  if (!e || !e.wirk || !e.wirk.zaehlt) return null; // storniert/ausgefallen : rien à bestätigen
+  const st = (status && status.st) || "offen";
+  const farbe = farbeFuer(st);
+
+  const sende = (s, g) => {
+    setAblehnenOffen(false); setGrund("");
+    onAntwort(e, s, g || null);
+  };
+
+  return (
+    <div className="bst no-print">
+      {st === "geaendert" && (
+        <div className="bst-band">
+          <b>⚠ {tt("Geändert — bitte neu bestätigen")}</b>
+          {(status.aenderungen || []).map((a, i) => (
+            <span key={i} className="bst-diff">
+              {tt(a.feld)}: <s>{a.alt || "—"}</s> → <b>{a.neu || "—"}</b>
+            </span>
+          ))}
+        </div>
+      )}
+      <div className="bst-row">
+        <span className={"bst-pill " + farbe}>{(LABEL[st] || LABEL.offen)[0]} {tt((LABEL[st] || LABEL.offen)[1])}</span>
+        {st === "abgelehnt" && status.grund && <span className="bst-grund">„{status.grund}“</span>}
+        {st !== "bestaetigt" && (
+          <button className="bst-ok" disabled={busy}
+            onClick={() => sende("bestaetigt")}>
+            ✓ {tt(st === "geaendert" ? "Neu bestätigen" : "Bestätigen")}
+          </button>
+        )}
+        {st !== "abgelehnt" && (
+          <button className="bst-nein" disabled={busy}
+            onClick={() => setAblehnenOffen((v) => !v)}>
+            ✕ {tt("Ablehnen")}
+          </button>
+        )}
+      </div>
+      {ablehnenOffen && (
+        <div className="bst-form">
+          <input className="inp" value={grund} maxLength={140}
+            placeholder={tt("Grund (optional)")}
+            onChange={(ev) => setGrund(ev.target.value)} />
+          <button className="bst-nein solid" disabled={busy}
+            onClick={() => sende("abgelehnt", grund.trim())}>✕ {tt("Ablehnen")}</button>
+          <button className="bst-later" disabled={busy}
+            onClick={() => sende("pendeln")}>⏳ {tt("Noch unsicher")}</button>
+        </div>
+      )}
+    </div>
+  );
+}
