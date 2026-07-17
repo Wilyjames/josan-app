@@ -4,7 +4,7 @@
 //  (kritisch=rouge, wichtig=ambre, info=neutre), accusé de lecture
 //  obligatoire pour kritisch, filtre Tag/Woche/Monat, i18n via tt().
 // ============================================================
-import React, { useState } from "react";
+import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { gruppiere, filterePeriode, relZeit, relFrist, istOffen } from "../logic.js";
 

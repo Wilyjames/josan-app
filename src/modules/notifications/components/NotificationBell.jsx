@@ -7,7 +7,7 @@
 //  l'élément concerné (n.ziel = { view, wi } côté Dispo legacy,
 //  { tab } côté MA, { route } quand le module v2 existera).
 // ============================================================
-import React, { useState } from "react";
+import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { useNotifications } from "../hooks.js";
 import { zaehleUngelesen } from "../logic.js";
