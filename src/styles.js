@@ -371,6 +371,8 @@ td.r,th.r{white-space:nowrap}
 .k2-team td.c{text-align:center;width:46px}
 .k2-in.cell{width:100%}
 .k2-team td .wchip{margin-left:6px}
+.k2-subh{display:flex;align-items:center;gap:7px;margin:15px 0 8px;font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:${C.slate};font-weight:800}
+.k2-mat{min-width:460px}
 .k2-foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:11px 16px;background:${C.lineSoft};border-top:1px solid ${C.line}}
 .k2-chk{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;color:${C.body};background:#fff;border:1px solid ${C.line};padding:5px 10px;border-radius:20px;cursor:pointer}
 .k2-chk.kr.on{color:${C.red};border-color:${C.red}}

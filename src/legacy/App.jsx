@@ -125,14 +125,15 @@ function demoData(){
     Object.entries(acts).forEach(([d,cfg])=>{d=+d;b.titles[d]=name;
       Object.assign(b.days[d],{uhrzeit:cfg.u,kunde:cfg.k||"",anr:cfg.a||"",ln:cfg.ln||"",status:cfg.st||"",kritisch:cfg.kr||"",tp:cfg.tp||"",ap:cfg.ap||""});
       (cfg.p||[]).forEach(([fn,who,auto])=>{const row={perDay:Array(7).fill(null).map(()=>({funktion:"",gemeldet:"",abgerechnet:"",auto:""}))};
-        row.perDay[d]={funktion:fn,gemeldet:who,abgerechnet:"",auto:auto?"X":""};b.pers.push(row);});});return b;};
+        row.perDay[d]={funktion:fn,gemeldet:who,abgerechnet:"",auto:auto?"X":""};b.pers.push(row);});
+      (cfg.m||[]).forEach(([nm,mg,st,so])=>b.mat.push({tag:d,name:nm,menge:mg||"",status:st||"",standort:so||""}));});return b;};
   const w1={tag:weekTagFor(monday),monday:monday.toISOString(),blocks:[
     B("Kaiserslautern Hbf",{
-      0:{u:"07:00-19:00",k:"InfraGo",a:"A-2291",ln:"X",st:"Erfolgreich",tp:"Parkplatz Gleis 1, KL Hbf",ap:"Hr. Weber · 0170 5551212",p:[["100 SiPO","Daniel Hebinger",1],["150 SA","Franck Nami"]]},
-      1:{u:"07:00-17:00",k:"InfraGo",a:"A-2291",st:"Erfolgreich",p:[["100 SiPO","Daniel Hebinger",1],["150 SA","Franck Nami"]]},
+      0:{u:"07:00-19:00",k:"InfraGo",a:"A-2291",ln:"X",st:"Erfolgreich",tp:"Parkplatz Gleis 1, KL Hbf",ap:"Hr. Weber · 0170 5551212",p:[["100 SiPO","Daniel Hebinger",1],["150 SA","Franck Nami"]],m:[["ATWS","1","auf Baustelle","Baustelle Gleis 1"],["Warnweste","4","auf Baustelle","LKW"]]},
+      1:{u:"07:00-17:00",k:"InfraGo",a:"A-2291",st:"Erfolgreich",p:[["100 SiPO","Daniel Hebinger",1],["150 SA","Franck Nami"]],m:[["ATWS","1","auf Baustelle","Baustelle Gleis 1"],["Handlampe","2","bei Mitarbeiter","Daniel Hebinger"]]},
       2:{u:"08:00-16:00",k:"InfraGo",a:"A-2291",p:[["325 BÜP","Daniel Hebinger",1]]}},"Hauptbahnhof Kaiserslautern"),
     B("Mannheim Rbf",{
-      1:{u:"06:00-16:00",k:"DB Netz",a:"A-2301",tp:"Gleis 7, Rangierbahnhof",p:[["300 SAS","Teddy Noumsi",1],["200 ARB","Mesut Akbas"]]},
+      1:{u:"06:00-16:00",k:"DB Netz",a:"A-2301",tp:"Gleis 7, Rangierbahnhof",p:[["300 SAS","Teddy Noumsi",1],["200 ARB","Mesut Akbas"]],m:[["Rottenwarngerät","1","im Lager","Lager Rodgau"],["Absperrbake","6","auf Baustelle","Gleis 7"]]},
       2:{u:"06:00-16:00",k:"DB Netz",a:"A-2301",p:[["300 SAS","Teddy Noumsi",1],["200 ARB","Mesut Akbas"]]},
       3:{u:"06:00-14:00",k:"DB Netz",a:"A-2301",p:[["300 SAS","Teddy Noumsi",1]]}},"Mannheim Hauptbahnhof"),
     B("Karlsruhe Gbf",{
@@ -1131,6 +1132,10 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   const maNames=data.stammdaten.mitarbeiter.map(m=>m.name);
   const abs=useMemo(()=>buildAbsences(antraege),[antraege]);
   const arbzg=useMemo(()=>arbzgMap(week),[week]);
+  // Material-Katalog: die bereits in allen Wochen verwendeten Material-Namen
+  // (einzige Quelle — es gibt keinen statischen Katalog; Stammdaten/Demo liefern
+  // keine Liste). Der Einsatzleiter tippt frei; jede Eingabe wächst in den Katalog.
+  const matCatalog=useMemo(()=>[...new Set((data.weeks||[]).flatMap(w=>(w.blocks||[]).flatMap(b=>(b.mat||[]).map(m=>clean(m.name)))).filter(Boolean))].sort((a,b)=>a.localeCompare(b)),[data.weeks]);
   // P2 : tri-état lecture seule pour le Wochenboard (règle verte —
   // vert = bestätigt à la version courante ; les heures « bestätigt »
   // ne comptent QUE le vert ; les totaux computeWeek/Lohn restent inchangés).
@@ -1187,6 +1192,10 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   const setP=(bi,pi,d,f,v)=>(f==="auto"?mutAuto:mut)(w=>{w.blocks[bi].pers[pi].perDay[d][f]=v;});
   const delP=(bi,pi,d)=>mut(w=>{const b=w.blocks[bi];Object.assign(b.pers[pi].perDay[d],{funktion:"",gemeldet:"",abgerechnet:"",auto:""});
     if(!b.pers[pi].perDay.some(x=>x.gemeldet||x.abgerechnet))b.pers.splice(pi,1);});
+  // Material je Tag — dieselben Daten wie MaterialView (b.mat, tag = der Tag).
+  const addMat=(bi,d)=>mut(w=>{w.blocks[bi].mat.push({tag:d,name:"",menge:"",status:"",standort:""});});
+  const setMat=(bi,mi,f,v)=>mut(w=>{w.blocks[bi].mat[mi][f]=v;});
+  const delMat=(bi,mi)=>mut(w=>{w.blocks[bi].mat.splice(mi,1);});
   const renderKasten=(b,bi)=>{
     const hk=`${wi}_${bi}`;const title=b.titles.find(Boolean)||"";
     const act=[];for(let d=0;d<7;d++){const D=b.days[d];if(D.uhrzeit||D.kunde||D.anr)act.push(d);}
@@ -1241,6 +1250,19 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                 <td className="c">{!nurLesen&&<button className="edp-del" onClick={()=>delP(bi,pi,d)}>×</button>}</td></tr>);})}
             </tbody></table>
             {!nurLesen&&<button className="btn-addp" onClick={()=>addP(bi,d)}>+ {tt("Mitarbeiter")}</button>}</div>
+          <div className="k2-subh">🧰 <span>{tt("Material")}</span></div>
+          {(()=>{const rows=b.mat.map((m,mi)=>({m,mi})).filter(({m})=>(+(m.tag??0))===d);
+            return rows.length?(<div className="k2-teamwrap"><table className="k2-team k2-mat"><thead><tr>
+              <th>{tt("Material")}</th><th>{tt("Menge")}</th><th>{tt("Status")}</th><th>{tt("Standort")}</th><th className="c"/></tr></thead>
+              <tbody>{rows.map(({m,mi})=>(<tr key={mi}>
+                <td><input list="k2-matnames" className="k2-in cell" value={m.name||""} placeholder={tt("Material")} onChange={e=>setMat(bi,mi,"name",e.target.value)}/></td>
+                <td><input className="k2-in cell mat-mg" value={m.menge??""} placeholder={tt("Mg.")} onChange={e=>setMat(bi,mi,"menge",e.target.value)}/></td>
+                <td><select className="k2-in cell" value={m.status||""} onChange={e=>setMat(bi,mi,"status",e.target.value)}>
+                  {[...new Set([m.status||"",...MAT_STATUS])].map(s=><option key={s} value={s}>{s||"— Status —"}</option>)}</select></td>
+                <td><input className="k2-in cell" value={m.standort||""} placeholder={tt("Standort")} onChange={e=>setMat(bi,mi,"standort",e.target.value)}/></td>
+                <td className="c">{!nurLesen&&<button className="edp-del" title={tt("Position löschen")} onClick={()=>delMat(bi,mi)}>×</button>}</td></tr>))}
+              </tbody></table></div>):null;})()}
+          {!nurLesen&&<button className="btn-addp" onClick={()=>addMat(bi,d)}>+ {tt("Material")}</button>}
           <div className="k2-foot">
             <select className="k2-in st-sel" value={D.status} onChange={e=>setDay(bi,d,"status",e.target.value)}>
               {[...new Set([D.status||"",...STATUS])].map(s=><option key={s} value={s}>{s||"— Status —"}</option>)}</select>
@@ -1297,6 +1319,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     <WochenboardGrid week={week} wi={wi} conf={conf} bestVon={(bi,d,pi)=>best.farbeVonId(`${week.tag}_${bi}_${d}_${pi}`)} search={search} filters={filters} maxH={openBi!=null?mosaicH:null} qualis={qualis} arbzg={arbzg} onOpen={openKasten} onAddDay={nurLesen?null:addForDay} onDelSchicht={nurLesen?null:delSchicht}/>
     <div className="print-title">Einsatzplan · {weekLabel(week)} · Josan-Bahnbetrieb</div>
     <datalist id="k2-manames">{maNames.map(n=><option key={n} value={n}/>)}</datalist>
+    <datalist id="k2-matnames">{matCatalog.map(n=><option key={n} value={n}/>)}</datalist>
     {openBi!=null&&<div className="wm-resize no-print" onMouseDown={startResize} onTouchStart={startResize} title={tt("Ziehen, um die Grösse anzupassen")}><span className="wm-resize-grip"/></div>}
     {openBi!=null&&week.blocks[openBi]&&<div className="k2-detail" id="k2-detail">{renderKasten(week.blocks[openBi],openBi)}</div>}
     {!week.blocks.length&&<Empty>Noch keine Baustelle — oben „+ Baustelle".</Empty>}
