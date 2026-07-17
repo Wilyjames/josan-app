@@ -70,6 +70,41 @@ export const rechnungRepository = {
     return { zuordnung: neu };
   },
 
+  /** Refus explicite d'un Vorschlag auto (Wortlaut : « le ln manager doit
+   *  pouvoir refuser »). N'attribue RIEN (ni rechnr ni RE) : marque le Vorschlag
+   *  `abgelehnt` avec sa trace (abgelehnt_am/von) + un event_log. Le Vorschlag
+   *  refusé peut être ré-attribué manuellement ou re-proposé plus tard. */
+  async ablehnen({ key, nr, betrag, akteur, baustelle }) {
+    const z = await sGet(RECHNUNG_ZUORDNUNG_KEY, {});
+    const ts = new Date().toISOString();
+    const rec = {
+      nr: nr || "", betrag: betrag == null ? null : betrag,
+      bestaetigt: false, abgelehnt: true,
+      abgelehnt_von: akteur || "LN-Management", abgelehnt_am: ts,
+      von: akteur || "LN-Management", ts,
+    };
+    const neu = { ...(z || {}), [key]: rec };
+    await sSet(RECHNUNG_ZUORDNUNG_KEY, neu);
+    await logEreignis({ aktion: "rechnung_vorschlag_abgelehnt", akteur, ref: key,
+      details: { baustelle, nr, betrag } });
+    invalidate();
+    return { zuordnung: neu, rec };
+  },
+
+  /** Re-proposition d'un Vorschlag refusé (retire la trace abgelehnt → l'entrée
+   *  redevient un Vorschlag auto). Ne touche pas au rechnr (l'entrée refusée n'en
+   *  a aucun). Le hook n'a rien à écrire côté semaine. */
+  async vorschlagWiederherstellen({ key, akteur, baustelle }) {
+    const z = await sGet(RECHNUNG_ZUORDNUNG_KEY, {});
+    const neu = { ...(z || {}) };
+    delete neu[key];
+    await sSet(RECHNUNG_ZUORDNUNG_KEY, neu);
+    await logEreignis({ aktion: "rechnung_vorschlag_wiederhergestellt", akteur, ref: key,
+      details: { baustelle } });
+    invalidate();
+    return { zuordnung: neu };
+  },
+
   /** Annulation d'une Zuordnung (le hook retire rechnr + RE en parallèle). */
   async aufheben({ key, akteur, baustelle }) {
     const z = await sGet(RECHNUNG_ZUORDNUNG_KEY, {});

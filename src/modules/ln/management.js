@@ -491,6 +491,8 @@ export const VERLAUF_LABEL = {
   rechnung_manuell_zugeordnet:  { label: "Rechnung manuell zugeordnet", ic: "€", farbe: "blue" },
   rechnung_zeitraum_zugeordnet: { label: "Rechnung per Leistungszeitraum zugeordnet", ic: "€", farbe: "green" },
   rechnung_zuordnung_aufgehoben:{ label: "Rechnungs-Zuordnung aufgehoben", ic: "€", farbe: "amber" },
+  rechnung_vorschlag_abgelehnt: { label: "Rechnungs-Vorschlag abgelehnt", ic: "€", farbe: "slate" },
+  rechnung_vorschlag_wiederhergestellt: { label: "Rechnungs-Vorschlag wiederhergestellt", ic: "€", farbe: "blue" },
   tankbeleg_zugeordnet:  { label: "Tankbeleg einem Baustellenkasten zugeordnet", ic: "⛽", farbe: "blue" },
   tankbeleg_aufgehoben:  { label: "Tankbeleg-Zuordnung aufgehoben", ic: "⛽", farbe: "amber" },
 };

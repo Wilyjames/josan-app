@@ -11,7 +11,7 @@ import { tt } from "../../../i18n.js";
 import { C } from "../../../styles.js";
 import { clean } from "../../../lib/format.js";
 import { DAYS_S, dateLabel } from "../../../lib/dates.js";
-import { manuellGrundLabel, vorschlagListe, manuellListe, zugeordnetListe, offenListe,
+import { manuellGrundLabel, vorschlagListe, manuellListe, zugeordnetListe, abgelehntListe, offenListe,
   ausgangNummern, baustellenImZeitraum, rechnungZeitraum, zeitraumAlsTage } from "../rechnung.js";
 import { wochenTage } from "../management.js";
 
@@ -31,7 +31,8 @@ function Kpi({ l, v, c }) {
 const eur = (v) => (v == null || v === "") ? "—" : (Math.round(+v) + " €");
 
 export default function RechnungAbgleich({ mgmt, rechnreg, week, toast }) {
-  const { rechnung, rechnungBestaetigen, rechnungManuellZuordnen, rechnungAufheben, rechnungZeitraumZuordnen } = mgmt;
+  const { rechnung, rechnungBestaetigen, rechnungManuellZuordnen, rechnungAufheben, rechnungZeitraumZuordnen,
+    rechnungVorschlagAblehnen, rechnungVorschlagWiederherstellen } = mgmt;
   const { eintraege, bilanz } = rechnung || { eintraege: [], bilanz: {} };
   const [pickFor, setPickFor] = useState(null); // key ciblée pour la sélection manuelle
   const [pickNr, setPickNr] = useState("");
@@ -49,6 +50,7 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast }) {
   const vorschlaege = vorschlagListe(eintraege);
   const manuelle = manuellListe(eintraege);
   const zugeordnet = zugeordnetListe(eintraege);
+  const abgelehnt = abgelehntListe(eintraege);
   const offen = offenListe(eintraege);
   const wTage = week ? wochenTage(week) : [];
   const ausgang = ausgangNummern(rechnreg);
@@ -117,6 +119,7 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast }) {
         <Kpi l="Zugeordnet" v={`${bilanz.zugeordnet || 0}/${bilanz.gesamt || 0}`} c={C.green} />
         <Kpi l="Vorschläge (1:1)" v={bilanz.vorschlag || 0} c={bilanz.vorschlag ? C.blue : C.slate} />
         <Kpi l="Manuell (Storno/Sammel)" v={bilanz.manuell || 0} c={bilanz.manuell ? C.amber : C.green} />
+        <Kpi l="Abgelehnt" v={bilanz.abgelehnt || 0} c={bilanz.abgelehnt ? C.slate : C.green} />
         <Kpi l="Ohne Rechnung" v={bilanz.offen || 0} c={bilanz.offen ? C.amber : C.green} />
       </div>
 
@@ -195,11 +198,37 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast }) {
             <div className="rg-actions no-print">
               <button className="btn-mini green" onClick={() => rechnungBestaetigen(e)}>✓ {tt("Bestätigen & RE setzen")}</button>
               <button className="linkbtn" onClick={() => startPick(e)}>↔ {tt("Andere Rechnung wählen")}</button>
+              <button className="linkbtn del" onClick={() => rechnungVorschlagAblehnen(e)}>✕ {tt("Vorschlag ablehnen")}</button>
             </div>
             {pickFor === e.key && renderPick(e)}
           </div>
         )) : <div className="okrow">✓ <span>{tt("Keine offenen Vorschläge — alles zugeordnet oder in der manuellen Liste.")}</span></div>}
       </Sec>
+
+      {/* ---------- Vorschläge refusés (abgelehnt) ---------- */}
+      {abgelehnt.length > 0 &&
+        <Sec n="✕" t={`ABGELEHNTE VORSCHLÄGE (${abgelehnt.length})`}
+          sub="Vom LN-Management abgelehnte Zuordnungs-Vorschläge. Nichts wurde zugeordnet. Jederzeit manuell zuordnen oder wieder als Vorschlag aufnehmen.">
+          {abgelehnt.map((e) => (
+            <div key={e.key} className="rg-card abgelehnt">
+              <div className="rg-h">
+                <b className="rg-t">🏗 {e.title}</b>
+                <span className="grow" />
+                {e.vorschlag && e.vorschlag.nr && <span className="wchip slate">Nr. {e.vorschlag.nr}</span>}
+                <span className="wchip slate">{tt("abgelehnt")}</span>
+              </div>
+              <div className="rg-g">{e.anrs.join(", ") || tt("ohne A-Nr.")}{e.kunden.length ? " · " + e.kunden.join(", ") : ""}</div>
+              <div className="fns" style={{ color: C.slate }}>
+                ✕ {tt("Vorschlag abgelehnt")}{e.abgelehntVon ? ` · ${e.abgelehntVon}` : ""}
+              </div>
+              <div className="rg-actions no-print">
+                <button className="btn-mini" onClick={() => startPick(e)}>€ {tt("Rechnung zuordnen …")}</button>
+                <button className="linkbtn" onClick={() => rechnungVorschlagWiederherstellen(e)}>↩ {tt("Wieder als Vorschlag")}</button>
+              </div>
+              {pickFor === e.key && renderPick(e)}
+            </div>
+          ))}
+        </Sec>}
 
       {/* ---------- File manuelle ---------- */}
       <Sec n="✋" t={`MANUELLE ZUORDNUNG — STORNO · SAMMEL · MEHRDEUTIG (${manuelle.length})`}

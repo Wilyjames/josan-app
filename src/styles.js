@@ -1805,6 +1805,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 
 /* ---------- P4 · LN-Management (file ohne LN/RE, Prüfung, Ansprechpartner, Re-Zuordnung, Verlauf) ---------- */
 .wchip.green{background:${C.greenSoft};color:${C.green}}
+.wchip.slate{background:${C.lineSoft};color:${C.slate}}
 .ln-mgmt{display:flex;flex-direction:column;gap:12px}
 .ln-card{background:#fff;border:1px solid ${C.line};border-left:4px solid ${C.slate2};border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;box-shadow:var(--sh)}
 .ln-card-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -1837,6 +1838,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .rg-card{background:#fff;border:1px solid ${C.line};border-left:4px solid ${C.slate2};border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:7px;box-shadow:var(--sh)}
 .rg-card.vorschlag{border-left-color:${C.green}}
 .rg-card.manuell{border-left-color:${C.amber}}
+.rg-card.abgelehnt{border-left-color:${C.slate2};opacity:.9}
 .rg-card.offen{border-left-color:${C.slate2}}
 .rg-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .rg-t{font-size:14px;font-weight:800}

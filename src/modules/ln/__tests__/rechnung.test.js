@@ -7,7 +7,7 @@ import { emptyBlock } from "../../../lib/woche.js";
 import {
   istStorno, istGutschrift, rowAnrs, istSammelZeile,
   baustellenDerWoche, rechnungAbgleich,
-  vorschlagListe, manuellListe, zugeordnetListe, offenListe,
+  vorschlagListe, manuellListe, zugeordnetListe, abgelehntListe, offenListe,
   baustellenImZeitraum, ausgangNummern,
   rechnungZeitraum, zeitraumAlsTage,
 } from "../rechnung.js";
@@ -147,6 +147,44 @@ describe("rechnungAbgleich — classement", () => {
     const week = mkWeek([mkBlock("K", { 0: { a: "A-1" } })]);
     const { eintraege } = rechnungAbgleich(week, { stand: "", rows: [] }, {});
     expect(eintraege[0].klasse).toBe("offen");
+  });
+});
+
+describe("rechnungAbgleich — Vorschlag ablehnen (refus explicite de la Zuordnung auto)", () => {
+  const week = mkWeek([mkBlock("Mannheim", { 0: { a: "A-2301", k: "DB Netz" } })]);
+  const reg = { stand: "x", rows: [row({ nr: "26020", anr: "A-2301", eingNetto: 2650 })] };
+
+  it("un zrec abgelehnt (sans rechnr) → klasse 'abgelehnt', rien attribué, trace conservée", () => {
+    const z = { "13.07-19.07.26|0": { abgelehnt: true, nr: "26020", betrag: 2650,
+      abgelehnt_von: "LN-Management", abgelehnt_am: "2026-07-18T10:00:00Z" } };
+    const { eintraege, bilanz } = rechnungAbgleich(week, reg, z);
+    const e = eintraege[0];
+    expect(e.klasse).toBe("abgelehnt");
+    expect(e.rechnr).toBe("");                 // rien n'a été attribué
+    expect(e.abgelehntVon).toBe("LN-Management");
+    expect(e.abgelehntAm).toBe("2026-07-18T10:00:00Z");
+    expect(e.vorschlag.nr).toBe("26020");      // le candidat refusé reste visible
+    expect(bilanz.abgelehnt).toBe(1);
+    expect(bilanz.vorschlag).toBe(0);          // n'est plus proposé
+    expect(abgelehntListe(eintraege)).toHaveLength(1);
+    expect(vorschlagListe(eintraege)).toHaveLength(0);
+  });
+
+  it("un Vorschlag refusé peut être ré-attribué plus tard (rechnr posé → 'zugeordnet')", () => {
+    // Ré-attribution manuelle = rechnr posé sur le Kasten : l'entrée redevient zugeordnet
+    // même si une trace abgelehnt subsiste dans le sidecar.
+    const week2 = mkWeek([mkBlock("Mannheim", { 0: { a: "A-2301", k: "DB Netz" } }, "26020")]);
+    const z = { "13.07-19.07.26|0": { abgelehnt: true, nr: "26020" } };
+    const e = rechnungAbgleich(week2, reg, z).eintraege[0];
+    expect(e.klasse).toBe("zugeordnet");
+    expect(e.rechnr).toBe("26020");
+  });
+
+  it("re-proposition = suppression de la trace → l'entrée redevient 'vorschlag'", () => {
+    // vorschlagWiederherstellen supprime la clé du sidecar : plus de zrec.abgelehnt.
+    const { eintraege } = rechnungAbgleich(week, reg, {});
+    expect(eintraege[0].klasse).toBe("vorschlag");
+    expect(eintraege[0].vorschlag.nr).toBe("26020");
   });
 });
 

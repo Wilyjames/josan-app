@@ -139,6 +139,23 @@ export function rechnungAbgleich(week, rechnreg, zuordnung = {}) {
         imRegister: !!reg };
     }
 
+    // 1b) Vorschlag explicitement REFUSÉ par le LN-Manager (Wortlaut : « le
+    //     zuordnung des rechnung reste un vorschlag, le ln manager doit pouvoir
+    //     refuser ou accepter ou modifier »). Rien n'est attribué ; on garde une
+    //     trace (abgelehnt_am/von) et on affiche le candidat refusé pour permettre
+    //     une ré-attribution/re-proposition ultérieure (ne bloque pas définitivement).
+    if (zrec && zrec.abgelehnt) {
+      const kand = valide.length === 1 ? valide[0] : null;
+      return { ...base, klasse: "abgelehnt",
+        abgelehntAm: zrec.abgelehnt_am || zrec.ts || null,
+        abgelehntVon: zrec.abgelehnt_von || zrec.von || null,
+        vorschlag: kand
+          ? { nr: clean(kand.nr), betrag: kand.eingNetto, brutto: kand.brutto,
+              kunde: kand.kunde, status: kand.status, datum: kand.datum,
+              konfidenz: rowAnrs(kand).some((a) => o.anrs.includes(a)) ? "hoch" : "mittel" }
+          : (zrec.nr ? { nr: clean(zrec.nr), betrag: zrec.betrag } : null) };
+    }
+
     // 2) Non attribué → chercher un rapprochement 1:1.
     if (o.anrs.length > 1 && valide.length !== 1)
       // Bloc à plusieurs A-Nr sans candidat unique → prudence, file manuelle.
@@ -171,7 +188,7 @@ export function rechnungAbgleich(week, rechnreg, zuordnung = {}) {
     z.gesamt++; z[e.klasse] = (z[e.klasse] || 0) + 1;
     if (e.klasse === "zugeordnet" && !e.reGesetzt) z.ohneRe++;
     return z;
-  }, { gesamt: 0, zugeordnet: 0, vorschlag: 0, manuell: 0, offen: 0, ohneRe: 0 });
+  }, { gesamt: 0, zugeordnet: 0, vorschlag: 0, manuell: 0, abgelehnt: 0, offen: 0, ohneRe: 0 });
   return { eintraege, bilanz };
 }
 
@@ -268,6 +285,7 @@ export function zeitraumAlsTage(week, von, bis) {
 export const vorschlagListe = (eintraege) => (eintraege || []).filter((e) => e.klasse === "vorschlag");
 export const manuellListe   = (eintraege) => (eintraege || []).filter((e) => e.klasse === "manuell");
 export const zugeordnetListe = (eintraege) => (eintraege || []).filter((e) => e.klasse === "zugeordnet");
+export const abgelehntListe = (eintraege) => (eintraege || []).filter((e) => e.klasse === "abgelehnt");
 export const offenListe     = (eintraege) => (eintraege || []).filter((e) => e.klasse === "offen");
 
 // ------------------------------------------------------------
@@ -277,4 +295,6 @@ export const RECHNUNG_VERLAUF = {
   rechnung_zugeordnet:          { label: "Rechnung bestätigt", ic: "€", farbe: "green" },
   rechnung_manuell_zugeordnet:  { label: "Rechnung manuell zugeordnet", ic: "€", farbe: "blue" },
   rechnung_zuordnung_aufgehoben:{ label: "Rechnungs-Zuordnung aufgehoben", ic: "€", farbe: "amber" },
+  rechnung_vorschlag_abgelehnt: { label: "Rechnungs-Vorschlag abgelehnt", ic: "€", farbe: "slate" },
+  rechnung_vorschlag_wiederhergestellt: { label: "Rechnungs-Vorschlag wiederhergestellt", ic: "€", farbe: "blue" },
 };

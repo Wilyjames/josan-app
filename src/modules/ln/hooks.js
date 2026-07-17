@@ -424,6 +424,23 @@ export function useLnManagement(data, week, wi, opts = {}) {
       verlaufQ.refetch();
       toast && toast(`${tt("Rechnung bestätigt")} ${nr} — ${tt("RE auf der Baustelle gesetzt ✓")}`);
     };
+    // Refuser un Vorschlag auto (Wortlaut : « le ln manager doit pouvoir
+    // refuser »). N'attribue rien (pas de rechnr / RE) : marque abgelehnt + audit.
+    const rechnungVorschlagAblehnen = async (e) => {
+      await rechnungRepository.ablehnen({ key: e.key,
+        nr: e.vorschlag && e.vorschlag.nr, betrag: e.vorschlag && e.vorschlag.betrag,
+        akteur: ref.current.akteur, baustelle: e.title });
+      zuordnungQ.refetch();
+      verlaufQ.refetch();
+      toast && toast(tt("Vorschlag abgelehnt — nichts zugeordnet"));
+    };
+    // Re-proposer un Vorschlag refusé (retire la trace → redevient Vorschlag auto).
+    const rechnungVorschlagWiederherstellen = async (e) => {
+      await rechnungRepository.vorschlagWiederherstellen({ key: e.key, akteur: ref.current.akteur, baustelle: e.title });
+      zuordnungQ.refetch();
+      verlaufQ.refetch();
+      toast && toast(tt("Vorschlag wiederhergestellt"));
+    };
     // Corriger / attribuer manuellement une facture choisie (file manuelle, multi-chantiers…).
     const rechnungManuellZuordnen = async (e, nr, betrag = null) => {
       if (!nr) { toast && toast(tt("Bitte eine Rechnung wählen"), "warn"); return; }
@@ -492,6 +509,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       // Rechnung
       rechnung: abgleich,
       rechnungBestaetigen, rechnungManuellZuordnen, rechnungAufheben, rechnungZeitraumZuordnen,
+      rechnungVorschlagAblehnen, rechnungVorschlagWiederherstellen,
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [liste, boxen, qualitaet, tankbelege, verlaufQ.data, verlaufQ.isLoading, abgleich]);
