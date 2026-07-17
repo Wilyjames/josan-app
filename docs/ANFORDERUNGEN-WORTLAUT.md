@@ -96,3 +96,7 @@ Autres décisions actées :
 « ou est ce que la consomaton de carburant et les TANKBELEG SONT JOINTS AU BAUSTELLE KASTEN? » [→ la CONSOMMATION de carburant du chantier ET les TANKBELEGE rattachés doivent être VISIBLES DIRECTEMENT dans le Baustellenkasten (le détail du chantier), pas seulement dans l'onglet Tankbelege du LN-Management ou le profil Kraftstoff. Le Baustellenkasten = dossier complet du chantier (matériel + conso carburant + Tankbelege + LN + Rechnung au même endroit — rejoint l'idée Baustellen-Postfach).]
 
 « le zuordnung des rechnung peut egalement se faire automatiquement en lisant le rechnungsausgangs tabelle..mais ca reste un vorschage le ln manager doit pouvoir refuser ou acceper le vorschlag ou modifier le leistungszeitraum » [→ la Zuordnung des Rechnungen peut se faire AUTOMATIQUEMENT en lisant le tableau Rechnungsausgang (matching A-Nr/Kunde/nummer) ; mais ça reste un VORSCHLAG : le LN-Manager peut REFUSER, ACCEPTER le Vorschlag, ou MODIFIER le Leistungszeitraum. Rien n'est définitif sans son action.]
+
+## Décisions tranchées (18.07.2026)
+
+« einsatzleiter et einsatzplanner c est la mm personne » [→ DÉCISION : Einsatzleiter et Einsatzplaner = UN SEUL profil (pas deux). Garder le rôle unique « einsatzleiter » qui fait à la fois la planification (Wochenplanung, Bestätigung, relances, notation, heures) ET l'exécution (Baustellenkasten, matériel, Stellungnahme, validation WhatsApp). Ne PAS scinder. Résout la question ouverte du doc profils.]
