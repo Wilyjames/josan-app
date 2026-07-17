@@ -44,3 +44,5 @@ Autres décisions actées :
 ## Ajout du 17.07.2026 (après lancement de l'audit de traçabilité)
 
 « le mitarbeiter doit etre capable d envoyer un message groupe au gens de son schicht du jour..ou meme les ecrires en privée » « bref choisir une personne en particulier planifier avec lui pour l ecrire »
+
+« les notifications doivent etre dynamique..quand on clicke sur la notification ca doit proposer un handlung , (un rappel , ecrire au concerner etc tjrs selon la notification...) »
