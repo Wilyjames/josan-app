@@ -354,7 +354,18 @@ I18N.fr={
 "Dokument läuft ab":"Document bientôt expiré","Neue Mitteilung":"Nouveau message",
 "Einsatzplan importiert":"Plan d'affectation importé","Rechnung bezahlt":"Facture payée",
 "Neue Schicht zugewiesen":"Nouvelle mission attribuée","Schicht geändert — neu bestätigen":"Mission modifiée — à reconfirmer",
-"Leistungsnachweis abgelehnt":"Attestation de prestation refusée","Lohnabrechnung verfügbar":"Fiche de paie disponible"
+"Leistungsnachweis abgelehnt":"Attestation de prestation refusée","Lohnabrechnung verfügbar":"Fiche de paie disponible",
+
+"BENACHRICHTIGUNGEN":"NOTIFICATIONS","aktiv":"actif",
+"Push aufs Handy — Schicht-Zuweisungen, Änderungen und Erinnerungen, auch bei geschlossener App.":"Notifications push sur le téléphone — affectations, modifications et rappels, même app fermée.",
+"Benachrichtigungen aktivieren":"Activer les notifications","Benachrichtigungen deaktivieren":"Désactiver les notifications",
+"Benachrichtigungen aktiviert ✓":"Notifications activées ✓","Benachrichtigungen ausgeschaltet":"Notifications désactivées",
+"Push-Benachrichtigungen sind aktiv — du wirst sofort informiert, wenn sich dein Plan ändert.":"Les notifications push sont actives — tu es prévenu immédiatement dès que ton plan change.",
+"Erhalte eine Nachricht auf dein Handy, sobald sich dein Plan ändert — auch wenn die App geschlossen ist.":"Reçois un message sur ton téléphone dès que ton plan change — même quand l'app est fermée.",
+"Vom Browser blockiert — bitte Benachrichtigungen in den Browser-Einstellungen erlauben.":"Bloqué par le navigateur — autorise les notifications dans les réglages du navigateur.",
+"Dieser Browser unterstützt keine Push-Benachrichtigungen. Auf dem iPhone zuerst die App zum Startbildschirm hinzufügen.":"Ce navigateur ne prend pas en charge les notifications push. Sur iPhone, ajoute d'abord l'app à l'écran d'accueil.",
+"Push ist auf diesem Server noch nicht eingerichtet — kommt mit dem neuen Server.":"Le push n'est pas encore configuré sur ce serveur — il arrive avec le nouveau serveur.",
+"Aktivierung fehlgeschlagen":"Échec de l'activation"
 };
 I18N.en={
 "Adressen":"Addresses","BAUSTELLEN-ADRESSEN":"SITE ADDRESSES","Adressen erfasst":"addresses entered",
@@ -676,7 +687,18 @@ I18N.en={
 "Dokument läuft ab":"Document expiring","Neue Mitteilung":"New message",
 "Einsatzplan importiert":"Schedule imported","Rechnung bezahlt":"Invoice paid",
 "Neue Schicht zugewiesen":"New shift assigned","Schicht geändert — neu bestätigen":"Shift changed — confirm again",
-"Leistungsnachweis abgelehnt":"Proof of work rejected","Lohnabrechnung verfügbar":"Payslip available"
+"Leistungsnachweis abgelehnt":"Proof of work rejected","Lohnabrechnung verfügbar":"Payslip available",
+
+"BENACHRICHTIGUNGEN":"NOTIFICATIONS","aktiv":"active",
+"Push aufs Handy — Schicht-Zuweisungen, Änderungen und Erinnerungen, auch bei geschlossener App.":"Push to your phone — shift assignments, changes and reminders, even with the app closed.",
+"Benachrichtigungen aktivieren":"Enable notifications","Benachrichtigungen deaktivieren":"Disable notifications",
+"Benachrichtigungen aktiviert ✓":"Notifications enabled ✓","Benachrichtigungen ausgeschaltet":"Notifications turned off",
+"Push-Benachrichtigungen sind aktiv — du wirst sofort informiert, wenn sich dein Plan ändert.":"Push notifications are active — you'll be informed immediately when your schedule changes.",
+"Erhalte eine Nachricht auf dein Handy, sobald sich dein Plan ändert — auch wenn die App geschlossen ist.":"Get a message on your phone as soon as your schedule changes — even when the app is closed.",
+"Vom Browser blockiert — bitte Benachrichtigungen in den Browser-Einstellungen erlauben.":"Blocked by the browser — please allow notifications in your browser settings.",
+"Dieser Browser unterstützt keine Push-Benachrichtigungen. Auf dem iPhone zuerst die App zum Startbildschirm hinzufügen.":"This browser does not support push notifications. On iPhone, add the app to your home screen first.",
+"Push ist auf diesem Server noch nicht eingerichtet — kommt mit dem neuen Server.":"Push is not set up on this server yet — coming with the new server.",
+"Aktivierung fehlgeschlagen":"Activation failed"
 };
 I18N.tr={
 "Adressen":"Adresler","BAUSTELLEN-ADRESSEN":"ŞANTİYE ADRESLERİ","Adressen erfasst":"adres girildi",
@@ -905,7 +927,18 @@ I18N.tr={
 "Nur grün bestätigte Schichten zählen in die bestätigten Stunden":"Onaylanan saatlere yalnızca yeşil onaylı vardiyalar sayılır",
 "Heute":"Bugün","Jetzt":"Şimdi","überfällig":"gecikmiş","Baustellen-Hinweis":"Şantiye notu",
 "Neue Schicht zugewiesen":"Yeni vardiya atandı","Schicht geändert — neu bestätigen":"Vardiya değişti — yeniden onayla",
-"Leistungsnachweis abgelehnt":"Hizmet belgesi reddedildi","Lohnabrechnung verfügbar":"Maaş bordrosu hazır"
+"Leistungsnachweis abgelehnt":"Hizmet belgesi reddedildi","Lohnabrechnung verfügbar":"Maaş bordrosu hazır",
+
+"BENACHRICHTIGUNGEN":"BİLDİRİMLER","aktiv":"açık",
+"Push aufs Handy — Schicht-Zuweisungen, Änderungen und Erinnerungen, auch bei geschlossener App.":"Telefona anlık bildirim — vardiya atamaları, değişiklikler ve hatırlatmalar, uygulama kapalıyken bile.",
+"Benachrichtigungen aktivieren":"Bildirimleri aç","Benachrichtigungen deaktivieren":"Bildirimleri kapat",
+"Benachrichtigungen aktiviert ✓":"Bildirimler açıldı ✓","Benachrichtigungen ausgeschaltet":"Bildirimler kapatıldı",
+"Push-Benachrichtigungen sind aktiv — du wirst sofort informiert, wenn sich dein Plan ändert.":"Anlık bildirimler açık — planın değişir değişmez hemen haberdar olursun.",
+"Erhalte eine Nachricht auf dein Handy, sobald sich dein Plan ändert — auch wenn die App geschlossen ist.":"Planın değişir değişmez telefonuna mesaj al — uygulama kapalı olsa bile.",
+"Vom Browser blockiert — bitte Benachrichtigungen in den Browser-Einstellungen erlauben.":"Tarayıcı tarafından engellendi — lütfen tarayıcı ayarlarından bildirimlere izin ver.",
+"Dieser Browser unterstützt keine Push-Benachrichtigungen. Auf dem iPhone zuerst die App zum Startbildschirm hinzufügen.":"Bu tarayıcı anlık bildirimleri desteklemiyor. iPhone'da önce uygulamayı ana ekrana ekle.",
+"Push ist auf diesem Server noch nicht eingerichtet — kommt mit dem neuen Server.":"Bu sunucuda push henüz kurulu değil — yeni sunucuyla birlikte geliyor.",
+"Aktivierung fehlgeschlagen":"Etkinleştirme başarısız"
 };
 I18N.pl={
 "Adressen":"Adresy","BAUSTELLEN-ADRESSEN":"ADRESY BUDÓW","Adressen erfasst":"adresów wprowadzono",
@@ -1134,7 +1167,18 @@ I18N.pl={
 "Nur grün bestätigte Schichten zählen in die bestätigten Stunden":"Do potwierdzonych godzin liczą się tylko zmiany potwierdzone na zielono",
 "Heute":"Dziś","Jetzt":"Teraz","überfällig":"po terminie","Baustellen-Hinweis":"Wskazówka budowy",
 "Neue Schicht zugewiesen":"Przydzielono nową zmianę","Schicht geändert — neu bestätigen":"Zmiana zmodyfikowana — potwierdź ponownie",
-"Leistungsnachweis abgelehnt":"Potwierdzenie pracy odrzucone","Lohnabrechnung verfügbar":"Rozliczenie płacy dostępne"
+"Leistungsnachweis abgelehnt":"Potwierdzenie pracy odrzucone","Lohnabrechnung verfügbar":"Rozliczenie płacy dostępne",
+
+"BENACHRICHTIGUNGEN":"POWIADOMIENIA","aktiv":"aktywne",
+"Push aufs Handy — Schicht-Zuweisungen, Änderungen und Erinnerungen, auch bei geschlossener App.":"Powiadomienia push na telefon — przydziały zmian, modyfikacje i przypomnienia, nawet przy zamkniętej aplikacji.",
+"Benachrichtigungen aktivieren":"Włącz powiadomienia","Benachrichtigungen deaktivieren":"Wyłącz powiadomienia",
+"Benachrichtigungen aktiviert ✓":"Powiadomienia włączone ✓","Benachrichtigungen ausgeschaltet":"Powiadomienia wyłączone",
+"Push-Benachrichtigungen sind aktiv — du wirst sofort informiert, wenn sich dein Plan ändert.":"Powiadomienia push są aktywne — dowiesz się natychmiast, gdy twój plan się zmieni.",
+"Erhalte eine Nachricht auf dein Handy, sobald sich dein Plan ändert — auch wenn die App geschlossen ist.":"Otrzymuj wiadomość na telefon, gdy tylko twój plan się zmieni — nawet gdy aplikacja jest zamknięta.",
+"Vom Browser blockiert — bitte Benachrichtigungen in den Browser-Einstellungen erlauben.":"Zablokowane przez przeglądarkę — zezwól na powiadomienia w ustawieniach przeglądarki.",
+"Dieser Browser unterstützt keine Push-Benachrichtigungen. Auf dem iPhone zuerst die App zum Startbildschirm hinzufügen.":"Ta przeglądarka nie obsługuje powiadomień push. Na iPhonie najpierw dodaj aplikację do ekranu głównego.",
+"Push ist auf diesem Server noch nicht eingerichtet — kommt mit dem neuen Server.":"Push nie jest jeszcze skonfigurowany na tym serwerze — pojawi się z nowym serwerem.",
+"Aktivierung fehlgeschlagen":"Aktywacja nie powiodła się"
 };
 I18N.ro={
 "Adressen":"Adrese","BAUSTELLEN-ADRESSEN":"ADRESE ȘANTIERE","Adressen erfasst":"adrese introduse",
@@ -1363,7 +1407,18 @@ I18N.ro={
 "Nur grün bestätigte Schichten zählen in die bestätigten Stunden":"Doar turele confirmate pe verde contează în orele confirmate",
 "Heute":"Azi","Jetzt":"Acum","überfällig":"întârziat","Baustellen-Hinweis":"Indicație de șantier",
 "Neue Schicht zugewiesen":"Tură nouă atribuită","Schicht geändert — neu bestätigen":"Tură modificată — confirmă din nou",
-"Leistungsnachweis abgelehnt":"Dovadă de prestație respinsă","Lohnabrechnung verfügbar":"Fluturaș de salariu disponibil"
+"Leistungsnachweis abgelehnt":"Dovadă de prestație respinsă","Lohnabrechnung verfügbar":"Fluturaș de salariu disponibil",
+
+"BENACHRICHTIGUNGEN":"NOTIFICĂRI","aktiv":"activ",
+"Push aufs Handy — Schicht-Zuweisungen, Änderungen und Erinnerungen, auch bei geschlossener App.":"Notificări push pe telefon — atribuiri de ture, modificări și memento-uri, chiar și cu aplicația închisă.",
+"Benachrichtigungen aktivieren":"Activează notificările","Benachrichtigungen deaktivieren":"Dezactivează notificările",
+"Benachrichtigungen aktiviert ✓":"Notificări activate ✓","Benachrichtigungen ausgeschaltet":"Notificări dezactivate",
+"Push-Benachrichtigungen sind aktiv — du wirst sofort informiert, wenn sich dein Plan ändert.":"Notificările push sunt active — ești informat imediat ce planul tău se schimbă.",
+"Erhalte eine Nachricht auf dein Handy, sobald sich dein Plan ändert — auch wenn die App geschlossen ist.":"Primești un mesaj pe telefon imediat ce planul tău se schimbă — chiar și când aplicația este închisă.",
+"Vom Browser blockiert — bitte Benachrichtigungen in den Browser-Einstellungen erlauben.":"Blocat de browser — permite notificările în setările browserului.",
+"Dieser Browser unterstützt keine Push-Benachrichtigungen. Auf dem iPhone zuerst die App zum Startbildschirm hinzufügen.":"Acest browser nu acceptă notificări push. Pe iPhone, adaugă mai întâi aplicația pe ecranul principal.",
+"Push ist auf diesem Server noch nicht eingerichtet — kommt mit dem neuen Server.":"Push nu este încă configurat pe acest server — vine odată cu noul server.",
+"Aktivierung fehlgeschlagen":"Activarea a eșuat"
 };
 
 function ttFor(lang,str){if(!str||!lang||lang==="de")return str;

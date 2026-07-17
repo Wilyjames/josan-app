@@ -118,8 +118,11 @@ function demoListe() {
   if (!demoStore) demoStore = demoSeed(new Date());
   return demoStore;
 }
+// Push démo : endpoints "abonnés" en mémoire (le banc de recette montre le
+// flux opt-in complet sans navigateur push ni serveur).
+let demoPush = new Map();
 // Tests : réinitialiser le seed en mémoire.
-export function _resetDemo() { demoStore = null; }
+export function _resetDemo() { demoStore = null; demoPush = new Map(); }
 
 const demo = {
   async list(who) { return demoListe().filter((n) => passtZuWho(n, who)); },
@@ -138,6 +141,11 @@ const demo = {
     demoStore = demoListe().map((n) =>
       n.id === id ? { ...n, bestaetigt_am: n.bestaetigt_am || jetzt, gelesen_am: n.gelesen_am || jetzt } : n);
   },
+  async savePushSubscription(sub, userAgent) {
+    demoPush.set(sub.endpoint, { ...sub, user_agent: userAgent || null });
+  },
+  async deletePushSubscription(endpoint) { demoPush.delete(endpoint); },
+  async hatPushSubscription(endpoint) { return demoPush.has(endpoint); },
 };
 
 // ============================================================
@@ -176,6 +184,12 @@ const kv = {
     const jetzt = new Date().toISOString();
     await this._setStatus(id, { b: jetzt, g: jetzt });
   },
+  // KV v1 : pas de table push_subscriptions — le serveur ne pousse pas encore.
+  // No-op propre : la subscription navigateur existe, elle sera enregistrée
+  // dès la bascule 'tables' (le premier subscribeToPush() en mode tables l'upserte).
+  async savePushSubscription() {},
+  async deletePushSubscription() {},
+  async hatPushSubscription() { return false; },
 };
 
 // ============================================================
@@ -225,6 +239,29 @@ const tables = {
     if (error) throw new Error("notifications (bestätigt): " + error.message);
     await tables.markGelesen(who, id); // best-effort : .is() ne touche que les non-lues
   },
+  // push_subscriptions (RLS : le propriétaire seul — profile_id = auth.uid()).
+  async savePushSubscription(sub, userAgent) {
+    const supabase = await sb();
+    const { data: auth } = await supabase.auth.getUser();
+    const uid = auth && auth.user && auth.user.id;
+    if (!uid) throw new Error("push_subscriptions: nicht angemeldet");
+    const { error } = await supabase.from("push_subscriptions")
+      .upsert({ profile_id: uid, endpoint: sub.endpoint, keys: sub.keys, user_agent: userAgent || null },
+        { onConflict: "endpoint" });
+    if (error) throw new Error("push_subscriptions: " + error.message);
+  },
+  async deletePushSubscription(endpoint) {
+    const supabase = await sb();
+    const { error } = await supabase.from("push_subscriptions").delete().eq("endpoint", endpoint);
+    if (error) throw new Error("push_subscriptions (löschen): " + error.message);
+  },
+  async hatPushSubscription(endpoint) {
+    const supabase = await sb();
+    const { data, error } = await supabase.from("push_subscriptions")
+      .select("id").eq("endpoint", endpoint).maybeSingle();
+    if (error) return false;
+    return !!data;
+  },
 };
 
 // ============================================================
@@ -237,4 +274,7 @@ export const notificationsRepository = {
   async markGelesen(who, id) { return backends[notificationsBackend()].markGelesen(who, id); },
   async markAlleGelesen(who) { return backends[notificationsBackend()].markAlleGelesen(who); },
   async bestaetigen(who, id) { return backends[notificationsBackend()].bestaetigen(who, id); },
+  async savePushSubscription(sub, userAgent) { return backends[notificationsBackend()].savePushSubscription(sub, userAgent); },
+  async deletePushSubscription(endpoint) { return backends[notificationsBackend()].deletePushSubscription(endpoint); },
+  async hatPushSubscription(endpoint) { return backends[notificationsBackend()].hatPushSubscription(endpoint); },
 };
