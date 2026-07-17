@@ -198,6 +198,49 @@ insert into public.role_permissions (rolle, permission) values
   ('einsatzleiter',      'erinnerungen.select')
 on conflict do nothing;
 
+-- P3 — Kraftstoff (§2.3, cahier §15) : le gestionnaire kraftstoff traite
+-- (rw via RPC) ; montants überwacht en LECTURE par GF/Teamleiter/Statistiker/
+-- Admin ; le Mitarbeiter passe par les policies « propres lignes ».
+insert into public.role_permissions (rolle, permission) values
+  ('kraftstoff',         'kraftstoff.select'),
+  ('administrator',      'kraftstoff.select'),
+  ('geschaeftsfuehrung', 'kraftstoff.select'),
+  ('teamleiter',         'kraftstoff.select'),
+  ('statistiker',        'kraftstoff.select'),
+  ('kraftstoff',         'kraftstoff.bearbeiten'),
+  ('administrator',      'kraftstoff.bearbeiten')
+on conflict do nothing;
+
+-- P3 — Fuhrpark (§2.3, cahier §6/§7) : fuhrpark rw sur fahrzeuge* ; la
+-- Verwaltung saisit les fahrzeug_kosten ; lecture Fuhrpark/Verwaltung/
+-- direction/Statistiker/Kraftstoff. (La table fahrzeuge elle-même est
+-- lisible par tout compte connecté : le MA choisit sa voiture à l'Anfrage.)
+insert into public.role_permissions (rolle, permission) values
+  ('fuhrpark',           'fuhrpark.select'),
+  ('verwaltung',         'fuhrpark.select'),
+  ('administrator',      'fuhrpark.select'),
+  ('geschaeftsfuehrung', 'fuhrpark.select'),
+  ('teamleiter',         'fuhrpark.select'),
+  ('statistiker',        'fuhrpark.select'),
+  ('kraftstoff',         'fuhrpark.select'),
+  ('fuhrpark',           'fuhrpark.write'),
+  ('administrator',      'fuhrpark.write'),
+  ('fuhrpark',           'fuhrpark.kosten.write'),
+  ('verwaltung',         'fuhrpark.kosten.write'),
+  ('administrator',      'fuhrpark.kosten.write')
+on conflict do nothing;
+
+-- P3 — dateien : les rôles de traitement voient tout le registre ; chacun
+-- voit par ailleurs ses propres uploads (policy).
+insert into public.role_permissions (rolle, permission) values
+  ('administrator',      'dateien.select'),
+  ('geschaeftsfuehrung', 'dateien.select'),
+  ('teamleiter',         'dateien.select'),
+  ('kraftstoff',         'dateien.select'),
+  ('fuhrpark',           'dateien.select'),
+  ('verwaltung',         'dateien.select')
+on conflict do nothing;
+
 -- ---------------------------------------------------------------------------
 -- 2) plan_spalten_rechte — droits d'écriture colonne par colonne (§3.2.3).
 --    Standard : Einsatzplaner/-leiter (et direction) → tout, y compris le
@@ -254,8 +297,8 @@ insert into public.app_config (key, value) values
   ('kraftstoff_verbrauch_auto_l100', '8'),
   ('kraftstoff_verbrauch_bus_l100',  '12'),
   ('kraftstoff_preis_eur_l',         '2'),
-  -- Tankbeleg : délai de rappel (rappels sans blocage, §5).
-  ('tankbeleg_erinnerung_tage',      '3'),
+  -- Tankbeleg : délai de rappel (rappels sans blocage, §5 / P3).
+  ('tankbeleg_erinnerung_tage',      '14'),
   -- P2 — intervalle entre deux stufen de relance (erinnerungen_verarbeiten).
   ('erinnerung_stufen_intervall_h',  '12'),
   -- Pausenregel configurable (mêmes paliers que la v1).

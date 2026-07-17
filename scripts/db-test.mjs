@@ -38,6 +38,25 @@
 //   L. RLS notifications/push (empfänger seul, gelesen/bestaetigt uniquement)
 //      + created_by forcé à auth.uid() à l'INSERT pour les clients JWT.
 //
+// P3 (PLAN-V2.md §2.3 avec amendement OCR — Kraftstoff, Fuhrpark, Tankbelege) :
+//   M. Fuhrpark : kennzeichen unique, historique fahrzeug_zuordnungen par
+//      trigger, RLS (fuhrpark rw, Verwaltung → kosten, MA lecture fahrzeuge).
+//   N. Anfragen : CHECK Besonderheit (⇔ hors Schicht + grund obligatoire),
+//      calcul serveur km/betrag_vorschlag (Auto/Bus programmable, Umwege
+//      motivés), offline sans km → sans Vorschlag, idempotence einreichen.
+//   O. annehmen/ablehnen : notiz obligatoire, vorschlag ET freigegeben
+//      stockés, transaction + Beleg 'fehlt' + erinnerung (14 j, sans blocage),
+//      notifications MA + überwacht (GF/TL/Statistiker), agg_kraftstoff par
+//      delta (volets Baustellen vs Besonderheiten au centime).
+//   P. Tankbelege + OCR + saldo : saldo modifié UNIQUEMENT par trigger sur
+//      les bewegungen (immuables), différence dans le bon sens (beleg −
+//      envoyé, négative = dette), OCR jamais auto-appliqué (Prüfung garde la
+//      saisie sans ocr_uebernommen), Aufrechnung freigeschaltet, relances
+//      sans blocage (nouvelle Anfrage possible malgré Beleg fehlend).
+//   Q. RLS Kraftstoff : MA voit SES anfragen/transactions/belege/saldo ;
+//      kraftstoff rw (via RPC) ; GF/TL/Statistiker ro ; écriture directe
+//      impossible (aucun GRANT) ; agg_kraftstoff inaccessible aux clients.
+//
 // Code retour 0 = toutes les assertions vertes. Aucune connexion réseau.
 // =============================================================================
 import { PGlite } from "@electric-sql/pglite";
@@ -188,6 +207,14 @@ await db.query(`insert into public.urlaub_konto (mitarbeiter_id, jahr, anspruch)
 
 const B1 = await wert(`insert into public.baustellen (name, adresse, kunde) values ('BS Nord', 'Musterweg 1', 'DB') returning id`);
 const B2 = await wert(`insert into public.baustellen (name, adresse, kunde) values ('BS Süd', 'Bahnweg 2', 'DB Netz') returning id`);
+
+// Fuhrpark (P3) : FZ1 porte l'uuid fixe utilisé par le test F (fahrzeug_id
+// sur la Zuweisung — FK réelle depuis P3). FZ2 : Bus SANS verbrauch propre
+// (repli app_config) ; FZ3 : Auto avec verbrauch propre (prime sur la config).
+const FZ1 = "00000000-0000-4000-8000-0000000000aa";
+await db.query(`insert into public.fahrzeuge (id, kennzeichen, typ) values ($1, 'B-JO 101', 'auto')`, [FZ1]);
+const FZ2 = await wert(`insert into public.fahrzeuge (kennzeichen, typ) values ('B-JO 202', 'bus') returning id`);
+const FZ3 = await wert(`insert into public.fahrzeuge (kennzeichen, typ, verbrauch_l_100km) values ('B-JO 303', 'auto', 6.5) returning id`);
 
 // Raccourcis agrégat (lectures côté serveur — les clients n'ont pas accès aux agg_*)
 const aggMin = (ma, tag) => `select coalesce(sum(netto_min), 0) from public.agg_ma_stunden where mitarbeiter_id = '${ma}' and tag = date '${tag}'`;
@@ -1127,6 +1154,471 @@ await erwarte(
   `insert into public.schichten (baustelle_id, datum, created_by) values ('${B3}', date '2026-08-21', '${U.tl}') returning created_by`,
   [], U.tl
 );
+
+// ===========================================================================
+// M. P3 — Fuhrpark : fahrzeuge, historique des zuordnungen, RLS
+// ===========================================================================
+abschnitt("M. P3 — Fuhrpark (kennzeichen unique, historique par trigger, RLS)");
+
+const js = (row) => (typeof row.r === "string" ? JSON.parse(row.r) : row.r);
+
+// Profils supplémentaires pour P3 (GF/Statistiker : montants überwacht ;
+// Fuhrpark/Verwaltung : écriture fahrzeuge*/kosten).
+U.gf   = "00000000-0000-4000-8000-000000000021";
+U.stat = "00000000-0000-4000-8000-000000000022";
+U.fp   = "00000000-0000-4000-8000-000000000023";
+U.verw = "00000000-0000-4000-8000-000000000024";
+await db.exec(`
+  insert into auth.users (id, email) values
+    ('${U.gf}', 'gf@test'), ('${U.stat}', 'stat@test'),
+    ('${U.fp}', 'fp@test'), ('${U.verw}', 'verw@test');
+  insert into public.profiles (id, email, role, rolle) values
+    ('${U.gf}', 'gf@test', 'dispo', 'geschaeftsfuehrung'),
+    ('${U.stat}', 'stat@test', 'dispo', 'statistiker'),
+    ('${U.fp}', 'fp@test', 'dispo', 'fuhrpark'),
+    ('${U.verw}', 'verw@test', 'dispo', 'verwaltung');
+`);
+
+await erwarteFehler(
+  "kennzeichen unique",
+  `insert into public.fahrzeuge (kennzeichen) values ('B-JO 101')`,
+  [], "duplicate key"
+);
+
+// Historique automatique : aktueller_mitarbeiter_id → fahrzeug_zuordnungen.
+await db.query(`update public.fahrzeuge set aktueller_mitarbeiter_id = $1 where id = $2`, [M1, FZ1]);
+await erwarte(
+  "zuordnung ouverte créée pour M1 (von posé, bis null)",
+  `select count(*) from public.fahrzeug_zuordnungen where fahrzeug_id = $1 and mitarbeiter_id = $2 and bis is null`,
+  [FZ1, M1], 1
+);
+await db.query(`update public.fahrzeuge set aktueller_mitarbeiter_id = $1 where id = $2`, [M2, FZ1]);
+await erwarte(
+  "changement de conducteur → l'ancienne période est close (bis posé)",
+  `select count(*) from public.fahrzeug_zuordnungen where fahrzeug_id = $1 and mitarbeiter_id = $2 and bis is not null`,
+  [FZ1, M1], 1
+);
+await erwarte(
+  "… et une nouvelle période ouverte pour M2",
+  `select count(*) from public.fahrzeug_zuordnungen where fahrzeug_id = $1 and mitarbeiter_id = $2 and bis is null`,
+  [FZ1, M2], 1
+);
+await db.query(`update public.fahrzeuge set notiz = 'Winterreifen' where id = $1`, [FZ1]);
+await erwarte(
+  "update sans changement de conducteur → pas de nouvelle période",
+  `select count(*) from public.fahrzeug_zuordnungen where fahrzeug_id = $1`,
+  [FZ1], 2
+);
+
+// RLS Fuhrpark : fuhrpark rw sur fahrzeuge*, Verwaltung → kosten, MA lecture.
+const totFz = await wert(`select count(*) from public.fahrzeuge`);
+await als("fuhrpark", U.fp);
+await erwarteAffected("fuhrpark change le statut d'un véhicule", `update public.fahrzeuge set status = 'werkstatt' where id = $1`, [FZ1], 1);
+await erwarteAffected(
+  "fuhrpark documente un Ereignis (panne, kosten, datum)",
+  `insert into public.fahrzeug_ereignisse (fahrzeug_id, typ, beschreibung, kosten) values ($1, 'panne', 'Anlasser defekt', 250.00)`,
+  [FZ1], 1
+);
+await als("kraftstoff", U.kraft);
+await erwarteAffected("kraftstoff ne modifie PAS les fahrzeuge (0 ligne)", `update public.fahrzeuge set status = 'verfuegbar' where id = $1`, [FZ1], 0);
+await als("mitarbeiter", U.ma1);
+await erwarte(`le MA LIT les fahrzeuge (choix du véhicule à l'Anfrage — ${totFz})`, `select count(*) from public.fahrzeuge`, [], totFz);
+await erwarteAffected("… mais n'en modifie aucun (0 ligne)", `update public.fahrzeuge set notiz = 'x' where id = $1`, [FZ1], 0);
+await erwarte("le MA ne lit pas les Ereignisse (0 ligne)", `select count(*) from public.fahrzeug_ereignisse`, [], 0);
+await als("verwaltung", U.verw);
+await erwarteAffected(
+  "la Verwaltung saisit une dépense véhicule (Versicherung)",
+  `insert into public.fahrzeug_kosten (fahrzeug_id, typ, betrag) values ($1, 'versicherung', 99.99)`,
+  [FZ1], 1
+);
+await als("statistiker", U.stat);
+await erwarte("le Statistiker lit les fahrzeug_kosten (remontée §7)", `select count(*) >= 1 from public.fahrzeug_kosten`, [], "true");
+await als("mitarbeiter", U.ma1);
+await erwarte("le MA ne lit pas les fahrzeug_kosten (0 ligne)", `select count(*) from public.fahrzeug_kosten`, [], 0);
+await alsServer();
+
+// ===========================================================================
+// N. P3 — Kraftstoff-Anfragen : CHECK Besonderheit, calcul serveur, idempotence
+// ===========================================================================
+abschnitt("N. P3 — Anfragen (Besonderheit, Auto/Bus, Umwege, offline, idempotence)");
+
+const SP1 = await wert(
+  `insert into public.schichten (baustelle_id, datum, von, bis, typ) values ($1, date '2026-09-07', time '07:00', time '15:00', 'Tagschicht') returning id`,
+  [B3]
+);
+await db.query(`insert into public.zuweisungen (schicht_id, mitarbeiter_id) values ($1, $2)`, [SP1, M1]);
+
+// CHECK : Besonderheit ⇔ hors Schicht, grund obligatoire.
+await erwarteFehler(
+  "CHECK : sans Schicht, besonderheit=false interdit",
+  `insert into public.kraftstoff_anfragen (mitarbeiter_id, besonderheit) values ('${M1}', false)`,
+  [], "anfrage_besonderheit_kohaerenz"
+);
+await erwarteFehler(
+  "CHECK : Besonderheit sans grund interdite",
+  `insert into public.kraftstoff_anfragen (mitarbeiter_id, besonderheit) values ('${M1}', true)`,
+  [], "anfrage_besonderheit_grund"
+);
+await erwarteFehler(
+  "CHECK : besonderheit=true AVEC Schicht interdite",
+  `insert into public.kraftstoff_anfragen (mitarbeiter_id, schicht_id, besonderheit, besonderheit_grund) values ('${M1}', '${SP1}', true, 'x')`,
+  [], "anfrage_besonderheit_kohaerenz"
+);
+
+// A1 : Auto (FZ1, verbrauch app_config 8 l/100), 25 km simples aller-retour
+// + Umweg 6 km = 56 km → 56 × 8/100 × 2 € = 8,96 €.
+await als("mitarbeiter", U.ma1);
+const rA1 = js(await un(`select public.kraftstoff_anfrage_einreichen($1::jsonb, 'req-p3-a1') as r`, [JSON.stringify({
+  schicht_id: SP1, fahrzeug_id: FZ1, start_adresse: "Musterstr. 1, Berlin",
+  endpunkte: ["Gleisweg 3"], hin_rueck: true, km_einfach: 25,
+  umwege: [{ adresse: "Tankstelle Nord", grund: "Material abholen", km: 6 }],
+})]));
+const A1 = rA1.anfrage_id;
+await alsServer();
+await erwarte("A1 eingereicht", `select status from public.kraftstoff_anfragen where id = $1`, [A1], "eingereicht");
+await erwarte("km serveur : 25×2 + 6 Umweg = 56", `select km_berechnet from public.kraftstoff_anfragen where id = $1`, [A1], 56);
+await erwarte("Vorschlag serveur : 56 km × 8 l/100 × 2 €/l = 8.96", `select betrag_vorschlag from public.kraftstoff_anfragen where id = $1`, [A1], "8.96");
+await erwarte("Umweg enregistré avec son grund", `select count(*) from public.kraftstoff_umwege where anfrage_id = $1 and grund = 'Material abholen'`, [A1], 1);
+await erwarte(
+  "notification au rôle kraftstoff (anfrage eingereicht)",
+  `select count(*) from public.notifications where empfaenger_id = $1 and typ = 'kraftstoff_anfrage_eingereicht' and ref_id = $2`,
+  [U.kraft, A1], 1
+);
+
+await als("mitarbeiter", U.ma1);
+await erwarteFehler(
+  "Umweg sans grund → refus (cahier §1)",
+  `select public.kraftstoff_anfrage_einreichen($1::jsonb, 'req-p3-ax')`,
+  [JSON.stringify({ schicht_id: SP1, km_einfach: 5, umwege: [{ adresse: "Irgendwo", km: 2 }] })],
+  "Umweg"
+);
+await als("mitarbeiter", U.ma2);
+await erwarteFehler(
+  "MA non planifié sur le Schicht → refus",
+  `select public.kraftstoff_anfrage_einreichen($1::jsonb, 'req-p3-ay')`,
+  [JSON.stringify({ schicht_id: SP1, km_einfach: 5 })],
+  "nicht eingeplant"
+);
+
+// A2 : Besonderheit en Bus (FZ2 sans verbrauch → app_config 12 l/100),
+// 10 km simples SANS retour → 10 × 12/100 × 2 € = 2,40 €.
+await als("mitarbeiter", U.ma1);
+const rA2 = js(await un(`select public.kraftstoff_anfrage_einreichen($1::jsonb, 'req-p3-a2') as r`, [JSON.stringify({
+  fahrzeug_id: FZ2, besonderheit_grund: "Material vom Lager holen", hin_rueck: false, km_einfach: 10,
+})]));
+const A2 = rA2.anfrage_id;
+// A3 : véhicule avec verbrauch PROPRE (6,5 l/100) — prime sur la config ;
+// km_berechnet fournis directement (déjà totaux) : 100 × 6,5/100 × 2 = 13,00.
+const rA3 = js(await un(`select public.kraftstoff_anfrage_einreichen($1::jsonb, 'req-p3-a3') as r`, [JSON.stringify({
+  schicht_id: SP1, fahrzeug_id: FZ3, km_berechnet: 100,
+})]));
+const A3 = rA3.anfrage_id;
+// A_OFF : envoi hors-ligne, sans km → sans Vorschlag (§4.5).
+const rOff = js(await un(`select public.kraftstoff_anfrage_einreichen($1::jsonb, 'req-p3-aoff') as r`, [JSON.stringify({
+  schicht_id: SP1, fahrzeug_id: FZ1,
+})]));
+const AOFF = rOff.anfrage_id;
+await alsServer();
+await erwarte("A2 : Besonderheit détectée (hors Schicht)", `select besonderheit from public.kraftstoff_anfragen where id = $1`, [A2], "true");
+await erwarte("A2 : Bus via app_config → 2.40", `select betrag_vorschlag from public.kraftstoff_anfragen where id = $1`, [A2], "2.40");
+await erwarte("A3 : verbrauch propre du véhicule (6,5) → 13.00", `select betrag_vorschlag from public.kraftstoff_anfragen where id = $1`, [A3], "13.00");
+await erwarte("A_OFF : offline (sans km) → Vorschlag null, calcul à la réception", `select km_berechnet is null and betrag_vorschlag is null from public.kraftstoff_anfragen where id = $1`, [AOFF], "true");
+
+// Idempotence de l'einreichen (rejeu de l'outbox offline).
+await als("mitarbeiter", U.ma1);
+const rA1b = js(await un(`select public.kraftstoff_anfrage_einreichen($1::jsonb, 'req-p3-a1') as r`, [JSON.stringify({
+  schicht_id: SP1, fahrzeug_id: FZ1, km_einfach: 25,
+})]));
+await alsServer();
+if (rA1b.bereits_verarbeitet === true && rA1b.anfrage_id === A1) ok("rejeu einreichen (même request_id) → bereits_verarbeitet + même Anfrage");
+else ko("rejeu einreichen — aurait dû retourner l'Anfrage existante sans doublon");
+await erwarte("… une seule Anfrage pour ce request_id", `select count(*) from public.kraftstoff_anfragen where client_request_id = 'req-p3-a1'`, [], 1);
+
+// ===========================================================================
+// O. P3 — annehmen / ablehnen : notiz obligatoire, deux montants, agrégat
+// ===========================================================================
+abschnitt("O. P3 — annehmen/ablehnen (notiz, transaction, erinnerung, agg au centime)");
+
+await als("mitarbeiter", U.ma1);
+await erwarteFehler("un MA n'accepte pas d'Anfrage (permission)", `select public.anfrage_annehmen('${A1}', 10, 'x')`, [], "kraftstoff.bearbeiten");
+await als("kraftstoff", U.kraft);
+await erwarteFehler("annehmen SANS notiz de documentation → refus", `select public.anfrage_annehmen('${A1}', 20.00, '  ')`, [], "Notiz");
+const rAn1 = js(await un(`select public.anfrage_annehmen($1, 20.00, 'Pauschale wegen Umleitung B96', 'req-p3-an1') as r`, [A1]));
+const TX1 = rAn1.transaktion_id;
+const BLG1 = rAn1.tankbeleg_id;
+await alsServer();
+await erwarte("A1 angenommen", `select status from public.kraftstoff_anfragen where id = $1`, [A1], "angenommen");
+await erwarte(
+  "les DEUX montants stockés et visibles (vorschlag 8.96 / freigegeben 20.00)",
+  `select betrag_vorschlag = 8.96 and betrag_freigegeben = 20.00 from public.kraftstoff_anfragen where id = $1`,
+  [A1], "true"
+);
+await erwarte("bearbeiter + notiz documentés", `select bearbeiter_id = $2 and bearbeitung_notiz like '%B96%' from public.kraftstoff_anfragen where id = $1`, [A1, U.kraft], "true");
+await erwarte("transaction créée : le montant ENVOYÉ (20.00)", `select betrag from public.kraftstoff_transaktionen where id = $1`, [TX1], "20.00");
+await erwarte("tankbeleg 'fehlt' créé (betrag_gesendet copié)", `select status = 'fehlt' and betrag_gesendet = 20.00 from public.tankbelege where id = $1`, [BLG1], "true");
+await erwarte(
+  "erinnerung tankbeleg posée (~14 j app_config, eskalation kraftstoff, empfänger MA)",
+  `select naechste_am between now() + interval '13 days' and now() + interval '15 days'
+          and eskalation_rolle = 'kraftstoff' and empfaenger_id = $2 and aktiv
+   from public.erinnerungen where typ = 'tankbeleg' and ref_tabelle = 'tankbelege' and ref_id = $1`,
+  [BLG1, U.ma1], "true"
+);
+await erwarte(
+  "notification MA (montant freigegeben, wichtig)",
+  `select count(*) from public.notifications where empfaenger_id = $1 and typ = 'kraftstoff_anfrage_angenommen' and prioritaet = 'wichtig' and titel like '%20.00%'`,
+  [U.ma1], 1
+);
+await erwarte(
+  "montants überwacht : info à GF, Teamleiter ET Statistiker (§15)",
+  `select count(distinct empfaenger_id) from public.notifications where typ = 'kraftstoff_freigabe' and ref_id = $1 and prioritaet = 'info' and empfaenger_id in ('${U.gf}', '${U.tl}', '${U.stat}')`,
+  [A1], 3
+);
+await erwarte("agg : volet Baustellen au centime (20.00 le 07.09)", `select baustellen_kosten from public.agg_kraftstoff where tag = date '2026-09-07'`, [], "20.00");
+await erwarte("… et rien côté Besonderheiten ce jour-là", `select besonderheiten_kosten from public.agg_kraftstoff where tag = date '2026-09-07'`, [], "0.00");
+
+// Idempotence : rejeu du même request_id → rien de ré-appliqué.
+await als("kraftstoff", U.kraft);
+const rAn1b = js(await un(`select public.anfrage_annehmen($1, 20.00, 'Pauschale wegen Umleitung B96', 'req-p3-an1') as r`, [A1]));
+await alsServer();
+if (rAn1b.bereits_verarbeitet === true) ok("rejeu annehmen → bereits_verarbeitet");
+else ko("rejeu annehmen — aurait dû être ignoré");
+await erwarte("… une seule transaction pour A1", `select count(*) from public.kraftstoff_transaktionen where anfrage_id = $1`, [A1], 1);
+await erwarte("… agrégat inchangé (20.00)", `select baustellen_kosten from public.agg_kraftstoff where tag = date '2026-09-07'`, [], "20.00");
+
+// A2 (Besonderheit) : accepte au Vorschlag → volet Besonderheiten.
+await als("kraftstoff", U.kraft);
+const rAn2 = js(await un(`select public.anfrage_annehmen($1, 2.40, 'Materialfahrt Lager', 'req-p3-an2') as r`, [A2]));
+const TX2 = rAn2.transaktion_id;
+const BLG2 = rAn2.tankbeleg_id;
+await alsServer();
+await erwarte("agg : volet Besonderheiten au centime (2.40 aujourd'hui)", `select besonderheiten_kosten from public.agg_kraftstoff where tag = current_date`, [], "2.40");
+await erwarte("… sans polluer le volet Baustellen du jour", `select baustellen_kosten from public.agg_kraftstoff where tag = current_date`, [], "0.00");
+
+// Chemin migration §6 : INSERT direct déjà angenommen → compté ; DELETE → décompté.
+const AMIG = await wert(
+  `insert into public.kraftstoff_anfragen (mitarbeiter_id, besonderheit, besonderheit_grund, status, betrag_freigegeben)
+   values ('${M2}', true, 'Migration fuelwk', 'angenommen', 7.00) returning id`
+);
+await erwarte("INSERT migration déjà angenommen → compté (2.40 + 7.00 = 9.40)", `select besonderheiten_kosten from public.agg_kraftstoff where tag = current_date`, [], "9.40");
+await db.query(`delete from public.kraftstoff_anfragen where id = $1`, [AMIG]);
+await erwarte("DELETE → décompté par delta (retour à 2.40)", `select besonderheiten_kosten from public.agg_kraftstoff where tag = current_date`, [], "2.40");
+
+// ablehnen : motif obligatoire, notification, pas d'agrégat.
+await als("kraftstoff", U.kraft);
+await erwarteFehler("ablehnen SANS motif → refus", `select public.anfrage_ablehnen('${A3}', '')`, [], "Ablehnungsgrund");
+await erwarte("ablehnen avec motif → abgelehnt", `select (public.anfrage_ablehnen($1, 'Strecke unplausibel', 'req-p3-ab1')) ->> 'status'`, [A3], "abgelehnt");
+await erwarteFehler("annehmen d'une Anfrage déjà traitée → refus", `select public.anfrage_annehmen('${A3}', 13.00, 'zu spät')`, [], "bereits bearbeitet");
+await alsServer();
+await erwarte(
+  "notification MA avec le motif du refus",
+  `select count(*) from public.notifications where empfaenger_id = $1 and typ = 'kraftstoff_anfrage_abgelehnt' and text like '%unplausibel%' and ref_id = $2`,
+  [U.ma1, A3], 1
+);
+await erwarte("un refus n'entre jamais dans l'agrégat (toujours 20.00 le 07.09)", `select baustellen_kosten from public.agg_kraftstoff where tag = date '2026-09-07'`, [], "20.00");
+
+// ===========================================================================
+// P. P3 — Tankbelege + OCR + saldo (invariants ma_konten)
+// ===========================================================================
+abschnitt("P. P3 — Tankbelege (différence, OCR en Vorschlag, saldo par trigger, Aufrechnung)");
+
+// Invariant : le saldo n'est modifié QUE par trigger sur les bewegungen.
+await erwarteFehler(
+  "INSERT direct d'un saldo ≠ 0 → refus (même côté serveur)",
+  `insert into public.ma_konten (mitarbeiter_id, saldo) values ('${M2}', 5)`,
+  [], "ma_konto_bewegungen"
+);
+await erwarteAffected("créer un konto à saldo 0 est permis", `insert into public.ma_konten (mitarbeiter_id) values ($1)`, [M2], 1);
+await erwarteFehler(
+  "UPDATE direct du saldo → refus (invariant)",
+  `update public.ma_konten set saldo = 999 where mitarbeiter_id = '${M2}'`,
+  [], "ma_konto_bewegungen"
+);
+await db.query(`insert into public.ma_konto_bewegungen (mitarbeiter_id, betrag, grund) values ($1, -3.00, 'korrektur')`, [M2]);
+await erwarte("le saldo suit EXCLUSIVEMENT les bewegungen (-3.00)", `select saldo from public.ma_konten where mitarbeiter_id = $1`, [M2], "-3.00");
+await erwarteFehler(
+  "les bewegungen sont immuables (UPDATE refusé)",
+  `update public.ma_konto_bewegungen set betrag = -300 where mitarbeiter_id = '${M2}'`,
+  [], "unveränderlich"
+);
+await erwarteFehler(
+  "… et indélébiles (DELETE refusé — Korrektur = nouvelle bewegung)",
+  `delete from public.ma_konto_bewegungen where mitarbeiter_id = '${M2}'`,
+  [], "unveränderlich"
+);
+
+// Upload du Beleg (dateien) par le MA — created_by forcé.
+await als("mitarbeiter", U.ma1);
+const D1 = await wert(`insert into public.dateien (pfad, klassifikation) values ('belege/tx-a1.jpg', 'tankbeleg') returning id`);
+await alsServer();
+await erwarte("datei : created_by forcé à auth.uid()", `select created_by from public.dateien where id = $1`, [D1], U.ma1);
+
+// Beleg < envoyé : 12,50 € saisis (OCR lit 12,80) pour 20,00 € envoyés.
+await als("mitarbeiter", U.ma2);
+await erwarteFehler("un autre MA ne dépose pas le Beleg d'autrui", `select public.tankbeleg_einreichen('${TX1}', null, 12.50)`, [], "gehört nicht");
+await als("mitarbeiter", U.ma1);
+const rB1 = js(await un(`select public.tankbeleg_einreichen($1, $2, 12.50, 12.80, 'req-p3-b1') as r`, [TX1, D1]));
+await alsServer();
+await erwarte(
+  "la SAISIE du MA fait foi (12.50) — l'OCR n'est qu'un Vorschlag (12.80)",
+  `select beleg_betrag = 12.50 and ocr_betrag = 12.80 and ocr_status = 'vorschlag' from public.tankbelege where id = $1`,
+  [BLG1], "true"
+);
+await erwarte("différence dans le BON sens : beleg − envoyé = -7.50 (réclamable)", `select differenz from public.tankbelege where id = $1`, [BLG1], "-7.50");
+await erwarte("bewegung négative créée (tankbeleg_differenz)", `select count(*) from public.ma_konto_bewegungen where ref_id = $1 and grund = 'tankbeleg_differenz' and betrag = -7.50`, [BLG1], 1);
+await erwarte("saldo du MA : -7.50 (par trigger)", `select saldo from public.ma_konten where mitarbeiter_id = $1`, [M1], "-7.50");
+await erwarte(
+  "notification MA : différence portée au compte",
+  `select count(*) from public.notifications where empfaenger_id = $1 and typ = 'tankbeleg_differenz' and ref_id = $2`,
+  [U.ma1, BLG1], 1
+);
+await erwarte("l'Anfrage passe beleg_erhalten", `select status from public.kraftstoff_anfragen where id = $1`, [A1], "beleg_erhalten");
+await erwarte("la relance tankbeleg est désactivée", `select aktiv from public.erinnerungen where typ = 'tankbeleg' and ref_id = $1`, [BLG1], "false");
+
+// Idempotence : rejeu du dépôt — une seule bewegung, saldo inchangé.
+await als("mitarbeiter", U.ma1);
+const rB1b = js(await un(`select public.tankbeleg_einreichen($1, $2, 12.50, 12.80, 'req-p3-b1') as r`, [TX1, D1]));
+await alsServer();
+if (rB1b.bereits_verarbeitet === true) ok("rejeu tankbeleg_einreichen → bereits_verarbeitet");
+else ko("rejeu tankbeleg_einreichen — aurait dû être ignoré");
+await erwarte("… une seule bewegung de différence", `select count(*) from public.ma_konto_bewegungen where ref_id = $1`, [BLG1], 1);
+await erwarte("… saldo inchangé (-7.50)", `select saldo from public.ma_konten where mitarbeiter_id = $1`, [M1], "-7.50");
+
+// Prüfung avec reprise EXPLICITE de l'OCR (12.80) → korrektur +0.30.
+await als("mitarbeiter", U.ma1);
+await erwarteFehler("un MA ne prüft pas de Beleg", `select public.tankbeleg_pruefen('${BLG1}')`, [], "kraftstoff.bearbeiten");
+await als("kraftstoff", U.kraft);
+const rP1 = js(await un(`select public.tankbeleg_pruefen($1, null, true, 'req-p3-pr1') as r`, [BLG1]));
+await alsServer();
+await erwarte(
+  "OCR repris sur décision du gestionnaire → betrag 12.80, status uebernommen",
+  `select beleg_betrag = 12.80 and ocr_status = 'uebernommen' and status = 'geprueft' and geprueft_von = $2 from public.tankbelege where id = $1`,
+  [BLG1, U.kraft], "true"
+);
+await erwarte("korrektur-bewegung du delta (+0.30)", `select count(*) from public.ma_konto_bewegungen where ref_id = $1 and grund = 'korrektur' and betrag = 0.30`, [BLG1], 1);
+await erwarte("saldo ajusté au centime (-7.20)", `select saldo from public.ma_konten where mitarbeiter_id = $1`, [M1], "-7.20");
+await erwarte("différence recalculée (-7.20)", `select differenz from public.tankbelege where id = $1`, [BLG1], "-7.20");
+await erwarte("l'Anfrage est abgeschlossen", `select status from public.kraftstoff_anfragen where id = $1`, [A1], "abgeschlossen");
+
+// L'OCR n'est JAMAIS appliqué seul : Prüfung SANS ocr_uebernommen garde la saisie.
+await als("mitarbeiter", U.ma1);
+await db.query(`select public.tankbeleg_einreichen($1, null, 2.40, 9.99, 'req-p3-b2')`, [TX2]);
+await als("kraftstoff", U.kraft);
+await db.query(`select public.tankbeleg_pruefen($1, null, false, 'req-p3-pr2')`, [BLG2]);
+await alsServer();
+await erwarte(
+  "Prüfung sans ocr_uebernommen → la saisie reste (2.40), OCR écarté (korrigiert)",
+  `select beleg_betrag = 2.40 and ocr_status = 'korrigiert' and status = 'geprueft' from public.tankbelege where id = $1`,
+  [BLG2], "true"
+);
+await erwarte("beleg = envoyé → aucune bewegung, saldo intact (-7.20)", `select saldo from public.ma_konten where mitarbeiter_id = $1`, [M1], "-7.20");
+await erwarte("… zéro bewegung pour ce Beleg", `select count(*) from public.ma_konto_bewegungen where ref_id = $1`, [BLG2], 0);
+
+// Aufrechnung : freigeschaltet → le saldo négatif est défalqué du prochain envoi.
+await als("mitarbeiter", U.ma1);
+await erwarteFehler("un MA ne se freischaltet pas lui-même", `select public.aufrechnung_freischalten('${M1}', true)`, [], "kraftstoff.bearbeiten");
+await als("kraftstoff", U.kraft);
+await db.query(`select public.aufrechnung_freischalten($1, true, 'req-p3-fs1')`, [M1]);
+await alsServer();
+await erwarte("aufrechnung freigeschaltet", `select aufrechnung_freigeschaltet from public.ma_konten where mitarbeiter_id = $1`, [M1], "true");
+
+await als("mitarbeiter", U.ma1);
+const rA5 = js(await un(`select public.kraftstoff_anfrage_einreichen($1::jsonb, 'req-p3-a5') as r`, [JSON.stringify({
+  schicht_id: SP1, fahrzeug_id: FZ1, km_einfach: 10,
+})]));
+const A5 = rA5.anfrage_id;
+await als("kraftstoff", U.kraft);
+const rAn5 = js(await un(`select public.anfrage_annehmen($1, 5.00, 'Kurzstrecke, Standard', 'req-p3-an5') as r`, [A5]));
+const TX5 = rAn5.transaktion_id;
+const BLG5 = rAn5.tankbeleg_id;
+await alsServer();
+await erwarte("saldo -7.20 → aufrechnung de 5.00 : rien n'est envoyé (0.00)", `select betrag from public.kraftstoff_transaktionen where id = $1`, [TX5], "0.00");
+await erwarte("bewegung 'aufrechnung' (+5.00) tracée", `select count(*) from public.ma_konto_bewegungen where ref_id = $1 and grund = 'aufrechnung' and betrag = 5.00`, [TX5], 1);
+await erwarte("saldo après aufrechnung : -2.20", `select saldo from public.ma_konten where mitarbeiter_id = $1`, [M1], "-2.20");
+
+// Rappels SANS blocage : Beleg fehlend n'empêche AUCUNE nouvelle Anfrage.
+await als("mitarbeiter", U.ma1);
+const rA6 = js(await un(`select public.kraftstoff_anfrage_einreichen($1::jsonb, 'req-p3-a6') as r`, [JSON.stringify({
+  besonderheit_grund: "Werkzeugtransport", fahrzeug_id: FZ1, km_einfach: 5, hin_rueck: false,
+})]));
+await alsServer();
+await erwarte(
+  "Beleg fehlend (A5) → la nouvelle Anfrage passe quand même (sans blocage)",
+  `select status from public.kraftstoff_anfragen where id = $1`,
+  [rA6.anfrage_id], "eingereicht"
+);
+
+// Relances P2 réutilisées : échue → rappel MA, stufe suit sur le Beleg,
+// puis escalade kraftstoff — toujours sans blocage.
+await db.query(`update public.erinnerungen set naechste_am = now() - interval '1 hour' where typ = 'tankbeleg' and ref_id = $1`, [BLG5]);
+await erwarte("scan : la relance tankbeleg échue est traitée", `select public.erinnerungen_verarbeiten()`, [], 1);
+await erwarte(
+  "rappel au MA (erinnerung_tankbeleg)",
+  `select count(*) from public.notifications where empfaenger_id = $1 and typ = 'erinnerung_tankbeleg' and ref_id = $2`,
+  [U.ma1, BLG5], 1
+);
+await erwarte("la stufe remonte sur le Beleg (file du gestionnaire)", `select erinnerungs_stufe from public.tankbelege where id = $1`, [BLG5], 2);
+await db.query(`update public.erinnerungen set naechste_am = now() - interval '1 minute' where typ = 'tankbeleg' and ref_id = $1`, [BLG5]);
+await erwarte("scan suivant : escalade", `select public.erinnerungen_verarbeiten()`, [], 1);
+await erwarte(
+  "eskalation kritisch au rôle kraftstoff",
+  `select count(*) from public.notifications where empfaenger_id = $1 and typ = 'eskalation_tankbeleg' and prioritaet = 'kritisch' and ref_id = $2`,
+  [U.kraft, BLG5], 1
+);
+await als("mitarbeiter", U.ma1);
+await db.query(`select public.tankbeleg_einreichen($1, null, 0, null, 'req-p3-b5')`, [TX5]);
+await alsServer();
+await erwarte(
+  "même après escalade, le dépôt du Beleg reste possible (aucun blocage)",
+  `select status from public.tankbelege where id = $1`,
+  [BLG5], "eingereicht"
+);
+
+// ===========================================================================
+// Q. P3 — RLS Kraftstoff : MA = ses lignes, kraftstoff rw (RPC), direction ro
+// ===========================================================================
+abschnitt("Q. P3 — RLS Kraftstoff (propres lignes, ro überwacht, écriture RPC-only)");
+
+const totAnf = await wert(`select count(*) from public.kraftstoff_anfragen`);
+const anfM1 = await wert(`select count(*) from public.kraftstoff_anfragen where mitarbeiter_id = $1`, [M1]);
+const totTx = await wert(`select count(*) from public.kraftstoff_transaktionen`);
+const totBlg = await wert(`select count(*) from public.tankbelege`);
+
+await als("mitarbeiter", U.ma1);
+await erwarte(`le MA ne voit que SES Anfragen (${anfM1}/${totAnf})`, `select count(*) from public.kraftstoff_anfragen`, [], anfM1);
+await erwarte(`… ses transactions (${totTx})`, `select count(*) from public.kraftstoff_transaktionen`, [], totTx);
+await erwarte(`… ses Tankbelege (${totBlg})`, `select count(*) from public.tankbelege`, [], totBlg);
+await erwarte("… et uniquement SON saldo", `select count(*) from public.ma_konten where mitarbeiter_id <> $1`, [M1], 0);
+await erwarte("… et uniquement SES bewegungen", `select count(*) from public.ma_konto_bewegungen where mitarbeiter_id <> $1`, [M1], 0);
+await erwarteFehler("aucune écriture directe (INSERT sans GRANT)", `insert into public.kraftstoff_anfragen (mitarbeiter_id, besonderheit, besonderheit_grund) values ('${M1}', true, 'x')`, [], "permission denied");
+await als("mitarbeiter", U.ma2);
+await erwarte("l'autre MA ne voit RIEN des Anfragen de M1", `select count(*) from public.kraftstoff_anfragen`, [], 0);
+await erwarte("… ni ses transactions", `select count(*) from public.kraftstoff_transaktionen`, [], 0);
+await erwarte("… ni ses Belege", `select count(*) from public.tankbelege`, [], 0);
+await erwarte("… mais bien SON propre saldo (-3.00)", `select saldo from public.ma_konten`, [], "-3.00");
+
+// Direction / Statistiker : lecture überwacht, PAS d'écriture.
+await als("teamleiter", U.tl);
+await erwarte(`le Teamleiter lit tout (überwacht, ${totAnf})`, `select count(*) from public.kraftstoff_anfragen`, [], totAnf);
+await erwarteFehler("… mais ne modifie rien (aucun GRANT d'écriture)", `update public.kraftstoff_anfragen set betrag_freigegeben = 1 where mitarbeiter_id = '${M1}'`, [], "permission denied");
+await als("geschaeftsfuehrung", U.gf);
+await erwarte(`la GF lit tout (${totBlg} Belege, saldi inclus)`, `select count(*) from public.tankbelege`, [], totBlg);
+await als("statistiker", U.stat);
+await erwarte(`le Statistiker lit les transactions (${totTx})`, `select count(*) from public.kraftstoff_transaktionen`, [], totTx);
+await als("einsatzplaner", U.planer);
+await erwarte("l'Einsatzplaner (hors matrice §15) ne voit AUCUNE Anfrage", `select count(*) from public.kraftstoff_anfragen`, [], 0);
+
+// kraftstoff : rw via RPC uniquement — jamais en direct ; agrégats interdits.
+await als("kraftstoff", U.kraft);
+await erwarte(`le gestionnaire voit toutes les Anfragen (${totAnf})`, `select count(*) from public.kraftstoff_anfragen`, [], totAnf);
+await erwarteFehler("écriture directe interdite même au gestionnaire (RPC only)", `update public.kraftstoff_anfragen set betrag_freigegeben = 999 where id = '${A5}'`, [], "permission denied");
+await erwarteFehler("agg_kraftstoff inaccessible aux clients (§3.4)", `select count(*) from public.agg_kraftstoff`, [], "permission denied");
+
+// anon : rien.
+await db.query(`reset role`);
+await db.query(`set role anon`);
+await erwarteFehler("anon n'accède pas aux fahrzeuge", `select count(*) from public.fahrzeuge`, [], "permission denied");
+await erwarteFehler("anon n'accède pas aux anfragen", `select count(*) from public.kraftstoff_anfragen`, [], "permission denied");
+await alsServer();
 
 // ---------------------------------------------------------------------------
 // Bilan
