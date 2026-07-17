@@ -46,3 +46,5 @@ Autres décisions actées :
 « le mitarbeiter doit etre capable d envoyer un message groupe au gens de son schicht du jour..ou meme les ecrires en privée » « bref choisir une personne en particulier planifier avec lui pour l ecrire »
 
 « les notifications doivent etre dynamique..quand on clicke sur la notification ca doit proposer un handlung , (un rappel , ecrire au concerner etc tjrs selon la notification...) »
+
+« les notification qui concerne exclusivement un profil particulier ( tank , LN , lohn )ne doivent etre recu que par le profil en particulier pas par tout le monde.. »
