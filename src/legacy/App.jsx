@@ -1877,6 +1877,7 @@ function lnName(baustelle,dd,fname){
   return`LN_${slug(baustelle)||"baustelle"}_${dd?dateLabel(dd).replace(/\./g,"-"):"datum"}${ext}`;}
 function LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,drole}){
   const[seg,setSeg]=useState("woche");
+  const[seen,setSeen]=useState(new Set());
   if(!week&&seg==="woche")return<Empty>Keine Woche vorhanden.</Empty>;
   const E=week?weekEinsaetze(week):[];
   const rows=[];
@@ -1910,7 +1911,6 @@ function LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,d
     if(add.length){setMsgs([...(msgs||[]),...add]);toast(`Nachricht an ${sakName||add.length+" Teammitglieder"} gesendet`);}
     else toast(tt("Kein Mitarbeiter gefunden"),"warn");};
   const sakraMsg=(r)=>sakraAn(r.title,r.dd,r.team,r.sak);
-  const[seen,setSeen]=useState(new Set());
   const lnMustRead=(r)=>r.rec&&r.rec.fileId&&!seen.has(lnKey(week.tag,r.bi,r.d));
   const LN_STATI=[["","fehlt"],["hochgeladen","hochgeladen"],["digital","digital erfasst"],["whatsapp","per WhatsApp erhalten"],["geprueft","geprüft ✓"],["abgelehnt","abgelehnt"]];
   const setStatus=(r,st)=>{
@@ -3999,6 +3999,7 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
   const[p1,setP1]=useState("");const[p2,setP2]=useState("");
   const[bump,setBump]=useState(0);
   const[qn,setQn]=useState("");const[qd,setQd]=useState("");const[qf,setQf]=useState(null);
+  const[busyPw,setBusyPw]=useState(false);const[showP,setShowP]=useState(false);
   if(!me)return<Empty>Profil nicht gefunden.</Empty>;
   const meineQ=(qualis||[]).filter(q=>q.maId===me.id).sort((a,b)=>String(a.ablauf||"9999").localeCompare(String(b.ablauf||"9999")));
   const addQuali=async()=>{const n=clean(qn);if(!n)return toast(tt("Bezeichnung angeben"),"warn");
@@ -4016,7 +4017,6 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
   const down=async(l)=>{const f=await getFile(l.fileId);
     if(!f)return toast(tt("Datei nicht gefunden"),"err");
     downloadDataUrl(f.name||`Lohn_${l.monat}.pdf`,f.data);};
-  const[busyPw,setBusyPw]=useState(false);const[showP,setShowP]=useState(false);
   const savePassword=async()=>{if(p1.length<6)return toast(tt("Passwort: mindestens 6 Zeichen"),"warn");
     if(p1!==p2)return toast(tt("Passwörter stimmen nicht überein"),"warn");
     setBusyPw(true);const{error}=await supabase.auth.updateUser({password:p1});setBusyPw(false);
