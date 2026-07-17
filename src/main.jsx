@@ -3,7 +3,8 @@ import "./supabase.js";
 import React from "react";
 import { createRoot } from "react-dom/client";
 import AuthGate from "./AuthGate.jsx";
-import App from "./App.jsx";
+import App from "./legacy/App.jsx";
+import AppRouter from "./router.jsx";
 
 // Harnais de dev — DÉSACTIVÉ en production (import.meta.env.DEV = false au build).
 //  ?dev=dispo        → compte Disposition/master + données démo locales
@@ -14,7 +15,7 @@ if (dev === "dispo") tree = <App account={{ role: "disposition", drole: "master"
 else if (dev === "ma") tree = <App account={{ role: "mitarbeiter", mitarbeiter_id: new URLSearchParams(location.search).get("mid") || "", __devDemo: true }} />;
 else tree = <AuthGate />;
 
-createRoot(document.getElementById("root")).render(tree);
+createRoot(document.getElementById("root")).render(<AppRouter legacy={tree} />);
 
 // PWA : app installable sur téléphone (icône écran d'accueil, plein écran).
 // Uniquement en production — évite d'interférer avec le HMR en développement.

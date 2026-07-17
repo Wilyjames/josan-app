@@ -4,20 +4,20 @@
 // ============================================================
 import React from "react";
 import * as XLSX from "xlsx";
-import { C, css } from "./styles.js";
-import { LANG, tt, ttFor, LANGS, setActiveLang } from "./i18n.js";
-import { supabase } from "./supabase.js";
-import { DAYS, DAYS_S, isoWeek, dateLabel, isoDay, weekTagFor, weekLabel, dayDate, revDate, today0, monthKey, monthLabel } from "./lib/dates.js";
-import { emLow, tsLabel, clean, isX, euro, parseHM, fmtH, initials, normTel, waLink, slug, uid, fmtCountdown } from "./lib/format.js";
-import { HAS_WS, DEMO, setDemo, sGet, sSet, MODE } from "./lib/storage.js";
-import { distanceKm } from "./lib/geo.js";
-import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataUrl } from "./lib/files.js";
-import { DROLE_LABEL, DROLE_IC, dpAvatarId, dispoName, DISPO_ALLOW, BILANZ_SECS, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER } from "./lib/roles.js";
-import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, zuschlaegeFuer, lohnVoll, setPausenregel, normSd, isSakraFn, netMinutes, maByName, rateFor } from "./lib/lohn.js";
-import { PSA_BASE, PSA, SAFE_BASE, SAFE, psaFor, safeFor } from "./lib/psa.js";
-import { FUNKTIONEN, STATUS, MAT_STATUS, packWeek, unpackWeek, emptyBlock, weekEinsaetze, blockDays, computeWeek, allEinsaetze, weekIndexForDate, sakraOf, ruheVerstoesse, buildAbsences, isAbsent, nextShifts, buildICS } from "./lib/woche.js";
-import { parseWorkbook, exportWorkbook, parseRegister, exportBaukastenExcel } from "./lib/excel.js";
-import { AUSGABE_TYPEN, FIN_DEF, normFin, KM_EINHEIT, KM_KAT, isRegStorno, buildGeld, calcFuelWeek, kostenmodellRechnen } from "./lib/geld.js";
+import { C, css } from "../styles.js";
+import { LANG, tt, ttFor, LANGS, setActiveLang } from "../i18n.js";
+import { supabase } from "../supabase.js";
+import { DAYS, DAYS_S, isoWeek, dateLabel, isoDay, weekTagFor, weekLabel, dayDate, revDate, today0, monthKey, monthLabel } from "../lib/dates.js";
+import { emLow, tsLabel, clean, isX, euro, parseHM, fmtH, initials, normTel, waLink, slug, uid, fmtCountdown } from "../lib/format.js";
+import { HAS_WS, DEMO, setDemo, sGet, sSet, MODE } from "../lib/storage.js";
+import { distanceKm } from "../lib/geo.js";
+import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataUrl } from "../lib/files.js";
+import { DROLE_LABEL, DROLE_IC, dpAvatarId, dispoName, DISPO_ALLOW, BILANZ_SECS, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER } from "../lib/roles.js";
+import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, zuschlaegeFuer, lohnVoll, setPausenregel, normSd, isSakraFn, netMinutes, maByName, rateFor } from "../lib/lohn.js";
+import { PSA_BASE, PSA, SAFE_BASE, SAFE, psaFor, safeFor } from "../lib/psa.js";
+import { FUNKTIONEN, STATUS, MAT_STATUS, packWeek, unpackWeek, emptyBlock, weekEinsaetze, blockDays, computeWeek, allEinsaetze, weekIndexForDate, sakraOf, ruheVerstoesse, buildAbsences, isAbsent, nextShifts, buildICS } from "../lib/woche.js";
+import { parseWorkbook, exportWorkbook, parseRegister, exportBaukastenExcel } from "../lib/excel.js";
+import { AUSGABE_TYPEN, FIN_DEF, normFin, KM_EINHEIT, KM_KAT, isRegStorno, buildGeld, calcFuelWeek, kostenmodellRechnen } from "../lib/geld.js";
 
 
 const {useState,useMemo,useRef,useEffect,useCallback}=React;
@@ -552,7 +552,7 @@ export default function App({account,onSignOut}={}){
       catch(err){toast("Import-Fehler: "+err.message,"err");}};
     rd.readAsArrayBuffer(f);};
   const importSharePoint=async()=>{try{
-    const mod=await import("./sharepoint.js");
+    const mod=await import("../sharepoint.js");
     if(!mod.sharepointConfigured()){toast("SharePoint noch nicht konfiguriert (Client-ID in .env fehlt).","warn");return;}
     const url=window.prompt("SharePoint-Link zur Excel-Datei einfügen:","");
     if(!url)return;
