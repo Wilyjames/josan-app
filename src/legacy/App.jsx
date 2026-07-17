@@ -15,7 +15,7 @@ import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataU
 import { DROLE_LABEL, DROLE_IC, dpAvatarId, dispoName, DISPO_ALLOW, BILANZ_SECS, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER } from "../lib/roles.js";
 import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, zuschlaegeFuer, lohnVoll, setPausenregel, normSd, isSakraFn, netMinutes, maByName, rateFor } from "../lib/lohn.js";
 import { PSA_BASE, PSA, SAFE_BASE, SAFE, psaFor, safeFor } from "../lib/psa.js";
-import { FUNKTIONEN, STATUS, MAT_STATUS, packWeek, unpackWeek, emptyBlock, weekEinsaetze, blockDays, computeWeek, allEinsaetze, weekIndexForDate, sakraOf, ruheVerstoesse, buildAbsences, isAbsent, nextShifts, buildICS } from "../lib/woche.js";
+import { FUNKTIONEN, STATUS, MAT_STATUS, packWeek, unpackWeek, emptyBlock, weekEinsaetze, blockDays, computeWeek, allEinsaetze, weekIndexForDate, sakraOf, ruheVerstoesse, buildAbsences, isAbsent, nextShifts, buildICS, weekAuslastung, auslastungStufe, AUSLASTUNG_SEUIL_H, noteStufe } from "../lib/woche.js";
 import { planungRepository } from "../data/repositories/planung.js";
 import { queryClient } from "../data/queryClient.js";
 import { NotificationBell, PushOptIn } from "../modules/notifications/index.js";
@@ -241,6 +241,10 @@ function demoData(){
       "franck-nami":{std:17,"150 SA":19},
       "mesut-akbas":{std:16.5},
       "bertan-bogazkaya":{std:17,"325 BÜP":20}},
+    // Leistungsnote (Zuverlässigkeit 0–5) je Mitarbeiter — Demo-Quelle, bis die
+    // echte Bewertungstabelle in P5 kommt (Wortlaut: „chaque mitarbeiter doit
+    // pouvoir etre noté"). Nur Dispo/Leitung sichtbar, NIE für den Mitarbeiter.
+    noten:{"daniel-hebinger":4.6,"teddy-noumsi":3.2,"franck-nami":4.9,"mesut-akbas":2.8,"bertan-bogazkaya":4.1},
     mitarbeiter:[
     {id:"daniel-hebinger",name:"Daniel Hebinger",start:"Alzeyer Str. 113, Flörsheim-Dalsheim",tel:"491603341804",pin:"1804",setupOk:true,sprache:"de",geburtstag:geb(0)},
     {id:"teddy-noumsi",name:"Teddy Noumsi",start:"Langgasse 27, Messel",tel:"4917645972605",pin:"2605",setupOk:true,sprache:"fr",geburtstag:geb(40)},
@@ -1171,6 +1175,19 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   const dayCount={};E.forEach(e=>{if(!e.gm)return;const k=e.gm+"|"+e.tag;dayCount[k]=(dayCount[k]||0)+1;});
   const monthH={};allEinsaetze(data).forEach(x=>{if(!x.wirk.zaehlt)return;const dd=dayDate(x.monday,x.tag);
     if(dd&&week.monday&&monthKey(dd)===monthKey(revDate(week.monday)||dd))monthH[x.name]=(monthH[x.name]||0)+x.net;});
+  // Auslastung der ANGEZEIGTEN Woche je Mitarbeiter (Wortlaut §10: nicht überlasten).
+  const weekH=weekAuslastung(week);
+  const noten=data.stammdaten.noten||{};
+  const AUSL_C={ok:C.green,warn:C.amber,over:C.red};
+  const NOTE_C={gut:C.green,mittel:C.amber,schwach:C.red};
+  // Wochen-Auslastung als Chip (Σ h/W, Ampel). Nur bei geplanten Stunden.
+  const auslChip=(name)=>{const wh=name&&weekH[name];if(!wh)return null;
+    return<span className="wchip" title={`${tt("Auslastung diese Woche")} — ${tt("Referenz ArbZG")} ${AUSLASTUNG_SEUIL_H} h/W`}
+      style={{background:C.lineSoft,color:AUSL_C[auslastungStufe(wh)]}}>Σ {fmtH(wh)} h/W</span>;};
+  // Leistungsnote als Chip (★, Ampel). Nur Dispo/Leitung — nie beim Mitarbeiter.
+  const noteChip=(name)=>{const ma=name&&maByName(data.stammdaten,name);const st=ma&&noteStufe(noten[ma.id]);if(!st)return null;
+    return<span className="wchip" title={tt("Leistungsnote (nur für Disposition sichtbar)")}
+      style={{background:C.lineSoft,color:NOTE_C[st]}}>★ {(+noten[ma.id]).toFixed(1)}</span>;};
   const freiFor=(d)=>{const busy=new Set(E.filter(x=>x.tag===d).map(x=>x.name));const dd=dayDate(week.monday,d);
     const vOf=(n)=>{const m=maByName(data.stammdaten,n);return dd&&m?((verf||{})[m.id]||{})[isoDay(dd)]||"":"";};
     return maNames.filter(n=>!busy.has(n)&&!isAbsent(abs,n,dd)&&vOf(n)!=="nein")
@@ -1247,7 +1264,10 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
             <button className="linkbtn" style={{marginLeft:"auto"}} title={tt("Freie Mitarbeiter an diesem Tag (fair sortiert: wenigste Monats-Stunden zuerst)")}
               onClick={()=>setFreiOpen({...freiOpen,[d]:!freiOpen[d]})}>frei: {freiFor(d).length}</button></div>
           {freiOpen[d]&&<div className="frei-list">{freiFor(d).slice(0,10).map(n=>
-            <span key={n} className="team-pill">{n}<em className="fns" style={{marginLeft:5,fontStyle:"normal"}}>{fmtH(monthH[n]||0)} h/M</em></span>)}
+            <span key={n} className="team-pill">{n}
+              <em className="fns" style={{marginLeft:5,fontStyle:"normal",color:AUSL_C[auslastungStufe(weekH[n]||0)]}}>{fmtH(weekH[n]||0)} h/W</em>
+              <em className="fns" style={{marginLeft:5,fontStyle:"normal"}}>{fmtH(monthH[n]||0)} h/M</em>
+              {(()=>{const ma=maByName(data.stammdaten,n);const st=ma&&noteStufe(noten[ma.id]);return st?<em className="fns" style={{marginLeft:5,fontStyle:"normal",color:NOTE_C[st]}}>★ {(+noten[ma.id]).toFixed(1)}</em>:null;})()}</span>)}
             {!freiFor(d).length&&<span className="fns">niemand frei</span>}</div>}
           <div className="k2-logi">
             <input className="k2-in grow" value={D.tp} placeholder={tt("📍 Treffpunkt")} onChange={e=>setDay(bi,d,"tp",e.target.value)}/>
@@ -1257,10 +1277,11 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
             <tbody>{b.pers.map((p,pi)=>{const pd=p.perDay[d];const has=clean(pd.gemeldet)||clean(pd.abgerechnet)||clean(pd.funktion);if(!has)return null;
               const nmw=pd.gemeldet||pd.abgerechnet;const a=isAbsent(abs,nmw,dd);const dbl=pd.gemeldet&&dayCount[pd.gemeldet+"|"+d]>1;
               const exp=expiredCerts(qualis,nmw,dd);const az=(arbzg[nmw+"|"+d])||[];
+              const nmC=clean(pd.abgerechnet)||clean(pd.gemeldet); // Auslastung/Note: gleiche Konvention wie weekEinsaetze
               return(<tr key={pi}>
                 <td><select className="k2-in cell" value={pd.funktion} onChange={e=>setP(bi,pi,d,"funktion",e.target.value)}>
                   <option value="">{tt("— Funktion —")}</option>{[...new Set([pd.funktion,...FUNKTIONEN])].filter(Boolean).map(f=><option key={f}>{f}</option>)}</select>{isSakraFn(pd.funktion)&&<span className="sakra-chip">⭐</span>}</td>
-                <td><input list="k2-manames" className="k2-in cell" value={pd.gemeldet||""} placeholder={tt("Name …")} onChange={e=>setP(bi,pi,d,"gemeldet",e.target.value)}/>{a&&<span className="wchip red">{a}!</span>}{dbl&&<span className="wchip amber">Doppel</span>}{exp.length>0&&<span className="wchip red" title={exp.join(", ")}>⚠ {tt("Zert. abgelaufen")}</span>}{az.map((w,wj)=><span key={wj} className="wchip amber" title="Arbeitszeitgesetz">⚠ {w}</span>)}</td>
+                <td><input list="k2-manames" className="k2-in cell" value={pd.gemeldet||""} placeholder={tt("Name …")} onChange={e=>setP(bi,pi,d,"gemeldet",e.target.value)}/>{auslChip(nmC)}{noteChip(nmC)}{a&&<span className="wchip red">{a}!</span>}{dbl&&<span className="wchip amber">Doppel</span>}{exp.length>0&&<span className="wchip red" title={exp.join(", ")}>⚠ {tt("Zert. abgelaufen")}</span>}{az.map((w,wj)=><span key={wj} className="wchip amber" title="Arbeitszeitgesetz">⚠ {w}</span>)}</td>
                 <td><input list="k2-manames" className="k2-in cell" value={pd.abgerechnet||""} placeholder={tt("wie gemeldet")} onChange={e=>setP(bi,pi,d,"abgerechnet",e.target.value)}/></td>
                 <td className="c"><input type="checkbox" checked={isX(pd.auto)} onChange={e=>setP(bi,pi,d,"auto",e.target.checked?"X":"")}/></td>
                 <td className="c">{!nurLesen&&<button className="edp-del" onClick={()=>delP(bi,pi,d)}>×</button>}</td></tr>);})}

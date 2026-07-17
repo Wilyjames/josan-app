@@ -5,6 +5,7 @@ import {
   FUNKTIONEN, STATUS, emptyBlock, packWeek, unpackWeek,
   weekEinsaetze, blockDays, computeWeek, allEinsaetze, weekIndexForDate,
   ruheVerstoesse, buildAbsences, isAbsent, nextShifts,
+  weekAuslastung, auslastungStufe, noteStufe, AUSLASTUNG_SEUIL_H,
 } from "../woche.js";
 
 const mkPers = () => ({ perDay: Array(7).fill(null).map(() => ({ funktion: "", gemeldet: "", abgerechnet: "", auto: "" })) });
@@ -136,6 +137,65 @@ describe("buildAbsences / isAbsent — seuls urlaub/krank GENEHMIGT comptent", (
   it("demande non genehmigt → ignorée ; date null → null", () => {
     expect(isAbsent(abs, "Ole", new Date(2026, 6, 13))).toBeUndefined();
     expect(isAbsent(abs, "Max", null)).toBeNull();
+  });
+});
+
+describe("weekAuslastung — Netto-Minuten je Mitarbeiter de la semaine affichée", () => {
+  it("somme les Einsätze zählend, convention Abgerechnet-first", () => {
+    const a = weekAuslastung(mkWeek());
+    expect(a["Max Muster"]).toBe(450);
+    expect(a["Ole Ersatz"]).toBe(450); // abgerechnet prime sur gemeldet
+    expect(a["Eva Beispiel"]).toBeUndefined();
+  });
+  it("Storniert / Ausfall unbezahlt ne comptent pas", () => {
+    const w = mkWeek();
+    w.blocks[0].days[0].status = "Storniert";
+    expect(weekAuslastung(w)).toEqual({});
+  });
+  it("cumule plusieurs jours pour le même Mitarbeiter", () => {
+    const w = mkWeek();
+    w.blocks[0].days[1] = { ...w.blocks[0].days[1], uhrzeit: "07:00 - 15:00", kunde: "DB Netz" };
+    w.blocks[0].pers[0].perDay[1] = { funktion: "100 SiPO", gemeldet: "Max Muster", abgerechnet: "", auto: "" };
+    expect(weekAuslastung(w)["Max Muster"]).toBe(900);
+  });
+});
+
+describe("auslastungStufe — Ampel (défaut 48 h/W, warn dès 40 h)", () => {
+  it("AUSLASTUNG_SEUIL_H = 48 (référence ArbZG)", () => {
+    expect(AUSLASTUNG_SEUIL_H).toBe(48);
+  });
+  it("grün sous le seuil confortable (< 40 h)", () => {
+    expect(auslastungStufe(0)).toBe("ok");
+    expect(auslastungStufe(39 * 60)).toBe("ok");
+  });
+  it("orange en approche (40..48 h)", () => {
+    expect(auslastungStufe(40 * 60)).toBe("warn");
+    expect(auslastungStufe(47 * 60 + 59)).toBe("warn");
+  });
+  it("rouge au seuil et au-delà (>= 48 h)", () => {
+    expect(auslastungStufe(48 * 60)).toBe("over");
+    expect(auslastungStufe(60 * 60)).toBe("over");
+  });
+  it("seuil configurable (warn = seuil - 8 h)", () => {
+    expect(auslastungStufe(30 * 60, 40)).toBe("ok");
+    expect(auslastungStufe(35 * 60, 40)).toBe("warn");
+    expect(auslastungStufe(40 * 60, 40)).toBe("over");
+  });
+});
+
+describe("noteStufe — Ampel de la note de performance (0–5)", () => {
+  it("gut >= 4, mittel 3..4, schwach < 3", () => {
+    expect(noteStufe(4.6)).toBe("gut");
+    expect(noteStufe(4)).toBe("gut");
+    expect(noteStufe(3.2)).toBe("mittel");
+    expect(noteStufe(3)).toBe("mittel");
+    expect(noteStufe(2.8)).toBe("schwach");
+  });
+  it("valeur vide / invalide → null", () => {
+    expect(noteStufe(null)).toBeNull();
+    expect(noteStufe("")).toBeNull();
+    expect(noteStufe(undefined)).toBeNull();
+    expect(noteStufe("abc")).toBeNull();
   });
 });
 

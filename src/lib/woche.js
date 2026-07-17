@@ -58,6 +58,21 @@ export function sakraOf(week,bi,d,sd,eins){
   if(!list.length)return null;const s=list[0];
   const m=maByName(sd,s.name);return{name:s.name,tel:m?.tel||"",funktion:s.funktion};}
 
+// ---------- Auslastung der laufenden Woche (Wortlaut §10 : nicht überlasten) ----------
+// Netto-Minuten je Mitarbeiter in der ANGEZEIGTEN Woche (nur zählende Einsätze,
+// gleiche Namens-Konvention wie weekEinsaetze/monthH: Abgerechnet, sonst Gemeldet).
+export function weekAuslastung(week){const m={};
+  weekEinsaetze(week).forEach(e=>{if(e.wirk.zaehlt)m[e.name]=(m[e.name]||0)+e.net;});return m;}
+// Ampel zur Wochen-Auslastung. Referenz ArbZG §3: max. Ø 48 h/Woche.
+// grün < warnH · orange warnH..seuil · rot >= seuil.  Eingabe: Minuten.
+export const AUSLASTUNG_SEUIL_H=48;
+export function auslastungStufe(min,seuilH=AUSLASTUNG_SEUIL_H){
+  const h=(min||0)/60,warnH=Math.max(0,seuilH-8); // ein Arbeitstag Puffer vor dem Limit
+  return h>=seuilH?"over":h>=warnH?"warn":"ok";}
+// Ampel zur Leistungsnote (Zuverlässigkeit 0–5). gut / mittel / schwach ; leer → null.
+export function noteStufe(note){if(note==null||note==="")return null;
+  const n=+note;if(Number.isNaN(n))return null;return n>=4?"gut":n>=3?"mittel":"schwach";}
+
 // ---------- Ruhezeit-Radar (V11): < 11 h zwischen Schichtende und nächstem Beginn ----------
 export function ruheVerstoesse(data,fromD,toD){
   const out=[];const byName={};
