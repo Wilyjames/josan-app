@@ -58,3 +58,5 @@ Autres décisions actées :
 « chaquenotification doit ouvrir la partie correspondante pour le bearbeitung du fall ca doit proposer une action a faire »
 
 « je le ditet je le repete ..dans le baustelle kasten design un endroit ou le Einsatzleiter ecrit le material necessaire pour le chantier..il nya une liste de materiel deja dans le excel tabelle ou le stammdaten..il ya le statut ou le materiel peut se trouver..et c est apres cela que le material management commence son travail »
+
+« [sur N2] le verwaltung gere..mais les chiffres remontent chez le statistiker qui peut egalement erfassen d autres kosten. il doit etre flexible . [sur N3] oui pour le mois c est bon »
