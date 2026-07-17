@@ -99,6 +99,13 @@ export function lnManagementListe(week, lnState = {}, sd = null) {
   const out = [];
   week.blocks.forEach((b, bi) => {
     const fallback = (b.titles || []).find(Boolean) || "Baustelle " + (bi + 1);
+    // Ansprechpartner appartient au Baustellenbox : hérite sur les jours sans
+    // valeur (1er jour renseigné du bloc — nom · tél · mail).
+    let boxAp = null;
+    for (let dd0 = 0; dd0 < 7; dd0++) {
+      const p = parseAnsprechpartner(((b.days && b.days[dd0]) || {}).ap);
+      if (p) { boxAp = p; break; }
+    }
     for (let d = 0; d < 7; d++) {
       const D = (b.days && b.days[d]) || {};
       if (!(D.uhrzeit || D.kunde || D.anr)) continue;
@@ -124,7 +131,7 @@ export function lnManagementListe(week, lnState = {}, sd = null) {
         sakra: sak ? sak.name : "",
         sakraTel: (sakM && sakM.tel) || (sak && sak.tel) || "",
         sakraMail: (sakM && sakM.email) || "",
-        ap: parseAnsprechpartner(D.ap),
+        ap: parseAnsprechpartner(D.ap) || boxAp,
         rec,
         fileId: (rec && rec.fileId) || null,
         fname: (rec && rec.fname) || "",
@@ -385,6 +392,7 @@ export const VERLAUF_LABEL = {
   ln_zeitraum_akzeptiert: { label: "LN-Zeitraum akzeptiert (Vorschlag)", ic: "✓", farbe: "green" },
   ln_zeitraum_manuell:    { label: "LN-Zeitraum manuell zugeordnet", ic: "🗓", farbe: "blue" },
   ln_erhalten:       { label: "LN als erhalten markiert", ic: "📱", farbe: "green" },
+  ln_hochgeladen:    { label: "LN vom LN-Management hochgeladen", ic: "🗂", farbe: "blue" },
   re_gesetzt:        { label: "RE gesetzt", ic: "€", farbe: "green" },
   sakra_angeschrieben: { label: "Sakra angeschrieben", ic: "📨", farbe: "amber" },
   datei_geloescht:   { label: "Datei gelöscht", ic: "🗑", farbe: "amber" },

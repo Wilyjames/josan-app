@@ -4,9 +4,11 @@
 import { describe, it, expect } from "vitest";
 import { emptyBlock } from "../../../lib/woche.js";
 import {
-  lnKey, mapStatus, istSakra, sakraSchichten, lnEintraege, lnBilanz, LN_STATUS_META,
+  lnKey, mapStatus, istSakra, sakraSchichten, maSchichten, lnEintraege, lnBilanz,
+  LN_STATUS_META, LN_QUELLE, LN_QUELLE_META, quelleVon,
 } from "../logic.js";
-import { seedeDemoLn } from "../repository.js";
+import { seedeDemoLn, lnRepository } from "../repository.js";
+import { setDemo } from "../../../lib/storage.js";
 
 const mkPers = () => ({ perDay: Array(7).fill(null).map(() => ({ funktion: "", gemeldet: "", abgerechnet: "", auto: "" })) });
 
@@ -87,6 +89,44 @@ describe("sakraSchichten — Schichten dont le Sakra est ce MA", () => {
   });
 });
 
+describe("maSchichten — source (b) : LN d'un Mitarbeiter non-Sakra", () => {
+  it("liste les Schichten où le MA participe sans être le Sakra désigné", () => {
+    // Anna (100 SiPO) est dans l'équipe de Kaiserslautern Mo, Ben en est le Sakra.
+    const anna = maSchichten(mkData(), "Anna");
+    expect(anna.map((s) => s.key)).toEqual(["13.07-19.07.26|0|0"]);
+    expect(anna[0].sakra).toBe("Ben"); // le Sakra désigné reste Ben
+    expect(anna[0].funktion).toBe("100 SiPO");
+  });
+  it("n'inclut PAS les Schichten dont le MA est le Sakra (déjà dans sakraSchichten)", () => {
+    // Ben est Sakra sur ses 2 Schichten Kaiserslautern → maSchichten vide.
+    expect(maSchichten(mkData(), "Ben")).toEqual([]);
+  });
+  it("data/nom manquant → liste vide", () => {
+    expect(maSchichten(null, "Anna")).toEqual([]);
+    expect(maSchichten(mkData(), "")).toEqual([]);
+  });
+});
+
+describe("LN_QUELLE — 3 sources marquées sur le rec", () => {
+  it("catalogue des 3 sources avec métadonnées", () => {
+    expect(LN_QUELLE).toEqual(["sakra", "mitarbeiter", "ln_manager"]);
+    for (const q of LN_QUELLE) expect(LN_QUELLE_META[q]).toHaveProperty("label");
+  });
+  it("quelleVon : rec v1 sans quelle = 'sakra' (rétrocompat), sinon la valeur", () => {
+    expect(quelleVon(null)).toBe("sakra");
+    expect(quelleVon({ st: "hochgeladen" })).toBe("sakra");
+    expect(quelleVon({ st: "hochgeladen", quelle: "mitarbeiter" })).toBe("mitarbeiter");
+    expect(quelleVon({ quelle: "ln_manager" })).toBe("ln_manager");
+  });
+  it("lnRepository.einreichen marque la quelle (défaut 'sakra', sinon 'mitarbeiter')", async () => {
+    setDemo(true);
+    const rSa = await lnRepository.einreichen({ key: "T|0|0", fileId: "f", fname: "a.jpg", wer: "Ben" });
+    expect(rSa.rec.quelle).toBe("sakra");
+    const rMa = await lnRepository.einreichen({ key: "T|0|1", fileId: "f", fname: "b.jpg", wer: "Anna", quelle: "mitarbeiter" });
+    expect(rMa.rec.quelle).toBe("mitarbeiter");
+  });
+});
+
 describe("lnEintraege + tri + bilan", () => {
   it("combine Schichten + state:ln en statuts v2 et trie « à faire d'abord »", () => {
     const ln = {
@@ -137,6 +177,9 @@ describe("seedeDemoLn — recette Sakra (angefordert / eingereicht / abgelehnt)"
     const abl = vals.find((r) => r.st === "abgelehnt");
     expect(abl).toBeDefined();
     expect(abl.motiv).toBe("unleserlich");
+    // les LN du Sakra portent quelle:'sakra'
+    expect(vals.find((r) => r.st === "hochgeladen").quelle).toBe("sakra");
+    expect(abl.quelle).toBe("sakra");
     // le tout reste lisible comme des Einträge Sakra de Ben
     const eintraege = lnEintraege({ weeks: [w] }, "Ben", merged);
     const bilanz = lnBilanz(eintraege);

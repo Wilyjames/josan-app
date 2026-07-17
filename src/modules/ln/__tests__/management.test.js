@@ -11,7 +11,8 @@ import {
   sakraQualitaet, tankbelegDateien,
   lnBaustellenboxen, boxenArbeitsliste, boxenBilanz, boxKey,
 } from "../management.js";
-import { seedeDemoLnManagement } from "../managementRepository.js";
+import { seedeDemoLnManagement, lnManagementRepository } from "../managementRepository.js";
+import { quelleVon } from "../logic.js";
 
 const mkPers = () => ({ perDay: Array(7).fill(null).map(() => ({ funktion: "", gemeldet: "", abgerechnet: "", auto: "" })) });
 
@@ -67,6 +68,12 @@ describe("parseAnsprechpartner + tel:/mailto:", () => {
     expect(ap.mail).toBe("fk@fwd.de");
     expect(ap.tel).toBe("");
   });
+  it("extrait nom + téléphone + mail (les 3 à la fois)", () => {
+    const ap = parseAnsprechpartner("Hr. Weber · 0170 5551212 · weber@infrago.de");
+    expect(ap.name).toBe("Hr. Weber");
+    expect(ap.tel).toBe("0170 5551212");
+    expect(ap.mail).toBe("weber@infrago.de");
+  });
   it("chaîne vide → null", () => { expect(parseAnsprechpartner("")).toBe(null); });
   it("liens tel:/mailto: normalisés", () => {
     expect(telHref("0170 5551212")).toBe("tel:01705551212");
@@ -99,6 +106,11 @@ describe("lnManagementListe — file ohne LN/RE + statut dérivé", () => {
     expect(di.lnStatus).toBe("akzeptiert");
     expect(di.needsLn).toBe(false);
     expect(di.needsRe).toBe(false);
+  });
+  it("Ansprechpartner appartient à la box : Di (sans ap) hérite de celui de Mo", () => {
+    const di = liste.find((e) => e.bi === 0 && e.d === 1);
+    expect(di.ap).not.toBe(null);
+    expect(di.ap.name).toBe("Hr. Weber"); // hérité du 1er jour renseigné du bloc
   });
 });
 
@@ -229,6 +241,22 @@ describe("tankbelegDateien — Tankbelege reçus par le LN-Management", () => {
   });
 });
 
+describe("lnManagementRepository.lnHochladen — source (c) : upload direct du LN-Manager", () => {
+  it("crée un rec quelle='ln_manager' à la clé cible (à zuordnen par Zeitraum)", async () => {
+    setDemo(true);
+    const { rec } = await lnManagementRepository.lnHochladen({
+      key: lnKey(TAG, 0, 0), fileId: "fx", fname: "ln_direkt.pdf",
+      akteur: "LN-Management", baustelle: "Kaiserslautern Hbf",
+      von: "2026-07-13", bis: "2026-07-14", tage: [0, 1],
+    });
+    expect(rec.quelle).toBe("ln_manager");
+    expect(quelleVon(rec)).toBe("ln_manager");
+    expect(rec.st).toBe("hochgeladen");
+    expect(rec.von).toBe("2026-07-13");
+    expect(rec.tage).toEqual([0, 1]);
+  });
+});
+
 describe("seedeDemoLnManagement — recette re-Zuordnung, non destructif", () => {
   it("pose un LN eingereicht soupçonné mal zugeordnet, préserve l'existant", () => {
     setDemo(true); // écritures state:ln en mémoire (MEM)
@@ -238,6 +266,14 @@ describe("seedeDemoLnManagement — recette re-Zuordnung, non destructif", () =>
     const verdacht = Object.values(merged).find((r) => r && r.verdachtFalschZugeordnet);
     expect(verdacht).toBeDefined();
     expect(verdacht.st).toBe("hochgeladen");
+    expect(verdacht.quelle).toBe("mitarbeiter"); // source (b)
+  });
+  it("sème aussi un LN uploadé par le LN-Manager (source c, quelle=ln_manager)", () => {
+    setDemo(true);
+    const merged = seedeDemoLnManagement([mkWeek()], {});
+    const lnm = Object.values(merged).find((r) => r && r.quelle === "ln_manager");
+    expect(lnm).toBeDefined();
+    expect(lnm.st).toBe("hochgeladen");
   });
   it("idempotent : re-run ne casse pas la map", () => {
     setDemo(true);

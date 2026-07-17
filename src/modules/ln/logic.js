@@ -41,6 +41,26 @@ export const LN_STATUS_META = {
 };
 export const lnFarbe = (status) => (LN_STATUS_META[status] || LN_STATUS_META.angefordert).farbe;
 
+// ------------------------------------------------------------
+//  3 SOURCES d'un LN (Wortlaut : « Le LN es pris soit des SAkra, des
+//  mitarbeiter, soit le LN manager peut lui meme l upload et le zuordnen a un
+//  chantier selon le einsatzzeitraum ») :
+//    (a) 'sakra'       — fourni par le Sakra du Schicht (cas historique v1),
+//    (b) 'mitarbeiter' — fourni par un Mitarbeiter (non-Sakra) sur son Schicht,
+//    (c) 'ln_manager'  — uploadé DIRECTEMENT par le LN-Manager, puis zugeordnet
+//                        par Einsatzzeitraum.
+//  Rétrocompatibilité : un rec v1 sans champ `quelle` = fourni par le Sakra.
+// ------------------------------------------------------------
+export const LN_QUELLE = ["sakra", "mitarbeiter", "ln_manager"];
+export const LN_QUELLE_META = {
+  sakra:       { label: "Sakra",         kurz: "SA",  ic: "🦺" },
+  mitarbeiter: { label: "Mitarbeiter",   kurz: "MA",  ic: "👷" },
+  ln_manager:  { label: "LN-Management", kurz: "LNM", ic: "🗂" },
+};
+/** Source d'un LN (défaut rétrocompatible : 'sakra' pour les recs v1). */
+export const quelleVon = (rec) => (rec && rec.quelle) || "sakra";
+export const quelleMeta = (q) => LN_QUELLE_META[q] || LN_QUELLE_META.sakra;
+
 /** Statut v2 dérivé du rec v1 (+ haken plan). Aucune écriture : lecture seule.
  *    absent / st vide  → 'akzeptiert' si le Schicht porte déjà le haken (LN
  *                        liegt vor par Excel/WhatsApp v1), sinon 'angefordert'.
@@ -114,6 +134,48 @@ export function sakraSchichten(data, name) {
   return out;
 }
 
+/** Source (b) — Schichten où CE Mitarbeiter participe SANS être le Sakra désigné
+ *  de la Schicht : un MA non-Sakra peut lui aussi fournir le LN de son Schicht
+ *  (les Schichten dont il EST le Sakra sont déjà couvertes par sakraSchichten).
+ *  Mêmes règles : seules les Schichten zählenden, triées par date. */
+export function maSchichten(data, name) {
+  if (!data || !name) return [];
+  const out = [];
+  (data.weeks || []).forEach((week, wi) => {
+    const eins = weekEinsaetze(week);
+    const byBt = new Map();
+    for (const e of eins) {
+      const k = `${e.block}:${e.tag}`;
+      if (!byBt.has(k)) byBt.set(k, []);
+      byBt.get(k).push(e);
+    }
+    for (const [k, team] of byBt) {
+      const mine = team.find((e) => e.name === name);
+      if (!mine) continue;
+      const sak = sakraDesEinsatzes(team);
+      if (sak && sak.name === name) continue; // déjà listé par sakraSchichten
+      if (!(mine.wirk && mine.wirk.zaehlt)) continue;
+      const [bi, d] = k.split(":").map(Number);
+      const dayCell = (week.blocks && week.blocks[bi] && week.blocks[bi].days[d]) || {};
+      out.push({
+        tag: week.tag, wi, bi, d,
+        key: lnKey(week.tag, bi, d),
+        baustelle: mine.baustelle || "",
+        dd: dayDate(week.monday, d),
+        uhrzeit: mine.uhrzeit || "",
+        kunde: mine.kunde || "",
+        funktion: mine.funktion || "",
+        status: mine.status || "",
+        zaehlt: !!(mine.wirk && mine.wirk.zaehlt),
+        planX: isX(dayCell.ln || ""),
+        sakra: sak ? sak.name : "",
+      });
+    }
+  });
+  out.sort((a, b) => ((a.dd && a.dd.getTime()) || 0) - ((b.dd && b.dd.getTime()) || 0));
+  return out;
+}
+
 // ------------------------------------------------------------
 //  Vue : Schichten + statut LN, triées « à faire d'abord »
 // ------------------------------------------------------------
@@ -127,6 +189,7 @@ export function lnEintraege(data, name, lnState = {}) {
     const status = mapStatus(rec, s.planX);
     return {
       ...s, rec, status,
+      quelle: quelleVon(rec),
       motiv: rec && rec.st === "abgelehnt" ? (rec.motiv || "") : "",
       note: (rec && rec.note) || "",
       fileId: (rec && rec.fileId) || null,

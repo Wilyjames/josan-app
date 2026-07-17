@@ -209,6 +209,28 @@ export const lnManagementRepository = {
     return { ln, rec };
   },
 
+  /** Source (c) — le LN-Manager uploade LUI-MÊME un LN (Wortlaut : « soit le LN
+   *  manager peut lui meme l upload et le zuordnen a un chantier selon le
+   *  einsatzzeitraum »). Crée un rec quelle='ln_manager' à la clé cible (jour ou
+   *  box) ; le Leistungszeitraum est ensuite posé via boxManuellZuordnen /
+   *  boxAkzeptieren. Reste 'hochgeladen' (à prüfen/zuordnen). */
+  async lnHochladen({ key, fileId, fname, akteur, baustelle, von, bis, tage }) {
+    const rec = {
+      st: "hochgeladen",
+      quelle: "ln_manager",
+      fileId: fileId || null,
+      fname: fname || "",
+      wer: akteur || "LN-Management",
+      ...(von ? { von } : {}),
+      ...(bis ? { bis } : {}),
+      ...(Array.isArray(tage) && tage.length ? { tage } : {}),
+      ts: new Date().toISOString(),
+    };
+    const ln = await setRec(key, rec);
+    await logEreignis({ aktion: "ln_hochgeladen", akteur, ref: key, details: { baustelle, quelle: "ln_manager", von, bis } });
+    return { ln, rec };
+  },
+
   /** « per WhatsApp / analog erhalten » : LN reçu hors app → rec 'whatsapp',
    *  le haken est posé par le hook (comme LNView v1). */
   async alsErhalten({ key, rec, akteur, baustelle, wer }) {
@@ -272,10 +294,12 @@ export function seedeDemoLnManagement(weeks, basis = {}) {
   const eins = _weekEinsaetze(week);
   const now = new Date().toISOString();
 
-  // Candidat re-Zuordnung : un Baustellen-Tag zählend, avec Sakra, sans rec ni
-  // haken → on y pose un LN « reçu mais peut-être mal affecté ».
-  let ziel = null;
-  (week.blocks || []).some((b, bi) => {
+  // Candidats : Baustellen-Tage zählenden, avec Sakra, sans rec ni haken.
+  //   · 1er → LN fourni par un MITARBEITER (source b) mais peut-être mal affecté
+  //     (→ démonstration de la re-Zuordnung),
+  //   · 2e  → LN uploadé DIRECTEMENT par le LN-Manager (source c, quelle=ln_manager).
+  const freie = [];
+  (week.blocks || []).forEach((b, bi) => {
     for (let d = 0; d < 7; d++) {
       const D = (b.days && b.days[d]) || {};
       if (!(D.uhrzeit || D.kunde || D.anr)) continue;
@@ -285,16 +309,22 @@ export function seedeDemoLnManagement(weeks, basis = {}) {
       if (merged[key]) continue;
       const sak = eins.find((e) => e.block === bi && e.tag === d && _isSakraFn(e.funktion));
       if (!sak) continue;
-      ziel = { key, baustelle: (b.titles && b.titles[d]) || "Baustelle", sakra: sak.name };
-      return true;
+      freie.push({ key, baustelle: (b.titles && b.titles[d]) || "Baustelle", sakra: sak.name });
     }
-    return false;
   });
+  const ziel = freie[0] || null;
   if (ziel) {
     merged[ziel.key] = {
-      st: "hochgeladen", wer: ziel.sakra, fileId: null,
+      st: "hochgeladen", quelle: "mitarbeiter", wer: ziel.sakra, fileId: null,
       fname: `LN_${_slug(ziel.baustelle) || "baustelle"}.jpg`,
       verdachtFalschZugeordnet: true, ts: now,
+    };
+  }
+  const znmg = freie[1] || null;
+  if (znmg) {
+    merged[znmg.key] = {
+      st: "hochgeladen", quelle: "ln_manager", wer: "LN-Management", fileId: null,
+      fname: `LN_${_slug(znmg.baustelle) || "baustelle"}_LNM.pdf`, ts: now,
     };
   }
 

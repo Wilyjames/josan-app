@@ -49,11 +49,13 @@ const kv = {
   async list() { return sGet(LN_KEY, {}); },
 
   /** Dépôt (ou correction après rejet) : écrit le rec v1 'hochgeladen'. Écrase
-   *  un éventuel rec 'abgelehnt' → « Korrigieren & neu hochladen » (Wortlaut). */
-  async einreichen({ key, fileId, fname, wer }) {
+   *  un éventuel rec 'abgelehnt' → « Korrigieren & neu hochladen » (Wortlaut).
+   *  `quelle` marque la source (a='sakra' par défaut, b='mitarbeiter'). */
+  async einreichen({ key, fileId, fname, wer, quelle }) {
     const ln = await sGet(LN_KEY, {});
     const rec = {
       st: "hochgeladen",
+      quelle: quelle || "sakra",
       fileId: fileId || null,
       fname: fname || "",
       wer: wer || "",
@@ -147,14 +149,14 @@ export function seedeDemoLn(weeks, basis = {}) {
   // sans rec (sinon repli sur une 3e propre).
   if (frei[0]) {
     merged[frei[0].key] = {
-      st: "hochgeladen", wer: ziel, fileId: null,
+      st: "hochgeladen", quelle: "sakra", wer: ziel, fileId: null,
       fname: `LN_${slug(frei[0].baustelle) || "baustelle"}.jpg`, ts: now,
     };
   }
   const abl = planXFrei[0] || frei[2] || null;
   if (abl) {
     merged[abl.key] = {
-      st: "abgelehnt", wer: ziel, motiv: "unleserlich",
+      st: "abgelehnt", quelle: "sakra", wer: ziel, motiv: "unleserlich",
       note: "Bitte den Nachweis besser lesbar (scharf, gerade) neu hochladen.",
       pruefer: "LN-Management", pruefTs: now, ts: now,
     };
