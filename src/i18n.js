@@ -449,6 +449,25 @@ I18N.fr={
 "Klicken: Fahrten mit Start, Umwegen und Ziel anzeigen":"Cliquer : afficher les trajets avec départ, détours et arrivée",
 "FAHRTEN IM ZEITRAUM":"TRAJETS DE LA PÉRIODE",
 "Die Zahlen sind DYNAMISCH: jede genehmigte Anfrage — mit ihren Umwegen, ihrem Start- und Endpunkt — verändert den jeweiligen Volet (Baustellen oder Besonderheiten). Zeile anklicken zeigt die echten Routen.":"Les chiffres sont DYNAMIQUES : chaque demande validée — avec ses détours, son point de départ et d'arrivée — modifie le volet correspondant (chantiers ou cas particuliers). Cliquer sur une ligne montre les itinéraires réels."
+,
+"Fuhrpark":"Parc auto","FUHRPARK — FAHRZEUGE":"PARC AUTO — VÉHICULES",
+"Fahrzeug hinzufügen":"Ajouter un véhicule","Fahrzeug bearbeiten":"Modifier le véhicule",
+"Kennzeichen":"Immatriculation","Bezeichnung (z. B. VW Caddy)":"Désignation (ex. VW Caddy)","Fahrzeugtyp":"Type de véhicule",
+"Eigener Verbrauch l/100 km (leer = Einstellung/Standard)":"Consommation propre l/100 km (vide = réglage/standard)",
+"TÜV bis":"CT jusqu'au","Notiz (optional)":"Note (optionnel)",
+"verfügbar":"disponible","unterwegs":"en route","Werkstatt":"Atelier","stillgelegt":"retiré",
+"niemand zugeordnet":"personne d'attribué","Zuordnung ändern":"Changer l'attribution",
+"— niemand (Fahrzeug freigeben) —":"— personne (libérer le véhicule) —",
+"Historie":"Historique","Keine Zuordnungs-Historie.":"Aucun historique d'attribution.","seit":"depuis",
+"EINSTELLUNGEN — VERBRAUCH (AUTO & BUS)":"RÉGLAGES — CONSOMMATION (VOITURE & BUS)",
+"Auto l/100 km":"Voiture l/100 km","Bus l/100 km":"Bus l/100 km","Einstellung":"Réglage",
+"Leer = Standard (Auto 8 · Bus 12). Ein eigener Wert am Fahrzeug hat immer Vorrang.":"Vide = standard (voiture 8 · bus 12). Une valeur propre au véhicule a toujours priorité.",
+"Einstellungen gespeichert":"Réglages enregistrés","Fahrzeug gespeichert":"Véhicule enregistré","Zuordnung gespeichert":"Attribution enregistrée",
+"Noch keine Fahrzeuge — lege das erste an.":"Pas encore de véhicules — crée le premier.",
+"TÜV-Ampel: grün > 30 Tage · orange ≤ 30 · rot ≤ 7 oder abgelaufen.":"Feu CT : vert > 30 jours · orange ≤ 30 · rouge ≤ 7 ou expiré.",
+"Die Zuordnung ist historisiert — jeder Wechsel schließt die alte Periode und öffnet eine neue.":"L'attribution est historisée — chaque changement clôt l'ancienne période et en ouvre une nouvelle.",
+"Kennzeichen ist Pflicht":"L'immatriculation est obligatoire","Verbrauch muss größer 0 sein":"La consommation doit être supérieure à 0",
+"Kennzeichen bereits vergeben":"Immatriculation déjà attribuée","Unbekannter Status":"Statut inconnu","Fahrzeug nicht gefunden":"Véhicule introuvable"
 };
 I18N.en={
 "Adressen":"Addresses","BAUSTELLEN-ADRESSEN":"SITE ADDRESSES","Adressen erfasst":"addresses entered",
@@ -865,6 +884,25 @@ I18N.en={
 "Klicken: Fahrten mit Start, Umwegen und Ziel anzeigen":"Click: show trips with start, detours and destination",
 "FAHRTEN IM ZEITRAUM":"TRIPS IN THIS PERIOD",
 "Die Zahlen sind DYNAMISCH: jede genehmigte Anfrage — mit ihren Umwegen, ihrem Start- und Endpunkt — verändert den jeweiligen Volet (Baustellen oder Besonderheiten). Zeile anklicken zeigt die echten Routen.":"The numbers are DYNAMIC: every approved request — with its detours, start and end point — changes the respective panel (sites or special cases). Clicking a row shows the real routes."
+,
+"Fuhrpark":"Fleet","FUHRPARK — FAHRZEUGE":"FLEET — VEHICLES",
+"Fahrzeug hinzufügen":"Add vehicle","Fahrzeug bearbeiten":"Edit vehicle",
+"Kennzeichen":"License plate","Bezeichnung (z. B. VW Caddy)":"Name (e.g. VW Caddy)","Fahrzeugtyp":"Vehicle type",
+"Eigener Verbrauch l/100 km (leer = Einstellung/Standard)":"Own consumption l/100 km (empty = setting/default)",
+"TÜV bis":"MOT until","Notiz (optional)":"Note (optional)",
+"verfügbar":"available","unterwegs":"on the road","Werkstatt":"Workshop","stillgelegt":"decommissioned",
+"niemand zugeordnet":"nobody assigned","Zuordnung ändern":"Change assignment",
+"— niemand (Fahrzeug freigeben) —":"— nobody (release vehicle) —",
+"Historie":"History","Keine Zuordnungs-Historie.":"No assignment history.","seit":"since",
+"EINSTELLUNGEN — VERBRAUCH (AUTO & BUS)":"SETTINGS — CONSUMPTION (CAR & BUS)",
+"Auto l/100 km":"Car l/100 km","Bus l/100 km":"Bus l/100 km","Einstellung":"Setting",
+"Leer = Standard (Auto 8 · Bus 12). Ein eigener Wert am Fahrzeug hat immer Vorrang.":"Empty = default (car 8 · bus 12). A vehicle's own value always takes priority.",
+"Einstellungen gespeichert":"Settings saved","Fahrzeug gespeichert":"Vehicle saved","Zuordnung gespeichert":"Assignment saved",
+"Noch keine Fahrzeuge — lege das erste an.":"No vehicles yet — create the first one.",
+"TÜV-Ampel: grün > 30 Tage · orange ≤ 30 · rot ≤ 7 oder abgelaufen.":"MOT traffic light: green > 30 days · orange ≤ 30 · red ≤ 7 or expired.",
+"Die Zuordnung ist historisiert — jeder Wechsel schließt die alte Periode und öffnet eine neue.":"Assignments are historized — every change closes the old period and opens a new one.",
+"Kennzeichen ist Pflicht":"License plate is required","Verbrauch muss größer 0 sein":"Consumption must be greater than 0",
+"Kennzeichen bereits vergeben":"License plate already in use","Unbekannter Status":"Unknown status","Fahrzeug nicht gefunden":"Vehicle not found"
 };
 I18N.tr={
 "Adressen":"Adresler","BAUSTELLEN-ADRESSEN":"ŞANTİYE ADRESLERİ","Adressen erfasst":"adres girildi",
@@ -1188,6 +1226,25 @@ I18N.tr={
 "Klicken: Fahrten mit Start, Umwegen und Ziel anzeigen":"Tıkla: başlangıç, sapmalar ve hedefle yolculukları göster",
 "FAHRTEN IM ZEITRAUM":"DÖNEMDEKİ YOLCULUKLAR",
 "Die Zahlen sind DYNAMISCH: jede genehmigte Anfrage — mit ihren Umwegen, ihrem Start- und Endpunkt — verändert den jeweiligen Volet (Baustellen oder Besonderheiten). Zeile anklicken zeigt die echten Routen.":"Rakamlar DİNAMİKTİR: onaylanan her talep — sapmaları, başlangıç ve bitiş noktasıyla — ilgili bölümü (şantiyeler veya özel durumlar) değiştirir. Satıra tıklamak gerçek güzergâhları gösterir."
+,
+"Fuhrpark":"Filo","FUHRPARK — FAHRZEUGE":"FİLO — ARAÇLAR",
+"Fahrzeug hinzufügen":"Araç ekle","Fahrzeug bearbeiten":"Aracı düzenle",
+"Kennzeichen":"Plaka","Bezeichnung (z. B. VW Caddy)":"Ad (örn. VW Caddy)","Fahrzeugtyp":"Araç tipi",
+"Eigener Verbrauch l/100 km (leer = Einstellung/Standard)":"Özel tüketim l/100 km (boş = ayar/standart)",
+"TÜV bis":"TÜV bitiş","Notiz (optional)":"Not (isteğe bağlı)",
+"verfügbar":"müsait","unterwegs":"yolda","Werkstatt":"Serviste","stillgelegt":"kullanım dışı",
+"niemand zugeordnet":"kimseye atanmadı","Zuordnung ändern":"Atamayı değiştir",
+"— niemand (Fahrzeug freigeben) —":"— kimse (aracı serbest bırak) —",
+"Historie":"Geçmiş","Keine Zuordnungs-Historie.":"Atama geçmişi yok.","seit":"şu tarihten beri:",
+"EINSTELLUNGEN — VERBRAUCH (AUTO & BUS)":"AYARLAR — TÜKETİM (ARABA & OTOBÜS)",
+"Auto l/100 km":"Araba l/100 km","Bus l/100 km":"Otobüs l/100 km","Einstellung":"Ayar",
+"Leer = Standard (Auto 8 · Bus 12). Ein eigener Wert am Fahrzeug hat immer Vorrang.":"Boş = standart (araba 8 · otobüs 12). Araca özel değer her zaman önceliklidir.",
+"Einstellungen gespeichert":"Ayarlar kaydedildi","Fahrzeug gespeichert":"Araç kaydedildi","Zuordnung gespeichert":"Atama kaydedildi",
+"Noch keine Fahrzeuge — lege das erste an.":"Henüz araç yok — ilkini oluştur.",
+"TÜV-Ampel: grün > 30 Tage · orange ≤ 30 · rot ≤ 7 oder abgelaufen.":"TÜV lambası: yeşil > 30 gün · turuncu ≤ 30 · kırmızı ≤ 7 veya süresi geçmiş.",
+"Die Zuordnung ist historisiert — jeder Wechsel schließt die alte Periode und öffnet eine neue.":"Atamalar geçmişe kaydedilir — her değişiklik eski dönemi kapatır ve yenisini açar.",
+"Kennzeichen ist Pflicht":"Plaka zorunludur","Verbrauch muss größer 0 sein":"Tüketim 0'dan büyük olmalı",
+"Kennzeichen bereits vergeben":"Plaka zaten kullanımda","Unbekannter Status":"Bilinmeyen durum","Fahrzeug nicht gefunden":"Araç bulunamadı"
 };
 I18N.pl={
 "Adressen":"Adresy","BAUSTELLEN-ADRESSEN":"ADRESY BUDÓW","Adressen erfasst":"adresów wprowadzono",
@@ -1511,6 +1568,25 @@ I18N.pl={
 "Klicken: Fahrten mit Start, Umwegen und Ziel anzeigen":"Kliknij: pokaż przejazdy ze startem, objazdami i celem",
 "FAHRTEN IM ZEITRAUM":"PRZEJAZDY W OKRESIE",
 "Die Zahlen sind DYNAMISCH: jede genehmigte Anfrage — mit ihren Umwegen, ihrem Start- und Endpunkt — verändert den jeweiligen Volet (Baustellen oder Besonderheiten). Zeile anklicken zeigt die echten Routen.":"Liczby są DYNAMICZNE: każdy zatwierdzony wniosek — z objazdami, punktem startu i celu — zmienia odpowiedni panel (budowy lub przypadki szczególne). Kliknięcie wiersza pokazuje rzeczywiste trasy."
+,
+"Fuhrpark":"Flota","FUHRPARK — FAHRZEUGE":"FLOTA — POJAZDY",
+"Fahrzeug hinzufügen":"Dodaj pojazd","Fahrzeug bearbeiten":"Edytuj pojazd",
+"Kennzeichen":"Rejestracja","Bezeichnung (z. B. VW Caddy)":"Nazwa (np. VW Caddy)","Fahrzeugtyp":"Typ pojazdu",
+"Eigener Verbrauch l/100 km (leer = Einstellung/Standard)":"Własne zużycie l/100 km (puste = ustawienie/standard)",
+"TÜV bis":"Przegląd do","Notiz (optional)":"Notatka (opcjonalnie)",
+"verfügbar":"dostępny","unterwegs":"w trasie","Werkstatt":"Warsztat","stillgelegt":"wycofany",
+"niemand zugeordnet":"nikt nie przypisany","Zuordnung ändern":"Zmień przypisanie",
+"— niemand (Fahrzeug freigeben) —":"— nikt (zwolnij pojazd) —",
+"Historie":"Historia","Keine Zuordnungs-Historie.":"Brak historii przypisań.","seit":"od",
+"EINSTELLUNGEN — VERBRAUCH (AUTO & BUS)":"USTAWIENIA — ZUŻYCIE (AUTO I BUS)",
+"Auto l/100 km":"Auto l/100 km","Bus l/100 km":"Bus l/100 km","Einstellung":"Ustawienie",
+"Leer = Standard (Auto 8 · Bus 12). Ein eigener Wert am Fahrzeug hat immer Vorrang.":"Puste = standard (auto 8 · bus 12). Wartość własna pojazdu ma zawsze pierwszeństwo.",
+"Einstellungen gespeichert":"Ustawienia zapisane","Fahrzeug gespeichert":"Pojazd zapisany","Zuordnung gespeichert":"Przypisanie zapisane",
+"Noch keine Fahrzeuge — lege das erste an.":"Brak pojazdów — utwórz pierwszy.",
+"TÜV-Ampel: grün > 30 Tage · orange ≤ 30 · rot ≤ 7 oder abgelaufen.":"Światła przeglądu: zielone > 30 dni · pomarańczowe ≤ 30 · czerwone ≤ 7 lub po terminie.",
+"Die Zuordnung ist historisiert — jeder Wechsel schließt die alte Periode und öffnet eine neue.":"Przypisania są historyzowane — każda zmiana zamyka stary okres i otwiera nowy.",
+"Kennzeichen ist Pflicht":"Rejestracja jest obowiązkowa","Verbrauch muss größer 0 sein":"Zużycie musi być większe od 0",
+"Kennzeichen bereits vergeben":"Rejestracja już zajęta","Unbekannter Status":"Nieznany status","Fahrzeug nicht gefunden":"Nie znaleziono pojazdu"
 };
 I18N.ro={
 "Adressen":"Adrese","BAUSTELLEN-ADRESSEN":"ADRESE ȘANTIERE","Adressen erfasst":"adrese introduse",
@@ -1834,6 +1910,25 @@ I18N.ro={
 "Klicken: Fahrten mit Start, Umwegen und Ziel anzeigen":"Clic: afișează cursele cu plecare, ocoluri și destinație",
 "FAHRTEN IM ZEITRAUM":"CURSE ÎN ACEASTĂ PERIOADĂ",
 "Die Zahlen sind DYNAMISCH: jede genehmigte Anfrage — mit ihren Umwegen, ihrem Start- und Endpunkt — verändert den jeweiligen Volet (Baustellen oder Besonderheiten). Zeile anklicken zeigt die echten Routen.":"Cifrele sunt DINAMICE: fiecare cerere aprobată — cu ocolurile, punctul de plecare și de sosire — modifică panoul corespunzător (șantiere sau cazuri speciale). Clic pe un rând arată traseele reale."
+,
+"Fuhrpark":"Flotă","FUHRPARK — FAHRZEUGE":"FLOTĂ — VEHICULE",
+"Fahrzeug hinzufügen":"Adaugă vehicul","Fahrzeug bearbeiten":"Editează vehiculul",
+"Kennzeichen":"Număr de înmatriculare","Bezeichnung (z. B. VW Caddy)":"Denumire (ex. VW Caddy)","Fahrzeugtyp":"Tip vehicul",
+"Eigener Verbrauch l/100 km (leer = Einstellung/Standard)":"Consum propriu l/100 km (gol = setare/standard)",
+"TÜV bis":"ITP până la","Notiz (optional)":"Notiță (opțional)",
+"verfügbar":"disponibil","unterwegs":"pe drum","Werkstatt":"Service auto","stillgelegt":"scos din uz",
+"niemand zugeordnet":"nimeni atribuit","Zuordnung ändern":"Schimbă atribuirea",
+"— niemand (Fahrzeug freigeben) —":"— nimeni (eliberează vehiculul) —",
+"Historie":"Istoric","Keine Zuordnungs-Historie.":"Fără istoric de atribuire.","seit":"din",
+"EINSTELLUNGEN — VERBRAUCH (AUTO & BUS)":"SETĂRI — CONSUM (MAȘINĂ & BUS)",
+"Auto l/100 km":"Mașină l/100 km","Bus l/100 km":"Bus l/100 km","Einstellung":"Setare",
+"Leer = Standard (Auto 8 · Bus 12). Ein eigener Wert am Fahrzeug hat immer Vorrang.":"Gol = standard (mașină 8 · bus 12). Valoarea proprie a vehiculului are întotdeauna prioritate.",
+"Einstellungen gespeichert":"Setări salvate","Fahrzeug gespeichert":"Vehicul salvat","Zuordnung gespeichert":"Atribuire salvată",
+"Noch keine Fahrzeuge — lege das erste an.":"Încă niciun vehicul — creează-l pe primul.",
+"TÜV-Ampel: grün > 30 Tage · orange ≤ 30 · rot ≤ 7 oder abgelaufen.":"Semafor ITP: verde > 30 zile · portocaliu ≤ 30 · roșu ≤ 7 sau expirat.",
+"Die Zuordnung ist historisiert — jeder Wechsel schließt die alte Periode und öffnet eine neue.":"Atribuirile sunt istorizate — fiecare schimbare închide perioada veche și deschide una nouă.",
+"Kennzeichen ist Pflicht":"Numărul de înmatriculare este obligatoriu","Verbrauch muss größer 0 sein":"Consumul trebuie să fie mai mare de 0",
+"Kennzeichen bereits vergeben":"Număr deja atribuit","Unbekannter Status":"Stare necunoscută","Fahrzeug nicht gefunden":"Vehiculul nu a fost găsit"
 };
 
 function ttFor(lang,str){if(!str||!lang||lang==="de")return str;

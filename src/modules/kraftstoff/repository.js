@@ -25,10 +25,11 @@ import { queryClient } from "../../data/queryClient.js";
 import { packWeek } from "../../lib/woche.js";
 import { clean, euro } from "../../lib/format.js";
 import { notificationsRepository } from "../notifications/repository.js";
+import { fuhrparkRepository, seedeDemoFuhrpark, FUHRPARK_KEY } from "../fuhrpark/repository.js";
 import { rund2, belegDifferenz, saldoAus } from "./logic.js";
 
 export const FUELREQ_KEY = "state:fuelreq";    // sidecar v2 (jamais state:fuelwk)
-export const FUHRPARK_KEY = "state:fuhrpark";  // Fuhrpark embryonnaire (P3)
+export { FUHRPARK_KEY };                       // Fuhrpark (module fuhrpark, P3)
 
 export function kraftstoffBackend() {
   if (DEMO) return "kv"; // démo = adapter kv sur la mémoire (recette réelle)
@@ -322,9 +323,11 @@ const kv = {
     return msg;
   },
 
-  /** Fuhrpark (embryon P3) : liste des véhicules pour l'étape ④. */
+  /** Fuhrpark (module fuhrpark, P3) : liste pour l'étape ④ et le
+   *  Leitstand — Verbrauch DÉJÀ résolu (fiche > Einstellung > Standard),
+   *  stillgelegt exclus. Une seule source pour toute l'app. */
   async fahrzeuge() {
-    return await sGet(FUHRPARK_KEY, []);
+    return fuhrparkRepository.liste();
   },
 };
 
@@ -488,7 +491,8 @@ export const kraftstoffRepository = {
 //    pièce jointe), 1 Beleg fehlt seit 5 Tagen à relancer (a2), 1 Beleg
 //    zu prüfen avec écart MA↔OCR (a6 Teddy : 32,50 € saisi / 23,50 € OCR),
 //    saldi (Daniel −12,40 €) + Freischaltung, chat sur la transaction a2.
-//  Seed aussi : Fuhrpark (3 véhicules, 1 zugeordnet) et les clés
+//  Seed aussi : Fuhrpark (module fuhrpark — 4 véhicules, Zuordnungen
+//  historisées, Bus au Verbrauch programmé 12,5 l/100 km) et les clés
 //  plan:index / plan:week:* en mémoire — le Stepper liste les
 //  Schichten via le repository planung (le vrai code path).
 // ============================================================
@@ -505,11 +509,10 @@ export function seedeDemoKraftstoff(weeks, jetzt = new Date()) {
     for (const w of weeks) sSet("plan:week:" + w.tag, packWeek(w));
   }
 
-  sSet(FUHRPARK_KEY, [
-    { id: "fz-caddy", kennzeichen: "GG-JS 214", name: "VW Caddy", typ: "auto", verbrauch: 7.5, mitarbeiterId: maId },
-    { id: "fz-crafter", kennzeichen: "GG-JS 88", name: "VW Crafter (Bus)", typ: "bus", verbrauch: 12.5, mitarbeiterId: null },
-    { id: "fz-corsa", kennzeichen: "GG-JS 305", name: "Opel Corsa", typ: "auto", verbrauch: 6.8, mitarbeiterId: null },
-  ]);
+  // Fuhrpark : seed du MODULE fuhrpark (4 véhicules — TÜV proche,
+  // Werkstatt, Bus au Verbrauch programmé —, Zuordnungen historisées).
+  // Les fahrzeug_id (fz-caddy/corsa/crafter) restent ceux des Anfragen.
+  seedeDemoFuhrpark(jetzt);
 
   const schichtInfo = woche
     ? { baustelle: "Kaiserslautern Hbf", tagLabel: "Montag", uhrzeit: "07:00-19:00" }

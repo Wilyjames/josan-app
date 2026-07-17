@@ -21,6 +21,7 @@ import { queryClient } from "../data/queryClient.js";
 import { NotificationBell, PushOptIn } from "../modules/notifications/index.js";
 import { useBestaetigung, useUnbestaetigt, SchichtBestaetigung, GanzeWocheLeiste, UnbestaetigtBoard, seedeDemoBestaetigung, bestaetigungRepository } from "../modules/bestaetigung/index.js";
 import { KraftstoffBereich, KraftstoffLeitstand, MitAutoRecap, useLeitstand, useLeitstandBadge, seedeDemoKraftstoff, wocheDynamisch, besondereFahrten, schichtTag } from "../modules/kraftstoff/index.js";
+import { FuhrparkBereich } from "../modules/fuhrpark/index.js";
 import { parseWorkbook, exportWorkbook, parseRegister, exportBaukastenExcel } from "../lib/excel.js";
 import { AUSGABE_TYPEN, FIN_DEF, normFin, KM_EINHEIT, KM_KAT, isRegStorno, buildGeld, calcFuelWeek, kostenmodellRechnen } from "../lib/geld.js";
 
@@ -2174,11 +2175,14 @@ function KraftstoffFuelView(props){
   return(<div>
     <div className="seg2 wide no-print">
       <button className={seg==="leitstand"?"on":""} onClick={()=>setSeg("leitstand")}>⛽ {tt("Leitstand (Anfragen & Belege)")}</button>
+      {/* P3 : Fuhrpark embryonnaire (§7-P3) — liste, TÜV-Ampel, Zuordnung MA,
+          Verbrauch Auto & Bus programmable ; le cockpit complet arrive en P5. */}
+      <button className={seg==="fuhrpark"?"on":""} onClick={()=>setSeg("fuhrpark")}>🚙 {tt("Fuhrpark")}</button>
       <button className={seg==="v1"?"on":""} onClick={()=>setSeg("v1")}>📊 {tt("Auswertung (Wochen-Tabelle)")}</button>
     </div>
-    {seg==="leitstand"
-      ?<KraftstoffLeitstand wer={wer} toast={props.toast}/>
-      :<KraftstoffView {...props} anfragen={lt.anfragen}/>}
+    {seg==="leitstand"&&<KraftstoffLeitstand wer={wer} toast={props.toast}/>}
+    {seg==="fuhrpark"&&<FuhrparkBereich mitarbeiter={props.data.stammdaten.mitarbeiter} toast={props.toast}/>}
+    {seg==="v1"&&<KraftstoffView {...props} anfragen={lt.anfragen}/>}
   </div>);
 }
 function KraftstoffView({data,week,wi,setWi,fuelwk,setFuelwk,toast,drole,setStammdaten,anfragen}){

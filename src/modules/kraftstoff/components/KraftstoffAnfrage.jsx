@@ -13,6 +13,7 @@ import { prepFile, saveFile } from "../../../lib/files.js";
 import { schrittFehler, ersteOffeneStufe, verbrauchFuer, betragVorschlag, routenPunkte, umwegGueltig } from "../logic.js";
 import { schaetzeRoute } from "../km.js";
 import { useKraftstoff, useFahrzeuge, useMeineSchichten } from "../hooks.js";
+import { useVerbrauchEinstellungen } from "../../fuhrpark/hooks.js";
 
 const SCHRITTE = ["Schicht", "Start", "Umwege", "Fahrzeug", "Senden"];
 
@@ -82,7 +83,13 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig }) {
   }, [schritt]);
 
   const fahrzeug = fahrzeuge.find((f) => f.id === entwurf.fahrzeugId) || null;
-  const verbrauch = verbrauchFuer(entwurf.fahrzeugTyp, fahrzeug, { auto: sd && sd.verbrauch, bus: sd && sd.verbrauchBus });
+  // Verbrauch : fiche véhicule > Einstellungen Fuhrpark (Auto ET Bus
+  // programmables — Wortlaut 17.07) > Stammdaten v1 > Standard (8/12).
+  const einst = useVerbrauchEinstellungen();
+  const verbrauch = verbrauchFuer(entwurf.fahrzeugTyp, fahrzeug, {
+    auto: einst.verbrauchAuto != null ? einst.verbrauchAuto : (sd && sd.verbrauch),
+    bus: einst.verbrauchBus != null ? einst.verbrauchBus : (sd && sd.verbrauchBus),
+  });
   const preis = (sd && +sd.preis) || 2;
   const vorschlag = route && route.kmGesamt != null ? betragVorschlag(route.kmGesamt, verbrauch, preis) : null;
 

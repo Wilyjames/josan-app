@@ -1,0 +1,266 @@
+// ============================================================
+//  Repository Fuhrpark — point de passage unique des véhicules
+//  (PLAN-V2 §2.3 / §7-P3 « fahrzeuge embryonnaire », cahier §6).
+//
+//  Interface : uebersicht() / liste() / einstellungen() /
+//              speichern(fahrzeug) / zuordnen({...}) /
+//              einstellungenSpeichern({...})
+//
+//  Backends :
+//    'kv'     → sidecar state:fuhrpark { fahrzeuge, zuordnungen,
+//               einstellungen } — compat : un ANCIEN tableau nu
+//               (seed P3 étapes 1-3) est normalisé à la lecture.
+//    'tables' → miroir best-effort EN PLUS du sidecar KV :
+//               upsert public.fahrzeuge par source_key (= id KV,
+//               colonne prévue pour ça) + app_config
+//               kraftstoff_verbrauch_<typ>_l100 ; la Zuordnung
+//               serveur (trigger fahrzeug_zuordnung_sync) attend
+//               le mapping mitarbeiter v1 ↔ uuid (bascule tables).
+//  Mode DÉMO : backend 'kv' sur la mémoire — le banc de recette
+//  exerce EXACTEMENT le code de prod, seedé par seedeDemoFuhrpark()
+//  (4 véhicules : 2 Autos, 2 Busse, 1 TÜV proche, 1 Werkstatt).
+// ============================================================
+import { sGet, sSet, DEMO } from "../../lib/storage.js";
+import { queryClient } from "../../data/queryClient.js";
+import { isoDay } from "../../lib/dates.js";
+import {
+  kennzeichenNorm, fahrzeugFehler, einstellungenFehler,
+  zuordnungenAktualisiert, fahrzeugeSortiert, listeFuerAnfrage,
+} from "./logic.js";
+
+export const FUHRPARK_KEY = "state:fuhrpark";
+
+export function fuhrparkBackend() {
+  if (DEMO) return "kv"; // démo = adapter kv sur la mémoire (recette réelle)
+  try {
+    if (typeof localStorage !== "undefined" && localStorage.getItem("v2:read_from") === "tables")
+      return "tables";
+  } catch { /* localStorage indisponible */ }
+  return "kv";
+}
+
+const uid = () =>
+  (typeof crypto !== "undefined" && crypto.randomUUID)
+    ? crypto.randomUUID()
+    : "fp-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
+
+const LEER = { fahrzeuge: [], zuordnungen: [], einstellungen: {} };
+/** Compat : les seeds P3 antérieurs stockaient un tableau nu de véhicules. */
+const norm = (s) => Array.isArray(s) ? { ...LEER, fahrzeuge: s } : { ...LEER, ...(s || {}) };
+
+// ============================================================
+//  Backend KV — sidecar state:fuhrpark (source de lecture partout)
+// ============================================================
+const kv = {
+  /** Tout ce que voit l'écran Fuhrpark : véhicules triés, historique
+   *  des Zuordnungen, Einstellungen Verbrauch (Auto & Bus, cahier §1). */
+  async uebersicht() {
+    const S = norm(await sGet(FUHRPARK_KEY, null));
+    return {
+      fahrzeuge: fahrzeugeSortiert(S.fahrzeuge),
+      zuordnungen: S.zuordnungen,
+      einstellungen: S.einstellungen,
+    };
+  },
+
+  /** Liste pour le Stepper MA (④) et le Leitstand — Verbrauch résolu. */
+  async liste() {
+    const S = norm(await sGet(FUHRPARK_KEY, null));
+    return listeFuerAnfrage(S.fahrzeuge, S.einstellungen);
+  },
+
+  async einstellungen() {
+    const S = norm(await sGet(FUHRPARK_KEY, null));
+    return S.einstellungen || {};
+  },
+
+  /** Ajout / édition d'un véhicule (validation logic.js — Kennzeichen
+   *  unique). La Zuordnung a sa propre action (historisée). */
+  async speichern(fahrzeug) {
+    const S = norm(await sGet(FUHRPARK_KEY, null));
+    const fehler = fahrzeugFehler(fahrzeug, S.fahrzeuge);
+    if (fehler) throw new Error(fehler);
+    const felder = {
+      kennzeichen: kennzeichenNorm(fahrzeug.kennzeichen),
+      name: fahrzeug.name || null,
+      typ: fahrzeug.typ === "bus" ? "bus" : "auto",
+      verbrauch: fahrzeug.verbrauch == null || String(fahrzeug.verbrauch) === ""
+        ? null : +fahrzeug.verbrauch,
+      tuevBis: fahrzeug.tuevBis || null,
+      status: fahrzeug.status || "verfuegbar",
+      notiz: fahrzeug.notiz || null,
+    };
+    const alt = fahrzeug.id && S.fahrzeuge.find((f) => f.id === fahrzeug.id);
+    const neu = alt
+      ? { ...alt, ...felder }
+      : { id: fahrzeug.id || uid(), ...felder, mitarbeiterId: null,
+          createdAt: new Date().toISOString() };
+    await sSet(FUHRPARK_KEY, {
+      ...S,
+      fahrzeuge: alt
+        ? S.fahrzeuge.map((f) => f.id === neu.id ? neu : f)
+        : [...S.fahrzeuge, neu],
+    });
+    return neu;
+  },
+
+  /** Zuordnung véhicule ↔ MA — HISTORISÉE (miroir du trigger serveur) :
+   *  la période ouverte est close, une nouvelle s'ouvre si un MA est
+   *  nommé ; mitarbeiterId null = véhicule freigegeben. */
+  async zuordnen({ fahrzeugId, mitarbeiterId, mitarbeiterName }) {
+    const S = norm(await sGet(FUHRPARK_KEY, null));
+    const f = S.fahrzeuge.find((x) => x.id === fahrzeugId);
+    if (!f) throw new Error("Fahrzeug nicht gefunden");
+    const neuId = mitarbeiterId || null;
+    if ((f.mitarbeiterId || null) === neuId)
+      return { fahrzeugId, mitarbeiterId: neuId }; // rien à faire (comme le trigger)
+    const jetzt = new Date().toISOString();
+    await sSet(FUHRPARK_KEY, {
+      ...S,
+      fahrzeuge: S.fahrzeuge.map((x) => x.id === fahrzeugId ? { ...x, mitarbeiterId: neuId } : x),
+      zuordnungen: zuordnungenAktualisiert(S.zuordnungen,
+        { id: uid(), fahrzeugId, mitarbeiterId: neuId, mitarbeiterName }, jetzt),
+    });
+    return { fahrzeugId, mitarbeiterId: neuId };
+  },
+
+  /** Panneau Einstellungen : Verbrauch Auto & Bus programmables
+   *  (cahier §1 — miroir app_config kraftstoff_verbrauch_<typ>_l100). */
+  async einstellungenSpeichern({ verbrauchAuto, verbrauchBus }) {
+    const fehler = einstellungenFehler({ verbrauchAuto, verbrauchBus });
+    if (fehler) throw new Error(fehler);
+    const S = norm(await sGet(FUHRPARK_KEY, null));
+    const einstellungen = {
+      ...S.einstellungen,
+      verbrauchAuto: verbrauchAuto == null ? null : +verbrauchAuto,
+      verbrauchBus: verbrauchBus == null ? null : +verbrauchBus,
+    };
+    await sSet(FUHRPARK_KEY, { ...S, einstellungen });
+    return einstellungen;
+  },
+};
+
+// ============================================================
+//  Backend TABLES — miroir best-effort (le KV reste le modèle de
+//  lecture jusqu'au câblage des ids, comme kraftstoff/bestaetigung)
+// ============================================================
+async function sb() {
+  const m = await import("../../supabase.js");
+  return m.supabase;
+}
+
+async function tSpeichern(f) {
+  const supabase = await sb();
+  // aktueller_mitarbeiter_id volontairement absent : le mapping
+  // mitarbeiter v1 ↔ uuid arrive avec la bascule tables.
+  const { error } = await supabase.from("fahrzeuge").upsert({
+    source_key: f.id,
+    kennzeichen: f.kennzeichen,
+    typ: f.typ,
+    verbrauch_l_100km: f.verbrauch,
+    tuev_bis: f.tuevBis,
+    status: f.status,
+    notiz: f.notiz,
+  }, { onConflict: "source_key" });
+  if (error) throw new Error("fahrzeuge upsert: " + error.message);
+}
+
+async function tEinstellungen(e) {
+  const supabase = await sb();
+  for (const [key, wert] of [
+    ["kraftstoff_verbrauch_auto_l100", e.verbrauchAuto],
+    ["kraftstoff_verbrauch_bus_l100", e.verbrauchBus],
+  ]) {
+    if (wert == null) continue;
+    const { error } = await supabase.from("app_config").upsert({ key, value: wert });
+    if (error) throw new Error("app_config upsert: " + error.message);
+  }
+}
+
+// ============================================================
+//  Façade
+// ============================================================
+export const fuhrparkRepository = {
+  async uebersicht() { return kv.uebersicht(); },
+  async liste() { return kv.liste(); },
+  async einstellungen() { return kv.einstellungen(); },
+
+  async speichern(fahrzeug) {
+    const neu = await kv.speichern(fahrzeug);
+    if (fuhrparkBackend() === "tables")
+      await tSpeichern(neu).catch((e) => console.error("[fuhrpark] tables", e));
+    return neu;
+  },
+
+  async zuordnen(args) {
+    // Miroir serveur = trigger sur fahrzeuge.aktueller_mitarbeiter_id —
+    // sauté tant que le mapping mitarbeiter v1 ↔ uuid n'est pas câblé.
+    if (fuhrparkBackend() === "tables")
+      console.warn("[fuhrpark] Zuordnung tables übersprungen — mitarbeiter-uuid fehlt (Mapping kommt mit der Bascule tables)");
+    return kv.zuordnen(args);
+  },
+
+  async einstellungenSpeichern(args) {
+    const e = await kv.einstellungenSpeichern(args);
+    if (fuhrparkBackend() === "tables")
+      await tEinstellungen(e).catch((err) => console.error("[fuhrpark] tables", err));
+    return e;
+  },
+};
+
+// ============================================================
+//  Seed DÉMO — 4 véhicules cohérents avec les Anfragen seedées du
+//  module kraftstoff (fz-caddy = Daniel a1/a2 · fz-corsa = Franck
+//  a5 · fz-crafter = Teddy a6, Bus SANS Verbrauch propre → il lit
+//  l'Einstellung programmable 12,5 l/100 km) :
+//    fz-caddy    Auto · zugeordnet Daniel · TÜV lointain (vert)
+//    fz-corsa    Auto · zugeordnet Franck · TÜV dans 21 j (orange)
+//                + une Zuordnung CLOSE (Mesut) dans l'historique
+//    fz-crafter  Bus  · zugeordnet Teddy  · Verbrauch = Einstellung
+//    fz-sprinter Bus  · Werkstatt (notiz) · niemand zugeordnet
+// ============================================================
+export function seedeDemoFuhrpark(jetzt = new Date()) {
+  const inTagen = (t) => isoDay(new Date(jetzt.getTime() + t * 86400000));
+  const vor = (t) => new Date(jetzt.getTime() - t * 86400000).toISOString();
+
+  const fahrzeuge = [
+    { id: "fz-caddy", kennzeichen: "GG-JS 214", name: "VW Caddy", typ: "auto",
+      verbrauch: 7.5, tuevBis: inTagen(420), status: "verfuegbar",
+      mitarbeiterId: "daniel-hebinger", notiz: null, createdAt: vor(400) },
+    { id: "fz-corsa", kennzeichen: "GG-JS 305", name: "Opel Corsa", typ: "auto",
+      verbrauch: 6.8, tuevBis: inTagen(21), status: "verfuegbar",
+      mitarbeiterId: "franck-nami", notiz: null, createdAt: vor(400) },
+    { id: "fz-crafter", kennzeichen: "GG-JS 88", name: "VW Crafter (Bus)", typ: "bus",
+      verbrauch: null, tuevBis: inTagen(240), status: "verfuegbar",
+      mitarbeiterId: "teddy-noumsi", notiz: null, createdAt: vor(400) },
+    { id: "fz-sprinter", kennzeichen: "GG-JS 152", name: "MB Sprinter (Bus)", typ: "bus",
+      verbrauch: null, tuevBis: inTagen(150), status: "werkstatt",
+      mitarbeiterId: null, notiz: "Getriebeschaden — Werkstatt Rodgau, Teil bestellt",
+      createdAt: vor(400) },
+  ];
+
+  const zuordnungen = [
+    // Historique clos : la Corsa était chez Mesut avant Franck.
+    { id: "fzz-demo-0", fahrzeugId: "fz-corsa", mitarbeiterId: "mesut-akbas",
+      mitarbeiterName: "Mesut Akbas", von: vor(180), bis: vor(30) },
+    { id: "fzz-demo-1", fahrzeugId: "fz-caddy", mitarbeiterId: "daniel-hebinger",
+      mitarbeiterName: "Daniel Hebinger", von: vor(120), bis: null },
+    { id: "fzz-demo-2", fahrzeugId: "fz-corsa", mitarbeiterId: "franck-nami",
+      mitarbeiterName: "Franck Nami", von: vor(30), bis: null },
+    { id: "fzz-demo-3", fahrzeugId: "fz-crafter", mitarbeiterId: "teddy-noumsi",
+      mitarbeiterName: "Teddy Noumsi", von: vor(60), bis: null },
+  ];
+
+  sSet(FUHRPARK_KEY, {
+    fahrzeuge,
+    zuordnungen,
+    // Bus programmable (cahier §1) : 12,5 l/100 km — le Crafter (sans
+    // Verbrauch propre) le reflète partout (Stepper ④, Leitstand, Recap).
+    einstellungen: { verbrauchAuto: null, verbrauchBus: 12.5 },
+  });
+
+  try {
+    queryClient.invalidateQueries({ queryKey: ["fuhrpark"] });
+    queryClient.invalidateQueries({ queryKey: ["kraftstoff", "fahrzeuge"] });
+  } catch { /* hors React */ }
+}

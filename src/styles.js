@@ -1843,6 +1843,24 @@ img,svg,canvas,video{max-width:100%;height:auto}
 [data-theme=dark] .kf-pruef-vs.weicht .kf-pruef-box{background:#2E1717;border-color:#7A2E2E}
 [data-theme=dark] .kf-datei-bild{border-color:#28323F}
 
+/* ---------- P3 · Fuhrpark embryonnaire (véhicules, TÜV-Ampel, Zuordnung, Einstellungen Verbrauch) ---------- */
+.fp-einst{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.fp-einst .lbl{display:flex;flex-direction:column;gap:4px;margin:0}
+.fp-einst .inp{width:130px}
+.btn-prim.fp-einst-btn{width:auto;padding:10px 18px;font-size:13px}
+.fp-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.fp-form .lbl{display:flex;flex-direction:column;gap:4px;margin:0}
+.fp-form .lbl:last-child{grid-column:1/-1}
+.fp-typ{display:flex;gap:8px;margin-top:4px}
+.fp-typ .btn-ghost.fp-typ-on{border-color:${C.prim};color:${C.prim};background:${C.primPale};box-shadow:inset 0 0 0 1px ${C.prim}}
+.fp-hist{display:flex;flex-direction:column;gap:5px;border-top:1px dashed ${C.line};padding-top:8px}
+.fp-hist-z{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:12px;color:${C.body};background:${C.skyPale};border:1px solid ${C.lineSoft};border-radius:10px;padding:6px 10px}
+.fp-hist-z b{color:${C.ink}}
+.fp-hist-z span{color:${C.slate}}
+[data-theme=dark] .fp-hist-z{background:#1B222D;border-color:#28323F}
+[data-theme=dark] .fp-hist-z b{color:#D8DFE9}
+[data-theme=dark] .fp-typ .btn-ghost.fp-typ-on{background:#26221A}
+
 /* ---------- Wortlaut 17.07 : récap « Mitarbeiter mit Auto » + Bericht dynamique ---------- */
 .kf-per{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
 .kf-per-nav{display:inline-flex;align-items:center;gap:7px}

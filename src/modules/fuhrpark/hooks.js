@@ -1,0 +1,54 @@
+// ============================================================
+//  Hooks Fuhrpark — TanStack Query autour du repository (P3).
+//    useFuhrpark()               : véhicules + Zuordnungen +
+//                                  Einstellungen + actions.
+//    useVerbrauchEinstellungen() : Verbrauch Auto/Bus programmés
+//                                  (consommé par le Stepper ④).
+//  Chaque action invalide fuhrpark ET kraftstoff : le Stepper MA
+//  et le Leitstand lisent la même liste via le repository.
+// ============================================================
+import { useMemo } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { queryClient } from "../../data/queryClient.js";
+import { fuhrparkRepository } from "./repository.js";
+
+export function useFuhrpark() {
+  const q = useQuery({
+    queryKey: ["fuhrpark", "uebersicht"],
+    queryFn: () => fuhrparkRepository.uebersicht(),
+  });
+  const daten = q.data || { fahrzeuge: [], zuordnungen: [], einstellungen: {} };
+
+  return useMemo(() => {
+    const refresh = () => {
+      queryClient.invalidateQueries({ queryKey: ["fuhrpark"] });
+      queryClient.invalidateQueries({ queryKey: ["kraftstoff"] });
+    };
+    const aktion = (fn) => async (args) => {
+      const r = await fn(args);
+      refresh();
+      return r;
+    };
+    return {
+      laedt: q.isLoading,
+      fahrzeuge: daten.fahrzeuge,
+      zuordnungen: daten.zuordnungen,
+      einstellungen: daten.einstellungen,
+      refresh,
+      speichern: aktion((a) => fuhrparkRepository.speichern(a)),
+      zuordnen: aktion((a) => fuhrparkRepository.zuordnen(a)),
+      einstellungenSpeichern: aktion((a) => fuhrparkRepository.einstellungenSpeichern(a)),
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [q.data, q.isLoading]);
+}
+
+/** Verbrauch programmé (Auto & Bus) — repli du calcul quand aucun
+ *  véhicule précis n'est choisi (Stepper ④ « le type suffit »). */
+export function useVerbrauchEinstellungen() {
+  const q = useQuery({
+    queryKey: ["fuhrpark", "einstellungen"],
+    queryFn: () => fuhrparkRepository.einstellungen(),
+  });
+  return q.data || {};
+}
