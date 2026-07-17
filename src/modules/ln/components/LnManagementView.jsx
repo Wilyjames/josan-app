@@ -152,7 +152,7 @@ export default function LnManagementView(props) {
         {/* Ligne Ansprechpartner du Baustelle (Wortlaut : tel/mail cliquables) */}
         {e.ap && (e.ap.name || e.ap.tel || e.ap.mail) &&
           <div className="ln-card-z ln-ap">
-            👤 {tt("Ansprechpartner")}: <b>{e.ap.name || "—"}</b>
+            👤 {tt("Ansprechpartner")} <span className="fns">({tt("Kontakt bei fehlendem LN")})</span>: <b>{e.ap.name || "—"}</b>
             <ContactActions tel={e.ap.tel} mail={e.ap.mail} />
           </div>}
 
@@ -270,7 +270,7 @@ export default function LnManagementView(props) {
         </div>
         {box.ap && (box.ap.name || box.ap.tel || box.ap.mail) &&
           <div className="ln-card-z ln-ap">
-            👤 {tt("Ansprechpartner")}: <b>{box.ap.name || "—"}</b>
+            👤 {tt("Ansprechpartner")} <span className="fns">({tt("Kontakt bei fehlendem LN")})</span>: <b>{box.ap.name || "—"}</b>
             <ContactActions tel={box.ap.tel} mail={box.ap.mail} />
           </div>}
 

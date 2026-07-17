@@ -67,6 +67,14 @@ describe("parseAnsprechpartner + tel:/mailto:", () => {
     expect(ap.mail).toBe("fk@fwd.de");
     expect(ap.tel).toBe("");
   });
+  it("extrait nom + téléphone + email (format Kasten Name · Tel · Mail)", () => {
+    const ap = parseAnsprechpartner("Hr. Weber · 0170 5551212 · weber@infrago.de");
+    expect(ap.name).toBe("Hr. Weber");
+    expect(ap.tel).toBe("0170 5551212");
+    expect(ap.mail).toBe("weber@infrago.de");
+    expect(telHref(ap.tel)).toBe("tel:01705551212");
+    expect(mailHref(ap.mail)).toBe("mailto:weber@infrago.de");
+  });
   it("chaîne vide → null", () => { expect(parseAnsprechpartner("")).toBe(null); });
   it("liens tel:/mailto: normalisés", () => {
     expect(telHref("0170 5551212")).toBe("tel:01705551212");
@@ -99,6 +107,11 @@ describe("lnManagementListe — file ohne LN/RE + statut dérivé", () => {
     expect(di.lnStatus).toBe("akzeptiert");
     expect(di.needsLn).toBe(false);
     expect(di.needsRe).toBe(false);
+  });
+  it("Ansprechpartner appartient au Box : Di (sans ap propre) hérite du contact du bloc", () => {
+    const di = liste.find((e) => e.bi === 0 && e.d === 1);
+    expect(di.ap).toBeTruthy();
+    expect(di.ap.name).toBe("Hr. Weber"); // hérité de Mo
   });
 });
 

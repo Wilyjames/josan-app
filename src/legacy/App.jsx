@@ -130,30 +130,30 @@ function demoData(){
       (cfg.m||[]).forEach(([nm,mg,st,so])=>b.mat.push({tag:d,name:nm,menge:mg||"",status:st||"",standort:so||""}));});return b;};
   const w1={tag:weekTagFor(monday),monday:monday.toISOString(),blocks:[
     B("Kaiserslautern Hbf",{
-      0:{u:"07:00-19:00",k:"InfraGo",a:"A-2291",ln:"X",st:"Erfolgreich",tp:"Parkplatz Gleis 1, KL Hbf",ap:"Hr. Weber · 0170 5551212",p:[["100 SiPO","Daniel Hebinger",1],["150 SA","Franck Nami"]],m:[["ATWS","1","auf Baustelle","Baustelle Gleis 1"],["Warnweste","4","auf Baustelle","LKW"]]},
+      0:{u:"07:00-19:00",k:"InfraGo",a:"A-2291",ln:"X",st:"Erfolgreich",tp:"Parkplatz Gleis 1, KL Hbf",ap:"Hr. Weber · 0170 5551212 · weber@infrago.de",p:[["100 SiPO","Daniel Hebinger",1],["150 SA","Franck Nami"]],m:[["ATWS","1","auf Baustelle","Baustelle Gleis 1"],["Warnweste","4","auf Baustelle","LKW"]]},
       1:{u:"07:00-17:00",k:"InfraGo",a:"A-2291",st:"Erfolgreich",p:[["100 SiPO","Daniel Hebinger",1],["150 SA","Franck Nami"]],m:[["ATWS","1","auf Baustelle","Baustelle Gleis 1"],["Handlampe","2","bei Mitarbeiter","Daniel Hebinger"]]},
       2:{u:"08:00-16:00",k:"InfraGo",a:"A-2291",p:[["325 BÜP","Daniel Hebinger",1]]}},"Hauptbahnhof Kaiserslautern"),
     B("Mannheim Rbf",{
-      1:{u:"06:00-16:00",k:"DB Netz",a:"A-2301",tp:"Gleis 7, Rangierbahnhof",p:[["300 SAS","Teddy Noumsi",1],["200 ARB","Mesut Akbas"]],m:[["Rottenwarngerät","1","im Lager","Lager Rodgau"],["Absperrbake","6","auf Baustelle","Gleis 7"]]},
+      1:{u:"06:00-16:00",k:"DB Netz",a:"A-2301",tp:"Gleis 7, Rangierbahnhof",ap:"Fr. Schmitt · 0621 4455667 · schmitt@dbnetz.de",p:[["300 SAS","Teddy Noumsi",1],["200 ARB","Mesut Akbas"]],m:[["Rottenwarngerät","1","im Lager","Lager Rodgau"],["Absperrbake","6","auf Baustelle","Gleis 7"]]},
       2:{u:"06:00-16:00",k:"DB Netz",a:"A-2301",p:[["300 SAS","Teddy Noumsi",1],["200 ARB","Mesut Akbas"]]},
       3:{u:"06:00-14:00",k:"DB Netz",a:"A-2301",p:[["300 SAS","Teddy Noumsi",1]]}},"Mannheim Hauptbahnhof"),
     B("Karlsruhe Gbf",{
-      0:{u:"06:00-15:00",k:"InfraGo",a:"A-2305",st:"Problem",tp:"Einfahrt Gbf West",p:[["100 SiPO","Franck Nami"],["325 BÜP","Bertan Bogazkaya",1]]}},"Güterbahnhof Karlsruhe"),
+      0:{u:"06:00-15:00",k:"InfraGo",a:"A-2305",st:"Problem",tp:"Einfahrt Gbf West",ap:"Hr. Vogel · 0721 9988770 · vogel@infrago.de",p:[["100 SiPO","Franck Nami"],["325 BÜP","Bertan Bogazkaya",1]]}},"Güterbahnhof Karlsruhe"),
     B("Homburg (Saar)",{
       0:{u:"08:00-16:00",k:"Fwd",a:"A-2316",st:"Storniert",p:[["200 ARB","Mesut Akbas"]]}},"Bahnhof Homburg (Saar)"),
     B("Bf Bruchsal",{
-      2:{u:"22:00-06:00",k:"Fwd",a:"A-2288",st:"Kritisch",kr:"JA",tp:"BÜ km 4,2",ap:"Fr. Kaiser · 0151 2233445",p:[["300 SAS","Teddy Noumsi"],["100 SiPO","Daniel Hebinger",1]]}},"Bahnhof Bruchsal"),
+      2:{u:"22:00-06:00",k:"Fwd",a:"A-2288",st:"Kritisch",kr:"JA",tp:"BÜ km 4,2",ap:"Fr. Kaiser · 0151 2233445 · kaiser@fwd-bahn.de",p:[["300 SAS","Teddy Noumsi"],["100 SiPO","Daniel Hebinger",1]]}},"Bahnhof Bruchsal"),
     B("Ludwigshafen Rbf",{
-      3:{u:"07:00-15:00",k:"InfraGo",a:"A-2312",st:"Ausfallschicht bezahlt",p:[["150 SA","Mesut Akbas"]]}},"Rangierbahnhof Ludwigshafen"),
+      3:{u:"07:00-15:00",k:"InfraGo",a:"A-2312",st:"Ausfallschicht bezahlt",ap:"Hr. Braun · 0621 7788990 · braun@infrago.de",p:[["150 SA","Mesut Akbas"]]}},"Rangierbahnhof Ludwigshafen"),
     B("BÜ Wiesloch",{
-      3:{u:"05:00-13:00",k:"Fwd",a:"A-2280",ln:"X",st:"Erfolgreich",p:[["325 BÜP","Bertan Bogazkaya",1]]},
+      3:{u:"05:00-13:00",k:"Fwd",a:"A-2280",ln:"X",st:"Erfolgreich",ap:"Fr. Lang · 06222 334455 · lang@fwd-bahn.de",p:[["325 BÜP","Bertan Bogazkaya",1]]},
       4:{u:"13:00-21:00",k:"Fwd",a:"A-2280",p:[["325 BÜP","Bertan Bogazkaya",1]]}},"Bahnübergang Wiesloch"),
     B("Neustadt (Weinstr.)",{
-      4:{u:"08:00-16:00",k:"DB Bahnbau",a:"A-2314",tp:"Stellwerk Nord",p:[["100 SiPO","Franck Nami",1],["300 SAS","Teddy Noumsi"]]}},"Bahnhof Neustadt (Weinstraße)"),
+      4:{u:"08:00-16:00",k:"DB Bahnbau",a:"A-2314",tp:"Stellwerk Nord",ap:"Hr. Keller · 06321 556677 · keller@dbbahnbau.de",p:[["100 SiPO","Franck Nami",1],["300 SAS","Teddy Noumsi"]]}},"Bahnhof Neustadt (Weinstraße)"),
     B("Wörth Hafen",{
       4:{u:"06:00-14:00",k:"InfraGo",a:"A-2318",ln:"X",st:"Erfolgreich",p:[["100 SiPO","Daniel Hebinger",1],["200 ARB","Mesut Akbas"]]}},"Hafenbahn Wörth"),
     B("Speyer Bf",{
-      1:{u:"09:00-17:00",k:"Fwd",a:"A-2320",p:[["150 SA","Franck Nami"],["200 ARB","Mesut Akbas"]]}},"Bahnhof Speyer")]};
+      1:{u:"09:00-17:00",k:"Fwd",a:"A-2320",ap:"Fr. Horn · 06232 112233 · horn@fwd-bahn.de",p:[["150 SA","Franck Nami"],["200 ARB","Mesut Akbas"]]}},"Bahnhof Speyer")]};
   w1.blocks[0].rechnr="26010"; // Kaiserslautern -> facture payee (Erloes)
   w1.blocks[2].rechnr="26011"; // Karlsruhe -> facture STORNIERT (garde-fou)
   w1.blocks[6].rechnr="26005";
@@ -1249,7 +1249,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
             {!freiFor(d).length&&<span className="fns">niemand frei</span>}</div>}
           <div className="k2-logi">
             <input className="k2-in grow" value={D.tp} placeholder={tt("📍 Treffpunkt")} onChange={e=>setDay(bi,d,"tp",e.target.value)}/>
-            <input className="k2-in grow" value={D.ap} placeholder={tt("👤 Ansprechpartner (Name · Tel)")} onChange={e=>setDay(bi,d,"ap",e.target.value)}/></div>
+            <input className="k2-in grow" value={D.ap} placeholder={tt("👤 Ansprechpartner · Name · Tel · Mail")} title={tt("Ansprechpartner der Baustelle: Name · Telefon · E-Mail (mit · getrennt). Der LN-Manager kann so bei fehlendem LN anrufen oder mailen.")} onChange={e=>setDay(bi,d,"ap",e.target.value)}/></div>
           <div className="k2-teamwrap"><table className="k2-team"><thead><tr>
             <th>{tt("Funktion")}</th><th>{tt("Gemeldet als")}</th><th>{tt("Abgerechnet als")}</th><th className="c">🚗</th><th className="c"/></tr></thead>
             <tbody>{b.pers.map((p,pi)=>{const pd=p.perDay[d];const has=clean(pd.gemeldet)||clean(pd.abgerechnet)||clean(pd.funktion);if(!has)return null;

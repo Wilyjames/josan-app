@@ -18,6 +18,10 @@
 - **B4. Escalade 2 rejets** — aucun LN démo à anzahl_ablehnungen>=2. Seeder un cas.
 - **B5. Aperçus Tag/Woche/Monat/Jahr** — pas de composant PeriodSwitch partagé ; « par an » quasi absent. Créer un composant unique et le généraliser (au moins Tag/Woche/Monat partout où promis, + Jahr).
 
+## A bis — Profil Fuhrpark distinct (Wortlaut §2/§6, redemandé 17.07)
+
+- **A6. Fuhrpark doit être un PROFIL à part entière**, séparé de Kraftstoff. Actuellement roles.js n'a pas de drole `fuhrpark` (DROLE_ORDER : chefin, einsatzleiter, statistiker, lohn, kraftstoff, material, lnb) → le Fuhrpark est accessible via le profil Kraftstoff. À faire : créer le drole `fuhrpark` distinct (label « Fuhrpark », icône 🚙, DISPO_ALLOW = fuhrpark + plan lecture + stats), déplacer les vues Fuhrpark hors du profil Kraftstoff, seed démo d'un compte Fuhrpark. À faire avec la création des rôles P5 (Verwaltung + Teamleiter) pour tout regrouper.
+
 ## C. Différé assumé (transparent, pas un mensonge)
 
 - Backend Supabase/tables no-op tant que pas de staging.

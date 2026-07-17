@@ -99,6 +99,13 @@ export function lnManagementListe(week, lnState = {}, sd = null) {
   const out = [];
   week.blocks.forEach((b, bi) => {
     const fallback = (b.titles || []).find(Boolean) || "Baustelle " + (bi + 1);
+    // Ansprechpartner appartient au Baustellenbox : un jour sans `ap` hérite du
+    // 1er jour renseigné du bloc (le contact est le même pour toute la box).
+    let blockAp = null;
+    for (let d = 0; d < 7; d++) {
+      const p = parseAnsprechpartner((b.days && b.days[d] || {}).ap);
+      if (p) { blockAp = p; break; }
+    }
     for (let d = 0; d < 7; d++) {
       const D = (b.days && b.days[d]) || {};
       if (!(D.uhrzeit || D.kunde || D.anr)) continue;
@@ -124,7 +131,7 @@ export function lnManagementListe(week, lnState = {}, sd = null) {
         sakra: sak ? sak.name : "",
         sakraTel: (sakM && sakM.tel) || (sak && sak.tel) || "",
         sakraMail: (sakM && sakM.email) || "",
-        ap: parseAnsprechpartner(D.ap),
+        ap: parseAnsprechpartner(D.ap) || blockAp,
         rec,
         fileId: (rec && rec.fileId) || null,
         fname: (rec && rec.fname) || "",
