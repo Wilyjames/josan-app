@@ -1,0 +1,395 @@
+// ============================================================
+//  Logic Koordination — fonctions PURES (testées).
+//  P5 (décision 18.07) : socle des profils TEAMLEITER & GESCHÄFTSFÜHRUNG.
+//    · todos (§2.7, Wortlaut 18.07) : 3 sources (auto_vorschlag / zugewiesen
+//      / selbst), cycle Organisation (vorgeschlagen → akzeptiert), überwachung
+//      de l'avancée (retour au demandeur). Miroir de la table public.todos.
+//    · ziele : objectifs jour/semaine du Teamleiter (« atteints ? »).
+//    · berichte : rapports que chaque Abteilung remonte à la GF (Wortlaut :
+//      « tous les profils doivent lui envoyer des rapports »).
+//    · gfKennzahlen / abteilungsKacheln : le Zahlen-Cockpit de la GF agrège
+//      les chiffres de TOUTES les Abteilungen (fonction pure : reçoit déjà les
+//      données des autres modules, ne les fetch pas → testable & sans cycle).
+//    · escalations & Anfragen-Radar : ce que le Teamleiter überwacht.
+//  Réutilise periodenKey/periodenLabel du module kraftstoff (Tag/Woche/Monat).
+// ============================================================
+import { clean, euro } from "../../lib/format.js";
+import { periodenKey, periodenLabel } from "../kraftstoff/logic.js";
+export { periodenKey, periodenLabel };
+
+// ---------- Rôles-cibles d'une tâche / d'un rapport (= Abteilungen Dispo) ----------
+//  L'ordre d'affichage du cockpit ; « chefin » (GF) et « teamleiter » ne
+//  reçoivent pas de todo auto (ce sont eux qui coordonnent), mais peuvent en
+//  porter une (selbst) → ils restent des cibles valides pour l'assignation.
+export const KOORD_ROLLEN = [
+  "einsatzleiter", "statistiker", "lohn", "kraftstoff",
+  "fuhrpark", "verwaltung", "material", "lnb", "teamleiter",
+];
+
+// ============================================================
+//  1) TODOS — statuts / sources / priorité / validation / tri
+// ============================================================
+export const TODO_STATUS = ["offen", "in_arbeit", "erledigt", "verworfen"];
+export const TODO_QUELLE = ["auto_vorschlag", "zugewiesen", "selbst"];
+export const TODO_PRIO   = ["info", "wichtig", "kritisch"];
+export const ORG_STATUS  = ["vorgeschlagen", "akzeptiert"];
+
+/** Chip couleur (classes .kf-chip.*) + libellé DE d'un statut de tâche. */
+export function statusInfo(status) {
+  switch (status) {
+    case "in_arbeit": return { farbe: "blau",   label: "in Arbeit" };
+    case "erledigt":  return { farbe: "gruen",  label: "erledigt" };
+    case "verworfen": return { farbe: "grau",   label: "verworfen" };
+    case "offen":
+    default:          return { farbe: "orange", label: "offen" };
+  }
+}
+
+/** Icône + libellé de la source d'une tâche (3 sources, Wortlaut 18.07). */
+export function quelleInfo(quelle) {
+  switch (quelle) {
+    case "auto_vorschlag": return { ic: "🤖", label: "System-Vorschlag" };
+    case "zugewiesen":     return { ic: "📌", label: "Zugewiesen" };
+    case "selbst":
+    default:               return { ic: "✍️", label: "Selbst erstellt" };
+  }
+}
+
+export function prioInfo(prio) {
+  switch (prio) {
+    case "kritisch": return { farbe: "rot",    label: "Kritisch", rang: 3 };
+    case "wichtig":  return { farbe: "orange", label: "Wichtig",  rang: 2 };
+    case "info":
+    default:         return { farbe: "grau",   label: "Info",     rang: 1 };
+  }
+}
+
+const istOffen = (t) => t && (t.status === "offen" || t.status === "in_arbeit");
+
+/** null = valide, sinon clé du message d'erreur (tt). */
+export function todoFehler(t) {
+  const x = t || {};
+  if (!clean(x.titel)) return "Titel ist Pflicht";
+  if (!x.besitzerRolle && !x.besitzerId) return "Empfänger (Rolle) wählen";
+  if (x.besitzerRolle && !KOORD_ROLLEN.includes(x.besitzerRolle)) return "Unbekannte Rolle";
+  if (x.prioritaet && !TODO_PRIO.includes(x.prioritaet)) return "Unbekannte Priorität";
+  return null;
+}
+
+/** Est-elle en retard ? (deadline dépassée et pas encore fermée) */
+export function istUeberfaellig(t, now = new Date()) {
+  if (!t || !t.deadline || !istOffen(t)) return false;
+  return new Date(t.deadline).getTime() < now.getTime();
+}
+
+/** Tri d'affichage : ouvertes d'abord, puis priorité décroissante, puis
+ *  deadline la plus proche, puis les plus récentes. */
+export function todosSortiert(todos) {
+  return [...(todos || [])].sort((a, b) => {
+    const oa = istOffen(a), ob = istOffen(b);
+    if (oa !== ob) return oa ? -1 : 1;
+    const pr = prioInfo(b.prioritaet).rang - prioInfo(a.prioritaet).rang;
+    if (pr) return pr;
+    const da = a.deadline ? new Date(a.deadline).getTime() : Infinity;
+    const db = b.deadline ? new Date(b.deadline).getTime() : Infinity;
+    if (da !== db) return da - db;
+    return String(b.createdAt || "").localeCompare(String(a.createdAt || ""));
+  });
+}
+
+/** Filtre combinable (rôle / statut / source). Vide = pas de filtre. */
+export function todosFiltern(todos, { rolle, status, quelle } = {}) {
+  return (todos || []).filter((t) =>
+    (!rolle  || t.besitzerRolle === rolle) &&
+    (!status || t.status === status) &&
+    (!quelle || t.quelle === quelle));
+}
+
+/** Regroupement par Abteilung (rôle) — pour la vue « alle Aufgaben ». */
+export function todosNachRolle(todos) {
+  const map = new Map();
+  for (const r of KOORD_ROLLEN) map.set(r, []);
+  for (const t of todosSortiert(todos)) {
+    const r = t.besitzerRolle || "—";
+    if (!map.has(r)) map.set(r, []);
+    map.get(r).push(t);
+  }
+  return [...map.entries()]
+    .map(([rolle, liste]) => ({
+      rolle, liste,
+      offen: liste.filter(istOffen).length,
+      ueberfaellig: liste.filter((t) => istUeberfaellig(t)).length,
+    }))
+    .filter((g) => g.liste.length);
+}
+
+/** Compteurs globaux d'un lot de tâches (badge + cockpit). */
+export function todoZusammenfassung(todos, now = new Date()) {
+  const l = todos || [];
+  return {
+    gesamt: l.length,
+    offen: l.filter(istOffen).length,
+    erledigt: l.filter((t) => t.status === "erledigt").length,
+    ueberfaellig: l.filter((t) => istUeberfaellig(t, now)).length,
+    kritisch: l.filter((t) => t.prioritaet === "kritisch" && istOffen(t)).length,
+  };
+}
+
+// ---------- Überwachung : avancée des tâches ASSIGNÉES (zugewiesen) ----------
+//  Wortlaut 18.07 : le Teamleiter/GF « überwacht le traitement … jusqu'à ce
+//  que tout soit fait ». On expose l'organisation proposée par le porteur
+//  (deadline) et l'état (vorgeschlagen/akzeptiert) + le retard éventuel.
+export function ueberwachung(todos, now = new Date()) {
+  return todosSortiert((todos || []).filter((t) => t.quelle === "zugewiesen"))
+    .map((t) => ({
+      ...t,
+      offen: istOffen(t),
+      ueberfaellig: istUeberfaellig(t, now),
+      organisationOffen: !!t.zugewiesenVon && istOffen(t) && t.organisationStatus == null,
+    }));
+}
+
+// ============================================================
+//  2) ZIELE — objectifs jour/semaine (« erreicht ? », Wortlaut 18.07)
+// ============================================================
+export const ZIEL_STATUS = ["offen", "erreicht", "verfehlt"];
+
+export function zielStatusInfo(status) {
+  switch (status) {
+    case "erreicht": return { farbe: "gruen", label: "erreicht", ic: "✓" };
+    case "verfehlt": return { farbe: "rot",   label: "verfehlt", ic: "✗" };
+    case "offen":
+    default:         return { farbe: "grau",  label: "offen",    ic: "○" };
+  }
+}
+
+export function zielFehler(z) {
+  const x = z || {};
+  if (!clean(x.titel)) return "Titel ist Pflicht";
+  if (x.periode !== "tag" && x.periode !== "woche") return "Periode wählen (Tag/Woche)";
+  if (!x.datum) return "Datum ist Pflicht";
+  return null;
+}
+
+/** Ziele d'une période (tag/woche) autour d'un ancre, plus récents d'abord. */
+export function zieleDerPeriode(ziele, periode, ankerIso) {
+  const key = ankerIso ? periodenKey(ankerIso, periode) : null;
+  return (ziele || [])
+    .filter((z) => z.periode === periode && (key == null || periodenKey(z.datum, periode) === key))
+    .sort((a, b) => String(b.datum || "").localeCompare(String(a.datum || "")));
+}
+
+/** Taux d'atteinte d'un lot d'objectifs (pour le suivi « atteints ? »). */
+export function zielFortschritt(ziele) {
+  const l = ziele || [];
+  const erreicht = l.filter((z) => z.status === "erreicht").length;
+  const verfehlt = l.filter((z) => z.status === "verfehlt").length;
+  const offen = l.filter((z) => z.status !== "erreicht" && z.status !== "verfehlt").length;
+  const bewertet = erreicht + verfehlt;
+  return {
+    gesamt: l.length, erreicht, verfehlt, offen,
+    quote: bewertet > 0 ? Math.round((erreicht / bewertet) * 100) : null,
+  };
+}
+
+// ============================================================
+//  3) BERICHTE — rapports des Abteilungen vers la GF (Wortlaut 18.07)
+// ============================================================
+export function berichtFehler(b) {
+  const x = b || {};
+  if (!x.abteilung || !KOORD_ROLLEN.includes(x.abteilung)) return "Abteilung wählen";
+  if (!clean(x.titel)) return "Titel ist Pflicht";
+  return null;
+}
+
+/** Rapports d'une Abteilung (ou tous), plus récents d'abord. */
+export function berichteVon(berichte, abteilung = null) {
+  return (berichte || [])
+    .filter((b) => !abteilung || b.abteilung === abteilung)
+    .sort((a, b) => String(b.datum || b.createdAt || "").localeCompare(String(a.datum || a.createdAt || "")));
+}
+
+/** Dernier rapport reçu par Abteilung (pour le cockpit GF). */
+export function letzteBerichte(berichte) {
+  const map = new Map();
+  for (const b of berichteVon(berichte)) if (!map.has(b.abteilung)) map.set(b.abteilung, b);
+  return map; // rolle -> bericht
+}
+
+// ============================================================
+//  4) ZAHLEN-COCKPIT DE LA GF — agrégation PURE de toutes les Abteilungen
+//     Wortlaut 18.07 : « le geschäftsführung a … tous les chiffres … tous
+//     les profils lui envoient des rapports … dashboards de toutes les
+//     Abteilungen et même des Mitarbeiter ». Reçoit des données DÉJÀ
+//     calculées par les autres modules (aucun import croisé lourd).
+// ============================================================
+const num = (x) => (+x || 0);
+
+/** Gewinn de l'entreprise = Erlöse − (Lohn + Kraftstoff + Kfz + Verwaltung). */
+export function gfKennzahlen(q = {}) {
+  const erloese    = num(q.erloese);
+  const lohn       = num(q.lohn);
+  const kraftstoff = num(q.kraftstoff);
+  const kfz        = num(q.kfzKosten);
+  const verwaltung = num(q.verwaltungKosten);
+  const kostenGesamt = lohn + kraftstoff + kfz + verwaltung;
+  const gewinn = erloese - kostenGesamt;
+  return {
+    erloese, lohn, kraftstoff, kfz, verwaltung, kostenGesamt, gewinn,
+    marge: erloese > 0 ? Math.round((gewinn / erloese) * 1000) / 10 : null,
+    posten: [
+      { key: "lohn",       label: "Lohn",       betrag: lohn },
+      { key: "kraftstoff", label: "Kraftstoff", betrag: kraftstoff },
+      { key: "kfz",        label: "Kfz-Kosten", betrag: kfz },
+      { key: "verwaltung", label: "Verwaltung", betrag: verwaltung },
+    ].filter((p) => p.betrag > 0),
+  };
+}
+
+/** Icône d'une Abteilung (miroir DROLE_IC, sans importer roles → pas de cycle). */
+export function abteilungIc(rolle) {
+  return ({ chefin: "💼", teamleiter: "🎯", einsatzleiter: "🧭", statistiker: "📊",
+    lohn: "💶", kraftstoff: "⛽", fuhrpark: "🚐", verwaltung: "🗂️",
+    material: "📦", lnb: "✅" })[rolle] || "•";
+}
+
+/** Une Kachel par Abteilung pour le dashboard GF : chiffre principal +
+ *  métriques secondaires + statut (grün/orange/rot selon les alertes).
+ *  `d` = { einsatz, kraftstoff, fuhrpark, verwaltung, lohn, ln, material,
+ *          statistiker } — chacun optionnel, robuste au partiel. */
+export function abteilungsKacheln(d = {}) {
+  const K = [];
+  const chip = (n) => (n > 0 ? "rot" : "gruen");
+
+  const ez = d.einsatz || {};
+  K.push({
+    rolle: "einsatzleiter", ic: abteilungIc("einsatzleiter"), titel: "Einsatzleitung",
+    haupt: `${num(ez.schichten)} Schichten`,
+    metriken: [
+      { label: "nicht bestätigt", wert: num(ez.unbestaetigt), alarm: num(ez.unbestaetigt) > 0 },
+      { label: "Stellungnahmen", wert: num(ez.stellungnahmen) },
+    ],
+    farbe: chip(num(ez.unbestaetigt)),
+  });
+
+  const kf = d.kraftstoff || {};
+  K.push({
+    rolle: "kraftstoff", ic: abteilungIc("kraftstoff"), titel: "Kraftstoff",
+    haupt: euro(num(kf.betrag)),
+    metriken: [
+      { label: "offene Anfragen", wert: num(kf.offen), alarm: num(kf.offen) > 0 },
+      { label: "Belege fehlen", wert: num(kf.belegeFehlen), alarm: num(kf.belegeFehlen) > 0 },
+    ],
+    farbe: chip(num(kf.offen) + num(kf.belegeFehlen)),
+  });
+
+  const fp = d.fuhrpark || {};
+  K.push({
+    rolle: "fuhrpark", ic: abteilungIc("fuhrpark"), titel: "Fuhrpark",
+    haupt: euro(num(fp.kfzKosten)),
+    metriken: [
+      { label: "Fahrzeuge", wert: num(fp.fahrzeuge) },
+      { label: "TÜV fällig", wert: num(fp.tuevFaellig), alarm: num(fp.tuevFaellig) > 0 },
+    ],
+    farbe: chip(num(fp.tuevFaellig)),
+  });
+
+  const vw = d.verwaltung || {};
+  K.push({
+    rolle: "verwaltung", ic: abteilungIc("verwaltung"), titel: "Verwaltung",
+    haupt: euro(num(vw.kosten)),
+    metriken: [
+      { label: "nicht planbar", wert: num(vw.nichtPlanbar), alarm: num(vw.nichtPlanbar) > 0 },
+      { label: "Doku läuft ab", wert: num(vw.dokLaeuftAb), alarm: num(vw.dokLaeuftAb) > 0 },
+    ],
+    farbe: chip(num(vw.nichtPlanbar) + num(vw.dokLaeuftAb)),
+  });
+
+  const lo = d.lohn || {};
+  K.push({
+    rolle: "lohn", ic: abteilungIc("lohn"), titel: "Lohnbuchhaltung",
+    haupt: euro(num(lo.summe)),
+    metriken: [
+      { label: "Mitarbeiter", wert: num(lo.mitarbeiter) },
+      { label: "Netto-Stunden", wert: Math.round(num(lo.stunden)) },
+    ],
+    farbe: "gruen",
+  });
+
+  const ln = d.ln || {};
+  K.push({
+    rolle: "lnb", ic: abteilungIc("lnb"), titel: "LN-Management",
+    haupt: `${num(ln.offen)} offen`,
+    metriken: [
+      { label: "Baustellen gesamt", wert: num(ln.gesamt) },
+      { label: "abgelehnt", wert: num(ln.abgelehnt), alarm: num(ln.abgelehnt) > 0 },
+    ],
+    farbe: chip(num(ln.offen)),
+  });
+
+  const mt = d.material || {};
+  K.push({
+    rolle: "material", ic: abteilungIc("material"), titel: "Materialwirtschaft",
+    haupt: `${num(mt.positionen)} Positionen`,
+    metriken: [
+      { label: "Rückgabe-Radar", wert: num(mt.radar), alarm: num(mt.radar) > 0 },
+      { label: "Nachbestellen", wert: num(mt.nachbestellen), alarm: num(mt.nachbestellen) > 0 },
+    ],
+    farbe: chip(num(mt.radar) + num(mt.nachbestellen)),
+  });
+
+  const st = d.statistiker || {};
+  K.push({
+    rolle: "statistiker", ic: abteilungIc("statistiker"), titel: "Statistiker",
+    haupt: euro(num(st.gewinn)),
+    metriken: [
+      { label: "Baustellen +", wert: num(st.plus) },
+      { label: "Baustellen −", wert: num(st.minus), alarm: num(st.minus) > 0 },
+    ],
+    farbe: st.gewinn < 0 ? "rot" : "gruen",
+  });
+
+  return K;
+}
+
+// ---------- Dashboard par Mitarbeiter (Wortlaut : « … et même des Mitarbeiter ») ----------
+/** Liste MA enrichie (Netto-Stunden, Auslastung, Note) — tri par heures
+ *  décroissantes. `stundenJeName` : Map name→minutes ; `noten` : Map id→note. */
+export function mitarbeiterDashboard({ mitarbeiter = [], stundenJeName = new Map(), noten = new Map() } = {}) {
+  return (mitarbeiter || [])
+    .map((m) => {
+      const min = num(stundenJeName.get(m.name));
+      return {
+        id: m.id, name: m.name, funktion: m.funktion || null,
+        minuten: min, stunden: Math.round((min / 60) * 10) / 10,
+        note: noten.has(m.id) ? noten.get(m.id) : (m.note != null ? m.note : null),
+      };
+    })
+    .sort((a, b) => b.minuten - a.minuten);
+}
+
+// ============================================================
+//  5) ESCALATIONS & ANFRAGEN-RADAR — ce que le Teamleiter überwacht
+//     Wortlaut 18.07 : « s'assure que tous les Anfragen sont répondus,
+//     que tout läuft reibungslos » ; escalades LN (2× rejeté) & Bestätigungen
+//     en retard (déjà signalées ailleurs, ici agrégées pour la coordination).
+// ============================================================
+export function eskalationen({ lnAbgelehnt2x = [], bestaetigungOffen = 0, belegeFehlen = 0,
+  dokAbgelaufen = 0, kraftstoffOffen = 0, todosUeberfaellig = 0 } = {}) {
+  const E = [];
+  const push = (schwere, ic, text, ziel) => E.push({ schwere, ic, text, ziel });
+  if ((lnAbgelehnt2x || []).length)
+    push("rot", "✅", `${lnAbgelehnt2x.length} LN abgelehnt — Eskalation (Sakra nachfassen)`, "ln");
+  if (num(bestaetigungOffen) > 0)
+    push("orange", "🕒", `${bestaetigungOffen} Schicht(en) nicht bestätigt`, "unbest");
+  if (num(kraftstoffOffen) > 0)
+    push("orange", "⛽", `${kraftstoffOffen} Kraftstoff-Anfrage(n) offen`, "fuel");
+  if (num(belegeFehlen) > 0)
+    push("orange", "🧾", `${belegeFehlen} Tankbeleg(e) fehlen`, "fuel");
+  if (num(dokAbgelaufen) > 0)
+    push("rot", "📄", `${dokAbgelaufen} Dokument(e) abgelaufen → nicht planbar`, "dokumente");
+  if (num(todosUeberfaellig) > 0)
+    push("rot", "⏰", `${todosUeberfaellig} Aufgabe(n) überfällig`, "todosall");
+  const rang = { rot: 2, orange: 1 };
+  return E.sort((a, b) => (rang[b.schwere] || 0) - (rang[a.schwere] || 0));
+}

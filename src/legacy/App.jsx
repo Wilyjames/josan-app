@@ -29,6 +29,8 @@ import { KraftstoffBereich, KraftstoffLeitstand, MitAutoRecap, useLeitstand, use
 import { SakraLnBereich, LnManagementView, seedeDemoLn, seedeDemoLnManagement, seedeDemoSakraKanal, istSakra, tankbelegDateien, lnManagementRepository, TANKBELEG_ZUORDNUNG_QK } from "../modules/ln/index.js";
 import { FuhrparkBereich } from "../modules/fuhrpark/index.js";
 import { VerwaltungBereich, seedeDemoVerwaltung } from "../modules/verwaltung/index.js";
+import { TeamleiterBereich, GfCockpit, seedeDemoKoordination } from "../modules/koordination/index.js";
+import { materialVerlauf, verlaufFiltern, materialBestand, rueckgabeRadar, radarWert, nachbestellRadar, stornoMaterial, mengeZahl, periodenLabel as matPeriodenLabel, periodenKey as matPeriodenKey } from "../modules/material/index.js";
 import { parseWorkbook, exportWorkbook, parseRegister, exportBaukastenExcel } from "../lib/excel.js";
 import { AUSGABE_TYPEN, FIN_DEF, normFin, KM_EINHEIT, KM_KAT, isRegStorno, buildGeld, calcFuelWeek, kostenmodellRechnen } from "../lib/geld.js";
 
@@ -455,6 +457,7 @@ export default function App({account,onSignOut}={}){
     setLnStateS(seedeDemoLnManagement(d.weeks,seedeDemoLn(d.weeks,S.ln||{})));
     seedeDemoSakraKanal(d); // P4 : canal groupe LN-Management ↔ Sakras (Wortlaut §14)
     seedeDemoVerwaltung(); // P5 : Dokumente/Scheine (1 expiré→non planbar, 1 J-15), Schulungen, Urlaub, Kosten, medizinisch
+    seedeDemoKoordination(); // P5 : todos (3 sources), Ziele (atteint/manqué/ouvert), Berichte → Teamleiter & GF
   },[account,data]);
 
   useEffect(()=>{if(DEMO){setLoaded(true);return;}(async()=>{
@@ -625,6 +628,7 @@ export default function App({account,onSignOut}={}){
     setLnState(seedeDemoLnManagement(d.weeks,seedeDemoLn(d.weeks,S.ln||{}))); // P4 : LN Sakra + LN-Management (re-Zuordnung, Verlauf)
     seedeDemoSakraKanal(d); // P4 : canal groupe LN-Management ↔ Sakras (Wortlaut §14)
     seedeDemoVerwaltung(); // P5 : Dokumente/Scheine (1 expiré→non planbar, 1 J-15), Schulungen, Urlaub, Kosten, medizinisch
+    seedeDemoKoordination(); // P5 : todos (3 sources), Ziele (atteint/manqué/ouvert), Berichte → Teamleiter & GF
     toast("Demo geladen — alle Rollen & Szenarien aktiv (Rollen-PINs 1111–7777, Master 2026)");};
 
   if(!loaded)return<div className="boot"><style>{css}</style><div className="boot-in"><span className="dot"/>Josan Einsatzplanung lädt …</div></div>;
@@ -773,6 +777,12 @@ function WeekPicker({data,wi,setWi}){
 // DISPO — Sidebar mit Gruppen
 // ================================================================
 const NAVG=[
+ // P5 (décision 18.07) : profil GESCHÄFTSFÜHRUNG refondu — Zahlen-Cockpit
+ // (tous les chiffres de toutes les Abteilungen) + Berichte remontés.
+ ["GESCHÄFTSFÜHRUNG",[["gfcockpit","Zahlen-Cockpit",I.chart],["berichte","Berichte",I.doc]]],
+ // P5 : profil TEAMLEITER — coordination : todos de toutes les Abteilungen,
+ // assigner, objectifs jour/semaine, überwachung de l'avancée, escalades.
+ ["KOORDINATION",[["koord","Koordination",I.cockpit],["todosall","Alle Aufgaben",I.inbox],["ziele","Ziele",I.check],["ueberwachung","Überwachung",I.chart]]],
  ["STEUERUNG",[["cockpit","Cockpit",I.cockpit],["monat","Monat & Statistik",I.chart],["finanzen","Kosten & Erlöse",I.euro]]],
  ["PLANUNG",[["plan","Wochenplan",I.plan],["quartal","Wochen-Übersicht",I.grid],["bilanz","Wochenbilanz",I.rows],["fuel","Kraftstoff",I.fuel],["material","Material",I.box],["ln","Leistungsnachweise",I.check]]],
  ["KOMMUNIKATION",[["wa","WhatsApp",I.send],["unbest","Bestätigungen",I.clock],["msgs","Mitteilungen",I.mail],["antr","Anträge",I.inbox]]],
@@ -851,6 +861,13 @@ function Dispo(props){
   const[view,setView]=useState(allow[0]||"cockpit");
   const[menuOpen,setMenuOpen]=useState(false);
   const[openGrp,setOpenGrp]=useState(()=>{const v=allow[0]||"cockpit";return (NAVG.find(g=>g[1].some(it=>it[0]===v))||NAVG[0]||["",[]])[0];});
+  // P5 : au changement de rôle (démo DemoRolePicker), la vue courante peut ne
+  // plus être autorisée — on la ramène sur la 1re vue du rôle (pas de contenu
+  // d'un autre profil, ex. Zahlen-Cockpit GF chez le Teamleiter).
+  useEffect(()=>{if(!allow.includes(view)){const d=allow[0]||"cockpit";setView(d);
+    setOpenGrp((NAVG.find(g=>g[1].some(it=>it[0]===d))||NAVG[0]||["",[]])[0]);}
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  },[drole]);
   const week=data.weeks[wi];
   const seesAntrag=(a)=>drole==="einsatzleiter"?(a.typ==="urlaub"||a.typ==="krank"):true;
   const topics=ROLE_TOPICS[drole]||Object.keys(TOPICS);
@@ -950,6 +967,18 @@ function Dispo(props){
         {["dokumente","schulungen","urlaubverw","kosten","medizinisch"].includes(view)&&
           <VerwaltungBereich view={view} mitarbeiter={data.stammdaten.mitarbeiter} toast={props.toast}
             akteur={DROLE_LABEL[drole]||"Verwaltung"}/>}
+        {/* P5 : profil TEAMLEITER — coordination (todos aller Abteilungen +
+            zuweisen, Ziele, Überwachung, Eskalationen). goto guardé par allow. */}
+        {["koord","todosall","ziele","ueberwachung"].includes(view)&&
+          <TeamleiterBereich view={view} toast={props.toast} akteur={drole}
+            mitarbeiter={data.stammdaten.mitarbeiter} week={week} lnState={props.lnState}
+            istErreichbar={(v)=>allow.includes(v)} goto={go}/>}
+        {/* P5 : profil GESCHÄFTSFÜHRUNG — Zahlen-Cockpit (tous les chiffres) +
+            Berichte. Réutilise buildGeld (mêmes chiffres que le Gewinn-Cockpit). */}
+        {["gfcockpit","berichte"].includes(view)&&
+          <GfCockpit view={view} toast={props.toast} akteur={drole}
+            mitarbeiter={data.stammdaten.mitarbeiter} data={data} fin={props.fin} fuelwk={props.fuelwk}
+            week={week} lnState={props.lnState} waState={props.waState} goto={go}/>}
         {view==="konto"&&<KontoView account={props.account} drole={drole} data={data} toast={props.toast} demoOn={props.demoOn}
           dispoProfiles={props.dispoProfiles} setDispoProfiles={props.setDispoProfiles}/>}
         {view==="showroom"&&<ShowroomView account={props.account} drole={drole} toast={props.toast} demoOn={props.demoOn}
@@ -2547,29 +2576,30 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,fin,setFin}){
   const F=normFin(fin);
   const[q,setQ]=useState("");
   const[stF,setStF]=useState("");
-  // Verlauf über alle Wochen (mit Wochen-Status der Tage)
-  const verlauf=useMemo(()=>{const out=[];
-    data.weeks.forEach((w,i)=>{w.blocks.forEach((b,bi)=>{const title=b.titles.find(Boolean)||("Baustelle "+(bi+1));
-      b.mat.forEach(m=>{const dd=dayDate(w.monday,m.tag??0);
-        out.push({wi:i,tag:w.tag,monday:revDate(w.monday),baustelle:title,dtag:m.tag??0,date:dd,
-          name:m.name,menge:m.menge,status:m.status,standort:m.standort,
-          dayStatus:b.days[m.tag??0]?.status||""});});});});
-    return out.sort((a,b)=>(b.monday||0)-(a.monday||0)||a.baustelle.localeCompare(b.baustelle));},[data]);
-  const gefiltert=verlauf.filter(v=>(!q||`${v.name} ${v.baustelle} ${v.standort}`.toLowerCase().includes(q.toLowerCase()))&&(!stF||v.status===stF));
-  // Bestand: letzter bekannter Zustand je Material (chronologisch)
-  const bestand=useMemo(()=>{const m={};
-    [...verlauf].sort((a,b)=>(a.monday||0)-(b.monday||0)||a.dtag-b.dtag).forEach(v=>{if(v.name)m[v.name]=v;});
-    return Object.values(m).sort((a,b)=>a.name.localeCompare(b.name));},[verlauf]);
+  // P5 : Verlauf filtrable Tag/Woche/Monat/Jahr (Wortlaut : « le Verlauf par
+  // jour, semaine et mois … toutes les infos importantes filtrables »).
+  const[vPer,setVPer]=useState("alle");
+  const[vAnker,setVAnker]=useState(isoDay(new Date()));
+  // Logique matérielle centralisée (module material, testée).
+  const verlauf=useMemo(()=>materialVerlauf(data.weeks),[data]);
+  const vAnkerIso=vPer==="alle"?null:(vAnker?new Date(vAnker).toISOString():null);
+  const gefiltert=useMemo(()=>verlaufFiltern(verlauf,{periode:vPer,ankerIso:vAnkerIso,suche:q,status:stF}),
+    [verlauf,vPer,vAnkerIso,q,stF]);
+  const bestand=useMemo(()=>materialBestand(verlauf),[verlauf]);
   const heute=today0();
-  const radar=bestand.filter(v=>["auf Baustelle","bei Mitarbeiter"].includes(v.status)&&v.monday&&v.monday<new Date(heute.getTime()-7*86400000));
-  const radarWert=radar.reduce((s,v)=>s+(+((F.matpreise||{})[v.name])||0),0);
-  const stornoMat=verlauf.filter(v=>statusWirkung(v.dayStatus).zaehlt===false&&v.dayStatus);
+  const radar=useMemo(()=>rueckgabeRadar(bestand,heute),[bestand,heute]);
+  const radarW=radarWert(radar,F.matpreise||{});
+  // Nachbestell-Radar : quantité connue sous le seuil minimum (matmin).
+  const nachbestellen=useMemo(()=>nachbestellRadar(bestand,F.matmin||{}),[bestand,F.matmin]);
+  const stornoMat=useMemo(()=>stornoMaterial(verlauf),[verlauf]);
   const setPreis=(name,v)=>setFin({...F,matpreise:{...(F.matpreise||{}),[name]:v===""?"":+v}});
+  const setMin=(name,v)=>setFin({...F,matmin:{...(F.matmin||{}),[name]:v===""?"":v}});
   const mut=(fn)=>updateWeek(wi,fn);
   const total=week?week.blocks.reduce((s,b)=>s+b.mat.length,0):0;
   const dayLabels=(b)=>{const ds=[...new Set([...b.mat.map(m=>m.tag??0),
       ...b.days.map((D,i)=>(D.uhrzeit||D.kunde||D.anr||b.titles[i])?i:-1)])].filter(d=>d>=0).sort();
     return ds.map(d=>{const dd=dayDate(week.monday,d);return DAYS_S[d]+(dd?" "+dateLabel(dd):"");}).join(" · ");};
+  const PERIODEN=[["tag","Tag"],["woche","Woche"],["monat","Monat"],["jahr","Jahr"],["alle","Alle"]];
   return(<div>
     <div className="plan-toolbar no-print">
       <div className="seg2">
@@ -2603,12 +2633,15 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,fin,setFin}){
     </>:<Empty>Keine Woche vorhanden.</Empty>)}
     {seg==="verlauf"&&<>
     <div className="plan-toolbar no-print">
+      <div className="seg2">
+        {PERIODEN.map(([k,l])=><button key={k} className={vPer===k?"on":""} onClick={()=>setVPer(k)}>{tt(l)}</button>)}</div>
+      {vPer!=="alle"&&<input className="inp" type="date" style={{maxWidth:160}} value={vAnker} onChange={e=>setVAnker(e.target.value)}/>}
       <input className="inp search" placeholder={tt("Material / Baustelle / Standort suchen …")} value={q} onChange={e=>setQ(e.target.value)}/>
       <select className="inp" style={{maxWidth:180}} value={stF} onChange={e=>setStF(e.target.value)}>
         <option value="">{tt("alle Status")}</option>{MAT_STATUS.filter(Boolean).map(s=><option key={s}>{s}</option>)}</select>
-      <div className="conf-pill">{gefiltert.length} Einträge</div>
+      <div className="conf-pill">{gefiltert.length} Einträge{vPer!=="alle"?` · ${matPeriodenLabel(matPeriodenKey(vAnkerIso,vPer),vPer)}`:""}</div>
     </div>
-    <Sec n="⟲" t="MATERIAL-VERLAUF — ALLE WOCHEN" sub="Was wurde wann, wo, in welchem Zustand bearbeitet — Woche für Woche (neueste zuerst).">
+    <Sec n="⟲" t={`MATERIAL-VERLAUF — ${vPer==="alle"?"ALLE WOCHEN":(matPeriodenLabel(matPeriodenKey(vAnkerIso,vPer),vPer)||"").toUpperCase()}`} sub="Was wurde wann, wo, in welchem Zustand bearbeitet — filterbar pro Tag, Woche, Monat und Jahr (neueste zuerst).">
       {gefiltert.length?<div className="table-scroll"><table className="tbl">
         <thead><tr><th>{tt("Woche")}</th><th>{tt("Tag · Datum")}</th><th>{tt("Baustelle")}</th><th>{tt("Material")}</th><th className="r">{tt("Mg.")}</th><th>{tt("Status")}</th><th>{tt("Standort")}</th></tr></thead>
         <tbody>{gefiltert.slice(0,400).map((v,i)=>(<tr key={i}>
@@ -2621,17 +2654,27 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,fin,setFin}){
     </Sec></>}
     {seg==="bestand"&&<>
     <Sec n="📍" t={`BESTAND — LETZTER BEKANNTER ZUSTAND JE MATERIAL (${bestand.length})`}
-      sub="Aus dem gesamten Verlauf abgeleitet: die jeweils letzte Buchung je Material. Wert € optional eintragen — macht den Rückgabe-Radar bezifferbar.">
+      sub="Aus dem gesamten Verlauf abgeleitet: die jeweils letzte Buchung je Material. Wert € macht den Rückgabe-Radar bezifferbar · Mindestbestand löst den Nachbestell-Radar aus.">
       {bestand.length?<div className="table-scroll"><table className="tbl">
-        <thead><tr><th>{tt("Material")}</th><th>{tt("zuletzt")}</th><th>{tt("Baustelle")}</th><th>{tt("Status")}</th><th>{tt("Standort")}</th><th className="r">{tt("Wert €")}</th></tr></thead>
-        <tbody>{bestand.map(v=>(<tr key={v.name}>
-          <td className="b">{v.name}</td><td className="mono">{v.tag}</td>
+        <thead><tr><th>{tt("Material")}</th><th className="r">{tt("Menge")}</th><th>{tt("zuletzt")}</th><th>{tt("Baustelle")}</th><th>{tt("Status")}</th><th>{tt("Standort")}</th><th className="r">{tt("Mindest")}</th><th className="r">{tt("Wert €")}</th></tr></thead>
+        <tbody>{bestand.map(v=>{const ist=mengeZahl(v.menge),min=mengeZahl((F.matmin||{})[v.name]),unter=ist!=null&&min!=null&&ist<min;
+          return(<tr key={v.name}>
+          <td className="b">{v.name}{unter&&<span className="wchip red" style={{marginLeft:6}}>{tt("nachbestellen")}</span>}</td>
+          <td className="r mono">{v.menge||"–"}</td><td className="mono">{v.tag}</td>
           <td className="fns">{v.baustelle}</td><td>{v.status||"–"}</td><td className="fns">{v.standort||"–"}</td>
+          <td className="r"><input className="inp cell lohn" style={{width:64}} value={(F.matmin||{})[v.name]??""}
+            placeholder="—" onChange={e=>setMin(v.name,e.target.value)}/></td>
           <td className="r"><input className="inp cell lohn" type="number" style={{width:78}} value={(F.matpreise||{})[v.name]??""}
-            placeholder="—" onChange={e=>setPreis(v.name,e.target.value)}/></td></tr>))}
+            placeholder="—" onChange={e=>setPreis(v.name,e.target.value)}/></td></tr>);})}
         </tbody></table></div>:<Empty>Noch kein Material im Verlauf.</Empty>}
     </Sec>
-    <Sec n="⚠" t={`RÜCKGABE-RADAR (${radar.length})${radarWert?` — DRAUSSEN: ${euro(radarWert)}`:""}`}
+    <Sec n="🛒" t={`NACHBESTELL-RADAR (${nachbestellen.length})`}
+      sub="Material, dessen letzter bekannter Bestand unter dem Mindestbestand liegt — nachbestellen oder vom Lager auffüllen.">
+      {nachbestellen.length?nachbestellen.map(v=>(<div key={v.name} className="warnrow" style={{borderLeftColor:C.amber}}>
+        {v.name} · {tt("Bestand")} {v.menge} &lt; {tt("Mindest")} {v.min} — {tt("fehlen")} <b>{v.fehlt}</b> ({v.baustelle}{v.standort?` · ${v.standort}`:""})</div>))
+        :<div className="okrow">{I.check}<span>{tt("Alle Bestände über dem Mindestbestand (oder kein Mindestbestand gesetzt).")}</span></div>}
+    </Sec>
+    <Sec n="⚠" t={`RÜCKGABE-RADAR (${radar.length})${radarW?` — DRAUSSEN: ${euro(radarW)}`:""}`}
       sub="Material, dessen letzter Stand älter als 7 Tage ist und noch „auf Baustelle“ oder „bei Mitarbeiter“ steht — nie zurückgebucht.">
       {radar.length?radar.map(v=>(<div key={v.name} className="warnrow" style={{borderLeftColor:C.red}}>
         {v.name} · seit {v.tag} {v.status} ({v.baustelle}{v.standort?` · ${v.standort}`:""}){(F.matpreise||{})[v.name]?` · ${euro(F.matpreise[v.name])}`:""}</div>))

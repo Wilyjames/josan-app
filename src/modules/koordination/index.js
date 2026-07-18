@@ -1,0 +1,26 @@
+// ============================================================
+//  Module koordination (PLAN-V2 §7-P5, décision 18.07).
+//  Deux profils de pilotage :
+//    · TEAMLEITER — coordination : todos de toutes les Abteilungen,
+//      assigner des tâches, objectifs jour/semaine, überwachung de
+//      l'avancée, escalades & Anfragen-Radar, Verlauf global.
+//    · GESCHÄFTSFÜHRUNG — Zahlen-Cockpit : tous les chiffres de toutes
+//      les Abteilungen, dashboards par Abteilung ET par Mitarbeiter,
+//      rapports remontés ici, assignation de tâches, digest matinal.
+//  Surface publique : deux écrans view-routés, hooks, repository, seed,
+//  logic pure.
+// ============================================================
+export { default as TeamleiterBereich } from "./components/TeamleiterBereich.jsx";
+export { default as GfCockpit } from "./components/GfCockpit.jsx";
+export { useKoordination } from "./hooks.js";
+export { koordinationRepository, koordinationBackend, seedeDemoKoordination, KOORD_KEY } from "./repository.js";
+export {
+  KOORD_ROLLEN,
+  TODO_STATUS, TODO_QUELLE, TODO_PRIO, ORG_STATUS,
+  statusInfo, quelleInfo, prioInfo, todoFehler, istUeberfaellig,
+  todosSortiert, todosFiltern, todosNachRolle, todoZusammenfassung, ueberwachung,
+  ZIEL_STATUS, zielStatusInfo, zielFehler, zieleDerPeriode, zielFortschritt,
+  berichtFehler, berichteVon, letzteBerichte,
+  gfKennzahlen, abteilungIc, abteilungsKacheln, mitarbeiterDashboard,
+  eskalationen, periodenKey, periodenLabel,
+} from "./logic.js";

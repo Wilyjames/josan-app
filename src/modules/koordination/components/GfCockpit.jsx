@@ -1,0 +1,352 @@
+// ============================================================
+//  GfCockpit — écran refondu de la GESCHÄFTSFÜHRUNG (P5, décision 18.07).
+//  « le geschäftsführung a dans son app TOUS les chiffres nécessaires …
+//   tous les profils lui envoient des rapports … dashboards de TOUTES les
+//   Abteilungen ET même des Mitarbeiter … accès aux profils des Mitarbeiter
+//   … peut assigner des tâches à tout le monde. »  + digest matinal (bonus).
+//  DEUX menus, routés par la prop `view` :
+//    · gfcockpit — Zahlen-Cockpit (Gewinn, Digest, Abteilungs-Kacheln,
+//                  Mitarbeiter-Dashboard, Aufgabe zuweisen)
+//    · berichte  — Berichte, die die Abteilungen hochmelden
+// ============================================================
+import { useMemo, useState } from "react";
+import { tt } from "../../../i18n.js";
+import { euro, clean } from "../../../lib/format.js";
+import { dateLabel } from "../../../lib/dates.js";
+import { DROLE_LABEL } from "../../../lib/roles.js";
+import { buildGeld, normFin } from "../../../lib/geld.js";
+import { computeWeek } from "../../../lib/woche.js";
+import { useKoordination } from "../hooks.js";
+import { useFuhrpark } from "../../fuhrpark/hooks.js";
+import { useVerwaltung } from "../../verwaltung/hooks.js";
+import { useLeitstand } from "../../kraftstoff/hooks.js";
+import { useUnbestaetigt } from "../../bestaetigung/hooks.js";
+import { kfzKostenSumme, wartungFaellig } from "../../fuhrpark/logic.js";
+import { kostenSumme, nichtPlanbar, laeuftAbListe } from "../../verwaltung/logic.js";
+import { belegFehlt } from "../../kraftstoff/logic.js";
+import { lnManagementListe, mgmtBilanz } from "../../ln/management.js";
+import { materialKachel } from "../../material/logic.js";
+import {
+  KOORD_ROLLEN, TODO_PRIO,
+  gfKennzahlen, abteilungsKacheln, mitarbeiterDashboard,
+  berichteVon, letzteBerichte, prioInfo,
+} from "../logic.js";
+
+const rolleLabel = (r) => tt(DROLE_LABEL[r] || r);
+const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
+
+// ---------- Agrégation entreprise (source unique : buildGeld) ----------
+function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter }) {
+  const fp = useFuhrpark();
+  const vw = useVerwaltung();
+  const lt = useLeitstand({ enabled: true });
+  const ub = useUnbestaetigt(week, { waState });
+
+  return useMemo(() => {
+    let erloese = 0, lohn = 0, kraftstoff = 0, stundenJeName = new Map(), baustellen = new Map();
+    try {
+      if (data && data.weeks && data.weeks.length) {
+        const G = buildGeld(data, fin, { fuelwk });
+        for (const id in G.erloes) erloese += +G.erloes[id] || 0;
+        for (const id in G.lohnBy) lohn += +G.lohnBy[id] || 0;
+        for (const id in G.fuelBy) kraftstoff += +G.fuelBy[id] || 0;
+        for (const e of G.valid || []) {
+          stundenJeName.set(e.name, (stundenJeName.get(e.name) || 0) + (+e.net || 0));
+          const b = baustellen.get(e.baustelle) || { erloes: 0, kosten: 0 };
+          b.erloes += +G.erloes[e.id] || 0;
+          b.kosten += (+G.lohnBy[e.id] || 0) + (+G.fuelBy[e.id] || 0);
+          baustellen.set(e.baustelle, b);
+        }
+      }
+    } catch { /* données incomplètes → zéros robustes */ }
+
+    const kfz = kfzKostenSumme(fp.kfzKosten);
+    const verwaltungKosten = kostenSumme(vw.kostenPositionen);
+    const kennzahlen = gfKennzahlen({ erloese, lohn, kraftstoff, kfzKosten: kfz, verwaltungKosten });
+
+    // Statistiker : chantiers dans le plus / dans le moins
+    let plus = 0, minus = 0;
+    for (const b of baustellen.values()) (b.erloes - b.kosten >= 0 ? plus++ : minus++);
+
+    const anfragen = lt.anfragen || [];
+    const kraftstoffOffen = anfragen.filter((a) => a.status === "eingereicht").length;
+    const belegeFehlen = anfragen.filter((a) => belegFehlt(a)).length;
+    const npl = nichtPlanbar(mitarbeiter, vw.maDokumente, vw.dokumentTypen, vw.maFunktionen);
+    const dokAb = laeuftAbListe(vw.maDokumente, vw.dokumentTypen, mitarbeiter);
+    const lnListe = week ? lnManagementListe(week, lnState || {}) : [];
+    const lnBil = mgmtBilanz(lnListe);
+    const matK = materialKachel((data && data.weeks) || [], { matmin: (normFin(fin).matmin) || {} });
+    const tuevFaellig = wartungFaellig(fp.fahrzeuge).length;
+
+    const kacheln = abteilungsKacheln({
+      einsatz: { schichten: week ? computeWeek(week).schichten : 0, unbestaetigt: ub.badge || 0 },
+      kraftstoff: { betrag: kraftstoff, offen: kraftstoffOffen, belegeFehlen },
+      fuhrpark: { kfzKosten: kfz, fahrzeuge: (fp.fahrzeuge || []).length, tuevFaellig },
+      verwaltung: { kosten: verwaltungKosten, nichtPlanbar: npl.length, dokLaeuftAb: dokAb.length },
+      lohn: { summe: lohn, mitarbeiter: (mitarbeiter || []).length, stunden: lohn ? [...stundenJeName.values()].reduce((s, m) => s + m, 0) / 60 : 0 },
+      ln: { offen: lnBil.ohneLn, gesamt: lnBil.gesamt, abgelehnt: lnBil.abgelehnt },
+      material: { positionen: matK.positionen, radar: matK.radar, nachbestellen: matK.nachbestellen },
+      statistiker: { gewinn: kennzahlen.gewinn, plus, minus },
+    });
+
+    return {
+      kennzahlen, kacheln, stundenJeName,
+      digest: {
+        unbestaetigt: ub.badge || 0, belegeFehlen, dokAb: dokAb.length,
+        dokAbgelaufen: npl.length, baustellenMinus: minus, lnOffen: lnBil.ohneLn,
+      },
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [data, fin, fuelwk, week, lnState, waState, mitarbeiter, fp.kfzKosten, fp.fahrzeuge,
+      vw.kostenPositionen, vw.maDokumente, vw.dokumentTypen, vw.maFunktionen, lt.anfragen, ub.badge]);
+}
+
+// ---------- Aufgabe zuweisen (compact) ----------
+function ZuweisenBox({ ko, akteur, toast }) {
+  const [f, setF] = useState(null);
+  const save = async () => {
+    try {
+      await ko.todoSpeichern({
+        besitzerRolle: f.besitzerRolle, titel: clean(f.titel),
+        beschreibung: clean(f.beschreibung) || null,
+        prioritaet: f.prioritaet, deadline: f.deadline ? new Date(f.deadline).toISOString() : null,
+        quelle: "zugewiesen", zugewiesenVon: akteur,
+      });
+      toast && toast("✓ " + tt("Aufgabe zugewiesen")); setF(null);
+    } catch (e) { toast && toast(tt(e.message), "err"); }
+  };
+  return (
+    <section className="sec">
+      <div className="sec-h"><span className="sec-n">📌</span>
+        <span className="sec-t">{tt("AUFGABE ZUWEISEN")}</span>
+        <span className="grow" />
+        {!f && <button className="btn-ghost sm no-print" style={{ margin: "0 12px" }}
+          onClick={() => setF({ besitzerRolle: "", titel: "", beschreibung: "", prioritaet: "wichtig", deadline: "" })}>＋ {tt("Neue Aufgabe")}</button>}
+      </div>
+      {f && (
+        <div className="sec-b"><div className="kf-item blau">
+          <div className="fp-form">
+            <label className="lbl">{tt("An Abteilung")} *
+              <select className="inp" value={f.besitzerRolle} onChange={(e) => setF({ ...f, besitzerRolle: e.target.value })}>
+                <option value="">{tt("— wählen —")}</option>
+                {KOORD_ROLLEN.map((r) => <option key={r} value={r}>{rolleLabel(r)}</option>)}
+              </select></label>
+            <label className="lbl">{tt("Priorität")}
+              <select className="inp" value={f.prioritaet} onChange={(e) => setF({ ...f, prioritaet: e.target.value })}>
+                {TODO_PRIO.map((p) => <option key={p} value={p}>{tt(prioInfo(p).label)}</option>)}
+              </select></label>
+            <label className="lbl">{tt("Deadline")}
+              <input className="inp" type="date" value={f.deadline} onChange={(e) => setF({ ...f, deadline: e.target.value })} /></label>
+            <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Titel")} *
+              <input className="inp" value={f.titel} onChange={(e) => setF({ ...f, titel: e.target.value })} /></label>
+            <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Beschreibung")}
+              <textarea className="inp ta" rows={2} value={f.beschreibung} onChange={(e) => setF({ ...f, beschreibung: e.target.value })} /></label>
+          </div>
+          <div className="kf-lt-akt" style={{ marginTop: 8 }}>
+            <button className="btn-prim fp-einst-btn" onClick={save}>{tt("Zuweisen")}</button>
+            <button className="btn-ghost sm" onClick={() => setF(null)}>{tt("Abbrechen")}</button>
+          </div>
+        </div></div>
+      )}
+    </section>
+  );
+}
+
+// ============================================================
+//  Zahlen-Cockpit
+// ============================================================
+function ZahlenCockpit({ zahlen, mitarbeiter, ko, akteur, toast, oeffne }) {
+  const k = zahlen.kennzahlen;
+  const dash = useMemo(() => mitarbeiterDashboard({
+    mitarbeiter, stundenJeName: zahlen.stundenJeName,
+    noten: new Map((mitarbeiter || []).filter((m) => m.note != null).map((m) => [m.id, m.note])),
+  }), [mitarbeiter, zahlen.stundenJeName]);
+  const dg = zahlen.digest;
+  const digestPunkte = [
+    { n: dg.unbestaetigt, ic: "🕒", text: "Schicht(en) nicht bestätigt", ziel: "unbest" },
+    { n: dg.belegeFehlen, ic: "🧾", text: "Tankbeleg(e) fehlen", ziel: "fuel" },
+    { n: dg.dokAb, ic: "📄", text: "Dokument(e) laufen bald ab", ziel: "dokumente" },
+    { n: dg.dokAbgelaufen, ic: "⛔", text: "Mitarbeiter nicht planbar", ziel: "dokumente" },
+    { n: dg.lnOffen, ic: "✅", text: "Baustelle(n) ohne LN", ziel: "ln" },
+    { n: dg.baustellenMinus, ic: "📉", text: "Baustelle(n) im Minus", ziel: "finanzen" },
+  ].filter((p) => p.n > 0);
+
+  return (
+    <div className="kf-lt">
+      {/* Gewinn-Header */}
+      <section className="sec">
+        <div className="sec-h"><span className="sec-n">💼</span>
+          <span className="sec-t">{tt("ZAHLEN-COCKPIT — GESAMTLAGE")}</span>
+          <span className="grow" />
+          {k.marge != null && <span className={"kf-chip " + (k.gewinn >= 0 ? "gruen" : "rot")}>{tt("Marge")} {String(k.marge).replace(".", ",")}%</span>}
+        </div>
+        <div className="sec-b">
+          <div className="hint">{tt("Alle Abteilungen auf einen Blick. Gewinn = Erlöse − Lohn − Kraftstoff − Kfz − Verwaltung.")}</div>
+          <div className="kf-lt-betraege" style={{ marginTop: 10 }}>
+            <div className="kf-lt-b frei"><span className="lbl" style={{ margin: 0 }}>{tt("Erlöse")}</span><b>{euro(k.erloese)}</b></div>
+            <div className="kf-lt-b"><span className="lbl" style={{ margin: 0 }}>{tt("Kosten gesamt")}</span><b>{euro(k.kostenGesamt)}</b></div>
+            <div className="kf-lt-b"><span className="lbl" style={{ margin: 0 }}>{tt("Gewinn")}</span>
+              <b style={{ color: k.gewinn >= 0 ? "var(--gruen,#2F6B33)" : "var(--rot,#b3261e)" }}>{euro(k.gewinn)}</b></div>
+          </div>
+          {k.posten.length > 0 && (
+            <div className="kf-lt-betraege" style={{ marginTop: 8 }}>
+              {k.posten.map((p) => <div key={p.key} className="kf-lt-b"><span className="lbl" style={{ margin: 0 }}>{tt(p.label)}</span><b>{euro(p.betrag)}</b></div>)}
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* Digest matinal (bonus) */}
+      <section className="sec">
+        <div className="sec-h"><span className="sec-n">🌅</span>
+          <span className="sec-t">{tt("MORGEN-DIGEST")} ({digestPunkte.length})</span></div>
+        <div className="sec-b">
+          {!digestPunkte.length
+            ? <div className="okrow">✓ <span>{tt("Nichts Dringendes — ruhiger Start.")}</span></div>
+            : <div className="kf-liste">
+                {digestPunkte.map((p, i) => (
+                  <div key={i} className="warnrow" style={{ borderLeftColor: "#B45A1B", display: "flex", alignItems: "center" }}>
+                    <span>{p.ic} {p.n} {tt(p.text)}</span>
+                    <span className="grow" />
+                    <button className="btn-ghost sm no-print" onClick={() => oeffne(p.ziel)}>{tt("Öffnen")}</button>
+                  </div>
+                ))}
+              </div>}
+        </div>
+      </section>
+
+      {/* Dashboards par Abteilung */}
+      <section className="sec">
+        <div className="sec-h"><span className="sec-n">📊</span>
+          <span className="sec-t">{tt("DASHBOARDS JE ABTEILUNG")}</span></div>
+        <div className="sec-b">
+          <div className="gf-kacheln">
+            {zahlen.kacheln.map((c) => (
+              <div key={c.rolle} className={"kf-item " + c.farbe} style={{ cursor: "default" }}>
+                <div className="kf-item-h">
+                  <b className="kf-item-t">{c.ic} {tt(c.titel)}</b>
+                </div>
+                <div className="gf-kachel-haupt">{c.haupt}</div>
+                <div className="kf-item-z" style={{ flexDirection: "column", alignItems: "flex-start", gap: 2 }}>
+                  {c.metriken.map((m, i) => (
+                    <span key={i} style={{ color: m.alarm ? "var(--rot,#b3261e)" : undefined }}>
+                      {m.alarm ? "⚠ " : "• "}{tt(m.label)}: <b>{m.wert}</b></span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Dashboard par Mitarbeiter */}
+      <section className="sec">
+        <div className="sec-h"><span className="sec-n">👥</span>
+          <span className="sec-t">{tt("MITARBEITER-DASHBOARD")} ({dash.length})</span></div>
+        <div className="sec-b">
+          <div className="hint">{tt("Netto-Arbeitsstunden je Mitarbeiter (aus dem Einsatzplan) und Leistungsnote — nur für die Direktion sichtbar, nie für den Mitarbeiter.")}</div>
+          {!dash.length && <div className="hint" style={{ marginTop: 8 }}>{tt("Noch keine Einsatzdaten.")}</div>}
+          {dash.length > 0 && (
+            <div className="table-scroll" style={{ marginTop: 10 }}>
+              <table className="tbl">
+                <thead><tr><th>{tt("Mitarbeiter")}</th><th>{tt("Funktion")}</th><th className="r">{tt("Netto-Stunden")}</th><th className="r">{tt("Note")}</th></tr></thead>
+                <tbody>
+                  {dash.map((m) => (
+                    <tr key={m.id}>
+                      <td className="b">{m.name}</td>
+                      <td className="fns">{m.funktion || "—"}</td>
+                      <td className="r mono">{String(m.stunden).replace(".", ",")} h</td>
+                      <td className="r">{m.note != null ? <span className={"kf-chip " + (m.note >= 4 ? "gruen" : m.note >= 2.5 ? "orange" : "rot")}>{m.note}</span> : "—"}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
+      </section>
+
+      <ZuweisenBox ko={ko} akteur={akteur} toast={toast} />
+    </div>
+  );
+}
+
+// ============================================================
+//  Berichte — rapports remontés par les Abteilungen
+// ============================================================
+function BerichteTab({ ko, toast }) {
+  const [fRolle, setFRolle] = useState("");
+  const liste = useMemo(() => berichteVon(ko.berichte, fRolle || null), [ko.berichte, fRolle]);
+  const letzte = useMemo(() => letzteBerichte(ko.berichte), [ko.berichte]);
+
+  return (
+    <div className="kf-lt">
+      <section className="sec">
+        <div className="sec-h"><span className="sec-n">📥</span>
+          <span className="sec-t">{tt("BERICHTE DER ABTEILUNGEN")} ({ko.berichte.length})</span></div>
+        <div className="sec-b">
+          <div className="hint">{tt("Jede Abteilung meldet ihre Lage hoch — hier laufen alle Berichte zusammen.")}</div>
+          <div className="gf-kacheln" style={{ marginTop: 10 }}>
+            {[...letzte.entries()].map(([rolle, b]) => (
+              <div key={rolle} className="kf-item">
+                <div className="kf-item-h"><b className="kf-item-t">{rolleLabel(rolle)}</b>
+                  <span className="grow" /><span className="kf-chip grau">{tagLbl(b.datum)}</span></div>
+                <div className="kf-item-g">{b.titel}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="sec">
+        <div className="sec-h"><span className="sec-n">🗂</span>
+          <span className="sec-t">{tt("ALLE BERICHTE")}</span>
+          <span className="grow" />
+          <select className="inp no-print" style={{ maxWidth: 200 }} value={fRolle} onChange={(e) => setFRolle(e.target.value)}>
+            <option value="">{tt("alle Abteilungen")}</option>
+            {KOORD_ROLLEN.map((r) => <option key={r} value={r}>{rolleLabel(r)}</option>)}
+          </select>
+        </div>
+        <div className="sec-b">
+          {!liste.length && <div className="hint">{tt("Keine Berichte.")}</div>}
+          <div className="kf-liste">
+            {liste.map((b) => (
+              <div key={b.id} className="kf-item">
+                <div className="kf-item-h">
+                  <b className="kf-item-t">📄 {b.titel}</b>
+                  <span className="grow" />
+                  <span className="kf-chip grau">{rolleLabel(b.abteilung)}</span>
+                  <span className="kf-chip blau">{tagLbl(b.datum)}</span>
+                </div>
+                {b.text && <div className="kf-item-g">{b.text}</div>}
+                {b.kennzahlen && (
+                  <div className="kf-item-z" style={{ flexWrap: "wrap" }}>
+                    {Object.entries(b.kennzahlen).map(([kk, vv]) => <span key={kk}>{kk}: <b>{typeof vv === "number" && vv > 100 ? euro(vv) : String(vv)}</b></span>)}
+                  </div>
+                )}
+                <div className="kf-lt-akt no-print">
+                  <button className="linkbtn" onClick={async () => { await ko.berichtLoeschen(b.id); toast && toast(tt("Bericht entfernt")); }}>🗑</button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+// ============================================================
+//  Écran — routage par la prop `view`
+// ============================================================
+export default function GfCockpit({ view, toast, akteur = "chefin", mitarbeiter, data, fin, fuelwk, week, lnState, waState, goto = () => {} }) {
+  const ko = useKoordination();
+  const zahlen = useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter: mitarbeiter || [] });
+  if (ko.laedt) return <div className="hint">{tt("Wird geladen …")}</div>;
+
+  switch (view) {
+    case "berichte": return <BerichteTab ko={ko} toast={toast} />;
+    case "gfcockpit":
+    default:         return <ZahlenCockpit zahlen={zahlen} mitarbeiter={mitarbeiter || []} ko={ko} akteur={akteur} toast={toast} oeffne={goto} />;
+  }
+}

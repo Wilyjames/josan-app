@@ -34,14 +34,19 @@ export function dispoName(email,dispoProfiles,konten){
 // LEUR vue dédiée, pas le plan). Voir DISPO_PLAN_SCHREIBT plus bas.
 export const STATS_BASE=["plan","quartal","bilanz","monat"];
 export const DISPO_ALLOW={
- master:["cockpit","monat","finanzen","plan","quartal","bilanz","fuel","fzliste","fzzuord","fzwartung","fzereignis","fzfahrten","fzkosten","material","ln","wa","unbest","msgs","antr","lohn","lohnmonat","loehne","speicher","stamm","dokumente","schulungen","urlaubverw","kosten","medizinisch","konto","showroom"],
- chefin:["cockpit","monat","finanzen","plan","quartal","bilanz","fuel","fzliste","fzzuord","fzwartung","fzereignis","fzfahrten","fzkosten","material","ln","wa","unbest","msgs","antr","lohn","lohnmonat","loehne","speicher","stamm","dokumente","schulungen","urlaubverw","kosten","medizinisch","konto","showroom"],
+ // P5 : GF (chefin) refondue → atterrit sur le Zahlen-Cockpit (gfcockpit) ;
+ // Berichte = rapports remontés par toutes les Abteilungen. La GF peut aussi
+ // coordonner (koord/todosall/ziele/ueberwachung, Wortlaut 18.07 : « elle peut
+ // aussi assigner des tâches à tout le monde … überwachen »). Admin = tout.
+ master:["cockpit","gfcockpit","berichte","koord","todosall","ziele","ueberwachung","monat","finanzen","plan","quartal","bilanz","fuel","fzliste","fzzuord","fzwartung","fzereignis","fzfahrten","fzkosten","material","ln","wa","unbest","msgs","antr","lohn","lohnmonat","loehne","speicher","stamm","dokumente","schulungen","urlaubverw","kosten","medizinisch","konto","showroom"],
+ chefin:["gfcockpit","berichte","cockpit","koord","todosall","ziele","ueberwachung","monat","finanzen","plan","quartal","bilanz","fuel","fzliste","fzzuord","fzwartung","fzereignis","fzfahrten","fzkosten","material","ln","wa","unbest","msgs","antr","lohn","lohnmonat","loehne","speicher","stamm","dokumente","schulungen","urlaubverw","kosten","medizinisch","konto","showroom"],
  // Décision 18.07 : le Teamleiter coordonne et überwacht TOUT (objectifs
  // jour/semaine, s'assure que tous les Anfragen sont répondus, tâches
  // bidirectionnelles avec la GF, escalades LN/Bestätigungen, canal Sakras,
- // Verlauf global). Niveau stats_voll (§3.4). Ses vues propres (Todo-Kalender,
- // Team-Planung, Aufgaben-Überwachung) sont livrées aux étapes suivantes.
- teamleiter:["cockpit",...STATS_BASE,"finanzen","fuel","material","ln","wa","unbest","msgs","antr","konto","showroom"],
+ // Verlauf global). Niveau stats_voll (§3.4). Ses vues propres = koord
+ // (Koordinations-Cockpit), todosall (Aufgaben aller Abteilungen + zuweisen),
+ // ziele (Tages-/Wochenziele), ueberwachung (Fortschritt zugewiesener Aufgaben).
+ teamleiter:["koord","todosall","ziele","ueberwachung","cockpit",...STATS_BASE,"finanzen","fuel","material","ln","wa","unbest","msgs","antr","konto","showroom"],
  einsatzleiter:["cockpit",...STATS_BASE,"wa","unbest","msgs","antr","konto","showroom"],
  statistiker:[...STATS_BASE,"finanzen","konto","showroom"],
  // A4 : + le pack STATS_BASE (dont "plan" en LECTURE SEULE — PlanEdit gèle

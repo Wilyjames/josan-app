@@ -1780,6 +1780,9 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .kf-vv{font-size:28px;font-weight:900;color:${C.ink}}
 .kf-vh{font-size:11.5px;font-weight:700;color:${C.amber}}
 .kf-liste{display:flex;flex-direction:column;gap:9px}
+/* P5 : grille de Kacheln (cockpit GF · Abteilungen, Berichte) */
+.gf-kacheln{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.gf-kachel-haupt{font-size:22px;font-weight:900;color:${C.ink};letter-spacing:-.3px;margin:2px 0}
 .kf-saldo{background:#fff;border:1px solid ${C.line};border-left:4px solid ${C.green};border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;box-shadow:var(--sh)}
 .kf-saldo.neg{border-left-color:${C.red}}
 .kf-saldo-l{flex:1;display:flex;flex-direction:column;gap:2px;min-width:170px}

@@ -1,0 +1,47 @@
+// ============================================================
+//  Hooks Koordination — TanStack Query autour du repository (P5).
+//    useKoordination() : todos + ziele + berichte + toutes les actions
+//                        (chaque action invalide ["koordination"]).
+//  Consommé par les profils Teamleiter (coordination) & GF (cockpit).
+// ============================================================
+import { useMemo } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { queryClient } from "../../data/queryClient.js";
+import { koordinationRepository } from "./repository.js";
+
+const LEER = { todos: [], ziele: [], berichte: [] };
+
+export function useKoordination() {
+  const q = useQuery({
+    queryKey: ["koordination", "uebersicht"],
+    queryFn: () => koordinationRepository.uebersicht(),
+  });
+  const daten = q.data || LEER;
+
+  return useMemo(() => {
+    const refresh = () => queryClient.invalidateQueries({ queryKey: ["koordination"] });
+    const aktion = (fn) => async (...args) => {
+      const r = await fn(...args);
+      refresh();
+      return r;
+    };
+    return {
+      laedt: q.isLoading,
+      todos: daten.todos || [],
+      ziele: daten.ziele || [],
+      berichte: daten.berichte || [],
+      refresh,
+      todoSpeichern: aktion((a) => koordinationRepository.todoSpeichern(a)),
+      todoStatus: aktion((a) => koordinationRepository.todoStatus(a)),
+      todoOrganisation: aktion((a) => koordinationRepository.todoOrganisation(a)),
+      todoOrganisationAkzeptieren: aktion((a) => koordinationRepository.todoOrganisationAkzeptieren(a)),
+      todoLoeschen: aktion((a) => koordinationRepository.todoLoeschen(a)),
+      zielSpeichern: aktion((a) => koordinationRepository.zielSpeichern(a)),
+      zielStatus: aktion((a) => koordinationRepository.zielStatus(a)),
+      zielLoeschen: aktion((a) => koordinationRepository.zielLoeschen(a)),
+      berichtSpeichern: aktion((a) => koordinationRepository.berichtSpeichern(a)),
+      berichtLoeschen: aktion((a) => koordinationRepository.berichtLoeschen(a)),
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [q.data, q.isLoading]);
+}

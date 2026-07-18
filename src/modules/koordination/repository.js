@@ -1,0 +1,286 @@
+// ============================================================
+//  Repository Koordination — point de passage unique des todos,
+//  ziele et berichte (PLAN-V2 §7-P5, décision 18.07).
+//
+//  Backend :
+//    'kv' → sidecar state:koordination { todos, ziele, berichte }.
+//  Le miroir 'tables' (public.todos + ziele/berichte au staging) arrive
+//  avec la bascule tables — comme les autres modules P5, le KV reste le
+//  modèle de lecture. Mode DÉMO = adapter 'kv' sur la mémoire : le banc
+//  de recette exerce EXACTEMENT le code de prod (seedeDemoKoordination).
+//
+//  Cycle Organisation (Wortlaut 18.07) : une tâche zugewiesen part en
+//  'offen' ; le porteur propose une organisation (organisationStatus
+//  'vorgeschlagen' + deadline) → le demandeur (zugewiesenVon) est
+//  « notifié » (log) → il peut passer 'akzeptiert' ; à la clôture,
+//  retour au demandeur (überwachung de l'avancée).
+// ============================================================
+import { sGet, sSet, DEMO } from "../../lib/storage.js";
+import { queryClient } from "../../data/queryClient.js";
+import { clean } from "../../lib/format.js";
+import { isoDay } from "../../lib/dates.js";
+import { todoFehler, zielFehler, berichtFehler } from "./logic.js";
+
+export const KOORD_KEY = "state:koordination";
+
+export function koordinationBackend() {
+  if (DEMO) return "kv";
+  try {
+    if (typeof localStorage !== "undefined" && localStorage.getItem("v2:read_from") === "tables")
+      return "tables";
+  } catch { /* localStorage indisponible */ }
+  return "kv";
+}
+
+const uid = () =>
+  (typeof crypto !== "undefined" && crypto.randomUUID)
+    ? crypto.randomUUID()
+    : "ko-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
+
+const LEER = { todos: [], ziele: [], berichte: [] };
+const norm = (s) => ({ ...LEER, ...(s || {}) });
+const jetzt = () => new Date().toISOString();
+
+const kv = {
+  async uebersicht() {
+    const S = norm(await sGet(KOORD_KEY, null));
+    return { todos: S.todos, ziele: S.ziele, berichte: S.berichte };
+  },
+
+  // ---------- TODOS ----------
+  /** Ajout / édition d'une tâche (3 sources). Validation via la logic. */
+  async todoSpeichern(t) {
+    const fehler = todoFehler(t);
+    if (fehler) throw new Error(fehler);
+    const S = norm(await sGet(KOORD_KEY, null));
+    const felder = {
+      besitzerRolle: t.besitzerRolle || null,
+      besitzerId: t.besitzerId || null,
+      titel: clean(t.titel),
+      beschreibung: clean(t.beschreibung) || null,
+      prioritaet: t.prioritaet || "wichtig",
+      deadline: t.deadline || null,
+      status: t.status || "offen",
+      quelle: t.quelle || "selbst",
+      zugewiesenVon: t.zugewiesenVon || null,
+      organisationStatus: t.organisationStatus || null,
+      organisationDeadline: t.organisationDeadline || null,
+      refTabelle: t.refTabelle || null,
+      refId: t.refId || null,
+    };
+    const alt = t.id && S.todos.find((x) => x.id === t.id);
+    const neu = alt
+      ? { ...alt, ...felder, updatedAt: jetzt() }
+      : { id: t.id || uid(), ...felder, erledigtAm: null, createdAt: jetzt(), updatedAt: jetzt() };
+    await sSet(KOORD_KEY, {
+      ...S,
+      todos: alt ? S.todos.map((x) => x.id === neu.id ? neu : x) : [...S.todos, neu],
+    });
+    return neu;
+  },
+
+  /** Changement de statut (offen → in_arbeit → erledigt / verworfen). */
+  async todoStatus({ id, status }) {
+    const S = norm(await sGet(KOORD_KEY, null));
+    const t = S.todos.find((x) => x.id === id);
+    if (!t) throw new Error("Aufgabe nicht gefunden");
+    const neu = { ...t, status, updatedAt: jetzt(),
+      erledigtAm: status === "erledigt" ? jetzt() : (status === "offen" || status === "in_arbeit" ? null : t.erledigtAm) };
+    await sSet(KOORD_KEY, { ...S, todos: S.todos.map((x) => x.id === id ? neu : x) });
+    return neu;
+  },
+
+  /** Le porteur propose une organisation (deadline) → retour au demandeur. */
+  async todoOrganisation({ id, organisationDeadline }) {
+    const S = norm(await sGet(KOORD_KEY, null));
+    const t = S.todos.find((x) => x.id === id);
+    if (!t) throw new Error("Aufgabe nicht gefunden");
+    const neu = { ...t, organisationStatus: "vorgeschlagen",
+      organisationDeadline: organisationDeadline || t.deadline || null,
+      status: t.status === "offen" ? "in_arbeit" : t.status, updatedAt: jetzt() };
+    await sSet(KOORD_KEY, { ...S, todos: S.todos.map((x) => x.id === id ? neu : x) });
+    return neu;
+  },
+
+  /** Le demandeur (Teamleiter/GF) accepte l'organisation proposée. */
+  async todoOrganisationAkzeptieren({ id }) {
+    const S = norm(await sGet(KOORD_KEY, null));
+    const t = S.todos.find((x) => x.id === id);
+    if (!t) throw new Error("Aufgabe nicht gefunden");
+    const neu = { ...t, organisationStatus: "akzeptiert", updatedAt: jetzt() };
+    await sSet(KOORD_KEY, { ...S, todos: S.todos.map((x) => x.id === id ? neu : x) });
+    return neu;
+  },
+
+  async todoLoeschen(id) {
+    const S = norm(await sGet(KOORD_KEY, null));
+    await sSet(KOORD_KEY, { ...S, todos: S.todos.filter((x) => x.id !== id) });
+    return { id };
+  },
+
+  // ---------- ZIELE ----------
+  async zielSpeichern(z) {
+    const fehler = zielFehler(z);
+    if (fehler) throw new Error(fehler);
+    const S = norm(await sGet(KOORD_KEY, null));
+    const felder = {
+      periode: z.periode, datum: z.datum, titel: clean(z.titel),
+      beschreibung: clean(z.beschreibung) || null,
+      rolle: z.rolle || null, status: z.status || "offen",
+    };
+    const alt = z.id && S.ziele.find((x) => x.id === z.id);
+    const neu = alt ? { ...alt, ...felder } : { id: z.id || uid(), ...felder, createdAt: jetzt() };
+    await sSet(KOORD_KEY, {
+      ...S,
+      ziele: alt ? S.ziele.map((x) => x.id === neu.id ? neu : x) : [...S.ziele, neu],
+    });
+    return neu;
+  },
+
+  async zielStatus({ id, status }) {
+    const S = norm(await sGet(KOORD_KEY, null));
+    const z = S.ziele.find((x) => x.id === id);
+    if (!z) throw new Error("Ziel nicht gefunden");
+    const neu = { ...z, status };
+    await sSet(KOORD_KEY, { ...S, ziele: S.ziele.map((x) => x.id === id ? neu : x) });
+    return neu;
+  },
+
+  async zielLoeschen(id) {
+    const S = norm(await sGet(KOORD_KEY, null));
+    await sSet(KOORD_KEY, { ...S, ziele: S.ziele.filter((x) => x.id !== id) });
+    return { id };
+  },
+
+  // ---------- BERICHTE ----------
+  async berichtSpeichern(b) {
+    const fehler = berichtFehler(b);
+    if (fehler) throw new Error(fehler);
+    const S = norm(await sGet(KOORD_KEY, null));
+    const felder = {
+      abteilung: b.abteilung, titel: clean(b.titel),
+      text: clean(b.text) || null, kennzahlen: b.kennzahlen || null,
+      periode: b.periode || "woche", datum: b.datum || isoDay(new Date()),
+      autor: b.autor || null,
+    };
+    const alt = b.id && S.berichte.find((x) => x.id === b.id);
+    const neu = alt ? { ...alt, ...felder } : { id: b.id || uid(), ...felder, createdAt: jetzt() };
+    await sSet(KOORD_KEY, {
+      ...S,
+      berichte: alt ? S.berichte.map((x) => x.id === neu.id ? neu : x) : [...S.berichte, neu],
+    });
+    return neu;
+  },
+
+  async berichtLoeschen(id) {
+    const S = norm(await sGet(KOORD_KEY, null));
+    await sSet(KOORD_KEY, { ...S, berichte: S.berichte.filter((x) => x.id !== id) });
+    return { id };
+  },
+};
+
+// ============================================================
+//  Façade (miroir tables best-effort plus tard, comme les autres modules)
+// ============================================================
+export const koordinationRepository = {
+  async uebersicht() { return kv.uebersicht(); },
+  async todoSpeichern(a) { return kv.todoSpeichern(a); },
+  async todoStatus(a) { return kv.todoStatus(a); },
+  async todoOrganisation(a) { return kv.todoOrganisation(a); },
+  async todoOrganisationAkzeptieren(a) { return kv.todoOrganisationAkzeptieren(a); },
+  async todoLoeschen(id) { return kv.todoLoeschen(id); },
+  async zielSpeichern(a) { return kv.zielSpeichern(a); },
+  async zielStatus(a) { return kv.zielStatus(a); },
+  async zielLoeschen(id) { return kv.zielLoeschen(id); },
+  async berichtSpeichern(a) { return kv.berichtSpeichern(a); },
+  async berichtLoeschen(id) { return kv.berichtLoeschen(id); },
+};
+
+// ============================================================
+//  Seed DÉMO — todos des 3 sources, objectifs jour/semaine (dont un
+//  atteint / un manqué / un ouvert) et rapports remontés par plusieurs
+//  Abteilungen. Cohérent avec le reste de la démo (rôles, escalades).
+// ============================================================
+export function seedeDemoKoordination(jetztD = new Date()) {
+  const inTagen = (t) => new Date(jetztD.getTime() + t * 86400000).toISOString();
+  const tag = (t) => isoDay(new Date(jetztD.getTime() + t * 86400000));
+  const vor = (t) => new Date(jetztD.getTime() - t * 86400000).toISOString();
+
+  // --- TODOS : 3 sources (auto_vorschlag / zugewiesen / selbst) ---
+  const todos = [
+    // (a) Auto-Vorschläge recensés par le système depuis l'activité MA
+    { id: "td-auto-ln", besitzerRolle: "lnb", besitzerId: null,
+      titel: "3 Baustellen ohne LN zuordnen", beschreibung: "System-Radar: Baustellen dieser Woche ohne Leistungsnachweis.",
+      prioritaet: "wichtig", deadline: inTagen(2), status: "offen", quelle: "auto_vorschlag",
+      zugewiesenVon: null, organisationStatus: null, organisationDeadline: null,
+      refTabelle: "leistungsnachweise", refId: null, erledigtAm: null, createdAt: vor(1), updatedAt: vor(1) },
+    { id: "td-auto-beleg", besitzerRolle: "kraftstoff", besitzerId: null,
+      titel: "2 Tankbelege fehlen — Mitarbeiter erinnern", beschreibung: "Genehmigte Anfragen ohne hochgeladenen Tankbeleg.",
+      prioritaet: "wichtig", deadline: inTagen(1), status: "in_arbeit", quelle: "auto_vorschlag",
+      zugewiesenVon: null, organisationStatus: null, organisationDeadline: null,
+      refTabelle: "kraftstoff_anfragen", refId: null, erledigtAm: null, createdAt: vor(2), updatedAt: vor(1) },
+    { id: "td-auto-dok", besitzerRolle: "verwaltung", besitzerId: null,
+      titel: "Dokument abgelaufen — Mitarbeiter nicht planbar", beschreibung: "Ein Voraussetzungs-Dokument ist abgelaufen; Verlängerung anfordern.",
+      prioritaet: "kritisch", deadline: vor(1), status: "offen", quelle: "auto_vorschlag",
+      zugewiesenVon: null, organisationStatus: null, organisationDeadline: null,
+      refTabelle: "ma_dokumente", refId: null, erledigtAm: null, createdAt: vor(3), updatedAt: vor(3) },
+
+    // (b) Zugewiesen par le Teamleiter/GF (avec cycle Organisation)
+    { id: "td-zu-fuhrpark", besitzerRolle: "fuhrpark", besitzerId: null,
+      titel: "Sprinter aus der Werkstatt zurückholen", beschreibung: "Teil ist da — Termin Werkstatt Rodgau vereinbaren und einplanen.",
+      prioritaet: "wichtig", deadline: inTagen(4), status: "in_arbeit", quelle: "zugewiesen",
+      zugewiesenVon: "teamleiter", organisationStatus: "vorgeschlagen", organisationDeadline: inTagen(3),
+      refTabelle: null, refId: null, erledigtAm: null, createdAt: vor(2), updatedAt: vor(1) },
+    { id: "td-zu-stat", besitzerRolle: "statistiker", besitzerId: null,
+      titel: "Defizitäre Baustelle Kaiserslautern analysieren", beschreibung: "Maßnahmen vorschlagen, damit die Baustelle wieder ins Plus kommt.",
+      prioritaet: "wichtig", deadline: inTagen(6), status: "offen", quelle: "zugewiesen",
+      zugewiesenVon: "chefin", organisationStatus: null, organisationDeadline: null,
+      refTabelle: null, refId: null, erledigtAm: null, createdAt: vor(1), updatedAt: vor(1) },
+    { id: "td-zu-lohn", besitzerRolle: "lohn", besitzerId: null,
+      titel: "DATEV-Export Vormonat vorbereiten", beschreibung: "Für den Steuerberater — bis zum 5. bereitstellen.",
+      prioritaet: "info", deadline: inTagen(5), status: "erledigt", quelle: "zugewiesen",
+      zugewiesenVon: "teamleiter", organisationStatus: "akzeptiert", organisationDeadline: inTagen(2),
+      refTabelle: null, refId: null, erledigtAm: vor(0), createdAt: vor(4), updatedAt: vor(0) },
+
+    // (c) Selbst — le profil ajoute sa propre tâche
+    { id: "td-selbst-mat", besitzerRolle: "material", besitzerId: null,
+      titel: "Lagerbestand Sicherungsmaterial prüfen", beschreibung: "Eigene Notiz: Mindestbestand kontrollieren, ggf. nachbestellen.",
+      prioritaet: "info", deadline: inTagen(3), status: "offen", quelle: "selbst",
+      zugewiesenVon: null, organisationStatus: null, organisationDeadline: null,
+      refTabelle: null, refId: null, erledigtAm: null, createdAt: vor(1), updatedAt: vor(1) },
+  ];
+
+  // --- ZIELE : jour (2) + semaine (2) — un atteint, un manqué, deux ouverts ---
+  const ziele = [
+    { id: "zl-tag-1", periode: "tag", datum: tag(0), titel: "Alle Schicht-Bestätigungen bis 12 Uhr",
+      beschreibung: "Keine roten Namen mehr im Wochenplan.", rolle: "einsatzleiter", status: "offen", createdAt: vor(0) },
+    { id: "zl-tag-2", periode: "tag", datum: tag(-1), titel: "Alle Kraftstoff-Anfragen des Tages beantwortet",
+      beschreibung: null, rolle: "kraftstoff", status: "erreicht", createdAt: vor(1) },
+    { id: "zl-woche-1", periode: "woche", datum: tag(0), titel: "Jede Baustelle hat LN + Rechnung zugeordnet",
+      beschreibung: "Wochenziel LN-Management.", rolle: "lnb", status: "offen", createdAt: vor(2) },
+    { id: "zl-woche-2", periode: "woche", datum: tag(-7), titel: "TÜV-Rückstände aufgeholt",
+      beschreibung: "Ziel der Vorwoche.", rolle: "fuhrpark", status: "verfehlt", createdAt: vor(9) },
+  ];
+
+  // --- BERICHTE : rapports remontés à la GF par plusieurs Abteilungen ---
+  const berichte = [
+    { id: "br-kraftstoff", abteilung: "kraftstoff", titel: "Wochenbericht Kraftstoff",
+      text: "34 Anfragen bearbeitet, 2 Belege ausstehend. Budget im Rahmen.",
+      kennzahlen: { anfragen: 34, betrag: 1280, belegeFehlen: 2 }, periode: "woche", datum: tag(-1), autor: "Kraftstoff", createdAt: vor(1) },
+    { id: "br-fuhrpark", abteilung: "fuhrpark", titel: "Statusbericht Fuhrpark",
+      text: "Sprinter noch in der Werkstatt (Getriebe). Corsa TÜV in 3 Wochen fällig.",
+      kennzahlen: { fahrzeuge: 4, tuevFaellig: 1, kfzKosten: 5390 }, periode: "woche", datum: tag(-2), autor: "Fuhrpark", createdAt: vor(2) },
+    { id: "br-verwaltung", abteilung: "verwaltung", titel: "Personal & Dokumente",
+      text: "1 Mitarbeiter nicht planbar (Dokument abgelaufen). Schulung ATWS geplant.",
+      kennzahlen: { nichtPlanbar: 1, dokLaeuftAb: 1 }, periode: "woche", datum: tag(-2), autor: "Verwaltung", createdAt: vor(2) },
+    { id: "br-lnb", abteilung: "lnb", titel: "LN-Management Wochenlage",
+      text: "3 Baustellen ohne LN, davon 1 Baustelle 2× abgelehnt (Eskalation).",
+      kennzahlen: { offen: 3, abgelehnt2x: 1 }, periode: "woche", datum: tag(-1), autor: "LN-Management", createdAt: vor(1) },
+  ];
+
+  sSet(KOORD_KEY, { todos, ziele, berichte });
+
+  try {
+    queryClient.invalidateQueries({ queryKey: ["koordination"] });
+  } catch { /* hors React */ }
+}
