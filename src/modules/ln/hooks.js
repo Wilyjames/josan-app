@@ -24,7 +24,7 @@ import {
   lnBaustellenboxen, boxenArbeitsliste, boxenBilanz, boxenImZeitraum,
 } from "./management.js";
 import { lnManagementRepository, logEreignis, TANKBELEG_ZUORDNUNG_QK } from "./managementRepository.js";
-import { rechnungAbgleich, baustellenImZeitraum } from "./rechnung.js";
+import { rechnungAbgleich, baustellenImZeitraum, baustellenDerWoche } from "./rechnung.js";
 import { rechnungRepository, RECHNUNG_QK } from "./rechnungRepository.js";
 import { kanalNachrichten, kanalBilanz, sakraKanalMitglieder, istKanalRolle } from "./kanal.js";
 import { kanalRepository, KANAL_QK } from "./kanalRepository.js";
@@ -486,6 +486,36 @@ export function useLnManagement(data, week, wi, opts = {}) {
       toast && toast(`${tt("Rechnung")} ${nr} → ${ziele.length} ${tt("Baustellen (Zeitraum) ✓")}`);
       return ziele.length;
     };
+    // Contrôle UNIQUE de Zuordnung (Wortlaut §116 : « il doit pouvoir choisir un
+    // rechnung et choisir le baustelle et choisir le Leistungszeitraum ») : le
+    // LN-Manager choisit ENSEMBLE (a) la Rechnung (Nr. aus dem Ausgang), (b) EINE
+    // Baustelle et (c) le Leistungszeitraum von→bis. Pose rechnr sur cette
+    // Baustelle et RE nur auf den Tagen im Zeitraum (jours zählend ∈ [von,bis]).
+    const rechnungEinzelZuordnen = async (bi, nr, betrag, vonD, bisD) => {
+      if (!nr) { toast && toast(tt("Bitte eine Rechnung aus dem Ausgang wählen"), "warn"); return 0; }
+      if (bi == null) { toast && toast(tt("Bitte eine Baustelle wählen"), "warn"); return 0; }
+      const o = baustellenDerWoche(week).find((x) => x.bi === bi);
+      if (!o) { toast && toast(tt("Bitte eine Baustelle wählen"), "warn"); return 0; }
+      const lo = Math.min(vonD, bisD), hi = Math.max(vonD, bisD);
+      const tageImZr = (o.tage || []).filter((d) => d >= lo && d <= hi);
+      if (!tageImZr.length) { toast && toast(tt("Diese Baustelle liegt nicht im gewählten Zeitraum"), "warn"); return 0; }
+      const { updateWeek: uw, wi: w } = ref.current;
+      if (uw) uw(w, (ww) => {
+        const b = ww.blocks[o.bi];
+        if (!b) return;
+        b.rechnr = nr;
+        tageImZr.forEach((d) => { if (b.days[d]) b.days[d].re = "X"; });
+      });
+      const iso = (dd) => (dd instanceof Date ? dd.toISOString().slice(0, 10) : dd || null);
+      await rechnungRepository.bestaetigen({
+        key: o.key, nr, betrag, akteur: ref.current.akteur, baustelle: o.title, manuell: true,
+        zrVon: iso(dayDate(week.monday, lo)), zrBis: iso(dayDate(week.monday, hi)),
+      });
+      zuordnungQ.refetch();
+      verlaufQ.refetch();
+      toast && toast(`${tt("Rechnung")} ${nr} → ${o.title} ✓`);
+      return 1;
+    };
 
     return {
       liste,
@@ -509,6 +539,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       // Rechnung
       rechnung: abgleich,
       rechnungBestaetigen, rechnungManuellZuordnen, rechnungAufheben, rechnungZeitraumZuordnen,
+      rechnungEinzelZuordnen,
       rechnungVorschlagAblehnen, rechnungVorschlagWiederherstellen,
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps

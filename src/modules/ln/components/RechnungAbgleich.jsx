@@ -32,7 +32,7 @@ const eur = (v) => (v == null || v === "") ? "—" : (Math.round(+v) + " €");
 
 export default function RechnungAbgleich({ mgmt, rechnreg, week, toast }) {
   const { rechnung, rechnungBestaetigen, rechnungManuellZuordnen, rechnungAufheben, rechnungZeitraumZuordnen,
-    rechnungVorschlagAblehnen, rechnungVorschlagWiederherstellen } = mgmt;
+    rechnungEinzelZuordnen, rechnungVorschlagAblehnen, rechnungVorschlagWiederherstellen } = mgmt;
   const { eintraege, bilanz } = rechnung || { eintraege: [], bilanz: {} };
   const [pickFor, setPickFor] = useState(null); // key ciblée pour la sélection manuelle
   const [pickNr, setPickNr] = useState("");
@@ -45,6 +45,12 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast }) {
   });
   const [zrVon, setZrVon] = useState(null);
   const [zrBis, setZrBis] = useState(null);
+  // Contrôle unique (Wortlaut §116) : le Manager choisit ENSEMBLE Rechnung +
+  // Baustelle + Leistungszeitraum. Deux modes partagent la même Nr. + Von/Bis :
+  //   'einzel' → une seule Baustelle (choisie au sélecteur) ;
+  //   'alle'   → toutes les Baustellen dont un jour tombe dans le Zeitraum (§88).
+  const [zrModus, setZrModus] = useState("einzel");
+  const [zrBst, setZrBst] = useState(null); // bi de la Baustelle ciblée (mode einzel)
 
   const alleRows = ((rechnreg && rechnreg.rows) || []);
   const vorschlaege = vorschlagListe(eintraege);
@@ -79,6 +85,23 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast }) {
 
   const covered = (zrVon != null && zrBis != null) ? baustellenImZeitraum(week, zrVon, zrBis) : [];
 
+  // Baustellen der Woche für den Baustellen-Selektor (Modus 'einzel'). Reihenfolge
+  // wie im Kasten (nach bi). Jede eintraege-Zeile trägt bi/title/tage/rechnr/klasse.
+  const alleBaustellen = eintraege.slice().sort((a, b) => a.bi - b.bi);
+  const zrBstEintrag = alleBaustellen.find((e) => e.bi === zrBst) || null;
+  // Deckt die gewählte Baustelle Tage im gewählten Leistungszeitraum ab? (sonst
+  // wäre die Zuordnung leer → Button gesperrt + Hinweis).
+  const einzelTage = (zrBstEintrag && zrVon != null && zrBis != null)
+    ? (zrBstEintrag.tage || []).filter((d) => d >= Math.min(zrVon, zrBis) && d <= Math.max(zrVon, zrBis))
+    : [];
+
+  // Vorgabe der Baustelle (Modus 'einzel') : erste Baustelle der Woche, sobald
+  // vorhanden und noch nichts gewählt.
+  useEffect(() => {
+    if (zrBst == null && alleBaustellen.length) setZrBst(alleBaustellen[0].bi);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [alleBaustellen.length]);
+
   const startPick = (e) => {
     setPickFor(e.key);
     const first = (e.kandidaten && e.kandidaten[0]) || null;
@@ -95,6 +118,14 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast }) {
     if (zrVon == null || zrBis == null) return toast && toast(tt("Bitte einen Zeitraum wählen"), "warn");
     const row = alleRows.find((r) => clean(r.nr) === clean(zrNr));
     await rechnungZeitraumZuordnen(clean(zrNr), row ? row.eingNetto : null, zrVon, zrBis);
+  };
+  // Contrôle unique (Wortlaut §116) : Rechnung + EINE Baustelle + Leistungszeitraum.
+  const sendEinzel = async () => {
+    if (!zrNr) return toast && toast(tt("Bitte eine Rechnung aus dem Ausgang wählen"), "warn");
+    if (zrBst == null) return toast && toast(tt("Bitte eine Baustelle wählen"), "warn");
+    if (zrVon == null || zrBis == null) return toast && toast(tt("Bitte einen Zeitraum wählen"), "warn");
+    const row = alleRows.find((r) => clean(r.nr) === clean(zrNr));
+    await rechnungEinzelZuordnen(zrBst, clean(zrNr), row ? row.eingNetto : null, zrVon, zrBis);
   };
 
   // Sélecteur : d'abord les candidats de la Baustelle, puis tout le registre.
@@ -115,22 +146,18 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast }) {
 
   return (
     <div className="ln-mgmt">
-      <div className="kpis">
-        <Kpi l="Zugeordnet" v={`${bilanz.zugeordnet || 0}/${bilanz.gesamt || 0}`} c={C.green} />
-        <Kpi l="Vorschläge (1:1)" v={bilanz.vorschlag || 0} c={bilanz.vorschlag ? C.blue : C.slate} />
-        <Kpi l="Manuell (Storno/Sammel)" v={bilanz.manuell || 0} c={bilanz.manuell ? C.amber : C.green} />
-        <Kpi l="Abgelehnt" v={bilanz.abgelehnt || 0} c={bilanz.abgelehnt ? C.slate : C.green} />
-        <Kpi l="Ohne Rechnung" v={bilanz.offen || 0} c={bilanz.offen ? C.amber : C.green} />
-      </div>
-
-      {/* ---------- Rechnung per Leistungszeitraum → alle Baustellen (§88) ----------
-          IMMER sichtbar (nicht eingeklappt) : die Rechnungs-Nr. kommt direkt aus
-          der Ausgangstabelle; trägt die Rechnung einen Leistungszeitraum, sind
-          Von/Bis vorbelegt (Einsatzzeitraum lt. Rechnung), sonst manuell. */}
-      <Sec n="🗓" t="RECHNUNG PER LEISTUNGSZEITRAUM ZUORDNEN"
-        sub="Die Rechnungs-Nr. kommt immer aus der Ausgangstabelle (nie von Hand). Trägt die Rechnung einen Leistungszeitraum, werden Von/Bis automatisch vorbelegt (Einsatzzeitraum lt. Rechnung). Die Nr. wird allen Baustellen zugeordnet, deren Tag in [von–bis] fällt — jede erhält dieselbe Nr. + RE-Haken.">
+      {/* ---------- Contrôle UNIQUE de Zuordnung (Wortlaut §116) — TOUT EN HAUT ----
+          « il doit pouvoir choisir un rechnung et choisir le baustelle et choisir
+          le Leistungszeitraum ». Le Manager choisit ENSEMBLE : (1) la Rechnung
+          (Nr. immer aus der Ausgangstabelle, nie von Hand), (2) den Leistungszeitraum
+          (Von/Bis, vorbelegt wenn die Rechnung einen trägt) et (3) das Ziel —
+          entweder EINE Baustelle (Selektor) oder ALLE Baustellen im Zeitraum (§88).
+          Steht bewusst VOR den KPI, damit es beim Öffnen sofort sichtbar ist. */}
+      <Sec n="🎯" t="RECHNUNG ZUORDNEN — RECHNUNG · BAUSTELLE · LEISTUNGSZEITRAUM"
+        sub="Ein einziges Steuerpanel: Rechnung (aus der Ausgangstabelle), Leistungszeitraum (Von/Bis) und Ziel gemeinsam wählen — eine Baustelle oder alle Baustellen im Zeitraum. Trägt die Rechnung einen Leistungszeitraum, sind Von/Bis vorbelegt. Zuordnen setzt Nr. + RE-Haken.">
         <div className="ln-panel" style={{ borderColor: C.prim }}>
-          <div className="ln-panel-t">🗓 {tt("Einsatzzeitraum der Rechnung")}</div>
+          {/* (1) Rechnung — immer aus dem Ausgang */}
+          <div className="ln-panel-t">① {tt("Rechnung aus dem Ausgang")}</div>
           {ausgang.length
             ? <select className="inp" value={zrNr} onChange={(ev) => setZrNr(ev.target.value)}>
                 <option value="">{tt("— Rechnungs-Nr. aus dem Ausgang —")}</option>
@@ -143,8 +170,8 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast }) {
               </select>
             : <div className="hint">{tt("Kein Rechnungsausgang geladen — Tab „Daten“ → Register hochladen.")}</div>}
 
-          {/* Einsatzzeitraum lt. Rechnung : vorbelegt (in dieser Woche), außerhalb
-              der Woche, oder gar kein Zeitraum → manuell */}
+          {/* (2) Leistungszeitraum — vorbelegt (in dieser Woche), außerhalb der
+              Woche, oder gar keiner → manuell */}
           {zrNr && (zrInfo.hat
             ? (zrMapped
                 ? <div className="fns" style={{ color: C.green, margin: "6px 0" }}>
@@ -157,6 +184,7 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast }) {
                 ⚠ {tt("Kein Zeitraum in der Rechnung — bitte manuell wählen")}
               </div>)}
 
+          <div className="ln-panel-t" style={{ marginTop: 4 }}>② {tt("Leistungszeitraum")}</div>
           <div className="rowbtns">
             <label className="fns">{tt("Von")} <select className="inp" value={zrVon ?? ""} onChange={(ev) => setZrVon(+ev.target.value)}>
               {wTage.map((t) => <option key={t.d} value={t.d}>{tt(DAYS_S[t.d])} {t.dd ? dateLabel(t.dd) : ""}</option>)}
@@ -165,18 +193,60 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast }) {
               {wTage.map((t) => <option key={t.d} value={t.d}>{tt(DAYS_S[t.d])} {t.dd ? dateLabel(t.dd) : ""}</option>)}
             </select></label>
           </div>
-          <div className="fns" style={{ margin: "4px 0" }}>{tt("Betroffene Baustellen")} ({covered.length}):</div>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
-            {covered.length
-              ? covered.map((c) => <span key={c.key} className="wchip blue">🏗 {c.title} · {c.gedeckteTage.length} {tt("Tage")}</span>)
-              : <span className="fns">{tt("Keine Baustelle in diesem Zeitraum")}</span>}
+
+          {/* (3) Ziel : eine Baustelle ODER alle im Zeitraum (Modus-Umschalter) */}
+          <div className="ln-panel-t" style={{ marginTop: 6 }}>③ {tt("Ziel")}</div>
+          <div className="rowbtns no-print" style={{ marginBottom: 6 }}>
+            <button className={"btn-mini" + (zrModus === "einzel" ? " green" : "")} onClick={() => setZrModus("einzel")}>
+              🏗 {tt("Eine Baustelle")}</button>
+            <button className={"btn-mini" + (zrModus === "alle" ? " green" : "")} onClick={() => setZrModus("alle")}>
+              🗂 {tt("Alle Baustellen im Zeitraum")}</button>
           </div>
-          <div className="rowbtns no-print" style={{ marginTop: 6 }}>
-            <button className="btn-mini green" disabled={!zrNr || !covered.length} onClick={sendZeitraum}>
-              ✓ {tt("Nr. allen zuordnen")} ({covered.length})</button>
-          </div>
+
+          {zrModus === "einzel"
+            ? <>
+                <select className="inp" value={zrBst ?? ""} onChange={(ev) => setZrBst(ev.target.value === "" ? null : +ev.target.value)}>
+                  <option value="">{tt("— Baustelle wählen —")}</option>
+                  {alleBaustellen.map((e) => (
+                    <option key={e.key} value={e.bi}>
+                      {`🏗 ${e.title}${e.rechnr ? ` · Nr. ${e.rechnr}` : ""} · ${e.tage.length} ${tt("Tage")}`}
+                    </option>))}
+                </select>
+                <div className="fns" style={{ margin: "6px 0" }}>
+                  {zrBstEintrag
+                    ? (einzelTage.length
+                        ? <span style={{ color: C.green }}>✓ {zrBstEintrag.title} · {einzelTage.length} {tt("Tage im Zeitraum")}</span>
+                        : <span style={{ color: C.amber }}>⚠ {tt("Diese Baustelle liegt nicht im gewählten Zeitraum")}</span>)
+                    : <span>{tt("Bitte eine Baustelle wählen")}</span>}
+                </div>
+                <div className="rowbtns no-print">
+                  <button className="btn-mini green" disabled={!zrNr || zrBst == null || !einzelTage.length} onClick={sendEinzel}>
+                    ✓ {tt("Rechnung dieser Baustelle zuordnen")}</button>
+                </div>
+              </>
+            : <>
+                <div className="fns" style={{ margin: "2px 0 4px" }}>{tt("Betroffene Baustellen")} ({covered.length}):</div>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+                  {covered.length
+                    ? covered.map((c) => <span key={c.key} className="wchip blue">🏗 {c.title} · {c.gedeckteTage.length} {tt("Tage")}</span>)
+                    : <span className="fns">{tt("Keine Baustelle in diesem Zeitraum")}</span>}
+                </div>
+                <div className="rowbtns no-print" style={{ marginTop: 6 }}>
+                  <button className="btn-mini green" disabled={!zrNr || !covered.length} onClick={sendZeitraum}>
+                    ✓ {tt("Nr. allen zuordnen")} ({covered.length})</button>
+                </div>
+              </>}
         </div>
       </Sec>
+
+      {/* KPI kompakt UNTER dem Steuerpanel (Übersicht, nicht mehr im Weg). */}
+      <div className="kpis">
+        <Kpi l="Zugeordnet" v={`${bilanz.zugeordnet || 0}/${bilanz.gesamt || 0}`} c={C.green} />
+        <Kpi l="Vorschläge (1:1)" v={bilanz.vorschlag || 0} c={bilanz.vorschlag ? C.blue : C.slate} />
+        <Kpi l="Manuell (Storno/Sammel)" v={bilanz.manuell || 0} c={bilanz.manuell ? C.amber : C.green} />
+        <Kpi l="Abgelehnt" v={bilanz.abgelehnt || 0} c={bilanz.abgelehnt ? C.slate : C.green} />
+        <Kpi l="Ohne Rechnung" v={bilanz.offen || 0} c={bilanz.offen ? C.amber : C.green} />
+      </div>
 
       {/* ---------- Vorschläge 1:1 à confirmer ---------- */}
       <Sec n="€" t={`AUTOMATISCHE VORSCHLÄGE 1:1 — BESTÄTIGEN (${vorschlaege.length})`}

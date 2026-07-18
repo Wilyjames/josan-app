@@ -30,19 +30,25 @@ export const rechnungRepository = {
   async list() { return sGet(RECHNUNG_ZUORDNUNG_KEY, {}); },
 
   /** Confirmation (Vorschlag 1:1) ou correction/attribution manuelle. Ne pose
-   *  PAS rechnr ni RE (c'est updateWeek côté hook) — écrit l'audit + le Verlauf. */
-  async bestaetigen({ key, nr, betrag, akteur, baustelle, manuell = false }) {
+   *  PAS rechnr ni RE (c'est updateWeek côté hook) — écrit l'audit + le Verlauf.
+   *  zrVon/zrBis (optionnels) = Leistungszeitraum saisi dans le contrôle unique
+   *  (Wortlaut §116 : Rechnung + Baustelle + Leistungszeitraum choisis ensemble) ;
+   *  tracés dans l'audit + le Verlauf quand présents. Ne pas confondre avec `von`
+   *  (= akteur, champ historique du sidecar). */
+  async bestaetigen({ key, nr, betrag, akteur, baustelle, manuell = false, zrVon = null, zrBis = null }) {
     const z = await sGet(RECHNUNG_ZUORDNUNG_KEY, {});
     const rec = {
       nr: nr || "", betrag: betrag == null ? null : betrag,
       bestaetigt: true, manuell: !!manuell,
       von: akteur || "LN-Management", ts: new Date().toISOString(),
     };
+    if (zrVon || zrBis) { rec.zeitraum = true; rec.zr_von = zrVon || null; rec.zr_bis = zrBis || null; }
     const neu = { ...(z || {}), [key]: rec };
     await sSet(RECHNUNG_ZUORDNUNG_KEY, neu);
     await logEreignis({
       aktion: manuell ? "rechnung_manuell_zugeordnet" : "rechnung_zugeordnet",
-      akteur, ref: key, details: { baustelle, nr, betrag, manuell },
+      akteur, ref: key, details: { baustelle, nr, betrag, manuell,
+        ...(zrVon || zrBis ? { von: zrVon || null, bis: zrBis || null } : {}) },
     });
     invalidate();
     return { zuordnung: neu, rec };
