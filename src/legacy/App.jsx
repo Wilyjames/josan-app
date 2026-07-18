@@ -12,7 +12,7 @@ import { emLow, tsLabel, clean, isX, euro, parseHM, fmtH, initials, normTel, waL
 import { HAS_WS, DEMO, setDemo, sGet, sSet, MODE } from "../lib/storage.js";
 import { distanceKm } from "../lib/geo.js";
 import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataUrl } from "../lib/files.js";
-import { DROLE_LABEL, DROLE_IC, dpAvatarId, dispoName, DISPO_ALLOW, BILANZ_SECS, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER } from "../lib/roles.js";
+import { DROLE_LABEL, DROLE_IC, dpAvatarId, dispoName, DISPO_ALLOW, DISPO_PLAN_SCHREIBT, BILANZ_SECS, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER } from "../lib/roles.js";
 import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, zuschlaegeFuer, lohnVoll, setPausenregel, normSd, isSakraFn, netMinutes, maByName, rateFor } from "../lib/lohn.js";
 import { PSA_BASE, PSA, SAFE_BASE, SAFE, psaFor, safeFor } from "../lib/psa.js";
 import { FUNKTIONEN, STATUS, MAT_STATUS, packWeek, unpackWeek, emptyBlock, weekEinsaetze, blockDays, computeWeek, allEinsaetze, weekIndexForDate, sakraOf, ruheVerstoesse, buildAbsences, isAbsent, nextShifts, buildICS, weekAuslastung, auslastungStufe, AUSLASTUNG_SEUIL_H, noteStufe } from "../lib/woche.js";
@@ -22,6 +22,7 @@ import { useQuery } from "@tanstack/react-query";
 import { NotificationBell, PushOptIn } from "../modules/notifications/index.js";
 import { notificationsRepository } from "../modules/notifications/repository.js";
 import { stornoNotifikationen, materialGeplantNotif, istStornoStatus } from "../modules/notifications/ereignisse.js";
+import { sicheresZiel } from "../modules/notifications/logic.js";
 import { useBestaetigung, useUnbestaetigt, SchichtBestaetigung, GanzeWocheLeiste, UnbestaetigtBoard, seedeDemoBestaetigung, bestaetigungRepository } from "../modules/bestaetigung/index.js";
 import { rueckRepository } from "../modules/bestaetigung/repository.js";
 import { KraftstoffBereich, KraftstoffLeitstand, MitAutoRecap, useLeitstand, useLeitstandBadge, seedeDemoKraftstoff, wocheDynamisch, besondereFahrten, schichtTag, FUELREQ_KEY, kraftstoffProBaustelle } from "../modules/kraftstoff/index.js";
@@ -883,9 +884,10 @@ function Dispo(props){
         <div className="mainbar-t">{tt(label)}</div>
         {["plan","bilanz","wa","unbest","fuel","material","ln"].includes(view)&&week&&<WeekPicker data={data} wi={wi} setWi={setWi}/>}
         <div className="mainbar-tools no-print">
-          {/* P2 : cloche unifiée (PLAN-V2 §5) — le ziel navigue vers la vue legacy concernée */}
+          {/* P2 : cloche unifiée (PLAN-V2 §5) — le ziel navigue vers la vue legacy concernée.
+              A5 : sicheresZiel garantit une cible ouvrable par le rôle courant (jamais de clic mort). */}
           <NotificationBell who={{art:"dispo",drole}}
-            onOpen={(n)=>{const z=n&&n.ziel;if(!z)return;
+            onOpen={(n)=>{const z=sicheresZiel(n,{art:"dispo",drole});if(!z)return;
               if(z.wi!=null&&data.weeks[z.wi])setWi(z.wi);
               if(z.view)go(z.view);}}/>
           <button className="mbt" title={tt("Hell / Dunkel")} onClick={()=>setUi({...ui,theme:ui.theme==="dunkel"?"hell":"dunkel"})}>{ui.theme==="dunkel"?"☀️":"🌙"}</button>
@@ -1177,9 +1179,12 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   const fuelreq=fuelreqQ.data||null;
   const tbZuordnung=tbZuordnungQ.data||{};
   const tankbelegeAlle=useMemo(()=>tankbelegDateien(fuelreq,data.stammdaten,tbZuordnung),[fuelreq,data.stammdaten,tbZuordnung]);
-  // P3 : le profil Kraftstoff voit le Wochenboard en LECTURE SEULE — sa seule
-  // colonne écrivable est « mit Auto » (plan_spalten_rechte, PLAN-V2 §3.2).
-  const nurLesen=drole==="kraftstoff";
+  // A4 : TOUS les profils Dispo voient le Wochenplan (Wortlaut §8/§21), mais
+  // l'ÉCRITURE de la mosaïque reste réservée à einsatzleiter/master/chefin
+  // (DISPO_PLAN_SCHREIBT). Les autres = LECTURE SEULE. Exception §3.2 : le
+  // profil Kraftstoff écrit sa seule colonne « mit Auto » (kannAuto ci-dessous).
+  const nurLesen=!DISPO_PLAN_SCHREIBT.includes(drole);
+  const kannAuto=drole==="kraftstoff"; // colonne « mit Auto » réservée au Kraftstoff
   // A2 : à la LECTURE du planning, réconcilie les absences avec les Zuweisungen
   // vertes — une Zuweisung bestätigt dont le MA est absent (Urlaub/Krank genehmigt
   // ou state:verf 'nein') repasse en « pendeln », un planungs_fall documente le
@@ -1232,9 +1237,11 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       .sort((a,b)=>((vOf(b)==="plus")-(vOf(a)==="plus"))||((monthH[a]||0)-(monthH[b]||0)));};
 
   // nurLesen : toute mutation est gelée — SAUF la colonne « mit Auto »
-  // (mutAuto), qui reste la colonne du profil Kraftstoff.
+  // (mutAuto), qui reste la colonne du profil Kraftstoff. Pour les éditeurs
+  // du plan (nurLesen=false) mutAuto écrit aussi ; pour les autres profils
+  // en lecture (statistiker/lohn/material/lnb) elle est gelée comme le reste.
   const mut=(fn)=>{if(nurLesen)return;updateWeek(wi,fn);};
-  const mutAuto=(fn)=>updateWeek(wi,fn);
+  const mutAuto=(fn)=>{if(nurLesen&&!kannAuto)return;updateWeek(wi,fn);};
   const scrollDetail=()=>setTimeout(()=>{const el=typeof document!=="undefined"&&document.getElementById("k2-detail");el&&el.scrollIntoView({behavior:"smooth",block:"start"});},70);
   const openKasten=(bi)=>{setOpenBi(bi);scrollDetail();};
   const closeDetail=()=>{const b=openBi!=null&&week.blocks[openBi];if(b&&!b.days.some(D=>D.uhrzeit||D.kunde||D.anr))mut(w=>{if(w.blocks[openBi])w.blocks.splice(openBi,1);});setOpenBi(null);};
@@ -1341,7 +1348,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                   <option value="">{tt("— Funktion —")}</option>{[...new Set([pd.funktion,...FUNKTIONEN])].filter(Boolean).map(f=><option key={f}>{f}</option>)}</select>{isSakraFn(pd.funktion)&&<span className="sakra-chip">⭐</span>}</td>
                 <td><input list="k2-manames" className="k2-in cell" value={pd.gemeldet||""} placeholder={tt("Name …")} onChange={e=>setP(bi,pi,d,"gemeldet",e.target.value)}/>{auslChip(nmC)}{noteChip(nmC)}{a&&<span className="wchip red">{a}!</span>}{dbl&&<span className="wchip amber">Doppel</span>}{exp.length>0&&<span className="wchip red" title={exp.join(", ")}>⚠ {tt("Zert. abgelaufen")}</span>}{az.map((w,wj)=><span key={wj} className="wchip amber" title="Arbeitszeitgesetz">⚠ {w}</span>)}</td>
                 <td><input list="k2-manames" className="k2-in cell" value={pd.abgerechnet||""} placeholder={tt("wie gemeldet")} onChange={e=>setP(bi,pi,d,"abgerechnet",e.target.value)}/></td>
-                <td className="c"><input type="checkbox" checked={isX(pd.auto)} onChange={e=>setP(bi,pi,d,"auto",e.target.checked?"X":"")}/></td>
+                <td className="c"><input type="checkbox" checked={isX(pd.auto)} disabled={nurLesen&&!kannAuto} onChange={e=>setP(bi,pi,d,"auto",e.target.checked?"X":"")}/></td>
                 <td className="c">{!nurLesen&&<button className="edp-del" onClick={()=>delP(bi,pi,d)}>×</button>}</td></tr>);})}
             </tbody></table>
             {!nurLesen&&<button className="btn-addp" onClick={()=>addP(bi,d)}>+ {tt("Mitarbeiter")}</button>}</div>
@@ -1413,7 +1420,9 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       {!nurLesen&&<div className="addweek"><input type="date" className="inp" value={newMon} onChange={e=>setNewMon(e.target.value)}/>
         <button className="btn-ghost" disabled={!newMon} onClick={()=>{addWeek(newMon)?toast(tt("Woche angelegt")):toast(tt("Woche existiert schon"),"warn");setNewMon("");}}>{tt("+ Woche")}</button></div>}
     </div>
-    {nurLesen&&<div className="hint no-print" style={{margin:"0 0 10px"}}>🔒 {tt("Nur Lesen — der Wochenplan wird von der Einsatzplanung gepflegt. Deine Spalte: „mit Auto“ 🚗 (im Kasten-Detail änderbar).")}</div>}
+    {nurLesen&&<div className="hint no-print" style={{margin:"0 0 10px"}}>🔒 {kannAuto
+      ?tt("Nur Lesen — der Wochenplan wird von der Einsatzplanung gepflegt. Deine Spalte: „mit Auto“ 🚗 (im Kasten-Detail änderbar).")
+      :tt("Nur Lesen — der Wochenplan wird von der Einsatzplanung gepflegt. Änderungen nimmst du in deinem eigenen Bereich vor.")}</div>}
     {(()=>{const kunden=[...new Set((week.blocks||[]).flatMap(b=>b.days.map(D=>clean(D.kunde))).filter(Boolean))].sort();
       const nf=[filters.status,filters.kunde,filters.ma,filters.funktion,filters.auto].filter(v=>v&&v!==false).length;
       const clearAll=()=>{setSearch("");setFilters({status:"",kunde:"",ma:"",funktion:"",auto:false});};

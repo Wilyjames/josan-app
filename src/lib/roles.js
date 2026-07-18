@@ -17,17 +17,31 @@ export function dispoName(email,dispoProfiles,konten){
   if(p&&p.name)return p.name;
   const k=(konten||[]).find(x=>emLow(x.email)===emLow(email));
   return (k&&(DROLE_LABEL[k.drole]||k.email))||email||"—";}
+// A4 (Wortlaut §8/§21 : « tout les profils doivent avoir la vue du plannung
+// general et les statistiques ») : socle LECTURE commun à TOUS les profils
+// Dispo = le Wochenplan + le pack statistiques de base. L'ÉCRITURE du plan
+// reste restreinte (PlanEdit : seul einsatzleiter/master/chefin éditent ;
+// kraftstoff = colonne « mit Auto » uniquement ; material/lnb éditent depuis
+// LEUR vue dédiée, pas le plan). Voir DISPO_PLAN_SCHREIBT plus bas.
+export const STATS_BASE=["plan","quartal","bilanz","monat"];
 export const DISPO_ALLOW={
  master:["cockpit","monat","finanzen","plan","quartal","bilanz","fuel","material","ln","wa","unbest","msgs","antr","lohn","lohnmonat","loehne","speicher","stamm","konto","showroom"],
  chefin:["cockpit","monat","finanzen","plan","quartal","bilanz","fuel","material","ln","wa","unbest","msgs","antr","lohn","lohnmonat","loehne","speicher","stamm","konto","showroom"],
- einsatzleiter:["cockpit","plan","quartal","bilanz","wa","unbest","msgs","antr","konto","showroom"],
- statistiker:["monat","quartal","bilanz","finanzen","konto","showroom"],
- // P3 : + "plan" en LECTURE SEULE (PlanEdit gèle toute mutation pour ce rôle,
- // sauf la colonne « mit Auto » — plan_spalten_rechte §3.2).
- kraftstoff:["fuel","plan","msgs","konto","showroom"],
- lohn:["lohnmonat","lohn","loehne","bilanz","monat","msgs","konto","showroom"],
- material:["material","msgs","konto","showroom"],
- lnb:["ln","speicher","msgs","konto","showroom"]};
+ einsatzleiter:["cockpit",...STATS_BASE,"wa","unbest","msgs","antr","konto","showroom"],
+ statistiker:[...STATS_BASE,"finanzen","konto","showroom"],
+ // A4 : + le pack STATS_BASE (dont "plan" en LECTURE SEULE — PlanEdit gèle
+ // toute mutation pour ce rôle, sauf la colonne « mit Auto » §3.2).
+ kraftstoff:[...STATS_BASE,"fuel","msgs","konto","showroom"],
+ lohn:[...STATS_BASE,"lohnmonat","lohn","loehne","msgs","konto","showroom"],
+ material:[...STATS_BASE,"material","msgs","konto","showroom"],
+ lnb:[...STATS_BASE,"ln","speicher","msgs","konto","showroom"]};
+// Écriture du Wochenplan (PlanEdit) : qui peut MUTER la mosaïque entière.
+// Les autres profils qui voient "plan" le voient en LECTURE SEULE ; leurs
+// écritures spécifiques (mit Auto → kraftstoff ; Material → material ;
+// LN/RE → lnb) passent par leur propre vue ou une colonne dédiée.
+// P5 : teamleiter/verwaltung/fuhrpark hériteront de STATS_BASE + leurs vues
+// propres ; l'admin/GF pourra rouvrir l'écriture du plan (plan_spalten_rechte).
+export const DISPO_PLAN_SCHREIBT=["master","chefin","einsatzleiter"];
 export const BILANZ_SECS={
  master:["01","02","03","04","05","06","07","08","09"],
  chefin:["01","02","03","04","05","06","07","08","09"],

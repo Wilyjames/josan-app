@@ -4,9 +4,10 @@ import { describe, it, expect } from "vitest";
 import {
   istOffen, gruppiere, vergleicheZuErledigen, filterePeriode,
   zaehleUngelesen, relZeit, relFrist, hinweiseZuNotifications, wendeStatusAn,
-  passtZuWho,
+  passtZuWho, zielErreichbar, wirdGeliefert, sicheresZiel,
 } from "../logic.js";
 import { demoSeed, notifKey } from "../repository.js";
+import { DISPO_ALLOW } from "../../../lib/roles.js";
 
 const NOW = new Date("2026-07-17T12:00:00Z");
 const iso = (h) => new Date(NOW.getTime() + h * 3600000).toISOString();
@@ -191,5 +192,62 @@ describe("routage strict par profil (Wortlaut 17.07, commit 4a23046)", () => {
     const fuerLohn = seed.filter((n) => passtZuWho(n, { art: "dispo", drole: "lohn" }));
     expect(fuerLohn.some((n) => n.typ === "tankbeleg_fehlt")).toBe(false);
     expect(fuerLohn.some((n) => n.typ === "ln_eskalation")).toBe(false);
+  });
+});
+
+describe("A5 — routage strict + jamais de clic mort", () => {
+  const DROLES = ["master", "chefin", "einsatzleiter", "statistiker", "kraftstoff", "lohn", "material", "lnb"];
+
+  it("zielErreichbar : Dispo n'ouvre que les vues de son allow ; MA toujours", () => {
+    expect(zielErreichbar({ ziel: { view: "antr" } }, { art: "dispo", drole: "material" })).toBe(false);
+    expect(zielErreichbar({ ziel: { view: "plan" } }, { art: "dispo", drole: "material" })).toBe(true);
+    expect(zielErreichbar({ ziel: { view: "fuel" } }, { art: "dispo", drole: "statistiker" })).toBe(false);
+    expect(zielErreichbar({ ziel: { tab: "plan" } }, { art: "ma", id: "x" })).toBe(true);
+    expect(zielErreichbar({}, { art: "dispo", drole: "material" })).toBe(true); // sans cible
+  });
+
+  it("tronc commun (an:'dispo') : livré seulement aux profils qui peuvent ouvrir la cible", () => {
+    const antrag = { an: "dispo", typ: "antrag_krank", ziel: { view: "antr" } };
+    // 'antr' n'existe que chez einsatzleiter/master/chefin → eux seuls le reçoivent.
+    for (const drole of ["master", "chefin", "einsatzleiter"])
+      expect(wirdGeliefert(antrag, { art: "dispo", drole })).toBe(true);
+    for (const drole of ["statistiker", "kraftstoff", "lohn", "material", "lnb"])
+      expect(wirdGeliefert(antrag, { art: "dispo", drole })).toBe(false);
+  });
+
+  it("tronc commun 'plan' reste livré à TOUS (A4 : plan dans tous les allow)", () => {
+    const plan = { an: "dispo", typ: "schicht_kritisch", ziel: { view: "plan" } };
+    for (const drole of DROLES) expect(wirdGeliefert(plan, { art: "dispo", drole })).toBe(true);
+  });
+
+  it("domaine ciblé (an:'dispo:<drole>') : toujours livré même si la vue n'est pas la sienne", () => {
+    // Kraftstoff-Freigabe überwacht par le Statistiker (n'a pas 'fuel').
+    const freigabe = { an: "dispo:statistiker", typ: "kraftstoff_freigabe", ziel: { view: "fuel" } };
+    expect(wirdGeliefert(freigabe, { art: "dispo", drole: "statistiker" })).toBe(true);
+    // mais un autre profil ne le reçoit pas (ciblage strict).
+    expect(wirdGeliefert(freigabe, { art: "dispo", drole: "material" })).toBe(false);
+  });
+
+  it("sicheresZiel : vue autorisée → inchangée ; vue interdite → repli autorisé", () => {
+    // Statistiker clique une notif 'fuel' → replié sur un écran de coûts autorisé.
+    const z = sicheresZiel({ ziel: { view: "fuel" } }, { art: "dispo", drole: "statistiker" });
+    expect(z.view).toBe("finanzen");
+    expect(DISPO_ALLOW.statistiker).toContain(z.view);
+    // Vue déjà autorisée : renvoyée telle quelle (avec wi conservé).
+    expect(sicheresZiel({ ziel: { view: "plan", wi: 2 } }, { art: "dispo", drole: "material" }))
+      .toEqual({ view: "plan", wi: 2 });
+    // MA : ziel inchangé.
+    expect(sicheresZiel({ ziel: { tab: "profil" } }, { art: "ma", id: "x" })).toEqual({ tab: "profil" });
+  });
+
+  it("AUCUNE notif du seed ne mène à un clic mort, pour aucun profil Dispo", () => {
+    const seed = demoSeed(NOW);
+    for (const drole of DROLES) {
+      const who = { art: "dispo", drole };
+      for (const n of seed.filter((x) => wirdGeliefert(x, who))) {
+        const z = sicheresZiel(n, who);
+        if (z && z.view) expect(DISPO_ALLOW[drole]).toContain(z.view);
+      }
+    }
   });
 });

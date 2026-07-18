@@ -19,7 +19,7 @@
 // ============================================================
 import { sGet, sSet, DEMO } from "../../lib/storage.js";
 import { DISPO_ALLOW } from "../../lib/roles.js";
-import { hinweiseZuNotifications, wendeStatusAn, passtZuWho } from "./logic.js";
+import { hinweiseZuNotifications, wendeStatusAn, wirdGeliefert } from "./logic.js";
 
 export function notificationsBackend() {
   if (DEMO) return "demo";
@@ -123,7 +123,10 @@ let demoPush = new Map();
 export function _resetDemo() { demoStore = null; demoPush = new Map(); }
 
 const demo = {
-  async list(who) { return demoListe().filter((n) => passtZuWho(n, who)); },
+  // A5 : livraison stricte (wirdGeliefert) — le tronc commun an:'dispo' n'atteint
+  // que les profils qui peuvent ouvrir sa cible ; les notifs de domaine restent
+  // ciblées. Aucune notif ne mène donc à un clic mort.
+  async list(who) { return demoListe().filter((n) => wirdGeliefert(n, who)); },
   async markGelesen(who, id) {
     const jetzt = new Date().toISOString();
     demoStore = demoListe().map((n) =>
@@ -132,7 +135,7 @@ const demo = {
   async markAlleGelesen(who) {
     const jetzt = new Date().toISOString();
     demoStore = demoListe().map((n) =>
-      passtZuWho(n, who) && !n.gelesen_am ? { ...n, gelesen_am: jetzt } : n);
+      wirdGeliefert(n, who) && !n.gelesen_am ? { ...n, gelesen_am: jetzt } : n);
   },
   async bestaetigen(who, id) {
     const jetzt = new Date().toISOString();
@@ -174,9 +177,10 @@ const kv = {
       sGet(KV_NOTIF_V2_KEY, []),
       sGet(KV_STATUS_KEY, {}),
     ]);
-    // Routage strict (Wortlaut 17.07) : chaque notification v2 porte son
-    // destinataire ('ma:<id>' ou 'dispo:<drole>') — filtrée par passtZuWho.
-    const eigene = wendeStatusAn((v2 || []).filter((n) => passtZuWho(n, who)), status);
+    // Routage strict (Wortlaut 17.07) + A5 : chaque notification v2 porte son
+    // destinataire ('ma:<id>' ou 'dispo:<drole>') ; wirdGeliefert écarte en plus
+    // le tronc commun dont la cible n'est pas ouvrable par ce profil (pas de clic mort).
+    const eigene = wendeStatusAn((v2 || []).filter((n) => wirdGeliefert(n, who)), status);
     if (!who || who.art !== "dispo") return eigene; // MA : seulement le sidecar v2
     // Baustellen-Hinweise v1 = domaine Planung — seuls les profils qui voient
     // le Plan les reçoivent, pas tous.

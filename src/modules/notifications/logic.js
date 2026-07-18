@@ -12,6 +12,7 @@
 //            · { route } quand un module v2 existera) }
 // ============================================================
 import { tt } from "../../i18n.js";
+import { DISPO_ALLOW } from "../../lib/roles.js";
 
 export const PRIO_RANG = { kritisch: 0, wichtig: 1, info: 2 };
 
@@ -26,6 +27,52 @@ export function passtZuWho(n, who) {
   if (who.art === "dispo")
     return n.an === "dispo" || n.an === "dispo:" + (who.drole || "");
   return n.an === "ma:*" || n.an === "ma:" + who.id;
+}
+
+/** Ordre de repli d'un clic Dispo quand la vue cible n'est pas autorisée :
+ *  on cherche d'abord un écran de coûts/stats, puis le plan, puis le cockpit.
+ *  (STATS_BASE garantit que tout profil Dispo possède au moins plan/monat.) */
+const ZIEL_FALLBACK = ["finanzen", "monat", "bilanz", "quartal", "plan", "cockpit"];
+
+/** La vue cible d'une notification est-elle ouvrable par ce destinataire ?
+ *  Côté MA (ziel.tab) : toujours (tous les onglets sont accessibles).
+ *  Côté Dispo (ziel.view) : la vue doit figurer dans son allow (roles.js).
+ *  Sans cible (ni view ni tab) : rien à ouvrir → pas de clic mort possible. */
+export function zielErreichbar(n, who) {
+  if (!n || !who) return false;
+  if (who.art !== "dispo") return true;
+  const z = n.ziel;
+  if (!z || !z.view) return true;
+  return (DISPO_ALLOW[who.drole] || DISPO_ALLOW.master || []).includes(z.view);
+}
+
+/** A5 — livraison stricte : le destinataire matche `an` ET la notif le concerne.
+ *  Deux régimes complémentaires (Wortlaut 17.07) :
+ *   - TRONC COMMUN (an:'dispo') : broadcast → livré UNIQUEMENT aux profils qui
+ *     peuvent ouvrir sa cible. Une notif « antrag/stamm/finanzen » ne concerne
+ *     pas Kraftstoff/Material/LN → elle ne leur est plus diffusée (fin des
+ *     clics morts issus du tronc commun).
+ *   - DOMAINE CIBLÉ (an:'dispo:<drole>') : ciblage explicite → toujours livré,
+ *     même si l'écran naturel n'est pas le sien (ex. Kraftstoff-Freigabe
+ *     überwacht par le Statistiker). Le clic est alors routé par sicheresZiel
+ *     vers un écran autorisé — jamais de no-op. */
+export function wirdGeliefert(n, who) {
+  if (!passtZuWho(n, who)) return false;
+  if (who && who.art === "dispo" && n && n.an === "dispo") return zielErreichbar(n, who);
+  return true;
+}
+
+/** A5 — cible de clic garantie ouvrable : renvoie le `ziel` tel quel si la vue
+ *  est autorisée, sinon un `ziel` replié sur un écran autorisé (jamais null si
+ *  le profil possède au moins une vue). Côté MA : `ziel` inchangé. */
+export function sicheresZiel(n, who) {
+  const z = (n && n.ziel) || null;
+  if (!z || !who || who.art !== "dispo") return z;
+  if (!z.view) return z;
+  const allow = DISPO_ALLOW[who.drole] || DISPO_ALLOW.master || [];
+  if (allow.includes(z.view)) return z;
+  const fallback = ZIEL_FALLBACK.find((v) => allow.includes(v)) || allow[0] || null;
+  return fallback ? { ...z, view: fallback } : null;
 }
 
 /** « À traiter » : kritisch tant que l'accusé bestaetigt_am manque (§5),
