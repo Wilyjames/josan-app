@@ -35,6 +35,7 @@ export function useKoordination() {
       todoStatus: aktion((a) => koordinationRepository.todoStatus(a)),
       todoOrganisation: aktion((a) => koordinationRepository.todoOrganisation(a)),
       todoOrganisationAkzeptieren: aktion((a) => koordinationRepository.todoOrganisationAkzeptieren(a)),
+      todoNachricht: aktion((a) => koordinationRepository.todoNachricht(a)),
       todoLoeschen: aktion((a) => koordinationRepository.todoLoeschen(a)),
       zielSpeichern: aktion((a) => koordinationRepository.zielSpeichern(a)),
       zielStatus: aktion((a) => koordinationRepository.zielStatus(a)),

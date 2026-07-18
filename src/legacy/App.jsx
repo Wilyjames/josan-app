@@ -30,6 +30,9 @@ import { SakraLnBereich, LnManagementView, seedeDemoLn, seedeDemoLnManagement, s
 import { FuhrparkBereich } from "../modules/fuhrpark/index.js";
 import { VerwaltungBereich, seedeDemoVerwaltung } from "../modules/verwaltung/index.js";
 import { TeamleiterBereich, GfCockpit, seedeDemoKoordination } from "../modules/koordination/index.js";
+import { TodoEcke } from "../modules/todo/index.js";
+import { StellungnahmeBereich, StellungnahmeBanner, seedeDemoNotation } from "../modules/notation/index.js";
+import { SonstigeAntraegeBereich, MaSonstigeAntraege, seedeDemoSonstigeAntraege } from "../modules/antraege/index.js";
 import { materialVerlauf, verlaufFiltern, materialBestand, rueckgabeRadar, radarWert, nachbestellRadar, stornoMaterial, mengeZahl, periodenLabel as matPeriodenLabel, periodenKey as matPeriodenKey } from "../modules/material/index.js";
 import { parseWorkbook, exportWorkbook, parseRegister, exportBaukastenExcel } from "../lib/excel.js";
 import { AUSGABE_TYPEN, FIN_DEF, normFin, KM_EINHEIT, KM_KAT, isRegStorno, buildGeld, calcFuelWeek, kostenmodellRechnen } from "../lib/geld.js";
@@ -458,6 +461,8 @@ export default function App({account,onSignOut}={}){
     seedeDemoSakraKanal(d); // P4 : canal groupe LN-Management ↔ Sakras (Wortlaut §14)
     seedeDemoVerwaltung(); // P5 : Dokumente/Scheine (1 expiré→non planbar, 1 J-15), Schulungen, Urlaub, Kosten, medizinisch
     seedeDemoKoordination(); // P5 : todos (3 sources), Ziele (atteint/manqué/ouvert), Berichte → Teamleiter & GF
+    seedeDemoNotation(d.stammdaten.mitarbeiter); // P5 : 1 Stellungnahme + Verursacher, notes objectives (bestätigt-Quote/Pünktlichkeit)
+    seedeDemoSonstigeAntraege(d.stammdaten.mitarbeiter, d.weeks[d.weeks.length>1?1:0]); // P5 : 1 Tausch + 1 Vorschuss + Check-ins
   },[account,data]);
 
   useEffect(()=>{if(DEMO){setLoaded(true);return;}(async()=>{
@@ -629,6 +634,8 @@ export default function App({account,onSignOut}={}){
     seedeDemoSakraKanal(d); // P4 : canal groupe LN-Management ↔ Sakras (Wortlaut §14)
     seedeDemoVerwaltung(); // P5 : Dokumente/Scheine (1 expiré→non planbar, 1 J-15), Schulungen, Urlaub, Kosten, medizinisch
     seedeDemoKoordination(); // P5 : todos (3 sources), Ziele (atteint/manqué/ouvert), Berichte → Teamleiter & GF
+    seedeDemoNotation(d.stammdaten.mitarbeiter); // P5 : 1 Stellungnahme + Verursacher, notes objectives (bestätigt-Quote/Pünktlichkeit)
+    seedeDemoSonstigeAntraege(d.stammdaten.mitarbeiter, d.weeks[d.weeks.length>1?1:0]); // P5 : 1 Tausch + 1 Vorschuss + Check-ins
     toast("Demo geladen — alle Rollen & Szenarien aktiv (Rollen-PINs 1111–7777, Master 2026)");};
 
   if(!loaded)return<div className="boot"><style>{css}</style><div className="boot-in"><span className="dot"/>Josan Einsatzplanung lädt …</div></div>;
@@ -784,8 +791,11 @@ const NAVG=[
  // assigner, objectifs jour/semaine, überwachung de l'avancée, escalades.
  ["KOORDINATION",[["koord","Koordination",I.cockpit],["todosall","Alle Aufgaben",I.inbox],["ziele","Ziele",I.check],["ueberwachung","Überwachung",I.chart]]],
  ["STEUERUNG",[["cockpit","Cockpit",I.cockpit],["monat","Monat & Statistik",I.chart],["finanzen","Kosten & Erlöse",I.euro]]],
- ["PLANUNG",[["plan","Wochenplan",I.plan],["quartal","Wochen-Übersicht",I.grid],["bilanz","Wochenbilanz",I.rows],["fuel","Kraftstoff",I.fuel],["material","Material",I.box],["ln","Leistungsnachweise",I.check]]],
- ["KOMMUNIKATION",[["wa","WhatsApp",I.send],["unbest","Bestätigungen",I.clock],["msgs","Mitteilungen",I.mail],["antr","Anträge",I.inbox]]],
+ ["PLANUNG",[["plan","Wochenplan",I.plan],["quartal","Wochen-Übersicht",I.grid],["bilanz","Wochenbilanz",I.rows],["fuel","Kraftstoff",I.fuel],["material","Material",I.box],["ln","Leistungsnachweise",I.check],["notation","Notation & Stellungnahme",I.alert]]],
+ ["KOMMUNIKATION",[["wa","WhatsApp",I.send],["unbest","Bestätigungen",I.clock],["msgs","Mitteilungen",I.mail],["antr","Anträge",I.inbox],["santraege","Tausch & Vorschuss",I.calc]]],
+ // P5 (Wortlaut 18.07 §2.7) : le coin todo de CHAQUE profil — vue calendrier,
+ // 3 sources, auto-recensement, cycle Organisation & messages.
+ ["MEINE AUFGABEN",[["todos","Meine Aufgaben",I.inbox]]],
  // P5 : profil Fuhrpark — SÉPARÉ de Kraftstoff (Wortlaut 17.07/18.07),
  // menus ultra-détaillés. Ces vues n'apparaissent que pour fuhrpark (+ GF/Admin).
  ["FUHRPARK",[["fzliste","Fahrzeugliste",I.grid],["fzzuord","Auto ↔ Mitarbeiter",I.users],["fzwartung","TÜV & Wartung",I.clock],["fzereignis","Ereignisse",I.alert],["fzfahrten","Fahrten je Fahrzeug",I.chart],["fzkosten","Kfz-Kosten",I.euro]]],
@@ -979,6 +989,18 @@ function Dispo(props){
           <GfCockpit view={view} toast={props.toast} akteur={drole}
             mitarbeiter={data.stammdaten.mitarbeiter} data={data} fin={props.fin} fuelwk={props.fuelwk}
             week={week} lnState={props.lnState} waState={props.waState} goto={go}/>}
+        {/* P5 (Wortlaut 18.07 §2.7) : coin todo du profil courant — calendrier,
+            3 sources, auto-recensement des anomalies, Organisation & messages. */}
+        {view==="todos"&&<TodoEcke drole={drole} kontoId={emLow(props.account?.email)||null} toast={props.toast}
+          week={week} lnState={props.lnState} mitarbeiter={data.stammdaten.mitarbeiter}/>}
+        {/* P5 (§2.6) : Notation & Stellungnahme — note objective (bestätigt-Quote +
+            Pünktlichkeit) & manuelle, Verursacher senkt die Note. Nur Dispo/Leitung. */}
+        {view==="notation"&&<StellungnahmeBereich toast={props.toast} akteur={drole}
+          mitarbeiter={data.stammdaten.mitarbeiter} week={week}/>}
+        {/* P5 (§7) : Tausch & Vorschuss — Tausch→Einsatzleiter, Vorschuss→Lohn/GF ;
+            + Check-in-Protokoll (Pünktlichkeit → Note). */}
+        {view==="santraege"&&<SonstigeAntraegeBereich drole={drole} toast={props.toast}
+          mitarbeiter={data.stammdaten.mitarbeiter}/>}
         {view==="konto"&&<KontoView account={props.account} drole={drole} data={data} toast={props.toast} demoOn={props.demoOn}
           dispoProfiles={props.dispoProfiles} setDispoProfiles={props.setDispoProfiles}/>}
         {view==="showroom"&&<ShowroomView account={props.account} drole={drole} toast={props.toast} demoOn={props.demoOn}
@@ -1378,6 +1400,8 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         <span className="k2-ic" title="Rechnungs-Nr. — verteilt die Rechnung des Registers auf diesen Kasten (und alle Kästen mit gleicher Baustelle + A-Nummer)">🧾</span>
         <input className="k2-in flat k2-rechnr" placeholder={tt("Rechnungs-Nr. (optional)")}
           value={b.rechnr||""} onChange={e=>mut(w=>{w.blocks[bi].rechnr=e.target.value;})}/></div>
+      {/* P5 (§2.6) : rappel bandeau si une Stellungnahme est ouverte pour ce chantier. */}
+      <StellungnahmeBanner baustelle={title} mitarbeiter={data.stammdaten.mitarbeiter}/>
       <div className="k2-days">{DAYS_S.map((ds,d)=>{const D=b.days[d];const on=!!(D.uhrzeit||D.kunde||D.anr);
         return<button key={d} className={"daychip"+(on?" on":"")} onClick={()=>toggleDay(bi,d)}>{ds}</button>;})}</div>
       {!act.length&&<div className="k2-empty"><span className="k2-empty-ic">🗓</span><span>{tt("Oben die Tage wählen — dann Mitarbeiter, Material und Status planen.")}</span></div>}
@@ -4304,6 +4328,10 @@ function MaAntraege({antraege,name,setModal,me,data,toast,setLnState,oeffne}){
   if(bereich==="ln")
     return<SakraLnBereich data={data} name={name} toast={toast} onSync={lnSync}
       onZurueck={()=>setBereich(null)}/>;
+  // P5 : Tausch/Vorschuss + Check-in via le module antraege (table sonstige_antraege).
+  if(bereich==="sonstige"){const twi=weekIndexForDate(data,today0());
+    return<MaSonstigeAntraege me={me} mitarbeiter={data.stammdaten.mitarbeiter}
+      week={twi>=0?data.weeks[twi]:null} toast={toast} onZurueck={()=>setBereich(null)}/>;}
   return(<div>
     <div className="antr-btns four">
       <button className="kf-entry" onClick={()=>setBereich("kraftstoff")}>⛽<span>{tt("Kraftstoff")}</span></button>
@@ -4311,8 +4339,7 @@ function MaAntraege({antraege,name,setModal,me,data,toast,setLnState,oeffne}){
       <button onClick={()=>setModal("urlaub")}>🏖<span>{tt("Urlaub")}</span></button>
       <button onClick={()=>setModal("krank")}>🤒<span>{tt("Krankmeldung")}</span></button>
       <button onClick={()=>setModal("gespraech")}>💬<span>{tt("Gespräch")}</span></button>
-      <button onClick={()=>setModal("vorschuss")}>💶<span>{tt("Vorschuss")}</span></button>
-      <button onClick={()=>setModal("tausch")}>🔄<span>{tt("Schicht-Tausch")}</span></button></div>
+      <button className="kf-entry" onClick={()=>setBereich("sonstige")}>🔄<span>{tt("Tausch/Vorschuss & Check-in")}</span></button></div>
     {meine.length?<div className="antr-list">{meine.map(a=>{const M=ANTRAG_META[a.typ]||ANTRAG_META.urlaub;
       return(<div key={a.id} className="antr-item">
         <span className="antrag-ic sm" style={{background:M.c}}>{M.ic}</span>

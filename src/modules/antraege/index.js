@@ -1,0 +1,15 @@
+// ============================================================
+//  Module antraege (sonstige) (PLAN-V2 §7-P5) — Tausch/Vorschuss + Check-in.
+//  Côté MA : demander (beantragt) & pointer « ich bin vor Ort ». Côté Dispo :
+//  traiter (Tausch→Einsatzleiter, Vorschuss→Lohn/GF). Le check-in alimente la
+//  Pünktlichkeit de la note objective (module notation).
+// ============================================================
+export { default as SonstigeAntraegeBereich } from "./components/SonstigeAntraegeBereich.jsx";
+export { default as MaSonstigeAntraege } from "./components/MaSonstigeAntraege.jsx";
+export { useSonstigeAntraege } from "./hooks.js";
+export { sonstigeAntraegeRepository, sonstigeBackend, seedeDemoSonstigeAntraege, SONSTIGE_KEY } from "./repository.js";
+export {
+  ANTRAG_TYP, ANTRAG_STATUS, typInfo, statusInfo,
+  zustaendigFuer, kannBearbeiten, antraegeFuer, antragFehler, antraegeVon, offeneAnzahl,
+  schichtStartIso, puenktlichkeit, puenktlichkeitInfo, schonEingecheckt,
+} from "./logic.js";

@@ -2000,4 +2000,57 @@ img,svg,canvas,video{max-width:100%;height:auto}
 [data-theme=dark] .kf-ber-z:hover td{background:#1B222D}
 [data-theme=dark] .kf-ber-z.on td{background:#26221A}
 
+/* ---- P5 : coin todo (calendrier, segments, organisation, messages) ---- */
+.td-seg{display:inline-flex;border:1px solid ${C.line};border-radius:10px;overflow:hidden}
+.td-seg button{background:#fff;border:none;padding:6px 12px;font-size:12px;font-weight:700;color:${C.slate};cursor:pointer}
+.td-seg button.on{background:${C.prim};color:#221A08}
+.td-cal{border:1px solid ${C.line};border-radius:14px;overflow:hidden;background:#fff}
+.td-cal-h{display:flex;align-items:center;justify-content:center;gap:14px;padding:8px;background:${C.shell};border-bottom:1px solid ${C.line}}
+.td-cal-h b{font-size:14px;min-width:150px;text-align:center;color:${C.body}}
+.td-cal-grid{display:grid;grid-template-columns:repeat(7,1fr)}
+.td-cal-wd{text-align:center;font-size:10.5px;font-weight:800;letter-spacing:.4px;color:${C.slate2};padding:6px 0;background:${C.shell};text-transform:uppercase}
+.td-cal-d{position:relative;min-height:52px;border:1px solid ${C.lineSoft};background:#fff;cursor:pointer;padding:4px 5px;text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.td-cal-d:hover{background:${C.shell}}
+.td-cal-d.aus{background:#FAFAF8;color:${C.slate2}}
+.td-cal-d.aus .td-cal-n{color:${C.slate2};opacity:.6}
+.td-cal-d.heute{outline:2px solid ${C.prim};outline-offset:-2px}
+.td-cal-d.sel{background:#E7EEF6}
+.td-cal-d.hat{border-left:3px solid ${C.blue}}
+.td-cal-d.krit{border-left:3px solid ${C.amber}}
+.td-cal-d.ueber{border-left:3px solid ${C.red}}
+.td-cal-n{font-size:12px;font-weight:700;color:${C.body}}
+.td-cal-b{align-self:flex-end;margin-top:auto;font-size:10px;font-weight:900;background:${C.prim};color:#221A08;border-radius:999px;min-width:17px;height:17px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.td-org{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#E7EEF6;border-radius:10px;padding:8px 10px;margin-top:2px}
+.td-org .inp{width:auto;flex:0 0 auto}
+.td-thread{margin-top:6px;border-top:1px dashed ${C.line};padding-top:7px;display:flex;flex-direction:column;gap:5px}
+.td-msg{font-size:12px;color:${C.body}}
+.td-msg-in{display:flex;gap:7px}
+.td-msg-in .inp{flex:1}
+[data-theme=dark] .td-cal,[data-theme=dark] .td-seg button,[data-theme=dark] .td-cal-d{background:#151B24;border-color:#232C39;color:#D8DFE9}
+[data-theme=dark] .td-cal-h,[data-theme=dark] .td-cal-wd{background:#1B222D;border-color:#28323F}
+[data-theme=dark] .td-cal-h b,[data-theme=dark] .td-cal-n{color:#D8DFE9}
+[data-theme=dark] .td-cal-d.aus{background:#12171F}
+[data-theme=dark] .td-cal-d:hover{background:#1B222D}
+[data-theme=dark] .td-cal-d.sel{background:#26221A}
+[data-theme=dark] .td-org{background:#1B222D}
+[data-theme=dark] .td-seg button.on{color:#221A08}
+
+/* ---- P5 : Notation & Stellungnahme ---- */
+.k2-strip.st-banner{background:${C.redSoft};border-top:1px solid #F0C9C9;border-bottom:1px solid #F0C9C9}
+.st-banner-b{font-size:12px;color:${C.red};line-height:1.4}
+.st-banner-b b{color:${C.red}}
+.st-verursacher{margin-top:8px;display:flex;flex-direction:column;gap:6px}
+.st-chips{display:flex;flex-wrap:wrap;gap:6px}
+.team-pill.on{background:${C.prim};color:#221A08;border-color:${C.prim}}
+[data-theme=dark] .k2-strip.st-banner{background:#2E1616;border-color:#5A2A2A}
+
+/* ---- P5 : Sonstige Anträge (Tausch/Vorschuss) & Check-in ---- */
+.sa-typ{display:inline-flex;gap:8px;margin-bottom:10px}
+.sa-typ button{background:#fff;border:1px solid ${C.line};border-radius:10px;padding:7px 13px;font-size:12.5px;font-weight:700;color:${C.slate};cursor:pointer}
+.sa-typ button.on{background:${C.prim};color:#221A08;border-color:${C.prim}}
+.checkin-btn{background:${C.green};color:#fff;border:none;border-radius:12px;padding:12px 16px;font-size:14px;font-weight:800;cursor:pointer;display:flex;align-items:center;gap:8px;width:100%;justify-content:center}
+.checkin-btn:disabled{opacity:.6;cursor:default}
+.checkin-ok{background:${C.greenSoft};color:${C.green};border-radius:12px;padding:11px 14px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:8px}
+[data-theme=dark] .sa-typ button{background:#151B24;border-color:#232C39;color:#D8DFE9}
+
 `;

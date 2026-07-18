@@ -1,0 +1,146 @@
+// ============================================================
+//  Repository Antraege (sonstige) — Tausch/Vorschuss + check-ins. Backend
+//  'kv' sur state:sonstige_antraege (mode démo = même code que la prod).
+//  Le check-in alimente la note : à chaque pointage on écrit l'écart au
+//  début de Schicht comme composante PÜNKTLICHKEIT (module notation) —
+//  dépendance à sens unique antraege → notation (pas de cycle).
+// ============================================================
+import { sGet, sSet, DEMO } from "../../lib/storage.js";
+import { queryClient } from "../../data/queryClient.js";
+import { clean } from "../../lib/format.js";
+import { antragFehler, puenktlichkeit } from "./logic.js";
+import { notationRepository } from "../notation/repository.js";
+
+export const SONSTIGE_KEY = "state:sonstige_antraege";
+
+export function sonstigeBackend() {
+  if (DEMO) return "kv";
+  try {
+    if (typeof localStorage !== "undefined" && localStorage.getItem("v2:read_from") === "tables")
+      return "tables";
+  } catch { /* localStorage indisponible */ }
+  return "kv";
+}
+
+const uid = () =>
+  (typeof crypto !== "undefined" && crypto.randomUUID)
+    ? crypto.randomUUID()
+    : "sa-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
+
+const LEER = { antraege: [], checkins: [] };
+const norm = (s) => ({ ...LEER, ...(s || {}) });
+const jetzt = () => new Date().toISOString();
+
+const kv = {
+  async uebersicht() {
+    const S = norm(await sGet(SONSTIGE_KEY, null));
+    return { antraege: S.antraege, checkins: S.checkins };
+  },
+
+  // ---------- Anträge ----------
+  /** Côté MA : déposer un Antrag (status beantragt). */
+  async antragStellen(a) {
+    const fehler = antragFehler(a);
+    if (fehler) throw new Error(fehler);
+    const S = norm(await sGet(SONSTIGE_KEY, null));
+    const neu = {
+      id: a.id || uid(), mitarbeiterId: a.mitarbeiterId || null,
+      name: clean(a.name) || null, typ: a.typ,
+      betrag: a.typ === "vorschuss" ? +a.betrag : null,
+      schichtRef: a.schichtRef || null, zielMitarbeiterId: a.zielMitarbeiterId || null,
+      grund: clean(a.grund) || null, status: "beantragt",
+      bearbeitetVon: null, bearbeitungNotiz: null,
+      createdAt: jetzt(), updatedAt: jetzt(),
+    };
+    await sSet(SONSTIGE_KEY, { ...S, antraege: [...S.antraege, neu] });
+    return neu;
+  },
+
+  /** Côté Dispo : traiter (genehmigt/abgelehnt + documentation). */
+  async antragBearbeiten({ id, status, notiz, bearbeitetVon }) {
+    const S = norm(await sGet(SONSTIGE_KEY, null));
+    const a = S.antraege.find((x) => x.id === id);
+    if (!a) throw new Error("Antrag nicht gefunden");
+    const neu = { ...a, status, bearbeitungNotiz: clean(notiz) || null,
+      bearbeitetVon: bearbeitetVon || null, updatedAt: jetzt() };
+    await sSet(SONSTIGE_KEY, { ...S, antraege: S.antraege.map((x) => x.id === id ? neu : x) });
+    return neu;
+  },
+
+  async antragLoeschen(id) {
+    const S = norm(await sGet(SONSTIGE_KEY, null));
+    await sSet(SONSTIGE_KEY, { ...S, antraege: S.antraege.filter((x) => x.id !== id) });
+    return { id };
+  },
+
+  // ---------- Check-ins ----------
+  /** MA « ich bin vor Ort » : am = maintenant (jamais antidaté, comme le
+   *  serveur) ; l'écart au début planifié alimente la note (Pünktlichkeit). */
+  async checkinBuchen({ zuweisungRef, mitarbeiterId, startIso, baustelle }) {
+    const S = norm(await sGet(SONSTIGE_KEY, null));
+    const am = jetzt();                                    // horodaté serveur-like
+    const p = startIso ? puenktlichkeit(am, startIso) : { minuten: 0, stufe: "puenktlich" };
+    const neu = {
+      id: uid(), zuweisungRef: zuweisungRef || null, mitarbeiterId: mitarbeiterId || null,
+      am, startIso: startIso || null, baustelle: clean(baustelle) || null,
+      minuten: p.minuten, stufe: p.stufe,
+    };
+    await sSet(SONSTIGE_KEY, { ...S, checkins: [...S.checkins, neu] });
+    // Alimente la composante Pünktlichkeit de la note objective (best-effort).
+    if (mitarbeiterId) {
+      try {
+        await notationRepository.puenktlichkeitBuchen({
+          mitarbeiterId, minutenVerspaetung: p.minuten, refId: neu.id,
+        });
+      } catch (e) { console.warn("[antraege] puenktlichkeit", e); }
+    }
+    return neu;
+  },
+};
+
+export const sonstigeAntraegeRepository = {
+  async uebersicht() { return kv.uebersicht(); },
+  async antragStellen(a) { return kv.antragStellen(a); },
+  async antragBearbeiten(a) { return kv.antragBearbeiten(a); },
+  async antragLoeschen(id) { return kv.antragLoeschen(id); },
+  async checkinBuchen(a) { return kv.checkinBuchen(a); },
+};
+
+// ============================================================
+//  Seed DÉMO — 1 Tausch (→ Einsatzleiter) + 1 Vorschuss (→ Lohn/GF), tous
+//  deux « beantragt », plus des check-ins (un pünktlich, un verspätet) qui
+//  ont déjà alimenté la note (voir seedeDemoNotation pour la Pünktlichkeit).
+// ============================================================
+export function seedeDemoSonstigeAntraege(mitarbeiter = [], week = null) {
+  const j = jetzt();
+  const vor = (t) => new Date(Date.now() - t * 86400000).toISOString();
+  const id = (n) => (mitarbeiter[n] && mitarbeiter[n].id) || null;
+  const nm = (n) => (mitarbeiter[n] && mitarbeiter[n].name) || null;
+  const franck = id(2) || "franck-nami";
+  const bertan = id(4) || "bertan-bogazkaya";
+  const teddy = id(1) || "teddy-noumsi";
+
+  const antraege = [
+    { id: "sa-tausch-demo", mitarbeiterId: franck, name: nm(2) || "Franck Nami",
+      typ: "tausch", betrag: null, schichtRef: null, zielMitarbeiterId: bertan,
+      grund: "Familientermin — Tausch mit Bertan gewünscht", status: "beantragt",
+      bearbeitetVon: null, bearbeitungNotiz: null, createdAt: vor(1), updatedAt: vor(1) },
+    { id: "sa-vorschuss-demo", mitarbeiterId: bertan, name: nm(4) || "Bertan Bogazkaya",
+      typ: "vorschuss", betrag: 300, schichtRef: null, zielMitarbeiterId: null,
+      grund: "Vorschuss auf den nächsten Lohn", status: "beantragt",
+      bearbeitetVon: null, bearbeitungNotiz: null, createdAt: vor(2), updatedAt: vor(2) },
+  ];
+
+  // Check-ins de démo (documentation) — la Pünktlichkeit est déjà reflétée
+  // dans les événements de note seedés par seedeDemoNotation.
+  const checkins = [
+    { id: "ci-1", zuweisungRef: "demo-z1", mitarbeiterId: id(0) || "daniel-hebinger",
+      am: j, startIso: j, baustelle: "100 SiPO", minuten: -4, stufe: "puenktlich" },
+    { id: "ci-2", zuweisungRef: "demo-z2", mitarbeiterId: teddy,
+      am: j, startIso: j, baustelle: "300 SAS", minuten: 18, stufe: "spaet" },
+  ];
+
+  sSet(SONSTIGE_KEY, { antraege, checkins });
+  void week;
+  try { queryClient.invalidateQueries({ queryKey: ["sonstige_antraege"] }); } catch { /* hors React */ }
+}

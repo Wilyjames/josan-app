@@ -62,6 +62,7 @@ const kv = {
       deadline: t.deadline || null,
       status: t.status || "offen",
       quelle: t.quelle || "selbst",
+      vorschlagKey: t.vorschlagKey || null,   // idempotence des Vorschläge auto repris
       zugewiesenVon: t.zugewiesenVon || null,
       organisationStatus: t.organisationStatus || null,
       organisationDeadline: t.organisationDeadline || null,
@@ -108,6 +109,21 @@ const kv = {
     const t = S.todos.find((x) => x.id === id);
     if (!t) throw new Error("Aufgabe nicht gefunden");
     const neu = { ...t, organisationStatus: "akzeptiert", updatedAt: jetzt() };
+    await sSet(KOORD_KEY, { ...S, todos: S.todos.map((x) => x.id === id ? neu : x) });
+    return neu;
+  },
+
+  /** Fil de messages d'une tâche (Wortlaut 18.07 : « le GF/Teamleiter …
+   *  peut envoyer des messages tout au long » ; le porteur répond). Chaque
+   *  entrée = { id, von, text, ts }. Utilisé par l'Überwachung ET le coin todo. */
+  async todoNachricht({ id, von, text }) {
+    const nachricht = clean(text);
+    if (!nachricht) throw new Error("Nachricht ist leer");
+    const S = norm(await sGet(KOORD_KEY, null));
+    const t = S.todos.find((x) => x.id === id);
+    if (!t) throw new Error("Aufgabe nicht gefunden");
+    const eintrag = { id: uid(), von: von || null, text: nachricht, ts: jetzt() };
+    const neu = { ...t, nachrichten: [...(t.nachrichten || []), eintrag], updatedAt: jetzt() };
     await sSet(KOORD_KEY, { ...S, todos: S.todos.map((x) => x.id === id ? neu : x) });
     return neu;
   },
@@ -188,6 +204,7 @@ export const koordinationRepository = {
   async todoStatus(a) { return kv.todoStatus(a); },
   async todoOrganisation(a) { return kv.todoOrganisation(a); },
   async todoOrganisationAkzeptieren(a) { return kv.todoOrganisationAkzeptieren(a); },
+  async todoNachricht(a) { return kv.todoNachricht(a); },
   async todoLoeschen(id) { return kv.todoLoeschen(id); },
   async zielSpeichern(a) { return kv.zielSpeichern(a); },
   async zielStatus(a) { return kv.zielStatus(a); },

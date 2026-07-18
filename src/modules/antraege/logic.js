@@ -1,0 +1,111 @@
+// ============================================================
+//  Logic Antraege (sonstige) — fonctions PURES (testées).
+//  P5 (§7 menus MA, table public.sonstige_antraege) : Tausch & Vorschuss.
+//    · Côté MA : demander (status 'beantragt').
+//    · Côté Dispo : traiter — Tausch → Einsatzleiter ; Vorschuss → Lohn/GF
+//      (genehmigt/abgelehnt, réutilise presence_status).
+//    · Check-in « ich bin vor Ort » (public.checkins) : l'écart au début de
+//      la Schicht alimente la composante PÜNKTLICHKEIT de la note (§2.6).
+// ============================================================
+import { clean } from "../../lib/format.js";
+
+export const ANTRAG_TYP = ["tausch", "vorschuss"];
+// Réutilise presence_status (comme la table) : beantragt → genehmigt/abgelehnt.
+export const ANTRAG_STATUS = ["beantragt", "genehmigt", "abgelehnt"];
+
+export function typInfo(typ) {
+  switch (typ) {
+    case "vorschuss": return { label: "Vorschuss", ic: "💶", farbe: "orange" };
+    case "tausch":
+    default:          return { label: "Schicht-Tausch", ic: "🔄", farbe: "blau" };
+  }
+}
+
+export function statusInfo(status) {
+  switch (status) {
+    case "genehmigt": return { label: "genehmigt", farbe: "gruen" };
+    case "abgelehnt": return { label: "abgelehnt", farbe: "rot" };
+    case "beantragt":
+    default:          return { label: "beantragt", farbe: "orange" };
+  }
+}
+
+/** Abteilung(en) compétente(s) pour un type (Wortlaut : Tausch→Einsatzleiter,
+ *  Vorschuss→Lohn/GF). master/teamleiter voient tout en plus. */
+export function zustaendigFuer(typ) {
+  return typ === "vorschuss" ? ["lohn", "chefin"] : ["einsatzleiter"];
+}
+
+/** Ce profil traite-t-il ce type d'Antrag ? */
+export function kannBearbeiten(drole, typ) {
+  if (drole === "master" || drole === "teamleiter" || drole === "chefin") return true;
+  return zustaendigFuer(typ).includes(drole);
+}
+
+/** Anträge visibles/à traiter pour un profil (filtrage par compétence). */
+export function antraegeFuer(antraege, drole) {
+  return (antraege || []).filter((a) => kannBearbeiten(drole, a.typ));
+}
+
+/** null = valide, sinon message d'erreur. */
+export function antragFehler(a) {
+  const x = a || {};
+  if (!ANTRAG_TYP.includes(x.typ)) return "Art wählen (Tausch/Vorschuss)";
+  if (x.typ === "vorschuss") {
+    const b = +x.betrag;
+    if (!x.betrag || Number.isNaN(b) || b <= 0) return "Betrag angeben";
+  }
+  if (x.typ === "tausch" && !clean(x.grund) && !x.schichtRef) return "Grund oder Schicht angeben";
+  return null;
+}
+
+/** Anträge d'un MA (les siens), plus récents d'abord. */
+export function antraegeVon(antraege, mitarbeiterId) {
+  return (antraege || [])
+    .filter((a) => a.mitarbeiterId === mitarbeiterId)
+    .sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")));
+}
+
+/** Compteur d'Anträge ouverts (badge Dispo). */
+export function offeneAnzahl(antraege, drole) {
+  return antraegeFuer(antraege, drole).filter((a) => a.status === "beantragt").length;
+}
+
+// ============================================================
+//  Check-in → Pünktlichkeit
+// ============================================================
+/** Construit l'ISO du début planifié d'une Schicht : jour (Date) + « HH:MM »
+ *  extrait de l'Uhrzeit « 07:00-15:00 ». null si incomplet. */
+export function schichtStartIso(tag, uhrzeit) {
+  if (!tag) return null;
+  const m = String(uhrzeit || "").match(/(\d{1,2}):(\d{2})/);
+  const d = new Date(tag);
+  if (Number.isNaN(d.getTime())) return null;
+  if (m) d.setHours(+m[1], +m[2], 0, 0);
+  else d.setHours(7, 0, 0, 0);
+  return d.toISOString();
+}
+
+/** Retard d'un check-in vs début planifié : { minuten, stufe }. minuten<0 =
+ *  en avance. stufe : puenktlich (≤5) / knapp (≤15) / spaet. */
+export function puenktlichkeit(checkinIso, startIso) {
+  const c = new Date(checkinIso), s = new Date(startIso);
+  if (Number.isNaN(c.getTime()) || Number.isNaN(s.getTime())) return { minuten: 0, stufe: "puenktlich" };
+  const minuten = Math.round((c.getTime() - s.getTime()) / 60000);
+  const stufe = minuten <= 5 ? "puenktlich" : minuten <= 15 ? "knapp" : "spaet";
+  return { minuten, stufe };
+}
+
+export function puenktlichkeitInfo(stufe) {
+  switch (stufe) {
+    case "spaet": return { label: "verspätet", farbe: "rot", ic: "🔴" };
+    case "knapp": return { label: "knapp", farbe: "orange", ic: "🟠" };
+    case "puenktlich":
+    default:      return { label: "pünktlich", farbe: "gruen", ic: "🟢" };
+  }
+}
+
+/** A-t-on déjà pointé pour cette Zuweisung/Schicht ? */
+export function schonEingecheckt(checkins, ref) {
+  return (checkins || []).some((c) => c.zuweisungRef === ref);
+}

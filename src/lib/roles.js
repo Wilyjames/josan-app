@@ -38,20 +38,20 @@ export const DISPO_ALLOW={
  // Berichte = rapports remontés par toutes les Abteilungen. La GF peut aussi
  // coordonner (koord/todosall/ziele/ueberwachung, Wortlaut 18.07 : « elle peut
  // aussi assigner des tâches à tout le monde … überwachen »). Admin = tout.
- master:["cockpit","gfcockpit","berichte","koord","todosall","ziele","ueberwachung","monat","finanzen","plan","quartal","bilanz","fuel","fzliste","fzzuord","fzwartung","fzereignis","fzfahrten","fzkosten","material","ln","wa","unbest","msgs","antr","lohn","lohnmonat","loehne","speicher","stamm","dokumente","schulungen","urlaubverw","kosten","medizinisch","konto","showroom"],
- chefin:["gfcockpit","berichte","cockpit","koord","todosall","ziele","ueberwachung","monat","finanzen","plan","quartal","bilanz","fuel","fzliste","fzzuord","fzwartung","fzereignis","fzfahrten","fzkosten","material","ln","wa","unbest","msgs","antr","lohn","lohnmonat","loehne","speicher","stamm","dokumente","schulungen","urlaubverw","kosten","medizinisch","konto","showroom"],
+ master:["cockpit","gfcockpit","berichte","koord","todosall","ziele","ueberwachung","monat","finanzen","plan","quartal","bilanz","fuel","fzliste","fzzuord","fzwartung","fzereignis","fzfahrten","fzkosten","material","ln","wa","unbest","msgs","antr","lohn","lohnmonat","loehne","speicher","stamm","dokumente","schulungen","urlaubverw","kosten","medizinisch","notation","santraege","todos","konto","showroom"],
+ chefin:["gfcockpit","berichte","cockpit","koord","todosall","ziele","ueberwachung","monat","finanzen","plan","quartal","bilanz","fuel","fzliste","fzzuord","fzwartung","fzereignis","fzfahrten","fzkosten","material","ln","wa","unbest","msgs","antr","lohn","lohnmonat","loehne","speicher","stamm","dokumente","schulungen","urlaubverw","kosten","medizinisch","notation","santraege","todos","konto","showroom"],
  // Décision 18.07 : le Teamleiter coordonne et überwacht TOUT (objectifs
  // jour/semaine, s'assure que tous les Anfragen sont répondus, tâches
  // bidirectionnelles avec la GF, escalades LN/Bestätigungen, canal Sakras,
  // Verlauf global). Niveau stats_voll (§3.4). Ses vues propres = koord
  // (Koordinations-Cockpit), todosall (Aufgaben aller Abteilungen + zuweisen),
  // ziele (Tages-/Wochenziele), ueberwachung (Fortschritt zugewiesener Aufgaben).
- teamleiter:["koord","todosall","ziele","ueberwachung","cockpit",...STATS_BASE,"finanzen","fuel","material","ln","wa","unbest","msgs","antr","konto","showroom"],
- einsatzleiter:["cockpit",...STATS_BASE,"wa","unbest","msgs","antr","konto","showroom"],
- statistiker:[...STATS_BASE,"finanzen","konto","showroom"],
+ teamleiter:["koord","todosall","ziele","ueberwachung","cockpit",...STATS_BASE,"finanzen","fuel","material","ln","wa","unbest","msgs","antr","notation","santraege","todos","konto","showroom"],
+ einsatzleiter:["cockpit",...STATS_BASE,"wa","unbest","msgs","antr","notation","santraege","todos","konto","showroom"],
+ statistiker:[...STATS_BASE,"finanzen","todos","konto","showroom"],
  // A4 : + le pack STATS_BASE (dont "plan" en LECTURE SEULE — PlanEdit gèle
  // toute mutation pour ce rôle, sauf la colonne « mit Auto » §3.2).
- kraftstoff:[...STATS_BASE,"fuel","msgs","konto","showroom"],
+ kraftstoff:[...STATS_BASE,"fuel","msgs","todos","konto","showroom"],
  // Fuhrpark = profil SÉPARÉ de Kraftstoff (Wortlaut 17.07 : « fuhrpark est
  // un profil à lui tout seul … ses menus doivent être ultra détaillés » ;
  // 18.07 : transfert net depuis Kraftstoff). SIX menus détaillés :
@@ -59,15 +59,15 @@ export const DISPO_ALLOW={
  // J-60/J-30 (fzwartung) · Ereignisse (fzereignis) · Fahrten je Fahrzeug
  // reconstituées (fzfahrten) · Kfz-Kosten → Statistiker/Verwaltung (fzkosten).
  // + Wochenplan (Lesen, colonne fahrzeug) & pack stats de base (§3.4).
- fuhrpark:[...STATS_BASE,"fzliste","fzzuord","fzwartung","fzereignis","fzfahrten","fzkosten","msgs","konto","showroom"],
+ fuhrpark:[...STATS_BASE,"fzliste","fzzuord","fzwartung","fzereignis","fzfahrten","fzkosten","msgs","todos","konto","showroom"],
  // Verwaltung (P5) : cinq menus DÉTAILLÉS — Dokumente/Scheine (pilote le blocage
  // planbar J-30/J-7), Ausbildung/Schulungen, Urlaub-Verwaltung (Übertrag 31.03),
  // Kosten (remontent au Statistiker P7), medizinische Unterlagen (accès loggé
  // DSGVO). + Stammdaten, Anträge (Urlaub/Krank), stats de base & Wochenplan.
- verwaltung:[...STATS_BASE,"dokumente","schulungen","urlaubverw","kosten","medizinisch","stamm","antr","msgs","konto","showroom"],
- lohn:[...STATS_BASE,"lohnmonat","lohn","loehne","msgs","konto","showroom"],
- material:[...STATS_BASE,"material","msgs","konto","showroom"],
- lnb:[...STATS_BASE,"ln","speicher","msgs","konto","showroom"]};
+ verwaltung:[...STATS_BASE,"dokumente","schulungen","urlaubverw","kosten","medizinisch","stamm","antr","santraege","msgs","todos","konto","showroom"],
+ lohn:[...STATS_BASE,"lohnmonat","lohn","loehne","santraege","msgs","todos","konto","showroom"],
+ material:[...STATS_BASE,"material","msgs","todos","konto","showroom"],
+ lnb:[...STATS_BASE,"ln","speicher","msgs","todos","konto","showroom"]};
 // Écriture du Wochenplan (PlanEdit) : qui peut MUTER la mosaïque entière.
 // Les autres profils qui voient "plan" le voient en LECTURE SEULE ; leurs
 // écritures spécifiques (mit Auto → kraftstoff ; Material → material ;
