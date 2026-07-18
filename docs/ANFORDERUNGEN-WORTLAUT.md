@@ -129,3 +129,5 @@ ADMINISTRATOR : accès à TOUT dans l'app et à TOUS les profils de n'importe qu
 [→ CORRECTION de N1 : les KRAFTSTOFFKOSTEN ne sont PLUS chez Materialwirtschaft — UNIQUEMENT dans le profil Kraftstoff (retirer la carte Kosten besonders Kraftstoff du dashboard Material si elle y a été ajoutée).
 → La BESTELLUNG des PSA / Kleidung / Warnwesten etc. relève de la VERWALTUNG (pas de Material). Material = matériel de chantier planifié par l'Einsatzleiter (statuts/Bestand/Radar) ; Verwaltung = commande & gestion des PSA/vêtements/EPI + leurs coûts.
 → On doit pouvoir ZUORDNEN un TANKBELEG à un Baustellenkasten DANS UN LEISTUNGSZEITRAUM donné (comme LN et Rechnung : Tankbeleg attribuable par période von→bis, pas seulement à une Baustelle isolée).]
+
+« le manuele zuordnung des rechnung n a pas de leistungszeitraum » [→ PRÉCISION : la Rechnung-Zuordnung a DEUX modes distincts. (1) MANUELLE = choisir un Rechnung + choisir UNE Baustelle, SANS Leistungszeitraum (attribution directe 1:1). (2) PAR LEISTUNGSZEITRAUM = choisir un Rechnung + saisir von→bis → tous les Baustellen de la période. Le Leistungszeitraum n'apparaît QUE dans le mode période, PAS dans le mode manuel.]
