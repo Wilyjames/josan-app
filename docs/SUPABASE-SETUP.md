@@ -23,7 +23,7 @@ But : brancher la vraie base Supabase pour que l'app v2 soit « online » avec d
 - Ajouter au `.env` avant le build de prod : `VITE_VAPID_PUBLIC_KEY` (push), et optionnel SharePoint (`VITE_MS_CLIENT_ID`, `VITE_MS_TENANT_ID`, `VITE_SHAREPOINT_FILE_URL`).
 - Déploiement : `npx wrangler login` (toi, navigateur) puis `npm run build && npx wrangler deploy`.
 
-### 3. Appliquer les migrations (20 fichiers) + seed
+### 3. Appliquer les migrations (23 fichiers) + seed
 Option A — Supabase CLI (recommandé) :
 ```
 npm i -g supabase        # ou npx supabase
@@ -38,6 +38,7 @@ Les migrations sont testées sur PGlite (Postgres) — ordre garanti. La baselin
 
 ### 4. Auth — claim de rôle (toi, dashboard)
 - Renseigner `profiles.rolle` pour chaque compte (mapping depuis l'ancien `drole`).
+- **Multi-profils (nouveau, migration `20260719000000_p8_profiles_droles.sql`)** : pour un compte qui porte PLUSIEURS rôles, remplir `profiles.droles` = tableau, ex. `{"einsatzleiter","lohn"}` (SQL : `update profiles set droles = '{einsatzleiter,lohn}' where email='…';`). Vide = mono-rôle (utilise `drole`). Après connexion, l'app affiche alors la page de choix du profil. Le client lit `droles` en best-effort — aucune régression si la colonne n'existe pas encore.
 - Custom Access Token Hook : copier `profiles.rolle` dans le claim JWT `user_role` (les RLS s'en servent). Auth → Hooks.
 - TTL access token 10 min ; révocation des refresh tokens sur `aktiv=false`/changement de rôle.
 

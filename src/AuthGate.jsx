@@ -60,7 +60,18 @@ export default function AuthGate() {
     if (!session) { setProfile(undefined); return; }
     let cancel = false;
     supabase.from("profiles").select("role,drole,mitarbeiter_id,email,aktiv").eq("id", session.user.id).maybeSingle()
-      .then(({ data, error }) => { if (!cancel) setProfile(error ? null : (data || null)); });
+      .then(async ({ data, error }) => {
+        if (cancel) return;
+        if (error || !data) { setProfile(null); return; }
+        // Multi-profils (18.07) : la colonne `droles` peut ne pas exister sur une
+        // base plus ancienne → lecture SÉPARÉE best-effort, ignorée en cas d'erreur.
+        let droles = null;
+        try {
+          const r = await supabase.from("profiles").select("droles").eq("id", session.user.id).maybeSingle();
+          if (!r.error && r.data && Array.isArray(r.data.droles) && r.data.droles.length) droles = r.data.droles;
+        } catch (_) { /* colonne absente : profil mono-rôle */ }
+        if (!cancel) setProfile(droles ? { ...data, droles } : data);
+      });
     return () => { cancel = true; };
   }, [session]);
 
