@@ -93,13 +93,15 @@ export function droleListe(account) {
   return out.length ? out : ["master"];
 }
 
-// Écriture du Wochenplan (PlanEdit) : qui peut MUTER la mosaïque entière.
-// Les autres profils qui voient "plan" le voient en LECTURE SEULE ; leurs
-// écritures spécifiques (mit Auto → kraftstoff ; Material → material ;
-// LN/RE → lnb) passent par leur propre vue ou une colonne dédiée.
-// P5 : teamleiter/verwaltung/fuhrpark hériteront de STATS_BASE + leurs vues
-// propres ; l'admin/GF pourra rouvrir l'écriture du plan (plan_spalten_rechte).
-export const DISPO_PLAN_SCHREIBT=["master","chefin","einsatzleiter"];
+// Écriture du Wochenplan / Einsatztabelle (PlanEdit) : qui peut MUTER la
+// mosaïque entière. Décision 19.07 (Wortlaut) : « seul le Einsatzplaner, le
+// Teamleiter, le Geschäftsführer et l'Administrator peuvent planifier dans la
+// Einsatztabelle ; le reste ne peut que lire sans bearbeiten ». → einsatzleiter
+// + teamleiter + chefin (GF) + master (Admin). Tous les autres profils qui
+// voient "plan" (STATS_BASE) le voient en LECTURE SEULE ; leurs écritures
+// spécifiques (mit Auto → kraftstoff ; Material → material ; LN/RE → lnb)
+// passent par leur propre vue ou une colonne dédiée.
+export const DISPO_PLAN_SCHREIBT=["master","chefin","teamleiter","einsatzleiter"];
 export const BILANZ_SECS={
  master:["01","02","03","04","05","06","07","08","09"],
  chefin:["01","02","03","04","05","06","07","08","09"],
