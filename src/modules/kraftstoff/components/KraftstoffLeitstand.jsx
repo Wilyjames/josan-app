@@ -1,10 +1,13 @@
 // ============================================================
 //  KraftstoffLeitstand — écran du GESTIONNAIRE Kraftstoff (P3
-//  étape 3, PLAN-V2 §4.3 profil Kraftstoff) : trois volets —
+//  étape 3, PLAN-V2 §4.3 profil Kraftstoff) : quatre volets —
 //  ① Anfragen (Freigabe vorschlag→freigegeben, notiz/grund Pflicht)
 //  ② Transaktionen & Belege (relance, Prüfung OCR, saldi, chat)
-//  ③ Bericht (Baustellen vs Besonderheiten, Tag/Woche/Monat/Jahr).
+//  ③ Zuordnung (Tankbelege → Baustelle : manuel/auto/pauschal — Wortlaut 18.07)
+//  ④ Bericht (Baustellen vs Besonderheiten, Tag/Woche/Monat/Jahr).
 //  S'affiche EN PLUS du tableau Kraftstoff v1 (state:fuelwk intact).
+//  Le volet Zuordnung n'apparaît que si le legacy fournit kaesten + actions
+//  (câblées au repository partagé state:tankbelegzuordnung).
 // ============================================================
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
@@ -12,15 +15,23 @@ import { useLeitstand, useFahrzeuge } from "../hooks.js";
 import LeitstandAnfragen from "./LeitstandAnfragen.jsx";
 import LeitstandBelege from "./LeitstandBelege.jsx";
 import LeitstandBericht from "./LeitstandBericht.jsx";
+import LeitstandZuordnung from "./LeitstandZuordnung.jsx";
+import { tankbelegeLeitstand } from "../logic.js";
 
-export default function KraftstoffLeitstand({ wer, toast }) {
+export default function KraftstoffLeitstand({ wer, toast, kaesten, zuordnung, onZuordnen, onAufheben }) {
   const lt = useLeitstand({ bearbeiter: wer || "Kraftstoff" });
   const { fahrzeuge } = useFahrzeuge();
   const [seg, setSeg] = useState("anfragen");
 
+  const kannZuordnen = !!(onZuordnen && onAufheben);
   const offen = lt.anfragen.filter((a) => a.status === "eingereicht").length;
   const zuPruefen = lt.anfragen.filter((a) => a.beleg && a.beleg.status === "eingereicht").length;
   const fehlt = lt.anfragen.filter((a) => a.beleg && a.beleg.status === "fehlt").length;
+  // Badge Zuordnung : Tankbelege qui attendent une décision (offen ou auto-Vorschlag).
+  const offeneZuordnung = kannZuordnen
+    ? tankbelegeLeitstand({ anfragen: lt.anfragen, zuordnung: zuordnung || {}, kaesten: kaesten || [] })
+        .filter((t) => t.status === "offen" || t.status === "auto").length
+    : 0;
 
   return (
     <div className="kf-lt">
@@ -29,11 +40,17 @@ export default function KraftstoffLeitstand({ wer, toast }) {
           onClick={() => setSeg("anfragen")}>⛽ {tt("Anfragen")}{offen > 0 && <i className="seg-badge">{offen}</i>}</button>
         <button className={seg === "belege" ? "on" : ""} role="tab" aria-selected={seg === "belege"}
           onClick={() => setSeg("belege")}>🧾 {tt("Belege & Konten")}{(zuPruefen + fehlt) > 0 && <i className="seg-badge">{zuPruefen + fehlt}</i>}</button>
+        {kannZuordnen &&
+          <button className={seg === "zuordnung" ? "on" : ""} role="tab" aria-selected={seg === "zuordnung"}
+            onClick={() => setSeg("zuordnung")}>🛠 {tt("Zuordnung")}{offeneZuordnung > 0 && <i className="seg-badge">{offeneZuordnung}</i>}</button>}
         <button className={seg === "bericht" ? "on" : ""} role="tab" aria-selected={seg === "bericht"}
           onClick={() => setSeg("bericht")}>Σ {tt("Bericht")}</button>
       </div>
       {seg === "anfragen" && <LeitstandAnfragen lt={lt} fahrzeuge={fahrzeuge} toast={toast} />}
       {seg === "belege" && <LeitstandBelege lt={lt} wer={wer} toast={toast} />}
+      {seg === "zuordnung" && kannZuordnen &&
+        <LeitstandZuordnung lt={lt} kaesten={kaesten || []} zuordnung={zuordnung || {}}
+          onZuordnen={onZuordnen} onAufheben={onAufheben} toast={toast} />}
       {seg === "bericht" && <LeitstandBericht lt={lt} />}
     </div>
   );

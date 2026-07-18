@@ -25,7 +25,7 @@ import { stornoNotifikationen, materialGeplantNotif, istStornoStatus } from "../
 import { sicheresZiel } from "../modules/notifications/logic.js";
 import { useBestaetigung, useUnbestaetigt, SchichtBestaetigung, GanzeWocheLeiste, UnbestaetigtBoard, seedeDemoBestaetigung, bestaetigungRepository } from "../modules/bestaetigung/index.js";
 import { rueckRepository } from "../modules/bestaetigung/repository.js";
-import { KraftstoffBereich, KraftstoffLeitstand, MitAutoRecap, useLeitstand, useLeitstandBadge, seedeDemoKraftstoff, wocheDynamisch, besondereFahrten, schichtTag, FUELREQ_KEY, kraftstoffProBaustelle } from "../modules/kraftstoff/index.js";
+import { KraftstoffBereich, KraftstoffLeitstand, MitAutoRecap, useLeitstand, useLeitstandBadge, seedeDemoKraftstoff, wocheDynamisch, besondereFahrten, schichtTag, FUELREQ_KEY, kraftstoffProBaustelle, baustellenkaesten, pauschalKraftstoff } from "../modules/kraftstoff/index.js";
 import { SakraLnBereich, LnManagementView, seedeDemoLn, seedeDemoLnManagement, seedeDemoSakraKanal, istSakra, tankbelegDateien, lnManagementRepository, TANKBELEG_ZUORDNUNG_QK } from "../modules/ln/index.js";
 import { FuhrparkBereich } from "../modules/fuhrpark/index.js";
 import { parseWorkbook, exportWorkbook, parseRegister, exportBaukastenExcel } from "../lib/excel.js";
@@ -1189,6 +1189,11 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   const fuelreq=fuelreqQ.data||null;
   const tbZuordnung=tbZuordnungQ.data||{};
   const tankbelegeAlle=useMemo(()=>tankbelegDateien(fuelreq,data.stammdaten,tbZuordnung),[fuelreq,data.stammdaten,tbZuordnung]);
+  // Wortlaut 18.07 §111 : les Tankbelege des Besondere Fahrten non rattachables
+  // sont PAUSCHALISÉS — leur coût est réparti à parts égales sur TOUS les
+  // Baustellenkästen. La part par chantier s'ajoute au coût carburant du Kasten.
+  const kaestenAlle=useMemo(()=>baustellenkaesten(data.weeks),[data.weeks]);
+  const pauschal=useMemo(()=>pauschalKraftstoff(fuelreq,{kaesten:kaestenAlle,tankbelegZuordnung:tbZuordnung}),[fuelreq,kaestenAlle,tbZuordnung]);
   // A4 : TOUS les profils Dispo voient le Wochenplan (Wortlaut §8/§21), mais
   // l'ÉCRITURE de la mosaïque reste réservée à einsatzleiter/master/chefin
   // (DISPO_PLAN_SCHREIBT). Les autres = LECTURE SEULE. Exception §3.2 : le
@@ -1394,7 +1399,8 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         const kf=kraftstoffProBaustelle(fuelreq,{namen:[title,b.addr],anrs,weekTag:week.tag,bi,
           tankbelegZuordnung:tbZuordnung,verbrauch:+(data.stammdaten&&data.stammdaten.verbrauch)||null});
         const tbs=tankbelegeAlle.filter(t=>t.baustelleKey===kastenKey);
-        const leer=!kf.anfragen.length&&!tbs.length;
+        const pauschalAnteil=pauschal.proBaustelle||0;
+        const leer=!kf.anfragen.length&&!tbs.length&&!(pauschalAnteil>0);
         return(<div className="k2-fuel">
           <div className="k2-subh">⛽ <span>{tt("Kraftstoff & Tankbelege")}</span></div>
           {leer
@@ -1406,6 +1412,11 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                 {kf.hatLiter&&<><span className="k2-fuelsum-sep">·</span><b>{kf.liter.toFixed(1)} L</b></>}
                 <span className="k2-fuelsum-sep">·</span><b>{euro(kf.betrag)}</b>
                 <em className="fns">{kf.anfragen.length} {kf.anfragen.length===1?tt("genehmigte Fahrt"):tt("genehmigte Fahrten")}</em>
+              </div>}
+              {pauschalAnteil>0&&<div className="k2-fuelsum" title={tt("Anteil der pauschalisierten Besondere-Fahrten-Tankbelege (auf alle Baustellen verteilt)")}>
+                <span className="k2-fuelsum-l">Σ {tt("Pauschal (Besondere Fahrten)")}</span>
+                <b>{euro(pauschalAnteil)}</b>
+                <em className="fns">{tt("Anteil auf")} {pauschal.anzahlBaustellen} {tt("Baustellen")}</em>
               </div>}
               {!!tbs.length&&<ul className="k2-tblist">
                 {tbs.map(t=>(<li key={t.belegId}>
@@ -2338,8 +2349,27 @@ function KraftstoffFuelView(props){
   // Freigabe → la Wochen-Tabelle s'actualise sans recharger).
   const lt=useLeitstand({enabled:kann});
   const[seg,setSeg]=useState(kann?"leitstand":"v1");
+  // Wortlaut 18.07 §111 : le Kraftstoff-Manager zuordnet les Tankbelege à une
+  // Baustelle DANS SON Leitstand (manuel/auto/pauschal). Cibles = Baustellenkästen
+  // de toutes les semaines ; la Zuordnung persiste dans le sidecar PARTAGÉ
+  // state:tankbelegzuordnung (même repository que le LN-Management, une seule source).
+  const tbZuordnungQ=useQuery({queryKey:TANKBELEG_ZUORDNUNG_QK,queryFn:()=>lnManagementRepository.tankbelegZuordnungList(),enabled:kann});
+  const weeksAlle=props.data&&props.data.weeks;
+  const kaesten=useMemo(()=>baustellenkaesten(weeksAlle),[weeksAlle]);
   if(!kann)return<KraftstoffView {...props}/>;
   const wer=(dispoProfiles&&account&&(dispoProfiles[emLow(account.email)]||{}).name)||tt(DROLE_LABEL[drole]||"Kraftstoff");
+  const tbZuordnen=async(belegId,baustelleKey,baustelle,note)=>{
+    await lnManagementRepository.tankbelegZuordnen({belegId,baustelleKey,baustelle,note,akteur:wer});
+    tbZuordnungQ.refetch();
+    queryClient.invalidateQueries({queryKey:["kraftstoff"]});
+    queryClient.invalidateQueries({queryKey:["ln","fuelreq"]});
+  };
+  const tbAufheben=async(belegId,baustelle)=>{
+    await lnManagementRepository.tankbelegAufheben({belegId,baustelle,akteur:wer});
+    tbZuordnungQ.refetch();
+    queryClient.invalidateQueries({queryKey:["kraftstoff"]});
+    queryClient.invalidateQueries({queryKey:["ln","fuelreq"]});
+  };
   return(<div>
     <div className="seg2 wide no-print">
       <button className={seg==="leitstand"?"on":""} onClick={()=>setSeg("leitstand")}>⛽ {tt("Leitstand (Anfragen & Belege)")}</button>
@@ -2348,7 +2378,8 @@ function KraftstoffFuelView(props){
       <button className={seg==="fuhrpark"?"on":""} onClick={()=>setSeg("fuhrpark")}>🚙 {tt("Fuhrpark")}</button>
       <button className={seg==="v1"?"on":""} onClick={()=>setSeg("v1")}>📊 {tt("Auswertung (Wochen-Tabelle)")}</button>
     </div>
-    {seg==="leitstand"&&<KraftstoffLeitstand wer={wer} toast={props.toast}/>}
+    {seg==="leitstand"&&<KraftstoffLeitstand wer={wer} toast={props.toast}
+      kaesten={kaesten} zuordnung={tbZuordnungQ.data||{}} onZuordnen={tbZuordnen} onAufheben={tbAufheben}/>}
     {seg==="fuhrpark"&&<FuhrparkBereich mitarbeiter={props.data.stammdaten.mitarbeiter} toast={props.toast}/>}
     {seg==="v1"&&<KraftstoffView {...props} anfragen={lt.anfragen}/>}
   </div>);

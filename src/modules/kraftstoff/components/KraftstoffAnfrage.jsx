@@ -214,7 +214,10 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig }) {
         </div>
       )}
 
-      {/* ---- ② Startadresse ---- */}
+      {/* ---- ② Startadresse — commune à Schicht ET Besonderheit (Wortlaut 18.07
+             §118 : « meme dans le anfrage … pour les besonderheit le mitarbeiter
+             doit pouvoir mettre son start adresse ») : cette étape s'affiche pour
+             les deux types, le champ est donc toujours disponible. ---- */}
       {schritt === 2 && (
         <div className="kfs-body">
           <div className="kfs-t">{tt("Von wo startest du?")}</div>
@@ -226,7 +229,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig }) {
             <button className="linkbtn mt" onClick={() => patch({ startAdresse: me.start })}>
               ↩ {tt("Adresse aus dem Profil übernehmen")}
             </button>}
-          <div className="hint">{tt("Vorausgefüllt aus deinem Profil — für diese Fahrt anpassbar.")}</div>
+          <div className="hint">{tt("Vorausgefüllt aus deinem Profil — für diese Fahrt anpassbar. Gilt für Schicht- UND Besonderheits-Fahrten.")}</div>
         </div>
       )}
 
@@ -266,13 +269,17 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig }) {
               </button>
             ))}
           </div>
+          {/* Wortlaut 18.07 §120 (« il doit choisir aussi librement sa voiture …
+             alternativement ») : le MA choisit LIBREMENT son véhicule — celui qui
+             lui est zugeordnet (⭐) OU n'importe quel autre du Fuhrpark (Auto/Bus).
+             La liste montre TOUS les véhicules du type choisi, aucun n'est imposé. */}
           {(() => {
             const passend = fahrzeuge.filter((f) => (f.typ || "auto") === entwurf.fahrzeugTyp);
             if (!passend.length)
               return <div className="hint">{tt("Kein Fahrzeug im Fuhrpark hinterlegt — der Typ genügt.")}</div>;
             return (
               <div className="kfs-list">
-                <label className="lbl">{tt("Fahrzeug aus dem Fuhrpark")}</label>
+                <label className="lbl">{tt("Fahrzeug frei wählen")}</label>
                 {passend.map((f) => (
                   <button key={f.id} className={"kfs-schicht" + (entwurf.fahrzeugId === f.id ? " on" : "")}
                     onClick={() => patch({ fahrzeugId: entwurf.fahrzeugId === f.id ? null : f.id })}>
@@ -286,6 +293,8 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig }) {
                     {entwurf.fahrzeugId === f.id && <span className="kfs-check">✓</span>}
                   </button>
                 ))}
+                {meinFahrzeug &&
+                  <div className="hint">{tt("⭐ ist dein zugeordnetes Fahrzeug — du kannst aber frei ein anderes wählen (Auto oder Bus).")}</div>}
               </div>
             );
           })()}

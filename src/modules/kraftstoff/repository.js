@@ -20,15 +20,18 @@
 //  seedeDemoKraftstoff() : 3 Anfragen (eingereicht / angenommen /
 //  abgelehnt), 1 transaction au Beleg manquant, saldo −12,40 €.
 // ============================================================
-import { sGet, sSet, DEMO } from "../../lib/storage.js";
+import { sGet, sSet, DEMO, MEM } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
 import { packWeek } from "../../lib/woche.js";
 import { clean, euro } from "../../lib/format.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { fuhrparkRepository, seedeDemoFuhrpark, FUHRPARK_KEY } from "../fuhrpark/repository.js";
-import { rund2, belegDifferenz, saldoAus } from "./logic.js";
+import { rund2, belegDifferenz, saldoAus, baustellenkaesten } from "./logic.js";
 
 export const FUELREQ_KEY = "state:fuelreq";    // sidecar v2 (jamais state:fuelwk)
+// Sidecar PARTAGÉ Tankbeleg → Baustellenkasten (défini aussi côté LN-Management —
+// littéral pour garder le module kraftstoff découplé du module ln). Wortlaut 18.07.
+const TB_ZUORDNUNG_KEY = "state:tankbelegzuordnung";
 export { FUHRPARK_KEY };                       // Fuhrpark (module fuhrpark, P3)
 
 export function kraftstoffBackend() {
@@ -597,10 +600,74 @@ export function seedeDemoKraftstoff(weeks, jetzt = new Date()) {
     belegBetrag: 32.5, betragGesendet: 30, ocrBetrag: 23.5, ocrStatus: "vorschlag",
     status: "eingereicht", erinnerungsStufe: 1, createdAt: vor(6), verbuchtDifferenz: 0 };
 
+  // ---- Wortlaut 18.07 §111 : 4 Tankbelege pour la ZUORDNUNG du KRAFTSTOFF-Manager
+  //  (abgeschlossen → hors file de Prüfung) illustrant les 4 statuts de rattachement :
+  //  (1) AUTO — Schicht (Mitarbeiter mit Auto) rattaché via schichtId à la Baustelle ;
+  //  (2) MANUELL — Schicht confirmé/attribué manuellement au Baustellenkasten ;
+  //  (3) PAUSCHAL — Besondere Fahrt non rattachable → Kosten sur toutes les Baustellen ;
+  //  (4) BESONDERE MANUELL — Besondere Fahrt manuellement zugeordnet (Override).
+  sSet("file:kfd-demo-za", { name: "tankbeleg_karlsruhe.png", type: "image/png", data: DEMO_PNG });
+  const aZa = { id: "kfa-demo-za", maId: "bertan-bogazkaya", name: "Bertan Bogazkaya",
+    schichtId: woche ? woche.tag + "_2_0_1" : null,
+    schichtInfo: woche ? { baustelle: "Karlsruhe Gbf", tagLabel: "Montag", uhrzeit: "06:00-15:00" } : null,
+    besonderheit: !woche, besonderheitGrund: woche ? null : "Fahrt Karlsruhe (Demo)",
+    fahrzeugId: null, fahrzeugTyp: "auto",
+    startAdresse: "Jahnstraße 2, Kirrweiler", zielAdresse: "Güterbahnhof Karlsruhe", hinRueck: true, umwege: [],
+    kmEinfach: 41.5, kmBerechnet: 83, betragVorschlag: 13.28, betragFreigegeben: 13,
+    status: "abgeschlossen", bearbeitungNotiz: "Fahrt zur Schicht — freigegeben (Demo)",
+    createdAt: vor(30), clientRequestId: "demo-kf-za" };
+  const txZa = { id: "kft-demo-za", anfrageId: aZa.id, betrag: 13, gesendetAm: vor(29) };
+  const belZa = { id: "kfb-demo-za", transaktionId: txZa.id, dateiId: "kfd-demo-za",
+    belegBetrag: 13.4, betragGesendet: 13, ocrBetrag: 13.4, ocrStatus: "uebernommen",
+    status: "geprueft", erinnerungsStufe: 1, createdAt: vor(28), geprueftAm: vor(27), verbuchtDifferenz: 0 };
+
+  sSet("file:kfd-demo-zm", { name: "tankbeleg_mannheim.png", type: "image/png", data: DEMO_PNG });
+  const aZm = { id: "kfa-demo-zm", maId: "mesut-akbas", name: "Mesut Akbas",
+    schichtId: woche ? woche.tag + "_1_1_1" : null,
+    schichtInfo: woche ? { baustelle: "Mannheim Rbf", tagLabel: "Dienstag", uhrzeit: "06:00-16:00" } : null,
+    besonderheit: !woche, besonderheitGrund: woche ? null : "Fahrt Mannheim (Demo)",
+    fahrzeugId: null, fahrzeugTyp: "auto",
+    startAdresse: "Heidelberger Str. 15, Rodgau", zielAdresse: "Mannheim Hauptbahnhof", hinRueck: true, umwege: [],
+    kmEinfach: 62.3, kmBerechnet: 124.6, betragVorschlag: 19.94, betragFreigegeben: 20,
+    status: "abgeschlossen", bearbeitungNotiz: "Fahrt zur Schicht — freigegeben (Demo)",
+    createdAt: vor(34), clientRequestId: "demo-kf-zm" };
+  const txZm = { id: "kft-demo-zm", anfrageId: aZm.id, betrag: 20, gesendetAm: vor(33) };
+  const belZm = { id: "kfb-demo-zm", transaktionId: txZm.id, dateiId: "kfd-demo-zm",
+    belegBetrag: 20.1, betragGesendet: 20, ocrBetrag: 20.1, ocrStatus: "uebernommen",
+    status: "geprueft", erinnerungsStufe: 1, createdAt: vor(32), geprueftAm: vor(31), verbuchtDifferenz: 0 };
+
+  sSet("file:kfd-demo-zp", { name: "tankbeleg_sammel.png", type: "image/png", data: DEMO_PNG });
+  const aZp = { id: "kfa-demo-zp", maId: "teddy-noumsi", name: "Teddy Noumsi",
+    schichtId: null, schichtInfo: null, besonderheit: true,
+    besonderheitGrund: "Sammel-Betankung mehrerer Fahrzeuge am Autohof",
+    fahrzeugId: "fz-crafter", fahrzeugTyp: "bus",
+    startAdresse: "Langgasse 27, Messel", zielAdresse: "Autohof A6 Kirchheim", hinRueck: false, umwege: [],
+    kmEinfach: 22.4, kmBerechnet: 22.4, betragVorschlag: 41.6, betragFreigegeben: 42,
+    status: "abgeschlossen", bearbeitungNotiz: "Sammel-Betankung — freigegeben (Demo)",
+    createdAt: vor(40), clientRequestId: "demo-kf-zp" };
+  const txZp = { id: "kft-demo-zp", anfrageId: aZp.id, betrag: 42, gesendetAm: vor(39) };
+  const belZp = { id: "kfb-demo-zp", transaktionId: txZp.id, dateiId: "kfd-demo-zp",
+    belegBetrag: 42, betragGesendet: 42, ocrBetrag: 42, ocrStatus: "uebernommen",
+    status: "geprueft", erinnerungsStufe: 1, createdAt: vor(38), geprueftAm: vor(37), verbuchtDifferenz: 0 };
+
+  sSet("file:kfd-demo-zb", { name: "tankbeleg_material.png", type: "image/png", data: DEMO_PNG });
+  const aZb = { id: "kfa-demo-zb", maId: "franck-nami", name: "Franck Nami",
+    schichtId: null, schichtInfo: null, besonderheit: true,
+    besonderheitGrund: "Material vom Zentrallager zu mehreren Baustellen",
+    fahrzeugId: "fz-corsa", fahrzeugTyp: "auto",
+    startAdresse: "Pfungstädter Str. 23, Griesheim", zielAdresse: "Zentrallager Rodgau", hinRueck: true, umwege: [],
+    kmEinfach: 18.2, kmBerechnet: 36.4, betragVorschlag: 11.65, betragFreigegeben: 12,
+    status: "abgeschlossen", bearbeitungNotiz: "Materialfahrt — freigegeben (Demo)",
+    createdAt: vor(44), clientRequestId: "demo-kf-zb" };
+  const txZb = { id: "kft-demo-zb", anfrageId: aZb.id, betrag: 12, gesendetAm: vor(43) };
+  const belZb = { id: "kfb-demo-zb", transaktionId: txZb.id, dateiId: "kfd-demo-zb",
+    belegBetrag: 12.3, betragGesendet: 12, ocrBetrag: 12.3, ocrStatus: "uebernommen",
+    status: "geprueft", erinnerungsStufe: 1, createdAt: vor(42), geprueftAm: vor(41), verbuchtDifferenz: 0 };
+
   sSet(FUELREQ_KEY, {
-    anfragen: [a1, a2, a3, a4, a5, a6],
-    transaktionen: [tx, tx6],
-    belege: [beleg, beleg6],
+    anfragen: [a1, a2, a3, a4, a5, a6, aZa, aZm, aZp, aZb],
+    transaktionen: [tx, tx6, txZa, txZm, txZp, txZb],
+    belege: [beleg, beleg6, belZa, belZm, belZp, belZb],
     bewegungen: [bewegung],
     konten: { [maId]: { aufrechnungFreigeschaltet: false } },
     chats: [
@@ -613,7 +680,26 @@ export function seedeDemoKraftstoff(weeks, jetzt = new Date()) {
     ],
   });
 
+  // Zuordnung manuelle démo (Wortlaut 18.07) : belZm = Schicht confirmé au Kasten,
+  // belZb = Besondere Fahrt manuellement zugeordnet (Override). Écrite SYNCHRONE dans
+  // le sidecar PARTAGÉ state:tankbelegzuordnung AVANT le seed LN — qui merge le sien
+  // (kfb-demo-6/kfb-demo-ln7) sans écraser celui-ci (sSet écrit MEM immédiatement).
+  if (woche) {
+    const kaesten0 = baustellenkaesten(weeks);
+    const kastenTitel = (key) => (kaesten0.find((k) => k.key === key) || {}).title || "";
+    const nun = new Date().toISOString();
+    const mannheimKey = `${woche.tag}|1`, klKey = `${woche.tag}|0`;
+    sSet(TB_ZUORDNUNG_KEY, {
+      ...(MEM[TB_ZUORDNUNG_KEY] || {}),
+      [belZm.id]: { baustelleKey: mannheimKey, baustelle: kastenTitel(mannheimKey) || "Mannheim Rbf",
+        note: "Manuell dem Chantier zugeordnet (Kraftstoff-Manager).", von: "Kraftstoff-Manager", ts: nun },
+      [belZb.id]: { baustelleKey: klKey, baustelle: kastenTitel(klKey) || "Kaiserslautern Hbf",
+        note: "Besondere Fahrt — Diesel überwiegend für dieses Chantier (manuell).", von: "Kraftstoff-Manager", ts: nun },
+    });
+  }
+
   try {
     queryClient.invalidateQueries({ queryKey: ["kraftstoff"] });
+    queryClient.invalidateQueries({ queryKey: ["ln", "tankbelegzuordnung"] });
   } catch { /* hors React */ }
 }

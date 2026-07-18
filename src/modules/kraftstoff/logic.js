@@ -527,3 +527,145 @@ export function kraftstoffProBaustelle(fuelreq, {
     hatLiter: hatEchtLiter || (verbrauch > 0 && kmZ > 0),
   };
 }
+
+// ============================================================
+//  Wortlaut 18.07 (§111) — ZUORDNUNG des Tankbelege à une Baustelle PAR LE
+//  KRAFTSTOFF-MANAGER (dans son Leitstand, plus seulement le LN-Manager) :
+//    (a) MANUELLE — le Manager choisit la Baustelle ;
+//    (b) AUTOMATIQUE — via la conso des « Mitarbeiter mit Auto » de chaque
+//        Schicht : le trajet genehmigt du MA (schichtId → Baustelle du bloc,
+//        ou zielAdresse/Baustelle du trajet) rattache le Tankbeleg au chantier.
+//  Les Tankbelege des BESONDERE FAHRTEN non rattachables → pauschalisiert
+//  (Kosten répartis sur TOUTES les Baustellen). Un Tankbeleg de Besondere
+//  Fahrt reste manuellement zuordenbar (override).
+//  La Zuordnung persiste dans le MÊME sidecar `state:tankbelegzuordnung`
+//  (belegId → { baustelleKey `${weekTag}|${bi}`, baustelle, note }) que le
+//  LN-Management et le Baustellenkasten — une seule source partagée.
+// ============================================================
+
+/** Baustellenkästen (cibles de Zuordnung) de plusieurs semaines. Même clé
+ *  `${week.tag}|${bi}` que le Baustellenkasten legacy et le LN-Management, pour
+ *  que Kraftstoff, LN et le dossier chantier partagent EXACTEMENT la même cible.
+ *  Fonction pure — n'importe pas le module ln (découplage). */
+export function baustellenkaesten(weeks) {
+  const out = [];
+  for (const week of weeks || []) {
+    if (!week || !week.blocks) continue;
+    week.blocks.forEach((b, bi) => {
+      let hat = false;
+      for (let d = 0; d < 7; d++) {
+        const D = (b.days && b.days[d]) || {};
+        if (D.uhrzeit || D.kunde || D.anr) { hat = true; break; }
+      }
+      if (!hat) return;
+      out.push({
+        key: `${week.tag}|${bi}`, weekTag: week.tag, bi,
+        title: (b.titles && b.titles.find(Boolean)) || ("Baustelle " + (bi + 1)),
+        addr: b.addr || "",
+      });
+    });
+  }
+  return out;
+}
+
+/** bi extrait de la clé `${weekTag}|${bi}` (weekTag peut contenir des tirets). */
+function kastenBi(key) {
+  const i = String(key || "").lastIndexOf("|");
+  return i < 0 ? null : { weekTag: String(key).slice(0, i), bi: String(key).slice(i + 1) };
+}
+
+/** Une Anfrage matche-t-elle un Kasten par le NOM (titre ou adresse) ? Miroir du
+ *  canal 2 de kraftstoffProBaustelle (namen = [title, addr]). */
+function kastenNameMatch(a, k) {
+  const namen = [normName(k.title), normName(k.addr)].filter(Boolean);
+  if (!namen.length) return false;
+  const kandidaten = [normName(a.zielAdresse), normName(a.schichtInfo && a.schichtInfo.baustelle)].filter(Boolean);
+  return kandidaten.some((c) => namen.some((n) => c === n || c.includes(n) || n.includes(c)));
+}
+
+/** Zuordnung AUTOMATIQUE (Wortlaut 18.07 b) : la Baustelle proposée pour un
+ *  Tankbeleg d'après le trajet genehmigt du MA — 1) schichtId → Kasten
+ *  `${weekTag}|${bi}` (conso du Mitarbeiter mit Auto de la Schicht), 2) sinon
+ *  zielAdresse/Baustelle ∈ titre ou adresse d'un Kasten. { key, baustelle } | null. */
+export function tankbelegAutoBaustelle(anfrage, kaesten = []) {
+  if (!anfrage) return null;
+  const sid = String(anfrage.schichtId || "");
+  if (sid) {
+    for (const k of kaesten) {
+      const p = kastenBi(k.key);
+      if (p && p.weekTag && p.bi !== "" && sid.startsWith(`${p.weekTag}_${p.bi}_`))
+        return { key: k.key, baustelle: k.title };
+    }
+  }
+  for (const k of kaesten) if (kastenNameMatch(anfrage, k)) return { key: k.key, baustelle: k.title };
+  return null;
+}
+
+/** Liste des Tankbelege côté KRAFTSTOFF-Manager avec leur statut de rattachement
+ *  (Wortlaut 18.07 : « Statut de rattachement visible »). Prend les Anfragen
+ *  GENEHMIGT jointes (avec `.beleg`). Statut effectif :
+ *    · `manuell`  — Zuordnung explicite dans `zuordnung` (prime sur tout),
+ *    · `auto`     — rattachable via le trajet (schichtId/nom) → Vorschlag,
+ *    · `pauschal` — Besondere Fahrt non rattachable → Kosten pauschalisiert,
+ *    · `offen`    — Schicht sans Kasten trouvé (à zuordnen manuellement). */
+export function tankbelegeLeitstand({ anfragen = [], zuordnung = {}, kaesten = [] } = {}) {
+  const out = [];
+  for (const a of anfragen) {
+    if (!a || !istGenehmigt(a.status) || !a.beleg) continue;
+    const b = a.beleg;
+    const z = (zuordnung || {})[b.id] || null;
+    const auto = tankbelegAutoBaustelle(a, kaesten);
+    let status, baustelleKey, baustelle;
+    if (z && z.baustelleKey) { status = "manuell"; baustelleKey = z.baustelleKey; baustelle = z.baustelle || ""; }
+    else if (auto) { status = "auto"; baustelleKey = auto.key; baustelle = auto.baustelle; }
+    else if (a.besonderheit) { status = "pauschal"; baustelleKey = null; baustelle = ""; }
+    else { status = "offen"; baustelleKey = null; baustelle = ""; }
+    out.push({
+      belegId: b.id, anfrageId: a.id, maName: a.name || a.maId,
+      besonderheit: !!a.besonderheit, schichtId: a.schichtId || null,
+      betrag: betragDerAnfrage(a),
+      belegBetrag: b.belegBetrag != null ? b.belegBetrag : null,
+      betragGesendet: b.betragGesendet != null ? b.betragGesendet : null,
+      dateiId: b.dateiId || null,
+      fahrt: a.besonderheit ? (a.besonderheitGrund || a.zielAdresse || "")
+        : ((a.schichtInfo && a.schichtInfo.baustelle) || a.zielAdresse || ""),
+      note: z ? (z.note || "") : "",
+      autoKey: auto ? auto.key : null, autoBaustelle: auto ? auto.baustelle : "",
+      status, baustelleKey, baustelle,
+      createdAt: b.createdAt || a.createdAt || "",
+    });
+  }
+  return out.sort((x, y) => String(y.createdAt).localeCompare(String(x.createdAt)));
+}
+
+/** Kosten PAUSCHALISÉS (Wortlaut 18.07) : Tankbelege des Besondere Fahrten
+ *  GENEHMIGT NON rattachables (ni Schicht, ni nom/adresse de Baustelle, ni
+ *  Zuordnung manuelle) → répartis à parts égales sur TOUS les Baustellenkästen.
+ *  Un Tankbeleg de Besondere Fahrt zugeordnet manuellement en SORT (override).
+ *  Opère sur le shape brut `fuelreq` ({ anfragen, transaktionen, belege }) —
+ *  utilisable au Leitstand ET dans le Baustellenkasten legacy.
+ *  Retour { belege, anzahlBelege, summe, anzahlBaustellen, proBaustelle }. */
+export function pauschalKraftstoff(fuelreq, { kaesten = [], tankbelegZuordnung = {} } = {}) {
+  const S = fuelreq || {};
+  const anfragen = Array.isArray(S.anfragen) ? S.anfragen : [];
+  const txByAnfrage = new Map((S.transaktionen || []).map((t) => [t.anfrageId, t]));
+  const belegByTx = new Map((S.belege || []).map((b) => [b.transaktionId, b]));
+  const Z = tankbelegZuordnung || {};
+  const pool = [];
+  for (const a of anfragen) {
+    if (!a || !istGenehmigt(a.status) || !a.besonderheit) continue;
+    const tx = txByAnfrage.get(a.id);
+    const beleg = tx ? belegByTx.get(tx.id) : null;
+    const belegId = beleg ? beleg.id : null;
+    if (belegId && Z[belegId] && Z[belegId].baustelleKey) continue; // override manuel
+    if (tankbelegAutoBaustelle(a, kaesten)) continue;               // rattachable → pas pauschal
+    pool.push({ anfrageId: a.id, belegId, maName: a.name || a.maId,
+      betrag: betragDerAnfrage(a), fahrt: a.besonderheitGrund || a.zielAdresse || "" });
+  }
+  const summeCt = pool.reduce((s, t) => s + Math.round((+t.betrag || 0) * 100), 0);
+  const n = (kaesten || []).length;
+  return {
+    belege: pool, anzahlBelege: pool.length, summe: summeCt / 100,
+    anzahlBaustellen: n, proBaustelle: n > 0 ? Math.round(summeCt / n) / 100 : 0,
+  };
+}
