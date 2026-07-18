@@ -880,17 +880,17 @@ const NAVG=[
 function ProfilWahl({account,droleList,onPick,onHome}){
   return(<div className="pw-root"><style>{css}</style>
     <div className="pw-bg1"/><div className="pw-bg2"/>
-    <div className="pw-wrap">
-      <img className="pw-logo" src="/logo.png" alt="Josan-Bahnbetrieb"/>
+    <div className="pw-panel">
       <h1 className="pw-h1">{tt("Profil wählen")}</h1>
-      <p className="pw-sub">{tt("Dein Konto hat mehrere Profile. Womit möchtest du arbeiten?")}</p>
+      <p className="pw-sub">{tt("Wähle dein Profil, um fortzufahren.")}</p>
       <div className="pw-grid">
-        {(droleList||[]).map(d=>(
-          <button key={d} className="pw-card" onClick={()=>onPick&&onPick(d)}>
+        {(droleList||[]).map((d,i)=>(
+          <button key={d} className="pw-tile" style={{animationDelay:(i*55)+"ms"}} onClick={()=>onPick&&onPick(d)}>
             <span className="pw-ic">{DROLE_IC[d]||"👤"}</span>
-            <span className="pw-role">{tt(DROLE_LABEL[d]||d)}</span>
-            {DROLE_DESC[d]&&<span className="pw-desc">{tt(DROLE_DESC[d])}</span>}
-            <span className="pw-go">{tt("Öffnen")} →</span>
+            <span className="pw-txt">
+              <span className="pw-role">{tt(DROLE_LABEL[d]||d)}</span>
+              {DROLE_DESC[d]&&<span className="pw-desc">{tt(DROLE_DESC[d])}</span>}
+            </span>
           </button>))}
       </div>
       <button className="pw-out" onClick={onHome}>{I.logout}<span>{tt("Abmelden")}</span></button>

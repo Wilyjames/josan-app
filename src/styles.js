@@ -2523,32 +2523,46 @@ img,svg,canvas,video{max-width:100%;height:auto}
    navy/or cohérent avec l'écran d'accueil ; cartes de profil tap ≥40px.
    =================================================================== */
 .pw-root{position:relative;min-height:100vh;min-height:100dvh;overflow:hidden;
-  background:radial-gradient(1100px 560px at 50% -12%,#17253C 0%,#0C1826 56%,#070E17 100%);
-  display:flex;align-items:center;justify-content:center;font-family:'Inter',system-ui,sans-serif}
-.pw-bg1{position:absolute;inset:0;background:radial-gradient(circle at 28% 30%,rgba(185,154,86,.18),transparent 45%),radial-gradient(circle at 76% 72%,rgba(49,89,138,.24),transparent 52%)}
-.pw-bg2{position:absolute;inset:0;background:repeating-linear-gradient(100deg,rgba(185,154,86,.05) 0 2px,transparent 2px 46px);opacity:.7}
-.pw-wrap{position:relative;z-index:2;width:100%;max-width:760px;padding:clamp(24px,5vh,56px) 20px;
-  display:flex;flex-direction:column;align-items:center;text-align:center}
-.pw-logo{height:60px;width:auto;background:#fff;padding:12px 20px;border-radius:18px;
-  box-shadow:0 22px 52px -18px rgba(0,0,0,.6),inset 0 0 0 1px rgba(194,154,75,.3);margin-bottom:18px}
-.pw-h1{margin:0;color:#fff;font-weight:900;font-size:clamp(26px,6vw,40px);letter-spacing:-.4px}
-.pw-sub{color:#AEB9C6;font-size:clamp(13px,3.4vw,15.5px);font-weight:500;margin:8px 0 26px;max-width:440px}
-.pw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;width:100%}
-.pw-card{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;
-  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:18px;
-  padding:18px 18px 16px;cursor:pointer;font-family:inherit;transition:transform .16s,border-color .16s,background .16s;
-  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-.pw-card:hover{transform:translateY(-3px);border-color:rgba(212,188,133,.6);background:rgba(212,188,133,.1)}
-.pw-card:active{transform:translateY(-1px)}
-.pw-ic{font-size:30px;line-height:1;filter:drop-shadow(0 4px 10px rgba(0,0,0,.4))}
-.pw-role{color:#fff;font-weight:900;font-size:17px;letter-spacing:.2px}
-.pw-desc{color:#93A0B0;font-size:12px;font-weight:500;line-height:1.45}
-.pw-go{margin-top:6px;color:#EAD9AE;font-weight:800;font-size:12.5px;letter-spacing:.4px}
-.pw-out{margin-top:26px;display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.07);
-  border:1px solid rgba(255,255,255,.16);color:#D8DFE9;font-weight:800;font-size:13.5px;font-family:inherit;
-  padding:11px 20px;border-radius:12px;cursor:pointer}
-.pw-out:hover{background:rgba(255,255,255,.12);color:#fff}
-.pw-out svg{width:17px;height:17px}
-@media(max-width:520px){.pw-grid{grid-template-columns:1fr}.pw-logo{height:50px}}
+  background:#070E17;display:flex;align-items:center;justify-content:center;font-family:'Inter',system-ui,sans-serif}
+/* Photo de chantier (jour) — nette autour du panneau, très léger travelling */
+.pw-bg1{position:absolute;inset:0;background:#0A1523 url("/profilwahl-bg.jpg") center 46%/cover no-repeat;
+  transform:scale(1.04);will-change:transform;animation:pwKen 44s ease-in-out infinite alternate}
+/* Voile sobre — juste ce qu'il faut ; le verre du panneau fait le contraste */
+.pw-bg2{position:absolute;inset:0;background:
+  linear-gradient(180deg,rgba(6,11,19,.34) 0%,rgba(6,11,19,.28) 44%,rgba(4,9,16,.64) 100%),
+  radial-gradient(140% 120% at 50% 42%,transparent 56%,rgba(3,7,13,.52) 100%)}
+/* Panneau en verre dépoli, centré — la photo est floutée à travers lui */
+.pw-panel{position:relative;z-index:3;width:100%;max-width:600px;margin:0 20px;
+  background:linear-gradient(180deg,rgba(15,26,42,.66),rgba(9,17,28,.78));
+  border:1px solid rgba(255,255,255,.12);border-radius:26px;padding:34px 26px 26px;
+  box-shadow:0 44px 100px -34px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.07);
+  backdrop-filter:blur(26px) saturate(1.3);-webkit-backdrop-filter:blur(26px) saturate(1.3);
+  animation:pwRise .5s ease both}
+.pw-h1{margin:0;text-align:center;color:#fff;font-weight:800;font-size:26px;letter-spacing:-.3px}
+.pw-sub{margin:8px 0 24px;text-align:center;color:#AEB9C6;font-size:13.5px;font-weight:500}
+/* Disposition B — tuiles centrées, grille 2 colonnes (app-launcher premium) */
+.pw-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.pw-tile{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;gap:9px;
+  padding:22px 16px 18px;cursor:pointer;font-family:inherit;
+  background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:18px;
+  transition:background .16s,border-color .16s,transform .16s;animation:pwRise .45s ease both}
+.pw-tile:hover{background:rgba(212,188,133,.10);border-color:rgba(212,188,133,.40);transform:translateY(-3px)}
+.pw-tile:active{transform:translateY(-1px)}
+.pw-ic{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:15px;
+  font-size:25px;background:radial-gradient(circle at 30% 25%,rgba(185,154,86,.28),rgba(185,154,86,.09));
+  border:1px solid rgba(185,154,86,.36);box-shadow:inset 0 1px 0 rgba(255,255,255,.14);transition:transform .16s}
+.pw-tile:hover .pw-ic{transform:scale(1.05)}
+.pw-txt{display:flex;flex-direction:column;gap:3px;align-items:center}
+.pw-role{color:#fff;font-weight:800;font-size:15.5px;letter-spacing:.1px}
+.pw-desc{color:#93A0B0;font-size:12px;font-weight:500;line-height:1.35}
+.pw-out{margin:22px auto 4px;display:flex;align-items:center;gap:8px;background:transparent;border:0;
+  color:#8894A2;font-weight:700;font-size:13px;font-family:inherit;cursor:pointer;padding:8px 14px;border-radius:10px;
+  transition:color .16s,background .16s}
+.pw-out:hover{color:#fff;background:rgba(255,255,255,.07)}
+.pw-out svg{width:16px;height:16px}
+@keyframes pwKen{from{transform:scale(1.03)}to{transform:scale(1.09)}}
+@keyframes pwRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:520px){.pw-panel{padding:28px 18px 20px;border-radius:22px}.pw-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.pw-bg1{animation:none;transform:scale(1.02)}.pw-panel,.pw-tile{animation:none}}
 
 `;
