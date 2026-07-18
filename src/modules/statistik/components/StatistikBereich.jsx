@@ -25,6 +25,7 @@ import {
   rentabilitaetJeBaustelle, SORT_FELDER, defizitAnalyse,
   EIGEN_KATEGORIEN, eigeneKostenFehler,
 } from "../logic.js";
+import { ausgangNummern } from "../../ln/rechnung.js";
 // Export premium (gabarit unique navy/or — PLAN-V2 §11)
 import { neuesDokument, kpiBlock, tabelleBlock, textBlock } from "../../../lib/export/dokument.js";
 import { erzeugePremiumPdf } from "../../../lib/export/pdf.js";
@@ -188,6 +189,69 @@ function ZuordnungItem({ kp, namen, onEntscheide, erledigt }) {
 }
 
 // ============================================================
+//  Rechnungen — Leistungszeitraum = VORSCHLAG (Wortlaut 18.07 : « même lu
+//  automatiquement ça reste un Vorschlag ; le Statistiker peut l'accepter ou
+//  le modifier »). L'A-Nummer + le montant se répartissent ensuite sur les
+//  Baustellen de la période (Erlös par chantier, via buildGeld).
+// ============================================================
+const isoTag = (d) => { if (!d) return ""; const x = d instanceof Date ? d : new Date(d); return isNaN(x) ? "" : x.toISOString().slice(0, 10); };
+function RechnungZeitraumVorschlag({ fin, setFin, rechnreg, toast }) {
+  const [offen, setOffen] = useState(false);
+  const F = fin || {};
+  const rows = useMemo(() => ausgangNummern(rechnreg), [rechnreg]);
+  if (!setFin || !rows.length) return null;
+  const regZeit = F.regZeit || {};
+  const setZ = (nr, patch) => setFin({ ...F, regZeit: { ...regZeit, [nr]: { ...(regZeit[nr] || {}), ...patch } } });
+  const reset = (nr) => { const n = { ...regZeit }; delete n[nr]; setFin({ ...F, regZeit: n }); };
+  const uebernehmen = (r) => { setZ(r.nr, { von: isoTag(r.von), bis: isoTag(r.bis), akzeptiert: true }); toast && toast(tt("Leistungszeitraum übernommen")); };
+  const offeneVorschlaege = rows.filter((r) => !regZeit[r.nr]).length;
+
+  return (
+    <section className="sec">
+      <div className="sec-h"><span className="sec-n">🗓</span>
+        <span className="sec-t">{tt("RECHNUNGEN — LEISTUNGSZEITRAUM (VORSCHLAG)")}</span>
+        {offeneVorschlaege > 0 && <span className="wchip amber" style={{ marginLeft: 8 }}>{offeneVorschlaege} {tt("offen")}</span>}
+        <span className="grow" />
+        <button className="btn ghost" style={{ margin: "0 12px" }} onClick={() => setOffen((v) => !v)}>{offen ? tt("ausblenden ▴") : tt("anzeigen ▾")}</button>
+      </div>
+      {offen && <div className="sec-b">
+        <div className="hint">{tt("Auch automatisch gelesen bleibt der Leistungszeitraum ein VORSCHLAG: übernehmen oder ändern. Betrag + A-Nummer werden dann auf die Baustellen dieses Zeitraums verteilt (Erlös je Baustelle).")}</div>
+        <div className="tbl-wrap"><table className="tbl">
+          <thead><tr>
+            <th>{tt("Nr.")}</th><th>{tt("Kunde")}</th><th>{tt("A-Nr.")}</th><th className="r">{tt("Betrag")}</th>
+            <th>{tt("Leistungszeitraum (Vorschlag)")}</th><th>{tt("Status")}</th><th />
+          </tr></thead>
+          <tbody>{rows.map((r) => {
+            const ov = regZeit[r.nr];
+            const von = (ov && ov.von) || isoTag(r.von);
+            const bis = (ov && ov.bis) || isoTag(r.bis);
+            const akz = ov && ov.akzeptiert;
+            return (<tr key={r.nr}>
+              <td className="b">{r.nr}</td>
+              <td className="muted">{r.kunde || "—"}</td>
+              <td className="mono">{r.anr || "—"}</td>
+              <td className="r tnum">{eur(r.eingNetto != null ? r.eingNetto : r.brutto)}</td>
+              <td>
+                <input className="inp" type="date" style={{ width: 138 }} value={von} onChange={(e) => setZ(r.nr, { von: e.target.value })} />
+                <span> – </span>
+                <input className="inp" type="date" style={{ width: 138 }} value={bis} onChange={(e) => setZ(r.nr, { bis: e.target.value })} />
+              </td>
+              <td>{akz ? <span className="wchip green">✓ {tt("übernommen")}</span>
+                : ov ? <span className="wchip amber">{tt("geändert")}</span>
+                : <span className="wchip slate">{tt("Vorschlag (auto)")}</span>}</td>
+              <td className="r">
+                {!ov && <button className="btn ok sm" onClick={() => uebernehmen(r)}>✓ {tt("Übernehmen")}</button>}
+                {ov && <button className="btn ghost sm" onClick={() => reset(r.nr)}>{tt("zurücksetzen")}</button>}
+              </td>
+            </tr>);
+          })}</tbody>
+        </table></div>
+      </div>}
+    </section>
+  );
+}
+
+// ============================================================
 //  2) RENTABILITÄT JE BAUSTELLE — automatique (Wortlaut §20/§64)
 // ============================================================
 function RentabilitaetTab({ ctx, goto }) {
@@ -284,6 +348,7 @@ function RentabilitaetTab({ ctx, goto }) {
 
   return (
     <div className="kf-lt stk">
+      <RechnungZeitraumVorschlag fin={ctx.fin} setFin={ctx.setFin} rechnreg={ctx.rechnreg} toast={ctx.toast} />
       <section className="sec">
         <div className="sec-h"><span className="sec-n">📈</span>
           <span className="sec-t">{tt("RENTABILITÄT JE BAUSTELLE")}</span>
@@ -585,7 +650,7 @@ function DefizitTab({ ctx }) {
 // ============================================================
 //  Écran — routage par `view`
 // ============================================================
-export default function StatistikBereich({ view, data, fin, fuelwk, rechnreg, ist, toast, goto }) {
+export default function StatistikBereich({ view, data, fin, setFin, fuelwk, rechnreg, ist, toast, goto }) {
   const st = useStatistik();
   const ks = useLeitstand();
   const [periode, setPeriode] = useState("jahr");
@@ -596,7 +661,7 @@ export default function StatistikBereich({ view, data, fin, fuelwk, rechnreg, is
     data, fin, fuelwk, rechnreg, ist, st, ksAnfragen: ks.anfragen,
     periode, anker, sortBy,
   });
-  const ctx = { rentab, periode, setPeriode, anker, setAnker, sortBy, setSortBy, toast };
+  const ctx = { rentab, periode, setPeriode, anker, setAnker, sortBy, setSortBy, toast, fin, setFin, rechnreg };
 
   if (st.laedt) return <div className="kf-lt stk"><section className="sec"><div className="sec-b"><div className="hint">{tt("Lädt …")}</div></div></section></div>;
 

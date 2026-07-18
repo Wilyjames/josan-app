@@ -15,6 +15,9 @@ export const KM_KAT=["Ausbildung/Fortbildung","PSA/Kleidung","Schuhe","Sicherhei
 export const isRegStorno=(s)=>String(s||"").toLowerCase().startsWith("storn");
 // Nom de Baustelle normalisé (trim + minuscules + espaces compactés) pour l'appariement facture ↔ chantier
 export const nrmBst=(s)=>String(s==null?"":s).trim().toLowerCase().replace(/\s+/g," ");
+// Une facture peut porter PLUSIEURS A-Nummern (Sammelrechnung « A-2270, A-2280 »).
+// On matche CHAQUE A-Nummer, pas la chaîne entière (Wortlaut 18.07).
+const splitAnrs=(s)=>new Set(String(s||"").split(/[,;/]/).map(x=>clean(x)).filter(Boolean));
 export function buildGeld(data,fin,opts){
   const sd=data.stammdaten;const F=normFin(fin);
   const O=opts||{};
@@ -42,7 +45,8 @@ export function buildGeld(data,fin,opts){
     const byNr=valid.filter(e=>rnOf(e)===r.nr);
     let base=byNr.length?(hasOv?byNr.filter(inZ):byNr):[];
     // 2) Sonst automatische Vermutungen (A-Nummer / manuelle Verknüpfung / Baustellen-Name) — hier gilt der Leistungszeitraum
-    if(!base.length&&r.anr)base=valid.filter(e=>e.anr&&clean(e.anr)===clean(r.anr)&&inZ(e));
+    const anrSet=splitAnrs(r.anr);
+    if(!base.length&&anrSet.size)base=valid.filter(e=>e.anr&&anrSet.has(clean(e.anr))&&inZ(e));
     const manB=F.reglinks[r.nr];
     if(!base.length&&manB)base=valid.filter(e=>e.baustelle===manB&&inZ(e));
     if(!base.length&&r.baustelle){const bn=nrmBst(r.baustelle);if(bn)base=valid.filter(e=>nrmBst(e.baustelle)===bn&&inZ(e));}
@@ -54,7 +58,8 @@ export function buildGeld(data,fin,opts){
     const zv=r.von?revDate(r.von):null,zb=r.bis?revDate(r.bis):null;
     const inZ=(e)=>{if(zv&&e.date<zv)return false;if(zb&&e.date>new Date(zb.getTime()+86399000))return false;return true;};
     let base=nrm?valid.filter(e=>rnOf(e)===nrm&&inZ(e)):[];
-    if(!base.length&&r.anr)base=valid.filter(e=>e.anr===clean(r.anr)&&inZ(e));
+    const anrSet2=splitAnrs(r.anr);
+    if(!base.length&&anrSet2.size)base=valid.filter(e=>e.anr&&anrSet2.has(clean(e.anr))&&inZ(e));
     if(!base.length&&r.baustelle)base=valid.filter(e=>e.baustelle===r.baustelle&&inZ(e));
     if(r.bezahlt){if((+r.betrag||0)>0&&!alloc(+r.betrag,base))unmatched.push({nr:nrm||"manuell",anr:r.anr||"",baustelle:r.baustelle||"",eingNetto:+r.betrag||0,kunde:"",quelle:"manuell",id:r.id});}
     else forderungen.push({nr:nrm||"manuell",anr:r.anr||"",baustelle:r.baustelle||"",offen:+r.betrag||0,eingNetto:0,kunde:"",faellig:null,datum:r.datum||null,status:"offen",quelle:"manuell",id:r.id});});
