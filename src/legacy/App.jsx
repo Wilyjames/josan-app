@@ -18,10 +18,11 @@ import { PSA_BASE, PSA, SAFE_BASE, SAFE, psaFor, safeFor } from "../lib/psa.js";
 import { FUNKTIONEN, STATUS, MAT_STATUS, packWeek, unpackWeek, emptyBlock, weekEinsaetze, blockDays, computeWeek, allEinsaetze, weekIndexForDate, sakraOf, ruheVerstoesse, buildAbsences, isAbsent, nextShifts, buildICS, weekAuslastung, auslastungStufe, AUSLASTUNG_SEUIL_H, noteStufe } from "../lib/woche.js";
 import { planungRepository } from "../data/repositories/planung.js";
 import { queryClient } from "../data/queryClient.js";
+import { useQuery } from "@tanstack/react-query";
 import { NotificationBell, PushOptIn } from "../modules/notifications/index.js";
 import { useBestaetigung, useUnbestaetigt, SchichtBestaetigung, GanzeWocheLeiste, UnbestaetigtBoard, seedeDemoBestaetigung, bestaetigungRepository } from "../modules/bestaetigung/index.js";
-import { KraftstoffBereich, KraftstoffLeitstand, MitAutoRecap, useLeitstand, useLeitstandBadge, seedeDemoKraftstoff, wocheDynamisch, besondereFahrten, schichtTag } from "../modules/kraftstoff/index.js";
-import { SakraLnBereich, LnManagementView, seedeDemoLn, seedeDemoLnManagement, seedeDemoSakraKanal, istSakra } from "../modules/ln/index.js";
+import { KraftstoffBereich, KraftstoffLeitstand, MitAutoRecap, useLeitstand, useLeitstandBadge, seedeDemoKraftstoff, wocheDynamisch, besondereFahrten, schichtTag, FUELREQ_KEY, kraftstoffProBaustelle } from "../modules/kraftstoff/index.js";
+import { SakraLnBereich, LnManagementView, seedeDemoLn, seedeDemoLnManagement, seedeDemoSakraKanal, istSakra, tankbelegDateien, lnManagementRepository, TANKBELEG_ZUORDNUNG_QK } from "../modules/ln/index.js";
 import { FuhrparkBereich } from "../modules/fuhrpark/index.js";
 import { parseWorkbook, exportWorkbook, parseRegister, exportBaukastenExcel } from "../lib/excel.js";
 import { AUSGABE_TYPEN, FIN_DEF, normFin, KM_EINHEIT, KM_KAT, isRegStorno, buildGeld, calcFuelWeek, kostenmodellRechnen } from "../lib/geld.js";
@@ -1160,6 +1161,16 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   // vert = bestätigt à la version courante ; les heures « bestätigt »
   // ne comptent QUE le vert ; les totaux computeWeek/Lohn restent inchangés).
   const best=useBestaetigung(week);
+  // Wortlaut : « où est-ce que la consommation de carburant et les Tankbelege
+  // sont joints au Baustellenkasten ? » → le Kasten lit EN LECTURE SEULE le
+  // sidecar Kraftstoff (state:fuelreq, Anfragen/Belege) + les Zuordnungen
+  // Tankbeleg→Kasten (state:tankbelegzuordnung). Mêmes queryKeys que le hook
+  // LN-Management → cache partagé, mise à jour immédiate après une Zuordnung.
+  const fuelreqQ=useQuery({queryKey:["ln","fuelreq"],queryFn:()=>sGet(FUELREQ_KEY,null)});
+  const tbZuordnungQ=useQuery({queryKey:TANKBELEG_ZUORDNUNG_QK,queryFn:()=>lnManagementRepository.tankbelegZuordnungList()});
+  const fuelreq=fuelreqQ.data||null;
+  const tbZuordnung=tbZuordnungQ.data||{};
+  const tankbelegeAlle=useMemo(()=>tankbelegDateien(fuelreq,data.stammdaten,tbZuordnung),[fuelreq,data.stammdaten,tbZuordnung]);
   // P3 : le profil Kraftstoff voit le Wochenboard en LECTURE SEULE — sa seule
   // colonne écrivable est « mit Auto » (plan_spalten_rechte, PLAN-V2 §3.2).
   const nurLesen=drole==="kraftstoff";
@@ -1310,6 +1321,37 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
               <label className="k2-chk"><input type="checkbox" checked={isX(D.re)} onChange={e=>setDay(bi,d,"re",e.target.checked?"X":"")}/>RE</label>
               <label className="k2-chk"><input type="checkbox" checked={isX(D.lo)} onChange={e=>setDay(bi,d,"lo",e.target.checked?"X":"")}/>LO</label></span></div>
         </div>);})}
+      {/* ⛽ Kraftstoff & Tankbelege DU chantier (dossier chantier) — Wortlaut :
+          la consommation genehmigt + les Tankbelege rattachés sont visibles ICI,
+          en LECTURE SEULE (l'attribution/note reste au LN-Management). */}
+      {!!act.length&&(()=>{
+        const kastenKey=`${week.tag}|${bi}`;
+        const anrs=[...new Set(b.days.map(D=>clean(D.anr)).filter(Boolean))];
+        const kf=kraftstoffProBaustelle(fuelreq,{namen:[title,b.addr],anrs,weekTag:week.tag,bi,
+          tankbelegZuordnung:tbZuordnung,verbrauch:+(data.stammdaten&&data.stammdaten.verbrauch)||null});
+        const tbs=tankbelegeAlle.filter(t=>t.baustelleKey===kastenKey);
+        const leer=!kf.anfragen.length&&!tbs.length;
+        return(<div className="k2-fuel">
+          <div className="k2-subh">⛽ <span>{tt("Kraftstoff & Tankbelege")}</span></div>
+          {leer
+            ?<div className="k2-empty"><span className="k2-empty-ic">⛽</span><span>{tt("Kein Kraftstoff/Tankbeleg für diese Baustelle")}</span></div>
+            :<>
+              {!!kf.anfragen.length&&<div className="k2-fuelsum" title={tt("Genehmigte Kraftstoff-Anfragen dieser Baustelle (Summe)")}>
+                <span className="k2-fuelsum-l">Σ {tt("Verbrauch")}</span>
+                <b>{kf.km.toFixed(1)} km</b>
+                {kf.hatLiter&&<><span className="k2-fuelsum-sep">·</span><b>{kf.liter.toFixed(1)} L</b></>}
+                <span className="k2-fuelsum-sep">·</span><b>{euro(kf.betrag)}</b>
+                <em className="fns">{kf.anfragen.length} {kf.anfragen.length===1?tt("genehmigte Fahrt"):tt("genehmigte Fahrten")}</em>
+              </div>}
+              {!!tbs.length&&<ul className="k2-tblist">
+                {tbs.map(t=>(<li key={t.belegId}>
+                  <span className="k2-tb-ma">⛽ {t.maName}</span>
+                  {t.note&&<span className="k2-tb-note"> — 📝 {t.note}</span>}
+                  {t.belegBetrag!=null?<em className="fns"> · {euro(t.belegBetrag)}</em>:t.betragGesendet!=null?<em className="fns"> · {euro(t.betragGesendet)}</em>:null}
+                </li>))}
+              </ul>}
+            </>}
+        </div>);})()}
     </div>);
   };
 

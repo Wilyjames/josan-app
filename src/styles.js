@@ -388,6 +388,18 @@ td.r,th.r{white-space:nowrap}
 .k2-ph-ic{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:${C.primPale};border:1px solid ${C.primSoft};font-size:23px}
 .k2-empty{display:flex;flex-direction:column;align-items:center;gap:10px;padding:28px 18px;text-align:center;color:${C.slate};font-size:13px;font-weight:600;line-height:1.5}
 .k2-empty-ic{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:${C.primPale};border:1px solid ${C.primSoft};font-size:21px}
+/* ⛽ Kraftstoff & Tankbelege im Baustellenkasten (Dossier chantier, lecture seule) */
+.k2-fuel{padding:2px 16px 14px}
+.k2-fuelsum{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 13px;background:${C.primPale};border:1px solid ${C.primSoft};border-radius:10px;font-size:13px;color:${C.ink}}
+.k2-fuelsum b{font-weight:900;color:${C.primDeep}}
+.k2-fuelsum-l{font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:${C.slate};font-weight:800}
+.k2-fuelsum-sep{color:${C.slate}}
+.k2-fuelsum .fns{margin-left:auto}
+.k2-tblist{list-style:none;margin:9px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.k2-tblist li{padding:8px 12px;background:#fff;border:1px solid ${C.line};border-left:3px solid ${C.amber};border-radius:9px;font-size:12.5px;line-height:1.45;color:${C.body}}
+.k2-tb-ma{font-weight:800;color:${C.ink}}
+.k2-tb-note{color:${C.body}}
+[data-theme=dark] .k2-tblist li{background:#161C26;border-color:#28323F;border-left-color:${C.amber}}
 .bcard.k2{scroll-margin-top:12px}
 
 /* ---------- Matrix ---------- */

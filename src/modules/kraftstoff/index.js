@@ -15,5 +15,6 @@ export { statusInfo, belegFehlt, gesamtKm, betragVorschlag, verbrauchFuer, ocrBe
   leitstandSortiert, transaktionsPhase, nachPhasen, belegFehltSeitTagen, ocrAbweichung,
   saldenListe, berichtAggregat, periodenKey, periodenLabel,
   istGenehmigt, genehmigteJeSchicht, wocheDynamisch, schichtTag,
-  besondereFahrten, anfragenImZeitraum, mitAutoRecap } from "./logic.js";
+  besondereFahrten, anfragenImZeitraum, mitAutoRecap,
+  kraftstoffProBaustelle, kmDerAnfrage, betragDerAnfrage } from "./logic.js";
 export { erkenneBetrag } from "./ocr.js";

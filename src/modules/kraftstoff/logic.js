@@ -433,3 +433,97 @@ export function mitAutoRecap({ fahrten, anfragen, periode = "woche", ankerIso })
     },
   };
 }
+
+// ============================================================
+//  Wortlaut : « où est-ce que la consommation de carburant et les
+//  Tankbelege sont joints au Baustellenkasten ? » → la consommation
+//  GENEHMIGT est agrégée PAR Baustellenkasten et affichée EN LECTURE
+//  SEULE dans le Kasten (dossier chantier). Fonction PURE (testée).
+// ============================================================
+const normName = (s) => clean(s).toLowerCase();
+
+/** km d'une Anfrage : kmBerechnet serveur si présent, sinon recalcul client
+ *  (trajet simple ×2 si aller-retour + Umwege), sinon null. */
+export function kmDerAnfrage(a) {
+  if (!a) return null;
+  if (a.kmBerechnet != null) return +a.kmBerechnet;
+  return gesamtKm({ kmEinfach: a.kmEinfach, hinRueck: a.hinRueck, umwege: a.umwege });
+}
+
+/** Montant engagé d'une Anfrage : freigegeben si tranché, sinon le Vorschlag. */
+export function betragDerAnfrage(a) {
+  if (!a) return 0;
+  if (a.betragFreigegeben != null) return +a.betragFreigegeben || 0;
+  if (a.betragVorschlag != null) return +a.betragVorschlag || 0;
+  return 0;
+}
+
+/** Consommation Kraftstoff agrégée pour UN Baustellenkasten (dossier chantier).
+ *  Réunit les Anfragen GENEHMIGT liées à cette Baustelle par TROIS canaux, en
+ *  union dédupliquée par a.id :
+ *    1. schichtId `${weekTag}_${bi}_…`  (lien direct à une Schicht du bloc),
+ *    2. nom de Baustelle (schichtInfo.baustelle ou zielAdresse) ∈ `namen`,
+ *       ou A-Nr ∈ `anrs`,
+ *    3. Tankbeleg attribué à ce Kasten (clé `${weekTag}|${bi}` dans
+ *       `tankbelegZuordnung`) → belegId → transaktion → Anfrage.
+ *  Retour : { km, liter, betrag, anfragen, hatLiter } — lecture seule.
+ *  `verbrauch` (l/100 km) sert au repli litres quand l'Anfrage n'a pas de champ
+ *  `liter` ; sans `liter` ni `verbrauch`, hatLiter=false (litres masqués). */
+export function kraftstoffProBaustelle(fuelreq, {
+  namen = [], anrs = [], weekTag = null, bi = null,
+  tankbelegZuordnung = {}, verbrauch = null,
+} = {}) {
+  const S = fuelreq || {};
+  const anfragen = Array.isArray(S.anfragen) ? S.anfragen : [];
+  const txById = new Map((S.transaktionen || []).map((t) => [t.id, t]));
+  const belegById = new Map((S.belege || []).map((b) => [b.id, b]));
+  const anfById = new Map(anfragen.map((a) => [a.id, a]));
+
+  const kastenKey = (weekTag != null && bi != null) ? `${weekTag}|${bi}` : null;
+  const schichtPrefix = (weekTag != null && bi != null) ? `${weekTag}_${bi}_` : null;
+  const namenSet = new Set((namen || []).map(normName).filter(Boolean));
+  const anrSet = new Set((anrs || []).map((x) => clean(x)).filter(Boolean));
+
+  // Anfragen dont un Tankbeleg est attribué à CE Kasten (lien définitif).
+  const belegAnfrageIds = new Set();
+  if (kastenKey) {
+    for (const [belegId, z] of Object.entries(tankbelegZuordnung || {})) {
+      if (!z || z.baustelleKey !== kastenKey) continue;
+      const b = belegById.get(belegId);
+      const tx = b && txById.get(b.transaktionId);
+      if (tx && anfById.has(tx.anfrageId)) belegAnfrageIds.add(tx.anfrageId);
+    }
+  }
+
+  const passt = (a) => {
+    if (schichtPrefix && String(a.schichtId || "").startsWith(schichtPrefix)) return true;
+    if (namenSet.size) {
+      if (namenSet.has(normName(a.schichtInfo && a.schichtInfo.baustelle))) return true;
+      const ziel = normName(a.zielAdresse);
+      if (ziel && [...namenSet].some((n) => n === ziel || ziel.includes(n) || n.includes(ziel))) return true;
+    }
+    if (anrSet.size && a.anr && anrSet.has(clean(a.anr))) return true;
+    return belegAnfrageIds.has(a.id);
+  };
+
+  const treffer = anfragen.filter((a) => a && istGenehmigt(a.status) && passt(a));
+
+  let kmZ = 0, literCt = 0, betragCt = 0; // agrégats entiers (pas de dérive flottante)
+  let hatEchtLiter = false;
+  for (const a of treffer) {
+    const km = kmDerAnfrage(a);
+    if (km != null) kmZ += Math.round(km * 10);
+    betragCt += Math.round(betragDerAnfrage(a) * 100);
+    let lit = null;
+    if (a.liter != null) { lit = +a.liter || 0; hatEchtLiter = true; }
+    else if (km != null && verbrauch > 0) lit = km * verbrauch / 100;
+    if (lit != null) literCt += Math.round(lit * 100);
+  }
+  return {
+    anfragen: treffer,
+    km: kmZ / 10,
+    liter: literCt / 100,
+    betrag: betragCt / 100,
+    hatLiter: hatEchtLiter || (verbrauch > 0 && kmZ > 0),
+  };
+}
