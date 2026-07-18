@@ -542,7 +542,6 @@ function KostenTab({ vw, mitarbeiter, toast }) {
 //  5) MEDIZINISCHE UNTERLAGEN — Art. 9 DSGVO, accès LOGGÉ
 // ============================================================
 function MedizinischTab({ vw, mitarbeiter, toast, akteur }) {
-  const now = new Date();
   const fileRef = useRef(null);
   const [form, setForm] = useState(null);
   const [busy, setBusy] = useState(false);
@@ -630,7 +629,6 @@ function MedizinischTab({ vw, mitarbeiter, toast, akteur }) {
           {!docs.length && <div className="hint" style={{ marginTop: 8 }}>{tt("Keine medizinischen Dokumente.")}</div>}
           <div className="kf-liste" style={{ marginTop: 10 }}>
             {docs.map((d) => {
-              const st = statusInfo(d.ablaufAm ? undefined : "unbefristet");
               return (
                 <div key={d.id} className={"kf-item"}>
                   <div className="kf-item-h">
