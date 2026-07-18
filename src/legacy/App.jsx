@@ -3734,7 +3734,8 @@ async function demoAdmin(body,sd){
   const a=body.action;
   if(a==="list")return{profiles:DEMO_KONTEN.slice()};
   if(a==="invite"){DEMO_KONTEN=[...DEMO_KONTEN,{id:"dk-"+uid(),email:body.email,role:body.role,drole:body.drole||null,mitarbeiter_id:body.mitarbeiter_id||null,aktiv:true,confirmed:false,created_at:""}];return{ok:true};}
-  if(a==="setRole"){DEMO_KONTEN=DEMO_KONTEN.map(p=>p.id===body.userId?{...p,role:"disposition",drole:body.drole}:p);return{ok:true};}
+  if(a==="setRole"){DEMO_KONTEN=DEMO_KONTEN.map(p=>p.id===body.userId?{...p,role:"disposition",drole:body.drole,droles:[body.drole]}:p);return{ok:true};}
+  if(a==="setDroles"){const dl=[...new Set(body.droles||[])];DEMO_KONTEN=DEMO_KONTEN.map(p=>p.id===body.userId?{...p,role:"disposition",drole:dl[0]||p.drole,droles:dl}:p);return{ok:true};}
   if(a==="setActive"){DEMO_KONTEN=DEMO_KONTEN.map(p=>p.id===body.userId?{...p,aktiv:!!body.aktiv}:p);return{ok:true};}
   if(a==="delete"){DEMO_KONTEN=DEMO_KONTEN.filter(p=>p.id!==body.userId);return{ok:true};}
   return{ok:true};
@@ -3796,6 +3797,19 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
       alert(`Neues Passwort für ${acc.email}:\n\n   ${temp}\n\nBitte der Person mitteilen. Sie kann es danach unter „Mein Konto → Passwort ändern" selbst ändern.`);}
     catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
   const openPw=()=>setPwOpen(true);
+  // Multi-profils (Wortlaut 18.07) : un compte peut porter PLUSIEURS rôles.
+  // On n'invite pas 2× le même e-mail (Auth refuse) → on édite ses droles ici.
+  const ALLE_DROLES=["master",...DROLE_ORDER];
+  const[rollenEdit,setRollenEdit]=useState(null);
+  const[rollenSel,setRollenSel]=useState([]);
+  const openRollen=(p)=>{setRollenEdit(p);setRollenSel(droleListe(p));};
+  const toggleRolle=(d)=>setRollenSel(s=>s.includes(d)?s.filter(x=>x!==d):[...s,d]);
+  const saveRollen=async()=>{if(!rollenEdit)return;
+    if(!rollenSel.length)return toast&&toast(tt("Mindestens eine Rolle wählen"),"warn");
+    setBusyK(rollenEdit.id);
+    try{await callAdmin({action:"setDroles",userId:rollenEdit.id,droles:rollenSel});
+      toast&&toast(tt("Rollen gespeichert"));setRollenEdit(null);await loadKonten();}
+    catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
 
   return(<div>
     <Sec n={DROLE_IC[drole]||"🔑"} t={tt("Mein Zugang")}
@@ -3835,14 +3849,31 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
           {["master",...DROLE_ORDER].map(k=><option key={k} value={k}>{tt(DROLE_LABEL[k])}</option>)}</select></label>
         <button className="btn-prim" style={{width:"auto"}} disabled={busyK==="role"} onClick={inviteRole}>{busyK==="role"?"…":tt("Einladen")}</button>
       </div>
+      <div className="hint" style={{marginTop:6}}>{tt("Mehrere Profile für eine Person? Nicht dieselbe E-Mail erneut einladen (ein Konto pro E-Mail) — sondern unten beim Konto über „✎ Rollen“ mehrere Rollen zuweisen.")}</div>
+      {rollenEdit&&<div className="kf-item blau" style={{margin:"10px 0"}}>
+        <div className="kf-item-h"><b className="kf-item-t">🎭 {tt("Rollen / Profile")} — {rollenEdit.email}</b></div>
+        <div className="hint">{tt("Wähle alle Profile dieses Kontos. Das erste ist die Standardrolle; bei mehreren erscheint nach dem Login eine Profil-Auswahl.")}</div>
+        <div style={{display:"flex",flexWrap:"wrap",gap:8,margin:"10px 0"}}>
+          {ALLE_DROLES.map(d=>(<label key={d} style={{display:"inline-flex",alignItems:"center",gap:6,padding:"7px 11px",minHeight:40,boxSizing:"border-box",
+            border:"1.5px solid "+(rollenSel.includes(d)?C.prim:C.line),borderRadius:11,cursor:"pointer",
+            background:rollenSel.includes(d)?C.primPale:"transparent",fontSize:13,fontWeight:700}}>
+            <input type="checkbox" checked={rollenSel.includes(d)} onChange={()=>toggleRolle(d)}/>
+            <span>{DROLE_IC[d]||"•"} {tt(DROLE_LABEL[d]||d)}</span></label>))}
+        </div>
+        <div className="kf-lt-akt">
+          <button className="btn-prim fp-einst-btn" disabled={busyK===rollenEdit.id} onClick={saveRollen}>{tt("Speichern")}</button>
+          <button className="btn-ghost sm" onClick={()=>setRollenEdit(null)}>{tt("Abbrechen")}</button>
+        </div>
+      </div>}
       {konten===null?<div className="hint" style={{marginTop:10}}>Lädt …</div>:
         <div className="table-scroll" style={{marginTop:12}}><table className="tbl">
           <thead><tr><th>E-Mail</th><th>{tt("Rolle")}</th><th>Status</th><th/></tr></thead>
           <tbody>{roleKonten.length?roleKonten.map(p=>(<tr key={p.id}>
             <td>{p.email}{mine(p)&&<span className="hint" style={{marginLeft:6}}>({tt("du")})</span>}</td>
-            <td><select className="inp cell" value={p.drole||"einsatzleiter"} disabled={mine(p)||busyK===p.id}
-              onChange={e=>changeRole(p,e.target.value)} title={mine(p)?tt("Die eigene Rolle kann nicht geändert werden"):tt("Rolle zuweisen")}>
-              {["master",...DROLE_ORDER].map(k=><option key={k} value={k}>{tt(DROLE_LABEL[k])}</option>)}</select></td>
+            <td><div style={{display:"flex",flexWrap:"wrap",gap:4,alignItems:"center"}}>
+              {droleListe(p).map(d=><span key={d} className="wchip" title={tt(DROLE_LABEL[d]||d)}>{DROLE_IC[d]||"•"} {tt(DROLE_LABEL[d]||d)}</span>)}
+              {!mine(p)&&<button className="linkbtn" disabled={busyK===p.id} onClick={()=>openRollen(p)}>✎ {tt("Rollen")}</button>}
+            </div></td>
             <td>{p.aktiv===false?"⛔ Deaktiviert":p.confirmed?"✓ Aktiv":"⏳ Eingeladen"}</td>
             <td style={{whiteSpace:"nowrap"}}>
               <button className="linkbtn" disabled={busyK===p.email} onClick={()=>resetPw(p)}>Reset</button>

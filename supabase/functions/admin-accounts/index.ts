@@ -47,6 +47,13 @@ Deno.serve(async (req) => {
     const body = await req.json().catch(() => ({}));
     const action = body.action as string;
 
+    // Rôles Disposition valides (multi-profils inclus). Doit rester aligné avec
+    // DISPO_ALLOW côté client (roles.js).
+    const ALLOWED = [
+      "master", "chefin", "teamleiter", "einsatzleiter", "statistiker",
+      "lohn", "kraftstoff", "fuhrpark", "verwaltung", "material", "lnb",
+    ];
+
     // --- LISTE ---
     if (action === "list") {
       const { data, error } = await admin.from("profiles").select("*").order("created_at", { ascending: true });
@@ -90,11 +97,30 @@ Deno.serve(async (req) => {
     if (action === "setRole") {
       const { userId, drole } = body;
       if (!userId || !drole) return json({ error: "userId und drole erforderlich" }, 400);
-      const ALLOWED = ["master", "chefin", "einsatzleiter", "statistiker", "lohn", "kraftstoff", "material", "lnb"];
       if (!ALLOWED.includes(drole)) return json({ error: "Unbekannte Rolle" }, 400);
       // Sécurité : on ne se retire pas soi-même les droits (évite de se bloquer hors de l'admin).
       if (userId === u.user.id) return json({ error: "Die eigene Rolle kann nicht geändert werden." }, 400);
-      const { error } = await admin.from("profiles").update({ role: "disposition", drole }).eq("id", userId);
+      // On aligne aussi droles sur le rôle unique (cohérence multi-profils).
+      const { error } = await admin.from("profiles").update({ role: "disposition", drole, droles: [drole] }).eq("id", userId);
+      if (error) return json({ error: error.message }, 400);
+      return json({ ok: true });
+    }
+
+    // --- MULTI-PROFILS : plusieurs rôles pour UN compte (Wortlaut 18.07) ---
+    // Un e-mail = UN compte Auth ; pour lui donner plusieurs profils on ne
+    // ré-invite PAS (Auth refuse un doublon) → on pose profiles.droles = tableau.
+    // Le 1er de la liste devient le rôle par défaut (drole → claim JWT via rolle).
+    if (action === "setDroles") {
+      const { userId, droles } = body;
+      if (!userId || !Array.isArray(droles) || droles.length === 0)
+        return json({ error: "userId und droles[] erforderlich" }, 400);
+      const uniq = [...new Set(droles)];
+      const bad = uniq.filter((d) => !ALLOWED.includes(d));
+      if (bad.length) return json({ error: "Unbekannte Rolle: " + bad.join(", ") }, 400);
+      if (userId === u.user.id) return json({ error: "Die eigenen Rollen können hier nicht geändert werden." }, 400);
+      const primary = uniq[0];
+      const { error } = await admin.from("profiles")
+        .update({ role: "disposition", drole: primary, droles: uniq }).eq("id", userId);
       if (error) return json({ error: error.message }, 400);
       return json({ ok: true });
     }
