@@ -152,6 +152,28 @@ const kv = {
     return { beleg, differenz: diff };
   },
 
+  /** Ajout AUTONOME d'un Tankbeleg depuis le Baustellen-Postfach (Wortlaut 18.07 :
+   *  « dans le baustelle postfack on doit pouvoir ajouter … les tankbeleg le tout
+   *  en parametrant le einsatzzeitraum »). Contrairement à belegEinreichen (qui
+   *  EXIGE une transaktion issue d'une Anfrage genehmigt), ce Beleg est autonome
+   *  (transaktionId null) : fichier + Betrag + note + Einsatzzeitraum, destiné à
+   *  être ensuite zugeordnet à un Kasten via lnManagementRepository.tankbelegZuordnen.
+   *  Aucun impact konto/bewegung (pas de transaction de référence). */
+  async tankbelegDirektAnlegen({ dateiId, belegBetrag = null, note = "", akteur = "", von = null, bis = null }) {
+    const S = norm(await sGet(FUELREQ_KEY, null));
+    const jetzt = new Date().toISOString();
+    const beleg = {
+      id: uid(), transaktionId: null, direkt: true, quelle: "postfach",
+      dateiId: dateiId || null,
+      belegBetrag: belegBetrag == null ? null : rund2(belegBetrag),
+      betragGesendet: null, ocrBetrag: null, ocrStatus: null,
+      status: "eingereicht", createdAt: jetzt,
+      note: clean(note), von: von || null, bis: bis || null, erfasstVon: akteur || "",
+    };
+    await sSet(FUELREQ_KEY, { ...S, belege: [...S.belege, beleg] });
+    return { beleg };
+  },
+
   // ==========================================================
   //  Côté GESTIONNAIRE (Leitstand) — miroir exact des RPCs P3.
   // ==========================================================
@@ -426,6 +448,10 @@ export const kraftstoffRepository = {
       }).catch((e) => console.error("[kraftstoff] RPC", e));
     return kv.belegEinreichen(args);
   },
+
+  /** Tankbeleg autonome depuis le Baustellen-Postfach (Wortlaut 18.07) — KV
+   *  seulement (pas de RPC : aucun transaktion/schicht à mapper). */
+  async tankbelegDirektAnlegen(args) { return kv.tankbelegDirektAnlegen(args); },
 
   async fahrzeuge() {
     if (kraftstoffBackend() === "tables") {

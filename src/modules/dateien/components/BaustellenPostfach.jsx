@@ -9,26 +9,37 @@
 //  material, notation, anschläge). Accessible depuis le Baustellenkasten (modal)
 //  et comme vue autonome avec sélecteur de chantier pour les profils habilités.
 // ============================================================
-import { useEffect, useMemo, useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { C } from "../../../styles.js";
-import { DAYS_S, dateLabel } from "../../../lib/dates.js";
-import { clean } from "../../../lib/format.js";
+import { DAYS_S, dateLabel, dayDate } from "../../../lib/dates.js";
+import { clean, uid } from "../../../lib/format.js";
 import { weekEinsaetze } from "../../../lib/woche.js";
 import { maByName } from "../../../lib/lohn.js";
-import { getFile, downloadDataUrl } from "../../../lib/files.js";
+import { getFile, downloadDataUrl, prepFile, saveFile } from "../../../lib/files.js";
 import { sGet } from "../../../lib/storage.js";
+import { DROLE_LABEL } from "../../../lib/roles.js";
 import ContactActions from "../../../components/ContactActions.jsx";
 import { NOTATION_KEY } from "../../notation/repository.js";
 import { stellungnahmenFuerBaustelle } from "../../notation/logic.js";
 import { ANSCHLAEGE_KEY, ANSCHLAEGE_QK } from "../../anschlaege/repository.js";
 import { alleAnschlaege, istGueltig } from "../../anschlaege/logic.js";
+import { lnManagementRepository } from "../../ln/managementRepository.js";
+import { rechnungRepository } from "../../ln/rechnungRepository.js";
+import { ausgangNummern } from "../../ln/rechnung.js";
+import { kraftstoffRepository } from "../../kraftstoff/repository.js";
 import { usePostfachSidecars } from "../hooks.js";
 import {
   postfachBaustellen, baustelleAusKey, postfachLn, postfachKraftstoff,
   postfachMaterial, postfachEreignisse, postfachTeam,
 } from "../logic.js";
+
+// Profils autorisés à AJOUTER une pièce depuis le Postfach (Wortlaut 18.07).
+// master = Administrator (« Dieu de l'app »), chefin = GF, teamleiter = coordination.
+const DARF_LN   = ["master", "chefin", "teamleiter", "lnb"];
+const DARF_RECH = ["master", "chefin", "teamleiter", "lnb"];
+const DARF_TANK = ["master", "chefin", "teamleiter", "kraftstoff", "lnb"];
 
 function Sec({ ic, t, sub, chip, children }) {
   return (
@@ -58,11 +69,217 @@ function FotoThumb({ fileId, name, note }) {
 
 const EREIGNIS_C = { ok: C.green, warn: C.amber, info: C.slate };
 
+// ============================================================
+//  Panneau « Dokument hinzufügen » — Wortlaut 18.07 : « dans le baustelle
+//  postfack on doit pouvoir ajouter les leistungsnachweis, les rechnung, ou
+//  les tankbeleg le tout en parametrant le einsatzzeitraum ». Point d'entrée
+//  unifié : la Baustelle courante (kasten) est pré-remplie, l'Einsatzzeitraum
+//  (von→bis en jours actifs) se paramètre, et chaque ajout réutilise le VRAI
+//  moteur de Zuordnung (LN-Management, Rechnung, Tankbeleg) — l'app reste la
+//  source unique (haken LN/RE posés, Beleg zugeordnet, tout compte).
+// ============================================================
+function AktionenPanel({ kasten, week, akteur, drole, rechnreg, updateWeek, setLnState, toast, onDone }) {
+  const qc = useQueryClient();
+  const lnFile = useRef(null);
+  const tbFile = useRef(null);
+  const canLn = DARF_LN.includes(drole);
+  const canRech = DARF_RECH.includes(drole);
+  const canTank = DARF_TANK.includes(drole);
+  const tage = (kasten && kasten.tage) || [];
+  const ersterTag = tage[0] != null ? tage[0] : 0;
+  const letzterTag = tage.length ? tage[tage.length - 1] : 6;
+
+  const [typ, setTyp] = useState(canLn ? "ln" : canRech ? "rechnung" : "tankbeleg");
+  const [vonD, setVonD] = useState(ersterTag);
+  const [bisD, setBisD] = useState(letzterTag);
+  const [nr, setNr] = useState("");
+  const [betrag, setBetrag] = useState("");
+  const [note, setNote] = useState("");
+  const [busy, setBusy] = useState(false);
+  // NB : l'état (Zeitraum, type, saisies) se réinitialise à chaque changement de
+  // Baustelle car le parent remonte le panneau via key={kasten.key}.
+
+  const nummern = useMemo(() => ausgangNummern(rechnreg), [rechnreg]);
+  const dLabel = (d) => `${tt(DAYS_S[d])} ${dateLabel(dayDate(week.monday, d))}`;
+  const vD = Math.min(vonD, bisD), bD = Math.max(vonD, bisD);
+  const spanTage = () => tage.filter((d) => d >= vD && d <= bD);
+  const iso = (d) => dayDate(week.monday, d).toISOString().slice(0, 10);
+  const zeitraumLabel = `${dateLabel(dayDate(week.monday, vD))} – ${dateLabel(dayDate(week.monday, bD))}`;
+
+  const addLn = async (file) => {
+    if (!file) return;
+    const t = spanTage();
+    if (!t.length) return toast && toast(tt("Kein Einsatztag im Zeitraum"), "warn");
+    setBusy(true);
+    try {
+      const pf = await prepFile(file, 1600);
+      const fileId = uid();
+      await saveFile(fileId, pf);
+      await lnManagementRepository.lnHochladen({
+        key: `${kasten.weekTag}|${kasten.bi}|${t[0]}`, fileId, fname: pf.name,
+        akteur, baustelle: kasten.title, von: iso(vD), bis: iso(bD), tage: t,
+      });
+      await lnManagementRepository.boxManuellZuordnen({
+        tag: kasten.weekTag, bi: kasten.bi, von: iso(vD), bis: iso(bD),
+        vonD: vD, bisD: bD, tage: t, baustelle: kasten.title, akteur,
+      });
+      updateWeek(kasten.wi, (ww) => {
+        const b = ww.blocks[kasten.bi]; if (!b) return;
+        t.forEach((d) => { if (b.days[d]) b.days[d].ln = "X"; });
+      });
+      if (setLnState) setLnState(await sGet("state:ln", {}));
+      toast && toast(tt("Leistungsnachweis hinzugefügt"));
+      onDone && onDone();
+    } catch (e) {
+      toast && toast(tt("Upload fehlgeschlagen") + (e && e.message ? `: ${e.message}` : ""), "err");
+    } finally { setBusy(false); }
+  };
+
+  const addRechnung = async () => {
+    const n = clean(nr);
+    if (!n) return toast && toast(tt("Bitte Rechnungs-Nr. wählen"), "warn");
+    const t = spanTage();
+    if (!t.length) return toast && toast(tt("Kein Einsatztag im Zeitraum"), "warn");
+    setBusy(true);
+    try {
+      const row = (rechnreg && rechnreg.rows || []).find((r) => clean(r.nr) === n) || null;
+      const bet = row ? (row.eingNetto != null ? row.eingNetto : (row.netto != null ? row.netto : null)) : null;
+      updateWeek(kasten.wi, (ww) => {
+        const b = ww.blocks[kasten.bi]; if (!b) return;
+        b.rechnr = n;
+        t.forEach((d) => { if (b.days[d]) b.days[d].re = "X"; });
+      });
+      await rechnungRepository.bestaetigen({
+        key: `${kasten.weekTag}|${kasten.bi}`, nr: n, betrag: bet, akteur,
+        baustelle: kasten.title, manuell: true, zrVon: iso(vD), zrBis: iso(bD),
+      });
+      toast && toast(tt("Rechnung zugeordnet"));
+      onDone && onDone();
+    } catch {
+      toast && toast(tt("Zuordnung fehlgeschlagen"), "err");
+    } finally { setBusy(false); }
+  };
+
+  const addTankbeleg = async (file) => {
+    if (!file) return;
+    setBusy(true);
+    try {
+      const pf = await prepFile(file, 1600);
+      const fileId = uid();
+      await saveFile(fileId, pf);
+      const bet = clean(betrag) === "" ? null : parseFloat(String(betrag).replace(",", "."));
+      const noteFull = [clean(note), `${tt("Einsatzzeitraum")} ${zeitraumLabel}`].filter(Boolean).join(" · ");
+      const { beleg } = await kraftstoffRepository.tankbelegDirektAnlegen({
+        dateiId: fileId, belegBetrag: bet, note: clean(note), akteur, von: iso(vD), bis: iso(bD),
+      });
+      await lnManagementRepository.tankbelegZuordnen({
+        belegId: beleg.id, baustelleKey: kasten.key, baustelle: kasten.title, note: noteFull, akteur,
+      });
+      qc.invalidateQueries({ queryKey: ["ln", "fuelreq"] });
+      qc.invalidateQueries({ queryKey: ["kraftstoff"] });
+      setNote(""); setBetrag("");
+      toast && toast(tt("Tankbeleg hinzugefügt"));
+      onDone && onDone();
+    } catch (e) {
+      toast && toast(tt("Upload fehlgeschlagen") + (e && e.message ? `: ${e.message}` : ""), "err");
+    } finally { setBusy(false); }
+  };
+
+  if (!canLn && !canRech && !canTank) return null;
+
+  const modi = [
+    canLn && ["ln", "✅ " + tt("Leistungsnachweis")],
+    canRech && ["rechnung", "🧾 " + tt("Rechnung")],
+    canTank && ["tankbeleg", "⛽ " + tt("Tankbeleg")],
+  ].filter(Boolean);
+
+  return (
+    <Sec ic="➕" t="DOKUMENT HINZUFÜGEN"
+      sub="Leistungsnachweis, Rechnung oder Tankbeleg zu dieser Baustelle hinzufügen — mit Einsatzzeitraum.">
+      {/* Choix du type */}
+      <div className="seg" style={{ marginBottom: 10 }}>
+        {modi.map(([v, label]) => (
+          <button key={v} className={typ === v ? "on" : ""} onClick={() => setTyp(v)} disabled={busy}>{label}</button>
+        ))}
+      </div>
+
+      {/* Einsatzzeitraum (von → bis en jours actifs de la Baustelle) */}
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-end", marginBottom: 10 }}>
+        <label className="fns" style={{ display: "flex", flexDirection: "column", gap: 2 }}>
+          {tt("Einsatzzeitraum von")}
+          <select className="inp" value={vonD} onChange={(e) => setVonD(+e.target.value)} disabled={busy}>
+            {tage.map((d) => <option key={d} value={d}>{dLabel(d)}</option>)}
+          </select>
+        </label>
+        <label className="fns" style={{ display: "flex", flexDirection: "column", gap: 2 }}>
+          {tt("bis")}
+          <select className="inp" value={bisD} onChange={(e) => setBisD(+e.target.value)} disabled={busy}>
+            {tage.map((d) => <option key={d} value={d}>{dLabel(d)}</option>)}
+          </select>
+        </label>
+        <span className="wchip blue" style={{ alignSelf: "center" }}>🗓 {zeitraumLabel}</span>
+      </div>
+
+      {/* Formulaire selon le type */}
+      {typ === "ln" && (
+        <div className="drow" style={{ gap: 10, flexWrap: "wrap" }}>
+          <span className="fns grow">{tt("PDF oder Foto des Leistungsnachweises hochladen — LN wird für den Zeitraum als „liegt vor“ markiert.")}</span>
+          <input ref={lnFile} type="file" accept="image/*,application/pdf" style={{ display: "none" }}
+            onChange={(e) => { const f = e.target.files && e.target.files[0]; e.target.value = ""; addLn(f); }} />
+          <button className="btn ok" disabled={busy} onClick={() => lnFile.current && lnFile.current.click()}>
+            {busy ? tt("lädt…") : "📎 " + tt("LN hochladen")}
+          </button>
+        </div>
+      )}
+
+      {typ === "rechnung" && (
+        <div className="drow" style={{ gap: 10, flexWrap: "wrap" }}>
+          {nummern.length ? (
+            <>
+              <select className="inp grow" value={nr} onChange={(e) => setNr(e.target.value)} disabled={busy} style={{ minWidth: 240 }}>
+                <option value="">{tt("Rechnungs-Nr. aus Ausgangstabelle wählen…")}</option>
+                {nummern.map((r) => (
+                  <option key={r.nr} value={r.nr}>
+                    {`Nr. ${r.nr}`}{r.eingNetto != null ? ` · ${eur(r.eingNetto)}` : ""}{r.kunde ? ` · ${r.kunde}` : ""}
+                  </option>
+                ))}
+              </select>
+              <button className="btn ok" disabled={busy || !nr} onClick={addRechnung}>{busy ? tt("…") : "🧾 " + tt("Rechnung zuordnen")}</button>
+            </>
+          ) : <span className="fns">{tt("Kein Rechnungsausgang geladen — Registre importieren (Finanzen).")}</span>}
+        </div>
+      )}
+
+      {typ === "tankbeleg" && (
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-end" }}>
+          <label className="fns" style={{ display: "flex", flexDirection: "column", gap: 2 }}>
+            {tt("Betrag (€)")}
+            <input className="inp" inputMode="decimal" value={betrag} onChange={(e) => setBetrag(e.target.value)} placeholder="0,00" style={{ width: 110 }} disabled={busy} />
+          </label>
+          <label className="fns grow" style={{ display: "flex", flexDirection: "column", gap: 2, minWidth: 200 }}>
+            {tt("Notiz (erklärend)")}
+            <input className="inp" value={note} onChange={(e) => setNote(e.target.value)} placeholder={tt("z. B. Diesel, besondere Fahrt…")} disabled={busy} />
+          </label>
+          <input ref={tbFile} type="file" accept="image/*,application/pdf" style={{ display: "none" }}
+            onChange={(e) => { const f = e.target.files && e.target.files[0]; e.target.value = ""; addTankbeleg(f); }} />
+          <button className="btn ok" disabled={busy} onClick={() => tbFile.current && tbFile.current.click()}>
+            {busy ? tt("lädt…") : "📎 " + tt("Tankbeleg hochladen")}
+          </button>
+        </div>
+      )}
+    </Sec>
+  );
+}
+
 export default function BaustellenPostfach(props) {
-  const { data, lnState = {}, toast, embedded = false, onClose } = props;
+  const { data, lnState = {}, toast, embedded = false, onClose, drole = "", updateWeek, setLnState } = props;
   const weeks = (data && data.weeks) || [];
   const sd = (data && data.stammdaten) || null;
   const rechnreg = props.rechnreg || null;
+  const akteur = DROLE_LABEL[drole] || tt("LN-Management");
+  // « Ajouter » n'est possible que si le montage fournit les setters d'état
+  // (vue autonome + modal Kasten) — sinon le Postfach reste en LECTURE (§3.3).
+  const kannSchreiben = typeof updateWeek === "function";
 
   const baustellen = useMemo(() => postfachBaustellen(weeks), [weeks]);
   const [sel, setSel] = useState(props.baustelleKey || (baustellen[0] && baustellen[0].key) || "");
@@ -154,6 +371,12 @@ export default function BaustellenPostfach(props) {
               })}
             </div>}
         </div>
+
+        {/* ---------- Dokument hinzufügen (LN / Rechnung / Tankbeleg + Einsatzzeitraum) ---------- */}
+        {kannSchreiben && (
+          <AktionenPanel key={kasten.key} kasten={kasten} week={week} akteur={akteur} drole={drole}
+            rechnreg={rechnreg} updateWeek={updateWeek} setLnState={setLnState} toast={toast} />
+        )}
 
         {/* ---------- Leistungsnachweise + Rechnung ---------- */}
         <Sec ic="✅" t="LEISTUNGSNACHWEISE & RECHNUNG"
