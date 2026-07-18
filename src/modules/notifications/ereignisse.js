@@ -120,3 +120,50 @@ export function materialGeplantNotif(baustelle, ziel = {}) {
     ziel: { view: "material", ...ziel },
   };
 }
+
+// ============================================================
+//  Todos — délégation à une Abteilung (Wortlaut 18.07 : « quand on
+//  attribue un travail à une Abteilung, elle EN REÇOIT LA NOTIFICATION
+//  et il lui est dit de soumettre une organisation + respecter le Frist »).
+//  Le domaine ciblé (an:'dispo:<rolle>') n'est livré qu'à ce profil.
+// ============================================================
+
+/** Une tâche vient d'être ASSIGNÉE à une Abteilung → notif à ce profil :
+ *  organiser + tenir la Frist. Ouvre « Meine Aufgaben » au clic. */
+export function aufgabeZugewiesenNotif(besitzerRolle, { titel, deadline = null, prioritaet = "wichtig", von = null } = {}) {
+  const fristTxt = deadline ? ` Frist: ${String(deadline).slice(0, 10)}.` : "";
+  return {
+    an: "dispo:" + besitzerRolle,
+    typ: "aufgabe_zugewiesen",
+    prioritaet: prioritaet === "kritisch" ? "kritisch" : "wichtig",
+    titel: "Neue Aufgabe zugewiesen",
+    text: `${titel || "Aufgabe"}${von ? " · von " + von : ""} — bitte eine Organisation vorschlagen und die Frist einhalten.${fristTxt}`,
+    ziel: { view: "todos" },
+  };
+}
+
+/** Le porteur a proposé/actualisé une organisation → l'Auftraggeber:in
+ *  (Teamleiter/GF) est notifié pour l'accepter (Überwachung). */
+export function organisationVorgeschlagenNotif(zugewiesenVon, { titel, besitzerRolle = null, organisationDeadline = null } = {}) {
+  const dTxt = organisationDeadline ? ` (bis ${String(organisationDeadline).slice(0, 10)})` : "";
+  return {
+    an: "dispo:" + zugewiesenVon,
+    typ: "aufgabe_organisation",
+    prioritaet: "info",
+    titel: "Organisation vorgeschlagen",
+    text: `${besitzerRolle ? besitzerRolle + ": " : ""}${titel || "Aufgabe"} — Organisation vorgeschlagen${dTxt}. Bitte prüfen und akzeptieren.`,
+    ziel: { view: "ueberwachung" },
+  };
+}
+
+/** L'Auftraggeber:in a accepté l'organisation → le porteur est notifié. */
+export function organisationAkzeptiertNotif(besitzerRolle, { titel } = {}) {
+  return {
+    an: "dispo:" + besitzerRolle,
+    typ: "aufgabe_organisation_ok",
+    prioritaet: "info",
+    titel: "Organisation akzeptiert",
+    text: `${titel || "Aufgabe"} — deine Organisation wurde akzeptiert. Bitte fristgerecht erledigen.`,
+    ziel: { view: "todos" },
+  };
+}

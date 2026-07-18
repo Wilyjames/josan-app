@@ -20,6 +20,13 @@ import { queryClient } from "../../data/queryClient.js";
 import { clean } from "../../lib/format.js";
 import { isoDay } from "../../lib/dates.js";
 import { todoFehler, zielFehler, berichtFehler } from "./logic.js";
+import { notificationsRepository } from "../notifications/repository.js";
+import { aufgabeZugewiesenNotif, organisationVorgeschlagenNotif, organisationAkzeptiertNotif } from "../notifications/ereignisse.js";
+
+// Envoi de notification best-effort : ne casse jamais l'écriture du todo.
+async function melde(payload) {
+  try { if (payload) await notificationsRepository.sende(payload); } catch { /* notif indisponible */ }
+}
 
 export const KOORD_KEY = "state:koordination";
 
@@ -77,6 +84,11 @@ const kv = {
       ...S,
       todos: alt ? S.todos.map((x) => x.id === neu.id ? neu : x) : [...S.todos, neu],
     });
+    // Wortlaut 18.07 : une NOUVELLE tâche assignée à une Abteilung → ce profil
+    // reçoit la notification (organiser + tenir la Frist).
+    if (!alt && neu.quelle === "zugewiesen" && neu.besitzerRolle)
+      await melde(aufgabeZugewiesenNotif(neu.besitzerRolle,
+        { titel: neu.titel, deadline: neu.deadline, prioritaet: neu.prioritaet, von: neu.zugewiesenVon }));
     return neu;
   },
 
@@ -100,6 +112,10 @@ const kv = {
       organisationDeadline: organisationDeadline || t.deadline || null,
       status: t.status === "offen" ? "in_arbeit" : t.status, updatedAt: jetzt() };
     await sSet(KOORD_KEY, { ...S, todos: S.todos.map((x) => x.id === id ? neu : x) });
+    // Retour à l'Auftraggeber:in (Teamleiter/GF) : organisation à valider.
+    if (neu.zugewiesenVon)
+      await melde(organisationVorgeschlagenNotif(neu.zugewiesenVon,
+        { titel: neu.titel, besitzerRolle: neu.besitzerRolle, organisationDeadline: neu.organisationDeadline }));
     return neu;
   },
 
@@ -110,6 +126,9 @@ const kv = {
     if (!t) throw new Error("Aufgabe nicht gefunden");
     const neu = { ...t, organisationStatus: "akzeptiert", updatedAt: jetzt() };
     await sSet(KOORD_KEY, { ...S, todos: S.todos.map((x) => x.id === id ? neu : x) });
+    // Le porteur est informé que son organisation est acceptée.
+    if (neu.besitzerRolle)
+      await melde(organisationAkzeptiertNotif(neu.besitzerRolle, { titel: neu.titel }));
     return neu;
   },
 

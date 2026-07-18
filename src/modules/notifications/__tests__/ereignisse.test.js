@@ -6,6 +6,7 @@ import {
   STORNO_STATUS, istStornoStatus, stornoLabel, baustelleStorniertNotif,
   stornoNotifikationen, materialGeplantNotif,
   zuweisungStatusNotif, schichtZuweisungNotif, schichtAenderungNotif,
+  aufgabeZugewiesenNotif, organisationVorgeschlagenNotif, organisationAkzeptiertNotif,
 } from "../ereignisse.js";
 import { passtZuWho } from "../logic.js";
 
@@ -119,5 +120,35 @@ describe("routage prioritaire des réponses & planifications", () => {
   it("Schicht geändert → le MA concerné (kritisch), à re-bestätigen", () => {
     const n = schichtAenderungNotif("teddy-noumsi", "Mannheim Rbf", { weekTag: "13.07-19.07.26", block: 3, tag: 1 });
     expect(n).toMatchObject({ an: "ma:teddy-noumsi", typ: "schicht_aenderung", prioritaet: "kritisch", ziel: { tab: "plan", block: 3, tag: 1 } });
+  });
+});
+
+describe("Todos — délégation à une Abteilung (notif + Organisation + Frist)", () => {
+  it("assignation → le profil-cible reçoit la notif (organiser + Frist), livrée à lui seul", () => {
+    const n = aufgabeZugewiesenNotif("fuhrpark", { titel: "Sprinter holen", deadline: "2026-07-22T00:00:00.000Z", prioritaet: "wichtig", von: "teamleiter" });
+    expect(n).toMatchObject({ an: "dispo:fuhrpark", typ: "aufgabe_zugewiesen", prioritaet: "wichtig", ziel: { view: "todos" } });
+    expect(n.text).toMatch(/Organisation vorschlagen/);
+    expect(n.text).toMatch(/Frist einhalten/);
+    expect(n.text).toContain("2026-07-22");
+    // ciblage domaine : livré au Fuhrpark, pas à un autre profil
+    expect(passtZuWho(n, { art: "dispo", drole: "fuhrpark" })).toBe(true);
+    expect(passtZuWho(n, { art: "dispo", drole: "lohn" })).toBe(false);
+    expect(passtZuWho(n, { art: "ma", id: "x" })).toBe(false);
+  });
+
+  it("priorité kritisch conservée", () => {
+    expect(aufgabeZugewiesenNotif("verwaltung", { titel: "X", prioritaet: "kritisch" }).prioritaet).toBe("kritisch");
+  });
+
+  it("Organisation proposée → retour à l'Auftraggeber:in (Überwachung)", () => {
+    const n = organisationVorgeschlagenNotif("teamleiter", { titel: "Sprinter holen", besitzerRolle: "fuhrpark", organisationDeadline: "2026-07-21T00:00:00.000Z" });
+    expect(n).toMatchObject({ an: "dispo:teamleiter", typ: "aufgabe_organisation", ziel: { view: "ueberwachung" } });
+    expect(n.text).toContain("2026-07-21");
+  });
+
+  it("Organisation acceptée → le porteur est notifié", () => {
+    const n = organisationAkzeptiertNotif("fuhrpark", { titel: "Sprinter holen" });
+    expect(n).toMatchObject({ an: "dispo:fuhrpark", typ: "aufgabe_organisation_ok", ziel: { view: "todos" } });
+    expect(n.text).toMatch(/akzeptiert/);
   });
 });

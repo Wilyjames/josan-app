@@ -115,6 +115,12 @@ function AufgabeKarte({ t, td, wer, toast }) {
       </div>
       {t.beschreibung && <div className="kf-item-g">{t.beschreibung}</div>}
 
+      {/* Consigne explicite au profil destinataire (Wortlaut 18.07) */}
+      {zugewiesen && !t.organisationStatus && (t.status === "offen" || t.status === "in_arbeit") &&
+        <div className="hint" style={{ margin: "6px 0", borderLeft: "3px solid #B45A1B", background: "rgba(180,90,27,.08)" }}>
+          📌 {tt("Dir wurde diese Aufgabe zugewiesen. Bitte schlage eine Organisation vor (wie & bis wann) und halte die Frist ein.")}
+        </div>}
+
       {/* Réponse à une tâche assignée : proposer une organisation (Deadline) */}
       {zugewiesen && t.organisationStatus !== "akzeptiert" && (t.status === "offen" || t.status === "in_arbeit") &&
         <div className="td-org no-print">
