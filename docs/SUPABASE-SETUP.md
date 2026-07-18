@@ -17,13 +17,11 @@ But : brancher la vraie base Supabase pour que l'app v2 soit « online » avec d
 2. Project Settings → API : copie **Project URL** et **anon/public key** → transmets-les moi (publiques, OK).
 3. Garde la **service_role key** pour toi (secrète).
 
-### 2. Variables d'environnement (Netlify + local)
-- Front (Netlify → Site settings → Environment variables, par contexte) :
-  - `VITE_SUPABASE_URL` = Project URL
-  - `VITE_SUPABASE_KEY` = anon key
-  - `VITE_VAPID_PUBLIC_KEY` = clé VAPID publique (pour le push ; voir §5)
-  - (optionnel SharePoint : `VITE_MS_CLIENT_ID`, `VITE_MS_TENANT_ID`, `VITE_SHAREPOINT_FILE_URL`)
-- Un fichier `.env` local avec les mêmes VITE_* pour tester en local.
+### 2. Variables d'environnement — HÉBERGEMENT = Cloudflare Workers (wrangler)
+⚠️ Pas Netlify (netlify.toml obsolète). Les `VITE_*` sont **cuites au moment du `npm run build`** (pas de dashboard runtime).
+- Le fichier **`.env` local** (déjà rempli avec `VITE_SUPABASE_URL` + `VITE_SUPABASE_KEY` du staging) suffit : `npm run build` les embarque dans `./dist`, puis `npx wrangler deploy` publie.
+- Ajouter au `.env` avant le build de prod : `VITE_VAPID_PUBLIC_KEY` (push), et optionnel SharePoint (`VITE_MS_CLIENT_ID`, `VITE_MS_TENANT_ID`, `VITE_SHAREPOINT_FILE_URL`).
+- Déploiement : `npx wrangler login` (toi, navigateur) puis `npm run build && npx wrangler deploy`.
 
 ### 3. Appliquer les migrations (20 fichiers) + seed
 Option A — Supabase CLI (recommandé) :
