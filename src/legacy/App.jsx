@@ -3730,6 +3730,9 @@ async function demoAdmin(body,sd){
     const mas=(sd?.mitarbeiter||[]);
     DEMO_KONTEN=mas.slice(0,2).map((m,i)=>({id:"dk-"+m.id,email:m.email||slug(m.name)+"@josan.app",role:"mitarbeiter",drole:null,mitarbeiter_id:m.id,aktiv:true,confirmed:i===0,created_at:""}));
     DEMO_KONTEN.push({id:"dk-el",email:"einsatzleitung@josan.app",role:"disposition",drole:"einsatzleiter",aktiv:true,confirmed:true,created_at:""});
+    // Le compte Administrator connecté apparaît AUSSI dans la liste (comme en prod)
+    // → il peut s'ajouter un 2e rôle via ✎ Rollen (garde-fou : garder master/chefin).
+    DEMO_KONTEN.push({id:"dk-master",email:"master@josan.local",role:"disposition",drole:"master",droles:["master"],aktiv:true,confirmed:true,created_at:""});
   }
   const a=body.action;
   if(a==="list")return{profiles:DEMO_KONTEN.slice()};
@@ -3806,6 +3809,9 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
   const toggleRolle=(d)=>setRollenSel(s=>s.includes(d)?s.filter(x=>x!==d):[...s,d]);
   const saveRollen=async()=>{if(!rollenEdit)return;
     if(!rollenSel.length)return toast&&toast(tt("Mindestens eine Rolle wählen"),"warn");
+    // Garde-fou : on ne se retire pas à soi-même l'accès admin (sinon lock-out).
+    if(mine(rollenEdit)&&!rollenSel.some(r=>r==="master"||r==="chefin"))
+      return toast&&toast(tt("Du musst Administrator oder Geschäftsführung behalten, sonst verlierst du den Zugang."),"warn");
     setBusyK(rollenEdit.id);
     try{await callAdmin({action:"setDroles",userId:rollenEdit.id,droles:rollenSel});
       toast&&toast(tt("Rollen gespeichert"));setRollenEdit(null);await loadKonten();}
@@ -3872,7 +3878,7 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
             <td>{p.email}{mine(p)&&<span className="hint" style={{marginLeft:6}}>({tt("du")})</span>}</td>
             <td><div style={{display:"flex",flexWrap:"wrap",gap:4,alignItems:"center"}}>
               {droleListe(p).map(d=><span key={d} className="wchip" title={tt(DROLE_LABEL[d]||d)}>{DROLE_IC[d]||"•"} {tt(DROLE_LABEL[d]||d)}</span>)}
-              {!mine(p)&&<button className="linkbtn" disabled={busyK===p.id} onClick={()=>openRollen(p)}>✎ {tt("Rollen")}</button>}
+              <button className="linkbtn" disabled={busyK===p.id} onClick={()=>openRollen(p)}>✎ {tt("Rollen")}</button>
             </div></td>
             <td>{p.aktiv===false?"⛔ Deaktiviert":p.confirmed?"✓ Aktiv":"⏳ Eingeladen"}</td>
             <td style={{whiteSpace:"nowrap"}}>

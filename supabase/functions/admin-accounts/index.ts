@@ -39,9 +39,10 @@ Deno.serve(async (req) => {
     const { data: u, error: uErr } = await admin.auth.getUser(jwt);
     if (uErr || !u?.user) return json({ error: "Nicht angemeldet" }, 401);
 
-    // 2) Vérifier qu'il est Master/Chefin
-    const { data: prof } = await admin.from("profiles").select("role,drole").eq("id", u.user.id).maybeSingle();
-    const isAdmin = prof?.role === "disposition" && (prof?.drole === "master" || prof?.drole === "chefin");
+    // 2) Vérifier qu'il est Master/Chefin — via drole OU l'un de ses droles (multi-profils).
+    const { data: prof } = await admin.from("profiles").select("role,drole,droles").eq("id", u.user.id).maybeSingle();
+    const meineRollen = [prof?.drole, ...(Array.isArray(prof?.droles) ? prof.droles : [])];
+    const isAdmin = prof?.role === "disposition" && meineRollen.some((r) => r === "master" || r === "chefin");
     if (!isAdmin) return json({ error: `Keine Berechtigung (role=${prof?.role ?? "null"}, drole=${prof?.drole ?? "null"}, uid=${u.user.id})` }, 403);
 
     const body = await req.json().catch(() => ({}));
@@ -117,7 +118,10 @@ Deno.serve(async (req) => {
       const uniq = [...new Set(droles)];
       const bad = uniq.filter((d) => !ALLOWED.includes(d));
       if (bad.length) return json({ error: "Unbekannte Rolle: " + bad.join(", ") }, 400);
-      if (userId === u.user.id) return json({ error: "Die eigenen Rollen können hier nicht geändert werden." }, 400);
+      // On PEUT se donner plusieurs rôles à soi-même, mais jamais se retirer
+      // l'accès admin (Administrator/Geschäftsführung) — sinon lock-out.
+      if (userId === u.user.id && !uniq.some((r) => r === "master" || r === "chefin"))
+        return json({ error: "Du kannst dir selbst die Admin-Rolle (Administrator/Geschäftsführung) nicht entziehen." }, 400);
       const primary = uniq[0];
       const { error } = await admin.from("profiles")
         .update({ role: "disposition", drole: primary, droles: uniq }).eq("id", userId);
