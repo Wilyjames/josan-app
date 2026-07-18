@@ -2517,19 +2517,38 @@ img,svg,canvas,video{max-width:100%;height:auto}
 }
 
 /* ===================================================================
-   V21 · Multi-profils par compte — sélecteur de profil (pied du tiroir).
-   Wortlaut 18.07 : « le multiple profil pour un email ». Visible seulement
-   si l'e-mail porte plusieurs rôles ; reste affiché sur mobile (contrairement
-   aux réglages thème/langue masqués dans le tiroir).
+   V21 · Multi-profils par compte — PAGE DE CHOIX DU PROFIL (après login).
+   Wortlaut 18.07 : « après la page d'accueil il doit y avoir une deuxième
+   page où celui qui a plusieurs profils peut choisir ». Design premium
+   navy/or cohérent avec l'écran d'accueil ; cartes de profil tap ≥40px.
    =================================================================== */
-.side-profil{display:flex;align-items:center;gap:8px;padding:8px 6px;margin-bottom:8px;
-  border:1px solid rgba(194,154,75,.28);border-radius:12px;background:rgba(194,154,75,.08)}
-.side-profil-l{font-size:10px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;
-  color:${C.primSoft};white-space:nowrap;flex:0 0 auto}
-.side-profil-sel{flex:1 1 auto;min-width:0;background:rgba(255,255,255,.08);color:#EAF0F6;
-  border:1px solid rgba(194,154,75,.34);border-radius:9px;padding:8px 9px;font-size:12.5px;
-  font-weight:700;font-family:inherit;cursor:pointer}
-.side-profil-sel option{color:#12253D}
-@media(max-width:1020px){.side-profil{padding:10px 12px}.side-profil-sel{min-height:40px}}
+.pw-root{position:relative;min-height:100vh;min-height:100dvh;overflow:hidden;
+  background:radial-gradient(1100px 560px at 50% -12%,#17253C 0%,#0C1826 56%,#070E17 100%);
+  display:flex;align-items:center;justify-content:center;font-family:'Inter',system-ui,sans-serif}
+.pw-bg1{position:absolute;inset:0;background:radial-gradient(circle at 28% 30%,rgba(185,154,86,.18),transparent 45%),radial-gradient(circle at 76% 72%,rgba(49,89,138,.24),transparent 52%)}
+.pw-bg2{position:absolute;inset:0;background:repeating-linear-gradient(100deg,rgba(185,154,86,.05) 0 2px,transparent 2px 46px);opacity:.7}
+.pw-wrap{position:relative;z-index:2;width:100%;max-width:760px;padding:clamp(24px,5vh,56px) 20px;
+  display:flex;flex-direction:column;align-items:center;text-align:center}
+.pw-logo{height:60px;width:auto;background:#fff;padding:12px 20px;border-radius:18px;
+  box-shadow:0 22px 52px -18px rgba(0,0,0,.6),inset 0 0 0 1px rgba(194,154,75,.3);margin-bottom:18px}
+.pw-h1{margin:0;color:#fff;font-weight:900;font-size:clamp(26px,6vw,40px);letter-spacing:-.4px}
+.pw-sub{color:#AEB9C6;font-size:clamp(13px,3.4vw,15.5px);font-weight:500;margin:8px 0 26px;max-width:440px}
+.pw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;width:100%}
+.pw-card{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:18px;
+  padding:18px 18px 16px;cursor:pointer;font-family:inherit;transition:transform .16s,border-color .16s,background .16s;
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.pw-card:hover{transform:translateY(-3px);border-color:rgba(212,188,133,.6);background:rgba(212,188,133,.1)}
+.pw-card:active{transform:translateY(-1px)}
+.pw-ic{font-size:30px;line-height:1;filter:drop-shadow(0 4px 10px rgba(0,0,0,.4))}
+.pw-role{color:#fff;font-weight:900;font-size:17px;letter-spacing:.2px}
+.pw-desc{color:#93A0B0;font-size:12px;font-weight:500;line-height:1.45}
+.pw-go{margin-top:6px;color:#EAD9AE;font-weight:800;font-size:12.5px;letter-spacing:.4px}
+.pw-out{margin-top:26px;display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.16);color:#D8DFE9;font-weight:800;font-size:13.5px;font-family:inherit;
+  padding:11px 20px;border-radius:12px;cursor:pointer}
+.pw-out:hover{background:rgba(255,255,255,.12);color:#fff}
+.pw-out svg{width:17px;height:17px}
+@media(max-width:520px){.pw-grid{grid-template-columns:1fr}.pw-logo{height:50px}}
 
 `;

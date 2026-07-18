@@ -13,7 +13,7 @@ import { emLow, tsLabel, clean, isX, euro, parseHM, fmtH, initials, normTel, waL
 import { HAS_WS, DEMO, setDemo, sGet, sSet, MODE } from "../lib/storage.js";
 import { distanceKm } from "../lib/geo.js";
 import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataUrl } from "../lib/files.js";
-import { DROLE_LABEL, DROLE_IC, dpAvatarId, dispoName, DISPO_ALLOW, DISPO_PLAN_SCHREIBT, BILANZ_SECS, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER, droleListe } from "../lib/roles.js";
+import { DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, DISPO_ALLOW, DISPO_PLAN_SCHREIBT, BILANZ_SECS, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER, droleListe } from "../lib/roles.js";
 import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, zuschlaegeFuer, lohnVoll, setPausenregel, normSd, isSakraFn, netMinutes, maByName, rateFor } from "../lib/lohn.js";
 import { PSA_BASE, PSA, SAFE_BASE, SAFE, psaFor, safeFor } from "../lib/psa.js";
 import { FUNKTIONEN, STATUS, MAT_STATUS, packWeek, unpackWeek, emptyBlock, weekEinsaetze, blockDays, computeWeek, allEinsaetze, weekIndexForDate, sakraOf, ruheVerstoesse, buildAbsences, isAbsent, nextShifts, buildICS, weekAuslastung, auslastungStufe, AUSLASTUNG_SEUIL_H, noteStufe } from "../lib/woche.js";
@@ -424,18 +424,29 @@ export default function App({account,onSignOut}={}){
   // Recharge d'abord le journal persisté (localStorage) puis attache les écouteurs.
   useEffect(()=>{ladeDiagnose();const off=installFehlerCapture();return off;},[]);
 
-  // Multi-profils par compte : liste des rôles autorisés + choix actif mémorisé
-  // (par e-mail, le temps de la session) — voir droleListe() et le sélecteur ProfilWechsel.
+  // Multi-profils par compte (Wortlaut 18.07) : un e-mail peut porter plusieurs
+  // rôles. Après la page d'accueil (login), une PAGE DE CHOIX DU PROFIL s'affiche
+  // pour ces comptes ; le choix est mémorisé pour la session (pas de re-demande
+  // à chaque navigation). « Profil wechseln » (Mein Konto) y revient.
   const droleList=useMemo(()=>droleListe(account),[account]);
   const droleKey=account&&account.email?("josan_drole:"+emLow(account.email)):"josan_drole";
-  const switchDrole=(d)=>{if(!droleList.includes(d))return;
+  // Choisit un profil → entre dans l'app avec ce rôle (et le mémorise).
+  const chooseDrole=(d)=>{if(!droleList.includes(d))return;
     try{sessionStorage.setItem(droleKey,d);}catch(_){}
     setViewAsMa(null);setSession({role:"dispo",drole:d});setScreen("dispo");};
+  // Revenir à la page de choix (depuis Mein Konto) — efface le choix mémorisé.
+  const zurProfilwahl=()=>{try{sessionStorage.removeItem(droleKey);}catch(_){}
+    setViewAsMa(null);setSession(null);setScreen("profilwahl");};
   useEffect(()=>{
     if(routedRef.current||!account)return; // router UNE seule fois (sinon écrase les bascules démo)
     if(account.role==="disposition"){
+      let rem=null;try{rem=sessionStorage.getItem(droleKey);}catch(_){}
+      // Plusieurs profils + aucun choix mémorisé → page de choix du profil.
+      if(droleList.length>1&&!(rem&&droleList.includes(rem))){
+        setScreen("profilwahl");routedRef.current=true;return;
+      }
       let start=account.drole||droleList[0]||"master";
-      try{const rem=sessionStorage.getItem(droleKey);if(rem&&droleList.includes(rem))start=rem;}catch(_){}
+      if(rem&&droleList.includes(rem))start=rem;
       if(!droleList.includes(start))start=droleList[0]||"master";
       setSession({role:"dispo",drole:start});
       setScreen("dispo");routedRef.current=true;
@@ -705,8 +716,9 @@ export default function App({account,onSignOut}={}){
       </div>
       <input ref={fileRef} type="file" accept=".xlsx" style={{display:"none"}} onChange={(e)=>{if(e.target.files[0])loadFile(e.target.files[0]);e.target.value="";}}/>
     </div>);
-  // Auto-connexion en cours (données présentes, session en attribution)
-  if(account&&!session)
+  // Auto-connexion en cours (données présentes, session en attribution).
+  // Exception : la page de CHOIX DU PROFIL (multi-profils) s'affiche sans session.
+  if(account&&!session&&screen!=="profilwahl")
     return(<div className="app-bg"><style>{css}</style>
       <div style={{minHeight:"100svh",display:"flex",alignItems:"center",justifyContent:"center",color:"#8894A2",fontFamily:"Inter, sans-serif"}}>Lädt …</div></div>);
 
@@ -736,8 +748,10 @@ export default function App({account,onSignOut}={}){
         if(!m||pin!==(m.pin||"0000"))return false;setSession({role:"ma",name});setScreen("ma");return true;}}/>}
     {screen==="dispo"&&viewAsMa&&data&&<MA {...shared} name={viewAsMa} viewAs
       onHome={()=>setViewAsMa(null)}/>}
+    {screen==="profilwahl"&&<ProfilWahl account={account} droleList={droleList} onPick={chooseDrole}
+      onHome={()=>{if(onSignOut)onSignOut();else{setScreen("landing");setSession(null);}}}/>}
     {screen==="dispo"&&!viewAsMa&&data&&<Dispo {...shared} drole={session?.drole||"master"} account={account}
-      droleList={droleList} onSwitchDrole={switchDrole}
+      droleList={droleList} onProfilwahl={droleList.length>1?zurProfilwahl:null}
       dispoProfiles={dispoProfiles} setDispoProfiles={setDispoProfiles}
       dispoMsgs={dispoMsgs} setDispoMsgs={setDispoMsgs} showroom={showroom} setShowroom={setShowroom}
       updateWeek={updateWeek} addWeek={addWeek} copyWeek={copyWeek}
@@ -860,6 +874,29 @@ const NAVG=[
  //  n'apparaît que pour lui, filtré par `allow` comme les autres).
  ["SYSTEM",[["diagnose","System-Health",I.alert]]],
  ["TEAM",[["konto","Mein Konto",I.user],["showroom","Showroom",I.chat]]]];
+// Multi-profils par compte (Wortlaut 18.07) : page de CHOIX DU PROFIL, affichée
+// juste après la connexion pour un e-mail qui porte plusieurs rôles. Design
+// premium (navy/or, cartes de profil) cohérent avec l'écran d'accueil.
+function ProfilWahl({account,droleList,onPick,onHome}){
+  return(<div className="pw-root"><style>{css}</style>
+    <div className="pw-bg1"/><div className="pw-bg2"/>
+    <div className="pw-wrap">
+      <img className="pw-logo" src="/logo.png" alt="Josan-Bahnbetrieb"/>
+      <h1 className="pw-h1">{tt("Profil wählen")}</h1>
+      <p className="pw-sub">{tt("Dein Konto hat mehrere Profile. Womit möchtest du arbeiten?")}</p>
+      <div className="pw-grid">
+        {(droleList||[]).map(d=>(
+          <button key={d} className="pw-card" onClick={()=>onPick&&onPick(d)}>
+            <span className="pw-ic">{DROLE_IC[d]||"👤"}</span>
+            <span className="pw-role">{tt(DROLE_LABEL[d]||d)}</span>
+            {DROLE_DESC[d]&&<span className="pw-desc">{tt(DROLE_DESC[d])}</span>}
+            <span className="pw-go">{tt("Öffnen")} →</span>
+          </button>))}
+      </div>
+      <button className="pw-out" onClick={onHome}>{I.logout}<span>{tt("Abmelden")}</span></button>
+    </div>
+  </div>);
+}
 // Sélecteur de rôle en démo — menu déroulant raffiné (sections + icônes + avatars)
 function DemoRolePicker({value,label,icon,mitarbeiter,onPick}){
   const[open,setOpen]=useState(false);
@@ -979,16 +1016,6 @@ function Dispo(props){
         <MaViewSwitch list={data.stammdaten.mitarbeiter} onPick={(name)=>{onViewAsMa(name);setMenuOpen(false);}}/>}
       </nav>
       <div className="side-foot">
-        {/* Multi-profils par compte (Wortlaut 18.07) : sélecteur de profil, visible
-            seulement si l'e-mail porte plusieurs rôles. Persisté pour la session. */}
-        {(props.droleList||[]).length>1&&
-          <div className="side-profil no-print">
-            <span className="side-profil-l">{DROLE_IC[drole]||"👤"} {tt("Profil")}</span>
-            <select className="side-profil-sel" value={drole} title={tt("Profil wechseln")}
-              onChange={e=>props.onSwitchDrole&&props.onSwitchDrole(e.target.value)}>
-              {props.droleList.map(d=><option key={d} value={d}>{tt(DROLE_LABEL[d]||d)}</option>)}
-            </select>
-          </div>}
         <div className="ui-tgl no-print">
           <button title={tt("Hell / Dunkel")} onClick={()=>setUi({...ui,theme:ui.theme==="dunkel"?"hell":"dunkel"})}>{ui.theme==="dunkel"?"☀️":"🌙"}</button>
           <button title={tt("Schriftgröße")} onClick={()=>setUi({...ui,fs:ui.fs==="gross"?"normal":"gross"})}>{ui.fs==="gross"?"🔡":"🔠"}</button>
@@ -1118,7 +1145,8 @@ function Dispo(props){
         {view==="notation"&&<StellungnahmeBereich toast={props.toast} akteur={drole}
           mitarbeiter={data.stammdaten.mitarbeiter} week={week}/>}
         {view==="konto"&&<KontoView account={props.account} drole={drole} data={data} toast={props.toast} demoOn={props.demoOn}
-          dispoProfiles={props.dispoProfiles} setDispoProfiles={props.setDispoProfiles}/>}
+          dispoProfiles={props.dispoProfiles} setDispoProfiles={props.setDispoProfiles}
+          droleList={props.droleList} onProfilwahl={props.onProfilwahl}/>}
         {view==="showroom"&&<ShowroomView account={props.account} drole={drole} toast={props.toast} demoOn={props.demoOn}
           dispoProfiles={props.dispoProfiles} setDispoProfiles={props.setDispoProfiles}
           dispoMsgs={props.dispoMsgs} setDispoMsgs={props.setDispoMsgs}
@@ -3717,8 +3745,9 @@ async function demoAdmin(body,sd){
 // Ein Bereich wie das „Profil" beim Mitarbeiter. Jeder sieht seinen Zugang;
 // Master/Chefin vergeben & ändern hier die Rollen des Dispositions-Teams.
 // ================================================================
-function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfiles}){
+function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfiles,droleList,onProfilwahl}){
   const isAdmin=drole==="master"||drole==="chefin";
+  const mehrProfile=(droleList||[]).length>1&&typeof onProfilwahl==="function";
   const sd=data?.stammdaten;
   const[pwOpen,setPwOpen]=useState(false);
   // Infos perso de l'accès connecté (nom, tél, anniversaire, photo) — partagées au sein de la Dispo
@@ -3792,7 +3821,9 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
           </div>
           <div className="rowbtns" style={{marginTop:2}}>
             <button className="btn-prim" style={{width:"auto"}} onClick={saveInfo}>{tt("Speichern")}</button>
-            <button className="btn-ghost" style={{width:"auto"}} onClick={openPw}>🔑 {tt("Passwort ändern")}</button></div>
+            <button className="btn-ghost" style={{width:"auto"}} onClick={openPw}>🔑 {tt("Passwort ändern")}</button>
+            {mehrProfile&&<button className="btn-ghost" style={{width:"auto"}} onClick={onProfilwahl}>🔀 {tt("Profil wechseln")}</button>}</div>
+          {mehrProfile&&<div className="hint" style={{marginTop:2}}>{tt("Dein Konto hat mehrere Profile")}: {droleList.map(d=>tt(DROLE_LABEL[d]||d)).join(" · ")}.</div>}
         </div>
       </div>
     </Sec>
