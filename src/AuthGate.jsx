@@ -187,7 +187,7 @@ export default function AuthGate() {
           </div>
         </form>
         <div style={{ color: "rgba(255,255,255,.55)", fontSize: 11.5, marginTop: 18, textAlign: "center", letterSpacing: ".02em", textShadow: "0 1px 8px rgba(0,0,0,.6)" }}>
-          © {new Date().getFullYear()} Josan-Bahnbetrieb · Entwickelt von <span style={{ color: "#D4BC85", fontWeight: 700 }}>Romuald Wilfrid Nya</span>
+          © {new Date().getFullYear()} · Entwickelt von <span style={{ color: "#D4BC85", fontWeight: 700 }}>Romuald Wilfrid Nya</span>
         </div>
       </div>
     </div>
