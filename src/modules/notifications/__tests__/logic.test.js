@@ -210,10 +210,11 @@ describe("A5 — routage strict + jamais de clic mort", () => {
 
   it("tronc commun (an:'dispo') : livré seulement aux profils qui peuvent ouvrir la cible", () => {
     const antrag = { an: "dispo", typ: "antrag_krank", ziel: { view: "antr" } };
-    // 'antr' n'existe que chez einsatzleiter/master/chefin → eux seuls le reçoivent.
-    for (const drole of ["master", "chefin", "einsatzleiter"])
+    // 'antr' (Anträge, incl. Tausch/Vorschuss depuis 18.07) existe chez
+    // master/chefin/einsatzleiter/teamleiter/verwaltung/lohn → eux seuls le reçoivent.
+    for (const drole of ["master", "chefin", "einsatzleiter", "teamleiter", "verwaltung", "lohn"])
       expect(wirdGeliefert(antrag, { art: "dispo", drole })).toBe(true);
-    for (const drole of ["statistiker", "kraftstoff", "lohn", "material", "lnb"])
+    for (const drole of ["statistiker", "kraftstoff", "material", "lnb", "fuhrpark"])
       expect(wirdGeliefert(antrag, { art: "dispo", drole })).toBe(false);
   });
 

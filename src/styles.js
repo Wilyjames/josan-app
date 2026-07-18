@@ -2477,4 +2477,43 @@ img,svg,canvas,video{max-width:100%;height:auto}
  .k2-dayh .k2-in.t,.k2-dayh .k2-in.s{flex:1 1 100%;width:100%}
 }
 
+/* ===================================================================
+   V20 · EN-TÊTES DE SECTION (.sec-h) — premium & 100 % lisibles mobile
+   Wortlaut 18.07 : « tous ces menus doivent avoir leur header mieux
+   redesigné, plus beau et surtout mobile responsive » (ex. RECHNUNGEN —
+   LEISTUNGSZEITRAUM tronqué). Le titre ne se coupe plus : il passe à la
+   ligne ; l'accent doré + la typo serif sont affinés. S'applique partout.
+   =================================================================== */
+.sec-h{
+  background:linear-gradient(180deg,#FFFFFF 0%,#FAF6EC 100%);
+  border-bottom:1px solid #ECE3D2;
+  align-items:center;flex-wrap:wrap;row-gap:2px;position:relative;
+}
+.sec-h:after{content:"";position:absolute;left:0;right:auto;bottom:-1px;
+  width:48px;height:2.5px;border-radius:0 3px 3px 0;
+  background:linear-gradient(90deg,${C.primDeep},${C.primSoft});opacity:.95}
+.sec-n{background:transparent;color:${C.primDeep};font-family:var(--serif);
+  font-weight:700;font-size:17px;padding:12px 4px 12px 16px;min-width:0;
+  box-shadow:none;border-radius:0;flex:0 0 auto;line-height:1}
+.sec-t{color:${C.ink};font-family:var(--serif);font-weight:600;font-size:15px;
+  letter-spacing:.15px;text-transform:none;text-shadow:none;line-height:1.28;
+  padding:12px 14px 12px 9px;white-space:normal;overflow-wrap:anywhere;
+  flex:1 1 auto;min-width:0}
+.sec-h .wchip,.sec-h .conf-pill{flex:0 0 auto}
+[data-theme=dark] .sec-h{background:linear-gradient(180deg,#1E2836,#18212D);border-bottom-color:#2A3543}
+[data-theme=dark] .sec-t{color:#EAF0F6}
+[data-theme=dark] .sec-n{color:#E4C98D}
+
+/* Mobile : le titre s'affiche EN ENTIER (fini l'ellipsis de V19) ; l'action
+   éventuelle passe proprement à la ligne. */
+@media(max-width:760px){
+ .sec-h{padding-right:6px}
+ .sec-h .sec-t{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;
+   font-size:14px;flex:1 1 100%;padding-bottom:4px}
+ .sec-h .sec-n{font-size:15px;padding:11px 4px 4px 14px}
+ .sec-h>.grow{display:none}                 /* plus besoin du spacer : le titre prend toute la ligne */
+ .sec-h button,.sec-h .btn,.sec-h .btn-ghost,.sec-h .btn-prim{margin:0 8px 8px auto!important}
+ .sec-h .wchip,.sec-h .conf-pill{margin:0 0 6px 14px}
+}
+
 `;
