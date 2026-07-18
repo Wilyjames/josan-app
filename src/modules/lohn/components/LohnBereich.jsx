@@ -29,6 +29,11 @@ import {
   berechneLohnMonat, maVerlauf, maMonatDetail, monateVerfuegbar,
   statusMapAlle, csvMonat, csvDatev, csvVerlauf,
 } from "../logic.js";
+// Export premium (gabarit unique navy/or — PLAN-V2 §11)
+import { neuesDokument, kpiBlock, tabelleBlock, textBlock } from "../../../lib/export/dokument.js";
+import { erzeugePremiumPdf } from "../../../lib/export/pdf.js";
+import { erzeugePremiumExcel } from "../../../lib/export/excel.js";
+import { exEuro, exStundenDez, dateiName } from "../../../lib/export/brand.js";
 
 const eur = (x) => euro(Math.round((+x || 0) * 100) / 100);
 function ladeCsv(name, text) {
@@ -88,6 +93,56 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast }) {
   const csv = () => { ladeCsv(`Josan_Lohn_${mk}.csv`, csvMonat(res)); toast && toast(tt("Lohn-CSV exportiert")); };
   const datev = () => { ladeCsv(`Josan_DATEV_Lohn_${mk}.csv`, csvDatev(res, sd)); toast && toast(tt("DATEV-Export erstellt")); };
 
+  // --- Modèle commun PDF + Excel premium (gabarit navy/or, §11/§24) ---
+  const lohnKopf = [tt("Mitarbeiter"), tt("Einsätze"), tt("Netto-Std"), tt("Grundlohn"), tt("Zuschläge"), tt("Brutto")];
+  const brutto = (A) => (A.bruttoGerundet != null ? A.bruttoGerundet : A.brutto);
+  const pdf = async () => {
+    try {
+      const dok = neuesDokument({
+        titel: tt("Lohn-Monat"), untertitel: monthLabel(mk),
+        meta: [[tt("Monat"), monthLabel(mk)], [tt("Mitarbeiter"), String(res.summe.mitarbeiter || res.rows.length)]],
+        dateiname: dateiName("Lohn", "pdf", mk),
+        bloecke: [
+          kpiBlock([
+            { label: tt("Mitarbeiter"), wert: String(res.summe.mitarbeiter || res.rows.length) },
+            { label: tt("Netto-Stunden"), wert: exStundenDez(res.summe.netMin) },
+            { label: tt("Brutto-Summe"), wert: exEuro(res.summe.bruttoGerundet != null ? res.summe.bruttoGerundet : res.summe.brutto) },
+          ]),
+          tabelleBlock({
+            titel: tt("LOHN-MONAT — AUTOMATISCH"),
+            kopf: lohnKopf, ausrichtung: ["l", "r", "r", "r", "r", "r"],
+            zeilen: res.rows.map((A) => [A.name, A.count, exStundenDez(A.netMin),
+              exEuro(A.grund), exEuro(A.zuschlagSum), exEuro(brutto(A))]),
+            summe: [tt("Summe"), res.summe.count, exStundenDez(res.summe.netMin),
+              exEuro(res.summe.grund), exEuro(res.summe.zuschlagSum),
+              exEuro(res.summe.bruttoGerundet != null ? res.summe.bruttoGerundet : res.summe.brutto)],
+          }),
+          textBlock(tt("Grundlohn = Netto-Stunden × Stundensatz je Funktion · Zuschläge nach den Regeln. Storniert & unbezahlter Ausfall zählen nicht.") +
+            (konfig.nurBestaetigt ? " " + tt("Es zählen nur bestätigte Stunden (grün).") : ""), "hinweis"),
+        ],
+      });
+      await erzeugePremiumPdf(dok);
+      toast && toast(tt("PDF exportiert"));
+    } catch { toast && toast(tt("Export fehlgeschlagen")); }
+  };
+  const excel = async () => {
+    try {
+      await erzeugePremiumExcel({
+        titel: tt("Lohn-Monat"), untertitel: monthLabel(mk), dateiname: dateiName("Lohn", "xlsx", mk),
+        blaetter: [{
+          name: tt("Lohn"), titel: tt("Lohn-Monat"), untertitel: monthLabel(mk),
+          kopf: lohnKopf, format: ["text", "int", "num2", "euro", "euro", "euro"],
+          breiten: [28, 10, 12, 14, 14, 14],
+          zeilen: res.rows.map((A) => [A.name, A.count, +(A.netMin / 60).toFixed(2), A.grund, A.zuschlagSum, brutto(A)]),
+          summe: [tt("Summe"), res.summe.count, +(res.summe.netMin / 60).toFixed(2),
+            res.summe.grund, res.summe.zuschlagSum,
+            res.summe.bruttoGerundet != null ? res.summe.bruttoGerundet : res.summe.brutto],
+        }],
+      });
+      toast && toast(tt("Excel exportiert"));
+    } catch { toast && toast(tt("Export fehlgeschlagen")); }
+  };
+
   return (
     <div className="kf-lt stk">
       <section className="sec">
@@ -100,6 +155,8 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast }) {
               <span className="mp-l">{monthLabel(mk)}</span>
               <button onClick={() => setMk(monate[Math.min(monate.length - 1, mi + 1)])} disabled={mi < 0 || mi >= monate.length - 1}>›</button>
             </div>
+            <button className="btn" onClick={pdf} title={tt("Premium-PDF (Navy/Gold, Kopf & Logo)")}>{tt("PDF")}</button>
+            <button className="btn" onClick={excel} title={tt("Premium-Excel mit Summenformeln")}>{tt("Excel")}</button>
             <button className="btn" onClick={csv}>{tt("CSV")}</button>
             <button className="btn" onClick={datev} title={tt("Eine Zeile je Mitarbeiter und Lohnart — für DATEV/Steuerberater")}>{tt("DATEV")}</button>
           </div>

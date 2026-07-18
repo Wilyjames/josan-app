@@ -1,0 +1,93 @@
+// ============================================================
+//  Josan-Export — Marken-Fundament (PLAN-V2 §1.5 / §11, Wortlaut :
+//  « tout les export de l'app doivent etre retravailler de façon très
+//  premium … un gabarit premium unique — logo, typographie,
+//  en-têtes/pieds de page — réutilisé PARTOUT = cohérence totale »).
+//
+//  EINZIGE Quelle der Export-Identität (Navy/Gold, Logo, Typo,
+//  Zahlen-/Datums-Formate, Dateinamen). Sowohl der PDF-Motor
+//  (lib/export/pdf.js) als auch der Excel-Motor (lib/export/excel.js)
+//  ziehen ihre Farben und Metadaten von hier — kein Export definiert
+//  je wieder eigene Farben. Farbwerte gespiegelt aus styles.js (C.*).
+// ============================================================
+import { LOGO, LOGO_GOLD } from "../logo.js";
+
+export { LOGO, LOGO_GOLD };
+
+// ---------- Farbpalette (Hex, ohne #) — gespiegelt aus styles.js C.* ----------
+export const FARBEN = {
+  navy:     "0C1826", // C.shell  — Kopfband
+  navy2:    "13233A", // C.shell2
+  navy3:    "1B324E", // C.shell3 — Block-Titel
+  gold:     "B0893C", // C.prim
+  goldSoft: "D4BC85", // C.primSoft
+  goldPale: "F4EBD6", // C.primPale
+  goldDeep: "8F7434", // C.primDeep
+  cream:    "FAF8F4", // C.paper — Zebra hell
+  cream2:   "F6EFDD", // wärmeres Creme (Zeilen)
+  weiss:    "FFFFFF",
+  line:     "EAE5DB", // C.line
+  lineSoft: "F1ECE2", // C.lineSoft
+  ink:      "1A2738", // C.ink — Text
+  body:     "45505F", // C.body
+  slate:    "72767E", // C.slate — Sekundärtext
+  slate2:   "9AA0A8",
+  green:    "3E7A4C", // C.green
+  red:      "A2332F", // C.red
+  amber:    "B06A22", // C.amber
+};
+
+/** Hex (ohne #) → ExcelJS-ARGB "FFRRGGBB". */
+export const argb = (hex) => "FF" + String(hex || "").replace(/^#/, "").toUpperCase();
+
+/** Hex (ohne #) → jsPDF-RGB-Tripel [r,g,b]. */
+export function rgb(hex) {
+  const h = String(hex || "").replace(/^#/, "");
+  return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+}
+
+// ---------- Firmen-Metadaten (Kopf/Fuß aller Exporte) ----------
+export const FIRMA = {
+  name: "Josan-Bahnbetrieb",
+  claim: "Einsatzplanung & Controlling",
+  fuss: "Josan-Bahnbetrieb · Einsatzplanung — automatisch erzeugt aus dem Josan-Cockpit",
+  vertraulich: "Vertraulich — nur zur internen Verwendung",
+};
+
+// ---------- Export-Formatierer (Zahlen tabellarisch, DE-Norm) ----------
+/** Betrag deutsch: 1.234,56 € (tabellenfähig). */
+export function exEuro(n) {
+  const v = Math.round((+n || 0) * 100) / 100;
+  return v.toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
+}
+/** Dezimalzahl deutsch ohne €. */
+export function exZahl(n, dez = 2) {
+  return (Number(n) || 0).toLocaleString("de-DE", { minimumFractionDigits: dez, maximumFractionDigits: dez });
+}
+/** Minuten → dezimale Stunden "7,50" (Steuerberater-Norm). */
+export function exStundenDez(min) {
+  return exZahl((min || 0) / 60, 2);
+}
+/** Minuten → "7:30" (Anzeige). */
+export function exStundenHM(min) {
+  const m = Math.max(0, Math.round(min || 0));
+  return `${Math.floor(m / 60)}:${String(m % 60).padStart(2, "0")}`;
+}
+/** Date → "18.07.2026". */
+export function exDatum(d) {
+  const x = d instanceof Date ? d : new Date(d);
+  if (isNaN(x)) return "—";
+  return `${String(x.getDate()).padStart(2, "0")}.${String(x.getMonth() + 1).padStart(2, "0")}.${x.getFullYear()}`;
+}
+/** Zeitstempel jetzt "18.07.2026, 14:05". */
+export function exJetzt() {
+  const d = new Date();
+  return `${exDatum(d)}, ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+}
+
+/** Standard-Dateiname: Josan_<Bereich>_<ISO-Datum>.<ext>. */
+export function dateiName(bereich, ext, suffix) {
+  const iso = new Date().toISOString().slice(0, 10);
+  const teil = [bereich, suffix].filter(Boolean).join("_").replace(/[^\w.\-]+/g, "-");
+  return `Josan_${teil}_${iso}.${ext}`;
+}

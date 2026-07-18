@@ -25,6 +25,11 @@ import {
   rentabilitaetJeBaustelle, SORT_FELDER, defizitAnalyse,
   EIGEN_KATEGORIEN, eigeneKostenFehler,
 } from "../logic.js";
+// Export premium (gabarit unique navy/or — PLAN-V2 §11)
+import { neuesDokument, kpiBlock, tabelleBlock, textBlock } from "../../../lib/export/dokument.js";
+import { erzeugePremiumPdf } from "../../../lib/export/pdf.js";
+import { erzeugePremiumExcel } from "../../../lib/export/excel.js";
+import { exEuro, dateiName, FARBEN } from "../../../lib/export/brand.js";
 
 const zahl = (s) => (clean(String(s)) === "" ? null : parseFloat(String(s).replace(",", ".")));
 const eur = (x) => euro(Math.round((+x || 0) * 100) / 100);
@@ -202,6 +207,76 @@ function RentabilitaetTab({ ctx, goto }) {
     ctx.toast && ctx.toast(tt("CSV exportiert"));
   };
 
+  // --- Modèle de document commun (PDF + Excel premium, même gabarit) ---
+  const untertitel = `${tt(periodeLabel(periode))} — ${res.ankerKey}`;
+  const kopf = [tt("Baustelle"), tt("Kunde"), tt("Erlös"), tt("Lohn"), tt("Kraftstoff"),
+    tt("Sonstige"), tt("davon Pauschal"), tt("Kosten"), tt("Gewinn"), tt("Marge %")];
+  const summeRow = res.summe;
+  const kpis = () => [
+    { label: tt("Erlös"), wert: exEuro(summeRow.erloes) },
+    { label: tt("Kosten"), wert: exEuro(summeRow.kosten) },
+    { label: tt("Gewinn"), wert: exEuro(summeRow.gewinn), farbe: summeRow.gewinn < 0 ? FARBEN.red : FARBEN.green,
+      sub: summeRow.marge == null ? "" : `${tt("Marge")} ${summeRow.marge} %` },
+    { label: tt("Baustellen im Minus"), wert: String(summeRow.defizitaer || 0),
+      farbe: summeRow.defizitaer ? FARBEN.red : FARBEN.green },
+  ];
+  const pauschalHinweis = res.pauschal.gesamt > 0
+    ? `${tt("Pauschal-Umlage")}: ${exEuro(res.pauschal.gesamt)} ${tt("auf")} ${res.pauschal.anzahlBaustellen} `
+      + `${tt("Baustellen verteilt")} — ${tt("davon Besondere Fahrten (Kraftstoff)")} ${exEuro(res.pauschal.carburant)}`
+      + `${res.pauschal.kosten > 0 ? ` + ${tt("globale Kosten")} ${exEuro(res.pauschal.kosten)}` : ""} `
+      + `(${tt("Schlüssel: pro Kopf & Tag")})`
+    : null;
+
+  const pdf = async () => {
+    try {
+      const dok = neuesDokument({
+        titel: tt("Rentabilität je Baustelle"), untertitel,
+        meta: [[tt("Zeitraum"), res.ankerKey], [tt("Baustellen"), String(res.zeilen.length)]],
+        querformat: true,
+        dateiname: dateiName("Rentabilitaet", "pdf", res.ankerKey),
+        bloecke: [
+          kpiBlock(kpis()),
+          tabelleBlock({
+            titel: tt("RENTABILITÄT JE BAUSTELLE"),
+            kopf,
+            ausrichtung: ["l", "l", "r", "r", "r", "r", "r", "r", "r", "r"],
+            zeilen: res.zeilen.map((r) => [r.baustelle, r.kunde || "—", exEuro(r.erloes),
+              exEuro(r.lohn), exEuro(r.kraftstoff), exEuro(r.sonstige), exEuro(r.pauschalUmlage),
+              exEuro(r.kosten), `${r.gewinn >= 0 ? "▲ " : "▼ "}${exEuro(r.gewinn)}`,
+              r.marge == null ? "—" : `${r.marge} %`]),
+            summe: [tt("Summe"), "", exEuro(summeRow.erloes), exEuro(summeRow.lohn),
+              exEuro(summeRow.kraftstoff), exEuro(summeRow.sonstige), exEuro(summeRow.pauschalUmlage),
+              exEuro(summeRow.kosten), exEuro(summeRow.gewinn),
+              summeRow.marge == null ? "—" : `${summeRow.marge} %`],
+          }),
+          pauschalHinweis ? textBlock(pauschalHinweis, "hinweis") : null,
+        ],
+      });
+      await erzeugePremiumPdf(dok);
+      ctx.toast && ctx.toast(tt("PDF exportiert"));
+    } catch { ctx.toast && ctx.toast(tt("Export fehlgeschlagen")); }
+  };
+
+  const excel = async () => {
+    try {
+      await erzeugePremiumExcel({
+        titel: tt("Rentabilität je Baustelle"), untertitel,
+        dateiname: dateiName("Rentabilitaet", "xlsx", res.ankerKey),
+        blaetter: [{
+          name: tt("Rentabilität"),
+          titel: tt("Rentabilität je Baustelle"), untertitel,
+          kopf, format: ["text", "text", "euro", "euro", "euro", "euro", "euro", "euro", "euro", "num2"],
+          breiten: [26, 20, 14, 14, 14, 14, 14, 14, 14, 10],
+          zeilen: res.zeilen.map((r) => [r.baustelle, r.kunde || "", r.erloes, r.lohn, r.kraftstoff,
+            r.sonstige, r.pauschalUmlage, r.kosten, r.gewinn, r.marge ?? null]),
+          summe: [tt("Summe"), "", summeRow.erloes, summeRow.lohn, summeRow.kraftstoff,
+            summeRow.sonstige, summeRow.pauschalUmlage, summeRow.kosten, summeRow.gewinn, summeRow.marge ?? null],
+        }],
+      });
+      ctx.toast && ctx.toast(tt("Excel exportiert"));
+    } catch { ctx.toast && ctx.toast(tt("Export fehlgeschlagen")); }
+  };
+
   const analyse = (r) => {
     try { sessionStorage.setItem(DEFIZIT_SEL, r.baustelle); } catch { /* noop */ }
     goto && goto("defizit");
@@ -219,6 +294,8 @@ function RentabilitaetTab({ ctx, goto }) {
                 {SORT_FELDER.map((f) => <option key={f} value={f}>{tt(sortLabel(f))}</option>)}
               </select>
             </label>
+            <button className="btn" onClick={pdf} title={tt("Premium-PDF (Navy/Gold, Kopf & Logo)")}>{tt("PDF")}</button>
+            <button className="btn" onClick={excel} title={tt("Premium-Excel mit Summenformeln")}>{tt("Excel")}</button>
             <button className="btn" onClick={csv}>{tt("CSV")}</button>
           </div>
         </div>

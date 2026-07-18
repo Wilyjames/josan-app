@@ -1,0 +1,204 @@
+// ============================================================
+//  Josan-Export — PDF-Motor (Premium-Gabarit, EINZIG für alle PDFs).
+//  Rendert ein Dokument-Modell (lib/export/dokument.js) als A4-PDF mit
+//  Navy/Gold-Kopfband + Logo, Meta-Zeile, KPI-Karten, gestylten
+//  Tabellen (autoTable) und Fußzeile mit Seitenzahl auf JEDER Seite.
+//
+//  jsPDF + jspdf-autotable werden LAZY per dynamischem Import geladen
+//  (kein Gewicht im Haupt-Bundle — Anforderung „200 Mitarbeiter,
+//  Cache/Speicher"). Reine I/O-Schicht; der Aufbau ist in dokument.js.
+// ============================================================
+import { FARBEN, FIRMA, LOGO_GOLD, rgb } from "./brand.js";
+
+const M = 40;               // Seitenrand
+const BAND_H = 58;          // Höhe Kopfband
+const FUSS_RES = 46;        // reservierte Fußzeilenhöhe
+const AUSR = { l: "left", r: "right", c: "center" };
+
+/** Zeichnet Kopfband (+ Meta auf Seite 1) und Fußzeile auf EINE Seite. */
+function rahmen(doc, dok, seite, gesamt, logoBild) {
+  const W = doc.internal.pageSize.getWidth();
+  const H = doc.internal.pageSize.getHeight();
+
+  // --- Kopfband (Navy) ---
+  doc.setFillColor(...rgb(FARBEN.navy));
+  doc.rect(0, 0, W, BAND_H, "F");
+  // Logo (Gold-Monochrom) links im Band
+  let textX = M;
+  if (logoBild) {
+    try {
+      const h = 30, w = h * (logoBild.width / logoBild.height);
+      doc.addImage(logoBild.data, "PNG", M, (BAND_H - h) / 2, w, h);
+      textX = M + w + 14;
+    } catch { /* Fallback: nur Wortmarke */ }
+  }
+  // Wortmarke
+  doc.setTextColor(...rgb(FARBEN.goldSoft));
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(15);
+  doc.text(FIRMA.name.toUpperCase(), textX, 26);
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(8);
+  doc.setTextColor(...rgb(FARBEN.goldPale));
+  doc.text(FIRMA.claim, textX, 40);
+  // Dokument-Titel rechts im Band
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(13);
+  doc.setTextColor(...rgb(FARBEN.weiss));
+  doc.text(dok.titel, W - M, 25, { align: "right" });
+  if (dok.untertitel) {
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(9);
+    doc.setTextColor(...rgb(FARBEN.goldSoft));
+    doc.text(dok.untertitel, W - M, 40, { align: "right" });
+  }
+  // Gold-Linie unter dem Band
+  doc.setDrawColor(...rgb(FARBEN.gold));
+  doc.setLineWidth(1.4);
+  doc.line(0, BAND_H, W, BAND_H);
+
+  // --- Meta nur auf Seite 1 ---
+  if (seite === 1 && dok.meta && dok.meta.length) {
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(8.5);
+    doc.setTextColor(...rgb(FARBEN.slate));
+    const teile = dok.meta.map(([k, v]) => `${k}: ${v}`);
+    doc.text(teile.join("      "), M, BAND_H + 17, { maxWidth: W - 2 * M });
+  }
+
+  // --- Fußzeile (jede Seite) ---
+  const fy = H - 26;
+  doc.setDrawColor(...rgb(FARBEN.line));
+  doc.setLineWidth(0.6);
+  doc.line(M, fy - 10, W - M, fy - 10);
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(7.5);
+  doc.setTextColor(...rgb(FARBEN.slate2));
+  doc.text(FIRMA.fuss, M, fy, { maxWidth: W - 2 * M - 120 });
+  doc.setTextColor(...rgb(FARBEN.slate));
+  doc.text(`Seite ${seite} von ${gesamt}  ·  ${dok.erstelltAm}`, W - M, fy, { align: "right" });
+}
+
+/** KPI-Karten zeichnen; gibt das neue Y zurück. */
+function zeichneKpis(doc, kpis, y, contentW) {
+  if (!kpis || !kpis.length) return y;
+  const n = kpis.length, gap = 10;
+  const cw = (contentW - gap * (n - 1)) / n, ch = 52;
+  kpis.forEach((k, i) => {
+    const x = M + i * (cw + gap);
+    doc.setFillColor(...rgb(FARBEN.cream2));
+    doc.roundedRect(x, y, cw, ch, 6, 6, "F");
+    doc.setFillColor(...rgb(k.farbe ? k.farbe.replace(/^#/, "") : FARBEN.gold));
+    doc.roundedRect(x, y, 4, ch, 2, 2, "F");
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(6.5);
+    doc.setTextColor(...rgb(FARBEN.slate));
+    doc.text(String(k.label || "").toUpperCase(), x + 12, y + 15, { maxWidth: cw - 18 });
+    doc.setFontSize(15);
+    doc.setTextColor(...rgb(FARBEN.navy));
+    doc.text(String(k.wert == null ? "" : k.wert), x + 12, y + 33, { maxWidth: cw - 18 });
+    if (k.sub) {
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(7);
+      doc.setTextColor(...rgb(FARBEN.body));
+      doc.text(String(k.sub), x + 12, y + 45, { maxWidth: cw - 18 });
+    }
+  });
+  return y + ch + 14;
+}
+
+/**
+ *  Erzeugt und lädt das Premium-PDF (Browser). Wirft bei Fehler.
+ *  @param dok  Dokument-Modell aus lib/export/dokument.js
+ */
+export async function erzeugePremiumPdf(dok) {
+  if (!dok || !dok.titel) throw new Error("Kein gültiges Dokument");
+  const { jsPDF } = await import("jspdf");
+  const atm = await import("jspdf-autotable");
+  const autoTable = atm.default || atm.autoTable;
+
+  const doc = new jsPDF({ orientation: dok.querformat ? "landscape" : "portrait", unit: "pt", format: "a4" });
+  const W = doc.internal.pageSize.getWidth();
+  const H = doc.internal.pageSize.getHeight();
+  const contentW = W - 2 * M;
+  const marginTopCont = BAND_H + 14;
+  const pageBottom = H - FUSS_RES;
+
+  // Logo-Metadaten einmal lesen (für Seitenverhältnis)
+  let logoBild = null;
+  try {
+    const p = doc.getImageProperties(LOGO_GOLD);
+    logoBild = { data: LOGO_GOLD, width: p.width, height: p.height };
+  } catch { logoBild = null; }
+
+  // Inhalt oben-nach-unten anordnen
+  let y = (dok.meta && dok.meta.length ? BAND_H + 30 : marginTopCont) + 4;
+
+  for (const block of dok.bloecke) {
+    if (block.typ === "kpis") {
+      if (y + 66 > pageBottom) { doc.addPage(); y = marginTopCont; }
+      y = zeichneKpis(doc, block.kpis, y, contentW);
+    } else if (block.typ === "text") {
+      const hinweis = block.stil === "hinweis";
+      doc.setFont("helvetica", hinweis ? "italic" : "normal");
+      doc.setFontSize(8.5);
+      const zeilen = doc.splitTextToSize(block.text, contentW - (hinweis ? 20 : 0));
+      const bh = zeilen.length * 11 + (hinweis ? 14 : 6);
+      if (y + bh > pageBottom) { doc.addPage(); y = marginTopCont; }
+      if (hinweis) {
+        doc.setFillColor(...rgb(FARBEN.lineSoft));
+        doc.roundedRect(M, y - 2, contentW, bh - 4, 5, 5, "F");
+        doc.setTextColor(...rgb(FARBEN.body));
+        doc.text(zeilen, M + 10, y + 11);
+      } else {
+        doc.setTextColor(...rgb(FARBEN.body));
+        doc.text(zeilen, M, y + 9);
+      }
+      y += bh;
+    } else if (block.typ === "tabelle") {
+      if (block.titel) {
+        if (y + 24 > pageBottom) { doc.addPage(); y = marginTopCont; }
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(9.5);
+        doc.setTextColor(...rgb(FARBEN.navy3));
+        doc.text(block.titel, M, y + 10);
+        y += 18;
+      }
+      const columnStyles = {};
+      block.ausrichtung.forEach((a, i) => { columnStyles[i] = { halign: AUSR[a] || "left" }; });
+      autoTable(doc, {
+        startY: y,
+        head: [block.kopf],
+        body: block.zeilen.length ? block.zeilen : [block.kopf.map(() => "—")],
+        foot: block.summe ? [block.summe] : undefined,
+        margin: { left: M, right: M, top: marginTopCont, bottom: FUSS_RES + 6 },
+        tableWidth: contentW,
+        styles: {
+          font: "helvetica", fontSize: 8, cellPadding: { top: 4, right: 6, bottom: 4, left: 6 },
+          textColor: rgb(FARBEN.ink), lineColor: rgb(FARBEN.line), lineWidth: 0.5, overflow: "linebreak",
+        },
+        headStyles: {
+          fillColor: rgb(block.akzent ? block.akzent.replace(/^#/, "") : FARBEN.navy),
+          textColor: rgb(FARBEN.goldSoft), fontStyle: "bold", fontSize: 8, lineColor: rgb(FARBEN.navy2), lineWidth: 0.5,
+        },
+        footStyles: {
+          fillColor: rgb(FARBEN.goldPale), textColor: rgb(FARBEN.navy), fontStyle: "bold", fontSize: 8.5,
+          lineColor: rgb(FARBEN.goldSoft), lineWidth: 0.5,
+        },
+        alternateRowStyles: { fillColor: rgb(FARBEN.cream2) },
+        columnStyles,
+      });
+      y = (doc.lastAutoTable ? doc.lastAutoTable.finalY : y) + 16;
+    }
+  }
+
+  // Kopf-/Fußzeilen zum Schluss auf ALLE Seiten (füllen reservierte Ränder)
+  const gesamt = doc.getNumberOfPages();
+  for (let s = 1; s <= gesamt; s++) {
+    doc.setPage(s);
+    rahmen(doc, dok, s, gesamt, logoBild);
+  }
+
+  doc.save(dok.dateiname || "Josan_Export.pdf");
+  return true;
+}
