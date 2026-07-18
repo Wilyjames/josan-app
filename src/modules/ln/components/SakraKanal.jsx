@@ -52,7 +52,7 @@ export default function SakraKanal({ data, mich, toast }) {
           <div className="kanal-head">
             <b>{kanal.mitglieder.length}</b> {tt("Sakras")}
             <button className="linkbtn" style={{ marginLeft: 10 }} onClick={() => setZeigeMitglieder((v) => !v)}>
-              {zeigeMitglieder ? tt("Mitglieder ausblenden ▴") : tt("Mitglieder & Anrufen ▾")}
+              {zeigeMitglieder ? tt("Mitglieder ausblenden ▴") : tt("Mitglieder & Kontakt ▾")}
             </button>
             <span className="grow" />
             <span className="kanal-mem">
@@ -60,7 +60,8 @@ export default function SakraKanal({ data, mich, toast }) {
             </span>
           </div>
 
-          {/* Liste des membres avec appel direct (tel:/WhatsApp) — §16 destinataires précis. */}
+          {/* Liste des membres avec contact direct (WhatsApp/E-Mail) — destinataires précis.
+              Décision 18.07 « laisse les appels » : plus de bouton d'appel ici. */}
           {zeigeMitglieder && (
             <div className="kanal-mitglieder">
               {kanal.mitglieder.length
@@ -129,7 +130,7 @@ export default function SakraKanal({ data, mich, toast }) {
               <button className="btn-mini" disabled={!txt.trim()} onClick={senden}>{tt("Senden")}</button>
             </div>
           </div>
-          <div className="hint">{tt("Nachrichten in Echtzeit. Für dringende Absprachen bitte direkt anrufen (Kontakt-Buttons oben bei den Mitgliedern).")}</div>
+          <div className="hint">{tt("Nachrichten in Echtzeit. Für dringende Absprachen die Kontakt-Buttons oben bei den Mitgliedern nutzen (WhatsApp/E-Mail).")}</div>
         </div>
       </div>
     </section>);

@@ -1,14 +1,19 @@
 // ============================================================
-//  ContactActions — boutons d'appel & de messagerie RÉUTILISABLES partout
-//  (Wortlaut §16 : « on doit pouvoir lancer les appels dans l'app … il faut
-//  bien préciser les destinataires »). Un seul composant, monté :
+//  ContactActions — boutons de messagerie RÉUTILISABLES partout. Un seul
+//  composant, monté :
 //    • en-tête d'une conversation privée (chat par Schicht),
 //    • fiche équipe d'un Schicht,
 //    • ligne Ansprechpartner (LN-Management),
 //    • membres du Sakra-Kanal.
 //
+//  DÉCISION 18.07 (« laisse stp les appels ») : la fonctionnalité d'APPELS
+//  dans l'app est abandonnée — pas de bouton d'appel dans les contextes
+//  d'équipe/chat/Sakra. La messagerie reste (WhatsApp + E-Mail). Le bouton
+//  📞 tel: n'apparaît QUE si `call` est explicitement demandé (réservé au
+//  contact direct de l'Ansprechpartner, que Wilfrid a explicitement voulu).
+//
 //  Le DESTINATAIRE est toujours explicite (`name`) — jamais d'appel anonyme.
-//  Ne rend rien si ni téléphone ni e-mail ne sont connus.
+//  Ne rend rien si aucun moyen de contact n'est connu.
 // ============================================================
 import { tt } from "../i18n.js";
 import { telHref, mailHref, waHref } from "../lib/kontakt.js";
@@ -20,9 +25,10 @@ export default function ContactActions({
   waMsg = "",
   size = "md",           // "sm" | "md"
   showLabel = true,
+  call = false,          // 📞 tel: — off par défaut (décision « laisse les appels »)
   className = "",
 }) {
-  const t = telHref(tel);
+  const t = call ? telHref(tel) : "";
   const wa = waHref(tel, waMsg);
   const m = mailHref(mail);
   if (!t && !wa && !m) return null;
