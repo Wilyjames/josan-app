@@ -93,8 +93,8 @@ textarea.inp{resize:vertical}
 .lg-kpis span{color:#8894A2;font-size:10px;text-transform:uppercase;letter-spacing:.5px;font-weight:800;margin-top:2px}
 .lg-form{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:36px 22px;background:${C.paper}}
 .lg-card{background:#fff;border:1px solid ${C.line};border-radius:22px;box-shadow:var(--sh2);padding:26px;width:100%;max-width:420px}
-.seg{display:flex;background:${C.lineSoft};border-radius:12px;padding:4px;margin-bottom:16px}
-.seg button{flex:1;border:none;background:transparent;padding:11px;border-radius:9px;font-weight:800;font-size:13.5px;color:${C.slate}}
+.seg{display:flex;flex-wrap:wrap;gap:2px;background:${C.lineSoft};border-radius:12px;padding:4px;margin-bottom:16px}
+.seg button{flex:1 1 auto;min-width:max-content;border:none;background:transparent;padding:11px 10px;border-radius:9px;font-weight:800;font-size:13.5px;color:${C.slate};white-space:nowrap}
 .seg button.on{background:${C.shell};color:#fff;box-shadow:var(--sh)}
 .lg-div{height:1px;background:${C.line};margin:18px 0 14px}
 .lg-src{display:flex;gap:10px}
