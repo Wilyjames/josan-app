@@ -22,8 +22,9 @@ export const css=`
 .boot{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;font-family:'Inter',system-ui,sans-serif;
   background:radial-gradient(1100px 560px at 50% -12%,#17253C 0%,#0C1826 56%,#070E17 100%)}
 .boot-c{display:flex;flex-direction:column;align-items:center;gap:18px;animation:bootin .6s ease}
-.boot-logo{height:66px;width:auto;animation:bootfloat 2.8s ease-in-out infinite;
-  filter:drop-shadow(0 12px 28px rgba(0,0,0,.6)) drop-shadow(0 0 22px rgba(194,154,75,.3))}
+.boot-logo{height:60px;width:auto;background:#fff;padding:14px 22px;border-radius:20px;
+  box-shadow:0 22px 52px -18px rgba(0,0,0,.6),inset 0 0 0 1px rgba(194,154,75,.32);
+  animation:bootfloat 2.8s ease-in-out infinite}
 .boot-mark{display:flex;flex-direction:column;align-items:center;gap:4px}
 .boot-mark b{color:#EFE6CE;font-weight:900;font-size:22px;letter-spacing:8px}
 .boot-mark i{color:${C.prim};font-style:normal;font-weight:800;font-size:11px;letter-spacing:9px}
@@ -570,10 +571,11 @@ td.r,th.r{white-space:nowrap}
 }
 
 /* ===== V8 ===== */
-/* Logo doré (LOGO_GOLD, comme l'écran de connexion) posé sur le fond navy —
-   écriture + dessin en or ; pas de pastille crème (Wortlaut 18.07). */
-.logo-chip{background:transparent;border-radius:10px;padding:0;display:inline-flex;align-items:center}
-.logo-chip img{display:block;filter:drop-shadow(0 3px 8px rgba(0,0,0,.55)) drop-shadow(0 1px 2px rgba(0,0,0,.4))}
+/* Logo COULEUR d'origine (train Josan-Bahnbetrieb) sur pastille blanche pour
+   rester lisible sur le fond navy (Wortlaut 18.07 : « ce logo entièrement »). */
+.logo-chip{background:#fff;border-radius:12px;padding:6px 12px;display:inline-flex;align-items:center;
+  box-shadow:0 5px 16px -7px rgba(6,20,38,.55),inset 0 0 0 1px rgba(194,154,75,.3)}
+.logo-chip img{display:block}
 .av-img{border-radius:13px;object-fit:cover;display:block;background:#fff}
 .q-chip{display:inline-block;background:rgba(255,255,255,.14);color:#fff;font-weight:800;font-size:12px;padding:6px 14px;border-radius:999px;margin:12px 0 4px;letter-spacing:.4px}
 .q-mini{font-size:9.5px;font-weight:800;letter-spacing:1px;color:${C.sky};padding:2px 18px 10px}
@@ -2252,9 +2254,10 @@ img,svg,canvas,video{max-width:100%;height:auto}
 /* Logo doré (LOGO_GOLD) posé sur le navy, comme l'écran de connexion — écriture
    + dessin en or, pas de pastille crème (Wortlaut 18.07). Taille un peu plus
    grande + halo doré discret pour le mettre en valeur. */
-.side-brand .logo-chip{background:transparent;border-radius:0;padding:0;box-shadow:none;position:relative}
-.side-brand .logo-chip img{display:block;
-  filter:drop-shadow(0 4px 10px rgba(0,0,0,.5)) drop-shadow(0 0 10px rgba(194,154,75,.25))}
+/* Logo couleur d'origine sur pastille blanche (lisible sur le navy) */
+.side-brand .logo-chip{background:#fff;border-radius:13px;padding:6px 12px;flex:0 0 auto;position:relative;
+  box-shadow:0 7px 18px -8px rgba(0,0,0,.55),inset 0 0 0 1px rgba(194,154,75,.32)}
+.side-brand .logo-chip img{display:block;filter:none}
 /* Wordmark raffiné : JOSAN (dégradé clair) + Cockpit (or, espacé) */
 .side-brand{min-width:0}
 .side-wordmark{min-width:0;white-space:nowrap;flex:0 1 auto}
