@@ -2301,4 +2301,30 @@ img,svg,canvas,video{max-width:100%;height:auto}
 [data-theme=dark] .burger,[data-theme=dark] .mbt,[data-theme=dark] .mbt-lang{background:linear-gradient(180deg,#212832,#161c23)!important;border-color:rgba(194,154,75,.32)!important;box-shadow:0 2px 8px -4px rgba(0,0,0,.65)!important}
 [data-theme=dark] .burger:hover,[data-theme=dark] .mbt:hover,[data-theme=dark] .mbt-lang:hover{border-color:rgba(194,154,75,.62)!important}
 
+/* ============================================================
+   P8 — QA MOBILE (Wortlaut 18.07 : « la vue téléphone n'est pas bonne …
+   adopte tout que la vue téléphone soit bonne pour tout l'app »).
+   Bug majeur : les en-têtes de section (.sec-h) avec une barre d'outils
+   (sélecteur de mois + boutons PDF/Excel/CSV…) ne wrappaient pas → le titre
+   était écrasé et s'affichait VERTICALEMENT (une lettre par ligne). Correctif
+   global : le titre garde sa ligne, la barre d'outils passe dessous.
+   ============================================================ */
+@media(max-width:760px){
+  .sec-h{flex-wrap:wrap;row-gap:6px;align-items:center}
+  .sec-h .sec-t{white-space:nowrap;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .sec-h .sec-act{margin-left:auto}
+  /* toute barre d'outils dans l'en-tête (div direct) passe à la ligne, alignée */
+  .sec-h>div{flex-wrap:wrap;justify-content:flex-start;row-gap:6px}
+  .sec-h button,.sec-h .btn,.sec-h .mp,.sec-h select{white-space:nowrap}
+  /* le sélecteur de période (Tag/Woche/Monat/Jahr) et le month-picker restent compacts */
+  .st-period{flex-wrap:wrap;gap:8px}
+  .mp{flex:0 0 auto}
+}
+/* Tables larges (Lohn, Rentabilität, LN…) : molette de défilement horizontale
+   nette + indice visuel sur mobile (le conteneur .tbl-wrap/.table-scroll scrolle). */
+@media(max-width:760px){
+  .tbl-wrap,.table-scroll{-webkit-overflow-scrolling:touch;overflow-x:auto;position:relative}
+  .tbl-wrap table,.table-scroll table{min-width:max-content}
+}
+
 `;
