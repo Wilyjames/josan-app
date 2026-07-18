@@ -7,6 +7,10 @@ import {
   FAHRZEUG_STATUS, VERBRAUCH_STANDARD, statusInfo, tuevInfo,
   effektiverVerbrauch, einstellungenFehler, kennzeichenNorm, fahrzeugFehler,
   zuordnungenAktualisiert, historieVon, fahrzeugeSortiert, listeFuerAnfrage,
+  WARTUNG_WARNUNG, tuevWartungInfo, wartungFaellig,
+  EREIGNIS_TYPEN, ereignisTypLabel, ereignisFehler, ereignisseAngereichert, ereignisseKosten,
+  KFZ_KOSTEN_ART, kfzKostenArtLabel, kfzKostenFehler, kfzKostenSumme, kfzKostenNachArt, kfzKostenAngereichert,
+  fahrtenJeFahrzeug,
 } from "../logic.js";
 
 const NOW = new Date("2026-07-17T10:00:00");
@@ -168,5 +172,166 @@ describe("fahrzeugeSortiert & listeFuerAnfrage — ce que voient Stepper ④ et 
     const auto = l.find((f) => f.id === "f-auto");
     expect(auto.verbrauch).toBe(7.5);
     expect(auto.verbrauchQuelle).toBe("fahrzeug");
+  });
+});
+
+// ============================================================
+//  P5 — TÜV & Wartung (rappels J-60 / J-30)
+// ============================================================
+describe("tuevWartungInfo — fenêtre J-60/J-30 (radar Fuhrpark)", () => {
+  it("vert au-delà de 60 jours", () => {
+    expect(WARTUNG_WARNUNG).toEqual({ bald: 60, dringend: 30 });
+    expect(tuevWartungInfo(inTagen(90), NOW)).toMatchObject({ stufe: "ok", farbe: "gruen" });
+    expect(tuevWartungInfo(inTagen(61), NOW).farbe).toBe("gruen");
+  });
+  it("orange ≤ 60 jours (bald)", () => {
+    expect(tuevWartungInfo(inTagen(60), NOW)).toMatchObject({ stufe: "bald", farbe: "orange", tage: 60 });
+    expect(tuevWartungInfo(inTagen(31), NOW).farbe).toBe("orange");
+  });
+  it("rouge ≤ 30 jours (dringend) ou dépassé", () => {
+    expect(tuevWartungInfo(inTagen(30), NOW)).toMatchObject({ stufe: "dringend", farbe: "rot", tage: 30 });
+    expect(tuevWartungInfo(inTagen(-5), NOW)).toMatchObject({ stufe: "abgelaufen", farbe: "rot", tage: -5 });
+  });
+  it("sans date → null", () => {
+    expect(tuevWartungInfo(null, NOW)).toBe(null);
+  });
+});
+
+describe("wartungFaellig — véhicules dans la fenêtre, plus urgent d'abord", () => {
+  const fahrzeuge = [
+    { id: "ok", kennzeichen: "A 1", status: "verfuegbar", tuevBis: inTagen(200) },
+    { id: "bald", kennzeichen: "A 2", status: "verfuegbar", tuevBis: inTagen(45) },
+    { id: "dringend", kennzeichen: "A 3", status: "verfuegbar", tuevBis: inTagen(10) },
+    { id: "weg", kennzeichen: "A 4", status: "stillgelegt", tuevBis: inTagen(-3) },
+    { id: "kein", kennzeichen: "A 5", status: "verfuegbar", tuevBis: null },
+  ];
+  it("exclut > 60 j et sans date ; trie par urgence ; stillgelegt en queue", () => {
+    const r = wartungFaellig(fahrzeuge, NOW);
+    // dringend (10) < bald (45) < abgelaufen mais stillgelegt en queue
+    expect(r.map((x) => x.fahrzeug.id)).toEqual(["dringend", "bald", "weg"]);
+    expect(r[0].tuev.stufe).toBe("dringend");
+  });
+});
+
+// ============================================================
+//  P5 — Ereignisse (Panne / Unfall / Wartung / TÜV)
+// ============================================================
+describe("Ereignisse — validation, enrichissement, coûts", () => {
+  const fahrzeuge = [{ id: "f1", kennzeichen: "GG-JS 1", name: "Caddy" }, { id: "f2", kennzeichen: "GG-JS 2" }];
+  it("EREIGNIS_TYPEN couvre les types annoncés (Panne/Unfall/Wartung/TÜV)", () => {
+    expect(EREIGNIS_TYPEN).toEqual(["panne", "unfall", "wartung", "tuev", "sonstiges"]);
+    expect(ereignisTypLabel("unfall")).toBe("Unfall");
+  });
+  it("ereignisFehler : Fahrzeug/typ/date/description obligatoires, coût ≥ 0", () => {
+    expect(ereignisFehler({ typ: "panne", datum: "2026-07-01", beschreibung: "x" })).toBe("Fahrzeug wählen");
+    expect(ereignisFehler({ fahrzeugId: "f1", typ: "xx", datum: "2026-07-01", beschreibung: "x" })).toBe("Ereignistyp wählen");
+    expect(ereignisFehler({ fahrzeugId: "f1", typ: "panne", beschreibung: "x" })).toBe("Datum ist Pflicht");
+    expect(ereignisFehler({ fahrzeugId: "f1", typ: "panne", datum: "2026-07-01", beschreibung: " " })).toBe("Beschreibung ist Pflicht");
+    expect(ereignisFehler({ fahrzeugId: "f1", typ: "panne", datum: "2026-07-01", beschreibung: "x", kosten: -1 })).toMatch(/negativ/);
+    expect(ereignisFehler({ fahrzeugId: "f1", typ: "panne", datum: "2026-07-01", beschreibung: "x", kosten: 100 })).toBe(null);
+  });
+  it("ereignisseAngereichert : kennzeichen joint, filtre par véhicule, tri décroissant", () => {
+    const er = [
+      { id: "e1", fahrzeugId: "f1", typ: "panne", datum: "2026-05-01", beschreibung: "a", kosten: 100 },
+      { id: "e2", fahrzeugId: "f1", typ: "unfall", datum: "2026-07-01", beschreibung: "b", kosten: 50 },
+      { id: "e3", fahrzeugId: "f2", typ: "wartung", datum: "2026-06-01", beschreibung: "c", kosten: 30 },
+    ];
+    const alle = ereignisseAngereichert(er, fahrzeuge);
+    expect(alle.map((e) => e.id)).toEqual(["e2", "e3", "e1"]); // plus récent d'abord
+    expect(alle[0].kennzeichen).toBe("GG-JS 1");
+    const nurF1 = ereignisseAngereichert(er, fahrzeuge, "f1");
+    expect(nurF1.map((e) => e.id)).toEqual(["e2", "e1"]);
+    expect(ereignisseKosten(er)).toBe(180);
+  });
+});
+
+// ============================================================
+//  P5 — Kfz-Kosten (Steuer / Versicherung / Leasing / Reparatur)
+// ============================================================
+describe("Kfz-Kosten — validation, sommes, regroupements", () => {
+  const fahrzeuge = [{ id: "f1", kennzeichen: "GG-JS 1", name: "Caddy" }];
+  it("KFZ_KOSTEN_ART couvre les 4 arten annoncées", () => {
+    expect(KFZ_KOSTEN_ART).toContain("kfz_steuer");
+    expect(KFZ_KOSTEN_ART).toContain("versicherung");
+    expect(KFZ_KOSTEN_ART).toContain("leasing");
+    expect(KFZ_KOSTEN_ART).toContain("reparatur");
+    expect(kfzKostenArtLabel("kfz_steuer")).toBe("Kfz-Steuer");
+  });
+  it("kfzKostenFehler : art valide + Betrag ≥ 0 obligatoire", () => {
+    expect(kfzKostenFehler({ art: "xx", betrag: 10 })).toBe("Kostenart wählen");
+    expect(kfzKostenFehler({ art: "leasing" })).toBe("Betrag ist Pflicht");
+    expect(kfzKostenFehler({ art: "leasing", betrag: -5 })).toMatch(/negativ/);
+    expect(kfzKostenFehler({ art: "leasing", betrag: 420 })).toBe(null);
+  });
+  it("somme, regroupement par art et enrichissement kennzeichen", () => {
+    const pos = [
+      { id: "k1", art: "kfz_steuer", fahrzeugId: "f1", betrag: 168, datum: "2026-05-01" },
+      { id: "k2", art: "reparatur", fahrzeugId: "f1", betrag: 210, datum: "2026-07-01" },
+      { id: "k3", art: "kfz_steuer", fahrzeugId: null, betrag: 32, datum: "2026-06-01" },
+    ];
+    expect(kfzKostenSumme(pos)).toBe(410);
+    expect(kfzKostenNachArt(pos)).toEqual({ kfz_steuer: 200, reparatur: 210 });
+    const rows = kfzKostenAngereichert(pos, fahrzeuge);
+    expect(rows.map((r) => r.id)).toEqual(["k2", "k3", "k1"]); // plus récent d'abord
+    expect(rows.find((r) => r.id === "k1").kennzeichen).toBe("GG-JS 1");
+  });
+});
+
+// ============================================================
+//  P5 — Fahrten je Fahrzeug (Einsatzplan + Anfragen genehmigt)
+// ============================================================
+describe("fahrtenJeFahrzeug — reconstitution depuis Einsatzplan + Anfragen", () => {
+  const fahrzeuge = [
+    { id: "fz-a", kennzeichen: "A 1", typ: "auto", mitarbeiterId: "m1", status: "verfuegbar" },
+    { id: "fz-b", kennzeichen: "B 1", typ: "bus", mitarbeiterId: null, status: "verfuegbar" },
+  ];
+  const mitarbeiter = [{ id: "m1", name: "Daniel Hebinger" }, { id: "m2", name: "Mesut Akbas" }];
+  const anker = "2026-07-15T10:00:00Z";
+
+  it("Anfrage genehmigt avec fahrzeugId → Fahrt (km & Betrag) ; non-genehmigt ignorée", () => {
+    const anfragen = [
+      { id: "a1", status: "angenommen", fahrzeugId: "fz-a", name: "Daniel Hebinger", createdAt: "2026-07-14T08:00:00Z",
+        startAdresse: "Start", zielAdresse: "Ziel", kmBerechnet: 120, betragFreigegeben: 24, besonderheit: true, besonderheitGrund: "Material" },
+      { id: "a2", status: "eingereicht", fahrzeugId: "fz-a", name: "Daniel Hebinger", createdAt: "2026-07-14T09:00:00Z", kmBerechnet: 50 },
+    ];
+    const r = fahrtenJeFahrzeug({ fahrzeuge, mitarbeiter, einsaetze: [], anfragen, periode: "monat", ankerIso: anker });
+    const a = r.find((x) => x.fahrzeug.id === "fz-a");
+    expect(a.fahrten).toHaveLength(1);
+    expect(a.fahrten[0]).toMatchObject({ quelle: "anfrage", km: 120, betrag: 24, besonderheit: true });
+    expect(a.summe).toEqual({ anzahl: 1, km: 120, betrag: 24 });
+  });
+
+  it("Einsatzplan : Einsatz mit Auto → véhicule zugeordnet du MA (sans km)", () => {
+    const einsaetze = [
+      { id: "s1", name: "Daniel Hebinger", auto: true, baustelle: "Bruchsal", datumIso: "2026-07-15" },
+      { id: "s2", name: "Mesut Akbas", auto: true, baustelle: "Mannheim", datumIso: "2026-07-15" }, // Mesut = pas de véhicule → ignoré
+      { id: "s3", name: "Daniel Hebinger", auto: false, baustelle: "X", datumIso: "2026-07-15" },   // ohne Auto → ignoré
+    ];
+    const r = fahrtenJeFahrzeug({ fahrzeuge, mitarbeiter, einsaetze, anfragen: [], periode: "monat", ankerIso: anker });
+    const a = r.find((x) => x.fahrzeug.id === "fz-a");
+    expect(a.fahrten).toHaveLength(1);
+    expect(a.fahrten[0]).toMatchObject({ quelle: "plan", nach: "Bruchsal", km: null });
+    // Mesut n'a aucun véhicule zugeordnet → aucune Fahrt sur fz-b
+    expect(r.find((x) => x.fahrzeug.id === "fz-b").fahrten).toHaveLength(0);
+  });
+
+  it("Anfrage sur une Schicht masque la ligne plan de même schichtId (pas de doublon)", () => {
+    const anfragen = [{ id: "a1", status: "abgeschlossen", fahrzeugId: "fz-a", name: "Daniel Hebinger",
+      schichtId: "s1", createdAt: "2026-07-15T08:00:00Z", kmBerechnet: 80, betragFreigegeben: 12 }];
+    const einsaetze = [{ id: "s1", name: "Daniel Hebinger", auto: true, baustelle: "Bruchsal", datumIso: "2026-07-15" }];
+    const r = fahrtenJeFahrzeug({ fahrzeuge, mitarbeiter, einsaetze, anfragen, periode: "monat", ankerIso: anker });
+    const a = r.find((x) => x.fahrzeug.id === "fz-a");
+    expect(a.fahrten).toHaveLength(1); // une seule, via l'Anfrage
+    expect(a.fahrten[0].quelle).toBe("anfrage");
+  });
+
+  it("filtre de période : une Fahrt hors semaine est exclue en périodicité 'woche'", () => {
+    const anfragen = [
+      { id: "a1", status: "angenommen", fahrzeugId: "fz-a", name: "Daniel Hebinger", createdAt: "2026-07-15T08:00:00Z", kmBerechnet: 10, betragFreigegeben: 2 },
+      { id: "a2", status: "angenommen", fahrzeugId: "fz-a", name: "Daniel Hebinger", createdAt: "2026-06-01T08:00:00Z", kmBerechnet: 99, betragFreigegeben: 9 },
+    ];
+    const r = fahrtenJeFahrzeug({ fahrzeuge, mitarbeiter, einsaetze: [], anfragen, periode: "woche", ankerIso: anker });
+    const a = r.find((x) => x.fahrzeug.id === "fz-a");
+    expect(a.fahrten.map((f) => f.id)).toEqual(["a1"]);
   });
 });

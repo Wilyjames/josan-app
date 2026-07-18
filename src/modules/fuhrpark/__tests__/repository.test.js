@@ -156,3 +156,77 @@ describe("seed démo — le banc de recette", () => {
     expect(l).toEqual(await fuhrparkRepository.liste());
   });
 });
+
+describe("Ereignisse — CRUD (P5)", () => {
+  it("ajoute, valide, édite et supprime un Ereignis", async () => {
+    const f = await fuhrparkRepository.speichern({ kennzeichen: "GG-JS 50", typ: "auto" });
+    await expect(fuhrparkRepository.ereignisSpeichern({ typ: "panne", datum: "2026-07-01", beschreibung: "x" }))
+      .rejects.toThrow(/Fahrzeug/);
+    const e = await fuhrparkRepository.ereignisSpeichern({
+      fahrzeugId: f.id, typ: "unfall", datum: "2026-07-01", beschreibung: " Parkschaden ", kosten: "680",
+    });
+    expect(e.id).toBeTruthy();
+    expect(e.beschreibung).toBe("Parkschaden"); // clean()
+    expect(e.kosten).toBe(680);
+    let u = await fuhrparkRepository.uebersicht();
+    expect(u.ereignisse).toHaveLength(1);
+    const e2 = await fuhrparkRepository.ereignisSpeichern({ id: e.id, fahrzeugId: f.id, typ: "wartung", datum: "2026-07-02", beschreibung: "Inspektion" });
+    expect(e2.typ).toBe("wartung");
+    u = await fuhrparkRepository.uebersicht();
+    expect(u.ereignisse).toHaveLength(1); // édition, pas ajout
+    await fuhrparkRepository.ereignisLoeschen(e.id);
+    expect((await fuhrparkRepository.uebersicht()).ereignisse).toHaveLength(0);
+  });
+  it("Kosten vide = 0", async () => {
+    const f = await fuhrparkRepository.speichern({ kennzeichen: "GG-JS 51", typ: "auto" });
+    const e = await fuhrparkRepository.ereignisSpeichern({ fahrzeugId: f.id, typ: "tuev", datum: "2026-07-01", beschreibung: "HU-Termin" });
+    expect(e.kosten).toBe(0);
+  });
+});
+
+describe("Kfz-Kosten — CRUD (P5)", () => {
+  it("ajoute (art valide + Betrag), édite, supprime", async () => {
+    await expect(fuhrparkRepository.kfzKostenSpeichern({ art: "xx", betrag: 10 })).rejects.toThrow(/Kostenart/);
+    await expect(fuhrparkRepository.kfzKostenSpeichern({ art: "leasing" })).rejects.toThrow(/Betrag/);
+    const k = await fuhrparkRepository.kfzKostenSpeichern({ art: "kfz_steuer", fahrzeugId: "fz-caddy", betrag: "168", bezeichnung: " Steuer " });
+    expect(k.betrag).toBe(168);
+    expect(k.bezeichnung).toBe("Steuer");
+    expect(k.datum).toBeTruthy(); // défaut = aujourd'hui
+    let u = await fuhrparkRepository.uebersicht();
+    expect(u.kfzKosten).toHaveLength(1);
+    const k2 = await fuhrparkRepository.kfzKostenSpeichern({ id: k.id, art: "reparatur", betrag: 210 });
+    expect(k2.art).toBe("reparatur");
+    u = await fuhrparkRepository.uebersicht();
+    expect(u.kfzKosten).toHaveLength(1);
+    await fuhrparkRepository.kfzKostenLoeschen(k.id);
+    expect((await fuhrparkRepository.uebersicht()).kfzKosten).toHaveLength(0);
+  });
+});
+
+describe("seed démo P5 — Ereignisse & Kfz-Kosten", () => {
+  it("seede des Ereignisse (dont le Getriebeschaden du Sprinter, un Unfall)", async () => {
+    seedeDemoFuhrpark();
+    const u = await fuhrparkRepository.uebersicht();
+    expect(u.ereignisse.length).toBeGreaterThanOrEqual(4);
+    const sprinter = u.ereignisse.find((e) => e.fahrzeugId === "fz-sprinter");
+    expect(sprinter).toBeTruthy();
+    expect(sprinter.beschreibung).toMatch(/Getriebe/);
+    expect(sprinter.kosten).toBeGreaterThan(0);
+    expect(u.ereignisse.some((e) => e.typ === "unfall")).toBe(true);
+  });
+  it("seede les 4 arten de Kfz-Kosten (Steuer/Versicherung/Leasing/Reparatur)", async () => {
+    seedeDemoFuhrpark();
+    const u = await fuhrparkRepository.uebersicht();
+    const arten = new Set(u.kfzKosten.map((k) => k.art));
+    for (const a of ["kfz_steuer", "versicherung", "leasing", "reparatur"]) expect(arten.has(a)).toBe(true);
+    // chaque position est rattachée à un véhicule connu
+    const ids = new Set(u.fahrzeuge.map((f) => f.id));
+    expect(u.kfzKosten.every((k) => !k.fahrzeugId || ids.has(k.fahrzeugId))).toBe(true);
+  });
+  it("compat : l'ancien seed sans ereignisse/kfzKosten reste lisible (tableaux vides)", async () => {
+    MEM[FUHRPARK_KEY] = { fahrzeuge: [{ id: "x", kennzeichen: "A 1", typ: "auto" }], zuordnungen: [], einstellungen: {} };
+    const u = await fuhrparkRepository.uebersicht();
+    expect(u.ereignisse).toEqual([]);
+    expect(u.kfzKosten).toEqual([]);
+  });
+});

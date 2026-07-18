@@ -17,7 +17,7 @@ export function useFuhrpark() {
     queryKey: ["fuhrpark", "uebersicht"],
     queryFn: () => fuhrparkRepository.uebersicht(),
   });
-  const daten = q.data || { fahrzeuge: [], zuordnungen: [], einstellungen: {} };
+  const daten = q.data || { fahrzeuge: [], zuordnungen: [], einstellungen: {}, ereignisse: [], kfzKosten: [] };
 
   return useMemo(() => {
     const refresh = () => {
@@ -34,10 +34,16 @@ export function useFuhrpark() {
       fahrzeuge: daten.fahrzeuge,
       zuordnungen: daten.zuordnungen,
       einstellungen: daten.einstellungen,
+      ereignisse: daten.ereignisse || [],
+      kfzKosten: daten.kfzKosten || [],
       refresh,
       speichern: aktion((a) => fuhrparkRepository.speichern(a)),
       zuordnen: aktion((a) => fuhrparkRepository.zuordnen(a)),
       einstellungenSpeichern: aktion((a) => fuhrparkRepository.einstellungenSpeichern(a)),
+      ereignisSpeichern: aktion((a) => fuhrparkRepository.ereignisSpeichern(a)),
+      ereignisLoeschen: aktion((a) => fuhrparkRepository.ereignisLoeschen(a)),
+      kfzKostenSpeichern: aktion((a) => fuhrparkRepository.kfzKostenSpeichern(a)),
+      kfzKostenLoeschen: aktion((a) => fuhrparkRepository.kfzKostenLoeschen(a)),
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [q.data, q.isLoading]);

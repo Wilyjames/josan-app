@@ -1,7 +1,8 @@
 // ============================================================
-//  Module fuhrpark (PLAN-V2 §4.1 : un module par domaine, P3
-//  « fahrzeuge embryonnaire » — le cockpit complet arrive en P5).
-//  Surface publique : écran gestionnaire, hooks, repository, seed.
+//  Module fuhrpark (PLAN-V2 §4.1 : un module par domaine).
+//  P3 « fahrzeuge embryonnaire » → P5 : profil Fuhrpark COMPLET,
+//  SÉPARÉ de Kraftstoff (Wortlaut 17.07/18.07). Surface publique :
+//  écran view-routé (6 menus), hooks, repository, seed, logic.
 //  Le Stepper MA (④) et le Leitstand Kraftstoff lisent la même
 //  liste via kraftstoffRepository.fahrzeuge() → fuhrparkRepository.
 // ============================================================
@@ -12,4 +13,11 @@ export {
   FAHRZEUG_STATUS, VERBRAUCH_STANDARD, statusInfo, tuevInfo,
   effektiverVerbrauch, einstellungenFehler, kennzeichenNorm, fahrzeugFehler,
   zuordnungenAktualisiert, historieVon, fahrzeugeSortiert, listeFuerAnfrage,
+  // P5
+  WARTUNG_WARNUNG, tuevWartungInfo, wartungFaellig,
+  EREIGNIS_TYPEN, ereignisTypLabel, ereignisTypInfo, ereignisFehler,
+  ereignisseAngereichert, ereignisseKosten,
+  KFZ_KOSTEN_ART, kfzKostenArtLabel, kfzKostenFehler, kfzKostenSumme,
+  kfzKostenNachArt, kfzKostenNachFahrzeug, kfzKostenAngereichert,
+  fahrtenJeFahrzeug, periodenKey, periodenLabel,
 } from "./logic.js";

@@ -15,7 +15,7 @@ export const DROLE_IC={master:"👑",chefin:"💼",teamleiter:"🎯",einsatzleit
 export const DROLE_DESC={chefin:"voller Zugriff (wie Master)",teamleiter:"Koordination · Aufgaben zuweisen & überwachen · Eskalationen · Sakra-Kanal · Verlauf global",
   einsatzleiter:"Cockpit · Planung · Bilanz · WhatsApp · Mitteilungen · Anträge (nur Urlaub/Krank/Tausch)",
   statistiker:"Statistik & Gewinn-Cockpit · Übersichten · Bilanz (Lesen)",kraftstoff:"Kraftstoff-Anfragen · Belege & Konten · Bericht · Wochenplan (nur Lesen, Spalte „mit Auto“)",
-  fuhrpark:"Fuhrpark-Cockpit · Fahrzeuge ↔ Mitarbeiter · TÜV & Ereignisse · Wochenplan (Lesen) · Statistik",
+  fuhrpark:"Fahrzeugliste · Zuordnung Auto↔MA · TÜV & Wartung · Ereignisse · Fahrten je Fahrzeug · Kfz-Kosten · Wochenplan (Lesen)",
   verwaltung:"Mitarbeiter-Dossiers (inkl. medizinisch) · Schulungen · Urlaub-Verwaltung · Kfz-Kosten",
   lohn:"Lohnabrechnungen & Stundenlöhne",material:"nur Material je Woche",
   lnb:"Leistungsnachweise prüfen & verwalten"};
@@ -34,8 +34,8 @@ export function dispoName(email,dispoProfiles,konten){
 // LEUR vue dédiée, pas le plan). Voir DISPO_PLAN_SCHREIBT plus bas.
 export const STATS_BASE=["plan","quartal","bilanz","monat"];
 export const DISPO_ALLOW={
- master:["cockpit","monat","finanzen","plan","quartal","bilanz","fuel","material","ln","wa","unbest","msgs","antr","lohn","lohnmonat","loehne","speicher","stamm","dokumente","schulungen","urlaubverw","kosten","medizinisch","konto","showroom"],
- chefin:["cockpit","monat","finanzen","plan","quartal","bilanz","fuel","material","ln","wa","unbest","msgs","antr","lohn","lohnmonat","loehne","speicher","stamm","dokumente","schulungen","urlaubverw","kosten","medizinisch","konto","showroom"],
+ master:["cockpit","monat","finanzen","plan","quartal","bilanz","fuel","fzliste","fzzuord","fzwartung","fzereignis","fzfahrten","fzkosten","material","ln","wa","unbest","msgs","antr","lohn","lohnmonat","loehne","speicher","stamm","dokumente","schulungen","urlaubverw","kosten","medizinisch","konto","showroom"],
+ chefin:["cockpit","monat","finanzen","plan","quartal","bilanz","fuel","fzliste","fzzuord","fzwartung","fzereignis","fzfahrten","fzkosten","material","ln","wa","unbest","msgs","antr","lohn","lohnmonat","loehne","speicher","stamm","dokumente","schulungen","urlaubverw","kosten","medizinisch","konto","showroom"],
  // Décision 18.07 : le Teamleiter coordonne et überwacht TOUT (objectifs
  // jour/semaine, s'assure que tous les Anfragen sont répondus, tâches
  // bidirectionnelles avec la GF, escalades LN/Bestätigungen, canal Sakras,
@@ -47,11 +47,14 @@ export const DISPO_ALLOW={
  // A4 : + le pack STATS_BASE (dont "plan" en LECTURE SEULE — PlanEdit gèle
  // toute mutation pour ce rôle, sauf la colonne « mit Auto » §3.2).
  kraftstoff:[...STATS_BASE,"fuel","msgs","konto","showroom"],
- // Fuhrpark = profil SÉPARÉ de Kraftstoff (Wortlaut 17.07). Ses écrans
- // véhicules (Cockpit Fuhrpark, Zuordnung Auto↔MA, TÜV, Ereignisse, « Fahrten
- // je Fahrzeug ») sont livrés aux étapes suivantes ; ici : Wochenplan (Lesen)
- // + pack stats de base (§3.4 stats_kosten).
- fuhrpark:[...STATS_BASE,"msgs","konto","showroom"],
+ // Fuhrpark = profil SÉPARÉ de Kraftstoff (Wortlaut 17.07 : « fuhrpark est
+ // un profil à lui tout seul … ses menus doivent être ultra détaillés » ;
+ // 18.07 : transfert net depuis Kraftstoff). SIX menus détaillés :
+ // Fahrzeugliste (fzliste) · Zuordnung Auto↔MA (fzzuord) · TÜV & Wartung
+ // J-60/J-30 (fzwartung) · Ereignisse (fzereignis) · Fahrten je Fahrzeug
+ // reconstituées (fzfahrten) · Kfz-Kosten → Statistiker/Verwaltung (fzkosten).
+ // + Wochenplan (Lesen, colonne fahrzeug) & pack stats de base (§3.4).
+ fuhrpark:[...STATS_BASE,"fzliste","fzzuord","fzwartung","fzereignis","fzfahrten","fzkosten","msgs","konto","showroom"],
  // Verwaltung (P5) : cinq menus DÉTAILLÉS — Dokumente/Scheine (pilote le blocage
  // planbar J-30/J-7), Ausbildung/Schulungen, Urlaub-Verwaltung (Übertrag 31.03),
  // Kosten (remontent au Statistiker P7), medizinische Unterlagen (accès loggé

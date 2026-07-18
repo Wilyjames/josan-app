@@ -1,11 +1,19 @@
 // ============================================================
-//  Logic Fuhrpark — fonctions PURES (testées) du module P3
-//  « fahrzeuge embryonnaire » (PLAN-V2 §2.3 / §7-P3, cahier §6).
-//  Le cockpit complet (Ereignisse, Kosten, Fahrten je Fahrzeug)
-//  arrive en P5 — ici : liste, Zuordnung historisée, TÜV-Ampel,
-//  Verbrauch programmable (fiche > Einstellung > Standard).
+//  Logic Fuhrpark — fonctions PURES (testées).
+//  P3 « fahrzeuge embryonnaire » : liste, Zuordnung historisée,
+//  TÜV-Ampel, Verbrauch programmable (fiche > Einstellung > Standard).
+//  P5 (profil Fuhrpark SÉPARÉ de Kraftstoff, Wortlaut 17.07/18.07) :
+//  TÜV & Wartung (rappels J-60/J-30), Ereignisse (Panne/Unfall/
+//  Wartung/TÜV), Kfz-Kosten (Steuer/Versicherung/Leasing/Reparatur →
+//  remontent Statistiker/Verwaltung) et « Fahrten je Fahrzeug »
+//  reconstituées depuis l'Einsatzplanung + les Anfragen Kraftstoff
+//  genehmigt (filtre Tag/Woche/Monat).
 // ============================================================
 import { clean } from "../../lib/format.js";
+// Réutilisation PURE du module kraftstoff (aucun cycle : kraftstoff/logic
+// n'importe que format.js). Une Fahrt provient d'une Anfrage genehmigt.
+import { periodenKey, periodenLabel, istGenehmigt, kmDerAnfrage, betragDerAnfrage } from "../kraftstoff/logic.js";
+export { periodenKey, periodenLabel };
 
 // ---------- Statuts (miroir de l'enum fahrzeug_status P3) ----------
 export const FAHRZEUG_STATUS = ["verfuegbar", "unterwegs", "werkstatt", "stillgelegt"];
@@ -124,4 +132,225 @@ export function listeFuerAnfrage(fahrzeuge, einstellungen = {}) {
         verbrauch: v.wert, verbrauchQuelle: v.quelle,
       };
     });
+}
+
+// ============================================================
+//  P5 — 1) TÜV & WARTUNG : rappels J-60 / J-30 (Wortlaut : « rappels
+//  J-60/J-30 »). Fenêtre PLUS LARGE que la TÜV-Ampel de la fiche
+//  (tuevInfo, J-30/J-7) — c'est le radar d'anticipation du Fuhrpark :
+//  vert > 60 j · orange ≤ 60 (bald) · rot ≤ 30 (dringend) ou dépassé.
+// ============================================================
+export const WARTUNG_WARNUNG = { bald: 60, dringend: 30 };
+
+export function tuevWartungInfo(tuevBis, now = new Date()) {
+  if (!tuevBis) return null;
+  const d = new Date(tuevBis);
+  if (isNaN(d)) return null;
+  const d0 = new Date(d); d0.setHours(0, 0, 0, 0);
+  const n0 = new Date(now); n0.setHours(0, 0, 0, 0);
+  const tage = Math.round((d0 - n0) / 86400000);
+  if (tage < 0) return { stufe: "abgelaufen", farbe: "rot", tage };
+  if (tage <= WARTUNG_WARNUNG.dringend) return { stufe: "dringend", farbe: "rot", tage };
+  if (tage <= WARTUNG_WARNUNG.bald) return { stufe: "bald", farbe: "orange", tage };
+  return { stufe: "ok", farbe: "gruen", tage };
+}
+
+/** Véhicules dont le TÜV est proche (≤ 60 j) ou dépassé — plus urgent
+ *  d'abord ; stillgelegt en queue. Pour le radar « TÜV & Wartung ». */
+export function wartungFaellig(fahrzeuge, now = new Date()) {
+  return (fahrzeuge || [])
+    .map((f) => ({ fahrzeug: f, tuev: tuevWartungInfo(f && f.tuevBis, now) }))
+    .filter((x) => x.tuev && x.tuev.stufe !== "ok")
+    .sort((a, b) => {
+      const sa = a.fahrzeug.status === "stillgelegt", sb = b.fahrzeug.status === "stillgelegt";
+      if (sa !== sb) return sa ? 1 : -1;
+      return a.tuev.tage - b.tuev.tage;
+    });
+}
+
+// ============================================================
+//  P5 — 2) EREIGNISSE (Wortlaut : « pannes / Unfall / Wartung : type,
+//  date, description, coût, pièce jointe »). Fonctions pures ; le
+//  fichier joint (dateiId) est géré par le repository/écran.
+// ============================================================
+export const EREIGNIS_TYPEN = ["panne", "unfall", "wartung", "tuev", "sonstiges"];
+
+export function ereignisTypLabel(t) {
+  switch (t) {
+    case "panne":   return "Panne";
+    case "unfall":  return "Unfall";
+    case "wartung": return "Wartung";
+    case "tuev":    return "TÜV / HU";
+    case "sonstiges":
+    default:        return "Sonstiges";
+  }
+}
+
+/** Chip couleur (classes .kf-chip.*) + icône d'un type d'Ereignis. */
+export function ereignisTypInfo(t) {
+  switch (t) {
+    case "unfall":  return { farbe: "rot",    ic: "💥" };
+    case "panne":   return { farbe: "orange", ic: "🛠" };
+    case "wartung": return { farbe: "blau",   ic: "🔧" };
+    case "tuev":    return { farbe: "blau",   ic: "📋" };
+    case "sonstiges":
+    default:        return { farbe: "grau",   ic: "📝" };
+  }
+}
+
+export function ereignisFehler(e) {
+  const x = e || {};
+  if (!x.fahrzeugId) return "Fahrzeug wählen";
+  if (!EREIGNIS_TYPEN.includes(x.typ)) return "Ereignistyp wählen";
+  if (!x.datum) return "Datum ist Pflicht";
+  if (!clean(x.beschreibung)) return "Beschreibung ist Pflicht";
+  if (x.kosten != null && String(x.kosten) !== "" && !(+x.kosten >= 0)) return "Kosten dürfen nicht negativ sein";
+  return null;
+}
+
+/** Ereignisse (d'un véhicule ou tous), enrichis (kennzeichen) et triés
+ *  du plus récent au plus ancien. */
+export function ereignisseAngereichert(ereignisse, fahrzeuge, fahrzeugId = null) {
+  const fzById = new Map((fahrzeuge || []).map((f) => [f.id, f]));
+  return (ereignisse || [])
+    .filter((e) => !fahrzeugId || e.fahrzeugId === fahrzeugId)
+    .map((e) => {
+      const f = fzById.get(e.fahrzeugId);
+      return { ...e, kennzeichen: f ? f.kennzeichen : e.fahrzeugId, fahrzeugName: f ? (f.name || null) : null };
+    })
+    .sort((a, b) => String(b.datum || "").localeCompare(String(a.datum || "")));
+}
+
+export function ereignisseKosten(ereignisse) {
+  return (ereignisse || []).reduce((s, e) => s + (+e.kosten || 0), 0);
+}
+
+// ============================================================
+//  P5 — 3) KFZ-KOSTEN (Wortlaut : « kfz_steuer / versicherung /
+//  leasing / reparatur → remontent Statistiker/Verwaltung »).
+//  Ledger PROPRE au Fuhrpark ; le Statistiker (P7) agrège cette
+//  source EN PLUS des Kosten de la Verwaltung.
+// ============================================================
+export const KFZ_KOSTEN_ART = ["kfz_steuer", "versicherung", "leasing", "reparatur", "sonstiges"];
+
+export function kfzKostenArtLabel(a) {
+  switch (a) {
+    case "kfz_steuer":   return "Kfz-Steuer";
+    case "versicherung": return "Versicherung";
+    case "leasing":      return "Leasing";
+    case "reparatur":    return "Reparatur";
+    case "sonstiges":
+    default:             return "Sonstiges";
+  }
+}
+
+export function kfzKostenFehler(k) {
+  const x = k || {};
+  if (!KFZ_KOSTEN_ART.includes(x.art)) return "Kostenart wählen";
+  if (x.betrag == null || String(x.betrag) === "" || isNaN(+x.betrag)) return "Betrag ist Pflicht";
+  if (+x.betrag < 0) return "Betrag darf nicht negativ sein";
+  return null;
+}
+
+export function kfzKostenSumme(positionen) {
+  return (positionen || []).reduce((s, x) => s + (+x.betrag || 0), 0);
+}
+
+export function kfzKostenNachArt(positionen) {
+  const m = {};
+  for (const p of positionen || []) m[p.art] = (m[p.art] || 0) + (+p.betrag || 0);
+  return m;
+}
+
+export function kfzKostenNachFahrzeug(positionen) {
+  const m = {};
+  for (const p of positionen || []) { const k = p.fahrzeugId || "—"; m[k] = (m[k] || 0) + (+p.betrag || 0); }
+  return m;
+}
+
+/** Kfz-Kosten enrichies (kennzeichen), plus récentes d'abord. */
+export function kfzKostenAngereichert(positionen, fahrzeuge) {
+  const fzById = new Map((fahrzeuge || []).map((f) => [f.id, f]));
+  return (positionen || [])
+    .map((p) => {
+      const f = fzById.get(p.fahrzeugId);
+      return { ...p, kennzeichen: f ? f.kennzeichen : (p.fahrzeugId || null), fahrzeugName: f ? (f.name || null) : null };
+    })
+    .sort((a, b) => String(b.datum || "").localeCompare(String(a.datum || "")));
+}
+
+// ============================================================
+//  P5 — 4) FAHRTEN JE FAHRZEUG (Wortlaut : « tracé reconstitué depuis
+//  l'Einsatzplanung + Anfragen Kraftstoff genehmigt, filtre Tag/
+//  Woche/Monat »).
+//  Deux sources fusionnées, par véhicule :
+//    (1) Anfragen Kraftstoff GENEHMIGT portant un fahrzeugId → le MA a
+//        choisi ce véhicule ; km & Betrag réels, Start/Ziel.
+//    (2) Einsatzplanung : Einsätze « mit Auto » d'un MA, rattachés au
+//        véhicule qui lui est ZUGEORDNET (fahrzeuge.mitarbeiterId).
+//  Une Anfrage sur une Schicht masque la ligne plan de même schichtId
+//  (pas de doublon). Filtre Tag/Woche/Monat sur la date de la Fahrt.
+// ============================================================
+/** einsaetze : [{ id (=schichtId), name, datumIso, baustelle, uhrzeit, auto }]
+ *  anfragen  : liste du Leitstand (les non-genehmigt sont ignorées ici). */
+export function fahrtenJeFahrzeug({ fahrzeuge, mitarbeiter, einsaetze, anfragen, periode = "woche", ankerIso } = {}) {
+  const key = ankerIso ? periodenKey(ankerIso, periode) : null;
+  const passt = (iso) => key == null || periodenKey(iso, periode) === key;
+
+  const idVonName = new Map((mitarbeiter || []).map((m) => [String(m.name || "").trim().toLowerCase(), m.id]));
+  const fzVonMaId = new Map();
+  for (const f of fahrzeuge || []) if (f && f.mitarbeiterId) fzVonMaId.set(f.mitarbeiterId, f.id);
+
+  const proFz = new Map();          // fzId -> [fahrt]
+  const abgedeckt = new Set();      // "fzId|schichtId" déjà couvert par une Anfrage
+  const push = (fzId, fahrt) => { if (!proFz.has(fzId)) proFz.set(fzId, []); proFz.get(fzId).push(fahrt); };
+
+  // (1) Anfragen genehmigt avec véhicule choisi
+  for (const a of anfragen || []) {
+    if (!a || !a.fahrzeugId || !istGenehmigt(a.status)) continue;
+    if (!passt(a.createdAt)) continue;
+    push(a.fahrzeugId, {
+      id: a.id, quelle: "anfrage", datumIso: a.createdAt,
+      name: a.name || null,
+      von: a.startAdresse || null,
+      nach: a.zielAdresse || (a.schichtInfo && a.schichtInfo.baustelle) || null,
+      km: kmDerAnfrage(a),
+      betrag: betragDerAnfrage(a),
+      zweck: (a.schichtInfo && a.schichtInfo.baustelle) || a.besonderheitGrund || null,
+      besonderheit: !!a.besonderheit,
+      schichtId: a.schichtId || null,
+    });
+    if (a.schichtId) abgedeckt.add(a.fahrzeugId + "|" + a.schichtId);
+  }
+
+  // (2) Einsatzplanung — Einsätze « mit Auto » du MA → véhicule zugeordnet
+  for (const e of einsaetze || []) {
+    if (!e || !e.auto) continue;
+    const maId = idVonName.get(String(e.name || "").trim().toLowerCase());
+    const fzId = maId && fzVonMaId.get(maId);
+    if (!fzId) continue;                                   // MA sans véhicule → pas de tracé fiable
+    if (!passt(e.datumIso)) continue;
+    if (e.id && abgedeckt.has(fzId + "|" + e.id)) continue; // déjà une Anfrage sur cette Schicht
+    push(fzId, {
+      id: "plan-" + (e.id || (e.name + "-" + e.datumIso)), quelle: "plan", datumIso: e.datumIso,
+      name: e.name || null, von: null, nach: e.baustelle || null,
+      km: null, betrag: null, zweck: e.baustelle || null,
+      besonderheit: false, schichtId: e.id || null, uhrzeit: e.uhrzeit || null,
+    });
+  }
+
+  // Assemblage par véhicule (tous, même sans Fahrt) + totaux
+  return (fahrzeuge || []).map((f) => {
+    const fahrten = (proFz.get(f.id) || [])
+      .sort((a, b) => String(a.datumIso || "").localeCompare(String(b.datumIso || "")));
+    return {
+      fahrzeug: f,
+      fahrten,
+      summe: {
+        anzahl: fahrten.length,
+        km: Math.round(fahrten.reduce((s, x) => s + (+x.km || 0), 0) * 10) / 10,
+        betrag: Math.round(fahrten.reduce((s, x) => s + (+x.betrag || 0), 0) * 100) / 100,
+      },
+    };
+  });
 }

@@ -776,6 +776,9 @@ const NAVG=[
  ["STEUERUNG",[["cockpit","Cockpit",I.cockpit],["monat","Monat & Statistik",I.chart],["finanzen","Kosten & Erlöse",I.euro]]],
  ["PLANUNG",[["plan","Wochenplan",I.plan],["quartal","Wochen-Übersicht",I.grid],["bilanz","Wochenbilanz",I.rows],["fuel","Kraftstoff",I.fuel],["material","Material",I.box],["ln","Leistungsnachweise",I.check]]],
  ["KOMMUNIKATION",[["wa","WhatsApp",I.send],["unbest","Bestätigungen",I.clock],["msgs","Mitteilungen",I.mail],["antr","Anträge",I.inbox]]],
+ // P5 : profil Fuhrpark — SÉPARÉ de Kraftstoff (Wortlaut 17.07/18.07),
+ // menus ultra-détaillés. Ces vues n'apparaissent que pour fuhrpark (+ GF/Admin).
+ ["FUHRPARK",[["fzliste","Fahrzeugliste",I.grid],["fzzuord","Auto ↔ Mitarbeiter",I.users],["fzwartung","TÜV & Wartung",I.clock],["fzereignis","Ereignisse",I.alert],["fzfahrten","Fahrten je Fahrzeug",I.chart],["fzkosten","Kfz-Kosten",I.euro]]],
  // P5 : profil Verwaltung — cinq menus détaillés (Dokumente pilote le blocage
  // planbar J-30/J-7 ; les Kosten remontent au Statistiker ; medizinisch = DSGVO).
  ["PERSONAL & KOSTEN",[["dokumente","Dokumente & Scheine",I.doc],["schulungen","Ausbildung & Schulungen",I.check],["urlaubverw","Urlaub-Verwaltung",I.calc],["kosten","Kosten (Kfz · PSA · Verpflegung …)",I.euro],["medizinisch","Medizinische Unterlagen",I.users]]],
@@ -936,6 +939,12 @@ function Dispo(props){
           klassisch={<LNView {...props} week={week} drole={drole}/>}/>}
         {view==="speicher"&&<SpeicherView {...props}/>}
         {view==="stamm"&&<Stammdaten {...props} onExport={props.onExport} onImport={props.onImport}/>}
+        {/* P5 : profil Fuhrpark — SÉPARÉ de Kraftstoff (Wortlaut 17.07/18.07),
+            six menus détaillés dans un seul composant routé par `view` :
+            Fahrzeugliste, Zuordnung Auto↔MA, TÜV & Wartung, Ereignisse,
+            Fahrten je Fahrzeug (aus Einsatzplan + Anfragen), Kfz-Kosten. */}
+        {["fzliste","fzzuord","fzwartung","fzereignis","fzfahrten","fzkosten"].includes(view)&&
+          <FuhrparkBereich view={view} mitarbeiter={data.stammdaten.mitarbeiter} data={data} toast={props.toast}/>}
         {/* P5 : profil Verwaltung — cinq menus détaillés (un seul composant routé
             par `view` : Dokumente/planbar, Schulungen, Urlaub, Kosten, medizinisch DSGVO). */}
         {["dokumente","schulungen","urlaubverw","kosten","medizinisch"].includes(view)&&
@@ -2384,14 +2393,13 @@ function KraftstoffFuelView(props){
   return(<div>
     <div className="seg2 wide no-print">
       <button className={seg==="leitstand"?"on":""} onClick={()=>setSeg("leitstand")}>⛽ {tt("Leitstand (Anfragen & Belege)")}</button>
-      {/* P3 : Fuhrpark embryonnaire (§7-P3) — liste, TÜV-Ampel, Zuordnung MA,
-          Verbrauch Auto & Bus programmable ; le cockpit complet arrive en P5. */}
-      <button className={seg==="fuhrpark"?"on":""} onClick={()=>setSeg("fuhrpark")}>🚙 {tt("Fuhrpark")}</button>
+      {/* P5 (Wortlaut 18.07 : « tout le menu fuhrpark qui est dans kraftstoff doit
+          être transféré au profil fuhrpark et effacé de kraftstoff ») : le cockpit
+          Fuhrpark n'est PLUS ici — il vit dans le profil Fuhrpark (drole fuhrpark). */}
       <button className={seg==="v1"?"on":""} onClick={()=>setSeg("v1")}>📊 {tt("Auswertung (Wochen-Tabelle)")}</button>
     </div>
     {seg==="leitstand"&&<KraftstoffLeitstand wer={wer} toast={props.toast}
       kaesten={kaesten} zuordnung={tbZuordnungQ.data||{}} onZuordnen={tbZuordnen} onAufheben={tbAufheben}/>}
-    {seg==="fuhrpark"&&<FuhrparkBereich mitarbeiter={props.data.stammdaten.mitarbeiter} toast={props.toast}/>}
     {seg==="v1"&&<KraftstoffView {...props} anfragen={lt.anfragen}/>}
   </div>);
 }

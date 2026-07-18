@@ -23,9 +23,11 @@
 import { sGet, sSet, DEMO } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
 import { isoDay } from "../../lib/dates.js";
+import { clean } from "../../lib/format.js";
 import {
   kennzeichenNorm, fahrzeugFehler, einstellungenFehler,
   zuordnungenAktualisiert, fahrzeugeSortiert, listeFuerAnfrage,
+  ereignisFehler, kfzKostenFehler,
 } from "./logic.js";
 
 export const FUHRPARK_KEY = "state:fuhrpark";
@@ -44,7 +46,7 @@ const uid = () =>
     ? crypto.randomUUID()
     : "fp-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
 
-const LEER = { fahrzeuge: [], zuordnungen: [], einstellungen: {} };
+const LEER = { fahrzeuge: [], zuordnungen: [], einstellungen: {}, ereignisse: [], kfzKosten: [] };
 /** Compat : les seeds P3 antérieurs stockaient un tableau nu de véhicules. */
 const norm = (s) => Array.isArray(s) ? { ...LEER, fahrzeuge: s } : { ...LEER, ...(s || {}) };
 
@@ -53,13 +55,16 @@ const norm = (s) => Array.isArray(s) ? { ...LEER, fahrzeuge: s } : { ...LEER, ..
 // ============================================================
 const kv = {
   /** Tout ce que voit l'écran Fuhrpark : véhicules triés, historique
-   *  des Zuordnungen, Einstellungen Verbrauch (Auto & Bus, cahier §1). */
+   *  des Zuordnungen, Einstellungen Verbrauch (Auto & Bus, cahier §1),
+   *  Ereignisse (Panne/Unfall/Wartung) et Kfz-Kosten (P5). */
   async uebersicht() {
     const S = norm(await sGet(FUHRPARK_KEY, null));
     return {
       fahrzeuge: fahrzeugeSortiert(S.fahrzeuge),
       zuordnungen: S.zuordnungen,
       einstellungen: S.einstellungen,
+      ereignisse: S.ereignisse,
+      kfzKosten: S.kfzKosten,
     };
   },
 
@@ -138,6 +143,72 @@ const kv = {
     await sSet(FUHRPARK_KEY, { ...S, einstellungen });
     return einstellungen;
   },
+
+  // ---------- Ereignisse (Panne / Unfall / Wartung / TÜV) — P5 ----------
+  /** Ajout / édition d'un Ereignis (type, date, description, coût,
+   *  pièce jointe dateiId). Validation via la logic. */
+  async ereignisSpeichern(ereignis) {
+    const fehler = ereignisFehler(ereignis);
+    if (fehler) throw new Error(fehler);
+    const S = norm(await sGet(FUHRPARK_KEY, null));
+    const felder = {
+      fahrzeugId: ereignis.fahrzeugId,
+      typ: ereignis.typ,
+      datum: ereignis.datum,
+      beschreibung: clean(ereignis.beschreibung),
+      kosten: ereignis.kosten == null || String(ereignis.kosten) === "" ? 0 : +ereignis.kosten,
+      dateiId: ereignis.dateiId || null,
+      fname: ereignis.fname || null,
+    };
+    const alt = ereignis.id && S.ereignisse.find((e) => e.id === ereignis.id);
+    const neu = alt
+      ? { ...alt, ...felder }
+      : { id: ereignis.id || uid(), ...felder, createdAt: new Date().toISOString() };
+    await sSet(FUHRPARK_KEY, {
+      ...S,
+      ereignisse: alt ? S.ereignisse.map((e) => e.id === neu.id ? neu : e) : [...S.ereignisse, neu],
+    });
+    return neu;
+  },
+
+  async ereignisLoeschen(id) {
+    const S = norm(await sGet(FUHRPARK_KEY, null));
+    await sSet(FUHRPARK_KEY, { ...S, ereignisse: S.ereignisse.filter((e) => e.id !== id) });
+    return { id };
+  },
+
+  // ---------- Kfz-Kosten (Steuer/Versicherung/Leasing/Reparatur) — P5 ----------
+  //  Ledger propre au Fuhrpark ; remonte au Statistiker (P7) et est
+  //  visible pour la Verwaltung (Wortlaut : « → remontent Statistiker/
+  //  Verwaltung »). Chaque position peut être rattachée à un véhicule.
+  async kfzKostenSpeichern(k) {
+    const fehler = kfzKostenFehler(k);
+    if (fehler) throw new Error(fehler);
+    const S = norm(await sGet(FUHRPARK_KEY, null));
+    const felder = {
+      art: k.art,
+      fahrzeugId: k.fahrzeugId || null,
+      bezeichnung: clean(k.bezeichnung) || null,
+      betrag: +k.betrag,
+      datum: k.datum || isoDay(new Date()),
+      ereignisId: k.ereignisId || null,
+    };
+    const alt = k.id && S.kfzKosten.find((x) => x.id === k.id);
+    const neu = alt
+      ? { ...alt, ...felder }
+      : { id: k.id || uid(), ...felder, createdAt: new Date().toISOString() };
+    await sSet(FUHRPARK_KEY, {
+      ...S,
+      kfzKosten: alt ? S.kfzKosten.map((x) => x.id === neu.id ? neu : x) : [...S.kfzKosten, neu],
+    });
+    return neu;
+  },
+
+  async kfzKostenLoeschen(id) {
+    const S = norm(await sGet(FUHRPARK_KEY, null));
+    await sSet(FUHRPARK_KEY, { ...S, kfzKosten: S.kfzKosten.filter((x) => x.id !== id) });
+    return { id };
+  },
 };
 
 // ============================================================
@@ -206,6 +277,13 @@ export const fuhrparkRepository = {
       await tEinstellungen(e).catch((err) => console.error("[fuhrpark] tables", err));
     return e;
   },
+
+  // P5 — Ereignisse & Kfz-Kosten (KV modèle de lecture ; le miroir tables
+  // arrive avec la bascule, comme les autres écritures du module).
+  async ereignisSpeichern(args) { return kv.ereignisSpeichern(args); },
+  async ereignisLoeschen(id) { return kv.ereignisLoeschen(id); },
+  async kfzKostenSpeichern(args) { return kv.kfzKostenSpeichern(args); },
+  async kfzKostenLoeschen(id) { return kv.kfzKostenLoeschen(id); },
 };
 
 // ============================================================
@@ -218,6 +296,9 @@ export const fuhrparkRepository = {
 //                + une Zuordnung CLOSE (Mesut) dans l'historique
 //    fz-crafter  Bus  · zugeordnet Teddy  · Verbrauch = Einstellung
 //    fz-sprinter Bus  · Werkstatt (notiz) · niemand zugeordnet
+//  P5 : + Ereignisse (Panne/Unfall/Wartung/TÜV, dont le Getriebeschaden
+//  du Sprinter) et Kfz-Kosten (Steuer/Versicherung/Leasing/Reparatur —
+//  distincts des Kosten de la Verwaltung, remontent au Statistiker).
 // ============================================================
 export function seedeDemoFuhrpark(jetzt = new Date()) {
   const inTagen = (t) => isoDay(new Date(jetzt.getTime() + t * 86400000));
@@ -251,12 +332,55 @@ export function seedeDemoFuhrpark(jetzt = new Date()) {
       mitarbeiterName: "Teddy Noumsi", von: vor(60), bis: null },
   ];
 
+  // Ereignisse : le Getriebeschaden du Sprinter (cohérent avec son statut
+  // Werkstatt + notiz), un Unfall passé (Parkschaden Caddy), une Inspektion
+  // (Crafter) et un TÜV/HU-Termin à venir (Corsa, dont le TÜV est proche).
+  const ereignisse = [
+    { id: "fpe-sprinter-getriebe", fahrzeugId: "fz-sprinter", typ: "panne",
+      datum: inTagen(-4), beschreibung: "Getriebeschaden — Abschleppen + Werkstatt Rodgau, Teil bestellt",
+      kosten: 2450, dateiId: null, fname: null, createdAt: vor(4) },
+    { id: "fpe-caddy-unfall", fahrzeugId: "fz-caddy", typ: "unfall",
+      datum: inTagen(-45), beschreibung: "Parkschaden hinten links — Stoßstange lackiert",
+      kosten: 680, dateiId: null, fname: null, createdAt: vor(45) },
+    { id: "fpe-crafter-inspektion", fahrzeugId: "fz-crafter", typ: "wartung",
+      datum: inTagen(-20), beschreibung: "Inspektion + Ölwechsel (Jahresservice)",
+      kosten: 390, dateiId: null, fname: null, createdAt: vor(20) },
+    { id: "fpe-corsa-tuev", fahrzeugId: "fz-corsa", typ: "tuev",
+      datum: inTagen(-2), beschreibung: "HU/AU-Termin vereinbart — TÜV läuft in 3 Wochen ab",
+      kosten: 0, dateiId: null, fname: null, createdAt: vor(2) },
+    { id: "fpe-caddy-reifen", fahrzeugId: "fz-caddy", typ: "wartung",
+      datum: inTagen(-70), beschreibung: "Reifenwechsel Sommer → Winter",
+      kosten: 120, dateiId: null, fname: null, createdAt: vor(70) },
+  ];
+
+  // Kfz-Kosten : les 4 arten (Steuer/Versicherung/Leasing/Reparatur), par
+  // véhicule — DISTINCTES des Kosten de la Verwaltung (pas de double compte).
+  // La Reparatur du Sprinter reprend le coût de son Ereignis (ereignisId).
+  const kfzKosten = [
+    { id: "fpk-caddy-steuer", art: "kfz_steuer", fahrzeugId: "fz-caddy",
+      bezeichnung: "Kfz-Steuer VW Caddy (Jahr)", betrag: 168, datum: inTagen(-60), ereignisId: null, createdAt: vor(60) },
+    { id: "fpk-corsa-steuer", art: "kfz_steuer", fahrzeugId: "fz-corsa",
+      bezeichnung: "Kfz-Steuer Opel Corsa (Jahr)", betrag: 142, datum: inTagen(-60), ereignisId: null, createdAt: vor(60) },
+    { id: "fpk-crafter-vers", art: "versicherung", fahrzeugId: "fz-crafter",
+      bezeichnung: "Versicherung VW Crafter (Jahr)", betrag: 1180, datum: inTagen(-35), ereignisId: null, createdAt: vor(35) },
+    { id: "fpk-sprinter-vers", art: "versicherung", fahrzeugId: "fz-sprinter",
+      bezeichnung: "Versicherung MB Sprinter (Jahr)", betrag: 1240, datum: inTagen(-35), ereignisId: null, createdAt: vor(35) },
+    { id: "fpk-sprinter-leasing", art: "leasing", fahrzeugId: "fz-sprinter",
+      bezeichnung: "Leasingrate MB Sprinter (Monat)", betrag: 460, datum: inTagen(-12), ereignisId: null, createdAt: vor(12) },
+    { id: "fpk-sprinter-reparatur", art: "reparatur", fahrzeugId: "fz-sprinter",
+      bezeichnung: "Getriebe-Reparatur (siehe Ereignis)", betrag: 2450, datum: inTagen(-4), ereignisId: "fpe-sprinter-getriebe", createdAt: vor(4) },
+    { id: "fpk-caddy-reparatur", art: "reparatur", fahrzeugId: "fz-caddy",
+      bezeichnung: "Bremsbeläge vorne", betrag: 210, datum: inTagen(-15), ereignisId: null, createdAt: vor(15) },
+  ];
+
   sSet(FUHRPARK_KEY, {
     fahrzeuge,
     zuordnungen,
     // Bus programmable (cahier §1) : 12,5 l/100 km — le Crafter (sans
     // Verbrauch propre) le reflète partout (Stepper ④, Leitstand, Recap).
     einstellungen: { verbrauchAuto: null, verbrauchBus: 12.5 },
+    ereignisse,
+    kfzKosten,
   });
 
   try {

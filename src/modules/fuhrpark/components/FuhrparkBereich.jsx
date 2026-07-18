@@ -1,34 +1,48 @@
 // ============================================================
-//  FuhrparkBereich — écran GESTIONNAIRE du Fuhrpark embryonnaire
-//  (P3, PLAN-V2 §7-P3 « fahrzeuge embryonnaire » — le cockpit
-//  complet avec Ereignisse/Kosten/Fahrten je Fahrzeug arrive en P5).
-//  Trois blocs : ① Einstellungen Verbrauch (Auto ET Bus programmables
-//  — Wortlaut 17.07) · ② liste des véhicules (TÜV-Ampel, statut,
-//  Zuordnung MA historisée) · ③ formulaire ajout/édition.
+//  FuhrparkBereich — écran du profil FUHRPARK (P5, PLAN-V2 §7-P5,
+//  Wortlaut 17.07 « fuhrpark est un profil à lui tout seul … ses menus
+//  doivent être ultra détaillés » / 18.07 transfert net depuis Kraftstoff).
+//  SIX menus DÉTAILLÉS, routés par la prop `view` (le sidebar de la Dispo
+//  fournit les entrées ; chaque entrée rend son panneau ici) :
+//    · fzliste    — Fahrzeugliste (Verbrauch Auto & Bus, TÜV, Status)
+//    · fzzuord    — Zuordnung Auto ↔ Mitarbeiter (historisiert)
+//    · fzwartung  — TÜV & Wartung (Erinnerungen J-60/J-30)
+//    · fzereignis — Ereignisse (Panne/Unfall/Wartung/TÜV, Kosten, Anhang)
+//    · fzfahrten  — Fahrten je Fahrzeug (aus Einsatzplan + Anfragen)
+//    · fzkosten   — Kfz-Kosten (Steuer/Versicherung/Leasing/Reparatur)
 // ============================================================
-import { useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
-import { dateLabel } from "../../../lib/dates.js";
-import { clean } from "../../../lib/format.js";
+import { dateLabel, isoDay, dayDate } from "../../../lib/dates.js";
+import { clean, euro } from "../../../lib/format.js";
+import { allEinsaetze } from "../../../lib/woche.js";
+import { prepFile, saveFile, getFile, downloadDataUrl } from "../../../lib/files.js";
 import {
   FAHRZEUG_STATUS, statusInfo, tuevInfo, effektiverVerbrauch, historieVon,
+  tuevWartungInfo, wartungFaellig,
+  EREIGNIS_TYPEN, ereignisTypLabel, ereignisTypInfo, ereignisseAngereichert, ereignisseKosten,
+  KFZ_KOSTEN_ART, kfzKostenArtLabel, kfzKostenSumme, kfzKostenNachArt, kfzKostenAngereichert,
+  fahrtenJeFahrzeug, periodenLabel, periodenKey,
 } from "../logic.js";
 import { useFuhrpark } from "../hooks.js";
+import { useLeitstand } from "../../kraftstoff/hooks.js";
 
 const lKm = (v) => `${String(v).replace(".", ",")} l/100 km`;
-const tagLbl = (iso) => dateLabel(new Date(iso));
+const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
+const zahl = (s) => (clean(String(s)) === "" ? null : parseFloat(String(s).replace(",", ".")));
 
 const LEERES_FORMULAR = {
   id: null, kennzeichen: "", name: "", typ: "auto",
   verbrauch: "", tuevBis: "", status: "verfuegbar", notiz: "",
 };
 
-// ---------- ① Panneau Einstellungen — Verbrauch Auto & Bus ----------
+// ============================================================
+//  ① Panneau Einstellungen — Verbrauch Auto & Bus (cahier §1)
+// ============================================================
 function VerbrauchEinstellungen({ einstellungen, speichern, toast }) {
   const [auto, setAuto] = useState(einstellungen.verbrauchAuto == null ? "" : String(einstellungen.verbrauchAuto));
   const [bus, setBus] = useState(einstellungen.verbrauchBus == null ? "" : String(einstellungen.verbrauchBus));
   const [busy, setBusy] = useState(false);
-  const zahl = (s) => clean(s) === "" ? null : parseFloat(String(s).replace(",", "."));
   const tuSpeichern = async () => {
     setBusy(true);
     try {
@@ -55,30 +69,14 @@ function VerbrauchEinstellungen({ einstellungen, speichern, toast }) {
   );
 }
 
-// ---------- ② Carte véhicule : TÜV-Ampel, statut, Zuordnung ----------
-function FahrzeugKarte({ f, zuordnungen, einstellungen, mitarbeiter, zuordnen, bearbeiten, toast }) {
+// ============================================================
+//  ② Carte véhicule (Fahrzeugliste) — TÜV-Ampel, Verbrauch, Status
+// ============================================================
+function FahrzeugKarte({ f, einstellungen, mitarbeiter, bearbeiten }) {
   const st = statusInfo(f.status);
   const tuev = tuevInfo(f.tuevBis);
   const v = effektiverVerbrauch(f, einstellungen);
-  const [zModus, setZModus] = useState(false);
-  const [historie, setHistorie] = useState(false);
-  const [busy, setBusy] = useState(false);
-
   const ma = (mitarbeiter || []).find((m) => m.id === f.mitarbeiterId) || null;
-  const offene = historieVon(zuordnungen, f.id).find((z) => !z.bis);
-  const maName = (ma && ma.name) || (offene && offene.mitarbeiterName) || f.mitarbeiterId;
-  const eintraege = historieVon(zuordnungen, f.id);
-
-  const tuZuordnen = async (mitarbeiterId) => {
-    setBusy(true);
-    try {
-      const m = (mitarbeiter || []).find((x) => x.id === mitarbeiterId) || null;
-      await zuordnen({ fahrzeugId: f.id, mitarbeiterId: mitarbeiterId || null, mitarbeiterName: m ? m.name : null });
-      toast && toast("✓ " + tt("Zuordnung gespeichert"));
-      setZModus(false);
-    } catch (e) { toast && toast(tt(e.message), "err"); }
-    setBusy(false);
-  };
 
   return (
     <div className={"kf-item " + st.farbe}>
@@ -95,50 +93,17 @@ function FahrzeugKarte({ f, zuordnungen, einstellungen, mitarbeiter, zuordnen, b
       </div>
       <div className="kf-item-z">
         <span>⛽ {lKm(v.wert)}{v.quelle !== "fahrzeug" ? ` (${tt(v.quelle === "einstellung" ? "Einstellung" : "Standard")})` : ""}</span>
-        <span>👤 {f.mitarbeiterId ? maName : tt("niemand zugeordnet")}</span>
+        <span>👤 {f.mitarbeiterId ? ((ma && ma.name) || f.mitarbeiterId) : tt("niemand zugeordnet")}</span>
       </div>
       {f.notiz && <div className="kf-item-g">📝 {f.notiz}</div>}
-
       <div className="kf-lt-akt no-print">
         <button className="btn-ghost sm" onClick={() => bearbeiten(f)}>✎ {tt("Bearbeiten")}</button>
-        <button className="btn-ghost sm" onClick={() => setZModus((x) => !x)}>👤 {tt("Zuordnung ändern")}</button>
-        {eintraege.length > 0 &&
-          <button className="linkbtn" onClick={() => setHistorie((x) => !x)}>🕓 {tt("Historie")} ({eintraege.length})</button>}
       </div>
-
-      {zModus && (
-        <div className="kf-lt-form no-print">
-          <label className="lbl">{tt("Zuordnung ändern")}</label>
-          <select className="inp" disabled={busy} value={f.mitarbeiterId || ""}
-            onChange={(e) => tuZuordnen(e.target.value)}>
-            <option value="">{tt("— niemand (Fahrzeug freigeben) —")}</option>
-            {(mitarbeiter || []).map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
-          </select>
-          <div className="hint">{tt("Die Zuordnung ist historisiert — jeder Wechsel schließt die alte Periode und öffnet eine neue.")}</div>
-        </div>
-      )}
-
-      {historie && (
-        <div className="fp-hist">
-          {!eintraege.length && <div className="hint">{tt("Keine Zuordnungs-Historie.")}</div>}
-          {eintraege.map((z) => (
-            <div key={z.id} className="fp-hist-z">
-              <b>{z.mitarbeiterName || z.mitarbeiterId}</b>
-              <span>
-                {z.bis
-                  ? `${tt("von")} ${tagLbl(z.von)} ${tt("bis")} ${tagLbl(z.bis)}`
-                  : `${tt("seit")} ${tagLbl(z.von)}`}
-              </span>
-              {!z.bis && <span className="kf-chip gruen">{tt("aktiv")}</span>}
-            </div>
-          ))}
-        </div>
-      )}
     </div>
   );
 }
 
-// ---------- ③ Formulaire ajout / édition ----------
+// ---------- Formulaire ajout / édition d'un véhicule ----------
 function FahrzeugFormular({ start, speichern, schliessen, toast }) {
   const [f, setF] = useState(start);
   const [busy, setBusy] = useState(false);
@@ -200,16 +165,12 @@ function FahrzeugFormular({ start, speichern, schliessen, toast }) {
   );
 }
 
-// ---------- Écran ----------
-export default function FuhrparkBereich({ mitarbeiter, toast }) {
-  const fp = useFuhrpark();
-  const [form, setForm] = useState(null); // null | formulaire (LEERES_FORMULAR ou véhicule)
-
+function FahrzeuglisteTab({ fp, mitarbeiter, toast }) {
+  const [form, setForm] = useState(null);
   return (
     <div className="kf-lt">
       <VerbrauchEinstellungen einstellungen={fp.einstellungen}
         speichern={fp.einstellungenSpeichern} toast={toast} />
-
       <section className="sec">
         <div className="sec-h"><span className="sec-n">🚙</span>
           <span className="sec-t">{tt("FUHRPARK — FAHRZEUGE")} ({fp.fahrzeuge.length})</span>
@@ -224,14 +185,497 @@ export default function FuhrparkBereich({ mitarbeiter, toast }) {
           {form && <FahrzeugFormular start={form} speichern={fp.speichern}
             schliessen={() => setForm(null)} toast={toast} />}
           {fp.fahrzeuge.map((f) => (
-            <FahrzeugKarte key={f.id} f={f} zuordnungen={fp.zuordnungen}
-              einstellungen={fp.einstellungen} mitarbeiter={mitarbeiter}
-              zuordnen={fp.zuordnen} toast={toast}
+            <FahrzeugKarte key={f.id} f={f} einstellungen={fp.einstellungen} mitarbeiter={mitarbeiter}
               bearbeiten={(x) => setForm({ ...LEERES_FORMULAR, ...x, verbrauch: x.verbrauch == null ? "" : x.verbrauch, notiz: x.notiz || "", tuevBis: x.tuevBis || "" })} />
           ))}
         </div>
-        <div className="hint">{tt("TÜV-Ampel: grün > 30 Tage · orange ≤ 30 · rot ≤ 7 oder abgelaufen.")}</div>
+        <div className="hint">{tt("TÜV-Ampel: grün > 30 Tage · orange ≤ 30 · rot ≤ 7 oder abgelaufen. Frühere Erinnerung (J-60/J-30) im Menü „TÜV & Wartung“.")}</div>
       </section>
     </div>
   );
+}
+
+// ============================================================
+//  ③ Zuordnung Auto ↔ Mitarbeiter (historisiert)
+// ============================================================
+function ZuordnungKarte({ f, zuordnungen, mitarbeiter, zuordnen, toast }) {
+  const [busy, setBusy] = useState(false);
+  const [historie, setHistorie] = useState(false);
+  const ma = (mitarbeiter || []).find((m) => m.id === f.mitarbeiterId) || null;
+  const eintraege = historieVon(zuordnungen, f.id);
+  const offene = eintraege.find((z) => !z.bis);
+  const maName = (ma && ma.name) || (offene && offene.mitarbeiterName) || f.mitarbeiterId;
+
+  const tuZuordnen = async (mitarbeiterId) => {
+    setBusy(true);
+    try {
+      const m = (mitarbeiter || []).find((x) => x.id === mitarbeiterId) || null;
+      await zuordnen({ fahrzeugId: f.id, mitarbeiterId: mitarbeiterId || null, mitarbeiterName: m ? m.name : null });
+      toast && toast("✓ " + tt("Zuordnung gespeichert"));
+    } catch (e) { toast && toast(tt(e.message), "err"); }
+    setBusy(false);
+  };
+
+  return (
+    <div className="kf-item">
+      <div className="kf-item-h">
+        <b className="kf-item-t">{f.typ === "bus" ? "🚐" : "🚗"} {f.kennzeichen}{f.name ? " · " + f.name : ""}</b>
+        <span className="kf-chip grau">👤 {f.mitarbeiterId ? maName : tt("niemand zugeordnet")}</span>
+        <span className="grow" />
+        {eintraege.length > 0 &&
+          <button className="linkbtn no-print" onClick={() => setHistorie((x) => !x)}>🕓 {tt("Historie")} ({eintraege.length})</button>}
+      </div>
+      <div className="kf-lt-form no-print">
+        <label className="lbl">{tt("Zuordnung ändern")}</label>
+        <select className="inp" disabled={busy} value={f.mitarbeiterId || ""}
+          onChange={(e) => tuZuordnen(e.target.value)}>
+          <option value="">{tt("— niemand (Fahrzeug freigeben) —")}</option>
+          {(mitarbeiter || []).map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
+        </select>
+      </div>
+      {historie && (
+        <div className="fp-hist">
+          {!eintraege.length && <div className="hint">{tt("Keine Zuordnungs-Historie.")}</div>}
+          {eintraege.map((z) => (
+            <div key={z.id} className="fp-hist-z">
+              <b>{z.mitarbeiterName || z.mitarbeiterId}</b>
+              <span>{z.bis ? `${tt("von")} ${tagLbl(z.von)} ${tt("bis")} ${tagLbl(z.bis)}` : `${tt("seit")} ${tagLbl(z.von)}`}</span>
+              {!z.bis && <span className="kf-chip gruen">{tt("aktiv")}</span>}
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function ZuordnungTab({ fp, mitarbeiter, toast }) {
+  return (
+    <section className="sec">
+      <div className="sec-h"><span className="sec-n">🔗</span>
+        <span className="sec-t">{tt("ZUORDNUNG — AUTO ↔ MITARBEITER")} ({fp.fahrzeuge.length})</span></div>
+      <div className="sec-b">
+        <div className="hint">{tt("Wer fährt welches Fahrzeug? Jeder Wechsel ist historisiert (alte Periode schließt, neue öffnet). Diese Zuordnung liefert das Standard-Fahrzeug des Mitarbeiters im Wochenplan (Spalte „mit Auto“) und für die Kraftstoff-Anfrage.")}</div>
+        <div className="kf-liste" style={{ marginTop: 10 }}>
+          {fp.fahrzeuge.map((f) => (
+            <ZuordnungKarte key={f.id} f={f} zuordnungen={fp.zuordnungen}
+              mitarbeiter={mitarbeiter} zuordnen={fp.zuordnen} toast={toast} />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ============================================================
+//  ④ TÜV & Wartung — Erinnerungen J-60 / J-30
+// ============================================================
+function WartungTab({ fp }) {
+  const now = new Date();
+  const faellig = useMemo(() => wartungFaellig(fp.fahrzeuge, now), [fp.fahrzeuge]);
+  const alle = useMemo(() => [...fp.fahrzeuge]
+    .filter((f) => f.tuevBis)
+    .sort((a, b) => String(a.tuevBis).localeCompare(String(b.tuevBis))), [fp.fahrzeuge]);
+  const wartungen = useMemo(() => ereignisseAngereichert(fp.ereignisse, fp.fahrzeuge)
+    .filter((e) => e.typ === "wartung" || e.typ === "tuev").slice(0, 8), [fp.ereignisse, fp.fahrzeuge]);
+
+  return (
+    <div className="kf-lt">
+      <section className="sec">
+        <div className="sec-h"><span className="sec-n">⏰</span>
+          <span className="sec-t">{tt("TÜV FÄLLIG / DEMNÄCHST")} ({faellig.length})</span></div>
+        <div className="sec-b">
+          <div className="hint">{tt("Erinnerung J-60 / J-30: orange ≤ 60 Tage · rot ≤ 30 Tage oder abgelaufen.")}</div>
+          {!faellig.length && <div className="hint" style={{ marginTop: 8 }}>{tt("Kein Fahrzeug im Erinnerungsfenster (J-60/J-30).")}</div>}
+          <div className="kf-liste" style={{ marginTop: 10 }}>
+            {faellig.map(({ fahrzeug: f, tuev }) => (
+              <div key={f.id} className={"kf-item " + tuev.farbe}>
+                <div className="kf-item-h">
+                  <b className="kf-item-t">{f.typ === "bus" ? "🚐" : "🚗"} {f.kennzeichen}{f.name ? " · " + f.name : ""}</b>
+                  <span className={"kf-chip " + tuev.farbe}>
+                    {tuev.stufe === "abgelaufen"
+                      ? `TÜV ${tt("abgelaufen")} · ${Math.abs(tuev.tage)} ${tt("Tage überfällig")}`
+                      : `TÜV ${tt("in")} ${tuev.tage} ${tt("Tagen")}`}
+                  </span>
+                  <span className="grow" />
+                  <span className="kf-chip grau">📅 {tagLbl(f.tuevBis)}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="sec">
+        <div className="sec-h"><span className="sec-n">📋</span>
+          <span className="sec-t">{tt("ALLE TÜV-TERMINE")} ({alle.length})</span></div>
+        <div className="sec-b">
+          {!alle.length && <div className="hint">{tt("Für kein Fahrzeug ist ein TÜV-Datum hinterlegt.")}</div>}
+          <div className="table-scroll">
+            <table className="tbl">
+              <thead><tr><th>{tt("Fahrzeug")}</th><th>{tt("Status")}</th><th>{tt("TÜV bis")}</th><th>{tt("Erinnerung")}</th></tr></thead>
+              <tbody>
+                {alle.map((f) => {
+                  const w = tuevWartungInfo(f.tuevBis, now);
+                  return (
+                    <tr key={f.id}>
+                      <td className="b">{f.typ === "bus" ? "🚐 " : "🚗 "}{f.kennzeichen}{f.name ? " · " + f.name : ""}</td>
+                      <td><span className={"kf-chip " + statusInfo(f.status).farbe}>{tt(statusInfo(f.status).label)}</span></td>
+                      <td>{tagLbl(f.tuevBis)}</td>
+                      <td>{w && <span className={"kf-chip " + w.farbe}>{w.stufe === "ok" ? "✓ " + tt("in Ordnung") : w.stufe === "abgelaufen" ? tt("abgelaufen") : `${w.tage} ${tt("Tage")}`}</span>}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section className="sec">
+        <div className="sec-h"><span className="sec-n">🔧</span>
+          <span className="sec-t">{tt("LETZTE WARTUNGEN & TÜV-EREIGNISSE")} ({wartungen.length})</span></div>
+        <div className="sec-b">
+          {!wartungen.length && <div className="hint">{tt("Noch keine Wartungs-/TÜV-Ereignisse erfasst — im Menü „Ereignisse“ hinzufügen.")}</div>}
+          <div className="kf-liste">
+            {wartungen.map((e) => {
+              const info = ereignisTypInfo(e.typ);
+              return (
+                <div key={e.id} className="kf-item">
+                  <div className="kf-item-h">
+                    <b className="kf-item-t">{info.ic} {tt(ereignisTypLabel(e.typ))} · {e.kennzeichen}</b>
+                    <span className="grow" />
+                    <span className="kf-chip grau">📅 {tagLbl(e.datum)}</span>
+                    {e.kosten > 0 && <span className="kf-chip blau">{euro(e.kosten)}</span>}
+                  </div>
+                  <div className="kf-item-g">{e.beschreibung}</div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+// ============================================================
+//  ⑤ Ereignisse (Panne / Unfall / Wartung / TÜV) — CRUD + Anhang
+// ============================================================
+function EreignisseTab({ fp, toast }) {
+  const fileRef = useRef(null);
+  const [form, setForm] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const [fzFilter, setFzFilter] = useState("");
+  const list = useMemo(() => ereignisseAngereichert(fp.ereignisse, fp.fahrzeuge, fzFilter || null),
+    [fp.ereignisse, fp.fahrzeuge, fzFilter]);
+  const summe = ereignisseKosten(fp.ereignisse);
+
+  const speichern = async () => {
+    try {
+      await fp.ereignisSpeichern({ ...form, kosten: zahl(form.kosten) });
+      toast && toast("✓ " + tt("Ereignis gespeichert"));
+      setForm(null);
+    } catch (e) { toast && toast(tt(e.message), "err"); }
+  };
+  const loeschen = async (id) => {
+    if (!confirm(tt("Ereignis wirklich entfernen?"))) return;
+    await fp.ereignisLoeschen(id);
+    toast && toast(tt("Ereignis entfernt"));
+  };
+  const filePick = () => fileRef.current && fileRef.current.click();
+  const onFile = async (e) => {
+    const f = e.target.files && e.target.files[0];
+    e.target.value = "";
+    if (!f || !form) return;
+    setBusy(true);
+    try {
+      const prep = await prepFile(f);
+      const dateiId = "file-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8);
+      await saveFile(dateiId, prep);
+      setForm({ ...form, dateiId, fname: prep.name });
+      toast && toast("✓ " + tt("Datei angehängt") + ": " + prep.name);
+    } catch (err) { toast && toast(tt(err.message), "err"); }
+    setBusy(false);
+  };
+  const anhangOeffnen = async (e) => {
+    if (!e.dateiId) return;
+    const f = await getFile(e.dateiId);
+    if (f && f.data) downloadDataUrl(e.fname || f.name || "anhang", f.data);
+  };
+
+  return (
+    <section className="sec">
+      <div className="sec-h"><span className="sec-n">⚠️</span>
+        <span className="sec-t">{tt("EREIGNISSE")} ({fp.ereignisse.length})</span>
+        <span className="grow" />
+        {!form && <button className="btn-ghost sm no-print" style={{ margin: "0 12px" }}
+          onClick={() => setForm({ fahrzeugId: (fp.fahrzeuge[0] || {}).id || "", typ: "panne", datum: isoDay(new Date()), beschreibung: "", kosten: "", dateiId: null, fname: null })}>＋ {tt("Ereignis")}</button>}
+      </div>
+      <div className="sec-b">
+        <div className="conf-pill" style={{ display: "inline-block", marginBottom: 10 }}>
+          {tt("Kosten gesamt")}: {euro(summe)} · {tt("Reparaturen fließen zusätzlich als Kfz-Kosten in die Statistik")}
+        </div>
+        <div style={{ marginBottom: 10 }}>
+          <label className="lbl" style={{ display: "inline-block" }}>{tt("Filter Fahrzeug")}
+            <select className="inp" value={fzFilter} onChange={(e) => setFzFilter(e.target.value)}>
+              <option value="">{tt("— alle Fahrzeuge —")}</option>
+              {fp.fahrzeuge.map((f) => <option key={f.id} value={f.id}>{f.kennzeichen}{f.name ? " · " + f.name : ""}</option>)}
+            </select></label>
+        </div>
+
+        {form && (
+          <div className="kf-item blau" style={{ marginBottom: 10 }}>
+            <div className="fp-form">
+              <label className="lbl">{tt("Fahrzeug")} *
+                <select className="inp" value={form.fahrzeugId} onChange={(e) => setForm({ ...form, fahrzeugId: e.target.value })}>
+                  {fp.fahrzeuge.map((f) => <option key={f.id} value={f.id}>{f.kennzeichen}{f.name ? " · " + f.name : ""}</option>)}
+                </select></label>
+              <label className="lbl">{tt("Ereignistyp")} *
+                <select className="inp" value={form.typ} onChange={(e) => setForm({ ...form, typ: e.target.value })}>
+                  {EREIGNIS_TYPEN.map((t) => <option key={t} value={t}>{tt(ereignisTypLabel(t))}</option>)}
+                </select></label>
+              <label className="lbl">{tt("Datum")} *
+                <input className="inp" type="date" value={form.datum || ""} onChange={(e) => setForm({ ...form, datum: e.target.value })} /></label>
+              <label className="lbl">{tt("Kosten (€)")}
+                <input className="inp" type="number" step="0.01" min="0" inputMode="decimal" value={form.kosten} onChange={(e) => setForm({ ...form, kosten: e.target.value })} /></label>
+              <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Beschreibung")} *
+                <textarea className="inp ta" rows={2} value={form.beschreibung} onChange={(e) => setForm({ ...form, beschreibung: e.target.value })} /></label>
+            </div>
+            <div className="kf-lt-akt" style={{ marginTop: 8 }}>
+              <button className="btn-ghost sm" disabled={busy} onClick={filePick}>📎 {form.fname ? form.fname : tt("Datei anhängen")}</button>
+              <button className="btn-prim fp-einst-btn" disabled={busy} onClick={speichern}>{tt("Speichern")}</button>
+              <button className="btn-ghost sm" disabled={busy} onClick={() => setForm(null)}>{tt("Abbrechen")}</button>
+            </div>
+            <input ref={fileRef} type="file" accept="image/*,application/pdf" style={{ display: "none" }} onChange={onFile} />
+          </div>
+        )}
+
+        {!list.length && <div className="hint">{tt("Keine Ereignisse.")}</div>}
+        <div className="kf-liste">
+          {list.map((e) => {
+            const info = ereignisTypInfo(e.typ);
+            return (
+              <div key={e.id} className={"kf-item " + info.farbe}>
+                <div className="kf-item-h">
+                  <b className="kf-item-t">{info.ic} {tt(ereignisTypLabel(e.typ))} · {e.kennzeichen}{e.fahrzeugName ? " · " + e.fahrzeugName : ""}</b>
+                  <span className="grow" />
+                  <span className="kf-chip grau">📅 {tagLbl(e.datum)}</span>
+                  {e.kosten > 0 && <span className="kf-chip blau">{euro(e.kosten)}</span>}
+                  {e.dateiId && <button className="linkbtn no-print" onClick={() => anhangOeffnen(e)}>📎 {tt("Anhang")}</button>}
+                  <button className="linkbtn no-print" onClick={() => setForm({ ...e, kosten: e.kosten })}>✎</button>
+                  <button className="linkbtn no-print" onClick={() => loeschen(e.id)}>🗑</button>
+                </div>
+                <div className="kf-item-g">{e.beschreibung}</div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ============================================================
+//  ⑥ Fahrten je Fahrzeug — aus Einsatzplan + Anfragen (Tag/Woche/Monat)
+// ============================================================
+function FahrtenTab({ fp, mitarbeiter, data }) {
+  const [periode, setPeriode] = useState("monat");
+  const [anker, setAnker] = useState(isoDay(new Date()));
+
+  const einsaetze = useMemo(() => {
+    if (!data || !data.weeks || !data.weeks.length) return [];
+    return allEinsaetze(data)
+      .filter((e) => e.auto)
+      .map((e) => {
+        const d = dayDate(e.monday, e.tag);
+        return { id: e.id, name: e.name, auto: true, baustelle: e.baustelle, uhrzeit: e.uhrzeit, datumIso: d ? isoDay(d) : null };
+      })
+      .filter((e) => e.datumIso);
+  }, [data]);
+
+  const lt = useLeitstand({ enabled: true });
+  const ankerIso = periode === "alle" ? null : (anker ? new Date(anker).toISOString() : null);
+  const proFz = useMemo(() => fahrtenJeFahrzeug({
+    fahrzeuge: fp.fahrzeuge, mitarbeiter, einsaetze, anfragen: lt.anfragen,
+    periode: periode === "alle" ? "monat" : periode, ankerIso,
+  }), [fp.fahrzeuge, mitarbeiter, einsaetze, lt.anfragen, periode, ankerIso]);
+
+  const gesamt = proFz.reduce((s, x) => ({
+    anzahl: s.anzahl + x.summe.anzahl, km: s.km + x.summe.km, betrag: s.betrag + x.summe.betrag,
+  }), { anzahl: 0, km: 0, betrag: 0 });
+  const zeitraumLabel = periode === "alle" ? tt("alle Zeiträume")
+    : periodenLabel(periodenKey(ankerIso, periode), periode);
+
+  return (
+    <div className="kf-lt">
+      <section className="sec">
+        <div className="sec-h"><span className="sec-n">🧭</span>
+          <span className="sec-t">{tt("FAHRTEN JE FAHRZEUG")}</span>
+          <span className="grow" />
+          <span className="kf-chip grau">{zeitraumLabel}</span>
+        </div>
+        <div className="sec-b">
+          <div className="hint">{tt("Rekonstruiert aus dem Einsatzplan (Einsätze „mit Auto“ → zugeordnetes Fahrzeug) und den genehmigten Kraftstoff-Anfragen (frei gewähltes Fahrzeug, km & Betrag).")}</div>
+          <div className="seg2 wide no-print" style={{ marginTop: 10 }}>
+            {[["tag", "Tag"], ["woche", "Woche"], ["monat", "Monat"], ["alle", "Alle"]].map(([k, l]) => (
+              <button key={k} className={periode === k ? "on" : ""} onClick={() => setPeriode(k)}>{tt(l)}</button>
+            ))}
+          </div>
+          {periode !== "alle" && (
+            <div className="kf-lt-form no-print" style={{ marginTop: 8, maxWidth: 220 }}>
+              <label className="lbl">{tt("Zeitraum-Anker (Datum)")}
+                <input className="inp" type="date" value={anker} onChange={(e) => setAnker(e.target.value)} /></label>
+            </div>
+          )}
+          <div className="kf-lt-betraege" style={{ marginTop: 10 }}>
+            <div className="kf-lt-b frei"><span className="lbl" style={{ margin: 0 }}>{tt("Fahrten")}</span><b>{gesamt.anzahl}</b></div>
+            <div className="kf-lt-b"><span className="lbl" style={{ margin: 0 }}>{tt("Kilometer")}</span><b>{String(Math.round(gesamt.km * 10) / 10).replace(".", ",")} km</b></div>
+            <div className="kf-lt-b"><span className="lbl" style={{ margin: 0 }}>{tt("Kraftstoff")}</span><b>{euro(gesamt.betrag)}</b></div>
+          </div>
+        </div>
+      </section>
+
+      {proFz.map(({ fahrzeug: f, fahrten, summe }) => (
+        <section className="sec" key={f.id}>
+          <div className="sec-h"><span className="sec-n">{f.typ === "bus" ? "🚐" : "🚗"}</span>
+            <span className="sec-t">{f.kennzeichen}{f.name ? " · " + f.name : ""} ({summe.anzahl})</span>
+            <span className="grow" />
+            {summe.km > 0 && <span className="kf-chip grau">{String(summe.km).replace(".", ",")} km</span>}
+            {summe.betrag > 0 && <span className="kf-chip blau">{euro(summe.betrag)}</span>}
+          </div>
+          <div className="sec-b">
+            {!fahrten.length && <div className="hint">{tt("Keine Fahrten in diesem Zeitraum.")}</div>}
+            {fahrten.length > 0 && (
+              <div className="table-scroll">
+                <table className="tbl">
+                  <thead><tr><th>{tt("Datum")}</th><th>{tt("Mitarbeiter")}</th><th>{tt("Strecke / Zweck")}</th><th className="r">{tt("km")}</th><th className="r">{tt("Betrag")}</th><th>{tt("Quelle")}</th></tr></thead>
+                  <tbody>
+                    {fahrten.map((fa) => (
+                      <tr key={fa.id}>
+                        <td>{tagLbl(fa.datumIso)}</td>
+                        <td className="b">{fa.name || "—"}</td>
+                        <td>{fa.von ? `${fa.von} → ${fa.nach || "—"}` : (fa.nach || fa.zweck || "—")}{fa.besonderheit ? <span className="kf-chip orange" style={{ marginLeft: 6 }}>{tt("Besondere Fahrt")}</span> : ""}</td>
+                        <td className="r">{fa.km != null ? String(Math.round(fa.km * 10) / 10).replace(".", ",") : "—"}</td>
+                        <td className="r">{fa.betrag != null && fa.betrag > 0 ? euro(fa.betrag) : "—"}</td>
+                        <td>{fa.quelle === "anfrage" ? <span className="kf-chip gruen">⛽ {tt("Anfrage")}</span> : <span className="kf-chip grau">🗓 {tt("Einsatzplan")}</span>}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </div>
+        </section>
+      ))}
+    </div>
+  );
+}
+
+// ============================================================
+//  ⑦ Kfz-Kosten (Steuer / Versicherung / Leasing / Reparatur)
+// ============================================================
+function KfzKostenTab({ fp, toast }) {
+  const [form, setForm] = useState(null);
+  const summe = kfzKostenSumme(fp.kfzKosten);
+  const nachArt = useMemo(() => kfzKostenNachArt(fp.kfzKosten), [fp.kfzKosten]);
+  const rows = useMemo(() => kfzKostenAngereichert(fp.kfzKosten, fp.fahrzeuge), [fp.kfzKosten, fp.fahrzeuge]);
+
+  const speichern = async () => {
+    try {
+      await fp.kfzKostenSpeichern({ ...form, betrag: zahl(form.betrag) });
+      toast && toast("✓ " + tt("Kfz-Kosten gespeichert"));
+      setForm(null);
+    } catch (e) { toast && toast(tt(e.message), "err"); }
+  };
+  const loeschen = async (id) => {
+    if (!confirm(tt("Kostenposition wirklich entfernen?"))) return;
+    await fp.kfzKostenLoeschen(id);
+    toast && toast(tt("Kostenposition entfernt"));
+  };
+
+  return (
+    <section className="sec">
+      <div className="sec-h"><span className="sec-n">💶</span>
+        <span className="sec-t">{tt("KFZ-KOSTEN")} ({fp.kfzKosten.length})</span>
+        <span className="grow" />
+        {!form && <button className="btn-ghost sm no-print" style={{ margin: "0 12px" }}
+          onClick={() => setForm({ art: "kfz_steuer", fahrzeugId: (fp.fahrzeuge[0] || {}).id || "", bezeichnung: "", betrag: "", datum: isoDay(new Date()) })}>＋ {tt("Kfz-Kosten")}</button>}
+      </div>
+      <div className="sec-b">
+        <div className="hint">{tt("Kfz-Steuer, Versicherung, Leasing und Reparaturen — fließen in die Statistik (Statistiker) und sind für die Verwaltung sichtbar.")}</div>
+
+        <div className="kf-lt-betraege" style={{ marginTop: 10 }}>
+          <div className="kf-lt-b frei"><span className="lbl" style={{ margin: 0 }}>{tt("Gesamt")}</span><b>{euro(summe)}</b></div>
+          {KFZ_KOSTEN_ART.filter((a) => nachArt[a]).map((a) => (
+            <div key={a} className="kf-lt-b"><span className="lbl" style={{ margin: 0 }}>{tt(kfzKostenArtLabel(a))}</span><b>{euro(nachArt[a])}</b></div>
+          ))}
+        </div>
+
+        {form && (
+          <div className="kf-item blau" style={{ margin: "12px 0" }}>
+            <div className="fp-form">
+              <label className="lbl">{tt("Kostenart")} *
+                <select className="inp" value={form.art} onChange={(e) => setForm({ ...form, art: e.target.value })}>
+                  {KFZ_KOSTEN_ART.map((a) => <option key={a} value={a}>{tt(kfzKostenArtLabel(a))}</option>)}
+                </select></label>
+              <label className="lbl">{tt("Fahrzeug")}
+                <select className="inp" value={form.fahrzeugId || ""} onChange={(e) => setForm({ ...form, fahrzeugId: e.target.value })}>
+                  <option value="">{tt("— kein Fahrzeug (Flotte) —")}</option>
+                  {fp.fahrzeuge.map((f) => <option key={f.id} value={f.id}>{f.kennzeichen}{f.name ? " · " + f.name : ""}</option>)}
+                </select></label>
+              <label className="lbl">{tt("Bezeichnung")}
+                <input className="inp" value={form.bezeichnung} onChange={(e) => setForm({ ...form, bezeichnung: e.target.value })} /></label>
+              <label className="lbl">{tt("Betrag (€)")} *
+                <input className="inp" type="number" step="0.01" min="0" inputMode="decimal" value={form.betrag} onChange={(e) => setForm({ ...form, betrag: e.target.value })} /></label>
+              <label className="lbl">{tt("Datum")}
+                <input className="inp" type="date" value={form.datum || ""} onChange={(e) => setForm({ ...form, datum: e.target.value })} /></label>
+            </div>
+            <div className="kf-lt-akt" style={{ marginTop: 8 }}>
+              <button className="btn-prim fp-einst-btn" onClick={speichern}>{tt("Speichern")}</button>
+              <button className="btn-ghost sm" onClick={() => setForm(null)}>{tt("Abbrechen")}</button>
+            </div>
+          </div>
+        )}
+
+        {!rows.length && <div className="hint" style={{ marginTop: 10 }}>{tt("Noch keine Kfz-Kosten.")}</div>}
+        <div className="table-scroll" style={{ marginTop: 10 }}>
+          <table className="tbl">
+            <thead><tr><th>{tt("Kostenart")}</th><th>{tt("Fahrzeug")}</th><th>{tt("Bezeichnung")}</th><th>{tt("Datum")}</th><th className="r">{tt("Betrag")}</th><th /></tr></thead>
+            <tbody>
+              {rows.map((p) => (
+                <tr key={p.id}>
+                  <td className="b">{tt(kfzKostenArtLabel(p.art))}</td>
+                  <td>{p.fahrzeugId ? "🚗 " + p.kennzeichen + (p.fahrzeugName ? " · " + p.fahrzeugName : "") : tt("Flotte")}</td>
+                  <td>{p.bezeichnung || "—"}</td>
+                  <td>{tagLbl(p.datum)}</td>
+                  <td className="r b">{euro(p.betrag)}</td>
+                  <td className="no-print"><button className="linkbtn" onClick={() => setForm({ ...p, betrag: p.betrag })}>✎</button> <button className="linkbtn" onClick={() => loeschen(p.id)}>🗑</button></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ============================================================
+//  Écran — routage par la prop `view`
+// ============================================================
+export default function FuhrparkBereich({ view, mitarbeiter, data, toast }) {
+  const fp = useFuhrpark();
+  const ma = mitarbeiter || [];
+  if (fp.laedt) return <div className="hint">{tt("Wird geladen …")}</div>;
+
+  switch (view) {
+    case "fzzuord":    return <ZuordnungTab fp={fp} mitarbeiter={ma} toast={toast} />;
+    case "fzwartung":  return <WartungTab fp={fp} />;
+    case "fzereignis": return <EreignisseTab fp={fp} toast={toast} />;
+    case "fzfahrten":  return <FahrtenTab fp={fp} mitarbeiter={ma} data={data} />;
+    case "fzkosten":   return <KfzKostenTab fp={fp} toast={toast} />;
+    case "fzliste":
+    default:           return <FahrzeuglisteTab fp={fp} mitarbeiter={ma} toast={toast} />;
+  }
 }
