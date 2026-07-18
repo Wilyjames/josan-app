@@ -82,7 +82,19 @@ export default function AuthGate() {
     setBusy(false);
     if (error) setErr("E-Mail oder Passwort falsch.");
   };
-  const signOut = async () => { setProfile(undefined); setRecovery(false); await supabase.auth.signOut(); };
+  const signOut = async () => {
+    setProfile(undefined); setRecovery(false);
+    // Multi-profils : oublier le profil choisi pour que la PAGE DE CHOIX
+    // réapparaisse à la prochaine connexion (même onglet). Sans ça, sessionStorage
+    // conserverait le rôle (josan_drole:<email>) et sauterait le sélecteur au re-login.
+    try {
+      for (let i = sessionStorage.length - 1; i >= 0; i--) {
+        const k = sessionStorage.key(i);
+        if (k && k.indexOf("josan_drole") === 0) sessionStorage.removeItem(k);
+      }
+    } catch (_) { /* sessionStorage indisponible : rien à nettoyer */ }
+    await supabase.auth.signOut();
+  };
   const forgot = async () => {
     if (!email.trim()) { setErr("Bitte zuerst deine E-Mail eingeben."); return; }
     setErr(""); setBusy(true);
