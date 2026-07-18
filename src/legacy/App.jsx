@@ -22,7 +22,7 @@ import { queryClient } from "../data/queryClient.js";
 import { useQuery } from "@tanstack/react-query";
 import { NotificationBell, PushOptIn } from "../modules/notifications/index.js";
 import { notificationsRepository } from "../modules/notifications/repository.js";
-import { stornoNotifikationen, materialGeplantNotif, istStornoStatus } from "../modules/notifications/ereignisse.js";
+import { stornoNotifikationen, materialGeplantNotif, istStornoStatus, schichtZuweisungNotif, schichtAenderungNotif } from "../modules/notifications/ereignisse.js";
 import { sicheresZiel } from "../modules/notifications/logic.js";
 import { useBestaetigung, useUnbestaetigt, SchichtBestaetigung, GanzeWocheLeiste, UnbestaetigtBoard, seedeDemoBestaetigung, bestaetigungRepository } from "../modules/bestaetigung/index.js";
 import { rueckRepository } from "../modules/bestaetigung/repository.js";
@@ -909,6 +909,7 @@ function Dispo(props){
   const NAV=NAVG.map(([grp,items])=>[grp,items.filter(it=>allow.includes(it[0]))]).filter(g=>g[1].length);
   const[view,setView]=useState(allow[0]||"cockpit");
   const[menuOpen,setMenuOpen]=useState(false);
+  const[planZiel,setPlanZiel]=useState(null); // deep-link cloche → ouvrir un Kasten « en grand » (Wortlaut 18.07)
   const[openGrp,setOpenGrp]=useState(()=>{const v=allow[0]||"cockpit";return (NAVG.find(g=>g[1].some(it=>it[0]===v))||NAVG[0]||["",[]])[0];});
   // P5 : au changement de rôle (démo DemoRolePicker), la vue courante peut ne
   // plus être autorisée — on la ramène sur la 1re vue du rôle (pas de contenu
@@ -976,8 +977,12 @@ function Dispo(props){
               A5 : sicheresZiel garantit une cible ouvrable par le rôle courant (jamais de clic mort). */}
           <NotificationBell who={{art:"dispo",drole}}
             onOpen={(n)=>{const z=sicheresZiel(n,{art:"dispo",drole});if(!z)return;
-              if(z.wi!=null&&data.weeks[z.wi])setWi(z.wi);
-              if(z.view)go(z.view);}}/>
+              // résout la semaine par weekTag (clé stable) sinon wi ; ouvre la vue
+              const idx=z.weekTag?data.weeks.findIndex(w=>w.tag===z.weekTag):(z.wi!=null?z.wi:-1);
+              if(idx>=0&&data.weeks[idx])setWi(idx);
+              if(z.view)go(z.view);
+              // Notif dynamique : au clic, ouvrir le Kasten concerné EN GRAND (deep-link PlanEdit)
+              if(z.view==="plan"&&z.bi!=null)setPlanZiel({bi:z.bi,weekTag:z.weekTag||null,t:Date.now()});}}/>
           <button className="mbt" title={tt("Hell / Dunkel")} onClick={()=>setUi({...ui,theme:ui.theme==="dunkel"?"hell":"dunkel"})}>{ui.theme==="dunkel"?"☀️":"🌙"}</button>
           <select className="mbt-lang" value={ui.lang||"de"} title={tt("Sprache / Language")} onChange={e=>setUi({...ui,lang:e.target.value})}>{LANGS.map(([k,l])=><option key={k} value={k}>{l}</option>)}</select>
           <button className="mbt" title={tt("Passwort ändern")} onClick={()=>setPwModal(true)}>🔑</button>
@@ -990,7 +995,7 @@ function Dispo(props){
           <button className="btn-prim" style={{width:"auto"}} onClick={props.onImport}>{tt("Excel importieren")}</button></div>}
         {view==="cockpit"&&<Cockpit {...props} goto={(v,i)=>{if(i!=null)setWi(i);go(v);}}/>}
         {view==="monat"&&<MonatView {...props}/>}
-        {view==="plan"&&<PlanEdit {...props} week={week}/>}
+        {view==="plan"&&<PlanEdit {...props} week={week} planZiel={planZiel}/>}
         {view==="quartal"&&<QuartalView data={data} openWeek={(i)=>{setWi(i);go("plan");}}/>}
         {view==="bilanz"&&(week?<Bilanz week={week} sd={data.stammdaten} drole={drole}/>:<Empty>Keine Woche vorhanden.</Empty>)}
         {view==="fuel"&&<KraftstoffFuelView {...props} week={week} drole={drole}/>}
@@ -1302,7 +1307,7 @@ function arbzgMap(week){const out={};if(!week)return out;
       let s=e.tag*1440+vh*60+vm,en=e.tag*1440+bh*60+bm;if(en<=s)en+=1440;return{tag:e.tag,s,en};}).sort((a,b)=>a.s-b.s);
     for(let i=1;i<seg.length;i++){const gap=seg[i].s-seg[i-1].en;if(gap>=0&&gap<660){const k=nm+"|"+seg[i].tag;out[k]=out[k]||[];if(!out[k].includes("<11h Ruhe"))out[k].push("<11h Ruhe");}}});
   return out;}
-function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise,conf,antraege,toast,fin,fuelwk,drole,verf,ist,qualis,lnState,setLnState,rechnreg}){
+function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise,conf,antraege,toast,fin,fuelwk,drole,verf,ist,qualis,lnState,setLnState,rechnreg,planZiel}){
   const[newMon,setNewMon]=useState("");
   const[freiOpen,setFreiOpen]=useState({});
   const[search,setSearch]=useState("");
@@ -1314,6 +1319,8 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   // A3 : « Material geplant » n'est émise qu'une fois par Schicht-Tag et par
   // session (dédup — la saisie caractère par caractère ne spamme pas la cloche).
   const matNotifiziert=useRef(new Set());
+  const zuweisNotifiziert=useRef(new Set()); // dédup notif « MA planifié » (weekTag:bi:d:maId)
+  const aendNotifiziert=useRef(new Set());   // dédup notif « Schicht geändert » (weekTag:bi:d)
   const[filters,setFilters]=useState({status:"",kunde:"",ma:"",funktion:"",auto:false});
   const[filterOpen,setFilterOpen]=useState(false);
   const maNames=data.stammdaten.mitarbeiter.map(m=>m.name);
@@ -1369,6 +1376,12 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       .catch(e=>console.warn("[plan] abwesenheit-abgleich",e));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   },[week&&week.tag,best.statusMap,abs,verf,nurLesen]);
+  // Deep-link cloche : au clic sur une notif « plan », ouvrir le Kasten concerné
+  // EN GRAND (Wortlaut 18.07). Déclencheur = planZiel.t. Placé AVANT le early-return
+  // (règle des hooks) ; openKasten est résolu à l'exécution du callback.
+  useEffect(()=>{if(planZiel&&planZiel.bi!=null&&week&&week.blocks[planZiel.bi])openKasten(planZiel.bi);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  },[planZiel&&planZiel.t]);
   if(!week)return nurLesen?<Empty>Noch keine Woche vorhanden.</Empty>:(<Empty>
     <p style={{marginTop:0,fontWeight:700}}>Noch keine Woche vorhanden.</p>
     <div className="row2" style={{maxWidth:380,margin:"0 auto"}}>
@@ -1442,13 +1455,34 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     matNotifiziert.current.add(key);
     const b=week.blocks[bi];const baustelle=(b&&(b.titles[d]||b.titles.find(Boolean)))||"—";
     melde(materialGeplantNotif(baustelle,{wi,tag:week.tag,bi}));};
+  // Wortlaut 18.07 : changement d'un Schicht déjà confirmé → notif « neu bestätigen »
+  // au(x) MA concerné(s) (Bestätigung erloschen). Dédup 1×/Schicht/session, et
+  // seulement si au moins un MA avait confirmé (pas de spam en planification initiale).
+  const meldeAenderung=(bi,d)=>{
+    const key=`${week.tag}:${bi}:${d}`;
+    if(aendNotifiziert.current.has(key))return;
+    const eins=weekEinsaetze(week).filter(e=>e.block===bi&&e.tag===d);
+    const betroffen=eins.filter(e=>{const s=best.statusMap.get(e.id);return s&&(s.st==="bestaetigt"||s.st==="geaendert");});
+    if(!betroffen.length)return;
+    aendNotifiziert.current.add(key);
+    const b=week.blocks[bi];const baustelle=(b&&(b.titles[d]||b.titles.find(Boolean)))||"—";
+    const seen=new Set();
+    betroffen.forEach(e=>{const id=maByName(data.stammdaten,e.name)?.id;
+      if(id&&!seen.has(id)){seen.add(id);melde(schichtAenderungNotif(id,baustelle,{wi,weekTag:week.tag,block:bi,tag:d}));}});};
   const setDay=(bi,d,f,v)=>{
     if(!nurLesen&&f==="status"){const D=week.blocks[bi]&&week.blocks[bi].days[d];
       if(!istStornoStatus(D&&D.status)&&istStornoStatus(v))meldeStorno(bi,d,v);}
+    if(!nurLesen&&(f==="uhrzeit"||f==="tp")&&clean(v))meldeAenderung(bi,d);
     mut(w=>{w.blocks[bi].days[d][f]=v;});};
   const addP=(bi,d)=>mut(w=>{const row={perDay:Array(7).fill(null).map(()=>({funktion:"",gemeldet:"",abgerechnet:"",auto:""}))};
     row.perDay[d]={funktion:FUNKTIONEN[0],gemeldet:maNames[0]||"",abgerechnet:"",auto:""};w.blocks[bi].pers.push(row);});
-  const setP=(bi,pi,d,f,v)=>(f==="auto"?mutAuto:mut)(w=>{w.blocks[bi].pers[pi].perDay[d][f]=v;});
+  const setP=(bi,pi,d,f,v)=>{
+    if(!nurLesen&&f==="gemeldet"){const id=maByName(data.stammdaten,clean(v))?.id;
+      if(id){const key=`${week.tag}:${bi}:${d}:${id}`;
+        if(!zuweisNotifiziert.current.has(key)){zuweisNotifiziert.current.add(key);
+          const b=week.blocks[bi];const baustelle=(b&&(b.titles[d]||b.titles.find(Boolean)))||"—";
+          melde(schichtZuweisungNotif(id,baustelle,{wi,weekTag:week.tag,block:bi,tag:d}));}}}
+    (f==="auto"?mutAuto:mut)(w=>{w.blocks[bi].pers[pi].perDay[d][f]=v;});};
   const delP=(bi,pi,d)=>mut(w=>{const b=w.blocks[bi];Object.assign(b.pers[pi].perDay[d],{funktion:"",gemeldet:"",abgerechnet:"",auto:""});
     if(!b.pers[pi].perDay.some(x=>x.gemeldet||x.abgerechnet))b.pers.splice(pi,1);});
   // Material je Tag — dieselben Daten wie MaterialView (b.mat, tag = der Tag).
@@ -3991,6 +4025,7 @@ function MA({data,name,wi,setWi,antraege,setAntraege,hinweise,conf,setConf,msgs,
   const abs=useMemo(()=>buildAbsences(antraege),[antraege]);
   const[modal,setModal]=useState(null);
   const[antrOeffne,setAntrOeffne]=useState(null); // signal ziel.bereich → ouvre le Fall dans Anträge (Wortlaut : la notif ouvre la partie concernée)
+  const[schichtZiel,setSchichtZiel]=useState(null); // deep-link cloche → ouvre/agrandit le Schicht concerné (Wortlaut 18.07)
   const dispoUnread=msgs.filter(m=>m.maId===me?.id&&m.from==="dispo"&&!m.rm).length;
   const submit=async(typ,payload)=>{
     try{
@@ -4026,14 +4061,18 @@ function MA({data,name,wi,setWi,antraege,setAntraege,hinweise,conf,setConf,msgs,
         {/* P2 : cloche unifiée du Mitarbeiter — le ziel ouvre l'onglet ET la partie concernée (Wortlaut 17.07) */}
         {me&&<NotificationBell who={{art:"ma",id:me.id}}
           onOpen={(n)=>{const z=n&&n.ziel;if(!z)return;if(z.tab)setTab(z.tab);
-            if(z.bereich)setAntrOeffne({bereich:z.bereich,t:Date.now()});}}/>}
+            if(z.bereich)setAntrOeffne({bereich:z.bereich,t:Date.now()});
+            // Notif dynamique : ouvrir la bonne semaine + agrandir le Schicht concerné (avec qui je suis eingeplant)
+            const idx=z.weekTag?data.weeks.findIndex(w=>w.tag===z.weekTag):(z.wi!=null?z.wi:-1);
+            if(idx>=0&&data.weeks[idx])setWi(idx);
+            if(z.block!=null&&z.tag!=null)setSchichtZiel({block:z.block,tag:z.tag,t:Date.now()});}}/>}
         <Avatar id={me?.id} name={name} size={36}/>
         <button className="iconbtn" title={tt("Abmelden")} onClick={onHome}>{I.logout}</button></div></header>
     <div className="macontent">
       {tab==="plan"&&<MaPlan data={data} name={name} wi={wi} setWi={setWi} week={week} me={me}
         hinweise={hinweise} conf={conf} setConf={setConf} abs={abs} toast={toast} msgs={msgs} setMsgs={setMsgs}
         lnState={lnState} setLnState={setLnState} ist={ist} setIst={setIst} psaq={psaq} setPsaq={setPsaq}
-        anwesen={anwesen} setAnwesen={setAnwesen}/>}
+        anwesen={anwesen} setAnwesen={setAnwesen} schichtZiel={schichtZiel}/>}
       {tab==="stunden"&&<MaStunden data={data} name={name} antraege={antraege}/>}
       {tab==="chat"&&<MaChat data={data} name={name} me={me} msgs={msgs} setMsgs={setMsgs} toast={toast}/>}
       {tab==="antr"&&<MaAntraege antraege={antraege} name={name} setModal={setModal} me={me} data={data} toast={toast} setLnState={setLnState} oeffne={antrOeffne}/>}
@@ -4051,8 +4090,17 @@ function MA({data,name,wi,setWi,antraege,setAntraege,hinweise,conf,setConf,msgs,
 }
 
 // ---------- MA · PLAN ----------
-function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs,setMsgs,lnState,setLnState,ist,setIst,psaq,setPsaq,anwesen,setAnwesen}){
+function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs,setMsgs,lnState,setLnState,ist,setIst,psaq,setPsaq,anwesen,setAnwesen,schichtZiel}){
   const lnFileRef=useRef();const[lnTarget,setLnTarget]=useState(null);
+  // Deep-link cloche (Wortlaut 18.07) : ouvrir/agrandir le Schicht concerné et
+  // montrer avec qui je suis eingeplant (l'équipe est déjà rendue en temps réel).
+  useEffect(()=>{if(!schichtZiel||schichtZiel.block==null)return;
+    const id=`mcard-${schichtZiel.block}-${schichtZiel.tag}`;
+    setTimeout(()=>{const el=typeof document!=="undefined"&&document.getElementById(id);
+      if(el){el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.add("mcard-flash");
+        setTimeout(()=>el.classList.remove("mcard-flash"),1800);}},120);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  },[schichtZiel&&schichtZiel.t]);
   const[istOpen,setIstOpen]=useState({});
   const tol=+data.stammdaten.istToleranz||15;
   const upLn=async(ev)=>{const f=ev.target.files&&ev.target.files[0];ev.target.value="";
@@ -4146,7 +4194,7 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
             const kollegen=[...new Set(all.filter(x=>x.block===e.block&&x.tag===d&&x.name!==name).map(x=>x.name))];
             const sak=sakraOf(week,e.block,d,data.stammdaten,all);
             const bst=best.statusVon(e);
-            return(<div key={e.id} className={"mcard"+(!e.wirk.zaehlt?" storno":"")+(e.wirk.zaehlt&&bst.st==="geaendert"?" bst-geaendert":e.wirk.zaehlt&&bst.st==="abgelehnt"?" bst-abgelehnt":"")}>
+            return(<div key={e.id} id={`mcard-${e.block}-${e.tag}`} className={"mcard"+(!e.wirk.zaehlt?" storno":"")+(e.wirk.zaehlt&&bst.st==="geaendert"?" bst-geaendert":e.wirk.zaehlt&&bst.st==="abgelehnt"?" bst-abgelehnt":"")}>
               <div className="mc-t"><b>{e.baustelle}</b><span className="mc-time">{e.uhrzeit}</span>
                 {e.wirk.label&&<span className={"wchip "+(e.status==="Ausfallschicht bezahlt"?"amber":"red")}>{tt(e.wirk.label)}</span>}</div>
               <div className="mc-r"><span className="tagfn">{e.funktion}</span><span className="mc-k">{e.kunde}{e.anr?` · ${e.anr}`:""}</span></div>

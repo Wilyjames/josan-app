@@ -57,6 +57,9 @@ export function useBestaetigung(week, name, { onLegacy } = {}) {
         snap: schnappschuss(e, week.monday),
         alleSchichten: alleSchichtenVon(week, e.name),
         zuweisungId: e.zuweisungId || null,
+        // routage prioritaire + ciblage (Wortlaut 18.07) : la réponse remonte
+        // à l'Einsatzplanung, et le ziel ouvre le Kasten concerné.
+        baustelle: e.baustelle, ziel: { weekTag: tag, bi: e.block, tag: e.tag },
       });
       await projiziere();
       refresh();

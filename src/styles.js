@@ -2247,6 +2247,9 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .side-out:hover{border-color:rgba(194,154,75,.45)}
 /* --- Barre démo (bac à sable) : bandeau plus fin et raffiné --- */
 .demo-bar{background:linear-gradient(180deg,rgba(13,20,30,.96),rgba(9,14,22,.95));border-bottom:1px solid rgba(194,154,75,.42)}
+/* --- Notif dynamique : flash de la carte Schicht ciblée (deep-link MA) --- */
+@keyframes mcardFlash{0%{box-shadow:0 0 0 0 rgba(194,154,75,.0)}18%{box-shadow:0 0 0 3px rgba(194,154,75,.75),0 10px 30px -8px rgba(194,154,75,.55)}100%{box-shadow:0 0 0 0 rgba(194,154,75,0)}}
+.mcard.mcard-flash{animation:mcardFlash 1.8s ease}
 /* --- Couleur Bestätigung sur la grosse carte (PlanEdit) — Wortlaut 18.07 :
    la couleur rouge/vert s'affiche aussi pendant la planification. Texte seul
    (jamais le fond) pour ne pas gêner la saisie. --- */

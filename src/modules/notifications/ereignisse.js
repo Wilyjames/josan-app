@@ -25,15 +25,64 @@ export function stornoLabel(status) {
   return w.label || clean(status) || "Storniert";
 }
 
-/** A1 — payload « Baustelle storniert » pour UN Mitarbeiter (ciblé). */
-export function baustelleStorniertNotif(maId, baustelle, status) {
+/** A1 — payload « Baustelle storniert » pour UN Mitarbeiter (ciblé). `ziel`
+ *  peut porter le ciblage fin (weekTag/block/tag) pour agrandir la carte. */
+export function baustelleStorniertNotif(maId, baustelle, status, ziel = {}) {
   return {
     an: "ma:" + maId,
     typ: "baustelle_storniert",
     prioritaet: "wichtig",
     titel: "Baustelle storniert",
     text: `${baustelle || "—"} — ${stornoLabel(status)}. Dieser Einsatz findet nicht statt.`,
-    ziel: { tab: "plan" },
+    ziel: { tab: "plan", ...ziel },
+  };
+}
+
+// ============================================================
+//  Wortlaut 18.07 — routage prioritaire + notifs dynamiques ciblées.
+//  Réponse MA (absage/accept/pendeln) → EINSATZPLANUNG en priorité ;
+//  MA planifié / Schicht geändert → le MITARBEITER concerné en priorité.
+//  Chaque ziel porte le ciblage fin (weekTag + bi/block + tag) pour ouvrir
+//  la chose concernée EN GRAND au clic (deep-link Kasten / mcard).
+// ============================================================
+const ANTWORT_LABEL = { bestaetigt: "bestätigt", abgelehnt: "abgesagt", pendeln: "noch unsicher" };
+
+/** Réponse d'un Mitarbeiter → Einsatzplanung (Einsatzleitung). bestätigt = info,
+ *  absage/pendeln = wichtig (section « Zu erledigen » de la cloche). */
+export function zuweisungStatusNotif({ name, status, baustelle, tag = "", grund = null, ziel = {} }) {
+  const lbl = ANTWORT_LABEL[status] || status;
+  return {
+    an: "dispo:einsatzleiter",
+    typ: "zuweisung_status",
+    prioritaet: status === "bestaetigt" ? "info" : "wichtig",
+    titel: `${name}: ${lbl}`,
+    text: `${baustelle || "—"}${tag ? " · " + tag : ""} — ${name} hat ${lbl}${grund ? ` (${grund})` : ""}.`,
+    ziel: { view: "plan", ...ziel },
+  };
+}
+
+/** MA planifié sur un Schicht → le Mitarbeiter concerné (priorité wichtig). */
+export function schichtZuweisungNotif(maId, baustelle, ziel = {}) {
+  return {
+    an: "ma:" + maId,
+    typ: "schicht_zuweisung",
+    prioritaet: "wichtig",
+    titel: "Neue Schicht zugewiesen",
+    text: `${baustelle || "—"} — bitte bestätigen.`,
+    ziel: { tab: "plan", ...ziel },
+  };
+}
+
+/** Schicht d'un MA modifié (heure/date/lieu) → le Mitarbeiter concerné : la
+ *  Bestätigung est erloschen, à re-confirmer (kritisch). */
+export function schichtAenderungNotif(maId, baustelle, ziel = {}) {
+  return {
+    an: "ma:" + maId,
+    typ: "schicht_aenderung",
+    prioritaet: "kritisch",
+    titel: "Schicht geändert — neu bestätigen",
+    text: `${baustelle || "—"} — Zeit/Ort/Datum wurde geändert. Bitte erneut bestätigen.`,
+    ziel: { tab: "plan", ...ziel },
   };
 }
 

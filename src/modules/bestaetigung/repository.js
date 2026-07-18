@@ -25,6 +25,7 @@ import { isoWeek } from "../../lib/dates.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 import { queryClient } from "../../data/queryClient.js";
 import { notificationsRepository } from "../notifications/repository.js";
+import { zuweisungStatusNotif } from "../notifications/ereignisse.js";
 import { fingerprint, schnappschuss, sKey, wKey, leseLegacyConf, wochenStatus } from "./logic.js";
 import { wendeRueckAn, gedeckteEinsaetze } from "./rueck.js";
 import { abwesenheitsKonflikte, abwesenheitFallText, abwesenheitPendelnGrund, abwesenheitNotif } from "./absenz.js";
@@ -166,14 +167,25 @@ export const bestaetigungRepository = {
   async antwort(args) {
     if (bestaetigungBackend() === "tables")
       await rpcAntwort(args).catch((e) => console.error("[bestaetigung] RPC", e));
-    return kv.antwort(args);
+    const res = await kv.antwort(args);
+    // Wortlaut 18.07 : la réponse du MA (accept/absage/pendeln) remonte EN
+    // PRIORITÉ à l'Einsatzplanung ; le ziel ouvre le Kasten concerné.
+    if (args && args.status)
+      melde(zuweisungStatusNotif({ name: args.name, status: args.status, baustelle: args.baustelle,
+        tag: args.tag, grund: args.grund, ziel: args.ziel || {} }));
+    return res;
   },
 
   /** « Ganze Woche bestätigen » — uniquement offen/pendeln (comme la RPC). */
   async wocheBestaetigen(args) {
     if (bestaetigungBackend() === "tables")
       await rpcWoche(args).catch((e) => console.error("[bestaetigung] RPC", e));
-    return kv.wocheBestaetigen(args);
+    const n = await kv.wocheBestaetigen(args);
+    if (n > 0)
+      melde(zuweisungStatusNotif({ name: args.name, status: "bestaetigt",
+        baustelle: `Ganze Woche · ${args.tag}`, tag: args.tag,
+        ziel: { weekTag: args.tag } }));
+    return n;
   },
 
   /** « Bestätigung zurücknehmen » (Dispo, vue WhatsApp) : efface AUSSI le

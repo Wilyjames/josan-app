@@ -5,6 +5,7 @@ import { describe, it, expect } from "vitest";
 import {
   STORNO_STATUS, istStornoStatus, stornoLabel, baustelleStorniertNotif,
   stornoNotifikationen, materialGeplantNotif,
+  zuweisungStatusNotif, schichtZuweisungNotif, schichtAenderungNotif,
 } from "../ereignisse.js";
 import { passtZuWho } from "../logic.js";
 
@@ -95,5 +96,28 @@ describe("A3 — materialGeplantNotif : ciblée Materialwirtschaft", () => {
     for (const drole of ["master", "chefin", "einsatzleiter", "lohn", "kraftstoff", "lnb", "statistiker"])
       expect(passtZuWho(n, { art: "dispo", drole })).toBe(false);
     expect(passtZuWho(n, { art: "ma", id: "daniel-hebinger" })).toBe(false);
+  });
+});
+
+// Wortlaut 18.07 — routage prioritaire + ciblage (deep-link)
+describe("routage prioritaire des réponses & planifications", () => {
+  it("réponse MA → Einsatzplanung en priorité ; absage = wichtig, bestätigt = info", () => {
+    const ab = zuweisungStatusNotif({ name: "Franck Nami", status: "abgelehnt", baustelle: "Bf Bruchsal", tag: "13.07-19.07.26", grund: "krank", ziel: { weekTag: "13.07-19.07.26", bi: 2 } });
+    expect(ab).toMatchObject({ an: "dispo:einsatzleiter", typ: "zuweisung_status", prioritaet: "wichtig", ziel: { view: "plan", weekTag: "13.07-19.07.26", bi: 2 } });
+    expect(ab.text).toContain("krank");
+    expect(passtZuWho(ab, { art: "dispo", drole: "einsatzleiter" })).toBe(true);
+    expect(passtZuWho(ab, { art: "ma", id: "franck-nami" })).toBe(false);
+    expect(zuweisungStatusNotif({ name: "X", status: "bestaetigt" }).prioritaet).toBe("info");
+  });
+  it("MA planifié → le Mitarbeiter concerné (wichtig) ; ziel deep-link block/tag", () => {
+    const n = schichtZuweisungNotif("daniel-hebinger", "Bf Bruchsal", { weekTag: "13.07-19.07.26", block: 2, tag: 1 });
+    expect(n).toMatchObject({ an: "ma:daniel-hebinger", typ: "schicht_zuweisung", prioritaet: "wichtig", ziel: { tab: "plan", weekTag: "13.07-19.07.26", block: 2, tag: 1 } });
+    expect(passtZuWho(n, { art: "ma", id: "daniel-hebinger" })).toBe(true);
+    expect(passtZuWho(n, { art: "ma", id: "franck-nami" })).toBe(false);
+    expect(passtZuWho(n, { art: "dispo", drole: "einsatzleiter" })).toBe(false);
+  });
+  it("Schicht geändert → le MA concerné (kritisch), à re-bestätigen", () => {
+    const n = schichtAenderungNotif("teddy-noumsi", "Mannheim Rbf", { weekTag: "13.07-19.07.26", block: 3, tag: 1 });
+    expect(n).toMatchObject({ an: "ma:teddy-noumsi", typ: "schicht_aenderung", prioritaet: "kritisch", ziel: { tab: "plan", block: 3, tag: 1 } });
   });
 });
