@@ -2210,4 +2210,42 @@ img,svg,canvas,video{max-width:100%;height:auto}
 [data-theme=dark] .stk .st-verdict.pos{background:#14261A;border-color:#2C4A34}
 [data-theme=dark] .stk .muted{color:#8D99A8}
 
+/* ============================================================
+   P8 — REFONTE PREMIUM · Headers & Navigation (Wortlaut 18.07 :
+   « les headers, la navigation doivent être plus beaux, plus raffinés »).
+   Passe cohérente navy/or : header glassy + filet doré, boutons-outils
+   en pastilles élégantes, tiroir de navigation affiné (marque, groupes,
+   état actif lumineux, hover fluide). Bloc final → gagne la cascade.
+   ============================================================ */
+/* --- Header (barre supérieure) --- */
+.mainbar{padding:15px 26px;background:linear-gradient(180deg,rgba(250,251,252,.93),rgba(243,245,248,.82));-webkit-backdrop-filter:saturate(1.35) blur(14px);backdrop-filter:saturate(1.35) blur(14px);border-bottom:1px solid rgba(19,26,38,.06);box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 8px 22px -16px rgba(16,26,44,.55)}
+.mainbar:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(194,154,75,.55),transparent);pointer-events:none}
+.mainbar-t{position:relative;display:inline-flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.2px;color:${C.ink}}
+.mainbar-t:before{content:"";width:4px;height:18px;border-radius:3px;background:linear-gradient(180deg,${C.primSoft},${C.prim});box-shadow:0 0 10px rgba(194,154,75,.5);flex:0 0 auto}
+/* --- Boutons-outils (pastilles raffinées, mobile) --- */
+.mainbar-tools{gap:7px}
+.burger,.mbt,.mbt-lang{border:1px solid rgba(19,26,38,.10)!important;background:linear-gradient(180deg,#ffffff,#eef1f5)!important;box-shadow:0 2px 6px -3px rgba(16,26,44,.4),0 1px 0 rgba(255,255,255,.85) inset!important;transition:transform .13s,box-shadow .13s,border-color .13s,background .13s!important}
+.burger:hover,.mbt:hover,.mbt-lang:hover{transform:translateY(-1px);border-color:rgba(194,154,75,.55)!important;box-shadow:0 7px 16px -7px rgba(16,26,44,.55)!important}
+.burger:active,.mbt:active{transform:translateY(0) scale(.95)!important}
+/* --- Tiroir de navigation (drawer / sidebar) --- */
+.side{box-shadow:inset -1px 0 0 rgba(194,154,75,.16),6px 0 34px -20px rgba(0,0,0,.7)}
+.side-brand{gap:12px;padding:10px 12px 16px;border-bottom:1px solid rgba(194,154,75,.18)}
+.side-brand b{letter-spacing:2px}
+.side-nav{scrollbar-color:rgba(194,154,75,.42) transparent}
+.side-nav::-webkit-scrollbar{width:6px}
+.side-nav::-webkit-scrollbar-thumb{background:rgba(194,154,75,.34);border-radius:6px}
+.side-nav button{transition:background .16s,color .16s,transform .16s,box-shadow .16s}
+.side-nav button.on{background:linear-gradient(90deg,rgba(194,154,75,.24),rgba(194,154,75,.045));box-shadow:inset 0 0 0 1px rgba(194,154,75,.28),0 6px 16px -9px rgba(194,154,75,.6)}
+.side-nav button.on:before{width:3.5px;box-shadow:0 0 12px rgba(194,154,75,.72)}
+.side-out{transition:background .15s,border-color .15s,color .15s}
+.side-out:hover{border-color:rgba(194,154,75,.45)}
+/* --- Barre démo (bac à sable) : bandeau plus fin et raffiné --- */
+.demo-bar{background:linear-gradient(180deg,rgba(13,20,30,.96),rgba(9,14,22,.95));border-bottom:1px solid rgba(194,154,75,.42)}
+/* --- Dark theme --- */
+[data-theme=dark] .mainbar{background:linear-gradient(180deg,rgba(19,24,32,.94),rgba(13,17,23,.86));border-bottom:1px solid rgba(194,154,75,.16)}
+[data-theme=dark] .mainbar:after{background:linear-gradient(90deg,transparent,rgba(194,154,75,.4),transparent)}
+[data-theme=dark] .mainbar-t{color:#EFE6CE}
+[data-theme=dark] .burger,[data-theme=dark] .mbt,[data-theme=dark] .mbt-lang{background:linear-gradient(180deg,#212832,#161c23)!important;border-color:rgba(194,154,75,.32)!important;box-shadow:0 2px 8px -4px rgba(0,0,0,.65)!important}
+[data-theme=dark] .burger:hover,[data-theme=dark] .mbt:hover,[data-theme=dark] .mbt-lang:hover{border-color:rgba(194,154,75,.62)!important}
+
 `;
