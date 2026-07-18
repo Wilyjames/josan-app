@@ -2247,6 +2247,15 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .side-out:hover{border-color:rgba(194,154,75,.45)}
 /* --- Barre démo (bac à sable) : bandeau plus fin et raffiné --- */
 .demo-bar{background:linear-gradient(180deg,rgba(13,20,30,.96),rgba(9,14,22,.95));border-bottom:1px solid rgba(194,154,75,.42)}
+/* --- Couleur Bestätigung sur la grosse carte (PlanEdit) — Wortlaut 18.07 :
+   la couleur rouge/vert s'affiche aussi pendant la planification. Texte seul
+   (jamais le fond) pour ne pas gêner la saisie. --- */
+.k2-team input.k2-in.bst-nm-gruen{color:${C.green};font-weight:800}
+.k2-team input.k2-in.bst-nm-orange{color:${C.amber};font-weight:800}
+.k2-team input.k2-in.bst-nm-rot{color:${C.red};font-weight:800}
+[data-theme=dark] .k2-team input.k2-in.bst-nm-gruen{color:#7FC08B}
+[data-theme=dark] .k2-team input.k2-in.bst-nm-orange{color:#D9A05B}
+[data-theme=dark] .k2-team input.k2-in.bst-nm-rot{color:#D98080}
 /* --- Dark theme --- */
 [data-theme=dark] .mainbar{background:linear-gradient(180deg,rgba(19,24,32,.94),rgba(13,17,23,.86));border-bottom:1px solid rgba(194,154,75,.16)}
 [data-theme=dark] .mainbar:after{background:linear-gradient(90deg,transparent,rgba(194,154,75,.4),transparent)}
