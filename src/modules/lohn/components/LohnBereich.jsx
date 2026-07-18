@@ -1,0 +1,457 @@
+// ============================================================
+//  LohnBereich — écran du profil LOHN (P7, PLAN-V2 §7-P7,
+//  docs/ANFORDERUNGEN-WORTLAUT.md §24/§11). Trois onglets :
+//    · monat        — Lohn-Monat automatisch : Grundlohn (Netto-Std ×
+//                     Stundensatz) + Zuschläge (Nacht/So/Feiertag),
+//                     règle Ausfall bezahlt (heures comptées), Export
+//                     CSV + DATEV pour le Steuerberater.
+//    · verlauf      — Mitarbeiter-Verlauf Tag/Woche/Monat/Jahr (base
+//                     d'export §24) + CSV.
+//    · konditionen  — Konditionen einstellbar : Stundensätze je Funktion,
+//                     Zuschlag-Sätze, Pausenregeln, Feiertage + réglages
+//                     v2 (Ausfall bezahlt, nur bestätigt, Rundung, Ziel h).
+//
+//  Le calcul RÉUTILISE lib/lohn.js (mêmes chiffres que le Lohn-Monat v1
+//  et que buildGeld) ; les conditions vivent dans stammdaten (édition via
+//  setStammdaten) — app = source unique. N'altère pas le Lohn v1.
+// ============================================================
+import { useMemo, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { tt } from "../../../i18n.js";
+import { euro, fmtH } from "../../../lib/format.js";
+import { dateLabel, monthKey, monthLabel, dayDate, DAYS_S } from "../../../lib/dates.js";
+import { allEinsaetze, FUNKTIONEN } from "../../../lib/woche.js";
+import { sGet } from "../../../lib/storage.js";
+import { CONF_KEY, CONF2_KEY } from "../../bestaetigung/repository.js";
+import { useLohnKonfig } from "../hooks.js";
+import {
+  PERIODEN, periodeLabel, periodenKey, periodenTitel,
+  berechneLohnMonat, maVerlauf, maMonatDetail, monateVerfuegbar,
+  statusMapAlle, csvMonat, csvDatev, csvVerlauf,
+} from "../logic.js";
+
+const eur = (x) => euro(Math.round((+x || 0) * 100) / 100);
+function ladeCsv(name, text) {
+  const blob = new Blob([text], { type: "text/csv;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = name; a.click();
+  URL.revokeObjectURL(url);
+}
+
+// PeriodSwitch commun (Tag/Woche/Monat/Jahr + navigation) — PLAN-V2 §1.6.
+function verschiebe(anker, periode, richtung) {
+  const d = new Date(anker);
+  if (periode === "tag") d.setDate(d.getDate() + richtung);
+  else if (periode === "woche") d.setDate(d.getDate() + 7 * richtung);
+  else if (periode === "monat") d.setMonth(d.getMonth() + richtung);
+  else d.setFullYear(d.getFullYear() + richtung);
+  return d;
+}
+function PeriodSwitch({ periode, setPeriode, anker, setAnker }) {
+  return (
+    <div className="st-period">
+      <div className="seg">
+        {PERIODEN.map((p) => (
+          <button key={p} className={periode === p ? "on" : ""} onClick={() => setPeriode(p)}>
+            {tt(periodeLabel(p))}
+          </button>
+        ))}
+      </div>
+      <div className="st-nav">
+        <button onClick={() => setAnker(verschiebe(anker, periode, -1))}>‹</button>
+        <b className="tnum">{periodenTitel(periodenKey(anker, periode), periode)}</b>
+        <button onClick={() => setAnker(verschiebe(anker, periode, 1))}>›</button>
+        <button className="st-heute" onClick={() => setAnker(new Date())}>{tt("Heute")}</button>
+      </div>
+    </div>
+  );
+}
+
+// ============================================================
+//  1) LOHN-MONAT AUTOMATISCH
+// ============================================================
+function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast }) {
+  const monate = useMemo(() => monateVerfuegbar(einsaetze), [einsaetze]);
+  const [mk, setMk] = useState(() => {
+    const c = monthKey(new Date());
+    return monate.includes(c) ? c : (monate[monate.length - 1] || c);
+  });
+  const [open, setOpen] = useState({});
+  const mi = monate.indexOf(mk);
+
+  const res = useMemo(
+    () => berechneLohnMonat({ einsaetze, sd, konfig, ist, monat: mk, statusMap }),
+    [einsaetze, sd, konfig, ist, mk, statusMap]
+  );
+
+  const csv = () => { ladeCsv(`Josan_Lohn_${mk}.csv`, csvMonat(res)); toast && toast(tt("Lohn-CSV exportiert")); };
+  const datev = () => { ladeCsv(`Josan_DATEV_Lohn_${mk}.csv`, csvDatev(res, sd)); toast && toast(tt("DATEV-Export erstellt")); };
+
+  return (
+    <div className="kf-lt stk">
+      <section className="sec">
+        <div className="sec-h"><span className="sec-n">€</span>
+          <span className="sec-t">{tt("LOHN-MONAT — AUTOMATISCH")}</span>
+          <span className="grow" />
+          <div style={{ padding: "0 12px", display: "flex", gap: 8, alignItems: "center" }}>
+            <div className="mp">
+              <button onClick={() => setMk(monate[Math.max(0, mi - 1)])} disabled={mi <= 0}>‹</button>
+              <span className="mp-l">{monthLabel(mk)}</span>
+              <button onClick={() => setMk(monate[Math.min(monate.length - 1, mi + 1)])} disabled={mi < 0 || mi >= monate.length - 1}>›</button>
+            </div>
+            <button className="btn" onClick={csv}>{tt("CSV")}</button>
+            <button className="btn" onClick={datev} title={tt("Eine Zeile je Mitarbeiter und Lohnart — für DATEV/Steuerberater")}>{tt("DATEV")}</button>
+          </div>
+        </div>
+        <div className="sec-b">
+          <div className="hint">
+            {tt("Grundlohn = Netto-Stunden × Stundensatz je Funktion · Zuschläge nach den Regeln (Reiter Konditionen). Storniert & Ausfall (unbezahlt/offen) zählen nicht · Ausfall (bezahlt) = Grundlohn")}
+            {konfig.ausfallBezahltZuschlaege ? tt(" inkl. Zuschläge.") : tt(" ohne Zuschläge.")}
+            {konfig.nurBestaetigt ? " " + tt("Es zählen nur bestätigte Stunden (grün).") : ""}
+          </div>
+          {!res.rows.length && <div className="hint">{tt("Keine Einsätze in diesem Monat.")}</div>}
+          {!!res.rows.length && (
+            <div className="tbl-wrap">
+              <table className="tbl">
+                <thead><tr>
+                  <th>{tt("Mitarbeiter")}</th><th className="r">{tt("Einsätze")}</th>
+                  <th className="r">{tt("Netto h")}</th><th className="r">{tt("Grundlohn")}</th>
+                  <th className="r">{tt("Zuschläge")}</th><th className="r">{tt("Brutto €")}</th><th />
+                </tr></thead>
+                <tbody>
+                  {res.rows.map((A) => (
+                    <FragmentRow key={A.name} A={A} offen={!!open[A.name]}
+                      onToggle={() => setOpen({ ...open, [A.name]: !open[A.name] })} />
+                  ))}
+                  <tr className="st-sum">
+                    <td><b>{tt("Summe")}</b></td>
+                    <td className="r"><b>{res.summe.count}</b></td>
+                    <td className="r"><b>{fmtH(res.summe.netMin)}</b></td>
+                    <td className="r"><b>{eur(res.summe.grund)}</b></td>
+                    <td className="r"><b>{res.summe.zuschlagSum ? eur(res.summe.zuschlagSum) : "–"}</b></td>
+                    <td className="r"><b>{eur(res.summe.brutto)}</b></td><td />
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
+      </section>
+    </div>
+  );
+}
+
+function FragmentRow({ A, offen, onToggle }) {
+  return (
+    <>
+      <tr className="lm-row" style={{ cursor: "pointer" }} onClick={onToggle}>
+        <td className="b">{A.name}
+          {A.ohneSatz > 0 && <span className="wchip amber" style={{ marginLeft: 8 }}>{A.ohneSatz}× {tt("ohne Satz")}</span>}
+          {A.ausfallMin > 0 && <span className="wchip amber" style={{ marginLeft: 6 }}>{tt("Ausfall bez.")} {fmtH(A.ausfallMin)}</span>}
+        </td>
+        <td className="r">{A.count}</td>
+        <td className="r tnum">{fmtH(A.netMin)}</td>
+        <td className="r tnum">{eur(A.grund)}</td>
+        <td className="r tnum">{A.zuschlagSum ? eur(A.zuschlagSum) : "–"}</td>
+        <td className="r tnum b">{eur(A.brutto)}</td>
+        <td className="r">{offen ? "▴" : "▾"}</td>
+      </tr>
+      {offen && A.rows.map((r, i) => (
+        <tr key={i} className="lm-det">
+          <td className="fns" style={{ paddingLeft: 22 }}>
+            {tt(DAYS_S[r.tag])} {dateLabel(r.date)} · {r.baustelle}
+            {r.wirk && r.wirk.label ? ` · ${tt(r.wirk.label)}` : ""}
+          </td>
+          <td className="r fns">{r.funktion || "—"}</td>
+          <td className="r fns">{r.uhrzeit || "—"} · {fmtH(r.L.netMin)}</td>
+          <td className="r fns">{r.L.rate ? eur(r.L.grund) : tt("kein Satz")}</td>
+          <td className="r fns">{(r.L.zuschlaege.list || []).map((z) => `${z.name.split(" ")[0]} ${eur(z.eur)}`).join(" · ") || "–"}</td>
+          <td className="r fns">{eur(r.L.brutto)}</td><td />
+        </tr>
+      ))}
+    </>
+  );
+}
+
+// ============================================================
+//  2) MITARBEITER-VERLAUF (base d'export §24)
+// ============================================================
+function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast }) {
+  const namen = sd.mitarbeiter.map((m) => m.name);
+  const [name, setName] = useState(namen[0] || "");
+  const [periode, setPeriode] = useState("monat");
+  const [anker, setAnker] = useState(() => new Date());
+
+  const verlauf = useMemo(
+    () => maVerlauf({ einsaetze, sd, konfig, ist, name, periode, statusMap }),
+    [einsaetze, sd, konfig, ist, name, periode, statusMap]
+  );
+  const detail = useMemo(
+    () => maMonatDetail({ einsaetze, sd, konfig, ist, name, monat: monthKey(anker), statusMap }),
+    [einsaetze, sd, konfig, ist, name, anker, statusMap]
+  );
+
+  const csv = () => { ladeCsv(`Josan_Verlauf_${name}_${periode}.csv`, csvVerlauf(verlauf)); toast && toast(tt("Verlauf-CSV exportiert")); };
+  const zielMin = verlauf.zielStundenWoche * 60;
+
+  return (
+    <div className="kf-lt stk">
+      <section className="sec">
+        <div className="sec-h"><span className="sec-n">📈</span>
+          <span className="sec-t">{tt("MITARBEITER-VERLAUF")}</span>
+          <span className="grow" />
+          <div style={{ padding: "0 12px", display: "flex", gap: 8, alignItems: "center" }}>
+            <select className="inp" value={name} onChange={(e) => setName(e.target.value)} style={{ maxWidth: 220 }}>
+              {namen.map((n) => <option key={n} value={n}>{n}</option>)}
+            </select>
+            <button className="btn" onClick={csv}>{tt("CSV")}</button>
+          </div>
+        </div>
+        <div className="sec-b">
+          <PeriodSwitch periode={periode} setPeriode={setPeriode} anker={anker} setAnker={setAnker} />
+          <div className="hint">{tt("Basis für den Export (Tag / Woche / Monat) — aufbereitet für den Steuerberater.")}</div>
+          {!verlauf.rows.length && <div className="hint">{tt("Keine Einsätze für diesen Mitarbeiter.")}</div>}
+          {!!verlauf.rows.length && (
+            <div className="tbl-wrap">
+              <table className="tbl">
+                <thead><tr>
+                  <th>{tt("Zeitraum")}</th><th className="r">{tt("Einsätze")}</th>
+                  <th className="r">{tt("Netto h")}</th><th className="r">{tt("Grundlohn")}</th>
+                  <th className="r">{tt("Zuschläge")}</th><th className="r">{tt("Brutto €")}</th>
+                  {periode === "woche" && <th className="r">{tt("Ziel")}</th>}
+                </tr></thead>
+                <tbody>
+                  {verlauf.rows.map((g) => (
+                    <tr key={g.key}>
+                      <td className="b">{g.titel}</td>
+                      <td className="r">{g.n}</td>
+                      <td className="r tnum">{fmtH(g.netMin)}</td>
+                      <td className="r tnum">{eur(g.grund)}</td>
+                      <td className="r tnum">{g.zuschlagSum ? eur(g.zuschlagSum) : "–"}</td>
+                      <td className="r tnum b">{eur(g.brutto)}</td>
+                      {periode === "woche" && (
+                        <td className={"r tnum " + (g.netMin >= zielMin ? "st-gruen" : "muted")}>
+                          {g.netMin >= zielMin ? "+" : ""}{fmtH(Math.abs(g.netMin - zielMin))}
+                        </td>
+                      )}
+                    </tr>
+                  ))}
+                  <tr className="st-sum">
+                    <td><b>{tt("Summe")}</b></td>
+                    <td className="r"><b>{verlauf.summe.n}</b></td>
+                    <td className="r"><b>{fmtH(verlauf.summe.netMin)}</b></td>
+                    <td className="r"><b>{eur(verlauf.summe.grund)}</b></td>
+                    <td className="r"><b>{verlauf.summe.zuschlagSum ? eur(verlauf.summe.zuschlagSum) : "–"}</b></td>
+                    <td className="r"><b>{eur(verlauf.summe.brutto)}</b></td>
+                    {periode === "woche" && <td />}
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
+      </section>
+
+      <section className="sec">
+        <div className="sec-h"><span className="sec-n">M</span>
+          <span className="sec-t">{tt("MONATS-DETAIL")} · {monthLabel(monthKey(anker))} — {name}</span></div>
+        <div className="sec-b">
+          {!detail.length && <div className="hint">{tt("In diesem Monat keine Einsätze.")}</div>}
+          {!!detail.length && (
+            <div className="tbl-wrap">
+              <table className="tbl">
+                <thead><tr>
+                  <th>{tt("Datum · Baustelle")}</th><th>{tt("Funktion")}</th>
+                  <th className="r">{tt("Uhrzeit · Netto")}</th><th className="r">{tt("Satz")}</th>
+                  <th className="r">{tt("Grund")}</th><th className="r">{tt("Zuschläge")}</th>
+                  <th className="r">{tt("Gesamt")}</th>
+                </tr></thead>
+                <tbody>
+                  {detail.map((e, i) => (
+                    <tr key={i}>
+                      <td className="b">{tt(DAYS_S[e.tag])} {dateLabel(e.date)} · <span className="fns">{e.baustelle}</span>
+                        {e.wirk && e.wirk.label && <span className="wchip amber" style={{ marginLeft: 6 }}>{tt(e.wirk.label)}</span>}</td>
+                      <td>{e.funktion || "—"}</td>
+                      <td className="r mono">{e.uhrzeit || "—"} · {fmtH(e.L.netMin)}</td>
+                      <td className="r tnum">{e.L.rate ? eur(e.L.rate) : "—"}</td>
+                      <td className="r tnum">{eur(e.L.grund)}</td>
+                      <td className="r fns">{(e.L.zuschlaege.list || []).map((z) => `${z.name.split(" ")[0]} ${eur(z.eur)}`).join(" · ") || "–"}</td>
+                      <td className="r tnum b">{eur(e.L.brutto)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
+      </section>
+    </div>
+  );
+}
+
+// ============================================================
+//  3) KONDITIONEN EINSTELLBAR
+// ============================================================
+function KonditionenTab({ sd, setStammdaten, kf, toast }) {
+  const konfig = kf.konfig;
+  const setLohnSatz = (id, key, v) => {
+    const L = { ...(sd.loehne || {}) };
+    L[id] = { ...(L[id] || {}), [key]: v === "" ? "" : +v };
+    setStammdaten({ ...sd, loehne: L });
+  };
+  const regeln = (sd.zuschlaege && sd.zuschlaege.regeln) || [];
+  const setRegel = (i, patch) => {
+    const arr = regeln.map((r, j) => (j === i ? { ...r, ...patch } : r));
+    setStammdaten({ ...sd, zuschlaege: { ...(sd.zuschlaege || {}), regeln: arr } });
+  };
+  const pausen = Array.isArray(sd.pausenregel) && sd.pausenregel.length ? sd.pausenregel : [{ h: 5, min: 30 }, { h: 9, min: 45 }, { h: 10, min: 60 }];
+  const setPause = (i, key, v) => {
+    const arr = pausen.map((p, j) => (j === i ? { ...p, [key]: v === "" ? "" : +v } : p));
+    setStammdaten({ ...sd, pausenregel: arr });
+  };
+  const addPause = () => setStammdaten({ ...sd, pausenregel: [...pausen, { h: 0, min: 0 }] });
+  const delPause = (i) => setStammdaten({ ...sd, pausenregel: pausen.filter((_, j) => j !== i) });
+
+  const setKonfig = async (patch) => { await kf.konfigSetzen(patch); toast && toast(tt("Konditionen gespeichert")); };
+
+  return (
+    <div className="kf-lt stk">
+      {/* Réglages automatiques v2 */}
+      <section className="sec">
+        <div className="sec-h"><span className="sec-n">⚙</span>
+          <span className="sec-t">{tt("AUTOMATISCHER LOHN — REGELN")}</span></div>
+        <div className="sec-b">
+          <div className="st-form">
+            <label className="chk"><input type="checkbox" checked={!!konfig.ausfallBezahltZuschlaege}
+              onChange={(e) => setKonfig({ ausfallBezahltZuschlaege: e.target.checked })} />
+              {tt("Ausfall (bezahlt): Zuschläge einrechnen")}</label>
+            <label className="chk"><input type="checkbox" checked={!!konfig.nurBestaetigt}
+              onChange={(e) => setKonfig({ nurBestaetigt: e.target.checked })} />
+              {tt("Nur bestätigte Stunden zählen (grün)")}</label>
+            <label>{tt("Brutto-Rundung")}
+              <select className="inp" value={konfig.rundung} onChange={(e) => setKonfig({ rundung: e.target.value })}>
+                <option value="none">{tt("keine")}</option>
+                <option value="cent">{tt("auf Cent")}</option>
+                <option value="euro">{tt("auf Euro")}</option>
+              </select>
+            </label>
+            <label>{tt("Ziel-Wochenstunden")}
+              <input className="inp" type="number" step="1" value={konfig.zielStundenWoche}
+                onChange={(e) => setKonfig({ zielStundenWoche: +e.target.value })} />
+            </label>
+          </div>
+          <div className="hint">{tt("Ausfall (bezahlt) zählt die geplanten Stunden; storniert und Ausfall (unbezahlt/offen) zählen nicht.")}</div>
+        </div>
+      </section>
+
+      {/* Stundensätze je Funktion */}
+      <section className="sec">
+        <div className="sec-h"><span className="sec-n">€/h</span>
+          <span className="sec-t">{tt("STUNDENSÄTZE (BRUTTO €/H) — JE MITARBEITER & FUNKTION")}</span></div>
+        <div className="sec-b">
+          <div className="hint">{tt("Std. = Standardsatz. Leere Funktions-Felder nutzen den Standardsatz. Grundlage des automatischen Lohns.")}</div>
+          <div className="tbl-wrap"><table className="tbl loehne">
+            <thead><tr><th>{tt("Mitarbeiter")}</th><th className="r">{tt("Std.")}</th>
+              {FUNKTIONEN.map((f) => <th key={f} className="r" title={f}>{f.split(" ")[0]}<small>{f.split(" ").slice(1).join(" ")}</small></th>)}
+            </tr></thead>
+            <tbody>{sd.mitarbeiter.map((m) => {
+              const L = (sd.loehne || {})[m.id] || {};
+              return (<tr key={m.id}><td className="b">{m.name}</td>
+                <td className="r"><input className="inp cell lohn" type="number" step="0.5" value={L.std ?? ""}
+                  placeholder="—" onChange={(e) => setLohnSatz(m.id, "std", e.target.value)} /></td>
+                {FUNKTIONEN.map((f) => <td key={f} className="r"><input className="inp cell lohn" type="number" step="0.5"
+                  value={L[f] ?? ""} placeholder="·" onChange={(e) => setLohnSatz(m.id, f, e.target.value)} /></td>)}
+              </tr>);
+            })}</tbody></table></div>
+        </div>
+      </section>
+
+      {/* Zuschlag-Sätze */}
+      <section className="sec">
+        <div className="sec-h"><span className="sec-n">%</span>
+          <span className="sec-t">{tt("ZUSCHLAG-SÄTZE")}</span></div>
+        <div className="sec-b">
+          <div className="tbl-wrap"><table className="tbl">
+            <thead><tr>
+              <th>{tt("Aktiv")}</th><th>{tt("Bezeichnung")}</th><th className="r">{tt("Prozent")}</th>
+              <th>{tt("Typ")}</th><th className="r">{tt("von")}</th><th className="r">{tt("bis")}</th>
+            </tr></thead>
+            <tbody>{regeln.map((r, i) => (
+              <tr key={r.id || i}>
+                <td><input type="checkbox" checked={!!r.aktiv} onChange={(e) => setRegel(i, { aktiv: e.target.checked })} /></td>
+                <td><input className="inp cell" style={{ width: 160 }} value={r.name || ""} onChange={(e) => setRegel(i, { name: e.target.value })} /></td>
+                <td className="r"><input className="inp cell" style={{ width: 64 }} type="number" value={r.proz ?? ""} onChange={(e) => setRegel(i, { proz: +e.target.value })} /> %</td>
+                <td>{r.typ === "nacht" ? tt("Nacht (Zeitfenster)") : r.typ === "feiertag" ? tt("Feiertage") : r.typ === "tag" ? tt("Wochentag(e)") : tt("Immer")}</td>
+                <td className="r">{r.typ === "nacht" ? <input className="inp cell" style={{ width: 64 }} value={r.von || ""} onChange={(e) => setRegel(i, { von: e.target.value })} /> : "—"}</td>
+                <td className="r">{r.typ === "nacht" ? <input className="inp cell" style={{ width: 64 }} value={r.bis || ""} onChange={(e) => setRegel(i, { bis: e.target.value })} /> : "—"}</td>
+              </tr>
+            ))}</tbody></table></div>
+          <div className="hint">{tt("Nacht = Zeitfenster (z. B. 22:00–06:00) · Sonntag/Samstag/Feiertag nach Wochentag bzw. Feiertagsliste.")}</div>
+        </div>
+      </section>
+
+      {/* Pausenregeln */}
+      <section className="sec">
+        <div className="sec-h"><span className="sec-n">⏸</span>
+          <span className="sec-t">{tt("PAUSENREGELN")}</span></div>
+        <div className="sec-b">
+          <div className="hint">{tt("Ab X Stunden Arbeit → Y Minuten Pause (wird von den Netto-Stunden abgezogen).")}</div>
+          <div className="tbl-wrap"><table className="tbl" style={{ maxWidth: 420 }}>
+            <thead><tr><th className="r">{tt("ab Std.")}</th><th className="r">{tt("Pause (Min.)")}</th><th /></tr></thead>
+            <tbody>{pausen.map((p, i) => (
+              <tr key={i}>
+                <td className="r"><input className="inp cell" style={{ width: 72 }} type="number" step="0.5" value={p.h ?? ""} onChange={(e) => setPause(i, "h", e.target.value)} /></td>
+                <td className="r"><input className="inp cell" style={{ width: 72 }} type="number" value={p.min ?? ""} onChange={(e) => setPause(i, "min", e.target.value)} /></td>
+                <td className="r"><button className="btn ghost sm" onClick={() => delPause(i)}>✕</button></td>
+              </tr>
+            ))}</tbody></table></div>
+          <button className="btn" onClick={addPause}>{tt("+ Stufe hinzufügen")}</button>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+// ============================================================
+//  Écran — onglets internes
+// ============================================================
+export default function LohnBereich({ data, ist = {}, setStammdaten, toast }) {
+  const sd = data.stammdaten;
+  const kf = useLohnKonfig();
+  const [seg, setSeg] = useState("monat");
+
+  const einsaetze = useMemo(
+    () => allEinsaetze(data).map((e) => ({ ...e, date: dayDate(e.monday, e.tag) })).filter((e) => e.date),
+    [data]
+  );
+
+  // Statut de confirmation (règle verte) — chargé seulement si l'option est active.
+  const confQ = useQuery({
+    queryKey: ["lohn", "confmap"],
+    queryFn: async () => ({ conf: await sGet(CONF_KEY, {}), conf2: await sGet(CONF2_KEY, {}) }),
+    enabled: !!kf.konfig.nurBestaetigt,
+  });
+  const statusMap = useMemo(
+    () => (kf.konfig.nurBestaetigt && confQ.data ? statusMapAlle(data, confQ.data.conf, confQ.data.conf2) : null),
+    [kf.konfig.nurBestaetigt, confQ.data, data]
+  );
+
+  if (kf.laedt) return <div className="kf-lt stk"><section className="sec"><div className="sec-b"><div className="hint">{tt("Lädt …")}</div></div></section></div>;
+
+  const gemein = { einsaetze, sd, konfig: kf.konfig, ist, statusMap, toast };
+  return (
+    <div>
+      <div className="plan-toolbar no-print">
+        <div className="seg2">
+          <button className={seg === "monat" ? "on" : ""} onClick={() => setSeg("monat")}>{tt("Lohn-Monat")}</button>
+          <button className={seg === "verlauf" ? "on" : ""} onClick={() => setSeg("verlauf")}>{tt("Mitarbeiter-Verlauf")}</button>
+          <button className={seg === "konditionen" ? "on" : ""} onClick={() => setSeg("konditionen")}>{tt("Konditionen")}</button>
+        </div>
+      </div>
+      {seg === "monat" && <MonatTab {...gemein} />}
+      {seg === "verlauf" && <VerlaufTab {...gemein} />}
+      {seg === "konditionen" && <KonditionenTab sd={sd} setStammdaten={setStammdaten} kf={kf} toast={toast} />}
+    </div>
+  );
+}

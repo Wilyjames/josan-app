@@ -1,0 +1,319 @@
+// ============================================================
+//  Logic Lohn — fonctions PURES (testées) du profil P7 « Lohn »
+//  (PLAN-V2 §7-P7, docs/ANFORDERUNGEN-WORTLAUT.md §24/§11).
+//
+//  Wortlaut (§24) :
+//   « le profil du lohn doit etre optimiser … le but c est qu il est
+//     toutes les bases neccessaires que le calcul des lohn se fait
+//     automatiquement … il doit pouvoir bien einstellen les conditions
+//     et il doit Exporter le verlauf du mitarbeiter pour le mois, le
+//     jour, ou la semaine … aux norme pour le steueur berater … il doit
+//     pouvoir bien parametrer tout. »
+//
+//  Principe (app = source unique) : le calcul RÉUTILISE lib/lohn.js
+//  (lohnVoll, zuschlaegeFuer, netMinutes, Pausenregel) et lib/woche.js
+//  (allEinsaetze) — EXACTEMENT le même pipeline que le Lohn-Monat v1 et
+//  que buildGeld (Statistiker). Les CONDITIONS (Stundensätze, Zuschläge,
+//  Pausenregeln) vivent dans stammdaten ; ce module y ajoute seulement
+//  des réglages v2 (state:lohnkonfig) : Ausfall bezahlt mit/ohne
+//  Zuschläge, calcul sur heures bestätigt (Bestätigung verte), Ziel h.
+//
+//  Aucune I/O ici — repository (kv/tables) et composant branchent ces
+//  fonctions. Miroir des règles serveur (lohn_saetze / arbeitszeiten /
+//  lohn_abrechnungen, PLAN-V2 §2.7).
+// ============================================================
+import { lohnVoll, zuschlaegeFuer, statusWirkung, maByName, ZUSCHLAG_DEF } from "../../lib/lohn.js";
+import { isoDay, dateLabel, monthKey, monthLabel, isoWeek } from "../../lib/dates.js";
+import { wochenStatus } from "../bestaetigung/logic.js";
+
+// ---------- Arrondi ----------
+export const rund2 = (x) => Math.round((+x || 0) * 100) / 100;
+
+// ============================================================
+//  0) Konfiguration einstellbar (v2) — réglages qui ne sont PAS déjà
+//     dans stammdaten. Les Stundensätze / Zuschläge / Pausenregeln
+//     restent dans stammdaten (édités par l'écran Konditionen).
+// ============================================================
+export const LOHN_KONFIG_DEF = {
+  ausfallBezahltZuschlaege: false, // Ausfall bezahlt : Grundlohn OHNE Zuschläge (règle §2.7) ; true = auch mit Zuschlägen
+  nurBestaetigt: false,            // true = seules les heures bestätigt (Bestätigung verte) comptent
+  rundung: "none",                 // 'none' | 'cent' | 'euro' — arrondi du Brutto par Mitarbeiter
+  zielStundenWoche: 40,            // Ziel-Wochenstunden (repère Verlauf/Über-/Unterstunden)
+};
+
+export function normLohnKonfig(k) {
+  const x = k || {};
+  const rundung = ["none", "cent", "euro"].includes(x.rundung) ? x.rundung : "none";
+  return {
+    ausfallBezahltZuschlaege: !!x.ausfallBezahltZuschlaege,
+    nurBestaetigt: !!x.nurBestaetigt,
+    rundung,
+    zielStundenWoche: Number.isFinite(+x.zielStundenWoche) && +x.zielStundenWoche > 0 ? +x.zielStundenWoche : 40,
+  };
+}
+
+const rundeBetrag = (eur, modus) => {
+  if (modus === "cent") return Math.round((+eur || 0) * 100) / 100;
+  if (modus === "euro") return Math.round(+eur || 0);
+  return +eur || 0;
+};
+
+// ============================================================
+//  1) PeriodSwitch — Tag / Woche / Monat / Jahr (PLAN-V2 §1.6),
+//     base de l'export Verlauf (Wortlaut §24 : Tag/Woche/Monat).
+// ============================================================
+export const PERIODEN = ["tag", "woche", "monat", "jahr"];
+export function periodeLabel(p) {
+  switch (p) {
+    case "tag":   return "Tag";
+    case "woche": return "Woche";
+    case "monat": return "Monat";
+    case "jahr":  return "Jahr";
+    default:      return p || "—";
+  }
+}
+const p2 = (x) => String(x).padStart(2, "0");
+
+/** Clé de regroupement triable d'une date pour une période. */
+export function periodenKey(date, periode) {
+  const d = date instanceof Date ? date : new Date(date);
+  if (date == null || isNaN(d)) return null;
+  if (periode === "tag") return isoDay(d);
+  if (periode === "woche") {
+    const t = new Date(d); t.setHours(0, 0, 0, 0);
+    t.setDate(t.getDate() + 3 - ((t.getDay() + 6) % 7)); // jeudi ISO → année de la semaine
+    return `${t.getFullYear()}-W${p2(isoWeek(d))}`;
+  }
+  if (periode === "monat") return monthKey(d);
+  return String(d.getFullYear());
+}
+
+export function periodenTitel(key, periode) {
+  if (!key) return "—";
+  if (periode === "tag") return dateLabel(new Date(key));
+  if (periode === "woche") { const [y, w] = String(key).split("-W"); return `KW ${w} · ${y}`; }
+  if (periode === "monat") return monthLabel(key);
+  return String(key);
+}
+
+/** Mois (YYYY-MM) présents dans les Einsätze zählenden — pour le sélecteur. */
+export function monateVerfuegbar(einsaetze) {
+  const s = new Set();
+  for (const e of einsaetze || []) if (e && e.wirk && e.wirk.zaehlt && e.date) s.add(monthKey(e.date));
+  return [...s].sort();
+}
+
+// ============================================================
+//  2) Statut de confirmation (règle verte) — pour le mode « nur
+//     bestätigt ». Fusionne wochenStatus de TOUTES les semaines.
+// ============================================================
+export function statusMapAlle(data, conf, conf2) {
+  const map = new Map();
+  for (const w of (data && data.weeks) || []) {
+    const m = wochenStatus(w, conf, conf2);
+    for (const [id, st] of m) map.set(id, st);
+  }
+  return map;
+}
+
+/** Un Einsatz est-il « Ausfall bezahlt » ? (heures payées, sans Zuschläge). */
+export const istAusfallBezahlt = (e) => {
+  const w = (e && e.wirk) || statusWirkung(e && e.status);
+  return !!(w.lohn && !w.zuschl);
+};
+
+/** L'Einsatz compte-t-il dans le Lohn ? Applique la règle Ausfall bezahlt
+ *  (compté) et l'option « nur bestätigt » (Bestätigung verte) — un Ausfall
+ *  bezahlt reste compté même en mode bestätigt (Schicht storniert, plus
+ *  confirmable ; ses heures viennent du moment vert du storno, §2.7). */
+export function zaehltMit(e, konfig, statusMap) {
+  const w = (e && e.wirk) || statusWirkung(e && e.status);
+  if (!w.lohn) return false;
+  const K = normLohnKonfig(konfig);
+  if (K.nurBestaetigt && statusMap && !istAusfallBezahlt(e)) {
+    const st = statusMap.get(e.id);
+    if (!st || st.st !== "bestaetigt") return false;
+  }
+  return true;
+}
+
+// ============================================================
+//  3) Calcul automatique par Einsatz — réutilise lohnVoll ; ajoute
+//     l'option Zuschläge auch bei Ausfall bezahlt (einstellbar).
+// ============================================================
+export function lohnEinsatz(sd, konfig, e, istRec) {
+  const K = normLohnKonfig(konfig);
+  const base = lohnVoll(sd, e, e.date, istRec); // { rate, grund, zu:{list,sum}, total, wirk, net, ist }
+  const ausfallBezahlt = istAusfallBezahlt(e);
+  let zuschlaege = base.zu;
+  let brutto = base.total;
+  // Ausfall bezahlt : par défaut sans Zuschläge (§2.7) ; option pour les inclure.
+  if (ausfallBezahlt && K.ausfallBezahltZuschlaege && base.rate) {
+    const eff = { ...e, net: base.net };
+    zuschlaege = zuschlaegeFuer(sd, eff, e.date, base.rate);
+    brutto = base.grund + zuschlaege.sum;
+  }
+  return {
+    rate: base.rate,
+    grund: base.grund,
+    zuschlaege,           // { list:[{name,proz,h,eur}], sum }
+    brutto,
+    netMin: base.net,
+    ausfallBezahlt,
+    ist: base.ist,        // true = heures IST (pointage) utilisées
+  };
+}
+
+// ============================================================
+//  4) Lohn-Monat automatique — agrégat par Mitarbeiter (Wortlaut §24).
+//     einsaetze = allEinsaetze(data).map(e => ({...e, date})).
+// ============================================================
+export function berechneLohnMonat({ einsaetze = [], sd, konfig, ist = {}, monat, statusMap = null } = {}) {
+  const K = normLohnKonfig(konfig);
+  const map = {};
+  for (const e of einsaetze) {
+    if (!e || !e.date) continue;
+    if (monat && monthKey(e.date) !== monat) continue;
+    if (!zaehltMit(e, K, statusMap)) continue;
+    const L = lohnEinsatz(sd, K, e, ist[e.id]);
+    const A = map[e.name] || (map[e.name] = {
+      name: e.name, maId: (maByName(sd || {}, e.name) || {}).id || null,
+      count: 0, netMin: 0, grund: 0, zuschlagSum: 0, brutto: 0,
+      ohneSatz: 0, ausfallMin: 0, istCount: 0, zuschlaege: {}, rows: [],
+    });
+    A.count += 1;
+    A.netMin += L.netMin;
+    A.grund += L.grund;
+    A.zuschlagSum += L.zuschlaege.sum;
+    A.brutto += L.brutto;
+    if (!L.rate) A.ohneSatz += 1;
+    if (L.ausfallBezahlt) A.ausfallMin += L.netMin;
+    if (L.ist) A.istCount += 1;
+    for (const z of L.zuschlaege.list || []) {
+      const zz = A.zuschlaege[z.name] || (A.zuschlaege[z.name] = { name: z.name, h: 0, eur: 0 });
+      zz.h += z.h; zz.eur += z.eur;
+    }
+    A.rows.push({ ...e, L });
+  }
+  const rows = Object.values(map)
+    .map((A) => ({ ...A, bruttoGerundet: rundeBetrag(A.brutto, K.rundung) }))
+    .sort((a, b) => String(a.name).localeCompare(String(b.name), "de"));
+  const summe = rows.reduce((s, A) => ({
+    count: s.count + A.count, netMin: s.netMin + A.netMin,
+    grund: s.grund + A.grund, zuschlagSum: s.zuschlagSum + A.zuschlagSum,
+    brutto: s.brutto + A.brutto, ausfallMin: s.ausfallMin + A.ausfallMin,
+    mitarbeiter: s.mitarbeiter + 1,
+  }), { count: 0, netMin: 0, grund: 0, zuschlagSum: 0, brutto: 0, ausfallMin: 0, mitarbeiter: 0 });
+  summe.bruttoGerundet = rundeBetrag(summe.brutto, K.rundung);
+  return { monat: monat || null, rows, summe, rundung: K.rundung };
+}
+
+// ============================================================
+//  5) Mitarbeiter-Verlauf — base d'export Tag/Woche/Monat (Wortlaut §24).
+// ============================================================
+export function maVerlauf({ einsaetze = [], sd, konfig, ist = {}, name, periode = "monat", statusMap = null } = {}) {
+  const K = normLohnKonfig(konfig);
+  const groups = {};
+  for (const e of einsaetze) {
+    if (!e || e.name !== name || !e.date) continue;
+    if (!zaehltMit(e, K, statusMap)) continue;
+    const key = periodenKey(e.date, periode);
+    if (key == null) continue;
+    const L = lohnEinsatz(sd, K, e, ist[e.id]);
+    const g = groups[key] || (groups[key] = {
+      key, titel: periodenTitel(key, periode), n: 0, netMin: 0, grund: 0, zuschlagSum: 0, brutto: 0,
+    });
+    g.n += 1; g.netMin += L.netMin; g.grund += L.grund; g.zuschlagSum += L.zuschlaege.sum; g.brutto += L.brutto;
+  }
+  const rows = Object.values(groups).sort((a, b) => String(a.key).localeCompare(String(b.key)));
+  const summe = rows.reduce((s, g) => ({
+    n: s.n + g.n, netMin: s.netMin + g.netMin, grund: s.grund + g.grund,
+    zuschlagSum: s.zuschlagSum + g.zuschlagSum, brutto: s.brutto + g.brutto,
+  }), { n: 0, netMin: 0, grund: 0, zuschlagSum: 0, brutto: 0 });
+  return { name, periode, rows, summe, zielStundenWoche: K.zielStundenWoche };
+}
+
+/** Détail Einsatz par Einsatz d'un MA sur un mois — pour le PDF/l'aperçu. */
+export function maMonatDetail({ einsaetze = [], sd, konfig, ist = {}, name, monat, statusMap = null } = {}) {
+  const K = normLohnKonfig(konfig);
+  const rows = [];
+  for (const e of einsaetze) {
+    if (!e || e.name !== name || !e.date) continue;
+    if (monat && monthKey(e.date) !== monat) continue;
+    if (!zaehltMit(e, K, statusMap)) continue;
+    rows.push({ ...e, L: lohnEinsatz(sd, K, e, ist[e.id]) });
+  }
+  rows.sort((a, b) => a.date - b.date);
+  return rows;
+}
+
+// ============================================================
+//  6) Noms des Zuschläge actifs (colonnes d'export/tableau).
+// ============================================================
+export function zuschlagNamen(sd) {
+  const regeln = (sd && sd.zuschlaege && sd.zuschlaege.regeln) || ZUSCHLAG_DEF.regeln;
+  return [...new Set((regeln || []).filter((r) => r.aktiv).map((r) => r.name))];
+}
+
+// ============================================================
+//  7) Exports — builders PURS (le composant écrit le fichier).
+//     Gabarit CSV « alle Mitarbeiter », DATEV (une ligne par Lohnart),
+//     Verlauf Tag/Woche/Monat. Format aux normes Steuerberater (§11).
+// ============================================================
+const h2 = (min) => (min / 60).toFixed(2); // heures décimales
+
+/** CSV récapitulatif du mois — une ligne par Mitarbeiter. */
+export function csvMonat(res) {
+  const esc = (x) => '"' + String(x == null ? "" : x).replace(/"/g, '""') + '"';
+  let out = "Mitarbeiter;Einsaetze;NettoStunden;Grundlohn;Zuschlaege;Brutto\n";
+  for (const A of res.rows) {
+    out += [esc(A.name), A.count, h2(A.netMin), rund2(A.grund).toFixed(2),
+      rund2(A.zuschlagSum).toFixed(2), rund2(A.brutto).toFixed(2)].join(";") + "\n";
+  }
+  out += [esc("Summe"), res.summe.count, h2(res.summe.netMin), rund2(res.summe.grund).toFixed(2),
+    rund2(res.summe.zuschlagSum).toFixed(2), rund2(res.summe.brutto).toFixed(2)].join(";") + "\n";
+  return out;
+}
+
+/** Lignes DATEV : Grundlohn + une ligne par Zuschlag-Art (numéros de
+ *  Lohnart stables 1000 = Grundlohn, 8100+ pour les Zuschläge). */
+export function datevZeilen(res, sd) {
+  const laMap = {}; let laNext = 8100;
+  const laFor = (nm) => (laMap[nm] || (laMap[nm] = laNext++));
+  const zeilen = [];
+  for (const A of res.rows) {
+    const ma = maByName(sd || {}, A.name) || {};
+    const pnr = ma.personalnr || ma.id || A.name;
+    zeilen.push({ personalnr: pnr, name: A.name, monat: res.monat, lohnart: 1000,
+      bezeichnung: "Grundlohn", stunden: +h2(A.netMin), betrag: rund2(A.grund) });
+    for (const z of Object.values(A.zuschlaege)) {
+      zeilen.push({ personalnr: pnr, name: A.name, monat: res.monat, lohnart: laFor(z.name),
+        bezeichnung: z.name, stunden: rund2(z.h), betrag: rund2(z.eur) });
+    }
+  }
+  return zeilen;
+}
+
+export function csvDatev(res, sd) {
+  const esc = (x) => String(x == null ? "" : x).replace(/[;\n"]/g, " ").trim();
+  let out = "Personalnummer;Name;Monat;Lohnart;Bezeichnung;Stunden;Betrag\n";
+  for (const z of datevZeilen(res, sd)) {
+    out += [esc(z.personalnr), esc(z.name), z.monat, z.lohnart, esc(z.bezeichnung),
+      z.stunden.toFixed(2), z.betrag.toFixed(2)].join(";") + "\n";
+  }
+  return out;
+}
+
+/** CSV du Verlaufs d'un Mitarbeiter (Tag/Woche/Monat) — base d'export §24. */
+export function csvVerlauf(verlauf) {
+  const esc = (x) => '"' + String(x == null ? "" : x).replace(/"/g, '""') + '"';
+  let out = `Mitarbeiter;Zeitraum;Einsaetze;NettoStunden;Grundlohn;Zuschlaege;Brutto\n`;
+  for (const g of verlauf.rows) {
+    out += [esc(verlauf.name), esc(g.titel), g.n, h2(g.netMin), rund2(g.grund).toFixed(2),
+      rund2(g.zuschlagSum).toFixed(2), rund2(g.brutto).toFixed(2)].join(";") + "\n";
+  }
+  out += [esc(verlauf.name), esc("Summe"), verlauf.summe.n, h2(verlauf.summe.netMin),
+    rund2(verlauf.summe.grund).toFixed(2), rund2(verlauf.summe.zuschlagSum).toFixed(2),
+    rund2(verlauf.summe.brutto).toFixed(2)].join(";") + "\n";
+  return out;
+}
