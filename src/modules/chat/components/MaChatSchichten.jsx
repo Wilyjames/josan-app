@@ -11,6 +11,7 @@ import { useState, useCallback, useEffect, useRef, useMemo } from "react";
 import { useMaSchichten, useKonversation, useSchichtUnread } from "../hooks.js";
 import { chatRepository } from "../repository.js";
 import { partnerAus } from "../logic.js";
+import ContactActions from "../../../components/ContactActions.jsx";
 
 function Initialen({ name, size = 24 }) {
   const ini = String(name || "?").trim().split(/\s+/).map((x) => x[0]).slice(0, 2).join("").toUpperCase();
@@ -49,6 +50,7 @@ export default function MaChatSchichten({ data, name, me, tt = (s) => s }) {
       <ChatFil
         key={aktiv.konvId}
         aktiv={aktiv}
+        data={data}
         name={name}
         michId={michId}
         tt={tt}
@@ -104,7 +106,7 @@ export default function MaChatSchichten({ data, name, me, tt = (s) => s }) {
 // ------------------------------------------------------------
 //  Un fil ouvert (groupe de Schicht ou privé)
 // ------------------------------------------------------------
-function ChatFil({ aktiv, name, michId, tt, onZurueck, onDirekt }) {
+function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt }) {
   const { schicht, art, partner, archiviert } = aktiv;
   const konv = useKonversation(aktiv.konvId, michId, { michName: name });
   const [txt, setTxt] = useState("");
@@ -137,20 +139,35 @@ function ChatFil({ aktiv, name, michId, tt, onZurueck, onDirekt }) {
           <b>{titel}</b>
           <span className="fns">{untertitel}</span>
         </div>
+        {/* §16 : appel direct du destinataire d'une conversation privée. */}
+        {art === "direkt" && partner && (partner.tel || partner.mail) && (
+          <ContactActions name={partner.name} tel={partner.tel} mail={partner.mail} size="sm" showLabel={false}
+            waMsg={tt("Hallo, kurze Frage zur Schicht:")} className="cfh-contact" />
+        )}
         {archiviert && <span className="csk-tag archiv">{tt("archiviert")}</span>}
       </div>
 
-      {/* Équipe du Schicht — chaque coéquipier peut être écrit en PRIVÉ (§4). */}
+      {/* Équipe du Schicht — chaque coéquipier peut être écrit en PRIVÉ (§4)
+          ou appelé directement (tel:/WhatsApp, §16). */}
       {art === "gruppe" && (
-        <div className="team-strip chat-team-strip">
+        <div className="chat-team-liste">
           {schicht.teamOhneMich.length
-            ? schicht.teamOhneMich.map((mmb) => (
-                <button key={mmb.name} className="team-pill chat-team-pill" title={tt("Privat schreiben")}
-                  onClick={() => onDirekt(schicht, mmb.name)}>
-                  <Initialen name={mmb.name} size={22} /><em>{mmb.name.split(" ")[0]}</em>
-                  <span className="ctp-msg">✉</span>
-                </button>
-              ))
+            ? schicht.teamOhneMich.map((mmb) => {
+                const p = partnerAus(data, mmb.name);
+                return (
+                  <div key={mmb.name} className="chat-team-zeile">
+                    <button className="team-pill chat-team-pill" title={tt("Privat schreiben")}
+                      onClick={() => onDirekt(schicht, mmb.name)}>
+                      <Initialen name={mmb.name} size={22} /><em>{mmb.name.split(" ")[0]}</em>
+                      <span className="ctp-msg">✉</span>
+                    </button>
+                    {(p.tel || p.mail) && (
+                      <ContactActions name={p.name} tel={p.tel} mail={p.mail} size="sm" showLabel={false}
+                        waMsg={tt("Hallo, kurze Frage zur Schicht:")} />
+                    )}
+                  </div>
+                );
+              })
             : <span className="fns">{tt("Diese Schicht bist nur du eingeplant.")}</span>}
         </div>
       )}

@@ -630,6 +630,13 @@ td.r,th.r{white-space:nowrap}
 .chat-team-strip .chat-team-pill{cursor:pointer;border:1px solid ${C.line};background:#fff;font-family:inherit}
 .chat-team-strip .chat-team-pill:hover{border-color:${C.prim}}
 .chat-team-pill .ctp-msg{opacity:.65;font-size:12px;margin-left:2px}
+.chat-team-strip,.chat-team-liste{margin-bottom:10px}
+.chat-team-liste{display:flex;flex-direction:column;gap:8px}
+.chat-team-zeile{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.chat-team-zeile .chat-team-pill{cursor:pointer;border:1px solid ${C.line};background:#fff;font-family:inherit;display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px}
+.chat-team-zeile .chat-team-pill:hover{border-color:${C.prim}}
+.cfh-contact{flex:0 0 auto}
+[data-theme=dark] .chat-team-zeile .chat-team-pill{background:#1B222D;border-color:#28323F}
 .chat-datei{font-weight:700;opacity:.85}
 .lohn-form{display:grid;grid-template-columns:1fr 150px 1fr auto;gap:10px;align-items:center}
 .filebtn{justify-content:center;cursor:pointer}
@@ -1931,6 +1938,43 @@ img,svg,canvas,video{max-width:100%;height:auto}
 [data-theme=dark] .kanal-b{background:#212a36;border-color:#2E3947}
 [data-theme=dark] .kanal-b.mine{background:#243247;border-color:#33465f}
 [data-theme=dark] .kanal-b.rolle{background:#1e2937;border-color:#2c3a4d}
+/* P6 : membres (appel), annonces épinglées, message épinglé */
+.kanal-mitglieder{display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid ${C.line};border-radius:14px;padding:10px;box-shadow:var(--sh)}
+.kanal-mitglied{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:4px 2px;border-bottom:1px dashed ${C.lineSoft}}
+.kanal-mitglied:last-child{border-bottom:none}
+.km-name{font-weight:800;font-size:12.5px;color:${C.ink};flex:1;min-width:120px}
+.kanal-pins{display:flex;flex-direction:column;gap:8px}
+.kanal-pin{display:flex;gap:8px;align-items:flex-start;background:${C.primPale};border:1px solid ${C.primSoft};border-left:4px solid ${C.prim};border-radius:12px;padding:9px 11px}
+.kanal-pin-ic{font-size:15px;line-height:1.3}
+.kanal-pin-b{flex:1;font-size:13px;line-height:1.42;color:${C.ink}}
+.kanal-pin-h{display:flex;gap:8px;align-items:baseline;justify-content:space-between;margin-bottom:2px}
+.kanal-b.gepinnt{border-color:${C.primSoft};box-shadow:0 0 0 1px ${C.primPale} inset}
+.kanal-pinbtn{margin-left:6px;font-size:11px}
+[data-theme=dark] .kanal-mitglieder{background:#1B222D;border-color:#28323F}
+[data-theme=dark] .kanal-pin{background:#242f22;border-color:#3a4a33;border-left-color:${C.prim}}
+[data-theme=dark] .kanal-pin-b,[data-theme=dark] .km-name{color:#E7ECF2}
+
+/* ---------- P6 · Schwarzes Brett (Anschläge) ---------- */
+.an-form{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid ${C.line};border-radius:14px;padding:12px;margin-bottom:12px;box-shadow:var(--sh)}
+.an-form-row{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
+.an-lbl{display:flex;flex-direction:column;gap:3px;font-size:11px;font-weight:800;color:${C.body}}
+.an-lbl .inp{min-width:150px}
+.an-liste{display:flex;flex-direction:column;gap:10px}
+.an-item{background:#fff;border:1px solid ${C.line};border-left:4px solid ${C.prim};border-radius:12px;padding:11px 13px;display:flex;flex-direction:column;gap:6px;box-shadow:var(--sh)}
+.an-item.ungelesen{border-left-color:${C.red};background:${C.primPale}}
+.an-item-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.an-item-titel{font-weight:900;font-size:13.5px;color:${C.ink}}
+.an-item-text{font-size:13px;line-height:1.45;color:${C.ink2};white-space:pre-wrap}
+.an-item-f,.ma-an-f{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px dashed ${C.lineSoft};padding-top:6px}
+.ma-anschlaege{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.ma-an-head{display:flex;align-items:center;gap:8px;font-weight:900;font-size:12.5px;color:${C.primDeep}}
+.ma-an-item{background:#fff;border:1px solid ${C.line};border-left:4px solid ${C.prim};border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:5px;box-shadow:var(--sh)}
+.ma-an-item.ungelesen{border-left-color:${C.red};background:${C.primPale}}
+.ma-an-titel{font-weight:900;font-size:13px;color:${C.ink}}
+.ma-an-text{font-size:12.5px;line-height:1.45;color:${C.ink2};white-space:pre-wrap}
+[data-theme=dark] .an-form,[data-theme=dark] .an-item,[data-theme=dark] .ma-an-item{background:#1B222D;border-color:#28323F}
+[data-theme=dark] .an-item.ungelesen,[data-theme=dark] .ma-an-item.ungelesen{background:#242015}
+[data-theme=dark] .an-item-titel,[data-theme=dark] .an-item-text,[data-theme=dark] .ma-an-titel,[data-theme=dark] .ma-an-text{color:#E7ECF2}
 
 /* ---------- P3 · Kraftstoff-Leitstand (gestionnaire : file, Prüfung, saldi, Bericht) ---------- */
 .kf-lt{display:flex;flex-direction:column;gap:12px}

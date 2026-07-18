@@ -5,7 +5,7 @@ import { describe, it, expect } from "vitest";
 import { emptyBlock } from "../../../lib/woche.js";
 import {
   sakraKanalMitglieder, kanalNachrichten, kanalBilanz, baueNachricht,
-  istKanalRolle, KANAL_ROLLEN,
+  istKanalRolle, KANAL_ROLLEN, gepinnteNachrichten,
 } from "../kanal.js";
 
 const mkPers = () => ({ perDay: Array(7).fill(null).map(() => ({ funktion: "", gemeldet: "", abgerechnet: "", auto: "" })) });
@@ -86,5 +86,24 @@ describe("baueNachricht", () => {
     expect(m.id).toBeTruthy();
     expect(m.ts).toBeTruthy();
     expect(m.gelesenVon).toEqual([]);
+    expect(m.gepinnt).toBe(false); // par défaut non épinglé
+  });
+  it("porte le flag gepinnt quand demandé", () => {
+    expect(baueNachricht({ text: "x", gepinnt: true }).gepinnt).toBe(true);
+  });
+});
+
+describe("gepinnteNachrichten — annonces épinglées (P6)", () => {
+  const store = { messages: [
+    { id: "1", ts: "2026-07-13T09:00:00Z", gepinnt: false },
+    { id: "2", ts: "2026-07-13T10:00:00Z", gepinnt: true },
+    { id: "3", ts: "2026-07-13T11:00:00Z", gepinnt: true },
+  ] };
+  it("ne retient que les épinglés, la plus récente d'abord", () => {
+    expect(gepinnteNachrichten(store).map((m) => m.id)).toEqual(["3", "2"]);
+  });
+  it("aucun épinglé → tableau vide", () => {
+    expect(gepinnteNachrichten({ messages: [{ id: "1", gepinnt: false }] })).toEqual([]);
+    expect(gepinnteNachrichten(null)).toEqual([]);
   });
 });

@@ -63,15 +63,9 @@ export function parseAnsprechpartner(roh) {
   return { roh: s, name, tel, mail };
 }
 
-/** Lien tel: normalisé (garde le + international, retire séparateurs). */
-export function telHref(tel) {
-  const d = String(tel || "").replace(/(?!^)\+/g, "").replace(/[^\d+]/g, "");
-  return d ? "tel:" + d : "";
-}
-export function mailHref(mail) {
-  const m = String(mail || "").trim();
-  return m ? "mailto:" + m : "";
-}
+// Liens tel:/mailto: — source UNIQUE dans lib/kontakt.js (réexportés ici pour
+// compat : l'API management.telHref/mailHref reste stable, + waHref pour WhatsApp).
+export { telHref, mailHref, waHref } from "../../lib/kontakt.js";
 
 // ------------------------------------------------------------
 //  File de travail « Baustellen ohne LN/RE » (objectif : bearbeiten à

@@ -18,9 +18,9 @@ export {
 export { rechnungRepository, RECHNUNG_ZUORDNUNG_KEY } from "./rechnungRepository.js";
 export {
   sakraKanalMitglieder, kanalNachrichten, kanalBilanz, baueNachricht,
-  istKanalRolle, KANAL_ROLLEN,
+  istKanalRolle, KANAL_ROLLEN, gepinnteNachrichten,
 } from "./kanal.js";
-export { kanalRepository, seedeDemoSakraKanal, SAKRA_KANAL_KEY } from "./kanalRepository.js";
+export { kanalRepository, seedeDemoSakraKanal, SAKRA_KANAL_KEY, KANAL_TOPIC } from "./kanalRepository.js";
 export { lnRepository, lnBackend, seedeDemoLn, LN_KEY } from "./repository.js";
 export {
   lnManagementRepository, seedeDemoLnManagement, verlaufListe, logEreignis,
@@ -32,7 +32,7 @@ export {
   lnFarbe, LN_STATUS, LN_STATUS_META,
 } from "./logic.js";
 export {
-  ABLEHNUNG_GRUENDE, grundLabel, parseAnsprechpartner, telHref, mailHref,
+  ABLEHNUNG_GRUENDE, grundLabel, parseAnsprechpartner, telHref, mailHref, waHref,
   lnManagementListe, arbeitsliste, pruefliste, mgmtBilanz, reZuordnungZiele,
   sakraQualitaet, tankbelegDateien, verlaufMeta, VERLAUF_LABEL,
 } from "./management.js";

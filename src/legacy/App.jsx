@@ -35,6 +35,7 @@ import { TodoEcke } from "../modules/todo/index.js";
 import { StellungnahmeBereich, StellungnahmeBanner, seedeDemoNotation } from "../modules/notation/index.js";
 import { DiagnoseView, installFehlerCapture, seedeDemoDiagnose, ladeDiagnose } from "../modules/diagnose/index.js";
 import { SonstigeAntraegeBereich, MaSonstigeAntraege, seedeDemoSonstigeAntraege } from "../modules/antraege/index.js";
+import { SchwarzesBrett, MaAnschlaege, seedeDemoAnschlaege, anschlaegeRepository } from "../modules/anschlaege/index.js";
 import { materialVerlauf, verlaufFiltern, materialBestand, rueckgabeRadar, stornoMaterial, periodenLabel as matPeriodenLabel, periodenKey as matPeriodenKey, useMaterial, seedeDemoMaterial, lagerInventar, inventarRadar, inventarKennzahlen, MAT_KATEGORIEN, matKategorieLabel } from "../modules/material/index.js";
 import { parseWorkbook, exportWorkbook, parseRegister, exportBaukastenExcel } from "../lib/excel.js";
 import { AUSGABE_TYPEN, FIN_DEF, normFin, KM_EINHEIT, KM_KAT, isRegStorno, buildGeld, calcFuelWeek, kostenmodellRechnen } from "../lib/geld.js";
@@ -467,6 +468,7 @@ export default function App({account,onSignOut}={}){
     setLnStateS(seedeDemoLnManagement(d.weeks,seedeDemoLn(d.weeks,S.ln||{})));
     seedeDemoSakraKanal(d); // P4 : canal groupe LN-Management ↔ Sakras (Wortlaut §14)
     seedeDemoChat(d); // P6 : chat par Schicht — Daniel : 2 Schicht-Gruppen (Team) + 1 Privatchat (Wortlaut §4)
+    seedeDemoAnschlaege(); // P6 : Schwarzes Brett — 2 Anschläge, dont 1 gezielt (Sakras) (Wortlaut §7-P6)
     seedeDemoVerwaltung(); // P5 : Dokumente/Scheine (1 expiré→non planbar, 1 J-15), Schulungen, Urlaub, Kosten, PSA & Kleidung, medizinisch
     seedeDemoMaterial(); // Correction 18.07 : inventaire réel du Lager (13 articles, 2 sous seuil → radar)
     seedeDemoKoordination(); // P5 : todos (3 sources), Ziele (atteint/manqué/ouvert), Berichte → Teamleiter & GF
@@ -510,6 +512,8 @@ export default function App({account,onSignOut}={}){
     setVerfS(await sGet("state:verf",{}));
     setBrettS(await sGet("state:brett",[]));
     setBrettAckS(await sGet("state:brettack",{}));
+    // P6 : migration unique de l'ancien Schwarzes Brett → Anschläge (idempotent).
+    try{await anschlaegeRepository.migriereVomLegacy();}catch(e){console.warn("[anschlaege] Migration",e);}
     setPsaqS(await sGet("state:psaq",{}));
     setAnwesenS(await sGet("state:anwesen",{}));
     setDispoProfilesS(await sGet("state:dispoprofiles",{}));
@@ -643,6 +647,7 @@ export default function App({account,onSignOut}={}){
     setLnState(seedeDemoLnManagement(d.weeks,seedeDemoLn(d.weeks,S.ln||{}))); // P4 : LN Sakra + LN-Management (re-Zuordnung, Verlauf)
     seedeDemoSakraKanal(d); // P4 : canal groupe LN-Management ↔ Sakras (Wortlaut §14)
     seedeDemoChat(d); // P6 : chat par Schicht — Daniel : 2 Schicht-Gruppen (Team) + 1 Privatchat (Wortlaut §4)
+    seedeDemoAnschlaege(); // P6 : Schwarzes Brett — 2 Anschläge, dont 1 gezielt (Sakras) (Wortlaut §7-P6)
     seedeDemoVerwaltung(); // P5 : Dokumente/Scheine (1 expiré→non planbar, 1 J-15), Schulungen, Urlaub, Kosten, PSA & Kleidung, medizinisch
     seedeDemoMaterial(); // Correction 18.07 : inventaire réel du Lager (13 articles, 2 sous seuil → radar)
     seedeDemoKoordination(); // P5 : todos (3 sources), Ziele (atteint/manqué/ouvert), Berichte → Teamleiter & GF
@@ -1989,7 +1994,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
 }
 
 // ---------- MITTEILUNGEN (Dispo ↔ MA) ----------
-function MsgsView({data,msgs,setMsgs,toast,topics,drole,brett,setBrett,brettAck}){
+function MsgsView({data,msgs,setMsgs,toast,topics,drole}){
   const[editId,setEditId]=useState(null);const[editTxt,setEditTxt]=useState("");
   const allowed=(topics&&topics.length)?topics:Object.keys(TOPICS);
   const vis=(m)=>allowed.includes(msgTopic(m));
@@ -1999,7 +2004,6 @@ function MsgsView({data,msgs,setMsgs,toast,topics,drole,brett,setBrett,brettAck}
   const[topic,setTopic]=useState(allowed[0]||"allgemein");
   const[q,setQ]=useState("");
   const[fTopic,setFTopic]=useState("");
-  const[brettOpen,setBrettOpen]=useState(false);
   const[mobV,setMobV]=useState("list");
   const endRef=useRef();
   const visF=(m)=>vis(m)&&(!fTopic||msgTopic(m)===fTopic);
@@ -2041,20 +2045,12 @@ function MsgsView({data,msgs,setMsgs,toast,topics,drole,brett,setBrett,brettAck}
         return(<button key={t} className={"tchip"+(fTopic===t?" on":"")} style={{"--tc":TOPIC_C[t]}} onClick={()=>setFTopic(fTopic===t?"":t)}>
           <i style={{background:TOPIC_C[t]}}/>{TOPICS[t]}{u>0&&<b className="tchip-n">{u}</b>}</button>);})}
       <span className="grow"/>
-      {allTopics&&<>
-        <button className="btn-ghost sm" onClick={broadcast}>📢 An ALLE</button>
-        <button className="btn-ghost sm" onClick={()=>{const t=clean(txt);
-          if(!t)return toast(tt("Erst unten den Text eingeben"),"warn");
-          setBrett([...(brett||[]),{id:uid(),text:t,ts:new Date().toISOString(),von:DROLE_LABEL[drole]||"Disposition",wichtig:true}]);
-          setTxt("");toast(tt("Ans Schwarze Brett gepinnt"));}}>📌 Ans Schwarze Brett</button>
-        {(brett||[]).length>0&&<button className="btn-ghost sm" onClick={()=>setBrettOpen(!brettOpen)}>
-          {brettOpen?"Brett zuklappen ▴":`Schwarzes Brett (${(brett||[]).length}) ▾`}</button>}</>}
+      {allTopics&&<button className="btn-ghost sm" onClick={broadcast}>📢 An ALLE</button>}
     </div>
-    {brettOpen&&allTopics&&(brett||[]).length>0&&<div style={{marginBottom:10}}>
-      {(brett||[]).map(b=>{const acks=Object.keys((brettAck||{})[b.id]||{}).length;
-        return(<div key={b.id} className="warnrow" style={{borderLeftColor:C.prim}}>📌 {b.text}
-          <span className="fns" style={{marginLeft:8}}>{acks}/{data.stammdaten.mitarbeiter.length} gelesen</span>
-          <button className="edp-del" style={{float:"right"}} onClick={()=>setBrett((brett||[]).filter(x=>x.id!==b.id))}>×</button></div>);})}</div>}
+    {/* P6 : Schwarzes Brett refondé (Anschläge ciblés + Lesebestätigung).
+        La direction (allTopics = Master/GF/Teamleiter) veröffentlicht & löscht. */}
+    <SchwarzesBrett leser={{istDispo:true,drole,id:"drole:"+drole,name:DROLE_LABEL[drole]||"Disposition"}}
+      darfVerwalten={allTopics} gesamtMitarbeiter={data.stammdaten.mitarbeiter.length} toast={toast}/>
     <div className={"msgs-layout m-"+mobV}>
     <div className="msgs-list">
       <input className="inp msearch" placeholder={tt("🔎 Mitarbeiter suchen …")} value={q} onChange={e=>setQ(e.target.value)}/>
@@ -3931,7 +3927,7 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
 // (P3/cahier §23 : « Geld » ersetzt durch « Stunden » — Netto-
 //  Arbeitsstunden + Verlauf Tag/Woche/Monat, KEIN Geld/Brutto)
 // ================================================================
-function MA({data,name,wi,setWi,antraege,setAntraege,hinweise,conf,setConf,msgs,setMsgs,lohn,setStammdaten,toast,onHome,qualis,setQualis,lnState,setLnState,ist,setIst,psaq,setPsaq,anwesen,setAnwesen,verf,setVerf,brett,brettAck,setBrettAck,ui,setUi,viewAs}){
+function MA({data,name,wi,setWi,antraege,setAntraege,hinweise,conf,setConf,msgs,setMsgs,lohn,setStammdaten,toast,onHome,qualis,setQualis,lnState,setLnState,ist,setIst,psaq,setPsaq,anwesen,setAnwesen,verf,setVerf,ui,setUi,viewAs}){
   const[tab,setTab]=useState("plan");
   const week=data.weeks[wi];
   const me=data.stammdaten.mitarbeiter.find(m=>m.name===name);
@@ -3982,7 +3978,7 @@ function MA({data,name,wi,setWi,antraege,setAntraege,hinweise,conf,setConf,msgs,
         lnState={lnState} setLnState={setLnState} ist={ist} setIst={setIst} psaq={psaq} setPsaq={setPsaq}
         anwesen={anwesen} setAnwesen={setAnwesen}/>}
       {tab==="stunden"&&<MaStunden data={data} name={name} antraege={antraege}/>}
-      {tab==="chat"&&<MaChat data={data} name={name} me={me} msgs={msgs} setMsgs={setMsgs} toast={toast} brett={brett} brettAck={brettAck} setBrettAck={setBrettAck}/>}
+      {tab==="chat"&&<MaChat data={data} name={name} me={me} msgs={msgs} setMsgs={setMsgs} toast={toast}/>}
       {tab==="antr"&&<MaAntraege antraege={antraege} name={name} setModal={setModal} me={me} data={data} toast={toast} setLnState={setLnState} oeffne={antrOeffne}/>}
       {tab==="profil"&&<MaProfil me={me} data={data} lohn={lohn} setStammdaten={setStammdaten} toast={toast} qualis={qualis} setQualis={setQualis} verf={verf} setVerf={setVerf} viewAs={viewAs}/>}
     </div>
@@ -4273,7 +4269,7 @@ function MaStunden({data,name,antraege}){
 // CORRECTION 18.07 (Wortlaut §4/l.141) : le segment « Team » regroupe désormais
 // par SCHICHT (module chat) — plus par Kalenderwoche. Le segment « Disposition »
 // (fil MA↔Dispo, state:msgs) reste inchangé.
-function MaChat({data,name,me,msgs,setMsgs,toast,brett,brettAck,setBrettAck}){
+function MaChat({data,name,me,msgs,setMsgs,toast}){
   const[edD,setEdD]=useState(null);const[edT,setEdT]=useState("");
   const[seg,setSeg]=useState("team");
   const[dtopic,setDtopic]=useState("allgemein");
@@ -4293,13 +4289,8 @@ function MaChat({data,name,me,msgs,setMsgs,toast,brett,brettAck,setBrettAck}){
     <div className="seg2 wide">
       <button className={seg==="team"?"on":""} onClick={()=>setSeg("team")}>👥 {tt("Schichten")}</button>
       <button className={seg==="dispo"?"on":""} onClick={()=>setSeg("dispo")}>Disposition</button></div>
-    {(brett||[]).length>0&&<div style={{marginBottom:10}}>
-      {(brett||[]).map(b=>{const ok=me&&((brettAck||{})[b.id]||{})[me.id];
-        return(<div key={b.id} className="warnrow" style={{borderLeftColor:C.prim}}>
-          📌 <b>{b.von}:</b> {b.text}
-          {b.wichtig&&(ok?<span className="wchip" style={{background:"#E9F3EA",color:C.green,marginLeft:8}}>gelesen ✓</span>
-            :<button className="linkbtn" style={{marginLeft:8}} onClick={()=>me&&setBrettAck({...(brettAck||{}),[b.id]:{...((brettAck||{})[b.id]||{}),[me.id]:new Date().toISOString()}})}>{tt("gelesen & verstanden ✓")}</button>)}
-        </div>);})}</div>}
+    {/* P6 : Schwarzes Brett refondé — annonces ciblées + accusés de lecture. */}
+    <MaAnschlaege me={me} istSakra={istSakra(data,name)} toast={toast}/>
     {seg==="team"?(
       <MaChatSchichten data={data} name={name} me={me} toast={toast} tt={tt}/>
     ):(<>
@@ -4344,7 +4335,7 @@ function MaAntraege({antraege,name,setModal,me,data,toast,setLnState,oeffne}){
     return<KraftstoffBereich me={me} name={name} sd={data.stammdaten} toast={toast}
       onZurueck={()=>setBereich(null)}/>;
   if(bereich==="ln")
-    return<SakraLnBereich data={data} name={name} toast={toast} onSync={lnSync}
+    return<SakraLnBereich data={data} name={name} me={me} toast={toast} onSync={lnSync}
       onZurueck={()=>setBereich(null)}/>;
   // P5 : Tausch/Vorschuss + Check-in via le module antraege (table sonstige_antraege).
   if(bereich==="sonstige"){const twi=weekIndexForDate(data,today0());

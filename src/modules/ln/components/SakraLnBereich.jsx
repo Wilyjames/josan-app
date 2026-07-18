@@ -12,8 +12,9 @@ import { dateLabel, DAYS_S } from "../../../lib/dates.js";
 import { getFile, downloadDataUrl } from "../../../lib/files.js";
 import { LN_STATUS_META } from "../logic.js";
 import { useSakraLn } from "../hooks.js";
+import SakraKanal from "./SakraKanal.jsx";
 
-export default function SakraLnBereich({ data, name, toast, onSync, onZurueck }) {
+export default function SakraLnBereich({ data, name, me, toast, onSync, onZurueck }) {
   const { laedt, eintraege, bilanz, einreichen, entfernen } = useSakraLn(data, name, { onSync });
   const fileRef = useRef();
   const [ziel, setZiel] = useState(null);   // eintrag ciblé par le sélecteur de fichier
@@ -144,6 +145,10 @@ export default function SakraLnBereich({ data, name, toast, onSync, onZurueck })
       <div className="hint">
         {tt("Zu jeder Schicht, in der du Sakra bist, wird dein Leistungsnachweis angefordert. Lade ein Foto oder PDF hoch; das LN-Management prüft und hakt den LN auf der Baustelle ab.")}
       </div>
+
+      {/* Canal groupe : le Sakra échange en temps réel avec le LN-Management et
+          tous les Sakras de l'entreprise (Wortlaut §14). */}
+      <SakraKanal data={data} mich={{ name, id: (me && me.id) || null, istSakra: true }} toast={toast} />
     </div>
   );
 }

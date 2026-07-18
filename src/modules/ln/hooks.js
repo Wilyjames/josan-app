@@ -27,8 +27,9 @@ import {
 import { lnManagementRepository, logEreignis, TANKBELEG_ZUORDNUNG_QK } from "./managementRepository.js";
 import { rechnungAbgleich, baustellenImZeitraum, baustellenNachAnr } from "./rechnung.js";
 import { rechnungRepository, RECHNUNG_QK } from "./rechnungRepository.js";
-import { kanalNachrichten, kanalBilanz, sakraKanalMitglieder, istKanalRolle } from "./kanal.js";
-import { kanalRepository, KANAL_QK } from "./kanalRepository.js";
+import { kanalNachrichten, kanalBilanz, sakraKanalMitglieder, istKanalRolle, gepinnteNachrichten } from "./kanal.js";
+import { kanalRepository, KANAL_QK, KANAL_TOPIC } from "./kanalRepository.js";
+import { subscribeBroadcast } from "../../data/broadcast.js";
 import { DROLE_LABEL } from "../../lib/roles.js";
 
 export function useSakraLn(data, name, { onSync } = {}) {
@@ -611,9 +612,16 @@ export function useSakraKanal(data, mich = {}) {
   const storeQ = useQuery({ queryKey: KANAL_QK, queryFn: () => kanalRepository.list() });
   const mitglieder = useMemo(() => sakraKanalMitglieder(data), [data]);
 
+  // Temps réel : un message posté par un autre membre invalide le fil (§16).
+  useEffect(() => subscribeBroadcast(KANAL_TOPIC, [KANAL_QK]), []);
+
   const michId = mich && (mich.id || (mich.drole ? "drole:" + mich.drole : null));
   const nachrichten = useMemo(() => kanalNachrichten(storeQ.data), [storeQ.data]);
+  const gepinnt = useMemo(() => gepinnteNachrichten(storeQ.data), [storeQ.data]);
   const bilanz = useMemo(() => kanalBilanz(storeQ.data, michId), [storeQ.data, michId]);
+
+  // Un membre non-Sakra (LN-Manager, Chefin, Admin, Teamleiter) peut épingler.
+  const darfPinnen = !!(mich && mich.drole && istKanalRolle(mich.drole));
 
   const ref = useRef({});
   ref.current = { mich, michId };
@@ -628,6 +636,10 @@ export function useSakraKanal(data, mich = {}) {
       storeQ.refetch();
       return r;
     };
+    const pinnen = async (id, on = true) => {
+      await kanalRepository.pinnen({ id, on });
+      storeQ.refetch();
+    };
     const alsGelesen = async () => {
       const { michId: id } = ref.current;
       if (!id) return;
@@ -638,10 +650,12 @@ export function useSakraKanal(data, mich = {}) {
       laedt: storeQ.isLoading,
       mitglieder,
       nachrichten,
+      gepinnt,
       bilanz,
       michId,
-      senden, alsGelesen,
+      darfPinnen,
+      senden, pinnen, alsGelesen,
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [mitglieder, nachrichten, bilanz, michId, storeQ.isLoading]);
+  }, [mitglieder, nachrichten, gepinnt, bilanz, michId, darfPinnen, storeQ.isLoading]);
 }

@@ -1,0 +1,143 @@
+// ============================================================
+//  Schwarzes Brett — logique PURE des annonces (Anschläge).
+//  (PLAN-V2 §2.8 / §7-P6 ; « le centre des messages doit être refondé ».)
+//
+//  Une annonce (Anschlag) : titre + texte + pièce jointe optionnelle, une
+//  ZIELGRUPPE (tous, ou un ensemble de rôles/groupes) et une validité
+//  (gueltigBis). Accusés de lecture (anschlag_lesungen) : qui a lu quoi.
+//  Remplace/absorbe l'ancien « Schwarzes Brett » legacy (state:brett /
+//  state:brettack) — voir migriereBrett().
+//
+//  Testable sans React ni base.
+// ============================================================
+import { clean, slug } from "../../lib/format.js";
+
+// ------------------------------------------------------------
+//  Zielgruppen (destinataires d'une annonce)
+// ------------------------------------------------------------
+export const ZIELGRUPPE_ALLE = "alle";
+
+/** Options proposées à la création (labels = clés i18n DE). */
+export const ZIELGRUPPEN = [
+  { id: "alle",         label: "Alle" },
+  { id: "mitarbeiter",  label: "Alle Mitarbeiter" },
+  { id: "sakra",        label: "Sakras" },
+  { id: "dispo",        label: "Disposition (alle Profile)" },
+];
+
+/** Tokens d'appartenance d'un lecteur — sert au filtrage par Zielgruppe.
+ *  MA : ["mitarbeiter" (+"sakra")] ; Dispo : ["dispo", <drole>]. */
+export function leserTokens({ istDispo = false, drole = null, istSakra = false } = {}) {
+  if (istDispo) return ["dispo", ...(drole ? [drole] : [])];
+  return ["mitarbeiter", ...(istSakra ? ["sakra"] : [])];
+}
+
+/** Une annonce est-elle destinée à ce lecteur (selon sa Zielgruppe) ? */
+export function sichtbarFuer(anschlag, tokens = []) {
+  const z = anschlag && anschlag.zielgruppe;
+  if (!z || z === ZIELGRUPPE_ALLE) return true;
+  const liste = Array.isArray(z) ? z : [z];
+  if (liste.includes(ZIELGRUPPE_ALLE)) return true;
+  return liste.some((t) => tokens.includes(t));
+}
+
+/** Encore valide ? (pas de date de fin, ou date de fin ≥ aujourd'hui.) */
+export function istGueltig(anschlag, now = new Date()) {
+  const bis = anschlag && anschlag.gueltigBis;
+  if (!bis) return true;
+  const heute = new Date(now); heute.setHours(0, 0, 0, 0);
+  const d = new Date(bis + "T23:59:59");
+  return !isNaN(d.getTime()) && d.getTime() >= heute.getTime();
+}
+
+// ------------------------------------------------------------
+//  Listes
+// ------------------------------------------------------------
+/** Toutes les annonces triées, la plus récente d'abord. */
+export function alleAnschlaege(store) {
+  const arr = (store && Array.isArray(store.items) ? store.items : []).slice();
+  arr.sort((a, b) => String(b.ts || "").localeCompare(String(a.ts || "")));
+  return arr;
+}
+
+/** Annonces visibles pour un lecteur (Zielgruppe ∩ tokens) et encore valides. */
+export function anschlaegeFuer(store, tokens = [], now = new Date()) {
+  return alleAnschlaege(store).filter((a) => istGueltig(a, now) && sichtbarFuer(a, tokens));
+}
+
+// ------------------------------------------------------------
+//  Accusés de lecture
+// ------------------------------------------------------------
+/** A-t-il déjà lu cette annonce ? */
+export function hatGelesen(lesungen, anschlagId, leserId) {
+  if (!leserId) return false;
+  const l = (lesungen || {})[anschlagId] || {};
+  return !!l[leserId];
+}
+
+/** Bilan de lecture d'une annonce : { gelesen, gesamt }. */
+export function lesungenBilanz(lesungen, anschlagId, gesamt = 0) {
+  const l = (lesungen || {})[anschlagId] || {};
+  return { gelesen: Object.keys(l).length, gesamt };
+}
+
+/** Nombre d'annonces non lues par ce lecteur, dans une liste déjà filtrée. */
+export function ungeleseneAnzahl(anschlaege, lesungen, leserId) {
+  if (!leserId) return 0;
+  return (anschlaege || []).reduce((n, a) => n + (hatGelesen(lesungen, a.id, leserId) ? 0 : 1), 0);
+}
+
+// ------------------------------------------------------------
+//  Fabrique
+// ------------------------------------------------------------
+export function baueAnschlag({ id, titel, text, dateiName, dateiId, zielgruppe, gueltigBis, von, vonRolle, ts } = {}) {
+  const z = zielgruppe == null || zielgruppe === "" ? ZIELGRUPPE_ALLE : zielgruppe;
+  return {
+    id: id || ("an-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7)),
+    titel: clean(titel) || clean(text).slice(0, 60) || "Aushang",
+    text: clean(text),
+    dateiName: dateiName || null,
+    dateiId: dateiId || null,
+    zielgruppe: z === ZIELGRUPPE_ALLE ? ZIELGRUPPE_ALLE : (Array.isArray(z) ? z : [z]),
+    gueltigBis: gueltigBis || null,
+    von: von || "—",
+    vonRolle: vonRolle || null,
+    ts: ts || new Date().toISOString(),
+  };
+}
+
+// ------------------------------------------------------------
+//  Migration depuis l'ancien Schwarzes Brett (state:brett / state:brettack)
+// ------------------------------------------------------------
+/** Convertit les entrées legacy `brett` en Anschläge (Zielgruppe = alle) et
+ *  reporte les accusés `brettack`. Idempotent : ne réimporte pas un id déjà
+ *  présent dans `store.items`. Retour : { items, lesungen, migriert }. */
+export function migriereBrett(brett = [], brettAck = {}, store = { items: [] }, lesungen = {}) {
+  const vorhanden = new Set(((store && store.items) || []).map((a) => a.id));
+  const neu = [];
+  const neuLesungen = { ...(lesungen || {}) };
+  let migriert = 0;
+  for (const b of brett || []) {
+    if (!b || vorhanden.has(b.id)) continue;
+    const a = baueAnschlag({
+      id: b.id, titel: b.wichtig ? "Wichtig" : "Aushang", text: b.text,
+      von: b.von || "Disposition", zielgruppe: ZIELGRUPPE_ALLE, ts: b.ts,
+    });
+    a.migriert = true;
+    neu.push(a);
+    // brettAck[id] = { <leserId>: iso } → repris tel quel (mêmes ids lecteur).
+    const ack = (brettAck || {})[b.id];
+    if (ack && Object.keys(ack).length) neuLesungen[b.id] = { ...ack };
+    migriert++;
+  }
+  return {
+    items: [...((store && store.items) || []), ...neu],
+    lesungen: neuLesungen,
+    migriert,
+  };
+}
+
+/** Petit utilitaire : id de lecteur stable pour un Mitarbeiter (id sinon slug). */
+export function leserId(me) {
+  return (me && (me.id || slug(me.name || ""))) || null;
+}

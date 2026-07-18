@@ -49,6 +49,15 @@ export function kanalNachrichten(store) {
   return arr;
 }
 
+/** Annonces épinglées (gepinnt) de la direction, la plus récente d'abord.
+ *  Wortlaut §14 : la Chefin/Admin/Teamleiter peut afficher des annonces en tête
+ *  du canal pour tous les Sakras. */
+export function gepinnteNachrichten(store) {
+  return kanalNachrichten(store)
+    .filter((m) => m && m.gepinnt)
+    .sort((a, b) => String(b.ts || "").localeCompare(String(a.ts || "")));
+}
+
 /** Bilan pour le badge : total + non lus par CE lecteur (`michId`). Un message
  *  écrit par le lecteur lui-même n'est jamais compté comme non lu. */
 export function kanalBilanz(store, michId = null) {
@@ -63,7 +72,7 @@ export function kanalBilanz(store, michId = null) {
 }
 
 /** Fabrique un message normalisé (rôle-émetteur OU Sakra). */
-export function baueNachricht({ id, text, vonName, vonRolle, vonId, ts }) {
+export function baueNachricht({ id, text, vonName, vonRolle, vonId, ts, gepinnt }) {
   return {
     id: id || ("k-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8)),
     text: String(text || "").trim(),
@@ -71,6 +80,7 @@ export function baueNachricht({ id, text, vonName, vonRolle, vonId, ts }) {
     vonRolle: vonRolle || null, // 'lnb' | 'chefin' | 'master' | 'teamleiter' | 'sakra'
     vonId: vonId || null,
     ts: ts || new Date().toISOString(),
+    gepinnt: !!gepinnt, // annonce épinglée de la direction (Wortlaut §14)
     gelesenVon: [],
   };
 }

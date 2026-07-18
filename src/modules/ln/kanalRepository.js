@@ -14,6 +14,8 @@ import { baueNachricht, sakraKanalMitglieder } from "./kanal.js";
 
 export const SAKRA_KANAL_KEY = "state:sakrakanal";
 export const KANAL_QK = ["ln", "sakrakanal"];
+// Topic Broadcast temps réel du canal (PLAN-V2 §1.3) — un seul fil global.
+export const KANAL_TOPIC = "sakra_kanal";
 const KANAL_MAX = 300; // borne de rétention KV
 
 function invalidate() {
@@ -34,6 +36,24 @@ export const kanalRepository = {
     await sSet(SAKRA_KANAL_KEY, neu);
     invalidate();
     return { store: neu, msg };
+  },
+
+  /** Épingler / désépingler un message (annonce direction, Wortlaut §14).
+   *  Réservé aux rôles membres non-Sakra côté UI ; le repo reste idempotent. */
+  async pinnen({ id, on = true }) {
+    if (!id) return { store: await sGet(SAKRA_KANAL_KEY, { messages: [] }) };
+    const store = await sGet(SAKRA_KANAL_KEY, { messages: [] });
+    let geaendert = false;
+    const messages = ((store && store.messages) || []).map((m) => {
+      if (m.id !== id || !!m.gepinnt === !!on) return m;
+      geaendert = true;
+      return { ...m, gepinnt: !!on };
+    });
+    if (!geaendert) return { store };
+    const neu = { ...store, messages };
+    await sSet(SAKRA_KANAL_KEY, neu);
+    invalidate();
+    return { store: neu };
   },
 
   /** Marquer lus par ce lecteur (idempotent) — alimente le badge non lus. */
@@ -71,8 +91,8 @@ export function seedeDemoSakraKanal(data) {
     const t = (min) => new Date(Date.now() - min * 60000).toISOString();
     const mk = (o) => ({ ...baueNachricht(o), demo: true });
     const messages = [
-      mk({ text: "Hallo zusammen 👋 — bitte die Leistungsnachweise dieser Woche zeitnah hochladen. Bei Fragen einfach hier melden.",
-        vonName: "LN-Management", vonRolle: "lnb", ts: t(240) }),
+      mk({ text: "📌 Ankündigung: Bitte alle Leistungsnachweise dieser Woche bis Freitag 12:00 Uhr hochladen. Bei Fragen einfach hier melden.",
+        vonName: "LN-Management", vonRolle: "lnb", ts: t(240), gepinnt: true }),
       mk({ text: "Alles klar, meine LNs von Kaiserslautern lade ich heute Abend hoch.",
         vonName: s1, vonRolle: "sakra", ts: t(180) }),
       mk({ text: "Bei Wörth Hafen fehlte mir gestern die Unterschrift des Ansprechpartners — hole ich morgen früh nach.",
