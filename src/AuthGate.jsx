@@ -28,6 +28,11 @@ const CSS = `
 .jg-tab.on{background:linear-gradient(135deg,#D4BC85,#B99A56);color:#12253D;box-shadow:0 6px 16px rgba(185,154,86,.3)}
 .jg-link{display:block;width:100%;background:none;border:none;color:#AEB9C6;font-size:12px;font-weight:700;text-decoration:underline;cursor:pointer;font-family:inherit;margin-top:12px}
 .jg-link:hover{color:#fff}
+.jg-demo-sep{display:flex;align-items:center;gap:10px;margin:16px 0 12px;color:rgba(255,255,255,.4);font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.jg-demo-sep:before,.jg-demo-sep:after{content:"";flex:1;height:1px;background:rgba(255,255,255,.14)}
+.jg-demo{width:100%;padding:12px;border:1.5px solid rgba(212,188,133,.45);border-radius:12px;background:rgba(212,188,133,.10);color:#EAD9AE;font-size:14px;font-weight:800;cursor:pointer;font-family:inherit;transition:all .15s}
+.jg-demo:hover{background:rgba(212,188,133,.18);border-color:rgba(212,188,133,.7);color:#fff}
+.jg-demo:active{transform:scale(.98)}
 `;
 
 export default function AuthGate() {
@@ -72,6 +77,16 @@ export default function AuthGate() {
     if (error) setErr("E-Mail oder Passwort falsch.");
   };
   const signOut = async () => { setProfile(undefined); setRecovery(false); await supabase.auth.signOut(); };
+  // Démarre la démo locale (aucun compte requis). Le profil suit l'onglet choisi :
+  // Disposition = master (tous les Bereiche + Mitarbeiter-Ansicht), sinon Mitarbeiter.
+  const startDemo = () => {
+    try {
+      sessionStorage.setItem("josan_demo", "1");
+      sessionStorage.setItem("josan_demo_role", mode === "disposition" ? "dispo" : "ma");
+      if (mode !== "disposition") sessionStorage.setItem("josan_demo_mid", "daniel-hebinger");
+    } catch (_) {}
+    window.location.reload();
+  };
   const forgot = async () => {
     if (!email.trim()) { setErr("Bitte zuerst deine E-Mail eingeben."); return; }
     setErr(""); setBusy(true);
@@ -182,8 +197,16 @@ export default function AuthGate() {
             {busy ? "…" : "Anmelden"}
           </button>
           <button type="button" className="jg-link" onClick={forgot}>Passwort vergessen?</button>
-          <div style={{ color: "#7E8B9C", fontSize: 12, marginTop: 12, lineHeight: 1.5 }}>
-            Anmeldung mit E-Mail und Passwort.
+          <div className="jg-demo-sep"><span>oder</span></div>
+          {/* Démo sans compte : accessible en production, 100 % locale (aucune donnée réelle
+              touchée). L'onglet choisi ci-dessus décide du profil de démo. */}
+          <button type="button" className="jg-demo" onClick={startDemo}>
+            🎭 Demo testen — ohne Anmeldung
+          </button>
+          <div style={{ color: "#7E8B9C", fontSize: 11.5, marginTop: 10, lineHeight: 1.5 }}>
+            {mode === "disposition"
+              ? "Beispiel-Daten als Disposition (alle Bereiche)."
+              : "Beispiel-Daten als Mitarbeiter."}
           </div>
         </form>
         <div style={{ color: "rgba(255,255,255,.55)", fontSize: 11.5, marginTop: 18, textAlign: "center", letterSpacing: ".02em", textShadow: "0 1px 8px rgba(0,0,0,.6)" }}>
