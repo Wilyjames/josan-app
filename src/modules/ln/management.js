@@ -159,6 +159,25 @@ export function lnManagementListe(week, lnState = {}, sd = null) {
   return out;
 }
 
+/** Destinataire(s) de « écrire au Sakra » pour un Baustelle ohne LN.
+ *  Wortlaut §114 : « pour le baustelle ohne LN c est au sakra de la team que le
+ *  baustelle Manager doit ecrire.. il ecrit a la ganze team si et seulement si
+ *  dans la team du baustelle il ya pas de Sakra ». On CIBLE donc TOUS les Sakra
+ *  de l'équipe du Schicht (funktion Sakra — détectée par isSakraFn : « 150 SA »,
+ *  « SA-UV »…), pas seulement le Sakra désigné ; on n'écrit à la GANZE TEAM que
+ *  si l'équipe ne compte AUCUN Sakra.
+ *  @returns { ziele:[names], sakras:[names], anTeam:bool } — `ziele` = les
+ *  destinataires effectifs ; `anTeam` = vrai si fallback équipe entière. */
+export function sakraZiele(e) {
+  const fns = (e && e.teamFns) || [];
+  let sakras = [...new Set(fns.filter((m) => isSakraFn(m.funktion)).map((m) => m.name).filter(Boolean))];
+  // Fallback rétrocompatible : teamFns absent mais un Sakra désigné est connu.
+  if (!sakras.length && !fns.length && e && e.sakra) sakras = [e.sakra];
+  if (sakras.length) return { ziele: sakras, sakras, anTeam: false };
+  const team = [...new Set((e && e.team) || [])].filter(Boolean);
+  return { ziele: team, sakras: [], anTeam: true };
+}
+
 /** File « ohne LN/RE » : ce qui reste à bearbeiter (LN manquant et/ou RE
  *  manquant). Les fichiers reçus (eingereicht) y figurent aussi — le LN
  *  manque tant qu'il n'est pas akzeptiert. */

@@ -11,6 +11,7 @@ import {
   sakraQualitaet, tankbelegDateien,
   lnBaustellenboxen, boxenArbeitsliste, boxenBilanz, boxKey,
   wochenTage, boxenImZeitraum, kaestenDerWoche, tankbelegeProKasten,
+  sakraZiele,
 } from "../management.js";
 import { seedeDemoLnManagement, lnManagementRepository, TANKBELEG_ZUORDNUNG_KEY } from "../managementRepository.js";
 import { rechnungRepository, RECHNUNG_ZUORDNUNG_KEY } from "../rechnungRepository.js";
@@ -114,6 +115,48 @@ describe("lnManagementListe — file ohne LN/RE + statut dérivé", () => {
     const di = liste.find((e) => e.bi === 0 && e.d === 1);
     expect(di.ap).not.toBe(null);
     expect(di.ap.name).toBe("Hr. Weber"); // hérité du 1er jour renseigné du bloc
+  });
+});
+
+describe("sakraZiele — écrire au Sakra de la team (Wortlaut §114)", () => {
+  it("cible TOUS les Sakra de l'équipe (funktion Sakra), pas le seul désigné", () => {
+    const e = { teamFns: [
+      { name: "Anna", funktion: "100 SiPo" },
+      { name: "Ben", funktion: "150 SA" },
+      { name: "Carl", funktion: "SA-UV" },
+    ], team: ["Anna", "Ben", "Carl"], sakra: "Ben" };
+    const z = sakraZiele(e);
+    expect(z.anTeam).toBe(false);
+    expect(z.sakras).toEqual(["Ben", "Carl"]);
+    expect(z.ziele).toEqual(["Ben", "Carl"]);
+  });
+  it("aucun Sakra dans l'équipe → fallback ganze Team", () => {
+    const e = { teamFns: [
+      { name: "Anna", funktion: "100 SiPo" },
+      { name: "Dora", funktion: "200 Fahrer" },
+    ], team: ["Anna", "Dora"], sakra: "" };
+    const z = sakraZiele(e);
+    expect(z.anTeam).toBe(true);
+    expect(z.sakras).toEqual([]);
+    expect(z.ziele).toEqual(["Anna", "Dora"]);
+  });
+  it("dédoublonne un Sakra présent sur plusieurs jours/lignes", () => {
+    const e = { teamFns: [
+      { name: "Ben", funktion: "150 SA" },
+      { name: "Ben", funktion: "150 SA" },
+    ], team: ["Ben"], sakra: "Ben" };
+    expect(sakraZiele(e).ziele).toEqual(["Ben"]);
+  });
+  it("fallback rétrocompatible : teamFns absent mais sakra désigné connu", () => {
+    const z = sakraZiele({ sakra: "Ben", team: ["Anna", "Ben"] });
+    expect(z.anTeam).toBe(false);
+    expect(z.ziele).toEqual(["Ben"]);
+  });
+  it("entrée réelle de lnManagementListe (Kaiserslautern Mo) → Sakra Ben", () => {
+    const mo = lnManagementListe(mkWeek(), lnState, sd).find((e) => e.bi === 0 && e.d === 0);
+    const z = sakraZiele(mo);
+    expect(z.anTeam).toBe(false);
+    expect(z.ziele).toEqual(["Ben"]);
   });
 });
 

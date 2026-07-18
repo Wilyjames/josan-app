@@ -20,7 +20,7 @@ import { lnRepository } from "./repository.js";
 import { lnEintraege, lnBilanz, istSakra } from "./logic.js";
 import {
   lnManagementListe, arbeitsliste, pruefliste, mgmtBilanz, sakraQualitaet,
-  tankbelegDateien, grundLabel,
+  tankbelegDateien, grundLabel, sakraZiele,
   lnBaustellenboxen, boxenArbeitsliste, boxenBilanz, boxenImZeitraum,
 } from "./management.js";
 import { lnManagementRepository, logEreignis, TANKBELEG_ZUORDNUNG_QK } from "./managementRepository.js";
@@ -169,11 +169,13 @@ export function useLnManagement(data, week, wi, opts = {}) {
       }
     };
 
-    // --- Message ciblé au Sakro/Team du chantier ohne LN (Mitteilungen) ---
+    // --- Message ciblé aux SAKRA de la team du chantier ohne LN (Mitteilungen) ---
+    // Wortlaut §114 : on écrit à TOUS les Sakra de l'équipe ; à la GANZE TEAM
+    // seulement si l'équipe ne compte aucun Sakra (voir sakraZiele).
     const sendMitteilung = (e, text, topic = "ln") => {
       const { msgs: M, setMsgs: setM, akteur: who } = ref.current;
       if (!setM) return 0;
-      const ziele = e.sakra ? [e.sakra] : [...new Set(e.team)];
+      const { ziele } = sakraZiele(e);
       const now = new Date().toISOString();
       const add = [];
       ziele.forEach((n) => {
@@ -364,11 +366,13 @@ export function useLnManagement(data, week, wi, opts = {}) {
     };
 
     const sakraAnschreiben = async (e, text) => {
+      const { ziele, sakras, anTeam } = sakraZiele(e);
       const n = sendMitteilung(e, text);
       if (!n) { toast && toast(tt("Kein Mitarbeiter gefunden"), "warn"); return 0; }
-      await logEreignis({ aktion: "sakra_angeschrieben", akteur: ref.current.akteur, ref: e.key, details: { baustelle: e.title, sakra: e.sakra || null } });
+      await logEreignis({ aktion: "sakra_angeschrieben", akteur: ref.current.akteur, ref: e.key,
+        details: { baustelle: e.title, sakra: sakras.join(", ") || null, anTeam, empfaenger: ziele } });
       verlaufQ.refetch();
-      toast && toast(`${tt("Nachricht gesendet an")} ${e.sakra || (n + " " + tt("Teammitglieder"))}`);
+      toast && toast(`${tt("Nachricht gesendet an")} ${anTeam ? `${tt("ganze Team (kein Sakra)")}: ${ziele.join(", ")}` : `Sakra: ${ziele.join(", ")}`}`);
       return n;
     };
 

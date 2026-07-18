@@ -19,7 +19,7 @@ import { getFile, downloadDataUrl } from "../../../lib/files.js";
 import { LN_STATUS_META, quelleMeta } from "../logic.js";
 import {
   ABLEHNUNG_GRUENDE, reZuordnungZiele, telHref, mailHref, verlaufMeta, grundLabel,
-  wochenTage, boxenImZeitraum, kaestenDerWoche, tankbelegeProKasten,
+  wochenTage, boxenImZeitraum, kaestenDerWoche, tankbelegeProKasten, sakraZiele,
 } from "../management.js";
 import { useLnManagement } from "../hooks.js";
 import RechnungAbgleich from "./RechnungAbgleich.jsx";
@@ -177,6 +177,12 @@ export default function LnManagementView(props) {
     const meta = LN_STATUS_META[e.lnStatus] || LN_STATUS_META.angefordert;
     const chip = CHIP[e.lnStatus] || "amber";
     const ziele = zuordZiel === e.key ? reZuordnungZiele(week, e, lnState, data.stammdaten) : [];
+    // Destinataire(s) de « écrire au Sakra » (Wortlaut §114 : les Sakra de la
+    // team ; la ganze Team seulement si aucun Sakra).
+    const zz = sakraZiele(e);
+    const empfLabel = zz.anTeam
+      ? `${tt("an ganze Team (kein Sakra)")}: ${zz.ziele.join(", ") || "—"}`
+      : `${tt("an Sakra")}: ${zz.ziele.join(", ")}`;
     return (
       <div key={e.key} className="ln-card">
         <div className="ln-card-h">
@@ -235,7 +241,7 @@ export default function LnManagementView(props) {
             <button className="linkbtn del" onClick={() => mgmt.dateiLoeschen(e)}>🗑 {tt("Datei löschen")}</button>
           </>}
           {e.needsLn && e.lnStatus !== "eingereicht" && <>
-            <button className="btn-mini" onClick={() => schreibenStart(e)}>📨 {e.sakra ? tt("Sakra anschreiben") : tt("Team anschreiben")}</button>
+            <button className="btn-mini" title={empfLabel} onClick={() => schreibenStart(e)}>📨 {zz.anTeam ? tt("Team anschreiben") : tt("Sakra anschreiben")}</button>
             <button className="linkbtn" style={{ color: C.green }} onClick={() => mgmt.alsErhalten(e)}>📱 {tt("per WhatsApp erhalten ✓")}</button>
           </>}
           {e.needsRe &&
@@ -277,7 +283,7 @@ export default function LnManagementView(props) {
         {/* Panneau : Sakra anschreiben */}
         {schreibZiel === e.key &&
           <div className="ln-panel">
-            <div className="ln-panel-t">📨 {e.sakra ? `${tt("Nachricht an")} ${e.sakra}` : tt("Nachricht an das Team")}</div>
+            <div className="ln-panel-t">📨 {tt("Nachricht")} {empfLabel}</div>
             <textarea className="inp" rows={2} placeholder={tt("Standard: „LN fehlt — bitte hochladen.“ · oder eigenen Text")}
               value={schreibTxt} onChange={(ev) => setSchreibTxt(ev.target.value)} />
             <div className="rowbtns">
