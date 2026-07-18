@@ -13,7 +13,7 @@ import {
 import { sKey, wKey, schnappschuss, fingerprint, wochenStatus } from "../logic.js";
 import {
   unbestaetigteZeilen, stufeFuer, neueRueckmeldung, gedeckteEinsaetze,
-  konflikteFuer, wendeRueckAn, vorZeit, BESTAETIGUNG_FRIST_H,
+  wendeRueckAn, vorZeit, BESTAETIGUNG_FRIST_H,
 } from "../rueck.js";
 
 const mkPers = () => ({ perDay: Array(7).fill(null).map(() => ({ funktion: "", gemeldet: "", abgerechnet: "", auto: "" })) });
@@ -113,43 +113,29 @@ describe("unbestaetigteZeilen — qui doit encore répondre", () => {
 });
 
 // ------------------------------------------------------------
-//  Règle de priorité (logique pure)
+//  Last-write-wins (logique pure) — Wortlaut 18.07 : la dernière décision
+//  gagne (ts = empfangen_am du retour) ; le MA peut toujours re-changer.
 // ------------------------------------------------------------
-describe("konflikteFuer — la décision app la plus récente garde priorité", () => {
-  const rueck = { antwort: "bestaetigt", empfangen_am: "2026-07-16T08:00:00Z" };
-
-  it("décision définitive PLUS RÉCENTE et contradictoire → conflit", () => {
-    const kf = konflikteFuer(rueck,
-      { "b0:t0:p0": { st: "abgelehnt", ts: "2026-07-16T10:00:00Z", quelle: "app" } }, ["b0:t0:p0"]);
-    expect(kf).toHaveLength(1);
-    expect(kf[0]).toMatchObject({ schichtKey: "b0:t0:p0", appStatus: "abgelehnt" });
-  });
-
-  it("décision app PLUS ANCIENNE que la réception → pas de conflit (le retour s'applique)", () => {
-    const kf = konflikteFuer(rueck,
-      { "b0:t0:p0": { st: "abgelehnt", ts: "2026-07-16T06:00:00Z", quelle: "app" } }, ["b0:t0:p0"]);
-    expect(kf).toHaveLength(0);
-  });
-
-  it("pendeln plus récent n'est PAS une décision ; même statut n'est PAS un conflit", () => {
-    expect(konflikteFuer(rueck,
-      { a: { st: "pendeln", ts: "2026-07-16T10:00:00Z" } }, ["a"])).toHaveLength(0);
-    expect(konflikteFuer(rueck,
-      { a: { st: "bestaetigt", ts: "2026-07-16T10:00:00Z" } }, ["a"])).toHaveLength(0);
-  });
-});
-
-describe("wendeRueckAn — application hors conflits, quelle:'whatsapp'", () => {
-  it("applique bestätigt à la version courante (fingerprint) et saute les conflits", () => {
+describe("wendeRueckAn — last-write-wins (ts = empfangen_am), quelle:'whatsapp'", () => {
+  it("applique bestätigt (fingerprint version courante) ; SAUTE une décision app STRICTEMENT plus récente", () => {
     const rueck = { antwort: "bestaetigt", empfangen_am: "2026-07-16T08:00:00Z" };
     const snap = { d: "2026-07-13", u: "07:00-19:00", b: "Kaiserslautern Hbf", t: "Gleis 1" };
     const basis = { k2: { st: "abgelehnt", ts: "2026-07-16T10:00:00Z", quelle: "app" } };
-    const { schichten, angewendet, konflikte } = wendeRueckAn(basis, rueck,
-      [{ schichtKey: "k1", snap }, { schichtKey: "k2", snap }], new Date("2026-07-16T11:00:00Z"));
+    const { schichten, angewendet, uebersprungen } = wendeRueckAn(basis, rueck,
+      [{ schichtKey: "k1", snap }, { schichtKey: "k2", snap }]);
     expect(angewendet).toEqual(["k1"]);
-    expect(konflikte).toHaveLength(1);
-    expect(schichten.k1).toMatchObject({ st: "bestaetigt", quelle: "whatsapp", v: fingerprint(snap) });
-    expect(schichten.k2.st).toBe("abgelehnt"); // la décision app plus récente reste
+    expect(uebersprungen).toEqual(["k2"]);
+    expect(schichten.k1).toMatchObject({ st: "bestaetigt", quelle: "whatsapp", v: fingerprint(snap), ts: "2026-07-16T08:00:00Z" });
+    expect(schichten.k2.st).toBe("abgelehnt"); // décision app plus récente reste (LWW)
+  });
+
+  it("écrase une décision app PLUS ANCIENNE (retour WhatsApp plus récent gagne)", () => {
+    const rueck = { antwort: "bestaetigt", empfangen_am: "2026-07-16T12:00:00Z" };
+    const basis = { k1: { st: "abgelehnt", ts: "2026-07-16T06:00:00Z", quelle: "app" } };
+    const { schichten, angewendet, uebersprungen } = wendeRueckAn(basis, rueck, [{ schichtKey: "k1", snap: null }]);
+    expect(angewendet).toEqual(["k1"]);
+    expect(uebersprungen).toEqual([]);
+    expect(schichten.k1).toMatchObject({ st: "bestaetigt", quelle: "whatsapp", ts: "2026-07-16T12:00:00Z" });
   });
 
   it("abgelehnt porte le motif du retour", () => {
@@ -176,7 +162,7 @@ describe("rueckRepository — file de validation Einsatzleiter", () => {
     // validation → statuts appliqués, retour horodaté
     const res = await rueckRepository.validieren({ id: r.id, week: w, entschiedenVon: "Einsatzleitung" });
     expect(res.angewendet).toHaveLength(2);
-    expect(res.konflikte).toHaveLength(0);
+    expect(res.uebersprungen).toHaveLength(0);
     map = await statusVon(w);
     for (const e of weekEinsaetze(w).filter((x) => x.name === "Franck Nami"))
       expect(map.get(e.id)).toMatchObject({ st: "bestaetigt", quelle: "whatsapp" });
@@ -187,7 +173,7 @@ describe("rueckRepository — file de validation Einsatzleiter", () => {
     expect(MEM[FAELLE_KEY] || []).toHaveLength(0); // aucun conflit → aucun fall
   });
 
-  it("conflit : refus app plus récent que la réception → NON écrasé + planungs_fall documenté", async () => {
+  it("LWW : refus app plus récent que la réception → retour WhatsApp NON appliqué (app gagne), aucun planungs_fall", async () => {
     const w = mkDemoWeek();
     const mesut = weekEinsaetze(w).find((e) => e.name === "Mesut Akbas");
     // retour WhatsApp « bestätigt » reçu il y a 4 h …
@@ -195,21 +181,33 @@ describe("rueckRepository — file de validation Einsatzleiter", () => {
       schichtKey: sKey(mesut), antwort: "bestaetigt", erfasstVon: "Einsatzplanung",
       empfangenAm: new Date(Date.now() - 4 * 3600000).toISOString() });
     await rueckRepository.erfassen(r);
-    // … mais le MA a REFUSÉ dans l'app entre-temps (décision plus récente)
+    // … mais le MA a REFUSÉ dans l'app entre-temps (décision plus récente → gagne)
     await bestaetigungRepository.antwort({ tag: w.tag, name: "Mesut Akbas", schichtKey: sKey(mesut),
       status: "abgelehnt", grund: "krank", snap: schnappschuss(mesut, w.monday) });
     const res = await rueckRepository.validieren({ id: r.id, week: w, entschiedenVon: "Einsatzleitung" });
     expect(res.angewendet).toHaveLength(0);
-    expect(res.konflikte).toHaveLength(1);
-    // la décision app reste, le conflit est documenté et visible
+    expect(res.uebersprungen).toHaveLength(1);
+    // la décision app (plus récente) reste ; PLUS de planungs_fall décisionnel
     const map = await statusVon(w);
     expect(map.get(mesut.id)).toMatchObject({ st: "abgelehnt", grund: "krank" });
-    expect(MEM[FAELLE_KEY]).toHaveLength(1);
-    expect(MEM[FAELLE_KEY][0]).toMatchObject({ name: "Mesut Akbas", status: "offen", quelle: "whatsapp_rueckmeldung" });
-    expect(MEM[FAELLE_KEY][0].beschreibung).toContain("Vorrang");
-    // clôture du fall (enum P1 : offen/entschieden)
-    await rueckRepository.fallErledigt(MEM[FAELLE_KEY][0].id, "Einsatzleitung");
-    expect(MEM[FAELLE_KEY][0].status).toBe("entschieden");
+    expect(MEM[FAELLE_KEY] || []).toHaveLength(0);
+  });
+
+  it("LWW inverse : retour WhatsApp plus récent que la décision app → écrase (WhatsApp gagne)", async () => {
+    const w = mkDemoWeek();
+    const mesut = weekEinsaetze(w).find((e) => e.name === "Mesut Akbas");
+    // le MA a refusé dans l'app il y a 4 h …
+    await bestaetigungRepository.antwort({ tag: w.tag, name: "Mesut Akbas", schichtKey: sKey(mesut),
+      status: "abgelehnt", grund: "krank", snap: schnappschuss(mesut, w.monday) });
+    // … puis a re-confirmé par WhatsApp MAINTENANT (empfangen_am récent)
+    const r = neueRueckmeldung({ tag: w.tag, name: "Mesut Akbas", umfang: "schicht",
+      schichtKey: sKey(mesut), antwort: "bestaetigt", erfasstVon: "Einsatzplanung",
+      empfangenAm: new Date(Date.now() + 1000).toISOString() });
+    await rueckRepository.erfassen(r);
+    const res = await rueckRepository.validieren({ id: r.id, week: w, entschiedenVon: "Einsatzleitung" });
+    expect(res.angewendet).toHaveLength(1);
+    const map = await statusVon(w);
+    expect(map.get(mesut.id)).toMatchObject({ st: "bestaetigt", quelle: "whatsapp" });
   });
 
   it("verwerfen rejette sans rien appliquer (horodaté)", async () => {
@@ -269,14 +267,15 @@ describe("seed démo — banc de recette Einsatzleiter", () => {
     // Teddy : pendeln app (vor 3 h) < réception WhatsApp (vor 1 h) → validable
     const teddy = rueck.find((r) => r.name === "Teddy Noumsi");
     const resT = await rueckRepository.validieren({ id: teddy.id, week: w, entschiedenVon: "EL" });
-    expect(resT.konflikte).toHaveLength(0);
+    expect(resT.uebersprungen).toHaveLength(0);
     expect(resT.angewendet.length).toBeGreaterThan(0);
-    // Mesut : refus app (vor 2 h) PLUS RÉCENT que la réception (vor 4 h) → conflit
+    // Mesut : refus app (vor 2 h) PLUS RÉCENT que la réception (vor 4 h) → LWW : WhatsApp
+    // sauté (l'app plus récente gagne), AUCUN planungs_fall décisionnel.
     const mesut = rueck.find((r) => r.name === "Mesut Akbas");
     const resM = await rueckRepository.validieren({ id: mesut.id, week: w, entschiedenVon: "EL" });
     expect(resM.angewendet).toHaveLength(0);
-    expect(resM.konflikte).toHaveLength(1);
-    expect((await rueckRepository.uebersicht(w.tag)).faelle).toHaveLength(1);
+    expect(resM.uebersprungen).toHaveLength(1);
+    expect((await rueckRepository.uebersicht(w.tag)).faelle).toHaveLength(0);
   });
 
   it("le seed réinitialise relances et fälle (recette reproductible)", async () => {

@@ -70,7 +70,9 @@ export function statusFuer(e, monday, legacyVal, eintrag) {
   const legacy = leseLegacyConf(legacyVal);
   let E = eintrag || null;
   if (!E) E = legacy;
-  else if (legacy && E.st !== "bestaetigt" && String(legacy.ts) > String(E.ts || "")) E = legacy;
+  // Last-write-wins SYMÉTRIQUE (Wortlaut 18.07 : la dernière décision gagne,
+  // quelle que soit la source) : l'entrée à l'horodatage le plus récent fait foi.
+  else if (legacy && String(legacy.ts || "") > String(E.ts || "")) E = legacy;
   if (!E) return { st: "offen", ts: null };
 
   if (E.st === "bestaetigt") {

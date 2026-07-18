@@ -19,7 +19,7 @@ import { maByName } from "../../../lib/lohn.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { weekEinsaetze } from "../../../lib/woche.js";
 import { sKey, wKey, wochenStatus, legacyProjektion } from "../logic.js";
-import { neueRueckmeldung, gedeckteEinsaetze, vorZeit } from "../rueck.js";
+import { neueRueckmeldung, vorZeit } from "../rueck.js";
 import { bestaetigungRepository, rueckRepository } from "../repository.js";
 import { useUnbestaetigt } from "../hooks.js";
 
@@ -98,9 +98,9 @@ export default function UnbestaetigtBoard({ week, data, drole, waState, conf, se
       const res = await rueckRepository.validieren({ id: r.id, week, entschiedenVon: wer });
       if (res) {
         await projiziere(r.name);
+        const ueber = (res.uebersprungen || []).length;
         toast(`${res.angewendet.length} ${tt("Schichten übernommen")}` +
-          (res.konflikte.length ? ` · ${res.konflikte.length} ${tt("Konflikt → Planungs-Fall")}` : ""),
-          res.konflikte.length ? "warn" : undefined);
+          (ueber ? ` · ${ueber} ${tt("übersprungen (neuere Entscheidung gilt)")}` : ""));
       }
       ub.refresh();
     } finally { setBusy(false); }
@@ -114,14 +114,6 @@ export default function UnbestaetigtBoard({ week, data, drole, waState, conf, se
       ub.refresh();
     } finally { setBusy(false); }
   };
-
-  // Aperçu de conflit AVANT validation : décision définitive plus récente
-  // que la réception du retour et contradictoire → l'app gardera priorité.
-  const konfliktVorschau = (r) => gedeckteEinsaetze(week, r).filter((e) => {
-    const s = ub.statusMap.get(e.id);
-    return s && ["bestaetigt", "abgelehnt"].includes(s.st) && s.st !== r.antwort &&
-      String(s.ts || "") > String(r.empfangen_am || "");
-  });
 
   const chip = (n, cls, lbl) => n > 0 && <span className={"ub-chip " + cls}>{n} {tt(lbl)}</span>;
   const entschiedene = ub.rueck.filter((r) => r.st !== "offen")
@@ -193,7 +185,6 @@ export default function UnbestaetigtBoard({ week, data, drole, waState, conf, se
       <div className="sec-h"><span className="sec-n">✓</span>
         <span className="sec-t">{tt("WHATSAPP-RÜCKMELDUNGEN — VALIDIERUNG EINSATZLEITUNG")} ({ub.offeneRueck.length})</span></div>
       {ub.offeneRueck.length ? ub.offeneRueck.map((r) => {
-        const kf = konfliktVorschau(r);
         const einsatz = r.umfang === "schicht"
           ? weekEinsaetze(week).find((e) => e.name === r.name && sKey(e) === r.schichtKey)
           : null;
@@ -204,8 +195,6 @@ export default function UnbestaetigtBoard({ week, data, drole, waState, conf, se
                 {r.antwort === "bestaetigt" ? "✓ " + tt("bestätigt") : "✕ " + tt("abgelehnt")}</span>
               {r.grund && <span className="bst-grund"> „{r.grund}“</span>}</div>
             <div className="ub-meta">📩 {tt("empfangen")} {vorZeit(r.empfangen_am)} · {tt("erfasst von")} {r.erfasst_von || "—"} ({new Date(r.erfasst_am).toLocaleString("de-DE", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })})</div>
-            {kf.length > 0 && <div className="ub-konflikt">⚠ {tt("Konflikt — neuere App-Entscheidung hat Vorrang")}:{" "}
-              {kf.map((e) => schichtLabel(e)).join(" · ")} → {tt("wird als Planungs-Fall dokumentiert")}</div>}
           </div>
           {darf && <div className="ub-btns no-print">
             <button className="bst-ok" disabled={busy} onClick={() => validiere(r)}>✓ {tt("Validieren & übernehmen")}</button>
@@ -219,7 +208,7 @@ export default function UnbestaetigtBoard({ week, data, drole, waState, conf, se
           {r.st === "validiert" ? "✓" : "✕"} {r.name} · {r.umfang === "woche" ? tt("Ganze Woche") : tt("Schicht")} {r.antwort === "bestaetigt" ? tt("bestätigt") : tt("abgelehnt")}
           {" — "}{r.st === "validiert" ? tt("validiert") : tt("verworfen")} · {r.entschieden_von || "—"} ·{" "}
           {new Date(r.entschieden_am).toLocaleString("de-DE", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}
-          {(r.konflikte || []).length > 0 && ` · ⚠ ${r.konflikte.length}`}</span>))}
+          {(r.uebersprungen || []).length > 0 && ` · ${(r.uebersprungen).length} ${tt("übersprungen")}`}</span>))}
       </div>}
     </section>
 
@@ -236,6 +225,6 @@ export default function UnbestaetigtBoard({ week, data, drole, waState, conf, se
       </div>)) : <div className="hint">{tt("Keine offenen Planungs-Fälle.")}{erledigteFaelle > 0 && ` (${erledigteFaelle} ${tt("entschieden")})`}</div>}
     </section>
 
-    <div className="hint">{tt("Ablauf: Der Einsatzplaner erfasst die WhatsApp-Antwort — die Einsatzleitung prüft und validiert, erst dann wird der Plan aktualisiert. Bei Widerspruch behält die neuere App-Entscheidung Vorrang und der Fall wird dokumentiert.")}</div>
+    <div className="hint">{tt("Ablauf: Der Einsatzplaner erfasst die WhatsApp-Antwort und validiert sie — sie zählt dann wie eine App-Bestätigung. Es gilt immer die ZULETZT getroffene Entscheidung (WhatsApp oder App); der Mitarbeiter kann jederzeit erneut ändern.")}</div>
   </div>);
 }

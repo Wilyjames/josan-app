@@ -8,10 +8,15 @@
 //      ancienneté de la demande (state:wa = envoi du plan), deadline
 //      (24 h config), stufe de relance escaladante (1→2→3 Teamleiter).
 //   2. Retour WhatsApp erfasst par l'Einsatzplaner → file de validation
-//      Einsatzleiter. Règle de priorité : la décision APP la plus
-//      récente garde priorité — un eintrag définitif (bestätigt/
-//      abgelehnt) plus récent que la RÉCEPTION du retour WhatsApp et
-//      contradictoire n'est pas écrasé → planungs_fall documenté.
+//      Einsatzleiter. Règle (Wortlaut 18.07) : LAST-WRITE-WINS par
+//      horodatage — « si l'Einsatzplaner dit qu'il a bestätigt via
+//      WhatsApp ça écrase toute décision antérieure ; s'il dit ensuite
+//      via l'app ça écrase ; et le Mitarbeiter peut TOUJOURS revenir
+//      dessus ». L'horodatage effectif d'un retour WhatsApp = empfangen_am
+//      (l'instant où le MA l'a réellement dite). On n'écrase que si ce
+//      retour est ≥ récent que la décision déjà enregistrée (une décision
+//      app strictement plus récente reste gagnante). AUCUN blocage, aucun
+//      planungs_fall décisionnel.
 // ============================================================
 import { weekEinsaetze } from "../../lib/woche.js";
 import { sKey, wKey, fingerprint } from "./logic.js";
@@ -97,43 +102,27 @@ export const gedeckteEinsaetze = (week, rueck) =>
   weekEinsaetze(week).filter((e) => e.wirk.zaehlt && e.name === rueck.name &&
     (rueck.umfang === "woche" || sKey(e) === rueck.schichtKey));
 
-/** Conflits : décision définitive (bestätigt/abgelehnt) plus récente que la
- *  réception du retour ET contradictoire → l'app garde priorité. Un pendeln
- *  n'est pas une décision ; une décision identique n'est pas un conflit. */
-export function konflikteFuer(rueck, schichten, schichtKeys) {
-  const out = [];
-  for (const k of schichtKeys || []) {
-    const alt = (schichten || {})[k];
-    if (alt && ["bestaetigt", "abgelehnt"].includes(alt.st) && alt.st !== rueck.antwort
-      && String(alt.ts || "") > String(rueck.empfangen_am || ""))
-      out.push({ schichtKey: k, appStatus: alt.st, appTs: alt.ts, appQuelle: alt.quelle || "app" });
-  }
-  return out;
-}
-
-/** Applique le retour validé sur les entrées tri-état — hors conflits.
+/** Applique le retour validé sur les entrées tri-état — LAST-WRITE-WINS.
+ *  L'horodatage effectif du retour = rueck.empfangen_am (moment où le MA a
+ *  décidé). On n'écrase une entrée existante que si elle n'est PAS strictement
+ *  plus récente (→ une décision app postérieure reste gagnante ; le MA peut
+ *  toujours re-changer ensuite, sa nouvelle décision étant encore plus récente).
  *  anwendungen = [{schichtKey, snap}] à la version COURANTE du plan
  *  (règle verte : un bestätigt WhatsApp vaut aussi à la version courante). */
-export function wendeRueckAn(schichten, rueck, anwendungen, jetzt = new Date()) {
-  const konflikte = konflikteFuer(rueck, schichten, (anwendungen || []).map((a) => a.schichtKey));
-  const gesperrt = new Set(konflikte.map((x) => x.schichtKey));
-  const ts = jetzt.toISOString();
+export function wendeRueckAn(schichten, rueck, anwendungen) {
+  const ts = rueck.empfangen_am || new Date().toISOString();
   const neu = { ...schichten };
   const angewendet = [];
+  const uebersprungen = [];
   for (const a of anwendungen || []) {
-    if (gesperrt.has(a.schichtKey)) continue;
+    const alt = neu[a.schichtKey];
+    // LWW : ne pas écraser une décision déjà enregistrée STRICTEMENT plus récente.
+    if (alt && String(alt.ts || "") > String(ts)) { uebersprungen.push(a.schichtKey); continue; }
     const eintrag = { st: rueck.antwort, ts, quelle: "whatsapp" };
     if (rueck.antwort === "bestaetigt") { eintrag.v = fingerprint(a.snap); eintrag.snap = a.snap; }
     if (rueck.antwort === "abgelehnt" && rueck.grund) eintrag.grund = rueck.grund;
     neu[a.schichtKey] = eintrag;
     angewendet.push(a.schichtKey);
   }
-  return { schichten: neu, angewendet, konflikte };
+  return { schichten: neu, angewendet, uebersprungen };
 }
-
-/** Beschreibung du planungs_fall (réutilise la table P1 côté tables ;
- *  miroir KV en attendant le mapping des ids en P3). */
-export const fallText = (rueck, k) =>
-  `WhatsApp-Rückmeldung „${rueck.antwort}" (empfangen ${rueck.empfangen_am}) widerspricht ` +
-  `neuerer App-Entscheidung „${k.appStatus}" (${k.appTs}) — ${rueck.name}, ${rueck.tag}, ` +
-  `Schicht ${k.schichtKey}. Die App-Entscheidung behält Vorrang.`;

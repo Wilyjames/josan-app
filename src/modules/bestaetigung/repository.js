@@ -26,7 +26,7 @@ import { weekEinsaetze } from "../../lib/woche.js";
 import { queryClient } from "../../data/queryClient.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { fingerprint, schnappschuss, sKey, wKey, leseLegacyConf, wochenStatus } from "./logic.js";
-import { wendeRueckAn, gedeckteEinsaetze, fallText } from "./rueck.js";
+import { wendeRueckAn, gedeckteEinsaetze } from "./rueck.js";
 import { abwesenheitsKonflikte, abwesenheitFallText, abwesenheitPendelnGrund, abwesenheitNotif } from "./absenz.js";
 
 /** Notification best-effort (miroir des benachrichtige_* serveur) — un échec
@@ -228,8 +228,10 @@ export const rueckRepository = {
   },
 
   /** Validation Einsatzleiter : applique le statut (quelle:'whatsapp') sur les
-   *  Schichten couvertes — SAUF conflit (décision app définitive plus récente,
-   *  qui garde priorité) → chaque conflit devient un planungs_fall documenté. */
+   *  Schichten couvertes en LAST-WRITE-WINS (Wortlaut 18.07 : la dernière
+   *  décision gagne, quelle que soit la source ; le MA peut toujours re-changer).
+   *  Plus de blocage ni de planungs_fall décisionnel : une décision app
+   *  strictement plus récente reste simplement gagnante (uebersprungen). */
   async validieren({ id, week, entschiedenVon }) {
     const all = await sGet(RUECK_KEY, []);
     const rueck = (all || []).find((r) => r.id === id && r.st === "offen");
@@ -244,33 +246,15 @@ export const rueckRepository = {
       .map((e) => ({ schichtKey: sKey(e), snap: schnappschuss(e, week.monday) }));
     const basis = materialisiereLegacy({ ...alt.schichten }, conf[k], alle);
     const jetzt = new Date();
-    const { schichten, angewendet, konflikte } = wendeRueckAn(basis, rueck, anwendungen, jetzt);
+    const { schichten, angewendet, uebersprungen } = wendeRueckAn(basis, rueck, anwendungen);
     if (angewendet.length)
       await sSet(CONF2_KEY, { ...conf2, [k]: { ...alt, ts: jetzt.toISOString(), schichten } });
     // décision horodatée / tracée sur le retour
     const ts = jetzt.toISOString();
     await sSet(RUECK_KEY, (all || []).map((r) => r.id === id
-      ? { ...r, st: "validiert", entschieden_von: entschiedenVon || "", entschieden_am: ts, angewendet, konflikte }
+      ? { ...r, st: "validiert", entschieden_von: entschiedenVon || "", entschieden_am: ts, angewendet, uebersprungen }
       : r));
-    // conflits → planungs_fall documenté (miroir KV + best-effort table P1)
-    let faelle = [];
-    if (konflikte.length) {
-      const bestand = await sGet(FAELLE_KEY, []);
-      faelle = konflikte.map((kf) => ({
-        id: uid(), tag: rueck.tag, name: rueck.name, schichtKey: kf.schichtKey,
-        beschreibung: fallText(rueck, kf), status: "offen",
-        quelle: "whatsapp_rueckmeldung", rueck_id: rueck.id, created_at: ts,
-      }));
-      await sSet(FAELLE_KEY, [...(bestand || []), ...faelle]);
-      if (bestaetigungBackend() === "tables") {
-        try {
-          const supabase = await sb();
-          await supabase.from("planungs_faelle")
-            .insert(faelle.map((f) => ({ beschreibung: f.beschreibung, status: "offen" })));
-        } catch (e) { console.error("[rueck] planungs_faelle", e); }
-      }
-    }
-    return { rueck: { ...rueck, st: "validiert", entschieden_am: ts }, angewendet, konflikte, faelle };
+    return { rueck: { ...rueck, st: "validiert", entschieden_am: ts }, angewendet, uebersprungen };
   },
 
   /** Refus Einsatzleiter : le retour est rejeté, rien n'est appliqué (tracé). */
