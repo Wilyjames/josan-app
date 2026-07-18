@@ -18,9 +18,22 @@ export const css=`
 *{box-sizing:border-box}body{margin:0}button{cursor:pointer;font-family:inherit}a{font-family:inherit;text-decoration:none}
 .app-bg{min-height:100vh;background:${C.paper};font-family:'Inter',system-ui,-apple-system,sans-serif;color:${C.ink};
  background-image:radial-gradient(1100px 480px at 85% -8%,rgba(194,154,75,.06),transparent 60%),radial-gradient(900px 420px at -8% 2%,rgba(47,115,119,.05),transparent 55%)}
-.boot{min-height:100vh;display:flex;align-items:center;justify-content:center;background:${C.paper};font-family:'Inter',system-ui,sans-serif}
-.boot-in{display:flex;gap:12px;align-items:center;color:${C.slate};font-weight:700}
-.boot-in .dot{width:10px;height:10px;border-radius:50%;background:${C.prim};animation:pulse 1s infinite alternate}
+/* Écran de chargement — premium (Wortlaut 18.07), cohérent avec #boot0. */
+.boot{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;font-family:'Inter',system-ui,sans-serif;
+  background:radial-gradient(1100px 560px at 50% -12%,#17253C 0%,#0C1826 56%,#070E17 100%)}
+.boot-c{display:flex;flex-direction:column;align-items:center;gap:18px;animation:bootin .6s ease}
+.boot-logo{height:66px;width:auto;animation:bootfloat 2.8s ease-in-out infinite;
+  filter:drop-shadow(0 12px 28px rgba(0,0,0,.6)) drop-shadow(0 0 22px rgba(194,154,75,.3))}
+.boot-mark{display:flex;flex-direction:column;align-items:center;gap:4px}
+.boot-mark b{color:#EFE6CE;font-weight:900;font-size:22px;letter-spacing:8px}
+.boot-mark i{color:${C.prim};font-style:normal;font-weight:800;font-size:11px;letter-spacing:9px}
+.boot-bar{width:158px;height:3px;border-radius:3px;background:rgba(194,154,75,.16);overflow:hidden}
+.boot-bar span{display:block;height:100%;width:42%;border-radius:3px;
+  background:linear-gradient(90deg,transparent,${C.prim},#EAD9AE,transparent);animation:bootslide 1.25s ease-in-out infinite}
+.boot-sub{font-size:12px;letter-spacing:2.5px;color:#6E7C8E;text-transform:uppercase}
+@keyframes bootin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes bootfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes bootslide{0%{transform:translateX(-170%)}100%{transform:translateX(430%)}}
 @keyframes pulse{to{transform:scale(1.5);opacity:.5}}
 ::-webkit-scrollbar{height:10px;width:10px}::-webkit-scrollbar-thumb{background:#C9D1DA;border-radius:6px}
 input,select,textarea{font-family:inherit}
@@ -557,8 +570,10 @@ td.r,th.r{white-space:nowrap}
 }
 
 /* ===== V8 ===== */
-.logo-chip{background:#fff;border-radius:10px;padding:4px 9px;display:inline-flex;align-items:center;box-shadow:0 1px 5px rgba(6,20,38,.28)}
-.logo-chip img{display:block}
+/* Logo doré (LOGO_GOLD, comme l'écran de connexion) posé sur le fond navy —
+   écriture + dessin en or ; pas de pastille crème (Wortlaut 18.07). */
+.logo-chip{background:transparent;border-radius:10px;padding:0;display:inline-flex;align-items:center}
+.logo-chip img{display:block;filter:drop-shadow(0 3px 8px rgba(0,0,0,.55)) drop-shadow(0 1px 2px rgba(0,0,0,.4))}
 .av-img{border-radius:13px;object-fit:cover;display:block;background:#fff}
 .q-chip{display:inline-block;background:rgba(255,255,255,.14);color:#fff;font-weight:800;font-size:12px;padding:6px 14px;border-radius:999px;margin:12px 0 4px;letter-spacing:.4px}
 .q-mini{font-size:9.5px;font-weight:800;letter-spacing:1px;color:${C.sky};padding:2px 18px 10px}
@@ -2234,17 +2249,20 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .side-brand{gap:13px;padding:16px 14px 16px;border-bottom:1px solid transparent;position:relative;align-items:center}
 .side-brand:after{content:"";position:absolute;left:14px;right:14px;bottom:0;height:1px;
   background:linear-gradient(90deg,transparent,rgba(194,154,75,.7),rgba(194,154,75,.25),transparent)}
-/* Emblème logo : chip crème dégradé + double filet doré → logo plein & net */
-.side-brand .logo-chip{background:linear-gradient(158deg,#ffffff 0%,#f7efda 78%,#efe2c2 100%);
-  border-radius:14px;padding:7px 12px;box-shadow:0 8px 20px -9px rgba(6,20,38,.65),
-  inset 0 0 0 1px rgba(194,154,75,.55),inset 0 0 0 3px rgba(255,255,255,.6);position:relative}
-.side-brand .logo-chip:before{content:"";position:absolute;inset:3px;border-radius:10px;
-  box-shadow:inset 0 0 0 1px rgba(194,154,75,.35);pointer-events:none}
-.side-brand .logo-chip img{display:block;filter:drop-shadow(0 1px 1px rgba(6,20,38,.18)) saturate(1.05)}
+/* Logo doré (LOGO_GOLD) posé sur le navy, comme l'écran de connexion — écriture
+   + dessin en or, pas de pastille crème (Wortlaut 18.07). Taille un peu plus
+   grande + halo doré discret pour le mettre en valeur. */
+.side-brand .logo-chip{background:transparent;border-radius:0;padding:0;box-shadow:none;position:relative}
+.side-brand .logo-chip img{display:block;
+  filter:drop-shadow(0 4px 10px rgba(0,0,0,.5)) drop-shadow(0 0 10px rgba(194,154,75,.25))}
 /* Wordmark raffiné : JOSAN (dégradé clair) + Cockpit (or, espacé) */
-.side-wordmark b,.side-brand b{font-size:17px;font-weight:900;letter-spacing:3px;line-height:1;
+.side-brand{min-width:0}
+.side-wordmark{min-width:0;white-space:nowrap;flex:0 1 auto}
+.side-wordmark b,.side-brand b{font-size:16px;font-weight:900;letter-spacing:2px;line-height:1;white-space:nowrap;
   background:linear-gradient(90deg,#ffffff,#EFE6CE);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.side-wordmark span,.side-brand span{color:${C.primSoft};font-size:9.5px;font-weight:800;letter-spacing:3.5px;text-transform:uppercase;margin-top:3px}
+.side-wordmark span,.side-brand span{color:${C.primSoft};font-size:9px;font-weight:800;letter-spacing:2.6px;text-transform:uppercase;margin-top:4px;white-space:nowrap}
+/* La marque ne pousse jamais le bouton ✕ hors écran (mobile) */
+.side-brand .logo-chip{flex:0 0 auto}
 .side-nav{scrollbar-color:rgba(194,154,75,.42) transparent}
 .side-nav::-webkit-scrollbar{width:6px}
 .side-nav::-webkit-scrollbar-thumb{background:rgba(194,154,75,.34);border-radius:6px}

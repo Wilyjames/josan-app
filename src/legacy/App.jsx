@@ -5,7 +5,7 @@
 import React from "react";
 import * as XLSX from "xlsx";
 import { C, css } from "../styles.js";
-import { LOGO } from "../lib/logo.js";
+import { LOGO_GOLD } from "../lib/logo.js";
 import { LANG, tt, ttFor, LANGS, setActiveLang } from "../i18n.js";
 import { supabase } from "../supabase.js";
 import { DAYS, DAYS_S, isoWeek, dateLabel, isoDay, weekTagFor, weekLabel, dayDate, revDate, today0, monthKey, monthLabel } from "../lib/dates.js";
@@ -349,7 +349,7 @@ function Avatar({id,name,size=44}){
     return()=>{on=false;};},[id]);
   return src?<img className="av-img" style={{width:size,height:size}} src={src} alt=""/>
     :<div className="av" style={{width:size,height:size,fontSize:Math.round(size*0.36)}}>{initials(name||"?")}</div>;}
-function LogoChip({h=26}){return<span className="logo-chip"><img src={LOGO} alt="Josan-Bahnbetrieb" style={{height:h}}/></span>;}
+function LogoChip({h=26}){return<span className="logo-chip"><img src={LOGO_GOLD} alt="Josan-Bahnbetrieb" style={{height:h}}/></span>;}
 
 // Salutation subtile à chaque connexion : petite pastille translucide en haut, qui s'efface.
 function WelcomeSplash({name,id,role,onDone}){
@@ -665,7 +665,13 @@ export default function App({account,onSignOut}={}){
     seedeDemoDiagnose(); // CORRECTION 3 : journal System-Health non vide (1 warning mémoire + 2 anomalies/Fehler)
     toast("Demo geladen — alle Rollen & Szenarien aktiv (Rollen-PINs 1111–7777, Master 2026)");};
 
-  if(!loaded)return<div className="boot"><style>{css}</style><div className="boot-in"><span className="dot"/>Josan Einsatzplanung lädt …</div></div>;
+  if(!loaded)return<div className="boot"><style>{css}</style>
+    <div className="boot-c">
+      <img className="boot-logo" src={LOGO_GOLD} alt="Josan Cockpit"/>
+      <div className="boot-mark"><b>JOSAN</b><i>COCKPIT</i></div>
+      <div className="boot-bar"><span/></div>
+      <div className="boot-sub">{tt("wird geladen")}</div>
+    </div></div>;
 
   const shared={data,wi,setWi,antraege,setAntraege,hinweise,setHinweise,conf,setConf,waState,setWaState,
     msgs,setMsgs,lohn,setLohn,fin,setFin,fuelwk,setFuelwk,lohnAb,setLohnAb,abschluss,setAbschluss,
@@ -943,7 +949,7 @@ function Dispo(props){
   const go=(v)=>{if(allow.includes(v))setView(v);};
   return(<div className="shell">
     <aside className={"side no-print"+(menuOpen?" open":"")}>
-      <div className="side-brand"><LogoChip h={30}/>
+      <div className="side-brand"><LogoChip h={44}/>
         <div className="side-wordmark"><b>JOSAN</b><span>Cockpit</span></div>
         <button className="side-close no-print" onClick={()=>setMenuOpen(false)} aria-label="Menü schließen">✕</button></div>
       <nav className="side-nav">
