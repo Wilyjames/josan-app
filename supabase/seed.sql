@@ -357,6 +357,22 @@ insert into public.role_permissions (rolle, permission) values
   ('administrator',      'dsgvo.export')
 on conflict do nothing;
 
+-- P6 — Chat par Schicht (§2.8, §7-P6). Le fil est réservé à ses PARTICIPANTS
+-- (l'équipe du Schicht). Exception documentée §3.3 : les fils de Schicht
+-- ARCHIVÉS sont lisibles par les rôles de supervision — c'est le dossier
+-- chantier (Baustellen-Postfach), qui résout la contradiction onglet Chat /
+-- dossier complet. Aucune écriture par ce biais (les fils archivés sont en
+-- lecture seule ; la RLS nachrichten_insert reste participants-only).
+insert into public.role_permissions (rolle, permission) values
+  ('administrator',      'chat.archiv.select'),
+  ('geschaeftsfuehrung', 'chat.archiv.select'),
+  ('teamleiter',         'chat.archiv.select'),
+  ('einsatzplaner',      'chat.archiv.select'),
+  ('einsatzleiter',      'chat.archiv.select'),
+  ('statistiker',        'chat.archiv.select'),
+  ('ln_manager',         'chat.archiv.select')
+on conflict do nothing;
+
 -- ---------------------------------------------------------------------------
 -- 2) plan_spalten_rechte — droits d'écriture colonne par colonne (§3.2.3).
 --    Standard : Einsatzplaner/-leiter (et direction) → tout, y compris le

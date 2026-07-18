@@ -1,0 +1,210 @@
+// ============================================================
+//  MA · Chat par SCHICHT (mobile-first) — PLAN-V2 §7-P6, Wortlaut §4.
+//
+//  Remplace le regroupement par KALENDERWOCHE (« ne fait pas sens ») par un
+//  regroupement par SCHICHT : l'onglet Chat liste les SCHICHTEN du Mitarbeiter ;
+//  chaque Schicht ouvre un chat de GROUPE avec l'équipe planifiée sur CE Schicht,
+//  et chaque coéquipier peut être écrit en PRIVÉ (« Nachricht »). Un Schicht
+//  clôturé (passé) est archivé → lecture seule.
+// ============================================================
+import { useState, useCallback, useEffect, useRef, useMemo } from "react";
+import { useMaSchichten, useKonversation, useSchichtUnread } from "../hooks.js";
+import { chatRepository } from "../repository.js";
+import { partnerAus } from "../logic.js";
+
+function Initialen({ name, size = 24 }) {
+  const ini = String(name || "?").trim().split(/\s+/).map((x) => x[0]).slice(0, 2).join("").toUpperCase();
+  return (
+    <span aria-hidden style={{
+      display: "inline-flex", alignItems: "center", justifyContent: "center",
+      width: size, height: size, borderRadius: "50%", background: "var(--c-line, #E3E7EC)",
+      color: "var(--c-ink, #1A2230)", fontSize: Math.round(size * 0.42), fontWeight: 700, flex: "0 0 auto",
+    }}>{ini || "?"}</span>
+  );
+}
+
+export default function MaChatSchichten({ data, name, me, tt = (s) => s }) {
+  const schichten = useMaSchichten(data, name);
+  const michId = (me && me.id) || null;
+  const konvIds = useMemo(() => schichten.map((s) => s.id), [schichten]);
+  const unread = useSchichtUnread(konvIds, michId);
+
+  // Vue active : la liste, ou un fil (groupe de Schicht / privé).
+  const [aktiv, setAktiv] = useState(null); // { art, konvId, schicht, partner?, archiviert }
+
+  const oeffneGruppe = useCallback((s) => {
+    setAktiv({ art: "gruppe", konvId: s.id, schicht: s, archiviert: s.archiviert });
+  }, []);
+  const oeffneDirekt = useCallback(async (s, partnerName) => {
+    const partner = partnerAus(data, partnerName);
+    const konvId = await chatRepository.direktOeffnen({
+      schichtId: s.id, michName: name, partnerName,
+      partnerProfilId: partner.id,
+    });
+    setAktiv({ art: "direkt", konvId, schicht: s, partner, archiviert: s.archiviert });
+  }, [data, name]);
+
+  if (aktiv) {
+    return (
+      <ChatFil
+        key={aktiv.konvId}
+        aktiv={aktiv}
+        name={name}
+        michId={michId}
+        tt={tt}
+        onZurueck={() => setAktiv(null)}
+        onDirekt={oeffneDirekt}
+      />
+    );
+  }
+
+  return (
+    <div className="chatwrap">
+      {schichten.length === 0 ? (
+        <div className="hint" style={{ marginTop: 12 }}>
+          {tt("Du bist derzeit auf keinem Schicht eingeplant — sobald du im Plan stehst, öffnet sich hier automatisch der Chat deines Schichts.")}
+        </div>
+      ) : (
+        <>
+          <div className="hint" style={{ marginBottom: 8 }}>
+            {tt("Ein Chat pro Schicht — mit genau den Kolleg:innen, die mit dir auf diesem Schicht geplant sind.")}
+          </div>
+          <div className="chat-schichtliste">
+            {schichten.map((s) => {
+              const u = unread[s.id] || 0;
+              return (
+                <button key={s.id} className="chat-schicht-karte" onClick={() => oeffneGruppe(s)}>
+                  <div className="csk-head">
+                    <span className="csk-bst">{s.baustelle}</span>
+                    {s.archiviert
+                      ? <span className="csk-tag archiv">{tt("archiviert")}</span>
+                      : <span className="csk-tag aktiv">{tt("aktiv")}</span>}
+                    {u > 0 && <span className="csk-badge">{u}</span>}
+                  </div>
+                  <div className="csk-meta">
+                    {s.wochentag}{s.datumISO ? " · " + revDatum(s.datumISO) : ""}{s.uhrzeit ? " · " + s.uhrzeit : ""}
+                  </div>
+                  <div className="csk-team">
+                    {s.teamOhneMich.length
+                      ? s.teamOhneMich.map((mmb) => (
+                          <span key={mmb.name} className="csk-pill"><Initialen name={mmb.name} size={20} />{mmb.name.split(" ")[0]}</span>
+                        ))
+                      : <span className="fns">{tt("Nur du auf diesem Schicht.")}</span>}
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
+// ------------------------------------------------------------
+//  Un fil ouvert (groupe de Schicht ou privé)
+// ------------------------------------------------------------
+function ChatFil({ aktiv, name, michId, tt, onZurueck, onDirekt }) {
+  const { schicht, art, partner, archiviert } = aktiv;
+  const konv = useKonversation(aktiv.konvId, michId, { michName: name });
+  const [txt, setTxt] = useState("");
+  const endRef = useRef(null);
+  const anzahl = konv.list.length;
+
+  // Marquer lu à l'ouverture / à l'arrivée de nouveaux messages.
+  useEffect(() => { chatRepository.alsGelesen(aktiv.konvId, michId); }, [aktiv.konvId, michId, anzahl]);
+  useEffect(() => { endRef.current?.scrollIntoView?.({ block: "end" }); }, [anzahl]);
+
+  const senden = async () => {
+    const t = txt.trim();
+    if (!t || archiviert) return;
+    await konv.senden({ text: t });
+    setTxt("");
+  };
+
+  const titel = art === "direkt"
+    ? (partner && partner.name) || tt("Privat")
+    : schicht.baustelle;
+  const untertitel = art === "direkt"
+    ? tt("Privatnachricht") + (schicht ? " · " + schicht.baustelle : "")
+    : `${schicht.wochentag}${schicht.datumISO ? " · " + revDatum(schicht.datumISO) : ""}${schicht.uhrzeit ? " · " + schicht.uhrzeit : ""}`;
+
+  return (
+    <div className="chatwrap">
+      <div className="chat-fil-head">
+        <button className="linkbtn" onClick={onZurueck}>‹ {tt("Zurück")}</button>
+        <div className="cfh-titel">
+          <b>{titel}</b>
+          <span className="fns">{untertitel}</span>
+        </div>
+        {archiviert && <span className="csk-tag archiv">{tt("archiviert")}</span>}
+      </div>
+
+      {/* Équipe du Schicht — chaque coéquipier peut être écrit en PRIVÉ (§4). */}
+      {art === "gruppe" && (
+        <div className="team-strip chat-team-strip">
+          {schicht.teamOhneMich.length
+            ? schicht.teamOhneMich.map((mmb) => (
+                <button key={mmb.name} className="team-pill chat-team-pill" title={tt("Privat schreiben")}
+                  onClick={() => onDirekt(schicht, mmb.name)}>
+                  <Initialen name={mmb.name} size={22} /><em>{mmb.name.split(" ")[0]}</em>
+                  <span className="ctp-msg">✉</span>
+                </button>
+              ))
+            : <span className="fns">{tt("Diese Schicht bist nur du eingeplant.")}</span>}
+        </div>
+      )}
+
+      <div className="bubbles">
+        {konv.list.length ? konv.list.map((m) => {
+          const mine = (michId && m.vonId === michId) || m.vonName === name;
+          return (
+            <div key={m.id} className={"bub" + (mine ? " me" : "")}>
+              {!mine && <div className="bub-n"><Initialen name={m.vonName} size={20} />{m.vonName}</div>}
+              <div className="bub-t">{m.dateiName && <span className="chat-datei">📎 {m.dateiName} </span>}{m.text}</div>
+              <div className="bub-m">{fmtZeit(m.ts)}</div>
+            </div>
+          );
+        }) : (
+          <div className="hint" style={{ marginTop: 12 }}>
+            {art === "direkt"
+              ? tt("Noch keine Privatnachrichten — schreib die erste! 👋")
+              : tt("Noch keine Nachrichten in diesem Schicht-Team — schreib die erste! 👋")}
+          </div>
+        )}
+        <div ref={endRef} />
+      </div>
+
+      {archiviert ? (
+        <div className="chat-note">{tt("Dieser Schicht ist abgeschlossen — der Chat ist archiviert (nur lesen).")}</div>
+      ) : (
+        <div className="chat-input big">
+          <textarea className="inp chat-ta" rows={3}
+            placeholder={art === "direkt"
+              ? tt("Privatnachricht schreiben …")
+              : tt("Nachricht an dein Schicht-Team …")}
+            value={txt} onChange={(e) => setTxt(e.target.value)}
+            onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); senden(); } }} />
+          <div className="chat-send-row"><span className="grow" />
+            <button className="btn-prim sendbtn" onClick={senden}>➤</button></div>
+        </div>
+      )}
+      <div className="hint">
+        {art === "direkt"
+          ? tt("Privat — nur du und diese Person seht diese Nachrichten.")
+          : tt("Sichtbar für alle, die auf diesem Schicht geplant sind. Nach Abschluss des Schichts wird der Chat archiviert.")}
+      </div>
+    </div>
+  );
+}
+
+// ISO (YYYY-MM-DD) → JJ.MM.
+function revDatum(iso) {
+  const [y, m, d] = String(iso || "").split("-");
+  return d && m ? `${d}.${m}.${String(y).slice(2)}` : iso;
+}
+function fmtZeit(ts) {
+  try {
+    return new Date(ts).toLocaleString("de-DE", { weekday: "short", hour: "2-digit", minute: "2-digit" });
+  } catch { return ""; }
+}

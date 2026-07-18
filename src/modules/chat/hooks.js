@@ -1,0 +1,64 @@
+// ============================================================
+//  Hooks chat par Schicht — TanStack Query + Broadcast privé
+//  `chat:{konversation_id}` (PLAN-V2 §1.3 / §4.1 : invalidation debouncée,
+//  jamais de polling). En démo/local le broadcast est un no-op propre.
+// ============================================================
+import { useEffect, useMemo } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { queryClient } from "../../data/queryClient.js";
+import { subscribeBroadcast } from "../../data/broadcast.js";
+import { chatRepository, chatQK } from "./repository.js";
+import { maSchichten, chatBilanz, todayMitternacht } from "./logic.js";
+
+/** Les Schichten du Mitarbeiter (unité de chat) — dérivés de `data` (mémoire). */
+export function useMaSchichten(data, name) {
+  return useMemo(() => maSchichten(data, name, todayMitternacht()), [data, name]);
+}
+
+/** Un fil (groupe de Schicht OU privé) : messages + actions + temps réel. */
+export function useKonversation(konvId, michId, { michName } = {}) {
+  const q = useQuery({
+    queryKey: chatQK(konvId || "?"),
+    queryFn: () => chatRepository.nachrichten(konvId),
+    enabled: !!konvId,
+  });
+
+  useEffect(() => {
+    if (!konvId) return undefined;
+    return subscribeBroadcast("chat:" + konvId, [chatQK(konvId)]);
+  }, [konvId]);
+
+  return useMemo(() => {
+    const refresh = () => queryClient.invalidateQueries({ queryKey: chatQK(konvId || "?") });
+    return {
+      list: q.data || [],
+      laedt: q.isLoading,
+      fehler: q.error || null,
+      refresh,
+      senden: async (msg) => {
+        const r = await chatRepository.senden(konvId, { vonId: michId, vonName: michName, ...msg });
+        refresh();
+        return r;
+      },
+      alsGelesen: async () => { await chatRepository.alsGelesen(konvId, michId); refresh(); },
+    };
+  }, [q.data, q.isLoading, q.error, konvId, michId, michName]);
+}
+
+/** Badges non-lus par fil de Schicht (une lecture par konvId, dédiée au badge). */
+export function useSchichtUnread(konvIds, michId) {
+  const key = (konvIds || []).join(",");
+  const q = useQuery({
+    queryKey: ["chat-unread", michId || "?", key],
+    queryFn: async () => {
+      const paare = await Promise.all(
+        (konvIds || []).map(async (id) => [id, (await chatRepository.bilanz(id, michId)).ungelesen])
+      );
+      return Object.fromEntries(paare);
+    },
+    enabled: !!(konvIds && konvIds.length),
+  });
+  return q.data || {};
+}
+
+export { chatBilanz };

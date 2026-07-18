@@ -1,0 +1,234 @@
+// ============================================================
+//  Repository chat par Schicht (PLAN-V2 §2.8, §7-P6). Un fil par Schicht
+//  (groupe = équipe) + fils privés entre collègues d'un même Schicht.
+//
+//  Backends :
+//    'kv'     → clés state à PART, coexistent avec les clés v1 (RÉTROCOMPAT :
+//               state:msgs — le fil MA↔Disposition — reste INTACT et géré par
+//               le legacy ; ce module n'y touche jamais). Un store par fil :
+//               `chat:konv:{konvId}` = { messages:[…] } (append-only borné).
+//    'tables' → konversationen / nachrichten / konversation_teilnehmer via
+//               supabase-js (RLS = participants ; §2.8). Le konvId d'un Schicht
+//               est l'uuid résolu depuis schicht_id.
+//  Mode DÉMO : backend 'kv' EN MÉMOIRE (sGet/sSet → MEM), seedé par
+//  seedeDemoChat(data) — même convention que le Sakra-Kanal (ln/kanalRepository).
+// ============================================================
+import { sGet, sSet, DEMO } from "../../lib/storage.js";
+import { queryClient } from "../../data/queryClient.js";
+import { baueChatNachricht, sortNachrichten, chatBilanz, maSchichten, direktKonvId } from "./logic.js";
+
+export const CHAT_KONV_KEY = (konvId) => "chat:konv:" + konvId;
+export const chatQK = (konvId) => ["chat", konvId];
+const CHAT_MAX = 300; // borne de rétention KV par fil
+
+export function chatBackend() {
+  if (DEMO) return "kv"; // démo = KV en mémoire (seedé)
+  try {
+    if (typeof localStorage !== "undefined" && localStorage.getItem("v2:read_from") === "tables")
+      return "tables";
+  } catch { /* localStorage indisponible */ }
+  return "kv";
+}
+
+function invalidate(konvId) {
+  try { queryClient.invalidateQueries({ queryKey: chatQK(konvId) }); } catch { /* hors React */ }
+}
+
+// ============================================================
+//  Backend KV (sert aussi la démo, en mémoire) — RÉTROCOMPAT : n'écrit jamais
+//  state:msgs / chat:{tag} (clés v1 intactes) ; namespace neuf `chat:konv:*`.
+// ============================================================
+const kv = {
+  async nachrichten(konvId) {
+    return sortNachrichten(await sGet(CHAT_KONV_KEY(konvId), { messages: [] }));
+  },
+  async senden(konvId, msg) {
+    const t = String((msg && msg.text) || "").trim();
+    if (!t && !(msg && msg.dateiName)) return { leer: true };
+    const store = await sGet(CHAT_KONV_KEY(konvId), { messages: [] });
+    const neu = baueChatNachricht(msg);
+    const messages = [...((store && store.messages) || []), neu].slice(-CHAT_MAX);
+    await sSet(CHAT_KONV_KEY(konvId), { ...store, messages });
+    invalidate(konvId);
+    return { msg: neu };
+  },
+  async alsGelesen(konvId, michId) {
+    if (!michId) return;
+    const store = await sGet(CHAT_KONV_KEY(konvId), { messages: [] });
+    let geaendert = false;
+    const messages = ((store && store.messages) || []).map((m) => {
+      if (m.vonId === michId) return m;
+      const gel = m.gelesenVon || [];
+      if (gel.includes(michId)) return m;
+      geaendert = true;
+      return { ...m, gelesenVon: [...gel, michId] };
+    });
+    if (!geaendert) return;
+    await sSet(CHAT_KONV_KEY(konvId), { ...store, messages });
+    invalidate(konvId);
+  },
+  async bilanz(konvId, michId) {
+    return chatBilanz(await sGet(CHAT_KONV_KEY(konvId), { messages: [] }), michId);
+  },
+  /** KV : le konvId d'un Schicht EST l'id logique (déjà calculé côté client). */
+  async schichtKonvId(schicht) { return schicht.id; },
+  /** KV : ouvre/retrouve un fil privé — id déterministe, aucune écriture serveur. */
+  async direktOeffnen({ schichtId, michName, partnerName }) {
+    return direktKonvId(schichtId, michName, partnerName);
+  },
+};
+
+// ============================================================
+//  Backend TABLES — konversationen/nachrichten (RLS = participants).
+// ============================================================
+async function sb() {
+  const m = await import("../../supabase.js");
+  return m.supabase;
+}
+
+const tables = {
+  async nachrichten(konvId) {
+    const supabase = await sb();
+    const { data, error } = await supabase.from("nachrichten")
+      .select("id,konversation_id,autor_id,text,datei_id,gepinnt,created_at")
+      .eq("konversation_id", konvId)
+      .order("created_at", { ascending: true })
+      .limit(CHAT_MAX);
+    if (error) throw new Error("nachrichten: " + error.message);
+    return (data || []).map((r) => ({
+      id: r.id, text: r.text || "", vonId: r.autor_id, vonName: null,
+      ts: r.created_at, dateiName: r.datei_id ? "Datei" : null, gepinnt: !!r.gepinnt, gelesenVon: [],
+    }));
+  },
+  async senden(konvId, msg) {
+    const supabase = await sb();
+    const zeile = { konversation_id: konvId, text: (msg && msg.text) || null };
+    if (msg && msg.dateiId) zeile.datei_id = msg.dateiId;
+    const { error } = await supabase.from("nachrichten").insert(zeile); // autor forcé par trigger
+    if (error) throw new Error("nachrichten (senden): " + error.message);
+    invalidate(konvId);
+    return { ok: true };
+  },
+  async alsGelesen(konvId) {
+    const supabase = await sb();
+    const { data: auth } = await supabase.auth.getUser();
+    const uid = auth && auth.user && auth.user.id;
+    if (!uid) return;
+    await supabase.from("konversation_teilnehmer")
+      .update({ letzte_lesung_am: new Date().toISOString() })
+      .eq("konversation_id", konvId).eq("profil_id", uid);
+  },
+  async bilanz(konvId) {
+    // Approximation : messages postérieurs à letzte_lesung_am du lecteur.
+    const supabase = await sb();
+    const { data: auth } = await supabase.auth.getUser();
+    const uid = auth && auth.user && auth.user.id;
+    const { data: t } = await supabase.from("konversation_teilnehmer")
+      .select("letzte_lesung_am").eq("konversation_id", konvId).eq("profil_id", uid).maybeSingle();
+    const seit = t && t.letzte_lesung_am;
+    let q = supabase.from("nachrichten").select("id", { count: "exact", head: true })
+      .eq("konversation_id", konvId).neq("autor_id", uid);
+    if (seit) q = q.gt("created_at", seit);
+    const { count } = await q;
+    return { gesamt: 0, ungelesen: count || 0 };
+  },
+  /** TABLES : résout l'uuid de la konversation du Schicht (créée par trigger). */
+  async schichtKonvId(schicht) {
+    if (!schicht.dbId) return schicht.id; // pas encore migré : repli id logique
+    const supabase = await sb();
+    const { data } = await supabase.from("konversationen")
+      .select("id").eq("typ", "schicht").eq("ref_id", schicht.dbId).maybeSingle();
+    return (data && data.id) || null;
+  },
+  /** TABLES : RPC serveur (contrôle collègue + garde 2 participants). */
+  async direktOeffnen({ partnerProfilId }) {
+    const supabase = await sb();
+    const { data, error } = await supabase.rpc("direkt_konversation_oeffnen", { p_partner_profil: partnerProfilId });
+    if (error) throw new Error("direkt: " + error.message);
+    return data;
+  },
+};
+
+// ============================================================
+//  Façade
+// ============================================================
+const backends = { kv, tables };
+
+export const chatRepository = {
+  async nachrichten(konvId) { return backends[chatBackend()].nachrichten(konvId); },
+  async senden(konvId, msg) { return backends[chatBackend()].senden(konvId, msg); },
+  async alsGelesen(konvId, michId) { return backends[chatBackend()].alsGelesen(konvId, michId); },
+  async bilanz(konvId, michId) { return backends[chatBackend()].bilanz(konvId, michId); },
+  async schichtKonvId(schicht) { return backends[chatBackend()].schichtKonvId(schicht); },
+  async direktOeffnen(args) { return backends[chatBackend()].direktOeffnen(args); },
+};
+
+// ============================================================
+//  Seed DÉMO — Daniel Hebinger, 2 Schichten AVEC équipe → 2 chats de groupe
+//  (messages de l'équipe) + 1 conversation PRIVÉE avec un collègue de son
+//  Schicht. Idempotent (flag `demo` sur le 1er message d'un fil).
+// ============================================================
+export function seedeDemoChat(data, michName = "Daniel Hebinger") {
+  const heute = new Date(); heute.setHours(0, 0, 0, 0);
+  const schichten = maSchichten(data, michName, heute);
+  // Les Schichten AVEC coéquipier(s) — un chat de groupe n'a de sens qu'à ≥ 2.
+  const mitTeam = schichten.filter((s) => s.teamOhneMich.length >= 1);
+  const ziele = mitTeam.slice(0, 2); // 2 chats de groupe seedés
+  const mk = (o) => ({ ...baueChatNachricht(o), demo: true });
+  const t = (min) => new Date(Date.now() - min * 60000).toISOString();
+  const michId = (maByNameSafe(data, michName) || {}).id || "daniel-hebinger";
+
+  ziele.forEach((s, idx) => {
+    const key = CHAT_KONV_KEY(s.id);
+    const store = sGet(key, { messages: [] });
+    const apply = (cur) => {
+      if (cur && Array.isArray(cur.messages) && cur.messages.some((m) => m.demo)) return cur; // déjà semé
+      const kollege = s.teamOhneMich[0];
+      const kId = (maByNameSafe(data, kollege.name) || {}).id || kollege.name;
+      const messages = idx === 0 ? [
+        mk({ text: `Servus zusammen 👋 — Treffpunkt für ${s.baustelle} steht. Ich bin 15 Min früher da.`,
+          vonName: kollege.name, vonId: kId, ts: t(180) }),
+        mk({ text: "Top, danke! Ich bringe die Absperrung mit. Bis gleich.",
+          vonName: michName, vonId: michId, ts: t(150) }),
+        mk({ text: "Wetter soll passen. Handschuhe nicht vergessen 🧤",
+          vonName: kollege.name, vonId: kId, ts: t(60) }),
+      ] : [
+        mk({ text: `Für ${s.baustelle}: Zufahrt ist die Ostseite, Schranke ist offen.`,
+          vonName: kollege.name, vonId: kId, ts: t(240) }),
+        mk({ text: "Alles klar, ich fahre direkt zur Ostseite. Danke dir!",
+          vonName: michName, vonId: michId, ts: t(210) }),
+      ];
+      return { ...(cur || {}), messages: [...((cur && cur.messages) || []), ...messages] };
+    };
+    const neu = apply(store);
+    if (neu !== store) sSet(key, neu);
+    invalidate(s.id);
+  });
+
+  // 1 conversation PRIVÉE : Daniel ↔ 1er collègue de son 1er Schicht en équipe.
+  if (ziele.length) {
+    const s = ziele[0];
+    const kollege = s.teamOhneMich[0];
+    const kId = (maByNameSafe(data, kollege.name) || {}).id || kollege.name;
+    const dId = direktKonvId(s.id, michName, kollege.name);
+    const key = CHAT_KONV_KEY(dId);
+    const store = sGet(key, { messages: [] });
+    if (!(store && store.messages && store.messages.some((m) => m.demo))) {
+      const messages = [
+        mk({ text: `Hey ${michName.split(" ")[0]}, kannst du mich morgen mitnehmen? 🚗`,
+          vonName: kollege.name, vonId: kId, ts: t(120) }),
+        mk({ text: "Klar, ich hol dich um 05:30 ab. Passt das?",
+          vonName: michName, vonId: michId, ts: t(90) }),
+        mk({ text: "Perfekt, danke dir! 🙏", vonName: kollege.name, vonId: kId, ts: t(45) }),
+      ];
+      sSet(key, { ...(store || {}), messages: [...((store && store.messages) || []), ...messages] });
+      invalidate(dId);
+    }
+  }
+  return ziele.map((s) => s.id);
+}
+
+function maByNameSafe(data, name) {
+  const list = (data && data.stammdaten && data.stammdaten.mitarbeiter) || [];
+  return list.find((m) => m && m.name === name) || null;
+}

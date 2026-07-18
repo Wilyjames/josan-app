@@ -610,6 +610,27 @@ td.r,th.r{white-space:nowrap}
 .team-strip{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 10px}
 .team-pill{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid ${C.line};border-radius:999px;padding:3px 10px 3px 4px;font-size:11.5px;font-weight:700;color:${C.ink}}
 .team-pill em{font-style:normal}
+/* P6 — Chat par Schicht (liste des Schichten = fils de discussion) */
+.chat-schichtliste{display:flex;flex-direction:column;gap:10px}
+.chat-schicht-karte{display:flex;flex-direction:column;gap:6px;text-align:left;width:100%;background:#fff;border:1px solid ${C.line};border-radius:14px;padding:12px 14px;cursor:pointer;font-family:inherit;transition:box-shadow .15s,border-color .15s}
+.chat-schicht-karte:hover{border-color:${C.prim};box-shadow:0 3px 12px rgba(16,24,38,.10)}
+.csk-head{display:flex;align-items:center;gap:8px}
+.csk-bst{font-weight:900;font-size:14px;color:${C.primDeep};flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.csk-tag{font-size:9.5px;font-weight:900;letter-spacing:.4px;text-transform:uppercase;padding:2px 8px;border-radius:999px}
+.csk-tag.aktiv{background:#E9F3EA;color:${C.green}}
+.csk-tag.archiv{background:${C.lineSoft};color:${C.slate}}
+.csk-badge{min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:${C.red};color:#fff;font-size:10.5px;font-weight:900;display:inline-flex;align-items:center;justify-content:center}
+.csk-meta{font-size:11.5px;font-weight:700;color:${C.slate}}
+.csk-team{display:flex;flex-wrap:wrap;gap:5px}
+.csk-pill{display:inline-flex;align-items:center;gap:5px;background:${C.lineSoft};border-radius:999px;padding:2px 9px 2px 3px;font-size:11px;font-weight:700;color:${C.ink}}
+.chat-fil-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.cfh-titel{display:flex;flex-direction:column;line-height:1.25;flex:1;min-width:0}
+.cfh-titel b{font-size:14.5px;color:${C.primDeep};overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cfh-titel .fns{font-size:11px}
+.chat-team-strip .chat-team-pill{cursor:pointer;border:1px solid ${C.line};background:#fff;font-family:inherit}
+.chat-team-strip .chat-team-pill:hover{border-color:${C.prim}}
+.chat-team-pill .ctp-msg{opacity:.65;font-size:12px;margin-left:2px}
+.chat-datei{font-weight:700;opacity:.85}
 .lohn-form{display:grid;grid-template-columns:1fr 150px 1fr auto;gap:10px;align-items:center}
 .filebtn{justify-content:center;cursor:pointer}
 .filebtn.full{width:100%;margin:4px 0 10px}
@@ -1168,6 +1189,10 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .chat-note{font-size:10.5px;font-weight:700;color:${C.slate};opacity:.85;margin-top:6px;display:flex;align-items:center;gap:5px}
 [data-theme=dark] .chat-ta,[data-theme=dark] .chat-ta-ed{background:rgba(20,26,35,.92);color:#E7EAF0;border-color:rgba(194,154,75,.3)}
 [data-theme=dark] .chat-note{color:#9aa6b4}
+[data-theme=dark] .chat-schicht-karte{background:#1B222D;border-color:#28323F;color:#D8DFE9}
+[data-theme=dark] .csk-pill{background:rgba(255,255,255,.06);color:#D8DFE9}
+[data-theme=dark] .csk-tag.archiv{background:rgba(255,255,255,.06);color:#9aa6b4}
+[data-theme=dark] .chat-team-strip .chat-team-pill{background:#1B222D;border-color:#28323F}
 /* Puces de sélection de destinataires (Direktnachricht An / CC) */
 .chip-pick{display:inline-flex;align-items:center;gap:7px;padding:5px 12px 5px 6px;border-radius:999px;border:1.5px solid ${C.line};background:transparent;color:inherit;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;transition:border-color .12s,background .12s}
 .chip-pick .av,.chip-pick .av-img{border-radius:50%}

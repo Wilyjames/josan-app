@@ -27,6 +27,7 @@ import { useBestaetigung, useUnbestaetigt, SchichtBestaetigung, GanzeWocheLeiste
 import { rueckRepository } from "../modules/bestaetigung/repository.js";
 import { KraftstoffBereich, KraftstoffLeitstand, MitAutoRecap, useLeitstand, useLeitstandBadge, seedeDemoKraftstoff, wocheDynamisch, besondereFahrten, schichtTag, FUELREQ_KEY, kraftstoffProBaustelle, baustellenkaesten, pauschalKraftstoff } from "../modules/kraftstoff/index.js";
 import { SakraLnBereich, LnManagementView, seedeDemoLn, seedeDemoLnManagement, seedeDemoSakraKanal, istSakra, tankbelegDateien, lnManagementRepository, TANKBELEG_ZUORDNUNG_QK } from "../modules/ln/index.js";
+import { MaChatSchichten, seedeDemoChat } from "../modules/chat/index.js";
 import { FuhrparkBereich } from "../modules/fuhrpark/index.js";
 import { VerwaltungBereich, seedeDemoVerwaltung } from "../modules/verwaltung/index.js";
 import { TeamleiterBereich, GfCockpit, seedeDemoKoordination } from "../modules/koordination/index.js";
@@ -465,6 +466,7 @@ export default function App({account,onSignOut}={}){
     // + LN-Management : re-Zuordnung + Verlauf « qui a fait quoi ».
     setLnStateS(seedeDemoLnManagement(d.weeks,seedeDemoLn(d.weeks,S.ln||{})));
     seedeDemoSakraKanal(d); // P4 : canal groupe LN-Management ↔ Sakras (Wortlaut §14)
+    seedeDemoChat(d); // P6 : chat par Schicht — Daniel : 2 Schicht-Gruppen (Team) + 1 Privatchat (Wortlaut §4)
     seedeDemoVerwaltung(); // P5 : Dokumente/Scheine (1 expiré→non planbar, 1 J-15), Schulungen, Urlaub, Kosten, PSA & Kleidung, medizinisch
     seedeDemoMaterial(); // Correction 18.07 : inventaire réel du Lager (13 articles, 2 sous seuil → radar)
     seedeDemoKoordination(); // P5 : todos (3 sources), Ziele (atteint/manqué/ouvert), Berichte → Teamleiter & GF
@@ -640,6 +642,7 @@ export default function App({account,onSignOut}={}){
     seedeDemoKraftstoff(d.weeks); // P3 : Anfragen Kraftstoff + Fuhrpark + saldo
     setLnState(seedeDemoLnManagement(d.weeks,seedeDemoLn(d.weeks,S.ln||{}))); // P4 : LN Sakra + LN-Management (re-Zuordnung, Verlauf)
     seedeDemoSakraKanal(d); // P4 : canal groupe LN-Management ↔ Sakras (Wortlaut §14)
+    seedeDemoChat(d); // P6 : chat par Schicht — Daniel : 2 Schicht-Gruppen (Team) + 1 Privatchat (Wortlaut §4)
     seedeDemoVerwaltung(); // P5 : Dokumente/Scheine (1 expiré→non planbar, 1 J-15), Schulungen, Urlaub, Kosten, PSA & Kleidung, medizinisch
     seedeDemoMaterial(); // Correction 18.07 : inventaire réel du Lager (13 articles, 2 sous seuil → radar)
     seedeDemoKoordination(); // P5 : todos (3 sources), Ziele (atteint/manqué/ouvert), Berichte → Teamleiter & GF
@@ -4266,46 +4269,29 @@ function MaStunden({data,name,antraege}){
   </div>);
 }
 
-// ---------- MA · CHAT (Wochen-Team + Disposition) ----------
+// ---------- MA · CHAT (Schicht-Team + Disposition) ----------
+// CORRECTION 18.07 (Wortlaut §4/l.141) : le segment « Team » regroupe désormais
+// par SCHICHT (module chat) — plus par Kalenderwoche. Le segment « Disposition »
+// (fil MA↔Dispo, state:msgs) reste inchangé.
 function MaChat({data,name,me,msgs,setMsgs,toast,brett,brettAck,setBrettAck}){
   const[edD,setEdD]=useState(null);const[edT,setEdT]=useState("");
   const[seg,setSeg]=useState("team");
   const[dtopic,setDtopic]=useState("allgemein");
-  const twi=weekIndexForDate(data,today0());
-  const week=twi>=0?data.weeks[twi]:null;
-  const members=useMemo(()=>week?[...new Set(weekEinsaetze(week).map(e=>e.name))]:[],[week]);
-  const inTeam=members.includes(name);
-  const chatKey=week?"chat:"+week.tag:null;
-  const[chat,setChat]=useState([]);
   const[txt,setTxt]=useState("");
   const endRef=useRef();
-  const load=useCallback(async()=>{if(!chatKey)return;
-    const l=await sGet(chatKey,[]);setChat(l);},[chatKey]);
-  useEffect(()=>{load();if(!HAS_WS)return;
-    const t=setInterval(load,8000);return()=>clearInterval(t);},[load]);
-  useEffect(()=>{endRef.current?.scrollIntoView?.({block:"end"});},[chat.length,seg,msgs.length]);
+  useEffect(()=>{if(seg==="dispo")endRef.current?.scrollIntoView?.({block:"end"});},[seg,msgs.length]);
   useEffect(()=>{if(seg!=="dispo"||!me)return;
     if(msgs.some(m=>m.maId===me.id&&m.from==="dispo"&&!m.rm))
       setMsgs(msgs.map(m=>m.maId===me.id&&m.from==="dispo"?{...m,rm:true}:m));
     // eslint-disable-next-line
   },[seg,msgs.length]);
-  const sendTeam=async()=>{const t=clean(txt);if(!t||!chatKey||!inTeam)return;
-    const list=await sGet(chatKey,[]);
-    const nl=[...list,{id:uid(),maId:me?.id,name,text:t,ts:new Date().toISOString()}];
-    await sSet(chatKey,nl);setChat(nl);setTxt("");};
   const sendDispo=()=>{const t=clean(txt);if(!t||!me)return;
     setMsgs([...msgs,{id:uid(),maId:me.id,name,from:"ma",topic:dtopic,text:t,ts:new Date().toISOString(),rd:false,rm:true}]);
     setTxt("");toast(`Gesendet (${TOPICS[dtopic]}) — die zuständige Stelle sieht es sofort`);};
-  const saveTeamEdit=async(id)=>{const t=clean(edT);if(!t||!chatKey)return;
-    const list=await sGet(chatKey,[]);const nl=list.map(x=>x.id===id?{...x,text:t,edit:new Date().toISOString()}:x);
-    await sSet(chatKey,nl);setChat(nl);setEdD(null);};
-  const delTeam=async(id)=>{if(!chatKey||!confirm(tt("Diese Nachricht löschen?")))return;
-    const list=await sGet(chatKey,[]);const nl=list.filter(x=>x.id!==id);
-    await sSet(chatKey,nl);setChat(nl);setEdD(null);};
   const thread=msgs.filter(m=>m.maId===me?.id).sort((a,b)=>a.ts.localeCompare(b.ts));
   return(<div className="chatwrap">
     <div className="seg2 wide">
-      <button className={seg==="team"?"on":""} onClick={()=>setSeg("team")}>👥 Team{week?` KW ${String(isoWeek(revDate(week.monday))).padStart(2,"0")}`:""}</button>
+      <button className={seg==="team"?"on":""} onClick={()=>setSeg("team")}>👥 {tt("Schichten")}</button>
       <button className={seg==="dispo"?"on":""} onClick={()=>setSeg("dispo")}>Disposition</button></div>
     {(brett||[]).length>0&&<div style={{marginBottom:10}}>
       {(brett||[]).map(b=>{const ok=me&&((brettAck||{})[b.id]||{})[me.id];
@@ -4314,36 +4300,9 @@ function MaChat({data,name,me,msgs,setMsgs,toast,brett,brettAck,setBrettAck}){
           {b.wichtig&&(ok?<span className="wchip" style={{background:"#E9F3EA",color:C.green,marginLeft:8}}>gelesen ✓</span>
             :<button className="linkbtn" style={{marginLeft:8}} onClick={()=>me&&setBrettAck({...(brettAck||{}),[b.id]:{...((brettAck||{})[b.id]||{}),[me.id]:new Date().toISOString()}})}>{tt("gelesen & verstanden ✓")}</button>)}
         </div>);})}</div>}
-    {seg==="team"?(<>
-      {!week?<Empty>Keine Woche für heute geladen.</Empty>
-       :!inTeam?<Empty>Du bist diese Woche nicht eingeplant — der Team-Chat öffnet sich automatisch, sobald du im Plan stehst.</Empty>
-       :(<>
-        <div className="team-strip">
-          {members.filter(n=>n!==name).map(n=>{const m=maByName(data.stammdaten,n);
-            return<span key={n} className="team-pill"><Avatar id={m?.id} name={n} size={22}/><em>{n.split(" ")[0]}</em></span>;})}
-          {members.length<=1&&<span className="fns">Diese Woche bist nur du eingeplant.</span>}</div>
-        <div className="bubbles">
-          {chat.length?chat.map(m=>{const mine=m.name===name;const frisch=mine&&(new Date()-new Date(m.ts))<30*60000;
-            return(<div key={m.id} className={"bub"+(mine?" me":"")}>
-            {!mine&&<div className="bub-n"><Avatar id={m.maId} name={m.name} size={20}/>{m.name}</div>}
-            {edD===m.id
-              ?<span className="ist-form ed"><textarea className="inp cell chat-ta-ed" rows={2} value={edT} onChange={e=>setEdT(e.target.value)}/>
-                <button className="linkbtn" onClick={()=>saveTeamEdit(m.id)}>OK</button>
-                <button className="linkbtn" onClick={()=>setEdD(null)}>✕</button></span>
-              :<div className="bub-t">{m.text}{m.edit&&<i className="fns" style={{fontSize:9}}> ({tt("bearbeitet")})</i>}</div>}
-            <div className="bub-m">{new Date(m.ts).toLocaleString("de-DE",{weekday:"short",hour:"2-digit",minute:"2-digit"})}
-              {frisch&&edD!==m.id&&<span className="msg-editbar"><button className="linkbtn" style={{marginLeft:8,fontSize:10}} onClick={()=>{setEdD(m.id);setEdT(m.text);}}>✎</button>
-                <button className="linkbtn del" style={{fontSize:10}} onClick={()=>delTeam(m.id)}>🗑</button></span>}</div>
-          </div>);}):<Empty>Noch keine Nachrichten im Team dieser Woche — schreib die erste! 👋</Empty>}
-          <div ref={endRef}/></div>
-        <div className="chat-input big">
-          <textarea className="inp chat-ta" rows={3} placeholder={`Nachricht an dein Wochen-Team (${members.length}) …`} value={txt}
-            onChange={e=>setTxt(e.target.value)} onKeyDown={e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendTeam();}}}/>
-          <div className="chat-send-row"><span className="grow"/><button className="btn-prim sendbtn" onClick={sendTeam}>{I.send}</button></div></div>
-        <div className="chat-note">✎ {tt("Eigene Nachrichten kannst du 30 Minuten lang bearbeiten oder löschen.")}</div>
-        <div className="hint">Sichtbar für alle, die diese Woche eingeplant sind. Nächste Woche startet automatisch ein neuer Team-Chat mit der neuen Besetzung.</div>
-       </>)}
-    </>):(<>
+    {seg==="team"?(
+      <MaChatSchichten data={data} name={name} me={me} toast={toast} tt={tt}/>
+    ):(<>
       <div className="bubbles">
         {thread.length?thread.map(m=>{const mine=m.from==="ma";
           const frisch=mine&&(new Date()-new Date(m.ts))<30*60000;

@@ -2259,6 +2259,108 @@ await erwarteFehler("Einsatzleiter ne peut pas lancer un export DSGVO (42501)", 
 await alsServer();
 
 // ---------------------------------------------------------------------------
+abschnitt("V. P6 — Chat par Schicht (équipe = membres, direkt, archivage, RLS)");
+// Fixtures DÉDIÉES (isolées des sections précédentes) : 3 MA avec compte,
+// 2 sur le même Schicht SC1, 1 seul sur SC2 (donc non-collègue des 2 autres).
+const UC1 = "00000000-0000-4000-8000-0000000000c1";
+const UC2 = "00000000-0000-4000-8000-0000000000c2";
+const UC3 = "00000000-0000-4000-8000-0000000000c3";
+await db.exec(`
+  insert into auth.users (id, email) values
+    ('${UC1}', 'chat1@test'), ('${UC2}', 'chat2@test'), ('${UC3}', 'chat3@test');
+  insert into public.profiles (id, email, role) values
+    ('${UC1}', 'chat1@test', 'mitarbeiter'), ('${UC2}', 'chat2@test', 'mitarbeiter'),
+    ('${UC3}', 'chat3@test', 'mitarbeiter');
+`);
+const MC1 = await wert(`insert into public.mitarbeiter (name, funktionen) values ('Chat Eins', '{SIPO}') returning id`);
+const MC2 = await wert(`insert into public.mitarbeiter (name, funktionen) values ('Chat Zwei', '{SAKRA}') returning id`);
+const MC3 = await wert(`insert into public.mitarbeiter (name) values ('Chat Drei') returning id`);
+await db.query(`update public.profiles set rolle = 'mitarbeiter', mitarbeiter_uuid = $1 where id = $2`, [MC1, UC1]);
+await db.query(`update public.profiles set rolle = 'mitarbeiter', mitarbeiter_uuid = $1 where id = $2`, [MC2, UC2]);
+await db.query(`update public.profiles set rolle = 'mitarbeiter', mitarbeiter_uuid = $1 where id = $2`, [MC3, UC3]);
+const BC = await wert(`insert into public.baustellen (name, adresse, kunde) values ('Chat Bf', 'Gleisweg 9', 'DB') returning id`);
+const SC1 = await wert(`insert into public.schichten (baustelle_id, datum, von, bis) values ($1, date '2026-11-02', time '07:00', time '15:00') returning id`, [BC]);
+const SC2 = await wert(`insert into public.schichten (baustelle_id, datum, von, bis) values ($1, date '2026-11-03', time '07:00', time '15:00') returning id`, [BC]);
+
+// (1) Le fil de Schicht naît à la 1re planification (INSERT zuweisung).
+await db.query(`insert into public.zuweisungen (schicht_id, mitarbeiter_id, funktion) values ($1, $2, '100 SiPO')`, [SC1, MC1]);
+await erwarte("chat de Schicht créé automatiquement à la planification", `select count(*) from public.konversationen where typ = 'schicht' and ref_id = $1`, [SC1], "1");
+await erwarte("… avec le 1er planifié comme unique membre", `select count(*) from public.konversation_teilnehmer t join public.konversationen k on k.id = t.konversation_id where k.ref_id = $1`, [SC1], "1");
+
+// (2) 2e planifié → 2e membre ; les membres SONT l'équipe du Schicht.
+await db.query(`insert into public.zuweisungen (schicht_id, mitarbeiter_id, funktion) values ($1, $2, 'SAKRA')`, [SC1, MC2]);
+await erwarte("2e planifié rejoint le chat de Schicht", `select count(*) from public.konversation_teilnehmer t join public.konversationen k on k.id = t.konversation_id where k.ref_id = $1`, [SC1], "2");
+await erwarte(
+  "membres du chat de Schicht = ÉQUIPE planifiée sur le Schicht",
+  `select (count(*) = 2 and count(*) filter (where t.profil_id in (
+       select p.id from public.profiles p join public.zuweisungen z on z.mitarbeiter_id = p.mitarbeiter_uuid where z.schicht_id = $1
+     )) = 2)
+   from public.konversation_teilnehmer t join public.konversationen k on k.id = t.konversation_id where k.ref_id = $1`,
+  [SC1], "true");
+const KC1 = await wert(`select id from public.konversationen where typ = 'schicht' and ref_id = $1`, [SC1]);
+
+// (3) 3e planifié → 3e membre ; puis dé-planification → il quitte le fil.
+await db.query(`insert into public.zuweisungen (schicht_id, mitarbeiter_id) values ($1, $2)`, [SC1, MC3]);
+await erwarte("3e planifié rejoint le chat de Schicht", `select count(*) from public.konversation_teilnehmer where konversation_id = $1`, [KC1], "3");
+await db.query(`delete from public.zuweisungen where schicht_id = $1 and mitarbeiter_id = $2`, [SC1, MC3]);
+await erwarte("dé-planification → le membre quitte le chat", `select count(*) from public.konversation_teilnehmer where konversation_id = $1`, [KC1], "2");
+await erwarte("un seul fil par Schicht (unicité)", `select count(*) from public.konversationen where typ = 'schicht' and ref_id = $1`, [SC1], "1");
+
+// Message seedé côté serveur (l'autor n'est pas forcé quand jwt_rolle() est null).
+await db.query(`insert into public.nachrichten (konversation_id, autor_id, text) values ($1, $2, 'Treffpunkt 06:45 am Stellwerk')`, [KC1, UC2]);
+
+// (4) RLS = PARTICIPANTS.
+await als("mitarbeiter", UC1);
+await erwarte("MA participant voit son chat de Schicht", `select count(*) from public.konversationen where id = $1`, [KC1], "1");
+await erwarte("MA participant lit les messages du fil", `select count(*) from public.nachrichten where konversation_id = $1`, [KC1], "1");
+await erwarteAffected("MA participant poste un message (INSERT autorisé)", `insert into public.nachrichten (konversation_id, text) values ($1, 'Alles klar, bin dabei')`, [KC1], 1);
+await erwarte("… l'autor est FORCÉ à auth.uid() (jamais forgé)", `select autor_id from public.nachrichten where konversation_id = $1 and text = 'Alles klar, bin dabei'`, [KC1], UC1);
+
+await als("mitarbeiter", UC3);
+await erwarte("MA HORS Schicht ne voit pas le fil (RLS participants)", `select count(*) from public.konversationen where id = $1`, [KC1], "0");
+await erwarte("MA HORS Schicht ne lit pas les messages", `select count(*) from public.nachrichten where konversation_id = $1`, [KC1], "0");
+await erwarteFehler("MA HORS Schicht ne peut pas poster (RLS)", `insert into public.nachrichten (konversation_id, text) values ('${KC1}', 'darf ich nicht')`, [], "row-level security");
+
+await als("einsatzleiter", U.leiter);
+await erwarte("supervision ne voit PAS le fil ACTIF (RLS = participants)", `select count(*) from public.konversationen where id = $1`, [KC1], "0");
+await alsServer();
+
+// (5) Messagerie PRIVÉE (direkt) — seulement entre collègues d'un même Schicht.
+await als("mitarbeiter", UC1);
+const KD = await wert(`select public.direkt_konversation_oeffnen('${UC2}') as r`);
+if (KD) ok("direkt ouvert entre 2 collègues du même Schicht"); else ko("direkt_konversation_oeffnen n'a rien retourné");
+await erwarte("direkt = exactement 2 participants", `select count(*) from public.konversation_teilnehmer where konversation_id = $1`, [KD], "2");
+const KD2 = await wert(`select public.direkt_konversation_oeffnen('${UC2}') as r`);
+if (`${KD2}` === `${KD}`) ok("direkt idempotent (ré-ouverture = même fil)"); else ko(`direkt non idempotent — ${KD} ≠ ${KD2}`);
+await als("mitarbeiter", UC3);
+await erwarteFehler("direkt refusé avec un non-collègue", `select public.direkt_konversation_oeffnen('${UC1}')`, [], "Kolleg");
+await alsServer();
+await erwarteFehler("direkt : 3e participant refusé (garde 2 max)", `insert into public.konversation_teilnehmer (konversation_id, profil_id) values ('${KD}', '${UC3}')`, [], "nur 2 Teilnehmer");
+
+// (6) letzte_lesung_am — chacun ne met à jour QUE sa propre ligne.
+await als("mitarbeiter", UC1);
+await erwarteAffected("participant met à jour SA letzte_lesung_am", `update public.konversation_teilnehmer set letzte_lesung_am = now() where konversation_id = $1 and profil_id = $2`, [KD, UC1], 1);
+await erwarteAffected("participant ne touche pas la lecture d'un autre (RLS)", `update public.konversation_teilnehmer set letzte_lesung_am = now() where konversation_id = $1 and profil_id = $2`, [KD, UC2], 0);
+await alsServer();
+
+// (7) Message avec FICHIER joint + épinglé (§25 upload / gepinnt).
+const CFILE = await wert(`insert into public.dateien (pfad, klassifikation) values ('chat/foto-gleis.jpg', 'foto') returning id`);
+await db.query(`insert into public.nachrichten (konversation_id, autor_id, datei_id, gepinnt) values ($1, $2, $3, true)`, [KD, UC1, CFILE]);
+await erwarte("message avec fichier joint + épinglé enregistré", `select count(*) from public.nachrichten where konversation_id = $1 and datei_id = $2 and gepinnt`, [KD, CFILE], "1");
+await erwarteFehler("message vide (ni texte ni fichier) refusé (CHECK)", `insert into public.nachrichten (konversation_id) values ('${KD}')`, [], "nachrichten_inhalt_ck");
+
+// (8) Cycle de vie : clôture du Schicht → fil ARCHIVÉ (lecture seule).
+await db.query(`update public.schichten set status = 'abgeschlossen' where id = $1`, [SC1]);
+await erwarte("clôture du Schicht → fil archiviert (+ horodatage)", `select status = 'archiviert' and archiviert_am is not null from public.konversationen where id = $1`, [KC1], "true");
+await als("mitarbeiter", UC1);
+await erwarte("fil archivé : le participant LIT toujours (historique)", `select count(*) >= 1 from public.nachrichten where konversation_id = $1`, [KC1], "true");
+await erwarteFehler("fil archivé : plus d'écriture (lecture seule)", `insert into public.nachrichten (konversation_id, text) values ('${KC1}', 'zu spät')`, [], "archiviert");
+await als("einsatzleiter", U.leiter);
+await erwarte("supervision LIT le fil de Schicht ARCHIVÉ (Baustellen-Postfach §3.3)", `select count(*) from public.konversationen where id = $1`, [KC1], "1");
+await erwarte("… et ses messages archivés", `select count(*) >= 1 from public.nachrichten where konversation_id = $1`, [KC1], "true");
+await alsServer();
+
+// ---------------------------------------------------------------------------
 // Bilan
 // ---------------------------------------------------------------------------
 console.log(`\n${bestanden + fehler} assertions — ${bestanden} vertes, ${fehler} en échec.`);
