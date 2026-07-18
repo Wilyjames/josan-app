@@ -7,7 +7,7 @@ import {
   periodenKey, periodenTitel, inPeriode, PERIODEN,
   kostenVorschlag, effektiveZuordnung, kostenZuordnungListe, offeneVorschlaege,
   zuordnungStatusInfo, kostenPositionLabel,
-  baustellenBasis, verteileKostenPositionen, pauschalSchluessel,
+  baustellenBasis, pauschalSchluessel,
   rentabilitaetJeBaustelle, sortiereRentabilitaet,
   median, defizitAnalyse, eigeneKostenFehler,
 } from "../logic.js";
@@ -19,7 +19,7 @@ const iso = (t) => {
 };
 
 // --- Einsätze factices (comme buildGeld : e.date + maps par e.id) ------------
-function baustelle(name, id, betragErloes, minutesLohn, fuel, kunde = "K", tage = 1, tag = 0) {
+function baustelle(name, id, kunde = "K", tag = 0) {
   return { id, baustelle: name, kunde, anr: "A-1", date: new Date(ANKER.getTime() + tag * 86400000),
     wi: 0, tag, wirk: { zaehlt: true } };
 }

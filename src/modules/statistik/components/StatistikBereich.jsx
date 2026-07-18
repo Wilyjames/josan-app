@@ -21,7 +21,7 @@ import { kostenKategorieLabel, verteilungLabel } from "../../verwaltung/logic.js
 import { useStatistik } from "../hooks.js";
 import {
   PERIODEN, periodeLabel, periodenKey, periodenTitel, inPeriode,
-  zuordnungStatusInfo, kostenZuordnungListe, offeneVorschlaege, kostenPositionLabel,
+  zuordnungStatusInfo, kostenZuordnungListe, kostenPositionLabel,
   rentabilitaetJeBaustelle, SORT_FELDER, defizitAnalyse,
   EIGEN_KATEGORIEN, eigeneKostenFehler,
 } from "../logic.js";
@@ -76,7 +76,6 @@ function useRentabilitaet({ data, fin, fuelwk, rechnreg, ist, st, ksAnfragen, pe
       besondereKosten, periode, ankerIso: anker, sortBy,
     });
     return { geld, res };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data, fin, fuelwk, rechnreg, ist, st.alleKosten, st.zuordnungen, ksAnfragen, periode, anker, sortBy]);
 }
 
