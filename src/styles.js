@@ -2356,4 +2356,125 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .prog-card.hi .prog-v{color:${C.prim}}
 @media(max-width:520px){.prog-v{font-size:18px}}
 
+/* ===================================================================
+   V18 · EN-TÊTES PREMIUM (desktop + mobile) — Mitarbeiter & Dispo
+   Objectif Wortlaut 18.07 : « redesigner tous les headers PC + mobile ;
+   la vue mobile n'est pas bonne ; le bouton Abmelden chez les Mitarbeiter
+   n'est pas visible ». Bloc en fin de feuille = priorité de cascade.
+   =================================================================== */
+
+/* ---- MITARBEITER : le header ne déborde JAMAIS, Abmelden toujours atteignable ---- */
+/* La gauche (logo + nom) peut rétrécir et tronquer ; la droite (outils) ne rétrécit jamais. */
+.mahead{gap:10px;border-bottom:1px solid rgba(194,154,75,.18);
+  background:linear-gradient(180deg,#17212F 0%,#111926 100%)}
+.mahead-l{flex:1 1 auto;min-width:0}
+.mahead-l>div{min-width:0}
+.ma-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.ma-sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.mahead-r{flex:0 0 auto}
+.mahead-r .iconbtn{background:rgba(255,255,255,.08);color:#E7EDF5;border:1px solid rgba(255,255,255,.12)}
+.mahead-r .iconbtn:active{transform:scale(.94)}
+
+@media(max-width:560px){
+ .mahead{padding:11px 13px;gap:8px}
+ .mahead-l{gap:9px}
+ .mahead-r{gap:6px}
+ .mahead-r .iconbtn{width:36px;height:36px;border-radius:10px;font-size:15px}
+ .mahead-r .iconbtn svg{width:17px;height:17px}
+ .mahead-r .av,.mahead-r .av-img{display:none}      /* avatar redondant avec le nom → gagne de la place */
+ .ma-lang{padding:5px 5px;font-size:11px;max-width:62px}
+ .ma-name{font-size:14.5px}
+ .ma-sub{font-size:10px}
+ .maapp{max-width:none}                               /* jamais bridé sous 560px */
+}
+@media(max-width:360px){
+ .ma-sub{display:none}                                /* iPhone SE : une ligne de moins */
+ .mahead-r .ma-lang{display:none}                     /* langue → onglet Profil ; priorité à Abmelden */
+}
+
+/* ---- DISPO : barre supérieure premium (fine ligne dorée, cohérente avec le tiroir) ---- */
+.mainbar{border-bottom:1px solid rgba(194,154,75,.16)}
+
+/* ---- Garde-fou global : aucune barre ne provoque de scroll horizontal de page ---- */
+.mahead,.mainbar{max-width:100%}
+
+/* ===================================================================
+   V19 · MOBILE RESPONSIVE — débordements + cibles tactiles ≥40px
+   (audit multi-agents 18.07 : 14 défauts confirmés adversarialement).
+   Bloc en fin de feuille → gagne la cascade sur les règles de base de
+   même spécificité quand le média correspond.
+   =================================================================== */
+
+/* -- 1. KPI : les valeurs longues (€ / h) ne se coupent plus sur téléphone -- */
+@media(max-width:540px){
+ .kv{white-space:normal;overflow-wrap:anywhere;font-size:clamp(15px,4.6vw,22px);line-height:1.12}
+ .kv.long{font-size:clamp(13px,4vw,16.5px)}
+}
+@media(max-width:360px){.kpis,.kpis.big{grid-template-columns:1fr}}
+
+/* -- 2. Profil · Verfügbarkeit : 7 colonnes lisibles, dates sans chevauchement -- */
+.verf-grid{grid-template-columns:repeat(7,minmax(0,1fr))}
+@media(max-width:540px){
+ .verf-grid{gap:4px}
+ .verf-day{padding:7px 1px;overflow:hidden}
+ .verf-day .vd-d{font-size:10px;letter-spacing:-.3px;white-space:nowrap}
+ .verf-day .vd-w{font-size:8.5px}
+}
+
+/* -- 3. Paramètres carburant : une colonne sur téléphone -- */
+@media(max-width:620px){.fuel-params{grid-template-columns:1fr;max-width:100%}}
+
+/* -- 4. Rechnung · Leistungszeitraum-Vorschlag : 2 date-pickers empilés sur mobile -- */
+.zr-cell{display:flex;align-items:center;gap:6px}
+.zr-cell .zr-date{width:138px;flex:0 0 auto}
+@media(max-width:760px){
+ .zr-cell{flex-direction:column;align-items:stretch;gap:4px}
+ .zr-cell .zr-date{width:100%;flex:1 1 auto}
+ .zr-cell .zr-sep{display:none}
+}
+
+/* -- 5. Tableaux Matrix / Kasten-Team : largeur naturelle + scroll horizontal propre -- */
+@media(max-width:820px){.k2-teamwrap table,.matrix-scroll table{min-width:max-content}}
+
+/* -- 6. Barre supérieure Dispo : padding mobile réel (récupère ~52px sur 360px) -- */
+@media(max-width:820px){.mainbar{padding:12px 14px}}
+
+/* ---- Cibles tactiles ≥40px sur téléphone (actions fréquentes au doigt) ---- */
+
+/* 7. MaPlan : présence + actions LN / Ist / Route */
+@media(max-width:900px){
+ .anw{min-height:40px;display:inline-flex;align-items:center;justify-content:center;padding:8px 12px}
+ .mc-actions .linkbtn,.mc-ln .linkbtn{min-height:40px;display:inline-flex;align-items:center;padding:8px 6px}
+}
+
+/* 8. Boutons-glyphes de tableau (✎ 🗑 ⬇ öffnen) : hauteur de frappe + écart ; flèches mois/semaine */
+@media(max-width:760px){
+ .linkbtn{min-height:40px;display:inline-flex;align-items:center;justify-content:center;padding:0 8px}
+ .kf-item-h,.drow,.ln-card-actions,.kf-lt-akt{gap:14px}
+ .mp button,.wp button{width:40px;height:40px;font-size:17px}
+}
+
+/* 9. Outils du header Dispo + onglets .seg2 : 40px */
+@media(max-width:1020px){
+ .mbt{width:40px;height:40px}
+ .mbt-lang{height:40px}
+ .mainbar-tools .nbell{width:40px;height:40px}
+ .seg2 button{min-height:40px;display:inline-flex;align-items:center;justify-content:center}
+}
+
+/* 10. En-tête du Kasten : Zuklappen / Postfach / Duplizieren / Löschen */
+@media(max-width:620px){
+ .k2-mini{width:40px;height:40px;font-size:16px}
+ .k2-close{padding:10px 14px;min-height:40px;display:inline-flex;align-items:center;justify-content:center}
+ .k2-hbtns{gap:9px}
+}
+
+/* 11+13. Navigation semaine / jours + ligne-jour du Kasten empilée */
+@media(max-width:430px){
+ .wp button{width:40px;height:40px;font-size:18px}
+ .daychip{padding:11px 0;min-height:40px;box-sizing:border-box}
+ .k2-dayh .k2-in{min-height:40px}
+ .k2-dayh .k2-in.t,.k2-dayh .k2-in.s{flex:1 1 100%;width:100%}
+}
+
 `;

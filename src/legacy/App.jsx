@@ -1537,7 +1537,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         return(<div key={d} className="k2-day" style={{borderLeft:`4px solid ${stC}`}}>
           <div className="k2-dayh"><b className="k2-dn">{tt(DAYS[d])}</b>
             <input className="k2-in t" value={D.uhrzeit} placeholder={tt("07:00-15:00")} onChange={e=>setDay(bi,d,"uhrzeit",e.target.value)}/>
-            <input className="k2-in" value={D.kunde} placeholder={tt("Kunde")} onChange={e=>setDay(bi,d,"kunde",e.target.value)}/>
+            <input className="k2-in grow" value={D.kunde} placeholder={tt("Kunde")} onChange={e=>setDay(bi,d,"kunde",e.target.value)}/>
             <input className="k2-in s" value={D.anr} placeholder={tt("A-Nr.")} onChange={e=>setDay(bi,d,"anr",e.target.value)}/>
             <button className="linkbtn" style={{marginLeft:"auto"}} title={tt("Vorschlag: verfügbare Mitarbeiter — bestes zuerst (verfügbar · gute Note · günstiger Satz · faire Auslastung)")}
               onClick={()=>setFreiOpen({...freiOpen,[d]:!freiOpen[d]})}>🏅 {tt("frei")}: {freiFor(d).length}</button></div>

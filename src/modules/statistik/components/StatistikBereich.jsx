@@ -232,9 +232,11 @@ function RechnungZeitraumVorschlag({ fin, setFin, rechnreg, toast }) {
               <td className="mono">{r.anr || "—"}</td>
               <td className="r tnum">{eur(r.eingNetto != null ? r.eingNetto : r.brutto)}</td>
               <td>
-                <input className="inp" type="date" style={{ width: 138 }} value={von} onChange={(e) => setZ(r.nr, { von: e.target.value })} />
-                <span> – </span>
-                <input className="inp" type="date" style={{ width: 138 }} value={bis} onChange={(e) => setZ(r.nr, { bis: e.target.value })} />
+                <div className="zr-cell">
+                  <input className="inp zr-date" type="date" value={von} onChange={(e) => setZ(r.nr, { von: e.target.value })} />
+                  <span className="zr-sep"> – </span>
+                  <input className="inp zr-date" type="date" value={bis} onChange={(e) => setZ(r.nr, { bis: e.target.value })} />
+                </div>
               </td>
               <td>{akz ? <span className="wchip green">✓ {tt("übernommen")}</span>
                 : ov ? <span className="wchip amber">{tt("geändert")}</span>
