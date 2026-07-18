@@ -16,13 +16,14 @@
 import { weekEinsaetze } from "../../lib/woche.js";
 import { isSakraFn, maByName } from "../../lib/lohn.js";
 
-// Rôles Dispo membres du canal (au-delà des Sakras). Le Teamleiter arrive en P5 ;
-// tant que le rôle n'existe pas, l'Administrator (master) tient ce fallback.
+// Rôles Dispo membres du canal (au-delà des Sakras). Wortlaut §14 : la Chefin/GF,
+// l'Administrator et le Teamleiter en sont membres et peuvent interagir. Le rôle
+// teamleiter existe depuis P5 (décision 18.07) — plus de fallback vers master.
 export const KANAL_ROLLEN = [
-  { drole: "lnb",    label: "LN-Management" },
-  { drole: "chefin", label: "Geschäftsführung" },
-  { drole: "master", label: "Administrator" },
-  // TODO(P5) : { drole: "teamleiter", label: "Teamleitung" } — cf. escalade LN.
+  { drole: "lnb",        label: "LN-Management" },
+  { drole: "chefin",     label: "Geschäftsführung" },
+  { drole: "teamleiter", label: "Teamleiter" },
+  { drole: "master",     label: "Administrator" },
 ];
 
 /** true si ce rôle Dispo peut écrire dans le canal (membres non-Sakra). */

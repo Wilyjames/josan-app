@@ -205,11 +205,10 @@ export function useLnManagement(data, week, wi, opts = {}) {
       setHaken(e, "ln", false);
       sync(r.ln);
       await notifySakra(e, false, grundLabel(grundId), note);
-      // Escalade Teamleiter à partir du 2ᵉ rejet — le rôle teamleiter arrive en
-      // P5 ; en attendant, fallback documenté vers GF (geschaeftsfuehrung).
-      // TODO(P5) : cibler an:"dispo:teamleiter" une fois le rôle créé.
+      // Escalade Teamleiter à partir du 2ᵉ rejet (Wortlaut §14, décision 18.07 :
+      // l'escalade LN vise le Teamleiter, qui existe désormais comme profil).
       if (r.eskalation)
-        await melde({ an: "dispo:chefin", typ: "ln_eskalation", prioritaet: "kritisch",
+        await melde({ an: "dispo:teamleiter", typ: "ln_eskalation", prioritaet: "kritisch",
           titel: `LN ${r.anzahl}× abgelehnt — Eskalation`,
           text: `${e.title} · ${e.sakra || "?"} — ${r.anzahl} Ablehnungen. Bitte prüfen.`,
           ziel: { view: "ln" } });

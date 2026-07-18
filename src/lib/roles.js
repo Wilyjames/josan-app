@@ -1,13 +1,22 @@
 import { emLow } from "./format.js";
 
 // ---------- Rollen & Zugriff Disposition (V10) ----------
-export const ROLLEN_DEF={chefin:"",einsatzleiter:"",statistiker:"",kraftstoff:"",lohn:"",material:"",lnb:""};
-export const DROLE_ORDER=["chefin","einsatzleiter","statistiker","lohn","kraftstoff","material","lnb"];
-// P3 : « Fuhrpark & Kraftstoff » → « Kraftstoff » (le profil Fuhrpark v2 est séparé, §3.1)
-export const DROLE_LABEL={master:"Administrator",chefin:"Geschäftsführung",einsatzleiter:"Einsatzleitung",statistiker:"Controlling",kraftstoff:"Kraftstoff",lohn:"Lohnbuchhaltung",material:"Materialwirtschaft",lnb:"LN-Management"};
-export const DROLE_IC={master:"👑",chefin:"💼",einsatzleiter:"🧭",statistiker:"📊",lohn:"💶",kraftstoff:"⛽",material:"📦",lnb:"✅"};
-export const DROLE_DESC={chefin:"voller Zugriff (wie Master)",einsatzleiter:"Cockpit · Planung · Bilanz · WhatsApp · Mitteilungen · Anträge (nur Urlaub/Krank/Tausch)",
+// P5 (décision 18.07) : ROLLEN_DEF porte le code démo (PIN) de chaque profil
+// Dispo — les 3 nouveaux profils = teamleiter / verwaltung / fuhrpark.
+export const ROLLEN_DEF={chefin:"",teamleiter:"",einsatzleiter:"",statistiker:"",kraftstoff:"",fuhrpark:"",verwaltung:"",lohn:"",material:"",lnb:""};
+export const DROLE_ORDER=["chefin","teamleiter","einsatzleiter","statistiker","lohn","kraftstoff","fuhrpark","verwaltung","material","lnb"];
+// P3→P5 : « Kraftstoff » et « Fuhrpark » sont deux profils DISTINCTS (Wortlaut
+// 17.07 : « fuhrpark est un profil a lui tt seul il ne doit pas etre melanger a
+// krafstoff »). Décision 18.07 : les 3 nouveaux profils = Teamleiter / Verwaltung
+// / Fuhrpark ; « Controlling » est renommé « Statistiker » (Wortlaut : « tu vas
+// changer u vs mettre statistiker »). Einsatzleiter = Einsatzplaner (un seul profil).
+export const DROLE_LABEL={master:"Administrator",chefin:"Geschäftsführung",teamleiter:"Teamleiter",einsatzleiter:"Einsatzleitung",statistiker:"Statistiker",kraftstoff:"Kraftstoff",fuhrpark:"Fuhrpark",verwaltung:"Verwaltung",lohn:"Lohnbuchhaltung",material:"Materialwirtschaft",lnb:"LN-Management"};
+export const DROLE_IC={master:"👑",chefin:"💼",teamleiter:"🎯",einsatzleiter:"🧭",statistiker:"📊",lohn:"💶",kraftstoff:"⛽",fuhrpark:"🚐",verwaltung:"🗂️",material:"📦",lnb:"✅"};
+export const DROLE_DESC={chefin:"voller Zugriff (wie Master)",teamleiter:"Koordination · Aufgaben zuweisen & überwachen · Eskalationen · Sakra-Kanal · Verlauf global",
+  einsatzleiter:"Cockpit · Planung · Bilanz · WhatsApp · Mitteilungen · Anträge (nur Urlaub/Krank/Tausch)",
   statistiker:"Statistik & Gewinn-Cockpit · Übersichten · Bilanz (Lesen)",kraftstoff:"Kraftstoff-Anfragen · Belege & Konten · Bericht · Wochenplan (nur Lesen, Spalte „mit Auto“)",
+  fuhrpark:"Fuhrpark-Cockpit · Fahrzeuge ↔ Mitarbeiter · TÜV & Ereignisse · Wochenplan (Lesen) · Statistik",
+  verwaltung:"Mitarbeiter-Dossiers (inkl. medizinisch) · Schulungen · Urlaub-Verwaltung · Kfz-Kosten",
   lohn:"Lohnabrechnungen & Stundenlöhne",material:"nur Material je Woche",
   lnb:"Leistungsnachweise prüfen & verwalten"};
 // Identité d'un accès Disposition (pour messagerie & Showroom) — clés par e-mail
@@ -27,11 +36,26 @@ export const STATS_BASE=["plan","quartal","bilanz","monat"];
 export const DISPO_ALLOW={
  master:["cockpit","monat","finanzen","plan","quartal","bilanz","fuel","material","ln","wa","unbest","msgs","antr","lohn","lohnmonat","loehne","speicher","stamm","konto","showroom"],
  chefin:["cockpit","monat","finanzen","plan","quartal","bilanz","fuel","material","ln","wa","unbest","msgs","antr","lohn","lohnmonat","loehne","speicher","stamm","konto","showroom"],
+ // Décision 18.07 : le Teamleiter coordonne et überwacht TOUT (objectifs
+ // jour/semaine, s'assure que tous les Anfragen sont répondus, tâches
+ // bidirectionnelles avec la GF, escalades LN/Bestätigungen, canal Sakras,
+ // Verlauf global). Niveau stats_voll (§3.4). Ses vues propres (Todo-Kalender,
+ // Team-Planung, Aufgaben-Überwachung) sont livrées aux étapes suivantes.
+ teamleiter:["cockpit",...STATS_BASE,"finanzen","fuel","material","ln","wa","unbest","msgs","antr","konto","showroom"],
  einsatzleiter:["cockpit",...STATS_BASE,"wa","unbest","msgs","antr","konto","showroom"],
  statistiker:[...STATS_BASE,"finanzen","konto","showroom"],
  // A4 : + le pack STATS_BASE (dont "plan" en LECTURE SEULE — PlanEdit gèle
  // toute mutation pour ce rôle, sauf la colonne « mit Auto » §3.2).
  kraftstoff:[...STATS_BASE,"fuel","msgs","konto","showroom"],
+ // Fuhrpark = profil SÉPARÉ de Kraftstoff (Wortlaut 17.07). Ses écrans
+ // véhicules (Cockpit Fuhrpark, Zuordnung Auto↔MA, TÜV, Ereignisse, « Fahrten
+ // je Fahrzeug ») sont livrés aux étapes suivantes ; ici : Wochenplan (Lesen)
+ // + pack stats de base (§3.4 stats_kosten).
+ fuhrpark:[...STATS_BASE,"msgs","konto","showroom"],
+ // Verwaltung : dossiers MA (inkl. medizinisch — accès loggé DSGVO), Schulungen,
+ // Urlaub-Verwaltung, Kfz-Kosten ; traite les Anträge (Urlaub/Krank) et gère
+ // les Stammdaten (mitarbeiter.write). Ses écrans dédiés arrivent ensuite.
+ verwaltung:[...STATS_BASE,"stamm","antr","msgs","konto","showroom"],
  lohn:[...STATS_BASE,"lohnmonat","lohn","loehne","msgs","konto","showroom"],
  material:[...STATS_BASE,"material","msgs","konto","showroom"],
  lnb:[...STATS_BASE,"ln","speicher","msgs","konto","showroom"]};
@@ -51,6 +75,6 @@ export const BILANZ_SECS={
 // ---------- Mitteilungs-Themen je Rolle (V10.1) ----------
 export const TOPICS={allgemein:"Allgemein",problem:"Problem",lohn:"Lohn",kraftstoff:"Kraftstoff",material:"Material",ln:"LN"};
 export const TOPIC_C={allgemein:"#31598A",problem:"#8B1E1E",lohn:"#8F7434",kraftstoff:"#B45A1B",material:"#5B3E7A",ln:"#2F6B33"};
-export const ROLE_TOPICS={master:Object.keys(TOPICS),chefin:Object.keys(TOPICS),
- einsatzleiter:["allgemein","problem"],lohn:["lohn"],kraftstoff:["kraftstoff"],material:["material"],statistiker:[],lnb:["ln"]};
+export const ROLE_TOPICS={master:Object.keys(TOPICS),chefin:Object.keys(TOPICS),teamleiter:Object.keys(TOPICS),
+ einsatzleiter:["allgemein","problem"],lohn:["lohn"],kraftstoff:["kraftstoff"],fuhrpark:["allgemein","problem"],verwaltung:["allgemein","problem"],material:["material"],statistiker:[],lnb:["ln"]};
 export const msgTopic=(m)=>(m&&m.topic)||"allgemein";

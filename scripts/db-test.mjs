@@ -2074,6 +2074,190 @@ await alsServer();
 if (rTbb.bereits_verarbeitet === true) ok("rejeu tankbeleg_baustelle_zuordnen → bereits_verarbeitet");
 else ko("rejeu tankbeleg_baustelle_zuordnen — aurait dû être ignoré");
 
+// ===========================================================================
+// U. P5 — Registre documentaire (planbar J-30/J-7), coûts, notation, todos,
+//    sonstige Anträge + gate DSGVO (note invisible au MA, medizinisch loggé,
+//    export Art. 15). Wortlaut §2.5/§2.6/§2.7 + §3.4/§3.5, décisions 18.07.
+// ===========================================================================
+abschnitt("U. P5 — Dokumente/planbar, Kosten, Notation, Todos, DSGVO");
+
+// Profil Lohn (Vorschuss) — les autres (verw/tl/gf/stat/fp/leiter) existent déjà.
+U.lohn = "00000000-0000-4000-8000-000000000026";
+await db.exec(`
+  insert into auth.users (id, email) values ('${U.lohn}', 'lohn@test');
+  insert into public.profiles (id, email, role, rolle) values
+    ('${U.lohn}', 'lohn@test', 'dispo', 'lohn');
+`);
+
+// Types de documents : DT_SCHEIN & DT_MED sont Voraussetzung pour SIPO ; DT_FREI
+// (sans Voraussetzung) ne bloque jamais le planbar.
+const DT_SCHEIN = await wert(`insert into public.dokument_typen (name, kategorie, voraussetzung_fuer_funktionen, warnung_tage) values ('Sachkundeschein', 'schein', '{SIPO}', '{30,7}') returning id`);
+const DT_MED    = await wert(`insert into public.dokument_typen (name, kategorie, voraussetzung_fuer_funktionen, warnung_tage) values ('G25 Untersuchung', 'medizinisch', '{SIPO}', '{30,7}') returning id`);
+const DT_FREI   = await wert(`insert into public.dokument_typen (name, kategorie) values ('Sonstiges', 'sonstiges') returning id`);
+
+// --- 1) status dérivé de ma_dokumente (fonction + snapshot trigger) ---------
+await erwarte("dokument_status_wert(null) = unbefristet", `select public.dokument_status_wert(null, '{30,7}')`, [], "unbefristet");
+await erwarte("dokument_status_wert(+60 j) = gueltig", `select public.dokument_status_wert(current_date + 60, '{30,7}')`, [], "gueltig");
+await erwarte("dokument_status_wert(+20 j) = laeuft_ab (dans la fenêtre 30)", `select public.dokument_status_wert(current_date + 20, '{30,7}')`, [], "laeuft_ab");
+await erwarte("dokument_status_wert(-1 j) = abgelaufen", `select public.dokument_status_wert(current_date - 1, '{30,7}')`, [], "abgelaufen");
+const DK1 = await wert(`insert into public.ma_dokumente (mitarbeiter_id, typ_id, ablauf_am) values ($1, $2, current_date + 60) returning id`, [M3, DT_SCHEIN]);
+await erwarte("snapshot trigger : doc +60 j → status gueltig", `select status from public.ma_dokumente where id = $1`, [DK1], "gueltig");
+const DK2 = await wert(`insert into public.ma_dokumente (mitarbeiter_id, typ_id, ablauf_am) values ($1, $2, current_date + 20) returning id`, [M3, DT_SCHEIN]);
+await erwarte("snapshot trigger : doc +20 j → status laeuft_ab", `select status from public.ma_dokumente where id = $1`, [DK2], "laeuft_ab");
+
+// --- 2) planbar : un Voraussetzungs-Dokument expiré bloque la planification ---
+await erwarte("M1 (SIPO) planbar au départ", `select planbar from public.mitarbeiter where id = $1`, [M1], "true");
+const evGesperrtVor = await wert(`select count(*) from public.event_log where typ = 'mitarbeiter.planbar_gesperrt' and ref_id = $1`, [M1]);
+const DKX = await wert(`insert into public.ma_dokumente (mitarbeiter_id, typ_id, ablauf_am) values ($1, $2, current_date - 1) returning id`, [M1, DT_SCHEIN]);
+await erwarte("doc Voraussetzung expiré → M1 planbar=false (trigger)", `select planbar from public.mitarbeiter where id = $1`, [M1], "false");
+await erwarte("… notification à l'Einsatzleiter (dokument_planbar)", `select count(*) from public.notifications where empfaenger_id = $1 and typ = 'dokument_planbar'`, [U.leiter], "1");
+await erwarte("… notification à la Verwaltung (dokument_planbar)", `select count(*) from public.notifications where empfaenger_id = $1 and typ = 'dokument_planbar'`, [U.verw], "1");
+await erwarte("… todo auto_vorschlag créée (rôle verwaltung, ref M1)", `select count(*) from public.todos where quelle = 'auto_vorschlag' and besitzer_rolle = 'verwaltung' and ref_id = $1`, [M1], "1");
+await erwarte("… event mitarbeiter.planbar_gesperrt journalisé", `select count(*) > $2 from public.event_log where typ = 'mitarbeiter.planbar_gesperrt' and ref_id = $1`, [M1, evGesperrtVor], "true");
+await db.query(`update public.ma_dokumente set ablauf_am = current_date + 60 where id = $1`, [DKX]);
+await erwarte("doc renouvelé → M1 planbar=true (trigger)", `select planbar from public.mitarbeiter where id = $1`, [M1], "true");
+await erwarte("… event mitarbeiter.planbar_frei journalisé", `select count(*) >= 1 from public.event_log where typ = 'mitarbeiter.planbar_frei' and ref_id = $1`, [M1], "true");
+// Overlap : un doc Voraussetzung SIPO expiré ne bloque PAS un MA SAKRA (M2).
+await db.query(`insert into public.ma_dokumente (mitarbeiter_id, typ_id, ablauf_am) values ($1, $2, current_date - 5)`, [M2, DT_SCHEIN]);
+await erwarte("Voraussetzung {SIPO} expirée n'affecte pas M2 (SAKRA) — planbar reste true", `select planbar from public.mitarbeiter where id = $1`, [M2], "true");
+
+// --- 3) scan J-30/J-7 (dokumente_ablauf_pruefen), idempotent -----------------
+await db.query(`insert into public.ma_dokumente (mitarbeiter_id, typ_id, ablauf_am) values ($1, $2, current_date + 30)`, [M3, DT_SCHEIN]);
+await db.query(`insert into public.ma_dokumente (mitarbeiter_id, typ_id, ablauf_am) values ($1, $2, current_date + 7)`, [M3, DT_SCHEIN]);
+const scan1 = js(await un(`select public.dokumente_ablauf_pruefen() as r`));
+if (Number(scan1.alerts) >= 2) ok(`scan J-30/J-7 → ${scan1.alerts} alertes émises`);
+else ko(`scan J-30/J-7 → attendu ≥ 2 alertes, obtenu ${scan1.alerts}`);
+await erwarte("alerte J-30 journalisée (dokument.ablauf_warnung, tage=30)", `select count(*) >= 1 from public.event_log where typ = 'dokument.ablauf_warnung' and payload ->> 'tage' = '30'`, [], "true");
+await erwarte("alerte J-7 journalisée (tage=7)", `select count(*) >= 1 from public.event_log where typ = 'dokument.ablauf_warnung' and payload ->> 'tage' = '7'`, [], "true");
+await erwarte("erinnerungen dokument_ablauf créées (≥ 2)", `select count(*) >= 2 from public.erinnerungen where typ = 'dokument_ablauf'`, [], "true");
+const warnVor = await wert(`select count(*) from public.event_log where typ = 'dokument.ablauf_warnung'`);
+await db.query(`select public.dokumente_ablauf_pruefen()`);
+await erwarte("re-scan idempotent : aucune nouvelle alerte (même jour, même palier)", `select count(*) from public.event_log where typ = 'dokument.ablauf_warnung'`, [], warnVor);
+
+// --- 4) zuverlaessigkeit : recalcul par trigger + note INVISIBLE au MA -------
+await erwarte("M1 zuverlaessigkeit null au départ", `select zuverlaessigkeit is null from public.mitarbeiter where id = $1`, [M1], "true");
+await db.query(`insert into public.ma_bewertung_ereignisse (mitarbeiter_id, quelle, delta) values ($1, 'manuell', -10)`, [M1]);
+await erwarte("event -10 → zuverlaessigkeit = 90 (Startwert 100)", `select zuverlaessigkeit from public.mitarbeiter where id = $1`, [M1], "90");
+await db.query(`insert into public.ma_bewertung_ereignisse (mitarbeiter_id, quelle, delta) values ($1, 'puenktlichkeit', 5)`, [M1]);
+await erwarte("event +5 → zuverlaessigkeit = 95", `select zuverlaessigkeit from public.mitarbeiter where id = $1`, [M1], "95");
+const BEV = await wert(`insert into public.ma_bewertung_ereignisse (mitarbeiter_id, quelle, delta) values ($1, 'manuell', -200) returning id`, [M1]);
+await erwarte("event -200 → note bornée à 0 (somme pondérée [0,100])", `select zuverlaessigkeit from public.mitarbeiter where id = $1`, [M1], "0");
+await db.query(`delete from public.ma_bewertung_ereignisse where id = $1`, [BEV]);
+await erwarte("suppression de l'event → recalcul à 95", `select zuverlaessigkeit from public.mitarbeiter where id = $1`, [M1], "95");
+// Colonne zuverlaessigkeit retirée à authenticated (invisible même au MA).
+await als("mitarbeiter", U.ma1);
+await erwarteFehler("MA ne lit PAS la note (colonne zuverlaessigkeit revoquée)", `select zuverlaessigkeit from public.mitarbeiter where id = '${M1}'`, [], "permission denied");
+await erwarte("MA ne voit AUCUN ma_bewertung_ereignis (RLS §3.4)", `select count(*) from public.ma_bewertung_ereignisse`, [], "0");
+await erwarte("MA : mitarbeiter_bewertung = 0 ligne (note réservée Dispo/direction)", `select count(*) from public.mitarbeiter_bewertung`, [], "0");
+await als("kraftstoff", U.kraft);
+await erwarteFehler("Kraftstoff (non habilité) ne lit pas la colonne note", `select zuverlaessigkeit from public.mitarbeiter`, [], "permission denied");
+await als("verwaltung", U.verw);
+await erwarte("Verwaltung ne voit pas la note (pas dans bewertung.select) — 0 ligne", `select count(*) from public.mitarbeiter_bewertung`, [], "0");
+await als("einsatzleiter", U.leiter);
+await erwarteFehler("Einsatzleiter non plus ne lit pas la colonne directement", `select zuverlaessigkeit from public.mitarbeiter`, [], "permission denied");
+await erwarte("Einsatzleiter lit la note via la vue mitarbeiter_bewertung", `select zuverlaessigkeit from public.mitarbeiter_bewertung where id = $1`, [M1], "95");
+await erwarte("Einsatzleiter voit les ma_bewertung_ereignisse (bewertung.select)", `select count(*) >= 2 from public.ma_bewertung_ereignisse where mitarbeiter_id = $1`, [M1], "true");
+await als("teamleiter", U.tl);
+await erwarte("Teamleiter lit aussi la note (mitarbeiter_bewertung)", `select count(*) >= 1 from public.mitarbeiter_bewertung`, [], "true");
+await alsServer();
+
+// --- 5) Stellungnahmen : baustellen.stellungnahme_aktiv + note du Verursacher -
+const BSTELL = await wert(`insert into public.baustellen (name, kunde) values ('BS Stellungnahme', 'DB Netz') returning id`);
+await erwarte("baustelle sans Stellungnahme → stellungnahme_aktiv false", `select stellungnahme_aktiv from public.baustellen where id = $1`, [BSTELL], "false");
+const STELL = await wert(`insert into public.stellungnahmen (baustelle_id, betreff, status) values ($1, 'Sicherheitsverstoß', 'offen') returning id`, [BSTELL]);
+await erwarte("Stellungnahme offen → baustelle.stellungnahme_aktiv true (trigger)", `select stellungnahme_aktiv from public.baustellen where id = $1`, [BSTELL], "true");
+await db.query(`insert into public.stellungnahme_verursacher (stellungnahme_id, mitarbeiter_id) values ($1, $2)`, [STELL, M1]);
+await erwarte("Verursacher ajouté → ma_bewertung_ereignis quelle 'stellungnahme'", `select count(*) from public.ma_bewertung_ereignisse where mitarbeiter_id = $1 and quelle = 'stellungnahme'`, [M1], "1");
+await erwarte("… la note du Verursacher baisse de 5 (95 → 90)", `select zuverlaessigkeit from public.mitarbeiter where id = $1`, [M1], "90");
+await db.query(`update public.stellungnahmen set status = 'erledigt', erledigt_am = now() where id = $1`, [STELL]);
+await erwarte("Stellungnahme erledigt → baustelle.stellungnahme_aktiv false (trigger)", `select stellungnahme_aktiv from public.baustellen where id = $1`, [BSTELL], "false");
+await als("mitarbeiter", U.ma1);
+await erwarte("MA ne voit AUCUNE Stellungnahme (RLS)", `select count(*) from public.stellungnahmen`, [], "0");
+await als("einsatzleiter", U.leiter);
+await erwarte("Einsatzleiter voit les Stellungnahmen (§2.6)", `select count(*) >= 1 from public.stellungnahmen`, [], "true");
+await alsServer();
+
+// --- 6) kosten_positionen : par rôle (N2) + catégorie libre --------------------
+await als("verwaltung", U.verw);
+await erwarteAffected("Verwaltung saisit un coût standard (steuern)", `insert into public.kosten_positionen (kategorie, betrag, baustelle_id) values ('steuern', 250.00, '${B1}')`, [], 1);
+await als("statistiker", U.stat);
+await erwarteAffected("Statistiker erfasst un coût libre (frei + libellé)", `insert into public.kosten_positionen (kategorie, kategorie_frei, betrag) values ('frei', 'Sonderprojekt', 99.90)`, [], 1);
+await erwarteFehler("catégorie 'frei' sans libellé → refusée (CHECK)", `insert into public.kosten_positionen (kategorie, betrag) values ('frei', 10.00)`, [], "kosten_frei_label");
+await als("kraftstoff", U.kraft);
+await erwarteFehler("Kraftstoff n'écrit pas de kosten_positionen (RLS)", `insert into public.kosten_positionen (kategorie, betrag) values ('leasing', 500.00)`, [], "row-level security");
+await als("statistiker", U.stat);
+await erwarte("Statistiker lit les kosten_positionen (remontée §20)", `select count(*) >= 2 from public.kosten_positionen`, [], "true");
+await als("mitarbeiter", U.ma1);
+await erwarte("MA ne lit pas les kosten_positionen (0 ligne)", `select count(*) from public.kosten_positionen`, [], "0");
+await alsServer();
+await erwarte("erstellt_rolle rempli côté serveur (traçabilité N2)", `select erstellt_rolle from public.kosten_positionen where kategorie = 'steuern' and baustelle_id = $1`, [B1], "verwaltung");
+
+// --- 7) todos : assignation + Organisation vorgeschlagen + retour demandeur ----
+await als("teamleiter", U.tl);
+const TODO1 = await wert(`insert into public.todos (besitzer_id, titel, quelle, zugewiesen_von, deadline) values ('${U.verw}', 'Fahrzeugliste prüfen', 'zugewiesen', '${U.tl}', now() + interval '2 days') returning id`);
+await alsServer();
+await erwarte("Teamleiter assigne une tâche → besitzer Verwaltung", `select besitzer_id from public.todos where id = $1`, [TODO1], U.verw);
+await erwarte("… notification todo_zugewiesen au destinataire", `select count(*) from public.notifications where empfaenger_id = $1 and typ = 'todo_zugewiesen' and ref_id = $2`, [U.verw, TODO1], "1");
+await als("verwaltung", U.verw);
+await erwarte("Verwaltung voit SA tâche assignée", `select count(*) from public.todos where id = $1`, [TODO1], "1");
+await erwarteAffected("Verwaltung propose une Organisation (vorgeschlagen + deadline)", `update public.todos set organisation_status = 'vorgeschlagen', organisation_deadline = now() + interval '1 day' where id = '${TODO1}'`, [], 1);
+await als("mitarbeiter", U.ma1);
+await erwarte("MA ne voit pas les todos d'un profil Dispo", `select count(*) from public.todos where id = $1`, [TODO1], "0");
+await alsServer();
+await erwarte("… retour au demandeur : notification todo_organisation au Teamleiter", `select count(*) from public.notifications where empfaenger_id = $1 and typ = 'todo_organisation' and ref_id = $2`, [U.tl, TODO1], "1");
+await erwarte("… event todo.organisation_vorgeschlagen journalisé", `select count(*) from public.event_log where typ = 'todo.organisation_vorgeschlagen' and ref_id = $1`, [TODO1], "1");
+await als("teamleiter", U.tl);
+await erwarteAffected("Teamleiter accepte l'Organisation (überwachung)", `update public.todos set organisation_status = 'akzeptiert' where id = '${TODO1}'`, [], 1);
+await erwarte("Teamleiter voit TOUTES les tâches (todos.uebersicht)", `select count(*) >= 1 from public.todos`, [], "true");
+await als("verwaltung", U.verw);
+await erwarteAffected("Verwaltung crée sa propre tâche (source 'selbst')", `insert into public.todos (besitzer_id, titel, quelle) values ('${U.verw}', 'Ablage sortieren', 'selbst')`, [], 1);
+await erwarteFehler("Verwaltung ne s'auto-assigne pas une tâche 'zugewiesen' (pas todos.zuweisen)", `insert into public.todos (besitzer_id, titel, quelle, zugewiesen_von) values ('${U.verw}', 'X', 'zugewiesen', '${U.verw}')`, [], "row-level security");
+await erwarte("Verwaltung voit la todo auto de son rôle (planbar) via besitzer_rolle", `select count(*) >= 1 from public.todos where quelle = 'auto_vorschlag' and besitzer_rolle = 'verwaltung'`, [], "true");
+await alsServer();
+
+// --- 8) sonstige_antraege : Tausch / Vorschuss --------------------------------
+await als("mitarbeiter", U.ma1);
+await erwarteAffected("MA dépose un Vorschuss-Antrag (avec Betrag)", `insert into public.sonstige_antraege (mitarbeiter_id, typ, betrag, grund) values ('${M1}', 'vorschuss', 500.00, 'Umzug')`, [], 1);
+await erwarteFehler("Vorschuss sans Betrag → refusé (CHECK)", `insert into public.sonstige_antraege (mitarbeiter_id, typ) values ('${M1}', 'vorschuss')`, [], "sonstiger_vorschuss_betrag");
+await erwarteAffected("MA dépose un Tausch-Antrag", `insert into public.sonstige_antraege (mitarbeiter_id, typ, ziel_mitarbeiter_id, grund) values ('${M1}', 'tausch', '${M2}', 'Arzttermin')`, [], 1);
+await erwarteFehler("MA ne dépose pas un Antrag déjà genehmigt (RLS)", `insert into public.sonstige_antraege (mitarbeiter_id, typ, betrag, status) values ('${M1}', 'vorschuss', 100.00, 'genehmigt')`, [], "row-level security");
+await als("mitarbeiter", U.ma2);
+await erwarte("MA2 ne voit pas les Anträge de M1 (RLS)", `select count(*) from public.sonstige_antraege where mitarbeiter_id = $1`, [M1], "0");
+await als("lohn", U.lohn);
+await erwarte("Lohn voit les sonstige_antraege (antraege.sonstige.select)", `select count(*) >= 1 from public.sonstige_antraege`, [], "true");
+await erwarteAffected("Lohn genehmigt un Vorschuss", `update public.sonstige_antraege set status = 'genehmigt', bearbeitet_von = '${U.lohn}' where mitarbeiter_id = '${M1}' and typ = 'vorschuss' and status = 'beantragt'`, [], 1);
+await alsServer();
+
+// --- 9) DSGVO : medizinisch loggé / inaccessible + export Art. 15 --------------
+const DFILE = await wert(`insert into public.dateien (pfad, klassifikation) values ('med/g25-anna.pdf', 'medizinisch') returning id`);
+const DMED  = await wert(`insert into public.ma_dokumente (mitarbeiter_id, typ_id, datei_id, ablauf_am) values ($1, $2, $3, current_date + 120) returning id`, [M1, DT_MED, DFILE]);
+const DNORM = await wert(`insert into public.ma_dokumente (mitarbeiter_id, typ_id, ablauf_am) values ($1, $2, current_date + 120) returning id`, [M1, DT_FREI]);
+await als("mitarbeiter", U.ma1);
+await erwarte("MA ne voit PAS ses documents médicaux (RLS restreinte)", `select count(*) from public.ma_dokumente where id = $1`, [DMED], "0");
+await erwarte("MA voit ses documents NON médicaux (propriétaire)", `select count(*) from public.ma_dokumente where id = $1`, [DNORM], "1");
+await als("einsatzleiter", U.leiter);
+await erwarte("Einsatzleiter ne voit pas le document médical (pas medizinisch.select)", `select count(*) from public.ma_dokumente where id = $1`, [DMED], "0");
+await erwarte("Einsatzleiter voit les MÉTADONNÉES (ablauf_am) via ma_dokumente_meta", `select count(*) >= 1 from public.ma_dokumente_meta where id = $1`, [DMED], "true");
+await erwarteFehler("Einsatzleiter ne peut pas ouvrir le document médical (RPC → 42501)", `select public.dokument_medizinisch_oeffnen('${DMED}')`, [], "medizinisch.select");
+await als("verwaltung", U.verw);
+await erwarte("Verwaltung voit le document médical (RLS medizinisch.select)", `select count(*) from public.ma_dokumente where id = $1`, [DMED], "1");
+const oeffnen = js(await un(`select public.dokument_medizinisch_oeffnen('${DMED}') as r`));
+if (oeffnen && oeffnen.datei_id === DFILE) ok("Verwaltung ouvre le document médical (fichier retourné via RPC)");
+else ko(`ouverture médicale → datei_id attendu ${DFILE}, obtenu ${oeffnen && oeffnen.datei_id}`);
+await alsServer();
+await erwarte("… l'accès médical est JOURNALISÉ (Art. 9 DSGVO)", `select count(*) >= 1 from public.event_log where typ = 'dokument.medizinisch_geoeffnet' and ref_id = $1`, [DMED], "true");
+await als("verwaltung", U.verw);
+const exp = js(await un(`select public.dsgvo_export('${M1}') as r`));
+if (exp && exp.mitarbeiter && Number(exp.mitarbeiter.zuverlaessigkeit) === 90) ok("dsgvo_export : dossier Art. 15 avec la note (zuverlaessigkeit=90)");
+else ko(`dsgvo_export → note attendue 90, obtenu ${exp && exp.mitarbeiter && exp.mitarbeiter.zuverlaessigkeit}`);
+if (exp && Array.isArray(exp.bewertung) && exp.bewertung.length >= 2) ok("dsgvo_export inclut les événements de notation");
+else ko("dsgvo_export → événements de notation manquants");
+await alsServer();
+await erwarte("… l'export DSGVO est journalisé", `select count(*) >= 1 from public.event_log where typ = 'dsgvo.export' and ref_id = $1`, [M1], "true");
+await als("einsatzleiter", U.leiter);
+await erwarteFehler("Einsatzleiter ne peut pas lancer un export DSGVO (42501)", `select public.dsgvo_export('${M1}')`, [], "dsgvo.export");
+await alsServer();
+
 // ---------------------------------------------------------------------------
 // Bilan
 // ---------------------------------------------------------------------------

@@ -258,6 +258,105 @@ insert into public.role_permissions (rolle, permission) values
   ('administrator',      'ln.bearbeiten')
 on conflict do nothing;
 
+-- P5 — Registre documentaire (§2.5). Catalogue lisible par tous (formulaires) ;
+-- documents non-médicaux : lecture Verwaltung/direction + MA propriétaire (policy),
+-- médicaux : Verwaltung/GF/Admin avec accès fichier LOGGÉ (RPC) ; métadonnées
+-- (ablauf_am) pour l'Einsatzleiter (suivi planbar + alertes J-30/J-7).
+insert into public.role_permissions (rolle, permission) values
+  ('verwaltung',         'dokumente.select'),
+  ('administrator',      'dokumente.select'),
+  ('geschaeftsfuehrung', 'dokumente.select'),
+  ('verwaltung',         'dokumente.write'),
+  ('administrator',      'dokumente.write'),
+  ('verwaltung',         'dokumente.medizinisch.select'),
+  ('administrator',      'dokumente.medizinisch.select'),
+  ('geschaeftsfuehrung', 'dokumente.medizinisch.select'),
+  ('einsatzleiter',      'dokumente.meta.select'),
+  ('teamleiter',         'dokumente.meta.select'),
+  ('verwaltung',         'dokumente.meta.select'),
+  ('administrator',      'dokumente.meta.select'),
+  ('geschaeftsfuehrung', 'dokumente.meta.select')
+on conflict do nothing;
+
+-- P5 — Schulungen (§2.5) : gérées par la Verwaltung, kosten remontent au Statistiker.
+insert into public.role_permissions (rolle, permission) values
+  ('verwaltung',         'schulungen.select'),
+  ('administrator',      'schulungen.select'),
+  ('geschaeftsfuehrung', 'schulungen.select'),
+  ('teamleiter',         'schulungen.select'),
+  ('statistiker',        'schulungen.select'),
+  ('verwaltung',         'schulungen.write'),
+  ('administrator',      'schulungen.write')
+on conflict do nothing;
+
+-- P5 — kosten_positionen (§2.5, correction N2) : la Verwaltung saisit les
+-- catégories standard ; le Statistiker consolide + catégories libres (flexible).
+insert into public.role_permissions (rolle, permission) values
+  ('statistiker',        'kosten.select'),
+  ('verwaltung',         'kosten.select'),
+  ('geschaeftsfuehrung', 'kosten.select'),
+  ('teamleiter',         'kosten.select'),
+  ('administrator',      'kosten.select'),
+  ('verwaltung',         'kosten.write'),
+  ('statistiker',        'kosten.write'),
+  ('administrator',      'kosten.write')
+on conflict do nothing;
+
+-- P5 — Notation (§2.6, §3.4) : note & Stellungnahmen visibles Einsatzleiter +
+-- direction (Teamleiter/GF/Admin), JAMAIS le Mitarbeiter (DSGVO). Écriture
+-- manuelle par la direction ; les triggers (definer) alimentent le reste.
+insert into public.role_permissions (rolle, permission) values
+  ('einsatzleiter',      'bewertung.select'),
+  ('teamleiter',         'bewertung.select'),
+  ('geschaeftsfuehrung', 'bewertung.select'),
+  ('administrator',      'bewertung.select'),
+  ('einsatzleiter',      'bewertung.write'),
+  ('teamleiter',         'bewertung.write'),
+  ('geschaeftsfuehrung', 'bewertung.write'),
+  ('administrator',      'bewertung.write'),
+  ('einsatzleiter',      'stellungnahmen.select'),
+  ('teamleiter',         'stellungnahmen.select'),
+  ('geschaeftsfuehrung', 'stellungnahmen.select'),
+  ('administrator',      'stellungnahmen.select'),
+  ('einsatzleiter',      'stellungnahmen.write'),
+  ('teamleiter',         'stellungnahmen.write'),
+  ('geschaeftsfuehrung', 'stellungnahmen.write'),
+  ('administrator',      'stellungnahmen.write')
+on conflict do nothing;
+
+-- P5 — Todos (§2.7, décision 18.07) : überwachung (voir TOUTES les tâches) et
+-- assignation par GF/Teamleiter/Admin ; chaque profil gère les siennes (policy).
+insert into public.role_permissions (rolle, permission) values
+  ('geschaeftsfuehrung', 'todos.uebersicht'),
+  ('teamleiter',         'todos.uebersicht'),
+  ('administrator',      'todos.uebersicht'),
+  ('geschaeftsfuehrung', 'todos.zuweisen'),
+  ('teamleiter',         'todos.zuweisen'),
+  ('administrator',      'todos.zuweisen')
+on conflict do nothing;
+
+-- P5 — Sonstige Anträge (§7 : Tausch/Vorschuss). Vorschuss → Lohn ; Tausch →
+-- Einsatzleiter ; le MA dépose/voir les siens (policy « propres lignes »).
+insert into public.role_permissions (rolle, permission) values
+  ('verwaltung',         'antraege.sonstige.select'),
+  ('lohn',               'antraege.sonstige.select'),
+  ('einsatzleiter',      'antraege.sonstige.select'),
+  ('teamleiter',         'antraege.sonstige.select'),
+  ('geschaeftsfuehrung', 'antraege.sonstige.select'),
+  ('administrator',      'antraege.sonstige.select'),
+  ('verwaltung',         'antraege.sonstige.write'),
+  ('lohn',               'antraege.sonstige.write'),
+  ('einsatzleiter',      'antraege.sonstige.write'),
+  ('administrator',      'antraege.sonstige.write')
+on conflict do nothing;
+
+-- P5 — DSGVO : export Art. 15 (dossier complet) réservé Verwaltung/GF/Admin (§3.5).
+insert into public.role_permissions (rolle, permission) values
+  ('verwaltung',         'dsgvo.export'),
+  ('geschaeftsfuehrung', 'dsgvo.export'),
+  ('administrator',      'dsgvo.export')
+on conflict do nothing;
+
 -- ---------------------------------------------------------------------------
 -- 2) plan_spalten_rechte — droits d'écriture colonne par colonne (§3.2.3).
 --    Standard : Einsatzplaner/-leiter (et direction) → tout, y compris le
@@ -329,6 +428,10 @@ insert into public.app_config (key, value) values
   ('arbzg',                          '{"ruhezeit_h":11,"max_stunden_tag":10,"ziel_stunden_woche":40}'),
   -- Urlaub : déchéance du report au 31.03 (plan Kasten/v2).
   ('urlaub_uebertrag_verfall',       '"03-31"'),
+  -- P5 — Notation (§2.6/§3.5) : Startwert de la note (somme pondérée bornée
+  -- [0,100], transparente Art. 22) + delta appliqué à un Verursacher de Stellungnahme.
+  ('zuverlaessigkeit_start',         '100'),
+  ('bewertung_delta_stellungnahme',  '-5'),
   -- Feature flags v2 : bascule par domaine read_from tables|kv (§6) — tout
   -- reste sur le KV tant que la migration du domaine n'est pas coupée.
   ('read_from',                      '{"planung":"kv","kraftstoff":"kv","ln":"kv","lohn":"kv","material":"kv","verwaltung":"kv","chat":"kv"}')
