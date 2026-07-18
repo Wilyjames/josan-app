@@ -36,7 +36,11 @@ export const rund2 = (x) => Math.round((+x || 0) * 100) / 100;
 // ============================================================
 export const LOHN_KONFIG_DEF = {
   ausfallBezahltZuschlaege: false, // Ausfall bezahlt : Grundlohn OHNE Zuschläge (règle §2.7) ; true = auch mit Zuschlägen
-  nurBestaetigt: false,            // true = seules les heures bestätigt (Bestätigung verte) comptent
+  // Wortlaut 18.07 : « s'il ne confirme pas, il reste au rouge et RIEN ne se calcule
+  // à son nom ; tout devient vert que lorsqu'il confirme ». → DÉFAUT = true : seules
+  // les heures bestätigt (Bestätigung verte, ou WhatsApp validée par l'Einsatzplaner)
+  // comptent. Peut être désactivé dans les Konditionen (nurBestaetigt:false explicite).
+  nurBestaetigt: true,
   rundung: "none",                 // 'none' | 'cent' | 'euro' — arrondi du Brutto par Mitarbeiter
   zielStundenWoche: 40,            // Ziel-Wochenstunden (repère Verlauf/Über-/Unterstunden)
 };
@@ -46,7 +50,8 @@ export function normLohnKonfig(k) {
   const rundung = ["none", "cent", "euro"].includes(x.rundung) ? x.rundung : "none";
   return {
     ausfallBezahltZuschlaege: !!x.ausfallBezahltZuschlaege,
-    nurBestaetigt: !!x.nurBestaetigt,
+    // défaut true (règle couleur) : seul un `false` EXPLICITE désactive le gating.
+    nurBestaetigt: x.nurBestaetigt !== false,
     rundung,
     zielStundenWoche: Number.isFinite(+x.zielStundenWoche) && +x.zielStundenWoche > 0 ? +x.zielStundenWoche : 40,
   };

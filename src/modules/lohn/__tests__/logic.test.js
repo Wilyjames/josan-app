@@ -166,9 +166,13 @@ describe("Option nur bestätigt (Bestätigung verte)", () => {
     einsatz({ id: "o", name: "Anton", date: new Date("2026-07-16") }),
   ];
   const statusMap = new Map([["g", { st: "bestaetigt" }], ["o", { st: "offen" }]]);
-  it("sans option : tout compte", () => {
-    const res = berechneLohnMonat({ einsaetze, sd: SD, konfig: LOHN_KONFIG_DEF, monat: "2026-07", statusMap });
+  it("option désactivée (nurBestaetigt:false) : tout compte", () => {
+    const res = berechneLohnMonat({ einsaetze, sd: SD, konfig: { nurBestaetigt: false }, monat: "2026-07", statusMap });
     expect(res.rows[0].count).toBe(2);
+  });
+  it("défaut (nurBestaetigt on) : seul l'Einsatz vert compte", () => {
+    const res = berechneLohnMonat({ einsaetze, sd: SD, konfig: LOHN_KONFIG_DEF, monat: "2026-07", statusMap });
+    expect(res.rows[0].count).toBe(1);
   });
   it("avec option : seul l'Einsatz vert compte", () => {
     const res = berechneLohnMonat({ einsaetze, sd: SD, konfig: { nurBestaetigt: true }, monat: "2026-07", statusMap });
