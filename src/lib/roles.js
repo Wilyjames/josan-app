@@ -38,7 +38,10 @@ export const DISPO_ALLOW={
  // Berichte = rapports remontés par toutes les Abteilungen. La GF peut aussi
  // coordonner (koord/todosall/ziele/ueberwachung, Wortlaut 18.07 : « elle peut
  // aussi assigner des tâches à tout le monde … überwachen »). Admin = tout.
- master:["cockpit","gfcockpit","berichte","koord","todosall","ziele","ueberwachung","monat","finanzen","plan","quartal","bilanz","fuel","fzliste","fzzuord","fzwartung","fzereignis","fzfahrten","fzkosten","material","ln","wa","unbest","msgs","antr","lohn","lohnmonat","loehne","speicher","stamm","dokumente","schulungen","urlaubverw","kosten","psakleidung","medizinisch","notation","santraege","todos","konto","showroom"],
+ // CORRECTION 3 : « diagnose » (Cockpit System-Health) = EXCLUSIF Administrator
+ // (Wortlaut : « Accessible uniquement à l'Administrator »). Absent de chefin
+ // & de tous les autres profils → n'apparaît que dans le menu du master.
+ master:["cockpit","gfcockpit","berichte","koord","todosall","ziele","ueberwachung","monat","finanzen","plan","quartal","bilanz","fuel","fzliste","fzzuord","fzwartung","fzereignis","fzfahrten","fzkosten","material","ln","wa","unbest","msgs","antr","lohn","lohnmonat","loehne","speicher","diagnose","stamm","dokumente","schulungen","urlaubverw","kosten","psakleidung","medizinisch","notation","santraege","todos","konto","showroom"],
  chefin:["gfcockpit","berichte","cockpit","koord","todosall","ziele","ueberwachung","monat","finanzen","plan","quartal","bilanz","fuel","fzliste","fzzuord","fzwartung","fzereignis","fzfahrten","fzkosten","material","ln","wa","unbest","msgs","antr","lohn","lohnmonat","loehne","speicher","stamm","dokumente","schulungen","urlaubverw","kosten","psakleidung","medizinisch","notation","santraege","todos","konto","showroom"],
  // Décision 18.07 : le Teamleiter coordonne et überwacht TOUT (objectifs
  // jour/semaine, s'assure que tous les Anfragen sont répondus, tâches

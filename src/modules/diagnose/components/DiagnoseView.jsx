@@ -1,0 +1,256 @@
+// ============================================================
+//  DiagnoseView — Cockpit « System-Health / Diagnose » (CORRECTION 3).
+//  NUR Administrator (master). Cinq blocs, cartes d'état vert/orange/rouge :
+//    (a) Fehler/Bugs remontés — window.onerror + Promise-Ablehnungen,
+//    (b) Warnungen aller Bereiche — Belege/Dok/LN/Bestätigung/Anträge,
+//    (c) Speicher/Quota — Größe, app_state-Einträge, „nahe Limit“,
+//    (d) Synchro/Echtzeit — Modus (kv/tables/Demo), letzte Messung,
+//    (e) Zusammenfassung des Fehler-Journals (event_log).
+//  Réutilise les compteurs d'anomalies DÉJÀ calculés ailleurs (mêmes
+//  sources que le coin todo / cockpit Teamleiter) — on n'en recalcule aucun.
+// ============================================================
+import { useMemo, useState } from "react";
+import { tt } from "../../../i18n.js";
+import { C } from "../../../styles.js";
+import { MEM, DEMO, MODE } from "../../../lib/storage.js";
+import { useLeitstand } from "../../kraftstoff/hooks.js";
+import { useVerwaltung } from "../../verwaltung/hooks.js";
+import { useUnbestaetigt } from "../../bestaetigung/hooks.js";
+import { belegFehlt } from "../../kraftstoff/logic.js";
+import { laeuftAbListe } from "../../verwaltung/logic.js";
+import { lnManagementListe, arbeitsliste } from "../../ln/management.js";
+import { getFehler, clearFehler, DIAG_MAX } from "../errorLog.js";
+import {
+  STUFE, schlimmsteStufe, speicherStatistik, fmtBytes,
+  anomalienKarten, anomalienGesamt, fehlerZusammenfassung, hatSpeicherWarnung, synchroStatus,
+} from "../logic.js";
+
+const AMPEL = {
+  ok: { farbe: C.green, soft: C.greenSoft, ic: "🟢", label: "OK" },
+  warn: { farbe: C.amber, soft: C.amberSoft, ic: "🟠", label: "Achtung" },
+  kritisch: { farbe: C.red, soft: C.redSoft, ic: "🔴", label: "Kritisch" },
+};
+const ampel = (s) => AMPEL[s] || AMPEL.ok;
+
+function tsLabel(iso) {
+  if (!iso) return "—";
+  const d = new Date(iso);
+  return isNaN(d) ? "—" : d.toLocaleString("de-DE", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+}
+
+// Snapshot { clé: valeurSérialisée } du stockage effectif (démo → MEM, sinon localStorage).
+function speicherSnapshot() {
+  if (DEMO) {
+    const snap = {};
+    for (const k of Object.keys(MEM)) {
+      try { snap[k] = JSON.stringify(MEM[k]); } catch { snap[k] = ""; }
+    }
+    return snap;
+  }
+  const snap = {};
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      snap[k] = localStorage.getItem(k) || "";
+    }
+  } catch { /* localStorage indisponible */ }
+  return snap;
+}
+
+// Carte d'état générique (feu tricolore).
+function StatusKarte({ stufe, ic, titel, wert, hint, children }) {
+  const a = ampel(stufe);
+  return (
+    <div className="dg-card" style={{ borderColor: a.farbe }}>
+      <div className="dg-card-top" style={{ background: a.soft }}>
+        <span className="dg-card-ic">{ic}</span>
+        <span className="dg-card-t">{tt(titel)}</span>
+        <span className="dg-ampel" style={{ color: a.farbe }}>{a.ic} {tt(a.label)}</span>
+      </div>
+      <div className="dg-card-b">
+        {wert != null && <div className="dg-card-v" style={{ color: a.farbe }}>{wert}</div>}
+        {hint && <div className="dg-card-h">{tt(hint)}</div>}
+        {children}
+      </div>
+    </div>
+  );
+}
+
+export default function DiagnoseView(props) {
+  const { week, lnState, mitarbeiter, antraege, toast } = props;
+  const [bump, setBump] = useState(0);
+
+  // ---- Sources d'anomalies : mêmes hooks/logic que le coin todo (source unique) ----
+  const lt = useLeitstand({ enabled: true });
+  const vw = useVerwaltung();
+  const ub = useUnbestaetigt(week, { waState: props.waState });
+
+  const anomalien = useMemo(() => {
+    const anfragen = lt.anfragen || [];
+    const belegeFehlen = anfragen.filter((a) => a.status !== "eingereicht" && belegFehlt(a)).length;
+    const dokListe = laeuftAbListe(vw.maDokumente, vw.dokumentTypen, mitarbeiter || []);
+    const dokAblauf = dokListe.filter((d) => d.status !== "abgelaufen").length;
+    const dokAbgelaufen = dokListe.filter((d) => d.status === "abgelaufen").length;
+    const lnListe = week ? lnManagementListe(week, lnState || {}) : [];
+    const lnOffen = arbeitsliste(lnListe).filter((e) => e.needsLn).length;
+    const antraegeOffen = (antraege || []).filter((a) => a.status === "eingereicht").length;
+    return anomalienKarten({
+      belegeFehlen, dokAblauf, dokAbgelaufen, lnOffen,
+      schichtUnbestaetigt: ub.badge || 0, antraegeOffen,
+    });
+  }, [lt.anfragen, vw.maDokumente, vw.dokumentTypen, week, lnState, mitarbeiter, ub.badge, antraege]);
+
+  // ---- Fehler-Journal (a + e) ----
+  // `bump` force la relecture du journal en mémoire lors de « neu prüfen ».
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const fehler = useMemo(() => getFehler(), [bump]);
+  const zus = useMemo(() => fehlerZusammenfassung(fehler), [fehler]);
+  const nurFehler = fehler.filter((e) => e.typ === "fehler");
+
+  // ---- Speicher/Quota (c) ----
+  const speicher = useMemo(() => {
+    const st = speicherStatistik(speicherSnapshot());
+    // Une alerte mémoire seedée (Wächter/Demo) élève au minimum le niveau à warn.
+    if (hatSpeicherWarnung(fehler) && st.stufe === STUFE.OK) st.stufe = STUFE.WARN;
+    return st;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [bump, fehler]);
+
+  // ---- Synchro (d) ----
+  const backend = (() => {
+    if (DEMO) return "kv";
+    try { return (typeof localStorage !== "undefined" && localStorage.getItem("v2:read_from") === "tables") ? "tables" : "kv"; }
+    catch { return "kv"; }
+  })();
+  const sync = synchroStatus({ mode: MODE, demo: DEMO, backend, letzteMessung: new Date().toISOString() });
+
+  const anzahlAnomalien = anomalienGesamt(anomalien);
+  const warnStufe = schlimmsteStufe(anomalien.map((k) => k.stufe));
+
+  // ---- Gesamt-Gesundheit (agrégat worst-wins) ----
+  const gesamt = schlimmsteStufe([zus.stufe, warnStufe, speicher.stufe, sync.stufe]);
+  const gA = ampel(gesamt);
+
+  const journalLeeren = () => {
+    if (!confirm(tt("Fehler-Journal wirklich leeren?"))) return;
+    clearFehler();
+    setBump((b) => b + 1);
+    toast && toast(tt("Fehler-Journal geleert"));
+  };
+
+  return (
+    <div className="diagnose">
+      {/* En-tête : santé globale */}
+      <section className="sec">
+        <div className="sec-h">
+          <span className="sec-n">🩺</span>
+          <span className="sec-t">{tt("System-Health / Diagnose")}</span>
+          <span className="sec-act">
+            <button className="linkbtn" onClick={() => setBump((b) => b + 1)}>↻ {tt("neu prüfen")}</button>
+          </span>
+        </div>
+        <div className="sec-sub">{tt("Gesamtzustand der App — Fehler, Warnungen, Speicher und Synchronisation. Nur für den Administrator.")}</div>
+        <div className="sec-b">
+          <div className="dg-gesamt" style={{ background: gA.soft, borderColor: gA.farbe }}>
+            <span className="dg-gesamt-ic">{gA.ic}</span>
+            <div>
+              <div className="dg-gesamt-t" style={{ color: gA.farbe }}>{tt(gesamt === STUFE.OK ? "Alles im grünen Bereich" : gesamt === STUFE.WARN ? "Einige Punkte beachten" : "Kritische Punkte vorhanden")}</div>
+              <div className="dg-gesamt-s">{nurFehler.length} {tt("Fehler")} · {anzahlAnomalien} {tt("Warnungen")} · {tt("Speicher")} {speicher.prozent}%</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* (a) Fehler / Bugs */}
+      <Sec n="🐛" t="FEHLER & BUGS" sub="window.onerror + unbehandelte Promise-Ablehnungen. Live erfasst, gekappt auf die letzten Einträge."
+        actions={fehler.length > 0 && <button className="linkbtn" onClick={journalLeeren}>{tt("Journal leeren")}</button>}>
+        {nurFehler.length === 0
+          ? <Empty>Keine Fehler erfasst — sauber. 🎉</Empty>
+          : nurFehler.map((e) => (
+            <div key={e.id} className="dg-err">
+              <span className="dg-err-ic">{e.kategorie === "promise" ? "⛓️" : "🐛"}</span>
+              <div className="dg-err-b">
+                <div className="dg-err-m">{e.message}</div>
+                <div className="dg-err-meta fns">{e.quelle || e.kategorie} · {tsLabel(e.ts)}</div>
+              </div>
+            </div>
+          ))}
+      </Sec>
+
+      {/* (b) Warnungen aller Bereiche */}
+      <Sec n="⚠️" t="WARNUNGEN ALLER BEREICHE" sub="Aggregiert aus den bereits berechneten Anomalie-Zählern (Belege, Dokumente, LN, Bestätigungen, Anträge).">
+        <div className="dg-grid">
+          {anomalien.map((k) => {
+            const a = ampel(k.stufe);
+            return (
+              <div key={k.key} className="dg-mini" style={{ borderLeftColor: a.farbe }}>
+                <div className="dg-mini-v" style={{ color: a.farbe }}>{k.anzahl}</div>
+                <div className="dg-mini-l">{tt(k.label)}</div>
+              </div>
+            );
+          })}
+        </div>
+        {anzahlAnomalien === 0 && <div className="hint">{tt("Keine offenen Anomalien in den Bereichen.")}</div>}
+      </Sec>
+
+      {/* (c) + (d) Speicher & Synchro côte à côte */}
+      <div className="dg-cards">
+        <StatusKarte stufe={speicher.stufe} ic="💾" titel="Speicher / Quota"
+          wert={`${fmtBytes(speicher.bytes)} · ${speicher.prozent}%`}
+          hint={speicher.stufe === STUFE.OK ? "Ausreichend Platz." : "Nahe an der Grenze — Upload-Dateien im „Speicher“ freigeben."}>
+          <div className="dg-kv"><span>{tt("Einträge gesamt")}</span><b>{speicher.eintraege}</b></div>
+          <div className="dg-kv"><span>{tt("app_state-Einträge")}</span><b>{speicher.appStateEintraege}</b></div>
+          <div className="dg-kv"><span>{tt("Limit (Richtwert)")}</span><b>{fmtBytes(speicher.limit)}</b></div>
+        </StatusKarte>
+
+        <StatusKarte stufe={sync.stufe} ic="🔄" titel="Synchronisation / Echtzeit"
+          wert={sync.modeLabel}
+          hint={sync.demo ? "Demo-Modus: Änderungen bleiben im Speicher (Bench), keine echte Synchro." : "Aktive Datenquelle der App."}>
+          <div className="dg-kv"><span>{tt("Modus")}</span><b>{MODE === "team" ? "Team" : "Lokal"}</b></div>
+          <div className="dg-kv"><span>{tt("Datenquelle")}</span><b>{sync.backendLabel}</b></div>
+          <div className="dg-kv"><span>{tt("Demo aktiv")}</span><b>{sync.demo ? tt("ja") : tt("nein")}</b></div>
+          <div className="dg-kv"><span>{tt("Letzte Messung")}</span><b>{tsLabel(sync.letzteMessung)}</b></div>
+        </StatusKarte>
+      </div>
+
+      {/* (e) Zusammenfassung Fehler-Journal (event_log) */}
+      <Sec n="📋" t="ZUSAMMENFASSUNG FEHLER-JOURNAL" sub={`Kompakte Übersicht des Ereignis-Journals (max. ${DIAG_MAX} Einträge).`}>
+        <div className="kpis">
+          <Kpi l="Einträge gesamt" v={zus.gesamt} c={C.ink} />
+          <Kpi l="Fehler" v={zus.fehler} c={zus.fehler > 0 ? C.red : C.green} />
+          <Kpi l="Warnungen" v={zus.warnungen} c={zus.warnungen > 0 ? C.amber : C.green} />
+          <Kpi l="Letztes Ereignis" v={tsLabel(zus.letzterTs)} c={C.slate} />
+        </div>
+        {Object.keys(zus.nachKategorie).length > 0 && (
+          <div className="dg-kats">
+            {Object.entries(zus.nachKategorie).map(([kat, n]) => (
+              <span key={kat} className="dg-kat">{tt(kat)} · <b>{n}</b></span>
+            ))}
+          </div>
+        )}
+      </Sec>
+    </div>
+  );
+}
+
+// Petites primitives locales (mêmes classes que le reste de l'app).
+function Sec({ n, t, sub, children, actions }) {
+  return (
+    <section className="sec">
+      <div className="sec-h"><span className="sec-n">{n}</span><span className="sec-t">{tt(t)}</span>
+        {actions && <span className="sec-act">{actions}</span>}</div>
+      {sub && <div className="sec-sub">{tt(sub)}</div>}
+      <div className="sec-b">{children}</div>
+    </section>
+  );
+}
+function Kpi({ l, v, c }) {
+  return (
+    <div className="kpi"><div className="ka" style={{ background: c || C.ink }} />
+      <div className="kpi-row"><div className={"kv" + (String(v ?? "").length > 10 ? " long" : "")} style={{ color: c || C.ink }}>{v}</div></div>
+      <div className="kl">{tt(l)}</div></div>
+  );
+}
+function Empty({ children }) {
+  return <div className="empty">{typeof children === "string" ? tt(children) : children}</div>;
+}

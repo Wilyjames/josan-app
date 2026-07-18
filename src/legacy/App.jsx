@@ -32,6 +32,7 @@ import { VerwaltungBereich, seedeDemoVerwaltung } from "../modules/verwaltung/in
 import { TeamleiterBereich, GfCockpit, seedeDemoKoordination } from "../modules/koordination/index.js";
 import { TodoEcke } from "../modules/todo/index.js";
 import { StellungnahmeBereich, StellungnahmeBanner, seedeDemoNotation } from "../modules/notation/index.js";
+import { DiagnoseView, installFehlerCapture, seedeDemoDiagnose, ladeDiagnose } from "../modules/diagnose/index.js";
 import { SonstigeAntraegeBereich, MaSonstigeAntraege, seedeDemoSonstigeAntraege } from "../modules/antraege/index.js";
 import { materialVerlauf, verlaufFiltern, materialBestand, rueckgabeRadar, stornoMaterial, periodenLabel as matPeriodenLabel, periodenKey as matPeriodenKey, useMaterial, seedeDemoMaterial, lagerInventar, inventarRadar, inventarKennzahlen, MAT_KATEGORIEN, matKategorieLabel } from "../modules/material/index.js";
 import { parseWorkbook, exportWorkbook, parseRegister, exportBaukastenExcel } from "../lib/excel.js";
@@ -413,6 +414,11 @@ export default function App({account,onSignOut}={}){
 
   // Auto-connexion via le compte Supabase (login email/mot de passe).
   // Le rôle vient du COMPTE (table profiles), jamais d'un choix à l'écran.
+  // CORRECTION 3 : capture globale des erreurs (window.onerror + Promise-Ablehnungen)
+  // dès le montage — alimente le cockpit « System-Health / Diagnose » (nur Admin).
+  // Recharge d'abord le journal persisté (localStorage) puis attache les écouteurs.
+  useEffect(()=>{ladeDiagnose();const off=installFehlerCapture();return off;},[]);
+
   useEffect(()=>{
     if(routedRef.current||!account)return; // router UNE seule fois (sinon écrase les bascules démo)
     if(account.role==="disposition"){
@@ -464,6 +470,7 @@ export default function App({account,onSignOut}={}){
     seedeDemoKoordination(); // P5 : todos (3 sources), Ziele (atteint/manqué/ouvert), Berichte → Teamleiter & GF
     seedeDemoNotation(d.stammdaten.mitarbeiter); // P5 : 1 Stellungnahme + Verursacher, notes objectives (bestätigt-Quote/Pünktlichkeit)
     seedeDemoSonstigeAntraege(d.stammdaten.mitarbeiter, d.weeks[d.weeks.length>1?1:0]); // P5 : 1 Tausch + 1 Vorschuss + Check-ins
+    seedeDemoDiagnose(); // CORRECTION 3 : journal System-Health non vide (1 warning mémoire + 2 anomalies/Fehler)
   },[account,data]);
 
   useEffect(()=>{if(DEMO){setLoaded(true);return;}(async()=>{
@@ -638,6 +645,7 @@ export default function App({account,onSignOut}={}){
     seedeDemoKoordination(); // P5 : todos (3 sources), Ziele (atteint/manqué/ouvert), Berichte → Teamleiter & GF
     seedeDemoNotation(d.stammdaten.mitarbeiter); // P5 : 1 Stellungnahme + Verursacher, notes objectives (bestätigt-Quote/Pünktlichkeit)
     seedeDemoSonstigeAntraege(d.stammdaten.mitarbeiter, d.weeks[d.weeks.length>1?1:0]); // P5 : 1 Tausch + 1 Vorschuss + Check-ins
+    seedeDemoDiagnose(); // CORRECTION 3 : journal System-Health non vide (1 warning mémoire + 2 anomalies/Fehler)
     toast("Demo geladen — alle Rollen & Szenarien aktiv (Rollen-PINs 1111–7777, Master 2026)");};
 
   if(!loaded)return<div className="boot"><style>{css}</style><div className="boot-in"><span className="dot"/>Josan Einsatzplanung lädt …</div></div>;
@@ -805,6 +813,10 @@ const NAVG=[
  // planbar J-30/J-7 ; les Kosten remontent au Statistiker ; medizinisch = DSGVO).
  ["PERSONAL & KOSTEN",[["dokumente","Dokumente & Scheine",I.doc],["schulungen","Ausbildung & Schulungen",I.check],["urlaubverw","Urlaub-Verwaltung",I.calc],["kosten","Kosten (Kfz · Verpflegung …)",I.euro],["psakleidung","PSA & Kleidung",I.box],["medizinisch","Medizinische Unterlagen",I.users]]],
  ["VERWALTUNG",[["lohn","Lohnabrechnungen",I.doc],["lohnmonat","Lohn-Monat",I.calc],["loehne","Stundenlöhne",I.wallet],["speicher","Speicher",I.grid],["stamm","Stammdaten",I.users]]],
+ // CORRECTION 3 : cockpit Diagnostic / Santé de l'app — EXCLUSIF Administrator
+ // (« diagnose » n'est présent que dans DISPO_ALLOW.master → ce groupe
+ //  n'apparaît que pour lui, filtré par `allow` comme les autres).
+ ["SYSTEM",[["diagnose","System-Health",I.alert]]],
  ["TEAM",[["konto","Mein Konto",I.user],["showroom","Showroom",I.chat]]]];
 // Sélecteur de rôle en démo — menu déroulant raffiné (sections + icônes + avatars)
 function DemoRolePicker({value,label,icon,mitarbeiter,onPick}){
@@ -967,6 +979,10 @@ function Dispo(props){
           akteur={DROLE_LABEL[drole]||"LN-Management"}
           klassisch={<LNView {...props} week={week} drole={drole}/>}/>}
         {view==="speicher"&&<SpeicherView {...props}/>}
+        {/* CORRECTION 3 : Cockpit « System-Health / Diagnose » — nur Administrator
+            (garde double : la vue n'est routée que si le rôle a « diagnose »,
+            exclusif au master via DISPO_ALLOW). */}
+        {view==="diagnose"&&drole==="master"&&<DiagnoseView {...props} week={week} drole={drole}/>}
         {view==="stamm"&&<Stammdaten {...props} onExport={props.onExport} onImport={props.onImport}/>}
         {/* P5 : profil Fuhrpark — SÉPARÉ de Kraftstoff (Wortlaut 17.07/18.07),
             six menus détaillés dans un seul composant routé par `view` :

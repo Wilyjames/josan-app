@@ -1,0 +1,111 @@
+// ============================================================
+//  Diagnose — logique PURE (CORRECTION 3, Cockpit Santé de l'app).
+//  Alimente l'écran « System-Health / Diagnose » (nur Administrator) :
+//    (b) Zusammenfassung der Bereichs-Warnungen (Belege/Dok/LN/Bestätigung),
+//    (c) Speicher/Quota (Größe, app_state-Einträge, „nahe Limit“),
+//    (e) Zusammenfassung des Fehler-Journals.
+//  Aucune I/O, aucune dépendance React → testable sans DOM.
+// ============================================================
+
+// Niveaux d'état (feux tricolores) — worst-wins pour l'agrégat global.
+export const STUFE = { OK: "ok", WARN: "warn", KRITISCH: "kritisch" };
+const RANG = { ok: 0, warn: 1, kritisch: 2 };
+
+/** Pire des niveaux (agrégat global des cartes). */
+export function schlimmsteStufe(stufen) {
+  let s = STUFE.OK;
+  for (const x of stufen || []) if ((RANG[x] || 0) > (RANG[s] || 0)) s = x;
+  return s;
+}
+
+// Limite pragmatique du stockage navigateur (localStorage ≈ 5 Mo / origine).
+export const SPEICHER_LIMIT = 5 * 1024 * 1024;
+// Préfixes considérés comme « app_state » (miroir front du KV app_state).
+const APP_STATE_RE = /^(state:|app:|plan:|v2:)/i;
+
+/** Taille (octets) d'une valeur déjà sérialisée en chaîne. */
+function bytes(str) {
+  const s = String(str == null ? "" : str);
+  // Approx UTF-8 : la plupart des clés/valeurs sont ASCII ; borne suffisante.
+  return s.length;
+}
+
+/** Statistiques mémoire à partir d'un snapshot { clé: valeurSérialisée }.
+ *  Renvoie octets totaux, nb d'entrées, nb d'entrées app_state, % du limit
+ *  et le niveau (ok < 70 % ≤ warn < 90 % ≤ kritisch). */
+export function speicherStatistik(snapshot, { limit = SPEICHER_LIMIT } = {}) {
+  const eintraege = snapshot ? Object.keys(snapshot) : [];
+  let total = 0;
+  let appState = 0;
+  for (const k of eintraege) {
+    total += bytes(k) + bytes(snapshot[k]);
+    if (APP_STATE_RE.test(k)) appState += 1;
+  }
+  const prozent = limit > 0 ? Math.min(100, Math.round((total / limit) * 100)) : 0;
+  const stufe = prozent >= 90 ? STUFE.KRITISCH : prozent >= 70 ? STUFE.WARN : STUFE.OK;
+  return { bytes: total, eintraege: eintraege.length, appStateEintraege: appState, limit, prozent, stufe };
+}
+
+/** Octets → libellé lisible (KB/MB). */
+export function fmtBytes(b) {
+  const n = Number(b) || 0;
+  if (n >= 1048576) return (n / 1048576).toFixed(1) + " MB";
+  if (n >= 1024) return Math.round(n / 1024) + " KB";
+  return n + " B";
+}
+
+/** (b) Cartes d'anomalies des Bereiche à partir des compteurs déjà calculés
+ *  ailleurs (mêmes sources que le coin todo / cockpit Teamleiter).
+ *  Chaque anomalie ouverte → warn ; on n'invente aucun seuil au-delà. */
+export function anomalienKarten({ belegeFehlen = 0, dokAblauf = 0, dokAbgelaufen = 0, lnOffen = 0, schichtUnbestaetigt = 0, antraegeOffen = 0 } = {}) {
+  const karte = (key, label, anzahl, kritisch = false) => ({
+    key, label, anzahl,
+    stufe: anzahl <= 0 ? STUFE.OK : (kritisch ? STUFE.KRITISCH : STUFE.WARN),
+  });
+  return [
+    karte("belege", "Fehlende Belege (Kraftstoff)", belegeFehlen),
+    karte("dokumente", "Dokumente/Scheine laufen ab", dokAblauf),
+    karte("dokAbgelaufen", "Abgelaufene Dokumente", dokAbgelaufen, true),
+    karte("ln", "Leistungsnachweise offen", lnOffen),
+    karte("bestaetigung", "Schichten nicht bestätigt", schichtUnbestaetigt),
+    karte("antraege", "Anträge offen", antraegeOffen),
+  ];
+}
+
+/** Somme des anomalies ouvertes (badge global de la carte Warnungen). */
+export function anomalienGesamt(karten) {
+  return (karten || []).reduce((s, k) => s + (k.anzahl > 0 ? k.anzahl : 0), 0);
+}
+
+/** (e) Résumé du journal d'erreurs : totaux, par catégorie, dernier horodatage. */
+export function fehlerZusammenfassung(entries) {
+  const list = entries || [];
+  const nachKategorie = {};
+  let fehler = 0;
+  let warnungen = 0;
+  let letzterTs = null;
+  for (const e of list) {
+    if (e.typ === "warnung") warnungen += 1; else fehler += 1;
+    const kat = e.kategorie || "sonstige";
+    nachKategorie[kat] = (nachKategorie[kat] || 0) + 1;
+    if (!letzterTs || (e.ts && e.ts > letzterTs)) letzterTs = e.ts || letzterTs;
+  }
+  const stufe = fehler > 0 ? STUFE.KRITISCH : warnungen > 0 ? STUFE.WARN : STUFE.OK;
+  return { gesamt: list.length, fehler, warnungen, nachKategorie, letzterTs, stufe };
+}
+
+/** Y a-t-il une alerte mémoire seedée dans le journal (démo / wächter) ? */
+export function hatSpeicherWarnung(entries) {
+  return (entries || []).some((e) => e.kategorie === "speicher");
+}
+
+/** (d) État synchro/temps réel — dérive un niveau lisible du mode courant. */
+export function synchroStatus({ mode = "lokal", demo = false, backend = "kv", letzteMessung = null } = {}) {
+  // La démo est un banc de recette : jamais « kritisch », mais signalée.
+  const stufe = demo ? STUFE.WARN : STUFE.OK;
+  return {
+    mode, demo, backend, letzteMessung, stufe,
+    modeLabel: demo ? "Demo (Bench)" : mode === "team" ? "Team-Modus" : "Lokal",
+    backendLabel: backend === "tables" ? "Tabellen (v2)" : "KV (app_state)",
+  };
+}

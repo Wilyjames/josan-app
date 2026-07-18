@@ -2053,4 +2053,38 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .checkin-ok{background:${C.greenSoft};color:${C.green};border-radius:12px;padding:11px 14px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:8px}
 [data-theme=dark] .sa-typ button{background:#151B24;border-color:#232C39;color:#D8DFE9}
 
+/* ---- CORRECTION 3 : Cockpit Diagnostic / System-Health (nur Administrator) ---- */
+.dg-gesamt{display:flex;align-items:center;gap:14px;border:1.5px solid ${C.line};border-radius:14px;padding:14px 16px}
+.dg-gesamt-ic{font-size:30px;line-height:1}
+.dg-gesamt-t{font-size:16px;font-weight:900}
+.dg-gesamt-s{font-size:12.5px;color:${C.slate};margin-top:2px;font-weight:600}
+.dg-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:16px}
+.dg-card{background:#fff;border:1.5px solid ${C.line};border-radius:var(--r2);overflow:hidden;box-shadow:var(--sh)}
+.dg-card-top{display:flex;align-items:center;gap:9px;padding:11px 14px}
+.dg-card-ic{font-size:18px}
+.dg-card-t{font-weight:900;font-size:13px;letter-spacing:.3px;flex:1}
+.dg-ampel{font-size:12px;font-weight:800}
+.dg-card-b{padding:13px 15px}
+.dg-card-v{font-size:22px;font-weight:900;margin-bottom:6px}
+.dg-card-h{font-size:12px;color:${C.slate};line-height:1.5;margin-bottom:8px}
+.dg-kv{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;padding:4px 0;border-top:1px solid ${C.lineSoft}}
+.dg-kv span{color:${C.slate}}.dg-kv b{font-variant-numeric:tabular-nums}
+.dg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.dg-mini{background:${C.paper};border:1px solid ${C.line};border-left:4px solid ${C.slate2};border-radius:10px;padding:11px 12px}
+.dg-mini-v{font-size:22px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.dg-mini-l{font-size:11.5px;color:${C.slate};font-weight:700;margin-top:5px;line-height:1.3}
+.dg-err{display:flex;gap:11px;align-items:flex-start;padding:10px;border:1px solid ${C.line};border-radius:11px;margin-bottom:8px;background:${C.redSoft}}
+.dg-err-ic{font-size:16px;line-height:1.4}
+.dg-err-b{flex:1;min-width:0}
+.dg-err-m{font-size:13px;font-weight:700;color:${C.ink};word-break:break-word}
+.dg-err-meta{font-size:11.5px;margin-top:3px}
+.dg-kats{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.dg-kat{background:${C.lineSoft};border-radius:20px;padding:5px 12px;font-size:12px;color:${C.body}}
+[data-theme=dark] .dg-card{background:#1B222D;border-color:#28323F}
+[data-theme=dark] .dg-mini{background:#151B24;border-color:#28323F}
+[data-theme=dark] .dg-err{background:#2E1616;border-color:#5A2A2A}
+[data-theme=dark] .dg-err-m{color:#EAD3D3}
+[data-theme=dark] .dg-kat{background:#232C39;color:#C7D0DC}
+[data-theme=dark] .dg-kv{border-color:#232C39}
+
 `;
