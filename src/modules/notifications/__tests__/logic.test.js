@@ -1,13 +1,15 @@
 // Tests du module notifications (P2) : regroupement, tri par deadline,
 // filtre de période, compteur, temps relatifs et adapter KV state:hinweise.
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, beforeEach, afterAll } from "vitest";
 import {
   istOffen, gruppiere, vergleicheZuErledigen, filterePeriode,
   zaehleUngelesen, relZeit, relFrist, hinweiseZuNotifications, wendeStatusAn,
   passtZuWho, zielErreichbar, wirdGeliefert, sicheresZiel,
+  aktionenFuer, AKTION_KINDS,
 } from "../logic.js";
-import { demoSeed, notifKey } from "../repository.js";
+import { demoSeed, notifKey, notificationsRepository, _resetDemo } from "../repository.js";
 import { DISPO_ALLOW } from "../../../lib/roles.js";
+import { setDemo } from "../../../lib/storage.js";
 
 const NOW = new Date("2026-07-17T12:00:00Z");
 const iso = (h) => new Date(NOW.getTime() + h * 3600000).toISOString();
@@ -249,5 +251,131 @@ describe("A5 — routage strict + jamais de clic mort", () => {
         if (z && z.view) expect(DISPO_ALLOW[drole]).toContain(z.view);
       }
     }
+  });
+});
+
+// ============================================================
+//  REFINEMENT #11 — registre typ → Handlungen contextuelles.
+// ============================================================
+describe("aktionenFuer — registre typ → actions (Wortlaut 18.07 l.48/58/122)", () => {
+  const keys = (n) => aktionenFuer(n).map((a) => a.key);
+  const kind = (n, key) => aktionenFuer(n).find((a) => a.key === key);
+
+  it("Schicht zugewiesen (MA) → Bestätigen / Ablehnen + Erinnerung", () => {
+    const n = mk({ typ: "schicht_zuweisung", prioritaet: "wichtig", ziel: { tab: "plan" } });
+    expect(keys(n)).toEqual(["best", "ab", "snooze"]);
+    expect(kind(n, "best")).toMatchObject({ kind: "bestaetigen", label: "Bestätigen", prim: true });
+    expect(kind(n, "ab")).toMatchObject({ kind: "ablehnen", label: "Ablehnen" });
+    expect(kind(n, "snooze")).toMatchObject({ kind: "snooze", label: "Erinnerung" });
+  });
+
+  it("Schicht geändert (kritisch) → Neu bestätigen sert d'accusé (§5), pas de doublon", () => {
+    const n = mk({ typ: "schicht_aenderung", prioritaet: "kritisch", ziel: { tab: "plan" } });
+    expect(keys(n)).toEqual(["best", "ab", "snooze"]);
+    expect(kind(n, "best")).toMatchObject({ kind: "bestaetigen", label: "Neu bestätigen" });
+    // pas d'accusé « Zur Kenntnis genommen » ajouté puisqu'un bestaetigen existe déjà.
+    expect(keys(n)).not.toContain("ack");
+  });
+
+  it("LN abgelehnt (MA) → Korrigieren & neu hochladen ouvre l'upload LN pré-positionné", () => {
+    const n = mk({ typ: "ln_abgelehnt", prioritaet: "wichtig", ziel: { tab: "antr", bereich: "ln" } });
+    expect(keys(n)).toEqual(["korr", "snooze"]);
+    expect(kind(n, "korr")).toMatchObject({
+      kind: "nav", label: "Korrigieren & neu hochladen", ziel: { tab: "antr", bereich: "ln" },
+    });
+  });
+
+  it("Beleg fehlt (MA) → Tankbeleg hochladen ouvre le Bereich Kraftstoff", () => {
+    const n = mk({ typ: "beleg_fehlt", prioritaet: "wichtig", ziel: { tab: "antr", bereich: "kraftstoff" } });
+    expect(keys(n)).toEqual(["up", "snooze"]);
+    expect(kind(n, "up")).toMatchObject({
+      kind: "nav", label: "Tankbeleg hochladen", ziel: { tab: "antr", bereich: "kraftstoff" },
+    });
+  });
+
+  it("Baustelle storniert (MA) → Zur Kenntnis (bestaetigen inline)", () => {
+    const n = mk({ typ: "baustelle_storniert", prioritaet: "wichtig", ziel: { tab: "plan" } });
+    expect(keys(n)).toEqual(["ok", "snooze"]);
+    expect(kind(n, "ok")).toMatchObject({ kind: "bestaetigen", label: "Zur Kenntnis" });
+  });
+
+  it("kritisch sans action spécifique → accusé « Zur Kenntnis genommen » garanti (§5)", () => {
+    const n = mk({ typ: "schicht_kritisch", prioritaet: "kritisch", ziel: { view: "plan" } });
+    expect(keys(n)).toEqual(["ack", "open", "snooze"]);
+    expect(kind(n, "ack")).toMatchObject({ kind: "bestaetigen", label: "Zur Kenntnis genommen" });
+    // vue cible propagée sur le repli « Öffnen ».
+    expect(kind(n, "open")).toMatchObject({ kind: "nav", ziel: { view: "plan" } });
+  });
+
+  it("kritisch déjà accusée → plus d'accusé ni de snooze (rien à traiter)", () => {
+    const n = mk({
+      typ: "x", prioritaet: "kritisch", ziel: { view: "plan" },
+      gelesen_am: iso(-1), bestaetigt_am: iso(-1),
+    });
+    expect(keys(n)).toEqual(["open"]);
+  });
+
+  it("repli « Öffnen » quand aucune action mais une cible ; snooze seulement si en attente", () => {
+    const offen = mk({ typ: "unbekannt", prioritaet: "info", ziel: { view: "finanzen" } });
+    expect(keys(offen)).toEqual(["open", "snooze"]); // non lue → snooze
+    const gelesen = mk({ typ: "unbekannt", prioritaet: "info", ziel: { view: "finanzen" }, gelesen_am: iso(-1) });
+    expect(keys(gelesen)).toEqual(["open"]); // lue + info → ni « à traiter » ni snooze
+  });
+
+  it("aucune cible et aucun registre → aucune action ; n null → []", () => {
+    expect(aktionenFuer(mk({ typ: "unbekannt", prioritaet: "info", ziel: null, gelesen_am: iso(-1) }))).toEqual([]);
+    expect(aktionenFuer(null)).toEqual([]);
+  });
+
+  it("chaque action porte une nature connue (kind ∈ AKTION_KINDS)", () => {
+    for (const n of demoSeed(NOW))
+      for (const a of aktionenFuer(n)) expect(AKTION_KINDS).toContain(a.kind);
+  });
+
+  it("le seed MA expose les 3 Handlungen de la recette (Schicht/LN/Beleg)", () => {
+    const seed = demoSeed(NOW);
+    const byId = (id) => seed.find((n) => n.id === id);
+    expect(aktionenFuer(byId("mn01")).map((a) => a.kind)).toEqual(["bestaetigen", "ablehnen", "snooze"]);
+    expect(aktionenFuer(byId("mn04")).some((a) => a.kind === "nav" && a.ziel.bereich === "ln")).toBe(true);
+    expect(aktionenFuer(byId("mn11")).some((a) => a.kind === "nav" && a.ziel.bereich === "kraftstoff")).toBe(true);
+    // les trois ciblent le Mitarbeiter par défaut de la recette (?dev=ma).
+    for (const id of ["mn04", "mn11"]) expect(byId(id).an).toBe("ma:daniel-hebinger");
+  });
+});
+
+// ============================================================
+//  REFINEMENT #11 — exécution des Handlungen (backend démo).
+// ============================================================
+describe("exécution des Handlungen — repository démo", () => {
+  const who = { art: "ma", id: "daniel-hebinger" };
+  const holen = async (id) => (await notificationsRepository.list(who)).find((n) => n.id === id);
+
+  beforeEach(() => { setDemo(true); _resetDemo(); });
+  afterAll(() => { setDemo(false); _resetDemo(); });
+
+  it("bestaetigen : la notif passe erledigt (lue + accusée)", async () => {
+    await notificationsRepository.bestaetigen(who, "mn01");
+    const n = await holen("mn01");
+    expect(n.bestaetigt_am).toBeTruthy();
+    expect(n.gelesen_am).toBeTruthy();
+    expect(istOffen(n)).toBe(false);
+  });
+
+  it("ablehnen : consigne le refus et sort la notif de « Zu erledigen »", async () => {
+    expect(istOffen(await holen("mn01"))).toBe(true);
+    await notificationsRepository.ablehnen(who, "mn01", "kann nicht");
+    const n = await holen("mn01");
+    expect(n.abgelehnt_am).toBeTruthy();
+    expect(n.ablehnung_grund).toBe("kann nicht");
+    expect(istOffen(n)).toBe(false);
+  });
+
+  it("erinnern (snooze) : repousse la Frist et fait ré-émerger la notif en non-lue", async () => {
+    const avant = await holen("mn05"); // info, déjà lue dans le seed
+    expect(avant.gelesen_am).toBeTruthy();
+    await notificationsRepository.erinnern(who, "mn05");
+    const apres = await holen("mn05");
+    expect(apres.gelesen_am).toBeNull();
+    expect(new Date(apres.deadline).getTime()).toBeGreaterThan(Date.now());
   });
 });

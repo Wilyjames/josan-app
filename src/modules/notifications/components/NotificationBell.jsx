@@ -24,7 +24,8 @@ const GLOCKE = (
 export default function NotificationBell({ who, userId, onOpen }) {
   const [open, setOpen] = useState(false);
   const wrapRef = useRef(null);
-  const { list, laedt, markGelesen, markAlleGelesen, bestaetigen } = useNotifications(who, { userId });
+  const { list, laedt, markGelesen, markAlleGelesen, bestaetigen, ablehnen, erinnern } =
+    useNotifications(who, { userId });
   const anzahl = zaehleUngelesen(list);
 
   // Fermeture fiable : l'overlay CSS peut être confiné par un contexte
@@ -50,6 +51,24 @@ export default function NotificationBell({ who, userId, onOpen }) {
     if (onOpen) onOpen(n);
   };
 
+  // REFINEMENT #11 — exécute une Handlung du registre :
+  //  - nav        → ferme la cloche et ouvre l'écran pré-positionné (ziel de
+  //                 l'action, sinon celui de la notif) ;
+  //  - bestaetigen/ablehnen/snooze → s'exécutent INLINE, la cloche reste ouverte
+  //    et la liste se rafraîchit (la notif passe erledigt ou est repoussée).
+  const handleAktion = (n, aktion) => {
+    if (!aktion) return;
+    if (aktion.kind === "nav") {
+      if (!n.gelesen_am) markGelesen(n.id);
+      setOpen(false);
+      if (onOpen) onOpen(aktion.ziel ? { ...n, ziel: aktion.ziel } : n);
+      return;
+    }
+    if (aktion.kind === "bestaetigen") { if (!n.bestaetigt_am) bestaetigen(n.id); return; }
+    if (aktion.kind === "ablehnen") { ablehnen(n.id); return; }
+    if (aktion.kind === "snooze") { erinnern(n.id); return; }
+  };
+
   return (
     <div className="nbell-wrap" ref={wrapRef}>
       <button
@@ -68,7 +87,7 @@ export default function NotificationBell({ who, userId, onOpen }) {
             <NotificationCenter
               list={list} laedt={laedt}
               onOeffnen={oeffne}
-              onBestaetigen={bestaetigen}
+              onAktion={handleAktion}
               onAlleGelesen={markAlleGelesen}
               onClose={() => setOpen(false)} />
           </div>

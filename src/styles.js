@@ -1591,6 +1591,18 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .nc-frist.ueber{background:${C.redSoft};color:${C.red}}
 .nc-ack{margin-top:7px;background:linear-gradient(180deg,${C.primSoft},${C.prim});color:#221A08;border:none;padding:7px 12px;border-radius:9px;font-weight:900;font-size:11.5px;box-shadow:0 3px 10px rgba(176,137,60,.3);transition:transform .13s}
 .nc-ack:hover{transform:translateY(-1px)}
+/* REFINEMENT #11 — Handlungen contextuelles au clic (registre typ→actions) */
+.nc-aktionen{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
+.nc-akt{border:1px solid ${C.line};background:${C.card};color:${C.body};padding:6px 11px;border-radius:9px;font-weight:800;font-size:11.5px;line-height:1.1;cursor:pointer;transition:transform .12s,background .12s,border-color .12s;white-space:nowrap}
+.nc-akt:hover{transform:translateY(-1px)}
+.nc-akt.prim{border-color:transparent}
+.nc-akt-bestaetigen{color:${C.primDeep};border-color:${C.primSoft}}
+.nc-akt-bestaetigen.prim{background:linear-gradient(180deg,${C.primSoft},${C.prim});color:#221A08;box-shadow:0 3px 10px rgba(176,137,60,.3)}
+.nc-akt-nav.prim{background:${C.blue};color:#fff;box-shadow:0 3px 10px rgba(60,101,152,.28)}
+.nc-akt-ablehnen{color:${C.red};border-color:${C.redSoft}}
+.nc-akt-ablehnen:hover{background:${C.redSoft}}
+.nc-akt-snooze{margin-left:auto;color:${C.slate};font-weight:700;background:transparent}
+.nc-akt-snooze:hover{background:${C.lineSoft}}
 .nc-leer{padding:26px 14px;text-align:center;color:${C.slate};font-size:12.5px}
 .nc-leer b{display:block;font-size:22px;margin-bottom:6px;filter:grayscale(.3);opacity:.8}
 /* Barre Mitarbeiter (navy) : cloche assortie aux .iconbtn, mobile-first */
@@ -1613,6 +1625,14 @@ img,svg,canvas,video{max-width:100%;height:auto}
 [data-theme=dark] .nc-dot{box-shadow:0 0 0 3px #232C39}
 [data-theme=dark] .nc-t{color:#E8EDF3}
 [data-theme=dark] .nc-x{color:#A7B2BF}
+[data-theme=dark] .nc-akt{background:#1B222D;border-color:#2A3442;color:#C4CEDA}
+[data-theme=dark] .nc-akt-bestaetigen{color:${C.primSoft};border-color:rgba(194,154,75,.4)}
+[data-theme=dark] .nc-akt-bestaetigen.prim{color:#221A08}
+[data-theme=dark] .nc-akt-nav.prim{color:#fff}
+[data-theme=dark] .nc-akt-ablehnen{color:#E7908B;border-color:rgba(162,51,47,.5)}
+[data-theme=dark] .nc-akt-ablehnen:hover{background:rgba(162,51,47,.18)}
+[data-theme=dark] .nc-akt-snooze{color:#93A0AF}
+[data-theme=dark] .nc-akt-snooze:hover{background:#232C39}
 
 /* ---------- P2 · Bestätigung tri-état (vue MA + Wochenboard) ---------- */
 .bst{margin-top:9px;border-top:1px dashed ${C.line};padding-top:8px;display:flex;flex-direction:column;gap:7px}

@@ -307,6 +307,10 @@ I18N.fr={
 "Benachrichtigungen":"Notifications","Zu erledigen":"À traiter","Infos":"Infos",
 "Keine Benachrichtigungen":"Aucune notification","Alle als gelesen markieren":"Tout marquer comme lu",
 "Zur Kenntnis genommen":"Pris en compte","Ungelesen":"Non lue","Zeitraum":"Période",
+// REFINEMENT #11 — Handlungen contextuelles des notifications
+"Zur Kenntnis":"Pris en compte","Erinnerung":"Rappel","Öffnen":"Ouvrir",
+"Tankbeleg hochladen":"Justificatif carburant à téléverser","Erinnerung senden":"Envoyer un rappel",
+"Mitarbeiter erinnern":"Relancer le collaborateur",
 // P2 — Bestätigung tri-état (vue MA + Wochenboard)
 "Ganze Woche bestätigen":"Confirmer toute la semaine",
 "Geändert — bitte neu bestätigen":"Modifié — merci de reconfirmer",

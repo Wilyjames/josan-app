@@ -38,6 +38,9 @@ export function useNotifications(who, { userId } = {}) {
       markGelesen: async (id) => { await notificationsRepository.markGelesen(who, id); refresh(); },
       markAlleGelesen: async () => { await notificationsRepository.markAlleGelesen(who); refresh(); },
       bestaetigen: async (id) => { await notificationsRepository.bestaetigen(who, id); refresh(); },
+      // REFINEMENT #11 — Handlungen inline exécutées depuis la cloche.
+      ablehnen: async (id, grund) => { await notificationsRepository.ablehnen(who, id, grund); refresh(); },
+      erinnern: async (id, stunden) => { await notificationsRepository.erinnern(who, id, stunden); refresh(); },
     };
     // key résume `who` (art+id) — l'objet inline peut changer d'identité à chaque rendu.
     // eslint-disable-next-line react-hooks/exhaustive-deps

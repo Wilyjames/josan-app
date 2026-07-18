@@ -101,14 +101,22 @@ export function demoSeed(now = new Date()) {
       titel: "Schwarzes Brett", created_at: vor(28),
       text: "Sicherheitsunterweisung am Montag 08:00 im Lager — Teilnahme Pflicht.",
       ziel: { tab: "chat" } },
-    { id: "mn04", an: "ma:teddy-noumsi", typ: "ln_abgelehnt", prioritaet: "wichtig",
+    // REFINEMENT #11 — 3 notifs MA ACTIONNABLES pour la recette (?dev=ma, Mitarbeiter
+    // par défaut = daniel-hebinger) : 1 Schicht à bestätigen (mn01/mn02, ma:*),
+    // 1 LN abgelehnt à corriger (mn04), 1 Beleg à uploader (mn11). Chaque notif
+    // reste au SEUL profil concerné (Wortlaut l.50) : ciblage ma:<id>.
+    { id: "mn04", an: "ma:daniel-hebinger", typ: "ln_abgelehnt", prioritaet: "wichtig",
       titel: "Leistungsnachweis abgelehnt", created_at: vor(21), deadline: in_(24),
       text: "Grund: unleserlich — bitte neu fotografieren und hochladen.",
-      ziel: { tab: "plan" } },
+      ziel: { tab: "antr", bereich: "ln" } },
     { id: "mn05", an: "ma:daniel-hebinger", typ: "lohn_verfuegbar", prioritaet: "info",
       titel: "Lohnabrechnung verfügbar", created_at: vor(70), gelesen_am: vor(60),
       text: "Deine Abrechnung für den Vormonat liegt im Profil bereit.",
       ziel: { tab: "profil" } },
+    { id: "mn11", an: "ma:daniel-hebinger", typ: "beleg_fehlt", prioritaet: "wichtig",
+      titel: "Tankbeleg fehlt", created_at: vor(6), deadline: in_(36),
+      text: "Transaktion Speyer Bf (62,40 €) — bitte Tankbeleg fotografieren und Betrag eintragen.",
+      ziel: { tab: "antr", bereich: "kraftstoff" } },
   ];
 }
 
@@ -141,6 +149,23 @@ const demo = {
     const jetzt = new Date().toISOString();
     demoStore = demoListe().map((n) =>
       n.id === id ? { ...n, bestaetigt_am: n.bestaetigt_am || jetzt, gelesen_am: n.gelesen_am || jetzt } : n);
+  },
+  // REFINEMENT #11 — refus inline (Schicht ablehnen …) : la notif passe erledigt
+  // (lue + accusée, elle quitte « Zu erledigen ») et consigne le refus.
+  async ablehnen(who, id, grund) {
+    const jetzt = new Date().toISOString();
+    demoStore = demoListe().map((n) =>
+      n.id === id
+        ? { ...n, gelesen_am: n.gelesen_am || jetzt, bestaetigt_am: n.bestaetigt_am || jetzt,
+            abgelehnt_am: jetzt, ablehnung_grund: grund || null }
+        : n);
+  },
+  // REFINEMENT #11 — « Erinnerung » (snooze) : repousse la Frist et fait
+  // ré-émerger la notif en non-lue ; l'accusé kritisch (bestaetigt_am) est préservé.
+  async erinnern(who, id, stunden = 3) {
+    const bis = new Date(Date.now() + stunden * 3600000).toISOString();
+    demoStore = demoListe().map((n) =>
+      n.id === id ? { ...n, deadline: bis, gelesen_am: null, erinnerung_am: new Date().toISOString() } : n);
   },
   async savePushSubscription(sub, userAgent) {
     demoPush.set(sub.endpoint, { ...sub, user_agent: userAgent || null });
@@ -203,6 +228,18 @@ const kv = {
   async bestaetigen(who, id) {
     const jetzt = new Date().toISOString();
     await this._setStatus(id, { b: jetzt, g: jetzt });
+  },
+  // REFINEMENT #11 — refus : marqué erledigt via le sidecar de statut (lu + accusé).
+  async ablehnen(who, id) {
+    const jetzt = new Date().toISOString();
+    await this._setStatus(id, { b: jetzt, g: jetzt });
+  },
+  // REFINEMENT #11 — snooze best-effort : repousse la Frist d'une notif du sidecar v2
+  // (les Hinweise v1 dérivés, tous 'info', ne sont jamais « à traiter »).
+  async erinnern(who, id, stunden = 3) {
+    const alt = await sGet(KV_NOTIF_V2_KEY, []);
+    const bis = new Date(Date.now() + stunden * 3600000).toISOString();
+    await sSet(KV_NOTIF_V2_KEY, (alt || []).map((n) => (n.id === id ? { ...n, deadline: bis } : n)));
   },
   // KV v1 : pas de table push_subscriptions — le serveur ne pousse pas encore.
   // No-op propre : la subscription navigateur existe, elle sera enregistrée
@@ -271,6 +308,18 @@ const tables = {
     if (error) throw new Error("notifications (bestätigt): " + error.message);
     await tables.markGelesen(who, id); // best-effort : .is() ne touche que les non-lues
   },
+  // REFINEMENT #11 — refus : marqué erledigt (lu + accusé). Le domaine (Schicht-
+  // Ablehnung …) sera traité par les RPC/triggers serveur à la bascule complète.
+  async ablehnen(who, id) {
+    const supabase = await sb();
+    const jetzt = new Date().toISOString();
+    const { error } = await supabase.from("notifications")
+      .update({ bestaetigt_am: jetzt, gelesen_am: jetzt }).eq("id", id);
+    if (error) throw new Error("notifications (abgelehnt): " + error.message);
+  },
+  // REFINEMENT #11 — snooze : pas de colonne dédiée côté table P2 → no-op propre
+  // (le repli serveur sera ajouté avec la colonne erinnerung_bis).
+  async erinnern() { return null; },
   // push_subscriptions (RLS : le propriétaire seul — profile_id = auth.uid()).
   async savePushSubscription(sub, userAgent) {
     const supabase = await sb();
@@ -309,6 +358,8 @@ export const notificationsRepository = {
   async markGelesen(who, id) { return backends[notificationsBackend()].markGelesen(who, id); },
   async markAlleGelesen(who) { return backends[notificationsBackend()].markAlleGelesen(who); },
   async bestaetigen(who, id) { return backends[notificationsBackend()].bestaetigen(who, id); },
+  async ablehnen(who, id, grund) { return backends[notificationsBackend()].ablehnen(who, id, grund); },
+  async erinnern(who, id, stunden) { return backends[notificationsBackend()].erinnern(who, id, stunden); },
   async savePushSubscription(sub, userAgent) { return backends[notificationsBackend()].savePushSubscription(sub, userAgent); },
   async deletePushSubscription(endpoint) { return backends[notificationsBackend()].deletePushSubscription(endpoint); },
   async hatPushSubscription(endpoint) { return backends[notificationsBackend()].hatPushSubscription(endpoint); },

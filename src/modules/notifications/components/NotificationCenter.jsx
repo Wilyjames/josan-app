@@ -1,18 +1,24 @@
 // ============================================================
 //  NotificationCenter — liste groupée « Zu erledigen » / « Infos »
 //  (PLAN-V2 §5). Priorités visuelles : liseré gauche + pastille
-//  (kritisch=rouge, wichtig=ambre, info=neutre), accusé de lecture
-//  obligatoire pour kritisch, filtre Tag/Woche/Monat, i18n via tt().
+//  (kritisch=rouge, wichtig=ambre, info=neutre), filtre Tag/Woche/Monat,
+//  i18n via tt(). REFINEMENT #11 : chaque notif porte ses Handlungen
+//  contextuelles (registre typ→actions) — l'action s'exécute au clic
+//  sans quitter la cloche (bestaetigen/ablehnen/snooze) ou ouvre l'écran
+//  pré-positionné (nav). L'accusé kritisch reste garanti (§5).
 // ============================================================
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
-import { gruppiere, filterePeriode, relZeit, relFrist, istOffen } from "../logic.js";
+import { gruppiere, filterePeriode, relZeit, relFrist, istOffen, aktionenFuer } from "../logic.js";
 
 const PERIODEN = [["tag", "Heute"], ["woche", "Woche"], ["monat", "Monat"], ["alle", "Alle"]];
+// Petit glyphe par nature d'action (nav volontairement sobre : le libellé porte le sens).
+const AKT_ICON = { bestaetigen: "✓ ", ablehnen: "✕ ", snooze: "⏰ ", nav: "" };
 
-function Eintrag({ n, now, onOeffnen, onBestaetigen }) {
+function Eintrag({ n, now, onOeffnen, onAktion }) {
   const offen = istOffen(n);
   const frist = offen && n.deadline ? relFrist(n.deadline, now) : null;
+  const aktionen = aktionenFuer(n);
   return (
     <div
       className={"nc-item p-" + (n.prioritaet || "info") + (offen ? "" : " erledigt")}
@@ -30,11 +36,16 @@ function Eintrag({ n, now, onOeffnen, onBestaetigen }) {
           <span className="nc-zeit">{relZeit(n.created_at, now)}</span>
           {frist && <span className={"nc-frist" + (frist.ueber ? " ueber" : "")}>⏱ {frist.text}</span>}
         </div>
-        {n.prioritaet === "kritisch" && !n.bestaetigt_am && (
-          <button className="nc-ack"
-            onClick={(e) => { e.stopPropagation(); onBestaetigen(n.id); }}>
-            ✓ {tt("Zur Kenntnis genommen")}
-          </button>
+        {aktionen.length > 0 && (
+          <div className="nc-aktionen">
+            {aktionen.map((a) => (
+              <button key={a.key}
+                className={"nc-akt nc-akt-" + a.kind + (a.prim ? " prim" : "")}
+                onClick={(e) => { e.stopPropagation(); onAktion(n, a); }}>
+                {AKT_ICON[a.kind] || ""}{tt(a.label)}
+              </button>
+            ))}
+          </div>
         )}
       </div>
     </div>
@@ -43,9 +54,11 @@ function Eintrag({ n, now, onOeffnen, onBestaetigen }) {
 
 /**
  * Centre de notifications (contenu du panneau de la cloche).
- * `onOeffnen(n)` : marquer lue + naviguer vers l'élément concerné.
+ * `onOeffnen(n)`   : marquer lue + naviguer (clic sur le corps de la notif).
+ * `onAktion(n, a)` : exécuter une Handlung du registre (bestaetigen/ablehnen/
+ *                    snooze inline, ou nav vers l'écran pré-positionné).
  */
-export default function NotificationCenter({ list, laedt, onOeffnen, onBestaetigen, onAlleGelesen, onClose }) {
+export default function NotificationCenter({ list, laedt, onOeffnen, onAktion, onAlleGelesen, onClose }) {
   const [periode, setPeriode] = useState("woche");
   const now = new Date();
   const gefiltert = filterePeriode(list || [], periode, now);
@@ -78,11 +91,11 @@ export default function NotificationCenter({ list, laedt, onOeffnen, onBestaetig
           <div className="nc-sec">{tt("Zu erledigen")}<i>{zuErledigen.length}</i></div>
         )}
         {zuErledigen.map((n) => (
-          <Eintrag key={n.id} n={n} now={now} onOeffnen={onOeffnen} onBestaetigen={onBestaetigen} />
+          <Eintrag key={n.id} n={n} now={now} onOeffnen={onOeffnen} onAktion={onAktion} />
         ))}
         {infos.length > 0 && <div className="nc-sec">{tt("Infos")}</div>}
         {infos.map((n) => (
-          <Eintrag key={n.id} n={n} now={now} onOeffnen={onOeffnen} onBestaetigen={onBestaetigen} />
+          <Eintrag key={n.id} n={n} now={now} onOeffnen={onOeffnen} onAktion={onAktion} />
         ))}
       </div>
     </div>

@@ -105,6 +105,76 @@ export function gruppiere(list) {
   return { zuErledigen, infos };
 }
 
+// ------------------------------------------------------------
+//  REFINEMENT #11 — Notifications DYNAMIQUES : registre typ → Handlungen.
+//  Au clic, une notification ne se contente plus de naviguer : elle PROPOSE
+//  la ou les actions contextuelles et les laisse EXÉCUTER directement — surtout
+//  côté Mitarbeiter (Wortlaut 18.07, l.48 « ca doit proposer un handlung, un
+//  rappel, ecrire au concerner … », l.58 « proposer une action a faire »,
+//  l.122 « il doit pouvoir cliquer et faire l'action proposée »).
+//
+//  Forme d'une Handlung : { key, label, kind, prim?, ziel? }
+//    kind 'bestaetigen' → accusé / confirmation INLINE (repo.bestaetigen) : la
+//                         notif passe « erledigt », on reste dans la cloche.
+//    kind 'ablehnen'    → refus INLINE (repo.ablehnen) : erledigt, reste cloche.
+//    kind 'snooze'      → « Erinnerung » : repousse la notif (repo.erinnern).
+//    kind 'nav'         → ouvre l'écran pré-positionné (ziel) puis ferme la
+//                         cloche (Korrigieren LN, Tankbeleg hochladen, relance …).
+// ------------------------------------------------------------
+export const AKTION_KINDS = ["bestaetigen", "ablehnen", "snooze", "nav"];
+
+const AKTIONEN_REGISTRY = {
+  // ---- Mitarbeiter (le cœur de la demande : agir sans quitter la cloche) ----
+  schicht_zuweisung: [
+    { key: "best", label: "Bestätigen", kind: "bestaetigen", prim: true },
+    { key: "ab", label: "Ablehnen", kind: "ablehnen" },
+  ],
+  schicht_aenderung: [
+    { key: "best", label: "Neu bestätigen", kind: "bestaetigen", prim: true },
+    { key: "ab", label: "Ablehnen", kind: "ablehnen" },
+  ],
+  ln_abgelehnt: [
+    { key: "korr", label: "Korrigieren & neu hochladen", kind: "nav", prim: true,
+      ziel: { tab: "antr", bereich: "ln" } },
+  ],
+  beleg_fehlt: [
+    { key: "up", label: "Tankbeleg hochladen", kind: "nav", prim: true,
+      ziel: { tab: "antr", bereich: "kraftstoff" } },
+  ],
+  baustelle_storniert: [
+    { key: "ok", label: "Zur Kenntnis", kind: "bestaetigen", prim: true },
+  ],
+  // ---- Disposition (« un rappel / écrire au concerné » — Wortlaut l.48) ----
+  bestaetigung_offen: [
+    { key: "relance", label: "Erinnerung senden", kind: "nav", prim: true, ziel: { view: "unbest" } },
+  ],
+  tankbeleg_fehlt: [
+    { key: "erinnern", label: "Mitarbeiter erinnern", kind: "nav", prim: true, ziel: { view: "fuel" } },
+  ],
+  nachricht: [
+    { key: "antw", label: "Antworten", kind: "nav", prim: true, ziel: { view: "msgs" } },
+  ],
+};
+
+/** Handlungen contextuelles d'une notification, dans l'ordre d'affichage.
+ *  Règles transverses appliquées après le registre :
+ *   - repli « Öffnen » quand aucune action spécifique mais une cible existe
+ *     (jamais de notif sans au moins une action tant qu'elle a un ziel) ;
+ *   - §5 : une notif kritisch non accusée porte TOUJOURS un accusé (bestaetigen)
+ *     — l'accusé de lecture obligatoire n'est jamais perdu ;
+ *   - « Erinnerung » (snooze/repousse) sur toute notif encore à traiter ou non lue. */
+export function aktionenFuer(n) {
+  if (!n) return [];
+  const out = (AKTIONEN_REGISTRY[n.typ] || []).map((a) => ({ ...a }));
+  if (!out.length && n.ziel && (n.ziel.view || n.ziel.tab))
+    out.push({ key: "open", label: "Öffnen", kind: "nav", prim: true, ziel: n.ziel });
+  if (n.prioritaet === "kritisch" && !n.bestaetigt_am && !out.some((a) => a.kind === "bestaetigen"))
+    out.unshift({ key: "ack", label: "Zur Kenntnis genommen", kind: "bestaetigen", prim: true });
+  if ((istOffen(n) || !n.gelesen_am) && !out.some((a) => a.kind === "snooze"))
+    out.push({ key: "snooze", label: "Erinnerung", kind: "snooze" });
+  return out;
+}
+
 /** Filtre Tag/Woche/Monat/alle sur created_at.
  *  'tag' = même jour calendaire ; 'woche' = 7 derniers jours glissants ;
  *  'monat' = 31 derniers jours glissants ; 'alle' (défaut) = tout. */
