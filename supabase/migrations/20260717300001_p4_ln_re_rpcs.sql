@@ -26,7 +26,7 @@
 -- ---------------------------------------------------------------------------
 
 -- Le profil actif du Sakra (pour empfänger notification/erinnerung) — 1er compte.
-create function public.ln_sakra_profil(p_mitarbeiter uuid)
+create or replace function public.ln_sakra_profil(p_mitarbeiter uuid)
 returns uuid
 language sql stable
 security definer set search_path = public, pg_temp
@@ -38,7 +38,7 @@ $$;
 
 -- Rôle d'escalade LN (défaut teamleiter — cf. décision actée). Le rôle
 -- teamleiter existe côté v2 (enum P1) ; la config le rend surchargeable.
-create function public.ln_eskalation_rolle()
+create or replace function public.ln_eskalation_rolle()
 returns public.rolle
 language sql stable
 security definer set search_path = public, pg_temp
@@ -61,7 +61,7 @@ grant execute on function public.ln_eskalation_rolle() to service_role;
 --    Sakra et pose la relance ln_korrektur (J+1 — infra P2 réutilisée).
 --    Idempotente : un 2ᵉ Sakra sur le même Schicht ne recrée rien.
 -- ---------------------------------------------------------------------------
-create function public.ln_anfordern(
+create or replace function public.ln_anfordern(
   p_schicht_id uuid,
   p_request_id text default null
 ) returns jsonb
@@ -139,7 +139,7 @@ grant execute on function public.ln_anfordern(uuid, text) to authenticated, serv
 --    Le LN-Manager peut aussi le faire (ln.bearbeiten). Coupe la relance,
 --    notifie le LN-Manager. Statut angefordert/abgelehnt → eingereicht.
 -- ---------------------------------------------------------------------------
-create function public.ln_einreichen(
+create or replace function public.ln_einreichen(
   p_ln_id      uuid,
   p_datei_id   uuid default null,
   p_request_id text default null
@@ -214,7 +214,7 @@ grant execute on function public.ln_einreichen(uuid, uuid, text) to authenticate
 --    (app_config ln_eskalation_ablehnungen, défaut 2) → escalade au rôle
 --    d'escalade (§5). L'infra de relance ln_korrektur (P2) est réutilisée.
 -- ---------------------------------------------------------------------------
-create function public.ln_pruefen(
+create or replace function public.ln_pruefen(
   p_ln_id      uuid,
   p_akzeptiert boolean,
   p_grund_id   uuid default null,
@@ -347,7 +347,7 @@ grant execute on function public.ln_pruefen(uuid, boolean, uuid, text, text) to 
 -- 4) ln_neu_zuordnen(ln_id, baustelle_id) — le LN-Manager rattache un LN
 --    « juste mais mal zugeordnet » à la bonne Baustelle (Wortlaut §14).
 -- ---------------------------------------------------------------------------
-create function public.ln_neu_zuordnen(
+create or replace function public.ln_neu_zuordnen(
   p_ln_id       uuid,
   p_baustelle_id uuid,
   p_request_id  text default null
@@ -399,7 +399,7 @@ grant execute on function public.ln_neu_zuordnen(uuid, uuid, text) to authentica
 -- 5) rechnung_zuordnen(rechnung_id, baustelle_id) — file MANUELLE (multi-
 --    chantiers, Storno, avoirs). Posée par le LN-Manager = confirmée d'emblée.
 -- ---------------------------------------------------------------------------
-create function public.rechnung_zuordnen(
+create or replace function public.rechnung_zuordnen(
   p_rechnung_id  uuid,
   p_baustelle_id uuid,
   p_betrag_anteil numeric default null,
@@ -464,7 +464,7 @@ grant execute on function public.rechnung_zuordnen(uuid, uuid, numeric, text) to
 -- 6) rechnung_zuordnung_bestaetigen(id) — le LN-Manager confirme un Vorschlag
 --    auto → il devient DÉFINITIF (bestaetigt_von/am posés, Rechnung zugeordnet).
 -- ---------------------------------------------------------------------------
-create function public.rechnung_zuordnung_bestaetigen(
+create or replace function public.rechnung_zuordnung_bestaetigen(
   p_id         uuid,
   p_request_id text default null
 ) returns jsonb
@@ -521,7 +521,7 @@ grant execute on function public.rechnung_zuordnung_bestaetigen(uuid, text) to a
 --    (non confirmé) et le LN-Manager est notifié (§5). p_rechnung_id null =
 --    balayage de toutes les Rechnungen import sans Zuordnung.
 -- ---------------------------------------------------------------------------
-create function public.rechnung_vorschlag_generieren(
+create or replace function public.rechnung_vorschlag_generieren(
   p_rechnung_id uuid default null,
   p_request_id  text default null
 ) returns int

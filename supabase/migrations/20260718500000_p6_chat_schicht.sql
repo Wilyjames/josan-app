@@ -40,22 +40,26 @@
 -- ---------------------------------------------------------------------------
 -- 0) Enums.
 -- ---------------------------------------------------------------------------
+do $$ begin
 create type public.konversation_typ as enum (
   'schicht',      -- fil de l'équipe d'un Schicht (ref_id → schichten.id)
   'sakra_kanal',  -- canal unique LN-Management ↔ tous les Sakras (§14, P4)
   'direkt',       -- messagerie privée entre 2 personnes d'un même Schicht (§4)
   'gruppe'        -- groupe ad hoc (réserve)
 );
+exception when duplicate_object then null; end $$;
 
+do $$ begin
 create type public.konversation_status as enum (
   'aktiv',
   'archiviert'    -- lecture seule (Schicht clôturé)
 );
+exception when duplicate_object then null; end $$;
 
 -- ---------------------------------------------------------------------------
 -- 1) konversationen.
 -- ---------------------------------------------------------------------------
-create table public.konversationen (
+create table if not exists public.konversationen (
   id            uuid primary key default gen_random_uuid(),
   typ           public.konversation_typ not null,
   ref_tabelle   text,                         -- 'schichten' pour typ=schicht
@@ -68,17 +72,17 @@ create table public.konversationen (
   created_by    uuid references public.profiles (id)
 );
 -- Un seul fil par Schicht (le trigger schicht_team_sync s'appuie dessus).
-create unique index konversationen_schicht_unique
+create unique index if not exists konversationen_schicht_unique
   on public.konversationen (ref_id) where typ = 'schicht';
-create index konversationen_ref_idx on public.konversationen (ref_tabelle, ref_id);
-create index konversationen_typ_status_idx on public.konversationen (typ, status);
+create index if not exists konversationen_ref_idx on public.konversationen (ref_tabelle, ref_id);
+create index if not exists konversationen_typ_status_idx on public.konversationen (typ, status);
 comment on table public.konversationen is
   'Fils de discussion (§2.8). typ=schicht → membres = équipe du Schicht (trigger), archivé à la clôture. RLS = participants (+ archives §3.3).';
 
 -- ---------------------------------------------------------------------------
 -- 2) konversation_teilnehmer — membres. letzte_lesung_am alimente le badge.
 -- ---------------------------------------------------------------------------
-create table public.konversation_teilnehmer (
+create table if not exists public.konversation_teilnehmer (
   id               uuid primary key default gen_random_uuid(),
   konversation_id  uuid not null references public.konversationen (id) on delete cascade,
   profil_id        uuid not null references public.profiles (id) on delete cascade,
@@ -86,14 +90,14 @@ create table public.konversation_teilnehmer (
   created_at       timestamptz not null default now(),
   unique (konversation_id, profil_id)
 );
-create index konversation_teilnehmer_profil_idx on public.konversation_teilnehmer (profil_id);
+create index if not exists konversation_teilnehmer_profil_idx on public.konversation_teilnehmer (profil_id);
 comment on table public.konversation_teilnehmer is
   'Membres d''une conversation + letzte_lesung_am (non-lus). Pour un chat de Schicht : synchronisé sur zuweisungen (membres = équipe planifiée).';
 
 -- ---------------------------------------------------------------------------
 -- 3) nachrichten — un message porte du texte et/ou un fichier (§25 : upload).
 -- ---------------------------------------------------------------------------
-create table public.nachrichten (
+create table if not exists public.nachrichten (
   id              uuid primary key default gen_random_uuid(),
   konversation_id uuid not null references public.konversationen (id) on delete cascade,
   autor_id        uuid references public.profiles (id),
@@ -104,8 +108,8 @@ create table public.nachrichten (
   updated_at      timestamptz not null default now(),
   constraint nachrichten_inhalt_ck check (text is not null or datei_id is not null)
 );
-create index nachrichten_konversation_idx on public.nachrichten (konversation_id, created_at);
-create index nachrichten_gepinnt_idx on public.nachrichten (konversation_id) where gepinnt;
+create index if not exists nachrichten_konversation_idx on public.nachrichten (konversation_id, created_at);
+create index if not exists nachrichten_gepinnt_idx on public.nachrichten (konversation_id) where gepinnt;
 comment on table public.nachrichten is
   'Messages d''une conversation (text et/ou datei_id, gepinnt). Temps réel : Broadcast privé chat:{konversation_id} (§1.3).';
 
@@ -113,7 +117,7 @@ comment on table public.nachrichten is
 -- 4) Helper RLS : le compte connecté est-il PARTICIPANT de cette conversation ?
 --    security definer (évite la récursion de policy sur konversation_teilnehmer).
 -- ---------------------------------------------------------------------------
-create function public.ist_teilnehmer(p_konversation uuid)
+create or replace function public.ist_teilnehmer(p_konversation uuid)
 returns boolean
 language sql stable
 security definer set search_path = public, pg_temp
@@ -130,7 +134,7 @@ grant execute on function public.ist_teilnehmer(uuid) to authenticated, service_
 -- 5) schicht_konversation_sichern — fil (idempotent) d'un Schicht + son titre.
 --    security definer : appelé depuis un trigger sur zuweisungen (JWT Dispo).
 -- ---------------------------------------------------------------------------
-create function public.schicht_konversation_sichern(p_schicht uuid)
+create or replace function public.schicht_konversation_sichern(p_schicht uuid)
 returns uuid
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -166,7 +170,7 @@ grant execute on function public.schicht_konversation_sichern(uuid) to service_r
 --    (ses comptes actifs) devient membre. À chaque Zuweisung supprimée : si le
 --    MA n'a plus de Zuweisung sur ce Schicht, il quitte le fil.
 -- ---------------------------------------------------------------------------
-create function public.schicht_team_sync()
+create or replace function public.schicht_team_sync()
 returns trigger
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -187,7 +191,7 @@ begin
   return null;
 end $$;
 
-create function public.schicht_team_entfernen()
+create or replace function public.schicht_team_entfernen()
 returns trigger
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -209,8 +213,10 @@ begin
   return null;
 end $$;
 
+drop trigger if exists trg_74_chat_team on public.zuweisungen;
 create trigger trg_74_chat_team after insert on public.zuweisungen
   for each row execute function public.schicht_team_sync();
+drop trigger if exists trg_74_chat_team_del on public.zuweisungen;
 create trigger trg_74_chat_team_del after delete on public.zuweisungen
   for each row execute function public.schicht_team_entfernen();
 
@@ -218,7 +224,7 @@ create trigger trg_74_chat_team_del after delete on public.zuweisungen
 -- 7) Cycle de vie : à la clôture du Schicht (abgeschlossen/storniert), le fil
 --    passe ARCHIVIERT (lecture seule). Wortlaut §22 : « archivé à la clôture ».
 -- ---------------------------------------------------------------------------
-create function public.schicht_chat_archivieren()
+create or replace function public.schicht_chat_archivieren()
 returns trigger
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -233,6 +239,7 @@ begin
   return new;
 end $$;
 
+drop trigger if exists trg_74_chat_archiv on public.schichten;
 create trigger trg_74_chat_archiv after update on public.schichten
   for each row execute function public.schicht_chat_archivieren();
 
@@ -240,7 +247,7 @@ create trigger trg_74_chat_archiv after update on public.schichten
 -- 8) nachricht_basis (BEFORE INSERT) : (a) l'autor d'un client est TOUJOURS
 --    lui-même (jamais forgé) ; (b) pas d'écriture dans un fil archivé.
 -- ---------------------------------------------------------------------------
-create function public.nachricht_basis()
+create or replace function public.nachricht_basis()
 returns trigger
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -259,6 +266,7 @@ begin
   return new;
 end $$;
 
+drop trigger if exists trg_04_nachricht_basis on public.nachrichten;
 create trigger trg_04_nachricht_basis before insert on public.nachrichten
   for each row execute function public.nachricht_basis();
 
@@ -266,7 +274,7 @@ create trigger trg_04_nachricht_basis before insert on public.nachrichten
 -- 9) Garde 'direkt' : une conversation privée = 2 participants MAXIMUM
 --    (Wortlaut §4 : « une personne en particulier »).
 -- ---------------------------------------------------------------------------
-create function public.teilnehmer_direkt_limit()
+create or replace function public.teilnehmer_direkt_limit()
 returns trigger
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -285,6 +293,7 @@ begin
   return new;
 end $$;
 
+drop trigger if exists trg_04_direkt_limit on public.konversation_teilnehmer;
 create trigger trg_04_direkt_limit before insert on public.konversation_teilnehmer
   for each row execute function public.teilnehmer_direkt_limit();
 
@@ -294,7 +303,7 @@ create trigger trg_04_direkt_limit before insert on public.konversation_teilnehm
 --     « choisir une personne en particulier planifiée avec lui pour l'écrire »).
 --     Refus si le partenaire n'est pas un collègue (ist_kollege) — RLS métier.
 -- ---------------------------------------------------------------------------
-create function public.direkt_konversation_oeffnen(p_partner_profil uuid)
+create or replace function public.direkt_konversation_oeffnen(p_partner_profil uuid)
 returns uuid
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -344,10 +353,13 @@ grant execute on function public.direkt_konversation_oeffnen(uuid) to authentica
 -- 11) Triggers techniques (updated_at + audit du CYCLE DE VIE des fils ;
 --     pas d'audit sur nachrichten : volume élevé, aucune valeur d'audit).
 -- ---------------------------------------------------------------------------
+drop trigger if exists trg_90_updated_at on public.konversationen;
 create trigger trg_90_updated_at before update on public.konversationen
   for each row execute function public.setze_updated_at();
+drop trigger if exists trg_90_updated_at on public.nachrichten;
 create trigger trg_90_updated_at before update on public.nachrichten
   for each row execute function public.setze_updated_at();
+drop trigger if exists trg_99_audit on public.konversationen;
 create trigger trg_99_audit after insert or update or delete on public.konversationen
   for each row execute function public.audit_zeile();
 
@@ -362,6 +374,7 @@ alter table public.nachrichten              enable row level security;
 -- fils de Schicht ARCHIVÉS (Baustellen-Postfach — résout la contradiction
 -- onglet Chat / dossier chantier, PLAN-V2 §3.3). Aucune écriture client
 -- (création par trigger/RPC security definer).
+drop policy if exists konversationen_select on public.konversationen;
 create policy konversationen_select on public.konversationen
   for select to authenticated
   using (
@@ -371,9 +384,11 @@ create policy konversationen_select on public.konversationen
 
 -- teilnehmer : un participant voit la liste des membres de SES conversations ;
 -- il ne met à jour QUE sa propre ligne (letzte_lesung_am — badge non lus).
+drop policy if exists konversation_teilnehmer_select on public.konversation_teilnehmer;
 create policy konversation_teilnehmer_select on public.konversation_teilnehmer
   for select to authenticated
   using (public.ist_teilnehmer(konversation_id));
+drop policy if exists konversation_teilnehmer_lesung on public.konversation_teilnehmer;
 create policy konversation_teilnehmer_lesung on public.konversation_teilnehmer
   for update to authenticated
   using (profil_id = (select auth.uid()))
@@ -381,6 +396,7 @@ create policy konversation_teilnehmer_lesung on public.konversation_teilnehmer
 
 -- nachrichten : les participants lisent et postent (autor forcé + garde archivé
 -- par trg_04_nachricht_basis) ; supervision → lecture des archives de Schicht.
+drop policy if exists nachrichten_select on public.nachrichten;
 create policy nachrichten_select on public.nachrichten
   for select to authenticated
   using (
@@ -391,9 +407,11 @@ create policy nachrichten_select on public.nachrichten
         and (select public.authorize('chat.archiv.select'))
     )
   );
+drop policy if exists nachrichten_insert on public.nachrichten;
 create policy nachrichten_insert on public.nachrichten
   for insert to authenticated
   with check (public.ist_teilnehmer(konversation_id));
+drop policy if exists nachrichten_update on public.nachrichten;
 create policy nachrichten_update on public.nachrichten
   for update to authenticated
   using (public.ist_teilnehmer(konversation_id))

@@ -24,7 +24,7 @@
 -- ---------------------------------------------------------------------------
 -- 1) updated_at générique.
 -- ---------------------------------------------------------------------------
-create function public.setze_updated_at()
+create or replace function public.setze_updated_at()
 returns trigger
 language plpgsql
 as $$
@@ -33,33 +33,45 @@ begin
   return new;
 end $$;
 
+drop trigger if exists trg_90_updated_at on public.mitarbeiter;
 create trigger trg_90_updated_at before update on public.mitarbeiter
   for each row execute function public.setze_updated_at();
+drop trigger if exists trg_90_updated_at on public.baustellen;
 create trigger trg_90_updated_at before update on public.baustellen
   for each row execute function public.setze_updated_at();
+drop trigger if exists trg_90_updated_at on public.ansprechpartner;
 create trigger trg_90_updated_at before update on public.ansprechpartner
   for each row execute function public.setze_updated_at();
+drop trigger if exists trg_90_updated_at on public.schichten;
 create trigger trg_90_updated_at before update on public.schichten
   for each row execute function public.setze_updated_at();
+drop trigger if exists trg_90_updated_at on public.zuweisungen;
 create trigger trg_90_updated_at before update on public.zuweisungen
   for each row execute function public.setze_updated_at();
+drop trigger if exists trg_90_updated_at on public.presence;
 create trigger trg_90_updated_at before update on public.presence
   for each row execute function public.setze_updated_at();
+drop trigger if exists trg_90_updated_at on public.urlaub_konto;
 create trigger trg_90_updated_at before update on public.urlaub_konto
   for each row execute function public.setze_updated_at();
+drop trigger if exists trg_90_updated_at on public.planungs_faelle;
 create trigger trg_90_updated_at before update on public.planungs_faelle
   for each row execute function public.setze_updated_at();
+drop trigger if exists trg_90_updated_at on public.material_katalog;
 create trigger trg_90_updated_at before update on public.material_katalog
   for each row execute function public.setze_updated_at();
+drop trigger if exists trg_90_updated_at on public.material_bestand;
 create trigger trg_90_updated_at before update on public.material_bestand
   for each row execute function public.setze_updated_at();
+drop trigger if exists trg_90_updated_at on public.material_bewegungen;
 create trigger trg_90_updated_at before update on public.material_bewegungen
   for each row execute function public.setze_updated_at();
+drop trigger if exists trg_90_updated_at on public.geo_cache;
 create trigger trg_90_updated_at before update on public.geo_cache
   for each row execute function public.setze_updated_at();
 
 -- app_config : horodatage + auteur automatiques.
-create function public.setze_config_meta()
+create or replace function public.setze_config_meta()
 returns trigger
 language plpgsql
 as $$
@@ -69,6 +81,7 @@ begin
   return new;
 end $$;
 
+drop trigger if exists trg_90_config_meta on public.app_config;
 create trigger trg_90_config_meta before insert or update on public.app_config
   for each row execute function public.setze_config_meta();
 
@@ -79,7 +92,7 @@ create trigger trg_90_config_meta before insert or update on public.app_config
 --    'pausenregeln' : [{ab_h, pause_min}], palier le plus élevé atteint).
 --    Repli = valeurs legacy : ab 5 h → 30, ab 9 h → 45, ab 10 h → 60.
 -- ---------------------------------------------------------------------------
-create function public.netto_minuten(p_von time, p_bis time)
+create or replace function public.netto_minuten(p_von time, p_bis time)
 returns int
 language plpgsql stable
 security definer set search_path = public, pg_temp
@@ -120,7 +133,7 @@ grant execute on function public.netto_minuten(time, time) to authenticated, ser
 -- ni Ausfall — aligné sur statusWirkung() de src/lib/lohn.js. Les heures d'un
 -- ausfall_bezahlt seront réintroduites côté Lohn par la règle §2.7 (P7, table
 -- arbeitszeiten) : elles n'appartiennent pas à agg_ma_stunden (heures vertes).
-create function public.schicht_zaehlt(p_status public.schicht_status)
+create or replace function public.schicht_zaehlt(p_status public.schicht_status)
 returns boolean
 language sql immutable
 as $$
@@ -132,7 +145,7 @@ grant execute on function public.schicht_zaehlt(public.schicht_status) to authen
 -- ---------------------------------------------------------------------------
 -- 3) agg_ma_stunden — UPSERT par delta, jamais de refresh complet (§2.9).
 -- ---------------------------------------------------------------------------
-create function public.agg_ma_stunden_delta(
+create or replace function public.agg_ma_stunden_delta(
   p_mitarbeiter uuid,
   p_tag         date,
   p_delta_min   int,
@@ -156,7 +169,7 @@ grant execute on function public.agg_ma_stunden_delta(uuid, date, int, int) to s
 -- 4) schichten : version++ sur modification MATÉRIELLE (datum, uhrzeit,
 --    baustelle) — PLAN-V2.md §2.2. BEFORE UPDATE, O(1).
 -- ---------------------------------------------------------------------------
-create function public.schicht_version_erhoehen()
+create or replace function public.schicht_version_erhoehen()
 returns trigger
 language plpgsql
 as $$
@@ -169,6 +182,7 @@ begin
   return new;
 end $$;
 
+drop trigger if exists trg_10_version on public.schichten;
 create trigger trg_10_version before update on public.schichten
   for each row execute function public.schicht_version_erhoehen();
 
@@ -176,7 +190,7 @@ create trigger trg_10_version before update on public.schichten
 -- qui font entrer/sortir le Schicht du décompte) vers les Zuweisungen.
 -- Le simple UPDATE de aktuelle_schicht_version force la réévaluation de la
 -- règle verte (colonne générée ist_gruen) et du delta d'agrégat (trg_20).
-create function public.schicht_version_sync()
+create or replace function public.schicht_version_sync()
 returns trigger
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -203,6 +217,7 @@ begin
   return new;
 end $$;
 
+drop trigger if exists trg_50_version_sync on public.schichten;
 create trigger trg_50_version_sync after update on public.schichten
   for each row execute function public.schicht_version_sync();
 
@@ -210,7 +225,7 @@ create trigger trg_50_version_sync after update on public.schichten
 -- 5) zuweisungen : initialisation (version courante du Schicht, deadline de
 --    Bestätigung depuis app_config) — BEFORE INSERT/UPDATE, avant trg_20.
 -- ---------------------------------------------------------------------------
-create function public.zuweisung_basis()
+create or replace function public.zuweisung_basis()
 returns trigger
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -241,6 +256,7 @@ begin
   return new;
 end $$;
 
+drop trigger if exists trg_05_basis on public.zuweisungen;
 create trigger trg_05_basis before insert or update on public.zuweisungen
   for each row execute function public.zuweisung_basis();
 
@@ -251,7 +267,7 @@ create trigger trg_05_basis before insert or update on public.zuweisungen
 --    mémorisent ce qui a été compté : le retrait utilise toujours ces valeurs
 --    (fiable même si le Schicht a changé de date entre-temps).
 -- ---------------------------------------------------------------------------
-create function public.zuweisung_verbuchung()
+create or replace function public.zuweisung_verbuchung()
 returns trigger
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -302,6 +318,7 @@ begin
   return new;
 end $$;
 
+drop trigger if exists trg_20_verbuchung on public.zuweisungen;
 create trigger trg_20_verbuchung before insert or update or delete on public.zuweisungen
   for each row execute function public.zuweisung_verbuchung();
 
@@ -311,7 +328,7 @@ create trigger trg_20_verbuchung before insert or update or delete on public.zuw
 --    Les notifications Einsatzplaner/-leiter arrivent avec la table
 --    notifications en P2 — l'événement est déjà journalisé ici.
 -- ---------------------------------------------------------------------------
-create function public.presence_genehmigt_pruefen()
+create or replace function public.presence_genehmigt_pruefen()
 returns trigger
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -362,6 +379,7 @@ begin
   return new;
 end $$;
 
+drop trigger if exists trg_60_presence_konflikt on public.presence;
 create trigger trg_60_presence_konflikt after insert or update on public.presence
   for each row execute function public.presence_genehmigt_pruefen();
 
@@ -373,7 +391,7 @@ create trigger trg_60_presence_konflikt after insert or update on public.presenc
 --    serveur (service_role / migration, jwt_rolle() null) gardent leurs
 --    valeurs : rejeu d'historique possible.
 -- ---------------------------------------------------------------------------
-create function public.checkin_basis()
+create or replace function public.checkin_basis()
 returns trigger
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -387,5 +405,6 @@ begin
   return new;
 end $$;
 
+drop trigger if exists trg_05_basis on public.checkins;
 create trigger trg_05_basis before insert on public.checkins
   for each row execute function public.checkin_basis();

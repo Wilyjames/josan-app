@@ -32,7 +32,7 @@
 --      et ajoute les Umwege), km_berechnet?: numeric (km TOTAUX déjà
 --      calculés), umwege?: [{adresse, grund, km?}], datei_id? }
 -- ---------------------------------------------------------------------------
-create function public.kraftstoff_anfrage_einreichen(
+create or replace function public.kraftstoff_anfrage_einreichen(
   p_payload    jsonb,
   p_request_id text default null
 ) returns jsonb
@@ -171,7 +171,7 @@ grant execute on function public.kraftstoff_anfrage_einreichen(jsonb, text) to a
 -- 2) anfrage_annehmen — accepte, fixe le montant, crée transaction + Beleg
 --    'fehlt' + erinnerung, applique l'Aufrechnung si freigeschaltet.
 -- ---------------------------------------------------------------------------
-create function public.anfrage_annehmen(
+create or replace function public.anfrage_annehmen(
   p_anfrage_id         uuid,
   p_betrag_freigegeben numeric,
   p_notiz              text,
@@ -317,7 +317,7 @@ grant execute on function public.anfrage_annehmen(uuid, numeric, text, text) to 
 -- ---------------------------------------------------------------------------
 -- 3) anfrage_ablehnen — motif obligatoire, notification MA.
 -- ---------------------------------------------------------------------------
-create function public.anfrage_ablehnen(
+create or replace function public.anfrage_ablehnen(
   p_anfrage_id uuid,
   p_grund      text,
   p_request_id text default null
@@ -384,7 +384,7 @@ grant execute on function public.anfrage_ablehnen(uuid, text, text) to authentic
 --    du MA fait foi ; l'OCR n'est stocké que comme Vorschlag. Beleg < envoyé
 --    → bewegung négative (dette) + notification MA (§15, §5).
 -- ---------------------------------------------------------------------------
-create function public.tankbeleg_einreichen(
+create or replace function public.tankbeleg_einreichen(
   p_transaktion_id uuid,
   p_datei_id       uuid,
   p_beleg_betrag   numeric,
@@ -499,7 +499,7 @@ grant execute on function public.tankbeleg_einreichen(uuid, uuid, numeric, numer
 --    correction explicite, la saisie du MA reste. Tout écart avec la
 --    différence déjà portée au saldo est rebooké (bewegung 'korrektur').
 -- ---------------------------------------------------------------------------
-create function public.tankbeleg_pruefen(
+create or replace function public.tankbeleg_pruefen(
   p_tankbeleg_id    uuid,
   p_betrag_final    numeric default null,
   p_ocr_uebernommen boolean default false,
@@ -603,7 +603,7 @@ grant execute on function public.tankbeleg_pruefen(uuid, numeric, boolean, text)
 -- 6) aufrechnung_freischalten — le gestionnaire (dé)bloque la défalcation du
 --    saldo négatif sur les prochaines demandes (cahier §15).
 -- ---------------------------------------------------------------------------
-create function public.aufrechnung_freischalten(
+create or replace function public.aufrechnung_freischalten(
   p_mitarbeiter_id uuid,
   p_an             boolean,
   p_request_id     text default null

@@ -46,11 +46,13 @@
 -- ---------------------------------------------------------------------------
 -- 1) LN — 3 sources : enum ln_quelle + colonne quelle.
 -- ---------------------------------------------------------------------------
+do $$ begin
 create type public.ln_quelle as enum (
   'sakra',       -- (a) fourni par le Sakra du chantier
   'mitarbeiter', -- (b) fourni par le Mitarbeiter
   'ln_manager'   -- (c) uploadé DIRECTEMENT par le LN-Manager (zugeordnet par Zeitraum)
 );
+exception when duplicate_object then null; end $$;
 
 alter table public.leistungsnachweise
   add column if not exists quelle public.ln_quelle;
@@ -70,14 +72,14 @@ comment on column public.leistungsnachweise.baustelle_id is
 --    Un LN de Leistungszeitraum est rattaché à TOUTES les Baustellen dont un
 --    jour tombe dans [von,bis]. Écrite par RPC (security definer) uniquement.
 -- ---------------------------------------------------------------------------
-create table public.ln_baustellen (
+create table if not exists public.ln_baustellen (
   ln_id        uuid not null references public.leistungsnachweise (id) on delete cascade,
   baustelle_id uuid not null references public.baustellen (id) on delete cascade,
   typ          public.ln_zuordnung_typ not null default 'manuell',  -- vorschlag | manuell
   created_at   timestamptz not null default now(),
   primary key (ln_id, baustelle_id)
 );
-create index ln_baustellen_baustelle_idx on public.ln_baustellen (baustelle_id);
+create index if not exists ln_baustellen_baustelle_idx on public.ln_baustellen (baustelle_id);
 comment on table public.ln_baustellen is
   'Baustellen couvertes par un LN de Leistungszeitraum (un LN → plusieurs Baustellen sur sa période). Écrite par RPC.';
 
@@ -85,7 +87,7 @@ comment on table public.ln_baustellen is
 -- 3) Helper interne : (re)calcule ln_baustellen = Baustellen distinctes ayant
 --    une Schicht non stornierte dans [von,bis]. Retourne le nombre de Baustellen.
 -- ---------------------------------------------------------------------------
-create function public.ln_baustellen_neu_berechnen(
+create or replace function public.ln_baustellen_neu_berechnen(
   p_ln_id uuid, p_von date, p_bis date, p_typ public.ln_zuordnung_typ default 'manuell'
 ) returns int
 language plpgsql
@@ -113,7 +115,7 @@ grant execute on function public.ln_baustellen_neu_berechnen(uuid, date, date, p
 --    (schicht_id + baustelle_id NULL) qu'il zuordnet ensuite par Einsatzzeitraum.
 --    datei fournie ⇒ 'eingereicht' (prêt à zuordnen) ; sinon 'angefordert'.
 -- ---------------------------------------------------------------------------
-create function public.ln_erfassen(
+create or replace function public.ln_erfassen(
   p_quelle        public.ln_quelle,
   p_datei_id      uuid default null,
   p_mitarbeiter_id uuid default null,
@@ -165,7 +167,7 @@ grant execute on function public.ln_erfassen(public.ln_quelle, uuid, uuid, text)
 --    ln_schichten (Schichten cochées), confirme la Zuordnung (manuell) et coche
 --    ln_status='X' sur toutes les Schichten couvertes. Idempotent (request_id).
 -- ---------------------------------------------------------------------------
-create function public.ln_zeitraum_zuordnen(
+create or replace function public.ln_zeitraum_zuordnen(
   p_ln_id      uuid,
   p_von        date,
   p_bis        date,
@@ -337,7 +339,7 @@ update public.rechnungen set source_ausgang = true where quelle = 'import' and n
 --    La Nr elle-même provient de l'Ausgangstabelle (colonnes de la rechnungen).
 --    Variante « 1 Baustelle » de rechnung_zeitraum_zuordnen.
 -- ---------------------------------------------------------------------------
-create function public.rechnung_nr_zuordnen(
+create or replace function public.rechnung_nr_zuordnen(
   p_rechnung_id  uuid,
   p_baustelle_id uuid,
   p_request_id   text default null
@@ -411,7 +413,7 @@ grant execute on function public.rechnung_nr_zuordnen(uuid, uuid, text) to authe
 --    dans [von,bis] reçoivent cette Rechnungs-Nr (une Zuordnung confirmée
 --    manuell chacune). Pose le Leistungszeitraum sur la Rechnung. Idempotent.
 -- ---------------------------------------------------------------------------
-create function public.rechnung_zeitraum_zuordnen(
+create or replace function public.rechnung_zeitraum_zuordnen(
   p_rechnung_id uuid,
   p_von         date,
   p_bis         date,
@@ -506,7 +508,7 @@ comment on column public.tankbelege.note is
 --     attribue un Tankbeleg reçu à un Baustellenkasten avec une note. Ré-appel =
 --     réattribution (note mise à jour). Idempotent (request_id).
 -- ---------------------------------------------------------------------------
-create function public.tankbeleg_baustelle_zuordnen(
+create or replace function public.tankbeleg_baustelle_zuordnen(
   p_tankbeleg_id uuid,
   p_baustelle_id uuid,
   p_note         text default null,
@@ -564,6 +566,7 @@ grant execute on function public.tankbeleg_baustelle_zuordnen(uuid, uuid, text, 
 -- ---------------------------------------------------------------------------
 alter table public.ln_baustellen enable row level security;
 
+drop policy if exists ln_baustellen_select on public.ln_baustellen;
 create policy ln_baustellen_select on public.ln_baustellen
   for select to authenticated
   using (
@@ -581,6 +584,7 @@ grant select on public.ln_baustellen to authenticated;
 grant all on public.ln_baustellen to service_role;
 
 -- Le LN-Manager reçoit et gère les Tankbelege (§12) → lecture par ln.select.
+drop policy if exists tankbelege_ln_select on public.tankbelege;
 create policy tankbelege_ln_select on public.tankbelege
   for select to authenticated
   using ((select public.authorize('ln.select')));

@@ -22,7 +22,7 @@
 -- ---------------------------------------------------------------------------
 -- 1) Erinnerung de Bestätigung : upsert (une seule ligne par Zuweisung).
 -- ---------------------------------------------------------------------------
-create function public.bestaetigung_erinnerung_setzen(
+create or replace function public.bestaetigung_erinnerung_setzen(
   p_zuweisung   uuid,
   p_mitarbeiter uuid,
   p_naechste    timestamptz
@@ -61,7 +61,7 @@ grant execute on function public.bestaetigung_erinnerung_setzen(uuid, uuid, time
 --    (app_config deadline_bestaetigung_h) — sauf pour un refus déjà acté.
 --    trg_06 : après trg_00 (contrôle colonnes) et trg_05 (basis).
 -- ---------------------------------------------------------------------------
-create function public.zuweisung_deadline_reset()
+create or replace function public.zuweisung_deadline_reset()
 returns trigger
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -78,6 +78,7 @@ begin
   return new;
 end $$;
 
+drop trigger if exists trg_06_deadline_reset on public.zuweisungen;
 create trigger trg_06_deadline_reset before update on public.zuweisungen
   for each row execute function public.zuweisung_deadline_reset();
 
@@ -85,7 +86,7 @@ create trigger trg_06_deadline_reset before update on public.zuweisungen
 -- 3) AFTER INSERT/UPDATE/DELETE zuweisungen : notifications + erinnerungen.
 --    trg_70 : après les triggers métier (05/20), avant l'audit (99).
 -- ---------------------------------------------------------------------------
-create function public.zuweisung_benachrichtigen()
+create or replace function public.zuweisung_benachrichtigen()
 returns trigger
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -178,6 +179,7 @@ begin
   return new;
 end $$;
 
+drop trigger if exists trg_70_benachrichtigung on public.zuweisungen;
 create trigger trg_70_benachrichtigung after insert or update or delete on public.zuweisungen
   for each row execute function public.zuweisung_benachrichtigen();
 
@@ -187,7 +189,7 @@ create trigger trg_70_benachrichtigung after insert or update or delete on publi
 --    cahier : le message dit SIMPLEMENT que la Baustelle est stornierte ;
 --    la règle Lohn de l'ausfall_bezahlt arrive en P7) + relances coupées.
 -- ---------------------------------------------------------------------------
-create function public.schicht_storno_benachrichtigen()
+create or replace function public.schicht_storno_benachrichtigen()
 returns trigger
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -215,6 +217,7 @@ begin
   return new;
 end $$;
 
+drop trigger if exists trg_70_storno_benachrichtigung on public.schichten;
 create trigger trg_70_storno_benachrichtigung after update on public.schichten
   for each row execute function public.schicht_storno_benachrichtigen();
 
@@ -222,7 +225,7 @@ create trigger trg_70_storno_benachrichtigung after update on public.schichten
 -- 5) AFTER INSERT whatsapp_rueckmeldungen : file de validation de
 --    l'Einsatzleiter (§5 : « Retour WhatsApp saisi → Einsatzleiter »).
 -- ---------------------------------------------------------------------------
-create function public.whatsapp_eingang_benachrichtigen()
+create or replace function public.whatsapp_eingang_benachrichtigen()
 returns trigger
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -247,6 +250,7 @@ begin
   return new;
 end $$;
 
+drop trigger if exists trg_70_eingang on public.whatsapp_rueckmeldungen;
 create trigger trg_70_eingang after insert on public.whatsapp_rueckmeldungen
   for each row execute function public.whatsapp_eingang_benachrichtigen();
 
@@ -257,7 +261,7 @@ create trigger trg_70_eingang after insert on public.whatsapp_rueckmeldungen
 --    Échue stufe 2 → escalade eskalation_rolle (kritisch), stufe 3, aktiv=false.
 --    Appelée par pg_cron toutes les 5 min au staging, manuellement/front d'ici là.
 -- ---------------------------------------------------------------------------
-create function public.erinnerungen_verarbeiten()
+create or replace function public.erinnerungen_verarbeiten()
 returns int
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -352,7 +356,7 @@ end $$;
 --    null) gardent leur created_by (rejeu d'historique).
 --    trg_04 : avant trg_05_basis.
 -- ---------------------------------------------------------------------------
-create function public.erzwinge_created_by()
+create or replace function public.erzwinge_created_by()
 returns trigger
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -364,9 +368,12 @@ begin
   return new;
 end $$;
 
+drop trigger if exists trg_04_created_by on public.schichten;
 create trigger trg_04_created_by before insert on public.schichten
   for each row execute function public.erzwinge_created_by();
+drop trigger if exists trg_04_created_by on public.zuweisungen;
 create trigger trg_04_created_by before insert on public.zuweisungen
   for each row execute function public.erzwinge_created_by();
+drop trigger if exists trg_04_created_by on public.material_bewegungen;
 create trigger trg_04_created_by before insert on public.material_bewegungen
   for each row execute function public.erzwinge_created_by();

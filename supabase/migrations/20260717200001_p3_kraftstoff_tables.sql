@@ -32,6 +32,7 @@
 -- ---------------------------------------------------------------------------
 -- 1) Enums.
 -- ---------------------------------------------------------------------------
+do $$ begin
 create type public.kraftstoff_status as enum (
   'eingereicht',
   'angenommen',
@@ -40,31 +41,38 @@ create type public.kraftstoff_status as enum (
   'beleg_erhalten',
   'abgeschlossen'
 );
+exception when duplicate_object then null; end $$;
 
+do $$ begin
 create type public.tankbeleg_status as enum (
   'fehlt',
   'eingereicht',
   'geprueft',
   'abgeschlossen'
 );
+exception when duplicate_object then null; end $$;
 
+do $$ begin
 create type public.ocr_status as enum (
   'vorschlag',    -- lu par l'OCR, en attente de la Prüfung
   'uebernommen',  -- le gestionnaire a repris le montant OCR
   'korrigiert'    -- le gestionnaire a gardé/corrigé la saisie (OCR écarté)
 );
+exception when duplicate_object then null; end $$;
 
+do $$ begin
 create type public.konto_bewegung_grund as enum (
   'tankbeleg_differenz',
   'aufrechnung',
   'korrektur',
   'auszahlung'
 );
+exception when duplicate_object then null; end $$;
 
 -- ---------------------------------------------------------------------------
 -- 2) kraftstoff_anfragen.
 -- ---------------------------------------------------------------------------
-create table public.kraftstoff_anfragen (
+create table if not exists public.kraftstoff_anfragen (
   id                 uuid primary key default gen_random_uuid(),
   mitarbeiter_id     uuid not null references public.mitarbeiter (id),
   schicht_id         uuid references public.schichten (id),  -- NO ACTION : un Schicht avec Anfrage (argent) ne se supprime pas silencieusement
@@ -97,16 +105,16 @@ create table public.kraftstoff_anfragen (
     not besonderheit or nullif(btrim(besonderheit_grund), '') is not null
   )
 );
-create index kraftstoff_anfragen_ma_idx on public.kraftstoff_anfragen (mitarbeiter_id, created_at desc);
-create index kraftstoff_anfragen_status_idx on public.kraftstoff_anfragen (status);
-create index kraftstoff_anfragen_schicht_idx on public.kraftstoff_anfragen (schicht_id);
+create index if not exists kraftstoff_anfragen_ma_idx on public.kraftstoff_anfragen (mitarbeiter_id, created_at desc);
+create index if not exists kraftstoff_anfragen_status_idx on public.kraftstoff_anfragen (status);
+create index if not exists kraftstoff_anfragen_schicht_idx on public.kraftstoff_anfragen (schicht_id);
 comment on column public.kraftstoff_anfragen.km_berechnet is
   'Km totaux (hin_rueck et Umwege inclus). Null à l''envoi hors-ligne : le calcul serveur (Edge Function + geo_cache) est autoritaire à la réception.';
 
 -- ---------------------------------------------------------------------------
 -- 3) kraftstoff_umwege — chaque détour DOIT être motivé (cahier §1).
 -- ---------------------------------------------------------------------------
-create table public.kraftstoff_umwege (
+create table if not exists public.kraftstoff_umwege (
   id         uuid primary key default gen_random_uuid(),
   anfrage_id uuid not null references public.kraftstoff_anfragen (id) on delete cascade,
   adresse    text not null,
@@ -115,14 +123,14 @@ create table public.kraftstoff_umwege (
   created_at timestamptz not null default now(),
   constraint umweg_grund_nicht_leer check (nullif(btrim(grund), '') is not null)
 );
-create index kraftstoff_umwege_anfrage_idx on public.kraftstoff_umwege (anfrage_id);
+create index if not exists kraftstoff_umwege_anfrage_idx on public.kraftstoff_umwege (anfrage_id);
 
 -- ---------------------------------------------------------------------------
 -- 4) kraftstoff_transaktionen — la somme réellement envoyée (après
 --    Aufrechnung éventuelle). konversation_id : FK posée en P6 (chat live
 --    demandeur ↔ gestionnaire sur la transaction, cahier §15).
 -- ---------------------------------------------------------------------------
-create table public.kraftstoff_transaktionen (
+create table if not exists public.kraftstoff_transaktionen (
   id              uuid primary key default gen_random_uuid(),
   anfrage_id      uuid not null unique references public.kraftstoff_anfragen (id) on delete cascade,
   betrag          numeric(12,2) not null,
@@ -140,7 +148,7 @@ create table public.kraftstoff_transaktionen (
 --    differenz = beleg_betrag − betrag_gesendet → NÉGATIVE quand le Beleg est
 --    inférieur au montant envoyé = montant réclamable au MA (porté au saldo).
 -- ---------------------------------------------------------------------------
-create table public.tankbelege (
+create table if not exists public.tankbelege (
   id                 uuid primary key default gen_random_uuid(),
   transaktion_id     uuid not null unique references public.kraftstoff_transaktionen (id) on delete cascade,
   datei_id           uuid references public.dateien (id),
@@ -157,7 +165,7 @@ create table public.tankbelege (
   created_at         timestamptz not null default now(),
   updated_at         timestamptz not null default now()
 );
-create index tankbelege_status_idx on public.tankbelege (status);
+create index if not exists tankbelege_status_idx on public.tankbelege (status);
 comment on column public.tankbelege.ocr_betrag is
   'Montant lu par l''OCR (tesseract.js côté client) — un VORSCHLAG, jamais appliqué automatiquement : le gestionnaire valide ou corrige à la Prüfung (§2.3, amendement 17.07.2026).';
 comment on column public.tankbelege.differenz is
@@ -169,7 +177,7 @@ comment on column public.tankbelege.differenz is
 --    refusée, y compris côté serveur (le GUC josan.intern n'est posé que par
 --    le trigger lui-même).
 -- ---------------------------------------------------------------------------
-create table public.ma_konten (
+create table if not exists public.ma_konten (
   id                        uuid primary key default gen_random_uuid(),
   mitarbeiter_id            uuid not null unique references public.mitarbeiter (id) on delete cascade,
   saldo                     numeric(12,2) not null default 0,
@@ -180,7 +188,7 @@ create table public.ma_konten (
 comment on column public.ma_konten.saldo is
   'Modifié EXCLUSIVEMENT par trigger sur ma_konto_bewegungen (invariant §2.3). Négatif = le MA doit de l''argent (différence Tankbeleg).';
 
-create table public.ma_konto_bewegungen (
+create table if not exists public.ma_konto_bewegungen (
   id             uuid primary key default gen_random_uuid(),
   mitarbeiter_id uuid not null references public.mitarbeiter (id),
   betrag         numeric(12,2) not null,       -- signé : négatif = dette du MA
@@ -192,11 +200,11 @@ create table public.ma_konto_bewegungen (
   created_by     uuid references public.profiles (id),
   constraint bewegung_nicht_null check (betrag <> 0)
 );
-create index ma_konto_bewegungen_ma_idx on public.ma_konto_bewegungen (mitarbeiter_id, created_at desc);
+create index if not exists ma_konto_bewegungen_ma_idx on public.ma_konto_bewegungen (mitarbeiter_id, created_at desc);
 
 -- Garde : personne ne pose un saldo à la main (insert saldo ≠ 0 ou update du
 -- saldo hors trigger → refus).
-create function public.ma_konto_schutz()
+create or replace function public.ma_konto_schutz()
 returns trigger
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -217,11 +225,12 @@ begin
   return new;
 end $$;
 
+drop trigger if exists trg_00_saldo_schutz on public.ma_konten;
 create trigger trg_00_saldo_schutz before insert or update on public.ma_konten
   for each row execute function public.ma_konto_schutz();
 
 -- Application d'une bewegung au saldo (crée le compte au besoin).
-create function public.ma_konto_bewegung_anwenden()
+create or replace function public.ma_konto_bewegung_anwenden()
 returns trigger
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -237,12 +246,13 @@ begin
   return new;
 end $$;
 
+drop trigger if exists trg_50_saldo on public.ma_konto_bewegungen;
 create trigger trg_50_saldo after insert on public.ma_konto_bewegungen
   for each row execute function public.ma_konto_bewegung_anwenden();
 
 -- Les bewegungen sont IMMUABLES : une correction est une NOUVELLE bewegung
 -- (grund='korrektur') — le saldo reste la somme exacte des bewegungen.
-create function public.ma_konto_bewegung_unveraenderlich()
+create or replace function public.ma_konto_bewegung_unveraenderlich()
 returns trigger
 language plpgsql
 as $$
@@ -251,6 +261,7 @@ begin
     using errcode = '42501';
 end $$;
 
+drop trigger if exists trg_00_unveraenderlich on public.ma_konto_bewegungen;
 create trigger trg_00_unveraenderlich before update or delete on public.ma_konto_bewegungen
   for each row execute function public.ma_konto_bewegung_unveraenderlich();
 
@@ -259,14 +270,14 @@ create trigger trg_00_unveraenderlich before update or delete on public.ma_konto
 --    UPSERT par delta. Aucun accès client direct (§3.4) : lecture via les
 --    vues stats_* (P7). tag = datum du Schicht, sinon date de la demande.
 -- ---------------------------------------------------------------------------
-create table public.agg_kraftstoff (
+create table if not exists public.agg_kraftstoff (
   tag                  date primary key,
   baustellen_kosten    numeric(12,2) not null default 0,
   besonderheiten_kosten numeric(12,2) not null default 0,
   updated_at           timestamptz not null default now()
 );
 
-create function public.agg_kraftstoff_delta(
+create or replace function public.agg_kraftstoff_delta(
   p_tag            date,
   p_baustellen     numeric,
   p_besonderheiten numeric
@@ -288,7 +299,7 @@ grant execute on function public.agg_kraftstoff_delta(date, numeric, numeric) to
 -- Une Anfrage « compte » dès qu'elle est acceptée (angenommen et tous les
 -- statuts en aval) avec un montant freigegeben. Comme pour agg_ma_stunden :
 -- verbucht_* mémorise ce qui a été compté, le retrait utilise ces valeurs.
-create function public.kraftstoff_anfrage_verbuchung()
+create or replace function public.kraftstoff_anfrage_verbuchung()
 returns trigger
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -355,6 +366,7 @@ begin
   return new;
 end $$;
 
+drop trigger if exists trg_20_verbuchung on public.kraftstoff_anfragen;
 create trigger trg_20_verbuchung before insert or update or delete on public.kraftstoff_anfragen
   for each row execute function public.kraftstoff_anfrage_verbuchung();
 
@@ -364,7 +376,7 @@ create trigger trg_20_verbuchung before insert or update or delete on public.kra
 --    (file « Belege fehlend » du gestionnaire). Rappels SANS blocage : aucune
 --    contrainte n'empêche une nouvelle Anfrage tant qu'un Beleg manque.
 -- ---------------------------------------------------------------------------
-create function public.tankbeleg_stufe_sync()
+create or replace function public.tankbeleg_stufe_sync()
 returns trigger
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -377,28 +389,37 @@ begin
   return new;
 end $$;
 
+drop trigger if exists trg_50_tankbeleg_stufe on public.erinnerungen;
 create trigger trg_50_tankbeleg_stufe after update on public.erinnerungen
   for each row execute function public.tankbeleg_stufe_sync();
 
 -- ---------------------------------------------------------------------------
 -- 9) Triggers techniques (updated_at + audit).
 -- ---------------------------------------------------------------------------
+drop trigger if exists trg_90_updated_at on public.kraftstoff_anfragen;
 create trigger trg_90_updated_at before update on public.kraftstoff_anfragen
   for each row execute function public.setze_updated_at();
+drop trigger if exists trg_90_updated_at on public.kraftstoff_transaktionen;
 create trigger trg_90_updated_at before update on public.kraftstoff_transaktionen
   for each row execute function public.setze_updated_at();
+drop trigger if exists trg_90_updated_at on public.tankbelege;
 create trigger trg_90_updated_at before update on public.tankbelege
   for each row execute function public.setze_updated_at();
 -- ma_konten.updated_at est posé par le trigger de saldo lui-même.
 
+drop trigger if exists trg_99_audit on public.kraftstoff_anfragen;
 create trigger trg_99_audit after insert or update or delete on public.kraftstoff_anfragen
   for each row execute function public.audit_zeile();
+drop trigger if exists trg_99_audit on public.kraftstoff_umwege;
 create trigger trg_99_audit after insert or update or delete on public.kraftstoff_umwege
   for each row execute function public.audit_zeile();
+drop trigger if exists trg_99_audit on public.kraftstoff_transaktionen;
 create trigger trg_99_audit after insert or update or delete on public.kraftstoff_transaktionen
   for each row execute function public.audit_zeile();
+drop trigger if exists trg_99_audit on public.tankbelege;
 create trigger trg_99_audit after insert or update or delete on public.tankbelege
   for each row execute function public.audit_zeile();
+drop trigger if exists trg_99_audit on public.ma_konto_bewegungen;
 create trigger trg_99_audit after insert or update or delete on public.ma_konto_bewegungen
   for each row execute function public.audit_zeile();
 -- Pas d'audit sur ma_konten (dérivée des bewegungen) ni agg_kraftstoff (agrégat).
@@ -406,7 +427,7 @@ create trigger trg_99_audit after insert or update or delete on public.ma_konto_
 -- ---------------------------------------------------------------------------
 -- 10) Helpers de lignes « propres » (comme en P1).
 -- ---------------------------------------------------------------------------
-create function public.ist_eigene_kraftstoff_anfrage(p_anfrage uuid)
+create or replace function public.ist_eigene_kraftstoff_anfrage(p_anfrage uuid)
 returns boolean
 language sql stable
 security definer set search_path = public, pg_temp
@@ -418,7 +439,7 @@ as $$
   )
 $$;
 
-create function public.ist_eigene_kraftstoff_transaktion(p_transaktion uuid)
+create or replace function public.ist_eigene_kraftstoff_transaktion(p_transaktion uuid)
 returns boolean
 language sql stable
 security definer set search_path = public, pg_temp
@@ -449,6 +470,7 @@ alter table public.ma_konten               enable row level security;
 alter table public.ma_konto_bewegungen     enable row level security;
 alter table public.agg_kraftstoff          enable row level security;
 
+drop policy if exists kraftstoff_anfragen_select on public.kraftstoff_anfragen;
 create policy kraftstoff_anfragen_select on public.kraftstoff_anfragen
   for select to authenticated
   using (
@@ -456,6 +478,7 @@ create policy kraftstoff_anfragen_select on public.kraftstoff_anfragen
     or mitarbeiter_id = (select public.eigene_mitarbeiter_id())
   );
 
+drop policy if exists kraftstoff_umwege_select on public.kraftstoff_umwege;
 create policy kraftstoff_umwege_select on public.kraftstoff_umwege
   for select to authenticated
   using (
@@ -463,6 +486,7 @@ create policy kraftstoff_umwege_select on public.kraftstoff_umwege
     or public.ist_eigene_kraftstoff_anfrage(anfrage_id)
   );
 
+drop policy if exists kraftstoff_transaktionen_select on public.kraftstoff_transaktionen;
 create policy kraftstoff_transaktionen_select on public.kraftstoff_transaktionen
   for select to authenticated
   using (
@@ -470,6 +494,7 @@ create policy kraftstoff_transaktionen_select on public.kraftstoff_transaktionen
     or public.ist_eigene_kraftstoff_anfrage(anfrage_id)
   );
 
+drop policy if exists tankbelege_select on public.tankbelege;
 create policy tankbelege_select on public.tankbelege
   for select to authenticated
   using (
@@ -477,6 +502,7 @@ create policy tankbelege_select on public.tankbelege
     or public.ist_eigene_kraftstoff_transaktion(transaktion_id)
   );
 
+drop policy if exists ma_konten_select on public.ma_konten;
 create policy ma_konten_select on public.ma_konten
   for select to authenticated
   using (
@@ -484,6 +510,7 @@ create policy ma_konten_select on public.ma_konten
     or mitarbeiter_id = (select public.eigene_mitarbeiter_id())
   );
 
+drop policy if exists ma_konto_bewegungen_select on public.ma_konto_bewegungen;
 create policy ma_konto_bewegungen_select on public.ma_konto_bewegungen
   for select to authenticated
   using (

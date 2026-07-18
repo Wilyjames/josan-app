@@ -36,18 +36,20 @@
 -- ---------------------------------------------------------------------------
 -- 0) Enum du cycle de Zuordnung d'un Kosten-Item (Wortlaut §20).
 -- ---------------------------------------------------------------------------
+do $$ begin
 create type public.kosten_zuordnung_status as enum (
   'vorschlag',    -- remonté, en attente de la Prüfung du Statistiker
   'bestaetigt',   -- Vorschlag accepté (garde la Baustelle proposée)
   'manuell',      -- refusé puis réaffecté manuellement à une autre Baustelle
   'abgelehnt'     -- refusé sans Baustelle → coût pauschalisé (Umlage)
 );
+exception when duplicate_object then null; end $$;
 
 -- ---------------------------------------------------------------------------
 -- 1) agg_kosten_baustelle — agrégat par delta (§2.9). Aucun accès client
 --    direct : lecture via la vue stats_rentabilitaet_baustelle.
 -- ---------------------------------------------------------------------------
-create table public.agg_kosten_baustelle (
+create table if not exists public.agg_kosten_baustelle (
   baustelle_id uuid not null references public.baustellen (id) on delete cascade,
   tag          date not null,
   lohn         numeric(12,2) not null default 0,
@@ -63,7 +65,7 @@ comment on table public.agg_kosten_baustelle is
 
 -- UPSERT par delta (jamais de refresh complet). service_role uniquement :
 -- appelé par les triggers (definer) et par les modules Lohn/Material/Kraftstoff.
-create function public.agg_kosten_baustelle_delta(
+create or replace function public.agg_kosten_baustelle_delta(
   p_baustelle  uuid,
   p_tag        date,
   p_lohn       numeric default 0,
@@ -95,7 +97,7 @@ grant execute on function public.agg_kosten_baustelle_delta(uuid, date, numeric,
 --    qui remonte ; verbucht_* = mémoire de ce qui a été porté dans l'agg
 --    (delta fiable même si la décision change).
 -- ---------------------------------------------------------------------------
-create table public.kosten_zuordnungen (
+create table if not exists public.kosten_zuordnungen (
   id                     uuid primary key default gen_random_uuid(),
   kosten_position_id     uuid not null unique references public.kosten_positionen (id) on delete cascade,
   vorschlag_baustelle_id uuid references public.baustellen (id) on delete set null,  -- null = Pauschal-Umlage
@@ -111,14 +113,14 @@ create table public.kosten_zuordnungen (
   created_at             timestamptz not null default now(),
   updated_at             timestamptz not null default now()
 );
-create index kosten_zuordnungen_status_idx on public.kosten_zuordnungen (status);
-create index kosten_zuordnungen_ziel_idx on public.kosten_zuordnungen (ziel_baustelle_id);
+create index if not exists kosten_zuordnungen_status_idx on public.kosten_zuordnungen (status);
+create index if not exists kosten_zuordnungen_ziel_idx on public.kosten_zuordnungen (ziel_baustelle_id);
 comment on table public.kosten_zuordnungen is
   'File de Vorschläge de Zuordnung (Wortlaut §20). vorschlag = à prüfen ; bestaetigt/manuell (avec ziel) → alimente agg_kosten_baustelle.sonstige ; abgelehnt → pauschal.';
 
 -- Auto-Vorschlag : chaque kosten_position qui remonte crée SON Vorschlag
 -- (baustelle proposée = kp.baustelle_id, null = Pauschal-Umlage).
-create function public.kosten_position_vorschlag()
+create or replace function public.kosten_position_vorschlag()
 returns trigger
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -130,13 +132,14 @@ begin
   return new;
 end $$;
 
+drop trigger if exists trg_40_vorschlag on public.kosten_positionen;
 create trigger trg_40_vorschlag after insert on public.kosten_positionen
   for each row execute function public.kosten_position_vorschlag();
 
 -- Delta de la Zuordnung vers agg_kosten_baustelle.sonstige. Une Zuordnung
 -- « compte » ssi status ∈ (bestaetigt, manuell) ET ziel_baustelle_id non null
 -- (direkt à une Baustelle) ; abgelehnt/vorschlag → pauschal (0 en direct).
-create function public.kosten_zuordnung_verbuchung()
+create or replace function public.kosten_zuordnung_verbuchung()
 returns trigger
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -190,6 +193,7 @@ begin
   return new;
 end $$;
 
+drop trigger if exists trg_45_verbuchung on public.kosten_zuordnungen;
 create trigger trg_45_verbuchung before insert or update or delete on public.kosten_zuordnungen
   for each row execute function public.kosten_zuordnung_verbuchung();
 
@@ -197,7 +201,7 @@ create trigger trg_45_verbuchung before insert or update or delete on public.kos
 -- 3) RPC — décisions du Statistiker (kosten.zuordnen). Idempotentes via
 --    client_request_id ; journalisées dans event_log.
 -- ---------------------------------------------------------------------------
-create function public.kosten_zuordnung_bestaetigen(p_zuordnung uuid, p_client_request_id text default null)
+create or replace function public.kosten_zuordnung_bestaetigen(p_zuordnung uuid, p_client_request_id text default null)
 returns public.kosten_zuordnungen
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -221,7 +225,7 @@ begin
 end $$;
 grant execute on function public.kosten_zuordnung_bestaetigen(uuid, text) to authenticated, service_role;
 
-create function public.kosten_zuordnung_manuell(p_zuordnung uuid, p_baustelle uuid, p_client_request_id text default null)
+create or replace function public.kosten_zuordnung_manuell(p_zuordnung uuid, p_baustelle uuid, p_client_request_id text default null)
 returns public.kosten_zuordnungen
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -247,7 +251,7 @@ begin
 end $$;
 grant execute on function public.kosten_zuordnung_manuell(uuid, uuid, text) to authenticated, service_role;
 
-create function public.kosten_zuordnung_ablehnen(p_zuordnung uuid, p_client_request_id text default null)
+create or replace function public.kosten_zuordnung_ablehnen(p_zuordnung uuid, p_client_request_id text default null)
 returns public.kosten_zuordnungen
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -280,7 +284,7 @@ alter table public.rechnung_zuordnungen
 alter table public.rechnung_zuordnungen add column if not exists verbucht_erloes numeric(12,2);
 alter table public.rechnung_zuordnungen add column if not exists verbucht_tag date;
 
-create function public.rechnung_zuordnung_erloes()
+create or replace function public.rechnung_zuordnung_erloes()
 returns trigger
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -333,6 +337,7 @@ begin
   return new;
 end $$;
 
+drop trigger if exists trg_45_erloes on public.rechnung_zuordnungen;
 create trigger trg_45_erloes before insert or update or delete on public.rechnung_zuordnungen
   for each row execute function public.rechnung_zuordnung_erloes();
 
@@ -349,7 +354,7 @@ alter table public.kraftstoff_anfragen
 alter table public.kraftstoff_anfragen add column if not exists verbucht_bs_betrag numeric(12,2);
 alter table public.kraftstoff_anfragen add column if not exists verbucht_bs_tag date;
 
-create function public.kraftstoff_baustelle_verbuchung()
+create or replace function public.kraftstoff_baustelle_verbuchung()
 returns trigger
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -405,6 +410,7 @@ begin
   return new;
 end $$;
 
+drop trigger if exists trg_25_kosten_baustelle on public.kraftstoff_anfragen;
 create trigger trg_25_kosten_baustelle before insert or update or delete on public.kraftstoff_anfragen
   for each row execute function public.kraftstoff_baustelle_verbuchung();
 
@@ -416,7 +422,7 @@ create trigger trg_25_kosten_baustelle before insert or update or delete on publ
 --    pro_kopf_tag). Colonne « pauschal_umlage » = traçabilité (§64).
 --    Réservée rentabilitaet.select (§3.4 stats_voll).
 -- ---------------------------------------------------------------------------
-create view public.stats_rentabilitaet_baustelle
+create or replace view public.stats_rentabilitaet_baustelle
 with (security_barrier = true) as
 with basis as (
   select a.baustelle_id,
@@ -456,8 +462,10 @@ comment on view public.stats_rentabilitaet_baustelle is
 -- ---------------------------------------------------------------------------
 -- 7) Triggers techniques (updated_at + audit) + RLS.
 -- ---------------------------------------------------------------------------
+drop trigger if exists trg_90_updated_at on public.kosten_zuordnungen;
 create trigger trg_90_updated_at before update on public.kosten_zuordnungen
   for each row execute function public.setze_updated_at();
+drop trigger if exists trg_99_audit on public.kosten_zuordnungen;
 create trigger trg_99_audit after insert or update or delete on public.kosten_zuordnungen
   for each row execute function public.audit_zeile();
 -- Pas d'audit sur agg_kosten_baustelle (agrégat dérivé).
@@ -469,6 +477,7 @@ alter table public.kosten_zuordnungen   enable row level security;
 
 -- kosten_zuordnungen : lecture kosten.select (Statistiker/Verwaltung/direction) ;
 -- écriture par les RPC security definer uniquement (pas de policy write client).
+drop policy if exists kosten_zuordnungen_select on public.kosten_zuordnungen;
 create policy kosten_zuordnungen_select on public.kosten_zuordnungen
   for select to authenticated using ((select public.authorize('kosten.select')));
 

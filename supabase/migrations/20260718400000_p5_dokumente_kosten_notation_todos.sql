@@ -19,6 +19,7 @@
 -- ---------------------------------------------------------------------------
 -- 0) Enums métier (§2.5–§2.7).
 -- ---------------------------------------------------------------------------
+do $$ begin
 create type public.dokument_kategorie as enum (
   'schein',        -- Führungs-/Sachkundeschein
   'pruefung',      -- Prüfungsnachweis
@@ -27,16 +28,20 @@ create type public.dokument_kategorie as enum (
   'psa_quittung',  -- quittance PSA (migration state:psaq)
   'sonstiges'
 );
+exception when duplicate_object then null; end $$;
 
 -- Statut dérivé d'un ma_dokument (snapshot posé par trigger + rafraîchi par le
 -- scan dokumente_ablauf_pruefen ; recalcul live via dokument_status_wert()).
+do $$ begin
 create type public.dokument_status as enum (
   'unbefristet',   -- pas d'ablauf_am
   'gueltig',
   'laeuft_ab',     -- dans la fenêtre d'alerte (warnung_tage, def. {30,7})
   'abgelaufen'
 );
+exception when duplicate_object then null; end $$;
 
+do $$ begin
 create type public.kosten_kategorie as enum (
   'steuern',       -- Kfz-Steuer & co
   'psa_kleidung',
@@ -45,13 +50,17 @@ create type public.kosten_kategorie as enum (
   'leasing',
   'frei'           -- catégorie libre (kategorie_frei renseigne le libellé)
 );
+exception when duplicate_object then null; end $$;
 
+do $$ begin
 create type public.kosten_verteilung as enum (
   'direkt',        -- imputé à la baustelle_id (ou global si null)
   'pro_kopf_tag',  -- pauschalisé/redistribué (clé par défaut, §2.9)
   'umsatzanteil'
 );
+exception when duplicate_object then null; end $$;
 
+do $$ begin
 create type public.bewertung_quelle as enum (
   'stellungnahme',
   'ln_ablehnung',
@@ -59,20 +68,31 @@ create type public.bewertung_quelle as enum (
   'puenktlichkeit',  -- alimentée par checkins (§2.6)
   'manuell'          -- note manuelle de la direction
 );
+exception when duplicate_object then null; end $$;
 
+do $$ begin
 create type public.stellungnahme_status as enum ('offen', 'erledigt');
+exception when duplicate_object then null; end $$;
 
+do $$ begin
 create type public.todo_status as enum ('offen', 'in_arbeit', 'erledigt', 'verworfen');
+exception when duplicate_object then null; end $$;
 
 -- 3 sources d'une tâche (Wortlaut 18.07) : recensée par le système, assignée par
 -- GF/Teamleiter, ajoutée par le profil lui-même.
+do $$ begin
 create type public.todo_quelle as enum ('auto_vorschlag', 'zugewiesen', 'selbst');
+exception when duplicate_object then null; end $$;
 
 -- Cycle « Organisation » d'une tâche assignée : le profil propose une
 -- organisation (deadline) que le demandeur (GF/Teamleiter) suit et accepte.
+do $$ begin
 create type public.todo_organisation_status as enum ('vorgeschlagen', 'akzeptiert');
+exception when duplicate_object then null; end $$;
 
+do $$ begin
 create type public.sonstiger_antrag_typ as enum ('tausch', 'vorschuss');
+exception when duplicate_object then null; end $$;
 
 -- ---------------------------------------------------------------------------
 -- 1) dokument_typen — catalogue des types de documents (§2.5).
@@ -81,7 +101,7 @@ create type public.sonstiger_antrag_typ as enum ('tausch', 'vorschuss');
 --    warnung_tage : jours d'alerte avant expiration (J-30/J-7 par défaut).
 --    retention_tage : rétention DSGVO après austritt (purge cron staging).
 -- ---------------------------------------------------------------------------
-create table public.dokument_typen (
+create table if not exists public.dokument_typen (
   id                          uuid primary key default gen_random_uuid(),
   name                        text not null,
   kategorie                   public.dokument_kategorie not null default 'sonstiges',
@@ -102,7 +122,7 @@ comment on table public.dokument_typen is
 --    de ablauf_am (trigger trg_05 + scan). medizinisch : RLS restreinte + accès
 --    fichier via RPC loggé (§3.5, Art. 9 DSGVO).
 -- ---------------------------------------------------------------------------
-create table public.ma_dokumente (
+create table if not exists public.ma_dokumente (
   id             uuid primary key default gen_random_uuid(),
   mitarbeiter_id uuid not null references public.mitarbeiter (id) on delete cascade,
   typ_id         uuid not null references public.dokument_typen (id),
@@ -117,14 +137,14 @@ create table public.ma_dokumente (
   created_by     uuid references public.profiles (id),
   deleted_at     timestamptz
 );
-create index ma_dokumente_ma_idx  on public.ma_dokumente (mitarbeiter_id);
-create index ma_dokumente_typ_idx on public.ma_dokumente (typ_id);
-create index ma_dokumente_ablauf_idx on public.ma_dokumente (ablauf_am) where deleted_at is null;
+create index if not exists ma_dokumente_ma_idx  on public.ma_dokumente (mitarbeiter_id);
+create index if not exists ma_dokumente_typ_idx on public.ma_dokumente (typ_id);
+create index if not exists ma_dokumente_ablauf_idx on public.ma_dokumente (ablauf_am) where deleted_at is null;
 comment on table public.ma_dokumente is
   'Documents administratifs d''un MA (§2.5). status dérivé de ablauf_am. Kategorie medizinisch : accès loggé via dokument_medizinisch_oeffnen (DSGVO).';
 
 -- Statut live d'un document depuis son ablauf_am + la fenêtre d'alerte.
-create function public.dokument_status_wert(p_ablauf date, p_warnung int[])
+create or replace function public.dokument_status_wert(p_ablauf date, p_warnung int[])
 returns public.dokument_status
 language plpgsql stable
 as $$
@@ -148,7 +168,7 @@ end $$;
 grant execute on function public.dokument_status_wert(date, int[]) to authenticated, service_role;
 
 -- Un document est-il de catégorie medizinisch ? (helper des policies RLS.)
-create function public.dokument_ist_medizinisch(p_typ uuid)
+create or replace function public.dokument_ist_medizinisch(p_typ uuid)
 returns boolean
 language sql stable
 security definer set search_path = public, pg_temp
@@ -161,7 +181,7 @@ $$;
 grant execute on function public.dokument_ist_medizinisch(uuid) to authenticated, service_role;
 
 -- trg_05 : pose le status dérivé à l'écriture (snapshot).
-create function public.ma_dokument_status_setzen()
+create or replace function public.ma_dokument_status_setzen()
 returns trigger
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -173,6 +193,7 @@ begin
   return new;
 end $$;
 
+drop trigger if exists trg_05_status on public.ma_dokumente;
 create trigger trg_05_status before insert or update on public.ma_dokumente
   for each row execute function public.ma_dokument_status_setzen();
 
@@ -181,7 +202,7 @@ create trigger trg_05_status before insert or update on public.ma_dokumente
 --    (Wortlaut §5). mitarbeiter_planbar_setzen recalcule et, au passage
 --    planbar true→false, notifie Einsatzleiter + Verwaltung + pose un todo auto.
 -- ---------------------------------------------------------------------------
-create function public.mitarbeiter_planbar_setzen(p_ma uuid)
+create or replace function public.mitarbeiter_planbar_setzen(p_ma uuid)
 returns boolean
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -235,7 +256,7 @@ revoke execute on function public.mitarbeiter_planbar_setzen(uuid) from public;
 grant execute on function public.mitarbeiter_planbar_setzen(uuid) to service_role;
 
 -- Trigger : toute écriture d'un ma_dokument réévalue le planbar du MA concerné.
-create function public.ma_dokument_planbar_sync()
+create or replace function public.ma_dokument_planbar_sync()
 returns trigger
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -252,13 +273,14 @@ begin
   return new;
 end $$;
 
+drop trigger if exists trg_60_planbar on public.ma_dokumente;
 create trigger trg_60_planbar after insert or update or delete on public.ma_dokumente
   for each row execute function public.ma_dokument_planbar_sync();
 
 -- ---------------------------------------------------------------------------
 -- 4) schulungen — formations (§2.5). Les kosten remontent au Statistiker.
 -- ---------------------------------------------------------------------------
-create table public.schulungen (
+create table if not exists public.schulungen (
   id             uuid primary key default gen_random_uuid(),
   mitarbeiter_id uuid references public.mitarbeiter (id) on delete set null,
   thema          text not null,
@@ -272,7 +294,7 @@ create table public.schulungen (
   updated_at     timestamptz not null default now(),
   created_by     uuid references public.profiles (id)
 );
-create index schulungen_ma_idx on public.schulungen (mitarbeiter_id);
+create index if not exists schulungen_ma_idx on public.schulungen (mitarbeiter_id);
 
 -- ---------------------------------------------------------------------------
 -- 5) kosten_positionen — coûts manuels (§2.5, correction N2 : la Verwaltung
@@ -280,7 +302,7 @@ create index schulungen_ma_idx on public.schulungen (mitarbeiter_id);
 --    erfassen — il reste flexible avec des catégories libres). Source de la
 --    colonne « sonstige » d'agg_kosten_baustelle (P7).
 -- ---------------------------------------------------------------------------
-create table public.kosten_positionen (
+create table if not exists public.kosten_positionen (
   id               uuid primary key default gen_random_uuid(),
   kategorie        public.kosten_kategorie not null,
   kategorie_frei   text,                    -- obligatoire ssi kategorie='frei'
@@ -299,13 +321,13 @@ create table public.kosten_positionen (
   updated_at       timestamptz not null default now(),
   constraint kosten_frei_label check (kategorie <> 'frei' or (kategorie_frei is not null and kategorie_frei <> ''))
 );
-create index kosten_positionen_baustelle_idx on public.kosten_positionen (baustelle_id);
-create index kosten_positionen_datum_idx on public.kosten_positionen (datum);
+create index if not exists kosten_positionen_baustelle_idx on public.kosten_positionen (baustelle_id);
+create index if not exists kosten_positionen_datum_idx on public.kosten_positionen (datum);
 comment on table public.kosten_positionen is
   'Coûts manuels (§2.5). Verwaltung saisit steuern/psa_kleidung/verpflegung/ausbildung/leasing ; Statistiker consolide + catégories libres (frei).';
 
 -- Renseigne erstellt_von / erstellt_rolle côté serveur (traçabilité N2).
-create function public.kosten_position_basis()
+create or replace function public.kosten_position_basis()
 returns trigger
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -318,6 +340,7 @@ begin
   return new;
 end $$;
 
+drop trigger if exists trg_05_basis on public.kosten_positionen;
 create trigger trg_05_basis before insert on public.kosten_positionen
   for each row execute function public.kosten_position_basis();
 
@@ -326,7 +349,7 @@ create trigger trg_05_basis before insert on public.kosten_positionen
 --    Note = somme pondérée simple (transparence Art. 22 DSGVO) : Startwert
 --    (app_config zuverlaessigkeit_start, def. 100) + Σ delta, borné [0,100].
 -- ---------------------------------------------------------------------------
-create table public.ma_bewertung_ereignisse (
+create table if not exists public.ma_bewertung_ereignisse (
   id             uuid primary key default gen_random_uuid(),
   mitarbeiter_id uuid not null references public.mitarbeiter (id) on delete cascade,
   quelle         public.bewertung_quelle not null,
@@ -337,9 +360,9 @@ create table public.ma_bewertung_ereignisse (
   erstellt_von   uuid references public.profiles (id),
   created_at     timestamptz not null default now()
 );
-create index ma_bewertung_ma_idx on public.ma_bewertung_ereignisse (mitarbeiter_id);
+create index if not exists ma_bewertung_ma_idx on public.ma_bewertung_ereignisse (mitarbeiter_id);
 
-create function public.zuverlaessigkeit_neu(p_ma uuid)
+create or replace function public.zuverlaessigkeit_neu(p_ma uuid)
 returns void
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -358,7 +381,7 @@ end $$;
 revoke execute on function public.zuverlaessigkeit_neu(uuid) from public;
 grant execute on function public.zuverlaessigkeit_neu(uuid) to service_role;
 
-create function public.ma_bewertung_recalc()
+create or replace function public.ma_bewertung_recalc()
 returns trigger
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -375,6 +398,7 @@ begin
   return new;
 end $$;
 
+drop trigger if exists trg_50_recalc on public.ma_bewertung_ereignisse;
 create trigger trg_50_recalc after insert or update or delete on public.ma_bewertung_ereignisse
   for each row execute function public.ma_bewertung_recalc();
 
@@ -383,7 +407,7 @@ create trigger trg_50_recalc after insert or update or delete on public.ma_bewer
 --    baustellen.stellungnahme_aktiv à jour (bandeau à la planification). Ajouter
 --    un verursacher crée automatiquement un ma_bewertung_ereignis négatif.
 -- ---------------------------------------------------------------------------
-create table public.stellungnahmen (
+create table if not exists public.stellungnahmen (
   id            uuid primary key default gen_random_uuid(),
   baustelle_id  uuid not null references public.baustellen (id) on delete cascade,
   schicht_id    uuid references public.schichten (id) on delete set null,
@@ -397,9 +421,9 @@ create table public.stellungnahmen (
   created_at    timestamptz not null default now(),
   updated_at    timestamptz not null default now()
 );
-create index stellungnahmen_baustelle_idx on public.stellungnahmen (baustelle_id);
+create index if not exists stellungnahmen_baustelle_idx on public.stellungnahmen (baustelle_id);
 
-create table public.stellungnahme_verursacher (
+create table if not exists public.stellungnahme_verursacher (
   stellungnahme_id uuid not null references public.stellungnahmen (id) on delete cascade,
   mitarbeiter_id   uuid not null references public.mitarbeiter (id) on delete cascade,
   created_at       timestamptz not null default now(),
@@ -407,7 +431,7 @@ create table public.stellungnahme_verursacher (
 );
 
 -- baustellen.stellungnahme_aktiv = true ssi il reste une Stellungnahme 'offen'.
-create function public.stellungnahme_aktiv_sync()
+create or replace function public.stellungnahme_aktiv_sync()
 returns trigger
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -425,12 +449,13 @@ begin
   return new;
 end $$;
 
+drop trigger if exists trg_60_stell_aktiv on public.stellungnahmen;
 create trigger trg_60_stell_aktiv after insert or update or delete on public.stellungnahmen
   for each row execute function public.stellungnahme_aktiv_sync();
 
 -- Ajout d'un verursacher → ma_bewertung_ereignis (quelle stellungnahme, delta
 -- négatif configurable) qui abaisse la note du MA fautif (§2.6).
-create function public.stellungnahme_verursacher_bewertung()
+create or replace function public.stellungnahme_verursacher_bewertung()
 returns trigger
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -444,6 +469,7 @@ begin
   return new;
 end $$;
 
+drop trigger if exists trg_50_verursacher_bewertung on public.stellungnahme_verursacher;
 create trigger trg_50_verursacher_bewertung after insert on public.stellungnahme_verursacher
   for each row execute function public.stellungnahme_verursacher_bewertung();
 
@@ -453,7 +479,7 @@ create trigger trg_50_verursacher_bewertung after insert on public.stellungnahme
 --    Cycle Organisation : le propriétaire propose (organisation_status
 --    'vorgeschlagen' + deadline) → retour au demandeur (trigger) → 'akzeptiert'.
 -- ---------------------------------------------------------------------------
-create table public.todos (
+create table if not exists public.todos (
   id                   uuid primary key default gen_random_uuid(),
   besitzer_id          uuid references public.profiles (id) on delete cascade,
   besitzer_rolle       public.rolle,                 -- todo auto/role-ciblé non encore repris
@@ -473,14 +499,14 @@ create table public.todos (
   updated_at           timestamptz not null default now(),
   constraint todo_besitzer_min check (besitzer_id is not null or besitzer_rolle is not null)
 );
-create index todos_besitzer_idx on public.todos (besitzer_id) where besitzer_id is not null;
-create index todos_besitzer_rolle_idx on public.todos (besitzer_rolle) where besitzer_rolle is not null;
+create index if not exists todos_besitzer_idx on public.todos (besitzer_id) where besitzer_id is not null;
+create index if not exists todos_besitzer_rolle_idx on public.todos (besitzer_rolle) where besitzer_rolle is not null;
 comment on table public.todos is
   'Tâches (§2.7). quelle auto_vorschlag (système) / zugewiesen (GF/Teamleiter) / selbst. Überwachung : todos.uebersicht (GF/Teamleiter/Admin).';
 
 -- Retour au demandeur : le propriétaire propose une organisation OU clôt la
 -- tâche → notifie le zugewiesen_von (überwachung de l'avancée, Wortlaut 18.07).
-create function public.todo_rueckmeldung()
+create or replace function public.todo_rueckmeldung()
 returns trigger
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -504,11 +530,12 @@ begin
   return new;
 end $$;
 
+drop trigger if exists trg_60_rueckmeldung on public.todos;
 create trigger trg_60_rueckmeldung after update on public.todos
   for each row execute function public.todo_rueckmeldung();
 
 -- Notification à la personne assignée quand une tâche lui est confiée.
-create function public.todo_zuweisung_melden()
+create or replace function public.todo_zuweisung_melden()
 returns trigger
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -521,6 +548,7 @@ begin
   return new;
 end $$;
 
+drop trigger if exists trg_60_zuweisung on public.todos;
 create trigger trg_60_zuweisung after insert on public.todos
   for each row execute function public.todo_zuweisung_melden();
 
@@ -528,7 +556,7 @@ create trigger trg_60_zuweisung after insert on public.todos
 -- 9) sonstige_antraege — Tausch / Vorschuss (§7 menus MA). Réutilise
 --    presence_status (beantragt/genehmigt/abgelehnt). Upload universel datei_id.
 -- ---------------------------------------------------------------------------
-create table public.sonstige_antraege (
+create table if not exists public.sonstige_antraege (
   id                 uuid primary key default gen_random_uuid(),
   mitarbeiter_id     uuid not null references public.mitarbeiter (id) on delete cascade,
   typ                public.sonstiger_antrag_typ not null,
@@ -545,14 +573,14 @@ create table public.sonstige_antraege (
   updated_at         timestamptz not null default now(),
   constraint sonstiger_vorschuss_betrag check (typ <> 'vorschuss' or betrag is not null)
 );
-create index sonstige_antraege_ma_idx on public.sonstige_antraege (mitarbeiter_id);
+create index if not exists sonstige_antraege_ma_idx on public.sonstige_antraege (mitarbeiter_id);
 
 -- ---------------------------------------------------------------------------
 -- 10) Scan périodique : dokumente_ablauf_pruefen (pg_cron au staging, appel
 --     manuel/test ici). Rafraîchit le status de tous les documents, réévalue le
 --     planbar, et émet les alertes J-30/J-7 (idempotentes par doc + palier).
 -- ---------------------------------------------------------------------------
-create function public.dokumente_ablauf_pruefen()
+create or replace function public.dokumente_ablauf_pruefen()
 returns jsonb
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -639,7 +667,7 @@ grant select (
 -- Vue note : réservée à einsatzleiter/teamleiter/GF/admin (§3.4). Vue « definer »
 -- (owner postgres) : lit zuverlaessigkeit malgré le revoke ; le WHERE authorize
 -- fait autorité (0 ligne pour les autres, dont le MA et la Verwaltung).
-create view public.mitarbeiter_bewertung
+create or replace view public.mitarbeiter_bewertung
 with (security_barrier = true) as
 select m.id, m.name, m.zuverlaessigkeit, m.funktionen, m.aktiv
 from public.mitarbeiter m
@@ -649,7 +677,7 @@ grant select on public.mitarbeiter_bewertung to authenticated;
 
 -- Vue métadonnées documents (ablauf_am/status/kategorie) SANS le fichier —
 -- pour le suivi planbar & les alertes J-30/J-7 (§3.4 : Einsatzleiter métadonnées).
-create view public.ma_dokumente_meta
+create or replace view public.ma_dokumente_meta
 with (security_barrier = true) as
 select d.id, d.mitarbeiter_id, d.typ_id, t.name as typ_name, t.kategorie,
        d.ablauf_am, d.status
@@ -662,7 +690,7 @@ grant select on public.ma_dokumente_meta to authenticated;
 -- (b) Ouverture d'un document MÉDICAL : accès loggé (Art. 9 DSGVO). Chaque appel
 --     journalise l'accès (pas d'idempotence : toute lecture est tracée) et
 --     retourne le fichier. Réservé à dokumente.medizinisch.select.
-create function public.dokument_medizinisch_oeffnen(p_dokument_id uuid)
+create or replace function public.dokument_medizinisch_oeffnen(p_dokument_id uuid)
 returns jsonb
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -703,7 +731,7 @@ grant execute on function public.dokument_medizinisch_oeffnen(uuid) to authentic
 
 -- (c) Export Art. 15 DSGVO : dossier complet d'un MA (note & événements inclus),
 --     réservé à dsgvo.export (Verwaltung/GF/Admin), l'export est journalisé.
-create function public.dsgvo_export(p_mitarbeiter_id uuid)
+create or replace function public.dsgvo_export(p_mitarbeiter_id uuid)
 returns jsonb
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -735,37 +763,53 @@ grant execute on function public.dsgvo_export(uuid) to authenticated, service_ro
 -- ---------------------------------------------------------------------------
 -- 12) Triggers techniques : updated_at + audit.
 -- ---------------------------------------------------------------------------
+drop trigger if exists trg_90_updated_at on public.dokument_typen;
 create trigger trg_90_updated_at before update on public.dokument_typen
   for each row execute function public.setze_updated_at();
+drop trigger if exists trg_90_updated_at on public.ma_dokumente;
 create trigger trg_90_updated_at before update on public.ma_dokumente
   for each row execute function public.setze_updated_at();
+drop trigger if exists trg_90_updated_at on public.schulungen;
 create trigger trg_90_updated_at before update on public.schulungen
   for each row execute function public.setze_updated_at();
+drop trigger if exists trg_90_updated_at on public.kosten_positionen;
 create trigger trg_90_updated_at before update on public.kosten_positionen
   for each row execute function public.setze_updated_at();
+drop trigger if exists trg_90_updated_at on public.stellungnahmen;
 create trigger trg_90_updated_at before update on public.stellungnahmen
   for each row execute function public.setze_updated_at();
+drop trigger if exists trg_90_updated_at on public.todos;
 create trigger trg_90_updated_at before update on public.todos
   for each row execute function public.setze_updated_at();
+drop trigger if exists trg_90_updated_at on public.sonstige_antraege;
 create trigger trg_90_updated_at before update on public.sonstige_antraege
   for each row execute function public.setze_updated_at();
 
+drop trigger if exists trg_99_audit on public.dokument_typen;
 create trigger trg_99_audit after insert or update or delete on public.dokument_typen
   for each row execute function public.audit_zeile();
+drop trigger if exists trg_99_audit on public.ma_dokumente;
 create trigger trg_99_audit after insert or update or delete on public.ma_dokumente
   for each row execute function public.audit_zeile();
+drop trigger if exists trg_99_audit on public.schulungen;
 create trigger trg_99_audit after insert or update or delete on public.schulungen
   for each row execute function public.audit_zeile();
+drop trigger if exists trg_99_audit on public.kosten_positionen;
 create trigger trg_99_audit after insert or update or delete on public.kosten_positionen
   for each row execute function public.audit_zeile();
+drop trigger if exists trg_99_audit on public.ma_bewertung_ereignisse;
 create trigger trg_99_audit after insert or update or delete on public.ma_bewertung_ereignisse
   for each row execute function public.audit_zeile();
+drop trigger if exists trg_99_audit on public.stellungnahmen;
 create trigger trg_99_audit after insert or update or delete on public.stellungnahmen
   for each row execute function public.audit_zeile();
+drop trigger if exists trg_99_audit on public.stellungnahme_verursacher;
 create trigger trg_99_audit after insert or update or delete on public.stellungnahme_verursacher
   for each row execute function public.audit_zeile();
+drop trigger if exists trg_99_audit on public.todos;
 create trigger trg_99_audit after insert or update or delete on public.todos
   for each row execute function public.audit_zeile();
+drop trigger if exists trg_99_audit on public.sonstige_antraege;
 create trigger trg_99_audit after insert or update or delete on public.sonstige_antraege
   for each row execute function public.audit_zeile();
 
@@ -784,8 +828,10 @@ alter table public.sonstige_antraege          enable row level security;
 
 -- dokument_typen : catalogue lisible par tout compte connecté (l'app en a besoin
 -- pour les formulaires) ; écriture Verwaltung/Admin.
+drop policy if exists dokument_typen_select on public.dokument_typen;
 create policy dokument_typen_select on public.dokument_typen
   for select to authenticated using (true);
+drop policy if exists dokument_typen_schreiben on public.dokument_typen;
 create policy dokument_typen_schreiben on public.dokument_typen
   for all to authenticated
   using ((select public.authorize('dokumente.write')))
@@ -793,6 +839,7 @@ create policy dokument_typen_schreiben on public.dokument_typen
 
 -- ma_dokumente : medizinisch → dokumente.medizinisch.select ; autres →
 -- dokumente.select OU le MA propriétaire (§3.4). Écriture : dokumente.write.
+drop policy if exists ma_dokumente_select on public.ma_dokumente;
 create policy ma_dokumente_select on public.ma_dokumente
   for select to authenticated
   using (
@@ -803,14 +850,17 @@ create policy ma_dokumente_select on public.ma_dokumente
         or mitarbeiter_id = (select public.eigene_mitarbeiter_id())
     end
   );
+drop policy if exists ma_dokumente_schreiben on public.ma_dokumente;
 create policy ma_dokumente_schreiben on public.ma_dokumente
   for all to authenticated
   using ((select public.authorize('dokumente.write')))
   with check ((select public.authorize('dokumente.write')));
 
 -- schulungen : lecture Verwaltung/direction/Statistiker (kosten) ; écriture Verwaltung.
+drop policy if exists schulungen_select on public.schulungen;
 create policy schulungen_select on public.schulungen
   for select to authenticated using ((select public.authorize('schulungen.select')));
+drop policy if exists schulungen_schreiben on public.schulungen;
 create policy schulungen_schreiben on public.schulungen
   for all to authenticated
   using ((select public.authorize('schulungen.write')))
@@ -818,8 +868,10 @@ create policy schulungen_schreiben on public.schulungen
 
 -- kosten_positionen : lecture kosten.select (Statistiker/Verwaltung/direction) ;
 -- écriture kosten.write (Verwaltung standard + Statistiker flexible + Admin, N2).
+drop policy if exists kosten_positionen_select on public.kosten_positionen;
 create policy kosten_positionen_select on public.kosten_positionen
   for select to authenticated using ((select public.authorize('kosten.select')));
+drop policy if exists kosten_positionen_schreiben on public.kosten_positionen;
 create policy kosten_positionen_schreiben on public.kosten_positionen
   for all to authenticated
   using ((select public.authorize('kosten.write')))
@@ -827,23 +879,29 @@ create policy kosten_positionen_schreiben on public.kosten_positionen
 
 -- ma_bewertung_ereignisse : lecture bewertung.select (Dispo/direction, JAMAIS le
 -- MA — §3.4) ; écriture manuelle bewertung.write (les triggers passent en definer).
+drop policy if exists ma_bewertung_select on public.ma_bewertung_ereignisse;
 create policy ma_bewertung_select on public.ma_bewertung_ereignisse
   for select to authenticated using ((select public.authorize('bewertung.select')));
+drop policy if exists ma_bewertung_schreiben on public.ma_bewertung_ereignisse;
 create policy ma_bewertung_schreiben on public.ma_bewertung_ereignisse
   for all to authenticated
   using ((select public.authorize('bewertung.write')))
   with check ((select public.authorize('bewertung.write')));
 
 -- stellungnahmen : Einsatzleiter + direction (§2.6) — jamais le MA.
+drop policy if exists stellungnahmen_select on public.stellungnahmen;
 create policy stellungnahmen_select on public.stellungnahmen
   for select to authenticated using ((select public.authorize('stellungnahmen.select')));
+drop policy if exists stellungnahmen_schreiben on public.stellungnahmen;
 create policy stellungnahmen_schreiben on public.stellungnahmen
   for all to authenticated
   using ((select public.authorize('stellungnahmen.write')))
   with check ((select public.authorize('stellungnahmen.write')));
 
+drop policy if exists stellungnahme_verursacher_select on public.stellungnahme_verursacher;
 create policy stellungnahme_verursacher_select on public.stellungnahme_verursacher
   for select to authenticated using ((select public.authorize('stellungnahmen.select')));
+drop policy if exists stellungnahme_verursacher_schreiben on public.stellungnahme_verursacher;
 create policy stellungnahme_verursacher_schreiben on public.stellungnahme_verursacher
   for all to authenticated
   using ((select public.authorize('stellungnahmen.write')))
@@ -852,6 +910,7 @@ create policy stellungnahme_verursacher_schreiben on public.stellungnahme_verurs
 -- todos : chacun voit/gère les SIENNES (besitzer_id = compte) ou celles de son
 -- rôle (besitzer_rolle) ; GF/Teamleiter/Admin voient tout (todos.uebersicht) et
 -- assignent (todos.zuweisen) ; création 'selbst' par tout compte pour lui-même.
+drop policy if exists todos_select on public.todos;
 create policy todos_select on public.todos
   for select to authenticated
   using (
@@ -859,12 +918,15 @@ create policy todos_select on public.todos
     or besitzer_rolle::text = (select public.jwt_rolle())
     or (select public.authorize('todos.uebersicht'))
   );
+drop policy if exists todos_insert_selbst on public.todos;
 create policy todos_insert_selbst on public.todos
   for insert to authenticated
   with check (besitzer_id = (select auth.uid()) and quelle = 'selbst');
+drop policy if exists todos_insert_zuweisen on public.todos;
 create policy todos_insert_zuweisen on public.todos
   for insert to authenticated
   with check ((select public.authorize('todos.zuweisen')) and quelle = 'zugewiesen');
+drop policy if exists todos_update on public.todos;
 create policy todos_update on public.todos
   for update to authenticated
   using (
@@ -879,6 +941,7 @@ create policy todos_update on public.todos
     or (select public.authorize('todos.zuweisen'))
     or (select public.authorize('todos.uebersicht'))
   );
+drop policy if exists todos_delete on public.todos;
 create policy todos_delete on public.todos
   for delete to authenticated
   using (
@@ -888,18 +951,21 @@ create policy todos_delete on public.todos
 
 -- sonstige_antraege : le MA voit/dépose les siens (beantragt) ; traitement par
 -- antraege.sonstige.write (Verwaltung/Lohn/Einsatzleiter/Admin).
+drop policy if exists sonstige_antraege_select on public.sonstige_antraege;
 create policy sonstige_antraege_select on public.sonstige_antraege
   for select to authenticated
   using (
     (select public.authorize('antraege.sonstige.select'))
     or mitarbeiter_id = (select public.eigene_mitarbeiter_id())
   );
+drop policy if exists sonstige_antraege_insert on public.sonstige_antraege;
 create policy sonstige_antraege_insert on public.sonstige_antraege
   for insert to authenticated
   with check (
     (select public.authorize('antraege.sonstige.write'))
     or (mitarbeiter_id = (select public.eigene_mitarbeiter_id()) and status = 'beantragt')
   );
+drop policy if exists sonstige_antraege_update on public.sonstige_antraege;
 create policy sonstige_antraege_update on public.sonstige_antraege
   for update to authenticated
   using (

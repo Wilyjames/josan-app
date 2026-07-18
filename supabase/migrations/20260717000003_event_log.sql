@@ -19,7 +19,7 @@
 --    compagnon event_idempotenz (insert ON CONFLICT dans log_event, même
 --    transaction → même garantie).
 -- ---------------------------------------------------------------------------
-create table public.event_log (
+create table if not exists public.event_log (
   id             bigint generated always as identity,
   am             timestamptz not null default now(),
   typ            text not null,               -- ex. 'schichten.update', 'schicht.version_erhoeht'
@@ -34,15 +34,15 @@ create table public.event_log (
 ) partition by range (am);
 
 -- Lecture chronologique (Verlauf global) : BRIN sur am, propagé aux partitions.
-create index event_log_am_brin on public.event_log using brin (am);
+create index if not exists event_log_am_brin on public.event_log using brin (am);
 -- Recherche par ligne métier (« historique de ce Schicht »).
-create index event_log_ref_idx on public.event_log (tabelle, ref_id);
+create index if not exists event_log_ref_idx on public.event_log (tabelle, ref_id);
 
 comment on table public.event_log is
   'Journal d''événements (outbox). Écrit en même transaction que l''action métier. Lecture : administrator, geschaeftsfuehrung, teamleiter (§2.9).';
 
 -- Table compagnon : unicité globale des clés d'idempotence (voir note ci-dessus).
-create table public.event_idempotenz (
+create table if not exists public.event_idempotenz (
   idempotenz_key text primary key,
   am             timestamptz not null default now()
 );
@@ -52,7 +52,7 @@ create table public.event_idempotenz (
 --    1er du mois suivant). Idempotente (IF NOT EXISTS). RLS activée sur chaque
 --    partition (l'accès direct à une partition contournerait la RLS du parent).
 -- ---------------------------------------------------------------------------
-create function public.event_log_partition_anlegen(p_monat date)
+create or replace function public.event_log_partition_anlegen(p_monat date)
 returns void
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -83,7 +83,7 @@ revoke execute on function public.event_log_partition_anlegen(date) from public;
 grant execute on function public.event_log_partition_anlegen(date) to service_role;
 
 -- Prépare le mois courant + n mois d'avance (appelée par pg_cron au staging).
-create function public.event_log_partitionen_vorbereiten(p_monate int default 3)
+create or replace function public.event_log_partitionen_vorbereiten(p_monate int default 3)
 returns void
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -104,7 +104,7 @@ grant execute on function public.event_log_partitionen_vorbereiten(int) to servi
 --    (retourne null). SECURITY DEFINER : réservée aux triggers/RPC (l'EXECUTE
 --    est retiré aux clients : un utilisateur ne forge pas d'événement).
 -- ---------------------------------------------------------------------------
-create function public.log_event(
+create or replace function public.log_event(
   p_typ            text,
   p_tabelle        text default null,
   p_ref_id         uuid default null,
@@ -141,7 +141,7 @@ grant execute on function public.log_event(text, text, uuid, jsonb, text) to ser
 --    du socle. ref_id = colonne id si c'est un uuid (sinon null, la ligne
 --    complète reste dans payload — cas app_config/role_permissions).
 -- ---------------------------------------------------------------------------
-create function public.audit_zeile()
+create or replace function public.audit_zeile()
 returns trigger
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -184,34 +184,49 @@ end $$;
 -- Attache l'audit aux tables du socle (« qui a fait quoi » — §11 du cahier).
 -- Nommage trg_99_* : les triggers AFTER s'exécutent par ordre alphabétique,
 -- l'audit passe en dernier (après les triggers métier du fichier 000004).
+drop trigger if exists trg_99_audit on public.mitarbeiter;
 create trigger trg_99_audit after insert or update or delete on public.mitarbeiter
   for each row execute function public.audit_zeile();
+drop trigger if exists trg_99_audit on public.baustellen;
 create trigger trg_99_audit after insert or update or delete on public.baustellen
   for each row execute function public.audit_zeile();
+drop trigger if exists trg_99_audit on public.ansprechpartner;
 create trigger trg_99_audit after insert or update or delete on public.ansprechpartner
   for each row execute function public.audit_zeile();
+drop trigger if exists trg_99_audit on public.schichten;
 create trigger trg_99_audit after insert or update or delete on public.schichten
   for each row execute function public.audit_zeile();
+drop trigger if exists trg_99_audit on public.zuweisungen;
 create trigger trg_99_audit after insert or update or delete on public.zuweisungen
   for each row execute function public.audit_zeile();
+drop trigger if exists trg_99_audit on public.presence;
 create trigger trg_99_audit after insert or update or delete on public.presence
   for each row execute function public.audit_zeile();
+drop trigger if exists trg_99_audit on public.urlaub_konto;
 create trigger trg_99_audit after insert or update or delete on public.urlaub_konto
   for each row execute function public.audit_zeile();
+drop trigger if exists trg_99_audit on public.planungs_faelle;
 create trigger trg_99_audit after insert or update or delete on public.planungs_faelle
   for each row execute function public.audit_zeile();
+drop trigger if exists trg_99_audit on public.checkins;
 create trigger trg_99_audit after insert or update or delete on public.checkins
   for each row execute function public.audit_zeile();
+drop trigger if exists trg_99_audit on public.material_katalog;
 create trigger trg_99_audit after insert or update or delete on public.material_katalog
   for each row execute function public.audit_zeile();
+drop trigger if exists trg_99_audit on public.material_bestand;
 create trigger trg_99_audit after insert or update or delete on public.material_bestand
   for each row execute function public.audit_zeile();
+drop trigger if exists trg_99_audit on public.material_bewegungen;
 create trigger trg_99_audit after insert or update or delete on public.material_bewegungen
   for each row execute function public.audit_zeile();
+drop trigger if exists trg_99_audit on public.app_config;
 create trigger trg_99_audit after insert or update or delete on public.app_config
   for each row execute function public.audit_zeile();
+drop trigger if exists trg_99_audit on public.role_permissions;
 create trigger trg_99_audit after insert or update or delete on public.role_permissions
   for each row execute function public.audit_zeile();
+drop trigger if exists trg_99_audit on public.plan_spalten_rechte;
 create trigger trg_99_audit after insert or update or delete on public.plan_spalten_rechte
   for each row execute function public.audit_zeile();
 
@@ -222,8 +237,9 @@ create trigger trg_99_audit after insert or update or delete on public.plan_spal
 select public.event_log_partition_anlegen(d::date)
 from generate_series(date '2026-07-01', date '2027-06-01', interval '1 month') as d;
 
-create table public.event_log_default partition of public.event_log default;
+create table if not exists public.event_log_default partition of public.event_log default;
 alter table public.event_log_default enable row level security;
+drop policy if exists event_log_select on public.event_log_default;
 create policy event_log_select on public.event_log_default
   for select to authenticated using ((select public.authorize('verlauf.select')));
 

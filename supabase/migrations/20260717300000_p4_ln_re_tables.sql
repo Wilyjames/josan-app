@@ -31,28 +31,36 @@
 -- ---------------------------------------------------------------------------
 -- 1) Enums.
 -- ---------------------------------------------------------------------------
+do $$ begin
 create type public.ln_status as enum (
   'angefordert',   -- demandé au Sakra (déclenché à la planification, §2.4)
   'eingereicht',   -- LN uploadé par le Sakra, en attente de Prüfung
   'abgelehnt',     -- rejeté avec motif — le Sakra doit corriger & renvoyer
   'akzeptiert'     -- accepté par le LN-Manager → coche 'X' sur le Schicht
 );
+exception when duplicate_object then null; end $$;
 
+do $$ begin
 create type public.rechnung_quelle as enum (
   'import',        -- détecté dans le tableau Ausgangsrechnung (Vorschlag auto)
   'manuell'        -- saisie manuelle (multi-chantiers/Storno/avoirs)
 );
+exception when duplicate_object then null; end $$;
 
+do $$ begin
 create type public.rechnung_status as enum (
   'offen',         -- pas encore rapprochée d'une Baustelle
   'zugeordnet',    -- au moins une Zuordnung confirmée par le LN-Manager
   'abgeschlossen'  -- clôturée (réservé aux phases aval : paiement, etc.)
 );
+exception when duplicate_object then null; end $$;
 
+do $$ begin
 create type public.rechnung_zuordnung_typ as enum (
   'auto_vorschlag',-- proposée par le rapprochement 1:1 — à CONFIRMER
   'manuell'        -- posée à la main par le LN-Manager (confirmée d'emblée)
 );
+exception when duplicate_object then null; end $$;
 
 -- ---------------------------------------------------------------------------
 -- 2) schichten.ln_status — coche 'X' du LN sur le chantier (Wortlaut : « le Ln
@@ -68,7 +76,7 @@ comment on column public.schichten.ln_status is
 -- 3) leistungsnachweise — un LN par Schicht (unique). Déclenché par le trigger
 --    à la création d'une Zuweisung de fonction Sakra (fichier 300002).
 -- ---------------------------------------------------------------------------
-create table public.leistungsnachweise (
+create table if not exists public.leistungsnachweise (
   id                  uuid primary key default gen_random_uuid(),
   baustelle_id        uuid not null references public.baustellen (id),
   schicht_id          uuid not null unique references public.schichten (id) on delete cascade,
@@ -87,9 +95,9 @@ create table public.leistungsnachweise (
   updated_at          timestamptz not null default now(),
   created_by          uuid references public.profiles (id)
 );
-create index leistungsnachweise_baustelle_idx on public.leistungsnachweise (baustelle_id);
-create index leistungsnachweise_sakra_idx on public.leistungsnachweise (sakra_mitarbeiter_id);
-create index leistungsnachweise_status_idx on public.leistungsnachweise (status);
+create index if not exists leistungsnachweise_baustelle_idx on public.leistungsnachweise (baustelle_id);
+create index if not exists leistungsnachweise_sakra_idx on public.leistungsnachweise (sakra_mitarbeiter_id);
+create index if not exists leistungsnachweise_status_idx on public.leistungsnachweise (status);
 comment on table public.leistungsnachweise is
   'Cycle LN (§2.4) : angefordert (auto à la planif Sakra) → eingereicht → abgelehnt (motivé) / akzeptiert (coche le Schicht).';
 
@@ -97,7 +105,7 @@ comment on table public.leistungsnachweise is
 -- 4) ln_ablehnungsgruende — catalogue standardisé (seedé ci-dessous) :
 --    motifs de rejet réutilisables → stats qualité par Sakra, impact note (P5).
 -- ---------------------------------------------------------------------------
-create table public.ln_ablehnungsgruende (
+create table if not exists public.ln_ablehnungsgruende (
   id          uuid primary key default gen_random_uuid(),
   code        text not null unique,      -- clé stable (seed idempotent)
   bezeichnung text not null,             -- libellé DE affiché
@@ -118,7 +126,7 @@ on conflict (code) do nothing;
 -- ---------------------------------------------------------------------------
 -- 5) ln_ablehnungen — un enregistrement par rejet (grund + note libre).
 -- ---------------------------------------------------------------------------
-create table public.ln_ablehnungen (
+create table if not exists public.ln_ablehnungen (
   id          uuid primary key default gen_random_uuid(),
   ln_id       uuid not null references public.leistungsnachweise (id) on delete cascade,
   grund_id    uuid references public.ln_ablehnungsgruende (id),
@@ -126,13 +134,13 @@ create table public.ln_ablehnungen (
   erstellt_von uuid references public.profiles (id),
   erstellt_am timestamptz not null default now()
 );
-create index ln_ablehnungen_ln_idx on public.ln_ablehnungen (ln_id);
+create index if not exists ln_ablehnungen_ln_idx on public.ln_ablehnungen (ln_id);
 
 -- ---------------------------------------------------------------------------
 -- 6) rechnungen — détectées dans l'Ausgangsrechnung (import) ou saisies à la
 --    main (manuell) ; toujours soumises à l'approbation du LN-Manager.
 -- ---------------------------------------------------------------------------
-create table public.rechnungen (
+create table if not exists public.rechnungen (
   id                uuid primary key default gen_random_uuid(),
   nummer            text not null unique,
   betrag            numeric(12,2),
@@ -147,8 +155,8 @@ create table public.rechnungen (
   updated_at        timestamptz not null default now(),
   created_by        uuid references public.profiles (id)
 );
-create index rechnungen_kunde_idx on public.rechnungen (kunde);
-create index rechnungen_status_idx on public.rechnungen (status);
+create index if not exists rechnungen_kunde_idx on public.rechnungen (kunde);
+create index if not exists rechnungen_status_idx on public.rechnungen (status);
 
 -- ---------------------------------------------------------------------------
 -- 7) rechnung_zuordnungen — rapprochement Rechnung ↔ Baustelle. Un
@@ -156,7 +164,7 @@ create index rechnungen_status_idx on public.rechnungen (status);
 --    LN-Manager (Wortlaut : « soumis a une approuvance de LN manager »). Une
 --    Zuordnung manuelle est confirmée d'emblée (posée par le LN-Manager).
 -- ---------------------------------------------------------------------------
-create table public.rechnung_zuordnungen (
+create table if not exists public.rechnung_zuordnungen (
   id            uuid primary key default gen_random_uuid(),
   rechnung_id   uuid not null references public.rechnungen (id) on delete cascade,
   baustelle_id  uuid not null references public.baustellen (id),
@@ -167,9 +175,9 @@ create table public.rechnung_zuordnungen (
   created_at    timestamptz not null default now(),
   created_by    uuid references public.profiles (id)
 );
-create index rechnung_zuordnungen_rechnung_idx on public.rechnung_zuordnungen (rechnung_id);
-create index rechnung_zuordnungen_baustelle_idx on public.rechnung_zuordnungen (baustelle_id);
-create index rechnung_zuordnungen_offen_idx on public.rechnung_zuordnungen (created_at) where bestaetigt_am is null;
+create index if not exists rechnung_zuordnungen_rechnung_idx on public.rechnung_zuordnungen (rechnung_id);
+create index if not exists rechnung_zuordnungen_baustelle_idx on public.rechnung_zuordnungen (baustelle_id);
+create index if not exists rechnung_zuordnungen_offen_idx on public.rechnung_zuordnungen (created_at) where bestaetigt_am is null;
 comment on column public.rechnung_zuordnungen.bestaetigt_am is
   'null = Vorschlag en attente ; posé = confirmé par le LN-Manager (devient définitif, §2.4).';
 
@@ -177,20 +185,27 @@ comment on column public.rechnung_zuordnungen.bestaetigt_am is
 -- 8) Triggers techniques : updated_at + audit (« verlauf : qui a fait quoi »).
 --    created_by forcé à auth.uid() pour les clients JWT (rechnungen manuelles).
 -- ---------------------------------------------------------------------------
+drop trigger if exists trg_90_updated_at on public.leistungsnachweise;
 create trigger trg_90_updated_at before update on public.leistungsnachweise
   for each row execute function public.setze_updated_at();
+drop trigger if exists trg_90_updated_at on public.rechnungen;
 create trigger trg_90_updated_at before update on public.rechnungen
   for each row execute function public.setze_updated_at();
 
+drop trigger if exists trg_04_created_by on public.rechnungen;
 create trigger trg_04_created_by before insert on public.rechnungen
   for each row execute function public.erzwinge_created_by();
 
+drop trigger if exists trg_99_audit on public.leistungsnachweise;
 create trigger trg_99_audit after insert or update or delete on public.leistungsnachweise
   for each row execute function public.audit_zeile();
+drop trigger if exists trg_99_audit on public.ln_ablehnungen;
 create trigger trg_99_audit after insert or update or delete on public.ln_ablehnungen
   for each row execute function public.audit_zeile();
+drop trigger if exists trg_99_audit on public.rechnungen;
 create trigger trg_99_audit after insert or update or delete on public.rechnungen
   for each row execute function public.audit_zeile();
+drop trigger if exists trg_99_audit on public.rechnung_zuordnungen;
 create trigger trg_99_audit after insert or update or delete on public.rechnung_zuordnungen
   for each row execute function public.audit_zeile();
 -- ln_ablehnungsgruende : catalogue quasi statique, pas d'audit.
@@ -209,6 +224,7 @@ alter table public.rechnung_zuordnungen  enable row level security;
 
 -- leistungsnachweise : le Sakra voit SES LN ; ln.select = ln_manager (rw via
 -- RPC) + GF/teamleiter/statistiker/admin (ro).
+drop policy if exists leistungsnachweise_select on public.leistungsnachweise;
 create policy leistungsnachweise_select on public.leistungsnachweise
   for select to authenticated
   using (
@@ -218,8 +234,10 @@ create policy leistungsnachweise_select on public.leistungsnachweise
 
 -- Catalogue de motifs : lisible par tout compte connecté (affiché au Sakra
 -- dans le motif du rejet reçu) ; maintenance réservée au LN-Manager/Admin.
+drop policy if exists ln_ablehnungsgruende_select on public.ln_ablehnungsgruende;
 create policy ln_ablehnungsgruende_select on public.ln_ablehnungsgruende
   for select to authenticated using (true);
+drop policy if exists ln_ablehnungsgruende_schreiben on public.ln_ablehnungsgruende;
 create policy ln_ablehnungsgruende_schreiben on public.ln_ablehnungsgruende
   for all to authenticated
   using ((select public.authorize('ln.bearbeiten')))
@@ -227,6 +245,7 @@ create policy ln_ablehnungsgruende_schreiben on public.ln_ablehnungsgruende
 
 -- ln_ablehnungen : le Sakra voit les rejets de SES LN (le motif qui le somme
 -- de corriger) ; ln.select voit tout. Écriture par RPC uniquement.
+drop policy if exists ln_ablehnungen_select on public.ln_ablehnungen;
 create policy ln_ablehnungen_select on public.ln_ablehnungen
   for select to authenticated
   using (
@@ -241,14 +260,17 @@ create policy ln_ablehnungen_select on public.ln_ablehnungen
 -- rechnungen : lecture ln.select ; création manuelle par le LN-Manager
 -- (ln.bearbeiten) — les imports arrivent par service_role (bypass RLS). Le
 -- changement de statut passe par les RPC (aucune policy UPDATE cliente).
+drop policy if exists rechnungen_select on public.rechnungen;
 create policy rechnungen_select on public.rechnungen
   for select to authenticated
   using ((select public.authorize('ln.select')));
+drop policy if exists rechnungen_insert on public.rechnungen;
 create policy rechnungen_insert on public.rechnungen
   for insert to authenticated
   with check ((select public.authorize('ln.bearbeiten')) and quelle = 'manuell');
 
 -- rechnung_zuordnungen : lecture ln.select ; écriture par RPC uniquement.
+drop policy if exists rechnung_zuordnungen_select on public.rechnung_zuordnungen;
 create policy rechnung_zuordnungen_select on public.rechnung_zuordnungen
   for select to authenticated
   using ((select public.authorize('ln.select')));

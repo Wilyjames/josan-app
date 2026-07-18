@@ -22,7 +22,7 @@
 -- ---------------------------------------------------------------------------
 
 -- Le mitarbeiter.id lié au compte connecté (profiles.mitarbeiter_uuid).
-create function public.eigene_mitarbeiter_id()
+create or replace function public.eigene_mitarbeiter_id()
 returns uuid
 language sql stable
 security definer set search_path = public, pg_temp
@@ -31,7 +31,7 @@ as $$
 $$;
 
 -- Le MA connecté est-il planifié sur ce Schicht ? (fiche équipe, chat §4.2)
-create function public.ist_im_gleichen_schicht(p_schicht uuid)
+create or replace function public.ist_im_gleichen_schicht(p_schicht uuid)
 returns boolean
 language sql stable
 security definer set search_path = public, pg_temp
@@ -44,7 +44,7 @@ as $$
 $$;
 
 -- Le MA connecté a-t-il une Zuweisung sur cette Baustelle ?
-create function public.hat_zuweisung_auf_baustelle(p_baustelle uuid)
+create or replace function public.hat_zuweisung_auf_baustelle(p_baustelle uuid)
 returns boolean
 language sql stable
 security definer set search_path = public, pg_temp
@@ -59,7 +59,7 @@ as $$
 $$;
 
 -- Ce Mitarbeiter est-il un collègue d'un de mes Schichten ? (contacts équipe)
-create function public.ist_kollege(p_mitarbeiter uuid)
+create or replace function public.ist_kollege(p_mitarbeiter uuid)
 returns boolean
 language sql stable
 security definer set search_path = public, pg_temp
@@ -74,7 +74,7 @@ as $$
 $$;
 
 -- Cette Zuweisung appartient-elle au MA connecté ? (check-in)
-create function public.ist_eigene_zuweisung(p_zuweisung uuid)
+create or replace function public.ist_eigene_zuweisung(p_zuweisung uuid)
 returns boolean
 language sql stable
 security definer set search_path = public, pg_temp
@@ -102,7 +102,7 @@ grant execute on function public.ist_eigene_zuweisung(uuid) to authenticated, se
 --    - Colonnes techniques (version, aktuelle_schicht_version, verbucht_*,
 --      created_*, updated_at) : gérées par triggers, exemptées.
 -- ---------------------------------------------------------------------------
-create function public.spalte_erlaubt(p_rolle text, p_spalte text)
+create or replace function public.spalte_erlaubt(p_rolle text, p_spalte text)
 returns boolean
 language sql stable
 security definer set search_path = public, pg_temp
@@ -118,7 +118,7 @@ $$;
 grant execute on function public.spalte_erlaubt(text, text) to authenticated, service_role;
 
 -- Lève une exception si la colonne a changé sans droit d'écriture.
-create function public.spalte_pruefen(p_rolle text, p_spalte text, p_geaendert boolean)
+create or replace function public.spalte_pruefen(p_rolle text, p_spalte text, p_geaendert boolean)
 returns void
 language plpgsql stable
 security definer set search_path = public, pg_temp
@@ -132,7 +132,7 @@ end $$;
 
 grant execute on function public.spalte_pruefen(text, text, boolean) to authenticated, service_role;
 
-create function public.pruefe_spalten_rechte()
+create or replace function public.pruefe_spalten_rechte()
 returns trigger
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -217,10 +217,13 @@ begin
   return new;
 end $$;
 
+drop trigger if exists trg_00_spalten_check on public.schichten;
 create trigger trg_00_spalten_check before update on public.schichten
   for each row execute function public.pruefe_spalten_rechte();
+drop trigger if exists trg_00_spalten_check on public.zuweisungen;
 create trigger trg_00_spalten_check before update on public.zuweisungen
   for each row execute function public.pruefe_spalten_rechte();
+drop trigger if exists trg_00_spalten_check on public.material_bewegungen;
 create trigger trg_00_spalten_check before update on public.material_bewegungen
   for each row execute function public.pruefe_spalten_rechte();
 
@@ -254,8 +257,10 @@ alter table public.event_idempotenz    enable row level security;
 
 -- app_config : lisible par tout compte connecté (l'app en a besoin au
 -- démarrage : deadline, Pausenregeln, consommation Bus…) ; écriture Admin/GF.
+drop policy if exists app_config_select on public.app_config;
 create policy app_config_select on public.app_config
   for select to authenticated using (true);
+drop policy if exists app_config_schreiben on public.app_config;
 create policy app_config_schreiben on public.app_config
   for all to authenticated
   using ((select public.authorize('config.write')))
@@ -263,15 +268,19 @@ create policy app_config_schreiben on public.app_config
 
 -- Matrices de droits : lisibles par tous (le client affiche ses capacités),
 -- modifiables par Admin/GF/Teamleiter (§3.2.3) — modifs journalisées (audit).
+drop policy if exists role_permissions_select on public.role_permissions;
 create policy role_permissions_select on public.role_permissions
   for select to authenticated using (true);
+drop policy if exists role_permissions_schreiben on public.role_permissions;
 create policy role_permissions_schreiben on public.role_permissions
   for all to authenticated
   using ((select public.authorize('rechte.write')))
   with check ((select public.authorize('rechte.write')));
 
+drop policy if exists plan_spalten_rechte_select on public.plan_spalten_rechte;
 create policy plan_spalten_rechte_select on public.plan_spalten_rechte
   for select to authenticated using (true);
+drop policy if exists plan_spalten_rechte_schreiben on public.plan_spalten_rechte;
 create policy plan_spalten_rechte_schreiben on public.plan_spalten_rechte
   for all to authenticated
   using ((select public.authorize('rechte.write')))
@@ -284,12 +293,14 @@ create policy plan_spalten_rechte_schreiben on public.plan_spalten_rechte
 -- équipe. NOTE §3.3 : la restriction de zuverlaessigkeit aux seuls profils
 -- Dispo/direction (colonne par colonne) se fera par les vues stats/mitarbeiter
 -- de P5 — la colonne reste vide (null) jusqu'à P5.
+drop policy if exists mitarbeiter_select on public.mitarbeiter;
 create policy mitarbeiter_select on public.mitarbeiter
   for select to authenticated
   using (
     (select public.authorize('mitarbeiter.select'))
     or id = (select public.eigene_mitarbeiter_id())
   );
+drop policy if exists mitarbeiter_schreiben on public.mitarbeiter;
 create policy mitarbeiter_schreiben on public.mitarbeiter
   for all to authenticated
   using ((select public.authorize('mitarbeiter.write')))
@@ -297,6 +308,7 @@ create policy mitarbeiter_schreiben on public.mitarbeiter
 -- Fiches minimales à la volée (double-écriture du repository planung, §6) :
 -- les rôles qui construisent le planning créent des fiches quelle='migration'
 -- marquées 'review' (écran de fusion des doublons en P5) — rien d'autre.
+drop policy if exists mitarbeiter_migration_insert on public.mitarbeiter;
 create policy mitarbeiter_migration_insert on public.mitarbeiter
   for insert to authenticated
   with check (
@@ -311,7 +323,7 @@ create policy mitarbeiter_migration_insert on public.mitarbeiter
 -- (owner = postgres, la RLS de mitarbeiter ne s'applique pas au propriétaire) :
 -- le filtre WHERE est la sécurité, security_barrier empêche les fuites par
 -- pushdown de fonctions.
-create view public.team_kontakte
+create or replace view public.team_kontakte
 with (security_barrier = true) as
 select m.id, m.name, m.tel, m.email, m.funktionen, m.aktiv
 from public.mitarbeiter m
@@ -324,23 +336,27 @@ where m.deleted_at is null
 grant select on public.team_kontakte to authenticated;
 
 -- baustellen / ansprechpartner : lecture Dispo (plan.select) + MA planifié dessus.
+drop policy if exists baustellen_select on public.baustellen;
 create policy baustellen_select on public.baustellen
   for select to authenticated
   using (
     (select public.authorize('plan.select'))
     or public.hat_zuweisung_auf_baustelle(id)
   );
+drop policy if exists baustellen_schreiben on public.baustellen;
 create policy baustellen_schreiben on public.baustellen
   for all to authenticated
   using ((select public.authorize('baustellen.write')))
   with check ((select public.authorize('baustellen.write')));
 
+drop policy if exists ansprechpartner_select on public.ansprechpartner;
 create policy ansprechpartner_select on public.ansprechpartner
   for select to authenticated
   using (
     (select public.authorize('plan.select'))
     or public.hat_zuweisung_auf_baustelle(baustelle_id)
   );
+drop policy if exists ansprechpartner_schreiben on public.ansprechpartner;
 create policy ansprechpartner_schreiben on public.ansprechpartner
   for all to authenticated
   using ((select public.authorize('baustellen.write')))
@@ -348,19 +364,23 @@ create policy ansprechpartner_schreiben on public.ansprechpartner
 
 -- schichten : lecture Dispo + MA planifié dessus ; création/suppression
 -- plan.anlegen ; modification plan.write (raffinée par trg_00_spalten_check).
+drop policy if exists schichten_select on public.schichten;
 create policy schichten_select on public.schichten
   for select to authenticated
   using (
     (select public.authorize('plan.select'))
     or public.ist_im_gleichen_schicht(id)
   );
+drop policy if exists schichten_insert on public.schichten;
 create policy schichten_insert on public.schichten
   for insert to authenticated
   with check ((select public.authorize('plan.anlegen')));
+drop policy if exists schichten_update on public.schichten;
 create policy schichten_update on public.schichten
   for update to authenticated
   using ((select public.authorize('plan.write')))
   with check ((select public.authorize('plan.write')));
+drop policy if exists schichten_delete on public.schichten;
 create policy schichten_delete on public.schichten
   for delete to authenticated
   using ((select public.authorize('plan.anlegen')));
@@ -369,6 +389,7 @@ create policy schichten_delete on public.schichten
 -- Écriture : plan.write, OU le MA sur SA propre ligne (le trigger de colonnes
 -- le limite à la famille « status » : bestätigen / ablehnen — P2 ajoutera les
 -- RPC woche_bestaetigen / schicht_ablehnen par-dessus).
+drop policy if exists zuweisungen_select on public.zuweisungen;
 create policy zuweisungen_select on public.zuweisungen
   for select to authenticated
   using (
@@ -376,9 +397,11 @@ create policy zuweisungen_select on public.zuweisungen
     or mitarbeiter_id = (select public.eigene_mitarbeiter_id())
     or public.ist_im_gleichen_schicht(schicht_id)
   );
+drop policy if exists zuweisungen_insert on public.zuweisungen;
 create policy zuweisungen_insert on public.zuweisungen
   for insert to authenticated
   with check ((select public.authorize('plan.anlegen')));
+drop policy if exists zuweisungen_update on public.zuweisungen;
 create policy zuweisungen_update on public.zuweisungen
   for update to authenticated
   using (
@@ -389,24 +412,28 @@ create policy zuweisungen_update on public.zuweisungen
     (select public.authorize('plan.write'))
     or mitarbeiter_id = (select public.eigene_mitarbeiter_id())
   );
+drop policy if exists zuweisungen_delete on public.zuweisungen;
 create policy zuweisungen_delete on public.zuweisungen
   for delete to authenticated
   using ((select public.authorize('plan.anlegen')));
 
 -- presence : le MA voit et crée les siennes (statut beantragt), et ne modifie/
 -- supprime que tant que c'est beantragt ; la Verwaltung & co gèrent tout.
+drop policy if exists presence_select on public.presence;
 create policy presence_select on public.presence
   for select to authenticated
   using (
     (select public.authorize('presence.select'))
     or mitarbeiter_id = (select public.eigene_mitarbeiter_id())
   );
+drop policy if exists presence_insert on public.presence;
 create policy presence_insert on public.presence
   for insert to authenticated
   with check (
     (select public.authorize('presence.write'))
     or (mitarbeiter_id = (select public.eigene_mitarbeiter_id()) and status = 'beantragt')
   );
+drop policy if exists presence_update on public.presence;
 create policy presence_update on public.presence
   for update to authenticated
   using (
@@ -417,6 +444,7 @@ create policy presence_update on public.presence
     (select public.authorize('presence.write'))
     or (mitarbeiter_id = (select public.eigene_mitarbeiter_id()) and status = 'beantragt')
   );
+drop policy if exists presence_delete on public.presence;
 create policy presence_delete on public.presence
   for delete to authenticated
   using (
@@ -425,33 +453,39 @@ create policy presence_delete on public.presence
   );
 
 -- urlaub_konto : géré par la Verwaltung, affiché au MA (§23).
+drop policy if exists urlaub_konto_select on public.urlaub_konto;
 create policy urlaub_konto_select on public.urlaub_konto
   for select to authenticated
   using (
     (select public.authorize('urlaub.select'))
     or mitarbeiter_id = (select public.eigene_mitarbeiter_id())
   );
+drop policy if exists urlaub_konto_schreiben on public.urlaub_konto;
 create policy urlaub_konto_schreiben on public.urlaub_konto
   for all to authenticated
   using ((select public.authorize('urlaub.write')))
   with check ((select public.authorize('urlaub.write')));
 
 -- planungs_faelle : visibles Einsatzleiter + Admin/GF/Teamleiter (§2.2).
+drop policy if exists planungs_faelle_select on public.planungs_faelle;
 create policy planungs_faelle_select on public.planungs_faelle
   for select to authenticated
   using ((select public.authorize('planungsfaelle.select')));
+drop policy if exists planungs_faelle_schreiben on public.planungs_faelle;
 create policy planungs_faelle_schreiben on public.planungs_faelle
   for all to authenticated
   using ((select public.authorize('planungsfaelle.schreiben')))
   with check ((select public.authorize('planungsfaelle.schreiben')));
 
 -- checkins : le MA pointe sur SA Zuweisung ; lecture Dispo + soi-même.
+drop policy if exists checkins_select on public.checkins;
 create policy checkins_select on public.checkins
   for select to authenticated
   using (
     (select public.authorize('plan.select'))
     or public.ist_eigene_zuweisung(zuweisung_id)
   );
+drop policy if exists checkins_insert on public.checkins;
 create policy checkins_insert on public.checkins
   for insert to authenticated
   with check (public.ist_eigene_zuweisung(zuweisung_id));
@@ -460,8 +494,10 @@ create policy checkins_insert on public.checkins
 -- katalog/bestand : Materialwirtschaft ; bewegungen : l'Einsatzleiter planifie
 -- (material.planen), la Materialwirtschaft met à jour statuts/localisation
 -- (material.status — colonnes verrouillées par trg_00_spalten_check).
+drop policy if exists material_katalog_select on public.material_katalog;
 create policy material_katalog_select on public.material_katalog
   for select to authenticated using ((select public.authorize('material.select')));
+drop policy if exists material_katalog_schreiben on public.material_katalog;
 create policy material_katalog_schreiben on public.material_katalog
   for all to authenticated
   using ((select public.authorize('material.katalog.write')))
@@ -470,22 +506,28 @@ create policy material_katalog_schreiben on public.material_katalog
 -- volée quand un nom de matériel du plan v1 n'existe pas encore (double-
 -- écriture §6) ; la gestion du catalogue (min_bestand, einheit, désactivation)
 -- reste à la Materialwirtschaft.
+drop policy if exists material_katalog_planen_insert on public.material_katalog;
 create policy material_katalog_planen_insert on public.material_katalog
   for insert to authenticated
   with check ((select public.authorize('material.planen')));
 
+drop policy if exists material_bestand_select on public.material_bestand;
 create policy material_bestand_select on public.material_bestand
   for select to authenticated using ((select public.authorize('material.select')));
+drop policy if exists material_bestand_schreiben on public.material_bestand;
 create policy material_bestand_schreiben on public.material_bestand
   for all to authenticated
   using ((select public.authorize('material.katalog.write')))
   with check ((select public.authorize('material.katalog.write')));
 
+drop policy if exists material_bewegungen_select on public.material_bewegungen;
 create policy material_bewegungen_select on public.material_bewegungen
   for select to authenticated using ((select public.authorize('material.select')));
+drop policy if exists material_bewegungen_insert on public.material_bewegungen;
 create policy material_bewegungen_insert on public.material_bewegungen
   for insert to authenticated
   with check ((select public.authorize('material.planen')));
+drop policy if exists material_bewegungen_update on public.material_bewegungen;
 create policy material_bewegungen_update on public.material_bewegungen
   for update to authenticated
   using (
@@ -496,12 +538,14 @@ create policy material_bewegungen_update on public.material_bewegungen
     (select public.authorize('material.planen'))
     or (select public.authorize('material.status'))
   );
+drop policy if exists material_bewegungen_delete on public.material_bewegungen;
 create policy material_bewegungen_delete on public.material_bewegungen
   for delete to authenticated
   using ((select public.authorize('material.planen')));
 
 -- event_log (parent) : lecture Verlauf global (Admin/GF/Teamleiter, §2.9).
 -- Écriture : uniquement via log_event (security definer) — aucune policy.
+drop policy if exists event_log_select on public.event_log;
 create policy event_log_select on public.event_log
   for select to authenticated
   using ((select public.authorize('verlauf.select')));

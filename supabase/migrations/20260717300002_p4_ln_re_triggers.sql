@@ -20,7 +20,7 @@
 --    recrée rien). Ne fire QU'à l'INSERT : les changements de statut du MA
 --    (bestätigen/ablehnen) ne relancent pas de demande.
 -- ---------------------------------------------------------------------------
-create function public.zuweisung_ln_anfordern()
+create or replace function public.zuweisung_ln_anfordern()
 returns trigger
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -35,6 +35,7 @@ begin
   return new;
 end $$;
 
+drop trigger if exists trg_72_ln_anfordern on public.zuweisungen;
 create trigger trg_72_ln_anfordern after insert on public.zuweisungen
   for each row execute function public.zuweisung_ln_anfordern();
 
@@ -44,7 +45,7 @@ create trigger trg_72_ln_anfordern after insert on public.zuweisungen
 --    Rechnungen manuelles ne sont pas rapprochées automatiquement (le
 --    LN-Manager les zuordne lui-même via rechnung_zuordnen).
 -- ---------------------------------------------------------------------------
-create function public.rechnung_import_vorschlag()
+create or replace function public.rechnung_import_vorschlag()
 returns trigger
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -56,5 +57,6 @@ begin
   return new;
 end $$;
 
+drop trigger if exists trg_50_vorschlag on public.rechnungen;
 create trigger trg_50_vorschlag after insert on public.rechnungen
   for each row execute function public.rechnung_import_vorschlag();

@@ -1,10 +1,9 @@
 -- =============================================================================
 -- APPLY-ALL-v2.sql — bundle GÉNÉRÉ (ne pas éditer à la main).
--- Concaténation ordonnée des 23 migrations + seed.sql pour appliquer la v2
--- au projet Supabase EXISTANT via le SQL Editor (un seul Run).
--- Toutes les migrations sont idempotentes (IF NOT EXISTS / ON CONFLICT) :
--- rejouable sans effet de bord ; n'altère PAS app_state (KV v1 intact).
--- Alternative propre (recommandée) : supabase link + supabase db push.
+-- Concaténation ordonnée des 23 migrations + seed.sql. IDEMPOTENT :
+-- validé par double-application sur PGlite (2 passes, 0 erreur) → rejouable
+-- sans risque même sur une base partiellement appliquée. app_state intact.
+-- Alternative : supabase link + supabase db push.
 -- =============================================================================
 
 
@@ -142,6 +141,7 @@ create table if not exists public.profiles (
 --    La Chefin = un compte geschaeftsfuehrung ; « Mitarbeiter-Sakra » n'est
 --    PAS un rôle : il se dérive de mitarbeiter.funktionen @> '{SAKRA}'.
 -- ---------------------------------------------------------------------------
+do $$ begin
 create type public.rolle as enum (
   'administrator',
   'geschaeftsfuehrung',
@@ -157,12 +157,14 @@ create type public.rolle as enum (
   'ln_manager',
   'mitarbeiter'
 );
+exception when duplicate_object then null; end $$;
 
 -- ---------------------------------------------------------------------------
 -- 2) Statuts d'un Schicht (PLAN-V2.md §2.2).
 --    ausfall_bezahlt/unbezahlt : la règle Lohn associée (§2.7) arrive en P7 ;
 --    dès P1 ces statuts sortent les heures des agrégats (Schicht ne compte plus).
 -- ---------------------------------------------------------------------------
+do $$ begin
 create type public.schicht_status as enum (
   'geplant',
   'bestaetigt',
@@ -171,20 +173,24 @@ create type public.schicht_status as enum (
   'ausfall_unbezahlt',
   'abgeschlossen'
 );
+exception when duplicate_object then null; end $$;
 
 -- ---------------------------------------------------------------------------
 -- 3) Statuts d'une Zuweisung (tri-état MA + pendeln, §2.2 / §19 du cahier).
 -- ---------------------------------------------------------------------------
+do $$ begin
 create type public.zuweisung_status as enum (
   'offen',        -- proposé, pas encore de réponse
   'bestaetigt',   -- accepté par le MA (vert ssi bestaetigte_version = version du Schicht)
   'pendeln',      -- en attente de décision (conflit presence, retour WhatsApp à valider…)
   'abgelehnt'     -- refusé par le MA
 );
+exception when duplicate_object then null; end $$;
 
 -- ---------------------------------------------------------------------------
 -- 4) Presence (disponibilités du Mitarbeiter, §2.2 / §23 du cahier).
 -- ---------------------------------------------------------------------------
+do $$ begin
 create type public.presence_typ as enum (
   'urlaub',
   'krank',
@@ -192,59 +198,73 @@ create type public.presence_typ as enum (
   'weg',
   'sonstiges'
 );
+exception when duplicate_object then null; end $$;
 
+do $$ begin
 create type public.presence_status as enum (
   'beantragt',
   'genehmigt',
   'abgelehnt'
 );
+exception when duplicate_object then null; end $$;
 
 -- ---------------------------------------------------------------------------
 -- 5) Quelle d'une Bestätigung : via l'app ou retour WhatsApp saisi puis
 --    validé par l'Einsatzleiter (§19 du cahier).
 -- ---------------------------------------------------------------------------
+do $$ begin
 create type public.bestaetigung_quelle as enum (
   'app',
   'whatsapp'
 );
+exception when duplicate_object then null; end $$;
 
 -- ---------------------------------------------------------------------------
 -- 6) Check-in « je suis sur place » (§2.2 — alimente le critère puenktlichkeit).
 --    v1 : uniquement depuis l'app, sans GPS. Enum extensible plus tard.
 -- ---------------------------------------------------------------------------
+do $$ begin
 create type public.checkin_quelle as enum (
   'app'
 );
+exception when duplicate_object then null; end $$;
 
 -- ---------------------------------------------------------------------------
 -- 7) Statuts d'une Baustelle (§2.2).
 -- ---------------------------------------------------------------------------
+do $$ begin
 create type public.baustelle_status as enum (
   'aktiv',
   'abgeschlossen',
   'storniert'
 );
+exception when duplicate_object then null; end $$;
 
 -- ---------------------------------------------------------------------------
 -- 8) Planungs-Fall : documentation d'un conflit de planification
 --    (presence genehmigt × Zuweisung verte, §5 / §19 du cahier).
 -- ---------------------------------------------------------------------------
+do $$ begin
 create type public.planungs_fall_status as enum (
   'offen',
   'entschieden'
 );
+exception when duplicate_object then null; end $$;
 
 -- ---------------------------------------------------------------------------
 -- 9) Matériel (§2.5) — reproduit l'Excel de l'Einsatzleiter.
 --    Statuts alignés sur la v1 (MAT_STATUS de src/lib/woche.js), + 'geplant'
 --    (l'Einsatzleiter planifie, la Materialwirtschaft gère les statuts).
 -- ---------------------------------------------------------------------------
+do $$ begin
 create type public.material_richtung as enum (
   'hin',        -- du dépôt vers la Baustelle / le Mitarbeiter
   'rueck',      -- retour vers le dépôt
   'korrektur'   -- correction d'inventaire
 );
+exception when duplicate_object then null; end $$;
 
+do $$ begin
 create type public.material_status as enum (
   'geplant',
   'auf_baustelle',
@@ -253,6 +273,7 @@ create type public.material_status as enum (
   'in_rueckgabe',
   'defekt'
 );
+exception when duplicate_object then null; end $$;
 
 -- ---------------------------------------------------------------------------
 -- 10) Helper JWT : rôle applicatif de l'appelant (claim user_role posé par le
@@ -260,7 +281,7 @@ create type public.material_status as enum (
 --     migrations, RPC security definer) — les triggers de contrôle laissent
 --     alors passer : la RLS reste le premier verrou.
 -- ---------------------------------------------------------------------------
-create function public.jwt_rolle() returns text
+create or replace function public.jwt_rolle() returns text
 language sql stable
 as $$
   select nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'user_role'
@@ -284,7 +305,7 @@ grant execute on function public.jwt_rolle() to authenticated, service_role;
 -- 1) app_config — configuration runtime en données (PLAN-V2.md §2 intro).
 --    Valeurs par défaut : voir supabase/seed.sql.
 -- ---------------------------------------------------------------------------
-create table public.app_config (
+create table if not exists public.app_config (
   key           text primary key,
   value         jsonb not null,
   geaendert_von uuid references public.profiles (id),
@@ -297,7 +318,7 @@ comment on table public.app_config is
 -- 2) Matrices de droits en données (PLAN-V2.md §3.2) — éditables par
 --    Admin/GF/Teamleiter, chaque modification journalisée (trigger 000003).
 -- ---------------------------------------------------------------------------
-create table public.role_permissions (
+create table if not exists public.role_permissions (
   rolle      public.rolle not null,
   permission text not null,
   primary key (rolle, permission)
@@ -305,7 +326,7 @@ create table public.role_permissions (
 comment on table public.role_permissions is
   'Matrice rôle → permission, lue par authorize() dans toutes les policies RLS.';
 
-create table public.plan_spalten_rechte (
+create table if not exists public.plan_spalten_rechte (
   rolle          public.rolle not null,
   spalte         text not null,
   darf_schreiben boolean not null default true,
@@ -322,7 +343,7 @@ comment on table public.plan_spalten_rechte is
 --    SECURITY DEFINER : lisible même si role_permissions est protégée.
 --    STABLE : indispensable au cache initPlan.
 -- ---------------------------------------------------------------------------
-create function public.authorize(p_permission text)
+create or replace function public.authorize(p_permission text)
 returns boolean
 language sql stable
 security definer set search_path = public, pg_temp
@@ -341,7 +362,7 @@ grant execute on function public.authorize(text) to authenticated, service_role;
 -- 3) mitarbeiter — fiche terrain (PLAN-V2.md §2.1). La variante « Sakra »
 --    n'est pas un rôle : funktionen @> '{SAKRA}'.
 -- ---------------------------------------------------------------------------
-create table public.mitarbeiter (
+create table if not exists public.mitarbeiter (
   id               uuid primary key default gen_random_uuid(),
   name             text not null,
   tel              text,
@@ -366,7 +387,7 @@ comment on table public.mitarbeiter is
   'Fiche Mitarbeiter (remplace app:stammdaten). SAKRA = funktionen @> ''{SAKRA}''.';
 
 -- ---------------------------------------------------------------------------
--- 4) profiles — enrichissement v2 SANS casser l'existant (ADD COLUMN IF NOT
+-- 4) profiles — enrichissement v2 SANS casser l'existant (add column if not exists IF NOT
 --    EXISTS uniquement, aucun DROP). La colonne historique mitarbeiter_id
 --    (texte, id KV) reste intacte ; le lien propre v2 est mitarbeiter_uuid.
 -- ---------------------------------------------------------------------------
@@ -387,7 +408,7 @@ comment on column public.profiles.mitarbeiter_uuid is
 -- ---------------------------------------------------------------------------
 -- 5) baustellen + ansprechpartner (PLAN-V2.md §2.2).
 -- ---------------------------------------------------------------------------
-create table public.baustellen (
+create table if not exists public.baustellen (
   id                   uuid primary key default gen_random_uuid(),
   name                 text not null,
   adresse              text,
@@ -403,7 +424,7 @@ create table public.baustellen (
   deleted_at           timestamptz
 );
 
-create table public.ansprechpartner (
+create table if not exists public.ansprechpartner (
   id           uuid primary key default gen_random_uuid(),
   baustelle_id uuid not null references public.baustellen (id) on delete cascade,
   name         text not null,
@@ -413,14 +434,14 @@ create table public.ansprechpartner (
   created_at   timestamptz not null default now(),
   updated_at   timestamptz not null default now()
 );
-create index ansprechpartner_baustelle_idx on public.ansprechpartner (baustelle_id);
+create index if not exists ansprechpartner_baustelle_idx on public.ansprechpartner (baustelle_id);
 
 -- ---------------------------------------------------------------------------
 -- 6) schichten — version int : toute modification MATÉRIELLE (datum, uhrzeit,
 --    baustelle) incrémente version par trigger et fait sauter les
 --    Bestätigungen (PLAN-V2.md §2.2, trigger fichier 000004).
 -- ---------------------------------------------------------------------------
-create table public.schichten (
+create table if not exists public.schichten (
   id           uuid primary key default gen_random_uuid(),
   baustelle_id uuid not null references public.baustellen (id),
   datum        date not null,
@@ -436,8 +457,8 @@ create table public.schichten (
   updated_at   timestamptz not null default now(),
   created_by   uuid references public.profiles (id)
 );
-create index schichten_baustelle_idx on public.schichten (baustelle_id);
-create index schichten_datum_idx on public.schichten (datum);
+create index if not exists schichten_baustelle_idx on public.schichten (baustelle_id);
+create index if not exists schichten_datum_idx on public.schichten (datum);
 comment on column public.schichten.version is
   'Incrémentée par trigger à chaque modification matérielle (datum/von/bis/baustelle_id) — invalide les Bestätigungen (règle verte).';
 
@@ -449,7 +470,7 @@ comment on column public.schichten.version is
 --    aktuelle_schicht_version (synchronisée par trigger, fichier 000004) ;
 --    ist_gruen est alors une vraie colonne générée stockée.
 -- ---------------------------------------------------------------------------
-create table public.zuweisungen (
+create table if not exists public.zuweisungen (
   id                       uuid primary key default gen_random_uuid(),
   schicht_id               uuid not null references public.schichten (id) on delete cascade,
   mitarbeiter_id           uuid not null references public.mitarbeiter (id),
@@ -478,15 +499,15 @@ create table public.zuweisungen (
   created_by               uuid references public.profiles (id),
   unique (schicht_id, mitarbeiter_id)
 );
-create index zuweisungen_mitarbeiter_idx on public.zuweisungen (mitarbeiter_id);
-create index zuweisungen_schicht_idx on public.zuweisungen (schicht_id);
+create index if not exists zuweisungen_mitarbeiter_idx on public.zuweisungen (mitarbeiter_id);
+create index if not exists zuweisungen_schicht_idx on public.zuweisungen (schicht_id);
 comment on column public.zuweisungen.ist_gruen is
   'Règle verte (§2.2) : colonne générée — bestaetigt ET bestaetigte_version = version courante du Schicht. Rouge sinon : heures non comptées.';
 
 -- ---------------------------------------------------------------------------
 -- 8) presence — disponibilités (urlaub/krank/schulung/weg/sonstiges, §2.2).
 -- ---------------------------------------------------------------------------
-create table public.presence (
+create table if not exists public.presence (
   id                uuid primary key default gen_random_uuid(),
   mitarbeiter_id    uuid not null references public.mitarbeiter (id),
   typ               public.presence_typ not null,
@@ -502,12 +523,12 @@ create table public.presence (
   created_by        uuid references public.profiles (id),
   constraint presence_zeitraum check (bis >= von)
 );
-create index presence_ma_zeitraum_idx on public.presence (mitarbeiter_id, von, bis);
+create index if not exists presence_ma_zeitraum_idx on public.presence (mitarbeiter_id, von, bis);
 
 -- ---------------------------------------------------------------------------
 -- 9) urlaub_konto — géré par la Verwaltung, affiché au MA (§2.2 / §23).
 -- ---------------------------------------------------------------------------
-create table public.urlaub_konto (
+create table if not exists public.urlaub_konto (
   id             uuid primary key default gen_random_uuid(),
   mitarbeiter_id uuid not null references public.mitarbeiter (id) on delete cascade,
   jahr           int not null,
@@ -523,7 +544,7 @@ create table public.urlaub_konto (
 -- 10) planungs_faelle — conflits de planification documentés (§2.2, §5).
 --     Visibles Einsatzleiter + Admin/GF/Teamleiter.
 -- ---------------------------------------------------------------------------
-create table public.planungs_faelle (
+create table if not exists public.planungs_faelle (
   id              uuid primary key default gen_random_uuid(),
   zuweisung_id    uuid references public.zuweisungen (id) on delete set null,
   presence_id     uuid references public.presence (id) on delete set null,
@@ -539,7 +560,7 @@ create table public.planungs_faelle (
 -- 11) checkins — « je suis sur place » (§2.2). L'écart am vs schichten.von
 --     alimentera le critère puenktlichkeit de la notation (P5).
 -- ---------------------------------------------------------------------------
-create table public.checkins (
+create table if not exists public.checkins (
   id           uuid primary key default gen_random_uuid(),
   zuweisung_id uuid not null unique references public.zuweisungen (id) on delete cascade,
   am           timestamptz not null default now(),
@@ -551,7 +572,7 @@ create table public.checkins (
 -- 12) Matériel (§2.5) — l'Einsatzleiter planifie (mosaïque Einsatz-Tabelle),
 --     la Materialwirtschaft gère statuts & localisation du matériel planifié.
 -- ---------------------------------------------------------------------------
-create table public.material_katalog (
+create table if not exists public.material_katalog (
   id          uuid primary key default gen_random_uuid(),
   name        text not null unique,
   einheit     text not null default 'Stück',
@@ -561,7 +582,7 @@ create table public.material_katalog (
   updated_at  timestamptz not null default now()
 );
 
-create table public.material_bestand (
+create table if not exists public.material_bestand (
   id          uuid primary key default gen_random_uuid(),
   material_id uuid not null references public.material_katalog (id) on delete cascade,
   standort    text not null default 'Lager',
@@ -570,7 +591,7 @@ create table public.material_bestand (
   unique (material_id, standort)
 );
 
-create table public.material_bewegungen (
+create table if not exists public.material_bewegungen (
   id           uuid primary key default gen_random_uuid(),
   material_id  uuid not null references public.material_katalog (id),
   schicht_id   uuid references public.schichten (id) on delete set null,
@@ -584,9 +605,9 @@ create table public.material_bewegungen (
   updated_at   timestamptz not null default now(),
   created_by   uuid references public.profiles (id)
 );
-create index material_bewegungen_material_idx on public.material_bewegungen (material_id);
-create index material_bewegungen_schicht_idx on public.material_bewegungen (schicht_id);
-create index material_bewegungen_baustelle_idx on public.material_bewegungen (baustelle_id);
+create index if not exists material_bewegungen_material_idx on public.material_bewegungen (material_id);
+create index if not exists material_bewegungen_schicht_idx on public.material_bewegungen (schicht_id);
+create index if not exists material_bewegungen_baustelle_idx on public.material_bewegungen (baustelle_id);
 
 -- ---------------------------------------------------------------------------
 -- 13) agg_ma_stunden — agrégat par delta (§2.9) : UPSERT par trigger quand
@@ -594,7 +615,7 @@ create index material_bewegungen_baustelle_idx on public.material_bewegungen (ba
 --     Aucun accès client direct (§3.4) : lecture via vues stats_* (phases
 --     ultérieures) — RLS sans policy = deny (fichier 000005).
 -- ---------------------------------------------------------------------------
-create table public.agg_ma_stunden (
+create table if not exists public.agg_ma_stunden (
   mitarbeiter_id uuid not null references public.mitarbeiter (id) on delete cascade,
   tag            date not null,
   netto_min      int not null default 0,
@@ -607,7 +628,7 @@ create table public.agg_ma_stunden (
 -- 14) geo_cache — reprend les clés KV geo:* / route:* (§2.9). Réservé aux
 --     Edge Functions (service_role) : RLS sans policy.
 -- ---------------------------------------------------------------------------
-create table public.geo_cache (
+create table if not exists public.geo_cache (
   key        text primary key,
   value      jsonb not null,
   updated_at timestamptz not null default now()
@@ -636,7 +657,7 @@ create table public.geo_cache (
 --    compagnon event_idempotenz (insert ON CONFLICT dans log_event, même
 --    transaction → même garantie).
 -- ---------------------------------------------------------------------------
-create table public.event_log (
+create table if not exists public.event_log (
   id             bigint generated always as identity,
   am             timestamptz not null default now(),
   typ            text not null,               -- ex. 'schichten.update', 'schicht.version_erhoeht'
@@ -651,15 +672,15 @@ create table public.event_log (
 ) partition by range (am);
 
 -- Lecture chronologique (Verlauf global) : BRIN sur am, propagé aux partitions.
-create index event_log_am_brin on public.event_log using brin (am);
+create index if not exists event_log_am_brin on public.event_log using brin (am);
 -- Recherche par ligne métier (« historique de ce Schicht »).
-create index event_log_ref_idx on public.event_log (tabelle, ref_id);
+create index if not exists event_log_ref_idx on public.event_log (tabelle, ref_id);
 
 comment on table public.event_log is
   'Journal d''événements (outbox). Écrit en même transaction que l''action métier. Lecture : administrator, geschaeftsfuehrung, teamleiter (§2.9).';
 
 -- Table compagnon : unicité globale des clés d'idempotence (voir note ci-dessus).
-create table public.event_idempotenz (
+create table if not exists public.event_idempotenz (
   idempotenz_key text primary key,
   am             timestamptz not null default now()
 );
@@ -669,7 +690,7 @@ create table public.event_idempotenz (
 --    1er du mois suivant). Idempotente (IF NOT EXISTS). RLS activée sur chaque
 --    partition (l'accès direct à une partition contournerait la RLS du parent).
 -- ---------------------------------------------------------------------------
-create function public.event_log_partition_anlegen(p_monat date)
+create or replace function public.event_log_partition_anlegen(p_monat date)
 returns void
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -700,7 +721,7 @@ revoke execute on function public.event_log_partition_anlegen(date) from public;
 grant execute on function public.event_log_partition_anlegen(date) to service_role;
 
 -- Prépare le mois courant + n mois d'avance (appelée par pg_cron au staging).
-create function public.event_log_partitionen_vorbereiten(p_monate int default 3)
+create or replace function public.event_log_partitionen_vorbereiten(p_monate int default 3)
 returns void
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -721,7 +742,7 @@ grant execute on function public.event_log_partitionen_vorbereiten(int) to servi
 --    (retourne null). SECURITY DEFINER : réservée aux triggers/RPC (l'EXECUTE
 --    est retiré aux clients : un utilisateur ne forge pas d'événement).
 -- ---------------------------------------------------------------------------
-create function public.log_event(
+create or replace function public.log_event(
   p_typ            text,
   p_tabelle        text default null,
   p_ref_id         uuid default null,
@@ -758,7 +779,7 @@ grant execute on function public.log_event(text, text, uuid, jsonb, text) to ser
 --    du socle. ref_id = colonne id si c'est un uuid (sinon null, la ligne
 --    complète reste dans payload — cas app_config/role_permissions).
 -- ---------------------------------------------------------------------------
-create function public.audit_zeile()
+create or replace function public.audit_zeile()
 returns trigger
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -801,34 +822,49 @@ end $$;
 -- Attache l'audit aux tables du socle (« qui a fait quoi » — §11 du cahier).
 -- Nommage trg_99_* : les triggers AFTER s'exécutent par ordre alphabétique,
 -- l'audit passe en dernier (après les triggers métier du fichier 000004).
+drop trigger if exists trg_99_audit on public.mitarbeiter;
 create trigger trg_99_audit after insert or update or delete on public.mitarbeiter
   for each row execute function public.audit_zeile();
+drop trigger if exists trg_99_audit on public.baustellen;
 create trigger trg_99_audit after insert or update or delete on public.baustellen
   for each row execute function public.audit_zeile();
+drop trigger if exists trg_99_audit on public.ansprechpartner;
 create trigger trg_99_audit after insert or update or delete on public.ansprechpartner
   for each row execute function public.audit_zeile();
+drop trigger if exists trg_99_audit on public.schichten;
 create trigger trg_99_audit after insert or update or delete on public.schichten
   for each row execute function public.audit_zeile();
+drop trigger if exists trg_99_audit on public.zuweisungen;
 create trigger trg_99_audit after insert or update or delete on public.zuweisungen
   for each row execute function public.audit_zeile();
+drop trigger if exists trg_99_audit on public.presence;
 create trigger trg_99_audit after insert or update or delete on public.presence
   for each row execute function public.audit_zeile();
+drop trigger if exists trg_99_audit on public.urlaub_konto;
 create trigger trg_99_audit after insert or update or delete on public.urlaub_konto
   for each row execute function public.audit_zeile();
+drop trigger if exists trg_99_audit on public.planungs_faelle;
 create trigger trg_99_audit after insert or update or delete on public.planungs_faelle
   for each row execute function public.audit_zeile();
+drop trigger if exists trg_99_audit on public.checkins;
 create trigger trg_99_audit after insert or update or delete on public.checkins
   for each row execute function public.audit_zeile();
+drop trigger if exists trg_99_audit on public.material_katalog;
 create trigger trg_99_audit after insert or update or delete on public.material_katalog
   for each row execute function public.audit_zeile();
+drop trigger if exists trg_99_audit on public.material_bestand;
 create trigger trg_99_audit after insert or update or delete on public.material_bestand
   for each row execute function public.audit_zeile();
+drop trigger if exists trg_99_audit on public.material_bewegungen;
 create trigger trg_99_audit after insert or update or delete on public.material_bewegungen
   for each row execute function public.audit_zeile();
+drop trigger if exists trg_99_audit on public.app_config;
 create trigger trg_99_audit after insert or update or delete on public.app_config
   for each row execute function public.audit_zeile();
+drop trigger if exists trg_99_audit on public.role_permissions;
 create trigger trg_99_audit after insert or update or delete on public.role_permissions
   for each row execute function public.audit_zeile();
+drop trigger if exists trg_99_audit on public.plan_spalten_rechte;
 create trigger trg_99_audit after insert or update or delete on public.plan_spalten_rechte
   for each row execute function public.audit_zeile();
 
@@ -839,8 +875,9 @@ create trigger trg_99_audit after insert or update or delete on public.plan_spal
 select public.event_log_partition_anlegen(d::date)
 from generate_series(date '2026-07-01', date '2027-06-01', interval '1 month') as d;
 
-create table public.event_log_default partition of public.event_log default;
+create table if not exists public.event_log_default partition of public.event_log default;
 alter table public.event_log_default enable row level security;
+drop policy if exists event_log_select on public.event_log_default;
 create policy event_log_select on public.event_log_default
   for select to authenticated using ((select public.authorize('verlauf.select')));
 
@@ -889,7 +926,7 @@ end $$;
 -- ---------------------------------------------------------------------------
 -- 1) updated_at générique.
 -- ---------------------------------------------------------------------------
-create function public.setze_updated_at()
+create or replace function public.setze_updated_at()
 returns trigger
 language plpgsql
 as $$
@@ -898,33 +935,45 @@ begin
   return new;
 end $$;
 
+drop trigger if exists trg_90_updated_at on public.mitarbeiter;
 create trigger trg_90_updated_at before update on public.mitarbeiter
   for each row execute function public.setze_updated_at();
+drop trigger if exists trg_90_updated_at on public.baustellen;
 create trigger trg_90_updated_at before update on public.baustellen
   for each row execute function public.setze_updated_at();
+drop trigger if exists trg_90_updated_at on public.ansprechpartner;
 create trigger trg_90_updated_at before update on public.ansprechpartner
   for each row execute function public.setze_updated_at();
+drop trigger if exists trg_90_updated_at on public.schichten;
 create trigger trg_90_updated_at before update on public.schichten
   for each row execute function public.setze_updated_at();
+drop trigger if exists trg_90_updated_at on public.zuweisungen;
 create trigger trg_90_updated_at before update on public.zuweisungen
   for each row execute function public.setze_updated_at();
+drop trigger if exists trg_90_updated_at on public.presence;
 create trigger trg_90_updated_at before update on public.presence
   for each row execute function public.setze_updated_at();
+drop trigger if exists trg_90_updated_at on public.urlaub_konto;
 create trigger trg_90_updated_at before update on public.urlaub_konto
   for each row execute function public.setze_updated_at();
+drop trigger if exists trg_90_updated_at on public.planungs_faelle;
 create trigger trg_90_updated_at before update on public.planungs_faelle
   for each row execute function public.setze_updated_at();
+drop trigger if exists trg_90_updated_at on public.material_katalog;
 create trigger trg_90_updated_at before update on public.material_katalog
   for each row execute function public.setze_updated_at();
+drop trigger if exists trg_90_updated_at on public.material_bestand;
 create trigger trg_90_updated_at before update on public.material_bestand
   for each row execute function public.setze_updated_at();
+drop trigger if exists trg_90_updated_at on public.material_bewegungen;
 create trigger trg_90_updated_at before update on public.material_bewegungen
   for each row execute function public.setze_updated_at();
+drop trigger if exists trg_90_updated_at on public.geo_cache;
 create trigger trg_90_updated_at before update on public.geo_cache
   for each row execute function public.setze_updated_at();
 
 -- app_config : horodatage + auteur automatiques.
-create function public.setze_config_meta()
+create or replace function public.setze_config_meta()
 returns trigger
 language plpgsql
 as $$
@@ -934,6 +983,7 @@ begin
   return new;
 end $$;
 
+drop trigger if exists trg_90_config_meta on public.app_config;
 create trigger trg_90_config_meta before insert or update on public.app_config
   for each row execute function public.setze_config_meta();
 
@@ -944,7 +994,7 @@ create trigger trg_90_config_meta before insert or update on public.app_config
 --    'pausenregeln' : [{ab_h, pause_min}], palier le plus élevé atteint).
 --    Repli = valeurs legacy : ab 5 h → 30, ab 9 h → 45, ab 10 h → 60.
 -- ---------------------------------------------------------------------------
-create function public.netto_minuten(p_von time, p_bis time)
+create or replace function public.netto_minuten(p_von time, p_bis time)
 returns int
 language plpgsql stable
 security definer set search_path = public, pg_temp
@@ -985,7 +1035,7 @@ grant execute on function public.netto_minuten(time, time) to authenticated, ser
 -- ni Ausfall — aligné sur statusWirkung() de src/lib/lohn.js. Les heures d'un
 -- ausfall_bezahlt seront réintroduites côté Lohn par la règle §2.7 (P7, table
 -- arbeitszeiten) : elles n'appartiennent pas à agg_ma_stunden (heures vertes).
-create function public.schicht_zaehlt(p_status public.schicht_status)
+create or replace function public.schicht_zaehlt(p_status public.schicht_status)
 returns boolean
 language sql immutable
 as $$
@@ -997,7 +1047,7 @@ grant execute on function public.schicht_zaehlt(public.schicht_status) to authen
 -- ---------------------------------------------------------------------------
 -- 3) agg_ma_stunden — UPSERT par delta, jamais de refresh complet (§2.9).
 -- ---------------------------------------------------------------------------
-create function public.agg_ma_stunden_delta(
+create or replace function public.agg_ma_stunden_delta(
   p_mitarbeiter uuid,
   p_tag         date,
   p_delta_min   int,
@@ -1021,7 +1071,7 @@ grant execute on function public.agg_ma_stunden_delta(uuid, date, int, int) to s
 -- 4) schichten : version++ sur modification MATÉRIELLE (datum, uhrzeit,
 --    baustelle) — PLAN-V2.md §2.2. BEFORE UPDATE, O(1).
 -- ---------------------------------------------------------------------------
-create function public.schicht_version_erhoehen()
+create or replace function public.schicht_version_erhoehen()
 returns trigger
 language plpgsql
 as $$
@@ -1034,6 +1084,7 @@ begin
   return new;
 end $$;
 
+drop trigger if exists trg_10_version on public.schichten;
 create trigger trg_10_version before update on public.schichten
   for each row execute function public.schicht_version_erhoehen();
 
@@ -1041,7 +1092,7 @@ create trigger trg_10_version before update on public.schichten
 -- qui font entrer/sortir le Schicht du décompte) vers les Zuweisungen.
 -- Le simple UPDATE de aktuelle_schicht_version force la réévaluation de la
 -- règle verte (colonne générée ist_gruen) et du delta d'agrégat (trg_20).
-create function public.schicht_version_sync()
+create or replace function public.schicht_version_sync()
 returns trigger
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -1068,6 +1119,7 @@ begin
   return new;
 end $$;
 
+drop trigger if exists trg_50_version_sync on public.schichten;
 create trigger trg_50_version_sync after update on public.schichten
   for each row execute function public.schicht_version_sync();
 
@@ -1075,7 +1127,7 @@ create trigger trg_50_version_sync after update on public.schichten
 -- 5) zuweisungen : initialisation (version courante du Schicht, deadline de
 --    Bestätigung depuis app_config) — BEFORE INSERT/UPDATE, avant trg_20.
 -- ---------------------------------------------------------------------------
-create function public.zuweisung_basis()
+create or replace function public.zuweisung_basis()
 returns trigger
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -1106,6 +1158,7 @@ begin
   return new;
 end $$;
 
+drop trigger if exists trg_05_basis on public.zuweisungen;
 create trigger trg_05_basis before insert or update on public.zuweisungen
   for each row execute function public.zuweisung_basis();
 
@@ -1116,7 +1169,7 @@ create trigger trg_05_basis before insert or update on public.zuweisungen
 --    mémorisent ce qui a été compté : le retrait utilise toujours ces valeurs
 --    (fiable même si le Schicht a changé de date entre-temps).
 -- ---------------------------------------------------------------------------
-create function public.zuweisung_verbuchung()
+create or replace function public.zuweisung_verbuchung()
 returns trigger
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -1167,6 +1220,7 @@ begin
   return new;
 end $$;
 
+drop trigger if exists trg_20_verbuchung on public.zuweisungen;
 create trigger trg_20_verbuchung before insert or update or delete on public.zuweisungen
   for each row execute function public.zuweisung_verbuchung();
 
@@ -1176,7 +1230,7 @@ create trigger trg_20_verbuchung before insert or update or delete on public.zuw
 --    Les notifications Einsatzplaner/-leiter arrivent avec la table
 --    notifications en P2 — l'événement est déjà journalisé ici.
 -- ---------------------------------------------------------------------------
-create function public.presence_genehmigt_pruefen()
+create or replace function public.presence_genehmigt_pruefen()
 returns trigger
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -1227,6 +1281,7 @@ begin
   return new;
 end $$;
 
+drop trigger if exists trg_60_presence_konflikt on public.presence;
 create trigger trg_60_presence_konflikt after insert or update on public.presence
   for each row execute function public.presence_genehmigt_pruefen();
 
@@ -1238,7 +1293,7 @@ create trigger trg_60_presence_konflikt after insert or update on public.presenc
 --    serveur (service_role / migration, jwt_rolle() null) gardent leurs
 --    valeurs : rejeu d'historique possible.
 -- ---------------------------------------------------------------------------
-create function public.checkin_basis()
+create or replace function public.checkin_basis()
 returns trigger
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -1252,6 +1307,7 @@ begin
   return new;
 end $$;
 
+drop trigger if exists trg_05_basis on public.checkins;
 create trigger trg_05_basis before insert on public.checkins
   for each row execute function public.checkin_basis();
 
@@ -1281,7 +1337,7 @@ create trigger trg_05_basis before insert on public.checkins
 -- ---------------------------------------------------------------------------
 
 -- Le mitarbeiter.id lié au compte connecté (profiles.mitarbeiter_uuid).
-create function public.eigene_mitarbeiter_id()
+create or replace function public.eigene_mitarbeiter_id()
 returns uuid
 language sql stable
 security definer set search_path = public, pg_temp
@@ -1290,7 +1346,7 @@ as $$
 $$;
 
 -- Le MA connecté est-il planifié sur ce Schicht ? (fiche équipe, chat §4.2)
-create function public.ist_im_gleichen_schicht(p_schicht uuid)
+create or replace function public.ist_im_gleichen_schicht(p_schicht uuid)
 returns boolean
 language sql stable
 security definer set search_path = public, pg_temp
@@ -1303,7 +1359,7 @@ as $$
 $$;
 
 -- Le MA connecté a-t-il une Zuweisung sur cette Baustelle ?
-create function public.hat_zuweisung_auf_baustelle(p_baustelle uuid)
+create or replace function public.hat_zuweisung_auf_baustelle(p_baustelle uuid)
 returns boolean
 language sql stable
 security definer set search_path = public, pg_temp
@@ -1318,7 +1374,7 @@ as $$
 $$;
 
 -- Ce Mitarbeiter est-il un collègue d'un de mes Schichten ? (contacts équipe)
-create function public.ist_kollege(p_mitarbeiter uuid)
+create or replace function public.ist_kollege(p_mitarbeiter uuid)
 returns boolean
 language sql stable
 security definer set search_path = public, pg_temp
@@ -1333,7 +1389,7 @@ as $$
 $$;
 
 -- Cette Zuweisung appartient-elle au MA connecté ? (check-in)
-create function public.ist_eigene_zuweisung(p_zuweisung uuid)
+create or replace function public.ist_eigene_zuweisung(p_zuweisung uuid)
 returns boolean
 language sql stable
 security definer set search_path = public, pg_temp
@@ -1361,7 +1417,7 @@ grant execute on function public.ist_eigene_zuweisung(uuid) to authenticated, se
 --    - Colonnes techniques (version, aktuelle_schicht_version, verbucht_*,
 --      created_*, updated_at) : gérées par triggers, exemptées.
 -- ---------------------------------------------------------------------------
-create function public.spalte_erlaubt(p_rolle text, p_spalte text)
+create or replace function public.spalte_erlaubt(p_rolle text, p_spalte text)
 returns boolean
 language sql stable
 security definer set search_path = public, pg_temp
@@ -1377,7 +1433,7 @@ $$;
 grant execute on function public.spalte_erlaubt(text, text) to authenticated, service_role;
 
 -- Lève une exception si la colonne a changé sans droit d'écriture.
-create function public.spalte_pruefen(p_rolle text, p_spalte text, p_geaendert boolean)
+create or replace function public.spalte_pruefen(p_rolle text, p_spalte text, p_geaendert boolean)
 returns void
 language plpgsql stable
 security definer set search_path = public, pg_temp
@@ -1391,7 +1447,7 @@ end $$;
 
 grant execute on function public.spalte_pruefen(text, text, boolean) to authenticated, service_role;
 
-create function public.pruefe_spalten_rechte()
+create or replace function public.pruefe_spalten_rechte()
 returns trigger
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -1476,10 +1532,13 @@ begin
   return new;
 end $$;
 
+drop trigger if exists trg_00_spalten_check on public.schichten;
 create trigger trg_00_spalten_check before update on public.schichten
   for each row execute function public.pruefe_spalten_rechte();
+drop trigger if exists trg_00_spalten_check on public.zuweisungen;
 create trigger trg_00_spalten_check before update on public.zuweisungen
   for each row execute function public.pruefe_spalten_rechte();
+drop trigger if exists trg_00_spalten_check on public.material_bewegungen;
 create trigger trg_00_spalten_check before update on public.material_bewegungen
   for each row execute function public.pruefe_spalten_rechte();
 
@@ -1513,8 +1572,10 @@ alter table public.event_idempotenz    enable row level security;
 
 -- app_config : lisible par tout compte connecté (l'app en a besoin au
 -- démarrage : deadline, Pausenregeln, consommation Bus…) ; écriture Admin/GF.
+drop policy if exists app_config_select on public.app_config;
 create policy app_config_select on public.app_config
   for select to authenticated using (true);
+drop policy if exists app_config_schreiben on public.app_config;
 create policy app_config_schreiben on public.app_config
   for all to authenticated
   using ((select public.authorize('config.write')))
@@ -1522,15 +1583,19 @@ create policy app_config_schreiben on public.app_config
 
 -- Matrices de droits : lisibles par tous (le client affiche ses capacités),
 -- modifiables par Admin/GF/Teamleiter (§3.2.3) — modifs journalisées (audit).
+drop policy if exists role_permissions_select on public.role_permissions;
 create policy role_permissions_select on public.role_permissions
   for select to authenticated using (true);
+drop policy if exists role_permissions_schreiben on public.role_permissions;
 create policy role_permissions_schreiben on public.role_permissions
   for all to authenticated
   using ((select public.authorize('rechte.write')))
   with check ((select public.authorize('rechte.write')));
 
+drop policy if exists plan_spalten_rechte_select on public.plan_spalten_rechte;
 create policy plan_spalten_rechte_select on public.plan_spalten_rechte
   for select to authenticated using (true);
+drop policy if exists plan_spalten_rechte_schreiben on public.plan_spalten_rechte;
 create policy plan_spalten_rechte_schreiben on public.plan_spalten_rechte
   for all to authenticated
   using ((select public.authorize('rechte.write')))
@@ -1543,12 +1608,14 @@ create policy plan_spalten_rechte_schreiben on public.plan_spalten_rechte
 -- équipe. NOTE §3.3 : la restriction de zuverlaessigkeit aux seuls profils
 -- Dispo/direction (colonne par colonne) se fera par les vues stats/mitarbeiter
 -- de P5 — la colonne reste vide (null) jusqu'à P5.
+drop policy if exists mitarbeiter_select on public.mitarbeiter;
 create policy mitarbeiter_select on public.mitarbeiter
   for select to authenticated
   using (
     (select public.authorize('mitarbeiter.select'))
     or id = (select public.eigene_mitarbeiter_id())
   );
+drop policy if exists mitarbeiter_schreiben on public.mitarbeiter;
 create policy mitarbeiter_schreiben on public.mitarbeiter
   for all to authenticated
   using ((select public.authorize('mitarbeiter.write')))
@@ -1556,6 +1623,7 @@ create policy mitarbeiter_schreiben on public.mitarbeiter
 -- Fiches minimales à la volée (double-écriture du repository planung, §6) :
 -- les rôles qui construisent le planning créent des fiches quelle='migration'
 -- marquées 'review' (écran de fusion des doublons en P5) — rien d'autre.
+drop policy if exists mitarbeiter_migration_insert on public.mitarbeiter;
 create policy mitarbeiter_migration_insert on public.mitarbeiter
   for insert to authenticated
   with check (
@@ -1570,7 +1638,7 @@ create policy mitarbeiter_migration_insert on public.mitarbeiter
 -- (owner = postgres, la RLS de mitarbeiter ne s'applique pas au propriétaire) :
 -- le filtre WHERE est la sécurité, security_barrier empêche les fuites par
 -- pushdown de fonctions.
-create view public.team_kontakte
+create or replace view public.team_kontakte
 with (security_barrier = true) as
 select m.id, m.name, m.tel, m.email, m.funktionen, m.aktiv
 from public.mitarbeiter m
@@ -1583,23 +1651,27 @@ where m.deleted_at is null
 grant select on public.team_kontakte to authenticated;
 
 -- baustellen / ansprechpartner : lecture Dispo (plan.select) + MA planifié dessus.
+drop policy if exists baustellen_select on public.baustellen;
 create policy baustellen_select on public.baustellen
   for select to authenticated
   using (
     (select public.authorize('plan.select'))
     or public.hat_zuweisung_auf_baustelle(id)
   );
+drop policy if exists baustellen_schreiben on public.baustellen;
 create policy baustellen_schreiben on public.baustellen
   for all to authenticated
   using ((select public.authorize('baustellen.write')))
   with check ((select public.authorize('baustellen.write')));
 
+drop policy if exists ansprechpartner_select on public.ansprechpartner;
 create policy ansprechpartner_select on public.ansprechpartner
   for select to authenticated
   using (
     (select public.authorize('plan.select'))
     or public.hat_zuweisung_auf_baustelle(baustelle_id)
   );
+drop policy if exists ansprechpartner_schreiben on public.ansprechpartner;
 create policy ansprechpartner_schreiben on public.ansprechpartner
   for all to authenticated
   using ((select public.authorize('baustellen.write')))
@@ -1607,19 +1679,23 @@ create policy ansprechpartner_schreiben on public.ansprechpartner
 
 -- schichten : lecture Dispo + MA planifié dessus ; création/suppression
 -- plan.anlegen ; modification plan.write (raffinée par trg_00_spalten_check).
+drop policy if exists schichten_select on public.schichten;
 create policy schichten_select on public.schichten
   for select to authenticated
   using (
     (select public.authorize('plan.select'))
     or public.ist_im_gleichen_schicht(id)
   );
+drop policy if exists schichten_insert on public.schichten;
 create policy schichten_insert on public.schichten
   for insert to authenticated
   with check ((select public.authorize('plan.anlegen')));
+drop policy if exists schichten_update on public.schichten;
 create policy schichten_update on public.schichten
   for update to authenticated
   using ((select public.authorize('plan.write')))
   with check ((select public.authorize('plan.write')));
+drop policy if exists schichten_delete on public.schichten;
 create policy schichten_delete on public.schichten
   for delete to authenticated
   using ((select public.authorize('plan.anlegen')));
@@ -1628,6 +1704,7 @@ create policy schichten_delete on public.schichten
 -- Écriture : plan.write, OU le MA sur SA propre ligne (le trigger de colonnes
 -- le limite à la famille « status » : bestätigen / ablehnen — P2 ajoutera les
 -- RPC woche_bestaetigen / schicht_ablehnen par-dessus).
+drop policy if exists zuweisungen_select on public.zuweisungen;
 create policy zuweisungen_select on public.zuweisungen
   for select to authenticated
   using (
@@ -1635,9 +1712,11 @@ create policy zuweisungen_select on public.zuweisungen
     or mitarbeiter_id = (select public.eigene_mitarbeiter_id())
     or public.ist_im_gleichen_schicht(schicht_id)
   );
+drop policy if exists zuweisungen_insert on public.zuweisungen;
 create policy zuweisungen_insert on public.zuweisungen
   for insert to authenticated
   with check ((select public.authorize('plan.anlegen')));
+drop policy if exists zuweisungen_update on public.zuweisungen;
 create policy zuweisungen_update on public.zuweisungen
   for update to authenticated
   using (
@@ -1648,24 +1727,28 @@ create policy zuweisungen_update on public.zuweisungen
     (select public.authorize('plan.write'))
     or mitarbeiter_id = (select public.eigene_mitarbeiter_id())
   );
+drop policy if exists zuweisungen_delete on public.zuweisungen;
 create policy zuweisungen_delete on public.zuweisungen
   for delete to authenticated
   using ((select public.authorize('plan.anlegen')));
 
 -- presence : le MA voit et crée les siennes (statut beantragt), et ne modifie/
 -- supprime que tant que c'est beantragt ; la Verwaltung & co gèrent tout.
+drop policy if exists presence_select on public.presence;
 create policy presence_select on public.presence
   for select to authenticated
   using (
     (select public.authorize('presence.select'))
     or mitarbeiter_id = (select public.eigene_mitarbeiter_id())
   );
+drop policy if exists presence_insert on public.presence;
 create policy presence_insert on public.presence
   for insert to authenticated
   with check (
     (select public.authorize('presence.write'))
     or (mitarbeiter_id = (select public.eigene_mitarbeiter_id()) and status = 'beantragt')
   );
+drop policy if exists presence_update on public.presence;
 create policy presence_update on public.presence
   for update to authenticated
   using (
@@ -1676,6 +1759,7 @@ create policy presence_update on public.presence
     (select public.authorize('presence.write'))
     or (mitarbeiter_id = (select public.eigene_mitarbeiter_id()) and status = 'beantragt')
   );
+drop policy if exists presence_delete on public.presence;
 create policy presence_delete on public.presence
   for delete to authenticated
   using (
@@ -1684,33 +1768,39 @@ create policy presence_delete on public.presence
   );
 
 -- urlaub_konto : géré par la Verwaltung, affiché au MA (§23).
+drop policy if exists urlaub_konto_select on public.urlaub_konto;
 create policy urlaub_konto_select on public.urlaub_konto
   for select to authenticated
   using (
     (select public.authorize('urlaub.select'))
     or mitarbeiter_id = (select public.eigene_mitarbeiter_id())
   );
+drop policy if exists urlaub_konto_schreiben on public.urlaub_konto;
 create policy urlaub_konto_schreiben on public.urlaub_konto
   for all to authenticated
   using ((select public.authorize('urlaub.write')))
   with check ((select public.authorize('urlaub.write')));
 
 -- planungs_faelle : visibles Einsatzleiter + Admin/GF/Teamleiter (§2.2).
+drop policy if exists planungs_faelle_select on public.planungs_faelle;
 create policy planungs_faelle_select on public.planungs_faelle
   for select to authenticated
   using ((select public.authorize('planungsfaelle.select')));
+drop policy if exists planungs_faelle_schreiben on public.planungs_faelle;
 create policy planungs_faelle_schreiben on public.planungs_faelle
   for all to authenticated
   using ((select public.authorize('planungsfaelle.schreiben')))
   with check ((select public.authorize('planungsfaelle.schreiben')));
 
 -- checkins : le MA pointe sur SA Zuweisung ; lecture Dispo + soi-même.
+drop policy if exists checkins_select on public.checkins;
 create policy checkins_select on public.checkins
   for select to authenticated
   using (
     (select public.authorize('plan.select'))
     or public.ist_eigene_zuweisung(zuweisung_id)
   );
+drop policy if exists checkins_insert on public.checkins;
 create policy checkins_insert on public.checkins
   for insert to authenticated
   with check (public.ist_eigene_zuweisung(zuweisung_id));
@@ -1719,8 +1809,10 @@ create policy checkins_insert on public.checkins
 -- katalog/bestand : Materialwirtschaft ; bewegungen : l'Einsatzleiter planifie
 -- (material.planen), la Materialwirtschaft met à jour statuts/localisation
 -- (material.status — colonnes verrouillées par trg_00_spalten_check).
+drop policy if exists material_katalog_select on public.material_katalog;
 create policy material_katalog_select on public.material_katalog
   for select to authenticated using ((select public.authorize('material.select')));
+drop policy if exists material_katalog_schreiben on public.material_katalog;
 create policy material_katalog_schreiben on public.material_katalog
   for all to authenticated
   using ((select public.authorize('material.katalog.write')))
@@ -1729,22 +1821,28 @@ create policy material_katalog_schreiben on public.material_katalog
 -- volée quand un nom de matériel du plan v1 n'existe pas encore (double-
 -- écriture §6) ; la gestion du catalogue (min_bestand, einheit, désactivation)
 -- reste à la Materialwirtschaft.
+drop policy if exists material_katalog_planen_insert on public.material_katalog;
 create policy material_katalog_planen_insert on public.material_katalog
   for insert to authenticated
   with check ((select public.authorize('material.planen')));
 
+drop policy if exists material_bestand_select on public.material_bestand;
 create policy material_bestand_select on public.material_bestand
   for select to authenticated using ((select public.authorize('material.select')));
+drop policy if exists material_bestand_schreiben on public.material_bestand;
 create policy material_bestand_schreiben on public.material_bestand
   for all to authenticated
   using ((select public.authorize('material.katalog.write')))
   with check ((select public.authorize('material.katalog.write')));
 
+drop policy if exists material_bewegungen_select on public.material_bewegungen;
 create policy material_bewegungen_select on public.material_bewegungen
   for select to authenticated using ((select public.authorize('material.select')));
+drop policy if exists material_bewegungen_insert on public.material_bewegungen;
 create policy material_bewegungen_insert on public.material_bewegungen
   for insert to authenticated
   with check ((select public.authorize('material.planen')));
+drop policy if exists material_bewegungen_update on public.material_bewegungen;
 create policy material_bewegungen_update on public.material_bewegungen
   for update to authenticated
   using (
@@ -1755,12 +1853,14 @@ create policy material_bewegungen_update on public.material_bewegungen
     (select public.authorize('material.planen'))
     or (select public.authorize('material.status'))
   );
+drop policy if exists material_bewegungen_delete on public.material_bewegungen;
 create policy material_bewegungen_delete on public.material_bewegungen
   for delete to authenticated
   using ((select public.authorize('material.planen')));
 
 -- event_log (parent) : lecture Verlauf global (Admin/GF/Teamleiter, §2.9).
 -- Écriture : uniquement via log_event (security definer) — aucune policy.
+drop policy if exists event_log_select on public.event_log;
 create policy event_log_select on public.event_log
   for select to authenticated
   using ((select public.authorize('verlauf.select')));
@@ -1819,23 +1919,29 @@ grant all on all tables in schema public to service_role;
 -- ---------------------------------------------------------------------------
 -- 1) Enums.
 -- ---------------------------------------------------------------------------
+do $$ begin
 create type public.notification_prioritaet as enum (
   'info',      -- section « Infos » de la cloche
   'wichtig',   -- section « Zu erledigen »
   'kritisch'   -- accusé bestaetigt_am OBLIGATOIRE (§5)
 );
+exception when duplicate_object then null; end $$;
 
+do $$ begin
 create type public.erinnerung_typ as enum (
   'bestaetigung',    -- Schicht-Bestätigung en retard (deadline app_config)
   'tankbeleg',       -- Beleg manquant après transaction (P3)
   'dokument_ablauf', -- document J-30/J-7 (P5)
   'ln_korrektur'     -- LN rejeté à corriger (P4)
 );
+exception when duplicate_object then null; end $$;
 
+do $$ begin
 create type public.whatsapp_antwort as enum (
   'bestaetigt',
   'abgelehnt'
 );
+exception when duplicate_object then null; end $$;
 
 -- ---------------------------------------------------------------------------
 -- 2) notifications (§2.8). empfaenger = un PROFIL (compte connecté).
@@ -1843,7 +1949,7 @@ create type public.whatsapp_antwort as enum (
 --    policy INSERT client. push_gesendet_am : posé par l'Edge Function
 --    push-dispatch (service_role) après le fan-out Web Push.
 -- ---------------------------------------------------------------------------
-create table public.notifications (
+create table if not exists public.notifications (
   id               uuid primary key default gen_random_uuid(),
   empfaenger_id    uuid not null references public.profiles (id) on delete cascade,
   typ              text not null,              -- 'schicht_zuweisung', 'zuweisung_status', 'schicht_storniert', 'erinnerung_…', 'eskalation_…'
@@ -1857,9 +1963,9 @@ create table public.notifications (
   push_gesendet_am timestamptz,
   created_at       timestamptz not null default now()
 );
-create index notifications_empfaenger_idx on public.notifications (empfaenger_id, created_at desc);
-create index notifications_ungelesen_idx on public.notifications (empfaenger_id) where gelesen_am is null;
-create index notifications_ref_idx on public.notifications (ref_tabelle, ref_id);
+create index if not exists notifications_empfaenger_idx on public.notifications (empfaenger_id, created_at desc);
+create index if not exists notifications_ungelesen_idx on public.notifications (empfaenger_id) where gelesen_am is null;
+create index if not exists notifications_ref_idx on public.notifications (ref_tabelle, ref_id);
 comment on table public.notifications is
   'Cloche unifiée (§5) : « Zu erledigen » (wichtig/kritisch) + « Infos ». Créées par triggers/RPC ; le client ne pose que gelesen_am/bestaetigt_am.';
 
@@ -1867,7 +1973,7 @@ comment on table public.notifications is
 -- 3) push_subscriptions (§2.8) — endpoints Web Push VAPID. La purge des
 --    endpoints 410 est faite par l'Edge Function push-dispatch (service_role).
 -- ---------------------------------------------------------------------------
-create table public.push_subscriptions (
+create table if not exists public.push_subscriptions (
   id         uuid primary key default gen_random_uuid(),
   profile_id uuid not null references public.profiles (id) on delete cascade,
   endpoint   text not null unique,
@@ -1875,7 +1981,7 @@ create table public.push_subscriptions (
   user_agent text,
   created_at timestamptz not null default now()
 );
-create index push_subscriptions_profile_idx on public.push_subscriptions (profile_id);
+create index if not exists push_subscriptions_profile_idx on public.push_subscriptions (profile_id);
 
 -- ---------------------------------------------------------------------------
 -- 4) erinnerungen (§2.8, §5) — relances escaladantes.
@@ -1885,7 +1991,7 @@ create index push_subscriptions_profile_idx on public.push_subscriptions (profil
 --    empfaenger_id nullable : un Mitarbeiter sans compte n'a pas de profil,
 --    l'escalade Einsatzplaner/Teamleiter reste assurée.
 -- ---------------------------------------------------------------------------
-create table public.erinnerungen (
+create table if not exists public.erinnerungen (
   id              uuid primary key default gen_random_uuid(),
   typ             public.erinnerung_typ not null,
   ref_tabelle     text,
@@ -1898,8 +2004,8 @@ create table public.erinnerungen (
   created_at      timestamptz not null default now(),
   updated_at      timestamptz not null default now()
 );
-create index erinnerungen_faellig_idx on public.erinnerungen (naechste_am) where aktiv;
-create index erinnerungen_ref_idx on public.erinnerungen (ref_tabelle, ref_id);
+create index if not exists erinnerungen_faellig_idx on public.erinnerungen (naechste_am) where aktiv;
+create index if not exists erinnerungen_ref_idx on public.erinnerungen (ref_tabelle, ref_id);
 comment on table public.erinnerungen is
   'Relances escaladantes (§5) : scan par erinnerungen_verarbeiten() — pg_cron toutes les 5 min au staging, appel manuel/front en attendant.';
 
@@ -1909,7 +2015,7 @@ comment on table public.erinnerungen is
 --    appliqué à la Zuweisung (l'horodatage le plus récent fait foi).
 --    Écriture exclusivement via les RPC (aucune policy INSERT/UPDATE client).
 -- ---------------------------------------------------------------------------
-create table public.whatsapp_rueckmeldungen (
+create table if not exists public.whatsapp_rueckmeldungen (
   id            uuid primary key default gen_random_uuid(),
   zuweisung_id  uuid not null references public.zuweisungen (id) on delete cascade,
   antwort       public.whatsapp_antwort not null,
@@ -1922,18 +2028,21 @@ create table public.whatsapp_rueckmeldungen (
   created_at    timestamptz not null default now(),
   updated_at    timestamptz not null default now()
 );
-create index whatsapp_rueckmeldungen_zuweisung_idx on public.whatsapp_rueckmeldungen (zuweisung_id);
-create index whatsapp_rueckmeldungen_offen_idx on public.whatsapp_rueckmeldungen (created_at) where validiert_am is null;
+create index if not exists whatsapp_rueckmeldungen_zuweisung_idx on public.whatsapp_rueckmeldungen (zuweisung_id);
+create index if not exists whatsapp_rueckmeldungen_offen_idx on public.whatsapp_rueckmeldungen (created_at) where validiert_am is null;
 
 -- ---------------------------------------------------------------------------
 -- 6) Triggers techniques : updated_at + audit (traçabilité du flux WhatsApp).
 --    Pas d'audit sur notifications/erinnerungen : ce sont des DÉRIVÉES de
 --    l'event_log, les auditer doublerait le volume sans information nouvelle.
 -- ---------------------------------------------------------------------------
+drop trigger if exists trg_90_updated_at on public.erinnerungen;
 create trigger trg_90_updated_at before update on public.erinnerungen
   for each row execute function public.setze_updated_at();
+drop trigger if exists trg_90_updated_at on public.whatsapp_rueckmeldungen;
 create trigger trg_90_updated_at before update on public.whatsapp_rueckmeldungen
   for each row execute function public.setze_updated_at();
+drop trigger if exists trg_99_audit on public.whatsapp_rueckmeldungen;
 create trigger trg_99_audit after insert or update or delete on public.whatsapp_rueckmeldungen
   for each row execute function public.audit_zeile();
 
@@ -1941,7 +2050,7 @@ create trigger trg_99_audit after insert or update or delete on public.whatsapp_
 -- 7) Helpers de notification — appelés par les triggers et RPC uniquement
 --    (EXECUTE révoqué aux clients : un utilisateur ne forge pas de notification).
 -- ---------------------------------------------------------------------------
-create function public.benachrichtige_profil(
+create or replace function public.benachrichtige_profil(
   p_empfaenger  uuid,
   p_typ         text,
   p_prioritaet  public.notification_prioritaet,
@@ -1963,7 +2072,7 @@ begin
 end $$;
 
 -- Tous les comptes actifs liés à un Mitarbeiter (0..n profils).
-create function public.benachrichtige_mitarbeiter(
+create or replace function public.benachrichtige_mitarbeiter(
   p_mitarbeiter uuid,
   p_typ         text,
   p_prioritaet  public.notification_prioritaet,
@@ -1990,7 +2099,7 @@ begin
 end $$;
 
 -- Tous les comptes actifs d'un rôle (Einsatzleiter, Einsatzplaner, Teamleiter…).
-create function public.benachrichtige_rolle(
+create or replace function public.benachrichtige_rolle(
   p_rolle       public.rolle,
   p_typ         text,
   p_prioritaet  public.notification_prioritaet,
@@ -2028,7 +2137,7 @@ grant execute on function public.benachrichtige_rolle(public.rolle, text, public
 --    gelesen_am et bestaetigt_am — tout le reste est figé (le serveur,
 --    jwt_rolle() null, pose push_gesendet_am librement).
 -- ---------------------------------------------------------------------------
-create function public.notification_update_schutz()
+create or replace function public.notification_update_schutz()
 returns trigger
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -2053,6 +2162,7 @@ begin
   return new;
 end $$;
 
+drop trigger if exists trg_00_schutz on public.notifications;
 create trigger trg_00_schutz before update on public.notifications
   for each row execute function public.notification_update_schutz();
 
@@ -2066,15 +2176,18 @@ alter table public.whatsapp_rueckmeldungen enable row level security;
 
 -- notifications : l'empfänger seul lit et met à jour (gelesen/bestaetigt —
 -- restreint par trg_00_schutz). Aucune policy INSERT/DELETE client.
+drop policy if exists notifications_select on public.notifications;
 create policy notifications_select on public.notifications
   for select to authenticated
   using (empfaenger_id = (select auth.uid()));
+drop policy if exists notifications_update on public.notifications;
 create policy notifications_update on public.notifications
   for update to authenticated
   using (empfaenger_id = (select auth.uid()))
   with check (empfaenger_id = (select auth.uid()));
 
 -- push_subscriptions : le propriétaire gère les siennes, rien d'autre.
+drop policy if exists push_subscriptions_eigene on public.push_subscriptions;
 create policy push_subscriptions_eigene on public.push_subscriptions
   for all to authenticated
   using (profile_id = (select auth.uid()))
@@ -2082,11 +2195,13 @@ create policy push_subscriptions_eigene on public.push_subscriptions
 
 -- erinnerungen : lecture Dispo (vue « qui n'a pas répondu » de l'Einsatzplaner).
 -- Écriture : triggers/RPC/scan uniquement (security definer).
+drop policy if exists erinnerungen_select on public.erinnerungen;
 create policy erinnerungen_select on public.erinnerungen
   for select to authenticated
   using ((select public.authorize('erinnerungen.select')));
 
 -- whatsapp_rueckmeldungen : lecture Dispo ; écriture via RPC uniquement.
+drop policy if exists whatsapp_rueckmeldungen_select on public.whatsapp_rueckmeldungen;
 create policy whatsapp_rueckmeldungen_select on public.whatsapp_rueckmeldungen
   for select to authenticated
   using ((select public.authorize('whatsapp.select')));
@@ -2222,7 +2337,7 @@ end $$;
 --    précisément le rôle de la RPC de les poser correctement).
 --    bestaetigt → bestaetigte_version = version COURANTE du Schicht.
 -- ---------------------------------------------------------------------------
-create function public.zuweisung_antwort_anwenden(
+create or replace function public.zuweisung_antwort_anwenden(
   p_zuweisung     uuid,
   p_status        public.zuweisung_status,
   p_grund         text,
@@ -2273,7 +2388,7 @@ grant execute on function public.zuweisung_antwort_anwenden(uuid, public.zuweisu
 --    ablehnen / pendeln) : contrôle de propriété, gate d'idempotence,
 --    application, retour jsonb.
 -- ---------------------------------------------------------------------------
-create function public.rpc_schicht_antwort(
+create or replace function public.rpc_schicht_antwort(
   p_zuweisung  uuid,
   p_status     public.zuweisung_status,
   p_grund      text,
@@ -2335,7 +2450,7 @@ revoke execute on function public.rpc_schicht_antwort(uuid, public.zuweisung_sta
 grant execute on function public.rpc_schicht_antwort(uuid, public.zuweisung_status, text, text, text) to service_role;
 
 -- Les trois RPC publiques du Mitarbeiter.
-create function public.schicht_bestaetigen(p_zuweisung_id uuid, p_request_id text default null)
+create or replace function public.schicht_bestaetigen(p_zuweisung_id uuid, p_request_id text default null)
 returns jsonb
 language sql
 security definer set search_path = public, pg_temp
@@ -2343,7 +2458,7 @@ as $$
   select public.rpc_schicht_antwort(p_zuweisung_id, 'bestaetigt', null, p_request_id, 'schicht_bestaetigen')
 $$;
 
-create function public.schicht_ablehnen(p_zuweisung_id uuid, p_grund text default null, p_request_id text default null)
+create or replace function public.schicht_ablehnen(p_zuweisung_id uuid, p_grund text default null, p_request_id text default null)
 returns jsonb
 language sql
 security definer set search_path = public, pg_temp
@@ -2351,7 +2466,7 @@ as $$
   select public.rpc_schicht_antwort(p_zuweisung_id, 'abgelehnt', p_grund, p_request_id, 'schicht_ablehnen')
 $$;
 
-create function public.schicht_pendeln(p_zuweisung_id uuid, p_request_id text default null)
+create or replace function public.schicht_pendeln(p_zuweisung_id uuid, p_request_id text default null)
 returns jsonb
 language sql
 security definer set search_path = public, pg_temp
@@ -2370,7 +2485,7 @@ grant execute on function public.schicht_pendeln(uuid, text) to authenticated, s
 --    version courante de SON Schicht ; les abgelehnt ne sont pas touchées ;
 --    les Schichten storniert/Ausfall sont ignorés. Retourne le détail.
 -- ---------------------------------------------------------------------------
-create function public.woche_bestaetigen(p_jahr int, p_kw int, p_request_id text default null)
+create or replace function public.woche_bestaetigen(p_jahr int, p_kw int, p_request_id text default null)
 returns jsonb
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -2447,7 +2562,7 @@ grant execute on function public.woche_bestaetigen(int, int, text) to authentica
 --    consigne la réponse reçue sur WhatsApp. RIEN n'est appliqué à la
 --    Zuweisung avant validation (§19 : l'Einsatzleiter prüft et valide).
 -- ---------------------------------------------------------------------------
-create function public.whatsapp_rueckmeldung_erfassen(
+create or replace function public.whatsapp_rueckmeldung_erfassen(
   p_zuweisung_id uuid,
   p_antwort      public.whatsapp_antwort,
   p_zeitpunkt    timestamptz default now(),
@@ -2500,7 +2615,7 @@ grant execute on function public.whatsapp_rueckmeldung_erfassen(uuid, public.wha
 --    message WhatsApp (l'horodatage le plus récent fait foi) — dans ce cas
 --    la Rückmeldung est marquée validée mais non appliquée.
 -- ---------------------------------------------------------------------------
-create function public.whatsapp_rueckmeldung_validieren(
+create or replace function public.whatsapp_rueckmeldung_validieren(
   p_id         uuid,
   p_akzeptiert boolean,
   p_request_id text default null
@@ -2605,7 +2720,7 @@ grant execute on function public.whatsapp_rueckmeldung_validieren(uuid, boolean,
 -- ---------------------------------------------------------------------------
 -- 1) Erinnerung de Bestätigung : upsert (une seule ligne par Zuweisung).
 -- ---------------------------------------------------------------------------
-create function public.bestaetigung_erinnerung_setzen(
+create or replace function public.bestaetigung_erinnerung_setzen(
   p_zuweisung   uuid,
   p_mitarbeiter uuid,
   p_naechste    timestamptz
@@ -2644,7 +2759,7 @@ grant execute on function public.bestaetigung_erinnerung_setzen(uuid, uuid, time
 --    (app_config deadline_bestaetigung_h) — sauf pour un refus déjà acté.
 --    trg_06 : après trg_00 (contrôle colonnes) et trg_05 (basis).
 -- ---------------------------------------------------------------------------
-create function public.zuweisung_deadline_reset()
+create or replace function public.zuweisung_deadline_reset()
 returns trigger
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -2661,6 +2776,7 @@ begin
   return new;
 end $$;
 
+drop trigger if exists trg_06_deadline_reset on public.zuweisungen;
 create trigger trg_06_deadline_reset before update on public.zuweisungen
   for each row execute function public.zuweisung_deadline_reset();
 
@@ -2668,7 +2784,7 @@ create trigger trg_06_deadline_reset before update on public.zuweisungen
 -- 3) AFTER INSERT/UPDATE/DELETE zuweisungen : notifications + erinnerungen.
 --    trg_70 : après les triggers métier (05/20), avant l'audit (99).
 -- ---------------------------------------------------------------------------
-create function public.zuweisung_benachrichtigen()
+create or replace function public.zuweisung_benachrichtigen()
 returns trigger
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -2761,6 +2877,7 @@ begin
   return new;
 end $$;
 
+drop trigger if exists trg_70_benachrichtigung on public.zuweisungen;
 create trigger trg_70_benachrichtigung after insert or update or delete on public.zuweisungen
   for each row execute function public.zuweisung_benachrichtigen();
 
@@ -2770,7 +2887,7 @@ create trigger trg_70_benachrichtigung after insert or update or delete on publi
 --    cahier : le message dit SIMPLEMENT que la Baustelle est stornierte ;
 --    la règle Lohn de l'ausfall_bezahlt arrive en P7) + relances coupées.
 -- ---------------------------------------------------------------------------
-create function public.schicht_storno_benachrichtigen()
+create or replace function public.schicht_storno_benachrichtigen()
 returns trigger
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -2798,6 +2915,7 @@ begin
   return new;
 end $$;
 
+drop trigger if exists trg_70_storno_benachrichtigung on public.schichten;
 create trigger trg_70_storno_benachrichtigung after update on public.schichten
   for each row execute function public.schicht_storno_benachrichtigen();
 
@@ -2805,7 +2923,7 @@ create trigger trg_70_storno_benachrichtigung after update on public.schichten
 -- 5) AFTER INSERT whatsapp_rueckmeldungen : file de validation de
 --    l'Einsatzleiter (§5 : « Retour WhatsApp saisi → Einsatzleiter »).
 -- ---------------------------------------------------------------------------
-create function public.whatsapp_eingang_benachrichtigen()
+create or replace function public.whatsapp_eingang_benachrichtigen()
 returns trigger
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -2830,6 +2948,7 @@ begin
   return new;
 end $$;
 
+drop trigger if exists trg_70_eingang on public.whatsapp_rueckmeldungen;
 create trigger trg_70_eingang after insert on public.whatsapp_rueckmeldungen
   for each row execute function public.whatsapp_eingang_benachrichtigen();
 
@@ -2840,7 +2959,7 @@ create trigger trg_70_eingang after insert on public.whatsapp_rueckmeldungen
 --    Échue stufe 2 → escalade eskalation_rolle (kritisch), stufe 3, aktiv=false.
 --    Appelée par pg_cron toutes les 5 min au staging, manuellement/front d'ici là.
 -- ---------------------------------------------------------------------------
-create function public.erinnerungen_verarbeiten()
+create or replace function public.erinnerungen_verarbeiten()
 returns int
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -2935,7 +3054,7 @@ end $$;
 --    null) gardent leur created_by (rejeu d'historique).
 --    trg_04 : avant trg_05_basis.
 -- ---------------------------------------------------------------------------
-create function public.erzwinge_created_by()
+create or replace function public.erzwinge_created_by()
 returns trigger
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -2947,10 +3066,13 @@ begin
   return new;
 end $$;
 
+drop trigger if exists trg_04_created_by on public.schichten;
 create trigger trg_04_created_by before insert on public.schichten
   for each row execute function public.erzwinge_created_by();
+drop trigger if exists trg_04_created_by on public.zuweisungen;
 create trigger trg_04_created_by before insert on public.zuweisungen
   for each row execute function public.erzwinge_created_by();
+drop trigger if exists trg_04_created_by on public.material_bewegungen;
 create trigger trg_04_created_by before insert on public.material_bewegungen
   for each row execute function public.erzwinge_created_by();
 
@@ -2983,6 +3105,7 @@ create trigger trg_04_created_by before insert on public.material_bewegungen
 -- ---------------------------------------------------------------------------
 -- 1) Enums.
 -- ---------------------------------------------------------------------------
+do $$ begin
 create type public.datei_status as enum (
   'neu',
   'in_bearbeitung',
@@ -2990,16 +3113,22 @@ create type public.datei_status as enum (
   'archiviert',
   'geloescht'
 );
+exception when duplicate_object then null; end $$;
 
+do $$ begin
 create type public.fahrzeug_typ as enum ('auto', 'bus');
+exception when duplicate_object then null; end $$;
 
+do $$ begin
 create type public.fahrzeug_status as enum (
   'verfuegbar',
   'unterwegs',
   'werkstatt',
   'stillgelegt'
 );
+exception when duplicate_object then null; end $$;
 
+do $$ begin
 create type public.fahrzeug_ereignis_typ as enum (
   'panne',
   'unfall',
@@ -3007,7 +3136,9 @@ create type public.fahrzeug_ereignis_typ as enum (
   'tuev',
   'sonstiges'
 );
+exception when duplicate_object then null; end $$;
 
+do $$ begin
 create type public.fahrzeug_kosten_typ as enum (
   'kfz_steuer',
   'versicherung',
@@ -3015,13 +3146,14 @@ create type public.fahrzeug_kosten_typ as enum (
   'reparatur',
   'sonstiges'
 );
+exception when duplicate_object then null; end $$;
 
 -- ---------------------------------------------------------------------------
 -- 2) dateien (§2.9) — le path est IMMUABLE, l'archivage ne déplace jamais le
 --    fichier : seul le statut change. Les policies Storage s'appuieront sur
 --    une jointure dateien (P3 front / staging), pas sur le préfixe du path.
 -- ---------------------------------------------------------------------------
-create table public.dateien (
+create table if not exists public.dateien (
   id            uuid primary key default gen_random_uuid(),
   bucket        text not null default 'dateien',
   pfad          text not null,
@@ -3036,12 +3168,12 @@ create table public.dateien (
   created_by    uuid references public.profiles (id),
   unique (bucket, pfad)
 );
-create index dateien_ref_idx on public.dateien (ref_tabelle, ref_id);
+create index if not exists dateien_ref_idx on public.dateien (ref_tabelle, ref_id);
 comment on table public.dateien is
   'Registre des fichiers Storage (§2.9). Path immuable, cycle de vie via status ; purge cron des geloescht > 30 j au staging.';
 
 -- Un client JWT ne signe pas au nom d'un autre et ne choisit pas le statut.
-create function public.datei_basis()
+create or replace function public.datei_basis()
 returns trigger
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -3054,19 +3186,22 @@ begin
   return new;
 end $$;
 
+drop trigger if exists trg_04_basis on public.dateien;
 create trigger trg_04_basis before insert on public.dateien
   for each row execute function public.datei_basis();
 
 -- FK laissée ouverte en P1 : presence.datei_id (AU/Krankmeldung).
+do $$ begin
 alter table public.presence
   add constraint presence_datei_fk foreign key (datei_id) references public.dateien (id);
+exception when duplicate_object then null; end $$;
 
 -- ---------------------------------------------------------------------------
 -- 3) fahrzeuge (§2.3). verbrauch_l_100km nullable : si null, le calcul
 --    Kraftstoff lit app_config kraftstoff_verbrauch_<typ>_l100 (le Bus est
 --    programmable — cahier §1) ; une valeur posée ici prime.
 -- ---------------------------------------------------------------------------
-create table public.fahrzeuge (
+create table if not exists public.fahrzeuge (
   id                       uuid primary key default gen_random_uuid(),
   kennzeichen              text not null unique,
   typ                      public.fahrzeug_typ not null default 'auto',
@@ -3086,16 +3221,18 @@ comment on column public.fahrzeuge.verbrauch_l_100km is
 -- FK laissée ouverte en P1 : zuweisungen.fahrzeug_id (Kraftstoff/Fuhrpark
 -- posent la voiture du Schicht). SET NULL : supprimer un véhicule ne casse
 -- pas le planning.
+do $$ begin
 alter table public.zuweisungen
   add constraint zuweisungen_fahrzeug_fk
   foreign key (fahrzeug_id) references public.fahrzeuge (id) on delete set null;
+exception when duplicate_object then null; end $$;
 
 -- ---------------------------------------------------------------------------
 -- 4) fahrzeug_zuordnungen — historique von/bis (§2.3), maintenu par trigger :
 --    tout changement d'aktueller_mitarbeiter_id clôt la période ouverte et en
 --    ouvre une nouvelle. Le Fuhrpark peut aussi corriger à la main (RLS rw).
 -- ---------------------------------------------------------------------------
-create table public.fahrzeug_zuordnungen (
+create table if not exists public.fahrzeug_zuordnungen (
   id             uuid primary key default gen_random_uuid(),
   fahrzeug_id    uuid not null references public.fahrzeuge (id) on delete cascade,
   mitarbeiter_id uuid not null references public.mitarbeiter (id),
@@ -3104,10 +3241,10 @@ create table public.fahrzeug_zuordnungen (
   created_at     timestamptz not null default now(),
   created_by     uuid references public.profiles (id)
 );
-create index fahrzeug_zuordnungen_fahrzeug_idx on public.fahrzeug_zuordnungen (fahrzeug_id, von desc);
-create index fahrzeug_zuordnungen_ma_idx on public.fahrzeug_zuordnungen (mitarbeiter_id);
+create index if not exists fahrzeug_zuordnungen_fahrzeug_idx on public.fahrzeug_zuordnungen (fahrzeug_id, von desc);
+create index if not exists fahrzeug_zuordnungen_ma_idx on public.fahrzeug_zuordnungen (mitarbeiter_id);
 
-create function public.fahrzeug_zuordnung_sync()
+create or replace function public.fahrzeug_zuordnung_sync()
 returns trigger
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -3130,6 +3267,7 @@ begin
   return new;
 end $$;
 
+drop trigger if exists trg_50_zuordnung on public.fahrzeuge;
 create trigger trg_50_zuordnung after insert or update on public.fahrzeuge
   for each row execute function public.fahrzeug_zuordnung_sync();
 
@@ -3138,7 +3276,7 @@ create trigger trg_50_zuordnung after insert or update on public.fahrzeuge
 --    Unfälle, Wartung, TÜV) ; fahrzeug_kosten — dépenses saisies par la
 --    Verwaltung (cahier §7), remontent chez le Statistiker (P7).
 -- ---------------------------------------------------------------------------
-create table public.fahrzeug_ereignisse (
+create table if not exists public.fahrzeug_ereignisse (
   id           uuid primary key default gen_random_uuid(),
   fahrzeug_id  uuid not null references public.fahrzeuge (id) on delete cascade,
   typ          public.fahrzeug_ereignis_typ not null default 'sonstiges',
@@ -3150,9 +3288,9 @@ create table public.fahrzeug_ereignisse (
   updated_at   timestamptz not null default now(),
   created_by   uuid references public.profiles (id)
 );
-create index fahrzeug_ereignisse_fahrzeug_idx on public.fahrzeug_ereignisse (fahrzeug_id, datum desc);
+create index if not exists fahrzeug_ereignisse_fahrzeug_idx on public.fahrzeug_ereignisse (fahrzeug_id, datum desc);
 
-create table public.fahrzeug_kosten (
+create table if not exists public.fahrzeug_kosten (
   id          uuid primary key default gen_random_uuid(),
   fahrzeug_id uuid not null references public.fahrzeuge (id) on delete cascade,
   typ         public.fahrzeug_kosten_typ not null default 'sonstiges',
@@ -3164,36 +3302,48 @@ create table public.fahrzeug_kosten (
   updated_at  timestamptz not null default now(),
   created_by  uuid references public.profiles (id)
 );
-create index fahrzeug_kosten_fahrzeug_idx on public.fahrzeug_kosten (fahrzeug_id, datum desc);
+create index if not exists fahrzeug_kosten_fahrzeug_idx on public.fahrzeug_kosten (fahrzeug_id, datum desc);
 
 -- ---------------------------------------------------------------------------
 -- 6) Triggers techniques (updated_at + audit — « qui a fait quoi », §11).
 -- ---------------------------------------------------------------------------
+drop trigger if exists trg_90_updated_at on public.dateien;
 create trigger trg_90_updated_at before update on public.dateien
   for each row execute function public.setze_updated_at();
+drop trigger if exists trg_90_updated_at on public.fahrzeuge;
 create trigger trg_90_updated_at before update on public.fahrzeuge
   for each row execute function public.setze_updated_at();
+drop trigger if exists trg_90_updated_at on public.fahrzeug_ereignisse;
 create trigger trg_90_updated_at before update on public.fahrzeug_ereignisse
   for each row execute function public.setze_updated_at();
+drop trigger if exists trg_90_updated_at on public.fahrzeug_kosten;
 create trigger trg_90_updated_at before update on public.fahrzeug_kosten
   for each row execute function public.setze_updated_at();
 
+drop trigger if exists trg_99_audit on public.dateien;
 create trigger trg_99_audit after insert or update or delete on public.dateien
   for each row execute function public.audit_zeile();
+drop trigger if exists trg_99_audit on public.fahrzeuge;
 create trigger trg_99_audit after insert or update or delete on public.fahrzeuge
   for each row execute function public.audit_zeile();
+drop trigger if exists trg_99_audit on public.fahrzeug_zuordnungen;
 create trigger trg_99_audit after insert or update or delete on public.fahrzeug_zuordnungen
   for each row execute function public.audit_zeile();
+drop trigger if exists trg_99_audit on public.fahrzeug_ereignisse;
 create trigger trg_99_audit after insert or update or delete on public.fahrzeug_ereignisse
   for each row execute function public.audit_zeile();
+drop trigger if exists trg_99_audit on public.fahrzeug_kosten;
 create trigger trg_99_audit after insert or update or delete on public.fahrzeug_kosten
   for each row execute function public.audit_zeile();
 
 -- created_by forcé pour les clients JWT (même durcissement qu'en P2).
+drop trigger if exists trg_04_created_by on public.fahrzeuge;
 create trigger trg_04_created_by before insert on public.fahrzeuge
   for each row execute function public.erzwinge_created_by();
+drop trigger if exists trg_04_created_by on public.fahrzeug_ereignisse;
 create trigger trg_04_created_by before insert on public.fahrzeug_ereignisse
   for each row execute function public.erzwinge_created_by();
+drop trigger if exists trg_04_created_by on public.fahrzeug_kosten;
 create trigger trg_04_created_by before insert on public.fahrzeug_kosten
   for each row execute function public.erzwinge_created_by();
 
@@ -3211,20 +3361,24 @@ alter table public.fahrzeug_kosten      enable row level security;
 -- INSERT ouvert aux connectés (upload d'un Beleg/AU) — created_by/status
 -- forcés par trg_04_basis ; aucune policy UPDATE/DELETE client (cycle de vie
 -- du fichier = serveur).
+drop policy if exists dateien_select on public.dateien;
 create policy dateien_select on public.dateien
   for select to authenticated
   using (
     created_by = (select auth.uid())
     or (select public.authorize('dateien.select'))
   );
+drop policy if exists dateien_insert on public.dateien;
 create policy dateien_insert on public.dateien
   for insert to authenticated
   with check (created_by = (select auth.uid()));
 
 -- fahrzeuge : lisibles par tout compte connecté (le MA signale quelle voiture
 -- du Fuhrpark il utilise dans son Anfrage — cahier §1) ; écriture Fuhrpark.
+drop policy if exists fahrzeuge_select on public.fahrzeuge;
 create policy fahrzeuge_select on public.fahrzeuge
   for select to authenticated using (true);
+drop policy if exists fahrzeuge_schreiben on public.fahrzeuge;
 create policy fahrzeuge_schreiben on public.fahrzeuge
   for all to authenticated
   using ((select public.authorize('fuhrpark.write')))
@@ -3232,20 +3386,24 @@ create policy fahrzeuge_schreiben on public.fahrzeuge
 
 -- Historique & événements : lecture fuhrpark.select (Fuhrpark, Verwaltung,
 -- direction, Statistiker, Kraftstoff) + le MA voit SES zuordnungen.
+drop policy if exists fahrzeug_zuordnungen_select on public.fahrzeug_zuordnungen;
 create policy fahrzeug_zuordnungen_select on public.fahrzeug_zuordnungen
   for select to authenticated
   using (
     (select public.authorize('fuhrpark.select'))
     or mitarbeiter_id = (select public.eigene_mitarbeiter_id())
   );
+drop policy if exists fahrzeug_zuordnungen_schreiben on public.fahrzeug_zuordnungen;
 create policy fahrzeug_zuordnungen_schreiben on public.fahrzeug_zuordnungen
   for all to authenticated
   using ((select public.authorize('fuhrpark.write')))
   with check ((select public.authorize('fuhrpark.write')));
 
+drop policy if exists fahrzeug_ereignisse_select on public.fahrzeug_ereignisse;
 create policy fahrzeug_ereignisse_select on public.fahrzeug_ereignisse
   for select to authenticated
   using ((select public.authorize('fuhrpark.select')));
+drop policy if exists fahrzeug_ereignisse_schreiben on public.fahrzeug_ereignisse;
 create policy fahrzeug_ereignisse_schreiben on public.fahrzeug_ereignisse
   for all to authenticated
   using ((select public.authorize('fuhrpark.write')))
@@ -3253,9 +3411,11 @@ create policy fahrzeug_ereignisse_schreiben on public.fahrzeug_ereignisse
 
 -- fahrzeug_kosten : la Verwaltung saisit (cahier §7), le Fuhrpark aussi ;
 -- lecture fuhrpark.select (Statistiker ro inclus).
+drop policy if exists fahrzeug_kosten_select on public.fahrzeug_kosten;
 create policy fahrzeug_kosten_select on public.fahrzeug_kosten
   for select to authenticated
   using ((select public.authorize('fuhrpark.select')));
+drop policy if exists fahrzeug_kosten_schreiben on public.fahrzeug_kosten;
 create policy fahrzeug_kosten_schreiben on public.fahrzeug_kosten
   for all to authenticated
   using ((select public.authorize('fuhrpark.kosten.write')))
@@ -3310,6 +3470,7 @@ grant all on public.dateien, public.fahrzeuge, public.fahrzeug_zuordnungen,
 -- ---------------------------------------------------------------------------
 -- 1) Enums.
 -- ---------------------------------------------------------------------------
+do $$ begin
 create type public.kraftstoff_status as enum (
   'eingereicht',
   'angenommen',
@@ -3318,31 +3479,38 @@ create type public.kraftstoff_status as enum (
   'beleg_erhalten',
   'abgeschlossen'
 );
+exception when duplicate_object then null; end $$;
 
+do $$ begin
 create type public.tankbeleg_status as enum (
   'fehlt',
   'eingereicht',
   'geprueft',
   'abgeschlossen'
 );
+exception when duplicate_object then null; end $$;
 
+do $$ begin
 create type public.ocr_status as enum (
   'vorschlag',    -- lu par l'OCR, en attente de la Prüfung
   'uebernommen',  -- le gestionnaire a repris le montant OCR
   'korrigiert'    -- le gestionnaire a gardé/corrigé la saisie (OCR écarté)
 );
+exception when duplicate_object then null; end $$;
 
+do $$ begin
 create type public.konto_bewegung_grund as enum (
   'tankbeleg_differenz',
   'aufrechnung',
   'korrektur',
   'auszahlung'
 );
+exception when duplicate_object then null; end $$;
 
 -- ---------------------------------------------------------------------------
 -- 2) kraftstoff_anfragen.
 -- ---------------------------------------------------------------------------
-create table public.kraftstoff_anfragen (
+create table if not exists public.kraftstoff_anfragen (
   id                 uuid primary key default gen_random_uuid(),
   mitarbeiter_id     uuid not null references public.mitarbeiter (id),
   schicht_id         uuid references public.schichten (id),  -- NO ACTION : un Schicht avec Anfrage (argent) ne se supprime pas silencieusement
@@ -3375,16 +3543,16 @@ create table public.kraftstoff_anfragen (
     not besonderheit or nullif(btrim(besonderheit_grund), '') is not null
   )
 );
-create index kraftstoff_anfragen_ma_idx on public.kraftstoff_anfragen (mitarbeiter_id, created_at desc);
-create index kraftstoff_anfragen_status_idx on public.kraftstoff_anfragen (status);
-create index kraftstoff_anfragen_schicht_idx on public.kraftstoff_anfragen (schicht_id);
+create index if not exists kraftstoff_anfragen_ma_idx on public.kraftstoff_anfragen (mitarbeiter_id, created_at desc);
+create index if not exists kraftstoff_anfragen_status_idx on public.kraftstoff_anfragen (status);
+create index if not exists kraftstoff_anfragen_schicht_idx on public.kraftstoff_anfragen (schicht_id);
 comment on column public.kraftstoff_anfragen.km_berechnet is
   'Km totaux (hin_rueck et Umwege inclus). Null à l''envoi hors-ligne : le calcul serveur (Edge Function + geo_cache) est autoritaire à la réception.';
 
 -- ---------------------------------------------------------------------------
 -- 3) kraftstoff_umwege — chaque détour DOIT être motivé (cahier §1).
 -- ---------------------------------------------------------------------------
-create table public.kraftstoff_umwege (
+create table if not exists public.kraftstoff_umwege (
   id         uuid primary key default gen_random_uuid(),
   anfrage_id uuid not null references public.kraftstoff_anfragen (id) on delete cascade,
   adresse    text not null,
@@ -3393,14 +3561,14 @@ create table public.kraftstoff_umwege (
   created_at timestamptz not null default now(),
   constraint umweg_grund_nicht_leer check (nullif(btrim(grund), '') is not null)
 );
-create index kraftstoff_umwege_anfrage_idx on public.kraftstoff_umwege (anfrage_id);
+create index if not exists kraftstoff_umwege_anfrage_idx on public.kraftstoff_umwege (anfrage_id);
 
 -- ---------------------------------------------------------------------------
 -- 4) kraftstoff_transaktionen — la somme réellement envoyée (après
 --    Aufrechnung éventuelle). konversation_id : FK posée en P6 (chat live
 --    demandeur ↔ gestionnaire sur la transaction, cahier §15).
 -- ---------------------------------------------------------------------------
-create table public.kraftstoff_transaktionen (
+create table if not exists public.kraftstoff_transaktionen (
   id              uuid primary key default gen_random_uuid(),
   anfrage_id      uuid not null unique references public.kraftstoff_anfragen (id) on delete cascade,
   betrag          numeric(12,2) not null,
@@ -3418,7 +3586,7 @@ create table public.kraftstoff_transaktionen (
 --    differenz = beleg_betrag − betrag_gesendet → NÉGATIVE quand le Beleg est
 --    inférieur au montant envoyé = montant réclamable au MA (porté au saldo).
 -- ---------------------------------------------------------------------------
-create table public.tankbelege (
+create table if not exists public.tankbelege (
   id                 uuid primary key default gen_random_uuid(),
   transaktion_id     uuid not null unique references public.kraftstoff_transaktionen (id) on delete cascade,
   datei_id           uuid references public.dateien (id),
@@ -3435,7 +3603,7 @@ create table public.tankbelege (
   created_at         timestamptz not null default now(),
   updated_at         timestamptz not null default now()
 );
-create index tankbelege_status_idx on public.tankbelege (status);
+create index if not exists tankbelege_status_idx on public.tankbelege (status);
 comment on column public.tankbelege.ocr_betrag is
   'Montant lu par l''OCR (tesseract.js côté client) — un VORSCHLAG, jamais appliqué automatiquement : le gestionnaire valide ou corrige à la Prüfung (§2.3, amendement 17.07.2026).';
 comment on column public.tankbelege.differenz is
@@ -3447,7 +3615,7 @@ comment on column public.tankbelege.differenz is
 --    refusée, y compris côté serveur (le GUC josan.intern n'est posé que par
 --    le trigger lui-même).
 -- ---------------------------------------------------------------------------
-create table public.ma_konten (
+create table if not exists public.ma_konten (
   id                        uuid primary key default gen_random_uuid(),
   mitarbeiter_id            uuid not null unique references public.mitarbeiter (id) on delete cascade,
   saldo                     numeric(12,2) not null default 0,
@@ -3458,7 +3626,7 @@ create table public.ma_konten (
 comment on column public.ma_konten.saldo is
   'Modifié EXCLUSIVEMENT par trigger sur ma_konto_bewegungen (invariant §2.3). Négatif = le MA doit de l''argent (différence Tankbeleg).';
 
-create table public.ma_konto_bewegungen (
+create table if not exists public.ma_konto_bewegungen (
   id             uuid primary key default gen_random_uuid(),
   mitarbeiter_id uuid not null references public.mitarbeiter (id),
   betrag         numeric(12,2) not null,       -- signé : négatif = dette du MA
@@ -3470,11 +3638,11 @@ create table public.ma_konto_bewegungen (
   created_by     uuid references public.profiles (id),
   constraint bewegung_nicht_null check (betrag <> 0)
 );
-create index ma_konto_bewegungen_ma_idx on public.ma_konto_bewegungen (mitarbeiter_id, created_at desc);
+create index if not exists ma_konto_bewegungen_ma_idx on public.ma_konto_bewegungen (mitarbeiter_id, created_at desc);
 
 -- Garde : personne ne pose un saldo à la main (insert saldo ≠ 0 ou update du
 -- saldo hors trigger → refus).
-create function public.ma_konto_schutz()
+create or replace function public.ma_konto_schutz()
 returns trigger
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -3495,11 +3663,12 @@ begin
   return new;
 end $$;
 
+drop trigger if exists trg_00_saldo_schutz on public.ma_konten;
 create trigger trg_00_saldo_schutz before insert or update on public.ma_konten
   for each row execute function public.ma_konto_schutz();
 
 -- Application d'une bewegung au saldo (crée le compte au besoin).
-create function public.ma_konto_bewegung_anwenden()
+create or replace function public.ma_konto_bewegung_anwenden()
 returns trigger
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -3515,12 +3684,13 @@ begin
   return new;
 end $$;
 
+drop trigger if exists trg_50_saldo on public.ma_konto_bewegungen;
 create trigger trg_50_saldo after insert on public.ma_konto_bewegungen
   for each row execute function public.ma_konto_bewegung_anwenden();
 
 -- Les bewegungen sont IMMUABLES : une correction est une NOUVELLE bewegung
 -- (grund='korrektur') — le saldo reste la somme exacte des bewegungen.
-create function public.ma_konto_bewegung_unveraenderlich()
+create or replace function public.ma_konto_bewegung_unveraenderlich()
 returns trigger
 language plpgsql
 as $$
@@ -3529,6 +3699,7 @@ begin
     using errcode = '42501';
 end $$;
 
+drop trigger if exists trg_00_unveraenderlich on public.ma_konto_bewegungen;
 create trigger trg_00_unveraenderlich before update or delete on public.ma_konto_bewegungen
   for each row execute function public.ma_konto_bewegung_unveraenderlich();
 
@@ -3537,14 +3708,14 @@ create trigger trg_00_unveraenderlich before update or delete on public.ma_konto
 --    UPSERT par delta. Aucun accès client direct (§3.4) : lecture via les
 --    vues stats_* (P7). tag = datum du Schicht, sinon date de la demande.
 -- ---------------------------------------------------------------------------
-create table public.agg_kraftstoff (
+create table if not exists public.agg_kraftstoff (
   tag                  date primary key,
   baustellen_kosten    numeric(12,2) not null default 0,
   besonderheiten_kosten numeric(12,2) not null default 0,
   updated_at           timestamptz not null default now()
 );
 
-create function public.agg_kraftstoff_delta(
+create or replace function public.agg_kraftstoff_delta(
   p_tag            date,
   p_baustellen     numeric,
   p_besonderheiten numeric
@@ -3566,7 +3737,7 @@ grant execute on function public.agg_kraftstoff_delta(date, numeric, numeric) to
 -- Une Anfrage « compte » dès qu'elle est acceptée (angenommen et tous les
 -- statuts en aval) avec un montant freigegeben. Comme pour agg_ma_stunden :
 -- verbucht_* mémorise ce qui a été compté, le retrait utilise ces valeurs.
-create function public.kraftstoff_anfrage_verbuchung()
+create or replace function public.kraftstoff_anfrage_verbuchung()
 returns trigger
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -3633,6 +3804,7 @@ begin
   return new;
 end $$;
 
+drop trigger if exists trg_20_verbuchung on public.kraftstoff_anfragen;
 create trigger trg_20_verbuchung before insert or update or delete on public.kraftstoff_anfragen
   for each row execute function public.kraftstoff_anfrage_verbuchung();
 
@@ -3642,7 +3814,7 @@ create trigger trg_20_verbuchung before insert or update or delete on public.kra
 --    (file « Belege fehlend » du gestionnaire). Rappels SANS blocage : aucune
 --    contrainte n'empêche une nouvelle Anfrage tant qu'un Beleg manque.
 -- ---------------------------------------------------------------------------
-create function public.tankbeleg_stufe_sync()
+create or replace function public.tankbeleg_stufe_sync()
 returns trigger
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -3655,28 +3827,37 @@ begin
   return new;
 end $$;
 
+drop trigger if exists trg_50_tankbeleg_stufe on public.erinnerungen;
 create trigger trg_50_tankbeleg_stufe after update on public.erinnerungen
   for each row execute function public.tankbeleg_stufe_sync();
 
 -- ---------------------------------------------------------------------------
 -- 9) Triggers techniques (updated_at + audit).
 -- ---------------------------------------------------------------------------
+drop trigger if exists trg_90_updated_at on public.kraftstoff_anfragen;
 create trigger trg_90_updated_at before update on public.kraftstoff_anfragen
   for each row execute function public.setze_updated_at();
+drop trigger if exists trg_90_updated_at on public.kraftstoff_transaktionen;
 create trigger trg_90_updated_at before update on public.kraftstoff_transaktionen
   for each row execute function public.setze_updated_at();
+drop trigger if exists trg_90_updated_at on public.tankbelege;
 create trigger trg_90_updated_at before update on public.tankbelege
   for each row execute function public.setze_updated_at();
 -- ma_konten.updated_at est posé par le trigger de saldo lui-même.
 
+drop trigger if exists trg_99_audit on public.kraftstoff_anfragen;
 create trigger trg_99_audit after insert or update or delete on public.kraftstoff_anfragen
   for each row execute function public.audit_zeile();
+drop trigger if exists trg_99_audit on public.kraftstoff_umwege;
 create trigger trg_99_audit after insert or update or delete on public.kraftstoff_umwege
   for each row execute function public.audit_zeile();
+drop trigger if exists trg_99_audit on public.kraftstoff_transaktionen;
 create trigger trg_99_audit after insert or update or delete on public.kraftstoff_transaktionen
   for each row execute function public.audit_zeile();
+drop trigger if exists trg_99_audit on public.tankbelege;
 create trigger trg_99_audit after insert or update or delete on public.tankbelege
   for each row execute function public.audit_zeile();
+drop trigger if exists trg_99_audit on public.ma_konto_bewegungen;
 create trigger trg_99_audit after insert or update or delete on public.ma_konto_bewegungen
   for each row execute function public.audit_zeile();
 -- Pas d'audit sur ma_konten (dérivée des bewegungen) ni agg_kraftstoff (agrégat).
@@ -3684,7 +3865,7 @@ create trigger trg_99_audit after insert or update or delete on public.ma_konto_
 -- ---------------------------------------------------------------------------
 -- 10) Helpers de lignes « propres » (comme en P1).
 -- ---------------------------------------------------------------------------
-create function public.ist_eigene_kraftstoff_anfrage(p_anfrage uuid)
+create or replace function public.ist_eigene_kraftstoff_anfrage(p_anfrage uuid)
 returns boolean
 language sql stable
 security definer set search_path = public, pg_temp
@@ -3696,7 +3877,7 @@ as $$
   )
 $$;
 
-create function public.ist_eigene_kraftstoff_transaktion(p_transaktion uuid)
+create or replace function public.ist_eigene_kraftstoff_transaktion(p_transaktion uuid)
 returns boolean
 language sql stable
 security definer set search_path = public, pg_temp
@@ -3727,6 +3908,7 @@ alter table public.ma_konten               enable row level security;
 alter table public.ma_konto_bewegungen     enable row level security;
 alter table public.agg_kraftstoff          enable row level security;
 
+drop policy if exists kraftstoff_anfragen_select on public.kraftstoff_anfragen;
 create policy kraftstoff_anfragen_select on public.kraftstoff_anfragen
   for select to authenticated
   using (
@@ -3734,6 +3916,7 @@ create policy kraftstoff_anfragen_select on public.kraftstoff_anfragen
     or mitarbeiter_id = (select public.eigene_mitarbeiter_id())
   );
 
+drop policy if exists kraftstoff_umwege_select on public.kraftstoff_umwege;
 create policy kraftstoff_umwege_select on public.kraftstoff_umwege
   for select to authenticated
   using (
@@ -3741,6 +3924,7 @@ create policy kraftstoff_umwege_select on public.kraftstoff_umwege
     or public.ist_eigene_kraftstoff_anfrage(anfrage_id)
   );
 
+drop policy if exists kraftstoff_transaktionen_select on public.kraftstoff_transaktionen;
 create policy kraftstoff_transaktionen_select on public.kraftstoff_transaktionen
   for select to authenticated
   using (
@@ -3748,6 +3932,7 @@ create policy kraftstoff_transaktionen_select on public.kraftstoff_transaktionen
     or public.ist_eigene_kraftstoff_anfrage(anfrage_id)
   );
 
+drop policy if exists tankbelege_select on public.tankbelege;
 create policy tankbelege_select on public.tankbelege
   for select to authenticated
   using (
@@ -3755,6 +3940,7 @@ create policy tankbelege_select on public.tankbelege
     or public.ist_eigene_kraftstoff_transaktion(transaktion_id)
   );
 
+drop policy if exists ma_konten_select on public.ma_konten;
 create policy ma_konten_select on public.ma_konten
   for select to authenticated
   using (
@@ -3762,6 +3948,7 @@ create policy ma_konten_select on public.ma_konten
     or mitarbeiter_id = (select public.eigene_mitarbeiter_id())
   );
 
+drop policy if exists ma_konto_bewegungen_select on public.ma_konto_bewegungen;
 create policy ma_konto_bewegungen_select on public.ma_konto_bewegungen
   for select to authenticated
   using (
@@ -3825,7 +4012,7 @@ grant all on public.kraftstoff_anfragen, public.kraftstoff_umwege,
 --      et ajoute les Umwege), km_berechnet?: numeric (km TOTAUX déjà
 --      calculés), umwege?: [{adresse, grund, km?}], datei_id? }
 -- ---------------------------------------------------------------------------
-create function public.kraftstoff_anfrage_einreichen(
+create or replace function public.kraftstoff_anfrage_einreichen(
   p_payload    jsonb,
   p_request_id text default null
 ) returns jsonb
@@ -3964,7 +4151,7 @@ grant execute on function public.kraftstoff_anfrage_einreichen(jsonb, text) to a
 -- 2) anfrage_annehmen — accepte, fixe le montant, crée transaction + Beleg
 --    'fehlt' + erinnerung, applique l'Aufrechnung si freigeschaltet.
 -- ---------------------------------------------------------------------------
-create function public.anfrage_annehmen(
+create or replace function public.anfrage_annehmen(
   p_anfrage_id         uuid,
   p_betrag_freigegeben numeric,
   p_notiz              text,
@@ -4110,7 +4297,7 @@ grant execute on function public.anfrage_annehmen(uuid, numeric, text, text) to 
 -- ---------------------------------------------------------------------------
 -- 3) anfrage_ablehnen — motif obligatoire, notification MA.
 -- ---------------------------------------------------------------------------
-create function public.anfrage_ablehnen(
+create or replace function public.anfrage_ablehnen(
   p_anfrage_id uuid,
   p_grund      text,
   p_request_id text default null
@@ -4177,7 +4364,7 @@ grant execute on function public.anfrage_ablehnen(uuid, text, text) to authentic
 --    du MA fait foi ; l'OCR n'est stocké que comme Vorschlag. Beleg < envoyé
 --    → bewegung négative (dette) + notification MA (§15, §5).
 -- ---------------------------------------------------------------------------
-create function public.tankbeleg_einreichen(
+create or replace function public.tankbeleg_einreichen(
   p_transaktion_id uuid,
   p_datei_id       uuid,
   p_beleg_betrag   numeric,
@@ -4292,7 +4479,7 @@ grant execute on function public.tankbeleg_einreichen(uuid, uuid, numeric, numer
 --    correction explicite, la saisie du MA reste. Tout écart avec la
 --    différence déjà portée au saldo est rebooké (bewegung 'korrektur').
 -- ---------------------------------------------------------------------------
-create function public.tankbeleg_pruefen(
+create or replace function public.tankbeleg_pruefen(
   p_tankbeleg_id    uuid,
   p_betrag_final    numeric default null,
   p_ocr_uebernommen boolean default false,
@@ -4396,7 +4583,7 @@ grant execute on function public.tankbeleg_pruefen(uuid, numeric, boolean, text)
 -- 6) aufrechnung_freischalten — le gestionnaire (dé)bloque la défalcation du
 --    saldo négatif sur les prochaines demandes (cahier §15).
 -- ---------------------------------------------------------------------------
-create function public.aufrechnung_freischalten(
+create or replace function public.aufrechnung_freischalten(
   p_mitarbeiter_id uuid,
   p_an             boolean,
   p_request_id     text default null
@@ -4485,28 +4672,36 @@ grant execute on function public.aufrechnung_freischalten(uuid, boolean, text) t
 -- ---------------------------------------------------------------------------
 -- 1) Enums.
 -- ---------------------------------------------------------------------------
+do $$ begin
 create type public.ln_status as enum (
   'angefordert',   -- demandé au Sakra (déclenché à la planification, §2.4)
   'eingereicht',   -- LN uploadé par le Sakra, en attente de Prüfung
   'abgelehnt',     -- rejeté avec motif — le Sakra doit corriger & renvoyer
   'akzeptiert'     -- accepté par le LN-Manager → coche 'X' sur le Schicht
 );
+exception when duplicate_object then null; end $$;
 
+do $$ begin
 create type public.rechnung_quelle as enum (
   'import',        -- détecté dans le tableau Ausgangsrechnung (Vorschlag auto)
   'manuell'        -- saisie manuelle (multi-chantiers/Storno/avoirs)
 );
+exception when duplicate_object then null; end $$;
 
+do $$ begin
 create type public.rechnung_status as enum (
   'offen',         -- pas encore rapprochée d'une Baustelle
   'zugeordnet',    -- au moins une Zuordnung confirmée par le LN-Manager
   'abgeschlossen'  -- clôturée (réservé aux phases aval : paiement, etc.)
 );
+exception when duplicate_object then null; end $$;
 
+do $$ begin
 create type public.rechnung_zuordnung_typ as enum (
   'auto_vorschlag',-- proposée par le rapprochement 1:1 — à CONFIRMER
   'manuell'        -- posée à la main par le LN-Manager (confirmée d'emblée)
 );
+exception when duplicate_object then null; end $$;
 
 -- ---------------------------------------------------------------------------
 -- 2) schichten.ln_status — coche 'X' du LN sur le chantier (Wortlaut : « le Ln
@@ -4522,7 +4717,7 @@ comment on column public.schichten.ln_status is
 -- 3) leistungsnachweise — un LN par Schicht (unique). Déclenché par le trigger
 --    à la création d'une Zuweisung de fonction Sakra (fichier 300002).
 -- ---------------------------------------------------------------------------
-create table public.leistungsnachweise (
+create table if not exists public.leistungsnachweise (
   id                  uuid primary key default gen_random_uuid(),
   baustelle_id        uuid not null references public.baustellen (id),
   schicht_id          uuid not null unique references public.schichten (id) on delete cascade,
@@ -4541,9 +4736,9 @@ create table public.leistungsnachweise (
   updated_at          timestamptz not null default now(),
   created_by          uuid references public.profiles (id)
 );
-create index leistungsnachweise_baustelle_idx on public.leistungsnachweise (baustelle_id);
-create index leistungsnachweise_sakra_idx on public.leistungsnachweise (sakra_mitarbeiter_id);
-create index leistungsnachweise_status_idx on public.leistungsnachweise (status);
+create index if not exists leistungsnachweise_baustelle_idx on public.leistungsnachweise (baustelle_id);
+create index if not exists leistungsnachweise_sakra_idx on public.leistungsnachweise (sakra_mitarbeiter_id);
+create index if not exists leistungsnachweise_status_idx on public.leistungsnachweise (status);
 comment on table public.leistungsnachweise is
   'Cycle LN (§2.4) : angefordert (auto à la planif Sakra) → eingereicht → abgelehnt (motivé) / akzeptiert (coche le Schicht).';
 
@@ -4551,7 +4746,7 @@ comment on table public.leistungsnachweise is
 -- 4) ln_ablehnungsgruende — catalogue standardisé (seedé ci-dessous) :
 --    motifs de rejet réutilisables → stats qualité par Sakra, impact note (P5).
 -- ---------------------------------------------------------------------------
-create table public.ln_ablehnungsgruende (
+create table if not exists public.ln_ablehnungsgruende (
   id          uuid primary key default gen_random_uuid(),
   code        text not null unique,      -- clé stable (seed idempotent)
   bezeichnung text not null,             -- libellé DE affiché
@@ -4572,7 +4767,7 @@ on conflict (code) do nothing;
 -- ---------------------------------------------------------------------------
 -- 5) ln_ablehnungen — un enregistrement par rejet (grund + note libre).
 -- ---------------------------------------------------------------------------
-create table public.ln_ablehnungen (
+create table if not exists public.ln_ablehnungen (
   id          uuid primary key default gen_random_uuid(),
   ln_id       uuid not null references public.leistungsnachweise (id) on delete cascade,
   grund_id    uuid references public.ln_ablehnungsgruende (id),
@@ -4580,13 +4775,13 @@ create table public.ln_ablehnungen (
   erstellt_von uuid references public.profiles (id),
   erstellt_am timestamptz not null default now()
 );
-create index ln_ablehnungen_ln_idx on public.ln_ablehnungen (ln_id);
+create index if not exists ln_ablehnungen_ln_idx on public.ln_ablehnungen (ln_id);
 
 -- ---------------------------------------------------------------------------
 -- 6) rechnungen — détectées dans l'Ausgangsrechnung (import) ou saisies à la
 --    main (manuell) ; toujours soumises à l'approbation du LN-Manager.
 -- ---------------------------------------------------------------------------
-create table public.rechnungen (
+create table if not exists public.rechnungen (
   id                uuid primary key default gen_random_uuid(),
   nummer            text not null unique,
   betrag            numeric(12,2),
@@ -4601,8 +4796,8 @@ create table public.rechnungen (
   updated_at        timestamptz not null default now(),
   created_by        uuid references public.profiles (id)
 );
-create index rechnungen_kunde_idx on public.rechnungen (kunde);
-create index rechnungen_status_idx on public.rechnungen (status);
+create index if not exists rechnungen_kunde_idx on public.rechnungen (kunde);
+create index if not exists rechnungen_status_idx on public.rechnungen (status);
 
 -- ---------------------------------------------------------------------------
 -- 7) rechnung_zuordnungen — rapprochement Rechnung ↔ Baustelle. Un
@@ -4610,7 +4805,7 @@ create index rechnungen_status_idx on public.rechnungen (status);
 --    LN-Manager (Wortlaut : « soumis a une approuvance de LN manager »). Une
 --    Zuordnung manuelle est confirmée d'emblée (posée par le LN-Manager).
 -- ---------------------------------------------------------------------------
-create table public.rechnung_zuordnungen (
+create table if not exists public.rechnung_zuordnungen (
   id            uuid primary key default gen_random_uuid(),
   rechnung_id   uuid not null references public.rechnungen (id) on delete cascade,
   baustelle_id  uuid not null references public.baustellen (id),
@@ -4621,9 +4816,9 @@ create table public.rechnung_zuordnungen (
   created_at    timestamptz not null default now(),
   created_by    uuid references public.profiles (id)
 );
-create index rechnung_zuordnungen_rechnung_idx on public.rechnung_zuordnungen (rechnung_id);
-create index rechnung_zuordnungen_baustelle_idx on public.rechnung_zuordnungen (baustelle_id);
-create index rechnung_zuordnungen_offen_idx on public.rechnung_zuordnungen (created_at) where bestaetigt_am is null;
+create index if not exists rechnung_zuordnungen_rechnung_idx on public.rechnung_zuordnungen (rechnung_id);
+create index if not exists rechnung_zuordnungen_baustelle_idx on public.rechnung_zuordnungen (baustelle_id);
+create index if not exists rechnung_zuordnungen_offen_idx on public.rechnung_zuordnungen (created_at) where bestaetigt_am is null;
 comment on column public.rechnung_zuordnungen.bestaetigt_am is
   'null = Vorschlag en attente ; posé = confirmé par le LN-Manager (devient définitif, §2.4).';
 
@@ -4631,20 +4826,27 @@ comment on column public.rechnung_zuordnungen.bestaetigt_am is
 -- 8) Triggers techniques : updated_at + audit (« verlauf : qui a fait quoi »).
 --    created_by forcé à auth.uid() pour les clients JWT (rechnungen manuelles).
 -- ---------------------------------------------------------------------------
+drop trigger if exists trg_90_updated_at on public.leistungsnachweise;
 create trigger trg_90_updated_at before update on public.leistungsnachweise
   for each row execute function public.setze_updated_at();
+drop trigger if exists trg_90_updated_at on public.rechnungen;
 create trigger trg_90_updated_at before update on public.rechnungen
   for each row execute function public.setze_updated_at();
 
+drop trigger if exists trg_04_created_by on public.rechnungen;
 create trigger trg_04_created_by before insert on public.rechnungen
   for each row execute function public.erzwinge_created_by();
 
+drop trigger if exists trg_99_audit on public.leistungsnachweise;
 create trigger trg_99_audit after insert or update or delete on public.leistungsnachweise
   for each row execute function public.audit_zeile();
+drop trigger if exists trg_99_audit on public.ln_ablehnungen;
 create trigger trg_99_audit after insert or update or delete on public.ln_ablehnungen
   for each row execute function public.audit_zeile();
+drop trigger if exists trg_99_audit on public.rechnungen;
 create trigger trg_99_audit after insert or update or delete on public.rechnungen
   for each row execute function public.audit_zeile();
+drop trigger if exists trg_99_audit on public.rechnung_zuordnungen;
 create trigger trg_99_audit after insert or update or delete on public.rechnung_zuordnungen
   for each row execute function public.audit_zeile();
 -- ln_ablehnungsgruende : catalogue quasi statique, pas d'audit.
@@ -4663,6 +4865,7 @@ alter table public.rechnung_zuordnungen  enable row level security;
 
 -- leistungsnachweise : le Sakra voit SES LN ; ln.select = ln_manager (rw via
 -- RPC) + GF/teamleiter/statistiker/admin (ro).
+drop policy if exists leistungsnachweise_select on public.leistungsnachweise;
 create policy leistungsnachweise_select on public.leistungsnachweise
   for select to authenticated
   using (
@@ -4672,8 +4875,10 @@ create policy leistungsnachweise_select on public.leistungsnachweise
 
 -- Catalogue de motifs : lisible par tout compte connecté (affiché au Sakra
 -- dans le motif du rejet reçu) ; maintenance réservée au LN-Manager/Admin.
+drop policy if exists ln_ablehnungsgruende_select on public.ln_ablehnungsgruende;
 create policy ln_ablehnungsgruende_select on public.ln_ablehnungsgruende
   for select to authenticated using (true);
+drop policy if exists ln_ablehnungsgruende_schreiben on public.ln_ablehnungsgruende;
 create policy ln_ablehnungsgruende_schreiben on public.ln_ablehnungsgruende
   for all to authenticated
   using ((select public.authorize('ln.bearbeiten')))
@@ -4681,6 +4886,7 @@ create policy ln_ablehnungsgruende_schreiben on public.ln_ablehnungsgruende
 
 -- ln_ablehnungen : le Sakra voit les rejets de SES LN (le motif qui le somme
 -- de corriger) ; ln.select voit tout. Écriture par RPC uniquement.
+drop policy if exists ln_ablehnungen_select on public.ln_ablehnungen;
 create policy ln_ablehnungen_select on public.ln_ablehnungen
   for select to authenticated
   using (
@@ -4695,14 +4901,17 @@ create policy ln_ablehnungen_select on public.ln_ablehnungen
 -- rechnungen : lecture ln.select ; création manuelle par le LN-Manager
 -- (ln.bearbeiten) — les imports arrivent par service_role (bypass RLS). Le
 -- changement de statut passe par les RPC (aucune policy UPDATE cliente).
+drop policy if exists rechnungen_select on public.rechnungen;
 create policy rechnungen_select on public.rechnungen
   for select to authenticated
   using ((select public.authorize('ln.select')));
+drop policy if exists rechnungen_insert on public.rechnungen;
 create policy rechnungen_insert on public.rechnungen
   for insert to authenticated
   with check ((select public.authorize('ln.bearbeiten')) and quelle = 'manuell');
 
 -- rechnung_zuordnungen : lecture ln.select ; écriture par RPC uniquement.
+drop policy if exists rechnung_zuordnungen_select on public.rechnung_zuordnungen;
 create policy rechnung_zuordnungen_select on public.rechnung_zuordnungen
   for select to authenticated
   using ((select public.authorize('ln.select')));
@@ -4754,7 +4963,7 @@ grant all on public.leistungsnachweise, public.ln_ablehnungsgruende,
 -- ---------------------------------------------------------------------------
 
 -- Le profil actif du Sakra (pour empfänger notification/erinnerung) — 1er compte.
-create function public.ln_sakra_profil(p_mitarbeiter uuid)
+create or replace function public.ln_sakra_profil(p_mitarbeiter uuid)
 returns uuid
 language sql stable
 security definer set search_path = public, pg_temp
@@ -4766,7 +4975,7 @@ $$;
 
 -- Rôle d'escalade LN (défaut teamleiter — cf. décision actée). Le rôle
 -- teamleiter existe côté v2 (enum P1) ; la config le rend surchargeable.
-create function public.ln_eskalation_rolle()
+create or replace function public.ln_eskalation_rolle()
 returns public.rolle
 language sql stable
 security definer set search_path = public, pg_temp
@@ -4789,7 +4998,7 @@ grant execute on function public.ln_eskalation_rolle() to service_role;
 --    Sakra et pose la relance ln_korrektur (J+1 — infra P2 réutilisée).
 --    Idempotente : un 2ᵉ Sakra sur le même Schicht ne recrée rien.
 -- ---------------------------------------------------------------------------
-create function public.ln_anfordern(
+create or replace function public.ln_anfordern(
   p_schicht_id uuid,
   p_request_id text default null
 ) returns jsonb
@@ -4867,7 +5076,7 @@ grant execute on function public.ln_anfordern(uuid, text) to authenticated, serv
 --    Le LN-Manager peut aussi le faire (ln.bearbeiten). Coupe la relance,
 --    notifie le LN-Manager. Statut angefordert/abgelehnt → eingereicht.
 -- ---------------------------------------------------------------------------
-create function public.ln_einreichen(
+create or replace function public.ln_einreichen(
   p_ln_id      uuid,
   p_datei_id   uuid default null,
   p_request_id text default null
@@ -4942,7 +5151,7 @@ grant execute on function public.ln_einreichen(uuid, uuid, text) to authenticate
 --    (app_config ln_eskalation_ablehnungen, défaut 2) → escalade au rôle
 --    d'escalade (§5). L'infra de relance ln_korrektur (P2) est réutilisée.
 -- ---------------------------------------------------------------------------
-create function public.ln_pruefen(
+create or replace function public.ln_pruefen(
   p_ln_id      uuid,
   p_akzeptiert boolean,
   p_grund_id   uuid default null,
@@ -5075,7 +5284,7 @@ grant execute on function public.ln_pruefen(uuid, boolean, uuid, text, text) to 
 -- 4) ln_neu_zuordnen(ln_id, baustelle_id) — le LN-Manager rattache un LN
 --    « juste mais mal zugeordnet » à la bonne Baustelle (Wortlaut §14).
 -- ---------------------------------------------------------------------------
-create function public.ln_neu_zuordnen(
+create or replace function public.ln_neu_zuordnen(
   p_ln_id       uuid,
   p_baustelle_id uuid,
   p_request_id  text default null
@@ -5127,7 +5336,7 @@ grant execute on function public.ln_neu_zuordnen(uuid, uuid, text) to authentica
 -- 5) rechnung_zuordnen(rechnung_id, baustelle_id) — file MANUELLE (multi-
 --    chantiers, Storno, avoirs). Posée par le LN-Manager = confirmée d'emblée.
 -- ---------------------------------------------------------------------------
-create function public.rechnung_zuordnen(
+create or replace function public.rechnung_zuordnen(
   p_rechnung_id  uuid,
   p_baustelle_id uuid,
   p_betrag_anteil numeric default null,
@@ -5192,7 +5401,7 @@ grant execute on function public.rechnung_zuordnen(uuid, uuid, numeric, text) to
 -- 6) rechnung_zuordnung_bestaetigen(id) — le LN-Manager confirme un Vorschlag
 --    auto → il devient DÉFINITIF (bestaetigt_von/am posés, Rechnung zugeordnet).
 -- ---------------------------------------------------------------------------
-create function public.rechnung_zuordnung_bestaetigen(
+create or replace function public.rechnung_zuordnung_bestaetigen(
   p_id         uuid,
   p_request_id text default null
 ) returns jsonb
@@ -5249,7 +5458,7 @@ grant execute on function public.rechnung_zuordnung_bestaetigen(uuid, text) to a
 --    (non confirmé) et le LN-Manager est notifié (§5). p_rechnung_id null =
 --    balayage de toutes les Rechnungen import sans Zuordnung.
 -- ---------------------------------------------------------------------------
-create function public.rechnung_vorschlag_generieren(
+create or replace function public.rechnung_vorschlag_generieren(
   p_rechnung_id uuid default null,
   p_request_id  text default null
 ) returns int
@@ -5344,7 +5553,7 @@ grant execute on function public.rechnung_vorschlag_generieren(uuid, text) to au
 --    recrée rien). Ne fire QU'à l'INSERT : les changements de statut du MA
 --    (bestätigen/ablehnen) ne relancent pas de demande.
 -- ---------------------------------------------------------------------------
-create function public.zuweisung_ln_anfordern()
+create or replace function public.zuweisung_ln_anfordern()
 returns trigger
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -5359,6 +5568,7 @@ begin
   return new;
 end $$;
 
+drop trigger if exists trg_72_ln_anfordern on public.zuweisungen;
 create trigger trg_72_ln_anfordern after insert on public.zuweisungen
   for each row execute function public.zuweisung_ln_anfordern();
 
@@ -5368,7 +5578,7 @@ create trigger trg_72_ln_anfordern after insert on public.zuweisungen
 --    Rechnungen manuelles ne sont pas rapprochées automatiquement (le
 --    LN-Manager les zuordne lui-même via rechnung_zuordnen).
 -- ---------------------------------------------------------------------------
-create function public.rechnung_import_vorschlag()
+create or replace function public.rechnung_import_vorschlag()
 returns trigger
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -5380,6 +5590,7 @@ begin
   return new;
 end $$;
 
+drop trigger if exists trg_50_vorschlag on public.rechnungen;
 create trigger trg_50_vorschlag after insert on public.rechnungen
   for each row execute function public.rechnung_import_vorschlag();
 
@@ -5425,10 +5636,12 @@ create trigger trg_50_vorschlag after insert on public.rechnungen
 --    rechnung_zuordnung_typ) : vorschlag (proposé par l'app, à confirmer) /
 --    manuell (posé/ajusté par le LN-Manager, confirmé d'emblée).
 -- ---------------------------------------------------------------------------
+do $$ begin
 create type public.ln_zuordnung_typ as enum (
   'vorschlag',  -- span proposé par l'app pour la Baustellenbox — à confirmer
   'manuell'     -- période/Baustelle ajustées à la main par le LN-Manager
 );
+exception when duplicate_object then null; end $$;
 
 -- ---------------------------------------------------------------------------
 -- 2) leistungsnachweise : colonnes Leistungszeitraum + confirmation de Zuordnung.
@@ -5463,13 +5676,13 @@ create index if not exists leistungsnachweise_zeitraum_idx
 -- 3) ln_schichten — liaison N:N LN ↔ Schichten couvertes par le Zeitraum.
 --    Un LN de Zeitraum coche le LN sur CHACUNE de ces Schichten à l'acceptation.
 -- ---------------------------------------------------------------------------
-create table public.ln_schichten (
+create table if not exists public.ln_schichten (
   ln_id      uuid not null references public.leistungsnachweise (id) on delete cascade,
   schicht_id uuid not null references public.schichten (id) on delete cascade,
   created_at timestamptz not null default now(),
   primary key (ln_id, schicht_id)
 );
-create index ln_schichten_schicht_idx on public.ln_schichten (schicht_id);
+create index if not exists ln_schichten_schicht_idx on public.ln_schichten (schicht_id);
 comment on table public.ln_schichten is
   'Schichten couvertes par un LN de Leistungszeitraum (Baustellenbox). Écrite par RPC.';
 
@@ -5478,7 +5691,7 @@ comment on table public.ln_schichten is
 --    Sous josan.intern (comme ln_pruefen) → exempté du contrôle colonne par
 --    colonne (ln_status n'appartient à aucun rôle applicatif).
 -- ---------------------------------------------------------------------------
-create function public.ln_schichten_haken(p_ln_id uuid, p_wert text)
+create or replace function public.ln_schichten_haken(p_ln_id uuid, p_wert text)
 returns int
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -5500,7 +5713,7 @@ grant execute on function public.ln_schichten_haken(uuid, text) to service_role;
 
 -- Helper interne : (re)calcule ln_schichten = toutes les Schichten de la
 -- Baustelle dans [von, bis]. Retourne le nombre de Schichten liées.
-create function public.ln_schichten_neu_berechnen(
+create or replace function public.ln_schichten_neu_berechnen(
   p_ln_id uuid, p_baustelle_id uuid, p_von date, p_bis date
 ) returns int
 language plpgsql
@@ -5531,7 +5744,7 @@ grant execute on function public.ln_schichten_neu_berechnen(uuid, uuid, date, da
 --    recalculé. Le LN reste en 'angefordert' + zuordnung_typ='vorschlag' tant
 --    que le LN-Manager n'a pas accepté (zuordnung_bestaetigt_am null).
 -- ---------------------------------------------------------------------------
-create function public.ln_zeitraum_vorschlag(
+create or replace function public.ln_zeitraum_vorschlag(
   p_baustelle_id uuid,
   p_von          date,
   p_bis          date,
@@ -5604,7 +5817,7 @@ grant execute on function public.ln_zeitraum_vorschlag(uuid, date, date, text) t
 --    Zuordnung devient définitive (bestaetigt_von/am posés), le LN passe
 --    'akzeptiert' et se coche sur TOUTES les Schichten du Zeitraum.
 -- ---------------------------------------------------------------------------
-create function public.ln_zuordnung_bestaetigen(
+create or replace function public.ln_zuordnung_bestaetigen(
   p_ln_id      uuid,
   p_request_id text default null
 ) returns jsonb
@@ -5669,7 +5882,7 @@ grant execute on function public.ln_zuordnung_bestaetigen(uuid, text) to authent
 --    Les Schichten qui sortent du nouveau périmètre sont décochées, celles du
 --    nouveau Zeitraum sont cochées.
 -- ---------------------------------------------------------------------------
-create function public.ln_zuordnung_manuell(
+create or replace function public.ln_zuordnung_manuell(
   p_ln_id        uuid,
   p_baustelle_id uuid,
   p_von          date,
@@ -5746,6 +5959,7 @@ grant execute on function public.ln_zuordnung_manuell(uuid, uuid, date, date, te
 -- ---------------------------------------------------------------------------
 alter table public.ln_schichten enable row level security;
 
+drop policy if exists ln_schichten_select on public.ln_schichten;
 create policy ln_schichten_select on public.ln_schichten
   for select to authenticated
   using (
@@ -5812,11 +6026,13 @@ grant all on public.ln_schichten to service_role;
 -- ---------------------------------------------------------------------------
 -- 1) LN — 3 sources : enum ln_quelle + colonne quelle.
 -- ---------------------------------------------------------------------------
+do $$ begin
 create type public.ln_quelle as enum (
   'sakra',       -- (a) fourni par le Sakra du chantier
   'mitarbeiter', -- (b) fourni par le Mitarbeiter
   'ln_manager'   -- (c) uploadé DIRECTEMENT par le LN-Manager (zugeordnet par Zeitraum)
 );
+exception when duplicate_object then null; end $$;
 
 alter table public.leistungsnachweise
   add column if not exists quelle public.ln_quelle;
@@ -5836,14 +6052,14 @@ comment on column public.leistungsnachweise.baustelle_id is
 --    Un LN de Leistungszeitraum est rattaché à TOUTES les Baustellen dont un
 --    jour tombe dans [von,bis]. Écrite par RPC (security definer) uniquement.
 -- ---------------------------------------------------------------------------
-create table public.ln_baustellen (
+create table if not exists public.ln_baustellen (
   ln_id        uuid not null references public.leistungsnachweise (id) on delete cascade,
   baustelle_id uuid not null references public.baustellen (id) on delete cascade,
   typ          public.ln_zuordnung_typ not null default 'manuell',  -- vorschlag | manuell
   created_at   timestamptz not null default now(),
   primary key (ln_id, baustelle_id)
 );
-create index ln_baustellen_baustelle_idx on public.ln_baustellen (baustelle_id);
+create index if not exists ln_baustellen_baustelle_idx on public.ln_baustellen (baustelle_id);
 comment on table public.ln_baustellen is
   'Baustellen couvertes par un LN de Leistungszeitraum (un LN → plusieurs Baustellen sur sa période). Écrite par RPC.';
 
@@ -5851,7 +6067,7 @@ comment on table public.ln_baustellen is
 -- 3) Helper interne : (re)calcule ln_baustellen = Baustellen distinctes ayant
 --    une Schicht non stornierte dans [von,bis]. Retourne le nombre de Baustellen.
 -- ---------------------------------------------------------------------------
-create function public.ln_baustellen_neu_berechnen(
+create or replace function public.ln_baustellen_neu_berechnen(
   p_ln_id uuid, p_von date, p_bis date, p_typ public.ln_zuordnung_typ default 'manuell'
 ) returns int
 language plpgsql
@@ -5879,7 +6095,7 @@ grant execute on function public.ln_baustellen_neu_berechnen(uuid, date, date, p
 --    (schicht_id + baustelle_id NULL) qu'il zuordnet ensuite par Einsatzzeitraum.
 --    datei fournie ⇒ 'eingereicht' (prêt à zuordnen) ; sinon 'angefordert'.
 -- ---------------------------------------------------------------------------
-create function public.ln_erfassen(
+create or replace function public.ln_erfassen(
   p_quelle        public.ln_quelle,
   p_datei_id      uuid default null,
   p_mitarbeiter_id uuid default null,
@@ -5931,7 +6147,7 @@ grant execute on function public.ln_erfassen(public.ln_quelle, uuid, uuid, text)
 --    ln_schichten (Schichten cochées), confirme la Zuordnung (manuell) et coche
 --    ln_status='X' sur toutes les Schichten couvertes. Idempotent (request_id).
 -- ---------------------------------------------------------------------------
-create function public.ln_zeitraum_zuordnen(
+create or replace function public.ln_zeitraum_zuordnen(
   p_ln_id      uuid,
   p_von        date,
   p_bis        date,
@@ -6103,7 +6319,7 @@ update public.rechnungen set source_ausgang = true where quelle = 'import' and n
 --    La Nr elle-même provient de l'Ausgangstabelle (colonnes de la rechnungen).
 --    Variante « 1 Baustelle » de rechnung_zeitraum_zuordnen.
 -- ---------------------------------------------------------------------------
-create function public.rechnung_nr_zuordnen(
+create or replace function public.rechnung_nr_zuordnen(
   p_rechnung_id  uuid,
   p_baustelle_id uuid,
   p_request_id   text default null
@@ -6177,7 +6393,7 @@ grant execute on function public.rechnung_nr_zuordnen(uuid, uuid, text) to authe
 --    dans [von,bis] reçoivent cette Rechnungs-Nr (une Zuordnung confirmée
 --    manuell chacune). Pose le Leistungszeitraum sur la Rechnung. Idempotent.
 -- ---------------------------------------------------------------------------
-create function public.rechnung_zeitraum_zuordnen(
+create or replace function public.rechnung_zeitraum_zuordnen(
   p_rechnung_id uuid,
   p_von         date,
   p_bis         date,
@@ -6272,7 +6488,7 @@ comment on column public.tankbelege.note is
 --     attribue un Tankbeleg reçu à un Baustellenkasten avec une note. Ré-appel =
 --     réattribution (note mise à jour). Idempotent (request_id).
 -- ---------------------------------------------------------------------------
-create function public.tankbeleg_baustelle_zuordnen(
+create or replace function public.tankbeleg_baustelle_zuordnen(
   p_tankbeleg_id uuid,
   p_baustelle_id uuid,
   p_note         text default null,
@@ -6330,6 +6546,7 @@ grant execute on function public.tankbeleg_baustelle_zuordnen(uuid, uuid, text, 
 -- ---------------------------------------------------------------------------
 alter table public.ln_baustellen enable row level security;
 
+drop policy if exists ln_baustellen_select on public.ln_baustellen;
 create policy ln_baustellen_select on public.ln_baustellen
   for select to authenticated
   using (
@@ -6347,6 +6564,7 @@ grant select on public.ln_baustellen to authenticated;
 grant all on public.ln_baustellen to service_role;
 
 -- Le LN-Manager reçoit et gère les Tankbelege (§12) → lecture par ln.select.
+drop policy if exists tankbelege_ln_select on public.tankbelege;
 create policy tankbelege_ln_select on public.tankbelege
   for select to authenticated
   using ((select public.authorize('ln.select')));
@@ -6374,6 +6592,7 @@ create policy tankbelege_ln_select on public.tankbelege
 -- ---------------------------------------------------------------------------
 -- 0) Enums métier (§2.5–§2.7).
 -- ---------------------------------------------------------------------------
+do $$ begin
 create type public.dokument_kategorie as enum (
   'schein',        -- Führungs-/Sachkundeschein
   'pruefung',      -- Prüfungsnachweis
@@ -6382,16 +6601,20 @@ create type public.dokument_kategorie as enum (
   'psa_quittung',  -- quittance PSA (migration state:psaq)
   'sonstiges'
 );
+exception when duplicate_object then null; end $$;
 
 -- Statut dérivé d'un ma_dokument (snapshot posé par trigger + rafraîchi par le
 -- scan dokumente_ablauf_pruefen ; recalcul live via dokument_status_wert()).
+do $$ begin
 create type public.dokument_status as enum (
   'unbefristet',   -- pas d'ablauf_am
   'gueltig',
   'laeuft_ab',     -- dans la fenêtre d'alerte (warnung_tage, def. {30,7})
   'abgelaufen'
 );
+exception when duplicate_object then null; end $$;
 
+do $$ begin
 create type public.kosten_kategorie as enum (
   'steuern',       -- Kfz-Steuer & co
   'psa_kleidung',
@@ -6400,13 +6623,17 @@ create type public.kosten_kategorie as enum (
   'leasing',
   'frei'           -- catégorie libre (kategorie_frei renseigne le libellé)
 );
+exception when duplicate_object then null; end $$;
 
+do $$ begin
 create type public.kosten_verteilung as enum (
   'direkt',        -- imputé à la baustelle_id (ou global si null)
   'pro_kopf_tag',  -- pauschalisé/redistribué (clé par défaut, §2.9)
   'umsatzanteil'
 );
+exception when duplicate_object then null; end $$;
 
+do $$ begin
 create type public.bewertung_quelle as enum (
   'stellungnahme',
   'ln_ablehnung',
@@ -6414,20 +6641,31 @@ create type public.bewertung_quelle as enum (
   'puenktlichkeit',  -- alimentée par checkins (§2.6)
   'manuell'          -- note manuelle de la direction
 );
+exception when duplicate_object then null; end $$;
 
+do $$ begin
 create type public.stellungnahme_status as enum ('offen', 'erledigt');
+exception when duplicate_object then null; end $$;
 
+do $$ begin
 create type public.todo_status as enum ('offen', 'in_arbeit', 'erledigt', 'verworfen');
+exception when duplicate_object then null; end $$;
 
 -- 3 sources d'une tâche (Wortlaut 18.07) : recensée par le système, assignée par
 -- GF/Teamleiter, ajoutée par le profil lui-même.
+do $$ begin
 create type public.todo_quelle as enum ('auto_vorschlag', 'zugewiesen', 'selbst');
+exception when duplicate_object then null; end $$;
 
 -- Cycle « Organisation » d'une tâche assignée : le profil propose une
 -- organisation (deadline) que le demandeur (GF/Teamleiter) suit et accepte.
+do $$ begin
 create type public.todo_organisation_status as enum ('vorgeschlagen', 'akzeptiert');
+exception when duplicate_object then null; end $$;
 
+do $$ begin
 create type public.sonstiger_antrag_typ as enum ('tausch', 'vorschuss');
+exception when duplicate_object then null; end $$;
 
 -- ---------------------------------------------------------------------------
 -- 1) dokument_typen — catalogue des types de documents (§2.5).
@@ -6436,7 +6674,7 @@ create type public.sonstiger_antrag_typ as enum ('tausch', 'vorschuss');
 --    warnung_tage : jours d'alerte avant expiration (J-30/J-7 par défaut).
 --    retention_tage : rétention DSGVO après austritt (purge cron staging).
 -- ---------------------------------------------------------------------------
-create table public.dokument_typen (
+create table if not exists public.dokument_typen (
   id                          uuid primary key default gen_random_uuid(),
   name                        text not null,
   kategorie                   public.dokument_kategorie not null default 'sonstiges',
@@ -6457,7 +6695,7 @@ comment on table public.dokument_typen is
 --    de ablauf_am (trigger trg_05 + scan). medizinisch : RLS restreinte + accès
 --    fichier via RPC loggé (§3.5, Art. 9 DSGVO).
 -- ---------------------------------------------------------------------------
-create table public.ma_dokumente (
+create table if not exists public.ma_dokumente (
   id             uuid primary key default gen_random_uuid(),
   mitarbeiter_id uuid not null references public.mitarbeiter (id) on delete cascade,
   typ_id         uuid not null references public.dokument_typen (id),
@@ -6472,14 +6710,14 @@ create table public.ma_dokumente (
   created_by     uuid references public.profiles (id),
   deleted_at     timestamptz
 );
-create index ma_dokumente_ma_idx  on public.ma_dokumente (mitarbeiter_id);
-create index ma_dokumente_typ_idx on public.ma_dokumente (typ_id);
-create index ma_dokumente_ablauf_idx on public.ma_dokumente (ablauf_am) where deleted_at is null;
+create index if not exists ma_dokumente_ma_idx  on public.ma_dokumente (mitarbeiter_id);
+create index if not exists ma_dokumente_typ_idx on public.ma_dokumente (typ_id);
+create index if not exists ma_dokumente_ablauf_idx on public.ma_dokumente (ablauf_am) where deleted_at is null;
 comment on table public.ma_dokumente is
   'Documents administratifs d''un MA (§2.5). status dérivé de ablauf_am. Kategorie medizinisch : accès loggé via dokument_medizinisch_oeffnen (DSGVO).';
 
 -- Statut live d'un document depuis son ablauf_am + la fenêtre d'alerte.
-create function public.dokument_status_wert(p_ablauf date, p_warnung int[])
+create or replace function public.dokument_status_wert(p_ablauf date, p_warnung int[])
 returns public.dokument_status
 language plpgsql stable
 as $$
@@ -6503,7 +6741,7 @@ end $$;
 grant execute on function public.dokument_status_wert(date, int[]) to authenticated, service_role;
 
 -- Un document est-il de catégorie medizinisch ? (helper des policies RLS.)
-create function public.dokument_ist_medizinisch(p_typ uuid)
+create or replace function public.dokument_ist_medizinisch(p_typ uuid)
 returns boolean
 language sql stable
 security definer set search_path = public, pg_temp
@@ -6516,7 +6754,7 @@ $$;
 grant execute on function public.dokument_ist_medizinisch(uuid) to authenticated, service_role;
 
 -- trg_05 : pose le status dérivé à l'écriture (snapshot).
-create function public.ma_dokument_status_setzen()
+create or replace function public.ma_dokument_status_setzen()
 returns trigger
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -6528,6 +6766,7 @@ begin
   return new;
 end $$;
 
+drop trigger if exists trg_05_status on public.ma_dokumente;
 create trigger trg_05_status before insert or update on public.ma_dokumente
   for each row execute function public.ma_dokument_status_setzen();
 
@@ -6536,7 +6775,7 @@ create trigger trg_05_status before insert or update on public.ma_dokumente
 --    (Wortlaut §5). mitarbeiter_planbar_setzen recalcule et, au passage
 --    planbar true→false, notifie Einsatzleiter + Verwaltung + pose un todo auto.
 -- ---------------------------------------------------------------------------
-create function public.mitarbeiter_planbar_setzen(p_ma uuid)
+create or replace function public.mitarbeiter_planbar_setzen(p_ma uuid)
 returns boolean
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -6590,7 +6829,7 @@ revoke execute on function public.mitarbeiter_planbar_setzen(uuid) from public;
 grant execute on function public.mitarbeiter_planbar_setzen(uuid) to service_role;
 
 -- Trigger : toute écriture d'un ma_dokument réévalue le planbar du MA concerné.
-create function public.ma_dokument_planbar_sync()
+create or replace function public.ma_dokument_planbar_sync()
 returns trigger
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -6607,13 +6846,14 @@ begin
   return new;
 end $$;
 
+drop trigger if exists trg_60_planbar on public.ma_dokumente;
 create trigger trg_60_planbar after insert or update or delete on public.ma_dokumente
   for each row execute function public.ma_dokument_planbar_sync();
 
 -- ---------------------------------------------------------------------------
 -- 4) schulungen — formations (§2.5). Les kosten remontent au Statistiker.
 -- ---------------------------------------------------------------------------
-create table public.schulungen (
+create table if not exists public.schulungen (
   id             uuid primary key default gen_random_uuid(),
   mitarbeiter_id uuid references public.mitarbeiter (id) on delete set null,
   thema          text not null,
@@ -6627,7 +6867,7 @@ create table public.schulungen (
   updated_at     timestamptz not null default now(),
   created_by     uuid references public.profiles (id)
 );
-create index schulungen_ma_idx on public.schulungen (mitarbeiter_id);
+create index if not exists schulungen_ma_idx on public.schulungen (mitarbeiter_id);
 
 -- ---------------------------------------------------------------------------
 -- 5) kosten_positionen — coûts manuels (§2.5, correction N2 : la Verwaltung
@@ -6635,7 +6875,7 @@ create index schulungen_ma_idx on public.schulungen (mitarbeiter_id);
 --    erfassen — il reste flexible avec des catégories libres). Source de la
 --    colonne « sonstige » d'agg_kosten_baustelle (P7).
 -- ---------------------------------------------------------------------------
-create table public.kosten_positionen (
+create table if not exists public.kosten_positionen (
   id               uuid primary key default gen_random_uuid(),
   kategorie        public.kosten_kategorie not null,
   kategorie_frei   text,                    -- obligatoire ssi kategorie='frei'
@@ -6654,13 +6894,13 @@ create table public.kosten_positionen (
   updated_at       timestamptz not null default now(),
   constraint kosten_frei_label check (kategorie <> 'frei' or (kategorie_frei is not null and kategorie_frei <> ''))
 );
-create index kosten_positionen_baustelle_idx on public.kosten_positionen (baustelle_id);
-create index kosten_positionen_datum_idx on public.kosten_positionen (datum);
+create index if not exists kosten_positionen_baustelle_idx on public.kosten_positionen (baustelle_id);
+create index if not exists kosten_positionen_datum_idx on public.kosten_positionen (datum);
 comment on table public.kosten_positionen is
   'Coûts manuels (§2.5). Verwaltung saisit steuern/psa_kleidung/verpflegung/ausbildung/leasing ; Statistiker consolide + catégories libres (frei).';
 
 -- Renseigne erstellt_von / erstellt_rolle côté serveur (traçabilité N2).
-create function public.kosten_position_basis()
+create or replace function public.kosten_position_basis()
 returns trigger
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -6673,6 +6913,7 @@ begin
   return new;
 end $$;
 
+drop trigger if exists trg_05_basis on public.kosten_positionen;
 create trigger trg_05_basis before insert on public.kosten_positionen
   for each row execute function public.kosten_position_basis();
 
@@ -6681,7 +6922,7 @@ create trigger trg_05_basis before insert on public.kosten_positionen
 --    Note = somme pondérée simple (transparence Art. 22 DSGVO) : Startwert
 --    (app_config zuverlaessigkeit_start, def. 100) + Σ delta, borné [0,100].
 -- ---------------------------------------------------------------------------
-create table public.ma_bewertung_ereignisse (
+create table if not exists public.ma_bewertung_ereignisse (
   id             uuid primary key default gen_random_uuid(),
   mitarbeiter_id uuid not null references public.mitarbeiter (id) on delete cascade,
   quelle         public.bewertung_quelle not null,
@@ -6692,9 +6933,9 @@ create table public.ma_bewertung_ereignisse (
   erstellt_von   uuid references public.profiles (id),
   created_at     timestamptz not null default now()
 );
-create index ma_bewertung_ma_idx on public.ma_bewertung_ereignisse (mitarbeiter_id);
+create index if not exists ma_bewertung_ma_idx on public.ma_bewertung_ereignisse (mitarbeiter_id);
 
-create function public.zuverlaessigkeit_neu(p_ma uuid)
+create or replace function public.zuverlaessigkeit_neu(p_ma uuid)
 returns void
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -6713,7 +6954,7 @@ end $$;
 revoke execute on function public.zuverlaessigkeit_neu(uuid) from public;
 grant execute on function public.zuverlaessigkeit_neu(uuid) to service_role;
 
-create function public.ma_bewertung_recalc()
+create or replace function public.ma_bewertung_recalc()
 returns trigger
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -6730,6 +6971,7 @@ begin
   return new;
 end $$;
 
+drop trigger if exists trg_50_recalc on public.ma_bewertung_ereignisse;
 create trigger trg_50_recalc after insert or update or delete on public.ma_bewertung_ereignisse
   for each row execute function public.ma_bewertung_recalc();
 
@@ -6738,7 +6980,7 @@ create trigger trg_50_recalc after insert or update or delete on public.ma_bewer
 --    baustellen.stellungnahme_aktiv à jour (bandeau à la planification). Ajouter
 --    un verursacher crée automatiquement un ma_bewertung_ereignis négatif.
 -- ---------------------------------------------------------------------------
-create table public.stellungnahmen (
+create table if not exists public.stellungnahmen (
   id            uuid primary key default gen_random_uuid(),
   baustelle_id  uuid not null references public.baustellen (id) on delete cascade,
   schicht_id    uuid references public.schichten (id) on delete set null,
@@ -6752,9 +6994,9 @@ create table public.stellungnahmen (
   created_at    timestamptz not null default now(),
   updated_at    timestamptz not null default now()
 );
-create index stellungnahmen_baustelle_idx on public.stellungnahmen (baustelle_id);
+create index if not exists stellungnahmen_baustelle_idx on public.stellungnahmen (baustelle_id);
 
-create table public.stellungnahme_verursacher (
+create table if not exists public.stellungnahme_verursacher (
   stellungnahme_id uuid not null references public.stellungnahmen (id) on delete cascade,
   mitarbeiter_id   uuid not null references public.mitarbeiter (id) on delete cascade,
   created_at       timestamptz not null default now(),
@@ -6762,7 +7004,7 @@ create table public.stellungnahme_verursacher (
 );
 
 -- baustellen.stellungnahme_aktiv = true ssi il reste une Stellungnahme 'offen'.
-create function public.stellungnahme_aktiv_sync()
+create or replace function public.stellungnahme_aktiv_sync()
 returns trigger
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -6780,12 +7022,13 @@ begin
   return new;
 end $$;
 
+drop trigger if exists trg_60_stell_aktiv on public.stellungnahmen;
 create trigger trg_60_stell_aktiv after insert or update or delete on public.stellungnahmen
   for each row execute function public.stellungnahme_aktiv_sync();
 
 -- Ajout d'un verursacher → ma_bewertung_ereignis (quelle stellungnahme, delta
 -- négatif configurable) qui abaisse la note du MA fautif (§2.6).
-create function public.stellungnahme_verursacher_bewertung()
+create or replace function public.stellungnahme_verursacher_bewertung()
 returns trigger
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -6799,6 +7042,7 @@ begin
   return new;
 end $$;
 
+drop trigger if exists trg_50_verursacher_bewertung on public.stellungnahme_verursacher;
 create trigger trg_50_verursacher_bewertung after insert on public.stellungnahme_verursacher
   for each row execute function public.stellungnahme_verursacher_bewertung();
 
@@ -6808,7 +7052,7 @@ create trigger trg_50_verursacher_bewertung after insert on public.stellungnahme
 --    Cycle Organisation : le propriétaire propose (organisation_status
 --    'vorgeschlagen' + deadline) → retour au demandeur (trigger) → 'akzeptiert'.
 -- ---------------------------------------------------------------------------
-create table public.todos (
+create table if not exists public.todos (
   id                   uuid primary key default gen_random_uuid(),
   besitzer_id          uuid references public.profiles (id) on delete cascade,
   besitzer_rolle       public.rolle,                 -- todo auto/role-ciblé non encore repris
@@ -6828,14 +7072,14 @@ create table public.todos (
   updated_at           timestamptz not null default now(),
   constraint todo_besitzer_min check (besitzer_id is not null or besitzer_rolle is not null)
 );
-create index todos_besitzer_idx on public.todos (besitzer_id) where besitzer_id is not null;
-create index todos_besitzer_rolle_idx on public.todos (besitzer_rolle) where besitzer_rolle is not null;
+create index if not exists todos_besitzer_idx on public.todos (besitzer_id) where besitzer_id is not null;
+create index if not exists todos_besitzer_rolle_idx on public.todos (besitzer_rolle) where besitzer_rolle is not null;
 comment on table public.todos is
   'Tâches (§2.7). quelle auto_vorschlag (système) / zugewiesen (GF/Teamleiter) / selbst. Überwachung : todos.uebersicht (GF/Teamleiter/Admin).';
 
 -- Retour au demandeur : le propriétaire propose une organisation OU clôt la
 -- tâche → notifie le zugewiesen_von (überwachung de l'avancée, Wortlaut 18.07).
-create function public.todo_rueckmeldung()
+create or replace function public.todo_rueckmeldung()
 returns trigger
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -6859,11 +7103,12 @@ begin
   return new;
 end $$;
 
+drop trigger if exists trg_60_rueckmeldung on public.todos;
 create trigger trg_60_rueckmeldung after update on public.todos
   for each row execute function public.todo_rueckmeldung();
 
 -- Notification à la personne assignée quand une tâche lui est confiée.
-create function public.todo_zuweisung_melden()
+create or replace function public.todo_zuweisung_melden()
 returns trigger
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -6876,6 +7121,7 @@ begin
   return new;
 end $$;
 
+drop trigger if exists trg_60_zuweisung on public.todos;
 create trigger trg_60_zuweisung after insert on public.todos
   for each row execute function public.todo_zuweisung_melden();
 
@@ -6883,7 +7129,7 @@ create trigger trg_60_zuweisung after insert on public.todos
 -- 9) sonstige_antraege — Tausch / Vorschuss (§7 menus MA). Réutilise
 --    presence_status (beantragt/genehmigt/abgelehnt). Upload universel datei_id.
 -- ---------------------------------------------------------------------------
-create table public.sonstige_antraege (
+create table if not exists public.sonstige_antraege (
   id                 uuid primary key default gen_random_uuid(),
   mitarbeiter_id     uuid not null references public.mitarbeiter (id) on delete cascade,
   typ                public.sonstiger_antrag_typ not null,
@@ -6900,14 +7146,14 @@ create table public.sonstige_antraege (
   updated_at         timestamptz not null default now(),
   constraint sonstiger_vorschuss_betrag check (typ <> 'vorschuss' or betrag is not null)
 );
-create index sonstige_antraege_ma_idx on public.sonstige_antraege (mitarbeiter_id);
+create index if not exists sonstige_antraege_ma_idx on public.sonstige_antraege (mitarbeiter_id);
 
 -- ---------------------------------------------------------------------------
 -- 10) Scan périodique : dokumente_ablauf_pruefen (pg_cron au staging, appel
 --     manuel/test ici). Rafraîchit le status de tous les documents, réévalue le
 --     planbar, et émet les alertes J-30/J-7 (idempotentes par doc + palier).
 -- ---------------------------------------------------------------------------
-create function public.dokumente_ablauf_pruefen()
+create or replace function public.dokumente_ablauf_pruefen()
 returns jsonb
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -6994,7 +7240,7 @@ grant select (
 -- Vue note : réservée à einsatzleiter/teamleiter/GF/admin (§3.4). Vue « definer »
 -- (owner postgres) : lit zuverlaessigkeit malgré le revoke ; le WHERE authorize
 -- fait autorité (0 ligne pour les autres, dont le MA et la Verwaltung).
-create view public.mitarbeiter_bewertung
+create or replace view public.mitarbeiter_bewertung
 with (security_barrier = true) as
 select m.id, m.name, m.zuverlaessigkeit, m.funktionen, m.aktiv
 from public.mitarbeiter m
@@ -7004,7 +7250,7 @@ grant select on public.mitarbeiter_bewertung to authenticated;
 
 -- Vue métadonnées documents (ablauf_am/status/kategorie) SANS le fichier —
 -- pour le suivi planbar & les alertes J-30/J-7 (§3.4 : Einsatzleiter métadonnées).
-create view public.ma_dokumente_meta
+create or replace view public.ma_dokumente_meta
 with (security_barrier = true) as
 select d.id, d.mitarbeiter_id, d.typ_id, t.name as typ_name, t.kategorie,
        d.ablauf_am, d.status
@@ -7017,7 +7263,7 @@ grant select on public.ma_dokumente_meta to authenticated;
 -- (b) Ouverture d'un document MÉDICAL : accès loggé (Art. 9 DSGVO). Chaque appel
 --     journalise l'accès (pas d'idempotence : toute lecture est tracée) et
 --     retourne le fichier. Réservé à dokumente.medizinisch.select.
-create function public.dokument_medizinisch_oeffnen(p_dokument_id uuid)
+create or replace function public.dokument_medizinisch_oeffnen(p_dokument_id uuid)
 returns jsonb
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -7058,7 +7304,7 @@ grant execute on function public.dokument_medizinisch_oeffnen(uuid) to authentic
 
 -- (c) Export Art. 15 DSGVO : dossier complet d'un MA (note & événements inclus),
 --     réservé à dsgvo.export (Verwaltung/GF/Admin), l'export est journalisé.
-create function public.dsgvo_export(p_mitarbeiter_id uuid)
+create or replace function public.dsgvo_export(p_mitarbeiter_id uuid)
 returns jsonb
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -7090,37 +7336,53 @@ grant execute on function public.dsgvo_export(uuid) to authenticated, service_ro
 -- ---------------------------------------------------------------------------
 -- 12) Triggers techniques : updated_at + audit.
 -- ---------------------------------------------------------------------------
+drop trigger if exists trg_90_updated_at on public.dokument_typen;
 create trigger trg_90_updated_at before update on public.dokument_typen
   for each row execute function public.setze_updated_at();
+drop trigger if exists trg_90_updated_at on public.ma_dokumente;
 create trigger trg_90_updated_at before update on public.ma_dokumente
   for each row execute function public.setze_updated_at();
+drop trigger if exists trg_90_updated_at on public.schulungen;
 create trigger trg_90_updated_at before update on public.schulungen
   for each row execute function public.setze_updated_at();
+drop trigger if exists trg_90_updated_at on public.kosten_positionen;
 create trigger trg_90_updated_at before update on public.kosten_positionen
   for each row execute function public.setze_updated_at();
+drop trigger if exists trg_90_updated_at on public.stellungnahmen;
 create trigger trg_90_updated_at before update on public.stellungnahmen
   for each row execute function public.setze_updated_at();
+drop trigger if exists trg_90_updated_at on public.todos;
 create trigger trg_90_updated_at before update on public.todos
   for each row execute function public.setze_updated_at();
+drop trigger if exists trg_90_updated_at on public.sonstige_antraege;
 create trigger trg_90_updated_at before update on public.sonstige_antraege
   for each row execute function public.setze_updated_at();
 
+drop trigger if exists trg_99_audit on public.dokument_typen;
 create trigger trg_99_audit after insert or update or delete on public.dokument_typen
   for each row execute function public.audit_zeile();
+drop trigger if exists trg_99_audit on public.ma_dokumente;
 create trigger trg_99_audit after insert or update or delete on public.ma_dokumente
   for each row execute function public.audit_zeile();
+drop trigger if exists trg_99_audit on public.schulungen;
 create trigger trg_99_audit after insert or update or delete on public.schulungen
   for each row execute function public.audit_zeile();
+drop trigger if exists trg_99_audit on public.kosten_positionen;
 create trigger trg_99_audit after insert or update or delete on public.kosten_positionen
   for each row execute function public.audit_zeile();
+drop trigger if exists trg_99_audit on public.ma_bewertung_ereignisse;
 create trigger trg_99_audit after insert or update or delete on public.ma_bewertung_ereignisse
   for each row execute function public.audit_zeile();
+drop trigger if exists trg_99_audit on public.stellungnahmen;
 create trigger trg_99_audit after insert or update or delete on public.stellungnahmen
   for each row execute function public.audit_zeile();
+drop trigger if exists trg_99_audit on public.stellungnahme_verursacher;
 create trigger trg_99_audit after insert or update or delete on public.stellungnahme_verursacher
   for each row execute function public.audit_zeile();
+drop trigger if exists trg_99_audit on public.todos;
 create trigger trg_99_audit after insert or update or delete on public.todos
   for each row execute function public.audit_zeile();
+drop trigger if exists trg_99_audit on public.sonstige_antraege;
 create trigger trg_99_audit after insert or update or delete on public.sonstige_antraege
   for each row execute function public.audit_zeile();
 
@@ -7139,8 +7401,10 @@ alter table public.sonstige_antraege          enable row level security;
 
 -- dokument_typen : catalogue lisible par tout compte connecté (l'app en a besoin
 -- pour les formulaires) ; écriture Verwaltung/Admin.
+drop policy if exists dokument_typen_select on public.dokument_typen;
 create policy dokument_typen_select on public.dokument_typen
   for select to authenticated using (true);
+drop policy if exists dokument_typen_schreiben on public.dokument_typen;
 create policy dokument_typen_schreiben on public.dokument_typen
   for all to authenticated
   using ((select public.authorize('dokumente.write')))
@@ -7148,6 +7412,7 @@ create policy dokument_typen_schreiben on public.dokument_typen
 
 -- ma_dokumente : medizinisch → dokumente.medizinisch.select ; autres →
 -- dokumente.select OU le MA propriétaire (§3.4). Écriture : dokumente.write.
+drop policy if exists ma_dokumente_select on public.ma_dokumente;
 create policy ma_dokumente_select on public.ma_dokumente
   for select to authenticated
   using (
@@ -7158,14 +7423,17 @@ create policy ma_dokumente_select on public.ma_dokumente
         or mitarbeiter_id = (select public.eigene_mitarbeiter_id())
     end
   );
+drop policy if exists ma_dokumente_schreiben on public.ma_dokumente;
 create policy ma_dokumente_schreiben on public.ma_dokumente
   for all to authenticated
   using ((select public.authorize('dokumente.write')))
   with check ((select public.authorize('dokumente.write')));
 
 -- schulungen : lecture Verwaltung/direction/Statistiker (kosten) ; écriture Verwaltung.
+drop policy if exists schulungen_select on public.schulungen;
 create policy schulungen_select on public.schulungen
   for select to authenticated using ((select public.authorize('schulungen.select')));
+drop policy if exists schulungen_schreiben on public.schulungen;
 create policy schulungen_schreiben on public.schulungen
   for all to authenticated
   using ((select public.authorize('schulungen.write')))
@@ -7173,8 +7441,10 @@ create policy schulungen_schreiben on public.schulungen
 
 -- kosten_positionen : lecture kosten.select (Statistiker/Verwaltung/direction) ;
 -- écriture kosten.write (Verwaltung standard + Statistiker flexible + Admin, N2).
+drop policy if exists kosten_positionen_select on public.kosten_positionen;
 create policy kosten_positionen_select on public.kosten_positionen
   for select to authenticated using ((select public.authorize('kosten.select')));
+drop policy if exists kosten_positionen_schreiben on public.kosten_positionen;
 create policy kosten_positionen_schreiben on public.kosten_positionen
   for all to authenticated
   using ((select public.authorize('kosten.write')))
@@ -7182,23 +7452,29 @@ create policy kosten_positionen_schreiben on public.kosten_positionen
 
 -- ma_bewertung_ereignisse : lecture bewertung.select (Dispo/direction, JAMAIS le
 -- MA — §3.4) ; écriture manuelle bewertung.write (les triggers passent en definer).
+drop policy if exists ma_bewertung_select on public.ma_bewertung_ereignisse;
 create policy ma_bewertung_select on public.ma_bewertung_ereignisse
   for select to authenticated using ((select public.authorize('bewertung.select')));
+drop policy if exists ma_bewertung_schreiben on public.ma_bewertung_ereignisse;
 create policy ma_bewertung_schreiben on public.ma_bewertung_ereignisse
   for all to authenticated
   using ((select public.authorize('bewertung.write')))
   with check ((select public.authorize('bewertung.write')));
 
 -- stellungnahmen : Einsatzleiter + direction (§2.6) — jamais le MA.
+drop policy if exists stellungnahmen_select on public.stellungnahmen;
 create policy stellungnahmen_select on public.stellungnahmen
   for select to authenticated using ((select public.authorize('stellungnahmen.select')));
+drop policy if exists stellungnahmen_schreiben on public.stellungnahmen;
 create policy stellungnahmen_schreiben on public.stellungnahmen
   for all to authenticated
   using ((select public.authorize('stellungnahmen.write')))
   with check ((select public.authorize('stellungnahmen.write')));
 
+drop policy if exists stellungnahme_verursacher_select on public.stellungnahme_verursacher;
 create policy stellungnahme_verursacher_select on public.stellungnahme_verursacher
   for select to authenticated using ((select public.authorize('stellungnahmen.select')));
+drop policy if exists stellungnahme_verursacher_schreiben on public.stellungnahme_verursacher;
 create policy stellungnahme_verursacher_schreiben on public.stellungnahme_verursacher
   for all to authenticated
   using ((select public.authorize('stellungnahmen.write')))
@@ -7207,6 +7483,7 @@ create policy stellungnahme_verursacher_schreiben on public.stellungnahme_verurs
 -- todos : chacun voit/gère les SIENNES (besitzer_id = compte) ou celles de son
 -- rôle (besitzer_rolle) ; GF/Teamleiter/Admin voient tout (todos.uebersicht) et
 -- assignent (todos.zuweisen) ; création 'selbst' par tout compte pour lui-même.
+drop policy if exists todos_select on public.todos;
 create policy todos_select on public.todos
   for select to authenticated
   using (
@@ -7214,12 +7491,15 @@ create policy todos_select on public.todos
     or besitzer_rolle::text = (select public.jwt_rolle())
     or (select public.authorize('todos.uebersicht'))
   );
+drop policy if exists todos_insert_selbst on public.todos;
 create policy todos_insert_selbst on public.todos
   for insert to authenticated
   with check (besitzer_id = (select auth.uid()) and quelle = 'selbst');
+drop policy if exists todos_insert_zuweisen on public.todos;
 create policy todos_insert_zuweisen on public.todos
   for insert to authenticated
   with check ((select public.authorize('todos.zuweisen')) and quelle = 'zugewiesen');
+drop policy if exists todos_update on public.todos;
 create policy todos_update on public.todos
   for update to authenticated
   using (
@@ -7234,6 +7514,7 @@ create policy todos_update on public.todos
     or (select public.authorize('todos.zuweisen'))
     or (select public.authorize('todos.uebersicht'))
   );
+drop policy if exists todos_delete on public.todos;
 create policy todos_delete on public.todos
   for delete to authenticated
   using (
@@ -7243,18 +7524,21 @@ create policy todos_delete on public.todos
 
 -- sonstige_antraege : le MA voit/dépose les siens (beantragt) ; traitement par
 -- antraege.sonstige.write (Verwaltung/Lohn/Einsatzleiter/Admin).
+drop policy if exists sonstige_antraege_select on public.sonstige_antraege;
 create policy sonstige_antraege_select on public.sonstige_antraege
   for select to authenticated
   using (
     (select public.authorize('antraege.sonstige.select'))
     or mitarbeiter_id = (select public.eigene_mitarbeiter_id())
   );
+drop policy if exists sonstige_antraege_insert on public.sonstige_antraege;
 create policy sonstige_antraege_insert on public.sonstige_antraege
   for insert to authenticated
   with check (
     (select public.authorize('antraege.sonstige.write'))
     or (mitarbeiter_id = (select public.eigene_mitarbeiter_id()) and status = 'beantragt')
   );
+drop policy if exists sonstige_antraege_update on public.sonstige_antraege;
 create policy sonstige_antraege_update on public.sonstige_antraege
   for update to authenticated
   using (
@@ -7337,22 +7621,26 @@ to service_role;
 -- ---------------------------------------------------------------------------
 -- 0) Enums.
 -- ---------------------------------------------------------------------------
+do $$ begin
 create type public.konversation_typ as enum (
   'schicht',      -- fil de l'équipe d'un Schicht (ref_id → schichten.id)
   'sakra_kanal',  -- canal unique LN-Management ↔ tous les Sakras (§14, P4)
   'direkt',       -- messagerie privée entre 2 personnes d'un même Schicht (§4)
   'gruppe'        -- groupe ad hoc (réserve)
 );
+exception when duplicate_object then null; end $$;
 
+do $$ begin
 create type public.konversation_status as enum (
   'aktiv',
   'archiviert'    -- lecture seule (Schicht clôturé)
 );
+exception when duplicate_object then null; end $$;
 
 -- ---------------------------------------------------------------------------
 -- 1) konversationen.
 -- ---------------------------------------------------------------------------
-create table public.konversationen (
+create table if not exists public.konversationen (
   id            uuid primary key default gen_random_uuid(),
   typ           public.konversation_typ not null,
   ref_tabelle   text,                         -- 'schichten' pour typ=schicht
@@ -7365,17 +7653,17 @@ create table public.konversationen (
   created_by    uuid references public.profiles (id)
 );
 -- Un seul fil par Schicht (le trigger schicht_team_sync s'appuie dessus).
-create unique index konversationen_schicht_unique
+create unique index if not exists konversationen_schicht_unique
   on public.konversationen (ref_id) where typ = 'schicht';
-create index konversationen_ref_idx on public.konversationen (ref_tabelle, ref_id);
-create index konversationen_typ_status_idx on public.konversationen (typ, status);
+create index if not exists konversationen_ref_idx on public.konversationen (ref_tabelle, ref_id);
+create index if not exists konversationen_typ_status_idx on public.konversationen (typ, status);
 comment on table public.konversationen is
   'Fils de discussion (§2.8). typ=schicht → membres = équipe du Schicht (trigger), archivé à la clôture. RLS = participants (+ archives §3.3).';
 
 -- ---------------------------------------------------------------------------
 -- 2) konversation_teilnehmer — membres. letzte_lesung_am alimente le badge.
 -- ---------------------------------------------------------------------------
-create table public.konversation_teilnehmer (
+create table if not exists public.konversation_teilnehmer (
   id               uuid primary key default gen_random_uuid(),
   konversation_id  uuid not null references public.konversationen (id) on delete cascade,
   profil_id        uuid not null references public.profiles (id) on delete cascade,
@@ -7383,14 +7671,14 @@ create table public.konversation_teilnehmer (
   created_at       timestamptz not null default now(),
   unique (konversation_id, profil_id)
 );
-create index konversation_teilnehmer_profil_idx on public.konversation_teilnehmer (profil_id);
+create index if not exists konversation_teilnehmer_profil_idx on public.konversation_teilnehmer (profil_id);
 comment on table public.konversation_teilnehmer is
   'Membres d''une conversation + letzte_lesung_am (non-lus). Pour un chat de Schicht : synchronisé sur zuweisungen (membres = équipe planifiée).';
 
 -- ---------------------------------------------------------------------------
 -- 3) nachrichten — un message porte du texte et/ou un fichier (§25 : upload).
 -- ---------------------------------------------------------------------------
-create table public.nachrichten (
+create table if not exists public.nachrichten (
   id              uuid primary key default gen_random_uuid(),
   konversation_id uuid not null references public.konversationen (id) on delete cascade,
   autor_id        uuid references public.profiles (id),
@@ -7401,8 +7689,8 @@ create table public.nachrichten (
   updated_at      timestamptz not null default now(),
   constraint nachrichten_inhalt_ck check (text is not null or datei_id is not null)
 );
-create index nachrichten_konversation_idx on public.nachrichten (konversation_id, created_at);
-create index nachrichten_gepinnt_idx on public.nachrichten (konversation_id) where gepinnt;
+create index if not exists nachrichten_konversation_idx on public.nachrichten (konversation_id, created_at);
+create index if not exists nachrichten_gepinnt_idx on public.nachrichten (konversation_id) where gepinnt;
 comment on table public.nachrichten is
   'Messages d''une conversation (text et/ou datei_id, gepinnt). Temps réel : Broadcast privé chat:{konversation_id} (§1.3).';
 
@@ -7410,7 +7698,7 @@ comment on table public.nachrichten is
 -- 4) Helper RLS : le compte connecté est-il PARTICIPANT de cette conversation ?
 --    security definer (évite la récursion de policy sur konversation_teilnehmer).
 -- ---------------------------------------------------------------------------
-create function public.ist_teilnehmer(p_konversation uuid)
+create or replace function public.ist_teilnehmer(p_konversation uuid)
 returns boolean
 language sql stable
 security definer set search_path = public, pg_temp
@@ -7427,7 +7715,7 @@ grant execute on function public.ist_teilnehmer(uuid) to authenticated, service_
 -- 5) schicht_konversation_sichern — fil (idempotent) d'un Schicht + son titre.
 --    security definer : appelé depuis un trigger sur zuweisungen (JWT Dispo).
 -- ---------------------------------------------------------------------------
-create function public.schicht_konversation_sichern(p_schicht uuid)
+create or replace function public.schicht_konversation_sichern(p_schicht uuid)
 returns uuid
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -7463,7 +7751,7 @@ grant execute on function public.schicht_konversation_sichern(uuid) to service_r
 --    (ses comptes actifs) devient membre. À chaque Zuweisung supprimée : si le
 --    MA n'a plus de Zuweisung sur ce Schicht, il quitte le fil.
 -- ---------------------------------------------------------------------------
-create function public.schicht_team_sync()
+create or replace function public.schicht_team_sync()
 returns trigger
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -7484,7 +7772,7 @@ begin
   return null;
 end $$;
 
-create function public.schicht_team_entfernen()
+create or replace function public.schicht_team_entfernen()
 returns trigger
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -7506,8 +7794,10 @@ begin
   return null;
 end $$;
 
+drop trigger if exists trg_74_chat_team on public.zuweisungen;
 create trigger trg_74_chat_team after insert on public.zuweisungen
   for each row execute function public.schicht_team_sync();
+drop trigger if exists trg_74_chat_team_del on public.zuweisungen;
 create trigger trg_74_chat_team_del after delete on public.zuweisungen
   for each row execute function public.schicht_team_entfernen();
 
@@ -7515,7 +7805,7 @@ create trigger trg_74_chat_team_del after delete on public.zuweisungen
 -- 7) Cycle de vie : à la clôture du Schicht (abgeschlossen/storniert), le fil
 --    passe ARCHIVIERT (lecture seule). Wortlaut §22 : « archivé à la clôture ».
 -- ---------------------------------------------------------------------------
-create function public.schicht_chat_archivieren()
+create or replace function public.schicht_chat_archivieren()
 returns trigger
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -7530,6 +7820,7 @@ begin
   return new;
 end $$;
 
+drop trigger if exists trg_74_chat_archiv on public.schichten;
 create trigger trg_74_chat_archiv after update on public.schichten
   for each row execute function public.schicht_chat_archivieren();
 
@@ -7537,7 +7828,7 @@ create trigger trg_74_chat_archiv after update on public.schichten
 -- 8) nachricht_basis (BEFORE INSERT) : (a) l'autor d'un client est TOUJOURS
 --    lui-même (jamais forgé) ; (b) pas d'écriture dans un fil archivé.
 -- ---------------------------------------------------------------------------
-create function public.nachricht_basis()
+create or replace function public.nachricht_basis()
 returns trigger
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -7556,6 +7847,7 @@ begin
   return new;
 end $$;
 
+drop trigger if exists trg_04_nachricht_basis on public.nachrichten;
 create trigger trg_04_nachricht_basis before insert on public.nachrichten
   for each row execute function public.nachricht_basis();
 
@@ -7563,7 +7855,7 @@ create trigger trg_04_nachricht_basis before insert on public.nachrichten
 -- 9) Garde 'direkt' : une conversation privée = 2 participants MAXIMUM
 --    (Wortlaut §4 : « une personne en particulier »).
 -- ---------------------------------------------------------------------------
-create function public.teilnehmer_direkt_limit()
+create or replace function public.teilnehmer_direkt_limit()
 returns trigger
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -7582,6 +7874,7 @@ begin
   return new;
 end $$;
 
+drop trigger if exists trg_04_direkt_limit on public.konversation_teilnehmer;
 create trigger trg_04_direkt_limit before insert on public.konversation_teilnehmer
   for each row execute function public.teilnehmer_direkt_limit();
 
@@ -7591,7 +7884,7 @@ create trigger trg_04_direkt_limit before insert on public.konversation_teilnehm
 --     « choisir une personne en particulier planifiée avec lui pour l'écrire »).
 --     Refus si le partenaire n'est pas un collègue (ist_kollege) — RLS métier.
 -- ---------------------------------------------------------------------------
-create function public.direkt_konversation_oeffnen(p_partner_profil uuid)
+create or replace function public.direkt_konversation_oeffnen(p_partner_profil uuid)
 returns uuid
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -7641,10 +7934,13 @@ grant execute on function public.direkt_konversation_oeffnen(uuid) to authentica
 -- 11) Triggers techniques (updated_at + audit du CYCLE DE VIE des fils ;
 --     pas d'audit sur nachrichten : volume élevé, aucune valeur d'audit).
 -- ---------------------------------------------------------------------------
+drop trigger if exists trg_90_updated_at on public.konversationen;
 create trigger trg_90_updated_at before update on public.konversationen
   for each row execute function public.setze_updated_at();
+drop trigger if exists trg_90_updated_at on public.nachrichten;
 create trigger trg_90_updated_at before update on public.nachrichten
   for each row execute function public.setze_updated_at();
+drop trigger if exists trg_99_audit on public.konversationen;
 create trigger trg_99_audit after insert or update or delete on public.konversationen
   for each row execute function public.audit_zeile();
 
@@ -7659,6 +7955,7 @@ alter table public.nachrichten              enable row level security;
 -- fils de Schicht ARCHIVÉS (Baustellen-Postfach — résout la contradiction
 -- onglet Chat / dossier chantier, PLAN-V2 §3.3). Aucune écriture client
 -- (création par trigger/RPC security definer).
+drop policy if exists konversationen_select on public.konversationen;
 create policy konversationen_select on public.konversationen
   for select to authenticated
   using (
@@ -7668,9 +7965,11 @@ create policy konversationen_select on public.konversationen
 
 -- teilnehmer : un participant voit la liste des membres de SES conversations ;
 -- il ne met à jour QUE sa propre ligne (letzte_lesung_am — badge non lus).
+drop policy if exists konversation_teilnehmer_select on public.konversation_teilnehmer;
 create policy konversation_teilnehmer_select on public.konversation_teilnehmer
   for select to authenticated
   using (public.ist_teilnehmer(konversation_id));
+drop policy if exists konversation_teilnehmer_lesung on public.konversation_teilnehmer;
 create policy konversation_teilnehmer_lesung on public.konversation_teilnehmer
   for update to authenticated
   using (profil_id = (select auth.uid()))
@@ -7678,6 +7977,7 @@ create policy konversation_teilnehmer_lesung on public.konversation_teilnehmer
 
 -- nachrichten : les participants lisent et postent (autor forcé + garde archivé
 -- par trg_04_nachricht_basis) ; supervision → lecture des archives de Schicht.
+drop policy if exists nachrichten_select on public.nachrichten;
 create policy nachrichten_select on public.nachrichten
   for select to authenticated
   using (
@@ -7688,9 +7988,11 @@ create policy nachrichten_select on public.nachrichten
         and (select public.authorize('chat.archiv.select'))
     )
   );
+drop policy if exists nachrichten_insert on public.nachrichten;
 create policy nachrichten_insert on public.nachrichten
   for insert to authenticated
   with check (public.ist_teilnehmer(konversation_id));
+drop policy if exists nachrichten_update on public.nachrichten;
 create policy nachrichten_update on public.nachrichten
   for update to authenticated
   using (public.ist_teilnehmer(konversation_id))
@@ -7745,18 +8047,20 @@ grant all on public.konversationen, public.konversation_teilnehmer,
 -- ---------------------------------------------------------------------------
 -- 0) Enum du cycle de Zuordnung d'un Kosten-Item (Wortlaut §20).
 -- ---------------------------------------------------------------------------
+do $$ begin
 create type public.kosten_zuordnung_status as enum (
   'vorschlag',    -- remonté, en attente de la Prüfung du Statistiker
   'bestaetigt',   -- Vorschlag accepté (garde la Baustelle proposée)
   'manuell',      -- refusé puis réaffecté manuellement à une autre Baustelle
   'abgelehnt'     -- refusé sans Baustelle → coût pauschalisé (Umlage)
 );
+exception when duplicate_object then null; end $$;
 
 -- ---------------------------------------------------------------------------
 -- 1) agg_kosten_baustelle — agrégat par delta (§2.9). Aucun accès client
 --    direct : lecture via la vue stats_rentabilitaet_baustelle.
 -- ---------------------------------------------------------------------------
-create table public.agg_kosten_baustelle (
+create table if not exists public.agg_kosten_baustelle (
   baustelle_id uuid not null references public.baustellen (id) on delete cascade,
   tag          date not null,
   lohn         numeric(12,2) not null default 0,
@@ -7772,7 +8076,7 @@ comment on table public.agg_kosten_baustelle is
 
 -- UPSERT par delta (jamais de refresh complet). service_role uniquement :
 -- appelé par les triggers (definer) et par les modules Lohn/Material/Kraftstoff.
-create function public.agg_kosten_baustelle_delta(
+create or replace function public.agg_kosten_baustelle_delta(
   p_baustelle  uuid,
   p_tag        date,
   p_lohn       numeric default 0,
@@ -7804,7 +8108,7 @@ grant execute on function public.agg_kosten_baustelle_delta(uuid, date, numeric,
 --    qui remonte ; verbucht_* = mémoire de ce qui a été porté dans l'agg
 --    (delta fiable même si la décision change).
 -- ---------------------------------------------------------------------------
-create table public.kosten_zuordnungen (
+create table if not exists public.kosten_zuordnungen (
   id                     uuid primary key default gen_random_uuid(),
   kosten_position_id     uuid not null unique references public.kosten_positionen (id) on delete cascade,
   vorschlag_baustelle_id uuid references public.baustellen (id) on delete set null,  -- null = Pauschal-Umlage
@@ -7820,14 +8124,14 @@ create table public.kosten_zuordnungen (
   created_at             timestamptz not null default now(),
   updated_at             timestamptz not null default now()
 );
-create index kosten_zuordnungen_status_idx on public.kosten_zuordnungen (status);
-create index kosten_zuordnungen_ziel_idx on public.kosten_zuordnungen (ziel_baustelle_id);
+create index if not exists kosten_zuordnungen_status_idx on public.kosten_zuordnungen (status);
+create index if not exists kosten_zuordnungen_ziel_idx on public.kosten_zuordnungen (ziel_baustelle_id);
 comment on table public.kosten_zuordnungen is
   'File de Vorschläge de Zuordnung (Wortlaut §20). vorschlag = à prüfen ; bestaetigt/manuell (avec ziel) → alimente agg_kosten_baustelle.sonstige ; abgelehnt → pauschal.';
 
 -- Auto-Vorschlag : chaque kosten_position qui remonte crée SON Vorschlag
 -- (baustelle proposée = kp.baustelle_id, null = Pauschal-Umlage).
-create function public.kosten_position_vorschlag()
+create or replace function public.kosten_position_vorschlag()
 returns trigger
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -7839,13 +8143,14 @@ begin
   return new;
 end $$;
 
+drop trigger if exists trg_40_vorschlag on public.kosten_positionen;
 create trigger trg_40_vorschlag after insert on public.kosten_positionen
   for each row execute function public.kosten_position_vorschlag();
 
 -- Delta de la Zuordnung vers agg_kosten_baustelle.sonstige. Une Zuordnung
 -- « compte » ssi status ∈ (bestaetigt, manuell) ET ziel_baustelle_id non null
 -- (direkt à une Baustelle) ; abgelehnt/vorschlag → pauschal (0 en direct).
-create function public.kosten_zuordnung_verbuchung()
+create or replace function public.kosten_zuordnung_verbuchung()
 returns trigger
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -7899,6 +8204,7 @@ begin
   return new;
 end $$;
 
+drop trigger if exists trg_45_verbuchung on public.kosten_zuordnungen;
 create trigger trg_45_verbuchung before insert or update or delete on public.kosten_zuordnungen
   for each row execute function public.kosten_zuordnung_verbuchung();
 
@@ -7906,7 +8212,7 @@ create trigger trg_45_verbuchung before insert or update or delete on public.kos
 -- 3) RPC — décisions du Statistiker (kosten.zuordnen). Idempotentes via
 --    client_request_id ; journalisées dans event_log.
 -- ---------------------------------------------------------------------------
-create function public.kosten_zuordnung_bestaetigen(p_zuordnung uuid, p_client_request_id text default null)
+create or replace function public.kosten_zuordnung_bestaetigen(p_zuordnung uuid, p_client_request_id text default null)
 returns public.kosten_zuordnungen
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -7930,7 +8236,7 @@ begin
 end $$;
 grant execute on function public.kosten_zuordnung_bestaetigen(uuid, text) to authenticated, service_role;
 
-create function public.kosten_zuordnung_manuell(p_zuordnung uuid, p_baustelle uuid, p_client_request_id text default null)
+create or replace function public.kosten_zuordnung_manuell(p_zuordnung uuid, p_baustelle uuid, p_client_request_id text default null)
 returns public.kosten_zuordnungen
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -7956,7 +8262,7 @@ begin
 end $$;
 grant execute on function public.kosten_zuordnung_manuell(uuid, uuid, text) to authenticated, service_role;
 
-create function public.kosten_zuordnung_ablehnen(p_zuordnung uuid, p_client_request_id text default null)
+create or replace function public.kosten_zuordnung_ablehnen(p_zuordnung uuid, p_client_request_id text default null)
 returns public.kosten_zuordnungen
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -7989,7 +8295,7 @@ alter table public.rechnung_zuordnungen
 alter table public.rechnung_zuordnungen add column if not exists verbucht_erloes numeric(12,2);
 alter table public.rechnung_zuordnungen add column if not exists verbucht_tag date;
 
-create function public.rechnung_zuordnung_erloes()
+create or replace function public.rechnung_zuordnung_erloes()
 returns trigger
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -8042,6 +8348,7 @@ begin
   return new;
 end $$;
 
+drop trigger if exists trg_45_erloes on public.rechnung_zuordnungen;
 create trigger trg_45_erloes before insert or update or delete on public.rechnung_zuordnungen
   for each row execute function public.rechnung_zuordnung_erloes();
 
@@ -8058,7 +8365,7 @@ alter table public.kraftstoff_anfragen
 alter table public.kraftstoff_anfragen add column if not exists verbucht_bs_betrag numeric(12,2);
 alter table public.kraftstoff_anfragen add column if not exists verbucht_bs_tag date;
 
-create function public.kraftstoff_baustelle_verbuchung()
+create or replace function public.kraftstoff_baustelle_verbuchung()
 returns trigger
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -8114,6 +8421,7 @@ begin
   return new;
 end $$;
 
+drop trigger if exists trg_25_kosten_baustelle on public.kraftstoff_anfragen;
 create trigger trg_25_kosten_baustelle before insert or update or delete on public.kraftstoff_anfragen
   for each row execute function public.kraftstoff_baustelle_verbuchung();
 
@@ -8125,7 +8433,7 @@ create trigger trg_25_kosten_baustelle before insert or update or delete on publ
 --    pro_kopf_tag). Colonne « pauschal_umlage » = traçabilité (§64).
 --    Réservée rentabilitaet.select (§3.4 stats_voll).
 -- ---------------------------------------------------------------------------
-create view public.stats_rentabilitaet_baustelle
+create or replace view public.stats_rentabilitaet_baustelle
 with (security_barrier = true) as
 with basis as (
   select a.baustelle_id,
@@ -8165,8 +8473,10 @@ comment on view public.stats_rentabilitaet_baustelle is
 -- ---------------------------------------------------------------------------
 -- 7) Triggers techniques (updated_at + audit) + RLS.
 -- ---------------------------------------------------------------------------
+drop trigger if exists trg_90_updated_at on public.kosten_zuordnungen;
 create trigger trg_90_updated_at before update on public.kosten_zuordnungen
   for each row execute function public.setze_updated_at();
+drop trigger if exists trg_99_audit on public.kosten_zuordnungen;
 create trigger trg_99_audit after insert or update or delete on public.kosten_zuordnungen
   for each row execute function public.audit_zeile();
 -- Pas d'audit sur agg_kosten_baustelle (agrégat dérivé).
@@ -8178,6 +8488,7 @@ alter table public.kosten_zuordnungen   enable row level security;
 
 -- kosten_zuordnungen : lecture kosten.select (Statistiker/Verwaltung/direction) ;
 -- écriture par les RPC security definer uniquement (pas de policy write client).
+drop policy if exists kosten_zuordnungen_select on public.kosten_zuordnungen;
 create policy kosten_zuordnungen_select on public.kosten_zuordnungen
   for select to authenticated using ((select public.authorize('kosten.select')));
 

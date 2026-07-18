@@ -38,10 +38,12 @@
 --    rechnung_zuordnung_typ) : vorschlag (proposé par l'app, à confirmer) /
 --    manuell (posé/ajusté par le LN-Manager, confirmé d'emblée).
 -- ---------------------------------------------------------------------------
+do $$ begin
 create type public.ln_zuordnung_typ as enum (
   'vorschlag',  -- span proposé par l'app pour la Baustellenbox — à confirmer
   'manuell'     -- période/Baustelle ajustées à la main par le LN-Manager
 );
+exception when duplicate_object then null; end $$;
 
 -- ---------------------------------------------------------------------------
 -- 2) leistungsnachweise : colonnes Leistungszeitraum + confirmation de Zuordnung.
@@ -76,13 +78,13 @@ create index if not exists leistungsnachweise_zeitraum_idx
 -- 3) ln_schichten — liaison N:N LN ↔ Schichten couvertes par le Zeitraum.
 --    Un LN de Zeitraum coche le LN sur CHACUNE de ces Schichten à l'acceptation.
 -- ---------------------------------------------------------------------------
-create table public.ln_schichten (
+create table if not exists public.ln_schichten (
   ln_id      uuid not null references public.leistungsnachweise (id) on delete cascade,
   schicht_id uuid not null references public.schichten (id) on delete cascade,
   created_at timestamptz not null default now(),
   primary key (ln_id, schicht_id)
 );
-create index ln_schichten_schicht_idx on public.ln_schichten (schicht_id);
+create index if not exists ln_schichten_schicht_idx on public.ln_schichten (schicht_id);
 comment on table public.ln_schichten is
   'Schichten couvertes par un LN de Leistungszeitraum (Baustellenbox). Écrite par RPC.';
 
@@ -91,7 +93,7 @@ comment on table public.ln_schichten is
 --    Sous josan.intern (comme ln_pruefen) → exempté du contrôle colonne par
 --    colonne (ln_status n'appartient à aucun rôle applicatif).
 -- ---------------------------------------------------------------------------
-create function public.ln_schichten_haken(p_ln_id uuid, p_wert text)
+create or replace function public.ln_schichten_haken(p_ln_id uuid, p_wert text)
 returns int
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -113,7 +115,7 @@ grant execute on function public.ln_schichten_haken(uuid, text) to service_role;
 
 -- Helper interne : (re)calcule ln_schichten = toutes les Schichten de la
 -- Baustelle dans [von, bis]. Retourne le nombre de Schichten liées.
-create function public.ln_schichten_neu_berechnen(
+create or replace function public.ln_schichten_neu_berechnen(
   p_ln_id uuid, p_baustelle_id uuid, p_von date, p_bis date
 ) returns int
 language plpgsql
@@ -144,7 +146,7 @@ grant execute on function public.ln_schichten_neu_berechnen(uuid, uuid, date, da
 --    recalculé. Le LN reste en 'angefordert' + zuordnung_typ='vorschlag' tant
 --    que le LN-Manager n'a pas accepté (zuordnung_bestaetigt_am null).
 -- ---------------------------------------------------------------------------
-create function public.ln_zeitraum_vorschlag(
+create or replace function public.ln_zeitraum_vorschlag(
   p_baustelle_id uuid,
   p_von          date,
   p_bis          date,
@@ -217,7 +219,7 @@ grant execute on function public.ln_zeitraum_vorschlag(uuid, date, date, text) t
 --    Zuordnung devient définitive (bestaetigt_von/am posés), le LN passe
 --    'akzeptiert' et se coche sur TOUTES les Schichten du Zeitraum.
 -- ---------------------------------------------------------------------------
-create function public.ln_zuordnung_bestaetigen(
+create or replace function public.ln_zuordnung_bestaetigen(
   p_ln_id      uuid,
   p_request_id text default null
 ) returns jsonb
@@ -282,7 +284,7 @@ grant execute on function public.ln_zuordnung_bestaetigen(uuid, text) to authent
 --    Les Schichten qui sortent du nouveau périmètre sont décochées, celles du
 --    nouveau Zeitraum sont cochées.
 -- ---------------------------------------------------------------------------
-create function public.ln_zuordnung_manuell(
+create or replace function public.ln_zuordnung_manuell(
   p_ln_id        uuid,
   p_baustelle_id uuid,
   p_von          date,
@@ -359,6 +361,7 @@ grant execute on function public.ln_zuordnung_manuell(uuid, uuid, date, date, te
 -- ---------------------------------------------------------------------------
 alter table public.ln_schichten enable row level security;
 
+drop policy if exists ln_schichten_select on public.ln_schichten;
 create policy ln_schichten_select on public.ln_schichten
   for select to authenticated
   using (

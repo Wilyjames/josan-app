@@ -117,7 +117,7 @@ end $$;
 --    précisément le rôle de la RPC de les poser correctement).
 --    bestaetigt → bestaetigte_version = version COURANTE du Schicht.
 -- ---------------------------------------------------------------------------
-create function public.zuweisung_antwort_anwenden(
+create or replace function public.zuweisung_antwort_anwenden(
   p_zuweisung     uuid,
   p_status        public.zuweisung_status,
   p_grund         text,
@@ -168,7 +168,7 @@ grant execute on function public.zuweisung_antwort_anwenden(uuid, public.zuweisu
 --    ablehnen / pendeln) : contrôle de propriété, gate d'idempotence,
 --    application, retour jsonb.
 -- ---------------------------------------------------------------------------
-create function public.rpc_schicht_antwort(
+create or replace function public.rpc_schicht_antwort(
   p_zuweisung  uuid,
   p_status     public.zuweisung_status,
   p_grund      text,
@@ -230,7 +230,7 @@ revoke execute on function public.rpc_schicht_antwort(uuid, public.zuweisung_sta
 grant execute on function public.rpc_schicht_antwort(uuid, public.zuweisung_status, text, text, text) to service_role;
 
 -- Les trois RPC publiques du Mitarbeiter.
-create function public.schicht_bestaetigen(p_zuweisung_id uuid, p_request_id text default null)
+create or replace function public.schicht_bestaetigen(p_zuweisung_id uuid, p_request_id text default null)
 returns jsonb
 language sql
 security definer set search_path = public, pg_temp
@@ -238,7 +238,7 @@ as $$
   select public.rpc_schicht_antwort(p_zuweisung_id, 'bestaetigt', null, p_request_id, 'schicht_bestaetigen')
 $$;
 
-create function public.schicht_ablehnen(p_zuweisung_id uuid, p_grund text default null, p_request_id text default null)
+create or replace function public.schicht_ablehnen(p_zuweisung_id uuid, p_grund text default null, p_request_id text default null)
 returns jsonb
 language sql
 security definer set search_path = public, pg_temp
@@ -246,7 +246,7 @@ as $$
   select public.rpc_schicht_antwort(p_zuweisung_id, 'abgelehnt', p_grund, p_request_id, 'schicht_ablehnen')
 $$;
 
-create function public.schicht_pendeln(p_zuweisung_id uuid, p_request_id text default null)
+create or replace function public.schicht_pendeln(p_zuweisung_id uuid, p_request_id text default null)
 returns jsonb
 language sql
 security definer set search_path = public, pg_temp
@@ -265,7 +265,7 @@ grant execute on function public.schicht_pendeln(uuid, text) to authenticated, s
 --    version courante de SON Schicht ; les abgelehnt ne sont pas touchées ;
 --    les Schichten storniert/Ausfall sont ignorés. Retourne le détail.
 -- ---------------------------------------------------------------------------
-create function public.woche_bestaetigen(p_jahr int, p_kw int, p_request_id text default null)
+create or replace function public.woche_bestaetigen(p_jahr int, p_kw int, p_request_id text default null)
 returns jsonb
 language plpgsql
 security definer set search_path = public, pg_temp
@@ -342,7 +342,7 @@ grant execute on function public.woche_bestaetigen(int, int, text) to authentica
 --    consigne la réponse reçue sur WhatsApp. RIEN n'est appliqué à la
 --    Zuweisung avant validation (§19 : l'Einsatzleiter prüft et valide).
 -- ---------------------------------------------------------------------------
-create function public.whatsapp_rueckmeldung_erfassen(
+create or replace function public.whatsapp_rueckmeldung_erfassen(
   p_zuweisung_id uuid,
   p_antwort      public.whatsapp_antwort,
   p_zeitpunkt    timestamptz default now(),
@@ -395,7 +395,7 @@ grant execute on function public.whatsapp_rueckmeldung_erfassen(uuid, public.wha
 --    message WhatsApp (l'horodatage le plus récent fait foi) — dans ce cas
 --    la Rückmeldung est marquée validée mais non appliquée.
 -- ---------------------------------------------------------------------------
-create function public.whatsapp_rueckmeldung_validieren(
+create or replace function public.whatsapp_rueckmeldung_validieren(
   p_id         uuid,
   p_akzeptiert boolean,
   p_request_id text default null

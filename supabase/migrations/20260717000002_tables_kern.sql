@@ -12,7 +12,7 @@
 -- 1) app_config — configuration runtime en données (PLAN-V2.md §2 intro).
 --    Valeurs par défaut : voir supabase/seed.sql.
 -- ---------------------------------------------------------------------------
-create table public.app_config (
+create table if not exists public.app_config (
   key           text primary key,
   value         jsonb not null,
   geaendert_von uuid references public.profiles (id),
@@ -25,7 +25,7 @@ comment on table public.app_config is
 -- 2) Matrices de droits en données (PLAN-V2.md §3.2) — éditables par
 --    Admin/GF/Teamleiter, chaque modification journalisée (trigger 000003).
 -- ---------------------------------------------------------------------------
-create table public.role_permissions (
+create table if not exists public.role_permissions (
   rolle      public.rolle not null,
   permission text not null,
   primary key (rolle, permission)
@@ -33,7 +33,7 @@ create table public.role_permissions (
 comment on table public.role_permissions is
   'Matrice rôle → permission, lue par authorize() dans toutes les policies RLS.';
 
-create table public.plan_spalten_rechte (
+create table if not exists public.plan_spalten_rechte (
   rolle          public.rolle not null,
   spalte         text not null,
   darf_schreiben boolean not null default true,
@@ -50,7 +50,7 @@ comment on table public.plan_spalten_rechte is
 --    SECURITY DEFINER : lisible même si role_permissions est protégée.
 --    STABLE : indispensable au cache initPlan.
 -- ---------------------------------------------------------------------------
-create function public.authorize(p_permission text)
+create or replace function public.authorize(p_permission text)
 returns boolean
 language sql stable
 security definer set search_path = public, pg_temp
@@ -69,7 +69,7 @@ grant execute on function public.authorize(text) to authenticated, service_role;
 -- 3) mitarbeiter — fiche terrain (PLAN-V2.md §2.1). La variante « Sakra »
 --    n'est pas un rôle : funktionen @> '{SAKRA}'.
 -- ---------------------------------------------------------------------------
-create table public.mitarbeiter (
+create table if not exists public.mitarbeiter (
   id               uuid primary key default gen_random_uuid(),
   name             text not null,
   tel              text,
@@ -94,7 +94,7 @@ comment on table public.mitarbeiter is
   'Fiche Mitarbeiter (remplace app:stammdaten). SAKRA = funktionen @> ''{SAKRA}''.';
 
 -- ---------------------------------------------------------------------------
--- 4) profiles — enrichissement v2 SANS casser l'existant (ADD COLUMN IF NOT
+-- 4) profiles — enrichissement v2 SANS casser l'existant (add column if not exists IF NOT
 --    EXISTS uniquement, aucun DROP). La colonne historique mitarbeiter_id
 --    (texte, id KV) reste intacte ; le lien propre v2 est mitarbeiter_uuid.
 -- ---------------------------------------------------------------------------
@@ -115,7 +115,7 @@ comment on column public.profiles.mitarbeiter_uuid is
 -- ---------------------------------------------------------------------------
 -- 5) baustellen + ansprechpartner (PLAN-V2.md §2.2).
 -- ---------------------------------------------------------------------------
-create table public.baustellen (
+create table if not exists public.baustellen (
   id                   uuid primary key default gen_random_uuid(),
   name                 text not null,
   adresse              text,
@@ -131,7 +131,7 @@ create table public.baustellen (
   deleted_at           timestamptz
 );
 
-create table public.ansprechpartner (
+create table if not exists public.ansprechpartner (
   id           uuid primary key default gen_random_uuid(),
   baustelle_id uuid not null references public.baustellen (id) on delete cascade,
   name         text not null,
@@ -141,14 +141,14 @@ create table public.ansprechpartner (
   created_at   timestamptz not null default now(),
   updated_at   timestamptz not null default now()
 );
-create index ansprechpartner_baustelle_idx on public.ansprechpartner (baustelle_id);
+create index if not exists ansprechpartner_baustelle_idx on public.ansprechpartner (baustelle_id);
 
 -- ---------------------------------------------------------------------------
 -- 6) schichten — version int : toute modification MATÉRIELLE (datum, uhrzeit,
 --    baustelle) incrémente version par trigger et fait sauter les
 --    Bestätigungen (PLAN-V2.md §2.2, trigger fichier 000004).
 -- ---------------------------------------------------------------------------
-create table public.schichten (
+create table if not exists public.schichten (
   id           uuid primary key default gen_random_uuid(),
   baustelle_id uuid not null references public.baustellen (id),
   datum        date not null,
@@ -164,8 +164,8 @@ create table public.schichten (
   updated_at   timestamptz not null default now(),
   created_by   uuid references public.profiles (id)
 );
-create index schichten_baustelle_idx on public.schichten (baustelle_id);
-create index schichten_datum_idx on public.schichten (datum);
+create index if not exists schichten_baustelle_idx on public.schichten (baustelle_id);
+create index if not exists schichten_datum_idx on public.schichten (datum);
 comment on column public.schichten.version is
   'Incrémentée par trigger à chaque modification matérielle (datum/von/bis/baustelle_id) — invalide les Bestätigungen (règle verte).';
 
@@ -177,7 +177,7 @@ comment on column public.schichten.version is
 --    aktuelle_schicht_version (synchronisée par trigger, fichier 000004) ;
 --    ist_gruen est alors une vraie colonne générée stockée.
 -- ---------------------------------------------------------------------------
-create table public.zuweisungen (
+create table if not exists public.zuweisungen (
   id                       uuid primary key default gen_random_uuid(),
   schicht_id               uuid not null references public.schichten (id) on delete cascade,
   mitarbeiter_id           uuid not null references public.mitarbeiter (id),
@@ -206,15 +206,15 @@ create table public.zuweisungen (
   created_by               uuid references public.profiles (id),
   unique (schicht_id, mitarbeiter_id)
 );
-create index zuweisungen_mitarbeiter_idx on public.zuweisungen (mitarbeiter_id);
-create index zuweisungen_schicht_idx on public.zuweisungen (schicht_id);
+create index if not exists zuweisungen_mitarbeiter_idx on public.zuweisungen (mitarbeiter_id);
+create index if not exists zuweisungen_schicht_idx on public.zuweisungen (schicht_id);
 comment on column public.zuweisungen.ist_gruen is
   'Règle verte (§2.2) : colonne générée — bestaetigt ET bestaetigte_version = version courante du Schicht. Rouge sinon : heures non comptées.';
 
 -- ---------------------------------------------------------------------------
 -- 8) presence — disponibilités (urlaub/krank/schulung/weg/sonstiges, §2.2).
 -- ---------------------------------------------------------------------------
-create table public.presence (
+create table if not exists public.presence (
   id                uuid primary key default gen_random_uuid(),
   mitarbeiter_id    uuid not null references public.mitarbeiter (id),
   typ               public.presence_typ not null,
@@ -230,12 +230,12 @@ create table public.presence (
   created_by        uuid references public.profiles (id),
   constraint presence_zeitraum check (bis >= von)
 );
-create index presence_ma_zeitraum_idx on public.presence (mitarbeiter_id, von, bis);
+create index if not exists presence_ma_zeitraum_idx on public.presence (mitarbeiter_id, von, bis);
 
 -- ---------------------------------------------------------------------------
 -- 9) urlaub_konto — géré par la Verwaltung, affiché au MA (§2.2 / §23).
 -- ---------------------------------------------------------------------------
-create table public.urlaub_konto (
+create table if not exists public.urlaub_konto (
   id             uuid primary key default gen_random_uuid(),
   mitarbeiter_id uuid not null references public.mitarbeiter (id) on delete cascade,
   jahr           int not null,
@@ -251,7 +251,7 @@ create table public.urlaub_konto (
 -- 10) planungs_faelle — conflits de planification documentés (§2.2, §5).
 --     Visibles Einsatzleiter + Admin/GF/Teamleiter.
 -- ---------------------------------------------------------------------------
-create table public.planungs_faelle (
+create table if not exists public.planungs_faelle (
   id              uuid primary key default gen_random_uuid(),
   zuweisung_id    uuid references public.zuweisungen (id) on delete set null,
   presence_id     uuid references public.presence (id) on delete set null,
@@ -267,7 +267,7 @@ create table public.planungs_faelle (
 -- 11) checkins — « je suis sur place » (§2.2). L'écart am vs schichten.von
 --     alimentera le critère puenktlichkeit de la notation (P5).
 -- ---------------------------------------------------------------------------
-create table public.checkins (
+create table if not exists public.checkins (
   id           uuid primary key default gen_random_uuid(),
   zuweisung_id uuid not null unique references public.zuweisungen (id) on delete cascade,
   am           timestamptz not null default now(),
@@ -279,7 +279,7 @@ create table public.checkins (
 -- 12) Matériel (§2.5) — l'Einsatzleiter planifie (mosaïque Einsatz-Tabelle),
 --     la Materialwirtschaft gère statuts & localisation du matériel planifié.
 -- ---------------------------------------------------------------------------
-create table public.material_katalog (
+create table if not exists public.material_katalog (
   id          uuid primary key default gen_random_uuid(),
   name        text not null unique,
   einheit     text not null default 'Stück',
@@ -289,7 +289,7 @@ create table public.material_katalog (
   updated_at  timestamptz not null default now()
 );
 
-create table public.material_bestand (
+create table if not exists public.material_bestand (
   id          uuid primary key default gen_random_uuid(),
   material_id uuid not null references public.material_katalog (id) on delete cascade,
   standort    text not null default 'Lager',
@@ -298,7 +298,7 @@ create table public.material_bestand (
   unique (material_id, standort)
 );
 
-create table public.material_bewegungen (
+create table if not exists public.material_bewegungen (
   id           uuid primary key default gen_random_uuid(),
   material_id  uuid not null references public.material_katalog (id),
   schicht_id   uuid references public.schichten (id) on delete set null,
@@ -312,9 +312,9 @@ create table public.material_bewegungen (
   updated_at   timestamptz not null default now(),
   created_by   uuid references public.profiles (id)
 );
-create index material_bewegungen_material_idx on public.material_bewegungen (material_id);
-create index material_bewegungen_schicht_idx on public.material_bewegungen (schicht_id);
-create index material_bewegungen_baustelle_idx on public.material_bewegungen (baustelle_id);
+create index if not exists material_bewegungen_material_idx on public.material_bewegungen (material_id);
+create index if not exists material_bewegungen_schicht_idx on public.material_bewegungen (schicht_id);
+create index if not exists material_bewegungen_baustelle_idx on public.material_bewegungen (baustelle_id);
 
 -- ---------------------------------------------------------------------------
 -- 13) agg_ma_stunden — agrégat par delta (§2.9) : UPSERT par trigger quand
@@ -322,7 +322,7 @@ create index material_bewegungen_baustelle_idx on public.material_bewegungen (ba
 --     Aucun accès client direct (§3.4) : lecture via vues stats_* (phases
 --     ultérieures) — RLS sans policy = deny (fichier 000005).
 -- ---------------------------------------------------------------------------
-create table public.agg_ma_stunden (
+create table if not exists public.agg_ma_stunden (
   mitarbeiter_id uuid not null references public.mitarbeiter (id) on delete cascade,
   tag            date not null,
   netto_min      int not null default 0,
@@ -335,7 +335,7 @@ create table public.agg_ma_stunden (
 -- 14) geo_cache — reprend les clés KV geo:* / route:* (§2.9). Réservé aux
 --     Edge Functions (service_role) : RLS sans policy.
 -- ---------------------------------------------------------------------------
-create table public.geo_cache (
+create table if not exists public.geo_cache (
   key        text primary key,
   value      jsonb not null,
   updated_at timestamptz not null default now()
