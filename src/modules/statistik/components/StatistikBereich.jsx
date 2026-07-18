@@ -1,0 +1,532 @@
+// ============================================================
+//  StatistikBereich — écran du profil STATISTIKER (P7, PLAN-V2 §7-P7,
+//  docs/ANFORDERUNGEN-WORTLAUT.md §20). Quatre menus DÉTAILLÉS, routés
+//  par la prop `view` (le sidebar de la Dispo fournit les entrées) :
+//    · statzuord   — Kosten-Zuordnung : Vorschläge à prüfen (accepter /
+//                    refuser & zuordnen manuell) — Wortlaut §20
+//    · rentab      — Rentabilität je Baustelle (auto) + Pauschal-Umlage
+//                    carburant (Wortlaut §64), tri & filtre Tag/W/M/J
+//    · statkosten  — Kostenmodell : Kosten propres (flexible) + remontées
+//    · defizit     — Defizit-Analyse : mesures + chiffres (Wortlaut §20)
+// ============================================================
+import { useMemo, useState } from "react";
+import { tt } from "../../../i18n.js";
+import { buildGeld } from "../../../lib/geld.js";
+import { clean, euro } from "../../../lib/format.js";
+import { isoDay, dateLabel } from "../../../lib/dates.js";
+import { allEinsaetze } from "../../../lib/woche.js";
+import { useLeitstand } from "../../kraftstoff/hooks.js";
+import { istGenehmigt, betragDerAnfrage } from "../../kraftstoff/logic.js";
+import { kostenKategorieLabel, verteilungLabel } from "../../verwaltung/logic.js";
+import { useStatistik } from "../hooks.js";
+import {
+  PERIODEN, periodeLabel, periodenKey, periodenTitel, inPeriode,
+  zuordnungStatusInfo, kostenZuordnungListe, offeneVorschlaege, kostenPositionLabel,
+  rentabilitaetJeBaustelle, SORT_FELDER, defizitAnalyse,
+  EIGEN_KATEGORIEN, eigeneKostenFehler,
+} from "../logic.js";
+
+const zahl = (s) => (clean(String(s)) === "" ? null : parseFloat(String(s).replace(",", ".")));
+const eur = (x) => euro(Math.round((+x || 0) * 100) / 100);
+const tag = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
+const DEFIZIT_SEL = "statistik:defizit:baustelle";
+
+// Décale l'ancre d'une période (‹ / ›).
+function verschiebe(anker, periode, richtung) {
+  const d = new Date(anker);
+  if (periode === "tag") d.setDate(d.getDate() + richtung);
+  else if (periode === "woche") d.setDate(d.getDate() + 7 * richtung);
+  else if (periode === "monat") d.setMonth(d.getMonth() + richtung);
+  else d.setFullYear(d.getFullYear() + richtung);
+  return d;
+}
+
+// PeriodSwitch commun (Tag/Woche/Monat/Jahr + navigation) — PLAN-V2 §1.6.
+function PeriodSwitch({ periode, setPeriode, anker, setAnker }) {
+  return (
+    <div className="st-period">
+      <div className="seg">
+        {PERIODEN.map((p) => (
+          <button key={p} className={periode === p ? "on" : ""} onClick={() => setPeriode(p)}>
+            {tt(periodeLabel(p))}
+          </button>
+        ))}
+      </div>
+      <div className="st-nav">
+        <button onClick={() => setAnker(verschiebe(anker, periode, -1))}>‹</button>
+        <b className="tnum">{periodenTitel(periodenKey(anker, periode), periode)}</b>
+        <button onClick={() => setAnker(verschiebe(anker, periode, 1))}>›</button>
+        <button className="st-heute" onClick={() => setAnker(new Date())}>{tt("Heute")}</button>
+      </div>
+    </div>
+  );
+}
+
+// Assemble toutes les données de rentabilité (buildGeld + Kosten + carburant).
+function useRentabilitaet({ data, fin, fuelwk, rechnreg, ist, st, ksAnfragen, periode, anker, sortBy }) {
+  return useMemo(() => {
+    const geld = buildGeld(data, fin, { fuelwk, rechnreg, ist });
+    // Kraftstoff Besondere Fahrten genehmigt de la période → pauschalisés.
+    const besondereKosten = (ksAnfragen || [])
+      .filter((a) => a && a.besonderheit && istGenehmigt(a.status) && inPeriode(a.createdAt, periode, anker))
+      .reduce((s, a) => s + betragDerAnfrage(a), 0);
+    const res = rentabilitaetJeBaustelle({
+      einsaetze: geld.all, lohnBy: geld.lohnBy, fuelBy: geld.fuelBy, erloes: geld.erloes,
+      kostenPositionen: st.alleKosten, decisions: st.zuordnungen,
+      besondereKosten, periode, ankerIso: anker, sortBy,
+    });
+    return { geld, res };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [data, fin, fuelwk, rechnreg, ist, st.alleKosten, st.zuordnungen, ksAnfragen, periode, anker, sortBy]);
+}
+
+// Baustellen-Namen candidates pour la Zuordnung manuelle (depuis le plan).
+function baustellenNamen(data) {
+  const s = new Set();
+  for (const e of allEinsaetze(data)) if (clean(e.baustelle) && e.baustelle !== "—") s.add(e.baustelle);
+  return [...s].sort((a, b) => a.localeCompare(b, "de"));
+}
+
+// ============================================================
+//  1) KOSTEN-ZUORDNUNG — Vorschläge à prüfen (Wortlaut §20)
+// ============================================================
+function ZuordnungTab({ st, data, toast }) {
+  const namen = useMemo(() => baustellenNamen(data), [data]);
+  const liste = useMemo(() => kostenZuordnungListe({ kostenPositionen: st.alleKosten, decisions: st.zuordnungen }),
+    [st.alleKosten, st.zuordnungen]);
+  const offen = liste.filter((x) => x.status === "vorschlag");
+  const erledigt = liste.filter((x) => x.status !== "vorschlag");
+
+  const entscheide = async (kp, status, baustelle) => {
+    try {
+      await st.zuordnungSetzen({ kostenId: kp.id, status, baustelle });
+      toast && toast(tt("Zuordnung gespeichert"));
+    } catch (e) { toast && toast(String(e.message || e)); }
+  };
+
+  return (
+    <div className="kf-lt stk">
+      <section className="sec">
+        <div className="sec-h"><span className="sec-n">📥</span>
+          <span className="sec-t">{tt("KOSTEN-ZUORDNUNG — VORSCHLÄGE")} ({offen.length})</span></div>
+        <div className="sec-b">
+          <div className="hint">{tt("Alle Kosten mit Bezug zu einer Baustelle steigen mit einem Zuordnungs-Vorschlag hier auf. Vorschlag annehmen, oder ablehnen und manuell zuordnen.")}</div>
+          {!offen.length && <div className="hint">{tt("Keine offenen Vorschläge — alle Kosten sind zugeordnet.")}</div>}
+          <div className="kf-liste">
+            {offen.map((kp) => (
+              <ZuordnungItem key={kp.id} kp={kp} namen={namen} onEntscheide={entscheide} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="sec">
+        <div className="sec-h"><span className="sec-n">✅</span>
+          <span className="sec-t">{tt("BEREITS ZUGEORDNET")} ({erledigt.length})</span></div>
+        <div className="sec-b">
+          {!erledigt.length && <div className="hint">{tt("Noch nichts entschieden.")}</div>}
+          <div className="kf-liste">
+            {erledigt.map((kp) => (
+              <ZuordnungItem key={kp.id} kp={kp} namen={namen} onEntscheide={entscheide} erledigt />
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+function ZuordnungItem({ kp, namen, onEntscheide, erledigt }) {
+  const [manuell, setManuell] = useState(false);
+  const [bs, setBs] = useState(kp.zielBaustelle || (namen[0] || ""));
+  const chip = zuordnungStatusInfo(kp.status);
+  const quelleLabel = kp.eigen ? tt("Statistiker (selbst)") : tt("Verwaltung");
+  return (
+    <div className={"kf-item " + chip.farbe}>
+      <div className="kf-item-h">
+        <b className="kf-item-t">💶 {kostenPositionLabel(kp)}</b>
+        <span className={"kf-chip " + chip.farbe}>{tt(chip.label)}</span>
+      </div>
+      <div className="kf-item-z">
+        <span>{eur(kp.betrag)}</span>
+        <span>{kostenKategorieLabel(kp.kategorie)}</span>
+        <span>📅 {tag(kp.datum)}</span>
+        <span>↗ {quelleLabel}</span>
+      </div>
+      <div className="kf-item-g">
+        🎯 {tt("Vorschlag")}: <b>{kp.vorschlag.label}</b>
+        {kp.status === "manuell" && kp.zielBaustelle ? ` → ${kp.zielBaustelle}` : ""}
+        {kp.status === "abgelehnt" ? ` → ${tt("Pauschal-Umlage")}` : ""}
+      </div>
+      {!manuell && (
+        <div className="st-actions">
+          {kp.status !== "bestaetigt" &&
+            <button className="btn ok" onClick={() => onEntscheide(kp, "bestaetigt")}>{tt("Vorschlag annehmen")}</button>}
+          <button className="btn" onClick={() => setManuell(true)}>{tt("Manuell zuordnen")}</button>
+          {kp.status !== "abgelehnt" &&
+            <button className="btn warn" onClick={() => onEntscheide(kp, "abgelehnt")}>{tt("Ablehnen → pauschal")}</button>}
+          {erledigt &&
+            <button className="btn ghost" onClick={() => onEntscheide(kp, "vorschlag")}>{tt("Zurücksetzen")}</button>}
+        </div>
+      )}
+      {manuell && (
+        <div className="st-actions">
+          <select className="inp" value={bs} onChange={(e) => setBs(e.target.value)}>
+            {namen.map((n) => <option key={n} value={n}>{n}</option>)}
+          </select>
+          <button className="btn ok" disabled={!bs}
+            onClick={() => { onEntscheide(kp, "manuell", bs); setManuell(false); }}>{tt("Zuordnen")}</button>
+          <button className="btn ghost" onClick={() => setManuell(false)}>{tt("Abbrechen")}</button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ============================================================
+//  2) RENTABILITÄT JE BAUSTELLE — automatique (Wortlaut §20/§64)
+// ============================================================
+function RentabilitaetTab({ ctx, goto }) {
+  const { res } = ctx.rentab;
+  const { periode, anker, setPeriode, setAnker, sortBy, setSortBy } = ctx;
+
+  const csv = () => {
+    let out = "Baustelle;Kunde;Erloes;Lohn;Kraftstoff;Material;Sonstige;Pauschal-Umlage;Kosten;Gewinn;Marge%\n";
+    for (const r of res.zeilen)
+      out += [r.baustelle, r.kunde, r.erloes, r.lohn, r.kraftstoff, r.material, r.sonstige,
+        r.pauschalUmlage, r.kosten, r.gewinn, r.marge ?? ""].join(";") + "\n";
+    const blob = new Blob([out], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = `Josan_Rentabilitaet_${res.ankerKey}.csv`;
+    a.click(); URL.revokeObjectURL(url);
+    ctx.toast && ctx.toast(tt("CSV exportiert"));
+  };
+
+  const analyse = (r) => {
+    try { sessionStorage.setItem(DEFIZIT_SEL, r.baustelle); } catch { /* noop */ }
+    goto && goto("defizit");
+  };
+
+  return (
+    <div className="kf-lt stk">
+      <section className="sec">
+        <div className="sec-h"><span className="sec-n">📈</span>
+          <span className="sec-t">{tt("RENTABILITÄT JE BAUSTELLE")}</span>
+          <span className="grow" />
+          <div style={{ padding: "0 12px", display: "flex", gap: 8, alignItems: "center" }}>
+            <label className="st-sortl">{tt("Sortierung")}
+              <select className="inp" value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
+                {SORT_FELDER.map((f) => <option key={f} value={f}>{tt(sortLabel(f))}</option>)}
+              </select>
+            </label>
+            <button className="btn" onClick={csv}>{tt("CSV")}</button>
+          </div>
+        </div>
+        <div className="sec-b">
+          <PeriodSwitch periode={periode} setPeriode={setPeriode} anker={anker} setAnker={setAnker} />
+
+          {/* Bandeau Pauschal-Umlage — traçable (Wortlaut §64). */}
+          {res.pauschal.gesamt > 0 && (
+            <div className="st-pausch">
+              🔁 <b>{tt("Pauschal-Umlage")}:</b> {eur(res.pauschal.gesamt)} {tt("auf")} {res.pauschal.anzahlBaustellen} {tt("Baustellen verteilt")}
+              {" — "}{tt("davon Besondere Fahrten (Kraftstoff)")} {eur(res.pauschal.carburant)}
+              {res.pauschal.kosten > 0 ? ` + ${tt("globale Kosten")} ${eur(res.pauschal.kosten)}` : ""}
+              {" ("}{tt("Schlüssel: pro Kopf & Tag")}{")"}
+            </div>
+          )}
+
+          {!res.zeilen.length && <div className="hint">{tt("Keine Baustellen mit Aktivität in diesem Zeitraum.")}</div>}
+          {!!res.zeilen.length && (
+            <div className="tbl-wrap">
+              <table className="tbl st-rent">
+                <thead><tr>
+                  <th>{tt("Baustelle")}</th><th>{tt("Kunde")}</th>
+                  <th className="r">{tt("Erlös")}</th><th className="r">{tt("Lohn")}</th>
+                  <th className="r">{tt("Kraftstoff")}</th><th className="r">{tt("Sonstige")}</th>
+                  <th className="r">{tt("davon Pauschal")}</th><th className="r">{tt("Kosten")}</th>
+                  <th className="r">{tt("Gewinn")}</th><th className="r">{tt("Marge")}</th><th />
+                </tr></thead>
+                <tbody>
+                  {res.zeilen.map((r) => (
+                    <tr key={r.baustelle} className={r.defizit ? "st-neg" : ""}>
+                      <td><b>{r.baustelle}</b></td>
+                      <td className="muted">{r.kunde || "—"}</td>
+                      <td className="r tnum">{eur(r.erloes)}</td>
+                      <td className="r tnum">{eur(r.lohn)}</td>
+                      <td className="r tnum">{eur(r.kraftstoff)}</td>
+                      <td className="r tnum">{eur(r.sonstige)}</td>
+                      <td className="r tnum muted">{eur(r.pauschalUmlage)}</td>
+                      <td className="r tnum">{eur(r.kosten)}</td>
+                      <td className={"r tnum " + (r.gewinn < 0 ? "st-rot" : "st-gruen")}>
+                        <b>{r.gewinn >= 0 ? "▲ " : "▼ "}{eur(r.gewinn)}</b></td>
+                      <td className="r tnum">{r.marge == null ? "—" : r.marge + " %"}</td>
+                      <td className="r">
+                        <button className="btn ghost sm" onClick={() => analyse(r)}>
+                          {r.defizit ? tt("Analysieren") : tt("Details")}
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+                <tfoot><tr className="st-sum">
+                  <td><b>{tt("Summe")}</b></td><td />
+                  <td className="r tnum"><b>{eur(res.summe.erloes)}</b></td>
+                  <td className="r tnum">{eur(res.summe.lohn)}</td>
+                  <td className="r tnum">{eur(res.summe.kraftstoff)}</td>
+                  <td className="r tnum">{eur(res.summe.sonstige)}</td>
+                  <td className="r tnum muted">{eur(res.summe.pauschalUmlage)}</td>
+                  <td className="r tnum"><b>{eur(res.summe.kosten)}</b></td>
+                  <td className={"r tnum " + (res.summe.gewinn < 0 ? "st-rot" : "st-gruen")}>
+                    <b>{eur(res.summe.gewinn)}</b></td>
+                  <td className="r tnum">{res.summe.marge == null ? "—" : res.summe.marge + " %"}</td>
+                  <td />
+                </tr></tfoot>
+              </table>
+            </div>
+          )}
+          {!!res.summe.defizitaer && (
+            <div className="hint st-warnhint">⚠️ {res.summe.defizitaer} {tt("Baustelle(n) im Minus — im Reiter Defizit-Analyse prüfen.")}</div>
+          )}
+        </div>
+      </section>
+    </div>
+  );
+}
+function sortLabel(f) {
+  switch (f) {
+    case "gewinn": return "Gewinn (Defizit zuerst)";
+    case "erloes": return "Erlös";
+    case "kosten": return "Kosten";
+    case "marge":  return "Marge";
+    case "name":   return "Name";
+    default:       return f;
+  }
+}
+
+// ============================================================
+//  3) KOSTENMODELL — Kosten propres (flexible) + remontées (lecture)
+// ============================================================
+function KostenTab({ st, data, toast }) {
+  const leer = { kategorie: "frei", kategorieFrei: "", bezeichnung: "", betrag: "", datum: isoDay(new Date()), baustelle: "", verteilungsregel: "direkt" };
+  const [form, setForm] = useState(leer);
+  const namen = useMemo(() => baustellenNamen(data), [data]);
+
+  const speichern = async () => {
+    const fehler = eigeneKostenFehler({ ...form, betrag: zahl(form.betrag) });
+    if (fehler) { toast && toast(tt(fehler)); return; }
+    try {
+      await st.eigeneKostenSpeichern({ ...form, betrag: zahl(form.betrag) });
+      setForm(leer);
+      toast && toast(tt("Kosten erfasst"));
+    } catch (e) { toast && toast(String(e.message || e)); }
+  };
+  const loeschen = async (id) => { await st.eigeneKostenLoeschen(id); toast && toast(tt("Gelöscht")); };
+
+  return (
+    <div className="kf-lt stk">
+      <section className="sec">
+        <div className="sec-h"><span className="sec-n">➕</span>
+          <span className="sec-t">{tt("EIGENE KOSTEN ERFASSEN")}</span></div>
+        <div className="sec-b">
+          <div className="hint">{tt("Der Statistiker bleibt flexibel: eigene Kosten und freie Kategorien zusätzlich zu den Remontées aus den Abteilungen.")}</div>
+          <div className="st-form">
+            <label>{tt("Kategorie")}
+              <select className="inp" value={form.kategorie} onChange={(e) => setForm({ ...form, kategorie: e.target.value })}>
+                {EIGEN_KATEGORIEN.map((k) => <option key={k} value={k}>{kostenKategorieLabel(k)}</option>)}
+              </select>
+            </label>
+            {form.kategorie === "frei" && (
+              <label>{tt("Freie Kategorie")}
+                <input className="inp" value={form.kategorieFrei} onChange={(e) => setForm({ ...form, kategorieFrei: e.target.value })} placeholder={tt("Bezeichnung")} />
+              </label>
+            )}
+            <label>{tt("Bezeichnung")}
+              <input className="inp" value={form.bezeichnung} onChange={(e) => setForm({ ...form, bezeichnung: e.target.value })} />
+            </label>
+            <label>{tt("Betrag")} (€)
+              <input className="inp" inputMode="decimal" value={form.betrag} onChange={(e) => setForm({ ...form, betrag: e.target.value })} />
+            </label>
+            <label>{tt("Datum")}
+              <input className="inp" type="date" value={form.datum} onChange={(e) => setForm({ ...form, datum: e.target.value })} />
+            </label>
+            <label>{tt("Baustelle")}
+              <select className="inp" value={form.baustelle} onChange={(e) => setForm({ ...form, baustelle: e.target.value })}>
+                <option value="">{tt("— Pauschal / global —")}</option>
+                {namen.map((n) => <option key={n} value={n}>{n}</option>)}
+              </select>
+            </label>
+            <label>{tt("Verteilung")}
+              <select className="inp" value={form.verteilungsregel} onChange={(e) => setForm({ ...form, verteilungsregel: e.target.value })}>
+                <option value="direkt">{verteilungLabel("direkt")}</option>
+                <option value="pro_kopf_tag">{verteilungLabel("pro_kopf_tag")}</option>
+              </select>
+            </label>
+            <button className="btn ok" onClick={speichern}>{tt("Speichern")}</button>
+          </div>
+        </div>
+      </section>
+
+      <section className="sec">
+        <div className="sec-h"><span className="sec-n">📋</span>
+          <span className="sec-t">{tt("EIGENE KOSTEN")} ({st.eigeneKosten.length})</span></div>
+        <div className="sec-b">
+          {!st.eigeneKosten.length && <div className="hint">{tt("Noch keine eigenen Kosten erfasst.")}</div>}
+          <div className="kf-liste">
+            {st.eigeneKosten.map((k) => (
+              <div key={k.id} className="kf-item blau">
+                <div className="kf-item-h"><b className="kf-item-t">💶 {kostenPositionLabel(k)}</b>
+                  <span className="kf-chip blau">{eur(k.betrag)}</span></div>
+                <div className="kf-item-z">
+                  <span>{kostenKategorieLabel(k.kategorie)}</span>
+                  <span>📅 {tag(k.datum)}</span>
+                  <span>🎯 {k.baustelle || tt("Pauschal / global")}</span>
+                </div>
+                <div className="st-actions">
+                  <button className="btn ghost sm" onClick={() => loeschen(k.id)}>{tt("Löschen")}</button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="sec">
+        <div className="sec-h"><span className="sec-n">↗</span>
+          <span className="sec-t">{tt("REMONTÉES AUS DEN ABTEILUNGEN")} ({st.verwaltungKosten.length})</span></div>
+        <div className="sec-b">
+          <div className="hint">{tt("Von der Verwaltung erfasste Kosten (Steuern, PSA, Verpflegung, Ausbildung, Leasing …) — hier nur zur Ansicht; Zuordnung im Reiter Kosten-Zuordnung.")}</div>
+          {!st.verwaltungKosten.length && <div className="hint">{tt("Keine Remontées.")}</div>}
+          <div className="kf-liste">
+            {st.verwaltungKosten.map((k) => (
+              <div key={k.id} className="kf-item">
+                <div className="kf-item-h"><b className="kf-item-t">💶 {kostenPositionLabel(k)}</b>
+                  <span className="kf-chip grau">{eur(k.betrag)}</span></div>
+                <div className="kf-item-z">
+                  <span>{kostenKategorieLabel(k.kategorie)}</span>
+                  <span>📅 {tag(k.datum)}</span>
+                  <span>🎯 {k.baustelle || tt("Pauschal / global")}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+// ============================================================
+//  4) DEFIZIT-ANALYSE — mesures + chiffres (Wortlaut §20)
+// ============================================================
+function DefizitTab({ ctx }) {
+  const { res } = ctx.rentab;
+  const zeilen = res.zeilen;
+  const start = (() => {
+    let s = null;
+    try { s = sessionStorage.getItem(DEFIZIT_SEL); } catch { /* noop */ }
+    if (s && zeilen.some((r) => r.baustelle === s)) return s;
+    const defizit = zeilen.find((r) => r.defizit);
+    return (defizit || zeilen[0] || {}).baustelle || "";
+  })();
+  const [sel, setSel] = useState(start);
+  const row = zeilen.find((r) => r.baustelle === sel) || zeilen[0] || null;
+  const an = useMemo(() => (row ? defizitAnalyse(row, zeilen) : null), [row, zeilen]);
+
+  if (!zeilen.length) return <div className="kf-lt stk"><section className="sec"><div className="sec-b"><div className="hint">{tt("Keine Baustellen mit Aktivität in diesem Zeitraum.")}</div></div></section></div>;
+
+  return (
+    <div className="kf-lt stk">
+      <section className="sec">
+        <div className="sec-h"><span className="sec-n">🔎</span>
+          <span className="sec-t">{tt("DEFIZIT-ANALYSE")}</span>
+          <span className="grow" />
+          <div style={{ padding: "0 12px" }}>
+            <select className="inp" value={sel} onChange={(e) => setSel(e.target.value)}>
+              {zeilen.map((r) => <option key={r.baustelle} value={r.baustelle}>
+                {(r.defizit ? "▼ " : "▲ ") + r.baustelle} ({eur(r.gewinn)})
+              </option>)}
+            </select>
+          </div>
+        </div>
+        <div className="sec-b">
+          <PeriodSwitch periode={ctx.periode} setPeriode={ctx.setPeriode} anker={ctx.anker} setAnker={ctx.setAnker} />
+
+          {row && an && (
+            <>
+              <div className={"st-verdict " + (row.defizit ? "neg" : "pos")}>
+                {row.defizit
+                  ? <>⚠️ {tt("Defizitär")} — {tt("Fehlbetrag")} <b>{eur(an.fehlbetrag)}</b> ({tt("Erlös")} {eur(row.erloes)} − {tt("Kosten")} {eur(row.kosten)})</>
+                  : <>✅ {tt("Profitabel")} — {tt("Gewinn")} <b>{eur(row.gewinn)}</b>{row.marge != null ? ` (${tt("Marge")} ${row.marge} %)` : ""}</>}
+                <span className="st-basis">{tt("Vergleich mit")} {an.vergleichsbasis} {an.vergleichKunde ? tt("Baustellen desselben Kunden") : tt("Baustellen")}</span>
+              </div>
+
+              {/* Décomposition par poste vs médiane comparable */}
+              <div className="tbl-wrap">
+                <table className="tbl">
+                  <thead><tr>
+                    <th>{tt("Kostenposten")}</th><th className="r">{tt("Betrag")}</th><th className="r">{tt("Anteil")}</th>
+                    <th className="r">{tt("Median vergleichbar")}</th><th className="r">{tt("Abweichung")}</th>
+                  </tr></thead>
+                  <tbody>
+                    {an.posten.map((p) => (
+                      <tr key={p.key} className={p.ueberMedian > 0.5 ? "st-neg" : ""}>
+                        <td>{tt(p.label)}</td>
+                        <td className="r tnum">{eur(p.wert)}</td>
+                        <td className="r tnum">{p.anteil} %</td>
+                        <td className="r tnum muted">{eur(p.median)}</td>
+                        <td className={"r tnum " + (p.ueberMedian > 0.5 ? "st-rot" : "")}>
+                          {p.ueberMedian > 0 ? "+" : ""}{eur(p.ueberMedian)}
+                          {p.abweichungProz != null ? ` (${p.abweichungProz > 0 ? "+" : ""}${p.abweichungProz} %)` : ""}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              {/* Mesures chiffrées */}
+              <div className="sec-sub">🛠️ {tt("MASSNAHMEN & HEBEL")}</div>
+              {!an.massnahmen.length && <div className="hint">{tt("Keine auffälligen Hebel — Baustelle im grünen Bereich.")}</div>}
+              <div className="kf-liste">
+                {an.massnahmen.map((m, i) => (
+                  <div key={m.hebel + i} className="kf-item orange">
+                    <div className="kf-item-h">
+                      <b className="kf-item-t">💡 {m.text}</b>
+                      {m.betrag > 0 && <span className="kf-chip gruen">{eur(m.betrag)}</span>}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
+        </div>
+      </section>
+    </div>
+  );
+}
+
+// ============================================================
+//  Écran — routage par `view`
+// ============================================================
+export default function StatistikBereich({ view, data, fin, fuelwk, rechnreg, ist, toast, goto }) {
+  const st = useStatistik();
+  const ks = useLeitstand();
+  const [periode, setPeriode] = useState("jahr");
+  const [anker, setAnker] = useState(() => new Date());
+  const [sortBy, setSortBy] = useState("gewinn");
+
+  const rentab = useRentabilitaet({
+    data, fin, fuelwk, rechnreg, ist, st, ksAnfragen: ks.anfragen,
+    periode, anker, sortBy,
+  });
+  const ctx = { rentab, periode, setPeriode, anker, setAnker, sortBy, setSortBy, toast };
+
+  if (st.laedt) return <div className="kf-lt stk"><section className="sec"><div className="sec-b"><div className="hint">{tt("Lädt …")}</div></div></section></div>;
+
+  if (view === "statzuord") return <ZuordnungTab st={st} data={data} toast={toast} />;
+  if (view === "rentab")    return <RentabilitaetTab ctx={ctx} goto={goto} />;
+  if (view === "statkosten") return <KostenTab st={st} data={data} toast={toast} />;
+  if (view === "defizit")   return <DefizitTab ctx={ctx} />;
+  return <RentabilitaetTab ctx={ctx} goto={goto} />;
+}

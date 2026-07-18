@@ -302,6 +302,20 @@ insert into public.role_permissions (rolle, permission) values
   ('administrator',      'kosten.write')
 on conflict do nothing;
 
+-- P7 — Statistiker (§20/§64) : Zuordnung des Kosten qui remontent (accepter le
+-- Vorschlag / refuser / manuell) réservée au Statistiker + Admin ; la vue de
+-- rentabilité par chantier (stats_voll, §3.4) est lisible par Statistiker/Lohn/
+-- GF/Teamleiter/Admin.
+insert into public.role_permissions (rolle, permission) values
+  ('statistiker',        'kosten.zuordnen'),
+  ('administrator',      'kosten.zuordnen'),
+  ('statistiker',        'rentabilitaet.select'),
+  ('lohn',               'rentabilitaet.select'),
+  ('geschaeftsfuehrung', 'rentabilitaet.select'),
+  ('teamleiter',         'rentabilitaet.select'),
+  ('administrator',      'rentabilitaet.select')
+on conflict do nothing;
+
 -- P5 — Notation (§2.6, §3.4) : note & Stellungnahmen visibles Einsatzleiter +
 -- direction (Teamleiter/GF/Admin), JAMAIS le Mitarbeiter (DSGVO). Écriture
 -- manuelle par la direction ; les triggers (definer) alimentent le reste.

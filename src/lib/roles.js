@@ -14,7 +14,7 @@ export const DROLE_LABEL={master:"Administrator",chefin:"Geschäftsführung",tea
 export const DROLE_IC={master:"👑",chefin:"💼",teamleiter:"🎯",einsatzleiter:"🧭",statistiker:"📊",lohn:"💶",kraftstoff:"⛽",fuhrpark:"🚐",verwaltung:"🗂️",material:"📦",lnb:"✅"};
 export const DROLE_DESC={chefin:"voller Zugriff (wie Master)",teamleiter:"Koordination · Aufgaben zuweisen & überwachen · Eskalationen · Sakra-Kanal · Verlauf global",
   einsatzleiter:"Cockpit · Planung · Bilanz · WhatsApp · Mitteilungen · Anträge (nur Urlaub/Krank/Tausch)",
-  statistiker:"Statistik & Gewinn-Cockpit · Übersichten · Bilanz (Lesen)",kraftstoff:"Kraftstoff-Anfragen · Belege & Konten · Bericht · Wochenplan (nur Lesen, Spalte „mit Auto“)",
+  statistiker:"Rentabilität je Baustelle · Kosten-Zuordnung (Vorschläge) · Kostenmodell · Defizit-Analyse · Gewinn-Cockpit",kraftstoff:"Kraftstoff-Anfragen · Belege & Konten · Bericht · Wochenplan (nur Lesen, Spalte „mit Auto“)",
   fuhrpark:"Fahrzeugliste · Zuordnung Auto↔MA · TÜV & Wartung · Ereignisse · Fahrten je Fahrzeug · Kfz-Kosten · Wochenplan (Lesen)",
   verwaltung:"Mitarbeiter-Dossiers (inkl. medizinisch) · Schulungen · Urlaub-Verwaltung · Kosten · PSA & Kleidung",
   lohn:"Lohnabrechnungen & Stundenlöhne",material:"nur Material je Woche",
@@ -44,8 +44,8 @@ export const DISPO_ALLOW={
  // CORRECTION 3 : « diagnose » (Cockpit System-Health) = EXCLUSIF Administrator
  // (Wortlaut : « Accessible uniquement à l'Administrator »). Absent de chefin
  // & de tous les autres profils → n'apparaît que dans le menu du master.
- master:["cockpit","gfcockpit","berichte","koord","todosall","ziele","ueberwachung","monat","finanzen","plan","quartal","bilanz","postfach","fuel","fzliste","fzzuord","fzwartung","fzereignis","fzfahrten","fzkosten","material","ln","wa","unbest","msgs","antr","eingang","lohn","lohnmonat","loehne","speicher","diagnose","stamm","dokumente","schulungen","urlaubverw","kosten","psakleidung","medizinisch","notation","santraege","todos","konto","showroom"],
- chefin:["gfcockpit","berichte","cockpit","koord","todosall","ziele","ueberwachung","monat","finanzen","plan","quartal","bilanz","postfach","fuel","fzliste","fzzuord","fzwartung","fzereignis","fzfahrten","fzkosten","material","ln","wa","unbest","msgs","antr","eingang","lohn","lohnmonat","loehne","speicher","stamm","dokumente","schulungen","urlaubverw","kosten","psakleidung","medizinisch","notation","santraege","todos","konto","showroom"],
+ master:["cockpit","gfcockpit","berichte","koord","todosall","ziele","ueberwachung","monat","finanzen","rentab","statzuord","statkosten","defizit","plan","quartal","bilanz","postfach","fuel","fzliste","fzzuord","fzwartung","fzereignis","fzfahrten","fzkosten","material","ln","wa","unbest","msgs","antr","eingang","lohn","lohnmonat","loehne","speicher","diagnose","stamm","dokumente","schulungen","urlaubverw","kosten","psakleidung","medizinisch","notation","santraege","todos","konto","showroom"],
+ chefin:["gfcockpit","berichte","cockpit","koord","todosall","ziele","ueberwachung","monat","finanzen","rentab","statzuord","statkosten","defizit","plan","quartal","bilanz","postfach","fuel","fzliste","fzzuord","fzwartung","fzereignis","fzfahrten","fzkosten","material","ln","wa","unbest","msgs","antr","eingang","lohn","lohnmonat","loehne","speicher","stamm","dokumente","schulungen","urlaubverw","kosten","psakleidung","medizinisch","notation","santraege","todos","konto","showroom"],
  // Décision 18.07 : le Teamleiter coordonne et überwacht TOUT (objectifs
  // jour/semaine, s'assure que tous les Anfragen sont répondus, tâches
  // bidirectionnelles avec la GF, escalades LN/Bestätigungen, canal Sakras,
@@ -54,7 +54,11 @@ export const DISPO_ALLOW={
  // ziele (Tages-/Wochenziele), ueberwachung (Fortschritt zugewiesener Aufgaben).
  teamleiter:["koord","todosall","ziele","ueberwachung","cockpit",...STATS_BASE,"finanzen","fuel","material","ln","wa","unbest","msgs","antr","notation","santraege","todos","konto","showroom"],
  einsatzleiter:["cockpit",...STATS_BASE,"wa","unbest","msgs","antr","notation","santraege","todos","konto","showroom"],
- statistiker:[...STATS_BASE,"finanzen","todos","konto","showroom"],
+ // P7 : le Statistiker consolide TOUS les Kosten qui remontent (Lohn/Kraftstoff/
+ // Material/kosten_positionen) avec Vorschlag de Zuordnung, calcule la rentabilité
+ // par chantier (auto + Pauschal-Umlage carburant), erfasst ses propres Kosten
+ // (flexible) et analyse les chantiers déficitaires (mesures + chiffres).
+ statistiker:[...STATS_BASE,"rentab","statzuord","statkosten","defizit","finanzen","todos","konto","showroom"],
  // A4 : + le pack STATS_BASE (dont "plan" en LECTURE SEULE — PlanEdit gèle
  // toute mutation pour ce rôle, sauf la colonne « mit Auto » §3.2).
  kraftstoff:[...STATS_BASE,"fuel","msgs","todos","konto","showroom"],

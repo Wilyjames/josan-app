@@ -2360,6 +2360,119 @@ await erwarte("supervision LIT le fil de Schicht ARCHIVÉ (Baustellen-Postfach �
 await erwarte("… et ses messages archivés", `select count(*) >= 1 from public.nachrichten where konversation_id = $1`, [KC1], "true");
 await alsServer();
 
+// ===========================================================================
+// W. P7 — Statistiker : remontée Kosten + Vorschlag Zuordnung, rentabilité par
+// chantier auto, pauschalisation carburant, agg_kosten_baustelle (§20/§64).
+// ===========================================================================
+abschnitt("W. P7 — Statistiker : Zuordnung, agg_kosten_baustelle, Rentabilität");
+
+// Objets de la migration P7.
+await erwarte("enum kosten_zuordnung_status : 4 statuts",
+  `select count(*) from pg_enum e join pg_type t on t.oid = e.enumtypid where t.typname = 'kosten_zuordnung_status'`, [], 4);
+await erwarte("table agg_kosten_baustelle créée",
+  `select count(*) from information_schema.tables where table_name = 'agg_kosten_baustelle'`, [], 1);
+await erwarte("vue stats_rentabilitaet_baustelle créée",
+  `select count(*) from information_schema.views where table_name = 'stats_rentabilitaet_baustelle'`, [], 1);
+
+// Baustellen & jour dédiés au test P7 (isolés — rien d'autre n'écrit dessus).
+const T7 = "2026-07-20";
+const BP7  = await wert(`insert into public.baustellen (name, kunde) values ('P7 Rentabel', 'InfraGo') returning id`);
+const BP7b = await wert(`insert into public.baustellen (name, kunde) values ('P7 Manuell', 'InfraGo') returning id`);
+
+// (1) Remontée AUTOMATIQUE avec Vorschlag de Zuordnung (§20).
+const KPa = await wert(`insert into public.kosten_positionen (kategorie, betrag, datum, baustelle_id, verteilungsregel) values ('verpflegung', 200.00, date '${T7}', '${BP7}', 'direkt') returning id`);
+await erwarte("kosten_position → Vorschlag de Zuordnung créé automatiquement",
+  `select count(*) from public.kosten_zuordnungen where kosten_position_id = $1`, [KPa], 1);
+await erwarte("… statut initial = vorschlag (à prüfen)",
+  `select status from public.kosten_zuordnungen where kosten_position_id = $1`, [KPa], "vorschlag");
+await erwarte("… Vorschlag-Baustelle = celle référencée par le coût",
+  `select vorschlag_baustelle_id = $2 from public.kosten_zuordnungen where kosten_position_id = $1`, [KPa, BP7], "true");
+const ZUa = await wert(`select id from public.kosten_zuordnungen where kosten_position_id = '${KPa}'`);
+
+// (2) Le Statistiker ACCEPTE le Vorschlag → sonstige alimenté par delta.
+await als("statistiker", U.stat);
+await db.query(`select public.kosten_zuordnung_bestaetigen($1, 'req-zu-a')`, [ZUa]);
+await alsServer();
+await erwarte("bestätigen → statut bestaetigt + ziel = Vorschlag",
+  `select status = 'bestaetigt' and ziel_baustelle_id = $2 from public.kosten_zuordnungen where id = $1`, [ZUa, BP7], "true");
+await erwarte("agg_kosten_baustelle.sonstige alimenté (200.00)",
+  `select sonstige from public.agg_kosten_baustelle where baustelle_id = $1 and tag = date '${T7}'`, [BP7], "200.00");
+
+// (3) Refuser le Vorschlag et zuordnen MANUELLEMENT une autre Baustelle (§20).
+const KPb = await wert(`insert into public.kosten_positionen (kategorie, betrag, datum, verteilungsregel) values ('leasing', 90.00, date '${T7}', 'direkt') returning id`);
+const ZUb = await wert(`select id from public.kosten_zuordnungen where kosten_position_id = '${KPb}'`);
+await erwarte("coût global → Vorschlag = Pauschal (vorschlag_baustelle null)",
+  `select vorschlag_baustelle_id is null from public.kosten_zuordnungen where id = $1`, [ZUb], "true");
+await als("statistiker", U.stat);
+await db.query(`select public.kosten_zuordnung_manuell($1, $2, 'req-zu-b')`, [ZUb, BP7b]);
+await alsServer();
+await erwarte("manuell → ziel = Baustelle choisie + sonstige sur CETTE Baustelle",
+  `select sonstige from public.agg_kosten_baustelle where baustelle_id = $1 and tag = date '${T7}'`, [BP7b], "90.00");
+
+// (4) bestätigen puis ablehnen → delta retiré proprement (pauschal).
+const KPc = await wert(`insert into public.kosten_positionen (kategorie, betrag, datum, baustelle_id, verteilungsregel) values ('psa_kleidung', 60.00, date '${T7}', '${BP7}', 'direkt') returning id`);
+const ZUc = await wert(`select id from public.kosten_zuordnungen where kosten_position_id = '${KPc}'`);
+await als("statistiker", U.stat);
+await db.query(`select public.kosten_zuordnung_bestaetigen($1, 'req-zu-c1')`, [ZUc]);
+await alsServer();
+await erwarte("2e coût bestätigt sur BP7 → sonstige cumulé (260.00)",
+  `select sonstige from public.agg_kosten_baustelle where baustelle_id = $1 and tag = date '${T7}'`, [BP7], "260.00");
+await als("statistiker", U.stat);
+await db.query(`select public.kosten_zuordnung_ablehnen($1, 'req-zu-c2')`, [ZUc]);
+await alsServer();
+await erwarte("ablehnen → delta retiré (retour à 200.00, coût pauschalisé)",
+  `select sonstige from public.agg_kosten_baustelle where baustelle_id = $1 and tag = date '${T7}'`, [BP7], "200.00");
+
+// (5) Lohn qui remonte (delta RPC, appelé par le module Lohn en prod).
+await db.query(`select public.agg_kosten_baustelle_delta($1, date '${T7}', 1000.00, 0, 0, 0, 0)`, [BP7]);
+await erwarte("agg_kosten_baustelle.lohn alimenté par delta (1000.00)",
+  `select lohn from public.agg_kosten_baustelle where baustelle_id = $1 and tag = date '${T7}'`, [BP7], "1000.00");
+
+// (6) Kraftstoff je Baustelle : Anfrage genehmigt liée à une Schicht → CETTE
+//     Baustelle (§64) ; une Besondere Fahrt ne touche PAS l'agg par chantier.
+const SP7 = await wert(`insert into public.schichten (baustelle_id, datum, von, bis) values ('${BP7}', date '${T7}', '08:00', '16:00') returning id`);
+const AP7 = await wert(`insert into public.kraftstoff_anfragen (mitarbeiter_id, schicht_id, betrag_vorschlag) values ('${M1}', '${SP7}', 48.00) returning id`);
+await db.query(`update public.kraftstoff_anfragen set status = 'angenommen', betrag_freigegeben = 50.00 where id = $1`, [AP7]);
+await erwarte("Anfrage genehmigt liée à un Schicht → kraftstoff je Baustelle (50.00)",
+  `select kraftstoff from public.agg_kosten_baustelle where baustelle_id = $1 and tag = date '${T7}'`, [BP7], "50.00");
+const AP7b = await wert(`insert into public.kraftstoff_anfragen (mitarbeiter_id, besonderheit, besonderheit_grund, betrag_vorschlag) values ('${M1}', true, 'Material holen', 30.00) returning id`);
+await db.query(`update public.kraftstoff_anfragen set status = 'angenommen', betrag_freigegeben = 30.00 where id = $1`, [AP7b]);
+await erwarte("Besondere Fahrt → PAS d'imputation directe à une Baustelle (verbucht_bs_id null)",
+  `select verbucht_bs_id is null from public.kraftstoff_anfragen where id = $1`, [AP7b], "true");
+
+// (7) Erlös : Rechnung-Zuordnung confirmée → agg.erloes (rentabilité auto).
+const RP7 = await wert(`insert into public.rechnungen (nummer, betrag, datum, kunde, quelle) values ('P7-2000', 2000.00, date '${T7}', 'InfraGo', 'manuell') returning id`);
+const RZ7 = await wert(`insert into public.rechnung_zuordnungen (rechnung_id, baustelle_id, typ) values ('${RP7}', '${BP7}', 'manuell') returning id`);
+await erwarte("Zuordnung Rechnung non confirmée → pas encore d'Erlös",
+  `select coalesce((select erloes from public.agg_kosten_baustelle where baustelle_id = $1 and tag = date '${T7}'), 0)`, [BP7], "0.00");
+await db.query(`update public.rechnung_zuordnungen set bestaetigt_am = now(), bestaetigt_von = $2 where id = $1`, [RZ7, U.lnman]);
+await erwarte("Rechnung confirmée par le LN-Manager → Erlös du chantier (2000.00)",
+  `select erloes from public.agg_kosten_baustelle where baustelle_id = $1 and tag = date '${T7}'`, [BP7], "2000.00");
+
+// (8) Vue rentabilité : plus/minus + Pauschal-Umlage cohérents (§20/§64).
+await als("statistiker", U.stat);
+await erwarte("Statistiker lit la rentabilité de BP7 (Lohn 1000)",
+  `select lohn from public.stats_rentabilitaet_baustelle where baustelle_id = $1`, [BP7], "1000.00");
+await erwarte("… kosten = Lohn+Kraftstoff+Material+Sonstige+Pauschal-Umlage",
+  `select kosten = lohn + kraftstoff + material + sonstige + pauschal_umlage from public.stats_rentabilitaet_baustelle where baustelle_id = $1`, [BP7], "true");
+await erwarte("… gewinn = Erlös − Kosten (rentabilité automatique)",
+  `select gewinn = erloes - kosten from public.stats_rentabilitaet_baustelle where baustelle_id = $1`, [BP7], "true");
+await erwarte("… BP7 rentable (Erlös 2000 > Kosten)",
+  `select gewinn > 0 from public.stats_rentabilitaet_baustelle where baustelle_id = $1`, [BP7], "true");
+await erwarte("Pauschal-Umlage (Besondere Fahrten) redistribuée & traçable (≥ 0)",
+  `select pauschal_umlage >= 0 from public.stats_rentabilitaet_baustelle where baustelle_id = $1`, [BP7], "true");
+
+// (9) RLS & droits.
+await als("mitarbeiter", U.ma1);
+await erwarte("le MA ne lit PAS la rentabilité (0 ligne)",
+  `select count(*) from public.stats_rentabilitaet_baustelle`, [], "0");
+await erwarte("le MA ne lit PAS la file de Zuordnung (0 ligne)",
+  `select count(*) from public.kosten_zuordnungen`, [], "0");
+await als("kraftstoff", U.kraft);
+await erwarteFehler("un rôle non habilité ne peut pas zuordnen (42501)",
+  `select public.kosten_zuordnung_bestaetigen('${ZUa}', 'req-x')`, [], "kosten.zuordnen");
+await alsServer();
+
 // ---------------------------------------------------------------------------
 // Bilan
 // ---------------------------------------------------------------------------

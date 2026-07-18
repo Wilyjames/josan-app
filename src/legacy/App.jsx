@@ -31,6 +31,7 @@ import { MaChatSchichten, seedeDemoChat } from "../modules/chat/index.js";
 import { EingangView, BaustellenPostfach, seedeDemoDateien, useEingang } from "../modules/dateien/index.js";
 import { FuhrparkBereich } from "../modules/fuhrpark/index.js";
 import { VerwaltungBereich, seedeDemoVerwaltung } from "../modules/verwaltung/index.js";
+import { StatistikBereich, seedeDemoStatistik } from "../modules/statistik/index.js";
 import { TeamleiterBereich, GfCockpit, seedeDemoKoordination } from "../modules/koordination/index.js";
 import { TodoEcke } from "../modules/todo/index.js";
 import { StellungnahmeBereich, StellungnahmeBanner, seedeDemoNotation } from "../modules/notation/index.js";
@@ -472,6 +473,7 @@ export default function App({account,onSignOut}={}){
     seedeDemoAnschlaege(); // P6 : Schwarzes Brett — 2 Anschläge, dont 1 gezielt (Sakras) (Wortlaut §7-P6)
     seedeDemoDateien(d.weeks); // P6 : Eingang (fichiers classés par domaine) + Baustellen-Postfach (photos du chantier)
     seedeDemoVerwaltung(); // P5 : Dokumente/Scheine (1 expiré→non planbar, 1 J-15), Schulungen, Urlaub, Kosten, PSA & Kleidung, medizinisch
+    seedeDemoStatistik(); // P7 : décisions de Zuordnung (1 Vorschlag ouvert, 1 bestätigt, 1 manuell) + 1 Kosten propre (Statistiker)
     seedeDemoMaterial(); // Correction 18.07 : inventaire réel du Lager (13 articles, 2 sous seuil → radar)
     seedeDemoKoordination(); // P5 : todos (3 sources), Ziele (atteint/manqué/ouvert), Berichte → Teamleiter & GF
     seedeDemoNotation(d.stammdaten.mitarbeiter); // P5 : 1 Stellungnahme + Verursacher, notes objectives (bestätigt-Quote/Pünktlichkeit)
@@ -652,6 +654,7 @@ export default function App({account,onSignOut}={}){
     seedeDemoAnschlaege(); // P6 : Schwarzes Brett — 2 Anschläge, dont 1 gezielt (Sakras) (Wortlaut §7-P6)
     seedeDemoDateien(d.weeks); // P6 : Eingang (fichiers classés par domaine) + Baustellen-Postfach (photos du chantier)
     seedeDemoVerwaltung(); // P5 : Dokumente/Scheine (1 expiré→non planbar, 1 J-15), Schulungen, Urlaub, Kosten, PSA & Kleidung, medizinisch
+    seedeDemoStatistik(); // P7 : décisions de Zuordnung (1 Vorschlag ouvert, 1 bestätigt, 1 manuell) + 1 Kosten propre (Statistiker)
     seedeDemoMaterial(); // Correction 18.07 : inventaire réel du Lager (13 articles, 2 sous seuil → radar)
     seedeDemoKoordination(); // P5 : todos (3 sources), Ziele (atteint/manqué/ouvert), Berichte → Teamleiter & GF
     seedeDemoNotation(d.stammdaten.mitarbeiter); // P5 : 1 Stellungnahme + Verursacher, notes objectives (bestätigt-Quote/Pünktlichkeit)
@@ -812,6 +815,11 @@ const NAVG=[
  // assigner, objectifs jour/semaine, überwachung de l'avancée, escalades.
  ["KOORDINATION",[["koord","Koordination",I.cockpit],["todosall","Alle Aufgaben",I.inbox],["ziele","Ziele",I.check],["ueberwachung","Überwachung",I.chart]]],
  ["STEUERUNG",[["cockpit","Cockpit",I.cockpit],["monat","Monat & Statistik",I.chart],["finanzen","Kosten & Erlöse",I.euro]]],
+ // P7 : profil STATISTIKER — remontée des Kosten (Vorschlag Zuordnung),
+ // rentabilité par chantier automatique (+ Pauschal-Umlage carburant),
+ // Kostenmodell flexible, analyse de déficit (mesures + chiffres). Ces vues
+ // n'apparaissent que pour statistiker (+ GF/Admin), filtrées par `allow`.
+ ["STATISTIK",[["rentab","Rentabilität je Baustelle",I.chart],["statzuord","Kosten-Zuordnung",I.inbox],["statkosten","Kostenmodell",I.euro],["defizit","Defizit-Analyse",I.alert]]],
  ["PLANUNG",[["plan","Wochenplan",I.plan],["quartal","Wochen-Übersicht",I.grid],["bilanz","Wochenbilanz",I.rows],["postfach","Baustellen-Postfach",I.box],["fuel","Kraftstoff",I.fuel],["material","Material",I.box],["ln","Leistungsnachweise",I.check],["notation","Notation & Stellungnahme",I.alert]]],
  ["KOMMUNIKATION",[["wa","WhatsApp",I.send],["unbest","Bestätigungen",I.clock],["msgs","Mitteilungen",I.mail],["antr","Anträge",I.inbox],["santraege","Tausch & Vorschuss",I.calc]]],
  // P6 (Wortlaut §25) : réception des fichiers classés — chaque profil Dispo voit
@@ -992,6 +1000,15 @@ function Dispo(props){
         {view==="lohnmonat"&&<LohnMonatView {...props}/>}
         {view==="loehne"&&<LohnSaetzeView {...props}/>}
         {view==="finanzen"&&<FinanzenView {...props}/>}
+        {/* P7 (Wortlaut §20/§64) : profil STATISTIKER — quatre menus détaillés
+            (un seul composant routé par `view`) : Rentabilität je Baustelle
+            (auto + Pauschal-Umlage carburant), Kosten-Zuordnung (Vorschläge :
+            annehmen / ablehnen / manuell zuordnen), Kostenmodell (Kosten propres
+            + remontées), Defizit-Analyse (Maßnahmen + Zahlen). buildGeld fournit
+            Lohn/Kraftstoff/Erlös par Einsatz ; les Kosten remontent de la Verwaltung. */}
+        {["statzuord","rentab","statkosten","defizit"].includes(view)&&
+          <StatistikBereich view={view} data={data} fin={props.fin} fuelwk={props.fuelwk}
+            rechnreg={props.rechnreg} ist={props.ist} toast={props.toast} goto={go}/>}
         {view==="ln"&&<LnManagementView {...props} week={week} wi={wi} drole={drole}
           akteur={DROLE_LABEL[drole]||"LN-Management"}
           klassisch={<LNView {...props} week={week} drole={drole}/>}/>}

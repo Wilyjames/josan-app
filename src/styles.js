@@ -2156,4 +2156,58 @@ img,svg,canvas,video{max-width:100%;height:auto}
 [data-theme=dark] .dg-kat{background:#232C39;color:#C7D0DC}
 [data-theme=dark] .dg-kv{border-color:#232C39}
 
+/* ===================================================================
+   P7 — Statistiker (Kosten-Zuordnung · Rentabilität · Defizit-Analyse)
+   Tout scopé sous .stk pour zéro collision avec les autres profils.
+   =================================================================== */
+.stk .tnum{font-variant-numeric:tabular-nums}
+.stk .muted{color:${C.slate2}}
+.stk .btn{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1.5px solid ${C.line};color:${C.ink};padding:9px 13px;border-radius:11px;font-weight:800;font-size:12.5px;transition:border-color .13s,transform .13s,background .13s}
+.stk .btn:hover{border-color:${C.slate2};transform:translateY(-1px)}
+.stk .btn:disabled{opacity:.45;transform:none;cursor:default}
+.stk .btn.sm{padding:7px 11px;font-size:12px}
+.stk .btn.ok{background:linear-gradient(180deg,${C.primSoft},${C.prim});border-color:transparent;color:#221A08;box-shadow:0 4px 12px rgba(194,154,75,.28)}
+.stk .btn.ok:hover{transform:translateY(-1px)}
+.stk .btn.warn{border-color:${C.amber};color:${C.amber};background:${C.amberSoft}}
+.stk .btn.ghost{background:transparent;border-color:${C.line};color:${C.slate}}
+.stk .st-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;align-items:center}
+.stk .st-actions .inp{width:auto;min-width:180px;flex:0 1 220px}
+/* PeriodSwitch */
+.stk .st-period{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.stk .st-period .seg{margin-bottom:0;flex:0 1 auto}
+.stk .st-nav{display:flex;align-items:center;gap:8px}
+.stk .st-nav>b{min-width:118px;text-align:center;font-size:13.5px;font-variant-numeric:tabular-nums}
+.stk .st-nav button{border:1.5px solid ${C.line};background:#fff;color:${C.ink};width:34px;height:34px;border-radius:10px;font-weight:900;font-size:16px}
+.stk .st-nav button:hover{border-color:${C.prim};color:${C.prim}}
+.stk .st-nav .st-heute{width:auto;padding:0 12px;font-size:12.5px}
+.stk .st-sortl{font-size:11.5px;color:${C.slate};font-weight:700;display:flex;flex-direction:column;gap:3px}
+.stk .st-sortl .inp{padding:7px 9px;font-size:12.5px}
+/* Bandeau Pauschal-Umlage (traçabilité) */
+.stk .st-pausch{background:${C.lilacSoft};border:1px solid #DED2EC;border-left:4px solid ${C.lilac};border-radius:11px;padding:10px 13px;font-size:12.5px;line-height:1.55;color:${C.ink2};margin-bottom:12px}
+/* Tableau rentabilité */
+.stk table.st-rent tbody tr.st-neg td{background:${C.redSoft}}
+.stk .st-rot{color:${C.red}}
+.stk .st-gruen{color:${C.green}}
+.stk table.st-rent tfoot .st-sum td{border-top:2px solid ${C.prim};font-weight:800;background:${C.skyPale}}
+.stk .st-warnhint{background:${C.amberSoft};color:${C.amber};font-weight:600}
+/* Formulaire eigene Kosten */
+.stk .st-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;align-items:end;margin-top:10px}
+.stk .st-form label{display:flex;flex-direction:column;gap:5px;font-size:11.5px;font-weight:700;color:${C.slate}}
+.stk .st-form .btn{align-self:end;height:42px}
+/* Verdict Defizit-Analyse */
+.stk .st-verdict{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;font-size:13.5px;margin-bottom:14px}
+.stk .st-verdict.neg{background:${C.redSoft};border:1px solid #E9C9C6;color:${C.ink}}
+.stk .st-verdict.pos{background:${C.greenSoft};border:1px solid #CBE1CF;color:${C.ink}}
+.stk .st-verdict .st-basis{margin-left:auto;font-size:11.5px;color:${C.slate};font-weight:700}
+.stk table.tbl tbody tr.st-neg td{background:${C.redSoft}}
+[data-theme=dark] .stk .btn{background:#151B24;border-color:#28323F;color:#E6ECF3}
+[data-theme=dark] .stk .btn.ghost{background:transparent;color:#93A0AF}
+[data-theme=dark] .stk .st-nav button{background:#151B24;border-color:#28323F;color:#E6ECF3}
+[data-theme=dark] .stk table.st-rent tbody tr.st-neg td,[data-theme=dark] .stk table.tbl tbody tr.st-neg td{background:#2E1616}
+[data-theme=dark] .stk table.st-rent tfoot .st-sum td{background:#1B222D}
+[data-theme=dark] .stk .st-pausch{background:#20182E;border-color:#3A2C50;color:#D9CFE9}
+[data-theme=dark] .stk .st-verdict.neg{background:#2E1616;border-color:#5A2A2A}
+[data-theme=dark] .stk .st-verdict.pos{background:#14261A;border-color:#2C4A34}
+[data-theme=dark] .stk .muted{color:#8D99A8}
+
 `;

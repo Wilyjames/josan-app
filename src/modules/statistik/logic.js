@@ -1,0 +1,501 @@
+// ============================================================
+//  Logic Statistiker — fonctions PURES (testées) du profil P7
+//  « Statistiker » (PLAN-V2 §7-P7, docs/ANFORDERUNGEN-WORTLAUT.md §20).
+//
+//  Wortlaut (§20) :
+//   « tout les kosten qui sont dans l'application qui se refere aux
+//     chantier doivent automatiquement remonter avec vorschlag du
+//     zuordnung et le … statistiker prüfen et accepte le vorschlag ou
+//     le refuse et zuordnen manuelement … il peut aussi les einstellen
+//     manuelement … et les autres kosten qu il identifie lui meme …
+//     le statistiker doit avoir en sa possession tout les kosten (lohn
+//     egalement) qui remonte pour les chantier et sur cette base la
+//     rentabilite par chantier se calcul tout seul. si le chantier est
+//     deficitaire, le statistiker doit pouvoir analyser ce chantier …
+//     l application doit pouvoir lui donner un ensemble de mesures et de
+//     chiffres qui lui permete de treffen cet entscheidung ». »
+//
+//  Wortlaut §64 (pauschalisation carburant) :
+//   « tout les anfrages de carburant qui n ont pas trait aux chantier
+//     doivent etre des kosten qui seront pauschaliser et redistruibuer a
+//     tout les chantiers … mais le tank pour un baustelle n est rien qu
+//     attribuer a ce baustelle ».
+//
+//  Miroir des règles serveur de la migration P7
+//  20260718700000_p7_statistik_rentabilitaet.sql (agg_kosten_baustelle,
+//  kosten_zuordnungen, stats_rentabilitaet_*). Aucune I/O ici — le
+//  repository (kv/tables) et le composant branchent ces fonctions.
+// ============================================================
+import { clean } from "../../lib/format.js";
+
+// ---------- Arrondi au centime (agrégats en centimes entiers) ----------
+export const ct = (x) => Math.round((+x || 0) * 100);
+export const eur2 = (cents) => cents / 100;
+export const rund2 = (x) => Math.round((+x || 0) * 100) / 100;
+
+// ============================================================
+//  1) PeriodSwitch — Tag / Woche / Monat / Jahr (PLAN-V2 §1.6)
+//     Miroir des helpers du Bericht Kraftstoff (semaine ISO).
+// ============================================================
+export const PERIODEN = ["tag", "woche", "monat", "jahr"];
+export function periodeLabel(p) {
+  switch (p) {
+    case "tag":   return "Tag";
+    case "woche": return "Woche";
+    case "monat": return "Monat";
+    case "jahr":  return "Jahr";
+    default:      return p || "—";
+  }
+}
+
+const p2 = (x) => String(x).padStart(2, "0");
+function kwJahr(d) {
+  const t = new Date(d);
+  t.setHours(0, 0, 0, 0);
+  t.setDate(t.getDate() + 3 - ((t.getDay() + 6) % 7));
+  return t.getFullYear();
+}
+
+/** Clé de regroupement triable pour une période (accepte Date ou ISO). */
+export function periodenKey(iso, periode) {
+  const d = iso instanceof Date ? iso : new Date(iso);
+  if (iso == null || isNaN(d)) return null;
+  if (periode === "tag") return `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`;
+  if (periode === "woche") {
+    const t = new Date(d);
+    t.setHours(0, 0, 0, 0);
+    t.setDate(t.getDate() + 3 - ((t.getDay() + 6) % 7));
+    const w1 = new Date(t.getFullYear(), 0, 4);
+    const kw = 1 + Math.round(((t - w1) / 86400000 - 3 + ((w1.getDay() + 6) % 7)) / 7);
+    return `${kwJahr(d)}-W${p2(kw)}`;
+  }
+  if (periode === "monat") return `${d.getFullYear()}-${p2(d.getMonth() + 1)}`;
+  return String(d.getFullYear());
+}
+
+export function periodenTitel(key, periode) {
+  if (!key) return "—";
+  if (periode === "tag") { const [y, m, t] = key.split("-"); return `${t}.${m}.${y}`; }
+  if (periode === "woche") { const [y, w] = key.split("-W"); return `KW ${w}/${y}`; }
+  if (periode === "monat") {
+    const [y, m] = key.split("-").map(Number);
+    return new Date(y, m - 1, 1).toLocaleDateString("de-DE", { month: "long", year: "numeric" });
+  }
+  return key;
+}
+
+/** Un ISO/Date tombe-t-il dans la période ancrée sur `ankerIso` ? */
+export function inPeriode(iso, periode, ankerIso) {
+  const kA = periodenKey(ankerIso, periode);
+  const kX = periodenKey(iso, periode);
+  return kA != null && kX != null && kA === kX;
+}
+
+// ============================================================
+//  2) Kosten-Zuordnung — Vorschlag → prüfen → accepte / refuse /
+//     manuell (Wortlaut §20). Statuts miroir de l'enum serveur
+//     kosten_zuordnung_status.
+// ============================================================
+export const ZUORDNUNG_STATUS = ["vorschlag", "bestaetigt", "manuell", "abgelehnt"];
+
+export function zuordnungStatusInfo(status) {
+  switch (status) {
+    case "bestaetigt": return { farbe: "gruen",  label: "bestätigt" };
+    case "manuell":    return { farbe: "blau",   label: "manuell zugeordnet" };
+    case "abgelehnt":  return { farbe: "orange", label: "abgelehnt (pauschal)" };
+    case "vorschlag":
+    default:           return { farbe: "grau",   label: "Vorschlag offen" };
+  }
+}
+
+/** Vorschlag de Zuordnung d'un Kosten-Item qui remonte : la Baustelle
+ *  qu'il référence (direkt) sinon « Pauschal-Umlage » (global/pauschal). */
+export function kostenVorschlag(kp) {
+  const bs = clean(kp && kp.baustelle);
+  const pauschal = !bs || (kp && kp.verteilungsregel && kp.verteilungsregel !== "direkt");
+  return {
+    baustelle: bs || null,
+    pauschal: !!pauschal,
+    label: bs ? bs : "Pauschal-Umlage (alle Baustellen)",
+  };
+}
+
+/** Baustelle EFFECTIVE d'un Kosten-Item après décision du Statistiker.
+ *  decision = { status, baustelle } ; sans décision → le Vorschlag fait foi.
+ *  Retour : { baustelle|null (null = pauschal/global), pauschal, status }. */
+export function effektiveZuordnung(kp, decision) {
+  const v = kostenVorschlag(kp);
+  const d = decision || null;
+  if (!d || !d.status || d.status === "vorschlag") {
+    return { baustelle: v.baustelle, pauschal: v.pauschal, status: "vorschlag" };
+  }
+  if (d.status === "abgelehnt") {
+    // Refus du Vorschlag SANS réaffectation → coût pauschalisé sur tous.
+    return { baustelle: null, pauschal: true, status: "abgelehnt" };
+  }
+  if (d.status === "manuell") {
+    const bs = clean(d.baustelle) || null;
+    return { baustelle: bs, pauschal: !bs, status: "manuell" };
+  }
+  // bestaetigt : on garde le Vorschlag tel quel.
+  return { baustelle: v.baustelle, pauschal: v.pauschal, status: "bestaetigt" };
+}
+
+/** File de Zuordnung présentée au Statistiker (Vorschläge à prüfen d'abord).
+ *  Enrichit chaque Kosten-Item de son Vorschlag, sa décision et son statut. */
+export function kostenZuordnungListe({ kostenPositionen = [], decisions = {} } = {}) {
+  const liste = (kostenPositionen || []).map((kp) => {
+    const v = kostenVorschlag(kp);
+    const d = decisions[kp.id] || null;
+    const eff = effektiveZuordnung(kp, d);
+    return {
+      ...kp,
+      vorschlag: v,
+      decision: d,
+      status: eff.status,
+      zielBaustelle: eff.baustelle,
+      pauschal: eff.pauschal,
+    };
+  });
+  // Vorschläge encore ouverts d'abord (à traiter), puis par date décroissante.
+  const rang = { vorschlag: 0, manuell: 1, bestaetigt: 2, abgelehnt: 3 };
+  return liste.sort((a, b) =>
+    (rang[a.status] - rang[b.status]) || String(b.datum || "").localeCompare(String(a.datum || "")));
+}
+
+/** Nombre de Vorschläge encore à traiter (badge sidebar). */
+export function offeneVorschlaege(kostenPositionen, decisions) {
+  return (kostenPositionen || []).filter((kp) => {
+    const d = (decisions || {})[kp.id];
+    return !d || !d.status || d.status === "vorschlag";
+  }).length;
+}
+
+// ============================================================
+//  3) Consolidation des Kosten & Erlös par Baustelle
+//     (buildGeld fournit lohn/fuel/erloes par Einsatz — on agrège
+//     par Baustelle sur la période choisie).
+// ============================================================
+
+/** Agrège les Einsätze d'une période par Baustelle : Lohn, Kraftstoff
+ *  (Schicht), Erlös + méta (kunde, anzahl, tage). `maps` = buildGeld
+ *  ({ lohnBy, fuelBy, erloes }) keyed par einsatz.id. */
+export function baustellenBasis({ einsaetze = [], lohnBy = {}, fuelBy = {}, erloes = {},
+  periode = "jahr", ankerIso = new Date() } = {}) {
+  const bs = new Map();
+  const get = (name) => {
+    const key = clean(name) || "—";
+    if (!bs.has(key)) {
+      bs.set(key, {
+        baustelle: key, kunde: "", anr: "",
+        lohnCt: 0, kraftstoffCt: 0, materialCt: 0, sonstigeCt: 0, pauschalCt: 0,
+        erloesCt: 0, anzahl: 0, tage: 0, _tage: new Set(),
+      });
+    }
+    return bs.get(key);
+  };
+  for (const e of einsaetze || []) {
+    if (!e || !inPeriode(e.date, periode, ankerIso)) continue;
+    const row = get(e.baustelle);
+    if (!row.kunde && e.kunde) row.kunde = e.kunde;
+    if (!row.anr && e.anr) row.anr = e.anr;
+    row.lohnCt += ct(lohnBy[e.id]);
+    row.kraftstoffCt += ct(fuelBy[e.id]);
+    row.erloesCt += ct(erloes[e.id]);
+    if (e.wirk && e.wirk.zaehlt) {
+      row.anzahl += 1;
+      row._tage.add(`${e.baustelle}|${e.wi}|${e.tag}`);
+    }
+  }
+  for (const row of bs.values()) row.tage = row._tage.size;
+  return bs;
+}
+
+/** Ajoute les Kosten-Positionen (Verwaltung + eigene) DIRECTES à leur
+ *  Baustelle effective (bestaetigt/manuell/Vorschlag direkt) ; renvoie
+ *  la somme des Kosten PAUSCHAL (à redistribuer). Filtre par période
+ *  (datum du coût). */
+export function verteileKostenPositionen({ bs, kostenPositionen = [], decisions = {},
+  periode = "jahr", ankerIso = new Date() } = {}) {
+  let pauschalCt = 0;
+  const pauschalItems = [];
+  for (const kp of kostenPositionen || []) {
+    if (kp.datum && !inPeriode(kp.datum, periode, ankerIso)) continue;
+    const eff = effektiveZuordnung(kp, decisions[kp.id]);
+    const betragCt = ct(kp.betrag);
+    if (eff.pauschal || !eff.baustelle) {
+      pauschalCt += betragCt;
+      pauschalItems.push({ id: kp.id, betrag: rund2(kp.betrag), label: kostenPositionLabel(kp) });
+      continue;
+    }
+    const key = clean(eff.baustelle) || "—";
+    if (!bs.has(key)) {
+      bs.set(key, {
+        baustelle: key, kunde: "", anr: "",
+        lohnCt: 0, kraftstoffCt: 0, materialCt: 0, sonstigeCt: 0, pauschalCt: 0,
+        erloesCt: 0, anzahl: 0, tage: 0, _tage: new Set(),
+      });
+    }
+    bs.get(key).sonstigeCt += betragCt;
+  }
+  return { pauschalCt, pauschalItems };
+}
+
+export function kostenPositionLabel(kp) {
+  if (!kp) return "—";
+  if (kp.bezeichnung) return clean(kp.bezeichnung);
+  if (kp.kategorie === "frei") return clean(kp.kategorieFrei) || "Freie Kategorie";
+  return kp.kategorie || "Kosten";
+}
+
+// ============================================================
+//  4) Rentabilität je Baustelle — automatique (Wortlaut §20)
+//     + Pauschal-Umlage carburant/Besonderheiten (Wortlaut §64) :
+//     part pauschal redistribuée pro_kopf_tag, TRAÇABLE (« davon
+//     Pauschal-Umlage »).
+// ============================================================
+
+/** Verteilungsschlüssel pro_kopf_tag : la part de chaque Baustelle dans
+ *  le pauschal = ses Einsatz-Tage / total des Einsatz-Tage (repli :
+ *  parts égales si aucune activité mesurée). */
+export function pauschalSchluessel(rows) {
+  const gesamtTage = rows.reduce((s, r) => s + (r.tage || 0), 0);
+  const n = rows.length;
+  return (r) => {
+    if (!n) return 0;
+    if (gesamtTage > 0) return (r.tage || 0) / gesamtTage;
+    return 1 / n;
+  };
+}
+
+/**
+ * Rentabilité par chantier. Entrées :
+ *   einsaetze + { lohnBy, fuelBy, erloes } (buildGeld),
+ *   kostenPositionen (Verwaltung + eigene) + decisions (Zuordnung),
+ *   besondereKostenCt (carburant Besondere Fahrten de la période, à
+ *     pauschaliser) et materialJeBaustelle (optionnel).
+ * Retour : { zeilen[], summe, pauschal:{ carburantCt, kostenCt, gesamtCt,
+ *   items[] }, periode, ankerKey }.
+ */
+export function rentabilitaetJeBaustelle({
+  einsaetze = [], lohnBy = {}, fuelBy = {}, erloes = {},
+  kostenPositionen = [], decisions = {},
+  besondereKosten = 0, materialJeBaustelle = {},
+  periode = "jahr", ankerIso = new Date(), sortBy = "gewinn",
+} = {}) {
+  const bs = baustellenBasis({ einsaetze, lohnBy, fuelBy, erloes, periode, ankerIso });
+
+  // Material (optionnel — priced par le module Material s'il existe).
+  for (const [name, betrag] of Object.entries(materialJeBaustelle || {})) {
+    const key = clean(name) || "—";
+    if (bs.has(key)) bs.get(key).materialCt += ct(betrag);
+  }
+
+  // Kosten-Positionen directes → sonstige ; pauschal → pool.
+  const { pauschalCt: kostenPauschalCt, pauschalItems } =
+    verteileKostenPositionen({ bs, kostenPositionen, decisions, periode, ankerIso });
+
+  const carburantPauschalCt = ct(besondereKosten);
+  const pauschalGesamtCt = kostenPauschalCt + carburantPauschalCt;
+
+  let rows = [...bs.values()];
+  const schluessel = pauschalSchluessel(rows);
+
+  // Répartition de la Pauschal-Umlage (traçable par ligne).
+  let verteiltCt = 0;
+  rows.forEach((r, i) => {
+    const anteil = schluessel(r);
+    // Dernière ligne absorbe l'arrondi pour que Σ = pauschalGesamtCt exact.
+    r.pauschalCt = (i === rows.length - 1)
+      ? pauschalGesamtCt - verteiltCt
+      : Math.round(pauschalGesamtCt * anteil);
+    verteiltCt += r.pauschalCt;
+  });
+  if (!rows.length) verteiltCt = 0;
+
+  const fertig = rows.map((r) => {
+    const kostenCt = r.lohnCt + r.kraftstoffCt + r.materialCt + r.sonstigeCt + r.pauschalCt;
+    const gewinnCt = r.erloesCt - kostenCt;
+    return {
+      baustelle: r.baustelle, kunde: r.kunde, anr: r.anr,
+      lohn: eur2(r.lohnCt), kraftstoff: eur2(r.kraftstoffCt),
+      material: eur2(r.materialCt), sonstige: eur2(r.sonstigeCt),
+      pauschalUmlage: eur2(r.pauschalCt),
+      kosten: eur2(kostenCt), erloes: eur2(r.erloesCt),
+      gewinn: eur2(gewinnCt),
+      marge: r.erloesCt > 0 ? Math.round((gewinnCt / r.erloesCt) * 1000) / 10 : null,
+      defizit: gewinnCt < 0,
+      anzahl: r.anzahl, tage: r.tage,
+      _ct: { lohn: r.lohnCt, kraftstoff: r.kraftstoffCt, material: r.materialCt,
+        sonstige: r.sonstigeCt, pauschal: r.pauschalCt, kosten: kostenCt,
+        erloes: r.erloesCt, gewinn: gewinnCt },
+    };
+  });
+
+  const zeilen = sortiereRentabilitaet(fertig, sortBy);
+
+  const summe = zeilen.reduce((s, r) => ({
+    lohn: s.lohn + r._ct.lohn, kraftstoff: s.kraftstoff + r._ct.kraftstoff,
+    material: s.material + r._ct.material, sonstige: s.sonstige + r._ct.sonstige,
+    pauschalUmlage: s.pauschalUmlage + r._ct.pauschal, kosten: s.kosten + r._ct.kosten,
+    erloes: s.erloes + r._ct.erloes, gewinn: s.gewinn + r._ct.gewinn,
+  }), { lohn: 0, kraftstoff: 0, material: 0, sonstige: 0, pauschalUmlage: 0, kosten: 0, erloes: 0, gewinn: 0 });
+
+  return {
+    zeilen,
+    summe: {
+      lohn: eur2(summe.lohn), kraftstoff: eur2(summe.kraftstoff),
+      material: eur2(summe.material), sonstige: eur2(summe.sonstige),
+      pauschalUmlage: eur2(summe.pauschalUmlage), kosten: eur2(summe.kosten),
+      erloes: eur2(summe.erloes), gewinn: eur2(summe.gewinn),
+      marge: summe.erloes > 0 ? Math.round((summe.gewinn / summe.erloes) * 1000) / 10 : null,
+      anzahlBaustellen: zeilen.length,
+      defizitaer: zeilen.filter((r) => r.defizit).length,
+    },
+    pauschal: {
+      carburant: eur2(carburantPauschalCt),
+      kosten: eur2(kostenPauschalCt),
+      gesamt: eur2(pauschalGesamtCt),
+      verteilt: eur2(verteiltCt),
+      items: pauschalItems,
+      anzahlBaustellen: zeilen.length,
+    },
+    periode, ankerKey: periodenKey(ankerIso, periode),
+  };
+}
+
+export const SORT_FELDER = ["gewinn", "erloes", "kosten", "marge", "name"];
+export function sortiereRentabilitaet(zeilen, sortBy = "gewinn") {
+  const arr = [...(zeilen || [])];
+  switch (sortBy) {
+    case "erloes": return arr.sort((a, b) => b.erloes - a.erloes);
+    case "kosten": return arr.sort((a, b) => b.kosten - a.kosten);
+    case "marge":  return arr.sort((a, b) => (a.marge ?? 999) - (b.marge ?? 999));
+    case "name":   return arr.sort((a, b) => String(a.baustelle).localeCompare(String(b.baustelle), "de"));
+    case "gewinn":
+    default:       return arr.sort((a, b) => a.gewinn - b.gewinn); // déficit d'abord
+  }
+}
+
+// ============================================================
+//  5) Défizit-Analyse — mesures + chiffres (Wortlaut §20 : « un
+//     ensemble de mesures et de chiffres qui lui permete de treffen
+//     cet entscheidung »). Décomposition par poste, comparaison aux
+//     médianes par Kunde/Typ, leviers chiffrés.
+// ============================================================
+export function median(werte) {
+  const a = (werte || []).map(Number).filter((x) => !isNaN(x)).sort((x, y) => x - y);
+  if (!a.length) return 0;
+  const m = Math.floor(a.length / 2);
+  return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2;
+}
+
+const POSTEN = [
+  { key: "lohn", label: "Lohn" },
+  { key: "kraftstoff", label: "Kraftstoff" },
+  { key: "material", label: "Material" },
+  { key: "sonstige", label: "Sonstige Kosten" },
+  { key: "pauschalUmlage", label: "Pauschal-Umlage" },
+];
+
+/**
+ * Analyse d'un chantier déficitaire (ou de n'importe quelle Baustelle).
+ * `row` = ligne de rentabilitaetJeBaustelle ; `alle` = toutes les lignes.
+ * Retour : {
+ *   defizit, fehlbetrag, posten[] (part + Δ médiane du même Kunde),
+ *   vergleichsbasis (n chantiers comparés),
+ *   massnahmen[] { text, betrag, hebel } (leviers chiffrés triés),
+ * }.
+ */
+export function defizitAnalyse(row, alle = []) {
+  if (!row) return null;
+  const vergleich = (alle || []).filter((r) =>
+    r.baustelle !== row.baustelle && (!row.kunde || r.kunde === row.kunde));
+  const vergleichAlle = (alle || []).filter((r) => r.baustelle !== row.baustelle);
+  const basis = vergleich.length ? vergleich : vergleichAlle;
+
+  const posten = POSTEN.map((p) => {
+    const wert = +row[p.key] || 0;
+    const med = median(basis.map((r) => +r[p.key] || 0));
+    const anteil = row.kosten > 0 ? Math.round((wert / row.kosten) * 1000) / 10 : 0;
+    return {
+      key: p.key, label: p.label, wert, median: rund2(med),
+      anteil, ueberMedian: rund2(wert - med),
+      abweichungProz: med > 0 ? Math.round(((wert - med) / med) * 1000) / 10 : null,
+    };
+  }).sort((a, b) => b.wert - a.wert);
+
+  const massnahmen = [];
+  const fehlbetrag = row.gewinn < 0 ? -row.gewinn : 0;
+
+  // Levier 1 : aucun Erlös rapproché (Schicht ohne RE).
+  if (row.erloes <= 0 && row.kosten > 0) {
+    massnahmen.push({
+      hebel: "erloes_fehlt",
+      text: `Kein Erlös zugeordnet — Rechnung dieser Baustelle zuordnen (deckt bis ${eurStr(row.kosten)}).`,
+      betrag: rund2(row.kosten),
+    });
+  }
+
+  // Levier 2 : postes au-dessus de la médiane comparable (le plus fort d'abord).
+  posten.filter((p) => p.ueberMedian > 0.5 && p.median > 0).forEach((p) => {
+    massnahmen.push({
+      hebel: `posten_${p.key}`,
+      text: `${p.label} liegt ${p.abweichungProz != null ? p.abweichungProz + " % " : ""}über dem Median (${eurStr(p.median)}) vergleichbarer Baustellen — Senkung um ${eurStr(p.ueberMedian)} bringt näher zum Break-even.`,
+      betrag: p.ueberMedian,
+    });
+  });
+
+  // Levier 3 : Pauschal-Umlage significative (Besonderheiten/Kfz à réviser).
+  if (row.pauschalUmlage > 0.5 && row.pauschalUmlage >= 0.15 * (row.kosten || 1)) {
+    massnahmen.push({
+      hebel: "pauschal_hoch",
+      text: `Pauschal-Umlage (${eurStr(row.pauschalUmlage)}) macht ${Math.round((row.pauschalUmlage / (row.kosten || 1)) * 100)} % der Kosten aus — Besondere Fahrten prüfen/direkt zuordnen.`,
+      betrag: rund2(row.pauschalUmlage),
+    });
+  }
+
+  // Levier 4 : marge sous l'objectif (indicatif, si bénéficiaire mais faible).
+  if (!row.defizit && row.marge != null && row.marge < 10 && row.erloes > 0) {
+    massnahmen.push({
+      hebel: "marge_niedrig",
+      text: `Marge nur ${row.marge} % — unter der üblichen Zielmarge; Kostenposten oder Preis überprüfen.`,
+      betrag: 0,
+    });
+  }
+
+  massnahmen.sort((a, b) => (b.betrag || 0) - (a.betrag || 0));
+
+  return {
+    baustelle: row.baustelle,
+    kunde: row.kunde,
+    defizit: !!row.defizit,
+    fehlbetrag: rund2(fehlbetrag),
+    gewinn: row.gewinn,
+    posten,
+    vergleichsbasis: basis.length,
+    vergleichKunde: vergleich.length > 0,
+    massnahmen,
+  };
+}
+
+function eurStr(x) {
+  return (Math.round((+x || 0) * 100) / 100).toLocaleString("de-DE", {
+    minimumFractionDigits: 2, maximumFractionDigits: 2,
+  }) + " €";
+}
+
+// ============================================================
+//  6) Eigene Kosten des Statistikers — validation (réutilise le
+//     modèle kosten_positionen, Wortlaut : « il peut aussi les
+//     einstellen manuelement … flexible »).
+// ============================================================
+export const EIGEN_KATEGORIEN = ["steuern", "psa_kleidung", "verpflegung", "ausbildung", "leasing", "frei"];
+export function eigeneKostenFehler(k) {
+  const x = k || {};
+  if (!EIGEN_KATEGORIEN.includes(x.kategorie)) return "Kategorie wählen";
+  if (x.kategorie === "frei" && !clean(x.kategorieFrei)) return "Freie Kategorie: Bezeichnung ist Pflicht";
+  if (x.betrag == null || String(x.betrag) === "" || isNaN(+x.betrag)) return "Betrag ist Pflicht";
+  if (+x.betrag < 0) return "Betrag darf nicht negativ sein";
+  return null;
+}
