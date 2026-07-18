@@ -2237,6 +2237,12 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .side-nav button{transition:background .16s,color .16s,transform .16s,box-shadow .16s}
 .side-nav button.on{background:linear-gradient(90deg,rgba(194,154,75,.24),rgba(194,154,75,.045));box-shadow:inset 0 0 0 1px rgba(194,154,75,.28),0 6px 16px -9px rgba(194,154,75,.6)}
 .side-nav button.on:before{width:3.5px;box-shadow:0 0 12px rgba(194,154,75,.72)}
+/* Items de nav : jamais de retour à la ligne ni de débordement (Wortlaut 18.07 :
+   « les noms ne doivent pas déborder ou avoir d'Umbruch ») — 1 ligne + ellipse. */
+.side-nav button:not(.side-grp-h){white-space:nowrap;min-width:0}
+.side-nav button:not(.side-grp-h)>span{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.side-nav button:not(.side-grp-h)>svg{flex:0 0 auto}
+.side-grp-h{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .side-out{transition:background .15s,border-color .15s,color .15s}
 .side-out:hover{border-color:rgba(194,154,75,.45)}
 /* --- Barre démo (bac à sable) : bandeau plus fin et raffiné --- */
