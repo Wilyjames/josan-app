@@ -18,5 +18,6 @@ export { statusInfo, belegFehlt, gesamtKm, betragVorschlag, verbrauchFuer, ocrBe
   istGenehmigt, genehmigteJeSchicht, wocheDynamisch, schichtTag,
   besondereFahrten, anfragenImZeitraum, mitAutoRecap,
   kraftstoffProBaustelle, kmDerAnfrage, betragDerAnfrage,
-  baustellenkaesten, tankbelegAutoBaustelle, tankbelegeLeitstand, pauschalKraftstoff } from "./logic.js";
+  baustellenkaesten, tankbelegAutoBaustelle, tankbelegeLeitstand, pauschalKraftstoff,
+  fuelPrognose } from "./logic.js";
 export { erkenneBetrag } from "./ocr.js";

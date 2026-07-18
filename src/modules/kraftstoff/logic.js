@@ -9,6 +9,7 @@
 //  au centime) pour que démo/KV et tables affichent pareil.
 // ============================================================
 import { clean } from "../../lib/format.js";
+import { weekEinsaetze } from "../../lib/woche.js";
 
 // ---------- Statuts (miroir de l'enum kraftstoff_status P3) ----------
 export const KRAFTSTOFF_STATUS = [
@@ -667,5 +668,34 @@ export function pauschalKraftstoff(fuelreq, { kaesten = [], tankbelegZuordnung =
   return {
     belege: pool, anzahlBelege: pool.length, summe: summeCt / 100,
     anzahlBaustellen: n, proBaustelle: n > 0 ? Math.round(summeCt / n) / 100 : 0,
+  };
+}
+
+// ============================================================
+//  Prévision carburant hebdomadaire (P8, Wortlaut « prévisions »). Projette le
+//  carburant d'une semaine à partir des Schichten « mit Auto » PLANIFIÉES ×
+//  la consommation moyenne par Auto-Schicht observée sur les semaines déjà
+//  calculées (state:fuelwk). Fonction pure, sans I/O ni géo (indicatif).
+// ============================================================
+export function fuelPrognose(data, fuelwk, weekTag) {
+  const weeks = (data && data.weeks) || [];
+  const week = weeks.find((w) => w && w.tag === weekTag) || null;
+  const autoSchichten = week
+    ? weekEinsaetze(week).filter((e) => e.auto && e.wirk && e.wirk.fuel).length
+    : 0;
+  // Base historique : Ø €/L par Auto-Schicht sur les autres semaines calculées.
+  let sumEur = 0, sumL = 0, sumN = 0, basisWochen = 0;
+  for (const [tag, rec] of Object.entries(fuelwk || {})) {
+    if (tag === weekTag || !rec || !(rec.n > 0)) continue;
+    sumEur += +rec.eur || 0; sumL += +rec.l || 0; sumN += rec.n; basisWochen++;
+  }
+  const eurProSchicht = sumN > 0 ? sumEur / sumN : null;
+  const lProSchicht = sumN > 0 ? sumL / sumN : null;
+  const ist = (fuelwk && fuelwk[weekTag]) || null; // semaine déjà calculée ?
+  return {
+    weekTag, autoSchichten, basisWochen, hatBasis: sumN > 0,
+    prognoseEur: eurProSchicht != null ? Math.round(autoSchichten * eurProSchicht * 100) / 100 : null,
+    prognoseL: lProSchicht != null ? Math.round(autoSchichten * lProSchicht * 10) / 10 : null,
+    ist,
   };
 }

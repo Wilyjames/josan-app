@@ -26,7 +26,7 @@ import { stornoNotifikationen, materialGeplantNotif, istStornoStatus, schichtZuw
 import { sicheresZiel } from "../modules/notifications/logic.js";
 import { useBestaetigung, useUnbestaetigt, SchichtBestaetigung, GanzeWocheLeiste, UnbestaetigtBoard, seedeDemoBestaetigung, bestaetigungRepository } from "../modules/bestaetigung/index.js";
 import { rueckRepository } from "../modules/bestaetigung/repository.js";
-import { KraftstoffBereich, KraftstoffLeitstand, MitAutoRecap, useLeitstand, useLeitstandBadge, seedeDemoKraftstoff, wocheDynamisch, besondereFahrten, schichtTag, FUELREQ_KEY, kraftstoffProBaustelle, baustellenkaesten, pauschalKraftstoff } from "../modules/kraftstoff/index.js";
+import { KraftstoffBereich, KraftstoffLeitstand, MitAutoRecap, useLeitstand, useLeitstandBadge, seedeDemoKraftstoff, wocheDynamisch, besondereFahrten, schichtTag, FUELREQ_KEY, kraftstoffProBaustelle, baustellenkaesten, pauschalKraftstoff, fuelPrognose } from "../modules/kraftstoff/index.js";
 import { SakraLnBereich, LnManagementView, seedeDemoLn, seedeDemoLnManagement, seedeDemoSakraKanal, istSakra, tankbelegDateien, lnManagementRepository, TANKBELEG_ZUORDNUNG_QK } from "../modules/ln/index.js";
 import { MaChatSchichten, seedeDemoChat } from "../modules/chat/index.js";
 import { EingangView, BaustellenPostfach, seedeDemoDateien, useEingang } from "../modules/dateien/index.js";
@@ -2642,6 +2642,17 @@ function KraftstoffView({data,week,wi,setWi,fuelwk,setFuelwk,toast,drole,setStam
       <FuelSec week={week} sd={sd} drole={drole} setStammdaten={setStammdaten} anfragen={anfragen}/>
       <MitAutoRecap weeks={data.weeks} anfragen={anfragen} startIso={isoDay(revDate(week.monday))}/></div>:<Empty>Keine Woche vorhanden.</Empty>)}
     {seg==="verlauf"&&<>
+    {(()=>{const pg=fuelPrognose(data,fuelwk,week&&week.tag);if(!pg)return null;
+      const ist=pg.ist;return(<Sec n="⛽" t="KRAFTSTOFF-PROGNOSE — LAUFENDE WOCHE"
+        sub={`Voraussichtlicher Kraftstoff dieser Woche aus den geplanten „mit Auto“-Schichten × Ø-Verbrauch je Auto-Schicht (Basis: ${pg.basisWochen} berechnete Woche${pg.basisWochen===1?"":"n"}). Indikativ — der Wochen-Verlauf unten bleibt maßgeblich.`}>
+        <div className="prog-grid">
+          <div className="prog-card"><span className="prog-k">Geplante Auto-Schichten</span><b className="prog-v">{pg.autoSchichten}</b></div>
+          <div className="prog-card"><span className="prog-k">Prognose Liter</span><b className="prog-v">{pg.prognoseL!=null?`~ ${pg.prognoseL.toFixed(1)} l`:"–"}</b></div>
+          <div className="prog-card hi"><span className="prog-k">Prognose Kosten</span><b className="prog-v">{pg.prognoseEur!=null?`~ ${euro(pg.prognoseEur)}`:"–"}</b></div>
+          <div className="prog-card"><span className="prog-k">{ist?"Bereits berechnet (Ist)":"Ist"}</span><b className="prog-v">{ist?euro(ist.eur):"noch offen"}</b></div>
+        </div>
+        {!pg.hatBasis&&<div className="hint" style={{marginTop:8}}>Noch keine berechnete Woche als Basis — berechne unten mindestens eine Woche für eine belastbare Prognose.</div>}
+      </Sec>);})()}
     <Sec n="↔" t="VERBRAUCHS-VERLAUF — WOCHE FÜR WOCHE"
       sub={`Je Woche einmal „berechnen“ (Straßenroute, Hin & Rück) — Ergebnis bleibt gespeichert. Anomalie-Markierung ab +30 % über dem Schnitt der berechneten Wochen (${avg?avg.toFixed(0)+" km":"–"}).`}>
       <Spark values={rowsAll.map(r=>r.rec?r.rec.eur:0)} color={C.prim} h={46}/>

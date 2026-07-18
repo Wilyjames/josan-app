@@ -2346,4 +2346,14 @@ img,svg,canvas,video{max-width:100%;height:auto}
 /* Longues listes de cartes (Kosten, Anfragen, Belege, Aufgaben…) : bornées. */
 .kf-liste{max-height:min(60vh,560px);overflow-y:auto;padding-right:2px}
 
+/* Prévision carburant (P8) : mini-grille de cartes, responsive. */
+.prog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.prog-card{background:${C.paper};border:1px solid ${C.line};border-radius:14px;padding:12px 14px;
+  display:flex;flex-direction:column;gap:5px}
+.prog-card.hi{border-color:${C.prim};box-shadow:inset 0 0 0 1px ${C.prim}22}
+.prog-k{font-size:11px;letter-spacing:.4px;text-transform:uppercase;color:${C.body};font-weight:700}
+.prog-v{font-size:21px;font-weight:800;color:${C.ink};font-variant-numeric:tabular-nums}
+.prog-card.hi .prog-v{color:${C.prim}}
+@media(max-width:520px){.prog-v{font-size:18px}}
+
 `;
