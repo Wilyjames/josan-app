@@ -2516,4 +2516,20 @@ img,svg,canvas,video{max-width:100%;height:auto}
  .sec-h .wchip,.sec-h .conf-pill{margin:0 0 6px 14px}
 }
 
+/* ===================================================================
+   V21 · Multi-profils par compte — sélecteur de profil (pied du tiroir).
+   Wortlaut 18.07 : « le multiple profil pour un email ». Visible seulement
+   si l'e-mail porte plusieurs rôles ; reste affiché sur mobile (contrairement
+   aux réglages thème/langue masqués dans le tiroir).
+   =================================================================== */
+.side-profil{display:flex;align-items:center;gap:8px;padding:8px 6px;margin-bottom:8px;
+  border:1px solid rgba(194,154,75,.28);border-radius:12px;background:rgba(194,154,75,.08)}
+.side-profil-l{font-size:10px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;
+  color:${C.primSoft};white-space:nowrap;flex:0 0 auto}
+.side-profil-sel{flex:1 1 auto;min-width:0;background:rgba(255,255,255,.08);color:#EAF0F6;
+  border:1px solid rgba(194,154,75,.34);border-radius:9px;padding:8px 9px;font-size:12.5px;
+  font-weight:700;font-family:inherit;cursor:pointer}
+.side-profil-sel option{color:#12253D}
+@media(max-width:1020px){.side-profil{padding:10px 12px}.side-profil-sel{min-height:40px}}
+
 `;

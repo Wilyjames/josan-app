@@ -78,6 +78,21 @@ export const DISPO_ALLOW={
  lohn:[...STATS_BASE,"lohnauto","lohnmonat","lohn","loehne","antr","msgs","todos","konto","showroom"],
  material:[...STATS_BASE,"material","msgs","todos","konto","showroom"],
  lnb:[...STATS_BASE,"ln","speicher","msgs","todos","konto","showroom"]};
+// ---------- Multi-profils par compte (un e-mail → plusieurs rôles) ----------
+// Wortlaut 18.07 : « le multiple profil pour un email ». Un compte peut porter
+// plusieurs droles (profiles.droles = tableau). On renvoie la liste dédupliquée
+// et filtrée aux rôles connus ; repli sur [drole] puis ["master"]. Le sélecteur
+// de profil (sidebar) n'apparaît que si la liste compte plus d'un rôle.
+export function droleListe(account) {
+  const known = Object.keys(DISPO_ALLOW);
+  const raw = (account && Array.isArray(account.droles) && account.droles.length)
+    ? account.droles
+    : (account && account.drole ? [account.drole] : []);
+  const seen = new Set(); const out = [];
+  for (const d of raw) if (known.includes(d) && !seen.has(d)) { seen.add(d); out.push(d); }
+  return out.length ? out : ["master"];
+}
+
 // Écriture du Wochenplan (PlanEdit) : qui peut MUTER la mosaïque entière.
 // Les autres profils qui voient "plan" le voient en LECTURE SEULE ; leurs
 // écritures spécifiques (mit Auto → kraftstoff ; Material → material ;

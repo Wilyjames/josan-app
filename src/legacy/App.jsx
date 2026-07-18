@@ -13,7 +13,7 @@ import { emLow, tsLabel, clean, isX, euro, parseHM, fmtH, initials, normTel, waL
 import { HAS_WS, DEMO, setDemo, sGet, sSet, MODE } from "../lib/storage.js";
 import { distanceKm } from "../lib/geo.js";
 import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataUrl } from "../lib/files.js";
-import { DROLE_LABEL, DROLE_IC, dpAvatarId, dispoName, DISPO_ALLOW, DISPO_PLAN_SCHREIBT, BILANZ_SECS, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER } from "../lib/roles.js";
+import { DROLE_LABEL, DROLE_IC, dpAvatarId, dispoName, DISPO_ALLOW, DISPO_PLAN_SCHREIBT, BILANZ_SECS, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER, droleListe } from "../lib/roles.js";
 import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, zuschlaegeFuer, lohnVoll, setPausenregel, normSd, isSakraFn, netMinutes, maByName, rateFor } from "../lib/lohn.js";
 import { PSA_BASE, PSA, SAFE_BASE, SAFE, psaFor, safeFor } from "../lib/psa.js";
 import { FUNKTIONEN, STATUS, MAT_STATUS, packWeek, unpackWeek, emptyBlock, weekEinsaetze, blockDays, computeWeek, allEinsaetze, weekIndexForDate, sakraOf, ruheVerstoesse, buildAbsences, isAbsent, nextShifts, buildICS, weekAuslastung, auslastungStufe, AUSLASTUNG_SEUIL_H, noteStufe } from "../lib/woche.js";
@@ -424,10 +424,20 @@ export default function App({account,onSignOut}={}){
   // Recharge d'abord le journal persisté (localStorage) puis attache les écouteurs.
   useEffect(()=>{ladeDiagnose();const off=installFehlerCapture();return off;},[]);
 
+  // Multi-profils par compte : liste des rôles autorisés + choix actif mémorisé
+  // (par e-mail, le temps de la session) — voir droleListe() et le sélecteur ProfilWechsel.
+  const droleList=useMemo(()=>droleListe(account),[account]);
+  const droleKey=account&&account.email?("josan_drole:"+emLow(account.email)):"josan_drole";
+  const switchDrole=(d)=>{if(!droleList.includes(d))return;
+    try{sessionStorage.setItem(droleKey,d);}catch(_){}
+    setViewAsMa(null);setSession({role:"dispo",drole:d});setScreen("dispo");};
   useEffect(()=>{
     if(routedRef.current||!account)return; // router UNE seule fois (sinon écrase les bascules démo)
     if(account.role==="disposition"){
-      setSession({role:"dispo",drole:account.drole||"master"});
+      let start=account.drole||droleList[0]||"master";
+      try{const rem=sessionStorage.getItem(droleKey);if(rem&&droleList.includes(rem))start=rem;}catch(_){}
+      if(!droleList.includes(start))start=droleList[0]||"master";
+      setSession({role:"dispo",drole:start});
       setScreen("dispo");routedRef.current=true;
     }else if(account.role==="mitarbeiter"){
       if(!data)return; // on retrouve le nom une fois les données chargées
@@ -727,6 +737,7 @@ export default function App({account,onSignOut}={}){
     {screen==="dispo"&&viewAsMa&&data&&<MA {...shared} name={viewAsMa} viewAs
       onHome={()=>setViewAsMa(null)}/>}
     {screen==="dispo"&&!viewAsMa&&data&&<Dispo {...shared} drole={session?.drole||"master"} account={account}
+      droleList={droleList} onSwitchDrole={switchDrole}
       dispoProfiles={dispoProfiles} setDispoProfiles={setDispoProfiles}
       dispoMsgs={dispoMsgs} setDispoMsgs={setDispoMsgs} showroom={showroom} setShowroom={setShowroom}
       updateWeek={updateWeek} addWeek={addWeek} copyWeek={copyWeek}
@@ -968,6 +979,16 @@ function Dispo(props){
         <MaViewSwitch list={data.stammdaten.mitarbeiter} onPick={(name)=>{onViewAsMa(name);setMenuOpen(false);}}/>}
       </nav>
       <div className="side-foot">
+        {/* Multi-profils par compte (Wortlaut 18.07) : sélecteur de profil, visible
+            seulement si l'e-mail porte plusieurs rôles. Persisté pour la session. */}
+        {(props.droleList||[]).length>1&&
+          <div className="side-profil no-print">
+            <span className="side-profil-l">{DROLE_IC[drole]||"👤"} {tt("Profil")}</span>
+            <select className="side-profil-sel" value={drole} title={tt("Profil wechseln")}
+              onChange={e=>props.onSwitchDrole&&props.onSwitchDrole(e.target.value)}>
+              {props.droleList.map(d=><option key={d} value={d}>{tt(DROLE_LABEL[d]||d)}</option>)}
+            </select>
+          </div>}
         <div className="ui-tgl no-print">
           <button title={tt("Hell / Dunkel")} onClick={()=>setUi({...ui,theme:ui.theme==="dunkel"?"hell":"dunkel"})}>{ui.theme==="dunkel"?"☀️":"🌙"}</button>
           <button title={tt("Schriftgröße")} onClick={()=>setUi({...ui,fs:ui.fs==="gross"?"normal":"gross"})}>{ui.fs==="gross"?"🔡":"🔠"}</button>
