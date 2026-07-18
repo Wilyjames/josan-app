@@ -2327,4 +2327,23 @@ img,svg,canvas,video{max-width:100%;height:auto}
   .tbl-wrap table,.table-scroll table{min-width:max-content}
 }
 
+/* ============================================================
+   Tables / listes / mosaïque à HAUTEUR BORNÉE + scroll interne (Wortlaut
+   18.07 : « les tableaux ne doivent pas être unendlich grand — 40 Mitarbeiter →
+   taille fixe et on scrolle »). En-tête figé (sticky) pour garder les colonnes.
+   max-height ne s'active que si le contenu dépasse → petits tableaux inchangés.
+   ============================================================ */
+.tbl-wrap{max-height:min(64vh,600px);overflow:auto}
+.tbl-wrap thead th{position:sticky;top:0;z-index:2;background:#fff}
+[data-theme=dark] .tbl-wrap thead th{background:#141b26}
+/* Mosaïque / Einsatzplan : la table d'équipe d'un Kasten (jusqu'à ~40 MA) borne
+   sa hauteur et scrolle (verticalement ET horizontalement). */
+.k2-teamwrap{max-height:min(52vh,460px);overflow:auto}
+.k2-teamwrap thead th{position:sticky;top:0;z-index:2;background:${C.paper}}
+[data-theme=dark] .k2-teamwrap thead th{background:#141b26}
+/* Matrice Monat/Quartal : borne aussi la hauteur si beaucoup de lignes. */
+.matrix-scroll{max-height:min(66vh,620px);overflow:auto}
+/* Longues listes de cartes (Kosten, Anfragen, Belege, Aufgaben…) : bornées. */
+.kf-liste{max-height:min(60vh,560px);overflow-y:auto;padding-right:2px}
+
 `;
