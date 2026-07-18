@@ -10,6 +10,8 @@ import {
   urlaubRest, uebertragVerfaelltAm, uebertragGueltig, urlaubFehler,
   kostenFehler, kostenSumme, kostenNachKategorie, kostenLabel, kostenKategorieLabel,
   DOKUMENT_KATEGORIEN, KOSTEN_KATEGORIEN,
+  PSA_BESTELL_STATUS, psaStatusInfo, psaArtikelFehler, psaBestellungFehler,
+  psaUnterMindest, psaBestellungenSumme,
 } from "../logic.js";
 
 const NOW = new Date("2026-07-18T10:00:00");
@@ -198,5 +200,43 @@ describe("Validations Dokument & Schulung", () => {
     expect(schulungFehler({ thema: "" })).toMatch(/Thema/);
     expect(schulungFehler({ thema: "X", kosten: -1 })).toMatch(/negativ/);
     expect(schulungenKosten([{ kosten: 90 }, { kosten: 320 }, {}])).toBe(410);
+  });
+});
+
+describe("PSA & Kleidung — validations & récap (correction 18.07)", () => {
+  it("PSA_BESTELL_STATUS + psaStatusInfo", () => {
+    expect(PSA_BESTELL_STATUS).toEqual(["offen", "bestellt", "geliefert"]);
+    expect(psaStatusInfo("geliefert").farbe).toBe("gruen");
+    expect(psaStatusInfo("bestellt").farbe).toBe("blau");
+    expect(psaStatusInfo("offen").farbe).toBe("orange");
+  });
+  it("psaArtikelFehler : nom obligatoire, valeurs ≥ 0", () => {
+    expect(psaArtikelFehler({ name: "Sicherheitsschuhe", bestand: 10, mindest: 5 })).toBe(null);
+    expect(psaArtikelFehler({ name: "" })).toMatch(/Bezeichnung/);
+    expect(psaArtikelFehler({ name: "X", bestand: -1 })).toMatch(/negativ/);
+  });
+  it("psaBestellungFehler : article + menge > 0, betrag ≥ 0", () => {
+    expect(psaBestellungFehler({ artikelId: "a1", menge: 10, betrag: 450 })).toBe(null);
+    expect(psaBestellungFehler({ artikelName: "Freitext", menge: 5 })).toBe(null);
+    expect(psaBestellungFehler({ menge: 5 })).toMatch(/Artikel/);
+    expect(psaBestellungFehler({ artikelId: "a1", menge: 0 })).toMatch(/Menge/);
+    expect(psaBestellungFehler({ artikelId: "a1", menge: 5, betrag: -1 })).toMatch(/Betrag/);
+  });
+  it("psaUnterMindest : articles sous le seuil", () => {
+    const arts = [
+      { id: "a1", name: "Schuhe", bestand: 18, mindest: 10 },
+      { id: "a2", name: "Handschuhe", bestand: 4, mindest: 10 },
+      { id: "a3", name: "Helm", bestand: 12, mindest: null },
+    ];
+    expect(psaUnterMindest(arts).map((a) => a.id)).toEqual(["a2"]);
+  });
+  it("psaBestellungenSumme : total, optionnellement d'un seul statut", () => {
+    const best = [
+      { betrag: 450, status: "geliefert" },
+      { betrag: 380, status: "bestellt" },
+      { betrag: 120, status: "offen" },
+    ];
+    expect(psaBestellungenSumme(best)).toBe(950);
+    expect(psaBestellungenSumme(best, { nur: "geliefert" })).toBe(450);
   });
 });

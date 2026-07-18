@@ -23,6 +23,7 @@ import {
   schulungenAngereichert, schulungenKosten,
   urlaubRest, uebertragVerfaelltAm, uebertragGueltig,
   kostenSumme, kostenNachKategorie, kostenLabel, istMedizinisch,
+  psaStatusInfo, psaUnterMindest, psaBestellungenSumme,
 } from "../logic.js";
 
 const tag = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
@@ -672,6 +673,194 @@ function MedizinischTab({ vw, mitarbeiter, toast, akteur }) {
 }
 
 // ============================================================
+//  6) PSA & KLEIDUNG — Bestellung + stock EPI ; coûts → psa_kleidung
+//     (correction 18.07 : la Bestellung/gestion des PSA/Kleidung/Warnwesten
+//     relève de la Verwaltung, plus de la Materialwirtschaft).
+// ============================================================
+function PsaKleidungTab({ vw, toast }) {
+  const [artForm, setArtForm] = useState(null);   // article EPI
+  const [bestForm, setBestForm] = useState(null); // Bestellung
+  const artikel = vw.psaArtikel || [];
+  const bestellungen = vw.psaBestellungen || [];
+  const unterMindest = useMemo(() => psaUnterMindest(artikel), [artikel]);
+  const artById = useMemo(() => new Map(artikel.map((a) => [a.id, a])), [artikel]);
+  const offenSumme = psaBestellungenSumme(bestellungen.filter((b) => b.status !== "geliefert"));
+  const geliefertSumme = psaBestellungenSumme(bestellungen, { nur: "geliefert" });
+
+  const artSpeichern = async () => {
+    try { await vw.psaArtikelSpeichern(artForm); toast && toast("✓ " + tt("PSA-Artikel gespeichert")); setArtForm(null); }
+    catch (e) { toast && toast(tt(e.message), "err"); }
+  };
+  const artLoeschen = async (id) => {
+    if (!confirm(tt("PSA-Artikel wirklich entfernen?"))) return;
+    await vw.psaArtikelLoeschen(id); toast && toast(tt("PSA-Artikel entfernt"));
+  };
+  const bestSpeichern = async () => {
+    try { await vw.psaBestellungSpeichern({ ...bestForm, betrag: zahl(bestForm.betrag) }); toast && toast("✓ " + tt("Bestellung gespeichert")); setBestForm(null); }
+    catch (e) { toast && toast(tt(e.message), "err"); }
+  };
+  const bestLiefern = async (b) => {
+    if (!confirm(tt("Bestellung als geliefert buchen? Bestand wird erhöht und die Kosten fließen in die Statistik (PSA & Kleidung)."))) return;
+    try { await vw.psaBestellungLiefern(b.id); toast && toast("✓ " + tt("Geliefert — Bestand & Kosten gebucht")); }
+    catch (e) { toast && toast(tt(e.message), "err"); }
+  };
+  const bestLoeschen = async (id) => {
+    if (!confirm(tt("Bestellung wirklich entfernen?"))) return;
+    await vw.psaBestellungLoeschen(id); toast && toast(tt("Bestellung entfernt"));
+  };
+
+  const bestRows = [...bestellungen].sort((a, b) => String(b.datum || "").localeCompare(String(a.datum || "")));
+
+  return (
+    <div className="kf-lt">
+      {/* --- Radar Unterbestand --- */}
+      <section className="sec">
+        <div className="sec-h"><span className="sec-n">⚠</span>
+          <span className="sec-t">{tt("PSA UNTER MINDESTBESTAND")} ({unterMindest.length})</span></div>
+        <div className="sec-b">
+          {!unterMindest.length && <div className="okrow">✓ <span>{tt("Alle PSA-Artikel über dem Mindestbestand.")}</span></div>}
+          <div className="kf-liste">
+            {unterMindest.map((a) => (
+              <div key={a.id} className="kf-item orange">
+                <div className="kf-item-h"><b className="kf-item-t">🦺 {a.name}</b>
+                  <span className="kf-chip orange">{tt("Bestand")} {a.bestand} &lt; {tt("Mindest")} {a.mindest}</span></div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* --- Stock EPI --- */}
+      <section className="sec">
+        <div className="sec-h"><span className="sec-n">🦺</span>
+          <span className="sec-t">{tt("PSA-BESTAND (SCHUTZAUSRÜSTUNG & KLEIDUNG)")} ({artikel.length})</span>
+          <span className="grow" />
+          {!artForm && <button className="btn-ghost sm no-print" style={{ margin: "0 12px" }}
+            onClick={() => setArtForm({ name: "", groesse: "", einheit: "Stück", bestand: "", mindest: "" })}>＋ {tt("PSA-Artikel")}</button>}
+        </div>
+        <div className="sec-b">
+          <div className="hint">{tt("Ausgabe & Bestellung von PSA, Warnkleidung und Warnwesten laufen über die Verwaltung. Die Kosten einer Lieferung fließen als „PSA & Kleidung“ in die Statistik.")}</div>
+          {artForm && (
+            <div className="kf-item blau" style={{ margin: "10px 0" }}>
+              <div className="fp-form">
+                <label className="lbl">{tt("Bezeichnung")} *
+                  <input className="inp" value={artForm.name} onChange={(e) => setArtForm({ ...artForm, name: e.target.value })} /></label>
+                <label className="lbl">{tt("Größe")}
+                  <input className="inp" value={artForm.groesse || ""} onChange={(e) => setArtForm({ ...artForm, groesse: e.target.value })} /></label>
+                <label className="lbl">{tt("Einheit")}
+                  <input className="inp" value={artForm.einheit} onChange={(e) => setArtForm({ ...artForm, einheit: e.target.value })} placeholder="Stück" /></label>
+                <label className="lbl">{tt("Bestand")}
+                  <input className="inp" type="number" min="0" step="1" value={artForm.bestand} onChange={(e) => setArtForm({ ...artForm, bestand: e.target.value })} /></label>
+                <label className="lbl">{tt("Mindestbestand")}
+                  <input className="inp" type="number" min="0" step="1" value={artForm.mindest} onChange={(e) => setArtForm({ ...artForm, mindest: e.target.value })} /></label>
+              </div>
+              <div className="kf-lt-akt" style={{ marginTop: 8 }}>
+                <button className="btn-prim fp-einst-btn" onClick={artSpeichern}>{tt("Speichern")}</button>
+                <button className="btn-ghost sm" onClick={() => setArtForm(null)}>{tt("Abbrechen")}</button>
+              </div>
+            </div>
+          )}
+          {!artikel.length && <div className="hint" style={{ marginTop: 8 }}>{tt("Noch kein PSA-Artikel erfasst.")}</div>}
+          <div className="table-scroll" style={{ marginTop: 10 }}>
+            <table className="tbl">
+              <thead><tr><th>{tt("Artikel")}</th><th>{tt("Größe")}</th><th className="r">{tt("Bestand")}</th><th className="r">{tt("Mindest")}</th><th className="no-print" /></tr></thead>
+              <tbody>
+                {[...artikel].sort((a, b) => String(a.name).localeCompare(String(b.name), "de")).map((a) => {
+                  const m = a.mindest == null || a.mindest === "" ? null : +a.mindest;
+                  const unter = m != null && (+a.bestand || 0) < m;
+                  return (
+                    <tr key={a.id}>
+                      <td className="b">🦺 {a.name}{unter && <span className="kf-chip orange" style={{ marginLeft: 6 }}>{tt("nachbestellen")}</span>}</td>
+                      <td className="fns">{a.groesse || "—"}</td>
+                      <td className="r mono b" style={{ color: unter ? "#A2332F" : undefined }}>{a.bestand} {a.einheit}</td>
+                      <td className="r mono">{a.mindest ?? "—"}</td>
+                      <td className="no-print"><button className="linkbtn" onClick={() => setArtForm({ ...a, bestand: a.bestand, mindest: a.mindest ?? "" })}>✎</button> <button className="linkbtn" onClick={() => artLoeschen(a.id)}>🗑</button></td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      {/* --- Bestellungen --- */}
+      <section className="sec">
+        <div className="sec-h"><span className="sec-n">🛒</span>
+          <span className="sec-t">{tt("BESTELLUNGEN")} ({bestellungen.length})</span>
+          <span className="grow" />
+          {!bestForm && <button className="btn-ghost sm no-print" style={{ margin: "0 12px" }}
+            onClick={() => setBestForm({ artikelId: (artikel[0] || {}).id || "", menge: "", lieferant: "", betrag: "", datum: "", status: "offen", notiz: "" })}>＋ {tt("Bestellung")}</button>}
+        </div>
+        <div className="sec-b">
+          <div className="kf-lt-betraege" style={{ marginBottom: 10 }}>
+            <div className="kf-lt-b"><span className="lbl" style={{ margin: 0 }}>{tt("Offen/bestellt")}</span><b>{euro(offenSumme)}</b></div>
+            <div className="kf-lt-b frei"><span className="lbl" style={{ margin: 0 }}>{tt("Geliefert (in Statistik)")}</span><b>{euro(geliefertSumme)}</b></div>
+          </div>
+          {bestForm && (
+            <div className="kf-item blau" style={{ margin: "10px 0" }}>
+              <div className="fp-form">
+                <label className="lbl">{tt("Artikel")}
+                  <select className="inp" value={bestForm.artikelId || ""} onChange={(e) => setBestForm({ ...bestForm, artikelId: e.target.value })}>
+                    <option value="">{tt("— frei (ohne Bestandsbuchung) —")}</option>
+                    {artikel.map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}
+                  </select></label>
+                {!bestForm.artikelId && <label className="lbl">{tt("Bezeichnung (frei)")}
+                  <input className="inp" value={bestForm.artikelName || ""} onChange={(e) => setBestForm({ ...bestForm, artikelName: e.target.value })} /></label>}
+                <label className="lbl">{tt("Menge")} *
+                  <input className="inp" type="number" min="1" step="1" value={bestForm.menge} onChange={(e) => setBestForm({ ...bestForm, menge: e.target.value })} /></label>
+                <label className="lbl">{tt("Lieferant")}
+                  <input className="inp" value={bestForm.lieferant || ""} onChange={(e) => setBestForm({ ...bestForm, lieferant: e.target.value })} /></label>
+                <label className="lbl">{tt("Betrag (€)")}
+                  <input className="inp" type="number" min="0" step="0.01" value={bestForm.betrag} onChange={(e) => setBestForm({ ...bestForm, betrag: e.target.value })} /></label>
+                <label className="lbl">{tt("Datum")}
+                  <input className="inp" type="date" value={bestForm.datum || ""} onChange={(e) => setBestForm({ ...bestForm, datum: e.target.value })} /></label>
+                <label className="lbl">{tt("Status")}
+                  <select className="inp" value={bestForm.status} onChange={(e) => setBestForm({ ...bestForm, status: e.target.value })}>
+                    <option value="offen">{tt("offen")}</option>
+                    <option value="bestellt">{tt("bestellt")}</option>
+                  </select></label>
+              </div>
+              <div className="kf-lt-akt" style={{ marginTop: 8 }}>
+                <button className="btn-prim fp-einst-btn" onClick={bestSpeichern}>{tt("Speichern")}</button>
+                <button className="btn-ghost sm" onClick={() => setBestForm(null)}>{tt("Abbrechen")}</button>
+              </div>
+            </div>
+          )}
+          {!bestRows.length && <div className="hint" style={{ marginTop: 8 }}>{tt("Noch keine Bestellung.")}</div>}
+          <div className="table-scroll" style={{ marginTop: 10 }}>
+            <table className="tbl">
+              <thead><tr><th>{tt("Artikel")}</th><th className="r">{tt("Menge")}</th><th>{tt("Lieferant")}</th><th>{tt("Datum")}</th><th className="r">{tt("Betrag")}</th><th>{tt("Status")}</th><th className="no-print" /></tr></thead>
+              <tbody>
+                {bestRows.map((b) => {
+                  const st = psaStatusInfo(b.status);
+                  const name = b.artikelName || (artById.get(b.artikelId) || {}).name || "—";
+                  return (
+                    <tr key={b.id}>
+                      <td className="b">🛒 {name}</td>
+                      <td className="r mono">{b.menge}</td>
+                      <td>{b.lieferant || "—"}</td>
+                      <td>{tag(b.datum)}</td>
+                      <td className="r b">{euro(b.betrag)}</td>
+                      <td><span className={"kf-chip " + st.farbe}>{tt(st.label)}</span></td>
+                      <td className="no-print">
+                        {b.status !== "geliefert" && <button className="btn-ghost sm" onClick={() => bestLiefern(b)}>📦 {tt("geliefert")}</button>}
+                        {b.status !== "geliefert" && <button className="linkbtn" onClick={() => setBestForm({ ...b, betrag: b.betrag })}>✎</button>}{" "}
+                        <button className="linkbtn" onClick={() => bestLoeschen(b.id)}>🗑</button>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+// ============================================================
 //  Écran — routage par la prop `view`
 // ============================================================
 export default function VerwaltungBereich({ view, mitarbeiter, toast, akteur }) {
@@ -680,11 +869,12 @@ export default function VerwaltungBereich({ view, mitarbeiter, toast, akteur }) 
   if (vw.laedt) return <div className="hint">{tt("Wird geladen …")}</div>;
 
   switch (view) {
-    case "schulungen":  return <SchulungenTab vw={vw} mitarbeiter={ma} toast={toast} />;
-    case "urlaubverw":  return <UrlaubTab vw={vw} mitarbeiter={ma} toast={toast} />;
-    case "kosten":      return <KostenTab vw={vw} mitarbeiter={ma} toast={toast} />;
-    case "medizinisch": return <MedizinischTab vw={vw} mitarbeiter={ma} toast={toast} akteur={akteur} />;
+    case "schulungen":   return <SchulungenTab vw={vw} mitarbeiter={ma} toast={toast} />;
+    case "urlaubverw":   return <UrlaubTab vw={vw} mitarbeiter={ma} toast={toast} />;
+    case "kosten":       return <KostenTab vw={vw} mitarbeiter={ma} toast={toast} />;
+    case "psakleidung":  return <PsaKleidungTab vw={vw} toast={toast} />;
+    case "medizinisch":  return <MedizinischTab vw={vw} mitarbeiter={ma} toast={toast} akteur={akteur} />;
     case "dokumente":
-    default:            return <DokumenteTab vw={vw} mitarbeiter={ma} toast={toast} />;
+    default:             return <DokumenteTab vw={vw} mitarbeiter={ma} toast={toast} />;
   }
 }

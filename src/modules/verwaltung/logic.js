@@ -267,3 +267,57 @@ export function kostenNachKategorie(positionen) {
 export function kostenLabel(p) {
   return p && p.kategorie === "frei" ? (clean(p.kategorieFrei) || "Freie Kategorie") : kostenKategorieLabel(p && p.kategorie);
 }
+
+// ============================================================
+//  5) PSA & KLEIDUNG (correction 18.07 : « celui qui s occupe du bestellung
+//     des psa kleidung ou des warmeweste etc , c est dans verwaltung »).
+//     Gestion = stock EPI (PSA-Bestand) + Bestellungen (commandes) ; les
+//     coûts d'une livraison remontent en kosten_positionen « psa_kleidung »
+//     (→ Statistiker P7), plus de PSA côté Materialwirtschaft.
+// ============================================================
+export const PSA_BESTELL_STATUS = ["offen", "bestellt", "geliefert"];
+export function psaStatusLabel(s) {
+  switch (s) {
+    case "offen":     return "offen";
+    case "bestellt":  return "bestellt";
+    case "geliefert": return "geliefert";
+    default:          return s || "—";
+  }
+}
+/** Chip couleur d'un statut de Bestellung (réutilise .kf-chip.*). */
+export function psaStatusInfo(s) {
+  switch (s) {
+    case "geliefert": return { farbe: "gruen",  label: "geliefert" };
+    case "bestellt":  return { farbe: "blau",   label: "bestellt" };
+    case "offen":
+    default:          return { farbe: "orange", label: "offen" };
+  }
+}
+
+export function psaArtikelFehler(a) {
+  const x = a || {};
+  if (!clean(x.name)) return "Bezeichnung ist Pflicht";
+  for (const f of ["bestand", "mindest"]) {
+    const v = x[f];
+    if (v != null && String(v) !== "" && !(+v >= 0)) return "Werte dürfen nicht negativ sein";
+  }
+  return null;
+}
+export function psaBestellungFehler(b) {
+  const x = b || {};
+  if (!x.artikelId && !clean(x.artikelName)) return "Artikel wählen oder benennen";
+  if (x.menge == null || String(x.menge) === "" || !(+x.menge > 0)) return "Menge muss größer als 0 sein";
+  if (x.betrag != null && String(x.betrag) !== "" && !(+x.betrag >= 0)) return "Betrag darf nicht negativ sein";
+  return null;
+}
+/** Articles PSA dont le stock est passé sous le Mindestbestand. */
+export function psaUnterMindest(psaArtikel) {
+  return (psaArtikel || []).filter((a) => {
+    const m = a.mindest == null || a.mindest === "" ? null : +a.mindest;
+    return m != null && (+a.bestand || 0) < m;
+  });
+}
+/** Somme des montants de Bestellungen (optionnellement d'un seul statut). */
+export function psaBestellungenSumme(bestellungen, { nur } = {}) {
+  return (bestellungen || []).filter((b) => !nur || b.status === nur).reduce((s, b) => s + (+b.betrag || 0), 0);
+}

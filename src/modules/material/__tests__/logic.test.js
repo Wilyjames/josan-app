@@ -1,11 +1,14 @@
 // Tests de la logique pure Materialwirtschaft (P5) : Verlauf (aplati +
 // filtre Tag/Woche/Monat), Bestand (dernier état), Rückgabe-Radar (sorti
-// trop longtemps), Nachbestell-Radar (seuil min), Kachel de synthèse et
-// « Kosten besonders Kraftstoff / Tag » (Anfragen Besonderheit genehmigt).
+// trop longtemps), Nachbestell-Radar (seuil min), Kachel de synthèse, et
+// l'INVENTAIRE réel du Lager suivi en temps réel (mengeDraußen, lagerInventar,
+// inventarRadar) — correction 18.07.
 import { describe, it, expect } from "vitest";
 import {
   mengeZahl, materialVerlauf, verlaufFiltern, materialBestand,
   rueckgabeRadar, radarWert, nachbestellRadar, stornoMaterial, materialKachel,
+  normName, mengeDraussen, lagerInventar, inventarRadar, inventarKennzahlen,
+  inventarArtikelFehler,
 } from "../logic.js";
 
 // Deux semaines : matériel sorti « auf Baustelle » il y a longtemps (radar)
@@ -118,11 +121,97 @@ describe("stornoMaterial", () => {
 });
 
 describe("materialKachel", () => {
-  it("agrège positions / radar / nachbestellen", () => {
+  it("agrège positions / radar / nachbestellen (dérivation Verlauf sans inventaire)", () => {
     const k = materialKachel(weeks, { matmin: { Warnwesten: 5 }, now: NOW });
     expect(k.positionen).toBe(4);
     expect(k.materialien).toBe(3);
     expect(k.radar).toBe(1);
     expect(k.nachbestellen).toBe(1);
+  });
+});
+
+// ============================================================
+//  Inventaire réel du Lager — suivi TEMPS RÉEL (correction 18.07)
+// ============================================================
+const inventar = [
+  { id: "a", name: "Absperrgitter", kategorie: "absperrung", einheit: "Stück", bestand: 60, mindest: 30, preis: 22 },
+  { id: "w", name: "Warnwesten",    kategorie: "verbrauch",  einheit: "Stück", bestand: 40, mindest: 25, preis: 9 },
+  { id: "k", name: "Kabeltrommel",  kategorie: "werkzeug",   einheit: "Stück", bestand: 1,  mindest: 3,  preis: 89 },
+  { id: "x", name: "Leitkegel",     kategorie: "absperrung", einheit: "Stück", bestand: 18, mindest: 40, preis: 14 },
+];
+
+describe("normName", () => {
+  it("normalise pour le rapprochement (minuscules, trim, espaces compactés)", () => {
+    expect(normName("  ATWS   Anlage ")).toBe("atws anlage");
+    expect(normName("Warnwesten")).toBe("warnwesten");
+    expect(normName(null)).toBe("");
+  });
+});
+
+describe("mengeDraussen", () => {
+  it("somme par article la dernière buchung draußen, par Baustelle", () => {
+    const d = mengeDraussen(materialVerlauf(weeks));
+    // Alpha Absperrgitter (auf Baustelle 10) ; Alpha Warnwesten (im Lager → 0) ;
+    // Beta Warnwesten (auf Baustelle 1) ; Beta Kabeltrommel (bei MA 1).
+    expect(d.absperrgitter).toBe(10);
+    expect(d.warnwesten).toBe(1);
+    expect(d.kabeltrommel).toBe(1);
+  });
+});
+
+describe("lagerInventar", () => {
+  const inv = lagerInventar(inventar, materialVerlauf(weeks), { now: NOW });
+  it("calcule verfügbar = bestand − draußen, en temps réel", () => {
+    const abs = inv.find((a) => a.id === "a");
+    expect(abs.draussen).toBe(10);
+    expect(abs.verfuegbar).toBe(50);
+    expect(abs.unterMindest).toBe(false);
+    const kab = inv.find((a) => a.id === "k");
+    expect(kab.verfuegbar).toBe(0); // 1 − 1
+    expect(kab.unterMindest).toBe(true);
+  });
+  it("passe sous le seuil même sans mouvement (Leitkegel)", () => {
+    const lk = inv.find((a) => a.id === "x");
+    expect(lk.draussen).toBe(0);
+    expect(lk.unterMindest).toBe(true);
+  });
+  it("trie les sous-seuil en premier", () => {
+    expect(inv[0].unterMindest).toBe(true);
+  });
+});
+
+describe("inventarRadar & inventarKennzahlen", () => {
+  const inv = lagerInventar(inventar, materialVerlauf(weeks), { now: NOW });
+  it("radar = articles sous le seuil, plus grand manque d'abord", () => {
+    const r = inventarRadar(inv);
+    expect(r.map((a) => a.id)).toEqual(["x", "k"]); // Leitkegel fehlt 22 > Kabeltrommel fehlt 3
+    expect(r[0].fehlt).toBe(22);
+    expect(r[1].fehlt).toBe(3);
+  });
+  it("kennzahlen : nb articles, total draußen, sous-seuil, valeur", () => {
+    const k = inventarKennzahlen(inv);
+    expect(k.artikel).toBe(4);
+    expect(k.draussen).toBe(12);
+    expect(k.unterMindest).toBe(2);
+    expect(k.wert).toBe(2021); // 60*22 + 40*9 + 1*89 + 18*14
+  });
+});
+
+describe("materialKachel avec inventaire réel", () => {
+  it("le Nachbestell provient de l'inventaire dès qu'il est fourni", () => {
+    const k = materialKachel(weeks, { inventar, now: NOW });
+    expect(k.materialien).toBe(4);       // articles de l'inventaire
+    expect(k.nachbestellen).toBe(2);     // Kabeltrommel + Leitkegel sous seuil
+    expect(k.radar).toBe(1);             // Rückgabe reste dérivé du Verlauf
+  });
+});
+
+describe("inventarArtikelFehler", () => {
+  it("exige un nom, refuse les valeurs négatives", () => {
+    expect(inventarArtikelFehler({ name: "" })).toMatch(/Name/);
+    expect(inventarArtikelFehler({ name: "X", bestand: -1 })).toMatch(/Bestand/);
+    expect(inventarArtikelFehler({ name: "X", mindest: -2 })).toMatch(/Mindest/);
+    expect(inventarArtikelFehler({ name: "X", preis: -3 })).toMatch(/Preis/);
+    expect(inventarArtikelFehler({ name: "ATWS", bestand: 4, mindest: 3, preis: 3200 })).toBeNull();
   });
 });

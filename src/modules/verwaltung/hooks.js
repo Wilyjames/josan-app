@@ -14,6 +14,7 @@ import { verwaltungRepository } from "./repository.js";
 const LEER = {
   dokumentTypen: [], maDokumente: [], schulungen: [], kostenPositionen: [],
   urlaubKonto: {}, maFunktionen: {}, medizinischZugriffe: [],
+  psaArtikel: [], psaBestellungen: [],
 };
 
 export function useVerwaltung() {
@@ -39,6 +40,8 @@ export function useVerwaltung() {
       urlaubKonto: daten.urlaubKonto,
       maFunktionen: daten.maFunktionen,
       medizinischZugriffe: daten.medizinischZugriffe,
+      psaArtikel: daten.psaArtikel,
+      psaBestellungen: daten.psaBestellungen,
       refresh,
       dokumentTypSpeichern: aktion((a) => verwaltungRepository.dokumentTypSpeichern(a)),
       dokumentSpeichern: aktion((a) => verwaltungRepository.dokumentSpeichern(a)),
@@ -50,6 +53,11 @@ export function useVerwaltung() {
       kostenSpeichern: aktion((a) => verwaltungRepository.kostenSpeichern(a)),
       kostenLoeschen: aktion((a) => verwaltungRepository.kostenLoeschen(a)),
       funktionenSetzen: aktion((maId, fn) => verwaltungRepository.funktionenSetzen(maId, fn)),
+      psaArtikelSpeichern: aktion((a) => verwaltungRepository.psaArtikelSpeichern(a)),
+      psaArtikelLoeschen: aktion((a) => verwaltungRepository.psaArtikelLoeschen(a)),
+      psaBestellungSpeichern: aktion((b) => verwaltungRepository.psaBestellungSpeichern(b)),
+      psaBestellungLiefern: aktion((id) => verwaltungRepository.psaBestellungLiefern(id)),
+      psaBestellungLoeschen: aktion((id) => verwaltungRepository.psaBestellungLoeschen(id)),
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [q.data, q.isLoading]);

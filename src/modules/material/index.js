@@ -1,12 +1,20 @@
 // ============================================================
-//  Module material — logique PURE du suivi Materialwirtschaft (P5).
-//  La vue (Woche bearbeiten · Verlauf · Bestand & Radar · Kosten
-//  besonders) reste rendue par le legacy (MaterialView) mais consomme
-//  désormais ces fonctions testées ; le cockpit GF réutilise materialKachel.
+//  Module material — logique PURE du suivi Materialwirtschaft (P5) +
+//  INVENTAIRE réel du Lager (repository/hooks, seed démo).
+//  La vue (Woche bearbeiten · Verlauf · Bestand & Radar) reste rendue par
+//  le legacy (MaterialView) mais consomme ces fonctions testées ; le
+//  Bestand est désormais un vrai inventaire suivi en temps réel (source
+//  unique = sidecar state:material) et le cockpit GF réutilise materialKachel.
+//  Kraftstoffkosten (→ profil Kraftstoff) et PSA/Kleidung (→ Verwaltung)
+//  N'apparaissent plus ici (corrections Wortlaut 18.07).
 // ============================================================
 export {
-  DRAUSSEN_STATUS, RADAR_TAGE, MAT_STATUS,
-  mengeZahl, materialVerlauf, verlaufFiltern, materialBestand,
+  DRAUSSEN_STATUS, RADAR_TAGE, MAT_STATUS, MAT_KATEGORIEN, matKategorieLabel,
+  mengeZahl, normName, materialVerlauf, verlaufFiltern, materialBestand,
   rueckgabeRadar, radarWert, nachbestellRadar, stornoMaterial, materialKachel,
+  bestandJeBaustelle, mengeDraussen, lagerInventar, inventarRadar,
+  inventarKennzahlen, inventarArtikelFehler,
   periodenKey, periodenLabel,
 } from "./logic.js";
+export { materialRepository, materialBackend, seedeDemoMaterial, MATERIAL_KEY } from "./repository.js";
+export { useMaterial } from "./hooks.js";

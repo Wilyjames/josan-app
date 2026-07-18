@@ -33,7 +33,7 @@ import { TeamleiterBereich, GfCockpit, seedeDemoKoordination } from "../modules/
 import { TodoEcke } from "../modules/todo/index.js";
 import { StellungnahmeBereich, StellungnahmeBanner, seedeDemoNotation } from "../modules/notation/index.js";
 import { SonstigeAntraegeBereich, MaSonstigeAntraege, seedeDemoSonstigeAntraege } from "../modules/antraege/index.js";
-import { materialVerlauf, verlaufFiltern, materialBestand, rueckgabeRadar, radarWert, nachbestellRadar, stornoMaterial, mengeZahl, periodenLabel as matPeriodenLabel, periodenKey as matPeriodenKey } from "../modules/material/index.js";
+import { materialVerlauf, verlaufFiltern, materialBestand, rueckgabeRadar, stornoMaterial, periodenLabel as matPeriodenLabel, periodenKey as matPeriodenKey, useMaterial, seedeDemoMaterial, lagerInventar, inventarRadar, inventarKennzahlen, MAT_KATEGORIEN, matKategorieLabel } from "../modules/material/index.js";
 import { parseWorkbook, exportWorkbook, parseRegister, exportBaukastenExcel } from "../lib/excel.js";
 import { AUSGABE_TYPEN, FIN_DEF, normFin, KM_EINHEIT, KM_KAT, isRegStorno, buildGeld, calcFuelWeek, kostenmodellRechnen } from "../lib/geld.js";
 
@@ -459,7 +459,8 @@ export default function App({account,onSignOut}={}){
     // + LN-Management : re-Zuordnung + Verlauf « qui a fait quoi ».
     setLnStateS(seedeDemoLnManagement(d.weeks,seedeDemoLn(d.weeks,S.ln||{})));
     seedeDemoSakraKanal(d); // P4 : canal groupe LN-Management ↔ Sakras (Wortlaut §14)
-    seedeDemoVerwaltung(); // P5 : Dokumente/Scheine (1 expiré→non planbar, 1 J-15), Schulungen, Urlaub, Kosten, medizinisch
+    seedeDemoVerwaltung(); // P5 : Dokumente/Scheine (1 expiré→non planbar, 1 J-15), Schulungen, Urlaub, Kosten, PSA & Kleidung, medizinisch
+    seedeDemoMaterial(); // Correction 18.07 : inventaire réel du Lager (13 articles, 2 sous seuil → radar)
     seedeDemoKoordination(); // P5 : todos (3 sources), Ziele (atteint/manqué/ouvert), Berichte → Teamleiter & GF
     seedeDemoNotation(d.stammdaten.mitarbeiter); // P5 : 1 Stellungnahme + Verursacher, notes objectives (bestätigt-Quote/Pünktlichkeit)
     seedeDemoSonstigeAntraege(d.stammdaten.mitarbeiter, d.weeks[d.weeks.length>1?1:0]); // P5 : 1 Tausch + 1 Vorschuss + Check-ins
@@ -632,7 +633,8 @@ export default function App({account,onSignOut}={}){
     seedeDemoKraftstoff(d.weeks); // P3 : Anfragen Kraftstoff + Fuhrpark + saldo
     setLnState(seedeDemoLnManagement(d.weeks,seedeDemoLn(d.weeks,S.ln||{}))); // P4 : LN Sakra + LN-Management (re-Zuordnung, Verlauf)
     seedeDemoSakraKanal(d); // P4 : canal groupe LN-Management ↔ Sakras (Wortlaut §14)
-    seedeDemoVerwaltung(); // P5 : Dokumente/Scheine (1 expiré→non planbar, 1 J-15), Schulungen, Urlaub, Kosten, medizinisch
+    seedeDemoVerwaltung(); // P5 : Dokumente/Scheine (1 expiré→non planbar, 1 J-15), Schulungen, Urlaub, Kosten, PSA & Kleidung, medizinisch
+    seedeDemoMaterial(); // Correction 18.07 : inventaire réel du Lager (13 articles, 2 sous seuil → radar)
     seedeDemoKoordination(); // P5 : todos (3 sources), Ziele (atteint/manqué/ouvert), Berichte → Teamleiter & GF
     seedeDemoNotation(d.stammdaten.mitarbeiter); // P5 : 1 Stellungnahme + Verursacher, notes objectives (bestätigt-Quote/Pünktlichkeit)
     seedeDemoSonstigeAntraege(d.stammdaten.mitarbeiter, d.weeks[d.weeks.length>1?1:0]); // P5 : 1 Tausch + 1 Vorschuss + Check-ins
@@ -801,7 +803,7 @@ const NAVG=[
  ["FUHRPARK",[["fzliste","Fahrzeugliste",I.grid],["fzzuord","Auto ↔ Mitarbeiter",I.users],["fzwartung","TÜV & Wartung",I.clock],["fzereignis","Ereignisse",I.alert],["fzfahrten","Fahrten je Fahrzeug",I.chart],["fzkosten","Kfz-Kosten",I.euro]]],
  // P5 : profil Verwaltung — cinq menus détaillés (Dokumente pilote le blocage
  // planbar J-30/J-7 ; les Kosten remontent au Statistiker ; medizinisch = DSGVO).
- ["PERSONAL & KOSTEN",[["dokumente","Dokumente & Scheine",I.doc],["schulungen","Ausbildung & Schulungen",I.check],["urlaubverw","Urlaub-Verwaltung",I.calc],["kosten","Kosten (Kfz · PSA · Verpflegung …)",I.euro],["medizinisch","Medizinische Unterlagen",I.users]]],
+ ["PERSONAL & KOSTEN",[["dokumente","Dokumente & Scheine",I.doc],["schulungen","Ausbildung & Schulungen",I.check],["urlaubverw","Urlaub-Verwaltung",I.calc],["kosten","Kosten (Kfz · Verpflegung …)",I.euro],["psakleidung","PSA & Kleidung",I.box],["medizinisch","Medizinische Unterlagen",I.users]]],
  ["VERWALTUNG",[["lohn","Lohnabrechnungen",I.doc],["lohnmonat","Lohn-Monat",I.calc],["loehne","Stundenlöhne",I.wallet],["speicher","Speicher",I.grid],["stamm","Stammdaten",I.users]]],
  ["TEAM",[["konto","Mein Konto",I.user],["showroom","Showroom",I.chat]]]];
 // Sélecteur de rôle en démo — menu déroulant raffiné (sections + icônes + avatars)
@@ -974,7 +976,7 @@ function Dispo(props){
           <FuhrparkBereich view={view} mitarbeiter={data.stammdaten.mitarbeiter} data={data} toast={props.toast}/>}
         {/* P5 : profil Verwaltung — cinq menus détaillés (un seul composant routé
             par `view` : Dokumente/planbar, Schulungen, Urlaub, Kosten, medizinisch DSGVO). */}
-        {["dokumente","schulungen","urlaubverw","kosten","medizinisch"].includes(view)&&
+        {["dokumente","schulungen","urlaubverw","kosten","psakleidung","medizinisch"].includes(view)&&
           <VerwaltungBereich view={view} mitarbeiter={data.stammdaten.mitarbeiter} toast={props.toast}
             akteur={DROLE_LABEL[drole]||"Verwaltung"}/>}
         {/* P5 : profil TEAMLEITER — coordination (todos aller Abteilungen +
@@ -2595,9 +2597,8 @@ function MatTeamMsg({week,bi,title,data,msgs,setMsgs,toast}){
     <button className="btn-prim sendbtn" onClick={send}>{I.send}</button>
   </div>);
 }
-function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,fin,setFin}){
+function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast}){
   const[seg,setSeg]=useState("woche");
-  const F=normFin(fin);
   const[q,setQ]=useState("");
   const[stF,setStF]=useState("");
   // P5 : Verlauf filtrable Tag/Woche/Monat/Jahr (Wortlaut : « le Verlauf par
@@ -2612,12 +2613,18 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,fin,setFin}){
   const bestand=useMemo(()=>materialBestand(verlauf),[verlauf]);
   const heute=today0();
   const radar=useMemo(()=>rueckgabeRadar(bestand,heute),[bestand,heute]);
-  const radarW=radarWert(radar,F.matpreise||{});
-  // Nachbestell-Radar : quantité connue sous le seuil minimum (matmin).
-  const nachbestellen=useMemo(()=>nachbestellRadar(bestand,F.matmin||{}),[bestand,F.matmin]);
+  // Correction 18.07 : Bestand & Radar = VRAI inventaire du Lager (sidecar
+  // state:material), suivi en TEMPS RÉEL en croisant l'inventaire avec le
+  // Verlauf (sorties/retours). Le Rückgabe-Radar reste dérivé du Verlauf.
+  const mat=useMaterial();
+  const inventar=useMemo(()=>lagerInventar(mat.inventar,verlauf,{now:heute}),[mat.inventar,verlauf,heute]);
+  const radarW=inventar.reduce((s,a)=>s+(radar.some(r=>r.name.toLowerCase().trim()===String(a.name).toLowerCase().trim())?a.preis:0),0);
+  const invNach=useMemo(()=>inventarRadar(inventar),[inventar]);
+  const invK=useMemo(()=>inventarKennzahlen(inventar),[inventar]);
   const stornoMat=useMemo(()=>stornoMaterial(verlauf),[verlauf]);
-  const setPreis=(name,v)=>setFin({...F,matpreise:{...(F.matpreise||{}),[name]:v===""?"":+v}});
-  const setMin=(name,v)=>setFin({...F,matmin:{...(F.matmin||{}),[name]:v===""?"":v}});
+  const[invForm,setInvForm]=useState(null); // null | {id?,name,kategorie,einheit,bestand,mindest,preis,standort,notiz}
+  const invSpeichern=async()=>{try{await mat.inventarSpeichern(invForm);toast("✓ "+tt("Artikel gespeichert"));setInvForm(null);}catch(e){toast(tt(e.message),"err");}};
+  const invLoeschen=async(id)=>{if(!confirm(tt("Artikel wirklich aus dem Inventar entfernen?")))return;await mat.inventarLoeschen(id);toast(tt("Artikel entfernt"));};
   const mut=(fn)=>updateWeek(wi,fn);
   const total=week?week.blocks.reduce((s,b)=>s+b.mat.length,0):0;
   const dayLabels=(b)=>{const ds=[...new Set([...b.mat.map(m=>m.tag??0),
@@ -2677,31 +2684,67 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,fin,setFin}){
       {gefiltert.length>400&&<div className="hint">Nur die ersten 400 Treffer angezeigt — Suche verfeinern.</div>}
     </Sec></>}
     {seg==="bestand"&&<>
-    <Sec n="📍" t={`BESTAND — LETZTER BEKANNTER ZUSTAND JE MATERIAL (${bestand.length})`}
-      sub="Aus dem gesamten Verlauf abgeleitet: die jeweils letzte Buchung je Material. Wert € macht den Rückgabe-Radar bezifferbar · Mindestbestand löst den Nachbestell-Radar aus.">
-      {bestand.length?<div className="table-scroll"><table className="tbl">
-        <thead><tr><th>{tt("Material")}</th><th className="r">{tt("Menge")}</th><th>{tt("zuletzt")}</th><th>{tt("Baustelle")}</th><th>{tt("Status")}</th><th>{tt("Standort")}</th><th className="r">{tt("Mindest")}</th><th className="r">{tt("Wert €")}</th></tr></thead>
-        <tbody>{bestand.map(v=>{const ist=mengeZahl(v.menge),min=mengeZahl((F.matmin||{})[v.name]),unter=ist!=null&&min!=null&&ist<min;
-          return(<tr key={v.name}>
-          <td className="b">{v.name}{unter&&<span className="wchip red" style={{marginLeft:6}}>{tt("nachbestellen")}</span>}</td>
-          <td className="r mono">{v.menge||"–"}</td><td className="mono">{v.tag}</td>
-          <td className="fns">{v.baustelle}</td><td>{v.status||"–"}</td><td className="fns">{v.standort||"–"}</td>
-          <td className="r"><input className="inp cell lohn" style={{width:64}} value={(F.matmin||{})[v.name]??""}
-            placeholder="—" onChange={e=>setMin(v.name,e.target.value)}/></td>
-          <td className="r"><input className="inp cell lohn" type="number" style={{width:78}} value={(F.matpreise||{})[v.name]??""}
-            placeholder="—" onChange={e=>setPreis(v.name,e.target.value)}/></td></tr>);})}
-        </tbody></table></div>:<Empty>Noch kein Material im Verlauf.</Empty>}
+    {/* Correction 18.07 : VRAI inventaire du Lager — tous les articles avec
+        quantité en stock (saisie/édition dans l'app) ; le disponible se
+        recalcule en TEMPS RÉEL = Gesamtbestand − aktuell draußen (Verlauf). */}
+    <div className="kf-lt-betraege" style={{marginBottom:12}}>
+      <div className="kf-lt-b frei"><span className="lbl" style={{margin:0}}>{tt("Artikel im Lager")}</span><b>{invK.artikel}</b></div>
+      <div className="kf-lt-b"><span className="lbl" style={{margin:0}}>{tt("Aktuell draußen")}</span><b>{invK.draussen}</b></div>
+      <div className="kf-lt-b"><span className="lbl" style={{margin:0}}>{tt("Unter Mindest")}</span><b style={{color:invK.unterMindest?C.red:undefined}}>{invK.unterMindest}</b></div>
+      <div className="kf-lt-b"><span className="lbl" style={{margin:0}}>{tt("Lagerwert")}</span><b>{euro(invK.wert)}</b></div>
+    </div>
+    <Sec n="📦" t={`INVENTAR — LAGERBESTAND (${inventar.length})`}
+      sub="Alle Artikel des Lagers mit Bestand. Verfügbar = Gesamtbestand − aktuell auf Baustellen/bei Mitarbeitern (aus dem Verlauf, in Echtzeit). Fällt „Verfügbar“ unter den Mindestbestand, schlägt der Nachbestell-Radar an.">
+      <div className="kf-lt-akt no-print" style={{marginBottom:8}}>
+        {!invForm&&<button className="btn-addp" onClick={()=>setInvForm({name:"",kategorie:"sonstiges",einheit:"Stück",bestand:"",mindest:"",preis:"",standort:"",notiz:""})}>+ {tt("Artikel")}</button>}
+      </div>
+      {invForm&&<div className="kf-item blau" style={{marginBottom:10}}>
+        <div className="fp-form">
+          <label className="lbl">{tt("Bezeichnung")} *
+            <input className="inp" value={invForm.name} onChange={e=>setInvForm({...invForm,name:e.target.value})}/></label>
+          <label className="lbl">{tt("Kategorie")}
+            <select className="inp" value={invForm.kategorie} onChange={e=>setInvForm({...invForm,kategorie:e.target.value})}>
+              {MAT_KATEGORIEN.map(k=><option key={k} value={k}>{tt(matKategorieLabel(k))}</option>)}</select></label>
+          <label className="lbl">{tt("Einheit")}
+            <input className="inp" value={invForm.einheit} onChange={e=>setInvForm({...invForm,einheit:e.target.value})} placeholder="Stück"/></label>
+          <label className="lbl">{tt("Gesamtbestand")}
+            <input className="inp" type="number" min="0" step="1" value={invForm.bestand} onChange={e=>setInvForm({...invForm,bestand:e.target.value})}/></label>
+          <label className="lbl">{tt("Mindestbestand")}
+            <input className="inp" type="number" min="0" step="1" value={invForm.mindest} onChange={e=>setInvForm({...invForm,mindest:e.target.value})}/></label>
+          <label className="lbl">{tt("Wert € / Einheit")}
+            <input className="inp" type="number" min="0" step="0.01" value={invForm.preis} onChange={e=>setInvForm({...invForm,preis:e.target.value})}/></label>
+          <label className="lbl">{tt("Standort im Lager")}
+            <input className="inp" value={invForm.standort||""} onChange={e=>setInvForm({...invForm,standort:e.target.value})}/></label>
+        </div>
+        <div className="kf-lt-akt" style={{marginTop:8}}>
+          <button className="btn-prim fp-einst-btn" onClick={invSpeichern}>{tt("Speichern")}</button>
+          <button className="btn-ghost sm" onClick={()=>setInvForm(null)}>{tt("Abbrechen")}</button></div>
+      </div>}
+      {inventar.length?<div className="table-scroll"><table className="tbl">
+        <thead><tr><th>{tt("Artikel")}</th><th>{tt("Kategorie")}</th><th className="r">{tt("Gesamt")}</th><th className="r">{tt("Draußen")}</th><th className="r">{tt("Verfügbar")}</th><th className="r">{tt("Mindest")}</th><th className="r">{tt("Wert €")}</th><th>{tt("Standort")}</th><th className="no-print"/></tr></thead>
+        <tbody>{inventar.map(a=>(<tr key={a.id}>
+          <td className="b">{a.name}{a.unterMindest&&<span className="wchip red" style={{marginLeft:6}}>{tt("nachbestellen")}</span>}</td>
+          <td className="fns">{tt(matKategorieLabel(a.kategorie))}</td>
+          <td className="r mono">{a.bestand} {a.einheit}</td>
+          <td className="r mono">{a.draussen||"–"}</td>
+          <td className="r mono b" style={{color:a.unterMindest?C.red:(a.verfuegbar<0?C.amber:undefined)}}>{a.verfuegbar}</td>
+          <td className="r mono">{a.mindest??"–"}</td>
+          <td className="r mono">{a.preis?euro(a.preis):"–"}</td>
+          <td className="fns">{a.standort||"–"}</td>
+          <td className="no-print"><button className="linkbtn" onClick={()=>setInvForm({...a,bestand:a.bestand,mindest:a.mindest??"",preis:a.preis})}>✎</button> <button className="linkbtn" onClick={()=>invLoeschen(a.id)}>🗑</button></td>
+        </tr>))}
+        </tbody></table></div>:<Empty>Noch kein Artikel im Lager-Inventar — „+ Artikel“ oder Demo laden.</Empty>}
     </Sec>
-    <Sec n="🛒" t={`NACHBESTELL-RADAR (${nachbestellen.length})`}
-      sub="Material, dessen letzter bekannter Bestand unter dem Mindestbestand liegt — nachbestellen oder vom Lager auffüllen.">
-      {nachbestellen.length?nachbestellen.map(v=>(<div key={v.name} className="warnrow" style={{borderLeftColor:C.amber}}>
-        {v.name} · {tt("Bestand")} {v.menge} &lt; {tt("Mindest")} {v.min} — {tt("fehlen")} <b>{v.fehlt}</b> ({v.baustelle}{v.standort?` · ${v.standort}`:""})</div>))
-        :<div className="okrow">{I.check}<span>{tt("Alle Bestände über dem Mindestbestand (oder kein Mindestbestand gesetzt).")}</span></div>}
+    <Sec n="🛒" t={`NACHBESTELL-RADAR (${invNach.length})`}
+      sub="Artikel, deren verfügbarer Lagerbestand unter den Mindestbestand gefallen ist — nachbestellen oder vom Chantier zurückholen.">
+      {invNach.length?invNach.map(a=>(<div key={a.id} className="warnrow" style={{borderLeftColor:C.amber}}>
+        📦 {a.name} · {tt("Verfügbar")} {a.verfuegbar} &lt; {tt("Mindest")} {a.mindest} — {tt("fehlen")} <b>{a.fehlt}</b> {a.einheit}{a.draussen?` · ${a.draussen} ${tt("draußen")}`:""}</div>))
+        :<div className="okrow">{I.check}<span>{tt("Alle Artikel über dem Mindestbestand.")}</span></div>}
     </Sec>
     <Sec n="⚠" t={`RÜCKGABE-RADAR (${radar.length})${radarW?` — DRAUSSEN: ${euro(radarW)}`:""}`}
       sub="Material, dessen letzter Stand älter als 7 Tage ist und noch „auf Baustelle“ oder „bei Mitarbeiter“ steht — nie zurückgebucht.">
       {radar.length?radar.map(v=>(<div key={v.name} className="warnrow" style={{borderLeftColor:C.red}}>
-        {v.name} · seit {v.tag} {v.status} ({v.baustelle}{v.standort?` · ${v.standort}`:""}){(F.matpreise||{})[v.name]?` · ${euro(F.matpreise[v.name])}`:""}</div>))
+        {v.name} · seit {v.tag} {v.status} ({v.baustelle}{v.standort?` · ${v.standort}`:""})</div>))
         :<div className="okrow">{I.check}<span>Alles zurück oder aktuell im Einsatz.</span></div>}
       {stornoMat.length>0&&<div className="hint" style={{marginTop:10}}>⚠ {stornoMat.length} Material-Position(en) liegen auf stornierten/ausgefallenen Tagen — prüfen, ob das Material abgeholt bzw. umgeplant werden muss.</div>}
     </Sec></>}

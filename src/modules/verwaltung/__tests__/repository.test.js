@@ -5,7 +5,7 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import { MEM, setDemo } from "../../../lib/storage.js";
 import { verwaltungRepository, verwaltungBackend, seedeDemoVerwaltung, VERWALTUNG_KEY } from "../repository.js";
-import { nichtPlanbar, maPlanbar, dokumentStatus, kostenSumme } from "../logic.js";
+import { nichtPlanbar, maPlanbar, dokumentStatus, kostenSumme, kostenNachKategorie, psaUnterMindest } from "../logic.js";
 
 const iso = (t) => {
   const d = new Date(Date.now() + t * 86400000);
@@ -109,6 +109,66 @@ describe("Schulungen & Kosten & Urlaub", () => {
   });
 });
 
+describe("PSA & Kleidung — stock EPI + Bestellungen → kosten psa_kleidung", () => {
+  it("CRUD article PSA + validation", async () => {
+    const a = await verwaltungRepository.psaArtikelSpeichern({ name: "Sicherheitsschuhe", bestand: 18, mindest: 10, einheit: "Paar" });
+    expect(a.id).toBeTruthy();
+    expect(a.bestand).toBe(18);
+    await expect(verwaltungRepository.psaArtikelSpeichern({ name: "" })).rejects.toThrow(/Bezeichnung/);
+    const a2 = await verwaltungRepository.psaArtikelSpeichern({ id: a.id, name: "Sicherheitsschuhe S3", bestand: 20, mindest: 10 });
+    expect(a2.name).toBe("Sicherheitsschuhe S3");
+    let u = await verwaltungRepository.uebersicht();
+    expect(u.psaArtikel).toHaveLength(1);
+    await verwaltungRepository.psaArtikelLoeschen(a.id);
+    u = await verwaltungRepository.uebersicht();
+    expect(u.psaArtikel).toHaveLength(0);
+  });
+
+  it("Bestellung livrée : incrémente le stock ET crée un coût psa_kleidung", async () => {
+    const a = await verwaltungRepository.psaArtikelSpeichern({ name: "Handschuhe", bestand: 4, mindest: 10 });
+    const b = await verwaltungRepository.psaBestellungSpeichern({ artikelId: a.id, menge: 30, betrag: 120, lieferant: "Würth", status: "offen" });
+    expect(b.status).toBe("offen");
+    await expect(verwaltungRepository.psaBestellungSpeichern({ menge: 5 })).rejects.toThrow(/Artikel/);
+
+    const geliefert = await verwaltungRepository.psaBestellungLiefern(b.id);
+    expect(geliefert.status).toBe("geliefert");
+    expect(geliefert.kostenId).toBeTruthy();
+
+    const u = await verwaltungRepository.uebersicht();
+    // stock augmenté de la Menge
+    expect(u.psaArtikel.find((x) => x.id === a.id).bestand).toBe(34);
+    // coût psa_kleidung créé et lié
+    const kosten = u.kostenPositionen.find((k) => k.id === geliefert.kostenId);
+    expect(kosten).toBeTruthy();
+    expect(kosten.kategorie).toBe("psa_kleidung");
+    expect(kosten.betrag).toBe(120);
+    expect(kostenNachKategorie(u.kostenPositionen).psa_kleidung).toBe(120);
+  });
+
+  it("liefern est idempotent (pas de double stock/coût)", async () => {
+    const a = await verwaltungRepository.psaArtikelSpeichern({ name: "Helm", bestand: 5, mindest: 3 });
+    const b = await verwaltungRepository.psaBestellungSpeichern({ artikelId: a.id, menge: 10, betrag: 200 });
+    await verwaltungRepository.psaBestellungLiefern(b.id);
+    await verwaltungRepository.psaBestellungLiefern(b.id); // 2e appel sans effet
+    const u = await verwaltungRepository.uebersicht();
+    expect(u.psaArtikel.find((x) => x.id === a.id).bestand).toBe(15); // +10 une seule fois
+    expect(u.kostenPositionen.filter((k) => k.kategorie === "psa_kleidung")).toHaveLength(1);
+    // édition d'une Bestellung livrée interdite
+    await expect(verwaltungRepository.psaBestellungSpeichern({ id: b.id, artikelId: a.id, menge: 99, betrag: 1 }))
+      .rejects.toThrow(/geändert/);
+  });
+
+  it("supprimer une Bestellung livrée retire aussi le coût lié", async () => {
+    const a = await verwaltungRepository.psaArtikelSpeichern({ name: "Weste", bestand: 5, mindest: 3 });
+    const b = await verwaltungRepository.psaBestellungSpeichern({ artikelId: a.id, menge: 10, betrag: 90 });
+    const g = await verwaltungRepository.psaBestellungLiefern(b.id);
+    await verwaltungRepository.psaBestellungLoeschen(b.id);
+    const u = await verwaltungRepository.uebersicht();
+    expect(u.psaBestellungen.find((x) => x.id === b.id)).toBeUndefined();
+    expect(u.kostenPositionen.find((k) => k.id === g.kostenId)).toBeUndefined();
+  });
+});
+
 describe("seed démo — le banc de recette", () => {
   const MA = [
     { id: "daniel-hebinger", name: "Daniel Hebinger" },
@@ -155,5 +215,17 @@ describe("seed démo — le banc de recette", () => {
   it("le seed écrit bien la clé sidecar state:verwaltung", async () => {
     seedeDemoVerwaltung();
     expect(MEM[VERWALTUNG_KEY]).toBeTruthy();
+  });
+  it("PSA & Kleidung seedé : articles (1 sous seuil) + Bestellungen + coût lié", async () => {
+    seedeDemoVerwaltung();
+    const u = await verwaltungRepository.uebersicht();
+    expect(u.psaArtikel.length).toBeGreaterThanOrEqual(5);
+    expect(u.psaBestellungen.length).toBeGreaterThanOrEqual(3);
+    // Arbeitshandschuhe sous le seuil → radar
+    expect(psaUnterMindest(u.psaArtikel).length).toBeGreaterThanOrEqual(1);
+    // la Bestellung livrée porte un coût psa_kleidung lié
+    const geliefert = u.psaBestellungen.find((b) => b.status === "geliefert");
+    expect(geliefert).toBeTruthy();
+    expect(u.kostenPositionen.find((k) => k.id === geliefert.kostenId && k.kategorie === "psa_kleidung")).toBeTruthy();
   });
 });

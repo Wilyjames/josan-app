@@ -16,7 +16,7 @@ export const DROLE_DESC={chefin:"voller Zugriff (wie Master)",teamleiter:"Koordi
   einsatzleiter:"Cockpit · Planung · Bilanz · WhatsApp · Mitteilungen · Anträge (nur Urlaub/Krank/Tausch)",
   statistiker:"Statistik & Gewinn-Cockpit · Übersichten · Bilanz (Lesen)",kraftstoff:"Kraftstoff-Anfragen · Belege & Konten · Bericht · Wochenplan (nur Lesen, Spalte „mit Auto“)",
   fuhrpark:"Fahrzeugliste · Zuordnung Auto↔MA · TÜV & Wartung · Ereignisse · Fahrten je Fahrzeug · Kfz-Kosten · Wochenplan (Lesen)",
-  verwaltung:"Mitarbeiter-Dossiers (inkl. medizinisch) · Schulungen · Urlaub-Verwaltung · Kfz-Kosten",
+  verwaltung:"Mitarbeiter-Dossiers (inkl. medizinisch) · Schulungen · Urlaub-Verwaltung · Kosten · PSA & Kleidung",
   lohn:"Lohnabrechnungen & Stundenlöhne",material:"nur Material je Woche",
   lnb:"Leistungsnachweise prüfen & verwalten"};
 // Identité d'un accès Disposition (pour messagerie & Showroom) — clés par e-mail
@@ -38,8 +38,8 @@ export const DISPO_ALLOW={
  // Berichte = rapports remontés par toutes les Abteilungen. La GF peut aussi
  // coordonner (koord/todosall/ziele/ueberwachung, Wortlaut 18.07 : « elle peut
  // aussi assigner des tâches à tout le monde … überwachen »). Admin = tout.
- master:["cockpit","gfcockpit","berichte","koord","todosall","ziele","ueberwachung","monat","finanzen","plan","quartal","bilanz","fuel","fzliste","fzzuord","fzwartung","fzereignis","fzfahrten","fzkosten","material","ln","wa","unbest","msgs","antr","lohn","lohnmonat","loehne","speicher","stamm","dokumente","schulungen","urlaubverw","kosten","medizinisch","notation","santraege","todos","konto","showroom"],
- chefin:["gfcockpit","berichte","cockpit","koord","todosall","ziele","ueberwachung","monat","finanzen","plan","quartal","bilanz","fuel","fzliste","fzzuord","fzwartung","fzereignis","fzfahrten","fzkosten","material","ln","wa","unbest","msgs","antr","lohn","lohnmonat","loehne","speicher","stamm","dokumente","schulungen","urlaubverw","kosten","medizinisch","notation","santraege","todos","konto","showroom"],
+ master:["cockpit","gfcockpit","berichte","koord","todosall","ziele","ueberwachung","monat","finanzen","plan","quartal","bilanz","fuel","fzliste","fzzuord","fzwartung","fzereignis","fzfahrten","fzkosten","material","ln","wa","unbest","msgs","antr","lohn","lohnmonat","loehne","speicher","stamm","dokumente","schulungen","urlaubverw","kosten","psakleidung","medizinisch","notation","santraege","todos","konto","showroom"],
+ chefin:["gfcockpit","berichte","cockpit","koord","todosall","ziele","ueberwachung","monat","finanzen","plan","quartal","bilanz","fuel","fzliste","fzzuord","fzwartung","fzereignis","fzfahrten","fzkosten","material","ln","wa","unbest","msgs","antr","lohn","lohnmonat","loehne","speicher","stamm","dokumente","schulungen","urlaubverw","kosten","psakleidung","medizinisch","notation","santraege","todos","konto","showroom"],
  // Décision 18.07 : le Teamleiter coordonne et überwacht TOUT (objectifs
  // jour/semaine, s'assure que tous les Anfragen sont répondus, tâches
  // bidirectionnelles avec la GF, escalades LN/Bestätigungen, canal Sakras,
@@ -64,7 +64,7 @@ export const DISPO_ALLOW={
  // planbar J-30/J-7), Ausbildung/Schulungen, Urlaub-Verwaltung (Übertrag 31.03),
  // Kosten (remontent au Statistiker P7), medizinische Unterlagen (accès loggé
  // DSGVO). + Stammdaten, Anträge (Urlaub/Krank), stats de base & Wochenplan.
- verwaltung:[...STATS_BASE,"dokumente","schulungen","urlaubverw","kosten","medizinisch","stamm","antr","santraege","msgs","todos","konto","showroom"],
+ verwaltung:[...STATS_BASE,"dokumente","schulungen","urlaubverw","kosten","psakleidung","medizinisch","stamm","antr","santraege","msgs","todos","konto","showroom"],
  lohn:[...STATS_BASE,"lohnmonat","lohn","loehne","santraege","msgs","todos","konto","showroom"],
  material:[...STATS_BASE,"material","msgs","todos","konto","showroom"],
  lnb:[...STATS_BASE,"ln","speicher","msgs","todos","konto","showroom"]};

@@ -17,4 +17,6 @@ export {
   schulungFehler, schulungenKosten, schulungenAngereichert,
   urlaubRest, uebertragVerfaelltAm, uebertragGueltig, urlaubFehler,
   kostenKategorieLabel, verteilungLabel, kostenFehler, kostenSumme, kostenNachKategorie, kostenLabel,
+  PSA_BESTELL_STATUS, psaStatusLabel, psaStatusInfo, psaArtikelFehler, psaBestellungFehler,
+  psaUnterMindest, psaBestellungenSumme,
 } from "./logic.js";

@@ -26,6 +26,7 @@ import { isoDay } from "../../lib/dates.js";
 import { clean } from "../../lib/format.js";
 import {
   dokumentFehler, dokumentTypFehler, schulungFehler, urlaubFehler, kostenFehler,
+  psaArtikelFehler, psaBestellungFehler,
 } from "./logic.js";
 
 export const VERWALTUNG_KEY = "state:verwaltung";
@@ -47,8 +48,12 @@ const uid = () =>
 const LEER = {
   dokumentTypen: [], maDokumente: [], schulungen: [], kostenPositionen: [],
   urlaubKonto: {}, maFunktionen: {}, medizinischZugriffe: [],
+  psaArtikel: [], psaBestellungen: [],
 };
 const norm = (s) => ({ ...LEER, ...(s || {}) });
+const zahl = (v) => (v == null || String(v) === "" ? null : +v);
+// Statuts de Bestellung admissibles à la saisie (la livraison passe par liefern).
+const PSA_STATUS_SET = new Set(["offen", "bestellt"]);
 
 // ============================================================
 //  Backend KV — sidecar state:verwaltung
@@ -216,6 +221,105 @@ const kv = {
     });
     return funktionen;
   },
+
+  // ---------- PSA & Kleidung : stock EPI ----------
+  async psaArtikelSpeichern(a) {
+    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const fehler = psaArtikelFehler(a);
+    if (fehler) throw new Error(fehler);
+    const felder = {
+      name: clean(a.name),
+      groesse: clean(a.groesse) || null,
+      einheit: clean(a.einheit) || "Stück",
+      bestand: zahl(a.bestand) ?? 0,
+      mindest: zahl(a.mindest),
+    };
+    const alt = a.id && S.psaArtikel.find((x) => x.id === a.id);
+    const neu = alt ? { ...alt, ...felder } : { id: a.id || uid(), ...felder, createdAt: new Date().toISOString() };
+    await sSet(VERWALTUNG_KEY, {
+      ...S,
+      psaArtikel: alt ? S.psaArtikel.map((x) => (x.id === neu.id ? neu : x)) : [...S.psaArtikel, neu],
+    });
+    return neu;
+  },
+
+  async psaArtikelLoeschen(id) {
+    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    await sSet(VERWALTUNG_KEY, { ...S, psaArtikel: S.psaArtikel.filter((x) => x.id !== id) });
+    return { id };
+  },
+
+  // ---------- PSA & Kleidung : Bestellungen (commandes) ----------
+  async psaBestellungSpeichern(b) {
+    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const fehler = psaBestellungFehler(b);
+    if (fehler) throw new Error(fehler);
+    const artikelName = clean(b.artikelName)
+      || (b.artikelId ? (S.psaArtikel.find((a) => a.id === b.artikelId) || {}).name : "") || null;
+    const felder = {
+      artikelId: b.artikelId || null,
+      artikelName,
+      menge: +b.menge,
+      lieferant: clean(b.lieferant) || null,
+      betrag: zahl(b.betrag) ?? 0,
+      datum: b.datum || isoDay(new Date()),
+      status: PSA_STATUS_SET.has(b.status) ? b.status : "offen",
+      notiz: clean(b.notiz) || null,
+    };
+    const alt = b.id && S.psaBestellungen.find((x) => x.id === b.id);
+    // Une Bestellung déjà « geliefert » ne se ré-édite pas ici (le stock et la
+    // Kostenposition ont déjà été bookés par psaBestellungLiefern).
+    if (alt && alt.status === "geliefert") throw new Error("Gelieferte Bestellung kann nicht geändert werden");
+    const neu = alt
+      ? { ...alt, ...felder, status: alt.status }
+      : { id: b.id || uid(), ...felder, geliefertAm: null, kostenId: null, createdAt: new Date().toISOString() };
+    await sSet(VERWALTUNG_KEY, {
+      ...S,
+      psaBestellungen: alt ? S.psaBestellungen.map((x) => (x.id === neu.id ? neu : x)) : [...S.psaBestellungen, neu],
+    });
+    return neu;
+  },
+
+  /** Livraison d'une Bestellung : incrémente le stock de l'article lié (si
+   *  défini) ET crée une kosten_position « psa_kleidung » (→ Statistiker).
+   *  Idempotent : sans effet si déjà livrée. */
+  async psaBestellungLiefern(id) {
+    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const b = S.psaBestellungen.find((x) => x.id === id);
+    if (!b) throw new Error("Bestellung nicht gefunden");
+    if (b.status === "geliefert") return b;
+    const artikelName = b.artikelName || (S.psaArtikel.find((a) => a.id === b.artikelId) || {}).name || "PSA";
+    const kostenId = uid();
+    const kosten = {
+      id: kostenId, kategorie: "psa_kleidung", kategorieFrei: null,
+      bezeichnung: `PSA-Bestellung: ${artikelName}${b.menge ? " ×" + b.menge : ""}`,
+      betrag: +b.betrag || 0, datum: b.datum || isoDay(new Date()),
+      baustelle: null, mitarbeiterId: null, fahrzeugId: null,
+      verteilungsregel: "pro_kopf_tag", erstelltRolle: "verwaltung",
+      quelle: "psa_bestellung", quelleId: id, createdAt: new Date().toISOString(),
+    };
+    const psaArtikel = b.artikelId
+      ? S.psaArtikel.map((a) => (a.id === b.artikelId ? { ...a, bestand: (+a.bestand || 0) + (+b.menge || 0) } : a))
+      : S.psaArtikel;
+    const psaBestellungen = S.psaBestellungen.map((x) =>
+      (x.id === id ? { ...x, status: "geliefert", geliefertAm: new Date().toISOString(), kostenId } : x));
+    await sSet(VERWALTUNG_KEY, { ...S, psaArtikel, psaBestellungen, kostenPositionen: [...S.kostenPositionen, kosten] });
+    return psaBestellungen.find((x) => x.id === id);
+  },
+
+  async psaBestellungLoeschen(id) {
+    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const b = S.psaBestellungen.find((x) => x.id === id);
+    // Supprime aussi la Kostenposition liée (évite un coût orphelin dans le récap).
+    const kostenPositionen = b && b.kostenId
+      ? S.kostenPositionen.filter((k) => k.id !== b.kostenId)
+      : S.kostenPositionen;
+    await sSet(VERWALTUNG_KEY, {
+      ...S, kostenPositionen,
+      psaBestellungen: S.psaBestellungen.filter((x) => x.id !== id),
+    });
+    return { id };
+  },
 };
 
 // ============================================================
@@ -284,6 +388,23 @@ export const verwaltungRepository = {
   async kostenLoeschen(id) { return kv.kostenLoeschen(id); },
 
   async funktionenSetzen(maId, funktionen) { return kv.funktionenSetzen(maId, funktionen); },
+
+  // ---------- PSA & Kleidung (stock EPI + Bestellungen → kosten psa_kleidung) ----------
+  async psaArtikelSpeichern(a) { return kv.psaArtikelSpeichern(a); },
+  async psaArtikelLoeschen(id) { return kv.psaArtikelLoeschen(id); },
+  async psaBestellungSpeichern(b) { return kv.psaBestellungSpeichern(b); },
+  async psaBestellungLiefern(id) {
+    const neu = await kv.psaBestellungLiefern(id);
+    if (verwaltungBackend() === "tables" && neu && neu.kostenId)
+      await tUpsert("kosten_positionen", {
+        source_key: neu.kostenId, kategorie: "psa_kleidung", kategorie_frei: null,
+        bezeichnung: `PSA-Bestellung: ${neu.artikelName || "PSA"}${neu.menge ? " ×" + neu.menge : ""}`,
+        betrag: +neu.betrag || 0, datum: neu.datum,
+        verteilungsregel: "pro_kopf_tag", erstellt_rolle: "verwaltung",
+      });
+    return neu;
+  },
+  async psaBestellungLoeschen(id) { return kv.psaBestellungLoeschen(id); },
 };
 
 // ============================================================
@@ -360,11 +481,30 @@ export function seedeDemoVerwaltung(jetzt = new Date()) {
     { id: "kp-5", kategorie: "verpflegung", kategorieFrei: null, bezeichnung: "Verpflegung Nachtschicht", betrag: 96, datum: inTagen(-3), baustelle: "Bahnhof Bruchsal", fahrzeugId: null, verteilungsregel: "direkt", erstelltRolle: "verwaltung", createdAt: jetzt.toISOString() },
     { id: "kp-6", kategorie: "ausbildung", kategorieFrei: null, bezeichnung: "SiPO-Auffrischung Daniel", betrag: 320, datum: inTagen(-40), baustelle: null, fahrzeugId: null, mitarbeiterId: "daniel-hebinger", verteilungsregel: "pro_kopf_tag", erstelltRolle: "verwaltung", createdAt: jetzt.toISOString() },
     { id: "kp-7", kategorie: "frei", kategorieFrei: "Büromaterial", bezeichnung: "Drucker & Papier", betrag: 145, datum: inTagen(-8), baustelle: null, fahrzeugId: null, verteilungsregel: "pro_kopf_tag", erstelltRolle: "verwaltung", createdAt: jetzt.toISOString() },
+    // Coût issu d'une Bestellung PSA déjà livrée (lié à psb-1 ci-dessous).
+    { id: "kp-psa-1", kategorie: "psa_kleidung", kategorieFrei: null, bezeichnung: "PSA-Bestellung: Sicherheitsschuhe S3 ×10", betrag: 450, datum: inTagen(-14), baustelle: null, fahrzeugId: null, mitarbeiterId: null, verteilungsregel: "pro_kopf_tag", erstelltRolle: "verwaltung", quelle: "psa_bestellung", quelleId: "psb-1", createdAt: jetzt.toISOString() },
+  ];
+
+  // PSA & Kleidung (correction 18.07) : stock EPI + Bestellungen (la Bestellung
+  // livrée psb-1 a déjà booké le stock et le coût kp-psa-1 ; Arbeitshandschuhe
+  // sous le seuil → radar, une Bestellung offen est prête à réappro).
+  const psaArtikel = [
+    { id: "psa-schuhe",   name: "Sicherheitsschuhe S3", groesse: "gemischt", einheit: "Paar",  bestand: 18, mindest: 10, createdAt: jetzt.toISOString() },
+    { id: "psa-jacke",    name: "Warnschutzjacke",      groesse: "gemischt", einheit: "Stück", bestand: 14, mindest: 8,  createdAt: jetzt.toISOString() },
+    { id: "psa-helm",     name: "Schutzhelm",           groesse: null,       einheit: "Stück", bestand: 12, mindest: 6,  createdAt: jetzt.toISOString() },
+    { id: "psa-handschuh", name: "Arbeitshandschuhe",   groesse: "gemischt", einheit: "Paar",  bestand: 4,  mindest: 10, createdAt: jetzt.toISOString() }, // SOUS le seuil → radar
+    { id: "psa-gehoer",   name: "Gehörschutz",          groesse: null,       einheit: "Stück", bestand: 9,  mindest: 5,  createdAt: jetzt.toISOString() },
+  ];
+  const psaBestellungen = [
+    { id: "psb-1", artikelId: "psa-schuhe",   artikelName: "Sicherheitsschuhe S3", menge: 10, lieferant: "Engelbert Strauss", betrag: 450, datum: inTagen(-14), status: "geliefert", notiz: null, geliefertAm: inTagen(-14), kostenId: "kp-psa-1", createdAt: jetzt.toISOString() },
+    { id: "psb-2", artikelId: "psa-jacke",    artikelName: "Warnschutzjacke",      menge: 20, lieferant: "Engelbert Strauss", betrag: 380, datum: inTagen(-4),  status: "bestellt",  notiz: "Lieferung angekündigt", geliefertAm: null, kostenId: null, createdAt: jetzt.toISOString() },
+    { id: "psb-3", artikelId: "psa-handschuh", artikelName: "Arbeitshandschuhe",   menge: 30, lieferant: "Würth",             betrag: 120, datum: inTagen(-1),  status: "offen",     notiz: "wegen Unterbestand", geliefertAm: null, kostenId: null, createdAt: jetzt.toISOString() },
   ];
 
   sSet(VERWALTUNG_KEY, {
     dokumentTypen, maDokumente, schulungen, kostenPositionen,
     urlaubKonto, maFunktionen, medizinischZugriffe: [],
+    psaArtikel, psaBestellungen,
   });
 
   try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }

@@ -26,6 +26,7 @@ import { kostenSumme, nichtPlanbar, laeuftAbListe } from "../../verwaltung/logic
 import { belegFehlt } from "../../kraftstoff/logic.js";
 import { lnManagementListe, mgmtBilanz } from "../../ln/management.js";
 import { materialKachel } from "../../material/logic.js";
+import { useMaterial } from "../../material/hooks.js";
 import {
   KOORD_ROLLEN, TODO_PRIO,
   gfKennzahlen, abteilungsKacheln, mitarbeiterDashboard,
@@ -39,6 +40,7 @@ const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
 function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter }) {
   const fp = useFuhrpark();
   const vw = useVerwaltung();
+  const mat = useMaterial();
   const lt = useLeitstand({ enabled: true });
   const ub = useUnbestaetigt(week, { waState });
 
@@ -75,7 +77,7 @@ function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter })
     const dokAb = laeuftAbListe(vw.maDokumente, vw.dokumentTypen, mitarbeiter);
     const lnListe = week ? lnManagementListe(week, lnState || {}) : [];
     const lnBil = mgmtBilanz(lnListe);
-    const matK = materialKachel((data && data.weeks) || [], { matmin: (normFin(fin).matmin) || {} });
+    const matK = materialKachel((data && data.weeks) || [], { matmin: (normFin(fin).matmin) || {}, inventar: mat.inventar });
     const tuevFaellig = wartungFaellig(fp.fahrzeuge).length;
 
     const kacheln = abteilungsKacheln({
@@ -98,7 +100,7 @@ function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter })
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data, fin, fuelwk, week, lnState, waState, mitarbeiter, fp.kfzKosten, fp.fahrzeuge,
-      vw.kostenPositionen, vw.maDokumente, vw.dokumentTypen, vw.maFunktionen, lt.anfragen, ub.badge]);
+      vw.kostenPositionen, vw.maDokumente, vw.dokumentTypen, vw.maFunktionen, lt.anfragen, ub.badge, mat.inventar]);
 }
 
 // ---------- Aufgabe zuweisen (compact) ----------
