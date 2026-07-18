@@ -830,7 +830,7 @@ const NAVG=[
  // n'apparaissent que pour statistiker (+ GF/Admin), filtrées par `allow`.
  ["STATISTIK",[["rentab","Rentabilität je Baustelle",I.chart],["statzuord","Kosten-Zuordnung",I.inbox],["statkosten","Kostenmodell",I.euro],["defizit","Defizit-Analyse",I.alert]]],
  ["PLANUNG",[["plan","Wochenplan",I.plan],["quartal","Wochen-Übersicht",I.grid],["bilanz","Wochenbilanz",I.rows],["postfach","Baustellen-Postfach",I.box],["fuel","Kraftstoff",I.fuel],["material","Material",I.box],["ln","Leistungsnachweise",I.check],["notation","Notation & Stellungnahme",I.alert]]],
- ["KOMMUNIKATION",[["wa","WhatsApp",I.send],["unbest","Bestätigungen",I.clock],["msgs","Mitteilungen",I.mail],["antr","Anträge",I.inbox],["santraege","Tausch & Vorschuss",I.calc]]],
+ ["KOMMUNIKATION",[["wa","WhatsApp",I.send],["unbest","Bestätigungen",I.clock],["msgs","Mitteilungen",I.mail],["antr","Anträge",I.inbox]]],
  // P6 (Wortlaut §25) : réception des fichiers classés — chaque profil Dispo voit
  // les fichiers de SON domaine (klassifikation). Présent pour tous (STATS_BASE).
  ["DATEIEN",[["eingang","Eingang",I.inbox]]],
@@ -925,7 +925,13 @@ function Dispo(props){
   // eslint-disable-next-line react-hooks/exhaustive-deps
   },[drole]);
   const week=data.weeks[wi];
-  const seesAntrag=(a)=>drole==="einsatzleiter"?(a.typ==="urlaub"||a.typ==="krank"):true;
+  // Badge « Anträge » : Tausch/Vorschuss ont leur propre section (P5) ; Lohn ne
+  // traite que celle-ci → son badge legacy (Urlaub/Krank) reste à 0.
+  const seesAntrag=(a)=>{
+    if(a.typ==="tausch"||a.typ==="vorschuss")return false;
+    if(drole==="lohn")return false;
+    return drole==="einsatzleiter"?(a.typ==="urlaub"||a.typ==="krank"):true;
+  };
   const topics=ROLE_TOPICS[drole]||Object.keys(TOPICS);
   const openA=antraege.filter(a=>a.status==="eingereicht"&&seesAntrag(a)).length;
   const unread=msgs.filter(m=>m.from==="ma"&&!m.rd&&topics.includes(msgTopic(m))).length;
@@ -1009,7 +1015,15 @@ function Dispo(props){
         {view==="wa"&&(week?<WhatsAppExport {...props} week={week} drole={drole}/>:<Empty>Keine Woche vorhanden.</Empty>)}
         {view==="unbest"&&(week?<UnbestaetigtBoard {...props} week={week} drole={drole}/>:<Empty>Keine Woche vorhanden.</Empty>)}
         {view==="msgs"&&<MsgsView {...props} topics={topics}/>}
-        {view==="antr"&&<Antraege {...props}/>}
+        {view==="antr"&&<>
+          {/* Wortlaut 18.07 : Tausch & Vorschuss ne sont PLUS une navigation à part —
+              ce sont des Anfragen des Mitarbeiter comme les autres, traités ICI
+              (Tausch→Einsatzleiter, Vorschuss→Lohn/GF). La Lohnbuchhaltung ne voit
+              que la partie Tausch/Vorschuss (pas Urlaub/Krank). */}
+          {drole!=="lohn"&&<Antraege {...props}/>}
+          <SonstigeAntraegeBereich drole={drole} toast={props.toast}
+            mitarbeiter={data.stammdaten.mitarbeiter}/>
+        </>}
         {view==="lohn"&&<LohnView {...props}/>}
         {view==="lohnmonat"&&<LohnMonatView {...props}/>}
         {view==="loehne"&&<LohnSaetzeView {...props}/>}
@@ -1082,10 +1096,6 @@ function Dispo(props){
             Pünktlichkeit) & manuelle, Verursacher senkt die Note. Nur Dispo/Leitung. */}
         {view==="notation"&&<StellungnahmeBereich toast={props.toast} akteur={drole}
           mitarbeiter={data.stammdaten.mitarbeiter} week={week}/>}
-        {/* P5 (§7) : Tausch & Vorschuss — Tausch→Einsatzleiter, Vorschuss→Lohn/GF ;
-            + Check-in-Protokoll (Pünktlichkeit → Note). */}
-        {view==="santraege"&&<SonstigeAntraegeBereich drole={drole} toast={props.toast}
-          mitarbeiter={data.stammdaten.mitarbeiter}/>}
         {view==="konto"&&<KontoView account={props.account} drole={drole} data={data} toast={props.toast} demoOn={props.demoOn}
           dispoProfiles={props.dispoProfiles} setDispoProfiles={props.setDispoProfiles}/>}
         {view==="showroom"&&<ShowroomView account={props.account} drole={drole} toast={props.toast} demoOn={props.demoOn}
@@ -2061,7 +2071,12 @@ const ANTRAG_META={urlaub:{label:"Urlaub / Abwesenheit",ic:"🏖",c:C.blue},
 function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
   const limited=drole==="einsatzleiter";
   const[seenAU,setSeenAU]=useState(new Set());
-  const sees=(a)=>limited?(a.typ==="urlaub"||a.typ==="krank"||a.typ==="tausch"):true;
+  // Tausch & Vorschuss sont désormais traités dans la section dédiée (module P5,
+  // rendue juste en-dessous) — on les exclut de la liste legacy pour éviter le doublon.
+  const sees=(a)=>{
+    if(a.typ==="tausch"||a.typ==="vorschuss")return false;
+    return limited?(a.typ==="urlaub"||a.typ==="krank"):true;
+  };
   const setStatus=(id,status)=>{const a=antraege.find(x=>x.id===id);
     setAntraege(antraege.map(x=>x.id===id?{...x,status,entschieden:new Date().toISOString()}:x));
     toast(status==="genehmigt"?"Antrag genehmigt":"Antrag abgelehnt");
