@@ -1,0 +1,371 @@
+// ============================================================
+//  Repository Verwaltung — source unique des dossiers RH & coûts
+//  (PLAN-V2 §2.5 / §7-P5, Wortlaut décision 18.07).
+//
+//  Sidecar state:verwaltung {
+//    dokumentTypen[], maDokumente[], schulungen[], kostenPositionen[],
+//    urlaubKonto{maId→{anspruch,genommen,uebertrag,jahr}},
+//    maFunktionen{maId→[funktionen]}, medizinischZugriffe[] (log DSGVO)
+//  }
+//
+//  Backends (comme fuhrpark/kraftstoff) :
+//    'kv'     → sidecar en mémoire/localStorage — mode DÉMO = banc de
+//               recette exerçant EXACTEMENT le code de prod.
+//    'tables' → miroir best-effort EN PLUS du sidecar (upsert par
+//               source_key dans les tables de la migration P5). Non
+//               consommé tant que la bascule tables n'est pas câblée
+//               (le Statistiker P7 lira kosten_positionen côté serveur).
+//
+//  Le blocage « planbar » est calculé par la logic (miroir du trigger
+//  mitarbeiter_planbar_setzen) ; l'ouverture d'un document médical passe
+//  par un flux LOGGÉ (miroir de dokument_medizinisch_oeffnen, Art. 9 DSGVO).
+// ============================================================
+import { sGet, sSet, DEMO } from "../../lib/storage.js";
+import { queryClient } from "../../data/queryClient.js";
+import { isoDay } from "../../lib/dates.js";
+import { clean } from "../../lib/format.js";
+import {
+  dokumentFehler, dokumentTypFehler, schulungFehler, urlaubFehler, kostenFehler,
+} from "./logic.js";
+
+export const VERWALTUNG_KEY = "state:verwaltung";
+
+export function verwaltungBackend() {
+  if (DEMO) return "kv";
+  try {
+    if (typeof localStorage !== "undefined" && localStorage.getItem("v2:read_from") === "tables")
+      return "tables";
+  } catch { /* localStorage indisponible */ }
+  return "kv";
+}
+
+const uid = () =>
+  (typeof crypto !== "undefined" && crypto.randomUUID)
+    ? crypto.randomUUID()
+    : "vw-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
+
+const LEER = {
+  dokumentTypen: [], maDokumente: [], schulungen: [], kostenPositionen: [],
+  urlaubKonto: {}, maFunktionen: {}, medizinischZugriffe: [],
+};
+const norm = (s) => ({ ...LEER, ...(s || {}) });
+
+// ============================================================
+//  Backend KV — sidecar state:verwaltung
+// ============================================================
+const kv = {
+  async uebersicht() {
+    return norm(await sGet(VERWALTUNG_KEY, null));
+  },
+
+  // ---------- Dokumenttypen (catalogue) ----------
+  async dokumentTypSpeichern(typ) {
+    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const fehler = dokumentTypFehler(typ, S.dokumentTypen);
+    if (fehler) throw new Error(fehler);
+    const felder = {
+      name: clean(typ.name),
+      kategorie: typ.kategorie || "sonstiges",
+      voraussetzungFuerFunktionen: Array.isArray(typ.voraussetzungFuerFunktionen) ? typ.voraussetzungFuerFunktionen : [],
+      warnungTage: Array.isArray(typ.warnungTage) && typ.warnungTage.length ? typ.warnungTage : [30, 7],
+    };
+    const alt = typ.id && S.dokumentTypen.find((t) => t.id === typ.id);
+    const neu = alt ? { ...alt, ...felder } : { id: typ.id || uid(), ...felder };
+    await sSet(VERWALTUNG_KEY, {
+      ...S,
+      dokumentTypen: alt ? S.dokumentTypen.map((t) => (t.id === neu.id ? neu : t)) : [...S.dokumentTypen, neu],
+    });
+    return neu;
+  },
+
+  // ---------- Documents d'un MA (status dérivé par la logic) ----------
+  async dokumentSpeichern(dok) {
+    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const fehler = dokumentFehler(dok);
+    if (fehler) throw new Error(fehler);
+    const felder = {
+      mitarbeiterId: dok.mitarbeiterId,
+      typId: dok.typId,
+      ausgestelltAm: dok.ausgestelltAm || null,
+      ablaufAm: dok.ablaufAm || null,
+      dateiId: dok.dateiId || null,
+      fname: dok.fname || null,
+      notiz: clean(dok.notiz) || null,
+    };
+    const alt = dok.id && S.maDokumente.find((d) => d.id === dok.id);
+    const neu = alt
+      ? { ...alt, ...felder }
+      : { id: dok.id || uid(), ...felder, deletedAt: null, createdAt: new Date().toISOString() };
+    await sSet(VERWALTUNG_KEY, {
+      ...S,
+      maDokumente: alt ? S.maDokumente.map((d) => (d.id === neu.id ? neu : d)) : [...S.maDokumente, neu],
+    });
+    return neu;
+  },
+
+  async dokumentLoeschen(id) {
+    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    await sSet(VERWALTUNG_KEY, {
+      ...S,
+      maDokumente: S.maDokumente.map((d) => (d.id === id ? { ...d, deletedAt: new Date().toISOString() } : d)),
+    });
+    return { id };
+  },
+
+  // ---------- Ouverture d'un document MÉDICAL — accès LOGGÉ (DSGVO) ----------
+  //  Miroir de dokument_medizinisch_oeffnen : chaque lecture est tracée
+  //  (medizinischZugriffe) — le cadenas de l'UI n'ouvre QUE par ce chemin.
+  async medizinischOeffnen({ dokumentId, akteur }) {
+    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const d = S.maDokumente.find((x) => x.id === dokumentId && !x.deletedAt);
+    if (!d) throw new Error("Dokument nicht gefunden");
+    const typ = S.dokumentTypen.find((t) => t.id === d.typId);
+    if (!typ || typ.kategorie !== "medizinisch")
+      throw new Error("Dokument ist nicht medizinisch — normaler Zugriff");
+    const zugriff = {
+      id: uid(), dokumentId, mitarbeiterId: d.mitarbeiterId,
+      akteur: akteur || "Verwaltung", ts: new Date().toISOString(),
+    };
+    await sSet(VERWALTUNG_KEY, { ...S, medizinischZugriffe: [zugriff, ...S.medizinischZugriffe] });
+    return { dokumentId, mitarbeiterId: d.mitarbeiterId, dateiId: d.dateiId, fname: d.fname };
+  },
+
+  // ---------- Schulungen ----------
+  async schulungSpeichern(s) {
+    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const fehler = schulungFehler(s);
+    if (fehler) throw new Error(fehler);
+    const felder = {
+      mitarbeiterId: s.mitarbeiterId || null,
+      thema: clean(s.thema),
+      datum: s.datum || null,
+      ablaufAm: s.ablaufAm || null,
+      kosten: s.kosten == null || String(s.kosten) === "" ? 0 : +s.kosten,
+      notiz: clean(s.notiz) || null,
+    };
+    const alt = s.id && S.schulungen.find((x) => x.id === s.id);
+    const neu = alt ? { ...alt, ...felder } : { id: s.id || uid(), ...felder, createdAt: new Date().toISOString() };
+    await sSet(VERWALTUNG_KEY, {
+      ...S,
+      schulungen: alt ? S.schulungen.map((x) => (x.id === neu.id ? neu : x)) : [...S.schulungen, neu],
+    });
+    return neu;
+  },
+
+  async schulungLoeschen(id) {
+    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    await sSet(VERWALTUNG_KEY, { ...S, schulungen: S.schulungen.filter((x) => x.id !== id) });
+    return { id };
+  },
+
+  // ---------- Urlaub-Verwaltung (par MA) ----------
+  async urlaubSpeichern(maId, konto) {
+    if (!maId) throw new Error("Mitarbeiter wählen");
+    const fehler = urlaubFehler(konto);
+    if (fehler) throw new Error(fehler);
+    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const k = {
+      anspruch: konto.anspruch == null || konto.anspruch === "" ? 0 : +konto.anspruch,
+      genommen: konto.genommen == null || konto.genommen === "" ? 0 : +konto.genommen,
+      uebertrag: konto.uebertrag == null || konto.uebertrag === "" ? 0 : +konto.uebertrag,
+      jahr: konto.jahr || new Date().getFullYear(),
+    };
+    await sSet(VERWALTUNG_KEY, { ...S, urlaubKonto: { ...S.urlaubKonto, [maId]: k } });
+    return k;
+  },
+
+  // ---------- Kosten ----------
+  async kostenSpeichern(k) {
+    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const fehler = kostenFehler(k);
+    if (fehler) throw new Error(fehler);
+    const felder = {
+      kategorie: k.kategorie,
+      kategorieFrei: k.kategorie === "frei" ? clean(k.kategorieFrei) : null,
+      bezeichnung: clean(k.bezeichnung) || null,
+      betrag: +k.betrag,
+      datum: k.datum || isoDay(new Date()),
+      baustelle: clean(k.baustelle) || null,
+      mitarbeiterId: k.mitarbeiterId || null,
+      fahrzeugId: k.fahrzeugId || null,
+      verteilungsregel: k.verteilungsregel || "direkt",
+      erstelltRolle: k.erstelltRolle || "verwaltung",
+    };
+    const alt = k.id && S.kostenPositionen.find((x) => x.id === k.id);
+    const neu = alt ? { ...alt, ...felder } : { id: k.id || uid(), ...felder, createdAt: new Date().toISOString() };
+    await sSet(VERWALTUNG_KEY, {
+      ...S,
+      kostenPositionen: alt ? S.kostenPositionen.map((x) => (x.id === neu.id ? neu : x)) : [...S.kostenPositionen, neu],
+    });
+    return neu;
+  },
+
+  async kostenLoeschen(id) {
+    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    await sSet(VERWALTUNG_KEY, { ...S, kostenPositionen: S.kostenPositionen.filter((x) => x.id !== id) });
+    return { id };
+  },
+
+  // ---------- Funktionen d'un MA (pilotent le blocage planbar) ----------
+  async funktionenSetzen(maId, funktionen) {
+    if (!maId) throw new Error("Mitarbeiter wählen");
+    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    await sSet(VERWALTUNG_KEY, {
+      ...S,
+      maFunktionen: { ...S.maFunktionen, [maId]: Array.isArray(funktionen) ? funktionen : [] },
+    });
+    return funktionen;
+  },
+};
+
+// ============================================================
+//  Backend TABLES — miroir best-effort (le KV reste le modèle de
+//  lecture jusqu'au câblage des ids uuid, comme fuhrpark/kraftstoff)
+// ============================================================
+async function sb() {
+  const m = await import("../../supabase.js");
+  return m.supabase;
+}
+async function tUpsert(table, row, konflikt = "source_key") {
+  try {
+    const supabase = await sb();
+    const { error } = await supabase.from(table).upsert(row, { onConflict: konflikt });
+    if (error) throw new Error(error.message);
+  } catch (e) { console.error("[verwaltung] tables " + table, e); }
+}
+
+// ============================================================
+//  Façade
+// ============================================================
+export const verwaltungRepository = {
+  async uebersicht() { return kv.uebersicht(); },
+
+  async dokumentTypSpeichern(typ) {
+    const neu = await kv.dokumentTypSpeichern(typ);
+    if (verwaltungBackend() === "tables")
+      await tUpsert("dokument_typen", {
+        source_key: neu.id, name: neu.name, kategorie: neu.kategorie,
+        voraussetzung_fuer_funktionen: neu.voraussetzungFuerFunktionen, warnung_tage: neu.warnungTage,
+      });
+    return neu;
+  },
+  async dokumentSpeichern(dok) {
+    const neu = await kv.dokumentSpeichern(dok);
+    if (verwaltungBackend() === "tables")
+      // mapping typ_id/mitarbeiter_id v1↔uuid : arrive avec la bascule tables.
+      console.warn("[verwaltung] Dokument tables übersprungen — uuid-Mapping fehlt");
+    return neu;
+  },
+  async dokumentLoeschen(id) { return kv.dokumentLoeschen(id); },
+  async medizinischOeffnen(args) { return kv.medizinischOeffnen(args); },
+
+  async schulungSpeichern(s) {
+    const neu = await kv.schulungSpeichern(s);
+    if (verwaltungBackend() === "tables")
+      await tUpsert("schulungen", {
+        source_key: neu.id, thema: neu.thema, datum: neu.datum, ablauf_am: neu.ablaufAm, kosten: neu.kosten,
+      });
+    return neu;
+  },
+  async schulungLoeschen(id) { return kv.schulungLoeschen(id); },
+
+  async urlaubSpeichern(maId, konto) { return kv.urlaubSpeichern(maId, konto); },
+
+  async kostenSpeichern(k) {
+    const neu = await kv.kostenSpeichern(k);
+    if (verwaltungBackend() === "tables")
+      await tUpsert("kosten_positionen", {
+        source_key: neu.id, kategorie: neu.kategorie, kategorie_frei: neu.kategorieFrei,
+        bezeichnung: neu.bezeichnung, betrag: neu.betrag, datum: neu.datum,
+        verteilungsregel: neu.verteilungsregel, erstellt_rolle: neu.erstelltRolle,
+      });
+    return neu;
+  },
+  async kostenLoeschen(id) { return kv.kostenLoeschen(id); },
+
+  async funktionenSetzen(maId, funktionen) { return kv.funktionenSetzen(maId, funktionen); },
+};
+
+// ============================================================
+//  Seed DÉMO — banc de recette (cohérent avec les MA de demoData)
+//  Funktionen (issues du plan démo) :
+//    daniel  100 SiPO · 325 BÜP   franck 150 SA · 100 SiPO
+//    teddy   300 SAS · 100 SiPO   mesut  200 ARB · 100 SiPO
+//    bertan  325 BÜP
+//  Documents variés dont :
+//    · Bertan : BÜP-Schein EXPIRÉ (−10 j) → Voraussetzung {325 BÜP} → NON planbar
+//    · Daniel : SiPO-Schein à J-15 → läuft ab (orange), reste planbar
+//    · unbefristet (Arbeitsvertrag), medizinisch (cadenas, accès loggé)
+// ============================================================
+export function seedeDemoVerwaltung(jetzt = new Date()) {
+  const inTagen = (t) => isoDay(new Date(jetzt.getTime() + t * 86400000));
+  const jahr = jetzt.getFullYear();
+
+  const dokumentTypen = [
+    { id: "dt-sipo",   name: "SiPO-Schein (Sicherungsposten)", kategorie: "schein",   voraussetzungFuerFunktionen: ["100 SiPO"], warnungTage: [30, 7] },
+    { id: "dt-buep",   name: "BÜP-Schein (Bahnübergangsposten)", kategorie: "schein", voraussetzungFuerFunktionen: ["325 BÜP"], warnungTage: [30, 7] },
+    { id: "dt-sas",    name: "SAS-Schein (Sicherungsaufsicht)", kategorie: "schein",  voraussetzungFuerFunktionen: ["300 SAS"], warnungTage: [30, 7] },
+    { id: "dt-fs",     name: "Führerschein", kategorie: "schein", voraussetzungFuerFunktionen: [], warnungTage: [30, 7] },
+    { id: "dt-g25",    name: "G25-Untersuchung (Fahr-/Steuertätigkeit)", kategorie: "medizinisch", voraussetzungFuerFunktionen: [], warnungTage: [30, 7] },
+    { id: "dt-vertrag", name: "Arbeitsvertrag", kategorie: "vertrag", voraussetzungFuerFunktionen: [], warnungTage: [30, 7] },
+    { id: "dt-eh",     name: "Erste-Hilfe-Nachweis", kategorie: "pruefung", voraussetzungFuerFunktionen: [], warnungTage: [30, 7] },
+  ];
+
+  const maFunktionen = {
+    "daniel-hebinger": ["100 SiPO", "325 BÜP"],
+    "franck-nami":     ["150 SA", "100 SiPO"],
+    "teddy-noumsi":    ["300 SAS", "100 SiPO"],
+    "mesut-akbas":     ["200 ARB", "100 SiPO"],
+    "bertan-bogazkaya": ["325 BÜP"],
+  };
+
+  const maDokumente = [
+    // Daniel : SiPO à J-15 (läuft ab, orange) — reste planbar ; BÜP gültig ; Vertrag unbefristet.
+    { id: "md-d-sipo", mitarbeiterId: "daniel-hebinger", typId: "dt-sipo", ausgestelltAm: inTagen(-1080), ablaufAm: inTagen(15), notiz: null, deletedAt: null, createdAt: jetzt.toISOString() },
+    { id: "md-d-buep", mitarbeiterId: "daniel-hebinger", typId: "dt-buep", ausgestelltAm: inTagen(-400), ablaufAm: inTagen(300), notiz: null, deletedAt: null, createdAt: jetzt.toISOString() },
+    { id: "md-d-vertr", mitarbeiterId: "daniel-hebinger", typId: "dt-vertrag", ausgestelltAm: inTagen(-1200), ablaufAm: null, notiz: "Unbefristeter Vertrag", deletedAt: null, createdAt: jetzt.toISOString() },
+    // Bertan : BÜP EXPIRÉ (−10 j) → Voraussetzung {325 BÜP} → NON planbar.
+    { id: "md-b-buep", mitarbeiterId: "bertan-bogazkaya", typId: "dt-buep", ausgestelltAm: inTagen(-1110), ablaufAm: inTagen(-10), notiz: null, deletedAt: null, createdAt: jetzt.toISOString() },
+    // Franck : SiPO gültig (+220 j) ; G25 medizinisch (cadenas).
+    { id: "md-f-sipo", mitarbeiterId: "franck-nami", typId: "dt-sipo", ausgestelltAm: inTagen(-500), ablaufAm: inTagen(220), notiz: null, deletedAt: null, createdAt: jetzt.toISOString() },
+    { id: "md-f-g25", mitarbeiterId: "franck-nami", typId: "dt-g25", ausgestelltAm: inTagen(-360), ablaufAm: inTagen(370), notiz: "Betriebsärztliche Untersuchung", dateiId: null, fname: "G25_Franck.pdf", deletedAt: null, createdAt: jetzt.toISOString() },
+    // Teddy : SAS gültig ; Erste-Hilfe à J-25 (läuft ab).
+    { id: "md-t-sas", mitarbeiterId: "teddy-noumsi", typId: "dt-sas", ausgestelltAm: inTagen(-300), ablaufAm: inTagen(400), notiz: null, deletedAt: null, createdAt: jetzt.toISOString() },
+    { id: "md-t-eh", mitarbeiterId: "teddy-noumsi", typId: "dt-eh", ausgestelltAm: inTagen(-700), ablaufAm: inTagen(25), notiz: null, deletedAt: null, createdAt: jetzt.toISOString() },
+    // Mesut : SiPO gültig ; G25 medizinisch.
+    { id: "md-m-sipo", mitarbeiterId: "mesut-akbas", typId: "dt-sipo", ausgestelltAm: inTagen(-200), ablaufAm: inTagen(500), notiz: null, deletedAt: null, createdAt: jetzt.toISOString() },
+    { id: "md-m-g25", mitarbeiterId: "mesut-akbas", typId: "dt-g25", ausgestelltAm: inTagen(-90), ablaufAm: inTagen(640), notiz: null, dateiId: null, fname: "G25_Mesut.pdf", deletedAt: null, createdAt: jetzt.toISOString() },
+  ];
+
+  const schulungen = [
+    { id: "sch-1", mitarbeiterId: "daniel-hebinger", thema: "SiPO-Auffrischung (Sicherungsposten)", datum: inTagen(-40), ablaufAm: inTagen(690), kosten: 320, notiz: null, createdAt: jetzt.toISOString() },
+    { id: "sch-2", mitarbeiterId: "teddy-noumsi", thema: "Erste-Hilfe-Kurs", datum: inTagen(-700), ablaufAm: inTagen(25), kosten: 90, notiz: "Auffrischung fällig", createdAt: jetzt.toISOString() },
+    { id: "sch-3", mitarbeiterId: null, thema: "Jährliche Sicherheitsunterweisung (alle)", datum: inTagen(-15), ablaufAm: inTagen(350), kosten: 0, notiz: "Gruppenschulung", createdAt: jetzt.toISOString() },
+    { id: "sch-4", mitarbeiterId: "bertan-bogazkaya", thema: "BÜP-Wiederholung", datum: inTagen(-5), ablaufAm: inTagen(1085), kosten: 280, notiz: "Nach Ablauf des BÜP-Scheins", createdAt: jetzt.toISOString() },
+  ];
+
+  const urlaubKonto = {
+    "daniel-hebinger":  { anspruch: 30, genommen: 12, uebertrag: 3, jahr },
+    "teddy-noumsi":     { anspruch: 28, genommen: 20, uebertrag: 0, jahr },
+    "franck-nami":      { anspruch: 25, genommen: 5,  uebertrag: 5, jahr },
+    "mesut-akbas":      { anspruch: 25, genommen: 25, uebertrag: 2, jahr },
+    "bertan-bogazkaya": { anspruch: 25, genommen: 8,  uebertrag: 0, jahr },
+  };
+
+  const kostenPositionen = [
+    { id: "kp-1", kategorie: "steuern", kategorieFrei: null, bezeichnung: "Kfz-Steuer Flotte (Jahr)", betrag: 1240, datum: inTagen(-30), baustelle: null, fahrzeugId: null, verteilungsregel: "pro_kopf_tag", erstelltRolle: "verwaltung", createdAt: jetzt.toISOString() },
+    { id: "kp-2", kategorie: "steuern", kategorieFrei: null, bezeichnung: "Kfz-Versicherung Opel Corsa", betrag: 780, datum: inTagen(-25), baustelle: null, fahrzeugId: "fz-corsa", verteilungsregel: "pro_kopf_tag", erstelltRolle: "verwaltung", createdAt: jetzt.toISOString() },
+    { id: "kp-3", kategorie: "leasing", kategorieFrei: null, bezeichnung: "Leasingrate VW Crafter (Monat)", betrag: 420, datum: inTagen(-10), baustelle: null, fahrzeugId: "fz-crafter", verteilungsregel: "pro_kopf_tag", erstelltRolle: "verwaltung", createdAt: jetzt.toISOString() },
+    { id: "kp-4", kategorie: "psa_kleidung", kategorieFrei: null, bezeichnung: "Warnkleidung & Sicherheitsschuhe", betrag: 340, datum: inTagen(-18), baustelle: null, fahrzeugId: null, mitarbeiterId: null, verteilungsregel: "pro_kopf_tag", erstelltRolle: "verwaltung", createdAt: jetzt.toISOString() },
+    { id: "kp-5", kategorie: "verpflegung", kategorieFrei: null, bezeichnung: "Verpflegung Nachtschicht", betrag: 96, datum: inTagen(-3), baustelle: "Bahnhof Bruchsal", fahrzeugId: null, verteilungsregel: "direkt", erstelltRolle: "verwaltung", createdAt: jetzt.toISOString() },
+    { id: "kp-6", kategorie: "ausbildung", kategorieFrei: null, bezeichnung: "SiPO-Auffrischung Daniel", betrag: 320, datum: inTagen(-40), baustelle: null, fahrzeugId: null, mitarbeiterId: "daniel-hebinger", verteilungsregel: "pro_kopf_tag", erstelltRolle: "verwaltung", createdAt: jetzt.toISOString() },
+    { id: "kp-7", kategorie: "frei", kategorieFrei: "Büromaterial", bezeichnung: "Drucker & Papier", betrag: 145, datum: inTagen(-8), baustelle: null, fahrzeugId: null, verteilungsregel: "pro_kopf_tag", erstelltRolle: "verwaltung", createdAt: jetzt.toISOString() },
+  ];
+
+  sSet(VERWALTUNG_KEY, {
+    dokumentTypen, maDokumente, schulungen, kostenPositionen,
+    urlaubKonto, maFunktionen, medizinischZugriffe: [],
+  });
+
+  try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
+}

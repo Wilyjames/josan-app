@@ -1,0 +1,56 @@
+// ============================================================
+//  Hooks Verwaltung — TanStack Query autour du repository (P5).
+//    useVerwaltung() : dokumentTypen + maDokumente + schulungen +
+//                      urlaubKonto + kostenPositionen + maFunktionen
+//                      + toutes les actions (invalident ["verwaltung"]).
+//  Les Kfz-Kosten remonteront au Statistiker (P7) ; le blocage
+//  planbar est calculé côté logic à l'affichage.
+// ============================================================
+import { useMemo } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { queryClient } from "../../data/queryClient.js";
+import { verwaltungRepository } from "./repository.js";
+
+const LEER = {
+  dokumentTypen: [], maDokumente: [], schulungen: [], kostenPositionen: [],
+  urlaubKonto: {}, maFunktionen: {}, medizinischZugriffe: [],
+};
+
+export function useVerwaltung() {
+  const q = useQuery({
+    queryKey: ["verwaltung", "uebersicht"],
+    queryFn: () => verwaltungRepository.uebersicht(),
+  });
+  const daten = q.data || LEER;
+
+  return useMemo(() => {
+    const refresh = () => queryClient.invalidateQueries({ queryKey: ["verwaltung"] });
+    const aktion = (fn) => async (...args) => {
+      const r = await fn(...args);
+      refresh();
+      return r;
+    };
+    return {
+      laedt: q.isLoading,
+      dokumentTypen: daten.dokumentTypen,
+      maDokumente: daten.maDokumente,
+      schulungen: daten.schulungen,
+      kostenPositionen: daten.kostenPositionen,
+      urlaubKonto: daten.urlaubKonto,
+      maFunktionen: daten.maFunktionen,
+      medizinischZugriffe: daten.medizinischZugriffe,
+      refresh,
+      dokumentTypSpeichern: aktion((a) => verwaltungRepository.dokumentTypSpeichern(a)),
+      dokumentSpeichern: aktion((a) => verwaltungRepository.dokumentSpeichern(a)),
+      dokumentLoeschen: aktion((a) => verwaltungRepository.dokumentLoeschen(a)),
+      medizinischOeffnen: aktion((a) => verwaltungRepository.medizinischOeffnen(a)),
+      schulungSpeichern: aktion((a) => verwaltungRepository.schulungSpeichern(a)),
+      schulungLoeschen: aktion((a) => verwaltungRepository.schulungLoeschen(a)),
+      urlaubSpeichern: aktion((maId, konto) => verwaltungRepository.urlaubSpeichern(maId, konto)),
+      kostenSpeichern: aktion((a) => verwaltungRepository.kostenSpeichern(a)),
+      kostenLoeschen: aktion((a) => verwaltungRepository.kostenLoeschen(a)),
+      funktionenSetzen: aktion((maId, fn) => verwaltungRepository.funktionenSetzen(maId, fn)),
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [q.data, q.isLoading]);
+}

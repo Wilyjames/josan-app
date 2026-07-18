@@ -1966,6 +1966,11 @@ img,svg,canvas,video{max-width:100%;height:auto}
 [data-theme=dark] .fp-hist-z b{color:#D8DFE9}
 [data-theme=dark] .fp-typ .btn-ghost.fp-typ-on{background:#26221A}
 
+/* ---------- P5 : profil Verwaltung (Dokumente/planbar, Schulungen, Urlaub, Kosten, medizinisch) ---------- */
+.vw-grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;align-items:start}
+.vw-grid2 .sec{margin-bottom:0}
+.vw-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+
 /* ---------- Wortlaut 17.07 : récap « Mitarbeiter mit Auto » + Bericht dynamique ---------- */
 .kf-per{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
 .kf-per-nav{display:inline-flex;align-items:center;gap:7px}

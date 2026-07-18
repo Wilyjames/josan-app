@@ -34,8 +34,8 @@ export function dispoName(email,dispoProfiles,konten){
 // LEUR vue dédiée, pas le plan). Voir DISPO_PLAN_SCHREIBT plus bas.
 export const STATS_BASE=["plan","quartal","bilanz","monat"];
 export const DISPO_ALLOW={
- master:["cockpit","monat","finanzen","plan","quartal","bilanz","fuel","material","ln","wa","unbest","msgs","antr","lohn","lohnmonat","loehne","speicher","stamm","konto","showroom"],
- chefin:["cockpit","monat","finanzen","plan","quartal","bilanz","fuel","material","ln","wa","unbest","msgs","antr","lohn","lohnmonat","loehne","speicher","stamm","konto","showroom"],
+ master:["cockpit","monat","finanzen","plan","quartal","bilanz","fuel","material","ln","wa","unbest","msgs","antr","lohn","lohnmonat","loehne","speicher","stamm","dokumente","schulungen","urlaubverw","kosten","medizinisch","konto","showroom"],
+ chefin:["cockpit","monat","finanzen","plan","quartal","bilanz","fuel","material","ln","wa","unbest","msgs","antr","lohn","lohnmonat","loehne","speicher","stamm","dokumente","schulungen","urlaubverw","kosten","medizinisch","konto","showroom"],
  // Décision 18.07 : le Teamleiter coordonne et überwacht TOUT (objectifs
  // jour/semaine, s'assure que tous les Anfragen sont répondus, tâches
  // bidirectionnelles avec la GF, escalades LN/Bestätigungen, canal Sakras,
@@ -52,10 +52,11 @@ export const DISPO_ALLOW={
  // je Fahrzeug ») sont livrés aux étapes suivantes ; ici : Wochenplan (Lesen)
  // + pack stats de base (§3.4 stats_kosten).
  fuhrpark:[...STATS_BASE,"msgs","konto","showroom"],
- // Verwaltung : dossiers MA (inkl. medizinisch — accès loggé DSGVO), Schulungen,
- // Urlaub-Verwaltung, Kfz-Kosten ; traite les Anträge (Urlaub/Krank) et gère
- // les Stammdaten (mitarbeiter.write). Ses écrans dédiés arrivent ensuite.
- verwaltung:[...STATS_BASE,"stamm","antr","msgs","konto","showroom"],
+ // Verwaltung (P5) : cinq menus DÉTAILLÉS — Dokumente/Scheine (pilote le blocage
+ // planbar J-30/J-7), Ausbildung/Schulungen, Urlaub-Verwaltung (Übertrag 31.03),
+ // Kosten (remontent au Statistiker P7), medizinische Unterlagen (accès loggé
+ // DSGVO). + Stammdaten, Anträge (Urlaub/Krank), stats de base & Wochenplan.
+ verwaltung:[...STATS_BASE,"dokumente","schulungen","urlaubverw","kosten","medizinisch","stamm","antr","msgs","konto","showroom"],
  lohn:[...STATS_BASE,"lohnmonat","lohn","loehne","msgs","konto","showroom"],
  material:[...STATS_BASE,"material","msgs","konto","showroom"],
  lnb:[...STATS_BASE,"ln","speicher","msgs","konto","showroom"]};

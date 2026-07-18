@@ -1,0 +1,269 @@
+// ============================================================
+//  Logic Verwaltung — fonctions PURES (testées) du profil P5
+//  « Verwaltung » (PLAN-V2 §2.5 / §7-P5, Wortlaut décision 18.07 :
+//  profil administratif RH + coûts véhicules).
+//  Miroir EXACT des règles serveur de la migration P5
+//  20260718400000_p5_dokumente_kosten_notation_todos.sql :
+//    · dokument_status_wert  → dokumentStatus (J-30/J-7)
+//    · mitarbeiter_planbar_setzen → maPlanbar (Voraussetzung expirée)
+//    · kosten_positionen / schulungen / urlaub_konto
+//  Aucune I/O ici — le repository (kv/tables) branche ces fonctions.
+// ============================================================
+import { clean } from "../../lib/format.js";
+
+// ---------- Jours restants avant une échéance (00:00 local) ----------
+export function tageBis(iso, now = new Date()) {
+  if (!iso) return null;
+  const d = new Date(iso);
+  if (isNaN(d)) return null;
+  const d0 = new Date(d); d0.setHours(0, 0, 0, 0);
+  const n0 = new Date(now); n0.setHours(0, 0, 0, 0);
+  return Math.round((d0 - n0) / 86400000);
+}
+
+// ============================================================
+//  1) Dokumente / Scheine (§2.5)
+// ============================================================
+// Miroir de l'enum dokument_kategorie (medizinisch = Art. 9 DSGVO).
+export const DOKUMENT_KATEGORIEN = ["schein", "pruefung", "medizinisch", "vertrag", "psa_quittung", "sonstiges"];
+export const WARNUNG_STANDARD = [30, 7];
+
+export function kategorieLabel(k) {
+  switch (k) {
+    case "schein":       return "Schein";
+    case "pruefung":     return "Prüfungsnachweis";
+    case "medizinisch":  return "Medizinisch";
+    case "vertrag":      return "Vertrag";
+    case "psa_quittung": return "PSA-Quittung";
+    case "sonstiges":
+    default:             return "Sonstiges";
+  }
+}
+export const istMedizinisch = (kat) => kat === "medizinisch";
+
+// Statut d'un document depuis son ablauf_am (miroir dokument_status_wert).
+export const DOKUMENT_STATUS = ["unbefristet", "gueltig", "laeuft_ab", "abgelaufen"];
+export function dokumentStatus(ablaufAm, warnungTage = WARNUNG_STANDARD, now = new Date()) {
+  if (!ablaufAm) return "unbefristet";
+  const tage = tageBis(ablaufAm, now);
+  if (tage == null) return "unbefristet";
+  if (tage < 0) return "abgelaufen";
+  const max = Math.max(0, ...(warnungTage && warnungTage.length ? warnungTage : [0]));
+  if (tage <= max) return "laeuft_ab";
+  return "gueltig";
+}
+
+/** Chip couleur (classes .kf-chip.*) + libellé DE (clé tt) d'un statut. */
+export function statusInfo(status) {
+  switch (status) {
+    case "abgelaufen":  return { farbe: "rot",    label: "abgelaufen" };
+    case "laeuft_ab":   return { farbe: "orange", label: "läuft ab" };
+    case "gueltig":     return { farbe: "gruen",  label: "gültig" };
+    case "unbefristet":
+    default:            return { farbe: "blau",   label: "unbefristet" };
+  }
+}
+
+// ---------- Voraussetzung & planbar (miroir mitarbeiter_planbar_setzen) ----------
+/** Le type est-il une Voraussetzung pour au moins une des funktionen du MA ? */
+export function istVoraussetzung(typ, funktionen) {
+  const vf = (typ && typ.voraussetzungFuerFunktionen) || [];
+  if (!vf.length) return false;
+  const fn = funktionen || [];
+  return vf.some((f) => fn.includes(f));
+}
+
+/** Bloqué = au moins un document Voraussetzung EXPIRÉ (miroir du serveur :
+ *  not exists(... ablauf_am < current_date)). Retourne {planbar, gruende}. */
+export function maPlanbar(maDokumente, dokumentTypen, funktionen, now = new Date()) {
+  const typById = new Map((dokumentTypen || []).map((t) => [t.id, t]));
+  const gruende = [];
+  for (const d of (maDokumente || [])) {
+    if (d.deletedAt) continue;
+    const t = typById.get(d.typId);
+    if (!t || !istVoraussetzung(t, funktionen)) continue;
+    if (d.ablaufAm && tageBis(d.ablaufAm, now) < 0) gruende.push({ dokumentId: d.id, typName: t.name });
+  }
+  return { planbar: gruende.length === 0, gruende };
+}
+
+/** funktionen effectives d'un MA (mapping Verwaltung en priorité, sinon champ MA). */
+export function funktionenVon(ma, maFunktionen) {
+  return ((maFunktionen || {})[ma && ma.id]) || (ma && ma.funktionen) || [];
+}
+
+/** « Wer ist nicht planbar » — MA bloqués par un document Voraussetzung expiré. */
+export function nichtPlanbar(mitarbeiter, maDokumente, dokumentTypen, maFunktionen, now = new Date()) {
+  return (mitarbeiter || [])
+    .map((m) => {
+      const fn = funktionenVon(m, maFunktionen);
+      const docs = (maDokumente || []).filter((d) => d.mitarbeiterId === m.id && !d.deletedAt);
+      const p = maPlanbar(docs, dokumentTypen, fn, now);
+      return { id: m.id, name: m.name, funktionen: fn, planbar: p.planbar, gruende: p.gruende };
+    })
+    .filter((x) => !x.planbar);
+}
+
+/** « Läuft demnächst ab » — documents laeuft_ab (+ abgelaufen), plus urgent d'abord. */
+export function laeuftAbListe(maDokumente, dokumentTypen, mitarbeiter, now = new Date()) {
+  const typById = new Map((dokumentTypen || []).map((t) => [t.id, t]));
+  const maById = new Map((mitarbeiter || []).map((m) => [m.id, m]));
+  return (maDokumente || [])
+    .filter((d) => !d.deletedAt && d.ablaufAm)
+    .map((d) => {
+      const t = typById.get(d.typId);
+      return {
+        ...d,
+        typName: (t && t.name) || "?",
+        kategorie: t && t.kategorie,
+        status: dokumentStatus(d.ablaufAm, t && t.warnungTage, now),
+        tage: tageBis(d.ablaufAm, now),
+        maName: (maById.get(d.mitarbeiterId) || {}).name || d.mitarbeiterId,
+      };
+    })
+    .filter((d) => d.status === "laeuft_ab" || d.status === "abgelaufen")
+    .sort((a, b) => (a.tage ?? 0) - (b.tage ?? 0));
+}
+
+/** Documents d'un MA, enrichis (typName, kategorie, status, tage) et triés. */
+export function dokumenteVon(maDokumente, dokumentTypen, mitarbeiterId, now = new Date()) {
+  const typById = new Map((dokumentTypen || []).map((t) => [t.id, t]));
+  return (maDokumente || [])
+    .filter((d) => d.mitarbeiterId === mitarbeiterId && !d.deletedAt)
+    .map((d) => {
+      const t = typById.get(d.typId);
+      return {
+        ...d,
+        typName: (t && t.name) || "?",
+        kategorie: t && t.kategorie,
+        istVoraussetzung: !!(t && (t.voraussetzungFuerFunktionen || []).length),
+        status: dokumentStatus(d.ablaufAm, t && t.warnungTage, now),
+        tage: tageBis(d.ablaufAm, now),
+      };
+    })
+    .sort((a, b) => {
+      const rang = { abgelaufen: 0, laeuft_ab: 1, gueltig: 2, unbefristet: 3 };
+      return (rang[a.status] - rang[b.status]) || String(a.typName).localeCompare(String(b.typName), "de");
+    });
+}
+
+// ---------- Validation ----------
+export function dokumentFehler(d) {
+  const x = d || {};
+  if (!x.mitarbeiterId) return "Mitarbeiter wählen";
+  if (!x.typId) return "Dokumenttyp wählen";
+  if (x.ablaufAm && x.ausgestelltAm && x.ablaufAm < x.ausgestelltAm)
+    return "Ablaufdatum liegt vor dem Ausstellungsdatum";
+  return null;
+}
+export function dokumentTypFehler(t, vorhandene = []) {
+  const x = t || {};
+  const name = clean(x.name);
+  if (!name) return "Name ist Pflicht";
+  if (!DOKUMENT_KATEGORIEN.includes(x.kategorie || "sonstiges")) return "Unbekannte Kategorie";
+  if (vorhandene.some((v) => v && v.id !== x.id && clean(v.name).toLowerCase() === name.toLowerCase()))
+    return "Dokumenttyp bereits vorhanden";
+  return null;
+}
+
+// ============================================================
+//  2) Ausbildung / Schulungen (§2.5) — kosten → Statistiker (P7)
+// ============================================================
+export function schulungFehler(s) {
+  const x = s || {};
+  if (!clean(x.thema)) return "Thema ist Pflicht";
+  if (x.kosten != null && String(x.kosten) !== "" && !(+x.kosten >= 0)) return "Kosten dürfen nicht negativ sein";
+  if (x.ablaufAm && x.datum && x.ablaufAm < x.datum) return "Ablaufdatum liegt vor dem Kursdatum";
+  return null;
+}
+export function schulungenKosten(schulungen) {
+  return (schulungen || []).reduce((s, x) => s + (+x.kosten || 0), 0);
+}
+/** Schulungen enrichies (maName + status Ablauf) et triées par date décroissante. */
+export function schulungenAngereichert(schulungen, mitarbeiter, now = new Date()) {
+  const maById = new Map((mitarbeiter || []).map((m) => [m.id, m]));
+  return (schulungen || [])
+    .map((s) => ({
+      ...s,
+      maName: s.mitarbeiterId ? ((maById.get(s.mitarbeiterId) || {}).name || s.mitarbeiterId) : null,
+      status: s.ablaufAm ? dokumentStatus(s.ablaufAm, WARNUNG_STANDARD, now) : "unbefristet",
+      tage: s.ablaufAm ? tageBis(s.ablaufAm, now) : null,
+    }))
+    .sort((a, b) => String(b.datum || "").localeCompare(String(a.datum || "")));
+}
+
+// ============================================================
+//  3) Urlaub-Verwaltung (§2.5) — Übertrag verfällt 31.03 (Wortlaut)
+// ============================================================
+export function urlaubRest(konto) {
+  const k = konto || {};
+  return (+k.anspruch || 0) + (+k.uebertrag || 0) - (+k.genommen || 0);
+}
+/** Date de péremption du Übertrag pour un Jahr donné (31.03). */
+export function uebertragVerfaelltAm(jahr) { return `${jahr}-03-31`; }
+/** Le Übertrag est-il encore valable (avant le 31.03 du Jahr du compte) ? */
+export function uebertragGueltig(konto, now = new Date()) {
+  const k = konto || {};
+  if (!(+k.uebertrag > 0)) return false;
+  const jahr = k.jahr || now.getFullYear();
+  return new Date(now) <= new Date(`${jahr}-03-31T23:59:59`);
+}
+export function urlaubFehler(k) {
+  for (const f of ["anspruch", "genommen", "uebertrag"]) {
+    const v = k && k[f];
+    if (v != null && String(v) !== "" && !(+v >= 0)) return "Werte dürfen nicht negativ sein";
+  }
+  return null;
+}
+
+// ============================================================
+//  4) Kosten (§2.5) — remontent au Statistiker (P7)
+// ============================================================
+// Miroir enum kosten_kategorie ; « steuern » couvre Kfz-Steuer & Versicherung.
+export const KOSTEN_KATEGORIEN = ["steuern", "psa_kleidung", "verpflegung", "ausbildung", "leasing", "frei"];
+export const KOSTEN_VERTEILUNG = ["direkt", "pro_kopf_tag", "umsatzanteil"];
+
+export function kostenKategorieLabel(k) {
+  switch (k) {
+    case "steuern":      return "Steuern & Versicherung (Kfz)";
+    case "psa_kleidung": return "PSA & Kleidung";
+    case "verpflegung":  return "Verpflegung";
+    case "ausbildung":   return "Ausbildung";
+    case "leasing":      return "Leasing (Fahrzeuge)";
+    case "frei":         return "Freie Kategorie";
+    default:             return k || "—";
+  }
+}
+export function verteilungLabel(v) {
+  switch (v) {
+    case "direkt":       return "Direkt (Baustelle/global)";
+    case "pro_kopf_tag": return "Pauschal (pro Kopf & Tag)";
+    case "umsatzanteil": return "Nach Umsatzanteil";
+    default:             return v || "—";
+  }
+}
+
+export function kostenFehler(k) {
+  const x = k || {};
+  if (!KOSTEN_KATEGORIEN.includes(x.kategorie)) return "Kategorie wählen";
+  if (x.kategorie === "frei" && !clean(x.kategorieFrei)) return "Freie Kategorie: Bezeichnung ist Pflicht";
+  if (x.betrag == null || String(x.betrag) === "" || isNaN(+x.betrag)) return "Betrag ist Pflicht";
+  if (+x.betrag < 0) return "Betrag darf nicht negativ sein";
+  if (x.verteilungsregel && !KOSTEN_VERTEILUNG.includes(x.verteilungsregel)) return "Unbekannte Verteilungsregel";
+  return null;
+}
+export function kostenSumme(positionen) {
+  return (positionen || []).reduce((s, x) => s + (+x.betrag || 0), 0);
+}
+/** Regroupe les montants par catégorie (frei éclatée par libellé) — pour le récap. */
+export function kostenNachKategorie(positionen) {
+  const m = {};
+  for (const p of positionen || []) {
+    const key = p.kategorie === "frei" ? "frei:" + (p.kategorieFrei || "") : p.kategorie;
+    m[key] = (m[key] || 0) + (+p.betrag || 0);
+  }
+  return m;
+}
+export function kostenLabel(p) {
+  return p && p.kategorie === "frei" ? (clean(p.kategorieFrei) || "Freie Kategorie") : kostenKategorieLabel(p && p.kategorie);
+}
