@@ -158,7 +158,12 @@ function demoData(){
     B("Wörth Hafen",{
       4:{u:"06:00-14:00",k:"InfraGo",a:"A-2318",ln:"X",st:"Erfolgreich",p:[["100 SiPO","Daniel Hebinger",1],["200 ARB","Mesut Akbas"]]}},"Hafenbahn Wörth"),
     B("Speyer Bf",{
-      1:{u:"09:00-17:00",k:"Fwd",a:"A-2320",ap:"Hr. Wagner · 0170 9988776 · wagner@fwd-bahn.de",p:[["150 SA","Franck Nami"],["200 ARB","Mesut Akbas"]]}},"Bahnhof Speyer")]};
+      1:{u:"09:00-17:00",k:"Fwd",a:"A-2320",ap:"Hr. Wagner · 0170 9988776 · wagner@fwd-bahn.de",p:[["150 SA","Franck Nami"],["200 ARB","Mesut Akbas"]]}},"Bahnhof Speyer"),
+    // B2 — Daniel Hebinger (Demo-Konto Mitarbeiter) tient une Schicht « 150 SA » :
+    // istSakra(data,"Daniel Hebinger") devient vrai → le Bereich ⭐ Leistungsnachweise
+    // apparaît dans son Konto (sinon invisible, aucun compte d'accueil n'était Sakra).
+    B("Bf Landau",{
+      3:{u:"07:00-15:00",k:"InfraGo",a:"A-2330",st:"Erfolgreich",ap:"Hr. Keller · 0170 4455112 · keller@infrago.de",p:[["150 SA","Daniel Hebinger",1]]}},"Bahnhof Landau (Pfalz)")]};
   w1.blocks[0].rechnr="26010"; // Kaiserslautern -> facture payee (Erloes)
   w1.blocks[2].rechnr="26011"; // Karlsruhe -> facture STORNIERT (garde-fou)
   w1.blocks[6].rechnr="26005";
@@ -212,8 +217,13 @@ function demoData(){
    brettack:{"b-demo":{"daniel-hebinger":iso2(heute)}},
    ln:{[w0.tag+"|1|5"]:{st:"hochgeladen",wer:"Teddy Noumsi",ts:iso2(heute),fname:"ln_wiesloch.jpg"},
        [w0.tag+"|0|6"]:{st:"digital",wer:"Mesut Akbas",ts:iso2(heute)},
-       [w1.tag+"|0|0"]:{st:"geprueft",wer:"Daniel Hebinger",pruefer:"LN-Management",ts:iso2(heute),pruefTs:iso2(heute)},
-       [w1.tag+"|1|1"]:{st:"abgelehnt",wer:"Teddy Noumsi",motiv:"unleserlich",ts:iso2(heute)}},
+       // B3 — LN akzeptiert MIT Datei (fileId + fname) : rend l'onglet « Dateien » du
+       // LN-Managements non vide (bearbeiten/löschen démontrable). Le contenu file:lnf-demo-kl
+       // est seedé par seedeDemoLnManagement (idempotent).
+       [w1.tag+"|0|0"]:{st:"geprueft",wer:"Daniel Hebinger",pruefer:"LN-Management",ts:iso2(heute),pruefTs:iso2(heute),fileId:"lnf-demo-kl",fname:"LN_kaiserslautern_hbf.jpg"},
+       // B4 — LN 2× abgelehnt : déclenche le badge Eskalation (anzahlAblehnungen>=2)
+       // + s'aligne sur la notif dn04 (Teddy · Mannheim Rbf, an:dispo:lnb).
+       [w1.tag+"|1|1"]:{st:"abgelehnt",wer:"Teddy Noumsi",motiv:"unleserlich",grundId:"unleserlich",note:"Auch der 2. Nachweis ist unscharf — bitte gerade und lesbar neu hochladen.",anzahlAblehnungen:2,pruefer:"LN-Management",pruefTs:iso2(heute),ts:iso2(heute)}},
    ist:{[w1.tag+"_0_0_0"]:{von:"07:05",bis:"19:02",st:"ok",ts:iso2(heute),plan:690},
         [w1.tag+"_1_1_0"]:{von:"07:00",bis:"17:30",st:"offen",ts:iso2(heute),plan:450}},
    verf:{"franck-nami":{[isoDay(new Date(heute.getTime()+2*86400000))]:"plus",[isoDay(new Date(heute.getTime()+3*86400000))]:"plus"}},

@@ -401,6 +401,9 @@ export function seedeDemoLnManagement(weeks, basis = {}) {
 
   // Verlauf de démo (une seule fois) — « qui a fait quoi ».
   seedVerlaufEinmal();
+  // B3 — contenu du fichier de l'LN akzeptiert (state:ln|…|0|0 = fileId lnf-demo-kl) :
+  // rend l'onglet « Dateien » non vide (öffnen + löschen démontrables).
+  seedLnDateiEinmal();
   // Tankbelege : 2 Tankbelege sur un MÊME Baustellenkasten, chacun avec une note.
   seedTankbelegDemoEinmal(week);
 
@@ -418,6 +421,18 @@ export function seedeDemoLnManagement(weeks, basis = {}) {
 // ------------------------------------------------------------
 const FUELREQ_KEY_LN = "state:fuelreq";
 const DEMO_TB_PNG = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==";
+
+// B3 — contenu de démo pour le fichier LN akzeptiert (référencé par le rec
+// state:ln `${w1.tag}|0|0` fileId "lnf-demo-kl"). 1×1 PNG : self-contained, ouvrable
+// et supprimable depuis l'onglet « Dateien » du LN-Managements. Idempotent (garde par clé).
+const DEMO_LN_PNG = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==";
+async function seedLnDateiEinmal() {
+  try {
+    const cur = await sGet("file:lnf-demo-kl", null);
+    if (cur) return; // déjà seedé
+    await sSet("file:lnf-demo-kl", { name: "LN_kaiserslautern_hbf.jpg", type: "image/png", data: DEMO_LN_PNG });
+  } catch (e) { console.warn("[ln-mgmt] seed ln-datei", e); }
+}
 async function seedTankbelegDemoEinmal(week) {
   try {
     const S = await sGet(FUELREQ_KEY_LN, null);
