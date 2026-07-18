@@ -32,14 +32,26 @@ end $$;
 
 -- ---------------------------------------------------------------------------
 -- 2) Schéma auth minimal (la prod possède le schéma auth complet de Supabase).
+--    Sur le VRAI Supabase, le schéma auth et auth.users existent déjà et sont
+--    PROTÉGÉS (permission refusée). On enveloppe donc ces créations dans des
+--    blocs qui capturent insufficient_privilege → no-op sur Supabase, création
+--    normale sur un Postgres nu (PGlite/CI/staging vierge).
 -- ---------------------------------------------------------------------------
-create schema if not exists auth;
+do $$
+begin
+  create schema if not exists auth;
+exception when insufficient_privilege then null;
+end $$;
 
-create table if not exists auth.users (
-  id uuid primary key,
-  email text,
-  created_at timestamptz not null default now()
-);
+do $$
+begin
+  create table if not exists auth.users (
+    id uuid primary key,
+    email text,
+    created_at timestamptz not null default now()
+  );
+exception when insufficient_privilege then null;
+end $$;
 
 -- auth.uid() : identité de l'appelant depuis le claim JWT "sub".
 -- Créée UNIQUEMENT si absente (la vraie fonction Supabase ne doit jamais être écrasée).
