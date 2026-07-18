@@ -24,9 +24,11 @@ import { lnManagementListe, mgmtBilanz } from "../../ln/management.js";
 import {
   KOORD_ROLLEN, TODO_PRIO, TODO_STATUS,
   statusInfo, quelleInfo, prioInfo, istUeberfaellig,
-  todosNachRolle, todoZusammenfassung, ueberwachung,
+  todosNachRolle, todosSortiert, todoZusammenfassung, ueberwachung,
   zielStatusInfo, zieleDerPeriode, zielFortschritt, eskalationen,
 } from "../logic.js";
+import { todosKalender, monatVerschieben } from "../../todo/logic.js";
+import Kalender from "../../todo/components/Kalender.jsx";
 
 const rolleLabel = (r) => tt(DROLE_LABEL[r] || r);
 const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
@@ -207,9 +209,17 @@ function AlleAufgaben({ ko, toast, akteur }) {
   const [form, setForm] = useState(null);
   const [fRolle, setFRolle] = useState("");
   const [fStatus, setFStatus] = useState("");
+  const [ansicht, setAnsicht] = useState("liste");   // liste | kalender (Frist de tous les profils)
+  const [monat, setMonat] = useState(() => ({ jahr: new Date().getFullYear(), monat: new Date().getMonth() }));
+  const [selIso, setSelIso] = useState(null);
   const gefiltert = useMemo(() => (ko.todos || []).filter((t) =>
     (!fRolle || t.besitzerRolle === fRolle) && (!fStatus || t.status === fStatus)), [ko.todos, fRolle, fStatus]);
   const gruppen = useMemo(() => todosNachRolle(gefiltert), [gefiltert]);
+  // Calendrier des Frist de TOUS les profils (filtrés) — Wortlaut 18.07.
+  const kal = useMemo(() => todosKalender(gefiltert, monat), [gefiltert, monat]);
+  const tagListe = useMemo(() => (selIso
+    ? todosSortiert(gefiltert.filter((t) => t.deadline && isoDay(new Date(t.deadline)) === selIso))
+    : []), [gefiltert, selIso]);
   const tz = todoZusammenfassung(ko.todos);
   const save = async (t) => {
     try { await ko.todoSpeichern(t); toast && toast("✓ " + tt("Aufgabe zugewiesen")); }
@@ -221,6 +231,10 @@ function AlleAufgaben({ ko, toast, akteur }) {
         <div className="sec-h"><span className="sec-n">📋</span>
           <span className="sec-t">{tt("ALLE AUFGABEN — ALLE ABTEILUNGEN")}</span>
           <span className="grow" />
+          <div className="td-seg no-print">
+            <button className={ansicht === "kalender" ? "on" : ""} onClick={() => setAnsicht("kalender")}>📅 {tt("Kalender")}</button>
+            <button className={ansicht === "liste" ? "on" : ""} onClick={() => { setAnsicht("liste"); setSelIso(null); }}>≣ {tt("Liste")}</button>
+          </div>
           {!form && <button className="btn-ghost sm no-print" style={{ margin: "0 12px" }}
             onClick={() => setForm({ ...LEER_TODO })}>＋ {tt("Aufgabe zuweisen")}</button>}
         </div>
@@ -242,11 +256,34 @@ function AlleAufgaben({ ko, toast, akteur }) {
               {TODO_STATUS.map((s) => <option key={s} value={s}>{tt(statusInfo(s).label)}</option>)}
             </select>
           </div>
-          {!gruppen.length && <div className="hint">{tt("Keine Aufgaben.")}</div>}
+          {ansicht === "kalender" &&
+            <Kalender kal={kal} selIso={selIso} onPick={setSelIso}
+              onNav={(delta) => { setMonat((m) => monatVerschieben(m.jahr, m.monat, delta)); setSelIso(null); }} />}
+          {ansicht === "liste" && !gruppen.length && <div className="hint">{tt("Keine Aufgaben.")}</div>}
         </div>
       </section>
 
-      {gruppen.map((g) => (
+      {ansicht === "kalender" && selIso &&
+        <section className="sec">
+          <div className="sec-h"><span className="sec-n">•</span>
+            <span className="sec-t">{tt("AUFGABEN AM")} {tagLbl(selIso)} ({tagListe.length})</span>
+            <span className="grow" />
+            <button className="btn-ghost sm no-print" onClick={() => setSelIso(null)}>✕ {tt("Filter")}</button>
+          </div>
+          <div className="sec-b">
+            {!tagListe.length && <div className="hint">{tt("Keine Aufgabe an diesem Tag.")}</div>}
+            <div className="kf-liste">
+              {tagListe.map((t) => (
+                <div key={t.id}>
+                  <div className="fns" style={{ margin: "2px 0 0" }}>{rolleLabel(t.besitzerRolle)}</div>
+                  <AufgabeZeile t={t} ko={ko} toast={toast} />
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>}
+
+      {ansicht === "liste" && gruppen.map((g) => (
         <section className="sec" key={g.rolle}>
           <div className="sec-h"><span className="sec-n">•</span>
             <span className="sec-t">{rolleLabel(g.rolle)} ({g.liste.length})</span>
