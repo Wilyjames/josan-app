@@ -2229,8 +2229,22 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .burger:active,.mbt:active{transform:translateY(0) scale(.95)!important}
 /* --- Tiroir de navigation (drawer / sidebar) --- */
 .side{box-shadow:inset -1px 0 0 rgba(194,154,75,.16),6px 0 34px -20px rgba(0,0,0,.7)}
-.side-brand{gap:12px;padding:10px 12px 16px;border-bottom:1px solid rgba(194,154,75,.18)}
-.side-brand b{letter-spacing:2px}
+/* Marque JOSAN Cockpit (Wortlaut 18.07 : « redesign josan cockpit dans l'app,
+   plus beau, desktop » + logo rempli de couleur & lignes d'or retracées). */
+.side-brand{gap:13px;padding:16px 14px 16px;border-bottom:1px solid transparent;position:relative;align-items:center}
+.side-brand:after{content:"";position:absolute;left:14px;right:14px;bottom:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(194,154,75,.7),rgba(194,154,75,.25),transparent)}
+/* Emblème logo : chip crème dégradé + double filet doré → logo plein & net */
+.side-brand .logo-chip{background:linear-gradient(158deg,#ffffff 0%,#f7efda 78%,#efe2c2 100%);
+  border-radius:14px;padding:7px 12px;box-shadow:0 8px 20px -9px rgba(6,20,38,.65),
+  inset 0 0 0 1px rgba(194,154,75,.55),inset 0 0 0 3px rgba(255,255,255,.6);position:relative}
+.side-brand .logo-chip:before{content:"";position:absolute;inset:3px;border-radius:10px;
+  box-shadow:inset 0 0 0 1px rgba(194,154,75,.35);pointer-events:none}
+.side-brand .logo-chip img{display:block;filter:drop-shadow(0 1px 1px rgba(6,20,38,.18)) saturate(1.05)}
+/* Wordmark raffiné : JOSAN (dégradé clair) + Cockpit (or, espacé) */
+.side-wordmark b,.side-brand b{font-size:17px;font-weight:900;letter-spacing:3px;line-height:1;
+  background:linear-gradient(90deg,#ffffff,#EFE6CE);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.side-wordmark span,.side-brand span{color:${C.primSoft};font-size:9.5px;font-weight:800;letter-spacing:3.5px;text-transform:uppercase;margin-top:3px}
 .side-nav{scrollbar-color:rgba(194,154,75,.42) transparent}
 .side-nav::-webkit-scrollbar{width:6px}
 .side-nav::-webkit-scrollbar-thumb{background:rgba(194,154,75,.34);border-radius:6px}
