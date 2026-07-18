@@ -102,6 +102,14 @@ export function droleListe(account) {
 // spécifiques (mit Auto → kraftstoff ; Material → material ; LN/RE → lnb)
 // passent par leur propre vue ou une colonne dédiée.
 export const DISPO_PLAN_SCHREIBT=["master","chefin","teamleiter","einsatzleiter"];
+// Écriture du MATERIAL (mosaïque Material du Wochenplan + vue Material dédiée).
+// Décision 19.07 (Wortlaut) : « seul le Material-Manager, avec l'Einsatzleiter,
+// le Chef et le Teamleiter, peut changer le matériel ; le reste ne fait que
+// lire ». → material + einsatzleiter + teamleiter + chefin (GF) + master (Admin).
+// Sur-ensemble de DISPO_PLAN_SCHREIBT (ajoute « material ») : dans PlanEdit, le
+// Material-Manager édite SA mosaïque matériel même si le reste du plan lui est
+// en lecture seule (comme Kraftstoff pour la colonne « mit Auto »).
+export const MATERIAL_SCHREIBT=["master","chefin","teamleiter","einsatzleiter","material"];
 export const BILANZ_SECS={
  master:["01","02","03","04","05","06","07","08","09"],
  chefin:["01","02","03","04","05","06","07","08","09"],

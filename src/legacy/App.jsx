@@ -13,7 +13,7 @@ import { emLow, tsLabel, clean, isX, euro, parseHM, fmtH, initials, normTel, waL
 import { HAS_WS, DEMO, setDemo, sGet, sSet, MODE } from "../lib/storage.js";
 import { distanceKm } from "../lib/geo.js";
 import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataUrl } from "../lib/files.js";
-import { DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, DISPO_ALLOW, DISPO_PLAN_SCHREIBT, BILANZ_SECS, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER, droleListe } from "../lib/roles.js";
+import { DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, DISPO_ALLOW, DISPO_PLAN_SCHREIBT, MATERIAL_SCHREIBT, BILANZ_SECS, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER, droleListe } from "../lib/roles.js";
 import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, zuschlaegeFuer, lohnVoll, setPausenregel, normSd, isSakraFn, netMinutes, maByName, rateFor } from "../lib/lohn.js";
 import { PSA_BASE, PSA, SAFE_BASE, SAFE, psaFor, safeFor } from "../lib/psa.js";
 import { FUNKTIONEN, STATUS, MAT_STATUS, packWeek, unpackWeek, emptyBlock, weekEinsaetze, blockDays, computeWeek, allEinsaetze, weekIndexForDate, sakraOf, buildAbsences, isAbsent, nextShifts, buildICS, weekAuslastung, auslastungStufe, AUSLASTUNG_SEUIL_H, noteStufe } from "../lib/woche.js";
@@ -1419,6 +1419,9 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   // profil Kraftstoff écrit sa seule colonne « mit Auto » (kannAuto ci-dessous).
   const nurLesen=!DISPO_PLAN_SCHREIBT.includes(drole);
   const kannAuto=drole==="kraftstoff"; // colonne « mit Auto » réservée au Kraftstoff
+  // Material : le Material-Manager (+ planificateurs) édite la mosaïque matériel
+  // même si le reste du plan lui est en lecture seule (Wortlaut 19.07).
+  const kannMaterial=MATERIAL_SCHREIBT.includes(drole);
   // A2 : à la LECTURE du planning, réconcilie les absences avec les Zuweisungen
   // vertes — une Zuweisung bestätigt dont le MA est absent (Urlaub/Krank genehmigt
   // ou state:verf 'nein') repasse en « pendeln », un planungs_fall documente le
@@ -1489,6 +1492,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   // en lecture (statistiker/lohn/material/lnb) elle est gelée comme le reste.
   const mut=(fn)=>{if(nurLesen)return;updateWeek(wi,fn);};
   const mutAuto=(fn)=>{if(nurLesen&&!kannAuto)return;updateWeek(wi,fn);};
+  const mutMat=(fn)=>{if(!kannMaterial)return;updateWeek(wi,fn);};
   const scrollDetail=()=>setTimeout(()=>{const el=typeof document!=="undefined"&&document.getElementById("k2-detail");el&&el.scrollIntoView({behavior:"smooth",block:"start"});},70);
   const openKasten=(bi)=>{setOpenBi(bi);scrollDetail();};
   const closeDetail=()=>{const b=openBi!=null&&week.blocks[openBi];if(b&&!b.days.some(D=>D.uhrzeit||D.kunde||D.anr))mut(w=>{if(w.blocks[openBi])w.blocks.splice(openBi,1);});setOpenBi(null);};
@@ -1557,11 +1561,11 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   const delP=(bi,pi,d)=>mut(w=>{const b=w.blocks[bi];Object.assign(b.pers[pi].perDay[d],{funktion:"",gemeldet:"",abgerechnet:"",auto:""});
     if(!b.pers[pi].perDay.some(x=>x.gemeldet||x.abgerechnet))b.pers.splice(pi,1);});
   // Material je Tag — dieselben Daten wie MaterialView (b.mat, tag = der Tag).
-  const addMat=(bi,d)=>mut(w=>{w.blocks[bi].mat.push({tag:d,name:"",menge:"",status:"",standort:""});});
+  const addMat=(bi,d)=>mutMat(w=>{w.blocks[bi].mat.push({tag:d,name:"",menge:"",status:"",standort:""});});
   const setMat=(bi,mi,f,v)=>{
-    if(!nurLesen&&f==="name"&&clean(v)){const m=week.blocks[bi]&&week.blocks[bi].mat[mi];meldeMaterial(bi,m?(+(m.tag??0)):0);}
-    mut(w=>{w.blocks[bi].mat[mi][f]=v;});};
-  const delMat=(bi,mi)=>mut(w=>{w.blocks[bi].mat.splice(mi,1);});
+    if(kannMaterial&&f==="name"&&clean(v)){const m=week.blocks[bi]&&week.blocks[bi].mat[mi];meldeMaterial(bi,m?(+(m.tag??0)):0);}
+    mutMat(w=>{w.blocks[bi].mat[mi][f]=v;});};
+  const delMat=(bi,mi)=>mutMat(w=>{w.blocks[bi].mat.splice(mi,1);});
   const renderKasten=(b,bi)=>{
     const hk=`${wi}_${bi}`;const title=b.titles.find(Boolean)||"";
     const act=[];for(let d=0;d<7;d++){const D=b.days[d];if(D.uhrzeit||D.kunde||D.anr)act.push(d);}
@@ -1634,14 +1638,14 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
             return rows.length?(<div className="k2-teamwrap"><table className="k2-team k2-mat"><thead><tr>
               <th>{tt("Material")}</th><th>{tt("Menge")}</th><th>{tt("Status")}</th><th>{tt("Standort")}</th><th className="c"/></tr></thead>
               <tbody>{rows.map(({m,mi})=>(<tr key={mi}>
-                <td><input list="k2-matnames" className="k2-in cell" value={m.name||""} placeholder={tt("Material")} onChange={e=>setMat(bi,mi,"name",e.target.value)}/></td>
-                <td><input className="k2-in cell mat-mg" value={m.menge??""} placeholder={tt("Mg.")} onChange={e=>setMat(bi,mi,"menge",e.target.value)}/></td>
-                <td><select className="k2-in cell" value={m.status||""} onChange={e=>setMat(bi,mi,"status",e.target.value)}>
+                <td><input list="k2-matnames" className="k2-in cell" readOnly={!kannMaterial} value={m.name||""} placeholder={tt("Material")} onChange={e=>setMat(bi,mi,"name",e.target.value)}/></td>
+                <td><input className="k2-in cell mat-mg" readOnly={!kannMaterial} value={m.menge??""} placeholder={tt("Mg.")} onChange={e=>setMat(bi,mi,"menge",e.target.value)}/></td>
+                <td><select className="k2-in cell" disabled={!kannMaterial} value={m.status||""} onChange={e=>setMat(bi,mi,"status",e.target.value)}>
                   {[...new Set([m.status||"",...MAT_STATUS])].map(s=><option key={s} value={s}>{s||"— Status —"}</option>)}</select></td>
-                <td><input className="k2-in cell" value={m.standort||""} placeholder={tt("Standort")} onChange={e=>setMat(bi,mi,"standort",e.target.value)}/></td>
-                <td className="c">{!nurLesen&&<button className="edp-del" title={tt("Position löschen")} onClick={()=>delMat(bi,mi)}>×</button>}</td></tr>))}
+                <td><input className="k2-in cell" readOnly={!kannMaterial} value={m.standort||""} placeholder={tt("Standort")} onChange={e=>setMat(bi,mi,"standort",e.target.value)}/></td>
+                <td className="c">{kannMaterial&&<button className="edp-del" title={tt("Position löschen")} onClick={()=>delMat(bi,mi)}>×</button>}</td></tr>))}
               </tbody></table></div>):null;})()}
-          {!nurLesen&&<button className="btn-addp" onClick={()=>addMat(bi,d)}>+ {tt("Material")}</button>}
+          {kannMaterial&&<button className="btn-addp" onClick={()=>addMat(bi,d)}>+ {tt("Material")}</button>}
           <div className="k2-foot">
             <select className="k2-in st-sel" value={D.status} onChange={e=>setDay(bi,d,"status",e.target.value)}>
               {[...new Set([D.status||"",...STATUS])].map(s=><option key={s} value={s}>{s||"— Status —"}</option>)}</select>
