@@ -32,7 +32,10 @@ export function dispoName(email,dispoProfiles,konten){
 // reste restreinte (PlanEdit : seul einsatzleiter/master/chefin éditent ;
 // kraftstoff = colonne « mit Auto » uniquement ; material/lnb éditent depuis
 // LEUR vue dédiée, pas le plan). Voir DISPO_PLAN_SCHREIBT plus bas.
-export const STATS_BASE=["plan","quartal","bilanz","monat"];
+// P6 : « postfach » (Baustellen-Postfach — dossier chantier en LECTURE, §3.3)
+// et « eingang » (réception classée des fichiers, §25) font partie du socle
+// commun à TOUS les profils Dispo (chacun voit SON domaine dans l'Eingang).
+export const STATS_BASE=["plan","quartal","bilanz","monat","postfach","eingang"];
 export const DISPO_ALLOW={
  // P5 : GF (chefin) refondue → atterrit sur le Zahlen-Cockpit (gfcockpit) ;
  // Berichte = rapports remontés par toutes les Abteilungen. La GF peut aussi
@@ -41,8 +44,8 @@ export const DISPO_ALLOW={
  // CORRECTION 3 : « diagnose » (Cockpit System-Health) = EXCLUSIF Administrator
  // (Wortlaut : « Accessible uniquement à l'Administrator »). Absent de chefin
  // & de tous les autres profils → n'apparaît que dans le menu du master.
- master:["cockpit","gfcockpit","berichte","koord","todosall","ziele","ueberwachung","monat","finanzen","plan","quartal","bilanz","fuel","fzliste","fzzuord","fzwartung","fzereignis","fzfahrten","fzkosten","material","ln","wa","unbest","msgs","antr","lohn","lohnmonat","loehne","speicher","diagnose","stamm","dokumente","schulungen","urlaubverw","kosten","psakleidung","medizinisch","notation","santraege","todos","konto","showroom"],
- chefin:["gfcockpit","berichte","cockpit","koord","todosall","ziele","ueberwachung","monat","finanzen","plan","quartal","bilanz","fuel","fzliste","fzzuord","fzwartung","fzereignis","fzfahrten","fzkosten","material","ln","wa","unbest","msgs","antr","lohn","lohnmonat","loehne","speicher","stamm","dokumente","schulungen","urlaubverw","kosten","psakleidung","medizinisch","notation","santraege","todos","konto","showroom"],
+ master:["cockpit","gfcockpit","berichte","koord","todosall","ziele","ueberwachung","monat","finanzen","plan","quartal","bilanz","postfach","fuel","fzliste","fzzuord","fzwartung","fzereignis","fzfahrten","fzkosten","material","ln","wa","unbest","msgs","antr","eingang","lohn","lohnmonat","loehne","speicher","diagnose","stamm","dokumente","schulungen","urlaubverw","kosten","psakleidung","medizinisch","notation","santraege","todos","konto","showroom"],
+ chefin:["gfcockpit","berichte","cockpit","koord","todosall","ziele","ueberwachung","monat","finanzen","plan","quartal","bilanz","postfach","fuel","fzliste","fzzuord","fzwartung","fzereignis","fzfahrten","fzkosten","material","ln","wa","unbest","msgs","antr","eingang","lohn","lohnmonat","loehne","speicher","stamm","dokumente","schulungen","urlaubverw","kosten","psakleidung","medizinisch","notation","santraege","todos","konto","showroom"],
  // Décision 18.07 : le Teamleiter coordonne et überwacht TOUT (objectifs
  // jour/semaine, s'assure que tous les Anfragen sont répondus, tâches
  // bidirectionnelles avec la GF, escalades LN/Bestätigungen, canal Sakras,

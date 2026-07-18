@@ -28,6 +28,7 @@ import { rueckRepository } from "../modules/bestaetigung/repository.js";
 import { KraftstoffBereich, KraftstoffLeitstand, MitAutoRecap, useLeitstand, useLeitstandBadge, seedeDemoKraftstoff, wocheDynamisch, besondereFahrten, schichtTag, FUELREQ_KEY, kraftstoffProBaustelle, baustellenkaesten, pauschalKraftstoff } from "../modules/kraftstoff/index.js";
 import { SakraLnBereich, LnManagementView, seedeDemoLn, seedeDemoLnManagement, seedeDemoSakraKanal, istSakra, tankbelegDateien, lnManagementRepository, TANKBELEG_ZUORDNUNG_QK } from "../modules/ln/index.js";
 import { MaChatSchichten, seedeDemoChat } from "../modules/chat/index.js";
+import { EingangView, BaustellenPostfach, seedeDemoDateien, useEingang } from "../modules/dateien/index.js";
 import { FuhrparkBereich } from "../modules/fuhrpark/index.js";
 import { VerwaltungBereich, seedeDemoVerwaltung } from "../modules/verwaltung/index.js";
 import { TeamleiterBereich, GfCockpit, seedeDemoKoordination } from "../modules/koordination/index.js";
@@ -214,7 +215,7 @@ function demoData(){
     kostenmodell:[{id:"dk1",kat:"PSA/Kleidung",funktion:"",betrag:35,einheit:"monat_ma"},{id:"dk2",kat:"Ausbildung/Fortbildung",funktion:"100 SiPO",betrag:300,einheit:"jahr_ma"}]},
    antraege:[
     {id:"demo1",typ:"urlaub",art:"Urlaub",name:"Teddy Noumsi",status:"genehmigt",erstellt:iso2(heute),von:isoDay(doNext),bis:isoDay(doNext),detail:"Urlaub – Demo"},
-    {id:"demo2",typ:"krank",name:"Mesut Akbas",status:"eingereicht",erstellt:iso2(heute),von:isoDay(heute),bis:isoDay(heute),detail:"Krank "+isoDay(heute)},
+    {id:"demo2",typ:"krank",name:"Mesut Akbas",status:"eingereicht",erstellt:iso2(heute),von:isoDay(heute),bis:isoDay(heute),detail:"Krank "+isoDay(heute),fileId:"au-demo-mesut",fname:"AU_Mesut_Akbas.pdf"},
     {id:"demo3",typ:"tausch",name:"Franck Nami",status:"eingereicht",erstellt:iso2(heute),detail:"Tausch: Familientermin"},
     {id:"demo4",typ:"vorschuss",name:"Bertan Bogazkaya",status:"genehmigt",erstellt:iso2(heute),betrag:300,detail:"Vorschuss"}],
    msgs:[
@@ -469,6 +470,7 @@ export default function App({account,onSignOut}={}){
     seedeDemoSakraKanal(d); // P4 : canal groupe LN-Management ↔ Sakras (Wortlaut §14)
     seedeDemoChat(d); // P6 : chat par Schicht — Daniel : 2 Schicht-Gruppen (Team) + 1 Privatchat (Wortlaut §4)
     seedeDemoAnschlaege(); // P6 : Schwarzes Brett — 2 Anschläge, dont 1 gezielt (Sakras) (Wortlaut §7-P6)
+    seedeDemoDateien(d.weeks); // P6 : Eingang (fichiers classés par domaine) + Baustellen-Postfach (photos du chantier)
     seedeDemoVerwaltung(); // P5 : Dokumente/Scheine (1 expiré→non planbar, 1 J-15), Schulungen, Urlaub, Kosten, PSA & Kleidung, medizinisch
     seedeDemoMaterial(); // Correction 18.07 : inventaire réel du Lager (13 articles, 2 sous seuil → radar)
     seedeDemoKoordination(); // P5 : todos (3 sources), Ziele (atteint/manqué/ouvert), Berichte → Teamleiter & GF
@@ -648,6 +650,7 @@ export default function App({account,onSignOut}={}){
     seedeDemoSakraKanal(d); // P4 : canal groupe LN-Management ↔ Sakras (Wortlaut §14)
     seedeDemoChat(d); // P6 : chat par Schicht — Daniel : 2 Schicht-Gruppen (Team) + 1 Privatchat (Wortlaut §4)
     seedeDemoAnschlaege(); // P6 : Schwarzes Brett — 2 Anschläge, dont 1 gezielt (Sakras) (Wortlaut §7-P6)
+    seedeDemoDateien(d.weeks); // P6 : Eingang (fichiers classés par domaine) + Baustellen-Postfach (photos du chantier)
     seedeDemoVerwaltung(); // P5 : Dokumente/Scheine (1 expiré→non planbar, 1 J-15), Schulungen, Urlaub, Kosten, PSA & Kleidung, medizinisch
     seedeDemoMaterial(); // Correction 18.07 : inventaire réel du Lager (13 articles, 2 sous seuil → radar)
     seedeDemoKoordination(); // P5 : todos (3 sources), Ziele (atteint/manqué/ouvert), Berichte → Teamleiter & GF
@@ -809,8 +812,11 @@ const NAVG=[
  // assigner, objectifs jour/semaine, überwachung de l'avancée, escalades.
  ["KOORDINATION",[["koord","Koordination",I.cockpit],["todosall","Alle Aufgaben",I.inbox],["ziele","Ziele",I.check],["ueberwachung","Überwachung",I.chart]]],
  ["STEUERUNG",[["cockpit","Cockpit",I.cockpit],["monat","Monat & Statistik",I.chart],["finanzen","Kosten & Erlöse",I.euro]]],
- ["PLANUNG",[["plan","Wochenplan",I.plan],["quartal","Wochen-Übersicht",I.grid],["bilanz","Wochenbilanz",I.rows],["fuel","Kraftstoff",I.fuel],["material","Material",I.box],["ln","Leistungsnachweise",I.check],["notation","Notation & Stellungnahme",I.alert]]],
+ ["PLANUNG",[["plan","Wochenplan",I.plan],["quartal","Wochen-Übersicht",I.grid],["bilanz","Wochenbilanz",I.rows],["postfach","Baustellen-Postfach",I.box],["fuel","Kraftstoff",I.fuel],["material","Material",I.box],["ln","Leistungsnachweise",I.check],["notation","Notation & Stellungnahme",I.alert]]],
  ["KOMMUNIKATION",[["wa","WhatsApp",I.send],["unbest","Bestätigungen",I.clock],["msgs","Mitteilungen",I.mail],["antr","Anträge",I.inbox],["santraege","Tausch & Vorschuss",I.calc]]],
+ // P6 (Wortlaut §25) : réception des fichiers classés — chaque profil Dispo voit
+ // les fichiers de SON domaine (klassifikation). Présent pour tous (STATS_BASE).
+ ["DATEIEN",[["eingang","Eingang",I.inbox]]],
  // P5 (Wortlaut 18.07 §2.7) : le coin todo de CHAQUE profil — vue calendrier,
  // 3 sources, auto-recensement, cycle Organisation & messages.
  ["MEINE AUFGABEN",[["todos","Meine Aufgaben",I.inbox]]],
@@ -917,7 +923,10 @@ function Dispo(props){
   // P3 : badge Kraftstoff (anfragen eingereicht + Belege zu prüfen) — seulement
   // pour les rôles qui traitent la file (gestionnaire, Master, Chefin).
   const kfBadge=useLeitstandBadge(allow.includes("fuel")&&["master","chefin","kraftstoff"].includes(drole||""));
-  const badge=(id)=>id==="antr"&&openA>0?openA:id==="msgs"&&unread>0?unread:id==="ln"&&lnOffen>0?lnOffen:id==="unbest"&&ubBadge>0?ubBadge:id==="fuel"&&kfBadge>0?kfBadge:0;
+  // P6 : badge Eingang — fichiers du domaine du profil encore « à traiter »
+  // (neu + in_bearbeitung). Le hook filtre par klassifikation du drole courant.
+  const egBadge=useEingang({drole,lnState:props.lnState,antraege,qualis:props.qualis,lohn:props.lohn,sd:data.stammdaten,weeks:data.weeks}).bilanz.offen;
+  const badge=(id)=>id==="antr"&&openA>0?openA:id==="msgs"&&unread>0?unread:id==="ln"&&lnOffen>0?lnOffen:id==="unbest"&&ubBadge>0?ubBadge:id==="fuel"&&kfBadge>0?kfBadge:id==="eingang"&&egBadge>0?egBadge:0;
   const label=NAVG.flatMap(g=>g[1]).find(n=>n[0]===view)?.[1]||"";
   const go=(v)=>{if(allow.includes(v))setView(v);};
   return(<div className="shell">
@@ -987,6 +996,16 @@ function Dispo(props){
           akteur={DROLE_LABEL[drole]||"LN-Management"}
           klassisch={<LNView {...props} week={week} drole={drole}/>}/>}
         {view==="speicher"&&<SpeicherView {...props}/>}
+        {/* P6 (Wortlaut §25) : Eingang — réception classée des fichiers par domaine.
+            Sources React (lnState/antraege/qualis/lohn) + sidecars KV (fuelreq,
+            tankbelegzuordnung, fotos, statut). Le LN-Management garde EN PLUS son
+            « Speicher » étendu. */}
+        {view==="eingang"&&<EingangView drole={drole} data={data} toast={props.toast}
+          lnState={props.lnState} antraege={antraege} qualis={props.qualis} lohn={props.lohn}/>}
+        {/* P6 : Baustellen-Postfach — dossier complet du chantier (LN, RE, Tankbelege,
+            conso carburant, matériel, photos, Ereignisse, communication) en LECTURE. */}
+        {view==="postfach"&&<BaustellenPostfach data={data} lnState={props.lnState}
+          rechnreg={props.rechnreg} toast={props.toast} drole={drole}/>}
         {/* CORRECTION 3 : Cockpit « System-Health / Diagnose » — nur Administrator
             (garde double : la vue n'est routée que si le rôle a « diagnose »,
             exclusif au master via DISPO_ALLOW). */}
@@ -1254,12 +1273,15 @@ function arbzgMap(week){const out={};if(!week)return out;
       let s=e.tag*1440+vh*60+vm,en=e.tag*1440+bh*60+bm;if(en<=s)en+=1440;return{tag:e.tag,s,en};}).sort((a,b)=>a.s-b.s);
     for(let i=1;i<seg.length;i++){const gap=seg[i].s-seg[i-1].en;if(gap>=0&&gap<660){const k=nm+"|"+seg[i].tag;out[k]=out[k]||[];if(!out[k].includes("<11h Ruhe"))out[k].push("<11h Ruhe");}}});
   return out;}
-function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise,conf,antraege,toast,fin,fuelwk,drole,verf,ist,qualis}){
+function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise,conf,antraege,toast,fin,fuelwk,drole,verf,ist,qualis,lnState,rechnreg}){
   const[newMon,setNewMon]=useState("");
   const[freiOpen,setFreiOpen]=useState({});
   const[search,setSearch]=useState("");
   const[openBi,setOpenBi]=useState(null);
   const[mosaicH,setMosaicH]=useState(300);
+  // P6 : Baustellen-Postfach ouvert depuis le Kasten (modal, LECTURE) — dossier
+  // complet du chantier (LN, RE, Tankbelege, conso, matériel, photos, Ereignisse).
+  const[postfachBi,setPostfachBi]=useState(null);
   // A3 : « Material geplant » n'est émise qu'une fois par Schicht-Tag et par
   // session (dédup — la saisie caractère par caractère ne spamme pas la cloche).
   const matNotifiziert=useRef(new Set());
@@ -1414,6 +1436,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         <input className="k2-name" placeholder={tt("Baustellen-Name …")} value={title} onChange={e=>setTitle(bi,e.target.value)}/>
         {act.length>=2&&<span className="k2-span">{DAYS_S[act[0]]} → {DAYS_S[act[act.length-1]]}</span>}
         <div className="k2-hbtns">
+          <button className="k2-mini" title={tt("Baustellen-Postfach — komplettes Dossier (LN, Rechnung, Tankbelege, Material, Fotos, Ereignisse)")} onClick={()=>setPostfachBi(bi)}>🗂</button>
           {!nurLesen&&<button className="k2-mini" title={tt("Duplizieren")} onClick={()=>dupB(bi)}>{I.copy}</button>}
           {!nurLesen&&<button className="k2-mini danger" title={tt("Löschen")} onClick={()=>delB(bi)}>×</button>}
           <button className="k2-close" onClick={closeDetail}>✕ {tt("Zuklappen")}</button></div></div>
@@ -1577,6 +1600,8 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     <datalist id="k2-matnames">{matCatalog.map(n=><option key={n} value={n}/>)}</datalist>
     {openBi!=null&&<div className="wm-resize no-print" onMouseDown={startResize} onTouchStart={startResize} title={tt("Ziehen, um die Grösse anzupassen")}><span className="wm-resize-grip"/></div>}
     {openBi!=null&&week.blocks[openBi]&&<div className="k2-detail" id="k2-detail">{renderKasten(week.blocks[openBi],openBi)}</div>}
+    {postfachBi!=null&&week.blocks[postfachBi]&&<BaustellenPostfach embedded data={data} lnState={lnState||{}} rechnreg={rechnreg}
+      toast={toast} drole={drole} baustelleKey={`${week.tag}|${postfachBi}`} onClose={()=>setPostfachBi(null)}/>}
     {!week.blocks.length&&<Empty>Noch keine Baustelle — oben „+ Baustelle".</Empty>}
   </div>);
 }
