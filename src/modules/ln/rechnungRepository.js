@@ -15,6 +15,7 @@
 //  Mode DÉMO : backend 'kv' en mémoire — le banc de recette exerce ce code réel.
 // ============================================================
 import { sGet, sSet } from "../../lib/storage.js";
+import { clean } from "../../lib/format.js";
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis } from "./managementRepository.js";
 
@@ -59,18 +60,21 @@ export const rechnungRepository = {
    *  jour tombe dans [von,bis]. Le hook pose rechnr + RE sur chaque Baustelle
    *  (updateWeek) ; ici on écrit l'audit de chaque Zuordnung + UN Verlauf
    *  récapitulatif. Miroir KV du RPC rechnung_zeitraum_zuordnen. */
-  async zeitraumZuordnen({ keys = [], nr, betrag, von, bis, akteur, baustellen = [] }) {
+  async zeitraumZuordnen({ keys = [], nr, betrag, von, bis, akteur, baustellen = [], anr = null }) {
     if (!nr || !keys.length) return { zuordnung: await sGet(RECHNUNG_ZUORDNUNG_KEY, {}) };
     const z = await sGet(RECHNUNG_ZUORDNUNG_KEY, {});
     const neu = { ...(z || {}) };
     const ts = new Date().toISOString();
+    const perAnr = !!clean(anr);
     for (const key of keys) {
       neu[key] = { nr, betrag: betrag == null ? null : betrag, bestaetigt: true,
-        manuell: true, zeitraum: true, von: akteur || "LN-Management", ts };
+        manuell: true, ...(perAnr ? { anr: clean(anr) } : { zeitraum: true }),
+        von: akteur || "LN-Management", ts };
     }
     await sSet(RECHNUNG_ZUORDNUNG_KEY, neu);
-    await logEreignis({ aktion: "rechnung_zeitraum_zugeordnet", akteur, ref: `zeitraum|${nr}`,
-      details: { nr, betrag, von: von || null, bis: bis || null,
+    await logEreignis({ aktion: perAnr ? "rechnung_anr_zugeordnet" : "rechnung_zeitraum_zugeordnet",
+      akteur, ref: perAnr ? `anr|${clean(anr)}|${nr}` : `zeitraum|${nr}`,
+      details: { nr, betrag, ...(perAnr ? { anr: clean(anr) } : {}), von: von || null, bis: bis || null,
         anzahlBaustellen: baustellen.length, baustellen } });
     invalidate();
     return { zuordnung: neu };

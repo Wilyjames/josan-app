@@ -10,6 +10,7 @@ import {
   vorschlagListe, manuellListe, zugeordnetListe, abgelehntListe, offenListe,
   baustellenImZeitraum, ausgangNummern,
   rechnungZeitraum, zeitraumAlsTage,
+  anrDerWoche, baustellenNachAnr,
 } from "../rechnung.js";
 
 // --- Fabrique de semaine ---------------------------------------------------
@@ -212,6 +213,39 @@ describe("Rechnung per Leistungszeitraum — baustellenImZeitraum / ausgangNumme
     ] };
     const nums = ausgangNummern(reg);
     expect(nums.map((r) => r.nr)).toEqual(["26030", "26001"]); // Storno exclu, tri desc
+  });
+});
+
+describe("Zuordnung par A-NUMMER — anrDerWoche / baustellenNachAnr (§139)", () => {
+  const week = mkWeek([
+    mkBlock("Mo-KL", { 0: { a: "A-100" } }),
+    mkBlock("Mi-KL", { 2: { a: "A-100" } }),      // même A-Nummer, autre bloc
+    mkBlock("Fr-Speyer", { 4: { a: "A-200" } }),  // autre A-Nummer
+  ]);
+
+  it("anrDerWoche = A-Nummern distinctes + nb de Baustellen, tri naturel", () => {
+    const l = anrDerWoche(week);
+    expect(l.map((a) => a.anr)).toEqual(["A-100", "A-200"]);
+    expect(l.find((a) => a.anr === "A-100").anzahl).toBe(2);
+    expect(l.find((a) => a.anr === "A-200").anzahl).toBe(1);
+  });
+
+  it("baustellenNachAnr : toutes les Baustellen portant l'A-Nummer (sans Zeitraum)", () => {
+    const cov = baustellenNachAnr(week, "A-100");
+    expect(cov.map((o) => o.title).sort()).toEqual(["Mi-KL", "Mo-KL"]);
+    expect(cov.find((o) => o.title === "Mo-KL").gedeckteTage).toEqual([0]);
+    expect(cov.find((o) => o.title === "Mi-KL").gedeckteTage).toEqual([2]);
+  });
+
+  it("baustellenNachAnr : A-Nummer ∩ Einsatzzeitraum (combinables)", () => {
+    // A-100 mais bornée à [0,1] → seule Mo-KL (Mi hors période)
+    const cov = baustellenNachAnr(week, "A-100", 0, 1);
+    expect(cov.map((o) => o.title)).toEqual(["Mo-KL"]);
+  });
+
+  it("baustellenNachAnr : A-Nummer inconnue → vide", () => {
+    expect(baustellenNachAnr(week, "A-999")).toHaveLength(0);
+    expect(baustellenNachAnr(week, "")).toHaveLength(0);
   });
 });
 

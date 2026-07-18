@@ -80,6 +80,52 @@ describe("zuordnen — Zuordnung HISTORISÉE (miroir du trigger serveur)", () =>
   });
 });
 
+describe("zuordnungPeriode — Zuordnung par période précise (Wortlaut §126)", () => {
+  it("période OUVERTE : ferme la courante, devient le conducteur courant", async () => {
+    const f = await fuhrparkRepository.speichern({ kennzeichen: "GG-JS 20", typ: "auto" });
+    await fuhrparkRepository.zuordnen({ fahrzeugId: f.id, mitarbeiterId: "m1", mitarbeiterName: "M1" });
+    await fuhrparkRepository.zuordnungPeriodeSpeichern({ fahrzeugId: f.id, mitarbeiterId: "m2", mitarbeiterName: "M2", von: "2026-08-01", bis: null });
+    const u = await fuhrparkRepository.uebersicht();
+    expect(u.fahrzeuge[0].mitarbeiterId).toBe("m2");        // nouveau courant
+    expect(u.zuordnungen.filter((z) => !z.bis)).toHaveLength(1);
+    expect(u.zuordnungen.find((z) => !z.bis).mitarbeiterId).toBe("m2");
+  });
+  it("période BORNÉE : ajoutée à l'historique, ne change pas le courant", async () => {
+    const f = await fuhrparkRepository.speichern({ kennzeichen: "GG-JS 21", typ: "auto" });
+    await fuhrparkRepository.zuordnen({ fahrzeugId: f.id, mitarbeiterId: "m1", mitarbeiterName: "M1" });
+    await fuhrparkRepository.zuordnungPeriodeSpeichern({ fahrzeugId: f.id, mitarbeiterId: "m9", mitarbeiterName: "M9", von: "2025-01-01", bis: "2025-06-01" });
+    const u = await fuhrparkRepository.uebersicht();
+    expect(u.fahrzeuge[0].mitarbeiterId).toBe("m1");        // courant intact
+    expect(u.zuordnungen).toHaveLength(2);
+    expect(u.zuordnungen.some((z) => z.mitarbeiterId === "m9" && z.bis)).toBe(true);
+  });
+  it("validation : MA manquant → erreur", async () => {
+    const f = await fuhrparkRepository.speichern({ kennzeichen: "GG-JS 22", typ: "auto" });
+    await expect(fuhrparkRepository.zuordnungPeriodeSpeichern({ fahrzeugId: f.id, von: "2026-08-01" }))
+      .rejects.toThrow(/Mitarbeiter/);
+  });
+  it("bearbeiten : ajouter un bis à la période ouverte libère le conducteur courant", async () => {
+    const f = await fuhrparkRepository.speichern({ kennzeichen: "GG-JS 23", typ: "auto" });
+    await fuhrparkRepository.zuordnen({ fahrzeugId: f.id, mitarbeiterId: "m1", mitarbeiterName: "M1" });
+    let u = await fuhrparkRepository.uebersicht();
+    const offen = u.zuordnungen.find((z) => !z.bis);
+    await fuhrparkRepository.zuordnungPeriodeBearbeiten({ id: offen.id, bis: "2026-09-01" });
+    u = await fuhrparkRepository.uebersicht();
+    expect(u.zuordnungen.find((z) => z.id === offen.id).bis).toBeTruthy();
+    expect(u.fahrzeuge[0].mitarbeiterId).toBe(null);
+  });
+  it("löschen d'une période ouverte libère le conducteur courant", async () => {
+    const f = await fuhrparkRepository.speichern({ kennzeichen: "GG-JS 24", typ: "auto" });
+    await fuhrparkRepository.zuordnen({ fahrzeugId: f.id, mitarbeiterId: "m1", mitarbeiterName: "M1" });
+    let u = await fuhrparkRepository.uebersicht();
+    const offen = u.zuordnungen.find((z) => !z.bis);
+    await fuhrparkRepository.zuordnungPeriodeLoeschen({ id: offen.id });
+    u = await fuhrparkRepository.uebersicht();
+    expect(u.zuordnungen.some((z) => z.id === offen.id)).toBe(false);
+    expect(u.fahrzeuge[0].mitarbeiterId).toBe(null);
+  });
+});
+
 describe("einstellungen — Verbrauch Auto & Bus programmables (Wortlaut 17.07)", () => {
   it("enregistre et relit ; null = Standard", async () => {
     await fuhrparkRepository.einstellungenSpeichern({ verbrauchAuto: 7.9, verbrauchBus: 12.5 });

@@ -12,6 +12,7 @@ import {
   lnBaustellenboxen, boxenArbeitsliste, boxenBilanz, boxKey,
   wochenTage, boxenImZeitraum, kaestenDerWoche, tankbelegeProKasten,
   sakraZiele,
+  anrDerBoxen, boxenNachAnr, kaestenImZeitraum, anrDerKaesten, kaestenNachAnr, tankbelegZiele,
 } from "../management.js";
 import { seedeDemoLnManagement, lnManagementRepository, TANKBELEG_ZUORDNUNG_KEY } from "../managementRepository.js";
 import { rechnungRepository, RECHNUNG_ZUORDNUNG_KEY } from "../rechnungRepository.js";
@@ -272,6 +273,73 @@ describe("Leistungszeitraum multi-Baustelle — wochenTage / boxenImZeitraum / k
   });
 });
 
+// Semaine avec A-Nummern pour les modes « par A-Nummer » (§139).
+function mkAnrWeek(tag = "13.07-19.07.26", monday = new Date(2026, 6, 13)) {
+  const b0 = emptyBlock();
+  b0.titles[0] = "Mo-KL"; b0.titles[1] = "Mo-KL";
+  b0.days[0] = { ...b0.days[0], uhrzeit: "07:00-15:00", kunde: "InfraGo", anr: "A-100" };
+  b0.days[1] = { ...b0.days[1], uhrzeit: "07:00-15:00", kunde: "InfraGo", anr: "A-100" };
+  const b1 = emptyBlock();
+  b1.titles[2] = "Mi-KL";
+  b1.days[2] = { ...b1.days[2], uhrzeit: "07:00-15:00", kunde: "InfraGo", anr: "A-100" };
+  const b2 = emptyBlock();
+  b2.titles[4] = "Fr-Speyer";
+  b2.days[4] = { ...b2.days[4], uhrzeit: "07:00-15:00", kunde: "Fwd", anr: "A-200" };
+  return { tag, monday: monday.toISOString(), blocks: [b0, b1, b2] };
+}
+
+describe("LN par A-Nummer — anrDerBoxen / boxenNachAnr (§139)", () => {
+  const boxen = lnBaustellenboxen(mkAnrWeek(), {}, sd);
+  it("anrDerBoxen = A-Nummern distinctes + nb de boxes", () => {
+    const l = anrDerBoxen(boxen);
+    expect(l.map((a) => a.anr)).toEqual(["A-100", "A-200"]);
+    expect(l.find((a) => a.anr === "A-100").anzahl).toBe(2); // Mo-KL + Mi-KL
+  });
+  it("boxenNachAnr = boxes portant l'A-Nummer, gedeckteTage + vollGedeckt", () => {
+    const cov = boxenNachAnr(boxen, "A-100");
+    expect(cov.map((b) => b.title).sort()).toEqual(["Mi-KL", "Mo-KL"]);
+    expect(cov.find((b) => b.title === "Mo-KL").gedeckteTage).toEqual([0, 1]);
+    expect(cov.find((b) => b.title === "Mo-KL").vollGedeckt).toBe(true);
+  });
+  it("boxenNachAnr ∩ Zeitraum : A-100 borné à [0,0] → Mo-KL partiel", () => {
+    const cov = boxenNachAnr(boxen, "A-100", 0, 0);
+    const mo = cov.find((b) => b.title === "Mo-KL");
+    expect(mo.gedeckteTage).toEqual([0]);
+    expect(mo.vollGedeckt).toBe(false); // Di (1) non couvert
+    expect(cov.some((b) => b.title === "Mi-KL")).toBe(false); // Mi hors [0,0]
+  });
+});
+
+describe("Tankbeleg par Zeitraum & A-Nummer — kaestenImZeitraum / anrDerKaesten / kaestenNachAnr (§131/§139)", () => {
+  const week = mkAnrWeek();
+  it("kaestenImZeitraum(0,2) = Kästen dont un jour tombe dans [0,2]", () => {
+    const k = kaestenImZeitraum(week, 0, 2);
+    expect(k.map((x) => x.title).sort()).toEqual(["Mi-KL", "Mo-KL"]);
+    expect(k.some((x) => x.title === "Fr-Speyer")).toBe(false);
+  });
+  it("anrDerKaesten = A-Nummern distinctes des Kästen", () => {
+    expect(anrDerKaesten(week).map((a) => a.anr)).toEqual(["A-100", "A-200"]);
+  });
+  it("kaestenNachAnr = Kästen portant l'A-Nummer (∩ Zeitraum en option)", () => {
+    expect(kaestenNachAnr(week, "A-100").map((x) => x.title).sort()).toEqual(["Mi-KL", "Mo-KL"]);
+    expect(kaestenNachAnr(week, "A-100", 2, 4).map((x) => x.title)).toEqual(["Mi-KL"]);
+  });
+});
+
+describe("tankbelegZiele — normalisation legacy 1 Kasten ↔ multi-cibles", () => {
+  it("rec legacy { baustelleKey } → une seule cible", () => {
+    expect(tankbelegZiele({ baustelleKey: "k1", baustelle: "KL" })).toEqual([{ baustelleKey: "k1", baustelle: "KL" }]);
+  });
+  it("rec multi { ziele:[…] } → toutes les cibles valides", () => {
+    const z = { ziele: [{ baustelleKey: "k1", baustelle: "A" }, { baustelle: "B" }, { baustelleKey: "k2", baustelle: "C" }] };
+    expect(tankbelegZiele(z)).toEqual([{ baustelleKey: "k1", baustelle: "A" }, { baustelleKey: "k2", baustelle: "C" }]);
+  });
+  it("rec vide/absent → aucune cible", () => {
+    expect(tankbelegZiele(null)).toEqual([]);
+    expect(tankbelegZiele({})).toEqual([]);
+  });
+});
+
 describe("tankbelegDateien + Zuordnung au Baustellenkasten (§94)", () => {
   const fuelreq = {
     belege: [
@@ -302,6 +370,36 @@ describe("tankbelegDateien + Zuordnung au Baustellenkasten (§94)", () => {
     expect(groups).toHaveLength(1);
     expect(groups[0].belege).toHaveLength(2); // 2 Tankbelege sur le même chantier
   });
+
+  it("Tankbeleg multi-cibles (Zeitraum/A-Nr) : ziele multiples → apparaît sous chaque Kasten (§131/§139)", () => {
+    const z = { b1: { modus: "zeitraum", note: "Sammel",
+      ziele: [{ baustelleKey: `${TAG}|0`, baustelle: "Kaiserslautern Hbf" }, { baustelleKey: `${TAG}|1`, baustelle: "Homburg" }] } };
+    const dl = tankbelegDateien(fuelreq, sd, z);
+    const t1 = dl.find((d) => d.belegId === "b1");
+    expect(t1.zugeordnet).toBe(true);
+    expect(t1.ziele).toHaveLength(2);
+    expect(t1.modus).toBe("zeitraum");
+    expect(t1.baustelle).toBe("Kaiserslautern Hbf"); // 1re cible (compat)
+    const groups = tankbelegeProKasten(dl);
+    expect(groups.map((g) => g.baustelle).sort()).toEqual(["Homburg", "Kaiserslautern Hbf"]);
+    expect(groups.every((g) => g.belege.length === 1)).toBe(true); // même beleg sous 2 Kästen
+  });
+});
+
+describe("lnManagementRepository.tankbelegMehrfachZuordnen — Tankbeleg → mehrere Kästen (§131/§139)", () => {
+  it("écrit un rec multi-cibles (ziele) + modus/anr ; normalisé à la lecture", async () => {
+    setDemo(true);
+    await lnManagementRepository.tankbelegMehrfachZuordnen({
+      belegId: "bz", modus: "anr", anr: "A-100", note: "Sammel A-100",
+      ziele: [{ baustelleKey: `${TAG}|0`, baustelle: "Mo-KL" }, { baustelleKey: `${TAG}|1`, baustelle: "Mi-KL" }],
+      zrVon: "2026-07-13", zrBis: "2026-07-15", akteur: "LN-Management",
+    });
+    const z = await sGet(TANKBELEG_ZUORDNUNG_KEY, {});
+    expect(z.bz.modus).toBe("anr");
+    expect(z.bz.anr).toBe("A-100");
+    expect(z.bz.ziele).toHaveLength(2);
+    expect(tankbelegZiele(z.bz)).toHaveLength(2);
+  });
 });
 
 describe("lnManagementRepository.tankbelegZuordnen — Tankbeleg → Kasten (+ note)", () => {
@@ -328,6 +426,18 @@ describe("rechnungRepository.zeitraumZuordnen — Nr à toutes les Baustellen du
     expect(z[`${TAG}|0`].zeitraum).toBe(true);
     expect(z[`${TAG}|2`].nr).toBe("26030");
     expect(z[`${TAG}|2`].manuell).toBe(true);
+  });
+
+  it("mode A-Nummer : audit avec anr (pas zeitraum:true) par Baustelle (§139)", async () => {
+    setDemo(true);
+    const keys = [`${TAG}|0`, `${TAG}|1`];
+    await rechnungRepository.zeitraumZuordnen({ keys, nr: "26031", betrag: 4200, anr: "A-100",
+      baustellen: ["Mo-KL", "Mi-KL"], akteur: "LN-Management" });
+    const z = await sGet(RECHNUNG_ZUORDNUNG_KEY, {});
+    expect(z[`${TAG}|0`].nr).toBe("26031");
+    expect(z[`${TAG}|0`].anr).toBe("A-100");
+    expect(z[`${TAG}|0`].zeitraum).toBeUndefined();  // pas un rec Zeitraum
+    expect(z[`${TAG}|1`].anr).toBe("A-100");
   });
 });
 

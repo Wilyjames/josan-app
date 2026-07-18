@@ -217,14 +217,16 @@ export const lnManagementRepository = {
    *  updateWeek) ; ici on persiste EN UNE PASSE les box recs des boxes
    *  entièrement couvertes (confirmation manuelle) + le Verlauf. Miroir KV du
    *  RPC ln_zeitraum_zuordnen. */
-  async zeitraumAlleZuordnen({ tag, von, bis, boxRecs = [], baustellen = [], anzahlTage = 0, akteur }) {
+  async zeitraumAlleZuordnen({ tag, von, bis, boxRecs = [], baustellen = [], anzahlTage = 0, akteur, anr = null }) {
     const ln = await sGet(LN_KEY, {});
     const neu = { ...ln };
     for (const { key, rec } of boxRecs) neu[key] = rec;
     await sSet(LN_KEY, neu);
-    await logEreignis({ aktion: "ln_zeitraum_alle", akteur, ref: `${tag}|zeitraum`,
-      details: { von: von || null, bis: bis || null, anzahlBaustellen: baustellen.length,
-        baustellen, anzahlTage } });
+    const perAnr = !!(anr && String(anr).trim());
+    await logEreignis({ aktion: perAnr ? "ln_anr_zugeordnet" : "ln_zeitraum_alle", akteur,
+      ref: perAnr ? `${tag}|anr|${anr}` : `${tag}|zeitraum`,
+      details: { von: von || null, bis: bis || null, ...(perAnr ? { anr } : {}),
+        anzahlBaustellen: baustellen.length, baustellen, anzahlTage } });
     return { ln: neu };
   },
 
@@ -317,6 +319,28 @@ export const lnManagementRepository = {
     await sSet(TANKBELEG_ZUORDNUNG_KEY, neu);
     await logEreignis({ aktion: "tankbeleg_zugeordnet", akteur, ref: belegId,
       details: { baustelle, note, art: "tankbeleg" } });
+    try { queryClient.invalidateQueries({ queryKey: TANKBELEG_ZUORDNUNG_QK }); } catch { /* hors React */ }
+    return { zuordnung: neu, rec };
+  },
+
+  /** Tankbeleg → PLUSIEURS Baustellenkästen d'un coup (Wortlaut §131 : par
+   *  Leistungszeitraum ; §139 : par A-Nummer + Einsatzzeitraum). Écrit un rec
+   *  multi-cibles `{ ziele:[{baustelleKey,baustelle}], note, modus, anr,
+   *  zr_von, zr_bis }` (normalisé à la lecture par tankbelegZiele). Miroir KV. */
+  async tankbelegMehrfachZuordnen({ belegId, ziele = [], note, modus, anr = null, zrVon = null, zrBis = null, akteur }) {
+    if (!belegId || !ziele.length) return { zuordnung: await sGet(TANKBELEG_ZUORDNUNG_KEY, {}) };
+    const z = await sGet(TANKBELEG_ZUORDNUNG_KEY, {});
+    const rec = {
+      ziele: ziele.map((x) => ({ baustelleKey: x.baustelleKey, baustelle: x.baustelle || "" })),
+      note: note || "", modus: modus === "anr" ? "anr" : "zeitraum", anr: anr || null,
+      zr_von: zrVon || null, zr_bis: zrBis || null,
+      von: akteur || "LN-Management", ts: new Date().toISOString(),
+    };
+    const neu = { ...(z || {}), [belegId]: rec };
+    await sSet(TANKBELEG_ZUORDNUNG_KEY, neu);
+    await logEreignis({ aktion: modus === "anr" ? "tankbeleg_anr_zugeordnet" : "tankbeleg_zeitraum_zugeordnet",
+      akteur, ref: belegId, details: { anzahl: ziele.length, baustellen: ziele.map((x) => x.baustelle),
+        anr: anr || null, von: zrVon || null, bis: zrBis || null, art: "tankbeleg" } });
     try { queryClient.invalidateQueries({ queryKey: TANKBELEG_ZUORDNUNG_QK }); } catch { /* hors React */ }
     return { zuordnung: neu, rec };
   },

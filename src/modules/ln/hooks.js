@@ -21,10 +21,11 @@ import { lnEintraege, lnBilanz, istSakra } from "./logic.js";
 import {
   lnManagementListe, arbeitsliste, pruefliste, mgmtBilanz, sakraQualitaet,
   tankbelegDateien, grundLabel, sakraZiele,
-  lnBaustellenboxen, boxenArbeitsliste, boxenBilanz, boxenImZeitraum,
+  lnBaustellenboxen, boxenArbeitsliste, boxenBilanz, boxenImZeitraum, boxenNachAnr,
+  kaestenImZeitraum, kaestenNachAnr,
 } from "./management.js";
 import { lnManagementRepository, logEreignis, TANKBELEG_ZUORDNUNG_QK } from "./managementRepository.js";
-import { rechnungAbgleich, baustellenImZeitraum, baustellenDerWoche } from "./rechnung.js";
+import { rechnungAbgleich, baustellenImZeitraum, baustellenNachAnr } from "./rechnung.js";
 import { rechnungRepository, RECHNUNG_QK } from "./rechnungRepository.js";
 import { kanalNachrichten, kanalBilanz, sakraKanalMitglieder, istKanalRolle } from "./kanal.js";
 import { kanalRepository, KANAL_QK } from "./kanalRepository.js";
@@ -276,9 +277,16 @@ export function useLnManagement(data, week, wi, opts = {}) {
     // jour zählend tombe dans [vonD,bisD]). Coche le haken LN sur les jours
     // couverts de chaque box et persiste les box recs des boxes entièrement
     // couvertes (confirmation). Miroir KV du RPC ln_zeitraum_zuordnen.
-    const zeitraumAufAlleAnwenden = async (vonD, bisD) => {
-      const covered = boxenImZeitraum(boxen, vonD, bisD);
-      if (!covered.length) { toast && toast(tt("Keine Baustelle in diesem Zeitraum"), "warn"); return 0; }
+    const zeitraumAufAlleAnwenden = async (vonD, bisD, anr = null) => {
+      // Wortlaut §86 (Zeitraum → toutes les Baustellen) + §139 (par A-Nummer +
+      // Einsatzzeitraum). Sans A-Nummer : toutes les boxes du Zeitraum. Avec
+      // A-Nummer : seules les boxes portant cette A-Nummer (∩ Zeitraum).
+      const A = anr && String(anr).trim() ? String(anr).trim() : null;
+      const covered = A ? boxenNachAnr(boxen, A, vonD, bisD) : boxenImZeitraum(boxen, vonD, bisD);
+      if (!covered.length) {
+        toast && toast(A ? tt("Keine Baustelle mit dieser A-Nummer im Zeitraum") : tt("Keine Baustelle in diesem Zeitraum"), "warn");
+        return 0;
+      }
       const { updateWeek: uw, wi: w } = ref.current;
       if (uw) uw(w, (ww) => {
         covered.forEach((box) => {
@@ -296,17 +304,22 @@ export function useLnManagement(data, week, wi, opts = {}) {
         key: box.key,
         rec: { typ: "manuell", bestaetigt: true, von, bis, vonD: box.vonD, bisD: box.bisD,
           tage: box.gedeckteTage, akteur: ref.current.akteur, ts: new Date().toISOString(),
-          baustelle: box.title, zeitraumAlle: true },
+          baustelle: box.title, zeitraumAlle: !A, ...(A ? { anr: A } : {}) },
       }));
       const r = await lnManagementRepository.zeitraumAlleZuordnen({
         tag: week.tag, von, bis, boxRecs, baustellen: covered.map((b) => b.title),
         anzahlTage: covered.reduce((n, b) => n + b.gedeckteTage.length, 0), akteur: ref.current.akteur,
+        anr: A,
       });
       sync(r.ln);
       verlaufQ.refetch();
-      toast && toast(`${tt("Leistungszeitraum auf")} ${covered.length} ${tt("Baustellen angewendet")} ✓`);
+      toast && toast(A
+        ? `${tt("LN per A-Nummer")} ${A} → ${covered.length} ${tt("Baustellen")} ✓`
+        : `${tt("Leistungszeitraum auf")} ${covered.length} ${tt("Baustellen angewendet")} ✓`);
       return covered.length;
     };
+    // Alias explicite pour le mode « par A-Nummer » (Wortlaut §139).
+    const lnAnrAnwenden = async (anr, vonD, bisD) => zeitraumAufAlleAnwenden(vonD, bisD, anr);
 
     // Réassignation d'une Baustellenbox à une AUTRE box (LN juste mais mal
     // zugeordnet). Décoche l'ancienne, coche la nouvelle, déplace le box rec.
@@ -415,6 +428,43 @@ export function useLnManagement(data, week, wi, opts = {}) {
       verlaufQ.refetch();
       toast && toast(tt("Tankbeleg-Zuordnung aufgehoben"));
     };
+    // --- Tankbeleg par LEISTUNGSZEITRAUM (Wortlaut §131) : le Tankbeleg couvre
+    // TOUS les Baustellenkästen dont un jour tombe dans [vonD,bisD]. ---
+    const tankbelegZeitraumZuordnen = async (b, vonD, bisD, note) => {
+      if (vonD == null || bisD == null) { toast && toast(tt("Bitte einen Zeitraum wählen"), "warn"); return 0; }
+      const ziele = kaestenImZeitraum(week, vonD, bisD);
+      if (!ziele.length) { toast && toast(tt("Keine Baustelle in diesem Zeitraum"), "warn"); return 0; }
+      const iso = (dd) => (dd instanceof Date ? dd.toISOString().slice(0, 10) : dd || null);
+      await lnManagementRepository.tankbelegMehrfachZuordnen({
+        belegId: b.belegId, ziele: ziele.map((k) => ({ baustelleKey: k.key, baustelle: k.title })),
+        note, modus: "zeitraum",
+        zrVon: iso(dayDate(week.monday, Math.min(vonD, bisD))), zrBis: iso(dayDate(week.monday, Math.max(vonD, bisD))),
+        akteur: ref.current.akteur,
+      });
+      tbZuordnungQ.refetch();
+      verlaufQ.refetch();
+      toast && toast(`${tt("Tankbeleg per Zeitraum →")} ${ziele.length} ${tt("Baustellen")} ✓`);
+      return ziele.length;
+    };
+    // --- Tankbeleg par A-NUMMER (Wortlaut §139), éventuellement ∩ Einsatzzeitraum. ---
+    const tankbelegAnrZuordnen = async (b, anr, vonD = null, bisD = null, note) => {
+      if (!anr || !String(anr).trim()) { toast && toast(tt("Bitte eine A-Nummer wählen"), "warn"); return 0; }
+      const ziele = kaestenNachAnr(week, anr, vonD, bisD);
+      if (!ziele.length) { toast && toast(tt("Keine Baustelle mit dieser A-Nummer"), "warn"); return 0; }
+      const iso = (dd) => (dd instanceof Date ? dd.toISOString().slice(0, 10) : dd || null);
+      const hatZr = vonD != null && bisD != null;
+      await lnManagementRepository.tankbelegMehrfachZuordnen({
+        belegId: b.belegId, ziele: ziele.map((k) => ({ baustelleKey: k.key, baustelle: k.title })),
+        note, modus: "anr", anr: String(anr).trim(),
+        zrVon: hatZr ? iso(dayDate(week.monday, Math.min(vonD, bisD))) : null,
+        zrBis: hatZr ? iso(dayDate(week.monday, Math.max(vonD, bisD))) : null,
+        akteur: ref.current.akteur,
+      });
+      tbZuordnungQ.refetch();
+      verlaufQ.refetch();
+      toast && toast(`${tt("Tankbeleg · A-Nr.")} ${String(anr).trim()} → ${ziele.length} ${tt("Baustellen")} ✓`);
+      return ziele.length;
+    };
 
     // ============ Rapprochement Rechnung ============
     // Confirmer le Vorschlag 1:1 : pose rechnr + RE sur la Baustelle, note l'audit.
@@ -489,35 +539,38 @@ export function useLnManagement(data, week, wi, opts = {}) {
       toast && toast(`${tt("Rechnung")} ${nr} → ${ziele.length} ${tt("Baustellen (Zeitraum) ✓")}`);
       return ziele.length;
     };
-    // Contrôle UNIQUE de Zuordnung (Wortlaut §116 : « il doit pouvoir choisir un
-    // rechnung et choisir le baustelle et choisir le Leistungszeitraum ») : le
-    // LN-Manager choisit ENSEMBLE (a) la Rechnung (Nr. aus dem Ausgang), (b) EINE
-    // Baustelle et (c) le Leistungszeitraum von→bis. Pose rechnr sur cette
-    // Baustelle et RE nur auf den Tagen im Zeitraum (jours zählend ∈ [von,bis]).
-    const rechnungEinzelZuordnen = async (bi, nr, betrag, vonD, bisD) => {
+    // Rechnung par A-NUMMER (Wortlaut §139 : « chaque zuordnung rechnung … doit
+    // egalement se faire selon le Anummer du baustelle et selon le
+    // einsatzzeitraum »). La Nr (reprise de l'Ausgangstabelle) est posée sur
+    // TOUTES les Baustellen portant l'A-Nummer, éventuellement bornée à un
+    // Einsatzzeitraum [vonD,bisD] (combinable). Pose rechnr + RE sur les jours
+    // couverts de chaque Baustelle. vonD/bisD null = A-Nummer seule (toute la semaine).
+    const rechnungAnrZuordnen = async (nr, betrag, anr, vonD = null, bisD = null) => {
       if (!nr) { toast && toast(tt("Bitte eine Rechnung aus dem Ausgang wählen"), "warn"); return 0; }
-      if (bi == null) { toast && toast(tt("Bitte eine Baustelle wählen"), "warn"); return 0; }
-      const o = baustellenDerWoche(week).find((x) => x.bi === bi);
-      if (!o) { toast && toast(tt("Bitte eine Baustelle wählen"), "warn"); return 0; }
-      const lo = Math.min(vonD, bisD), hi = Math.max(vonD, bisD);
-      const tageImZr = (o.tage || []).filter((d) => d >= lo && d <= hi);
-      if (!tageImZr.length) { toast && toast(tt("Diese Baustelle liegt nicht im gewählten Zeitraum"), "warn"); return 0; }
+      if (!anr || !String(anr).trim()) { toast && toast(tt("Bitte eine A-Nummer wählen"), "warn"); return 0; }
+      const ziele = baustellenNachAnr(week, anr, vonD, bisD);
+      if (!ziele.length) { toast && toast(tt("Keine Baustelle mit dieser A-Nummer"), "warn"); return 0; }
       const { updateWeek: uw, wi: w } = ref.current;
       if (uw) uw(w, (ww) => {
-        const b = ww.blocks[o.bi];
-        if (!b) return;
-        b.rechnr = nr;
-        tageImZr.forEach((d) => { if (b.days[d]) b.days[d].re = "X"; });
+        ziele.forEach((o) => {
+          const b = ww.blocks[o.bi];
+          if (!b) return;
+          b.rechnr = nr;
+          (o.gedeckteTage || []).forEach((d) => { if (b.days[d]) b.days[d].re = "X"; });
+        });
       });
       const iso = (dd) => (dd instanceof Date ? dd.toISOString().slice(0, 10) : dd || null);
-      await rechnungRepository.bestaetigen({
-        key: o.key, nr, betrag, akteur: ref.current.akteur, baustelle: o.title, manuell: true,
-        zrVon: iso(dayDate(week.monday, lo)), zrBis: iso(dayDate(week.monday, hi)),
+      const hatZr = vonD != null && bisD != null;
+      await rechnungRepository.zeitraumZuordnen({
+        keys: ziele.map((o) => o.key), nr, betrag, anr: String(anr).trim(),
+        von: hatZr ? iso(dayDate(week.monday, Math.min(vonD, bisD))) : null,
+        bis: hatZr ? iso(dayDate(week.monday, Math.max(vonD, bisD))) : null,
+        baustellen: ziele.map((o) => o.title), akteur: ref.current.akteur,
       });
       zuordnungQ.refetch();
       verlaufQ.refetch();
-      toast && toast(`${tt("Rechnung")} ${nr} → ${o.title} ✓`);
-      return 1;
+      toast && toast(`${tt("Rechnung")} ${nr} · A-Nr. ${String(anr).trim()} → ${ziele.length} ${tt("Baustellen")} ✓`);
+      return ziele.length;
     };
 
     return {
@@ -530,11 +583,11 @@ export function useLnManagement(data, week, wi, opts = {}) {
       boxArbeit: boxenArbeitsliste(boxen),
       boxBilanz: boxenBilanz(boxen),
       boxAkzeptieren, boxManuellZuordnen,
-      // Leistungszeitraum multi-Baustelle + réassignation + upload direct (source c).
-      zeitraumAufAlleAnwenden, boxNeuZuordnen, lnSelbstHochladen,
+      // Leistungszeitraum multi-Baustelle + par A-Nummer + réassignation + upload (source c).
+      zeitraumAufAlleAnwenden, lnAnrAnwenden, boxNeuZuordnen, lnSelbstHochladen,
       qualitaet,
       tankbelege,
-      tankbelegZuordnen, tankbelegAufheben,
+      tankbelegZuordnen, tankbelegAufheben, tankbelegZeitraumZuordnen, tankbelegAnrZuordnen,
       verlauf: verlaufQ.data || [],
       laedt: verlaufQ.isLoading,
       akzeptieren, ablehnen, neuZuordnen, alsErhalten, reSetzen,
@@ -542,7 +595,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       // Rechnung
       rechnung: abgleich,
       rechnungBestaetigen, rechnungManuellZuordnen, rechnungAufheben, rechnungZeitraumZuordnen,
-      rechnungEinzelZuordnen,
+      rechnungAnrZuordnen,
       rechnungVorschlagAblehnen, rechnungVorschlagWiederherstellen,
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps

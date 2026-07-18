@@ -11,6 +11,8 @@ import {
   EREIGNIS_TYPEN, ereignisTypLabel, ereignisFehler, ereignisseAngereichert, ereignisseKosten,
   KFZ_KOSTEN_ART, kfzKostenArtLabel, kfzKostenFehler, kfzKostenSumme, kfzKostenNachArt, kfzKostenAngereichert,
   fahrtenJeFahrzeug,
+  mitarbeiterFuerFahrzeugAm, fahrzeugFuerMitarbeiterAm,
+  zuordnungMitPeriode, zuordnungPeriodeFehler, periodeBearbeiten, periodeLoeschen,
 } from "../logic.js";
 
 const NOW = new Date("2026-07-17T10:00:00");
@@ -146,6 +148,83 @@ describe("zuordnungenAktualisiert — Zuordnung HISTORISÉE (miroir du trigger)"
       { id: "d", fahrzeugId: "f9", mitarbeiterId: "mx", von: "2026-05-01", bis: null },
     ];
     expect(historieVon(zu, "f1").map((z) => z.id)).toEqual(["b", "a", "c"]);
+  });
+});
+
+// ============================================================
+//  Corrections 2 — Zuordnung par PÉRIODE PRÉCISE (Wortlaut §126)
+// ============================================================
+describe("Zuordnung par période précise — lookup date-exact + saisie/édition", () => {
+  const zu = [
+    { id: "a", fahrzeugId: "f1", mitarbeiterId: "m0", mitarbeiterName: "M0", von: "2026-01-01", bis: "2026-03-01" },
+    { id: "b", fahrzeugId: "f1", mitarbeiterId: "m1", mitarbeiterName: "M1", von: "2026-03-01", bis: null },
+    { id: "c", fahrzeugId: "f2", mitarbeiterId: "m2", mitarbeiterName: "M2", von: "2026-02-01", bis: null },
+  ];
+  it("mitarbeiterFuerFahrzeugAm : bonne période selon la date (bascule au jour de von)", () => {
+    expect(mitarbeiterFuerFahrzeugAm(zu, "f1", "2026-02-15").mitarbeiterId).toBe("m0");
+    expect(mitarbeiterFuerFahrzeugAm(zu, "f1", "2026-06-01").mitarbeiterId).toBe("m1");
+    // jour de bascule : la période la plus récemment ouverte gagne
+    expect(mitarbeiterFuerFahrzeugAm(zu, "f1", "2026-03-01").mitarbeiterId).toBe("m1");
+    expect(mitarbeiterFuerFahrzeugAm(zu, "f1", "2025-12-01")).toBe(null); // avant toute période
+  });
+  it("fahrzeugFuerMitarbeiterAm : véhicule du MA à une date donnée", () => {
+    expect(fahrzeugFuerMitarbeiterAm(zu, "m1", "2026-06-01")).toBe("f1");
+    expect(fahrzeugFuerMitarbeiterAm(zu, "m0", "2026-02-15")).toBe("f1");
+    expect(fahrzeugFuerMitarbeiterAm(zu, "m0", "2026-06-01")).toBe(null); // sa période est close
+    expect(fahrzeugFuerMitarbeiterAm(zu, "m2", "2026-06-01")).toBe("f2");
+  });
+  it("zuordnungPeriodeFehler : MA + von obligatoires, von ≤ bis", () => {
+    expect(zuordnungPeriodeFehler({ von: "2026-07-01" })).toBe("Mitarbeiter wählen");
+    expect(zuordnungPeriodeFehler({ mitarbeiterId: "m1" })).toBe("Von-Datum ist Pflicht");
+    expect(zuordnungPeriodeFehler({ mitarbeiterId: "m1", von: "2026-07-10", bis: "2026-07-01" })).toMatch(/Bis muss/);
+    expect(zuordnungPeriodeFehler({ mitarbeiterId: "m1", von: "2026-07-01", bis: "2026-07-10" })).toBe(null);
+    expect(zuordnungPeriodeFehler({ mitarbeiterId: "m1", von: "2026-07-01" })).toBe(null);
+  });
+  it("zuordnungMitPeriode : période OUVERTE clôt la période courante à von", () => {
+    const neu = zuordnungMitPeriode(zu, { id: "d", fahrzeugId: "f1", mitarbeiterId: "m3", mitarbeiterName: "M3", von: "2026-08-01", bis: null });
+    expect(neu.find((z) => z.id === "b").bis).toBe("2026-08-01"); // ancienne période fermée
+    expect(neu.find((z) => z.id === "d")).toMatchObject({ mitarbeiterId: "m3", von: "2026-08-01", bis: null });
+  });
+  it("zuordnungMitPeriode : période BORNÉE = ajout historique, ne ferme pas l'ouverte", () => {
+    const neu = zuordnungMitPeriode(zu, { id: "e", fahrzeugId: "f1", mitarbeiterId: "m9", von: "2025-06-01", bis: "2025-12-01" });
+    expect(neu.find((z) => z.id === "b").bis).toBe(null); // période courante intacte
+    expect(neu.find((z) => z.id === "e")).toMatchObject({ von: "2025-06-01", bis: "2025-12-01" });
+  });
+  it("periodeBearbeiten / periodeLoeschen", () => {
+    const edit = periodeBearbeiten(zu, "a", { bis: "2026-04-01" });
+    expect(edit.find((z) => z.id === "a").bis).toBe("2026-04-01");
+    const del = periodeLoeschen(zu, "a");
+    expect(del.some((z) => z.id === "a")).toBe(false);
+    expect(del).toHaveLength(2);
+  });
+});
+
+describe("fahrtenJeFahrzeug — affectation date-exacte via zuordnungen (Wortlaut §126)", () => {
+  const fahrzeuge = [
+    { id: "fz-a", kennzeichen: "A 1", typ: "auto", mitarbeiterId: "m1", status: "verfuegbar" },
+    { id: "fz-b", kennzeichen: "B 1", typ: "auto", mitarbeiterId: null, status: "verfuegbar" },
+  ];
+  const mitarbeiter = [{ id: "m1", name: "Daniel Hebinger" }];
+  // Daniel conduisait fz-b jusqu'au 10.07, puis fz-a à partir du 11.07.
+  const zuordnungen = [
+    { id: "z1", fahrzeugId: "fz-b", mitarbeiterId: "m1", von: "2026-06-01", bis: "2026-07-10" },
+    { id: "z2", fahrzeugId: "fz-a", mitarbeiterId: "m1", von: "2026-07-11", bis: null },
+  ];
+  it("une Fahrt plan rejoint le véhicule VALIDE À LA DATE, pas le courant", () => {
+    const einsaetze = [
+      { id: "s1", name: "Daniel Hebinger", auto: true, baustelle: "Alt", datumIso: "2026-07-05" }, // → fz-b
+      { id: "s2", name: "Daniel Hebinger", auto: true, baustelle: "Neu", datumIso: "2026-07-15" }, // → fz-a
+    ];
+    const r = fahrtenJeFahrzeug({ fahrzeuge, mitarbeiter, einsaetze, anfragen: [], zuordnungen, periode: "monat", ankerIso: "2026-07-15T00:00:00Z" });
+    const a = r.find((x) => x.fahrzeug.id === "fz-a");
+    const b = r.find((x) => x.fahrzeug.id === "fz-b");
+    expect(b.fahrten.map((f) => f.nach)).toEqual(["Alt"]);   // 05.07 → fz-b
+    expect(a.fahrten.map((f) => f.nach)).toEqual(["Neu"]);   // 15.07 → fz-a
+  });
+  it("sans zuordnungen → repli sur l'affectation courante (rétrocompat)", () => {
+    const einsaetze = [{ id: "s1", name: "Daniel Hebinger", auto: true, baustelle: "X", datumIso: "2026-07-05" }];
+    const r = fahrtenJeFahrzeug({ fahrzeuge, mitarbeiter, einsaetze, anfragen: [], periode: "monat", ankerIso: "2026-07-15T00:00:00Z" });
+    expect(r.find((x) => x.fahrzeug.id === "fz-a").fahrten).toHaveLength(1); // fz-a = courant de m1
   });
 });
 

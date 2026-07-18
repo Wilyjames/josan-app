@@ -207,6 +207,51 @@ export function baustellenImZeitraum(week, vonD, bisD) {
     .filter((o) => o.gedeckteTage.length > 0);
 }
 
+// ------------------------------------------------------------
+//  Zuordnung par A-NUMMER (Wortlaut §139 : « chaque zuordnung rechnung ou Ln ou
+//  tankbeleg doivent egalement se faire selon le Anummer du baustelle et selon le
+//  einsatzzeitraum »). L'A-Nummer est la clé universelle du chantier : attribuer
+//  une Rechnung à une A-Nummer (+ éventuellement bornée à un Einsatzzeitraum)
+//  pose la Nr sur TOUS les Baustellen/Schichten portant cette A-Nummer. Mode
+//  combinable avec le Zeitraum (A-Nummer seule, ou A-Nummer ∩ [von,bis]).
+// ------------------------------------------------------------
+/** A-Nummern distinctes de la semaine (zählenden) + nb de Baustellen porteuses.
+ *  Domaine du sélecteur « par A-Nummer ». Tri naturel (A-100 avant A-1001). */
+export function anrDerWoche(week) {
+  const map = new Map(); // A-Nr -> Set(bi)
+  baustellenDerWoche(week).forEach((o) =>
+    (o.anrs || []).forEach((a) => {
+      if (!a) return;
+      if (!map.has(a)) map.set(a, new Set());
+      map.get(a).add(o.bi);
+    }));
+  return [...map.entries()]
+    .map(([anr, set]) => ({ anr, anzahl: set.size }))
+    .sort((a, b) => a.anr.localeCompare(b.anr, undefined, { numeric: true }));
+}
+
+/** Baustellen portant l'A-Nummer donnée, optionnellement bornées à un
+ *  Einsatzzeitraum [vonD,bisD] (indices de jour). gedeckteTage = jours zählenden
+ *  de la Baustelle portant cette A-Nummer (∩ période le cas échéant). Base du
+ *  mode « par A-Nummer (+ Zeitraum) » pour la Rechnung. */
+export function baustellenNachAnr(week, anr, vonD = null, bisD = null) {
+  const A = clean(anr);
+  if (!A || !week || !week.blocks) return [];
+  const hatZr = vonD != null && bisD != null;
+  const lo = hatZr ? Math.min(vonD, bisD) : 0;
+  const hi = hatZr ? Math.max(vonD, bisD) : 6;
+  return baustellenDerWoche(week)
+    .map((o) => {
+      const b = week.blocks[o.bi] || {};
+      const gedeckteTage = (o.tage || []).filter((d) => {
+        if (d < lo || d > hi) return false;
+        return clean(((b.days && b.days[d]) || {}).anr) === A;
+      });
+      return { ...o, gedeckteTage };
+    })
+    .filter((o) => o.gedeckteTage.length > 0);
+}
+
 /** Lignes sélectionnables de l'Ausgangstabelle (registre Rechnungsausgang) — la
  *  Rechnungs-Nr est TOUJOURS reprise d'ici, jamais saisie à la main (Wortlaut
  *  §90). Storno exclus. Triées Nr décroissante (les plus récentes d'abord). */
@@ -294,6 +339,8 @@ export const offenListe     = (eintraege) => (eintraege || []).filter((e) => e.k
 export const RECHNUNG_VERLAUF = {
   rechnung_zugeordnet:          { label: "Rechnung bestätigt", ic: "€", farbe: "green" },
   rechnung_manuell_zugeordnet:  { label: "Rechnung manuell zugeordnet", ic: "€", farbe: "blue" },
+  rechnung_zeitraum_zugeordnet: { label: "Rechnung per Leistungszeitraum zugeordnet", ic: "€", farbe: "green" },
+  rechnung_anr_zugeordnet:      { label: "Rechnung per A-Nummer zugeordnet", ic: "€", farbe: "green" },
   rechnung_zuordnung_aufgehoben:{ label: "Rechnungs-Zuordnung aufgehoben", ic: "€", farbe: "amber" },
   rechnung_vorschlag_abgelehnt: { label: "Rechnungs-Vorschlag abgelehnt", ic: "€", farbe: "slate" },
   rechnung_vorschlag_wiederhergestellt: { label: "Rechnungs-Vorschlag wiederhergestellt", ic: "€", farbe: "blue" },

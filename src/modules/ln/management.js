@@ -24,7 +24,7 @@
 // ============================================================
 import { weekEinsaetze } from "../../lib/woche.js";
 import { statusWirkung, isSakraFn, maByName } from "../../lib/lohn.js";
-import { isX } from "../../lib/format.js";
+import { isX, clean } from "../../lib/format.js";
 import { dayDate } from "../../lib/dates.js";
 import { lnKey, mapStatus } from "./logic.js";
 
@@ -358,6 +358,52 @@ export function boxenImZeitraum(boxen, vonD, bisD) {
 }
 
 // ------------------------------------------------------------
+//  Zuordnung LN par A-NUMMER (Wortlaut §139 : « chaque zuordnung rechnung ou Ln
+//  ou tankbeleg doivent egalement se faire selon le Anummer du baustelle et selon
+//  le einsatzzeitraum »). L'A-Nummer est la clé universelle du chantier :
+//  attribuer un LN par A-Nummer (+ éventuellement bornée à un Zeitraum) pose le
+//  haken LN sur TOUTES les Baustellenboxen portant cette A-Nummer.
+// ------------------------------------------------------------
+/** A-Nummern distinctes des boxes zählenden + nb de boxes porteuses. Domaine du
+ *  sélecteur « par A-Nummer » (LN). Tri naturel. */
+export function anrDerBoxen(boxen) {
+  const map = new Map(); // A-Nr -> Set(box.key)
+  (boxen || []).filter((b) => b.zaehlt).forEach((box) =>
+    (box.tage || []).forEach((t) => {
+      const a = clean(t.anr);
+      if (!a) return;
+      if (!map.has(a)) map.set(a, new Set());
+      map.get(a).add(box.key);
+    }));
+  return [...map.entries()]
+    .map(([anr, set]) => ({ anr, anzahl: set.size }))
+    .sort((a, b) => a.anr.localeCompare(b.anr, undefined, { numeric: true }));
+}
+
+/** Baustellenboxen portant l'A-Nummer donnée, optionnellement bornées à un
+ *  Zeitraum [vonD,bisD]. gedeckteTage = jours zählenden de la box portant cette
+ *  A-Nummer (∩ période). vollGedeckt = tous ses jours zählenden y sont. Base du
+ *  mode « LN par A-Nummer (+ Zeitraum) ». */
+export function boxenNachAnr(boxen, anr, vonD = null, bisD = null) {
+  const A = clean(anr);
+  if (!A) return [];
+  const hatZr = vonD != null && bisD != null;
+  const lo = hatZr ? Math.min(vonD, bisD) : 0;
+  const hi = hatZr ? Math.max(vonD, bisD) : 6;
+  return (boxen || [])
+    .filter((box) => box.zaehlt)
+    .map((box) => {
+      const gedeckteTage = (box.zaehlendTage || []).filter((d) => {
+        if (d < lo || d > hi) return false;
+        const t = (box.tage || []).find((x) => x.d === d);
+        return t && clean(t.anr) === A;
+      });
+      return { ...box, gedeckteTage, vollGedeckt: gedeckteTage.length === (box.zaehlendTage || []).length };
+    })
+    .filter((box) => box.gedeckteTage.length > 0);
+}
+
+// ------------------------------------------------------------
 //  Baustellenkästen de la semaine — TOUS les blocs avec du contenu (zählend ou
 //  non). Sert de cible d'attribution pour les Tankbelege (Wortlaut : « le
 //  tankbeleg doit aussi etre attribuer a un baustelleksten »).
@@ -367,18 +413,81 @@ export function kaestenDerWoche(week) {
   const out = [];
   week.blocks.forEach((b, bi) => {
     const tage = [];
+    const anrs = new Set();
     for (let d = 0; d < 7; d++) {
       const D = (b.days && b.days[d]) || {};
       if (D.uhrzeit || D.kunde || D.anr) tage.push(d);
+      if (D.anr) anrs.add(clean(D.anr));
     }
     if (!tage.length) return;
     out.push({
       key: `${week.tag}|${bi}`, bi,
       title: (b.titles && b.titles.find(Boolean)) || "Baustelle " + (bi + 1),
-      tage, von: dayDate(week.monday, tage[0]), bis: dayDate(week.monday, tage[tage.length - 1]),
+      tage, anrs: [...anrs],
+      von: dayDate(week.monday, tage[0]), bis: dayDate(week.monday, tage[tage.length - 1]),
     });
   });
   return out;
+}
+
+// ------------------------------------------------------------
+//  Zuordnung TANKBELEG par LEISTUNGSZEITRAUM et par A-NUMMER (Wortlaut §131 :
+//  « on doit pouvoir zuordnen un tank beleg a un baustellekasten ds un
+//  leistungszeitraum donné » ; §139 : la Zuordnung se fait aussi selon l'A-Nummer
+//  + l'Einsatzzeitraum). Un Tankbeleg peut ainsi couvrir PLUSIEURS
+//  Baustellenkästen d'un coup (par période, ou par A-Nummer ∩ période).
+// ------------------------------------------------------------
+/** Baustellenkästen dont un jour tombe dans [vonD,bisD] (indices de jour) —
+ *  chaque Kasten porte `gedeckteTage`. Cible du mode « Tankbeleg per Zeitraum ». */
+export function kaestenImZeitraum(week, vonD, bisD) {
+  const lo = Math.min(vonD, bisD), hi = Math.max(vonD, bisD);
+  return kaestenDerWoche(week)
+    .map((k) => ({ ...k, gedeckteTage: (k.tage || []).filter((d) => d >= lo && d <= hi) }))
+    .filter((k) => k.gedeckteTage.length > 0);
+}
+
+/** A-Nummern distinctes des Kästen de la semaine + nb de Kästen porteurs. */
+export function anrDerKaesten(week) {
+  const map = new Map();
+  kaestenDerWoche(week).forEach((k) => (k.anrs || []).forEach((a) => {
+    if (!a) return;
+    if (!map.has(a)) map.set(a, new Set());
+    map.get(a).add(k.key);
+  }));
+  return [...map.entries()]
+    .map(([anr, set]) => ({ anr, anzahl: set.size }))
+    .sort((a, b) => a.anr.localeCompare(b.anr, undefined, { numeric: true }));
+}
+
+/** Baustellenkästen portant l'A-Nummer donnée (optionnellement bornés à un
+ *  Zeitraum [vonD,bisD]). gedeckteTage = jours du Kasten portant cette A-Nummer
+ *  (∩ période). Cible du mode « Tankbeleg per A-Nummer (+ Zeitraum) ». */
+export function kaestenNachAnr(week, anr, vonD = null, bisD = null) {
+  const A = clean(anr);
+  if (!A || !week || !week.blocks) return [];
+  const hatZr = vonD != null && bisD != null;
+  const lo = hatZr ? Math.min(vonD, bisD) : 0;
+  const hi = hatZr ? Math.max(vonD, bisD) : 6;
+  return kaestenDerWoche(week)
+    .map((k) => {
+      const b = week.blocks[k.bi] || {};
+      const gedeckteTage = (k.tage || []).filter((d) => {
+        if (d < lo || d > hi) return false;
+        return clean(((b.days && b.days[d]) || {}).anr) === A;
+      });
+      return { ...k, gedeckteTage };
+    })
+    .filter((k) => k.gedeckteTage.length > 0);
+}
+
+/** Normalise un rec de Zuordnung Tankbeleg (legacy 1 Kasten OU multi-Kästen) en
+ *  une liste de cibles [{ baustelleKey, baustelle }]. Rétrocompatible : un
+ *  ancien rec `{ baustelleKey, baustelle }` → une seule cible. */
+export function tankbelegZiele(z) {
+  if (!z) return [];
+  if (Array.isArray(z.ziele)) return z.ziele.filter((x) => x && x.baustelleKey);
+  if (z.baustelleKey) return [{ baustelleKey: z.baustelleKey, baustelle: z.baustelle || "" }];
+  return [];
 }
 
 /** Compteurs par box pour le bandeau (parallèle à mgmtBilanz, mais par box). */
@@ -460,33 +569,43 @@ export function tankbelegDateien(fuelreq, sd = null, zuordnung = {}) {
       const tx = txById.get(b.transaktionId) || null;
       const anf = tx ? anfById.get(tx.anfrageId) || null : null;
       const m = anf && sd && anf.maId ? (sd.mitarbeiter || []).find((x) => x.id === anf.maId) : null;
-      const z = Z[b.id] || null; // Zuordnung à un Baustellenkasten (+ note)
+      const z = Z[b.id] || null; // Zuordnung à un/des Baustellenkasten (+ note)
+      const ziele = tankbelegZiele(z); // 1 (manuell) OU plusieurs (Zeitraum/A-Nr)
+      const first = ziele[0] || null;
       return {
         belegId: b.id, dateiId: b.dateiId,
         maName: (m && m.name) || (anf && anf.name) || (anf && anf.maId) || "—",
         belegBetrag: b.belegBetrag, betragGesendet: b.betragGesendet,
         status: b.status || "eingereicht", createdAt: b.createdAt || "",
         fahrt: (anf && (anf.zielAdresse || anf.besonderheitGrund)) || "",
-        // Attribution à un Baustellenkasten (Wortlaut §94 : plusieurs Tankbelege
-        // → un même Kasten, avec une note explicative).
-        baustelleKey: z ? z.baustelleKey || null : null,
-        baustelle: z ? z.baustelle || "" : "",
+        // Attribution à un/des Baustellenkasten (Wortlaut §94 : plusieurs Tankbelege
+        // → un même Kasten, avec note ; §131/§139 : un Tankbeleg peut couvrir
+        // plusieurs Kästen par Leistungszeitraum ou par A-Nummer).
+        ziele,
+        baustelleKey: first ? first.baustelleKey : null,
+        baustelle: first ? first.baustelle : "",
         note: z ? z.note || "" : "",
-        zugeordnet: !!(z && z.baustelleKey),
+        modus: z ? (z.modus || (first ? "manuell" : "")) : "",
+        zrVon: z ? z.zr_von || null : null, zrBis: z ? z.zr_bis || null : null,
+        anr: z ? z.anr || null : null,
+        zugeordnet: ziele.length > 0,
       };
     })
     .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
 }
 
 /** Regroupe les Tankbelege attribués par Baustellenkasten (plusieurs par Kasten
- *  → Wortlaut). Renvoie [{ key, baustelle, belege:[...] }] triés. */
+ *  → Wortlaut §94 ; un Tankbeleg multi-cibles apparaît sous chaque Kasten). */
 export function tankbelegeProKasten(dateien) {
   const map = new Map();
   for (const d of dateien || []) {
-    if (!d.baustelleKey) continue;
-    const g = map.get(d.baustelleKey) || { key: d.baustelleKey, baustelle: d.baustelle, belege: [] };
-    g.belege.push(d);
-    map.set(d.baustelleKey, g);
+    for (const ziel of d.ziele || []) {
+      if (!ziel.baustelleKey) continue;
+      const g = map.get(ziel.baustelleKey) ||
+        { key: ziel.baustelleKey, baustelle: ziel.baustelle || d.baustelle || "", belege: [] };
+      g.belege.push(d);
+      map.set(ziel.baustelleKey, g);
+    }
   }
   return [...map.values()].sort((a, b) => String(a.baustelle).localeCompare(String(b.baustelle)));
 }
@@ -509,6 +628,10 @@ export const VERLAUF_LABEL = {
   rechnung_zugeordnet:          { label: "Rechnung bestätigt", ic: "€", farbe: "green" },
   rechnung_manuell_zugeordnet:  { label: "Rechnung manuell zugeordnet", ic: "€", farbe: "blue" },
   rechnung_zeitraum_zugeordnet: { label: "Rechnung per Leistungszeitraum zugeordnet", ic: "€", farbe: "green" },
+  rechnung_anr_zugeordnet:      { label: "Rechnung per A-Nummer zugeordnet", ic: "€", farbe: "green" },
+  ln_anr_zugeordnet:            { label: "LN per A-Nummer zugeordnet", ic: "🗓", farbe: "green" },
+  tankbeleg_zeitraum_zugeordnet:{ label: "Tankbeleg per Leistungszeitraum zugeordnet", ic: "⛽", farbe: "blue" },
+  tankbeleg_anr_zugeordnet:     { label: "Tankbeleg per A-Nummer zugeordnet", ic: "⛽", farbe: "blue" },
   rechnung_zuordnung_aufgehoben:{ label: "Rechnungs-Zuordnung aufgehoben", ic: "€", farbe: "amber" },
   rechnung_vorschlag_abgelehnt: { label: "Rechnungs-Vorschlag abgelehnt", ic: "€", farbe: "slate" },
   rechnung_vorschlag_wiederhergestellt: { label: "Rechnungs-Vorschlag wiederhergestellt", ic: "€", farbe: "blue" },

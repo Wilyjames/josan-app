@@ -12,7 +12,8 @@ import { C } from "../../../styles.js";
 import { clean } from "../../../lib/format.js";
 import { DAYS_S, dateLabel } from "../../../lib/dates.js";
 import { manuellGrundLabel, vorschlagListe, manuellListe, zugeordnetListe, abgelehntListe, offenListe,
-  ausgangNummern, baustellenImZeitraum, rechnungZeitraum, zeitraumAlsTage } from "../rechnung.js";
+  ausgangNummern, baustellenImZeitraum, rechnungZeitraum, zeitraumAlsTage,
+  anrDerWoche, baustellenNachAnr } from "../rechnung.js";
 import { wochenTage } from "../management.js";
 
 function Sec({ n, t, sub, children }) {
@@ -32,25 +33,25 @@ const eur = (v) => (v == null || v === "") ? "—" : (Math.round(+v) + " €");
 
 export default function RechnungAbgleich({ mgmt, rechnreg, week, toast }) {
   const { rechnung, rechnungBestaetigen, rechnungManuellZuordnen, rechnungAufheben, rechnungZeitraumZuordnen,
-    rechnungEinzelZuordnen, rechnungVorschlagAblehnen, rechnungVorschlagWiederherstellen } = mgmt;
+    rechnungAnrZuordnen, rechnungVorschlagAblehnen, rechnungVorschlagWiederherstellen } = mgmt;
   const { eintraege, bilanz } = rechnung || { eintraege: [], bilanz: {} };
   const [pickFor, setPickFor] = useState(null); // key ciblée pour la sélection manuelle
   const [pickNr, setPickNr] = useState("");
-  // Rechnung per Leistungszeitraum (§88) : Nr aus Ausgang + von/bis über die Woche.
-  // Section IMMER sichtbar (nicht mehr eingeklappt) : Nr direkt aus dem Ausgang,
-  // Von/Bis = Einsatzzeitraum der Rechnung (vorbelegt) oder manuell.
+  // Rechnung-Zuordnung — Nr TOUJOURS reprise de l'Ausgangstabelle (§90).
   const [zrNr, setZrNr] = useState(() => {
     const a = ausgangNummern(rechnreg);
     return a[0] ? clean(a[0].nr) : "";
   });
   const [zrVon, setZrVon] = useState(null);
   const [zrBis, setZrBis] = useState(null);
-  // Contrôle unique (Wortlaut §116) : le Manager choisit ENSEMBLE Rechnung +
-  // Baustelle + Leistungszeitraum. Deux modes partagent la même Nr. + Von/Bis :
-  //   'einzel' → une seule Baustelle (choisie au sélecteur) ;
-  //   'alle'   → toutes les Baustellen dont un jour tombe dans le Zeitraum (§88).
-  const [zrModus, setZrModus] = useState("einzel");
-  const [zrBst, setZrBst] = useState(null); // bi de la Baustelle ciblée (mode einzel)
+  // TROIS modes de Zuordnung distincts (Wortlaut §133 + §139) :
+  //   'manuell'  → Rechnung + EINE Baustelle, SANS Leistungszeitraum (1:1 direct) ;
+  //   'anr'      → Rechnung + A-Nummer (clé universelle), éventuellement ∩ Zeitraum ;
+  //   'zeitraum' → Rechnung + Leistungszeitraum → toutes les Baustellen de la période.
+  const [zrModus, setZrModus] = useState("manuell");
+  const [zrBst, setZrBst] = useState(null);   // bi de la Baustelle ciblée (mode manuell)
+  const [zrAnr, setZrAnr] = useState("");     // A-Nummer choisie (mode anr)
+  const [zrAnrImZeitraum, setZrAnrImZeitraum] = useState(false); // borner l'A-Nummer au Zeitraum ?
 
   const alleRows = ((rechnreg && rechnreg.rows) || []);
   const vorschlaege = vorschlagListe(eintraege);
@@ -60,17 +61,15 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast }) {
   const offen = offenListe(eintraege);
   const wTage = week ? wochenTage(week) : [];
   const ausgang = ausgangNummern(rechnreg);
+  const anrListe = week ? anrDerWoche(week) : [];
 
   // Einsatzzeitraum der gewählten Rechnung (aus der Ausgangstabelle gelesen).
   const zrRow = alleRows.find((r) => clean(r.nr) === clean(zrNr)) || null;
   const zrInfo = rechnungZeitraum(zrRow); // { hat, von, bis }
-  // Fällt der Leistungszeitraum der Rechnung in die angezeigte Woche? Nur dann
-  // sind Von/Bis wirklich vorbelegt; sonst muss der Manager die Woche wechseln.
   const zrMapped = zrInfo.hat ? zeitraumAlsTage(week, zrInfo.von, zrInfo.bis) : null;
 
-  // PRÉ-REMPLISSAGE : dès qu'une Rechnung est choisie, si elle porte un
-  // Leistungszeitraum → Von/Bis vorbelegt (auf die Woche gemappt) ; sonst →
-  // Vorgabe = ganze Woche, der Manager wählt manuell.
+  // PRÉ-REMPLISSAGE Von/Bis (utilisé par les modes 'zeitraum' et 'anr ∩ Zeitraum') :
+  // si la Rechnung porte un Leistungszeitraum → vorbelegt ; sinon ganze Woche.
   useEffect(() => {
     const row = alleRows.find((r) => clean(r.nr) === clean(zrNr));
     const zr = rechnungZeitraum(row);
@@ -84,23 +83,24 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast }) {
   }, [zrNr, week]);
 
   const covered = (zrVon != null && zrBis != null) ? baustellenImZeitraum(week, zrVon, zrBis) : [];
-
-  // Baustellen der Woche für den Baustellen-Selektor (Modus 'einzel'). Reihenfolge
-  // wie im Kasten (nach bi). Jede eintraege-Zeile trägt bi/title/tage/rechnr/klasse.
-  const alleBaustellen = eintraege.slice().sort((a, b) => a.bi - b.bi);
-  const zrBstEintrag = alleBaustellen.find((e) => e.bi === zrBst) || null;
-  // Deckt die gewählte Baustelle Tage im gewählten Leistungszeitraum ab? (sonst
-  // wäre die Zuordnung leer → Button gesperrt + Hinweis).
-  const einzelTage = (zrBstEintrag && zrVon != null && zrBis != null)
-    ? (zrBstEintrag.tage || []).filter((d) => d >= Math.min(zrVon, zrBis) && d <= Math.max(zrVon, zrBis))
+  // Betroffene Baustellen im Modus 'anr' (A-Nummer, éventuellement ∩ Zeitraum).
+  const anrCovered = zrAnr
+    ? baustellenNachAnr(week, zrAnr, zrAnrImZeitraum ? zrVon : null, zrAnrImZeitraum ? zrBis : null)
     : [];
 
-  // Vorgabe der Baustelle (Modus 'einzel') : erste Baustelle der Woche, sobald
-  // vorhanden und noch nichts gewählt.
+  // Baustellen der Woche für den Baustellen-Selektor (Modus 'manuell').
+  const alleBaustellen = eintraege.slice().sort((a, b) => a.bi - b.bi);
+  const zrBstEintrag = alleBaustellen.find((e) => e.bi === zrBst) || null;
+
+  // Vorgaben : erste Baustelle / erste A-Nummer, sobald vorhanden.
   useEffect(() => {
     if (zrBst == null && alleBaustellen.length) setZrBst(alleBaustellen[0].bi);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [alleBaustellen.length]);
+  useEffect(() => {
+    if (!zrAnr && anrListe.length) setZrAnr(anrListe[0].anr);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [anrListe.length]);
 
   const startPick = (e) => {
     setPickFor(e.key);
@@ -119,13 +119,21 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast }) {
     const row = alleRows.find((r) => clean(r.nr) === clean(zrNr));
     await rechnungZeitraumZuordnen(clean(zrNr), row ? row.eingNetto : null, zrVon, zrBis);
   };
-  // Contrôle unique (Wortlaut §116) : Rechnung + EINE Baustelle + Leistungszeitraum.
-  const sendEinzel = async () => {
+  // Mode MANUEL (Wortlaut §133) : Rechnung + EINE Baustelle, SANS Leistungszeitraum.
+  // Pose Nr. + RE-Haken sur tous les jours zählenden de la Baustelle (1:1 direct).
+  const sendManuell = async () => {
     if (!zrNr) return toast && toast(tt("Bitte eine Rechnung aus dem Ausgang wählen"), "warn");
-    if (zrBst == null) return toast && toast(tt("Bitte eine Baustelle wählen"), "warn");
-    if (zrVon == null || zrBis == null) return toast && toast(tt("Bitte einen Zeitraum wählen"), "warn");
+    if (!zrBstEintrag) return toast && toast(tt("Bitte eine Baustelle wählen"), "warn");
     const row = alleRows.find((r) => clean(r.nr) === clean(zrNr));
-    await rechnungEinzelZuordnen(zrBst, clean(zrNr), row ? row.eingNetto : null, zrVon, zrBis);
+    await rechnungManuellZuordnen(zrBstEintrag, clean(zrNr), row ? row.eingNetto : null);
+  };
+  // Mode A-NUMMER (Wortlaut §139) : Rechnung + A-Nummer, éventuellement ∩ Zeitraum.
+  const sendAnr = async () => {
+    if (!zrNr) return toast && toast(tt("Bitte eine Rechnung aus dem Ausgang wählen"), "warn");
+    if (!zrAnr) return toast && toast(tt("Bitte eine A-Nummer wählen"), "warn");
+    const row = alleRows.find((r) => clean(r.nr) === clean(zrNr));
+    await rechnungAnrZuordnen(clean(zrNr), row ? row.eingNetto : null, zrAnr,
+      zrAnrImZeitraum ? zrVon : null, zrAnrImZeitraum ? zrBis : null);
   };
 
   // Sélecteur : d'abord les candidats de la Baustelle, puis tout le registre.
@@ -146,15 +154,15 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast }) {
 
   return (
     <div className="ln-mgmt">
-      {/* ---------- Contrôle UNIQUE de Zuordnung (Wortlaut §116) — TOUT EN HAUT ----
-          « il doit pouvoir choisir un rechnung et choisir le baustelle et choisir
-          le Leistungszeitraum ». Le Manager choisit ENSEMBLE : (1) la Rechnung
-          (Nr. immer aus der Ausgangstabelle, nie von Hand), (2) den Leistungszeitraum
-          (Von/Bis, vorbelegt wenn die Rechnung einen trägt) et (3) das Ziel —
-          entweder EINE Baustelle (Selektor) oder ALLE Baustellen im Zeitraum (§88).
-          Steht bewusst VOR den KPI, damit es beim Öffnen sofort sichtbar ist. */}
-      <Sec n="🎯" t="RECHNUNG ZUORDNEN — RECHNUNG · BAUSTELLE · LEISTUNGSZEITRAUM"
-        sub="Ein einziges Steuerpanel: Rechnung (aus der Ausgangstabelle), Leistungszeitraum (Von/Bis) und Ziel gemeinsam wählen — eine Baustelle oder alle Baustellen im Zeitraum. Trägt die Rechnung einen Leistungszeitraum, sind Von/Bis vorbelegt. Zuordnen setzt Nr. + RE-Haken.">
+      {/* ---------- Contrôle de Zuordnung — TROIS modes distincts (Wortlaut
+          §133 + §139) — TOUT EN HAUT ----
+          (1) la Rechnung est TOUJOURS reprise de l'Ausgangstabelle (§90) ;
+          (2) le Manager choisit le MODE : MANUEL (une Baustelle, SANS
+          Leistungszeitraum §133), par A-NUMMER (clé universelle du chantier,
+          éventuellement ∩ Einsatzzeitraum §139), ou par LEISTUNGSZEITRAUM
+          (toutes les Baustellen de la période §88). */}
+      <Sec n="🎯" t="RECHNUNG ZUORDNEN — MANUELL · A-NUMMER · LEISTUNGSZEITRAUM"
+        sub="Rechnung immer aus der Ausgangstabelle. Drei Modi: MANUELL = eine Baustelle, OHNE Leistungszeitraum (direkt 1:1) · A-NUMMER = alle Baustellen mit dieser Auftragsnummer (optional nur im Zeitraum) · LEISTUNGSZEITRAUM = alle Baustellen der Periode. Zuordnen setzt Nr. + RE-Haken.">
         <div className="ln-panel" style={{ borderColor: C.prim }}>
           {/* (1) Rechnung — immer aus dem Ausgang */}
           <div className="ln-panel-t">① {tt("Rechnung aus dem Ausgang")}</div>
@@ -170,72 +178,104 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast }) {
               </select>
             : <div className="hint">{tt("Kein Rechnungsausgang geladen — Tab „Daten“ → Register hochladen.")}</div>}
 
-          {/* (2) Leistungszeitraum — vorbelegt (in dieser Woche), außerhalb der
-              Woche, oder gar keiner → manuell */}
-          {zrNr && (zrInfo.hat
-            ? (zrMapped
-                ? <div className="fns" style={{ color: C.green, margin: "6px 0" }}>
-                    🗓 {tt("Einsatzzeitraum lt. Rechnung")}: <b>{dateLabel(zrInfo.von)} – {dateLabel(zrInfo.bis)}</b> · {tt("Von/Bis vorbelegt")}
-                  </div>
-                : <div className="fns" style={{ color: C.amber, margin: "6px 0" }}>
-                    🗓 {tt("Einsatzzeitraum lt. Rechnung")}: <b>{dateLabel(zrInfo.von)} – {dateLabel(zrInfo.bis)}</b> · {tt("liegt außerhalb dieser Woche — Woche wechseln oder manuell wählen")}
-                  </div>)
-            : <div className="fns" style={{ color: C.amber, margin: "6px 0" }}>
-                ⚠ {tt("Kein Zeitraum in der Rechnung — bitte manuell wählen")}
-              </div>)}
-
-          <div className="ln-panel-t" style={{ marginTop: 4 }}>② {tt("Leistungszeitraum")}</div>
-          <div className="rowbtns">
-            <label className="fns">{tt("Von")} <select className="inp" value={zrVon ?? ""} onChange={(ev) => setZrVon(+ev.target.value)}>
-              {wTage.map((t) => <option key={t.d} value={t.d}>{tt(DAYS_S[t.d])} {t.dd ? dateLabel(t.dd) : ""}</option>)}
-            </select></label>
-            <label className="fns">{tt("Bis")} <select className="inp" value={zrBis ?? ""} onChange={(ev) => setZrBis(+ev.target.value)}>
-              {wTage.map((t) => <option key={t.d} value={t.d}>{tt(DAYS_S[t.d])} {t.dd ? dateLabel(t.dd) : ""}</option>)}
-            </select></label>
-          </div>
-
-          {/* (3) Ziel : eine Baustelle ODER alle im Zeitraum (Modus-Umschalter) */}
-          <div className="ln-panel-t" style={{ marginTop: 6 }}>③ {tt("Ziel")}</div>
+          {/* (2) Modus wählen */}
+          <div className="ln-panel-t" style={{ marginTop: 8 }}>② {tt("Zuordnungs-Modus")}</div>
           <div className="rowbtns no-print" style={{ marginBottom: 6 }}>
-            <button className={"btn-mini" + (zrModus === "einzel" ? " green" : "")} onClick={() => setZrModus("einzel")}>
-              🏗 {tt("Eine Baustelle")}</button>
-            <button className={"btn-mini" + (zrModus === "alle" ? " green" : "")} onClick={() => setZrModus("alle")}>
-              🗂 {tt("Alle Baustellen im Zeitraum")}</button>
+            <button className={"btn-mini" + (zrModus === "manuell" ? " green" : "")} onClick={() => setZrModus("manuell")}>
+              🏗 {tt("Manuell (eine Baustelle)")}</button>
+            <button className={"btn-mini" + (zrModus === "anr" ? " green" : "")} onClick={() => setZrModus("anr")}>
+              🔑 {tt("Nach A-Nummer")}</button>
+            <button className={"btn-mini" + (zrModus === "zeitraum" ? " green" : "")} onClick={() => setZrModus("zeitraum")}>
+              🗓 {tt("Leistungszeitraum")}</button>
           </div>
 
-          {zrModus === "einzel"
-            ? <>
-                <select className="inp" value={zrBst ?? ""} onChange={(ev) => setZrBst(ev.target.value === "" ? null : +ev.target.value)}>
-                  <option value="">{tt("— Baustelle wählen —")}</option>
-                  {alleBaustellen.map((e) => (
-                    <option key={e.key} value={e.bi}>
-                      {`🏗 ${e.title}${e.rechnr ? ` · Nr. ${e.rechnr}` : ""} · ${e.tage.length} ${tt("Tage")}`}
-                    </option>))}
+          {/* MODE MANUEL — Baustelle, OHNE Leistungszeitraum (§133) */}
+          {zrModus === "manuell" && <>
+            <div className="fns" style={{ margin: "2px 0 6px", color: C.slate }}>
+              {tt("Direkte 1:1-Zuordnung — kein Leistungszeitraum.")}
+            </div>
+            <select className="inp" value={zrBst ?? ""} onChange={(ev) => setZrBst(ev.target.value === "" ? null : +ev.target.value)}>
+              <option value="">{tt("— Baustelle wählen —")}</option>
+              {alleBaustellen.map((e) => (
+                <option key={e.key} value={e.bi}>
+                  {`🏗 ${e.title}${e.rechnr ? ` · Nr. ${e.rechnr}` : ""} · ${e.tage.length} ${tt("Tage")}`}
+                </option>))}
+            </select>
+            <div className="rowbtns no-print" style={{ marginTop: 6 }}>
+              <button className="btn-mini green" disabled={!zrNr || zrBst == null} onClick={sendManuell}>
+                ✓ {tt("Rechnung dieser Baustelle zuordnen")}</button>
+            </div>
+          </>}
+
+          {/* MODE A-NUMMER — clé universelle, éventuellement ∩ Zeitraum (§139) */}
+          {zrModus === "anr" && <>
+            <div className="fns" style={{ margin: "2px 0 6px", color: C.slate }}>
+              {tt("Die A-Nummer ist der universelle Schlüssel des Chantiers — alle Baustellen mit dieser Auftragsnummer erhalten die Rechnung.")}
+            </div>
+            {anrListe.length
+              ? <select className="inp" value={zrAnr} onChange={(ev) => setZrAnr(ev.target.value)}>
+                  <option value="">{tt("— A-Nummer wählen —")}</option>
+                  {anrListe.map((a) => <option key={a.anr} value={a.anr}>
+                    {`🔑 ${a.anr} · ${a.anzahl} ${tt("Baustellen")}`}</option>)}
                 </select>
-                <div className="fns" style={{ margin: "6px 0" }}>
-                  {zrBstEintrag
-                    ? (einzelTage.length
-                        ? <span style={{ color: C.green }}>✓ {zrBstEintrag.title} · {einzelTage.length} {tt("Tage im Zeitraum")}</span>
-                        : <span style={{ color: C.amber }}>⚠ {tt("Diese Baustelle liegt nicht im gewählten Zeitraum")}</span>)
-                    : <span>{tt("Bitte eine Baustelle wählen")}</span>}
-                </div>
-                <div className="rowbtns no-print">
-                  <button className="btn-mini green" disabled={!zrNr || zrBst == null || !einzelTage.length} onClick={sendEinzel}>
-                    ✓ {tt("Rechnung dieser Baustelle zuordnen")}</button>
-                </div>
-              </>
-            : <>
-                <div className="fns" style={{ margin: "2px 0 4px" }}>{tt("Betroffene Baustellen")} ({covered.length}):</div>
-                <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
-                  {covered.length
-                    ? covered.map((c) => <span key={c.key} className="wchip blue">🏗 {c.title} · {c.gedeckteTage.length} {tt("Tage")}</span>)
-                    : <span className="fns">{tt("Keine Baustelle in diesem Zeitraum")}</span>}
-                </div>
-                <div className="rowbtns no-print" style={{ marginTop: 6 }}>
-                  <button className="btn-mini green" disabled={!zrNr || !covered.length} onClick={sendZeitraum}>
-                    ✓ {tt("Nr. allen zuordnen")} ({covered.length})</button>
-                </div>
-              </>}
+              : <div className="hint">{tt("Keine A-Nummer in dieser Woche.")}</div>}
+            <label className="fns" style={{ display: "block", margin: "6px 0" }}>
+              <input type="checkbox" checked={zrAnrImZeitraum} onChange={(ev) => setZrAnrImZeitraum(ev.target.checked)} />
+              {" "}{tt("Nur im Einsatzzeitraum")}
+            </label>
+            {zrAnrImZeitraum &&
+              <div className="rowbtns">
+                <label className="fns">{tt("Von")} <select className="inp" value={zrVon ?? ""} onChange={(ev) => setZrVon(+ev.target.value)}>
+                  {wTage.map((t) => <option key={t.d} value={t.d}>{tt(DAYS_S[t.d])} {t.dd ? dateLabel(t.dd) : ""}</option>)}
+                </select></label>
+                <label className="fns">{tt("Bis")} <select className="inp" value={zrBis ?? ""} onChange={(ev) => setZrBis(+ev.target.value)}>
+                  {wTage.map((t) => <option key={t.d} value={t.d}>{tt(DAYS_S[t.d])} {t.dd ? dateLabel(t.dd) : ""}</option>)}
+                </select></label>
+              </div>}
+            <div className="fns" style={{ margin: "6px 0 4px" }}>{tt("Betroffene Baustellen")} ({anrCovered.length}):</div>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+              {anrCovered.length
+                ? anrCovered.map((c) => <span key={c.key} className="wchip blue">🏗 {c.title} · {c.gedeckteTage.length} {tt("Tage")}</span>)
+                : <span className="fns">{tt("Keine Baustelle mit dieser A-Nummer")}</span>}
+            </div>
+            <div className="rowbtns no-print" style={{ marginTop: 6 }}>
+              <button className="btn-mini green" disabled={!zrNr || !zrAnr || !anrCovered.length} onClick={sendAnr}>
+                ✓ {tt("Nr. allen mit dieser A-Nummer zuordnen")} ({anrCovered.length})</button>
+            </div>
+          </>}
+
+          {/* MODE LEISTUNGSZEITRAUM — toutes les Baustellen de la période (§88) */}
+          {zrModus === "zeitraum" && <>
+            {zrNr && (zrInfo.hat
+              ? (zrMapped
+                  ? <div className="fns" style={{ color: C.green, margin: "6px 0" }}>
+                      🗓 {tt("Einsatzzeitraum lt. Rechnung")}: <b>{dateLabel(zrInfo.von)} – {dateLabel(zrInfo.bis)}</b> · {tt("Von/Bis vorbelegt")}
+                    </div>
+                  : <div className="fns" style={{ color: C.amber, margin: "6px 0" }}>
+                      🗓 {tt("Einsatzzeitraum lt. Rechnung")}: <b>{dateLabel(zrInfo.von)} – {dateLabel(zrInfo.bis)}</b> · {tt("liegt außerhalb dieser Woche — Woche wechseln oder manuell wählen")}
+                    </div>)
+              : <div className="fns" style={{ color: C.amber, margin: "6px 0" }}>
+                  ⚠ {tt("Kein Zeitraum in der Rechnung — bitte manuell wählen")}
+                </div>)}
+            <div className="rowbtns">
+              <label className="fns">{tt("Von")} <select className="inp" value={zrVon ?? ""} onChange={(ev) => setZrVon(+ev.target.value)}>
+                {wTage.map((t) => <option key={t.d} value={t.d}>{tt(DAYS_S[t.d])} {t.dd ? dateLabel(t.dd) : ""}</option>)}
+              </select></label>
+              <label className="fns">{tt("Bis")} <select className="inp" value={zrBis ?? ""} onChange={(ev) => setZrBis(+ev.target.value)}>
+                {wTage.map((t) => <option key={t.d} value={t.d}>{tt(DAYS_S[t.d])} {t.dd ? dateLabel(t.dd) : ""}</option>)}
+              </select></label>
+            </div>
+            <div className="fns" style={{ margin: "6px 0 4px" }}>{tt("Betroffene Baustellen")} ({covered.length}):</div>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+              {covered.length
+                ? covered.map((c) => <span key={c.key} className="wchip blue">🏗 {c.title} · {c.gedeckteTage.length} {tt("Tage")}</span>)
+                : <span className="fns">{tt("Keine Baustelle in diesem Zeitraum")}</span>}
+            </div>
+            <div className="rowbtns no-print" style={{ marginTop: 6 }}>
+              <button className="btn-mini green" disabled={!zrNr || !covered.length} onClick={sendZeitraum}>
+                ✓ {tt("Nr. allen zuordnen")} ({covered.length})</button>
+            </div>
+          </>}
         </div>
       </Sec>
 

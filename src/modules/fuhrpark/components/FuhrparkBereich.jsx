@@ -22,7 +22,7 @@ import {
   tuevWartungInfo, wartungFaellig,
   EREIGNIS_TYPEN, ereignisTypLabel, ereignisTypInfo, ereignisseAngereichert, ereignisseKosten,
   KFZ_KOSTEN_ART, kfzKostenArtLabel, kfzKostenSumme, kfzKostenNachArt, kfzKostenAngereichert,
-  fahrtenJeFahrzeug, periodenLabel, periodenKey,
+  fahrtenJeFahrzeug, periodenLabel, periodenKey, zuordnungPeriodeFehler,
 } from "../logic.js";
 import { useFuhrpark } from "../hooks.js";
 import { useLeitstand } from "../../kraftstoff/hooks.js";
@@ -198,9 +198,17 @@ function FahrzeuglisteTab({ fp, mitarbeiter, toast }) {
 // ============================================================
 //  ③ Zuordnung Auto ↔ Mitarbeiter (historisiert)
 // ============================================================
-function ZuordnungKarte({ f, zuordnungen, mitarbeiter, zuordnen, toast }) {
+function ZuordnungKarte({ f, zuordnungen, mitarbeiter, zuordnen, zuordnenPeriode, periodeBearbeiten, periodeLoeschen, toast }) {
   const [busy, setBusy] = useState(false);
   const [historie, setHistorie] = useState(false);
+  // Formulaire « Neue Periode » (saisie rapide von→bis, Wortlaut §126).
+  const [periodeOffen, setPeriodeOffen] = useState(false);
+  const [pMa, setPMa] = useState("");
+  const [pVon, setPVon] = useState(isoDay(new Date()));
+  const [pBis, setPBis] = useState("");
+  const [editId, setEditId] = useState(null);   // période en cours d'édition
+  const [eVon, setEVon] = useState("");
+  const [eBis, setEBis] = useState("");
   const ma = (mitarbeiter || []).find((m) => m.id === f.mitarbeiterId) || null;
   const eintraege = historieVon(zuordnungen, f.id);
   const offene = eintraege.find((z) => !z.bis);
@@ -216,6 +224,38 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, zuordnen, toast }) {
     setBusy(false);
   };
 
+  const periodeSpeichern = async () => {
+    const fehler = zuordnungPeriodeFehler({ mitarbeiterId: pMa, von: pVon, bis: pBis || null });
+    if (fehler) return toast && toast(tt(fehler), "warn");
+    setBusy(true);
+    try {
+      const m = (mitarbeiter || []).find((x) => x.id === pMa) || null;
+      await zuordnenPeriode({ fahrzeugId: f.id, mitarbeiterId: pMa, mitarbeiterName: m ? m.name : null, von: pVon, bis: pBis || null });
+      toast && toast("✓ " + tt("Periode gespeichert"));
+      setPeriodeOffen(false); setPMa(""); setPBis("");
+    } catch (e) { toast && toast(tt(e.message), "err"); }
+    setBusy(false);
+  };
+
+  const editStart = (z) => { setEditId(z.id); setEVon(isoDay(new Date(z.von))); setEBis(z.bis ? isoDay(new Date(z.bis)) : ""); };
+  const editSpeichern = async (z) => {
+    setBusy(true);
+    try {
+      await periodeBearbeiten({ id: z.id, von: eVon, bis: eBis });
+      toast && toast("✓ " + tt("Periode aktualisiert"));
+      setEditId(null);
+    } catch (e) { toast && toast(tt(e.message), "err"); }
+    setBusy(false);
+  };
+  const periodeEntfernen = async (z) => {
+    setBusy(true);
+    try {
+      await periodeLoeschen({ id: z.id });
+      toast && toast("✓ " + tt("Periode gelöscht"));
+    } catch (e) { toast && toast(tt(e.message), "err"); }
+    setBusy(false);
+  };
+
   return (
     <div className="kf-item">
       <div className="kf-item-h">
@@ -226,21 +266,57 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, zuordnen, toast }) {
           <button className="linkbtn no-print" onClick={() => setHistorie((x) => !x)}>🕓 {tt("Historie")} ({eintraege.length})</button>}
       </div>
       <div className="kf-lt-form no-print">
-        <label className="lbl">{tt("Zuordnung ändern")}</label>
+        <label className="lbl">{tt("Aktueller Fahrer (sofort)")}</label>
         <select className="inp" disabled={busy} value={f.mitarbeiterId || ""}
           onChange={(e) => tuZuordnen(e.target.value)}>
           <option value="">{tt("— niemand (Fahrzeug freigeben) —")}</option>
           {(mitarbeiter || []).map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
         </select>
       </div>
+      {/* Saisie rapide d'une PÉRIODE précise (von→bis) — les conducteurs changent vite */}
+      <div className="kf-lt-form no-print" style={{ marginTop: 6 }}>
+        {!periodeOffen
+          ? <button className="linkbtn" onClick={() => { setPeriodeOffen(true); setPMa(f.mitarbeiterId || ""); }}>➕ {tt("Neue Periode (von–bis)")}</button>
+          : <div className="fp-periode-form">
+              <label className="lbl">{tt("Fahrer für Periode")}</label>
+              <select className="inp" disabled={busy} value={pMa} onChange={(e) => setPMa(e.target.value)}>
+                <option value="">{tt("— Mitarbeiter wählen —")}</option>
+                {(mitarbeiter || []).map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
+              </select>
+              <div className="rowbtns" style={{ marginTop: 4 }}>
+                <label className="lbl">{tt("Von")} <input className="inp" type="date" value={pVon} onChange={(e) => setPVon(e.target.value)} /></label>
+                <label className="lbl">{tt("Bis (leer = laufend)")} <input className="inp" type="date" value={pBis} onChange={(e) => setPBis(e.target.value)} /></label>
+              </div>
+              <div className="fns" style={{ margin: "4px 0" }}>
+                {pBis ? tt("Begrenzte Periode — ändert den aktuellen Fahrer nicht.") : tt("Offene Periode = neuer aktueller Fahrer (schließt die laufende Periode).")}
+              </div>
+              <div className="rowbtns">
+                <button className="btn-mini gruen" disabled={busy} onClick={periodeSpeichern}>✓ {tt("Periode speichern")}</button>
+                <button className="linkbtn" onClick={() => setPeriodeOffen(false)}>{tt("Abbrechen")}</button>
+              </div>
+            </div>}
+      </div>
       {historie && (
         <div className="fp-hist">
           {!eintraege.length && <div className="hint">{tt("Keine Zuordnungs-Historie.")}</div>}
           {eintraege.map((z) => (
             <div key={z.id} className="fp-hist-z">
-              <b>{z.mitarbeiterName || z.mitarbeiterId}</b>
-              <span>{z.bis ? `${tt("von")} ${tagLbl(z.von)} ${tt("bis")} ${tagLbl(z.bis)}` : `${tt("seit")} ${tagLbl(z.von)}`}</span>
-              {!z.bis && <span className="kf-chip gruen">{tt("aktiv")}</span>}
+              {editId === z.id
+                ? <>
+                    <b>{z.mitarbeiterName || z.mitarbeiterId}</b>
+                    <label className="lbl">{tt("Von")} <input className="inp" type="date" value={eVon} onChange={(e) => setEVon(e.target.value)} /></label>
+                    <label className="lbl">{tt("Bis")} <input className="inp" type="date" value={eBis} onChange={(e) => setEBis(e.target.value)} /></label>
+                    <button className="linkbtn" disabled={busy} onClick={() => editSpeichern(z)}>✓ {tt("Speichern")}</button>
+                    <button className="linkbtn" onClick={() => setEditId(null)}>{tt("Abbrechen")}</button>
+                  </>
+                : <>
+                    <b>{z.mitarbeiterName || z.mitarbeiterId}</b>
+                    <span>{z.bis ? `${tt("von")} ${tagLbl(z.von)} ${tt("bis")} ${tagLbl(z.bis)}` : `${tt("seit")} ${tagLbl(z.von)}`}</span>
+                    {!z.bis && <span className="kf-chip gruen">{tt("aktiv")}</span>}
+                    <span className="grow" />
+                    <button className="linkbtn no-print" onClick={() => editStart(z)}>✎ {tt("bearbeiten")}</button>
+                    <button className="linkbtn del no-print" onClick={() => periodeEntfernen(z)}>🗑 {tt("löschen")}</button>
+                  </>}
             </div>
           ))}
         </div>
@@ -255,11 +331,13 @@ function ZuordnungTab({ fp, mitarbeiter, toast }) {
       <div className="sec-h"><span className="sec-n">🔗</span>
         <span className="sec-t">{tt("ZUORDNUNG — AUTO ↔ MITARBEITER")} ({fp.fahrzeuge.length})</span></div>
       <div className="sec-b">
-        <div className="hint">{tt("Wer fährt welches Fahrzeug? Jeder Wechsel ist historisiert (alte Periode schließt, neue öffnet). Diese Zuordnung liefert das Standard-Fahrzeug des Mitarbeiters im Wochenplan (Spalte „mit Auto“) und für die Kraftstoff-Anfrage.")}</div>
+        <div className="hint">{tt("Wer fährt welches Fahrzeug — und in WELCHEM Zeitraum? Fahrer wechseln schnell: jede Zuordnung trägt einen Gültigkeitszeitraum (von→bis), die Historie sagt, wer wann fuhr. „Fahrten je Fahrzeug“ und der Verbrauch nutzen die zum Fahrtdatum gültige Zuordnung. Die offene Periode liefert das Standard-Fahrzeug im Wochenplan (Spalte „mit Auto“) und für die Kraftstoff-Anfrage.")}</div>
         <div className="kf-liste" style={{ marginTop: 10 }}>
           {fp.fahrzeuge.map((f) => (
             <ZuordnungKarte key={f.id} f={f} zuordnungen={fp.zuordnungen}
-              mitarbeiter={mitarbeiter} zuordnen={fp.zuordnen} toast={toast} />
+              mitarbeiter={mitarbeiter} zuordnen={fp.zuordnen}
+              zuordnenPeriode={fp.zuordnenPeriode} periodeBearbeiten={fp.periodeBearbeiten}
+              periodeLoeschen={fp.periodeLoeschen} toast={toast} />
           ))}
         </div>
       </div>
@@ -497,9 +575,9 @@ function FahrtenTab({ fp, mitarbeiter, data }) {
   const lt = useLeitstand({ enabled: true });
   const ankerIso = periode === "alle" ? null : (anker ? new Date(anker).toISOString() : null);
   const proFz = useMemo(() => fahrtenJeFahrzeug({
-    fahrzeuge: fp.fahrzeuge, mitarbeiter, einsaetze, anfragen: lt.anfragen,
+    fahrzeuge: fp.fahrzeuge, mitarbeiter, einsaetze, anfragen: lt.anfragen, zuordnungen: fp.zuordnungen,
     periode: periode === "alle" ? "monat" : periode, ankerIso,
-  }), [fp.fahrzeuge, mitarbeiter, einsaetze, lt.anfragen, periode, ankerIso]);
+  }), [fp.fahrzeuge, mitarbeiter, einsaetze, lt.anfragen, fp.zuordnungen, periode, ankerIso]);
 
   const gesamt = proFz.reduce((s, x) => ({
     anzahl: s.anzahl + x.summe.anzahl, km: s.km + x.summe.km, betrag: s.betrag + x.summe.betrag,

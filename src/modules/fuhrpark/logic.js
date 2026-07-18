@@ -106,6 +106,78 @@ export function historieVon(zuordnungen, fahrzeugId) {
     .sort((a, b) => (!a.bis === !b.bis ? String(b.von || "").localeCompare(String(a.von || "")) : a.bis ? 1 : -1));
 }
 
+// ---------- Zuordnung par PÉRIODE PRÉCISE (Wortlaut §126) ----------
+//  « le zuordnung des voiture doit etre fait ds une perode precise parceque les
+//    conducteurs de voitures changent rapidement » : chaque affectation porte un
+//  Gültigkeitszeitraum (von→bis) ; l'historique permet de savoir QUI conduisait
+//  QUEL véhicule à QUELLE date — utilisé par « Fahrten je Fahrzeug » et la conso.
+const dtag = (x) => (x ? String(x).slice(0, 10) : null);
+
+/** Affectation (période) couvrant `dateIso` pour un véhicule (la plus récemment
+ *  ouverte en cas de chevauchement au jour de bascule). von ≤ jour ≤ bis (bis
+ *  null = ouverte). @returns la zuordnung ou null. */
+export function mitarbeiterFuerFahrzeugAm(zuordnungen, fahrzeugId, dateIso) {
+  const d = dtag(dateIso);
+  if (!fahrzeugId || !d) return null;
+  const cands = (zuordnungen || []).filter((z) =>
+    z.fahrzeugId === fahrzeugId && dtag(z.von) && dtag(z.von) <= d && (!z.bis || d <= dtag(z.bis)));
+  if (!cands.length) return null;
+  cands.sort((a, b) => String(b.von || "").localeCompare(String(a.von || "")));
+  return cands[0];
+}
+
+/** Véhicule affecté à un Mitarbeiter à une date donnée (selon les périodes
+ *  historisées). @returns fahrzeugId ou null. Base du tracé date-exact. */
+export function fahrzeugFuerMitarbeiterAm(zuordnungen, mitarbeiterId, dateIso) {
+  const d = dtag(dateIso);
+  if (!mitarbeiterId || !d) return null;
+  const cands = (zuordnungen || []).filter((z) =>
+    z.mitarbeiterId === mitarbeiterId && dtag(z.von) && dtag(z.von) <= d && (!z.bis || d <= dtag(z.bis)));
+  if (!cands.length) return null;
+  cands.sort((a, b) => String(b.von || "").localeCompare(String(a.von || "")));
+  return cands[0].fahrzeugId;
+}
+
+/** Validation d'une saisie de période (formulaire « Neue Periode »). */
+export function zuordnungPeriodeFehler({ mitarbeiterId, von, bis } = {}) {
+  if (!mitarbeiterId) return "Mitarbeiter wählen";
+  if (!von) return "Von-Datum ist Pflicht";
+  if (bis && dtag(bis) < dtag(von)) return "Bis muss nach Von liegen";
+  return null;
+}
+
+/** Ajout d'une période EXPLICITE (von→bis) à l'historique. Deux cas :
+ *   · bis vide  → nouvelle période OUVERTE = conducteur courant : clôt la période
+ *                 ouverte existante du véhicule à `von`, ouvre la nouvelle ;
+ *   · bis fixé  → période BORNÉE = ajout/correction dans l'historique, sans
+ *                 toucher la période courante (permet d'enregistrer un passé/futur).
+ *  Pure : retourne le nouveau tableau. */
+export function zuordnungMitPeriode(zuordnungen, neu) {
+  const { id, fahrzeugId, mitarbeiterId, mitarbeiterName, von, bis } = neu || {};
+  let zu = (zuordnungen || []).slice();
+  if (!bis) {
+    zu = zu.map((z) => z.fahrzeugId === fahrzeugId && !z.bis ? { ...z, bis: von } : z);
+    if (mitarbeiterId)
+      zu.push({ id, fahrzeugId, mitarbeiterId, mitarbeiterName: mitarbeiterName || null, von, bis: null });
+  } else if (mitarbeiterId) {
+    zu.push({ id, fahrzeugId, mitarbeiterId, mitarbeiterName: mitarbeiterName || null, von, bis });
+  }
+  return zu;
+}
+
+/** Édition des bornes d'une période (von et/ou bis) — édition facile de
+ *  l'historique (Wortlaut §126 : « éditable facilement »). Pure. */
+export function periodeBearbeiten(zuordnungen, id, { von, bis } = {}) {
+  return (zuordnungen || []).map((z) => z.id === id
+    ? { ...z, ...(von !== undefined ? { von } : {}), ...(bis !== undefined ? { bis: bis || null } : {}) }
+    : z);
+}
+
+/** Suppression d'une période de l'historique. Pure. */
+export function periodeLoeschen(zuordnungen, id) {
+  return (zuordnungen || []).filter((z) => z.id !== id);
+}
+
 // ---------- Tri & liste pour l'Anfrage (Stepper ④ / Leitstand) ----------
 /** stillgelegt en queue, sinon Kennzeichen en ordre naturel (numeric :
  *  « GG-JS 88 » avant « GG-JS 214 », comme l'attend un humain). */
@@ -293,7 +365,7 @@ export function kfzKostenAngereichert(positionen, fahrzeuge) {
 // ============================================================
 /** einsaetze : [{ id (=schichtId), name, datumIso, baustelle, uhrzeit, auto }]
  *  anfragen  : liste du Leitstand (les non-genehmigt sont ignorées ici). */
-export function fahrtenJeFahrzeug({ fahrzeuge, mitarbeiter, einsaetze, anfragen, periode = "woche", ankerIso } = {}) {
+export function fahrtenJeFahrzeug({ fahrzeuge, mitarbeiter, einsaetze, anfragen, zuordnungen = null, periode = "woche", ankerIso } = {}) {
   const key = ankerIso ? periodenKey(ankerIso, periode) : null;
   const passt = (iso) => key == null || periodenKey(iso, periode) === key;
 
@@ -323,11 +395,15 @@ export function fahrtenJeFahrzeug({ fahrzeuge, mitarbeiter, einsaetze, anfragen,
     if (a.schichtId) abgedeckt.add(a.fahrzeugId + "|" + a.schichtId);
   }
 
-  // (2) Einsatzplanung — Einsätze « mit Auto » du MA → véhicule zugeordnet
+  // (2) Einsatzplanung — Einsätze « mit Auto » du MA → véhicule zugeordnet à la
+  //     DATE de la Fahrt (affectation historisée von→bis, Wortlaut §126) ; repli
+  //     sur l'affectation courante (fahrzeuge.mitarbeiterId) si aucune période
+  //     ne couvre la date.
   for (const e of einsaetze || []) {
     if (!e || !e.auto) continue;
     const maId = idVonName.get(String(e.name || "").trim().toLowerCase());
-    const fzId = maId && fzVonMaId.get(maId);
+    if (!maId) continue;                                   // MA inconnu → pas de tracé fiable
+    const fzId = fahrzeugFuerMitarbeiterAm(zuordnungen, maId, e.datumIso) || fzVonMaId.get(maId);
     if (!fzId) continue;                                   // MA sans véhicule → pas de tracé fiable
     if (!passt(e.datumIso)) continue;
     if (e.id && abgedeckt.has(fzId + "|" + e.id)) continue; // déjà une Anfrage sur cette Schicht

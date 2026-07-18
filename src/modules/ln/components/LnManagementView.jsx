@@ -19,7 +19,9 @@ import { getFile, downloadDataUrl } from "../../../lib/files.js";
 import { LN_STATUS_META, quelleMeta } from "../logic.js";
 import {
   ABLEHNUNG_GRUENDE, reZuordnungZiele, telHref, mailHref, verlaufMeta, grundLabel,
-  wochenTage, boxenImZeitraum, kaestenDerWoche, tankbelegeProKasten, sakraZiele,
+  wochenTage, boxenImZeitraum, boxenNachAnr, anrDerBoxen,
+  kaestenDerWoche, kaestenImZeitraum, kaestenNachAnr, anrDerKaesten,
+  tankbelegeProKasten, sakraZiele,
 } from "../management.js";
 import { useLnManagement } from "../hooks.js";
 import RechnungAbgleich from "./RechnungAbgleich.jsx";
@@ -87,6 +89,12 @@ export default function LnManagementView(props) {
   const [alleZiel, setAlleZiel] = useState(null);         // box.key ciblée
   const [aVon, setAVon] = useState(null);
   const [aBis, setABis] = useState(null);
+  // Corrections 2 : « LN nach A-Nummer » (Wortlaut §139) — panneau par box.
+  const [anrZiel, setAnrZiel] = useState(null);           // box.key ciblée
+  const [anrVal, setAnrVal] = useState("");               // A-Nummer choisie
+  const [anrImZeitraum, setAnrImZeitraum] = useState(false);
+  const [anrVon, setAnrVon] = useState(null);
+  const [anrBis, setAnrBis] = useState(null);
   // P4 : réassignation d'une Baustellenbox à une autre box.
   const [boxZuordZiel, setBoxZuordZiel] = useState(null); // box.key ciblée
   const [boxZielKey, setBoxZielKey] = useState("");
@@ -149,6 +157,20 @@ export default function LnManagementView(props) {
     if (von == null || bis == null || von > bis) return toast && toast(tt("Bitte einen gültigen Zeitraum wählen"), "warn");
     await mgmt.zeitraumAufAlleAnwenden(von, bis);
     setAlleZiel(null);
+  };
+  // « LN nach A-Nummer anwenden » (Wortlaut §139) — A-Nummer, éventuellement ∩ Zeitraum.
+  const anrStart = (box) => {
+    setAnrZiel(box.key);
+    setAnrImZeitraum(false); setAnrVon(box.vonD); setAnrBis(box.bisD);
+    const liste = anrDerBoxen(boxen);
+    setAnrVal(box.anr || (liste[0] ? liste[0].anr : ""));
+  };
+  const anrSenden = async () => {
+    if (!anrVal) return toast && toast(tt("Bitte eine A-Nummer wählen"), "warn");
+    if (anrImZeitraum && (anrVon == null || anrBis == null || anrVon > anrBis))
+      return toast && toast(tt("Bitte einen gültigen Zeitraum wählen"), "warn");
+    await mgmt.lnAnrAnwenden(anrVal, anrImZeitraum ? anrVon : null, anrImZeitraum ? anrBis : null);
+    setAnrZiel(null);
   };
   // Réassignation d'une box à une autre Baustellenbox.
   const boxZuordnenStart = (box) => {
@@ -353,9 +375,53 @@ export default function LnManagementView(props) {
               <button className="btn-mini green" onClick={() => mgmt.boxAkzeptieren(box)}>✓ {tt("Vorschlag akzeptieren")}</button>
               <button className="btn-mini" onClick={() => zeitraumManuellStart(box)}>🗓 {tt("Manuell zuordnen")}</button>
               <button className="btn-mini" onClick={() => alleStart(box)}>🗓 {tt("Zeitraum auf alle Baustellen")}</button>
+              <button className="btn-mini" onClick={() => anrStart(box)}>🔑 {tt("Nach A-Nummer")}</button>
               <button className="linkbtn" onClick={() => lnUploadStart(box)}>🗂 {tt("LN selbst hochladen")}</button>
             </div>
           </div>}
+
+        {/* Panneau : LN nach A-Nummer anwenden (§139) */}
+        {anrZiel === box.key &&
+          (() => {
+            const liste = anrDerBoxen(boxen);
+            const covered = anrVal ? boxenNachAnr(boxen, anrVal, anrImZeitraum ? anrVon : null, anrImZeitraum ? anrBis : null) : [];
+            return (
+              <div className="ln-panel" style={{ borderColor: C.prim }}>
+                <div className="ln-panel-t">🔑 {tt("LN nach A-Nummer zuordnen")}</div>
+                <div className="fns">{tt("Die A-Nummer ist der universelle Schlüssel des Chantiers — alle Baustellenboxen mit dieser Auftragsnummer erhalten den LN.")}</div>
+                {liste.length
+                  ? <select className="inp" value={anrVal} onChange={(ev) => setAnrVal(ev.target.value)}>
+                      <option value="">{tt("— A-Nummer wählen —")}</option>
+                      {liste.map((a) => <option key={a.anr} value={a.anr}>{`🔑 ${a.anr} · ${a.anzahl} ${tt("Baustellen")}`}</option>)}
+                    </select>
+                  : <div className="hint">{tt("Keine A-Nummer in dieser Woche.")}</div>}
+                <label className="fns" style={{ display: "block", margin: "6px 0" }}>
+                  <input type="checkbox" checked={anrImZeitraum} onChange={(ev) => setAnrImZeitraum(ev.target.checked)} />
+                  {" "}{tt("Nur im Einsatzzeitraum")}
+                </label>
+                {anrImZeitraum &&
+                  <div className="rowbtns">
+                    <label className="fns">{tt("Von")} <select className="inp" value={anrVon ?? box.vonD} onChange={(ev) => setAnrVon(+ev.target.value)}>
+                      {wTage.map((t) => <option key={t.d} value={t.d}>{tt(DAYS_S[t.d])} {t.dd ? dateLabel(t.dd) : ""}</option>)}
+                    </select></label>
+                    <label className="fns">{tt("Bis")} <select className="inp" value={anrBis ?? box.bisD} onChange={(ev) => setAnrBis(+ev.target.value)}>
+                      {wTage.map((t) => <option key={t.d} value={t.d}>{tt(DAYS_S[t.d])} {t.dd ? dateLabel(t.dd) : ""}</option>)}
+                    </select></label>
+                  </div>}
+                <div className="fns" style={{ margin: "4px 0" }}>{tt("Betroffene Baustellen")} ({covered.length}):</div>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+                  {covered.length
+                    ? covered.map((c) => <span key={c.key} className={"wchip " + (c.vollGedeckt ? "green" : "amber")}>
+                        🛠 {c.title} · {c.gedeckteTage.length} {tt("Tage")}{!c.vollGedeckt ? " ⚠" : ""}</span>)
+                    : <span className="fns">{tt("Keine Baustelle mit dieser A-Nummer")}</span>}
+                </div>
+                <div className="rowbtns no-print" style={{ marginTop: 6 }}>
+                  <button className="btn-mini green" disabled={!anrVal || !covered.length} onClick={anrSenden}>
+                    ✓ {tt("Auf alle mit A-Nummer anwenden")} ({covered.length})</button>
+                  <button className="linkbtn" onClick={() => setAnrZiel(null)}>{tt("Abbrechen")}</button>
+                </div>
+              </div>);
+          })()}
 
         {/* Panneau : Leistungszeitraum auf alle Baustellen anwenden (§86) */}
         {alleZiel === box.key &&
@@ -501,9 +567,9 @@ export default function LnManagementView(props) {
       {seg === "rechnung" &&
         <RechnungAbgleich mgmt={mgmt} rechnreg={rechnreg} week={week} toast={toast} />}
 
-      {/* ---------- Tankbelege → Baustellenkasten (Wortlaut §94) ---------- */}
+      {/* ---------- Tankbelege → Baustellenkasten (Wortlaut §94/§131/§139) ---------- */}
       {seg === "tankbelege" &&
-        <TankbelegZuordnung mgmt={mgmt} kaesten={kaestenDerWoche(week)} tankbelege={tankbelege} toast={toast} />}
+        <TankbelegZuordnung mgmt={mgmt} kaesten={kaestenDerWoche(week)} tankbelege={tankbelege} week={week} toast={toast} />}
 
       {/* ---------- Canal groupe Sakras (Wortlaut §14) ---------- */}
       {seg === "kanal" &&
@@ -601,21 +667,49 @@ export default function LnManagementView(props) {
 
 // ============================================================
 //  TankbelegZuordnung — le LN-Manager reçoit les Tankbelege (Wortlaut §12) et
-//  les attribue à un Baustellenkasten avec une note explicative. Plusieurs
-//  Tankbelege peuvent aller au MÊME Kasten (§94). Öffnen/löschen des fichiers.
+//  les attribue à un/des Baustellenkasten avec une note explicative. TROIS modes
+//  (Wortlaut §94/§131/§139) :
+//    · MANUELL   — un seul Baustellenkasten (plusieurs Tankbelege → même Kasten, §94) ;
+//    · ZEITRAUM  — tous les Kästen d'un Leistungszeitraum von→bis (§131) ;
+//    · A-NUMMER  — tous les Kästen portant l'A-Nummer, éventuellement ∩ Zeitraum (§139).
 // ============================================================
-function TankbelegZuordnung({ mgmt, kaesten = [], tankbelege = [], toast }) {
+function TankbelegZuordnung({ mgmt, kaesten = [], tankbelege = [], week = null, toast }) {
   const [pickFor, setPickFor] = useState(null);   // belegId ciblé
+  const [modus, setModus] = useState("manuell");  // manuell | zeitraum | anr
   const [pickKey, setPickKey] = useState("");
+  const [tbAnr, setTbAnr] = useState("");
+  const [tbAnrImZeitraum, setTbAnrImZeitraum] = useState(false);
+  const [tbVon, setTbVon] = useState(null);
+  const [tbBis, setTbBis] = useState(null);
   const [note, setNote] = useState("");
   const offen = tankbelege.filter((b) => !b.zugeordnet);
   const proKasten = tankbelegeProKasten(tankbelege);
   const kastenTitel = (key) => (kaesten.find((k) => k.key === key) || {}).title || "";
+  const wTage = week ? wochenTage(week) : [];
+  const anrListe = week ? anrDerKaesten(week) : [];
 
-  const start = (b) => { setPickFor(b.belegId); setPickKey(b.baustelleKey || (kaesten[0] ? kaesten[0].key : "")); setNote(b.note || ""); };
+  const start = (b) => {
+    setPickFor(b.belegId); setModus(b.modus === "anr" ? "anr" : b.modus === "zeitraum" ? "zeitraum" : "manuell");
+    setPickKey(b.baustelleKey || (kaesten[0] ? kaesten[0].key : ""));
+    setTbAnr(b.anr || (anrListe[0] ? anrListe[0].anr : ""));
+    setTbAnrImZeitraum(false);
+    setTbVon(wTage[0] ? wTage[0].d : null);
+    setTbBis(wTage.length ? wTage[wTage.length - 1].d : null);
+    setNote(b.note || "");
+  };
   const senden = async (b) => {
-    if (!pickKey) return toast && toast(tt("Bitte einen Baustellenkasten wählen"), "warn");
-    await mgmt.tankbelegZuordnen(b, pickKey, kastenTitel(pickKey), note.trim());
+    if (modus === "manuell") {
+      if (!pickKey) return toast && toast(tt("Bitte einen Baustellenkasten wählen"), "warn");
+      await mgmt.tankbelegZuordnen(b, pickKey, kastenTitel(pickKey), note.trim());
+    } else if (modus === "zeitraum") {
+      if (tbVon == null || tbBis == null) return toast && toast(tt("Bitte einen Zeitraum wählen"), "warn");
+      const n = await mgmt.tankbelegZeitraumZuordnen(b, tbVon, tbBis, note.trim());
+      if (!n) return;
+    } else {
+      if (!tbAnr) return toast && toast(tt("Bitte eine A-Nummer wählen"), "warn");
+      const n = await mgmt.tankbelegAnrZuordnen(b, tbAnr, tbAnrImZeitraum ? tbVon : null, tbAnrImZeitraum ? tbBis : null, note.trim());
+      if (!n) return;
+    }
     setPickFor(null); setNote("");
   };
   const oeffnen = async (b) => {
@@ -625,33 +719,94 @@ function TankbelegZuordnung({ mgmt, kaesten = [], tankbelege = [], toast }) {
   };
   const eur = (v) => (v == null || v === "") ? "—" : (Math.round(+v) + " €");
 
+  const zeitraumCovered = (tbVon != null && tbBis != null && week) ? kaestenImZeitraum(week, tbVon, tbBis) : [];
+  const anrCovered = (tbAnr && week) ? kaestenNachAnr(week, tbAnr, tbAnrImZeitraum ? tbVon : null, tbAnrImZeitraum ? tbBis : null) : [];
+
   const PickPanel = (b) => (pickFor !== b.belegId ? null :
     <div className="ln-panel">
-      <div className="ln-panel-t">🛠 {tt("Tankbeleg einem Baustellenkasten zuordnen")}</div>
-      {kaesten.length
+      <div className="ln-panel-t">🛠 {tt("Tankbeleg zuordnen")}</div>
+      <div className="rowbtns no-print" style={{ marginBottom: 6 }}>
+        <button className={"btn-mini" + (modus === "manuell" ? " green" : "")} onClick={() => setModus("manuell")}>🛠 {tt("Ein Kasten")}</button>
+        <button className={"btn-mini" + (modus === "zeitraum" ? " green" : "")} onClick={() => setModus("zeitraum")}>🗓 {tt("Leistungszeitraum")}</button>
+        <button className={"btn-mini" + (modus === "anr" ? " green" : "")} onClick={() => setModus("anr")}>🔑 {tt("Nach A-Nummer")}</button>
+      </div>
+
+      {modus === "manuell" && (kaesten.length
         ? <select className="inp" value={pickKey} onChange={(ev) => setPickKey(ev.target.value)}>
             {kaesten.map((k) => <option key={k.key} value={k.key}>{k.title}</option>)}
           </select>
-        : <div className="hint">{tt("Keine Baustelle in dieser Woche.")}</div>}
+        : <div className="hint">{tt("Keine Baustelle in dieser Woche.")}</div>)}
+
+      {modus === "zeitraum" && <>
+        <div className="rowbtns">
+          <label className="fns">{tt("Von")} <select className="inp" value={tbVon ?? ""} onChange={(ev) => setTbVon(+ev.target.value)}>
+            {wTage.map((t) => <option key={t.d} value={t.d}>{tt(DAYS_S[t.d])} {t.dd ? dateLabel(t.dd) : ""}</option>)}
+          </select></label>
+          <label className="fns">{tt("Bis")} <select className="inp" value={tbBis ?? ""} onChange={(ev) => setTbBis(+ev.target.value)}>
+            {wTage.map((t) => <option key={t.d} value={t.d}>{tt(DAYS_S[t.d])} {t.dd ? dateLabel(t.dd) : ""}</option>)}
+          </select></label>
+        </div>
+        <div className="fns" style={{ margin: "4px 0" }}>{tt("Betroffene Baustellen")} ({zeitraumCovered.length}):</div>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+          {zeitraumCovered.length
+            ? zeitraumCovered.map((c) => <span key={c.key} className="wchip blue">🛠 {c.title} · {c.gedeckteTage.length} {tt("Tage")}</span>)
+            : <span className="fns">{tt("Keine Baustelle in diesem Zeitraum")}</span>}
+        </div>
+      </>}
+
+      {modus === "anr" && <>
+        {anrListe.length
+          ? <select className="inp" value={tbAnr} onChange={(ev) => setTbAnr(ev.target.value)}>
+              <option value="">{tt("— A-Nummer wählen —")}</option>
+              {anrListe.map((a) => <option key={a.anr} value={a.anr}>{`🔑 ${a.anr} · ${a.anzahl} ${tt("Baustellen")}`}</option>)}
+            </select>
+          : <div className="hint">{tt("Keine A-Nummer in dieser Woche.")}</div>}
+        <label className="fns" style={{ display: "block", margin: "6px 0" }}>
+          <input type="checkbox" checked={tbAnrImZeitraum} onChange={(ev) => setTbAnrImZeitraum(ev.target.checked)} />
+          {" "}{tt("Nur im Einsatzzeitraum")}
+        </label>
+        {tbAnrImZeitraum &&
+          <div className="rowbtns">
+            <label className="fns">{tt("Von")} <select className="inp" value={tbVon ?? ""} onChange={(ev) => setTbVon(+ev.target.value)}>
+              {wTage.map((t) => <option key={t.d} value={t.d}>{tt(DAYS_S[t.d])} {t.dd ? dateLabel(t.dd) : ""}</option>)}
+            </select></label>
+            <label className="fns">{tt("Bis")} <select className="inp" value={tbBis ?? ""} onChange={(ev) => setTbBis(+ev.target.value)}>
+              {wTage.map((t) => <option key={t.d} value={t.d}>{tt(DAYS_S[t.d])} {t.dd ? dateLabel(t.dd) : ""}</option>)}
+            </select></label>
+          </div>}
+        <div className="fns" style={{ margin: "4px 0" }}>{tt("Betroffene Baustellen")} ({anrCovered.length}):</div>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+          {anrCovered.length
+            ? anrCovered.map((c) => <span key={c.key} className="wchip blue">🛠 {c.title} · {c.gedeckteTage.length} {tt("Tage")}</span>)
+            : <span className="fns">{tt("Keine Baustelle mit dieser A-Nummer")}</span>}
+        </div>
+      </>}
+
       <textarea className="inp" rows={2} placeholder={tt("Erklärende Notiz (z. B. „Diesel Materialfahrt Lager → Baustelle“)")}
         value={note} onChange={(ev) => setNote(ev.target.value)} />
       <div className="rowbtns">
-        <button className="btn-mini" disabled={!kaesten.length} onClick={() => senden(b)}>{tt("Zuordnen")}</button>
+        <button className="btn-mini" onClick={() => senden(b)}>{tt("Zuordnen")}</button>
         <button className="linkbtn" onClick={() => setPickFor(null)}>{tt("Abbrechen")}</button>
       </div>
     </div>);
 
   const Row = (b) => (
-    <div className="ln-card">
+    <div className="ln-card" key={b.belegId}>
       <div className="ln-card-h">
         <b className="ln-card-t">⛽ {b.maName}</b>
         <span className="wchip blue">Beleg {eur(b.belegBetrag)}</span>
         <span className="grow" />
         {b.zugeordnet
-          ? <span className="wchip green">🛠 {b.baustelle}</span>
+          ? (b.ziele && b.ziele.length > 1
+              ? <span className="wchip green">🛠 {b.ziele.length} {tt("Kästen")}{b.modus === "anr" && b.anr ? ` · A-Nr. ${b.anr}` : ""}</span>
+              : <span className="wchip green">🛠 {b.baustelle}</span>)
           : <span className="wchip amber">{tt("ohne Kasten")}</span>}
       </div>
       {b.fahrt && <div className="ln-card-g">{b.fahrt}</div>}
+      {b.zugeordnet && b.ziele && b.ziele.length > 1 &&
+        <div className="ln-card-z" style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+          {b.ziele.map((z) => <span key={z.baustelleKey} className="wchip blue">🛠 {z.baustelle}</span>)}
+        </div>}
       {b.zugeordnet && b.note && <div className="ln-card-z">📝 „{b.note}“</div>}
       <div className="ln-card-actions no-print">
         <button className="btn-mini" onClick={() => start(b)}>{b.zugeordnet ? "✎ " + tt("Zuordnung ändern") : "🛠 " + tt("Baustellenkasten zuordnen")}</button>

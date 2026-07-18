@@ -28,6 +28,7 @@ import {
   kennzeichenNorm, fahrzeugFehler, einstellungenFehler,
   zuordnungenAktualisiert, fahrzeugeSortiert, listeFuerAnfrage,
   ereignisFehler, kfzKostenFehler,
+  zuordnungMitPeriode, zuordnungPeriodeFehler, periodeBearbeiten, periodeLoeschen,
 } from "./logic.js";
 
 export const FUHRPARK_KEY = "state:fuhrpark";
@@ -127,6 +128,60 @@ const kv = {
         { id: uid(), fahrzeugId, mitarbeiterId: neuId, mitarbeiterName }, jetzt),
     });
     return { fahrzeugId, mitarbeiterId: neuId };
+  },
+
+  /** Zuordnung véhicule ↔ MA sur une PÉRIODE PRÉCISE (Wortlaut §126) : von→bis
+   *  saisis explicitement (les conducteurs changent vite). bis vide = nouvelle
+   *  période ouverte (= conducteur courant) → met à jour mitarbeiterId ; bis fixé
+   *  = période bornée ajoutée à l'historique sans toucher le courant. */
+  async zuordnungPeriodeSpeichern({ fahrzeugId, mitarbeiterId, mitarbeiterName, von, bis }) {
+    const fehler = zuordnungPeriodeFehler({ mitarbeiterId, von, bis });
+    if (fehler) throw new Error(fehler);
+    const S = norm(await sGet(FUHRPARK_KEY, null));
+    const f = S.fahrzeuge.find((x) => x.id === fahrzeugId);
+    if (!f) throw new Error("Fahrzeug nicht gefunden");
+    const vonIso = new Date(von).toISOString();
+    const bisIso = bis ? new Date(bis).toISOString() : null;
+    const zuordnungen = zuordnungMitPeriode(S.zuordnungen,
+      { id: uid(), fahrzeugId, mitarbeiterId, mitarbeiterName: mitarbeiterName || null, von: vonIso, bis: bisIso });
+    // Nur eine OFFENE Periode (bis leer) verschiebt den aktuellen Fahrer.
+    const fahrzeuge = bisIso ? S.fahrzeuge
+      : S.fahrzeuge.map((x) => x.id === fahrzeugId ? { ...x, mitarbeiterId: mitarbeiterId || null } : x);
+    await sSet(FUHRPARK_KEY, { ...S, fahrzeuge, zuordnungen });
+    return { fahrzeugId, mitarbeiterId: mitarbeiterId || null };
+  },
+
+  /** Édition des bornes d'une période historisée (von et/ou bis). Si la période
+   *  éditée est la période ouverte du véhicule et qu'on lui donne un bis, le
+   *  véhicule n'a plus de conducteur courant (mitarbeiterId → null). */
+  async zuordnungPeriodeBearbeiten({ id, von, bis }) {
+    const S = norm(await sGet(FUHRPARK_KEY, null));
+    const alt = (S.zuordnungen || []).find((z) => z.id === id);
+    if (!alt) throw new Error("Periode nicht gefunden");
+    const vonIso = von ? new Date(von).toISOString() : alt.von;
+    const bisIso = bis ? new Date(bis).toISOString() : (bis === "" ? null : alt.bis);
+    const fehler = zuordnungPeriodeFehler({ mitarbeiterId: alt.mitarbeiterId, von: vonIso, bis: bisIso });
+    if (fehler) throw new Error(fehler);
+    const zuordnungen = periodeBearbeiten(S.zuordnungen, id, { von: vonIso, bis: bisIso });
+    // Une période ouverte à laquelle on ajoute un bis libère le conducteur courant.
+    let fahrzeuge = S.fahrzeuge;
+    if (!alt.bis && bisIso)
+      fahrzeuge = S.fahrzeuge.map((x) => x.id === alt.fahrzeugId && x.mitarbeiterId === alt.mitarbeiterId ? { ...x, mitarbeiterId: null } : x);
+    await sSet(FUHRPARK_KEY, { ...S, fahrzeuge, zuordnungen });
+    return { id };
+  },
+
+  /** Suppression d'une période de l'historique. Si c'était la période ouverte,
+   *  le véhicule perd son conducteur courant (mitarbeiterId → null). */
+  async zuordnungPeriodeLoeschen({ id }) {
+    const S = norm(await sGet(FUHRPARK_KEY, null));
+    const alt = (S.zuordnungen || []).find((z) => z.id === id);
+    const zuordnungen = periodeLoeschen(S.zuordnungen, id);
+    let fahrzeuge = S.fahrzeuge;
+    if (alt && !alt.bis)
+      fahrzeuge = S.fahrzeuge.map((x) => x.id === alt.fahrzeugId && x.mitarbeiterId === alt.mitarbeiterId ? { ...x, mitarbeiterId: null } : x);
+    await sSet(FUHRPARK_KEY, { ...S, fahrzeuge, zuordnungen });
+    return { id };
   },
 
   /** Panneau Einstellungen : Verbrauch Auto & Bus programmables
@@ -270,6 +325,12 @@ export const fuhrparkRepository = {
       console.warn("[fuhrpark] Zuordnung tables übersprungen — mitarbeiter-uuid fehlt (Mapping kommt mit der Bascule tables)");
     return kv.zuordnen(args);
   },
+
+  // Zuordnung par période précise (Wortlaut §126) — KV modèle de lecture ; le
+  // miroir tables (fahrzeug_zuordnungen von/bis) arrive avec la bascule.
+  async zuordnungPeriodeSpeichern(args) { return kv.zuordnungPeriodeSpeichern(args); },
+  async zuordnungPeriodeBearbeiten(args) { return kv.zuordnungPeriodeBearbeiten(args); },
+  async zuordnungPeriodeLoeschen(args) { return kv.zuordnungPeriodeLoeschen(args); },
 
   async einstellungenSpeichern(args) {
     const e = await kv.einstellungenSpeichern(args);
