@@ -20,7 +20,10 @@ import { planungRepository } from "../data/repositories/planung.js";
 import { queryClient } from "../data/queryClient.js";
 import { useQuery } from "@tanstack/react-query";
 import { NotificationBell, PushOptIn } from "../modules/notifications/index.js";
+import { notificationsRepository } from "../modules/notifications/repository.js";
+import { stornoNotifikationen, materialGeplantNotif, istStornoStatus } from "../modules/notifications/ereignisse.js";
 import { useBestaetigung, useUnbestaetigt, SchichtBestaetigung, GanzeWocheLeiste, UnbestaetigtBoard, seedeDemoBestaetigung, bestaetigungRepository } from "../modules/bestaetigung/index.js";
+import { rueckRepository } from "../modules/bestaetigung/repository.js";
 import { KraftstoffBereich, KraftstoffLeitstand, MitAutoRecap, useLeitstand, useLeitstandBadge, seedeDemoKraftstoff, wocheDynamisch, besondereFahrten, schichtTag, FUELREQ_KEY, kraftstoffProBaustelle } from "../modules/kraftstoff/index.js";
 import { SakraLnBereich, LnManagementView, seedeDemoLn, seedeDemoLnManagement, seedeDemoSakraKanal, istSakra, tankbelegDateien, lnManagementRepository, TANKBELEG_ZUORDNUNG_QK } from "../modules/ln/index.js";
 import { FuhrparkBereich } from "../modules/fuhrpark/index.js";
@@ -1148,6 +1151,9 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   const[search,setSearch]=useState("");
   const[openBi,setOpenBi]=useState(null);
   const[mosaicH,setMosaicH]=useState(300);
+  // A3 : « Material geplant » n'est émise qu'une fois par Schicht-Tag et par
+  // session (dédup — la saisie caractère par caractère ne spamme pas la cloche).
+  const matNotifiziert=useRef(new Set());
   const[filters,setFilters]=useState({status:"",kunde:"",ma:"",funktion:"",auto:false});
   const[filterOpen,setFilterOpen]=useState(false);
   const maNames=data.stammdaten.mitarbeiter.map(m=>m.name);
@@ -1174,6 +1180,27 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   // P3 : le profil Kraftstoff voit le Wochenboard en LECTURE SEULE — sa seule
   // colonne écrivable est « mit Auto » (plan_spalten_rechte, PLAN-V2 §3.2).
   const nurLesen=drole==="kraftstoff";
+  // A2 : à la LECTURE du planning, réconcilie les absences avec les Zuweisungen
+  // vertes — une Zuweisung bestätigt dont le MA est absent (Urlaub/Krank genehmigt
+  // ou state:verf 'nein') repasse en « pendeln », un planungs_fall documente le
+  // conflit et l'Einsatzleiter est notifié (rueckRepository, idempotent : n'écrit
+  // rien sans conflit neuf → pas de boucle). Profils lecture seule exclus.
+  useEffect(()=>{
+    if(nurLesen||!week||!week.tag||best.laedt)return;
+    const maId=(name)=>maByName(data.stammdaten,name)?.id;
+    const istAbwesend=(name,id,isoTag)=>{
+      if(!isoTag)return null;
+      const a=abs.get(`${name}|${isoTag}`);
+      if(a)return a;
+      const v=id&&verf&&verf[id]&&verf[id][isoTag];
+      return v==="nein"?"nicht verfügbar":null;
+    };
+    rueckRepository.abwesenheitAbgleichen({week,istAbwesend,maId})
+      .then(r=>{if(r&&r.faelle&&r.faelle.length&&toast)
+        toast(`${r.faelle.length} bestätigte Zuweisung(en) wegen Abwesenheit auf „pendeln" gesetzt — Einsatzleitung benachrichtigt.`,"err");})
+      .catch(e=>console.warn("[plan] abwesenheit-abgleich",e));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  },[week&&week.tag,best.statusMap,abs,verf,nurLesen]);
   if(!week)return nurLesen?<Empty>Noch keine Woche vorhanden.</Empty>:(<Empty>
     <p style={{marginTop:0,fontWeight:700}}>Noch keine Woche vorhanden.</p>
     <div className="row2" style={{maxWidth:380,margin:"0 auto"}}>
@@ -1230,7 +1257,25 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   const toggleDay=(bi,d)=>mut(w=>{const b=w.blocks[bi];const D=b.days[d];
     if(D.uhrzeit||D.kunde||D.anr){Object.assign(D,{uhrzeit:"",kunde:"",anr:"",ln:"",lo:"",re:"",status:"",kritisch:"",tp:"",ap:""});b.titles[d]="";}
     else{D.uhrzeit="07:00-15:00";b.titles[d]=b.titles.find(Boolean)||"";}});
-  const setDay=(bi,d,f,v)=>mut(w=>{w.blocks[bi].days[d][f]=v;});
+  // Émission cloche best-effort (miroir des benachrichtige_* serveur).
+  const melde=(n)=>{notificationsRepository.sende(n).catch(e=>console.warn("[plan] notification",e));};
+  // A1 : bascule storniert/Ausfall → « Baustelle storniert » au SEUL Mitarbeiter
+  // planifié (non abgelehnt) de ce Schicht (block+jour). Jamais de diffusion.
+  const meldeStorno=(bi,d,status)=>{
+    const eins=weekEinsaetze(week).filter(e=>e.block===bi&&e.tag===d);
+    stornoNotifikationen(eins,status,(name)=>maByName(data.stammdaten,name)?.id,best.statusMap).forEach(melde);};
+  // A3 : saisie de matériel par l'Einsatzleiter → « Material geplant » au SEUL
+  // profil Materialwirtschaft (déclencheur de son travail, Wortlaut 17.07).
+  const meldeMaterial=(bi,d)=>{
+    const key=`${week.tag}:${bi}:${d}`;
+    if(matNotifiziert.current.has(key))return;
+    matNotifiziert.current.add(key);
+    const b=week.blocks[bi];const baustelle=(b&&(b.titles[d]||b.titles.find(Boolean)))||"—";
+    melde(materialGeplantNotif(baustelle,{wi,tag:week.tag,bi}));};
+  const setDay=(bi,d,f,v)=>{
+    if(!nurLesen&&f==="status"){const D=week.blocks[bi]&&week.blocks[bi].days[d];
+      if(!istStornoStatus(D&&D.status)&&istStornoStatus(v))meldeStorno(bi,d,v);}
+    mut(w=>{w.blocks[bi].days[d][f]=v;});};
   const addP=(bi,d)=>mut(w=>{const row={perDay:Array(7).fill(null).map(()=>({funktion:"",gemeldet:"",abgerechnet:"",auto:""}))};
     row.perDay[d]={funktion:FUNKTIONEN[0],gemeldet:maNames[0]||"",abgerechnet:"",auto:""};w.blocks[bi].pers.push(row);});
   const setP=(bi,pi,d,f,v)=>(f==="auto"?mutAuto:mut)(w=>{w.blocks[bi].pers[pi].perDay[d][f]=v;});
@@ -1238,7 +1283,9 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     if(!b.pers[pi].perDay.some(x=>x.gemeldet||x.abgerechnet))b.pers.splice(pi,1);});
   // Material je Tag — dieselben Daten wie MaterialView (b.mat, tag = der Tag).
   const addMat=(bi,d)=>mut(w=>{w.blocks[bi].mat.push({tag:d,name:"",menge:"",status:"",standort:""});});
-  const setMat=(bi,mi,f,v)=>mut(w=>{w.blocks[bi].mat[mi][f]=v;});
+  const setMat=(bi,mi,f,v)=>{
+    if(!nurLesen&&f==="name"&&clean(v)){const m=week.blocks[bi]&&week.blocks[bi].mat[mi];meldeMaterial(bi,m?(+(m.tag??0)):0);}
+    mut(w=>{w.blocks[bi].mat[mi][f]=v;});};
   const delMat=(bi,mi)=>mut(w=>{w.blocks[bi].mat.splice(mi,1);});
   const renderKasten=(b,bi)=>{
     const hk=`${wi}_${bi}`;const title=b.titles.find(Boolean)||"";

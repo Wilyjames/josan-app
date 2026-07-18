@@ -24,8 +24,17 @@ import { sGet, sSet, DEMO } from "../../lib/storage.js";
 import { isoWeek } from "../../lib/dates.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 import { queryClient } from "../../data/queryClient.js";
-import { fingerprint, schnappschuss, sKey, wKey, leseLegacyConf } from "./logic.js";
+import { notificationsRepository } from "../notifications/repository.js";
+import { fingerprint, schnappschuss, sKey, wKey, leseLegacyConf, wochenStatus } from "./logic.js";
 import { wendeRueckAn, gedeckteEinsaetze, fallText } from "./rueck.js";
+import { abwesenheitsKonflikte, abwesenheitFallText, abwesenheitPendelnGrund, abwesenheitNotif } from "./absenz.js";
+
+/** Notification best-effort (miroir des benachrichtige_* serveur) — un échec
+ *  de cloche ne doit jamais faire échouer l'action métier. */
+async function melde(n) {
+  try { await notificationsRepository.sende(n); }
+  catch (e) { console.warn("[bestaetigung] notification", e); }
+}
 
 export const CONF_KEY = "state:conf";   // v1 — lecture seule ici
 export const CONF2_KEY = "state:conf2"; // extension tri-état (sidecar)
@@ -280,6 +289,66 @@ export const rueckRepository = {
     await sSet(FAELLE_KEY, (all || []).map((f) => f.id === id
       ? { ...f, status: "entschieden", entschieden_von: entschiedenVon || "", entschieden_am: ts }
       : f));
+  },
+
+  /** A2 — réconcilie les absences avec les Zuweisungen VERTES d'une semaine :
+   *  chaque Zuweisung bestätigt dont le MA est absent (Urlaub/Krank genehmigt
+   *  ou state:verf 'nein') ce jour-là repasse en « pendeln », un planungs_fall
+   *  documente le conflit (quelle:'abwesenheit', visible Admin/GF/Teamleiter/
+   *  Einsatzleiter) et l'Einsatzleiter est notifié (routage strict).
+   *  Idempotent : un fall OUVERT existant (tag|name|schichtKey) n'est pas
+   *  recréé — et une entrée déjà repassée pendeln ne redéclenche pas (seul le
+   *  vert bascule). N'écrit RIEN sans conflit neuf (pas de boucle de rendu).
+   *    istAbwesend(name, maId, isoTag) → raison | falsy · maId(name) → id */
+  async abwesenheitAbgleichen({ week, istAbwesend, maId, jetzt = new Date() }) {
+    if (!week || !week.tag || typeof istAbwesend !== "function")
+      return { faelle: [], notifs: [] };
+    const [conf, conf2, bestand] = await Promise.all([
+      sGet(CONF_KEY, {}), sGet(CONF2_KEY, {}), sGet(FAELLE_KEY, [])]);
+    const statusMap = wochenStatus(week, conf, conf2);
+    const konflikte = abwesenheitsKonflikte(week, statusMap, istAbwesend, maId);
+    if (!konflikte.length) return { faelle: [], notifs: [] };
+    // dédup sur les fälle « abwesenheit » ENCORE ouverts (un conflit re-jugé
+    // après clôture peut légitimement re-remonter).
+    const offen = new Set((bestand || [])
+      .filter((f) => f.quelle === "abwesenheit" && f.status === "offen")
+      .map((f) => `${f.tag}|${f.name}|${f.schichtKey}`));
+    const ts = jetzt.toISOString();
+    const neuConf2 = { ...conf2 };
+    const neueFaelle = [];
+    const notifs = [];
+    for (const k of konflikte) {
+      const dk = `${k.tag}|${k.name}|${k.schichtKey}`;
+      if (offen.has(dk)) continue;
+      offen.add(dk);
+      const wk = wKey(k.tag, k.name);
+      const alt = neuConf2[wk] || { schichten: {} };
+      neuConf2[wk] = { ...alt, ts, schichten: { ...alt.schichten,
+        [k.schichtKey]: { st: "pendeln", ts, quelle: "app", grund: abwesenheitPendelnGrund(k) } } };
+      neueFaelle.push({
+        id: uid(), tag: k.tag, name: k.name, schichtKey: k.schichtKey, day: k.day,
+        beschreibung: abwesenheitFallText(k), status: "offen",
+        quelle: "abwesenheit", created_at: ts,
+      });
+      notifs.push(abwesenheitNotif(k));
+    }
+    if (!neueFaelle.length) return { faelle: [], notifs: [] };
+    await sSet(CONF2_KEY, neuConf2);
+    await sSet(FAELLE_KEY, [...(bestand || []), ...neueFaelle]);
+    // best-effort : table P1 en backend 'tables' (même schéma que validieren)
+    if (bestaetigungBackend() === "tables") {
+      try {
+        const supabase = await sb();
+        await supabase.from("planungs_faelle")
+          .insert(neueFaelle.map((f) => ({ beschreibung: f.beschreibung, status: "offen" })));
+      } catch (e) { console.error("[abwesenheit] planungs_faelle", e); }
+    }
+    for (const n of notifs) await melde(n);
+    try {
+      queryClient.invalidateQueries({ queryKey: ["bestaetigung", week.tag] });
+      queryClient.invalidateQueries({ queryKey: ["unbestaetigt", week.tag] });
+    } catch { /* hors React */ }
+    return { faelle: neueFaelle, notifs };
   },
 };
 
