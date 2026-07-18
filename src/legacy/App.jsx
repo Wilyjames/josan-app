@@ -16,7 +16,7 @@ import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataU
 import { DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, DISPO_ALLOW, DISPO_PLAN_SCHREIBT, BILANZ_SECS, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER, droleListe } from "../lib/roles.js";
 import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, zuschlaegeFuer, lohnVoll, setPausenregel, normSd, isSakraFn, netMinutes, maByName, rateFor } from "../lib/lohn.js";
 import { PSA_BASE, PSA, SAFE_BASE, SAFE, psaFor, safeFor } from "../lib/psa.js";
-import { FUNKTIONEN, STATUS, MAT_STATUS, packWeek, unpackWeek, emptyBlock, weekEinsaetze, blockDays, computeWeek, allEinsaetze, weekIndexForDate, sakraOf, ruheVerstoesse, buildAbsences, isAbsent, nextShifts, buildICS, weekAuslastung, auslastungStufe, AUSLASTUNG_SEUIL_H, noteStufe } from "../lib/woche.js";
+import { FUNKTIONEN, STATUS, MAT_STATUS, packWeek, unpackWeek, emptyBlock, weekEinsaetze, blockDays, computeWeek, allEinsaetze, weekIndexForDate, sakraOf, buildAbsences, isAbsent, nextShifts, buildICS, weekAuslastung, auslastungStufe, AUSLASTUNG_SEUIL_H, noteStufe } from "../lib/woche.js";
 import { planungRepository } from "../data/repositories/planung.js";
 import { queryClient } from "../data/queryClient.js";
 import { useQuery } from "@tanstack/react-query";
@@ -1167,8 +1167,8 @@ function Cockpit({data,antraege,conf,msgs,goto,qualis,drole,waState,fin,fuelwk,a
   const heute=E.filter(e=>e.tag===tag).sort((a,b)=>(a.von||"").localeCompare(b.von||""));
   const S=week?computeWeek(week):null;
   const abs=useMemo(()=>buildAbsences(antraege),[antraege]);
-  const ruhe=useMemo(()=>{if(!week)return[];const m=revDate(week.monday);
-    return m?ruheVerstoesse(data,new Date(m.getTime()-86400000),new Date(m.getTime()+8*86400000)):[];},[data,week]);
+  // Décision 18.07 : l'alerte « Ruhezeit < 11 h » a été retirée du Cockpit
+  // (Wortlaut : « les Ruhezeit ne doivent pas entrer là-dedans »).
   const trend=useMemo(()=>{const wks=data.weeks.slice(-12);
     const hs=wks.map(w=>computeWeek(w).net/60);
     let gw=null;const Fh=normFin(fin);
@@ -1186,7 +1186,6 @@ function Cockpit({data,antraege,conf,msgs,goto,qualis,drole,waState,fin,fuelwk,a
       if(a)warns.push({t:`${e.name} ist am ${tt(DAYS[e.tag])} ${a==="Krank"?"krankgemeldet":"abwesend ("+a+")"} — aber eingeplant (${e.baustelle})`,c:C.red});});
     blockDays(week).filter(b=>b.kritisch).forEach(b=>warns.push({t:`Kritisch: ${b.name} (${tt(DAYS[b.tag])})`,c:C.red}));
     S.pend.forEach(b=>warns.push({t:`Ausfall OHNE Entscheidung (bezahlt/unbezahlt): ${b.name} (${tt(DAYS[b.tag])}) — zählt bis dahin nirgends`,c:C.red}));}
-  ruhe.forEach(r=>warns.push({t:`Ruhezeit ${r.gap.toFixed(1)} h < 11 h: ${r.name} (${tt(DAYS[r.vonE.tag])} → ${tt(DAYS[r.zuE.tag])})`,c:C.red}));
   (qualis||[]).forEach(qq=>{if(!qq.ablauf)return;const dl=Math.floor((revDate(qq.ablauf)-today0())/86400000);
     if(dl<30){const nm=data.stammdaten.mitarbeiter.find(m=>m.id===qq.maId)?.name||"?";
       warns.push({t:dl<0?`Nachweis ABGELAUFEN: ${qq.name} — ${nm}`:`Nachweis läuft in ${dl} Tagen ab: ${qq.name} — ${nm}`,c:dl<0?C.red:C.amber});}});
