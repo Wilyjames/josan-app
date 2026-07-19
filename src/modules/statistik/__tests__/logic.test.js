@@ -7,12 +7,34 @@ import {
   periodenKey, periodenTitel, inPeriode, PERIODEN,
   kostenVorschlag, effektiveZuordnung, kostenZuordnungListe, offeneVorschlaege,
   zuordnungStatusInfo, kostenPositionLabel,
-  baustellenBasis, pauschalSchluessel,
+  baustellenBasis, pauschalSchluessel, verteileKostenPositionen, positionBetragCt,
   rentabilitaetJeBaustelle, sortiereRentabilitaet,
   median, defizitAnalyse, eigeneKostenFehler, expandRecurring,
 } from "../logic.js";
 
 const ANKER = new Date("2026-07-20T10:00:00");
+
+describe("Kostenmodell v2 — taux (Satz) & Umlage umsatzanteil (19.07)", () => {
+  it("positionBetragCt : montant fixe (en cents)", () => {
+    expect(positionBetragCt({ betrag: 120 })).toBe(12000);
+  });
+  it("positionBetragCt : taux × Einsatztage", () => {
+    expect(positionBetragCt({ satzModus: "satz", satz: 2, einheit: "einsatztag" }, { einsatztag: 50 })).toBe(10000);
+  });
+  it("positionBetragCt : taux × Einsätze", () => {
+    expect(positionBetragCt({ satzModus: "satz", satz: 5, einheit: "einsatz" }, { einsatz: 8 })).toBe(4000);
+  });
+  it("verteileKostenPositionen sépare les pools pro_kopf_tag et umsatzanteil", () => {
+    const bs = new Map();
+    const r = verteileKostenPositionen({ bs, decisions: {}, kostenPositionen: [
+      { id: "a", betrag: 100, verteilungsregel: "pro_kopf_tag" },
+      { id: "b", betrag: 200, verteilungsregel: "umsatzanteil" },
+    ] });
+    expect(r.pauschalTageCt).toBe(10000);
+    expect(r.pauschalUmsatzCt).toBe(20000);
+    expect(r.pauschalCt).toBe(30000);
+  });
+});
 
 describe("expandRecurring — coûts récurrents développés en occurrences (19.07)", () => {
   it("einmalig : inchangé (1 occurrence)", () => {

@@ -215,17 +215,30 @@ export function baustellenBasis({ einsaetze = [], lohnBy = {}, fuelBy = {}, erlo
  *  Baustelle effective (bestaetigt/manuell/Vorschlag direkt) ; renvoie
  *  la somme des Kosten PAUSCHAL (à redistribuer). Filtre par période
  *  (datum du coût). */
+// betragCt d'une position : montant fixe OU taux × base (€/Einsatztag, €/Einsatz).
+// satzBasis = { einsatztag: ΣEinsatz-Tage, einsatz: ΣEinsätze } de la période.
+export function positionBetragCt(kp, satzBasis = {}) {
+  if (kp && kp.satzModus === "satz") {
+    const basis = kp.einheit === "einsatz" ? (satzBasis.einsatz || 0) : (satzBasis.einsatztag || 0);
+    return ct((+kp.satz || 0) * basis);
+  }
+  return ct(kp && kp.betrag);
+}
+
 export function verteileKostenPositionen({ bs, kostenPositionen = [], decisions = {},
-  periode = "jahr", ankerIso = new Date() } = {}) {
-  let pauschalCt = 0;
+  periode = "jahr", ankerIso = new Date(), satzBasis = {} } = {}) {
+  let pauschalTageCt = 0;   // Umlage pro_kopf_tag
+  let pauschalUmsatzCt = 0; // Umlage umsatzanteil
   const pauschalItems = [];
   for (const kp of kostenPositionen || []) {
     if (kp.datum && !inPeriode(kp.datum, periode, ankerIso)) continue;
     const eff = effektiveZuordnung(kp, decisions[kp.id]);
-    const betragCt = ct(kp.betrag);
+    const betragCt = positionBetragCt(kp, satzBasis);
     if (eff.pauschal || !eff.baustelle) {
-      pauschalCt += betragCt;
-      pauschalItems.push({ id: kp.id, betrag: rund2(kp.betrag), label: kostenPositionLabel(kp) });
+      // Clé de répartition : umsatzanteil si demandé, sinon pro_kopf_tag.
+      const umsatz = kp.verteilungsregel === "umsatzanteil";
+      if (umsatz) pauschalUmsatzCt += betragCt; else pauschalTageCt += betragCt;
+      pauschalItems.push({ id: kp.id, betrag: eur2(betragCt), label: kostenPositionLabel(kp), schluessel: umsatz ? "umsatzanteil" : "pro_kopf_tag" });
       continue;
     }
     const key = clean(eff.baustelle) || "—";
@@ -238,7 +251,8 @@ export function verteileKostenPositionen({ bs, kostenPositionen = [], decisions 
     }
     bs.get(key).sonstigeCt += betragCt;
   }
-  return { pauschalCt, pauschalItems };
+  // pauschalCt : total (compat) ; détail par clé pour la double répartition.
+  return { pauschalCt: pauschalTageCt + pauschalUmsatzCt, pauschalTageCt, pauschalUmsatzCt, pauschalItems };
 }
 
 export function kostenPositionLabel(kp) {
@@ -291,24 +305,38 @@ export function rentabilitaetJeBaustelle({
     if (bs.has(key)) bs.get(key).materialCt += ct(betrag);
   }
 
-  // Kosten-Positionen directes → sonstige ; pauschal → pool.
-  const { pauschalCt: kostenPauschalCt, pauschalItems } =
-    verteileKostenPositionen({ bs, kostenPositionen, decisions, periode, ankerIso });
+  // Base des taux (€/Einsatztag, €/Einsatz) : totaux zählende de la période.
+  const basisRows = [...bs.values()];
+  const basisTage = basisRows.reduce((s, r) => s + (r.tage || 0), 0);
+  const basisEinsatz = basisRows.reduce((s, r) => s + (r.anzahl || 0), 0);
+
+  // Kosten-Positionen directes → sonstige ; pauschal → 2 pools (pro_kopf_tag / umsatzanteil).
+  const { pauschalTageCt, pauschalUmsatzCt, pauschalItems } =
+    verteileKostenPositionen({ bs, kostenPositionen, decisions, periode, ankerIso,
+      satzBasis: { einsatztag: basisTage, einsatz: basisEinsatz } });
 
   const carburantPauschalCt = ct(besondereKosten);
-  const pauschalGesamtCt = kostenPauschalCt + carburantPauschalCt;
+  const kostenPauschalCt = pauschalTageCt + pauschalUmsatzCt;
+  const tagePoolCt = pauschalTageCt + carburantPauschalCt; // pro_kopf_tag + carburant Besondere
+  const umsatzPoolCt = pauschalUmsatzCt;                   // umsatzanteil
+  const pauschalGesamtCt = tagePoolCt + umsatzPoolCt;
 
   let rows = [...bs.values()];
-  const schluessel = pauschalSchluessel(rows);
+  const schluesselTage = pauschalSchluessel(rows);
+  const gesamtErloesCt = rows.reduce((s, r) => s + (r.erloesCt || 0), 0);
 
-  // Répartition de la Pauschal-Umlage (traçable par ligne).
+  // Répartition traçable : pool pro_kopf_tag par Einsatz-Tage, pool umsatzanteil
+  // par part d'Erlös (repli parts égales). Dernière ligne absorbe l'arrondi.
   let verteiltCt = 0;
   rows.forEach((r, i) => {
-    const anteil = schluessel(r);
-    // Dernière ligne absorbe l'arrondi pour que Σ = pauschalGesamtCt exact.
-    r.pauschalCt = (i === rows.length - 1)
-      ? pauschalGesamtCt - verteiltCt
-      : Math.round(pauschalGesamtCt * anteil);
+    if (i === rows.length - 1) { r.pauschalCt = pauschalGesamtCt - verteiltCt; }
+    else {
+      const tagePart = Math.round(tagePoolCt * schluesselTage(r));
+      const umsatzPart = gesamtErloesCt > 0
+        ? Math.round(umsatzPoolCt * ((r.erloesCt || 0) / gesamtErloesCt))
+        : (rows.length ? Math.round(umsatzPoolCt / rows.length) : 0);
+      r.pauschalCt = tagePart + umsatzPart;
+    }
     verteiltCt += r.pauschalCt;
   });
   if (!rows.length) verteiltCt = 0;
@@ -520,10 +548,21 @@ export function expandRecurring(positionen, { maxSteps = 60 } = {}) {
   }
   return out;
 }
+// Taux (Satz) : un coût peut être défini comme montant fixe OU comme taux
+// (€/Einsatztag, €/Einsatz) → le montant = taux × base de la période (Wortlaut 19.07).
+export const EINHEIT = ["einsatztag", "einsatz"];
+export function einheitLabel(e) {
+  return ({ einsatztag: "€ / Einsatztag", einsatz: "€ / Einsatz" })[e] || "€ / Einsatztag";
+}
 export function eigeneKostenFehler(k) {
   const x = k || {};
   if (!EIGEN_KATEGORIEN.includes(x.kategorie)) return "Kategorie wählen";
   if (x.kategorie === "frei" && !clean(x.kategorieFrei)) return "Freie Kategorie: Bezeichnung ist Pflicht";
+  if (x.satzModus === "satz") {
+    if (x.satz == null || String(x.satz) === "" || isNaN(+x.satz)) return "Satz ist Pflicht";
+    if (+x.satz < 0) return "Satz darf nicht negativ sein";
+    return null;
+  }
   if (x.betrag == null || String(x.betrag) === "" || isNaN(+x.betrag)) return "Betrag ist Pflicht";
   if (+x.betrag < 0) return "Betrag darf nicht negativ sein";
   return null;

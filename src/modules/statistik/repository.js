@@ -90,6 +90,10 @@ const kv = {
       // besoin de le re-saisir chaque période. rhythmus + fin de validité optionnelle.
       rhythmus: k.rhythmus || "einmalig",
       guelltigBis: k.guelltigBis || null,
+      // Taux (Wortlaut 19.07) : montant fixe OU taux × base (€/Einsatztag, €/Einsatz).
+      satzModus: k.satzModus === "satz" ? "satz" : "betrag",
+      satz: k.satzModus === "satz" ? (+k.satz || 0) : null,
+      einheit: k.satzModus === "satz" ? (k.einheit || "einsatztag") : null,
       erstelltRolle: "statistiker",
       eigen: true,
     };

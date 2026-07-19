@@ -24,6 +24,7 @@ import {
   zuordnungStatusInfo, kostenZuordnungListe, kostenPositionLabel,
   rentabilitaetJeBaustelle, SORT_FELDER, defizitAnalyse,
   EIGEN_KATEGORIEN, eigeneKostenFehler, expandRecurring, RHYTHMUS, rhythmusLabel,
+  EINHEIT, einheitLabel,
 } from "../logic.js";
 import { ausgangNummern } from "../../ln/rechnung.js";
 // Export premium (gabarit unique navy/or — PLAN-V2 §11)
@@ -451,7 +452,7 @@ function sortLabel(f) {
 //  3) KOSTENMODELL — Kosten propres (flexible) + remontées (lecture)
 // ============================================================
 function KostenTab({ st, data, toast }) {
-  const leer = { kategorie: "frei", kategorieFrei: "", bezeichnung: "", betrag: "", datum: isoDay(new Date()), baustelle: "", verteilungsregel: "direkt", rhythmus: "einmalig", guelltigBis: "" };
+  const leer = { kategorie: "frei", kategorieFrei: "", bezeichnung: "", betrag: "", datum: isoDay(new Date()), baustelle: "", verteilungsregel: "direkt", rhythmus: "einmalig", guelltigBis: "", satzModus: "betrag", satz: "", einheit: "einsatztag" };
   const [form, setForm] = useState(leer);
   const namen = useMemo(() => baustellenNamen(data), [data]);
 
@@ -487,22 +488,42 @@ function KostenTab({ st, data, toast }) {
             <label>{tt("Bezeichnung")}
               <input className="inp" value={form.bezeichnung} onChange={(e) => setForm({ ...form, bezeichnung: e.target.value })} />
             </label>
-            <label>{tt("Betrag")} (€)
-              <input className="inp" inputMode="decimal" value={form.betrag} onChange={(e) => setForm({ ...form, betrag: e.target.value })} />
+            <label>{tt("Kostenart")}
+              <select className="inp" value={form.satzModus}
+                onChange={(e) => setForm({ ...form, satzModus: e.target.value,
+                  ...(e.target.value === "satz" ? { baustelle: "", verteilungsregel: form.verteilungsregel === "direkt" ? "pro_kopf_tag" : form.verteilungsregel } : {}) })}>
+                <option value="betrag">{tt("Fester Betrag")}</option>
+                <option value="satz">{tt("Satz (auto berechnet)")}</option>
+              </select>
             </label>
+            {form.satzModus === "satz" ? <>
+              <label>{tt("Satz")} (€)
+                <input className="inp" inputMode="decimal" value={form.satz} onChange={(e) => setForm({ ...form, satz: e.target.value })} />
+              </label>
+              <label>{tt("Einheit")}
+                <select className="inp" value={form.einheit} onChange={(e) => setForm({ ...form, einheit: e.target.value })}>
+                  {EINHEIT.map((u) => <option key={u} value={u}>{einheitLabel(u)}</option>)}
+                </select>
+              </label>
+            </> : (
+              <label>{tt("Betrag")} (€)
+                <input className="inp" inputMode="decimal" value={form.betrag} onChange={(e) => setForm({ ...form, betrag: e.target.value })} />
+              </label>
+            )}
             <label>{tt("Datum")}
               <input className="inp" type="date" value={form.datum} onChange={(e) => setForm({ ...form, datum: e.target.value })} />
             </label>
             <label>{tt("Baustelle")}
-              <select className="inp" value={form.baustelle} onChange={(e) => setForm({ ...form, baustelle: e.target.value })}>
+              <select className="inp" value={form.baustelle} disabled={form.satzModus === "satz"} onChange={(e) => setForm({ ...form, baustelle: e.target.value })}>
                 <option value="">{tt("— Pauschal / global —")}</option>
                 {namen.map((n) => <option key={n} value={n}>{n}</option>)}
               </select>
             </label>
             <label>{tt("Verteilung")}
               <select className="inp" value={form.verteilungsregel} onChange={(e) => setForm({ ...form, verteilungsregel: e.target.value })}>
-                <option value="direkt">{verteilungLabel("direkt")}</option>
+                {form.satzModus !== "satz" && <option value="direkt">{verteilungLabel("direkt")}</option>}
                 <option value="pro_kopf_tag">{verteilungLabel("pro_kopf_tag")}</option>
+                <option value="umsatzanteil">{tt("nach Umsatzanteil")}</option>
               </select>
             </label>
             <label>{tt("Rhythmus")}
@@ -529,11 +550,14 @@ function KostenTab({ st, data, toast }) {
             {st.eigeneKosten.map((k) => (
               <div key={k.id} className="kf-item blau">
                 <div className="kf-item-h"><b className="kf-item-t">💶 {kostenPositionLabel(k)}</b>
-                  <span className="kf-chip blau">{eur(k.betrag)}</span></div>
+                  <span className="kf-chip blau">{k.satzModus === "satz"
+                    ? `${eur(k.satz)} / ${k.einheit === "einsatz" ? tt("Einsatz") : tt("Einsatztag")}`
+                    : eur(k.betrag)}</span></div>
                 <div className="kf-item-z">
                   <span>{kostenKategorieLabel(k.kategorie)}</span>
                   <span>📅 {tag(k.datum)}</span>
                   <span>🎯 {k.baustelle || tt("Pauschal / global")}</span>
+                  {k.verteilungsregel === "umsatzanteil" && <span>📊 {tt("nach Umsatzanteil")}</span>}
                   {k.rhythmus && k.rhythmus !== "einmalig" &&
                     <span>🔁 {tt(rhythmusLabel(k.rhythmus))}{k.guelltigBis ? ` → ${tag(k.guelltigBis)}` : ""}</span>}
                 </div>
