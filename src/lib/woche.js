@@ -48,7 +48,11 @@ export function computeWeek(week,nameOf){const E0=weekEinsaetze(week),BD=blockDa
   const doppel=Object.entries(dk).filter(([,l])=>l.length>1).map(([k,list])=>({name:k.split("|")[0],tag:+k.split("|")[1],list}));
   const pend=BD.filter(b=>statusWirkung(b.status).pending);
   return{schichten:E.length,net:E.reduce((s,e)=>s+e.net,0),bstTage:BD.length,maCount:new Set(E.map(e=>nm(e))).size,
-    perMA,perFn,status,kritisch:BD.filter(b=>b.kritisch).length,oLN:BD.filter(b=>!b.ln).length,oRE:BD.filter(b=>!b.re).length,doppel,pend};}
+    // 508/509 : un jour STORNIERT n'exige aucun Nachweis (ni LN ni RE) ; un Ausfall
+    // (bezahlt/unbezahlt) reste dû → seul « Storniert » sort de l'obligation.
+    perMA,perFn,status,kritisch:BD.filter(b=>b.kritisch).length,
+    oLN:BD.filter(b=>!b.ln&&clean(b.status)!=="Storniert").length,
+    oRE:BD.filter(b=>!b.re&&clean(b.status)!=="Storniert").length,doppel,pend};}
 export function allEinsaetze(data){return data.weeks.flatMap((w,wi)=>weekEinsaetze(w).map(e=>({...e,wi,monday:w.monday})));}
 export function weekIndexForDate(data,date){const t=date.getTime();
   return data.weeks.findIndex(w=>{const m=revDate(w.monday);if(!m)return false;

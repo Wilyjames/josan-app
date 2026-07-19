@@ -128,7 +128,11 @@ export function useMeineSchichten(name, sd) {
         const week = await planungRepository.readWeek(tag);
         if (!week) continue;
         for (const e of weekEinsaetze(week)) {
-          if (e.name !== name || !e.wirk.zaehlt) continue;
+          // 508/509 : pas de Kraftstoff-Anfrage pour un jour Storniert NI Ausfallschicht
+          // (payé ou non). statusWirkung.fuel est faux pour toutes ces variantes,
+          // vrai pour une Schicht normale/Erfolgreich (contrairement à .zaehlt qui
+          // reste vrai pour « Ausfall bezahlt »).
+          if (e.name !== name || !e.wirk.fuel) continue;
           const datum = dayDate(week.monday, e.tag);
           if (!datum || datum < ab) continue;
           out.push({

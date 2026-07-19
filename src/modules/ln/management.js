@@ -113,6 +113,10 @@ export function lnManagementListe(week, lnState = {}, sd = null) {
       const lnStatus = mapStatus(rec, planX);
       const reFlag = isX(D.re);
       const zaehlt = !!wirk.zaehlt;
+      // 508/509 : le Nachweis (LN/RE) reste dû pour un Ausfallschicht (payé OU non) ;
+      // SEUL un jour Storniert n'exige aucun Nachweis. (≠ zaehlt, qui exempte à tort
+      // les Ausfall unbezahlt/offen.)
+      const nachweisPflichtig = clean(D.status) !== "Storniert";
       out.push({
         bi, d, key,
         title: (b.titles && b.titles[d]) || fallback,
@@ -140,8 +144,9 @@ export function lnManagementListe(week, lnState = {}, sd = null) {
         grundId: (rec && rec.grundId) || "",
         anzahlAblehnungen: (rec && rec.anzahlAblehnungen) || 0,
         verdachtFalschZugeordnet: !!(rec && rec.verdachtFalschZugeordnet),
-        needsLn: zaehlt && lnStatus !== "akzeptiert",
-        needsRe: zaehlt && !reFlag,
+        nachweisPflichtig,
+        needsLn: nachweisPflichtig && lnStatus !== "akzeptiert",
+        needsRe: nachweisPflichtig && !reFlag,
       });
     }
   });
@@ -176,7 +181,7 @@ export function sakraZiele(e) {
  *  manquant). Les fichiers reçus (eingereicht) y figurent aussi — le LN
  *  manque tant qu'il n'est pas akzeptiert. */
 export const arbeitsliste = (liste) =>
-  (liste || []).filter((e) => e.zaehlt && (e.needsLn || e.needsRe));
+  (liste || []).filter((e) => (e.nachweisPflichtig ?? e.zaehlt) && (e.needsLn || e.needsRe));
 
 /** File de Prüfung : LN reçus qui attendent une décision. */
 export const pruefliste = (liste) =>
@@ -186,7 +191,7 @@ export const pruefliste = (liste) =>
 export function mgmtBilanz(liste) {
   const z = { gesamt: 0, ohneLn: 0, ohneRe: 0, zuPruefen: 0, abgelehnt: 0, komplett: 0 };
   for (const e of liste || []) {
-    if (!e.zaehlt) continue;
+    if (!(e.nachweisPflichtig ?? e.zaehlt)) continue;
     z.gesamt++;
     if (e.lnStatus === "eingereicht") z.zuPruefen++;
     if (e.lnStatus === "abgelehnt") z.abgelehnt++;
@@ -247,7 +252,10 @@ export function lnBaustellenboxen(week, lnState = {}, sd = null) {
       if (D.uhrzeit || D.kunde || D.anr) aktiveTage.push(d);
     }
     if (!aktiveTage.length) return;
-    const zaehlendTage = aktiveTage.filter((d) => statusWirkung((b.days[d] || {}).status).zaehlt);
+    // 508/509 : dans le contexte LN/RE, « les jours qui comptent » = ceux qui
+    // exigent un Nachweis = tous SAUF Storniert (un Ausfallschicht payé OU non
+    // reste dû ; seul Storniert n'exige aucun Nachweis/Zuordnung).
+    const zaehlendTage = aktiveTage.filter((d) => clean((b.days[d] || {}).status) !== "Storniert");
     const spanTage = zaehlendTage.length ? zaehlendTage : aktiveTage;
     const vonD = spanTage[0], bisD = spanTage[spanTage.length - 1];
     const von = dayDate(week.monday, vonD), bis = dayDate(week.monday, bisD);
@@ -294,7 +302,7 @@ export function lnBaustellenboxen(week, lnState = {}, sd = null) {
       sakra: sak ? sak.name : "",
       sakraTel: (sakM && sakM.tel) || (sak && sak.tel) || "",
       sakraMail: (sakM && sakM.email) || "",
-      ap, boxRec, lnStatus, quelle, reFlag, zaehlt,
+      ap, boxRec, lnStatus, quelle, reFlag, zaehlt, nachweisPflichtig: zaehlt,
       needsLn: zaehlt && lnStatus !== "akzeptiert",
       needsRe: zaehlt && !reFlag,
       zuordnungTyp: (boxRec && boxRec.typ) || (lnStatus === "akzeptiert" ? "manuell" : "vorschlag"),
@@ -313,7 +321,7 @@ export function lnBaustellenboxen(week, lnState = {}, sd = null) {
 
 /** File de travail par box : ce qui reste à zuordnen (LN et/ou RE manquant). */
 export const boxenArbeitsliste = (boxen) =>
-  (boxen || []).filter((e) => e.zaehlt && (e.needsLn || e.needsRe));
+  (boxen || []).filter((e) => (e.nachweisPflichtig ?? e.zaehlt) && (e.needsLn || e.needsRe));
 
 // ------------------------------------------------------------
 //  Leistungszeitraum sur PLUSIEURS Baustellen (Wortlaut §86 : « il doit aussi

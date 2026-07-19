@@ -183,6 +183,43 @@ describe("arbeitsliste / pruefliste / mgmtBilanz", () => {
   });
 });
 
+// 508/509 : Storniert = aucun Nachweis exigé ; Ausfallschicht (payé OU non) = LN/RE
+// TOUJOURS dû (≠ Lohn-zählend). On distingue nachweisPflichtig de zaehlt.
+describe("508/509 — Nachweispflicht: Storniert exempté, Ausfall dû", () => {
+  function mkWeekAusfall() {
+    const b = emptyBlock();
+    b.titles[0] = "Ausfall-Bau"; b.titles[1] = "Storno-Bau";
+    // Lu : Ausfallschicht unbezahlt (Lohn zählt NICHT, aber LN/RE bleibt Pflicht)
+    b.days[0] = { ...b.days[0], uhrzeit: "07:00-17:00", kunde: "InfraGo", status: "Ausfallschicht unbezahlt" };
+    // Ma : Storniert (kein Nachweis)
+    b.days[1] = { ...b.days[1], uhrzeit: "07:00-17:00", kunde: "InfraGo", status: "Storniert" };
+    b.pers = [mkPers()];
+    b.pers[0].perDay[0] = { funktion: "150 SA", gemeldet: "Ben", abgerechnet: "", auto: "" };
+    b.pers[0].perDay[1] = { funktion: "150 SA", gemeldet: "Ben", abgerechnet: "", auto: "" };
+    return { tag: TAG, monday: new Date(2026, 6, 13).toISOString(), blocks: [b] };
+  }
+  const liste = lnManagementListe(mkWeekAusfall(), {}, sd);
+  const ausfall = liste.find((e) => e.title === "Ausfall-Bau");
+  const storno = liste.find((e) => e.title === "Storno-Bau");
+
+  it("Ausfallschicht unbezahlt : nachweisPflichtig ✓ mais zaehlt (Lohn) ✗", () => {
+    expect(ausfall.zaehlt).toBe(false);            // ne compte pas pour le Lohn
+    expect(ausfall.nachweisPflichtig).toBe(true);  // mais LN/RE reste dû
+    expect(ausfall.needsLn).toBe(true);
+    expect(ausfall.needsRe).toBe(true);
+  });
+  it("Storniert : aucun Nachweis exigé", () => {
+    expect(storno.nachweisPflichtig).toBe(false);
+    expect(storno.needsLn).toBe(false);
+    expect(storno.needsRe).toBe(false);
+  });
+  it("arbeitsliste inclut l'Ausfall (dû) mais pas le Storno", () => {
+    const titel = arbeitsliste(liste).map((e) => e.title);
+    expect(titel).toContain("Ausfall-Bau");
+    expect(titel).not.toContain("Storno-Bau");
+  });
+});
+
 describe("P4-Korr — lnBaustellenboxen (1 LN par Baustellenbox sur un Leistungszeitraum)", () => {
   const boxen = lnBaustellenboxen(mkWeek(), lnState, sd);
   it("une box par bloc ; Homburg (storniert) non zählend", () => {
