@@ -125,6 +125,16 @@ describe("autoTodos — recensement des anomalies", () => {
   it("pas de Schicht-Vorschlag si 0", () => {
     expect(autoTodos({ schichtUnbestaetigt: 0 }, NOW)).toEqual([]);
   });
+  it("Rechnung / Anfrage / Kosten-Anomalie → drafts vers lnb / kraftstoff / statistiker", () => {
+    const v = autoTodos({
+      rechnungOffen: [{ baustelle: "KL Hbf", key: "w|0" }],
+      anfrageOffen: [{ id: "a7", mitarbeiter: "Daniel" }],
+      kostenAnomalie: [{ id: "b3", titel: "Diff auffällig" }],
+    }, NOW);
+    expect(v.find((x) => x.vorschlagKey === "auto:re:w|0").besitzerRolle).toBe("lnb");
+    expect(v.find((x) => x.vorschlagKey === "auto:anfrage:a7").besitzerRolle).toBe("kraftstoff");
+    expect(v.find((x) => x.vorschlagKey === "auto:kosten:b3").besitzerRolle).toBe("statistiker");
+  });
 });
 
 describe("neueVorschlaege — dédup", () => {

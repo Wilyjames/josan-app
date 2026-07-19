@@ -46,8 +46,26 @@ function useVorschlaege({ drole, week, lnState, mitarbeiter, todos }) {
     const lnListe = week ? lnManagementListe(week, lnState || {}) : [];
     const lnOffen = arbeitsliste(lnListe).filter((e) => e.needsLn)
       .map((e) => ({ baustelle: e.title, key: e.key, id: e.key }));
+    const cl = (x) => String(x || "").trim();
+    // Rechnung fehlt : Baustelle active dieser Woche ohne RE-Haken/Rechnungs-Nr.
+    const rechnungOffen = [];
+    if (week) (week.blocks || []).forEach((b, bi) => {
+      const titel = (b.titles || []).find(Boolean) || "";
+      const aktiv = (b.days || []).some((d) => cl(d && d.uhrzeit) || cl(d && d.kunde) || cl(d && d.anr));
+      const hatRe = cl(b.rechnr) || (b.days || []).some((d) => String(d && d.re) === "X");
+      if (titel && aktiv && !hatRe) rechnungOffen.push({ baustelle: titel, key: `${week.tag}|${bi}` });
+    });
+    // Anfrage Kraftstoff eingereicht (wartet auf Bearbeitung).
+    const anfrageOffen = anfragen.filter((a) => a.status === "eingereicht")
+      .map((a) => ({ id: a.id, mitarbeiter: a.mitarbeiter || a.name }));
+    // Anomalie de coût : Tankbeleg deutlich unter dem gesendeten Betrag.
+    const kostenAnomalie = anfragen.filter((a) => a.beleg && a.beleg.belegBetrag != null
+      && a.beleg.betragGesendet != null && (a.beleg.belegBetrag - a.beleg.betragGesendet) <= -20)
+      .map((a) => ({ id: a.beleg.id, titel: `Tankbeleg-Differenz auffällig${a.mitarbeiter ? ": " + (a.mitarbeiter || a.name) : ""}`,
+        beschreibung: "Beleg deutlich unter dem gesendeten Betrag — prüfen." }));
     const drafts = autoTodos({
       lnOffen, belegeFehlen, dokAblauf,
+      rechnungOffen, anfrageOffen, kostenAnomalie,
       schichtUnbestaetigt: ub.badge || 0,
     });
     return neueVorschlaege(vorschlaegeFuer(drafts, drole), todos || []);

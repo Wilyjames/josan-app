@@ -143,6 +143,7 @@ export function autoTodos(anomalien = {}, now = new Date()) {
   const V = [];
   const {
     lnOffen = [], belegeFehlen = [], dokAblauf = [], schichtUnbestaetigt = [],
+    rechnungOffen = [], anfrageOffen = [], kostenAnomalie = [],
   } = anomalien;
 
   for (const x of lnOffen) {
@@ -180,6 +181,39 @@ export function autoTodos(anomalien = {}, now = new Date()) {
       prioritaet: ex ? "kritisch" : "wichtig", quelle: "auto_vorschlag",
       refTabelle: "ma_dokumente", refId: x.refId || null,
       deadline: ex ? isoInTagen(-1, now) : isoInTagen(Math.max(1, +x.tage || 7), now),
+    });
+  }
+  for (const x of rechnungOffen) {
+    const ref = x.key || x.baustelle || "";
+    V.push({
+      vorschlagKey: "auto:re:" + ref,
+      besitzerRolle: "lnb",
+      titel: `Rechnung fehlt: ${x.baustelle || "Baustelle"}`,
+      beschreibung: "System-Radar: Baustelle dieser Woche ohne zugeordnete Rechnung.",
+      prioritaet: "wichtig", quelle: "auto_vorschlag",
+      refTabelle: "rechnungen", refId: null, deadline: isoInTagen(3, now),
+    });
+  }
+  for (const x of anfrageOffen) {
+    const ref = x.id || x.mitarbeiter || "";
+    V.push({
+      vorschlagKey: "auto:anfrage:" + ref,
+      besitzerRolle: "kraftstoff",
+      titel: `Kraftstoff-Anfrage unbearbeitet${x.mitarbeiter ? ": " + x.mitarbeiter : ""}`,
+      beschreibung: "Eine eingereichte Kraftstoff-Anfrage wartet auf Bearbeitung.",
+      prioritaet: "wichtig", quelle: "auto_vorschlag",
+      refTabelle: "kraftstoff_anfragen", refId: x.id || null, deadline: isoInTagen(1, now),
+    });
+  }
+  for (const x of kostenAnomalie) {
+    const ref = x.id || x.ref || "";
+    V.push({
+      vorschlagKey: "auto:kosten:" + ref,
+      besitzerRolle: "statistiker",
+      titel: x.titel || "Kosten-Anomalie prüfen",
+      beschreibung: x.beschreibung || "Auffällige Abweichung bei den Kosten — bitte prüfen.",
+      prioritaet: "wichtig", quelle: "auto_vorschlag",
+      refTabelle: "kosten", refId: x.id || null, deadline: isoInTagen(3, now),
     });
   }
   // Schichten non bestätigt : agrégé (nombre) OU liste détaillée.
