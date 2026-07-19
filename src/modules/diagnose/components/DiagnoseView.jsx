@@ -20,6 +20,7 @@ import { belegFehlt } from "../../kraftstoff/logic.js";
 import { laeuftAbListe } from "../../verwaltung/logic.js";
 import { lnManagementListe, arbeitsliste } from "../../ln/management.js";
 import { getFehler, clearFehler, DIAG_MAX } from "../errorLog.js";
+import { backupHerunterladen, backupWiederherstellen, backupPruefen } from "../../../lib/backup.js";
 import {
   STUFE, schlimmsteStufe, speicherStatistik, fmtBytes,
   anomalienKarten, anomalienGesamt, fehlerZusammenfassung, hatSpeicherWarnung, synchroStatus,
@@ -138,6 +139,36 @@ export default function DiagnoseView(props) {
     toast && toast(tt("Fehler-Journal geleert"));
   };
 
+  // ---- Datensicherung (Backup / Wiederherstellung) — Wortlaut « restauration » ----
+  const [bkBusy, setBkBusy] = useState(false);
+  const backupSpeichern = async () => {
+    setBkBusy(true);
+    try { const bk = await backupHerunterladen(); toast && toast("✓ " + tt("Backup erstellt") + " (" + bk.schluessel + " " + tt("Einträge") + ")"); }
+    catch (e) { toast && toast(tt("Backup fehlgeschlagen") + ": " + e.message, "err"); }
+    finally { setBkBusy(false); }
+  };
+  const backupLaden = (ev) => {
+    const f = ev.target.files && ev.target.files[0];
+    ev.target.value = ""; // permet de recharger le même fichier
+    if (!f) return;
+    const reader = new FileReader();
+    reader.onload = async () => {
+      let obj = null;
+      try { obj = JSON.parse(reader.result); } catch { toast && toast(tt("Datei ist kein gültiges JSON."), "err"); return; }
+      const fehler = backupPruefen(obj);
+      if (fehler) { toast && toast(tt(fehler), "err"); return; }
+      if (!confirm(tt("Backup vom") + " " + (obj.erstelltAm ? new Date(obj.erstelltAm).toLocaleString() : "?") + " " + tt("wiederherstellen? Bestehende Daten werden überschrieben."))) return;
+      setBkBusy(true);
+      try {
+        const r = await backupWiederherstellen(obj);
+        toast && toast("✓ " + tt("Wiederhergestellt") + " (" + r.geschrieben + " " + tt("Einträge") + ", " + r.wochen + " " + tt("Wochen") + ") — " + tt("App wird neu geladen …"));
+        setTimeout(() => { try { window.location.reload(); } catch { /* noop */ } }, 1200);
+      } catch (e) { toast && toast(tt("Wiederherstellung fehlgeschlagen") + ": " + e.message, "err"); }
+      finally { setBkBusy(false); }
+    };
+    reader.readAsText(f);
+  };
+
   return (
     <div className="diagnose">
       {/* En-tête : santé globale */}
@@ -228,6 +259,21 @@ export default function DiagnoseView(props) {
             ))}
           </div>
         )}
+      </Sec>
+
+      {/* (f) Datensicherung — Backup herunterladen / Wiederherstellen (nur Admin) */}
+      <Sec n="💾" t="DATENSICHERUNG & WIEDERHERSTELLUNG"
+        sub="Vollständige Momentaufnahme des gesamten Anwendungsstands (Planung, Stammdaten, alle Bereiche) als JSON-Datei — lokal gespeichert, wird nirgendwohin gesendet. Zum Wiederherstellen die Datei einlesen.">
+        <div className="kf-lt-akt" style={{ flexWrap: "wrap", gap: 8 }}>
+          <button className="btn-prim" disabled={bkBusy} onClick={backupSpeichern}>⬇ {tt("Backup herunterladen")}</button>
+          <label className={"btn-ghost" + (bkBusy ? " disabled" : "")} style={{ cursor: bkBusy ? "default" : "pointer" }}>
+            ♻ {tt("Aus Datei wiederherstellen")}
+            <input type="file" accept="application/json,.json" style={{ display: "none" }} disabled={bkBusy} onChange={backupLaden} />
+          </label>
+        </div>
+        <div className="hint" style={{ marginTop: 8 }}>
+          ⚠ {tt("Die Wiederherstellung überschreibt den aktuellen Stand. Vorher am besten ein frisches Backup herunterladen.")}
+        </div>
       </Sec>
     </div>
   );
