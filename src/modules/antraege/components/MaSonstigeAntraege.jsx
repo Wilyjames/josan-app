@@ -59,25 +59,29 @@ function CheckinBlock({ me, week, sa, toast }) {
 
 // ---------- Antrag : Tausch / Vorschuss ----------
 const LEER = { typ: "tausch", betrag: "", grund: "", zielMitarbeiterId: "" };
-function AntragBlock({ me, mitarbeiter, sa, toast }) {
-  const [f, setF] = useState(LEER);
+// fixTyp : rend le formulaire pour UN seul type (Tausch OU Vorschuss) — les deux
+// sont désormais découplés en sections distinctes (Wortlaut 19.07 : « chez les MA
+// Tausch et Vorschuss doivent être décollés »).
+function AntragBlock({ me, mitarbeiter, sa, toast, fixTyp }) {
+  const [f, setF] = useState({ ...LEER, typ: fixTyp || "tausch" });
   const patch = (p) => setF((x) => ({ ...x, ...p }));
   const kollegen = (mitarbeiter || []).filter((m) => m.id !== me.id);
   const stellen = async () => {
     try {
       await sa.antragStellen({ ...f, mitarbeiterId: me.id, name: me.name });
-      toast && toast("✓ " + tt("Antrag gesendet")); setF(LEER);
+      toast && toast("✓ " + tt("Antrag gesendet")); setF({ ...LEER, typ: fixTyp || "tausch" });
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
   const fehler = antragFehler({ ...f, mitarbeiterId: me.id });
   return (
     <div>
-      <div className="sa-typ no-print">
-        {ANTRAG_TYP.map((tp) => (
-          <button key={tp} className={f.typ === tp ? "on" : ""} onClick={() => patch({ typ: tp })}>
-            {typInfo(tp).ic} {tt(typInfo(tp).label)}</button>
-        ))}
-      </div>
+      {!fixTyp &&
+        <div className="sa-typ no-print">
+          {ANTRAG_TYP.map((tp) => (
+            <button key={tp} className={f.typ === tp ? "on" : ""} onClick={() => patch({ typ: tp })}>
+              {typInfo(tp).ic} {tt(typInfo(tp).label)}</button>
+          ))}
+        </div>}
       <div className="fp-form">
         {f.typ === "vorschuss" &&
           <label className="lbl">{tt("Betrag")} *
@@ -115,8 +119,14 @@ export default function MaSonstigeAntraege({ me, mitarbeiter = [], week, toast, 
 
       <section className="sec">
         <div className="sec-h"><span className="sec-n">🔄</span>
-          <span className="sec-t">{tt("TAUSCH / VORSCHUSS BEANTRAGEN")}</span></div>
-        <div className="sec-b"><AntragBlock me={me} mitarbeiter={mitarbeiter} sa={sa} toast={toast} /></div>
+          <span className="sec-t">{tt("SCHICHT-TAUSCH BEANTRAGEN")}</span></div>
+        <div className="sec-b"><AntragBlock me={me} mitarbeiter={mitarbeiter} sa={sa} toast={toast} fixTyp="tausch" /></div>
+      </section>
+
+      <section className="sec">
+        <div className="sec-h"><span className="sec-n">💶</span>
+          <span className="sec-t">{tt("VORSCHUSS BEANTRAGEN")}</span></div>
+        <div className="sec-b"><AntragBlock me={me} mitarbeiter={mitarbeiter} sa={sa} toast={toast} fixTyp="vorschuss" /></div>
       </section>
 
       {meine.length > 0 &&

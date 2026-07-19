@@ -4841,7 +4841,7 @@ function AntragModal({typ,onClose,onSubmit,shifts}){
     if(typ==="tausch"&&!von)return alert(tt("Bitte Schicht wählen."));
     let fileAtt;
     const f=fRef.current?.files?.[0];
-    if(typ==="krank"&&f){setBusy(true);
+    if((typ==="krank"||typ==="urlaub")&&f){setBusy(true);
       try{fileAtt=await prepFile(f,1400);}
       catch(err){setBusy(false);return alert(err.message);}}
     onSubmit(typ,{von:typ==="tausch"?undefined:(von||undefined),bis:typ==="tausch"?undefined:(bis||von||undefined),
@@ -4862,7 +4862,12 @@ function AntragModal({typ,onClose,onSubmit,shifts}){
         <div className="row2"><div><label className="lbl">{tt("Von")}</label><input type="date" className="inp" value={von} onChange={e=>setVon(e.target.value)}/></div>
           <div><label className="lbl">{tt("Bis")}</label><input type="date" className="inp" value={bis} onChange={e=>setBis(e.target.value)}/></div></div>
         <label className="lbl">{tt("Anmerkung (optional)")}</label>
-        <textarea className="inp ta" rows={3} value={detail} onChange={e=>setDetail(e.target.value)} placeholder={tt("z. B. Familienfeier")}/></>}
+        <textarea className="inp ta" rows={3} value={detail} onChange={e=>setDetail(e.target.value)} placeholder={tt("z. B. Familienfeier")}/>
+        <label className="lbl">{tt("Dokument (optional — z. B. Nachweis / Buchung)")}</label>
+        <label className="btn-ghost filebtn full">{I.camera}<span>{fname||tt("Foto / PDF auswählen")}</span>
+          <input ref={fRef} type="file" accept="image/*,application/pdf" style={{display:"none"}}
+            onChange={e=>setFname(e.target.files?.[0]?.name||"")}/></label>
+        {fname&&<button type="button" className="linkbtn" style={{color:C.red}} onClick={()=>{if(fRef.current)fRef.current.value="";setFname("");}}>✕ {tt("Datei entfernen")}</button>}</>}
       {typ==="krank"&&<>
         <div className="row2"><div><label className="lbl">Krank von</label><input type="date" className="inp" value={von} onChange={e=>setVon(e.target.value)}/></div>
           <div><label className="lbl">Bis (voraussichtlich)</label><input type="date" className="inp" value={bis} onChange={e=>setBis(e.target.value)}/></div></div>
