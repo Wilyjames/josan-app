@@ -122,7 +122,22 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast }) {
                 </label>
               ))}
             </>}
-            <label className="lbl">{tt("Bearbeitungs-Notiz (Pflicht — dokumentiert die Annahme)")}</label>
+            {(() => {
+              const b = parseFloat(String(betrag).replace(",", "."));
+              const vs = a.betragVorschlag;
+              const diff = (b >= 0 && vs != null) ? Math.round((b - vs) * 100) / 100 : null;
+              if (diff == null || Math.abs(diff) < 0.005) return null;
+              return <div className="kf-abl" style={{ background: "#FFF6E9", color: "#8A4B00" }}>
+                ⚠ {tt("Abweichung zum Vorschlag")}: {diff > 0 ? "+" : ""}{euro(diff)} — {tt("bitte unten begründen (für Teamleitung/GF/Administrator sichtbar).")}
+              </div>;
+            })()}
+            {(() => {
+              const b = parseFloat(String(betrag).replace(",", "."));
+              const abweicht = b >= 0 && a.betragVorschlag != null && Math.abs(b - a.betragVorschlag) >= 0.005;
+              return <label className="lbl">{abweicht
+                ? tt("Begründung der Abweichung (Pflicht — warum weicht der gesendete Betrag vom Vorschlag ab?)")
+                : tt("Bearbeitungs-Notiz (Pflicht — dokumentiert die Annahme)")}</label>;
+            })()}
             <textarea className="inp ta" rows={2} value={notiz}
               placeholder={tt("z. B. Materialfahrt bestätigt, Betrag auf Standardroute angepasst …")}
               onChange={(e) => setNotiz(e.target.value)} />

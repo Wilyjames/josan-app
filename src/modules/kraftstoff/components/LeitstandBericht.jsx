@@ -8,6 +8,7 @@ import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
 import { C } from "../../../styles.js";
 import { berichtAggregat, anfragenImZeitraum, routenPunkte } from "../logic.js";
+import KraftstoffAbweichungen from "./KraftstoffAbweichungen.jsx";
 
 const PERIODEN_UI = [["tag", "Tag"], ["woche", "Woche"], ["monat", "Monat"], ["jahr", "Jahr"]];
 
@@ -73,6 +74,7 @@ export default function LeitstandBericht({ lt }) {
     () => berichtAggregat(lt.anfragen, periode), [lt.anfragen, periode]);
 
   return (
+    <>
     <section className="sec">
       <div className="sec-h"><span className="sec-n">Σ</span>
         <span className="sec-t">{tt("BERICHT — BAUSTELLEN vs BESONDERHEITEN")}</span></div>
@@ -135,5 +137,7 @@ export default function LeitstandBericht({ lt }) {
       <div className="hint">{tt("Abgelehnte Anfragen kosten nichts und fließen nicht ein. „Vorschlag“ = Summe der berechneten Schätzungen, „Freigegeben“ = Summe der von dir fixierten Beträge — auf den Cent.")}</div>
       <div className="hint">{tt("Die Zahlen sind DYNAMISCH: jede genehmigte Anfrage — mit ihren Umwegen, ihrem Start- und Endpunkt — verändert den jeweiligen Volet (Baustellen oder Besonderheiten). Zeile anklicken zeigt die echten Routen.")}</div>
     </section>
+    <KraftstoffAbweichungen />
+    </>
   );
 }

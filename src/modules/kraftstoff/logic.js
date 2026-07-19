@@ -451,12 +451,46 @@ export function kmDerAnfrage(a) {
   return gesamtKm({ kmEinfach: a.kmEinfach, hinRueck: a.hinRueck, umwege: a.umwege });
 }
 
-/** Montant engagé d'une Anfrage : freigegeben si tranché, sinon le Vorschlag. */
+/** Montant engagé d'une Anfrage : freigegeben si tranché, sinon le Vorschlag.
+ *  C'est CE montant (le freigegeben = effectivement envoyé au MA) qui remonte
+ *  dans les Kosten (kraftstoffProBaustelle → Statistiker), JAMAIS le Vorschlag
+ *  seul (Wortlaut 19.07). Le Vorschlag n'est qu'une aide au calcul. */
 export function betragDerAnfrage(a) {
   if (!a) return 0;
   if (a.betragFreigegeben != null) return +a.betragFreigegeben || 0;
   if (a.betragVorschlag != null) return +a.betragVorschlag || 0;
   return 0;
+}
+
+/** Écart entre le montant ENVOYÉ (freigegeben) et le montant PROPOSÉ par l'app
+ *  (vorschlag). null si l'un des deux manque. Positif = envoyé > proposé. */
+export function freigabeAbweichung(a) {
+  if (!a || a.betragVorschlag == null || a.betragFreigegeben == null) return null;
+  return rund2((+a.betragFreigegeben || 0) - (+a.betragVorschlag || 0));
+}
+
+/** Liste des Anfragen genehmigt où le montant envoyé DIFFÈRE du Vorschlag
+ *  (Wortlaut 19.07 : le Kraftstoff-Manager justifie l'écart par une note,
+ *  visible par Teamleiter / Geschäftsführung / Administrator). Trié par |écart|. */
+export function freigabeAbweichungen(anfragen) {
+  const out = [];
+  for (const a of anfragen || []) {
+    if (!a || !GENEHMIGT_STATUS.includes(a.status)) continue;
+    const diff = freigabeAbweichung(a);
+    if (diff == null || Math.abs(diff) < 0.005) continue; // aucun écart
+    out.push({
+      id: a.id, name: a.name || a.maId,
+      baustelle: (a.schichtInfo && a.schichtInfo.baustelle)
+        || (a.besonderheit ? ("⭐ " + (a.besonderheitGrund || "Besonderheit")) : (a.zielAdresse || "—")),
+      vorschlag: +a.betragVorschlag || 0,
+      freigegeben: +a.betragFreigegeben || 0,
+      differenz: diff,
+      notiz: a.bearbeitungNotiz || "",
+      bearbeiter: a.bearbeiter || "",
+      datum: (a.transaktion && a.transaktion.gesendetAm) || a.updatedAt || a.createdAt || null,
+    });
+  }
+  return out.sort((x, y) => Math.abs(y.differenz) - Math.abs(x.differenz));
 }
 
 /** Consommation Kraftstoff agrégée pour UN Baustellenkasten (dossier chantier).

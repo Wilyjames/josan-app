@@ -10,6 +10,7 @@ export { default as MeineAnfragen } from "./components/MeineAnfragen.jsx";
 export { default as KraftstoffLeitstand } from "./components/KraftstoffLeitstand.jsx";
 export { default as LeitstandZuordnung } from "./components/LeitstandZuordnung.jsx";
 export { default as MitAutoRecap } from "./components/MitAutoRecap.jsx";
+export { default as KraftstoffAbweichungen } from "./components/KraftstoffAbweichungen.jsx";
 export { useKraftstoff, useFahrzeuge, useMeineSchichten, useLeitstand, useLeitstandBadge } from "./hooks.js";
 export { kraftstoffRepository, kraftstoffBackend, seedeDemoKraftstoff, FUELREQ_KEY, FUHRPARK_KEY } from "./repository.js";
 export { statusInfo, belegFehlt, gesamtKm, betragVorschlag, verbrauchFuer, ocrBetragAusText, saldoAus,
@@ -17,7 +18,7 @@ export { statusInfo, belegFehlt, gesamtKm, betragVorschlag, verbrauchFuer, ocrBe
   saldenListe, berichtAggregat, periodenKey, periodenLabel,
   istGenehmigt, genehmigteJeSchicht, wocheDynamisch, schichtTag,
   besondereFahrten, anfragenImZeitraum, mitAutoRecap,
-  kraftstoffProBaustelle, kmDerAnfrage, betragDerAnfrage,
+  kraftstoffProBaustelle, kmDerAnfrage, betragDerAnfrage, freigabeAbweichung, freigabeAbweichungen,
   baustellenkaesten, tankbelegAutoBaustelle, tankbelegeLeitstand, pauschalKraftstoff,
   fuelPrognose } from "./logic.js";
 export { erkenneBetrag } from "./ocr.js";

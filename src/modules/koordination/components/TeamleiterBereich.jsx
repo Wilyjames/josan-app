@@ -17,6 +17,7 @@ import { clean } from "../../../lib/format.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { useKoordination } from "../hooks.js";
 import { useLeitstand } from "../../kraftstoff/hooks.js";
+import KraftstoffAbweichungen from "../../kraftstoff/components/KraftstoffAbweichungen.jsx";
 import { useVerwaltung } from "../../verwaltung/hooks.js";
 import { belegFehlt } from "../../kraftstoff/logic.js";
 import { nichtPlanbar } from "../../verwaltung/logic.js";
@@ -414,6 +415,10 @@ function UeberwachungTab({ ko, toast }) {
     catch (e) { toast && toast(tt(e.message), "err"); }
   };
   return (
+    <>
+    {/* Wortlaut 19.07 : écarts Vorschlag ≠ gesendet côté Kraftstoff — visibles
+        par Teamleitung, GF & Administrator (tous ont la vue Überwachung). */}
+    <KraftstoffAbweichungen toast={toast} />
     <section className="sec">
       <div className="sec-h"><span className="sec-n">👁️</span>
         <span className="sec-t">{tt("ÜBERWACHUNG — ZUGEWIESENE AUFGABEN")} ({liste.length})</span></div>
@@ -449,6 +454,7 @@ function UeberwachungTab({ ko, toast }) {
         </div>
       </div>
     </section>
+    </>
   );
 }
 

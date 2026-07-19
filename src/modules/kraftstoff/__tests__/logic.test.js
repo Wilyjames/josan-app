@@ -11,7 +11,35 @@ import {
   ocrAbweichung, saldenListe, berichtAggregat, periodenKey, periodenLabel,
   istGenehmigt, genehmigteJeSchicht, wocheDynamisch, schichtTag,
   besondereFahrten, anfragenImZeitraum, mitAutoRecap,
+  betragDerAnfrage, freigabeAbweichung, freigabeAbweichungen,
 } from "../logic.js";
+
+describe("Kosten = montant ENVOYÉ (freigegeben), jamais le Vorschlag (Wortlaut 19.07)", () => {
+  it("betragDerAnfrage prend le freigegeben quand il existe", () => {
+    expect(betragDerAnfrage({ betragVorschlag: 50, betragFreigegeben: 42 })).toBe(42);
+    expect(betragDerAnfrage({ betragVorschlag: 50, betragFreigegeben: null })).toBe(50);
+    expect(betragDerAnfrage({ betragVorschlag: null, betragFreigegeben: 0 })).toBe(0);
+  });
+  it("freigabeAbweichung = freigegeben − vorschlag (null si incomplet)", () => {
+    expect(freigabeAbweichung({ betragVorschlag: 50, betragFreigegeben: 42 })).toBe(-8);
+    expect(freigabeAbweichung({ betragVorschlag: 40, betragFreigegeben: 55 })).toBe(15);
+    expect(freigabeAbweichung({ betragVorschlag: 40, betragFreigegeben: null })).toBe(null);
+  });
+  it("freigabeAbweichungen liste les Anfragen genehmigt avec écart + note", () => {
+    const anfragen = [
+      { id: "a1", status: "angenommen", name: "Ben", betragVorschlag: 50, betragFreigegeben: 42,
+        bearbeitungNotiz: "Kürzere Route", bearbeiter: "Leo", schichtInfo: { baustelle: "KA Gbf" } },
+      { id: "a2", status: "angenommen", name: "Anna", betragVorschlag: 30, betragFreigegeben: 30 }, // pas d'écart
+      { id: "a3", status: "eingereicht", name: "Tom", betragVorschlag: 20, betragFreigegeben: 5 }, // pas genehmigt
+      { id: "a4", status: "ausgezahlt", name: "Max", betragVorschlag: 10, betragFreigegeben: 25, bearbeitungNotiz: "" },
+    ];
+    const abw = freigabeAbweichungen(anfragen);
+    expect(abw.map((x) => x.id)).toEqual(["a4", "a1"]); // trié par |écart| desc (15 puis 8)
+    expect(abw[1].differenz).toBe(-8);
+    expect(abw[1].notiz).toBe("Kürzere Route");
+    expect(abw[0].notiz).toBe(""); // sans justification → signalable
+  });
+});
 
 describe("gesamtKm — miroir exact de la RPC (km_einfach × 2 + Umwege)", () => {
   it("aller-retour : trajet simple doublé, Umwege comptés UNE fois", () => {
