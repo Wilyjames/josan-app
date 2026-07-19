@@ -14,6 +14,7 @@ import { schrittFehler, ersteOffeneStufe, verbrauchFuer, betragVorschlag, routen
 import { schaetzeRoute } from "../km.js";
 import { useKraftstoff, useFahrzeuge, useMeineSchichten } from "../hooks.js";
 import { useVerbrauchEinstellungen } from "../../fuhrpark/hooks.js";
+import { tuevInfo } from "../../fuhrpark/logic.js";
 
 const SCHRITTE = ["Schicht", "Start", "Umwege", "Fahrzeug", "Senden"];
 
@@ -314,19 +315,23 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig }) {
             return (
               <div className="kfs-list">
                 <label className="lbl">{tt("Fahrzeug frei wählen")}</label>
-                {passend.map((f) => (
+                {passend.map((f) => {
+                  const tuevWeg = tuevInfo(f.tuevBis) && tuevInfo(f.tuevBis).stufe === "abgelaufen";
+                  return (
                   <button key={f.id} className={"kfs-schicht" + (entwurf.fahrzeugId === f.id ? " on" : "")}
                     onClick={() => patch({ fahrzeugId: entwurf.fahrzeugId === f.id ? null : f.id })}>
                     <span className="kfs-sm">
-                      <b>{f.kennzeichen}{f.name ? " · " + f.name : ""}</b>
+                      <b>{f.kennzeichen}{f.name ? " · " + f.name : ""}{tuevWeg ? " · ⛔ TÜV" : ""}</b>
                       <span>
                         {f.verbrauch ? `${String(f.verbrauch).replace(".", ",")} l/100 km` : tt("Standard-Verbrauch")}
                         {f.mitarbeiterId === (me && me.id) ? " · ⭐ " + tt("Dir zugeordnet") : ""}
+                        {tuevWeg ? " · " + tt("TÜV abgelaufen — bitte melden") : ""}
                       </span>
                     </span>
                     {entwurf.fahrzeugId === f.id && <span className="kfs-check">✓</span>}
                   </button>
-                ))}
+                  );
+                })}
                 {meinFahrzeug &&
                   <div className="hint">{tt("⭐ ist dein zugeordnetes Fahrzeug — du kannst aber frei ein anderes wählen (Auto oder Bus).")}</div>}
               </div>

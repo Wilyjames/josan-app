@@ -45,6 +45,18 @@ export function tuevInfo(tuevBis, now = new Date()) {
   return { stufe: "ok", farbe: "gruen", tage };
 }
 
+// ---------- Sperre bei abgelaufenem TÜV (289) ----------
+//  Wortlaut : « le système bloque-t-il l'utilisation d'un Fahrzeug dont le TÜV
+//  est expiré ? ». Un TÜV dépassé = interdiction légale de rouler → on BLOQUE
+//  l'affectation (Zuordnung) et on avertit à la sélection dans la Kraftstoff-
+//  Anfrage. Retour : message de blocage (tt) ou null si OK.
+export function fahrzeugNutzungssperre(fahrzeug, now = new Date()) {
+  const t = tuevInfo(fahrzeug && fahrzeug.tuevBis, now);
+  if (t && t.stufe === "abgelaufen")
+    return "TÜV abgelaufen — Fahrzeug darf nicht genutzt/zugeordnet werden (erst neuen TÜV eintragen)";
+  return null;
+}
+
 // ---------- Verbrauch (cahier §1 / §2.3 : Auto ET Bus einstellbar) ----------
 //  Priorité IDENTIQUE au serveur (fahrzeuge.verbrauch_l_100km sinon
 //  app_config kraftstoff_verbrauch_<typ>_l100) : fiche véhicule >

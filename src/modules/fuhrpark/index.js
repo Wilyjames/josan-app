@@ -10,7 +10,7 @@ export { default as FuhrparkBereich } from "./components/FuhrparkBereich.jsx";
 export { useFuhrpark, useVerbrauchEinstellungen } from "./hooks.js";
 export { fuhrparkRepository, fuhrparkBackend, seedeDemoFuhrpark, FUHRPARK_KEY } from "./repository.js";
 export {
-  FAHRZEUG_STATUS, VERBRAUCH_STANDARD, statusInfo, tuevInfo,
+  FAHRZEUG_STATUS, VERBRAUCH_STANDARD, statusInfo, tuevInfo, fahrzeugNutzungssperre,
   effektiverVerbrauch, einstellungenFehler, kennzeichenNorm, fahrzeugFehler,
   zuordnungenAktualisiert, historieVon, fahrzeugeSortiert, listeFuerAnfrage,
   // P5

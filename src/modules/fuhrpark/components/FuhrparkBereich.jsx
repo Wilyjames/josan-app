@@ -18,7 +18,7 @@ import { clean, euro } from "../../../lib/format.js";
 import { allEinsaetze } from "../../../lib/woche.js";
 import { prepFile, saveFile, getFile, downloadDataUrl } from "../../../lib/files.js";
 import {
-  FAHRZEUG_STATUS, statusInfo, tuevInfo, effektiverVerbrauch, historieVon,
+  FAHRZEUG_STATUS, statusInfo, tuevInfo, fahrzeugNutzungssperre, effektiverVerbrauch, historieVon,
   tuevWartungInfo, wartungFaellig,
   EREIGNIS_TYPEN, ereignisTypLabel, ereignisTypInfo, ereignisseAngereichert, ereignisseKosten,
   KFZ_KOSTEN_ART, kfzKostenArtLabel, kfzKostenSumme, kfzKostenNachArt, kfzKostenAngereichert,
@@ -214,7 +214,12 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, zuordnen, zuordnenPeriode
   const offene = eintraege.find((z) => !z.bis);
   const maName = (ma && ma.name) || (offene && offene.mitarbeiterName) || f.mitarbeiterId;
 
+  // 289 : impossible d'affecter un conducteur à un véhicule au TÜV expiré
+  // (interdiction de rouler). L'affectation VIDE (retrait) reste permise.
+  const sperre = fahrzeugNutzungssperre(f);
+
   const tuZuordnen = async (mitarbeiterId) => {
+    if (mitarbeiterId && sperre) return toast && toast(tt(sperre), "err");
     setBusy(true);
     try {
       const m = (mitarbeiter || []).find((x) => x.id === mitarbeiterId) || null;
@@ -225,6 +230,7 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, zuordnen, zuordnenPeriode
   };
 
   const periodeSpeichern = async () => {
+    if (sperre) return toast && toast(tt(sperre), "err");
     const fehler = zuordnungPeriodeFehler({ mitarbeiterId: pMa, von: pVon, bis: pBis || null });
     if (fehler) return toast && toast(tt(fehler), "warn");
     setBusy(true);
@@ -265,6 +271,7 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, zuordnen, zuordnenPeriode
         {eintraege.length > 0 &&
           <button className="linkbtn no-print" onClick={() => setHistorie((x) => !x)}>🕓 {tt("Historie")} ({eintraege.length})</button>}
       </div>
+      {sperre && <div className="kf-abl">⛔ {tt(sperre)}</div>}
       <div className="kf-lt-form no-print">
         <label className="lbl">{tt("Aktueller Fahrer (sofort)")}</label>
         <select className="inp" disabled={busy} value={f.mitarbeiterId || ""}

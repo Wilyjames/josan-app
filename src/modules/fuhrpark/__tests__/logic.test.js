@@ -4,7 +4,7 @@
 // historisée (miroir du trigger serveur) et liste résolue pour l'Anfrage.
 import { describe, it, expect } from "vitest";
 import {
-  FAHRZEUG_STATUS, VERBRAUCH_STANDARD, statusInfo, tuevInfo,
+  FAHRZEUG_STATUS, VERBRAUCH_STANDARD, statusInfo, tuevInfo, fahrzeugNutzungssperre,
   effektiverVerbrauch, einstellungenFehler, kennzeichenNorm, fahrzeugFehler,
   zuordnungenAktualisiert, historieVon, fahrzeugeSortiert, listeFuerAnfrage,
   WARTUNG_WARNUNG, tuevWartungInfo, wartungFaellig,
@@ -50,6 +50,12 @@ describe("tuevInfo — Ampel J-30/J-7 (comme les documents §4.3)", () => {
   });
   it("dépassé → abgelaufen, jours négatifs", () => {
     expect(tuevInfo(inTagen(-3), NOW)).toMatchObject({ stufe: "abgelaufen", farbe: "rot", tage: -3 });
+  });
+  it("289 : fahrzeugNutzungssperre bloque un TÜV expiré, pas un TÜV valide", () => {
+    expect(fahrzeugNutzungssperre({ tuevBis: inTagen(-1) }, NOW)).toBeTruthy();
+    expect(fahrzeugNutzungssperre({ tuevBis: inTagen(10) }, NOW)).toBe(null); // dringend mais valide
+    expect(fahrzeugNutzungssperre({ tuevBis: inTagen(100) }, NOW)).toBe(null);
+    expect(fahrzeugNutzungssperre({ tuevBis: null }, NOW)).toBe(null); // sans date → pas de blocage
   });
   it("sans date ou date invalide → null (pas de badge)", () => {
     expect(tuevInfo(null, NOW)).toBe(null);
