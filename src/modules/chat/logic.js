@@ -103,6 +103,73 @@ export function maSchichten(data, name, heute = todayMitternacht()) {
 }
 
 // ------------------------------------------------------------
+//  Regroupement par BAUSTELLE (Wortlaut 19.07 : « un fil par Baustelle »)
+// ------------------------------------------------------------
+/** Id logique du chat de GROUPE d'une Baustelle (toutes les journées du block
+ *  d'une semaine partagent UN seul fil). */
+export const baustelleKonvId = (weekTag, block) => `b_${slug(weekTag)}_b${block}`;
+
+/** Équipe (dédupliquée) de TOUTE la Baustelle (union sur les 7 jours du block). */
+export function baustelleTeam(week, block) {
+  const seen = new Map();
+  for (const e of weekEinsaetze(week)) {
+    if (e.block !== block || !e.name) continue;
+    if (!seen.has(e.name)) seen.set(e.name, { name: e.name, funktion: e.funktion || "", auto: !!e.auto });
+  }
+  return [...seen.values()].sort((a, b) => a.name.localeCompare(b.name));
+}
+
+function zeitraumLabelVon(von, bis) {
+  const j = (d) => `${String(d.getDate()).padStart(2, "0")}.${String(d.getMonth() + 1).padStart(2, "0")}.`;
+  if (!von) return "";
+  if (!bis || von.getTime() === bis.getTime()) return j(von);
+  return `${j(von)} – ${j(bis)}`;
+}
+
+/** Les BAUSTELLEN sur lesquelles `name` est planifié — UN fil par Baustelle
+ *  (block × semaine), regroupant toutes ses journées. Équipe = union des jours,
+ *  Zeitraum von→bis, archivée si TOUTES ses journées sont passées. */
+export function maBaustellen(data, name, heute = todayMitternacht()) {
+  const schichten = maSchichten(data, name, heute);
+  const grp = new Map();
+  for (const s of schichten) {
+    const key = `${s.weekTag}|${s.block}`;
+    let g = grp.get(key);
+    if (!g) {
+      g = { id: baustelleKonvId(s.weekTag, s.block), weekTag: s.weekTag, wi: s.wi, block: s.block,
+        monday: s.monday, baustelle: s.baustelle, uhrzeit: s.uhrzeit || "",
+        teamMap: new Map(), tage: [], daten: [], archiviert: true };
+      grp.set(key, g);
+    }
+    for (const m of s.team) if (!g.teamMap.has(m.name)) g.teamMap.set(m.name, m);
+    g.tage.push(s.tag);
+    if (s.datum) g.daten.push(s.datum);
+    if (!s.archiviert) g.archiviert = false;
+    if (!g.uhrzeit && s.uhrzeit) g.uhrzeit = s.uhrzeit;
+  }
+  const out = [];
+  for (const g of grp.values()) {
+    const team = [...g.teamMap.values()].sort((a, b) => a.name.localeCompare(b.name));
+    const daten = g.daten.slice().sort((a, b) => a - b);
+    const von = daten[0] || null, bis = daten[daten.length - 1] || null;
+    out.push({
+      id: g.id, weekTag: g.weekTag, wi: g.wi, block: g.block, monday: g.monday,
+      baustelle: g.baustelle, uhrzeit: g.uhrzeit,
+      von, bis, vonISO: von ? isoDay(von) : "", bisISO: bis ? isoDay(bis) : "",
+      anzahlTage: g.tage.length, zeitraumLabel: zeitraumLabelVon(von, bis),
+      team, teamOhneMich: team.filter((m) => m.name !== name), archiviert: g.archiviert,
+    });
+  }
+  const jetzt = heute.getTime();
+  return out.sort((a, b) => {
+    const ta = a.von ? a.von.getTime() : 0, tb = b.von ? b.von.getTime() : 0;
+    const aFut = (a.bis ? a.bis.getTime() : ta) >= jetzt, bFut = (b.bis ? b.bis.getTime() : tb) >= jetzt;
+    if (aFut !== bFut) return aFut ? -1 : 1;
+    return aFut ? ta - tb : tb - ta;
+  });
+}
+
+// ------------------------------------------------------------
 //  Messages
 // ------------------------------------------------------------
 /** Fabrique un message de chat normalisé (groupe ou privé). */

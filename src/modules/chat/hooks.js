@@ -8,9 +8,13 @@ import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
 import { subscribeBroadcast } from "../../data/broadcast.js";
 import { chatRepository, chatQK } from "./repository.js";
-import { maSchichten, chatBilanz, todayMitternacht } from "./logic.js";
+import { maSchichten, maBaustellen, chatBilanz, todayMitternacht } from "./logic.js";
 
 /** Les Schichten du Mitarbeiter (unité de chat) — dérivés de `data` (mémoire). */
+export function useMaBaustellen(data, name) {
+  return useMemo(() => maBaustellen(data, name, todayMitternacht()), [data, name]);
+}
+
 export function useMaSchichten(data, name) {
   return useMemo(() => maSchichten(data, name, todayMitternacht()), [data, name]);
 }

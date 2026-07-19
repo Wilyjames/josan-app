@@ -15,7 +15,7 @@
 // ============================================================
 import { sGet, sSet, DEMO } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
-import { baueChatNachricht, sortNachrichten, chatBilanz, maSchichten, direktKonvId } from "./logic.js";
+import { baueChatNachricht, sortNachrichten, chatBilanz, maBaustellen, direktKonvId } from "./logic.js";
 
 export const CHAT_KONV_KEY = (konvId) => "chat:konv:" + konvId;
 export const chatQK = (konvId) => ["chat", konvId];
@@ -170,8 +170,9 @@ export const chatRepository = {
 // ============================================================
 export function seedeDemoChat(data, michName = "Daniel Hebinger") {
   const heute = new Date(); heute.setHours(0, 0, 0, 0);
-  const schichten = maSchichten(data, michName, heute);
-  // Les Schichten AVEC coéquipier(s) — un chat de groupe n'a de sens qu'à ≥ 2.
+  // Un fil par Baustelle (Wortlaut 19.07) — le seed suit la même unité de chat.
+  const schichten = maBaustellen(data, michName, heute);
+  // Les Baustellen AVEC coéquipier(s) — un chat de groupe n'a de sens qu'à ≥ 2.
   const mitTeam = schichten.filter((s) => s.teamOhneMich.length >= 1);
   const ziele = mitTeam.slice(0, 2); // 2 chats de groupe seedés
   const mk = (o) => ({ ...baueChatNachricht(o), demo: true });

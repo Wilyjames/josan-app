@@ -8,7 +8,7 @@
 //  clôturé (passé) est archivé → lecture seule.
 // ============================================================
 import { useState, useCallback, useEffect, useRef, useMemo } from "react";
-import { useMaSchichten, useKonversation, useSchichtUnread } from "../hooks.js";
+import { useMaBaustellen, useKonversation, useSchichtUnread } from "../hooks.js";
 import { chatRepository } from "../repository.js";
 import { partnerAus } from "../logic.js";
 import ContactActions from "../../../components/ContactActions.jsx";
@@ -25,7 +25,7 @@ function Initialen({ name, size = 24 }) {
 }
 
 export default function MaChatSchichten({ data, name, me, tt = (s) => s }) {
-  const schichten = useMaSchichten(data, name);
+  const schichten = useMaBaustellen(data, name);
   const michId = (me && me.id) || null;
   const konvIds = useMemo(() => schichten.map((s) => s.id), [schichten]);
   const unread = useSchichtUnread(konvIds, michId);
@@ -69,7 +69,7 @@ export default function MaChatSchichten({ data, name, me, tt = (s) => s }) {
       ) : (
         <>
           <div className="hint" style={{ marginBottom: 8 }}>
-            {tt("Ein Chat pro Schicht — mit genau den Kolleg:innen, die mit dir auf diesem Schicht geplant sind.")}
+            {tt("Ein Chat pro Baustelle — mit allen Kolleg:innen, die mit dir auf dieser Baustelle geplant sind (alle Tage zusammen).")}
           </div>
           <div className="chat-schichtliste">
             {schichten.map((s) => {
@@ -84,14 +84,14 @@ export default function MaChatSchichten({ data, name, me, tt = (s) => s }) {
                     {u > 0 && <span className="csk-badge">{u}</span>}
                   </div>
                   <div className="csk-meta">
-                    {s.wochentag}{s.datumISO ? " · " + revDatum(s.datumISO) : ""}{s.uhrzeit ? " · " + s.uhrzeit : ""}
+                    {s.zeitraumLabel}{s.anzahlTage > 1 ? " · " + s.anzahlTage + " " + tt("Tage") : ""}{s.uhrzeit ? " · " + s.uhrzeit : ""}
                   </div>
                   <div className="csk-team">
                     {s.teamOhneMich.length
                       ? s.teamOhneMich.map((mmb) => (
                           <span key={mmb.name} className="csk-pill"><Initialen name={mmb.name} size={20} />{mmb.name.split(" ")[0]}</span>
                         ))
-                      : <span className="fns">{tt("Nur du auf diesem Schicht.")}</span>}
+                      : <span className="fns">{tt("Nur du auf dieser Baustelle.")}</span>}
                   </div>
                 </button>
               );
@@ -129,7 +129,7 @@ function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt }) {
     : schicht.baustelle;
   const untertitel = art === "direkt"
     ? tt("Privatnachricht") + (schicht ? " · " + schicht.baustelle : "")
-    : `${schicht.wochentag}${schicht.datumISO ? " · " + revDatum(schicht.datumISO) : ""}${schicht.uhrzeit ? " · " + schicht.uhrzeit : ""}`;
+    : `${schicht.zeitraumLabel || ""}${schicht.anzahlTage > 1 ? " · " + schicht.anzahlTage + " " + tt("Tage") : ""}${schicht.uhrzeit ? " · " + schicht.uhrzeit : ""}`;
 
   return (
     <div className="chatwrap">
@@ -168,7 +168,7 @@ function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt }) {
                   </div>
                 );
               })
-            : <span className="fns">{tt("Diese Schicht bist nur du eingeplant.")}</span>}
+            : <span className="fns">{tt("Auf dieser Baustelle bist nur du eingeplant.")}</span>}
         </div>
       )}
 
@@ -186,14 +186,14 @@ function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt }) {
           <div className="hint" style={{ marginTop: 12 }}>
             {art === "direkt"
               ? tt("Noch keine Privatnachrichten — schreib die erste! 👋")
-              : tt("Noch keine Nachrichten in diesem Schicht-Team — schreib die erste! 👋")}
+              : tt("Noch keine Nachrichten in diesem Baustellen-Team — schreib die erste! 👋")}
           </div>
         )}
         <div ref={endRef} />
       </div>
 
       {archiviert ? (
-        <div className="chat-note">{tt("Dieser Schicht ist abgeschlossen — der Chat ist archiviert (nur lesen).")}</div>
+        <div className="chat-note">{tt("Diese Baustelle ist abgeschlossen — der Chat ist archiviert (nur lesen).")}</div>
       ) : (
         <div className="chat-input big">
           <textarea className="inp chat-ta" rows={3}
@@ -209,7 +209,7 @@ function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt }) {
       <div className="hint">
         {art === "direkt"
           ? tt("Privat — nur du und diese Person seht diese Nachrichten.")
-          : tt("Sichtbar für alle, die auf diesem Schicht geplant sind. Nach Abschluss des Schichts wird der Chat archiviert.")}
+          : tt("Sichtbar für alle, die auf dieser Baustelle geplant sind. Nach Abschluss der Baustelle wird der Chat archiviert.")}
       </div>
     </div>
   );

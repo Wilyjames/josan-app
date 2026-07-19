@@ -5,6 +5,7 @@ import { describe, it, expect } from "vitest";
 import { emptyBlock } from "../../../lib/woche.js";
 import {
   maSchichten, schichtTeam, schichtKonvId, direktKonvId,
+  maBaustellen, baustelleKonvId, baustelleTeam,
   baueChatNachricht, sortNachrichten, chatBilanz,
 } from "../logic.js";
 
@@ -59,6 +60,46 @@ describe("maSchichten — regroupement PAR SCHICHT (pas par Kalenderwoche)", () 
 
   it("un MA hors plan n'a aucune conversation", () => {
     expect(maSchichten(mkData(), "Niemand", HEUTE)).toHaveLength(0);
+  });
+});
+
+describe("maBaustellen — UN fil par Baustelle (regroupe les journées)", () => {
+  // Semaine où Anna est sur Bf Nord LU et MA (2 jours, même block) + Bf Süd ME.
+  function mkWeek2() {
+    const b0 = emptyBlock();
+    b0.titles[0] = "Bf Nord"; b0.titles[1] = "Bf Nord";
+    b0.days[0] = { ...b0.days[0], uhrzeit: "07:00-15:00", kunde: "InfraGo" };
+    b0.days[1] = { ...b0.days[1], uhrzeit: "07:00-15:00", kunde: "InfraGo" };
+    b0.pers = [mkPers(), mkPers()];
+    b0.pers[0].perDay[0] = { funktion: "100 SiPO", gemeldet: "Anna Muster", abgerechnet: "", auto: "" };
+    b0.pers[0].perDay[1] = { funktion: "100 SiPO", gemeldet: "Anna Muster", abgerechnet: "", auto: "" };
+    b0.pers[1].perDay[0] = { funktion: "150 SA", gemeldet: "Ben Klar", abgerechnet: "", auto: "" };
+    b0.pers[1].perDay[1] = { funktion: "150 SA", gemeldet: "Carl Weiss", abgerechnet: "", auto: "" }; // autre jour, autre collègue
+    const b1 = emptyBlock();
+    b1.titles[2] = "Bf Süd";
+    b1.days[2] = { ...b1.days[2], uhrzeit: "06:00-14:00", kunde: "DB Netz" };
+    b1.pers = [mkPers()];
+    b1.pers[0].perDay[2] = { funktion: "100 SiPO", gemeldet: "Anna Muster", abgerechnet: "", auto: "" };
+    return { tag: "13.07-19.07.26", monday: new Date(2026, 6, 13).toISOString(), blocks: [b0, b1] };
+  }
+  const data2 = { weeks: [mkWeek2()], stammdaten: { mitarbeiter: [
+    { id: "anna", name: "Anna Muster" }, { id: "ben", name: "Ben Klar" }, { id: "carl", name: "Carl Weiss" },
+  ] } };
+
+  it("2 jours sur la même Baustelle = 1 seul fil (pas 2)", () => {
+    const b = maBaustellen(data2, "Anna Muster", HEUTE);
+    expect(b).toHaveLength(2); // Bf Nord (2 jours fusionnés) + Bf Süd
+    const nord = b.find((x) => x.baustelle === "Bf Nord");
+    expect(nord.anzahlTage).toBe(2);
+    expect(nord.id).toBe(baustelleKonvId("13.07-19.07.26", 0));
+  });
+  it("équipe = union de tous les jours de la Baustelle", () => {
+    const nord = maBaustellen(data2, "Anna Muster", HEUTE).find((x) => x.baustelle === "Bf Nord");
+    expect(nord.teamOhneMich.map((m) => m.name).sort()).toEqual(["Ben Klar", "Carl Weiss"]);
+  });
+  it("baustelleTeam regroupe toute la Baustelle", () => {
+    const team = baustelleTeam(mkWeek2(), 0).map((m) => m.name).sort();
+    expect(team).toEqual(["Anna Muster", "Ben Klar", "Carl Weiss"]);
   });
 });
 
