@@ -32,6 +32,12 @@ import { neuesDokument, kpiBlock, tabelleBlock, textBlock } from "../../../lib/e
 import { erzeugePremiumPdf } from "../../../lib/export/pdf.js";
 import { erzeugePremiumExcel } from "../../../lib/export/excel.js";
 import { exEuro, dateiName, FARBEN } from "../../../lib/export/brand.js";
+import { DROLE_LABEL } from "../../../lib/roles.js";
+
+// « Erstellt von » (639) : traçabilité de l'auteur + horodatage sur les exports.
+function erstelltVonZeile(drole) {
+  return [tt("Erstellt von"), (DROLE_LABEL[drole] || tt("Statistiker")) + " · " + new Date().toLocaleString("de-DE")];
+}
 
 const zahl = (s) => (clean(String(s)) === "" ? null : parseFloat(String(s).replace(",", ".")));
 const eur = (x) => euro(Math.round((+x || 0) * 100) / 100);
@@ -315,7 +321,7 @@ function RentabilitaetTab({ ctx, goto }) {
     try {
       const dok = neuesDokument({
         titel: tt("Rentabilität je Baustelle"), untertitel,
-        meta: [[tt("Zeitraum"), res.ankerKey], [tt("Baustellen"), String(res.zeilen.length)]],
+        meta: [[tt("Zeitraum"), res.ankerKey], [tt("Baustellen"), String(res.zeilen.length)], erstelltVonZeile(ctx.drole)],
         querformat: true,
         dateiname: dateiName("Rentabilitaet", "pdf", res.ankerKey),
         bloecke: [
@@ -343,12 +349,13 @@ function RentabilitaetTab({ ctx, goto }) {
 
   const excel = async () => {
     try {
+      const untertitelEx = untertitel + " · " + erstelltVonZeile(ctx.drole).join(": ");
       await erzeugePremiumExcel({
-        titel: tt("Rentabilität je Baustelle"), untertitel,
+        titel: tt("Rentabilität je Baustelle"), untertitel: untertitelEx,
         dateiname: dateiName("Rentabilitaet", "xlsx", res.ankerKey),
         blaetter: [{
           name: tt("Rentabilität"),
-          titel: tt("Rentabilität je Baustelle"), untertitel,
+          titel: tt("Rentabilität je Baustelle"), untertitel: untertitelEx,
           kopf, format: ["text", "text", "euro", "euro", "euro", "euro", "euro", "euro", "euro", "num2"],
           breiten: [26, 20, 14, 14, 14, 14, 14, 14, 14, 10],
           zeilen: res.zeilen.map((r) => [r.baustelle, r.kunde || "", r.erloes, r.lohn, r.kraftstoff,
@@ -767,7 +774,7 @@ function DefizitTab({ ctx }) {
 // ============================================================
 //  Écran — routage par `view`
 // ============================================================
-export default function StatistikBereich({ view, data, fin, setFin, fuelwk, rechnreg, ist, toast, goto }) {
+export default function StatistikBereich({ view, data, fin, setFin, fuelwk, rechnreg, ist, toast, goto, drole = "statistiker" }) {
   const st = useStatistik();
   const ks = useLeitstand();
   const [periode, setPeriode] = useState("jahr");
@@ -778,7 +785,7 @@ export default function StatistikBereich({ view, data, fin, setFin, fuelwk, rech
     data, fin, fuelwk, rechnreg, ist, st, ksAnfragen: ks.anfragen,
     periode, anker, sortBy,
   });
-  const ctx = { rentab, periode, setPeriode, anker, setAnker, sortBy, setSortBy, toast, fin, setFin, rechnreg };
+  const ctx = { rentab, periode, setPeriode, anker, setAnker, sortBy, setSortBy, toast, fin, setFin, rechnreg, drole };
 
   if (st.laedt) return <div className="kf-lt stk"><section className="sec"><div className="sec-b"><div className="hint">{tt("Lädt …")}</div></div></section></div>;
 

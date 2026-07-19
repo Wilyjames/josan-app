@@ -1101,7 +1101,7 @@ function Dispo(props){
             Lohn/Kraftstoff/Erlös par Einsatz ; les Kosten remontent de la Verwaltung. */}
         {["statzuord","rentab","statkosten","defizit"].includes(view)&&
           <StatistikBereich view={view} data={data} fin={props.fin} setFin={props.setFin} fuelwk={props.fuelwk}
-            rechnreg={props.rechnreg} ist={props.ist} toast={props.toast} goto={go}/>}
+            rechnreg={props.rechnreg} ist={props.ist} toast={props.toast} goto={go} drole={drole}/>}
         {view==="ln"&&<LnManagementView {...props} week={week} wi={wi} drole={drole}
           akteur={DROLE_LABEL[drole]||"LN-Management"}
           klassisch={<LNView {...props} week={week} drole={drole}/>}/>}
