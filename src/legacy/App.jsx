@@ -1132,6 +1132,7 @@ function Dispo(props){
             par `view` : Dokumente/planbar, Schulungen, Urlaub, Kosten, medizinisch DSGVO). */}
         {["dokumente","schulungen","urlaubverw","kosten","psakleidung","medizinisch"].includes(view)&&
           <VerwaltungBereich view={view} mitarbeiter={data.stammdaten.mitarbeiter} toast={props.toast}
+            baustellen={[...new Set((data.weeks||[]).flatMap(w=>(w.blocks||[]).map(b=>(b.titles||[]).find(Boolean)||"")).filter(Boolean))].sort()}
             akteur={DROLE_LABEL[drole]||"Verwaltung"}/>}
         {/* P5 : profil TEAMLEITER — coordination (todos aller Abteilungen +
             zuweisen, Ziele, Überwachung, Eskalationen). goto guardé par allow. */}

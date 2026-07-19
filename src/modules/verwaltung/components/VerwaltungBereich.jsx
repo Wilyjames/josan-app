@@ -437,9 +437,27 @@ function UrlaubTab({ vw, mitarbeiter, toast }) {
 // ============================================================
 //  4) KOSTEN — remontent au Statistiker (P7)
 // ============================================================
-function KostenTab({ vw, mitarbeiter, toast }) {
+function KostenTab({ vw, mitarbeiter, toast, baustellen = [] }) {
   const fp = useFuhrpark();
   const [form, setForm] = useState(null);
+  const [vpf, setVpf] = useState({}); // Verpflegung je Baustelle : { baustelle: betrag }
+  // Verpflegung déjà saisie par chantier (kategorie verpflegung, direkt).
+  const vpfSumme = useMemo(() => {
+    const m = {};
+    for (const k of (vw.kostenPositionen || []))
+      if (k.kategorie === "verpflegung" && k.baustelle) m[k.baustelle] = (m[k.baustelle] || 0) + (+k.betrag || 0);
+    return m;
+  }, [vw.kostenPositionen]);
+  const vpfSpeichern = async (b) => {
+    const betrag = zahl(vpf[b]);
+    if (!(betrag >= 0)) { toast && toast(tt("Betrag angeben")); return; }
+    try {
+      await vw.kostenSpeichern({ kategorie: "verpflegung", kategorieFrei: "", bezeichnung: "Verpflegung " + b,
+        betrag, datum: new Date().toISOString().slice(0, 10), baustelle: b, fahrzeugId: "", mitarbeiterId: "", verteilungsregel: "direkt" });
+      setVpf((x) => ({ ...x, [b]: "" }));
+      toast && toast("✓ " + tt("Verpflegung gespeichert"));
+    } catch (e) { toast && toast(tt(e.message), "err"); }
+  };
   const summe = kostenSumme(vw.kostenPositionen);
   const nachKat = useMemo(() => kostenNachKategorie(vw.kostenPositionen), [vw.kostenPositionen]);
   const fahrzeugName = (id) => {
@@ -472,6 +490,25 @@ function KostenTab({ vw, mitarbeiter, toast }) {
       </div>
       <div className="sec-b">
         <div className="hint">{tt("Diese Kosten fließen automatisch in die Statistik (Statistiker) — pro Baustelle oder pauschal verteilt. Leasing-Fahrzeuge kommen aus dem Fuhrpark.")}</div>
+
+        {baustellen.length > 0 && (
+          <div className="kf-item" style={{ margin: "12px 0" }}>
+            <div className="kf-item-h"><b className="kf-item-t">🍽 {tt("VERPFLEGUNG JE BAUSTELLE")}</b>
+              <span className="grow" /><span className="fns">{tt("direkt der Baustelle zugeordnet")}</span></div>
+            <div className="kf-liste">
+              {baustellen.map((b) => (
+                <div key={b} style={{ display: "flex", gap: 6, alignItems: "center" }}>
+                  <b style={{ flex: 1, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{b}</b>
+                  {vpfSumme[b] > 0 && <span className="kf-chip gruen">{euro(vpfSumme[b])}</span>}
+                  <input className="inp" type="number" step="0.01" min="0" inputMode="decimal" style={{ width: 100 }}
+                    value={vpf[b] || ""} placeholder="€" onChange={(e) => setVpf((x) => ({ ...x, [b]: e.target.value }))} />
+                  <button className="btn ok" onClick={() => vpfSpeichern(b)}>+</button>
+                </div>
+              ))}
+            </div>
+            <div className="hint">{tt("Diese Verpflegungskosten sind der Baustelle DIREKT zugeordnet (nicht geteilt) und fließen beim Statistiker in deren Rentabilität.")}</div>
+          </div>
+        )}
 
         {/* Récap par catégorie */}
         <div className="kf-lt-betraege" style={{ marginTop: 10 }}>
@@ -863,7 +900,7 @@ function PsaKleidungTab({ vw, toast }) {
 // ============================================================
 //  Écran — routage par la prop `view`
 // ============================================================
-export default function VerwaltungBereich({ view, mitarbeiter, toast, akteur }) {
+export default function VerwaltungBereich({ view, mitarbeiter, toast, akteur, baustellen = [] }) {
   const vw = useVerwaltung();
   const ma = mitarbeiter || [];
   if (vw.laedt) return <div className="hint">{tt("Wird geladen …")}</div>;
@@ -871,7 +908,7 @@ export default function VerwaltungBereich({ view, mitarbeiter, toast, akteur }) 
   switch (view) {
     case "schulungen":   return <SchulungenTab vw={vw} mitarbeiter={ma} toast={toast} />;
     case "urlaubverw":   return <UrlaubTab vw={vw} mitarbeiter={ma} toast={toast} />;
-    case "kosten":       return <KostenTab vw={vw} mitarbeiter={ma} toast={toast} />;
+    case "kosten":       return <KostenTab vw={vw} mitarbeiter={ma} toast={toast} baustellen={baustellen} />;
     case "psakleidung":  return <PsaKleidungTab vw={vw} toast={toast} />;
     case "medizinisch":  return <MedizinischTab vw={vw} mitarbeiter={ma} toast={toast} akteur={akteur} />;
     case "dokumente":
