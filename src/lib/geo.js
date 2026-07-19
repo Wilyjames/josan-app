@@ -48,3 +48,27 @@ export async function distanceKm(start,ziel){
   const A=await geocode(start);if(!A)return null;
   const B=await geocode(ziel);if(!B)return null;
   return routeKm(A,B);}
+
+// ---- Proximité SYNCHRONE (sans réseau) — pour trier « qui vit près du
+// chantier » en temps réel pendant la planification. Heuristique PLZ + Ort :
+// même PLZ = nah ; même Leitregion (2 premiers chiffres PLZ) = mittel ; sinon
+// fern. Repli sur l'égalité de ville si pas de PLZ des deux côtés. ----
+export function plzVon(s){const m=String(s||"").match(/\b(\d{5})\b/);return m?m[1]:"";}
+export function ortVon(s){
+  const parts=String(s||"").split(",").map(x=>clean(x)).filter(Boolean);
+  let c=parts.length?parts[parts.length-1]:clean(s);
+  c=c.replace(/\b\d{5}\b/g,"").trim();
+  return c.toLowerCase();
+}
+export function naehe(maAddr,bAddr){
+  const p1=plzVon(maAddr),p2=plzVon(bAddr);
+  if(p1&&p2){
+    if(p1===p2)return{stufe:"nah",grund:"gleiche PLZ"};
+    if(p1.slice(0,2)===p2.slice(0,2))return{stufe:"mittel",grund:"nahe Region"};
+    return{stufe:"fern",grund:""};
+  }
+  const o1=ortVon(maAddr),o2=ortVon(bAddr);
+  if(o1&&o2&&o1===o2)return{stufe:"nah",grund:"gleicher Ort"};
+  return{stufe:null,grund:""};
+}
+export const NAEHE_BONUS={nah:40,mittel:15,fern:-8};

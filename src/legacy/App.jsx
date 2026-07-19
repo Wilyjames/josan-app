@@ -11,7 +11,7 @@ import { supabase } from "../supabase.js";
 import { DAYS, DAYS_S, isoWeek, dateLabel, isoDay, weekTagFor, weekLabel, dayDate, revDate, today0, monthKey, monthLabel } from "../lib/dates.js";
 import { emLow, tsLabel, clean, isX, euro, parseHM, fmtH, initials, normTel, waLink, slug, uid, fmtCountdown } from "../lib/format.js";
 import { HAS_WS, DEMO, setDemo, sGet, sSet, MODE } from "../lib/storage.js";
-import { distanceKm } from "../lib/geo.js";
+import { distanceKm, naehe, NAEHE_BONUS } from "../lib/geo.js";
 import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataUrl } from "../lib/files.js";
 import { DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, DISPO_ALLOW, DISPO_PLAN_SCHREIBT, MATERIAL_SCHREIBT, BILANZ_SECS, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER, droleListe } from "../lib/roles.js";
 import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, zuschlaegeFuer, lohnVoll, setPausenregel, normSd, isSakraFn, netMinutes, maByName, rateFor } from "../lib/lohn.js";
@@ -1478,13 +1478,17 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   // DISPONIBLES, classés « meilleur candidat » = disponible/veut travailler +
   // BONNE NOTE + MOINS CHER (Stundensatz dans la fonction) + charge équilibrée.
   const kandidatSatz=(n,fn=null)=>{const m=maByName(data.stammdaten,n);return m?rateFor(data.stammdaten,m.id,fn):0;};
-  const kandidatScore=(n,dd,vOf,fn=null)=>{const m=maByName(data.stammdaten,n);
+  const startVon=(n)=>{const m=maByName(data.stammdaten,n);return (m&&m.start)||"";};
+  // Proximité domicile → Baustelle (Planungs-Assistent) : instantané via PLZ/Ort.
+  const naeheVon=(n,bAddr)=>bAddr?naehe(startVon(n),bAddr):{stufe:null,grund:""};
+  const kandidatScore=(n,dd,vOf,fn=null,bAddr=null)=>{const m=maByName(data.stammdaten,n);
     const note=m?+(noten[m.id]||0):0; const satz=kandidatSatz(n,fn); const wl=monthH[n]||0;
-    return (vOf(n)==="plus"?100:0) + note*8 - satz*0.6 - wl*0.02;};
-  const freiFor=(d,fn=null)=>{const busy=new Set(E.filter(x=>x.tag===d).map(x=>x.name));const dd=dayDate(week.monday,d);
+    const nh=bAddr?(NAEHE_BONUS[naeheVon(n,bAddr).stufe]||0):0;
+    return (vOf(n)==="plus"?100:0) + nh + note*8 - satz*0.6 - wl*0.02;};
+  const freiFor=(d,fn=null,bAddr=null)=>{const busy=new Set(E.filter(x=>x.tag===d).map(x=>x.name));const dd=dayDate(week.monday,d);
     const vOf=(n)=>{const m=maByName(data.stammdaten,n);return dd&&m?((verf||{})[m.id]||{})[isoDay(dd)]||"":"";};
     return maNames.filter(n=>!busy.has(n)&&!isAbsent(abs,n,dd)&&vOf(n)!=="nein")
-      .sort((a,b)=>kandidatScore(b,dd,vOf,fn)-kandidatScore(a,dd,vOf,fn));};
+      .sort((a,b)=>kandidatScore(b,dd,vOf,fn,bAddr)-kandidatScore(a,dd,vOf,fn,bAddr));};
 
   // nurLesen : toute mutation est gelée — SAUF la colonne « mit Auto »
   // (mutAuto), qui reste la colonne du profil Kraftstoff. Pour les éditeurs
@@ -1601,17 +1605,53 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
             <input className="k2-in t" value={D.uhrzeit} placeholder={tt("07:00-15:00")} onChange={e=>setDay(bi,d,"uhrzeit",e.target.value)}/>
             <input className="k2-in grow" value={D.kunde} placeholder={tt("Kunde")} onChange={e=>setDay(bi,d,"kunde",e.target.value)}/>
             <input className="k2-in s" value={D.anr} placeholder={tt("A-Nr.")} onChange={e=>setDay(bi,d,"anr",e.target.value)}/>
-            <button className="linkbtn" style={{marginLeft:"auto"}} title={tt("Vorschlag: verfügbare Mitarbeiter — bestes zuerst (verfügbar · gute Note · günstiger Satz · faire Auslastung)")}
-              onClick={()=>setFreiOpen({...freiOpen,[d]:!freiOpen[d]})}>🏅 {tt("frei")}: {freiFor(d).length}</button></div>
-          {freiOpen[d]&&<div className="frei-list">
-            <div className="fns" style={{width:"100%",marginBottom:4,color:C.slate}}>🏅 {tt("Vorschlag — bestes Match zuerst: verfügbar · Note · Satz · Auslastung")}</div>
-            {freiFor(d).slice(0,10).map((n,ni)=>
-            <span key={n} className="team-pill">{ni===0&&<b style={{color:C.prim,marginRight:4}}>★</b>}{n}
-              {(()=>{const s=kandidatSatz(n);return s?<em className="fns" style={{marginLeft:5,fontStyle:"normal",color:C.slate}}>{euro(s)}/h</em>:null;})()}
-              <em className="fns" style={{marginLeft:5,fontStyle:"normal",color:AUSL_C[auslastungStufe(weekH[n]||0)]}}>{fmtH(weekH[n]||0)} h/W</em>
-              <em className="fns" style={{marginLeft:5,fontStyle:"normal"}}>{fmtH(monthH[n]||0)} h/M</em>
-              {(()=>{const ma=maByName(data.stammdaten,n);const st=ma&&noteStufe(noten[ma.id]);return st?<em className="fns" style={{marginLeft:5,fontStyle:"normal",color:NOTE_C[st]}}>★ {(+noten[ma.id]).toFixed(1)}</em>:null;})()}</span>)}
-            {!freiFor(d).length&&<span className="fns">niemand frei</span>}</div>}
+            <button className="linkbtn" style={{marginLeft:"auto"}} title={tt("Planungs-Assistent: beste Vorschläge — Nähe zur Baustelle · verfügbar · frisch · Note · günstigster Satz + Warnungen (Sakra, ArbZG, Zertifikate)")}
+              onClick={()=>setFreiOpen({...freiOpen,[d]:!freiOpen[d]})}>🧠 {tt("Assistent")}: {freiFor(d,null,b.addr).length}</button></div>
+          {freiOpen[d]&&(()=>{
+            const bAddr=b.addr;const dd=dayDate(week.monday,d);
+            const frei=freiFor(d,null,bAddr);
+            const busy=new Set(E.filter(x=>x.tag===d).map(x=>x.name));
+            const vOf=(n)=>{const m=maByName(data.stammdaten,n);return dd&&m?((verf||{})[m.id]||{})[isoDay(dd)]||"":"";};
+            const saetze=frei.map(n=>kandidatSatz(n)).filter(s=>s>0);const minSatz=saetze.length?Math.min(...saetze):0;
+            const nc={nah:C.green,mittel:C.amber,fern:C.slate};const nl={nah:tt("nah"),mittel:tt("mittel"),fern:tt("fern")};
+            const team=b.pers.filter(p=>{const pd=p.perDay[d];return clean(pd.gemeldet)||clean(pd.abgerechnet)||clean(pd.funktion);});
+            const hatSakra=team.some(p=>isSakraFn(p.perDay[d].funktion));
+            const autos=team.filter(p=>isX(p.perDay[d].auto)).length;
+            const teamKost=team.reduce((s,p)=>{const nm=clean(p.perDay[d].gemeldet)||clean(p.perDay[d].abgerechnet);const m=nm&&maByName(data.stammdaten,nm);return s+(m?rateFor(data.stammdaten,m.id,p.perDay[d].funktion):0);},0);
+            const nichtFrei=maNames.filter(n=>!frei.includes(n)&&(busy.has(n)||isAbsent(abs,n,dd)||vOf(n)==="nein"))
+              .map(n=>({n,grund:isAbsent(abs,n,dd)||(busy.has(n)?tt("schon eingeplant"):tt("nicht verfügbar"))})).slice(0,6);
+            const row=(n)=>{const m=maByName(data.stammdaten,n);const nh=naeheVon(n,bAddr);
+              const satz=kandidatSatz(n);const st=m&&noteStufe(noten[m.id]);
+              const exp=m?expiredCerts(qualis,n,dd):[];const az=(arbzg[n+"|"+d])||[];const wl=monthH[n]||0;
+              return(<div key={n} className="team-pill" style={{alignItems:"center"}}>
+                {vOf(n)==="plus"&&<b style={{color:C.green,marginRight:3}} title={tt("möchte arbeiten")}>✋</b>}
+                <b style={{marginRight:2}}>{n}</b>
+                {nh.stufe&&<em className="fns" title={nh.grund} style={{fontStyle:"normal",color:nc[nh.stufe]}}>🏠 {nl[nh.stufe]}</em>}
+                {satz>0&&<em className="fns" style={{fontStyle:"normal",color:satz===minSatz?C.prim:C.slate,fontWeight:satz===minSatz?800:400}}>{euro(satz)}/h{satz===minSatz?" 💶":""}</em>}
+                <em className="fns" style={{fontStyle:"normal",color:AUSL_C[auslastungStufe(weekH[n]||0)]}}>{fmtH(weekH[n]||0)} h/W</em>
+                <em className="fns" style={{fontStyle:"normal"}}>{fmtH(wl)} h/M{wl<20?" 🌱":""}</em>
+                {st&&<em className="fns" style={{fontStyle:"normal",color:NOTE_C[st]}}>★ {(+noten[m.id]).toFixed(1)}</em>}
+                {exp.length>0&&<span className="wchip red" title={exp.join(", ")}>⚠ Zert.</span>}
+                {az.length>0&&<span className="wchip amber" title="Arbeitszeitgesetz">⚠ ArbZG</span>}
+              </div>);};
+            return(<div className="frei-list" style={{flexDirection:"column",alignItems:"stretch",gap:6}}>
+              <div style={{display:"flex",flexWrap:"wrap",gap:6,alignItems:"center"}}>
+                <span className={"wchip "+(hatSakra?"green":"red")}>{hatSakra?"⭐ Sakra ok":"⚠ kein Sakra"}</span>
+                {teamKost>0&&<span className="wchip blue">💶 {tt("Team")} {euro(teamKost)}/h</span>}
+                <span className="wchip slate">🚗 {autos}/{team.length} {tt("mit Auto")}</span>
+              </div>
+              <div className="fns" style={{color:C.slate}}>🧠 {tt("Beste Vorschläge — Nähe · verfügbar · frisch · Note · günstig")}{bAddr?"":" · "+tt("Baustellen-Adresse setzen für Nähe")}</div>
+              {frei.slice(0,10).map((n)=>row(n))}
+              {!frei.length&&<span className="fns">{tt("niemand frei")}</span>}
+              {nichtFrei.length>0&&<>
+                <div className="fns" style={{color:C.slate,marginTop:2}}>🔒 {tt("Nicht verfügbar")}</div>
+                {nichtFrei.map((x)=>(<div key={x.n} className="team-pill" style={{opacity:.55,alignItems:"center"}}>
+                  <b style={{marginRight:2}}>{x.n}</b>
+                  {(()=>{const nh=naeheVon(x.n,bAddr);return nh.stufe?<em className="fns" style={{fontStyle:"normal",color:nc[nh.stufe]}}>🏠 {nl[nh.stufe]}</em>:null;})()}
+                  <span className="wchip slate">{x.grund}</span></div>))}
+              </>}
+            </div>);
+          })()}
           <div className="k2-logi">
             <input className="k2-in grow" value={D.tp} placeholder={tt("📍 Treffpunkt")} onChange={e=>setDay(bi,d,"tp",e.target.value)}/>
             <input className="k2-in grow" value={D.ap} placeholder={tt("👤 Ansprechpartner (Name · Tel · Mail)")} onChange={e=>setDay(bi,d,"ap",e.target.value)}/></div>

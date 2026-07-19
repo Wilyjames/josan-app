@@ -1,6 +1,31 @@
 // Tests de CARACTÉRISATION des helpers géo PURS (aucun réseau — geocode/routeKm ne sont pas testés).
 import { describe, it, expect } from "vitest";
-import { simplifyAddr, hav } from "../geo.js";
+import { simplifyAddr, hav, plzVon, ortVon, naehe } from "../geo.js";
+
+describe("naehe — proximité synchrone (tri Planungs-Assistent)", () => {
+  it("plzVon extrait la PLZ à 5 chiffres", () => {
+    expect(plzVon("Bahnhofstr. 1, 67655 Kaiserslautern")).toBe("67655");
+    expect(plzVon("Kaiserslautern")).toBe("");
+  });
+  it("ortVon récupère la ville (sans la PLZ)", () => {
+    expect(ortVon("Bahnhofstr. 1, 67655 Kaiserslautern")).toBe("kaiserslautern");
+  });
+  it("même PLZ → nah", () => {
+    expect(naehe("Hauptstr. 3, 67655 KL", "Bahnhof, 67655 KL").stufe).toBe("nah");
+  });
+  it("même Leitregion (2 premiers chiffres) → mittel", () => {
+    expect(naehe("67433 Neustadt", "67655 Kaiserslautern").stufe).toBe("mittel");
+  });
+  it("PLZ éloignées → fern", () => {
+    expect(naehe("10115 Berlin", "67655 Kaiserslautern").stufe).toBe("fern");
+  });
+  it("sans PLZ mais même ville (nom identique) → nah", () => {
+    expect(naehe("Kaiserslautern", "Kaiserslautern").stufe).toBe("nah");
+  });
+  it("adresses vides → stufe null", () => {
+    expect(naehe("", "").stufe).toBe(null);
+  });
+});
 
 describe("simplifyAddr — dépouillement des adresses ferroviaires vagues", () => {
   it("retire Bahnübergang + km", () => {
