@@ -26,6 +26,13 @@ function BelegUpload({ anfrage, onEinreichen, toast }) {
   const [ocrLaeuft, setOcrLaeuft] = useState(false);
   const [busy, setBusy] = useState(false);
   const ref = useRef();
+  // Baustellen servies par cette Tankfüllung (Wortlaut 19.07) : proposées depuis
+  // l'Anfrage (multi-Baustelle) ; le MA coche celles réellement servies + trajet réel.
+  const belegOpt = (Array.isArray(anfrage.baustellen) && anfrage.baustellen.filter((b) => b.schichtId).length)
+    ? anfrage.baustellen.filter((b) => b.schichtId)
+    : (anfrage.schichtId ? [{ schichtId: anfrage.schichtId, baustelle: (anfrage.schichtInfo && anfrage.schichtInfo.baustelle) || tt("Schicht") }] : []);
+  const [served, setServed] = useState(() => new Set(belegOpt.map((o) => o.schichtId)));
+  const [trajekt, setTrajekt] = useState("");
 
   const fotoWaehlen = async (ev) => {
     const f = ev.target.files && ev.target.files[0];
@@ -50,6 +57,8 @@ function BelegUpload({ anfrage, onEinreichen, toast }) {
       const r = await onEinreichen({
         transaktionId: anfrage.transaktion.id, dateiId,
         belegBetrag: b, ocrBetrag: ocr,
+        baustellen: belegOpt.filter((o) => served.has(o.schichtId)),
+        trajektReal: trajekt,
       });
       const diff = r && r.differenz != null ? r.differenz : belegDifferenz(b, anfrage.transaktion.betrag);
       toast && toast(diff < 0
@@ -69,6 +78,20 @@ function BelegUpload({ anfrage, onEinreichen, toast }) {
           : <button className="btn-ghost sm" onClick={() => ref.current && ref.current.click()}>📷 {tt("Beleg fotografieren")}</button>}
         <input ref={ref} type="file" accept="image/*" capture="environment" style={{ display: "none" }} onChange={fotoWaehlen} />
       </div>
+      {belegOpt.length > 0 && (
+        <div className="kf-beleg-row" style={{ flexDirection: "column", alignItems: "stretch", gap: 4 }}>
+          <label className="lbl" style={{ margin: 0 }}>{tt("Für welche Baustelle(n) war diese Tankfüllung?")}</label>
+          {belegOpt.map((o) => (
+            <label key={o.schichtId} className="chk" style={{ display: "flex", gap: 6, alignItems: "center" }}>
+              <input type="checkbox" checked={served.has(o.schichtId)}
+                onChange={() => setServed((s) => { const n = new Set(s); if (n.has(o.schichtId)) n.delete(o.schichtId); else n.add(o.schichtId); return n; })} />
+              {o.baustelle}
+            </label>
+          ))}
+          <input className="inp" value={trajekt} onChange={(e) => setTrajekt(e.target.value)}
+            placeholder={tt("Tatsächlicher Trajet / Bemerkung (optional)")} />
+        </div>
+      )}
       <div className="kf-beleg-row">
         <input className="inp kf-betrag" type="number" step="0.01" min="0" inputMode="decimal"
           value={betrag} placeholder={tt("Betrag €")} onChange={(e) => setBetrag(e.target.value)} />

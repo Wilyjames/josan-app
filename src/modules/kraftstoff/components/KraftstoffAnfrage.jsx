@@ -21,6 +21,9 @@ const LEERER_ENTWURF = {
   besonderheit: false, besonderheitGrund: "", schichtId: null, schichtInfo: null,
   startAdresse: "", zielAdresse: "", umwege: [],
   fahrzeugTyp: "auto", fahrzeugId: null, hinRueck: true,
+  // Wortlaut 19.07 : « ma demande est pour combien de Baustellen ». Le MA peut
+  // indiquer que cette fahrt/Tankfüllung a servi à PLUSIEURS chantiers.
+  baustellen: [],
 };
 
 const entwurfKey = (maId) => "v2:kraftstoff:entwurf:" + (maId || "?");
@@ -104,6 +107,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig }) {
     besonderheit: false, besonderheitGrund: "",
     schichtId: s.schichtId, zielAdresse: s.zielAdresse,
     schichtInfo: { baustelle: s.baustelle, uhrzeit: s.uhrzeit, tagLabel: DAYS[s.tag], datum: dateLabel(s.datum) },
+    baustellen: [],
   });
 
   const dateiWaehlen = async (ev) => {
@@ -133,6 +137,11 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig }) {
         startAdresse: clean(entwurf.startAdresse), zielAdresse: clean(entwurf.zielAdresse),
         hinRueck: entwurf.hinRueck,
         umwege: (route ? route.umwege : entwurf.umwege).map((u) => ({ adresse: clean(u.adresse), grund: clean(u.grund), km: u.km == null ? null : u.km })),
+        // Multi-Baustelle : chantier primaire (trajet) + Baustellen supplémentaires servies.
+        baustellen: entwurf.besonderheit ? [] : [
+          ...(entwurf.schichtId ? [{ schichtId: entwurf.schichtId, baustelle: (entwurf.schichtInfo && entwurf.schichtInfo.baustelle) || "", primaer: true }] : []),
+          ...((entwurf.baustellen || []).map((b) => ({ schichtId: b.schichtId, baustelle: b.baustelle }))),
+        ],
         kmEinfach: route ? route.kmEinfach : null,
         kmBerechnet: route ? route.kmGesamt : null,
         betragVorschlag: vorschlag,
@@ -185,6 +194,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig }) {
             </button>
           </div>
           {!entwurf.besonderheit ? (
+            <>
             <div className="kfs-list">
               {schichtenLaedt && <div className="hint">{tt("Schichten werden geladen …")}</div>}
               {!schichtenLaedt && !schichten.length &&
@@ -199,6 +209,26 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig }) {
                 </button>
               ))}
             </div>
+            {/* Multi-Baustelle : « pour combien de chantiers » (Wortlaut 19.07) */}
+            {entwurf.schichtId && schichten.length > 1 && (
+              <div className="kfs-list" style={{ marginTop: 6 }}>
+                <label className="lbl">{tt("Diese Fahrt/Tankfüllung diente auch (optional):")}</label>
+                {schichten.filter((s) => s.schichtId !== entwurf.schichtId).map((s) => {
+                  const on = (entwurf.baustellen || []).some((b) => b.schichtId === s.schichtId);
+                  return (
+                    <button key={s.schichtId} className={"kfs-schicht" + (on ? " on" : "")}
+                      onClick={() => { const cur = entwurf.baustellen || [];
+                        patch({ baustellen: on ? cur.filter((b) => b.schichtId !== s.schichtId)
+                          : [...cur, { schichtId: s.schichtId, baustelle: s.baustelle, tag: s.tag, datum: dateLabel(s.datum) }] }); }}>
+                      <span className="kfs-sm"><b>{s.baustelle}</b><span>{dateLabel(s.datum)} · {s.uhrzeit}</span></span>
+                      {on && <span className="kfs-check">✓</span>}
+                    </button>
+                  );
+                })}
+                <div className="hint">{tt("Wähle weitere Baustellen, für die diese Fahrt/Tankfüllung war — sie werden für die Zuordnung berücksichtigt.")}</div>
+              </div>
+            )}
+            </>
           ) : (
             <>
               <label className="lbl">{tt("Grund der Besonderheit (Pflicht)")}</label>

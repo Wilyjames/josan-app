@@ -111,7 +111,7 @@ const kv = {
   /** Upload du Tankbeleg par le MA (cahier §15) : la SAISIE du MA fait foi,
    *  l'OCR n'est stocké que comme Vorschlag ; Beleg < gesendet → bewegung
    *  négative (dette) sur le konto — miroir exact de la RPC serveur. */
-  async belegEinreichen({ maId, transaktionId, dateiId, belegBetrag, ocrBetrag }) {
+  async belegEinreichen({ maId, transaktionId, dateiId, belegBetrag, ocrBetrag, baustellen = [], trajektReal = "" }) {
     const S = norm(await sGet(FUELREQ_KEY, null));
     const tx = S.transaktionen.find((t) => t.id === transaktionId);
     if (!tx) throw new Error("Transaktion nicht gefunden");
@@ -127,6 +127,8 @@ const kv = {
       ocrStatus: ocrBetrag == null ? null : "vorschlag",
       status: "eingereicht", createdAt: jetzt,
       verbuchtDifferenz: Math.min(diff, 0), // pour le rebooking de la Prüfung
+      // Wortlaut 19.07 : le MA déclare le trajet RÉEL + les Baustellen servies.
+      baustellen: Array.isArray(baustellen) ? baustellen : [], trajektReal: clean(trajektReal),
     };
     const bewegungen = diff < 0
       ? [...S.bewegungen, { id: uid(), maId, betrag: diff, grund: "tankbeleg_differenz",
@@ -138,6 +140,18 @@ const kv = {
       anfragen: S.anfragen.map((a) => a.id === tx.anfrageId ? { ...a, status: "beleg_erhalten" } : a),
       bewegungen,
     });
+    // Attribution par chantier : les Baustellen servies (schichtId → `${weekTag}|${bi}`)
+    // deviennent la Zuordnung multi-cible du Tankbeleg (lue par kraftstoffProBaustelle
+    // & le dossier). Le trajet réel est stocké en note.
+    const ziele = (Array.isArray(baustellen) ? baustellen : []).map((b) => {
+      const parts = String(b.schichtId || "").split("_");
+      return parts.length >= 2 ? { baustelleKey: `${parts[0]}|${parts[1]}`, baustelle: b.baustelle || "" } : null;
+    }).filter(Boolean);
+    if (ziele.length) {
+      const Z = await sGet(TB_ZUORDNUNG_KEY, {});
+      const note = [clean(trajektReal), ziele.length > 1 ? `${ziele.length} Baustellen` : ""].filter(Boolean).join(" · ");
+      await sSet(TB_ZUORDNUNG_KEY, { ...Z, [beleg.id]: { ziele, note, modus: "manuell", von: jetzt, ts: jetzt } });
+    }
     // Miroir des notifications serveur : différence au MA, Prüfung au gestionnaire.
     if (diff < 0)
       await melde({ an: "ma:" + maId, typ: "tankbeleg_differenz", prioritaet: "wichtig",
@@ -205,7 +219,7 @@ const kv = {
   /** Miroir de la RPC anfrage_annehmen : notiz OBLIGATOIRE, betrag fixé par
    *  le gestionnaire (les DEUX montants restent stockés), transaction +
    *  Beleg 'fehlt', Aufrechnung du saldo négatif si freigeschaltet. */
-  async annehmen({ anfrageId, betragFreigegeben, notiz, bearbeiter }) {
+  async annehmen({ anfrageId, betragFreigegeben, notiz, bearbeiter, freigegebenFuer = null }) {
     const S = norm(await sGet(FUELREQ_KEY, null));
     const a = S.anfragen.find((x) => x.id === anfrageId);
     if (!a) throw new Error("Anfrage nicht gefunden");
@@ -229,7 +243,8 @@ const kv = {
     await sSet(FUELREQ_KEY, {
       ...S,
       anfragen: S.anfragen.map((x) => x.id === anfrageId
-        ? { ...x, status: "angenommen", betragFreigegeben: betrag, bearbeitungNotiz: clean(notiz), bearbeiter: bearbeiter || null }
+        ? { ...x, status: "angenommen", betragFreigegeben: betrag, bearbeitungNotiz: clean(notiz), bearbeiter: bearbeiter || null,
+            freigegebenFuer: (Array.isArray(freigegebenFuer) && freigegebenFuer.length) ? freigegebenFuer : null }
         : x),
       transaktionen: [...S.transaktionen, tx],
       belege: [...S.belege, beleg],

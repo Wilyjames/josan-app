@@ -26,6 +26,9 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast }) {
   const [notiz, setNotiz] = useState("");
   const [grund, setGrund] = useState("");
   const [busy, setBusy] = useState(false);
+  // Wortlaut 19.07 : le Kraftstoff-Manager peut LIMITER le carburant à certaines
+  // Baustellen de la demande (multi-Baustelle). Défaut = toutes.
+  const [nurFuer, setNurFuer] = useState(() => new Set((a.baustellen || []).map((b) => b.schichtId)));
 
   const tuAnnehmen = async () => {
     const b = parseFloat(String(betrag).replace(",", "."));
@@ -33,7 +36,8 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast }) {
     if (!clean(notiz)) { toast && toast(tt("Bearbeitungs-Notiz ist Pflicht"), "warn"); return; }
     setBusy(true);
     try {
-      const r = await annehmen({ anfrageId: a.id, betragFreigegeben: b, notiz });
+      const r = await annehmen({ anfrageId: a.id, betragFreigegeben: b, notiz,
+        freigegebenFuer: (a.baustellen && a.baustellen.length) ? [...nurFuer] : null });
       toast && toast(`✓ ${tt("Angenommen")} — ${euro(r.betragFreigegeben)}`
         + (r.aufrechnung > 0 ? ` · ${tt("Aufrechnung")} ${euro(r.aufrechnung)} → ${tt("gesendet")} ${euro(r.auszahlung)}` : ""));
       setModus(null);
@@ -108,6 +112,16 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast }) {
             <button className="bst-nein" onClick={() => setModus("ablehnen")}>✕ {tt("Ablehnen")}</button>
           </>}
           {modus === "annehmen" && <div className="kf-lt-form">
+            {(a.baustellen && a.baustellen.length > 1) && <>
+              <label className="lbl">{tt("Kraftstoff freigeben für (Baustellen einschränken):")}</label>
+              {a.baustellen.map((bb) => (
+                <label key={bb.schichtId} className="chk" style={{ display: "flex", gap: 6, alignItems: "center" }}>
+                  <input type="checkbox" checked={nurFuer.has(bb.schichtId)}
+                    onChange={() => setNurFuer((s) => { const n = new Set(s); if (n.has(bb.schichtId)) n.delete(bb.schichtId); else n.add(bb.schichtId); return n; })} />
+                  {bb.baustelle}{bb.primaer ? " ★" : ""}
+                </label>
+              ))}
+            </>}
             <label className="lbl">{tt("Bearbeitungs-Notiz (Pflicht — dokumentiert die Annahme)")}</label>
             <textarea className="inp ta" rows={2} value={notiz}
               placeholder={tt("z. B. Materialfahrt bestätigt, Betrag auf Standardroute angepasst …")}
