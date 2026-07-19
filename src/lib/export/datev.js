@@ -1,0 +1,147 @@
+// ============================================================
+//  Export DATEV (493/633) — deux fichiers exploitables par le Steuerberater.
+//  Conventions DATEV/allemandes : séparateur « ; », décimale virgule,
+//  dates JJMMAAAA, encodage à sauver en UTF-8 (BOM ajouté au download).
+//
+//   1) datevLohnCsv   — récap Lohn par Mitarbeiter (Personalnr, Stunden, Brutto)
+//                       pour l'import en préparation de paie.
+//   2) datevBuchungenCsv — « Buchungsstapel » (EXTF, format 700) : une écriture
+//                       par facture/coût. Konto/Gegenkonto laissés vides (le
+//                       Steuerberater les mappe à l'import) mais la structure
+//                       est celle attendue par DATEV.
+//
+//  Fonctions PURES et testées. Le déclenchement du download est séparé
+//  (csvDownload) pour rester testable sans DOM.
+// ============================================================
+
+const two = (n) => String(n).padStart(2, "0");
+
+/** Date ISO/Date → JJMMAAAA (format DATEV). Vide si invalide. */
+export function datevDatum(d) {
+  const dt = d instanceof Date ? d : (d ? new Date(d) : null);
+  if (!dt || Number.isNaN(dt.getTime())) return "";
+  return two(dt.getDate()) + two(dt.getMonth() + 1) + dt.getFullYear();
+}
+
+/** Nombre → montant DATEV (2 décimales, virgule, sans séparateur de milliers). */
+export function datevBetrag(x) {
+  const n = Math.round((+x || 0) * 100) / 100;
+  return n.toFixed(2).replace(".", ",");
+}
+
+/** Échappe un champ CSV (guillemets DATEV : double les " et entoure si besoin). */
+export function csvFeld(v, { immerQuote = false } = {}) {
+  const s = v == null ? "" : String(v);
+  const muss = immerQuote || /[";\n\r]/.test(s);
+  const e = s.replace(/"/g, '""');
+  return muss ? `"${e}"` : e;
+}
+
+function csvZeile(felder, opt) { return felder.map((f) => csvFeld(f, opt)).join(";"); }
+
+// ============================================================
+//  1) DATEV Lohn — récap par Mitarbeiter
+// ============================================================
+/** rows: [{ personalnummer?, name, stunden, brutto, zeitraumVon?, zeitraumBis? }] */
+export function datevLohnCsv(rows, { von = "", bis = "" } = {}) {
+  const kopf = ["Personalnummer", "Name", "Zeitraum von", "Zeitraum bis", "Stunden", "Bruttolohn"];
+  const zeilen = (rows || []).map((r) => csvZeile([
+    r.personalnummer || "",
+    r.name || "",
+    datevDatum(r.zeitraumVon || von),
+    datevDatum(r.zeitraumBis || bis),
+    datevBetrag(r.stunden || 0),
+    datevBetrag(r.brutto || 0),
+  ]));
+  return [csvZeile(kopf), ...zeilen].join("\r\n");
+}
+
+// ============================================================
+//  2) DATEV Buchungsstapel (EXTF, format 700)
+// ============================================================
+// En-tête EXTF minimal (les champs non renseignés restent vides — DATEV les
+// tolère). Berater/Mandant/WJ-Beginn passés en meta ; sinon vides.
+export function extfKopf({ berater = "", mandant = "", wjBeginn = "", von = "", bis = "", bezeichnung = "Buchungsstapel" } = {}) {
+  const heute = datevDatum(new Date());
+  // 31 champs de l'en-tête technique EXTF v700 (ordre officiel, essentiels remplis).
+  const f = new Array(31).fill("");
+  f[0] = "EXTF"; f[1] = "700"; f[2] = "21"; f[3] = "Buchungsstapel"; f[4] = "7";
+  f[5] = heute + "000000"; // Erzeugt-am (approx, sans horodatage précis)
+  f[10] = berater; f[11] = mandant; f[12] = wjBeginn ? datevDatum(wjBeginn) : "";
+  f[13] = von ? datevDatum(von).slice(4) + datevDatum(von).slice(2, 4) + datevDatum(von).slice(0, 2) : ""; // AAAAMMJJ
+  f[14] = von ? datevDatum(von) : "";
+  f[15] = bis ? datevDatum(bis) : "";
+  f[16] = bezeichnung;
+  return f.map((x) => csvFeld(x, { immerQuote: typeof x === "string" && x !== "" && isNaN(x) })).join(";");
+}
+
+// Colonnes de données du Buchungsstapel (sous-ensemble usuel et suffisant).
+const BUCHUNG_KOPF = [
+  "Umsatz (ohne Soll/Haben-Kz)", "Soll/Haben-Kennzeichen", "WKZ Umsatz",
+  "Konto", "Gegenkonto (ohne BU-Schlüssel)", "BU-Schlüssel",
+  "Belegdatum", "Belegfeld 1", "Belegfeld 2", "Buchungstext",
+];
+
+/** saetze: [{ betrag, sollHaben:'S'|'H', konto?, gegenkonto?, buSchluessel?,
+ *            datum, belegfeld1?, belegfeld2?, buchungstext? }] */
+export function datevBuchungenCsv(saetze, meta = {}) {
+  // Convention DATEV : nombres/dates/comptes bruts ; champs texte entre guillemets.
+  const T = (v) => csvFeld(v == null ? "" : v, { immerQuote: true });
+  const zeilen = (saetze || []).map((s) => [
+    datevBetrag(Math.abs(s.betrag || 0)),
+    T(s.sollHaben === "H" ? "H" : "S"),
+    T(s.wkz || "EUR"),
+    s.konto || "",
+    s.gegenkonto || "",
+    s.buSchluessel || "",
+    datevDatum(s.datum),
+    T(s.belegfeld1 || ""),
+    T(s.belegfeld2 || ""),
+    T(s.buchungstext || ""),
+  ].join(";"));
+  return [extfKopf(meta), csvZeile(BUCHUNG_KOPF, { immerQuote: true }), ...zeilen].join("\r\n");
+}
+
+// ============================================================
+//  Aides de mapping App → Buchungssätze
+// ============================================================
+/** Factures (rechnreg.rows) → écritures de produits (H sur compte de vente). */
+export function rechnungenZuBuchungen(rows) {
+  return (rows || [])
+    .filter((r) => r && (+r.netto || +r.brutto))
+    .map((r) => ({
+      betrag: +r.brutto || +r.netto || 0,
+      sollHaben: "S", // débit client (créance) ; contrepartie = produit
+      datum: r.datum || null,
+      belegfeld1: r.nr || "",
+      belegfeld2: r.anr || "",
+      buchungstext: [r.kunde, r.baustelle].filter(Boolean).join(" · ").slice(0, 60),
+    }));
+}
+
+/** Kostenpositionen → écritures de charges (S sur compte de charge). */
+export function kostenZuBuchungen(kosten) {
+  return (kosten || [])
+    .filter((k) => k && +k.betrag)
+    .map((k) => ({
+      betrag: +k.betrag || 0,
+      sollHaben: "S",
+      datum: k.datum || null,
+      belegfeld1: k.id || "",
+      belegfeld2: k.baustelle || "",
+      buchungstext: [k.kategorie, k.bezeichnung].filter(Boolean).join(" · ").slice(0, 60),
+    }));
+}
+
+// ============================================================
+//  Download (avec BOM UTF-8 pour Excel/DATEV)
+// ============================================================
+export function csvDownload(text, dateiname) {
+  if (typeof document === "undefined") return;
+  const blob = new Blob(["﻿" + text], { type: "text/csv;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = dateiname;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+}

@@ -33,6 +33,10 @@ import { erzeugePremiumPdf } from "../../../lib/export/pdf.js";
 import { erzeugePremiumExcel } from "../../../lib/export/excel.js";
 import { exEuro, dateiName, FARBEN } from "../../../lib/export/brand.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
+import { normFin } from "../../../lib/geld.js";
+import {
+  datevLohnCsv, datevBuchungenCsv, rechnungenZuBuchungen, kostenZuBuchungen, csvDownload,
+} from "../../../lib/export/datev.js";
 
 // « Erstellt von » (639) : traçabilité de l'auteur + horodatage sur les exports.
 function erstelltVonZeile(drole) {
@@ -368,6 +372,37 @@ function RentabilitaetTab({ ctx, goto }) {
     } catch { ctx.toast && ctx.toast(tt("Export fehlgeschlagen")); }
   };
 
+  // ---- Export DATEV (493/633) : Lohn-Récap + Buchungsstapel (Steuerberater) ----
+  const datevLohn = () => {
+    try {
+      const G = buildGeld(ctx.data, normFin(ctx.fin), { fuelwk: ctx.fuelwk || {} });
+      const perName = {};
+      for (const e of G.all || []) {
+        const n = e.name; if (!n) continue;
+        const p = perName[n] || (perName[n] = { name: n, stunden: 0, brutto: 0 });
+        p.stunden += (e.net || 0) / 60;
+        p.brutto += G.lohnBy[e.id] || 0;
+      }
+      const rows = Object.values(perName).sort((a, b) => a.name.localeCompare(b.name));
+      if (!rows.length) { ctx.toast && ctx.toast(tt("Keine Lohn-Daten im Zeitraum.")); return; }
+      csvDownload(datevLohnCsv(rows), `DATEV_Lohn_${res.ankerKey}.csv`);
+      ctx.toast && ctx.toast("✓ " + tt("DATEV-Lohn exportiert") + " (" + rows.length + ")");
+    } catch { ctx.toast && ctx.toast(tt("Export fehlgeschlagen")); }
+  };
+  const datevBuchungen = () => {
+    try {
+      const fin2 = normFin(ctx.fin);
+      const ausgaben = (fin2.ausgaben || []).map((a) => ({ id: a.id, kategorie: a.typ, bezeichnung: a.notiz, betrag: a.betrag, datum: a.datum }));
+      const saetze = [
+        ...rechnungenZuBuchungen((ctx.rechnreg && ctx.rechnreg.rows) || []),
+        ...kostenZuBuchungen(ausgaben),
+      ];
+      if (!saetze.length) { ctx.toast && ctx.toast(tt("Keine Buchungen im Zeitraum.")); return; }
+      csvDownload(datevBuchungenCsv(saetze, { bezeichnung: "Josan " + res.ankerKey }), `DATEV_Buchungen_${res.ankerKey}.csv`);
+      ctx.toast && ctx.toast("✓ " + tt("DATEV-Buchungen exportiert") + " (" + saetze.length + ")");
+    } catch { ctx.toast && ctx.toast(tt("Export fehlgeschlagen")); }
+  };
+
   const analyse = (r) => {
     try { sessionStorage.setItem(DEFIZIT_SEL, r.baustelle); } catch { /* noop */ }
     goto && goto("defizit");
@@ -389,6 +424,8 @@ function RentabilitaetTab({ ctx, goto }) {
             <button className="btn" onClick={pdf} title={tt("Premium-PDF (Navy/Gold, Kopf & Logo)")}>{tt("PDF")}</button>
             <button className="btn" onClick={excel} title={tt("Premium-Excel mit Summenformeln")}>{tt("Excel")}</button>
             <button className="btn" onClick={csv}>{tt("CSV")}</button>
+            <button className="btn" onClick={datevBuchungen} title={tt("DATEV Buchungsstapel (EXTF) — Umsätze & Kosten für den Steuerberater")}>{tt("DATEV Buchungen")}</button>
+            <button className="btn" onClick={datevLohn} title={tt("DATEV Lohn-Récap je Mitarbeiter (Stunden & Bruttolohn)")}>{tt("DATEV Lohn")}</button>
           </div>
         </div>
         <div className="sec-b">
@@ -785,7 +822,7 @@ export default function StatistikBereich({ view, data, fin, setFin, fuelwk, rech
     data, fin, fuelwk, rechnreg, ist, st, ksAnfragen: ks.anfragen,
     periode, anker, sortBy,
   });
-  const ctx = { rentab, periode, setPeriode, anker, setAnker, sortBy, setSortBy, toast, fin, setFin, rechnreg, drole };
+  const ctx = { rentab, periode, setPeriode, anker, setAnker, sortBy, setSortBy, toast, fin, setFin, rechnreg, drole, data, fuelwk, st };
 
   if (st.laedt) return <div className="kf-lt stk"><section className="sec"><div className="sec-b"><div className="hint">{tt("Lädt …")}</div></div></section></div>;
 
