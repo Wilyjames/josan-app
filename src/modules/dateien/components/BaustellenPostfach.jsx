@@ -319,7 +319,19 @@ export default function BaustellenPostfach(props) {
   const kannSchreiben = typeof updateWeek === "function";
 
   const baustellen = useMemo(() => postfachBaustellen(weeks), [weeks]);
+  const [suche, setSuche] = useState("");
+  const gefiltert = useMemo(() => {
+    const q = clean(suche).toLowerCase();
+    if (!q) return baustellen;
+    return baustellen.filter((b) => [b.title, b.kunde, b.addr, (b.anrs || []).join(" "), b.von ? dateLabel(b.von) : ""]
+      .filter(Boolean).join(" ").toLowerCase().includes(q));
+  }, [baustellen, suche]);
   const [sel, setSel] = useState(props.baustelleKey || (baustellen[0] && baustellen[0].key) || "");
+  // Recherche active : si la sélection n'est plus dans les résultats, sauter au 1ᵉʳ match.
+  useEffect(() => {
+    if (props.baustelleKey || !clean(suche)) return;
+    if (gefiltert.length && !gefiltert.some((b) => b.key === sel)) setSel(gefiltert[0].key);
+  }, [suche, gefiltert, sel, props.baustelleKey]);
   const kasten = useMemo(() => baustelleAusKey(weeks, sel), [weeks, sel]);
   const week = kasten ? weeks[kasten.wi] : null;
 
@@ -424,14 +436,21 @@ export default function BaustellenPostfach(props) {
       {!props.baustelleKey &&
         <div className="plan-toolbar no-print">
           <label className="fns" style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+            🔎 {tt("Suche")}
+            <input className="inp" value={suche} onChange={(e) => setSuche(e.target.value)}
+              placeholder={tt("Baustelle, Kunde, A-Nr …")} style={{ minWidth: 200 }} />
+          </label>
+          <label className="fns" style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
             🗂 {tt("Baustelle")}
             <select className="inp" value={sel} onChange={(e) => setSel(e.target.value)} style={{ minWidth: 260 }}>
-              {baustellen.map((b) => (
+              {gefiltert.map((b) => (
                 <option key={b.key} value={b.key}>
                   {b.title}{b.von ? ` · ${dateLabel(b.von)}` : ""}{b.kunde ? ` · ${b.kunde}` : ""}
                 </option>))}
+              {!gefiltert.length && <option value="">{tt("Keine Treffer")}</option>}
             </select>
           </label>
+          {suche && <span className="fns">{gefiltert.length}/{baustellen.length}</span>}
           {embedded && onClose && <button className="btn-ghost" style={{ marginLeft: "auto" }} onClick={onClose}>✕ {tt("Schließen")}</button>}
         </div>}
 
