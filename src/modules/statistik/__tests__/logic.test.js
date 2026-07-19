@@ -34,6 +34,15 @@ describe("Kostenmodell v2 — taux (Satz) & Umlage umsatzanteil (19.07)", () => 
     expect(r.pauschalUmsatzCt).toBe(20000);
     expect(r.pauschalCt).toBe(30000);
   });
+  it("catégorie material (direct) → colonne materialCt, pas sonstige", () => {
+    const bs = new Map();
+    verteileKostenPositionen({ bs,
+      decisions: { m1: { status: "manuell", baustelle: "Chantier A" } },
+      kostenPositionen: [{ id: "m1", kategorie: "material", betrag: 300, baustelle: "Chantier A", verteilungsregel: "direkt" }] });
+    const r = bs.get("Chantier A");
+    expect(r.materialCt).toBe(30000);
+    expect(r.sonstigeCt).toBe(0);
+  });
 });
 
 describe("expandRecurring — coûts récurrents développés en occurrences (19.07)", () => {

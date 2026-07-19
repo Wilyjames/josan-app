@@ -249,7 +249,10 @@ export function verteileKostenPositionen({ bs, kostenPositionen = [], decisions 
         erloesCt: 0, anzahl: 0, tage: 0, _tage: new Set(),
       });
     }
-    bs.get(key).sonstigeCt += betragCt;
+    // Catégorie « Material » → colonne Material de la rentabilité (Wortlaut 19.07) ;
+    // le reste → « Sonstige ».
+    if (kp.kategorie === "material") bs.get(key).materialCt += betragCt;
+    else bs.get(key).sonstigeCt += betragCt;
   }
   // pauschalCt : total (compat) ; détail par clé pour la double répartition.
   return { pauschalCt: pauschalTageCt + pauschalUmsatzCt, pauschalTageCt, pauschalUmsatzCt, pauschalItems };
@@ -518,7 +521,7 @@ function eurStr(x) {
 //     modèle kosten_positionen, Wortlaut : « il peut aussi les
 //     einstellen manuelement … flexible »).
 // ============================================================
-export const EIGEN_KATEGORIEN = ["steuern", "psa_kleidung", "verpflegung", "ausbildung", "leasing", "frei"];
+export const EIGEN_KATEGORIEN = ["steuern", "psa_kleidung", "verpflegung", "ausbildung", "leasing", "material", "frei"];
 
 // Coûts récurrents (Wortlaut 19.07) : un loyer/leasing/assurance ne se re-saisit
 // plus chaque période. On développe la ligne en occurrences datées à partir de

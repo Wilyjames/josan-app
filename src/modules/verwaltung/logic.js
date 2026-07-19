@@ -230,6 +230,7 @@ export function kostenKategorieLabel(k) {
     case "verpflegung":  return "Verpflegung";
     case "ausbildung":   return "Ausbildung";
     case "leasing":      return "Leasing (Fahrzeuge)";
+    case "material":     return "Material";
     case "frei":         return "Freie Kategorie";
     default:             return k || "—";
   }
