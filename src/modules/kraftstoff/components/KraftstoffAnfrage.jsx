@@ -188,8 +188,12 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig }) {
               onClick={() => patch({ besonderheit: false })}>
               🛠 <b>{tt("Schicht")}</b><span>{tt("Fahrt zu einem geplanten Einsatz")}</span>
             </button>
-            <button className={"kfs-opt" + (entwurf.besonderheit ? " on" : "")}
-              onClick={() => patch({ besonderheit: true, schichtId: null, schichtInfo: null })}>
+            <button className={"kfs-opt" + (entwurf.besonderheit && clean(entwurf.besonderheitGrund).toLowerCase().startsWith("material") ? " on" : "")}
+              onClick={() => patch({ besonderheit: true, schichtId: null, schichtInfo: null, besonderheitGrund: "Material abholen" })}>
+              📦 <b>{tt("Material abholen")}</b><span>{tt("Fahrt zum Lager / Material holen")}</span>
+            </button>
+            <button className={"kfs-opt" + (entwurf.besonderheit && !clean(entwurf.besonderheitGrund).toLowerCase().startsWith("material") ? " on" : "")}
+              onClick={() => patch({ besonderheit: true, schichtId: null, schichtInfo: null, besonderheitGrund: "" })}>
               ⭐ <b>{tt("Besonderheit")}</b><span>{tt("Fahrt ohne Schicht — Grund ist Pflicht")}</span>
             </button>
           </div>

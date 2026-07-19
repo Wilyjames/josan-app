@@ -3,8 +3,10 @@
 //  + demander un Tausch / Vorschuss. Le check-in alimente la Pünktlichkeit
 //  (note objective) ; les Anträge partent en 'beantragt' vers la Dispo.
 // ============================================================
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
+import { prepFile, saveFile } from "../../../lib/files.js";
+import { uid } from "../../../lib/format.js";
 import { DAYS, dayDate, dateLabel } from "../../../lib/dates.js";
 import { weekEinsaetze } from "../../../lib/woche.js";
 import { useSonstigeAntraege } from "../hooks.js";
@@ -64,12 +66,16 @@ const LEER = { typ: "tausch", betrag: "", grund: "", zielMitarbeiterId: "" };
 // Tausch et Vorschuss doivent être décollés »).
 function AntragBlock({ me, mitarbeiter, sa, toast, fixTyp }) {
   const [f, setF] = useState({ ...LEER, typ: fixTyp || "tausch" });
+  const [datei, setDatei] = useState(null);
+  const fRef = useRef();
   const patch = (p) => setF((x) => ({ ...x, ...p }));
   const kollegen = (mitarbeiter || []).filter((m) => m.id !== me.id);
   const stellen = async () => {
     try {
-      await sa.antragStellen({ ...f, mitarbeiterId: me.id, name: me.name });
-      toast && toast("✓ " + tt("Antrag gesendet")); setF({ ...LEER, typ: fixTyp || "tausch" });
+      let dateiId = null, fname = null;
+      if (datei) { dateiId = uid(); await saveFile(dateiId, datei); fname = datei.name; }
+      await sa.antragStellen({ ...f, dateiId, fname, mitarbeiterId: me.id, name: me.name });
+      toast && toast("✓ " + tt("Antrag gesendet")); setF({ ...LEER, typ: fixTyp || "tausch" }); setDatei(null);
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
   const fehler = antragFehler({ ...f, mitarbeiterId: me.id });
@@ -94,6 +100,11 @@ function AntragBlock({ me, mitarbeiter, sa, toast, fixTyp }) {
             </select></label>}
         <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Grund / Wunsch")}
           <textarea className="inp ta" rows={2} value={f.grund} onChange={(e) => patch({ grund: e.target.value })} /></label>
+        <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Dokument (optional)")}
+          <input ref={fRef} type="file" accept="image/*,application/pdf" className="inp"
+            onChange={async (e) => { const x = e.target.files && e.target.files[0]; if (!x) return;
+              try { setDatei(await prepFile(x, 1400)); } catch (err) { toast && toast(tt(err.message), "err"); } }} />
+          {datei && <span className="fns">📎 {datei.name}</span>}</label>
       </div>
       <div className="kf-lt-akt" style={{ marginTop: 8 }}>
         <button className="btn-prim fp-einst-btn" disabled={!!fehler} onClick={stellen}>{tt("Antrag senden")}</button>

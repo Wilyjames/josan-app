@@ -49,6 +49,7 @@ const kv = {
       betrag: a.typ === "vorschuss" ? +a.betrag : null,
       schichtRef: a.schichtRef || null, zielMitarbeiterId: a.zielMitarbeiterId || null,
       grund: clean(a.grund) || null, status: "beantragt",
+      dateiId: a.dateiId || null, fname: a.fname || null,
       bearbeitetVon: null, bearbeitungNotiz: null,
       createdAt: jetzt(), updatedAt: jetzt(),
     };
