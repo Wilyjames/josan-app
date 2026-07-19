@@ -34,6 +34,8 @@ import {
   postfachBaustellen, baustelleAusKey, postfachLn, postfachKraftstoff,
   postfachMaterial, postfachEreignisse, postfachTeam, zielBaustellen,
 } from "../logic.js";
+import { useMaterial } from "../../material/hooks.js";
+import { offeneRueckgaben, normName as matNormName } from "../../material/logic.js";
 
 // Profils autorisés à AJOUTER une pièce depuis le Postfach (Wortlaut 18.07).
 // master = Administrator (« Dieu de l'app »), chefin = GF, teamleiter = coordination.
@@ -343,6 +345,12 @@ export default function BaustellenPostfach(props) {
   const ln = useMemo(() => (week && kasten ? postfachLn(week, kasten.bi, lnState) : null), [week, kasten, lnState]);
   const kraftstoff = useMemo(() => postfachKraftstoff(fuelreq, kasten, tbZuordnung, sd && +sd.verbrauch), [fuelreq, kasten, tbZuordnung, sd]);
   const material = useMemo(() => (week && kasten ? postfachMaterial(week, kasten.bi) : []), [week, kasten]);
+  // Suivi QR : matériel actuellement sorti sur CETTE Baustelle (lien Lager ↔ chantier).
+  const matHook = useMaterial();
+  const matVorOrt = useMemo(() => (!kasten ? [] :
+    offeneRueckgaben(matHook.inventar, matHook.bewegungen, weeks)
+      .filter((o) => matNormName(o.baustelle) === matNormName(kasten.title))),
+    [matHook.inventar, matHook.bewegungen, weeks, kasten]);
   const stellung = useMemo(() => stellungnahmenFuerBaustelle((notationQ.data && notationQ.data.stellungnahmen) || [], kasten && kasten.title), [notationQ.data, kasten]);
   const ereignisse = useMemo(() => (week && kasten ? postfachEreignisse(week, kasten.bi, stellung) : []), [week, kasten, stellung]);
   const team = useMemo(() => (kasten ? postfachTeam(week, kasten.bi, einsaetze) : []), [kasten, week, einsaetze]);
@@ -557,6 +565,21 @@ export default function BaustellenPostfach(props) {
                     <td className="fns">{m.status || "—"}</td><td className="fns">{m.standort || "—"}</td></tr>))}</tbody></table></div>
             : <div className="fns">{tt("Kein Material geplant.")}</div>}
         </Sec>
+
+        {/* ---------- Material aktuell vor Ort (QR-Verfolgung) ---------- */}
+        {matVorOrt.length > 0 && (
+          <Sec ic="📷" t="MATERIAL AKTUELL VOR ORT (QR)"
+            chip={<span className={"wchip " + (matVorOrt.some((o) => o.ueberfaellig) ? "red" : "amber")}>{matVorOrt.length}</span>}
+            sub="Aus dem Lager auf DIESE Baustelle ausgegeben und noch nicht zurück — per QR verfolgt. „⏰“ = Einsatz laut Plan vorbei, dringend zurückholen.">
+            <div className="table-scroll"><table className="tbl">
+              <thead><tr><th>{tt("Material")}</th><th>Code</th><th className="r">{tt("Menge")}</th><th>{tt("seit")}</th></tr></thead>
+              <tbody>{matVorOrt.map((o, i) => (
+                <tr key={i}><td className="b">{o.ueberfaellig ? "⏰ " : ""}{o.name}</td>
+                  <td className="mono fns">{o.code}</td><td className="r">{o.menge}</td>
+                  <td className="fns">{o.seit ? dateLabel(new Date(o.seit)) : "—"}</td></tr>))}</tbody>
+            </table></div>
+          </Sec>
+        )}
 
         {/* ---------- Fotos ---------- */}
         <Sec ic="📷" t="FOTOS" chip={<span className="wchip slate">{kFotos.length}</span>}
