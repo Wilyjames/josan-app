@@ -491,6 +491,35 @@ function eurStr(x) {
 //     einstellen manuelement … flexible »).
 // ============================================================
 export const EIGEN_KATEGORIEN = ["steuern", "psa_kleidung", "verpflegung", "ausbildung", "leasing", "frei"];
+
+// Coûts récurrents (Wortlaut 19.07) : un loyer/leasing/assurance ne se re-saisit
+// plus chaque période. On développe la ligne en occurrences datées à partir de
+// son datum (jusqu'à guelltigBis) pour que le filtre de période les compte.
+export const RHYTHMUS = ["einmalig", "monatlich", "quartalsweise", "jaehrlich"];
+export function rhythmusLabel(r) {
+  return ({ einmalig: "einmalig", monatlich: "monatlich", quartalsweise: "quartalsweise", jaehrlich: "jährlich" })[r] || "einmalig";
+}
+export function expandRecurring(positionen, { maxSteps = 60 } = {}) {
+  const out = [];
+  for (const kp of (positionen || [])) {
+    const step = kp && kp.rhythmus === "monatlich" ? 1
+      : kp && kp.rhythmus === "quartalsweise" ? 3
+      : kp && kp.rhythmus === "jaehrlich" ? 12 : 0;
+    if (!step || !kp.datum) { out.push(kp); continue; }
+    const start = new Date(kp.datum + "T12:00:00"); // midi local → pas de décalage UTC
+    if (isNaN(start.getTime())) { out.push(kp); continue; }
+    const bis = kp.guelltigBis ? new Date(kp.guelltigBis + "T23:59:59") : null;
+    const isoLocal = (dt) => `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
+    for (let i = 0; i < maxSteps; i++) {
+      const d = new Date(start.getFullYear(), start.getMonth() + i * step, start.getDate(), 12);
+      if (bis && d > bis) break;
+      // MÊME id que la ligne source → la décision de Zuordnung s'applique à
+      // chaque occurrence (decisions[kp.id]). Seul le datum change.
+      out.push({ ...kp, datum: isoLocal(d), _wiederkehrend: i > 0 });
+    }
+  }
+  return out;
+}
 export function eigeneKostenFehler(k) {
   const x = k || {};
   if (!EIGEN_KATEGORIEN.includes(x.kategorie)) return "Kategorie wählen";

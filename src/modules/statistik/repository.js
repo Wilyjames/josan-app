@@ -86,6 +86,10 @@ const kv = {
       datum: k.datum || isoDay(new Date()),
       baustelle: clean(k.baustelle) || null,
       verteilungsregel: k.verteilungsregel || "direkt",
+      // Coûts récurrents (Wortlaut 19.07) : un loyer/leasing se répète — plus
+      // besoin de le re-saisir chaque période. rhythmus + fin de validité optionnelle.
+      rhythmus: k.rhythmus || "einmalig",
+      guelltigBis: k.guelltigBis || null,
       erstelltRolle: "statistiker",
       eigen: true,
     };

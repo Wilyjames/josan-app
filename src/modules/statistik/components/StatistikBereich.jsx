@@ -23,7 +23,7 @@ import {
   PERIODEN, periodeLabel, periodenKey, periodenTitel, inPeriode,
   zuordnungStatusInfo, kostenZuordnungListe, kostenPositionLabel,
   rentabilitaetJeBaustelle, SORT_FELDER, defizitAnalyse,
-  EIGEN_KATEGORIEN, eigeneKostenFehler,
+  EIGEN_KATEGORIEN, eigeneKostenFehler, expandRecurring, RHYTHMUS, rhythmusLabel,
 } from "../logic.js";
 import { ausgangNummern } from "../../ln/rechnung.js";
 // Export premium (gabarit unique navy/or — PLAN-V2 §11)
@@ -78,7 +78,7 @@ function useRentabilitaet({ data, fin, fuelwk, rechnreg, ist, st, ksAnfragen, pe
       .reduce((s, a) => s + betragDerAnfrage(a), 0);
     const res = rentabilitaetJeBaustelle({
       einsaetze: geld.all, lohnBy: geld.lohnBy, fuelBy: geld.fuelBy, erloes: geld.erloes,
-      kostenPositionen: st.alleKosten, decisions: st.zuordnungen,
+      kostenPositionen: expandRecurring(st.alleKosten), decisions: st.zuordnungen,
       besondereKosten, periode, ankerIso: anker, sortBy,
     });
     return { geld, res };
@@ -451,7 +451,7 @@ function sortLabel(f) {
 //  3) KOSTENMODELL — Kosten propres (flexible) + remontées (lecture)
 // ============================================================
 function KostenTab({ st, data, toast }) {
-  const leer = { kategorie: "frei", kategorieFrei: "", bezeichnung: "", betrag: "", datum: isoDay(new Date()), baustelle: "", verteilungsregel: "direkt" };
+  const leer = { kategorie: "frei", kategorieFrei: "", bezeichnung: "", betrag: "", datum: isoDay(new Date()), baustelle: "", verteilungsregel: "direkt", rhythmus: "einmalig", guelltigBis: "" };
   const [form, setForm] = useState(leer);
   const namen = useMemo(() => baustellenNamen(data), [data]);
 
@@ -505,6 +505,16 @@ function KostenTab({ st, data, toast }) {
                 <option value="pro_kopf_tag">{verteilungLabel("pro_kopf_tag")}</option>
               </select>
             </label>
+            <label>{tt("Rhythmus")}
+              <select className="inp" value={form.rhythmus} onChange={(e) => setForm({ ...form, rhythmus: e.target.value })}>
+                {RHYTHMUS.map((r) => <option key={r} value={r}>{tt(rhythmusLabel(r))}</option>)}
+              </select>
+            </label>
+            {form.rhythmus !== "einmalig" && (
+              <label>{tt("Läuft bis (optional)")}
+                <input className="inp" type="date" value={form.guelltigBis} onChange={(e) => setForm({ ...form, guelltigBis: e.target.value })} />
+              </label>
+            )}
             <button className="btn ok" onClick={speichern}>{tt("Speichern")}</button>
           </div>
         </div>
@@ -524,6 +534,8 @@ function KostenTab({ st, data, toast }) {
                   <span>{kostenKategorieLabel(k.kategorie)}</span>
                   <span>📅 {tag(k.datum)}</span>
                   <span>🎯 {k.baustelle || tt("Pauschal / global")}</span>
+                  {k.rhythmus && k.rhythmus !== "einmalig" &&
+                    <span>🔁 {tt(rhythmusLabel(k.rhythmus))}{k.guelltigBis ? ` → ${tag(k.guelltigBis)}` : ""}</span>}
                 </div>
                 <div className="st-actions">
                   <button className="btn ghost sm" onClick={() => loeschen(k.id)}>{tt("Löschen")}</button>

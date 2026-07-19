@@ -9,10 +9,32 @@ import {
   zuordnungStatusInfo, kostenPositionLabel,
   baustellenBasis, pauschalSchluessel,
   rentabilitaetJeBaustelle, sortiereRentabilitaet,
-  median, defizitAnalyse, eigeneKostenFehler,
+  median, defizitAnalyse, eigeneKostenFehler, expandRecurring,
 } from "../logic.js";
 
 const ANKER = new Date("2026-07-20T10:00:00");
+
+describe("expandRecurring — coûts récurrents développés en occurrences (19.07)", () => {
+  it("einmalig : inchangé (1 occurrence)", () => {
+    const r = expandRecurring([{ id: "a", betrag: 100, datum: "2026-01-15", rhythmus: "einmalig" }]);
+    expect(r).toHaveLength(1);
+    expect(r[0].datum).toBe("2026-01-15");
+  });
+  it("monatlich : une occurrence/mois, MÊME id, dates échelonnées", () => {
+    const r = expandRecurring([{ id: "loyer", betrag: 500, datum: "2026-01-10", rhythmus: "monatlich" }]);
+    expect(r.length).toBeGreaterThan(11);
+    expect(r.every((x) => x.id === "loyer")).toBe(true);
+    expect([r[0].datum, r[1].datum, r[3].datum]).toEqual(["2026-01-10", "2026-02-10", "2026-04-10"]);
+  });
+  it("guelltigBis borne les occurrences", () => {
+    const r = expandRecurring([{ id: "l", betrag: 500, datum: "2026-01-10", rhythmus: "monatlich", guelltigBis: "2026-03-31" }]);
+    expect(r.map((x) => x.datum)).toEqual(["2026-01-10", "2026-02-10", "2026-03-10"]);
+  });
+  it("jaehrlich : pas annuel", () => {
+    const r = expandRecurring([{ id: "v", betrag: 1200, datum: "2026-01-01", rhythmus: "jaehrlich", guelltigBis: "2028-06-30" }]);
+    expect(r.map((x) => x.datum)).toEqual(["2026-01-01", "2027-01-01", "2028-01-01"]);
+  });
+});
 const iso = (t) => {
   const d = new Date(ANKER.getTime() + t * 86400000);
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
