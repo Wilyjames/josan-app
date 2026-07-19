@@ -7,6 +7,7 @@ import {
   KLASSIFIKATION, klassifikationenFuer, ALLES_ROLLEN,
   statusVon, alleDateien, eingangDateien, nachKlassifikation, eingangBilanz, eingangBadge,
   postfachBaustellen, baustelleAusKey, postfachLn, postfachMaterial, postfachEreignisse,
+  zielBaustellen,
 } from "../logic.js";
 
 const mkPers = () => ({ perDay: Array(7).fill(null).map(() => ({ funktion: "", gemeldet: "", abgerechnet: "", auto: "" })) });
@@ -45,6 +46,45 @@ function mkQuellen(extra = {}) {
     ...extra,
   };
 }
+
+describe("zielBaustellen — propagation LN/RE/Tankbeleg par nom OU A-Nr, dans le Zeitraum, cross-week (19.07)", () => {
+  // 2 semaines : W1 (13.07) Kaiserslautern A-2291 Mo+Di ; W2 (20.07) Kaiserslautern
+  // A-2291 Mo (même nom+A-Nr), Mannheim A-2291 Di (même A-Nr, autre nom),
+  // Berlin A-9999 Mi (ni nom ni A-Nr).
+  function mkW2() {
+    const b0 = emptyBlock(); b0.titles[0] = "Kaiserslautern Hbf";
+    b0.days[0] = { ...b0.days[0], uhrzeit: "07:00-15:00", kunde: "InfraGo", anr: "A-2291" };
+    const b1 = emptyBlock(); b1.titles[1] = "Mannheim Rbf";
+    b1.days[1] = { ...b1.days[1], uhrzeit: "07:00-15:00", kunde: "DB", anr: "A-2291" };
+    const b2 = emptyBlock(); b2.titles[2] = "Berlin Ost";
+    b2.days[2] = { ...b2.days[2], uhrzeit: "07:00-15:00", kunde: "X", anr: "A-9999" };
+    return { tag: "20.07-26.07.26", monday: new Date(2026, 6, 20).toISOString(), blocks: [b0, b1, b2] };
+  }
+  const WK = [mkWeek(), mkW2()];
+
+  it("attrape même nom ET même A-Nr sur les 2 semaines, ignore la Baustelle non concernée", () => {
+    const r = zielBaustellen(WK, { title: "Kaiserslautern Hbf", anrs: ["A-2291"], vonISO: "2026-07-13", bisISO: "2026-07-26" });
+    const keys = r.map((x) => x.key).sort();
+    expect(keys).toEqual(["13.07-19.07.26|0", "20.07-26.07.26|0", "20.07-26.07.26|1"]);
+    expect(keys).not.toContain("20.07-26.07.26|2"); // Berlin A-9999 : ni nom ni A-Nr
+  });
+
+  it("un match par A-Nummer seule suffit (nom différent)", () => {
+    const r = zielBaustellen(WK, { title: "Kaiserslautern Hbf", anrs: ["A-2291"], vonISO: "2026-07-20", bisISO: "2026-07-26" });
+    expect(r.map((x) => x.key)).toContain("20.07-26.07.26|1"); // Mannheim, même A-Nr
+  });
+
+  it("borne au Leistungszeitraum : la semaine 1 est exclue si la période commence le 20.07", () => {
+    const r = zielBaustellen(WK, { title: "Kaiserslautern Hbf", anrs: ["A-2291"], vonISO: "2026-07-20", bisISO: "2026-07-26" });
+    expect(r.map((x) => x.key)).not.toContain("13.07-19.07.26|0");
+  });
+
+  it("renvoie les jours couverts (tage) par cible", () => {
+    const r = zielBaustellen(WK, { title: "Kaiserslautern Hbf", anrs: ["A-2291"], vonISO: "2026-07-13", bisISO: "2026-07-26" });
+    const w1 = r.find((x) => x.key === "13.07-19.07.26|0");
+    expect(w1.tage).toEqual([0, 1]);
+  });
+});
 
 describe("klassifikationenFuer — routage strict par profil (§25 + 17.07)", () => {
   it("Kraftstoff reçoit tankbeleg + anfrage, pas les LN ni les AU", () => {

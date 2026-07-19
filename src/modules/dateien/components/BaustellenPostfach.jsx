@@ -32,7 +32,7 @@ import { kraftstoffRepository } from "../../kraftstoff/repository.js";
 import { usePostfachSidecars } from "../hooks.js";
 import {
   postfachBaustellen, baustelleAusKey, postfachLn, postfachKraftstoff,
-  postfachMaterial, postfachEreignisse, postfachTeam,
+  postfachMaterial, postfachEreignisse, postfachTeam, zielBaustellen,
 } from "../logic.js";
 
 // Profils autorisés à AJOUTER une pièce depuis le Postfach (Wortlaut 18.07).
@@ -78,7 +78,7 @@ const EREIGNIS_C = { ok: C.green, warn: C.amber, info: C.slate };
 //  moteur de Zuordnung (LN-Management, Rechnung, Tankbeleg) — l'app reste la
 //  source unique (haken LN/RE posés, Beleg zugeordnet, tout compte).
 // ============================================================
-function AktionenPanel({ kasten, week, akteur, drole, rechnreg, updateWeek, setLnState, toast, onDone }) {
+function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWeek, setLnState, toast, onDone }) {
   const qc = useQueryClient();
   const lnFile = useRef(null);
   const tbFile = useRef(null);
@@ -106,6 +106,16 @@ function AktionenPanel({ kasten, week, akteur, drole, rechnreg, updateWeek, setL
   const iso = (d) => dayDate(week.monday, d).toISOString().slice(0, 10);
   const zeitraumLabel = `${dateLabel(dayDate(week.monday, vD))} – ${dateLabel(dayDate(week.monday, bD))}`;
 
+  // Cibles = TOUTES les Baustellen concernées (même nom OU même A-Nr) sur la
+  // période, cross-week. Repli sur la seule Baustelle courante si rien ne matche.
+  const cibleListe = (t) => {
+    const z = zielBaustellen(weeks || (week ? [week] : []),
+      { title: kasten.title, anrs: kasten.anrs, vonISO: iso(vD), bisISO: iso(bD) });
+    return z.length ? z
+      : [{ key: kasten.key, weekTag: kasten.weekTag, wi: kasten.wi, bi: kasten.bi, title: kasten.title, tage: t }];
+  };
+  const cibleWort = (n) => ` · ${n} ${n > 1 ? tt("Baustellen") : tt("Baustelle")}`;
+
   const addLn = async (file) => {
     if (!file) return;
     const t = spanTage();
@@ -115,20 +125,23 @@ function AktionenPanel({ kasten, week, akteur, drole, rechnreg, updateWeek, setL
       const pf = await prepFile(file, 1600);
       const fileId = uid();
       await saveFile(fileId, pf);
-      await lnManagementRepository.lnHochladen({
-        key: `${kasten.weekTag}|${kasten.bi}|${t[0]}`, fileId, fname: pf.name,
-        akteur, baustelle: kasten.title, von: iso(vD), bis: iso(bD), tage: t,
-      });
-      await lnManagementRepository.boxManuellZuordnen({
-        tag: kasten.weekTag, bi: kasten.bi, von: iso(vD), bis: iso(bD),
-        vonD: vD, bisD: bD, tage: t, baustelle: kasten.title, akteur,
-      });
-      updateWeek(kasten.wi, (ww) => {
-        const b = ww.blocks[kasten.bi]; if (!b) return;
-        t.forEach((d) => { if (b.days[d]) b.days[d].ln = "X"; });
-      });
+      const cibles = cibleListe(t);
+      for (const z of cibles) {
+        await lnManagementRepository.lnHochladen({
+          key: `${z.weekTag}|${z.bi}|${z.tage[0]}`, fileId, fname: pf.name,
+          akteur, baustelle: z.title, von: iso(vD), bis: iso(bD), tage: z.tage,
+        });
+        await lnManagementRepository.boxManuellZuordnen({
+          tag: z.weekTag, bi: z.bi, von: iso(vD), bis: iso(bD),
+          vonD: z.tage[0], bisD: z.tage[z.tage.length - 1], tage: z.tage, baustelle: z.title, akteur,
+        });
+        updateWeek(z.wi, (ww) => {
+          const b = ww.blocks[z.bi]; if (!b) return;
+          z.tage.forEach((d) => { if (b.days[d]) b.days[d].ln = "X"; });
+        });
+      }
       if (setLnState) setLnState(await sGet("state:ln", {}));
-      toast && toast(tt("Leistungsnachweis hinzugefügt"));
+      toast && toast(tt("Leistungsnachweis hinzugefügt") + cibleWort(cibles.length));
       onDone && onDone();
     } catch (e) {
       toast && toast(tt("Upload fehlgeschlagen") + (e && e.message ? `: ${e.message}` : ""), "err");
@@ -144,16 +157,19 @@ function AktionenPanel({ kasten, week, akteur, drole, rechnreg, updateWeek, setL
     try {
       const row = (rechnreg && rechnreg.rows || []).find((r) => clean(r.nr) === n) || null;
       const bet = row ? (row.eingNetto != null ? row.eingNetto : (row.netto != null ? row.netto : null)) : null;
-      updateWeek(kasten.wi, (ww) => {
-        const b = ww.blocks[kasten.bi]; if (!b) return;
-        b.rechnr = n;
-        t.forEach((d) => { if (b.days[d]) b.days[d].re = "X"; });
+      const cibles = cibleListe(t);
+      for (const z of cibles) {
+        updateWeek(z.wi, (ww) => {
+          const b = ww.blocks[z.bi]; if (!b) return;
+          b.rechnr = n;
+          z.tage.forEach((d) => { if (b.days[d]) b.days[d].re = "X"; });
+        });
+      }
+      await rechnungRepository.zeitraumZuordnen({
+        keys: cibles.map((z) => z.key), nr: n, betrag: bet, von: iso(vD), bis: iso(bD),
+        akteur, baustellen: cibles.map((z) => z.title), anr: null,
       });
-      await rechnungRepository.bestaetigen({
-        key: `${kasten.weekTag}|${kasten.bi}`, nr: n, betrag: bet, akteur,
-        baustelle: kasten.title, manuell: true, zrVon: iso(vD), zrBis: iso(bD),
-      });
-      toast && toast(tt("Rechnung zugeordnet"));
+      toast && toast(tt("Rechnung zugeordnet") + cibleWort(cibles.length));
       onDone && onDone();
     } catch {
       toast && toast(tt("Zuordnung fehlgeschlagen"), "err");
@@ -172,13 +188,15 @@ function AktionenPanel({ kasten, week, akteur, drole, rechnreg, updateWeek, setL
       const { beleg } = await kraftstoffRepository.tankbelegDirektAnlegen({
         dateiId: fileId, belegBetrag: bet, note: clean(note), akteur, von: iso(vD), bis: iso(bD),
       });
-      await lnManagementRepository.tankbelegZuordnen({
-        belegId: beleg.id, baustelleKey: kasten.key, baustelle: kasten.title, note: noteFull, akteur,
+      const cibles = cibleListe(spanTage());
+      await lnManagementRepository.tankbelegMehrfachZuordnen({
+        belegId: beleg.id, ziele: cibles.map((z) => ({ baustelleKey: z.key, baustelle: z.title })),
+        note: noteFull, modus: "zeitraum", zrVon: iso(vD), zrBis: iso(bD), akteur,
       });
       qc.invalidateQueries({ queryKey: ["ln", "fuelreq"] });
       qc.invalidateQueries({ queryKey: ["kraftstoff"] });
       setNote(""); setBetrag("");
-      toast && toast(tt("Tankbeleg hinzugefügt"));
+      toast && toast(tt("Tankbeleg hinzugefügt") + cibleWort(cibles.length));
       onDone && onDone();
     } catch (e) {
       toast && toast(tt("Upload fehlgeschlagen") + (e && e.message ? `: ${e.message}` : ""), "err");
@@ -321,6 +339,57 @@ export default function BaustellenPostfach(props) {
     downloadDataUrl(name || "Datei", f.data);
   };
 
+  // ---- Suppression (Wortlaut 19.07 : « ce qu'on ajoute, on doit pouvoir le
+  // löschen — partout où on upload »). Réutilise les suppressions backend. ----
+  const qc = useQueryClient();
+  const canLn = DARF_LN.includes(drole);
+  const canRech = DARF_RECH.includes(drole);
+  const canTank = DARF_TANK.includes(drole);
+
+  const delLn = async () => {
+    if (!kannSchreiben || !kasten) return;
+    if (typeof window !== "undefined" && !window.confirm(tt("Leistungsnachweis dieser Baustelle wirklich entfernen?"))) return;
+    try {
+      const cur = await sGet("state:ln", {});
+      const prefix = `${kasten.weekTag}|${kasten.bi}|`;
+      for (const k of Object.keys(cur)) {
+        if (k.indexOf(prefix) === 0 && cur[k] && cur[k].fileId)
+          await lnManagementRepository.dateiLoeschen({ key: k, rec: cur[k], akteur, baustelle: kasten.title, art: "ln" });
+      }
+      updateWeek(kasten.wi, (ww) => { const b = ww.blocks[kasten.bi]; if (!b) return; b.days.forEach((D) => { if (D) D.ln = ""; }); });
+      if (setLnState) setLnState(await sGet("state:ln", {}));
+      toast && toast(tt("Leistungsnachweis entfernt"));
+    } catch (e) { toast && toast(tt("Löschen fehlgeschlagen") + (e && e.message ? `: ${e.message}` : ""), "err"); }
+  };
+
+  const delRechnung = async () => {
+    if (!kannSchreiben || !kasten) return;
+    if (typeof window !== "undefined" && !window.confirm(tt("Rechnungs-Zuordnung dieser Baustelle wirklich entfernen?"))) return;
+    try {
+      await rechnungRepository.aufheben({ key: `${kasten.weekTag}|${kasten.bi}`, akteur, baustelle: kasten.title });
+      updateWeek(kasten.wi, (ww) => { const b = ww.blocks[kasten.bi]; if (!b) return; b.rechnr = ""; b.days.forEach((D) => { if (D) D.re = ""; }); });
+      toast && toast(tt("Rechnungs-Zuordnung entfernt"));
+    } catch (e) { toast && toast(tt("Löschen fehlgeschlagen") + (e && e.message ? `: ${e.message}` : ""), "err"); }
+  };
+
+  const delTankbeleg = async (b) => {
+    if (!kannSchreiben || !b) return;
+    if (typeof window !== "undefined" && !window.confirm(tt("Diesen Tankbeleg wirklich entfernen?"))) return;
+    try {
+      const belegObj = ((fuelreq && fuelreq.belege) || []).find((x) => x.id === b.belegId);
+      await lnManagementRepository.tankbelegAufheben({ belegId: b.belegId, akteur, baustelle: kasten.title });
+      // Beleg autonome (ajouté depuis le Postfach) : on purge aussi le fichier + le beleg.
+      // Beleg d'une Anfrage MA : on se contente de détacher (on ne détruit pas sa pièce).
+      if (belegObj && belegObj.direkt) {
+        if (belegObj.dateiId) await lnManagementRepository.tankbelegDateiLoeschen({ belegId: b.belegId, dateiId: belegObj.dateiId, akteur });
+        await kraftstoffRepository.tankbelegDirektLoeschen({ belegId: b.belegId });
+      }
+      qc.invalidateQueries({ queryKey: ["ln", "fuelreq"] });
+      qc.invalidateQueries({ queryKey: ["kraftstoff"] });
+      toast && toast(tt("Tankbeleg entfernt"));
+    } catch (e) { toast && toast(tt("Löschen fehlgeschlagen") + (e && e.message ? `: ${e.message}` : ""), "err"); }
+  };
+
   if (!baustellen.length)
     return <div className="empty">{tt("Keine Baustelle vorhanden.")}</div>;
 
@@ -374,7 +443,7 @@ export default function BaustellenPostfach(props) {
 
         {/* ---------- Dokument hinzufügen (LN / Rechnung / Tankbeleg + Einsatzzeitraum) ---------- */}
         {kannSchreiben && (
-          <AktionenPanel key={kasten.key} kasten={kasten} week={week} akteur={akteur} drole={drole}
+          <AktionenPanel key={kasten.key} kasten={kasten} week={week} weeks={weeks} akteur={akteur} drole={drole}
             rechnreg={rechnreg} updateWeek={updateWeek} setLnState={setLnState} toast={toast} />
         )}
 
@@ -396,6 +465,8 @@ export default function BaustellenPostfach(props) {
                     <td>{t.lnDatei ? <button className="linkbtn" onClick={() => dl(t.lnDatei, t.lnName || "Leistungsnachweis")}>📎 {tt("öffnen")}</button> : <span className="fns">—</span>}</td>
                   </tr>))}</tbody></table></div>
             : <div className="empty">{tt("Keine Einsatztage.")}</div>}
+          {canLn && kannSchreiben && ln && ln.tage.some((t) => t.ln || t.lnDatei) &&
+            <div style={{ marginTop: 6 }}><button className="linkbtn" style={{ color: C.red }} onClick={delLn}>🗑 {tt("LN entfernen")}</button></div>}
 
           <h4 className="ln-h4">{tt("RECHNUNG")}</h4>
           {rechnungen.length
@@ -410,6 +481,8 @@ export default function BaustellenPostfach(props) {
             : <div className="fns">{kasten.rechnr
                 ? tt("Rechnungs-Nr. am Kasten hinterlegt — keine Registerzeile gefunden.")
                 : tt("Noch keine Rechnung zugeordnet.")}</div>}
+          {canRech && kannSchreiben && (kasten.rechnr || rechnungen.length) &&
+            <div style={{ marginTop: 6 }}><button className="linkbtn" style={{ color: C.red }} onClick={delRechnung}>🗑 {tt("Rechnungs-Zuordnung entfernen")}</button></div>}
         </Sec>
 
         {/* ---------- Kraftstoff & Tankbelege ---------- */}
@@ -429,6 +502,7 @@ export default function BaustellenPostfach(props) {
                   <span className="mono">{eur(b.belegBetrag)}</span>
                   <span className="grow fns">{b.note ? "📝 „" + b.note + "“" : (b.fahrt || "")}</span>
                   {b.dateiId && <button className="linkbtn" onClick={() => dl(b.dateiId, "Tankbeleg")}>📎 {tt("öffnen")}</button>}
+                  {canTank && kannSchreiben && <button className="linkbtn" style={{ color: C.red }} title={tt("Tankbeleg entfernen")} onClick={() => delTankbeleg(b)}>🗑</button>}
                 </div>))
             : <div className="fns">{tt("Keine Tankbelege diesem Kasten zugeordnet.")}</div>}
         </Sec>

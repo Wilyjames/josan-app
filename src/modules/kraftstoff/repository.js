@@ -174,6 +174,17 @@ const kv = {
     return { beleg };
   },
 
+  /** Suppression d'un Tankbeleg AUTONOME (direkt, quelle='postfach') — retire
+   *  le beleg de la liste. Ne touche PAS aux belege normaux (issus d'une
+   *  Anfrage MA) : on ne supprime que ce qui a été ajouté depuis le Postfach.
+   *  Le fichier + la Zuordnung se suppriment séparément (tankbelegDateiLoeschen
+   *  / tankbelegAufheben). */
+  async tankbelegDirektLoeschen({ belegId }) {
+    const S = norm(await sGet(FUELREQ_KEY, null));
+    await sSet(FUELREQ_KEY, { ...S, belege: S.belege.filter((b) => !(b.id === belegId && b.direkt)) });
+    return { ok: true };
+  },
+
   // ==========================================================
   //  Côté GESTIONNAIRE (Leitstand) — miroir exact des RPCs P3.
   // ==========================================================
@@ -452,6 +463,7 @@ export const kraftstoffRepository = {
   /** Tankbeleg autonome depuis le Baustellen-Postfach (Wortlaut 18.07) — KV
    *  seulement (pas de RPC : aucun transaktion/schicht à mapper). */
   async tankbelegDirektAnlegen(args) { return kv.tankbelegDirektAnlegen(args); },
+  async tankbelegDirektLoeschen(args) { return kv.tankbelegDirektLoeschen(args); },
 
   async fahrzeuge() {
     if (kraftstoffBackend() === "tables") {
