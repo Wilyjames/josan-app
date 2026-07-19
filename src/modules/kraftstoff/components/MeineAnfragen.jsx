@@ -33,6 +33,7 @@ function BelegUpload({ anfrage, onEinreichen, toast }) {
     : (anfrage.schichtId ? [{ schichtId: anfrage.schichtId, baustelle: (anfrage.schichtInfo && anfrage.schichtInfo.baustelle) || tt("Schicht") }] : []);
   const [served, setServed] = useState(() => new Set(belegOpt.map((o) => o.schichtId)));
   const [trajekt, setTrajekt] = useState("");
+  const [kmStand, setKmStand] = useState("");
 
   const fotoWaehlen = async (ev) => {
     const f = ev.target.files && ev.target.files[0];
@@ -58,7 +59,7 @@ function BelegUpload({ anfrage, onEinreichen, toast }) {
         transaktionId: anfrage.transaktion.id, dateiId,
         belegBetrag: b, ocrBetrag: ocr,
         baustellen: belegOpt.filter((o) => served.has(o.schichtId)),
-        trajektReal: trajekt,
+        trajektReal: trajekt, kmStand,
       });
       const diff = r && r.differenz != null ? r.differenz : belegDifferenz(b, anfrage.transaktion.betrag);
       toast && toast(diff < 0
@@ -92,6 +93,9 @@ function BelegUpload({ anfrage, onEinreichen, toast }) {
             placeholder={tt("Tatsächlicher Trajet / Bemerkung (optional)")} />
         </div>
       )}
+      <div className="kf-beleg-row">
+        <input className="inp" type="number" inputMode="numeric" value={kmStand} placeholder={tt("km-Stand (Tacho)")} onChange={(e) => setKmStand(e.target.value)} style={{ maxWidth: 160 }} />
+      </div>
       <div className="kf-beleg-row">
         <input className="inp kf-betrag" type="number" step="0.01" min="0" inputMode="decimal"
           value={betrag} placeholder={tt("Betrag €")} onChange={(e) => setBetrag(e.target.value)} />

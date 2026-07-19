@@ -20,7 +20,7 @@ const SCHRITTE = ["Schicht", "Start", "Umwege", "Fahrzeug", "Senden"];
 const LEERER_ENTWURF = {
   besonderheit: false, besonderheitGrund: "", schichtId: null, schichtInfo: null,
   startAdresse: "", zielAdresse: "", umwege: [],
-  fahrzeugTyp: "auto", fahrzeugId: null, hinRueck: true,
+  fahrzeugTyp: "auto", fahrzeugId: null, hinRueck: true, privatFahrzeug: "",
   // Wortlaut 19.07 : « ma demande est pour combien de Baustellen ». Le MA peut
   // indiquer que cette fahrt/Tankfüllung a servi à PLUSIEURS chantiers.
   baustellen: [],
@@ -328,6 +328,10 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig }) {
               </div>
             );
           })()}
+          <label className="lbl" style={{ marginTop: 6 }}>{tt("Oder privates Fahrzeug (nicht im Fuhrpark)")}</label>
+          <input className="inp" value={entwurf.privatFahrzeug}
+            placeholder={tt("Kennzeichen / Bezeichnung")}
+            onChange={(e) => patch({ privatFahrzeug: e.target.value, fahrzeugId: e.target.value ? null : entwurf.fahrzeugId })} />
           <div className="kfs-hr">
             <span className="lbl" style={{ margin: 0 }}>{tt("Hin & zurück?")}</span>
             <div className="kfs-opts sm2">

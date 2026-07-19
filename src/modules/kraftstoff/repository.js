@@ -111,7 +111,7 @@ const kv = {
   /** Upload du Tankbeleg par le MA (cahier §15) : la SAISIE du MA fait foi,
    *  l'OCR n'est stocké que comme Vorschlag ; Beleg < gesendet → bewegung
    *  négative (dette) sur le konto — miroir exact de la RPC serveur. */
-  async belegEinreichen({ maId, transaktionId, dateiId, belegBetrag, ocrBetrag, baustellen = [], trajektReal = "" }) {
+  async belegEinreichen({ maId, transaktionId, dateiId, belegBetrag, ocrBetrag, baustellen = [], trajektReal = "", kmStand = null }) {
     const S = norm(await sGet(FUELREQ_KEY, null));
     const tx = S.transaktionen.find((t) => t.id === transaktionId);
     if (!tx) throw new Error("Transaktion nicht gefunden");
@@ -129,6 +129,8 @@ const kv = {
       verbuchtDifferenz: Math.min(diff, 0), // pour le rebooking de la Prüfung
       // Wortlaut 19.07 : le MA déclare le trajet RÉEL + les Baustellen servies.
       baustellen: Array.isArray(baustellen) ? baustellen : [], trajektReal: clean(trajektReal),
+      // km au compteur au moment du plein (Wortlaut).
+      kmStand: kmStand == null || kmStand === "" ? null : +kmStand,
     };
     const bewegungen = diff < 0
       ? [...S.bewegungen, { id: uid(), maId, betrag: diff, grund: "tankbeleg_differenz",
