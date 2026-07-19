@@ -47,7 +47,7 @@ function mkQuellen(extra = {}) {
   };
 }
 
-describe("zielBaustellen — propagation LN/RE/Tankbeleg par nom OU A-Nr, dans le Zeitraum, cross-week (19.07)", () => {
+describe("zielBaustellen — ciblage Name/A-Nr choisis (ET), dans le Zeitraum, cross-week (19.07)", () => {
   // 2 semaines : W1 (13.07) Kaiserslautern A-2291 Mo+Di ; W2 (20.07) Kaiserslautern
   // A-2291 Mo (même nom+A-Nr), Mannheim A-2291 Di (même A-Nr, autre nom),
   // Berlin A-9999 Mi (ni nom ni A-Nr).
@@ -62,25 +62,29 @@ describe("zielBaustellen — propagation LN/RE/Tankbeleg par nom OU A-Nr, dans l
   }
   const WK = [mkWeek(), mkW2()];
 
-  it("attrape même nom ET même A-Nr sur les 2 semaines, ignore la Baustelle non concernée", () => {
-    const r = zielBaustellen(WK, { title: "Kaiserslautern Hbf", anrs: ["A-2291"], vonISO: "2026-07-13", bisISO: "2026-07-26" });
+  it("nom ET A-Nr choisis : cible les Baustellen qui ont LES DEUX (Mannheim exclu, nom ≠)", () => {
+    const r = zielBaustellen(WK, { name: "Kaiserslautern Hbf", anr: "A-2291", vonISO: "2026-07-13", bisISO: "2026-07-26" });
     const keys = r.map((x) => x.key).sort();
-    expect(keys).toEqual(["13.07-19.07.26|0", "20.07-26.07.26|0", "20.07-26.07.26|1"]);
-    expect(keys).not.toContain("20.07-26.07.26|2"); // Berlin A-9999 : ni nom ni A-Nr
+    expect(keys).toEqual(["13.07-19.07.26|0", "20.07-26.07.26|0"]);
+    expect(keys).not.toContain("20.07-26.07.26|1"); // Mannheim : même A-Nr mais nom différent
   });
 
-  it("un match par A-Nummer seule suffit (nom différent)", () => {
-    const r = zielBaustellen(WK, { title: "Kaiserslautern Hbf", anrs: ["A-2291"], vonISO: "2026-07-20", bisISO: "2026-07-26" });
-    expect(r.map((x) => x.key)).toContain("20.07-26.07.26|1"); // Mannheim, même A-Nr
+  it("A-Nummer seule (nom « — alle — ») : toutes les Baustellen de cette A-Nr", () => {
+    const r = zielBaustellen(WK, { name: "", anr: "A-2291", vonISO: "2026-07-13", bisISO: "2026-07-26" });
+    expect(r.map((x) => x.key).sort()).toEqual(["13.07-19.07.26|0", "20.07-26.07.26|0", "20.07-26.07.26|1"]);
   });
 
-  it("borne au Leistungszeitraum : la semaine 1 est exclue si la période commence le 20.07", () => {
-    const r = zielBaustellen(WK, { title: "Kaiserslautern Hbf", anrs: ["A-2291"], vonISO: "2026-07-20", bisISO: "2026-07-26" });
-    expect(r.map((x) => x.key)).not.toContain("13.07-19.07.26|0");
+  it("nom seul + Zeitraum : borne la période (semaine 1 exclue dès le 20.07)", () => {
+    const r = zielBaustellen(WK, { name: "Kaiserslautern Hbf", anr: "", vonISO: "2026-07-20", bisISO: "2026-07-26" });
+    expect(r.map((x) => x.key)).toEqual(["20.07-26.07.26|0"]);
+  });
+
+  it("aucun critère (ni nom ni A-Nr) : ne cible rien (garde-fou)", () => {
+    expect(zielBaustellen(WK, { name: "", anr: "", vonISO: "2026-07-13", bisISO: "2026-07-26" })).toEqual([]);
   });
 
   it("renvoie les jours couverts (tage) par cible", () => {
-    const r = zielBaustellen(WK, { title: "Kaiserslautern Hbf", anrs: ["A-2291"], vonISO: "2026-07-13", bisISO: "2026-07-26" });
+    const r = zielBaustellen(WK, { name: "Kaiserslautern Hbf", anr: "A-2291", vonISO: "2026-07-13", bisISO: "2026-07-26" });
     const w1 = r.find((x) => x.key === "13.07-19.07.26|0");
     expect(w1.tage).toEqual([0, 1]);
   });

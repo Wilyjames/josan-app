@@ -24,25 +24,26 @@ import { kraftstoffProBaustelle } from "../kraftstoff/logic.js";
 
 const normTitle = (s) => clean(s).toLowerCase().replace(/\s+/g, " ");
 
-// Toutes les Baustellen « identiques » (même nom OU même A-Nummer) à travers
-// TOUTES les semaines, dont au moins un jour actif tombe dans le
-// Leistungszeitraum [vonISO, bisISO]. Base de la propagation LN/RE/Tankbeleg
-// (Wortlaut 19.07 : « ça s'applique sur les Baustellen concernées — même nom,
-// même A-Nummer — pendant le Zeitraum »). Renvoie, par cible, les jours couverts.
-export function zielBaustellen(weeks, { title, anrs, vonISO, bisISO }) {
+// Toutes les Baustellen ciblées pour la Zuordnung LN/RE/Tankbeleg (Wortlaut
+// 19.07 : « avant de zuordnen on choisit le Leistungszeitraum, le nom du
+// chantier ET l'A-Nummer »). Filtre par nom ET par A-Nummer (chacun OPTIONNEL :
+// vide = pas de filtre sur ce critère) parmi TOUTES les semaines, en ne gardant
+// que les jours actifs qui tombent dans [vonISO, bisISO]. Renvoie, par cible,
+// les jours couverts. Renvoie [] si aucun critère n'est fourni (garde-fou).
+export function zielBaustellen(weeks, { name, anr, vonISO, bisISO }) {
   const von = vonISO ? new Date(vonISO + "T00:00:00") : null;
   const bis = bisISO ? new Date(bisISO + "T23:59:59") : null;
-  const nName = normTitle(title);
-  const anrSet = new Set((anrs || []).map((a) => clean(a)).filter(Boolean));
+  const nName = name ? normTitle(name) : "";
+  const nAnr = anr ? clean(anr) : "";
+  if (!nName && !nAnr) return [];
   const out = [];
   (weeks || []).forEach((w, wi) => {
     const monday = w && w.monday ? new Date(w.monday) : null;
     (w.blocks || []).forEach((b, bi) => {
       const bTitle = (b.titles || []).find(Boolean) || "";
       const bAnrs = new Set((b.days || []).map((D) => clean(D && D.anr)).filter(Boolean));
-      const nameMatch = !!nName && normTitle(bTitle) === nName;
-      const anrMatch = anrSet.size > 0 && [...anrSet].some((a) => bAnrs.has(a));
-      if (!nameMatch && !anrMatch) return;
+      if (nName && normTitle(bTitle) !== nName) return;
+      if (nAnr && !bAnrs.has(nAnr)) return;
       const tage = [];
       for (let d = 0; d < 7; d++) {
         const D = b.days && b.days[d];
@@ -51,7 +52,7 @@ export function zielBaustellen(weeks, { title, anrs, vonISO, bisISO }) {
         tage.push(d);
       }
       if (!tage.length) return;
-      out.push({ key: `${w.tag}|${bi}`, weekTag: w.tag, wi, bi, title: bTitle || title, tage });
+      out.push({ key: `${w.tag}|${bi}`, weekTag: w.tag, wi, bi, title: bTitle || name, tage });
     });
   });
   return out;

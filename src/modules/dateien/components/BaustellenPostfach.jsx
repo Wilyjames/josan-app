@@ -88,51 +88,54 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
   const tage = (kasten && kasten.tage) || [];
   const ersterTag = tage[0] != null ? tage[0] : 0;
   const letzterTag = tage.length ? tage[tage.length - 1] : 6;
+  const isoOf = (d) => dayDate(week.monday, d).toISOString().slice(0, 10);
 
   const [typ, setTyp] = useState(canLn ? "ln" : canRech ? "rechnung" : "tankbeleg");
-  const [vonD, setVonD] = useState(ersterTag);
-  const [bisD, setBisD] = useState(letzterTag);
+  // Cible : le LN-Manager choisit AUSSI le nom de la Baustelle et l'A-Nummer
+  // (Wortlaut 19.07), en plus du Leistungszeitraum. Défauts = la Baustelle
+  // courante. « — alle — » = ne pas filtrer sur ce critère.
+  const [zielName, setZielName] = useState((kasten && kasten.title) || "");
+  const [zielAnr, setZielAnr] = useState((kasten && kasten.anrs && kasten.anrs.length === 1) ? kasten.anrs[0] : "");
+  const [von, setVon] = useState(isoOf(ersterTag));
+  const [bis, setBis] = useState(isoOf(letzterTag));
   const [nr, setNr] = useState("");
   const [betrag, setBetrag] = useState("");
   const [note, setNote] = useState("");
   const [busy, setBusy] = useState(false);
-  // NB : l'état (Zeitraum, type, saisies) se réinitialise à chaque changement de
-  // Baustelle car le parent remonte le panneau via key={kasten.key}.
+  // NB : l'état se réinitialise à chaque changement de Baustelle (key={kasten.key}).
 
   const nummern = useMemo(() => ausgangNummern(rechnreg), [rechnreg]);
-  const dLabel = (d) => `${tt(DAYS_S[d])} ${dateLabel(dayDate(week.monday, d))}`;
-  const vD = Math.min(vonD, bisD), bD = Math.max(vonD, bisD);
-  const spanTage = () => tage.filter((d) => d >= vD && d <= bD);
-  const iso = (d) => dayDate(week.monday, d).toISOString().slice(0, 10);
-  const zeitraumLabel = `${dateLabel(dayDate(week.monday, vD))} – ${dateLabel(dayDate(week.monday, bD))}`;
+  // Domaines des sélecteurs : tous les noms de Baustelle et toutes les A-Nummern connus.
+  const alleNamen = useMemo(() => [...new Set((weeks || []).flatMap((w) =>
+    (w.blocks || []).map((b) => (b.titles || []).find(Boolean) || "")).filter(Boolean))].sort(), [weeks]);
+  const alleAnrs = useMemo(() => [...new Set((weeks || []).flatMap((w) =>
+    (w.blocks || []).flatMap((b) => (b.days || []).map((D) => clean(D && D.anr)))).filter(Boolean))].sort(), [weeks]);
 
-  // Cibles = TOUTES les Baustellen concernées (même nom OU même A-Nr) sur la
-  // période, cross-week. Repli sur la seule Baustelle courante si rien ne matche.
-  const cibleListe = (t) => {
-    const z = zielBaustellen(weeks || (week ? [week] : []),
-      { title: kasten.title, anrs: kasten.anrs, vonISO: iso(vD), bisISO: iso(bD) });
-    return z.length ? z
-      : [{ key: kasten.key, weekTag: kasten.weekTag, wi: kasten.wi, bi: kasten.bi, title: kasten.title, tage: t }];
-  };
+  const vD_iso = von <= bis ? von : bis;
+  const bD_iso = von <= bis ? bis : von;
+  // Cibles = TOUTES les Baustellen qui satisfont les critères choisis (nom ET
+  // A-Nummer, chacun optionnel) et dont un jour actif tombe dans le Zeitraum.
+  const ziele = useMemo(() => zielBaustellen(weeks || (week ? [week] : []),
+    { name: zielName, anr: zielAnr, vonISO: vD_iso, bisISO: bD_iso }),
+    [weeks, week, zielName, zielAnr, vD_iso, bD_iso]);
+  const zeitraumLabel = `${dateLabel(new Date(vD_iso))} – ${dateLabel(new Date(bD_iso))}`;
   const cibleWort = (n) => ` · ${n} ${n > 1 ? tt("Baustellen") : tt("Baustelle")}`;
 
   const addLn = async (file) => {
     if (!file) return;
-    const t = spanTage();
-    if (!t.length) return toast && toast(tt("Kein Einsatztag im Zeitraum"), "warn");
+    if (!ziele.length) return toast && toast(tt("Keine Baustelle im Zeitraum"), "warn");
     setBusy(true);
     try {
       const pf = await prepFile(file, 1600);
       const fileId = uid();
       await saveFile(fileId, pf);
-      const cibles = cibleListe(t);
-      for (const z of cibles) {
+      for (const z of ziele) {
         await lnManagementRepository.lnHochladen({
           key: `${z.weekTag}|${z.bi}|${z.tage[0]}`, fileId, fname: pf.name,
-          akteur, baustelle: z.title, von: iso(vD), bis: iso(bD), tage: z.tage,
+          akteur, baustelle: z.title, von: vD_iso, bis: bD_iso, tage: z.tage,
         });
         await lnManagementRepository.boxManuellZuordnen({
-          tag: z.weekTag, bi: z.bi, von: iso(vD), bis: iso(bD),
+          tag: z.weekTag, bi: z.bi, von: vD_iso, bis: bD_iso,
           vonD: z.tage[0], bisD: z.tage[z.tage.length - 1], tage: z.tage, baustelle: z.title, akteur,
         });
         updateWeek(z.wi, (ww) => {
@@ -141,7 +144,7 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
         });
       }
       if (setLnState) setLnState(await sGet("state:ln", {}));
-      toast && toast(tt("Leistungsnachweis hinzugefügt") + cibleWort(cibles.length));
+      toast && toast(tt("Leistungsnachweis hinzugefügt") + cibleWort(ziele.length));
       onDone && onDone();
     } catch (e) {
       toast && toast(tt("Upload fehlgeschlagen") + (e && e.message ? `: ${e.message}` : ""), "err");
@@ -151,14 +154,12 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
   const addRechnung = async () => {
     const n = clean(nr);
     if (!n) return toast && toast(tt("Bitte Rechnungs-Nr. wählen"), "warn");
-    const t = spanTage();
-    if (!t.length) return toast && toast(tt("Kein Einsatztag im Zeitraum"), "warn");
+    if (!ziele.length) return toast && toast(tt("Keine Baustelle im Zeitraum"), "warn");
     setBusy(true);
     try {
       const row = (rechnreg && rechnreg.rows || []).find((r) => clean(r.nr) === n) || null;
       const bet = row ? (row.eingNetto != null ? row.eingNetto : (row.netto != null ? row.netto : null)) : null;
-      const cibles = cibleListe(t);
-      for (const z of cibles) {
+      for (const z of ziele) {
         updateWeek(z.wi, (ww) => {
           const b = ww.blocks[z.bi]; if (!b) return;
           b.rechnr = n;
@@ -166,10 +167,10 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
         });
       }
       await rechnungRepository.zeitraumZuordnen({
-        keys: cibles.map((z) => z.key), nr: n, betrag: bet, von: iso(vD), bis: iso(bD),
-        akteur, baustellen: cibles.map((z) => z.title), anr: null,
+        keys: ziele.map((z) => z.key), nr: n, betrag: bet, von: vD_iso, bis: bD_iso,
+        akteur, baustellen: ziele.map((z) => z.title), anr: zielAnr || null,
       });
-      toast && toast(tt("Rechnung zugeordnet") + cibleWort(cibles.length));
+      toast && toast(tt("Rechnung zugeordnet") + cibleWort(ziele.length));
       onDone && onDone();
     } catch {
       toast && toast(tt("Zuordnung fehlgeschlagen"), "err");
@@ -178,6 +179,7 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
 
   const addTankbeleg = async (file) => {
     if (!file) return;
+    if (!ziele.length) return toast && toast(tt("Keine Baustelle im Zeitraum"), "warn");
     setBusy(true);
     try {
       const pf = await prepFile(file, 1600);
@@ -186,17 +188,16 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
       const bet = clean(betrag) === "" ? null : parseFloat(String(betrag).replace(",", "."));
       const noteFull = [clean(note), `${tt("Einsatzzeitraum")} ${zeitraumLabel}`].filter(Boolean).join(" · ");
       const { beleg } = await kraftstoffRepository.tankbelegDirektAnlegen({
-        dateiId: fileId, belegBetrag: bet, note: clean(note), akteur, von: iso(vD), bis: iso(bD),
+        dateiId: fileId, belegBetrag: bet, note: clean(note), akteur, von: vD_iso, bis: bD_iso,
       });
-      const cibles = cibleListe(spanTage());
       await lnManagementRepository.tankbelegMehrfachZuordnen({
-        belegId: beleg.id, ziele: cibles.map((z) => ({ baustelleKey: z.key, baustelle: z.title })),
-        note: noteFull, modus: "zeitraum", zrVon: iso(vD), zrBis: iso(bD), akteur,
+        belegId: beleg.id, ziele: ziele.map((z) => ({ baustelleKey: z.key, baustelle: z.title })),
+        note: noteFull, modus: zielAnr ? "anr" : "zeitraum", anr: zielAnr || null, zrVon: vD_iso, zrBis: bD_iso, akteur,
       });
       qc.invalidateQueries({ queryKey: ["ln", "fuelreq"] });
       qc.invalidateQueries({ queryKey: ["kraftstoff"] });
       setNote(""); setBetrag("");
-      toast && toast(tt("Tankbeleg hinzugefügt") + cibleWort(cibles.length));
+      toast && toast(tt("Tankbeleg hinzugefügt") + cibleWort(ziele.length));
       onDone && onDone();
     } catch (e) {
       toast && toast(tt("Upload fehlgeschlagen") + (e && e.message ? `: ${e.message}` : ""), "err");
@@ -221,21 +222,39 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
         ))}
       </div>
 
-      {/* Einsatzzeitraum (von → bis en jours actifs de la Baustelle) */}
+      {/* Ziel : Baustelle (Name) + A-Nummer — Wortlaut 19.07 : « avant de zuordnen
+          on choisit aussi le nom du chantier et l'A-Nummer ». */}
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-end", marginBottom: 10 }}>
+        <label className="fns" style={{ display: "flex", flexDirection: "column", gap: 2 }}>
+          {tt("Baustelle (Name)")}
+          <select className="inp" value={zielName} onChange={(e) => setZielName(e.target.value)} disabled={busy} style={{ minWidth: 210 }}>
+            <option value="">{tt("— alle Baustellen —")}</option>
+            {alleNamen.map((n) => <option key={n} value={n}>{n}</option>)}
+          </select>
+        </label>
+        <label className="fns" style={{ display: "flex", flexDirection: "column", gap: 2 }}>
+          {tt("A-Nummer")}
+          <select className="inp" value={zielAnr} onChange={(e) => setZielAnr(e.target.value)} disabled={busy} style={{ minWidth: 140 }}>
+            <option value="">{tt("— alle A-Nr —")}</option>
+            {alleAnrs.map((a) => <option key={a} value={a}>{a}</option>)}
+          </select>
+        </label>
+      </div>
+
+      {/* Einsatzzeitraum (dates absolues — peut couvrir plusieurs Wochen) */}
       <div style={{ display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-end", marginBottom: 10 }}>
         <label className="fns" style={{ display: "flex", flexDirection: "column", gap: 2 }}>
           {tt("Einsatzzeitraum von")}
-          <select className="inp" value={vonD} onChange={(e) => setVonD(+e.target.value)} disabled={busy}>
-            {tage.map((d) => <option key={d} value={d}>{dLabel(d)}</option>)}
-          </select>
+          <input type="date" className="inp" value={von} onChange={(e) => setVon(e.target.value)} disabled={busy} />
         </label>
         <label className="fns" style={{ display: "flex", flexDirection: "column", gap: 2 }}>
           {tt("bis")}
-          <select className="inp" value={bisD} onChange={(e) => setBisD(+e.target.value)} disabled={busy}>
-            {tage.map((d) => <option key={d} value={d}>{dLabel(d)}</option>)}
-          </select>
+          <input type="date" className="inp" value={bis} onChange={(e) => setBis(e.target.value)} disabled={busy} />
         </label>
-        <span className="wchip blue" style={{ alignSelf: "center" }}>🗓 {zeitraumLabel}</span>
+        <span className={"wchip " + (ziele.length ? "blue" : "amber")} style={{ alignSelf: "center" }}
+          title={ziele.map((z) => z.title).join(", ")}>
+          🎯 {ziele.length} {ziele.length > 1 ? tt("Baustellen") : tt("Baustelle")}
+        </span>
       </div>
 
       {/* Formulaire selon le type */}
