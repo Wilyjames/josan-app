@@ -103,11 +103,23 @@ function ZuordnungTab({ st, data, toast }) {
   const offen = liste.filter((x) => x.status === "vorschlag");
   const erledigt = liste.filter((x) => x.status !== "vorschlag");
 
+  const [busy, setBusy] = useState(false);
   const entscheide = async (kp, status, baustelle) => {
     try {
       await st.zuordnungSetzen({ kostenId: kp.id, status, baustelle });
       toast && toast(tt("Zuordnung gespeichert"));
     } catch (e) { toast && toast(String(e.message || e)); }
+  };
+  // Affectation EN MASSE (Wortlaut 19.07) : accepter tous les Vorschläge d'un coup.
+  const alleAnnehmen = async () => {
+    if (!offen.length) return;
+    if (typeof window !== "undefined" && !window.confirm(tt("Alle offenen Vorschläge übernehmen?"))) return;
+    setBusy(true);
+    try {
+      for (const kp of offen) await st.zuordnungSetzen({ kostenId: kp.id, status: "bestaetigt" });
+      toast && toast(tt("Alle Vorschläge übernommen") + ` (${offen.length})`);
+    } catch (e) { toast && toast(String(e.message || e)); }
+    setBusy(false);
   };
 
   return (
@@ -117,6 +129,10 @@ function ZuordnungTab({ st, data, toast }) {
           <span className="sec-t">{tt("KOSTEN-ZUORDNUNG — VORSCHLÄGE")} ({offen.length})</span></div>
         <div className="sec-b">
           <div className="hint">{tt("Alle Kosten mit Bezug zu einer Baustelle steigen mit einem Zuordnungs-Vorschlag hier auf. Vorschlag annehmen, oder ablehnen und manuell zuordnen.")}</div>
+          {offen.length > 0 &&
+            <button className="btn ok" style={{ marginBottom: 8 }} disabled={busy} onClick={alleAnnehmen}>
+              ⚡ {busy ? tt("…") : tt("Alle Vorschläge annehmen")} ({offen.length})
+            </button>}
           {!offen.length && <div className="hint">{tt("Keine offenen Vorschläge — alle Kosten sind zugeordnet.")}</div>}
           <div className="kf-liste">
             {offen.map((kp) => (
