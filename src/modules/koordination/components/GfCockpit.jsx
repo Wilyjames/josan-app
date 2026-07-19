@@ -203,6 +203,23 @@ function ZahlenCockpit({ zahlen, mitarbeiter, ko, akteur, toast, oeffne }) {
         <div className="sec-h"><span className="sec-n">🌅</span>
           <span className="sec-t">{tt("MORGEN-DIGEST")} ({digestPunkte.length})</span></div>
         <div className="sec-b">
+          {(() => {
+            const jetzt = new Date();
+            const h = jetzt.getHours();
+            const gruss = h < 11 ? "Guten Morgen" : h < 18 ? "Guten Tag" : "Guten Abend";
+            const datum = jetzt.toLocaleDateString("de-DE", { weekday: "long", day: "2-digit", month: "long" });
+            const prio = digestPunkte.slice().sort((a, b) => b.n - a.n)[0];
+            return (
+              <div className="kf-item blau" style={{ marginBottom: 10 }}>
+                <b>{tt(gruss)}, {tt(rolleLabel(akteur))} · {datum}</b>
+                <div className="fns" style={{ marginTop: 4 }}>
+                  {prio
+                    ? `${prio.ic} ${tt("Heute zuerst")}: ${prio.n} ${tt(prio.text)}`
+                    : "✓ " + tt("Alles im grünen Bereich — nichts Dringendes.")}
+                </div>
+              </div>
+            );
+          })()}
           {!digestPunkte.length
             ? <div className="okrow">✓ <span>{tt("Nichts Dringendes — ruhiger Start.")}</span></div>
             : <div className="kf-liste">
