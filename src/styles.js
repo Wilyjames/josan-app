@@ -2565,4 +2565,24 @@ img,svg,canvas,video{max-width:100%;height:auto}
 @media(max-width:520px){.pw-panel{padding:28px 18px 20px;border-radius:22px}.pw-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.pw-bg1{animation:none;transform:scale(1.02)}.pw-panel,.pw-tile{animation:none}}
 
+/* ---------- Material-Verfolgung QR (mobile-first) ---------- */
+.mat-verf .mat-qr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.mat-verf .mat-qr-karte{display:flex;gap:12px;align-items:center}
+.mat-verf .mat-qr-karte .qr-wrap{flex:0 0 auto}
+.mat-verf .seg2.wrap{flex-wrap:wrap}
+.mat-verf .seg2 button{white-space:nowrap}
+@media(max-width:520px){
+  .mat-verf .mat-qr-grid{grid-template-columns:1fr}
+  .mat-verf .mat-qr-karte{gap:10px}
+  .mat-verf .plan-toolbar{gap:6px}
+  .mat-verf .plan-toolbar .btn-prim{width:100%}
+  .mat-verf .seg2.wrap{width:100%}
+  .mat-verf .seg2.wrap button{flex:1 1 46%}
+}
+/* Modales du suivi : plein écran confortable sur mobile */
+@media(max-width:520px){
+  .modal-bg{align-items:flex-end;padding:0}
+  .modal-bg>.modal{max-width:100%;width:100%;border-radius:20px 20px 0 0;max-height:94vh}
+}
+
 `;

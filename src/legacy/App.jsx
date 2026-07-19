@@ -858,7 +858,7 @@ const NAVG=[
  // Kostenmodell flexible, analyse de déficit (mesures + chiffres). Ces vues
  // n'apparaissent que pour statistiker (+ GF/Admin), filtrées par `allow`.
  ["STATISTIK",[["rentab","Rentabilität je Baustelle",I.chart],["statzuord","Kosten-Zuordnung",I.inbox],["statkosten","Kostenmodell",I.euro],["defizit","Defizit-Analyse",I.alert]]],
- ["PLANUNG",[["plan","Wochenplan",I.plan],["quartal","Wochen-Übersicht",I.grid],["bilanz","Wochenbilanz",I.rows],["postfach","Baustellen-Postfach",I.box],["fuel","Kraftstoff",I.fuel],["material","Material",I.box],["ln","Leistungsnachweise",I.check],["notation","Notation & Stellungnahme",I.alert]]],
+ ["PLANUNG",[["plan","Wochenplan",I.plan],["quartal","Wochen-Übersicht",I.grid],["bilanz","Wochenbilanz",I.rows],["postfach","Baustellen-Postfach",I.box],["fuel","Kraftstoff",I.fuel],["material","Material",I.box],["matverfolgung","Material-Verfolgung (QR)",I.box],["ln","Leistungsnachweise",I.check],["notation","Notation & Stellungnahme",I.alert]]],
  ["KOMMUNIKATION",[["wa","WhatsApp",I.send],["unbest","Bestätigungen",I.clock],["msgs","Mitteilungen",I.mail],["antr","Anträge",I.inbox]]],
  // P6 (Wortlaut §25) : réception des fichiers classés — chaque profil Dispo voit
  // les fichiers de SON domaine (klassifikation). Présent pour tous (STATS_BASE).
@@ -973,7 +973,8 @@ function Dispo(props){
   // ouvre l'écran Material > Verfolgung sur cet article. On nettoie l'URL.
   const[matDeepId,setMatDeepId]=useState(()=>{try{return new URLSearchParams(window.location.search).get("mat")||null;}catch{return null;}});
   useEffect(()=>{if(!matDeepId)return;
-    if(allow.includes("material"))setView("material");
+    if(allow.includes("matverfolgung"))setView("matverfolgung");
+    else if(allow.includes("material"))setView("material");
     try{const u=new URL(window.location.href);u.searchParams.delete("mat");window.history.replaceState({},"",u.pathname+u.search+u.hash);}catch{/* noop */}
   // eslint-disable-next-line react-hooks/exhaustive-deps
   },[]);
@@ -1080,6 +1081,8 @@ function Dispo(props){
         {view==="bilanz"&&(week?<Bilanz week={week} sd={data.stammdaten} drole={drole}/>:<Empty>Keine Woche vorhanden.</Empty>)}
         {view==="fuel"&&<KraftstoffFuelView {...props} week={week} drole={drole}/>}
         {view==="material"&&<MaterialView {...props} week={week} drole={drole}
+          matDeepId={view==="material"?matDeepId:null} onMatDeepConsumed={()=>setMatDeepId(null)}/>}
+        {view==="matverfolgung"&&<MatVerfolgungStandalone {...props} drole={drole}
           matDeepId={matDeepId} onMatDeepConsumed={()=>setMatDeepId(null)}/>}
         {view==="wa"&&(week?<WhatsAppExport {...props} week={week} drole={drole}/>:<Empty>Keine Woche vorhanden.</Empty>)}
         {view==="unbest"&&(week?<UnbestaetigtBoard {...props} week={week} drole={drole}/>:<Empty>Keine Woche vorhanden.</Empty>)}
@@ -2860,6 +2863,14 @@ function MatTeamMsg({week,bi,title,data,msgs,setMsgs,toast}){
     <button className="btn-prim sendbtn" onClick={send}>{I.send}</button>
   </div>);
 }
+// Vue dédiée « Material-Verfolgung (QR) » — accès Admin/Teamleiter/Chef/
+// Einsatzplaner/Material-Manager (roles.js). Autonome (hook useMaterial).
+function MatVerfolgungStandalone({data,toast,account,dispoProfiles,drole,matDeepId,onMatDeepConsumed}){
+  const mat=useMaterial();
+  const werName=(account&&dispoProfiles)?dispoName(account.email,dispoProfiles,null):(DROLE_LABEL[drole]||"Lager");
+  return <MaterialVerfolgung mat={mat} weeks={data.weeks} mitarbeiter={data.stammdaten.mitarbeiter}
+    wer={werName} toast={toast} openId={matDeepId} onOpenConsumed={onMatDeepConsumed}/>;
+}
 function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoProfiles,drole,matDeepId,onMatDeepConsumed}){
   const[seg,setSeg]=useState(matDeepId?"verfolgung":"woche");
   // Deep-link ?mat=<id> : bascule sur l'onglet Verfolgung dès l'arrivée.
@@ -2950,7 +2961,7 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
         </tbody></table></div>:<Empty>Nichts gefunden.</Empty>}
       {gefiltert.length>400&&<div className="hint">Nur die ersten 400 Treffer angezeigt — Suche verfeinern.</div>}
     </Sec></>}
-    {seg==="verfolgung"&&<MaterialVerfolgung mat={mat} weeks={data.weeks} wer={werName} toast={toast}
+    {seg==="verfolgung"&&<MaterialVerfolgung mat={mat} weeks={data.weeks} mitarbeiter={data.stammdaten.mitarbeiter} wer={werName} toast={toast}
       openId={matDeepId} onOpenConsumed={onMatDeepConsumed}/>}
     {seg==="bestand"&&<>
     {/* Correction 18.07 : VRAI inventaire du Lager — tous les articles avec

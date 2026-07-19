@@ -10,6 +10,7 @@ import {
   normName, mengeDraussen, lagerInventar, inventarRadar, inventarKennzahlen,
   inventarArtikelFehler,
   matArtikelCode, scanArtikelId, artikelStand, baustelleEnde, offeneRueckgaben, verfolgungKennzahlen,
+  materialVorschlaege, letzterEmpfaenger, matKategorieIcon,
 } from "../logic.js";
 
 // Deux semaines : matériel sorti « auf Baustelle » il y a longtemps (radar)
@@ -273,5 +274,46 @@ describe("Suivi QR du matériel", () => {
     expect(kz.artikelDraussen).toBe(1);
     expect(kz.baustellenMitMaterial).toBe(1);
     expect(kz.mengeDraussen).toBe(3);
+  });
+});
+
+// ============================================================
+//  Radar → Vorschläge (accept/refuse) + empfänger
+// ============================================================
+describe("materialVorschlaege + letzterEmpfaenger", () => {
+  const inv = [
+    { id: "atws1", name: "ATWS-Set", bestand: 10, mindest: 3, kategorie: "atws" },
+    { id: "keg1", name: "Leitkegel", bestand: 5, mindest: 8, kategorie: "absperrung" },
+  ];
+  // ATWS: 4 sortis vers Bf Süd (empfänger Ben), rien rendu → 4 draußen, 6 im Lager.
+  const bew = [
+    { id: "b1", artikelId: "atws1", typ: "ausgabe", baustelle: "Bf Süd", menge: 4, empfaenger: "Ben Klar", ts: "2026-07-10T08:00:00" },
+  ];
+  // Bf Süd planifié la semaine du 06.07 (terminé le 06.07 < now 20.07).
+  const wk = [{ tag: "x", monday: "2026-07-06",
+    blocks: [{ titles: ["Bf Süd", "", "", "", "", "", ""], days: [{ uhrzeit: "07-15" }, {}, {}, {}, {}, {}, {}] }] }];
+  const NOW2 = new Date("2026-07-20T00:00:00");
+
+  it("propose rueckgabe_faellig (Einsatz fini) + nachbestellen (sous seuil)", () => {
+    const v = materialVorschlaege(inv, bew, wk, { now: NOW2 });
+    const rueck = v.find((x) => x.typ === "rueckgabe_faellig");
+    expect(rueck).toBeTruthy();
+    expect(rueck.artikelId).toBe("atws1");
+    expect(rueck.empfaenger).toBe("Ben Klar");
+    expect(rueck.aktion).toEqual({ typ: "rueckgabe", artikelId: "atws1", baustelle: "Bf Süd", menge: 4 });
+    const nach = v.find((x) => x.typ === "nachbestellen" && x.artikelId === "keg1");
+    expect(nach).toBeTruthy();
+    expect(nach.menge).toBe(3); // mindest 8 − imLager 5
+  });
+
+  it("une décision (abgelehnt) retire le Vorschlag", () => {
+    const rueckKey = "rueckgabe_faellig|atws1|bf süd";
+    const v = materialVorschlaege(inv, bew, wk, { now: NOW2, entscheidungen: { [rueckKey]: { status: "abgelehnt" } } });
+    expect(v.some((x) => x.key === rueckKey)).toBe(false);
+  });
+
+  it("letzterEmpfaenger retourne le dernier porteur", () => {
+    expect(letzterEmpfaenger(bew, "atws1", "Bf Süd")).toBe("Ben Klar");
+    expect(letzterEmpfaenger(bew, "atws1", "Andere")).toBe("");
   });
 });

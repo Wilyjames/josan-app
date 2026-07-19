@@ -39,8 +39,10 @@ const uid = () =>
     ? crypto.randomUUID()
     : "mat-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
 
-const LEER = { inventar: [], bewegungen: [] };
-const norm = (s) => ({ ...LEER, ...(s || {}), inventar: (s && s.inventar) || [], bewegungen: (s && s.bewegungen) || [] });
+const LEER = { inventar: [], bewegungen: [], vorschlagEntscheidungen: {} };
+const norm = (s) => ({ ...LEER, ...(s || {}),
+  inventar: (s && s.inventar) || [], bewegungen: (s && s.bewegungen) || [],
+  vorschlagEntscheidungen: (s && s.vorschlagEntscheidungen) || {} });
 
 const zahl = (v) => (v == null || String(v) === "" ? null : +v);
 
@@ -103,7 +105,7 @@ const kv = {
   /** Enregistre une BEWEGUNG de suivi : ausgabe (Lager → Baustelle) ou
    *  rueckgabe (Baustelle → Lager). menge > 0 ; baustelle obligatoire pour une
    *  ausgabe. Retourne la bewegung créée. */
-  async bewegungBuchen({ artikelId, typ, baustelle, menge, wer }) {
+  async bewegungBuchen({ artikelId, typ, baustelle, menge, wer, empfaenger }) {
     const S = norm(await sGet(MATERIAL_KEY, null));
     if (!S.inventar.some((a) => a.id === artikelId)) throw new Error("Artikel nicht gefunden");
     if (typ !== "ausgabe" && typ !== "rueckgabe") throw new Error("Unbekannte Bewegung");
@@ -113,10 +115,37 @@ const kv = {
     const neu = {
       id: uid(), artikelId, typ, menge: m,
       baustelle: clean(baustelle) || null, wer: clean(wer) || null,
+      // empfaenger : à QUI le matériel est remis (pour le relancer en cas de non-retour).
+      empfaenger: typ === "ausgabe" ? (clean(empfaenger) || null) : null,
       ts: new Date().toISOString(),
     };
     await sSet(MATERIAL_KEY, { ...S, bewegungen: [...S.bewegungen, neu] });
     return neu;
+  },
+
+  /** Décision sur un Vorschlag du radar (Einsatzplaner / Material-Manager) :
+   *  · abgelehnt → mémorisé (le Vorschlag ne réapparaît plus, avec motif),
+   *  · akzeptiert → EXÉCUTE l'action (ausgabe/rueckgabe/nachbestellen) puis mémorise.
+   *  `vorschlag` doit porter { key, aktion:{typ,artikelId,baustelle?,menge?} }. */
+  async vorschlagEntscheiden({ vorschlag, status, wer, notiz, empfaenger }) {
+    if (!vorschlag || !vorschlag.key) throw new Error("Vorschlag fehlt");
+    if (status !== "akzeptiert" && status !== "abgelehnt") throw new Error("Ungültige Entscheidung");
+    const a = vorschlag.aktion || {};
+    if (status === "akzeptiert") {
+      if (a.typ === "rueckgabe" || a.typ === "ausgabe") {
+        await this.bewegungBuchen({ artikelId: a.artikelId, typ: a.typ, baustelle: a.baustelle, menge: a.menge, wer, empfaenger });
+      }
+      // nachbestellen : pas de mouvement de stock — la décision suffit (tracée).
+    }
+    const S = norm(await sGet(MATERIAL_KEY, null));
+    await sSet(MATERIAL_KEY, {
+      ...S,
+      vorschlagEntscheidungen: {
+        ...S.vorschlagEntscheidungen,
+        [vorschlag.key]: { status, wer: clean(wer) || null, notiz: clean(notiz) || null, ts: new Date().toISOString() },
+      },
+    });
+    return { key: vorschlag.key, status };
   },
 
   /** Annule une bewegung (correction de saisie). */
@@ -137,6 +166,7 @@ export const materialRepository = {
   async inventarLoeschen(id) { return kv.inventarLoeschen(id); },
   async bewegungBuchen(a) { return kv.bewegungBuchen(a); },
   async bewegungLoeschen(id) { return kv.bewegungLoeschen(id); },
+  async vorschlagEntscheiden(a) { return kv.vorschlagEntscheiden(a); },
 };
 
 // ============================================================

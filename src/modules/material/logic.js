@@ -60,6 +60,17 @@ export function matKategorieLabel(k) {
     default:            return "Sonstiges";
   }
 }
+/** Icône (emoji) d'une catégorie — badge central des QR + puces de liste. */
+export function matKategorieIcon(k) {
+  switch (k) {
+    case "atws":        return "🚨";
+    case "absperrung":  return "🚧";
+    case "signalmittel": return "🚩";
+    case "werkzeug":    return "🔧";
+    case "verbrauch":   return "📦";
+    default:            return "📦";
+  }
+}
 
 // ---------- Verlauf : tous les mouvements de matériel (toutes les semaines) ----------
 /** Aplati le matériel programmé dans la mosaïque en lignes de mouvement,
@@ -330,6 +341,96 @@ export function verfolgungKennzahlen(inventar = [], bewegungen = [], weeks = [],
     mengeDraussen: Math.round(offen.reduce((s, o) => s + (o.menge || 0), 0) * 100) / 100,
     ueberfaellig: offen.filter((o) => o.ueberfaellig).length,
   };
+}
+
+// ---------- Qui a eu le matériel en dernier (pour ouvrir une conversation) ----------
+export function letzterEmpfaenger(bewegungen, artikelId, baustelle) {
+  const ziel = clean(baustelle) || "—";
+  const b = (bewegungen || [])
+    .filter((x) => x && x.artikelId === artikelId && x.typ !== "rueckgabe"
+      && (clean(x.baustelle) || "—") === ziel && x.ts)
+    .sort((a, z) => String(z.ts).localeCompare(String(a.ts)))[0];
+  return b ? (clean(b.empfaenger) || clean(b.wer) || "") : "";
+}
+
+// ============================================================
+//  Radar → VORSCHLÄGE (accepter / refuser) — Wortlaut 19.07.
+//  Le suivi propose des actions au Einsatzplaner et au Material-Manager :
+//    · rueckgabe_faellig — dehors + Einsatz terminé (à rapatrier),
+//    · nachbestellen     — sous le Mindestbestand (temps réel via bewegungen),
+//    · ausgeben_geplant  — le PLAN (Einsatztabelle) prévoit du matériel pour
+//      une Baustelle, mais il n'est pas (assez) sorti en QR → proposer l'Ausgabe.
+//  Chaque Vorschlag a une clé DÉTERMINISTE : une décision (akzeptiert/abgelehnt)
+//  le retire de la liste (pas de nag). `entscheidungen` = { key → décision }.
+// ============================================================
+export const MAT_VORSCHLAG_TYP = ["rueckgabe_faellig", "nachbestellen", "ausgeben_geplant"];
+const VOR_RANG = { hoch: 0, mittel: 1, niedrig: 2 };
+
+export function materialVorschlaege(inventar = [], bewegungen = [], weeks = [], { now = new Date(), entscheidungen = {} } = {}) {
+  const vor = [];
+  const push = (v) => { if (!entscheidungen[v.key]) vor.push(v); };
+
+  // 1) Rückgabe fällig — matériel dehors alors que l'Einsatz est terminé.
+  for (const o of offeneRueckgaben(inventar, bewegungen, weeks, now)) {
+    if (!o.ueberfaellig) continue;
+    push({
+      key: `rueckgabe_faellig|${o.artikelId}|${normName(o.baustelle)}`,
+      typ: "rueckgabe_faellig", prioritaet: "hoch",
+      artikelId: o.artikelId, artikelName: o.name, baustelle: o.baustelle, menge: o.menge,
+      empfaenger: letzterEmpfaenger(bewegungen, o.artikelId, o.baustelle),
+      titel: `${o.name} von „${o.baustelle}“ zurückholen`,
+      detail: `${o.menge} noch draußen — Einsatz laut Plan beendet${o.ende ? " (" + String(o.ende).slice(0, 10) + ")" : ""}.`,
+      aktion: { typ: "rueckgabe", artikelId: o.artikelId, baustelle: o.baustelle, menge: o.menge },
+    });
+  }
+
+  // 2) Nachbestellen — im Lager (réel) sous le Mindestbestand.
+  for (const a of inventar || []) {
+    const mindest = mengeZahl(a.mindest);
+    if (!(mindest > 0)) continue;
+    const st = artikelStand(a, bewegungen);
+    if (st.imLager >= mindest) continue;
+    push({
+      key: `nachbestellen|${a.id}`,
+      typ: "nachbestellen", prioritaet: st.imLager <= 0 ? "hoch" : "mittel",
+      artikelId: a.id, artikelName: a.name, menge: Math.round((mindest - st.imLager) * 100) / 100,
+      titel: `Nachbestellen: ${a.name}`,
+      detail: `Nur ${st.imLager} im Lager (Mindest ${mindest}).`,
+      aktion: { typ: "nachbestellen", artikelId: a.id },
+    });
+  }
+
+  // 3) Ausgeben geplant — le plan prévoit du matériel non (assez) sorti en QR,
+  //    pour une Baustelle dont l'Einsatz n'est pas encore terminé.
+  const geplant = {};
+  for (const v of materialVerlauf(weeks)) {
+    if (!v.name || !v.baustelle || v.status === "im Lager") continue;
+    const k = `${normName(v.name)}|${normName(v.baustelle)}`;
+    if (!geplant[k]) geplant[k] = { name: v.name, baustelle: v.baustelle, menge: 0 };
+    geplant[k].menge += mengeZahl(v.menge) || 0;
+  }
+  for (const g of Object.values(geplant)) {
+    if (!(g.menge > 0)) continue;
+    const art = (inventar || []).find((a) => normName(a.name) === normName(g.name));
+    if (!art) continue;
+    const ende = baustelleEnde(weeks, g.baustelle);
+    if (ende && ende < now) continue; // Einsatz fini → pas d'ausgabe
+    const st = artikelStand(art, bewegungen);
+    const key = Object.keys(st.jeBaustelle).find((bb) => normName(bb) === normName(g.baustelle));
+    const draussenHier = key ? st.jeBaustelle[key] : 0;
+    const fehlt = Math.round((g.menge - draussenHier) * 100) / 100;
+    if (fehlt <= 0) continue;
+    push({
+      key: `ausgeben_geplant|${art.id}|${normName(g.baustelle)}`,
+      typ: "ausgeben_geplant", prioritaet: "mittel",
+      artikelId: art.id, artikelName: art.name, baustelle: g.baustelle, menge: fehlt,
+      titel: `${art.name} für „${g.baustelle}“ ausgeben`,
+      detail: `Im Plan ${g.menge} vorgesehen, per QR erst ${draussenHier} ausgegeben.`,
+      aktion: { typ: "ausgabe", artikelId: art.id, baustelle: g.baustelle, menge: fehlt },
+    });
+  }
+
+  return vor.sort((a, z) => (VOR_RANG[a.prioritaet] - VOR_RANG[z.prioritaet]) || String(a.titel).localeCompare(String(z.titel)));
 }
 
 // ---------- Material sur jours stornierten/ausgefallenen ----------

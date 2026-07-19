@@ -16,9 +16,10 @@ export function matDeepLink(artikelId, base) {
   return `${origin.replace(/\/$/, "")}/?mat=${encodeURIComponent(artikelId)}`;
 }
 
-/** SVG (chaîne) d'un QR pour un texte donné — synchrone, sans réseau. */
-export function qrSvg(text, { margin = 2, size = 160, dark = "#101828", light = "#ffffff" } = {}) {
-  const qr = QRCode.create(String(text == null ? "" : text), { errorCorrectionLevel: "M" });
+/** SVG (chaîne) d'un QR pour un texte donné — synchrone, sans réseau.
+ *  `ecl` (L/M/Q/H) : « Q » par défaut → tolère un badge central sans casser le scan. */
+export function qrSvg(text, { margin = 2, size = 160, dark = "#101828", light = "#ffffff", ecl = "Q" } = {}) {
+  const qr = QRCode.create(String(text == null ? "" : text), { errorCorrectionLevel: ecl });
   const n = qr.modules.size;
   const data = qr.modules.data;
   const total = n + margin * 2;
