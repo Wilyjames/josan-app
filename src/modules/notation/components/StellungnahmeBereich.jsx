@@ -14,6 +14,7 @@ import { clean } from "../../../lib/format.js";
 import { useNotation } from "../hooks.js";
 import {
   noteStufe100, NOTE_FARBE, notationFuerMa, offeneStellungnahmen,
+  OBJEKTIV_AKTIONEN, quelleLabel,
 } from "../logic.js";
 
 const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
@@ -89,6 +90,15 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
     try { await no.stellungnahmeStatus({ id, status: "erledigt" }); toast && toast("✓ " + tt("Stellungnahme erledigt")); }
     catch (e) { toast && toast(tt(e.message), "err"); }
   };
+  // Composante objective (LN verspätet / Tankbeleg fehlt / Dokument spät) — baisse
+  // la note de fiabilité de façon transparente (Wortlaut §2.6, note de fiabilité).
+  const objektivBuchen = async (mId, a) => {
+    try {
+      await no.bewertungHinzufuegen({ mitarbeiterId: mId, quelle: a.quelle, delta: a.delta,
+        notiz: quelleLabel(a.quelle), erstelltVon: akteur });
+      toast && toast("✓ " + tt(quelleLabel(a.quelle)) + " (" + a.delta + ")");
+    } catch (e) { toast && toast(tt(e.message), "err"); }
+  };
   if (no.laedt) return <div className="hint">{tt("Wird geladen …")}</div>;
 
   return (
@@ -128,10 +138,12 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
         <div className="sec-h"><span className="sec-n">★</span>
           <span className="sec-t">{tt("NOTEN-ÜBERSICHT")} ({noten.length})</span></div>
         <div className="sec-b">
-          <div className="hint">{tt("Nur für Disposition & Leitung sichtbar — nie für den Mitarbeiter (§3.4 DSGVO). Objektive Note = Bestätigungs-Quote + Pünktlichkeit (Check-in).")}</div>
+          <div className="hint">{tt("Nur für Disposition & Leitung sichtbar — nie für den Mitarbeiter (§3.4 DSGVO). Objektive Note = Bestätigungs-Quote + Pünktlichkeit + LN-Termintreue + Tankbelege + Dokumente.")}</div>
           {!noten.length && <div className="hint" style={{ marginTop: 8 }}>{tt("Noch keine Bewertungen.")}</div>}
           <div className="kf-liste" style={{ marginTop: 10 }}>
-            {noten.map(({ m, n }) => (
+            {noten.map(({ m, n }) => {
+              const gruende = Object.entries(n.abzuege || {}).filter(([, d]) => d < 0);
+              return (
               <div key={m.id} className={"kf-item " + (NOTE_FARBE[noteStufe100(n.gesamt)] || "grau")}>
                 <div className="kf-item-h"><b className="kf-item-t">{m.name}</b>
                   <span className="grow" />
@@ -139,8 +151,22 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
                   <NoteChip wert={n.gesamt} label={tt("gesamt")} />
                   {n.stellungnahmen > 0 && <span className="kf-chip rot">📝 {n.stellungnahmen}</span>}
                 </div>
+                {gruende.length > 0 && (
+                  <div className="kf-item-z" style={{ flexWrap: "wrap", gap: 4 }}>
+                    {gruende.map(([q, d]) => (
+                      <span key={q} className="kf-chip grau" style={{ fontSize: 11 }}>{tt(quelleLabel(q))}: {d}</span>
+                    ))}
+                  </div>
+                )}
+                <div className="kf-lt-akt no-print" style={{ flexWrap: "wrap", gap: 4 }}>
+                  {OBJEKTIV_AKTIONEN.map((a) => (
+                    <button key={a.quelle} className="btn-ghost sm" title={tt(quelleLabel(a.quelle)) + " (" + a.delta + ")"}
+                      onClick={() => objektivBuchen(m.id, a)}>{a.ic} {tt(a.label)} {a.delta}</button>
+                  ))}
+                </div>
               </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>

@@ -40,8 +40,12 @@ describe("note objective (composantes auto seulement)", () => {
     expect(objektiveNote(ev)).toBe(95);
     expect(zuverlaessigkeitWert(ev)).toBe(60);
   });
-  it("AUTO_QUELLEN documentées", () => {
-    expect(AUTO_QUELLEN).toEqual(["bestaetigungs_quote", "puenktlichkeit"]);
+  it("AUTO_QUELLEN documentées (note de fiabilité enrichie)", () => {
+    // Composantes objectives : quotes historiques + termintreue LN / Tankbelege / documents.
+    expect(AUTO_QUELLEN).toEqual([
+      "bestaetigungs_quote", "puenktlichkeit",
+      "ln_verspaetung", "tankbeleg_fehlt", "dokument_verspaetung",
+    ]);
   });
 });
 

@@ -54,6 +54,17 @@ const kv = {
     return neu;
   },
 
+  /** Événement objectif IDEMPOTENT (une seule fois par quelle+refId) — pour les
+   *  détections automatiques (LN verspätet, Tankbeleg fehlt, Dokument spät) qui
+   *  peuvent être re-scannées sans empiler les deltas. */
+  async bewertungEinmalig({ mitarbeiterId, quelle, delta, refTabelle, refId, notiz, erstelltVon }) {
+    if (!mitarbeiterId) throw new Error("Mitarbeiter fehlt");
+    const S = norm(await sGet(NOTATION_KEY, null));
+    if (refId && S.bewertungEreignisse.some((e) => e.quelle === quelle && e.refId === refId && e.mitarbeiterId === mitarbeiterId))
+      return null; // déjà compté
+    return kv.bewertungHinzufuegen({ mitarbeiterId, quelle, delta, refTabelle, refId, notiz, erstelltVon });
+  },
+
   /** Événement de ponctualité déduit d'un check-in (retard en minutes). */
   async puenktlichkeitBuchen({ mitarbeiterId, minutenVerspaetung, refId }) {
     return kv.bewertungHinzufuegen({
@@ -111,6 +122,7 @@ const kv = {
 export const notationRepository = {
   async uebersicht() { return kv.uebersicht(); },
   async bewertungHinzufuegen(a) { return kv.bewertungHinzufuegen(a); },
+  async bewertungEinmalig(a) { return kv.bewertungEinmalig(a); },
   async puenktlichkeitBuchen(a) { return kv.puenktlichkeitBuchen(a); },
   async stellungnahmeSpeichern(a) { return kv.stellungnahmeSpeichern(a); },
   async stellungnahmeStatus(a) { return kv.stellungnahmeStatus(a); },

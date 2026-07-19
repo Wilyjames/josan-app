@@ -30,6 +30,7 @@ export function useNotation() {
       stellungnahmen: daten.stellungnahmen || [],
       refresh,
       bewertungHinzufuegen: aktion((a) => notationRepository.bewertungHinzufuegen(a)),
+      bewertungEinmalig: aktion((a) => notationRepository.bewertungEinmalig(a)),
       puenktlichkeitBuchen: aktion((a) => notationRepository.puenktlichkeitBuchen(a)),
       stellungnahmeSpeichern: aktion((a) => notationRepository.stellungnahmeSpeichern(a)),
       stellungnahmeStatus: aktion((a) => notationRepository.stellungnahmeStatus(a)),

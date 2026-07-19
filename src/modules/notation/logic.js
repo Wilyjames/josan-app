@@ -16,14 +16,40 @@ import { clean } from "../../lib/format.js";
 export const NOTE_START = 100;
 
 // Sources d'un événement de notation (miroir de l'enum bewertung_quelle).
+// Enrichissement Wortlaut 19.07 (note de fiabilité, §2.6) : la fiabilité tient
+// aussi compte des LN rendus en retard, des Tankbelege manquants et de la
+// ponctualité des documents — composantes OBJECTIVES supplémentaires.
 export const BEWERTUNG_QUELLE = [
   "stellungnahme", "ln_ablehnung", "bestaetigungs_quote", "puenktlichkeit", "manuell",
+  "ln_verspaetung", "tankbeleg_fehlt", "dokument_verspaetung",
 ];
 // Composantes OBJECTIVES (calculées automatiquement, pas la main humaine).
-export const AUTO_QUELLEN = ["bestaetigungs_quote", "puenktlichkeit"];
+export const AUTO_QUELLEN = [
+  "bestaetigungs_quote", "puenktlichkeit",
+  "ln_verspaetung", "tankbeleg_fehlt", "dokument_verspaetung",
+];
 
 // Deltas par défaut (alignés sur app_config du migration P5).
-export const DELTA_STANDARD = { stellungnahme: -5, ln_ablehnung: -3 };
+export const DELTA_STANDARD = {
+  stellungnahme: -5, ln_ablehnung: -3,
+  ln_verspaetung: -3, tankbeleg_fehlt: -2, dokument_verspaetung: -2,
+};
+
+// Libellés lisibles des sources (Übersicht + détail « pourquoi »).
+export const QUELLE_LABEL = {
+  stellungnahme: "Stellungnahme", ln_ablehnung: "LN abgelehnt",
+  bestaetigungs_quote: "Bestätigungs-Quote", puenktlichkeit: "Pünktlichkeit (Check-in)",
+  manuell: "Manuell", ln_verspaetung: "LN verspätet abgegeben",
+  tankbeleg_fehlt: "Tankbeleg fehlt", dokument_verspaetung: "Dokument verspätet",
+};
+export function quelleLabel(q) { return QUELLE_LABEL[q] || q || "—"; }
+
+// Actions rapides « objectives » proposées dans la Noten-Übersicht (Dispo/Leitung).
+export const OBJEKTIV_AKTIONEN = [
+  { quelle: "ln_verspaetung", ic: "📄", label: "LN verspätet", delta: DELTA_STANDARD.ln_verspaetung },
+  { quelle: "tankbeleg_fehlt", ic: "⛽", label: "Tankbeleg fehlt", delta: DELTA_STANDARD.tankbeleg_fehlt },
+  { quelle: "dokument_verspaetung", ic: "🗂", label: "Dokument spät", delta: DELTA_STANDARD.dokument_verspaetung },
+];
 
 const clamp = (x) => Math.max(0, Math.min(100, x));
 
@@ -138,10 +164,19 @@ export function verursacherEreignis(mitarbeiterId, stellungnahmeId) {
 /** Récap notation d'un MA : note globale, objective, nb d'événements. */
 export function notationFuerMa(ereignisse, mitarbeiterId) {
   const eigene = (ereignisse || []).filter((e) => e.mitarbeiterId === mitarbeiterId);
+  const hatObjektiv = eigene.some((e) => AUTO_QUELLEN.includes(e.quelle));
+  // Détail « pourquoi » : Σ des deltas objectifs par source (mahnungen négatives).
+  const abzuege = {};
+  for (const e of eigene) {
+    if (!AUTO_QUELLEN.includes(e.quelle)) continue;
+    const d = +e.delta || 0;
+    if (d < 0) abzuege[e.quelle] = (abzuege[e.quelle] || 0) + d;
+  }
   return {
     mitarbeiterId,
     gesamt: eigene.length ? zuverlaessigkeitWert(eigene) : null,
-    objektiv: eigene.some((e) => AUTO_QUELLEN.includes(e.quelle)) ? objektiveNote(eigene) : null,
+    objektiv: hatObjektiv ? objektiveNote(eigene) : null,
+    abzuege, // { quelle → somme des deltas négatifs } pour l'affichage détaillé
     ereignisse: eigene,
     stellungnahmen: eigene.filter((e) => e.quelle === "stellungnahme").length,
   };
