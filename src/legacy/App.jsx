@@ -12,6 +12,7 @@ import { DAYS, DAYS_S, isoWeek, dateLabel, isoDay, weekTagFor, weekLabel, dayDat
 import { emLow, tsLabel, clean, isX, euro, parseHM, fmtH, initials, normTel, waLink, slug, uid, fmtCountdown } from "../lib/format.js";
 import { HAS_WS, DEMO, setDemo, sGet, sSet, MODE } from "../lib/storage.js";
 import { distanceKm, naehe, NAEHE_BONUS } from "../lib/geo.js";
+import GlobalSearch from "../components/GlobalSearch.jsx";
 import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataUrl } from "../lib/files.js";
 import { DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, DISPO_ALLOW, DISPO_PLAN_SCHREIBT, MATERIAL_SCHREIBT, BILANZ_SECS, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER, droleListe } from "../lib/roles.js";
 import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, zuschlaegeFuer, lohnVoll, setPausenregel, normSd, isSakraFn, netMinutes, maByName, rateFor } from "../lib/lohn.js";
@@ -950,6 +951,7 @@ function MaViewSwitch({list,onPick}){
 function Dispo(props){
   const{data,wi,setWi,antraege,msgs,onHome,drole,ui,setUi,onViewAsMa}=props;
   const[pwModal,setPwModal]=useState(false);
+  const[sucheOpen,setSucheOpen]=useState(false);
   // Auto-inscription dans l'annuaire Dispo (partagé) : chaque accès apparaît pour la
   // messagerie & le Showroom, même sans être Master. N'écrit que si absent / rôle changé.
   useEffect(()=>{const em=emLow(props.account?.email);
@@ -1043,12 +1045,19 @@ function Dispo(props){
               if(z.view)go(z.view);
               // Notif dynamique : au clic, ouvrir le Kasten concerné EN GRAND (deep-link PlanEdit)
               if(z.view==="plan"&&z.bi!=null)setPlanZiel({bi:z.bi,weekTag:z.weekTag||null,t:Date.now()});}}/>
+          <button className="mbt" title={tt("Suche in der ganzen App")} onClick={()=>setSucheOpen(true)}>🔎</button>
           <button className="mbt" title={tt("Hell / Dunkel")} onClick={()=>setUi({...ui,theme:ui.theme==="dunkel"?"hell":"dunkel"})}>{ui.theme==="dunkel"?"☀️":"🌙"}</button>
           <select className="mbt-lang" value={ui.lang||"de"} title={tt("Sprache / Language")} onChange={e=>setUi({...ui,lang:e.target.value})}>{LANGS.map(([k,l])=><option key={k} value={k}>{l}</option>)}</select>
           <button className="mbt" title={tt("Passwort ändern")} onClick={()=>setPwModal(true)}>🔑</button>
           <button className="mbt" title={tt("Abmelden")} onClick={onHome}>{I.logout}</button>
         </div>
       </header>
+      {sucheOpen&&<GlobalSearch data={data} antraege={antraege} rechnreg={props.rechnreg} allow={allow}
+        onClose={()=>setSucheOpen(false)}
+        onNavigate={(v,z)=>{if(!v)return;
+          if(z&&z.weekTag){const idx=data.weeks.findIndex(w=>w.tag===z.weekTag);if(idx>=0)setWi(idx);}
+          go(v);
+          if(v==="plan"&&z&&z.bi!=null)setPlanZiel({bi:z.bi,weekTag:z.weekTag||null,t:Date.now()});}}/>}
       <div className="content">
         {!data.weeks.length&&(drole==="master"||drole==="chefin")&&<div className="import-banner no-print">
           <span>📥 {tt("Noch kein Einsatzplan geladen — importiere deine Excel-Datei, um zu starten.")}</span>
