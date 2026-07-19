@@ -4265,7 +4265,7 @@ function MA({data,name,wi,setWi,antraege,setAntraege,hinweise,conf,setConf,msgs,
 
 // ---------- MA · PLAN ----------
 function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs,setMsgs,lnState,setLnState,ist,setIst,psaq,setPsaq,anwesen,setAnwesen,schichtZiel}){
-  const lnFileRef=useRef();const[lnTarget,setLnTarget]=useState(null);
+  const lnFileRef=useRef();const[lnTarget,setLnTarget]=useState(null);const[lnForm,setLnForm]=useState(null);
   // Deep-link cloche (Wortlaut 18.07) : ouvrir/agrandir le Schicht concerné et
   // montrer avec qui je suis eingeplant (l'équipe est déjà rendue en temps réel).
   useEffect(()=>{if(!schichtZiel||schichtZiel.block==null)return;
@@ -4278,11 +4278,19 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
   const[istOpen,setIstOpen]=useState({});
   const tol=+data.stammdaten.istToleranz||15;
   const upLn=async(ev)=>{const f=ev.target.files&&ev.target.files[0];ev.target.value="";
-    if(!f||!lnTarget)return;
+    if(!f||!lnForm)return;
+    const vo=lnForm.von<=lnForm.bis?lnForm.von:lnForm.bis,bi2=lnForm.von<=lnForm.bis?lnForm.bis:lnForm.von;
+    // Tous les jours OÙ CE MA travaille sur cette Baustelle dans le Leistungszeitraum.
+    const tage=[];for(let dd2=0;dd2<7;dd2++){const day=dayDate(week.monday,dd2);const iso=day?isoDay(day):null;
+      if(!iso||iso<vo||iso>bi2)continue;
+      if(eins.some(x=>x.block===lnForm.block&&x.tag===dd2))tage.push(dd2);}
+    if(!tage.length)return toast(tt("Kein Einsatztag im Zeitraum"),"warn");
     try{const pf=await prepFile(f,1600);const fid=uid();await saveFile(fid,pf);
-      setLnState({...lnState,[lnTarget.key]:{st:"hochgeladen",fileId:fid,fname:pf.name,wer:name,ts:new Date().toISOString()}});
+      const meta={st:"hochgeladen",fileId:fid,fname:pf.name,wer:name,quelle:"mitarbeiter",
+        baustelle:lnForm.baustelle,anr:clean(lnForm.anr),von:vo,bis:bi2,tage,ts:new Date().toISOString()};
+      const nn={...lnState};tage.forEach(dd2=>{nn[lnKey(week.tag,lnForm.block,dd2)]=meta;});setLnState(nn);
       toast(tt("LN hochgeladen — Danke!"));}catch(err){toast(err.message,"err");}
-    setLnTarget(null);};
+    setLnForm(null);};
   const saveIst=(e,dd,von,bis)=>{if(!parseHM(von)||!parseHM(bis))return toast(tt("Zeiten im Format HH:MM"),"warn");
     const istN=netMinutes(von,bis);
     const st=Math.abs(istN-e.net)<=tol?"ok":"offen";
@@ -4403,7 +4411,7 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
                     :<span className="wchip amber">hochgeladen ✓</span>):<span className="fns">fehlt</span>}
                   {rec&&(rec.st==="hochgeladen"||rec.st==="digital")&&<button className="linkbtn" style={{color:C.red}} onClick={()=>{const nn={...lnState};if(rec.fileId)sSet("file:"+rec.fileId,null);delete nn[key];setLnState(nn);toast("LN entfernt");}}>{tt("entfernen")}</button>}
                   {(!rec||rec.st==="abgelehnt")&&<>
-                    <button className="linkbtn" onClick={()=>{setLnTarget({key});setTimeout(()=>lnFileRef.current&&lnFileRef.current.click(),0);}}>{tt("hochladen")}</button>
+                    <button className="linkbtn" onClick={()=>{const anr=(week.blocks[e.block]&&week.blocks[e.block].days[d]&&week.blocks[e.block].days[d].anr)||"";const iso=dd?isoDay(dd):isoDay(new Date());setLnForm({block:e.block,baustelle:e.baustelle,anr,von:iso,bis:iso});}}>{tt("hochladen")}</button>
                     <button className="linkbtn" onClick={()=>setLnState({...lnState,[key]:{st:"digital",wer:name,ts:new Date().toISOString()}})}>{tt("digital erfasst ✓")}</button></>}
                 </div>);})()}
               {dd&&dd<=new Date()&&e.wirk.zaehlt&&(()=>{const rec=ist[e.id];
@@ -4458,6 +4466,22 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
           toast(tt("Standort an die Einsatzleitung gesendet"));},()=>toast(tt("Standort nicht verfügbar"),"warn"));}}>📍 Meinen Standort senden</button>
     </div>
     <input ref={lnFileRef} type="file" accept="image/*,application/pdf" style={{display:"none"}} onChange={upLn}/>
+    {lnForm&&<div className="modal-bg" onClick={ev=>ev.target===ev.currentTarget&&setLnForm(null)}>
+      <div className="modal"><div className="modal-h"><span className="antrag-ic" style={{background:C.green}}>📄</span>
+        <b>{tt("Leistungsnachweis hochladen")}</b><button className="m-x" onClick={()=>setLnForm(null)}>×</button></div>
+        <label className="lbl">{tt("Baustelle")}</label>
+        <input className="inp" value={lnForm.baustelle||""} readOnly/>
+        <label className="lbl">{tt("A-Nummer")}</label>
+        <input className="inp" value={lnForm.anr||""} onChange={ev=>setLnForm({...lnForm,anr:ev.target.value})} placeholder={tt("A-Nr.")}/>
+        <div className="row2"><div><label className="lbl">{tt("Leistungszeitraum von")}</label>
+          <input type="date" className="inp" value={lnForm.von} onChange={ev=>setLnForm({...lnForm,von:ev.target.value})}/></div>
+          <div><label className="lbl">{tt("bis")}</label>
+          <input type="date" className="inp" value={lnForm.bis} onChange={ev=>setLnForm({...lnForm,bis:ev.target.value})}/></div></div>
+        <div className="hint" style={{marginTop:8}}>{tt("Der LN gilt für alle deine Einsatztage auf dieser Baustelle im Zeitraum. Nach Prüfung durch das LN-Management wird er automatisch am Chantier und im Baustellen-Postfach eingetragen.")}</div>
+        <div className="m-actions">
+          <button className="btn-ghost" onClick={()=>setLnForm(null)}>{tt("Abbrechen")}</button>
+          <button className="btn-prim" style={{width:"auto"}} onClick={()=>lnFileRef.current&&lnFileRef.current.click()}>📎 {tt("Datei wählen & hochladen")}</button></div>
+      </div></div>}
     {prob&&<div className="modal-bg" onClick={e=>e.target===e.currentTarget&&setProb(null)}>
       <div className="modal"><div className="modal-h"><span className="antrag-ic" style={{background:C.red}}>⚠</span>
         <b>Problem melden — {prob.baustelle} · {tt(DAYS[prob.tag])}{prob.date?" "+dateLabel(prob.date):""}</b>
