@@ -575,11 +575,48 @@ function DefizitTab({ ctx }) {
   const [sel, setSel] = useState(start);
   const row = zeilen.find((r) => r.baustelle === sel) || zeilen[0] || null;
   const an = useMemo(() => (row ? defizitAnalyse(row, zeilen) : null), [row, zeilen]);
+  // Vue d'ensemble : toutes les Baustellen déficitaires classées (pire d'abord)
+  // + totaux, pour que le Statistiker voie « l'ensemble des chiffres » (Wortlaut §20).
+  const defizite = useMemo(() => zeilen.filter((r) => r.defizit).sort((a, b) => a.gewinn - b.gewinn), [zeilen]);
+  const totalFehl = defizite.reduce((s, r) => s + (-r.gewinn), 0);
+  const summe = res.summe;
 
   if (!zeilen.length) return <div className="kf-lt stk"><section className="sec"><div className="sec-b"><div className="hint">{tt("Keine Baustellen mit Aktivität in diesem Zeitraum.")}</div></div></section></div>;
 
   return (
     <div className="kf-lt stk">
+      <section className="sec">
+        <div className="sec-h"><span className="sec-n">🚨</span>
+          <span className="sec-t">{tt("DEFIZIT — GESAMTÜBERSICHT")}</span></div>
+        <div className="sec-b">
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 10 }}>
+            <span className={"kf-chip " + (summe.gewinn < 0 ? "rot" : "gruen")} style={{ fontSize: 13 }}>
+              {tt("Netto-Ergebnis")}: <b>{eur(summe.gewinn)}</b></span>
+            <span className="kf-chip rot" style={{ fontSize: 13 }}>{tt("Gesamt-Fehlbetrag")}: <b>{eur(-totalFehl)}</b></span>
+            <span className="kf-chip orange">{tt("defizitär")}: <b>{defizite.length}</b></span>
+            <span className="kf-chip gruen">{tt("profitabel")}: <b>{summe.anzahlBaustellen - defizite.length}</b></span>
+            {summe.marge != null && <span className="kf-chip grau">{tt("Ø Marge")}: <b>{summe.marge} %</b></span>}
+          </div>
+          {defizite.length > 0 ? <>
+            <div className="sec-sub">🔻 {tt("Verlust-Baustellen (größter zuerst) — zum Analysieren klicken")}</div>
+            <div className="kf-liste">
+              {defizite.map((r) => { const a2 = defizitAnalyse(r, zeilen); const top = a2.posten[0];
+                return (
+                  <button key={r.baustelle} className={"kf-item rot" + (r.baustelle === sel ? " on" : "")}
+                    onClick={() => setSel(r.baustelle)} style={{ textAlign: "left", width: "100%", cursor: "pointer" }}>
+                    <div className="kf-item-h"><b className="kf-item-t">▼ {r.baustelle}</b>
+                      {r.kunde && <span className="kf-chip grau">{r.kunde}</span>}
+                      <span className="grow" /><span className="kf-chip rot">{eur(r.gewinn)}</span></div>
+                    <div className="kf-item-g">{tt("Größter Kostenposten")}: {tt((top && top.label) || "—")} {eur((top && top.wert) || 0)}
+                      {" · "}{tt("Marge")} {r.marge != null ? r.marge + " %" : "—"}
+                      {a2.massnahmen[0] ? " · 💡 " + a2.massnahmen[0].text : ""}</div>
+                  </button>);
+              })}
+            </div>
+          </> : <div className="hint">✅ {tt("Keine defizitäre Baustelle in diesem Zeitraum.")}</div>}
+        </div>
+      </section>
+
       <section className="sec">
         <div className="sec-h"><span className="sec-n">🔎</span>
           <span className="sec-t">{tt("DEFIZIT-ANALYSE")}</span>
