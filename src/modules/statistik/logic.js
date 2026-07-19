@@ -386,6 +386,8 @@ export function rentabilitaetJeBaustelle({
     pauschal: {
       carburant: eur2(carburantPauschalCt),
       kosten: eur2(kostenPauschalCt),
+      proKopfTag: eur2(pauschalTageCt),
+      umsatzanteil: eur2(pauschalUmsatzCt),
       gesamt: eur2(pauschalGesamtCt),
       verteilt: eur2(verteiltCt),
       items: pauschalItems,

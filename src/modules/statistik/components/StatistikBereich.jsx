@@ -307,7 +307,8 @@ function RentabilitaetTab({ ctx, goto }) {
     ? `${tt("Pauschal-Umlage")}: ${exEuro(res.pauschal.gesamt)} ${tt("auf")} ${res.pauschal.anzahlBaustellen} `
       + `${tt("Baustellen verteilt")} — ${tt("davon Besondere Fahrten (Kraftstoff)")} ${exEuro(res.pauschal.carburant)}`
       + `${res.pauschal.kosten > 0 ? ` + ${tt("globale Kosten")} ${exEuro(res.pauschal.kosten)}` : ""} `
-      + `(${tt("Schlüssel: pro Kopf & Tag")})`
+      + `(${tt("Schlüssel: pro Kopf & Tag")}`
+      + `${res.pauschal.umsatzanteil > 0 ? ` + ${exEuro(res.pauschal.umsatzanteil)} ${tt("nach Umsatzanteil")}` : ""})`
     : null;
 
   const pdf = async () => {
