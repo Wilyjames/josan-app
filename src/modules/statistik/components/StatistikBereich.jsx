@@ -469,7 +469,7 @@ function sortLabel(f) {
 //  3) KOSTENMODELL — Kosten propres (flexible) + remontées (lecture)
 // ============================================================
 function KostenTab({ st, data, toast }) {
-  const leer = { kategorie: "frei", kategorieFrei: "", bezeichnung: "", betrag: "", datum: isoDay(new Date()), baustelle: "", verteilungsregel: "direkt", rhythmus: "einmalig", guelltigBis: "", satzModus: "betrag", satz: "", einheit: "einsatztag" };
+  const leer = { kategorie: "frei", kategorieFrei: "", bezeichnung: "", betrag: "", datum: isoDay(new Date()), baustelle: "", verteilungsregel: "direkt", rhythmus: "einmalig", guelltigBis: "", satzModus: "betrag", satz: "", einheit: "einsatztag", aufteilung: [], von: "", bis: "" };
   const [form, setForm] = useState(leer);
   const namen = useMemo(() => baustellenNamen(data), [data]);
 
@@ -541,8 +541,33 @@ function KostenTab({ st, data, toast }) {
                 {form.satzModus !== "satz" && <option value="direkt">{verteilungLabel("direkt")}</option>}
                 <option value="pro_kopf_tag">{verteilungLabel("pro_kopf_tag")}</option>
                 <option value="umsatzanteil">{tt("nach Umsatzanteil")}</option>
+                {form.satzModus !== "satz" && <option value="aufteilen">{tt("Auf mehrere Baustellen aufteilen")}</option>}
               </select>
             </label>
+            {form.verteilungsregel === "aufteilen" && (
+              <div style={{ gridColumn: "1 / -1", display: "flex", flexDirection: "column", gap: 6 }}>
+                <label className="lbl" style={{ margin: 0 }}>{tt("Aufteilung (Baustelle · % — Summe = 100)")}</label>
+                {(form.aufteilung || []).map((a, i) => (
+                  <div key={i} style={{ display: "flex", gap: 6 }}>
+                    <select className="inp" value={a.baustelle} style={{ flex: 1 }}
+                      onChange={(e) => setForm({ ...form, aufteilung: form.aufteilung.map((x, j) => j === i ? { ...x, baustelle: e.target.value } : x) })}>
+                      <option value="">{tt("— Baustelle —")}</option>
+                      {namen.map((n) => <option key={n} value={n}>{n}</option>)}
+                    </select>
+                    <input className="inp" type="number" inputMode="numeric" value={a.prozent} placeholder="%" style={{ width: 80 }}
+                      onChange={(e) => setForm({ ...form, aufteilung: form.aufteilung.map((x, j) => j === i ? { ...x, prozent: e.target.value } : x) })} />
+                    <button className="btn ghost sm" onClick={() => setForm({ ...form, aufteilung: form.aufteilung.filter((_, j) => j !== i) })}>✕</button>
+                  </div>
+                ))}
+                <button className="btn ghost sm" onClick={() => setForm({ ...form, aufteilung: [...(form.aufteilung || []), { baustelle: "", prozent: "" }] })}>+ {tt("Baustelle")}</button>
+              </div>
+            )}
+            {(form.verteilungsregel === "pro_kopf_tag" || form.verteilungsregel === "umsatzanteil") && <>
+              <label>{tt("Leistungszeitraum von (optional)")}
+                <input className="inp" type="date" value={form.von} onChange={(e) => setForm({ ...form, von: e.target.value })} /></label>
+              <label>{tt("bis")}
+                <input className="inp" type="date" value={form.bis} onChange={(e) => setForm({ ...form, bis: e.target.value })} /></label>
+            </>}
             <label>{tt("Rhythmus")}
               <select className="inp" value={form.rhythmus} onChange={(e) => setForm({ ...form, rhythmus: e.target.value })}>
                 {RHYTHMUS.map((r) => <option key={r} value={r}>{tt(rhythmusLabel(r))}</option>)}

@@ -90,10 +90,17 @@ const kv = {
       // besoin de le re-saisir chaque période. rhythmus + fin de validité optionnelle.
       rhythmus: k.rhythmus || "einmalig",
       guelltigBis: k.guelltigBis || null,
+      // Leistungszeitraum du coût (Wortlaut 19.07) : si renseigné, un coût général
+      // est partagé UNIQUEMENT sur les Baustellen actives dans [von, bis].
+      von: k.von || null, bis: k.bis || null,
       // Taux (Wortlaut 19.07) : montant fixe OU taux × base (€/Einsatztag, €/Einsatz).
       satzModus: k.satzModus === "satz" ? "satz" : "betrag",
       satz: k.satzModus === "satz" ? (+k.satz || 0) : null,
       einheit: k.satzModus === "satz" ? (k.einheit || "einsatztag") : null,
+      // Répartition multi-Baustellen (Wortlaut 19.07) : [{ baustelle, prozent }].
+      aufteilung: k.verteilungsregel === "aufteilen" && Array.isArray(k.aufteilung)
+        ? k.aufteilung.filter((a) => a && clean(a.baustelle)).map((a) => ({ baustelle: clean(a.baustelle), prozent: +a.prozent || 0 }))
+        : null,
       erstelltRolle: "statistiker",
       eigen: true,
     };

@@ -225,8 +225,12 @@ export function positionBetragCt(kp, satzBasis = {}) {
   return ct(kp && kp.betrag);
 }
 
+const leereZeile = (key) => ({ baustelle: key, kunde: "", anr: "",
+  lohnCt: 0, kraftstoffCt: 0, materialCt: 0, sonstigeCt: 0, pauschalCt: 0,
+  erloesCt: 0, anzahl: 0, tage: 0, _tage: new Set() });
+
 export function verteileKostenPositionen({ bs, kostenPositionen = [], decisions = {},
-  periode = "jahr", ankerIso = new Date(), satzBasis = {} } = {}) {
+  periode = "jahr", ankerIso = new Date(), satzBasis = {}, einsaetze = [] } = {}) {
   let pauschalTageCt = 0;   // Umlage pro_kopf_tag
   let pauschalUmsatzCt = 0; // Umlage umsatzanteil
   const pauschalItems = [];
@@ -234,8 +238,49 @@ export function verteileKostenPositionen({ bs, kostenPositionen = [], decisions 
     if (kp.datum && !inPeriode(kp.datum, periode, ankerIso)) continue;
     const eff = effektiveZuordnung(kp, decisions[kp.id]);
     const betragCt = positionBetragCt(kp, satzBasis);
+    // Répartition d'un coût sur PLUSIEURS Baustellen (Wortlaut 19.07, sehr wichtig) :
+    // kp.aufteilung = [{ baustelle, prozent }] → le betrag est ventilé par % (direct).
+    if (kp.verteilungsregel === "aufteilen" && Array.isArray(kp.aufteilung) && kp.aufteilung.some((a) => clean(a && a.baustelle))) {
+      const teile = kp.aufteilung.filter((a) => clean(a && a.baustelle));
+      const totalPz = teile.reduce((s, a) => s + (+a.prozent || 0), 0) || 100;
+      let rest = betragCt;
+      teile.forEach((a, i) => {
+        const key = clean(a.baustelle) || "—";
+        if (!bs.has(key)) bs.set(key, { baustelle: key, kunde: "", anr: "", lohnCt: 0, kraftstoffCt: 0, materialCt: 0, sonstigeCt: 0, pauschalCt: 0, erloesCt: 0, anzahl: 0, tage: 0, _tage: new Set() });
+        const teilCt = i === teile.length - 1 ? rest : Math.round(betragCt * (+a.prozent || 0) / totalPz);
+        rest -= teilCt;
+        if (kp.kategorie === "material") bs.get(key).materialCt += teilCt; else bs.get(key).sonstigeCt += teilCt;
+      });
+      continue;
+    }
     if (eff.pauschal || !eff.baustelle) {
-      // Clé de répartition : umsatzanteil si demandé, sinon pro_kopf_tag.
+      // Leistungszeitraum (von/bis) sur un coût GÉNÉRAL : partager UNIQUEMENT sur
+      // les Baustellen actives (zählend) dans cette période, pro_kopf_tag
+      // (Wortlaut 19.07). Les coûts directs d'un chantier ne passent jamais ici.
+      if (clean(kp.von) && clean(kp.bis)) {
+        const von = new Date(kp.von + "T00:00:00"), bis = new Date(kp.bis + "T23:59:59");
+        const tageBy = {};
+        for (const e of einsaetze || []) {
+          if (!e || !(e.wirk && e.wirk.zaehlt)) continue;
+          const d = e.date ? new Date(e.date) : null;
+          if (!d || d < von || d > bis) continue;
+          const k = clean(e.baustelle) || "—"; tageBy[k] = (tageBy[k] || 0) + 1;
+        }
+        const keys = Object.keys(tageBy);
+        const totalT = keys.reduce((s, k) => s + tageBy[k], 0);
+        if (keys.length && totalT > 0) {
+          let rest = betragCt;
+          keys.forEach((k, i) => {
+            if (!bs.has(k)) bs.set(k, leereZeile(k));
+            const teilCt = i === keys.length - 1 ? rest : Math.round(betragCt * tageBy[k] / totalT);
+            rest -= teilCt;
+            if (kp.kategorie === "material") bs.get(k).materialCt += teilCt; else bs.get(k).sonstigeCt += teilCt;
+          });
+          pauschalItems.push({ id: kp.id, betrag: eur2(betragCt), label: kostenPositionLabel(kp), schluessel: "leistungszeitraum" });
+          continue;
+        }
+      }
+      // Clé de répartition : umsatzanteil si demandé, sinon pro_kopf_tag (global).
       const umsatz = kp.verteilungsregel === "umsatzanteil";
       if (umsatz) pauschalUmsatzCt += betragCt; else pauschalTageCt += betragCt;
       pauschalItems.push({ id: kp.id, betrag: eur2(betragCt), label: kostenPositionLabel(kp), schluessel: umsatz ? "umsatzanteil" : "pro_kopf_tag" });
@@ -316,7 +361,7 @@ export function rentabilitaetJeBaustelle({
   // Kosten-Positionen directes → sonstige ; pauschal → 2 pools (pro_kopf_tag / umsatzanteil).
   const { pauschalTageCt, pauschalUmsatzCt, pauschalItems } =
     verteileKostenPositionen({ bs, kostenPositionen, decisions, periode, ankerIso,
-      satzBasis: { einsatztag: basisTage, einsatz: basisEinsatz } });
+      satzBasis: { einsatztag: basisTage, einsatz: basisEinsatz }, einsaetze });
 
   const carburantPauschalCt = ct(besondereKosten);
   const kostenPauschalCt = pauschalTageCt + pauschalUmsatzCt;
