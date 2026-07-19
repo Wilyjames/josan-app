@@ -22,6 +22,7 @@
 //  relève de la VERWALTUNG, pas d'ici. Material = matériel de chantier + Lager.
 // ============================================================
 import { revDate, dayDate, isoDay } from "../../lib/dates.js";
+import { clean } from "../../lib/format.js";
 import { MAT_STATUS } from "../../lib/woche.js";
 import { statusWirkung } from "../../lib/lohn.js";
 import { periodenKey, periodenLabel } from "../kraftstoff/logic.js";
@@ -221,6 +222,114 @@ export function inventarArtikelFehler(a) {
   if (x.mindest != null && String(x.mindest) !== "" && !(+x.mindest >= 0)) return "Mindestbestand darf nicht negativ sein";
   if (x.preis != null && String(x.preis) !== "" && !(+x.preis >= 0)) return "Preis darf nicht negativ sein";
   return null;
+}
+
+// ============================================================
+//  Suivi QR du matériel (Lager ↔ Baustelle) — Wortlaut 19.07.
+//  Chaque article du Bestand porte un QR (deep-link ?mat=<id>, scanné par
+//  l'appareil photo natif iPhone/Android). On enregistre des BEWEGUNGEN
+//  (ausgabe = sortie vers un chantier / rueckgabe = retour au Lager) → état
+//  dérivé : combien au Lager, combien sur quelle Baustelle, depuis quand ;
+//  et on signale ce qui n'est pas revenu (surtout si le chantier est fini).
+// ============================================================
+export const MAT_BEWEGUNG_TYP = ["ausgabe", "rueckgabe"];
+
+/** Code court lisible (étiquette + saisie manuelle si pas de scan). */
+export function matArtikelCode(artikel) {
+  const id = String((artikel && artikel.id) || "").replace(/[^a-zA-Z0-9]/g, "");
+  return "M-" + (id.slice(-6).toUpperCase() || "000000");
+}
+
+/** Résout un texte scanné/saisi (deep-link ?mat=…, id complet ou code court)
+ *  vers l'id d'un article de l'inventaire. null si introuvable. */
+export function scanArtikelId(text, inventar = []) {
+  let t = String(text == null ? "" : text).trim();
+  const m = t.match(/[?&]mat=([^&\s]+)/i);
+  if (m) t = decodeURIComponent(m[1]);
+  if (!t) return null;
+  const list = inventar || [];
+  let hit = list.find((a) => a && a.id === t);
+  if (hit) return hit.id;
+  const up = t.toUpperCase();
+  hit = list.find((a) => a && matArtikelCode(a) === up);
+  if (hit) return hit.id;
+  const suf = t.replace(/[^a-zA-Z0-9]/g, "").toLowerCase();
+  if (suf.length >= 4) { hit = list.find((a) => a && String(a.id).toLowerCase().endsWith(suf)); if (hit) return hit.id; }
+  return null;
+}
+
+/** État courant d'un article d'après ses bewegungen : combien au Lager, dehors,
+ *  et la répartition par Baustelle (jamais négatif par chantier). */
+export function artikelStand(artikel, bewegungen = []) {
+  const id = artikel && artikel.id;
+  const bestand = mengeZahl(artikel && artikel.bestand) || 0;
+  const je = {};
+  for (const b of bewegungen || []) {
+    if (!b || b.artikelId !== id) continue;
+    const k = clean(b.baustelle) || "—";
+    je[k] = (je[k] || 0) + (b.typ === "rueckgabe" ? -1 : 1) * (mengeZahl(b.menge) || 0);
+  }
+  const jeBaustelle = {}; let draussen = 0;
+  for (const [k, v] of Object.entries(je)) {
+    const out = Math.round(Math.max(0, v) * 100) / 100;
+    if (out > 0) { jeBaustelle[k] = out; draussen += out; }
+  }
+  draussen = Math.round(draussen * 100) / 100;
+  return { bestand, draussen, imLager: Math.round(Math.max(0, bestand - draussen) * 100) / 100, jeBaustelle };
+}
+
+/** Dernier jour planifié d'une Baustelle dans le plan (pour repérer un matériel
+ *  non rendu alors que le chantier est terminé). Date ou null. */
+export function baustelleEnde(weeks, baustelleName) {
+  const ziel = normName(baustelleName);
+  if (!ziel || ziel === "—") return null;
+  let ende = null;
+  for (const w of weeks || []) {
+    const monday = w && w.monday ? revDate(w.monday) : null;
+    if (!monday || isNaN(monday)) continue;
+    for (const b of w.blocks || []) {
+      const titel = (b.titles || []).find(Boolean) || "";
+      if (normName(titel) !== ziel) continue;
+      for (let d = 0; d < 7; d++) {
+        const D = (b.days || [])[d];
+        if (!D || !(D.uhrzeit || D.kunde || D.anr)) continue;
+        const dd = dayDate(monday, d);
+        if (dd && (!ende || dd > ende)) ende = dd;
+      }
+    }
+  }
+  return ende;
+}
+
+/** Rückgaben offen : chaque (article × Baustelle) encore dehors, depuis quand,
+ *  et si le chantier est déjà terminé (→ à récupérer d'urgence). Tri : urgents
+ *  d'abord, puis les plus anciens. */
+export function offeneRueckgaben(inventar = [], bewegungen = [], weeks = [], now = new Date()) {
+  const out = [];
+  for (const a of inventar || []) {
+    const st = artikelStand(a, bewegungen);
+    for (const [baustelle, menge] of Object.entries(st.jeBaustelle)) {
+      const ausg = (bewegungen || [])
+        .filter((b) => b.artikelId === a.id && b.typ !== "rueckgabe" && (clean(b.baustelle) || "—") === baustelle && b.ts)
+        .map((b) => b.ts).sort();
+      const ende = baustelleEnde(weeks, baustelle);
+      out.push({ artikelId: a.id, name: a.name, code: matArtikelCode(a),
+        baustelle, menge, seit: ausg[0] || null, ende: ende ? ende.toISOString() : null,
+        ueberfaellig: !!(ende && ende < now) });
+    }
+  }
+  return out.sort((x, y) => (y.ueberfaellig - x.ueberfaellig) || String(x.seit || "").localeCompare(String(y.seit || "")));
+}
+
+/** Bilan global du suivi (KPIs). */
+export function verfolgungKennzahlen(inventar = [], bewegungen = [], weeks = [], now = new Date()) {
+  const offen = offeneRueckgaben(inventar, bewegungen, weeks, now);
+  return {
+    artikelDraussen: new Set(offen.map((o) => o.artikelId)).size,
+    baustellenMitMaterial: new Set(offen.map((o) => o.baustelle)).size,
+    mengeDraussen: Math.round(offen.reduce((s, o) => s + (o.menge || 0), 0) * 100) / 100,
+    ueberfaellig: offen.filter((o) => o.ueberfaellig).length,
+  };
 }
 
 // ---------- Material sur jours stornierten/ausgefallenen ----------

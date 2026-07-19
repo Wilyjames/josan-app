@@ -9,6 +9,7 @@ import {
   rueckgabeRadar, radarWert, nachbestellRadar, stornoMaterial, materialKachel,
   normName, mengeDraussen, lagerInventar, inventarRadar, inventarKennzahlen,
   inventarArtikelFehler,
+  matArtikelCode, scanArtikelId, artikelStand, baustelleEnde, offeneRueckgaben, verfolgungKennzahlen,
 } from "../logic.js";
 
 // Deux semaines : matériel sorti « auf Baustelle » il y a longtemps (radar)
@@ -213,5 +214,64 @@ describe("inventarArtikelFehler", () => {
     expect(inventarArtikelFehler({ name: "X", mindest: -2 })).toMatch(/Mindest/);
     expect(inventarArtikelFehler({ name: "X", preis: -3 })).toMatch(/Preis/);
     expect(inventarArtikelFehler({ name: "ATWS", bestand: 4, mindest: 3, preis: 3200 })).toBeNull();
+  });
+});
+
+// ============================================================
+//  Suivi QR (Lager ↔ Baustelle) — Wortlaut 19.07
+// ============================================================
+describe("Suivi QR du matériel", () => {
+  const artikel = { id: "mat-abc123def456", name: "ATWS-Set", bestand: 10, kategorie: "atws" };
+  const bew = [
+    { id: "b1", artikelId: "mat-abc123def456", typ: "ausgabe", baustelle: "Bf Nord", menge: 4, ts: "2026-07-10T08:00:00" },
+    { id: "b2", artikelId: "mat-abc123def456", typ: "ausgabe", baustelle: "Bf Süd", menge: 3, ts: "2026-07-12T08:00:00" },
+    { id: "b3", artikelId: "mat-abc123def456", typ: "rueckgabe", baustelle: "Bf Nord", menge: 4, ts: "2026-07-14T08:00:00" },
+  ];
+
+  it("matArtikelCode = M- + 6 derniers alphanum en maj", () => {
+    expect(matArtikelCode(artikel)).toBe("M-DEF456");
+  });
+
+  it("scanArtikelId résout deep-link, id complet, code court et suffixe", () => {
+    const inv = [artikel];
+    expect(scanArtikelId("https://josan-cockpit.de/?mat=mat-abc123def456", inv)).toBe("mat-abc123def456");
+    expect(scanArtikelId("mat-abc123def456", inv)).toBe("mat-abc123def456");
+    expect(scanArtikelId("m-def456", inv)).toBe("mat-abc123def456"); // insensible à la casse
+    expect(scanArtikelId("inexistant", inv)).toBe(null);
+  });
+
+  it("artikelStand : sortie 4+3, retour 4 → Süd reste dehors, im Lager = 7", () => {
+    const st = artikelStand(artikel, bew);
+    expect(st.jeBaustelle).toEqual({ "Bf Süd": 3 });
+    expect(st.draussen).toBe(3);
+    expect(st.imLager).toBe(7);
+    expect(st.bestand).toBe(10);
+  });
+
+  it("baustelleEnde = dernier jour planifié de la Baustelle", () => {
+    const wk = [{ tag: "x", monday: "2026-07-13",
+      blocks: [{ titles: ["Bf Süd", "Bf Süd", "", "", "", "", ""],
+        days: [{ uhrzeit: "07-15" }, { uhrzeit: "07-15" }, {}, {}, {}, {}, {}] }] }];
+    const ende = baustelleEnde(wk, "Bf Süd");
+    expect(ende).toBeTruthy();
+    expect(ende.getDate()).toBe(14); // mardi 14.07
+  });
+
+  it("offeneRueckgaben : liste ce qui est dehors + überfällig si chantier fini", () => {
+    const wk = [{ tag: "x", monday: "2026-07-06",
+      blocks: [{ titles: ["Bf Süd", "", "", "", "", "", ""], days: [{ uhrzeit: "07-15" }, {}, {}, {}, {}, {}, {}] }] }];
+    const offen = offeneRueckgaben([artikel], bew, wk, new Date("2026-07-20T00:00:00"));
+    expect(offen).toHaveLength(1);
+    expect(offen[0].baustelle).toBe("Bf Süd");
+    expect(offen[0].menge).toBe(3);
+    expect(offen[0].ueberfaellig).toBe(true); // Einsatz au 06.07 < 20.07
+    expect(offen[0].seit).toBe("2026-07-12T08:00:00");
+  });
+
+  it("verfolgungKennzahlen agrège le suivi", () => {
+    const kz = verfolgungKennzahlen([artikel], bew, []);
+    expect(kz.artikelDraussen).toBe(1);
+    expect(kz.baustellenMitMaterial).toBe(1);
+    expect(kz.mengeDraussen).toBe(3);
   });
 });

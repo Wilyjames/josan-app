@@ -1,0 +1,96 @@
+// ============================================================
+//  MaterialScan — résout un QR/Code vers un article, multi-plateforme.
+//    · iPhone ET Android : l'appareil photo NATIF scanne le QR (il encode une
+//      URL ?mat=<id>) → ouvre l'app sur l'article. Rappel affiché ici.
+//    · Bonus Android/Chrome : scanner intégré via l'API BarcodeDetector.
+//    · Partout : saisie MANUELLE du code court (M-XXXXXX) — fallback iPhone.
+// ============================================================
+import { useEffect, useRef, useState } from "react";
+import { tt } from "../../../i18n.js";
+import { scanArtikelId } from "../logic.js";
+
+export default function MaterialScan({ inventar = [], onErkannt, onClose, toast }) {
+  const [code, setCode] = useState("");
+  const [kamera, setKamera] = useState(false);
+  const videoRef = useRef(null);
+  const streamRef = useRef(null);
+  const hatDetector = typeof window !== "undefined" && "BarcodeDetector" in window
+    && typeof navigator !== "undefined" && navigator.mediaDevices;
+
+  const stopKamera = () => {
+    const s = streamRef.current;
+    if (s) { s.getTracks().forEach((t) => t.stop()); streamRef.current = null; }
+  };
+
+  const treffer = (text) => {
+    const id = scanArtikelId(text, inventar);
+    if (!id) { toast && toast(tt("Kein Artikel zu diesem Code gefunden"), "err"); return false; }
+    stopKamera(); setKamera(false); onErkannt(id); return true;
+  };
+
+  useEffect(() => {
+    if (!kamera || !hatDetector) return;
+    let stop = false, timer = null;
+    const detector = new window.BarcodeDetector({ formats: ["qr_code"] });
+    (async () => {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+        streamRef.current = stream;
+        if (videoRef.current) { videoRef.current.srcObject = stream; await videoRef.current.play(); }
+        const tick = async () => {
+          if (stop) return;
+          try {
+            const codes = await detector.detect(videoRef.current);
+            if (codes && codes.length && treffer(codes[0].rawValue)) return;
+          } catch { /* frame illisible */ }
+          timer = setTimeout(tick, 350);
+        };
+        tick();
+      } catch {
+        toast && toast(tt("Kamera nicht verfügbar — bitte Code manuell eingeben"), "warn");
+        setKamera(false);
+      }
+    })();
+    return () => { stop = true; if (timer) clearTimeout(timer); stopKamera(); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [kamera]);
+
+  useEffect(() => () => stopKamera(), []);
+
+  const manuell = () => { if (treffer(code)) setCode(""); };
+
+  return (
+    <div className="modal-bg" onClick={() => { stopKamera(); onClose(); }}>
+      <div className="modal-card" style={{ maxWidth: 420 }} onClick={(e) => e.stopPropagation()}>
+        <div className="modal-h"><b>📷 {tt("Material scannen")}</b>
+          <button className="linkbtn" onClick={() => { stopKamera(); onClose(); }}>✕</button></div>
+        <div className="modal-b">
+          <div className="hint">
+            {tt("Am einfachsten: mit der normalen Kamera-App (iPhone & Android) den QR scannen — sie öffnet die App direkt beim Artikel.")}
+          </div>
+
+          {hatDetector && (
+            <div style={{ marginTop: 10 }}>
+              {!kamera
+                ? <button className="btn-prim" onClick={() => setKamera(true)}>📸 {tt("Kamera-Scanner öffnen")}</button>
+                : <div style={{ position: "relative" }}>
+                    <video ref={videoRef} playsInline muted style={{ width: "100%", borderRadius: 10, background: "#000" }} />
+                    <button className="btn-ghost sm" style={{ marginTop: 6 }} onClick={() => { stopKamera(); setKamera(false); }}>{tt("Kamera stoppen")}</button>
+                  </div>}
+            </div>
+          )}
+
+          <div className="fp-form" style={{ marginTop: 12 }}>
+            <label className="lbl">{tt("Oder Code manuell eingeben (steht unter dem QR, z. B. M-AB12CD)")}
+              <input className="inp" value={code} autoFocus
+                placeholder="M-XXXXXX" onChange={(e) => setCode(e.target.value)}
+                onKeyDown={(e) => { if (e.key === "Enter") manuell(); }} /></label>
+            <div className="kf-lt-akt" style={{ gridColumn: "1 / -1" }}>
+              <button className="btn-prim" disabled={!code.trim()} onClick={manuell}>{tt("Öffnen")}</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

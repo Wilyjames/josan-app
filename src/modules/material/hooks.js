@@ -10,7 +10,7 @@ import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
 import { materialRepository } from "./repository.js";
 
-const LEER = { inventar: [] };
+const LEER = { inventar: [], bewegungen: [] };
 
 export function useMaterial() {
   const q = useQuery({
@@ -29,10 +29,13 @@ export function useMaterial() {
     return {
       laedt: q.isLoading,
       inventar: daten.inventar || [],
+      bewegungen: daten.bewegungen || [],
       refresh,
       inventarSpeichern: aktion((a) => materialRepository.inventarSpeichern(a)),
       inventarFeld: aktion((id, feld, wert) => materialRepository.inventarFeld(id, feld, wert)),
       inventarLoeschen: aktion((id) => materialRepository.inventarLoeschen(id)),
+      bewegungBuchen: aktion((a) => materialRepository.bewegungBuchen(a)),
+      bewegungLoeschen: aktion((id) => materialRepository.bewegungLoeschen(id)),
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [q.data, q.isLoading]);

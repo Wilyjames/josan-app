@@ -41,7 +41,7 @@ import { StellungnahmeBereich, StellungnahmeBanner, seedeDemoNotation } from "..
 import { DiagnoseView, installFehlerCapture, seedeDemoDiagnose, ladeDiagnose } from "../modules/diagnose/index.js";
 import { SonstigeAntraegeBereich, MaSonstigeAntraege, seedeDemoSonstigeAntraege } from "../modules/antraege/index.js";
 import { SchwarzesBrett, MaAnschlaege, seedeDemoAnschlaege, anschlaegeRepository } from "../modules/anschlaege/index.js";
-import { materialVerlauf, verlaufFiltern, materialBestand, rueckgabeRadar, stornoMaterial, periodenLabel as matPeriodenLabel, periodenKey as matPeriodenKey, useMaterial, seedeDemoMaterial, lagerInventar, inventarRadar, inventarKennzahlen, MAT_KATEGORIEN, matKategorieLabel } from "../modules/material/index.js";
+import { materialVerlauf, verlaufFiltern, materialBestand, rueckgabeRadar, stornoMaterial, periodenLabel as matPeriodenLabel, periodenKey as matPeriodenKey, useMaterial, seedeDemoMaterial, lagerInventar, inventarRadar, inventarKennzahlen, MAT_KATEGORIEN, matKategorieLabel, MaterialVerfolgung } from "../modules/material/index.js";
 import { parseWorkbook, exportWorkbook, parseRegister, exportBaukastenExcel } from "../lib/excel.js";
 import { AUSGABE_TYPEN, FIN_DEF, normFin, KM_EINHEIT, KM_KAT, isRegStorno, buildGeld, calcFuelWeek, kostenmodellRechnen } from "../lib/geld.js";
 
@@ -969,6 +969,14 @@ function Dispo(props){
   const[view,setView]=useState(allow[0]||"cockpit");
   const[menuOpen,setMenuOpen]=useState(false);
   const[planZiel,setPlanZiel]=useState(null); // deep-link cloche → ouvrir un Kasten « en grand » (Wortlaut 18.07)
+  // Deep-link QR matériel : ?mat=<id> (scanné par l'appareil photo natif) →
+  // ouvre l'écran Material > Verfolgung sur cet article. On nettoie l'URL.
+  const[matDeepId,setMatDeepId]=useState(()=>{try{return new URLSearchParams(window.location.search).get("mat")||null;}catch{return null;}});
+  useEffect(()=>{if(!matDeepId)return;
+    if(allow.includes("material"))setView("material");
+    try{const u=new URL(window.location.href);u.searchParams.delete("mat");window.history.replaceState({},"",u.pathname+u.search+u.hash);}catch{/* noop */}
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  },[]);
   const[openGrp,setOpenGrp]=useState(()=>{const v=allow[0]||"cockpit";return (NAVG.find(g=>g[1].some(it=>it[0]===v))||NAVG[0]||["",[]])[0];});
   // P5 : au changement de rôle (démo DemoRolePicker), la vue courante peut ne
   // plus être autorisée — on la ramène sur la 1re vue du rôle (pas de contenu
@@ -1071,7 +1079,8 @@ function Dispo(props){
         {view==="quartal"&&<QuartalView data={data} openWeek={(i)=>{setWi(i);go("plan");}}/>}
         {view==="bilanz"&&(week?<Bilanz week={week} sd={data.stammdaten} drole={drole}/>:<Empty>Keine Woche vorhanden.</Empty>)}
         {view==="fuel"&&<KraftstoffFuelView {...props} week={week} drole={drole}/>}
-        {view==="material"&&<MaterialView {...props} week={week}/>}
+        {view==="material"&&<MaterialView {...props} week={week} drole={drole}
+          matDeepId={matDeepId} onMatDeepConsumed={()=>setMatDeepId(null)}/>}
         {view==="wa"&&(week?<WhatsAppExport {...props} week={week} drole={drole}/>:<Empty>Keine Woche vorhanden.</Empty>)}
         {view==="unbest"&&(week?<UnbestaetigtBoard {...props} week={week} drole={drole}/>:<Empty>Keine Woche vorhanden.</Empty>)}
         {view==="msgs"&&<MsgsView {...props} topics={topics}/>}
@@ -2851,8 +2860,11 @@ function MatTeamMsg({week,bi,title,data,msgs,setMsgs,toast}){
     <button className="btn-prim sendbtn" onClick={send}>{I.send}</button>
   </div>);
 }
-function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast}){
-  const[seg,setSeg]=useState("woche");
+function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoProfiles,drole,matDeepId,onMatDeepConsumed}){
+  const[seg,setSeg]=useState(matDeepId?"verfolgung":"woche");
+  // Deep-link ?mat=<id> : bascule sur l'onglet Verfolgung dès l'arrivée.
+  useEffect(()=>{if(matDeepId)setSeg("verfolgung");},[matDeepId]);
+  const werName=(account&&dispoProfiles)?dispoName(account.email,dispoProfiles,null):(DROLE_LABEL[drole]||"Lager");
   const[q,setQ]=useState("");
   const[stF,setStF]=useState("");
   // P5 : Verlauf filtrable Tag/Woche/Monat/Jahr (Wortlaut : « le Verlauf par
@@ -2890,7 +2902,8 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast}){
       <div className="seg2">
         <button className={seg==="woche"?"on":""} onClick={()=>setSeg("woche")}>{tt("Woche (bearbeiten)")}</button>
         <button className={seg==="verlauf"?"on":""} onClick={()=>setSeg("verlauf")}>{tt("Verlauf")}</button>
-        <button className={seg==="bestand"?"on":""} onClick={()=>setSeg("bestand")}>{tt("Bestand & Radar")}</button></div>
+        <button className={seg==="bestand"?"on":""} onClick={()=>setSeg("bestand")}>{tt("Bestand & Radar")}</button>
+        <button className={seg==="verfolgung"?"on":""} onClick={()=>setSeg("verfolgung")}>📷 {tt("QR-Verfolgung")}</button></div>
       {seg==="woche"&&week&&<div className="conf-pill">📦 {total} Positionen · {weekLabel(week)}</div>}
     </div>
     {seg==="woche"&&(week?<>
@@ -2937,6 +2950,8 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast}){
         </tbody></table></div>:<Empty>Nichts gefunden.</Empty>}
       {gefiltert.length>400&&<div className="hint">Nur die ersten 400 Treffer angezeigt — Suche verfeinern.</div>}
     </Sec></>}
+    {seg==="verfolgung"&&<MaterialVerfolgung mat={mat} weeks={data.weeks} wer={werName} toast={toast}
+      openId={matDeepId} onOpenConsumed={onMatDeepConsumed}/>}
     {seg==="bestand"&&<>
     {/* Correction 18.07 : VRAI inventaire du Lager — tous les articles avec
         quantité en stock (saisie/édition dans l'app) ; le disponible se

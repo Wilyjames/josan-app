@@ -15,6 +15,10 @@ export {
   bestandJeBaustelle, mengeDraussen, lagerInventar, inventarRadar,
   inventarKennzahlen, inventarArtikelFehler,
   periodenKey, periodenLabel,
+  // Suivi QR (Lager ↔ Baustelle)
+  MAT_BEWEGUNG_TYP, matArtikelCode, scanArtikelId, artikelStand,
+  baustelleEnde, offeneRueckgaben, verfolgungKennzahlen,
 } from "./logic.js";
 export { materialRepository, materialBackend, seedeDemoMaterial, MATERIAL_KEY } from "./repository.js";
 export { useMaterial } from "./hooks.js";
+export { default as MaterialVerfolgung } from "./components/MaterialVerfolgung.jsx";

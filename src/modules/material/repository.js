@@ -39,8 +39,8 @@ const uid = () =>
     ? crypto.randomUUID()
     : "mat-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
 
-const LEER = { inventar: [] };
-const norm = (s) => ({ ...LEER, ...(s || {}) });
+const LEER = { inventar: [], bewegungen: [] };
+const norm = (s) => ({ ...LEER, ...(s || {}), inventar: (s && s.inventar) || [], bewegungen: (s && s.bewegungen) || [] });
 
 const zahl = (v) => (v == null || String(v) === "" ? null : +v);
 
@@ -91,7 +91,38 @@ const kv = {
 
   async inventarLoeschen(id) {
     const S = norm(await sGet(MATERIAL_KEY, null));
-    await sSet(MATERIAL_KEY, { ...S, inventar: S.inventar.filter((a) => a.id !== id) });
+    // On retire aussi les bewegungen de l'article (pas d'orphelin dans le suivi).
+    await sSet(MATERIAL_KEY, {
+      ...S,
+      inventar: S.inventar.filter((a) => a.id !== id),
+      bewegungen: S.bewegungen.filter((b) => b.artikelId !== id),
+    });
+    return { id };
+  },
+
+  /** Enregistre une BEWEGUNG de suivi : ausgabe (Lager → Baustelle) ou
+   *  rueckgabe (Baustelle → Lager). menge > 0 ; baustelle obligatoire pour une
+   *  ausgabe. Retourne la bewegung créée. */
+  async bewegungBuchen({ artikelId, typ, baustelle, menge, wer }) {
+    const S = norm(await sGet(MATERIAL_KEY, null));
+    if (!S.inventar.some((a) => a.id === artikelId)) throw new Error("Artikel nicht gefunden");
+    if (typ !== "ausgabe" && typ !== "rueckgabe") throw new Error("Unbekannte Bewegung");
+    const m = zahl(menge);
+    if (!(m > 0)) throw new Error("Menge muss größer 0 sein");
+    if (typ === "ausgabe" && !clean(baustelle)) throw new Error("Baustelle für die Ausgabe wählen");
+    const neu = {
+      id: uid(), artikelId, typ, menge: m,
+      baustelle: clean(baustelle) || null, wer: clean(wer) || null,
+      ts: new Date().toISOString(),
+    };
+    await sSet(MATERIAL_KEY, { ...S, bewegungen: [...S.bewegungen, neu] });
+    return neu;
+  },
+
+  /** Annule une bewegung (correction de saisie). */
+  async bewegungLoeschen(id) {
+    const S = norm(await sGet(MATERIAL_KEY, null));
+    await sSet(MATERIAL_KEY, { ...S, bewegungen: S.bewegungen.filter((b) => b.id !== id) });
     return { id };
   },
 };
@@ -104,6 +135,8 @@ export const materialRepository = {
   async inventarSpeichern(a) { return kv.inventarSpeichern(a); },
   async inventarFeld(id, feld, wert) { return kv.inventarFeld(id, feld, wert); },
   async inventarLoeschen(id) { return kv.inventarLoeschen(id); },
+  async bewegungBuchen(a) { return kv.bewegungBuchen(a); },
+  async bewegungLoeschen(id) { return kv.bewegungLoeschen(id); },
 };
 
 // ============================================================
