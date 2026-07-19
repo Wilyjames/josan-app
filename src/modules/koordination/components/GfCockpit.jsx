@@ -157,7 +157,7 @@ function ZuweisenBox({ ko, akteur, toast }) {
 // ============================================================
 //  Zahlen-Cockpit
 // ============================================================
-function ZahlenCockpit({ zahlen, mitarbeiter, ko, akteur, toast, oeffne }) {
+function ZahlenCockpit({ zahlen, mitarbeiter, ko, akteur, benutzerVorname = "", toast, oeffne }) {
   const k = zahlen.kennzahlen;
   const dash = useMemo(() => mitarbeiterDashboard({
     mitarbeiter, stundenJeName: zahlen.stundenJeName,
@@ -211,7 +211,7 @@ function ZahlenCockpit({ zahlen, mitarbeiter, ko, akteur, toast, oeffne }) {
             const prio = digestPunkte.slice().sort((a, b) => b.n - a.n)[0];
             return (
               <div className="kf-item blau" style={{ marginBottom: 10 }}>
-                <b>{tt(gruss)}, {tt(rolleLabel(akteur))} · {datum}</b>
+                <b>{tt(gruss)}{benutzerVorname ? ", " + benutzerVorname : ""} · {datum}</b>
                 <div className="fns" style={{ marginTop: 4 }}>
                   {prio
                     ? `${prio.ic} ${tt("Heute zuerst")}: ${prio.n} ${tt(prio.text)}`
@@ -358,7 +358,7 @@ function BerichteTab({ ko, toast }) {
 // ============================================================
 //  Écran — routage par la prop `view`
 // ============================================================
-export default function GfCockpit({ view, toast, akteur = "chefin", mitarbeiter, data, fin, fuelwk, week, lnState, waState, goto = () => {} }) {
+export default function GfCockpit({ view, toast, akteur = "chefin", benutzerVorname = "", mitarbeiter, data, fin, fuelwk, week, lnState, waState, goto = () => {} }) {
   const ko = useKoordination();
   const zahlen = useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter: mitarbeiter || [] });
   if (ko.laedt) return <div className="hint">{tt("Wird geladen …")}</div>;
@@ -366,6 +366,6 @@ export default function GfCockpit({ view, toast, akteur = "chefin", mitarbeiter,
   switch (view) {
     case "berichte": return <BerichteTab ko={ko} toast={toast} />;
     case "gfcockpit":
-    default:         return <ZahlenCockpit zahlen={zahlen} mitarbeiter={mitarbeiter || []} ko={ko} akteur={akteur} toast={toast} oeffne={goto} />;
+    default:         return <ZahlenCockpit zahlen={zahlen} mitarbeiter={mitarbeiter || []} ko={ko} akteur={akteur} benutzerVorname={benutzerVorname} toast={toast} oeffne={goto} />;
   }
 }

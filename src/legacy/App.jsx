@@ -14,7 +14,7 @@ import { HAS_WS, DEMO, setDemo, sGet, sSet, MODE } from "../lib/storage.js";
 import { distanceKm, naehe, NAEHE_BONUS } from "../lib/geo.js";
 import GlobalSearch from "../components/GlobalSearch.jsx";
 import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataUrl } from "../lib/files.js";
-import { DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, DISPO_ALLOW, DISPO_PLAN_SCHREIBT, MATERIAL_SCHREIBT, BILANZ_SECS, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER, droleListe } from "../lib/roles.js";
+import { DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, vornameVon, DISPO_ALLOW, DISPO_PLAN_SCHREIBT, MATERIAL_SCHREIBT, BILANZ_SECS, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER, droleListe } from "../lib/roles.js";
 import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, zuschlaegeFuer, lohnVoll, setPausenregel, normSd, isSakraFn, netMinutes, maByName, rateFor } from "../lib/lohn.js";
 import { PSA_BASE, PSA, SAFE_BASE, SAFE, psaFor, safeFor } from "../lib/psa.js";
 import { FUNKTIONEN, STATUS, MAT_STATUS, packWeek, unpackWeek, emptyBlock, weekEinsaetze, blockDays, computeWeek, allEinsaetze, weekIndexForDate, sakraOf, buildAbsences, isAbsent, nextShifts, buildICS, weekAuslastung, auslastungStufe, AUSLASTUNG_SEUIL_H, noteStufe } from "../lib/woche.js";
@@ -353,14 +353,15 @@ function Avatar({id,name,size=44}){
 function LogoChip({h=26}){return<span className="logo-chip"><img src="/logo.png" alt="Josan-Bahnbetrieb" style={{height:h}}/></span>;}
 
 // Salutation subtile à chaque connexion : petite pastille translucide en haut, qui s'efface.
-function WelcomeSplash({name,id,role,onDone}){
-  const vor=role?name:((name||"").split(" ")[0]||name);
+function WelcomeSplash({name,id,onDone}){
+  // Toujours le PRÉNOM (1er token), jamais le rôle. Sans nom → salut sans nom.
+  const vor=(name||"").split(" ")[0]||"";
   const h=new Date().getHours();
   const greet=h<5?tt("Schöne Nacht"):h<11?tt("Guten Morgen"):h<14?tt("Hallo"):h<18?tt("Guten Tag"):tt("Guten Abend");
   useEffect(()=>{const t=setTimeout(onDone,2400);return()=>clearTimeout(t);},[]);
   return(<div className="wtoast" onClick={onDone}>
-    {id&&<Avatar id={id} name={name} size={28}/>}
-    <span className="wtoast-t"><b>{greet}, {vor}</b> <span className="wtoast-wave">👋</span></span>
+    {id&&<Avatar id={id} name={name||""} size={28}/>}
+    <span className="wtoast-t"><b>{greet}{vor?", "+vor:""}</b> <span className="wtoast-wave">👋</span></span>
   </div>);
 }
 
@@ -465,8 +466,10 @@ export default function App({account,onSignOut}={}){
     if(welcomedRef.current||!session)return;
     if(session.role==="ma"){if(!data)return;
       const m=data.stammdaten?.mitarbeiter?.find(x=>x.name===session.name);
-      setWelcome({name:session.name,id:m?.id||null});}
-    else if(session.role==="dispo"){setWelcome({name:DROLE_LABEL[session.drole]||"Team",role:true});}
+      setWelcome({name:vornameVon(session.name),id:m?.id||null});}
+    // Wortlaut 19.07 : saluer par PRÉNOM, jamais par le rôle. Le prénom vient du
+    // profil Dispo (Mein Konto) ; s'il est vide, la salutation s'affiche sans nom.
+    else if(session.role==="dispo"){setWelcome({name:dispoVorname(account?.email,dispoProfiles),id:account?.email?dpAvatarId(account.email):null});}
     else return;
     welcomedRef.current=true;
   },[session,data]);
@@ -1144,6 +1147,7 @@ function Dispo(props){
             Berichte. Réutilise buildGeld (mêmes chiffres que le Gewinn-Cockpit). */}
         {["gfcockpit","berichte"].includes(view)&&
           <GfCockpit view={view} toast={props.toast} akteur={drole}
+            benutzerVorname={dispoVorname(props.account?.email,props.dispoProfiles)}
             mitarbeiter={data.stammdaten.mitarbeiter} data={data} fin={props.fin} fuelwk={props.fuelwk}
             week={week} lnState={props.lnState} waState={props.waState} goto={go}/>}
         {/* P5 (Wortlaut 18.07 §2.7) : coin todo du profil courant — calendrier,

@@ -26,6 +26,15 @@ export function dispoName(email,dispoProfiles,konten){
   if(p&&p.name)return p.name;
   const k=(konten||[]).find(x=>emLow(x.email)===emLow(email));
   return (k&&(DROLE_LABEL[k.drole]||k.email))||email||"—";}
+// Prénom de l'utilisateur connecté (Dispo) pour les SALUTATIONS — Wortlaut 19.07 :
+// « Guten Morgen <Prénom> », JAMAIS le libellé de rôle. Retourne "" si aucun nom
+// n'est renseigné (→ la salutation s'affiche alors sans nom, jamais avec le rôle).
+export function dispoVorname(email,dispoProfiles){
+  const p=(dispoProfiles||{})[emLow(email)];
+  const n=(p&&p.name||"").trim();
+  return n?n.split(/\s+/)[0]:"";}
+// Prénom générique depuis un nom complet (MA ou Dispo) — 1er token, jamais vide-rôle.
+export function vornameVon(name){return String(name||"").trim().split(/\s+/)[0]||"";}
 // A4 (Wortlaut §8/§21 : « tout les profils doivent avoir la vue du plannung
 // general et les statistiques ») : socle LECTURE commun à TOUS les profils
 // Dispo = le Wochenplan + le pack statistiques de base. L'ÉCRITURE du plan
