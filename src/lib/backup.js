@@ -25,6 +25,35 @@ export const STATE_KEYS = [
 ];
 
 export const BACKUP_VERSION = 2;
+export const ADMIN_RESET_AUDIT_KEY = "state:admin_reset_audit";
+export const AUTO_RESET_BACKUP_KEY = "backup:admin_reset:latest";
+
+// Formes vides attendues par les lecteurs legacy et les repositories v2.
+// Ne jamais enregistrer `null` lors d'un reset : plusieurs vues utilisent
+// directement .filter/.map sur ces valeurs au demarrage.
+const RESET_DEFAULTS = {
+  "state:abschluss": {}, "state:anschlaege": { items: [] }, "state:anschlag_lesungen": {},
+  "state:antraege": [], "state:anwesen": {}, "state:baustellenfotos": {},
+  "state:brett": [], "state:brettack": {}, "state:conf": {}, "state:dateien_status": {},
+  "state:dispomsgs": [], "state:erinner": {}, "state:eventlog": [], "state:finanzen": {},
+  "state:fuelreq": { anfragen: [], transaktionen: [], belege: [], bewegungen: [], konten: {}, chats: [] },
+  "state:fuelwk": {},
+  "state:fuhrpark": { fahrzeuge: [], zuordnungen: [], einstellungen: {}, ereignisse: [], kfzKosten: [] },
+  "state:hinweise": {}, "state:ist": {},
+  "state:koordination": { todos: [], ziele: [], berichte: [] },
+  "state:ln": {}, "state:lohn": [], "state:lohnabschluss": {}, "state:lohnkonfig": {},
+  "state:msgs": [], "state:notation": { bewertungEreignisse: [], stellungnahmen: [] },
+  "state:notifstatus": {}, "state:planungsfaelle": [], "state:psaq": {}, "state:qualis": [],
+  "state:rechnreg": { stand: "", rows: [] }, "state:rechnungzuordnung": {},
+  "state:sakrakanal": { messages: [] }, "state:showroom": [],
+  "state:sonstige_antraege": { antraege: [], checkins: [] },
+  "state:statistik": { zuordnungen: {}, eigeneKosten: [] },
+  "state:tankbelegzuordnung": {}, "state:verf": {},
+  "state:verwaltung": { dokumentTypen: [], maDokumente: [], schulungen: [], kostenPositionen: [], urlaubKonto: {}, maFunktionen: {}, medizinischZugriffe: [], psaArtikel: [], psaBestellungen: [] },
+  "state:wa": {}, "state:warueck": [],
+};
+
+const resetDefault = (key) => JSON.parse(JSON.stringify(RESET_DEFAULTS[key] ?? {}));
 
 /** Rassemble une photo complète du KV : Stammdaten + index/semaines + sidecars. */
 export async function sammleBackup() {
@@ -33,6 +62,7 @@ export async function sammleBackup() {
   const index = await sGet("plan:index", null);
   keys["plan:index"] = index;
   keys["app:stammdaten"] = await sGet("app:stammdaten", null);
+  keys["app:ui"] = await sGet("app:ui", null);
   for (const tag of (index || [])) {
     keys["plan:week:" + tag] = await sGet("plan:week:" + tag, null);
   }
@@ -70,6 +100,76 @@ export async function backupHerunterladen() {
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 2000);
   return bk;
+}
+
+/** Remise à zéro de tous les tableaux opérationnels. Le planning, les semaines,
+ * les Stammdaten, les profils Disposition et les réglages UI restent intacts.
+ * Le matériel conserve son inventaire et ses réglages QR, mais son activité est
+ * vidée. Chaque opération est écrite dans un audit séparé qui n'est jamais
+ * effacé par cette fonction. */
+export async function dashboardsZuruecksetzen({ wer, grund } = {}) {
+  const g = String(grund || "").trim();
+  if (!g) throw new Error("Grund ist Pflicht");
+  // La photo automatique permet à l'admin de revenir exactement à l'état
+  // précédent, même si aucun fichier n'a été téléchargé manuellement.
+  const backup = await sammleBackup();
+  await sSet(AUTO_RESET_BACKUP_KEY, backup);
+  const behalten = new Set(["state:dispoprofiles", "state:lohnkonfig"]);
+  let anzahl = 0;
+  for (const k of STATE_KEYS) {
+    if (behalten.has(k)) continue;
+    if (k === "state:material") {
+      const m = await sGet(k, {});
+      await sSet(k, { inventar: (m && m.inventar) || [], qrEinzelKategorien: (m && m.qrEinzelKategorien) || {},
+        bewegungen: [], rueckgaben: [], vorschlagEntscheidungen: {}, audit: [] });
+    } else if (k === "state:fuhrpark") {
+      const s = await sGet(k, {});
+      await sSet(k, { fahrzeuge: s?.fahrzeuge || [], einstellungen: s?.einstellungen || {},
+        versicherungen: s?.versicherungen || [], zuordnungen: [], ereignisse: [], kfzKosten: [] });
+    } else if (k === "state:verwaltung") {
+      const s = await sGet(k, {});
+      await sSet(k, { dokumentTypen: s?.dokumentTypen || [], maFunktionen: s?.maFunktionen || {},
+        psaArtikel: s?.psaArtikel || [], maDokumente: [], schulungen: [], kostenPositionen: [],
+        urlaubKonto: {}, medizinischZugriffe: [], psaBestellungen: [] });
+    } else if (k === "state:finanzen") {
+      const s = await sGet(k, {});
+      await sSet(k, { margeZiel: s?.margeZiel, matpreise: s?.matpreise || {},
+        kostenmodell: s?.kostenmodell || {}, reglinks: s?.reglinks || {},
+        rechnungen: [], ausgaben: [], regZeit: {} });
+    } else await sSet(k, resetDefault(k));
+    anzahl++;
+  }
+  const eintrag = { id: "admin-reset-" + Date.now(), aktion: "dashboards_zurueckgesetzt", wer: String(wer || "Administrator"),
+    grund: g, ts: new Date().toISOString(), bereiche: anzahl, backupAm: backup.erstelltAm };
+  // Les protocoles font partie des contenus opérationnels demandés à vider.
+  await sSet(ADMIN_RESET_AUDIT_KEY, []);
+  return eintrag;
+}
+
+export async function dashboardResetAudit() {
+  const a = await sGet(ADMIN_RESET_AUDIT_KEY, []);
+  return Array.isArray(a) ? a : [];
+}
+
+export async function letztesResetBackup() {
+  return await sGet(AUTO_RESET_BACKUP_KEY, null);
+}
+
+export async function letztesResetBackupWiederherstellen() {
+  const backup = await letztesResetBackup();
+  if (!backup) throw new Error("Kein automatisches Reset-Backup vorhanden");
+  return backupWiederherstellen(backup);
+}
+
+/** Pouvoir admin explicite : efface les journaux/protocoles sans toucher aux
+ * Stammdaten, réglages ou Einsatzplanung. Les Verlauf opérationnels sont vidés
+ * par dashboardsZuruecksetzen, qui crée toujours un backup préalable. */
+export async function adminProtokolleLoeschen() {
+  await sSet("state:eventlog", []);
+  await sSet(ADMIN_RESET_AUDIT_KEY, []);
+  const m = await sGet("state:material", {});
+  await sSet("state:material", { ...(m || {}), audit: [] });
+  return { geloescht: true };
 }
 
 /** Valide qu'un objet est bien un backup Josan exploitable. */

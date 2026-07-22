@@ -47,7 +47,7 @@ const uid = () =>
     ? crypto.randomUUID()
     : "fp-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
 
-const LEER = { fahrzeuge: [], zuordnungen: [], einstellungen: {}, ereignisse: [], kfzKosten: [] };
+const LEER = { fahrzeuge: [], zuordnungen: [], einstellungen: {}, ereignisse: [], kfzKosten: [], versicherungen: [] };
 /** Compat : les seeds P3 antérieurs stockaient un tableau nu de véhicules. */
 const norm = (s) => Array.isArray(s) ? { ...LEER, fahrzeuge: s } : { ...LEER, ...(s || {}) };
 
@@ -66,6 +66,7 @@ const kv = {
       einstellungen: S.einstellungen,
       ereignisse: S.ereignisse,
       kfzKosten: S.kfzKosten,
+      versicherungen: S.versicherungen || [],
     };
   },
 
@@ -264,6 +265,34 @@ const kv = {
     await sSet(FUHRPARK_KEY, { ...S, kfzKosten: S.kfzKosten.filter((x) => x.id !== id) });
     return { id };
   },
+
+  async versicherungSpeichern(v) {
+    const S = norm(await sGet(FUHRPARK_KEY, null));
+    if (!v.fahrzeugId || !S.fahrzeuge.some((f)=>f.id===v.fahrzeugId)) throw new Error("Fahrzeug wählen");
+    if (!clean(v.versicherungsnummer)) throw new Error("Versicherungsnummer ist Pflicht");
+    const felder={fahrzeugId:v.fahrzeugId,kennzeichen:clean(v.kennzeichen)||null,
+      versicherungsnummer:clean(v.versicherungsnummer),von:v.von||null,bis:v.bis||null,
+      beitrag:Number(v.beitrag)||0,status:clean(v.status)||"aktiv",beitragBisJanuar:Number(v.beitragBisJanuar)||0,
+      statusBisJanuar:clean(v.statusBisJanuar)||null,quelle:clean(v.quelle)||"App"};
+    const alt=v.id&&(S.versicherungen||[]).find((x)=>x.id===v.id);
+    const neu=alt?{...alt,...felder}:{id:v.id||uid(),...felder,createdAt:new Date().toISOString()};
+    await sSet(FUHRPARK_KEY,{...S,versicherungen:alt?(S.versicherungen||[]).map((x)=>x.id===neu.id?neu:x):[...(S.versicherungen||[]),neu]});
+    return neu;
+  },
+
+  async loeschen(id) {
+    const S=norm(await sGet(FUHRPARK_KEY,null));
+    await sSet(FUHRPARK_KEY,{...S,fahrzeuge:S.fahrzeuge.filter((f)=>f.id!==id),
+      zuordnungen:S.zuordnungen.filter((z)=>z.fahrzeugId!==id),ereignisse:S.ereignisse.filter((e)=>e.fahrzeugId!==id),
+      kfzKosten:S.kfzKosten.filter((k)=>k.fahrzeugId!==id),versicherungen:(S.versicherungen||[]).filter((v)=>v.fahrzeugId!==id)});
+    return {id};
+  },
+
+  async versicherungLoeschen(id) {
+    const S=norm(await sGet(FUHRPARK_KEY,null));
+    await sSet(FUHRPARK_KEY,{...S,versicherungen:(S.versicherungen||[]).filter((x)=>x.id!==id)});
+    return {id};
+  },
 };
 
 // ============================================================
@@ -317,6 +346,7 @@ export const fuhrparkRepository = {
       await tSpeichern(neu).catch((e) => console.error("[fuhrpark] tables", e));
     return neu;
   },
+  async loeschen(id) { return kv.loeschen(id); },
 
   async zuordnen(args) {
     // Miroir serveur = trigger sur fahrzeuge.aktueller_mitarbeiter_id —
@@ -345,6 +375,8 @@ export const fuhrparkRepository = {
   async ereignisLoeschen(id) { return kv.ereignisLoeschen(id); },
   async kfzKostenSpeichern(args) { return kv.kfzKostenSpeichern(args); },
   async kfzKostenLoeschen(id) { return kv.kfzKostenLoeschen(id); },
+  async versicherungSpeichern(args) { return kv.versicherungSpeichern(args); },
+  async versicherungLoeschen(id) { return kv.versicherungLoeschen(id); },
 };
 
 // ============================================================

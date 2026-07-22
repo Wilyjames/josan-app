@@ -11,6 +11,7 @@
 import { clean } from "../../lib/format.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 
+import { activeLocale } from "../../i18n.js";
 // ---------- Statuts (miroir de l'enum kraftstoff_status P3) ----------
 export const KRAFTSTOFF_STATUS = [
   "eingereicht", "angenommen", "abgelehnt",
@@ -278,7 +279,7 @@ export function periodenLabel(key, periode) {
   }
   if (periode === "monat") {
     const [y, m] = key.split("-").map(Number);
-    return new Date(y, m - 1, 1).toLocaleDateString("de-DE", { month: "long", year: "numeric" });
+    return new Date(y, m - 1, 1).toLocaleDateString(activeLocale(), { month: "long", year: "numeric" });
   }
   return key;
 }

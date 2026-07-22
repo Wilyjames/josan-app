@@ -34,6 +34,7 @@ import { neuesDokument, kpiBlock, tabelleBlock, textBlock } from "../../../lib/e
 import { erzeugePremiumPdf } from "../../../lib/export/pdf.js";
 import { erzeugePremiumExcel } from "../../../lib/export/excel.js";
 import { exEuro, exStundenDez, dateiName } from "../../../lib/export/brand.js";
+import { mitarbeiterVerlaufDokument } from "../export.js";
 
 const eur = (x) => euro(Math.round((+x || 0) * 100) / 100);
 function ladeCsv(name, text) {
@@ -164,7 +165,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast }) {
         <div className="sec-b">
           <div className="hint">
             {tt("Grundlohn = Netto-Stunden × Stundensatz je Funktion · Zuschläge nach den Regeln (Reiter Konditionen). Storniert & Ausfall (unbezahlt/offen) zählen nicht · Ausfall (bezahlt) = Grundlohn")}
-            {konfig.ausfallBezahltZuschlaege ? tt(" inkl. Zuschläge.") : tt(" ohne Zuschläge.")}
+            {" "}{konfig.ausfallBezahltZuschlaege ? tt("inkl. Zuschläge.") : tt("ohne Zuschläge.")}
             {konfig.nurBestaetigt ? " " + tt("Es zählen nur bestätigte Stunden (grün).") : ""}
           </div>
           {!res.rows.length && <div className="hint">{tt("Keine Einsätze in diesem Monat.")}</div>}
@@ -204,7 +205,7 @@ function FragmentRow({ A, offen, onToggle }) {
     <>
       <tr className="lm-row" style={{ cursor: "pointer" }} onClick={onToggle}>
         <td className="b">{A.name}
-          {A.ohneSatz > 0 && <span className="wchip amber" style={{ marginLeft: 8 }}>{A.ohneSatz}× {tt("ohne Satz")}</span>}
+          {A.ohneSatz > 0 && <span className="wchip amber" style={{ marginLeft: 8 }}>{A.ohneSatz}{tt("×")} {tt("ohne Satz")}</span>}
           {A.ausfallMin > 0 && <span className="wchip amber" style={{ marginLeft: 6 }}>{tt("Ausfall bez.")} {fmtH(A.ausfallMin)}</span>}
         </td>
         <td className="r">{A.count}</td>
@@ -248,8 +249,19 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast }) {
     () => maMonatDetail({ einsaetze, sd, konfig, ist, name, monat: monthKey(anker), statusMap }),
     [einsaetze, sd, konfig, ist, name, anker, statusMap]
   );
+  const alleDetails = useMemo(
+    () => maMonatDetail({ einsaetze, sd, konfig, ist, name, monat: null, statusMap }),
+    [einsaetze, sd, konfig, ist, name, statusMap]
+  );
 
   const csv = () => { ladeCsv(`Josan_Verlauf_${name}_${periode}.csv`, csvVerlauf(verlauf)); toast && toast(tt("Verlauf-CSV exportiert")); };
+  const pdf = async () => {
+    try {
+      const dok = mitarbeiterVerlaufDokument({ name, periode, verlauf, detail: alleDetails, konfig });
+      await erzeugePremiumPdf(dok);
+      toast && toast(tt("PDF exportiert"));
+    } catch { toast && toast(tt("Export fehlgeschlagen")); }
+  };
   const zielMin = verlauf.zielStundenWoche * 60;
 
   return (
@@ -262,6 +274,7 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast }) {
             <select className="inp" value={name} onChange={(e) => setName(e.target.value)} style={{ maxWidth: 220 }}>
               {namen.map((n) => <option key={n} value={n}>{n}</option>)}
             </select>
+            <button className="btn" onClick={pdf} title={tt("Premium-PDF (Navy/Gold, Kopf & Logo)")}>{tt("PDF")}</button>
             <button className="btn" onClick={csv}>{tt("CSV")}</button>
           </div>
         </div>

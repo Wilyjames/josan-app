@@ -4,10 +4,11 @@ export const MEM={};
 // Mode DÉMO : tout se passe en mémoire — aucune lecture/écriture vers Supabase.
 export let DEMO=false;
 export function setDemo(v){DEMO=v;}
+const withFallback=(value,fb)=>value==null?fb:value;
 export async function sGet(key,fb){
-  if(DEMO)return MEM[key]!==undefined?MEM[key]:fb;
-  if(HAS_WS){try{const r=await window.storage.get(key,true);return r&&r.value!=null?JSON.parse(r.value):fb;}catch{return fb;}}
-  try{const v=localStorage.getItem(key);return v!=null?JSON.parse(v):fb;}catch{return MEM[key]??fb;}}
+  if(DEMO)return withFallback(MEM[key],fb);
+  if(HAS_WS){try{const r=await window.storage.get(key,true);return r&&r.value!=null?withFallback(JSON.parse(r.value),fb):fb;}catch{return fb;}}
+  try{const v=localStorage.getItem(key);return v!=null?withFallback(JSON.parse(v),fb):fb;}catch{return MEM[key]??fb;}}
 export async function sSet(key,val){MEM[key]=val;
   if(DEMO)return;
   if(HAS_WS){try{await window.storage.set(key,JSON.stringify(val),true);}catch(e){console.error("storage",e);}return;}

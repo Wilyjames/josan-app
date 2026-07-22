@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import { setDemo, MEM, sSet, sGet } from "../storage.js";
-import { sammleBackup, backupPruefen, backupWiederherstellen, backupDateiname, BACKUP_VERSION } from "../backup.js";
+import { sammleBackup, backupPruefen, backupWiederherstellen, backupDateiname, BACKUP_VERSION,
+  dashboardsZuruecksetzen, dashboardResetAudit, letztesResetBackup, letztesResetBackupWiederherstellen } from "../backup.js";
 
 describe("backup KV", () => {
   beforeEach(() => { setDemo(true); for (const k of Object.keys(MEM)) delete MEM[k]; });
@@ -41,5 +42,36 @@ describe("backup KV", () => {
 
   it("backupDateiname horodaté et .json", () => {
     expect(backupDateiname("2026-07-19T08:05:00")).toMatch(/^josan-backup_2026-07-19_\d{4}\.json$/);
+  });
+
+  it("reset global préserve planning/stammdaten/réglages et crée un backup restaurable", async () => {
+    await sSet("plan:index",["kw01"]);await sSet("app:stammdaten",{mitarbeiter:[{id:"m"}]});
+    await sSet("state:dispoprofiles",{admin:{name:"Romuald"}});await sSet("state:antraege",[{id:"a"}]);
+    await sSet("state:lohnkonfig",{stundenlohn:21});
+    await sSet("state:fuhrpark",{fahrzeuge:[{id:"f"}],einstellungen:{km:1},zuordnungen:[{id:"z"}],ereignisse:[{id:"e"}]});
+    await sSet("state:verwaltung",{dokumentTypen:[{id:"d"}],maFunktionen:{m:["SIPO"]},psaArtikel:[{id:"p"}],kostenPositionen:[{id:"k"}]});
+    await sSet("state:material",{inventar:[{id:"g",name:"GMSR"}],bewegungen:[{id:"b"}],qrEinzelKategorien:{signalmittel:true}});
+    await dashboardsZuruecksetzen({wer:"Romuald Nya",grund:"Nouvel exercice"});
+    expect(await sGet("plan:index",null)).toEqual(["kw01"]);
+    expect(await sGet("app:stammdaten",null)).toEqual({mitarbeiter:[{id:"m"}]});
+    expect(await sGet("state:dispoprofiles",null)).toEqual({admin:{name:"Romuald"}});
+    expect(await sGet("state:lohnkonfig",null)).toEqual({stundenlohn:21});
+    expect(await sGet("state:fuhrpark",null)).toMatchObject({fahrzeuge:[{id:"f"}],einstellungen:{km:1},zuordnungen:[],ereignisse:[]});
+    expect(await sGet("state:verwaltung",null)).toMatchObject({dokumentTypen:[{id:"d"}],maFunktionen:{m:["SIPO"]},psaArtikel:[{id:"p"}],kostenPositionen:[]});
+    expect(await sGet("state:antraege","x")).toEqual([]);
+    expect(await sGet("state:anschlaege",null)).toEqual({items:[]});
+    expect(await sGet("state:fuelreq",null)).toMatchObject({anfragen:[],belege:[],konten:{}});
+    expect(await sGet("state:material",null)).toMatchObject({inventar:[{id:"g",name:"GMSR"}],bewegungen:[],qrEinzelKategorien:{signalmittel:true}});
+    expect(await dashboardResetAudit()).toEqual([]);
+    expect((await letztesResetBackup()).keys["state:antraege"]).toEqual([{id:"a"}]);
+    await letztesResetBackupWiederherstellen();
+    expect(await sGet("state:antraege",null)).toEqual([{id:"a"}]);
+  });
+
+  it("recupere automatiquement une ancienne valeur null avec le fallback attendu", async () => {
+    await sSet("state:antraege", null);
+    await sSet("state:hinweise", null);
+    expect(await sGet("state:antraege", [])).toEqual([]);
+    expect(await sGet("state:hinweise", {})).toEqual({});
   });
 });

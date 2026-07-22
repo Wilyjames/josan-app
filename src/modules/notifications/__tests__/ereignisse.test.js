@@ -5,6 +5,8 @@ import { describe, it, expect } from "vitest";
 import {
   STORNO_STATUS, istStornoStatus, stornoLabel, baustelleStorniertNotif,
   stornoNotifikationen, materialGeplantNotif,
+  materialAusgegebenNotif, materialBestandNiedrigNotif, materialRueckgabeFaelligNotif,
+  materialMitgenommenNotif, materialUebergabeBestaetigtNotif, baustelleGeloeschtNotif,
   zuweisungStatusNotif, schichtZuweisungNotif, schichtAenderungNotif,
   aufgabeZugewiesenNotif, organisationVorgeschlagenNotif, organisationAkzeptiertNotif,
 } from "../ereignisse.js";
@@ -97,6 +99,36 @@ describe("A3 — materialGeplantNotif : ciblée Materialwirtschaft", () => {
     for (const drole of ["master", "chefin", "einsatzleiter", "lohn", "kraftstoff", "lnb", "statistiker"])
       expect(passtZuWho(n, { art: "dispo", drole })).toBe(false);
     expect(passtZuWho(n, { art: "ma", id: "daniel-hebinger" })).toBe(false);
+  });
+});
+
+describe("Material — toutes les alertes importantes passent aussi par la cloche", () => {
+  it("cible le Mitarbeiter lors d'une Ausgabe et ouvre Mein Material", () => {
+    expect(materialAusgegebenNotif("daniel-hebinger", { artikel: "ATWS", menge: "1 Stück", baustelle: "Karlsruhe" }))
+      .toMatchObject({ an: "ma:daniel-hebinger", typ: "material_ausgegeben", prioritaet: "wichtig", ziel: { tab: "material" } });
+  });
+  it("cible Materialwirtschaft quand le stock passe sous le minimum", () => {
+    expect(materialBestandNiedrigNotif({ id: "a1", name: "Leitkegel", bestand: 2, mindest: 5 }))
+      .toMatchObject({ id: "material-bestand:a1", an: "dispo:material", typ: "material_bestand_niedrig", prioritaet: "wichtig", ziel: { view: "material" } });
+    expect(materialBestandNiedrigNotif({ id: "a1", bestand: 0, mindest: 5 }).prioritaet).toBe("kritisch");
+  });
+  it("rappelle la Rückgabe au seul Mitarbeiter concerné", () => {
+    expect(materialRueckgabeFaelligNotif("daniel-hebinger", { artikel: "ATWS" }))
+      .toMatchObject({ an: "ma:daniel-hebinger", typ: "material_rueckgabe_faellig", prioritaet: "wichtig", ziel: { tab: "material" } });
+  });
+  it("notifie Materialwirtschaft des actions physiques du Mitarbeiter", () => {
+    expect(materialMitgenommenNotif({artikel:"GMSR",maName:"Daniel",zustand:"einsatzbereit"}))
+      .toMatchObject({an:"dispo:material",typ:"material_mitgenommen",ziel:{view:"material"}});
+    expect(materialUebergabeBestaetigtNotif({artikel:"GMSR",maName:"Daniel"}))
+      .toMatchObject({an:"dispo:material",typ:"material_uebergabe_bestaetigt",ziel:{view:"material"}});
+  });
+});
+
+describe("suppression d'une Baustelle", () => {
+  it("avertit uniquement le Mitarbeiter auparavant planifie", () => {
+    const n=baustelleGeloeschtNotif("daniel-hebinger","Hamburg");
+    expect(n).toMatchObject({an:"ma:daniel-hebinger",typ:"baustelle_geloescht",prioritaet:"kritisch",ziel:{tab:"plan"}});
+    expect(n.text).toContain("Hamburg");
   });
 });
 

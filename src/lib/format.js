@@ -1,8 +1,10 @@
+import { activeLocale } from "../i18n.js";
+
 export function emLow(e){return String(e||"").trim().toLowerCase();}
 export function tsLabel(ts){try{const d=new Date(ts);const t=new Date();
   const sameDay=d.toDateString()===t.toDateString();
-  const time=d.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"});
-  return sameDay?time:d.toLocaleDateString("de-DE",{day:"2-digit",month:"2-digit"})+" "+time;}catch{return "";}}
+  const time=d.toLocaleTimeString(activeLocale(),{hour:"2-digit",minute:"2-digit"});
+  return sameDay?time:d.toLocaleDateString(activeLocale(),{day:"2-digit",month:"2-digit"})+" "+time;}catch{return "";}}
 // ---------- Helpers ----------
 export const clean=(x)=>String(x??"").replace(/\s+/g," ").trim();
 export const isX=(x)=>["x","X","1","ja","JA","Ja","✓"].includes(clean(x));
@@ -16,5 +18,6 @@ export function waLink(tel,msg){return tel?`https://wa.me/${tel}?text=${encodeUR
 export function slug(s){return clean(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");}
 export const uid=()=>Math.random().toString(36).slice(2,9);
 export function fmtCountdown(ms){const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5);
-  if(d>=1)return`in ${d} Tag${d>1?"en":""}${h>0?" "+h+" Std":""}`;
-  const m=Math.floor(ms%36e5/6e4);return h>=1?`in ${h} Std ${m} Min`:`in ${m} Min`;}
+  const l=activeLocale().slice(0,2),w={de:{i:"in",d:"Tag",ds:"Tagen",h:"Std",m:"Min"},fr:{i:"dans",d:"jour",ds:"jours",h:"h",m:"min"},en:{i:"in",d:"day",ds:"days",h:"h",m:"min"},tr:{i:"",d:"gün",ds:"gün",h:"sa",m:"dk"},pl:{i:"za",d:"dzień",ds:"dni",h:"godz.",m:"min"},ro:{i:"în",d:"zi",ds:"zile",h:"h",m:"min"}}[l]||null;
+  if(d>=1)return`${w.i?`${w.i} `:""}${d} ${d>1?w.ds:w.d}${h>0?` ${h} ${w.h}`:""}`;
+  const m=Math.floor(ms%36e5/6e4);return`${w.i?`${w.i} `:""}${h>=1?`${h} ${w.h} `:""}${m} ${w.m}`;}

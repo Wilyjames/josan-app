@@ -10,7 +10,7 @@ import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
 import { materialRepository } from "./repository.js";
 
-const LEER = { inventar: [], bewegungen: [], vorschlagEntscheidungen: {} };
+const LEER = { inventar: [], bewegungen: [], rueckgaben: [], vorschlagEntscheidungen: {}, qrEinzelKategorien: {}, audit: [] };
 
 export function useMaterial() {
   const q = useQuery({
@@ -20,7 +20,13 @@ export function useMaterial() {
   const daten = q.data || LEER;
 
   return useMemo(() => {
-    const refresh = () => queryClient.invalidateQueries({ queryKey: ["material"] });
+    // Une mutation Material n'est jamais locale a un seul ecran : Bestand,
+    // QR-Verfolgung, Planung, fichiers, statistiques et cloches relisent leurs
+    // projections. L'invalidation transversale garde les Abteilungen synchrones.
+    const refresh = () => {
+      for (const key of [["material"], ["notifications"], ["dateien"], ["ln"], ["statistik"], ["eingang"]])
+        queryClient.invalidateQueries({ queryKey: key });
+    };
     const aktion = (fn) => async (...args) => {
       const r = await fn(...args);
       refresh();
@@ -30,14 +36,22 @@ export function useMaterial() {
       laedt: q.isLoading,
       inventar: daten.inventar || [],
       bewegungen: daten.bewegungen || [],
+      rueckgaben: daten.rueckgaben || [],
       vorschlagEntscheidungen: daten.vorschlagEntscheidungen || {},
+      qrEinzelKategorien: daten.qrEinzelKategorien || {},
+      audit: daten.audit || [],
       refresh,
       inventarSpeichern: aktion((a) => materialRepository.inventarSpeichern(a)),
       inventarFeld: aktion((id, feld, wert) => materialRepository.inventarFeld(id, feld, wert)),
       inventarLoeschen: aktion((id) => materialRepository.inventarLoeschen(id)),
       bewegungBuchen: aktion((a) => materialRepository.bewegungBuchen(a)),
-      bewegungLoeschen: aktion((id) => materialRepository.bewegungLoeschen(id)),
+      bewegungLoeschen: aktion((id, wer, grund) => materialRepository.bewegungLoeschen(id, wer, grund)),
+      bewegungenLeeren: aktion((wer, grund) => materialRepository.bewegungenLeeren(wer, grund)),
+      uebergabeBestaetigen: aktion((id, maName, details) => materialRepository.uebergabeBestaetigen(id, maName, details)),
+      qrEinzelKategorieSetzen: aktion((kategorie, aktiv, wer) => materialRepository.qrEinzelKategorieSetzen(kategorie, aktiv, wer)),
       vorschlagEntscheiden: aktion((a) => materialRepository.vorschlagEntscheiden(a)),
+      rueckgabeEinreichen: aktion((a) => materialRepository.rueckgabeEinreichen(a)),
+      rueckgabeEntscheiden: aktion((a) => materialRepository.rueckgabeEntscheiden(a)),
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [q.data, q.isLoading]);

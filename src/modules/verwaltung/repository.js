@@ -208,6 +208,12 @@ const kv = {
   async kostenLoeschen(id) {
     const S = norm(await sGet(VERWALTUNG_KEY, null));
     await sSet(VERWALTUNG_KEY, { ...S, kostenPositionen: S.kostenPositionen.filter((x) => x.id !== id) });
+    const statistik = await sGet("state:statistik", null);
+    if (statistik && statistik.zuordnungen && Object.prototype.hasOwnProperty.call(statistik.zuordnungen, id)) {
+      const zuordnungen = { ...statistik.zuordnungen };
+      delete zuordnungen[id];
+      await sSet("state:statistik", { ...statistik, zuordnungen });
+    }
     return { id };
   },
 

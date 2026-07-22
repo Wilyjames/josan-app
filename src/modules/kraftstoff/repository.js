@@ -24,6 +24,7 @@ import { sGet, sSet, DEMO, MEM } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
 import { packWeek } from "../../lib/woche.js";
 import { clean, euro } from "../../lib/format.js";
+import { demoPreviewDataUrl } from "../../lib/files.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { fuhrparkRepository, seedeDemoFuhrpark, FUHRPARK_KEY } from "../fuhrpark/repository.js";
 import { rund2, belegDifferenz, saldoAus, baustellenkaesten } from "./logic.js";
@@ -554,8 +555,8 @@ export const kraftstoffRepository = {
 //  plan:index / plan:week:* en mémoire — le Stepper liste les
 //  Schichten via le repository planung (le vrai code path).
 // ============================================================
-// Pièce jointe démo : mini-PNG (1×1) — montre le flux « Dokument ansehen ».
-const DEMO_PNG = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==";
+// Pièce jointe de démo lisible (les anciens seeds 1×1 semblaient vides).
+const DEMO_PNG = demoPreviewDataUrl("Tankbeleg", "Kraftstoff-Beleg", "beleg");
 export function seedeDemoKraftstoff(weeks, jetzt = new Date()) {
   const vor = (h) => new Date(jetzt.getTime() - h * 3600000).toISOString();
   const maId = "daniel-hebinger";

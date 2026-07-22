@@ -1,0 +1,317 @@
+// ============================================================
+//  MaterialMaBereich — CÔTÉ MITARBEITER (mobile). Quand un MA prend du matériel
+//  au Lager pour un chantier, il le SCANNE : c'est documenté (qui, quoi, quand,
+//  quelle Baustelle). « Mein Material » liste ce qu'il a pris et doit rapporter
+//  EXACTEMENT — il rescanne pour rendre. Verlauf personnel de tous ses scans.
+//  Deep-link ?mat=<id> (appareil photo natif iPhone/Android) ouvre l'article ici.
+// ============================================================
+import { useEffect, useMemo, useState } from "react";
+import { tt, activeLocale } from "../../../i18n.js";
+import { clean } from "../../../lib/format.js";
+import { getFile, prepFile, saveFile } from "../../../lib/files.js";
+import { QrCode } from "../../../components/QrCode.jsx";
+import { matDeepLink } from "../../../lib/qr.js";
+import { useMaterial } from "../hooks.js";
+import { meinMaterial, artikelStand, matArtikelCode, matKategorieLabel, matKategorieIcon, offeneRueckgabeMenge, geplanteAusgabe } from "../logic.js";
+import MaterialScan from "./MaterialScan.jsx";
+
+const zeit = (iso) => { if (!iso) return "—"; const d = new Date(iso); return isNaN(d) ? "—" : d.toLocaleDateString(activeLocale(), { day: "2-digit", month: "2-digit", year: "2-digit" }); };
+
+// Baustellen où CE MA est planifié (pour pré-remplir « auf welche Baustelle »).
+function UebergabeFoto({ fileId, name, onLoaded }) {
+  const [url, setUrl] = useState(null);
+  useEffect(() => { let aktiv = true;
+    if (fileId) getFile(fileId).then((f) => { if (aktiv) setUrl(f && f.data); });
+    return () => { aktiv = false; };
+  }, [fileId]);
+  if (!fileId) return null;
+  if (!url) return <div className="hint">{tt("Foto wird geladen …")}</div>;
+  return <a className="ma-mat-depot-photo" href={url} target="_blank" rel="noreferrer" title={tt("Foto groß öffnen")}>
+    <img src={url} alt={name || tt("Foto des Ablageorts")} className="mat-pruef-foto" onLoad={onLoaded} />
+    <span>{tt("Foto des Ablageorts — antippen zum Vergrößern")}</span>
+  </a>;
+}
+
+function DokumentLink({ fileId, name }) {
+  const [url, setUrl] = useState(null);
+  useEffect(() => { let aktiv = true;
+    if (fileId) getFile(fileId).then((f) => { if (aktiv) setUrl(f && f.data); });
+    return () => { aktiv = false; };
+  }, [fileId]);
+  if (!fileId) return null;
+  return url ? <a className="linkbtn" href={url} target="_blank" rel="noreferrer">📎 {name || tt("Foto öffnen")}</a>
+    : <span className="fns">{tt("Foto wird geladen …")}</span>;
+}
+
+function meineBaustellen(weeks, maName) {
+  const n = clean(maName).toLowerCase();
+  const set = new Set();
+  for (const w of weeks || []) for (const b of (w.blocks || [])) {
+    const titel = (b.titles || []).find(Boolean) || "";
+    if (!titel) continue;
+    for (const p of (b.pers || [])) for (const d of (p.perDay || [])) {
+      if (clean(d.gemeldet).toLowerCase() === n || clean(d.abgerechnet).toLowerCase() === n) { set.add(titel); break; }
+    }
+  }
+  return [...set].sort();
+}
+
+export default function MaterialMaBereich({ maName, maId, weeks = [], toast, openId, openEinheit=null, onOpenConsumed, updateWeek }) {
+  const mat = useMaterial();
+  const inventar = useMemo(() => mat.inventar || [], [mat.inventar]);
+  const bewegungen = useMemo(() => mat.bewegungen || [], [mat.bewegungen]);
+  const rueckgaben = useMemo(() => mat.rueckgaben || [], [mat.rueckgaben]);
+  const mein = useMemo(() => meinMaterial(inventar, bewegungen, maName), [inventar, bewegungen, maName]);
+  const baustellen = useMemo(() => meineBaustellen(weeks, maName), [weeks, maName]);
+  const gesamt = useMemo(() => mein.reduce((sum, m) => sum + m.menge, 0), [mein]);
+  const pruefung = useMemo(() => rueckgaben.filter((r) => r.status === "pruefung"
+    && (r.maId === maId || clean(r.maName).toLowerCase() === clean(maName).toLowerCase())), [rueckgaben, maId, maName]);
+  const baustellenAnzahl = useMemo(() => new Set(mein.map((m) => m.baustelle)).size, [mein]);
+  const verlauf = useMemo(() => {
+    const name = clean(maName).toLowerCase();
+    const scans = bewegungen.filter((b) => clean(b.empfaenger).toLowerCase() === name || clean(b.wer).toLowerCase() === name);
+    const pruefungen = rueckgaben.filter((r) => r.maId === maId || clean(r.maName).toLowerCase() === name).map((r) => ({
+      ...r, id: `pruefung:${r.id}`, typ: "pruefung", ts: r.pruefTs || r.createdAt,
+    }));
+    return [...scans, ...pruefungen].sort((a, b) => String(b.ts).localeCompare(String(a.ts))).slice(0, 60);
+  }, [bewegungen, rueckgaben, maId, maName]);
+
+  const [scan, setScan] = useState(false);
+  const [aktiv, setAktiv] = useState(null); // artikel
+  const [aktivEinheit, setAktivEinheit] = useState(null);
+  const [uebergabeDetails, setUebergabeDetails] = useState({});
+  const uebergaben = useMemo(()=>bewegungen.filter((b)=>b.typ==="ausgabe"&&b.uebergabeArt==="depot"&&!b.empfangBestaetigt
+    && (b.empfaengerId===maId||clean(b.empfaenger).toLowerCase()===clean(maName).toLowerCase())),[bewegungen,maId,maName]);
+
+  useEffect(() => {
+    if (!openId || !inventar.length) return;
+    const a = inventar.find((x) => x.id === openId);
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (cancelled) return;
+      if (a) {setAktivEinheit(openEinheit);setAktiv(a);}
+      else toast && toast(tt("Artikel nicht gefunden (QR veraltet?)"), "warn");
+      onOpenConsumed && onOpenConsumed();
+    });
+    return () => { cancelled = true; };
+  }, [openId, openEinheit, inventar, toast, onOpenConsumed]);
+
+  return (
+    <div className="ln-mgmt mat-verf ma-mat-shell">
+      <section className="ma-mat-hero">
+        <div className="ma-mat-hero-copy">
+          <span className="ma-mat-eyebrow">📦 {tt("Mein Material")}</span>
+          <h2>{tt("Alles im Blick. Alles sauber zurück.")}</h2>
+          <p>{tt("Scanne den QR-Code beim Mitnehmen und beim Zurückbringen. So weißt du jederzeit, was noch bei dir ist.")}</p>
+        </div>
+        <button className="ma-mat-scan no-print" onClick={() => setScan(true)}>
+          <span>📷</span><b>{tt("QR-Code scannen")}</b><small>{tt("Mitnehmen oder zurückbringen")}</small>
+        </button>
+        <div className="ma-mat-stats">
+          <div><strong>{mein.length}</strong><span>{tt("offene Positionen")}</span></div>
+          <div><strong>{gesamt}</strong><span>{tt("Teile bei dir")}</span></div>
+          <div><strong>{baustellenAnzahl}</strong><span>{tt("Baustellen")}</span></div>
+          <div><strong>{pruefung.length}</strong><span>{tt("in Prüfung")}</span></div>
+        </div>
+      </section>
+
+      {uebergaben.length>0&&<section className="sec"><div className="sec-h"><span className="sec-n">📍</span><span className="sec-t">{tt("ÜBERGABE AM EINSATZORT BESTÄTIGEN")} ({uebergaben.length})</span></div>
+        <div className="sec-b"><div className="hint">{tt("Das Lager hat das Material am dokumentierten Ausgabeort abgelegt. Prüfe es vor Ort und bestätige erst dann den Empfang.")}</div>
+          <div className="ma-mat-grid">{uebergaben.map((b)=>{const a=inventar.find((x)=>x.id===b.artikelId);return <article className="ma-mat-card" key={b.id}>
+            <div className="ma-mat-card-top"><span className="ma-mat-card-icon">📦</span><div><b>{a?.name||b.artikelId}</b><small>{b.baustelle}</small></div><strong className="ma-mat-qty">{b.menge}</strong></div>
+            <div className="ma-mat-handover-info">
+              <b>{tt("Vom Lager übermittelt")}</b>
+              <span>{tt("Zustand bei Ausgabe")}: <strong>{tt(b.zustand || "einsatzbereit")}</strong></span>
+              <span>{tt("Nachricht")}: <strong>{b.notiz || tt("Keine Nachricht")}</strong></span>
+            </div>
+            <UebergabeFoto fileId={b.fotoId} name={b.fotoName}
+              onLoaded={()=>setUebergabeDetails((x)=>x[b.id]?.fotoGeprueft?x:{...x,[b.id]:{...(x[b.id]||{}),fotoGeprueft:true}})} />
+            <div className="hint">{tt("Prüfe Foto, Material und Nachricht. Bestätige den Empfang erst danach.")}</div>
+            <select className="inp" value={uebergabeDetails[b.id]?.zustand||"einsatzbereit"} onChange={(e)=>setUebergabeDetails(x=>({...x,[b.id]:{...(x[b.id]||{}),zustand:e.target.value}}))}>
+              <option value="einsatzbereit">{tt("Einsatzbereit")}</option><option value="gebraucht">{tt("Gebraucht")}</option><option value="beschaedigt">{tt("Beschädigt")}</option><option value="unvollstaendig">{tt("Unvollständig")}</option><option value="defekt">{tt("Defekt")}</option>
+            </select>
+            <input className="inp" value={uebergabeDetails[b.id]?.notiz||""} placeholder={tt("Zustand / Besonderheiten")} onChange={(e)=>setUebergabeDetails(x=>({...x,[b.id]:{...(x[b.id]||{}),notiz:e.target.value}}))}/>
+            <button className="ma-mat-return no-print" disabled={!!b.fotoId&&!uebergabeDetails[b.id]?.fotoGeprueft} onClick={async()=>{if(!window.confirm(tt("Material geprüft und erhalten?")))return;await mat.uebergabeBestaetigen(b.id,maName,uebergabeDetails[b.id]||{zustand:"einsatzbereit"});toast&&toast(tt("Empfang bestätigt"));}}>✓ {tt("Empfang bestätigen")}</button>
+          </article>;})}</div></div></section>}
+
+      <section className="sec ma-mat-open">
+        <div className="sec-h"><span className="sec-n">📦</span>
+          <span className="sec-t">{tt("NOCH BEI MIR")} ({mein.length})</span></div>
+        <div className="sec-b">
+          <div className="hint">{tt("Diese Positionen wurden dir zugeordnet. Wähle eine Karte, wenn du Material ins Lager zurückbringst.")}</div>
+          {!mein.length
+            ? <div className="ma-mat-empty"><span>✓</span><div><b>{tt("Alles zurückgegeben")}</b><small>{tt("Du hast aktuell kein Lager-Material bei dir.")}</small></div></div>
+            : <div className="ma-mat-grid">
+                {mein.map((m) => {
+                  const a = inventar.find((x) => x.id === m.artikelId);
+                  const pending = offeneRueckgabeMenge(rueckgaben, { artikelId: m.artikelId, baustelle: m.baustelle, maId, maName });
+                  return (
+                    <article key={m.artikelId + "|" + m.baustelle} className="ma-mat-card">
+                      <div className="ma-mat-card-top"><span className="ma-mat-card-icon">{matKategorieIcon(m.kategorie)}</span>
+                        <div><b>{m.name}</b><small>{matKategorieLabel(m.kategorie)}</small></div>
+                        <strong className="ma-mat-qty">{m.menge}</strong></div>
+                      <div className="ma-mat-meta"><span>🚧 {m.baustelle}</span><span>🕒 {tt("seit")} {zeit(m.seit)}</span></div>
+                      {pending > 0 && <div className="okrow" style={{ background: "#FFF6E9", color: "#8A4B00" }}>⏳ <span>{pending} {tt("zur Prüfung eingereicht — Bestand noch unverändert")}</span></div>}
+                      {a && <button className="ma-mat-qr-preview no-print" onClick={() => setAktiv(a)}
+                        aria-label={`${tt("QR-Code")} ${m.name}`}>
+                        <QrCode value={matDeepLink(a.id)} size={92} label={matArtikelCode(a)} badge={matKategorieIcon(a.kategorie)} />
+                        <span><b>{tt("Material-QR-Code")}</b><small>{tt("Antippen zum Öffnen oder Zurückbringen")}</small></span>
+                      </button>}
+                      {a && <button className="ma-mat-return no-print" disabled={pending >= m.menge} onClick={() => setAktiv(a)}>↩ {pending >= m.menge ? tt("Rückgabe wird geprüft") : tt("Ins Lager zurückbringen")}</button>}
+                    </article>
+                  );
+                })}
+              </div>}
+        </div>
+      </section>
+
+      {verlauf.length > 0 &&
+        <section className="sec ma-mat-history-sec">
+          <div className="sec-h"><span className="sec-n">🕓</span>
+            <span className="sec-t">{tt("MEIN VERLAUF")} ({verlauf.length})</span></div>
+          <div className="sec-b"><div className="ma-mat-history">
+            {verlauf.map((b) => (
+              <div className="ma-mat-history-row" key={b.id}>
+                <span className={b.typ === "ausgabe" ? "raus" : "rein"}>{b.typ === "rueckgabe" ? "↩" : b.typ === "pruefung" ? "✓" : "➡"}</span>
+                <div><b>{(inventar.find((x) => x.id === b.artikelId) || {}).name || b.artikelId}</b>
+                  <small>{tt(b.typ === "rueckgabe" ? "zurückgebracht" : b.typ === "pruefung"
+                    ? (b.status === "akzeptiert" ? "Rückgabe akzeptiert" : b.status === "abgelehnt" ? "Rückgabe abgelehnt" : "Rückgabe in Prüfung")
+                    : "mitgenommen")} · {b.baustelle || "—"}</small>
+                  {b.pruefer && <small>{tt("Prüfer")}: <b>{b.pruefer}</b>{b.pruefNotiz ? ` · ${b.pruefNotiz}` : ""}</small>}
+                  {b.fotoId && <DokumentLink fileId={b.fotoId} name={b.fotoName || tt("Foto öffnen")} />}</div>
+                {(b.zustand || b.notiz) && <small className="ma-mat-history-doc">
+                  {b.zustand ? `${tt("Zustand")}: ${tt(b.zustand)}` : ""}{b.zustand && b.notiz ? " · " : ""}{b.notiz || ""}
+                </small>}
+                <div className="ma-mat-history-value"><strong>{b.menge}</strong><small>{zeit(b.ts)}</small></div>
+              </div>))}
+          </div></div>
+        </section>}
+
+      {aktiv && (
+        <MaMaterialSheet artikel={aktiv} bewegungen={bewegungen} rueckgaben={rueckgaben} maName={maName} maId={maId} baustellen={baustellen}
+          mein={mein} mat={mat} toast={toast} einheitNr={aktivEinheit} vorgabe={geplanteAusgabe(aktiv,weeks,bewegungen)}
+          onPlanMengeAendern={(v,menge)=>updateWeek&&updateWeek(v.wi,w=>{const m=w.blocks?.[v.bi]?.mat?.[v.mi];if(m)m.menge=menge;})}
+          onClose={() => {setAktiv(null);setAktivEinheit(null);}} />
+      )}
+      {scan && (
+        <MaterialScan inventar={inventar} toast={toast}
+          onErkannt={(id,unit) => { setScan(false); const a = inventar.find((x) => x.id === id); if (a) {setAktivEinheit(unit);setAktiv(a);} }}
+          onClose={() => setScan(false)} />
+      )}
+    </div>
+  );
+}
+
+// ---------- Feuille MA : mitnehmen / zurückbringen (empfänger = le MA) ----------
+function MaMaterialSheet({ artikel, bewegungen, rueckgaben = [], maName, maId, baustellen = [], mein = [], mat, toast, onClose,
+  einheitNr=null, vorgabe=null, onPlanMengeAendern }) {
+  const [modus, setModus] = useState(null); // 'nehmen' | 'zurueck'
+  const [baustelle, setBaustelle] = useState(vorgabe?.baustelle || baustellen[0] || "");
+  const [menge, setMenge] = useState(einheitNr?"1":String(vorgabe?.menge||1));
+  const [foto, setFoto] = useState(null);
+  const [notiz, setNotiz] = useState("");
+  const [zustand, setZustand] = useState("einsatzbereit");
+  const [busy, setBusy] = useState(false);
+  const stand = useMemo(() => artikelStand(artikel, bewegungen), [artikel, bewegungen]);
+  const meineDavon = mein.filter((m) => m.artikelId === artikel.id);
+  const mengeNum = +String(menge).replace(",", ".");
+  const rueckOffen = (meineDavon.find((m) => m.baustelle === baustelle) || {}).menge || 0;
+  const schonPruefung = offeneRueckgabeMenge(rueckgaben, { artikelId: artikel.id, baustelle, maId, maName });
+  const rueckMax = Math.max(0, rueckOffen - schonPruefung);
+  const nehmenUngueltig = !(mengeNum > 0) || mengeNum > stand.imLager;
+  const rueckUngueltig = !(mengeNum > 0) || mengeNum > rueckMax;
+
+  const buchen = async (typ) => {
+    setBusy(true);
+    try {
+      if (typ === "nehmen") {
+        await mat.bewegungBuchen({ artikelId: artikel.id, typ: "ausgabe", einheitNr,
+          baustelle, menge, wer: maName, empfaenger: maName, empfaengerId: maId, zustand, notiz });
+        if(vorgabe&&onPlanMengeAendern&&Number(menge)!==Number(vorgabe.menge))onPlanMengeAendern(vorgabe,einheitNr?1:Number(menge));
+        toast && toast("✓ " + tt("Mitgenommen") + " · " + menge);
+      } else {
+        if (!foto) throw new Error("Foto der Rückgabe ist Pflicht");
+        const pf = await prepFile(foto, 1600);
+        const fotoId = (typeof crypto !== "undefined" && crypto.randomUUID) ? crypto.randomUUID() : "matfoto-" + Date.now();
+        await saveFile(fotoId, pf);
+        await mat.rueckgabeEinreichen({ artikelId: artikel.id, baustelle, menge, maId, maName,
+          fotoId, fotoName: pf.name, notiz, zustand, einheitNr });
+        toast && toast("✓ " + tt("Rückgabe zur Prüfung eingereicht"));
+      }
+      onClose();
+    } catch (e) { toast && toast(tt(e.message), "err"); }
+    setBusy(false);
+  };
+
+  return (
+    <div className="modal-bg" onClick={onClose}>
+      <div className="modal ma-mat-sheet" onClick={(e) => e.stopPropagation()}>
+          <div className="modal-h"><b>📦 {artikel.name}{einheitNr?` · ${tt("Einheit")} ${einheitNr}`:""}</b><button className="linkbtn" onClick={onClose}>✕</button></div>
+        <div className="modal-b">
+          <div style={{ display: "flex", gap: 14, alignItems: "center", flexWrap: "wrap" }}>
+            <QrCode value={matDeepLink(artikel.id,undefined,einheitNr)} size={110} label={matArtikelCode(artikel)+(einheitNr?`-${String(einheitNr).padStart(3,"0")}`:"")} badge={matKategorieIcon(artikel.kategorie)} />
+            <div style={{ flex: 1, minWidth: 140 }}>
+              <div className="fns">{matKategorieLabel(artikel.kategorie)}</div>
+              <div className="fns" style={{ marginTop: 4 }}>{tt("Im Lager")}: <b>{stand.imLager}</b></div>
+              {meineDavon.length > 0 && <div className="fns">{tt("Du hast draußen")}: <b>{meineDavon.reduce((s, m) => s + m.menge, 0)}</b></div>}
+            </div>
+          </div>
+
+          {!modus && (
+            <div className="kf-lt-akt" style={{ marginTop: 12 }}>
+              {!meineDavon.length&&<button className="btn-prim" onClick={() => { setModus("nehmen"); setBaustelle(vorgabe?.baustelle||baustellen[0] || ""); setMenge(einheitNr?"1":String(vorgabe?.menge||1)); }}>➡ {tt("Mitnehmen (auf die Baustelle)")}</button>}
+              <button className="btn-ghost" disabled={!meineDavon.length}
+                onClick={() => { const erste=meineDavon[0];const bs=erste?erste.baustelle:"";
+                  const pend=offeneRueckgabeMenge(rueckgaben,{artikelId:artikel.id,baustelle:bs,maId,maName});
+                  setModus("zurueck");setBaustelle(bs);setMenge(String(Math.max(0,erste?erste.menge-pend:1)));setFoto(null); }}>↩ {tt("Zurückbringen (ins Lager)")}</button>
+            </div>
+          )}
+
+          {modus === "nehmen" && (
+            <div className="fp-form" style={{ marginTop: 10 }}>
+              {vorgabe&&<div className="okrow" style={{gridColumn:"1/-1"}}>📅 <span>{tt("Aus Einsatzplan übernommen")}: <b>{vorgabe.baustelle}</b> · {vorgabe.menge}</span></div>}
+              <label className="lbl">{tt("Für welche Baustelle?")} *
+                <input className="inp" list="ma-mat-baustellen" value={baustelle} onChange={(e) => setBaustelle(e.target.value)} />
+                <datalist id="ma-mat-baustellen">{baustellen.map((b) => <option key={b} value={b} />)}</datalist></label>
+              <label className="lbl">{tt("Menge")} *
+                <input className="inp" type="number" step="1" min="0" inputMode="decimal" value={menge} readOnly={!!einheitNr} onChange={(e) => setMenge(e.target.value)} /></label>
+              <label className="lbl">{tt("Zustand bei Mitnahme")} *
+                <select className="inp" value={zustand} onChange={(e)=>setZustand(e.target.value)}><option value="einsatzbereit">{tt("Einsatzbereit")}</option><option value="gebraucht">{tt("Gebraucht")}</option><option value="beschaedigt">{tt("Beschädigt")}</option><option value="unvollstaendig">{tt("Unvollständig")}</option><option value="defekt">{tt("Defekt")}</option></select></label>
+              <label className="lbl">{tt("Dokumentation / Notiz")}<input className="inp" value={notiz} onChange={(e)=>setNotiz(e.target.value)} placeholder={tt("Zustand, Zubehör, Besonderheiten")}/></label>
+              <div className="kf-lt-akt" style={{ gridColumn: "1 / -1" }}>
+                <button className="btn-prim" disabled={busy || !clean(baustelle) || nehmenUngueltig} onClick={() => buchen("nehmen")}>✓ {tt("Mitnehmen")}</button>
+                <button className="btn-ghost sm" disabled={busy} onClick={() => setModus(null)}>{tt("Abbrechen")}</button>
+              </div>
+              {mengeNum > stand.imLager && <div className="hint ma-mat-form-error">{tt("Diese Menge ist nicht im Lager verfügbar.")}</div>}
+            </div>
+          )}
+
+          {modus === "zurueck" && (
+            <div className="fp-form" style={{ marginTop: 10 }}>
+              <label className="lbl">{tt("Von welcher Baustelle?")} *
+                <select className="inp" value={baustelle} onChange={(e) => setBaustelle(e.target.value)}>
+                  {meineDavon.map((m) => <option key={m.baustelle} value={m.baustelle}>{m.baustelle} ({m.menge})</option>)}
+                </select></label>
+              <label className="lbl">{tt("Menge")} *
+                <input className="inp" type="number" step="1" min="0" inputMode="decimal" value={menge} onChange={(e) => setMenge(e.target.value)} /></label>
+              <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Foto des zurückgegebenen Materials")} *
+                <input className="inp" type="file" accept="image/*" capture="environment" onChange={(e) => setFoto(e.target.files && e.target.files[0])} /></label>
+              <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Zustand bei Rückgabe")} *
+                <select className="inp" value={zustand} onChange={(e)=>setZustand(e.target.value)}><option value="einsatzbereit">{tt("Einsatzbereit")}</option><option value="gebraucht">{tt("Gebraucht")}</option><option value="beschaedigt">{tt("Beschädigt")}</option><option value="unvollstaendig">{tt("Unvollständig")}</option><option value="defekt">{tt("Defekt")}</option></select></label>
+              <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Notiz (optional)")}
+                <input className="inp" value={notiz} onChange={(e) => setNotiz(e.target.value)} placeholder={tt("Zustand / Besonderheiten")} /></label>
+              <div className="hint" style={{ gridColumn: "1 / -1" }}>{tt("Der Lagerbestand wird erst nach der Freigabe durch den Material-Manager aktualisiert.")}</div>
+              <div className="kf-lt-akt" style={{ gridColumn: "1 / -1" }}>
+                <button className="btn-prim" disabled={busy || rueckUngueltig || !foto} onClick={() => buchen("zurueck")}>✓ {tt("Zur Prüfung senden")}</button>
+                <button className="btn-ghost sm" disabled={busy} onClick={() => setModus(null)}>{tt("Abbrechen")}</button>
+              </div>
+              {rueckMax <= 0 && schonPruefung > 0
+                ? <div className="hint ma-mat-form-error">{tt("Diese Rückgabe wird bereits vollständig geprüft.")}</div>
+                : mengeNum > rueckMax && <div className="hint ma-mat-form-error">{tt("Du kannst nicht mehr zurückgeben, als dir zugeordnet ist.")}</div>}
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

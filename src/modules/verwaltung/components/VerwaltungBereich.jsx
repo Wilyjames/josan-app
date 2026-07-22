@@ -10,7 +10,7 @@
 //    · medizinisch  — medizinische Unterlagen (Art. 9 DSGVO, accès loggé)
 // ============================================================
 import { useMemo, useRef, useState } from "react";
-import { tt } from "../../../i18n.js";
+import { tt, activeLocale } from "../../../i18n.js";
 import { dateLabel } from "../../../lib/dates.js";
 import { clean, euro } from "../../../lib/format.js";
 import { prepFile, saveFile, getFile, downloadDataUrl } from "../../../lib/files.js";
@@ -538,7 +538,11 @@ function KostenTab({ vw, mitarbeiter, toast, baustellen = [] }) {
                   {KOSTEN_VERTEILUNG.map((v) => <option key={v} value={v}>{tt(verteilungLabel(v))}</option>)}
                 </select></label>
               <label className="lbl">{tt("Baustelle (optional, für direkte Zuordnung)")}
-                <input className="inp" value={form.baustelle} onChange={(e) => setForm({ ...form, baustelle: e.target.value })} /></label>
+                <select className="inp" value={form.baustelle || ""} onChange={(e) => setForm({ ...form, baustelle: e.target.value })}>
+                  <option value="">{tt("— keine Baustelle —")}</option>
+                  {form.baustelle && !baustellen.includes(form.baustelle) && <option value={form.baustelle}>{form.baustelle} · {tt("nicht mehr vorhanden")}</option>}
+                  {baustellen.map((b)=><option key={b} value={b}>{b}</option>)}
+                </select></label>
               <label className="lbl">{tt("Fahrzeug (Leasing/Versicherung — aus Fuhrpark)")}
                 <select className="inp" value={form.fahrzeugId || ""} onChange={(e) => setForm({ ...form, fahrzeugId: e.target.value })}>
                   <option value="">{tt("— kein Fahrzeug —")}</option>
@@ -561,7 +565,7 @@ function KostenTab({ vw, mitarbeiter, toast, baustellen = [] }) {
                 <tr key={p.id}>
                   <td className="b">{tt(kostenLabel(p))}</td>
                   <td>{p.bezeichnung || "—"}</td>
-                  <td>{p.fahrzeugId ? "🚗 " + fahrzeugName(p.fahrzeugId) : p.baustelle ? "🏗 " + p.baustelle : p.mitarbeiterId ? "👤 " + ((mitarbeiter.find((m) => m.id === p.mitarbeiterId) || {}).name || p.mitarbeiterId) : tt("global")}</td>
+                  <td>{p.fahrzeugId ? "🚗 " + fahrzeugName(p.fahrzeugId) : p.baustelle ? <span className={!baustellen.includes(p.baustelle)?"neg":""}>🏗 {p.baustelle}{!baustellen.includes(p.baustelle)?" · "+tt("nicht mehr vorhanden"):""}</span> : p.mitarbeiterId ? "👤 " + ((mitarbeiter.find((m) => m.id === p.mitarbeiterId) || {}).name || p.mitarbeiterId) : tt("global")}</td>
                   <td>{tt(verteilungLabel(p.verteilungsregel))}</td>
                   <td>{tag(p.datum)}</td>
                   <td className="r b">{euro(p.betrag)}</td>
@@ -695,7 +699,7 @@ function MedizinischTab({ vw, mitarbeiter, toast, akteur }) {
               <tbody>
                 {vw.medizinischZugriffe.map((z) => (
                   <tr key={z.id}>
-                    <td>{new Date(z.ts).toLocaleString("de-DE")}</td>
+                    <td>{new Date(z.ts).toLocaleString(activeLocale())}</td>
                     <td>{medById.get(z.mitarbeiterId) || z.mitarbeiterId}</td>
                     <td>{z.akteur}</td>
                   </tr>

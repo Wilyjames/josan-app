@@ -42,10 +42,14 @@ window.storage = {
       .on(
         "postgres_changes",
         { event: "*", schema: "public", table: "app_state" },
-        () => {
+        (payload) => {
           try {
-            onChange();
-          } catch (e) {}
+            onChange({
+              key: (payload && payload.new && payload.new.key)
+                || (payload && payload.old && payload.old.key) || null,
+              eventType: payload && payload.eventType,
+            });
+          } catch { /* un abonné ne doit jamais interrompre le canal temps réel */ }
         }
       )
       .subscribe();

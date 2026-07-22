@@ -28,6 +28,26 @@ const CSS = `
 .jg-tab.on{background:linear-gradient(135deg,#D4BC85,#B99A56);color:#12253D;box-shadow:0 6px 16px rgba(185,154,86,.3)}
 .jg-link{display:block;width:100%;background:none;border:none;color:#AEB9C6;font-size:12px;font-weight:700;text-decoration:underline;cursor:pointer;font-family:inherit;margin-top:12px}
 .jg-link:hover{color:#fff}
+.jg-mobile-credit{display:none}
+@media(max-width:560px){
+  .jg-root{overflow-x:hidden!important;overflow-y:auto!important}
+  .jg-wrap{box-sizing:border-box;width:100%;min-height:100svh!important;padding:max(14px,env(safe-area-inset-top)) 12px max(18px,env(safe-area-inset-bottom))!important}
+  .jg-wrap>img{max-width:62vw;margin-bottom:8px!important}
+  .jg-wrap>h1{max-width:100%;line-height:.98!important}
+  .jg-wrap>p:first-of-type{margin-top:9px!important}
+  .jg-wrap>p:nth-of-type(2){margin-bottom:12px!important}
+  .jg-wrap>form{box-sizing:border-box;width:100%!important;max-width:380px!important;padding:18px!important}
+  .jg-tabs{margin-bottom:10px}
+  .jg-inp{box-sizing:border-box;width:100%}
+  .jg-mobile-credit{display:block;margin-top:2px;padding:0;color:rgba(255,255,255,.55);font-size:11.5px;line-height:1.5;text-align:center}
+  .jg-mobile-credit b{color:#D4BC85;font-weight:800}
+  .jg-desktop-credit{display:none}
+}
+@media(max-width:350px){
+  .jg-wrap{padding-left:9px!important;padding-right:9px!important}
+  .jg-wrap>form{padding:15px!important;border-radius:16px!important}
+  .jg-tab{padding-left:5px;padding-right:5px;font-size:12.5px}
+}
 `;
 
 export default function AuthGate() {
@@ -208,8 +228,9 @@ export default function AuthGate() {
           <div style={{ color: "#7E8B9C", fontSize: 12, marginTop: 12, lineHeight: 1.5 }}>
             Anmeldung mit E-Mail und Passwort.
           </div>
+          <div className="jg-mobile-credit">© 2026 · Entwickelt von <b>Romuald Wilfrid Nya</b></div>
         </form>
-        <div style={{ color: "rgba(255,255,255,.55)", fontSize: 11.5, marginTop: 18, textAlign: "center", letterSpacing: ".02em", textShadow: "0 1px 8px rgba(0,0,0,.6)" }}>
+        <div className="jg-desktop-credit" style={{ color: "rgba(255,255,255,.55)", fontSize: 11.5, marginTop: 18, textAlign: "center", letterSpacing: ".02em", textShadow: "0 1px 8px rgba(0,0,0,.6)" }}>
           © {new Date().getFullYear()} · Entwickelt von <span style={{ color: "#D4BC85", fontWeight: 700 }}>Romuald Wilfrid Nya</span>
         </div>
       </div>
@@ -225,7 +246,7 @@ const inp = {
 
 const eyeBtn = { position: "absolute", right: 8, top: "50%", transform: "translateY(-50%)", background: "none", border: "none", cursor: "pointer", fontSize: 17, opacity: .75, padding: 4, lineHeight: 1 };
 const formStyle = {
-  width: "100%", maxWidth: 380, background: "rgba(255,255,255,.07)",
+  width: "100%", maxWidth: 380, boxSizing: "border-box", background: "rgba(255,255,255,.07)",
   backdropFilter: "blur(16px)", WebkitBackdropFilter: "blur(16px)",
   border: "1px solid rgba(255,255,255,.16)", borderRadius: 20, padding: 24,
   boxShadow: "0 30px 80px rgba(0,0,0,.5)",

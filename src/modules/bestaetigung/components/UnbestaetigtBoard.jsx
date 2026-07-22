@@ -13,7 +13,7 @@
 //   3. Planungs-Fälle de la semaine (miroir KV de la table P1).
 // ============================================================
 import { useState } from "react";
-import { tt, ttFor } from "../../../i18n.js";
+import { tt, ttFor, activeLocale } from "../../../i18n.js";
 import { waLink, uid } from "../../../lib/format.js";
 import { maByName } from "../../../lib/lohn.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
@@ -143,7 +143,7 @@ export default function UnbestaetigtBoard({ week, data, drole, waState, conf, se
             <div className="ub-meta">
               {z.gesendetAm
                 ? <>📤 {tt("Plan gesendet")} {vorZeit(z.gesendetAm)} · ⏳ {tt("Deadline")}{" "}
-                    {new Date(z.deadline).toLocaleString("de-DE", { weekday: "short", hour: "2-digit", minute: "2-digit" })}
+                    {new Date(z.deadline).toLocaleString(activeLocale(), { weekday: "short", hour: "2-digit", minute: "2-digit" })}
                     {z.ueberfaellig && <b className="ub-late"> · {tt("überfällig")}</b>}</>
                 : <i>📤 {tt("Plan noch nicht gesendet")}</i>}
               <span className={"ub-stufe s" + z.stufe} title={tt("Eskalationsstufe der Erinnerungen")}>
@@ -194,7 +194,7 @@ export default function UnbestaetigtBoard({ week, data, drole, waState, conf, se
               <span className={"bst-pill " + (r.antwort === "bestaetigt" ? "gruen" : "rot")} style={{ marginLeft: 8 }}>
                 {r.antwort === "bestaetigt" ? "✓ " + tt("bestätigt") : "✕ " + tt("abgelehnt")}</span>
               {r.grund && <span className="bst-grund"> „{r.grund}“</span>}</div>
-            <div className="ub-meta">📩 {tt("empfangen")} {vorZeit(r.empfangen_am)} · {tt("erfasst von")} {r.erfasst_von || "—"} ({new Date(r.erfasst_am).toLocaleString("de-DE", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })})</div>
+            <div className="ub-meta">📩 {tt("empfangen")} {vorZeit(r.empfangen_am)} · {tt("erfasst von")} {r.erfasst_von || "—"} ({new Date(r.erfasst_am).toLocaleString(activeLocale(), { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })})</div>
           </div>
           {darf && <div className="ub-btns no-print">
             <button className="bst-ok" disabled={busy} onClick={() => validiere(r)}>✓ {tt("Validieren & übernehmen")}</button>
@@ -207,7 +207,7 @@ export default function UnbestaetigtBoard({ week, data, drole, waState, conf, se
         {entschiedene.map((r) => (<span key={r.id} className={"ub-hist-i " + r.st}>
           {r.st === "validiert" ? "✓" : "✕"} {r.name} · {r.umfang === "woche" ? tt("Ganze Woche") : tt("Schicht")} {r.antwort === "bestaetigt" ? tt("bestätigt") : tt("abgelehnt")}
           {" — "}{r.st === "validiert" ? tt("validiert") : tt("verworfen")} · {r.entschieden_von || "—"} ·{" "}
-          {new Date(r.entschieden_am).toLocaleString("de-DE", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}
+          {new Date(r.entschieden_am).toLocaleString(activeLocale(), { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}
           {(r.uebersprungen || []).length > 0 && ` · ${(r.uebersprungen).length} ${tt("übersprungen")}`}</span>))}
       </div>}
     </section>
@@ -217,7 +217,7 @@ export default function UnbestaetigtBoard({ week, data, drole, waState, conf, se
       <div className="sec-h"><span className="sec-n">⚠</span>
         <span className="sec-t">{tt("PLANUNGS-FÄLLE")} ({ub.offeneFaelle.length})</span></div>
       {ub.offeneFaelle.length ? ub.offeneFaelle.map((f) => (<div key={f.id} className="ub-fall">
-        <div className="ub-fall-t"><b>{f.name}</b> · {new Date(f.created_at).toLocaleString("de-DE", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}</div>
+        <div className="ub-fall-t"><b>{f.name}</b> · {new Date(f.created_at).toLocaleString(activeLocale(), { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}</div>
         <div className="ub-fall-b">{f.beschreibung}</div>
         {darf && <button className="btn-ghost sm no-print" disabled={busy}
           onClick={async () => { await rueckRepository.fallErledigt(f.id, wer); toast(tt("Fall als entschieden markiert")); ub.refresh(); }}>

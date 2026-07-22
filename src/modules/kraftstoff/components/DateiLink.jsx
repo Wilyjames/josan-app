@@ -6,9 +6,10 @@
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { getFile, downloadDataUrl } from "../../../lib/files.js";
+import DateiVorschau from "../../../components/DateiVorschau.jsx";
 
-export default function DateiLink({ dateiId, name }) {
-  const [bild, setBild] = useState(null); // { name, data } quand l'aperçu est ouvert
+export default function DateiLink({ dateiId, name, onOpened }) {
+  const [bild, setBild] = useState(null); // fichier affiché dans l'aperçu
   const [laedt, setLaedt] = useState(false);
   if (!dateiId) return null;
 
@@ -18,7 +19,8 @@ export default function DateiLink({ dateiId, name }) {
     try {
       const f = await getFile(dateiId);
       if (!f) return;
-      if (String(f.type || "").startsWith("image/")) setBild(f);
+      onOpened && onOpened(f);
+      if (String(f.type || "").startsWith("image/") || String(f.type || "").includes("pdf")) setBild(f);
       else downloadDataUrl(f.name || name || "datei", f.data);
     } finally { setLaedt(false); }
   };
@@ -28,7 +30,7 @@ export default function DateiLink({ dateiId, name }) {
       <button className="linkbtn" onClick={oeffnen}>
         📎 {name || tt("Dokument")} {laedt ? "…" : bild ? "▴" : "▾"}
       </button>
-      {bild && <img className="kf-datei-bild" src={bild.data} alt={bild.name || ""} />}
+      {bild && <DateiVorschau file={bild} name={name} onClose={() => setBild(null)} />}
     </span>
   );
 }

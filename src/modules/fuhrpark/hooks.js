@@ -17,12 +17,13 @@ export function useFuhrpark() {
     queryKey: ["fuhrpark", "uebersicht"],
     queryFn: () => fuhrparkRepository.uebersicht(),
   });
-  const daten = q.data || { fahrzeuge: [], zuordnungen: [], einstellungen: {}, ereignisse: [], kfzKosten: [] };
+  const daten = q.data || { fahrzeuge: [], zuordnungen: [], einstellungen: {}, ereignisse: [], kfzKosten: [], versicherungen: [] };
 
   return useMemo(() => {
     const refresh = () => {
       queryClient.invalidateQueries({ queryKey: ["fuhrpark"] });
       queryClient.invalidateQueries({ queryKey: ["kraftstoff"] });
+      queryClient.invalidateQueries({ queryKey: ["statistik"] });
     };
     const aktion = (fn) => async (args) => {
       const r = await fn(args);
@@ -36,8 +37,10 @@ export function useFuhrpark() {
       einstellungen: daten.einstellungen,
       ereignisse: daten.ereignisse || [],
       kfzKosten: daten.kfzKosten || [],
+      versicherungen: daten.versicherungen || [],
       refresh,
       speichern: aktion((a) => fuhrparkRepository.speichern(a)),
+      loeschen: aktion((a) => fuhrparkRepository.loeschen(a)),
       zuordnen: aktion((a) => fuhrparkRepository.zuordnen(a)),
       zuordnenPeriode: aktion((a) => fuhrparkRepository.zuordnungPeriodeSpeichern(a)),
       periodeBearbeiten: aktion((a) => fuhrparkRepository.zuordnungPeriodeBearbeiten(a)),
@@ -47,6 +50,8 @@ export function useFuhrpark() {
       ereignisLoeschen: aktion((a) => fuhrparkRepository.ereignisLoeschen(a)),
       kfzKostenSpeichern: aktion((a) => fuhrparkRepository.kfzKostenSpeichern(a)),
       kfzKostenLoeschen: aktion((a) => fuhrparkRepository.kfzKostenLoeschen(a)),
+      versicherungSpeichern: aktion((a) => fuhrparkRepository.versicherungSpeichern(a)),
+      versicherungLoeschen: aktion((a) => fuhrparkRepository.versicherungLoeschen(a)),
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [q.data, q.isLoading]);

@@ -10,7 +10,7 @@
 //    · berichte  — Berichte, die die Abteilungen hochmelden
 // ============================================================
 import { useMemo, useState } from "react";
-import { tt } from "../../../i18n.js";
+import { tt, activeLocale } from "../../../i18n.js";
 import { euro, clean } from "../../../lib/format.js";
 import { dateLabel } from "../../../lib/dates.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
@@ -207,7 +207,7 @@ function ZahlenCockpit({ zahlen, mitarbeiter, ko, akteur, benutzerVorname = "", 
             const jetzt = new Date();
             const h = jetzt.getHours();
             const gruss = h < 11 ? "Guten Morgen" : h < 18 ? "Guten Tag" : "Guten Abend";
-            const datum = jetzt.toLocaleDateString("de-DE", { weekday: "long", day: "2-digit", month: "long" });
+            const datum = jetzt.toLocaleDateString(activeLocale(), { weekday: "long", day: "2-digit", month: "long" });
             const prio = digestPunkte.slice().sort((a, b) => b.n - a.n)[0];
             return (
               <div className="kf-item blau" style={{ marginBottom: 10 }}>

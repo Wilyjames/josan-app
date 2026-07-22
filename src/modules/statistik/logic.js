@@ -28,6 +28,7 @@
 // ============================================================
 import { clean } from "../../lib/format.js";
 
+import { activeLocale } from "../../i18n.js";
 // ---------- Arrondi au centime (agrégats en centimes entiers) ----------
 export const ct = (x) => Math.round((+x || 0) * 100);
 export const eur2 = (cents) => cents / 100;
@@ -79,7 +80,7 @@ export function periodenTitel(key, periode) {
   if (periode === "woche") { const [y, w] = key.split("-W"); return `KW ${w}/${y}`; }
   if (periode === "monat") {
     const [y, m] = key.split("-").map(Number);
-    return new Date(y, m - 1, 1).toLocaleDateString("de-DE", { month: "long", year: "numeric" });
+    return new Date(y, m - 1, 1).toLocaleDateString(activeLocale(), { month: "long", year: "numeric" });
   }
   return key;
 }
@@ -558,7 +559,7 @@ export function defizitAnalyse(row, alle = []) {
 }
 
 function eurStr(x) {
-  return (Math.round((+x || 0) * 100) / 100).toLocaleString("de-DE", {
+  return (Math.round((+x || 0) * 100) / 100).toLocaleString(activeLocale(), {
     minimumFractionDigits: 2, maximumFractionDigits: 2,
   }) + " €";
 }

@@ -7,8 +7,9 @@
 //  lecture + accusé « gelesen ».
 // ============================================================
 import { useRef, useState } from "react";
-import { tt } from "../../../i18n.js";
-import { prepFile, saveFile, getFile, downloadDataUrl } from "../../../lib/files.js";
+import { tt, activeLocale } from "../../../i18n.js";
+import { prepFile, saveFile, getFile } from "../../../lib/files.js";
+import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { uid } from "../../../lib/format.js";
 import { useAnschlaege } from "../hooks.js";
 import { ZIELGRUPPEN } from "../logic.js";
@@ -33,6 +34,7 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
   const dateiRef = useRef(null);
   const dateiIdRef = useRef(null);
   const [busy, setBusy] = useState(false);
+  const [vorschau, setVorschau] = useState(null);
 
   const dateiWaehlen = async (ev) => {
     const f = ev.target.files && ev.target.files[0];
@@ -65,7 +67,7 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
     if (!a.dateiId) return;
     const f = await getFile(a.dateiId);
     if (!f) return toast && toast(tt("Datei nicht gefunden"), "err");
-    downloadDataUrl(a.dateiName || "Anhang", f.data);
+    setVorschau({ ...f, name: f.name || a.dateiName || "Anhang" });
   };
 
   const loeschen = async (a) => {
@@ -76,6 +78,7 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
 
   return (
     <section className="sec anschlaege">
+      {vorschau && <DateiVorschau file={vorschau} onClose={() => setVorschau(null)} />}
       <div className="sec-h"><span className="sec-n">📌</span><span className="sec-t">{tt("SCHWARZES BRETT")}</span>
         {an.ungelesen > 0 && <span className="sec-act"><span className="wchip red">{an.ungelesen} {tt("neu")}</span></span>}</div>
       <div className="sec-sub">{tt("Aushänge & Ankündigungen für alle oder gezielte Gruppen — mit Lesebestätigung.")}</div>
@@ -118,14 +121,14 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
                       <span className="wchip" title={tt("Zielgruppe")}>{zielgruppeLabel(a.zielgruppe)}</span>
                       {a.gueltigBis && <span className="fns">{tt("bis")} {revDatum(a.gueltigBis)}</span>}
                       <span className="grow" />
-                      {darfVerwalten && <button className="edp-del" title={tt("Löschen")} onClick={() => loeschen(a)}>×</button>}
+                      {darfVerwalten && <button className="edp-del" title={tt("Löschen")} onClick={() => loeschen(a)}>{tt("×")}</button>}
                     </div>
                     <div className="an-item-text">{a.text}</div>
                     {a.dateiName && (
                       <button className="linkbtn" onClick={() => oeffnenDatei(a)}>📎 {a.dateiName}</button>
                     )}
                     <div className="an-item-f">
-                      <span className="fns">{a.von}{a.ts ? " · " + new Date(a.ts).toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit" }) : ""}</span>
+                      <span className="fns">{a.von}{a.ts ? " · " + new Date(a.ts).toLocaleDateString(activeLocale(), { day: "2-digit", month: "2-digit" }) : ""}</span>
                       <span className="grow" />
                       {darfVerwalten
                         ? <span className="fns">{b.gelesen}{gesamt ? "/" + gesamt : ""} {tt("gelesen")}</span>

@@ -5,12 +5,13 @@
 // inventarRadar) — correction 18.07.
 import { describe, it, expect } from "vitest";
 import {
-  mengeZahl, materialVerlauf, verlaufFiltern, materialBestand,
+  mengeZahl, materialVerlauf, materialDokumentVerlauf, verlaufFiltern, materialBestand,
   rueckgabeRadar, radarWert, nachbestellRadar, stornoMaterial, materialKachel,
   normName, mengeDraussen, lagerInventar, inventarRadar, inventarKennzahlen,
   inventarArtikelFehler,
-  matArtikelCode, scanArtikelId, artikelStand, baustelleEnde, offeneRueckgaben, verfolgungKennzahlen,
-  materialVorschlaege, letzterEmpfaenger, matKategorieIcon,
+  matArtikelCode, scanArtikelId, scanArtikel, qrEinheiten, geplanteAusgabe, artikelStand, baustelleEnde, offeneRueckgaben, verfolgungKennzahlen,
+  materialVorschlaege, letzterEmpfaenger,
+  meinMaterial, materialEngpass, materialWochenBericht, materialPlanStatus, offeneRueckgabeMenge,
 } from "../logic.js";
 
 // Deux semaines : matériel sorti « auf Baustelle » il y a longtemps (radar)
@@ -58,6 +59,15 @@ describe("materialVerlauf", () => {
     expect(v[0].baustelle).toBe("Baustelle Beta"); // semaine la plus récente d'abord
     const stor = v.find((x) => x.baustelle === "Baustelle Beta" && x.dtag === 1);
     expect(stor.dayStatus).toBe("Storniert");
+  });
+  it("garde le premier Baustellenkasten en premier le même jour et supprime les lignes vides", () => {
+    const wk = [{ tag: "03.08", monday: "2026-08-03", blocks: [
+      { titles: ["Premier", "", "", "", "", "", ""], days: [{}, {}, {}, {}, {}, {}, {}], mat: [{ tag: 0, name: "ATWS", menge: 1 }, { tag: 0, name: "", menge: "" }] },
+      { titles: ["Deuxième", "", "", "", "", "", ""], days: [{}, {}, {}, {}, {}, {}, {}], mat: [{ tag: 0, name: "Box", menge: 1 }] },
+    ] }];
+    const v = materialVerlauf(wk);
+    expect(v.map((x) => x.baustelle)).toEqual(["Premier", "Deuxième"]);
+    expect(v).toHaveLength(2);
   });
 });
 
@@ -315,5 +325,119 @@ describe("materialVorschlaege + letzterEmpfaenger", () => {
   it("letzterEmpfaenger retourne le dernier porteur", () => {
     expect(letzterEmpfaenger(bew, "atws1", "Bf Süd")).toBe("Ben Klar");
     expect(letzterEmpfaenger(bew, "atws1", "Andere")).toBe("");
+  });
+});
+
+// ============================================================
+//  Côté MA + alerte Engpass + Bericht par chantier
+// ============================================================
+describe("meinMaterial / materialEngpass / materialWochenBericht", () => {
+  const inv2 = [
+    { id: "g1", name: "Absperrgitter", bestand: 10, mindest: 4, kategorie: "absperrung" },
+    { id: "s1", name: "Spezialzange", bestand: 0, mindest: 0, kategorie: "werkzeug" },
+  ];
+  const bew2 = [
+    { id: "m1", artikelId: "g1", typ: "ausgabe", baustelle: "Bf Nord", menge: 6, empfaenger: "Ben Klar", wer: "Ben Klar", ts: "2026-07-10T08:00:00" },
+    { id: "m2", artikelId: "g1", typ: "rueckgabe", baustelle: "Bf Nord", menge: 2, wer: "Ben Klar", ts: "2026-07-14T08:00:00" },
+  ];
+
+  it("meinMaterial : ce que le MA a pris moins rendu (par Baustelle)", () => {
+    const mine = meinMaterial(inv2, bew2, "Ben Klar");
+    expect(mine).toHaveLength(1);
+    expect(mine[0]).toMatchObject({ name: "Absperrgitter", baustelle: "Bf Nord", menge: 4 });
+    expect(meinMaterial(inv2, bew2, "Andere Person")).toHaveLength(0);
+  });
+
+  it("réserve le stock entre plusieurs chantiers planifiés", () => {
+    const wk = [{ tag: "x", monday: "2026-08-03", blocks: [
+      { titles: ["Bf A"], days: [{ uhrzeit: "07-15" }], mat: [{ tag: 0, name: "Absperrgitter", menge: 6 }] },
+      { titles: ["Bf B"], days: [{ uhrzeit: "07-15" }], mat: [{ tag: 0, name: "Absperrgitter", menge: 6 }] },
+    ] }];
+    const eng = materialEngpass([{ id: "g", name: "Absperrgitter", bestand: 10 }], [], wk, { now: new Date("2026-08-03") });
+    expect(eng).toHaveLength(1);
+    expect(eng[0]).toMatchObject({ baustelle: "Bf B", fehlt: 2, reserviert: 6 });
+  });
+
+  it("le QR donne le statut par défaut et une restitution en attente reste en Prüfung", () => {
+    const a = { id: "a1", name: "ATWS", bestand: 2 };
+    const m = { artikelId: "a1", name: "ATWS", menge: 1 };
+    const bew = [{ artikelId: "a1", typ: "ausgabe", menge: 1, baustelle: "Bf", empfaenger: "Ben", ts: "2026-07-20T08:00:00Z" }];
+    expect(materialPlanStatus(m, "Bf", [a], bew, [])).toMatchObject({ status: "bei Mitarbeiter", standort: "Ben" });
+    const req = [{ artikelId: "a1", baustelle: "Bf", maName: "Ben", menge: 1, status: "pruefung" }];
+    expect(offeneRueckgabeMenge(req, { artikelId: "a1", baustelle: "Bf", maName: "Ben" })).toBe(1);
+    expect(materialPlanStatus(m, "Bf", [a], bew, req).status).toBe("Rückgabe in Prüfung");
+    const retour = [...bew, { id: "r1", artikelId: "a1", typ: "rueckgabe", menge: 1,
+      baustelle: "Bf", zustand: "einsatzbereit", ts: "2026-07-20T10:00:00Z" }];
+    expect(materialPlanStatus(m, "Bf", [a], retour, [])).toMatchObject({ status: "im Lager", standort: "Lager" });
+  });
+
+  it("documente la Rückgabe, sa photo, son état et le Prüfer dans le Verlauf", () => {
+    const a = { id: "a1", name: "ATWS", bestand: 2, standort: "Regal A" };
+    const bew = [{ id: "b1", artikelId: "a1", typ: "rueckgabe", menge: 1, baustelle: "Bf",
+      wer: "Ben", zustand: "beschaedigt", notiz: "Kabel prüfen", fotoId: "foto-1",
+      fotoName: "retour.jpg", quelle: "rueckgabe_pruefung", freigegebenVon: "Material Manager",
+      pruefTs: "2026-07-20T10:00:00Z", ts: "2026-07-20T10:00:00Z" }];
+    const req = [{ id: "req1", artikelId: "a1", baustelle: "Bf", menge: 1, maName: "Ben",
+      status: "akzeptiert", zustand: "beschaedigt", notiz: "Kabel prüfen", fotoId: "foto-1",
+      createdAt: "2026-07-20T09:00:00Z", pruefer: "Material Manager", pruefTs: "2026-07-20T10:00:00Z" }];
+    const v = materialDokumentVerlauf([], { inventar: [a], bewegungen: bew, rueckgaben: req });
+    expect(v).toHaveLength(2);
+    expect(v[0]).toMatchObject({ aktion: "Rückgabe freigegeben", status: "im Lager",
+      fotoId: "foto-1", zustand: "beschaedigt", pruefer: "Material Manager" });
+    expect(v[1]).toMatchObject({ aktion: "Rückgabe eingereicht", status: "Rückgabe in Prüfung", fotoId: "foto-1" });
+  });
+
+  it("affiche une Ausgabe depot non confirmée comme Ausgabe in Prüfung", () => {
+    const a = { id: "a1", name: "ATWS", bestand: 2 };
+    const m = { artikelId: "a1", name: "ATWS", menge: 1 };
+    const bew = [{ artikelId: "a1", typ: "ausgabe", menge: 1, baustelle: "Bf", empfaenger: "Ben",
+      uebergabeArt: "depot", empfangBestaetigt: false, ts: "2026-07-20T08:00:00Z" }];
+    expect(materialPlanStatus(m, "Bf", [a], bew, [])).toMatchObject({ status: "Ausgabe in Prüfung", standort: "Ben" });
+  });
+
+  it("materialEngpass : alerte si le plan demande plus que le Lager / article absent", () => {
+    // Plan : Bf Süd (semaine future) demande 8 Absperrgitter (dispo 4 après sortie) + une Spezialzange absente du stock.
+    const wk = [{ tag: "x", monday: "2026-07-13",
+      blocks: [{ titles: ["Bf Süd", "", "", "", "", "", ""],
+        days: [{ uhrzeit: "07-15" }, {}, {}, {}, {}, {}, {}],
+        mat: [{ tag: 0, name: "Absperrgitter", menge: "8", status: "auf Baustelle" },
+              { tag: 0, name: "Kabelbrücke", menge: "2", status: "auf Baustelle" }] }] }];
+    const eng = materialEngpass(inv2, bew2, wk, { now: new Date("2026-07-13T00:00:00") });
+    const gitter = eng.find((e) => e.name === "Absperrgitter");
+    expect(gitter).toBeTruthy();
+    expect(gitter.imBestand).toBe(true);
+    expect(gitter.imLager).toBe(6);   // 10 − 4 dehors
+    expect(gitter.fehlt).toBe(2);     // 8 − 6
+    const kabel = eng.find((e) => e.name === "Kabelbrücke");
+    expect(kabel.imBestand).toBe(false); // pas du tout dans l'inventaire
+  });
+
+  it("materialWochenBericht : par chantier ausgegeben/zurück/offen", () => {
+    const ber = materialWochenBericht(inv2, bew2);
+    expect(ber).toHaveLength(1);
+    expect(ber[0]).toMatchObject({ baustelle: "Bf Nord", ausgegeben: 6, zurueck: 2, offen: 4 });
+    expect(ber[0].posten[0]).toMatchObject({ name: "Absperrgitter", offen: 4 });
+  });
+});
+
+describe("QR individuel et préremplissage Einsatzplan", () => {
+  const a = { id: "std-gmsr", name: "GMSR", kategorie: "signalmittel", bestand: 6 };
+  it("génère 6 unités seulement quand la catégorie est activée", () => {
+    expect(qrEinheiten(a, {})).toEqual([null]);
+    expect(qrEinheiten(a, { signalmittel: true })).toEqual([1, 2, 3, 4, 5, 6]);
+  });
+  it("résout l'article et l'unité depuis le deep-link QR", () => {
+    expect(scanArtikel("https://josan-cockpit.de/?mat=std-gmsr&unit=4", [a])).toEqual({ artikelId: "std-gmsr", einheitNr: 4 });
+    expect(scanArtikelId("https://josan-cockpit.de/?mat=std-gmsr&unit=4", [a])).toBe("std-gmsr");
+  });
+  it("préremplit Baustelle et Menge depuis la première planification", () => {
+    const wk=[{monday:"2026-08-03",tag:"KW32",blocks:[{titles:["Hamburg"],days:[{uhrzeit:"07-15"}],mat:[{tag:0,artikelId:a.id,name:a.name,menge:3}]}]}];
+    expect(geplanteAusgabe(a,wk,[],new Date("2026-08-01"))).toMatchObject({baustelle:"Hamburg",menge:3,wi:0,bi:0,mi:0});
+  });
+  it("does not suggest another issue after the planned quantity was assigned", () => {
+    const wk=[{monday:"2026-08-03",tag:"KW32",blocks:[{titles:["Hamburg"],days:[{uhrzeit:"07-15"}],mat:[{tag:0,artikelId:a.id,name:a.name,menge:3}]}]}];
+    const bew=[{id:"b1",artikelId:a.id,typ:"ausgabe",baustelle:"Hamburg",menge:3,empfaenger:"Daniel",wer:"Lager",ts:"2026-08-03T06:00:00Z"}];
+    expect(materialVorschlaege([a],bew,wk,{now:new Date("2026-08-01")})
+      .some((v)=>v.typ==="ausgeben_geplant"&&v.baustelle==="Hamburg")).toBe(false);
   });
 });

@@ -9,8 +9,8 @@
 //  Réutilise les compteurs d'anomalies DÉJÀ calculés ailleurs (mêmes
 //  sources que le coin todo / cockpit Teamleiter) — on n'en recalcule aucun.
 // ============================================================
-import { useMemo, useState } from "react";
-import { tt } from "../../../i18n.js";
+import { useEffect, useMemo, useState } from "react";
+import { tt, activeLocale } from "../../../i18n.js";
 import { C } from "../../../styles.js";
 import { MEM, DEMO, MODE } from "../../../lib/storage.js";
 import { useLeitstand } from "../../kraftstoff/hooks.js";
@@ -20,7 +20,9 @@ import { belegFehlt } from "../../kraftstoff/logic.js";
 import { laeuftAbListe } from "../../verwaltung/logic.js";
 import { lnManagementListe, arbeitsliste } from "../../ln/management.js";
 import { getFehler, clearFehler, DIAG_MAX } from "../errorLog.js";
-import { backupHerunterladen, backupWiederherstellen, backupPruefen } from "../../../lib/backup.js";
+import { backupHerunterladen, backupWiederherstellen, backupPruefen, dashboardsZuruecksetzen, dashboardResetAudit,
+  letztesResetBackup, letztesResetBackupWiederherstellen, adminProtokolleLoeschen } from "../../../lib/backup.js";
+import { verwaisteBaustellendatenBereinigen } from "../../../lib/baustelleCascade.js";
 import {
   STUFE, schlimmsteStufe, speicherStatistik, fmtBytes,
   anomalienKarten, anomalienGesamt, fehlerZusammenfassung, hatSpeicherWarnung, synchroStatus,
@@ -36,7 +38,7 @@ const ampel = (s) => AMPEL[s] || AMPEL.ok;
 function tsLabel(iso) {
   if (!iso) return "—";
   const d = new Date(iso);
-  return isNaN(d) ? "—" : d.toLocaleString("de-DE", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+  return isNaN(d) ? "—" : d.toLocaleString(activeLocale(), { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
 }
 
 // Snapshot { clé: valeurSérialisée } du stockage effectif (démo → MEM, sinon localStorage).
@@ -78,6 +80,9 @@ function StatusKarte({ stufe, ic, titel, wert, hint, children }) {
 }
 
 export default function DiagnoseView(props) {
+  const [resetAudit,setResetAudit]=useState([]);
+  const [resetBackup,setResetBackup]=useState(null);
+  useEffect(()=>{dashboardResetAudit().then(setResetAudit);letztesResetBackup().then(setResetBackup);},[]);
   const { week, lnState, mitarbeiter, antraege, toast } = props;
   const [bump, setBump] = useState(0);
 
@@ -153,7 +158,7 @@ export default function DiagnoseView(props) {
     if (!f) return;
     const reader = new FileReader();
     reader.onload = async () => {
-      let obj = null;
+      let obj;
       try { obj = JSON.parse(reader.result); } catch { toast && toast(tt("Datei ist kein gültiges JSON."), "err"); return; }
       const fehler = backupPruefen(obj);
       if (fehler) { toast && toast(tt(fehler), "err"); return; }
@@ -167,6 +172,58 @@ export default function DiagnoseView(props) {
       finally { setBkBusy(false); }
     };
     reader.readAsText(f);
+  };
+
+  const alleDashboardsLeeren = async () => {
+    const grund = window.prompt(tt("Grund für die globale Zurücksetzung (Pflicht)"));
+    if (grund == null || !grund.trim()) return;
+    const code = window.prompt(tt("Zum Bestätigen exakt ZURÜCKSETZEN eingeben"));
+    if (code !== "ZURÜCKSETZEN") { toast && toast(tt("Zurücksetzung abgebrochen"), "warn"); return; }
+    if (!window.confirm(tt("Alle operativen Tabellen, Protokolle und Verläufe wirklich leeren? Einsatzplanung, Stammdaten, Einstellungen, Fahrzeuge und Material-Inventar bleiben erhalten. Vorher wird automatisch ein Backup erstellt."))) return;
+    setBkBusy(true);
+    try {
+      const meta = props.account?.user_metadata || {};
+      const wer = meta.full_name || meta.name || props.account?.email || "Administrator";
+      const r = await dashboardsZuruecksetzen({ wer, grund });
+      setResetAudit([]);
+      setResetBackup(await letztesResetBackup());
+      toast && toast(tt("Alle operativen Inhalte wurden zurückgesetzt. Das automatische Backup ist zur Wiederherstellung gespeichert."));
+      setTimeout(()=>window.location.reload(),1200);
+    } catch(e) { toast && toast(tt(e.message),"err"); }
+    finally { setBkBusy(false); }
+  };
+
+  const resetBackupLaden = async () => {
+    if (!resetBackup || !window.confirm(tt("Stand vor der letzten Zurücksetzung wiederherstellen? Der aktuelle Stand wird überschrieben."))) return;
+    setBkBusy(true);
+    try {
+      await letztesResetBackupWiederherstellen();
+      toast && toast("✓ " + tt("Stand vor der Zurücksetzung wiederhergestellt — App wird neu geladen …"));
+      setTimeout(()=>window.location.reload(),1200);
+    } catch(e) { toast && toast(tt(e.message),"err"); }
+    finally { setBkBusy(false); }
+  };
+
+  const protokolleLeeren = async () => {
+    if (!window.confirm(tt("Alle System- und Materialprotokolle endgültig leeren?"))) return;
+    await adminProtokolleLoeschen();
+    clearFehler(); setResetAudit([]); setBump((b)=>b+1);
+    toast && toast(tt("Alle Protokolle wurden geleert"));
+  };
+
+  const baustellenWaisenLeeren = async () => {
+    if (!window.confirm(tt("Alle Daten zu Baustellen löschen, die nicht mehr im realen Einsatzplan vorkommen? Fuhrpark, Material/QR, Kosten, Kraftstoff, Dateien und Benachrichtigungen werden bereinigt. Vorher wird automatisch ein Backup erstellt."))) return;
+    setBkBusy(true);
+    try {
+      const meta = props.account?.user_metadata || {};
+      const wer = meta.full_name || meta.name || props.account?.email || "Administrator";
+      const r = await verwaisteBaustellendatenBereinigen(props.data?.weeks || [], { wer });
+      if (!r.namen.length) { toast && toast(tt("Keine verwaisten Baustellendaten gefunden")); return; }
+      toast && toast(`✓ ${r.namen.length} ${tt("verwaiste Baustellen vollständig bereinigt")} · ${r.kaesten} ${tt("Planungskästen")}`);
+      setResetBackup(await letztesResetBackup());
+      setTimeout(()=>window.location.reload(),1200);
+    } catch(e) { toast && toast(tt(e.message),"err"); }
+    finally { setBkBusy(false); }
   };
 
   return (
@@ -196,7 +253,7 @@ export default function DiagnoseView(props) {
       <Sec n="🐛" t="FEHLER & BUGS" sub="window.onerror + unbehandelte Promise-Ablehnungen. Live erfasst, gekappt auf die letzten Einträge."
         actions={fehler.length > 0 && <button className="linkbtn" onClick={journalLeeren}>{tt("Journal leeren")}</button>}>
         {nurFehler.length === 0
-          ? <Empty>Keine Fehler erfasst — sauber. 🎉</Empty>
+          ? <Empty>{tt("Keine Fehler erfasst — sauber. 🎉")}</Empty>
           : nurFehler.map((e) => (
             <div key={e.id} className="dg-err">
               <span className="dg-err-ic">{e.kategorie === "promise" ? "⛓️" : "🐛"}</span>
@@ -237,7 +294,7 @@ export default function DiagnoseView(props) {
         <StatusKarte stufe={sync.stufe} ic="🔄" titel="Synchronisation / Echtzeit"
           wert={sync.modeLabel}
           hint={sync.demo ? "Demo-Modus: Änderungen bleiben im Speicher (Bench), keine echte Synchro." : "Aktive Datenquelle der App."}>
-          <div className="dg-kv"><span>{tt("Modus")}</span><b>{MODE === "team" ? "Team" : "Lokal"}</b></div>
+          <div className="dg-kv"><span>{tt("Modus")}</span><b>{MODE === "team" ? tt("Team") : tt("Lokal")}</b></div>
           <div className="dg-kv"><span>{tt("Datenquelle")}</span><b>{sync.backendLabel}</b></div>
           <div className="dg-kv"><span>{tt("Demo aktiv")}</span><b>{sync.demo ? tt("ja") : tt("nein")}</b></div>
           <div className="dg-kv"><span>{tt("Letzte Messung")}</span><b>{tsLabel(sync.letzteMessung)}</b></div>
@@ -270,9 +327,24 @@ export default function DiagnoseView(props) {
             ♻ {tt("Aus Datei wiederherstellen")}
             <input type="file" accept="application/json,.json" style={{ display: "none" }} disabled={bkBusy} onChange={backupLaden} />
           </label>
+          {resetBackup && <button className="btn-ghost" disabled={bkBusy} onClick={resetBackupLaden}>↶ {tt("Stand vor letztem Reset wiederherstellen")}</button>}
         </div>
         <div className="hint" style={{ marginTop: 8 }}>
           ⚠ {tt("Die Wiederherstellung überschreibt den aktuellen Stand. Vorher am besten ein frisches Backup herunterladen.")}
+        </div>
+      </Sec>
+
+      <Sec n="🔐" t="ADMINISTRATOR — DASHBOARDS ZURÜCKSETZEN"
+        sub="Leert alle operativen Tabellen, Protokolle, Verläufe und Benachrichtigungen. Einsatzplanung, Stammdaten, Einstellungen, Dispo-Profile, Fahrzeuge, Material-Inventar und QR-Einstellungen bleiben erhalten. Vorher wird automatisch ein Wiederherstellungs-Backup erstellt.">
+        <div className="mat-admin-danger">
+          <div className="kf-lt-akt" style={{flexWrap:"wrap",gap:8}}>
+            <button className="btn-mini red" disabled={bkBusy} onClick={alleDashboardsLeeren}>{tt("Alle Dashboards zurücksetzen")}</button>
+            <button className="btn-mini red" disabled={bkBusy} onClick={baustellenWaisenLeeren}>{tt("Verwaiste Baustellendaten löschen")}</button>
+            <button className="btn-mini red" disabled={bkBusy} onClick={protokolleLeeren}>{tt("Nur Protokolle leeren")}</button>
+            <span className="fns">{tt("Der Administrator kann alle operativen Inhalte löschen und den vorherigen Stand aus dem automatischen Backup wiederherstellen.")}</span>
+          </div>
+          {resetAudit.length>0&&<details className="hint" style={{marginTop:9}}><summary>{tt("Protokoll der Zurücksetzungen")} ({resetAudit.length})</summary>
+            {resetAudit.slice().reverse().map((a)=><div className="fns" key={a.id}>{tsLabel(a.ts)} · <b>{a.wer}</b> · {a.grund} · {a.bereiche} {tt("Bereiche")}</div>)}</details>}
         </div>
       </Sec>
     </div>

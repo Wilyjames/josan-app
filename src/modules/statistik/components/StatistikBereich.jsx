@@ -10,7 +10,7 @@
 //    · defizit     — Defizit-Analyse : mesures + chiffres (Wortlaut §20)
 // ============================================================
 import { useMemo, useState } from "react";
-import { tt } from "../../../i18n.js";
+import { tt, activeLocale } from "../../../i18n.js";
 import { buildGeld } from "../../../lib/geld.js";
 import { clean, euro } from "../../../lib/format.js";
 import { isoDay, dateLabel } from "../../../lib/dates.js";
@@ -40,7 +40,7 @@ import {
 
 // « Erstellt von » (639) : traçabilité de l'auteur + horodatage sur les exports.
 function erstelltVonZeile(drole) {
-  return [tt("Erstellt von"), (DROLE_LABEL[drole] || tt("Statistiker")) + " · " + new Date().toLocaleString("de-DE")];
+  return [tt("Erstellt von"), (DROLE_LABEL[drole] || tt("Statistiker")) + " · " + new Date().toLocaleString(activeLocale())];
 }
 
 const zahl = (s) => (clean(String(s)) === "" ? null : parseFloat(String(s).replace(",", ".")));

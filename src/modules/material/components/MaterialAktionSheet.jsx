@@ -9,28 +9,57 @@
 import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
+import { prepFile, saveFile } from "../../../lib/files.js";
 import { QrCode, druckeQrEtiketten } from "../../../components/QrCode.jsx";
 import { matDeepLink } from "../../../lib/qr.js";
 import { artikelStand, matArtikelCode, matKategorieLabel, matKategorieIcon } from "../logic.js";
 
-export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = [], mitarbeiter = [], wer, mat, onClose, toast }) {
-  const [modus, setModus] = useState(null); // null | 'ausgabe' | 'rueckgabe'
-  const [baustelle, setBaustelle] = useState("");
-  const [menge, setMenge] = useState("");
+export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = [], mitarbeiter = [], wer, mat, onClose, toast,
+  vorgabe = null, einheitNr = null, startModus = null, onPlanMengeAendern, onGebucht }) {
+  const [modus, setModus] = useState(startModus); // null | 'ausgabe' | 'rueckgabe'
+  const [baustelle, setBaustelle] = useState(vorgabe?.baustelle || "");
+  const [menge, setMenge] = useState(einheitNr ? "1" : (vorgabe?.menge ? String(vorgabe.menge) : ""));
   const [empfaenger, setEmpfaenger] = useState("");
+  const [uebergabeArt, setUebergabeArt] = useState("direkt");
+  const [foto, setFoto] = useState(null);
+  const [zustand, setZustand] = useState("einsatzbereit");
+  const [notiz, setNotiz] = useState("");
   const [busy, setBusy] = useState(false);
 
   const stand = useMemo(() => artikelStand(artikel, bewegungen), [artikel, bewegungen]);
-  const code = matArtikelCode(artikel);
-  const link = matDeepLink(artikel.id);
+  const mengeNum = +String(menge).replace(",", ".");
+  const baustelleGueltig = baustellen.some((b) => clean(b).toLowerCase() === clean(baustelle).toLowerCase());
+  const ausgabeWarnung = !stand.imLager
+    ? tt("Keine Ausgabe möglich: Dieser Artikel ist nicht im Lager.")
+    : (mengeNum > stand.imLager
+      ? `${tt("Nicht genügend Bestand")}: ${tt("benötigt")} ${mengeNum}, ${tt("im Lager")} ${stand.imLager}, ${tt("fehlt")} ${mengeNum-stand.imLager}.`
+      : (clean(baustelle) && !baustelleGueltig ? tt("Diese Baustelle existiert nicht mehr in der Einsatzplanung.") : null));
+  const code = matArtikelCode(artikel) + (einheitNr ? `-${String(einheitNr).padStart(3, "0")}` : "");
+  const link = matDeepLink(artikel.id, undefined, einheitNr);
   const draussenListe = Object.entries(stand.jeBaustelle);
 
   const buchen = async (typ) => {
     setBusy(true);
     try {
-      await mat.bewegungBuchen({ artikelId: artikel.id, typ, baustelle, menge, wer, empfaenger: typ === "ausgabe" ? empfaenger : "" });
+      const empfaengerProfil = typ === "ausgabe"
+        ? (mitarbeiter || []).find((m) => clean(m.name).toLowerCase() === clean(empfaenger).toLowerCase())
+        : null;
+      let fotoId = null, fotoName = null;
+      if (typ === "ausgabe" && uebergabeArt === "depot") {
+        if (!empfaengerProfil) throw new Error("Empfänger für die spätere Übergabe wählen");
+        if (!foto) throw new Error("Foto des Ablageorts ist Pflicht");
+        const pf = await prepFile(foto, 1600);
+        fotoId = (typeof crypto !== "undefined" && crypto.randomUUID) ? crypto.randomUUID() : "matausgabe-" + Date.now();
+        await saveFile(fotoId, pf); fotoName = pf.name;
+      }
+      await mat.bewegungBuchen({ artikelId: artikel.id, typ, baustelle, menge, wer, einheitNr, gueltigeBaustellen: baustellen,
+        empfaenger: typ === "ausgabe" ? empfaenger : "", empfaengerId: empfaengerProfil?.id || null,
+        uebergabeArt, fotoId, fotoName, zustand, notiz });
+      if (typ === "ausgabe" && vorgabe && onPlanMengeAendern && Number(menge) !== Number(vorgabe.menge))
+        onPlanMengeAendern(vorgabe, einheitNr ? 1 : Number(menge));
+      if (onGebucht) await onGebucht({ typ, baustelle, menge: einheitNr ? 1 : Number(menge) });
       toast && toast("✓ " + (typ === "ausgabe" ? tt("Ausgegeben an") + " " + baustelle : tt("Zurück ins Lager")) + " · " + menge);
-      setModus(null); setMenge(""); setBaustelle(""); setEmpfaenger("");
+      setModus(null); setMenge(""); setBaustelle(""); setEmpfaenger(""); setZustand("einsatzbereit"); setNotiz("");
     } catch (e) { toast && toast(tt(e.message), "err"); }
     setBusy(false);
   };
@@ -39,14 +68,14 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
     <div className="modal-bg" onClick={onClose}>
       <div className="modal" style={{ maxWidth: 460 }} onClick={(e) => e.stopPropagation()}>
         <div className="modal-h">
-          <b>📦 {artikel.name}</b>
+          <b>📦 {artikel.name}{einheitNr ? ` · ${tt("Einheit")} ${einheitNr}` : ""}</b>
           <button className="linkbtn" onClick={onClose}>✕</button>
         </div>
         <div className="modal-b">
           <div style={{ display: "flex", gap: 14, alignItems: "center", flexWrap: "wrap" }}>
             <QrCode value={link} size={130} label={code} badge={matKategorieIcon(artikel.kategorie)} />
             <div style={{ minWidth: 160, flex: 1 }}>
-              <div className="fns">{matKategorieLabel(artikel.kategorie)} · {tt("Einheit")}: {artikel.einheit || "Stück"}</div>
+              <div className="fns">{matKategorieLabel(artikel.kategorie)} · {tt("Einheit")}: {artikel.einheit || tt("Stück")}</div>
               <div style={{ marginTop: 6 }}>
                 <div><b>{stand.imLager}</b> <span className="fns">{tt("im Lager")}</span></div>
                 <div><b className={stand.draussen ? "neg" : ""}>{stand.draussen}</b> <span className="fns">{tt("draußen (auf Baustellen)")}</span></div>
@@ -71,30 +100,51 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
           )}
 
           {/* Actions */}
-          {!modus && (
-            <div className="kf-lt-akt" style={{ marginTop: 12 }}>
-              <button className="btn-prim" onClick={() => { setModus("ausgabe"); setBaustelle(baustellen[0] || ""); }}>➡ {tt("An Baustelle ausgeben")}</button>
+          {!modus && (<>
+            <div className="hint" style={{ marginTop: 10 }}>{tt("Ausgeben = aus dem Lager RAUS auf eine Baustelle. Zurücknehmen = zurück INS Lager.")}</div>
+            <div className="kf-lt-akt" style={{ marginTop: 8 }}>
+              <button className="btn-prim" onClick={() => { setModus("ausgabe"); setBaustelle(vorgabe?.baustelle || baustellen[0] || ""); setMenge(einheitNr ? "1" : (vorgabe?.menge ? String(vorgabe.menge) : "")); }}>➡ {tt("Materialausgabe starten")}</button>
               <button className="btn-ghost" disabled={!draussenListe.length}
-                onClick={() => { setModus("rueckgabe"); setBaustelle(draussenListe[0] ? draussenListe[0][0] : ""); }}>↩ {tt("Zurück ins Lager")}</button>
+                onClick={() => { setModus("rueckgabe"); setBaustelle(draussenListe[0] ? draussenListe[0][0] : ""); }}>↩ {tt("Zurücknehmen (zurück ins Lager)")}</button>
             </div>
-          )}
+          </>)}
 
           {modus === "ausgabe" && (
             <div className="fp-form" style={{ marginTop: 10 }}>
+              {vorgabe && <div className="okrow" style={{gridColumn:"1 / -1"}}>📅 <span>{tt("Aus Einsatzplan übernommen")}: <b>{vorgabe.baustelle}</b> · {vorgabe.menge} {artikel.einheit || tt("Stück")}</span></div>}
               <label className="lbl">{tt("Baustelle (aus der Einsatzplanung)")} *
-                <input className="inp" list="mat-baustellen" value={baustelle} onChange={(e) => setBaustelle(e.target.value)} />
-                <datalist id="mat-baustellen">{baustellen.map((b) => <option key={b} value={b} />)}</datalist>
+                <select className="inp" value={baustelleGueltig ? baustelle : ""} onChange={(e) => setBaustelle(e.target.value)}>
+                  <option value="">{tt("Baustelle wählen")}</option>
+                  {baustellen.map((b) => <option key={b} value={b}>{b}</option>)}
+                </select>
               </label>
               <label className="lbl">{tt("Menge")} *
-                <input className="inp" type="number" step="0.01" min="0" inputMode="decimal" value={menge}
+                <input className="inp" type="number" step="0.01" min="0" inputMode="decimal" value={menge} readOnly={!!einheitNr}
                   placeholder={"max " + stand.imLager} onChange={(e) => setMenge(e.target.value)} /></label>
+              <label className="lbl">{tt("Übergabeart")}
+                <select className="inp" value={uebergabeArt} onChange={(e)=>setUebergabeArt(e.target.value)}>
+                  <option value="direkt">{tt("Direkt an Mitarbeiter / Baustelle")}</option>
+                  <option value="depot">{tt("Am Ausgabeort ablegen — spätere Bestätigung")}</option>
+                </select></label>
               <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Wer nimmt es mit? (für die Rückverfolgung)")}
                 <input className="inp" list="mat-empfaenger" value={empfaenger} placeholder={tt("Mitarbeiter (optional)")}
                   onChange={(e) => setEmpfaenger(e.target.value)} />
                 <datalist id="mat-empfaenger">{(mitarbeiter || []).map((m) => <option key={m.id} value={m.name} />)}</datalist>
               </label>
+              <label className="lbl">{tt("Zustand bei Ausgabe")} *
+                <select className="inp" value={zustand} onChange={(e)=>setZustand(e.target.value)}>
+                  <option value="einsatzbereit">{tt("Einsatzbereit")}</option><option value="gebraucht">{tt("Gebraucht")}</option>
+                  <option value="beschaedigt">{tt("Beschädigt")}</option><option value="unvollstaendig">{tt("Unvollständig")}</option>
+                  <option value="defekt">{tt("Defekt")}</option>
+                </select></label>
+              <label className="lbl">{tt("Dokumentation / Notiz")}
+                <input className="inp" value={notiz} onChange={(e)=>setNotiz(e.target.value)} placeholder={tt("Zustand, Zubehör, Besonderheiten")}/></label>
+              {uebergabeArt === "depot" && <label className="lbl" style={{gridColumn:"1 / -1"}}>{tt("Foto des Ablageorts")} *
+                <input className="inp" type="file" accept="image/*" capture="environment" onChange={(e)=>setFoto(e.target.files && e.target.files[0])}/></label>}
+              {uebergabeArt === "depot" && <div className="hint" style={{gridColumn:"1 / -1"}}>{tt("Das Material verlässt das Lager sofort. Der ausgewählte Mitarbeiter bestätigt den Empfang am Einsatzort.")}</div>}
+              {ausgabeWarnung && <div className="warnrow" style={{gridColumn:"1 / -1"}}>⚠️ <b>{ausgabeWarnung}</b></div>}
               <div className="kf-lt-akt" style={{ gridColumn: "1 / -1" }}>
-                <button className="btn-prim" disabled={busy || !clean(baustelle) || !(+String(menge).replace(",", ".") > 0)} onClick={() => buchen("ausgabe")}>✓ {tt("Ausgeben")}</button>
+                <button className="btn-prim" disabled={busy || !baustelleGueltig || !(mengeNum > 0) || !!ausgabeWarnung || (uebergabeArt==="depot"&&(!clean(empfaenger)||!foto))} onClick={() => buchen("ausgabe")}>✓ {tt("Ausgabe verbindlich buchen")}</button>
                 <button className="btn-ghost sm" disabled={busy} onClick={() => setModus(null)}>{tt("Abbrechen")}</button>
               </div>
             </div>
@@ -109,6 +159,14 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
               <label className="lbl">{tt("Menge")} *
                 <input className="inp" type="number" step="0.01" min="0" inputMode="decimal" value={menge}
                   placeholder={"max " + (stand.jeBaustelle[baustelle] || 0)} onChange={(e) => setMenge(e.target.value)} /></label>
+              <label className="lbl">{tt("Zustand bei Rückgabe")} *
+                <select className="inp" value={zustand} onChange={(e)=>setZustand(e.target.value)}>
+                  <option value="einsatzbereit">{tt("Einsatzbereit")}</option><option value="gebraucht">{tt("Gebraucht")}</option>
+                  <option value="beschaedigt">{tt("Beschädigt")}</option><option value="unvollstaendig">{tt("Unvollständig")}</option>
+                  <option value="defekt">{tt("Defekt")}</option>
+                </select></label>
+              <label className="lbl">{tt("Dokumentation / Notiz")}
+                <input className="inp" value={notiz} onChange={(e)=>setNotiz(e.target.value)} placeholder={tt("Zustand, Zubehör, Besonderheiten")}/></label>
               <div className="kf-lt-akt" style={{ gridColumn: "1 / -1" }}>
                 <button className="btn-prim" disabled={busy || !(+String(menge).replace(",", ".") > 0)} onClick={() => buchen("rueckgabe")}>✓ {tt("Zurücknehmen")}</button>
                 <button className="btn-ghost sm" disabled={busy} onClick={() => setModus(null)}>{tt("Abbrechen")}</button>

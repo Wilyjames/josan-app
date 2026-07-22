@@ -1,6 +1,5 @@
 // supabase.js d'abord (installe window.storage + le mode Team), puis le verrou d'app.
 import "./supabase.js";
-import React from "react";
 import { createRoot } from "react-dom/client";
 import { QueryClientProvider } from "@tanstack/react-query";
 import AuthGate from "./AuthGate.jsx";
@@ -13,10 +12,13 @@ import { queryClient } from "./data/queryClient.js";
 //  ?dev=ma&mid=<id>  → compte Mitarbeiter + données démo locales
 // La démo en PRODUCTION s'active depuis l'app elle-même (Stammdaten → « Demo-Modus
 // starten »), overlay local sur le rôle connecté — pas depuis l'écran de connexion.
-const dev = import.meta.env.DEV ? new URLSearchParams(location.search).get("dev") : null;
+const params = new URLSearchParams(location.search);
+const dev = import.meta.env.DEV ? params.get("dev") : null;
+// Banc de recette public, strictement local : aucune lecture/écriture Supabase.
+const demo = params.get("demo");
 let tree;
-if (dev === "dispo") tree = <App account={{ role: "disposition", drole: "master", email: "master@josan.local", __devDemo: true }} />;
-else if (dev === "ma") tree = <App account={{ role: "mitarbeiter", mitarbeiter_id: new URLSearchParams(location.search).get("mid") || "", __devDemo: true }} />;
+if (dev === "dispo" || demo === "dispo") tree = <App account={{ role: "disposition", drole: "master", email: "master@josan.local", __devDemo: true }} />;
+else if (dev === "ma" || demo === "ma") tree = <App account={{ role: "mitarbeiter", mitarbeiter_id: params.get("mid") || "", __devDemo: true }} />;
 else tree = <AuthGate />;
 
 // QueryClientProvider (PLAN-V2 §4.1) : inoffensif tant que rien n'appelle useQuery —

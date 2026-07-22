@@ -6,7 +6,7 @@ import React from "react";
 import * as XLSX from "xlsx";
 import { C, css } from "../styles.js";
 import { LOGO } from "../lib/logo.js";
-import { LANG, tt, ttFor, LANGS, setActiveLang } from "../i18n.js";
+import { LANG, tt, ttFor, LANGS, setActiveLang, activeLocale } from "../i18n.js";
 import { supabase } from "../supabase.js";
 import { DAYS, DAYS_S, isoWeek, dateLabel, isoDay, weekTagFor, weekLabel, dayDate, revDate, today0, monthKey, monthLabel } from "../lib/dates.js";
 import { emLow, tsLabel, clean, isX, euro, parseHM, fmtH, initials, normTel, waLink, slug, uid, fmtCountdown } from "../lib/format.js";
@@ -17,13 +17,13 @@ import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataU
 import { DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, vornameVon, DISPO_ALLOW, DISPO_PLAN_SCHREIBT, MATERIAL_SCHREIBT, BILANZ_SECS, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER, droleListe } from "../lib/roles.js";
 import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, zuschlaegeFuer, lohnVoll, setPausenregel, normSd, isSakraFn, netMinutes, maByName, rateFor } from "../lib/lohn.js";
 import { PSA_BASE, PSA, SAFE_BASE, SAFE, psaFor, safeFor } from "../lib/psa.js";
-import { FUNKTIONEN, STATUS, MAT_STATUS, packWeek, unpackWeek, emptyBlock, weekEinsaetze, blockDays, computeWeek, allEinsaetze, weekIndexForDate, sakraOf, buildAbsences, isAbsent, nextShifts, buildICS, weekAuslastung, auslastungStufe, AUSLASTUNG_SEUIL_H, noteStufe } from "../lib/woche.js";
+import { FUNKTIONEN, STATUS, MAT_STATUS, packWeek, unpackWeek, emptyBlock, weekEinsaetze, blockDays, computeWeek, allEinsaetze, weekIndexForDate, sakraOf, buildAbsences, isAbsent, nextShifts, buildICS, weekAuslastung, auslastungStufe, AUSLASTUNG_SEUIL_H, noteStufe, aktiveBaustellenNamen } from "../lib/woche.js";
 import { planungRepository } from "../data/repositories/planung.js";
 import { queryClient } from "../data/queryClient.js";
 import { useQuery } from "@tanstack/react-query";
 import { NotificationBell, PushOptIn } from "../modules/notifications/index.js";
 import { notificationsRepository } from "../modules/notifications/repository.js";
-import { stornoNotifikationen, materialGeplantNotif, istStornoStatus, schichtZuweisungNotif, schichtAenderungNotif } from "../modules/notifications/ereignisse.js";
+import { stornoNotifikationen, materialGeplantNotif, istStornoStatus, schichtZuweisungNotif, schichtAenderungNotif, baustelleGeloeschtNotif } from "../modules/notifications/ereignisse.js";
 import { sicheresZiel } from "../modules/notifications/logic.js";
 import { useBestaetigung, useUnbestaetigt, SchichtBestaetigung, GanzeWocheLeiste, UnbestaetigtBoard, seedeDemoBestaetigung, bestaetigungRepository } from "../modules/bestaetigung/index.js";
 import { rueckRepository } from "../modules/bestaetigung/repository.js";
@@ -41,9 +41,10 @@ import { StellungnahmeBereich, StellungnahmeBanner, seedeDemoNotation } from "..
 import { DiagnoseView, installFehlerCapture, seedeDemoDiagnose, ladeDiagnose } from "../modules/diagnose/index.js";
 import { SonstigeAntraegeBereich, MaSonstigeAntraege, seedeDemoSonstigeAntraege } from "../modules/antraege/index.js";
 import { SchwarzesBrett, MaAnschlaege, seedeDemoAnschlaege, anschlaegeRepository } from "../modules/anschlaege/index.js";
-import { materialVerlauf, verlaufFiltern, materialBestand, rueckgabeRadar, stornoMaterial, periodenLabel as matPeriodenLabel, periodenKey as matPeriodenKey, useMaterial, seedeDemoMaterial, lagerInventar, inventarRadar, inventarKennzahlen, MAT_KATEGORIEN, matKategorieLabel, MaterialVerfolgung } from "../modules/material/index.js";
+import { materialVerlauf, materialDokumentVerlauf, verlaufFiltern, stornoMaterial, periodenLabel as matPeriodenLabel, periodenKey as matPeriodenKey, useMaterial, seedeDemoMaterial, lagerInventar, inventarRadar, inventarKennzahlen, MAT_KATEGORIEN, matKategorieLabel, MaterialVerfolgung, MaterialMaBereich, materialEngpass, meinMaterial, materialPlanStatus, artikelStand, offeneRueckgaben } from "../modules/material/index.js";
 import { parseWorkbook, exportWorkbook, parseRegister, exportBaukastenExcel } from "../lib/excel.js";
 import { AUSGABE_TYPEN, FIN_DEF, normFin, KM_EINHEIT, KM_KAT, isRegStorno, buildGeld, calcFuelWeek, kostenmodellRechnen } from "../lib/geld.js";
+import { baustellenLoeschplan, baustelleSidecarsLoeschen } from "../lib/baustelleCascade.js";
 
 
 const {useState,useMemo,useRef,useEffect,useCallback}=React;
@@ -554,19 +555,42 @@ export default function App({account,onSignOut}={}){
     setLoaded(true);})();},[]);
 
   useEffect(()=>{if(!HAS_WS||DEMO)return;   // pas de sync temps réel en mode démo (sinon écrase les données de démonstration)
-    const refresh=async()=>{
-      setAntraegeS(await sGet("state:antraege",[]));
-      setConfS(await sGet("state:conf",{}));
-      setHinweiseS(await sGet("state:hinweise",{}));
-      setMsgsS(await sGet("state:msgs",[]));
-      setLohnS(await sGet("state:lohn",[]));
-      setDispoMsgsS(await sGet("state:dispomsgs",[]));
-      setShowroomS(await sGet("state:showroom",[]));
-      setDispoProfilesS(await sGet("state:dispoprofiles",{}));
-      queryClient.invalidateQueries({queryKey:["bestaetigung"]});}; // réponses MA ↔ board Dispo
-    const t=setInterval(refresh,15000);                 // filet de sécurité
-    const unsub=(window.storage&&window.storage.subscribe)?window.storage.subscribe(refresh):null; // temps réel instantané
-    return()=>{clearInterval(t);if(unsub)unsub();};},[]);
+    let rtTimer=null;
+    const refresh=async(change={})=>{
+      const key=change&&change.key||"";const tout=!key;
+      // Les semaines font partie du même graphe de données que Material/QR :
+      // une modification distante du planning doit donc remplacer la copie
+      // React locale, pas seulement invalider un badge.
+      if(tout||key==="plan:index"||key.startsWith("plan:week:")){
+        const idx=await planungRepository.listWeeks();const weeks=[];
+        for(const tag of idx||[]){const w=await planungRepository.readWeek(tag);if(w)weeks.push(w);}
+        setData(d=>d?{...d,weeks}:d);setWi(i=>Math.max(0,Math.min(i,Math.max(0,weeks.length-1))));
+      }
+      const lade=async(k,setter,fb,transform=x=>x)=>{if(tout||key===k)setter(transform(await sGet(k,fb)));};
+      await Promise.all([
+        lade("app:stammdaten",sd=>setData(d=>d?{...d,stammdaten:normSd(sd)}:d),null,normSd),
+        lade("state:antraege",setAntraegeS,[]),lade("state:hinweise",setHinweiseS,{}),
+        lade("state:conf",setConfS,{}),lade("state:wa",setWaStateS,{}),
+        lade("state:msgs",setMsgsS,[]),lade("state:lohn",setLohnS,[]),
+        lade("state:finanzen",setFinS,null,normFin),lade("state:fuelwk",setFuelwkS,{}),
+        lade("state:lohnabschluss",setLohnAbS,{}),lade("state:abschluss",setAbschlussS,{}),
+        lade("state:qualis",setQualisS,[]),lade("state:rechnreg",setRechnregS,{stand:"",rows:[]}),
+        lade("state:ln",setLnStateS,{}),lade("state:ist",setIstS,{}),
+        lade("state:verf",setVerfS,{}),lade("state:brett",setBrettS,[]),
+        lade("state:brettack",setBrettAckS,{}),lade("state:psaq",setPsaqS,{}),
+        lade("state:anwesen",setAnwesenS,{}),lade("state:dispoprofiles",setDispoProfilesS,{}),
+        lade("state:dispomsgs",setDispoMsgsS,[]),lade("state:showroom",setShowroomS,[]),
+        lade("app:ui",setUiS,{theme:"hell",fs:"normal",lang:"de"},x=>{applyUi(x);return x;}),
+      ]);
+      // Tous les repositories (Material, Fuhrpark, Kraftstoff, Verwaltung,
+      // notifications, statistiques…) recalculent leurs projections à partir
+      // de leur source unique après chaque changement partagé.
+      queryClient.invalidateQueries();
+    };
+    const planifie=(change)=>{clearTimeout(rtTimer);rtTimer=setTimeout(()=>refresh(change),180);};
+    const t=setInterval(()=>refresh({}),15000);                 // filet de sécurité
+    const unsub=(window.storage&&window.storage.subscribe)?window.storage.subscribe(planifie):null; // temps réel instantané
+    return()=>{clearInterval(t);clearTimeout(rtTimer);if(unsub)unsub();};},[]);
 
   const setAntraege=(v)=>{setAntraegeS(v);sSet("state:antraege",v);};
   const setHinweise=(v)=>{setHinweiseS(v);sSet("state:hinweise",v);};
@@ -662,8 +686,17 @@ export default function App({account,onSignOut}={}){
     const buf=await mod.downloadSharePointExcel(url);
     loadFile(new Blob([buf]));
   }catch(e){toast("SharePoint-Fehler: "+(e&&e.message||e),"err");}};
-  const clearWeeks=()=>{if(!confirm("Alle importierten Wochen (Einsatzplanung) wirklich entfernen? Mitarbeiter, Löhne und Einstellungen bleiben erhalten."))return;
-    const nd={weeks:[],stammdaten:{...data.stammdaten,imports:[]}};setData(nd);setWi(0);persistAll(nd);toast("Einsatzplanung entfernt — Wochen geleert");};
+  const clearWeeks=async()=>{if(!confirm("Alle importierten Wochen und ALLE damit verbundenen Baustellen-Daten wirklich entfernen? Material/QR, Rückgaben, Prüfungen, Verpflegung/Kosten, Dateien und Benachrichtigungen werden ebenfalls gelöscht. Mitarbeiter, Löhne und Einstellungen bleiben erhalten."))return;
+    const plan=baustellenLoeschplan(data.weeks,{alles:true});
+    try{
+      await baustelleSidecarsLoeschen(plan,{wer:account?.email||"Administration",grund:"Gesamte Einsatzplanung entfernt"});
+      // Une semaine vide est aussi ecrite pour purger le backend tables/dual ;
+      // l'index vide suffit ensuite pour le backend KV.
+      await Promise.all((data.weeks||[]).map(w=>planungRepository.writeWeek(w.tag,{...w,blocks:[]})));
+      const nd={weeks:[],stammdaten:{...data.stammdaten,imports:[]}};setData(nd);setWi(0);await persistAll(nd);
+      setHinweise(await sGet("state:hinweise",{}));setLnState(await sGet("state:ln",{}));setFin(normFin(await sGet("state:finanzen",null)));
+      toast(`✓ Einsatzplanung entfernt · ${plan.refs.length} Baustellenkasten vollständig bereinigt`);
+    }catch(e){toast(tt(e.message||"Löschen fehlgeschlagen"),"err");}};
   const useDemo=async()=>{const d=demoData();
     const nd={weeks:d.weeks.map(w=>unpackWeek(packWeek(w))),stammdaten:normSd(d.stammdaten)};
     setData(nd);setWi(d.weeks.length>1?1:0);await persistAll(nd);
@@ -711,11 +744,11 @@ export default function App({account,onSignOut}={}){
   if(account&&!data)
     return(<div className="app-bg"><style>{css}</style>
       <div style={{minHeight:"100svh",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:14,padding:24,textAlign:"center",fontFamily:"Inter, sans-serif"}}>
-        <div style={{fontWeight:900,fontSize:20}}>Noch keine Daten</div>
+        <div style={{fontWeight:900,fontSize:20}}>{tt("Noch keine Daten")}</div>
         {account.role==="disposition"?<>
-          <div style={{color:"#7E8B9C",maxWidth:340,fontSize:14,lineHeight:1.5}}>Bitte einen Einsatzplan importieren, um zu starten.</div>
+          <div style={{color:"#7E8B9C",maxWidth:340,fontSize:14,lineHeight:1.5}}>{tt("Bitte einen Einsatzplan importieren, um zu starten.")}</div>
           <button className="btn-prim" style={{maxWidth:240}} onClick={()=>fileRef.current.click()}>{tt("Excel importieren")}</button>
-        </>:<div style={{color:"#7E8B9C",maxWidth:340,fontSize:14,lineHeight:1.5}}>Dein Plan ist noch nicht verfügbar. Bitte später erneut versuchen.</div>}
+        </>:<div style={{color:"#7E8B9C",maxWidth:340,fontSize:14,lineHeight:1.5}}>{tt("Dein Plan ist noch nicht verfügbar. Bitte später erneut versuchen.")}</div>}
         {onSignOut&&<button className="linkbtn" onClick={onSignOut}>{tt("Abmelden")}</button>}
       </div>
       <input ref={fileRef} type="file" accept=".xlsx" style={{display:"none"}} onChange={(e)=>{if(e.target.files[0])loadFile(e.target.files[0]);e.target.value="";}}/>
@@ -724,11 +757,11 @@ export default function App({account,onSignOut}={}){
   // Exception : la page de CHOIX DU PROFIL (multi-profils) s'affiche sans session.
   if(account&&!session&&screen!=="profilwahl")
     return(<div className="app-bg"><style>{css}</style>
-      <div style={{minHeight:"100svh",display:"flex",alignItems:"center",justifyContent:"center",color:"#8894A2",fontFamily:"Inter, sans-serif"}}>Lädt …</div></div>);
+      <div style={{minHeight:"100svh",display:"flex",alignItems:"center",justifyContent:"center",color:"#8894A2",fontFamily:"Inter, sans-serif"}}>{tt("Lädt …")}</div></div>);
 
   return(<div className={"app-bg"+(demoOn?" demoact":"")}><style>{css}</style>
     {demoOn&&<div className="demo-bar no-print">
-      <span className="demo-badge">🎭 Demo</span>
+      <span className="demo-badge">{tt("🎭 Demo")}</span>
       <DemoRolePicker
         value={session?.role==="ma"?("m:"+session.name):("d:"+(session?.drole||"master"))}
         label={session?.role==="ma"?(session.name||"Mitarbeiter"):tt(DROLE_LABEL[session?.drole||"master"])}
@@ -783,9 +816,9 @@ function Login({data,onFile,onDemo,onDispo,onMA,ui,setUi,onSharePoint}){
     <div className="lg-brand"><div className="lg-deco"/>
       <div className="lg-brand-in">
         <div className="lg-logo"><LogoChip h={56}/></div>
-        <h1>Einsatz&shy;planung</h1>
+        <h1>{tt("Einsatz­planung")}</h1>
         <p>{tt("Planen · Bestätigen · Erinnern · Auswerten.")}<br/>{tt("Excel bleibt verbunden — Import & Export in beide Richtungen.")}</p>
-        <div className={"mode-badge "+MODE}>{MODE==="team"?"● Team-Modus · geteilte Daten (für alle Nutzer dieser App sichtbar)":"● Lokaler Modus · Daten bleiben auf diesem Gerät"}</div>
+        <div className={"mode-badge "+MODE}>{MODE==="team"?tt("● Team-Modus · geteilte Daten (für alle Nutzer dieser App sichtbar)"):tt("● Lokaler Modus · Daten bleiben auf diesem Gerät")}</div>
         {G&&<div className="lg-kpis">
           <div><b>{G.w}</b><span>{tt("Wochen")}</span></div><div><b>{G.ma}</b><span>{tt("Mitarbeiter")}</span></div>
           <div><b>{G.s}</b><span>{tt("Einsätze")}</span></div><div><b>{G.h}</b><span>{tt("Netto h")}</span></div></div>}
@@ -823,10 +856,10 @@ function Login({data,onFile,onDemo,onDispo,onMA,ui,setUi,onSharePoint}){
         <div className="lg-div"/>
         <div className="lg-src">
           <button className="btn-dark sm" onClick={onFile}>{I.excel}<span>{tt("Excel importieren")}</span></button>
-          {onSharePoint&&<button className="btn-ghost sm" onClick={onSharePoint}>☁ SharePoint</button>}
+          {onSharePoint&&<button className="btn-ghost sm" onClick={onSharePoint}>{tt("☁ SharePoint")}</button>}
           <button className="btn-ghost sm" onClick={onDemo}>{tt("Demo laden")}</button></div>
       </div>
-      <div className="lg-foot">Josan-Bahnbetrieb · Einsatzplanung V15.1</div>
+      <div className="lg-foot">{tt("Josan-Bahnbetrieb · Einsatzplanung V15.1")}</div>
     </div></div>);
 }
 
@@ -858,7 +891,7 @@ const NAVG=[
  // Kostenmodell flexible, analyse de déficit (mesures + chiffres). Ces vues
  // n'apparaissent que pour statistiker (+ GF/Admin), filtrées par `allow`.
  ["STATISTIK",[["rentab","Rentabilität je Baustelle",I.chart],["statzuord","Kosten-Zuordnung",I.inbox],["statkosten","Kostenmodell",I.euro],["defizit","Defizit-Analyse",I.alert]]],
- ["PLANUNG",[["plan","Wochenplan",I.plan],["quartal","Wochen-Übersicht",I.grid],["bilanz","Wochenbilanz",I.rows],["postfach","Baustellen-Postfach",I.box],["fuel","Kraftstoff",I.fuel],["material","Material",I.box],["matverfolgung","Material-Verfolgung (QR)",I.box],["ln","Leistungsnachweise",I.check],["notation","Notation & Stellungnahme",I.alert]]],
+ ["PLANUNG",[["plan","Wochenplan",I.plan],["quartal","Wochen-Übersicht",I.grid],["bilanz","Wochenbilanz",I.rows],["postfach","Baustellen-Postfach",I.box],["fuel","Kraftstoff",I.fuel],["material","Material",I.box],["matverfolgung","Material-QR",I.box],["ln","Leistungsnachweise",I.check],["notation","Notation & Stellungnahme",I.alert]]],
  ["KOMMUNIKATION",[["wa","WhatsApp",I.send],["unbest","Bestätigungen",I.clock],["msgs","Mitteilungen",I.mail],["antr","Anträge",I.inbox]]],
  // P6 (Wortlaut §25) : réception des fichiers classés — chaque profil Dispo voit
  // les fichiers de SON domaine (klassifikation). Présent pour tous (STATS_BASE).
@@ -868,7 +901,7 @@ const NAVG=[
  ["MEINE AUFGABEN",[["todos","Meine Aufgaben",I.inbox]]],
  // P5 : profil Fuhrpark — SÉPARÉ de Kraftstoff (Wortlaut 17.07/18.07),
  // menus ultra-détaillés. Ces vues n'apparaissent que pour fuhrpark (+ GF/Admin).
- ["FUHRPARK",[["fzliste","Fahrzeugliste",I.grid],["fzzuord","Auto ↔ Mitarbeiter",I.users],["fzwartung","TÜV & Wartung",I.clock],["fzereignis","Ereignisse",I.alert],["fzfahrten","Fahrten je Fahrzeug",I.chart],["fzkosten","Kfz-Kosten",I.euro]]],
+ ["FUHRPARK",[["fzliste","Fahrzeugliste",I.grid],["fzzuord","Auto ↔ Mitarbeiter",I.users],["fzwartung","TÜV & Wartung",I.clock],["fzereignis","Ereignisse",I.alert],["fzfahrten","Fahrten je Fahrzeug",I.chart],["fzversicherung","Versicherung",I.doc],["fzkosten","Kfz-Kosten",I.euro]]],
  // P5 : profil Verwaltung — cinq menus détaillés (Dokumente pilote le blocage
  // planbar J-30/J-7 ; les Kosten remontent au Statistiker ; medizinisch = DSGVO).
  ["PERSONAL & KOSTEN",[["dokumente","Dokumente & Scheine",I.doc],["schulungen","Schulungen",I.check],["urlaubverw","Urlaub",I.calc],["kosten","Kosten",I.euro],["psakleidung","PSA & Kleidung",I.box],["medizinisch","Medizin. Unterlagen",I.users]]],
@@ -909,9 +942,9 @@ function DemoRolePicker({value,label,icon,mitarbeiter,onPick}){
     <button className="drp-btn" onClick={()=>setOpen(o=>!o)}><span className="drp-cur"><span className="drp-ic">{icon}</span><span className="drp-lbl">{label}</span></span><i>▾</i></button>
     {open&&<><div className="drp-ov" onClick={()=>setOpen(false)}/>
     <div className="drp-panel">
-      <div className="drp-sec">Disposition</div>
+      <div className="drp-sec">{tt("Disposition")}</div>
       {roles.map(k=><button key={k} className={"drp-item"+(value==="d:"+k?" on":"")} onClick={()=>{onPick("d:"+k);setOpen(false);}}><span className="drp-ic">{DROLE_IC[k]}</span>{tt(DROLE_LABEL[k])}</button>)}
-      <div className="drp-sec">Mitarbeiter</div>
+      <div className="drp-sec">{tt("Mitarbeiter")}</div>
       <button className={"drp-item"+(value==="new"?" on":"")} onClick={()=>{onPick("new");setOpen(false);}}><span className="drp-ic">🆕</span>{tt("Neuer Mitarbeiter (Einrichtung)")}</button>
       {(mitarbeiter||[]).map(m=><button key={m.id} className={"drp-item"+(value==="m:"+m.name?" on":"")} onClick={()=>{onPick("m:"+m.name);setOpen(false);}}><Avatar id={m.id} name={m.name} size={22}/>{m.name}</button>)}
     </div></>}
@@ -930,7 +963,7 @@ function PasswordModal({onClose,toast,demo}){
   return(<div className="modal-bg" onClick={e=>e.target===e.currentTarget&&onClose()}>
     <div className="modal">
       <div className="modal-h"><span className="antrag-ic" style={{background:C.prim}}>🔑</span>
-        <b>{tt("Passwort ändern")}</b><button className="m-x" onClick={onClose}>×</button></div>
+        <b>{tt("Passwort ändern")}</b><button className="m-x" onClick={onClose}>{tt("×")}</button></div>
       <label className="lbl">{tt("Neues Passwort")}</label>
       <input className="inp" type={show?"text":"password"} value={p1} onChange={e=>{setP1(e.target.value);setErr("");}} autoComplete="new-password"/>
       <label className="lbl">{tt("Wiederholen")}</label>
@@ -972,10 +1005,11 @@ function Dispo(props){
   // Deep-link QR matériel : ?mat=<id> (scanné par l'appareil photo natif) →
   // ouvre l'écran Material > Verfolgung sur cet article. On nettoie l'URL.
   const[matDeepId,setMatDeepId]=useState(()=>{try{return new URLSearchParams(window.location.search).get("mat")||null;}catch{return null;}});
+  const[matDeepUnit,setMatDeepUnit]=useState(()=>{try{const n=+new URLSearchParams(window.location.search).get("unit");return n>0?n:null;}catch{return null;}});
   useEffect(()=>{if(!matDeepId)return;
     if(allow.includes("matverfolgung"))setView("matverfolgung");
     else if(allow.includes("material"))setView("material");
-    try{const u=new URL(window.location.href);u.searchParams.delete("mat");window.history.replaceState({},"",u.pathname+u.search+u.hash);}catch{/* noop */}
+    try{const u=new URL(window.location.href);u.searchParams.delete("mat");u.searchParams.delete("unit");window.history.replaceState({},"",u.pathname+u.search+u.hash);}catch{/* noop */}
   // eslint-disable-next-line react-hooks/exhaustive-deps
   },[]);
   const[openGrp,setOpenGrp]=useState(()=>{const v=allow[0]||"cockpit";return (NAVG.find(g=>g[1].some(it=>it[0]===v))||NAVG[0]||["",[]])[0];});
@@ -1037,8 +1071,8 @@ function Dispo(props){
         <select className="lang-sel no-print" value={ui.lang||"de"} title={tt("Sprache / Language")}
           onChange={e=>setUi({...ui,lang:e.target.value})}>
           {LANGS.map(([k,l])=><option key={k} value={k}>{l}</option>)}</select>
-        <div className={"mode-pill "+MODE}>{MODE==="team"?"Team-Modus":"Lokal"}</div>
-        <button className="side-out" onClick={onHome}>{I.logout}<span>Abmelden</span></button></div>
+        <div className={"mode-pill "+MODE}>{tt(MODE==="team"?"Team-Modus":"Lokal")}</div>
+        <button className="side-out" onClick={onHome}>{I.logout}<span>{tt("Abmelden")}</span></button></div>
     </aside>
     {menuOpen&&<div className="side-ov no-print" onClick={()=>setMenuOpen(false)}/>}
     <main className="main">
@@ -1068,6 +1102,7 @@ function Dispo(props){
         onClose={()=>setSucheOpen(false)}
         onNavigate={(v,z)=>{if(!v)return;
           if(z&&z.weekTag){const idx=data.weeks.findIndex(w=>w.tag===z.weekTag);if(idx>=0)setWi(idx);}
+          if(z&&z.matId){setMatDeepId(z.matId);setMatDeepUnit(null);}
           go(v);
           if(v==="plan"&&z&&z.bi!=null)setPlanZiel({bi:z.bi,weekTag:z.weekTag||null,t:Date.now()});}}/>}
       <div className="content">
@@ -1078,14 +1113,14 @@ function Dispo(props){
         {view==="monat"&&<MonatView {...props}/>}
         {view==="plan"&&<PlanEdit {...props} week={week} planZiel={planZiel}/>}
         {view==="quartal"&&<QuartalView data={data} openWeek={(i)=>{setWi(i);go("plan");}}/>}
-        {view==="bilanz"&&(week?<Bilanz week={week} sd={data.stammdaten} drole={drole}/>:<Empty>Keine Woche vorhanden.</Empty>)}
+        {view==="bilanz"&&(week?<Bilanz week={week} sd={data.stammdaten} drole={drole}/>:<Empty>{tt("Keine Woche vorhanden.")}</Empty>)}
         {view==="fuel"&&<KraftstoffFuelView {...props} week={week} drole={drole}/>}
         {view==="material"&&<MaterialView {...props} week={week} drole={drole}
-          matDeepId={view==="material"?matDeepId:null} onMatDeepConsumed={()=>setMatDeepId(null)}/>}
+          matDeepId={view==="material"?matDeepId:null} matDeepUnit={matDeepUnit} onMatDeepConsumed={()=>{setMatDeepId(null);setMatDeepUnit(null);}}/>}
         {view==="matverfolgung"&&<MatVerfolgungStandalone {...props} drole={drole}
-          matDeepId={matDeepId} onMatDeepConsumed={()=>setMatDeepId(null)}/>}
-        {view==="wa"&&(week?<WhatsAppExport {...props} week={week} drole={drole}/>:<Empty>Keine Woche vorhanden.</Empty>)}
-        {view==="unbest"&&(week?<UnbestaetigtBoard {...props} week={week} drole={drole}/>:<Empty>Keine Woche vorhanden.</Empty>)}
+          matDeepId={matDeepId} matDeepUnit={matDeepUnit} onMatDeepConsumed={()=>{setMatDeepId(null);setMatDeepUnit(null);}}/>}
+        {view==="wa"&&(week?<WhatsAppExport {...props} week={week} drole={drole}/>:<Empty>{tt("Keine Woche vorhanden.")}</Empty>)}
+        {view==="unbest"&&(week?<UnbestaetigtBoard {...props} week={week} drole={drole}/>:<Empty>{tt("Keine Woche vorhanden.")}</Empty>)}
         {view==="msgs"&&<MsgsView {...props} topics={topics}/>}
         {view==="antr"&&<>
           {/* Wortlaut 18.07 : Tausch & Vorschuss ne sont PLUS une navigation à part —
@@ -1141,13 +1176,13 @@ function Dispo(props){
             six menus détaillés dans un seul composant routé par `view` :
             Fahrzeugliste, Zuordnung Auto↔MA, TÜV & Wartung, Ereignisse,
             Fahrten je Fahrzeug (aus Einsatzplan + Anfragen), Kfz-Kosten. */}
-        {["fzliste","fzzuord","fzwartung","fzereignis","fzfahrten","fzkosten"].includes(view)&&
+        {["fzliste","fzzuord","fzwartung","fzereignis","fzfahrten","fzversicherung","fzkosten"].includes(view)&&
           <FuhrparkBereich view={view} mitarbeiter={data.stammdaten.mitarbeiter} data={data} toast={props.toast}/>}
         {/* P5 : profil Verwaltung — cinq menus détaillés (un seul composant routé
             par `view` : Dokumente/planbar, Schulungen, Urlaub, Kosten, medizinisch DSGVO). */}
         {["dokumente","schulungen","urlaubverw","kosten","psakleidung","medizinisch"].includes(view)&&
           <VerwaltungBereich view={view} mitarbeiter={data.stammdaten.mitarbeiter} toast={props.toast}
-            baustellen={[...new Set((data.weeks||[]).flatMap(w=>(w.blocks||[]).map(b=>(b.titles||[]).find(Boolean)||"")).filter(Boolean))].sort()}
+            baustellen={aktiveBaustellenNamen(data.weeks)}
             akteur={DROLE_LABEL[drole]||"Verwaltung"}/>}
         {/* P5 : profil TEAMLEITER — coordination (todos aller Abteilungen +
             zuweisen, Ziele, Überwachung, Eskalationen). goto guardé par allow. */}
@@ -1230,8 +1265,8 @@ function Cockpit({data,antraege,conf,msgs,goto,qualis,drole,waState,fin,fuelwk,a
   const seen=new Set();const uw=warns.filter(w=>!seen.has(w.t)&&seen.add(w.t));
   return(<div>
     <div className="cock-head">
-      <div><div className="cock-date">{now.toLocaleDateString("de-DE",{weekday:"long",day:"2-digit",month:"long",year:"numeric"})}</div>
-        <div className="cock-sub">{week?weekLabel(week):"Keine Woche für heute angelegt"}</div></div>
+      <div><div className="cock-date">{now.toLocaleDateString(activeLocale(),{weekday:"long",day:"2-digit",month:"long",year:"numeric"})}</div>
+        <div className="cock-sub">{week?weekLabel(week):tt("Keine Woche für heute angelegt")}</div></div>
       {week&&<Ring pct={withE.length?confN/withE.length:0} label={`${confN}/${withE.length} bestätigt`}/>}
     </div>
     <div className="kpis big">
@@ -1245,22 +1280,22 @@ function Cockpit({data,antraege,conf,msgs,goto,qualis,drole,waState,fin,fuelwk,a
       <Kpi l="Warnungen" v={uw.length} c={uw.length?C.red:C.green}/>
     </div>
     <div className="cock-cols">
-      <Sec n="☀" t="HEUTE IM EINSATZ" actions={week&&<button className="linkbtn" onClick={()=>goto("plan",twi)}>Woche öffnen →</button>}>
+      <Sec n="☀" t="HEUTE IM EINSATZ" actions={week&&<button className="linkbtn" onClick={()=>goto("plan",twi)}>{tt("Woche öffnen →")}</button>}>
         {heute.length?heute.map((e,i)=>(<div key={i} className="drow">
           <span className="time-pill">{e.uhrzeit||"—"}</span><span className="b w150">{e.name}</span>
           <span className="tagfn">{e.funktion}</span><span className="grow fns">{e.baustelle}</span>
-          {isSakraFn(e.funktion)&&<span className="sakra-chip">⭐ Sakra</span>}
+          {isSakraFn(e.funktion)&&<span className="sakra-chip">{tt("⭐ Sakra")}</span>}
           {(()=>{const a=(anwesen||{})[e.id];if(!a)return null;
             const l=a.st==="vorort"?"🟢 vor Ort":a.st==="unterwegs"?"🚗 unterwegs":"🏁 Feierabend";
             return<span className="wchip" style={{background:"#E9F3EA",color:C.green}}>{l}</span>;})()}
-          {e.auto&&<span title={tt("Fahrzeug")}>🚗</span>}{e.kritisch&&<span className="wchip red">kritisch</span>}
-        </div>)):<Empty>{week?"Heute keine Einsätze.":"Für heute ist keine Woche angelegt."}</Empty>}
+          {e.auto&&<span title={tt("Fahrzeug")}>🚗</span>}{e.kritisch&&<span className="wchip red">{tt("kritisch")}</span>}
+        </div>)):<Empty>{week?tt("Heute keine Einsätze."):tt("Für heute ist keine Woche angelegt.")}</Empty>}
       </Sec>
       <Sec n="⚠" t="WARNUNGEN & KONFLIKTE">
         {uw.length?uw.map((w,i)=><div key={i} className="warnrow" style={{borderLeftColor:w.c}}>{w.t}</div>)
-          :<div className="okrow">{I.check}<span>Keine Konflikte — sauber geplant.</span></div>}
-        {openA.length>0&&<button className="linkbtn mt" onClick={()=>goto("antr")}>{openA.length} offene Anträge ansehen →</button>}
-        {unread>0&&<button className="linkbtn mt" onClick={()=>goto("msgs")}>{unread} neue Mitteilungen lesen →</button>}
+          :<div className="okrow">{I.check}<span>{tt("Keine Konflikte — sauber geplant.")}</span></div>}
+        {openA.length>0&&<button className="linkbtn mt" onClick={()=>goto("antr")}>{openA.length} {tt("offene Anträge ansehen →")}</button>}
+        {unread>0&&<button className="linkbtn mt" onClick={()=>goto("msgs")}>{unread} {tt("neue Mitteilungen lesen →")}</button>}
       </Sec>
     </div>
     {week&&S&&["master","chefin","einsatzleiter"].includes(drole||"")&&(()=>{
@@ -1273,23 +1308,23 @@ function Cockpit({data,antraege,conf,msgs,goto,qualis,drole,waState,fin,fuelwk,a
         <div className="drow"><Chip on={ok.gesendet} l="Plan gesendet"/><Chip on={ok.bestaetigt} l="alle bestätigt"/>
           <Chip on={ok.ln} l="LN komplett"/><Chip on={ok.re} l="RE komplett"/><Chip on={ab} l="abgerechnet"/>
           {["master","chefin"].includes(drole||"")&&<button className="linkbtn" onClick={()=>setAbschluss&&setAbschluss({...(abschluss||{}),[week.tag]:{...((abschluss||{})[week.tag]||{}),abgerechnet:!ab,ts:new Date().toISOString()}})}>
-            {ab?"abgerechnet zurücksetzen":"als abgerechnet markieren"}</button>}</div></Sec>);})()}
+            {ab?tt("abgerechnet zurücksetzen"):tt("als abgerechnet markieren")}</button>}</div></Sec>);})()}
     {istOffen.length>0&&["master","chefin","einsatzleiter"].includes(drole||"")&&<Sec n="🕒" t={`IST-ZEITEN BESTÄTIGEN (${istOffen.length})`}
       sub={`Abweichung größer als ±${data.stammdaten.istToleranz||15} Min — bitte prüfen. Bestätigte Ist-Zeiten fließen in den Lohn.`}>
       {istOffen.map(([id,r])=>{const e=allEinsaetze(data).find(x=>x.id===id);
         return(<div key={id} className="drow"><span className="b w150">{e?e.name:id}</span>
           <span className="fns">{e?`${e.baustelle} · ${tt(DAYS_S[e.tag])}`:""}</span>
-          <span className="mono">Plan {e?fmtH(e.net):""} → Ist {r.von}–{r.bis} ({fmtH(netMinutes(r.von,r.bis))})</span>
+          <span className="mono">{tt("Plan")} {e?fmtH(e.net):""} {tt("→ Ist")} {r.von}–{r.bis} ({fmtH(netMinutes(r.von,r.bis))})</span>
           <span className="grow"/>
-          <button className="linkbtn" onClick={()=>setIst({...ist,[id]:{...r,st:"ok"}})}>bestätigen ✓</button>
-          <button className="linkbtn" style={{color:C.red}} onClick={()=>setIst({...ist,[id]:{...r,st:"abgelehnt"}})}>ablehnen</button></div>);})}
+          <button className="linkbtn" onClick={()=>setIst({...ist,[id]:{...r,st:"ok"}})}>{tt("bestätigen ✓")}</button>
+          <button className="linkbtn" style={{color:C.red}} onClick={()=>setIst({...ist,[id]:{...r,st:"abgelehnt"}})}>{tt("ablehnen")}</button></div>);})}
     </Sec>}
     {trend.wks.length>1&&<Sec n="↗" t={`TREND — LETZTE ${trend.wks.length} WOCHEN`}>
-      <div className="fns" style={{fontSize:10.5,fontWeight:900,letterSpacing:".5px",marginBottom:2}}>NETTO-STUNDEN / WOCHE</div>
+      <div className="fns" style={{fontSize:10.5,fontWeight:900,letterSpacing:".5px",marginBottom:2}}>{tt("NETTO-STUNDEN / WOCHE")}</div>
       <Spark values={trend.hs} color={C.prim} h={42}/>
-      {trend.gw&&["master","chefin"].includes(drole||"")&&<><div className="fns" style={{fontSize:10.5,fontWeight:900,letterSpacing:".5px",margin:"10px 0 2px"}}>GEWINN / WOCHE (Rechnungen − Lohn − Kraftstoff)</div>
+      {trend.gw&&["master","chefin"].includes(drole||"")&&<><div className="fns" style={{fontSize:10.5,fontWeight:900,letterSpacing:".5px",margin:"10px 0 2px"}}>{tt("GEWINN / WOCHE (Rechnungen − Lohn − Kraftstoff)")}</div>
         <Spark values={trend.gw.map(x=>Math.max(0,x))} color={C.green} h={42}/>
-        {trend.gw.some(x=>x<0)&&<div className="hint">Wochen mit Verlust erscheinen im Balken als 0 — Details im Gewinn-Cockpit.</div>}</>}
+        {trend.gw.some(x=>x<0)&&<div className="hint">{tt("Wochen mit Verlust erscheinen im Balken als 0 — Details im Gewinn-Cockpit.")}</div>}</>}
       <div className="spark-legend"><span>{trend.wks[0]?.tag||""}</span><span>{trend.wks[trend.wks.length-1]?.tag||""}</span></div>
     </Sec>}
   </div>);
@@ -1345,25 +1380,25 @@ function WochenboardGrid({week,wi,conf,bestVon,search,filters,maxH,qualis,arbzg,
   const grid=days.map(({d})=>{const list=[];(week.blocks||[]).forEach((b,bi)=>{if(dayActive(b,d)&&matchCard(b,d))list.push(card(b,bi,d));});return list;});
   const totalMatch=grid.reduce((s,l)=>s+l.length,0);
   const mon=days[0].dt,sun=days[6].dt;const kw=mon?isoWeek(mon):"";
-  const fmt=(dt)=>dt?String(dt.getDate()).padStart(2,"0")+"."+String(dt.getMonth()+1).padStart(2,"0")+".":"";
+  const fmt=(dt)=>dt?dt.toLocaleDateString(activeLocale(),{day:"2-digit",month:"2-digit"}).replace(/\.$/,""):"";
   return(<div className="wm no-print">
-    <div className="wm-head"><span className="wm-kw">KW {kw}</span>
+    <div className="wm-head"><span className="wm-kw">{tt("KW")} {kw}</span>
       <span className="wm-range">{mon?`${tt(DAYS[0])} ${fmt(mon)} – ${tt(DAYS[6])} ${fmt(sun)}${sun?sun.getFullYear():""}`:""}</span>
       {hasFilter&&<span className="wm-found">{totalMatch} {tt("Treffer")}</span>}</div>
     <div className="wm-scroll" style={maxH?{maxHeight:maxH+"px"}:undefined}><div className="wm-grid">
       {days.map(({d,dt},di)=>{const cards=grid[di];
         return(<div key={d} className={"wm-col"+(d>=5?" we":"")+(dt&&isoDay(dt)===todayISO?" today":"")}>
-          <div className="wm-dh"><span className="wm-n">{dt?String(dt.getDate()).padStart(2,"0"):""}</span><span className="wm-d">{DAYS_S[d]}</span>{dt&&isoDay(dt)===todayISO&&<span className="wm-today">{tt("Heute")}</span>}</div>
+          <div className="wm-dh"><span className="wm-n">{dt?String(dt.getDate()).padStart(2,"0"):""}</span><span className="wm-d">{tt(DAYS_S[d])}</span>{dt&&isoDay(dt)===todayISO&&<span className="wm-today">{tt("Heute")}</span>}</div>
           {cards.map(c=>(
             <div key={c.bi} className={"wm-card st-"+c.cls} role="button" tabIndex={0}
               onClick={()=>onOpen(c.bi)} onKeyDown={e=>{if(e.key==="Enter")onOpen(c.bi);}}>
               <span className="wm-spine"/>
-              {c.multi&&<span className="wm-span">⇥ {DAYS_S[c.from]}–{DAYS_S[c.to]} · {tt("durchgehend")}</span>}
+              {c.multi&&<span className="wm-span">⇥ {tt(DAYS_S[c.from])}–{tt(DAYS_S[c.to])} · {tt("durchgehend")}</span>}
               <div className="wm-top">
                 <span className="wm-name">{c.title}</span>
                 <span className={"wm-state st-"+c.cls}><span className="wm-sd"/>{tt(WM_LABEL[c.cls]||"Offen")}</span>
                 {c.warn&&<span className="wm-warn" title={tt("Hinweis: Zertifikat / Arbeitszeit prüfen")}>⚠</span>}
-                {onDelSchicht&&<button className="wm-del" title={tt("Schicht löschen")} onClick={e=>{e.stopPropagation();onDelSchicht(c.bi,d);}}>×</button>}
+                {onDelSchicht&&<button className="wm-del" title={tt("Schicht löschen")} onClick={e=>{e.stopPropagation();onDelSchicht(c.bi,d);}}>{tt("×")}</button>}
               </div>
               <div className="wm-meta">{c.uhrzeit&&<b>{c.uhrzeit}</b>}{c.uhrzeit&&(c.kunde||c.anr)&&<i className="wm-dot"/>}{c.kunde&&<span className="wm-kunde">{c.kunde}</span>}{c.anr&&<span className="wm-anr">{c.anr}</span>}</div>
               {c.team.length>0&&<div className="wm-crew">{c.team.map((t,i)=>(
@@ -1397,7 +1432,7 @@ function arbzgMap(week){const out={};if(!week)return out;
       let s=e.tag*1440+vh*60+vm,en=e.tag*1440+bh*60+bm;if(en<=s)en+=1440;return{tag:e.tag,s,en};}).sort((a,b)=>a.s-b.s);
     for(let i=1;i<seg.length;i++){const gap=seg[i].s-seg[i-1].en;if(gap>=0&&gap<660){const k=nm+"|"+seg[i].tag;out[k]=out[k]||[];if(!out[k].includes("<11h Ruhe"))out[k].push("<11h Ruhe");}}});
   return out;}
-function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise,conf,antraege,toast,fin,fuelwk,drole,verf,ist,qualis,lnState,setLnState,rechnreg,planZiel}){
+function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise,conf,antraege,toast,fin,fuelwk,drole,verf,ist,qualis,lnState,setLnState,rechnreg,planZiel,setStammdaten}){
   const[newMon,setNewMon]=useState("");
   const[freiOpen,setFreiOpen]=useState({});
   const[search,setSearch]=useState("");
@@ -1414,12 +1449,18 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   const[filters,setFilters]=useState({status:"",kunde:"",ma:"",funktion:"",auto:false});
   const[filterOpen,setFilterOpen]=useState(false);
   const maNames=data.stammdaten.mitarbeiter.map(m=>m.name);
+  const kundenStamm=useMemo(()=>[...new Set((data.stammdaten.kunden||[]).map(clean).filter(Boolean))],[data.stammdaten.kunden]);
+  const kundeMerken=(v)=>{const n=clean(v);if(!n||kundenStamm.some(k=>k.toLowerCase()===n.toLowerCase())||!setStammdaten)return;
+    setStammdaten({...data.stammdaten,kunden:[...kundenStamm,n]});toast&&toast(`✓ ${n} · ${tt("Kunde zu Stammdaten hinzugefügt")}`);};
   const abs=useMemo(()=>buildAbsences(antraege),[antraege]);
   const arbzg=useMemo(()=>arbzgMap(week),[week]);
-  // Material-Katalog: die bereits in allen Wochen verwendeten Material-Namen
-  // (einzige Quelle — es gibt keinen statischen Katalog; Stammdaten/Demo liefern
-  // keine Liste). Der Einsatzleiter tippt frei; jede Eingabe wächst in den Katalog.
-  const matCatalog=useMemo(()=>[...new Set((data.weeks||[]).flatMap(w=>(w.blocks||[]).flatMap(b=>(b.mat||[]).map(m=>clean(m.name)))).filter(Boolean))].sort((a,b)=>a.localeCompare(b)),[data.weeks]);
+  // Gemeinsame Material-Stammdaten/QR-Quelle: Planung, Bestand und Scanner
+  // verwenden dieselben Artikel-IDs. Freie Altwerte bleiben sichtbar.
+  const planMat=useMaterial();
+  const matCatalog=useMemo(()=>[...new Set([
+    ...(planMat.inventar||[]).map(a=>clean(a.name)),
+    ...(data.weeks||[]).flatMap(w=>(w.blocks||[]).flatMap(b=>(b.mat||[]).map(m=>clean(m.name)))),
+  ].filter(Boolean))].sort((a,b)=>a.localeCompare(b)),[planMat.inventar,data.weeks]);
   // P2 : tri-état lecture seule pour le Wochenboard (règle verte —
   // vert = bestätigt à la version courante ; les heures « bestätigt »
   // ne comptent QUE le vert ; les totaux computeWeek/Lohn restent inchangés).
@@ -1475,12 +1516,12 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   useEffect(()=>{if(planZiel&&planZiel.bi!=null&&week&&week.blocks[planZiel.bi])openKasten(planZiel.bi);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   },[planZiel&&planZiel.t]);
-  if(!week)return nurLesen?<Empty>Noch keine Woche vorhanden.</Empty>:(<Empty>
-    <p style={{marginTop:0,fontWeight:700}}>Noch keine Woche vorhanden.</p>
+  if(!week)return nurLesen?<Empty>{tt("Noch keine Woche vorhanden.")}</Empty>:(<Empty>
+    <p style={{marginTop:0,fontWeight:700}}>{tt("Noch keine Woche vorhanden.")}</p>
     <div className="row2" style={{maxWidth:380,margin:"0 auto"}}>
       <input type="date" className="inp" value={newMon} onChange={e=>setNewMon(e.target.value)}/>
-      <button className="btn-prim" disabled={!newMon} onClick={()=>addWeek(newMon)&&toast(tt("Woche angelegt"))}>Woche anlegen</button></div>
-    <div className="hint" style={{marginTop:12}}>Datum = Montag. Oder Excel importieren.</div></Empty>);
+      <button className="btn-prim" disabled={!newMon} onClick={()=>addWeek(newMon)&&toast(tt("Woche angelegt"))}>{tt("Woche anlegen")}</button></div>
+    <div className="hint" style={{marginTop:12}}>{tt("Datum = Montag. Oder Excel importieren.")}</div></Empty>);
 
   const E=weekEinsaetze(week);
   const withE=[...new Set(E.map(e=>e.name))];
@@ -1495,7 +1536,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   // Wochen-Auslastung als Chip (Σ h/W, Ampel). Nur bei geplanten Stunden.
   const auslChip=(name)=>{const wh=name&&weekH[name];if(!wh)return null;
     return<span className="wchip" title={`${tt("Auslastung diese Woche")} — ${tt("Referenz ArbZG")} ${AUSLASTUNG_SEUIL_H} h/W`}
-      style={{background:C.lineSoft,color:AUSL_C[auslastungStufe(wh)]}}>Σ {fmtH(wh)} h/W</span>;};
+      style={{background:C.lineSoft,color:AUSL_C[auslastungStufe(wh)]}}>Σ {fmtH(wh)} {tt("h/W")}</span>;};
   // Leistungsnote als Chip (★, Ampel). Nur Dispo/Leitung — nie beim Mitarbeiter.
   const noteChip=(name)=>{const ma=name&&maByName(data.stammdaten,name);const st=ma&&noteStufe(noten[ma.id]);if(!st)return null;
     return<span className="wchip" title={tt("Leistungsnote (nur für Disposition sichtbar)")}
@@ -1525,19 +1566,48 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   const mutMat=(fn)=>{if(!kannMaterial)return;updateWeek(wi,fn);};
   const scrollDetail=()=>setTimeout(()=>{const el=typeof document!=="undefined"&&document.getElementById("k2-detail");el&&el.scrollIntoView({behavior:"smooth",block:"start"});},70);
   const openKasten=(bi)=>{setOpenBi(bi);scrollDetail();};
-  const closeDetail=()=>{const b=openBi!=null&&week.blocks[openBi];if(b&&!b.days.some(D=>D.uhrzeit||D.kunde||D.anr))mut(w=>{if(w.blocks[openBi])w.blocks.splice(openBi,1);});setOpenBi(null);};
+  // Une carte existante n'est jamais supprimee implicitement en fermant le
+  // detail : la suppression doit passer par delB et sa cascade documentee.
+  const closeDetail=()=>setOpenBi(null);
   const addB=()=>{const idx=week.blocks.length;mut(w=>w.blocks.push(emptyBlock()));openKasten(idx);};
   const addForDay=(d)=>{const idx=week.blocks.length;mut(w=>{const nb=emptyBlock();nb.days[d].uhrzeit="07:00-15:00";w.blocks.push(nb);});openKasten(idx);};
   const startResize=(e)=>{e.preventDefault();const y0=(e.touches?e.touches[0].clientY:e.clientY),h0=mosaicH;
     const move=(ev)=>{const y=ev.touches?ev.touches[0].clientY:ev.clientY;setMosaicH(Math.max(160,Math.min(760,h0+(y-y0))));};
     const up=()=>{window.removeEventListener("mousemove",move);window.removeEventListener("mouseup",up);window.removeEventListener("touchmove",move);window.removeEventListener("touchend",up);};
     window.addEventListener("mousemove",move);window.addEventListener("mouseup",up);window.addEventListener("touchmove",move,{passive:false});window.addEventListener("touchend",up);};
-  const delSchicht=(bi,d)=>{if(!confirm(tt("Diese Schicht wirklich löschen?")))return;
-    mut(w=>{const b=w.blocks[bi];if(!b)return;Object.assign(b.days[d],{uhrzeit:"",kunde:"",anr:"",ln:"",lo:"",re:"",status:"",kritisch:"",tp:"",ap:""});b.titles[d]="";b.pers.forEach(p=>Object.assign(p.perDay[d],{funktion:"",gemeldet:"",abgerechnet:"",auto:""}));if(!b.days.some(x=>x.uhrzeit||x.kunde||x.anr))w.blocks.splice(bi,1);});
+  const delSchicht=(bi,d)=>{const b=week.blocks[bi];if(!b)return;
+    // Si c'est la derniere Schicht, supprimer le Kasten via la cascade globale
+    // au lieu d'un splice local qui laisserait Material/Kosten orphelins.
+    const autres=b.days.some((x,i)=>i!==d&&(x.uhrzeit||x.kunde||x.anr));
+    if(!autres){delB(bi);return;}
+    if(!confirm(tt("Diese Schicht wirklich löschen?")))return;
+    mut(w=>{const z=w.blocks[bi];if(!z)return;Object.assign(z.days[d],{uhrzeit:"",kunde:"",anr:"",ln:"",lo:"",re:"",status:"",kritisch:"",tp:"",ap:""});z.titles[d]="";z.pers.forEach(p=>Object.assign(p.perDay[d],{funktion:"",gemeldet:"",abgerechnet:"",auto:""}));});
     setOpenBi(null);};
   const dupB=(bi)=>mut(w=>{const cp=JSON.parse(JSON.stringify(w.blocks[bi]));
     cp.days.forEach(D=>{D.status="";D.kritisch="";D.ln="";D.lo="";D.re="";});w.blocks.splice(bi+1,0,cp);});
-  const delB=(bi)=>{if(confirm("Baustelle wirklich löschen?")){mut(w=>w.blocks.splice(bi,1));setOpenBi(null);}};
+  const delB=async(bi)=>{
+    if(nurLesen)return;
+    const block=week.blocks[bi];if(!block)return;
+    const originalTitel=clean((block.titles||[]).find(Boolean));
+    const titel=originalTitel||`${tt("Baustelle")} ${bi+1}`;
+    const plan=baustellenLoeschplan(data.weeks,{weekTag:week.tag,bi,baustelle:originalTitel});
+    const details=`${titel}\n\n${plan.refs.length} ${tt("Baustellenkasten")} · Material/QR · Rückgaben · LN · Dateien · Zuordnungen · Benachrichtigungen\n\n${tt("Diese Löschung betrifft die ganze Anwendung und kann nur über ein Backup wiederhergestellt werden.")}`;
+    if(!confirm(`${tt("Baustelle wirklich vollständig löschen?")}\n\n${details}`))return;
+    const maNamen=new Set();
+    plan.refs.forEach((r)=>{const w=data.weeks.find(x=>x.tag===r.weekTag);const b=w&&w.blocks[r.bi];
+      (b&&b.pers||[]).forEach(p=>(p.perDay||[]).forEach(pd=>{const n=clean(pd.gemeldet)||clean(pd.abgerechnet);if(n)maNamen.add(n);}));});
+    try{
+      const erg=await baustelleSidecarsLoeschen(plan,{wer:drole||"Disposition",grund:"Baustelle im Einsatzplan gelöscht"});
+      const proWoche={};plan.refs.forEach(r=>(proWoche[r.weekTag]||(proWoche[r.weekTag]=new Set())).add(r.bi));
+      data.weeks.forEach((w,i)=>{const ids=proWoche[w.tag];if(ids)updateWeek(i,nw=>{nw.blocks=nw.blocks.filter((_,idx)=>!ids.has(idx));});});
+      setHinweise(await sGet("state:hinweise",{}));
+      setLnState(await sGet("state:ln",{}));
+      await Promise.allSettled([...maNamen].map(name=>{const id=maByName(data.stammdaten,name)?.id;
+        return id?notificationsRepository.sende(baustelleGeloeschtNotif(id,titel)):Promise.resolve();}));
+      setOpenBi(null);setPostfachBi(null);
+      toast(`✓ ${titel} · ${erg.kaesten} ${tt("Kasten vollständig gelöscht")}`);
+    }catch(e){toast(tt(e.message||"Löschen fehlgeschlagen"),"err");}
+  };
   const setTitle=(bi,val)=>mut(w=>{const b=w.blocks[bi];
     for(let d=0;d<7;d++)if(b.titles[d]||b.days[d].uhrzeit||b.days[d].kunde||b.days[d].anr)b.titles[d]=val;
     if(!b.titles.some(Boolean))b.titles[0]=val;});
@@ -1591,22 +1661,28 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   const delP=(bi,pi,d)=>mut(w=>{const b=w.blocks[bi];Object.assign(b.pers[pi].perDay[d],{funktion:"",gemeldet:"",abgerechnet:"",auto:""});
     if(!b.pers[pi].perDay.some(x=>x.gemeldet||x.abgerechnet))b.pers.splice(pi,1);});
   // Material je Tag — dieselben Daten wie MaterialView (b.mat, tag = der Tag).
-  const addMat=(bi,d)=>mutMat(w=>{w.blocks[bi].mat.push({tag:d,name:"",menge:"",status:"",standort:""});});
+  const addMat=(bi,d)=>mutMat(w=>{w.blocks[bi].mat.push({tag:d,artikelId:"",name:"",menge:"",status:"",standort:""});});
   const setMat=(bi,mi,f,v)=>{
     if(kannMaterial&&f==="name"&&clean(v)){const m=week.blocks[bi]&&week.blocks[bi].mat[mi];meldeMaterial(bi,m?(+(m.tag??0)):0);}
-    mutMat(w=>{w.blocks[bi].mat[mi][f]=v;});};
+    mutMat(w=>{const m=w.blocks[bi].mat[mi];m[f]=v;
+      if(f==="name"){const a=(planMat.inventar||[]).find(x=>clean(x.name).toLowerCase()===clean(v).toLowerCase());m.artikelId=a?a.id:"";}
+    });};
   const delMat=(bi,mi)=>mutMat(w=>{w.blocks[bi].mat.splice(mi,1);});
   const renderKasten=(b,bi)=>{
     const hk=`${wi}_${bi}`;const title=b.titles.find(Boolean)||"";
     const act=[];for(let d=0;d<7;d++){const D=b.days[d];if(D.uhrzeit||D.kunde||D.anr)act.push(d);}
     return(<div key={bi} id={`kasten-${wi}-${bi}`} className="bcard k2">
       <div className="k2-head"><span className="k2-rail"/>
-        <input className="k2-name" placeholder={tt("Baustellen-Name …")} value={title} onChange={e=>setTitle(bi,e.target.value)}/>
-        {act.length>=2&&<span className="k2-span">{DAYS_S[act[0]]} → {DAYS_S[act[act.length-1]]}</span>}
+        <label className="k2-name-edit" title={tt("Baustellen-Name bearbeiten")}>
+          <span className="k2-name-label">✎ {tt("Baustellen-Name")}</span>
+          <input className="k2-name" placeholder={tt("Baustellen-Name …")} value={title}
+            readOnly={nurLesen} onFocus={e=>e.currentTarget.select()} onChange={e=>setTitle(bi,e.target.value)}/>
+        </label>
+        {act.length>=2&&<span className="k2-span">{tt(DAYS_S[act[0]])} → {tt(DAYS_S[act[act.length-1]])}</span>}
         <div className="k2-hbtns">
           <button className="k2-mini" title={tt("Baustellen-Postfach — komplettes Dossier (LN, Rechnung, Tankbelege, Material, Fotos, Ereignisse)")} onClick={()=>setPostfachBi(bi)}>🗂</button>
           {!nurLesen&&<button className="k2-mini" title={tt("Duplizieren")} onClick={()=>dupB(bi)}>{I.copy}</button>}
-          {!nurLesen&&<button className="k2-mini danger" title={tt("Löschen")} onClick={()=>delB(bi)}>×</button>}
+          {!nurLesen&&<button className="k2-mini danger" title={tt("Löschen")} onClick={()=>delB(bi)}>{tt("×")}</button>}
           <button className="k2-close" onClick={closeDetail}>✕ {tt("Zuklappen")}</button></div></div>
       <div className="k2-strip"><span className="k2-ic">⚑</span>
         <input className="k2-in flat" placeholder={tt("Besondere Anforderungen (z. B. Sehtest · Zufahrt Tor 3) …")}
@@ -1629,7 +1705,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         return(<div key={d} className="k2-day" style={{borderLeft:`4px solid ${stC}`}}>
           <div className="k2-dayh"><b className="k2-dn">{tt(DAYS[d])}</b>
             <input className="k2-in t" value={D.uhrzeit} placeholder={tt("07:00-15:00")} onChange={e=>setDay(bi,d,"uhrzeit",e.target.value)}/>
-            <input className="k2-in grow" value={D.kunde} placeholder={tt("Kunde")} onChange={e=>setDay(bi,d,"kunde",e.target.value)}/>
+            <input className="k2-in grow" list="k2-kunden" value={D.kunde} placeholder={tt("Kunde")} onChange={e=>setDay(bi,d,"kunde",e.target.value)} onBlur={e=>kundeMerken(e.target.value)}/>
             <input className="k2-in s" value={D.anr} placeholder={tt("A-Nr.")} onChange={e=>setDay(bi,d,"anr",e.target.value)}/>
             <button className="linkbtn" style={{marginLeft:"auto"}} title={tt("Planungs-Assistent: beste Vorschläge — Nähe zur Baustelle · verfügbar · frisch · Note · günstigster Satz + Warnungen (Sakra, ArbZG, Zertifikate)")}
               onClick={()=>setFreiOpen({...freiOpen,[d]:!freiOpen[d]})}>🧠 {tt("Assistent")}: {freiFor(d,null,b.addr).length}</button></div>
@@ -1653,17 +1729,17 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                 {vOf(n)==="plus"&&<b style={{color:C.green,marginRight:3}} title={tt("möchte arbeiten")}>✋</b>}
                 <b style={{marginRight:2}}>{n}</b>
                 {nh.stufe&&<em className="fns" title={nh.grund} style={{fontStyle:"normal",color:nc[nh.stufe]}}>🏠 {nl[nh.stufe]}</em>}
-                {satz>0&&<em className="fns" style={{fontStyle:"normal",color:satz===minSatz?C.prim:C.slate,fontWeight:satz===minSatz?800:400}}>{euro(satz)}/h{satz===minSatz?" 💶":""}</em>}
-                <em className="fns" style={{fontStyle:"normal",color:AUSL_C[auslastungStufe(weekH[n]||0)]}}>{fmtH(weekH[n]||0)} h/W</em>
-                <em className="fns" style={{fontStyle:"normal"}}>{fmtH(wl)} h/M{wl<20?" 🌱":""}</em>
+                {satz>0&&<em className="fns" style={{fontStyle:"normal",color:satz===minSatz?C.prim:C.slate,fontWeight:satz===minSatz?800:400}}>{euro(satz)}{tt("/h")}{satz===minSatz?" 💶":""}</em>}
+                <em className="fns" style={{fontStyle:"normal",color:AUSL_C[auslastungStufe(weekH[n]||0)]}}>{fmtH(weekH[n]||0)} {tt("h/W")}</em>
+                <em className="fns" style={{fontStyle:"normal"}}>{fmtH(wl)} {tt("h/M")}{wl<20?" 🌱":""}</em>
                 {st&&<em className="fns" style={{fontStyle:"normal",color:NOTE_C[st]}}>★ {(+noten[m.id]).toFixed(1)}</em>}
-                {exp.length>0&&<span className="wchip red" title={exp.join(", ")}>⚠ Zert.</span>}
-                {az.length>0&&<span className="wchip amber" title="Arbeitszeitgesetz">⚠ ArbZG</span>}
+                {exp.length>0&&<span className="wchip red" title={exp.join(", ")}>{tt("⚠ Zert.")}</span>}
+                {az.length>0&&<span className="wchip amber" title="Arbeitszeitgesetz">{tt("⚠ ArbZG")}</span>}
               </div>);};
             return(<div className="frei-list" style={{flexDirection:"column",alignItems:"stretch",gap:6}}>
               <div style={{display:"flex",flexWrap:"wrap",gap:6,alignItems:"center"}}>
-                <span className={"wchip "+(hatSakra?"green":"red")}>{hatSakra?"⭐ Sakra ok":"⚠ kein Sakra"}</span>
-                {teamKost>0&&<span className="wchip blue">💶 {tt("Team")} {euro(teamKost)}/h</span>}
+                <span className={"wchip "+(hatSakra?"green":"red")}>{hatSakra?tt("⭐ Sakra ok"):tt("⚠ kein Sakra")}</span>
+                {teamKost>0&&<span className="wchip blue">💶 {tt("Team")} {euro(teamKost)}{tt("/h")}</span>}
                 <span className="wchip slate">🚗 {autos}/{team.length} {tt("mit Auto")}</span>
               </div>
               <div className="fns" style={{color:C.slate}}>🧠 {tt("Beste Vorschläge — Nähe · verfügbar · frisch · Note · günstig")}{bAddr?"":" · "+tt("Baustellen-Adresse setzen für Nähe")}</div>
@@ -1693,30 +1769,35 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
               return(<tr key={pi}>
                 <td><select className="k2-in cell" value={pd.funktion} onChange={e=>setP(bi,pi,d,"funktion",e.target.value)}>
                   <option value="">{tt("— Funktion —")}</option>{[...new Set([pd.funktion,...FUNKTIONEN])].filter(Boolean).map(f=><option key={f}>{f}</option>)}</select>{isSakraFn(pd.funktion)&&<span className="sakra-chip">⭐</span>}</td>
-                <td><input list="k2-manames" className={"k2-in cell"+(bstFarbe?" bst-nm-"+bstFarbe:"")} title={bstFarbe==="gruen"?tt("bestätigt"):bstFarbe==="orange"?tt("unsicher / neu zu bestätigen"):bstFarbe==="rot"?tt("nicht bestätigt"):""} value={pd.gemeldet||""} placeholder={tt("Name …")} onChange={e=>setP(bi,pi,d,"gemeldet",e.target.value)}/>{auslChip(nmC)}{noteChip(nmC)}{a&&<span className="wchip red">{a}!</span>}{dbl&&<span className="wchip amber" title={tt("Am selben Tag mehrfach eingeplant")+": "+dblWo}>Doppel: {dayCount[pd.gemeldet+"|"+d]}×</span>}{exp.length>0&&<span className="wchip red" title={exp.join(", ")}>⚠ {tt("Zert. abgelaufen")}</span>}{az.map((w,wj)=><span key={wj} className="wchip amber" title="Arbeitszeitgesetz">⚠ {w}</span>)}</td>
+                <td><input list="k2-manames" className={"k2-in cell"+(bstFarbe?" bst-nm-"+bstFarbe:"")} title={bstFarbe==="gruen"?tt("bestätigt"):bstFarbe==="orange"?tt("unsicher / neu zu bestätigen"):bstFarbe==="rot"?tt("nicht bestätigt"):""} value={pd.gemeldet||""} placeholder={tt("Name …")} onChange={e=>setP(bi,pi,d,"gemeldet",e.target.value)}/>{auslChip(nmC)}{noteChip(nmC)}{a&&<span className="wchip red">{a}!</span>}{dbl&&<span className="wchip amber" title={tt("Am selben Tag mehrfach eingeplant")+": "+dblWo}>{tt("Doppel:")} {dayCount[pd.gemeldet+"|"+d]}{tt("×")}</span>}{exp.length>0&&<span className="wchip red" title={exp.join(", ")}>⚠ {tt("Zert. abgelaufen")}</span>}{az.map((w,wj)=><span key={wj} className="wchip amber" title="Arbeitszeitgesetz">⚠ {w}</span>)}</td>
                 <td><input list="k2-manames" className="k2-in cell" value={pd.abgerechnet||""} placeholder={tt("wie gemeldet")} onChange={e=>setP(bi,pi,d,"abgerechnet",e.target.value)}/></td>
                 <td className="c"><input type="checkbox" checked={isX(pd.auto)} disabled={nurLesen&&!kannAuto} onChange={e=>setP(bi,pi,d,"auto",e.target.checked?"X":"")}/></td>
-                <td className="c">{!nurLesen&&<button className="edp-del" onClick={()=>delP(bi,pi,d)}>×</button>}</td></tr>);})}
+                <td className="c">{!nurLesen&&<button className="edp-del" onClick={()=>delP(bi,pi,d)}>{tt("×")}</button>}</td></tr>);})}
             </tbody></table>
             {!nurLesen&&<button className="btn-addp" onClick={()=>addP(bi,d)}>+ {tt("Mitarbeiter")}</button>}</div>
           <div className="k2-subh">🧰 <span>{tt("Material")}</span></div>
           {(()=>{const rows=b.mat.map((m,mi)=>({m,mi})).filter(({m})=>(+(m.tag??0))===d);
             return rows.length?(<div className="k2-teamwrap"><table className="k2-team k2-mat"><thead><tr>
               <th>{tt("Material")}</th><th>{tt("Menge")}</th><th>{tt("Status")}</th><th>{tt("Standort")}</th><th className="c"/></tr></thead>
-              <tbody>{rows.map(({m,mi})=>(<tr key={mi}>
+              <tbody>{rows.map(({m,mi})=>{const auto=materialPlanStatus(m,title,planMat.inventar,planMat.bewegungen,planMat.rueckgaben);
+                const art=(planMat.inventar||[]).find(a=>a.id===(m.artikelId||auto.artikelId));const st=art&&artikelStand(art,planMat.bewegungen);const mg=+(String(m.menge||"").replace(",","."));
+                return(<tr key={mi}>
                 <td><input list="k2-matnames" className="k2-in cell" readOnly={!kannMaterial} value={m.name||""} placeholder={tt("Material")} onChange={e=>setMat(bi,mi,"name",e.target.value)}/></td>
                 <td><input className="k2-in cell mat-mg" readOnly={!kannMaterial} value={m.menge??""} placeholder={tt("Mg.")} onChange={e=>setMat(bi,mi,"menge",e.target.value)}/></td>
                 <td><select className="k2-in cell" disabled={!kannMaterial} value={m.status||""} onChange={e=>setMat(bi,mi,"status",e.target.value)}>
-                  {[...new Set([m.status||"",...MAT_STATUS])].map(s=><option key={s} value={s}>{s||"— Status —"}</option>)}</select></td>
-                <td><input className="k2-in cell" readOnly={!kannMaterial} value={m.standort||""} placeholder={tt("Standort")} onChange={e=>setMat(bi,mi,"standort",e.target.value)}/></td>
-                <td className="c">{kannMaterial&&<button className="edp-del" title={tt("Position löschen")} onClick={()=>delMat(bi,mi)}>×</button>}</td></tr>))}
+                  <option value="">{tt("Automatisch")}: {tt(auto.status)}</option>{[...new Set(MAT_STATUS.filter(Boolean))].map(s=><option key={s} value={s}>{tt(s)}</option>)}</select>
+                  {!m.status&&<span className="fns">{tt("QR ·")} {tt(auto.status)}</span>}</td>
+                <td><input className="k2-in cell" readOnly={!kannMaterial} value={m.standort||""} placeholder={auto.standort||tt("Standort")} onChange={e=>setMat(bi,mi,"standort",e.target.value)}/></td>
+                <td className="c">{kannMaterial&&<button className="edp-del" title={tt("Position löschen")} onClick={()=>delMat(bi,mi)}>{tt("×")}</button>}
+                  {clean(m.name)&&!art&&<span className="wchip red">{tt("nicht im Bestand")}</span>}
+                  {art&&mg>0&&st&&mg>st.imLager&&<span className="wchip red">{tt("fehlt")} {Math.round((mg-st.imLager)*100)/100}</span>}</td></tr>);})}
               </tbody></table></div>):null;})()}
           {kannMaterial&&<button className="btn-addp" onClick={()=>addMat(bi,d)}>+ {tt("Material")}</button>}
           <div className="k2-foot">
             <select className="k2-in st-sel" value={D.status} onChange={e=>setDay(bi,d,"status",e.target.value)}>
-              {[...new Set([D.status||"",...STATUS])].map(s=><option key={s} value={s}>{s||"— Status —"}</option>)}</select>
-            {statusWirkung(D.status).pending&&<span className="wchip red">Entscheidung offen: bezahlt / unbezahlt?</span>}
-            <label className={"k2-chk kr"+(kr?" on":"")}><input type="checkbox" checked={kr} onChange={e=>setDay(bi,d,"kritisch",e.target.checked?"JA":"NEIN")}/>Kritisch</label>
+              {[...new Set([D.status||"",...STATUS])].map(s=><option key={s} value={s}>{s?tt(s):tt("— Status —")}</option>)}</select>
+            {statusWirkung(D.status).pending&&<span className="wchip red">{tt("Entscheidung offen: bezahlt / unbezahlt?")}</span>}
+            <label className={"k2-chk kr"+(kr?" on":"")}><input type="checkbox" checked={kr} onChange={e=>setDay(bi,d,"kritisch",e.target.checked?"JA":"NEIN")}/>{tt("Kritisch")}</label>
             <span className="k2-flags">
               <label className="k2-chk"><input type="checkbox" checked={isX(D.ln)} onChange={e=>setDay(bi,d,"ln",e.target.checked?"X":"")}/>LN</label>
               <label className="k2-chk"><input type="checkbox" checked={isX(D.re)} onChange={e=>setDay(bi,d,"re",e.target.checked?"X":"")}/>RE</label>
@@ -1764,9 +1845,9 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
 
   return(<div>
     <div className="plan-toolbar no-print">
-      {!nurLesen&&<button className="btn-dark" onClick={addB}>{I.plus}<span>Baustelle</span></button>}
-      {!nurLesen&&<button className="btn-ghost" onClick={()=>copyWeek(wi)}>{I.copy}<span>Woche kopieren → +7 {tt("Tage")}</span></button>}
-      <button className="btn-ghost" onClick={()=>window.print()}>{I.print}<span>Drucken</span></button>
+      {!nurLesen&&<button className="btn-dark" onClick={addB}>{I.plus}<span>{tt("Baustelle")}</span></button>}
+      {!nurLesen&&<button className="btn-ghost" onClick={()=>copyWeek(wi)}>{I.copy}<span>{tt("Woche kopieren → +7")} {tt("Tage")}</span></button>}
+      <button className="btn-ghost" onClick={()=>window.print()}>{I.print}<span>{tt("Drucken")}</span></button>
       <button className="btn-ghost" onClick={()=>printEinsatzplan(week)}>📄<span>{tt("Plan als PDF")}</span></button>
       {!nurLesen&&<button className="btn-ghost" onClick={()=>exportBaukastenExcel(data,toast)}>📊<span>{tt("Excel (Baukasten)")}</span></button>}
       <div className="conf-pill" title={tt("Nur grün bestätigte Schichten zählen in die bestätigten Stunden")}>✓ {best.bilanz.gruen}/{withE.length} {tt("bestätigt")} · {fmtH(best.bilanz.minuten)} h</div>
@@ -1783,9 +1864,9 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         <div className="fsearch-bar"><span className="fsearch-ic">🔍</span>
           <input value={search} onChange={e=>setSearch(e.target.value)} placeholder={tt("Suchen — Baustelle · A-Nr. · Mitarbeiter · Material · Treffpunkt · Funktion …")}/>
           <button className={"fsearch-fbtn"+(filterOpen||nf?" on":"")} onClick={()=>setFilterOpen(!filterOpen)}>⚙ {tt("Filter")}{nf?` · ${nf}`:""}</button>
-          {(search||nf)&&<button className="fsearch-x" onClick={clearAll} title={tt("Zurücksetzen")}>×</button>}</div>
+          {(search||nf)&&<button className="fsearch-x" onClick={clearAll} title={tt("Zurücksetzen")}>{tt("×")}</button>}</div>
         {filterOpen&&<div className="fsearch-facets">
-          <select value={filters.status} onChange={e=>setFilters({...filters,status:e.target.value})}><option value="">{tt("Status: alle")}</option>{STATUS.filter(Boolean).map(s=><option key={s} value={s}>{s}</option>)}</select>
+          <select value={filters.status} onChange={e=>setFilters({...filters,status:e.target.value})}><option value="">{tt("Status: alle")}</option>{STATUS.filter(Boolean).map(s=><option key={s} value={s}>{tt(s)}</option>)}</select>
           <select value={filters.kunde} onChange={e=>setFilters({...filters,kunde:e.target.value})}><option value="">{tt("Kunde: alle")}</option>{kunden.map(k=><option key={k} value={k}>{k}</option>)}</select>
           <select value={filters.ma} onChange={e=>setFilters({...filters,ma:e.target.value})}><option value="">{tt("Mitarbeiter: alle")}</option>{maNames.map(n=><option key={n} value={n}>{n}</option>)}</select>
           <select value={filters.funktion} onChange={e=>setFilters({...filters,funktion:e.target.value})}><option value="">{tt("Funktion: alle")}</option>{FUNKTIONEN.map(f=><option key={f} value={f}>{f}</option>)}</select>
@@ -1799,20 +1880,20 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       const rech=(normFin(fin).rechnungen||[]).filter(r=>r.anr&&anrs.has(clean(r.anr))).reduce((s,r)=>s+(+r.betrag||0),0);
       const fu=(fuelwk&&fuelwk[week.tag])?fuelwk[week.tag].eur:0;
       const saldo=rech-lohnS-fu;
-      return(<div className="geld-banner no-print">🕒 {fmtH(EV.reduce((s,x)=>s+x.net,0))} h geplant
-        &nbsp;· Lohn ≈ <b>{euro(lohnS)}</b>{fu?<> · Kraftstoff <b>{euro(fu)}</b></>:null}
-        {rech?<> · Rechnungen (A-Nr. der Woche) <b>{euro(rech)}</b> · Saldo <b style={{color:saldo>=0?"#A5DBAA":"#E3A0A0"}}>{euro(saldo)}</b></>
-          :<span style={{color:"#8894A2"}}> · noch keine Rechnung zu den A-Nummern dieser Woche</span>}
+      return(<div className="geld-banner no-print">🕒 {fmtH(EV.reduce((s,x)=>s+x.net,0))} {tt("h geplant · Lohn ≈")} <b>{euro(lohnS)}</b>{fu?<> {tt("· Kraftstoff")} <b>{euro(fu)}</b></>:null}
+        {rech?<> {tt("· Rechnungen (A-Nr. der Woche)")} <b>{euro(rech)}</b> {tt("· Saldo")} <b style={{color:saldo>=0?"#A5DBAA":"#E3A0A0"}}>{euro(saldo)}</b></>
+          :<span style={{color:"#8894A2"}}> {tt("· noch keine Rechnung zu den A-Nummern dieser Woche")}</span>}
       </div>);})()}
     <WochenboardGrid week={week} wi={wi} conf={conf} bestVon={(bi,d,pi)=>best.farbeVonId(`${week.tag}_${bi}_${d}_${pi}`)} search={search} filters={filters} maxH={openBi!=null?mosaicH:null} qualis={qualis} arbzg={arbzg} onOpen={openKasten} onAddDay={nurLesen?null:addForDay} onDelSchicht={nurLesen?null:delSchicht}/>
-    <div className="print-title">Einsatzplan · {weekLabel(week)} · Josan-Bahnbetrieb</div>
+    <div className="print-title">{tt("Einsatzplan ·")} {weekLabel(week)} {tt("· Josan-Bahnbetrieb")}</div>
     <datalist id="k2-manames">{maNames.map(n=><option key={n} value={n}/>)}</datalist>
     <datalist id="k2-matnames">{matCatalog.map(n=><option key={n} value={n}/>)}</datalist>
+    <datalist id="k2-kunden">{kundenStamm.map(n=><option key={n} value={n}/>)}</datalist>
     {openBi!=null&&<div className="wm-resize no-print" onMouseDown={startResize} onTouchStart={startResize} title={tt("Ziehen, um die Grösse anzupassen")}><span className="wm-resize-grip"/></div>}
     {openBi!=null&&week.blocks[openBi]&&<div className="k2-detail" id="k2-detail">{renderKasten(week.blocks[openBi],openBi)}</div>}
     {postfachBi!=null&&week.blocks[postfachBi]&&<BaustellenPostfach embedded data={data} lnState={lnState||{}} rechnreg={rechnreg}
       toast={toast} drole={drole} updateWeek={updateWeek} setLnState={setLnState} baustelleKey={`${week.tag}|${postfachBi}`} onClose={()=>setPostfachBi(null)}/>}
-    {!week.blocks.length&&<Empty>Noch keine Baustelle — oben „+ Baustelle".</Empty>}
+    {!week.blocks.length&&<Empty>{tt("Noch keine Baustelle — oben „+ Baustelle\".")}</Empty>}
   </div>);
 }
 
@@ -1834,8 +1915,8 @@ function Bilanz({week,sd,drole}){
     {showSec("02")&&<Sec n="02" t="STUNDEN PRO FUNKTION">{Object.entries(S.perFn).sort((a,b)=>b[1].net-a[1].net).map(([fn,v])=>(
       <div key={fn} className="bar"><span className="bl">{fn}{isSakraFn(fn)&&" ⭐"}</span>
         <div className="bt"><div className="bf" style={{width:`${v.net/maxFn*100}%`,background:C.prim}}/></div>
-        <span className="bv">{fmtH(v.net)} · {v.count}×</span></div>))}
-      {!Object.keys(S.perFn).length&&<Empty>Keine Einsätze.</Empty>}</Sec>}
+        <span className="bv">{fmtH(v.net)} · {v.count}{tt("×")}</span></div>))}
+      {!Object.keys(S.perFn).length&&<Empty>{tt("Keine Einsätze.")}</Empty>}</Sec>}
     {showSec("03")&&<Sec n="03" t="MITARBEITER DER WOCHE (ABGERECHNET ALS)"
       sub={'Name = Spalte "Abgerechnet als" — leer bedeutet: wie gemeldet. Nur die Doppelschicht-Tabelle (09) läuft über "Gemeldet als".'}><div className="table-scroll"><table className="tbl">
       <thead><tr><th>{tt("Mitarbeiter")}</th><th>{tt("Funktionen")}</th><th className="r">{tt("Einsätze")}</th><th className="r">{tt("Netto h")}</th></tr></thead>
@@ -1847,22 +1928,22 @@ function Bilanz({week,sd,drole}){
       <div key={i} className="drow"><span className="b w150">{e.name}</span><span className="tagfn">{e.funktion}</span>
         <span className="grow fns">{e.baustelle}</span><span className="mono">{e.uhrzeit}</span><span className="pet mono">{fmtH(e.net)}</span></div>)}/></Sec>}
     {showSec("06")&&<Sec n="06" t="MATERIAL IM EINSATZ">{week.blocks.some(b=>b.mat.length)?<ByDay items={week.blocks.flatMap(b=>b.mat)} render={(m,i)=>(
-      <div key={i} className="drow"><span className="b w150">{m.name}</span><span className="mono">Mg. {m.menge||"–"}</span>
+      <div key={i} className="drow"><span className="b w150">{m.name}</span><span className="mono">{tt("Mg.")} {m.menge||"–"}</span>
         <span className="grow fns">{m.standort}</span><span>{m.status}</span></div>)}/>
-      :<Empty>Kein Material erfasst.</Empty>}</Sec>}
+      :<Empty>{tt("Kein Material erfasst.")}</Empty>}</Sec>}
     {showSec("07")&&<Sec n="07" t="OHNE LEISTUNGSNACHWEIS (LN)"><Missing items={BD.filter(x=>!x.ln)}/></Sec>}
     {showSec("08")&&<Sec n="08" t="OHNE RECHNUNGSFREIGABE (RE)"><Missing items={BD.filter(x=>!x.re)}/></Sec>}
     {showSec("09")&&<Sec n="09" t="DOPPELSCHICHTEN (GEMELDET ALS)">{S.doppel.length?S.doppel.map((d,i)=>(
       <div key={i} className="drow warn"><span className="b w150">{d.name}</span><span>{tt(DAYS[d.tag])}</span>
-        <span className="grow fns">{d.list.map(x=>x.baustelle).join(" + ")}</span><span className="mono">{d.list.length} Einsätze</span></div>))
-      :<Empty>Keine Doppelschichten.</Empty>}</Sec>}</div>);
+        <span className="grow fns">{d.list.map(x=>x.baustelle).join(" + ")}</span><span className="mono">{d.list.length} {tt("Einsätze")}</span></div>))
+      :<Empty>{tt("Keine Doppelschichten.")}</Empty>}</Sec>}</div>);
 }
 function ByDay({items,render}){return<>{DAYS.map((day,d)=>{const list=items.filter(x=>x.tag===d);if(!list.length)return null;
   return<div key={d} className="dayblk"><div className="dayname">{day}</div>{list.map(render)}</div>;})}
-  {!items.length&&<Empty>Nichts erfasst.</Empty>}</>;}
+  {!items.length&&<Empty>{tt("Nichts erfasst.")}</Empty>}</>;}
 function Missing({items}){return items.length?<ByDay items={items} render={(x,i)=>(
   <div key={i} className="drow"><span className="b w150">{x.name}</span><span className="grow fns">{x.kunde}</span><span className="mono">{x.uhrzeit}</span></div>)}/>
-  :<div className="okrow">{I.check}<span>Alles vollständig.</span></div>;}
+  :<div className="okrow">{I.check}<span>{tt("Alles vollständig.")}</span></div>;}
 
 // ---------- Kraftstoff: automatische Distanz ----------
 function FuelSec({week,sd,drole,setStammdaten,anfragen}){
@@ -1911,13 +1992,13 @@ function FuelSec({week,sd,drole,setStammdaten,anfragen}){
   const canParam=setStammdaten&&["master","chefin","kraftstoff"].includes(drole||"");
   return(<Sec n="04" t="AUTO · KRAFTSTOFF"
     sub={`Angezeigte km = HIN- & RÜCKFAHRT (Straßenroute OpenStreetMap × 2) · Liter = km × ${sd.verbrauch} l/100 (Bus ${+sd.verbrauchBus||12} l/100) · Kosten = Liter × ${euro(sd.preis)} · Start je Zeile frei änderbar (nur hier — Stammdaten bleibt unberührt) · km manuell überschreibbar (Eingabe = Hin+Rück) · GENEHMIGTE ANFRAGEN überschreiben ihre Zeile: km inkl. Umwege, echter Start & Ziel, Kosten = freigegebener Betrag`}
-    actions={autos.length>0&&<button className="linkbtn" onClick={()=>calc(true)}>{run?"Berechne …":"↻ km neu berechnen"}</button>}>
+    actions={autos.length>0&&<button className="linkbtn" onClick={()=>calc(true)}>{run?tt("Berechne …"):tt("↻ km neu berechnen")}</button>}>
     {canParam&&<div className="fuel-params no-print">
-      <label className="lbl">Verbrauch l/100 km<input className="inp" type="number" step="0.1" value={sd.verbrauch}
+      <label className="lbl">{tt("Verbrauch l/100 km")}<input className="inp" type="number" step="0.1" value={sd.verbrauch}
         onChange={e=>setStammdaten({...sd,verbrauch:+e.target.value||8})}/></label>
       <label className="lbl">{tt("Verbrauch Bus l/100 km")}<input className="inp" type="number" step="0.1" value={sd.verbrauchBus??12}
         onChange={e=>setStammdaten({...sd,verbrauchBus:+e.target.value||12})}/></label>
-      <label className="lbl">Kraftstoffpreis €/l<input className="inp" type="number" step="0.01" value={sd.preis}
+      <label className="lbl">{tt("Kraftstoffpreis €/l")}<input className="inp" type="number" step="0.01" value={sd.preis}
         onChange={e=>setStammdaten({...sd,preis:+e.target.value||2})}/></label>
     </div>}
     {zeilen.length?<><div className="table-scroll"><table className="tbl">
@@ -1928,7 +2009,7 @@ function FuelSec({week,sd,drole,setStammdaten,anfragen}){
         const kosten=a&&a.betragFreigegeben!=null?+a.betragFreigegeben:(l!=null?l*sd.preis:null);
         const tagIdx=e?e.tag:schichtTag(a&&a.schichtId);
         return(<tr key={k}><td>{tagIdx!=null?tt(DAYS_S[tagIdx]):"—"}</td>
-          <td className="b">{e?e.name:(a&&a.name)||"—"}{a&&a.fahrzeugTyp==="bus"&&<span className="wchip amber" style={{marginLeft:6}}>🚐 Bus</span>}</td>
+          <td className="b">{e?e.name:(a&&a.name)||"—"}{a&&a.fahrzeugTyp==="bus"&&<span className="wchip amber" style={{marginLeft:6}}>{tt("🚐 Bus")}</span>}</td>
           <td className="fns">{a?<>{a.startAdresse}{(a.umwege||[]).length>0&&<span className="wchip amber" style={{marginLeft:6}} title={(a.umwege||[]).map(u=>`${u.adresse} — ${u.grund}`).join(" · ")}>+{a.umwege.length} {tt("Umweg(e)")}</span>}</>
             :<input className="inp" style={{minWidth:130,fontSize:11.5,padding:"5px 7px"}} value={manStart[k]??""} placeholder={startOf(e.name)||tt("Startadresse")} onChange={ev=>{setManStart({...manStart,[k]:ev.target.value});setAkm(x=>({...x,[k]:null}));}} onBlur={()=>recalcRow(k,e.name,e)}/>}</td>
           <td className="fns">{a?a.zielAdresse:endOf(e)}</td>
@@ -1936,16 +2017,16 @@ function FuelSec({week,sd,drole,setStammdaten,anfragen}){
             :<span className="kmwrap">
             <input className="km" type="number" value={man[k]??(akm[k]!=null?Math.round(akm[k]*2*10)/10:"")} placeholder={run&&akm[k]==null?"…":"km"}
               onChange={ev=>setMan({...man,[k]:ev.target.value})}/>
-            {man[k]==null&&akm[k]!=null&&<i className="kmauto">auto ↔</i>}</span>}</td>
+            {man[k]==null&&akm[k]!=null&&<i className="kmauto">{tt("auto ↔")}</i>}</span>}</td>
           <td className="r">{l!=null?l.toFixed(1):"–"}</td>
           <td className="r pet">{kosten!=null?euro(kosten):"–"}</td></tr>);})}
-      <tr className="totrow2"><td colSpan="4" className="b">Summe (Hin & Rück)</td>
+      <tr className="totrow2"><td colSpan="4" className="b">{tt("Summe (Hin & Rück)")}</td>
         <td className="r b">{tot.km?tot.km.toFixed(1):"–"}</td>
         <td className="r b">{tot.km?tot.l.toFixed(1):"–"}</td>
         <td className="r pet">{tot.km?euro(tot.c):"–"}</td></tr></tbody></table></div>
-      {fail>0&&!run&&<div className="hint" style={{marginTop:10}}>{fail} Strecke(n) nicht automatisch ermittelbar — Baustellen-Adresse prüfen oder km manuell eintragen (Automatik benötigt Internet).</div>}
+      {fail>0&&!run&&<div className="hint" style={{marginTop:10}}>{fail} {tt("Strecke(n) nicht automatisch ermittelbar — Baustellen-Adresse prüfen oder km manuell eintragen (Automatik benötigt Internet).")}</div>}
       </>
-      :<Empty>Kein Auto-Einsatz.</Empty>}
+      :<Empty>{tt("Kein Auto-Einsatz.")}</Empty>}
     {/* Wortlaut 17.07 (a) : Volet BESONDERE FAHRTEN — genehmigte Anfragen ohne Schicht dieser Woche. */}
     {besondere.length>0&&(()=>{const bkm=besondere.reduce((s,a)=>s+(+a.kmBerechnet||0),0);
       const beur=besondere.reduce((s,a)=>s+Math.round((+a.betragFreigegeben||0)*100),0)/100;
@@ -1954,7 +2035,7 @@ function FuelSec({week,sd,drole,setStammdaten,anfragen}){
       <div className="table-scroll"><table className="tbl">
         <thead><tr><th>{tt("Mitarbeiter")}</th><th>{tt("Besonderheit")}</th><th>{tt("Route")}</th><th className="r">km</th><th className="r">{tt("Kosten")}</th></tr></thead>
         <tbody>{besondere.map(a=>(<tr key={a.id}>
-          <td className="b">{a.name}{a.fahrzeugTyp==="bus"&&<span className="wchip amber" style={{marginLeft:6}}>🚐 Bus</span>}</td>
+          <td className="b">{a.name}{a.fahrzeugTyp==="bus"&&<span className="wchip amber" style={{marginLeft:6}}>{tt("🚐 Bus")}</span>}</td>
           <td className="fns">{a.besonderheitGrund}</td>
           <td className="fns">{a.startAdresse} → {a.zielAdresse}{(a.umwege||[]).length>0&&` (+${a.umwege.length} ${tt("Umweg(e)")})`}{a.hinRueck&&" ↩"}</td>
           <td className="r">{a.kmBerechnet!=null?String(a.kmBerechnet).replace(".",","):"–"}</td>
@@ -1996,13 +2077,13 @@ function MonatView({data,antraege,ist}){
   return(<div>
     <div className="plan-toolbar">
       <div className="seg2">
-        <button className={mode==="monat"?"on":""} onClick={()=>setMode("monat")}>Monat</button>
-        <button className={mode==="quartal"?"on":""} onClick={()=>setMode("quartal")}>Gesamt</button></div>
+        <button className={mode==="monat"?"on":""} onClick={()=>setMode("monat")}>{tt("Monat")}</button>
+        <button className={mode==="quartal"?"on":""} onClick={()=>setMode("quartal")}>{tt("Gesamt")}</button></div>
       {mode==="monat"?<div className="mp">
         <button onClick={()=>setMk(months[Math.max(0,mi-1)])} disabled={mi<=0}>‹</button>
         <span className="mp-l">{monthLabel(mk)}</span>
         <button onClick={()=>setMk(months[Math.min(months.length-1,mi+1)])} disabled={mi>=months.length-1}>›</button></div>
-      :<div className="mp"><span className="mp-l">Gesamt — alle geladenen Wochen</span></div>}
+      :<div className="mp"><span className="mp-l">{tt("Gesamt — alle geladenen Wochen")}</span></div>}
     </div>
     <div className="kpis big">
       <Kpi l="Einsätze" v={agg.count} c={C.prim}/>
@@ -2021,21 +2102,21 @@ function MonatView({data,antraege,ist}){
           <tbody>{Object.entries(agg.perMA).sort((a,b)=>b[1].net-a[1].net).map(([n,v])=>(
             <tr key={n}><td className="b">{n}</td><td className="r">{v.count}</td>
               <td className="r pet">{fmtH(v.net)}</td><td className="r b">{euro(v.eur)}</td></tr>))}</tbody></table></div>
-        <div className="hint" style={{marginTop:8}}>Verdienst = Netto-Stunden × Stundenlohn je Funktion (Stammdaten). Brutto-Schätzung ohne Zuschläge/Abzüge.</div>
+        <div className="hint" style={{marginTop:8}}>{tt("Verdienst = Netto-Stunden × Stundenlohn je Funktion (Stammdaten). Brutto-Schätzung ohne Zuschläge/Abzüge.")}</div>
       </Sec>
       <div>
         <Sec n="FN" t="FUNKTIONEN">{Object.entries(agg.perFn).sort((a,b)=>b[1].net-a[1].net).map(([fn,v])=>(
           <div key={fn} className="bar"><span className="bl">{fn}{isSakraFn(fn)&&" ⭐"}</span>
             <div className="bt"><div className="bf" style={{width:`${v.net/maxFn*100}%`,background:C.prim}}/></div>
             <span className="bv">{fmtH(v.net)} · {euro(v.eur)}</span></div>))}
-          {!Object.keys(agg.perFn).length&&<Empty>Keine Daten.</Empty>}</Sec>
+          {!Object.keys(agg.perFn).length&&<Empty>{tt("Keine Daten.")}</Empty>}</Sec>
         <Sec n="BST" t="TOP BAUSTELLEN">{Object.entries(agg.perB).sort((a,b)=>b[1].net-a[1].net).slice(0,8).map(([b,v])=>(
           <div key={b} className="drow"><span className="grow b">{b}</span>
-            <span className="mono">{v.count} Einsätze</span><span className="pet mono">{fmtH(v.net)}</span></div>))}
-          {!Object.keys(agg.perB).length&&<Empty>Keine Daten.</Empty>}</Sec>
+            <span className="mono">{v.count} {tt("Einsätze")}</span><span className="pet mono">{fmtH(v.net)}</span></div>))}
+          {!Object.keys(agg.perB).length&&<Empty>{tt("Keine Daten.")}</Empty>}</Sec>
         <Sec n="ST" t="STATUS">{Object.entries(agg.status).map(([s,n])=>(
-          <span key={s} className={"st-big "+(s==="Erfolgreich"?"g":s==="Problem"?"a":s==="Ausfallschicht"?"r":"n")}>{s}: <b>{n}</b></span>))}
-          {!Object.keys(agg.status).length&&<Empty>Keine Status gesetzt.</Empty>}</Sec>
+          <span key={s} className={"st-big "+(s==="Erfolgreich"?"g":s==="Problem"?"a":s==="Ausfallschicht"?"r":"n")}>{tt(s)}: <b>{n}</b></span>))}
+          {!Object.keys(agg.status).length&&<Empty>{tt("Keine Status gesetzt.")}</Empty>}</Sec>
       </div>
     </div>
   </div>);
@@ -2052,7 +2133,7 @@ function QuartalView({data,openWeek}){
   const rows=grid.rows.filter(r=>r.name.toLowerCase().includes(q.toLowerCase()));
   return(<div>
     <div className="plan-toolbar"><input className="inp search" placeholder={tt("Mitarbeiter suchen …")} value={q} onChange={e=>setQ(e.target.value)}/>
-      <div className="conf-pill">Übersicht · {rows.length} MA · {grid.weeks.length} Wochen</div></div>
+      <div className="conf-pill">{tt("Übersicht ·")} {rows.length} {tt("MA ·")} {grid.weeks.length} {tt("Wochen")}</div></div>
     <div className="matrix-scroll"><table className="matrix"><thead><tr><th className="stick">{tt("Mitarbeiter")}</th>
       {grid.weeks.map((x,i)=><th key={i} className="kwcol" onClick={()=>openWeek(i)}>
         KW{revDate(x.w.monday)?isoWeek(revDate(x.w.monday)):"?"}<small>{x.w.tag}</small></th>)}
@@ -2062,9 +2143,9 @@ function QuartalView({data,openWeek}){
         {row.cells.map((c,i)=><td key={i} className={`mcell ${c.count?"has":""}`} style={c.count?{background:heat(c.net)}:{}}>
           {c.count?<><b>{c.count}</b><span>{fmtH(c.net)}</span></>:""}</td>)}
         <td className="sumcol">{fmtH(tot)}</td></tr>;})}
-      <tr className="totrow"><td className="stick">Σ Schichten</td>
+      <tr className="totrow"><td className="stick">{tt("Σ Schichten")}</td>
         {grid.totals.map((t,i)=><td key={i} className="mcell tot">{t.schichten||""}</td>)}<td className="sumcol"/></tr></tbody></table></div>
-    {!rows.length&&<Empty>{grid.rows.length?"Keine Treffer.":"Noch keine Einsätze."}</Empty>}</div>);
+    {!rows.length&&<Empty>{grid.rows.length?tt("Keine Treffer."):tt("Noch keine Einsätze.")}</Empty>}</div>);
 }
 function heat(net){const h=net/60;const a=0.10+Math.min(0.45,h/70*0.45);return`rgba(185,154,86,${a.toFixed(2)})`;}
 
@@ -2148,8 +2229,8 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
   const nOk=names.filter(n=>conf[`${week.tag}_${n}`]).length;
   return(<div className="wax">
     <div className="wax-bar no-print">
-      {darfConf&&<button className="btn-dark" onClick={sendAll}>📨 <span>Plan an alle senden</span></button>}
-      {darfConf&&unbest.length>0&&<button className="btn-ghost" onClick={nachfass}>⏰ <span>Unbestätigte erinnern ({unbest.length})</span></button>}
+      {darfConf&&<button className="btn-dark" onClick={sendAll}>📨 <span>{tt("Plan an alle senden")}</span></button>}
+      {darfConf&&unbest.length>0&&<button className="btn-ghost" onClick={nachfass}>⏰ <span>{tt("Unbestätigte erinnern (")}{unbest.length})</span></button>}
       <button className="btn-ghost" onClick={()=>copy(allText)}>{tt("Alle Texte kopieren")}</button>
       <button className="btn-ghost" onClick={()=>downloadText("whatsapp_kw.txt",allText)}>TXT</button>
       <div className="wax-prog">
@@ -2163,21 +2244,21 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
             <span className={"wax-dot"+(ok?" ok":sent?" sent":"")}/>
             <span className="wax-rn">{n}</span>
             <span className="wax-rc">{cnt}</span>
-            {ok?<span className="wax-tag ok">✓ best.</span>:sent?<span className="wax-tag sent">gesendet</span>:<span className="wax-tag off">offen</span>}
+            {ok?<span className="wax-tag ok">{tt("✓ best.")}</span>:sent?<span className="wax-tag sent">{tt("gesendet")}</span>:<span className="wax-tag off">{tt("offen")}</span>}
           </button>);})}
       </div>
       <div className="wax-detail">
         <div className="wax-dhead">
-          <div><div className="wax-dname">{cur}{curOk&&<span className="conf-badge">✓ bestätigt</span>}{curSent&&!curOk&&<span className="wax-sentchip">✓ gesendet</span>}</div>
-            <div className="wax-dmeta">{curCount} Einsätze · {curTel?"+"+curTel:tt("kein Telefon")}</div></div>
+          <div><div className="wax-dname">{cur}{curOk&&<span className="conf-badge">{tt("✓ bestätigt")}</span>}{curSent&&!curOk&&<span className="wax-sentchip">{tt("✓ gesendet")}</span>}</div>
+            <div className="wax-dmeta">{curCount} {tt("Einsätze ·")} {curTel?"+"+curTel:tt("kein Telefon")}</div></div>
           <div className="wax-dbtns no-print">
-            {darfConf&&<button className="btn-ghost sm" title={tt("Bestätigung kam per WhatsApp / Telefon? Hier manuell setzen.")} onClick={()=>toggleConf(cur)}>{curOk?"↩ zurücknehmen":"✓ bestätigt"}</button>}
+            {darfConf&&<button className="btn-ghost sm" title={tt("Bestätigung kam per WhatsApp / Telefon? Hier manuell setzen.")} onClick={()=>toggleConf(cur)}>{curOk?tt("↩ zurücknehmen"):tt("✓ bestätigt")}</button>}
             <button className="btn-ghost sm" onClick={()=>copy(curMsg)}>{tt("Kopieren")}</button>
             <a className="btn-wa" href={waLink(curTel,curMsg)} target="_blank" rel="noreferrer" onClick={()=>setWaState({...waState,[curKey]:new Date().toISOString()})}>{I.send}<span>WhatsApp</span></a></div>
         </div>
         <div className="wax-phone"><div className="wax-bubble">{curMsg}<span className="wax-time">{curSent?"✓✓":""}</span></div></div>
       </div>
-    </div>:<Empty>Keine Einsätze in dieser Woche.</Empty>}</div>);
+    </div>:<Empty>{tt("Keine Einsätze in dieser Woche.")}</Empty>}</div>);
 }
 
 // ---------- ANTRÄGE (inkl. Krankmeldung mit AU-Datei) ----------
@@ -2207,7 +2288,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
     downloadDataUrl(f.name||("AU_"+a.name+".jpg"),f.data);setSeenAU(v=>new Set(v).add(a.id));};
   const groups=[["eingereicht","Offen"],["genehmigt","Genehmigt"],["abgelehnt","Abgelehnt"]];
   return(<div>
-    {limited&&<div className="hint" style={{marginBottom:12}}>Einsatzleiter-Zugriff: nur Urlaub / Abwesenheit und Krankmeldungen (inkl. AU-Download & Entscheidung). Vorschüsse und Gespräche bearbeitet die Chefin.</div>}
+    {limited&&<div className="hint" style={{marginBottom:12}}>{tt("Einsatzleiter-Zugriff: nur Urlaub / Abwesenheit und Krankmeldungen (inkl. AU-Download & Entscheidung). Vorschüsse und Gespräche bearbeitet die Chefin.")}</div>}
     {groups.map(([st,label])=>{const list=antraege.filter(a=>a.status===st&&sees(a));
       return(<Sec key={st} n={st==="eingereicht"?"!":"·"} t={`${label.toUpperCase()} (${list.length})`}>
         {list.length?list.map(a=>{const M=ANTRAG_META[a.typ]||ANTRAG_META.urlaub;const locked=a.fileId&&!seenAU.has(a.id);
@@ -2215,10 +2296,10 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
             <span className="antrag-ic" style={{background:M.c}}>{M.ic}</span>
             <div className="antrag-body"><div className="antrag-t"><b>{a.name}</b> · {tt(M.label)}</div>
               <div className="antrag-d">{a.detail}</div>
-              <div className="antrag-m">{new Date(a.erstellt).toLocaleDateString("de-DE")}{a.betrag?` · ${euro(a.betrag)}`:""}{a.von?` · ${a.von} → ${a.bis||a.von}`:""}</div>
-              {a.fileId&&<button className="linkbtn" style={{marginTop:6}} onClick={()=>openAU(a)}>📎 AU-Bescheinigung herunterladen{a.fname?` (${a.fname})`:""}</button>}</div>
+              <div className="antrag-m">{new Date(a.erstellt).toLocaleDateString(activeLocale())}{a.betrag?` · ${euro(a.betrag)}`:""}{a.von?` · ${a.von} → ${a.bis||a.von}`:""}</div>
+              {a.fileId&&<button className="linkbtn" style={{marginTop:6}} onClick={()=>openAU(a)}>{tt("📎 AU-Bescheinigung herunterladen")}{a.fname?` (${a.fname})`:""}</button>}</div>
             {st==="eingereicht"?<div className="antrag-btns">
-              {locked&&<span className="fns" style={{fontSize:11,color:C.amber,alignSelf:"center"}}>📎 zuerst öffnen</span>}
+              {locked&&<span className="fns" style={{fontSize:11,color:C.amber,alignSelf:"center"}}>{tt("📎 zuerst öffnen")}</span>}
               <button className="ok" disabled={locked} onClick={()=>setStatus(a.id,"genehmigt")}>{a.typ==="krank"?tt("Bestätigen"):tt("Genehmigen")}</button>
               <button className="no" disabled={locked} onClick={()=>setStatus(a.id,"abgelehnt")}>{tt("Ablehnen")}</button></div>
               :<div className="antrag-btns" style={{flexDirection:"column",alignItems:"flex-end",gap:4}}>
@@ -2227,9 +2308,9 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
                   {st!=="genehmigt"&&<button className="linkbtn" onClick={()=>setStatus(a.id,"genehmigt")}>{tt("→ genehmigen")}</button>}
                   {st!=="abgelehnt"&&<button className="linkbtn" style={{color:C.red}} onClick={()=>setStatus(a.id,"abgelehnt")}>{tt("→ ablehnen")}</button>}
                   <button className="linkbtn" onClick={()=>setStatus(a.id,"eingereicht")}>{tt("→ offen")}</button></span></div>}
-          </div>);}):<Empty>Keine Einträge.</Empty>}
+          </div>);}):<Empty>{tt("Keine Einträge.")}</Empty>}
       </Sec>);})}
-    <div className="hint">Bestätigte Krankmeldungen und genehmigte Urlaube fließen automatisch in die Planung ein: Abwesende werden bei der Zuweisung markiert und im Cockpit gewarnt.</div>
+    <div className="hint">{tt("Bestätigte Krankmeldungen und genehmigte Urlaube fließen automatisch in die Planung ein: Abwesende werden bei der Zuweisung markiert und im Cockpit gewarnt.")}</div>
   </div>);
 }
 
@@ -2274,18 +2355,18 @@ function MsgsView({data,msgs,setMsgs,toast,topics,drole}){
     setMsgs([...msgs,...mas.map(m=>({id:uid(),maId:m.id,name:m.name,from:"dispo",von:DROLE_LABEL[drole]||"Disposition",topic,text:t,ts:now,rd:true,rm:false}))]);
     setTxt("");toast(`Broadcast an ${mas.length} Mitarbeiter gesendet`);};
   const allTopics=allowed.length===Object.keys(TOPICS).length;
-  const dayKey=(ts)=>new Date(ts).toLocaleDateString("de-DE",{weekday:"long",day:"2-digit",month:"2-digit"});
+  const dayKey=(ts)=>new Date(ts).toLocaleDateString(activeLocale(),{weekday:"long",day:"2-digit",month:"2-digit"});
   let lastDay="";
   return(<div>
     {!allTopics&&<div className="hint" style={{marginBottom:10}}>
-      Sichtbare Themen für deine Rolle: {allowed.map(t=>TOPICS[t]).join(" · ")}.</div>}
+      {tt("Sichtbare Themen für deine Rolle:")} {allowed.map(t=>TOPICS[t]).join(" · ")}.</div>}
     <div className="msg-toolbar no-print">
-      <button className={"tchip"+(fTopic===""?" on":"")} onClick={()=>setFTopic("")}>Alle</button>
+      <button className={"tchip"+(fTopic===""?" on":"")} onClick={()=>setFTopic("")}>{tt("Alle")}</button>
       {allowed.map(t=>{const u=unreadTopic(t);
         return(<button key={t} className={"tchip"+(fTopic===t?" on":"")} style={{"--tc":TOPIC_C[t]}} onClick={()=>setFTopic(fTopic===t?"":t)}>
           <i style={{background:TOPIC_C[t]}}/>{TOPICS[t]}{u>0&&<b className="tchip-n">{u}</b>}</button>);})}
       <span className="grow"/>
-      {allTopics&&<button className="btn-ghost sm" onClick={broadcast}>📢 An ALLE</button>}
+      {allTopics&&<button className="btn-ghost sm" onClick={broadcast}>{tt("📢 An ALLE")}</button>}
     </div>
     {/* P6 : Schwarzes Brett refondé (Anschläge ciblés + Lesebestätigung).
         La direction (allTopics = Master/GF/Teamleiter) veröffentlicht & löscht. */}
@@ -2298,13 +2379,13 @@ function MsgsView({data,msgs,setMsgs,toast,topics,drole}){
         <button key={m.id} className={"msgs-item"+(sel===m.id?" on":"")} onClick={()=>{setSel(m.id);setMobV("thread");}}>
           <Avatar id={m.id} name={m.name} size={36}/>
           <span className="mi-body"><b>{m.name}{u>0?" •":""}</b>
-            <em>{last?(last.from==="dispo"?"Du: ":"")+last.text.slice(0,34):"— noch keine Nachrichten —"}</em></span>
+            <em>{last?(last.from==="dispo"?"Du: ":"")+last.text.slice(0,34):tt("— noch keine Nachrichten —")}</em></span>
           <span className="mi-meta">
-            {last&&<time>{new Date(last.ts).toLocaleDateString("de-DE",{day:"2-digit",month:"2-digit"})}</time>}
+            {last&&<time>{new Date(last.ts).toLocaleDateString(activeLocale(),{day:"2-digit",month:"2-digit"})}</time>}
             {last&&<i className="mi-dot" style={{background:TOPIC_C[msgTopic(last)]}}/>}
             {u>0&&<i className="badge">{u}</i>}</span>
         </button>))}
-      {!list.length&&<div className="hint" style={{padding:10}}>Keine Treffer.</div>}
+      {!list.length&&<div className="hint" style={{padding:10}}>{tt("Keine Treffer.")}</div>}
     </div>
     <div className="msg-thread">
       <div className="thread-head">
@@ -2312,7 +2393,7 @@ function MsgsView({data,msgs,setMsgs,toast,topics,drole}){
         {selMa&&<><Avatar id={selMa.id} name={selMa.name} size={36}/>
           <div className="th-info">
             <b className="th-name">{selMa.name}</b>
-            <span className="th-meta">{selMa.tel?"+"+selMa.tel:"kein Telefon"} · {thread.length} Nachrichten</span>
+            <span className="th-meta">{selMa.tel?"+"+selMa.tel:tt("kein Telefon")} · {thread.length} {tt("Nachrichten")}</span>
           </div></>}
       </div>
       <div className="bubbles">
@@ -2322,16 +2403,16 @@ function MsgsView({data,msgs,setMsgs,toast,topics,drole}){
           return(<React.Fragment key={m.id}>
           {showDay&&<div className="day-sep"><span>{dk}</span></div>}
           <div className={"bub"+(mine?" me":"")}>
-          <div className="bub-who">{mine?(m.von||"Disposition"):m.name}</div>
+          <div className="bub-who">{mine?(m.von||tt("Disposition")):m.name}</div>
           {editId===m.id
             ?<span className="ist-form ed"><textarea className="inp cell chat-ta-ed" rows={2} value={editTxt} onChange={e=>setEditTxt(e.target.value)}/>
               <button className="linkbtn" onClick={()=>{const t=clean(editTxt);if(!t)return;setMsgs(msgs.map(x=>x.id===m.id?{...x,text:t,edit:new Date().toISOString()}:x));setEditId(null);}}>OK</button>
               <button className="linkbtn" onClick={()=>setEditId(null)}>✕</button></span>
             :<div className="bub-t">{m.text}{m.edit&&<i className="fns" style={{fontSize:9}}> ({tt("bearbeitet")})</i>}</div>}
-          <div className="bub-m"><i className="topic-chip" style={{background:TOPIC_C[msgTopic(m)]}}>{TOPICS[msgTopic(m)]}</i>{new Date(m.ts).toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"})}
+          <div className="bub-m"><i className="topic-chip" style={{background:TOPIC_C[msgTopic(m)]}}>{TOPICS[msgTopic(m)]}</i>{new Date(m.ts).toLocaleTimeString(activeLocale(),{hour:"2-digit",minute:"2-digit"})}
             {frisch&&editId!==m.id&&<span className="msg-editbar"><button className="linkbtn" style={{marginLeft:8,fontSize:10}} onClick={()=>{setEditId(m.id);setEditTxt(m.text);}}>✎ {tt("bearbeiten")}</button>
               <button className="linkbtn del" style={{fontSize:10}} onClick={()=>{if(confirm(tt("Diese Nachricht löschen?")))setMsgs(msgs.filter(x=>x.id!==m.id));}}>🗑 {tt("löschen")}</button></span>}</div>
-          </div></React.Fragment>);}):<Empty>Noch keine Nachrichten — schreib die erste.</Empty>}
+          </div></React.Fragment>);}):<Empty>{tt("Noch keine Nachrichten — schreib die erste.")}</Empty>}
         <div ref={endRef}/>
       </div>
       <div className="chat-input big no-print">
@@ -2379,11 +2460,11 @@ function LohnView({data,lohn,setLohn,toast}){
         <select className="inp" value={sel} onChange={e=>setSel(e.target.value)}>
           {mas.map(m=><option key={m.id} value={m.id}>{m.name}</option>)}</select>
         <input className="inp" type="month" value={monat} onChange={e=>setMonat(e.target.value)}/>
-        <label className="btn-ghost filebtn">{I.doc}<span>{fname||"Datei wählen"}</span>
+        <label className="btn-ghost filebtn">{I.doc}<span>{fname||tt("Datei wählen")}</span>
           <input ref={fRef} type="file" accept="application/pdf,image/*" style={{display:"none"}}
             onChange={e=>setFname(e.target.files?.[0]?.name||"")}/></label>
         {fname&&<button type="button" className="linkbtn" style={{color:C.red}} onClick={()=>{if(fRef.current)fRef.current.value="";setFname("");}}>✕</button>}
-        <button className="btn-prim" style={{width:"auto",padding:"11px 18px"}} onClick={up}>Hochladen</button>
+        <button className="btn-prim" style={{width:"auto",padding:"11px 18px"}} onClick={up}>{tt("Hochladen")}</button>
       </div></Sec>
     <Sec n="≡" t={`ABGELEGTE ABRECHNUNGEN (${lohn.length})`}>
       {Object.keys(grouped).length?Object.entries(grouped).sort().map(([name,list])=>(
@@ -2392,8 +2473,8 @@ function LohnView({data,lohn,setLohn,toast}){
             <div key={l.id} className="drow"><span className="b w150">{monthLabel(l.monat)}</span>
               <span className="grow fns">{l.fname}</span>
               <button className="linkbtn" onClick={()=>down(l)}>{tt("Herunterladen")}</button>
-              <button className="edp-del" onClick={()=>del(l)}>×</button></div>))}
-        </div>)):<Empty>Noch keine Lohnabrechnungen hochgeladen.</Empty>}
+              <button className="edp-del" onClick={()=>del(l)}>{tt("×")}</button></div>))}
+        </div>)):<Empty>{tt("Noch keine Lohnabrechnungen hochgeladen.")}</Empty>}
     </Sec>
   </div>);
 }
@@ -2419,17 +2500,17 @@ function LohnSaetze({data,setStammdaten}){
           </tr>);})}</tbody></table></div></Sec>);}
 function LohnSaetzeView(props){return(<div>
   <LohnSaetze data={props.data} setStammdaten={props.setStammdaten}/>
-  <div className="hint">Änderungen wirken sofort auf alle Verdienst-Schätzungen (Monat & Statistik). Der Mitarbeiter sieht nur seine Netto-Arbeitsstunden — nie Geldbeträge.</div></div>);}
+  <div className="hint">{tt("Änderungen wirken sofort auf alle Verdienst-Schätzungen (Monat & Statistik). Der Mitarbeiter sieht nur seine Netto-Arbeitsstunden — nie Geldbeträge.")}</div></div>);}
 
 // ---------- LEISTUNGSNACHWEISE (Sakra lädt hoch · LN-Management prüft) ----------
 const lnKey=(tag,bi,d)=>`${tag}|${bi}|${d}`;
 function lnName(baustelle,dd,fname){
   const ext=(fname&&/\.(pdf|jpe?g|png)$/i.exec(fname))?/\.(pdf|jpe?g|png)$/i.exec(fname)[0]:".pdf";
-  return`LN_${slug(baustelle)||"baustelle"}_${dd?dateLabel(dd).replace(/\./g,"-"):"datum"}${ext}`;}
+  return`LN_${slug(baustelle)||"baustelle"}_${dd?dateLabel(dd).replace(/\D+/g,"-"):"datum"}${ext}`;}
 function LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,drole}){
   const[seg,setSeg]=useState("woche");
   const[seen,setSeen]=useState(new Set());
-  if(!week&&seg==="woche")return<Empty>Keine Woche vorhanden.</Empty>;
+  if(!week&&seg==="woche")return<Empty>{tt("Keine Woche vorhanden.")}</Empty>;
   const E=week?weekEinsaetze(week):[];
   const rows=[];
   if(week)week.blocks.forEach((b,bi)=>{const title=b.titles.find(Boolean)||("Baustelle "+(bi+1));
@@ -2499,13 +2580,13 @@ function LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,d
         add.push({id:uid(),maId:m.id,name:n,from:"dispo",topic:"ln",
           text:`📄 LN fehlt · ${r.title} · ${tt(DAYS[r.d])}${r.dd?" "+dateLabel(r.dd):""} — bitte hochladen oder „digital erfasst“ markieren.`,ts:now,rd:true,rm:false});});});
     setMsgs([...msgs,...add]);toast(`${add.length} Erinnerung(en) gesendet`);};
-  const stChip=(rec)=>{if(!rec)return<span className="wchip" style={{background:C.redSoft,color:C.red}}>fehlt</span>;
-    if(rec.st==="geprueft")return<span className="wchip" style={{background:"#E9F3EA",color:C.green}}>✓ geprüft{rec.fileId?"":" · digital"}</span>;
-    if(rec.st==="abgelehnt")return<span className="wchip" style={{background:C.redSoft,color:C.red}}>abgelehnt</span>;
-    if(rec.st==="digital")return<span className="wchip" style={{background:"#E7EEF6",color:C.blue}}>digital erfasst</span>;
-    if(rec.st==="whatsapp")return<span className="wchip" style={{background:"#E9F3EA",color:C.green}}>✓ per WhatsApp erhalten</span>;
-    if(rec.st==="excel")return<span className="wchip" style={{background:"#E9F3EA",color:C.green}}>✓ liegt vor (Excel/WhatsApp)</span>;
-    return<span className="wchip" style={{background:C.amberSoft,color:C.amber}}>hochgeladen</span>;};
+  const stChip=(rec)=>{if(!rec)return<span className="wchip" style={{background:C.redSoft,color:C.red}}>{tt("fehlt")}</span>;
+    if(rec.st==="geprueft")return<span className="wchip" style={{background:"#E9F3EA",color:C.green}}>{tt("✓ geprüft")}{rec.fileId?"":tt("· digital")}</span>;
+    if(rec.st==="abgelehnt")return<span className="wchip" style={{background:C.redSoft,color:C.red}}>{tt("abgelehnt")}</span>;
+    if(rec.st==="digital")return<span className="wchip" style={{background:"#E7EEF6",color:C.blue}}>{tt("digital erfasst")}</span>;
+    if(rec.st==="whatsapp")return<span className="wchip" style={{background:"#E9F3EA",color:C.green}}>{tt("✓ per WhatsApp erhalten")}</span>;
+    if(rec.st==="excel")return<span className="wchip" style={{background:"#E9F3EA",color:C.green}}>{tt("✓ liegt vor (Excel/WhatsApp)")}</span>;
+    return<span className="wchip" style={{background:C.amberSoft,color:C.amber}}>{tt("hochgeladen")}</span>;};
   // Verlauf über alle Wochen
   const verlauf=[];
   data.weeks.forEach((w,i)=>{w.blocks.forEach((b,bi)=>{const title=b.titles.find(Boolean)||("Baustelle "+(bi+1));
@@ -2519,8 +2600,8 @@ function LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,d
       <div className="seg2">
         <button className={seg==="woche"?"on":""} onClick={()=>setSeg("woche")}>{tt("Woche")}</button>
         <button className={seg==="verlauf"?"on":""} onClick={()=>setSeg("verlauf")}>{tt("Verlauf")}</button></div>
-      {seg==="woche"&&<button className="btn-dark" onClick={anmahnen}>⏰ Fehlende anmahnen</button>}
-      {seg==="woche"&&<div className="conf-pill">{rows.filter(r=>r.rec&&(r.rec.st==="geprueft")).length}/{rows.length} geprüft</div>}
+      {seg==="woche"&&<button className="btn-dark" onClick={anmahnen}>{tt("⏰ Fehlende anmahnen")}</button>}
+      {seg==="woche"&&<div className="conf-pill">{rows.filter(r=>r.rec&&(r.rec.st==="geprueft")).length}/{rows.length} {tt("geprüft")}</div>}
     </div>
     {seg==="woche"&&<>
     <Sec n="LN" t={`LEISTUNGSNACHWEISE · ${week.tag}`}
@@ -2532,7 +2613,7 @@ function LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,d
           <td className="b">{r.title}</td>
           <td className="fns">{r.sak?("⭐ "+r.sak):r.team.map(e=>e.name.split(" ")[0]).join(", ")}</td>
           <td>{stChip(r.rec)}{r.rec&&r.rec.st==="abgelehnt"&&r.rec.motiv&&<span className="fns" style={{marginLeft:6}}>({r.rec.motiv})</span>}</td>
-          <td className="fns">{r.rec?`${r.rec.wer||""} · ${r.rec.ts?new Date(r.rec.ts).toLocaleDateString("de-DE"):""}`:"—"}</td>
+          <td className="fns">{r.rec?`${r.rec.wer||""} · ${r.rec.ts?new Date(r.rec.ts).toLocaleDateString(activeLocale()):""}`:"—"}</td>
           <td className="r" style={{whiteSpace:"nowrap"}}>
             {r.rec&&r.rec.fileId&&<button className="linkbtn" onClick={()=>download(r)}>⬇ {lnName(r.title,r.dd,r.rec.fname)}</button>}
             {["master","chefin","lnb"].includes(drole||"")&&
@@ -2540,14 +2621,14 @@ function LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,d
                 onChange={e=>setStatus(r,e.target.value)} title={tt("Status wählen")}>
                 {LN_STATI.map(([v,l])=><option key={v} value={v}>{tt(l)}</option>)}</select>}
             {(!r.rec||["hochgeladen","digital","abgelehnt"].includes(r.rec.st))&&["master","chefin","lnb"].includes(drole||"")&&
-              <button className="linkbtn" style={{marginLeft:4,color:C.green}} onClick={()=>waErhalten(r)}>📱 per WhatsApp erhalten ✓</button>}
-            {r.rec&&!["geprueft","excel","whatsapp"].includes(r.rec.st)&&<button className="linkbtn" style={{marginLeft:8}} disabled={lnMustRead(r)} onClick={()=>pruefen(r)}>✓ geprüft</button>}
+              <button className="linkbtn" style={{marginLeft:4,color:C.green}} onClick={()=>waErhalten(r)}>{tt("📱 per WhatsApp erhalten ✓")}</button>}
+            {r.rec&&!["geprueft","excel","whatsapp"].includes(r.rec.st)&&<button className="linkbtn" style={{marginLeft:8}} disabled={lnMustRead(r)} onClick={()=>pruefen(r)}>{tt("✓ geprüft")}</button>}
             {(!r.rec||["hochgeladen","digital","abgelehnt"].includes(r.rec.st))&&r.team.length>0&&
               <button className="linkbtn" style={{marginLeft:8}} onClick={()=>sakraMsg(r)}>📨 {r.sak?tt("Sakra anschreiben"):tt("Team anschreiben")}</button>}
-            {r.rec&&!["abgelehnt","excel"].includes(r.rec.st)&&<button className="linkbtn" style={{marginLeft:8,color:C.red}} disabled={lnMustRead(r)} onClick={()=>ablehnen(r)}>ablehnen</button>}
+            {r.rec&&!["abgelehnt","excel"].includes(r.rec.st)&&<button className="linkbtn" style={{marginLeft:8,color:C.red}} disabled={lnMustRead(r)} onClick={()=>ablehnen(r)}>{tt("ablehnen")}</button>}
           </td></tr>))}
         </tbody></table></div>
-      {!rows.length&&<Empty>Keine Einsätze in dieser Woche.</Empty>}
+      {!rows.length&&<Empty>{tt("Keine Einsätze in dieser Woche.")}</Empty>}
     </Sec>
     <div className="cock-cols">
     <Sec n="07" t="OHNE LN — DIREKT BEARBEITEN" sub="Je Baustelle: Haken setzen (z. B. per WhatsApp erhalten) oder direkt den Sakra der Schicht anschreiben.">
@@ -2558,13 +2639,13 @@ function LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,d
           <span className="grow fns">{b.kunde}{sak?` · ⭐ ${sak.name}`:""}</span>
           {team.length>0&&<button className="linkbtn" onClick={()=>sakraAn(b.name,dayDate(week.monday,b.tag),team,sak?sak.name:"")}>📨 {sak?tt("Sakra anschreiben"):tt("Team anschreiben")}</button>}
           <button className="linkbtn" onClick={()=>setFlag(b,"ln",true)}>{tt("LN setzen ✓")}</button></div>);})
-        :<div className="okrow">{I.check}<span>Alle LN vollständig.</span></div>}</Sec>
+        :<div className="okrow">{I.check}<span>{tt("Alle LN vollständig.")}</span></div>}</Sec>
     <Sec n="08" t="OHNE RE (RECHNUNGSFREIGABE) — DIREKT BEARBEITEN">
       {BD.filter(x=>!x.re).length?BD.filter(x=>!x.re).map((b,i)=>(
         <div key={i} className="drow"><span className="b w150">{b.name}</span><span>{tt(DAYS_S[b.tag])}</span>
           <span className="grow fns">{b.kunde}</span>
           <button className="linkbtn" onClick={()=>setFlag(b,"re",true)}>{tt("RE setzen ✓")}</button></div>))
-        :<div className="okrow">{I.check}<span>Alle RE gesetzt.</span></div>}</Sec>
+        :<div className="okrow">{I.check}<span>{tt("Alle RE gesetzt.")}</span></div>}</Sec>
     </div></>}
     {seg==="verlauf"&&<Sec n="⟲" t={`LN-VERLAUF — ALLE WOCHEN (${verlauf.length})`}>
       {verlauf.length?<div className="table-scroll"><table className="tbl">
@@ -2575,9 +2656,9 @@ function LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,d
           <td className="fns">{v.rec.wer||""}</td>
           <td className="r">{v.rec.fileId&&!v.rec.freigegeben&&<button className="linkbtn" onClick={async()=>{
             const f=await getFile(v.rec.fileId);if(!f)return toast(tt("Datei nicht gefunden"),"err");
-            downloadDataUrl(lnName(v.title,v.dd,f.name),f.data);}}>⬇ herunterladen</button>}
-            {v.rec.freigegeben&&<span className="fns">Datei freigegeben</span>}</td></tr>))}
-        </tbody></table></div>:<Empty>Noch keine LN erfasst.</Empty>}
+            downloadDataUrl(lnName(v.title,v.dd,f.name),f.data);}}>{tt("⬇ herunterladen")}</button>}
+            {v.rec.freigegeben&&<span className="fns">{tt("Datei freigegeben")}</span>}</td></tr>))}
+        </tbody></table></div>:<Empty>{tt("Noch keine LN erfasst.")}</Empty>}
     </Sec>}
   </div>);
 }
@@ -2634,28 +2715,28 @@ function SpeicherView({data,lnState,setLnState,antraege,setAntraege,lohn,setLohn
     location.reload();};
   return(<div>
     <Sec n="💾" t="SPEICHER-ÜBERSICHT" sub="Der Browser-Speicher ist begrenzt. „Freigeben“ löscht nur die Dateien — Status, Namen und Nachweise (wer/wann/geprüft) bleiben dauerhaft erhalten."
-      actions={<button className="linkbtn" onClick={messen} disabled={busy}>{busy?"messe …":(sizes?"↻ neu messen":"Größen messen")}</button>}>
+      actions={<button className="linkbtn" onClick={messen} disabled={busy}>{busy?tt("messe …"):(sizes?tt("↻ neu messen"):tt("Größen messen"))}</button>}>
       {sizes&&<div className="kpis"><Kpi l="Belegt (Dateien gesamt)" v={fmtB(sizes.__tot||0)} c={C.prim}/>
         <Kpi l="LN-Dateien" v={Object.values(wochenLN).flat().length}/>
         <Kpi l="AU-Dateien" v={auAlt.length}/><Kpi l="Lohn-Dateien" v={lohnD.length}/></div>}
-      <h4 style={{margin:"14px 0 6px",fontSize:12,letterSpacing:".5px"}}>LEISTUNGSNACHWEISE JE WOCHE</h4>
+      <h4 style={{margin:"14px 0 6px",fontSize:12,letterSpacing:".5px"}}>{tt("LEISTUNGSNACHWEISE JE WOCHE")}</h4>
       {Object.keys(wochenLN).length?Object.entries(wochenLN).sort((a,b)=>a[0].localeCompare(b[0])).map(([tag,list])=>(
         <div key={tag} className="drow"><span className="b w150">{tag}</span>
-          <span className="fns">{list.length} Datei(en){sizes?` · ${fmtB(list.reduce((s,x)=>s+(sizes[x.rec.fileId]||0),0))}`:""}</span>
+          <span className="fns">{list.length} {tt("Datei(en)")}{sizes?` · ${fmtB(list.reduce((s,x)=>s+(sizes[x.rec.fileId]||0),0))}`:""}</span>
           <span className="grow"/>
-          <button className="linkbtn" onClick={()=>freigebenWoche(tag)}>Dateien freigeben</button></div>))
-        :<Empty>Keine LN-Dateien gespeichert.</Empty>}
-      {vollzugriff&&<h4 style={{margin:"14px 0 6px",fontSize:12,letterSpacing:".5px"}}>WEITERE DATEIEN</h4>}
-      {!vollzugriff&&<div className="hint">AU- und Lohn-Dateien verwaltet die Geschäftsführung.</div>}
+          <button className="linkbtn" onClick={()=>freigebenWoche(tag)}>{tt("Dateien freigeben")}</button></div>))
+        :<Empty>{tt("Keine LN-Dateien gespeichert.")}</Empty>}
+      {vollzugriff&&<h4 style={{margin:"14px 0 6px",fontSize:12,letterSpacing:".5px"}}>{tt("WEITERE DATEIEN")}</h4>}
+      {!vollzugriff&&<div className="hint">{tt("AU- und Lohn-Dateien verwaltet die Geschäftsführung.")}</div>}
       {vollzugriff&&<>
-      <div className="drow"><span className="b w150">AU-Bescheinigungen</span>
-        <span className="fns">{auAlt.length} Datei(en)</span><span className="grow"/>
-        {auAlt.length>0&&<button className="linkbtn" onClick={freigebenAU}>freigeben</button>}</div>
-      <div className="drow"><span className="b w150">Lohnabrechnungen</span>
-        <span className="fns">{lohnD.length} Datei(en)</span><span className="grow"/>
-        {lohnD.length>0&&<button className="linkbtn" onClick={freigebenLohn}>freigeben</button>}</div>
-      <div className="drow"><span className="b w150">Nachweise (Qualis)</span>
-        <span className="fns">{qualisD.length} Datei(en) — bleiben (laufende Gültigkeit)</span></div></>}
+      <div className="drow"><span className="b w150">{tt("AU-Bescheinigungen")}</span>
+        <span className="fns">{auAlt.length} {tt("Datei(en)")}</span><span className="grow"/>
+        {auAlt.length>0&&<button className="linkbtn" onClick={freigebenAU}>{tt("freigeben")}</button>}</div>
+      <div className="drow"><span className="b w150">{tt("Lohnabrechnungen")}</span>
+        <span className="fns">{lohnD.length} {tt("Datei(en)")}</span><span className="grow"/>
+        {lohnD.length>0&&<button className="linkbtn" onClick={freigebenLohn}>{tt("freigeben")}</button>}</div>
+      <div className="drow"><span className="b w150">{tt("Nachweise (Qualis)")}</span>
+        <span className="fns">{qualisD.length} {tt("Datei(en) — bleiben (laufende Gültigkeit)")}</span></div></>}
     </Sec>
     <Sec n="🧹" t="WARTUNG · CACHE & UPLOADS"
       sub="Alle empfangenen Dateien (Krankmeldungen, Leistungsnachweise, Lohn) auf einmal löschen, oder den lokalen App-Cache leeren. Plan, Namen und Status in der Datenbank bleiben immer erhalten.">
@@ -2768,23 +2849,23 @@ function KraftstoffView({data,week,wi,setWi,fuelwk,setFuelwk,toast,drole,setStam
         <button className={seg==="woche"?"on":""} onClick={()=>setSeg("woche")}>{tt("Woche")}</button>
         <button className={seg==="verlauf"?"on":""} onClick={()=>setSeg("verlauf")}>{tt("Verlauf & Bericht")}</button>
         <button className={seg==="adressen"?"on":""} onClick={()=>setSeg("adressen")}>📍 {tt("Adressen")}</button></div>
-      {seg==="verlauf"&&<div className="conf-pill">{known.length}/{rowsAll.length} Wochen berechnet</div>}
+      {seg==="verlauf"&&<div className="conf-pill">{known.length}/{rowsAll.length} {tt("Wochen berechnet")}</div>}
       {seg==="adressen"&&<div className="conf-pill">{adrCount}/{baustellen.length} {tt("Adressen erfasst")}</div>}
     </div>
     {seg==="woche"&&(week?<div className="fuel-cols">
       <FuelSec week={week} sd={sd} drole={drole} setStammdaten={setStammdaten} anfragen={anfragen}/>
-      <MitAutoRecap weeks={data.weeks} anfragen={anfragen} startIso={isoDay(revDate(week.monday))}/></div>:<Empty>Keine Woche vorhanden.</Empty>)}
+      <MitAutoRecap weeks={data.weeks} anfragen={anfragen} startIso={isoDay(revDate(week.monday))}/></div>:<Empty>{tt("Keine Woche vorhanden.")}</Empty>)}
     {seg==="verlauf"&&<>
     {(()=>{const pg=fuelPrognose(data,fuelwk,week&&week.tag);if(!pg)return null;
       const ist=pg.ist;return(<Sec n="⛽" t="KRAFTSTOFF-PROGNOSE — LAUFENDE WOCHE"
         sub={`Voraussichtlicher Kraftstoff dieser Woche aus den geplanten „mit Auto“-Schichten × Ø-Verbrauch je Auto-Schicht (Basis: ${pg.basisWochen} berechnete Woche${pg.basisWochen===1?"":"n"}). Indikativ — der Wochen-Verlauf unten bleibt maßgeblich.`}>
         <div className="prog-grid">
-          <div className="prog-card"><span className="prog-k">Geplante Auto-Schichten</span><b className="prog-v">{pg.autoSchichten}</b></div>
-          <div className="prog-card"><span className="prog-k">Prognose Liter</span><b className="prog-v">{pg.prognoseL!=null?`~ ${pg.prognoseL.toFixed(1)} l`:"–"}</b></div>
-          <div className="prog-card hi"><span className="prog-k">Prognose Kosten</span><b className="prog-v">{pg.prognoseEur!=null?`~ ${euro(pg.prognoseEur)}`:"–"}</b></div>
-          <div className="prog-card"><span className="prog-k">{ist?"Bereits berechnet (Ist)":"Ist"}</span><b className="prog-v">{ist?euro(ist.eur):"noch offen"}</b></div>
+          <div className="prog-card"><span className="prog-k">{tt("Geplante Auto-Schichten")}</span><b className="prog-v">{pg.autoSchichten}</b></div>
+          <div className="prog-card"><span className="prog-k">{tt("Prognose Liter")}</span><b className="prog-v">{pg.prognoseL!=null?`~ ${pg.prognoseL.toFixed(1)} l`:"–"}</b></div>
+          <div className="prog-card hi"><span className="prog-k">{tt("Prognose Kosten")}</span><b className="prog-v">{pg.prognoseEur!=null?`~ ${euro(pg.prognoseEur)}`:"–"}</b></div>
+          <div className="prog-card"><span className="prog-k">{ist?tt("Bereits berechnet (Ist)"):tt("Ist")}</span><b className="prog-v">{ist?euro(ist.eur):tt("noch offen")}</b></div>
         </div>
-        {!pg.hatBasis&&<div className="hint" style={{marginTop:8}}>Noch keine berechnete Woche als Basis — berechne unten mindestens eine Woche für eine belastbare Prognose.</div>}
+        {!pg.hatBasis&&<div className="hint" style={{marginTop:8}}>{tt("Noch keine berechnete Woche als Basis — berechne unten mindestens eine Woche für eine belastbare Prognose.")}</div>}
       </Sec>);})()}
     <Sec n="↔" t="VERBRAUCHS-VERLAUF — WOCHE FÜR WOCHE"
       sub={`Je Woche einmal „berechnen“ (Straßenroute, Hin & Rück) — Ergebnis bleibt gespeichert. Anomalie-Markierung ab +30 % über dem Schnitt der berechneten Wochen (${avg?avg.toFixed(0)+" km":"–"}).`}>
@@ -2793,13 +2874,13 @@ function KraftstoffView({data,week,wi,setWi,fuelwk,setFuelwk,toast,drole,setStam
       <div className="table-scroll"><table className="tbl">
         <thead><tr><th>{tt("Woche")}</th><th className="r">{tt("Auto-Einsätze")}</th><th className="r">{tt("km H+R")}</th><th className="r">{tt("Liter")}</th><th className="r">{tt("Kosten")}</th><th/><th/></tr></thead>
         <tbody>{rowsAll.map(r=>(<tr key={r.tag}>
-          <td className="b">{r.tag}{r.rec&&avg>0&&r.rec.km>avg*1.3&&<span className="wchip red" style={{marginLeft:6}}>Anomalie +{Math.round((r.rec.km/avg-1)*100)} %</span>}</td>
+          <td className="b">{r.tag}{r.rec&&avg>0&&r.rec.km>avg*1.3&&<span className="wchip red" style={{marginLeft:6}}>{tt("Anomalie +")}{Math.round((r.rec.km/avg-1)*100)} %</span>}</td>
           <td className="r">{r.n}</td>
           <td className="r">{r.rec?r.rec.km.toFixed(1):"–"}</td>
           <td className="r">{r.rec?r.rec.l.toFixed(1):"–"}</td>
           <td className="r pet">{r.rec?euro(r.rec.eur):"–"}</td>
-          <td className="r"><button className="linkbtn" disabled={!!busyW} onClick={()=>calc(r.tag)}>{busyW===r.tag?"berechne …":(r.rec?"↻ neu":"berechnen")}</button></td>
-          <td className="r"><button className="linkbtn" onClick={()=>sendWA(wkBericht(r.tag))} title={tt("WhatsApp-Bericht an die Chefin")}>📲 Bericht</button></td>
+          <td className="r"><button className="linkbtn" disabled={!!busyW} onClick={()=>calc(r.tag)}>{busyW===r.tag?tt("berechne …"):(r.rec?tt("↻ neu"):tt("berechnen"))}</button></td>
+          <td className="r"><button className="linkbtn" onClick={()=>sendWA(wkBericht(r.tag))} title={tt("WhatsApp-Bericht an die Chefin")}>{tt("📲 Bericht")}</button></td>
         </tr>))}</tbody></table></div>
     </Sec>
     <Sec n="M" t="MONATS-BERICHT AN DIE CHEFIN"
@@ -2807,7 +2888,7 @@ function KraftstoffView({data,week,wi,setWi,fuelwk,setFuelwk,toast,drole,setStam
       <div className="fin-form">
         <select className="inp" style={{maxWidth:190}} value={selM} onChange={e=>setSelM(e.target.value)}>
           {months.map(m=><option key={m} value={m}>{monthLabel(m)}</option>)}</select>
-        <button className="btn-wa" onClick={()=>sendWA(moBericht(selM))}>{I.send}<span>WhatsApp Monats-Bericht</span></button>
+        <button className="btn-wa" onClick={()=>sendWA(moBericht(selM))}>{I.send}<span>{tt("WhatsApp Monats-Bericht")}</span></button>
         <button className="btn-ghost sm" onClick={()=>{const b=moBericht(selM);b?copy(b):toast(tt("Erst Wochen berechnen"),"warn");}}>{tt("Kopieren")}</button>
       </div>
       {(()=>{const s=monthSum(selM);
@@ -2816,9 +2897,9 @@ function KraftstoffView({data,week,wi,setWi,fuelwk,setFuelwk,toast,drole,setStam
           <Kpi l="Liter" v={s.l.toFixed(1)}/>
           <Kpi l="Kosten" v={euro(s.eur)} c={C.prim}/>
           <Kpi l={budget?`Budget ${euro(budget)}`:"Budget (Parameter)"} v={budget?Math.round(s.eur/budget*100)+" %":"–"} c={budget&&s.eur>budget?C.red:C.slate}/>
-        </div>:<Empty>Für {monthLabel(selM)} noch keine Woche berechnet.</Empty>;})()}
+        </div>:<Empty>{tt("Für")} {monthLabel(selM)} {tt("noch keine Woche berechnet.")}</Empty>;})()}
       {canParam&&<div className="fin-form" style={{marginTop:10}}>
-        <label className="lbl" style={{margin:0}}>Monats-Budget €<input className="inp" type="number" style={{width:110}} value={sd.fuelBudget||""}
+        <label className="lbl" style={{margin:0}}>{tt("Monats-Budget €")}<input className="inp" type="number" style={{width:110}} value={sd.fuelBudget||""}
           placeholder={tt("0 = aus")} onChange={e=>setStammdaten({...sd,fuelBudget:e.target.value===""?0:+e.target.value})}/></label>
       </div>}
     </Sec></>}
@@ -2832,7 +2913,7 @@ function KraftstoffView({data,week,wi,setWi,fuelwk,setFuelwk,toast,drole,setStam
             onBlur={e=>{if(clean(e.target.value)!==clean((sd.baustellenAdr||{})[b.name]))setAdr(b.name,e.target.value);}}/></td>
           <td className="r fns">{b.count}</td></tr>))}</tbody></table></div>
         :<Empty>{tt("Noch keine Baustellen — zuerst einen Einsatzplan importieren.")}</Empty>}
-      <div className="hint" style={{marginTop:8}}>Genutzt für die km-Berechnung (Wohnort Mitarbeiter → Baustelle, Hin &amp; Rück). Je genauer die Adresse, desto genauer der Kraftstoff. Eine für eine Woche gesetzte Kasten-Adresse hat Vorrang.</div>
+      <div className="hint" style={{marginTop:8}}>{tt("Genutzt für die km-Berechnung (Wohnort Mitarbeiter → Baustelle, Hin & Rück). Je genauer die Adresse, desto genauer der Kraftstoff. Eine für eine Woche gesetzte Kasten-Adresse hat Vorrang.")}</div>
     </Sec>}
   </div>);
 }
@@ -2865,13 +2946,14 @@ function MatTeamMsg({week,bi,title,data,msgs,setMsgs,toast}){
 }
 // Vue dédiée « Material-Verfolgung (QR) » — accès Admin/Teamleiter/Chef/
 // Einsatzplaner/Material-Manager (roles.js). Autonome (hook useMaterial).
-function MatVerfolgungStandalone({data,toast,account,dispoProfiles,drole,matDeepId,onMatDeepConsumed}){
+function MatVerfolgungStandalone({data,toast,account,dispoProfiles,drole,matDeepId,matDeepUnit,onMatDeepConsumed,updateWeek}){
   const mat=useMaterial();
   const werName=(account&&dispoProfiles)?dispoName(account.email,dispoProfiles,null):(DROLE_LABEL[drole]||"Lager");
   return <MaterialVerfolgung mat={mat} weeks={data.weeks} mitarbeiter={data.stammdaten.mitarbeiter}
-    wer={werName} toast={toast} openId={matDeepId} onOpenConsumed={onMatDeepConsumed}/>;
+    wer={werName} toast={toast} openId={matDeepId} openEinheit={matDeepUnit} onOpenConsumed={onMatDeepConsumed} admin={drole==="master"}
+    onPlanMengeAendern={(v,menge)=>updateWeek&&updateWeek(v.wi,w=>{const m=w.blocks?.[v.bi]?.mat?.[v.mi];if(m)m.menge=menge;})}/>;
 }
-function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoProfiles,drole,matDeepId,onMatDeepConsumed}){
+function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoProfiles,drole,matDeepId,matDeepUnit,onMatDeepConsumed}){
   const[seg,setSeg]=useState(matDeepId?"verfolgung":"woche");
   // Deep-link ?mat=<id> : bascule sur l'onglet Verfolgung dès l'arrivée.
   useEffect(()=>{if(matDeepId)setSeg("verfolgung");},[matDeepId]);
@@ -2882,31 +2964,48 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
   // jour, semaine et mois … toutes les infos importantes filtrables »).
   const[vPer,setVPer]=useState("alle");
   const[vAnker,setVAnker]=useState(isoDay(new Date()));
-  // Logique matérielle centralisée (module material, testée).
-  const verlauf=useMemo(()=>materialVerlauf(data.weeks),[data]);
+  // Logique matérielle centralisée (module material, testée). Le scanner/les
+  // Bewegungen sont la source du statut affiché dans Verlauf et Einsatzplan.
+  const mat=useMaterial();
+  const planVerlauf=useMemo(()=>materialVerlauf(data.weeks,{inventar:mat.inventar,bewegungen:mat.bewegungen,rueckgaben:mat.rueckgaben}),[data.weeks,mat.inventar,mat.bewegungen,mat.rueckgaben]);
+  const verlauf=useMemo(()=>materialDokumentVerlauf(data.weeks,{inventar:mat.inventar,bewegungen:mat.bewegungen,rueckgaben:mat.rueckgaben,audit:mat.audit}),
+    [data.weeks,mat.inventar,mat.bewegungen,mat.rueckgaben,mat.audit]);
   const vAnkerIso=vPer==="alle"?null:(vAnker?new Date(vAnker).toISOString():null);
   const gefiltert=useMemo(()=>verlaufFiltern(verlauf,{periode:vPer,ankerIso:vAnkerIso,suche:q,status:stF}),
     [verlauf,vPer,vAnkerIso,q,stF]);
-  const bestand=useMemo(()=>materialBestand(verlauf),[verlauf]);
   const heute=today0();
-  const radar=useMemo(()=>rueckgabeRadar(bestand,heute),[bestand,heute]);
+  const radar=useMemo(()=>offeneRueckgaben(mat.inventar,mat.bewegungen,data.weeks,heute).filter(r=>r.ueberfaellig),[mat.inventar,mat.bewegungen,data.weeks,heute]);
   // Correction 18.07 : Bestand & Radar = VRAI inventaire du Lager (sidecar
   // state:material), suivi en TEMPS RÉEL en croisant l'inventaire avec le
   // Verlauf (sorties/retours). Le Rückgabe-Radar reste dérivé du Verlauf.
-  const mat=useMaterial();
-  const inventar=useMemo(()=>lagerInventar(mat.inventar,verlauf,{now:heute}),[mat.inventar,verlauf,heute]);
-  const radarW=inventar.reduce((s,a)=>s+(radar.some(r=>r.name.toLowerCase().trim()===String(a.name).toLowerCase().trim())?a.preis:0),0);
+  // Alerte Engpass : matériel planifié absent/insuffisant au Lager (Einsatzplaner).
+  const engpass=useMemo(()=>materialEngpass(mat.inventar,mat.bewegungen,data.weeks,{now:heute}),[mat.inventar,mat.bewegungen,data.weeks,heute]);
+  const inventar=useMemo(()=>lagerInventar(mat.inventar,verlauf,{bewegungen:mat.bewegungen}),[mat.inventar,mat.bewegungen,verlauf]);
+  const radarW=inventar.reduce((s,a)=>s+(radar.some(r=>r.artikelId===a.id)?a.preis:0),0);
   const invNach=useMemo(()=>inventarRadar(inventar),[inventar]);
   const invK=useMemo(()=>inventarKennzahlen(inventar),[inventar]);
-  const stornoMat=useMemo(()=>stornoMaterial(verlauf),[verlauf]);
-  const[invForm,setInvForm]=useState(null); // null | {id?,name,kategorie,einheit,bestand,mindest,preis,standort,notiz}
+  const stornoMat=useMemo(()=>stornoMaterial(planVerlauf),[planVerlauf]);
+  const[invForm,setInvForm]=useState(null); // null | {id?,name,kategorie,gruppe,einheit,bestand,mindest,preis,standort,notiz}
   const invSpeichern=async()=>{try{await mat.inventarSpeichern(invForm);toast("✓ "+tt("Artikel gespeichert"));setInvForm(null);}catch(e){toast(tt(e.message),"err");}};
   const invLoeschen=async(id)=>{if(!confirm(tt("Artikel wirklich aus dem Inventar entfernen?")))return;await mat.inventarLoeschen(id);toast(tt("Artikel entfernt"));};
+  const openMaterialDokument=async(v)=>{if(!v?.fotoId)return;
+    const win=window.open("","_blank");
+    try{const f=await getFile(v.fotoId);if(!f||!f.data){if(win)win.close();return toast(tt("Datei nicht gefunden"),"err");}
+      if(win)win.location.href=f.data;else downloadDataUrl(f.data,f.name||v.fotoName||"Material-Rueckgabe");}
+    catch(_){if(win)win.close();toast(tt("Datei konnte nicht geöffnet werden"),"err");}};
   const mut=(fn)=>updateWeek(wi,fn);
+  const setPlanMaterial=(bi,mi,f,v)=>mut(w=>{const m=w.blocks[bi].mat[mi];m[f]=v;
+    if(f==="name"){const a=mat.inventar.find(x=>clean(x.name).toLowerCase()===clean(v).toLowerCase());m.artikelId=a?a.id:"";}});
   const total=week?week.blocks.reduce((s,b)=>s+b.mat.length,0):0;
+  const planBloecke=useMemo(()=>!week?[]:week.blocks.map((b,bi)=>{
+    const tage=[];(b.days||[]).forEach((d,i)=>{if(d&&(d.uhrzeit||d.kunde||d.anr)||(b.titles||[])[i])tage.push(i);});
+    (b.mat||[]).forEach(m=>{if(clean(m&&m.name))tage.push(m.tag??0);});
+    const aktiv=tage.length>0||clean(b.addr);
+    return {b,bi,ersterTag:tage.length?Math.min(...tage):99,aktiv};
+  }).filter(x=>x.aktiv).sort((a,b)=>a.ersterTag-b.ersterTag||a.bi-b.bi),[week]);
   const dayLabels=(b)=>{const ds=[...new Set([...b.mat.map(m=>m.tag??0),
       ...b.days.map((D,i)=>(D.uhrzeit||D.kunde||D.anr||b.titles[i])?i:-1)])].filter(d=>d>=0).sort();
-    return ds.map(d=>{const dd=dayDate(week.monday,d);return DAYS_S[d]+(dd?" "+dateLabel(dd):"");}).join(" · ");};
+    return ds.map(d=>{const dd=dayDate(week.monday,d);return tt(DAYS_S[d])+(dd?" "+dateLabel(dd):"");}).join(" · ");};
   const PERIODEN=[["tag","Tag"],["woche","Woche"],["monat","Monat"],["jahr","Jahr"],["alle","Alle"]];
   return(<div>
     <div className="plan-toolbar no-print">
@@ -2915,31 +3014,34 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
         <button className={seg==="verlauf"?"on":""} onClick={()=>setSeg("verlauf")}>{tt("Verlauf")}</button>
         <button className={seg==="bestand"?"on":""} onClick={()=>setSeg("bestand")}>{tt("Bestand & Radar")}</button>
         <button className={seg==="verfolgung"?"on":""} onClick={()=>setSeg("verfolgung")}>📷 {tt("QR-Verfolgung")}</button></div>
-      {seg==="woche"&&week&&<div className="conf-pill">📦 {total} Positionen · {weekLabel(week)}</div>}
+      {seg==="woche"&&week&&<div className="conf-pill">📦 {total} {tt("Positionen ·")} {weekLabel(week)}</div>}
     </div>
+    {seg==="woche"&&engpass.length>0&&<section className="mat-engpass"><div className="mat-engpass-h"><span className="mat-engpass-ic">!</span><div>
+      <b>{tt("Materialprüfung vor Einsatz erforderlich")}</b><small>{tt("Der aktuelle Lagerbestand reicht für die folgenden Planungen nicht vollständig aus.")}</small></div></div>
+      <div className="mat-engpass-grid">{engpass.map((e,i)=><article key={i} className="mat-engpass-card"><b>{e.name}</b><span>🚧 {e.baustelle} · {tt("geplant")} {e.benoetigt} · {e.imBestand?`${tt("verfügbar")} ${e.imLager} · ${tt("fehlt")} ${e.fehlt}`:tt("nicht im Lagerbestand angelegt")}</span></article>)}</div></section>}
     {seg==="woche"&&(week?<>
-    {week.blocks.map((b,bi)=>{const title=b.titles.find(Boolean)||("Baustelle "+(bi+1));
-      return(<Sec key={bi} n={String(bi+1).padStart(2,"0")} t={title.toUpperCase()}
+    {planBloecke.map(({b,bi},anzeigeIndex)=>{const title=b.titles.find(Boolean)||("Baustelle "+(anzeigeIndex+1));
+      return(<Sec key={bi} n={String(anzeigeIndex+1).padStart(2,"0")} t={title.toUpperCase()}
         sub={"Baustellen-Tage: "+(dayLabels(b)||"—")}>
         {b.mat.length>0?<div className="table-scroll"><table className="tbl">
           <thead><tr><th>{tt("Tag · Datum")}</th><th>{tt("Material")}</th><th>{tt("Menge")}</th><th>{tt("Status")}</th><th>{tt("Standort")}</th><th/></tr></thead>
-          <tbody>{b.mat.map((m,mi)=>(<tr key={mi}>
+          <tbody>{b.mat.map((m,mi)=>{const auto=materialPlanStatus(m,title,mat.inventar,mat.bewegungen,mat.rueckgaben);return(<tr key={mi}>
             <td style={{whiteSpace:"nowrap"}}><select className="inp cell" value={m.tag??0} onChange={e=>mut(w=>{w.blocks[bi].mat[mi].tag=+e.target.value;})}>
               {DAYS_S.map((d,i)=><option key={i} value={i}>{d}</option>)}</select>
               <span className="fns" style={{marginLeft:6,fontSize:11}}>{(()=>{const dd=dayDate(week.monday,m.tag??0);return dd?dateLabel(dd):"";})()}</span></td>
-            <td><input className="inp cell" value={m.name||""} placeholder={tt("Material")} onChange={e=>mut(w=>{w.blocks[bi].mat[mi].name=e.target.value;})}/></td>
-            <td><input className="inp cell mat-mg" value={m.menge??""} placeholder={tt("Mg.")} onChange={e=>mut(w=>{w.blocks[bi].mat[mi].menge=e.target.value;})}/></td>
-            <td><select className="inp cell" value={m.status||""} onChange={e=>mut(w=>{w.blocks[bi].mat[mi].status=e.target.value;})}>
-              {[...new Set([m.status||"",...MAT_STATUS])].map(s=><option key={s} value={s}>{s||"— Status —"}</option>)}</select></td>
-            <td><input className="inp cell" value={m.standort||""} placeholder={tt("Standort")} onChange={e=>mut(w=>{w.blocks[bi].mat[mi].standort=e.target.value;})}/></td>
-            <td><button className="edp-del" title={tt("Position löschen")} onClick={()=>mut(w=>{w.blocks[bi].mat.splice(mi,1);})}>×</button></td>
-          </tr>))}</tbody></table></div>:<Empty>Kein Material erfasst.</Empty>}
-        <button className="btn-addp" style={{marginTop:10}} onClick={()=>mut(w=>{w.blocks[bi].mat.push({tag:0,name:"",menge:"",status:"",standort:""});})}>+ Material</button>
+            <td><input className="inp cell" list={`material-stammdaten-${bi}`} value={m.name||""} placeholder={tt("Material")} onChange={e=>setPlanMaterial(bi,mi,"name",e.target.value)}/></td>
+            <td><input className="inp cell mat-mg" value={m.menge??""} placeholder={tt("Mg.")} onChange={e=>setPlanMaterial(bi,mi,"menge",e.target.value)}/></td>
+            <td><select className="inp cell" value={m.status||""} onChange={e=>setPlanMaterial(bi,mi,"status",e.target.value)}>
+              <option value="">{tt("Automatisch")}: {tt(auto.status)}</option>{MAT_STATUS.filter(Boolean).map(s=><option key={s} value={s}>{tt(s)}</option>)}</select></td>
+            <td><input className="inp cell" value={m.standort||""} placeholder={auto.standort||tt("Standort")} onChange={e=>setPlanMaterial(bi,mi,"standort",e.target.value)}/></td>
+            <td><button className="edp-del" title={tt("Position löschen")} onClick={()=>mut(w=>{w.blocks[bi].mat.splice(mi,1);})}>{tt("×")}</button></td>
+          </tr>);})}</tbody></table><datalist id={`material-stammdaten-${bi}`}>{mat.inventar.map(a=><option key={a.id} value={a.name}>{a.gruppe||matKategorieLabel(a.kategorie)}</option>)}</datalist></div>:<Empty>{tt("Kein Material erfasst.")}</Empty>}
+        <button className="btn-addp" style={{marginTop:10}} onClick={()=>mut(w=>{w.blocks[bi].mat.push({tag:0,artikelId:"",name:"",menge:"",status:"",standort:""});})}>{tt("+ Material")}</button>
         <MatTeamMsg week={week} bi={bi} title={title} data={data} msgs={msgs} setMsgs={setMsgs} toast={toast}/>
       </Sec>);})}
-    {!week.blocks.length&&<Empty>Diese Woche hat keine Baustellen.</Empty>}
-    <div className="hint">Änderungen werden sofort gespeichert und beim Excel-Export in die M-Zeilen geschrieben. Die Tages-Nachricht geht an alle MA, die an dem Tag auf der Baustelle eingeplant sind.</div>
-    </>:<Empty>Keine Woche vorhanden.</Empty>)}
+    {!planBloecke.length&&<Empty>{tt("Diese Woche hat keine Baustellen.")}</Empty>}
+    <div className="hint">{tt("Änderungen werden sofort gespeichert und beim Excel-Export in die M-Zeilen geschrieben. Die Tages-Nachricht geht an alle MA, die an dem Tag auf der Baustelle eingeplant sind.")}</div>
+    </>:<Empty>{tt("Keine Woche vorhanden.")}</Empty>)}
     {seg==="verlauf"&&<>
     <div className="plan-toolbar no-print">
       <div className="seg2">
@@ -2947,22 +3049,25 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
       {vPer!=="alle"&&<input className="inp" type="date" style={{maxWidth:160}} value={vAnker} onChange={e=>setVAnker(e.target.value)}/>}
       <input className="inp search" placeholder={tt("Material / Baustelle / Standort suchen …")} value={q} onChange={e=>setQ(e.target.value)}/>
       <select className="inp" style={{maxWidth:180}} value={stF} onChange={e=>setStF(e.target.value)}>
-        <option value="">{tt("alle Status")}</option>{MAT_STATUS.filter(Boolean).map(s=><option key={s}>{s}</option>)}</select>
-      <div className="conf-pill">{gefiltert.length} Einträge{vPer!=="alle"?` · ${matPeriodenLabel(matPeriodenKey(vAnkerIso,vPer),vPer)}`:""}</div>
+        <option value="">{tt("alle Status")}</option>{MAT_STATUS.filter(Boolean).map(s=><option key={s} value={s}>{tt(s)}</option>)}</select>
+      <div className="conf-pill">{gefiltert.length} {tt("Einträge")}{vPer!=="alle"?` · ${matPeriodenLabel(matPeriodenKey(vAnkerIso,vPer),vPer)}`:""}</div>
     </div>
     <Sec n="⟲" t={`MATERIAL-VERLAUF — ${vPer==="alle"?"ALLE WOCHEN":(matPeriodenLabel(matPeriodenKey(vAnkerIso,vPer),vPer)||"").toUpperCase()}`} sub="Was wurde wann, wo, in welchem Zustand bearbeitet — filterbar pro Tag, Woche, Monat und Jahr (neueste zuerst).">
       {gefiltert.length?<div className="table-scroll"><table className="tbl">
-        <thead><tr><th>{tt("Woche")}</th><th>{tt("Tag · Datum")}</th><th>{tt("Baustelle")}</th><th>{tt("Material")}</th><th className="r">{tt("Mg.")}</th><th>{tt("Status")}</th><th>{tt("Standort")}</th></tr></thead>
+        <thead><tr><th>{tt("Quelle")}</th><th>{tt("Zeitpunkt")}</th><th>{tt("Aktion")}</th><th>{tt("Baustelle")}</th><th>{tt("Material")}</th><th className="r">{tt("Mg.")}</th><th>{tt("Status")}</th><th>{tt("Standort")}</th><th>{tt("Dokumentation")}</th></tr></thead>
         <tbody>{gefiltert.slice(0,400).map((v,i)=>(<tr key={i}>
-          <td className="mono">{v.tag}</td>
-          <td>{tt(DAYS_S[v.dtag])}{v.date?" "+dateLabel(v.date):""}{statusWirkung(v.dayStatus).zaehlt===false&&v.dayStatus?<span className="wchip red" style={{marginLeft:6}}>{v.dayStatus}</span>:null}</td>
+          <td className="mono">{v.tag||tt(v.quelle||"Planung")}</td>
+          <td>{v.dtag!=null?tt(DAYS_S[v.dtag]):tt(v.quelle==="audit"?"Audit":"QR")}{v.date?" "+dateLabel(v.date):""}{v.ts&&v.dtag==null?<div className="fns">{new Date(v.ts).toLocaleTimeString(activeLocale(),{hour:"2-digit",minute:"2-digit"})}</div>:null}{statusWirkung(v.dayStatus).zaehlt===false&&v.dayStatus?<span className="wchip red" style={{marginLeft:6}}>{tt(v.dayStatus)}</span>:null}</td>
+          <td><b>{tt(v.aktion||"Planung")}</b>{v.wer?<div className="fns">{v.wer}</div>:null}</td>
           <td className="b">{v.baustelle}</td><td>{v.name}</td><td className="r">{v.menge||"–"}</td>
-          <td>{v.status||"–"}</td><td className="fns">{v.standort||"–"}</td></tr>))}
-        </tbody></table></div>:<Empty>Nichts gefunden.</Empty>}
-      {gefiltert.length>400&&<div className="hint">Nur die ersten 400 Treffer angezeigt — Suche verfeinern.</div>}
+          <td>{tt(v.status||"–")}</td><td className="fns">{v.standort||"–"}</td>
+          <td className="fns">{v.zustand?<b>{tt(v.zustand)}</b>:null}{v.notiz?` · ${v.notiz}`:""}{v.pruefer?<div>{tt("Prüfer")}: <b>{v.pruefer}</b></div>:null}{v.pruefNotiz?<div>{v.pruefNotiz}</div>:null}{v.dokumentation?<div>{tt(v.dokumentation)}</div>:null}{v.fotoId?<button className="linkbtn no-print" onClick={()=>openMaterialDokument(v)}>📎 {tt("Foto öffnen")}</button>:null}</td></tr>))}
+        </tbody></table></div>:<Empty>{tt("Nichts gefunden.")}</Empty>}
+      {gefiltert.length>400&&<div className="hint">{tt("Nur die ersten 400 Treffer angezeigt — Suche verfeinern.")}</div>}
     </Sec></>}
     {seg==="verfolgung"&&<MaterialVerfolgung mat={mat} weeks={data.weeks} mitarbeiter={data.stammdaten.mitarbeiter} wer={werName} toast={toast}
-      openId={matDeepId} onOpenConsumed={onMatDeepConsumed}/>}
+      openId={matDeepId} openEinheit={matDeepUnit} onOpenConsumed={onMatDeepConsumed} admin={drole==="master"}
+      onPlanMengeAendern={(v,menge)=>updateWeek(v.wi,w=>{const m=w.blocks?.[v.bi]?.mat?.[v.mi];if(m)m.menge=menge;})}/>}
     {seg==="bestand"&&<>
     {/* Correction 18.07 : VRAI inventaire du Lager — tous les articles avec
         quantité en stock (saisie/édition dans l'app) ; le disponible se
@@ -2976,7 +3081,7 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
     <Sec n="📦" t={`INVENTAR — LAGERBESTAND (${inventar.length})`}
       sub="Alle Artikel des Lagers mit Bestand. Verfügbar = Gesamtbestand − aktuell auf Baustellen/bei Mitarbeitern (aus dem Verlauf, in Echtzeit). Fällt „Verfügbar“ unter den Mindestbestand, schlägt der Nachbestell-Radar an.">
       <div className="kf-lt-akt no-print" style={{marginBottom:8}}>
-        {!invForm&&<button className="btn-addp" onClick={()=>setInvForm({name:"",kategorie:"sonstiges",einheit:"Stück",bestand:"",mindest:"",preis:"",standort:"",notiz:""})}>+ {tt("Artikel")}</button>}
+        {!invForm&&<button className="btn-addp" onClick={()=>setInvForm({name:"",kategorie:"sonstiges",gruppe:"Sonstiges",einheit:"Stück",bestand:"",mindest:"",preis:"",standort:"",notiz:""})}>+ {tt("Artikel")}</button>}
       </div>
       {invForm&&<div className="kf-item blau" style={{marginBottom:10}}>
         <div className="fp-form">
@@ -2985,6 +3090,8 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
           <label className="lbl">{tt("Kategorie")}
             <select className="inp" value={invForm.kategorie} onChange={e=>setInvForm({...invForm,kategorie:e.target.value})}>
               {MAT_KATEGORIEN.map(k=><option key={k} value={k}>{tt(matKategorieLabel(k))}</option>)}</select></label>
+          <label className="lbl">{tt("Gruppe")}
+            <input className="inp" value={invForm.gruppe||""} onChange={e=>setInvForm({...invForm,gruppe:e.target.value})} placeholder={tt("z. B. ATWS, FA, Signalisierung")}/></label>
           <label className="lbl">{tt("Einheit")}
             <input className="inp" value={invForm.einheit} onChange={e=>setInvForm({...invForm,einheit:e.target.value})} placeholder="Stück"/></label>
           <label className="lbl">{tt("Gesamtbestand")}
@@ -3001,10 +3108,11 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
           <button className="btn-ghost sm" onClick={()=>setInvForm(null)}>{tt("Abbrechen")}</button></div>
       </div>}
       {inventar.length?<div className="table-scroll"><table className="tbl">
-        <thead><tr><th>{tt("Artikel")}</th><th>{tt("Kategorie")}</th><th className="r">{tt("Gesamt")}</th><th className="r">{tt("Draußen")}</th><th className="r">{tt("Verfügbar")}</th><th className="r">{tt("Mindest")}</th><th className="r">{tt("Wert €")}</th><th>{tt("Standort")}</th><th className="no-print"/></tr></thead>
+        <thead><tr><th>{tt("Artikel")}</th><th>{tt("Kategorie")}</th><th>{tt("Gruppe")}</th><th className="r">{tt("Gesamt")}</th><th className="r">{tt("Draußen")}</th><th className="r">{tt("Verfügbar")}</th><th className="r">{tt("Mindest")}</th><th className="r">{tt("Wert €")}</th><th>{tt("Standort")}</th><th className="no-print"/></tr></thead>
         <tbody>{inventar.map(a=>(<tr key={a.id}>
           <td className="b">{a.name}{a.unterMindest&&<span className="wchip red" style={{marginLeft:6}}>{tt("nachbestellen")}</span>}</td>
           <td className="fns">{tt(matKategorieLabel(a.kategorie))}</td>
+          <td className="fns">{a.gruppe||"—"}</td>
           <td className="r mono">{a.bestand} {a.einheit}</td>
           <td className="r mono">{a.draussen||"–"}</td>
           <td className="r mono b" style={{color:a.unterMindest?C.red:(a.verfuegbar<0?C.amber:undefined)}}>{a.verfuegbar}</td>
@@ -3013,7 +3121,7 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
           <td className="fns">{a.standort||"–"}</td>
           <td className="no-print"><button className="linkbtn" onClick={()=>setInvForm({...a,bestand:a.bestand,mindest:a.mindest??"",preis:a.preis})}>✎</button> <button className="linkbtn" onClick={()=>invLoeschen(a.id)}>🗑</button></td>
         </tr>))}
-        </tbody></table></div>:<Empty>Noch kein Artikel im Lager-Inventar — „+ Artikel“ oder Demo laden.</Empty>}
+        </tbody></table></div>:<Empty>{tt("Noch kein Artikel im Lager-Inventar — „+ Artikel“ oder Demo laden.")}</Empty>}
     </Sec>
     <Sec n="🛒" t={`NACHBESTELL-RADAR (${invNach.length})`}
       sub="Artikel, deren verfügbarer Lagerbestand unter den Mindestbestand gefallen ist — nachbestellen oder vom Chantier zurückholen.">
@@ -3023,10 +3131,10 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
     </Sec>
     <Sec n="⚠" t={`RÜCKGABE-RADAR (${radar.length})${radarW?` — DRAUSSEN: ${euro(radarW)}`:""}`}
       sub="Material, dessen letzter Stand älter als 7 Tage ist und noch „auf Baustelle“ oder „bei Mitarbeiter“ steht — nie zurückgebucht.">
-      {radar.length?radar.map(v=>(<div key={v.name} className="warnrow" style={{borderLeftColor:C.red}}>
-        {v.name} · seit {v.tag} {v.status} ({v.baustelle}{v.standort?` · ${v.standort}`:""})</div>))
-        :<div className="okrow">{I.check}<span>Alles zurück oder aktuell im Einsatz.</span></div>}
-      {stornoMat.length>0&&<div className="hint" style={{marginTop:10}}>⚠ {stornoMat.length} Material-Position(en) liegen auf stornierten/ausgefallenen Tagen — prüfen, ob das Material abgeholt bzw. umgeplant werden muss.</div>}
+      {radar.length?radar.map(v=>(<div key={v.artikelId+"|"+v.baustelle} className="warnrow" style={{borderLeftColor:C.red}}>
+        {v.name} · {v.menge} {tt("draußen")} ({v.baustelle}{v.seit?` · ${tt("seit")} ${dateLabel(new Date(v.seit))}`:""})</div>))
+        :<div className="okrow">{I.check}<span>{tt("Alles zurück oder aktuell im Einsatz.")}</span></div>}
+      {stornoMat.length>0&&<div className="hint" style={{marginTop:10}}>⚠ {stornoMat.length} {tt("Material-Position(en) liegen auf stornierten/ausgefallenen Tagen — prüfen, ob das Material abgeholt bzw. umgeplant werden muss.")}</div>}
     </Sec></>}
   </div>);
 }
@@ -3062,16 +3170,16 @@ function ZuschlagConfig({sd,setStammdaten}){
             <label key={wd} className="chk" style={{display:"inline-flex",marginRight:4}}>
               <input type="checkbox" checked={(r.tage||[]).includes(wd)} onChange={()=>updTage(i,wd)}/>{d}</label>))
             :<span className="fns">—</span>}</td>
-          <td><button className="edp-del" onClick={()=>del(i)}>×</button></td></tr>))}
+          <td><button className="edp-del" onClick={()=>del(i)}>{tt("×")}</button></td></tr>))}
         </tbody></table></div>
-      <button className="btn-addp" style={{marginTop:8}} onClick={add}>+ Zuschlag-Regel</button>
+      <button className="btn-addp" style={{marginTop:8}} onClick={add}>{tt("+ Zuschlag-Regel")}</button>
     </Sec>
     <Sec n="🎌" t={`FEIERTAGE (${(Z.feiertage||[]).length})`} sub="Grundlage des Feiertagszuschlags — Datum ergänzen oder entfernen (Format JJJJ-MM-TT).">
       <div className="fin-form">
         <input className="inp" type="date" value={fTxt} onChange={e=>setFTxt(e.target.value)}/>
         <button className="btn-ghost sm" onClick={addF}>{tt("+ Feiertag")}</button></div>
       <div>{(Z.feiertage||[]).map(d=>(<span key={d} className="wchip" style={{background:"#F6EFDD",color:"#8F7434",margin:"0 6px 6px 0",display:"inline-flex",alignItems:"center",gap:6}}>
-        {d}<button className="edp-del" style={{fontSize:13}} onClick={()=>delF(d)}>×</button></span>))}</div>
+        {d}<button className="edp-del" style={{fontSize:13}} onClick={()=>delF(d)}>{tt("×")}</button></span>))}</div>
     </Sec>
   </div>);
 }
@@ -3079,7 +3187,7 @@ function ZuschlagConfig({sd,setStammdaten}){
 function printEinsatzplan(week){
   if(!week||!(week.blocks||[]).length){alert("Keine Baustellen in dieser Woche.");return;}
   const mon=revDate(week.monday);const kw=mon?isoWeek(mon):"";
-  const dstr=mon?mon.toLocaleDateString("de-DE")+" – "+new Date(mon.getTime()+6*86400000).toLocaleDateString("de-DE"):week.tag;
+  const dstr=mon?mon.toLocaleDateString(activeLocale())+" – "+new Date(mon.getTime()+6*86400000).toLocaleDateString(activeLocale()):week.tag;
   const cards=(week.blocks||[]).map(b=>{
     const title=(b.titles||[]).find(Boolean)||"—";
     const act=[];for(let d=0;d<7;d++){const D=b.days[d];if(D.uhrzeit||D.kunde||D.anr)act.push(d);}
@@ -3093,7 +3201,7 @@ function printEinsatzplan(week){
     }).join("");
     return "<div class=k><div class=kh><span class=kn>"+title+"</span>"+span+"</div>"+days+"</div>";
   }).join("");
-  const now=new Date().toLocaleDateString("de-DE");
+  const now=new Date().toLocaleDateString(activeLocale());
   const html="<!doctype html><html lang=de><head><meta charset=utf-8><title>Einsatzplan KW "+kw+"</title><style>"
     +"*{box-sizing:border-box;margin:0;padding:0}body{font-family:Inter,-apple-system,Segoe UI,Roboto,sans-serif;color:#12253D;padding:30px 34px;font-size:12px}"
     +".head{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(120deg,#0C1826,#13233A);color:#fff;padding:18px 24px;border-radius:12px;margin-bottom:18px}"
@@ -3119,8 +3227,8 @@ function printEinsatzplan(week){
 function printLohnabrechnung(data,sd,name,mk,ist){
   const all=allEinsaetze(data).map(e=>({...e,date:dayDate(e.monday,e.tag)})).filter(e=>e.date&&e.wirk.zaehlt&&e.name===name&&monthKey(e.date)===mk).sort((a,b)=>a.date-b.date);
   if(!all.length){alert("Keine Einsätze für "+name+" in "+monthLabel(mk)+".");return;}
-  const eF=(n)=>(n||0).toLocaleString("de-DE",{minimumFractionDigits:2,maximumFractionDigits:2})+" €";
-  const hF=(min)=>((min||0)/60).toLocaleString("de-DE",{minimumFractionDigits:2,maximumFractionDigits:2});
+  const eF=(n)=>(n||0).toLocaleString(activeLocale(),{minimumFractionDigits:2,maximumFractionDigits:2})+" €";
+  const hF=(min)=>((min||0)/60).toLocaleString(activeLocale(),{minimumFractionDigits:2,maximumFractionDigits:2});
   let grund=0,zusum=0,brutto=0,neth=0;const zuAgg={};
   const trs=all.map(e=>{const L=lohnVoll(sd,e,e.date,ist&&ist[e.id]);
     grund+=L.grund;zusum+=L.zu.sum;brutto+=L.total;neth+=e.net;
@@ -3129,7 +3237,7 @@ function printLohnabrechnung(data,sd,name,mk,ist){
     return "<tr><td>"+dateLabel(e.date)+" · <b>"+(e.baustelle||"—")+"</b></td><td>"+(e.funktion||"—")+"</td><td class=r>"+(e.uhrzeit||"—")+"</td><td class=r>"+hF(e.net)+"</td><td class=r>"+(L.rate?eF(L.rate):"—")+"</td><td class=r>"+eF(L.grund)+"</td><td class=r>"+zt+"</td><td class=r b>"+eF(L.total)+"</td></tr>";
   }).join("");
   const zuBreak=Object.entries(zuAgg).map(([n,v])=>"<div class=srow><span>"+n+"</span><span>"+eF(v)+"</span></div>").join("");
-  const now=new Date().toLocaleDateString("de-DE");
+  const now=new Date().toLocaleDateString(activeLocale());
   const html="<!doctype html><html lang=de><head><meta charset=utf-8><title>Lohnabrechnung "+name+" "+mk+"</title><style>"
     +"*{box-sizing:border-box;margin:0;padding:0}body{font-family:Inter,-apple-system,Segoe UI,Roboto,sans-serif;color:#12253D;padding:32px 36px;font-size:12px}"
     +".head{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(120deg,#0C1826,#13233A);color:#fff;padding:20px 26px;border-radius:12px}"
@@ -3209,13 +3317,13 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
         <button className={seg==="regeln"?"on":""} onClick={()=>setSeg("regeln")}>{tt("Zuschläge & Feiertage")}</button></div>
       {seg!=="regeln"&&mp}
       {seg==="alle"&&<label className="chk" style={{whiteSpace:"nowrap"}}>
-        <input type="checkbox" checked={nurOk} onChange={e=>setNurOk(e.target.checked)}/>nur Erfolgreich / Ausfall bezahlt</label>}
-      {seg==="alle"&&<button className="btn-ghost sm" onClick={csv}>CSV exportieren</button>}
+        <input type="checkbox" checked={nurOk} onChange={e=>setNurOk(e.target.checked)}/>{tt("nur Erfolgreich / Ausfall bezahlt")}</label>}
+      {seg==="alle"&&<button className="btn-ghost sm" onClick={csv}>{tt("CSV exportieren")}</button>}
       {seg==="alle"&&<button className="btn-ghost sm" onClick={datev} title={tt("Eine Zeile je Mitarbeiter und Lohnart — für das Lohnbüro/DATEV")}>DATEV-Export</button>}
-      {seg==="alle"&&<button className="btn-ghost sm" onClick={()=>window.print()}>{I.print}<span>Drucken</span></button>}
+      {seg==="alle"&&<button className="btn-ghost sm" onClick={()=>window.print()}>{I.print}<span>{tt("Drucken")}</span></button>}
     </div>
     {seg==="alle"&&<>
-    <div className="print-title">Lohn-Monat · {monthLabel(mk)} · Josan-Bahnbetrieb</div>
+    <div className="print-title">{tt("Lohn-Monat ·")} {monthLabel(mk)} {tt("· Josan-Bahnbetrieb")}</div>
     <Sec n="€" t={`LOHN-GRUNDLAGE ${monthLabel(mk).toUpperCase()} — ALLE MITARBEITER`}
       sub="Kalendermonat · Grundlohn = Netto-Stunden × Stundenlohn je Funktion · Zuschläge nach den Regeln (Tab oben). Storniert & Ausfall (unbezahlt/offen) zählen nicht · Ausfall (bezahlt) = Grundlohn ohne Zuschläge. Zeile anklicken = alle Einsätze.">
       <div className="table-scroll"><table className="tbl">
@@ -3224,25 +3332,25 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
           const id=maByName(sd,n)?.id||n;
           return(<React.Fragment key={n}>
           <tr className="lm-row" onClick={()=>setOpen({...open,[n]:!open[n]})}>
-            <td className="b">{n}{v.noRate>0&&<span className="wchip amber" style={{marginLeft:8}}>{v.noRate}× ohne Satz</span>}</td>
+            <td className="b">{n}{v.noRate>0&&<span className="wchip amber" style={{marginLeft:8}}>{v.noRate}{tt("× ohne Satz")}</span>}</td>
             <td className="r">{v.count}</td><td className="r pet">{fmtH(v.net)}</td>
             <td className="r">{euro(v.grund)}</td><td className="r">{v.zu?euro(v.zu):"–"}</td>
             <td className="r b">{euro(v.brutto)}</td>
             <td onClick={e=>e.stopPropagation()}><label className="chk"><input type="checkbox" checked={!!abM[id]} onChange={()=>toggleAb(n)}/>{abM[id]?"✓":""}</label></td>
             <td className="r">{open[n]?"▴":"▾"}</td></tr>
           {open[n]&&v.rows.sort((a,b)=>a.date-b.date).map((r,i)=>(<tr key={i} className="lm-det">
-            <td className="fns" style={{paddingLeft:22}}>{tt(DAYS_S[r.tag])} {dateLabel(r.date)} · {r.baustelle}{r.wirk.label?` · ${r.wirk.label}`:""}</td>
+            <td className="fns" style={{paddingLeft:22}}>{tt(DAYS_S[r.tag])} {dateLabel(r.date)} · {r.baustelle}{r.wirk.label?` · ${tt(r.wirk.label)}`:""}</td>
             <td className="r fns">{r.funktion||"—"}</td>
             <td className="r fns">{r.uhrzeit||"—"} · {fmtH(r.net)}</td>
-            <td className="r fns">{r.L.rate?euro(r.L.grund):"kein Satz"}</td>
+            <td className="r fns">{r.L.rate?euro(r.L.grund):tt("kein Satz")}</td>
             <td className="r fns">{r.L.zu.list.map(z=>`${z.name.split(" ")[0]} ${euro(z.eur)}`).join(" · ")||"–"}</td>
             <td className="r fns">{euro(r.L.total)}</td><td/><td/></tr>))}
         </React.Fragment>);})}
-        <tr className="totrow2"><td className="b">Summe</td><td className="r b">{tot.count}</td>
+        <tr className="totrow2"><td className="b">{tt("Summe")}</td><td className="r b">{tot.count}</td>
           <td className="r b">{fmtH(tot.net)}</td><td className="r b">{euro(tot.grund)}</td>
           <td className="r b">{tot.zu?euro(tot.zu):"–"}</td><td className="r pet">{euro(tot.brutto)}</td><td/><td/></tr>
         </tbody></table></div>
-      {!list.length&&<Empty>Keine Einsätze in diesem Monat.</Empty>}
+      {!list.length&&<Empty>{tt("Keine Einsätze in diesem Monat.")}</Empty>}
     </Sec>
     <Sec n="LO" t={`LOHN-FREIGABE (LO) — OFFEN IM ${monthLabel(mk).toUpperCase()}`}
       sub="Baustellen-Tage ohne LO-Haken: hier prüfen und direkt freigeben — Kernaufgabe der Lohnbuchhaltung.">
@@ -3254,9 +3362,9 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
             <span className="b w150">{r.b.name}</span><span className="grow fns">{r.b.kunde}</span>
             <span className="fns">{r.w.tag}</span>
             <button className="linkbtn" onClick={()=>updateWeek(r.wi,w=>{w.blocks[r.b.block].days[r.b.tag].lo="X";})}>{tt("LO setzen ✓")}</button></div>))
-          :<div className="okrow">{I.check}<span>Alle Tage des Monats sind LO-freigegeben.</span></div>;})()}
+          :<div className="okrow">{I.check}<span>{tt("Alle Tage des Monats sind LO-freigegeben.")}</span></div>;})()}
     </Sec>
-    <div className="hint">Häkchen „abgerechnet“ = Monats-Abschluss je Mitarbeiter (gespeichert). Fehlende Stundenlöhne unter „Stundenlöhne“ ergänzen.</div></>}
+    <div className="hint">{tt("Häkchen „abgerechnet“ = Monats-Abschluss je Mitarbeiter (gespeichert). Fehlende Stundenlöhne unter „Stundenlöhne“ ergänzen.")}</div></>}
     {seg==="verlauf"&&<>
     <div className="plan-toolbar no-print">
       <select className="inp" style={{maxWidth:260}} value={selMa} onChange={e=>setSelMa(e.target.value)}>
@@ -3269,7 +3377,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
         <tbody>{Object.entries(maWochen).map(([t,o])=>(<tr key={t}><td className="b">{t}</td>
           <td className="r">{o.n}</td><td className="r pet">{fmtH(o.net)}</td>
           <td className="r">{o.zu?euro(o.zu):"–"}</td><td className="r b">{euro(o.brutto)}</td></tr>))}
-        </tbody></table></div>:<Empty>Keine Einsätze.</Empty>}
+        </tbody></table></div>:<Empty>{tt("Keine Einsätze.")}</Empty>}
     </Sec>
     <Sec n="M" t={`${monthLabel(mk).toUpperCase()} IM DETAIL — JEDER EINSATZ MIT ZUSCHLÄGEN`}
       sub={`Aktive Regeln: ${zuNames.join(" · ")||"keine"} — einstellbar im Tab „Zuschläge & Feiertage“.`}>
@@ -3283,11 +3391,11 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
             <td className="r">{L.rate?euro(L.rate):"—"}</td><td className="r">{euro(L.grund)}</td>
             {zuNames.map(z=><td key={z} className="r fns">{zMap[z]?`${zMap[z].h.toFixed(1)}h · ${euro(zMap[z].eur)}`:"–"}</td>)}
             <td className="r b">{euro(L.total)}</td></tr>);})}
-        <tr className="totrow2"><td className="b" colSpan="4">Summe {monthLabel(mk)}</td>
+        <tr className="totrow2"><td className="b" colSpan="4">{tt("Summe")} {monthLabel(mk)}</td>
           <td className="r b">{euro(maMonat.reduce((s,e)=>s+lohnVoll(sd,e,e.date,ist&&ist[e.id]).grund,0))}</td>
           {zuNames.map(z=><td key={z} className="r b">{(()=>{const s=maMonat.reduce((t,e)=>{const zz=lohnVoll(sd,e,e.date,ist&&ist[e.id]).zu.list.find(x=>x.name===z);return t+(zz?zz.eur:0);},0);return s?euro(s):"–";})()}</td>)}
           <td className="r pet">{euro(maMonat.reduce((s,e)=>s+lohnVoll(sd,e,e.date,ist&&ist[e.id]).total,0))}</td></tr>
-        </tbody></table></div>:<Empty>In diesem Monat keine Einsätze für {selMa}.</Empty>}
+        </tbody></table></div>:<Empty>{tt("In diesem Monat keine Einsätze für")} {selMa}.</Empty>}
     </Sec></>}
     {seg==="regeln"&&<ZuschlagConfig sd={sd} setStammdaten={setStammdaten}/>}
   </div>);
@@ -3331,7 +3439,7 @@ function StackBars({items,h=130}){
       <span className="sb-l">{it.label}</span></div>);})}
    </div>
    <div className="chart-legend">{names.map((p,i)=><span key={i} className="cl-item"><i style={{background:p.color}}/>{p.name}</span>)}
-     <span className="cl-x">Balkenhöhe = € der Woche</span></div>
+     <span className="cl-x">{tt("Balkenhöhe = € der Woche")}</span></div>
   </div>);}
 function BstManuell({r,anrArr,F,setFin,toast,propagateNr,stornoNr}){
   const[openM,setOpenM]=useState(false);
@@ -3344,15 +3452,15 @@ function BstManuell({r,anrArr,F,setFin,toast,propagateNr,stornoNr}){
     setOpenM(false);setM({...m,nr:"",betrag:""});
     toast(`${euro(+m.betrag)} für ${r.title} (${m.von} – ${m.bis}) erfasst${n>0?` — Nr. auf ${n} Kasten übertragen`:""}`);};
   return(<div className="bst-r">
-    <span className="fns b">2 · Manuell:</span>
-    {!openM?<button className="linkbtn" onClick={()=>setOpenM(true)}>Betrag für Einsatzzeitraum eintragen …</button>
+    <span className="fns b">{tt("2 · Manuell:")}</span>
+    {!openM?<button className="linkbtn" onClick={()=>setOpenM(true)}>{tt("Betrag für Einsatzzeitraum eintragen …")}</button>
     :<span className="ist-form" style={{flexWrap:"wrap"}}>
       <input className="inp cell" style={{width:110}} placeholder={tt("Rechnungs-Nr.")} value={m.nr} onChange={e=>setM({...m,nr:e.target.value})}/>
       <input className="inp cell" style={{width:110}} type="number" placeholder={tt("Betrag € netto")} value={m.betrag} onChange={e=>setM({...m,betrag:e.target.value})}/>
       <input className="inp cell" type="date" value={m.von} onChange={e=>setM({...m,von:e.target.value})} title={tt("Zeitraum von")}/>
       <input className="inp cell" type="date" value={m.bis} onChange={e=>setM({...m,bis:e.target.value})} title={tt("Zeitraum bis")}/>
-      <label className="chk"><input type="checkbox" checked={m.bezahlt} onChange={e=>setM({...m,bezahlt:e.target.checked})}/>bezahlt</label>
-      <button className="linkbtn" onClick={add}>speichern ✓</button>
+      <label className="chk"><input type="checkbox" checked={m.bezahlt} onChange={e=>setM({...m,bezahlt:e.target.checked})}/>{tt("bezahlt")}</label>
+      <button className="linkbtn" onClick={add}>{tt("speichern ✓")}</button>
       <button className="linkbtn" style={{color:C.slate}} onClick={()=>setOpenM(false)}>{tt("abbrechen")}</button></span>}
   </div>);}
 function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist,toast,updateWeek}){
@@ -3508,7 +3616,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
     if(best)t+=`STÄRKSTE BAUSTELLE: ${best[0]} (${euro(best[1].gewinn)}).\n`;
     if(flopB&&flopB[1].gewinn<0)t+=`VERLUSTBAUSTELLE: ${flopB[0]} (${euro(flopB[1].gewinn)}) — prüfen.\n`;
     if(radar.length)t+=`\nHINWEISE\n${radar.map(r=>"• "+r.t).join("\n")}\n`;
-    t+=`\nStand: ${new Date().toLocaleDateString("de-DE")} · Quelle: Einsatzplanung + Rechnungsausgang${rechnreg&&rechnreg.stand?` (Register vom ${new Date(rechnreg.stand).toLocaleDateString("de-DE")})`:""}`;
+    t+=`\nStand: ${new Date().toLocaleDateString(activeLocale())} · Quelle: Einsatzplanung + Rechnungsausgang${rechnreg&&rechnreg.stand?` (Register vom ${new Date(rechnreg.stand).toLocaleDateString(activeLocale())})`:""}`;
     return t;},[proMonat,selM,sum,gewinn,byBst,G,radar,vorjahr,orphan]);
   const copyB=async()=>{try{await navigator.clipboard.writeText(bericht);}catch{
     const ta=document.createElement("textarea");ta.value=bericht;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();}
@@ -3527,14 +3635,14 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
       <div className="seg2">{TABS.map(([k,l])=><button key={k} className={tab===k?"on":""} onClick={()=>setTab(k)}>{tt(l)}</button>)}</div>
       <div className="seg2">
         <button className={mode==="woche"?"on":""} onClick={()=>setMode("woche")}>{tt("Woche")}</button>
-        <button className={mode==="monat"?"on":""} onClick={()=>setMode("monat")}>Monat</button></div>
+        <button className={mode==="monat"?"on":""} onClick={()=>setMode("monat")}>{tt("Monat")}</button></div>
       {mode==="monat"
         ?<select className="inp" style={{maxWidth:190}} value={selM} onChange={e=>setSelM(e.target.value)}>
            {months.map(m=><option key={m} value={m}>{monthLabel(m)}</option>)}</select>
         :<select className="inp" style={{maxWidth:225}} value={selW} onChange={e=>setSelW(e.target.value)}>
            {weekTags.map(t=><option key={t} value={t}>{t}</option>)}</select>}
     </div>
-    {(rechnreg&&rechnreg.stand)?null:<div className="hint" style={{marginBottom:12}}>Noch kein Rechnungsausgang geladen — Tab „Daten“ → Register hochladen. Bis dahin zählen nur manuell erfasste, bezahlte Rechnungen.</div>}
+    {(rechnreg&&rechnreg.stand)?null:<div className="hint" style={{marginBottom:12}}>{tt("Noch kein Rechnungsausgang geladen — Tab „Daten“ → Register hochladen. Bis dahin zählen nur manuell erfasste, bezahlte Rechnungen.")}</div>}
     {tab==="baustellen"&&(()=>{
       const regRows=((rechnreg&&rechnreg.rows)||[]).filter(r=>!isRegStorno(r.status));
       const regByNr={};regRows.forEach(r=>{regByNr[r.nr]=r;});
@@ -3564,8 +3672,8 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
           <Kpi l="Erlös der Periode" v={euro(sum.ein)} c={C.green}/>
         </div>
         {fuelMissing.length>0&&<div className="hint" style={{display:"flex",alignItems:"center",gap:10,margin:"0 0 12px"}}>
-          <span style={{flex:1}}>⛽ Kraftstoff für {fuelMissing.length} Woche(n) im Zeitraum noch nicht berechnet — bis dahin bleibt die Kraftstoff-Spalte leer und die Marge zu hoch.</span>
-          <button className="btn-ghost sm" disabled={busyFuel} onClick={computeFuel} style={{flex:"0 0 auto"}}>{busyFuel?"berechne …":"Jetzt berechnen"}</button></div>}
+          <span style={{flex:1}}>{tt("⛽ Kraftstoff für")} {fuelMissing.length} {tt("Woche(n) im Zeitraum noch nicht berechnet — bis dahin bleibt die Kraftstoff-Spalte leer und die Marge zu hoch.")}</span>
+          <button className="btn-ghost sm" disabled={busyFuel} onClick={computeFuel} style={{flex:"0 0 auto"}}>{busyFuel?tt("berechne …"):tt("Jetzt berechnen")}</button></div>}
         {rowsB.map(r=>{const kastenNr=clean((data.weeks[r.wi].blocks[r.bi]||{}).rechnr||"");
           const reg=kastenNr?regByNr[kastenNr]:null;
           const anrArr=[...r.anrs];
@@ -3584,13 +3692,13 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
           return(<div key={r.wi+"_"+r.bi} className="bst-card">
             <div className="bst-h">
               <span className="b" style={{fontSize:14}}>{r.title}</span>
-              <span className="fns">{r.wtag} · {dateLabel(r.von)}–{dateLabel(r.bis)} · {[...r.kunden].join(", ")||"—"} · {anrArr.join(", ")||"ohne A-Nr."} · {(r.net/60).toFixed(1)} h</span>
+              <span className="fns">{r.wtag} · {dateLabel(r.von)}–{dateLabel(r.bis)} · {[...r.kunden].join(", ")||"—"} · {anrArr.join(", ")||tt("ohne A-Nr.")} · {(r.net/60).toFixed(1)} h</span>
               <span className="grow"/>
               <span className={"wchip"} style={r.ein>0?{background:"#E9F3EA",color:C.green}:{background:C.amberSoft,color:C.amber}}>
-                {r.ein>0?`⬇ ${euro(r.ein)}`:"noch ohne Erlös"}</span>
+                {r.ein>0?`⬇ ${euro(r.ein)}`:tt("noch ohne Erlös")}</span>
               <span className="wchip" style={{background:"#EEF1F5",color:C.ink2}}>⬆ {euro(ausT)}</span>
               <span className="wchip" style={gwB>=0?{background:"#E9F3EA",color:C.green}:{background:C.redSoft,color:C.red}}>
-                {gwB>=0?"Gewinn":"Verlust"} {euro(gwB)}</span>
+                {gwB>=0?tt("Gewinn"):tt("Verlust")} {euro(gwB)}</span>
             </div>
             {(kastenStorno||manuStorno.length>0)&&<div className="bst-storno">
               ⚠ {kastenStorno
@@ -3599,20 +3707,20 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
             <div className="table-scroll" style={{margin:"4px 0 2px"}}><table className="tbl bst-days">
               <thead><tr><th>{tt("Tag")}</th><th className="r">⬇ {tt("Einnahmen")}</th><th className="r">{tt("Lohn")}</th><th className="r">{tt("Kraftstoff")}</th><th className="r">{tt("Ausg./Pausch.")}</th><th className="r">+/−</th></tr></thead>
               <tbody>{Object.entries(tage).sort((x,y)=>x[0].localeCompare(y[0])).map(([k,T])=>{const dd=revDate(k);const g=T.ein-T.lohn-T.fuel-T.aus;
-                return(<tr key={k}><td className="b">{dd?dd.toLocaleDateString("de-DE",{weekday:"short",day:"2-digit",month:"2-digit"}):k}</td>
+                return(<tr key={k}><td className="b">{dd?dd.toLocaleDateString(activeLocale(),{weekday:"short",day:"2-digit",month:"2-digit"}):k}</td>
                   <td className="r">{T.ein?euro(T.ein):"–"}</td><td className="r">{euro(T.lohn)}</td>
                   <td className="r">{T.fuel?euro(T.fuel):"–"}</td><td className="r">{T.aus?euro(T.aus):"–"}</td>
                   <td className="r"><Neg v={g}/></td></tr>);})}
               </tbody></table></div>
             <div className="bst-r">
-              <span className="fns b">1 · Automatisch:</span>
-              <span className="fns">Rechnungs-Nr. (Kasten)</span>
+              <span className="fns b">{tt("1 · Automatisch:")}</span>
+              <span className="fns">{tt("Rechnungs-Nr. (Kasten)")}</span>
               <input className="inp cell" style={{width:130}} defaultValue={kastenNr} placeholder={tt("z. B. 26001")}
                 onBlur={e=>{const v=clean(e.target.value);if(v!==kastenNr){setKasten(r,v);toast(v?`Rechnungs-Nr. ${v} am Kasten gespeichert`:"Rechnungs-Nr. entfernt");}}}/>
-              {kastenStorno?<span className="wchip red">⚠ Nr. {kastenNr} STORNIERT ({kastenStorno.status}) — bitte ändern</span>
+              {kastenStorno?<span className="wchip red">{tt("⚠ Nr.")} {kastenNr} {tt("STORNIERT (")}{kastenStorno.status}{tt(") — bitte ändern")}</span>
                 :reg?<span className="wchip" style={{background:"#E9F3EA",color:C.green}}>
-                  ✓ im Register: {euro(reg.eingNetto)} eingegangen{reg.offen>0.005?` · ${euro(reg.offen)} offen`:""} · {reg.status||"—"}</span>
-                :kastenNr?<span className="wchip red">Nr. {kastenNr} nicht im Register</span>:null}
+                  {tt("✓ im Register:")} {euro(reg.eingNetto)} {tt("eingegangen")}{reg.offen>0.005?` · ${euro(reg.offen)} offen`:""} · {reg.status||"—"}</span>
+                :kastenNr?<span className="wchip red">{tt("Nr.")} {kastenNr} {tt("nicht im Register")}</span>:null}
               {kastenNr&&<span className="fns lz-edit" style={{display:"inline-flex",alignItems:"center",gap:6,flexWrap:"wrap"}}>
                 📅 {tt("Leistungszeitraum")}:
                 <input className="inp cell" type="date" style={{width:150}}
@@ -3628,16 +3736,16 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
                 onClick={()=>{setKasten(r,v0.nr);
                   const n=propagateNr(v0.nr,v0.anr,v0.von,v0.bis,r.title);
                   toast(`Rechnung ${v0.nr} zugeordnet${n>0?` — auf ${n+1} Kasten übertragen`:""}`);}}>
-                Vorschlag: Nr. {v0.nr} ({euro(v0.eingNetto)}) übernehmen</button>))}
+                {tt("Vorschlag: Nr.")} {v0.nr} ({euro(v0.eingNetto)}{tt(") übernehmen")}</button>))}
             </div>
             <BstManuell r={r} anrArr={anrArr} F={F} setFin={setFin} toast={toast} propagateNr={propagateNr} stornoNr={stornoNr}/>
-            {manuelle.length>0&&<div className="bst-r"><span className="fns">Manuell erfasst:</span>
+            {manuelle.length>0&&<div className="bst-r"><span className="fns">{tt("Manuell erfasst:")}</span>
               {manuelle.map(m=><span key={m.id} className="wchip" style={stornoNr(m.nr)?{background:C.redSoft,color:C.red}:m.bezahlt?{background:"#E9F3EA",color:C.green}:{background:C.amberSoft,color:C.amber}}>
-                Nr. {m.nr||"—"} · {euro(m.betrag)} · {stornoNr(m.nr)?"⚠ STORNIERT — ändern":(m.bezahlt?"bezahlt":"offen")}
-                <button className="linkbtn" style={{marginLeft:6,fontSize:10}} onClick={()=>setFin({...F,rechnungen:F.rechnungen.map(x=>x.id===m.id?{...x,bezahlt:!x.bezahlt}:x)})}>{m.bezahlt?"→ offen":"→ bezahlt"}</button>
-                <button className="edp-del" style={{fontSize:12}} onClick={()=>setFin({...F,rechnungen:F.rechnungen.filter(x=>x.id!==m.id)})}>×</button></span>)}</div>}
+                {tt("Nr.")} {m.nr||"—"} · {euro(m.betrag)} · {stornoNr(m.nr)?tt("⚠ STORNIERT — ändern"):(m.bezahlt?tt("bezahlt"):tt("offen"))}
+                <button className="linkbtn" style={{marginLeft:6,fontSize:10}} onClick={()=>setFin({...F,rechnungen:F.rechnungen.map(x=>x.id===m.id?{...x,bezahlt:!x.bezahlt}:x)})}>{m.bezahlt?tt("→ offen"):tt("→ bezahlt")}</button>
+                <button className="edp-del" style={{fontSize:12}} onClick={()=>setFin({...F,rechnungen:F.rechnungen.filter(x=>x.id!==m.id)})}>{tt("×")}</button></span>)}</div>}
           </div>);})}
-        {!rowsB.length&&<Empty>Keine Baustellen in dieser Periode.</Empty>}
+        {!rowsB.length&&<Empty>{tt("Keine Baustellen in dieser Periode.")}</Empty>}
       </Sec>
       </>);})()}
     {tab==="blick"&&<>
@@ -3659,18 +3767,18 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
     <Sec n="⬛" t="KOSTEN-STRUKTUR JE WOCHE">
       <StackBars items={proWoche.map(w=>({label:w.tag.slice(0,5),parts:[
         {name:"Lohn",v:w.lohn,color:C.ink2},{name:"Kraftstoff",v:w.fuel,color:C.amber}]}))}/>
-      <div className="hint">Ausgaben/Pauschalen sind zeitraumbezogen und erscheinen in den Perioden-Summen (oben) — nicht in der Wochenstruktur.</div></Sec>
+      <div className="hint">{tt("Ausgaben/Pauschalen sind zeitraumbezogen und erscheinen in den Perioden-Summen (oben) — nicht in der Wochenstruktur.")}</div></Sec>
     <Sec n="T" t={`PRO TAG · ${label.toUpperCase()}`}>
       <div className="table-scroll"><table className="tbl">
         <thead><tr><th>{tt("Tag")}</th><th className="r">h</th><th className="r">{tt("Einnahmen")}</th><th className="r">{tt("Lohn")}</th><th className="r">{tt("Kraftstoff")}</th><th className="r">{tt("Ausg./Pausch.")}</th><th className="r">{tt("Gewinn")}</th></tr></thead>
         <tbody>{Object.entries(byTag).sort((a,b)=>a[0].localeCompare(b[0])).map(([d,o])=>{const dd=revDate(d);
-          return(<tr key={d}><td className="b">{dd?dd.toLocaleDateString("de-DE",{weekday:"short",day:"2-digit",month:"2-digit"}):d}</td>
+          return(<tr key={d}><td className="b">{dd?dd.toLocaleDateString(activeLocale(),{weekday:"short",day:"2-digit",month:"2-digit"}):d}</td>
             <td className="r">{o.h.toFixed(1)}</td><td className="r">{euro(o.ein)}</td><td className="r">{euro(o.lohn)}</td>
             <td className="r">{o.fuel?euro(o.fuel):"–"}</td><td className="r">{o.aus?euro(o.aus):"–"}</td>
             <td className="r"><Neg v={o.gewinn}/></td></tr>);})}
-        {orphan>0&&<tr><td colSpan="5" className="fns">nicht zuordenbare Ausgaben</td><td className="r">{euro(orphan)}</td><td className="r"><Neg v={-orphan}/></td></tr>}
+        {orphan>0&&<tr><td colSpan="5" className="fns">{tt("nicht zuordenbare Ausgaben")}</td><td className="r">{euro(orphan)}</td><td className="r"><Neg v={-orphan}/></td></tr>}
         </tbody></table></div>
-      {!pe.length&&<Empty>Keine Einsätze im Zeitraum.</Empty>}</Sec>
+      {!pe.length&&<Empty>{tt("Keine Einsätze im Zeitraum.")}</Empty>}</Sec>
     </>}
     {tab==="zeit"&&<>
     <Sec n="M" t="MONAT FÜR MONAT" sub={vorjahr?`Vorjahresvergleich aus dem Register (Blatt 2025).`:"Vorjahresdaten erscheinen automatisch, wenn das Register 2025-Rechnungen enthält."}>
@@ -3682,7 +3790,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
             <td className="r">{euro(o.lohn)}</td><td className="r">{o.fuel?euro(o.fuel):"–"}</td>
             <td className="r"><Neg v={o.ein-o.lohn-o.fuel}/></td></tr>))}
         </tbody></table></div>
-      {vorjahr&&<div className="hint">Vorjahresmonat ({monthLabel(selM).split(" ")[0]} {+selM.slice(0,4)-1}): {euro(vorjahr.ein)} eingegangen · {vorjahr.n} Rechnungen → {sum.ein>=vorjahr.ein?"▲":"▼"} {euro(Math.abs(sum.ein-vorjahr.ein))}.</div>}
+      {vorjahr&&<div className="hint">{tt("Vorjahresmonat (")}{monthLabel(selM).split(" ")[0]} {+selM.slice(0,4)-1}): {euro(vorjahr.ein)} {tt("eingegangen ·")} {vorjahr.n} {tt("Rechnungen →")} {sum.ein>=vorjahr.ein?"▲":"▼"} {euro(Math.abs(sum.ein-vorjahr.ein))}.</div>}
     </Sec>
     <Sec n="h" t="NETTO-STUNDEN JE WOCHE" sub="Geleistete Netto-Stunden (ohne Pausen) je geladener Woche — erkennbar, ob Auslastung wächst oder fällt."><LineChart labels={proWoche.map(w=>w.tag)} fmt={(v)=>v.toFixed(1)+" h"}
       series={[{name:"Stunden",color:C.prim,values:proWoche.map(w=>w.h)}]}/></Sec>
@@ -3703,8 +3811,8 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
         const storno=G.all.filter(e=>e.date&&(e.status==="Storniert"||e.status==="Ausfallschicht unbezahlt")&&(mode==="monat"?monthKey(e.date)===selM:data.weeks[e.wi]?.tag===selW));
         const bezEur=bez.reduce((s,e)=>s+(G.lohnBy[e.id]||0),0);
         return(<div>
-          <div className="drow"><span className="grow b">Bezahlte Ausfälle</span><span>{bez.length} Einsätze</span><span className="b">{euro(bezEur)}</span></div>
-          <div className="drow"><span className="grow b">Storniert / unbezahlt (entgangene Arbeit)</span><span>{storno.length} Einsätze</span><span className="fns">{fmtH(storno.reduce((s,e)=>s+e.net,0))} h</span></div>
+          <div className="drow"><span className="grow b">{tt("Bezahlte Ausfälle")}</span><span>{bez.length} {tt("Einsätze")}</span><span className="b">{euro(bezEur)}</span></div>
+          <div className="drow"><span className="grow b">{tt("Storniert / unbezahlt (entgangene Arbeit)")}</span><span>{storno.length} {tt("Einsätze")}</span><span className="fns">{fmtH(storno.reduce((s,e)=>s+e.net,0))} h</span></div>
         </div>);})()}</Sec>
     </>}
     {tab==="bericht"&&<>
@@ -3712,16 +3820,16 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
       <pre className="wa-msg" style={{whiteSpace:"pre-wrap"}}>{bericht}</pre>
       <div className="rowbtns" style={{marginTop:10}}>
         <button className="btn-dark" onClick={copyB}>{tt("Kopieren")}</button>
-        <button className="btn-ghost" onClick={()=>window.print()}>{I.print}<span>Drucken</span></button>
-        <a className="btn-wa" href={waLink(normTel(sd.chefTel||""),bericht)} target="_blank" rel="noreferrer">{I.send}<span>WhatsApp an Chefin</span></a>
-        <button className="btn-ghost" onClick={csv}>CSV (alle Ebenen)</button></div></Sec>
+        <button className="btn-ghost" onClick={()=>window.print()}>{I.print}<span>{tt("Drucken")}</span></button>
+        <a className="btn-wa" href={waLink(normTel(sd.chefTel||""),bericht)} target="_blank" rel="noreferrer">{I.send}<span>{tt("WhatsApp an Chefin")}</span></a>
+        <button className="btn-ghost" onClick={csv}>{tt("CSV (alle Ebenen)")}</button></div></Sec>
     </>}
     {tab==="daten"&&<>
     <Sec n="🗄" t="RECHNUNGSAUSGANG — STILLE DATENBANK"
-      sub={`Nur eine Hilfe, keine Ansicht: Diese Datenbank zeigt nichts von selbst an. Sie antwortet ausschließlich, wenn an einer Baustelle eine gültige Rechnungs-Nr. steht — dann liefert sie automatisch die Beträge (Eingegangenes Brutto × Netto ÷ Brutto). Immer die aktuelle Version hochladen — sie ersetzt die alte.${rechnreg&&rechnreg.stand?` · Stand: ${new Date(rechnreg.stand).toLocaleString("de-DE")} · ${(rechnreg.rows||[]).length} Zeilen geladen`:" · Noch keine Datenbank geladen."}`}>
-      <label className="btn-dark filebtn" style={{maxWidth:360}}>{I.excel}<span>Rechnungsausgang (.xlsx) wählen</span>
+      sub={`Nur eine Hilfe, keine Ansicht: Diese Datenbank zeigt nichts von selbst an. Sie antwortet ausschließlich, wenn an einer Baustelle eine gültige Rechnungs-Nr. steht — dann liefert sie automatisch die Beträge (Eingegangenes Brutto × Netto ÷ Brutto). Immer die aktuelle Version hochladen — sie ersetzt die alte.${rechnreg&&rechnreg.stand?` · Stand: ${new Date(rechnreg.stand).toLocaleString(activeLocale())} · ${(rechnreg.rows||[]).length} Zeilen geladen`:" · Noch keine Datenbank geladen."}`}>
+      <label className="btn-dark filebtn" style={{maxWidth:360}}>{I.excel}<span>{tt("Rechnungsausgang (.xlsx) wählen")}</span>
         <input type="file" accept=".xlsx" style={{display:"none"}} onChange={upReg}/></label>
-      {((rechnreg&&rechnreg.rows&&rechnreg.rows.length)||(rechnreg&&rechnreg.stand))&&<button className="btn-ghost" style={{marginLeft:10,color:C.red}} onClick={()=>{if(confirm("Rechnungsausgang-Datenbank entfernen? Die Beträge werden dann nicht mehr automatisch geliefert."))setRechnreg({stand:"",rows:[]});}}>🗑 Entfernen</button>}
+      {((rechnreg&&rechnreg.rows&&rechnreg.rows.length)||(rechnreg&&rechnreg.stand))&&<button className="btn-ghost" style={{marginLeft:10,color:C.red}} onClick={()=>{if(confirm("Rechnungsausgang-Datenbank entfernen? Die Beträge werden dann nicht mehr automatisch geliefert."))setRechnreg({stand:"",rows:[]});}}>{tt("🗑 Entfernen")}</button>}
     </Sec>
     <Sec n="Σ" t="KOSTENMODELL — PAUSCHALEN JE FUNKTION"
       sub="Ausbildung, PSA/Kleidung, Verpflegung, Fahrzeug (Leasing/Versicherung/Steuer), … als Pauschale. Umlage automatisch auf die Einsätze. Reale Ausgaben derselben Kategorie zählen NICHT doppelt — sie laufen in den Deckungs-Vergleich unten.">
@@ -3737,13 +3845,13 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
         const z=KM.zeilen.find(x=>x.id===km.id);
         const istA=ausGedeckt.filter(a=>a.typ===km.kat&&(!km.funktion||a.funktion===km.funktion)).reduce((s,a)=>s+a.eff,0);
         return(<div key={km.id} className="drow"><span className="b w150">{km.kat}</span>
-          <span className="fns">{km.funktion||"alle Funktionen"}</span>
+          <span className="fns">{km.funktion||tt("alle Funktionen")}</span>
           <span className="mono">{euro(km.betrag)} · {KM_EINHEIT[km.einheit]}</span>
           <span className="grow"/>
-          <span className="fns">{label}: eingerechnet {z?euro(z.soll):"–"}{istA?` · Ist ${euro(istA)}`:""}</span>
-          {z&&istA>z.soll*1.2&&<span className="wchip red">zu niedrig</span>}
-          <button className="edp-del" onClick={()=>setFin({...F,kostenmodell:F.kostenmodell.filter(x=>x.id!==km.id)})}>×</button></div>);})
-        :<Empty>Noch keine Pauschalen — z. B. „PSA/Kleidung · 100 SiPO · 35 € · €/Monat je MA“.</Empty>}
+          <span className="fns">{label}{tt(": eingerechnet")} {z?euro(z.soll):"–"}{istA?` · Ist ${euro(istA)}`:""}</span>
+          {z&&istA>z.soll*1.2&&<span className="wchip red">{tt("zu niedrig")}</span>}
+          <button className="edp-del" onClick={()=>setFin({...F,kostenmodell:F.kostenmodell.filter(x=>x.id!==km.id)})}>{tt("×")}</button></div>);})
+        :<Empty>{tt("Noch keine Pauschalen — z. B. „PSA/Kleidung · 100 SiPO · 35 € · €/Monat je MA“.")}</Empty>}
     </Sec>
     <Sec n="−€" t="AUSGABEN (real)" sub="Kategorien mit Pauschale zählen nicht doppelt — sie speisen den Deckungs-Vergleich. Monatlich oder einmalig (auch zukünftig = geplant).">
       <div className="fin-form">
@@ -3751,7 +3859,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
           {[...new Set([...KM_KAT,...AUSGABE_TYPEN])].map(t=><option key={t}>{t}</option>)}</select>
         <input className="inp" type="number" placeholder={tt("Betrag €")} value={na.betrag} onChange={e=>setNa({...na,betrag:e.target.value})}/>
         <input className="inp" type="date" value={na.datum} onChange={e=>setNa({...na,datum:e.target.value})}/>
-        <label className="chk"><input type="checkbox" checked={na.monatlich} onChange={e=>setNa({...na,monatlich:e.target.checked})}/>monatlich</label>
+        <label className="chk"><input type="checkbox" checked={na.monatlich} onChange={e=>setNa({...na,monatlich:e.target.checked})}/>{tt("monatlich")}</label>
         <select className="inp" value={na.funktion} onChange={e=>setNa({...na,funktion:e.target.value})}>
           <option value="">{tt("— Funktion —")}</option>{FUNKTIONEN.map(f=><option key={f}>{f}</option>)}</select>
         <input className="inp" list="fin-bst3" placeholder={tt("Baustelle (optional)")} value={na.baustelle} onChange={e=>setNa({...na,baustelle:e.target.value})}/>
@@ -3759,17 +3867,17 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
         <input className="inp" placeholder={tt("Notiz")} value={na.notiz} onChange={e=>setNa({...na,notiz:e.target.value})}/>
         <button className="btn-prim" style={{width:"auto"}} onClick={addA}>{tt("+ Ausgabe")}</button></div>
       {F.ausgaben.length?F.ausgaben.slice().sort((a,b)=>String(b.datum).localeCompare(String(a.datum))).map(a=>(
-        <div key={a.id} className="drow"><span className="mono">{a.monatlich?"monatlich":a.datum}</span>
+        <div key={a.id} className="drow"><span className="mono">{a.monatlich?tt("monatlich"):a.datum}</span>
           <span className="b w150">{a.typ}</span>
           <span className="fns">{a.funktion||""}{a.funktion&&a.baustelle?" · ":""}{a.baustelle||""}</span>
-          {gedeckt(a)&&<span className="wchip" style={{background:"#E9F3EA",color:C.green}}>→ Deckungs-Vergleich</span>}
+          {gedeckt(a)&&<span className="wchip" style={{background:"#E9F3EA",color:C.green}}>{tt("→ Deckungs-Vergleich")}</span>}
           <span className="grow fns">{a.notiz}</span><span className="b">{euro(a.betrag)}</span>
-          <button className="edp-del" onClick={()=>setFin({...F,ausgaben:F.ausgaben.filter(x=>x.id!==a.id)})}>×</button></div>))
-        :<Empty>Noch keine Ausgaben erfasst.</Empty>}
+          <button className="edp-del" onClick={()=>setFin({...F,ausgaben:F.ausgaben.filter(x=>x.id!==a.id)})}>{tt("×")}</button></div>))
+        :<Empty>{tt("Noch keine Ausgaben erfasst.")}</Empty>}
       <div className="fin-form" style={{marginTop:10}}>
-        <label className="lbl" style={{margin:0}}>Marge-Ziel %<input className="inp" type="number" style={{width:90}} value={F.margeZiel??20}
+        <label className="lbl" style={{margin:0}}>{tt("Marge-Ziel %")}<input className="inp" type="number" style={{width:90}} value={F.margeZiel??20}
           onChange={e=>setFin({...F,margeZiel:e.target.value===""?"":+e.target.value})}/></label>
-        <label className="lbl" style={{margin:0}}>Szenario Kraftstoffpreis €/l<input className="inp" type="number" step="0.05" style={{width:120}}
+        <label className="lbl" style={{margin:0}}>{tt("Szenario Kraftstoffpreis €/l")}<input className="inp" type="number" step="0.05" style={{width:120}}
           placeholder={String(sd.preis)} value={scen} onChange={e=>setScen(e.target.value)}/></label>
       </div>
     </Sec>
@@ -3804,8 +3912,8 @@ function ZertPflege({sd,qualis,setQualis,toast}){
         {q.fileId&&<button className="linkbtn" onClick={async()=>{const ff=await getFile(q.fileId);
           if(!ff)return toast(tt("Datei nicht gefunden"),"err");downloadDataUrl(ff.name||q.name,ff.data);}}>{tt("ansehen")}</button>}
         <span className="grow"/><span className="fns">{q.von||""}</span>
-        <button className="edp-del" onClick={()=>setQualis((qualis||[]).filter(x=>x.id!==q.id))}>×</button></div>);})
-      :<Empty>Noch keine Nachweise für diese Person.</Empty>}
+        <button className="edp-del" onClick={()=>setQualis((qualis||[]).filter(x=>x.id!==q.id))}>{tt("×")}</button></div>);})
+      :<Empty>{tt("Noch keine Nachweise für diese Person.")}</Empty>}
   </div>);}
 // Simulation de la gestion des comptes en mode DÉMO (aucun vrai compte / e-mail)
 let DEMO_KONTEN=null;
@@ -3868,8 +3976,11 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
   const roleKonten=(konten||[]).filter(p=>p.role==="disposition");
   const mine=(p)=>!!(account?.email&&p.email&&p.email.toLowerCase()===account.email.toLowerCase());
   const inviteRole=async()=>{if(!nrEmail)return toast&&toast("E-Mail eingeben","warn");
-    setBusyK("role");try{await callAdmin({action:"invite",email:nrEmail.trim(),role:"disposition",drole:nrRole,redirectTo:location.origin});
-      toast&&toast(tt("Einladung gesendet"));setNrEmail("");await loadKonten();}catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
+    setBusyK("role");try{const result=await callAdmin({action:"invite",email:nrEmail.trim(),role:"disposition",drole:nrRole,redirectTo:location.origin});
+      toast&&toast(result?.delivery==="smtp_accepted"
+        ? tt("Einladung an den E-Mail-Server übergeben. Bitte auch den Spam-Ordner prüfen.")
+        : tt("Einladung gesendet"));
+      setNrEmail("");await loadKonten();}catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
   const changeRole=async(p,newRole)=>{if(!newRole||newRole===p.drole)return;
     setBusyK(p.id);try{await callAdmin({action:"setRole",userId:p.id,drole:newRole});
       toast&&toast(tt("Rolle geändert"));await loadKonten();}catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
@@ -3920,7 +4031,7 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
           </div>
           <div style={{display:"flex",alignItems:"center",gap:12,flexWrap:"wrap"}}>
             <span className="role-chip" style={{margin:0}}>{DROLE_IC[drole]||"🔑"} {tt(DROLE_LABEL[drole]||"Master")}</span>
-            <span style={{color:C.slate,fontSize:13,wordBreak:"break-all"}}>{account?.email||(demoOn?"demo@josan.app":"—")}</span>
+            <span style={{color:C.slate,fontSize:13,wordBreak:"break-all"}}>{account?.email||(demoOn?tt("demo@josan.app"):"—")}</span>
           </div>
           <div className="rowbtns" style={{marginTop:2}}>
             <button className="btn-prim" style={{width:"auto"}} onClick={saveInfo}>{tt("Speichern")}</button>
@@ -3955,23 +4066,23 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
           <button className="btn-ghost sm" onClick={()=>setRollenEdit(null)}>{tt("Abbrechen")}</button>
         </div>
       </div>}
-      {konten===null?<div className="hint" style={{marginTop:10}}>Lädt …</div>:
+      {konten===null?<div className="hint" style={{marginTop:10}}>{tt("Lädt …")}</div>:
         <div className="table-scroll" style={{marginTop:12}}><table className="tbl">
-          <thead><tr><th>E-Mail</th><th>{tt("Rolle")}</th><th>Status</th><th/></tr></thead>
+          <thead><tr><th>E-Mail</th><th>{tt("Rolle")}</th><th>{tt("Status")}</th><th/></tr></thead>
           <tbody>{roleKonten.length?roleKonten.map(p=>(<tr key={p.id}>
             <td>{p.email}{mine(p)&&<span className="hint" style={{marginLeft:6}}>({tt("du")})</span>}</td>
             <td><div style={{display:"flex",flexWrap:"wrap",gap:4,alignItems:"center"}}>
               {droleListe(p).map(d=><span key={d} className="wchip" title={tt(DROLE_LABEL[d]||d)}>{DROLE_IC[d]||"•"} {tt(DROLE_LABEL[d]||d)}</span>)}
               <button className="linkbtn" disabled={busyK===p.id} onClick={()=>openRollen(p)}>✎ {tt("Rollen")}</button>
             </div></td>
-            <td>{p.aktiv===false?"⛔ Deaktiviert":p.confirmed?"✓ Aktiv":"⏳ Eingeladen"}</td>
+            <td>{p.aktiv===false?tt("⛔ Deaktiviert"):p.confirmed?tt("✓ Aktiv"):tt("⏳ Eingeladen")}</td>
             <td style={{whiteSpace:"nowrap"}}>
               <button className="linkbtn" disabled={busyK===p.email} onClick={()=>resetPw(p)}>Reset</button>
               {!mine(p)&&<button className="linkbtn" disabled={busyK===p.id} onClick={()=>toggleActive(p)} style={{marginLeft:10}}>{p.aktiv===false?tt("Aktivieren"):tt("Deaktivieren")}</button>}
               {!mine(p)&&<button className="linkbtn del" style={{color:C.red,marginLeft:10}} disabled={busyK===p.id} onClick={()=>deleteAcc(p)}>{tt("Löschen")}</button>}
             </td></tr>)):
-            <tr><td colSpan={4} className="hint">Noch keine Rollen-Zugänge.</td></tr>}</tbody></table></div>}
-      <div className="hint" style={{marginTop:8}}>Die Rolle wird sofort gespeichert. Die Person sieht die neue Rolle beim nächsten Öffnen der App.</div>
+            <tr><td colSpan={4} className="hint">{tt("Noch keine Rollen-Zugänge.")}</td></tr>}</tbody></table></div>}
+      <div className="hint" style={{marginTop:8}}>{tt("Die Rolle wird sofort gespeichert. Die Person sieht die neue Rolle beim nächsten Öffnen der App.")}</div>
     </Sec>}
 
     {pwOpen&&<PasswordModal onClose={()=>setPwOpen(false)} toast={toast} demo={demoOn}/>}
@@ -4061,7 +4172,7 @@ function ShowroomView({account,drole,toast,dispoProfiles,dispoMsgs,setDispoMsgs,
         <button className={"chip-pick"+(!team?" on":"")} onClick={()=>setTeam(false)}>🔒 {tt("Privat auswählen")}</button>
       </div>
       {!team&&(roster.length===0
-        ?<div className="hint" style={{marginBottom:10}}>Noch keine weiteren Dispositions-Zugänge angemeldet. Sobald sich Kolleginnen/Kollegen einmal anmelden, erscheinen sie hier.</div>
+        ?<div className="hint" style={{marginBottom:10}}>{tt("Noch keine weiteren Dispositions-Zugänge angemeldet. Sobald sich Kolleginnen/Kollegen einmal anmelden, erscheinen sie hier.")}</div>
         :<div style={{marginBottom:10}}>
           <div className="lbl" style={{marginBottom:4}}>{tt("An")} — {tt("Personen")}</div>
           <div style={{display:"flex",flexWrap:"wrap",gap:8,marginBottom:10}}>{roster.map(p=>ChipPerson(p,toPeople,setToPeople))}</div>
@@ -4085,7 +4196,7 @@ function ShowroomView({account,drole,toast,dispoProfiles,dispoMsgs,setDispoMsgs,
       {pinned.length>0&&<Sec n="📌" t={tt("Angepinnte Mitteilungen")}>{pinned.map(PostCard)}</Sec>}
       <Sec n="💬" t="TEAM-FEED" sub="Öffentlicher Austausch der ganzen Disposition — alle Zugänge sehen alles."
         actions={isAdmin&&hasUnpinned?<button className="linkbtn" style={{color:C.red}} onClick={clearFeed}>🗑 {tt("Feed leeren")}</button>:null}>
-        {feed.length?<div className="feed-scroll">{feed.map(PostCard)}</div>:<Empty>Noch keine Beiträge — schreib den ersten!</Empty>}
+        {feed.length?<div className="feed-scroll">{feed.map(PostCard)}</div>:<Empty>{tt("Noch keine Beiträge — schreib den ersten!")}</Empty>}
       </Sec>
     </>:
       <Sec n="📥" t="PRIVATE NACHRICHTEN" sub="Nachrichten, bei denen du Empfänger, in Kopie oder Absender bist.">
@@ -4100,7 +4211,7 @@ function ShowroomView({account,drole,toast,dispoProfiles,dispoMsgs,setDispoMsgs,
                   {unread&&<span className="tab-badge" style={{position:"static"}}>{tt("neu")}</span>}</div>
                 <div style={{fontSize:11,color:C.slate,marginTop:1}}>{tt("An")}: {(m.to||[]).map(nameOf).join(", ")}{(m.cc||[]).length?" · CC: "+(m.cc||[]).map(nameOf).join(", "):""}</div>
                 <div style={{whiteSpace:"pre-wrap",fontSize:14,lineHeight:1.5,marginTop:3}}>{m.text}</div></div></div>
-          </div>);})}</div>:<Empty>Noch keine privaten Nachrichten.</Empty>}
+          </div>);})}</div>:<Empty>{tt("Noch keine privaten Nachrichten.")}</Empty>}
       </Sec>}
   </div>);
 }
@@ -4126,8 +4237,11 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
   useEffect(()=>{if(isAdmin)loadKonten();/* eslint-disable-next-line */},[]);
   const accOf=(m)=>(konten||[]).find(p=>p.mitarbeiter_id===m.id||(p.email&&m.email&&p.email.toLowerCase()===(m.email||"").toLowerCase()));
   const inviteMA=async(m)=>{if(!m.email)return toast&&toast("Zuerst E-Mail eintragen","warn");
-    setBusyK(m.id);try{await callAdmin({action:"invite",email:m.email.trim(),role:"mitarbeiter",mitarbeiter_id:m.id,redirectTo:location.origin});
-      toast&&toast("Einladung gesendet an "+m.email);await loadKonten();}catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
+    setBusyK(m.id);try{const result=await callAdmin({action:"invite",email:m.email.trim(),role:"mitarbeiter",mitarbeiter_id:m.id,redirectTo:location.origin});
+      toast&&toast(result?.delivery==="smtp_accepted"
+        ? "Einladung an den E-Mail-Server übergeben: "+m.email+" · Bitte auch den Spam-Ordner prüfen."
+        : "Einladung gesendet an "+m.email);
+      await loadKonten();}catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
   const resetPw=async(acc)=>{if(!acc||!acc.id){toast&&toast("Noch kein Konto — zuerst einladen.","warn");return;}
     const temp="J"+Math.random().toString(36).slice(2,8)+Math.floor(10+Math.random()*89);
     setBusyK(acc.email);
@@ -4145,30 +4259,30 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
           ? <button className="btn-prim" onClick={()=>setDemoMode&&setDemoMode(false)}>🎭 {tt("Demo-Modus beenden")}</button>
           : <button className="btn-ghost" onClick={()=>{if(confirm(tt("Demo-Modus starten? Die App zeigt Beispiel-Daten. Deine echten Daten bleiben unberührt.")))setDemoMode&&setDemoMode(true);}}>🎭 {tt("Demo-Modus starten")}</button>}
       </div>
-      {demoOn&&<div className="hint" style={{marginTop:8,color:C.prim,fontWeight:700}}>🎭 Demo-Modus ist aktiv.</div>}</Sec>}
+      {demoOn&&<div className="hint" style={{marginTop:8,color:C.prim,fontWeight:700}}>{tt("🎭 Demo-Modus ist aktiv.")}</div>}</Sec>}
     <Sec n="⇄" t="EXCEL · EXPORT / IMPORT · APP-WEITERGABE">
-      <div className="rowbtns"><button className="btn-dark" onClick={onExport}>{I.excel}<span>Excel exportieren</span></button>
-        <button className="btn-ghost" onClick={onImport}>Excel importieren</button>
-        {importSharePoint&&<button className="btn-ghost" onClick={importSharePoint}>☁ SharePoint importieren</button>}
-        {data.weeks.length>0&&<button className="btn-ghost" style={{color:C.red}} onClick={clearWeeks}>🗑 Einsatzplanung entfernen</button>}
-        {(drole==="master"||drole==="chefin")&&<button className="btn-ghost" onClick={()=>exportSeedApp(data,hinweise,toast)}>📲 App-Datei mit Daten (für Mitarbeiter)</button>}</div>
+      <div className="rowbtns"><button className="btn-dark" onClick={onExport}>{I.excel}<span>{tt("Excel exportieren")}</span></button>
+        <button className="btn-ghost" onClick={onImport}>{tt("Excel importieren")}</button>
+        {importSharePoint&&<button className="btn-ghost" onClick={importSharePoint}>{tt("☁ SharePoint importieren")}</button>}
+        {data.weeks.length>0&&<button className="btn-ghost" style={{color:C.red}} onClick={clearWeeks}>{tt("🗑 Einsatzplanung entfernen")}</button>}
+        {(drole==="master"||drole==="chefin")&&<button className="btn-ghost" onClick={()=>exportSeedApp(data,hinweise,toast)}>{tt("📲 App-Datei mit Daten (für Mitarbeiter)")}</button>}</div>
       {(sd.imports||[]).length>0&&<div className="import-log">
         <div className="lbl" style={{marginBottom:6}}>📥 {tt("Importierte Dateien")} ({(sd.imports||[]).length}) — {data.weeks.length} {tt("Wochen")} {tt("insgesamt")}:</div>
         {sd.imports.slice().sort((a,b)=>String(a.ts).localeCompare(String(b.ts))).map((im,i)=>(
           <div key={i} className="import-log-item"><span>📄 <b>{im.name}</b></span>
-            <span className="fns">{im.n} {tt("Wochen")} · {(()=>{try{return new Date(im.ts).toLocaleDateString("de-DE")}catch{return"";}})()}</span></div>))}
+            <span className="fns">{im.n} {tt("Wochen")} · {(()=>{try{return new Date(im.ts).toLocaleDateString(activeLocale())}catch{return"";}})()}</span></div>))}
       </div>}
-      <div className="hint" style={{marginTop:10}}>Export enthält Stammdaten, alle Wochen (Marker-Struktur inkl. Treffpunkt & Ansprechpartner — re-importierbar) und eine flache Einsatzliste. „App-Datei mit Daten“: erzeugt eine HTML-Datei mit eingebettetem Plan — Mitarbeiter öffnen sie direkt und brauchen kein Excel; Rollen- und Master-PIN werden dabei entfernt.</div></Sec>
+      <div className="hint" style={{marginTop:10}}>{tt("Export enthält Stammdaten, alle Wochen (Marker-Struktur inkl. Treffpunkt & Ansprechpartner — re-importierbar) und eine flache Einsatzliste. „App-Datei mit Daten“: erzeugt eine HTML-Datei mit eingebettetem Plan — Mitarbeiter öffnen sie direkt und brauchen kein Excel; Rollen- und Master-PIN werden dabei entfernt.")}</div></Sec>
     <Sec n="€" t="PARAMETER"><div className="param-grid">
-      <label className="lbl">Verbrauch l/100 km<input className="inp" type="number" value={sd.verbrauch}
+      <label className="lbl">{tt("Verbrauch l/100 km")}<input className="inp" type="number" value={sd.verbrauch}
         onChange={e=>setStammdaten({...sd,verbrauch:+e.target.value||8})}/></label>
       <label className="lbl">{tt("Verbrauch Bus l/100 km")}<input className="inp" type="number" step="0.1" value={sd.verbrauchBus??12}
         onChange={e=>setStammdaten({...sd,verbrauchBus:+e.target.value||12})}/></label>
-      <label className="lbl">Kraftstoffpreis €/l<input className="inp" type="number" step="0.01" value={sd.preis}
+      <label className="lbl">{tt("Kraftstoffpreis €/l")}<input className="inp" type="number" step="0.01" value={sd.preis}
         onChange={e=>setStammdaten({...sd,preis:+e.target.value||2})}/></label>
-      <label className="lbl">Telefon Chefin (WhatsApp-Berichte)<input className="inp" value={sd.chefTel||""} placeholder="+49 …"
+      <label className="lbl">{tt("Telefon Chefin (WhatsApp-Berichte)")}<input className="inp" value={sd.chefTel||""} placeholder="+49 …"
         onChange={e=>setStammdaten({...sd,chefTel:e.target.value})}/></label>
-      <label className="lbl">Ziel-Stunden/Woche (Auslastung)<input className="inp" type="number" value={sd.zielStunden||40}
+      <label className="lbl">{tt("Ziel-Stunden/Woche (Auslastung)")}<input className="inp" type="number" value={sd.zielStunden||40}
         onChange={e=>setStammdaten({...sd,zielStunden:+e.target.value||40})}/></label></div></Sec>
     <Sec n="📱" t="JOSAN — SOZIALE MEDIEN" sub="Links zu Facebook, Instagram & TikTok. Erscheinen im Profil jedes Mitarbeiters unter „Josan folgen“ — leer lassen = ausgeblendet.">
       <div className="param-grid">
@@ -4182,17 +4296,17 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
       {(sd.pausenregel&&sd.pausenregel.length?sd.pausenregel:[{h:5,min:30},{h:9,min:45},{h:10,min:60}]).map((r,i,arr)=>(<div key={i} className="pause-row">
         <span className="pause-lbl">{tt("ab")}</span>
         <input className="inp pause-in" type="number" step="0.5" min="0" value={r.h} onChange={e=>{const nr=arr.map((x,j)=>j===i?{...x,h:+e.target.value||0}:x);setStammdaten({...sd,pausenregel:nr});setPausenregel(nr);}}/>
-        <span className="pause-lbl">Std →</span>
+        <span className="pause-lbl">{tt("Std →")}</span>
         <input className="inp pause-in" type="number" step="5" min="0" value={r.min} onChange={e=>{const nr=arr.map((x,j)=>j===i?{...x,min:+e.target.value||0}:x);setStammdaten({...sd,pausenregel:nr});setPausenregel(nr);}}/>
-        <span className="pause-lbl">Min {tt("Pause")}</span>
-        <button className="edp-del" title={tt("Stufe entfernen")} onClick={()=>{const nr=arr.filter((_,j)=>j!==i);setStammdaten({...sd,pausenregel:nr});setPausenregel(nr);}}>×</button></div>))}
+        <span className="pause-lbl">{tt("Min")} {tt("Pause")}</span>
+        <button className="edp-del" title={tt("Stufe entfernen")} onClick={()=>{const nr=arr.filter((_,j)=>j!==i);setStammdaten({...sd,pausenregel:nr});setPausenregel(nr);}}>{tt("×")}</button></div>))}
       <div className="rowbtns" style={{marginTop:8}}>
         <button className="btn-ghost" onClick={()=>{const cur=(sd.pausenregel&&sd.pausenregel.length?sd.pausenregel:[{h:5,min:30},{h:9,min:45},{h:10,min:60}]);const nr=[...cur,{h:0,min:0}];setStammdaten({...sd,pausenregel:nr});setPausenregel(nr);}}>＋ {tt("Stufe hinzufügen")}</button>
         <button className="btn-ghost" onClick={()=>{const nr=[{h:5,min:30},{h:9,min:45},{h:10,min:60}];setStammdaten({...sd,pausenregel:nr});setPausenregel(nr);}}>{tt("Standard")}</button></div>
-      <div className="hint" style={{marginTop:6}}>Beispiel: Schicht 07:00–19:00 = 12h brutto → bei „ab 10h→60" = 11:00 Netto. Änderungen wirken sofort.</div></Sec>
+      <div className="hint" style={{marginTop:6}}>{tt("Beispiel: Schicht 07:00–19:00 = 12h brutto → bei „ab 10h→60\" = 11:00 Netto. Änderungen wirken sofort.")}</div></Sec>
     <Sec n="MA" t={`MITARBEITER (${sd.mitarbeiter.length})`}>
       <div className="table-scroll"><table className="tbl">
-        <thead><tr><th>{tt("Name")}</th><th>{tt("Startpunkt")}</th><th>{tt("Telefon")}</th><th>{tt("Geburtstag")}</th><th>E-Mail</th><th>{tt("Urlaub/J.")}</th>{isAdmin&&<th>Konto</th>}<th/></tr></thead>
+        <thead><tr><th>{tt("Name")}</th><th>{tt("Startpunkt")}</th><th>{tt("Telefon")}</th><th>{tt("Geburtstag")}</th><th>E-Mail</th><th>{tt("Urlaub/J.")}</th>{isAdmin&&<th>{tt("Konto")}</th>}<th/></tr></thead>
         <tbody>{sd.mitarbeiter.map((m,i)=>(<tr key={m.id||i}>
           <td><input className="inp cell" value={m.name} onChange={e=>upd(i,"name",e.target.value)}/></td>
           <td><input className="inp cell" value={m.start||""} onChange={e=>upd(i,"start",e.target.value)}/></td>
@@ -4201,14 +4315,14 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
           <td><input className="inp cell" type="email" value={m.email||""} placeholder="—" onChange={e=>upd(i,"email",e.target.value)}/></td>
           <td><input className="inp cell" type="number" min="0" style={{width:62}} value={m.urlaubTage??""} placeholder={String(sd.urlaubTage||25)} title={tt("Urlaubsanspruch pro Jahr (leer = Standard)")} onChange={e=>upd(i,"urlaubTage",e.target.value===""?"":+e.target.value)}/></td>
           {isAdmin&&<td>{(()=>{const a=accOf(m);
-            if(a)return(<span className="konto-st">{a.aktiv===false?"⛔":a.confirmed?"✓ Aktiv":"⏳ Eingel."}<button className="linkbtn" disabled={busyK===m.email} onClick={()=>resetPw(a)}>Reset</button><button className="linkbtn del" style={{color:C.red}} disabled={busyK===a.email} onClick={()=>deleteAcc(a)}>{tt("Löschen")}</button></span>);
-            return(<button className="btn-ghost sm" disabled={!m.email||busyK===m.id} onClick={()=>inviteMA(m)}>{busyK===m.id?"…":"Einladen"}</button>);})()}</td>}
-          <td><button className="edp-del" onClick={()=>del(i)}>×</button></td></tr>))}</tbody></table></div>
-      <button className="btn-addp" style={{marginTop:10}} onClick={add}>+ Mitarbeiter</button>
-      {isAdmin&&<div className="hint" style={{marginTop:8}}>„Einladen“ sendet eine E-Mail; die Person legt selbst ihr Passwort fest. Ein Mitarbeiter-Konto ist strikt an diesen Namen gebunden.</div>}</Sec>
+            if(a)return(<span className="konto-st">{a.aktiv===false?"⛔":a.confirmed?tt("✓ Aktiv"):tt("⏳ Eingel.")}<button className="linkbtn" disabled={busyK===m.email} onClick={()=>resetPw(a)}>Reset</button><button className="linkbtn del" style={{color:C.red}} disabled={busyK===a.email} onClick={()=>deleteAcc(a)}>{tt("Löschen")}</button></span>);
+            return(<button className="btn-ghost sm" disabled={!m.email||busyK===m.id} onClick={()=>inviteMA(m)}>{busyK===m.id?"…":tt("Einladen")}</button>);})()}</td>}
+          <td><button className="edp-del" onClick={()=>del(i)}>{tt("×")}</button></td></tr>))}</tbody></table></div>
+      <button className="btn-addp" style={{marginTop:10}} onClick={add}>{tt("+ Mitarbeiter")}</button>
+      {isAdmin&&<div className="hint" style={{marginTop:8}}>{tt("„Einladen“ sendet eine E-Mail; die Person legt selbst ihr Passwort fest. Ein Mitarbeiter-Konto ist strikt an diesen Namen gebunden.")}</div>}</Sec>
     {isAdmin&&<Sec n="🔐" t="DISPOSITION-ZUGÄNGE — TEAM-ROLLEN"
       sub="Umgezogen: Team-Rollen einladen, zuweisen und verwalten jetzt gebündelt im Bereich Mein Konto.">
-      <div className="hint">👉 Die Verwaltung der Dispositions-Rollen (Einladen, Rolle zuweisen, Passwort zurücksetzen, aktivieren/deaktivieren) findest du jetzt im Menüpunkt <b>Mein Konto</b>.</div></Sec>}
+      <div className="hint">{tt("👉 Die Verwaltung der Dispositions-Rollen (Einladen, Rolle zuweisen, Passwort zurücksetzen, aktivieren/deaktivieren) findest du jetzt im Menüpunkt")} <b>{tt("Mein Konto")}</b>.</div></Sec>}
     <Sec n="🎓" t="NACHWEISE & ZERTIFIKATE JE MITARBEITER"
       sub="Sehtest, Tauglichkeit, ärztliche Atteste / Krankenhaus-Zertifikate, Schulungen … Mit Ablaufdatum pflegen — 30 Tage vor Ablauf warnt das Cockpit automatisch. Der Mitarbeiter sieht seine Nachweise im Profil.">
       <ZertPflege sd={sd} qualis={qualis} setQualis={setQualis} toast={toast}/></Sec>
@@ -4232,7 +4346,7 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
 // (P3/cahier §23 : « Geld » ersetzt durch « Stunden » — Netto-
 //  Arbeitsstunden + Verlauf Tag/Woche/Monat, KEIN Geld/Brutto)
 // ================================================================
-function MA({data,name,wi,setWi,antraege,setAntraege,hinweise,conf,setConf,msgs,setMsgs,lohn,setStammdaten,toast,onHome,qualis,setQualis,lnState,setLnState,ist,setIst,psaq,setPsaq,anwesen,setAnwesen,verf,setVerf,ui,setUi,viewAs}){
+function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,setConf,msgs,setMsgs,lohn,setStammdaten,toast,onHome,qualis,setQualis,lnState,setLnState,ist,setIst,psaq,setPsaq,anwesen,setAnwesen,verf,setVerf,ui,setUi,viewAs}){
   const[tab,setTab]=useState("plan");
   const week=data.weeks[wi];
   const me=data.stammdaten.mitarbeiter.find(m=>m.name===name);
@@ -4240,7 +4354,17 @@ function MA({data,name,wi,setWi,antraege,setAntraege,hinweise,conf,setConf,msgs,
   const[modal,setModal]=useState(null);
   const[antrOeffne,setAntrOeffne]=useState(null); // signal ziel.bereich → ouvre le Fall dans Anträge (Wortlaut : la notif ouvre la partie concernée)
   const[schichtZiel,setSchichtZiel]=useState(null); // deep-link cloche → ouvre/agrandit le Schicht concerné (Wortlaut 18.07)
+  // Deep-link QR matériel : ?mat=<id> scanné avec l'appareil photo → onglet Material.
+  const[matDeepId,setMatDeepId]=useState(()=>{try{return new URLSearchParams(window.location.search).get("mat")||null;}catch{return null;}});
+  const[matDeepUnit,setMatDeepUnit]=useState(()=>{try{const n=+new URLSearchParams(window.location.search).get("unit");return n>0?n:null;}catch{return null;}});
+  useEffect(()=>{if(!matDeepId)return;setTab("material");
+    try{const u=new URL(window.location.href);u.searchParams.delete("mat");u.searchParams.delete("unit");window.history.replaceState({},"",u.pathname+u.search+u.hash);}catch{/* noop */}
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  },[]);
   const dispoUnread=msgs.filter(m=>m.maId===me?.id&&m.from==="dispo"&&!m.rm).length;
+  // Badge « Mein Material » : matériel encore chez ce MA (à rapporter).
+  const maMat=useMaterial();
+  const maMatOffen=useMemo(()=>meinMaterial(maMat.inventar,maMat.bewegungen,name).length,[maMat.inventar,maMat.bewegungen,name]);
   const submit=async(typ,payload)=>{
     try{
       if(payload.fileAtt){const fid=uid();await saveFile(fid,payload.fileAtt);
@@ -4282,6 +4406,12 @@ function MA({data,name,wi,setWi,antraege,setAntraege,hinweise,conf,setConf,msgs,
             if(z.block!=null&&z.tag!=null)setSchichtZiel({block:z.block,tag:z.tag,t:Date.now()});}}/>}
         <Avatar id={me?.id} name={name} size={36}/>
         <button className="iconbtn" title={tt("Abmelden")} onClick={onHome}>{I.logout}</button></div></header>
+    <nav className="tabbar">
+      {[["plan",tt("Plan"),I.plan],["stunden",tt("Stunden"),I.clock],["chat",tt("Chat"),I.chat],["material",tt("Material"),I.box],["antr",tt("Anträge"),I.inbox],["profil",tt("Profil"),I.user]].map(([id,l,ic])=>(
+        <button key={id} className={tab===id?"on":""} onClick={()=>setTab(id)}>{ic}<span>{l}</span>
+          {id==="chat"&&dispoUnread>0&&<i className="tab-badge">{dispoUnread}</i>}
+          {id==="material"&&maMatOffen>0&&<i className="tab-badge">{maMatOffen}</i>}</button>))}
+    </nav>
     <div className="macontent">
       {tab==="plan"&&<MaPlan data={data} name={name} wi={wi} setWi={setWi} week={week} me={me}
         hinweise={hinweise} conf={conf} setConf={setConf} abs={abs} toast={toast} msgs={msgs} setMsgs={setMsgs}
@@ -4290,13 +4420,10 @@ function MA({data,name,wi,setWi,antraege,setAntraege,hinweise,conf,setConf,msgs,
       {tab==="stunden"&&<MaStunden data={data} name={name} antraege={antraege}/>}
       {tab==="chat"&&<MaChat data={data} name={name} me={me} msgs={msgs} setMsgs={setMsgs} toast={toast}/>}
       {tab==="antr"&&<MaAntraege antraege={antraege} name={name} setModal={setModal} me={me} data={data} toast={toast} setLnState={setLnState} oeffne={antrOeffne}/>}
+      {tab==="material"&&<MaterialMaBereich maName={name} maId={me?.id} weeks={data.weeks} toast={toast}
+        openId={matDeepId} openEinheit={matDeepUnit} onOpenConsumed={()=>{setMatDeepId(null);setMatDeepUnit(null);}} updateWeek={updateWeek}/>}
       {tab==="profil"&&<MaProfil me={me} data={data} lohn={lohn} setStammdaten={setStammdaten} toast={toast} qualis={qualis} setQualis={setQualis} verf={verf} setVerf={setVerf} viewAs={viewAs}/>}
     </div>
-    <nav className="tabbar">
-      {[["plan",tt("Plan"),I.plan],["stunden",tt("Stunden"),I.clock],["chat",tt("Chat"),I.chat],["antr",tt("Anträge"),I.inbox],["profil",tt("Profil"),I.user]].map(([id,l,ic])=>(
-        <button key={id} className={tab===id?"on":""} onClick={()=>setTab(id)}>{ic}<span>{l}</span>
-          {id==="chat"&&dispoUnread>0&&<i className="tab-badge">{dispoUnread}</i>}</button>))}
-    </nav>
     {modal&&<AntragModal typ={modal} onClose={()=>setModal(null)} onSubmit={submit}
       shifts={nextShifts(data,name).slice(0,15)}/>}
     {me&&!me.setupOk&&<FirstLogin me={me} sd={data.stammdaten} setStammdaten={setStammdaten} toast={toast}/>}
@@ -4380,27 +4507,27 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
     if(p==="granted")toast(tt("Browser-Erinnerung aktiv"));};
   return(<>
     <div className="ma-week"><WeekPicker data={data} wi={wi} setWi={setWi}/>
-      <span className="ma-hsum">{eins.length} Einsätze · {fmtH(total)} h</span></div>
+      <span className="ma-hsum">{eins.length} {tt("Einsätze ·")} {fmtH(total)} h</span></div>
     {next&&(()=>{const diff=next.start-now;const dLeft=Math.floor(diff/864e5);
       const u=dLeft<=0?"today":dLeft<=1?"d1":dLeft<=3?"d3":"far";
       return(<div className={"next-card "+u}>
-        <div className="next-top"><span className="next-kick">{dLeft<=0?"HEUTE":dLeft===1?"MORGEN":`IN ${dLeft} TAGEN`} · NÄCHSTE SCHICHT</span>
+        <div className="next-top"><span className="next-kick">{dLeft<=0?tt("HEUTE"):dLeft===1?tt("MORGEN"):`${tt("IN")} ${dLeft} ${tt("TAGEN")}`} {tt("· NÄCHSTE SCHICHT")}</span>
           <span className="next-count">{fmtCountdown(diff)}</span></div>
         <div className="next-main"><b>{next.baustelle}</b><span>{next.uhrzeit} · {next.funktion}</span></div>
         {next.tp&&<div className="next-psa soft">📍 {next.tp}</div>}
-        {(u==="d1"||u==="today")&&<div className="next-psa">⚑ Bereitlegen: {psaFor(data.stammdaten,next.funktion).slice(0,3).join(" · ")} …</div>}
-        {u==="d3"&&<div className="next-psa soft">In 3 Tagen Einsatz — Anfahrt & Ausrüstung prüfen.</div>}</div>);})()}
+        {(u==="d1"||u==="today")&&<div className="next-psa">{tt("⚑ Bereitlegen:")} {psaFor(data.stammdaten,next.funktion).slice(0,3).map(tt).join(" · ")} …</div>}
+        {u==="d3"&&<div className="next-psa soft">{tt("In 3 Tagen Einsatz — Anfahrt & Ausrüstung prüfen.")}</div>}</div>);})()}
     <div className="wecker-row">
       <button className="btn-ics" onClick={()=>{downloadText(`Josan_Schichten_${slug(name)}.ics`,buildICS(name,data,hinweise),"text/calendar");toast(tt("Kalender geladen"));}}>
-        ⏰ Wecker laden (.ics)<small>3 Tage · 1 Tag · 2 Std vorher</small></button>
+        {tt("⏰ Wecker laden (.ics)")}<small>{tt("3 Tage · 1 Tag · 2 Std vorher")}</small></button>
       <button className={"btn-notif "+(notif==="granted"?"on":"")} onClick={askNotif} disabled={notif==="unsupported"}>
-        {notif==="granted"?"🔔 Erinnerung aktiv":"🔕 Browser-Erinnerung"}<small>{notif==="granted"?"solange App offen":"antippen"}</small></button></div>
-    {me?.start&&eins.some(e=>e.auto)&&<div className="autochip">🚗 Fahrzeug · Start: {me.start}</div>}
+        {notif==="granted"?tt("🔔 Erinnerung aktiv"):tt("🔕 Browser-Erinnerung")}<small>{notif==="granted"?tt("solange App offen"):tt("antippen")}</small></button></div>
+    {me?.start&&eins.some(e=>e.auto)&&<div className="autochip">{tt("🚗 Fahrzeug · Start:")} {me.start}</div>}
     {week&&(()=>{const freie=DAYS.map((day,d)=>({day,d,dd:dayDate(week.monday,d)}))
         .filter(x=>!eins.some(e=>e.tag===x.d)&&!isAbsent(abs,name,x.dd));
       return freie.length?(<div className="frei-strip">
         <span className="fs-l">🌿 {tt("Freie Tage:")}</span>
-        {freie.map(x=>(<span key={x.d} className="fs-day">{tt(DAYS_S[x.d])} {x.dd?String(x.dd.getDate()).padStart(2,"0")+"."+(x.dd.getMonth()+1)+".":""}</span>))}
+        {freie.map(x=>(<span key={x.d} className="fs-day">{tt(DAYS_S[x.d])} {x.dd?dateLabel(x.dd):""}</span>))}
       </div>):null;})()}
     {week&&<GanzeWocheLeiste anzahl={best.offene.length} busy={bstBusy} onAlle={wocheOk}/>}
     <div className="mdays">
@@ -4420,23 +4547,23 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
               <div className="mc-t"><b>{e.baustelle}</b><span className="mc-time">{e.uhrzeit}</span>
                 {e.wirk.label&&<span className={"wchip "+(e.status==="Ausfallschicht bezahlt"?"amber":"red")}>{tt(e.wirk.label)}</span>}</div>
               <div className="mc-r"><span className="tagfn">{e.funktion}</span><span className="mc-k">{e.kunde}{e.anr?` · ${e.anr}`:""}</span></div>
-              {e.tp&&<div className="mc-line">📍 Treffpunkt: <b>{e.tp}</b></div>}
-              {e.ap&&<div className="mc-line">👤 Ansprechpartner: <b>{e.ap}</b></div>}
+              {e.tp&&<div className="mc-line">{tt("📍 Treffpunkt:")} <b>{e.tp}</b></div>}
+              {e.ap&&<div className="mc-line">{tt("👤 Ansprechpartner:")} <b>{e.ap}</b></div>}
               {sak&&(sak.name===name
-                ?<div className="mc-sakra self">⭐ Du bist Sakra dieser Schicht ({sak.funktion})</div>
-                :<div className="mc-sakra">⭐ Sakra: <b>{sak.name}</b>{sak.tel?` · +${sak.tel}`:""}</div>)}
-              {kollegen.length>0&&<div className="mc-kollegen">👥 Mit: {kollegen.join(", ")}</div>}
+                ?<div className="mc-sakra self">{tt("⭐ Du bist Sakra dieser Schicht (")}{sak.funktion})</div>
+                :<div className="mc-sakra">{tt("⭐ Sakra:")} <b>{sak.name}</b>{sak.tel?` · +${sak.tel}`:""}</div>)}
+              {kollegen.length>0&&<div className="mc-kollegen">{tt("👥 Mit:")} {kollegen.join(", ")}</div>}
               {hw&&<div className="mc-hinweis">⚑ {hw}</div>}
-              {e.kritisch&&<div className="ma-warn">Einsatz als KRITISCH markiert — besondere Vorsicht.</div>}
+              {e.kritisch&&<div className="ma-warn">{tt("Einsatz als KRITISCH markiert — besondere Vorsicht.")}</div>}
               <SchichtBestaetigung e={e} status={bst} busy={bstBusy} onAntwort={antworte}/>
               <div className="mc-actions no-print">
-                {e.tp&&<a className="linkbtn" href={"https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(e.tp)} target="_blank" rel="noreferrer">🗺 Route</a>}
-                {(()=>{const t=(e.ap||"").replace(/[^0-9+]/g,"");return t.length>=8?<a className="linkbtn" href={"tel:"+t}>📞 Ansprechpartner</a>:null;})()}
+                {e.tp&&<a className="linkbtn" href={"https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(e.tp)} target="_blank" rel="noreferrer">{tt("🗺 Route")}</a>}
+                {(()=>{const t=(e.ap||"").replace(/[^0-9+]/g,"");return t.length>=8?<a className="linkbtn" href={"tel:"+t}>{tt("📞 Ansprechpartner")}</a>:null;})()}
                 {isToday&&(()=>{const a=anwesen[e.id];
                   return(<span className="anw-btns">
                     {[["unterwegs","🚗"],["vorort","🟢"],["feierabend","🏁"]].map(([s,ic])=>(
                       <button key={s} className={"anw"+(a&&a.st===s?" on":"")}
-                        onClick={()=>setAnwesen({...anwesen,[e.id]:{st:s,ts:new Date().toISOString(),name}})}>{ic} {s==="vorort"?"vor Ort":s}</button>))}
+                        onClick={()=>setAnwesen({...anwesen,[e.id]:{st:s,ts:new Date().toISOString(),name}})}>{ic} {s==="vorort"?tt("vor Ort"):tt(s)}</button>))}
                   </span>);})()}
               </div>
               {(()=>{const sak=sakraOf(week,e.block,d,data.stammdaten,all);
@@ -4444,21 +4571,21 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
                 const key=lnKey(week.tag,e.block,d);const rec=lnState[key];
                 if(!darfLn)return null;
                 return(<div className="mc-ln no-print">
-                  <span className="fns" style={{fontWeight:800}}>📄 LN:</span>
-                  {rec?(rec.st==="geprueft"?<span className="wchip" style={{background:"#E9F3EA",color:C.green}}>✓ geprüft</span>
-                    :rec.st==="abgelehnt"?<span className="wchip red">abgelehnt{rec.motiv?": "+rec.motiv:""}</span>
-                    :rec.st==="digital"?<span className="wchip" style={{background:"#E7EEF6",color:C.blue}}>digital erfasst</span>
-                    :<span className="wchip amber">hochgeladen ✓</span>):<span className="fns">fehlt</span>}
-                  {rec&&(rec.st==="hochgeladen"||rec.st==="digital")&&<button className="linkbtn" style={{color:C.red}} onClick={()=>{const nn={...lnState};if(rec.fileId)sSet("file:"+rec.fileId,null);delete nn[key];setLnState(nn);toast("LN entfernt");}}>{tt("entfernen")}</button>}
+                  <span className="fns" style={{fontWeight:800}}>{tt("📄 LN:")}</span>
+                  {rec?(rec.st==="geprueft"?<span className="wchip" style={{background:"#E9F3EA",color:C.green}}>{tt("✓ geprüft")}</span>
+                    :rec.st==="abgelehnt"?<span className="wchip red">{tt("abgelehnt")}{rec.motiv?": "+rec.motiv:""}</span>
+                    :rec.st==="digital"?<span className="wchip" style={{background:"#E7EEF6",color:C.blue}}>{tt("digital erfasst")}</span>
+                    :<span className="wchip amber">{tt("hochgeladen ✓")}</span>):<span className="fns">{tt("fehlt")}</span>}
+                  {rec&&(rec.st==="hochgeladen"||rec.st==="digital")&&<button className="linkbtn" style={{color:C.red}} onClick={()=>{const nn={...lnState};if(rec.fileId)sSet("file:"+rec.fileId,null);delete nn[key];setLnState(nn);toast(tt("LN entfernt"));}}>{tt("entfernen")}</button>}
                   {(!rec||rec.st==="abgelehnt")&&<>
                     <button className="linkbtn" onClick={()=>{const anr=(week.blocks[e.block]&&week.blocks[e.block].days[d]&&week.blocks[e.block].days[d].anr)||"";const iso=dd?isoDay(dd):isoDay(new Date());setLnForm({block:e.block,baustelle:e.baustelle,anr,von:iso,bis:iso});}}>{tt("hochladen")}</button>
                     <button className="linkbtn" onClick={()=>setLnState({...lnState,[key]:{st:"digital",wer:name,ts:new Date().toISOString()}})}>{tt("digital erfasst ✓")}</button></>}
                 </div>);})()}
               {dd&&dd<=new Date()&&e.wirk.zaehlt&&(()=>{const rec=ist[e.id];
                 return(<div className="mc-ln no-print">
-                  <span className="fns" style={{fontWeight:800}}>🕒 Ist:</span>
-                  {rec?<span className="fns">{rec.von}–{rec.bis} · {rec.st==="ok"?<span style={{color:C.green,fontWeight:800}}>bestätigt</span>:rec.st==="abgelehnt"?<span style={{color:C.red}}>abgelehnt</span>:"wird geprüft"}</span>
-                    :<span className="fns">wie geplant</span>}
+                  <span className="fns" style={{fontWeight:800}}>{tt("🕒 Ist:")}</span>
+                  {rec?<span className="fns">{rec.von}–{rec.bis} · {rec.st==="ok"?<span style={{color:C.green,fontWeight:800}}>{tt("bestätigt")}</span>:rec.st==="abgelehnt"?<span style={{color:C.red}}>{tt("abgelehnt")}</span>:tt("wird geprüft")}</span>
+                    :<span className="fns">{tt("wie geplant")}</span>}
                   <button className="linkbtn" onClick={()=>setIstOpen({...istOpen,[e.id]:!istOpen[e.id]})}>{istOpen[e.id]?tt("schließen"):tt("Zeiten erfassen")}</button>
                   {istOpen[e.id]&&(()=>{let v=(rec&&rec.von)||e.von||"";let b2=(rec&&rec.bis)||e.bis||"";
                     return(<span className="ist-form">
@@ -4468,23 +4595,23 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
                 </div>);})()}
               <button className="btn-problem" onClick={()=>{setProb({baustelle:e.baustelle,tag:d,date:dd});setPtxt("");}}>{tt("⚠ Problem auf dieser Baustelle melden")}</button>
               <button className="btn-problem" style={{background:"#FCF2E7",borderColor:"#EFD8BD",color:C.amber}}
-                onClick={()=>{const g=window.prompt("Warum kannst du nicht? (geht an die Einsatzleitung)");if(!g)return;
+                onClick={()=>{const g=window.prompt(tt("Warum kannst du nicht? (geht an die Einsatzleitung)"));if(!g)return;
                   setMsgs([...msgs,{id:uid(),maId:me?.id,name,from:"ma",topic:"allgemein",
                     text:`✋ ABSAGE · ${e.baustelle} · ${tt(DAYS[d])}${dd?" "+dateLabel(dd):""}: ${g}`,ts:new Date().toISOString(),rd:false,rm:true}]);
                   toast(tt("Absage gemeldet — die Einsatzleitung plant um"));}}>{tt("✋ Kann nicht — Einsatzleitung informieren")}</button>
               <div className="mc-acc">
                 <button className={"acc "+(open[ok+"p"]?"open":"")} onClick={()=>setOpen({...open,[ok+"p"]:!open[ok+"p"]})}>
                   {tt("🦺 PSA & Kleidung")} <i>{psaFor(data.stammdaten,e.funktion).length}</i><span className="chev">▾</span></button>
-                {open[ok+"p"]&&<><ul className="acc-list">{psaFor(data.stammdaten,e.funktion).map((x,i)=><li key={i}>{x}</li>)}</ul>
+                {open[ok+"p"]&&<><ul className="acc-list">{psaFor(data.stammdaten,e.funktion).map((x,i)=><li key={i}>{tt(x)}</li>)}</ul>
                   <label className="chk" style={{padding:"4px 0 2px 6px"}}><input type="checkbox" checked={!!psaq[e.id]}
                     onChange={ev=>setPsaq({...psaq,[e.id]:ev.target.checked?{ts:new Date().toISOString(),name}:undefined})}/>
                     {tt("PSA vollständig — hiermit bestätigt")}  {psaq[e.id]&&"✓"}</label></>}
                 <button className={"acc "+(open[ok+"s"]?"open":"")} onClick={()=>setOpen({...open,[ok+"s"]:!open[ok+"s"]})}>
                   {tt("🛡 Sicherheit")}<span className="chev">▾</span></button>
-                {open[ok+"s"]&&<ul className="acc-list safe">{safeFor(data.stammdaten,e.funktion).map((x,i)=><li key={i}>{x}</li>)}</ul>}
+                {open[ok+"s"]&&<ul className="acc-list safe">{safeFor(data.stammdaten,e.funktion).map((x,i)=><li key={i}>{tt(x)}</li>)}</ul>}
               </div></div>);})}
-        </div>);}):<Empty>Noch keine Wochen geplant.</Empty>}
-      {week&&!eins.length&&!DAYS.some((_,d)=>isAbsent(abs,name,dayDate(week.monday,d)))&&<Empty>Diese Woche hast du keine Einsätze — genieß die freie Zeit. 🌿</Empty>}
+        </div>);}):<Empty>{tt("Noch keine Wochen geplant.")}</Empty>}
+      {week&&!eins.length&&!DAYS.some((_,d)=>isAbsent(abs,name,dayDate(week.monday,d)))&&<Empty>{tt("Diese Woche hast du keine Einsätze — genieß die freie Zeit. 🌿")}</Empty>}
     </div>
     <div className="cbar">{week&&(()=>{  /* P2 : barre récap du tri-état (l'action passe par le repository) */
       if(!eins.some(e=>e.wirk.zaehlt))return<button className="cbtn" disabled>{tt("Diese Woche keine Einsätze")}</button>;
@@ -4503,12 +4630,12 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
           const url=`https://maps.google.com/?q=${pos.coords.latitude},${pos.coords.longitude}`;
           setMsgs([...msgs,{id:uid(),maId:me?.id,name,from:"ma",topic:"problem",
             text:`🚨 NOTFALL-STANDORT von ${name}: ${url}`,ts:new Date().toISOString(),rd:false,rm:true}]);
-          toast(tt("Standort an die Einsatzleitung gesendet"));},()=>toast(tt("Standort nicht verfügbar"),"warn"));}}>📍 Meinen Standort senden</button>
+          toast(tt("Standort an die Einsatzleitung gesendet"));},()=>toast(tt("Standort nicht verfügbar"),"warn"));}}>{tt("📍 Meinen Standort senden")}</button>
     </div>
     <input ref={lnFileRef} type="file" accept="image/*,application/pdf" style={{display:"none"}} onChange={upLn}/>
     {lnForm&&<div className="modal-bg" onClick={ev=>ev.target===ev.currentTarget&&setLnForm(null)}>
       <div className="modal"><div className="modal-h"><span className="antrag-ic" style={{background:C.green}}>📄</span>
-        <b>{tt("Leistungsnachweis hochladen")}</b><button className="m-x" onClick={()=>setLnForm(null)}>×</button></div>
+        <b>{tt("Leistungsnachweis hochladen")}</b><button className="m-x" onClick={()=>setLnForm(null)}>{tt("×")}</button></div>
         <label className="lbl">{tt("Baustelle")}</label>
         <input className="inp" value={lnForm.baustelle||""} readOnly/>
         <label className="lbl">{tt("A-Nummer")}</label>
@@ -4524,10 +4651,10 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
       </div></div>}
     {prob&&<div className="modal-bg" onClick={e=>e.target===e.currentTarget&&setProb(null)}>
       <div className="modal"><div className="modal-h"><span className="antrag-ic" style={{background:C.red}}>⚠</span>
-        <b>Problem melden — {prob.baustelle} · {tt(DAYS[prob.tag])}{prob.date?" "+dateLabel(prob.date):""}</b>
-        <button className="m-x" onClick={()=>setProb(null)}>×</button></div>
+        <b>{tt("Problem melden —")} {prob.baustelle} · {tt(DAYS[prob.tag])}{prob.date?" "+dateLabel(prob.date):""}</b>
+        <button className="m-x" onClick={()=>setProb(null)}>{tt("×")}</button></div>
         <div style={{padding:"14px 18px 22px"}}>
-          <label className="lbl">Was ist los? (geht sofort an die Einsatzleitung)</label>
+          <label className="lbl">{tt("Was ist los? (geht sofort an die Einsatzleitung)")}</label>
           <textarea className="inp ta" rows={4} value={ptxt} onChange={e=>setPtxt(e.target.value)}
             placeholder={tt("z. B. Sicherungsmaterial defekt · Zufahrt blockiert · Kollege nicht erschienen …")}/>
           <div className="m-actions"><button className="btn-ghost" onClick={()=>setProb(null)}>{tt("Abbrechen")}</button>
@@ -4569,15 +4696,15 @@ function MaStunden({data,name,antraege}){
       {seg==="tag"&&(proTag.length?proTag.map(r=>(
         <div key={isoDay(r.date)} className="drow"><span className="b" style={{minWidth:62}}>{dateLabel(r.date)}</span>
           <span className="grow fns">{[...r.bst].join(" · ")}</span>
-          <span className="b mono">{fmtH(r.net)} h</span></div>)):<Empty>Noch keine Einsätze.</Empty>)}
+          <span className="b mono">{fmtH(r.net)} h</span></div>)):<Empty>{tt("Noch keine Einsätze.")}</Empty>)}
       {seg==="woche"&&(proWoche.length?proWoche.map(r=>(
         <div key={r.tag} className={"drow"+(r.n?"":" dim")}><span className="grow b">{r.label}</span>
           <span className="fns">{r.n} {tt("Einsätze")}</span>
-          <span className="b mono">{fmtH(r.net)} h</span></div>)):<Empty>Noch keine Wochen geplant.</Empty>)}
+          <span className="b mono">{fmtH(r.net)} h</span></div>)):<Empty>{tt("Noch keine Wochen geplant.")}</Empty>)}
       {seg==="monat"&&(proMonat.length?proMonat.map(r=>(
         <div key={r.mk} className="drow"><span className="grow b">{monthLabel(r.mk)}</span>
           <span className="fns">{r.n} {tt("Einsätze")}</span>
-          <span className="b mono">{fmtH(r.net)} h</span></div>)):<Empty>Noch keine Einsätze.</Empty>)}
+          <span className="b mono">{fmtH(r.net)} h</span></div>)):<Empty>{tt("Noch keine Einsätze.")}</Empty>)}
     </Sec>
     <Sec n="Q" t="NETTO-STUNDEN JE WOCHE" sub="Geleistete Netto-Stunden (ohne Pausen) je geladener Woche — erkennbar, ob Auslastung wächst oder fällt.">
       <div className="drow"><span className="grow b">{tt("Netto-Stunden")}</span><span className="b mono">{fmtH(qNet)} h</span></div>
@@ -4601,7 +4728,7 @@ function MaStunden({data,name,antraege}){
           {uebertrag>0&&<div className="drow"><span className="grow b">{tt("Übertrag aus")} {yr-1} <span className="fns">({tt("verfällt")} 31.03.{yr})</span></span><span className="mono" style={{color:C.amber}}>+{uebertrag} {tt("Tage")}</span></div>}
           <div className="drow"><span className="grow b">{tt("Resturlaub verfügbar")}</span><span className="b" style={{color:rest<5?C.amber:C.green}}>{rest} {tt("Tage")}</span></div>
           <div className="drow" style={{marginTop:6,borderTop:"1px solid "+C.lineSoft,paddingTop:8}}>
-            <span className="grow b">Stundenkonto — {data.weeks.length} Wochen × {ziel} h Ziel</span>
+            <span className="grow b">{tt("Stundenkonto —")} {data.weeks.length} {tt("Wochen ×")} {ziel} {tt("h Ziel")}</span>
             <span className="b" style={{color:saldo>=0?C.green:C.red}}>{saldo>=0?"+":"−"}{fmtH(Math.abs(saldo))} h</span></div>
           <div className="hint">{tt("Resturlaub aus dem Vorjahr verfällt am 31.03. — zählt genehmigte Urlaubsanträge aus der App.")}</div>
         </>);})()}</Sec>
@@ -4631,7 +4758,7 @@ function MaChat({data,name,me,msgs,setMsgs,toast}){
   return(<div className="chatwrap">
     <div className="seg2 wide">
       <button className={seg==="team"?"on":""} onClick={()=>setSeg("team")}>👥 {tt("Schichten")}</button>
-      <button className={seg==="dispo"?"on":""} onClick={()=>setSeg("dispo")}>Disposition</button></div>
+      <button className={seg==="dispo"?"on":""} onClick={()=>setSeg("dispo")}>{tt("Disposition")}</button></div>
     {/* P6 : Schwarzes Brett refondé — annonces ciblées + accusés de lecture. */}
     <MaAnschlaege me={me} istSakra={istSakra(data,name)} toast={toast}/>
     {seg==="team"?(
@@ -4646,10 +4773,10 @@ function MaChat({data,name,me,msgs,setMsgs,toast}){
               <button className="linkbtn" onClick={()=>{const t=clean(edT);if(!t)return;setMsgs(msgs.map(x=>x.id===m.id?{...x,text:t,edit:new Date().toISOString()}:x));setEdD(null);}}>OK</button>
               <button className="linkbtn" onClick={()=>setEdD(null)}>✕</button></span>
             :<div className="bub-t">{m.text}{m.edit&&<i className="fns" style={{fontSize:9}}> ({tt("bearbeitet")})</i>}</div>}
-          <div className="bub-m">{m.from==="dispo"?"Disposition · ":""}<i className="topic-chip" style={{background:TOPIC_C[msgTopic(m)]}}>{TOPICS[msgTopic(m)]}</i>{new Date(m.ts).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}
+          <div className="bub-m">{m.from==="dispo"?tt("Disposition ·"):""}<i className="topic-chip" style={{background:TOPIC_C[msgTopic(m)]}}>{TOPICS[msgTopic(m)]}</i>{new Date(m.ts).toLocaleString(activeLocale(),{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}
             {frisch&&edD!==m.id&&<span className="msg-editbar"><button className="linkbtn" style={{marginLeft:8,fontSize:10}} onClick={()=>{setEdD(m.id);setEdT(m.text);}}>✎</button>
               <button className="linkbtn del" style={{fontSize:10}} onClick={()=>{if(confirm(tt("Diese Nachricht löschen?")))setMsgs(msgs.filter(x=>x.id!==m.id));}}>🗑</button></span>}</div>
-        </div>);}):<Empty>Noch keine Mitteilungen mit der Disposition.</Empty>}
+        </div>);}):<Empty>{tt("Noch keine Mitteilungen mit der Disposition.")}</Empty>}
         <div ref={endRef}/></div>
       <div className="chat-input big">
         <textarea className="inp chat-ta" rows={3} placeholder={`Mitteilung (${TOPICS[dtopic]}) an die Disposition …`} value={txt}
@@ -4660,7 +4787,7 @@ function MaChat({data,name,me,msgs,setMsgs,toast}){
           <span className="grow"/>
           <button className="btn-prim sendbtn" onClick={sendDispo}>{I.send}</button></div></div>
       <div className="chat-note">✎ {tt("Eigene Nachrichten kannst du 30 Minuten lang bearbeiten oder löschen.")}</div>
-      <div className="hint">Das Thema steuert, wer antwortet: Lohn → Lohnbüro · Kraftstoff → Kraftstoff-Verantwortlicher · Material → Materialverwaltung · Allgemein/Problem → Einsatzleitung.</div>
+      <div className="hint">{tt("Das Thema steuert, wer antwortet: Lohn → Lohnbüro · Kraftstoff → Kraftstoff-Verantwortlicher · Material → Materialverwaltung · Allgemein/Problem → Einsatzleitung.")}</div>
     </>)}
   </div>);
 }
@@ -4680,24 +4807,27 @@ function MaAntraege({antraege,name,setModal,me,data,toast,setLnState,oeffne}){
   if(bereich==="ln")
     return<SakraLnBereich data={data} name={name} me={me} toast={toast} onSync={lnSync}
       onZurueck={()=>setBereich(null)}/>;
-  // P5 : Tausch/Vorschuss + Check-in via le module antraege (table sonstige_antraege).
-  if(bereich==="sonstige"){const twi=weekIndexForDate(data,today0());
+  // P5 : trois dossiers distincts. Tausch et Vorschuss ne partagent plus le
+  // même écran ; le Check-in reste une action autonome.
+  if(["tausch","vorschuss","checkin"].includes(bereich)){const twi=weekIndexForDate(data,today0());
     return<MaSonstigeAntraege me={me} mitarbeiter={data.stammdaten.mitarbeiter}
-      week={twi>=0?data.weeks[twi]:null} toast={toast} onZurueck={()=>setBereich(null)}/>;}
+      week={twi>=0?data.weeks[twi]:null} toast={toast} ansicht={bereich} onZurueck={()=>setBereich(null)}/>;}
   return(<div>
-    <div className="antr-btns four">
+    <div className="antr-btns four antr-separated">
       <button className="kf-entry" onClick={()=>setBereich("kraftstoff")}>⛽<span>{tt("Kraftstoff")}</span></button>
       {sakra&&<button className="kf-entry" onClick={()=>setBereich("ln")}>⭐<span>{tt("Leistungsnachweise")}</span></button>}
       <button onClick={()=>setModal("urlaub")}>🏖<span>{tt("Urlaub")}</span></button>
       <button onClick={()=>setModal("krank")}>🤒<span>{tt("Krankmeldung")}</span></button>
       <button onClick={()=>setModal("gespraech")}>💬<span>{tt("Gespräch")}</span></button>
-      <button className="kf-entry" onClick={()=>setBereich("sonstige")}>🔄<span>{tt("Tausch/Vorschuss & Check-in")}</span></button></div>
+      <button className="kf-entry antr-tausch" onClick={()=>setBereich("tausch")}>🔄<span>{tt("Schicht-Tausch")}</span><small>{tt("Eigener Bereich")}</small></button>
+      <button className="kf-entry antr-vorschuss" onClick={()=>setBereich("vorschuss")}>💶<span>{tt("Vorschuss")}</span><small>{tt("Eigener Bereich")}</small></button>
+      <button className="kf-entry antr-checkin" onClick={()=>setBereich("checkin")}>📍<span>{tt("Check-in")}</span><small>{tt("Ich bin vor Ort")}</small></button></div>
     {meine.length?<div className="antr-list">{meine.map(a=>{const M=ANTRAG_META[a.typ]||ANTRAG_META.urlaub;
       return(<div key={a.id} className="antr-item">
         <span className="antrag-ic sm" style={{background:M.c}}>{M.ic}</span>
-        <div className="grow"><b>{tt(M.label)}</b><span className="antr-detail">{a.detail}{a.betrag?` · ${euro(a.betrag)}`:""}{a.von?` · ${a.von}→${a.bis||a.von}`:""}{a.fileId?" · 📎 AU":""}</span></div>
+        <div className="grow"><b>{tt(M.label)}</b><span className="antr-detail">{a.detail}{a.betrag?` · ${euro(a.betrag)}`:""}{a.von?` · ${a.von}→${a.bis||a.von}`:""}{a.fileId?tt("· 📎 AU"):""}</span></div>
         <span className={"st-chip "+a.status}>{tt(a.status)}</span></div>);})}</div>
-      :<Empty>Noch keine Anträge.</Empty>}
+      :<Empty>{tt("Noch keine Anträge.")}</Empty>}
   </div>);
 }
 
@@ -4712,7 +4842,7 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
   const[bump,setBump]=useState(0);
   const[qn,setQn]=useState("");const[qd,setQd]=useState("");const[qf,setQf]=useState(null);
   const[busyPw,setBusyPw]=useState(false);const[showP,setShowP]=useState(false);
-  if(!me)return<Empty>Profil nicht gefunden.</Empty>;
+  if(!me)return<Empty>{tt("Profil nicht gefunden.")}</Empty>;
   const meineQ=(qualis||[]).filter(q=>q.maId===me.id).sort((a,b)=>String(a.ablauf||"9999").localeCompare(String(b.ablauf||"9999")));
   const addQuali=async()=>{const n=clean(qn);if(!n)return toast(tt("Bezeichnung angeben"),"warn");
     try{let fileId,fname;
@@ -4740,9 +4870,9 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
         <Avatar id={me.id} name={me.name} size={84}/>
         <label className="btn-ghost filebtn">{I.camera}<span>{tt("Foto ändern")}</span>
           <input type="file" accept="image/*" style={{display:"none"}} onChange={upFoto}/></label>
-        {FOTO[me.id]&&<button className="btn-ghost" style={{color:C.red}} onClick={async()=>{await sSet("foto:"+me.id,null);delete FOTO[me.id];setBump(b=>b+1);toast("Profilfoto entfernt");}}>🗑 Foto entfernen</button>}
+        {FOTO[me.id]&&<button className="btn-ghost" style={{color:C.red}} onClick={async()=>{await sSet("foto:"+me.id,null);delete FOTO[me.id];setBump(b=>b+1);toast("Profilfoto entfernt");}}>{tt("🗑 Foto entfernen")}</button>}
       </div>
-      <div className="hint">Dein Foto sehen deine Kolleginnen und Kollegen im Team-Chat sowie die Disposition.</div></Sec>
+      <div className="hint">{tt("Dein Foto sehen deine Kolleginnen und Kollegen im Team-Chat sowie die Disposition.")}</div></Sec>
     {(()=>{const soc=data.stammdaten.social||{};
       if(!(soc.facebook||soc.instagram||soc.tiktok))return null;
       const href=u=>/^https?:\/\//i.test(u)?u:("https://"+u);
@@ -4756,43 +4886,43 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
       {meine.length?meine.map(l=>(<div key={l.id} className="drow">
         <span className="b w150">{monthLabel(l.monat)}</span><span className="grow fns">{l.fname}</span>
         <button className="linkbtn" onClick={()=>down(l)}>{tt("Herunterladen")}</button></div>))
-        :<Empty>Noch keine Lohnabrechnungen abgelegt — die Disposition stellt sie hier bereit.</Empty>}</Sec>
+        :<Empty>{tt("Noch keine Lohnabrechnungen abgelegt — die Disposition stellt sie hier bereit.")}</Empty>}</Sec>
     <Sec n="☰" t="MEINE DATEN" sub="Startpunkt/Adresse und Telefon kannst du selbst pflegen — die Änderung landet sofort in den Stammdaten der Disposition (auch Basis der Kraftstoff-Berechnung).">
-      <div className="prof-row"><span>Name</span><b>{me.name}</b></div>
-      <label className="lbl">Startpunkt / Adresse
+      <div className="prof-row"><span>{tt("Name")}</span><b>{me.name}</b></div>
+      <label className="lbl">{tt("Startpunkt / Adresse")}
         <input className="inp" defaultValue={me.start||""} placeholder={tt("Straße Nr., PLZ Ort")}
           onBlur={e=>{const v=clean(e.target.value);if(v!==(me.start||"")){updMe({start:v});toast(tt("Startpunkt aktualisiert — Stammdaten angepasst ✓"));}}}/></label>
-      <label className="lbl">Telefon
+      <label className="lbl">{tt("Telefon")}
         <input className="inp" inputMode="tel" defaultValue={me.tel?"+"+me.tel:""} placeholder={tt("+49 …")}
           onBlur={e=>{const v=normTel(e.target.value);if(v!==(me.tel||"")){updMe({tel:v});toast(tt("Telefon aktualisiert — Stammdaten angepasst ✓"));}}}/></label></Sec>
     <Sec n="🎓" t="MEINE NACHWEISE (SEHTEST, TAUGLICHKEIT …)"
       sub="Mit Ablaufdatum hinterlegen — die Disposition wird 30 Tage vor Ablauf automatisch gewarnt.">
       {meineQ.length?meineQ.map(q=>{const dl=q.ablauf?Math.floor((revDate(q.ablauf)-today0())/86400000):null;
         return(<div key={q.id} className="drow"><span className="b w150">{q.name}</span>
-          <span className="mono">{q.ablauf||"ohne Ablauf"}</span>
-          {dl!=null&&dl<30&&<span className={"wchip "+(dl<0?"red":"amber")}>{dl<0?"abgelaufen":`noch ${dl} Tage`}</span>}
+          <span className="mono">{q.ablauf||tt("ohne Ablauf")}</span>
+          {dl!=null&&dl<30&&<span className={"wchip "+(dl<0?"red":"amber")}>{dl<0?tt("abgelaufen"):`noch ${dl} Tage`}</span>}
           {q.fileId&&<button className="linkbtn" onClick={async()=>{const f=await getFile(q.fileId);
             if(!f)return toast(tt("Datei nicht gefunden"),"err");downloadDataUrl(f.name||q.name,f.data);}}>{tt("ansehen")}</button>}
-          <button className="edp-del" onClick={()=>setQualis((qualis||[]).filter(x=>x.id!==q.id))}>×</button></div>);})
-        :<Empty>Noch keine Nachweise hinterlegt.</Empty>}
+          <button className="edp-del" onClick={()=>setQualis((qualis||[]).filter(x=>x.id!==q.id))}>{tt("×")}</button></div>);})
+        :<Empty>{tt("Noch keine Nachweise hinterlegt.")}</Empty>}
       <div className="fin-form" style={{marginTop:10}}>
         <input className="inp" placeholder={tt("Bezeichnung (z. B. Sehtest G25)")} value={qn} onChange={e=>setQn(e.target.value)}/>
         <input className="inp" type="date" title={tt("Ablaufdatum")} value={qd} onChange={e=>setQd(e.target.value)}/>
-        <label className="btn-ghost filebtn">{I.doc}<span>{qf?.name||"Datei (optional)"}</span>
+        <label className="btn-ghost filebtn">{I.doc}<span>{qf?.name||tt("Datei (optional)")}</span>
           <input type="file" accept="image/*,application/pdf" style={{display:"none"}} onChange={e=>setQf(e.target.files?.[0]||null)}/></label>{qf&&<button type="button" className="linkbtn" style={{color:C.red}} onClick={()=>setQf(null)}>✕</button>}
         <button className="btn-prim" style={{width:"auto"}} onClick={addQuali}>{tt("Speichern")}</button></div></Sec>
     <Sec n="🌐" t="SPRACHE, GEBURTSTAG & NOTFALLKONTAKT">
-      <label className="lbl">Sprache der App (Mitarbeiter-Ansicht)
+      <label className="lbl">{tt("Sprache der App (Mitarbeiter-Ansicht)")}
         <select className="inp" value={me.sprache||"de"} onChange={e=>{updMe({sprache:e.target.value});toast(tt("Sprache gespeichert"));}}>
           {LANGS.map(([k,l])=><option key={k} value={k}>{l}</option>)}</select></label>
       <label className="lbl">{tt("Geburtstag")} 🎂
         <input className="inp" type="date" defaultValue={me.geburtstag||""}
           onBlur={e=>{const v=e.target.value;if(v!==(me.geburtstag||"")){updMe({geburtstag:v});toast(tt("Geburtstag gespeichert — wir denken an dich!"));}}}/></label>
-      <label className="lbl">Notfallkontakt — Name
+      <label className="lbl">{tt("Notfallkontakt — Name")}
         <input className="inp" defaultValue={me.notfallName||""} onBlur={e=>{const v=clean(e.target.value);if(v!==(me.notfallName||"")){updMe({notfallName:v});toast(tt("Notfallkontakt gespeichert"));}}} placeholder={tt("z. B. Ehepartner, Eltern …")}/></label>
-      <label className="lbl">Notfallkontakt — Telefon
+      <label className="lbl">{tt("Notfallkontakt — Telefon")}
         <input className="inp" inputMode="tel" defaultValue={me.notfallTel||""} onBlur={e=>{const v=normTel(e.target.value);if(v!==(me.notfallTel||"")){updMe({notfallTel:v});toast(tt("Notfallkontakt gespeichert"));}}} placeholder={tt("+49 …")}/></label>
-      <div className="hint">Den Notfallkontakt sehen nur Geschäftsführung, Einsatzleitung und Administrator — für den Ernstfall.</div></Sec>
+      <div className="hint">{tt("Den Notfallkontakt sehen nur Geschäftsführung, Einsatzleitung und Administrator — für den Ernstfall.")}</div></Sec>
     <Sec n="📅" t="MEINE VERFÜGBARKEIT — NÄCHSTE 3 WOCHEN"
       sub="Antippen zum Wechseln: frei → ✚ möchte gern arbeiten → ✕ nicht verfügbar. Die Disposition sieht das live bei der Planung.">
       <div className="verf-grid">
@@ -4803,7 +4933,7 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
             <span className="vd-d">{d.getDate()}.{d.getMonth()+1}.</span>
             <span className="vd-s">{v==="nein"?"✕":v==="plus"?"✚":"✓"}</span></button>);})}
       </div>
-      <div className="hint" style={{marginTop:8}}>✓ frei · ✚ möchte gern zusätzlich arbeiten · ✕ nicht verfügbar. Kein Ersatz für einen Urlaubsantrag!</div></Sec>
+      <div className="hint" style={{marginTop:8}}>{tt("✓ frei · ✚ möchte gern zusätzlich arbeiten · ✕ nicht verfügbar. Kein Ersatz für einen Urlaubsantrag!")}</div></Sec>
     {!viewAs&&<Sec n="🔔" t={tt("BENACHRICHTIGUNGEN")}
       sub={tt("Push aufs Handy — Schicht-Zuweisungen, Änderungen und Erinnerungen, auch bei geschlossener App.")}>
       <PushOptIn toast={toast}/></Sec>}
@@ -4894,7 +5024,7 @@ function AntragModal({typ,onClose,onSubmit,shifts}){
   return(<div className="modal-bg" onClick={e=>e.target===e.currentTarget&&onClose()}>
     <div className="modal">
       <div className="modal-h"><span className="antrag-ic" style={{background:M.c}}>{M.ic}</span>
-        <b>{tt(M.label)}</b><button className="m-x" onClick={onClose}>×</button></div>
+        <b>{tt(M.label)}</b><button className="m-x" onClick={onClose}>{tt("×")}</button></div>
       {typ==="urlaub"&&<>
         <label className="lbl">{tt("Art")}</label>
         <select className="inp" value={art} onChange={e=>setArt(e.target.value)}>
@@ -4909,33 +5039,33 @@ function AntragModal({typ,onClose,onSubmit,shifts}){
             onChange={e=>setFname(e.target.files?.[0]?.name||"")}/></label>
         {fname&&<button type="button" className="linkbtn" style={{color:C.red}} onClick={()=>{if(fRef.current)fRef.current.value="";setFname("");}}>✕ {tt("Datei entfernen")}</button>}</>}
       {typ==="krank"&&<>
-        <div className="row2"><div><label className="lbl">Krank von</label><input type="date" className="inp" value={von} onChange={e=>setVon(e.target.value)}/></div>
-          <div><label className="lbl">Bis (voraussichtlich)</label><input type="date" className="inp" value={bis} onChange={e=>setBis(e.target.value)}/></div></div>
-        <label className="lbl">AU-Bescheinigung (Foto oder PDF)</label>
-        <label className="btn-ghost filebtn full">{I.camera}<span>{fname||"Foto / PDF auswählen"}</span>
+        <div className="row2"><div><label className="lbl">{tt("Krank von")}</label><input type="date" className="inp" value={von} onChange={e=>setVon(e.target.value)}/></div>
+          <div><label className="lbl">{tt("Bis (voraussichtlich)")}</label><input type="date" className="inp" value={bis} onChange={e=>setBis(e.target.value)}/></div></div>
+        <label className="lbl">{tt("AU-Bescheinigung (Foto oder PDF)")}</label>
+        <label className="btn-ghost filebtn full">{I.camera}<span>{fname||tt("Foto / PDF auswählen")}</span>
           <input ref={fRef} type="file" accept="image/*,application/pdf" style={{display:"none"}}
             onChange={e=>setFname(e.target.files?.[0]?.name||"")}/></label>
-        {fname&&<button type="button" className="linkbtn" style={{color:C.red}} onClick={()=>{if(fRef.current)fRef.current.value="";setFname("");}}>✕ Datei entfernen</button>}
+        {fname&&<button type="button" className="linkbtn" style={{color:C.red}} onClick={()=>{if(fRef.current)fRef.current.value="";setFname("");}}>{tt("✕ Datei entfernen")}</button>}
         <label className="lbl">{tt("Anmerkung (optional)")}</label>
         <textarea className="inp ta" rows={3} value={detail} onChange={e=>setDetail(e.target.value)} placeholder={tt("z. B. Arzttermin Montag")}/>
-        <div className="hint" style={{marginTop:8}}>Geht direkt an die Disposition. Nach Bestätigung wirst du im Plan automatisch als abwesend geführt. Die AU kannst du auch später nachreichen.</div></>}
+        <div className="hint" style={{marginTop:8}}>{tt("Geht direkt an die Disposition. Nach Bestätigung wirst du im Plan automatisch als abwesend geführt. Die AU kannst du auch später nachreichen.")}</div></>}
       {typ==="gespraech"&&<>
-        <label className="lbl">Thema / Wunschtermin</label>
+        <label className="lbl">{tt("Thema / Wunschtermin")}</label>
         <textarea className="inp ta" rows={3} value={detail} onChange={e=>setDetail(e.target.value)} placeholder={tt("z. B. Gespräch über Einsatzgebiet, gern Di/Mi")}/></>}
       {typ==="vorschuss"&&<>
-        <label className="lbl">Betrag (€)</label>
+        <label className="lbl">{tt("Betrag (€)")}</label>
         <input className="inp" type="number" value={betrag} onChange={e=>setBetrag(e.target.value)} placeholder={tt("z. B. 300")}/>
         <label className="lbl">{tt("Anmerkung (optional)")}</label>
         <textarea className="inp ta" rows={3} value={detail} onChange={e=>setDetail(e.target.value)} placeholder={tt("Optional …")}/></>}
       {typ==="tausch"&&<>
-        <label className="lbl">Welche Schicht?</label>
+        <label className="lbl">{tt("Welche Schicht?")}</label>
         <select className="inp" value={von} onChange={e=>setVon(e.target.value)}>
           <option value="">{tt("— Schicht wählen —")}</option>
           {(shifts||[]).map((s,i)=>{const lbl=`${tt(DAYS_S[s.tag])} ${dateLabel(s.start)} · ${s.baustelle} (${s.funktion||"—"})`;
             return<option key={i} value={lbl}>{lbl}</option>;})}</select>
-        <label className="lbl">Tausch-Wunsch (mit wem / warum)</label>
+        <label className="lbl">{tt("Tausch-Wunsch (mit wem / warum)")}</label>
         <textarea className="inp ta" rows={3} value={detail} onChange={e=>setDetail(e.target.value)} placeholder={tt("z. B. mit Saad tauschen — Familientermin")}/>
-        <div className="hint" style={{marginTop:8}}>Die Einsatzleitung entscheidet und trägt den Plan um — die Antwort siehst du hier unter „Anträge“.</div></>}
+        <div className="hint" style={{marginTop:8}}>{tt("Die Einsatzleitung entscheidet und trägt den Plan um — die Antwort siehst du hier unter „Anträge“.")}</div></>}
       <div className="m-actions">
         <button className="btn-ghost" onClick={onClose} disabled={busy}>{tt("Abbrechen")}</button>
         <button className="btn-prim" style={{width:"auto"}} onClick={ok} disabled={busy}>{busy?tt("Wird gesendet …"):tt("Senden")}</button></div>
@@ -4945,4 +5075,3 @@ function AntragModal({typ,onClose,onSubmit,shifts}){
 
 
 // --- Montage assure par src/main.jsx (App deja exporte plus haut) ---
-

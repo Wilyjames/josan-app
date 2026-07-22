@@ -19,6 +19,7 @@
 // ============================================================
 import { sGet, sSet, DEMO } from "../../lib/storage.js";
 import { DISPO_ALLOW } from "../../lib/roles.js";
+import { queryClient } from "../../data/queryClient.js";
 import { hinweiseZuNotifications, wendeStatusAn, wirdGeliefert } from "./logic.js";
 
 export function notificationsBackend() {
@@ -88,6 +89,14 @@ export function demoSeed(now = new Date()) {
       titel: "Rechnung bezahlt", created_at: vor(52), gelesen_am: vor(48),
       text: "Nr. 26010 · Kaiserslautern Hbf — 3.808 € eingegangen.",
       ziel: { view: "finanzen" } },
+    { id: "dn11", an: "dispo:material", typ: "material_bestand_niedrig", prioritaet: "kritisch",
+      titel: "Mindestbestand unterschritten", created_at: vor(1), deadline: in_(12),
+      text: "Leitkegel 75 cm: Bestand 18, Mindestbestand 40 — bitte nachbestellen.",
+      ziel: { view: "material" } },
+    { id: "dn12", an: "dispo:material", typ: "material_rueckgabe_faellig", prioritaet: "wichtig",
+      titel: "Material-Rückgabe fällig", created_at: vor(3), deadline: in_(8),
+      text: "ATWS-Signalgeber · Karlsruhe Gbf · zuletzt bei Daniel Hebinger.",
+      ziel: { view: "material" } },
     // ---- Mitarbeiter (ma:* = tous, sinon ciblé) ----
     { id: "mn01", an: "ma:*", typ: "schicht_zuweisung", prioritaet: "wichtig",
       titel: "Neue Schicht zugewiesen", created_at: vor(4), deadline: in_(24),
@@ -117,6 +126,10 @@ export function demoSeed(now = new Date()) {
       titel: "Tankbeleg fehlt", created_at: vor(6), deadline: in_(36),
       text: "Transaktion Speyer Bf (62,40 €) — bitte Tankbeleg fotografieren und Betrag eintragen.",
       ziel: { tab: "antr", bereich: "kraftstoff" } },
+    { id: "mn12", an: "ma:daniel-hebinger", typ: "material_rueckgabe_faellig", prioritaet: "wichtig",
+      titel: "Material-Rückgabe fällig", created_at: vor(3), deadline: in_(8),
+      text: "ATWS-Signalgeber · 1 Stück · Karlsruhe Gbf — bitte ins Lager zurückbringen.",
+      ziel: { tab: "material" } },
   ];
 }
 
@@ -181,7 +194,9 @@ const demo = {
       prioritaet: "info",
       ...n,
     };
-    demoStore = [...demoListe(), neu];
+    demoStore = n && n.id
+      ? [...demoListe().filter((x) => x.id !== n.id), neu]
+      : [...demoListe(), neu];
     return neu;
   },
 };
@@ -256,7 +271,8 @@ const kv = {
       ...n,
     };
     const alt = await sGet(KV_NOTIF_V2_KEY, []);
-    await sSet(KV_NOTIF_V2_KEY, [...(alt || []), neu].slice(-200)); // borné
+    const basis = n && n.id ? (alt || []).filter((x) => x.id !== n.id) : (alt || []);
+    await sSet(KV_NOTIF_V2_KEY, [...basis, neu].slice(-200)); // borné
     return neu;
   },
 };
@@ -363,5 +379,9 @@ export const notificationsRepository = {
   async savePushSubscription(sub, userAgent) { return backends[notificationsBackend()].savePushSubscription(sub, userAgent); },
   async deletePushSubscription(endpoint) { return backends[notificationsBackend()].deletePushSubscription(endpoint); },
   async hatPushSubscription(endpoint) { return backends[notificationsBackend()].hatPushSubscription(endpoint); },
-  async sende(n) { return backends[notificationsBackend()].sende(n); },
+  async sende(n) {
+    const r = await backends[notificationsBackend()].sende(n);
+    queryClient.invalidateQueries({ queryKey: ["notifications"] });
+    return r;
+  },
 };

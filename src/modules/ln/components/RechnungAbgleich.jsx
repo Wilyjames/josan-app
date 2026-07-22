@@ -301,7 +301,7 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast }) {
             </div>
             <div className="rg-g">{e.anrs.join(", ") || tt("ohne A-Nr.")}{e.kunden.length ? " · " + e.kunden.join(", ") : ""}</div>
             <div className="rg-vs">
-              <span className="rg-num">Nr. {e.vorschlag.nr}</span>
+              <span className="rg-num">{tt("Nr.")} {e.vorschlag.nr}</span>
               <b>{eur(e.vorschlag.betrag)}</b>
               <span className="fns">{e.vorschlag.kunde || ""} · {e.vorschlag.status || "—"}</span>
             </div>
@@ -324,7 +324,7 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast }) {
               <div className="rg-h">
                 <b className="rg-t">🏗 {e.title}</b>
                 <span className="grow" />
-                {e.vorschlag && e.vorschlag.nr && <span className="wchip slate">Nr. {e.vorschlag.nr}</span>}
+                {e.vorschlag && e.vorschlag.nr && <span className="wchip slate">{tt("Nr.")} {e.vorschlag.nr}</span>}
                 <span className="wchip slate">{tt("abgelehnt")}</span>
               </div>
               <div className="rg-g">{e.anrs.join(", ") || tt("ohne A-Nr.")}{e.kunden.length ? " · " + e.kunden.join(", ") : ""}</div>
@@ -348,7 +348,7 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast }) {
             <div className="rg-h">
               <b className="rg-t">🏗 {e.title}</b>
               <span className="grow" />
-              {e.rechnr && <span className="wchip red">Nr. {e.rechnr}</span>}
+              {e.rechnr && <span className="wchip red">{tt("Nr.")} {e.rechnr}</span>}
               <span className="wchip amber">{tt("manuell")}</span>
             </div>
             <div className="rg-g">{e.anrs.join(", ") || tt("ohne A-Nr.")}{e.kunden.length ? " · " + e.kunden.join(", ") : ""}</div>
@@ -368,10 +368,10 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast }) {
         {zugeordnet.length ? zugeordnet.map((e) => (
           <div key={e.key} className="drow">
             <span className="b w150">{e.title}</span>
-            <span className="wchip green" style={{ fontFamily: "ui-monospace" }}>Nr. {e.rechnr}</span>
+            <span className="wchip green" style={{ fontFamily: "ui-monospace" }}>{tt("Nr.")} {e.rechnr}</span>
             <span className="grow fns">{e.imRegister ? `${eur(e.betrag)} · ${tt("im Register")}` : tt("nicht im Register")}
               {e.bestaetigt && e.zrec ? ` · ${e.zrec.manuell ? tt("manuell") : tt("bestätigt")} · ${e.zrec.von}` : ""}</span>
-            {e.reGesetzt ? <span className="wchip green">RE ✓</span>
+            {e.reGesetzt ? <span className="wchip green">{tt("RE ✓")}</span>
               : <span className="wchip amber">{tt("RE fehlt")}</span>}
             <button className="linkbtn del" onClick={() => rechnungAufheben(e)}>✕ {tt("aufheben")}</button>
           </div>

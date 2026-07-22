@@ -16,10 +16,10 @@ import { materialVorschlaege } from "../logic.js";
 const TYP_META = {
   rueckgabe_faellig: { ic: "↩", farbe: "rot", label: "Rückgabe fällig" },
   nachbestellen: { ic: "🛒", farbe: "orange", label: "Nachbestellen" },
-  ausgeben_geplant: { ic: "➡", farbe: "blau", label: "Ausgeben (geplant)" },
+  ausgeben_geplant: { ic: "➡", farbe: "blau", label: "Geplante Materialausgabe" },
 };
 
-export default function MaterialVorschlaege({ mat, weeks = [], mitarbeiter = [], wer, toast, kompakt = false }) {
+export default function MaterialVorschlaege({ mat, weeks = [], mitarbeiter = [], wer, toast, kompakt = false, onAktion }) {
   const vorschlaege = useMemo(
     () => materialVorschlaege(mat.inventar, mat.bewegungen, weeks, { entscheidungen: mat.vorschlagEntscheidungen }),
     [mat.inventar, mat.bewegungen, weeks, mat.vorschlagEntscheidungen]);
@@ -31,6 +31,13 @@ export default function MaterialVorschlaege({ mat, weeks = [], mitarbeiter = [],
   const maByName = (name) => (mitarbeiter || []).find((m) => clean(m.name).toLowerCase() === clean(name).toLowerCase()) || null;
 
   const entscheiden = async (v, status, notiz) => {
+    if (status === "akzeptiert" && onAktion && (v.aktion.typ === "ausgabe" || v.aktion.typ === "rueckgabe")) {
+      onAktion(v); return;
+    }
+    if (status === "akzeptiert") {
+      const details = `${v.titel}\n\n${v.detail}\n\n${tt("Baustelle")}: ${v.baustelle || "—"}\n${tt("Menge")}: ${v.menge || "—"}\n\n${tt("Erst nach Ihrer Bestätigung werden Bestand, QR-Verfolgung und Einsatzplanung aktualisiert.")}`;
+      if (!window.confirm(details)) return;
+    }
     setBusy(true);
     try {
       await mat.vorschlagEntscheiden({ vorschlag: v, status, wer, notiz, empfaenger: v.empfaenger });
@@ -60,7 +67,7 @@ export default function MaterialVorschlaege({ mat, weeks = [], mitarbeiter = [],
             const meta = TYP_META[v.typ] || { ic: "•", farbe: "grau", label: v.typ };
             const ma = v.empfaenger ? maByName(v.empfaenger) : null;
             return (
-              <div key={v.key} className={"kf-item " + meta.farbe}>
+              <div key={v.key} className={"kf-item mat-vorschlag-card " + meta.farbe}>
                 <div className="kf-item-h">
                   <b className="kf-item-t">{meta.ic} {v.titel}</b>
                   <span className="grow" />
@@ -72,10 +79,10 @@ export default function MaterialVorschlaege({ mat, weeks = [], mitarbeiter = [],
                     <span>👤 {tt("Zuletzt bei")}: <b>{v.empfaenger}</b></span>
                   </div>
                 )}
-                <div className="kf-lt-akt no-print" style={{ flexWrap: "wrap", gap: 6 }}>
+                <div className="kf-lt-akt mat-vorschlag-actions no-print">
                   <button className="bst-ok" disabled={busy} onClick={() => entscheiden(v, "akzeptiert")}>
-                    ✓ {v.aktion.typ === "rueckgabe" ? tt("Als zurück markieren")
-                      : v.aktion.typ === "ausgabe" ? tt("Jetzt ausgeben")
+                    ✓ {v.aktion.typ === "rueckgabe" ? tt("Rückgabe-Prozess öffnen")
+                      : v.aktion.typ === "ausgabe" ? tt("Ausgabe-Prozess öffnen")
                       : tt("Übernehmen")}{v.menge ? " · " + v.menge : ""}
                   </button>
                   {/* Conversation avec le dernier détenteur en cas de non-retour */}
@@ -87,9 +94,9 @@ export default function MaterialVorschlaege({ mat, weeks = [], mitarbeiter = [],
                     <span className="fns">💬 {tt("Kontakt zu")} {v.empfaenger} {tt("nicht hinterlegt")}</span>
                   )}
                   {ablehnenId === v.key
-                    ? <span style={{ display: "inline-flex", gap: 6, alignItems: "center", flexWrap: "wrap" }}>
-                        <input className="inp" style={{ width: 160 }} placeholder={tt("Grund (optional)")} value={motiv} onChange={(e) => setMotiv(e.target.value)} />
-                        <button className="bst-nein solid" disabled={busy} onClick={() => entscheiden(v, "abgelehnt", motiv)}>{tt("Ablehnen")}</button>
+                    ? <span className="mat-vorschlag-reject">
+                        <input className="inp" placeholder={tt("Warum? Was korrigierst du? (Pflicht)")} value={motiv} onChange={(e) => setMotiv(e.target.value)} />
+                        <button className="bst-nein solid" disabled={busy || !clean(motiv)} onClick={() => entscheiden(v, "abgelehnt", motiv)}>{tt("Ablehnen & korrigieren")}</button>
                         <button className="linkbtn" onClick={() => { setAblehnenId(null); setMotiv(""); }}>{tt("Abbrechen")}</button>
                       </span>
                     : <button className="bst-nein" disabled={busy} onClick={() => { setAblehnenId(v.key); setMotiv(""); }}>✕ {tt("Ablehnen")}</button>}

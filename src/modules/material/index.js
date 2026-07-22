@@ -9,8 +9,8 @@
 //  N'apparaissent plus ici (corrections Wortlaut 18.07).
 // ============================================================
 export {
-  DRAUSSEN_STATUS, RADAR_TAGE, MAT_STATUS, MAT_KATEGORIEN, matKategorieLabel,
-  mengeZahl, normName, matKategorieIcon, materialVerlauf, verlaufFiltern, materialBestand,
+  DRAUSSEN_STATUS, RADAR_TAGE, MAT_STATUS, MAT_KATEGORIEN, MATERIAL_STAMMDATEN, matKategorieLabel,
+  mengeZahl, normName, matKategorieIcon, materialVerlauf, materialDokumentVerlauf, verlaufFiltern, materialBestand,
   rueckgabeRadar, radarWert, nachbestellRadar, stornoMaterial, materialKachel,
   bestandJeBaustelle, mengeDraussen, lagerInventar, inventarRadar,
   inventarKennzahlen, inventarArtikelFehler,
@@ -19,8 +19,10 @@ export {
   MAT_BEWEGUNG_TYP, matArtikelCode, scanArtikelId, artikelStand,
   baustelleEnde, offeneRueckgaben, verfolgungKennzahlen,
   letzterEmpfaenger, MAT_VORSCHLAG_TYP, materialVorschlaege,
+  meinMaterial, materialEngpass, materialWochenBericht, offeneRueckgabeMenge, materialPlanStatus,
 } from "./logic.js";
 export { materialRepository, materialBackend, seedeDemoMaterial, MATERIAL_KEY } from "./repository.js";
 export { useMaterial } from "./hooks.js";
 export { default as MaterialVerfolgung } from "./components/MaterialVerfolgung.jsx";
 export { default as MaterialVorschlaege } from "./components/MaterialVorschlaege.jsx";
+export { default as MaterialMaBereich } from "./components/MaterialMaBereich.jsx";

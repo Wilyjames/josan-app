@@ -1,17 +1,22 @@
+import { activeLocale, tt } from "../i18n.js";
+
 export const DAYS=["Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag","Sonntag"];
 export const DAYS_S=["Mo","Di","Mi","Do","Fr","Sa","So"];
 export const MONATE=["Jan","Feb","Mär","Apr","Mai","Jun","Jul","Aug","Sep","Okt","Nov","Dez"];
 export function isoWeek(d){const t=new Date(d);t.setHours(0,0,0,0);t.setDate(t.getDate()+3-((t.getDay()+6)%7));const w1=new Date(t.getFullYear(),0,4);return 1+Math.round(((t-w1)/86400000-3+((w1.getDay()+6)%7))/7);}
 export function excelDate(n){return new Date(Math.round((n-25569)*86400*1000));}
-export function dateLabel(d){return d instanceof Date&&!isNaN(d)?`${String(d.getDate()).padStart(2,"0")}.${String(d.getMonth()+1).padStart(2,"0")}.${String(d.getFullYear()).slice(2)}`:"";}
+const dateTagLabel=(d)=>d instanceof Date&&!isNaN(d)?`${String(d.getDate()).padStart(2,"0")}.${String(d.getMonth()+1).padStart(2,"0")}.${String(d.getFullYear()).slice(2)}`:"";
+export function dateLabel(d){return d instanceof Date&&!isNaN(d)?d.toLocaleDateString(activeLocale(),{day:"2-digit",month:"2-digit",year:"2-digit"}):"";}
 export function isoDay(d){return d instanceof Date?`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`:"";}
-export function weekTagFor(mon){const e=new Date(mon.getTime()+6*86400000);return `${dateLabel(mon).slice(0,5)}-${dateLabel(e)}`;}
-export function weekLabel(w){const m=revDate(w.monday);return `KW ${m?String(isoWeek(m)).padStart(2,"0"):"?"} · ${w.tag}`;}
+export function weekTagFor(mon){const e=new Date(mon.getTime()+6*86400000);return `${dateTagLabel(mon).slice(0,5)}-${dateTagLabel(e)}`;}
+export function weekLabel(w){const m=revDate(w.monday),e=m?new Date(m.getTime()+6*86400000):null;
+  const range=m&&e?`${m.toLocaleDateString(activeLocale(),{day:"2-digit",month:"2-digit"}).replace(/\.$/,"")}-${e.toLocaleDateString(activeLocale(),{day:"2-digit",month:"2-digit",year:"2-digit"})}`:w.tag;
+  return `${tt("KW")} ${m?String(isoWeek(m)).padStart(2,"0"):"?"} · ${range}`;}
 export function dayDate(mon,tag){const m=revDate(mon);if(!m)return null;const d=new Date(m);d.setDate(d.getDate()+tag);return d;}
 export function revDate(x){if(x instanceof Date)return x;if(typeof x==="string"){const d=new Date(x);return isNaN(d)?null:d;}return null;}
 export const today0=()=>{const t=new Date();t.setHours(0,0,0,0);return t;};
 export const monthKey=(d)=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`;
-export const monthLabel=(mk)=>{const[y,m]=mk.split("-").map(Number);return new Date(y,m-1,1).toLocaleDateString("de-DE",{month:"long",year:"numeric"});};
+export const monthLabel=(mk)=>{const[y,m]=mk.split("-").map(Number);return new Date(y,m-1,1).toLocaleDateString(activeLocale(),{month:"long",year:"numeric"});};
 export function quartalLabel(data){if(!data?.weeks?.length)return"";
   const set=new Set();
   data.weeks.forEach(w=>{const m=revDate(w.monday);if(!m)return;
@@ -19,4 +24,5 @@ export function quartalLabel(data){if(!data?.weeks?.length)return"";
     const e=new Date(m);e.setDate(e.getDate()+6);set.add(e.getMonth()+"|"+e.getFullYear());});
   const arr=[...set].map(s=>s.split("|").map(Number)).sort((a,b)=>a[1]-b[1]||a[0]-b[0]);
   if(!arr.length)return"";const f=arr[0],l=arr[arr.length-1];
-  return (f[0]===l[0]&&f[1]===l[1])?`${MONATE[f[0]]} ${f[1]}`:`${MONATE[f[0]]}–${MONATE[l[0]]} ${l[1]}`;}
+  const ml=(m,y)=>new Date(y,m,1).toLocaleDateString(activeLocale(),{month:"short"}).replace(/\.$/,"");
+  return (f[0]===l[0]&&f[1]===l[1])?`${ml(f[0],f[1])} ${f[1]}`:`${ml(f[0],f[1])}–${ml(l[0],l[1])} ${l[1]}`;}

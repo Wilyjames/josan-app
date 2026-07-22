@@ -8,10 +8,13 @@ import { useMemo, useState, useEffect, useRef } from "react";
 import { tt } from "../i18n.js";
 import { C } from "../styles.js";
 import { clean } from "../lib/format.js";
+import { useMaterial } from "../modules/material/hooks.js";
+import { artikelStand, matArtikelCode } from "../modules/material/logic.js";
 
 const norm = (s) => String(s || "").toLowerCase();
 
 export default function GlobalSearch({ data, antraege = [], rechnreg = null, allow = [], onNavigate, onClose }) {
+  const material = useMaterial();
   const [q, setQ] = useState("");
   const inputRef = useRef();
   useEffect(() => { inputRef.current && inputRef.current.focus(); }, []);
@@ -22,8 +25,8 @@ export default function GlobalSearch({ data, antraege = [], rechnreg = null, all
   }, [onClose]);
 
   const query = norm(q).trim();
-  const sd = (data && data.stammdaten) || {};
-  const weeks = (data && data.weeks) || [];
+  const sd = useMemo(() => (data && data.stammdaten) || {}, [data]);
+  const weeks = useMemo(() => (data && data.weeks) || [], [data]);
 
   const results = useMemo(() => {
     if (query.length < 2) return [];
@@ -51,6 +54,22 @@ export default function GlobalSearch({ data, antraege = [], rechnreg = null, all
           allow.includes("plan") ? "plan" : null, { weekTag: w.tag, bi });
       }
     }));
+    // Material/QR — recherche par nom, code, catégorie, Lagerort, chantier,
+    // détenteur et dernier état documenté. Les résultats utilisent la même
+    // source dynamique que Bestand, QR-Verfolgung et Mein Material.
+    for (const a of (material.inventar || [])) {
+      const stand = artikelStand(a, material.bewegungen || []);
+      const letzte = [...(material.bewegungen || [])].filter((b)=>b.artikelId===a.id)
+        .sort((x,z)=>String(z.ts||"").localeCompare(String(x.ts||"")))[0];
+      const orte = Object.keys(stand.jeBaustelle || {});
+      const hay = norm([a.name, matArtikelCode(a), a.kategorie, a.gruppe, a.standort,
+        ...orte, letzte && letzte.empfaenger, letzte && letzte.wer, letzte && letzte.zustand].filter(Boolean).join(" "));
+      if (hay.includes(query)) add(tt("Material"), "📦", a.name,
+        [matArtikelCode(a), `${stand.imLager} ${tt("im Lager")}`, orte.join(", "), letzte && letzte.empfaenger].filter(Boolean).join(" · "),
+        allow.includes("material") ? "material" : (allow.includes("matverfolgung") ? "matverfolgung" : null), { matId: a.id });
+    }
+    for (const k of (sd.kunden || [])) if (norm(k).includes(query))
+      add(tt("Kunde"), "🏢", k, tt("Kunden-Stammdaten"), allow.includes("stamm") ? "stamm" : (allow.includes("plan") ? "plan" : null));
     // Anträge
     for (const a of (antraege || [])) {
       const hay = norm([a.name, a.typ, a.detail, a.grund].filter(Boolean).join(" "));
@@ -66,16 +85,16 @@ export default function GlobalSearch({ data, antraege = [], rechnreg = null, all
           allow.includes("ln") ? "ln" : (allow.includes("finanzen") ? "finanzen" : null));
     }
     return out.slice(0, 50);
-  }, [query, sd, weeks, antraege, rechnreg, allow]);
+  }, [query, sd, weeks, antraege, rechnreg, allow, material.inventar, material.bewegungen]);
 
   return (
     <div className="modal-bg" onClick={(e) => e.target === e.currentTarget && onClose && onClose()}>
       <div className="modal" style={{ maxWidth: 640, width: "94vw", maxHeight: "82vh", overflow: "auto" }}>
         <div className="modal-h"><span className="antrag-ic" style={{ background: C.prim }}>🔎</span>
           <b>{tt("Suche in der ganzen App")}</b>
-          <button className="m-x" onClick={onClose}>×</button></div>
+          <button className="m-x" onClick={onClose}>{tt("×")}</button></div>
         <input ref={inputRef} className="inp" value={q} onChange={(e) => setQ(e.target.value)}
-          placeholder={tt("Mitarbeiter, Baustelle, A-Nr., Rechnung, Antrag …")} />
+          placeholder={tt("Mitarbeiter, Baustelle, Material/QR, Kunde, A-Nr., Rechnung, Antrag …")} />
         {query.length >= 2 && !results.length &&
           <div className="hint" style={{ marginTop: 10 }}>{tt("Nichts gefunden.")}</div>}
         {query.length < 2 &&

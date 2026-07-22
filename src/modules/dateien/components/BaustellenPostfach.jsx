@@ -11,16 +11,17 @@
 // ============================================================
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { tt } from "../../../i18n.js";
+import { tt, activeLocale } from "../../../i18n.js";
 import { C } from "../../../styles.js";
 import { DAYS_S, dateLabel, dayDate } from "../../../lib/dates.js";
 import { clean, uid } from "../../../lib/format.js";
 import { weekEinsaetze } from "../../../lib/woche.js";
 import { maByName } from "../../../lib/lohn.js";
-import { getFile, downloadDataUrl, prepFile, saveFile } from "../../../lib/files.js";
+import { getFile, prepFile, saveFile } from "../../../lib/files.js";
 import { sGet } from "../../../lib/storage.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import ContactActions from "../../../components/ContactActions.jsx";
+import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { NOTATION_KEY } from "../../notation/repository.js";
 import { stellungnahmenFuerBaustelle } from "../../notation/logic.js";
 import { ANSCHLAEGE_KEY, ANSCHLAEGE_QK } from "../../anschlaege/repository.js";
@@ -52,17 +53,20 @@ function Sec({ ic, t, sub, chip, children }) {
       <div className="sec-b">{children}</div>
     </section>);
 }
-const eur = (v) => (v == null || v === "") ? "—" : (Math.round(+v * 100) / 100).toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
+const eur = (v) => (v == null || v === "") ? "—" : (Math.round(+v * 100) / 100).toLocaleString(activeLocale(), { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
 
 // Vignette d'une photo — charge le binaire à la demande (data-URL).
-function FotoThumb({ fileId, name, note }) {
-  const [url, setUrl] = useState(null);
-  useEffect(() => { let a = true; getFile(fileId).then((f) => { if (a) setUrl(f && f.data); }); return () => { a = false; }; }, [fileId]);
+function FotoThumb({ fileId, name, note, onOpen }) {
+  const [datei, setDatei] = useState(null);
+  const [mini, setMini] = useState(false);
+  useEffect(() => { let a = true; getFile(fileId).then((f) => { if (a) setDatei(f); }); return () => { a = false; }; }, [fileId]);
   return (
-    <button className="pf-foto" title={name} onClick={() => url && downloadDataUrl(name || "Foto", url)}
-      style={{ border: "none", background: "none", padding: 0, cursor: url ? "pointer" : "default", textAlign: "left" }}>
+    <button className="pf-foto" title={name} onClick={() => datei && onOpen && onOpen(datei)}
+      style={{ border: "none", background: "none", padding: 0, cursor: datei ? "pointer" : "default", textAlign: "left" }}>
       <div style={{ width: 120, height: 84, borderRadius: 10, overflow: "hidden", background: C.lineSoft, display: "flex", alignItems: "center", justifyContent: "center" }}>
-        {url ? <img src={url} alt={name} style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : <span className="fns">📷</span>}
+        {datei && datei.data && !mini
+          ? <img src={datei.data} alt={name} onLoad={(e) => setMini(e.currentTarget.naturalWidth <= 2 && e.currentTarget.naturalHeight <= 2)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+          : <span className="pf-foto-platzhalter">📷<small>{tt("Vorschau")}</small></span>}
       </div>
       <div className="fns" style={{ maxWidth: 120, marginTop: 3, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{name}</div>
       {note && <div className="fns" style={{ maxWidth: 120, color: C.slate, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{note}</div>}
@@ -329,6 +333,7 @@ export default function BaustellenPostfach(props) {
       .filter(Boolean).join(" ").toLowerCase().includes(q));
   }, [baustellen, suche]);
   const [sel, setSel] = useState(props.baustelleKey || (baustellen[0] && baustellen[0].key) || "");
+  const [vorschau, setVorschau] = useState(null);
   // Recherche active : si la sélection n'est plus dans les résultats, sauter au 1ᵉʳ match.
   useEffect(() => {
     if (props.baustelleKey || !clean(suche)) return;
@@ -375,7 +380,7 @@ export default function BaustellenPostfach(props) {
     if (!fileId) return toast && toast(tt("Keine Datei"), "warn");
     const f = await getFile(fileId);
     if (!f) return toast && toast(tt("Datei nicht gefunden (evtl. gelöscht)"), "err");
-    downloadDataUrl(name || "Datei", f.data);
+    setVorschau({ ...f, name: f.name || name || "Datei" });
   };
 
   // ---- Suppression (Wortlaut 19.07 : « ce qu'on ajoute, on doit pouvoir le
@@ -572,7 +577,7 @@ export default function BaustellenPostfach(props) {
             chip={<span className={"wchip " + (matVorOrt.some((o) => o.ueberfaellig) ? "red" : "amber")}>{matVorOrt.length}</span>}
             sub="Aus dem Lager auf DIESE Baustelle ausgegeben und noch nicht zurück — per QR verfolgt. „⏰“ = Einsatz laut Plan vorbei, dringend zurückholen.">
             <div className="table-scroll"><table className="tbl">
-              <thead><tr><th>{tt("Material")}</th><th>Code</th><th className="r">{tt("Menge")}</th><th>{tt("seit")}</th></tr></thead>
+              <thead><tr><th>{tt("Material")}</th><th>{tt("Code")}</th><th className="r">{tt("Menge")}</th><th>{tt("seit")}</th></tr></thead>
               <tbody>{matVorOrt.map((o, i) => (
                 <tr key={i}><td className="b">{o.ueberfaellig ? "⏰ " : ""}{o.name}</td>
                   <td className="mono fns">{o.code}</td><td className="r">{o.menge}</td>
@@ -586,7 +591,7 @@ export default function BaustellenPostfach(props) {
           sub="Baustellen-Fotos — Zustand, Sicherung, Lieferungen. Zum Öffnen anklicken.">
           {kFotos.length
             ? <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
-                {kFotos.map((f) => <FotoThumb key={f.id} fileId={f.fileId} name={f.name} note={f.note} />)}
+                {kFotos.map((f) => <FotoThumb key={f.id} fileId={f.fileId} name={f.name} note={f.note} onOpen={setVorschau} />)}
               </div>
             : <div className="fns">{tt("Noch keine Fotos.")}</div>}
         </Sec>
@@ -625,16 +630,18 @@ export default function BaustellenPostfach(props) {
       </>}
     </div>);
 
+  const preview = vorschau && <DateiVorschau file={vorschau} onClose={() => setVorschau(null)} />;
   if (embedded) {
     return (
       <div className="modal-bg" onClick={(e) => e.target === e.currentTarget && onClose && onClose()}>
         <div className="modal" style={{ maxWidth: 820, width: "94vw", maxHeight: "90vh", overflow: "auto" }}>
           <div className="modal-h"><span className="antrag-ic" style={{ background: C.prim }}>🗂</span>
             <b>{tt("Baustellen-Postfach")}</b>
-            <button className="m-x" onClick={onClose}>×</button></div>
+            <button className="m-x" onClick={onClose}>{tt("×")}</button></div>
           {body}
         </div>
+        {preview}
       </div>);
   }
-  return body;
+  return <>{body}{preview}</>;
 }

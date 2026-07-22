@@ -9,10 +9,11 @@
 //  Eingang générique est le socle commun à tous les profils Dispo.
 // ============================================================
 import { useState } from "react";
-import { tt } from "../../../i18n.js";
+import { tt, activeLocale } from "../../../i18n.js";
 import { C } from "../../../styles.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
-import { getFile, downloadDataUrl } from "../../../lib/files.js";
+import { getFile } from "../../../lib/files.js";
+import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { useEingang } from "../hooks.js";
 import {
   klassMeta, statusMeta, DATEI_STATUS_META, klassifikationenFuer, ALLES_ROLLEN,
@@ -41,7 +42,7 @@ function StatusChip({ status }) {
 const zeit = (iso) => {
   if (!iso) return "";
   const d = new Date(iso);
-  return isNaN(d) ? "" : d.toLocaleString("de-DE", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+  return isNaN(d) ? "" : d.toLocaleString(activeLocale(), { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
 };
 
 export default function EingangView(props) {
@@ -54,6 +55,7 @@ export default function EingangView(props) {
 
   const [filter, setFilter] = useState("offen"); // offen | alle | archiviert | geloescht
   const [nurKlass, setNurKlass] = useState(""); // filtre domaine (vide = tous)
+  const [vorschau, setVorschau] = useState(null);
 
   const sichtbar = (d) => {
     if (filter === "offen") return d.status === "neu" || d.status === "in_bearbeitung";
@@ -66,7 +68,7 @@ export default function EingangView(props) {
     if (!d.fileId) return toast && toast(tt("Keine Datei hinterlegt"), "warn");
     const f = await getFile(d.fileId);
     if (!f) return toast && toast(tt("Datei nicht gefunden (evtl. gelöscht)"), "err");
-    downloadDataUrl(d.name || "Datei", f.data);
+    setVorschau({ ...f, name: f.name || d.name || "Datei" });
   };
   const wer = DROLE_LABEL[drole] || "Disposition";
   const setzen = async (d, status) => {
@@ -108,6 +110,7 @@ export default function EingangView(props) {
 
   return (
     <div className="ln-mgmt">
+      {vorschau && <DateiVorschau file={vorschau} onClose={() => setVorschau(null)} />}
       <div className="kpis">
         <Kpi l="Neu" v={bilanz.neu} c={bilanz.neu ? C.blue : C.slate} />
         <Kpi l="In Bearbeitung" v={bilanz.in_bearbeitung} c={bilanz.in_bearbeitung ? C.amber : C.slate} />

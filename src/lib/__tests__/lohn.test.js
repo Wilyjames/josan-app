@@ -161,7 +161,9 @@ describe("normSd — valeurs par défaut des Stammdaten", () => {
   it("verbrauch 8, preis 2, urlaubTage 25, istToleranz 15, zielStunden 40", () => {
     const nd = normSd(null);
     expect([nd.verbrauch, nd.preis, nd.urlaubTage, nd.istToleranz, nd.zielStunden]).toEqual([8, 2, 25, 15, 40]);
-    expect(nd.mitarbeiter).toEqual([]);
+    expect(nd.mitarbeiter.length).toBeGreaterThan(50);
+    expect(nd.mitarbeiter.some((m) => m.name === "Daniel Hebinger")).toBe(true);
+    expect(nd.kunden).toEqual(expect.arrayContaining(["InfraGo", "DB Bahnbau", "Sonstige"]));
     expect(nd.zuschlaege.regeln).toHaveLength(4);
   });
 });

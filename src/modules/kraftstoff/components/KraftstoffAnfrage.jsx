@@ -321,7 +321,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig }) {
                   <button key={f.id} className={"kfs-schicht" + (entwurf.fahrzeugId === f.id ? " on" : "")}
                     onClick={() => patch({ fahrzeugId: entwurf.fahrzeugId === f.id ? null : f.id })}>
                     <span className="kfs-sm">
-                      <b>{f.kennzeichen}{f.name ? " · " + f.name : ""}{tuevWeg ? " · ⛔ TÜV" : ""}</b>
+                      <b>{f.kennzeichen}{f.name ? " · " + f.name : ""}{tuevWeg ? tt("· ⛔ TÜV") : ""}</b>
                       <span>
                         {f.verbrauch ? `${String(f.verbrauch).replace(".", ",")} l/100 km` : tt("Standard-Verbrauch")}
                         {f.mitarbeiterId === (me && me.id) ? " · ⭐ " + tt("Dir zugeordnet") : ""}
@@ -386,7 +386,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig }) {
               </span>
             </div>
             <div className="kf-row">
-              <span className="kf-k">📏 km</span>
+              <span className="kf-k">{tt("📏 km")}</span>
               <span className="kf-v">
                 {routeLaedt ? tt("wird berechnet …")
                   : route && route.kmGesamt != null ? `≈ ${String(route.kmGesamt).replace(".", ",")} km`

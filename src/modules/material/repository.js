@@ -21,7 +21,13 @@
 import { sGet, sSet, DEMO } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
 import { clean } from "../../lib/format.js";
-import { inventarArtikelFehler } from "./logic.js";
+import { inventarArtikelFehler, MATERIAL_STAMMDATEN, meinMaterial, normName, offeneRueckgabeMenge, artikelStand } from "./logic.js";
+import { notificationsRepository } from "../notifications/repository.js";
+import {
+  materialAusgegebenNotif, materialBestandNiedrigNotif,
+  materialRueckgabePruefungNotif, materialRueckgabeEntschiedenNotif,
+  materialUebergabeBestaetigtNotif, materialMitgenommenNotif,
+} from "../notifications/ereignisse.js";
 
 export const MATERIAL_KEY = "state:material";
 
@@ -39,19 +45,42 @@ const uid = () =>
     ? crypto.randomUUID()
     : "mat-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
 
-const LEER = { inventar: [], bewegungen: [], vorschlagEntscheidungen: {} };
+const LEER = { inventar: [], bewegungen: [], rueckgaben: [], vorschlagEntscheidungen: {}, qrEinzelKategorien: {}, audit: [] };
 const norm = (s) => ({ ...LEER, ...(s || {}),
   inventar: (s && s.inventar) || [], bewegungen: (s && s.bewegungen) || [],
-  vorschlagEntscheidungen: (s && s.vorschlagEntscheidungen) || {} });
+  rueckgaben: (s && s.rueckgaben) || [],
+  vorschlagEntscheidungen: (s && s.vorschlagEntscheidungen) || {},
+  qrEinzelKategorien: (s && s.qrEinzelKategorien) || {}, audit: (s && s.audit) || [] });
 
 const zahl = (v) => (v == null || String(v) === "" ? null : +v);
+const materialMelden = (n) => notificationsRepository.sende(n)
+  .catch((e) => console.warn("[material] notification", e));
+const meldeNiedrigenBestand = (artikel) => {
+  if (artikel && artikel.mindest != null && Number(artikel.bestand) < Number(artikel.mindest))
+    materialMelden(materialBestandNiedrigNotif(artikel));
+};
+
+const mitStammdaten = (S) => {
+  const vorhanden = new Map((S.inventar || []).map((a) => [normName(a.name), a]));
+  const standard = MATERIAL_STAMMDATEN.map((d) => {
+    const alt = vorhanden.get(normName(d.name));
+    return alt ? { ...d, ...alt, gruppe: clean(alt.gruppe) || d.gruppe, stammdatum: true }
+      : { ...d, createdAt: new Date().toISOString() };
+  });
+  const standardNamen = new Set(MATERIAL_STAMMDATEN.map((a) => normName(a.name)));
+  return { ...S, inventar: [...standard, ...(S.inventar || []).filter((a) => !standardNamen.has(normName(a.name)))] };
+};
 
 // ============================================================
 //  Backend KV — sidecar state:material
 // ============================================================
 const kv = {
   async uebersicht() {
-    return norm(await sGet(MATERIAL_KEY, null));
+    const S = norm(await sGet(MATERIAL_KEY, null));
+    const neu = mitStammdaten(S);
+    if (JSON.stringify(neu.inventar) !== JSON.stringify(S.inventar))
+      await sSet(MATERIAL_KEY, neu);
+    return neu;
   },
 
   /** Ajout / édition d'un article d'inventaire (validation logic.js). */
@@ -62,6 +91,7 @@ const kv = {
     const felder = {
       name: clean(artikel.name),
       kategorie: artikel.kategorie || "sonstiges",
+      gruppe: clean(artikel.gruppe) || matKategorieGruppe(artikel.kategorie),
       einheit: clean(artikel.einheit) || "Stück",
       bestand: zahl(artikel.bestand) ?? 0,
       mindest: zahl(artikel.mindest),
@@ -75,6 +105,7 @@ const kv = {
       ...S,
       inventar: alt ? S.inventar.map((a) => (a.id === neu.id ? neu : a)) : [...S.inventar, neu],
     });
+    meldeNiedrigenBestand(neu);
     return neu;
   },
 
@@ -88,6 +119,7 @@ const kv = {
     if (wertNum != null && wertNum < 0) throw new Error("Wert darf nicht negativ sein");
     const neu = { ...alt, [feld]: wertNum };
     await sSet(MATERIAL_KEY, { ...S, inventar: S.inventar.map((a) => (a.id === id ? neu : a)) });
+    meldeNiedrigenBestand(neu);
     return neu;
   },
 
@@ -98,6 +130,7 @@ const kv = {
       ...S,
       inventar: S.inventar.filter((a) => a.id !== id),
       bewegungen: S.bewegungen.filter((b) => b.artikelId !== id),
+      rueckgaben: S.rueckgaben.filter((r) => r.artikelId !== id),
     });
     return { id };
   },
@@ -105,21 +138,66 @@ const kv = {
   /** Enregistre une BEWEGUNG de suivi : ausgabe (Lager → Baustelle) ou
    *  rueckgabe (Baustelle → Lager). menge > 0 ; baustelle obligatoire pour une
    *  ausgabe. Retourne la bewegung créée. */
-  async bewegungBuchen({ artikelId, typ, baustelle, menge, wer, empfaenger }) {
+  async bewegungBuchen({ artikelId, typ, baustelle, menge, wer, empfaenger, empfaengerId, einheitNr, fotoId, fotoName, uebergabeArt, zustand, notiz, gueltigeBaustellen }) {
     const S = norm(await sGet(MATERIAL_KEY, null));
-    if (!S.inventar.some((a) => a.id === artikelId)) throw new Error("Artikel nicht gefunden");
+    const artikel = S.inventar.find((a) => a.id === artikelId);
+    if (!artikel) throw new Error("Artikel nicht gefunden");
     if (typ !== "ausgabe" && typ !== "rueckgabe") throw new Error("Unbekannte Bewegung");
-    const m = zahl(menge);
+    const unit = einheitNr == null ? null : Math.max(1, Math.floor(Number(einheitNr)));
+    const m = unit ? 1 : zahl(menge);
     if (!(m > 0)) throw new Error("Menge muss größer 0 sein");
     if (typ === "ausgabe" && !clean(baustelle)) throw new Error("Baustelle für die Ausgabe wählen");
+    if (typ === "ausgabe" && Array.isArray(gueltigeBaustellen)
+      && !gueltigeBaustellen.some((b)=>normName(b)===normName(baustelle)))
+      throw new Error("Diese Baustelle existiert nicht mehr in der Einsatzplanung");
+    const stand = artikelStand(artikel, S.bewegungen);
+    if (typ === "ausgabe" && m > stand.imLager) throw new Error("Diese Menge ist nicht im Lager verfügbar");
+    if (typ === "rueckgabe") {
+      const key = Object.keys(stand.jeBaustelle).find((k)=>normName(k)===normName(baustelle));
+      if (m > (key ? stand.jeBaustelle[key] : 0)) throw new Error("Rückgabemenge ist höher als die ausgegebene Menge");
+    }
+    if (unit && unit > Math.floor(Number(artikel.bestand) || 0)) throw new Error("QR-Einheit liegt außerhalb des Bestands");
+    if (unit) {
+      const saldo = S.bewegungen.filter((b) => b.artikelId === artikelId && Number(b.einheitNr) === unit)
+        .reduce((s, b) => s + (b.typ === "rueckgabe" ? -1 : 1), 0);
+      if (typ === "ausgabe" && saldo > 0) throw new Error("Diese QR-Einheit ist bereits ausgegeben");
+      if (typ === "rueckgabe" && saldo <= 0) throw new Error("Diese QR-Einheit ist bereits im Lager");
+    }
     const neu = {
       id: uid(), artikelId, typ, menge: m,
       baustelle: clean(baustelle) || null, wer: clean(wer) || null,
       // empfaenger : à QUI le matériel est remis (pour le relancer en cas de non-retour).
       empfaenger: typ === "ausgabe" ? (clean(empfaenger) || null) : null,
+      empfaengerId: typ === "ausgabe" ? (clean(empfaengerId) || null) : null,
+      einheitNr: unit, fotoId: fotoId || null, fotoName: clean(fotoName) || null,
+      uebergabeArt: clean(uebergabeArt) || "direkt",
+      zustand: clean(zustand) || "einsatzbereit", notiz: clean(notiz) || null,
       ts: new Date().toISOString(),
     };
-    await sSet(MATERIAL_KEY, { ...S, bewegungen: [...S.bewegungen, neu] });
+    const audit = [...S.audit, {
+      id: uid(), aktion: typ === "rueckgabe" ? "rueckgabe_gebucht" : "ausgabe_gebucht",
+      zielId: neu.id, artikelId, baustelle: neu.baustelle, menge: m,
+      wer: neu.wer, empfaenger: neu.empfaenger, zustand: neu.zustand,
+      notiz: neu.notiz, fotoId: neu.fotoId, fotoName: neu.fotoName,
+      ts: neu.ts, daten: { ...neu },
+    }];
+    await sSet(MATERIAL_KEY, { ...S, bewegungen: [...S.bewegungen, neu], audit });
+    if (typ === "ausgabe" && neu.empfaengerId)
+      materialMelden(materialAusgegebenNotif(neu.empfaengerId, {
+        artikel: artikel.name, menge: `${m} ${artikel.einheit || "Stück"}`, baustelle: neu.baustelle,
+      }));
+    if (typ === "ausgabe" && clean(neu.empfaenger).toLowerCase() === clean(neu.wer).toLowerCase())
+      materialMelden(materialMitgenommenNotif({ artikel: artikel.name, menge: `${m} ${artikel.einheit || "Stück"}`,
+        baustelle: neu.baustelle, maName: neu.wer, zustand: neu.zustand }));
+    if (typ === "rueckgabe") {
+      const letzte = [...S.bewegungen].filter((b) => b.artikelId === artikelId && b.typ === "ausgabe"
+        && normName(b.baustelle) === normName(neu.baustelle)).sort((a,b)=>String(b.ts||"").localeCompare(String(a.ts||"")))[0];
+      if (letzte && letzte.empfaengerId) materialMelden(materialRueckgabeEntschiedenNotif(letzte.empfaengerId, {
+        artikel: artikel.name, status: "akzeptiert",
+        notiz: `Zustand: ${neu.zustand}${neu.notiz ? " · " + neu.notiz : ""}`,
+      }));
+    }
+    if (typ === "ausgabe") meldeNiedrigenBestand({ ...artikel, bestand: Number(artikel.bestand) - m });
     return neu;
   },
 
@@ -127,11 +205,11 @@ const kv = {
    *  · abgelehnt → mémorisé (le Vorschlag ne réapparaît plus, avec motif),
    *  · akzeptiert → EXÉCUTE l'action (ausgabe/rueckgabe/nachbestellen) puis mémorise.
    *  `vorschlag` doit porter { key, aktion:{typ,artikelId,baustelle?,menge?} }. */
-  async vorschlagEntscheiden({ vorschlag, status, wer, notiz, empfaenger }) {
+  async vorschlagEntscheiden({ vorschlag, status, wer, notiz, empfaenger, bereitsGebucht = false }) {
     if (!vorschlag || !vorschlag.key) throw new Error("Vorschlag fehlt");
     if (status !== "akzeptiert" && status !== "abgelehnt") throw new Error("Ungültige Entscheidung");
     const a = vorschlag.aktion || {};
-    if (status === "akzeptiert") {
+    if (status === "akzeptiert" && !bereitsGebucht) {
       if (a.typ === "rueckgabe" || a.typ === "ausgabe") {
         await this.bewegungBuchen({ artikelId: a.artikelId, typ: a.typ, baustelle: a.baustelle, menge: a.menge, wer, empfaenger });
       }
@@ -149,12 +227,150 @@ const kv = {
   },
 
   /** Annule une bewegung (correction de saisie). */
-  async bewegungLoeschen(id) {
+  async bewegungLoeschen(id, wer, grund) {
     const S = norm(await sGet(MATERIAL_KEY, null));
-    await sSet(MATERIAL_KEY, { ...S, bewegungen: S.bewegungen.filter((b) => b.id !== id) });
+    const alt = S.bewegungen.find((b) => b.id === id);
+    if (!alt) return { id };
+    const audit = [...S.audit, { id: uid(), aktion: "bewegung_geloescht", zielId: id,
+      wer: clean(wer) || "Administrator", grund: clean(grund) || null, ts: new Date().toISOString(), daten: alt }];
+    await sSet(MATERIAL_KEY, { ...S, bewegungen: S.bewegungen.filter((b) => b.id !== id), audit });
     return { id };
   },
+
+  async bewegungenLeeren(wer, grund) {
+    const S = norm(await sGet(MATERIAL_KEY, null));
+    const audit = [...S.audit, { id: uid(), aktion: "material_dashboard_zurueckgesetzt",
+      wer: clean(wer) || "Administrator", grund: clean(grund) || null, ts: new Date().toISOString(), anzahl: S.bewegungen.length }];
+    await sSet(MATERIAL_KEY, { ...S, bewegungen: [], rueckgaben: [], vorschlagEntscheidungen: {}, audit });
+    return { anzahl: S.bewegungen.length };
+  },
+
+  async uebergabeBestaetigen(id, maName, { zustand, notiz } = {}) {
+    const S = norm(await sGet(MATERIAL_KEY, null));
+    const alt = S.bewegungen.find((b) => b.id === id);
+    if (!alt || alt.typ !== "ausgabe" || alt.uebergabeArt !== "depot") throw new Error("Übergabe nicht gefunden");
+    if (alt.empfangBestaetigt) return alt;
+    const neu = { ...alt, empfangBestaetigt: true, empfangBestaetigtVon: clean(maName) || null,
+      empfangZustand: clean(zustand) || "einsatzbereit", empfangNotiz: clean(notiz) || null,
+      empfangBestaetigtTs: new Date().toISOString() };
+    const audit = [...S.audit, { id: uid(), aktion: "uebergabe_bestaetigt", zielId: id,
+      artikelId: alt.artikelId, baustelle: alt.baustelle, menge: alt.menge,
+      wer: clean(maName)||null, ts: neu.empfangBestaetigtTs,
+      vorher: { status: "Ausgabe in Prüfung", empfangBestaetigt: false },
+      nachher: { status: "bei Mitarbeiter", empfangBestaetigt: true,
+        zustand: neu.empfangZustand, notiz: neu.empfangNotiz },
+      daten: { ...neu } }];
+    await sSet(MATERIAL_KEY, { ...S, bewegungen: S.bewegungen.map((b)=>b.id===id?neu:b), audit });
+    const artikel = S.inventar.find((a)=>a.id===alt.artikelId);
+    materialMelden(materialUebergabeBestaetigtNotif({ artikel: artikel && artikel.name, menge: alt.menge,
+      baustelle: alt.baustelle, maName: neu.empfangBestaetigtVon, zustand: neu.empfangZustand }));
+    return neu;
+  },
+
+  async qrEinzelKategorieSetzen(kategorie, aktiv, wer) {
+    const S = norm(await sGet(MATERIAL_KEY, null));
+    const qrEinzelKategorien = { ...S.qrEinzelKategorien, [kategorie]: !!aktiv };
+    const audit = [...S.audit, { id: uid(), aktion: "qr_einzel_kategorie", kategorie, aktiv: !!aktiv,
+      wer: clean(wer) || null, ts: new Date().toISOString() }];
+    await sSet(MATERIAL_KEY, { ...S, qrEinzelKategorien, audit });
+    return qrEinzelKategorien;
+  },
+
+  /** Mitarbeiter reicht eine Rückgabe mit Foto ein. Der Bestand bleibt bis zur
+   * Freigabe unverändert. */
+  async rueckgabeEinreichen({ artikelId, baustelle, menge, maId, maName, fotoId, fotoName, notiz, zustand, einheitNr }) {
+    const S = norm(await sGet(MATERIAL_KEY, null));
+    const artikel = S.inventar.find((a) => a.id === artikelId);
+    if (!artikel) throw new Error("Artikel nicht gefunden");
+    const unit = einheitNr == null ? null : Math.max(1, Math.floor(Number(einheitNr)));
+    const m = unit ? 1 : zahl(menge);
+    if (!(m > 0)) throw new Error("Menge muss größer 0 sein");
+    if (!clean(baustelle)) throw new Error("Baustelle wählen");
+    if (!clean(maName)) throw new Error("Mitarbeiter fehlt");
+    if (!fotoId) throw new Error("Foto der Rückgabe ist Pflicht");
+    const offen = meinMaterial(S.inventar, S.bewegungen, maName)
+      .find((x) => x.artikelId === artikelId && normName(x.baustelle) === normName(baustelle));
+    const pending = offeneRueckgabeMenge(S.rueckgaben, { artikelId, baustelle, maId, maName });
+    if (!offen || m > Math.max(0, offen.menge - pending))
+      throw new Error("Rückgabemenge ist höher als die noch zugeordnete Menge");
+    const neu = {
+      id: uid(), artikelId, baustelle: clean(baustelle), menge: m,
+      maId: clean(maId) || null, maName: clean(maName), fotoId, einheitNr: unit,
+      fotoName: clean(fotoName) || "Material-Rückgabe.jpg", notiz: clean(notiz) || null,
+      zustand: clean(zustand) || "einsatzbereit",
+      status: "pruefung", createdAt: new Date().toISOString(),
+    };
+    const audit = [...S.audit, {
+      id: uid(), aktion: "rueckgabe_eingereicht", zielId: neu.id,
+      artikelId, artikel: artikel.name, kategorie: artikel.kategorie || null,
+      baustelle: neu.baustelle, menge: m, maId: neu.maId, wer: neu.maName,
+      zustand: neu.zustand, notiz: neu.notiz, fotoId: neu.fotoId,
+      fotoName: neu.fotoName, vorher: { status: "bei Mitarbeiter" },
+      nachher: { status: "Rückgabe in Prüfung" }, ts: neu.createdAt,
+      daten: { ...neu, artikelName: artikel.name, einheit: artikel.einheit || "Stück" },
+    }];
+    await sSet(MATERIAL_KEY, { ...S, rueckgaben: [...S.rueckgaben, neu], audit });
+    materialMelden(materialRueckgabePruefungNotif({ artikel: artikel.name, menge: m, baustelle: neu.baustelle, maName: neu.maName }));
+    return neu;
+  },
+
+  /** Nur die Freigabe erzeugt die tatsächliche QR-Rückgabe und aktualisiert
+   * damit Lager, Radar, Verlauf und Einsatzplan gleichzeitig. */
+  async rueckgabeEntscheiden({ id, status, wer, notiz }) {
+    if (status !== "akzeptiert" && status !== "abgelehnt") throw new Error("Ungültige Entscheidung");
+    const S = norm(await sGet(MATERIAL_KEY, null));
+    const alt = S.rueckgaben.find((r) => r.id === id);
+    if (!alt) throw new Error("Rückgabe nicht gefunden");
+    if (alt.status !== "pruefung") return alt; // idempotent
+    const ts = new Date().toISOString();
+    const pruefer = clean(wer) || null;
+    const pruefNotiz = clean(notiz) || null;
+    const entschieden = { ...alt, status, pruefer, pruefNotiz, pruefTs: ts };
+    const rueckBewegung = status === "akzeptiert" ? {
+      id: uid(), artikelId: alt.artikelId, typ: "rueckgabe", menge: alt.menge,
+      baustelle: alt.baustelle, wer: alt.maName, empfaenger: null, empfaengerId: null,
+      einheitNr: alt.einheitNr || null,
+      zustand: alt.zustand || "einsatzbereit", notiz: alt.notiz || null,
+      fotoId: alt.fotoId || null, fotoName: alt.fotoName || null,
+      rueckgabeEingereichtTs: alt.createdAt || null,
+      pruefer, pruefNotiz, pruefTs: ts,
+      ts, quelle: "rueckgabe_pruefung", rueckgabeId: alt.id, freigegebenVon: pruefer,
+    } : null;
+    const bewegungen = rueckBewegung ? [...S.bewegungen, rueckBewegung] : S.bewegungen;
+    const artikel = S.inventar.find((a) => a.id === alt.artikelId);
+    const audit = [...S.audit, {
+      id: uid(), aktion: status === "akzeptiert" ? "rueckgabe_freigegeben" : "rueckgabe_abgelehnt",
+      zielId: alt.id, bewegungId: rueckBewegung && rueckBewegung.id,
+      artikelId: alt.artikelId, artikel: artikel && artikel.name,
+      baustelle: alt.baustelle, menge: alt.menge, maId: alt.maId, maName: alt.maName,
+      wer: pruefer, zustand: alt.zustand || "einsatzbereit",
+      notiz: alt.notiz || null, pruefNotiz, fotoId: alt.fotoId || null,
+      fotoName: alt.fotoName || null, ts,
+      vorher: { status: "Rückgabe in Prüfung", rueckgabe: { ...alt } },
+      nachher: { status: status === "akzeptiert"
+        ? ((alt.zustand === "defekt") ? "defekt" : "im Lager") : "Rückgabe abgelehnt",
+        bewegung: rueckBewegung ? { ...rueckBewegung } : null },
+      daten: { rueckgabe: { ...entschieden }, bewegung: rueckBewegung ? { ...rueckBewegung } : null },
+    }];
+    await sSet(MATERIAL_KEY, { ...S, bewegungen,
+      rueckgaben: S.rueckgaben.map((r) => r.id === id ? entschieden : r), audit });
+    if (alt.maId) materialMelden(materialRueckgabeEntschiedenNotif(alt.maId, {
+      artikel: artikel && artikel.name, status, notiz: clean(notiz) || null,
+    }));
+    return entschieden;
+  },
 };
+
+function matKategorieGruppe(kategorie) {
+  switch (kategorie) {
+    case "atws": return "ATWS";
+    case "absperrung": return "Absperrung";
+    case "signalmittel": return "Signalisierung";
+    case "werkzeug": return "Werkzeug";
+    case "verbrauch": return "Verbrauch";
+    default: return "Sonstiges";
+  }
+}
 
 // ============================================================
 //  Façade
@@ -165,8 +381,13 @@ export const materialRepository = {
   async inventarFeld(id, feld, wert) { return kv.inventarFeld(id, feld, wert); },
   async inventarLoeschen(id) { return kv.inventarLoeschen(id); },
   async bewegungBuchen(a) { return kv.bewegungBuchen(a); },
-  async bewegungLoeschen(id) { return kv.bewegungLoeschen(id); },
+  async bewegungLoeschen(id, wer, grund) { return kv.bewegungLoeschen(id, wer, grund); },
+  async bewegungenLeeren(wer, grund) { return kv.bewegungenLeeren(wer, grund); },
+  async uebergabeBestaetigen(id, maName, details) { return kv.uebergabeBestaetigen(id, maName, details); },
+  async qrEinzelKategorieSetzen(kategorie, aktiv, wer) { return kv.qrEinzelKategorieSetzen(kategorie, aktiv, wer); },
   async vorschlagEntscheiden(a) { return kv.vorschlagEntscheiden(a); },
+  async rueckgabeEinreichen(a) { return kv.rueckgabeEinreichen(a); },
+  async rueckgabeEntscheiden(a) { return kv.rueckgabeEntscheiden(a); },
 };
 
 // ============================================================
@@ -176,6 +397,10 @@ export const materialRepository = {
 //  rouge, indépendamment du Verlauf (bestand < mindest).
 // ============================================================
 export function seedeDemoMaterial() {
+  const jetzt = Date.now();
+  const vorTagen = (tage, stunde = 8) => {
+    const d = new Date(jetzt - tage * 86400000); d.setHours(stunde, 0, 0, 0); return d.toISOString();
+  };
   const inventar = [
     { id: "inv-atws-anlage", name: "ATWS-Anlage (automatisches Warnsystem)", kategorie: "atws",       einheit: "Stück",  bestand: 4,   mindest: 3,  preis: 3200, standort: "Lager Regal A1", notiz: null },
     { id: "inv-atws-signal", name: "ATWS-Signalgeber",                        kategorie: "atws",       einheit: "Stück",  bestand: 8,   mindest: 6,  preis: 480,  standort: "Lager Regal A1", notiz: null },
@@ -192,6 +417,42 @@ export function seedeDemoMaterial() {
     { id: "inv-warnband",    name: "Absperrband rot/weiß (Rolle)",           kategorie: "verbrauch",  einheit: "Rolle",  bestand: 22,  mindest: 12, preis: 6,    standort: "Lager Regal C1", notiz: null },
   ].map((a) => ({ ...a, notiz: a.notiz || null, createdAt: new Date().toISOString() }));
 
-  sSet(MATERIAL_KEY, { inventar });
+  // Le jeu de démo couvre tout le cycle QR : sortie, retour partiel, retour
+  // complet et plusieurs collaborateurs. Ainsi les vues "Mein Material",
+  // Rückgaben, Bericht et Journal sont testables sans toucher aux données réelles.
+  const bewegungen = [
+    { id: "demo-mat-01", artikelId: "inv-atws-signal", typ: "ausgabe", menge: 2, baustelle: "Karlsruhe Gbf", wer: "Lager Demo", empfaenger: "Daniel Hebinger", ts: vorTagen(9, 7) },
+    { id: "demo-mat-02", artikelId: "inv-atws-signal", typ: "rueckgabe", menge: 1, baustelle: "Karlsruhe Gbf", wer: "Daniel Hebinger", empfaenger: null, ts: vorTagen(3, 16) },
+    { id: "demo-mat-03", artikelId: "inv-leitkegel", typ: "ausgabe", menge: 12, baustelle: "BÜ Wiesloch", wer: "Lager Demo", empfaenger: "Teddy Noumsi", ts: vorTagen(11, 6) },
+    { id: "demo-mat-04", artikelId: "inv-absperrgitter", typ: "ausgabe", menge: 10, baustelle: "Mannheim Strecke", wer: "Lager Demo", empfaenger: "Bertan Bogazkaya", ts: vorTagen(5, 6) },
+    { id: "demo-mat-05", artikelId: "inv-absperrgitter", typ: "rueckgabe", menge: 4, baustelle: "Mannheim Strecke", wer: "Bertan Bogazkaya", empfaenger: null, ts: vorTagen(1, 17) },
+    { id: "demo-mat-06", artikelId: "inv-akkuschrauber", typ: "ausgabe", menge: 2, baustelle: "Karlsruhe Gbf", wer: "Lager Demo", empfaenger: "Franck Nami", ts: vorTagen(4, 8) },
+    { id: "demo-mat-07", artikelId: "inv-akkuschrauber", typ: "rueckgabe", menge: 2, baustelle: "Karlsruhe Gbf", wer: "Franck Nami", empfaenger: null, ts: vorTagen(2, 18) },
+  ];
+
+  const byName = new Map(inventar.map((a) => [normName(a.name), a]));
+  const stammdaten = MATERIAL_STAMMDATEN.map((d, i) => ({
+    ...d,
+    bestand: [8, 6, 4, 5, 3, 12, 10, 8, 20, 10, 14, 9, 6, 8, 24][i],
+    mindest: [2, 2, 1, 2, 1, 4, 3, 3, 8, 4, 5, 3, 2, 3, 8][i],
+    preis: [850, 3200, 3600, 2900, 3300, 180, 240, 280, 75, 95, 65, 420, 1200, 85, 45][i],
+    standort: d.kategorie === "absperrung" ? "Lager Regal B" : "Lager Regal A",
+    createdAt: new Date().toISOString(),
+  }));
+  const merged = [...stammdaten, ...inventar.filter((a) => !MATERIAL_STAMMDATEN.some((d) => normName(d.name) === normName(a.name)))];
+  // Les anciens articles de démo restent disponibles, mais les Stammdaten
+  // demandés ci-dessus sont toujours présents et immédiatement sélectionnables.
+  void byName;
+  const rueckgaben = [{
+    id: "demo-mat-rueckgabe-pruefung", artikelId: "inv-atws-signal", baustelle: "Karlsruhe Gbf",
+    menge: 1, maId: "daniel-hebinger", maName: "Daniel Hebinger",
+    fotoId: "demo-mat-rueckgabe-foto", fotoName: "ATWS-Rueckgabe.jpg",
+    notiz: "Gerät vollständig zurückgebracht", status: "pruefung", createdAt: vorTagen(0, 17),
+  }];
+  sSet("file:demo-mat-rueckgabe-foto", {
+    name: "ATWS-Rueckgabe.jpg", type: "image/svg+xml",
+    data: "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600"><rect width="900" height="600" fill="#d9dde2"/><rect x="150" y="125" width="600" height="350" rx="28" fill="#263646"/><circle cx="300" cy="300" r="78" fill="#c29a4b"/><rect x="410" y="220" width="230" height="35" rx="12" fill="#eef2f5"/><rect x="410" y="285" width="170" height="26" rx="10" fill="#aeb8c2"/><text x="450" y="535" text-anchor="middle" font-family="Arial" font-size="32" fill="#263646">ATWS Rückgabe · Demo</text></svg>`),
+  });
+  sSet(MATERIAL_KEY, { inventar: merged, bewegungen, rueckgaben, vorschlagEntscheidungen: {} });
   try { queryClient.invalidateQueries({ queryKey: ["material"] }); } catch { /* hors React */ }
 }

@@ -8,10 +8,12 @@ import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { dateLabel } from "../../../lib/dates.js";
 import { euro } from "../../../lib/format.js";
+import { getFile } from "../../../lib/files.js";
+import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { useSonstigeAntraege } from "../hooks.js";
 import {
-  typInfo, statusInfo, zustaendigFuer, antraegeFuer, puenktlichkeitInfo,
+  ANTRAG_TYP, typInfo, statusInfo, zustaendigFuer, antraegeFuer, kannBearbeiten, puenktlichkeitInfo,
 } from "../logic.js";
 
 const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
@@ -20,10 +22,19 @@ const rolleLabel = (r) => tt(DROLE_LABEL[r] || r);
 
 function AntragKarte({ a, sa, drole, toast, mitarbeiter }) {
   const [notiz, setNotiz] = useState("");
+  const [datei, setDatei] = useState(null);
+  const [dateiGeprueft, setDateiGeprueft] = useState(!a.dateiId);
   const ti = typInfo(a.typ), st = statusInfo(a.status);
   const wrap = async (status) => {
+    if (a.dateiId && !dateiGeprueft) return toast && toast(tt("Bitte zuerst das hochgeladene Dokument öffnen"), "warn");
     try { await sa.antragBearbeiten({ id: a.id, status, notiz, bearbeitetVon: drole }); toast && toast("✓ " + tt("Antrag bearbeitet")); }
     catch (e) { toast && toast(tt(e.message), "err"); }
+  };
+  const dateiOeffnen = async () => {
+    const f = await getFile(a.dateiId);
+    if (!f) return toast && toast(tt("Datei nicht gefunden"), "err");
+    setDateiGeprueft(true);
+    setDatei(f);
   };
   return (
     <div className={"kf-item " + st.farbe}>
@@ -39,13 +50,18 @@ function AntragKarte({ a, sa, drole, toast, mitarbeiter }) {
         <span>📅 {tagLbl(a.createdAt)}</span>
       </div>
       {a.grund && <div className="kf-item-g">{a.grund}</div>}
+      {a.dateiId && <div className="antrag-upload-pruefung">
+        <button className="linkbtn" onClick={dateiOeffnen}>📎 {a.fname || tt("Hochgeladenes Dokument ansehen")}</button>
+        {!dateiGeprueft && <span className="fns">{tt("Vor der Entscheidung öffnen")}</span>}
+        {datei && <DateiVorschau file={datei} onClose={() => setDatei(null)} />}
+      </div>}
       {a.bearbeitungNotiz && <div className="kf-item-g">📝 {a.bearbeitungNotiz}{a.bearbeitetVon ? " — " + rolleLabel(a.bearbeitetVon) : ""}</div>}
       {a.status === "beantragt" &&
         <div className="kf-lt-akt no-print" style={{ flexWrap: "wrap" }}>
           <input className="inp" style={{ flex: 1, minWidth: 160 }} placeholder={tt("Notiz (Dokumentation) …")}
             value={notiz} onChange={(e) => setNotiz(e.target.value)} />
-          <button className="btn-ghost sm" onClick={() => wrap("genehmigt")}>✓ {tt("Genehmigen")}</button>
-          <button className="btn-ghost sm" onClick={() => wrap("abgelehnt")}>✕ {tt("Ablehnen")}</button>
+          <button className="btn-ghost sm" disabled={!dateiGeprueft} onClick={() => wrap("genehmigt")}>✓ {tt("Genehmigen")}</button>
+          <button className="btn-ghost sm" disabled={!dateiGeprueft} onClick={() => wrap("abgelehnt")}>✕ {tt("Ablehnen")}</button>
         </div>}
     </div>
   );
@@ -54,33 +70,33 @@ function AntragKarte({ a, sa, drole, toast, mitarbeiter }) {
 export default function SonstigeAntraegeBereich({ drole = "einsatzleiter", toast, mitarbeiter = [] }) {
   const sa = useSonstigeAntraege();
   const meine = useMemo(() => antraegeFuer(sa.antraege, drole), [sa.antraege, drole]);
-  const offen = meine.filter((a) => a.status === "beantragt");
-  const erledigt = meine.filter((a) => a.status !== "beantragt");
+  const typen = ANTRAG_TYP.filter((typ) => kannBearbeiten(drole, typ));
   const checkins = useMemo(() => [...(sa.checkins || [])].sort((a, b) => String(b.am).localeCompare(String(a.am))), [sa.checkins]);
   if (sa.laedt) return <div className="hint">{tt("Wird geladen …")}</div>;
 
   return (
-    <div className="kf-lt">
-      <section className="sec">
-        <div className="sec-h"><span className="sec-n">🔄</span>
-          <span className="sec-t">{tt("TAUSCH & VORSCHUSS")} ({offen.length} {tt("offen")})</span></div>
-        <div className="sec-b">
-          <div className="hint">{tt("Schicht-Tausch bearbeitet die Einsatzleitung, Vorschuss die Lohnbuchhaltung/Geschäftsführung.")}</div>
-          {!offen.length && <div className="hint" style={{ marginTop: 8 }}>{tt("Keine offenen Anträge.")}</div>}
-          <div className="kf-liste" style={{ marginTop: 10 }}>
-            {offen.map((a) => <AntragKarte key={a.id} a={a} sa={sa} drole={drole} toast={toast} mitarbeiter={mitarbeiter} />)}
+    <div className="kf-lt antrag-dispo-split">
+      {typen.map((typ) => {
+        const info = typInfo(typ);
+        const offen = meine.filter((a) => a.typ === typ && a.status === "beantragt");
+        const erledigt = meine.filter((a) => a.typ === typ && a.status !== "beantragt");
+        return <section className={"sec antrag-einzeln " + typ} key={typ}>
+          <div className="sec-h"><span className="sec-n">{info.ic}</span>
+            <span className="sec-t">{tt(typ === "tausch" ? "SCHICHT-TAUSCH" : "VORSCHÜSSE")} ({offen.length} {tt("offen")})</span></div>
+          <div className="sec-b">
+            <div className="hint antrag-einzeln-hint">{tt(typ === "tausch"
+              ? "Eigener Tausch-Bereich — zuständig ist die Einsatzleitung."
+              : "Eigener Vorschuss-Bereich — zuständig sind Lohnbuchhaltung und Geschäftsführung.")}</div>
+            {!offen.length && <div className="hint" style={{ marginTop: 8 }}>{tt(typ === "tausch" ? "Keine offenen Tauschanträge." : "Keine offenen Vorschüsse.")}</div>}
+            <div className="kf-liste" style={{ marginTop: 10 }}>
+              {offen.map((a) => <AntragKarte key={a.id} a={a} sa={sa} drole={drole} toast={toast} mitarbeiter={mitarbeiter} />)}
+            </div>
+            {erledigt.length > 0 && <details className="antrag-archiv"><summary>✓ {tt("Bearbeitet")} ({erledigt.length})</summary>
+              <div className="kf-liste">{erledigt.map((a) => <AntragKarte key={a.id} a={a} sa={sa} drole={drole} toast={toast} mitarbeiter={mitarbeiter} />)}</div>
+            </details>}
           </div>
-        </div>
-      </section>
-
-      {erledigt.length > 0 &&
-        <section className="sec">
-          <div className="sec-h"><span className="sec-n">✓</span>
-            <span className="sec-t">{tt("BEARBEITET")} ({erledigt.length})</span></div>
-          <div className="sec-b"><div className="kf-liste">
-            {erledigt.map((a) => <AntragKarte key={a.id} a={a} sa={sa} drole={drole} toast={toast} mitarbeiter={mitarbeiter} />)}
-          </div></div>
-        </section>}
+        </section>;
+      })}
 
       <section className="sec">
         <div className="sec-h"><span className="sec-n">🟢</span>

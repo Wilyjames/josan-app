@@ -12,7 +12,7 @@
 //  (passé en prop `klassisch`) — rien n'est cassé.
 // ============================================================
 import { useMemo, useRef, useState } from "react";
-import { tt } from "../../../i18n.js";
+import { tt, activeLocale } from "../../../i18n.js";
 import { C } from "../../../styles.js";
 import { DAYS_S, dateLabel } from "../../../lib/dates.js";
 import { getFile, downloadDataUrl } from "../../../lib/files.js";
@@ -241,7 +241,7 @@ export default function LnManagementView(props) {
         {e.lnStatus === "abgelehnt" &&
           <div className="ln-abl">
             ✕ {tt("Abgelehnt")}{e.motiv ? `: ${e.motiv}` : ""}
-            {e.anzahlAblehnungen >= 2 && <span className="wchip red" style={{ marginLeft: 8 }}>{e.anzahlAblehnungen}× — {tt("Eskalation")}</span>}
+            {e.anzahlAblehnungen >= 2 && <span className="wchip red" style={{ marginLeft: 8 }}>{e.anzahlAblehnungen}{tt("× —")} {tt("Eskalation")}</span>}
             {e.note && <div style={{ fontWeight: 600, marginTop: 3 }}>„{e.note}“</div>}
           </div>}
         {e.verdachtFalschZugeordnet && e.lnStatus === "eingereicht" &&
@@ -362,7 +362,7 @@ export default function LnManagementView(props) {
           {tageOpts.map((d) => {
             const t = (box.tage || []).find((x) => x.d === d) || {};
             return <span key={d} className={"wchip " + (t.planX ? "green" : "amber")}>
-              {tt(DAYS_S[d])} {t.planX ? "✓" : "LN?"}</span>;
+              {tt(DAYS_S[d])} {t.planX ? "✓" : tt("LN?")}</span>;
           })}
         </div>
 
@@ -619,7 +619,7 @@ export default function LnManagementView(props) {
             ? tankbelege.map((b) => (
               <div key={b.belegId} className="drow">
                 <span className="b w150">{b.maName}</span>
-                <span className="grow fns">Beleg {b.belegBetrag != null ? b.belegBetrag + " €" : "—"} · {tt(b.status)}</span>
+                <span className="grow fns">{tt("Beleg")} {b.belegBetrag != null ? b.belegBetrag + " €" : "—"} · {tt(b.status)}</span>
                 <button className="linkbtn" onClick={async () => {
                   const f = await getFile(b.dateiId);
                   if (!f) return toast && toast(tt("Datei nicht gefunden"), "err");
@@ -654,7 +654,7 @@ export default function LnManagementView(props) {
                       <b>{tt(m.label)}</b>{bau ? ` · ${bau}` : ""}
                       {extra && <div className="fns">{extra}</div>}
                     </div>
-                    <span className="fns">{v.akteur} · {v.ts ? new Date(v.ts).toLocaleString("de-DE") : ""}</span>
+                    <span className="fns">{v.akteur} · {v.ts ? new Date(v.ts).toLocaleString(activeLocale()) : ""}</span>
                   </div>);
               })}</div>
             : <div className="empty">{tt("Noch keine Aktionen protokolliert.")}</div>}
@@ -794,7 +794,7 @@ function TankbelegZuordnung({ mgmt, kaesten = [], tankbelege = [], week = null, 
     <div className="ln-card" key={b.belegId}>
       <div className="ln-card-h">
         <b className="ln-card-t">⛽ {b.maName}</b>
-        <span className="wchip blue">Beleg {eur(b.belegBetrag)}</span>
+        <span className="wchip blue">{tt("Beleg")} {eur(b.belegBetrag)}</span>
         <span className="grow" />
         {b.zugeordnet
           ? (b.ziele && b.ziele.length > 1

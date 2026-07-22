@@ -72,7 +72,7 @@ function VerbrauchEinstellungen({ einstellungen, speichern, toast }) {
 // ============================================================
 //  ② Carte véhicule (Fahrzeugliste) — TÜV-Ampel, Verbrauch, Status
 // ============================================================
-function FahrzeugKarte({ f, einstellungen, mitarbeiter, bearbeiten }) {
+function FahrzeugKarte({ f, einstellungen, mitarbeiter, bearbeiten, loeschen }) {
   const st = statusInfo(f.status);
   const tuev = tuevInfo(f.tuevBis);
   const v = effektiverVerbrauch(f, einstellungen);
@@ -94,10 +94,13 @@ function FahrzeugKarte({ f, einstellungen, mitarbeiter, bearbeiten }) {
       <div className="kf-item-z">
         <span>⛽ {lKm(v.wert)}{v.quelle !== "fahrzeug" ? ` (${tt(v.quelle === "einstellung" ? "Einstellung" : "Standard")})` : ""}</span>
         <span>👤 {f.mitarbeiterId ? ((ma && ma.name) || f.mitarbeiterId) : tt("niemand zugeordnet")}</span>
+        {f.halterName&&<span>🔑 {tt("Halter")}: {f.halterName}</span>}
+        {f.versicherungsnummer&&<span>🛡️ {tt("Versicherung")}: {f.versicherungsnummer}</span>}
       </div>
       {f.notiz && <div className="kf-item-g">📝 {f.notiz}</div>}
       <div className="kf-lt-akt no-print">
         <button className="btn-ghost sm" onClick={() => bearbeiten(f)}>✎ {tt("Bearbeiten")}</button>
+        <button className="btn-ghost sm" onClick={() => loeschen(f)}>🗑 {tt("Löschen")}</button>
       </div>
     </div>
   );
@@ -167,6 +170,7 @@ function FahrzeugFormular({ start, speichern, schliessen, toast }) {
 
 function FahrzeuglisteTab({ fp, mitarbeiter, toast }) {
   const [form, setForm] = useState(null);
+  const loeschen=async(f)=>{if(!confirm(`${tt("Fahrzeug wirklich löschen?")} ${f.kennzeichen} · ${tt("Zuordnungen, Ereignisse, Kosten und Versicherungen werden ebenfalls gelöscht.")}`))return;await fp.loeschen(f.id);toast&&toast(tt("Fahrzeug gelöscht"));};
   return (
     <div className="kf-lt">
       <VerbrauchEinstellungen einstellungen={fp.einstellungen}
@@ -186,6 +190,7 @@ function FahrzeuglisteTab({ fp, mitarbeiter, toast }) {
             schliessen={() => setForm(null)} toast={toast} />}
           {fp.fahrzeuge.map((f) => (
             <FahrzeugKarte key={f.id} f={f} einstellungen={fp.einstellungen} mitarbeiter={mitarbeiter}
+              loeschen={loeschen}
               bearbeiten={(x) => setForm({ ...LEERES_FORMULAR, ...x, verbrauch: x.verbrauch == null ? "" : x.verbrauch, notiz: x.notiz || "", tuevBis: x.tuevBis || "" })} />
           ))}
         </div>
@@ -658,7 +663,40 @@ function FahrtenTab({ fp, mitarbeiter, data }) {
 }
 
 // ============================================================
-//  ⑦ Kfz-Kosten (Steuer / Versicherung / Leasing / Reparatur)
+//  ⑦ Versicherungsverträge
+// ============================================================
+function VersicherungTab({ fp, toast }) {
+  const [form,setForm]=useState(null);
+  const byId=useMemo(()=>new Map(fp.fahrzeuge.map((f)=>[f.id,f])),[fp.fahrzeuge]);
+  const rows=useMemo(()=>[...(fp.versicherungen||[])].sort((a,b)=>String(a.kennzeichen||"").localeCompare(String(b.kennzeichen||""))),[fp.versicherungen]);
+  const summe=rows.reduce((s,v)=>s+(Number(v.beitrag)||0)+(Number(v.beitragBisJanuar)||0),0);
+  const speichern=async()=>{try{await fp.versicherungSpeichern({...form,beitrag:zahl(form.beitrag),beitragBisJanuar:zahl(form.beitragBisJanuar)});setForm(null);toast&&toast("✓ "+tt("Versicherung gespeichert"));}catch(e){toast&&toast(tt(e.message),"err");}};
+  const loeschen=async(id)=>{if(!confirm(tt("Versicherungsvertrag wirklich löschen?")))return;await fp.versicherungLoeschen(id);toast&&toast(tt("Versicherung gelöscht"));};
+  return <section className="sec">
+    <div className="sec-h"><span className="sec-n">🛡️</span><span className="sec-t">{tt("FAHRZEUGVERSICHERUNG")} ({rows.length})</span><span className="grow"/>
+      {!form&&<button className="btn-ghost sm no-print" style={{margin:"0 12px"}} onClick={()=>setForm({fahrzeugId:fp.fahrzeuge[0]?.id||"",kennzeichen:fp.fahrzeuge[0]?.kennzeichen||"",versicherungsnummer:"",von:"",bis:"",beitrag:"",status:"aktiv",beitragBisJanuar:"",statusBisJanuar:""})}>＋ {tt("Versicherung")}</button>}</div>
+    <div className="sec-b">
+      <div className="hint">{tt("Versicherungsnummer, Zeitraum und Beiträge je Fahrzeug. Importierte Daten können geprüft, bearbeitet oder gelöscht werden.")}</div>
+      <div className="kf-lt-betraege" style={{marginTop:10}}><div className="kf-lt-b frei"><span className="lbl" style={{margin:0}}>{tt("Gesamte Versicherungsbeiträge")}</span><b>{euro(summe)}</b></div></div>
+      {form&&<div className="kf-item blau" style={{margin:"12px 0"}}><div className="fp-form">
+        <label className="lbl">{tt("Fahrzeug")} *<select className="inp" value={form.fahrzeugId||""} onChange={(e)=>{const f=byId.get(e.target.value);setForm({...form,fahrzeugId:e.target.value,kennzeichen:f?.kennzeichen||""});}}>{fp.fahrzeuge.map((f)=><option key={f.id} value={f.id}>{f.kennzeichen} · {f.name||"—"}</option>)}</select></label>
+        <label className="lbl">{tt("Versicherungsnummer")} *<input className="inp" value={form.versicherungsnummer||""} onChange={(e)=>setForm({...form,versicherungsnummer:e.target.value})}/></label>
+        <label className="lbl">{tt("Von")}<input className="inp" type="date" value={form.von||""} onChange={(e)=>setForm({...form,von:e.target.value})}/></label>
+        <label className="lbl">{tt("Bis")}<input className="inp" type="date" value={form.bis||""} onChange={(e)=>setForm({...form,bis:e.target.value})}/></label>
+        <label className="lbl">{tt("Beitrag (€)")}<input className="inp" type="number" step="0.01" min="0" value={form.beitrag??""} onChange={(e)=>setForm({...form,beitrag:e.target.value})}/></label>
+        <label className="lbl">{tt("Beitrag bis Januar (€)")}<input className="inp" type="number" step="0.01" min="0" value={form.beitragBisJanuar??""} onChange={(e)=>setForm({...form,beitragBisJanuar:e.target.value})}/></label>
+        <label className="lbl">{tt("Status")}<input className="inp" value={form.status||""} onChange={(e)=>setForm({...form,status:e.target.value})}/></label>
+      </div><div className="kf-lt-akt" style={{marginTop:8}}><button className="btn-prim fp-einst-btn" onClick={speichern}>{tt("Speichern")}</button><button className="btn-ghost sm" onClick={()=>setForm(null)}>{tt("Abbrechen")}</button></div></div>}
+      {!rows.length&&<div className="hint" style={{marginTop:10}}>{tt("Noch keine Versicherungsverträge.")}</div>}
+      <div className="table-scroll" style={{marginTop:10}}><table className="tbl"><thead><tr><th>{tt("Fahrzeug")}</th><th>{tt("Versicherungsnummer")}</th><th>{tt("Zeitraum")}</th><th className="r">{tt("Beitrag")}</th><th className="r">{tt("Bis Januar")}</th><th>{tt("Status")}</th><th/></tr></thead><tbody>
+        {rows.map((v)=>{const f=byId.get(v.fahrzeugId);return <tr key={v.id}><td className="b">🚗 {f?.kennzeichen||v.kennzeichen||"—"}{f?.name?" · "+f.name:""}</td><td>{v.versicherungsnummer||"—"}</td><td>{v.von?tagLbl(v.von):"—"} → {v.bis?tagLbl(v.bis):"—"}</td><td className="r b">{euro(v.beitrag||0)}</td><td className="r">{euro(v.beitragBisJanuar||0)}</td><td><span className="kf-chip gruen">{tt(v.status||"aktiv")}</span></td><td className="no-print"><button className="linkbtn" onClick={()=>setForm({...v})}>✎</button> <button className="linkbtn del" onClick={()=>loeschen(v.id)}>🗑</button></td></tr>;})}
+      </tbody></table></div>
+    </div>
+  </section>;
+}
+
+// ============================================================
+//  ⑧ Kfz-Kosten (Steuer / Versicherung / Leasing / Reparatur)
 // ============================================================
 function KfzKostenTab({ fp, toast }) {
   const [form, setForm] = useState(null);
@@ -759,6 +797,7 @@ export default function FuhrparkBereich({ view, mitarbeiter, data, toast }) {
     case "fzwartung":  return <WartungTab fp={fp} />;
     case "fzereignis": return <EreignisseTab fp={fp} toast={toast} />;
     case "fzfahrten":  return <FahrtenTab fp={fp} mitarbeiter={ma} data={data} />;
+    case "fzversicherung": return <VersicherungTab fp={fp} toast={toast} />;
     case "fzkosten":   return <KfzKostenTab fp={fp} toast={toast} />;
     case "fzliste":
     default:           return <FahrzeuglisteTab fp={fp} mitarbeiter={ma} toast={toast} />;

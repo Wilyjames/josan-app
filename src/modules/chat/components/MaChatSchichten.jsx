@@ -13,6 +13,7 @@ import { chatRepository } from "../repository.js";
 import { partnerAus } from "../logic.js";
 import ContactActions from "../../../components/ContactActions.jsx";
 
+import { activeLocale } from "../../../i18n.js";
 function Initialen({ name, size = 24 }) {
   const ini = String(name || "?").trim().split(/\s+/).map((x) => x[0]).slice(0, 2).join("").toUpperCase();
   return (
@@ -222,6 +223,6 @@ function revDatum(iso) {
 }
 function fmtZeit(ts) {
   try {
-    return new Date(ts).toLocaleString("de-DE", { weekday: "short", hour: "2-digit", minute: "2-digit" });
+    return new Date(ts).toLocaleString(activeLocale(), { weekday: "short", hour: "2-digit", minute: "2-digit" });
   } catch { return ""; }
 }

@@ -1,6 +1,7 @@
 import { clean, parseHM } from "./format.js";
 import { revDate, isoDay } from "./dates.js";
 import { ROLLEN_DEF } from "./roles.js";
+import { mitStandardStammdaten } from "./stammdaten.js";
 
 // ---------- Status-Wirkung (V11): Storniert & Ausfall steuern Lohn/Erlös/Kraftstoff ----------
 export function statusWirkung(st){st=clean(st);
@@ -63,9 +64,9 @@ export const PAUSE_DEF=()=>[{h:5,min:30},{h:9,min:45},{h:10,min:60}];
 export const normPausen=(arr)=>(Array.isArray(arr)&&arr.length)?arr.map(r=>({h:+r.h||0,min:Math.max(0,Math.round(+r.min||0))})).filter(r=>r.h>0).sort((a,b)=>a.h-b.h):PAUSE_DEF();
 export function setPausenregel(rules){PAUSENREGEL=normPausen(rules);}
 export function pauseMinFor(grossMin){let p=0;const gh=grossMin/60;for(const r of PAUSENREGEL){if(gh>=r.h)p=r.min;}return p;}
-export const normSd=(sd)=>{const pr=normPausen(sd&&sd.pausenregel);setPausenregel(pr);
+export const normSd=(sd)=>{sd=mitStandardStammdaten(sd||{});const pr=normPausen(sd&&sd.pausenregel);setPausenregel(pr);
   return{...sd,rollen:{...ROLLEN_DEF,...((sd&&sd.rollen)||{})},
-  mitarbeiter:(sd&&sd.mitarbeiter)||[],psa:(sd&&sd.psa)||{},loehne:(sd&&sd.loehne)||{},
+  kunden:(sd&&sd.kunden)||[],mitarbeiter:(sd&&sd.mitarbeiter)||[],psa:(sd&&sd.psa)||{},loehne:(sd&&sd.loehne)||{},
   baustellenAdr:(sd&&sd.baustellenAdr)||{},
   verbrauch:(sd&&sd.verbrauch)||8,preis:(sd&&sd.preis)||2,
   zuschlaege:{regeln:(sd&&sd.zuschlaege&&sd.zuschlaege.regeln)||ZUSCHLAG_DEF.regeln.map(r=>({...r})),

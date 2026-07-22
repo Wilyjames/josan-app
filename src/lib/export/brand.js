@@ -12,6 +12,7 @@
 // ============================================================
 import { LOGO, LOGO_GOLD } from "../logo.js";
 
+import { activeLocale } from "../../i18n.js";
 export { LOGO, LOGO_GOLD };
 
 // ---------- Farbpalette (Hex, ohne #) — gespiegelt aus styles.js C.* ----------
@@ -58,11 +59,11 @@ export const FIRMA = {
 /** Betrag deutsch: 1.234,56 € (tabellenfähig). */
 export function exEuro(n) {
   const v = Math.round((+n || 0) * 100) / 100;
-  return v.toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
+  return v.toLocaleString(activeLocale(), { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
 }
 /** Dezimalzahl deutsch ohne €. */
 export function exZahl(n, dez = 2) {
-  return (Number(n) || 0).toLocaleString("de-DE", { minimumFractionDigits: dez, maximumFractionDigits: dez });
+  return (Number(n) || 0).toLocaleString(activeLocale(), { minimumFractionDigits: dez, maximumFractionDigits: dez });
 }
 /** Minuten → dezimale Stunden "7,50" (Steuerberater-Norm). */
 export function exStundenDez(min) {

@@ -10,6 +10,7 @@
 //  + Storage) arrivera avec la bascule read_from=tables — même façade.
 // ============================================================
 import { sGet, sSet, DEMO } from "../../lib/storage.js";
+import { demoPreviewDataUrl } from "../../lib/files.js";
 import { queryClient } from "../../data/queryClient.js";
 
 export const DATEIEN_STATUS_KEY = "state:dateien_status";
@@ -80,21 +81,17 @@ export const dateienRepository = {
 //  la 2ᵉ semaine (celle ouverte par défaut), bloc 0 (Kaiserslautern Hbf), qui
 //  porte déjà un LN akzeptiert avec fichier (LN+RE) → Postfach « rempli ».
 // ============================================================
-// data-URL 1×1 px (JPEG minimal) — binaire de démo pour les Fotos.
-const DEMO_JPEG =
-  "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAP//////////////////" +
-  "////////////////////////////////////////////////////////////////////wAALCAABAAEBAREA/8QAFAABAAAAAAAAAAAAAAAAAAAAAv/EABQQAQAAAAAAAAAAAAAAAAAAAAD/2gAIAQEAAD8AVN//2Q==";
-
-async function seedFile(id, name) {
+async function seedFile(id, name, label = name, untertitel = "Baustellen-Foto", art = "foto") {
   const cur = await sGet("file:" + id, null);
-  if (cur) return;
-  await sSet("file:" + id, { name, type: "image/jpeg", data: DEMO_JPEG });
+  // Met aussi à niveau les anciens fichiers de démo invisibles (1×1 px).
+  if (cur && String(cur.data || "").length > 500) return;
+  await sSet("file:" + id, { name, type: "image/svg+xml", data: demoPreviewDataUrl(label, untertitel, art) });
 }
 
 export async function seedeDemoDateien(weeks = []) {
   // Krankmeldung (AU) de la démo — le binaire référencé par l'antrag demo2
   // (state:antraege, fileId=au-demo-mesut) → Eingang de la Verwaltung.
-  await seedFile("au-demo-mesut", "AU_Mesut_Akbas.pdf");
+  await seedFile("au-demo-mesut", "AU_Mesut_Akbas.pdf", "Arbeitsunfähigkeitsbescheinigung", "Mitarbeiter-Dokument", "dokument");
   if (!weeks || !weeks.length) return;
   const w = weeks[weeks.length > 1 ? 1 : 0]; // 2ᵉ semaine (ouverte par défaut)
   if (!w || !w.tag) return;
@@ -103,9 +100,9 @@ export async function seedeDemoDateien(weeks = []) {
   // 1) Baustellen-Fotos du dossier (Postfach « rempli »).
   const fotos = await sGet(BAUSTELLENFOTOS_KEY, {});
   if (!(fotos[baustelleKey] || []).some((f) => f.demo)) {
-    await seedFile("foto-demo-1", "Baustelle_Gleis_vorher.jpg");
-    await seedFile("foto-demo-2", "Absperrung_montiert.jpg");
-    await seedFile("foto-demo-3", "Materiallieferung.jpg");
+    await seedFile("foto-demo-1", "Baustelle_Gleis_vorher.jpg", "Gleisbereich (vorher)");
+    await seedFile("foto-demo-2", "Absperrung_montiert.jpg", "Absperrung montiert");
+    await seedFile("foto-demo-3", "Materiallieferung.jpg", "Materiallieferung");
     const liste = [
       { id: "foto-demo-1", fileId: "foto-demo-1", name: "Gleisbereich (vorher)", note: "Zustand bei Ankunft", von: "Daniel Hebinger", ts: new Date(Date.now() - 3 * 3600000).toISOString(), demo: true },
       { id: "foto-demo-2", fileId: "foto-demo-2", name: "Absperrung montiert", note: "Sicherung Ostseite", von: "Teddy Noumsi", ts: new Date(Date.now() - 2 * 3600000).toISOString(), demo: true },

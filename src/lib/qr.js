@@ -9,11 +9,12 @@ import QRCode from "qrcode";
 
 /** URL profonde encodée dans le QR d'un article (base = origine courante en
  *  prod/staging, repli sur le domaine de prod hors navigateur). */
-export function matDeepLink(artikelId, base) {
+export function matDeepLink(artikelId, base, einheitNr = null) {
   const origin = base
     || (typeof window !== "undefined" && window.location && window.location.origin)
     || "https://josan-cockpit.de";
-  return `${origin.replace(/\/$/, "")}/?mat=${encodeURIComponent(artikelId)}`;
+  const unit = einheitNr == null ? "" : `&unit=${encodeURIComponent(einheitNr)}`;
+  return `${origin.replace(/\/$/, "")}/?mat=${encodeURIComponent(artikelId)}${unit}`;
 }
 
 /** SVG (chaîne) d'un QR pour un texte donné — synchrone, sans réseau.

@@ -7,7 +7,7 @@
 // ============================================================
 import { useEffect, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
-import { scanArtikelId } from "../logic.js";
+import { scanArtikel } from "../logic.js";
 
 export default function MaterialScan({ inventar = [], onErkannt, onClose, toast }) {
   const [code, setCode] = useState("");
@@ -23,9 +23,9 @@ export default function MaterialScan({ inventar = [], onErkannt, onClose, toast 
   };
 
   const treffer = (text) => {
-    const id = scanArtikelId(text, inventar);
-    if (!id) { toast && toast(tt("Kein Artikel zu diesem Code gefunden"), "err"); return false; }
-    stopKamera(); setKamera(false); onErkannt(id); return true;
+    const hit = scanArtikel(text, inventar);
+    if (!hit) { toast && toast(tt("Kein Artikel zu diesem Code gefunden"), "err"); return false; }
+    stopKamera(); setKamera(false); onErkannt(hit.artikelId, hit.einheitNr); return true;
   };
 
   useEffect(() => {

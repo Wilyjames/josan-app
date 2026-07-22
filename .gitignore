@@ -31,3 +31,6 @@ supabase/.branches/
 *.sln
 *.sw?
 .wrangler/
+
+# Local working files (imports, generated inspection data, screenshots)
+tmp/

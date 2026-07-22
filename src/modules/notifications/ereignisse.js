@@ -38,6 +38,20 @@ export function baustelleStorniertNotif(maId, baustelle, status, ziel = {}) {
   };
 }
 
+/** Suppression definitive d'un chantier par la Disposition. Les anciennes
+ * notifications du chantier sont purgees par la cascade ; ce message neuf est
+ * le seul qui reste afin que chaque Mitarbeiter retire l Einsatz de son plan. */
+export function baustelleGeloeschtNotif(maId, baustelle) {
+  return {
+    an: "ma:" + maId,
+    typ: "baustelle_geloescht",
+    prioritaet: "kritisch",
+    titel: "Baustelle aus dem Plan entfernt",
+    text: `${baustelle || "Baustelle"} wurde von der Disposition vollstaendig entfernt. Der Einsatz und alle zugehoerigen Materialdaten gelten nicht mehr.`,
+    ziel: { tab: "plan" },
+  };
+}
+
 // ============================================================
 //  Wortlaut 18.07 — routage prioritaire + notifs dynamiques ciblées.
 //  Réponse MA (absage/accept/pendeln) → EINSATZPLANUNG en priorité ;
@@ -118,6 +132,93 @@ export function materialGeplantNotif(baustelle, ziel = {}) {
     titel: "Material geplant",
     text: `${baustelle || "—"}: Material wurde vom Einsatzleiter geplant — bitte Status & Bestand pflegen.`,
     ziel: { view: "material", ...ziel },
+  };
+}
+
+/** Ausgabe an einen Mitarbeiter: erscheint zusätzlich in seiner Glocke und
+ * öffnet direkt „Mein Material“. */
+export function materialAusgegebenNotif(maId, { artikel, menge, baustelle } = {}) {
+  return {
+    an: "ma:" + maId,
+    typ: "material_ausgegeben",
+    prioritaet: "wichtig",
+    titel: "Material übernommen",
+    text: `${artikel || "Material"}${menge ? " · " + menge : ""}${baustelle ? " · " + baustelle : ""} — bitte Rückgabe im Blick behalten.`,
+    ziel: { tab: "material" },
+  };
+}
+
+/** Ein Mitarbeiter hat Material selbst per QR mitgenommen. */
+export function materialMitgenommenNotif({ artikel, menge, baustelle, maName, zustand } = {}) {
+  return {
+    an: "dispo:material", typ: "material_mitgenommen", prioritaet: "wichtig",
+    titel: "Material per QR mitgenommen",
+    text: `${maName || "Mitarbeiter"}: ${artikel || "Material"}${menge ? " · " + menge : ""}${baustelle ? " · " + baustelle : ""}${zustand ? " · Zustand: " + zustand : ""}.`,
+    ziel: { view: "material" },
+  };
+}
+
+/** Lagerbestand unter Mindestbestand: wichtige Meldung für Materialwirtschaft. */
+export function materialBestandNiedrigNotif({ id, name, bestand, mindest } = {}) {
+  const leer = Number(bestand) <= 0;
+  return {
+    id: id ? "material-bestand:" + id : undefined,
+    an: "dispo:material",
+    typ: "material_bestand_niedrig",
+    prioritaet: leer ? "kritisch" : "wichtig",
+    titel: leer ? "Material nicht verfügbar" : "Mindestbestand unterschritten",
+    text: `${name || "Material"}: Bestand ${bestand ?? 0}, Mindestbestand ${mindest ?? "—"} — bitte nachbestellen.`,
+    ziel: { view: "material" },
+  };
+}
+
+/** Rückgabe ist nach Einsatzende fällig: gezielt an den letzten Empfänger. */
+export function materialRueckgabeFaelligNotif(maId, { artikel, menge, baustelle } = {}) {
+  return {
+    an: "ma:" + maId,
+    typ: "material_rueckgabe_faellig",
+    prioritaet: "wichtig",
+    titel: "Material-Rückgabe fällig",
+    text: `${artikel || "Material"}${menge ? " · " + menge : ""}${baustelle ? " · " + baustelle : ""} — bitte ins Lager zurückbringen.`,
+    ziel: { tab: "material" },
+  };
+}
+
+/** Mitarbeiter hat eine Rückgabe mit Foto eingereicht: Material-Manager prüft,
+ * erst seine Freigabe bucht den Bestand tatsächlich zurück. */
+export function materialRueckgabePruefungNotif({ artikel, menge, baustelle, maName } = {}) {
+  return {
+    an: "dispo:material",
+    typ: "material_rueckgabe_pruefung",
+    prioritaet: "wichtig",
+    titel: "Material-Rückgabe prüfen",
+    text: `${maName || "Mitarbeiter"}: ${artikel || "Material"}${menge ? " · " + menge : ""}${baustelle ? " · " + baustelle : ""} — Foto prüfen und freigeben.`,
+    ziel: { view: "material" },
+  };
+}
+
+/** Ergebnis der Materialprüfung zurück an den Mitarbeiter. */
+export function materialRueckgabeEntschiedenNotif(maId, { artikel, status, notiz } = {}) {
+  const ok = status === "akzeptiert";
+  return {
+    an: "ma:" + maId,
+    typ: ok ? "material_rueckgabe_akzeptiert" : "material_rueckgabe_abgelehnt",
+    prioritaet: ok ? "info" : "wichtig",
+    titel: ok ? "Material-Rückgabe akzeptiert" : "Material-Rückgabe nicht akzeptiert",
+    text: `${artikel || "Material"} — ${ok ? "die Rückgabe wurde freigegeben und der Bestand aktualisiert." : "bitte Rückgabe erneut prüfen"}${notiz ? " (" + notiz + ")" : ""}`,
+    ziel: { tab: "material" },
+  };
+}
+
+/** Mitarbeiter bestaetigt eine zuvor am Ausgabeort abgelegte Uebergabe. */
+export function materialUebergabeBestaetigtNotif({ artikel, menge, baustelle, maName, zustand } = {}) {
+  return {
+    an: "dispo:material",
+    typ: "material_uebergabe_bestaetigt",
+    prioritaet: "info",
+    titel: "Material-Uebergabe bestaetigt",
+    text: `${maName || "Mitarbeiter"}: ${artikel || "Material"}${menge ? " · " + menge : ""}${baustelle ? " · " + baustelle : ""}${zustand ? " · Zustand: " + zustand : ""}.`,
+    ziel: { view: "material" },
   };
 }
 

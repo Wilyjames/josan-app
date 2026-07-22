@@ -114,36 +114,43 @@ function AntragBlock({ me, mitarbeiter, sa, toast, fixTyp }) {
   );
 }
 
-export default function MaSonstigeAntraege({ me, mitarbeiter = [], week, toast, onZurueck }) {
+export default function MaSonstigeAntraege({ me, mitarbeiter = [], week, toast, onZurueck, ansicht = "checkin" }) {
   const sa = useSonstigeAntraege();
-  const meine = useMemo(() => antraegeVon(sa.antraege, me && me.id), [sa.antraege, me]);
+  const meine = useMemo(() => antraegeVon(sa.antraege, me && me.id)
+    .filter((a) => ansicht === "tausch" || ansicht === "vorschuss" ? a.typ === ansicht : false), [sa.antraege, me, ansicht]);
   if (!me) return <div className="hint">{tt("Kein Mitarbeiter.")}</div>;
   return (
     <div className="kf-lt">
-      <section className="sec">
+      {ansicht === "checkin" && <section className="sec">
         <div className="sec-h"><span className="sec-n">📍</span>
           <span className="sec-t">{tt("CHECK-IN — ICH BIN VOR ORT")}</span>
           {onZurueck && <><span className="grow" /><button className="btn-ghost sm no-print" style={{ margin: "0 12px" }} onClick={onZurueck}>← {tt("Zurück")}</button></>}
         </div>
         <div className="sec-b"><CheckinBlock me={me} week={week} sa={sa} toast={toast} /></div>
-      </section>
+      </section>}
 
-      <section className="sec">
+      {ansicht === "tausch" && <section className="sec antrag-einzeln tausch">
         <div className="sec-h"><span className="sec-n">🔄</span>
-          <span className="sec-t">{tt("SCHICHT-TAUSCH BEANTRAGEN")}</span></div>
-        <div className="sec-b"><AntragBlock me={me} mitarbeiter={mitarbeiter} sa={sa} toast={toast} fixTyp="tausch" /></div>
-      </section>
+          <span className="sec-t">{tt("SCHICHT-TAUSCH BEANTRAGEN")}</span>
+          {onZurueck && <><span className="grow" /><button className="btn-ghost sm no-print" style={{ margin: "0 12px" }} onClick={onZurueck}>← {tt("Zurück")}</button></>}
+        </div>
+        <div className="sec-b"><div className="hint antrag-einzeln-hint">{tt("Nur Schicht-Tausch: Diese Anfrage geht direkt an die Einsatzleitung.")}</div>
+          <AntragBlock me={me} mitarbeiter={mitarbeiter} sa={sa} toast={toast} fixTyp="tausch" /></div>
+      </section>}
 
-      <section className="sec">
+      {ansicht === "vorschuss" && <section className="sec antrag-einzeln vorschuss">
         <div className="sec-h"><span className="sec-n">💶</span>
-          <span className="sec-t">{tt("VORSCHUSS BEANTRAGEN")}</span></div>
-        <div className="sec-b"><AntragBlock me={me} mitarbeiter={mitarbeiter} sa={sa} toast={toast} fixTyp="vorschuss" /></div>
-      </section>
+          <span className="sec-t">{tt("VORSCHUSS BEANTRAGEN")}</span>
+          {onZurueck && <><span className="grow" /><button className="btn-ghost sm no-print" style={{ margin: "0 12px" }} onClick={onZurueck}>← {tt("Zurück")}</button></>}
+        </div>
+        <div className="sec-b"><div className="hint antrag-einzeln-hint">{tt("Nur Vorschuss: Diese Anfrage geht an Lohnbuchhaltung und Geschäftsführung.")}</div>
+          <AntragBlock me={me} mitarbeiter={mitarbeiter} sa={sa} toast={toast} fixTyp="vorschuss" /></div>
+      </section>}
 
       {meine.length > 0 &&
         <section className="sec">
           <div className="sec-h"><span className="sec-n">≣</span>
-            <span className="sec-t">{tt("MEINE ANTRÄGE")} ({meine.length})</span></div>
+            <span className="sec-t">{tt(ansicht === "tausch" ? "MEINE TAUSCHANTRÄGE" : "MEINE VORSCHÜSSE")} ({meine.length})</span></div>
           <div className="sec-b"><div className="kf-liste">
             {meine.map((a) => {
               const ti = typInfo(a.typ), st = statusInfo(a.status);

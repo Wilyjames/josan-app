@@ -8,7 +8,7 @@
 //  et boutons d'appel (tel:/WhatsApp) sur chaque membre — Wortlaut §14 + §16.
 // ============================================================
 import { useEffect, useRef, useState } from "react";
-import { tt } from "../../../i18n.js";
+import { tt, activeLocale } from "../../../i18n.js";
 import { useSakraKanal } from "../hooks.js";
 import ContactActions from "../../../components/ContactActions.jsx";
 
@@ -41,7 +41,7 @@ export default function SakraKanal({ data, mich, toast }) {
     toast && toast(m.gepinnt ? tt("Anpinnung entfernt") : tt("Ans Schwarze Brett des Kanals gepinnt"));
   };
 
-  const zeit = (ts) => { try { return new Date(ts).toLocaleString("de-DE", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }); } catch { return ""; } };
+  const zeit = (ts) => { try { return new Date(ts).toLocaleString(activeLocale(), { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }); } catch { return ""; } };
 
   return (
     <section className="sec">

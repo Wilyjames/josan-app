@@ -49,6 +49,28 @@ export function normName(s) {
 // Catégories d'articles du Lager (matériel de CHANTIER — pas de PSA/Kleidung,
 // qui relèvent de la Verwaltung ; pas de carburant, qui relève de Kraftstoff).
 export const MAT_KATEGORIEN = ["atws", "absperrung", "signalmittel", "werkzeug", "verbrauch", "sonstiges"];
+// Feste Material-Stammdaten. Sie werden beim ersten Laden in den Bestand
+// übernommen und können anschließend wie jeder andere Artikel ergänzt werden.
+export const MATERIAL_STAMMDATEN = [
+  ["std-erdungsgarnitur", "Erdungsgarnitur", "signalmittel", "Erdung"],
+  ["std-atws-zollner", "ATWS Zollner", "atws", "ATWS"],
+  ["std-atws-zollner-td", "ATWS Zollner TD", "atws", "ATWS"],
+  ["std-atws-se", "ATWS SE", "atws", "ATWS"],
+  ["std-atws-se-td", "ATWS SE TD", "atws", "ATWS"],
+  ["std-fa-normal", "FA Normal", "absperrung", "FA"],
+  ["std-fa-magnet", "FA Magnet", "absperrung", "FA"],
+  ["std-fa-weiche", "FA Weiche", "absperrung", "FA"],
+  ["std-gleismagnet", "Gleismagnet bis 1000 Hz", "signalmittel", "Signalisierung"],
+  ["std-el6-signal", "EL6 Signal", "signalmittel", "Signalisierung"],
+  ["std-sh2-scheibe", "SH2 Scheibe", "signalmittel", "Signalisierung"],
+  ["std-lf-set", "Set Lf-Signalisierung", "signalmittel", "Signalisierung"],
+  ["std-gmsr", "GMSR", "signalmittel", "Signalisierung"],
+  ["std-mehrklangsignalhorn", "Mehrklangsignalhorn", "signalmittel", "Signalisierung"],
+  ["std-box", "Box", "sonstiges", "Boxen"],
+].map(([id, name, kategorie, gruppe]) => ({
+  id, name, kategorie, gruppe, einheit: "Stück", bestand: 0, mindest: 0,
+  preis: 0, standort: "Lager", notiz: null, stammdatum: true,
+}));
 export function matKategorieLabel(k) {
   switch (k) {
     case "atws":        return "ATWS / Warnsysteme";
@@ -75,24 +97,133 @@ export function matKategorieIcon(k) {
 // ---------- Verlauf : tous les mouvements de matériel (toutes les semaines) ----------
 /** Aplati le matériel programmé dans la mosaïque en lignes de mouvement,
  *  enrichies (Baustelle, date du jour, statut du jour). Plus récentes d'abord. */
-export function materialVerlauf(weeks) {
+export function materialVerlauf(weeks, { inventar = [], bewegungen = [], rueckgaben = [] } = {}) {
   const out = [];
   (weeks || []).forEach((w, wi) => {
     (w.blocks || []).forEach((b, bi) => {
       const title = (b.titles || []).find(Boolean) || ("Baustelle " + (bi + 1));
-      (b.mat || []).forEach((m) => {
+      (b.mat || []).forEach((m, mi) => {
+        if (!clean(m && m.name)) return; // keine leeren Platzhalter im Verlauf
         const dtag = m.tag ?? 0;
         const date = dayDate(w.monday, dtag);
+        const ableitung = materialPlanStatus(m, title, inventar, bewegungen, rueckgaben);
         out.push({
-          wi, tag: w.tag, monday: revDate(w.monday), baustelle: title,
+          wi, bi, mi, tag: w.tag, monday: revDate(w.monday), baustelle: title,
           dtag, date, dateIso: date ? isoDay(date) : null,
-          name: m.name || "", menge: m.menge, status: m.status || "", standort: m.standort || "",
+          artikelId: m.artikelId || ableitung.artikelId || null,
+          name: m.name || "", menge: m.menge,
+          status: m.status || ableitung.status,
+          statusAutomatisch: ableitung.status,
+          standort: m.standort || ableitung.standort,
           dayStatus: (b.days && b.days[dtag] && b.days[dtag].status) || "",
         });
       });
     });
   });
-  return out.sort((a, b) => (b.monday || 0) - (a.monday || 0) || String(a.baustelle).localeCompare(String(b.baustelle)));
+  // Neueste Einsatztage zuerst; innerhalb desselben Tages bleibt die Reihenfolge
+  // der Baustellenkästen und Materialzeilen exakt wie im Einsatzplan.
+  return out.sort((a, b) => ((b.date && b.date.getTime()) || 0) - ((a.date && a.date.getTime()) || 0)
+    || a.bi - b.bi || a.mi - b.mi || a.wi - b.wi);
+}
+
+/**
+ * Vollständiger, chronologischer Material-Verlauf für die Oberfläche.
+ *
+ * Die Einsatzplanung bleibt die fachliche Planung. QR-Bewegungen und
+ * Rückgabe-Prüfungen werden zusätzlich als unveränderliche Ereignisse
+ * eingeblendet, damit Foto, Zustand, Nachricht, Prüfer und Entscheidung auch
+ * nach Abschluss der Prüfung nachvollziehbar bleiben.
+ */
+export function materialDokumentVerlauf(weeks, {
+  inventar = [], bewegungen = [], rueckgaben = [], audit = [],
+} = {}) {
+  const artikel = new Map((inventar || []).map((a) => [a.id, a]));
+  const plan = materialVerlauf(weeks, { inventar, bewegungen, rueckgaben }).map((v) => ({
+    ...v, id: `plan:${v.wi}:${v.bi}:${v.mi}`, quelle: "planung", aktion: "Planung",
+    ts: v.date ? v.date.toISOString() : v.monday ? v.monday.toISOString() : null,
+    dokumentation: null, fotoId: null, fotoName: null,
+  }));
+
+  const qr = (bewegungen || []).map((b) => {
+    const a = artikel.get(b.artikelId);
+    const d = b.ts ? new Date(b.ts) : null;
+    const istRueckgabe = b.typ === "rueckgabe";
+    const status = istRueckgabe
+      ? (b.zustand === "defekt" ? "defekt" : "im Lager")
+      : (b.uebergabeArt === "depot" && !b.empfangBestaetigt ? "Ausgabe in Prüfung"
+        : (clean(b.empfaenger) ? "bei Mitarbeiter" : "auf Baustelle"));
+    return {
+      id: b.id, quelle: b.quelle || "qr", aktion: istRueckgabe
+        ? (b.quelle === "rueckgabe_pruefung" ? "Rückgabe freigegeben" : "Rückgabe")
+        : "Ausgabe",
+      ts: b.ts || null, date: d && !isNaN(d) ? d : null,
+      dateIso: d && !isNaN(d) ? isoDay(d) : null, tag: "QR", dtag: null,
+      baustelle: b.baustelle || "—", artikelId: b.artikelId,
+      name: (a && a.name) || b.artikelId, menge: b.menge, status,
+      standort: istRueckgabe ? ((a && a.standort) || "Lager") : (b.empfaenger || b.baustelle || "—"),
+      zustand: b.zustand || "einsatzbereit", notiz: b.notiz || null,
+      wer: b.wer || null, empfaenger: b.empfaenger || null,
+      pruefer: b.freigegebenVon || b.pruefer || null,
+      pruefNotiz: b.pruefNotiz || null, pruefTs: b.pruefTs || null,
+      rueckgabeId: b.rueckgabeId || null, fotoId: b.fotoId || null,
+      fotoName: b.fotoName || null,
+      dokumentation: b.quelle === "rueckgabe_pruefung"
+        ? `Rückgabe geprüft${b.freigegebenVon ? ` von ${b.freigegebenVon}` : ""}`
+        : null,
+    };
+  });
+
+  const pruefungen = [];
+  for (const r of rueckgaben || []) {
+    const a = artikel.get(r.artikelId);
+    const erstellt = r.createdAt ? new Date(r.createdAt) : null;
+    pruefungen.push({
+      id: `rueckgabe:${r.id}:eingereicht`, quelle: "rueckgabe_pruefung", aktion: "Rückgabe eingereicht",
+      ts: r.createdAt || null, date: erstellt && !isNaN(erstellt) ? erstellt : null,
+      dateIso: erstellt && !isNaN(erstellt) ? isoDay(erstellt) : null, tag: "QR", dtag: null,
+      baustelle: r.baustelle || "—", artikelId: r.artikelId,
+      name: (a && a.name) || r.artikelId, menge: r.menge,
+      status: "Rückgabe in Prüfung",
+      standort: r.baustelle || "—",
+      zustand: r.zustand || "einsatzbereit", notiz: r.notiz || null,
+      wer: r.maName || null, pruefer: r.pruefer || null,
+      pruefNotiz: r.pruefNotiz || null, pruefTs: r.pruefTs || null,
+      fotoId: r.fotoId || null, fotoName: r.fotoName || null,
+      dokumentation: "Foto und Angaben zur Prüfung eingereicht",
+    });
+    // Eine Ablehnung erzeugt bewusst keine Bestandsbewegung. Deshalb braucht
+    // sie ein eigenes Entscheidungsereignis im Verlauf.
+    if (r.status === "abgelehnt" && r.pruefTs) {
+      const entschieden = new Date(r.pruefTs);
+      pruefungen.push({
+        ...pruefungen[pruefungen.length - 1], id: `rueckgabe:${r.id}:abgelehnt`,
+        aktion: "Rückgabe abgelehnt", ts: r.pruefTs,
+        date: !isNaN(entschieden) ? entschieden : null,
+        dateIso: !isNaN(entschieden) ? isoDay(entschieden) : null,
+        status: "Rückgabe abgelehnt",
+      });
+    }
+  }
+
+  const adminAudit = (audit || []).filter((a) => a && a.ts &&
+    ["bewegung_geloescht", "material_dashboard_zurueckgesetzt"].includes(a.aktion)).map((a) => {
+      const d = new Date(a.ts);
+      const daten = a.daten || {};
+      const art = artikel.get(daten.artikelId);
+      return {
+        id: `audit:${a.id}`, quelle: "audit", aktion: a.aktion === "bewegung_geloescht"
+          ? "Verlaufszeile gelöscht" : "Material-Dashboard zurückgesetzt",
+        ts: a.ts, date: !isNaN(d) ? d : null, dateIso: !isNaN(d) ? isoDay(d) : null,
+        tag: "AUDIT", dtag: null, baustelle: daten.baustelle || "—",
+        artikelId: daten.artikelId || null, name: (art && art.name) || daten.artikelId || "Material",
+        menge: daten.menge || a.anzahl || "—", status: "—", standort: "—",
+        wer: a.wer || null, notiz: a.grund || null,
+        dokumentation: `${a.wer || "Administrator"}${a.grund ? ` · ${a.grund}` : ""}`,
+      };
+    });
+
+  return [...plan, ...qr, ...pruefungen, ...adminAudit]
+    .sort((a, b) => String(b.ts || "").localeCompare(String(a.ts || "")) || String(a.id).localeCompare(String(b.id)));
 }
 
 /** Filtre le Verlauf par période (tag/woche/monat/jahr) + recherche + statut. */
@@ -101,7 +232,7 @@ export function verlaufFiltern(verlauf, { periode, ankerIso, suche, status } = {
   const q = (suche || "").toLowerCase();
   return (verlauf || []).filter((v) =>
     (key == null || (v.dateIso && periodenKey(v.dateIso, periode) === key)) &&
-    (!q || `${v.name} ${v.baustelle} ${v.standort}`.toLowerCase().includes(q)) &&
+    (!q || `${v.name} ${v.baustelle} ${v.standort} ${v.status} ${v.aktion} ${v.zustand} ${v.wer} ${v.empfaenger} ${v.pruefer} ${v.notiz} ${v.pruefNotiz} ${v.dokumentation}`.toLowerCase().includes(q)) &&
     (!status || v.status === status));
 }
 
@@ -184,8 +315,10 @@ export function mengeDraussen(verlauf) {
 /** Inventaire enrichi en TEMPS RÉEL : pour chaque article, quantité draußen
  *  (dérivée du Verlauf), disponible au Lager (bestand − draußen), passage
  *  sous le seuil et valeur. Trié : sous-seuil d'abord, puis par nom. */
-export function lagerInventar(inventar, verlauf, { now: _now } = {}) {
-  const draussen = mengeDraussen(verlauf);
+export function lagerInventar(inventar, verlauf, { bewegungen = null } = {}) {
+  const draussen = Array.isArray(bewegungen)
+    ? Object.fromEntries((inventar || []).map((a) => [normName(a.name), artikelStand(a, bewegungen).draussen]))
+    : mengeDraussen(verlauf);
   return (inventar || [])
     .map((a) => {
       const bestand = +a.bestand || 0;
@@ -253,20 +386,51 @@ export function matArtikelCode(artikel) {
 
 /** Résout un texte scanné/saisi (deep-link ?mat=…, id complet ou code court)
  *  vers l'id d'un article de l'inventaire. null si introuvable. */
-export function scanArtikelId(text, inventar = []) {
+export function scanArtikel(text, inventar = []) {
   let t = String(text == null ? "" : text).trim();
+  const unitMatch = t.match(/[?&]unit=(\d+)/i);
+  const einheitNr = unitMatch ? Math.max(1, parseInt(unitMatch[1], 10)) : null;
   const m = t.match(/[?&]mat=([^&\s]+)/i);
   if (m) t = decodeURIComponent(m[1]);
   if (!t) return null;
   const list = inventar || [];
   let hit = list.find((a) => a && a.id === t);
-  if (hit) return hit.id;
+  if (hit) return { artikelId: hit.id, einheitNr };
   const up = t.toUpperCase();
   hit = list.find((a) => a && matArtikelCode(a) === up);
-  if (hit) return hit.id;
+  if (hit) return { artikelId: hit.id, einheitNr };
   const suf = t.replace(/[^a-zA-Z0-9]/g, "").toLowerCase();
-  if (suf.length >= 4) { hit = list.find((a) => a && String(a.id).toLowerCase().endsWith(suf)); if (hit) return hit.id; }
+  if (suf.length >= 4) { hit = list.find((a) => a && String(a.id).toLowerCase().endsWith(suf)); if (hit) return { artikelId: hit.id, einheitNr }; }
   return null;
+}
+
+export function scanArtikelId(text, inventar = []) {
+  const hit = scanArtikel(text, inventar);
+  return hit ? hit.artikelId : null;
+}
+
+/** Étiquettes physiques : une seule par article, ou une par unité pour les
+ * catégories explicitement activées par l'administrateur. */
+export function qrEinheiten(artikel, qrEinzelKategorien = {}) {
+  if (!artikel || !qrEinzelKategorien[artikel.kategorie]) return [null];
+  const n = Math.max(0, Math.floor(mengeZahl(artikel.bestand) || 0));
+  return Array.from({ length: n }, (_, i) => i + 1);
+}
+
+/** Première affectation planifiée d'un article, utilisée pour préremplir
+ * Baustelle et Menge dans la procédure QR. */
+export function geplanteAusgabe(artikel, weeks = [], bewegungen = [], now = new Date()) {
+  if (!artikel) return null;
+  const lignes = materialVerlauf(weeks).filter((v) => (v.artikelId && v.artikelId === artikel.id)
+    || normName(v.name) === normName(artikel.name));
+  const ord = lignes.sort((a, b) => String(a.dateIso || "9999").localeCompare(String(b.dateIso || "9999")) || a.bi - b.bi || a.mi - b.mi);
+  const heute = isoDay(now);
+  const futur = ord.find((v) => !v.dateIso || v.dateIso >= heute) || ord[0];
+  if (!futur) return null;
+  const stand = artikelStand(artikel, bewegungen);
+  const bs = Object.keys(stand.jeBaustelle).find((k) => normName(k) === normName(futur.baustelle));
+  const geplant = mengeZahl(futur.menge) || 0;
+  return { ...futur, menge: Math.max(0, Math.round((geplant - (bs ? stand.jeBaustelle[bs] : 0)) * 100) / 100) || geplant };
 }
 
 /** État courant d'un article d'après ses bewegungen : combien au Lager, dehors,
@@ -287,6 +451,57 @@ export function artikelStand(artikel, bewegungen = []) {
   }
   draussen = Math.round(draussen * 100) / 100;
   return { bestand, draussen, imLager: Math.round(Math.max(0, bestand - draussen) * 100) / 100, jeBaustelle };
+}
+
+/** Bereits zur Prüfung eingereichte, aber noch nicht freigegebene Rückgabemenge. */
+export function offeneRueckgabeMenge(rueckgaben = [], { artikelId, baustelle, maId, maName } = {}) {
+  const n = clean(maName).toLowerCase();
+  return Math.round((rueckgaben || []).filter((r) => r && r.status === "pruefung"
+    && (!artikelId || r.artikelId === artikelId)
+    && (!baustelle || normName(r.baustelle) === normName(baustelle))
+    && (!maId || r.maId === maId)
+    && (!n || clean(r.maName).toLowerCase() === n))
+    .reduce((s, r) => s + (mengeZahl(r.menge) || 0), 0) * 100) / 100;
+}
+
+/** Automatischer Status einer Einsatzplan-Position. QR-Bewegungen sind die
+ * Quelle; `m.status` bleibt nur ein expliziter manueller Override in der UI. */
+export function materialPlanStatus(m, baustelle, inventar = [], bewegungen = [], rueckgaben = []) {
+  const artikel = (inventar || []).find((a) => (m && m.artikelId && a.id === m.artikelId)
+    || normName(a.name) === normName(m && m.name));
+  if (!artikel) return { artikelId: null, status: "nicht im Bestand", standort: "—", mengeDraussen: 0 };
+  const bs = clean(baustelle) || "—";
+  const pending = offeneRueckgabeMenge(rueckgaben, { artikelId: artikel.id, baustelle: bs });
+  if (pending > 0) return { artikelId: artikel.id, status: "Rückgabe in Prüfung", standort: bs, mengeDraussen: pending };
+  const pendingUebergabe = [...(bewegungen || [])].filter((b) => b && b.artikelId === artikel.id
+    && b.typ === "ausgabe" && b.uebergabeArt === "depot" && !b.empfangBestaetigt
+    && normName(b.baustelle) === normName(bs))
+    .sort((a, b) => String(b.ts || "").localeCompare(String(a.ts || "")))[0];
+  if (pendingUebergabe) return { artikelId: artikel.id, status: "Ausgabe in Prüfung",
+    standort: clean(pendingUebergabe.empfaenger) || bs, mengeDraussen: mengeZahl(pendingUebergabe.menge) || 0 };
+  const st = artikelStand(artikel, bewegungen);
+  const key = Object.keys(st.jeBaustelle).find((k) => normName(k) === normName(bs));
+  const draussen = key ? st.jeBaustelle[key] : 0;
+  if (draussen > 0) {
+    const letzte = [...(bewegungen || [])].filter((b) => b && b.artikelId === artikel.id
+      && b.typ === "ausgabe" && normName(b.baustelle) === normName(bs))
+      .sort((a, b) => String(b.ts || "").localeCompare(String(a.ts || "")))[0];
+    const bei = clean(letzte && letzte.empfaenger);
+    return { artikelId: artikel.id, status: bei ? "bei Mitarbeiter" : "auf Baustelle", standort: bei || bs, mengeDraussen: draussen };
+  }
+  // Sobald die vollständige Rückgabe freigegeben wurde, muss auch die
+  // Einsatztabelle den Abschluss zeigen. Ohne diese Prüfung fiel der Status
+  // fälschlich wieder auf „Ausgabe geplant“ zurück.
+  const letzteBewegung = [...(bewegungen || [])].filter((b) => b && b.artikelId === artikel.id
+    && normName(b.baustelle) === normName(bs))
+    .sort((a, b) => String(b.ts || "").localeCompare(String(a.ts || "")))[0];
+  if (letzteBewegung && letzteBewegung.typ === "rueckgabe") {
+    return { artikelId: artikel.id,
+      status: letzteBewegung.zustand === "defekt" ? "defekt" : "im Lager",
+      standort: clean(artikel.standort) || "Lager", mengeDraussen: 0,
+      letzteBewegungId: letzteBewegung.id };
+  }
+  return { artikelId: artikel.id, status: "Ausgabe geplant", standort: bs, mengeDraussen: 0 };
 }
 
 /** Dernier jour planifié d'une Baustelle dans le plan (pour repérer un matériel
@@ -431,6 +646,99 @@ export function materialVorschlaege(inventar = [], bewegungen = [], weeks = [], 
   }
 
   return vor.sort((a, z) => (VOR_RANG[a.prioritaet] - VOR_RANG[z.prioritaet]) || String(a.titel).localeCompare(String(z.titel)));
+}
+
+// ---------- Côté Mitarbeiter : « Mein Material » (à rapporter) ----------
+//  Ce qu'un MA a pris (ausgabe où il est empfänger) moins ce qu'il a rendu
+//  (rueckgabe où il est `wer`), par article × Baustelle, jamais négatif.
+//  Chaque MA doit ramener EXACTEMENT ce qu'il a pris — tout est documenté.
+export function meinMaterial(inventar, bewegungen, maName) {
+  const name = clean(maName).toLowerCase();
+  if (!name) return [];
+  const invById = new Map((inventar || []).map((a) => [a.id, a]));
+  const je = {};
+  const seit = {};
+  for (const b of bewegungen || []) {
+    const mine = (b.typ === "ausgabe" && clean(b.empfaenger).toLowerCase() === name)
+      || (b.typ === "rueckgabe" && clean(b.wer).toLowerCase() === name);
+    if (!mine) continue;
+    const k = `${b.artikelId}|${clean(b.baustelle) || "—"}`;
+    je[k] = (je[k] || 0) + (b.typ === "rueckgabe" ? -1 : 1) * (mengeZahl(b.menge) || 0);
+    if (b.typ === "ausgabe" && b.ts && (!seit[k] || b.ts < seit[k])) seit[k] = b.ts;
+  }
+  const out = [];
+  for (const [k, v] of Object.entries(je)) {
+    const menge = Math.round(Math.max(0, v) * 100) / 100;
+    if (menge <= 0) continue;
+    const idx = k.lastIndexOf("|");
+    const artikelId = k.slice(0, idx), baustelle = k.slice(idx + 1);
+    const a = invById.get(artikelId);
+    out.push({ artikelId, name: a ? a.name : artikelId, code: a ? matArtikelCode(a) : "",
+      kategorie: a ? a.kategorie : "sonstiges", baustelle, menge, seit: seit[k] || null });
+  }
+  return out.sort((x, y) => String(x.name).localeCompare(String(y.name)));
+}
+
+// ---------- Alerte Einsatzplaner : matériel planifié absent / insuffisant au Lager ----------
+//  « quand l'EZ-Planner programme un matériel qui n'est pas dans le Lager, une
+//  alerte lui dit qu'il n'y est pas ». Compare le plan (b.mat) à l'inventaire
+//  réel (imLager via bewegungen). Retour : lignes en manque (par Baustelle).
+export function materialEngpass(inventar, bewegungen, weeks, { now = new Date() } = {}) {
+  const geplant = {};
+  for (const v of materialVerlauf(weeks)) {
+    if (!v.name || !v.baustelle) continue;
+    const ende = baustelleEnde(weeks, v.baustelle);
+    if (ende && ende < now) continue; // chantier passé → pas d'alerte
+    const k = `${normName(v.name)}|${normName(v.baustelle)}`;
+    if (!geplant[k]) geplant[k] = { name: v.name, artikelId: v.artikelId || null, baustelle: v.baustelle, menge: 0, dateIso: v.dateIso || "" };
+    geplant[k].menge += mengeZahl(v.menge) || 0;
+    if (v.dateIso && (!geplant[k].dateIso || v.dateIso < geplant[k].dateIso)) geplant[k].dateIso = v.dateIso;
+  }
+  const out = [];
+  const reserviert = {};
+  for (const g of Object.values(geplant).sort((a, b) => String(a.dateIso).localeCompare(String(b.dateIso)))) {
+    if (!(g.menge > 0)) continue;
+    const art = (inventar || []).find((a) => (g.artikelId && a.id === g.artikelId) || normName(a.name) === normName(g.name));
+    const stand = art ? artikelStand(art, bewegungen) : null;
+    const ortKey = stand && Object.keys(stand.jeBaustelle).find((k) => normName(k) === normName(g.baustelle));
+    const schonDort = ortKey ? stand.jeBaustelle[ortKey] : 0;
+    const nochNoetig = Math.max(0, g.menge - schonDort);
+    const vorherReserviert = art ? (reserviert[art.id] || 0) : 0;
+    const imLager = art ? Math.max(0, stand.imLager - vorherReserviert) : 0;
+    if (art) reserviert[art.id] = vorherReserviert + nochNoetig;
+    if (art && imLager >= nochNoetig) continue;
+    out.push({
+      name: g.name, baustelle: g.baustelle, benoetigt: g.menge,
+      imBestand: !!art, imLager: art ? imLager : 0,
+      reserviert: vorherReserviert, schonDort,
+      fehlt: Math.round((nochNoetig - (art ? imLager : 0)) * 100) / 100,
+    });
+  }
+  return out.sort((a, b) => (a.imBestand - b.imBestand) || b.fehlt - a.fehlt);
+}
+
+// ---------- Bericht par chantier & Kalenderwoche (Teamleiter / GF) ----------
+//  Regroupe les bewegungen par Baustelle : sorti / rendu / encore dehors sur
+//  une période (semaine). `vonIso`/`bisIso` bornes optionnelles (KW).
+export function materialWochenBericht(inventar, bewegungen, { vonIso = null, bisIso = null } = {}) {
+  const invById = new Map((inventar || []).map((a) => [a.id, a]));
+  const jeBaustelle = {};
+  for (const b of bewegungen || []) {
+    if (vonIso && b.ts < vonIso) continue;
+    if (bisIso && b.ts > bisIso) continue;
+    const bs = clean(b.baustelle) || "—";
+    const g = jeBaustelle[bs] || (jeBaustelle[bs] = { baustelle: bs, ausgegeben: 0, zurueck: 0, posten: {} });
+    const m = mengeZahl(b.menge) || 0;
+    if (b.typ === "rueckgabe") g.zurueck += m; else g.ausgegeben += m;
+    const a = invById.get(b.artikelId);
+    const pk = b.artikelId;
+    const p = g.posten[pk] || (g.posten[pk] = { name: a ? a.name : b.artikelId, ausgegeben: 0, zurueck: 0 });
+    if (b.typ === "rueckgabe") p.zurueck += m; else p.ausgegeben += m;
+  }
+  return Object.values(jeBaustelle).map((g) => ({
+    ...g, offen: Math.round((g.ausgegeben - g.zurueck) * 100) / 100,
+    posten: Object.values(g.posten).map((p) => ({ ...p, offen: Math.round((p.ausgegeben - p.zurueck) * 100) / 100 })),
+  })).sort((a, b) => b.offen - a.offen || String(a.baustelle).localeCompare(String(b.baustelle)));
 }
 
 // ---------- Material sur jours stornierten/ausgefallenen ----------

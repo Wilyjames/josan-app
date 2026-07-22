@@ -249,6 +249,31 @@ describe("Kfz-Kosten — CRUD (P5)", () => {
   });
 });
 
+describe("Versicherung — CRUD und Fahrzeug-Kaskade", () => {
+  it("speichert, aktualisiert und löscht einen Versicherungsvertrag", async () => {
+    const f = await fuhrparkRepository.speichern({ kennzeichen: "DA-AB 1000", typ: "auto" });
+    const v = await fuhrparkRepository.versicherungSpeichern({
+      fahrzeugId: f.id, versicherungsnummer: "68-123", beitrag: "120.50", beitragBisJanuar: "360",
+      von: "2025-10-01", bis: "2026-01-01",
+    });
+    expect(v).toMatchObject({ fahrzeugId: f.id, versicherungsnummer: "68-123", beitrag: 120.5, beitragBisJanuar: 360 });
+    expect((await fuhrparkRepository.uebersicht()).versicherungen).toHaveLength(1);
+    await fuhrparkRepository.versicherungSpeichern({ ...v, beitrag: 130 });
+    expect((await fuhrparkRepository.uebersicht()).versicherungen[0].beitrag).toBe(130);
+    await fuhrparkRepository.versicherungLoeschen(v.id);
+    expect((await fuhrparkRepository.uebersicht()).versicherungen).toEqual([]);
+  });
+
+  it("supprime les données liées quand l'admin supprime le véhicule", async () => {
+    const f = await fuhrparkRepository.speichern({ kennzeichen: "DA-AB 2000", typ: "auto" });
+    await fuhrparkRepository.versicherungSpeichern({ fahrzeugId: f.id, versicherungsnummer: "68-200", beitrag: 99 });
+    await fuhrparkRepository.loeschen(f.id);
+    const u = await fuhrparkRepository.uebersicht();
+    expect(u.fahrzeuge.some((x) => x.id === f.id)).toBe(false);
+    expect(u.versicherungen.some((x) => x.fahrzeugId === f.id)).toBe(false);
+  });
+});
+
 describe("seed démo P5 — Ereignisse & Kfz-Kosten", () => {
   it("seede des Ereignisse (dont le Getriebeschaden du Sprinter, un Unfall)", async () => {
     seedeDemoFuhrpark();

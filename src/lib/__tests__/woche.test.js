@@ -6,6 +6,7 @@ import {
   weekEinsaetze, blockDays, computeWeek, allEinsaetze, weekIndexForDate,
   ruheVerstoesse, buildAbsences, isAbsent, nextShifts,
   weekAuslastung, auslastungStufe, noteStufe, AUSLASTUNG_SEUIL_H,
+  blockHatEinsatz, aktiveBaustellenNamen,
 } from "../woche.js";
 
 const mkPers = () => ({ perDay: Array(7).fill(null).map(() => ({ funktion: "", gemeldet: "", abgerechnet: "", auto: "" })) });
@@ -26,6 +27,16 @@ describe("constantes métier", () => {
     expect(FUNKTIONEN).toContain("100 SiPO");
     expect(FUNKTIONEN).toContain("SA-UV");
     expect(STATUS).toEqual(["", "Erfolgreich", "Ausfallschicht bezahlt", "Ausfallschicht unbezahlt", "Storniert", "Problem"]);
+  });
+});
+
+describe("Baustellen actives", () => {
+  it("ignore un ancien titre sans Einsatz et garde les blocs réellement planifiés", () => {
+    const fantome=emptyBlock();fantome.titles[0]="Ancien chantier";fantome.mat=[{name:"GMSR",menge:2}];
+    const actif=emptyBlock();actif.titles[0]="Hamburg";actif.days[0].uhrzeit="07:00 - 15:00";
+    expect(blockHatEinsatz(fantome)).toBe(false);
+    expect(blockHatEinsatz(actif)).toBe(true);
+    expect(aktiveBaustellenNamen([{blocks:[fantome,actif]}])).toEqual(["Hamburg"]);
   });
 });
 

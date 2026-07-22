@@ -9,22 +9,25 @@
 //  Accès : Admin, Teamleiter, Chef, Einsatzplaner, Material-Manager.
 // ============================================================
 import { useEffect, useMemo, useState } from "react";
-import { tt } from "../../../i18n.js";
+import { tt, activeLocale } from "../../../i18n.js";
 import { C } from "../../../styles.js";
 import { clean } from "../../../lib/format.js";
+import { aktiveBaustellenNamen } from "../../../lib/woche.js";
+import { getFile } from "../../../lib/files.js";
 import ContactActions from "../../../components/ContactActions.jsx";
 import { QrCode, druckeQrEtiketten } from "../../../components/QrCode.jsx";
 import { matDeepLink } from "../../../lib/qr.js";
 import {
   offeneRueckgaben, verfolgungKennzahlen, artikelStand, matArtikelCode, matKategorieLabel,
-  matKategorieIcon, materialVorschlaege, letzterEmpfaenger,
+  matKategorieIcon, materialVorschlaege, letzterEmpfaenger, materialWochenBericht,
+  qrEinheiten, geplanteAusgabe,
 } from "../logic.js";
 import MaterialAktionSheet from "./MaterialAktionSheet.jsx";
 import MaterialScan from "./MaterialScan.jsx";
 import MaterialVorschlaege from "./MaterialVorschlaege.jsx";
 
-const zeit = (iso) => { if (!iso) return "—"; const d = new Date(iso); return isNaN(d) ? "—" : d.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "2-digit" }); };
-const zeitLang = (iso) => { if (!iso) return "—"; const d = new Date(iso); return isNaN(d) ? "—" : d.toLocaleString("de-DE", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }); };
+const zeit = (iso) => { if (!iso) return "—"; const d = new Date(iso); return isNaN(d) ? "—" : d.toLocaleDateString(activeLocale(), { day: "2-digit", month: "2-digit", year: "2-digit" }); };
+const zeitLang = (iso) => { if (!iso) return "—"; const d = new Date(iso); return isNaN(d) ? "—" : d.toLocaleString(activeLocale(), { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }); };
 
 function Kpi({ l, v, c }) {
   return (<div className="kpi"><div className="ka" style={{ background: c || C.ink }} />
@@ -32,11 +35,23 @@ function Kpi({ l, v, c }) {
     <div className="kl">{tt(l)}</div></div>);
 }
 
-export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], wer, toast, openId, onOpenConsumed }) {
-  const inventar = mat.inventar || [];
-  const bewegungen = mat.bewegungen || [];
-  const baustellen = useMemo(() => [...new Set((weeks || [])
-    .flatMap((w) => (w.blocks || []).map((b) => (b.titles || []).find(Boolean) || "")).filter(Boolean))].sort(), [weeks]);
+function PruefFoto({ fileId, name, onLoaded }) {
+  const [url, setUrl] = useState(null);
+  useEffect(() => { let aktiv = true; if (fileId) getFile(fileId).then((f) => { if (aktiv) setUrl(f && f.data); });
+    return () => { aktiv = false; }; }, [fileId]);
+  if (!url) return <div className="hint">{tt("Foto wird geladen …")}</div>;
+  return <a href={url} target="_blank" rel="noreferrer" title={tt("Foto groß öffnen")}>
+    <img src={url} alt={name || tt("Rückgabe-Foto")} className="mat-pruef-foto" onLoad={onLoaded} /></a>;
+}
+
+export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], wer, toast, openId, openEinheit=null, onOpenConsumed,
+  admin = false, onPlanMengeAendern }) {
+  const inventar = useMemo(() => mat.inventar || [], [mat.inventar]);
+  const bewegungen = useMemo(() => mat.bewegungen || [], [mat.bewegungen]);
+  const rueckgaben = useMemo(() => mat.rueckgaben || [], [mat.rueckgaben]);
+  const offenePruefungen = useMemo(() => rueckgaben.filter((r) => r.status === "pruefung")
+    .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt))), [rueckgaben]);
+  const baustellen = useMemo(() => aktiveBaustellenNamen(weeks), [weeks]);
 
   const offen = useMemo(() => offeneRueckgaben(inventar, bewegungen, weeks), [inventar, bewegungen, weeks]);
   const kz = useMemo(() => verfolgungKennzahlen(inventar, bewegungen, weeks), [inventar, bewegungen, weeks]);
@@ -45,17 +60,27 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
 
   const [tab, setTab] = useState("uebersicht");
   const [aktiv, setAktiv] = useState(null);
+  const [aktivEinheit, setAktivEinheit] = useState(null);
+  const [vorschlagAktion, setVorschlagAktion] = useState(null);
   const [scan, setScan] = useState(false);
   const [suche, setSuche] = useState("");
+  const [druckArt, setDruckArt] = useState("alle");
+  const [druckWert, setDruckWert] = useState("");
+  const [busyId, setBusyId] = useState(null);
+  const [gepruefteUploads, setGepruefteUploads] = useState(() => new Set());
 
   useEffect(() => {
-    if (!openId) return;
+    if (!openId || !inventar.length) return;
     const a = inventar.find((x) => x.id === openId);
-    if (a) { setAktiv(a); setTab("artikel"); }
-    else if (inventar.length) toast && toast(tt("Artikel nicht gefunden (QR veraltet?)"), "warn");
-    onOpenConsumed && onOpenConsumed();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [openId, inventar.length]);
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (cancelled) return;
+      if (a) { setAktivEinheit(openEinheit); setAktiv(a); setTab("artikel"); }
+      else toast && toast(tt("Artikel nicht gefunden (QR veraltet?)"), "warn");
+      onOpenConsumed && onOpenConsumed();
+    });
+    return () => { cancelled = true; };
+  }, [openId, openEinheit, inventar, toast, onOpenConsumed]);
 
   const artById = useMemo(() => new Map(inventar.map((a) => [a.id, a])), [inventar]);
   const maByName = (name) => (mitarbeiter || []).find((m) => clean(m.name).toLowerCase() === clean(name).toLowerCase()) || null;
@@ -68,16 +93,61 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
     [inventar, bewegungen, q]);
 
   const journal = useMemo(() => [...bewegungen].sort((a, b) => String(b.ts).localeCompare(String(a.ts))).slice(0, 300), [bewegungen]);
+  const bericht = useMemo(() => materialWochenBericht(inventar, bewegungen), [inventar, bewegungen]);
 
-  const alleEtiketten = () => {
-    if (!inventar.length) return;
-    druckeQrEtiketten(inventar.map((a) => ({ value: matDeepLink(a.id), name: a.name, code: matArtikelCode(a), sub: matKategorieLabel(a.kategorie), badge: matKategorieIcon(a.kategorie) })),
-      { titel: "Material-Etiketten (Lager)" });
+  const kategorien = useMemo(() => [...new Set(inventar.map((a) => a.kategorie).filter(Boolean))].sort(), [inventar]);
+  const gruppen = useMemo(() => [...new Set(inventar.map((a) => clean(a.gruppe)).filter(Boolean))].sort(), [inventar]);
+  const etikettenDrucken = (einzeln = null) => {
+    let auswahl = einzeln ? [einzeln] : inventar;
+    if (!einzeln && druckArt === "kategorie") auswahl = auswahl.filter((a) => a.kategorie === druckWert);
+    if (!einzeln && druckArt === "gruppe") auswahl = auswahl.filter((a) => clean(a.gruppe) === clean(druckWert));
+    if (!auswahl.length) return toast && toast(tt("Keine Artikel für diese Auswahl"), "warn");
+    const labels = auswahl.flatMap((a) => qrEinheiten(a, mat.qrEinzelKategorien).map((nr) => ({
+      value: matDeepLink(a.id, undefined, nr), name: a.name + (nr ? ` ${nr}` : ""),
+      code: matArtikelCode(a) + (nr ? `-${String(nr).padStart(3, "0")}` : ""),
+      sub: `${a.gruppe || matKategorieLabel(a.kategorie)} · ${matKategorieLabel(a.kategorie)}`, badge: matKategorieIcon(a.kategorie),
+    })));
+    druckeQrEtiketten(labels,
+      { titel: `Material-Etiketten · ${einzeln ? einzeln.name : (druckWert || tt("Alle"))}` });
+  };
+
+  const journalLoeschen = async (b) => {
+    const grund = window.prompt(tt("Grund der Löschung (wird mit Ihrem Namen protokolliert)"));
+    if (grund == null || !clean(grund)) return;
+    if (!window.confirm(`${tt("Diese Verlaufszeile wirklich löschen?")}\n\n${(artById.get(b.artikelId)||{}).name || b.artikelId} · ${b.menge} · ${b.baustelle || "—"}`)) return;
+    await mat.bewegungLoeschen(b.id, wer, grund); toast && toast(tt("Verlaufszeile gelöscht und protokolliert"));
+  };
+  const journalLeeren = async () => {
+    const grund = window.prompt(tt("Grund für das Zurücksetzen (Pflicht)"));
+    if (grund == null || !clean(grund)) return;
+    if (!window.confirm(tt("Material-Dashboard wirklich vollständig zurücksetzen? Inventar und QR-Einstellungen bleiben erhalten."))) return;
+    await mat.bewegungenLeeren(wer, grund); toast && toast(tt("Material-Dashboard zurückgesetzt und protokolliert"));
+  };
+
+  const pruefen = async (r, status) => {
+    const notiz = status === "abgelehnt" ? (window.prompt(tt("Grund der Ablehnung (optional)")) || "") : "";
+    setBusyId(r.id);
+    try {
+      await mat.rueckgabeEntscheiden({ id: r.id, status, wer, notiz });
+      toast && toast(status === "akzeptiert" ? tt("Rückgabe freigegeben — Bestand aktualisiert") : tt("Rückgabe abgelehnt"));
+    } catch (e) { toast && toast(tt(e.message), "err"); }
+    setBusyId(null);
+  };
+  const dokumentOeffnen = async (fileId) => {
+    if (!fileId) return;
+    const win = window.open("", "_blank");
+    try {
+      const f = await getFile(fileId);
+      if (!f || !f.data) { if (win) win.close(); return toast && toast(tt("Datei nicht gefunden"), "err"); }
+      if (win) win.location.href = f.data;
+    } catch { if (win) win.close(); toast && toast(tt("Datei konnte nicht geöffnet werden"), "err"); }
   };
 
   const TABS = [
     ["uebersicht", "📊 " + tt("Übersicht")],
+    ["pruefung", "✅ " + tt("Prüfung") + (offenePruefungen.length ? " (" + offenePruefungen.length + ")" : "")],
     ["vorschlaege", "🤖 " + tt("Vorschläge") + (vorschlaege.length ? " (" + vorschlaege.length + ")" : "")],
+    ["bericht", "📋 " + tt("Bericht")],
     ["journal", "🕓 " + tt("Journal")],
     ["artikel", "📦 " + tt("Artikel")],
   ];
@@ -140,18 +210,81 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
       </>}
 
       {tab === "vorschlaege" &&
-        <MaterialVorschlaege mat={mat} weeks={weeks} mitarbeiter={mitarbeiter} wer={wer} toast={toast} />}
+        <MaterialVorschlaege mat={mat} weeks={weeks} mitarbeiter={mitarbeiter} wer={wer} toast={toast}
+          onAktion={(v)=>{const a=inventar.find((x)=>x.id===v.artikelId);if(!a)return;
+            const details=`${v.titel}\n\n${v.detail}\n\n${tt("Baustelle")}: ${v.baustelle||"—"}\n${tt("Menge")}: ${v.menge||"—"}\n\n${tt("Die Buchung erfolgt erst am Ende der geöffneten QR-Prozedur.")}`;
+            if(!window.confirm(details))return;setVorschlagAktion(v);setAktiv(a);setAktivEinheit(null);}} />}
+
+      {tab === "pruefung" &&
+        <section className="sec">
+          <div className="sec-h"><span className="sec-n">✅</span>
+            <span className="sec-t">{tt("RÜCKGABEN PRÜFEN")} ({offenePruefungen.length})</span></div>
+          <div className="sec-b">
+            <div className="hint">{tt("Foto und Menge prüfen. Erst mit „Freigeben“ wird die Rückgabe gebucht und der Bestand überall aktualisiert.")}</div>
+            {!offenePruefungen.length ? <div className="okrow" style={{ marginTop: 8 }}>✓ <span>{tt("Keine Rückgabe wartet auf Prüfung.")}</span></div>
+              : <div className="mat-pruef-grid" style={{ marginTop: 10 }}>{offenePruefungen.map((r) => {
+                const a = artById.get(r.artikelId);
+                return <article className="kf-item orange" key={r.id}>
+                  <div className="mat-pruef-label">📸 {tt("Vom Mitarbeiter übermittelt — vor der Entscheidung prüfen")}</div>
+                  <PruefFoto fileId={r.fotoId} name={r.fotoName}
+                    onLoaded={()=>setGepruefteUploads((s)=>{if(s.has(r.id))return s;const n=new Set(s);n.add(r.id);return n;})} />
+                  <div className="kf-item-h"><b className="kf-item-t">📦 {(a && a.name) || r.artikelId}</b><span className="grow"/><span className="kf-chip orange">{tt("Prüfung")}</span></div>
+                  <div className="kf-item-z"><span><b>{r.menge}</b> {(a && a.einheit) || tt("Stück")}</span><span>👤 {r.maName}</span><span>🚧 {r.baustelle}</span><span>🕒 {zeitLang(r.createdAt)}</span></div>
+                  <div className="mat-pruef-details">
+                    <span>{tt("Zustand bei Rückgabe")}: <b>{tt(r.zustand || "einsatzbereit")}</b></span>
+                    <span>{tt("Nachricht des Mitarbeiters")}: <b>{r.notiz || tt("Keine Nachricht")}</b></span>
+                  </div>
+                  <div className="kf-lt-akt no-print">
+                    <button className="btn-mini green" disabled={busyId === r.id || !gepruefteUploads.has(r.id)} onClick={() => pruefen(r, "akzeptiert")}>✓ {tt("Freigeben")}</button>
+                    <button className="btn-mini red" disabled={busyId === r.id || !gepruefteUploads.has(r.id)} onClick={() => pruefen(r, "abgelehnt")}>{tt("×")} {tt("Ablehnen")}</button>
+                  </div>
+                </article>;
+              })}</div>}
+          </div>
+        </section>}
+
+      {tab === "bericht" &&
+        <section className="sec">
+          <div className="sec-h"><span className="sec-n">📋</span>
+            <span className="sec-t">{tt("BERICHT JE BAUSTELLE (für Teamleitung & Geschäftsführung)")} ({bericht.length})</span></div>
+          <div className="sec-b">
+            <div className="hint">{tt("Material je Baustelle: ausgegeben, zurückgegeben und noch offen. So ist klar, was wo ist und was ins Lager zurück muss.")}</div>
+            {!bericht.length
+              ? <div className="hint" style={{ marginTop: 8 }}>{tt("Noch keine Materialbewegungen erfasst.")}</div>
+              : <div className="kf-liste" style={{ marginTop: 10 }}>
+                  {bericht.map((g) => (
+                    <div key={g.baustelle} className={"kf-item " + (g.offen > 0 ? "orange" : "gruen")}>
+                      <div className="kf-item-h"><b className="kf-item-t">🚧 {g.baustelle}</b>
+                        <span className="grow" />
+                        <span className="kf-chip grau">➡ {g.ausgegeben}</span>
+                        <span className="kf-chip grau">↩ {g.zurueck}</span>
+                        <span className={"kf-chip " + (g.offen > 0 ? "rot" : "gruen")}>{tt("offen")} {g.offen}</span>
+                      </div>
+                      <div className="kf-item-z" style={{ flexWrap: "wrap", gap: 4 }}>
+                        {g.posten.filter((p) => p.offen > 0).map((p) => (
+                          <span key={p.name} className="kf-chip grau" style={{ fontSize: 11 }}>{p.name}: {p.offen}</span>
+                        ))}
+                        {!g.posten.some((p) => p.offen > 0) && <span className="fns">✓ {tt("alles zurück")}</span>}
+                      </div>
+                    </div>
+                  ))}
+                </div>}
+          </div>
+        </section>}
 
       {tab === "journal" &&
         <section className="sec">
           <div className="sec-h"><span className="sec-n">🕓</span>
             <span className="sec-t">{tt("JOURNAL — MATERIALBEWEGUNGEN")} ({journal.length})</span></div>
           <div className="sec-b">
+            {admin && <div className="mat-admin-danger no-print" style={{marginBottom:10}}><div className="mat-audit-row"><b>🔐 {tt("Administrator-Werkzeuge")}</b><span className="grow"/>
+              <button className="btn-mini red" onClick={journalLeeren}>{tt("Material-Dashboard zurücksetzen")}</button></div>
+              <div className="fns">{tt("Jede Löschung wird mit Name, Zeitpunkt, Grund und den gelöschten Daten im Audit dokumentiert.")}</div></div>}
             {!journal.length
               ? <div className="hint">{tt("Noch keine Bewegungen erfasst.")}</div>
               : <div className="table-scroll"><table className="tbl">
                   <thead><tr><th>{tt("Wann")}</th><th>{tt("Aktion")}</th><th>{tt("Material")}</th>
-                    <th className="r">{tt("Menge")}</th><th>{tt("Baustelle")}</th><th>{tt("Empfänger")}</th></tr></thead>
+                    <th className="r">{tt("Menge")}</th><th>{tt("Baustelle")}</th><th>{tt("Empfänger")}</th><th>{tt("Zustand / Dokumentation")}</th>{admin&&<th/>}</tr></thead>
                   <tbody>{journal.map((b) => (
                     <tr key={b.id}>
                       <td className="fns" style={{ whiteSpace: "nowrap" }}>{zeitLang(b.ts)}</td>
@@ -160,16 +293,38 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                       <td className="r">{b.menge}</td>
                       <td className="fns">{b.baustelle || "—"}</td>
                       <td className="fns">{b.empfaenger || b.wer || "—"}</td>
+                      <td className="fns"><b>{tt(b.zustand || "einsatzbereit")}</b>{b.notiz ? ` · ${b.notiz}` : ""}
+                        {b.quelle === "rueckgabe_pruefung" && <div className="mat-pruef-details" style={{marginTop:4}}>
+                          <span>✓ {tt("Rückgabe freigegeben")}{b.freigegebenVon ? ` · ${b.freigegebenVon}` : ""}</span>
+                          {b.pruefTs && <span>{zeitLang(b.pruefTs)}</span>}
+                          {b.pruefNotiz && <span>{b.pruefNotiz}</span>}
+                        </div>}
+                        {b.fotoId && <button className="linkbtn no-print" onClick={()=>dokumentOeffnen(b.fotoId)}>📎 {tt("Foto öffnen")}</button>}
+                      </td>
+                      {admin&&<td className="no-print"><button className="linkbtn del" onClick={()=>journalLoeschen(b)}>🗑</button></td>}
                     </tr>))}</tbody>
                 </table></div>}
+            {admin && mat.audit?.length>0 && <details className="hint" style={{marginTop:10}}><summary>{tt("Audit der administrativen Aktionen")} ({mat.audit.length})</summary>
+              {mat.audit.slice().reverse().slice(0,80).map((a)=><div key={a.id} className="fns">{zeitLang(a.ts)} · <b>{a.wer||"—"}</b> · {a.aktion}{a.grund?` · ${a.grund}`:""}</div>)}</details>}
           </div>
         </section>}
 
       {tab === "artikel" && <>
-        <div className="plan-toolbar no-print">
+        <div className="plan-toolbar no-print mat-print-toolbar">
           <input className="inp search" placeholder={tt("Artikel / Code suchen …")} value={suche} onChange={(e) => setSuche(e.target.value)} />
-          <button className="btn-ghost sm" onClick={alleEtiketten} disabled={!inventar.length}>🖨 {tt("Alle Etiketten drucken")}</button>
+          <select className="inp" value={druckArt} onChange={(e) => { setDruckArt(e.target.value); setDruckWert(""); }}>
+            <option value="alle">{tt("Alle Artikel")}</option><option value="kategorie">{tt("Nach Kategorie")}</option><option value="gruppe">{tt("Nach Gruppe")}</option>
+          </select>
+          {druckArt !== "alle" && <select className="inp" value={druckWert} onChange={(e) => setDruckWert(e.target.value)}>
+            <option value="">{tt("Auswahl …")}</option>
+            {(druckArt === "kategorie" ? kategorien : gruppen).map((x) => <option key={x} value={x}>{druckArt === "kategorie" ? tt(matKategorieLabel(x)) : x}</option>)}
+          </select>}
+          <button className="btn-ghost sm" onClick={() => etikettenDrucken()} disabled={!inventar.length || (druckArt !== "alle" && !druckWert)}>🖨 {tt("Etiketten drucken")}</button>
         </div>
+        {admin && <div className="mat-qr-settings no-print"><b>◈ {tt("Individuelle QR-Codes je Kategorie")}</b>
+          <div className="fns">{tt("Nur aktivierte Kategorien erhalten einen eigenen QR-Code pro physischem Stück, zum Beispiel GMSR 1 bis GMSR 6.")}</div>
+          <div className="mat-qr-switches">{kategorien.map((k)=>{const on=!!mat.qrEinzelKategorien?.[k];return <label key={k} className={`mat-qr-switch ${on?"on":""}`}>
+            <input type="checkbox" checked={on} onChange={(e)=>mat.qrEinzelKategorieSetzen(k,e.target.checked,wer)}/>{matKategorieIcon(k)} {tt(matKategorieLabel(k))}</label>;})}</div></div>}
         <section className="sec">
           <div className="sec-h"><span className="sec-n">📦</span>
             <span className="sec-t">{tt("ARTIKEL IM LAGER")} ({liste.length})</span></div>
@@ -183,8 +338,11 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                       <div style={{ minWidth: 0, flex: 1 }}>
                         <b style={{ display: "block", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{a.name}</b>
                         <div className="fns">{code} · {matKategorieLabel(a.kategorie)}</div>
+                        <div className="fns">{tt("Gruppe")}: <b>{a.gruppe || tt("Sonstiges")}</b></div>
                         <div className="fns"><b>{st.imLager}</b> {tt("im Lager")}{st.draussen ? ` · ${st.draussen} ${tt("draußen")}` : ""}</div>
-                        <button className="btn-ghost sm" style={{ marginTop: 4 }} onClick={() => setAktiv(a)}>{tt("Ausgeben / Zurücknehmen")}</button>
+                        {!!mat.qrEinzelKategorien?.[a.kategorie]&&<div className="kf-chip orange">{tt("Einzel-QR aktiv")} · {qrEinheiten(a,mat.qrEinzelKategorien).length} {tt("Etiketten")}</div>}
+                        <button className="btn-ghost sm" style={{ marginTop: 4 }} onClick={() => {setAktivEinheit(null);setVorschlagAktion(null);setAktiv(a);}}>{tt("Ausgeben / Zurücknehmen")}</button>
+                        <button className="linkbtn" style={{ marginTop: 4 }} onClick={() => etikettenDrucken(a)}>🖨 {tt("Einzeletikett")}</button>
                       </div>
                     </div>
                   ))}
@@ -195,11 +353,15 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
 
       {aktiv && (
         <MaterialAktionSheet artikel={aktiv} bewegungen={bewegungen} baustellen={baustellen} mitarbeiter={mitarbeiter}
-          wer={wer} mat={mat} toast={toast} onClose={() => setAktiv(null)} />
+          wer={wer} mat={mat} toast={toast} einheitNr={aktivEinheit}
+          vorgabe={vorschlagAktion ? {...vorschlagAktion.aktion,baustelle:vorschlagAktion.baustelle,menge:vorschlagAktion.menge} : geplanteAusgabe(aktiv,weeks,bewegungen)}
+          startModus={vorschlagAktion?.aktion?.typ || null} onPlanMengeAendern={onPlanMengeAendern}
+          onGebucht={vorschlagAktion ? async()=>{await mat.vorschlagEntscheiden({vorschlag:vorschlagAktion,status:"akzeptiert",wer,notiz:"QR-Prozedur vollständig durchgeführt",empfaenger:vorschlagAktion.empfaenger,bereitsGebucht:true});setVorschlagAktion(null);} : null}
+          onClose={() => {setAktiv(null);setAktivEinheit(null);setVorschlagAktion(null);}} />
       )}
       {scan && (
         <MaterialScan inventar={inventar} toast={toast}
-          onErkannt={(id) => { setScan(false); const a = inventar.find((x) => x.id === id); if (a) setAktiv(a); }}
+          onErkannt={(id,unit) => { setScan(false); const a = inventar.find((x) => x.id === id); if (a) {setAktivEinheit(unit);setVorschlagAktion(null);setAktiv(a);} }}
           onClose={() => setScan(false)} />
       )}
     </div>

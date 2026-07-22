@@ -24,6 +24,9 @@ const CORS = {
 const json = (obj: unknown, status = 200) =>
   new Response(JSON.stringify(obj), { status, headers: { ...CORS, "Content-Type": "application/json" } });
 
+const normalizeEmail = (value: unknown) => String(value || "").trim().normalize("NFKC").toLowerCase();
+const isValidEmail = (value: string) => value.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   if (req.method !== "POST") return json({ error: "POST attendu" }, 405);
@@ -74,8 +77,10 @@ Deno.serve(async (req) => {
 
     // --- INVITATION ---
     if (action === "invite") {
-      const { email, role, drole, mitarbeiter_id, redirectTo } = body;
+      const { role, drole, mitarbeiter_id, redirectTo } = body;
+      const email = normalizeEmail(body.email);
       if (!email || !role) return json({ error: "email und role erforderlich" }, 400);
+      if (!isValidEmail(email)) return json({ error: "Ungültige E-Mail-Adresse" }, 400);
       if (role === "mitarbeiter" && !mitarbeiter_id)
         return json({ error: "Ein Mitarbeiter-Konto muss einem Namen zugeordnet sein." }, 400);
 
@@ -89,7 +94,16 @@ Deno.serve(async (req) => {
         mitarbeiter_id: mitarbeiter_id || null, aktiv: true,
       });
       if (pErr) return json({ error: pErr.message }, 400);
-      return json({ ok: true, userId: inv.user.id });
+      const recipientDomain = email.split("@")[1];
+      console.info("Invitation handed to Supabase Auth", { recipientDomain, userId: inv.user.id });
+      return json({
+        ok: true,
+        userId: inv.user.id,
+        email,
+        recipientDomain,
+        invitedAt: new Date().toISOString(),
+        delivery: "smtp_accepted",
+      });
     }
 
     // --- ATTRIBUER / CHANGER LE RÔLE (drole) D'UN COMPTE DISPOSITION ---
@@ -135,14 +149,21 @@ Deno.serve(async (req) => {
     if (action === "resetPassword") {
       const { userId, newPassword, email, redirectTo } = body;
       if (userId && newPassword) {
-        const { error } = await admin.auth.admin.updateUserById(userId, { password: newPassword });
+        // Ce chemin administrateur sert aussi de secours lorsqu'un serveur destinataire
+        // bloque l'invitation : le compte devient alors immédiatement utilisable.
+        const { error } = await admin.auth.admin.updateUserById(userId, {
+          password: newPassword,
+          email_confirm: true,
+        });
         if (error) return json({ error: error.message }, 400);
-        return json({ ok: true });
+        return json({ ok: true, loginReady: true });
       }
-      if (!email) return json({ error: "userId+newPassword oder email erforderlich" }, 400);
-      const { error } = await admin.auth.resetPasswordForEmail(email, redirectTo ? { redirectTo } : undefined);
+      const normalizedEmail = normalizeEmail(email);
+      if (!normalizedEmail) return json({ error: "userId+newPassword oder email erforderlich" }, 400);
+      if (!isValidEmail(normalizedEmail)) return json({ error: "Ungültige E-Mail-Adresse" }, 400);
+      const { error } = await admin.auth.resetPasswordForEmail(normalizedEmail, redirectTo ? { redirectTo } : undefined);
       if (error) return json({ error: error.message }, 400);
-      return json({ ok: true });
+      return json({ ok: true, email: normalizedEmail, delivery: "smtp_accepted" });
     }
 
     // --- ACTIVER / DÉSACTIVER ---

@@ -26,11 +26,13 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast }) {
   const [notiz, setNotiz] = useState("");
   const [grund, setGrund] = useState("");
   const [busy, setBusy] = useState(false);
+  const [dateiGeprueft, setDateiGeprueft] = useState(!a.dateiId);
   // Wortlaut 19.07 : le Kraftstoff-Manager peut LIMITER le carburant à certaines
   // Baustellen de la demande (multi-Baustelle). Défaut = toutes.
   const [nurFuer, setNurFuer] = useState(() => new Set((a.baustellen || []).map((b) => b.schichtId)));
 
   const tuAnnehmen = async () => {
+    if (!dateiGeprueft) return toast && toast(tt("Bitte zuerst den hochgeladenen Beleg öffnen"), "warn");
     const b = parseFloat(String(betrag).replace(",", "."));
     if (!(b >= 0)) { toast && toast(tt("Freigegebenen Betrag angeben"), "warn"); return; }
     if (!clean(notiz)) { toast && toast(tt("Bearbeitungs-Notiz ist Pflicht"), "warn"); return; }
@@ -46,6 +48,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast }) {
   };
 
   const tuAblehnen = async () => {
+    if (!dateiGeprueft) return toast && toast(tt("Bitte zuerst den hochgeladenen Beleg öffnen"), "warn");
     if (!clean(grund)) { toast && toast(tt("Ablehnungsgrund ist Pflicht"), "warn"); return; }
     setBusy(true);
     try {
@@ -82,7 +85,8 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast }) {
         {a.kmBerechnet != null
           ? <span>≈ {String(a.kmBerechnet).replace(".", ",")} km</span>
           : <span>{tt("Berechnung folgt (offline eingereicht)")}</span>}
-        {a.dateiId && <DateiLink dateiId={a.dateiId} name={a.dateiName} />}
+        {a.dateiId && <DateiLink dateiId={a.dateiId} name={a.dateiName} onOpened={()=>setDateiGeprueft(true)} />}
+        {a.dateiId && !dateiGeprueft && <span className="kf-chip orange">{tt("Vor der Entscheidung öffnen")}</span>}
       </div>
 
       {/* ---- Les DEUX montants, toujours côte à côte (§2.3) ---- */}
@@ -108,8 +112,8 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast }) {
       {offen && (
         <div className="kf-lt-akt no-print">
           {modus === null && <>
-            <button className="bst-ok" onClick={() => setModus("annehmen")}>✓ {tt("Annehmen")}</button>
-            <button className="bst-nein" onClick={() => setModus("ablehnen")}>✕ {tt("Ablehnen")}</button>
+            <button className="bst-ok" disabled={!dateiGeprueft} onClick={() => setModus("annehmen")}>✓ {tt("Annehmen")}</button>
+            <button className="bst-nein" disabled={!dateiGeprueft} onClick={() => setModus("ablehnen")}>✕ {tt("Ablehnen")}</button>
           </>}
           {modus === "annehmen" && <div className="kf-lt-form">
             {(a.baustellen && a.baustellen.length > 1) && <>

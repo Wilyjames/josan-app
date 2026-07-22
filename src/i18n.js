@@ -1,3 +1,5 @@
+import I18N_AUTO from "./i18n.auto.js";
+
 // Traductions 6 langues (DE·FR·EN·TR·PL·RO) + traducteur tt() — extrait tel quel.
 // setActiveLang() change la langue globale ; LANG est lisible en direct (live binding ES).
 
@@ -486,8 +488,7 @@ I18N.fr={
 "Wird vom LN-Management geprüft":"En cours de vérification par le LN-Management",
 "neu hochladen":"téléverser à nouveau","Wird hochgeladen …":"Téléversement en cours …",
 "Akzeptiert — LN auf der Baustelle gesetzt":"Accepté — LN coché sur le chantier",
-"Zu jeder Schicht, in der du Sakra bist, wird dein Leistungsnachweis angefordert. Lade ein Foto oder PDF hoch; das LN-Management prüft und hakt den LN auf der Baustelle ab.":"Pour chaque vacation où tu es Sakra, ton attestation de prestation est demandée. Téléverse une photo ou un PDF ; le LN-Management vérifie et coche le LN sur le chantier.",
-"Datei nicht gefunden":"Fichier introuvable"
+"Zu jeder Schicht, in der du Sakra bist, wird dein Leistungsnachweis angefordert. Lade ein Foto oder PDF hoch; das LN-Management prüft und hakt den LN auf der Baustelle ab.":"Pour chaque vacation où tu es Sakra, ton attestation de prestation est demandée. Téléverse une photo ou un PDF ; le LN-Management vérifie et coche le LN sur le chantier."
 };
 I18N.en={
 "Adressen":"Addresses","BAUSTELLEN-ADRESSEN":"SITE ADDRESSES","Adressen erfasst":"addresses entered",
@@ -937,8 +938,7 @@ I18N.en={
 "Wird vom LN-Management geprüft":"Being reviewed by LN management",
 "neu hochladen":"re-upload","Wird hochgeladen …":"Uploading …",
 "Akzeptiert — LN auf der Baustelle gesetzt":"Accepted — LN checked on the site",
-"Zu jeder Schicht, in der du Sakra bist, wird dein Leistungsnachweis angefordert. Lade ein Foto oder PDF hoch; das LN-Management prüft und hakt den LN auf der Baustelle ab.":"For every shift where you are Sakra, your performance record is requested. Upload a photo or PDF; LN management reviews it and checks the LN on the site.",
-"Datei nicht gefunden":"File not found"
+"Zu jeder Schicht, in der du Sakra bist, wird dein Leistungsnachweis angefordert. Lade ein Foto oder PDF hoch; das LN-Management prüft und hakt den LN auf der Baustelle ab.":"For every shift where you are Sakra, your performance record is requested. Upload a photo or PDF; LN management reviews it and checks the LN on the site."
 };
 I18N.tr={
 "Adressen":"Adresler","BAUSTELLEN-ADRESSEN":"ŞANTİYE ADRESLERİ","Adressen erfasst":"adres girildi",
@@ -2015,6 +2015,139 @@ I18N.ro={
 "Datei nicht gefunden":"Fișier negăsit"
 };
 
+// V2 · Glossaire opérationnel approfondi (Material/QR + Anträge).
+// Ces parcours sont utilisés sur mobile sur le terrain : aucune instruction
+// critique ne doit retomber silencieusement en allemand dans les 5 langues.
+Object.assign(I18N.fr, {
+  "Mein Material":"Mon matériel","Alles im Blick. Alles sauber zurück.":"Tout sous contrôle. Tout rendu correctement.",
+  "Scanne den QR-Code beim Mitnehmen und beim Zurückbringen. So weißt du jederzeit, was noch bei dir ist.":"Scanne le QR code lors de la prise et du retour. Tu sais ainsi à tout moment ce qui est encore chez toi.",
+  "QR-Code scannen":"Scanner le QR code","Mitnehmen oder zurückbringen":"Prendre ou rapporter","offene Positionen":"positions ouvertes","Teile bei dir":"articles chez toi","Baustellen":"chantiers",
+  "NOCH BEI MIR":"ENCORE CHEZ MOI","Diese Positionen wurden dir zugeordnet. Wähle eine Karte, wenn du Material ins Lager zurückbringst.":"Ces articles te sont attribués. Choisis une carte lorsque tu rapportes du matériel au dépôt.",
+  "Alles zurückgegeben":"Tout a été rendu","Du hast aktuell kein Lager-Material bei dir.":"Tu n'as actuellement aucun matériel du dépôt avec toi.","seit":"depuis","Ins Lager zurückbringen":"Rapporter au dépôt",
+  "MEIN VERLAUF":"MON HISTORIQUE","zurückgebracht":"rapporté","mitgenommen":"pris","Diese Menge ist nicht im Lager verfügbar.":"Cette quantité n'est pas disponible au dépôt.","Du kannst nicht mehr zurückgeben, als dir zugeordnet ist.":"Tu ne peux pas rendre plus que la quantité qui t'est attribuée.",
+  "SCHICHT-TAUSCH BEANTRAGEN":"DEMANDER UN ÉCHANGE DE SERVICE","VORSCHUSS BEANTRAGEN":"DEMANDER UNE AVANCE","Nur Schicht-Tausch: Diese Anfrage geht direkt an die Einsatzleitung.":"Uniquement échange de service : cette demande va directement à l'exploitation.","Nur Vorschuss: Diese Anfrage geht an Lohnbuchhaltung und Geschäftsführung.":"Uniquement avance : cette demande va à la paie et à la direction.",
+  "MEINE TAUSCHANTRÄGE":"MES DEMANDES D'ÉCHANGE","MEINE VORSCHÜSSE":"MES AVANCES","Eigener Bereich":"Espace séparé","Check-in":"Pointage","Ich bin vor Ort":"Je suis sur place",
+  "SCHICHT-TAUSCH":"ÉCHANGES DE SERVICE","VORSCHÜSSE":"AVANCES","Eigener Tausch-Bereich — zuständig ist die Einsatzleitung.":"Espace dédié aux échanges — traité par l'exploitation.","Eigener Vorschuss-Bereich — zuständig sind Lohnbuchhaltung und Geschäftsführung.":"Espace dédié aux avances — traité par la paie et la direction.",
+  "Keine offenen Tauschanträge.":"Aucune demande d'échange ouverte.","Keine offenen Vorschüsse.":"Aucune avance ouverte.","Bearbeitet":"Traité",
+  "BERICHT JE BAUSTELLE (für Teamleitung & Geschäftsführung)":"RAPPORT PAR CHANTIER (pour les responsables et la direction)","Material je Baustelle: ausgegeben, zurückgegeben und noch offen. So ist klar, was wo ist und was ins Lager zurück muss.":"Matériel par chantier : sorti, rendu et encore ouvert. On voit clairement ce qui se trouve où et ce qui doit revenir au dépôt.","Noch keine Materialbewegungen erfasst.":"Aucun mouvement de matériel enregistré.","alles zurück":"tout est rendu"
+});
+Object.assign(I18N.en, {
+  "Mein Material":"My equipment","Alles im Blick. Alles sauber zurück.":"Everything in view. Everything returned properly.",
+  "Scanne den QR-Code beim Mitnehmen und beim Zurückbringen. So weißt du jederzeit, was noch bei dir ist.":"Scan the QR code when taking and returning equipment. You will always know what is still assigned to you.",
+  "QR-Code scannen":"Scan QR code","Mitnehmen oder zurückbringen":"Take or return","offene Positionen":"open items","Teile bei dir":"items with you","Baustellen":"sites",
+  "NOCH BEI MIR":"STILL WITH ME","Diese Positionen wurden dir zugeordnet. Wähle eine Karte, wenn du Material ins Lager zurückbringst.":"These items are assigned to you. Select a card when returning equipment to the warehouse.",
+  "Alles zurückgegeben":"Everything returned","Du hast aktuell kein Lager-Material bei dir.":"You currently have no warehouse equipment with you.","seit":"since","Ins Lager zurückbringen":"Return to warehouse",
+  "MEIN VERLAUF":"MY HISTORY","zurückgebracht":"returned","mitgenommen":"taken","Diese Menge ist nicht im Lager verfügbar.":"This quantity is not available in the warehouse.","Du kannst nicht mehr zurückgeben, als dir zugeordnet ist.":"You cannot return more than the quantity assigned to you.",
+  "SCHICHT-TAUSCH BEANTRAGEN":"REQUEST SHIFT SWAP","VORSCHUSS BEANTRAGEN":"REQUEST ADVANCE","Nur Schicht-Tausch: Diese Anfrage geht direkt an die Einsatzleitung.":"Shift swaps only: this request goes directly to operations.","Nur Vorschuss: Diese Anfrage geht an Lohnbuchhaltung und Geschäftsführung.":"Advances only: this request goes to payroll and management.",
+  "MEINE TAUSCHANTRÄGE":"MY SWAP REQUESTS","MEINE VORSCHÜSSE":"MY ADVANCES","Eigener Bereich":"Separate area","Check-in":"Check-in","Ich bin vor Ort":"I am on site",
+  "SCHICHT-TAUSCH":"SHIFT SWAPS","VORSCHÜSSE":"ADVANCES","Eigener Tausch-Bereich — zuständig ist die Einsatzleitung.":"Dedicated swap area — handled by operations.","Eigener Vorschuss-Bereich — zuständig sind Lohnbuchhaltung und Geschäftsführung.":"Dedicated advance area — handled by payroll and management.",
+  "Keine offenen Tauschanträge.":"No open swap requests.","Keine offenen Vorschüsse.":"No open advances.","Bearbeitet":"Processed",
+  "BERICHT JE BAUSTELLE (für Teamleitung & Geschäftsführung)":"REPORT BY SITE (for team leads and management)","Material je Baustelle: ausgegeben, zurückgegeben und noch offen. So ist klar, was wo ist und was ins Lager zurück muss.":"Equipment by site: issued, returned and still open. This shows what is where and what must return to the warehouse.","Noch keine Materialbewegungen erfasst.":"No equipment movements recorded yet.","alles zurück":"everything returned"
+});
+Object.assign(I18N.tr, {
+  "Mein Material":"Malzemelerim","Alles im Blick. Alles sauber zurück.":"Her şey göz önünde. Her şey düzenli iade.",
+  "Scanne den QR-Code beim Mitnehmen und beim Zurückbringen. So weißt du jederzeit, was noch bei dir ist.":"Malzemeyi alırken ve iade ederken QR kodunu tara. Böylece sende ne kaldığını her zaman bilirsin.",
+  "QR-Code scannen":"QR kodunu tara","Mitnehmen oder zurückbringen":"Al veya iade et","offene Positionen":"açık kalem","Teile bei dir":"sendeki parça","Baustellen":"şantiyeler",
+  "NOCH BEI MIR":"HÂLÂ BENDE","Diese Positionen wurden dir zugeordnet. Wähle eine Karte, wenn du Material ins Lager zurückbringst.":"Bu malzemeler sana atandı. Depoya iade ederken ilgili kartı seç.",
+  "Alles zurückgegeben":"Her şey iade edildi","Du hast aktuell kein Lager-Material bei dir.":"Şu anda sende depo malzemesi yok.","seit":"başlangıç","Ins Lager zurückbringen":"Depoya iade et",
+  "MEIN VERLAUF":"GEÇMİŞİM","zurückgebracht":"iade edildi","mitgenommen":"alındı","Diese Menge ist nicht im Lager verfügbar.":"Bu miktar depoda mevcut değil.","Du kannst nicht mehr zurückgeben, als dir zugeordnet ist.":"Sana atanandan daha fazla miktar iade edemezsin.",
+  "SCHICHT-TAUSCH BEANTRAGEN":"VARDİYA DEĞİŞİMİ TALEP ET","VORSCHUSS BEANTRAGEN":"AVANS TALEP ET","Nur Schicht-Tausch: Diese Anfrage geht direkt an die Einsatzleitung.":"Yalnızca vardiya değişimi: talep doğrudan operasyon yönetimine gider.","Nur Vorschuss: Diese Anfrage geht an Lohnbuchhaltung und Geschäftsführung.":"Yalnızca avans: talep bordro ve yönetime gider.",
+  "MEINE TAUSCHANTRÄGE":"VARDİYA DEĞİŞİM TALEPLERİM","MEINE VORSCHÜSSE":"AVANSLARIM","Eigener Bereich":"Ayrı bölüm","Check-in":"Giriş bildirimi","Ich bin vor Ort":"Sahadayım",
+  "SCHICHT-TAUSCH":"VARDİYA DEĞİŞİMLERİ","VORSCHÜSSE":"AVANSLAR","Eigener Tausch-Bereich — zuständig ist die Einsatzleitung.":"Ayrı vardiya değişim bölümü — operasyon yönetimi sorumludur.","Eigener Vorschuss-Bereich — zuständig sind Lohnbuchhaltung und Geschäftsführung.":"Ayrı avans bölümü — bordro ve yönetim sorumludur.",
+  "Keine offenen Tauschanträge.":"Açık vardiya değişim talebi yok.","Keine offenen Vorschüsse.":"Açık avans yok.","Bearbeitet":"İşlendi",
+  "BERICHT JE BAUSTELLE (für Teamleitung & Geschäftsführung)":"ŞANTİYE BAZINDA RAPOR (ekip liderleri ve yönetim için)","Material je Baustelle: ausgegeben, zurückgegeben und noch offen. So ist klar, was wo ist und was ins Lager zurück muss.":"Şantiye bazında malzeme: verilen, iade edilen ve açık kalan. Neyin nerede olduğu ve depoya neyin dönmesi gerektiği açıktır.","Noch keine Materialbewegungen erfasst.":"Henüz malzeme hareketi kaydedilmedi.","alles zurück":"her şey iade edildi"
+});
+Object.assign(I18N.pl, {
+  "Mein Material":"Mój sprzęt","Alles im Blick. Alles sauber zurück.":"Wszystko pod kontrolą. Wszystko prawidłowo zwrócone.",
+  "Scanne den QR-Code beim Mitnehmen und beim Zurückbringen. So weißt du jederzeit, was noch bei dir ist.":"Skanuj kod QR przy pobraniu i zwrocie. Zawsze będziesz wiedzieć, co nadal jest u Ciebie.",
+  "QR-Code scannen":"Skanuj kod QR","Mitnehmen oder zurückbringen":"Pobierz lub zwróć","offene Positionen":"otwarte pozycje","Teile bei dir":"sztuki u Ciebie","Baustellen":"budowy",
+  "NOCH BEI MIR":"NADAL U MNIE","Diese Positionen wurden dir zugeordnet. Wähle eine Karte, wenn du Material ins Lager zurückbringst.":"Te pozycje są przypisane do Ciebie. Wybierz kartę podczas zwrotu sprzętu do magazynu.",
+  "Alles zurückgegeben":"Wszystko zwrócone","Du hast aktuell kein Lager-Material bei dir.":"Obecnie nie masz przy sobie sprzętu magazynowego.","seit":"od","Ins Lager zurückbringen":"Zwróć do magazynu",
+  "MEIN VERLAUF":"MOJA HISTORIA","zurückgebracht":"zwrócono","mitgenommen":"pobrano","Diese Menge ist nicht im Lager verfügbar.":"Ta ilość nie jest dostępna w magazynie.","Du kannst nicht mehr zurückgeben, als dir zugeordnet ist.":"Nie możesz zwrócić więcej niż przypisana ilość.",
+  "SCHICHT-TAUSCH BEANTRAGEN":"ZŁÓŻ WNIOSEK O ZAMIANĘ ZMIANY","VORSCHUSS BEANTRAGEN":"ZŁÓŻ WNIOSEK O ZALICZKĘ","Nur Schicht-Tausch: Diese Anfrage geht direkt an die Einsatzleitung.":"Tylko zamiana zmiany: wniosek trafia bezpośrednio do kierownictwa operacyjnego.","Nur Vorschuss: Diese Anfrage geht an Lohnbuchhaltung und Geschäftsführung.":"Tylko zaliczka: wniosek trafia do kadr płacowych i zarządu.",
+  "MEINE TAUSCHANTRÄGE":"MOJE WNIOSKI O ZAMIANĘ","MEINE VORSCHÜSSE":"MOJE ZALICZKI","Eigener Bereich":"Oddzielna sekcja","Check-in":"Zgłoszenie obecności","Ich bin vor Ort":"Jestem na miejscu",
+  "SCHICHT-TAUSCH":"ZAMIANY ZMIAN","VORSCHÜSSE":"ZALICZKI","Eigener Tausch-Bereich — zuständig ist die Einsatzleitung.":"Oddzielna sekcja zamian — odpowiada kierownictwo operacyjne.","Eigener Vorschuss-Bereich — zuständig sind Lohnbuchhaltung und Geschäftsführung.":"Oddzielna sekcja zaliczek — odpowiadają kadry płacowe i zarząd.",
+  "Keine offenen Tauschanträge.":"Brak otwartych wniosków o zamianę.","Keine offenen Vorschüsse.":"Brak otwartych zaliczek.","Bearbeitet":"Rozpatrzone",
+  "BERICHT JE BAUSTELLE (für Teamleitung & Geschäftsführung)":"RAPORT WEDŁUG BUDOWY (dla liderów i zarządu)","Material je Baustelle: ausgegeben, zurückgegeben und noch offen. So ist klar, was wo ist und was ins Lager zurück muss.":"Sprzęt według budowy: wydany, zwrócony i nadal otwarty. Widać, co jest gdzie i co musi wrócić do magazynu.","Noch keine Materialbewegungen erfasst.":"Nie zarejestrowano jeszcze ruchów sprzętu.","alles zurück":"wszystko zwrócone"
+});
+Object.assign(I18N.ro, {
+  "Mein Material":"Materialele mele","Alles im Blick. Alles sauber zurück.":"Totul sub control. Totul returnat corect.",
+  "Scanne den QR-Code beim Mitnehmen und beim Zurückbringen. So weißt du jederzeit, was noch bei dir ist.":"Scanează codul QR la preluare și la returnare. Vei ști mereu ce materiale mai sunt la tine.",
+  "QR-Code scannen":"Scanează codul QR","Mitnehmen oder zurückbringen":"Preia sau returnează","offene Positionen":"poziții deschise","Teile bei dir":"articole la tine","Baustellen":"șantiere",
+  "NOCH BEI MIR":"ÎNCĂ LA MINE","Diese Positionen wurden dir zugeordnet. Wähle eine Karte, wenn du Material ins Lager zurückbringst.":"Aceste articole îți sunt atribuite. Alege cardul când returnezi materialul la depozit.",
+  "Alles zurückgegeben":"Totul a fost returnat","Du hast aktuell kein Lager-Material bei dir.":"Momentan nu ai materiale din depozit la tine.","seit":"din","Ins Lager zurückbringen":"Returnează la depozit",
+  "MEIN VERLAUF":"ISTORICUL MEU","zurückgebracht":"returnat","mitgenommen":"preluat","Diese Menge ist nicht im Lager verfügbar.":"Această cantitate nu este disponibilă în depozit.","Du kannst nicht mehr zurückgeben, als dir zugeordnet ist.":"Nu poți returna mai mult decât cantitatea care ți-a fost atribuită.",
+  "SCHICHT-TAUSCH BEANTRAGEN":"SOLICITĂ SCHIMB DE TURĂ","VORSCHUSS BEANTRAGEN":"SOLICITĂ AVANS","Nur Schicht-Tausch: Diese Anfrage geht direkt an die Einsatzleitung.":"Doar schimb de tură: cererea ajunge direct la coordonarea operațională.","Nur Vorschuss: Diese Anfrage geht an Lohnbuchhaltung und Geschäftsführung.":"Doar avans: cererea ajunge la salarizare și conducere.",
+  "MEINE TAUSCHANTRÄGE":"CERERILE MELE DE SCHIMB","MEINE VORSCHÜSSE":"AVANSURILE MELE","Eigener Bereich":"Secțiune separată","Check-in":"Confirmare prezență","Ich bin vor Ort":"Sunt la fața locului",
+  "SCHICHT-TAUSCH":"SCHIMBURI DE TURĂ","VORSCHÜSSE":"AVANSURI","Eigener Tausch-Bereich — zuständig ist die Einsatzleitung.":"Secțiune separată pentru schimburi — gestionată de coordonarea operațională.","Eigener Vorschuss-Bereich — zuständig sind Lohnbuchhaltung und Geschäftsführung.":"Secțiune separată pentru avansuri — gestionată de salarizare și conducere.",
+  "Keine offenen Tauschanträge.":"Nu există cereri deschise de schimb.","Keine offenen Vorschüsse.":"Nu există avansuri deschise.","Bearbeitet":"Procesat",
+  "BERICHT JE BAUSTELLE (für Teamleitung & Geschäftsführung)":"RAPORT PE ȘANTIER (pentru lideri și conducere)","Material je Baustelle: ausgegeben, zurückgegeben und noch offen. So ist klar, was wo ist und was ins Lager zurück muss.":"Materiale pe șantier: predate, returnate și încă deschise. Este clar ce se află unde și ce trebuie returnat la depozit.","Noch keine Materialbewegungen erfasst.":"Nu au fost încă înregistrate mișcări de materiale.","alles zurück":"totul returnat"
+});
+
+// QR directement visible sur les cartes « Mein Material ».
+Object.assign(I18N.fr, { "QR-Code":"Code QR", "Material-QR-Code":"Code QR du matériel", "Antippen zum Öffnen oder Zurückbringen":"Appuyer pour ouvrir ou rapporter" });
+Object.assign(I18N.en, { "QR-Code":"QR code", "Material-QR-Code":"Equipment QR code", "Antippen zum Öffnen oder Zurückbringen":"Tap to open or return" });
+Object.assign(I18N.tr, { "QR-Code":"QR kodu", "Material-QR-Code":"Malzeme QR kodu", "Antippen zum Öffnen oder Zurückbringen":"Açmak veya iade etmek için dokun" });
+Object.assign(I18N.pl, { "QR-Code":"Kod QR", "Material-QR-Code":"Kod QR sprzętu", "Antippen zum Öffnen oder Zurückbringen":"Dotknij, aby otworzyć lub zwrócić" });
+Object.assign(I18N.ro, { "QR-Code":"Cod QR", "Material-QR-Code":"Cod QR material", "Antippen zum Öffnen oder Zurückbringen":"Atinge pentru deschidere sau returnare" });
+
+// Navigation complète : groupes, entrées et en-têtes de page Disposition.
+// Les libellés courts évitent les débordements dans la barre latérale desktop.
+Object.assign(I18N.fr, {
+  "GESCHÄFTSFÜHRUNG":"DIRECTION","KOORDINATION":"COORDINATION","STEUERUNG":"PILOTAGE","STATISTIK":"STATISTIQUES","PLANUNG":"PLANIFICATION","KOMMUNIKATION":"COMMUNICATION","DATEIEN":"FICHIERS","MEINE AUFGABEN":"MES TÂCHES","FUHRPARK":"PARC AUTO","PERSONAL & KOSTEN":"PERSONNEL & COÛTS","VERWALTUNG":"ADMINISTRATION","SYSTEM":"SYSTÈME","TEAM":"ÉQUIPE",
+  "Zahlen-Cockpit":"Tableau chiffré","Berichte":"Rapports","Koordination":"Coordination","Alle Aufgaben":"Toutes les tâches","Ziele":"Objectifs","Überwachung":"Suivi","Cockpit":"Tableau de bord","Monat & Statistik":"Mois & statistiques","Kosten & Erlöse":"Coûts & recettes","Rentabilität je Baustelle":"Rentabilité chantier","Kosten-Zuordnung":"Affectation des coûts","Kostenmodell":"Modèle de coûts","Defizit-Analyse":"Analyse des déficits","Wochenplan":"Planning semaine","Wochen-Übersicht":"Vue des semaines","Wochenbilanz":"Bilan semaine","Baustellen-Postfach":"Boîte chantiers","Kraftstoff":"Carburant","Material":"Matériel","Material-QR":"Matériel QR","Leistungsnachweise":"Justificatifs","Notation & Stellungnahme":"Note & réponse","Bestätigungen":"Confirmations","Mitteilungen":"Messages","Anträge":"Demandes","Eingang":"Réception","Meine Aufgaben":"Mes tâches","Fahrzeugliste":"Véhicules","Auto ↔ Mitarbeiter":"Véhicule ↔ employé","TÜV & Wartung":"Contrôle & entretien","Ereignisse":"Événements","Fahrten je Fahrzeug":"Trajets par véhicule","Kfz-Kosten":"Coûts véhicules","Dokumente & Scheine":"Documents & permis","Schulungen":"Formations","Urlaub":"Congés","Kosten":"Coûts","PSA & Kleidung":"EPI & vêtements","Medizin. Unterlagen":"Documents médicaux","Lohn (automatisch)":"Paie automatique","Lohnabrechnungen":"Bulletins de paie","Lohn-Monat":"Paie mensuelle","Stundenlöhne":"Salaires horaires","Speicher":"Stockage","Stammdaten":"Données de base","System-Health":"État du système","Mein Konto":"Mon compte","Showroom":"Vitrine","Mitarbeiter-Ansicht":"Vue employé","Abmelden":"Déconnexion","Team-Modus":"Mode équipe","Lokal":"Local","Disposition":"Exploitation","Mitarbeiter":"Employés"
+});
+Object.assign(I18N.en, {
+  "GESCHÄFTSFÜHRUNG":"MANAGEMENT","KOORDINATION":"COORDINATION","STEUERUNG":"CONTROL","STATISTIK":"STATISTICS","PLANUNG":"PLANNING","KOMMUNIKATION":"COMMUNICATION","DATEIEN":"FILES","MEINE AUFGABEN":"MY TASKS","FUHRPARK":"FLEET","PERSONAL & KOSTEN":"STAFF & COSTS","VERWALTUNG":"ADMINISTRATION","SYSTEM":"SYSTEM","TEAM":"TEAM",
+  "Zahlen-Cockpit":"Numbers dashboard","Berichte":"Reports","Koordination":"Coordination","Alle Aufgaben":"All tasks","Ziele":"Goals","Überwachung":"Monitoring","Cockpit":"Dashboard","Monat & Statistik":"Month & statistics","Kosten & Erlöse":"Costs & revenue","Rentabilität je Baustelle":"Site profitability","Kosten-Zuordnung":"Cost allocation","Kostenmodell":"Cost model","Defizit-Analyse":"Deficit analysis","Wochenplan":"Weekly plan","Wochen-Übersicht":"Week overview","Wochenbilanz":"Weekly balance","Baustellen-Postfach":"Site mailbox","Kraftstoff":"Fuel","Material":"Equipment","Material-QR":"Equipment QR","Leistungsnachweise":"Work records","Notation & Stellungnahme":"Note & statement","Bestätigungen":"Confirmations","Mitteilungen":"Messages","Anträge":"Requests","Eingang":"Inbox","Meine Aufgaben":"My tasks","Fahrzeugliste":"Vehicles","Auto ↔ Mitarbeiter":"Vehicle ↔ employee","TÜV & Wartung":"Inspection & service","Ereignisse":"Events","Fahrten je Fahrzeug":"Trips by vehicle","Kfz-Kosten":"Vehicle costs","Dokumente & Scheine":"Documents & permits","Schulungen":"Training","Urlaub":"Leave","Kosten":"Costs","PSA & Kleidung":"PPE & clothing","Medizin. Unterlagen":"Medical documents","Lohn (automatisch)":"Automated payroll","Lohnabrechnungen":"Payslips","Lohn-Monat":"Monthly payroll","Stundenlöhne":"Hourly wages","Speicher":"Storage","Stammdaten":"Master data","System-Health":"System health","Mein Konto":"My account","Showroom":"Showroom","Mitarbeiter-Ansicht":"Employee view","Abmelden":"Log out","Team-Modus":"Team mode","Lokal":"Local","Disposition":"Dispatch","Mitarbeiter":"Employees"
+});
+Object.assign(I18N.tr, {
+  "GESCHÄFTSFÜHRUNG":"YÖNETİM","KOORDINATION":"KOORDİNASYON","STEUERUNG":"KONTROL","STATISTIK":"İSTATİSTİK","PLANUNG":"PLANLAMA","KOMMUNIKATION":"İLETİŞİM","DATEIEN":"DOSYALAR","MEINE AUFGABEN":"GÖREVLERİM","FUHRPARK":"ARAÇ FİLOSU","PERSONAL & KOSTEN":"PERSONEL & MALİYET","VERWALTUNG":"İDARE","SYSTEM":"SİSTEM","TEAM":"EKİP",
+  "Zahlen-Cockpit":"Sayısal panel","Berichte":"Raporlar","Koordination":"Koordinasyon","Alle Aufgaben":"Tüm görevler","Ziele":"Hedefler","Überwachung":"İzleme","Cockpit":"Kontrol paneli","Monat & Statistik":"Ay & istatistik","Kosten & Erlöse":"Maliyet & gelir","Rentabilität je Baustelle":"Şantiye kârlılığı","Kosten-Zuordnung":"Maliyet ataması","Kostenmodell":"Maliyet modeli","Defizit-Analyse":"Açık analizi","Wochenplan":"Haftalık plan","Wochen-Übersicht":"Hafta görünümü","Wochenbilanz":"Haftalık bilanço","Baustellen-Postfach":"Şantiye posta kutusu","Kraftstoff":"Yakıt","Material":"Malzeme","Material-QR":"Malzeme QR","Leistungsnachweise":"İş kayıtları","Notation & Stellungnahme":"Not & açıklama","Bestätigungen":"Onaylar","Mitteilungen":"Mesajlar","Anträge":"Talepler","Eingang":"Gelen kutusu","Meine Aufgaben":"Görevlerim","Fahrzeugliste":"Araçlar","Auto ↔ Mitarbeiter":"Araç ↔ çalışan","TÜV & Wartung":"Muayene & bakım","Ereignisse":"Olaylar","Fahrten je Fahrzeug":"Araç başına sefer","Kfz-Kosten":"Araç maliyetleri","Dokumente & Scheine":"Belgeler & izinler","Schulungen":"Eğitimler","Urlaub":"İzin","Kosten":"Maliyetler","PSA & Kleidung":"KKD & giysi","Medizin. Unterlagen":"Sağlık belgeleri","Lohn (automatisch)":"Otomatik bordro","Lohnabrechnungen":"Maaş bordroları","Lohn-Monat":"Aylık bordro","Stundenlöhne":"Saat ücretleri","Speicher":"Depolama","Stammdaten":"Ana veriler","System-Health":"Sistem durumu","Mein Konto":"Hesabım","Showroom":"Vitrin","Mitarbeiter-Ansicht":"Çalışan görünümü","Abmelden":"Çıkış","Team-Modus":"Ekip modu","Lokal":"Yerel","Disposition":"Sevkiyat","Mitarbeiter":"Çalışanlar"
+});
+Object.assign(I18N.pl, {
+  "GESCHÄFTSFÜHRUNG":"ZARZĄD","KOORDINATION":"KOORDYNACJA","STEUERUNG":"STEROWANIE","STATISTIK":"STATYSTYKA","PLANUNG":"PLANOWANIE","KOMMUNIKATION":"KOMUNIKACJA","DATEIEN":"PLIKI","MEINE AUFGABEN":"MOJE ZADANIA","FUHRPARK":"FLOTA","PERSONAL & KOSTEN":"PERSONEL & KOSZTY","VERWALTUNG":"ADMINISTRACJA","SYSTEM":"SYSTEM","TEAM":"ZESPÓŁ",
+  "Zahlen-Cockpit":"Panel liczbowy","Berichte":"Raporty","Koordination":"Koordynacja","Alle Aufgaben":"Wszystkie zadania","Ziele":"Cele","Überwachung":"Nadzór","Cockpit":"Panel","Monat & Statistik":"Miesiąc & statystyka","Kosten & Erlöse":"Koszty & przychody","Rentabilität je Baustelle":"Rentowność budowy","Kosten-Zuordnung":"Przypisanie kosztów","Kostenmodell":"Model kosztów","Defizit-Analyse":"Analiza deficytu","Wochenplan":"Plan tygodnia","Wochen-Übersicht":"Przegląd tygodni","Wochenbilanz":"Bilans tygodnia","Baustellen-Postfach":"Skrzynka budowy","Kraftstoff":"Paliwo","Material":"Sprzęt","Material-QR":"Sprzęt QR","Leistungsnachweise":"Karty pracy","Notation & Stellungnahme":"Notatka & odpowiedź","Bestätigungen":"Potwierdzenia","Mitteilungen":"Wiadomości","Anträge":"Wnioski","Eingang":"Skrzynka odbiorcza","Meine Aufgaben":"Moje zadania","Fahrzeugliste":"Lista pojazdów","Auto ↔ Mitarbeiter":"Pojazd ↔ pracownik","TÜV & Wartung":"Przegląd & serwis","Ereignisse":"Zdarzenia","Fahrten je Fahrzeug":"Trasy pojazdu","Kfz-Kosten":"Koszty pojazdów","Dokumente & Scheine":"Dokumenty & uprawnienia","Schulungen":"Szkolenia","Urlaub":"Urlop","Kosten":"Koszty","PSA & Kleidung":"ŚOI & odzież","Medizin. Unterlagen":"Dokumenty medyczne","Lohn (automatisch)":"Płace automatyczne","Lohnabrechnungen":"Listy płac","Lohn-Monat":"Płace miesięczne","Stundenlöhne":"Stawki godzinowe","Speicher":"Pamięć","Stammdaten":"Dane podstawowe","System-Health":"Stan systemu","Mein Konto":"Moje konto","Showroom":"Prezentacja","Mitarbeiter-Ansicht":"Widok pracownika","Abmelden":"Wyloguj","Team-Modus":"Tryb zespołu","Lokal":"Lokalnie","Disposition":"Dyspozycja","Mitarbeiter":"Pracownicy"
+});
+Object.assign(I18N.ro, {
+  "GESCHÄFTSFÜHRUNG":"CONDUCERE","KOORDINATION":"COORDONARE","STEUERUNG":"CONTROL","STATISTIK":"STATISTICI","PLANUNG":"PLANIFICARE","KOMMUNIKATION":"COMUNICARE","DATEIEN":"FIȘIERE","MEINE AUFGABEN":"SARCINILE MELE","FUHRPARK":"PARC AUTO","PERSONAL & KOSTEN":"PERSONAL & COSTURI","VERWALTUNG":"ADMINISTRARE","SYSTEM":"SISTEM","TEAM":"ECHIPĂ",
+  "Zahlen-Cockpit":"Tablou cifre","Berichte":"Rapoarte","Koordination":"Coordonare","Alle Aufgaben":"Toate sarcinile","Ziele":"Obiective","Überwachung":"Monitorizare","Cockpit":"Tablou de bord","Monat & Statistik":"Lună & statistici","Kosten & Erlöse":"Costuri & venituri","Rentabilität je Baustelle":"Rentabilitate șantier","Kosten-Zuordnung":"Alocare costuri","Kostenmodell":"Model de cost","Defizit-Analyse":"Analiză deficit","Wochenplan":"Plan săptămânal","Wochen-Übersicht":"Privire săptămâni","Wochenbilanz":"Bilanț săptămânal","Baustellen-Postfach":"Căsuță șantiere","Kraftstoff":"Combustibil","Material":"Materiale","Material-QR":"Materiale QR","Leistungsnachweise":"Foi de lucru","Notation & Stellungnahme":"Notă & răspuns","Bestätigungen":"Confirmări","Mitteilungen":"Mesaje","Anträge":"Cereri","Eingang":"Intrare","Meine Aufgaben":"Sarcinile mele","Fahrzeugliste":"Lista vehiculelor","Auto ↔ Mitarbeiter":"Vehicul ↔ angajat","TÜV & Wartung":"ITP & întreținere","Ereignisse":"Evenimente","Fahrten je Fahrzeug":"Curse pe vehicul","Kfz-Kosten":"Costuri auto","Dokumente & Scheine":"Documente & permise","Schulungen":"Instruiri","Urlaub":"Concediu","Kosten":"Costuri","PSA & Kleidung":"EIP & îmbrăcăminte","Medizin. Unterlagen":"Documente medicale","Lohn (automatisch)":"Salarizare automată","Lohnabrechnungen":"Fluturași salariu","Lohn-Monat":"Salarizare lunară","Stundenlöhne":"Salarii orare","Speicher":"Stocare","Stammdaten":"Date de bază","System-Health":"Starea sistemului","Mein Konto":"Contul meu","Showroom":"Prezentare","Mitarbeiter-Ansicht":"Vizualizare angajat","Abmelden":"Deconectare","Team-Modus":"Mod echipă","Lokal":"Local","Disposition":"Dispecerat","Mitarbeiter":"Angajați"
+});
+
+for (const lang of ["fr","en","tr","pl","ro"]) Object.assign(I18N[lang],I18N_AUTO[lang]||{});
+Object.assign(I18N.fr,{"KW":"Sem."});
+Object.assign(I18N.en,{"KW":"Week"});
+Object.assign(I18N.tr,{"KW":"Hafta"});
+Object.assign(I18N.pl,{"KW":"Tydz."});
+Object.assign(I18N.ro,{"KW":"Săpt."});
+Object.assign(I18N.fr,{
+  "Erfolg":"Réussi","Geplant":"Planifié","Erfolgreich":"Réussi","Offen":"Ouvert","Problem":"Problème","Kritisch":"Critique","Storniert":"Annulé",
+  "Ausfallschicht":"Mission annulée","Ausfallschicht bezahlt":"Mission annulée · payée","Ausfallschicht unbezahlt":"Mission annulée · non payée","Ausfall · bezahlt":"Annulation · payée","Ausfall · unbezahlt":"Annulation · non payée","Ausfall · Entscheidung offen":"Annulation · décision en attente",
+  "auf Baustelle":"sur le chantier","bei Mitarbeiter":"chez l’employé","im Lager":"au dépôt","in Rückgabe":"en retour","defekt":"défectueux"
+});
+Object.assign(I18N.en,{
+  "Erfolg":"Successful","Geplant":"Planned","Erfolgreich":"Successful","Offen":"Open","Problem":"Issue","Kritisch":"Critical","Storniert":"Cancelled",
+  "Ausfallschicht":"Cancelled shift","Ausfallschicht bezahlt":"Cancelled shift · paid","Ausfallschicht unbezahlt":"Cancelled shift · unpaid","Ausfall · bezahlt":"Cancellation · paid","Ausfall · unbezahlt":"Cancellation · unpaid","Ausfall · Entscheidung offen":"Cancellation · decision pending",
+  "auf Baustelle":"on site","bei Mitarbeiter":"with employee","im Lager":"in warehouse","in Rückgabe":"being returned","defekt":"defective"
+});
+Object.assign(I18N.tr,{
+  "Erfolg":"Başarılı","Geplant":"Planlandı","Erfolgreich":"Başarılı","Offen":"Açık","Problem":"Sorun","Kritisch":"Kritik","Storniert":"İptal edildi",
+  "Ausfallschicht":"İptal edilen vardiya","Ausfallschicht bezahlt":"İptal edilen vardiya · ücretli","Ausfallschicht unbezahlt":"İptal edilen vardiya · ücretsiz","Ausfall · bezahlt":"İptal · ücretli","Ausfall · unbezahlt":"İptal · ücretsiz","Ausfall · Entscheidung offen":"İptal · karar bekleniyor",
+  "auf Baustelle":"şantiyede","bei Mitarbeiter":"çalışanda","im Lager":"depoda","in Rückgabe":"iade sürecinde","defekt":"arızalı"
+});
+Object.assign(I18N.pl,{
+  "Erfolg":"Udane","Geplant":"Zaplanowane","Erfolgreich":"Udane","Offen":"Otwarte","Problem":"Problem","Kritisch":"Krytyczne","Storniert":"Anulowane",
+  "Ausfallschicht":"Odwołana zmiana","Ausfallschicht bezahlt":"Odwołana zmiana · płatna","Ausfallschicht unbezahlt":"Odwołana zmiana · bezpłatna","Ausfall · bezahlt":"Odwołanie · płatne","Ausfall · unbezahlt":"Odwołanie · bezpłatne","Ausfall · Entscheidung offen":"Odwołanie · decyzja oczekuje",
+  "auf Baustelle":"na budowie","bei Mitarbeiter":"u pracownika","im Lager":"w magazynie","in Rückgabe":"w trakcie zwrotu","defekt":"uszkodzone"
+});
+Object.assign(I18N.ro,{
+  "Erfolg":"Reușit","Geplant":"Planificat","Erfolgreich":"Reușit","Offen":"Deschis","Problem":"Problemă","Kritisch":"Critic","Storniert":"Anulat",
+  "Ausfallschicht":"Tură anulată","Ausfallschicht bezahlt":"Tură anulată · plătită","Ausfallschicht unbezahlt":"Tură anulată · neplătită","Ausfall · bezahlt":"Anulare · plătită","Ausfall · unbezahlt":"Anulare · neplătită","Ausfall · Entscheidung offen":"Anulare · decizie în așteptare",
+  "auf Baustelle":"pe șantier","bei Mitarbeiter":"la angajat","im Lager":"în depozit","in Rückgabe":"în curs de returnare","defekt":"defect"
+});
+const LOCALES={de:"de-DE",fr:"fr-FR",en:"en-GB",tr:"tr-TR",pl:"pl-PL",ro:"ro-RO"};
+function activeLocale(){return LOCALES[LANG]||LOCALES.de;}
+
 function ttFor(lang,str){if(!str||!lang||lang==="de")return str;
   const d=I18N[lang];return (d&&d[String(str)]!=null)?d[String(str)]:str;}
 function tt(str){
@@ -2031,5 +2164,5 @@ function tt(str){
       if(d[a]!=null)return d[a]+sep+(d[b]!=null?d[b]:b);}}
   return s0;}
 
-export { LANG, LANGS, tt, ttFor };
+export { LANG, LANGS, tt, ttFor, activeLocale };
 export function setActiveLang(l){ LANG = l || "de"; }

@@ -5,20 +5,32 @@ import { psaFor, safeFor } from "./psa.js";
 
 export const FUNKTIONEN=["100 SiPO","150 SA","175 SA W","200 ARB","225 ARB W","250 BE","275 MO LF","300 SAS","325 BÜP","350 HBÜP","375 HIBa","ATWS-BED","HFE","Helfer FA","SA-UV","Koordinator"];
 export const STATUS=["","Erfolgreich","Ausfallschicht bezahlt","Ausfallschicht unbezahlt","Storniert","Problem"];
-export const MAT_STATUS=["","auf Baustelle","bei Mitarbeiter","im Lager","in Rückgabe","defekt"];
+export const MAT_STATUS=["","Ausgabe geplant","Ausgabe in Prüfung","Rückgabe in Prüfung","Rückgabe abgelehnt","auf Baustelle","bei Mitarbeiter","im Lager","in Rückgabe","nicht im Bestand","defekt"];
 // ---------- Wochen-Serialisierung ----------
 export function packWeek(w){return {tag:w.tag,monday:revDate(w.monday)?.toISOString()||null,
   blocks:w.blocks.map(b=>({a:b.addr||"",rn:b.rechnr||"",t:b.titles,
     d:b.days.map(D=>[D.uhrzeit,D.kunde,D.anr,D.ln,D.lo,D.re,D.status,D.kritisch,D.tp||"",D.ap||""]),
     p:b.pers.map(p=>p.perDay.map(x=>[x.funktion,x.gemeldet,x.abgerechnet,x.auto])),
-    m:b.mat.map(m=>[m.tag,m.name,m.menge,m.status,m.standort])}))};}
+    m:b.mat.map(m=>{const a=[m.tag,m.name,m.menge,m.status,m.standort];
+      if(m.artikelId||m.empfaengerId||m.empfaenger)a.push(m.artikelId||"",m.empfaengerId||"",m.empfaenger||"");return a;})}))};}
 export function unpackWeek(x){return {tag:x.tag,monday:x.monday,
   blocks:(x.blocks||[]).map(b=>({addr:b.a||"",rechnr:b.rn||"",titles:b.t||Array(7).fill(""),
     days:(b.d||[]).map(a=>({uhrzeit:a[0]||"",kunde:a[1]||"",anr:a[2]||"",ln:a[3]||"",lo:a[4]||"",re:a[5]||"",status:a[6]||"",kritisch:a[7]||"",tp:a[8]||"",ap:a[9]||""})),
     pers:(b.p||[]).map(r=>({perDay:r.map(x=>({funktion:x[0]||"",gemeldet:x[1]||"",abgerechnet:x[2]||"",auto:x[3]||""}))})),
-    mat:(b.m||[]).map(a=>({tag:a[0],name:a[1],menge:a[2],status:a[3],standort:a[4]}))}))};}
+    mat:(b.m||[]).map(a=>{const m={tag:a[0],name:a[1],menge:a[2],status:a[3],standort:a[4]};
+      if(a.length>5){m.artikelId=a[5]||"";m.empfaengerId=a[6]||"";m.empfaenger=a[7]||"";}return m;})}))};}
 export function emptyBlock(){return {addr:"",rechnr:"",titles:Array(7).fill(""),
   days:Array(7).fill(null).map(()=>({uhrzeit:"",kunde:"",anr:"",ln:"",lo:"",re:"",status:"",kritisch:"",tp:"",ap:""})),pers:[],mat:[]};}
+export function blockHatEinsatz(block){
+  const b=block||{};
+  const hatTag=(b.days||[]).some(D=>clean(D?.uhrzeit)||clean(D?.kunde)||clean(D?.anr));
+  const hatPerson=(b.pers||[]).some(p=>(p?.perDay||[]).some(x=>clean(x?.funktion)||clean(x?.gemeldet)||clean(x?.abgerechnet)||isX(x?.auto)));
+  return !!(hatTag||hatPerson);
+}
+export function aktiveBaustellenNamen(weeks){
+  return [...new Set((weeks||[]).flatMap(w=>(w.blocks||[])
+    .filter(blockHatEinsatz).map(b=>clean((b.titles||[]).find(Boolean)))).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+}
 // ---------- Flatten & Compute (Name = ABGERECHNET ALS ueberall - Ausnahme: Doppelschicht = GEMELDET ALS) ----------
 export function weekEinsaetze(week){const out=[];if(!week)return out;
   week.blocks.forEach((b,bi)=>{for(let d=0;d<7;d++){const D=b.days[d];

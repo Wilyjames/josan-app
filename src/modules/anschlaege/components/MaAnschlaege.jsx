@@ -3,9 +3,10 @@
 //  (mobile-first). Affiche les annonces qui ciblent ce Mitarbeiter (Zielgruppe
 //  + validité), avec accusé de lecture « gelesen & verstanden ✓ ».
 // ============================================================
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
-import { getFile, downloadDataUrl } from "../../../lib/files.js";
+import { getFile } from "../../../lib/files.js";
+import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { useAnschlaege } from "../hooks.js";
 
 export default function MaAnschlaege({ me, istSakra = false, toast }) {
@@ -14,6 +15,7 @@ export default function MaAnschlaege({ me, istSakra = false, toast }) {
     [me, istSakra]
   );
   const an = useAnschlaege(leser);
+  const [vorschau, setVorschau] = useState(null);
 
   if (an.liste.length === 0) return null;
 
@@ -21,11 +23,12 @@ export default function MaAnschlaege({ me, istSakra = false, toast }) {
     if (!a.dateiId) return;
     const f = await getFile(a.dateiId);
     if (!f) return toast && toast(tt("Datei nicht gefunden"), "err");
-    downloadDataUrl(a.dateiName || "Anhang", f.data);
+    setVorschau({ ...f, name: f.name || a.dateiName || "Anhang" });
   };
 
   return (
     <div className="ma-anschlaege">
+      {vorschau && <DateiVorschau file={vorschau} onClose={() => setVorschau(null)} />}
       <div className="ma-an-head">📌 {tt("Schwarzes Brett")}{an.ungelesen > 0 && <span className="wchip red">{an.ungelesen} {tt("neu")}</span>}</div>
       {an.liste.map((a) => {
         const gelesen = an.hatGelesen(a.id);
