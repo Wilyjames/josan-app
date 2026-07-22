@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/refs -- local render helpers only read refs from event handlers */
 // ============================================================
 //  LnManagementView — Bereich LN-Management refondu (P4, cahier §13/§14).
 //  « le bereicht du lN -management doit etre completement retravaillé ici il
@@ -11,7 +12,7 @@
 //  haken LN/RE du plan). Le LNView v1 reste accessible via l'onglet « Klassisch »
 //  (passé en prop `klassisch`) — rien n'est cassé.
 // ============================================================
-import { useMemo, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { tt, activeLocale } from "../../../i18n.js";
 import { C } from "../../../styles.js";
 import { DAYS_S, dateLabel } from "../../../lib/dates.js";

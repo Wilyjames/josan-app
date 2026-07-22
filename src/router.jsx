@@ -4,7 +4,6 @@
 //  les futurs modules v2 prendront des routes dédiées au-dessus,
 //  jusqu'à ce que le catch-all soit vide (palier 4).
 // ============================================================
-import React from "react";
 import { BrowserRouter, Routes, Route } from "react-router";
 
 // `legacy` = l'arbre existant (App du harnais dev, ou AuthGate qui

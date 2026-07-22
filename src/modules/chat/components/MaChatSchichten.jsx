@@ -216,11 +216,6 @@ function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt }) {
   );
 }
 
-// ISO (YYYY-MM-DD) → JJ.MM.
-function revDatum(iso) {
-  const [y, m, d] = String(iso || "").split("-");
-  return d && m ? `${d}.${m}.${String(y).slice(2)}` : iso;
-}
 function fmtZeit(ts) {
   try {
     return new Date(ts).toLocaleString(activeLocale(), { weekday: "short", hour: "2-digit", minute: "2-digit" });

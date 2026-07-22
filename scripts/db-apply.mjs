@@ -69,7 +69,6 @@ async function wert(sql, params = []) {
 async function erwarte(bez, sql, params, soll) {
   try {
     const ist = await wert(sql, params);
-    // eslint-disable-next-line eqeqeq
     if (`${ist}` == `${soll}`) ok(`${bez} (= ${soll})`);
     else ko(`${bez} — attendu ${soll}, obtenu ${ist}`);
   } catch (e) {

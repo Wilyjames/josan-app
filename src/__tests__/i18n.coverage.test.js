@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import process from "node:process";
 import { parse } from "@babel/parser";
 import traverseModule from "@babel/traverse";
 import { describe, expect, it } from "vitest";

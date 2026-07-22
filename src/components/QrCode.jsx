@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components -- this module deliberately shares QR rendering and printing */
 // ============================================================
 //  QrCode — rend un QR SVG (hors-ligne) + une action « Drucken » optionnelle.
 //  Le contenu (`value`) est encodé dans la matrice QR, jamais injecté comme

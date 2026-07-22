@@ -89,6 +89,6 @@ export function exJetzt() {
 /** Standard-Dateiname: Josan_<Bereich>_<ISO-Datum>.<ext>. */
 export function dateiName(bereich, ext, suffix) {
   const iso = new Date().toISOString().slice(0, 10);
-  const teil = [bereich, suffix].filter(Boolean).join("_").replace(/[^\w.\-]+/g, "-");
+  const teil = [bereich, suffix].filter(Boolean).join("_").replace(/[^\w.-]+/g, "-");
   return `Josan_${teil}_${iso}.${ext}`;
 }

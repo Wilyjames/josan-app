@@ -362,7 +362,7 @@ function ZuordnungTab({ fp, mitarbeiter, toast }) {
 // ============================================================
 function WartungTab({ fp }) {
   const now = new Date();
-  const faellig = useMemo(() => wartungFaellig(fp.fahrzeuge, now), [fp.fahrzeuge]);
+  const faellig = wartungFaellig(fp.fahrzeuge, now);
   const alle = useMemo(() => [...fp.fahrzeuge]
     .filter((f) => f.tuevBis)
     .sort((a, b) => String(a.tuevBis).localeCompare(String(b.tuevBis))), [fp.fahrzeuge]);

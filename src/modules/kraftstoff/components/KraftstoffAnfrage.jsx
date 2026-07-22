@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/set-state-in-effect -- draft defaults and route results intentionally synchronize external data */
 // ============================================================
 //  KraftstoffAnfrage — Stepper 5 étapes du Mitarbeiter (P3,
 //  cahier §1, PLAN-V2 §4.4). Mobile-first, brouillon persistant

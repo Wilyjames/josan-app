@@ -184,7 +184,7 @@ export default function DiagnoseView(props) {
     try {
       const meta = props.account?.user_metadata || {};
       const wer = meta.full_name || meta.name || props.account?.email || "Administrator";
-      const r = await dashboardsZuruecksetzen({ wer, grund });
+      await dashboardsZuruecksetzen({ wer, grund });
       setResetAudit([]);
       setResetBackup(await letztesResetBackup());
       toast && toast(tt("Alle operativen Inhalte wurden zurückgesetzt. Das automatische Backup ist zur Wiederherstellung gespeichert."));

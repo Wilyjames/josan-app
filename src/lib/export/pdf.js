@@ -129,7 +129,7 @@ export async function erzeugePremiumPdf(dok) {
   try {
     const p = doc.getImageProperties(LOGO_GOLD);
     logoBild = { data: LOGO_GOLD, width: p.width, height: p.height };
-  } catch { logoBild = null; }
+  } catch { /* logo absent or unsupported */ }
 
   // Inhalt oben-nach-unten anordnen
   let y = (dok.meta && dok.meta.length ? BAND_H + 30 : marginTopCont) + 4;

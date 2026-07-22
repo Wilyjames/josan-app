@@ -14,7 +14,7 @@ import { euro, clean, tsLabel } from "../../../lib/format.js";
 import { useLeitstand } from "../hooks.js";
 import { freigabeAbweichungen } from "../logic.js";
 
-export default function KraftstoffAbweichungen({ toast }) {
+export default function KraftstoffAbweichungen() {
   const lt = useLeitstand({ enabled: true });
   const abw = useMemo(() => freigabeAbweichungen(lt.anfragen), [lt.anfragen]);
 

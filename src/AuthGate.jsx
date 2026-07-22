@@ -1,6 +1,6 @@
 // Écran d'accueil premium (verrou d'app). Demande UNE fois email + mot de passe par appareil.
 // Fond : superbe dégradé animé navy/or (aucune vidéo, aucun poids).
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { supabase } from "./supabase.js";
 import App from "./legacy/App.jsx";
 import { LOGO_GOLD } from "./lib/logo.js";
@@ -54,7 +54,10 @@ export default function AuthGate() {
   const [session, setSession] = useState(undefined);
   const [profile, setProfile] = useState(undefined);   // undefined = en cours, null = aucun, objet = trouvé
   const [mode, setMode] = useState("mitarbeiter");       // onglet choisi Disposition / Mitarbeiter (purement cosmétique — les droits viennent du COMPTE)
-  const [recovery, setRecovery] = useState(false);       // arrivé via un lien « mot de passe oublié »
+  const [recovery, setRecovery] = useState(() => {
+    const hash = window.location.hash || "";
+    return hash.includes("type=invite") || hash.includes("type=recovery");
+  });                                                     // arrivé via un lien « mot de passe oublié »
   const [email, setEmail] = useState("");
   const [pw, setPw] = useState("");
   const [np, setNp] = useState("");                      // nouveau mot de passe (mode recovery)
@@ -65,8 +68,6 @@ export default function AuthGate() {
 
   useEffect(() => {
     // Lien d'invitation ou de réinitialisation → écran "définir mon mot de passe"
-    const hash = window.location.hash || "";
-    if (hash.includes("type=invite") || hash.includes("type=recovery")) setRecovery(true);
     supabase.auth.getSession().then(({ data }) => setSession(data.session));
     const { data: sub } = supabase.auth.onAuthStateChange((event, s) => {
       setSession(s);
@@ -77,7 +78,7 @@ export default function AuthGate() {
 
   // Charge le profil (rôle) du compte connecté — SEULE source de vérité des droits
   useEffect(() => {
-    if (!session) { setProfile(undefined); return; }
+    if (!session) return;
     let cancel = false;
     supabase.from("profiles").select("role,drole,mitarbeiter_id,email,aktiv").eq("id", session.user.id).maybeSingle()
       .then(async ({ data, error }) => {
@@ -89,7 +90,7 @@ export default function AuthGate() {
         try {
           const r = await supabase.from("profiles").select("droles").eq("id", session.user.id).maybeSingle();
           if (!r.error && r.data && Array.isArray(r.data.droles) && r.data.droles.length) droles = r.data.droles;
-        } catch (_) { /* colonne absente : profil mono-rôle */ }
+        } catch { /* colonne absente : profil mono-rôle */ }
         if (!cancel) setProfile(droles ? { ...data, droles } : data);
       });
     return () => { cancel = true; };
@@ -112,7 +113,7 @@ export default function AuthGate() {
         const k = sessionStorage.key(i);
         if (k && k.indexOf("josan_drole") === 0) sessionStorage.removeItem(k);
       }
-    } catch (_) { /* sessionStorage indisponible : rien à nettoyer */ }
+    } catch { /* sessionStorage indisponible : rien à nettoyer */ }
     await supabase.auth.signOut();
   };
   const forgot = async () => {
@@ -132,7 +133,7 @@ export default function AuthGate() {
     // Sortie propre de la session "recovery" : on nettoie l'URL, on déconnecte,
     // puis l'utilisateur se reconnecte normalement avec son nouveau mot de passe.
     setRecovery(false); setNp("");
-    try { window.history.replaceState(null, "", window.location.pathname); } catch (_) {}
+    try { window.history.replaceState(null, "", window.location.pathname); } catch {}
     await supabase.auth.signOut();
     setBusy(false);
     setInfo("Passwort gesetzt. Bitte melde dich jetzt mit deinem neuen Passwort an.");

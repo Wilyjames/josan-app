@@ -3,7 +3,7 @@
 import { describe, it, expect } from "vitest";
 import {
   FUNKTIONEN, STATUS, emptyBlock, packWeek, unpackWeek,
-  weekEinsaetze, blockDays, computeWeek, allEinsaetze, weekIndexForDate,
+  weekEinsaetze, computeWeek, allEinsaetze, weekIndexForDate,
   ruheVerstoesse, buildAbsences, isAbsent, nextShifts,
   weekAuslastung, auslastungStufe, noteStufe, AUSLASTUNG_SEUIL_H,
   blockHatEinsatz, aktiveBaustellenNamen,

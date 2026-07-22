@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/set-state-in-effect -- form defaults intentionally follow the selected invoice and week */
 // ============================================================
 //  RechnungAbgleich — vue du rapprochement Rechnung ↔ Baustelle (P4,
 //  cahier §12/§13). Détection auto → Vorschlag 1:1 confirmé ou corrigé par le

@@ -18,15 +18,15 @@ export async function geocode(q){q=clean(q);if(!q)return null;
   let p=null;
   try{await geoPause();
     const r=await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=de&q="+encodeURIComponent(q));
-    const j=await r.json();if(j&&j[0])p={lat:+j[0].lat,lon:+j[0].lon};}catch(e){}
+    const j=await r.json();if(j&&j[0])p={lat:+j[0].lat,lon:+j[0].lon};}catch{}
   if(!p){try{
     const r=await fetch("https://photon.komoot.io/api/?limit=1&lang=de&q="+encodeURIComponent(q));
     const j=await r.json();const f=j.features&&j.features[0];
-    if(f)p={lat:f.geometry.coordinates[1],lon:f.geometry.coordinates[0]};}catch(e){}}
+    if(f)p={lat:f.geometry.coordinates[1],lon:f.geometry.coordinates[0]};}catch{}}
   if(!p){const simp=simplifyAddr(q);
     if(simp&&simp.toLowerCase()!==q.toLowerCase()){try{await geoPause();
       const r=await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=de&q="+encodeURIComponent(simp));
-      const j=await r.json();if(j&&j[0])p={lat:+j[0].lat,lon:+j[0].lon};}catch(e){}}}
+      const j=await r.json();if(j&&j[0])p={lat:+j[0].lat,lon:+j[0].lon};}catch{}}}
   GEO[key]=p;if(p)sSet(key,p);
   return p;}
 export function hav(a,b){const R=6371,t=x=>x*Math.PI/180;
@@ -40,7 +40,7 @@ export async function routeKm(a,b){
   if(st!==undefined&&st!==null){GEO[key]=st;return st;}
   let km=null;
   try{const r=await fetch(`https://router.project-osrm.org/route/v1/driving/${a.lon},${a.lat};${b.lon},${b.lat}?overview=false`);
-    const j=await r.json();if(j.routes&&j.routes[0])km=Math.round(j.routes[0].distance/100)/10;}catch(e){}
+    const j=await r.json();if(j.routes&&j.routes[0])km=Math.round(j.routes[0].distance/100)/10;}catch{}
   if(km==null)km=Math.round(hav(a,b)*1.3*10)/10;
   GEO[key]=km;sSet(key,km);
   return km;}

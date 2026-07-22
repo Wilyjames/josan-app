@@ -9,7 +9,7 @@
 //  Backend 'kv' (défaut + démo en mémoire) ; le backend 'tables' (dateien.status
 //  + Storage) arrivera avec la bascule read_from=tables — même façade.
 // ============================================================
-import { sGet, sSet, DEMO } from "../../lib/storage.js";
+import { sGet, sSet } from "../../lib/storage.js";
 import { demoPreviewDataUrl } from "../../lib/files.js";
 import { queryClient } from "../../data/queryClient.js";
 

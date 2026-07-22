@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/set-state-in-effect -- search selection follows the asynchronously filtered list */
 // ============================================================
 //  BaustellenPostfach — dossier complet d'UNE Baustelle (P6, bonus retenu
 //  Wortlaut §30/§96 : « Baustellen-Postfach — tout le dossier d'un chantier
@@ -316,7 +317,7 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
 
 export default function BaustellenPostfach(props) {
   const { data, lnState = {}, toast, embedded = false, onClose, drole = "", updateWeek, setLnState } = props;
-  const weeks = (data && data.weeks) || [];
+  const weeks = useMemo(() => (data && data.weeks) || [], [data]);
   const sd = (data && data.stammdaten) || null;
   const rechnreg = props.rechnreg || null;
   const akteur = DROLE_LABEL[drole] || tt("LN-Management");

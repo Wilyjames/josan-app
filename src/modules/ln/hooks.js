@@ -64,7 +64,6 @@ export function useSakraLn(data, name, { onSync } = {}) {
       refresh();
       return pf;
     };
-
     const entfernen = async (eintrag) => {
       const r = await lnRepository.entfernen({ key: eintrag.key });
       if (onSyncRef.current) await onSyncRef.current();
@@ -79,7 +78,6 @@ export function useSakraLn(data, name, { onSync } = {}) {
       eligible: istSakra(data, name),
       einreichen, entfernen, refresh,
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [q.isLoading, eintraege, data, name]);
 }
 
@@ -112,25 +110,22 @@ export function useLnManagement(data, week, wi, opts = {}) {
   const tbZuordnungQ = useQuery({ queryKey: TANKBELEG_ZUORDNUNG_QK, queryFn: () => lnManagementRepository.tankbelegZuordnungList() });
 
   const liste = useMemo(() => lnManagementListe(week, lnState, sd),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     [week, lnState, sd]);
   // P4-Korr : file par Baustellenbox (1 LN sur un Leistungszeitraum von→bis).
   const boxen = useMemo(() => lnBaustellenboxen(week, lnState, sd),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     [week, lnState, sd]);
   const qualitaet = useMemo(() => sakraQualitaet(data, lnState),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     [data, lnState]);
   const tankbelege = useMemo(() => tankbelegDateien(fuelreqQ.data, sd, tbZuordnungQ.data || {}),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     [fuelreqQ.data, sd, tbZuordnungQ.data]);
   const abgleich = useMemo(() => rechnungAbgleich(week, rechnreg, zuordnungQ.data || {}),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     [week, rechnreg, zuordnungQ.data]);
 
   // Refs pour garder des callbacks stables malgré le flux de props legacy.
   const ref = useRef({});
-  ref.current = { lnState, setLnState, updateWeek, msgs, setMsgs, akteur, sd, wi };
+  useEffect(() => {
+    ref.current = { lnState, setLnState, updateWeek, msgs, setMsgs, akteur, sd, wi };
+  }, [lnState, setLnState, updateWeek, msgs, setMsgs, akteur, sd, wi]);
 
   return useMemo(() => {
     const sakraId = (name) => { const m = maByName(ref.current.sd || { mitarbeiter: [] }, name); return m ? m.id : null; };
@@ -624,7 +619,9 @@ export function useSakraKanal(data, mich = {}) {
   const darfPinnen = !!(mich && mich.drole && istKanalRolle(mich.drole));
 
   const ref = useRef({});
-  ref.current = { mich, michId };
+  useEffect(() => {
+    ref.current = { mich, michId };
+  }, [mich, michId]);
 
   return useMemo(() => {
     const senden = async (text) => {

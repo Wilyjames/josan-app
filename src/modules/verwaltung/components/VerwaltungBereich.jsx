@@ -46,10 +46,8 @@ function StatusChip({ status, tage }) {
 function DokumenteTab({ vw, mitarbeiter, toast }) {
   const now = new Date();
   const [maId, setMaId] = useState((mitarbeiter[0] && mitarbeiter[0].id) || "");
-  const gesperrt = useMemo(() => nichtPlanbar(mitarbeiter, vw.maDokumente, vw.dokumentTypen, vw.maFunktionen, now),
-    [mitarbeiter, vw.maDokumente, vw.dokumentTypen, vw.maFunktionen]);
-  const baldAb = useMemo(() => laeuftAbListe(vw.maDokumente, vw.dokumentTypen, mitarbeiter, now),
-    [vw.maDokumente, vw.dokumentTypen, mitarbeiter]);
+  const gesperrt = nichtPlanbar(mitarbeiter, vw.maDokumente, vw.dokumentTypen, vw.maFunktionen, now);
+  const baldAb = laeuftAbListe(vw.maDokumente, vw.dokumentTypen, mitarbeiter, now);
 
   return (
     <div className="kf-lt">
@@ -588,13 +586,13 @@ function MedizinischTab({ vw, mitarbeiter, toast, akteur }) {
   const [form, setForm] = useState(null);
   const [busy, setBusy] = useState(false);
   const medTypen = vw.dokumentTypen.filter((t) => istMedizinisch(t.kategorie));
-  const medById = new Map(mitarbeiter.map((m) => [m.id, m.name]));
+  const medById = useMemo(() => new Map(mitarbeiter.map((m) => [m.id, m.name])), [mitarbeiter]);
   const docs = useMemo(() => {
     const typById = new Map(vw.dokumentTypen.map((t) => [t.id, t]));
     return vw.maDokumente
       .filter((d) => !d.deletedAt && istMedizinisch((typById.get(d.typId) || {}).kategorie))
       .map((d) => ({ ...d, typName: (typById.get(d.typId) || {}).name || "?", maName: medById.get(d.mitarbeiterId) || d.mitarbeiterId }));
-  }, [vw.maDokumente, vw.dokumentTypen, mitarbeiter]);
+  }, [vw.maDokumente, vw.dokumentTypen, medById]);
 
   const oeffnen = async (d) => {
     try {
@@ -721,7 +719,7 @@ function MedizinischTab({ vw, mitarbeiter, toast, akteur }) {
 function PsaKleidungTab({ vw, toast }) {
   const [artForm, setArtForm] = useState(null);   // article EPI
   const [bestForm, setBestForm] = useState(null); // Bestellung
-  const artikel = vw.psaArtikel || [];
+  const artikel = useMemo(() => vw.psaArtikel || [], [vw.psaArtikel]);
   const bestellungen = vw.psaBestellungen || [];
   const unterMindest = useMemo(() => psaUnterMindest(artikel), [artikel]);
   const artById = useMemo(() => new Map(artikel.map((a) => [a.id, a])), [artikel]);

@@ -35,11 +35,13 @@ export function useAnschlaege(leser = {}, { verwalten = false } = {}) {
     () => (verwalten ? alleAnschlaege(storeQ.data) : anschlaegeFuer(storeQ.data, tokens)),
     [storeQ.data, tokens, verwalten]
   );
-  const lesungen = lesQ.data || {};
+  const lesungen = useMemo(() => lesQ.data || {}, [lesQ.data]);
   const ungelesen = useMemo(() => ungeleseneAnzahl(liste, lesungen, mId), [liste, lesungen, mId]);
 
   const ref = useRef({});
-  ref.current = { leser, mId };
+  useEffect(() => {
+    ref.current = { leser, mId };
+  }, [leser, mId]);
 
   return useMemo(() => {
     const refetch = () => { storeQ.refetch(); lesQ.refetch(); };

@@ -151,7 +151,6 @@ export function alleDateien(quellen = {}) {
     const p = parseLnKey(key);
     if (!p) continue;
     const week = wmap.get(p.tag) || null;
-    const dd = (week && !p.box) ? dayDate(week.monday, p.d) : (week ? dayDate(week.monday, 0) : null);
     const st = rec.st;
     const startStatus = (st === "geprueft" || st === "akzeptiert") ? "bearbeitet"
       : st === "abgelehnt" ? "in_bearbeitung" : "neu";

@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/immutability, react-hooks/static-components, react-hooks/purity, react-hooks/exhaustive-deps -- legacy monolith uses controlled mutations, inline render helpers and stable compatibility effects */
 // ============================================================
 //  JOSAN v15_1 — App principale (Vite)
 //  Couleurs+CSS -> ./styles.js   ·   Traductions -> ./i18n.js
@@ -15,7 +16,7 @@ import { distanceKm, naehe, NAEHE_BONUS } from "../lib/geo.js";
 import GlobalSearch from "../components/GlobalSearch.jsx";
 import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataUrl } from "../lib/files.js";
 import { DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, vornameVon, DISPO_ALLOW, DISPO_PLAN_SCHREIBT, MATERIAL_SCHREIBT, BILANZ_SECS, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER, droleListe } from "../lib/roles.js";
-import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, zuschlaegeFuer, lohnVoll, setPausenregel, normSd, isSakraFn, netMinutes, maByName, rateFor } from "../lib/lohn.js";
+import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setPausenregel, normSd, isSakraFn, netMinutes, maByName, rateFor } from "../lib/lohn.js";
 import { PSA_BASE, PSA, SAFE_BASE, SAFE, psaFor, safeFor } from "../lib/psa.js";
 import { FUNKTIONEN, STATUS, MAT_STATUS, packWeek, unpackWeek, emptyBlock, weekEinsaetze, blockDays, computeWeek, allEinsaetze, weekIndexForDate, sakraOf, buildAbsences, isAbsent, nextShifts, buildICS, weekAuslastung, auslastungStufe, AUSLASTUNG_SEUIL_H, noteStufe, aktiveBaustellenNamen } from "../lib/woche.js";
 import { planungRepository } from "../data/repositories/planung.js";
@@ -140,7 +141,6 @@ function exportSeedApp(data,hinweise,toast){
 function demoData(){
   const monday=(()=>{const t=today0();t.setDate(t.getDate()-((t.getDay()+6)%7));return t;})();
   const nm=new Date(monday);nm.setDate(monday.getDate()+7);
-  const TD=(today0().getDay()+6)%7;
   const B=(name,acts,addr)=>{const b=emptyBlock();b.addr=addr||"";
     Object.entries(acts).forEach(([d,cfg])=>{d=+d;b.titles[d]=name;
       Object.assign(b.days[d],{uhrzeit:cfg.u,kunde:cfg.k||"",anr:cfg.a||"",ln:cfg.ln||"",status:cfg.st||"",kritisch:cfg.kr||"",tp:cfg.tp||"",ap:cfg.ap||""});
@@ -380,7 +380,7 @@ export default function App({account,onSignOut}={}){
   const routedRef=useRef(false);
   // Mode démo : interrupteur (Master/Chefin) persisté en session ; rechargement propre au bascule.
   const demoOn=typeof sessionStorage!=="undefined"&&sessionStorage.getItem("josan_demo")==="1";
-  const setDemoMode=(on)=>{try{if(on)sessionStorage.setItem("josan_demo","1");else sessionStorage.removeItem("josan_demo");}catch(_){}location.reload();};
+  const setDemoMode=(on)=>{try{if(on)sessionStorage.setItem("josan_demo","1");else sessionStorage.removeItem("josan_demo");}catch{}location.reload();};
   // Démo : basculer vers n'importe quel rôle Dispo, un Mitarbeiter, ou l'onboarding d'un nouveau MA
   const applyDemoRole=(v)=>{setViewAsMa(null);setWelcome(null);
     if(v==="new"){const mas=data?.stammdaten?.mitarbeiter||[];const m=mas[0];
@@ -435,15 +435,15 @@ export default function App({account,onSignOut}={}){
   const droleKey=account&&account.email?("josan_drole:"+emLow(account.email)):"josan_drole";
   // Choisit un profil → entre dans l'app avec ce rôle (et le mémorise).
   const chooseDrole=(d)=>{if(!droleList.includes(d))return;
-    try{sessionStorage.setItem(droleKey,d);}catch(_){}
+    try{sessionStorage.setItem(droleKey,d);}catch{}
     setViewAsMa(null);setSession({role:"dispo",drole:d});setScreen("dispo");};
   // Revenir à la page de choix (depuis Mein Konto) — efface le choix mémorisé.
-  const zurProfilwahl=()=>{try{sessionStorage.removeItem(droleKey);}catch(_){}
+  const zurProfilwahl=()=>{try{sessionStorage.removeItem(droleKey);}catch{}
     setViewAsMa(null);setSession(null);setScreen("profilwahl");};
   useEffect(()=>{
     if(routedRef.current||!account)return; // router UNE seule fois (sinon écrase les bascules démo)
     if(account.role==="disposition"){
-      let rem=null;try{rem=sessionStorage.getItem(droleKey);}catch(_){}
+    let rem=null;try{rem=sessionStorage.getItem(droleKey);}catch{}
       // Plusieurs profils + aucun choix mémorisé → page de choix du profil.
       if(droleList.length>1&&!(rem&&droleList.includes(rem))){
         setScreen("profilwahl");routedRef.current=true;return;
@@ -914,7 +914,7 @@ const NAVG=[
 // Multi-profils par compte (Wortlaut 18.07) : page de CHOIX DU PROFIL, affichée
 // juste après la connexion pour un e-mail qui porte plusieurs rôles. Design
 // premium (navy/or, cartes de profil) cohérent avec l'écran d'accueil.
-function ProfilWahl({account,droleList,onPick,onHome}){
+function ProfilWahl({droleList,onPick,onHome}){
   return(<div className="pw-root"><style>{css}</style>
     <div className="pw-bg1"/><div className="pw-bg2"/>
     <div className="pw-panel">
@@ -995,7 +995,6 @@ function Dispo(props){
     const cur=(props.dispoProfiles||{})[em];
     if(!cur||cur.drole!==drole){
       props.setDispoProfiles({...(props.dispoProfiles||{}),[em]:{...(cur||{}),email:props.account.email,drole}});}
-  // eslint-disable-next-line
   },[props.account?.email,drole,props.dispoProfiles]);
   const allow=DISPO_ALLOW[drole]||DISPO_ALLOW.master;
   const NAV=NAVG.map(([grp,items])=>[grp,items.filter(it=>allow.includes(it[0]))]).filter(g=>g[1].length);
@@ -1010,7 +1009,6 @@ function Dispo(props){
     if(allow.includes("matverfolgung"))setView("matverfolgung");
     else if(allow.includes("material"))setView("material");
     try{const u=new URL(window.location.href);u.searchParams.delete("mat");u.searchParams.delete("unit");window.history.replaceState({},"",u.pathname+u.search+u.hash);}catch{/* noop */}
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   },[]);
   const[openGrp,setOpenGrp]=useState(()=>{const v=allow[0]||"cockpit";return (NAVG.find(g=>g[1].some(it=>it[0]===v))||NAVG[0]||["",[]])[0];});
   // P5 : au changement de rôle (démo DemoRolePicker), la vue courante peut ne
@@ -1018,7 +1016,6 @@ function Dispo(props){
   // d'un autre profil, ex. Zahlen-Cockpit GF chez le Teamleiter).
   useEffect(()=>{if(!allow.includes(view)){const d=allow[0]||"cockpit";setView(d);
     setOpenGrp((NAVG.find(g=>g[1].some(it=>it[0]===d))||NAVG[0]||["",[]])[0]);}
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   },[drole]);
   const week=data.weeks[wi];
   // Badge « Anträge » : Tausch/Vorschuss ont leur propre section (P5) ; Lohn ne
@@ -1346,7 +1343,7 @@ const WM_AVA=["linear-gradient(135deg,#3C6598,#294B72)","linear-gradient(135deg,
 function wmInitials(n){if(!n)return"–";const p=String(n).trim().split(/\s+/).filter(Boolean);if(!p.length)return"–";return((p[0][0]||"")+(p.length>1?(p[p.length-1][0]||""):(p[0][1]||""))).toUpperCase();}
 function wmAva(n){let h=0;const s=String(n||"");for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return WM_AVA[h%WM_AVA.length];}
 const WM_LABEL={g:"Erfolg",b:"Geplant",a:"Problem",r:"Kritisch",x:"Offen"};
-function WochenboardGrid({week,wi,conf,bestVon,search,filters,maxH,qualis,arbzg,onOpen,onAddDay,onDelSchicht}){
+function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onOpen,onAddDay,onDelSchicht}){
   if(!week)return null;
   const dayActive=(b,d)=>{const D=b.days[d];return !!(clean(D.uhrzeit)||clean(D.kunde)||clean(D.anr)||clean(b.titles[d]));};
   const span=(b)=>{const a=[];for(let d=0;d<7;d++)if(dayActive(b,d))a.push(d);return a;};
@@ -1508,13 +1505,11 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       .then(r=>{if(r&&r.faelle&&r.faelle.length&&toast)
         toast(`${r.faelle.length} bestätigte Zuweisung(en) wegen Abwesenheit auf „pendeln" gesetzt — Einsatzleitung benachrichtigt.`,"err");})
       .catch(e=>console.warn("[plan] abwesenheit-abgleich",e));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   },[week&&week.tag,best.statusMap,abs,verf,nurLesen]);
   // Deep-link cloche : au clic sur une notif « plan », ouvrir le Kasten concerné
   // EN GRAND (Wortlaut 18.07). Déclencheur = planZiel.t. Placé AVANT le early-return
   // (règle des hooks) ; openKasten est résolu à l'exécution du callback.
   useEffect(()=>{if(planZiel&&planZiel.bi!=null&&week&&week.blocks[planZiel.bi])openKasten(planZiel.bi);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   },[planZiel&&planZiel.t]);
   if(!week)return nurLesen?<Empty>{tt("Noch keine Woche vorhanden.")}</Empty>:(<Empty>
     <p style={{marginTop:0,fontWeight:700}}>{tt("Noch keine Woche vorhanden.")}</p>
@@ -1980,7 +1975,6 @@ function FuelSec({week,sd,drole,setStammdaten,anfragen}){
     setFail(f);setRun(false);busy.current=false;};
   useEffect(()=>{setMan({});setManStart({});setAkm({});setFail(0);
     if(autos.length)calc(false);
-    // eslint-disable-next-line
   },[week.tag]);
   const effKm=(k)=>{const m=man[k];if(m!=null&&m!=="")return +m;const a=akm[k];return a!=null?Math.round(a*2*10)/10:null;};
   // km einer Zeile : Anfrage genehmigt → ihre km (inkl. Umwege, H+R) — sonst v1.
@@ -2051,7 +2045,7 @@ function FuelSec({week,sd,drole,setStammdaten,anfragen}){
 // plus le plan complet ici. L'ancien WeekMini (plan entier) est supprimé.
 
 // ---------- MONAT & STATISTIK (mit Quartal-Modus) ----------
-function MonatView({data,antraege,ist}){
+function MonatView({data,ist}){
   const sd=data.stammdaten;
   const all=useMemo(()=>allEinsaetze(data).map(e=>({...e,date:dayDate(e.monday,e.tag)})).filter(e=>e.date&&e.wirk.zaehlt),[data]);
   const months=useMemo(()=>[...new Set(all.map(e=>monthKey(e.date)))].sort(),[all]);
@@ -2341,7 +2335,6 @@ function MsgsView({data,msgs,setMsgs,toast,topics,drole}){
   useEffect(()=>{if(!sel)return;
     if(msgs.some(m=>m.maId===sel&&m.from==="ma"&&!m.rd&&vis(m)))
       setMsgs(msgs.map(m=>m.maId===sel&&m.from==="ma"&&vis(m)?{...m,rd:true}:m));
-    // eslint-disable-next-line
   },[sel,msgs.length]);
   useEffect(()=>{endRef.current?.scrollIntoView?.({block:"end"});},[thread.length,sel]);
   const send=()=>{const t=clean(txt);if(!t||!sel)return;
@@ -2664,7 +2657,7 @@ function LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,d
 }
 
 // ---------- SPEICHER — Übersicht & Freigeben (Dateien löschen, Nachweis-Metadaten bleiben) ----------
-function SpeicherView({data,lnState,setLnState,antraege,setAntraege,lohn,setLohn,qualis,toast,drole}){
+function SpeicherView({lnState,setLnState,antraege,setAntraege,lohn,setLohn,qualis,toast,drole}){
   const vollzugriff=["master","chefin"].includes(drole||"");
   const[sizes,setSizes]=useState(null);
   const[busy,setBusy]=useState(false);
@@ -2681,7 +2674,6 @@ function SpeicherView({data,lnState,setLnState,antraege,setAntraege,lohn,setLohn
       for(const fid of all){const f=await getFile(fid);const b=f?Math.round((f.data||"").length*0.75):0;m[fid]=b;tot+=b;}
       m.__tot=tot;setSizes(m);}finally{setBusy(false);}};
   const fmtB=(b)=>b>1048576?(b/1048576).toFixed(1)+" MB":Math.round(b/1024)+" KB";
-  const sz=(fid)=>sizes&&sizes[fid]!=null?fmtB(sizes[fid]):"–";
   const freigebenWoche=async(tag)=>{const list=wochenLN[tag]||[];
     const off=list.filter(x=>x.rec.st!=="geprueft");
     if(off.length&&!confirm(`${off.length} LN dieser Woche sind NICHT geprüft — trotzdem freigeben?`))return;
@@ -2711,7 +2703,7 @@ function SpeicherView({data,lnState,setLnState,antraege,setAntraege,lohn,setLohn
     setSizes(null);toast(tt("Alle Upload-Dateien gelöscht"));};
   // Vider le cache local + recharger (les données de la base restent intactes)
   const clearCache=()=>{if(!confirm(tt("App-Cache leeren und neu laden? Deine Daten in der Datenbank bleiben erhalten.")))return;
-    try{Object.keys(localStorage).forEach(k=>{if(/^(app:|state:|plan:|file:|josan)/i.test(k))localStorage.removeItem(k);});}catch(e){}
+    try{Object.keys(localStorage).forEach(k=>{if(/^(app:|state:|plan:|file:|josan)/i.test(k))localStorage.removeItem(k);});}catch{}
     location.reload();};
   return(<div>
     <Sec n="💾" t="SPEICHER-ÜBERSICHT" sub="Der Browser-Speicher ist begrenzt. „Freigeben“ löscht nur die Dateien — Status, Namen und Nachweise (wer/wann/geprüft) bleiben dauerhaft erhalten."
@@ -2794,7 +2786,7 @@ function KraftstoffFuelView(props){
     {seg==="v1"&&<KraftstoffView {...props} anfragen={lt.anfragen}/>}
   </div>);
 }
-function KraftstoffView({data,week,wi,setWi,fuelwk,setFuelwk,toast,drole,setStammdaten,anfragen}){
+function KraftstoffView({data,week,fuelwk,setFuelwk,toast,drole,setStammdaten,anfragen}){
   const sd=data.stammdaten;
   const[seg,setSeg]=useState("woche");
   const[busyW,setBusyW]=useState("");
@@ -2992,7 +2984,7 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
     const win=window.open("","_blank");
     try{const f=await getFile(v.fotoId);if(!f||!f.data){if(win)win.close();return toast(tt("Datei nicht gefunden"),"err");}
       if(win)win.location.href=f.data;else downloadDataUrl(f.data,f.name||v.fotoName||"Material-Rueckgabe");}
-    catch(_){if(win)win.close();toast(tt("Datei konnte nicht geöffnet werden"),"err");}};
+    catch{if(win)win.close();toast(tt("Datei konnte nicht geöffnet werden"),"err");}};
   const mut=(fn)=>updateWeek(wi,fn);
   const setPlanMaterial=(bi,mi,f,v)=>mut(w=>{const m=w.blocks[bi].mat[mi];m[f]=v;
     if(f==="name"){const a=mat.inventar.find(x=>clean(x.name).toLowerCase()===clean(v).toLowerCase());m.artikelId=a?a.id:"";}});
@@ -3221,7 +3213,7 @@ function printEinsatzplan(week){
     +cards
     +"<div class=foot>Erstellt am "+now+" · Josan-Bahnbetrieb · Disposition</div></body></html>";
   const w=window.open("","_blank");if(!w){alert("Bitte Pop-ups erlauben, um die PDF zu erzeugen.");return;}
-  w.document.write(html);w.document.close();setTimeout(()=>{try{w.focus();w.print();}catch(err){}},400);
+  w.document.write(html);w.document.close();setTimeout(()=>{try{w.focus();w.print();}catch{}},400);
 }
 // Prestige-Dokument: Lohnabrechnung als brandiertes PDF (Druck → als PDF speichern)
 function printLohnabrechnung(data,sd,name,mk,ist){
@@ -3258,7 +3250,7 @@ function printLohnabrechnung(data,sd,name,mk,ist){
     +"<div class=foot>Erstellt am "+now+" · Josan-Bahnbetrieb · Grundlage: Einsatzplanung, Stundenlöhne und Zuschlagsregeln (Nacht/Sonntag/Feiertag). Diese Aufstellung dient der Kalkulation und ersetzt keine amtliche Lohn- und Gehaltsabrechnung.</div>"
     +"</body></html>";
   const w=window.open("","_blank");if(!w){alert("Bitte Pop-ups erlauben, um die PDF zu erzeugen.");return;}
-  w.document.write(html);w.document.close();setTimeout(()=>{try{w.focus();w.print();}catch(err){}},400);
+  w.document.write(html);w.document.close();setTimeout(()=>{try{w.focus();w.print();}catch{}},400);
 }
 function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist}){
   const sd=data.stammdaten;
@@ -3483,16 +3475,6 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
   const computeFuel=async()=>{if(busyFuel||!setFuelwk)return;setBusyFuel(true);const acc={...fuelwk};
     try{for(const w of fuelMissing){const rec=await calcFuelWeek(data,sd,w.tag,acc,()=>{},toast);if(rec)acc[w.tag]=rec;}setFuelwk(acc);}
     finally{setBusyFuel(false);}};
-  const propagateNrBst=(nrv,bst,von,bis)=>{if(!updateWeek||!clean(nrv))return 0;
-    const v=von?revDate(von):null,b2=bis?revDate(bis):null;
-    const hit={};
-    G.valid.forEach(e=>{if(e.baustelle!==bst)return;
-      if(v&&e.date<v)return;if(b2&&e.date>new Date(b2.getTime()+86399000))return;
-      (hit[e.wi]=hit[e.wi]||new Set()).add(e.block);});
-    let n=0;
-    Object.entries(hit).forEach(([wiK,blocks])=>{updateWeek(+wiK,w=>{blocks.forEach(bi=>{
-      if(!clean(w.blocks[bi].rechnr||"")){w.blocks[bi].rechnr=clean(nrv);n++;}});});});
-    return n;};
   // Rechnungs-Nr auf alle betroffenen Kästen (A-Nr + Einsatzzeitraum) schreiben — "alles beginnt bei der Baustelle"
   const propagateNr=(nrv,anr,von,bis,titel)=>{if(!updateWeek||!clean(nrv))return 0;
     const v=von?revDate(von):null,b2=bis?revDate(bis):null;
@@ -3568,13 +3550,8 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
       if(z.soll>0&&istA>z.soll*1.2)out.push({c:C.amber,t:`Pauschale „${z.kat}${z.funktion?" · "+z.funktion:""}“ zu niedrig: Ist ${euro(istA)} vs. eingerechnet ${euro(z.soll)} (${label}).`});});
     return out;},[proMonat,selM,G,KM,ausGedeckt]);
   // CRUD & Daten
-  const[nr,setNr]=useState({nr:"",anr:"",betrag:"",datum:isoDay(new Date()),bezahlt:true,notiz:"",baustelle:""});
   const[na,setNa]=useState({typ:AUSGABE_TYPEN[0],betrag:"",datum:isoDay(new Date()),monatlich:false,funktion:"",baustelle:"",notiz:""});
   const[nk,setNk]=useState({kat:KM_KAT[0],funktion:"",betrag:"",einheit:"monat_ma"});
-  const addR=()=>{if(!nr.betrag||(!nr.anr&&!nr.baustelle))return toast(tt("A-Nummer/Baustelle & Betrag angeben"),"warn");
-    setFin({...F,rechnungen:[...F.rechnungen,{...nr,id:uid(),betrag:+nr.betrag}]});
-    const nprop=(clean(nr.nr)&&(nr.anr||nr.von))?propagateNr(nr.nr,nr.anr,nr.von,nr.bis):0;
-    setNr({...nr,betrag:"",notiz:""});toast("Rechnung erfasst"+(nprop>0?` — Nr. auf ${nprop} Kasten übertragen`:""));};
   const addA=()=>{if(!na.betrag)return toast(tt("Betrag angeben"),"warn");
     setFin({...F,ausgaben:[...F.ausgaben,{...na,id:uid(),betrag:+na.betrag}]});setNa({...na,betrag:"",notiz:""});toast(tt("Ausgabe erfasst"));};
   const addK=()=>{if(!nk.betrag)return toast(tt("Betrag angeben"),"warn");
@@ -3589,12 +3566,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
       toast(`Register geladen: ${rows.length} Rechnungen (vorher ${alt}) · Eingegangen netto gesamt ${euro(rows.reduce((s,r)=>s+r.eingNetto,0))}`);}
       catch(err){toast("Register-Fehler: "+err.message,"err");}};
     rd.readAsArrayBuffer(f);e.target.value="";};
-  const linkR=(nrx,b)=>{const row=((rechnreg&&rechnreg.rows)||[]).find(x=>x.nr===nrx);
-    const n=row?propagateNrBst(nrx,b,row.von,row.bis):0;
-    setFin({...F,reglinks:{...F.reglinks,[nrx]:b}});
-    toast(n>0?`Nr. ${nrx} auf ${n} Kasten von „${b}“ geschrieben`:`Rechnung ${nrx} der Baustelle „${b}“ zugeordnet`);};
   const baustellen=[...new Set(G.valid.map(e=>e.baustelle))];
-  const anrs=[...new Set(G.valid.map(e=>e.anr).filter(Boolean))];
   const Neg=({v})=><span className="b" style={{color:v>=0?C.green:C.red}}>{euro(v)}</span>;
   const csv=()=>{const esc=(x)=>'"'+String(x??"").replace(/"/g,'""')+'"';
     let out="Ebene;Schluessel;Stunden;Einnahmen;Lohn;Kraftstoff;Ausgaben;Gewinn\n";
@@ -3953,13 +3925,13 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
   const[pGeb,setPGeb]=useState(myProfile.geburtstag||"");
   const[bump,setBump]=useState(0);
   useEffect(()=>{const mp=(dispoProfiles||{})[em]||{};setPName(mp.name||"");setPTel(mp.tel||"");setPGeb(mp.geburtstag||"");
-    /* eslint-disable-next-line */},[em]);
+     },[em]);
   const saveInfo=()=>{if(!em){toast&&toast(tt("Kein Konto"),"warn");return;}
     setDispoProfiles&&setDispoProfiles({...(dispoProfiles||{}),[em]:{...(dispoProfiles||{})[em],email:account?.email,drole,name:pName.trim(),tel:pTel.trim(),geburtstag:pGeb}});
     toast&&toast(tt("Gespeichert"));};
   const upFoto=async(e)=>{const f=e.target.files?.[0];if(!f)return;
     try{const d=await compressImage(f,256,0.85);await sSet("foto:"+dpAvatarId(em),d);FOTO[dpAvatarId(em)]=d;setBump(b=>b+1);toast&&toast(tt("Profilfoto gespeichert"));}
-    catch(_){toast&&toast(tt("Foto konnte nicht verarbeitet werden"),"err");}e.target.value="";};
+    catch{toast&&toast(tt("Foto konnte nicht verarbeitet werden"),"err");}e.target.value="";};
   const delFoto=async()=>{await sSet("foto:"+dpAvatarId(em),null);delete FOTO[dpAvatarId(em)];setBump(b=>b+1);toast&&toast(tt("Profilfoto entfernt"));};
   const[konten,setKonten]=useState(null);   // liste des comptes ; null = pas encore chargé
   const[busyK,setBusyK]=useState("");
@@ -3968,11 +3940,11 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
     if(demoOn)return demoAdmin(body,sd);
     const{data:d,error}=await supabase.functions.invoke("admin-accounts",{body});
     if(error){let msg=error.message||"Serverfehler";
-      try{const b=await error.context.json();if(b&&b.error)msg=b.error;}catch(_){}
+      try{const b=await error.context.json();if(b&&b.error)msg=b.error;}catch{}
       throw new Error(msg);}
     if(d&&d.error)throw new Error(d.error);return d;};
   const loadKonten=async()=>{try{const d=await callAdmin({action:"list"});setKonten(d.profiles||[]);}catch(e){setKonten([]);toast&&toast(e.message,"warn");}};
-  useEffect(()=>{if(isAdmin)loadKonten();/* eslint-disable-next-line */},[]);
+  useEffect(()=>{if(isAdmin)loadKonten(); },[]);
   const roleKonten=(konten||[]).filter(p=>p.role==="disposition");
   const mine=(p)=>!!(account?.email&&p.email&&p.email.toLowerCase()===account.email.toLowerCase());
   const inviteRole=async()=>{if(!nrEmail)return toast&&toast("E-Mail eingeben","warn");
@@ -3981,9 +3953,6 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
         ? tt("Einladung an den E-Mail-Server übergeben. Bitte auch den Spam-Ordner prüfen.")
         : tt("Einladung gesendet"));
       setNrEmail("");await loadKonten();}catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
-  const changeRole=async(p,newRole)=>{if(!newRole||newRole===p.drole)return;
-    setBusyK(p.id);try{await callAdmin({action:"setRole",userId:p.id,drole:newRole});
-      toast&&toast(tt("Rolle geändert"));await loadKonten();}catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
   const toggleActive=async(p)=>{setBusyK(p.id);try{await callAdmin({action:"setActive",userId:p.id,aktiv:p.aktiv===false});await loadKonten();}catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
   const deleteAcc=async(p)=>{if(!p||!p.id||mine(p))return;
     if(!confirm(tt("Diesen Zugang endgültig löschen? Die Person kann sich danach nicht mehr anmelden.")))return;
@@ -4159,7 +4128,7 @@ function ShowroomView({account,drole,toast,dispoProfiles,dispoMsgs,setDispoMsgs,
     const upd=(dispoMsgs||[]).map(m=>{const rcpt=[...(m.to||[]),...(m.cc||[])].map(emLow);
       return(emLow(m.from)!==me&&rcpt.includes(me)&&!(m.readBy||[]).map(emLow).includes(me))?{...m,readBy:[...(m.readBy||[]),me]}:m;});
     if(upd.some((m,i)=>m!==(dispoMsgs||[])[i]))setDispoMsgs(upd);
-  /* eslint-disable-next-line */},[view]);
+   },[view]);
 
   const ChipPerson=(p,list,setter)=>{const e=emLow(p.email);const dis=setter===setCc&&toPeople.includes(e);
     return(<button key={e} disabled={dis} className={"chip-pick"+(list.includes(e)?" on":"")} onClick={()=>tog(setter,list,e)}>
@@ -4230,11 +4199,11 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
     if(demoOn)return demoAdmin(body,sd);
     const{data:d,error}=await supabase.functions.invoke("admin-accounts",{body});
     if(error){let msg=error.message||"Serverfehler";
-      try{const b=await error.context.json();if(b&&b.error)msg=b.error;}catch(_){}
+      try{const b=await error.context.json();if(b&&b.error)msg=b.error;}catch{}
       throw new Error(msg);}
     if(d&&d.error)throw new Error(d.error);return d;};
   const loadKonten=async()=>{try{const d=await callAdmin({action:"list"});setKonten(d.profiles||[]);}catch(e){setKonten([]);toast&&toast(e.message,"warn");}};
-  useEffect(()=>{if(isAdmin)loadKonten();/* eslint-disable-next-line */},[]);
+  useEffect(()=>{if(isAdmin)loadKonten(); },[]);
   const accOf=(m)=>(konten||[]).find(p=>p.mitarbeiter_id===m.id||(p.email&&m.email&&p.email.toLowerCase()===(m.email||"").toLowerCase()));
   const inviteMA=async(m)=>{if(!m.email)return toast&&toast("Zuerst E-Mail eintragen","warn");
     setBusyK(m.id);try{const result=await callAdmin({action:"invite",email:m.email.trim(),role:"mitarbeiter",mitarbeiter_id:m.id,redirectTo:location.origin});
@@ -4359,7 +4328,6 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
   const[matDeepUnit,setMatDeepUnit]=useState(()=>{try{const n=+new URLSearchParams(window.location.search).get("unit");return n>0?n:null;}catch{return null;}});
   useEffect(()=>{if(!matDeepId)return;setTab("material");
     try{const u=new URL(window.location.href);u.searchParams.delete("mat");u.searchParams.delete("unit");window.history.replaceState({},"",u.pathname+u.search+u.hash);}catch{/* noop */}
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   },[]);
   const dispoUnread=msgs.filter(m=>m.maId===me?.id&&m.from==="dispo"&&!m.rm).length;
   // Badge « Mein Material » : matériel encore chez ce MA (à rapporter).
@@ -4383,7 +4351,6 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
     setMsgs([...msgs,{id:idb,maId:me.id,name:me.name,from:"dispo",von:"Josan-Bahnbetrieb",topic:"allgemein",
       text:"🎂 "+tt("Herzlichen Glückwunsch zum Geburtstag! Das ganze Josan-Team wünscht dir alles Gute, Gesundheit und einen wunderbaren Tag.")+" 🎉",
       ts:new Date().toISOString(),rd:false,rm:false}]);
-    // eslint-disable-next-line
   },[!!bd]);
   return(<div className="maapp">
     {bd&&<div className="bday-banner">🎂 {tt("Alles Gute zum Geburtstag")}, {(me?.name||"").split(" ")[0]}! 🎉</div>}
@@ -4432,7 +4399,7 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
 
 // ---------- MA · PLAN ----------
 function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs,setMsgs,lnState,setLnState,ist,setIst,psaq,setPsaq,anwesen,setAnwesen,schichtZiel}){
-  const lnFileRef=useRef();const[lnTarget,setLnTarget]=useState(null);const[lnForm,setLnForm]=useState(null);
+  const lnFileRef=useRef();const[lnForm,setLnForm]=useState(null);
   // Deep-link cloche (Wortlaut 18.07) : ouvrir/agrandir le Schicht concerné et
   // montrer avec qui je suis eingeplant (l'équipe est déjà rendue en temps réel).
   useEffect(()=>{if(!schichtZiel||schichtZiel.block==null)return;
@@ -4440,7 +4407,6 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
     setTimeout(()=>{const el=typeof document!=="undefined"&&document.getElementById(id);
       if(el){el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.add("mcard-flash");
         setTimeout(()=>el.classList.remove("mcard-flash"),1800);}},120);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   },[schichtZiel&&schichtZiel.t]);
   const[istOpen,setIstOpen]=useState({});
   const tol=+data.stammdaten.istToleranz||15;
@@ -4749,7 +4715,6 @@ function MaChat({data,name,me,msgs,setMsgs,toast}){
   useEffect(()=>{if(seg!=="dispo"||!me)return;
     if(msgs.some(m=>m.maId===me.id&&m.from==="dispo"&&!m.rm))
       setMsgs(msgs.map(m=>m.maId===me.id&&m.from==="dispo"?{...m,rm:true}:m));
-    // eslint-disable-next-line
   },[seg,msgs.length]);
   const sendDispo=()=>{const t=clean(txt);if(!t||!me)return;
     setMsgs([...msgs,{id:uid(),maId:me.id,name,from:"ma",topic:dtopic,text:t,ts:new Date().toISOString(),rd:false,rm:true}]);
@@ -4854,7 +4819,7 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
   const upFoto=async(e)=>{const f=e.target.files?.[0];if(!f)return;
     try{const d=await compressImage(f,256,0.85);
       await sSet("foto:"+me.id,d);FOTO[me.id]=d;setBump(b=>b+1);toast(tt("Profilfoto gespeichert"));}
-    catch(err){toast(tt("Foto konnte nicht verarbeitet werden"),"err");}
+    catch{toast(tt("Foto konnte nicht verarbeitet werden"),"err");}
     e.target.value="";};
   const down=async(l)=>{const f=await getFile(l.fileId);
     if(!f)return toast(tt("Datei nicht gefunden"),"err");
@@ -4950,7 +4915,6 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
 // ---------- V13: Erst-Login (Premium-Willkommen) ----------
 function FirstLogin({me,sd,setStammdaten,toast}){
   const[step,setStep]=useState(0);
-  const[p1,setP1]=useState("");const[p2,setP2]=useState("");
   const[lang,setLang]=useState(me.sprache||LANG||"de");
   const[nfName,setNfName]=useState(me.notfallName||"");
   const[nfTel,setNfTel]=useState(me.notfallTel||"");

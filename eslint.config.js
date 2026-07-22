@@ -17,5 +17,9 @@ export default defineConfig([
       globals: globals.browser,
       parserOptions: { ecmaFeatures: { jsx: true } },
     },
+    rules: {
+      // Network and local-storage fallbacks are intentionally silent.
+      'no-empty': ['error', { allowEmptyCatch: true }],
+    },
   },
 ])

@@ -26,7 +26,7 @@ export function buildGeld(data,fin,opts){
   const all=allEinsaetze(data).map(e=>({...e,date:dayDate(e.monday,e.tag)})).filter(e=>e.date);
   const valid=all.filter(e=>e.wirk.zaehlt&&e.net>0);
   const rnProp={};
-  data.weeks.forEach((w,wi)=>w.blocks.forEach((b,bi)=>{const rn=clean(b.rechnr||"");if(!rn)return;
+  data.weeks.forEach((w)=>w.blocks.forEach((b,bi)=>{const rn=clean(b.rechnr||"");if(!rn)return;
     weekEinsaetze(w).filter(e=>e.block===bi&&e.wirk.zaehlt).forEach(e=>{if(e.anr)rnProp[e.baustelle+"|"+e.anr]=rn;});}));
   const rnOf=(e)=>{const b=data.weeks[e.wi]&&data.weeks[e.wi].blocks[e.block];
     const own=clean((b&&b.rechnr)||"");return own||rnProp[e.baustelle+"|"+e.anr]||"";};
@@ -95,7 +95,7 @@ export async function calcFuelWeek(data,sd,wt,fuelwk,setFuelwk,toast){
   setFuelwk({...fuelwk,[wt]:rec});
   toast&&toast(`Kraftstoff ${wt}: ${rec.km} km · ${euro(rec.eur)}${fails?` · ${fails} ohne Route`:""}`);
   return rec;}
-export function kostenmodellRechnen(F,pe,mode,sd){
+export function kostenmodellRechnen(F,pe,mode){
   const kmBy={};const zeilen=[];
   const fnH={},fnTage={},fnMA={},autoE=[];
   pe.forEach(e=>{const f=e.funktion||"—";
