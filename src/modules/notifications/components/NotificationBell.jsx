@@ -21,7 +21,7 @@ const GLOCKE = (
   </svg>
 );
 
-export default function NotificationBell({ who, userId, onOpen }) {
+export default function NotificationBell({ who, userId, onOpen, onEntscheidung }) {
   const [open, setOpen] = useState(false);
   const wrapRef = useRef(null);
   const { list, laedt, markGelesen, markAlleGelesen, bestaetigen, ablehnen, erinnern } =
@@ -56,13 +56,22 @@ export default function NotificationBell({ who, userId, onOpen }) {
   //                 l'action, sinon celui de la notif) ;
   //  - bestaetigen/ablehnen/snooze → s'exécutent INLINE, la cloche reste ouverte
   //    et la liste se rafraîchit (la notif passe erledigt ou est repoussée).
-  const handleAktion = (n, aktion) => {
+  const handleAktion = async (n, aktion) => {
     if (!aktion) return;
     if (aktion.kind === "nav") {
       if (!n.gelesen_am) markGelesen(n.id);
       setOpen(false);
       if (onOpen) onOpen(aktion.ziel ? { ...n, ziel: aktion.ziel } : n);
       return;
+    }
+    // Audit 23.07 : Bestätigen/Ablehnen d'une notif de SCHICHT doit écrire la
+    // VRAIE Bestätigung (tri-état) — pas seulement l'accusé de la notification.
+    // L'hôte (profil MA) fournit onEntscheidung(n, kind) ; s'il renvoie false
+    // (Einsatz introuvable…), on n'accuse PAS la notif — le MA voit l'échec.
+    if ((aktion.kind === "bestaetigen" || aktion.kind === "ablehnen") && onEntscheidung
+        && (n.typ === "schicht_zuweisung" || n.typ === "schicht_aenderung")) {
+      const ok = await onEntscheidung(n, aktion.kind);
+      if (!ok) return;
     }
     if (aktion.kind === "bestaetigen") { if (!n.bestaetigt_am) bestaetigen(n.id); return; }
     if (aktion.kind === "ablehnen") { ablehnen(n.id); return; }

@@ -157,12 +157,14 @@ function ZuweisenBox({ ko, akteur, toast }) {
 // ============================================================
 //  Zahlen-Cockpit
 // ============================================================
-function ZahlenCockpit({ zahlen, mitarbeiter, ko, akteur, benutzerVorname = "", toast, oeffne }) {
+function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzerVorname = "", toast, oeffne }) {
   const k = zahlen.kennzahlen;
+  // Audit 23.07 : la Note vit dans stammdaten.noten (id → note) — le champ
+  // m.note n'existe pas sur les Mitarbeiter, la colonne restait toujours vide.
   const dash = useMemo(() => mitarbeiterDashboard({
     mitarbeiter, stundenJeName: zahlen.stundenJeName,
-    noten: new Map((mitarbeiter || []).filter((m) => m.note != null).map((m) => [m.id, m.note])),
-  }), [mitarbeiter, zahlen.stundenJeName]);
+    noten: new Map(Object.entries(noten || {})),
+  }), [mitarbeiter, zahlen.stundenJeName, noten]);
   const dg = zahlen.digest;
   const digestPunkte = [
     { n: dg.unbestaetigt, ic: "🕒", text: "Schicht(en) nicht bestätigt", ziel: "unbest" },
@@ -366,6 +368,6 @@ export default function GfCockpit({ view, toast, akteur = "chefin", benutzerVorn
   switch (view) {
     case "berichte": return <BerichteTab ko={ko} toast={toast} />;
     case "gfcockpit":
-    default:         return <ZahlenCockpit zahlen={zahlen} mitarbeiter={mitarbeiter || []} ko={ko} akteur={akteur} benutzerVorname={benutzerVorname} toast={toast} oeffne={goto} />;
+    default:         return <ZahlenCockpit zahlen={zahlen} mitarbeiter={mitarbeiter || []} noten={(data && data.stammdaten && data.stammdaten.noten) || {}} ko={ko} akteur={akteur} benutzerVorname={benutzerVorname} toast={toast} oeffne={goto} />;
   }
 }

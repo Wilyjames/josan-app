@@ -246,9 +246,10 @@ describe("eskalationen", () => {
 });
 
 describe("KOORD_ROLLEN", () => {
-  it("contient les Abteilungs-cibles sans master/chefin comme auto", () => {
+  it("contient les Abteilungs-cibles ET GF/Admin comme porteurs (audit 23.07 : « Meine Aufgaben » du GF, assignation Teamleiter → GF)", () => {
     expect(KOORD_ROLLEN).toContain("material");
     expect(KOORD_ROLLEN).toContain("teamleiter");
-    expect(KOORD_ROLLEN).not.toContain("master");
+    expect(KOORD_ROLLEN).toContain("chefin");
+    expect(KOORD_ROLLEN).toContain("master");
   });
 });

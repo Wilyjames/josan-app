@@ -24,6 +24,9 @@ export { periodenKey, periodenLabel };
 export const KOORD_ROLLEN = [
   "einsatzleiter", "statistiker", "lohn", "kraftstoff",
   "fuhrpark", "verwaltung", "material", "lnb", "teamleiter",
+  // Audit 23.07 : GF/Admin peuvent aussi PORTER une tâche (« Meine Aufgaben »
+  // du GF, assignation Teamleiter → GF) — pas seulement en créer.
+  "chefin", "master",
 ];
 
 // ============================================================

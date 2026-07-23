@@ -7,4 +7,4 @@ export { default as GanzeWocheLeiste } from "./components/GanzeWocheLeiste.jsx";
 export { default as UnbestaetigtBoard } from "./components/UnbestaetigtBoard.jsx";
 export { useBestaetigung, useUnbestaetigt } from "./hooks.js";
 export { bestaetigungRepository, rueckRepository, bestaetigungBackend, seedeDemoBestaetigung } from "./repository.js";
-export { farbeFuer, wochenStatus, wochenBilanz } from "./logic.js";
+export { farbeFuer, wochenStatus, wochenBilanz, sKey, schnappschuss, alleSchichtenVon } from "./logic.js";

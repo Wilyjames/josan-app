@@ -28,7 +28,7 @@ import { NotificationBell, PushOptIn } from "../modules/notifications/index.js";
 import { notificationsRepository } from "../modules/notifications/repository.js";
 import { stornoNotifikationen, materialGeplantNotif, istStornoStatus, schichtZuweisungNotif, schichtAenderungNotif, baustelleGeloeschtNotif } from "../modules/notifications/ereignisse.js";
 import { sicheresZiel } from "../modules/notifications/logic.js";
-import { useBestaetigung, useUnbestaetigt, SchichtBestaetigung, GanzeWocheLeiste, UnbestaetigtBoard, seedeDemoBestaetigung, bestaetigungRepository } from "../modules/bestaetigung/index.js";
+import { useBestaetigung, useUnbestaetigt, SchichtBestaetigung, GanzeWocheLeiste, UnbestaetigtBoard, seedeDemoBestaetigung, bestaetigungRepository, sKey as bstKey, schnappschuss as bstSchnappschuss, alleSchichtenVon as bstAlleSchichten } from "../modules/bestaetigung/index.js";
 import { rueckRepository } from "../modules/bestaetigung/repository.js";
 import { KraftstoffBereich, KraftstoffLeitstand, MitAutoRecap, useLeitstand, useLeitstandBadge, seedeDemoKraftstoff, wocheDynamisch, besondereFahrten, schichtTag, FUELREQ_KEY, kraftstoffProBaustelle, baustellenkaesten, pauschalKraftstoff, fuelPrognose } from "../modules/kraftstoff/index.js";
 import { SakraLnBereich, LnManagementView, seedeDemoLn, seedeDemoLnManagement, seedeDemoSakraKanal, istSakra, tankbelegDateien, lnManagementRepository, TANKBELEG_ZUORDNUNG_QK } from "../modules/ln/index.js";
@@ -4506,6 +4506,30 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
         <button className="iconbtn" title={tt("Hell / Dunkel")} onClick={()=>setUi({...ui,theme:ui.theme==="dunkel"?"hell":"dunkel"})}>{ui.theme==="dunkel"?"☀️":"🌙"}</button>
         {/* P2 : cloche unifiée du Mitarbeiter — le ziel ouvre l'onglet ET la partie concernée (Wortlaut 17.07) */}
         {me&&<NotificationBell who={{art:"ma",id:me.id}}
+          // Audit 23.07 : Bestätigen/Ablehnen dans la cloche écrit la VRAIE
+          // Bestätigung (même chemin que le tri-état du Plan) — fini la notif
+          // « répondue » pendant que l'Einsatzplanung voit encore offen.
+          onEntscheidung={async(n,kind)=>{
+            try{
+              const z=(n&&n.ziel)||{};
+              // Notif générique (pas de Schicht précise, ex. seeds/anciennes) →
+              // simple accusé de notification, comme avant.
+              if(z.block==null||z.tag==null)return true;
+              const idx=z.weekTag?data.weeks.findIndex(w=>w.tag===z.weekTag):(z.wi!=null?z.wi:-1);
+              const w=idx>=0?data.weeks[idx]:null;
+              const e=w?weekEinsaetze(w).find(x=>x.block===z.block&&x.tag===z.tag&&x.name===name):null;
+              if(!e){toast(tt("Diese Schicht steht nicht mehr im Plan."),"err");return false;}
+              const grund=kind==="ablehnen"?(window.prompt(tt("Grund der Ablehnung (optional)"))||null):null;
+              await bestaetigungRepository.antwort({tag:w.tag,name:e.name,monday:w.monday,
+                schichtKey:bstKey(e),status:kind==="ablehnen"?"abgelehnt":"bestaetigt",grund,
+                snap:bstSchnappschuss(e,w.monday),alleSchichten:bstAlleSchichten(w,e.name),
+                zuweisungId:e.zuweisungId||null,baustelle:e.baustelle,
+                ziel:{weekTag:w.tag,bi:e.block,tag:e.tag}});
+              queryClient.invalidateQueries({queryKey:["bestaetigung",w.tag]});
+              toast("✓ "+(kind==="ablehnen"?tt("Abgelehnt — die Einsatzplanung wurde informiert"):tt("Schicht bestätigt")));
+              return true;
+            }catch(err){toast(tt(err.message),"err");return false;}
+          }}
           onOpen={(n)=>{const z=n&&n.ziel;if(!z)return;if(z.tab)setTab(z.tab);
             if(z.bereich)setAntrOeffne({bereich:z.bereich,t:Date.now()});
             // Notif dynamique : ouvrir la bonne semaine + agrandir le Schicht concerné (avec qui je suis eingeplant)
