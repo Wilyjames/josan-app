@@ -8,7 +8,7 @@ export const C={
   prim:"#B0893C", primSoft:"#D4BC85", primPale:"#F4EBD6", primDeep:"#8F7434",
   sky:"#E4D3A6", skyPale:"#F7F1E3",
   paper:"#FAF8F4", card:"#FFFFFF", line:"#EAE5DB", lineSoft:"#F1ECE2",
-  slate:"#72767E", slate2:"#9AA0A8",
+  slate:"#72767E", slate2:"#9AA0A8", muted:"#72767E",
   green:"#3E7A4C", greenSoft:"#EAF2EB", red:"#A2332F", redSoft:"#F7E9E7",
   amber:"#B06A22", amberSoft:"#F8EFE3", blue:"#3C6598", lilac:"#5B3E7A", lilacSoft:"#F0EBF7"
 };
@@ -2646,7 +2646,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .ma-mat-history-value{text-align:right}.ma-mat-history-value strong{display:block;font-size:16px;font-variant-numeric:tabular-nums}
 .ma-mat-history-doc{max-width:260px;overflow-wrap:anywhere}
 .ma-mat-sheet{max-width:460px}.ma-mat-form-error{grid-column:1/-1;color:${C.red}!important;font-weight:700}
-[data-theme=dark] .ma-mat-card{background:#171D26;border-color:#4A3A1E}.ma-mat-card-top small,[data-theme=dark] .ma-mat-meta span{color:#9EAABA}
+[data-theme=dark] .ma-mat-card{background:#171D26;border-color:#4A3A1E}[data-theme=dark] .ma-mat-card-top small,[data-theme=dark] .ma-mat-meta span{color:#9EAABA}
 [data-theme=dark] .ma-mat-meta span{background:#222A35}.ma-mat-return{transition:transform .13s,background .13s}.ma-mat-return:hover{background:#17314A;transform:translateY(-1px)}
 [data-theme=dark] .ma-mat-history-row{background:#151B24;border-color:#293340}
 [data-theme=dark] .ma-mat-qr-preview{background:#111822;border-color:#8E7135;color:#E7EDF5}
@@ -2672,6 +2672,29 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .mat-pruef-foto{display:block;width:100%;height:190px;object-fit:cover;border-radius:12px;border:1px solid ${C.line};background:${C.lineSoft}}
 .mat-foto-btn{display:block;width:100%;padding:0;margin:0;border:none;background:none;cursor:zoom-in;text-align:inherit;font:inherit}
 .mat-foto-btn:focus-visible{outline:2px solid ${C.blue};outline-offset:2px;border-radius:12px}
+/* Classe manquante : compteur « draußen » en rouge (MaterialAktionSheet). */
+.neg{color:${C.red}}
+/* État « en attente » réutilisable (remplace les styles inline #FFF6E9). */
+.okrow.warte{background:${C.amberSoft};color:${C.amber};border-radius:9px;padding:8px 10px}
+[data-theme=dark] .okrow.warte{background:#2E2412;color:#E4C98D}
+/* ---------- Dark mode des blocs matériel (aucune règle n'existait) ---------- */
+[data-theme=dark] .mat-pruef-details,[data-theme=dark] .ma-mat-handover-info,[data-theme=dark] .antrag-upload-pruefung{background:#1B222D;border-color:#28323F;color:#C7D0DB}
+[data-theme=dark] .mat-qr-settings{background:#171D26;border-color:#4A3A1E}
+[data-theme=dark] .mat-qr-switch{background:#1B222D;border-color:#28323F;color:#C7D0DB}
+[data-theme=dark] .mat-qr-switch.on{background:#3A2F16;border-color:#8E7135;color:#E4C98D}
+[data-theme=dark] .mat-engpass{background:#241315;border-color:#5A2A2A}
+[data-theme=dark] .mat-engpass-card{background:rgba(255,255,255,.05)}
+[data-theme=dark] .mat-admin-danger{background:#241315;border-color:#5A2A2A}
+[data-theme=dark] .ma-mat-empty{background:#15241A;border-color:#2C4A34;color:#9FD3AC}
+[data-theme=dark] .ma-mat-empty small{color:#7FA989}
+[data-theme=dark] .mat-pruef-label{background:#3A2F16;color:#E4C98D}
+/* Tabbar MA 6 onglets sur très petits écrans */
+@media(max-width:390px){.tabbar button{font-size:9px;gap:2px;padding:8px 0 7px}.tabbar button svg{width:20px;height:20px}}
+/* Hero « Mein Material » : signature serif/or du reste de l'app */
+.ma-mat-hero h2{font-family:var(--serif,Georgia,serif);font-weight:600;letter-spacing:.01em}
+.ma-mat-eyebrow{display:block}
+.ma-mat-eyebrow:after{content:"";display:block;width:34px;height:2px;margin-top:6px;background:linear-gradient(90deg,#D4BC85,transparent)}
+.ma-mat-scan:active{transform:scale(.985)}
 .mat-pruef-label{padding:8px 10px;border-radius:10px;background:#FFF3D6;color:#7A4B00;font-size:11px;font-weight:850}
 .mat-pruef-details,.ma-mat-handover-info{display:grid;gap:5px;padding:10px 11px;border:1px solid ${C.line};border-radius:11px;background:${C.lineSoft};font-size:11.5px;overflow-wrap:anywhere}
 .ma-mat-handover-info>b{color:${C.ink}}.ma-mat-depot-photo{display:grid;gap:5px;color:${C.blue};font-size:11px;font-weight:800;text-decoration:none}.ma-mat-depot-photo .mat-pruef-foto{height:180px}
@@ -2689,7 +2712,11 @@ img,svg,canvas,video{max-width:100%;height:auto}
   .tabbar button.on{color:#775A20;background:linear-gradient(180deg,#FBF5E7,#F2E5C6);box-shadow:inset 0 0 0 1px rgba(194,154,75,.22);transform:none}
   .tabbar button.on svg{opacity:1}.tabbar button.on:after{display:none}
   .macontent{padding-bottom:112px}
-  [data-theme=dark] .tabbar{background:#FFF;border-top-color:rgba(19,26,38,.10)}
+  [data-theme=dark] .tabbar{background:#10151D;border-top-color:#232C39;box-shadow:0 -8px 28px rgba(0,0,0,.35)}
+  [data-theme=dark] .tabbar button:hover{color:#EAF0F6;background:rgba(255,255,255,.06)}
+  [data-theme=dark] .tabbar button.on{color:#E4C98D;background:linear-gradient(180deg,rgba(194,154,75,.16),rgba(194,154,75,.06))}
+  .tabbar button{position:relative}
+  .tab-badge{top:4px;right:6px}
 }
 
 /* Material: alertes et réglages raffinés. */

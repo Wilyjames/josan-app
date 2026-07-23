@@ -12,7 +12,8 @@ function dateiTyp(file) {
 
 /** Aperçu intégré pour éviter les onglets vides et les pop-ups bloqués. */
 export default function DateiVorschau({ file, name, onClose }) {
-  const [objektUrl, setObjektUrl] = useState("");
+  const [objekt, setObjekt] = useState({ fuer: null, url: "" });
+  const objektUrl = objekt.fuer === file ? objekt.url : ""; // URL du PDF COURANT uniquement
   const [miniBild, setMiniBild] = useState(false);
   const typ = dateiTyp(file);
   const titel = (file && file.name) || name || tt("Dokument");
@@ -26,8 +27,8 @@ export default function DateiVorschau({ file, name, onClose }) {
       fetch(file.data).then((r) => r.blob()).then((blob) => {
         if (!aktiv) return;
         url = URL.createObjectURL(blob);
-        setObjektUrl(url);
-      }).catch(() => setObjektUrl(""));
+        setObjekt({ fuer: file, url });
+      }).catch(() => { if (aktiv) setObjekt({ fuer: file, url: "" }); });
     }
     return () => {
       aktiv = false;
@@ -64,11 +65,12 @@ export default function DateiVorschau({ file, name, onClose }) {
               <small>{tt("Die Datei wurde geöffnet, enthält aber keine sichtbaren Bilddetails.")}</small>
             </div>
           )}
-          {istPdf && <iframe src={objektUrl || file.data} title={titel} />}
+          {istPdf && !objektUrl && <div className="datei-mini-hinweis"><span>⏳</span><b>{tt("PDF wird geladen …")}</b></div>}
+          {istPdf && objektUrl && <iframe src={objektUrl} title={titel} />}
           {!istBild && !istPdf && (
             <div className="empty">
               <div>{tt("Für diesen Dateityp ist keine Vorschau verfügbar.")}</div>
-              <button className="btn" onClick={() => downloadDataUrl(titel, file.data)}>
+              <button className="btn-dark" onClick={() => downloadDataUrl(titel, file.data)}>
                 ⬇ {tt("Datei herunterladen")}
               </button>
             </div>

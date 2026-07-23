@@ -184,6 +184,49 @@ export function materialRueckgabeFaelligNotif(maId, { artikel, menge, baustelle 
   };
 }
 
+/** PRODUCTEUR « Rückgabe fällig » (pure) : à partir des offeneRueckgaben
+ *  überfällig, fabrique DEUX payloads par (article × Baustelle) à ID
+ *  DÉTERMINISTE — sende remplace au lieu d'empiler (pas de spam) :
+ *    · ma:<dernierEmpfängerId>  → « bitte zurückbringen »
+ *    · dispo:material           → « zurückholen / Mitarbeiter anschreiben ».
+ *  `empfaengerIdVon(o)` résout l'id du dernier détenteur (null → pas de notif MA). */
+export function rueckgabeFaelligNotifikationen(offen = [], empfaengerIdVon = () => null) {
+  const out = [];
+  for (const o of offen) {
+    if (!o || !o.ueberfaellig) continue;
+    const faellig = Math.round(((o.menge || 0) - (o.inPruefung || 0)) * 100) / 100;
+    if (faellig <= 0) continue; // tout est déjà en Prüfung
+    const basis = `material-rg-faellig:${o.artikelId}:${String(o.baustelle || "").toLowerCase().replace(/\s+/g, "-")}`;
+    const maId = empfaengerIdVon(o);
+    if (maId) out.push({ id: basis + ":ma",
+      ...materialRueckgabeFaelligNotif(maId, { artikel: o.name, menge: faellig, baustelle: o.baustelle }) });
+    out.push({
+      id: basis + ":dispo",
+      an: "dispo:material",
+      typ: "material_rueckgabe_faellig",
+      prioritaet: "wichtig",
+      titel: "Material-Rückgabe fällig",
+      text: `${o.name || "Material"} · ${faellig} · ${o.baustelle || "—"} — Einsatz beendet, Material noch draußen. Zurückholen oder Träger anschreiben.`,
+      ziel: { view: "matverfolgung" },
+    });
+  }
+  return out;
+}
+
+/** Décision sur un Vorschlag du radar → l'Einsatzplanung est informée
+ *  (Wortlaut : les Vorschläge sont connectés à l'Einsatztabelle). */
+export function materialVorschlagEntschiedenNotif({ titel, status, wer, notiz } = {}) {
+  const ok = status === "akzeptiert";
+  return {
+    an: "dispo:einsatzleiter",
+    typ: "material_vorschlag_entschieden",
+    prioritaet: "info",
+    titel: ok ? "Material-Vorschlag übernommen" : "Material-Vorschlag abgelehnt",
+    text: `${titel || "Vorschlag"} — ${ok ? "übernommen" : "abgelehnt"}${wer ? " von " + wer : ""}${notiz ? " · " + notiz : ""}.`,
+    ziel: { view: "matverfolgung" },
+  };
+}
+
 /** Mitarbeiter hat eine Rückgabe mit Foto eingereicht: Material-Manager prüft,
  * erst seine Freigabe bucht den Bestand tatsächlich zurück. */
 export function materialRueckgabePruefungNotif({ artikel, menge, baustelle, maName } = {}) {

@@ -43,7 +43,7 @@ import { StellungnahmeBereich, StellungnahmeBanner, seedeDemoNotation } from "..
 import { DiagnoseView, installFehlerCapture, seedeDemoDiagnose, ladeDiagnose } from "../modules/diagnose/index.js";
 import { SonstigeAntraegeBereich, MaSonstigeAntraege, seedeDemoSonstigeAntraege } from "../modules/antraege/index.js";
 import { SchwarzesBrett, MaAnschlaege, seedeDemoAnschlaege, anschlaegeRepository } from "../modules/anschlaege/index.js";
-import { materialVerlauf, materialDokumentVerlauf, verlaufFiltern, stornoMaterial, periodenLabel as matPeriodenLabel, periodenKey as matPeriodenKey, useMaterial, seedeDemoMaterial, lagerInventar, inventarRadar, inventarKennzahlen, MAT_KATEGORIEN, matKategorieLabel, MaterialVerfolgung, MaterialMaBereich, materialEngpass, meinMaterial, materialPlanStatus, artikelStand, offeneRueckgaben } from "../modules/material/index.js";
+import { materialVerlauf, materialDokumentVerlauf, verlaufFiltern, stornoMaterial, periodenLabel as matPeriodenLabel, periodenKey as matPeriodenKey, useMaterial, seedeDemoMaterial, lagerInventar, inventarRadar, inventarKennzahlen, MAT_KATEGORIEN, matKategorieLabel, MaterialVerfolgung, MaterialMaBereich, MaterialWaechter, materialEngpass, meinMaterial, materialPlanStatus, artikelStand, offeneRueckgaben } from "../modules/material/index.js";
 import { parseWorkbook, exportWorkbook, parseRegister, exportBaukastenExcel } from "../lib/excel.js";
 import { AUSGABE_TYPEN, FIN_DEF, normFin, KM_EINHEIT, KM_KAT, isRegStorno, buildGeld, calcFuelWeek, kostenmodellRechnen } from "../lib/geld.js";
 import { baustellenLoeschplan, baustelleSidecarsLoeschen } from "../lib/baustelleCascade.js";
@@ -314,6 +314,7 @@ const I={
  camera:<Ic d={<><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></>}/>,
  fuel:<Ic d={<path d="M12 3.2C15.4 7.3 18 10.6 18 13.4a6 6 0 0 1-12 0C6 10.6 8.6 7.3 12 3.2z"/>}/>,
  box:<Ic d={<><path d="M21 8 12 3 3 8v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></>}/>,
+ qr:<Ic d={<><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM19 19h2v2h-2zM14 19h2M19 14h2"/></>}/>,
  euro:<Ic d={<><path d="M18 6.5A7.5 7.5 0 1 0 18 17.5"/><path d="M4 10.5h9M4 13.5h9"/></>}/>,
  calc:<Ic d={<><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></>}/>,
 };
@@ -892,7 +893,7 @@ const NAVG=[
  // Kostenmodell flexible, analyse de déficit (mesures + chiffres). Ces vues
  // n'apparaissent que pour statistiker (+ GF/Admin), filtrées par `allow`.
  ["STATISTIK",[["rentab","Rentabilität je Baustelle",I.chart],["statzuord","Kosten-Zuordnung",I.inbox],["statkosten","Kostenmodell",I.euro],["defizit","Defizit-Analyse",I.alert]]],
- ["PLANUNG",[["plan","Wochenplan",I.plan],["quartal","Wochen-Übersicht",I.grid],["bilanz","Wochenbilanz",I.rows],["postfach","Baustellen-Postfach",I.box],["fuel","Kraftstoff",I.fuel],["material","Material",I.box],["matverfolgung","Material-QR",I.box],["ln","Leistungsnachweise",I.check],["notation","Notation & Stellungnahme",I.alert]]],
+ ["PLANUNG",[["plan","Wochenplan",I.plan],["quartal","Wochen-Übersicht",I.grid],["bilanz","Wochenbilanz",I.rows],["postfach","Baustellen-Postfach",I.box],["fuel","Kraftstoff",I.fuel],["material","Material",I.box],["matverfolgung","Material-QR",I.qr],["ln","Leistungsnachweise",I.check],["notation","Notation & Stellungnahme",I.alert]]],
  ["KOMMUNIKATION",[["wa","WhatsApp",I.send],["unbest","Bestätigungen",I.clock],["msgs","Mitteilungen",I.mail],["antr","Anträge",I.inbox]]],
  // P6 (Wortlaut §25) : réception des fichiers classés — chaque profil Dispo voit
  // les fichiers de SON domaine (klassifikation). Présent pour tous (STATS_BASE).
@@ -989,6 +990,9 @@ function Dispo(props){
   const{data,wi,setWi,antraege,msgs,onHome,drole,ui,setUi,onViewAsMa}=props;
   const[pwModal,setPwModal]=useState(false);
   const[sucheOpen,setSucheOpen]=useState(false);
+  // Raccourci Ctrl+K / ⌘K → recherche globale (comme le bouton 🔎).
+  useEffect(()=>{const onKey=(e)=>{if((e.ctrlKey||e.metaKey)&&String(e.key).toLowerCase()==="k"){e.preventDefault();setSucheOpen(true);}};
+    window.addEventListener("keydown",onKey);return()=>window.removeEventListener("keydown",onKey);},[]);
   // Auto-inscription dans l'annuaire Dispo (partagé) : chaque accès apparaît pour la
   // messagerie & le Showroom, même sans être Master. N'écrit que si absent / rôle changé.
   useEffect(()=>{const em=emLow(props.account?.email);
@@ -1079,6 +1083,10 @@ function Dispo(props){
         <div className="mainbar-t">{tt(label)}</div>
         {["plan","bilanz","wa","unbest","fuel","material","ln"].includes(view)&&week&&<WeekPicker data={data} wi={wi} setWi={setWi}/>}
         <div className="mainbar-tools no-print">
+          {/* Sentinelle matériel : émet « Rückgabe fällig » (dernier détenteur +
+              Materialwirtschaft) dès qu'un Einsatz fini a du matériel dehors —
+              ids déterministes, remplace au lieu d'empiler. Rend null. */}
+          <MaterialWaechter weeks={data.weeks} mitarbeiter={data.stammdaten.mitarbeiter}/>
           {/* P2 : cloche unifiée (PLAN-V2 §5) — le ziel navigue vers la vue legacy concernée.
               A5 : sicheresZiel garantit une cible ouvrable par le rôle courant (jamais de clic mort). */}
           <NotificationBell who={{art:"dispo",drole}}
@@ -1459,6 +1467,10 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     ...(planMat.inventar||[]).map(a=>clean(a.name)),
     ...(data.weeks||[]).flatMap(w=>(w.blocks||[]).flatMap(b=>(b.mat||[]).map(m=>clean(m.name)))),
   ].filter(Boolean))].sort((a,b)=>a.localeCompare(b)),[planMat.inventar,data.weeks]);
+  // Synchro Wochenplanung ↔ Material-QR : ce qui est ACTUELLEMENT dehors (scans)
+  // s'affiche sur la box du chantier — même source que Material-Verfolgung.
+  const qrDraussenAlle=useMemo(()=>offeneRueckgaben(planMat.inventar,planMat.bewegungen,data.weeks,new Date(),planMat.rueckgaben),
+    [planMat.inventar,planMat.bewegungen,data.weeks,planMat.rueckgaben]);
   // P2 : tri-état lecture seule pour le Wochenboard (règle verte —
   // vert = bestätigt à la version courante ; les heures « bestätigt »
   // ne comptent QUE le vert ; les totaux computeWeek/Lohn restent inchangés).
@@ -1691,6 +1703,18 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
           value={b.rechnr||""} onChange={e=>mut(w=>{w.blocks[bi].rechnr=e.target.value;})}/></div>
       {/* P5 (§2.6) : rappel bandeau si une Stellungnahme est ouverte pour ce chantier. */}
       <StellungnahmeBanner baustelle={title} mitarbeiter={data.stammdaten.mitarbeiter}/>
+      {/* Material-QR ↔ Wochenplanung : matériel actuellement SORTI sur cette
+          Baustelle (source unique = bewegungen du scanner). Rouge si überfällig. */}
+      {(()=>{const qd=qrDraussenAlle.filter(o=>clean(o.baustelle).toLowerCase()===clean(title).toLowerCase());
+        if(!qd.length)return null;
+        const ueber=qd.some(o=>o.ueberfaellig);
+        return(<div className="k2-strip" style={{alignItems:"flex-start"}}><span className="k2-ic">📦</span>
+          <div style={{display:"flex",flexWrap:"wrap",gap:5,alignItems:"center",padding:"4px 0"}}>
+            <b className="fns" style={{color:ueber?C.red:C.slate}}>{tt("Material draußen (QR)")}:</b>
+            {qd.map(o=>(<span key={o.artikelId} className={"wchip "+(o.ueberfaellig?"red":(o.inPruefung>0?"amber":"slate"))}
+              title={(o.seit?tt("seit")+" "+dateLabel(new Date(o.seit)):"")+(o.inPruefung>0?" · "+o.inPruefung+" "+tt("in Prüfung"):"")}>
+              {o.name}: {o.menge}{o.ueberfaellig?" ⏰":""}{o.inPruefung>0?" ⏳":""}</span>))}
+          </div></div>);})()}
       <div className="k2-days">{DAYS_S.map((ds,d)=>{const D=b.days[d];const on=!!(D.uhrzeit||D.kunde||D.anr);
         return<button key={d} className={"daychip"+(on?" on":"")} onClick={()=>toggleDay(bi,d)}>{ds}</button>;})}</div>
       {!act.length&&<div className="k2-empty"><span className="k2-empty-ic">🗓</span><span>{tt("Oben die Tage wählen — dann Mitarbeiter, Material und Status planen.")}</span></div>}

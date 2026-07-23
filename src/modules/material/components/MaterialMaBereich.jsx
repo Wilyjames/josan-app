@@ -24,10 +24,10 @@ const zeit = (iso) => { if (!iso) return "—"; const d = new Date(iso); return 
 function UebergabeFoto({ fileId, name, onLoaded, onOpen }) {
   // undefined = en chargement · null = introuvable → on DÉBLOQUE la confirmation
   // (sinon « Empfang bestätigen » resterait grisé pour toujours).
-  const [datei, setDatei] = useState(undefined);
+  const [datei, setDatei] = useState(() => (fileId ? undefined : null));
   const [fehler, setFehler] = useState(false);
   useEffect(() => { let aktiv = true;
-    if (!fileId) { setDatei(null); return; }
+    if (!fileId) return undefined;
     getFile(fileId).then((f) => { if (aktiv) setDatei(f && f.data ? f : null); })
       .catch(() => { if (aktiv) setDatei(null); });
     return () => { aktiv = false; };
@@ -165,7 +165,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
                         <div><b>{m.name}</b><small>{matKategorieLabel(m.kategorie)}</small></div>
                         <strong className="ma-mat-qty">{m.menge}</strong></div>
                       <div className="ma-mat-meta"><span>🚧 {m.baustelle}</span><span>🕒 {tt("seit")} {zeit(m.seit)}</span></div>
-                      {pending > 0 && <div className="okrow" style={{ background: "#FFF6E9", color: "#8A4B00" }}>⏳ <span>{pending} {tt("zur Prüfung eingereicht — Bestand noch unverändert")}</span></div>}
+                      {pending > 0 && <div className="okrow warte">⏳ <span>{pending} {tt("zur Prüfung eingereicht — Bestand noch unverändert")}</span></div>}
                       {a && <button className="ma-mat-qr-preview no-print" onClick={() => setAktiv(a)}
                         aria-label={`${tt("QR-Code")} ${m.name}`}>
                         <QrCode value={matDeepLink(a.id)} size={92} label={matArtikelCode(a)} badge={matKategorieIcon(a.kategorie)} />
@@ -264,7 +264,7 @@ function MaMaterialSheet({ artikel, bewegungen, rueckgaben = [], maName, maId, b
   return (
     <div className="modal-bg" onClick={onClose}>
       <div className="modal ma-mat-sheet" onClick={(e) => e.stopPropagation()}>
-          <div className="modal-h"><b>📦 {artikel.name}{einheitNr?` · ${tt("Einheit")} ${einheitNr}`:""}</b><button className="linkbtn" onClick={onClose}>✕</button></div>
+          <div className="modal-h"><b>📦 {artikel.name}{einheitNr?` · ${tt("Einheit")} ${einheitNr}`:""}</b><button className="m-x" aria-label="Schließen" onClick={onClose}>{tt("×")}</button></div>
         <div className="modal-b">
           <div style={{ display: "flex", gap: 14, alignItems: "center", flexWrap: "wrap" }}>
             <QrCode value={matDeepLink(artikel.id,undefined,einheitNr)} size={110} label={matArtikelCode(artikel)+(einheitNr?`-${String(einheitNr).padStart(3,"0")}`:"")} badge={matKategorieIcon(artikel.kategorie)} />

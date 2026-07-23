@@ -270,7 +270,7 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
           <span className="fns grow">{tt("PDF oder Foto des Leistungsnachweises hochladen — LN wird für den Zeitraum als „liegt vor“ markiert.")}</span>
           <input ref={lnFile} type="file" accept="image/*,application/pdf" style={{ display: "none" }}
             onChange={(e) => { const f = e.target.files && e.target.files[0]; e.target.value = ""; addLn(f); }} />
-          <button className="btn ok" disabled={busy} onClick={() => lnFile.current && lnFile.current.click()}>
+          <button className="btn-dark sm" disabled={busy} onClick={() => lnFile.current && lnFile.current.click()}>
             {busy ? tt("lädt…") : "📎 " + tt("LN hochladen")}
           </button>
         </div>
@@ -288,7 +288,7 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
                   </option>
                 ))}
               </select>
-              <button className="btn ok" disabled={busy || !nr} onClick={addRechnung}>{busy ? tt("…") : "🧾 " + tt("Rechnung zuordnen")}</button>
+              <button className="btn-dark sm" disabled={busy || !nr} onClick={addRechnung}>{busy ? tt("…") : "🧾 " + tt("Rechnung zuordnen")}</button>
             </>
           ) : <span className="fns">{tt("Kein Rechnungsausgang geladen — Registre importieren (Finanzen).")}</span>}
         </div>
@@ -306,7 +306,7 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
           </label>
           <input ref={tbFile} type="file" accept="image/*,application/pdf" style={{ display: "none" }}
             onChange={(e) => { const f = e.target.files && e.target.files[0]; e.target.value = ""; addTankbeleg(f); }} />
-          <button className="btn ok" disabled={busy} onClick={() => tbFile.current && tbFile.current.click()}>
+          <button className="btn-dark sm" disabled={busy} onClick={() => tbFile.current && tbFile.current.click()}>
             {busy ? tt("lädt…") : "📎 " + tt("Tankbeleg hochladen")}
           </button>
         </div>

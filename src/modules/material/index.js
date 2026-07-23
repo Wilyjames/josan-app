@@ -26,3 +26,4 @@ export { useMaterial } from "./hooks.js";
 export { default as MaterialVerfolgung } from "./components/MaterialVerfolgung.jsx";
 export { default as MaterialVorschlaege } from "./components/MaterialVorschlaege.jsx";
 export { default as MaterialMaBereich } from "./components/MaterialMaBereich.jsx";
+export { default as MaterialWaechter } from "./components/MaterialWaechter.jsx";

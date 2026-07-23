@@ -63,7 +63,7 @@ export default function MaterialScan({ inventar = [], onErkannt, onClose, toast 
     <div className="modal-bg" onClick={() => { stopKamera(); onClose(); }}>
       <div className="modal" style={{ maxWidth: 420 }} onClick={(e) => e.stopPropagation()}>
         <div className="modal-h"><b>📷 {tt("Material scannen")}</b>
-          <button className="linkbtn" onClick={() => { stopKamera(); onClose(); }}>✕</button></div>
+          <button className="m-x" aria-label="Schließen" onClick={() => { stopKamera(); onClose(); }}>{tt("×")}</button></div>
         <div className="modal-b">
           <div className="hint">
             {tt("Am einfachsten: mit der normalen Kamera-App (iPhone & Android) den QR scannen — sie öffnet die App direkt beim Artikel.")}

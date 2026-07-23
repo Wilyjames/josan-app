@@ -16,6 +16,7 @@ const norm = (s) => String(s || "").toLowerCase();
 export default function GlobalSearch({ data, antraege = [], rechnreg = null, allow = [], onNavigate, onClose }) {
   const material = useMaterial();
   const [q, setQ] = useState("");
+  const [sel, setSel] = useState({ q: "", i: 0 }); // navigation clavier ↑/↓ + Enter (dérivée par requête)
   const inputRef = useRef();
   useEffect(() => { inputRef.current && inputRef.current.focus(); }, []);
   useEffect(() => {
@@ -82,10 +83,21 @@ export default function GlobalSearch({ data, antraege = [], rechnreg = null, all
       const hay = norm([r.nr, r.kunde, r.anr, r.baustelle].filter(Boolean).join(" "));
       if (hay.includes(query))
         add(tt("Rechnung"), "🧾", `Nr. ${r.nr}`, [r.kunde, r.baustelle, r.anr].filter(Boolean).join(" · "),
-          allow.includes("ln") ? "ln" : (allow.includes("finanzen") ? "finanzen" : null));
+          // Le registre des Rechnungen vit dans « Kosten & Erlöse » — priorité finanzen.
+          allow.includes("finanzen") ? "finanzen" : (allow.includes("ln") ? "ln" : null));
     }
     return out.slice(0, 50);
   }, [query, sd, weeks, antraege, rechnreg, allow, material.inventar, material.bewegungen]);
+
+  // Sélection clavier DÉRIVÉE : nouvelle requête → index 0 (aucun effet).
+  const aktiv = sel.q === query ? Math.min(sel.i, Math.max(0, results.length - 1)) : 0;
+  const setAktiv = (fn) => setSel({ q: query, i: typeof fn === "function" ? fn(aktiv) : fn });
+  const waehle = (r) => { if (!r || !r.view) return; onNavigate && onNavigate(r.view, r.ziel); onClose && onClose(); };
+  const tastatur = (e) => {
+    if (e.key === "ArrowDown") { e.preventDefault(); setAktiv((i) => Math.min(i + 1, results.length - 1)); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); setAktiv((i) => Math.max(i - 1, 0)); }
+    else if (e.key === "Enter") { e.preventDefault(); waehle(results[aktiv]); }
+  };
 
   return (
     <div className="modal-bg" onClick={(e) => e.target === e.currentTarget && onClose && onClose()}>
@@ -93,21 +105,25 @@ export default function GlobalSearch({ data, antraege = [], rechnreg = null, all
         <div className="modal-h"><span className="antrag-ic" style={{ background: C.prim }}>🔎</span>
           <b>{tt("Suche in der ganzen App")}</b>
           <button className="m-x" onClick={onClose}>{tt("×")}</button></div>
-        <input ref={inputRef} className="inp" value={q} onChange={(e) => setQ(e.target.value)}
+        <input ref={inputRef} className="inp" value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={tastatur}
+          role="combobox" aria-expanded={results.length > 0} aria-activedescendant={results.length ? "gs-opt-" + aktiv : undefined}
           placeholder={tt("Mitarbeiter, Baustelle, Material/QR, Kunde, A-Nr., Rechnung, Antrag …")} />
         {query.length >= 2 && !results.length &&
           <div className="hint" style={{ marginTop: 10 }}>{tt("Nichts gefunden.")}</div>}
         {query.length < 2 &&
-          <div className="hint" style={{ marginTop: 10 }}>{tt("Mindestens 2 Zeichen eingeben.")}</div>}
-        <div style={{ marginTop: 8, display: "flex", flexDirection: "column", gap: 6 }}>
+          <div className="hint" style={{ marginTop: 10 }}>{tt("Mindestens 2 Zeichen eingeben — ↑/↓ wählen, Enter öffnen.")}</div>}
+        <div role="listbox" style={{ margin: "8px 22px 20px", display: "flex", flexDirection: "column", gap: 6 }}>
           {results.map((r, i) => (
-            <button key={i} className="team-pill" disabled={!r.view}
-              style={{ textAlign: "left", alignItems: "center", cursor: r.view ? "pointer" : "default", opacity: r.view ? 1 : 0.6 }}
-              onClick={() => { if (!r.view) return; onNavigate && onNavigate(r.view, r.ziel); onClose && onClose(); }}>
+            <button key={i} id={"gs-opt-" + i} role="option" aria-selected={i === aktiv}
+              className="team-pill" disabled={!r.view}
+              style={{ textAlign: "left", alignItems: "center", cursor: r.view ? "pointer" : "default", opacity: r.view ? 1 : 0.6,
+                outline: i === aktiv ? `2px solid ${C.prim}` : "none", outlineOffset: 1 }}
+              onMouseEnter={() => setAktiv(i)}
+              onClick={() => waehle(r)}>
               <span style={{ fontSize: 18, marginRight: 8 }}>{r.ic}</span>
               <span style={{ flex: 1, minWidth: 0 }}>
                 <b style={{ display: "block", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{r.titel}</b>
-                <em className="fns" style={{ fontStyle: "normal", color: C.slate }}>{r.art}{r.sub ? " · " + r.sub : ""}</em>
+                <em className="fns" style={{ fontStyle: "normal", color: C.slate, display: "block", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{r.art}{r.sub ? " · " + r.sub : ""}</em>
               </span>
               {r.view && <span style={{ color: C.slate }}>→</span>}
             </button>

@@ -119,7 +119,7 @@ export default function AuthGate() {
   const forgot = async () => {
     if (!email.trim()) { setErr("Bitte zuerst deine E-Mail eingeben."); return; }
     setErr(""); setBusy(true);
-    const { error } = await supabase.auth.resetPasswordForEmail(email.trim());
+    const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo: window.location.origin });
     setBusy(false);
     if (error) setErr(error.message);
     else setInfo("Falls ein Konto existiert, wurde eine E-Mail zum Zurücksetzen gesendet.");
@@ -150,7 +150,7 @@ export default function AuthGate() {
   if (recovery && session) return (
     <div className="jg-root" style={{ position: "relative", overflow: "hidden", background: "#0A1523", fontFamily: "Inter, system-ui, sans-serif" }}>
       <style>{CSS}</style>
-      <video className="jg-video" autoPlay muted loop playsInline poster="/rail-bg.jpg" aria-hidden="true"><source src="/rail-bg.mp4" type="video/mp4" /></video>
+      <video className="jg-video" autoPlay muted loop playsInline preload="metadata" poster="/rail-bg.jpg" aria-hidden="true"><source src="/rail-bg.mp4" type="video/mp4" /></video>
       <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(8,16,28,.8) 0%, rgba(8,16,28,.72) 50%, rgba(8,16,28,.9) 100%)" }} />
       <div className="jg-wrap" style={{ position: "relative", zIndex: 2, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "clamp(20px,4vh,40px) 20px", textAlign: "center" }}>
         <form onSubmit={setNewPassword} className="jg-in3" style={formStyle}>
@@ -188,7 +188,7 @@ export default function AuthGate() {
       <style>{CSS}</style>
 
       {/* Vidéo de fond (train sur voie ferrée) — muette, en boucle, autoplay ; poster affiché le temps du chargement */}
-      <video className="jg-video" autoPlay muted loop playsInline poster="/rail-bg.jpg" aria-hidden="true">
+      <video className="jg-video" autoPlay muted loop playsInline preload="metadata" poster="/rail-bg.jpg" aria-hidden="true">
         <source src="/rail-bg.mp4" type="video/mp4" />
       </video>
 

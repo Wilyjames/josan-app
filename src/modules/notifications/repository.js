@@ -211,12 +211,24 @@ export const KV_STATUS_KEY = "state:notifstatus";
 // — jamais dans state:hinweise, qui reste la clé v1 intouchée.
 export const KV_NOTIF_V2_KEY = "state:notifv2";
 
+// Statut lu/accusé PAR DESTINATAIRE (mode Team : window.storage est partagé —
+// sans namespace, le « lu » d'un profil effacerait le badge de tous les autres).
+// state:notifstatus = { "ma:<id>"|"dispo:<drole>": { notifId: {g,b} }, …ancien format global toléré }.
+const nsVon = (who) => (who ? (who.art === "ma" ? "ma:" + (who.id || "?") : "dispo:" + (who.drole || "master")) : "global");
+const istNsKey = (k) => /^(ma:|dispo:|global$)/.test(String(k));
+const statusFuer = (raw, ns) => {
+  const legacy = {}; // ancien format (id → {g,b}) : sert de base migrée pour tous
+  for (const [k, v] of Object.entries(raw || {})) if (!istNsKey(k)) legacy[k] = v;
+  return { ...legacy, ...((raw || {})[ns] || {}) };
+};
+
 const kv = {
   async list(who) {
-    const [v2, status] = await Promise.all([
+    const [v2, statusRaw] = await Promise.all([
       sGet(KV_NOTIF_V2_KEY, []),
       sGet(KV_STATUS_KEY, {}),
     ]);
+    const status = statusFuer(statusRaw, nsVon(who));
     // Routage strict (Wortlaut 17.07) + A5 : chaque notification v2 porte son
     // destinataire ('ma:<id>' ou 'dispo:<drole>') ; wirdGeliefert écarte en plus
     // le tronc commun dont la cible n'est pas ouvrable par ce profil (pas de clic mort).
@@ -228,33 +240,45 @@ const kv = {
     const hinweise = await sGet("state:hinweise", {});
     return [...eigene, ...wendeStatusAn(hinweiseZuNotifications(hinweise, null), status)];
   },
-  async _setStatus(id, patch) {
-    const status = await sGet(KV_STATUS_KEY, {});
-    await sSet(KV_STATUS_KEY, { ...status, [id]: { ...(status[id] || {}), ...patch } });
+  async _setStatus(who, id, patch) {
+    const raw = await sGet(KV_STATUS_KEY, {});
+    const ns = nsVon(who);
+    const eigen = { ...((raw || {})[ns] || {}) };
+    eigen[id] = { ...(eigen[id] || {}), ...patch };
+    await sSet(KV_STATUS_KEY, { ...raw, [ns]: eigen });
   },
-  async markGelesen(who, id) { await this._setStatus(id, { g: new Date().toISOString() }); },
+  async markGelesen(who, id) { await this._setStatus(who, id, { g: new Date().toISOString() }); },
   async markAlleGelesen(who) {
-    const [liste, status] = await Promise.all([this.list(who), sGet(KV_STATUS_KEY, {})]);
+    const [liste, raw] = await Promise.all([this.list(who), sGet(KV_STATUS_KEY, {})]);
     const jetzt = new Date().toISOString();
-    const neu = { ...status };
-    for (const n of liste) if (!n.gelesen_am) neu[n.id] = { ...(neu[n.id] || {}), g: jetzt };
-    await sSet(KV_STATUS_KEY, neu);
+    const ns = nsVon(who);
+    const eigen = { ...((raw || {})[ns] || {}) };
+    for (const n of liste) if (!n.gelesen_am) eigen[n.id] = { ...(eigen[n.id] || {}), g: jetzt };
+    await sSet(KV_STATUS_KEY, { ...raw, [ns]: eigen });
   },
   async bestaetigen(who, id) {
     const jetzt = new Date().toISOString();
-    await this._setStatus(id, { b: jetzt, g: jetzt });
+    await this._setStatus(who, id, { b: jetzt, g: jetzt });
   },
   // REFINEMENT #11 — refus : marqué erledigt via le sidecar de statut (lu + accusé).
   async ablehnen(who, id) {
     const jetzt = new Date().toISOString();
-    await this._setStatus(id, { b: jetzt, g: jetzt });
+    await this._setStatus(who, id, { b: jetzt, g: jetzt });
   },
-  // REFINEMENT #11 — snooze best-effort : repousse la Frist d'une notif du sidecar v2
-  // (les Hinweise v1 dérivés, tous 'info', ne sont jamais « à traiter »).
+  // REFINEMENT #11 — snooze : repousse la Frist ET remet la notif en NON-LUE
+  // (sinon elle resterait dans « Infos » et ne réémergerait jamais).
   async erinnern(who, id, stunden = 3) {
     const alt = await sGet(KV_NOTIF_V2_KEY, []);
     const bis = new Date(Date.now() + stunden * 3600000).toISOString();
     await sSet(KV_NOTIF_V2_KEY, (alt || []).map((n) => (n.id === id ? { ...n, deadline: bis } : n)));
+    const raw = await sGet(KV_STATUS_KEY, {});
+    const ns = nsVon(who);
+    const eigen = { ...((raw || {})[ns] || {}) };
+    eigen[id] = { ...(eigen[id] || {}), g: null }; // b (accusé kritisch) reste
+    const neu = { ...raw, [ns]: eigen };
+    // Ancien format global : retirer aussi le flag hérité, sinon il re-marquerait lu.
+    if (neu[id] && !istNsKey(id)) { const kopie = { ...neu[id] }; delete kopie.g; neu[id] = kopie; }
+    await sSet(KV_STATUS_KEY, neu);
   },
   // KV v1 : pas de table push_subscriptions — le serveur ne pousse pas encore.
   // No-op propre : la subscription navigateur existe, elle sera enregistrée

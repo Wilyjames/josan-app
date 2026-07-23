@@ -41,10 +41,10 @@ function PruefFoto({ fileId, name, onLoaded, onOpen }) {
   // bloqué par les navigateurs modernes (onglet vide) → jamais de target=_blank ici.
   // undefined = en chargement · null = introuvable/illisible → on DÉBLOQUE quand
   // même la décision (sinon la Rückgabe resterait coincée en Prüfung pour toujours).
-  const [datei, setDatei] = useState(undefined);
+  const [datei, setDatei] = useState(() => (fileId ? undefined : null));
   const [fehler, setFehler] = useState(false);
   useEffect(() => { let aktiv = true;
-    if (!fileId) { setDatei(null); return; }
+    if (!fileId) return undefined;
     getFile(fileId).then((f) => { if (aktiv) setDatei(f && f.data ? f : null); })
       .catch(() => { if (aktiv) setDatei(null); });
     return () => { aktiv = false; }; }, [fileId]);
@@ -183,7 +183,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
           <Kpi l="Überfällig" v={kz.ueberfaellig} c={kz.ueberfaellig ? C.red : C.green} />
         </div>
         {vorschlaege.length > 0 &&
-          <div className="okrow" style={{ background: "#FFF6E9", color: "#8A4B00", cursor: "pointer" }} onClick={() => setTab("vorschlaege")}>
+          <div className="okrow warte" style={{ cursor: "pointer" }} onClick={() => setTab("vorschlaege")}>
             🤖 <span>{vorschlaege.length} {tt("offene Vorschläge des Radars — ansehen")}</span></div>}
 
         <section className="sec">
@@ -279,7 +279,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                       </div>
                       <div className="kf-item-z" style={{ flexWrap: "wrap", gap: 4 }}>
                         {g.posten.filter((p) => p.offen > 0).map((p) => (
-                          <span key={p.name} className="kf-chip grau" style={{ fontSize: 11 }}>{p.name}: {p.offen}</span>
+                          <span key={p.artikelId || p.name} className="kf-chip grau" style={{ fontSize: 11 }}>{p.name}: {p.offen}</span>
                         ))}
                         {!g.posten.some((p) => p.offen > 0) && <span className="fns">✓ {tt("alles zurück")}</span>}
                       </div>

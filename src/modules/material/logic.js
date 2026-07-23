@@ -752,7 +752,7 @@ export function materialWochenBericht(inventar, bewegungen, { vonIso = null, bis
     if (b.typ === "rueckgabe") g.zurueck += m; else g.ausgegeben += m;
     const a = invById.get(b.artikelId);
     const pk = b.artikelId;
-    const p = g.posten[pk] || (g.posten[pk] = { name: a ? a.name : b.artikelId, ausgegeben: 0, zurueck: 0 });
+    const p = g.posten[pk] || (g.posten[pk] = { artikelId: b.artikelId, name: a ? a.name : b.artikelId, ausgegeben: 0, zurueck: 0 });
     if (b.typ === "rueckgabe") p.zurueck += m; else p.ausgegeben += m;
   }
   return Object.values(jeBaustelle).map((g) => ({

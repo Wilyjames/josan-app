@@ -69,7 +69,7 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
       <div className="modal" style={{ maxWidth: 460 }} onClick={(e) => e.stopPropagation()}>
         <div className="modal-h">
           <b>📦 {artikel.name}{einheitNr ? ` · ${tt("Einheit")} ${einheitNr}` : ""}</b>
-          <button className="linkbtn" onClick={onClose}>✕</button>
+          <button className="m-x" aria-label="Schließen" onClick={onClose}>{tt("×")}</button>
         </div>
         <div className="modal-b">
           <div style={{ display: "flex", gap: 14, alignItems: "center", flexWrap: "wrap" }}>
@@ -105,7 +105,7 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
             <div className="kf-lt-akt" style={{ marginTop: 8 }}>
               <button className="btn-prim" onClick={() => { setModus("ausgabe"); setBaustelle(vorgabe?.baustelle || baustellen[0] || ""); setMenge(einheitNr ? "1" : (vorgabe?.menge ? String(vorgabe.menge) : "")); }}>➡ {tt("Materialausgabe starten")}</button>
               <button className="btn-ghost" disabled={!draussenListe.length}
-                onClick={() => { setModus("rueckgabe"); setBaustelle(draussenListe[0] ? draussenListe[0][0] : ""); }}>↩ {tt("Zurücknehmen (zurück ins Lager)")}</button>
+                onClick={() => { setModus("rueckgabe"); setBaustelle(draussenListe[0] ? draussenListe[0][0] : ""); setMenge(einheitNr ? "1" : ""); }}>↩ {tt("Zurücknehmen (zurück ins Lager)")}</button>
             </div>
           </>)}
 
@@ -157,7 +157,7 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
                   {draussenListe.map(([b, m]) => <option key={b} value={b}>{b} ({m})</option>)}
                 </select></label>
               <label className="lbl">{tt("Menge")} *
-                <input className="inp" type="number" step="0.01" min="0" inputMode="decimal" value={menge}
+                <input className="inp" type="number" step="0.01" min="0" inputMode="decimal" value={menge} readOnly={!!einheitNr}
                   placeholder={"max " + (stand.jeBaustelle[baustelle] || 0)} onChange={(e) => setMenge(e.target.value)} /></label>
               <label className="lbl">{tt("Zustand bei Rückgabe")} *
                 <select className="inp" value={zustand} onChange={(e)=>setZustand(e.target.value)}>

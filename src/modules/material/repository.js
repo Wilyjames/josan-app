@@ -27,6 +27,7 @@ import {
   materialAusgegebenNotif, materialBestandNiedrigNotif,
   materialRueckgabePruefungNotif, materialRueckgabeEntschiedenNotif,
   materialUebergabeBestaetigtNotif, materialMitgenommenNotif,
+  materialVorschlagEntschiedenNotif,
 } from "../notifications/ereignisse.js";
 
 export const MATERIAL_KEY = "state:material";
@@ -218,13 +219,13 @@ const kv = {
    *  · abgelehnt → mémorisé (le Vorschlag ne réapparaît plus, avec motif),
    *  · akzeptiert → EXÉCUTE l'action (ausgabe/rueckgabe/nachbestellen) puis mémorise.
    *  `vorschlag` doit porter { key, aktion:{typ,artikelId,baustelle?,menge?} }. */
-  async vorschlagEntscheiden({ vorschlag, status, wer, notiz, empfaenger, bereitsGebucht = false }) {
+  async vorschlagEntscheiden({ vorschlag, status, wer, notiz, empfaenger, empfaengerId, bereitsGebucht = false }) {
     if (!vorschlag || !vorschlag.key) throw new Error("Vorschlag fehlt");
     if (status !== "akzeptiert" && status !== "abgelehnt") throw new Error("Ungültige Entscheidung");
     const a = vorschlag.aktion || {};
     if (status === "akzeptiert" && !bereitsGebucht) {
       if (a.typ === "rueckgabe" || a.typ === "ausgabe") {
-        await this.bewegungBuchen({ artikelId: a.artikelId, typ: a.typ, baustelle: a.baustelle, menge: a.menge, wer, empfaenger });
+        await this.bewegungBuchen({ artikelId: a.artikelId, typ: a.typ, baustelle: a.baustelle, menge: a.menge, wer, empfaenger, empfaengerId });
       }
       // nachbestellen : pas de mouvement de stock — la décision suffit (tracée).
     }
@@ -236,6 +237,8 @@ const kv = {
         [vorschlag.key]: { status, wer: clean(wer) || null, notiz: clean(notiz) || null, ts: new Date().toISOString() },
       },
     });
+    // L'Einsatzplanung est informée de la décision (accepté OU refusé+motif).
+    materialMelden(materialVorschlagEntschiedenNotif({ titel: vorschlag.titel || vorschlag.key, status, wer, notiz }));
     return { key: vorschlag.key, status };
   },
 

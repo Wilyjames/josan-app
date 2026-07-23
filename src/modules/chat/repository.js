@@ -31,7 +31,12 @@ export function chatBackend() {
 }
 
 function invalidate(konvId) {
-  try { queryClient.invalidateQueries({ queryKey: chatQK(konvId) }); } catch { /* hors React */ }
+  try {
+    queryClient.invalidateQueries({ queryKey: chatQK(konvId) });
+    // Les badges non-lus (useSchichtUnread, queryKey ["chat-unread", …]) doivent
+    // suivre CHAQUE senden/alsGelesen — sinon ils restent figés après lecture.
+    queryClient.invalidateQueries({ queryKey: ["chat-unread"] });
+  } catch { /* hors React */ }
 }
 
 // ============================================================
@@ -168,7 +173,7 @@ export const chatRepository = {
 //  (messages de l'équipe) + 1 conversation PRIVÉE avec un collègue de son
 //  Schicht. Idempotent (flag `demo` sur le 1er message d'un fil).
 // ============================================================
-export function seedeDemoChat(data, michName = "Daniel Hebinger") {
+export async function seedeDemoChat(data, michName = "Daniel Hebinger") {
   const heute = new Date(); heute.setHours(0, 0, 0, 0);
   // Un fil par Baustelle (Wortlaut 19.07) — le seed suit la même unité de chat.
   const schichten = maBaustellen(data, michName, heute);
@@ -179,9 +184,11 @@ export function seedeDemoChat(data, michName = "Daniel Hebinger") {
   const t = (min) => new Date(Date.now() - min * 60000).toISOString();
   const michId = (maByNameSafe(data, michName) || {}).id || "daniel-hebinger";
 
-  ziele.forEach((s, idx) => {
+  for (const [idx, s] of ziele.entries()) {
     const key = CHAT_KONV_KEY(s.id);
-    const store = sGet(key, { messages: [] });
+    // sGet est ASYNCHRONE — sans await, le test d'idempotence lisait une
+    // Promise et chaque relance de la démo écrasait les messages utilisateur.
+    const store = await sGet(key, { messages: [] });
     const apply = (cur) => {
       if (cur && Array.isArray(cur.messages) && cur.messages.some((m) => m.demo)) return cur; // déjà semé
       const kollege = s.teamOhneMich[0];
@@ -202,9 +209,9 @@ export function seedeDemoChat(data, michName = "Daniel Hebinger") {
       return { ...(cur || {}), messages: [...((cur && cur.messages) || []), ...messages] };
     };
     const neu = apply(store);
-    if (neu !== store) sSet(key, neu);
+    if (neu !== store) await sSet(key, neu);
     invalidate(s.id);
-  });
+  }
 
   // 1 conversation PRIVÉE : Daniel ↔ 1er collègue de son 1er Schicht en équipe.
   if (ziele.length) {
@@ -213,7 +220,7 @@ export function seedeDemoChat(data, michName = "Daniel Hebinger") {
     const kId = (maByNameSafe(data, kollege.name) || {}).id || kollege.name;
     const dId = direktKonvId(s.id, michName, kollege.name);
     const key = CHAT_KONV_KEY(dId);
-    const store = sGet(key, { messages: [] });
+    const store = await sGet(key, { messages: [] });
     if (!(store && store.messages && store.messages.some((m) => m.demo))) {
       const messages = [
         mk({ text: `Hey ${michName.split(" ")[0]}, kannst du mich morgen mitnehmen? 🚗`,
@@ -222,7 +229,7 @@ export function seedeDemoChat(data, michName = "Daniel Hebinger") {
           vonName: michName, vonId: michId, ts: t(90) }),
         mk({ text: "Perfekt, danke dir! 🙏", vonName: kollege.name, vonId: kId, ts: t(45) }),
       ];
-      sSet(key, { ...(store || {}), messages: [...((store && store.messages) || []), ...messages] });
+      await sSet(key, { ...(store || {}), messages: [...((store && store.messages) || []), ...messages] });
       invalidate(dId);
     }
   }
