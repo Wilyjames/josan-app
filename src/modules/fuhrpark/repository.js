@@ -107,6 +107,10 @@ const kv = {
       tuevBis: fahrzeug.tuevBis || null,
       status: fahrzeug.status || "verfuegbar",
       notiz: fahrzeug.notiz || null,
+      // Wortlaut 23.07 : ADAC-Schutz (quelles voitures ont déjà l'ADAC)
+      adac: !!fahrzeug.adac,
+      adacNummer: clean(fahrzeug.adacNummer) || null,
+      adacBis: fahrzeug.adacBis || null,
     };
     const alt = fahrzeug.id && S.fahrzeuge.find((f) => f.id === fahrzeug.id);
     const neu = alt

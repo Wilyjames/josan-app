@@ -39,6 +39,7 @@ const zahl = (s) => (clean(String(s)) === "" ? null : parseFloat(String(s).repla
 const LEERES_FORMULAR = {
   id: null, kennzeichen: "", name: "", typ: "auto",
   verbrauch: "", tuevBis: "", status: "verfuegbar", notiz: "",
+  adac: false, adacNummer: "", adacBis: "", // Wortlaut 23.07 : ADAC-Schutz
 };
 
 // ============================================================
@@ -88,6 +89,7 @@ function FahrzeugKarte({ f, einstellungen, mitarbeiter, bearbeiten, loeschen }) 
       <div className="kf-item-h">
         <b className="kf-item-t">{f.typ === "bus" ? "🚐" : "🚗"} {f.kennzeichen}{f.name ? " · " + f.name : ""}</b>
         <span className={"kf-chip " + st.farbe}>{tt(st.label)}</span>
+        {f.adac && <span className="kf-chip gruen" title={(f.adacNummer ? tt("ADAC-Nr.") + " " + f.adacNummer : "") + (f.adacBis ? " · " + tt("bis") + " " + f.adacBis : "")}>{tt("🛟 ADAC")}</span>}
         {tuev && (
           <span className={"kf-chip " + tuev.farbe} title={tt("TÜV-Ampel: grün > 30 Tage · orange ≤ 30 · rot ≤ 7 oder abgelaufen.")}>
             TÜV {tagLbl(f.tuevBis)}
@@ -161,6 +163,15 @@ function FahrzeugFormular({ start, speichern, schliessen, toast }) {
             onChange={(e) => patch({ status: e.target.value })}>
             {FAHRZEUG_STATUS.map((s) => <option key={s} value={s}>{tt(statusInfo(s).label)}</option>)}
           </select></label>
+        <label className="lbl fz-prot-check">{/* Wortlaut 23.07 : quelles voitures ont déjà l'ADAC */}
+          <input type="checkbox" checked={!!f.adac} onChange={(e) => patch({ adac: e.target.checked })} />
+          <span>🛟 {tt("Hat ADAC-Schutz")}</span></label>
+        {f.adac && <>
+          <label className="lbl">{tt("ADAC-Nr. (optional)")}
+            <input className="inp" value={f.adacNummer || ""} onChange={(e) => patch({ adacNummer: e.target.value })} /></label>
+          <label className="lbl">{tt("ADAC gültig bis (optional)")}
+            <input className="inp" type="date" value={f.adacBis || ""} onChange={(e) => patch({ adacBis: e.target.value })} /></label>
+        </>}
         <label className="lbl">{tt("Notiz (optional)")}
           <textarea className="inp ta" rows={2} value={f.notiz || ""}
             onChange={(e) => patch({ notiz: e.target.value })} /></label>
@@ -397,7 +408,8 @@ function FuehrerscheinPanel({ fp, mitarbeiter, toast }) {
 //      Postfach : upload de TOUS ses documents (Übergabeprotokoll scanné,
 //      Fahrzeugschein, Versicherung, TÜV, Rechnungen …), aperçu intégré. ----
 const DOK_ARTEN = [["uebergabeprotokoll", "Übergabeprotokoll (unterschrieben)"], ["fahrzeugschein", "Fahrzeugschein"],
-  ["versicherung", "Versicherung"], ["tuev", "TÜV / HU-Bericht"], ["rechnung", "Rechnung / Werkstatt"], ["sonstiges", "Sonstiges"]];
+  ["versicherung", "Versicherung"], ["tuev", "TÜV / HU-Bericht"], ["adac", "ADAC-Ausweis"],
+  ["rechnung", "Rechnung / Werkstatt"], ["sonstiges", "Sonstiges"]];
 const dokArtLabel = (a) => (DOK_ARTEN.find(([k]) => k === a) || [null, "Sonstiges"])[1];
 
 function FahrzeugPostfach({ f, fp, wer, artStart, toast, onClose }) {
