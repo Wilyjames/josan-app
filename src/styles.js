@@ -121,11 +121,11 @@ textarea.inp{resize:vertical}
 @keyframes wtOut{to{opacity:0;transform:translate(-50%,-14px)}}
 @keyframes wsWave{0%,60%,100%{transform:rotate(0)}20%{transform:rotate(20deg)}40%{transform:rotate(-10deg)}}
 /* Barre démo raffinée : bandeau sombre glassy + menu déroulant élégant (bac à sable) */
-.demo-bar{position:sticky;top:0;z-index:9500;display:flex;align-items:center;gap:10px;padding:7px 14px;min-height:40px;box-sizing:border-box;background:rgba(11,17,26,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(194,154,75,.32);box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.demo-bar{position:sticky;top:0;z-index:9500;display:flex;align-items:center;gap:10px;padding:calc(7px + env(safe-area-inset-top)) 14px 7px;min-height:40px;box-sizing:border-box;background:rgba(11,17,26,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(194,154,75,.32);box-shadow:0 6px 20px rgba(0,0,0,.4)}
 .demo-badge{font-size:10px;font-weight:900;letter-spacing:.8px;text-transform:uppercase;color:#12253D;background:linear-gradient(135deg,#D4BC85,#B99A56);padding:5px 11px;border-radius:999px;flex:0 0 auto;box-shadow:0 3px 10px rgba(194,154,75,.4)}
 .demo-exit{flex:0 0 auto;margin-left:auto;width:28px;height:28px;border-radius:9px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#C7D0DB;font-size:14px;cursor:pointer;line-height:1}
 .demo-exit:hover{background:rgba(255,255,255,.13);color:#fff}
-.demoact .mainbar{top:40px}
+.demoact .mainbar{top:calc(40px + env(safe-area-inset-top))}
 .drp{position:relative;flex:1 1 auto;max-width:280px;min-width:0}
 .drp-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-radius:11px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#EAF0F6;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer}
 .drp-btn:hover{background:rgba(255,255,255,.1)}
@@ -455,7 +455,7 @@ td.r,th.r{white-space:nowrap}
 
 /* ---------- MA App ---------- */
 .maapp{max-width:520px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;background:${C.paper}}
-.mahead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;background:${C.shell};position:sticky;top:0;z-index:20}
+.mahead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(14px + env(safe-area-inset-top)) 16px 14px;background:${C.shell};position:sticky;top:0;z-index:20}
 .mahead-l{display:flex;gap:12px;align-items:center}
 .av{width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,${C.prim},${C.primDeep});color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px}
 .ma-name{color:#fff;font-size:16px;font-weight:900}.ma-sub{color:${C.primSoft};font-size:10.5px;font-weight:700}
@@ -509,7 +509,7 @@ td.r,th.r{white-space:nowrap}
 .acc-list li{font-size:12px;padding:5px 8px 5px 24px;position:relative;line-height:1.4}
 .acc-list li:before{content:"☐";position:absolute;left:4px;color:${C.prim};font-weight:900}
 .acc-list.safe li:before{content:"›";color:${C.prim}}
-.cbar{position:fixed;bottom:58px;left:50%;transform:translateX(-50%);width:100%;max-width:520px;padding:12px 14px;background:linear-gradient(transparent,${C.paper} 30%);z-index:25}
+.cbar{position:fixed;bottom:calc(58px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:100%;max-width:520px;padding:12px 14px;background:linear-gradient(transparent,${C.paper} 30%);z-index:25}
 .cbtn{width:100%;background:linear-gradient(180deg,#3a7d3f,${C.green});color:#fff;border:none;padding:14px;border-radius:14px;font-size:14.5px;font-weight:900;box-shadow:0 8px 22px rgba(47,107,51,.35)}
 .cbtn:disabled{background:${C.slate2};box-shadow:none}
 .cok{width:100%;background:#fff;color:${C.green};border:2px solid ${C.green};padding:12px;border-radius:14px;font-size:14.5px;font-weight:900;text-align:center}
@@ -924,7 +924,7 @@ html{scroll-behavior:smooth}
 .frei-strip{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#F1F6F1;border:1px dashed #CFE4D0;border-radius:12px;padding:8px 12px;margin-bottom:12px}
 .fs-l{font-size:12px;font-weight:900;color:${C.green}}
 .fs-day{background:#fff;border:1px solid #DCE9DD;border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:800;color:${C.body}}
-.bday-banner{background:linear-gradient(90deg,#C29A4B,#E3C57F,#C29A4B);color:#221A08;text-align:center;font-weight:900;font-size:14px;padding:10px 12px;letter-spacing:.3px;animation:bdayShine 3s linear infinite;background-size:200% 100%}
+.bday-banner{background:linear-gradient(90deg,#C29A4B,#E3C57F,#C29A4B);color:#221A08;text-align:center;font-weight:900;font-size:14px;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;letter-spacing:.3px;animation:bdayShine 3s linear infinite;background-size:200% 100%}
 @keyframes bdayShine{0%{background-position:0% 0}100%{background-position:200% 0}}
 /* Erst-Login Premium */
 .fl-bg{backdrop-filter:blur(6px);background:rgba(12,18,28,.55)}
@@ -1119,7 +1119,9 @@ img,svg,canvas,video{max-width:100%;height:auto}
  .shell{grid-template-columns:1fr!important;display:block}
  /* wrap : si le contenu de gauche (ex. sélecteur de semaine WhatsApp) est trop large,
     les outils (thème/langue/déconnexion) passent à la ligne au lieu de sortir de l'écran. */
- .mainbar{display:flex!important;align-items:center;gap:8px;flex-wrap:wrap;row-gap:8px;position:sticky;top:0;z-index:60}
+ /* z-index 40 : SOUS .modal-bg (50) — un header au-dessus des modales rendait
+    leurs boutons cliquables backdrop ouvert et coupait les bottom-sheets. */
+ .mainbar{display:flex!important;align-items:center;gap:8px;flex-wrap:wrap;row-gap:8px;position:sticky;top:0;z-index:40}
  .mainbar-t{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
  .mainbar-tools{display:flex!important;align-items:center;gap:6px;margin-left:auto;flex:0 0 auto}
  .mbt{width:37px;height:37px;border-radius:10px;border:1.5px solid rgba(19,26,38,.13);background:rgba(255,255,255,.92);font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#12253D;flex:0 0 auto;padding:0}
@@ -1744,6 +1746,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 [data-theme=dark] .bst-band,[data-theme=dark] .bst-woche{background:#2E2213;border-color:#4A3A1E;color:#E3C089}
 [data-theme=dark] .bst-band b,[data-theme=dark] .bst-diff b,[data-theme=dark] .bst-woche span{color:#E3C089}
 [data-theme=dark] .bst-nein,[data-theme=dark] .bst-later{background:#1B222D}
+[data-theme=dark] .cbar{background:linear-gradient(transparent,#141922 30%)}
 [data-theme=dark] .cbar-hint{background:#1B222D;border-color:#4A3A1E;color:#D9A05B}
 [data-theme=dark] .cbar-hint.rot{border-color:#4A2222;color:#D98080}
 [data-theme=dark] .wm-ci b.bst-nm-gruen{color:#7FC08B}
@@ -2400,20 +2403,21 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .mahead-r .iconbtn:active{transform:scale(.94)}
 
 @media(max-width:560px){
- .mahead{padding:11px 13px;gap:8px}
+ .mahead{padding:calc(11px + env(safe-area-inset-top)) 13px 11px;gap:8px}
  .mahead-l{gap:9px}
  .mahead-r{gap:6px}
- .mahead-r .iconbtn{width:36px;height:36px;border-radius:10px;font-size:15px}
- .mahead-r .iconbtn svg{width:17px;height:17px}
+ /* Cibles tactiles ≥40px (standard V19) — Abmelden « toujours atteignable » */
+ .mahead-r .iconbtn{width:40px;height:40px;border-radius:11px;font-size:16px}
+ .mahead-r .iconbtn svg{width:18px;height:18px}
+ .mahead .nbell{width:40px;height:40px}
  .mahead-r .av,.mahead-r .av-img{display:none}      /* avatar redondant avec le nom → gagne de la place */
- .ma-lang{padding:5px 5px;font-size:11px;max-width:62px}
+ .ma-lang{padding:9px 6px;font-size:11px;max-width:62px}
  .ma-name{font-size:14.5px}
  .ma-sub{font-size:10px}
  .maapp{max-width:none}                               /* jamais bridé sous 560px */
 }
 @media(max-width:360px){
  .ma-sub{display:none}                                /* iPhone SE : une ligne de moins */
- .mahead-r .ma-lang{display:none}                     /* langue → onglet Profil ; priorité à Abmelden */
 }
 
 /* ---- DISPO : barre supérieure premium (fine ligne dorée, cohérente avec le tiroir) ---- */
@@ -2434,7 +2438,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
  .kv{white-space:normal;overflow-wrap:anywhere;font-size:clamp(15px,4.6vw,22px);line-height:1.12}
  .kv.long{font-size:clamp(13px,4vw,16.5px)}
 }
-@media(max-width:360px){.kpis,.kpis.big{grid-template-columns:1fr}}
+@media(max-width:360px){.kpis,.kpis.big{grid-template-columns:1fr!important}} /* bat le !important 1fr 1fr du bloc ≤540px */
 
 /* -- 2. Profil · Verfügbarkeit : 7 colonnes lisibles, dates sans chevauchement -- */
 .verf-grid{grid-template-columns:repeat(7,minmax(0,1fr))}
@@ -2834,6 +2838,39 @@ img,svg,canvas,video{max-width:100%;height:auto}
   .mat-vorschlag-reject>*{width:100%!important;min-height:44px}
   .modal-bg{overflow:hidden}.modal-bg>.modal{max-width:100vw;max-height:100dvh;overflow-x:hidden;overscroll-behavior:contain}
   .modal-b,.fp-form{min-width:0}.fp-form>*{min-width:0;max-width:100%}.fp-form .inp{width:100%;box-sizing:border-box}
+}
+
+/* ===================================================================
+   V22 · NAVIGATION — barres rangées + mobile vérifié (audit 23.07).
+   En fin de feuille : gagne la cascade à spécificité égale.
+   =================================================================== */
+/* -- Dispo mobile : la mainbar tient sur UNE ligne — les outils déjà
+      offerts par le pied du tiroir ☰ (thème, langue, mot de passe)
+      disparaissent, le titre garde la place (ellipsis). -- */
+@media(max-width:640px){
+  .m-dup{display:none!important}
+  .mainbar{padding:10px 13px;row-gap:6px}
+  .mainbar-tools{gap:6px}
+  /* ligne 1 : ☰ + titre + outils ; ligne 2 : sélecteur de semaine plein large */
+  .wp{order:5;flex:1 1 100%;min-width:0;max-width:100%}
+  .wp select{flex:1 1 auto;min-width:0;max-width:none}
+}
+/* -- MA mobile : priorité au NOM (identité) — sous 430px le logo image
+      et le sélecteur de langue cèdent la place (langue reste changeable
+      dans l'onglet Profil), les 4 boutons 40px + le nom complet tiennent. -- */
+@media(max-width:430px){
+  .mahead-l .logo-chip{display:none}
+  .mahead-l{gap:0}
+  .mahead-r .ma-lang{display:none}
+  .mahead-r{gap:5px}
+}
+/* -- Tabbar MA : contraste AA des onglets inactifs en dark (10px bold
+      sur #10151D — l'ancien #72767E rendait ~3.8:1). -- */
+[data-theme=dark] .tabbar button{color:#8E99A8}
+[data-theme=dark] .tabbar button.on{color:${C.primSoft}}
+@media(min-width:900px){
+  [data-theme=dark] .tabbar button{color:#7E8B9C}
+  [data-theme=dark] .tabbar button.on{color:#E4C98D}
 }
 
 `;
