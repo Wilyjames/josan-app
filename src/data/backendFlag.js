@@ -44,7 +44,8 @@ export function backendFuer(domain) {
   return konfig && konfig[domain] === "tables" ? "tables" : "kv";
 }
 
-/** System-Health : carte actuelle (lecture fraîche, pas le cache). */
+/** System-Health : carte actuelle (lecture fraîche, pas le cache).
+ *  app_config est lisible par tout compte connecté (policy select true). */
 export async function leseReadFrom() {
   const supabase = await sb();
   const { data, error } = await supabase.from("app_config")
@@ -53,12 +54,17 @@ export async function leseReadFrom() {
   return (data && data.value) || {};
 }
 
-/** System-Health : écrit la carte d'équipe (RLS config.write = Admin/GF). */
-export async function schreibeReadFrom(map) {
+/** System-Health : bascule UN domaine pour toute l'équipe.
+ *  Passe par l'Edge Function `konfig` (service_role + contrôle master/chefin) :
+ *  la RLS `config.write` exige le claim JWT user_role administrator/GF, que les
+ *  comptes v1 (disposition/master) ne portent pas — écriture directe refusée. */
+export async function setzeReadFrom(domain, wert) {
   const supabase = await sb();
-  const { error } = await supabase.from("app_config")
-    .upsert({ key: "read_from", value: map }, { onConflict: "key" });
-  if (error) throw new Error("app_config (schreiben): " + error.message);
-  konfig = map; // effet immédiat sur CE navigateur
-  return map;
+  const { data, error } = await supabase.functions.invoke("konfig", {
+    body: { action: "setzen", domain, wert },
+  });
+  if (error) throw new Error(error.message || String(error));
+  if (data && data.error) throw new Error(data.error);
+  konfig = (data && data.read_from) || konfig; // effet immédiat sur CE navigateur
+  return konfig;
 }

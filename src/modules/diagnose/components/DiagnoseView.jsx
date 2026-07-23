@@ -181,10 +181,8 @@ export default function DiagnoseView(props) {
     if (!confirm(tt("Lesequelle für das GANZE Team umstellen?") + `\n${domain} → ${wert}`)) return;
     setRfBusy(true);
     try {
-      const { leseReadFrom, schreibeReadFrom } = await import("../../../data/backendFlag.js");
-      const neu = { ...(await leseReadFrom()), [domain]: wert };
-      await schreibeReadFrom(neu);
-      setRfMap(neu);
+      const { setzeReadFrom } = await import("../../../data/backendFlag.js");
+      setRfMap(await setzeReadFrom(domain, wert));
       toast && toast("✓ " + tt("Gespeichert — gilt beim nächsten Laden"));
     } catch (e) { toast && toast(tt(e.message || "Speichern fehlgeschlagen"), "err"); }
     setRfBusy(false);
