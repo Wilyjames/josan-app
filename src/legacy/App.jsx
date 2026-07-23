@@ -904,7 +904,7 @@ const NAVG=[
  ["MEINE AUFGABEN",[["todos","Meine Aufgaben",I.inbox]]],
  // P5 : profil Fuhrpark — SÉPARÉ de Kraftstoff (Wortlaut 17.07/18.07),
  // menus ultra-détaillés. Ces vues n'apparaissent que pour fuhrpark (+ GF/Admin).
- ["FUHRPARK",[["fzliste","Fahrzeugliste",I.grid],["fzzuord","Auto ↔ Mitarbeiter",I.users],["fzprotokoll","Übergabe-Protokolle",I.doc],["fzpostfach","Fahrzeugpostfach",I.inbox],["fzfuehrerschein","Führerscheine",I.user],["fzwartung","TÜV & Wartung",I.clock],["fzereignis","Ereignisse",I.alert],["fzfahrten","Fahrten je Fahrzeug",I.chart],["fzversicherung","Versicherung",I.doc],["fzkosten","Kfz-Kosten",I.euro]]],
+ ["FUHRPARK",[["fzliste","Fahrzeugliste",I.grid],["fzzuord","Auto ↔ Mitarbeiter",I.users],["fzprotokoll","Übergabe-Protokolle",I.doc],["fzpostfach","Fahrzeugpostfach",I.inbox],["fzfuehrerschein","Führerscheine",I.user],["fzadac","ADAC",I.check],["fzwartung","TÜV & Wartung",I.clock],["fzereignis","Ereignisse",I.alert],["fzfahrten","Fahrten je Fahrzeug",I.chart],["fzversicherung","Versicherung",I.doc],["fzkosten","Kfz-Kosten",I.euro]]],
  // P5 : profil Verwaltung — cinq menus détaillés (Dokumente pilote le blocage
  // planbar J-30/J-7 ; les Kosten remontent au Statistiker ; medizinisch = DSGVO).
  ["PERSONAL & KOSTEN",[["dokumente","Dokumente & Scheine",I.doc],["schulungen","Schulungen",I.check],["urlaubverw","Urlaub",I.calc],["kosten","Kosten",I.euro],["psakleidung","PSA & Kleidung",I.box],["medizinisch","Medizin. Unterlagen",I.users]]],
@@ -1198,7 +1198,7 @@ function Dispo(props){
             six menus détaillés dans un seul composant routé par `view` :
             Fahrzeugliste, Zuordnung Auto↔MA, TÜV & Wartung, Ereignisse,
             Fahrten je Fahrzeug (aus Einsatzplan + Anfragen), Kfz-Kosten. */}
-        {["fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzwartung","fzereignis","fzfahrten","fzversicherung","fzkosten"].includes(view)&&
+        {["fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","fzversicherung","fzkosten"].includes(view)&&
           <FuhrparkBereich view={view} mitarbeiter={data.stammdaten.mitarbeiter} data={data} toast={props.toast}/>}
         {/* P5 : profil Verwaltung — cinq menus détaillés (un seul composant routé
             par `view` : Dokumente/planbar, Schulungen, Urlaub, Kosten, medizinisch DSGVO). */}

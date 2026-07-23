@@ -595,6 +595,58 @@ function PostfachTab({ fp, toast }) {
   </>);
 }
 
+// ---- Wortlaut 23.07 : menu principal ADAC — quelles voitures ont l'ADAC ----
+function AdacTab({ fp, toast }) {
+  const [edit, setEdit] = useState(null); // {id, adac, adacNummer, adacBis}
+  const [postfach, setPostfach] = useState(null);
+  const mit = (fp.fahrzeuge || []).filter((f) => f.adac).length;
+  const speichern = async () => {
+    const f = fp.fahrzeuge.find((x) => x.id === edit.id);
+    try { await fp.speichern({ ...f, ...edit }); toast && toast("✓ " + tt("ADAC gespeichert")); setEdit(null); }
+    catch (e) { toast && toast(tt(e.message), "err"); }
+  };
+  return (<>
+    <section className="sec">
+      <div className="sec-h"><span className="sec-n">🛟</span>
+        <span className="sec-t">{tt("ADAC-SCHUTZ — ÜBERSICHT")} ({mit}/{(fp.fahrzeuge || []).length})</span></div>
+      <div className="sec-b">
+        <div className="hint">{tt("Welche Fahrzeuge haben bereits ADAC? Hier abhaken, Nr./Gültigkeit erfassen — und den ADAC-Ausweis direkt ins Fahrzeugpostfach hochladen.")}</div>
+        <div className="kf-liste" style={{ marginTop: 10 }}>
+          {(fp.fahrzeuge || []).map((f) => (
+            <div key={f.id} className={"kf-item " + (f.adac ? "gruen" : "orange")}>
+              <div className="kf-item-h">
+                <b className="kf-item-t">{f.typ === "bus" ? "🚐" : "🚗"} {f.kennzeichen}{f.name ? " · " + f.name : ""}</b>
+                <span className="grow" />
+                {f.adac
+                  ? <span className="kf-chip gruen">{tt("🛟 ADAC")}{f.adacNummer ? " · " + f.adacNummer : ""}{f.adacBis ? " · " + tt("bis") + " " + f.adacBis : ""}</span>
+                  : <span className="kf-chip rot">{tt("kein ADAC")}</span>}
+              </div>
+              {edit && edit.id === f.id
+                ? <div className="fp-form" style={{ marginTop: 8 }}>
+                    <label className="lbl fz-prot-check">
+                      <input type="checkbox" checked={!!edit.adac} onChange={(e) => setEdit({ ...edit, adac: e.target.checked })} />
+                      <span>🛟 {tt("Hat ADAC-Schutz")}</span></label>
+                    <label className="lbl">{tt("ADAC-Nr. (optional)")}
+                      <input className="inp" value={edit.adacNummer || ""} onChange={(e) => setEdit({ ...edit, adacNummer: e.target.value })} /></label>
+                    <label className="lbl">{tt("ADAC gültig bis (optional)")}
+                      <input className="inp" type="date" value={edit.adacBis || ""} onChange={(e) => setEdit({ ...edit, adacBis: e.target.value })} /></label>
+                    <div className="kf-lt-akt" style={{ gridColumn: "1 / -1" }}>
+                      <button className="btn-prim fp-einst-btn" onClick={speichern}>{tt("Speichern")}</button>
+                      <button className="btn-ghost sm" onClick={() => setEdit(null)}>{tt("Abbrechen")}</button></div>
+                  </div>
+                : <div className="kf-lt-akt no-print" style={{ marginTop: 6, flexWrap: "wrap", gap: 6 }}>
+                    <button className="btn-ghost sm" onClick={() => setEdit({ id: f.id, adac: !!f.adac, adacNummer: f.adacNummer || "", adacBis: f.adacBis || "" })}>✎ {tt("Bearbeiten")}</button>
+                    <button className="btn-ghost sm" onClick={() => setPostfach(f)}>📮 {tt("ADAC-Ausweis hochladen")}</button>
+                  </div>}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+    {postfach && <FahrzeugPostfach f={postfach} fp={fp} wer="Fuhrpark-Manager" artStart="adac" toast={toast} onClose={() => setPostfach(null)} />}
+  </>);
+}
+
 function ZuordnungTab({ fp, mitarbeiter, toast }) {
   const [protFz, setProtFz] = useState(null);
   const [postfach, setPostfach] = useState(null); // {f, artStart}
@@ -1117,6 +1169,7 @@ export default function FuhrparkBereich({ view, mitarbeiter, data, toast }) {
     case "fzprotokoll": return <ProtokollTab fp={fp} mitarbeiter={ma} toast={toast} />;
     case "fzpostfach":  return <PostfachTab fp={fp} toast={toast} />;
     case "fzfuehrerschein": return <FuehrerscheinPanel fp={fp} mitarbeiter={ma} toast={toast} />;
+    case "fzadac":     return <AdacTab fp={fp} toast={toast} />;
     case "fzwartung":  return <WartungTab fp={fp} />;
     case "fzereignis": return <EreignisseTab fp={fp} toast={toast} />;
     case "fzfahrten":  return <FahrtenTab fp={fp} mitarbeiter={ma} data={data} />;
