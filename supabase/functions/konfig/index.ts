@@ -77,6 +77,38 @@ Deno.serve(async (req) => {
       } });
     }
 
+    // --- Attribution des rôles v2 (profiles.rolle) depuis les rôles v1 ------
+    // Le hook custom_access_token copie profiles.rolle dans le claim JWT
+    // user_role, seule source des RLS. Les comptes créés avant P1 ont la
+    // colonne à null → authorize() faux → écrans vides en lecture tables.
+    // N'AFFECTE PAS l'app (qui lit role/drole/droles) : uniquement les droits
+    // serveur. Réversible (remettre à null). `trocken` = simulation.
+    if (body?.action === "rollen_setzen") {
+      const KARTE_V1_V2: Record<string, string> = {
+        master: "administrator", chefin: "geschaeftsfuehrung", teamleiter: "teamleiter",
+        einsatzleiter: "einsatzleiter", statistiker: "statistiker", kraftstoff: "kraftstoff",
+        fuhrpark: "fuhrpark", verwaltung: "verwaltung", lohn: "lohn",
+        material: "materialwirtschaft", lnb: "ln_manager",
+      };
+      const { data: alle } = await admin.from("profiles")
+        .select("id,email,role,drole,droles,rolle,aktiv");
+      const plan: Array<Record<string, unknown>> = [];
+      for (const p of alle || []) {
+        if (p.aktiv === false) continue;
+        // Multi-profils : le JWT ne porte qu'UN rôle → drole (le principal) prime.
+        const ziel = p.role === "mitarbeiter" ? "mitarbeiter" : KARTE_V1_V2[String(p.drole || "")];
+        if (!ziel || p.rolle === ziel) continue;
+        plan.push({ id: p.id, email: p.email, von: p.rolle || null, nach: ziel });
+      }
+      if (!body?.trocken) {
+        for (const z of plan) {
+          const { error } = await admin.from("profiles").update({ rolle: z.nach }).eq("id", z.id);
+          if (error) return json({ error: "profiles.rolle: " + error.message, plan }, 500);
+        }
+      }
+      return json({ ok: true, simulation: !!body?.trocken, geaendert: plan.length, plan });
+    }
+
     if (body?.action === "setzen") {
       const domain = String(body.domain || "");
       const wert = String(body.wert || "");

@@ -65,6 +65,20 @@ export async function pruefeBereitschaft() {
   return (data && data.pruefung) || {};
 }
 
+/** System-Health : attribue les rôles v2 (profiles.rolle) depuis les rôles v1.
+ *  Sans cette colonne, le claim JWT user_role est absent → authorize() faux →
+ *  écrans vides en lecture tables. N'affecte PAS l'app (qui lit role/drole).
+ *  `trocken: true` = simulation, aucune écriture. */
+export async function setzeRollenV2({ trocken = false } = {}) {
+  const supabase = await sb();
+  const { data, error } = await supabase.functions.invoke("konfig", {
+    body: { action: "rollen_setzen", trocken },
+  });
+  if (error) throw new Error(error.message || String(error));
+  if (data && data.error) throw new Error(data.error);
+  return data || {};
+}
+
 /** System-Health : bascule UN domaine pour toute l'équipe.
  *  Passe par l'Edge Function `konfig` (service_role + contrôle master/chefin) :
  *  la RLS `config.write` exige le claim JWT user_role administrator/GF, que les

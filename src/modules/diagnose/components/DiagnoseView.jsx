@@ -186,6 +186,27 @@ export default function DiagnoseView(props) {
     } catch (e) { toast && toast(tt(e.message || "Prüfung fehlgeschlagen"), "err"); }
     setRfBusy(false);
   };
+  // Attribution des rôles v2 : simulation puis application (2 clics).
+  const [rvPlan, setRvPlan] = useState(null);
+  const rollenV2 = async (anwenden) => {
+    setRfBusy(true);
+    try {
+      const { setzeRollenV2 } = await import("../../../data/backendFlag.js");
+      if (!anwenden) {
+        const r = await setzeRollenV2({ trocken: true });
+        setRvPlan(r);
+        if (!r.geaendert) toast && toast("✓ " + tt("Alle Konten haben bereits eine v2-Rolle"));
+      } else {
+        if (!confirm(tt("v2-Rollen für alle aktiven Konten setzen? (ändert NICHTS an der App, nur Server-Rechte)"))) { setRfBusy(false); return; }
+        const r = await setzeRollenV2({ trocken: false });
+        setRvPlan(r);
+        toast && toast("✓ " + r.geaendert + " " + tt("Konten aktualisiert — neu anmelden oder ~1 h bis Token-Refresh"));
+        await rfPruefen();
+      }
+    } catch (e) { toast && toast(tt(e.message || "Fehlgeschlagen"), "err"); }
+    setRfBusy(false);
+  };
+
   const rfSetzen = async (domain, wert) => {
     // Garde-fou : basculer un domaine « non prêt » viderait les écrans de
     // ceux dont le compte n'est pas encore relié (RLS) — on prévient.
@@ -371,7 +392,18 @@ export default function DiagnoseView(props) {
               🎚 {tt("Lese-Umschalter (Team) anzeigen")}</button>
             <button className="btn-ghost sm" disabled={rfBusy} onClick={rfPruefen}>
               🩺 {tt("Bereitschaft prüfen")}</button>
+            <button className="btn-ghost sm" disabled={rfBusy} onClick={() => rollenV2(false)}>
+              🔎 {tt("v2-Rollen simulieren")}</button>
+            {rvPlan && rvPlan.simulation && rvPlan.geaendert > 0 &&
+              <button className="btn-ghost sm" disabled={rfBusy} onClick={() => rollenV2(true)}>
+                ✅ {tt("v2-Rollen jetzt setzen")} ({rvPlan.geaendert})</button>}
           </div>
+          {rvPlan && <div className="fns" style={{ marginTop: 6, overflowWrap: "anywhere" }}>
+            {rvPlan.simulation ? "🔎 " + tt("Simulation") : "✅ " + tt("Angewendet")} — {rvPlan.geaendert} {tt("Konten")}
+            {(rvPlan.plan || []).slice(0, 12).map((z) => (
+              <div key={z.id} style={{ opacity: .85 }}>{z.email || z.id} : {z.von || "—"} → <b>{z.nach}</b></div>
+            ))}
+          </div>}
           {rfPruef && <div className="fns" style={{ marginTop: 6, overflowWrap: "anywhere" }}>
             <div>{tt("Konten")}: <b>{rfPruef.konten}</b> · {tt("ohne v2-Rolle")}: <b>{rfPruef.ohneRolleV2}</b> · {tt("MA ohne Verknüpfung")}: <b>{rfPruef.maOhneMitarbeiterLink}</b></div>
             <div style={{ marginTop: 4 }}>{Object.entries(rfPruef.bereit || {}).map(([d, ok]) =>
