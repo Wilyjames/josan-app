@@ -49,7 +49,7 @@ const uid = () =>
     ? crypto.randomUUID()
     : "kf-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
 
-const LEER = { anfragen: [], transaktionen: [], belege: [], bewegungen: [], konten: {}, chats: [] };
+const LEER = { anfragen: [], transaktionen: [], belege: [], bewegungen: [], konten: {}, chats: [], rueckzahlungen: [] };
 const norm = (s) => ({ ...LEER, ...(s || {}) });
 
 /** Notification best-effort (miroir des benachrichtige_* serveur) — un échec
@@ -216,7 +216,7 @@ const kv = {
       const transaktion = txVon.get(a.id) || null;
       return { ...a, transaktion, beleg: transaktion ? belegVon.get(transaktion.id) || null : null };
     });
-    return { anfragen, bewegungen: S.bewegungen, konten: S.konten || {}, chats: S.chats || [] };
+    return { anfragen, bewegungen: S.bewegungen, konten: S.konten || {}, chats: S.chats || [], rueckzahlungen: S.rueckzahlungen || [] };
   },
 
   /** Miroir de la RPC anfrage_annehmen : notiz OBLIGATOIRE, betrag fixé par
@@ -493,6 +493,36 @@ export const kraftstoffRepository = {
 
   // ---- Leitstand (gestionnaire) : RPC best-effort EN PLUS du sidecar KV ----
   async leitstand() { return kv.leitstand(); },
+  // Wortlaut 23.07 (8) — cycle Rückzahlung : anfordern (notif kritisch au MA)
+  // → erledigt (zurückgezahlt / mit Lohn aufgerechnet, notif au MA).
+  async rueckzahlungAnfordern({ anfrageId, maId, maName, betrag, grund, bearbeiter }) {
+    const S = norm(await sGet(FUELREQ_KEY, null));
+    if ((S.rueckzahlungen || []).some((r) => r.anfrageId === anfrageId && r.status === "offen"))
+      throw new Error("Rückzahlung bereits angefordert");
+    const neu = { id: uid(), anfrageId, maId: maId || null, maName: maName || null,
+      betrag: Math.round((+betrag || 0) * 100) / 100, grund: grund || null,
+      status: "offen", createdAt: new Date().toISOString(), wer: bearbeiter || null };
+    if (!(neu.betrag > 0)) throw new Error("Betrag fehlt");
+    await sSet(FUELREQ_KEY, { ...S, rueckzahlungen: [...(S.rueckzahlungen || []), neu] });
+    if (neu.maId) await melde({ an: "ma:" + neu.maId, typ: "kraftstoff_rueckzahlung",
+      prioritaet: "kritisch", id: "ks-rueckzahlung:" + anfrageId,
+      titel: "Kraftstoff zurückzahlen",
+      text: `${neu.betrag.toFixed(2)} € — ${neu.grund || "Schicht entfallen"}. Bitte zurückzahlen oder mit dem Kraftstoff-Manager klären.`,
+      ziel: { tab: "antr", bereich: "kraftstoff" } });
+    return neu;
+  },
+  async rueckzahlungErledigen({ id, art }) {
+    const S = norm(await sGet(FUELREQ_KEY, null));
+    const alt = (S.rueckzahlungen || []).find((r) => r.id === id);
+    if (!alt) throw new Error("Rückzahlung nicht gefunden");
+    const neu = { ...alt, status: "erledigt", erledigtArt: art || "zurückgezahlt", erledigtAm: new Date().toISOString() };
+    await sSet(FUELREQ_KEY, { ...S, rueckzahlungen: S.rueckzahlungen.map((r) => (r.id === id ? neu : r)) });
+    if (neu.maId) await melde({ an: "ma:" + neu.maId, typ: "kraftstoff_rueckzahlung",
+      prioritaet: "normal", id: "ks-rueckzahlung:" + neu.anfrageId,
+      titel: "Rückzahlung verbucht", text: `${(+neu.betrag).toFixed(2)} € — ${neu.erledigtArt}. Danke!`,
+      ziel: { tab: "antr", bereich: "kraftstoff" } });
+    return neu;
+  },
 
   async annehmen(args) {
     if (kraftstoffBackend() === "tables")

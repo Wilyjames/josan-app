@@ -54,7 +54,7 @@ const uid = () =>
     : "fp-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
 
 const LEER = { fahrzeuge: [], zuordnungen: [], einstellungen: {}, ereignisse: [], kfzKosten: [], versicherungen: [],
-  fuehrerscheine: {}, protokolle: [] }; // Wortlaut 23.07 : Führerschein-DB + Übergabe/Rückgabe-Protokolle
+  fuehrerscheine: {}, protokolle: [], dokumente: [] }; // Wortlaut 23.07 : Führerschein-DB + Protokolle + Fahrzeugpostfach
 /** Compat : les seeds P3 antérieurs stockaient un tableau nu de véhicules. */
 const norm = (s) => Array.isArray(s) ? { ...LEER, fahrzeuge: s } : { ...LEER, ...(s || {}) };
 
@@ -76,6 +76,7 @@ const kv = {
       versicherungen: S.versicherungen || [],
       fuehrerscheine: S.fuehrerscheine || {},
       protokolle: S.protokolle || [],
+      dokumente: S.dokumente || [],
     };
   },
 
@@ -315,6 +316,26 @@ const kv = {
     return neu;
   },
 
+  // ---------- Wortlaut 23.07 (6)+(7) : FAHRZEUGPOSTFACH ----------
+  //  Chaque voiture a son Postfach : TOUS ses documents uploadés (Übergabe-
+  //  protokoll scanné, Fahrzeugschein, Versicherung, TÜV, Rechnungen …).
+  async fahrzeugDokumentAnlegen({ fahrzeugId, art, titel, dateiId, dateiName, wer }) {
+    const S = norm(await sGet(FUHRPARK_KEY, null));
+    if (!fahrzeugId || !S.fahrzeuge.some((f) => f.id === fahrzeugId)) throw new Error("Fahrzeug wählen");
+    if (!dateiId) throw new Error("Datei ist Pflicht");
+    const neu = { id: uid(), fahrzeugId, art: clean(art) || "sonstiges",
+      titel: clean(titel) || clean(dateiName) || "Dokument",
+      dateiId, dateiName: clean(dateiName) || null,
+      wer: clean(wer) || null, ts: new Date().toISOString() };
+    await sSet(FUHRPARK_KEY, { ...S, dokumente: [...(S.dokumente || []), neu] });
+    return neu;
+  },
+  async fahrzeugDokumentLoeschen(id) {
+    const S = norm(await sGet(FUHRPARK_KEY, null));
+    await sSet(FUHRPARK_KEY, { ...S, dokumente: (S.dokumente || []).filter((d) => d.id !== id) });
+    return { id };
+  },
+
   // ---------- Wortlaut 23.07 : Übergabe/Rückgabe-Protokoll (signé) ----------
   //  Remise/restitution EN ENTREPRISE, protocole dans l'app, signature sur
   //  téléphone, clause Schäden/Strafen. selbstAbholung = flux QR sans Manager
@@ -490,6 +511,8 @@ export const fuhrparkRepository = {
   // Wortlaut 23.07 — Führerschein-DB / Protokolle signés / Pannen-Zyklus
   // (KV modèle de lecture ; miroir tables avec la bascule, comme le reste).
   async fuehrerscheinSetzen(maId, daten) { return kv.fuehrerscheinSetzen(maId, daten); },
+  async fahrzeugDokumentAnlegen(args) { return kv.fahrzeugDokumentAnlegen(args); },
+  async fahrzeugDokumentLoeschen(id) { return kv.fahrzeugDokumentLoeschen(id); },
   async protokollAnlegen(args) { return kv.protokollAnlegen(args); },
   async panneMelden(args) { return kv.panneMelden(args); },
   async panneStatusSetzen(id, patch) { return kv.panneStatusSetzen(id, patch); },

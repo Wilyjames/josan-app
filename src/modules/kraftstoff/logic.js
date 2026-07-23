@@ -748,3 +748,47 @@ export function fuelPrognose(data, fuelwk, weekTag) {
     ist,
   };
 }
+
+
+// ============================================================
+//  Wortlaut 23.07 (8) — KRAFTSTOFF-RÜCKZAHLUNG
+//  L'argent DÉJÀ ENVOYÉ (ausgezahlt+) doit revenir quand le Schicht est
+//  STORNIERT / AUSFALLSCHICHT, ou que le MA n'y est PAS ALLÉ (retiré du plan).
+// ============================================================
+export const RUECKZAHLUNG_GRUND = {
+  storniert: "Schicht storniert",
+  ausfall: "Ausfallschicht",
+  nicht_erschienen: "nicht zum Schicht erschienen / aus dem Plan entfernt",
+};
+const RZ_AUSGEZAHLT = ["ausgezahlt", "beleg_erhalten", "abgeschlossen"];
+
+/** Cas détectés automatiquement (pas encore angefordert). */
+export function rueckzahlungsFaelle({ anfragen = [], weeks = [], rueckzahlungen = [] } = {}) {
+  const schon = new Set((rueckzahlungen || []).filter((r) => r.status !== "storniert").map((r) => r.anfrageId));
+  const wkByTag = new Map((weeks || []).map((w) => [w.tag, w]));
+  const out = [];
+  for (const a of anfragen || []) {
+    if (!a || !a.schichtId || schon.has(a.id)) continue;
+    if (!RZ_AUSGEZAHLT.includes(a.status)) continue; // l'argent est parti
+    const teile = String(a.schichtId).split("_");
+    if (teile.length < 4) continue;
+    const pi = +teile[teile.length - 1], d = +teile[teile.length - 2], bi = +teile[teile.length - 3];
+    const tag = teile.slice(0, teile.length - 3).join("_");
+    const w = wkByTag.get(tag); const b = w && w.blocks && w.blocks[bi];
+    if (!b || !Number.isInteger(d) || d < 0 || d > 6) continue;
+    const D = (b.days || [])[d];
+    const status = clean((D && D.status) || "");
+    const pd = b.pers && b.pers[pi] && b.pers[pi].perDay && b.pers[pi].perDay[d];
+    const nameJetzt = clean((pd && (pd.abgerechnet || pd.gemeldet)) || "");
+    let grund = null;
+    if (status === "Storniert") grund = "storniert";
+    else if (status.startsWith("Ausfallschicht")) grund = "ausfall";
+    else if (!nameJetzt || (clean(a.name) && nameJetzt.toLowerCase() !== clean(a.name).toLowerCase()))
+      grund = "nicht_erschienen";
+    if (!grund) continue;
+    const betrag = a.betragFreigegeben != null ? +a.betragFreigegeben : betragDerAnfrage(a);
+    if (!(betrag > 0)) continue;
+    out.push({ anfrage: a, grund, grundLabel: RUECKZAHLUNG_GRUND[grund], betrag: Math.round(betrag * 100) / 100 });
+  }
+  return out.sort((x, y) => y.betrag - x.betrag);
+}

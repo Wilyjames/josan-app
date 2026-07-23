@@ -195,3 +195,11 @@ ADMINISTRATOR : accès à TOUT dans l'app et à TOUS les profils de n'importe qu
 « il doit avoir un concept qui permet au mitarbeiter de venir prendre la voirture quand le führpark manager n est pas la..on peut aussi faire ca par Qr code...tu tinspire du concept de materiel Qr code..pour construire le abgabe , et le rucknahme des voitures avec le Qr code »
 
 [→ (5) FAHRZEUG-QR SELF-SERVICE : le Mitarbeiter peut PRENDRE la voiture quand le Fuhrpark-Manager n'est PAS là — par QR CODE, sur le MODÈLE du Material-QR : chaque véhicule a son QR ; scan → Übernahme (Abgabe au MA) OU Rücknahme dans l'app, avec protocole d'état + conditions + clause Schäden/Strafen + SIGNATURE sur téléphone ; le Fuhrpark-Manager est NOTIFIÉ et peut contrôler le protocole après coup.]
+
+« la ou on zuordnen les voitures aux mitarbeter il doit avoir un übergabe protokol qu on doit upload..ensuite  on doit Fahrzeugpostfach ou ont mets par voiture toutes les infos..on doit pouvoir upload tout les documents de la voiture ..chaque voiture doit avoir son fahrzeugpostfach »
+
+[→ (6) UPLOAD ÜBERGABEPROTOKOLL À LA ZUORDNUNG : à l'endroit où l'on ASSIGNE les voitures aux Mitarbeiter, pouvoir UPLOADER un Übergabe-Protokoll (scan/photo du document signé). (7) FAHRZEUGPOSTFACH : CHAQUE voiture a son POSTFACH — toutes les infos du véhicule par voiture, UPLOAD de TOUS les documents de la voiture (Fahrzeugschein, assurance, TÜV, factures, protocoles…).]
+
+« pour les carburant qui ont ete envoyer aux mitarbeiter dont les schicht ont ete storniert , ou ausfallschicht doivent etre remboursés par le mitarbeiter..meme le carburant qui ete envoyer a un mitarbeiter qui nes pas aller au schicht doit etre remboursé ..ameliore le systeme »
+
+[→ (8) KRAFTSTOFF-RÜCKZAHLUNG : le carburant DÉJÀ ENVOYÉ à un Mitarbeiter doit être REMBOURSÉ par lui quand (a) son Schicht a été STORNIERT, (b) c'est devenu une AUSFALLSCHICHT, ou (c) le Mitarbeiter n'est PAS ALLÉ au Schicht. Améliorer le système : détection automatique + demande de remboursement + suivi jusqu'au remboursement.]

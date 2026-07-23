@@ -55,6 +55,9 @@ export function useFuhrpark() {
       // Wortlaut 23.07 : Führerschein-DB · Protokolle signés · Pannen-Zyklus
       fuehrerscheine: daten.fuehrerscheine || {},
       protokolle: daten.protokolle || [],
+      dokumente: daten.dokumente || [],
+      fahrzeugDokumentAnlegen: aktion((a) => fuhrparkRepository.fahrzeugDokumentAnlegen(a)),
+      fahrzeugDokumentLoeschen: aktion((a) => fuhrparkRepository.fahrzeugDokumentLoeschen(a)),
       fuehrerscheinSetzen: aktion(({ maId, ...d }) => fuhrparkRepository.fuehrerscheinSetzen(maId, d)),
       protokollAnlegen: aktion((a) => fuhrparkRepository.protokollAnlegen(a)),
       panneMelden: aktion((a) => fuhrparkRepository.panneMelden(a)),

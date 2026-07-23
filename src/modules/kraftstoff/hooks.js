@@ -64,7 +64,7 @@ export function useLeitstand({ enabled = true, bearbeiter } = {}) {
     queryFn: () => kraftstoffRepository.leitstand(),
     enabled: !!enabled,
   });
-  const daten = q.data || { anfragen: [], bewegungen: [], konten: {}, chats: [] };
+  const daten = q.data || { anfragen: [], bewegungen: [], konten: {}, chats: [], rueckzahlungen: [] };
 
   return useMemo(() => {
     const refresh = () => {
@@ -89,6 +89,9 @@ export function useLeitstand({ enabled = true, bearbeiter } = {}) {
       aufrechnungFreischalten: aktion((a) => kraftstoffRepository.aufrechnungFreischalten(a)),
       erinnern: aktion((a) => kraftstoffRepository.erinnern(a)),
       chatSenden: aktion((a) => kraftstoffRepository.chatSenden(a)),
+      rueckzahlungen: daten.rueckzahlungen || [],
+      rueckzahlungAnfordern: aktion((a) => kraftstoffRepository.rueckzahlungAnfordern(a)),
+      rueckzahlungErledigen: aktion((a) => kraftstoffRepository.rueckzahlungErledigen(a)),
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [q.data, q.isLoading, bearbeiter]);

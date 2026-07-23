@@ -14,16 +14,20 @@ import { tt } from "../../../i18n.js";
 import { useLeitstand, useFahrzeuge } from "../hooks.js";
 import LeitstandAnfragen from "./LeitstandAnfragen.jsx";
 import LeitstandBelege from "./LeitstandBelege.jsx";
+import LeitstandRueckzahlungen from "./LeitstandRueckzahlungen.jsx";
 import LeitstandBericht from "./LeitstandBericht.jsx";
 import LeitstandZuordnung from "./LeitstandZuordnung.jsx";
-import { tankbelegeLeitstand } from "../logic.js";
+import { tankbelegeLeitstand, rueckzahlungsFaelle } from "../logic.js";
 
-export default function KraftstoffLeitstand({ wer, toast, kaesten, zuordnung, onZuordnen, onAufheben }) {
+export default function KraftstoffLeitstand({ wer, toast, kaesten, zuordnung, onZuordnen, onAufheben, weeks = [] }) {
   const lt = useLeitstand({ bearbeiter: wer || "Kraftstoff" });
   const { fahrzeuge } = useFahrzeuge();
   const [seg, setSeg] = useState("anfragen");
 
   const kannZuordnen = !!(onZuordnen && onAufheben);
+  // Wortlaut 23.07 (8) : cas de remboursement détectés + offene
+  const rueckOffen = rueckzahlungsFaelle({ anfragen: lt.anfragen, weeks, rueckzahlungen: lt.rueckzahlungen }).length
+    + (lt.rueckzahlungen || []).filter((r) => r.status === "offen").length;
   const offen = lt.anfragen.filter((a) => a.status === "eingereicht").length;
   const zuPruefen = lt.anfragen.filter((a) => a.beleg && a.beleg.status === "eingereicht").length;
   const fehlt = lt.anfragen.filter((a) => a.beleg && a.beleg.status === "fehlt").length;
@@ -43,11 +47,14 @@ export default function KraftstoffLeitstand({ wer, toast, kaesten, zuordnung, on
         {kannZuordnen &&
           <button className={seg === "zuordnung" ? "on" : ""} role="tab" aria-selected={seg === "zuordnung"}
             onClick={() => setSeg("zuordnung")}>🛠 {tt("Zuordnung")}{offeneZuordnung > 0 && <i className="seg-badge">{offeneZuordnung}</i>}</button>}
+        <button className={seg === "rueck" ? "on" : ""} role="tab" aria-selected={seg === "rueck"}
+          onClick={() => setSeg("rueck")}>↩ {tt("Rückzahlungen")}{rueckOffen > 0 && <i className="seg-badge">{rueckOffen}</i>}</button>
         <button className={seg === "bericht" ? "on" : ""} role="tab" aria-selected={seg === "bericht"}
           onClick={() => setSeg("bericht")}>Σ {tt("Bericht")}</button>
       </div>
       {seg === "anfragen" && <LeitstandAnfragen lt={lt} fahrzeuge={fahrzeuge} toast={toast} />}
       {seg === "belege" && <LeitstandBelege lt={lt} wer={wer} toast={toast} />}
+      {seg === "rueck" && <LeitstandRueckzahlungen lt={lt} weeks={weeks} toast={toast} />}
       {seg === "zuordnung" && kannZuordnen &&
         <LeitstandZuordnung lt={lt} kaesten={kaesten || []} zuordnung={zuordnung || {}}
           onZuordnen={onZuordnen} onAufheben={onAufheben} toast={toast} />}

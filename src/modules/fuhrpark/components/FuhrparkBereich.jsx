@@ -389,6 +389,80 @@ function FuehrerscheinPanel({ fp, mitarbeiter, toast }) {
   );
 }
 
+// ---- Wortlaut 23.07 (6)+(7) : FAHRZEUGPOSTFACH — chaque voiture a son
+//      Postfach : upload de TOUS ses documents (Übergabeprotokoll scanné,
+//      Fahrzeugschein, Versicherung, TÜV, Rechnungen …), aperçu intégré. ----
+const DOK_ARTEN = [["uebergabeprotokoll", "Übergabeprotokoll (unterschrieben)"], ["fahrzeugschein", "Fahrzeugschein"],
+  ["versicherung", "Versicherung"], ["tuev", "TÜV / HU-Bericht"], ["rechnung", "Rechnung / Werkstatt"], ["sonstiges", "Sonstiges"]];
+const dokArtLabel = (a) => (DOK_ARTEN.find(([k]) => k === a) || [null, "Sonstiges"])[1];
+
+function FahrzeugPostfach({ f, fp, wer, artStart, toast, onClose }) {
+  const [art, setArt] = useState(artStart || "uebergabeprotokoll");
+  const [busy, setBusy] = useState(false);
+  const [vorschau, setVorschau] = useState(null);
+  const fileRef = useRef(null);
+  const dokumente = (fp.dokumente || []).filter((d) => d.fahrzeugId === f.id)
+    .sort((a, b) => String(b.ts).localeCompare(String(a.ts)));
+  const upload = async (e) => {
+    const file = e.target.files && e.target.files[0];
+    e.target.value = "";
+    if (!file) return;
+    setBusy(true);
+    try {
+      const prep = await prepFile(file);
+      const dateiId = "file-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8);
+      await saveFile(dateiId, prep);
+      await fp.fahrzeugDokumentAnlegen({ fahrzeugId: f.id, art, titel: prep.name, dateiId, dateiName: prep.name, wer });
+      toast && toast("✓ " + tt(dokArtLabel(art)) + " " + tt("im Fahrzeugpostfach abgelegt"));
+    } catch (err) { toast && toast(tt(err.message), "err"); }
+    setBusy(false);
+  };
+  const oeffnen = async (d) => {
+    const file = await getFile(d.dateiId);
+    if (file && file.data) setVorschau({ ...file, name: d.titel || d.dateiName });
+    else toast && toast(tt("Datei nicht gefunden"), "err");
+  };
+  const loeschen = async (d) => {
+    if (!window.confirm(tt("Dokument wirklich aus dem Fahrzeugpostfach entfernen?"))) return;
+    await fp.fahrzeugDokumentLoeschen(d.id);
+    toast && toast(tt("Dokument entfernt"));
+  };
+  return (
+    <div className="modal-bg" onClick={onClose}>
+      <div className="modal ma-mat-sheet" onClick={(e) => e.stopPropagation()}>
+        <div className="modal-h"><b>📮 {tt("Fahrzeugpostfach")} · {f.kennzeichen}{f.name ? ` · ${f.name}` : ""}</b>
+          <button className="m-x" aria-label="Schließen" onClick={onClose}>{tt("×")}</button></div>
+        <div className="modal-b">
+          <div className="kf-lt-akt" style={{ flexWrap: "wrap", gap: 6 }}>
+            <select className="inp" style={{ maxWidth: 260 }} value={art} onChange={(e) => setArt(e.target.value)}>
+              {DOK_ARTEN.map(([k, l]) => <option key={k} value={k}>{tt(l)}</option>)}</select>
+            <button className="btn-prim fp-einst-btn" disabled={busy} onClick={() => fileRef.current && fileRef.current.click()}>
+              📎 {busy ? tt("…") : tt("Dokument hochladen")}</button>
+            <input ref={fileRef} type="file" accept="image/*,application/pdf" style={{ display: "none" }} onChange={upload} />
+          </div>
+          {!dokumente.length && <div className="hint" style={{ marginTop: 10 }}>{tt("Noch keine Dokumente — alles zu diesem Fahrzeug gehört hierher (Übergabeprotokolle, Fahrzeugschein, Versicherung, TÜV, Rechnungen …).")}</div>}
+          <div className="kf-liste" style={{ marginTop: 10 }}>
+            {dokumente.map((d) => (
+              <div key={d.id} className="kf-item">
+                <div className="kf-item-h">
+                  <b className="kf-item-t">📄 {d.titel || d.dateiName}</b>
+                  <span className="grow" />
+                  <span className="kf-chip blau">{tt(dokArtLabel(d.art))}</span>
+                  <span className="kf-chip grau">{dateLabel(new Date(d.ts))}</span>
+                  <button className="linkbtn no-print" onClick={() => oeffnen(d)}>👁 {tt("Öffnen")}</button>
+                  <button className="linkbtn no-print" onClick={() => loeschen(d)}>🗑</button>
+                </div>
+                {d.wer && <div className="fns">👤 {d.wer}</div>}
+              </div>
+            ))}
+          </div>
+          {vorschau && <DateiVorschau file={vorschau} onClose={() => setVorschau(null)} />}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 // ---- Wortlaut 23.07 (2)+(5) : Protokolle Übernahme/Rückgabe signés ----
 function ProtokollListe({ fp, toast }) {
   const [vorschau, setVorschau] = useState(null);
@@ -420,6 +494,7 @@ function ProtokollListe({ fp, toast }) {
 
 function ZuordnungTab({ fp, mitarbeiter, toast }) {
   const [protFz, setProtFz] = useState(null);
+  const [postfach, setPostfach] = useState(null); // {f, artStart}
   return (<>
     <FuehrerscheinPanel fp={fp} mitarbeiter={mitarbeiter} toast={toast} />
     <section className="sec">
@@ -434,8 +509,12 @@ function ZuordnungTab({ fp, mitarbeiter, toast }) {
                 mitarbeiter={mitarbeiter} zuordnen={fp.zuordnen}
                 zuordnenPeriode={fp.zuordnenPeriode} periodeBearbeiten={fp.periodeBearbeiten}
                 periodeLoeschen={fp.periodeLoeschen} toast={toast} />
-              <div className="kf-lt-akt no-print" style={{ margin: "4px 0 10px" }}>
+              <div className="kf-lt-akt no-print" style={{ margin: "4px 0 10px", flexWrap: "wrap", gap: 6 }}>
                 <button className="btn-ghost sm" onClick={() => setProtFz(f)}>📝 {tt("Übergabe / Rückgabe-Protokoll (unterschreiben)")}</button>
+                {/* Wortlaut 23.07 (6) : le Protokoll signé sur PAPIER s'uploade
+                    ICI, à la Zuordnung — directement dans le Fahrzeugpostfach. */}
+                <button className="btn-ghost sm" onClick={() => setPostfach({ f, artStart: "uebergabeprotokoll" })}>📥 {tt("Übergabeprotokoll hochladen")}</button>
+                <button className="btn-ghost sm" onClick={() => setPostfach({ f, artStart: null })}>📮 {tt("Fahrzeugpostfach")} ({(fp.dokumente || []).filter((d) => d.fahrzeugId === f.id).length})</button>
                 <button className="btn-ghost sm" onClick={() => druckeQrEtiketten([{ value: fzDeepLink(f.id), name: f.kennzeichen, code: f.name || "Fahrzeug", sub: tt("Scannen: Übernahme / Rückgabe in der App"), badge: "🚗" }], { titel: `Fahrzeug-QR · ${f.kennzeichen}` })}>🖨 {tt("Fahrzeug-QR drucken")}</button>
               </div>
             </div>
@@ -446,6 +525,8 @@ function ZuordnungTab({ fp, mitarbeiter, toast }) {
     <ProtokollListe fp={fp} toast={toast} />
     {protFz && <FahrzeugProtokollSheet fahrzeug={protFz} fp={fp} mitarbeiter={mitarbeiter}
       wer="Fuhrpark-Manager" toast={toast} onClose={() => setProtFz(null)} />}
+    {postfach && <FahrzeugPostfach f={postfach.f} fp={fp} wer="Fuhrpark-Manager"
+      artStart={postfach.artStart} toast={toast} onClose={() => setPostfach(null)} />}
   </>);
 }
 
