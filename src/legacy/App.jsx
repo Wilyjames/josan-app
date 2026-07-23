@@ -1921,7 +1921,9 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         const anrs=[...new Set(b.days.map(D=>clean(D.anr)).filter(Boolean))];
         const kf=kraftstoffProBaustelle(fuelreq,{namen:[title,b.addr],anrs,weekTag:week.tag,bi,
           tankbelegZuordnung:tbZuordnung,verbrauch:+(data.stammdaten&&data.stammdaten.verbrauch)||null});
-        const tbs=tankbelegeAlle.filter(t=>t.baustelleKey===kastenKey);
+        // Multi-cibles (Zeitraum/A-Nr) : le Beleg apparaît dans CHAQUE Kasten visé,
+        // pas seulement le premier (audit 23.07).
+        const tbs=tankbelegeAlle.filter(t=>t.baustelleKey===kastenKey||(Array.isArray(t.ziele)&&t.ziele.some(x=>x&&x.baustelleKey===kastenKey)));
         const pauschalAnteil=pauschal.proBaustelle||0;
         const leer=!kf.anfragen.length&&!tbs.length&&!(pauschalAnteil>0);
         return(<div className="k2-fuel">

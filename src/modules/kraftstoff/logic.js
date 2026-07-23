@@ -12,6 +12,18 @@ import { clean } from "../../lib/format.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 
 import { activeLocale } from "../../i18n.js";
+
+// Audit 23.07 : la Zuordnung d'un Tankbeleg peut être MULTI-cibles
+// ({ ziele:[{baustelleKey,baustelle}…] }, écrite par le LN-Management —
+// Zeitraum/A-Nr) ou legacy mono ({ baustelleKey }). Toujours normaliser,
+// sinon un Beleg multi restait « pauschal » (coûts comptés DEUX fois).
+export function zuordnungZiele(z) {
+  if (!z) return [];
+  if (Array.isArray(z.ziele)) return z.ziele.filter((x) => x && x.baustelleKey);
+  if (z.baustelleKey) return [{ baustelleKey: z.baustelleKey, baustelle: z.baustelle || "" }];
+  return [];
+}
+
 // ---------- Statuts (miroir de l'enum kraftstoff_status P3) ----------
 export const KRAFTSTOFF_STATUS = [
   "eingereicht", "angenommen", "abgelehnt",
@@ -524,7 +536,7 @@ export function kraftstoffProBaustelle(fuelreq, {
   const belegAnfrageIds = new Set();
   if (kastenKey) {
     for (const [belegId, z] of Object.entries(tankbelegZuordnung || {})) {
-      if (!z || z.baustelleKey !== kastenKey) continue;
+      if (!z || !zuordnungZiele(z).some((t) => t.baustelleKey === kastenKey)) continue;
       const b = belegById.get(belegId);
       const tx = b && txById.get(b.transaktionId);
       if (tx && anfById.has(tx.anfrageId)) belegAnfrageIds.add(tx.anfrageId);
@@ -652,7 +664,9 @@ export function tankbelegeLeitstand({ anfragen = [], zuordnung = {}, kaesten = [
     const z = (zuordnung || {})[b.id] || null;
     const auto = tankbelegAutoBaustelle(a, kaesten);
     let status, baustelleKey, baustelle;
-    if (z && z.baustelleKey) { status = "manuell"; baustelleKey = z.baustelleKey; baustelle = z.baustelle || ""; }
+    const zz = zuordnungZiele(z);
+    if (zz.length) { status = "manuell"; baustelleKey = zz[0].baustelleKey;
+      baustelle = zz.length > 1 ? zz.map((t) => t.baustelle || t.baustelleKey).join(" + ") : (zz[0].baustelle || ""); }
     else if (auto) { status = "auto"; baustelleKey = auto.key; baustelle = auto.baustelle; }
     else if (a.besonderheit) { status = "pauschal"; baustelleKey = null; baustelle = ""; }
     else { status = "offen"; baustelleKey = null; baustelle = ""; }
@@ -693,7 +707,7 @@ export function pauschalKraftstoff(fuelreq, { kaesten = [], tankbelegZuordnung =
     const tx = txByAnfrage.get(a.id);
     const beleg = tx ? belegByTx.get(tx.id) : null;
     const belegId = beleg ? beleg.id : null;
-    if (belegId && Z[belegId] && Z[belegId].baustelleKey) continue; // override manuel
+    if (belegId && zuordnungZiele(Z[belegId]).length) continue; // zugeordnet (mono OU multi) → nicht pauschal
     if (tankbelegAutoBaustelle(a, kaesten)) continue;               // rattachable → pas pauschal
     pool.push({ anfrageId: a.id, belegId, maName: a.name || a.maId,
       betrag: betragDerAnfrage(a), fahrt: a.besonderheitGrund || a.zielAdresse || "" });
