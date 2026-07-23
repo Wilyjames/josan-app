@@ -18,6 +18,31 @@ const json = (obj: unknown, status = 200) =>
 const clean = (s: unknown) => String(s ?? "").trim();
 const slugKV = (s: string) => clean(s).toLowerCase();
 
+// Les semaines sont stockées COMPRESSÉES (packWeek, src/lib/woche.js :
+// blocks = { a, rn, t(titles), d(days[10]), p(pers), m(mat) }). Réplique
+// fidèle d'unpackWeek — tolérante à un éventuel format déjà déplié.
+const unpackWeek = (x: any) => {
+  if (!x || !Array.isArray(x.blocks)) return x;
+  const packed = x.blocks.length > 0 && x.blocks[0] && ("d" in x.blocks[0] || "t" in x.blocks[0]) && !("days" in x.blocks[0]);
+  if (!packed) return x;
+  return {
+    tag: x.tag, monday: x.monday,
+    blocks: x.blocks.map((b: any) => ({
+      addr: b.a || "",
+      titles: b.t || Array(7).fill(""),
+      days: (b.d || []).map((a: any[]) => ({
+        uhrzeit: a?.[0] || "", kunde: a?.[1] || "", anr: a?.[2] || "",
+        ln: a?.[3] || "", status: a?.[6] || "", kritisch: a?.[7] || "", tp: a?.[8] || "",
+      })),
+      pers: (b.p || []).map((r: any[]) => ({
+        perDay: (r || []).map((y: any[]) => ({
+          funktion: y?.[0] || "", gemeldet: y?.[1] || "", abgerechnet: y?.[2] || "", auto: y?.[3] || "",
+        })),
+      })),
+    })),
+  };
+};
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   if (req.method !== "POST") return json({ error: "POST attendu" }, 405);
@@ -95,7 +120,7 @@ Deno.serve(async (req) => {
       s === "Storniert" ? "storniert" : String(s || "").startsWith("Ausfallschicht") ? "ausfall" : "geplant";
 
     for (const tag of planIndex) {
-      const w = await kv("plan:week:" + tag);
+      const w = unpackWeek(await kv("plan:week:" + tag));
       if (!w || !Array.isArray(w.blocks) || !w.monday) continue;
       const montag = new Date(w.monday);
       if (isNaN(montag.getTime())) continue;
