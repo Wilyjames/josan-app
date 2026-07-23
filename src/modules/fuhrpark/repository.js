@@ -54,7 +54,7 @@ const uid = () =>
     : "fp-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
 
 const LEER = { fahrzeuge: [], zuordnungen: [], einstellungen: {}, ereignisse: [], kfzKosten: [], versicherungen: [],
-  fuehrerscheine: {}, protokolle: [], dokumente: [] }; // Wortlaut 23.07 : Führerschein-DB + Protokolle + Fahrzeugpostfach
+  fuehrerscheine: {}, protokolle: [], dokumente: [], fahrzeugAnfragen: [] }; // Wortlaut 23.07
 /** Compat : les seeds P3 antérieurs stockaient un tableau nu de véhicules. */
 const norm = (s) => Array.isArray(s) ? { ...LEER, fahrzeuge: s } : { ...LEER, ...(s || {}) };
 
@@ -77,6 +77,7 @@ const kv = {
       fuehrerscheine: S.fuehrerscheine || {},
       protokolle: S.protokolle || [],
       dokumente: S.dokumente || [],
+      fahrzeugAnfragen: S.fahrzeugAnfragen || [],
     };
   },
 
@@ -336,6 +337,31 @@ const kv = {
     return { id };
   },
 
+  // ---------- Wortlaut 23.07 (10) : FAHRZEUG-ANFRAGE du Mitarbeiter ----------
+  async fahrzeugAnfrageStellen({ maId, maName, grund }) {
+    const S = norm(await sGet(FUHRPARK_KEY, null));
+    if (!clean(maName)) throw new Error("Mitarbeiter fehlt");
+    if (!clean(grund)) throw new Error("Grund ist Pflicht");
+    const neu = { id: uid(), maId: maId || null, maName: clean(maName), grund: clean(grund),
+      status: "offen", createdAt: new Date().toISOString() };
+    await sSet(FUHRPARK_KEY, { ...S, fahrzeugAnfragen: [...(S.fahrzeugAnfragen || []), neu] });
+    fpMelden({ an: "dispo:fuhrpark", typ: "fz_anfrage", prioritaet: "hoch",
+      id: "fz-anfrage:" + neu.id, titel: "Fahrzeug-Anfrage",
+      text: `${neu.maName} — ${neu.grund.slice(0, 90)}`, ziel: { view: "fzprotokoll" } });
+    return neu;
+  },
+  async fahrzeugAnfrageErledigen({ id, antwort }) {
+    const S = norm(await sGet(FUHRPARK_KEY, null));
+    const alt = (S.fahrzeugAnfragen || []).find((a) => a.id === id);
+    if (!alt) throw new Error("Anfrage nicht gefunden");
+    const neu = { ...alt, status: "erledigt", antwort: clean(antwort) || null, erledigtAm: new Date().toISOString() };
+    await sSet(FUHRPARK_KEY, { ...S, fahrzeugAnfragen: S.fahrzeugAnfragen.map((a) => (a.id === id ? neu : a)) });
+    if (neu.maId) fpMelden({ an: "ma:" + neu.maId, typ: "fz_anfrage", prioritaet: "normal",
+      id: "fz-anfrage:" + id, titel: "Fahrzeug-Anfrage beantwortet",
+      text: neu.antwort || "Deine Fahrzeug-Anfrage wurde bearbeitet.", ziel: { tab: "profil" } });
+    return neu;
+  },
+
   // ---------- Wortlaut 23.07 : Übergabe/Rückgabe-Protokoll (signé) ----------
   //  Remise/restitution EN ENTREPRISE, protocole dans l'app, signature sur
   //  téléphone, clause Schäden/Strafen. selbstAbholung = flux QR sans Manager
@@ -512,6 +538,8 @@ export const fuhrparkRepository = {
   // (KV modèle de lecture ; miroir tables avec la bascule, comme le reste).
   async fuehrerscheinSetzen(maId, daten) { return kv.fuehrerscheinSetzen(maId, daten); },
   async fahrzeugDokumentAnlegen(args) { return kv.fahrzeugDokumentAnlegen(args); },
+  async fahrzeugAnfrageStellen(args) { return kv.fahrzeugAnfrageStellen(args); },
+  async fahrzeugAnfrageErledigen(args) { return kv.fahrzeugAnfrageErledigen(args); },
   async fahrzeugDokumentLoeschen(id) { return kv.fahrzeugDokumentLoeschen(id); },
   async protokollAnlegen(args) { return kv.protokollAnlegen(args); },
   async panneMelden(args) { return kv.panneMelden(args); },

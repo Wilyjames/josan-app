@@ -492,6 +492,93 @@ function ProtokollListe({ fp, toast }) {
   );
 }
 
+// ---- Wortlaut 23.07 (9) : MENUS PRINCIPAUX — Übergabe-Protokolle,
+//      Fahrzeugpostfach et Führerscheine sont des vues à part entière. ----
+function ProtokollTab({ fp, mitarbeiter, toast }) {
+  const [protFz, setProtFz] = useState(null);
+  const [postfach, setPostfach] = useState(null);
+  const maVon = (id) => (mitarbeiter || []).find((m) => m.id === id) || null;
+  const offeneAnfragen = (fp.fahrzeugAnfragen || []).filter((a) => a.status === "offen");
+  const beantworten = async (a) => {
+    const antwort = window.prompt(tt("Antwort an") + " " + a.maName + " (optional):") || "";
+    try { await fp.fahrzeugAnfrageErledigen({ id: a.id, antwort });
+      toast && toast("✓ " + tt("Anfrage beantwortet — der Mitarbeiter wurde benachrichtigt")); }
+    catch (e) { toast && toast(tt(e.message), "err"); }
+  };
+  return (<>
+    {offeneAnfragen.length > 0 && <section className="sec">
+      <div className="sec-h"><span className="sec-n">🙋</span>
+        <span className="sec-t">{tt("FAHRZEUG-ANFRAGEN DER MITARBEITER")} ({offeneAnfragen.length})</span></div>
+      <div className="sec-b"><div className="kf-liste">
+        {offeneAnfragen.map((a) => (
+          <div key={a.id} className="kf-item orange">
+            <div className="kf-item-h"><b className="kf-item-t">🙋 {a.maName}</b>
+              <span className="grow" /><span className="kf-chip grau">📅 {dateLabel(new Date(a.createdAt))}</span>
+              <button className="btn-prim fp-einst-btn no-print" onClick={() => beantworten(a)}>✓ {tt("Beantworten")}</button></div>
+            <div className="kf-item-g">{a.grund}</div>
+          </div>
+        ))}
+      </div></div>
+    </section>}
+    <section className="sec">
+      <div className="sec-h"><span className="sec-n">📝</span>
+        <span className="sec-t">{tt("ÜBERGABE / RÜCKGABE JE FAHRZEUG")} ({fp.fahrzeuge.length})</span></div>
+      <div className="sec-b">
+        <div className="hint">{tt("Übergabe und Rückgabe finden im Betrieb statt: Protokoll in der App, Unterschrift auf dem Telefon — oder das PAPIER-Protokoll hier hochladen. Der QR am Fahrzeug erlaubt die Übernahme, wenn der Manager nicht da ist.")}</div>
+        <div className="kf-liste" style={{ marginTop: 10 }}>
+          {fp.fahrzeuge.map((f) => {
+            const fahrer = f.mitarbeiterId ? maVon(f.mitarbeiterId) : null;
+            return (
+              <div key={f.id} className="kf-item">
+                <div className="kf-item-h"><b className="kf-item-t">🚗 {f.kennzeichen}{f.name ? ` · ${f.name}` : ""}</b>
+                  <span className="grow" />
+                  {fahrer ? <span className="kf-chip blau">👤 {fahrer.name}</span> : <span className="kf-chip grau">{tt("frei")}</span>}</div>
+                <div className="kf-lt-akt no-print" style={{ flexWrap: "wrap", gap: 6, marginTop: 6 }}>
+                  <button className="btn-prim fp-einst-btn" onClick={() => setProtFz(f)}>📝 {tt("Protokoll unterschreiben")}</button>
+                  <button className="btn-ghost sm" onClick={() => setPostfach({ f, artStart: "uebergabeprotokoll" })}>📥 {tt("Papier-Protokoll hochladen")}</button>
+                  <button className="btn-ghost sm" onClick={() => druckeQrEtiketten([{ value: fzDeepLink(f.id), name: f.kennzeichen, code: f.name || "Fahrzeug", sub: tt("Scannen: Übernahme / Rückgabe in der App"), badge: "🚗" }], { titel: `Fahrzeug-QR · ${f.kennzeichen}` })}>🖨 {tt("Fahrzeug-QR")}</button>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+    <ProtokollListe fp={fp} toast={toast} />
+    {protFz && <FahrzeugProtokollSheet fahrzeug={protFz} fp={fp} mitarbeiter={mitarbeiter}
+      wer="Fuhrpark-Manager" toast={toast} onClose={() => setProtFz(null)} />}
+    {postfach && <FahrzeugPostfach f={postfach.f} fp={fp} wer="Fuhrpark-Manager"
+      artStart={postfach.artStart} toast={toast} onClose={() => setPostfach(null)} />}
+  </>);
+}
+
+function PostfachTab({ fp, toast }) {
+  const [postfach, setPostfach] = useState(null);
+  return (<>
+    <section className="sec">
+      <div className="sec-h"><span className="sec-n">📮</span>
+        <span className="sec-t">{tt("FAHRZEUGPOSTFACH — JE FAHRZEUG")} ({fp.fahrzeuge.length})</span></div>
+      <div className="sec-b">
+        <div className="hint">{tt("Jedes Fahrzeug hat sein Postfach: ALLE Dokumente des Autos an einem Ort — Übergabeprotokolle, Fahrzeugschein, Versicherung, TÜV, Rechnungen.")}</div>
+        <div className="kf-liste" style={{ marginTop: 10 }}>
+          {fp.fahrzeuge.map((f) => {
+            const n = (fp.dokumente || []).filter((d) => d.fahrzeugId === f.id).length;
+            return (
+              <div key={f.id} className="kf-item">
+                <div className="kf-item-h"><b className="kf-item-t">🚗 {f.kennzeichen}{f.name ? ` · ${f.name}` : ""}</b>
+                  <span className="grow" />
+                  <span className={"kf-chip " + (n ? "blau" : "grau")}>{n} {tt("Dokument(e)")}</span>
+                  <button className="btn-prim fp-einst-btn no-print" onClick={() => setPostfach(f)}>📮 {tt("Postfach öffnen")}</button></div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+    {postfach && <FahrzeugPostfach f={postfach} fp={fp} wer="Fuhrpark-Manager" toast={toast} onClose={() => setPostfach(null)} />}
+  </>);
+}
+
 function ZuordnungTab({ fp, mitarbeiter, toast }) {
   const [protFz, setProtFz] = useState(null);
   const [postfach, setPostfach] = useState(null); // {f, artStart}
@@ -1010,6 +1097,10 @@ export default function FuhrparkBereich({ view, mitarbeiter, data, toast }) {
 
   switch (view) {
     case "fzzuord":    return <ZuordnungTab fp={fp} mitarbeiter={ma} toast={toast} />;
+    // Wortlaut 23.07 (9) : le paquet Fuhrpark en MENUS PRINCIPAUX.
+    case "fzprotokoll": return <ProtokollTab fp={fp} mitarbeiter={ma} toast={toast} />;
+    case "fzpostfach":  return <PostfachTab fp={fp} toast={toast} />;
+    case "fzfuehrerschein": return <FuehrerscheinPanel fp={fp} mitarbeiter={ma} toast={toast} />;
     case "fzwartung":  return <WartungTab fp={fp} />;
     case "fzereignis": return <EreignisseTab fp={fp} toast={toast} />;
     case "fzfahrten":  return <FahrtenTab fp={fp} mitarbeiter={ma} data={data} />;

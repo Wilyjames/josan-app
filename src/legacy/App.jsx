@@ -904,7 +904,7 @@ const NAVG=[
  ["MEINE AUFGABEN",[["todos","Meine Aufgaben",I.inbox]]],
  // P5 : profil Fuhrpark — SÉPARÉ de Kraftstoff (Wortlaut 17.07/18.07),
  // menus ultra-détaillés. Ces vues n'apparaissent que pour fuhrpark (+ GF/Admin).
- ["FUHRPARK",[["fzliste","Fahrzeugliste",I.grid],["fzzuord","Auto ↔ Mitarbeiter",I.users],["fzwartung","TÜV & Wartung",I.clock],["fzereignis","Ereignisse",I.alert],["fzfahrten","Fahrten je Fahrzeug",I.chart],["fzversicherung","Versicherung",I.doc],["fzkosten","Kfz-Kosten",I.euro]]],
+ ["FUHRPARK",[["fzliste","Fahrzeugliste",I.grid],["fzzuord","Auto ↔ Mitarbeiter",I.users],["fzprotokoll","Übergabe-Protokolle",I.doc],["fzpostfach","Fahrzeugpostfach",I.inbox],["fzfuehrerschein","Führerscheine",I.user],["fzwartung","TÜV & Wartung",I.clock],["fzereignis","Ereignisse",I.alert],["fzfahrten","Fahrten je Fahrzeug",I.chart],["fzversicherung","Versicherung",I.doc],["fzkosten","Kfz-Kosten",I.euro]]],
  // P5 : profil Verwaltung — cinq menus détaillés (Dokumente pilote le blocage
  // planbar J-30/J-7 ; les Kosten remontent au Statistiker ; medizinisch = DSGVO).
  ["PERSONAL & KOSTEN",[["dokumente","Dokumente & Scheine",I.doc],["schulungen","Schulungen",I.check],["urlaubverw","Urlaub",I.calc],["kosten","Kosten",I.euro],["psakleidung","PSA & Kleidung",I.box],["medizinisch","Medizin. Unterlagen",I.users]]],
@@ -1198,7 +1198,7 @@ function Dispo(props){
             six menus détaillés dans un seul composant routé par `view` :
             Fahrzeugliste, Zuordnung Auto↔MA, TÜV & Wartung, Ereignisse,
             Fahrten je Fahrzeug (aus Einsatzplan + Anfragen), Kfz-Kosten. */}
-        {["fzliste","fzzuord","fzwartung","fzereignis","fzfahrten","fzversicherung","fzkosten"].includes(view)&&
+        {["fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzwartung","fzereignis","fzfahrten","fzversicherung","fzkosten"].includes(view)&&
           <FuhrparkBereich view={view} mitarbeiter={data.stammdaten.mitarbeiter} data={data} toast={props.toast}/>}
         {/* P5 : profil Verwaltung — cinq menus détaillés (un seul composant routé
             par `view` : Dokumente/planbar, Schulungen, Urlaub, Kosten, medizinisch DSGVO). */}
@@ -4633,6 +4633,13 @@ function MaFahrzeugPanel({me,toast,sichtbar,fzDeepId,onFzConsumed}){
     try{await fp.panneMelden({fahrzeugId:fz.id,maId:me?.id,maName:me?.name,beschreibung:b});
       toast&&toast("✓ "+tt("Panne gemeldet — der Fuhrpark wurde benachrichtigt"));}
     catch(e){toast&&toast(tt(e.message),"err");}};
+  // Wortlaut 23.07 (10) : le MA peut DEMANDER un véhicule au Fuhrpark.
+  const fahrzeugAnfragen=async()=>{
+    const g=window.prompt(tt("Wofür brauchst du ein Fahrzeug? (Zeitraum, Baustelle, Grund — Pflicht)"));
+    if(g==null||!clean(g))return;
+    try{await fp.fahrzeugAnfrageStellen({maId:me?.id,maName:me?.name,grund:g});
+      toast&&toast("✓ "+tt("Fahrzeug-Anfrage gesendet — der Fuhrpark meldet sich"));}
+    catch(e){toast&&toast(tt(e.message),"err");}};
   return(<>
     {sichtbar&&<Sec n="🚗" t={tt("MEIN FAHRZEUG")}
       sub={tt("Übernahme und Rückgabe finden im Betrieb statt — Protokoll in der App, Unterschrift auf dem Telefon. Ist der Fuhrpark-Manager nicht da: QR-Code am Fahrzeug scannen.")}>
@@ -4642,8 +4649,14 @@ function MaFahrzeugPanel({me,toast,sichtbar,fzDeepId,onFzConsumed}){
         <div className="kf-lt-akt" style={{flexWrap:"wrap",gap:6,marginTop:6}}>
           <button className="btn-ghost sm" onClick={()=>setSheetFz(meins)}>📝 {tt("Rückgabe / Protokoll")}</button>
           <button className="btn-ghost sm" onClick={()=>panneMelden(meins)}>⚠ {tt("Panne melden")}</button>
+          <button className="btn-ghost sm" onClick={fahrzeugAnfragen}>🙋 {tt("Fahrzeug anfragen")}</button>
         </div>
-      </div>:<div className="hint">{tt("Aktuell ist dir kein Fahrzeug zugeordnet — zum Übernehmen den QR-Code am Fahrzeug scannen.")}</div>}
+      </div>:<div>
+        <div className="hint">{tt("Aktuell ist dir kein Fahrzeug zugeordnet — zum Übernehmen den QR-Code am Fahrzeug scannen.")}</div>
+        <div className="kf-lt-akt" style={{marginTop:8}}>
+          <button className="btn-prim" style={{width:"auto"}} onClick={fahrzeugAnfragen}>🙋 {tt("Fahrzeug anfragen")}</button>
+        </div>
+      </div>}
     </Sec>}
     {sheetFz&&<FahrzeugProtokollSheet fahrzeug={sheetFz} fp={fp} wer={me?.name||""}
       selbst maVorgabe={{id:me?.id,name:me?.name}} toast={toast} onClose={()=>setSheetFz(null)}/>}

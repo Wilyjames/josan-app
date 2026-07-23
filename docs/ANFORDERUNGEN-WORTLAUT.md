@@ -203,3 +203,7 @@ ADMINISTRATOR : accès à TOUT dans l'app et à TOUS les profils de n'importe qu
 « pour les carburant qui ont ete envoyer aux mitarbeiter dont les schicht ont ete storniert , ou ausfallschicht doivent etre remboursés par le mitarbeiter..meme le carburant qui ete envoyer a un mitarbeiter qui nes pas aller au schicht doit etre remboursé ..ameliore le systeme »
 
 [→ (8) KRAFTSTOFF-RÜCKZAHLUNG : le carburant DÉJÀ ENVOYÉ à un Mitarbeiter doit être REMBOURSÉ par lui quand (a) son Schicht a été STORNIERT, (b) c'est devenu une AUSFALLSCHICHT, ou (c) le Mitarbeiter n'est PAS ALLÉ au Schicht. Améliorer le système : détection automatique + demande de remboursement + suivi jusqu'au remboursement.]
+
+« non ca doit etre des menus principaux..pas cacher... » / « tout ca doit etre dans le menu principal..tout le paquet führpark..et meme chez le mitarbeiter il doit pouvoir faire un anfrage... »
+
+[→ (9) TOUT le paquet Fuhrpark en MENUS PRINCIPAUX du tiroir (pas enfoui dans une vue) : Übergabe-Protokolle, Fahrzeugpostfach, Führerscheine — en plus des menus existants. (10) Le MITARBEITER peut faire une FAHRZEUG-ANFRAGE (demander un véhicule) depuis son profil — le Fuhrpark-Manager est notifié et traite la demande.]
