@@ -144,6 +144,26 @@ export default function DiagnoseView(props) {
     toast && toast(tt("Fehler-Journal geleert"));
   };
 
+  // ---- Bascule tables (23.07) : backfill KV → tables via l'Edge Function
+  //      « backfill » (service_role côté serveur, appelant master/chefin).
+  //      Idempotent (upserts par source_key) — relançable sans doublons.
+  const [bfBusy, setBfBusy] = useState(false);
+  const [bfErgebnis, setBfErgebnis] = useState(null);
+  const backfillStarten = async () => {
+    if (DEMO) { toast && toast(tt("Im Demo-Modus nicht verfügbar"), "warn"); return; }
+    if (!confirm(tt("Tables aus dem KV befüllen? (idempotent — kann mehrfach laufen)"))) return;
+    setBfBusy(true); setBfErgebnis(null);
+    try {
+      const { supabase } = await import("../../../supabase.js");
+      const { data, error } = await supabase.functions.invoke("backfill", { body: { phase: 1 } });
+      if (error) throw new Error(error.message || String(error));
+      if (data && data.error) throw new Error(data.error);
+      setBfErgebnis(data && data.stats ? data.stats : { ok: 1 });
+      toast && toast("✓ " + tt("Backfill abgeschlossen"));
+    } catch (e) { toast && toast(tt(e.message || "Backfill fehlgeschlagen"), "err"); }
+    setBfBusy(false);
+  };
+
   // ---- Datensicherung (Backup / Wiederherstellung) — Wortlaut « restauration » ----
   const [bkBusy, setBkBusy] = useState(false);
   const backupSpeichern = async () => {
@@ -298,6 +318,14 @@ export default function DiagnoseView(props) {
           <div className="dg-kv"><span>{tt("Datenquelle")}</span><b>{sync.backendLabel}</b></div>
           <div className="dg-kv"><span>{tt("Demo aktiv")}</span><b>{sync.demo ? tt("ja") : tt("nein")}</b></div>
           <div className="dg-kv"><span>{tt("Letzte Messung")}</span><b>{tsLabel(sync.letzteMessung)}</b></div>
+          {/* Bascule tables (23.07) : backfill KV → tables (Phase 1 — Mitarbeiter,
+              Baustellen, Schichten, Zuweisungen + Bestätigungs-Status). */}
+          <div className="kf-lt-akt no-print" style={{ marginTop: 8, flexWrap: "wrap", gap: 6 }}>
+            <button className="btn-ghost sm" disabled={bfBusy} onClick={backfillStarten}>
+              🔁 {bfBusy ? tt("Befülle Tables …") : tt("Tables aus KV befüllen (Phase 1)")}</button>
+          </div>
+          {bfErgebnis && <div className="fns" style={{ marginTop: 6 }}>
+            ✓ {Object.entries(bfErgebnis).map(([k, v]) => `${k}: ${v}`).join(" · ")}</div>}
         </StatusKarte>
       </div>
 
