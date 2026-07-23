@@ -11,7 +11,22 @@
 //    · fzfahrten  — Fahrten je Fahrzeug (aus Einsatzplan + Anfragen)
 //    · fzkosten   — Kfz-Kosten (Steuer/Versicherung/Leasing/Reparatur)
 // ============================================================
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+
+/** Wortlaut 24.07 : « on clique sur bearbeiten en bas de liste, il faut
+ *  remonter en haut ». Les formulaires des TABLEAUX (Versicherung, Kfz-Kosten)
+ *  restent au-dessus du tableau — on les amène à l'écran au lieu d'obliger
+ *  l'utilisateur à faire défiler (les listes en CARTES, elles, ouvrent le
+ *  formulaire à la place de la carte cliquée). */
+function useFormularSichtbar(offen) {
+  const ref = useRef(null);
+  useEffect(() => {
+    if (!offen || !ref.current) return;
+    try { ref.current.scrollIntoView({ behavior: "smooth", block: "center" }); }
+    catch { ref.current.scrollIntoView(); }
+  }, [offen]);
+  return ref;
+}
 import { tt } from "../../../i18n.js";
 import { dateLabel, isoDay, dayDate } from "../../../lib/dates.js";
 import { clean, euro } from "../../../lib/format.js";
@@ -202,12 +217,18 @@ function FahrzeuglisteTab({ fp, mitarbeiter, toast }) {
         {!fp.laedt && !fp.fahrzeuge.length && !form &&
           <div className="hint">{tt("Noch keine Fahrzeuge — lege das erste an.")}</div>}
         <div className="kf-liste">
-          {form && <FahrzeugFormular start={form} speichern={fp.speichern}
+          {/* Nouveau véhicule : formulaire en tête. ÉDITION : le formulaire
+              remplace la carte cliquée (42 véhicules → plus de remontée en
+              haut de page pour modifier le dernier de la liste). */}
+          {form && !form.id && <FahrzeugFormular start={form} speichern={fp.speichern}
             schliessen={() => setForm(null)} toast={toast} />}
           {fp.fahrzeuge.map((f) => (
-            <FahrzeugKarte key={f.id} f={f} einstellungen={fp.einstellungen} mitarbeiter={mitarbeiter}
-              loeschen={loeschen}
-              bearbeiten={(x) => setForm({ ...LEERES_FORMULAR, ...x, verbrauch: x.verbrauch == null ? "" : x.verbrauch, notiz: x.notiz || "", tuevBis: x.tuevBis || "" })} />
+            form && form.id === f.id
+              ? <FahrzeugFormular key={f.id} start={form} speichern={fp.speichern}
+                  schliessen={() => setForm(null)} toast={toast} />
+              : <FahrzeugKarte key={f.id} f={f} einstellungen={fp.einstellungen} mitarbeiter={mitarbeiter}
+                  loeschen={loeschen}
+                  bearbeiten={(x) => setForm({ ...LEERES_FORMULAR, ...x, verbrauch: x.verbrauch == null ? "" : x.verbrauch, notiz: x.notiz || "", tuevBis: x.tuevBis || "" })} />
           ))}
         </div>
         <div className="hint">{tt("TÜV-Ampel: grün > 30 Tage · orange ≤ 30 · rot ≤ 7 oder abgelaufen. Frühere Erinnerung (J-60/J-30) im Menü „TÜV & Wartung“.")}</div>
@@ -1038,6 +1059,7 @@ function FahrtenTab({ fp, mitarbeiter, data }) {
 // ============================================================
 function VersicherungTab({ fp, toast }) {
   const [form,setForm]=useState(null);
+  const vsRef=useFormularSichtbar(!!form);
   const byId=useMemo(()=>new Map(fp.fahrzeuge.map((f)=>[f.id,f])),[fp.fahrzeuge]);
   const rows=useMemo(()=>[...(fp.versicherungen||[])].sort((a,b)=>String(a.kennzeichen||"").localeCompare(String(b.kennzeichen||""))),[fp.versicherungen]);
   const summe=rows.reduce((s,v)=>s+(Number(v.beitrag)||0)+(Number(v.beitragBisJanuar)||0),0);
@@ -1049,7 +1071,7 @@ function VersicherungTab({ fp, toast }) {
     <div className="sec-b">
       <div className="hint">{tt("Versicherungsnummer, Zeitraum und Beiträge je Fahrzeug. Importierte Daten können geprüft, bearbeitet oder gelöscht werden.")}</div>
       <div className="kf-lt-betraege" style={{marginTop:10}}><div className="kf-lt-b frei"><span className="lbl" style={{margin:0}}>{tt("Gesamte Versicherungsbeiträge")}</span><b>{euro(summe)}</b></div></div>
-      {form&&<div className="kf-item blau" style={{margin:"12px 0"}}><div className="fp-form">
+      {form&&<div ref={vsRef} className="kf-item blau" style={{margin:"12px 0"}}><div className="fp-form">
         <label className="lbl">{tt("Fahrzeug")} *<select className="inp" value={form.fahrzeugId||""} onChange={(e)=>{const f=byId.get(e.target.value);setForm({...form,fahrzeugId:e.target.value,kennzeichen:f?.kennzeichen||""});}}>{fp.fahrzeuge.map((f)=><option key={f.id} value={f.id}>{f.kennzeichen} · {f.name||"—"}</option>)}</select></label>
         <label className="lbl">{tt("Versicherungsnummer")} *<input className="inp" value={form.versicherungsnummer||""} onChange={(e)=>setForm({...form,versicherungsnummer:e.target.value})}/></label>
         <label className="lbl">{tt("Von")}<input className="inp" type="date" value={form.von||""} onChange={(e)=>setForm({...form,von:e.target.value})}/></label>
@@ -1071,6 +1093,7 @@ function VersicherungTab({ fp, toast }) {
 // ============================================================
 function KfzKostenTab({ fp, toast }) {
   const [form, setForm] = useState(null);
+  const kkRef = useFormularSichtbar(!!form);
   const summe = kfzKostenSumme(fp.kfzKosten);
   const nachArt = useMemo(() => kfzKostenNachArt(fp.kfzKosten), [fp.kfzKosten]);
   const rows = useMemo(() => kfzKostenAngereichert(fp.kfzKosten, fp.fahrzeuge), [fp.kfzKosten, fp.fahrzeuge]);
@@ -1107,7 +1130,7 @@ function KfzKostenTab({ fp, toast }) {
         </div>
 
         {form && (
-          <div className="kf-item blau" style={{ margin: "12px 0" }}>
+          <div ref={kkRef} className="kf-item blau" style={{ margin: "12px 0" }}>
             <div className="fp-form">
               <label className="lbl">{tt("Kostenart")} *
                 <select className="inp" value={form.art} onChange={(e) => setForm({ ...form, art: e.target.value })}>

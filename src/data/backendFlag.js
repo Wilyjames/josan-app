@@ -65,6 +65,28 @@ export async function pruefeBereitschaft() {
   return (data && data.pruefung) || {};
 }
 
+/** System-Health : le jeton de connexion porte-t-il le rôle v2 ?
+ *  Décisif : profiles.rolle n'a d'effet QUE si le hook « Custom Access Token »
+ *  est activé (Dashboard → Authentication → Hooks). Sans lui, authorize() est
+ *  toujours faux et toute lecture tables soumise à un rôle renvoie du vide.
+ *  On lit le claim directement dans le jeton de la session en cours. */
+export async function pruefeJwtRolle() {
+  const supabase = await sb();
+  const { data } = await supabase.auth.getSession();
+  const token = data && data.session && data.session.access_token;
+  if (!token) return { angemeldet: false };
+  try {
+    const teil = token.split(".")[1];
+    const claims = JSON.parse(decodeURIComponent(escape(atob(teil.replace(/-/g, "+").replace(/_/g, "/")))));
+    return {
+      angemeldet: true,
+      userRole: claims.user_role || null,
+      hookAktiv: !!claims.user_role,
+      ausgestelltAm: claims.iat ? new Date(claims.iat * 1000).toISOString() : null,
+    };
+  } catch (e) { return { angemeldet: true, fehler: String(e.message || e) }; }
+}
+
 /** System-Health : attribue les rôles v2 (profiles.rolle) depuis les rôles v1.
  *  Sans cette colonne, le claim JWT user_role est absent → authorize() faux →
  *  écrans vides en lecture tables. N'affecte PAS l'app (qui lit role/drole).

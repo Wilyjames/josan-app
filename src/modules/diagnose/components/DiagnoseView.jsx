@@ -181,8 +181,9 @@ export default function DiagnoseView(props) {
   const rfPruefen = async () => {
     setRfBusy(true);
     try {
-      const { pruefeBereitschaft } = await import("../../../data/backendFlag.js");
-      setRfPruef(await pruefeBereitschaft());
+      const { pruefeBereitschaft, pruefeJwtRolle } = await import("../../../data/backendFlag.js");
+      const [p, j] = await Promise.all([pruefeBereitschaft(), pruefeJwtRolle()]);
+      setRfPruef({ ...p, jwt: j });
     } catch (e) { toast && toast(tt(e.message || "Prüfung fehlgeschlagen"), "err"); }
     setRfBusy(false);
   };
@@ -406,6 +407,13 @@ export default function DiagnoseView(props) {
           </div>}
           {rfPruef && <div className="fns" style={{ marginTop: 6, overflowWrap: "anywhere" }}>
             <div>{tt("Konten")}: <b>{rfPruef.konten}</b> · {tt("ohne v2-Rolle")}: <b>{rfPruef.ohneRolleV2}</b> · {tt("MA ohne Verknüpfung")}: <b>{rfPruef.maOhneMitarbeiterLink}</b></div>
+            {/* Décisif : sans le hook « Custom Access Token », profiles.rolle
+                n'atteint jamais le jeton → authorize() faux → écrans vides. */}
+            {rfPruef.jwt && <div style={{ marginTop: 4 }}>
+              {rfPruef.jwt.hookAktiv
+                ? `✅ ${tt("Token-Rolle")}: ${rfPruef.jwt.userRole}`
+                : `⛔ ${tt("Token OHNE Rolle — Hook „Custom Access Token“ im Supabase-Dashboard aktivieren (Authentication → Hooks)")}`}
+            </div>}
             <div style={{ marginTop: 4 }}>{Object.entries(rfPruef.bereit || {}).map(([d, ok]) =>
               `${ok ? "✅" : "⛔"} ${d}`).join(" · ")}</div>
             {rfPruef.ohneRolleV2 > 0 && <div style={{ marginTop: 4, opacity: .8 }}>
