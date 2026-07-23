@@ -1,6 +1,9 @@
 // Edge Function "backfill" — remplit les TABLES v2 depuis le KV app_state.
-// Phase 1 (bascule 23.07) : mitarbeiter + lien profiles.mitarbeiter_uuid +
-//   baustellen + schichten + zuweisungen (avec statut Bestätigung depuis conf2).
+// Phase 1 (bascule 23-24.07) : mitarbeiter + lien profiles.mitarbeiter_uuid +
+//   baustellen + schichten + zuweisungen — au FORMAT CANONIQUE du repository
+//   planung (source_key `plan:<tag>:b<bi>:t<d>`, sidecar notiz v2kv, enums
+//   schicht_status réels) : le backfill et le miroir Doppelschreiben écrivent
+//   EXACTEMENT les mêmes lignes (idempotence croisée, lecture readWeekTables).
 // Phase 2 (bascule 24.07) : Fuhrpark (fahrzeuge, zuordnungen, ereignisse,
 //   kfz-kosten) + Kraftstoff (anfragen, transaktionen, tankbelege, konto-
 //   bewegungen). body {phase:1|2|"alle"} — défaut "alle".
@@ -20,7 +23,12 @@ const json = (obj: unknown, status = 200) =>
   new Response(JSON.stringify(obj), { status, headers: { ...CORS, "Content-Type": "application/json" } });
 
 const clean = (s: unknown) => String(s ?? "").trim();
-const slugKV = (s: string) => clean(s).toLowerCase();
+// Réplique fidèle de slug() (src/lib/format.js) — les clés bst: doivent
+// coïncider au caractère près avec celles du miroir writeWeekTables.
+const DIAKRITIKA = new RegExp("[\\u0300-\\u036f]", "g"); // plage explicite (encodage-sûr)
+const slug = (s: unknown) => clean(s).toLowerCase().normalize("NFD")
+  .replace(DIAKRITIKA, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const isX = (s: unknown) => clean(s).toUpperCase() === "X";
 const oderNull = (s: unknown) => clean(s) || null;
 const zahlOderNull = (x: unknown) => (x == null || String(x) === "" || isNaN(+String(x)) ? null : +String(x));
 /** Restreint une valeur à un enum Postgres (une valeur hors liste ferait
@@ -40,20 +48,34 @@ const unpackWeek = (x: any) => {
   return {
     tag: x.tag, monday: x.monday,
     blocks: x.blocks.map((b: any) => ({
-      addr: b.a || "",
+      addr: b.a || "", rechnr: b.rn || "",
       titles: b.t || Array(7).fill(""),
       days: (b.d || []).map((a: any[]) => ({
-        uhrzeit: a?.[0] || "", kunde: a?.[1] || "", anr: a?.[2] || "",
-        ln: a?.[3] || "", status: a?.[6] || "", kritisch: a?.[7] || "", tp: a?.[8] || "",
+        uhrzeit: a?.[0] || "", kunde: a?.[1] || "", anr: a?.[2] || "", ln: a?.[3] || "",
+        lo: a?.[4] || "", re: a?.[5] || "", status: a?.[6] || "", kritisch: a?.[7] || "",
+        tp: a?.[8] || "", ap: a?.[9] || "",
       })),
       pers: (b.p || []).map((r: any[]) => ({
         perDay: (r || []).map((y: any[]) => ({
           funktion: y?.[0] || "", gemeldet: y?.[1] || "", abgerechnet: y?.[2] || "", auto: y?.[3] || "",
         })),
       })),
+      mat: (b.m || []).map((a: any[]) => ({
+        tag: a?.[0], name: a?.[1] || "", menge: a?.[2], status: a?.[3] || "", standort: a?.[4] || "",
+      })),
     })),
   };
 };
+
+// Réplique de schichtStatusEnum (src/data/repositories/planung.js) — enum réel
+// de la base : geplant/bestaetigt/storniert/ausfall_bezahlt/ausfall_unbezahlt/
+// abgeschlossen. "" et "Problem" → geplant (statut v1 conservé dans v2kv).
+const schichtStatusEnum = (s: string) => ({
+  "Erfolgreich": "abgeschlossen",
+  "Ausfallschicht bezahlt": "ausfall_bezahlt",
+  "Ausfallschicht unbezahlt": "ausfall_unbezahlt",
+  "Storniert": "storniert",
+} as Record<string, string>)[clean(s)] || "geplant";
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
@@ -85,7 +107,7 @@ Deno.serve(async (req) => {
     };
     const stamm = (await kv("app:stammdaten")) || {};
     const maListe = Array.isArray(stamm.mitarbeiter) ? stamm.mitarbeiter : [];
-    const stats: Record<string, unknown> = { version: 4, phase };
+    const stats: Record<string, unknown> = { version: 5, phase };
 
     // ---- 1) mitarbeiter (source_key = id KV) — toujours exécuté : les deux
     //         phases ont besoin du mapping id KV → uuid. ----
@@ -101,21 +123,20 @@ Deno.serve(async (req) => {
       if (error) return json({ error: "mitarbeiter: " + error.message, stats }, 500);
       stats.mitarbeiter = (stats.mitarbeiter as number) + Math.min(100, maRows.length - i);
     }
-    const { data: maDb } = await admin.from("mitarbeiter").select("id,source_key").not("source_key", "is", null);
-    const maUuid = new Map((maDb || []).map((r: any) => [r.source_key, r.id]));
-    const maUuidVonName = (name: string) => {
-      const m = maListe.find((x: any) => clean(x.name).toLowerCase() === clean(name).toLowerCase());
-      return m ? maUuid.get(m.id) || null : null;
-    };
+    const { data: maDb } = await admin.from("mitarbeiter").select("id,source_key,name");
+    const maUuid = new Map((maDb || []).filter((r: any) => r.source_key).map((r: any) => [r.source_key, r.id]));
+    const maUuidJeName = new Map((maDb || []).map((r: any) => [clean(r.name).toLowerCase(), r.id]));
+    const maUuidVonName = (name: string) => maUuidJeName.get(clean(name).toLowerCase()) || null;
 
     // =========================================================================
-    //  PHASE 1 — profiles-Link + baustellen + schichten + zuweisungen
+    //  PHASE 1 — profiles-Link + baustellen + schichten + zuweisungen au
+    //  format CANONIQUE du repository planung (weekToRows).
     // =========================================================================
     if (p1) {
       const planIndex: string[] = (await kv("plan:index")) || [];
       const conf2 = (await kv("state:conf2")) || {};
       Object.assign(stats, { profileLinks: 0, baustellen: 0, schichten: 0, zuweisungen: 0,
-        wochen: planIndex.length, wochenFehlt: 0, tageAktiv: 0 });
+        wochen: planIndex.length, wochenFehlt: 0, tageAktiv: 0, altFormatBereinigt: 0 });
 
       const { data: profs } = await admin.from("profiles").select("id,mitarbeiter_id,mitarbeiter_uuid");
       for (const p of profs || []) {
@@ -127,11 +148,10 @@ Deno.serve(async (req) => {
       }
 
       const bstUuid = new Map<string, string>();
-      const holeBaustelle = async (name: string, addr: string | null) => {
-        const key = "bst:" + slugKV(name);
+      const holeBaustelle = async (key: string, name: string, addr: string | null, rechnr: string | null) => {
         if (bstUuid.has(key)) return bstUuid.get(key)!;
         const { data, error } = await admin.from("baustellen")
-          .upsert({ source_key: key, name, adresse: addr || null }, { onConflict: "source_key" })
+          .upsert({ source_key: key, name, adresse: addr, auftrag_nr: rechnr }, { onConflict: "source_key" })
           .select("id").single();
         if (error || !data) throw new Error("baustellen: " + (error?.message || "?"));
         bstUuid.set(key, data.id);
@@ -142,50 +162,101 @@ Deno.serve(async (req) => {
         const m = String(uhrzeit || "").match(/(\d{1,2})[:.](\d{2})\s*-\s*(\d{1,2})[:.](\d{2})/);
         return m ? { von: `${m[1].padStart(2, "0")}:${m[2]}`, bis: `${m[3].padStart(2, "0")}:${m[4]}` } : { von: null, bis: null };
       };
-      const schichtStatus = (s: string) =>
-        s === "Storniert" ? "storniert" : String(s || "").startsWith("Ausfallschicht") ? "ausfall" : "geplant";
+      const persLeer = (pd: any) => !(pd && (pd.funktion || pd.gemeldet || pd.abgerechnet || pd.auto));
 
       for (const tag of planIndex) {
         const w = unpackWeek(await kv("plan:week:" + tag));
         if (!w || !Array.isArray(w.blocks) || !w.monday) { stats.wochenFehlt = (stats.wochenFehlt as number) + 1; continue; }
         const montag = new Date(w.monday);
         if (isNaN(montag.getTime())) { stats.wochenFehlt = (stats.wochenFehlt as number) + 1; continue; }
+
+        // Restes de l'ANCIEN format de backfill (`<tag>_<bi>_<d>`) : purge —
+        // le format canonique est `plan:<tag>:b<bi>:t<d>` (best-effort, une
+        // FK NO ACTION résiduelle ne bloque pas la suite).
+        try {
+          const { count } = await admin.from("schichten")
+            .delete({ count: "exact" }).like("source_key", tag + "\\_%");
+          if (count) stats.altFormatBereinigt = (stats.altFormatBereinigt as number) + count;
+        } catch { /* FK résiduelle : on continue */ }
+
+        const wocheKeys: string[] = [];
         for (let bi = 0; bi < w.blocks.length; bi++) {
           const b = w.blocks[bi];
-          const titel = (b.titles || []).find(Boolean) || `Baustelle ${bi + 1}`;
+          const titel1 = (b.titles || []).find(Boolean) || "";
+          const bstName = titel1 || b.addr || `Baustelle ${tag} #${bi + 1}`;
+          const bstKey = "bst:" + (slug(b.addr || titel1) || `woche-${tag}-b${bi}`);
           for (let d = 0; d < 7; d++) {
-            const D = (b.days || [])[d];
-            if (!D || !(D.uhrzeit || D.kunde || D.anr)) continue;
+            const D = (b.days || [])[d] || {};
+            const titel = (b.titles || [])[d] || "";
+            const persTag = (b.pers || []).map((p: any) => (p.perDay || [])[d]);
+            const matTag = (b.mat || []).filter((m: any) => m.tag === d);
+            const belegt = D.uhrzeit || D.kunde || D.anr || titel ||
+              persTag.some((pd: any) => !persLeer(pd)) || matTag.length;
+            if (!belegt) continue;
             stats.tageAktiv = (stats.tageAktiv as number) + 1;
-            const datum = new Date(montag.getTime() + d * 86400000);
+            // Midi local (comme dayDate) : insensible aux bascules d'heure.
+            const datum = new Date(montag.getTime() + d * 86400000 + 12 * 3600000);
             const iso = `${datum.getFullYear()}-${String(datum.getMonth() + 1).padStart(2, "0")}-${String(datum.getDate()).padStart(2, "0")}`;
-            const bId = await holeBaustelle(titel, clean(b.addr) || null);
+            const bId = await holeBaustelle(bstKey, bstName, oderNull(b.addr), oderNull(b.rechnr));
             const { von, bis } = zeit(D.uhrzeit);
+            const sKey = `plan:${tag}:b${bi}:t${d}`;
+            wocheKeys.push(sKey);
+            // Sidecar v2kv identique à weekToRows : round-trip readWeekTables
+            // sans perte, réconciliation KV ↔ tables possible.
+            const notiz = JSON.stringify({ v2kv: {
+              monday: w.monday, bi, t: d,
+              addr: b.addr || "", rechnr: b.rechnr || "", titel,
+              uhrzeit: D.uhrzeit || "", kunde: D.kunde || "", anr: D.anr || "",
+              ln: D.ln || "", lo: D.lo || "", re: D.re || "",
+              status: D.status || "", kritisch: D.kritisch || "",
+              tp: D.tp || "", ap: D.ap || "",
+              p: (b.pers || []).map((p: any) => {
+                const x = (p.perDay || [])[d] || {};
+                return [x.funktion || "", x.gemeldet || "", x.abgerechnet || "", x.auto || ""];
+              }),
+              m: matTag.map((m: any) => [m.name, m.menge, m.status, m.standort]),
+            } });
             const { data: sRow, error: sErr } = await admin.from("schichten")
-              .upsert({ source_key: `${tag}_${bi}_${d}`, baustelle_id: bId, datum: iso, von, bis,
-                status: schichtStatus(D.status), kritisch: clean(D.kritisch).toUpperCase() === "JA",
-                notiz: oderNull(D.tp) }, { onConflict: "source_key" })
+              .upsert({ source_key: sKey, baustelle_id: bId, datum: iso, von, bis,
+                typ: titel || null, status: schichtStatusEnum(D.status),
+                kritisch: isX(D.kritisch) || clean(D.kritisch).toUpperCase() === "JA",
+                notiz }, { onConflict: "source_key" })
               .select("id").single();
             if (sErr || !sRow) return json({ error: "schichten: " + (sErr?.message || "?"), stats }, 500);
             stats.schichten = (stats.schichten as number) + 1;
-            for (let pi = 0; pi < (b.pers || []).length; pi++) {
-              const pd = (b.pers[pi].perDay || [])[d];
-              const name = clean(pd?.abgerechnet) || clean(pd?.gemeldet);
-              if (!name) continue;
+            // Zuweisungen : remplacement complet (KV = vérité), statut réel
+            // depuis conf2 (`${tag}_${Name}` → schichten[b<bi>:t<d>:p<pi>]).
+            await admin.from("zuweisungen").delete().eq("schicht_id", sRow.id);
+            const zRows: any[] = [];
+            const gesehen = new Set<string>();
+            for (let pi = 0; pi < persTag.length; pi++) {
+              const pd = persTag[pi];
+              if (persLeer(pd)) continue;
+              const name = clean(pd.abgerechnet) || clean(pd.gemeldet);
+              const maId = name ? maUuidVonName(name) : null;
+              if (!maId || gesehen.has(maId)) continue;
+              gesehen.add(maId);
               const ma = maListe.find((m: any) => clean(m.name).toLowerCase() === name.toLowerCase());
-              const maId = ma ? maUuid.get(ma.id) : null;
-              if (!maId) continue;
-              const eintrag = (conf2[`${tag}_${ma.name}`] || {}).schichten?.[`b${bi}:t${d}:p${pi}`];
-              const zStatus = eintrag?.st === "bestaetigt" ? "bestaetigt" : eintrag?.st === "abgelehnt" ? "abgelehnt" : "offen";
-              const { error: zErr } = await admin.from("zuweisungen")
-                .upsert({ schicht_id: sRow.id, mitarbeiter_id: maId, funktion: oderNull(pd?.funktion),
-                  status: zStatus, bestaetigte_version: zStatus === "bestaetigt" ? 1 : null,
-                  antwort_am: eintrag?.ts || null, mit_auto: clean(pd?.auto).toUpperCase() === "X",
-                }, { onConflict: "schicht_id,mitarbeiter_id" });
-              if (!zErr) stats.zuweisungen = (stats.zuweisungen as number) + 1;
+              const eintrag = ma ? (conf2[`${tag}_${ma.name}`] || {}).schichten?.[`b${bi}:t${d}:p${pi}`] : null;
+              const zStatus = imEnum(eintrag?.st, ["offen", "bestaetigt", "pendeln", "abgelehnt"], "offen");
+              zRows.push({ schicht_id: sRow.id, mitarbeiter_id: maId, funktion: oderNull(pd.funktion),
+                status: zStatus, bestaetigte_version: zStatus === "bestaetigt" ? 1 : null,
+                antwort_am: eintrag?.ts || null, mit_auto: isX(pd.auto) });
+            }
+            if (zRows.length) {
+              const { error: zErr } = await admin.from("zuweisungen").insert(zRows);
+              if (!zErr) stats.zuweisungen = (stats.zuweisungen as number) + zRows.length;
             }
           }
         }
+        // Réconciliation : les Schichten de la semaine qui n'existent plus
+        // dans le KV (jour vidé, bloc supprimé) sortent des tables.
+        try {
+          let q = admin.from("schichten").delete({ count: "exact" }).like("source_key", `plan:${tag}:%`);
+          if (wocheKeys.length) q = q.not("source_key", "in", `(${wocheKeys.map((k) => `"${k}"`).join(",")})`);
+          const { count } = await q;
+          if (count) stats.altFormatBereinigt = (stats.altFormatBereinigt as number) + count;
+        } catch { /* FK résiduelle : on continue */ }
       }
     }
 
@@ -305,14 +376,20 @@ Deno.serve(async (req) => {
       Object.assign(stats, { ksAnfragen: 0, ksTransaktionen: 0, ksBelege: 0, ksBewegungen: 0,
         ksOhneMa: 0, ksSchichtFehlt: 0, ksBelegeDirekt: 0 });
 
-      // Mapping schicht KV `${tag}_${bi}_${d}_${pi}` → source_key sans le _pi.
-      const schichtUuid = new Map<string, string>();
+      // Mapping schicht KV `${tag}_${bi}_${d}_${pi}` → source_key CANONIQUE
+      // `plan:<tag>:b<bi>:t<d>` (le tag peut contenir des underscores : on
+      // parse depuis la FIN).
+      const schichtUuid = new Map<string, string | null>();
       const holeSchicht = async (kvSchichtId: string) => {
-        const sKey = String(kvSchichtId || "").replace(/_\d+$/, "");
-        if (!sKey) return null;
+        const teile = String(kvSchichtId || "").split("_");
+        if (teile.length < 4) return null;
+        teile.pop(); // pi
+        const d = teile.pop(), bi = teile.pop(), tag = teile.join("_");
+        if (!/^\d+$/.test(String(d)) || !/^\d+$/.test(String(bi))) return null;
+        const sKey = `plan:${tag}:b${bi}:t${d}`;
         if (schichtUuid.has(sKey)) return schichtUuid.get(sKey) || null;
         const { data } = await admin.from("schichten").select("id").eq("source_key", sKey).maybeSingle();
-        schichtUuid.set(sKey, data?.id || null as any);
+        schichtUuid.set(sKey, data?.id || null);
         return data?.id || null;
       };
 
