@@ -324,8 +324,8 @@ export default function DiagnoseView(props) {
             <button className="btn-ghost sm" disabled={bfBusy} onClick={backfillStarten}>
               🔁 {bfBusy ? tt("Befülle Tables …") : tt("Tables aus KV befüllen (Phase 1)")}</button>
           </div>
-          {bfErgebnis && <div className="fns" style={{ marginTop: 6 }}>
-            ✓ {Object.entries(bfErgebnis).map(([k, v]) => `${k}: ${v}`).join(" · ")}</div>}
+          {bfErgebnis && <div className="fns" style={{ marginTop: 6, overflowWrap: "anywhere" }}>
+            ✓ {Object.entries(bfErgebnis).map(([k, v]) => `${k}: ${v != null && typeof v === "object" ? JSON.stringify(v) : v}`).join(" · ")}</div>}
         </StatusKarte>
       </div>
 
