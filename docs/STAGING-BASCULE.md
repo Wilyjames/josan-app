@@ -1,76 +1,49 @@
-# Bascule STAGING → tables Supabase — guide pas à pas (23.07.2026)
+# Bascule vers les tables Supabase — état RÉEL et marche à suivre (23.07.2026)
 
-> **Principe de sécurité** : tu fais toi-même tout ce qui touche aux secrets
-> (mot de passe DB, `service_role`, SMTP). Claude ne les voit jamais.
-> Les migrations sont **déjà prêtes** dans `supabase/migrations/` (20 fichiers
-> P0→P7) et les Edge Functions dans `supabase/functions/`.
+## Ce qui existe DÉJÀ (vérifié le 23.07 par sonde REST)
+- **Le projet Supabase est en service** : `https://uvtruhrykxkvjutbzkup.supabase.co`
+  (clé publishable intégrée en repli dans `src/supabase.js`). C'est lui qui porte
+  déjà : l'**auth** (login réel), le **KV `app_state`** (toutes les données
+  actuelles de l'app) et le **temps réel**.
+- **TOUTES les migrations sont appliquées** (P0→P7, les 20 fichiers de
+  `supabase/migrations/`) : `profiles`, `schichten`, `notifications`,
+  `fahrzeuge`, `todos`, `konversationen`, `event_log`, `ln_schichten`,
+  `kosten_zuordnungen`, `agg_kosten_baustelle`… répondent toutes (200).
+- Il n'y a donc **rien à créer, rien à pousser** côté base.
 
-## Étape 0 — Ce qu'il te faut
-- Un compte sur https://supabase.com (gratuit pour commencer).
-- Le repo local à jour (`git pull origin v2-socle`).
-- La CLI Supabase : `npm i -g supabase` (ou `npx supabase …` partout).
-
-## Étape 1 — Créer le projet STAGING (5 min, dashboard)
-1. https://supabase.com/dashboard → **New project**.
-2. Nom : `josan-staging` · Région : `eu-central-1` (Francfort) · génère un
-   **mot de passe DB fort** → range-le dans ton gestionnaire de mots de passe
-   (ne le colle jamais dans le chat).
-3. Une fois le projet créé : **Settings → API** — note :
-   - `Project URL` (forme `https://xxxx.supabase.co`)
-   - `anon public` key (celle-ci est PUBLIQUE, tu peux me la donner)
-   - ⚠ la `service_role` key ne sert PAS à l'app — ne la copie nulle part.
-
-## Étape 2 — Appliquer les migrations (10 min, terminal)
-Dans le dossier du repo :
-```bash
-npx supabase login              # ouvre le navigateur, connecte ton compte
-npx supabase link --project-ref <ref-du-projet>   # ref = partie xxxx de l'URL
-npx supabase db push            # applique supabase/migrations/ dans l'ordre
+## Ce que « bascule » veut dire maintenant
+L'app LIT le KV (`app_state`) partout ; les repositories v2 savent déjà lire
+les TABLES quand un navigateur porte le drapeau :
+```js
+localStorage.setItem("v2:read_from", "tables")   // + recharger
+localStorage.removeItem("v2:read_from")          // retour au KV
 ```
-Vérifie ensuite dans le dashboard → **Table editor** : les tables
-(`profiles`, `fahrzeuge`, `notifications`, `todos`, `konversationen`, …)
-doivent exister, et **Authentication → Policies** doit lister les RLS.
+La bascule = une **recette module par module** avec ce drapeau, puis, module
+validé, on rend « tables » la source par défaut (petit changement de code,
+réversible). Le KV reste la vérité tant qu'un module n'est pas validé.
 
-## Étape 3 — Les comptes (dashboard, 10 min)
-1. **Authentication → Users → Add user** : crée ton compte admin
-   (ton e-mail + mot de passe) et les premiers comptes de test.
-2. **Table editor → profiles** : pour chaque user créé, une ligne
-   `profiles` avec `role` (`disposition` ou `mitarbeiter`), `drole`
-   (master/chefin/einsatzleiter/…), `droles` (array pour multi-profils),
-   `aktiv = true`, et `mitarbeiter_id` pour les MA.
+## Marche à suivre (ensemble)
+1. **Toi (5 min, dashboard)** : Authentication → Users : vérifier que chaque
+   personne a son compte ; Table editor → `profiles` : une ligne par compte
+   (role, drole, droles[] pour multi-profils, aktiv, mitarbeiter_id pour les MA).
+2. **Toi (1 min)** : sur UN navigateur de test (pas ton navigateur de travail) :
+   ouvrir josan-cockpit.de → F12 → Console →
+   `localStorage.setItem("v2:read_from","tables")` → recharger.
+3. **Nous deux** : recette dans cet ordre (du plus autonome au plus couplé) —
+   Bestätigung → Notifications → Chat (fils par table : règle le problème des
+   ids par index) → Fuhrpark → Kraftstoff → LN. À chaque écart constaté, je
+   corrige le mapping ; le reste de l'équipe continue sur le KV sans risque.
+4. **Moi** : chaque module validé passe en lecture tables par défaut (commit),
+   puis en écriture ; le sync serveur (triggers déjà en place) prend le relais —
+   ce qui règle définitivement : notifications cross-navigateurs (race kv.sende),
+   chat par identités stables, statuts LN unifiés.
 
-## Étape 4 — Brancher l'app STAGING (5 min)
-Deux options :
-- **Local (recette)** : crée `.env.local` à la racine (jamais commité) :
-  ```
-  VITE_SUPABASE_URL=https://xxxx.supabase.co
-  VITE_SUPABASE_KEY=<anon key>
-  ```
-  puis `npm run dev` → login réel sur le staging.
-- **Worker de staging** (recette partagée) : `wrangler.jsonc` → un 2ᵉ
-  environnement (je peux le préparer) avec ces deux `vars`, déployé sur
-  `staging.josan-cockpit.de`.
+## Optionnel (recommandé plus tard, pas bloquant)
+Un **second projet** `josan-staging` pour tester sans toucher aux données de
+production : mêmes étapes que ci-dessus mais avec `npx supabase link` +
+`npx supabase db push` vers le nouveau projet, et `.env.local`
+(VITE_SUPABASE_URL / VITE_SUPABASE_KEY) pour pointer l'app dessus en dev.
 
-## Étape 5 — La bascule de LECTURE (quand tu veux tester les tables)
-L'app lit le KV par défaut. Pour qu'un navigateur lise les TABLES :
-console du navigateur → `localStorage.setItem("v2:read_from","tables")`
-puis recharger. (`localStorage.removeItem("v2:read_from")` pour revenir.)
-→ On testera module par module (bestätigung, chat, fuhrpark, …) ; le KV
-reste la vérité tant que tout n'est pas validé.
-
-## Étape 6 — Push & e-mails (optionnel, après la recette)
-- **Web Push** : `supabase/functions/push-dispatch` → `npx supabase functions deploy push-dispatch`
-  + générer les clés VAPID (`npx web-push generate-vapid-keys`) et les mettre
-  dans **Edge Functions → Secrets** (toi seul).
-- **SMTP** (mails d'invitation/reset) : Authentication → SMTP Settings —
-  tes identifiants Strato, à saisir toi-même dans le dashboard.
-
-## Ce que tu me donnes ensuite (rien de secret)
-- L'URL du projet + la clé **anon** → je prépare `.env.example`, l'env
-  Worker staging, et on déroule la recette module par module ensemble.
-
-## Ordre de recette conseillé (quand le staging répond)
-1. Login réel + multi-profils (profiles.droles + Profil wechseln).
-2. `v2:read_from=tables` sur UN navigateur : Bestätigung → Notifications →
-   Chat (fils par table, fini les ids par index) → Fuhrpark → Kraftstoff.
-3. Comparaison KV ↔ tables sur une semaine réelle, puis bascule d'écriture.
+## Secrets — inchangé
+`service_role`, mot de passe DB, SMTP : uniquement dans TES dashboards.
+L'app n'utilise que l'URL + la clé publishable (publiques par conception, RLS).
