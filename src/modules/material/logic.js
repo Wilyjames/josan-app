@@ -48,7 +48,19 @@ export function normName(s) {
 
 // Catégories d'articles du Lager (matériel de CHANTIER — pas de PSA/Kleidung,
 // qui relèvent de la Verwaltung ; pas de carburant, qui relève de Kraftstoff).
-export const MAT_KATEGORIEN = ["atws", "absperrung", "signalmittel", "werkzeug", "verbrauch", "sonstiges"];
+// 23.07 : + catégories BÜRO (2e Lager « Büro & Firmen-Inventar » — ordis,
+// chaises, tables… tout le matériel de l'entreprise, avec QR comme le reste).
+export const MAT_KATEGORIEN = ["atws", "absperrung", "signalmittel", "werkzeug", "verbrauch", "buero_it", "buero_moebel", "sonstiges"];
+
+// ---------- 2 Lager : Baustellen-Material et Büro/Firmen-Inventar ----------
+export const MAT_LAGER = [["baustelle", "Baustellen-Lager"], ["buero", "Büro & Firmen-Inventar"]];
+/** Lager d'un article : champ explicite sinon dérivé de la catégorie. */
+export function artikelLager(a) {
+  if (a && (a.lager === "buero" || a.lager === "baustelle")) return a.lager;
+  return a && String(a.kategorie || "").startsWith("buero_") ? "buero" : "baustelle";
+}
+export function matLagerLabel(l) { return l === "buero" ? "Büro & Firmen-Inventar" : "Baustellen-Lager"; }
+export function matLagerIcon(l) { return l === "buero" ? "🏢" : "🏗"; }
 // Feste Material-Stammdaten. Sie werden beim ersten Laden in den Bestand
 // übernommen und können anschließend wie jeder andere Artikel ergänzt werden.
 export const MATERIAL_STAMMDATEN = [
@@ -67,9 +79,18 @@ export const MATERIAL_STAMMDATEN = [
   ["std-gmsr", "GMSR", "signalmittel", "Signalisierung"],
   ["std-mehrklangsignalhorn", "Mehrklangsignalhorn", "signalmittel", "Signalisierung"],
   ["std-box", "Box", "sonstiges", "Boxen"],
+  // ---- 2. Lager : Büro & Firmen-Inventar (23.07) ----
+  ["std-buero-computer", "Computer / Laptop", "buero_it", "IT"],
+  ["std-buero-monitor", "Monitor", "buero_it", "IT"],
+  ["std-buero-drucker", "Drucker", "buero_it", "IT"],
+  ["std-buero-handy", "Diensthandy", "buero_it", "IT"],
+  ["std-buero-schreibtisch", "Schreibtisch", "buero_moebel", "Möbel"],
+  ["std-buero-stuhl", "Bürostuhl", "buero_moebel", "Möbel"],
+  ["std-buero-tisch", "Besprechungstisch", "buero_moebel", "Möbel"],
+  ["std-buero-schrank", "Aktenschrank", "buero_moebel", "Möbel"],
 ].map(([id, name, kategorie, gruppe]) => ({
   id, name, kategorie, gruppe, einheit: "Stück", bestand: 0, mindest: 0,
-  preis: 0, standort: "Lager", notiz: null, stammdatum: true,
+  preis: 0, standort: kategorie.startsWith("buero_") ? "Büro" : "Lager", notiz: null, stammdatum: true,
 }));
 export function matKategorieLabel(k) {
   switch (k) {
@@ -78,6 +99,8 @@ export function matKategorieLabel(k) {
     case "signalmittel": return "Signalmittel";
     case "werkzeug":    return "Werkzeug & Geräte";
     case "verbrauch":   return "Verbrauchsmaterial";
+    case "buero_it":    return "IT & Technik";
+    case "buero_moebel": return "Büromöbel & Ausstattung";
     case "sonstiges":
     default:            return "Sonstiges";
   }
@@ -90,6 +113,8 @@ export function matKategorieIcon(k) {
     case "signalmittel": return "🚩";
     case "werkzeug":    return "🔧";
     case "verbrauch":   return "📦";
+    case "buero_it":    return "💻";
+    case "buero_moebel": return "🪑";
     default:            return "📦";
   }
 }
@@ -412,7 +437,12 @@ export function scanArtikelId(text, inventar = []) {
 /** Étiquettes physiques : une seule par article, ou une par unité pour les
  * catégories explicitement activées par l'administrateur. */
 export function qrEinheiten(artikel, qrEinzelKategorien = {}) {
-  if (!artikel || !qrEinzelKategorien[artikel.kategorie]) return [null];
+  if (!artikel) return [null];
+  // 23.07 : nombre d'Einzel-QR CHOISI par article (qrAnzahl) — prime sur le
+  // switch de catégorie. « 10 ordis → 10 étiquettes Nr. 1-10 auf einmal ».
+  const eigen = Math.max(0, Math.floor(mengeZahl(artikel.qrAnzahl) || 0));
+  if (eigen > 0) return Array.from({ length: eigen }, (_, i) => i + 1);
+  if (!qrEinzelKategorien[artikel.kategorie]) return [null];
   const n = Math.max(0, Math.floor(mengeZahl(artikel.bestand) || 0));
   return Array.from({ length: n }, (_, i) => i + 1);
 }

@@ -266,7 +266,9 @@ function MaMaterialSheet({ artikel, bewegungen, rueckgaben = [], maName, maId, b
       <div className="modal ma-mat-sheet" onClick={(e) => e.stopPropagation()}>
           <div className="modal-h"><b>📦 {artikel.name}{einheitNr?` · ${tt("Einheit")} ${einheitNr}`:""}</b><button className="m-x" aria-label="Schließen" onClick={onClose}>{tt("×")}</button></div>
         <div className="modal-b">
-          <div style={{ display: "flex", gap: 14, alignItems: "center", flexWrap: "wrap" }}>
+          {/* mat-sheet-kopf : masqué sur téléphone — on vient de SCANNER ce QR,
+              l'action (Mitnehmen/Zurück) doit être immédiatement sous le titre. */}
+          <div className="mat-sheet-kopf" style={{ display: "flex", gap: 14, alignItems: "center", flexWrap: "wrap" }}>
             <QrCode value={matDeepLink(artikel.id,undefined,einheitNr)} size={110} label={matArtikelCode(artikel)+(einheitNr?`-${String(einheitNr).padStart(3,"0")}`:"")} badge={matKategorieIcon(artikel.kategorie)} />
             <div style={{ flex: 1, minWidth: 140 }}>
               <div className="fns">{matKategorieLabel(artikel.kategorie)}</div>
@@ -274,6 +276,7 @@ function MaMaterialSheet({ artikel, bewegungen, rueckgaben = [], maName, maId, b
               {meineDavon.length > 0 && <div className="fns">{tt("Du hast draußen")}: <b>{meineDavon.reduce((s, m) => s + m.menge, 0)}</b></div>}
             </div>
           </div>
+          <div className="fns mat-sheet-kompakt">{matKategorieLabel(artikel.kategorie)} · {tt("Im Lager")}: <b>{stand.imLager}</b>{meineDavon.length>0&&<> · {tt("Du hast draußen")}: <b>{meineDavon.reduce((s,m)=>s+m.menge,0)}</b></>}</div>
 
           {!modus && (
             <div className="kf-lt-akt" style={{ marginTop: 12 }}>

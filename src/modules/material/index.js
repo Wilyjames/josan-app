@@ -10,6 +10,7 @@
 // ============================================================
 export {
   DRAUSSEN_STATUS, RADAR_TAGE, MAT_STATUS, MAT_KATEGORIEN, MATERIAL_STAMMDATEN, matKategorieLabel,
+  MAT_LAGER, artikelLager, matLagerLabel, matLagerIcon,
   mengeZahl, normName, matKategorieIcon, materialVerlauf, materialDokumentVerlauf, verlaufFiltern, materialBestand,
   rueckgabeRadar, radarWert, nachbestellRadar, stornoMaterial, materialKachel,
   bestandJeBaustelle, mengeDraussen, lagerInventar, inventarRadar,

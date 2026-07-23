@@ -44,7 +44,7 @@ import { StellungnahmeBereich, StellungnahmeBanner, seedeDemoNotation } from "..
 import { DiagnoseView, installFehlerCapture, seedeDemoDiagnose, ladeDiagnose } from "../modules/diagnose/index.js";
 import { SonstigeAntraegeBereich, MaSonstigeAntraege, seedeDemoSonstigeAntraege } from "../modules/antraege/index.js";
 import { SchwarzesBrett, MaAnschlaege, seedeDemoAnschlaege, anschlaegeRepository } from "../modules/anschlaege/index.js";
-import { materialVerlauf, materialDokumentVerlauf, verlaufFiltern, stornoMaterial, periodenLabel as matPeriodenLabel, periodenKey as matPeriodenKey, useMaterial, seedeDemoMaterial, lagerInventar, inventarRadar, inventarKennzahlen, MAT_KATEGORIEN, matKategorieLabel, MaterialVerfolgung, MaterialMaBereich, MaterialWaechter, materialEngpass, meinMaterial, materialPlanStatus, artikelStand, offeneRueckgaben } from "../modules/material/index.js";
+import { materialVerlauf, materialDokumentVerlauf, verlaufFiltern, stornoMaterial, periodenLabel as matPeriodenLabel, periodenKey as matPeriodenKey, useMaterial, seedeDemoMaterial, lagerInventar, inventarRadar, inventarKennzahlen, MAT_KATEGORIEN, MAT_LAGER, artikelLager, matLagerIcon, matKategorieLabel, MaterialVerfolgung, MaterialMaBereich, MaterialWaechter, materialEngpass, meinMaterial, materialPlanStatus, artikelStand, offeneRueckgaben } from "../modules/material/index.js";
 import { parseWorkbook, exportWorkbook, parseRegister, exportBaukastenExcel } from "../lib/excel.js";
 import { AUSGABE_TYPEN, FIN_DEF, normFin, KM_EINHEIT, KM_KAT, isRegStorno, buildGeld, calcFuelWeek, kostenmodellRechnen } from "../lib/geld.js";
 import { baustellenLoeschplan, baustelleSidecarsLoeschen } from "../lib/baustelleCascade.js";
@@ -3083,7 +3083,8 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
   const invNach=useMemo(()=>inventarRadar(inventar),[inventar]);
   const invK=useMemo(()=>inventarKennzahlen(inventar),[inventar]);
   const stornoMat=useMemo(()=>stornoMaterial(planVerlauf),[planVerlauf]);
-  const[invForm,setInvForm]=useState(null); // null | {id?,name,kategorie,gruppe,einheit,bestand,mindest,preis,standort,notiz}
+  const[invForm,setInvForm]=useState(null); // null | {id?,name,kategorie,gruppe,einheit,bestand,mindest,preis,standort,notiz,lager,qrAnzahl}
+  const[invLager,setInvLager]=useState("alle"); // filtre 2-Lager : alle | baustelle | buero
   const invSpeichern=async()=>{try{await mat.inventarSpeichern(invForm);toast("✓ "+tt("Artikel gespeichert"));setInvForm(null);}catch(e){toast(tt(e.message),"err");}};
   const invLoeschen=async(id)=>{if(!confirm(tt("Artikel wirklich aus dem Inventar entfernen?")))return;await mat.inventarLoeschen(id);toast(tt("Artikel entfernt"));};
   // Aperçu intégré (DateiVorschau) — les navigateurs bloquent la navigation
@@ -3181,7 +3182,11 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
     <Sec n="📦" t={`INVENTAR — LAGERBESTAND (${inventar.length})`}
       sub="Alle Artikel des Lagers mit Bestand. Verfügbar = Gesamtbestand − aktuell auf Baustellen/bei Mitarbeitern (aus dem Verlauf, in Echtzeit). Fällt „Verfügbar“ unter den Mindestbestand, schlägt der Nachbestell-Radar an.">
       <div className="kf-lt-akt no-print" style={{marginBottom:8}}>
-        {!invForm&&<button className="btn-addp" onClick={()=>setInvForm({name:"",kategorie:"sonstiges",gruppe:"Sonstiges",einheit:"Stück",bestand:"",mindest:"",preis:"",standort:"",notiz:""})}>+ {tt("Artikel")}</button>}
+        {!invForm&&<button className="btn-addp" onClick={()=>setInvForm({name:"",kategorie:"sonstiges",gruppe:"Sonstiges",einheit:"Stück",bestand:"",mindest:"",preis:"",standort:"",notiz:"",lager:"baustelle",qrAnzahl:""})}>+ {tt("Artikel")}</button>}
+        <div className="seg2" style={{marginLeft:"auto"}}>
+          <button className={invLager==="alle"?"on":""} onClick={()=>setInvLager("alle")}>{tt("Alle")}</button>
+          <button className={invLager==="baustelle"?"on":""} onClick={()=>setInvLager("baustelle")}>🏗 {tt("Baustellen-Lager")}</button>
+          <button className={invLager==="buero"?"on":""} onClick={()=>setInvLager("buero")}>🏢 {tt("Büro & Firmen-Inventar")}</button></div>
       </div>
       {invForm&&<div className="kf-item blau" style={{marginBottom:10}}>
         <div className="fp-form">
@@ -3202,6 +3207,11 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
             <input className="inp" type="number" min="0" step="0.01" value={invForm.preis} onChange={e=>setInvForm({...invForm,preis:e.target.value})}/></label>
           <label className="lbl">{tt("Standort im Lager")}
             <input className="inp" value={invForm.standort||""} onChange={e=>setInvForm({...invForm,standort:e.target.value})}/></label>
+          <label className="lbl">{tt("Lager")}
+            <select className="inp" value={invForm.lager||artikelLager(invForm)} onChange={e=>setInvForm({...invForm,lager:e.target.value})}>
+              {MAT_LAGER.map(([l,lb])=><option key={l} value={l}>{matLagerIcon(l)} {tt(lb)}</option>)}</select></label>
+          <label className="lbl" title={tt("Jede Einheit bekommt ihren eigenen QR-Code (Nr. 1…N) — alle Etiketten auf einmal druckbar")}>{tt("Anzahl Einzel-QR (optional)")}
+            <input className="inp" type="number" min="0" step="1" value={invForm.qrAnzahl??""} placeholder={tt("z. B. 10")} onChange={e=>setInvForm({...invForm,qrAnzahl:e.target.value})}/></label>
         </div>
         <div className="kf-lt-akt" style={{marginTop:8}}>
           <button className="btn-prim fp-einst-btn" onClick={invSpeichern}>{tt("Speichern")}</button>
@@ -3209,8 +3219,8 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
       </div>}
       {inventar.length?<div className="table-scroll"><table className="tbl">
         <thead><tr><th>{tt("Artikel")}</th><th>{tt("Kategorie")}</th><th>{tt("Gruppe")}</th><th className="r">{tt("Gesamt")}</th><th className="r">{tt("Draußen")}</th><th className="r">{tt("Verfügbar")}</th><th className="r">{tt("Mindest")}</th><th className="r">{tt("Wert €")}</th><th>{tt("Standort")}</th><th className="no-print"/></tr></thead>
-        <tbody>{inventar.map(a=>(<tr key={a.id}>
-          <td className="b">{a.name}{a.unterMindest&&<span className="wchip red" style={{marginLeft:6}}>{tt("nachbestellen")}</span>}</td>
+        <tbody>{inventar.filter(a=>invLager==="alle"||artikelLager(a)===invLager).map(a=>(<tr key={a.id}>
+          <td className="b">{artikelLager(a)==="buero"&&<span title={tt("Büro & Firmen-Inventar")}>🏢 </span>}{a.name}{a.unterMindest&&<span className="wchip red" style={{marginLeft:6}}>{tt("nachbestellen")}</span>}</td>
           <td className="fns">{tt(matKategorieLabel(a.kategorie))}</td>
           <td className="fns">{a.gruppe||"—"}</td>
           <td className="r mono">{a.bestand} {a.einheit}</td>

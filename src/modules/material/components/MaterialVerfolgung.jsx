@@ -21,7 +21,7 @@ import { matDeepLink } from "../../../lib/qr.js";
 import {
   offeneRueckgaben, verfolgungKennzahlen, artikelStand, matArtikelCode, matKategorieLabel,
   matKategorieIcon, materialVorschlaege, letzterEmpfaenger, materialWochenBericht,
-  qrEinheiten, geplanteAusgabe,
+  qrEinheiten, geplanteAusgabe, MAT_LAGER, artikelLager, matLagerIcon,
 } from "../logic.js";
 import MaterialAktionSheet from "./MaterialAktionSheet.jsx";
 import MaterialScan from "./MaterialScan.jsx";
@@ -77,6 +77,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
   const [vorschlagAktion, setVorschlagAktion] = useState(null);
   const [scan, setScan] = useState(false);
   const [suche, setSuche] = useState("");
+  const [lager, setLager] = useState("baustelle"); // 2 Lager : baustelle | buero
   const [druckArt, setDruckArt] = useState("alle");
   const [druckWert, setDruckWert] = useState("");
   const [busyId, setBusyId] = useState(null);
@@ -101,10 +102,11 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
 
   const q = clean(suche).toLowerCase();
   const liste = useMemo(() => inventar
+    .filter((a) => artikelLager(a) === lager)
     .map((a) => ({ a, st: artikelStand(a, bewegungen), code: matArtikelCode(a) }))
     .filter(({ a, code }) => !q || `${a.name} ${code} ${matKategorieLabel(a.kategorie)}`.toLowerCase().includes(q))
     .sort((x, y) => (y.st.draussen - x.st.draussen) || String(x.a.name).localeCompare(String(y.a.name))),
-    [inventar, bewegungen, q]);
+    [inventar, bewegungen, q, lager]);
 
   const journal = useMemo(() => [...bewegungen].sort((a, b) => String(b.ts).localeCompare(String(a.ts))).slice(0, 300), [bewegungen]);
   const bericht = useMemo(() => materialWochenBericht(inventar, bewegungen), [inventar, bewegungen]);
@@ -112,7 +114,8 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
   const kategorien = useMemo(() => [...new Set(inventar.map((a) => a.kategorie).filter(Boolean))].sort(), [inventar]);
   const gruppen = useMemo(() => [...new Set(inventar.map((a) => clean(a.gruppe)).filter(Boolean))].sort(), [inventar]);
   const etikettenDrucken = (einzeln = null) => {
-    let auswahl = einzeln ? [einzeln] : inventar;
+    // Impression groupée scopée au Lager actif (Baustellen / Büro-Inventar).
+    let auswahl = einzeln ? [einzeln] : inventar.filter((a) => artikelLager(a) === lager);
     if (!einzeln && druckArt === "kategorie") auswahl = auswahl.filter((a) => a.kategorie === druckWert);
     if (!einzeln && druckArt === "gruppe") auswahl = auswahl.filter((a) => clean(a.gruppe) === clean(druckWert));
     if (!auswahl.length) return toast && toast(tt("Keine Artikel für diese Auswahl"), "warn");
@@ -125,6 +128,22 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
       { titel: `Material-Etiketten · ${einzeln ? einzeln.name : (druckWert || tt("Alle"))}` });
   };
 
+  // Storno d'une Ausgabe déjà faite (Wortlaut 23.07 : chantier storniert ou
+  // matériel jamais abgeholt) : Rückbuchung immédiate de la menge encore
+  // dehors (moins ce qui est déjà in Prüfung), motif obligatoire → Journal.
+  const ausgabeStornieren = async (o) => {
+    const offenJetzt = Math.max(0, (o.menge || 0) - (o.inPruefung || 0));
+    if (!(offenJetzt > 0)) return toast && toast(tt("Alles bereits in Prüfung — zuerst dort entscheiden."), "warn");
+    const grund = window.prompt(`${tt("Ausgabe stornieren")} — ${o.name} · ${o.baustelle}\n${tt("Grund (Pflicht — z. B. Baustelle storniert, nicht abgeholt)")}`);
+    if (grund == null || !clean(grund)) return;
+    if (!window.confirm(`${tt("Ausgabe stornieren?")}\n\n${o.name} · ${offenJetzt} · ${o.baustelle}\n→ ${tt("zurück ins Lager (sofort, ohne Prüfung)")}`)) return;
+    try {
+      await mat.bewegungBuchen({ artikelId: o.artikelId, typ: "rueckgabe", baustelle: o.baustelle,
+        menge: offenJetzt, wer, zustand: "einsatzbereit",
+        notiz: tt("Ausgabe storniert") + " — " + clean(grund) });
+      toast && toast("✓ " + tt("Ausgabe storniert — Material zurück im Lager"));
+    } catch (e) { toast && toast(tt(e.message), "err"); }
+  };
   const journalLoeschen = async (b) => {
     const grund = window.prompt(tt("Grund der Löschung (wird mit Ihrem Namen protokolliert)"));
     if (grund == null || !clean(grund)) return;
@@ -213,6 +232,10 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                         </div>
                         <div className="kf-lt-akt no-print" style={{ flexWrap: "wrap", gap: 6 }}>
                           {a && <button className="btn-ghost sm" onClick={() => { setAktiv(a); }}>↩ {tt("Zurücknehmen / Details")}</button>}
+                          {/* 23.07 : le Manager peut STORNIEREN une Ausgabe déjà freigegeben
+                              (chantier storniert, matériel jamais récupéré) — retour direct
+                              au Lager, motif obligatoire, tracé dans le Journal. */}
+                          <button className="btn-ghost sm" onClick={() => ausgabeStornieren(o)}>✕ {tt("Ausgabe stornieren")}</button>
                           {ma && (ma.tel || ma.email) &&
                             <ContactActions name={ma.name} tel={ma.tel} mail={ma.email} size="sm" showLabel={false}
                               waMsg={tt("Hallo") + " " + (ma.name || "").split(" ")[0] + ", bitte bring „" + o.name + "“ von der Baustelle „" + o.baustelle + "“ zurück ins Lager. Danke!"} />}
@@ -327,6 +350,15 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
         </section>}
 
       {tab === "artikel" && <>
+        {/* 2 Lager (23.07) : Baustellen-Material et Büro/Firmen-Inventar
+            (chaises, tables, ordis …) — mêmes QR, mêmes étiquettes en lot. */}
+        <div className="seg2 no-print" style={{ marginBottom: 8 }}>
+          {MAT_LAGER.map(([l, lb]) => {
+            const n = inventar.filter((a) => artikelLager(a) === l).length;
+            return <button key={l} className={lager === l ? "on" : ""} onClick={() => setLager(l)}>
+              {matLagerIcon(l)} {tt(lb)} ({n})</button>;
+          })}
+        </div>
         <div className="plan-toolbar no-print mat-print-toolbar">
           <input className="inp search" placeholder={tt("Artikel / Code suchen …")} value={suche} onChange={(e) => setSuche(e.target.value)} />
           <select className="inp" value={druckArt} onChange={(e) => { setDruckArt(e.target.value); setDruckWert(""); }}>

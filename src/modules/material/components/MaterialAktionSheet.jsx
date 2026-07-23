@@ -73,13 +73,15 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
 
   return (
     <div className="modal-bg" onClick={onClose}>
-      <div className="modal" style={{ maxWidth: 460 }} onClick={(e) => e.stopPropagation()}>
+      <div className="modal mat-aktion-sheet" style={{ maxWidth: 460 }} onClick={(e) => e.stopPropagation()}>
         <div className="modal-h">
           <b>📦 {artikel.name}{einheitNr ? ` · ${tt("Einheit")} ${einheitNr}` : ""}</b>
           <button className="m-x" aria-label="Schließen" onClick={onClose}>{tt("×")}</button>
         </div>
         <div className="modal-b">
-          <div style={{ display: "flex", gap: 14, alignItems: "center", flexWrap: "wrap" }}>
+          {/* mat-sheet-kopf : masqué sur téléphone (on vient de scanner CE QR) —
+              la suite de l'opération doit être directement visible. */}
+          <div className="mat-sheet-kopf" style={{ display: "flex", gap: 14, alignItems: "center", flexWrap: "wrap" }}>
             <QrCode value={link} size={130} label={code} badge={matKategorieIcon(artikel.kategorie)} />
             <div style={{ minWidth: 160, flex: 1 }}>
               <div className="fns">{matKategorieLabel(artikel.kategorie)} · {tt("Einheit")}: {artikel.einheit || tt("Stück")}</div>
@@ -94,6 +96,7 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
               </button>
             </div>
           </div>
+          <div className="fns mat-sheet-kompakt">{matKategorieLabel(artikel.kategorie)} · <b>{stand.imLager}</b> {tt("im Lager")} · <b className={stand.draussen?"neg":""}>{stand.draussen}</b> {tt("draußen (auf Baustellen)")}</div>
 
           {draussenListe.length > 0 && (
             <div className="kf-item" style={{ marginTop: 10 }}>

@@ -2869,6 +2869,15 @@ img,svg,canvas,video{max-width:100%;height:auto}
   .mahead-r .ma-lang{display:none}
   .mahead-r{gap:5px}
 }
+/* -- Scan QR sur téléphone : l'action (Ausgabe/Mitnahme) doit être DIRECTEMENT
+      visible — le gros bloc QR (qu'on vient de scanner) cède la place à une
+      ligne compacte, et le sheet s'ancre en HAUT de l'écran. -- */
+.mat-sheet-kompakt{display:none}
+@media(max-width:640px){
+  .mat-sheet-kopf{display:none!important}
+  .mat-sheet-kompakt{display:block;margin:2px 0 6px}
+  .ma-mat-sheet,.mat-aktion-sheet{align-self:flex-start;margin-top:6px;width:100%;max-width:none}
+}
 /* -- Tabbar MA : contraste AA des onglets inactifs en dark (10px bold
       sur #10151D — l'ancien #72767E rendait ~3.8:1). -- */
 [data-theme=dark] .tabbar button{color:#8E99A8}

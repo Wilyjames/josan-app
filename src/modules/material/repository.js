@@ -99,6 +99,9 @@ const kv = {
       preis: zahl(artikel.preis) ?? 0,
       standort: clean(artikel.standort) || null,
       notiz: clean(artikel.notiz) || null,
+      // 23.07 : 2e Lager (buero) + nombre d'Einzel-QR choisi par article.
+      lager: artikel.lager === "buero" ? "buero" : (artikel.lager === "baustelle" ? "baustelle" : null),
+      qrAnzahl: zahl(artikel.qrAnzahl),
     };
     const alt = artikel.id && S.inventar.find((a) => a.id === artikel.id);
     const neu = alt ? { ...alt, ...felder } : { id: artikel.id || uid(), ...felder, createdAt: new Date().toISOString() };
