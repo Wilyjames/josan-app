@@ -49,7 +49,7 @@ const kv = {
   },
   async senden(konvId, msg) {
     const t = String((msg && msg.text) || "").trim();
-    if (!t && !(msg && msg.dateiName)) return { leer: true };
+    if (!t && !(msg && (msg.dateiName || msg.dateiId))) return { leer: true };
     const store = await sGet(CHAT_KONV_KEY(konvId), { messages: [] });
     const neu = baueChatNachricht(msg);
     const messages = [...((store && store.messages) || []), neu].slice(-CHAT_MAX);

@@ -12,8 +12,11 @@ import { useMaBaustellen, useKonversation, useSchichtUnread } from "../hooks.js"
 import { chatRepository } from "../repository.js";
 import { partnerAus } from "../logic.js";
 import ContactActions from "../../../components/ContactActions.jsx";
+import DateiVorschau from "../../../components/DateiVorschau.jsx";
+import { prepFile, saveFile, getFile } from "../../../lib/files.js";
 
 import { activeLocale } from "../../../i18n.js";
+import { tt } from "../../../i18n.js";
 function Initialen({ name, size = 24 }) {
   const ini = String(name || "?").trim().split(/\s+/).map((x) => x[0]).slice(0, 2).join("").toUpperCase();
   return (
@@ -111,6 +114,10 @@ function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt }) {
   const { schicht, art, partner, archiviert } = aktiv;
   const konv = useKonversation(aktiv.konvId, michId, { michName: name });
   const [txt, setTxt] = useState("");
+  const [anhang, setAnhang] = useState(null);   // File en attente d'envoi
+  const [busy, setBusy] = useState(false);
+  const [vorschau, setVorschau] = useState(null); // pièce jointe ouverte (DateiVorschau)
+  const dateiRef = useRef(null);
   const endRef = useRef(null);
   const anzahl = konv.list.length;
 
@@ -120,9 +127,21 @@ function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt }) {
 
   const senden = async () => {
     const t = txt.trim();
-    if (!t || archiviert) return;
-    await konv.senden({ text: t });
-    setTxt("");
+    if ((!t && !anhang) || archiviert || busy) return;
+    setBusy(true);
+    try {
+      let dateiId = null, dateiName = null;
+      if (anhang) {
+        // Photo d'accès, LN, défaut matériel … — même pipeline que le reste de l'app.
+        const pf = await prepFile(anhang, 1600);
+        dateiId = (typeof crypto !== "undefined" && crypto.randomUUID) ? crypto.randomUUID() : "chat-" + Date.now();
+        await saveFile(dateiId, pf);
+        dateiName = pf.name;
+      }
+      await konv.senden({ text: t, dateiId, dateiName });
+      setTxt(""); setAnhang(null);
+    } catch (e) { console.warn("[chat] senden", e); }
+    setBusy(false);
   };
 
   const titel = art === "direkt"
@@ -179,7 +198,12 @@ function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt }) {
           return (
             <div key={m.id} className={"bub" + (mine ? " me" : "")}>
               {!mine && <div className="bub-n"><Initialen name={m.vonName} size={20} />{m.vonName}</div>}
-              <div className="bub-t">{m.dateiName && <span className="chat-datei">📎 {m.dateiName} </span>}{m.text}</div>
+              <div className="bub-t">
+                {m.dateiId
+                  ? <ChatAnhang dateiId={m.dateiId} name={m.dateiName} tt={tt} onOpen={setVorschau} />
+                  : (m.dateiName && <span className="chat-datei">📎 {m.dateiName} </span>)}
+                {m.text}
+              </div>
               <div className="bub-m">{fmtZeit(m.ts)}</div>
             </div>
           );
@@ -203,10 +227,20 @@ function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt }) {
               : tt("Nachricht an dein Schicht-Team …")}
             value={txt} onChange={(e) => setTxt(e.target.value)}
             onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); senden(); } }} />
-          <div className="chat-send-row"><span className="grow" />
-            <button className="btn-prim sendbtn" onClick={senden}>➤</button></div>
+          {anhang && <div className="chat-anhang-chip">
+            📎 <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{anhang.name}</span>
+            <button className="linkbtn" onClick={() => setAnhang(null)} aria-label={tt("Anhang entfernen")}>{tt("×")}</button>
+          </div>}
+          <div className="chat-send-row">
+            {/* Photo d'accès, LN, défaut matériel … directement depuis le chantier. */}
+            <input ref={dateiRef} type="file" accept="image/*,application/pdf" capture="environment" style={{ display: "none" }}
+              onChange={(e) => { const f = e.target.files && e.target.files[0]; e.target.value = ""; if (f) setAnhang(f); }} />
+            <button className="btn-ghost sm" title={tt("Foto / Datei anhängen")} onClick={() => dateiRef.current && dateiRef.current.click()}>📎</button>
+            <span className="grow" />
+            <button className="btn-prim sendbtn" disabled={busy || (!txt.trim() && !anhang)} onClick={senden}>{busy ? "…" : "➤"}</button></div>
         </div>
       )}
+      {vorschau && <DateiVorschau file={vorschau} name={vorschau.name} onClose={() => setVorschau(null)} />}
       <div className="hint">
         {art === "direkt"
           ? tt("Privat — nur du und diese Person seht diese Nachrichten.")
@@ -220,4 +254,28 @@ function fmtZeit(ts) {
   try {
     return new Date(ts).toLocaleString(activeLocale(), { weekday: "short", hour: "2-digit", minute: "2-digit" });
   } catch { return ""; }
+}
+
+// Pièce jointe d'une bulle : miniature (image) ou lien 📎 (PDF/autre) —
+// l'ouverture passe TOUJOURS par DateiVorschau (les data:-URLs ne peuvent
+// pas s'ouvrir en nouvel onglet).
+function ChatAnhang({ dateiId, name, tt, onOpen }) {
+  const [datei, setDatei] = useState(() => (dateiId ? undefined : null));
+  useEffect(() => { let aktiv = true;
+    if (!dateiId) return undefined;
+    getFile(dateiId).then((f) => { if (aktiv) setDatei(f && f.data ? f : null); })
+      .catch(() => { if (aktiv) setDatei(null); });
+    return () => { aktiv = false; };
+  }, [dateiId]);
+  if (datei === undefined) return <span className="chat-datei">📎 {name || "…"} </span>;
+  if (datei === null) return <span className="chat-datei" title={tt("Datei nicht gefunden")}>📎 {name || tt("Datei")} ⚠ </span>;
+  const istBild = String(datei.type || "").startsWith("image/") || String(datei.data || "").startsWith("data:image/");
+  return (
+    <button type="button" className="chat-anhang" onClick={() => onOpen({ ...datei, name: datei.name || name })}
+      title={tt("Anhang öffnen")}>
+      {istBild
+        ? <img src={datei.data} alt={name || tt("Anhang")} />
+        : <span className="chat-datei">📎 {name || datei.name || tt("Datei")}</span>}
+    </button>
+  );
 }

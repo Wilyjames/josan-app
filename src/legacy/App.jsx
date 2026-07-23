@@ -15,6 +15,7 @@ import { HAS_WS, DEMO, setDemo, sGet, sSet, MODE } from "../lib/storage.js";
 import { distanceKm, naehe, NAEHE_BONUS } from "../lib/geo.js";
 import GlobalSearch from "../components/GlobalSearch.jsx";
 import DateiVorschau from "../components/DateiVorschau.jsx";
+import MaSearch from "../components/MaSearch.jsx";
 import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataUrl } from "../lib/files.js";
 import { DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, vornameVon, DISPO_ALLOW, DISPO_PLAN_SCHREIBT, MATERIAL_SCHREIBT, BILANZ_SECS, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER, droleListe } from "../lib/roles.js";
 import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setPausenregel, normSd, isSakraFn, netMinutes, maByName, rateFor } from "../lib/lohn.js";
@@ -4362,6 +4363,11 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
   // Badge « Mein Material » : matériel encore chez ce MA (à rapporter).
   const maMat=useMaterial();
   const maMatOffen=useMemo(()=>meinMaterial(maMat.inventar,maMat.bewegungen,name).length,[maMat.inventar,maMat.bewegungen,name]);
+  // Recherche globale du Mitarbeiter (🔎 + Ctrl/Cmd+K) : mes Schichten, le
+  // matériel, mes Anträge — navigation deep-link (semaine + Schicht en grand).
+  const[maSuche,setMaSuche]=useState(false);
+  useEffect(()=>{const onKey=(e)=>{if((e.ctrlKey||e.metaKey)&&String(e.key).toLowerCase()==="k"){e.preventDefault();setMaSuche(true);}};
+    window.addEventListener("keydown",onKey);return()=>window.removeEventListener("keydown",onKey);},[]);
   const submit=async(typ,payload)=>{
     try{
       if(payload.fileAtt){const fid=uid();await saveFile(fid,payload.fileAtt);
@@ -4391,6 +4397,7 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
           onChange={e=>{const v=e.target.value;
             setStammdaten({...data.stammdaten,mitarbeiter:data.stammdaten.mitarbeiter.map(x=>x.id===me?.id?{...x,sprache:v}:x)});}}>
           {LANGS.map(([k])=><option key={k} value={k}>{{de:"🇩🇪",fr:"🇫🇷",en:"🇬🇧",tr:"🇹🇷",pl:"🇵🇱",ro:"🇷🇴"}[k]} {k.toUpperCase()}</option>)}</select>
+        <button className="iconbtn" title={tt("Suchen")} onClick={()=>setMaSuche(true)}>🔎</button>
         <button className="iconbtn" title={tt("Hell / Dunkel")} onClick={()=>setUi({...ui,theme:ui.theme==="dunkel"?"hell":"dunkel"})}>{ui.theme==="dunkel"?"☀️":"🌙"}</button>
         {/* P2 : cloche unifiée du Mitarbeiter — le ziel ouvre l'onglet ET la partie concernée (Wortlaut 17.07) */}
         {me&&<NotificationBell who={{art:"ma",id:me.id}}
@@ -4420,6 +4427,11 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
         openId={matDeepId} openEinheit={matDeepUnit} onOpenConsumed={()=>{setMatDeepId(null);setMatDeepUnit(null);}} updateWeek={updateWeek}/>}
       {tab==="profil"&&<MaProfil me={me} data={data} lohn={lohn} setStammdaten={setStammdaten} toast={toast} qualis={qualis} setQualis={setQualis} verf={verf} setVerf={setVerf} viewAs={viewAs}/>}
     </div>
+    {maSuche&&<MaSearch data={data} name={name} antraege={antraege} onClose={()=>setMaSuche(false)}
+      onNavigate={(zielTab,z)=>{if(zielTab)setTab(zielTab);
+        if(zielTab==="plan"&&z){if(z.wi!=null&&data.weeks[z.wi])setWi(z.wi);
+          if(z.block!=null&&z.tag!=null)setSchichtZiel({block:z.block,tag:z.tag,t:Date.now()});}
+        if(zielTab==="material"&&z&&z.matId){setMatDeepId(z.matId);setMatDeepUnit(null);}}}/>}
     {modal&&<AntragModal typ={modal} onClose={()=>setModal(null)} onSubmit={submit}
       shifts={nextShifts(data,name).slice(0,15)}/>}
     {me&&!me.setupOk&&<FirstLogin me={me} sd={data.stammdaten} setStammdaten={setStammdaten} toast={toast}/>}

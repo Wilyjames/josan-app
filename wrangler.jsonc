@@ -12,6 +12,11 @@
     {
       "pattern": "josan-cockpit.de",
       "custom_domain": true
+    },
+    {
+      // www → même Worker (Wrangler crée le DNS + certificat sur la zone).
+      "pattern": "www.josan-cockpit.de",
+      "custom_domain": true
     }
   ],
   "assets": {

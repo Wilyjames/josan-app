@@ -172,8 +172,9 @@ export function maBaustellen(data, name, heute = todayMitternacht()) {
 // ------------------------------------------------------------
 //  Messages
 // ------------------------------------------------------------
-/** Fabrique un message de chat normalisé (groupe ou privé). */
-export function baueChatNachricht({ id, text, vonName, vonId, vonRolle, ts, dateiName, gepinnt } = {}) {
+/** Fabrique un message de chat normalisé (groupe ou privé). `dateiId` référence
+ *  une pièce jointe (photo d'accès, LN, défaut matériel) stockée via saveFile. */
+export function baueChatNachricht({ id, text, vonName, vonId, vonRolle, ts, dateiName, dateiId, gepinnt } = {}) {
   return {
     id: id || "c-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8),
     text: clean(text),
@@ -182,6 +183,7 @@ export function baueChatNachricht({ id, text, vonName, vonId, vonRolle, ts, date
     vonRolle: vonRolle || null,
     ts: ts || new Date().toISOString(),
     dateiName: dateiName || null,
+    dateiId: dateiId || null,
     gepinnt: !!gepinnt,
     gelesenVon: [],
   };

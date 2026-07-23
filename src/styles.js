@@ -2695,6 +2695,13 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .ma-mat-eyebrow{display:block}
 .ma-mat-eyebrow:after{content:"";display:block;width:34px;height:2px;margin-top:6px;background:linear-gradient(90deg,#D4BC85,transparent)}
 .ma-mat-scan:active{transform:scale(.985)}
+/* ---------- Chat : pièces jointes ---------- */
+.chat-anhang{display:block;border:none;background:none;padding:0;margin:0 0 6px;cursor:zoom-in;max-width:100%}
+.chat-anhang img{display:block;max-width:min(240px,100%);max-height:180px;border-radius:12px;border:1px solid rgba(0,0,0,.08);object-fit:cover}
+.bub.me .chat-anhang img{border-color:rgba(255,255,255,.25)}
+.chat-anhang-chip{display:flex;align-items:center;gap:6px;margin:6px 2px 0;padding:6px 10px;border:1px dashed ${C.line};border-radius:10px;font-size:12px;color:${C.body};max-width:100%}
+.chat-anhang-chip .linkbtn{font-size:16px;line-height:1}
+[data-theme=dark] .chat-anhang-chip{border-color:#3A4656;color:#C7D0DB}
 .mat-pruef-label{padding:8px 10px;border-radius:10px;background:#FFF3D6;color:#7A4B00;font-size:11px;font-weight:850}
 .mat-pruef-details,.ma-mat-handover-info{display:grid;gap:5px;padding:10px 11px;border:1px solid ${C.line};border-radius:11px;background:${C.lineSoft};font-size:11.5px;overflow-wrap:anywhere}
 .ma-mat-handover-info>b{color:${C.ink}}.ma-mat-depot-photo{display:grid;gap:5px;color:${C.blue};font-size:11px;font-weight:800;text-decoration:none}.ma-mat-depot-photo .mat-pruef-foto{height:180px}
