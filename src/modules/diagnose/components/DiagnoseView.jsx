@@ -155,7 +155,7 @@ export default function DiagnoseView(props) {
     setBfBusy(true); setBfErgebnis(null);
     try {
       const { supabase } = await import("../../../supabase.js");
-      const { data, error } = await supabase.functions.invoke("backfill", { body: { phase: 1 } });
+      const { data, error } = await supabase.functions.invoke("backfill", { body: { phase: "alle" } });
       if (error) throw new Error(error.message || String(error));
       if (data && data.error) throw new Error(data.error);
       setBfErgebnis(data && data.stats ? data.stats : { ok: 1 });
@@ -322,7 +322,7 @@ export default function DiagnoseView(props) {
               Baustellen, Schichten, Zuweisungen + Bestätigungs-Status). */}
           <div className="kf-lt-akt no-print" style={{ marginTop: 8, flexWrap: "wrap", gap: 6 }}>
             <button className="btn-ghost sm" disabled={bfBusy} onClick={backfillStarten}>
-              🔁 {bfBusy ? tt("Befülle Tables …") : tt("Tables aus KV befüllen (Phase 1)")}</button>
+              🔁 {bfBusy ? tt("Befülle Tables …") : tt("Tables aus KV befüllen (Phase 1+2)")}</button>
           </div>
           {bfErgebnis && <div className="fns" style={{ marginTop: 6, overflowWrap: "anywhere" }}>
             ✓ {Object.entries(bfErgebnis).map(([k, v]) => `${k}: ${v != null && typeof v === "object" ? JSON.stringify(v) : v}`).join(" · ")}</div>}

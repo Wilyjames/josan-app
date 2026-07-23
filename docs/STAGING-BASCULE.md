@@ -1,5 +1,23 @@
 # Bascule vers les tables Supabase — état RÉEL et marche à suivre (23.07.2026)
 
+## Backfill KV → tables (Edge Function `backfill`) — état 23.07 soir
+- **Phase 1 VALIDÉE** (mitarbeiter + lien profiles + baustellen/schichten/
+  zuweisungen) : 65 Mitarbeiter passés ; les compteurs planning à 0 sont
+  NORMAUX tant que l'Einsatzplanung est vide (Wilfrid a tout supprimé le
+  23.07) — dès qu'une semaine est replanifiée, re-cliquer le bouton.
+- **Phase 2 livrée** : Fuhrpark (fahrzeuge, zuordnungen — la période ouverte
+  passe par `aktueller_mitarbeiter_id` + trigger serveur —, ereignisse,
+  kfz-kosten) et Kraftstoff (anfragen `client_request_id='kv:<id>'`,
+  transaktionen, tankbelege, konto-bewegungen marquées `[kv:<id>]`).
+  Une Anfrage dont le Schicht n'existe plus devient Besonderheit avec grund
+  « Migration: Schicht nicht mehr im Plan » (contrainte de cohérence).
+- Le bouton System-Health lance les DEUX phases (`{phase:"alle"}`) ;
+  relançable à volonté (idempotent). Déploiement de la fonction :
+  `npx supabase functions deploy backfill --project-ref uvtruhrykxkvjutbzkup`.
+- **Pas encore couvert (Phase 3)** : notifications, chats, todos, notes MA,
+  Führerscheine/Protokolle/Fahrzeugpostfach (pas de tables dédiées — restent
+  dans le KV jusqu'à une migration P9), belege « direkt » du Postfach.
+
 ## Ce qui existe DÉJÀ (vérifié le 23.07 par sonde REST)
 - **Le projet Supabase est en service** : `https://uvtruhrykxkvjutbzkup.supabase.co`
   (clé publishable intégrée en repli dans `src/supabase.js`). C'est lui qui porte
