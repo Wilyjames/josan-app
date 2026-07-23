@@ -2695,6 +2695,92 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .ma-mat-eyebrow{display:block}
 .ma-mat-eyebrow:after{content:"";display:block;width:34px;height:2px;margin-top:6px;background:linear-gradient(90deg,#D4BC85,transparent)}
 .ma-mat-scan:active{transform:scale(.985)}
+/* ============================================================
+   V21 — ULTRA PREMIUM sur les surfaces récentes (Material-QR Dispo,
+   recherche, chat, aperçu fichiers). Signature navy/or + serif,
+   cartes crème, reliefs doux, transitions calmes. Dark inclus.
+   ============================================================ */
+/* ---- Onglets du suivi (segments) : pilules raffinées, actif or ---- */
+.mat-verf .seg2{background:transparent;gap:6px;padding:0;border:none;box-shadow:none}
+.mat-verf .seg2 button{border:1px solid ${C.line};background:#fff;border-radius:999px;padding:8px 14px;
+  font-size:11.5px;font-weight:800;letter-spacing:.02em;color:${C.body};box-shadow:0 1px 2px rgba(26,39,56,.05);
+  transition:border-color .15s,box-shadow .15s,transform .13s,background .15s}
+.mat-verf .seg2 button:hover{border-color:#D4BC85;transform:translateY(-1px)}
+.mat-verf .seg2 button.on{background:linear-gradient(135deg,#B0893C,#D2B66E);border-color:#B0893C;color:#171207;
+  box-shadow:0 6px 16px rgba(176,137,60,.28)}
+[data-theme=dark] .mat-verf .seg2 button{background:#1B222D;border-color:#28323F;color:#C7D0DB}
+[data-theme=dark] .mat-verf .seg2 button.on{background:linear-gradient(135deg,#B0893C,#D2B66E);color:#171207}
+/* ---- CTA Scanner (Dispo) : même prestige que le bouton MA ---- */
+.mat-verf .plan-toolbar .btn-prim{width:auto;padding:10px 18px;border-radius:14px;
+  background:linear-gradient(135deg,#B0893C,#D2B66E);color:#171207;border:none;font-weight:900;
+  box-shadow:0 8px 20px rgba(176,137,60,.30);transition:transform .13s,box-shadow .15s}
+.mat-verf .plan-toolbar .btn-prim:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(176,137,60,.36)}
+.mat-verf .plan-toolbar .btn-prim:active{transform:scale(.985)}
+/* ---- Cartes article (grille QR) : plaque crème + QR encadré or ---- */
+.mat-verf .mat-qr-karte{padding:14px;border:1px solid #E7D5B2;border-radius:17px;
+  background:linear-gradient(180deg,#FFFDF8,#FFF9EE);box-shadow:0 8px 22px rgba(44,35,20,.07);
+  transition:transform .15s,box-shadow .18s,border-color .15s}
+.mat-verf .mat-qr-karte:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(44,35,20,.12);border-color:#D4BC85}
+.mat-verf .mat-qr-karte .qr-wrap{padding:7px;border:1px dashed #C9A85E;border-radius:14px;background:#fff}
+.mat-verf .mat-qr-karte>div>b{font-family:var(--serif);font-weight:600;font-size:14.5px;letter-spacing:.005em}
+.mat-verf .mat-qr-karte .fns:first-of-type{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#8F6E2C;font-weight:700;letter-spacing:.04em}
+[data-theme=dark] .mat-verf .mat-qr-karte{background:#171D26;border-color:#4A3A1E}
+[data-theme=dark] .mat-verf .mat-qr-karte .qr-wrap{background:#fff;border-color:#8E7135}
+/* ---- Cartes de suivi (Rückgaben/Vorschläge/Bericht) : relief + titres serif ---- */
+.mat-verf .kf-liste .kf-item{border-radius:15px;box-shadow:0 4px 14px rgba(26,39,56,.06);
+  transition:transform .15s,box-shadow .18s}
+.mat-verf .kf-liste .kf-item:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(26,39,56,.10)}
+.mat-verf .kf-item-t{font-family:var(--serif);font-weight:600;letter-spacing:.005em}
+/* ---- Prüfung : photo présentée comme une pièce d'archive ---- */
+.mat-verf .mat-pruef-grid article{border-radius:17px;box-shadow:0 8px 22px rgba(44,35,20,.08)}
+.mat-verf .mat-pruef-grid .mat-foto-btn{padding:6px;border:1px dashed #C9A85E;border-radius:15px;background:#fff}
+.mat-verf .mat-pruef-grid .mat-pruef-foto{border:none;border-radius:11px}
+.mat-verf .mat-pruef-grid .btn-mini{min-height:40px;border-radius:12px;font-weight:900;letter-spacing:.02em}
+[data-theme=dark] .mat-verf .mat-pruef-grid .mat-foto-btn{background:#10151D;border-color:#8E7135}
+/* ---- Planungs-Assistent : bouton 1-Klick « einplanen » (or premium) ---- */
+.assist-plus{background:linear-gradient(135deg,#C9A85E,#B08D3F);color:#1B2233;border-radius:999px;
+  padding:5px 12px;box-shadow:0 2px 6px rgba(176,141,63,.35);transition:transform .12s,box-shadow .12s}
+.assist-plus:hover{transform:translateY(-1px);box-shadow:0 4px 10px rgba(176,141,63,.5)}
+[data-theme=dark] .assist-plus{color:#0E1420}
+/* ---- Journal : table éditoriale ---- */
+.mat-verf .tbl th{font-size:10px;letter-spacing:.10em;text-transform:uppercase;color:#8F6E2C;
+  border-bottom:2px solid #E7D5B2;padding-bottom:8px}
+.mat-verf .tbl tbody tr:nth-child(even){background:rgba(212,188,133,.06)}
+.mat-verf .tbl tbody tr{transition:background .12s}
+.mat-verf .tbl tbody tr:hover{background:rgba(212,188,133,.14)}
+[data-theme=dark] .mat-verf .tbl th{color:#D4BC85;border-bottom-color:#4A3A1E}
+/* ---- Réglages QR par catégorie : plaque dorée ---- */
+.mat-verf .mat-qr-settings{border-radius:16px;box-shadow:0 6px 18px rgba(44,35,20,.07)}
+.mat-verf .mat-qr-settings>b{font-family:var(--serif);font-weight:600;color:#8F6E2C}
+.mat-verf .mat-qr-switch{border-radius:999px;padding:7px 13px;font-weight:800;transition:all .15s;cursor:pointer}
+.mat-verf .mat-qr-switch.on{background:linear-gradient(135deg,#B0893C,#D2B66E);border-color:#B0893C;color:#171207;
+  box-shadow:0 4px 12px rgba(176,137,60,.25)}
+.mat-verf .mat-qr-switch input{accent-color:#8F6E2C}
+/* ---- Résultats de recherche (Dispo + MA) : rangées joaillerie ---- */
+.modal [role=listbox] [role=option]{border:1px solid ${C.line};border-radius:14px;background:#fff;
+  padding:10px 12px;box-shadow:0 2px 8px rgba(26,39,56,.05);transition:border-color .14s,box-shadow .16s,transform .13s}
+.modal [role=listbox] [role=option]:hover{transform:translateY(-1px)}
+.modal [role=listbox] [role=option][aria-selected="true"]{border-color:#B0893C;
+  background:linear-gradient(180deg,#FFFDF8,#FFF7E8);box-shadow:0 8px 20px rgba(176,137,60,.18)}
+.modal [role=listbox] [role=option]>span:first-child{display:flex;align-items:center;justify-content:center;
+  width:38px;height:38px;border-radius:12px;background:#F2E7CC;flex:0 0 auto}
+.modal [role=listbox] [role=option] b{font-family:var(--serif);font-weight:600;font-size:13.5px}
+[data-theme=dark] .modal [role=listbox] [role=option]{background:#1B222D;border-color:#28323F}
+[data-theme=dark] .modal [role=listbox] [role=option][aria-selected="true"]{background:linear-gradient(180deg,#241E10,#1B222D);border-color:#8E7135}
+[data-theme=dark] .modal [role=listbox] [role=option]>span:first-child{background:#2E2412}
+/* ---- Aperçu fichiers : en-tête éditorial ---- */
+.datei-vorschau-h b{font-family:var(--serif);font-weight:600;font-size:15px;letter-spacing:.005em}
+.datei-vorschau-h{border-bottom:none;box-shadow:inset 0 -2px 0 #D4BC85}
+/* ---- Chat : fil et cartes au niveau du reste ---- */
+.chat-schicht-karte:hover{border-color:#D4BC85;box-shadow:0 10px 24px rgba(26,39,56,.10);transform:translateY(-1px)}
+.chat-schicht-karte{transition:box-shadow .16s,border-color .15s,transform .14s}
+.csk-bst{font-family:var(--serif);font-weight:600;font-size:14.5px}
+.chat-anhang img{box-shadow:0 6px 18px rgba(26,39,56,.14)}
+.chat-send-row .btn-ghost.sm{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;padding:0}
+.sendbtn{box-shadow:0 6px 16px rgba(176,137,60,.28)}
+/* ---- Bandeau « Material draußen (QR) » du Kasten ---- */
+.k2-strip .wchip{box-shadow:0 1px 3px rgba(26,39,56,.08)}
+
 /* ---------- Chat : pièces jointes ---------- */
 .chat-anhang{display:block;border:none;background:none;padding:0;margin:0 0 6px;cursor:zoom-in;max-width:100%}
 .chat-anhang img{display:block;max-width:min(240px,100%);max-height:180px;border-radius:12px;border:1px solid rgba(0,0,0,.08);object-fit:cover}

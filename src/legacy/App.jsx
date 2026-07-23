@@ -1453,6 +1453,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   const matNotifiziert=useRef(new Set());
   const zuweisNotifiziert=useRef(new Set()); // dédup notif « MA planifié » (weekTag:bi:d:maId)
   const aendNotifiziert=useRef(new Set());   // dédup notif « Schicht geändert » (weekTag:bi:d)
+  const entferntNotifiziert=useRef(new Set()); // dédup notif « aus Schicht entfernt » (weekTag:bi:d:pi:maId)
   const[filters,setFilters]=useState({status:"",kunde:"",ma:"",funktion:"",auto:false});
   const[filterOpen,setFilterOpen]=useState(false);
   const maNames=data.stammdaten.mitarbeiter.map(m=>m.name);
@@ -1557,14 +1558,29 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   const startVon=(n)=>{const m=maByName(data.stammdaten,n);return (m&&m.start)||"";};
   // Proximité domicile → Baustelle (Planungs-Assistent) : instantané via PLZ/Ort.
   const naeheVon=(n,bAddr)=>bAddr?naehe(startVon(n),bAddr):{stufe:null,grund:""};
-  const kandidatScore=(n,dd,vOf,fn=null,bAddr=null)=>{const m=maByName(data.stammdaten,n);
+  const kandidatScore=(n,dd,vOf,fn=null,bAddr=null,d=null)=>{const m=maByName(data.stammdaten,n);
     const note=m?+(noten[m.id]||0):0; const satz=kandidatSatz(n,fn); const wl=monthH[n]||0;
     const nh=bAddr?(NAEHE_BONUS[naeheVon(n,bAddr).stufe]||0):0;
-    return (vOf(n)==="plus"?100:0) + nh + note*8 - satz*0.6 - wl*0.02;};
+    // Le tri doit refléter les WARNINGS affichés (sinon un candidat au certificat
+    // expiré ou déjà >10h ce jour peut sortir n°1) + la charge de la SEMAINE.
+    const exp=dd?expiredCerts(qualis,n,dd).length:0;
+    const az=d!=null?(((arbzg[n+"|"+d])||[]).length):0;
+    const wh=weekH[n]||0;
+    return (vOf(n)==="plus"?100:0) + nh + note*8 - satz*0.6 - wl*0.02
+      - exp*30 - az*20 - Math.min(25,wh*0.3);};
   const freiFor=(d,fn=null,bAddr=null)=>{const busy=new Set(E.filter(x=>x.tag===d).map(x=>x.name));const dd=dayDate(week.monday,d);
     const vOf=(n)=>{const m=maByName(data.stammdaten,n);return dd&&m?((verf||{})[m.id]||{})[isoDay(dd)]||"":"";};
     return maNames.filter(n=>!busy.has(n)&&!isAbsent(abs,n,dd)&&vOf(n)!=="nein")
-      .sort((a,b)=>kandidatScore(b,dd,vOf,fn,bAddr)-kandidatScore(a,dd,vOf,fn,bAddr));};
+      .sort((a,b)=>kandidatScore(b,dd,vOf,fn,bAddr,d)-kandidatScore(a,dd,vOf,fn,bAddr,d));};
+  // 1-Klick einplanen (Assistent) : pose le candidat sur la 1re ligne du jour
+  // dont la fonction est remplie mais le nom vide — sinon crée une ligne.
+  // setP déclenche déjà la notif « Neue Schicht zugewiesen » (dédupliquée).
+  const einplanen=(bi,d,n)=>{if(nurLesen)return;
+    const b=week.blocks[bi];
+    let pi=b.pers.findIndex(p=>{const pd=p.perDay[d];return clean(pd.funktion)&&!clean(pd.gemeldet)&&!clean(pd.abgerechnet);});
+    if(pi<0){mut(w=>{w.blocks[bi].pers.push({perDay:Array(7).fill(null).map(()=>({funktion:"",gemeldet:"",abgerechnet:"",auto:""}))});});
+      pi=b.pers.length;} // index de la ligne fraîchement ajoutée
+    setP(bi,pi,d,"gemeldet",n);};
 
   // nurLesen : toute mutation est gelée — SAUF la colonne « mit Auto »
   // (mutAuto), qui reste la colonne du profil Kraftstoff. Pour les éditeurs
@@ -1660,15 +1676,34 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     mut(w=>{w.blocks[bi].days[d][f]=v;});};
   const addP=(bi,d)=>mut(w=>{const row={perDay:Array(7).fill(null).map(()=>({funktion:"",gemeldet:"",abgerechnet:"",auto:""}))};
     row.perDay[d]={funktion:FUNKTIONEN[0],gemeldet:maNames[0]||"",abgerechnet:"",auto:""};w.blocks[bi].pers.push(row);});
+  // Un MA CONFIRMÉ retiré/remplacé doit être PRÉVENU — sinon il se présente au
+  // chantier (trou synchro plan↔Bestätigung). Dédup par semaine/jour/ligne/MA.
+  const meldeEntfernt=(bi,pi,d,altName)=>{
+    if(nurLesen||!clean(altName))return;
+    const bs=best.statusMap&&best.statusMap.get(`${week.tag}_${bi}_${d}_${pi}`);
+    if(!bs||(bs.st!=="bestaetigt"&&bs.st!=="geaendert"))return; // jamais confirmé → rien à annuler
+    const id=maByName(data.stammdaten,clean(altName))?.id;if(!id)return;
+    const key=`${week.tag}:${bi}:${d}:${pi}:${id}`;
+    if(entferntNotifiziert.current.has(key))return;
+    entferntNotifiziert.current.add(key);
+    const b=week.blocks[bi];const baustelle=(b&&(b.titles[d]||b.titles.find(Boolean)))||"—";
+    melde({an:"ma:"+id,typ:"schicht_entfernt",prioritaet:"kritisch",
+      titel:"Aus Schicht entfernt",
+      text:`${baustelle} · ${tt(DAYS[d])} — du bist für diesen Einsatz NICHT mehr eingeplant.`,
+      ziel:{tab:"plan",wi,weekTag:week.tag,block:bi,tag:d}});};
   const setP=(bi,pi,d,f,v)=>{
     if(!nurLesen&&f==="gemeldet"){const id=maByName(data.stammdaten,clean(v))?.id;
+      const alt=week.blocks[bi]?.pers[pi]?.perDay[d]?.gemeldet;
+      if(clean(alt)&&clean(alt).toLowerCase()!==clean(v).toLowerCase())meldeEntfernt(bi,pi,d,alt);
       if(id){const key=`${week.tag}:${bi}:${d}:${id}`;
         if(!zuweisNotifiziert.current.has(key)){zuweisNotifiziert.current.add(key);
           const b=week.blocks[bi];const baustelle=(b&&(b.titles[d]||b.titles.find(Boolean)))||"—";
           melde(schichtZuweisungNotif(id,baustelle,{wi,weekTag:week.tag,block:bi,tag:d}));}}}
     (f==="auto"?mutAuto:mut)(w=>{w.blocks[bi].pers[pi].perDay[d][f]=v;});};
-  const delP=(bi,pi,d)=>mut(w=>{const b=w.blocks[bi];Object.assign(b.pers[pi].perDay[d],{funktion:"",gemeldet:"",abgerechnet:"",auto:""});
-    if(!b.pers[pi].perDay.some(x=>x.gemeldet||x.abgerechnet))b.pers.splice(pi,1);});
+  const delP=(bi,pi,d)=>{
+    meldeEntfernt(bi,pi,d,week.blocks[bi]?.pers[pi]?.perDay[d]?.gemeldet);
+    mut(w=>{const b=w.blocks[bi];Object.assign(b.pers[pi].perDay[d],{funktion:"",gemeldet:"",abgerechnet:"",auto:""});
+    if(!b.pers[pi].perDay.some(x=>x.gemeldet||x.abgerechnet))b.pers.splice(pi,1);});};
   // Material je Tag — dieselben Daten wie MaterialView (b.mat, tag = der Tag).
   const addMat=(bi,d)=>mutMat(w=>{w.blocks[bi].mat.push({tag:d,artikelId:"",name:"",menge:"",status:"",standort:""});});
   const setMat=(bi,mi,f,v)=>{
@@ -1725,7 +1760,11 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         const dd=dayDate(week.monday,d);
         return(<div key={d} className="k2-day" style={{borderLeft:`4px solid ${stC}`}}>
           <div className="k2-dayh"><b className="k2-dn">{tt(DAYS[d])}</b>
-            <input className="k2-in t" value={D.uhrzeit} placeholder={tt("07:00-15:00")} onChange={e=>setDay(bi,d,"uhrzeit",e.target.value)}/>
+            {(()=>{const ok=!clean(D.uhrzeit)||/^\s*\d{1,2}[:.]\d{2}\s*-\s*\d{1,2}[:.]\d{2}\s*$/.test(D.uhrzeit);
+              return<input className="k2-in t" value={D.uhrzeit} placeholder={tt("07:00-15:00")}
+                style={ok?undefined:{borderColor:C.red,boxShadow:`0 0 0 2px ${C.red}33`}}
+                title={ok?undefined:tt("Format 07:00-15:00 — sonst zählt die Schicht 0 Stunden (Lohn/Statistik)!")}
+                onChange={e=>setDay(bi,d,"uhrzeit",e.target.value)}/>;})()}
             <input className="k2-in grow" list="k2-kunden" value={D.kunde} placeholder={tt("Kunde")} onChange={e=>setDay(bi,d,"kunde",e.target.value)} onBlur={e=>kundeMerken(e.target.value)}/>
             <input className="k2-in s" value={D.anr} placeholder={tt("A-Nr.")} onChange={e=>setDay(bi,d,"anr",e.target.value)}/>
             <button className="linkbtn" style={{marginLeft:"auto"}} title={tt("Planungs-Assistent: beste Vorschläge — Nähe zur Baustelle · verfügbar · frisch · Note · günstigster Satz + Warnungen (Sakra, ArbZG, Zertifikate)")}
@@ -1756,6 +1795,9 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                 {st&&<em className="fns" style={{fontStyle:"normal",color:NOTE_C[st]}}>★ {(+noten[m.id]).toFixed(1)}</em>}
                 {exp.length>0&&<span className="wchip red" title={exp.join(", ")}>{tt("⚠ Zert.")}</span>}
                 {az.length>0&&<span className="wchip amber" title="Arbeitszeitgesetz">{tt("⚠ ArbZG")}</span>}
+                {!nurLesen&&<button className="btn-mini assist-plus" style={{marginLeft:"auto"}}
+                  title={tt("Direkt einplanen — Zeile wird angelegt, Name gesetzt, Benachrichtigung geht raus")}
+                  onClick={()=>einplanen(bi,d,n)}>＋ {tt("einplanen")}</button>}
               </div>);};
             return(<div className="frei-list" style={{flexDirection:"column",alignItems:"stretch",gap:6}}>
               <div style={{display:"flex",flexWrap:"wrap",gap:6,alignItems:"center"}}>

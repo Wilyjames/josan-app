@@ -16,7 +16,6 @@ import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { prepFile, saveFile, getFile } from "../../../lib/files.js";
 
 import { activeLocale } from "../../../i18n.js";
-import { tt } from "../../../i18n.js";
 function Initialen({ name, size = 24 }) {
   const ini = String(name || "?").trim().split(/\s+/).map((x) => x[0]).slice(0, 2).join("").toUpperCase();
   return (
