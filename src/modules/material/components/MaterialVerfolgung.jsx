@@ -359,7 +359,11 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                         <div className="fns"><b>{st.imLager}</b> {tt("im Lager")}{st.draussen ? ` · ${st.draussen} ${tt("draußen")}` : ""}</div>
                         {!!mat.qrEinzelKategorien?.[a.kategorie]&&<div className="kf-chip orange">{tt("Einzel-QR aktiv")} · {qrEinheiten(a,mat.qrEinzelKategorien).length} {tt("Etiketten")}</div>}
                         <button className="btn-ghost sm" style={{ marginTop: 4 }} onClick={() => {setAktivEinheit(null);setVorschlagAktion(null);setAktiv(a);}}>{tt("Ausgeben / Zurücknehmen")}</button>
-                        <button className="linkbtn" style={{ marginTop: 4 }} onClick={() => etikettenDrucken(a)}>🖨 {tt("Einzeletikett")}</button>
+                        {/* Einzel-QR aktiv → imprime d'un coup TOUTES les étiquettes
+                            individualisées de l'article (Nr. 1…N), sinon 1 étiquette. */}
+                        {(()=>{const n=qrEinheiten(a,mat.qrEinzelKategorien).length;
+                          return <button className="linkbtn" style={{ marginTop: 4 }} onClick={() => etikettenDrucken(a)}>
+                            🖨 {n>1?`${n} ${tt("Etiketten auf einmal drucken")} (Nr. 1–${n})`:tt("Einzeletikett")}</button>;})()}
                       </div>
                     </div>
                   ))}

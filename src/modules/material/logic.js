@@ -524,7 +524,14 @@ export function baustelleEnde(weeks, baustelleName) {
       }
     }
   }
-  return ende;
+  // FIN du dernier jour (23:59:59, même jour calendaire) — pas le début :
+  // sinon le matériel passait « überfällig » (et le MA était notifié
+  // « Rückgabe fällig ») dès le matin du dernier jour d'Einsatz, pendant que
+  // l'équipe travaille encore ; et « ausgeben geplant » se coupait ce jour-là.
+  if (!ende) return null;
+  const fin = new Date(ende);
+  fin.setHours(23, 59, 59, 0);
+  return fin;
 }
 
 /** Rückgaben offen : chaque (article × Baustelle) encore dehors, depuis quand,

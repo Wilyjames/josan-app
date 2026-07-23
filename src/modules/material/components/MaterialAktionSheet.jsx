@@ -55,10 +55,17 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
       await mat.bewegungBuchen({ artikelId: artikel.id, typ, baustelle, menge, wer, einheitNr, gueltigeBaustellen: baustellen,
         empfaenger: typ === "ausgabe" ? empfaenger : "", empfaengerId: empfaengerProfil?.id || null,
         uebergabeArt, fotoId, fotoName, zustand, notiz });
-      if (typ === "ausgabe" && vorgabe && onPlanMengeAendern && Number(menge) !== Number(vorgabe.menge))
+      // wi/bi/mi n'existent que si la vorgabe vient du PLAN (geplanteAusgabe) —
+      // celle d'un Vorschlag n'a pas de ligne de plan : ne rien réécrire (sinon
+      // updateWeek(undefined) → JSON.parse(undefined) → écran blanc, audit 23.07).
+      if (typ === "ausgabe" && vorgabe && vorgabe.wi != null && vorgabe.bi != null && vorgabe.mi != null
+          && onPlanMengeAendern && Number(menge) !== Number(vorgabe.menge))
         onPlanMengeAendern(vorgabe, einheitNr ? 1 : Number(menge));
       if (onGebucht) await onGebucht({ typ, baustelle, menge: einheitNr ? 1 : Number(menge) });
       toast && toast("✓ " + (typ === "ausgabe" ? tt("Ausgegeben an") + " " + baustelle : tt("Zurück ins Lager")) + " · " + menge);
+      // Buchung fertig → le sheet SE FERME (Wortlaut 23.07 : un écran resté
+      // ouvert après une Ausgabe/Rückgabe terminée provoque des double-saisies).
+      if (onClose) { onClose(); return; }
       setModus(null); setMenge(""); setBaustelle(""); setEmpfaenger(""); setZustand("einsatzbereit"); setNotiz("");
     } catch (e) { toast && toast(tt(e.message), "err"); }
     setBusy(false);

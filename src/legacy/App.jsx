@@ -1228,7 +1228,7 @@ function Dispo(props){
 }
 
 // ---------- COCKPIT ----------
-function Cockpit({data,antraege,conf,msgs,goto,qualis,drole,waState,fin,fuelwk,abschluss,setAbschluss,ist,setIst,anwesen,verf}){
+function Cockpit({data,antraege,conf,msgs,goto,qualis,drole,waState,fin,fuelwk,abschluss,setAbschluss,ist,setIst,anwesen,verf,rechnreg}){
   const now=today0();
   const twi=weekIndexForDate(data,now);
   const week=twi>=0?data.weeks[twi]:null;
@@ -1242,10 +1242,13 @@ function Cockpit({data,antraege,conf,msgs,goto,qualis,drole,waState,fin,fuelwk,a
   const trend=useMemo(()=>{const wks=data.weeks.slice(-12);
     const hs=wks.map(w=>computeWeek(w).net/60);
     let gw=null;const Fh=normFin(fin);
-    if((Fh.rechnungen||[]).length){const G=buildGeld(data,fin,{fuelwk});
+    // Même socle que le Gewinn-Cockpit (FinanzenView) : Rechnungsausgang importé
+    // + Ist-Zeiten — sinon le trend contredisait l'écran Finanzen (audit 23.07).
+    const regRows=(rechnreg&&rechnreg.rows)||[];
+    if((Fh.rechnungen||[]).length||regRows.length){const G=buildGeld(data,fin,{fuelwk,rechnreg,ist});
       gw=wks.map(w=>{const i=data.weeks.indexOf(w);
         return G.valid.filter(e=>e.wi===i).reduce((s,e)=>s+(G.erloes[e.id]||0)-(G.lohnBy[e.id]||0)-(G.fuelBy[e.id]||0),0);});}
-    return{wks,hs,gw};},[data,fin,fuelwk]);
+    return{wks,hs,gw};},[data,fin,fuelwk,rechnreg,ist]);
   const withE=[...new Set(E.map(e=>e.name))];
   const confN=week?withE.filter(n=>conf[`${week.tag}_${n}`]).length:0;
   const openA=antraege.filter(a=>a.status==="eingereicht");
@@ -1608,6 +1611,9 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     const autres=b.days.some((x,i)=>i!==d&&(x.uhrzeit||x.kunde||x.anr));
     if(!autres){delB(bi);return;}
     if(!confirm(tt("Diese Schicht wirklich löschen?")))return;
+    // Un MA confirmé retiré par la suppression du jour doit être prévenu —
+    // même trou de synchro que delP/setP (audit 23.07, « Aus Schicht entfernt »).
+    b.pers.forEach((p,pi)=>{const nm=clean(p.perDay[d]&&p.perDay[d].gemeldet);if(nm)meldeEntfernt(bi,pi,d,nm);});
     mut(w=>{const z=w.blocks[bi];if(!z)return;Object.assign(z.days[d],{uhrzeit:"",kunde:"",anr:"",ln:"",lo:"",re:"",status:"",kritisch:"",tp:"",ap:""});z.titles[d]="";z.pers.forEach(p=>Object.assign(p.perDay[d],{funktion:"",gemeldet:"",abgerechnet:"",auto:""}));});
     setOpenBi(null);};
   const dupB=(bi)=>mut(w=>{const cp=JSON.parse(JSON.stringify(w.blocks[bi]));
@@ -1635,13 +1641,38 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       toast(`✓ ${titel} · ${erg.kaesten} ${tt("Kasten vollständig gelöscht")}`);
     }catch(e){toast(tt(e.message||"Löschen fehlgeschlagen"),"err");}
   };
-  const setTitle=(bi,val)=>mut(w=>{const b=w.blocks[bi];
+  const setTitle=(bi,val)=>{
+    // L'Ort fait partie du fingerprint de Bestätigung : le renommer fait passer
+    // les confirmés en « neu bestätigen » — il faut le leur DIRE (dédup session).
+    if(!nurLesen){const b0=week.blocks[bi];
+      if(b0)for(let d=0;d<7;d++)if(b0.days[d].uhrzeit||b0.days[d].kunde||b0.days[d].anr)meldeAenderung(bi,d);}
+    mut(w=>{const b=w.blocks[bi];
     for(let d=0;d<7;d++)if(b.titles[d]||b.days[d].uhrzeit||b.days[d].kunde||b.days[d].anr)b.titles[d]=val;
-    if(!b.titles.some(Boolean))b.titles[0]=val;});
+    if(!b.titles.some(Boolean))b.titles[0]=val;});};
   const setAddr=(bi,v)=>mut(w=>{w.blocks[bi].addr=v;});
-  const toggleDay=(bi,d)=>mut(w=>{const b=w.blocks[bi];const D=b.days[d];
+  const toggleDay=(bi,d)=>{
+    const b0=week.blocks[bi];const D0=b0&&b0.days[d];if(!b0)return;
+    const aktiv=!!(D0.uhrzeit||D0.kunde||D0.anr);
+    if(aktiv&&!nurLesen){
+      // Désactiver un jour où des personnes sont posées = les retirer :
+      // garde-fou + notif « Aus Schicht entfernt » aux confirmés (audit 23.07).
+      const betroffen=b0.pers.map((p,pi)=>({pi,nm:clean(p.perDay[d]&&p.perDay[d].gemeldet)})).filter(x=>x.nm);
+      if(betroffen.length){
+        if(!confirm(`${tt("Tag deaktivieren?")} ${betroffen.length} ${tt("eingeplante Person(en) werden von diesem Tag entfernt.")}`))return;
+        betroffen.forEach(x=>meldeEntfernt(bi,x.pi,d,x.nm));}}
+    if(!aktiv&&!nurLesen){
+      // Réactivation avec 07:00-15:00 par défaut → les anciens confirmés du jour
+      // repassent « geaendert » : notif « neu bestätigen » (dédup session).
+      const key=`${week.tag}:${bi}:${d}`;
+      if(!aendNotifiziert.current.has(key)){
+        const seen=new Set();const baustelle=(b0.titles[d]||b0.titles.find(Boolean))||"—";
+        b0.pers.forEach(p=>{const nm=clean(p.perDay[d]&&p.perDay[d].gemeldet);if(!nm)return;
+          const id=maByName(data.stammdaten,nm)?.id;
+          if(id&&!seen.has(id)){seen.add(id);melde(schichtAenderungNotif(id,baustelle,{wi,weekTag:week.tag,block:bi,tag:d}));}});
+        if(seen.size)aendNotifiziert.current.add(key);}}
+    mut(w=>{const b=w.blocks[bi];const D=b.days[d];
     if(D.uhrzeit||D.kunde||D.anr){Object.assign(D,{uhrzeit:"",kunde:"",anr:"",ln:"",lo:"",re:"",status:"",kritisch:"",tp:"",ap:""});b.titles[d]="";}
-    else{D.uhrzeit="07:00-15:00";b.titles[d]=b.titles.find(Boolean)||"";}});
+    else{D.uhrzeit="07:00-15:00";b.titles[d]=b.titles.find(Boolean)||"";}});};
   // Émission cloche best-effort (miroir des benachrichtige_* serveur).
   const melde=(n)=>{notificationsRepository.sende(n).catch(e=>console.warn("[plan] notification",e));};
   // A1 : bascule storniert/Ausfall → « Baustelle storniert » au SEUL Mitarbeiter
@@ -1705,7 +1736,11 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   const delP=(bi,pi,d)=>{
     meldeEntfernt(bi,pi,d,week.blocks[bi]?.pers[pi]?.perDay[d]?.gemeldet);
     mut(w=>{const b=w.blocks[bi];Object.assign(b.pers[pi].perDay[d],{funktion:"",gemeldet:"",abgerechnet:"",auto:""});
-    if(!b.pers[pi].perDay.some(x=>x.gemeldet||x.abgerechnet))b.pers.splice(pi,1);});};
+    // JAMAIS de splice au milieu : les Bestätigungen (conf2) sont clées par
+    // POSITION de ligne (b{bi}:t{d}:p{pi}) — décaler les lignes suivantes
+    // ferait passer un MA vert à « offen » et sauterait sa notif de retrait.
+    // On ne retire que les DERNIÈRES lignes entièrement vides (aucun décalage).
+    while(b.pers.length&&!b.pers[b.pers.length-1].perDay.some(x=>x.gemeldet||x.abgerechnet||x.funktion))b.pers.pop();});};
   // Material je Tag — dieselben Daten wie MaterialView (b.mat, tag = der Tag).
   const addMat=(bi,d)=>mutMat(w=>{w.blocks[bi].mat.push({tag:d,artikelId:"",name:"",menge:"",status:"",standort:""});});
   const setMat=(bi,mi,f,v)=>{
@@ -3013,7 +3048,7 @@ function MatVerfolgungStandalone({data,toast,account,dispoProfiles,drole,matDeep
   const werName=(account&&dispoProfiles)?dispoName(account.email,dispoProfiles,null):(DROLE_LABEL[drole]||"Lager");
   return <MaterialVerfolgung mat={mat} weeks={data.weeks} mitarbeiter={data.stammdaten.mitarbeiter}
     wer={werName} toast={toast} openId={matDeepId} openEinheit={matDeepUnit} onOpenConsumed={onMatDeepConsumed} admin={drole==="master"}
-    onPlanMengeAendern={(v,menge)=>updateWeek&&updateWeek(v.wi,w=>{const m=w.blocks?.[v.bi]?.mat?.[v.mi];if(m)m.menge=menge;})}/>;
+    onPlanMengeAendern={(v,menge)=>{if(!updateWeek||v?.wi==null)return;updateWeek(v.wi,w=>{const m=w.blocks?.[v.bi]?.mat?.[v.mi];if(m)m.menge=menge;});}}/>;
 }
 function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoProfiles,drole,matDeepId,matDeepUnit,onMatDeepConsumed}){
   const[seg,setSeg]=useState(matDeepId?"verfolgung":"woche");
@@ -3132,7 +3167,7 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
     </Sec></>}
     {seg==="verfolgung"&&<MaterialVerfolgung mat={mat} weeks={data.weeks} mitarbeiter={data.stammdaten.mitarbeiter} wer={werName} toast={toast}
       openId={matDeepId} openEinheit={matDeepUnit} onOpenConsumed={onMatDeepConsumed} admin={drole==="master"}
-      onPlanMengeAendern={(v,menge)=>updateWeek(v.wi,w=>{const m=w.blocks?.[v.bi]?.mat?.[v.mi];if(m)m.menge=menge;})}/>}
+      onPlanMengeAendern={(v,menge)=>{if(v?.wi==null)return;updateWeek(v.wi,w=>{const m=w.blocks?.[v.bi]?.mat?.[v.mi];if(m)m.menge=menge;});}}/>}
     {seg==="bestand"&&<>
     {/* Correction 18.07 : VRAI inventaire du Lager — tous les articles avec
         quantité en stock (saisie/édition dans l'app) ; le disponible se

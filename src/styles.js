@@ -1165,9 +1165,14 @@ img,svg,canvas,video{max-width:100%;height:auto}
  .side-nav button.on svg{opacity:1}
  .side-nav button.on:before{left:0;right:auto;top:9px;bottom:9px;width:3.5px;height:auto;border-radius:0 2px 2px 0}
  .side-nav .badge{margin-left:auto}
- /* Pied : bouton Abmelden net en bas du tiroir */
- .side-foot{display:flex!important;flex-direction:column;gap:0;padding:8px 12px calc(12px + env(safe-area-inset-bottom));border-top:1px solid rgba(194,154,75,.14);margin:0;flex:0 0 auto}
- .side-foot .role-chip,.side-foot .ui-tgl,.side-foot .mode-pill,.side-foot .lang-sel{display:none!important}
+ /* Pied : thème/langue/Passwort restent accessibles ici (la mainbar mobile les
+    masque via .m-dup — le tiroir est donc leur SEUL accès sur téléphone) + Abmelden. */
+ .side-foot{display:flex!important;flex-direction:column;gap:8px;padding:10px 12px calc(12px + env(safe-area-inset-bottom));border-top:1px solid rgba(194,154,75,.14);margin:0;flex:0 0 auto}
+ .side-foot .role-chip,.side-foot .mode-pill{display:none!important}
+ .side-foot .ui-tgl{display:flex!important;gap:8px}
+ .side-foot .ui-tgl button{flex:1;min-height:42px;border-radius:11px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#C4CEDA;font-size:16px;cursor:pointer}
+ .side-foot .ui-tgl button:active{transform:scale(.95)}
+ .side-foot .lang-sel{display:block!important;width:100%;min-height:42px;border-radius:11px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#C4CEDA;font-size:13px;font-weight:700;padding:8px 10px}
  .side-foot .side-out{display:flex!important;justify-content:center;border:1px solid rgba(255,255,255,.14);padding:12px;border-radius:12px;font-size:14px;color:#D8DFE9}
  .side-foot .side-out span{display:inline!important}
  .content{padding:16px 14px 40px!important}

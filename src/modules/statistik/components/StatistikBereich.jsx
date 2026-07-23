@@ -33,7 +33,7 @@ import { erzeugePremiumPdf } from "../../../lib/export/pdf.js";
 import { erzeugePremiumExcel } from "../../../lib/export/excel.js";
 import { exEuro, dateiName, FARBEN } from "../../../lib/export/brand.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
-import { normFin } from "../../../lib/geld.js";
+import { normFin, isRegStorno } from "../../../lib/geld.js";
 import {
   datevLohnCsv, datevBuchungenCsv, rechnungenZuBuchungen, kostenZuBuchungen, csvDownload,
 } from "../../../lib/export/datev.js";
@@ -373,29 +373,50 @@ function RentabilitaetTab({ ctx, goto }) {
   };
 
   // ---- Export DATEV (493/633) : Lohn-Récap + Buchungsstapel (Steuerberater) ----
+  // Audit 23.07 : les deux exports doivent refléter la PÉRIODE AFFICHÉE et les
+  // mêmes règles que l'écran (pas de stornos, pas de Schichten annulées,
+  // Ist-Zeiten, mêmes positions de coûts que la table de rentabilité).
+  const inP = (d) => !!d && inPeriode(d, periode, anker);
+  const periodeGrenzen = () => {
+    const d = new Date(anker);
+    const iso = (x) => `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, "0")}-${String(x.getDate()).padStart(2, "0")}`;
+    if (periode === "tag") { const i = iso(d); return { von: i, bis: i }; }
+    if (periode === "woche") { const m = new Date(d); m.setDate(m.getDate() - ((m.getDay() + 6) % 7));
+      const s = new Date(m); s.setDate(m.getDate() + 6); return { von: iso(m), bis: iso(s) }; }
+    if (periode === "monat") return { von: iso(new Date(d.getFullYear(), d.getMonth(), 1)), bis: iso(new Date(d.getFullYear(), d.getMonth() + 1, 0)) };
+    return { von: `${d.getFullYear()}-01-01`, bis: `${d.getFullYear()}-12-31` };
+  };
   const datevLohn = () => {
     try {
-      const G = buildGeld(ctx.data, normFin(ctx.fin), { fuelwk: ctx.fuelwk || {} });
+      const G = buildGeld(ctx.data, normFin(ctx.fin), { fuelwk: ctx.fuelwk || {}, rechnreg: ctx.rechnreg, ist: ctx.ist });
       const perName = {};
       for (const e of G.all || []) {
         const n = e.name; if (!n) continue;
+        if (!(e.wirk && e.wirk.zaehlt)) continue;   // Storniert / Ausfall unbezahlt : 0 h, pas des heures fantômes
+        if (!inP(e.date)) continue;                 // la période affichée, pas all-time
         const p = perName[n] || (perName[n] = { name: n, stunden: 0, brutto: 0 });
         p.stunden += (e.net || 0) / 60;
         p.brutto += G.lohnBy[e.id] || 0;
       }
       const rows = Object.values(perName).sort((a, b) => a.name.localeCompare(b.name));
       if (!rows.length) { ctx.toast && ctx.toast(tt("Keine Lohn-Daten im Zeitraum.")); return; }
-      csvDownload(datevLohnCsv(rows), `DATEV_Lohn_${res.ankerKey}.csv`);
+      const g = periodeGrenzen();
+      csvDownload(datevLohnCsv(rows, { von: g.von, bis: g.bis }), `DATEV_Lohn_${res.ankerKey}.csv`);
       ctx.toast && ctx.toast("✓ " + tt("DATEV-Lohn exportiert") + " (" + rows.length + ")");
     } catch { ctx.toast && ctx.toast(tt("Export fehlgeschlagen")); }
   };
   const datevBuchungen = () => {
     try {
       const fin2 = normFin(ctx.fin);
-      const ausgaben = (fin2.ausgaben || []).map((a) => ({ id: a.id, kategorie: a.typ, bezeichnung: a.notiz, betrag: a.betrag, datum: a.datum }));
+      const regRows = ((ctx.rechnreg && ctx.rechnreg.rows) || []).filter((r) => !isRegStorno(r.status) && inP(r.datum));
+      const ausgaben = (fin2.ausgaben || []).filter((a) => inP(a.datum))
+        .map((a) => ({ id: a.id, kategorie: a.typ, bezeichnung: a.notiz, betrag: a.betrag, datum: a.datum }));
+      // Les MÊMES positions que la colonne Kosten de la table (Verwaltung/Fuhrpark/eigene)
+      const positionen = expandRecurring(ctx.st.alleKosten).filter((k) => k && inP(k.datum));
       const saetze = [
-        ...rechnungenZuBuchungen((ctx.rechnreg && ctx.rechnreg.rows) || []),
+        ...rechnungenZuBuchungen(regRows),
         ...kostenZuBuchungen(ausgaben),
+        ...kostenZuBuchungen(positionen),
       ];
       if (!saetze.length) { ctx.toast && ctx.toast(tt("Keine Buchungen im Zeitraum.")); return; }
       csvDownload(datevBuchungenCsv(saetze, { bezeichnung: "Josan " + res.ankerKey }), `DATEV_Buchungen_${res.ankerKey}.csv`);
@@ -822,7 +843,7 @@ export default function StatistikBereich({ view, data, fin, setFin, fuelwk, rech
     data, fin, fuelwk, rechnreg, ist, st, ksAnfragen: ks.anfragen,
     periode, anker, sortBy,
   });
-  const ctx = { rentab, periode, setPeriode, anker, setAnker, sortBy, setSortBy, toast, fin, setFin, rechnreg, drole, data, fuelwk, st };
+  const ctx = { rentab, periode, setPeriode, anker, setAnker, sortBy, setSortBy, toast, fin, setFin, rechnreg, ist, drole, data, fuelwk, st };
 
   if (st.laedt) return <div className="kf-lt stk"><section className="sec"><div className="sec-b"><div className="hint">{tt("Lädt …")}</div></div></section></div>;
 

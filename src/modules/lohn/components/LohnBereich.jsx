@@ -21,6 +21,7 @@ import { tt } from "../../../i18n.js";
 import { euro, fmtH } from "../../../lib/format.js";
 import { dateLabel, monthKey, monthLabel, dayDate, DAYS_S } from "../../../lib/dates.js";
 import { allEinsaetze, FUNKTIONEN } from "../../../lib/woche.js";
+import { setPausenregel } from "../../../lib/lohn.js";
 import { sGet } from "../../../lib/storage.js";
 import { CONF_KEY, CONF2_KEY } from "../../bestaetigung/repository.js";
 import { useLohnKonfig } from "../hooks.js";
@@ -376,12 +377,16 @@ function KonditionenTab({ sd, setStammdaten, kf, toast }) {
     setStammdaten({ ...sd, zuschlaege: { ...(sd.zuschlaege || {}), regeln: arr } });
   };
   const pausen = Array.isArray(sd.pausenregel) && sd.pausenregel.length ? sd.pausenregel : [{ h: 5, min: 30 }, { h: 9, min: 45 }, { h: 10, min: 60 }];
+  // setPausenregel : la globale PAUSENREGEL (netMinutes) doit suivre IMMÉDIATEMENT,
+  // comme le fait l'éditeur Stammdaten legacy — sinon Lohn-Monat/exports calculent
+  // les Netto-Stunden avec l'ancienne règle jusqu'au prochain rechargement.
+  const pauseSchreiben = (arr) => { setStammdaten({ ...sd, pausenregel: arr }); setPausenregel(arr); };
   const setPause = (i, key, v) => {
     const arr = pausen.map((p, j) => (j === i ? { ...p, [key]: v === "" ? "" : +v } : p));
-    setStammdaten({ ...sd, pausenregel: arr });
+    pauseSchreiben(arr);
   };
-  const addPause = () => setStammdaten({ ...sd, pausenregel: [...pausen, { h: 0, min: 0 }] });
-  const delPause = (i) => setStammdaten({ ...sd, pausenregel: pausen.filter((_, j) => j !== i) });
+  const addPause = () => pauseSchreiben([...pausen, { h: 0, min: 0 }]);
+  const delPause = (i) => pauseSchreiben(pausen.filter((_, j) => j !== i));
 
   const setKonfig = async (patch) => { await kf.konfigSetzen(patch); toast && toast(tt("Konditionen gespeichert")); };
 
