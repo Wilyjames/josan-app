@@ -70,7 +70,8 @@ Deno.serve(async (req) => {
     const planIndex: string[] = (await kv("plan:index")) || [];
     const conf2 = (await kv("state:conf2")) || {};
 
-    const stats: Record<string, number> = { mitarbeiter: 0, profileLinks: 0, baustellen: 0, schichten: 0, zuweisungen: 0, wochen: planIndex.length };
+    const stats: Record<string, unknown> = { version: 3, mitarbeiter: 0, profileLinks: 0, baustellen: 0, schichten: 0, zuweisungen: 0, wochen: planIndex.length,
+      wochenFehlt: 0, wochenOhneMonday: 0, tageAktiv: 0, probe: null };
 
     // ---- 1) mitarbeiter (source_key = id KV) ----
     const maListe = Array.isArray(stamm.mitarbeiter) ? stamm.mitarbeiter : [];
@@ -83,7 +84,7 @@ Deno.serve(async (req) => {
     for (let i = 0; i < maRows.length; i += 100) {
       const { error } = await admin.from("mitarbeiter").upsert(maRows.slice(i, i + 100), { onConflict: "source_key" });
       if (error) return json({ error: "mitarbeiter: " + error.message, stats }, 500);
-      stats.mitarbeiter += Math.min(100, maRows.length - i);
+      stats.mitarbeiter = (stats.mitarbeiter as number) + Math.min(100, maRows.length - i);
     }
     const { data: maDb } = await admin.from("mitarbeiter").select("id,source_key").not("source_key", "is", null);
     const maUuid = new Map((maDb || []).map((r: any) => [r.source_key, r.id]));
@@ -94,7 +95,7 @@ Deno.serve(async (req) => {
       const ziel = p.mitarbeiter_id ? maUuid.get(p.mitarbeiter_id) : null;
       if (ziel && p.mitarbeiter_uuid !== ziel) {
         await admin.from("profiles").update({ mitarbeiter_uuid: ziel }).eq("id", p.id);
-        stats.profileLinks++;
+        stats.profileLinks = (stats.profileLinks as number) + 1;
       }
     }
 
@@ -109,7 +110,7 @@ Deno.serve(async (req) => {
         .select("id").single();
       if (error || !data) throw new Error("baustellen: " + (error?.message || "?"));
       bstUuid.set(key, data.id);
-      stats.baustellen++;
+      stats.baustellen = (stats.baustellen as number) + 1;
       return data.id;
     };
     const zeit = (uhrzeit: string) => {
@@ -119,17 +120,27 @@ Deno.serve(async (req) => {
     const schichtStatus = (s: string) =>
       s === "Storniert" ? "storniert" : String(s || "").startsWith("Ausfallschicht") ? "ausfall" : "geplant";
 
+    let ersteProbe = true;
     for (const tag of planIndex) {
-      const w = unpackWeek(await kv("plan:week:" + tag));
-      if (!w || !Array.isArray(w.blocks) || !w.monday) continue;
+      const roh = await kv("plan:week:" + tag);
+      const w = unpackWeek(roh);
+      if (ersteProbe) { ersteProbe = false;
+        const b0 = roh && Array.isArray(roh.blocks) ? roh.blocks[0] : null;
+        stats.probe = { tag, hatRoh: !!roh, monday: (roh && roh.monday) || null,
+          blocks: roh && Array.isArray(roh.blocks) ? roh.blocks.length : -1,
+          b0Felder: b0 ? Object.keys(b0).join(",") : null,
+          entpackt: !!(w && Array.isArray(w.blocks) && w.blocks[0] && "days" in w.blocks[0]) }; }
+      if (!w || !Array.isArray(w.blocks)) { stats.wochenFehlt = (stats.wochenFehlt as number) + 1; continue; }
+      if (!w.monday) { stats.wochenOhneMonday = (stats.wochenOhneMonday as number) + 1; continue; }
       const montag = new Date(w.monday);
-      if (isNaN(montag.getTime())) continue;
+      if (isNaN(montag.getTime())) { stats.wochenOhneMonday = (stats.wochenOhneMonday as number) + 1; continue; }
       for (let bi = 0; bi < w.blocks.length; bi++) {
         const b = w.blocks[bi];
         const titel = (b.titles || []).find(Boolean) || `Baustelle ${bi + 1}`;
         for (let d = 0; d < 7; d++) {
           const D = (b.days || [])[d];
           if (!D || !(D.uhrzeit || D.kunde || D.anr)) continue;
+          stats.tageAktiv = (stats.tageAktiv as number) + 1;
           const datum = new Date(montag.getTime() + d * 86400000);
           const iso = `${datum.getFullYear()}-${String(datum.getMonth() + 1).padStart(2, "0")}-${String(datum.getDate()).padStart(2, "0")}`;
           const bId = await holeBaustelle(titel, clean(b.addr) || null);
@@ -141,7 +152,7 @@ Deno.serve(async (req) => {
               notiz: clean(D.tp) || null }, { onConflict: "source_key" })
             .select("id").single();
           if (sErr || !sRow) return json({ error: "schichten: " + (sErr?.message || "?"), stats }, 500);
-          stats.schichten++;
+          stats.schichten = (stats.schichten as number) + 1;
           // Zuweisungen du jour (statut Bestätigung depuis conf2 : clé `${tag}_${Name}` → schichten[b{bi}:t{d}:p{pi}])
           for (let pi = 0; pi < (b.pers || []).length; pi++) {
             const pd = (b.pers[pi].perDay || [])[d];
@@ -157,7 +168,7 @@ Deno.serve(async (req) => {
                 status: zStatus, bestaetigte_version: zStatus === "bestaetigt" ? 1 : null,
                 antwort_am: eintrag?.ts || null, mit_auto: clean(pd?.auto).toUpperCase() === "X",
               }, { onConflict: "schicht_id,mitarbeiter_id" });
-            if (!zErr) stats.zuweisungen++;
+            if (!zErr) stats.zuweisungen = (stats.zuweisungen as number) + 1;
           }
         }
       }
