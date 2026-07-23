@@ -164,6 +164,32 @@ export default function DiagnoseView(props) {
     setBfBusy(false);
   };
 
+  // ---- Levier d'équipe (24.07) : lecture kv|tables par domaine (app_config
+  //      read_from). Écriture protégée par la RLS (config.write = Admin/GF).
+  const [rfBusy, setRfBusy] = useState(false);
+  const [rfMap, setRfMap] = useState(null);
+  const rfLaden = async () => {
+    if (DEMO) { toast && toast(tt("Im Demo-Modus nicht verfügbar"), "warn"); return; }
+    setRfBusy(true);
+    try {
+      const { leseReadFrom } = await import("../../../data/backendFlag.js");
+      setRfMap(await leseReadFrom());
+    } catch (e) { toast && toast(tt(e.message || "Laden fehlgeschlagen"), "err"); }
+    setRfBusy(false);
+  };
+  const rfSetzen = async (domain, wert) => {
+    if (!confirm(tt("Lesequelle für das GANZE Team umstellen?") + `\n${domain} → ${wert}`)) return;
+    setRfBusy(true);
+    try {
+      const { leseReadFrom, schreibeReadFrom } = await import("../../../data/backendFlag.js");
+      const neu = { ...(await leseReadFrom()), [domain]: wert };
+      await schreibeReadFrom(neu);
+      setRfMap(neu);
+      toast && toast("✓ " + tt("Gespeichert — gilt beim nächsten Laden"));
+    } catch (e) { toast && toast(tt(e.message || "Speichern fehlgeschlagen"), "err"); }
+    setRfBusy(false);
+  };
+
   // ---- Datensicherung (Backup / Wiederherstellung) — Wortlaut « restauration » ----
   const [bkBusy, setBkBusy] = useState(false);
   const backupSpeichern = async () => {
@@ -326,6 +352,26 @@ export default function DiagnoseView(props) {
           </div>
           {bfErgebnis && <div className="fns" style={{ marginTop: 6, overflowWrap: "anywhere" }}>
             ✓ {Object.entries(bfErgebnis).map(([k, v]) => `${k}: ${v != null && typeof v === "object" ? JSON.stringify(v) : v}`).join(" · ")}</div>}
+          {/* Levier d'ÉQUIPE (24.07) : lecture kv|tables PAR DOMAINE — app_config
+              read_from, appliqué à tous les navigateurs au prochain chargement
+              (cache client 5 min). Retour sur KV = rollback immédiat. */}
+          <div className="kf-lt-akt no-print" style={{ marginTop: 8, flexWrap: "wrap", gap: 6 }}>
+            <button className="btn-ghost sm" disabled={rfBusy} onClick={rfLaden}>
+              🎚 {tt("Lese-Umschalter (Team) anzeigen")}</button>
+          </div>
+          {rfMap && ["planung", "notifications", "chat", "kraftstoff"].map((d) => (
+            <div key={d} className="fns" style={{ display: "flex", alignItems: "center", gap: 6, marginTop: 6 }}>
+              <span style={{ minWidth: 104 }}>{d}</span>
+              <button className="btn-ghost sm" disabled={rfBusy}
+                style={(rfMap[d] || "kv") !== "tables" ? { fontWeight: 700 } : undefined}
+                onClick={() => rfSetzen(d, "kv")}>{(rfMap[d] || "kv") !== "tables" ? "✓ " : ""}{tt("KV")}</button>
+              <button className="btn-ghost sm" disabled={rfBusy}
+                style={rfMap[d] === "tables" ? { fontWeight: 700 } : undefined}
+                onClick={() => rfSetzen(d, "tables")}>{rfMap[d] === "tables" ? "✓ " : ""}{tt("Tables")}</button>
+            </div>
+          ))}
+          {rfMap && <div className="fns" style={{ marginTop: 6, opacity: .75 }}>
+            {tt("Gilt für das GANZE Team beim nächsten Laden (max. 5 Min). Zurück auf KV = sofortiger Rollback.")}</div>}
         </StatusKarte>
       </div>
 

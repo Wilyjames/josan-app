@@ -21,6 +21,7 @@
 //  abgelehnt), 1 transaction au Beleg manquant, saldo −12,40 €.
 // ============================================================
 import { sGet, sSet, DEMO, MEM, dualSchreiben } from "../../lib/storage.js";
+import { backendFuer } from "../../data/backendFlag.js";
 import { queryClient } from "../../data/queryClient.js";
 import { packWeek } from "../../lib/woche.js";
 import { clean, euro } from "../../lib/format.js";
@@ -41,7 +42,7 @@ export function kraftstoffBackend() {
     if (typeof localStorage !== "undefined" && localStorage.getItem("v2:read_from") === "tables")
       return "tables";
   } catch { /* localStorage indisponible */ }
-  return "kv";
+  return backendFuer("kraftstoff"); // levier d'équipe (System-Health)
 }
 
 const uid = () =>

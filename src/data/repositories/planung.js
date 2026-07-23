@@ -401,7 +401,14 @@ export const planungRepository = {
    *  'dual' = KV (vérité) puis tables best-effort ; 'tables' = tables seules. */
   async writeWeek(tag, week) {
     const backend = planungBackend();
-    if (backend === "tables") { await queueTablesWrite(tag, week); return; }
+    if (backend === "tables") {
+      await queueTablesWrite(tag, week);
+      // Miroir KV inverse (bascule 24.07) : le cahier reste à jour tant que
+      // la bascule n'est pas définitive — rollback d'équipe sans perte, et
+      // les navigateurs encore en lecture KV voient les modifications.
+      kv.writeWeek(tag, week).catch((e) => logSyncFehler(tag, e));
+      return;
+    }
     await kv.writeWeek(tag, week);
     if (backend === "dual") queueTablesWrite(tag, week).catch((e) => logSyncFehler(tag, e));
   },

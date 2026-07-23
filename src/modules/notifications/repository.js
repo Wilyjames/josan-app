@@ -18,17 +18,14 @@
 //  ('tables' → tables, tout le reste → kv, comme le repository planung).
 // ============================================================
 import { sGet, sSet, DEMO, dualSchreiben } from "../../lib/storage.js";
+import { backendFuer } from "../../data/backendFlag.js";
 import { DISPO_ALLOW } from "../../lib/roles.js";
 import { queryClient } from "../../data/queryClient.js";
 import { hinweiseZuNotifications, wendeStatusAn, wirdGeliefert } from "./logic.js";
 
 export function notificationsBackend() {
   if (DEMO) return "demo";
-  try {
-    if (typeof localStorage !== "undefined" && localStorage.getItem("v2:read_from") === "tables")
-      return "tables";
-  } catch { /* localStorage indisponible */ }
-  return "kv";
+  return backendFuer("notifications"); // levier local OU d'équipe (System-Health)
 }
 
 /** Clé de cache TanStack Query pour un destinataire — par PROFIL côté
@@ -415,12 +412,14 @@ export const notificationsRepository = {
   async deletePushSubscription(endpoint) { return backends[notificationsBackend()].deletePushSubscription(endpoint); },
   async hatPushSubscription(endpoint) { return backends[notificationsBackend()].hatPushSubscription(endpoint); },
   async sende(n) {
-    const r = await backends[notificationsBackend()].sende(n);
-    // Bascule 24.07 — Doppelschreiben : en mode équipe, chaque émission part
-    // AUSSI dans la table `notifications` via l'Edge Function `notify`
-    // (service_role : routage an:→profils + remplacement par quelle_id).
-    // Fire-and-forget : la cloche KV reste la vérité, jamais bloquant.
-    if (notificationsBackend() === "kv" && dualSchreiben()) spiegleNotifTabelle(n);
+    // Bascule 24.07 — Doppelschreiben : le KV reste TOUJOURS écrit (rollback
+    // d'équipe possible à tout instant), et en mode équipe chaque émission
+    // part AUSSI dans la table `notifications` via l'Edge Function `notify`
+    // (service_role : routage an:→profils + remplacement par quelle_id) —
+    // quel que soit le backend de LECTURE (tables.sende est un no-op voulu).
+    const be = notificationsBackend();
+    const r = await backends[be === "tables" ? "kv" : be].sende(n);
+    if (be !== "demo" && dualSchreiben()) spiegleNotifTabelle(n);
     queryClient.invalidateQueries({ queryKey: ["notifications"] });
     return r;
   },

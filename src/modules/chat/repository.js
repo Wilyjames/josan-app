@@ -15,6 +15,7 @@
 // ============================================================
 import { sGet, sSet, DEMO } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
+import { backendFuer } from "../../data/backendFlag.js";
 import { baueChatNachricht, sortNachrichten, chatBilanz, maBaustellen, direktKonvId } from "./logic.js";
 import { slug } from "../../lib/format.js";
 
@@ -24,11 +25,7 @@ const CHAT_MAX = 300; // borne de rétention KV par fil
 
 export function chatBackend() {
   if (DEMO) return "kv"; // démo = KV en mémoire (seedé)
-  try {
-    if (typeof localStorage !== "undefined" && localStorage.getItem("v2:read_from") === "tables")
-      return "tables";
-  } catch { /* localStorage indisponible */ }
-  return "kv";
+  return backendFuer("chat"); // levier local OU d'équipe (System-Health)
 }
 
 function invalidate(konvId) {
@@ -170,6 +167,8 @@ const tables = {
     if (msg && msg.dateiId) zeile.datei_id = msg.dateiId;
     const { error } = await supabase.from("nachrichten").insert(zeile); // autor forcé par trigger
     if (error) throw new Error("nachrichten (senden): " + error.message);
+    // Miroir KV best-effort (rollback d'équipe possible sans perte de fil).
+    kv.senden(konvId, msg).catch(() => { /* le fil tables reste la référence */ });
     invalidate(konvId);
     return { ok: true };
   },
