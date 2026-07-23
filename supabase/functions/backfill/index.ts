@@ -99,6 +99,7 @@ Deno.serve(async (req) => {
     try { phase = (await req.json())?.phase ?? "alle"; } catch { /* corps vide = alle */ }
     const p1 = phase === 1 || phase === "1" || phase === "alle";
     const p2 = phase === 2 || phase === "2" || phase === "alle";
+    const p3 = phase === 3 || phase === "3" || phase === "alle";
 
     // ---- Lire le KV ----
     const kv = async (key: string) => {
@@ -107,7 +108,7 @@ Deno.serve(async (req) => {
     };
     const stamm = (await kv("app:stammdaten")) || {};
     const maListe = Array.isArray(stamm.mitarbeiter) ? stamm.mitarbeiter : [];
-    const stats: Record<string, unknown> = { version: 5, phase };
+    const stats: Record<string, unknown> = { version: 6, phase };
 
     // ---- 1) mitarbeiter (source_key = id KV) — toujours exécuté : les deux
     //         phases ont besoin du mapping id KV → uuid. ----
@@ -465,6 +466,86 @@ Deno.serve(async (req) => {
           notiz: [clean(bw.notiz), `[kv:${bw.id}]`].filter(Boolean).join(" "),
         });
         if (!error) { bwVorh.add(bw.id); stats.ksBewegungen = (stats.ksBewegungen as number) + 1; }
+      }
+    }
+
+    // =========================================================================
+    //  PHASE 3 — CLOCHE : historique state:notifv2 → table notifications via
+    //  notification_upsert (migration P9a). Idempotent par quelle_id 'kv:<id>'.
+    //  L'état lu/accusé (state:notifstatus, namespacé par destinataire) et le
+    //  created_at d'origine sont reportés. Todos et Noten restent au KV
+    //  (mappings non fiables — voir docs/STAGING-BASCULE.md).
+    // =========================================================================
+    if (p3) {
+      Object.assign(stats, { nfNotifs: 0, nfEmpfaenger: 0, nfStatus: 0, nfOhneEmpfaenger: 0 });
+      const v2: any[] = (await kv("state:notifv2")) || [];
+      const statusRaw = (await kv("state:notifstatus")) || {};
+      const { data: profsAlle } = await admin.from("profiles")
+        .select("id,role,drole,droles,mitarbeiter_id,aktiv");
+      const aktive = (profsAlle || []).filter((p: any) => p.aktiv !== false);
+      // Réplique de passtZuWho (routage strict Wortlaut 17.07).
+      const zielProfile = (an: string) => {
+        if (an === "ma:*") return aktive.filter((p: any) => p.role === "mitarbeiter");
+        if (an.startsWith("ma:")) return aktive.filter((p: any) => p.mitarbeiter_id === an.slice(3));
+        if (an === "dispo") return aktive.filter((p: any) => p.role === "disposition");
+        if (an.startsWith("dispo:")) {
+          const d = an.slice(6);
+          return aktive.filter((p: any) => p.role === "disposition"
+            && (p.drole === d || (Array.isArray(p.droles) && p.droles.includes(d))));
+        }
+        return [];
+      };
+      // Namespaces de statut d'un profil (multi-profils : tous ses droles).
+      const nsListe = (p: any) => p.role === "mitarbeiter"
+        ? ["ma:" + p.mitarbeiter_id]
+        : [p.drole, ...(Array.isArray(p.droles) ? p.droles : [])].filter(Boolean).map((d) => "dispo:" + d);
+      const istNs = (k: string) => /^(ma:|dispo:|global$)/.test(k);
+      const statusVon = (p: any, nid: string) => {
+        let s: any = !istNs(nid) && (statusRaw as any)[nid] && typeof (statusRaw as any)[nid] === "object"
+          && !nsListe(p).length ? null : null; // l'ancien format global est fusionné ci-dessous
+        const legacy = (statusRaw as any)[nid];
+        if (legacy && typeof legacy === "object" && ("g" in legacy || "b" in legacy)) s = { ...legacy };
+        for (const ns of nsListe(p)) {
+          const e = ((statusRaw as any)[ns] || {})[nid];
+          if (e) s = { ...(s || {}), ...e };
+        }
+        return s;
+      };
+      for (const n of v2) {
+        if (!n || !n.id || !clean(n.titel)) continue;
+        const empf = zielProfile(clean(n.an));
+        if (!empf.length) { stats.nfOhneEmpfaenger = (stats.nfOhneEmpfaenger as number) + 1; continue; }
+        stats.nfNotifs = (stats.nfNotifs as number) + 1;
+        for (const p of empf) {
+          const { data: nid, error } = await admin.rpc("notification_upsert", {
+            p_empfaenger: p.id,
+            p_typ: clean(n.typ).slice(0, 60) || "nachricht",
+            p_prioritaet: imEnum(n.prioritaet, ["info", "wichtig", "kritisch"], "info"),
+            p_titel: clean(n.titel).slice(0, 200),
+            p_text: clean(n.text).slice(0, 600) || null,
+            p_ziel: n.ziel && typeof n.ziel === "object" ? n.ziel : null,
+            p_quelle_id: "kv:" + n.id,
+          });
+          if (error) {
+            // Fonction absente = migration P9a pas encore appliquée : on
+            // n'insiste pas (200 appels en échec), hint clair dans les stats.
+            stats.nfHinweis = "notification_upsert fehlt — zuerst `npx supabase db push` (P9a): "
+              + String(error.message).slice(0, 100);
+            return json({ ok: true, stats });
+          }
+          stats.nfEmpfaenger = (stats.nfEmpfaenger as number) + 1;
+          // created_at d'origine + lu/accusé du destinataire (service_role
+          // passe le trg_00_schutz — jwt_rolle() null).
+          const st = statusVon(p, n.id);
+          const patch: Record<string, unknown> = {};
+          if (n.created_at) patch.created_at = n.created_at;
+          if (st && st.g) patch.gelesen_am = st.g;
+          if (st && st.b) patch.bestaetigt_am = st.b;
+          if (Object.keys(patch).length && nid) {
+            await admin.from("notifications").update(patch).eq("id", nid);
+            if (st && (st.g || st.b)) stats.nfStatus = (stats.nfStatus as number) + 1;
+          }
+        }
       }
     }
 
