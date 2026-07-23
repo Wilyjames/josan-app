@@ -2883,27 +2883,32 @@ img,svg,canvas,video{max-width:100%;height:auto}
   .mat-sheet-kompakt{display:block;margin:2px 0 6px}
   .ma-mat-sheet,.mat-aktion-sheet{align-self:flex-start;margin-top:6px;width:100%;max-width:none}
 }
-/* -- Tabbar MA DESKTOP en DOCK flottant (Wortlaut 23.07 : « le bas est trop
-      touffu » sur ordinateur) : fini la barre pleine largeur aux 6 boutons
-      étirés — un dock centré, compact, arrondi, ombré ; actif = pastille or. -- */
-@media(min-width:900px){
-  .tabbar{left:50%;right:auto;transform:translateX(-50%);width:auto;max-width:calc(100vw - 48px);
-    bottom:16px;border:1px solid rgba(19,26,38,.09);border-radius:999px;
-    padding:6px 10px;gap:2px;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);
-    box-shadow:0 16px 44px rgba(15,28,45,.18),0 2px 8px rgba(15,28,45,.08)}
-  .tabbar button{flex:0 0 auto;min-height:42px;padding:9px 18px;border-radius:999px;font-size:12px}
-  .tabbar button.on{box-shadow:inset 0 0 0 1px rgba(194,154,75,.28)}
-  .macontent{padding-bottom:96px}
-  .cbar{bottom:84px} /* au-dessus du dock flottant (16px + ~54px + marge) */
-  [data-theme=dark] .tabbar{background:rgba(16,21,29,.94);border-color:#232C39;
-    box-shadow:0 16px 44px rgba(0,0,0,.55),0 2px 8px rgba(0,0,0,.3)}
-}
+/* -- Tabbar MA : NETTE, pas floue (Wortlaut 23.07 : « la barre de menu est
+      trop floue en bas ») — fond OPAQUE, plus aucun backdrop-blur, ombre
+      discrète. Pleine largeur classique (pas de barre flottante). -- */
+.tabbar{background:#FFFFFF;backdrop-filter:none;-webkit-backdrop-filter:none;
+  border-top:1px solid rgba(19,26,38,.12);box-shadow:0 -6px 22px rgba(15,28,45,.10)}
+[data-theme=dark] .tabbar{background:#10151D;border-top-color:#232C39;box-shadow:0 -6px 22px rgba(0,0,0,.4)}
 
 /* -- Pied du tiroir : encore un cran plus fin -- */
 @media(max-width:1020px){
   .side-foot .ui-tgl button{min-height:38px;font-size:14px}
   .side-foot .lang-sel{min-height:38px}
   .side-foot .side-out{min-height:42px;font-size:13px}
+}
+
+/* -- SIDEBAR DISPO (desktop) : pied COMPACT (Wortlaut 23.07 « trop touffu
+      en bas ») — 5 blocs empilés → grille 2 colonnes sur 2 lignes :
+      [🌙🔡🔑 | langue] puis [Profil wechseln | Abmelden]. -- */
+@media(min-width:1021px){
+  .side-foot{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:10px 4px 0;align-items:stretch}
+  .side-foot .ui-tgl{grid-column:1/2;margin:0;gap:5px}
+  .side-foot .ui-tgl button{padding:8px 0}
+  .side-foot .lang-sel{grid-column:2/3;width:100%;height:100%;min-height:34px}
+  .side-foot .mode-pill{grid-column:1/-1;padding:3px 8px;font-size:9px;opacity:.85}
+  .side-foot .side-wechsel{grid-column:1/2;justify-content:center;padding:9px 6px;font-size:12px;gap:6px}
+  .side-foot .side-out:not(.side-wechsel){grid-column:1/-1;justify-content:center}
+  .side-foot:has(.side-wechsel) .side-out:not(.side-wechsel){grid-column:2/3;padding:9px 6px;font-size:12px;gap:6px}
 }
 
 /* -- P8 offline : bandeau réseau coupé -- */
