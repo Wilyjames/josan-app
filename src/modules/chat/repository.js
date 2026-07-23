@@ -16,6 +16,7 @@
 import { sGet, sSet, DEMO } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
 import { baueChatNachricht, sortNachrichten, chatBilanz, maBaustellen, direktKonvId } from "./logic.js";
+import { slug } from "../../lib/format.js";
 
 export const CHAT_KONV_KEY = (konvId) => "chat:konv:" + konvId;
 export const chatQK = (konvId) => ["chat", konvId];
@@ -170,6 +171,41 @@ export const chatRepository = {
   async bilanz(konvId, michId) { return backends[chatBackend()].bilanz(konvId, michId); },
   async schichtKonvId(schicht) { return backends[chatBackend()].schichtKonvId(schicht); },
   async direktOeffnen(args) { return backends[chatBackend()].direktOeffnen(args); },
+
+  /** Audit 23.07 — dupB insère un bloc à `abBi` : les ids de chat portent
+   *  l'INDEX du bloc → tous les fils bi ≥ abBi de la semaine glissent de +1,
+   *  sinon ils s'attachent à la MAUVAISE Baustelle. Ordre descendant = pas de
+   *  collision. Best-effort (les fils antérieurs à state:chatindex restent). */
+  async bloeckeVerschieben(weekTag, abBi) {
+    const slugTag = slug(weekTag);
+    const idx = await sGet("state:chatindex", []);
+    if (!Array.isArray(idx) || !idx.length) return 0;
+    const parse = (id) => {
+      const d = String(id || "").match(/^d_([bs]_.+?_b\d+(?:_t\d+)?)_(.+)$/);
+      const basis = d ? d[1] : String(id || "");
+      const m = basis.match(/^([bs]_(.+)_b)(\d+)((?:_t\d+)?)$/);
+      return m ? { prefix: m[1], slugTag: m[2], bi: Number(m[3]), rest: m[4], paar: d ? d[2] : null } : null;
+    };
+    const moves = [];
+    const indexNeu = idx.map((id) => {
+      const p = parse(id);
+      if (!p || p.slugTag !== slugTag || p.bi < abBi) return id;
+      const nach = p.paar ? `d_${p.prefix}${p.bi + 1}${p.rest}_${p.paar}` : `${p.prefix}${p.bi + 1}${p.rest}`;
+      moves.push({ von: id, nach, bi: p.bi });
+      return nach;
+    });
+    if (!moves.length) return 0;
+    moves.sort((a, b) => b.bi - a.bi); // du plus grand index vers le plus petit
+    for (const m of moves) {
+      const store = await sGet(CHAT_KONV_KEY(m.von), null);
+      if (store != null) await sSet(CHAT_KONV_KEY(m.nach), store);
+      await sSet(CHAT_KONV_KEY(m.von), null);
+    }
+    await sSet("state:chatindex", indexNeu);
+    queryClient.invalidateQueries({ queryKey: ["chat"] });
+    queryClient.invalidateQueries({ queryKey: ["chat-unread"] });
+    return moves.length;
+  },
 };
 
 // ============================================================

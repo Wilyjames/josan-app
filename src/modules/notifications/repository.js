@@ -286,20 +286,31 @@ const kv = {
   async savePushSubscription() {},
   async deletePushSubscription() {},
   async hatPushSubscription() { return false; },
-  /** Émission côté client → sidecar state:notifv2 (les clés v1 restent intactes). */
+  /** Émission côté client → sidecar state:notifv2 (les clés v1 restent intactes).
+   *  Audit 23.07 : le read-modify-write était une RACE quand plusieurs notifs
+   *  partent en parallèle (storno d'un jour → N notifs via forEach : les
+   *  premières étaient écrasées par les dernières). File d'attente sérielle —
+   *  chaque sende relit l'état APRÈS l'écriture du précédent. */
   async sende(n) {
-    const neu = {
-      id: "nx-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8),
-      created_at: new Date().toISOString(),
-      prioritaet: "info",
-      ...n,
+    const schreiben = async () => {
+      const neu = {
+        id: "nx-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8),
+        created_at: new Date().toISOString(),
+        prioritaet: "info",
+        ...n,
+      };
+      const alt = await sGet(KV_NOTIF_V2_KEY, []);
+      const basis = n && n.id ? (alt || []).filter((x) => x.id !== n.id) : (alt || []);
+      await sSet(KV_NOTIF_V2_KEY, [...basis, neu].slice(-200)); // borné
+      return neu;
     };
-    const alt = await sGet(KV_NOTIF_V2_KEY, []);
-    const basis = n && n.id ? (alt || []).filter((x) => x.id !== n.id) : (alt || []);
-    await sSet(KV_NOTIF_V2_KEY, [...basis, neu].slice(-200)); // borné
-    return neu;
+    kvSendeKette = kvSendeKette.then(schreiben, schreiben); // survit à un échec
+    return kvSendeKette;
   },
 };
+// File sérielle des émissions KV (même client) — les écritures croisées entre
+// NAVIGATEURS restent best-effort tant que le backend tables n'est pas actif.
+let kvSendeKette = Promise.resolve();
 
 // ============================================================
 //  Backend TABLES — table P2 `notifications` (RLS : l'empfänger seul).

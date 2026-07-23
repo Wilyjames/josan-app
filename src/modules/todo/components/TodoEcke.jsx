@@ -16,6 +16,7 @@ import { tt } from "../../../i18n.js";
 import { isoDay, dateLabel } from "../../../lib/dates.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { useMeineTodos } from "../hooks.js";
+import { useKoordination } from "../../koordination/hooks.js";
 import Kalender from "./Kalender.jsx";
 import { useLeitstand } from "../../kraftstoff/hooks.js";
 import { useVerwaltung } from "../../verwaltung/hooks.js";
@@ -30,6 +31,44 @@ import {
 } from "../logic.js";
 
 const rolleLabel = (r) => tt(DROLE_LABEL[r] || r);
+
+// ---------- Bericht an die Leitung (producteur — audit 23.07) ----------
+//  La vue GF « Berichte » agrège ce que les Abteilungen remontent : chaque
+//  profil peut envoyer ici sa Lage (titre + texte) — 1 clic, horodaté.
+function BerichtBox({ drole, toast }) {
+  const ko = useKoordination();
+  const [f, setF] = useState(null);
+  const senden = async () => {
+    try {
+      await ko.berichtSpeichern({ abteilung: drole, titel: f.titel, text: f.text, periode: "woche" });
+      toast && toast("✓ " + tt("Bericht an die Leitung gesendet"));
+      setF(null);
+    } catch (e) { toast && toast(tt(e.message), "err"); }
+  };
+  return (
+    <section className="sec">
+      <div className="sec-h"><span className="sec-n">📤</span>
+        <span className="sec-t">{tt("BERICHT AN DIE LEITUNG")}</span>
+        <span className="grow" />
+        {!f && <button className="btn-ghost sm no-print" style={{ margin: "0 12px" }}
+          onClick={() => setF({ titel: "", text: "" })}>＋ {tt("Bericht")}</button>}
+      </div>
+      {f && <div className="sec-b"><div className="kf-item blau">
+        <div className="fp-form">
+          <label className="lbl">{tt("Titel")} *
+            <input className="inp" value={f.titel} onChange={(e) => setF({ ...f, titel: e.target.value })}
+              placeholder={tt("z. B. Lage der Woche — alles im Plan")} /></label>
+          <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Text")}
+            <textarea className="inp ta" rows={3} value={f.text} onChange={(e) => setF({ ...f, text: e.target.value })} /></label>
+        </div>
+        <div className="kf-lt-akt" style={{ marginTop: 8 }}>
+          <button className="btn-prim fp-einst-btn" onClick={senden}>{tt("Senden")}</button>
+          <button className="btn-ghost sm" onClick={() => setF(null)}>{tt("Abbrechen")}</button>
+        </div>
+      </div></div>}
+    </section>
+  );
+}
 const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
 
 // ---------- Auto-Vorschläge live (mêmes anomalies que le cockpit Teamleiter) ----------
@@ -278,20 +317,39 @@ export default function TodoEcke({ drole, kontoId, toast, week, lnState, mitarbe
           </div>
         </section>}
 
-      <section className="sec">
-        <div className="sec-h"><span className="sec-n">•</span>
-          <span className="sec-t">
-            {ansicht === "kalender" && selIso ? tt("AUFGABEN AM") + " " + tagLbl(selIso) : tt("ALLE MEINE AUFGABEN")} ({liste.length})</span>
-          {ansicht === "kalender" && selIso &&
-            <><span className="grow" /><button className="btn-ghost sm no-print" onClick={() => setSelIso(null)}>✕ {tt("Filter")}</button></>}
-        </div>
-        <div className="sec-b">
-          {!liste.length && <div className="hint">{ansicht === "kalender" && selIso ? tt("Keine Aufgabe an diesem Tag.") : tt("Keine Aufgaben — alles erledigt.")}</div>}
-          <div className="kf-liste">
-            {liste.map((t) => <AufgabeKarte key={t.id} t={t} td={td} wer={wer} toast={toast} />)}
-          </div>
-        </div>
-      </section>
+      {/* Audit 23.07 : PRODUCTEUR de Berichte — chaque Abteilung remonte sa
+          Lage à la Leitung (vue GF « Berichte » n'avait que le seed démo). */}
+      <BerichtBox drole={drole} toast={toast} />
+      {/* Wortlaut #22 : TROIS zones — la JOURNÉE (heute + überfällig), les
+          Aufgaben MIT FRIST (jusqu'à erledigen), puis le reste (ohne Frist). */}
+      {(() => {
+        const gefiltert = ansicht === "kalender" && selIso;
+        const heuteIso = isoDay(new Date());
+        const offen = liste.filter((t) => t.status !== "erledigt");
+        const erledigt = liste.filter((t) => t.status === "erledigt");
+        const heute = offen.filter((t) => t.deadline && isoDay(new Date(t.deadline)) <= heuteIso);
+        const mitFrist = offen.filter((t) => t.deadline && isoDay(new Date(t.deadline)) > heuteIso);
+        const ohneFrist = offen.filter((t) => !t.deadline);
+        const zone = (n, titel, items, hint) => (
+          <section className="sec">
+            <div className="sec-h"><span className="sec-n">{n}</span>
+              <span className="sec-t">{titel} ({items.length})</span>
+              {gefiltert && <><span className="grow" /><button className="btn-ghost sm no-print" onClick={() => setSelIso(null)}>✕ {tt("Filter")}</button></>}
+            </div>
+            <div className="sec-b">
+              {!items.length && <div className="hint">{hint}</div>}
+              <div className="kf-liste">{items.map((t) => <AufgabeKarte key={t.id} t={t} td={td} wer={wer} toast={toast} />)}</div>
+            </div>
+          </section>
+        );
+        if (gefiltert) return zone("•", tt("AUFGABEN AM") + " " + tagLbl(selIso), liste, tt("Keine Aufgabe an diesem Tag."));
+        return (<>
+          {zone("☀️", tt("HEUTE ZU ERLEDIGEN (inkl. überfällig)"), heute, tt("Heute ist nichts fällig."))}
+          {zone("⏳", tt("MIT FRIST — BIS ZUM ERLEDIGEN"), mitFrist, tt("Keine Aufgabe mit kommender Frist."))}
+          {zone("•", tt("OHNE FRIST / SONSTIGE"), ohneFrist, tt("Nichts Offenes ohne Frist."))}
+          {erledigt.length > 0 && zone("✓", tt("ERLEDIGT"), erledigt, "")}
+        </>);
+      })()}
     </div>
   );
 }

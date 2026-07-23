@@ -419,6 +419,41 @@ function UeberwachungTab({ ko, toast }) {
     {/* Wortlaut 19.07 : écarts Vorschlag ≠ gesendet côté Kraftstoff — visibles
         par Teamleitung, GF & Administrator (tous ont la vue Überwachung). */}
     <KraftstoffAbweichungen toast={toast} />
+    {/* Wortlaut #22 : Überwachung COMPLÈTE — l'état de TOUTES les Abteilungen
+        d'un coup d'œil (offen / überfällig / kritisch / erledigt), pas
+        seulement les tâches assignées. */}
+    {(() => {
+      const jetzt = new Date();
+      const proRolle = new Map();
+      for (const t of (ko.todos || [])) {
+        const r = t.besitzerRolle || "—";
+        const z = proRolle.get(r) || { offen: 0, ueberfaellig: 0, kritisch: 0, erledigt: 0 };
+        if (t.status === "erledigt") z.erledigt++;
+        else { z.offen++;
+          if (t.deadline && new Date(t.deadline) < jetzt) z.ueberfaellig++;
+          if (t.prioritaet === "kritisch") z.kritisch++; }
+        proRolle.set(r, z);
+      }
+      const zeilen = [...proRolle.entries()].sort((a, b) => (b[1].ueberfaellig - a[1].ueberfaellig) || (b[1].offen - a[1].offen));
+      return (
+        <section className="sec">
+          <div className="sec-h"><span className="sec-n">🏢</span>
+            <span className="sec-t">{tt("ÜBERWACHUNG — ALLE ABTEILUNGEN")} ({zeilen.length})</span></div>
+          <div className="sec-b">
+            {!zeilen.length && <div className="hint">{tt("Noch keine Aufgaben in den Abteilungen.")}</div>}
+            {zeilen.length > 0 && <div className="table-scroll" style={{ maxHeight: 300, overflowY: "auto" }}><table className="tbl">
+              <thead><tr><th>{tt("Abteilung")}</th><th className="r">{tt("offen")}</th><th className="r">{tt("überfällig")}</th><th className="r">{tt("kritisch")}</th><th className="r">{tt("erledigt")}</th></tr></thead>
+              <tbody>{zeilen.map(([r, z]) => (<tr key={r}>
+                <td className="b">{rolleLabel(r)}</td>
+                <td className="r mono">{z.offen}</td>
+                <td className="r mono" style={{ color: z.ueberfaellig ? "#A2332F" : undefined, fontWeight: z.ueberfaellig ? 800 : 400 }}>{z.ueberfaellig}</td>
+                <td className="r mono">{z.kritisch}</td>
+                <td className="r mono">{z.erledigt}</td>
+              </tr>))}</tbody></table></div>}
+          </div>
+        </section>
+      );
+    })()}
     <section className="sec">
       <div className="sec-h"><span className="sec-n">👁️</span>
         <span className="sec-t">{tt("ÜBERWACHUNG — ZUGEWIESENE AUFGABEN")} ({liste.length})</span></div>

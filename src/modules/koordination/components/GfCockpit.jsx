@@ -25,7 +25,7 @@ import { kfzKostenSumme, wartungFaellig } from "../../fuhrpark/logic.js";
 import { kostenSumme, nichtPlanbar, laeuftAbListe } from "../../verwaltung/logic.js";
 import { belegFehlt } from "../../kraftstoff/logic.js";
 import { lnManagementListe, mgmtBilanz } from "../../ln/management.js";
-import { materialKachel } from "../../material/logic.js";
+import { materialKachel, offeneRueckgaben } from "../../material/logic.js";
 import { useMaterial } from "../../material/hooks.js";
 import {
   KOORD_ROLLEN, TODO_PRIO,
@@ -77,7 +77,10 @@ function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter })
     const dokAb = laeuftAbListe(vw.maDokumente, vw.dokumentTypen, mitarbeiter);
     const lnListe = week ? lnManagementListe(week, lnState || {}) : [];
     const lnBil = mgmtBilanz(lnListe);
-    const matK = materialKachel((data && data.weeks) || [], { matmin: (normFin(fin).matmin) || {}, inventar: mat.inventar });
+    const matK = materialKachel((data && data.weeks) || [], { matmin: (normFin(fin).matmin) || {}, inventar: mat.inventar, bewegungen: mat.bewegungen });
+    // Digest Leitung (P8) : materiel dehors alors que l'Einsatz est fini.
+    const matUeberfaellig = offeneRueckgaben(mat.inventar, mat.bewegungen, (data && data.weeks) || [], new Date(), mat.rueckgaben)
+      .filter((o) => o.ueberfaellig).length;
     const tuevFaellig = wartungFaellig(fp.fahrzeuge).length;
 
     const kacheln = abteilungsKacheln({
@@ -96,11 +99,12 @@ function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter })
       digest: {
         unbestaetigt: ub.badge || 0, belegeFehlen, dokAb: dokAb.length,
         dokAbgelaufen: npl.length, baustellenMinus: minus, lnOffen: lnBil.ohneLn,
+        matUeberfaellig,
       },
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data, fin, fuelwk, week, lnState, waState, mitarbeiter, fp.kfzKosten, fp.fahrzeuge,
-      vw.kostenPositionen, vw.maDokumente, vw.dokumentTypen, vw.maFunktionen, lt.anfragen, ub.badge, mat.inventar]);
+      vw.kostenPositionen, vw.maDokumente, vw.dokumentTypen, vw.maFunktionen, lt.anfragen, ub.badge, mat.inventar, mat.bewegungen, mat.rueckgaben]);
 }
 
 // ---------- Aufgabe zuweisen (compact) ----------
@@ -173,6 +177,7 @@ function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzerVorname
     { n: dg.dokAbgelaufen, ic: "⛔", text: "Mitarbeiter nicht planbar", ziel: "dokumente" },
     { n: dg.lnOffen, ic: "✅", text: "Baustelle(n) ohne LN", ziel: "ln" },
     { n: dg.baustellenMinus, ic: "📉", text: "Baustelle(n) im Minus", ziel: "finanzen" },
+    { n: dg.matUeberfaellig, ic: "📦", text: "Material überfällig (Rückgabe einfordern)", ziel: "matverfolgung" },
   ].filter((p) => p.n > 0);
 
   return (

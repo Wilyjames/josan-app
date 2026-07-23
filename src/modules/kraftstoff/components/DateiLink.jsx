@@ -18,7 +18,11 @@ export default function DateiLink({ dateiId, name, onOpened }) {
     setLaedt(true);
     try {
       const f = await getFile(dateiId);
-      if (!f) return;
+      // Audit 23.07 : fichier introuvable → on DÉBLOQUE quand même la décision
+      // (onOpened), sinon l'Anfrage restait indécidable à vie (Annehmen/
+      // Ablehnen gelés derrière « Beleg zuerst öffnen »). Même patron que
+      // PruefFoto côté matériel.
+      if (!f) { onOpened && onOpened(null); setBild({ fehlt: true, name: name || "Datei" }); return; }
       onOpened && onOpened(f);
       if (String(f.type || "").startsWith("image/") || String(f.type || "").includes("pdf")) setBild(f);
       else downloadDataUrl(f.name || name || "datei", f.data);
@@ -30,7 +34,8 @@ export default function DateiLink({ dateiId, name, onOpened }) {
       <button className="linkbtn" onClick={oeffnen}>
         📎 {name || tt("Dokument")} {laedt ? "…" : bild ? "▴" : "▾"}
       </button>
-      {bild && <DateiVorschau file={bild} name={name} onClose={() => setBild(null)} />}
+      {bild && bild.fehlt && <em className="fns" style={{ fontStyle: "normal", color: "#A2332F" }}> ⚠ {tt("Datei nicht mehr vorhanden — Entscheidung trotzdem möglich.")}</em>}
+      {bild && !bild.fehlt && <DateiVorschau file={bild} name={name} onClose={() => setBild(null)} />}
     </span>
   );
 }

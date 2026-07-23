@@ -221,7 +221,8 @@ function ZuordnungItem({ kp, namen, onEntscheide, erledigt }) {
 //  le modifier »). L'A-Nummer + le montant se répartissent ensuite sur les
 //  Baustellen de la période (Erlös par chantier, via buildGeld).
 // ============================================================
-const isoTag = (d) => { if (!d) return ""; const x = d instanceof Date ? d : new Date(d); return isNaN(x) ? "" : x.toISOString().slice(0, 10); };
+// Audit 23.07 : formatage LOCAL (toISOString basculait en UTC → dernier jour du Zeitraum exclu).
+const isoTag = (d) => { if (!d) return ""; const x = d instanceof Date ? d : new Date(d); return isNaN(x) ? "" : `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, "0")}-${String(x.getDate()).padStart(2, "0")}`; };
 function RechnungZeitraumVorschlag({ fin, setFin, rechnreg, toast }) {
   const [offen, setOffen] = useState(false);
   const F = fin || {};

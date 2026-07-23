@@ -46,7 +46,7 @@ const uid = () =>
     ? crypto.randomUUID()
     : "mat-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
 
-const LEER = { inventar: [], bewegungen: [], rueckgaben: [], vorschlagEntscheidungen: {}, qrEinzelKategorien: {}, audit: [] };
+const LEER = { inventar: [], bewegungen: [], rueckgaben: [], vorschlagEntscheidungen: {}, qrEinzelKategorien: {}, audit: [], geloeschteStammdaten: [] };
 const norm = (s) => ({ ...LEER, ...(s || {}),
   inventar: (s && s.inventar) || [], bewegungen: (s && s.bewegungen) || [],
   rueckgaben: (s && s.rueckgaben) || [],
@@ -61,15 +61,17 @@ const meldeNiedrigenBestand = (artikel) => {
     materialMelden(materialBestandNiedrigNotif(artikel));
 };
 
+// Audit 23.07 : le re-seed est devenu NON destructif — identite = ID (plus le
+// nom) : un article Stammdaten renomme reste tel quel (plus de doublon d'id),
+// un article supprime reste supprime (tombstone geloeschteStammdaten).
 const mitStammdaten = (S) => {
-  const vorhanden = new Map((S.inventar || []).map((a) => [normName(a.name), a]));
-  const standard = MATERIAL_STAMMDATEN.map((d) => {
-    const alt = vorhanden.get(normName(d.name));
-    return alt ? { ...d, ...alt, gruppe: clean(alt.gruppe) || d.gruppe, stammdatum: true }
-      : { ...d, createdAt: new Date().toISOString() };
-  });
-  const standardNamen = new Set(MATERIAL_STAMMDATEN.map((a) => normName(a.name)));
-  return { ...S, inventar: [...standard, ...(S.inventar || []).filter((a) => !standardNamen.has(normName(a.name)))] };
+  const geloescht = new Set(S.geloeschteStammdaten || []);
+  const nachId = new Set((S.inventar || []).map((a) => a.id));
+  const nachName = new Set((S.inventar || []).map((a) => normName(a.name)));
+  const fehlend = MATERIAL_STAMMDATEN
+    .filter((d) => !geloescht.has(d.id) && !nachId.has(d.id) && !nachName.has(normName(d.name)))
+    .map((d) => ({ ...d, createdAt: new Date().toISOString() }));
+  return fehlend.length ? { ...S, inventar: [...(S.inventar || []), ...fehlend] } : S;
 };
 
 // ============================================================
@@ -130,8 +132,13 @@ const kv = {
   async inventarLoeschen(id) {
     const S = norm(await sGet(MATERIAL_KEY, null));
     // On retire aussi les bewegungen de l'article (pas d'orphelin dans le suivi).
+    // Tombstone : un article Stammdaten supprime ne doit PLUS etre re-seede.
+    const alt = S.inventar.find((a) => a.id === id);
+    const tomb = (alt && alt.stammdatum) || String(id).startsWith("std-")
+      ? [...(S.geloeschteStammdaten || []), id] : (S.geloeschteStammdaten || []);
     await sSet(MATERIAL_KEY, {
       ...S,
+      geloeschteStammdaten: tomb,
       inventar: S.inventar.filter((a) => a.id !== id),
       bewegungen: S.bewegungen.filter((b) => b.artikelId !== id),
       rueckgaben: S.rueckgaben.filter((r) => r.artikelId !== id),

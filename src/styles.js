@@ -2878,6 +2878,10 @@ img,svg,canvas,video{max-width:100%;height:auto}
   .mat-sheet-kompakt{display:block;margin:2px 0 6px}
   .ma-mat-sheet,.mat-aktion-sheet{align-self:flex-start;margin-top:6px;width:100%;max-width:none}
 }
+/* -- Multi-profils : « Profil wechseln » dans le pied du tiroir (sans Abmelden) -- */
+.side-wechsel{border-color:rgba(194,154,75,.4)!important;color:#E4C98D!important}
+.side-wechsel:hover{background:rgba(194,154,75,.12)!important}
+
 /* -- Fuhrpark 23.07 : signature sur téléphone + clauses du protocole -- */
 .signatur-wrap{border:1.5px dashed #C9A85E;border-radius:14px;background:#FFFDF8;padding:6px}
 .signatur-pad{display:block;width:100%;border-radius:10px;background:#fff;cursor:crosshair}

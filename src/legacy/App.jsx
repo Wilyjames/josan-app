@@ -32,7 +32,7 @@ import { useBestaetigung, useUnbestaetigt, SchichtBestaetigung, GanzeWocheLeiste
 import { rueckRepository } from "../modules/bestaetigung/repository.js";
 import { KraftstoffBereich, KraftstoffLeitstand, MitAutoRecap, useLeitstand, useLeitstandBadge, seedeDemoKraftstoff, wocheDynamisch, besondereFahrten, schichtTag, FUELREQ_KEY, kraftstoffProBaustelle, baustellenkaesten, pauschalKraftstoff, fuelPrognose } from "../modules/kraftstoff/index.js";
 import { SakraLnBereich, LnManagementView, seedeDemoLn, seedeDemoLnManagement, seedeDemoSakraKanal, istSakra, tankbelegDateien, lnManagementRepository, TANKBELEG_ZUORDNUNG_QK } from "../modules/ln/index.js";
-import { MaChatSchichten, seedeDemoChat } from "../modules/chat/index.js";
+import { MaChatSchichten, seedeDemoChat, chatRepository } from "../modules/chat/index.js";
 import { EingangView, BaustellenPostfach, seedeDemoDateien, useEingang } from "../modules/dateien/index.js";
 import { FuhrparkBereich, FuhrparkWaechter, FahrzeugProtokollSheet, useFuhrpark } from "../modules/fuhrpark/index.js";
 import { VerwaltungBereich, seedeDemoVerwaltung } from "../modules/verwaltung/index.js";
@@ -1082,6 +1082,9 @@ function Dispo(props){
           onChange={e=>setUi({...ui,lang:e.target.value})}>
           {LANGS.map(([k,l])=><option key={k} value={k}>{l}</option>)}</select>
         <div className={"mode-pill "+MODE}>{tt(MODE==="team"?"Team-Modus":"Lokal")}</div>
+        {/* Wortlaut 23.07 : un compte MULTI-PROFILS change de profil SANS se
+            abmelden — retour direct à la page de choix, session conservée. */}
+        {props.onProfilwahl&&<button className="side-out side-wechsel" onClick={()=>{setMenuOpen(false);props.onProfilwahl();}}>🔀<span>{tt("Profil wechseln")}</span></button>}
         <button className="side-out" onClick={onHome}>{I.logout}<span>{tt("Abmelden")}</span></button></div>
     </aside>
     {menuOpen&&<div className="side-ov no-print" onClick={()=>setMenuOpen(false)}/>}
@@ -1587,6 +1590,30 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     const vOf=(n)=>{const m=maByName(data.stammdaten,n);return dd&&m?((verf||{})[m.id]||{})[isoDay(dd)]||"":"";};
     return maNames.filter(n=>!busy.has(n)&&!isAbsent(abs,n,dd)&&vOf(n)!=="nein")
       .sort((a,b)=>kandidatScore(b,dd,vOf,fn,bAddr,d)-kandidatScore(a,dd,vOf,fn,bAddr,d));};
+  // Team vom Vortag (audit per-profil) : reprend fonctions + noms du dernier
+  // jour actif AVANT d, sans écraser l'existant ; notifs dédupliquées.
+  const teamVomVortag=(bi,d)=>{if(nurLesen)return;
+    const b=week.blocks[bi];if(!b)return;
+    let p=-1;
+    for(let x=d-1;x>=0;x--){
+      const on=b.days[x]&&(b.days[x].uhrzeit||b.days[x].kunde||b.days[x].anr);
+      const hat=b.pers.some(pp=>clean(pp.perDay[x]?.gemeldet)||clean(pp.perDay[x]?.funktion));
+      if(on&&hat){p=x;break;}}
+    if(p<0){toast(tt("Kein vorheriger Tag mit Team in dieser Baustelle."),"warn");return;}
+    const namen=[];
+    mut(w=>{const wb=w.blocks[bi];wb.pers.forEach(pp=>{const von=pp.perDay[p];const zu=pp.perDay[d];
+      // nom = abgerechnet ∥ gemeldet (même sémantique que weekEinsaetze)
+      const nameVon=clean(von.abgerechnet)||clean(von.gemeldet);
+      if(!nameVon&&!clean(von.funktion))return;
+      if(!clean(zu.funktion))zu.funktion=von.funktion;
+      if(!clean(zu.gemeldet)&&!clean(zu.abgerechnet)&&nameVon){zu.gemeldet=nameVon;namen.push(nameVon);}});});
+    namen.forEach(nm=>{const id=maByName(data.stammdaten,nm)?.id;if(!id)return;
+      const key=`${week.tag}:${bi}:${d}:${id}`;
+      if(zuweisNotifiziert.current.has(key))return;
+      zuweisNotifiziert.current.add(key);
+      const baustelle=(b.titles[d]||b.titles.find(Boolean))||"—";
+      melde(schichtZuweisungNotif(id,baustelle,{wi,weekTag:week.tag,block:bi,tag:d}));});
+    toast(namen.length?("✓ "+tt("Team vom Vortag übernommen")+" ("+namen.length+")"):tt("Nichts zu übernehmen — Zeilen schon besetzt."));};
   // 1-Klick einplanen (Assistent) : pose le candidat sur la 1re ligne du jour
   // dont la fonction est remplie mais le nom vide — sinon crée une ligne.
   // setP déclenche déjà la notif « Neue Schicht zugewiesen » (dédupliquée).
@@ -1626,8 +1653,12 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     b.pers.forEach((p,pi)=>{const nm=clean(p.perDay[d]&&p.perDay[d].gemeldet);if(nm)meldeEntfernt(bi,pi,d,nm);});
     mut(w=>{const z=w.blocks[bi];if(!z)return;Object.assign(z.days[d],{uhrzeit:"",kunde:"",anr:"",ln:"",lo:"",re:"",status:"",kritisch:"",tp:"",ap:""});z.titles[d]="";z.pers.forEach(p=>Object.assign(p.perDay[d],{funktion:"",gemeldet:"",abgerechnet:"",auto:""}));});
     setOpenBi(null);};
-  const dupB=(bi)=>mut(w=>{const cp=JSON.parse(JSON.stringify(w.blocks[bi]));
+  const dupB=(bi)=>{
+    mut(w=>{const cp=JSON.parse(JSON.stringify(w.blocks[bi]));
     cp.days.forEach(D=>{D.status="";D.kritisch="";D.ln="";D.lo="";D.re="";});w.blocks.splice(bi+1,0,cp);});
+    // Les fils de chat portent l'index du bloc : l'insertion décale bi+1…
+    // (audit 23.07 — sinon une équipe voit les messages d'une autre Baustelle).
+    chatRepository.bloeckeVerschieben(week.tag,bi+1).catch(e=>console.warn("[plan] chat-verschub",e));};
   const delB=async(bi)=>{
     if(nurLesen)return;
     const block=week.blocks[bi];if(!block)return;
@@ -1814,7 +1845,9 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                 onChange={e=>setDay(bi,d,"uhrzeit",e.target.value)}/>;})()}
             <input className="k2-in grow" list="k2-kunden" value={D.kunde} placeholder={tt("Kunde")} onChange={e=>setDay(bi,d,"kunde",e.target.value)} onBlur={e=>kundeMerken(e.target.value)}/>
             <input className="k2-in s" value={D.anr} placeholder={tt("A-Nr.")} onChange={e=>setDay(bi,d,"anr",e.target.value)}/>
-            <button className="linkbtn" style={{marginLeft:"auto"}} title={tt("Planungs-Assistent: beste Vorschläge — Nähe zur Baustelle · verfügbar · frisch · Note · günstigster Satz + Warnungen (Sakra, ArbZG, Zertifikate)")}
+            {!nurLesen&&<button className="linkbtn" title={tt("Funktionen + Namen des letzten aktiven Tages übernehmen (nichts wird überschrieben)")}
+              onClick={()=>teamVomVortag(bi,d)}>👥 {tt("Team vom Vortag")}</button>}
+            <button className="linkbtn" style={{marginLeft:nurLesen?"auto":undefined}} title={tt("Planungs-Assistent: beste Vorschläge — Nähe zur Baustelle · verfügbar · frisch · Note · günstigster Satz + Warnungen (Sakra, ArbZG, Zertifikate)")}
               onClick={()=>setFreiOpen({...freiOpen,[d]:!freiOpen[d]})}>🧠 {tt("Assistent")}: {freiFor(d,null,b.addr).length}</button></div>
           {freiOpen[d]&&(()=>{
             const bAddr=b.addr;const dd=dayDate(week.monday,d);
@@ -1842,6 +1875,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                 {st&&<em className="fns" style={{fontStyle:"normal",color:NOTE_C[st]}}>★ {(+noten[m.id]).toFixed(1)}</em>}
                 {exp.length>0&&<span className="wchip red" title={exp.join(", ")}>{tt("⚠ Zert.")}</span>}
                 {az.length>0&&<span className="wchip amber" title="Arbeitszeitgesetz">{tt("⚠ ArbZG")}</span>}
+                {!hatSakra&&m&&isSakraFn(m.funktion)&&<span className="wchip green" title={tt("Dem Team fehlt ein Sakra — dieser Kandidat kann es stellen")}>⭐ {tt("Sakra-fähig")}</span>}
                 {!nurLesen&&<button className="btn-mini assist-plus" style={{marginLeft:"auto"}}
                   title={tt("Direkt einplanen — Zeile wird angelegt, Name gesetzt, Benachrichtigung geht raus")}
                   onClick={()=>einplanen(bi,d,n)}>＋ {tt("einplanen")}</button>}
@@ -2096,7 +2130,12 @@ function FuelSec({week,sd,drole,setStammdaten,anfragen}){
   const effKm=(k)=>{const m=man[k];if(m!=null&&m!=="")return +m;const a=akm[k];return a!=null?Math.round(a*2*10)/10:null;};
   // km einer Zeile : Anfrage genehmigt → ihre km (inkl. Umwege, H+R) — sonst v1.
   const kmVon=(z,i)=>z.anfrage?(z.anfrage.kmBerechnet!=null?+z.anfrage.kmBerechnet:null):(z.einsatz?effKm(i+"_"+z.einsatz.name):null);
-  const tot=zeilen.reduce((s,z,i)=>{const km=kmVon(z,i);if(km==null)return s;
+  const tot=zeilen.reduce((s,z,i)=>{const km=kmVon(z,i);
+    if(km==null){
+      // Anfrage genehmigt SANS kmBerechnet (soumise hors-ligne) : son BETRAG
+      // freigegeben compte quand même dans la somme (audit 23.07).
+      const c0=z.anfrage&&z.anfrage.betragFreigegeben!=null?+z.anfrage.betragFreigegeben:null;
+      return c0!=null?{...s,c:s.c+c0}:s;}
     const l=km*vbFuer(z.anfrage)/100;
     const c=z.anfrage&&z.anfrage.betragFreigegeben!=null?+z.anfrage.betragFreigegeben:l*sd.preis;
     return{km:s.km+km,l:s.l+l,c:s.c+c};},{km:0,l:0,c:0});

@@ -807,11 +807,13 @@ export function stornoMaterial(verlauf) {
 //  Le Nachbestell provient de l'INVENTAIRE réel du Lager dès qu'il est fourni
 //  (source unique du stock, Wortlaut 18.07) ; sans inventaire, repli sur
 //  l'ancienne dérivation Verlauf+matmin (rétro-compat).
-export function materialKachel(weeks, { matmin = {}, inventar = null, now = new Date() } = {}) {
+export function materialKachel(weeks, { matmin = {}, inventar = null, bewegungen = [], now = new Date() } = {}) {
   const verlauf = materialVerlauf(weeks);
   const bestand = materialBestand(verlauf);
   const hatInventar = Array.isArray(inventar) && inventar.length > 0;
-  const inv = hatInventar ? lagerInventar(inventar, verlauf, { now }) : [];
+  // Audit 23.07 : sans les bewegungen QR, la Kachel GF ignorait le stock
+  // reellement dehors (draussen/nachbestellen faux).
+  const inv = hatInventar ? lagerInventar(inventar, verlauf, { now, bewegungen }) : [];
   return {
     positionen: (weeks || []).reduce((s, w) => s + (w.blocks || []).reduce((x, b) => x + (b.mat || []).length, 0), 0),
     materialien: hatInventar ? inv.length : bestand.length,

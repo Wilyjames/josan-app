@@ -12,7 +12,7 @@ import { prepFile, saveFile } from "../../lib/files.js";
 import { uid } from "../../lib/format.js";
 import { sGet } from "../../lib/storage.js";
 import { maByName } from "../../lib/lohn.js";
-import { dateLabel, DAYS, dayDate } from "../../lib/dates.js";
+import { dateLabel, DAYS, dayDate, isoDay } from "../../lib/dates.js";
 import { tt, ttFor } from "../../i18n.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { FUELREQ_KEY } from "../kraftstoff/repository.js";
@@ -234,7 +234,10 @@ export function useLnManagement(data, week, wi, opts = {}) {
         loeschen.forEach((d) => { if (b.days[d]) b.days[d].ln = ""; });
       });
     };
-    const isoTag = (dd) => (dd instanceof Date ? dd.toISOString().slice(0, 10) : dd || null);
+    // Audit 23.07 : toISOString() bascule en UTC — une date locale à minuit
+    // (UTC+2) retombait sur la VEILLE : le dernier jour du Leistungszeitraum
+    // était exclu. isoDay (lib/dates) formate en LOCAL.
+    const isoTag = (dd) => (dd instanceof Date ? isoDay(dd) : dd || null);
 
     // « Vorschlag akzeptieren » : le LN couvre TOUT le Zeitraum proposé → haken
     // LN sur chaque jour zählend de la box (Wortlaut : « le ln se coche sur tout

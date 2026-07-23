@@ -4,7 +4,7 @@
 // afin que LN, fichiers, factures et notifications continuent de viser la bonne
 // carte. Un audit minimal est conserve, sans conserver les donnees supprimees.
 import { sGet, sSet } from "./storage.js";
-import { clean } from "./format.js";
+import { clean, slug } from "./format.js";
 import { queryClient } from "../data/queryClient.js";
 import { blockHatEinsatz, aktiveBaustellenNamen } from "./woche.js";
 import { STATE_KEYS, sammleBackup, AUTO_RESET_BACKUP_KEY } from "./backup.js";
@@ -235,6 +235,43 @@ export async function baustelleSidecarsLoeschen(plan, { wer = "Disposition", gru
   const conf = await sGet("state:conf", {});
   await schreibe("state:conf", Object.fromEntries(Object.entries(conf || {}).filter(([k]) =>
     !betroffen.some((tag) => k.startsWith(tag + "_")))));
+
+  // Chats par Baustelle/Schicht (audit 23.07) : les ids portent l'INDEX du bloc
+  // (b_<slug(tag)>_b<bi>[, s_…_t<d>, d_<basis>_<paar>]) — même réindexation que
+  // conf2, sinon les fils GLISSENT vers une autre équipe après une suppression.
+  // Fil d'une Baustelle supprimée → purgé (cascade documentée).
+  const chatIndex = await sGet("state:chatindex", []);
+  if (Array.isArray(chatIndex) && chatIndex.length) {
+    const parseKonv = (id) => {
+      const d = String(id || "").match(/^d_([bs]_.+?_b\d+(?:_t\d+)?)_(.+)$/);
+      const basis = d ? d[1] : String(id || "");
+      const m = basis.match(/^([bs]_(.+)_b)(\d+)((?:_t\d+)?)$/);
+      return m ? { prefix: m[1], slugTag: m[2], bi: Number(m[3]), rest: m[4], paar: d ? d[2] : null } : null;
+    };
+    const slugZuTag = new Map([...plan.maps.keys()].map((t) => [slug(t), t]));
+    // 1) tout LIRE d'abord (aucune collision pendant les écritures)
+    const aktionen = []; // {von, nach|null, store}
+    const indexNeu = [];
+    for (const id of chatIndex) {
+      const p = parseKonv(id);
+      const tag = p ? slugZuTag.get(p.slugTag) : null;
+      if (!p || !tag) { indexNeu.push(id); continue; }
+      const map = plan.maps.get(tag);
+      if (map.entfernen.has(p.bi)) { aktionen.push({ von: id, nach: null, store: null }); continue; }
+      const nb = map.indexMap.get(p.bi);
+      if (nb == null || nb === p.bi) { indexNeu.push(id); continue; }
+      const nach = p.paar ? `d_${p.prefix}${nb}${p.rest}_${p.paar}` : `${p.prefix}${nb}${p.rest}`;
+      aktionen.push({ von: id, nach, store: await sGet("chat:konv:" + id, null) });
+      indexNeu.push(nach);
+    }
+    // 2) écrire sans collision : d'abord vider les anciennes clés qui ne sont
+    //    la CIBLE d'aucun déplacement (chaîne b3→b2→b1 : ne pas écraser b1/b2
+    //    fraîchement écrits), puis poser les cibles.
+    const ziele = new Set(aktionen.map((a) => a.nach).filter(Boolean));
+    for (const a of aktionen) if (!ziele.has(a.von)) await sSet("chat:konv:" + a.von, null);
+    for (const a of aktionen) if (a.nach && a.store != null) await sSet("chat:konv:" + a.nach, a.store);
+    if (aktionen.length) await schreibe("state:chatindex", indexNeu);
+  }
 
   // Donnees terrain rattachees a une ligne du Kasten.
   for (const key of ["state:ist", "state:anwesen", "state:psaq"])
