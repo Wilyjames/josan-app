@@ -54,6 +54,17 @@ export async function leseReadFrom() {
   return (data && data.value) || {};
 }
 
+/** System-Health : contrôle de préparation AVANT une bascule d'équipe —
+ *  en lecture tables la RLS décide de tout (un compte sans rôle v2 ou un
+ *  Mitarbeiter non relié à sa fiche verrait un écran vide). */
+export async function pruefeBereitschaft() {
+  const supabase = await sb();
+  const { data, error } = await supabase.functions.invoke("konfig", { body: { action: "pruefen" } });
+  if (error) throw new Error(error.message || String(error));
+  if (data && data.error) throw new Error(data.error);
+  return (data && data.pruefung) || {};
+}
+
 /** System-Health : bascule UN domaine pour toute l'équipe.
  *  Passe par l'Edge Function `konfig` (service_role + contrôle master/chefin) :
  *  la RLS `config.write` exige le claim JWT user_role administrator/GF, que les

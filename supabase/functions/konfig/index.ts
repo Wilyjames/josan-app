@@ -41,6 +41,42 @@ Deno.serve(async (req) => {
     const { data: row } = await admin.from("app_config").select("value").eq("key", "read_from").maybeSingle();
     const karte: Record<string, string> = (row?.value as Record<string, string>) || {};
 
+    // --- Contrôle de PRÉPARATION avant une bascule d'équipe -----------------
+    // En lecture tables, la RLS décide de tout : un compte sans rôle v2
+    // (claim user_role absent → authorize() faux) ou un Mitarbeiter sans
+    // mitarbeiter_uuid verrait un écran VIDE. On le détecte AVANT le flip.
+    if (body?.action === "pruefen") {
+      const { data: alle } = await admin.from("profiles")
+        .select("id,email,role,drole,rolle,mitarbeiter_id,mitarbeiter_uuid,aktiv");
+      const aktiv = (alle || []).filter((p: any) => p.aktiv !== false);
+      const { data: perms } = await admin.from("role_permissions").select("rolle,permission");
+      const mitPerm = (r: string, p: string) => (perms || []).some((x: any) => x.rolle === r && x.permission === p);
+
+      const ohneRolle = aktiv.filter((p: any) => !p.rolle);
+      const maOhneLink = aktiv.filter((p: any) => p.role === "mitarbeiter" && !p.mitarbeiter_uuid);
+      const dispoOhnePlanSelect = aktiv.filter((p: any) =>
+        p.role === "disposition" && p.rolle && !mitPerm(p.rolle, "plan.select"));
+      const rollenZaehlung: Record<string, number> = {};
+      for (const p of aktiv) rollenZaehlung[String(p.rolle || "—")] = (rollenZaehlung[String(p.rolle || "—")] || 0) + 1;
+
+      return json({ ok: true, pruefung: {
+        konten: aktiv.length,
+        rollen: rollenZaehlung,
+        ohneRolleV2: ohneRolle.length,
+        ohneRolleV2Beispiele: ohneRolle.slice(0, 5).map((p: any) => p.email || p.id),
+        maOhneMitarbeiterLink: maOhneLink.length,
+        maOhneLinkBeispiele: maOhneLink.slice(0, 5).map((p: any) => p.email || p.id),
+        dispoOhnePlanSelect: dispoOhnePlanSelect.length,
+        // Verdict par domaine : ce qui casserait si on basculait maintenant.
+        bereit: {
+          notifications: true, // empfaenger_id = auth.uid() — aucun rôle requis
+          planung: ohneRolle.length === 0 && maOhneLink.length === 0 && dispoOhnePlanSelect.length === 0,
+          chat: maOhneLink.length === 0,
+          kraftstoff: ohneRolle.length === 0 && maOhneLink.length === 0,
+        },
+      } });
+    }
+
     if (body?.action === "setzen") {
       const domain = String(body.domain || "");
       const wert = String(body.wert || "");

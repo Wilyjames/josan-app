@@ -177,7 +177,20 @@ export default function DiagnoseView(props) {
     } catch (e) { toast && toast(tt(e.message || "Laden fehlgeschlagen"), "err"); }
     setRfBusy(false);
   };
+  const [rfPruef, setRfPruef] = useState(null);
+  const rfPruefen = async () => {
+    setRfBusy(true);
+    try {
+      const { pruefeBereitschaft } = await import("../../../data/backendFlag.js");
+      setRfPruef(await pruefeBereitschaft());
+    } catch (e) { toast && toast(tt(e.message || "Prüfung fehlgeschlagen"), "err"); }
+    setRfBusy(false);
+  };
   const rfSetzen = async (domain, wert) => {
+    // Garde-fou : basculer un domaine « non prêt » viderait les écrans de
+    // ceux dont le compte n'est pas encore relié (RLS) — on prévient.
+    if (wert === "tables" && rfPruef && rfPruef.bereit && rfPruef.bereit[domain] === false
+      && !confirm(tt("ACHTUNG — dieser Bereich ist laut Prüfung NICHT bereit: einige Konten würden leere Listen sehen. Trotzdem umstellen?"))) return;
     if (!confirm(tt("Lesequelle für das GANZE Team umstellen?") + `\n${domain} → ${wert}`)) return;
     setRfBusy(true);
     try {
@@ -356,7 +369,18 @@ export default function DiagnoseView(props) {
           <div className="kf-lt-akt no-print" style={{ marginTop: 8, flexWrap: "wrap", gap: 6 }}>
             <button className="btn-ghost sm" disabled={rfBusy} onClick={rfLaden}>
               🎚 {tt("Lese-Umschalter (Team) anzeigen")}</button>
+            <button className="btn-ghost sm" disabled={rfBusy} onClick={rfPruefen}>
+              🩺 {tt("Bereitschaft prüfen")}</button>
           </div>
+          {rfPruef && <div className="fns" style={{ marginTop: 6, overflowWrap: "anywhere" }}>
+            <div>{tt("Konten")}: <b>{rfPruef.konten}</b> · {tt("ohne v2-Rolle")}: <b>{rfPruef.ohneRolleV2}</b> · {tt("MA ohne Verknüpfung")}: <b>{rfPruef.maOhneMitarbeiterLink}</b></div>
+            <div style={{ marginTop: 4 }}>{Object.entries(rfPruef.bereit || {}).map(([d, ok]) =>
+              `${ok ? "✅" : "⛔"} ${d}`).join(" · ")}</div>
+            {rfPruef.ohneRolleV2 > 0 && <div style={{ marginTop: 4, opacity: .8 }}>
+              {tt("Ohne v2-Rolle")}: {(rfPruef.ohneRolleV2Beispiele || []).join(", ")}</div>}
+            {rfPruef.maOhneMitarbeiterLink > 0 && <div style={{ marginTop: 4, opacity: .8 }}>
+              {tt("MA ohne Verknüpfung")}: {(rfPruef.maOhneLinkBeispiele || []).join(", ")}</div>}
+          </div>}
           {rfMap && ["planung", "notifications", "chat", "kraftstoff"].map((d) => (
             <div key={d} className="fns" style={{ display: "flex", alignItems: "center", gap: 6, marginTop: 6 }}>
               <span style={{ minWidth: 104 }}>{d}</span>
