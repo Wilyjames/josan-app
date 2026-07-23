@@ -60,3 +60,13 @@ window.storage = {
 };
 
 console.log("✅ Supabase — Mode Team + Temps réel aktiv");
+
+// Temps réel v2 (bascule 24.07) : abonnements aux TABLES elles-mêmes —
+// pas en démo (?dev=), qui tourne en mémoire sans compte connecté.
+try {
+  if (!/[?&]dev=/.test(window.location.search)) {
+    import("./data/realtimeTabellen.js")
+      .then((m) => m.starteTabellenRealtime(supabase))
+      .catch((e) => console.warn("[realtime v2]", e));
+  }
+} catch { /* environnement sans window : rien à faire */ }

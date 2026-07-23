@@ -109,7 +109,7 @@ Deno.serve(async (req) => {
     };
     const stamm = (await kv("app:stammdaten")) || {};
     const maListe = Array.isArray(stamm.mitarbeiter) ? stamm.mitarbeiter : [];
-    const stats: Record<string, unknown> = { version: 7, phase };
+    const stats: Record<string, unknown> = { version: 8, phase };
 
     // ---- 1) mitarbeiter (source_key = id KV) — toujours exécuté : les deux
     //         phases ont besoin du mapping id KV → uuid. ----
@@ -564,7 +564,13 @@ Deno.serve(async (req) => {
     if (p4) {
       Object.assign(stats, { chThreads: 0, chNachrichten: 0, chTeilnehmer: 0,
         chOhneZuordnung: 0, chDirektOhneProfil: 0 });
-      const chatIndex: string[] = (await kv("state:chatindex")) || [];
+      // Source = state:chatindex ∪ les clés chat:konv:* d'app_state — l'index
+      // n'existe que depuis le 23.07, les fils antérieurs n'y figurent pas ;
+      // côté serveur on peut lister les clés (impossible côté client).
+      const { data: chatKeys } = await admin.from("app_state")
+        .select("key").like("key", "chat:konv:%");
+      const ausTabelle = (chatKeys || []).map((r: any) => String(r.key).slice("chat:konv:".length));
+      const chatIndex: string[] = [...new Set([...(((await kv("state:chatindex")) || []) as string[]), ...ausTabelle])];
       const planIndexP4: string[] = (await kv("plan:index")) || [];
       const tagVonSlug = new Map(planIndexP4.map((t) => [slug(t), t]));
       const { data: profsP4 } = await admin.from("profiles")
