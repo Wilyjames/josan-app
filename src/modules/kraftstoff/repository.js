@@ -455,6 +455,79 @@ async function tablesFahrzeuge() {
 }
 
 // ============================================================
+//  Bascule 24.07 — résolution best-effort des uuid tables depuis
+//  les ids KV (même patron que bestaetigung.zuweisungIdFinden) :
+//  null si la ligne n'est pas (encore) dans les tables → la RPC
+//  se saute proprement, le KV reste la vérité.
+// ============================================================
+async function schichtUuidFinden(kvSchichtId) {
+  // `${tag}_${bi}_${d}_${pi}` (le tag peut contenir des _) → clé canonique.
+  const teile = String(kvSchichtId || "").split("_");
+  if (teile.length < 4) return null;
+  teile.pop(); // pi
+  const d = teile.pop(), bi = teile.pop(), tag = teile.join("_");
+  if (!/^\d+$/.test(d) || !/^\d+$/.test(bi)) return null;
+  try {
+    const supabase = await sb();
+    const { data } = await supabase.from("schichten").select("id")
+      .eq("source_key", `plan:${tag}:b${bi}:t${d}`).maybeSingle();
+    return data ? data.id : null;
+  } catch { return null; }
+}
+
+async function anfrageUuidFinden(anfrageId) {
+  if (!anfrageId) return null;
+  try {
+    const S = norm(await sGet(FUELREQ_KEY, null));
+    const a = S.anfragen.find((x) => x.id === anfrageId);
+    // Anfrage créée en direct (clientRequestId) OU backfillée ('kv:<id>').
+    const kandidaten = [a && a.clientRequestId, "kv:" + anfrageId].filter(Boolean);
+    const supabase = await sb();
+    const { data } = await supabase.from("kraftstoff_anfragen")
+      .select("id").in("client_request_id", kandidaten).limit(1);
+    return data && data[0] ? data[0].id : null;
+  } catch { return null; }
+}
+
+async function transaktionUuidFinden(transaktionId) {
+  if (!transaktionId) return null;
+  try {
+    const S = norm(await sGet(FUELREQ_KEY, null));
+    const tx = S.transaktionen.find((t) => t.id === transaktionId);
+    const aUuid = tx ? await anfrageUuidFinden(tx.anfrageId) : null;
+    if (!aUuid) return null;
+    const supabase = await sb();
+    const { data } = await supabase.from("kraftstoff_transaktionen")
+      .select("id").eq("anfrage_id", aUuid).maybeSingle();
+    return data ? data.id : null;
+  } catch { return null; }
+}
+
+async function tankbelegUuidFinden(belegId) {
+  if (!belegId) return null;
+  try {
+    const S = norm(await sGet(FUELREQ_KEY, null));
+    const beleg = S.belege.find((b) => b.id === belegId);
+    const txUuid = beleg ? await transaktionUuidFinden(beleg.transaktionId) : null;
+    if (!txUuid) return null;
+    const supabase = await sb();
+    const { data } = await supabase.from("tankbelege")
+      .select("id").eq("transaktion_id", txUuid).maybeSingle();
+    return data ? data.id : null;
+  } catch { return null; }
+}
+
+async function mitarbeiterUuidFinden(maId) {
+  if (!maId) return null;
+  try {
+    const supabase = await sb();
+    const { data } = await supabase.from("mitarbeiter").select("id")
+      .eq("source_key", maId).maybeSingle();
+    return data ? data.id : null;
+  } catch { return null; }
+}
+
+// ============================================================
 //  Façade
 // ============================================================
 export const kraftstoffRepository = {
@@ -465,16 +538,22 @@ export const kraftstoffRepository = {
   async einreichen(anfrage) {
     const voll = { clientRequestId: uid(), ...anfrage };
     if (dualSchreiben())
-      await rpcEinreichen(voll).catch((e) => console.error("[kraftstoff] RPC", e));
+      await (async () => {
+        const schichtUuid = anfrage.schichtUuid || await schichtUuidFinden(anfrage.schichtId);
+        return rpcEinreichen({ ...voll, schichtUuid });
+      })().catch((e) => console.error("[kraftstoff] RPC", e));
     return kv.einreichen(voll);
   },
 
   async belegEinreichen(args) {
     if (dualSchreiben())
-      await rpcBeleg({
-        transaktionUuid: args.transaktionUuid, dateiUuid: args.dateiUuid,
-        belegBetrag: args.belegBetrag, ocrBetrag: args.ocrBetrag,
-      }).catch((e) => console.error("[kraftstoff] RPC", e));
+      await (async () => {
+        const transaktionUuid = args.transaktionUuid || await transaktionUuidFinden(args.transaktionId);
+        return rpcBeleg({
+          transaktionUuid, dateiUuid: args.dateiUuid,
+          belegBetrag: args.belegBetrag, ocrBetrag: args.ocrBetrag,
+        });
+      })().catch((e) => console.error("[kraftstoff] RPC", e));
     return kv.belegEinreichen(args);
   },
 
@@ -526,36 +605,48 @@ export const kraftstoffRepository = {
 
   async annehmen(args) {
     if (dualSchreiben())
-      await rpcLeitstand("anfrage_annehmen", {
-        p_anfrage_id: args.anfrageUuid, p_betrag_freigegeben: args.betragFreigegeben,
-        p_notiz: args.notiz, p_request_id: uid(),
-      }, !!args.anfrageUuid).catch((e) => console.error("[kraftstoff] RPC", e));
+      await (async () => {
+        const anfrageUuid = args.anfrageUuid || await anfrageUuidFinden(args.anfrageId);
+        return rpcLeitstand("anfrage_annehmen", {
+          p_anfrage_id: anfrageUuid, p_betrag_freigegeben: args.betragFreigegeben,
+          p_notiz: args.notiz, p_request_id: uid(),
+        }, !!anfrageUuid);
+      })().catch((e) => console.error("[kraftstoff] RPC", e));
     return kv.annehmen(args);
   },
 
   async ablehnen(args) {
     if (dualSchreiben())
-      await rpcLeitstand("anfrage_ablehnen", {
-        p_anfrage_id: args.anfrageUuid, p_grund: args.grund, p_request_id: uid(),
-      }, !!args.anfrageUuid).catch((e) => console.error("[kraftstoff] RPC", e));
+      await (async () => {
+        const anfrageUuid = args.anfrageUuid || await anfrageUuidFinden(args.anfrageId);
+        return rpcLeitstand("anfrage_ablehnen", {
+          p_anfrage_id: anfrageUuid, p_grund: args.grund, p_request_id: uid(),
+        }, !!anfrageUuid);
+      })().catch((e) => console.error("[kraftstoff] RPC", e));
     return kv.ablehnen(args);
   },
 
   async belegPruefen(args) {
     if (dualSchreiben())
-      await rpcLeitstand("tankbeleg_pruefen", {
-        p_tankbeleg_id: args.belegUuid,
-        p_betrag_final: args.ocrUebernommen ? null : (args.betragFinal == null ? null : args.betragFinal),
-        p_ocr_uebernommen: !!args.ocrUebernommen, p_request_id: uid(),
-      }, !!args.belegUuid).catch((e) => console.error("[kraftstoff] RPC", e));
+      await (async () => {
+        const belegUuid = args.belegUuid || await tankbelegUuidFinden(args.belegId);
+        return rpcLeitstand("tankbeleg_pruefen", {
+          p_tankbeleg_id: belegUuid,
+          p_betrag_final: args.ocrUebernommen ? null : (args.betragFinal == null ? null : args.betragFinal),
+          p_ocr_uebernommen: !!args.ocrUebernommen, p_request_id: uid(),
+        }, !!belegUuid);
+      })().catch((e) => console.error("[kraftstoff] RPC", e));
     return kv.belegPruefen(args);
   },
 
   async aufrechnungFreischalten(args) {
     if (dualSchreiben())
-      await rpcLeitstand("aufrechnung_freischalten", {
-        p_mitarbeiter_id: args.mitarbeiterUuid, p_an: !!args.an, p_request_id: uid(),
-      }, !!args.mitarbeiterUuid).catch((e) => console.error("[kraftstoff] RPC", e));
+      await (async () => {
+        const mitarbeiterUuid = args.mitarbeiterUuid || await mitarbeiterUuidFinden(args.maId);
+        return rpcLeitstand("aufrechnung_freischalten", {
+          p_mitarbeiter_id: mitarbeiterUuid, p_an: !!args.an, p_request_id: uid(),
+        }, !!mitarbeiterUuid);
+      })().catch((e) => console.error("[kraftstoff] RPC", e));
     return kv.aufrechnungFreischalten(args);
   },
 
