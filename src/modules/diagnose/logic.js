@@ -106,6 +106,7 @@ export function synchroStatus({ mode = "lokal", demo = false, backend = "kv", le
   return {
     mode, demo, backend, letzteMessung, stufe,
     modeLabel: demo ? "Demo (Bench)" : mode === "team" ? "Team-Modus" : "Lokal",
-    backendLabel: backend === "tables" ? "Tabellen (v2)" : "KV (app_state)",
+    backendLabel: backend === "tables" ? "Tabellen (v2)"
+      : backend === "dual" ? "KV + Tabellen (Doppelschreiben)" : "KV (app_state)",
   };
 }

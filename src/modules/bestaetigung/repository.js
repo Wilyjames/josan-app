@@ -20,7 +20,7 @@
 //  de recette exerce EXACTEMENT le code de prod, seedé par
 //  seedeDemoBestaetigung() avec les 4 états visibles.
 // ============================================================
-import { sGet, sSet, DEMO } from "../../lib/storage.js";
+import { sGet, sSet, DEMO, dualSchreiben } from "../../lib/storage.js";
 import { isoWeek } from "../../lib/dates.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 import { queryClient } from "../../data/queryClient.js";
@@ -165,7 +165,7 @@ export const bestaetigungRepository = {
   /** Réponse unitaire du MA. 'tables' : RPC en plus (best-effort), le
    *  sidecar KV reste le modèle de lecture jusqu'au câblage P3. */
   async antwort(args) {
-    if (bestaetigungBackend() === "tables")
+    if (dualSchreiben())
       await rpcAntwort(args).catch((e) => console.error("[bestaetigung] RPC", e));
     const res = await kv.antwort(args);
     // Wortlaut 18.07 : la réponse du MA (accept/absage/pendeln) remonte EN
@@ -178,7 +178,7 @@ export const bestaetigungRepository = {
 
   /** « Ganze Woche bestätigen » — uniquement offen/pendeln (comme la RPC). */
   async wocheBestaetigen(args) {
-    if (bestaetigungBackend() === "tables")
+    if (dualSchreiben())
       await rpcWoche(args).catch((e) => console.error("[bestaetigung] RPC", e));
     const n = await kv.wocheBestaetigen(args);
     if (n > 0)
@@ -332,7 +332,7 @@ export const rueckRepository = {
     await sSet(CONF2_KEY, neuConf2);
     await sSet(FAELLE_KEY, [...(bestand || []), ...neueFaelle]);
     // best-effort : table P1 en backend 'tables' (même schéma que validieren)
-    if (bestaetigungBackend() === "tables") {
+    if (dualSchreiben()) {
       try {
         const supabase = await sb();
         await supabase.from("planungs_faelle")

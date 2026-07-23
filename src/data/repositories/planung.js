@@ -21,7 +21,7 @@
 //  sinon 'kv'. En mode DÉMO : toujours 'kv' (= l'implémentation mémoire
 //  actuelle, aucune requête réseau).
 // ============================================================
-import { sGet, sSet, DEMO } from "../../lib/storage.js";
+import { sGet, sSet, DEMO, dualSchreiben } from "../../lib/storage.js";
 import { packWeek, unpackWeek, emptyBlock } from "../../lib/woche.js";
 import { clean, isX, slug, splitUhrzeit } from "../../lib/format.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
@@ -41,7 +41,10 @@ export function planungBackend() {
     if (BACKENDS.includes(v)) return v;
   } catch { /* localStorage indisponible */ }
   ladeAppConfigFlag(); // asynchrone, best-effort — le défaut reste 'kv' en attendant
-  return BACKENDS.includes(appConfigFlag) ? appConfigFlag : "kv";
+  if (BACKENDS.includes(appConfigFlag)) return appConfigFlag;
+  // Bascule 24.07 : mode équipe sans flag → 'dual' (KV vérité + miroir tables
+  // best-effort). dualSchreiben() porte le kill-switch v2:write_to=kv.
+  return dualSchreiben() ? "dual" : "kv";
 }
 
 function ladeAppConfigFlag() {

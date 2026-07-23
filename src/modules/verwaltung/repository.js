@@ -20,7 +20,7 @@
 //  mitarbeiter_planbar_setzen) ; l'ouverture d'un document médical passe
 //  par un flux LOGGÉ (miroir de dokument_medizinisch_oeffnen, Art. 9 DSGVO).
 // ============================================================
-import { sGet, sSet, DEMO } from "../../lib/storage.js";
+import { sGet, sSet, DEMO, dualSchreiben } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
 import { isoDay } from "../../lib/dates.js";
 import { clean } from "../../lib/format.js";
@@ -352,7 +352,7 @@ export const verwaltungRepository = {
 
   async dokumentTypSpeichern(typ) {
     const neu = await kv.dokumentTypSpeichern(typ);
-    if (verwaltungBackend() === "tables")
+    if (dualSchreiben())
       await tUpsert("dokument_typen", {
         source_key: neu.id, name: neu.name, kategorie: neu.kategorie,
         voraussetzung_fuer_funktionen: neu.voraussetzungFuerFunktionen, warnung_tage: neu.warnungTage,
@@ -371,7 +371,7 @@ export const verwaltungRepository = {
 
   async schulungSpeichern(s) {
     const neu = await kv.schulungSpeichern(s);
-    if (verwaltungBackend() === "tables")
+    if (dualSchreiben())
       await tUpsert("schulungen", {
         source_key: neu.id, thema: neu.thema, datum: neu.datum, ablauf_am: neu.ablaufAm, kosten: neu.kosten,
       });
@@ -383,7 +383,7 @@ export const verwaltungRepository = {
 
   async kostenSpeichern(k) {
     const neu = await kv.kostenSpeichern(k);
-    if (verwaltungBackend() === "tables")
+    if (dualSchreiben())
       await tUpsert("kosten_positionen", {
         source_key: neu.id, kategorie: neu.kategorie, kategorie_frei: neu.kategorieFrei,
         bezeichnung: neu.bezeichnung, betrag: neu.betrag, datum: neu.datum,
@@ -401,7 +401,7 @@ export const verwaltungRepository = {
   async psaBestellungSpeichern(b) { return kv.psaBestellungSpeichern(b); },
   async psaBestellungLiefern(id) {
     const neu = await kv.psaBestellungLiefern(id);
-    if (verwaltungBackend() === "tables" && neu && neu.kostenId)
+    if (dualSchreiben() && neu && neu.kostenId)
       await tUpsert("kosten_positionen", {
         source_key: neu.kostenId, kategorie: "psa_kleidung", kategorie_frei: null,
         bezeichnung: `PSA-Bestellung: ${neu.artikelName || "PSA"}${neu.menge ? " ×" + neu.menge : ""}`,

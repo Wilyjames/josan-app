@@ -20,7 +20,7 @@
 //  seedeDemoKraftstoff() : 3 Anfragen (eingereicht / angenommen /
 //  abgelehnt), 1 transaction au Beleg manquant, saldo −12,40 €.
 // ============================================================
-import { sGet, sSet, DEMO, MEM } from "../../lib/storage.js";
+import { sGet, sSet, DEMO, MEM, dualSchreiben } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
 import { packWeek } from "../../lib/woche.js";
 import { clean, euro } from "../../lib/format.js";
@@ -464,13 +464,13 @@ export const kraftstoffRepository = {
    *  de lecture jusqu'au câblage des ids (comme bestaetigung en P2). */
   async einreichen(anfrage) {
     const voll = { clientRequestId: uid(), ...anfrage };
-    if (kraftstoffBackend() === "tables")
+    if (dualSchreiben())
       await rpcEinreichen(voll).catch((e) => console.error("[kraftstoff] RPC", e));
     return kv.einreichen(voll);
   },
 
   async belegEinreichen(args) {
-    if (kraftstoffBackend() === "tables")
+    if (dualSchreiben())
       await rpcBeleg({
         transaktionUuid: args.transaktionUuid, dateiUuid: args.dateiUuid,
         belegBetrag: args.belegBetrag, ocrBetrag: args.ocrBetrag,
@@ -525,7 +525,7 @@ export const kraftstoffRepository = {
   },
 
   async annehmen(args) {
-    if (kraftstoffBackend() === "tables")
+    if (dualSchreiben())
       await rpcLeitstand("anfrage_annehmen", {
         p_anfrage_id: args.anfrageUuid, p_betrag_freigegeben: args.betragFreigegeben,
         p_notiz: args.notiz, p_request_id: uid(),
@@ -534,7 +534,7 @@ export const kraftstoffRepository = {
   },
 
   async ablehnen(args) {
-    if (kraftstoffBackend() === "tables")
+    if (dualSchreiben())
       await rpcLeitstand("anfrage_ablehnen", {
         p_anfrage_id: args.anfrageUuid, p_grund: args.grund, p_request_id: uid(),
       }, !!args.anfrageUuid).catch((e) => console.error("[kraftstoff] RPC", e));
@@ -542,7 +542,7 @@ export const kraftstoffRepository = {
   },
 
   async belegPruefen(args) {
-    if (kraftstoffBackend() === "tables")
+    if (dualSchreiben())
       await rpcLeitstand("tankbeleg_pruefen", {
         p_tankbeleg_id: args.belegUuid,
         p_betrag_final: args.ocrUebernommen ? null : (args.betragFinal == null ? null : args.betragFinal),
@@ -552,7 +552,7 @@ export const kraftstoffRepository = {
   },
 
   async aufrechnungFreischalten(args) {
-    if (kraftstoffBackend() === "tables")
+    if (dualSchreiben())
       await rpcLeitstand("aufrechnung_freischalten", {
         p_mitarbeiter_id: args.mitarbeiterUuid, p_an: !!args.an, p_request_id: uid(),
       }, !!args.mitarbeiterUuid).catch((e) => console.error("[kraftstoff] RPC", e));

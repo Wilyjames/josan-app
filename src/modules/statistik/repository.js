@@ -18,7 +18,7 @@
 //    'tables' → miroir best-effort (kosten_zuordnungen / kosten_positionen)
 //               non consommé tant que la bascule tables n'est pas câblée.
 // ============================================================
-import { sGet, sSet, DEMO } from "../../lib/storage.js";
+import { sGet, sSet, DEMO, dualSchreiben } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
 import { isoDay } from "../../lib/dates.js";
 import { clean } from "../../lib/format.js";
@@ -157,7 +157,7 @@ export const statistikRepository = {
 
   async zuordnungSetzen(args) {
     const r = await kv.zuordnungSetzen(args);
-    if (statistikBackend() === "tables") {
+    if (dualSchreiben()) {
       // La vraie Zuordnung passe par les RPC serveur (kosten_zuordnung_*).
       if (args.status === "bestaetigt")
         await rpc("kosten_zuordnung_bestaetigen", { p_zuordnung: args.kostenId, p_client_request_id: uid() });
@@ -169,7 +169,7 @@ export const statistikRepository = {
 
   async eigeneKostenSpeichern(k) {
     const neu = await kv.eigeneKostenSpeichern(k);
-    if (statistikBackend() === "tables")
+    if (dualSchreiben())
       await tUpsert("kosten_positionen", {
         source_key: neu.id, kategorie: neu.kategorie, kategorie_frei: neu.kategorieFrei,
         bezeichnung: neu.bezeichnung, betrag: neu.betrag, datum: neu.datum,

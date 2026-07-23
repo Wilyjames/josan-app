@@ -12,7 +12,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { tt, activeLocale } from "../../../i18n.js";
 import { C } from "../../../styles.js";
-import { MEM, DEMO, MODE } from "../../../lib/storage.js";
+import { MEM, DEMO, MODE, dualSchreiben } from "../../../lib/storage.js";
 import { useLeitstand } from "../../kraftstoff/hooks.js";
 import { useVerwaltung } from "../../verwaltung/hooks.js";
 import { useUnbestaetigt } from "../../bestaetigung/hooks.js";
@@ -125,7 +125,7 @@ export default function DiagnoseView(props) {
   // ---- Synchro (d) ----
   const backend = (() => {
     if (DEMO) return "kv";
-    try { return (typeof localStorage !== "undefined" && localStorage.getItem("v2:read_from") === "tables") ? "tables" : "kv"; }
+    try { return (typeof localStorage !== "undefined" && localStorage.getItem("v2:read_from") === "tables") ? "tables" : (dualSchreiben() ? "dual" : "kv"); }
     catch { return "kv"; }
   })();
   const sync = synchroStatus({ mode: MODE, demo: DEMO, backend, letzteMessung: new Date().toISOString() });

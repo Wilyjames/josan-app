@@ -40,6 +40,28 @@ La bascule = une **recette module par module** avec ce drapeau, puis, module
 validé, on rend « tables » la source par défaut (petit changement de code,
 réversible). Le KV reste la vérité tant qu'un module n'est pas validé.
 
+## ✅ BASCULE ÉCRITURE FAITE (24.07) — Doppelschreiben par défaut
+Depuis le commit du 24.07, **en mode équipe l'app écrit dans LES DEUX** sans
+aucun drapeau :
+- **planung** passe en mode `dual` par défaut : chaque sauvegarde de semaine
+  écrit le KV (vérité lue) PUIS pousse baustellen/schichten/zuweisungen/
+  material_bewegungen dans les tables (best-effort sérialisé par semaine,
+  échecs journalisés dans `v2:planung:sync_fehler`).
+- **bestaetigung, kraftstoff, ln, verwaltung, lohn, statistik, fuhrpark** :
+  leurs miroirs tables (upserts par `source_key`, RPC serveur) s'exécutent à
+  chaque écriture. Les RPC qui exigent encore un uuid non câblé se sautent
+  proprement (warn console, jamais d'échec utilisateur).
+- **La LECTURE reste 100 % KV** partout (rien ne change à l'écran) ; seule la
+  recette `v2:read_from=tables` fait lire les tables, navigateur par
+  navigateur.
+- **Kill-switch sans redéploiement** : `localStorage.setItem("v2:write_to",
+  "kv")` + rechargement coupe tous les miroirs sur CE navigateur.
+- Notifications & chat gardent leur bascule TOUT-OU-RIEN par drapeau (lecture
+  ET écriture) : ils ne passeront aux tables qu'à leur recette dédiée.
+- Le bouton System-Health « Tables aus KV befüllen » reste le RATTRAPAGE
+  (backfill idempotent) pour tout ce qui a été écrit avant le 24.07 ou pendant
+  une panne du miroir.
+
 ## Marche à suivre (ensemble)
 1. **Toi (5 min, dashboard)** : Authentication → Users : vérifier que chaque
    personne a son compte ; Table editor → `profiles` : une ligne par compte

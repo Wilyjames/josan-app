@@ -14,7 +14,7 @@
 //  Mode DÉMO : backend 'kv' sur la mémoire (sGet/sSet gèrent MEM) — le banc de
 //  recette exerce EXACTEMENT le code de prod, seedé par seedeDemoLn().
 // ============================================================
-import { sGet, sSet, DEMO } from "../../lib/storage.js";
+import { sGet, sSet, DEMO, dualSchreiben } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 import { isSakraFn } from "../../lib/lohn.js";
@@ -107,7 +107,7 @@ export const lnRepository = {
   /** Dépôt/correction. 'tables' : RPC en plus (best-effort), le sidecar KV
    *  reste le modèle de lecture jusqu'au câblage des ids. */
   async einreichen(args) {
-    if (lnBackend() === "tables")
+    if (dualSchreiben())
       await rpcEinreichen({ lnId: args.lnId, dateiId: args.fileId }).catch((e) => console.error("[ln] RPC", e));
     return kv.einreichen(args);
   },

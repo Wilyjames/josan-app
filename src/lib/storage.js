@@ -27,3 +27,14 @@ export async function sSet(key,val){MEM[key]=val;
   if(HAS_WS){try{await window.storage.set(key,JSON.stringify(val),true);spiegel(key,JSON.stringify(val));}catch(e){console.error("storage",e);}return;}
   try{localStorage.setItem(key,JSON.stringify(val));}catch{}}
 export const MODE=HAS_WS?"team":"lokal";
+// ---------- Bascule tables (24.07) : Doppelschreiben par défaut ----------
+// En mode ÉQUIPE, les repositories font AUSSI leur miroir tables (best-effort,
+// jamais bloquant) à chaque écriture — le KV reste la vérité LUE tant que la
+// recette v2:read_from=tables n'a pas validé le module. Kill-switch sans
+// redéploiement : localStorage v2:write_to = "kv" coupe tous les miroirs.
+export function dualSchreiben(){
+  if(DEMO||typeof window==="undefined"||!window.storage)return false;
+  try{if(typeof localStorage!=="undefined"&&localStorage.getItem("v2:write_to")==="kv")return false;}
+  catch{/* localStorage indisponible */}
+  return true;
+}

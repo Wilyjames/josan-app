@@ -20,7 +20,7 @@
 //  exerce EXACTEMENT le code de prod, seedé par seedeDemoFuhrpark()
 //  (4 véhicules : 2 Autos, 2 Busse, 1 TÜV proche, 1 Werkstatt).
 // ============================================================
-import { sGet, sSet, DEMO } from "../../lib/storage.js";
+import { sGet, sSet, DEMO, dualSchreiben } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
 import { isoDay } from "../../lib/dates.js";
 import { clean } from "../../lib/format.js";
@@ -504,7 +504,7 @@ export const fuhrparkRepository = {
 
   async speichern(fahrzeug) {
     const neu = await kv.speichern(fahrzeug);
-    if (fuhrparkBackend() === "tables")
+    if (dualSchreiben())
       await tSpeichern(neu).catch((e) => console.error("[fuhrpark] tables", e));
     return neu;
   },
@@ -526,7 +526,7 @@ export const fuhrparkRepository = {
 
   async einstellungenSpeichern(args) {
     const e = await kv.einstellungenSpeichern(args);
-    if (fuhrparkBackend() === "tables")
+    if (dualSchreiben())
       await tEinstellungen(e).catch((err) => console.error("[fuhrpark] tables", err));
     return e;
   },

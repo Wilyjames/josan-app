@@ -16,7 +16,7 @@
 //    'tables' → miroir best-effort (app_config) non consommé tant que la
 //               bascule tables n'est pas câblée.
 // ============================================================
-import { sGet, sSet, DEMO } from "../../lib/storage.js";
+import { sGet, sSet, DEMO, dualSchreiben } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
 import { LOHN_KONFIG_DEF, normLohnKonfig } from "./logic.js";
 
@@ -66,7 +66,7 @@ export const lohnRepository = {
   async konfig() { return kv.konfig(); },
   async konfigSetzen(patch) {
     const neu = await kv.konfigSetzen(patch);
-    if (lohnBackend() === "tables") await tUpsertConfig(neu);
+    if (dualSchreiben()) await tUpsertConfig(neu);
     return neu;
   },
 };
