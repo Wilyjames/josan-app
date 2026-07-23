@@ -130,9 +130,29 @@ function isoJahrKw(mondayIso) {
   return { jahr: donnerstag.getFullYear(), kw: isoWeek(m) };
 }
 
+/** Bascule 24.07 : résout l'uuid de la Zuweisung tables depuis la clé KV —
+ *  source_key canonique `plan:<tag>:b<bi>:t<d>` (écrit par le miroir
+ *  Doppelschreiben ET le backfill v5) + eigene_mitarbeiter_id() (RLS).
+ *  Best-effort : null si la ligne n'est pas (encore) dans les tables. */
+async function zuweisungIdFinden({ tag, schichtKey }) {
+  const m = String(schichtKey || "").match(/^b(\d+):t(\d+)/); // clé conf2 b<bi>:t<d>[:p<pi>]
+  if (!m || !tag) return null;
+  try {
+    const supabase = await sb();
+    const { data: s } = await supabase.from("schichten").select("id")
+      .eq("source_key", `plan:${tag}:b${m[1]}:t${m[2]}`).maybeSingle();
+    if (!s) return null;
+    const { data: mid } = await supabase.rpc("eigene_mitarbeiter_id");
+    if (!mid) return null;
+    const { data: z } = await supabase.from("zuweisungen").select("id")
+      .eq("schicht_id", s.id).eq("mitarbeiter_id", mid).maybeSingle();
+    return z ? z.id : null;
+  } catch { return null; }
+}
+
 async function rpcAntwort({ zuweisungId, status, grund }) {
   if (!zuweisungId) {
-    console.warn("[bestaetigung] RPC übersprungen — zuweisung_id fehlt (Mapping kommt mit P3)");
+    console.warn("[bestaetigung] RPC übersprungen — Zuweisung (noch) nicht in den Tables");
     return null;
   }
   const supabase = await sb();
@@ -166,7 +186,10 @@ export const bestaetigungRepository = {
    *  sidecar KV reste le modèle de lecture jusqu'au câblage P3. */
   async antwort(args) {
     if (dualSchreiben())
-      await rpcAntwort(args).catch((e) => console.error("[bestaetigung] RPC", e));
+      await (async () => {
+        const zid = args.zuweisungId || await zuweisungIdFinden(args);
+        return rpcAntwort({ ...args, zuweisungId: zid });
+      })().catch((e) => console.error("[bestaetigung] RPC", e));
     const res = await kv.antwort(args);
     // Wortlaut 18.07 : la réponse du MA (accept/absage/pendeln) remonte EN
     // PRIORITÉ à l'Einsatzplanung ; le ziel ouvre le Kasten concerné.
