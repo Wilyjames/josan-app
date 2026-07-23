@@ -22,6 +22,9 @@ export const STATE_KEYS = [
   "state:qualis", "state:rechnreg", "state:rechnungzuordnung", "state:sakrakanal",
   "state:showroom", "state:sonstige_antraege", "state:statistik",
   "state:tankbelegzuordnung", "state:verf", "state:verwaltung", "state:wa", "state:warueck",
+  // Audit 23.07 : index incrémentaux (pas d'API de listage de clés) — ils
+  // permettent au backup d'emporter chat:konv:* et file:*.
+  "state:chatindex", "state:fileindex",
 ];
 
 export const BACKUP_VERSION = 2;
@@ -51,6 +54,7 @@ const RESET_DEFAULTS = {
   "state:sonstige_antraege": { antraege: [], checkins: [] },
   "state:statistik": { zuordnungen: {}, eigeneKosten: [] },
   "state:tankbelegzuordnung": {}, "state:verf": {},
+  "state:chatindex": [], "state:fileindex": [],
   "state:verwaltung": { dokumentTypen: [], maDokumente: [], schulungen: [], kostenPositionen: [], urlaubKonto: {}, maFunktionen: {}, medizinischZugriffe: [], psaArtikel: [], psaBestellungen: [] },
   "state:wa": {}, "state:warueck": [],
 };
@@ -70,6 +74,21 @@ export async function sammleBackup() {
   }
   // Tous les sidecars.
   for (const k of STATE_KEYS) keys[k] = await sGet(k, null);
+
+  // Audit 23.07 — un backup « complet » perdait chats, pièces jointes et
+  // avatars : on les emporte via les index incrémentaux + les ids Stammdaten.
+  for (const konvId of (keys["state:chatindex"] || [])) {
+    const v = await sGet("chat:konv:" + konvId, null);
+    if (v != null) keys["chat:konv:" + konvId] = v;
+  }
+  for (const fileId of (keys["state:fileindex"] || [])) {
+    const v = await sGet("file:" + fileId, null);
+    if (v != null) keys["file:" + fileId] = v;
+  }
+  for (const m of ((keys["app:stammdaten"] && keys["app:stammdaten"].mitarbeiter) || [])) {
+    const v = await sGet("foto:" + m.id, null);
+    if (v != null) keys["foto:" + m.id] = v;
+  }
 
   const nichtLeer = Object.entries(keys).filter(([, v]) => v != null);
   return {

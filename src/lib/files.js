@@ -20,6 +20,10 @@ export async function saveFile(id,f){
   // créer ensuite une pièce jointe dont le binaire n'a pas été enregistré.
   const gespeichert=await sGet("file:"+id,null);
   if(!gespeichert||!gespeichert.data)throw new Error("Datei konnte nicht gespeichert werden");
+  // Index incrémental pour le BACKUP (audit 23.07 : les file:* étaient perdus
+  // à la restauration — pas d'API de listage de clés). Best-effort.
+  try{const idx=await sGet("state:fileindex",[]);
+    if(!idx.includes(id))await sSet("state:fileindex",[...idx,id]);}catch{/* noop */}
 }
 export async function getFile(id){return await sGet("file:"+id,null);}
 export function downloadDataUrl(name,dataUrl){const a=document.createElement("a");a.href=dataUrl;a.download=name||"datei";document.body.appendChild(a);a.click();a.remove();}

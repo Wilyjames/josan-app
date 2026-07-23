@@ -54,6 +54,10 @@ const kv = {
     const neu = baueChatNachricht(msg);
     const messages = [...((store && store.messages) || []), neu].slice(-CHAT_MAX);
     await sSet(CHAT_KONV_KEY(konvId), { ...store, messages });
+    // Index incrémental pour le BACKUP (audit 23.07 : les chat:konv:* étaient
+    // perdus à la restauration — pas d'API de listage). Best-effort.
+    try{const idx=await sGet("state:chatindex",[]);
+      if(!idx.includes(konvId))await sSet("state:chatindex",[...idx,konvId]);}catch{/* noop */}
     invalidate(konvId);
     return { msg: neu };
   },
