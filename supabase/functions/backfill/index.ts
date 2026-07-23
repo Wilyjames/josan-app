@@ -100,6 +100,7 @@ Deno.serve(async (req) => {
     const p1 = phase === 1 || phase === "1" || phase === "alle";
     const p2 = phase === 2 || phase === "2" || phase === "alle";
     const p3 = phase === 3 || phase === "3" || phase === "alle";
+    const p4 = phase === 4 || phase === "4" || phase === "alle";
 
     // ---- Lire le KV ----
     const kv = async (key: string) => {
@@ -108,7 +109,7 @@ Deno.serve(async (req) => {
     };
     const stamm = (await kv("app:stammdaten")) || {};
     const maListe = Array.isArray(stamm.mitarbeiter) ? stamm.mitarbeiter : [];
-    const stats: Record<string, unknown> = { version: 6, phase };
+    const stats: Record<string, unknown> = { version: 7, phase };
 
     // ---- 1) mitarbeiter (source_key = id KV) — toujours exécuté : les deux
     //         phases ont besoin du mapping id KV → uuid. ----
@@ -545,6 +546,136 @@ Deno.serve(async (req) => {
             await admin.from("notifications").update(patch).eq("id", nid);
             if (st && (st.g || st.b)) stats.nfStatus = (stats.nfStatus as number) + 1;
           }
+        }
+      }
+    }
+
+    // =========================================================================
+    //  PHASE 4 — CHAT : fils KV chat:konv:* (index state:chatindex) → tables
+    //  konversationen / konversation_teilnehmer / nachrichten.
+    //  Identités : s_<slugTag>_b<bi>_t<d> → fil du Schicht (via RPC serveur
+    //  schicht_konversation_sichern, idempotent — teilnehmer déjà synchronisés
+    //  par le trigger zuweisungen) ; b_<slugTag>_b<bi> → typ 'gruppe' (fil de
+    //  bloc, dédup par titel) ; d_<basis>_<slugA>__<slugB> → typ 'direkt'
+    //  (dédup par titel technique 'kv:<konvId>'). Messages dédupliqués par
+    //  (created_at, text) ; auteur → profil via mitarbeiter, sinon le nom est
+    //  préservé en préfixe du texte.
+    // =========================================================================
+    if (p4) {
+      Object.assign(stats, { chThreads: 0, chNachrichten: 0, chTeilnehmer: 0,
+        chOhneZuordnung: 0, chDirektOhneProfil: 0 });
+      const chatIndex: string[] = (await kv("state:chatindex")) || [];
+      const planIndexP4: string[] = (await kv("plan:index")) || [];
+      const tagVonSlug = new Map(planIndexP4.map((t) => [slug(t), t]));
+      const { data: profsP4 } = await admin.from("profiles")
+        .select("id,role,drole,droles,mitarbeiter_id,mitarbeiter_uuid,aktiv");
+      const aktiveP4 = (profsP4 || []).filter((p: any) => p.aktiv !== false);
+      const profilVonMaKv = new Map(aktiveP4.filter((p: any) => p.mitarbeiter_id).map((p: any) => [p.mitarbeiter_id, p.id]));
+      const dispoProfile = aktiveP4.filter((p: any) => p.role === "disposition").map((p: any) => p.id);
+      const maVonSlug = new Map(maListe.filter((m: any) => m && m.name).map((m: any) => [slug(m.name), m]));
+      const profilVonName = (name: string) => {
+        const m = maListe.find((x: any) => clean(x.name).toLowerCase() === clean(name).toLowerCase());
+        return m ? profilVonMaKv.get(m.id) || null : null;
+      };
+
+      const schichtUuidP4 = async (tag: string, bi: string, d: string) => {
+        const { data } = await admin.from("schichten").select("id")
+          .eq("source_key", `plan:${tag}:b${bi}:t${d}`).maybeSingle();
+        return data?.id || null;
+      };
+      const teilnehmerSichern = async (konvId: string, profilIds: string[]) => {
+        for (const pid of [...new Set(profilIds)].filter(Boolean)) {
+          const { error } = await admin.from("konversation_teilnehmer")
+            .upsert({ konversation_id: konvId, profil_id: pid }, { onConflict: "konversation_id,profil_id", ignoreDuplicates: true });
+          if (!error) stats.chTeilnehmer = (stats.chTeilnehmer as number) + 1;
+        }
+      };
+      /** Résout/crée la konversation tables d'un konvId KV — null si insoluble. */
+      const konvSichern = async (konvId: string): Promise<string | null> => {
+        // d_<basis>_<slugA>__<slugB> — privé entre deux personnes du Schicht.
+        const dm = konvId.match(/^d_(.+)_([a-z0-9-]+)__([a-z0-9-]+)$/);
+        if (dm) {
+          const a = maVonSlug.get(dm[2]), b = maVonSlug.get(dm[3]);
+          const pa = a && profilVonMaKv.get(a.id), pb = b && profilVonMaKv.get(b.id);
+          if (!pa || !pb) { stats.chDirektOhneProfil = (stats.chDirektOhneProfil as number) + 1; return null; }
+          const marker = "kv:" + konvId;
+          const { data: alt } = await admin.from("konversationen").select("id")
+            .eq("typ", "direkt").eq("titel", marker).maybeSingle();
+          if (alt) return alt.id;
+          const { data: neu, error } = await admin.from("konversationen")
+            .insert({ typ: "direkt", titel: marker }).select("id").single();
+          if (error || !neu) return null;
+          await teilnehmerSichern(neu.id, [pa, pb]);
+          return neu.id;
+        }
+        // s_<slugTag>_b<bi>_t<d> — fil du Schicht (RPC idempotente serveur).
+        const sm = konvId.match(/^s_(.+)_b(\d+)_t(\d+)$/);
+        if (sm) {
+          const tag = tagVonSlug.get(sm[1]);
+          const sUuid = tag ? await schichtUuidP4(tag, sm[2], sm[3]) : null;
+          if (!sUuid) return null;
+          const { data, error } = await admin.rpc("schicht_konversation_sichern", { p_schicht: sUuid });
+          return error ? null : (data as string);
+        }
+        // b_<slugTag>_b<bi> — fil de bloc (Baustelle × semaine) → typ 'gruppe'.
+        const bm = konvId.match(/^b_(.+)_b(\d+)$/);
+        if (bm) {
+          const tag = tagVonSlug.get(bm[1]);
+          if (!tag) return null;
+          const w = unpackWeek(await kv("plan:week:" + tag));
+          const block = w && Array.isArray(w.blocks) ? w.blocks[Number(bm[2])] : null;
+          const titel1 = block ? ((block.titles || []).find(Boolean) || block.addr || `Baustelle ${Number(bm[2]) + 1}`) : `Baustelle ${Number(bm[2]) + 1}`;
+          const titel = `${titel1} · ${tag}`;
+          const { data: alt } = await admin.from("konversationen").select("id")
+            .eq("typ", "gruppe").eq("titel", titel).maybeSingle();
+          let kid = alt?.id || null;
+          if (!kid) {
+            const { data: neu, error } = await admin.from("konversationen")
+              .insert({ typ: "gruppe", titel }).select("id").single();
+            if (error || !neu) return null;
+            kid = neu.id;
+          }
+          // Membres : la Dispo + l'équipe du bloc sur la semaine.
+          const namen = new Set<string>();
+          for (const p of block?.pers || []) for (const pd of p.perDay || []) {
+            const n = clean(pd?.abgerechnet) || clean(pd?.gemeldet);
+            if (n) namen.add(n);
+          }
+          await teilnehmerSichern(kid, [...dispoProfile, ...[...namen].map((n) => profilVonName(n)).filter(Boolean) as string[]]);
+          return kid;
+        }
+        return null;
+      };
+
+      for (const konvId of chatIndex) {
+        const store = await kv("chat:konv:" + konvId);
+        const msgs: any[] = store && Array.isArray(store.messages) ? store.messages : [];
+        if (!msgs.length) continue;
+        const kid = await konvSichern(String(konvId));
+        if (!kid) { stats.chOhneZuordnung = (stats.chOhneZuordnung as number) + 1; continue; }
+        stats.chThreads = (stats.chThreads as number) + 1;
+        const { data: exDb } = await admin.from("nachrichten")
+          .select("created_at,text").eq("konversation_id", kid);
+        // Clé normalisée par epoch — les formats d'horodatage Postgres
+        // (+00:00) et JS (Z) diffèrent en texte pour le même instant.
+        const exKey = (ts: unknown, tx: unknown) => `${new Date(String(ts)).getTime()}|${clean(tx)}`;
+        const vorhanden = new Set((exDb || []).map((r: any) => exKey(r.created_at, r.text)));
+        for (const m of msgs) {
+          if (!m) continue;
+          const autor = (m.vonId && profilVonMaKv.get(m.vonId)) || (m.vonName ? profilVonName(m.vonName) : null);
+          // Fichiers KV : pas de ligne `dateien` → trace lisible dans le texte.
+          let text = clean(m.text);
+          if (m.dateiName) text = [text, `[📎 ${clean(m.dateiName)}]`].filter(Boolean).join(" ");
+          if (!text) continue;
+          // Auteur sans profil (Dispo, MA sans compte) : nom préservé en préfixe.
+          if (!autor && clean(m.vonName) && clean(m.vonName) !== "—") text = `${clean(m.vonName)}: ${text}`;
+          const ts = m.ts || null;
+          if (ts && vorhanden.has(exKey(ts, text))) continue;
+          const zeile: Record<string, unknown> = { konversation_id: kid, autor_id: autor || null, text, gepinnt: !!m.gepinnt };
+          if (ts) zeile.created_at = ts;
+          const { error } = await admin.from("nachrichten").insert(zeile);
+          if (!error) { stats.chNachrichten = (stats.chNachrichten as number) + 1;
+            if (ts) vorhanden.add(exKey(ts, text)); }
         }
       }
     }

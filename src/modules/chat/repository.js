@@ -96,12 +96,64 @@ async function sb() {
   return m.supabase;
 }
 
+// Bascule 24.07 — résolution des konvIds LOGIQUES (KV) vers l'uuid tables :
+//   s_<slugTag>_b<bi>_t<d> → schichten.source_key plan:<tag>:b<bi>:t<d>
+//                            → konversationen (typ schicht, ref_id)
+//   d_…                    → konversationen (typ direkt, titel 'kv:<konvId>' —
+//                            marqueur posé par le backfill Phase 4)
+//   b_<slugTag>_b<bi>      → konversationen (typ gruppe, titel '<Baustelle> · <tag>')
+//   uuid                   → tel quel.
+// null = pas (encore) de fil tables → la façade retombe sur le KV.
+const konvUuidCache = new Map();
+async function konvUuid(konvId) {
+  const s = String(konvId || "");
+  if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(s)) return s;
+  if (konvUuidCache.has(s)) return konvUuidCache.get(s);
+  let uuid = null;
+  try {
+    const supabase = await sb();
+    const sm = s.match(/^s_(.+)_b(\d+)_t(\d+)$/);
+    const bm = s.match(/^b_(.+)_b(\d+)$/);
+    if (sm || bm) {
+      const idx = (await sGet("plan:index", [])) || [];
+      const tag = idx.find((t) => slug(t) === (sm ? sm[1] : bm[1]));
+      if (tag && sm) {
+        const { data: sch } = await supabase.from("schichten").select("id")
+          .eq("source_key", `plan:${tag}:b${sm[2]}:t${sm[3]}`).maybeSingle();
+        if (sch) {
+          const { data: k } = await supabase.from("konversationen").select("id")
+            .eq("typ", "schicht").eq("ref_id", sch.id).maybeSingle();
+          uuid = (k && k.id) || null;
+        }
+      } else if (tag && bm) {
+        const { unpackWeek } = await import("../../lib/woche.js");
+        const w = unpackWeek((await sGet("plan:week:" + tag, null)) || { blocks: [] });
+        const block = (w.blocks || [])[Number(bm[2])];
+        const titel1 = block
+          ? ((block.titles || []).find(Boolean) || block.addr || `Baustelle ${Number(bm[2]) + 1}`)
+          : `Baustelle ${Number(bm[2]) + 1}`;
+        const { data: k } = await supabase.from("konversationen").select("id")
+          .eq("typ", "gruppe").eq("titel", `${titel1} · ${tag}`).maybeSingle();
+        uuid = (k && k.id) || null;
+      }
+    } else if (s.startsWith("d_")) {
+      const { data: k } = await supabase.from("konversationen").select("id")
+        .eq("typ", "direkt").eq("titel", "kv:" + s).maybeSingle();
+      uuid = (k && k.id) || null;
+    }
+  } catch { uuid = null; }
+  konvUuidCache.set(s, uuid);
+  return uuid;
+}
+
 const tables = {
   async nachrichten(konvId) {
+    const kid = await konvUuid(konvId);
+    if (!kid) return kv.nachrichten(konvId); // pas de fil tables → KV
     const supabase = await sb();
     const { data, error } = await supabase.from("nachrichten")
       .select("id,konversation_id,autor_id,text,datei_id,gepinnt,created_at")
-      .eq("konversation_id", konvId)
+      .eq("konversation_id", kid)
       .order("created_at", { ascending: true })
       .limit(CHAT_MAX);
     if (error) throw new Error("nachrichten: " + error.message);
@@ -111,33 +163,39 @@ const tables = {
     }));
   },
   async senden(konvId, msg) {
+    const kid = await konvUuid(konvId);
+    if (!kid) return kv.senden(konvId, msg); // pas de fil tables → KV
     const supabase = await sb();
-    const zeile = { konversation_id: konvId, text: (msg && msg.text) || null };
+    const zeile = { konversation_id: kid, text: (msg && msg.text) || null };
     if (msg && msg.dateiId) zeile.datei_id = msg.dateiId;
     const { error } = await supabase.from("nachrichten").insert(zeile); // autor forcé par trigger
     if (error) throw new Error("nachrichten (senden): " + error.message);
     invalidate(konvId);
     return { ok: true };
   },
-  async alsGelesen(konvId) {
+  async alsGelesen(konvId, michId) {
+    const kid = await konvUuid(konvId);
+    if (!kid) return kv.alsGelesen(konvId, michId);
     const supabase = await sb();
     const { data: auth } = await supabase.auth.getUser();
     const uid = auth && auth.user && auth.user.id;
     if (!uid) return;
     await supabase.from("konversation_teilnehmer")
       .update({ letzte_lesung_am: new Date().toISOString() })
-      .eq("konversation_id", konvId).eq("profil_id", uid);
+      .eq("konversation_id", kid).eq("profil_id", uid);
   },
-  async bilanz(konvId) {
+  async bilanz(konvId, michId) {
+    const kid = await konvUuid(konvId);
+    if (!kid) return kv.bilanz(konvId, michId);
     // Approximation : messages postérieurs à letzte_lesung_am du lecteur.
     const supabase = await sb();
     const { data: auth } = await supabase.auth.getUser();
     const uid = auth && auth.user && auth.user.id;
     const { data: t } = await supabase.from("konversation_teilnehmer")
-      .select("letzte_lesung_am").eq("konversation_id", konvId).eq("profil_id", uid).maybeSingle();
+      .select("letzte_lesung_am").eq("konversation_id", kid).eq("profil_id", uid).maybeSingle();
     const seit = t && t.letzte_lesung_am;
     let q = supabase.from("nachrichten").select("id", { count: "exact", head: true })
-      .eq("konversation_id", konvId).neq("autor_id", uid);
+      .eq("konversation_id", kid).neq("autor_id", uid);
     if (seit) q = q.gt("created_at", seit);
     const { count } = await q;
     return { gesamt: 0, ungelesen: count || 0 };
