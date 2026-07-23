@@ -803,7 +803,21 @@ export default function App({account,onSignOut}={}){
     <input ref={fileRef} type="file" accept=".xlsx" style={{display:"none"}}
       onChange={(e)=>{if(e.target.files[0])loadFile(e.target.files[0]);e.target.value="";}}/>
     <div className="toasts">{toasts.map(t=><div key={t.id} className={"toast "+t.type}>{t.msg}</div>)}</div>
+    <OfflineBanner/>
   </div>);
+}
+
+// P8 OFFLINE : bandeau global quand le réseau est coupé — l'app reste lisible
+// (dernier état connu via le miroir storage), les écritures attendront le retour.
+function OfflineBanner(){
+  const[off,setOff]=useState(typeof navigator!=="undefined"&&!navigator.onLine);
+  useEffect(()=>{
+    const on=()=>setOff(false),aus=()=>setOff(true);
+    window.addEventListener("online",on);window.addEventListener("offline",aus);
+    return()=>{window.removeEventListener("online",on);window.removeEventListener("offline",aus);};
+  },[]);
+  if(!off)return null;
+  return<div className="offline-banner no-print">📴 {tt("Offline — letzter bekannter Stand. Änderungen erst wieder mit Internet speichern.")}</div>;
 }
 
 // ================================================================
@@ -1041,9 +1055,17 @@ function Dispo(props){
   const topics=ROLE_TOPICS[drole]||Object.keys(TOPICS);
   const openA=antraege.filter(a=>a.status==="eingereicht"&&seesAntrag(a)).length;
   const unread=msgs.filter(m=>m.from==="ma"&&!m.rd&&topics.includes(msgTopic(m))).length;
+  // Audit 23.07 : le badge doit décompter (a) le haken LN du plan, (b) une
+  // acceptation par BOX (Leistungszeitraum, clé `${tag}|${bi}|box`), (c) les
+  // jours Storniert (508/509 : un jour storniert n'exige aucun Nachweis).
   const lnOffen=(()=>{if(!week)return 0;let n=0;
-    week.blocks.forEach((b,bi)=>{for(let d=0;d<7;d++){const D=b.days[d];
+    week.blocks.forEach((b,bi)=>{
+      const box=(props.lnState||{})[`${week.tag}|${bi}|box`];
+      for(let d=0;d<7;d++){const D=b.days[d];
       if(!(D.uhrzeit||D.kunde||D.anr))continue;
+      if(clean(D.status)==="Storniert")continue;
+      if(isX(D.ln))continue;
+      if(box&&box.bestaetigt)continue;
       const rec=(props.lnState||{})[lnKey(week.tag,bi,d)];
       if(!rec||rec.st==="abgelehnt")n++;}});return n;})();
   // P2 : badge « Wer hat nicht bestätigt » — MA en attente + retours WhatsApp

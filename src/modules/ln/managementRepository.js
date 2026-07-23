@@ -300,6 +300,14 @@ export const lnManagementRepository = {
   /** Löschen d'un fichier Tankbeleg transmis (le beleg reste, sans fichier). */
   async tankbelegDateiLoeschen({ belegId, dateiId, akteur }) {
     if (dateiId) { try { await sSet("file:" + dateiId, null); } catch { /* déjà libéré */ } }
+    // Audit 23.07 : sans purge de la référence, une LIGNE FANTÔME restait
+    // listée (dateiId mort, rien à ouvrir). Le beleg garde son historique.
+    try {
+      const S = await sGet("state:fuelreq", null);
+      if (S && Array.isArray(S.belege))
+        await sSet("state:fuelreq", { ...S,
+          belege: S.belege.map((b) => b.id === belegId ? { ...b, dateiId: null, dateiGeloescht: true } : b) });
+    } catch { /* best effort */ }
     await logEreignis({ aktion: "datei_geloescht", akteur, ref: belegId, details: { art: "tankbeleg" } });
     return { ok: true };
   },

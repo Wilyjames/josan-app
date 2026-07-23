@@ -3,10 +3,22 @@
 // Hors ligne : dernière page vue. Les appels externes (Supabase, etc.) ne sont pas interceptés.
 // + Web Push (PLAN-V2 §4.5/§5) : handlers `push` (affichage) et `notificationclick`
 //   (deep-link data.url) — payload JSON envoyé par l'Edge Function push-dispatch.
-const CACHE = "josan-cockpit-v1";
+const CACHE = "josan-cockpit-v2";
+// Coquille précachée à l'installation (P8 offline) : l'app démarre hors ligne
+// même si la page n'a jamais été revisitée ; les JS/CSS hachés entrent dans le
+// cache au premier chargement en ligne (handler fetch ci-dessous).
+const KERN = ["/", "/index.html", "/manifest.webmanifest", "/logo.png", "/icon-192.png", "/icon-512.png", "/favicon.svg"];
 
-self.addEventListener("install", () => self.skipWaiting());
-self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
+self.addEventListener("install", (e) => {
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(KERN)).catch(() => {}));
+  self.skipWaiting();
+});
+self.addEventListener("activate", (e) => e.waitUntil((async () => {
+  // purge des anciennes versions de cache (v1 …)
+  const alle = await caches.keys();
+  await Promise.all(alle.filter((k) => k.startsWith("josan-cockpit-") && k !== CACHE).map((k) => caches.delete(k)));
+  await self.clients.claim();
+})()));
 
 // ---------------------------------------------------------------------------
 // Web Push. Payload attendu (voir supabase/functions/push-dispatch et

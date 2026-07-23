@@ -5,12 +5,25 @@ export const MEM={};
 export let DEMO=false;
 export function setDemo(v){DEMO=v;}
 const withFallback=(value,fb)=>value==null?fb:value;
+// P8 OFFLINE : miroir localStorage du DERNIER état lu/écrit (mode team).
+// Hors ligne, l'app relit ce miroir au lieu d'afficher du vide. Les binaires
+// (file:/foto:) et backups sont exclus (quota localStorage ~5 Mo).
+const SPIEGEL_AUS=(k)=>k.startsWith("file:")||k.startsWith("foto:")||k.startsWith("backup:");
+const spiegel=(k,json)=>{if(SPIEGEL_AUS(k))return;try{localStorage.setItem("spiegel:"+k,json);}catch{/* quota plein → tant pis */}};
+const spiegelLesen=(k,fb)=>{if(SPIEGEL_AUS(k))return fb;
+  try{const v=localStorage.getItem("spiegel:"+k);return v!=null?withFallback(JSON.parse(v),fb):fb;}catch{return fb;}};
 export async function sGet(key,fb){
   if(DEMO)return withFallback(MEM[key],fb);
-  if(HAS_WS){try{const r=await window.storage.get(key,true);return r&&r.value!=null?withFallback(JSON.parse(r.value),fb):fb;}catch{return fb;}}
+  if(HAS_WS){
+    try{const r=await window.storage.get(key,true);
+      if(r&&r.value!=null){spiegel(key,r.value);return withFallback(JSON.parse(r.value),fb);}
+      return fb;
+    }catch{ // hors ligne / réseau : dernier état connu
+      if(MEM[key]!=null)return MEM[key];
+      return spiegelLesen(key,fb);}}
   try{const v=localStorage.getItem(key);return v!=null?withFallback(JSON.parse(v),fb):fb;}catch{return MEM[key]??fb;}}
 export async function sSet(key,val){MEM[key]=val;
   if(DEMO)return;
-  if(HAS_WS){try{await window.storage.set(key,JSON.stringify(val),true);}catch(e){console.error("storage",e);}return;}
+  if(HAS_WS){try{await window.storage.set(key,JSON.stringify(val),true);spiegel(key,JSON.stringify(val));}catch(e){console.error("storage",e);}return;}
   try{localStorage.setItem(key,JSON.stringify(val));}catch{}}
 export const MODE=HAS_WS?"team":"lokal";
