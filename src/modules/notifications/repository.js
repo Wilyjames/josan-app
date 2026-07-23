@@ -17,7 +17,7 @@
 //  Sélection : DEMO → 'demo' ; sinon flag localStorage 'v2:read_from'
 //  ('tables' → tables, tout le reste → kv, comme le repository planung).
 // ============================================================
-import { sGet, sSet, DEMO } from "../../lib/storage.js";
+import { sGet, sSet, DEMO, dualSchreiben } from "../../lib/storage.js";
 import { DISPO_ALLOW } from "../../lib/roles.js";
 import { queryClient } from "../../data/queryClient.js";
 import { hinweiseZuNotifications, wendeStatusAn, wirdGeliefert } from "./logic.js";
@@ -327,7 +327,7 @@ const tables = {
     const uid = auth && auth.user && auth.user.id;
     if (!uid) return [];
     const { data, error } = await supabase.from("notifications")
-      .select("id,typ,prioritaet,titel,text,ref_tabelle,ref_id,gelesen_am,bestaetigt_am,created_at")
+      .select("id,typ,prioritaet,titel,text,ziel,quelle_id,ref_tabelle,ref_id,gelesen_am,bestaetigt_am,created_at")
       .eq("empfaenger_id", uid)
       .order("created_at", { ascending: false })
       .limit(100);
@@ -416,7 +416,23 @@ export const notificationsRepository = {
   async hatPushSubscription(endpoint) { return backends[notificationsBackend()].hatPushSubscription(endpoint); },
   async sende(n) {
     const r = await backends[notificationsBackend()].sende(n);
+    // Bascule 24.07 — Doppelschreiben : en mode équipe, chaque émission part
+    // AUSSI dans la table `notifications` via l'Edge Function `notify`
+    // (service_role : routage an:→profils + remplacement par quelle_id).
+    // Fire-and-forget : la cloche KV reste la vérité, jamais bloquant.
+    if (notificationsBackend() === "kv" && dualSchreiben()) spiegleNotifTabelle(n);
     queryClient.invalidateQueries({ queryKey: ["notifications"] });
     return r;
   },
 };
+
+function spiegleNotifTabelle(n) {
+  (async () => {
+    const supabase = await sb();
+    await supabase.functions.invoke("notify", { body: {
+      an: n && n.an, typ: n && n.typ, prioritaet: n && n.prioritaet,
+      titel: n && n.titel, text: n && n.text,
+      ziel: (n && n.ziel) || null, id: (n && n.id) || null,
+    } });
+  })().catch((e) => console.warn("[notifications] Spiegel tables", e));
+}
