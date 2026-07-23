@@ -29,7 +29,13 @@ import {
   zuordnungenAktualisiert, fahrzeugeSortiert, listeFuerAnfrage,
   ereignisFehler, kfzKostenFehler,
   zuordnungMitPeriode, zuordnungPeriodeFehler, periodeBearbeiten, periodeLoeschen,
+  protokollFehler, fuehrerscheinStatus, fahrzeugNutzungssperre, PANNE_STATUS,
 } from "./logic.js";
+import { notificationsRepository } from "../notifications/repository.js";
+
+// Émission cloche best-effort (même pattern que le module material).
+const fpMelden = (n) => notificationsRepository.sende(n)
+  .catch((e) => console.warn("[fuhrpark] notification", e));
 
 export const FUHRPARK_KEY = "state:fuhrpark";
 
@@ -47,7 +53,8 @@ const uid = () =>
     ? crypto.randomUUID()
     : "fp-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
 
-const LEER = { fahrzeuge: [], zuordnungen: [], einstellungen: {}, ereignisse: [], kfzKosten: [], versicherungen: [] };
+const LEER = { fahrzeuge: [], zuordnungen: [], einstellungen: {}, ereignisse: [], kfzKosten: [], versicherungen: [],
+  fuehrerscheine: {}, protokolle: [] }; // Wortlaut 23.07 : Führerschein-DB + Übergabe/Rückgabe-Protokolle
 /** Compat : les seeds P3 antérieurs stockaient un tableau nu de véhicules. */
 const norm = (s) => Array.isArray(s) ? { ...LEER, fahrzeuge: s } : { ...LEER, ...(s || {}) };
 
@@ -67,6 +74,8 @@ const kv = {
       ereignisse: S.ereignisse,
       kfzKosten: S.kfzKosten,
       versicherungen: S.versicherungen || [],
+      fuehrerscheine: S.fuehrerscheine || {},
+      protokolle: S.protokolle || [],
     };
   },
 
@@ -293,6 +302,107 @@ const kv = {
     await sSet(FUHRPARK_KEY,{...S,versicherungen:(S.versicherungen||[]).filter((x)=>x.id!==id)});
     return {id};
   },
+
+  // ---------- Wortlaut 23.07 : Führerschein-DB ----------
+  async fuehrerscheinSetzen(maId, daten) {
+    if (!maId) throw new Error("Mitarbeiter wählen");
+    const S = norm(await sGet(FUHRPARK_KEY, null));
+    const alt = (S.fuehrerscheine || {})[maId] || {};
+    const neu = { ...alt, nummer: clean(daten?.nummer) || null, klasse: clean(daten?.klasse) || "B",
+      gueltigBis: daten?.gueltigBis || null, geprueftAm: new Date().toISOString().slice(0, 10),
+      geprueftVon: clean(daten?.geprueftVon) || null };
+    await sSet(FUHRPARK_KEY, { ...S, fuehrerscheine: { ...(S.fuehrerscheine || {}), [maId]: neu } });
+    return neu;
+  },
+
+  // ---------- Wortlaut 23.07 : Übergabe/Rückgabe-Protokoll (signé) ----------
+  //  Remise/restitution EN ENTREPRISE, protocole dans l'app, signature sur
+  //  téléphone, clause Schäden/Strafen. selbstAbholung = flux QR sans Manager
+  //  → le Fuhrpark-Manager est notifié pour contrôle a posteriori.
+  async protokollAnlegen(p) {
+    const S = norm(await sGet(FUHRPARK_KEY, null));
+    const fehler = protokollFehler(p);
+    if (fehler) throw new Error(fehler);
+    const fz = S.fahrzeuge.find((f) => f.id === p.fahrzeugId);
+    if (!fz) throw new Error("Fahrzeug nicht gefunden");
+    if (p.art === "uebernahme") {
+      const sperre = fahrzeugNutzungssperre(fz);
+      if (sperre) throw new Error(sperre);
+      const fs = fuehrerscheinStatus((S.fuehrerscheine || {})[p.maId]);
+      if (!fs.fahrbereit) throw new Error("Übernahme gesperrt: " + fs.label + " — Führerschein zuerst im Fuhrpark erfassen/prüfen.");
+    }
+    const neu = { id: uid(), fahrzeugId: p.fahrzeugId, kennzeichen: fz.kennzeichen,
+      maId: p.maId || null, maName: clean(p.maName), art: p.art,
+      km: +p.km, tank: clean(p.tank) || null, zustand: clean(p.zustand),
+      maengel: clean(p.maengel) || null, bedingungen: clean(p.bedingungen) || null,
+      bedingungenOk: !!p.bedingungenOk, schaedenUebernahme: !!p.schaedenUebernahme,
+      ort: "Betrieb", selbstAbholung: !!p.selbstAbholung,
+      unterschriftId: p.unterschriftId, wer: clean(p.wer) || clean(p.maName),
+      ts: new Date().toISOString() };
+    await sSet(FUHRPARK_KEY, { ...S,
+      protokolle: [...(S.protokolle || []), neu],
+      // miroir de l'attribution courante (comme kv.zuordnen)
+      fahrzeuge: S.fahrzeuge.map((f) => f.id === fz.id
+        ? { ...f, mitarbeiterId: p.art === "uebernahme" ? (p.maId || f.mitarbeiterId) : null }
+        : f),
+      zuordnungen: zuordnungenAktualisiert(S.zuordnungen,
+        { fahrzeugId: fz.id, mitarbeiterId: p.art === "uebernahme" ? (p.maId || null) : null },
+        new Date().toISOString()) });
+    // Notification : self-service QR → contrôle par le Manager ; sinon copie au MA.
+    const titel = p.art === "uebernahme" ? "Fahrzeug übernommen" : "Fahrzeug zurückgegeben";
+    const text = `${fz.kennzeichen} · ${neu.maName} · ${neu.km} km${neu.tank ? " · Tank " + neu.tank : ""}${neu.selbstAbholung ? " · per QR (ohne Manager)" : ""}`;
+    fpMelden({ an: "dispo:fuhrpark", typ: "fz_protokoll", prioritaet: neu.selbstAbholung ? "hoch" : "normal",
+      titel: titel + (neu.selbstAbholung ? " — Protokoll prüfen" : ""), text,
+      id: `fz-protokoll:${neu.id}`, ziel: { view: "fzzuord" } });
+    if (neu.maId) fpMelden({ an: "ma:" + neu.maId, typ: "fz_protokoll", prioritaet: "normal",
+      titel, text: `${fz.kennzeichen} — ${"Protokoll gespeichert, unterschrieben am Telefon."}`,
+      id: `fz-protokoll-ma:${neu.id}`, ziel: { tab: "profil" } });
+    return neu;
+  },
+
+  // ---------- Wortlaut 23.07 : Panne — MA documente → Manager schätzt →
+  //  Rechnung an die Leitung (notifications à chaque étape) ----------
+  async panneMelden({ fahrzeugId, maId, maName, beschreibung, fotoId }) {
+    const S = norm(await sGet(FUHRPARK_KEY, null));
+    const fz = S.fahrzeuge.find((f) => f.id === fahrzeugId);
+    if (!fz) throw new Error("Fahrzeug wählen");
+    if (!clean(beschreibung)) throw new Error("Beschreibung der Panne ist Pflicht");
+    const neu = { id: uid(), fahrzeugId, typ: "panne", datum: new Date().toISOString().slice(0, 10),
+      beschreibung: clean(beschreibung), kosten: null, fotoId: fotoId || null,
+      panneStatus: "gemeldet", meldungVon: clean(maName) || null, meldungMaId: maId || null,
+      createdAt: new Date().toISOString() };
+    await sSet(FUHRPARK_KEY, { ...S, ereignisse: [...S.ereignisse, neu] });
+    fpMelden({ an: "dispo:fuhrpark", typ: "fz_panne", prioritaet: "hoch",
+      titel: "Panne gemeldet", text: `${fz.kennzeichen} · ${clean(maName) || "—"} — ${clean(beschreibung).slice(0, 90)}`,
+      id: `fz-panne:${neu.id}`, ziel: { view: "fzereignis" } });
+    return neu;
+  },
+
+  /** Étapes du cycle : geschaetzt (kosten) → an_leitung (rechnungDateiId) → erledigt. */
+  async panneStatusSetzen(id, patch) {
+    const S = norm(await sGet(FUHRPARK_KEY, null));
+    const alt = S.ereignisse.find((e) => e.id === id);
+    if (!alt) throw new Error("Ereignis nicht gefunden");
+    const status = patch?.panneStatus;
+    if (status && !PANNE_STATUS.includes(status)) throw new Error("Unbekannter Status");
+    if (status === "geschaetzt" && !(+patch.kosten >= 0)) throw new Error("Kostenschätzung ist Pflicht");
+    if (status === "an_leitung" && !(+(patch.kosten ?? alt.kosten) >= 0)) throw new Error("Zuerst die Kosten schätzen");
+    const neu = { ...alt, ...("kosten" in (patch || {}) ? { kosten: +patch.kosten } : {}),
+      ...(patch?.rechnungDateiId ? { rechnungDateiId: patch.rechnungDateiId, rechnungDateiName: patch.rechnungDateiName || null } : {}),
+      ...(status ? { panneStatus: status } : {}) };
+    await sSet(FUHRPARK_KEY, { ...S, ereignisse: S.ereignisse.map((e) => (e.id === id ? neu : e)) });
+    const fz = S.fahrzeuge.find((f) => f.id === alt.fahrzeugId);
+    const kz = fz ? fz.kennzeichen : alt.fahrzeugId;
+    if (status === "geschaetzt" && alt.meldungMaId)
+      fpMelden({ an: "ma:" + alt.meldungMaId, typ: "fz_panne", prioritaet: "normal",
+        titel: "Reparatur veranlasst", text: `${kz} — ${"deine Panne-Meldung ist beim Fuhrpark, Kosten geschätzt"}: ${(+neu.kosten).toFixed(2)} €`,
+        id: `fz-panne-ma:${id}`, ziel: { tab: "profil" } });
+    if (status === "an_leitung")
+      fpMelden({ an: "dispo:chefin", typ: "fz_panne", prioritaet: "hoch",
+        titel: "Reparatur-Rechnung zur Freigabe", text: `${kz} — ${(+(neu.kosten || 0)).toFixed(2)} € · ${clean(alt.beschreibung).slice(0, 80)}`,
+        id: `fz-panne-leitung:${id}`, ziel: { view: "fzereignis" } });
+    return neu;
+  },
 };
 
 // ============================================================
@@ -377,6 +487,12 @@ export const fuhrparkRepository = {
   async kfzKostenLoeschen(id) { return kv.kfzKostenLoeschen(id); },
   async versicherungSpeichern(args) { return kv.versicherungSpeichern(args); },
   async versicherungLoeschen(id) { return kv.versicherungLoeschen(id); },
+  // Wortlaut 23.07 — Führerschein-DB / Protokolle signés / Pannen-Zyklus
+  // (KV modèle de lecture ; miroir tables avec la bascule, comme le reste).
+  async fuehrerscheinSetzen(maId, daten) { return kv.fuehrerscheinSetzen(maId, daten); },
+  async protokollAnlegen(args) { return kv.protokollAnlegen(args); },
+  async panneMelden(args) { return kv.panneMelden(args); },
+  async panneStatusSetzen(id, patch) { return kv.panneStatusSetzen(id, patch); },
 };
 
 // ============================================================

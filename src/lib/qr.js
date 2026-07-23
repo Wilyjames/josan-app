@@ -35,3 +35,12 @@ export function qrSvg(text, { margin = 2, size = 160, dark = "#101828", light = 
     + `<rect width="${total}" height="${total}" fill="${light}"/>`
     + `<path d="${path}" fill="${dark}"/></svg>`;
 }
+
+/** Deep-link QR d'un FAHRZEUG (Wortlaut 23.07 — self-service Übernahme/
+ *  Rückgabe sur le modèle du Material-QR) : scan → ?fz=<id>. */
+export function fzDeepLink(fahrzeugId, base) {
+  const origin = base
+    || (typeof window !== "undefined" && window.location && window.location.origin)
+    || "https://josan-cockpit.de";
+  return `${origin.replace(/\/$/, "")}/?fz=${encodeURIComponent(fahrzeugId)}`;
+}

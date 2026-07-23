@@ -2878,6 +2878,16 @@ img,svg,canvas,video{max-width:100%;height:auto}
   .mat-sheet-kompakt{display:block;margin:2px 0 6px}
   .ma-mat-sheet,.mat-aktion-sheet{align-self:flex-start;margin-top:6px;width:100%;max-width:none}
 }
+/* -- Fuhrpark 23.07 : signature sur téléphone + clauses du protocole -- */
+.signatur-wrap{border:1.5px dashed #C9A85E;border-radius:14px;background:#FFFDF8;padding:6px}
+.signatur-pad{display:block;width:100%;border-radius:10px;background:#fff;cursor:crosshair}
+.signatur-fuss{display:flex;align-items:center;justify-content:space-between;padding:4px 6px 2px}
+[data-theme=dark] .signatur-wrap{background:#171D26;border-color:#8E7135}
+[data-theme=dark] .signatur-pad{background:#E9EDF2}
+.fz-prot-check{display:flex;flex-direction:row!important;gap:9px;align-items:flex-start;padding:9px 11px;border:1px solid rgba(194,154,75,.35);border-radius:12px;background:#FBF7EC;cursor:pointer}
+.fz-prot-check input{width:19px;height:19px;margin-top:1px;flex:0 0 auto}
+[data-theme=dark] .fz-prot-check{background:#2A2416;border-color:#8E7135;color:#E4D9BE}
+
 /* -- Tabbar MA : contraste AA des onglets inactifs en dark (10px bold
       sur #10151D — l'ancien #72767E rendait ~3.8:1). -- */
 [data-theme=dark] .tabbar button{color:#8E99A8}

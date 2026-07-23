@@ -1,0 +1,106 @@
+// ============================================================
+//  FahrzeugProtokollSheet — Übernahme/Rückgabe d'un véhicule DANS l'app
+//  (Wortlaut 23.07) : état du véhicule zustimmé, conditions écrites,
+//  clause Schäden/Strafen, SIGNATURE sur le téléphone, remise en
+//  ENTREPRISE. Utilisé par le Fuhrpark-Manager ET en self-service par
+//  QR quand le Manager n'est pas là (selbst=true → il est notifié).
+//  Modèle d'UX : MaterialAktionSheet (mobile-first, fermeture après Buchung).
+// ============================================================
+import { useState } from "react";
+import { tt } from "../../../i18n.js";
+import { clean } from "../../../lib/format.js";
+import { saveFile } from "../../../lib/files.js";
+import { fzDeepLink } from "../../../lib/qr.js";
+import { QrCode } from "../../../components/QrCode.jsx";
+import SignaturPad from "../../../components/SignaturPad.jsx";
+import { TANKSTAND, fuehrerscheinStatus, letztesProtokoll } from "../logic.js";
+
+export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [], wer, selbst = false, maVorgabe = null, toast, onClose }) {
+  const letzte = letztesProtokoll(fp.protokolle, fahrzeug.id);
+  const startArt = letzte && letzte.art === "uebernahme" ? "rueckgabe" : "uebernahme";
+  const [art, setArt] = useState(startArt);
+  const [maName, setMaName] = useState(maVorgabe?.name || "");
+  const [km, setKm] = useState("");
+  const [tank, setTank] = useState("voll");
+  const [zustand, setZustand] = useState("");
+  const [maengel, setMaengel] = useState("");
+  const [bedingungen, setBedingungen] = useState(fahrzeug.notiz || "");
+  const [bedingungenOk, setBedingungenOk] = useState(false);
+  const [schaeden, setSchaeden] = useState(false);
+  const [unterschrift, setUnterschrift] = useState(null);
+  const [busy, setBusy] = useState(false);
+
+  const ma = maVorgabe || (mitarbeiter || []).find((m) => clean(m.name).toLowerCase() === clean(maName).toLowerCase()) || null;
+  const fs = fuehrerscheinStatus((fp.fuehrerscheine || {})[ma?.id]);
+
+  const speichern = async () => {
+    setBusy(true);
+    try {
+      if (!unterschrift) throw new Error("Unterschrift auf dem Telefon ist Pflicht");
+      const unterschriftId = (typeof crypto !== "undefined" && crypto.randomUUID) ? crypto.randomUUID() : "sig-" + Date.now();
+      await saveFile(unterschriftId, { name: `Unterschrift-${fahrzeug.kennzeichen}-${art}.png`, type: "image/png", data: unterschrift });
+      await fp.protokollAnlegen({ fahrzeugId: fahrzeug.id, maId: ma?.id || null, maName: ma?.name || maName,
+        art, km, tank, zustand, maengel, bedingungen, bedingungenOk, schaedenUebernahme: schaeden,
+        selbstAbholung: selbst, unterschriftId, wer });
+      toast && toast("✓ " + (art === "uebernahme" ? tt("Fahrzeug übernommen — Protokoll unterschrieben") : tt("Fahrzeug zurückgegeben — Protokoll unterschrieben")));
+      onClose && onClose();
+    } catch (e) { toast && toast(tt(e.message), "err"); }
+    setBusy(false);
+  };
+
+  return (
+    <div className="modal-bg" onClick={onClose}>
+      <div className="modal ma-mat-sheet" onClick={(e) => e.stopPropagation()}>
+        <div className="modal-h"><b>🚗 {fahrzeug.kennzeichen}{fahrzeug.name ? ` · ${fahrzeug.name}` : ""}</b>
+          <button className="m-x" aria-label="Schließen" onClick={onClose}>{tt("×")}</button></div>
+        <div className="modal-b">
+          <div className="mat-sheet-kopf" style={{ display: "flex", gap: 14, alignItems: "center" }}>
+            <QrCode value={fzDeepLink(fahrzeug.id)} size={96} label={fahrzeug.kennzeichen} badge="🚗" />
+            <div className="fns">{tt("Übergabe und Rückgabe finden im BETRIEB statt. Das Protokoll wird in der App ausgefüllt und auf dem Telefon unterschrieben.")}</div>
+          </div>
+          <div className="seg2" style={{ margin: "8px 0" }}>
+            <button className={art === "uebernahme" ? "on" : ""} onClick={() => setArt("uebernahme")}>➡ {tt("Übernahme")}</button>
+            <button className={art === "rueckgabe" ? "on" : ""} onClick={() => setArt("rueckgabe")}>↩ {tt("Rückgabe")}</button>
+          </div>
+          <div className="fp-form">
+            {!maVorgabe && <label className="lbl">{tt("Mitarbeiter")} *
+              <input className="inp" list="fz-prot-ma" value={maName} onChange={(e) => setMaName(e.target.value)} />
+              <datalist id="fz-prot-ma">{(mitarbeiter || []).map((m) => <option key={m.id} value={m.name} />)}</datalist></label>}
+            {art === "uebernahme" && (ma || maName) &&
+              <div className={"okrow" + (fs.fahrbereit ? "" : " warte")} style={{ gridColumn: "1 / -1" }}>
+                🪪 <span>{tt("Führerschein")}: <b>{tt(fs.label)}</b>{!fs.fahrbereit && " — " + tt("Übernahme nicht möglich")}</span></div>}
+            <label className="lbl">{tt("Kilometerstand")} *
+              <input className="inp" type="number" min="0" inputMode="numeric" value={km} onChange={(e) => setKm(e.target.value)} /></label>
+            <label className="lbl">{tt("Tankstand")}
+              <select className="inp" value={tank} onChange={(e) => setTank(e.target.value)}>
+                {TANKSTAND.map((tk) => <option key={tk} value={tk}>{tk}</option>)}</select></label>
+            <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Zustand des Fahrzeugs (wird zugestimmt)")} *
+              <input className="inp" value={zustand} onChange={(e) => setZustand(e.target.value)} placeholder={tt("z. B. sauber, keine neuen Kratzer, Warnweste vorhanden")} /></label>
+            <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Mängel / vorhandene Schäden")}
+              <input className="inp" value={maengel} onChange={(e) => setMaengel(e.target.value)} placeholder={tt("vorhandene Kratzer, Dellen … (dokumentieren!)")} /></label>
+            {art === "uebernahme" && <>
+              <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Schriftliche Bedingungen")}
+                <textarea className="inp" rows={2} value={bedingungen} onChange={(e) => setBedingungen(e.target.value)}
+                  placeholder={tt("Bedingungen der Nutzung (werden vom Mitarbeiter bestätigt)")} /></label>
+              <label className="lbl fz-prot-check" style={{ gridColumn: "1 / -1" }}>
+                <input type="checkbox" checked={bedingungenOk} onChange={(e) => setBedingungenOk(e.target.checked)} />
+                <span>{tt("Ich habe die schriftlichen Bedingungen gelesen und stimme zu.")}</span></label>
+              <label className="lbl fz-prot-check" style={{ gridColumn: "1 / -1" }}>
+                <input type="checkbox" checked={schaeden} onChange={(e) => setSchaeden(e.target.checked)} />
+                <span><b>{tt("Ich bestätige: Schäden und Strafen während meiner Nutzung übernehme ICH.")}</b></span></label>
+            </>}
+            <div style={{ gridColumn: "1 / -1" }}>
+              <span className="lbl" style={{ display: "block" }}>{tt("Unterschrift")} *</span>
+              <SignaturPad onChange={setUnterschrift} />
+            </div>
+            <div className="kf-lt-akt" style={{ gridColumn: "1 / -1" }}>
+              <button className="btn-prim" disabled={busy || (art === "uebernahme" && (ma || maName) && !fs.fahrbereit)} onClick={speichern}>
+                ✓ {art === "uebernahme" ? tt("Übernahme verbindlich unterschreiben") : tt("Rückgabe verbindlich unterschreiben")}</button>
+              <button className="btn-ghost sm" disabled={busy} onClick={onClose}>{tt("Abbrechen")}</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

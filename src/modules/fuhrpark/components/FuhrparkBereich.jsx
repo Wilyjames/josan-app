@@ -23,9 +23,14 @@ import {
   EREIGNIS_TYPEN, ereignisTypLabel, ereignisTypInfo, ereignisseAngereichert, ereignisseKosten,
   KFZ_KOSTEN_ART, kfzKostenArtLabel, kfzKostenSumme, kfzKostenNachArt, kfzKostenAngereichert,
   fahrtenJeFahrzeug, periodenLabel, periodenKey, zuordnungPeriodeFehler,
+  panneStatusInfo, fuehrerscheinStatus, FS_KLASSEN,
 } from "../logic.js";
 import { useFuhrpark } from "../hooks.js";
 import { useLeitstand } from "../../kraftstoff/hooks.js";
+import { fzDeepLink } from "../../../lib/qr.js";
+import { druckeQrEtiketten } from "../../../components/QrCode.jsx";
+import DateiVorschau from "../../../components/DateiVorschau.jsx";
+import FahrzeugProtokollSheet from "./FahrzeugProtokollSheet.jsx";
 
 const lKm = (v) => `${String(v).replace(".", ",")} l/100 km`;
 const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
@@ -337,8 +342,86 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, zuordnen, zuordnenPeriode
   );
 }
 
-function ZuordnungTab({ fp, mitarbeiter, toast }) {
+// ---- Wortlaut 23.07 (1) : FÜHRERSCHEIN-DATENBANK — contrôle du permis de
+//      chaque Mitarbeiter avant toute remise de véhicule. ----
+function FuehrerscheinPanel({ fp, mitarbeiter, toast }) {
+  const [q, setQ] = useState("");
+  const [edit, setEdit] = useState(null); // {maId,nummer,klasse,gueltigBis}
+  const liste = (mitarbeiter || []).filter((m) => !q || clean(m.name).toLowerCase().includes(clean(q).toLowerCase()));
+  const speichern = async () => {
+    try { await fp.fuehrerscheinSetzen(edit); toast && toast("✓ " + tt("Führerschein gespeichert")); setEdit(null); }
+    catch (e) { toast && toast(tt(e.message), "err"); }
+  };
   return (
+    <section className="sec">
+      <div className="sec-h"><span className="sec-n">🪪</span>
+        <span className="sec-t">{tt("FÜHRERSCHEIN-DATENBANK")} ({Object.keys(fp.fuehrerscheine || {}).length}/{(mitarbeiter || []).length})</span></div>
+      <div className="sec-b">
+        <div className="hint">{tt("Der Führerschein JEDES Mitarbeiters wird hier geprüft und erfasst — ohne gültigen Führerschein keine Fahrzeug-Übernahme (auch nicht per QR).")}</div>
+        <input className="inp search" style={{ margin: "8px 0" }} placeholder={tt("Mitarbeiter suchen …")} value={q} onChange={(e) => setQ(e.target.value)} />
+        {edit && <div className="kf-item blau" style={{ marginBottom: 8 }}>
+          <div className="fp-form">
+            <label className="lbl">{tt("Führerschein-Nr.")} *<input className="inp" value={edit.nummer || ""} onChange={(e) => setEdit({ ...edit, nummer: e.target.value })} /></label>
+            <label className="lbl">{tt("Klasse")}<select className="inp" value={edit.klasse || "B"} onChange={(e) => setEdit({ ...edit, klasse: e.target.value })}>
+              {FS_KLASSEN.map((k) => <option key={k} value={k}>{k}</option>)}</select></label>
+            <label className="lbl">{tt("Gültig bis")}<input className="inp" type="date" value={edit.gueltigBis || ""} onChange={(e) => setEdit({ ...edit, gueltigBis: e.target.value })} /></label>
+          </div>
+          <div className="kf-lt-akt" style={{ marginTop: 8 }}>
+            <button className="btn-prim fp-einst-btn" onClick={speichern}>{tt("Speichern")}</button>
+            <button className="btn-ghost sm" onClick={() => setEdit(null)}>{tt("Abbrechen")}</button></div>
+        </div>}
+        <div className="table-scroll" style={{ maxHeight: 320, overflowY: "auto" }}><table className="tbl">
+          <thead><tr><th>{tt("Mitarbeiter")}</th><th>{tt("Nr.")}</th><th>{tt("Klasse")}</th><th>{tt("Gültig bis")}</th><th>{tt("Status")}</th><th className="no-print" /></tr></thead>
+          <tbody>{liste.map((m) => {
+            const f = (fp.fuehrerscheine || {})[m.id];
+            const st = fuehrerscheinStatus(f);
+            return (<tr key={m.id}>
+              <td className="b">{m.name}</td>
+              <td className="mono fns">{f?.nummer || "—"}</td>
+              <td className="fns">{f?.klasse || "—"}</td>
+              <td className="fns">{f?.gueltigBis || "—"}</td>
+              <td><span className={"kf-chip " + st.farbe}>{tt(st.label)}</span></td>
+              <td className="no-print"><button className="linkbtn" onClick={() => setEdit({ maId: m.id, nummer: f?.nummer || "", klasse: f?.klasse || "B", gueltigBis: f?.gueltigBis || "" })}>✎</button></td>
+            </tr>);
+          })}</tbody></table></div>
+      </div>
+    </section>
+  );
+}
+
+// ---- Wortlaut 23.07 (2)+(5) : Protokolle Übernahme/Rückgabe signés ----
+function ProtokollListe({ fp, toast }) {
+  const [vorschau, setVorschau] = useState(null);
+  const oeffnen = async (p) => {
+    const f = await getFile(p.unterschriftId);
+    if (f && f.data) setVorschau({ ...f, name: `Unterschrift · ${p.kennzeichen} · ${p.maName}` });
+    else toast && toast(tt("Unterschrift nicht gefunden"), "err");
+  };
+  const liste = [...(fp.protokolle || [])].sort((a, b) => String(b.ts).localeCompare(String(a.ts))).slice(0, 60);
+  if (!liste.length) return null;
+  return (
+    <section className="sec">
+      <div className="sec-h"><span className="sec-n">📝</span><span className="sec-t">{tt("ÜBERGABE / RÜCKGABE — PROTOKOLLE")} ({fp.protokolle.length})</span></div>
+      <div className="sec-b"><div className="table-scroll" style={{ maxHeight: 340, overflowY: "auto" }}><table className="tbl">
+        <thead><tr><th>{tt("Datum")}</th><th>{tt("Fahrzeug")}</th><th>{tt("Art")}</th><th>{tt("Mitarbeiter")}</th><th className="r">km</th><th>{tt("Tank")}</th><th>{tt("Ort")}</th><th /><th className="no-print" /></tr></thead>
+        <tbody>{liste.map((p) => (<tr key={p.id}>
+          <td className="fns" style={{ whiteSpace: "nowrap" }}>{dateLabel(new Date(p.ts))}</td>
+          <td className="b">{p.kennzeichen}</td>
+          <td>{p.art === "uebernahme" ? "➡ " + tt("Übernahme") : "↩ " + tt("Rückgabe")}{p.selbstAbholung && <span className="kf-chip orange" style={{ marginLeft: 5 }}>{tt("QR")}</span>}</td>
+          <td>{p.maName}</td><td className="r mono">{p.km}</td><td className="fns">{p.tank || "—"}</td><td className="fns">{tt("Betrieb")}</td>
+          <td className="fns">{p.schaedenUebernahme ? "✔ " + tt("Schäden/Strafen übernommen") : ""}</td>
+          <td className="no-print"><button className="linkbtn" onClick={() => oeffnen(p)}>✍ {tt("Unterschrift")}</button></td>
+        </tr>))}</tbody></table></div>
+        {vorschau && <DateiVorschau file={vorschau} onClose={() => setVorschau(null)} />}
+      </div>
+    </section>
+  );
+}
+
+function ZuordnungTab({ fp, mitarbeiter, toast }) {
+  const [protFz, setProtFz] = useState(null);
+  return (<>
+    <FuehrerscheinPanel fp={fp} mitarbeiter={mitarbeiter} toast={toast} />
     <section className="sec">
       <div className="sec-h"><span className="sec-n">🔗</span>
         <span className="sec-t">{tt("ZUORDNUNG — AUTO ↔ MITARBEITER")} ({fp.fahrzeuge.length})</span></div>
@@ -346,15 +429,24 @@ function ZuordnungTab({ fp, mitarbeiter, toast }) {
         <div className="hint">{tt("Wer fährt welches Fahrzeug — und in WELCHEM Zeitraum? Fahrer wechseln schnell: jede Zuordnung trägt einen Gültigkeitszeitraum (von→bis), die Historie sagt, wer wann fuhr. „Fahrten je Fahrzeug“ und der Verbrauch nutzen die zum Fahrtdatum gültige Zuordnung. Die offene Periode liefert das Standard-Fahrzeug im Wochenplan (Spalte „mit Auto“) und für die Kraftstoff-Anfrage.")}</div>
         <div className="kf-liste" style={{ marginTop: 10 }}>
           {fp.fahrzeuge.map((f) => (
-            <ZuordnungKarte key={f.id} f={f} zuordnungen={fp.zuordnungen}
-              mitarbeiter={mitarbeiter} zuordnen={fp.zuordnen}
-              zuordnenPeriode={fp.zuordnenPeriode} periodeBearbeiten={fp.periodeBearbeiten}
-              periodeLoeschen={fp.periodeLoeschen} toast={toast} />
+            <div key={f.id}>
+              <ZuordnungKarte f={f} zuordnungen={fp.zuordnungen}
+                mitarbeiter={mitarbeiter} zuordnen={fp.zuordnen}
+                zuordnenPeriode={fp.zuordnenPeriode} periodeBearbeiten={fp.periodeBearbeiten}
+                periodeLoeschen={fp.periodeLoeschen} toast={toast} />
+              <div className="kf-lt-akt no-print" style={{ margin: "4px 0 10px" }}>
+                <button className="btn-ghost sm" onClick={() => setProtFz(f)}>📝 {tt("Übergabe / Rückgabe-Protokoll (unterschreiben)")}</button>
+                <button className="btn-ghost sm" onClick={() => druckeQrEtiketten([{ value: fzDeepLink(f.id), name: f.kennzeichen, code: f.name || "Fahrzeug", sub: tt("Scannen: Übernahme / Rückgabe in der App"), badge: "🚗" }], { titel: `Fahrzeug-QR · ${f.kennzeichen}` })}>🖨 {tt("Fahrzeug-QR drucken")}</button>
+              </div>
+            </div>
           ))}
         </div>
       </div>
     </section>
-  );
+    <ProtokollListe fp={fp} toast={toast} />
+    {protFz && <FahrzeugProtokollSheet fahrzeug={protFz} fp={fp} mitarbeiter={mitarbeiter}
+      wer="Fuhrpark-Manager" toast={toast} onClose={() => setProtFz(null)} />}
+  </>);
 }
 
 // ============================================================
@@ -493,6 +585,30 @@ function EreignisseTab({ fp, toast }) {
     const f = await getFile(e.dateiId);
     if (f && f.data) downloadDataUrl(e.fname || f.name || "anhang", f.data);
   };
+  // ---- Wortlaut 23.07 : cycle Panne (schätzen → Rechnung an Leitung) ----
+  const [schaetzung, setSchaetzung] = useState({});
+  const panneAktion = async (id, patch) => {
+    try { await fp.panneStatusSetzen({ id, ...patch });
+      toast && toast("✓ " + (patch.panneStatus === "an_leitung" ? tt("Rechnung an die Leitung gesendet — sie wurde benachrichtigt") : tt("Gespeichert")));
+    } catch (err) { toast && toast(tt(err.message), "err"); }
+  };
+  const rechnungAnhaengen = async (e) => {
+    const input = document.createElement("input");
+    input.type = "file"; input.accept = "image/*,application/pdf";
+    input.onchange = async () => {
+      const f = input.files && input.files[0]; if (!f) return;
+      setBusy(true);
+      try {
+        const prep = await prepFile(f);
+        const dateiId = "file-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8);
+        await saveFile(dateiId, prep);
+        await fp.panneStatusSetzen({ id: e.id, rechnungDateiId: dateiId, rechnungDateiName: prep.name });
+        toast && toast("✓ " + tt("Rechnung angehängt") + ": " + prep.name);
+      } catch (err) { toast && toast(tt(err.message), "err"); }
+      setBusy(false);
+    };
+    input.click();
+  };
 
   return (
     <section className="sec">
@@ -557,6 +673,25 @@ function EreignisseTab({ fp, toast }) {
                   <button className="linkbtn no-print" onClick={() => loeschen(e.id)}>🗑</button>
                 </div>
                 <div className="kf-item-g">{e.beschreibung}</div>
+                {/* Wortlaut 23.07 — cycle PANNE : MA meldet → Manager schätzt die
+                    Reparaturkosten → Rechnung an die LEITUNG → erledigt. */}
+                {e.typ === "panne" && e.panneStatus && (() => {
+                  const ps = panneStatusInfo(e.panneStatus);
+                  return (<div className="kf-lt-akt no-print" style={{ flexWrap: "wrap", gap: 6, marginTop: 6 }}>
+                    <span className={"kf-chip " + ps.farbe}>🛠 {tt(ps.label)}</span>
+                    {e.meldungVon && <span className="fns">👤 {e.meldungVon}</span>}
+                    {e.panneStatus === "gemeldet" && <>
+                      <input className="inp" style={{ width: 110 }} type="number" min="0" step="0.01" placeholder={tt("Kosten €")}
+                        value={schaetzung[e.id] ?? ""} onChange={(ev) => setSchaetzung({ ...schaetzung, [e.id]: ev.target.value })} />
+                      <button className="btn-ghost sm" onClick={() => panneAktion(e.id, { panneStatus: "geschaetzt", kosten: zahl(schaetzung[e.id]) })}>
+                        💶 {tt("Kosten schätzen")}</button></>}
+                    {e.panneStatus === "geschaetzt" && <>
+                      <button className="btn-ghost sm" disabled={busy} onClick={() => rechnungAnhaengen(e)}>📎 {e.rechnungDateiName || tt("Rechnung anhängen")}</button>
+                      <button className="btn-prim fp-einst-btn" onClick={() => panneAktion(e.id, { panneStatus: "an_leitung" })}>
+                        ➡ {tt("Rechnung an die Leitung senden")}</button></>}
+                    {e.panneStatus === "an_leitung" && <button className="btn-ghost sm" onClick={() => panneAktion(e.id, { panneStatus: "erledigt" })}>✓ {tt("Erledigt")}</button>}
+                  </div>);
+                })()}
               </div>
             );
           })}

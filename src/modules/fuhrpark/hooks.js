@@ -52,6 +52,13 @@ export function useFuhrpark() {
       kfzKostenLoeschen: aktion((a) => fuhrparkRepository.kfzKostenLoeschen(a)),
       versicherungSpeichern: aktion((a) => fuhrparkRepository.versicherungSpeichern(a)),
       versicherungLoeschen: aktion((a) => fuhrparkRepository.versicherungLoeschen(a)),
+      // Wortlaut 23.07 : Führerschein-DB · Protokolle signés · Pannen-Zyklus
+      fuehrerscheine: daten.fuehrerscheine || {},
+      protokolle: daten.protokolle || [],
+      fuehrerscheinSetzen: aktion(({ maId, ...d }) => fuhrparkRepository.fuehrerscheinSetzen(maId, d)),
+      protokollAnlegen: aktion((a) => fuhrparkRepository.protokollAnlegen(a)),
+      panneMelden: aktion((a) => fuhrparkRepository.panneMelden(a)),
+      panneStatusSetzen: aktion(({ id, ...p }) => fuhrparkRepository.panneStatusSetzen(id, p)),
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [q.data, q.isLoading]);

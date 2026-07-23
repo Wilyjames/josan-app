@@ -34,7 +34,7 @@ import { KraftstoffBereich, KraftstoffLeitstand, MitAutoRecap, useLeitstand, use
 import { SakraLnBereich, LnManagementView, seedeDemoLn, seedeDemoLnManagement, seedeDemoSakraKanal, istSakra, tankbelegDateien, lnManagementRepository, TANKBELEG_ZUORDNUNG_QK } from "../modules/ln/index.js";
 import { MaChatSchichten, seedeDemoChat } from "../modules/chat/index.js";
 import { EingangView, BaustellenPostfach, seedeDemoDateien, useEingang } from "../modules/dateien/index.js";
-import { FuhrparkBereich } from "../modules/fuhrpark/index.js";
+import { FuhrparkBereich, FuhrparkWaechter, FahrzeugProtokollSheet, useFuhrpark } from "../modules/fuhrpark/index.js";
 import { VerwaltungBereich, seedeDemoVerwaltung } from "../modules/verwaltung/index.js";
 import { StatistikBereich, seedeDemoStatistik } from "../modules/statistik/index.js";
 import { LohnBereich, seedeDemoLohn } from "../modules/lohn/index.js";
@@ -1016,6 +1016,13 @@ function Dispo(props){
     else if(allow.includes("material"))setView("material");
     try{const u=new URL(window.location.href);u.searchParams.delete("mat");u.searchParams.delete("unit");window.history.replaceState({},"",u.pathname+u.search+u.hash);}catch{/* noop */}
   },[]);
+  // Deep-link QR FAHRZEUG (?fz=<id>, Wortlaut 23.07) : côté Dispo → la vue
+  // Zuordnung/Protokolle (le Manager scanne pour ouvrir le protocole).
+  useEffect(()=>{try{const fz=new URLSearchParams(window.location.search).get("fz");
+    if(!fz)return;
+    if(allow.includes("fzzuord"))setView("fzzuord");
+    const u=new URL(window.location.href);u.searchParams.delete("fz");window.history.replaceState({},"",u.pathname+u.search+u.hash);
+  }catch{/* noop */}},[]);
   const[openGrp,setOpenGrp]=useState(()=>{const v=allow[0]||"cockpit";return (NAVG.find(g=>g[1].some(it=>it[0]===v))||NAVG[0]||["",[]])[0];});
   // P5 : au changement de rôle (démo DemoRolePicker), la vue courante peut ne
   // plus être autorisée — on la ramène sur la 1re vue du rôle (pas de contenu
@@ -1088,6 +1095,9 @@ function Dispo(props){
               Materialwirtschaft) dès qu'un Einsatz fini a du matériel dehors —
               ids déterministes, remplace au lieu d'empiler. Rend null. */}
           <MaterialWaechter weeks={data.weeks} mitarbeiter={data.stammdaten.mitarbeiter}/>
+          {/* Sentinelle TÜV (Wortlaut 23.07) : Meldungen 2 Monate / 1 Monat /
+              1 Woche vor Ablauf — Fuhrpark + Leitung, ids déterministes. */}
+          <FuhrparkWaechter/>
           {/* P2 : cloche unifiée (PLAN-V2 §5) — le ziel navigue vers la vue legacy concernée.
               A5 : sicheresZiel garantit une cible ouvrable par le rôle courant (jamais de clic mort). */}
           <NotificationBell who={{art:"dispo",drole}}
@@ -4448,6 +4458,12 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
   useEffect(()=>{if(!matDeepId)return;setTab("material");
     try{const u=new URL(window.location.href);u.searchParams.delete("mat");u.searchParams.delete("unit");window.history.replaceState({},"",u.pathname+u.search+u.hash);}catch{/* noop */}
   },[]);
+  // Deep-link QR FAHRZEUG (?fz=<id>, Wortlaut 23.07) : scan → protocole
+  // Übernahme/Rückgabe self-service, même quand le Manager n'est pas là.
+  const[fzDeepId,setFzDeepId]=useState(()=>{try{return new URLSearchParams(window.location.search).get("fz")||null;}catch{return null;}});
+  useEffect(()=>{if(!fzDeepId)return;setTab("profil");
+    try{const u=new URL(window.location.href);u.searchParams.delete("fz");window.history.replaceState({},"",u.pathname+u.search+u.hash);}catch{/* noop */}
+  },[]);
   const dispoUnread=msgs.filter(m=>m.maId===me?.id&&m.from==="dispo"&&!m.rm).length;
   // Badge « Mein Material » : matériel encore chez ce MA (à rapporter).
   const maMat=useMaterial();
@@ -4515,6 +4531,10 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
       {tab==="material"&&<MaterialMaBereich maName={name} maId={me?.id} weeks={data.weeks} toast={toast}
         openId={matDeepId} openEinheit={matDeepUnit} onOpenConsumed={()=>{setMatDeepId(null);setMatDeepUnit(null);}} updateWeek={updateWeek}/>}
       {tab==="profil"&&<MaProfil me={me} data={data} lohn={lohn} setStammdaten={setStammdaten} toast={toast} qualis={qualis} setQualis={setQualis} verf={verf} setVerf={setVerf} viewAs={viewAs}/>}
+      {/* Wortlaut 23.07 : Mein Fahrzeug (Übernahme/Rückgabe par QR + Panne melden).
+          Rendu hors condition de tab pour que le SCAN ouvre le protocole partout. */}
+      <MaFahrzeugPanel me={me} toast={toast} sichtbar={tab==="profil"}
+        fzDeepId={fzDeepId} onFzConsumed={()=>setFzDeepId(null)}/>
     </div>
     {maSuche&&<MaSearch data={data} name={name} antraege={antraege} onClose={()=>setMaSuche(false)}
       onNavigate={(zielTab,z)=>{if(zielTab)setTab(zielTab);
@@ -4525,6 +4545,44 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
       shifts={nextShifts(data,name).slice(0,15)}/>}
     {me&&!me.setupOk&&<FirstLogin me={me} sd={data.stammdaten} setStammdaten={setStammdaten} toast={toast}/>}
   </div>);
+}
+
+// ---------- MA · MEIN FAHRZEUG (Wortlaut 23.07) ----------
+//  Section Profil + protocole self-service par QR (?fz=<id>) : Übernahme/
+//  Rückgabe signés sur le téléphone quand le Manager n'est pas là, et
+//  « Panne melden » (le Fuhrpark-Manager estime ensuite les frais).
+function MaFahrzeugPanel({me,toast,sichtbar,fzDeepId,onFzConsumed}){
+  const fp=useFuhrpark();
+  const[sheetFz,setSheetFz]=useState(null);
+  useEffect(()=>{
+    if(!fzDeepId||fp.laedt)return;
+    const f=(fp.fahrzeuge||[]).find(x=>x.id===fzDeepId);
+    if(f)setSheetFz(f);
+    else if(fp.fahrzeuge&&fp.fahrzeuge.length)toast&&toast(tt("Fahrzeug nicht gefunden"),"err");
+    if(fp.fahrzeuge&&fp.fahrzeuge.length)onFzConsumed&&onFzConsumed();
+  },[fzDeepId,fp.laedt,fp.fahrzeuge]);
+  const meins=(fp.fahrzeuge||[]).find(f=>f.mitarbeiterId===me?.id)||null;
+  const panneMelden=async(fz)=>{
+    const b=window.prompt(tt("Was ist kaputt / was ist passiert? (Pflicht — der Fuhrpark schätzt danach die Reparaturkosten)"));
+    if(b==null||!clean(b))return;
+    try{await fp.panneMelden({fahrzeugId:fz.id,maId:me?.id,maName:me?.name,beschreibung:b});
+      toast&&toast("✓ "+tt("Panne gemeldet — der Fuhrpark wurde benachrichtigt"));}
+    catch(e){toast&&toast(tt(e.message),"err");}};
+  return(<>
+    {sichtbar&&<Sec n="🚗" t={tt("MEIN FAHRZEUG")}
+      sub={tt("Übernahme und Rückgabe finden im Betrieb statt — Protokoll in der App, Unterschrift auf dem Telefon. Ist der Fuhrpark-Manager nicht da: QR-Code am Fahrzeug scannen.")}>
+      {meins?<div className="kf-item blau">
+        <div className="kf-item-h"><b className="kf-item-t">🚗 {meins.kennzeichen}{meins.name?` · ${meins.name}`:""}</b>
+          <span className="grow"/><span className="kf-chip blau">{tt("bei mir")}</span></div>
+        <div className="kf-lt-akt" style={{flexWrap:"wrap",gap:6,marginTop:6}}>
+          <button className="btn-ghost sm" onClick={()=>setSheetFz(meins)}>📝 {tt("Rückgabe / Protokoll")}</button>
+          <button className="btn-ghost sm" onClick={()=>panneMelden(meins)}>⚠ {tt("Panne melden")}</button>
+        </div>
+      </div>:<div className="hint">{tt("Aktuell ist dir kein Fahrzeug zugeordnet — zum Übernehmen den QR-Code am Fahrzeug scannen.")}</div>}
+    </Sec>}
+    {sheetFz&&<FahrzeugProtokollSheet fahrzeug={sheetFz} fp={fp} wer={me?.name||""}
+      selbst maVorgabe={{id:me?.id,name:me?.name}} toast={toast} onClose={()=>setSheetFz(null)}/>}
+  </>);
 }
 
 // ---------- MA · PLAN ----------

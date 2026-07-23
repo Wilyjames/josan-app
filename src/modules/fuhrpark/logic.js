@@ -442,3 +442,82 @@ export function fahrtenJeFahrzeug({ fahrzeuge, mitarbeiter, einsaetze, anfragen,
     };
   });
 }
+
+// ============================================================
+//  Wortlaut 23.07 — (1) FÜHRERSCHEIN-DATENBANK
+//  Contrôle du permis de CHAQUE Mitarbeiter avant toute remise de
+//  véhicule (Zuordnung, Übergabe-Protokoll, QR-Selbstabholung).
+// ============================================================
+export const FS_KLASSEN = ["B", "BE", "C1", "C1E", "C", "CE"];
+
+/** Statut du Führerschein d'un MA : fehlt | abgelaufen | laeuft_ab | gueltig. */
+export function fuehrerscheinStatus(fs, now = new Date()) {
+  if (!fs || !clean(fs.nummer)) return { status: "fehlt", label: "Führerschein fehlt", farbe: "rot", fahrbereit: false };
+  if (fs.gueltigBis) {
+    const bis = new Date(fs.gueltigBis + "T23:59:59");
+    if (!isNaN(bis)) {
+      const tage = Math.floor((bis - now) / 86400000);
+      if (tage < 0) return { status: "abgelaufen", label: "Führerschein abgelaufen", farbe: "rot", fahrbereit: false, tage };
+      if (tage <= 60) return { status: "laeuft_ab", label: `läuft in ${tage} Tagen ab`, farbe: "orange", fahrbereit: true, tage };
+    }
+  }
+  return { status: "gueltig", label: "gültig", farbe: "gruen", fahrbereit: true };
+}
+
+// ============================================================
+//  Wortlaut 23.07 — (2)+(5) ÜBERGABE/RÜCKNAHME-PROTOKOLL (in-App,
+//  signé sur le téléphone, remise/restitution EN ENTREPRISE) +
+//  self-service par QR quand le Manager n'est pas là (modèle Material-QR).
+// ============================================================
+export const PROTOKOLL_ART = [["uebernahme", "Fahrzeug-Übernahme"], ["rueckgabe", "Fahrzeug-Rückgabe"]];
+export const TANKSTAND = ["voll", "3/4", "1/2", "1/4", "leer"];
+
+export function protokollFehler(p) {
+  const x = p || {};
+  if (!x.fahrzeugId) return "Fahrzeug wählen";
+  if (!clean(x.maName)) return "Mitarbeiter ist Pflicht";
+  if (x.art !== "uebernahme" && x.art !== "rueckgabe") return "Art wählen (Übernahme / Rückgabe)";
+  if (!(+x.km >= 0)) return "Kilometerstand ist Pflicht";
+  if (!clean(x.zustand)) return "Zustand des Fahrzeugs ist Pflicht (zustimmen)";
+  if (x.art === "uebernahme" && !x.bedingungenOk) return "Die schriftlichen Bedingungen müssen bestätigt werden";
+  if (x.art === "uebernahme" && !x.schaedenUebernahme) return "Die Übernahme von Schäden/Strafen muss bestätigt werden";
+  if (!x.unterschriftId) return "Unterschrift auf dem Telefon ist Pflicht";
+  return null;
+}
+
+/** Dernier protocole d'un véhicule (état courant : chez qui ?). */
+export function letztesProtokoll(protokolle, fahrzeugId) {
+  return (protokolle || [])
+    .filter((p) => p.fahrzeugId === fahrzeugId)
+    .sort((a, b) => String(b.ts || "").localeCompare(String(a.ts || "")))[0] || null;
+}
+
+// ============================================================
+//  Wortlaut 23.07 — (3) TÜV-MELDUNGEN ÉTAGÉES : 2 mois / 1 mois /
+//  1 semaine avant expiration. Ids déterministes → jamais de spam.
+// ============================================================
+export const TUEV_STUFEN = [60, 30, 7];
+
+/** Stufen atteintes pour un véhicule : [{stufe, tage}] (tage restants). */
+export function tuevMeldungStufen(fahrzeug, now = new Date()) {
+  if (!fahrzeug || !fahrzeug.tuevBis) return [];
+  const bis = new Date(fahrzeug.tuevBis + "T23:59:59");
+  if (isNaN(bis)) return [];
+  const tage = Math.floor((bis - now) / 86400000);
+  return TUEV_STUFEN.filter((s) => tage <= s).map((stufe) => ({ stufe, tage }));
+}
+
+// ============================================================
+//  Wortlaut 23.07 — (4) PANNEN : MA documente → Fuhrpark schätzt →
+//  Rechnung an die Leitung. Statuts du cycle sur l'Ereignis (typ panne).
+// ============================================================
+export const PANNE_STATUS = ["gemeldet", "geschaetzt", "an_leitung", "erledigt"];
+export function panneStatusInfo(s) {
+  switch (s) {
+    case "geschaetzt": return { label: "Kosten geschätzt", farbe: "blau" };
+    case "an_leitung": return { label: "Rechnung bei der Leitung", farbe: "orange" };
+    case "erledigt":   return { label: "erledigt", farbe: "gruen" };
+    case "gemeldet":
+    default:           return { label: "vom Mitarbeiter gemeldet", farbe: "rot" };
+  }
+}
