@@ -21,7 +21,7 @@
 import { sGet, sSet, DEMO } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
 import { clean } from "../../lib/format.js";
-import { inventarArtikelFehler, MATERIAL_STAMMDATEN, meinMaterial, normName, offeneRueckgabeMenge, artikelStand } from "./logic.js";
+import { inventarArtikelFehler, MATERIAL_STAMMDATEN, meinMaterial, mengeZahl, normName, offeneRueckgabeMenge, artikelStand } from "./logic.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import {
   materialAusgegebenNotif, materialBestandNiedrigNotif,
@@ -154,7 +154,14 @@ const kv = {
     if (typ === "ausgabe" && m > stand.imLager) throw new Error("Diese Menge ist nicht im Lager verfügbar");
     if (typ === "rueckgabe") {
       const key = Object.keys(stand.jeBaustelle).find((k)=>normName(k)===normName(baustelle));
-      if (m > (key ? stand.jeBaustelle[key] : 0)) throw new Error("Rückgabemenge ist höher als die ausgegebene Menge");
+      const draussen = key ? stand.jeBaustelle[key] : 0;
+      // Une Rückgabe déjà soumise à la Prüfung (photo du MA) réserve sa menge :
+      // un retour direct du Lager ne doit pas la doubler.
+      const inPruefung = offeneRueckgabeMenge(S.rueckgaben, { artikelId, baustelle });
+      if (m > Math.max(0, draussen - inPruefung))
+        throw new Error(inPruefung > 0
+          ? "Für diese Menge läuft bereits eine Rückgabe-Prüfung"
+          : "Rückgabemenge ist höher als die ausgegebene Menge");
     }
     if (unit && unit > Math.floor(Number(artikel.bestand) || 0)) throw new Error("QR-Einheit liegt außerhalb des Bestands");
     if (unit) {
@@ -186,7 +193,8 @@ const kv = {
       materialMelden(materialAusgegebenNotif(neu.empfaengerId, {
         artikel: artikel.name, menge: `${m} ${artikel.einheit || "Stück"}`, baustelle: neu.baustelle,
       }));
-    if (typ === "ausgabe" && clean(neu.empfaenger).toLowerCase() === clean(neu.wer).toLowerCase())
+    if (typ === "ausgabe" && clean(neu.empfaenger)
+      && clean(neu.empfaenger).toLowerCase() === clean(neu.wer).toLowerCase())
       materialMelden(materialMitgenommenNotif({ artikel: artikel.name, menge: `${m} ${artikel.einheit || "Stück"}`,
         baustelle: neu.baustelle, maName: neu.wer, zustand: neu.zustand }));
     if (typ === "rueckgabe") {
@@ -197,7 +205,12 @@ const kv = {
         notiz: `Zustand: ${neu.zustand}${neu.notiz ? " · " + neu.notiz : ""}`,
       }));
     }
-    if (typ === "ausgabe") meldeNiedrigenBestand({ ...artikel, bestand: Number(artikel.bestand) - m });
+    if (typ === "ausgabe") {
+      // Alerte sur le stock DISPONIBLE (imLager = bestand − draußen), pas sur le
+      // Gesamtbestand : c'est lui qui décide si une prochaine Ausgabe est possible.
+      const nachher = artikelStand(artikel, [...S.bewegungen, neu]);
+      meldeNiedrigenBestand({ ...artikel, bestand: nachher.imLager });
+    }
     return neu;
   },
 
@@ -325,6 +338,22 @@ const kv = {
     const ts = new Date().toISOString();
     const pruefer = clean(wer) || null;
     const pruefNotiz = clean(notiz) || null;
+    // Verrou anti-double-retour : si entre-temps un retour direct a déjà été
+    // booké (ou une autre Prüfung freigegeben), la menge encore dehors peut
+    // être inférieure — on refuse plutôt que de créer zurück > ausgegeben.
+    if (status === "akzeptiert") {
+      const artikelJetzt = S.inventar.find((a) => a.id === alt.artikelId);
+      const standJetzt = artikelStand(artikelJetzt, S.bewegungen);
+      const key = Object.keys(standJetzt.jeBaustelle).find((k) => normName(k) === normName(alt.baustelle));
+      const nochDraussen = key ? standJetzt.jeBaustelle[key] : 0;
+      if ((mengeZahl(alt.menge) || 0) > nochDraussen)
+        throw new Error("Material wurde bereits zurückgebucht — Rückgabe bitte ablehnen");
+      if (alt.einheitNr != null) {
+        const saldo = S.bewegungen.filter((b) => b.artikelId === alt.artikelId && Number(b.einheitNr) === Number(alt.einheitNr))
+          .reduce((s, b) => s + (b.typ === "rueckgabe" ? -1 : 1), 0);
+        if (saldo <= 0) throw new Error("Diese QR-Einheit ist bereits im Lager — Rückgabe bitte ablehnen");
+      }
+    }
     const entschieden = { ...alt, status, pruefer, pruefNotiz, pruefTs: ts };
     const rueckBewegung = status === "akzeptiert" ? {
       id: uid(), artikelId: alt.artikelId, typ: "rueckgabe", menge: alt.menge,

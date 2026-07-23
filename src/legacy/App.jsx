@@ -14,6 +14,7 @@ import { emLow, tsLabel, clean, isX, euro, parseHM, fmtH, initials, normTel, waL
 import { HAS_WS, DEMO, setDemo, sGet, sSet, MODE } from "../lib/storage.js";
 import { distanceKm, naehe, NAEHE_BONUS } from "../lib/geo.js";
 import GlobalSearch from "../components/GlobalSearch.jsx";
+import DateiVorschau from "../components/DateiVorschau.jsx";
 import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataUrl } from "../lib/files.js";
 import { DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, vornameVon, DISPO_ALLOW, DISPO_PLAN_SCHREIBT, MATERIAL_SCHREIBT, BILANZ_SECS, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER, droleListe } from "../lib/roles.js";
 import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setPausenregel, normSd, isSakraFn, netMinutes, maByName, rateFor } from "../lib/lohn.js";
@@ -2965,7 +2966,8 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
   const vAnkerIso=vPer==="alle"?null:(vAnker?new Date(vAnker).toISOString():null);
   const gefiltert=useMemo(()=>verlaufFiltern(verlauf,{periode:vPer,ankerIso:vAnkerIso,suche:q,status:stF}),
     [verlauf,vPer,vAnkerIso,q,stF]);
-  const heute=today0();
+  // Date stable pour les memos (un new Date() par render casserait le cache).
+  const heute=useMemo(()=>today0(),[]);
   const radar=useMemo(()=>offeneRueckgaben(mat.inventar,mat.bewegungen,data.weeks,heute).filter(r=>r.ueberfaellig),[mat.inventar,mat.bewegungen,data.weeks,heute]);
   // Correction 18.07 : Bestand & Radar = VRAI inventaire du Lager (sidecar
   // state:material), suivi en TEMPS RÉEL en croisant l'inventaire avec le
@@ -2980,11 +2982,13 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
   const[invForm,setInvForm]=useState(null); // null | {id?,name,kategorie,gruppe,einheit,bestand,mindest,preis,standort,notiz}
   const invSpeichern=async()=>{try{await mat.inventarSpeichern(invForm);toast("✓ "+tt("Artikel gespeichert"));setInvForm(null);}catch(e){toast(tt(e.message),"err");}};
   const invLoeschen=async(id)=>{if(!confirm(tt("Artikel wirklich aus dem Inventar entfernen?")))return;await mat.inventarLoeschen(id);toast(tt("Artikel entfernt"));};
+  // Aperçu intégré (DateiVorschau) — les navigateurs bloquent la navigation
+  // vers une data:-URL (onglet blanc) → jamais de window.open ici.
+  const[matVorschau,setMatVorschau]=useState(null);
   const openMaterialDokument=async(v)=>{if(!v?.fotoId)return;
-    const win=window.open("","_blank");
-    try{const f=await getFile(v.fotoId);if(!f||!f.data){if(win)win.close();return toast(tt("Datei nicht gefunden"),"err");}
-      if(win)win.location.href=f.data;else downloadDataUrl(f.data,f.name||v.fotoName||"Material-Rueckgabe");}
-    catch{if(win)win.close();toast(tt("Datei konnte nicht geöffnet werden"),"err");}};
+    try{const f=await getFile(v.fotoId);if(!f||!f.data)return toast(tt("Datei nicht gefunden"),"err");
+      setMatVorschau({...f,name:f.name||v.fotoName||"Material-Rueckgabe"});}
+    catch{toast(tt("Datei konnte nicht geöffnet werden"),"err");}};
   const mut=(fn)=>updateWeek(wi,fn);
   const setPlanMaterial=(bi,mi,f,v)=>mut(w=>{const m=w.blocks[bi].mat[mi];m[f]=v;
     if(f==="name"){const a=mat.inventar.find(x=>clean(x.name).toLowerCase()===clean(v).toLowerCase());m.artikelId=a?a.id:"";}});
@@ -3128,6 +3132,7 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
         :<div className="okrow">{I.check}<span>{tt("Alles zurück oder aktuell im Einsatz.")}</span></div>}
       {stornoMat.length>0&&<div className="hint" style={{marginTop:10}}>⚠ {stornoMat.length} {tt("Material-Position(en) liegen auf stornierten/ausgefallenen Tagen — prüfen, ob das Material abgeholt bzw. umgeplant werden muss.")}</div>}
     </Sec></>}
+    {matVorschau&&<DateiVorschau file={matVorschau} name={matVorschau.name} onClose={()=>setMatVorschau(null)}/>}
   </div>);
 }
 

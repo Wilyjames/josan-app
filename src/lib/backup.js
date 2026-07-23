@@ -13,12 +13,12 @@ import { sGet, sSet } from "./storage.js";
 // (nouveau module) n'est pas perdu : sammleBackup complète avec plan:* + app:*.
 export const STATE_KEYS = [
   "state:abschluss", "state:anschlaege", "state:anschlag_lesungen", "state:antraege",
-  "state:anwesen", "state:baustellenfotos", "state:brett", "state:brettack",
-  "state:conf", "state:dateien_status", "state:dispomsgs", "state:dispoprofiles",
+  "state:anwesen", "state:baustelle_delete_audit", "state:baustellenfotos", "state:brett", "state:brettack",
+  "state:conf", "state:conf2", "state:dateien_status", "state:dispomsgs", "state:dispoprofiles",
   "state:erinner", "state:eventlog", "state:finanzen", "state:fuelreq", "state:fuelwk",
   "state:fuhrpark", "state:hinweise", "state:ist", "state:koordination", "state:ln",
   "state:lohn", "state:lohnabschluss", "state:lohnkonfig", "state:material", "state:msgs",
-  "state:notation", "state:notifstatus", "state:planungsfaelle", "state:psaq",
+  "state:notation", "state:notifstatus", "state:notifv2", "state:planungsfaelle", "state:psaq",
   "state:qualis", "state:rechnreg", "state:rechnungzuordnung", "state:sakrakanal",
   "state:showroom", "state:sonstige_antraege", "state:statistik",
   "state:tankbelegzuordnung", "state:verf", "state:verwaltung", "state:wa", "state:warueck",
@@ -33,7 +33,9 @@ export const AUTO_RESET_BACKUP_KEY = "backup:admin_reset:latest";
 // directement .filter/.map sur ces valeurs au demarrage.
 const RESET_DEFAULTS = {
   "state:abschluss": {}, "state:anschlaege": { items: [] }, "state:anschlag_lesungen": {},
-  "state:antraege": [], "state:anwesen": {}, "state:baustellenfotos": {},
+  "state:antraege": [], "state:anwesen": {},
+  "state:baustelle_delete_audit": [], "state:conf2": {}, "state:notifv2": [],
+  "state:baustellenfotos": {},
   "state:brett": [], "state:brettack": {}, "state:conf": {}, "state:dateien_status": {},
   "state:dispomsgs": [], "state:erinner": {}, "state:eventlog": [], "state:finanzen": {},
   "state:fuelreq": { anfragen: [], transaktionen: [], belege: [], bewegungen: [], konten: {}, chats: [] },

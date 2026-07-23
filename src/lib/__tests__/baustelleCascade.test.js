@@ -108,3 +108,41 @@ describe("Baustelle cascade", () => {
     expect((await sGet("backup:admin_reset:latest",null)).keys["state:verwaltung"].kostenPositionen).toHaveLength(1);
   });
 });
+
+// Régression sur-suppression : supprimer UNE Baustelle dans UNE semaine ne doit
+// PAS vider les confirmations/WhatsApp/rappels/retours des AUTRES semaines.
+describe("Baustelle cascade — les semaines non affectées survivent", () => {
+  beforeEach(() => { setDemo(true); Object.keys(MEM).forEach((k)=>delete MEM[k]); });
+
+  it("conf/wa/erinner/warueck d'une autre semaine restent intacts", async () => {
+    const weeks = [
+      { tag:"KW1", blocks:[block("Nord"),block("Ziel")] },
+      { tag:"KW2", blocks:[block("West")] }, // pas touchée
+    ];
+    const plan = baustellenLoeschplan(weeks,{weekTag:"KW1",bi:1,baustelle:"Ziel"});
+    await sSet("state:conf",{"KW1_Max":"ok","KW2_Eva":"ok"});
+    await sSet("state:wa",{"KW1_Max":"2026-07-20","KW2_Eva":"2026-07-21"});
+    await sSet("state:erinner",{"KW1_Max":1,"KW2_Eva":2});
+    await sSet("state:warueck",[{id:"w1",tag:"KW1",name:"Max"},{id:"w2",tag:"KW2",name:"Eva"}]);
+    const r = await baustelleSidecarsLoeschen(plan,{wer:"Test"});
+    // KW1 (affectée) purgée, KW2 intacte.
+    expect(await sGet("state:conf",{})).toEqual({"KW2_Eva":"ok"});
+    expect(await sGet("state:wa",{})).toEqual({"KW2_Eva":"2026-07-21"});
+    expect(await sGet("state:erinner",{})).toEqual({"KW2_Eva":2});
+    expect((await sGet("state:warueck",[])).map((x)=>x.id)).toEqual(["w2"]);
+    expect(r.bereiche).toBeGreaterThan(10); // compteur honnête, plus de 25 en dur
+  });
+
+  it("un nom court/commun ne supprime plus par sous-chaîne (adresse MA, chats)", async () => {
+    const weeks = [{ tag:"KW1", blocks:[block("Nord"),block("Mainz")] }];
+    const plan = baustellenLoeschplan(weeks,{weekTag:"KW1",bi:1,baustelle:"Mainz"});
+    await sSet("state:msgs",[
+      {id:"m1",text:"Treffpunkt Mainzer Landstrasse 393",name:"Max"},  // mention en texte → reste
+      {id:"m2",baustelle:"Mainz",text:"materiel pour le chantier"},     // champ métier → purgé
+    ]);
+    await sSet("state:antraege",[{id:"a1",name:"Eva",detail:"Urlaub"}]);
+    await baustelleSidecarsLoeschen(plan,{wer:"Test"});
+    expect((await sGet("state:msgs",[])).map((x)=>x.id)).toEqual(["m1"]);
+    expect((await sGet("state:antraege",[])).map((x)=>x.id)).toEqual(["a1"]);
+  });
+});

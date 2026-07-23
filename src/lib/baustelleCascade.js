@@ -46,9 +46,25 @@ const refTexte = (v) => {
 };
 const planNamen = (plan) => [...new Set([plan && plan.baustelle, ...((plan && plan.baustellen) || [])]
   .map(norm).filter(Boolean))];
+// Matching plein-texte PRUDENT (notifications) : mot entier + nom ≥ 4 caractères.
+// Un simple substring supprimerait tout enregistrement dont le JSON contient le
+// nom n'importe où (« Mainz » ⊂ « Mainzer Landstraße » dans une adresse MA…).
 const enthaeltBaustelle = (v, plan) => {
   const text = refTexte(v);
-  return !!(text && planNamen(plan).some((name) => text.includes(name)));
+  if (!text) return false;
+  return planNamen(plan).some((name) => {
+    if (name.length < 4) return false;
+    const esc = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return new RegExp(`(^|[^a-z0-9])${esc}([^a-z0-9]|$)`).test(text);
+  });
+};
+// Matching STRICT par champs métier (baustelle / bauvorhaben / baustellen[]),
+// récursif — la voie normale pour purger les enregistrements d'un chantier.
+const hatBaustellenFeld = (v, plan) => {
+  const namen = planNamen(plan);
+  if (!namen.length) return false;
+  for (const wert of sammleBaustellenWerte(v)) if (namen.includes(norm(wert))) return true;
+  return false;
 };
 const istBaustelle = (v, plan) => {
   const value = norm(v);
@@ -75,7 +91,7 @@ function remapMap(obj, plan) {
   for (const [k, v] of Object.entries(obj || {})) {
     const nk = remapPipeKey(k, plan);
     const nv = remapRefRecord(v, plan);
-    if (nk != null && nv != null && !enthaeltBaustelle(nv, plan)) out[nk] = nv;
+    if (nk != null && nv != null && !hatBaustellenFeld(nv, plan)) out[nk] = nv;
   }
   return out;
 }
@@ -84,7 +100,7 @@ function remapHinweise(obj, plan) {
   const out = {};
   for (const [k, v] of Object.entries(obj || {})) {
     const m = String(k).match(/^(\d+)_(\d+)$/);
-    if (!m) { if (!enthaeltBaustelle(v, plan)) out[k] = v; continue; }
+    if (!m) { if (!hatBaustellenFeld(v, plan)) out[k] = v; continue; }
     const wi = Number(m[1]), oldBi = Number(m[2]);
     const map = [...plan.maps.values()].find((x) => x.wi === wi);
     if (!map || (!map.entfernen.has(oldBi) && map.indexMap.get(oldBi) == null)) { out[k] = v; continue; }
@@ -100,10 +116,10 @@ function remapEinsatzMap(obj, plan) {
   const out = {};
   for (const [key, value] of Object.entries(obj || {})) {
     const tag = [...plan.maps.keys()].find((t) => String(key).startsWith(t + "_"));
-    if (!tag) { if (!enthaeltBaustelle(value, plan)) out[key] = value; continue; }
+    if (!tag) { if (!hatBaustellenFeld(value, plan)) out[key] = value; continue; }
     const rest = String(key).slice(tag.length + 1);
     const m = rest.match(/^(\d+)_(.*)$/);
-    if (!m) { if (!enthaeltBaustelle(value, plan)) out[key] = value; continue; }
+    if (!m) { if (!hatBaustellenFeld(value, plan)) out[key] = value; continue; }
     const map = plan.maps.get(tag), oldBi = Number(m[1]);
     if (map.entfernen.has(oldBi)) continue;
     const next = map.indexMap.get(oldBi);
@@ -134,7 +150,7 @@ function remapRefRecord(value, plan) {
 
 const filterListe = (list, plan, removed = []) => (Array.isArray(list) ? list : []).filter((x) => {
   const rx = remapRefRecord(x, plan);
-  if (!rx || enthaeltBaustelle(x, plan)) { removed.push(x); return false; }
+  if (!rx || hatBaustellenFeld(x, plan)) { removed.push(x); return false; }
   return true;
 }).map((x) => remapRefRecord(x, plan));
 
@@ -151,6 +167,13 @@ function collectFileIds(value, out = new Set()) {
 export async function baustelleSidecarsLoeschen(plan, { wer = "Disposition", grund = "Baustelle geloescht" } = {}) {
   if (!plan || (!((plan.refs || []).length) && !planNamen(plan).length)) return { bereiche: 0, dateien: 0 };
   const removed = [];
+  // Compteur d'audit HONNÊTE : chaque store réellement écrit compte pour 1.
+  let bereiche = 0;
+  const schreibe = (key, val) => { bereiche += 1; return sSet(key, val); };
+  // Semaines RÉELLEMENT affectées (un bloc supprimé) — le plan porte une entrée
+  // maps pour TOUTES les semaines ; utiliser maps.keys() comme critère viderait
+  // les confirmations/WhatsApp/rappels de toute l'application.
+  const betroffen = [...plan.maps.entries()].filter(([, m]) => m.entfernen.size > 0).map(([t]) => t);
 
   // Material/QR : inventaire conserve, mais toutes les affectations, retours et
   // decisions radar du chantier disparaissent. Cela remet automatiquement les
@@ -166,29 +189,31 @@ export async function baustelleSidecarsLoeschen(plan, { wer = "Disposition", gru
   // Ils doivent donc partir avec le chantier ; l'acte de suppression reste
   // documente dans BAUSTELLE_DELETE_AUDIT_KEY, separe du Verlauf operationnel.
   const matAudit = (material.audit || []).filter((x) => {
-    const del = enthaeltBaustelle(x, plan); if (del) removed.push(x); return !del;
+    const del = hatBaustellenFeld(x, plan); if (del) removed.push(x); return !del;
   });
+  // Clés déterministes « typ|artikelId|baustelleNorm » → comparaison EXACTE du segment.
   const entscheidungen = Object.fromEntries(Object.entries(material.vorschlagEntscheidungen || {})
-    .filter(([k, v]) => !enthaeltBaustelle(k, plan) && !enthaeltBaustelle(v, plan)));
-  await sSet("state:material", { ...material, bewegungen: matBew, rueckgaben: matRueck,
+    .filter(([k, v]) => !String(k).split("|").some((seg) => planNamen(plan).includes(norm(seg)))
+      && !hatBaustellenFeld(v, plan)));
+  await schreibe("state:material", { ...material, bewegungen: matBew, rueckgaben: matRueck,
     vorschlagEntscheidungen: entscheidungen, audit: matAudit });
 
   // Sidecars indexes par weekTag|Kasten : suppression + reindexation des cases
   // suivantes, sans casser leurs LN, photos, factures ou statuts.
   for (const key of ["state:ln", "state:rechnungzuordnung", "state:baustellenfotos", "state:dateien_status"]) {
     const alt = await sGet(key, {}); const neu = remapMap(alt, plan);
-    Object.entries(alt || {}).forEach(([k, v]) => { if (remapPipeKey(k, plan) == null || enthaeltBaustelle(v, plan)) removed.push(v); });
-    await sSet(key, neu);
+    Object.entries(alt || {}).forEach(([k, v]) => { if (remapPipeKey(k, plan) == null || hatBaustellenFeld(v, plan)) removed.push(v); });
+    await schreibe(key, neu);
   }
-  await sSet("state:hinweise", remapHinweise(await sGet("state:hinweise", {}), plan));
+  await schreibe("state:hinweise", remapHinweise(await sGet("state:hinweise", {}), plan));
 
   for (const key of ["state:tankbelegzuordnung"]) {
     const alt = await sGet(key, {}); const neu = {};
     for (const [id, value] of Object.entries(alt || {})) {
       const nv = remapRefRecord(value, plan);
-      if (nv && !enthaeltBaustelle(nv, plan)) neu[id] = nv; else removed.push(value);
+      if (nv && !hatBaustellenFeld(nv, plan)) neu[id] = nv; else removed.push(value);
     }
-    await sSet(key, neu);
+    await schreibe(key, neu);
   }
 
   // Bestaetigungen utilisent b<index>:t<jour>:p<ligne>. Elles suivent donc la
@@ -206,25 +231,25 @@ export async function baustelleSidecarsLoeschen(plan, { wer = "Disposition", gru
     }
     if (Object.keys(schichten).length) conf2Neu[wk] = { ...value, schichten };
   }
-  await sSet("state:conf2", conf2Neu);
+  await schreibe("state:conf2", conf2Neu);
   const conf = await sGet("state:conf", {});
-  await sSet("state:conf", Object.fromEntries(Object.entries(conf || {}).filter(([k]) =>
-    ![...plan.maps.keys()].some((tag) => k.startsWith(tag + "_")))));
+  await schreibe("state:conf", Object.fromEntries(Object.entries(conf || {}).filter(([k]) =>
+    !betroffen.some((tag) => k.startsWith(tag + "_")))));
 
   // Donnees terrain rattachees a une ligne du Kasten.
   for (const key of ["state:ist", "state:anwesen", "state:psaq"])
-    await sSet(key, remapEinsatzMap(await sGet(key, {}), plan));
+    await schreibe(key, remapEinsatzMap(await sGet(key, {}), plan));
 
   // Un plan modifie doit etre renvoye/reconfirme. Les anciens retours WhatsApp
   // de la semaine ne doivent pas reappliquer une affectation supprimee.
   for (const key of ["state:wa", "state:erinner"]) {
     const alt = await sGet(key, {});
-    await sSet(key, Object.fromEntries(Object.entries(alt || {}).filter(([k]) =>
-      ![...plan.maps.keys()].some((tag) => k.startsWith(tag + "_")))));
+    await schreibe(key, Object.fromEntries(Object.entries(alt || {}).filter(([k]) =>
+      !betroffen.some((tag) => k.startsWith(tag + "_")))));
   }
   const waRueck = await sGet("state:warueck", []);
-  await sSet("state:warueck", (Array.isArray(waRueck) ? waRueck : []).filter((r) => {
-    const del = plan.maps.has(String(r && r.tag || "")) || enthaeltBaustelle(r, plan);
+  await schreibe("state:warueck", (Array.isArray(waRueck) ? waRueck : []).filter((r) => {
+    const del = betroffen.includes(String(r && r.tag || "")) || hatBaustellenFeld(r, plan);
     if (del) removed.push(r); return !del;
   }));
 
@@ -232,10 +257,10 @@ export async function baustelleSidecarsLoeschen(plan, { wer = "Disposition", gru
   for (const key of ["state:fuelreq", "state:sonstige_antraege", "state:koordination"]) {
     const alt = await sGet(key, {}); const neu = { ...(alt || {}) };
     for (const [feld, value] of Object.entries(neu)) if (Array.isArray(value)) neu[feld] = filterListe(value, plan, removed);
-    await sSet(key, neu);
+    await schreibe(key, neu);
   }
   for (const key of ["state:eventlog", "state:planungsfaelle", "state:dispomsgs", "state:msgs", "state:antraege", "state:showroom"]) {
-    await sSet(key, filterListe(await sGet(key, []), plan, removed));
+    await schreibe(key, filterListe(await sGet(key, []), plan, removed));
   }
 
   // Ecritures financieres explicitement rattachees au chantier. Le registre
@@ -244,31 +269,31 @@ export async function baustelleSidecarsLoeschen(plan, { wer = "Disposition", gru
   const fin = await sGet("state:finanzen", {}); const finNeu = { ...(fin || {}) };
   for (const feld of ["rechnungen", "ausgaben"])
     if (Array.isArray(finNeu[feld])) finNeu[feld] = filterListe(finNeu[feld], plan, removed);
-  await sSet("state:finanzen", finNeu);
+  await schreibe("state:finanzen", finNeu);
 
   // Verwaltung/Statistik : Verpflegung et toute autre Kostenposition directe
   // ne doivent plus proposer ni calculer une Baustelle supprimee.
   const kostenIds = new Set();
   const verwaltung = await sGet("state:verwaltung", {});
   const kostenPositionen = (verwaltung.kostenPositionen || []).filter((x) => {
-    const del = enthaeltBaustelle(x, plan);
+    const del = hatBaustellenFeld(x, plan);
     if (del) { removed.push(x); if (x && x.id) kostenIds.add(x.id); }
     return !del;
   });
-  await sSet("state:verwaltung", { ...(verwaltung || {}), kostenPositionen });
+  await schreibe("state:verwaltung", { ...(verwaltung || {}), kostenPositionen });
 
   const statistik = await sGet("state:statistik", {});
   const eigeneKosten = (statistik.eigeneKosten || []).filter((x) => {
-    const del = enthaeltBaustelle(x, plan);
+    const del = hatBaustellenFeld(x, plan);
     if (del) { removed.push(x); if (x && x.id) kostenIds.add(x.id); }
     return !del;
   });
   const zuordnungen = Object.fromEntries(Object.entries(statistik.zuordnungen || {}).filter(([id, value]) => {
-    const del = kostenIds.has(id) || enthaeltBaustelle(value, plan);
+    const del = kostenIds.has(id) || hatBaustellenFeld(value, plan);
     if (del) removed.push(value);
     return !del;
   }));
-  await sSet("state:statistik", { ...(statistik || {}), eigeneKosten, zuordnungen });
+  await schreibe("state:statistik", { ...(statistik || {}), eigeneKosten, zuordnungen });
 
   // Fuhrpark peut conserver des trajets/coûts enrichis avec une Baustelle.
   // Les véhicules, conducteurs et réglages restent, seules les références au
@@ -276,26 +301,26 @@ export async function baustelleSidecarsLoeschen(plan, { wer = "Disposition", gru
   const fuhrpark = await sGet("state:fuhrpark", {}); const fuhrNeu = { ...(fuhrpark || {}) };
   for (const feld of ["zuordnungen", "ereignisse", "kfzKosten"])
     if (Array.isArray(fuhrNeu[feld])) fuhrNeu[feld] = filterListe(fuhrNeu[feld], plan, removed);
-  await sSet("state:fuhrpark", fuhrNeu);
+  await schreibe("state:fuhrpark", fuhrNeu);
 
   // Une adresse de chantier dans les Stammdaten n'a plus de raison de vivre
   // lorsque ce chantier n'existe plus dans l'Einsatzplanung.
   const stammdaten = await sGet("app:stammdaten", {});
   const baustellenAdr = Object.fromEntries(Object.entries(stammdaten?.baustellenAdr || {})
-    .filter(([name, value]) => !istBaustelle(name, plan) && !enthaeltBaustelle(value, plan)));
-  await sSet("app:stammdaten", { ...(stammdaten || {}), baustellenAdr });
+    .filter(([name]) => !istBaustelle(name, plan)));
+  await schreibe("app:stammdaten", { ...(stammdaten || {}), baustellenAdr });
 
   // Stellungnahmen sont des dossiers de chantier. Leurs evenements de note
   // associes sont retires avec le dossier afin d'eviter une reference fantome.
   const notation = await sGet("state:notation", {});
   const stellungIds = new Set();
   const stellungnahmen = (notation.stellungnahmen || []).filter((x) => {
-    const del = enthaeltBaustelle(x, plan);
+    const del = hatBaustellenFeld(x, plan);
     if (del) { removed.push(x); if (x && x.id) stellungIds.add(x.id); }
     return !del;
   });
   const bewertungEreignisse = (notation.bewertungEreignisse || []).filter((x) => !stellungIds.has(x && x.refId));
-  await sSet("state:notation", { ...(notation || {}), stellungnahmen, bewertungEreignisse });
+  await schreibe("state:notation", { ...(notation || {}), stellungnahmen, bewertungEreignisse });
 
   // Notifications du chantier : aucune alerte fantome apres suppression.
   const notifAlt = await sGet("state:notifv2", []); const notifRemoved = [];
@@ -311,10 +336,10 @@ export async function baustelleSidecarsLoeschen(plan, { wer = "Disposition", gru
     const next = map.indexMap.get(oldBi);
     return { ...n, ziel: { ...z, ...(z.bi != null ? { bi: next } : {}), ...(z.block != null ? { block: next } : {}) } };
   });
-  await sSet("state:notifv2", notifNeu);
+  await schreibe("state:notifv2", notifNeu);
   const notifIds = new Set(notifRemoved.map((n) => n.id));
   const status = await sGet("state:notifstatus", {});
-  await sSet("state:notifstatus", Object.fromEntries(Object.entries(status || {}).filter(([id]) => !notifIds.has(id))));
+  await schreibe("state:notifstatus", Object.fromEntries(Object.entries(status || {}).filter(([id]) => !notifIds.has(id))));
 
   const fileIds = collectFileIds(removed);
   for (const id of fileIds) await sSet("file:" + id, null);
@@ -322,7 +347,7 @@ export async function baustelleSidecarsLoeschen(plan, { wer = "Disposition", gru
   const altAudit = await sGet(BAUSTELLE_DELETE_AUDIT_KEY, []);
   const eintrag = { id: `bst-audit-${Date.now()}`, baustelle: plan.baustelle || null,
     baustellen: planNamen(plan), wer, grund,
-    ts: new Date().toISOString(), kaesten: (plan.refs || []).length, bereiche: 25, dateien: fileIds.size };
+    ts: new Date().toISOString(), kaesten: (plan.refs || []).length, bereiche, dateien: fileIds.size };
   await sSet(BAUSTELLE_DELETE_AUDIT_KEY, [...(Array.isArray(altAudit) ? altAudit : []), eintrag]);
   queryClient.invalidateQueries();
   return eintrag;
@@ -349,7 +374,7 @@ export async function verwaisteBaustellendatenBereinigen(weeks = [], { wer = "Ad
     const titel = blockTitel(b);
     if (titel && !blockHatEinsatz(b)) kandidaten.add(titel);
   }
-  for (const key of [...STATE_KEYS, "state:notifv2", "state:conf2"])
+  for (const key of STATE_KEYS)
     sammleBaustellenWerte(await sGet(key, null), kandidaten);
   kandidaten.forEach((name)=>{ if (aktiv.has(norm(name))) kandidaten.delete(name); });
   const namen = [...kandidaten].filter(Boolean).sort((a,b)=>a.localeCompare(b));
@@ -359,7 +384,7 @@ export async function verwaisteBaustellendatenBereinigen(weeks = [], { wer = "Ad
   await sSet(AUTO_RESET_BACKUP_KEY, backup);
   const plan = baustellenLoeschplan(weeks, { baustellen: namen });
   const ergebnis = await baustelleSidecarsLoeschen(plan, { wer, grund: "Verwaiste Baustellendaten manuell bereinigt" });
-  for (const w of plan.weeks) await planungRepository.writeWeek(w.tag, w);
+  for (const w of plan.weeks) if ((plan.maps.get(w.tag) || { entfernen: new Set() }).entfernen.size) await planungRepository.writeWeek(w.tag, w);
   queryClient.invalidateQueries();
   return { ...ergebnis, namen, kaesten: plan.refs.length, backupAm: backup.erstelltAm };
 }

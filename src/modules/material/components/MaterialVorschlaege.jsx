@@ -21,8 +21,8 @@ const TYP_META = {
 
 export default function MaterialVorschlaege({ mat, weeks = [], mitarbeiter = [], wer, toast, kompakt = false, onAktion }) {
   const vorschlaege = useMemo(
-    () => materialVorschlaege(mat.inventar, mat.bewegungen, weeks, { entscheidungen: mat.vorschlagEntscheidungen }),
-    [mat.inventar, mat.bewegungen, weeks, mat.vorschlagEntscheidungen]);
+    () => materialVorschlaege(mat.inventar, mat.bewegungen, weeks, { entscheidungen: mat.vorschlagEntscheidungen, rueckgaben: mat.rueckgaben }),
+    [mat.inventar, mat.bewegungen, weeks, mat.vorschlagEntscheidungen, mat.rueckgaben]);
 
   const [ablehnenId, setAblehnenId] = useState(null);
   const [motiv, setMotiv] = useState("");

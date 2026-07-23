@@ -10,6 +10,7 @@ import { tt, activeLocale } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
 import { getFile, prepFile, saveFile } from "../../../lib/files.js";
 import { QrCode } from "../../../components/QrCode.jsx";
+import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { matDeepLink } from "../../../lib/qr.js";
 import { useMaterial } from "../hooks.js";
 import { meinMaterial, artikelStand, matArtikelCode, matKategorieLabel, matKategorieIcon, offeneRueckgabeMenge, geplanteAusgabe } from "../logic.js";
@@ -18,28 +19,40 @@ import MaterialScan from "./MaterialScan.jsx";
 const zeit = (iso) => { if (!iso) return "—"; const d = new Date(iso); return isNaN(d) ? "—" : d.toLocaleDateString(activeLocale(), { day: "2-digit", month: "2-digit", year: "2-digit" }); };
 
 // Baustellen où CE MA est planifié (pour pré-remplir « auf welche Baustelle »).
-function UebergabeFoto({ fileId, name, onLoaded }) {
-  const [url, setUrl] = useState(null);
+// Aperçu INTÉGRÉ (DateiVorschau) — un lien/onglet direct vers une data:-URL est
+// bloqué par Chrome/Safari (onglet vide) → toujours ouvrir DANS l'app.
+function UebergabeFoto({ fileId, name, onLoaded, onOpen }) {
+  // undefined = en chargement · null = introuvable → on DÉBLOQUE la confirmation
+  // (sinon « Empfang bestätigen » resterait grisé pour toujours).
+  const [datei, setDatei] = useState(undefined);
+  const [fehler, setFehler] = useState(false);
   useEffect(() => { let aktiv = true;
-    if (fileId) getFile(fileId).then((f) => { if (aktiv) setUrl(f && f.data); });
+    if (!fileId) { setDatei(null); return; }
+    getFile(fileId).then((f) => { if (aktiv) setDatei(f && f.data ? f : null); })
+      .catch(() => { if (aktiv) setDatei(null); });
     return () => { aktiv = false; };
   }, [fileId]);
+  useEffect(() => { if (datei === null || fehler) onLoaded && onLoaded(); }, [datei, fehler, onLoaded]);
   if (!fileId) return null;
-  if (!url) return <div className="hint">{tt("Foto wird geladen …")}</div>;
-  return <a className="ma-mat-depot-photo" href={url} target="_blank" rel="noreferrer" title={tt("Foto groß öffnen")}>
-    <img src={url} alt={name || tt("Foto des Ablageorts")} className="mat-pruef-foto" onLoad={onLoaded} />
+  if (datei === undefined) return <div className="hint">{tt("Foto wird geladen …")}</div>;
+  if (datei === null || fehler) return <div className="warnrow">⚠ <span>{tt("Foto nicht verfügbar — bitte Material vor Ort besonders sorgfältig prüfen.")}</span></div>;
+  return <button type="button" className="ma-mat-depot-photo mat-foto-btn" title={tt("Foto groß öffnen")}
+    onClick={() => onOpen && onOpen({ ...datei, name: datei.name || name })}>
+    <img src={datei.data} alt={name || tt("Foto des Ablageorts")} className="mat-pruef-foto"
+      onLoad={onLoaded} onError={() => setFehler(true)} />
     <span>{tt("Foto des Ablageorts — antippen zum Vergrößern")}</span>
-  </a>;
+  </button>;
 }
 
-function DokumentLink({ fileId, name }) {
-  const [url, setUrl] = useState(null);
+function DokumentLink({ fileId, name, onOpen }) {
+  const [datei, setDatei] = useState(null);
   useEffect(() => { let aktiv = true;
-    if (fileId) getFile(fileId).then((f) => { if (aktiv) setUrl(f && f.data); });
+    if (fileId) getFile(fileId).then((f) => { if (aktiv) setDatei(f || null); });
     return () => { aktiv = false; };
   }, [fileId]);
   if (!fileId) return null;
-  return url ? <a className="linkbtn" href={url} target="_blank" rel="noreferrer">📎 {name || tt("Foto öffnen")}</a>
+  return (datei && datei.data)
+    ? <button type="button" className="linkbtn" onClick={() => onOpen && onOpen({ ...datei, name: datei.name || name })}>📎 {name || tt("Foto öffnen")}</button>
     : <span className="fns">{tt("Foto wird geladen …")}</span>;
 }
 
@@ -77,6 +90,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
   }, [bewegungen, rueckgaben, maId, maName]);
 
   const [scan, setScan] = useState(false);
+  const [vorschau, setVorschau] = useState(null); // { name, type, data } → DateiVorschau
   const [aktiv, setAktiv] = useState(null); // artikel
   const [aktivEinheit, setAktivEinheit] = useState(null);
   const [uebergabeDetails, setUebergabeDetails] = useState({});
@@ -124,7 +138,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
               <span>{tt("Zustand bei Ausgabe")}: <strong>{tt(b.zustand || "einsatzbereit")}</strong></span>
               <span>{tt("Nachricht")}: <strong>{b.notiz || tt("Keine Nachricht")}</strong></span>
             </div>
-            <UebergabeFoto fileId={b.fotoId} name={b.fotoName}
+            <UebergabeFoto fileId={b.fotoId} name={b.fotoName} onOpen={setVorschau}
               onLoaded={()=>setUebergabeDetails((x)=>x[b.id]?.fotoGeprueft?x:{...x,[b.id]:{...(x[b.id]||{}),fotoGeprueft:true}})} />
             <div className="hint">{tt("Prüfe Foto, Material und Nachricht. Bestätige den Empfang erst danach.")}</div>
             <select className="inp" value={uebergabeDetails[b.id]?.zustand||"einsatzbereit"} onChange={(e)=>setUebergabeDetails(x=>({...x,[b.id]:{...(x[b.id]||{}),zustand:e.target.value}}))}>
@@ -178,7 +192,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
                     ? (b.status === "akzeptiert" ? "Rückgabe akzeptiert" : b.status === "abgelehnt" ? "Rückgabe abgelehnt" : "Rückgabe in Prüfung")
                     : "mitgenommen")} · {b.baustelle || "—"}</small>
                   {b.pruefer && <small>{tt("Prüfer")}: <b>{b.pruefer}</b>{b.pruefNotiz ? ` · ${b.pruefNotiz}` : ""}</small>}
-                  {b.fotoId && <DokumentLink fileId={b.fotoId} name={b.fotoName || tt("Foto öffnen")} />}</div>
+                  {b.fotoId && <DokumentLink fileId={b.fotoId} name={b.fotoName || tt("Foto öffnen")} onOpen={setVorschau} />}</div>
                 {(b.zustand || b.notiz) && <small className="ma-mat-history-doc">
                   {b.zustand ? `${tt("Zustand")}: ${tt(b.zustand)}` : ""}{b.zustand && b.notiz ? " · " : ""}{b.notiz || ""}
                 </small>}
@@ -198,6 +212,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
           onErkannt={(id,unit) => { setScan(false); const a = inventar.find((x) => x.id === id); if (a) {setAktivEinheit(unit);setAktiv(a);} }}
           onClose={() => setScan(false)} />
       )}
+      {vorschau && <DateiVorschau file={vorschau} name={vorschau.name} onClose={() => setVorschau(null)} />}
     </div>
   );
 }
@@ -225,7 +240,10 @@ function MaMaterialSheet({ artikel, bewegungen, rueckgaben = [], maName, maId, b
     setBusy(true);
     try {
       if (typ === "nehmen") {
+        // Même contrôle que côté Lager : la Baustelle doit exister dans la
+        // planification du MA (pas de chantier fantôme par faute de frappe).
         await mat.bewegungBuchen({ artikelId: artikel.id, typ: "ausgabe", einheitNr,
+          gueltigeBaustellen: baustellen.length ? baustellen : undefined,
           baustelle, menge, wer: maName, empfaenger: maName, empfaengerId: maId, zustand, notiz });
         if(vorgabe&&onPlanMengeAendern&&Number(menge)!==Number(vorgabe.menge))onPlanMengeAendern(vorgabe,einheitNr?1:Number(menge));
         toast && toast("✓ " + tt("Mitgenommen") + " · " + menge);

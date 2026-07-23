@@ -15,6 +15,7 @@ import { clean } from "../../../lib/format.js";
 import { aktiveBaustellenNamen } from "../../../lib/woche.js";
 import { getFile } from "../../../lib/files.js";
 import ContactActions from "../../../components/ContactActions.jsx";
+import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { QrCode, druckeQrEtiketten } from "../../../components/QrCode.jsx";
 import { matDeepLink } from "../../../lib/qr.js";
 import {
@@ -35,13 +36,25 @@ function Kpi({ l, v, c }) {
     <div className="kl">{tt(l)}</div></div>);
 }
 
-function PruefFoto({ fileId, name, onLoaded }) {
-  const [url, setUrl] = useState(null);
-  useEffect(() => { let aktiv = true; if (fileId) getFile(fileId).then((f) => { if (aktiv) setUrl(f && f.data); });
+function PruefFoto({ fileId, name, onLoaded, onOpen }) {
+  // Aperçu INTÉGRÉ (DateiVorschau) — un lien direct vers une data:-URL est
+  // bloqué par les navigateurs modernes (onglet vide) → jamais de target=_blank ici.
+  // undefined = en chargement · null = introuvable/illisible → on DÉBLOQUE quand
+  // même la décision (sinon la Rückgabe resterait coincée en Prüfung pour toujours).
+  const [datei, setDatei] = useState(undefined);
+  const [fehler, setFehler] = useState(false);
+  useEffect(() => { let aktiv = true;
+    if (!fileId) { setDatei(null); return; }
+    getFile(fileId).then((f) => { if (aktiv) setDatei(f && f.data ? f : null); })
+      .catch(() => { if (aktiv) setDatei(null); });
     return () => { aktiv = false; }; }, [fileId]);
-  if (!url) return <div className="hint">{tt("Foto wird geladen …")}</div>;
-  return <a href={url} target="_blank" rel="noreferrer" title={tt("Foto groß öffnen")}>
-    <img src={url} alt={name || tt("Rückgabe-Foto")} className="mat-pruef-foto" onLoad={onLoaded} /></a>;
+  useEffect(() => { if (datei === null || fehler) onLoaded && onLoaded(); }, [datei, fehler, onLoaded]);
+  if (datei === undefined) return <div className="hint">{tt("Foto wird geladen …")}</div>;
+  if (datei === null || fehler) return <div className="warnrow">⚠ <span>{tt("Foto nicht verfügbar — Entscheidung trotzdem möglich.")}</span></div>;
+  return <button type="button" className="mat-foto-btn" title={tt("Foto groß öffnen")}
+    onClick={() => onOpen && onOpen({ ...datei, name: datei.name || name })}>
+    <img src={datei.data} alt={name || tt("Rückgabe-Foto")} className="mat-pruef-foto"
+      onLoad={onLoaded} onError={() => setFehler(true)} /></button>;
 }
 
 export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], wer, toast, openId, openEinheit=null, onOpenConsumed,
@@ -53,10 +66,10 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
     .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt))), [rueckgaben]);
   const baustellen = useMemo(() => aktiveBaustellenNamen(weeks), [weeks]);
 
-  const offen = useMemo(() => offeneRueckgaben(inventar, bewegungen, weeks), [inventar, bewegungen, weeks]);
-  const kz = useMemo(() => verfolgungKennzahlen(inventar, bewegungen, weeks), [inventar, bewegungen, weeks]);
-  const vorschlaege = useMemo(() => materialVorschlaege(inventar, bewegungen, weeks, { entscheidungen: mat.vorschlagEntscheidungen }),
-    [inventar, bewegungen, weeks, mat.vorschlagEntscheidungen]);
+  const offen = useMemo(() => offeneRueckgaben(inventar, bewegungen, weeks, new Date(), rueckgaben), [inventar, bewegungen, weeks, rueckgaben]);
+  const kz = useMemo(() => verfolgungKennzahlen(inventar, bewegungen, weeks, new Date(), rueckgaben), [inventar, bewegungen, weeks, rueckgaben]);
+  const vorschlaege = useMemo(() => materialVorschlaege(inventar, bewegungen, weeks, { entscheidungen: mat.vorschlagEntscheidungen, rueckgaben }),
+    [inventar, bewegungen, weeks, mat.vorschlagEntscheidungen, rueckgaben]);
 
   const [tab, setTab] = useState("uebersicht");
   const [aktiv, setAktiv] = useState(null);
@@ -68,6 +81,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
   const [druckWert, setDruckWert] = useState("");
   const [busyId, setBusyId] = useState(null);
   const [gepruefteUploads, setGepruefteUploads] = useState(() => new Set());
+  const [vorschau, setVorschau] = useState(null); // { name, type, data } → DateiVorschau
 
   useEffect(() => {
     if (!openId || !inventar.length) return;
@@ -133,14 +147,15 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
     } catch (e) { toast && toast(tt(e.message), "err"); }
     setBusyId(null);
   };
-  const dokumentOeffnen = async (fileId) => {
+  // Aperçu intégré (DateiVorschau) : les data:-URLs ne peuvent PAS être ouvertes
+  // dans un nouvel onglet (bloquées par Chrome/Safari) — on affiche dans l'app.
+  const dokumentOeffnen = async (fileId, name) => {
     if (!fileId) return;
-    const win = window.open("", "_blank");
     try {
       const f = await getFile(fileId);
-      if (!f || !f.data) { if (win) win.close(); return toast && toast(tt("Datei nicht gefunden"), "err"); }
-      if (win) win.location.href = f.data;
-    } catch { if (win) win.close(); toast && toast(tt("Datei konnte nicht geöffnet werden"), "err"); }
+      if (!f || !f.data) return toast && toast(tt("Datei nicht gefunden"), "err");
+      setVorschau({ ...f, name: f.name || name });
+    } catch { toast && toast(tt("Datei konnte nicht geöffnet werden"), "err"); }
   };
 
   const TABS = [
@@ -190,6 +205,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                           <span className="grow" />
                           <span className="kf-chip blau">🚧 {o.baustelle}</span>
                           {o.ueberfaellig && <span className="kf-chip rot">⏰ {tt("überfällig")}</span>}
+                          {(o.inPruefung || 0) > 0 && <span className="kf-chip orange">⏳ {o.inPruefung} {tt("in Prüfung")}</span>}
                         </div>
                         <div className="kf-item-z" style={{ flexWrap: "wrap" }}>
                           <span><b>{o.menge}</b> {tt("draußen")} · {tt("seit")} {zeit(o.seit)}</span>
@@ -226,7 +242,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                 const a = artById.get(r.artikelId);
                 return <article className="kf-item orange" key={r.id}>
                   <div className="mat-pruef-label">📸 {tt("Vom Mitarbeiter übermittelt — vor der Entscheidung prüfen")}</div>
-                  <PruefFoto fileId={r.fotoId} name={r.fotoName}
+                  <PruefFoto fileId={r.fotoId} name={r.fotoName} onOpen={setVorschau}
                     onLoaded={()=>setGepruefteUploads((s)=>{if(s.has(r.id))return s;const n=new Set(s);n.add(r.id);return n;})} />
                   <div className="kf-item-h"><b className="kf-item-t">📦 {(a && a.name) || r.artikelId}</b><span className="grow"/><span className="kf-chip orange">{tt("Prüfung")}</span></div>
                   <div className="kf-item-z"><span><b>{r.menge}</b> {(a && a.einheit) || tt("Stück")}</span><span>👤 {r.maName}</span><span>🚧 {r.baustelle}</span><span>🕒 {zeitLang(r.createdAt)}</span></div>
@@ -234,6 +250,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                     <span>{tt("Zustand bei Rückgabe")}: <b>{tt(r.zustand || "einsatzbereit")}</b></span>
                     <span>{tt("Nachricht des Mitarbeiters")}: <b>{r.notiz || tt("Keine Nachricht")}</b></span>
                   </div>
+                  {!gepruefteUploads.has(r.id) && <div className="hint">{tt("Foto wird geladen — Entscheidung erst nach Sichtprüfung möglich.")}</div>}
                   <div className="kf-lt-akt no-print">
                     <button className="btn-mini green" disabled={busyId === r.id || !gepruefteUploads.has(r.id)} onClick={() => pruefen(r, "akzeptiert")}>✓ {tt("Freigeben")}</button>
                     <button className="btn-mini red" disabled={busyId === r.id || !gepruefteUploads.has(r.id)} onClick={() => pruefen(r, "abgelehnt")}>{tt("×")} {tt("Ablehnen")}</button>
@@ -299,7 +316,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                           {b.pruefTs && <span>{zeitLang(b.pruefTs)}</span>}
                           {b.pruefNotiz && <span>{b.pruefNotiz}</span>}
                         </div>}
-                        {b.fotoId && <button className="linkbtn no-print" onClick={()=>dokumentOeffnen(b.fotoId)}>📎 {tt("Foto öffnen")}</button>}
+                        {b.fotoId && <button className="linkbtn no-print" onClick={()=>dokumentOeffnen(b.fotoId, b.fotoName)}>📎 {tt("Foto öffnen")}</button>}
                       </td>
                       {admin&&<td className="no-print"><button className="linkbtn del" onClick={()=>journalLoeschen(b)}>🗑</button></td>}
                     </tr>))}</tbody>
@@ -364,6 +381,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
           onErkannt={(id,unit) => { setScan(false); const a = inventar.find((x) => x.id === id); if (a) {setAktivEinheit(unit);setVorschlagAktion(null);setAktiv(a);} }}
           onClose={() => setScan(false)} />
       )}
+      {vorschau && <DateiVorschau file={vorschau} name={vorschau.name} onClose={() => setVorschau(null)} />}
     </div>
   );
 }

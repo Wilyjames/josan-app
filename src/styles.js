@@ -2670,6 +2670,8 @@ img,svg,canvas,video{max-width:100%;height:auto}
 }
 .mat-pruef-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
 .mat-pruef-foto{display:block;width:100%;height:190px;object-fit:cover;border-radius:12px;border:1px solid ${C.line};background:${C.lineSoft}}
+.mat-foto-btn{display:block;width:100%;padding:0;margin:0;border:none;background:none;cursor:zoom-in;text-align:inherit;font:inherit}
+.mat-foto-btn:focus-visible{outline:2px solid ${C.blue};outline-offset:2px;border-radius:12px}
 .mat-pruef-label{padding:8px 10px;border-radius:10px;background:#FFF3D6;color:#7A4B00;font-size:11px;font-weight:850}
 .mat-pruef-details,.ma-mat-handover-info{display:grid;gap:5px;padding:10px 11px;border:1px solid ${C.line};border-radius:11px;background:${C.lineSoft};font-size:11.5px;overflow-wrap:anywhere}
 .ma-mat-handover-info>b{color:${C.ink}}.ma-mat-depot-photo{display:grid;gap:5px;color:${C.blue};font-size:11px;font-weight:800;text-decoration:none}.ma-mat-depot-photo .mat-pruef-foto{height:180px}

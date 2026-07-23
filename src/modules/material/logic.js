@@ -530,7 +530,7 @@ export function baustelleEnde(weeks, baustelleName) {
 /** Rückgaben offen : chaque (article × Baustelle) encore dehors, depuis quand,
  *  et si le chantier est déjà terminé (→ à récupérer d'urgence). Tri : urgents
  *  d'abord, puis les plus anciens. */
-export function offeneRueckgaben(inventar = [], bewegungen = [], weeks = [], now = new Date()) {
+export function offeneRueckgaben(inventar = [], bewegungen = [], weeks = [], now = new Date(), rueckgaben = []) {
   const out = [];
   for (const a of inventar || []) {
     const st = artikelStand(a, bewegungen);
@@ -539,8 +539,11 @@ export function offeneRueckgaben(inventar = [], bewegungen = [], weeks = [], now
         .filter((b) => b.artikelId === a.id && b.typ !== "rueckgabe" && (clean(b.baustelle) || "—") === baustelle && b.ts)
         .map((b) => b.ts).sort();
       const ende = baustelleEnde(weeks, baustelle);
+      // Rückgaben déjà soumises à la Prüfung (photo envoyée, en attente de
+      // Freigabe) : elles ne comptent plus comme « à réclamer » à 100 %.
+      const inPruefung = Math.min(menge, offeneRueckgabeMenge(rueckgaben, { artikelId: a.id, baustelle }));
       out.push({ artikelId: a.id, name: a.name, code: matArtikelCode(a),
-        baustelle, menge, seit: ausg[0] || null, ende: ende ? ende.toISOString() : null,
+        baustelle, menge, inPruefung, seit: ausg[0] || null, ende: ende ? ende.toISOString() : null,
         ueberfaellig: !!(ende && ende < now) });
     }
   }
@@ -548,13 +551,14 @@ export function offeneRueckgaben(inventar = [], bewegungen = [], weeks = [], now
 }
 
 /** Bilan global du suivi (KPIs). */
-export function verfolgungKennzahlen(inventar = [], bewegungen = [], weeks = [], now = new Date()) {
-  const offen = offeneRueckgaben(inventar, bewegungen, weeks, now);
+export function verfolgungKennzahlen(inventar = [], bewegungen = [], weeks = [], now = new Date(), rueckgaben = []) {
+  const offen = offeneRueckgaben(inventar, bewegungen, weeks, now, rueckgaben);
   return {
     artikelDraussen: new Set(offen.map((o) => o.artikelId)).size,
     baustellenMitMaterial: new Set(offen.map((o) => o.baustelle)).size,
     mengeDraussen: Math.round(offen.reduce((s, o) => s + (o.menge || 0), 0) * 100) / 100,
     ueberfaellig: offen.filter((o) => o.ueberfaellig).length,
+    inPruefung: offen.filter((o) => (o.inPruefung || 0) > 0).length,
   };
 }
 
@@ -581,21 +585,26 @@ export function letzterEmpfaenger(bewegungen, artikelId, baustelle) {
 export const MAT_VORSCHLAG_TYP = ["rueckgabe_faellig", "nachbestellen", "ausgeben_geplant"];
 const VOR_RANG = { hoch: 0, mittel: 1, niedrig: 2 };
 
-export function materialVorschlaege(inventar = [], bewegungen = [], weeks = [], { now = new Date(), entscheidungen = {} } = {}) {
+export function materialVorschlaege(inventar = [], bewegungen = [], weeks = [], { now = new Date(), entscheidungen = {}, rueckgaben = [] } = {}) {
   const vor = [];
   const push = (v) => { if (!entscheidungen[v.key]) vor.push(v); };
 
   // 1) Rückgabe fällig — matériel dehors alors que l'Einsatz est terminé.
-  for (const o of offeneRueckgaben(inventar, bewegungen, weeks, now)) {
+  //    La part déjà soumise à la Prüfung (photo du MA en attente de Freigabe)
+  //    est déduite — sinon le radar pousse le Lager à booker un retour EN DOUBLE.
+  for (const o of offeneRueckgaben(inventar, bewegungen, weeks, now, rueckgaben)) {
     if (!o.ueberfaellig) continue;
+    const faellig = Math.round((o.menge - (o.inPruefung || 0)) * 100) / 100;
+    if (faellig <= 0) continue; // tout est déjà en Prüfung → décision, pas relance
     push({
       key: `rueckgabe_faellig|${o.artikelId}|${normName(o.baustelle)}`,
       typ: "rueckgabe_faellig", prioritaet: "hoch",
-      artikelId: o.artikelId, artikelName: o.name, baustelle: o.baustelle, menge: o.menge,
+      artikelId: o.artikelId, artikelName: o.name, baustelle: o.baustelle, menge: faellig,
       empfaenger: letzterEmpfaenger(bewegungen, o.artikelId, o.baustelle),
       titel: `${o.name} von „${o.baustelle}“ zurückholen`,
-      detail: `${o.menge} noch draußen — Einsatz laut Plan beendet${o.ende ? " (" + String(o.ende).slice(0, 10) + ")" : ""}.`,
-      aktion: { typ: "rueckgabe", artikelId: o.artikelId, baustelle: o.baustelle, menge: o.menge },
+      detail: `${faellig} noch draußen — Einsatz laut Plan beendet${o.ende ? " (" + String(o.ende).slice(0, 10) + ")" : ""}.`
+        + (o.inPruefung ? ` ${o.inPruefung} bereits zur Prüfung eingereicht.` : ""),
+      aktion: { typ: "rueckgabe", artikelId: o.artikelId, baustelle: o.baustelle, menge: faellig },
     });
   }
 
@@ -668,11 +677,22 @@ export function meinMaterial(inventar, bewegungen, maName) {
   }
   const out = [];
   for (const [k, v] of Object.entries(je)) {
-    const menge = Math.round(Math.max(0, v) * 100) / 100;
+    let menge = Math.round(Math.max(0, v) * 100) / 100;
     if (menge <= 0) continue;
     const idx = k.lastIndexOf("|");
     const artikelId = k.slice(0, idx), baustelle = k.slice(idx + 1);
     const a = invById.get(artikelId);
+    // Réconciliation : si le LAGER a repris le matériel directement (rueckgabe
+    // bookée par l'opérateur, wer ≠ MA), la part personnelle est plafonnée par
+    // ce qui est RÉELLEMENT encore dehors sur cette Baustelle — sinon la carte
+    // « Noch bei mir » (et le badge) resteraient affichés pour toujours.
+    if (a) {
+      const st = artikelStand(a, bewegungen);
+      const key = Object.keys(st.jeBaustelle).find((bb) => normName(bb) === normName(baustelle));
+      menge = Math.min(menge, key ? st.jeBaustelle[key] : 0);
+      menge = Math.round(menge * 100) / 100;
+      if (menge <= 0) continue;
+    }
     out.push({ artikelId, name: a ? a.name : artikelId, code: a ? matArtikelCode(a) : "",
       kategorie: a ? a.kategorie : "sonstiges", baustelle, menge, seit: seit[k] || null });
   }
