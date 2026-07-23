@@ -207,3 +207,7 @@ ADMINISTRATOR : accès à TOUT dans l'app et à TOUS les profils de n'importe qu
 « non ca doit etre des menus principaux..pas cacher... » / « tout ca doit etre dans le menu principal..tout le paquet führpark..et meme chez le mitarbeiter il doit pouvoir faire un anfrage... »
 
 [→ (9) TOUT le paquet Fuhrpark en MENUS PRINCIPAUX du tiroir (pas enfoui dans une vue) : Übergabe-Protokolle, Fahrzeugpostfach, Führerscheine — en plus des menus existants. (10) Le MITARBEITER peut faire une FAHRZEUG-ANFRAGE (demander un véhicule) depuis son profil — le Fuhrpark-Manager est notifié et traite la demande.]
+
+« le planner doit avoir le übersicht de la voiture..le planner doit aussi savoir qui a le führerschein ou pas..et il regarde si il a une voiture verfügbar...on doit aussi savoir si le mitarbeiter a une voirure privee ou pas..si il n a pas de voirture on voit s il ya une voiture disponible et planifie entsprechen..donc le einsatzleitung doit avoir acces au fuhrpark..et lorsqu il planifie un mitarbeiter il planifie en fonction du umkreis du chantier..que le mitarbeiter ne soit pas tres loin du chantier.. »
+
+[→ (11) PLANNER ↔ FUHRPARK : l'EINSATZLEITUNG a ACCÈS au Fuhrpark (Übersicht des voitures). En planifiant, le planner VOIT : qui a le FÜHRERSCHEIN (ou pas), qui a une voiture PRIVÉE, qui a un FIRMENWAGEN, et s'il y a une voiture VERFÜGBAR pour ceux qui n'en ont pas → planifier entsprechend. Champ « Privat-Pkw » par Mitarbeiter (Führerschein-DB). La planification respecte le UMKREIS du chantier (proximité nah/mittel/fern déjà dans l'assistant).]

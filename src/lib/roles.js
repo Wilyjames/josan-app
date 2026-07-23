@@ -62,7 +62,9 @@ export const DISPO_ALLOW={
  // (Koordinations-Cockpit), todosall (Aufgaben aller Abteilungen + zuweisen),
  // ziele (Tages-/Wochenziele), ueberwachung (Fortschritt zugewiesener Aufgaben).
  teamleiter:["koord","todosall","ziele","ueberwachung","cockpit",...STATS_BASE,"finanzen","fuel","material","matverfolgung","ln","wa","unbest","msgs","antr","notation","todos","konto","showroom"],
- einsatzleiter:["cockpit",...STATS_BASE,"matverfolgung","wa","unbest","msgs","antr","notation","todos","konto","showroom"],
+ // Wortlaut 23.07 (11) : l'Einsatzleitung a accès au FUHRPARK (Übersicht
+ // voitures, Führerscheine, protocoles) pour planifier entsprechend.
+ einsatzleiter:["cockpit",...STATS_BASE,"matverfolgung","fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzwartung","fzereignis","fzfahrten","wa","unbest","msgs","antr","notation","todos","konto","showroom"],
  // P7 : le Statistiker consolide TOUS les Kosten qui remontent (Lohn/Kraftstoff/
  // Material/kosten_positionen) avec Vorschlag de Zuordnung, calcule la rentabilité
  // par chantier (auto + Pauschal-Umlage carburant), erfasst ses propres Kosten

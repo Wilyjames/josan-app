@@ -365,13 +365,16 @@ function FuehrerscheinPanel({ fp, mitarbeiter, toast }) {
             <label className="lbl">{tt("Klasse")}<select className="inp" value={edit.klasse || "B"} onChange={(e) => setEdit({ ...edit, klasse: e.target.value })}>
               {FS_KLASSEN.map((k) => <option key={k} value={k}>{k}</option>)}</select></label>
             <label className="lbl">{tt("Gültig bis")}<input className="inp" type="date" value={edit.gueltigBis || ""} onChange={(e) => setEdit({ ...edit, gueltigBis: e.target.value })} /></label>
+            <label className="lbl fz-prot-check">{/* Wortlaut 23.07 (11) : le planner doit savoir qui a une voiture privée */}
+              <input type="checkbox" checked={!!edit.privatAuto} onChange={(e) => setEdit({ ...edit, privatAuto: e.target.checked })} />
+              <span>🚙 {tt("Hat ein PRIVATES Auto")}</span></label>
           </div>
           <div className="kf-lt-akt" style={{ marginTop: 8 }}>
             <button className="btn-prim fp-einst-btn" onClick={speichern}>{tt("Speichern")}</button>
             <button className="btn-ghost sm" onClick={() => setEdit(null)}>{tt("Abbrechen")}</button></div>
         </div>}
         <div className="table-scroll" style={{ maxHeight: 320, overflowY: "auto" }}><table className="tbl">
-          <thead><tr><th>{tt("Mitarbeiter")}</th><th>{tt("Nr.")}</th><th>{tt("Klasse")}</th><th>{tt("Gültig bis")}</th><th>{tt("Status")}</th><th className="no-print" /></tr></thead>
+          <thead><tr><th>{tt("Mitarbeiter")}</th><th>{tt("Nr.")}</th><th>{tt("Klasse")}</th><th>{tt("Gültig bis")}</th><th>{tt("Status")}</th><th>{tt("Auto")}</th><th className="no-print" /></tr></thead>
           <tbody>{liste.map((m) => {
             const f = (fp.fuehrerscheine || {})[m.id];
             const st = fuehrerscheinStatus(f);
@@ -381,7 +384,8 @@ function FuehrerscheinPanel({ fp, mitarbeiter, toast }) {
               <td className="fns">{f?.klasse || "—"}</td>
               <td className="fns">{f?.gueltigBis || "—"}</td>
               <td><span className={"kf-chip " + st.farbe}>{tt(st.label)}</span></td>
-              <td className="no-print"><button className="linkbtn" onClick={() => setEdit({ maId: m.id, nummer: f?.nummer || "", klasse: f?.klasse || "B", gueltigBis: f?.gueltigBis || "" })}>✎</button></td>
+              <td>{f?.privatAuto ? <span className="kf-chip gruen">🚙 {tt("privat")}</span> : <span className="fns">—</span>}</td>
+              <td className="no-print"><button className="linkbtn" onClick={() => setEdit({ maId: m.id, nummer: f?.nummer || "", klasse: f?.klasse || "B", gueltigBis: f?.gueltigBis || "", privatAuto: !!f?.privatAuto })}>✎</button></td>
             </tr>);
           })}</tbody></table></div>
       </div>

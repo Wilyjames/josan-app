@@ -34,7 +34,7 @@ import { KraftstoffBereich, KraftstoffLeitstand, MitAutoRecap, useLeitstand, use
 import { SakraLnBereich, LnManagementView, seedeDemoLn, seedeDemoLnManagement, seedeDemoSakraKanal, istSakra, tankbelegDateien, lnManagementRepository, TANKBELEG_ZUORDNUNG_QK } from "../modules/ln/index.js";
 import { MaChatSchichten, seedeDemoChat, chatRepository } from "../modules/chat/index.js";
 import { EingangView, BaustellenPostfach, seedeDemoDateien, useEingang } from "../modules/dateien/index.js";
-import { FuhrparkBereich, FuhrparkWaechter, FahrzeugProtokollSheet, useFuhrpark } from "../modules/fuhrpark/index.js";
+import { FuhrparkBereich, FuhrparkWaechter, FahrzeugProtokollSheet, useFuhrpark, fuehrerscheinStatus } from "../modules/fuhrpark/index.js";
 import { VerwaltungBereich, seedeDemoVerwaltung } from "../modules/verwaltung/index.js";
 import { StatistikBereich, seedeDemoStatistik } from "../modules/statistik/index.js";
 import { LohnBereich, seedeDemoLohn } from "../modules/lohn/index.js";
@@ -1495,6 +1495,17 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   // vert = bestätigt à la version courante ; les heures « bestätigt »
   // ne comptent QUE le vert ; les totaux computeWeek/Lohn restent inchangés).
   const best=useBestaetigung(week);
+  // Wortlaut 23.07 (11) : le planner voit le FUHRPARK en planifiant —
+  // Führerschein, voiture privée/de firme, véhicules encore verfügbar.
+  const fpk=useFuhrpark();
+  const freieAutos=useMemo(()=>(fpk.fahrzeuge||[]).filter(f=>!f.mitarbeiterId&&f.status==="verfuegbar"),[fpk.fahrzeuge]);
+  const autoInfoVon=(maId)=>{
+    if(!maId)return null;
+    const firmen=(fpk.fahrzeuge||[]).find(f=>f.mitarbeiterId===maId);
+    if(firmen)return{art:"firma",label:"🚗 "+firmen.kennzeichen};
+    if(((fpk.fuehrerscheine||{})[maId]||{}).privatAuto)return{art:"privat",label:"🚙 Privat"};
+    return{art:"keins",label:"⚠ kein Auto"};
+  };
   // Wortlaut : « où est-ce que la consommation de carburant et les Tankbelege
   // sont joints au Baustellenkasten ? » → le Kasten lit EN LECTURE SEULE le
   // sidecar Kraftstoff (state:fuelreq, Anfragen/Belege) + les Zuordnungen
@@ -1875,6 +1886,15 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                 {st&&<em className="fns" style={{fontStyle:"normal",color:NOTE_C[st]}}>★ {(+noten[m.id]).toFixed(1)}</em>}
                 {exp.length>0&&<span className="wchip red" title={exp.join(", ")}>{tt("⚠ Zert.")}</span>}
                 {az.length>0&&<span className="wchip amber" title="Arbeitszeitgesetz">{tt("⚠ ArbZG")}</span>}
+                {(()=>{if(!m)return null;
+                  const fs=fuehrerscheinStatus((fpk.fuehrerscheine||{})[m.id]);
+                  const ai=autoInfoVon(m.id);
+                  return<>
+                    {!fs.fahrbereit&&<span className="wchip red" title={tt(fs.label)}>🪪 {tt("kein Führerschein")}</span>}
+                    {ai&&ai.art==="firma"&&<span className="wchip green" title={tt("Firmenwagen zugeordnet")}>{ai.label}</span>}
+                    {ai&&ai.art==="privat"&&<span className="wchip green" title={tt("hat ein privates Auto")}>{ai.label}</span>}
+                    {ai&&ai.art==="keins"&&<span className="wchip amber" title={freieAutos.length?tt("Kein Auto — verfügbar im Fuhrpark:")+" "+freieAutos.map(f=>f.kennzeichen).join(", "):tt("Kein Auto — und kein Fahrzeug frei im Fuhrpark")}>{tt("⚠ kein Auto")}</span>}
+                  </>;})()}
                 {!hatSakra&&m&&isSakraFn(m.funktion)&&<span className="wchip green" title={tt("Dem Team fehlt ein Sakra — dieser Kandidat kann es stellen")}>⭐ {tt("Sakra-fähig")}</span>}
                 {!nurLesen&&<button className="btn-mini assist-plus" style={{marginLeft:"auto"}}
                   title={tt("Direkt einplanen — Zeile wird angelegt, Name gesetzt, Benachrichtigung geht raus")}
@@ -1885,6 +1905,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                 <span className={"wchip "+(hatSakra?"green":"red")}>{hatSakra?tt("⭐ Sakra ok"):tt("⚠ kein Sakra")}</span>
                 {teamKost>0&&<span className="wchip blue">💶 {tt("Team")} {euro(teamKost)}{tt("/h")}</span>}
                 <span className="wchip slate">🚗 {autos}/{team.length} {tt("mit Auto")}</span>
+                <span className={"wchip "+(freieAutos.length?"blue":"slate")} title={freieAutos.map(f=>f.kennzeichen+(f.name?" ("+f.name+")":"")).join(", ")||tt("kein Fahrzeug frei")}>🚘 {freieAutos.length} {tt("Fahrzeug(e) frei")}</span>
               </div>
               <div className="fns" style={{color:C.slate}}>🧠 {tt("Beste Vorschläge — Nähe · verfügbar · frisch · Note · günstig")}{bAddr?"":" · "+tt("Baustellen-Adresse setzen für Nähe")}</div>
               {frei.slice(0,10).map((n)=>row(n))}

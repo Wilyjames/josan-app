@@ -312,7 +312,8 @@ const kv = {
     const alt = (S.fuehrerscheine || {})[maId] || {};
     const neu = { ...alt, nummer: clean(daten?.nummer) || null, klasse: clean(daten?.klasse) || "B",
       gueltigBis: daten?.gueltigBis || null, geprueftAm: new Date().toISOString().slice(0, 10),
-      geprueftVon: clean(daten?.geprueftVon) || null };
+      geprueftVon: clean(daten?.geprueftVon) || null,
+      privatAuto: !!daten?.privatAuto }; // Wortlaut 23.07 (11) : voiture privée ?
     await sSet(FUHRPARK_KEY, { ...S, fuehrerscheine: { ...(S.fuehrerscheine || {}), [maId]: neu } });
     return neu;
   },
