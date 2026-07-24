@@ -53,9 +53,17 @@ export const MODE=HAS_WS?"team":"lokal";
 // jamais bloquant) à chaque écriture — le KV reste la vérité LUE tant que la
 // recette v2:read_from=tables n'a pas validé le module. Kill-switch sans
 // redéploiement : localStorage v2:write_to = "kv" coupe tous les miroirs.
+// ROLLBACK 24.07 (Wortlaut : « tout les demenagement des kv tables … doit
+// etre storniert par raport a la synchronisation pour chaque cathegorie ..
+// tout revient centraliser comme avant le demenagement ») : le miroir vers
+// les tables est COUPÉ par défaut. Le KV redevient l'unique magasin, comme
+// avant la bascule. Réactivation volontaire, navigateur par navigateur :
+//   localStorage.setItem("v2:write_to","tables")
+// (les tables et le backfill restent en place pour refaire la bascule plus
+//  tard — rien n'a été détruit.)
 export function dualSchreiben(){
   if(DEMO||typeof window==="undefined"||!window.storage)return false;
-  try{if(typeof localStorage!=="undefined"&&localStorage.getItem("v2:write_to")==="kv")return false;}
+  try{if(typeof localStorage!=="undefined"&&localStorage.getItem("v2:write_to")==="tables")return true;}
   catch{/* localStorage indisponible */}
-  return true;
+  return false;
 }

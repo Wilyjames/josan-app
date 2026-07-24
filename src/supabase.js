@@ -61,10 +61,15 @@ window.storage = {
 
 console.log("✅ Supabase — Mode Team + Temps réel aktiv");
 
-// Temps réel v2 (bascule 24.07) : abonnements aux TABLES elles-mêmes —
-// pas en démo (?dev=), qui tourne en mémoire sans compte connecté.
+// Temps réel v2 : abonnements aux TABLES elles-mêmes. COUPÉ par le rollback
+// du 24.07 — tout est redevenu centralisé sur le KV (dont le canal temps réel
+// app_state_rt ci-dessus assure déjà la synchronisation entre navigateurs).
+// Se réactive avec le miroir d'écriture : localStorage v2:write_to = "tables".
 try {
-  if (!/[?&]dev=/.test(window.location.search)) {
+  const tabellenModus = (() => {
+    try { return localStorage.getItem("v2:write_to") === "tables"; } catch { return false; }
+  })();
+  if (tabellenModus && !/[?&]dev=/.test(window.location.search)) {
     import("./data/realtimeTabellen.js")
       .then((m) => m.starteTabellenRealtime(supabase))
       .catch((e) => console.warn("[realtime v2]", e));
