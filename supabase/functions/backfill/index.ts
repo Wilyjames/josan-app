@@ -541,52 +541,7 @@ Deno.serve(async (req) => {
             // n'insiste pas (200 appels en échec), hint clair dans les stats.
             stats.nfHinweis = "notification_upsert fehlt — zuerst `npx supabase db push` (P9a): "
               + String(error.message).slice(0, 100);
-            // =========================================================================
-    //  PHASE 6 — LEISTUNGSNACHWEISE : state:ln (clés `${tag}|${bi}|${d}`) →
-    //  leistungsnachweise. Le rec v1 EXACT est conservé dans v2kv (P9k) : le
-    //  canal d'arrivée (hochgeladen/geprueft/whatsapp/excel) n'existe pas dans
-    //  l'enum v2 et serait perdu par un simple mapping de statut.
-    // =========================================================================
-    if (p6) await phaseLauf("p6", async () => {
-      Object.assign(stats, { lnGesamt: 0, lnUebertragen: 0, lnOhneSchicht: 0 });
-      const lnKv = (await kv("state:ln")) || {};
-      const schluessel = Object.keys(lnKv);
-      stats.lnGesamt = schluessel.length;
-      if (!schluessel.length) return;
-
-      // Statut v1 → enum v2 (les règles serveur s'appuient dessus ; v2kv garde
-      // la nuance pour l'affichage).
-      const lnStatus = (st: string) => {
-        const s = clean(st);
-        if (s === "abgelehnt") return "abgelehnt";
-        if (s === "hochgeladen" || s === "eingereicht") return "eingereicht";
-        if (s === "geprueft" || s === "whatsapp" || s === "excel" || s === "akzeptiert") return "akzeptiert";
-        return "angefordert";
-      };
-
-      for (const key of schluessel) {
-        const rec = lnKv[key];
-        if (!rec) continue;
-        // `${tag}|${bi}|${d}` — le tag ne contient pas de « | ».
-        const teile = String(key).split("|");
-        if (teile.length < 3) { stats.lnOhneSchicht = (stats.lnOhneSchicht as number) + 1; continue; }
-        const d = teile.pop(), bi = teile.pop(), tag = teile.join("|");
-        const { data: sch } = await admin.from("schichten")
-          .select("id,baustelle_id").eq("source_key", `plan:${tag}:b${bi}:t${d}`).maybeSingle();
-        if (!sch) { stats.lnOhneSchicht = (stats.lnOhneSchicht as number) + 1; continue; }
-        const { error } = await admin.from("leistungsnachweise").upsert({
-          source_key: "kv:" + key,
-          schicht_id: sch.id, baustelle_id: sch.baustelle_id,
-          status: lnStatus(rec.st),
-          eingereicht_am: rec.ts || null,
-          v2kv: rec,
-        }, { onConflict: "source_key" });
-        if (!error) stats.lnUebertragen = (stats.lnUebertragen as number) + 1;
-      }
-    });
-
-    if (Object.keys(fehler).length) stats.fehler = fehler;
-    return json({ ok: true, stats });
+            return; // phase 3 interrompue : la migration P9a manque
           }
           stats.nfEmpfaenger = (stats.nfEmpfaenger as number) + 1;
           // created_at d'origine + lu/accusé du destinataire (service_role
@@ -818,6 +773,52 @@ Deno.serve(async (req) => {
       }
     });
 
+    // =========================================================================
+    //  PHASE 6 — LEISTUNGSNACHWEISE : state:ln (clés `${tag}|${bi}|${d}`) →
+    //  leistungsnachweise. Le rec v1 EXACT est conservé dans v2kv (P9k) : le
+    //  canal d'arrivée (hochgeladen/geprueft/whatsapp/excel) n'existe pas dans
+    //  l'enum v2 et serait perdu par un simple mapping de statut.
+    // =========================================================================
+    if (p6) await phaseLauf("p6", async () => {
+      Object.assign(stats, { lnGesamt: 0, lnUebertragen: 0, lnOhneSchicht: 0 });
+      const lnKv = (await kv("state:ln")) || {};
+      const schluessel = Object.keys(lnKv);
+      stats.lnGesamt = schluessel.length;
+      if (!schluessel.length) return;
+
+      // Statut v1 → enum v2 (les règles serveur s'appuient dessus ; v2kv garde
+      // la nuance pour l'affichage).
+      const lnStatus = (st: string) => {
+        const s = clean(st);
+        if (s === "abgelehnt") return "abgelehnt";
+        if (s === "hochgeladen" || s === "eingereicht") return "eingereicht";
+        if (s === "geprueft" || s === "whatsapp" || s === "excel" || s === "akzeptiert") return "akzeptiert";
+        return "angefordert";
+      };
+
+      for (const key of schluessel) {
+        const rec = lnKv[key];
+        if (!rec) continue;
+        // `${tag}|${bi}|${d}` — le tag ne contient pas de « | ».
+        const teile = String(key).split("|");
+        if (teile.length < 3) { stats.lnOhneSchicht = (stats.lnOhneSchicht as number) + 1; continue; }
+        const d = teile.pop(), bi = teile.pop(), tag = teile.join("|");
+        const { data: sch } = await admin.from("schichten")
+          .select("id,baustelle_id").eq("source_key", `plan:${tag}:b${bi}:t${d}`).maybeSingle();
+        if (!sch) { stats.lnOhneSchicht = (stats.lnOhneSchicht as number) + 1; continue; }
+        const { error } = await admin.from("leistungsnachweise").upsert({
+          source_key: "kv:" + key,
+          schicht_id: sch.id, baustelle_id: sch.baustelle_id,
+          status: lnStatus(rec.st),
+          eingereicht_am: rec.ts || null,
+          v2kv: rec,
+        }, { onConflict: "source_key" });
+        if (!error) stats.lnUebertragen = (stats.lnUebertragen as number) + 1;
+      }
+    });
+
+
+    if (Object.keys(fehler).length) stats.fehler = fehler;
     return json({ ok: true, stats });
   } catch (e) {
     return json({ error: String((e as Error)?.message || e) }, 500);
