@@ -2412,7 +2412,8 @@ export default {
     "#8F7434": "#8F7434",
     "#B45A1B": "#B45A1B",
     "#5B3E7A": "#5B3E7A",
-    "#2F6B33": "#2F6B33"
+    "#2F6B33": "#2F6B33",
+    "Einsatztabelle": "Tableau des paris"
   },
   "en": {
     "Kontakt": "Contact",
@@ -4826,7 +4827,8 @@ export default {
     "#B45A1B": "#B45A1B",
     "#5B3E7A": "#5B3E7A",
     "#2F6B33": "#2F6B33",
-    "problem": "problem"
+    "problem": "problem",
+    "Einsatztabelle": "Betting table"
   },
   "tr": {
     "Kontakt": "İletişim",
@@ -7240,7 +7242,8 @@ export default {
     "#8F7434": "#8F7434",
     "#B45A1B": "#B45A1B",
     "#5B3E7A": "#5B3E7A",
-    "#2F6B33": "#2F6B33"
+    "#2F6B33": "#2F6B33",
+    "Einsatztabelle": "Bahis masası"
   },
   "pl": {
     "Anrufen": "Zadzwoń",
@@ -9654,7 +9657,8 @@ export default {
     "#8F7434": "#8F7434",
     "#B45A1B": "#B45A1B",
     "#5B3E7A": "#5B3E7A",
-    "#2F6B33": "#2F6B33"
+    "#2F6B33": "#2F6B33",
+    "Einsatztabelle": "Tabela zakładów"
   },
   "ro": {
     "Kontakt": "Contact",
@@ -12068,6 +12072,7 @@ export default {
     "#8F7434": "#8F7434",
     "#B45A1B": "#B45A1B",
     "#5B3E7A": "#5B3E7A",
-    "#2F6B33": "#2F6B33"
+    "#2F6B33": "#2F6B33",
+    "Einsatztabelle": "Masa de pariuri"
   }
 };

@@ -1187,6 +1187,8 @@ function KfzKostenTab({ fp, toast }) {
 //  Écran — routage par la prop `view`
 // ============================================================
 export default function FuhrparkBereich({ view, mitarbeiter, data, toast, drole = "" }) {
+  // Surcharge des droits d'écriture décidée par la direction (Wortlaut).
+  const schreibRechte = (data && data.stammdaten && data.stammdaten.schreibrechte) || null;
   const fp = useFuhrpark();
   const ma = mitarbeiter || [];
   if (fp.laedt) return <div className="hint">{tt("Wird geladen …")}</div>;
@@ -1197,7 +1199,7 @@ export default function FuhrparkBereich({ view, mitarbeiter, data, toast, drole 
   // l'utilisateur cliquer sur des boutons qui échoueraient.
   //   <fieldset disabled> désactive TOUS les contrôles descendants — aucun
   //   bouton d'écriture ne peut être oublié, y compris ceux ajoutés plus tard.
-  const nurLesen = !darfFuhrparkSchreiben(drole);
+  const nurLesen = !darfFuhrparkSchreiben(drole, schreibRechte);
   // Wortlaut 24.07 : toute Zuordnung porte le NOM de qui l'a faite + la DATE.
   const akteur = DROLE_LABEL[drole] || tt("Fuhrpark");
   const inhalt = (() => {

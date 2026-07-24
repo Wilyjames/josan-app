@@ -145,4 +145,52 @@ export const msgTopic=(m)=>(m&&m.topic)||"allgemein";
 //    d'écriture sont neutralisées pour ces profils.
 // ------------------------------------------------------------
 export const FUHRPARK_SCHREIBT = ["master", "chefin", "fuhrpark"];
-export const darfFuhrparkSchreiben = (drole) => FUHRPARK_SCHREIBT.includes(drole);
+
+// ============================================================
+//  Droits d'écriture CONFIGURABLES (Wortlaut : « c'est la règle standard mais
+//  la règle d'accès et d'écriture en détail du tableau de planification peut
+//  être changée par l'administrateur, le geschäftsführer ou le chef d'équipe »).
+//
+//  Les listes ci-dessus restent la règle STANDARD. Une surcharge enregistrée
+//  (Stammdaten → schreibrechte) la remplace domaine par domaine. Deux garde-fous
+//  qui ne se négocient pas :
+//   · l'Administrator n'est JAMAIS retirable — sinon un réglage malheureux
+//     verrouille l'app sans personne pour la déverrouiller ;
+//   · une surcharge vide ou illisible retombe sur la règle standard, jamais
+//     sur « personne ne peut écrire ».
+// ============================================================
+export const SCHREIB_BEREICHE = {
+  plan:     { label: "Einsatztabelle", standard: DISPO_PLAN_SCHREIBT },
+  material: { label: "Material", standard: MATERIAL_SCHREIBT },
+  fuhrpark: { label: "Fuhrpark", standard: FUHRPARK_SCHREIBT },
+};
+/** Profils autorisés à MODIFIER les droits d'écriture (Wortlaut). */
+export const DARF_RECHTE_AENDERN = ["master", "chefin", "teamleiter"];
+
+/** Liste effective pour un domaine : surcharge si valable, sinon standard. */
+export function schreibRollen(bereich, overrides) {
+  const def = SCHREIB_BEREICHE[bereich];
+  if (!def) return [];
+  const roh = overrides && overrides[bereich];
+  if (!Array.isArray(roh) || !roh.length) return def.standard;
+  const gueltig = roh.filter((r) => DISPO_ALLOW[r]);
+  if (!gueltig.length) return def.standard; // surcharge inexploitable
+  return gueltig.includes("master") ? gueltig : ["master", ...gueltig];
+}
+
+/** Ce profil peut-il écrire dans ce domaine ? */
+export function darfSchreiben(bereich, drole, overrides) {
+  return schreibRollen(bereich, overrides).includes(drole);
+}
+
+/** Une surcharge est-elle acceptable ? (message d'erreur, ou null si OK) */
+export function schreibRechteFehler(bereich, rollen) {
+  if (!SCHREIB_BEREICHE[bereich]) return "Unbekannter Bereich";
+  if (!Array.isArray(rollen)) return "Rollenliste fehlt";
+  const unbekannt = rollen.filter((r) => !DISPO_ALLOW[r]);
+  if (unbekannt.length) return "Unbekannte Rolle: " + unbekannt.join(", ");
+  return null;
+}
+
+export const darfFuhrparkSchreiben = (drole, overrides) =>
+  darfSchreiben("fuhrpark", drole, overrides);

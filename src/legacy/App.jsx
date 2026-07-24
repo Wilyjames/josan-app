@@ -19,7 +19,7 @@ import StabilesFeld from "../components/StabilesFeld.jsx";
 import DurchfuehrungBoard from "../modules/durchfuehrung/components/DurchfuehrungBoard.jsx";
 import MaSearch from "../components/MaSearch.jsx";
 import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataUrl } from "../lib/files.js";
-import { DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, vornameVon, DISPO_ALLOW, DISPO_PLAN_SCHREIBT, MATERIAL_SCHREIBT, BILANZ_SECS, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER, droleListe } from "../lib/roles.js";
+import { DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, vornameVon, DISPO_ALLOW, darfSchreiben, BILANZ_SECS, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER, droleListe } from "../lib/roles.js";
 import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setPausenregel, normSd, isSakraFn, netMinutes, maByName, rateFor } from "../lib/lohn.js";
 import { PSA_BASE, PSA, SAFE_BASE, SAFE, psaFor, safeFor } from "../lib/psa.js";
 import { FUNKTIONEN, STATUS, MAT_STATUS, packWeek, unpackWeek, emptyBlock, weekEinsaetze, blockDays, computeWeek, allEinsaetze, weekIndexForDate, sakraOf, buildAbsences, isAbsent, nextShifts, buildICS, weekAuslastung, auslastungStufe, AUSLASTUNG_SEUIL_H, noteStufe, aktiveBaustellenNamen, setDurchfuehrung } from "../lib/woche.js";
@@ -1563,11 +1563,16 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   // l'ÉCRITURE de la mosaïque reste réservée à einsatzleiter/master/chefin
   // (DISPO_PLAN_SCHREIBT). Les autres = LECTURE SEULE. Exception §3.2 : le
   // profil Kraftstoff écrit sa seule colonne « mit Auto » (kannAuto ci-dessous).
-  const nurLesen=!DISPO_PLAN_SCHREIBT.includes(drole);
+  // Wortlaut : « la règle d'accès et d'écriture en détail du tableau de
+  // planification peut être changée par l'administrateur, le geschäftsführer ou
+  // le chef d'équipe » → surcharge enregistrée dans les Stammdaten ; sans
+  // surcharge, la règle standard s'applique à l'identique.
+  const schreibRechte=(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null;
+  const nurLesen=!darfSchreiben("plan",drole,schreibRechte);
   const kannAuto=drole==="kraftstoff"; // colonne « mit Auto » réservée au Kraftstoff
   // Material : le Material-Manager (+ planificateurs) édite la mosaïque matériel
   // même si le reste du plan lui est en lecture seule (Wortlaut 19.07).
-  const kannMaterial=MATERIAL_SCHREIBT.includes(drole);
+  const kannMaterial=darfSchreiben("material",drole,schreibRechte);
   // A2 : à la LECTURE du planning, réconcilie les absences avec les Zuweisungen
   // vertes — une Zuweisung bestätigt dont le MA est absent (Urlaub/Krank genehmigt
   // ou state:verf 'nein') repasse en « pendeln », un planungs_fall documente le
