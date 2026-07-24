@@ -11,7 +11,7 @@ import { LANG, tt, ttFor, LANGS, setActiveLang, activeLocale } from "../i18n.js"
 import { supabase } from "../supabase.js";
 import { DAYS, DAYS_S, isoWeek, dateLabel, isoDay, weekTagFor, weekLabel, dayDate, revDate, today0, monthKey, monthLabel } from "../lib/dates.js";
 import { emLow, tsLabel, clean, isX, euro, parseHM, fmtH, initials, normTel, waLink, slug, uid, fmtCountdown } from "../lib/format.js";
-import { HAS_WS, DEMO, setDemo, sGet, sSet, MODE, istEigeneSchreibung } from "../lib/storage.js";
+import { HAS_WS, DEMO, setDemo, sGet, sSet, MODE } from "../lib/storage.js";
 import { distanceKm, naehe, NAEHE_BONUS } from "../lib/geo.js";
 import GlobalSearch from "../components/GlobalSearch.jsx";
 import DateiVorschau from "../components/DateiVorschau.jsx";
@@ -566,13 +566,14 @@ export default function App({account,onSignOut}={}){
       // Les semaines font partie du même graphe de données que Material/QR :
       // une modification distante du planning doit donc remplacer la copie
       // React locale, pas seulement invalider un badge.
-      // (a) une sauvegarde est encore en attente -> des frappes ne sont pas
-      //     encore parties : les ecraser ferait disparaitre des caracteres ;
-      // (b) l'evenement est l'ECHO de notre propre ecriture -> rien de neuf a
-      //     lire, et le relire ramenerait une version plus ancienne.
-      const offeneEingabe=Object.keys(saveT.current||{}).length>0;
-      const eigenerEcho=!!key&&istEigeneSchreibung(key);
-      if((tout||key==="plan:index"||key.startsWith("plan:week:"))&&!offeneEingabe&&!eigenerEcho){
+      // ROLLBACK 24.07 : le garde-fou anti-echo pose plus tot est RETIRE — il
+      // etait la seule modification touchant la SYNCHRONISATION elle-meme, et
+      // Wilfrid signale que plus rien ne se synchronise. On revient au
+      // comportement exact d'avant : toute notification de changement relit les
+      // semaines. (Le correctif de saisie sera repose autrement, apres
+      // diagnostic — voir plus bas : la protection PENDANT la frappe reste,
+      // elle, assuree par le champ non controle.)
+      if(tout||key==="plan:index"||key.startsWith("plan:week:")){
         const idx=await planungRepository.listWeeks();const weeks=[];
         for(const tag of idx||[]){const w=await planungRepository.readWeek(tag);if(w)weeks.push(w);}
         setData(d=>d?{...d,weeks}:d);setWi(i=>Math.max(0,Math.min(i,Math.max(0,weeks.length-1))));
