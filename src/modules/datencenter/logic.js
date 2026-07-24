@@ -20,15 +20,69 @@ import { herkunftText } from "../../lib/herkunft.js";
 /** Catégories automatiques. `ord` = ordre d'affichage par défaut, que
  *  l'utilisateur peut réordonner (Wortlaut : « on peut nous meme modifier le
  *  sortierung »). */
+//  `rollen` (repris de l'Eingang, Wortlaut 24.07 : « regarde le concept
+//  derriere eingang..copie le dans datacenter et efface eingang ») : les
+//  profils Dispo à qui CETTE catégorie appartient. Les profils au droit de
+//  regard global (ALLES_ROLLEN) voient tout. Le routage n'est PAS une
+//  restriction de sécurité — c'est un classement : chacun trouve d'abord ce
+//  qui le concerne, sans fouiller les documents des autres services.
 export const KATEGORIEN = [
-  { id: "ln",         label: "Leistungsnachweise", ic: "📄", ord: 10 },
-  { id: "rechnung",   label: "Rechnungen",         ic: "🧾", ord: 20 },
-  { id: "tankbeleg",  label: "Tankbelege",         ic: "⛽", ord: 30 },
-  { id: "fahrzeug",   label: "Fahrzeug-Dokumente", ic: "🚐", ord: 40 },
-  { id: "protokoll",  label: "Übergabe-Protokolle", ic: "✍️", ord: 50 },
-  { id: "ma_dokument", label: "Mitarbeiter-Dokumente", ic: "🎓", ord: 60 },
-  { id: "sonstiges",  label: "Sonstiges",          ic: "📎", ord: 99 },
+  { id: "ln",          label: "Leistungsnachweise",     ic: "📄", ord: 10, rollen: ["lnb"] },
+  { id: "rechnung",    label: "Rechnungen",             ic: "🧾", ord: 20, rollen: ["lnb"] },
+  { id: "tankbeleg",   label: "Tankbelege",             ic: "⛽", ord: 30, rollen: ["kraftstoff", "lnb"] },
+  { id: "anfrage",     label: "Kraftstoff-Anfragen",    ic: "📎", ord: 35, rollen: ["kraftstoff"] },
+  { id: "fahrzeug",    label: "Fahrzeug-Dokumente",     ic: "🚐", ord: 40, rollen: ["fuhrpark"] },
+  { id: "protokoll",   label: "Übergabe-Protokolle",    ic: "✍️", ord: 50, rollen: ["fuhrpark"] },
+  { id: "ma_dokument", label: "Mitarbeiter-Dokumente",  ic: "🎓", ord: 60, rollen: ["verwaltung"] },
+  { id: "au",          label: "Krank- & Urlaubsnachweise", ic: "🩺", ord: 65, rollen: ["verwaltung"] },
+  { id: "lohn",        label: "Lohnabrechnungen",       ic: "💶", ord: 70, rollen: ["lohn"] },
+  { id: "foto",        label: "Baustellen-Fotos",       ic: "📷", ord: 80, rollen: ["einsatzleiter"] },
+  { id: "sonstiges",   label: "Sonstiges",              ic: "📎", ord: 99, rollen: [] },
 ];
+
+/** Profils au droit de regard global — ils voient TOUTES les catégories. */
+export const ALLES_ROLLEN = ["master", "chefin", "teamleiter"];
+
+/** Catégories qui « appartiennent » à un profil (routage repris de l'Eingang). */
+export function kategorienFuer(drole) {
+  if (!drole || ALLES_ROLLEN.includes(drole)) return KATEGORIEN.map((k) => k.id);
+  const eigene = KATEGORIEN.filter((k) => (k.rollen || []).includes(drole)).map((k) => k.id);
+  // Un profil sans domaine propre n'est pas laissé devant un centre vide.
+  return eigene.length ? eigene : KATEGORIEN.map((k) => k.id);
+}
+
+// ------------------------------------------------------------
+//  Cycle de vie d'une pièce reçue — repris tel quel de l'Eingang, y compris
+//  le sidecar state:dateien_status : les statuts DÉJÀ saisis par les profils
+//  restent valables, rien n'est perdu à la fusion.
+// ------------------------------------------------------------
+export const BEARB_STATUS = ["neu", "in_bearbeitung", "bearbeitet", "archiviert"];
+export const BEARB_META = {
+  neu:            { label: "Neu",            ic: "●", chip: "blue" },
+  in_bearbeitung: { label: "In Bearbeitung", ic: "◐", chip: "amber" },
+  bearbeitet:     { label: "Bearbeitet",     ic: "✓", chip: "green" },
+  archiviert:     { label: "Archiviert",     ic: "📦", chip: "slate" },
+};
+export const bearbMeta = (s) => BEARB_META[s] || BEARB_META.neu;
+
+/** Statut de traitement effectif : le suivi saisi, sinon celui déduit de la
+ *  source (un LN accepté arrive « bearbeitet », pas « neu »). */
+export function bearbStatusVon(dok, statusOverlay = {}) {
+  const o = statusOverlay && dok && statusOverlay[dok.id];
+  return (o && o.status) || (dok && dok.startStatus) || "neu";
+}
+
+/** Compteurs par statut — bandeau KPI + badge de navigation. */
+export function bearbBilanz(dokumente) {
+  const z = { gesamt: 0, neu: 0, in_bearbeitung: 0, bearbeitet: 0, archiviert: 0 };
+  for (const d of dokumente || []) {
+    z.gesamt++;
+    const st = d.bearbStatus || "neu";
+    if (z[st] != null) z[st]++;
+  }
+  z.offen = z.neu + z.in_bearbeitung;
+  return z;
+}
 export const katMeta = (id) => KATEGORIEN.find((k) => k.id === id) || KATEGORIEN[KATEGORIEN.length - 1];
 
 const iso = (x) => {
@@ -38,19 +92,28 @@ const iso = (x) => {
 };
 
 /** Un document du centre : forme unique quelle que soit son origine. */
-const dok = ({ id, dateiId, name, kategorie, bezug, datum, wer, herkunft }) => ({
+const dok = ({ id, dateiId, name, kategorie, bezug, datum, wer, herkunft, startStatus }) => ({
   id, dateiId: dateiId || null,
   name: clean(name) || "Dokument",
   kategorie, bezug: clean(bezug) || "",
   datum: iso(datum), wer: clean(wer) || "",
   herkunft, // écran d'origine — sert au clic « ouvrir la source »
+  // Statut de DÉPART déduit de la source (concept Eingang) : une pièce déjà
+  // traitée en amont n'arrive pas « neu » dans la corbeille de quelqu'un.
+  startStatus: startStatus || "neu",
 });
 
 /** Agrégation de TOUTES les sources. Chaque paramètre est optionnel : le
  *  centre affiche ce qui est disponible (un profil qui n'a pas accès au
  *  Fuhrpark ne fournit simplement pas ces documents). */
-export function sammleDokumente({ weeks = [], lnState = {}, fuelreq = null, fuhrpark = null, verwaltung = null } = {}) {
+export function sammleDokumente({ weeks = [], lnState = {}, fuelreq = null, fuhrpark = null,
+  verwaltung = null, antraege = [], qualis = [], lohn = [], fotos = {}, rechnungZuordnung = {} } = {}) {
   const out = [];
+  const wochenTitel = (tag, bi) => {
+    const w = (weeks || []).find((x) => x && x.tag === tag);
+    const b = w && w.blocks && w.blocks[Number(bi)];
+    return b ? ((b.titles || []).find(Boolean) || "") : "";
+  };
 
   // (1) Leistungsnachweise — state:ln, clé `${tag}|${bi}|${d}`.
   for (const [key, rec] of Object.entries(lnState || {})) {
@@ -64,6 +127,8 @@ export function sammleDokumente({ weeks = [], lnState = {}, fuelreq = null, fuhr
       kategorie: "ln", bezug: titel || tag,
       datum: rec.ts || (w && w.monday ? dayDate(w.monday, Number(d)) : null),
       wer: rec.wer, herkunft: { view: "ln", key },
+      startStatus: (rec.st === "geprueft" || rec.st === "akzeptiert") ? "bearbeitet"
+        : rec.st === "abgelehnt" ? "in_bearbeitung" : "neu",
     }));
   }
 
@@ -76,6 +141,32 @@ export function sammleDokumente({ weeks = [], lnState = {}, fuelreq = null, fuhr
       name: b.fname || `Tankbeleg ${b.belegBetrag != null ? b.belegBetrag + " €" : ""}`,
       kategorie: "tankbeleg", bezug: b.note || "",
       datum: b.createdAt, wer: b.erfasstVon, herkunft: { view: "fuel", id: b.id },
+      startStatus: (b.status === "geprueft" || b.status === "abgeschlossen") ? "bearbeitet" : "neu",
+    }));
+  }
+
+  // (2b) Pièces jointes des Kraftstoff-Anfragen (catégorie reprise de l'Eingang).
+  for (const a of Array.isArray(fr.anfragen) ? fr.anfragen : []) {
+    const fid = a && (a.dateiId || a.datei);
+    if (!fid) continue;
+    out.push(dok({
+      id: "anf:" + a.id, dateiId: fid, name: a.fname || "Anhang Anfrage",
+      kategorie: "anfrage", bezug: a.zielAdresse || a.besonderheitGrund || "",
+      datum: a.createdAt, wer: a.name || "", herkunft: { view: "fuel", id: a.id },
+    }));
+  }
+
+  // (2c) Rechnungen — la catégorie existait sans jamais être alimentée : les
+  //      Rechnungs-Zuordnungen portent le n° et la pièce du Registre.
+  for (const [key, rec] of Object.entries(rechnungZuordnung || {})) {
+    if (!rec || (!rec.nr && !rec.dateiId)) continue;
+    const [tag, bi] = String(key).split("|");
+    out.push(dok({
+      id: "re:" + key, dateiId: rec.dateiId || null,
+      name: rec.fname || ("Rechnung " + (rec.nr || "")),
+      kategorie: "rechnung", bezug: wochenTitel(tag, bi) || tag,
+      datum: rec.ts, wer: rec.von || rec.akteur || "",
+      herkunft: { view: "ln", key }, startStatus: "bearbeitet",
     }));
   }
 
@@ -117,6 +208,53 @@ export function sammleDokumente({ weeks = [], lnState = {}, fuelreq = null, fuhr
       datum: d.ausgestelltAm || d.createdAt, wer: "",
       herkunft: { view: "stamm", id: d.mitarbeiterId },
     }));
+  }
+
+  // (7) Krank-/Urlaubsnachweise — state:antraege (catégorie de l'Eingang).
+  for (const a of Array.isArray(antraege) ? antraege : []) {
+    if (!a || !a.fileId) continue;
+    out.push(dok({
+      id: "au:" + a.id, dateiId: a.fileId,
+      name: a.fname || (a.typ === "krank" ? "Krankmeldung / AU" : "Nachweis"),
+      kategorie: "au", bezug: a.art || a.typ || "Antrag",
+      datum: a.erstellt, wer: a.name || "", herkunft: { view: "antr", id: a.id },
+      startStatus: a.status === "genehmigt" ? "bearbeitet"
+        : a.status === "abgelehnt" ? "archiviert" : "neu",
+    }));
+  }
+
+  // (8) Dokumente & Scheine — state:qualis.
+  for (const q of Array.isArray(qualis) ? qualis : []) {
+    if (!q || !q.fileId) continue;
+    out.push(dok({
+      id: "quali:" + q.id, dateiId: q.fileId, name: q.fname || q.name || "Dokument",
+      kategorie: "ma_dokument", bezug: q.name || "",
+      datum: q.erstellt, wer: q.name || "", herkunft: { view: "dokumente", id: q.id },
+    }));
+  }
+
+  // (9) Lohnabrechnungen — state:lohn.
+  for (const l of Array.isArray(lohn) ? lohn : []) {
+    if (!l || !l.fileId) continue;
+    out.push(dok({
+      id: "lohn:" + l.id, dateiId: l.fileId,
+      name: l.fname || ("Lohnabrechnung" + (l.monat ? " " + l.monat : "")),
+      kategorie: "lohn", bezug: l.monat || "",
+      datum: l.ts || l.erstellt, wer: l.name || "", herkunft: { view: "lohn", id: l.id },
+    }));
+  }
+
+  // (10) Baustellen-Fotos — sidecar state:baustellenfotos, clé = `${tag}|${bi}`.
+  for (const [baustelleKey, liste] of Object.entries(fotos || {})) {
+    const [tag, bi] = String(baustelleKey).split("|");
+    for (const f of Array.isArray(liste) ? liste : []) {
+      if (!f || !f.fileId) continue;
+      out.push(dok({
+        id: "foto:" + f.id, dateiId: f.fileId, name: f.name || "Foto",
+        kategorie: "foto", bezug: wochenTitel(tag, bi) || f.note || "",
+        datum: f.ts, wer: f.von || "", herkunft: { view: "postfach", key: baustelleKey },
+      }));
+    }
   }
 
   return out;
@@ -181,18 +319,32 @@ export function zaehleNachKategorie(dokumente) {
  *  re-classement et retrait vivent DANS le centre — jamais dans le domaine
  *  d'origine. Les données métier restent donc intactes, et l'opération est
  *  réversible. `papierkorb: true` renvoie au contraire les seuls retirés. */
-export function wendeOverlayAn(dokumente, overlay = {}, { papierkorb = false } = {}) {
+export function wendeOverlayAn(dokumente, overlay = {}, { papierkorb = false, statusOverlay = {} } = {}) {
   const out = [];
   for (const d of dokumente || []) {
     const o = overlay[d.id];
     const geloescht = !!(o && o.geloescht);
     if (geloescht !== papierkorb) continue;
-    out.push(o
+    const basis = o
       ? { ...d, name: o.name || d.name, kategorie: o.kategorie || d.kategorie,
         bearbeitet: !!(o.name || o.kategorie), geloescht,
         // Wortlaut 24.07 : qui a re-classé/renommé ce document, et quand.
         zuordnungHerkunft: herkunftText(o) }
-      : d);
+      : d;
+    // Cycle de vie repris de l'Eingang (sidecar state:dateien_status).
+    out.push({ ...basis, bearbStatus: bearbStatusVon(basis, statusOverlay) });
   }
   return out;
+}
+
+/** Filtre « mon domaine » — routage par profil hérité de l'Eingang. */
+export function nurMeineKategorien(dokumente, drole) {
+  const erlaubt = new Set(kategorienFuer(drole));
+  return (dokumente || []).filter((d) => erlaubt.has(d.kategorie));
+}
+
+/** Badge de navigation : pièces du domaine du profil encore à traiter. */
+export function datencenterBadge(dokumente, drole) {
+  return nurMeineKategorien(dokumente, drole)
+    .filter((d) => (d.bearbStatus || "neu") === "neu" || d.bearbStatus === "in_bearbeitung").length;
 }

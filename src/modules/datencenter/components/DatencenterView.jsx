@@ -8,10 +8,11 @@
 // ============================================================
 import { useState } from "react";
 import { DROLE_LABEL } from "../../../lib/roles.js";
+import { C } from "../../../styles.js";
 import { tt, activeLocale } from "../../../i18n.js";
 import { getFile, downloadDataUrl } from "../../../lib/files.js";
 import { useDatencenter } from "../hooks.js";
-import { KATEGORIEN, SORT_FELDER, katMeta, kategorieReihenfolge } from "../logic.js";
+import { KATEGORIEN, SORT_FELDER, katMeta, kategorieReihenfolge, BEARB_STATUS, bearbMeta } from "../logic.js";
 
 const datumLabel = (iso) => {
   if (!iso) return "—";
@@ -21,7 +22,7 @@ const datumLabel = (iso) => {
 };
 
 export default function DatencenterView({ data, toast, drole = "" }) {
-  const dz = useDatencenter((data && data.weeks) || []);
+  const dz = useDatencenter((data && data.weeks) || [], { drole });
   // Wortlaut 24.07 : toute Zuordnung (ici : classer / renommer une pièce)
   // porte le NOM de qui l'a faite et la DATE.
   const akteur = DROLE_LABEL[drole] || tt("Datencenter");
@@ -82,7 +83,34 @@ export default function DatencenterView({ data, toast, drole = "" }) {
             🗑 {tt("Papierkorb")}{dz.imPapierkorb ? ` (${dz.imPapierkorb})` : ""}</button>
         </div>
         <div className="sec-b">
-          <div className="hint">{tt("Alle Dokumente der App an einem Ort — automatisch nach Herkunft klassiert. Sortierung und Reihenfolge der Kategorien sind frei einstellbar und bleiben gespeichert.")}</div>
+          <div className="hint">{tt("Alle Dokumente der App an einem Ort — automatisch nach Herkunft klassiert. Sortierung und Reihenfolge der Kategorien sind frei einstellbar und bleiben gespeichert. Jedes Profil sieht zuerst seinen eigenen Bereich (Posteingang) und kann jederzeit auf das ganze Haus umschalten.")}</div>
+
+          {/* Posteingang : Bearbeitungsstand — Konzept aus dem früheren
+              „Eingang", der hier aufgegangen ist. */}
+          <div className="kpis" style={{ marginTop: 10 }}>
+            <div className="kpi"><div className="ka" style={{ background: C.blue }} />
+              <div className="kpi-row"><div className="kv">{dz.bilanz.neu}</div></div>
+              <div className="kl">{tt("Neu")}</div></div>
+            <div className="kpi"><div className="ka" style={{ background: C.amber }} />
+              <div className="kpi-row"><div className="kv">{dz.bilanz.in_bearbeitung}</div></div>
+              <div className="kl">{tt("In Bearbeitung")}</div></div>
+            <div className="kpi"><div className="ka" style={{ background: C.green }} />
+              <div className="kpi-row"><div className="kv">{dz.bilanz.bearbeitet}</div></div>
+              <div className="kl">{tt("Bearbeitet")}</div></div>
+            <div className="kpi"><div className="ka" style={{ background: C.slate }} />
+              <div className="kpi-row"><div className="kv">{dz.bilanz.archiviert}</div></div>
+              <div className="kl">{tt("Archiviert")}</div></div>
+          </div>
+
+          <div className="kf-lt-akt no-print" style={{ marginTop: 8, flexWrap: "wrap", gap: 6 }}>
+            <button className={"btn-ghost sm" + (dz.nurMeine ? " fp-typ-on" : "")}
+              onClick={() => dz.setNurMeine(true)}>📥 {tt("Mein Bereich")}</button>
+            <button className={"btn-ghost sm" + (dz.nurMeine ? "" : " fp-typ-on")}
+              onClick={() => dz.setNurMeine(false)}>🗄 {tt("Ganzes Haus")}</button>
+            <button className={"btn-ghost sm" + (dz.nurOffen ? " fp-typ-on" : "")}
+              onClick={() => dz.setNurOffen(!dz.nurOffen)}>
+              ● {tt("Nur unerledigte")}{dz.bilanz.offen ? ` (${dz.bilanz.offen})` : ""}</button>
+          </div>
 
           {/* Recherche + tri */}
           <div className="kf-lt-akt no-print" style={{ marginTop: 10, flexWrap: "wrap", gap: 6 }}>
@@ -134,7 +162,7 @@ export default function DatencenterView({ data, toast, drole = "" }) {
             <div className="table-scroll" style={{ marginTop: 10 }}>
               <table className="tbl"><thead><tr>
                 <th>{tt("Kategorie")}</th><th>{tt("Dokument")}</th><th>{tt("Zuordnung")}</th>
-                <th>{tt("Datum")}</th><th>{tt("Von")}</th><th />
+                <th>{tt("Datum")}</th><th>{tt("Von")}</th><th>{tt("Stand")}</th><th />
               </tr></thead><tbody>
                 {dz.sichtbar.map((d) => (
                   <tr key={d.id}>
@@ -145,6 +173,13 @@ export default function DatencenterView({ data, toast, drole = "" }) {
                     <td>{d.bezug || "—"}</td>
                     <td>{datumLabel(d.datum)}</td>
                     <td>{d.wer || "—"}</td>
+                    <td className="no-print">
+                      <select className="inp" style={{ minWidth: 130 }} value={d.bearbStatus || "neu"}
+                        onChange={(e) => dz.bearbStatusSetzen(d.id, e.target.value, akteur)}>
+                        {BEARB_STATUS.map((st) =>
+                          <option key={st} value={st}>{bearbMeta(st).ic + " " + tt(bearbMeta(st).label)}</option>)}
+                      </select>
+                    </td>
                     <td className="no-print">
                       {d.dateiId
                         ? <button className="linkbtn" onClick={() => ansehen(d)}>👁 {tt("Ansehen")}</button>

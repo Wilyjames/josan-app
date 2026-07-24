@@ -112,12 +112,77 @@ describe("couche document — Wortlaut : « sans que ça ne change les données 
     expect(wendeOverlayAn(d, { [ln.id]: { geloescht: false } }).find((x) => x.id === ln.id)).toBeTruthy();
   });
 
-  it("sans overlay, les documents sortent inchangés", () => {
+  it("sans overlay, aucune donnée du document n'est modifiée", () => {
     const d = sammleDokumente(quellen());
-    expect(wendeOverlayAn(d, {})).toEqual(d);
+    const out = wendeOverlayAn(d, {});
+    // Seul le statut de traitement s'ajoute (cycle de vie repris de l'Eingang) ;
+    // la pièce elle-même — nom, catégorie, date, source — reste intacte.
+    const ohneStatus = out.map((x) => { const y = { ...x }; delete y.bearbStatus; return y; });
+    expect(ohneStatus).toEqual(d);
+    expect(out.every((x) => x.bearbStatus === (x.startStatus || "neu"))).toBe(true);
   });
 
   it("une catégorie inconnue retombe sur « Sonstiges » au lieu de planter", () => {
     expect(katMeta("bidon").id).toBe("sonstiges");
+  });
+});
+
+// ============================================================
+//  Concept repris de l'Eingang (Wortlaut 24.07 : « regarde le concept
+//  derriere eingang..copie le dans datacenter et efface eingang »).
+//  Ce que l'Eingang apportait et qui ne doit PAS avoir disparu :
+//  routage par domaine du profil, cycle de vie, badge des pièces à traiter.
+// ============================================================
+import {
+  kategorienFuer, ALLES_ROLLEN, nurMeineKategorien, bearbStatusVon,
+  bearbBilanz, datencenterBadge, bearbMeta,
+} from "../logic.js";
+
+describe("routage par profil — chacun trouve d'abord son domaine", () => {
+  it("un profil métier ne voit que SES catégories", () => {
+    expect(kategorienFuer("kraftstoff").sort()).toEqual(["anfrage", "tankbeleg"]);
+    expect(kategorienFuer("lohn")).toEqual(["lohn"]);
+    expect(kategorienFuer("fuhrpark").sort()).toEqual(["fahrzeug", "protokoll"]);
+  });
+
+  it("les profils au droit de regard global voient TOUT", () => {
+    for (const r of ALLES_ROLLEN) expect(kategorienFuer(r).length).toBe(KATEGORIEN.length);
+  });
+
+  it("un profil sans domaine propre n'est pas laissé devant un centre vide", () => {
+    expect(kategorienFuer("unbekannt").length).toBe(KATEGORIEN.length);
+  });
+
+  it("le filtre applique ce routage", () => {
+    const docs = [{ kategorie: "tankbeleg" }, { kategorie: "lohn" }, { kategorie: "ln" }];
+    expect(nurMeineKategorien(docs, "kraftstoff")).toEqual([{ kategorie: "tankbeleg" }]);
+    expect(nurMeineKategorien(docs, "master")).toHaveLength(3);
+  });
+});
+
+describe("cycle de vie — repris tel quel, sidecar inchangé", () => {
+  it("sans suivi saisi, on garde le statut déduit de la source", () => {
+    expect(bearbStatusVon({ id: "x", startStatus: "bearbeitet" }, {})).toBe("bearbeitet");
+    expect(bearbStatusVon({ id: "x" }, {})).toBe("neu");
+  });
+
+  it("le suivi saisi par un profil l'emporte sur le statut de départ", () => {
+    expect(bearbStatusVon({ id: "x", startStatus: "neu" }, { x: { status: "archiviert" } }))
+      .toBe("archiviert");
+  });
+
+  it("bilan et badge : « à traiter » = neu + in Bearbeitung", () => {
+    const docs = [{ kategorie: "lohn", bearbStatus: "neu" },
+      { kategorie: "lohn", bearbStatus: "in_bearbeitung" },
+      { kategorie: "lohn", bearbStatus: "bearbeitet" },
+      { kategorie: "ln", bearbStatus: "neu" }];
+    expect(bearbBilanz(docs).offen).toBe(3);
+    // Le badge ne compte QUE le domaine du profil — un Lohn-Manager ne doit
+    // pas voir un chiffre gonflé par les pièces des autres services.
+    expect(datencenterBadge(docs, "lohn")).toBe(2);
+  });
+
+  it("statut inconnu → retombe sur « Neu » au lieu de planter", () => {
+    expect(bearbMeta("quatsch").label).toBe(bearbMeta("neu").label);
   });
 });

@@ -37,7 +37,7 @@ import { DatencenterView } from "../modules/datencenter/index.js";
 import { lnAnfrageRepository } from "../modules/ln/anfrageRepository.js";
 import { SakraLnBereich, LnManagementView, seedeDemoLn, seedeDemoLnManagement, seedeDemoSakraKanal, istSakra, istLnPflichtig, tankbelegDateien, lnManagementRepository, TANKBELEG_ZUORDNUNG_QK } from "../modules/ln/index.js";
 import { MaChatSchichten, seedeDemoChat, chatRepository } from "../modules/chat/index.js";
-import { EingangView, BaustellenPostfach, seedeDemoDateien, useEingang } from "../modules/dateien/index.js";
+import { BaustellenPostfach, seedeDemoDateien } from "../modules/dateien/index.js";
 import { FuhrparkBereich, FuhrparkWaechter, FahrzeugProtokollSheet, useFuhrpark, fuehrerscheinStatus } from "../modules/fuhrpark/index.js";
 import { VerwaltungBereich, seedeDemoVerwaltung } from "../modules/verwaltung/index.js";
 import { StatistikBereich, seedeDemoStatistik } from "../modules/statistik/index.js";
@@ -932,7 +932,6 @@ const NAVG=[
  ["KOMMUNIKATION",[["wa","WhatsApp",I.send],["unbest","Bestätigungen",I.clock],["durchfuehrung","Durchführung",I.check],["msgs","Mitteilungen",I.mail],["antr","Anträge",I.inbox]]],
  // P6 (Wortlaut §25) : réception des fichiers classés — chaque profil Dispo voit
  // les fichiers de SON domaine (klassifikation). Présent pour tous (STATS_BASE).
- ["DATEIEN",[["eingang","Eingang",I.inbox]]],
  // P5 (Wortlaut 18.07 §2.7) : le coin todo de CHAQUE profil — vue calendrier,
  // 3 sources, auto-recensement, cycle Organisation & messages.
  ["MEINE AUFGABEN",[["todos","Meine Aufgaben",I.inbox]]],
@@ -1095,10 +1094,7 @@ function Dispo(props){
   // P3 : badge Kraftstoff (anfragen eingereicht + Belege zu prüfen) — seulement
   // pour les rôles qui traitent la file (gestionnaire, Master, Chefin).
   const kfBadge=useLeitstandBadge(allow.includes("fuel")&&["master","chefin","kraftstoff"].includes(drole||""));
-  // P6 : badge Eingang — fichiers du domaine du profil encore « à traiter »
-  // (neu + in_bearbeitung). Le hook filtre par klassifikation du drole courant.
-  const egBadge=useEingang({drole,lnState:props.lnState,antraege,qualis:props.qualis,lohn:props.lohn,sd:data.stammdaten,weeks:data.weeks}).bilanz.offen;
-  const badge=(id)=>id==="antr"&&openA>0?openA:id==="msgs"&&unread>0?unread:id==="ln"&&lnOffen>0?lnOffen:id==="unbest"&&ubBadge>0?ubBadge:id==="fuel"&&kfBadge>0?kfBadge:id==="eingang"&&egBadge>0?egBadge:0;
+  const badge=(id)=>id==="antr"&&openA>0?openA:id==="msgs"&&unread>0?unread:id==="ln"&&lnOffen>0?lnOffen:id==="unbest"&&ubBadge>0?ubBadge:id==="fuel"&&kfBadge>0?kfBadge:0;
   const label=NAVG.flatMap(g=>g[1]).find(n=>n[0]===view)?.[1]||"";
   const go=(v)=>{if(allow.includes(v))setView(v);};
   return(<div className="shell">
@@ -1226,12 +1222,6 @@ function Dispo(props){
             seul endroit, classés AUTOMATIQUEMENT par catégorie, tri modifiable. */}
         {view==="datencenter"&&<DatencenterView data={data} toast={props.toast} drole={drole}/>}
         {view==="speicher"&&<SpeicherView {...props}/>}
-        {/* P6 (Wortlaut §25) : Eingang — réception classée des fichiers par domaine.
-            Sources React (lnState/antraege/qualis/lohn) + sidecars KV (fuelreq,
-            tankbelegzuordnung, fotos, statut). Le LN-Management garde EN PLUS son
-            « Speicher » étendu. */}
-        {view==="eingang"&&<EingangView drole={drole} data={data} toast={props.toast}
-          lnState={props.lnState} antraege={antraege} qualis={props.qualis} lohn={props.lohn}/>}
         {/* P6 : Baustellen-Postfach — dossier complet du chantier (LN, RE, Tankbelege,
             conso carburant, matériel, photos, Ereignisse, communication) en LECTURE. */}
         {view==="postfach"&&<BaustellenPostfach data={data} lnState={props.lnState}

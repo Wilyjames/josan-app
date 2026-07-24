@@ -42,9 +42,12 @@ export function vornameVon(name){return String(name||"").trim().split(/\s+/)[0]|
 // kraftstoff = colonne « mit Auto » uniquement ; material/lnb éditent depuis
 // LEUR vue dédiée, pas le plan). Voir DISPO_PLAN_SCHREIBT plus bas.
 // P6 : « postfach » (Baustellen-Postfach — dossier chantier en LECTURE, §3.3)
-// et « eingang » (réception classée des fichiers, §25) font partie du socle
-// commun à TOUS les profils Dispo (chacun voit SON domaine dans l'Eingang).
-export const STATS_BASE=["plan","quartal","bilanz","monat","postfach","eingang"];
+// et « datencenter » (toutes les pièces de l'app, classées automatiquement)
+// font partie du socle commun à TOUS les profils Dispo. Wortlaut 24.07 :
+// « regarde le concept derriere eingang..copie le dans datacenter et efface
+// eingang » — le Datencenter a absorbé le Posteingang (routage par domaine,
+// cycle de vie neu→bearbeitet→archiviert, badge) ; l'écran Eingang a disparu.
+export const STATS_BASE=["plan","quartal","bilanz","monat","postfach","datencenter"];
 export const DISPO_ALLOW={
  // P5 : GF (chefin) refondue → atterrit sur le Zahlen-Cockpit (gfcockpit) ;
  // Berichte = rapports remontés par toutes les Abteilungen. La GF peut aussi
@@ -53,8 +56,8 @@ export const DISPO_ALLOW={
  // CORRECTION 3 : « diagnose » (Cockpit System-Health) = EXCLUSIF Administrator
  // (Wortlaut : « Accessible uniquement à l'Administrator »). Absent de chefin
  // & de tous les autres profils → n'apparaît que dans le menu du master.
- master:["datencenter","cockpit","gfcockpit","berichte","koord","todosall","ziele","ueberwachung","monat","finanzen","rentab","statzuord","statkosten","defizit","plan","quartal","bilanz","postfach","fuel","fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","fzversicherung","fzkosten","material","matverfolgung","ln","wa","unbest","durchfuehrung","msgs","antr","eingang","lohnauto","lohn","lohnmonat","loehne","speicher","diagnose","stamm","dokumente","schulungen","urlaubverw","kosten","psakleidung","medizinisch","notation","todos","konto","showroom"],
- chefin:["datencenter","gfcockpit","berichte","cockpit","koord","todosall","ziele","ueberwachung","monat","finanzen","rentab","statzuord","statkosten","defizit","plan","quartal","bilanz","postfach","fuel","fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","fzversicherung","fzkosten","material","matverfolgung","ln","wa","unbest","durchfuehrung","msgs","antr","eingang","lohnauto","lohn","lohnmonat","loehne","speicher","stamm","dokumente","schulungen","urlaubverw","kosten","psakleidung","medizinisch","notation","todos","konto","showroom"],
+ master:["datencenter","cockpit","gfcockpit","berichte","koord","todosall","ziele","ueberwachung","monat","finanzen","rentab","statzuord","statkosten","defizit","plan","quartal","bilanz","postfach","fuel","fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","fzversicherung","fzkosten","material","matverfolgung","ln","wa","unbest","durchfuehrung","msgs","antr","lohnauto","lohn","lohnmonat","loehne","speicher","diagnose","stamm","dokumente","schulungen","urlaubverw","kosten","psakleidung","medizinisch","notation","todos","konto","showroom"],
+ chefin:["datencenter","gfcockpit","berichte","cockpit","koord","todosall","ziele","ueberwachung","monat","finanzen","rentab","statzuord","statkosten","defizit","plan","quartal","bilanz","postfach","fuel","fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","fzversicherung","fzkosten","material","matverfolgung","ln","wa","unbest","durchfuehrung","msgs","antr","lohnauto","lohn","lohnmonat","loehne","speicher","stamm","dokumente","schulungen","urlaubverw","kosten","psakleidung","medizinisch","notation","todos","konto","showroom"],
  // Décision 18.07 : le Teamleiter coordonne et überwacht TOUT (objectifs
  // jour/semaine, s'assure que tous les Anfragen sont répondus, tâches
  // bidirectionnelles avec la GF, escalades LN/Bestätigungen, canal Sakras,

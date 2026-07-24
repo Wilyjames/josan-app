@@ -3,7 +3,6 @@
 //  fuelreq, tankbelegzuordnung) via TanStack Query ; les sources gérées en
 //  React (lnState, antraege, qualis, lohn) arrivent en argument.
 // ============================================================
-import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { sGet } from "../../lib/storage.js";
 import { FUELREQ_KEY } from "../kraftstoff/repository.js";
@@ -11,9 +10,6 @@ import { TANKBELEG_ZUORDNUNG_KEY, TANKBELEG_ZUORDNUNG_QK } from "../ln/managemen
 import {
   dateienRepository, STATUS_QK, FOTOS_QK,
 } from "./repository.js";
-import {
-  alleDateien, eingangDateien, nachKlassifikation, eingangBilanz,
-} from "./logic.js";
 
 const FUELREQ_QK = ["ln", "fuelreq"]; // même clé que le Baustellenkasten (cache partagé)
 
@@ -29,28 +25,6 @@ function useDateiSidecars() {
     overlay: statusQ.data || {},
     fotos: fotosQ.data || {},
     laedt: fuelreqQ.isLoading || statusQ.isLoading,
-  };
-}
-
-/** Eingang d'un profil Dispo : ses fichiers (par domaine), regroupés + statuts. */
-export function useEingang({ drole, lnState = {}, antraege = [], qualis = [], lohn = [], sd = null, weeks = [] }) {
-  const { fuelreq, tbZuordnung, overlay, fotos, laedt } = useDateiSidecars();
-
-  const alle = useMemo(() => alleDateien({
-    lnState, fuelreq, tbZuordnung, antraege, qualis, lohn, fotos, weeks, sd,
-  }), [lnState, fuelreq, tbZuordnung, antraege, qualis, lohn, fotos, weeks, sd]);
-
-  const meine = useMemo(() => eingangDateien(alle, drole, overlay), [alle, drole, overlay]);
-  const geloescht = useMemo(() =>
-    eingangDateien(alle, drole, overlay, { mitGeloescht: true }).filter((d) => d.status === "geloescht"),
-    [alle, drole, overlay]);
-  const gruppen = useMemo(() => nachKlassifikation(meine), [meine]);
-  const bilanz = useMemo(() => eingangBilanz(meine), [meine]);
-
-  return {
-    laedt, alle, meine, geloescht, gruppen, bilanz, overlay,
-    statusSetzen: (id, status, wer) => dateienRepository.statusSetzen(id, status, wer),
-    wiederherstellen: (id, wer) => dateienRepository.wiederherstellen(id, wer),
   };
 }
 

@@ -17,6 +17,7 @@ import { FUELREQ_KEY } from "../kraftstoff/repository.js";
 import { FUHRPARK_KEY } from "../fuhrpark/repository.js";
 import { VERWALTUNG_KEY } from "../verwaltung/repository.js";
 import { LN_KEY } from "../ln/repository.js";
+import { DATEIEN_STATUS_KEY } from "../dateien/repository.js";
 
 export const DATENCENTER_KEY = "state:datencenter";
 export const DATENCENTER_QK = ["datencenter"];
@@ -64,12 +65,37 @@ export const datencenterRepository = {
    *  un domaine indisponible (droits, clé absente) ne doit pas vider tout le
    *  centre — il fournit simplement zéro document. */
   async quellen() {
-    const [ln, fuelreq, fuhrpark, verwaltung] = await Promise.all([
-      sGet(LN_KEY, {}).catch(() => ({})),
-      sGet(FUELREQ_KEY, null).catch(() => null),
-      sGet(FUHRPARK_KEY, null).catch(() => null),
-      sGet(VERWALTUNG_KEY, null).catch(() => null),
-    ]);
-    return { lnState: ln || {}, fuelreq, fuhrpark, verwaltung };
+    // Fusion de l'Eingang (Wortlaut 24.07) : le centre reprend AUSSI les
+    // sources que seul l'Eingang lisait — sinon des pièces disparaîtraient
+    // de l'app en supprimant cet écran.
+    const [ln, fuelreq, fuhrpark, verwaltung, antraege, qualis, lohn, fotos, rechnungZuordnung] =
+      await Promise.all([
+        sGet(LN_KEY, {}).catch(() => ({})),
+        sGet(FUELREQ_KEY, null).catch(() => null),
+        sGet(FUHRPARK_KEY, null).catch(() => null),
+        sGet(VERWALTUNG_KEY, null).catch(() => null),
+        sGet("state:antraege", []).catch(() => []),
+        sGet("state:qualis", []).catch(() => []),
+        sGet("state:lohn", []).catch(() => []),
+        sGet("state:baustellenfotos", {}).catch(() => ({})),
+        sGet("state:rechnungzuordnung", {}).catch(() => ({})),
+      ]);
+    return { lnState: ln || {}, fuelreq, fuhrpark, verwaltung,
+      antraege: antraege || [], qualis: qualis || [], lohn: lohn || [],
+      fotos: fotos || {}, rechnungZuordnung: rechnungZuordnung || {} };
   },
+
+  /** Cycle de vie d'une pièce (neu → in_bearbeitung → bearbeitet → archiviert).
+   *  Écrit dans le MÊME sidecar que l'ancien Eingang : les statuts déjà saisis
+   *  par les profils restent valables après la fusion. */
+  async bearbStatusSetzen(dokId, status, akteur = "") {
+    if (!dokId || !status) return null;
+    const S = await sGet(DATEIEN_STATUS_KEY, {});
+    const neu = { ...S, [dokId]: { status, ts: new Date().toISOString(), bearbeiter: akteur } };
+    await sSet(DATEIEN_STATUS_KEY, neu);
+    try { queryClient.invalidateQueries({ queryKey: ["dateien", "status"] }); } catch { /* hors React */ }
+    return neu;
+  },
+
+  async bearbStatusList() { return sGet(DATEIEN_STATUS_KEY, {}); },
 };
