@@ -19,6 +19,8 @@ import { queryClient } from "../../data/queryClient.js";
 import { LN_KEY } from "./repository.js";
 import { grundLabel, boxKey, kaestenDerWoche } from "./management.js";
 import { demoPreviewDataUrl } from "../../lib/files.js";
+import { notificationsRepository } from "../notifications/repository.js";
+import { ttFor } from "../../i18n.js";
 
 export const EVENTLOG_KEY = "state:eventlog";       // Verlauf global (§2.9)
 export const TANKBELEG_ZUORDNUNG_KEY = "state:tankbelegzuordnung"; // Beleg → Baustellenkasten (+ note)
@@ -130,7 +132,7 @@ export const lnManagementRepository = {
 
   /** Ablehnen avec motif standardisé + note libre → le Sakra est sommé de
    *  corriger. Compte les rejets ; escalade Teamleiter à partir du 2ᵉ. */
-  async ablehnen({ key, rec, grundId, note, akteur, baustelle, wer }) {
+  async ablehnen({ key, rec, grundId, note, akteur, baustelle, wer, maId, sprache }) {
     if (tablesAktiv())
       await rpcPruefen({ lnId: rec && rec.lnId, akzeptiert: false, grundId, note }).catch((e) => console.error("[ln-mgmt] RPC", e));
     const anzahl = ((rec && rec.anzahlAblehnungen) || 0) + 1;
@@ -148,6 +150,32 @@ export const lnManagementRepository = {
     const ln = await setRec(key, neuRec);
     const eskalation = anzahl >= LN_ESKALATION_SCHWELLE;
     await logEreignis({ aktion: "ln_abgelehnt", akteur, ref: key, details: { baustelle, wer, grundId, note, anzahl, eskalation } });
+    // AUDIT 24.07 : le refus était seulement JOURNALISÉ. Celui qui a déposé le
+    // LN n'en savait rien — il ne pouvait donc jamais en fournir un corrigé, et
+    // le chantier restait non facturable sans que personne ne s'en aperçoive.
+    const motiv = [grundLabel(grundId), String(note || "").trim()].filter(Boolean).join(" — ");
+    const L = sprache || "de";
+    try {
+      if (maId)
+        await notificationsRepository.sende({
+          an: "ma:" + maId, typ: "ln_abgelehnt", prioritaet: "wichtig",
+          id: `ln-abgelehnt:${key}`,
+          titel: ttFor(L, "Leistungsnachweis abgelehnt"),
+          text: `${ttFor(L, "Dein Leistungsnachweis wurde abgelehnt")} · ${baustelle || ""}`
+            + `${motiv ? " — " + motiv : ""}`,
+          ziel: { tab: "antr", bereich: "ln" },
+        });
+      // Escalade : au-delà du seuil, ce n'est plus une affaire entre deux
+      // personnes — la coordination doit reprendre la main.
+      if (eskalation)
+        await notificationsRepository.sende({
+          an: "dispo:teamleiter", typ: "ln_eskalation", prioritaet: "kritisch",
+          id: `ln-eskalation:${key}`,
+          titel: `LN ${anzahl}× abgelehnt — Eskalation`,
+          text: `${baustelle || "Baustelle"}${wer ? " · " + wer : ""}${motiv ? " — " + motiv : ""}.`,
+          ziel: { view: "ln" },
+        });
+    } catch (e) { console.warn("[ln-mgmt] notification", e); }
     return { ln, rec: neuRec, eskalation, anzahl };
   },
 

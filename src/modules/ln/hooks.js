@@ -20,7 +20,7 @@ import { lnRepository } from "./repository.js";
 import { lnEintraege, lnBilanz, istLnPflichtig } from "./logic.js";
 import {
   lnManagementListe, arbeitsliste, pruefliste, mgmtBilanz, sakraQualitaet,
-  tankbelegDateien, grundLabel, sakraZiele,
+  tankbelegDateien, sakraZiele,
   lnBaustellenboxen, boxenArbeitsliste, boxenBilanz, boxenImZeitraum, boxenNachAnr,
   boxenGleicherBaustelle, boxenNachWoche, verantwortlicheDerBox,
   kaestenImZeitraum, kaestenNachAnr,
@@ -207,17 +207,17 @@ export function useLnManagement(data, week, wi, opts = {}) {
     };
 
     const ablehnen = async (e, grundId, note) => {
-      const r = await lnManagementRepository.ablehnen({ key: e.key, rec: e.rec, grundId, note, akteur: ref.current.akteur, baustelle: e.title, wer: e.sakra || (e.rec && e.rec.wer) });
+      // Émission centralisée dans le repository (refus + escalade) : un seul
+      // endroit émet, sinon un même refus produit deux cloches. La langue et
+      // le destinataire sont fournis ici, où on connaît l'équipe.
+      const ziel = e.sakra || (e.rec && e.rec.wer) || e.team[0];
+      const r = await lnManagementRepository.ablehnen({ key: e.key, rec: e.rec, grundId, note,
+        akteur: ref.current.akteur, baustelle: e.title, wer: ziel,
+        maId: sakraId(ziel), sprache: sakraSprache(ziel) });
       setHaken(e, "ln", false);
       sync(r.ln);
-      await notifySakra(e, false, grundLabel(grundId), note);
-      // Escalade Teamleiter à partir du 2ᵉ rejet (Wortlaut §14, décision 18.07 :
-      // l'escalade LN vise le Teamleiter, qui existe désormais comme profil).
-      if (r.eskalation)
-        await melde({ an: "dispo:teamleiter", typ: "ln_eskalation", prioritaet: "kritisch",
-          titel: `LN ${r.anzahl}× abgelehnt — Eskalation`,
-          text: `${e.title} · ${e.sakra || "?"} — ${r.anzahl} Ablehnungen. Bitte prüfen.`,
-          ziel: { view: "ln" } });
+      // L'escalade Teamleiter au 2ᵉ rejet (Wortlaut §14) part aussi du
+      // repository — voir ablehnen(). Rien à émettre ici.
       verlaufQ.refetch();
       toast && toast(tt("Abgelehnt — Sakra informiert, bitte korrigieren"));
     };

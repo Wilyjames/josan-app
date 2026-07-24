@@ -4577,9 +4577,26 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
     try{
       if(payload.fileAtt){const fid=uid();await saveFile(fid,payload.fileAtt);
         payload.fileId=fid;payload.fname=payload.fileAtt.name;delete payload.fileAtt;}
-      setAntraege([...antraege,{id:"a"+Date.now(),typ,name,status:"eingereicht",
+      const antragId="a"+Date.now();
+      setAntraege([...antraege,{id:antragId,typ,name,status:"eingereicht",
         erstellt:new Date().toISOString(),...payload}]);
       setModal(null);
+      // AUDIT 24.07 : un Antrag depose n'alertait PERSONNE — il attendait qu'un
+      // profil ouvre l'ecran. Pour une KRANKMELDUNG c'est le cas le plus grave :
+      // il faut remplacer quelqu'un le matin meme. La demande part donc chez
+      // celui qui decide, avec une priorite a la hauteur de l'urgence.
+      const ANTRAG_ZIEL={krank:"dispo:einsatzleiter",urlaub:"dispo:verwaltung",
+        vorschuss:"dispo:verwaltung",tausch:"dispo:einsatzleiter"};
+      const ANTRAG_WORT={krank:"Krankmeldung",urlaub:"Urlaubsantrag",
+        vorschuss:"Vorschuss-Antrag",tausch:"Schichttausch-Antrag"};
+      notificationsRepository.sende({
+        an:ANTRAG_ZIEL[typ]||"dispo:verwaltung",
+        typ:"antrag_neu",prioritaet:typ==="krank"?"kritisch":"wichtig",
+        id:"antrag:"+antragId,
+        titel:"Neu: "+(ANTRAG_WORT[typ]||"Antrag"),
+        text:name+(payload.von?` · ab ${payload.von}`:"")+(payload.bis?` bis ${payload.bis}`:"")
+          +(payload.grund?` — ${payload.grund}`:""),
+        ziel:{view:"antr"}}).catch(e=>console.warn("[antrag] notification",e));
       toast(typ==="krank"?"Krankmeldung gesendet — gute Besserung!":"Antrag gesendet");
     }catch(err){toast(err.message,"err");}};
   const bd=(()=>{const g=me?.geburtstag;if(!g)return null;
