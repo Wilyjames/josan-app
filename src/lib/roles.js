@@ -53,18 +53,18 @@ export const DISPO_ALLOW={
  // CORRECTION 3 : « diagnose » (Cockpit System-Health) = EXCLUSIF Administrator
  // (Wortlaut : « Accessible uniquement à l'Administrator »). Absent de chefin
  // & de tous les autres profils → n'apparaît que dans le menu du master.
- master:["datencenter","cockpit","gfcockpit","berichte","koord","todosall","ziele","ueberwachung","monat","finanzen","rentab","statzuord","statkosten","defizit","plan","quartal","bilanz","postfach","fuel","fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","fzversicherung","fzkosten","material","matverfolgung","ln","wa","unbest","msgs","antr","eingang","lohnauto","lohn","lohnmonat","loehne","speicher","diagnose","stamm","dokumente","schulungen","urlaubverw","kosten","psakleidung","medizinisch","notation","todos","konto","showroom"],
- chefin:["datencenter","gfcockpit","berichte","cockpit","koord","todosall","ziele","ueberwachung","monat","finanzen","rentab","statzuord","statkosten","defizit","plan","quartal","bilanz","postfach","fuel","fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","fzversicherung","fzkosten","material","matverfolgung","ln","wa","unbest","msgs","antr","eingang","lohnauto","lohn","lohnmonat","loehne","speicher","stamm","dokumente","schulungen","urlaubverw","kosten","psakleidung","medizinisch","notation","todos","konto","showroom"],
+ master:["datencenter","cockpit","gfcockpit","berichte","koord","todosall","ziele","ueberwachung","monat","finanzen","rentab","statzuord","statkosten","defizit","plan","quartal","bilanz","postfach","fuel","fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","fzversicherung","fzkosten","material","matverfolgung","ln","wa","unbest","durchfuehrung","msgs","antr","eingang","lohnauto","lohn","lohnmonat","loehne","speicher","diagnose","stamm","dokumente","schulungen","urlaubverw","kosten","psakleidung","medizinisch","notation","todos","konto","showroom"],
+ chefin:["datencenter","gfcockpit","berichte","cockpit","koord","todosall","ziele","ueberwachung","monat","finanzen","rentab","statzuord","statkosten","defizit","plan","quartal","bilanz","postfach","fuel","fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","fzversicherung","fzkosten","material","matverfolgung","ln","wa","unbest","durchfuehrung","msgs","antr","eingang","lohnauto","lohn","lohnmonat","loehne","speicher","stamm","dokumente","schulungen","urlaubverw","kosten","psakleidung","medizinisch","notation","todos","konto","showroom"],
  // Décision 18.07 : le Teamleiter coordonne et überwacht TOUT (objectifs
  // jour/semaine, s'assure que tous les Anfragen sont répondus, tâches
  // bidirectionnelles avec la GF, escalades LN/Bestätigungen, canal Sakras,
  // Verlauf global). Niveau stats_voll (§3.4). Ses vues propres = koord
  // (Koordinations-Cockpit), todosall (Aufgaben aller Abteilungen + zuweisen),
  // ziele (Tages-/Wochenziele), ueberwachung (Fortschritt zugewiesener Aufgaben).
- teamleiter:["datencenter","koord","todosall","ziele","ueberwachung","cockpit",...STATS_BASE,"finanzen","fuel","material","matverfolgung","ln","wa","unbest","msgs","antr","notation","todos","konto","showroom"],
+ teamleiter:["datencenter","koord","todosall","ziele","ueberwachung","cockpit",...STATS_BASE,"finanzen","fuel","material","matverfolgung","ln","wa","unbest","durchfuehrung","msgs","antr","notation","todos","konto","showroom"],
  // Wortlaut 23.07 (11) : l'Einsatzleitung a accès au FUHRPARK (Übersicht
  // voitures, Führerscheine, protocoles) pour planifier entsprechend.
- einsatzleiter:["datencenter","cockpit",...STATS_BASE,"matverfolgung","fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","wa","unbest","msgs","antr","notation","todos","konto","showroom"],
+ einsatzleiter:["datencenter","cockpit",...STATS_BASE,"matverfolgung","fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","wa","unbest","durchfuehrung","msgs","antr","notation","todos","konto","showroom"],
  // P7 : le Statistiker consolide TOUS les Kosten qui remontent (Lohn/Kraftstoff/
  // Material/kosten_positionen) avec Vorschlag de Zuordnung, calcule la rentabilité
  // par chantier (auto + Pauschal-Umlage carburant), erfasst ses propres Kosten

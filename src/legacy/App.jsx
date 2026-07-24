@@ -16,12 +16,13 @@ import { distanceKm, naehe, NAEHE_BONUS } from "../lib/geo.js";
 import GlobalSearch from "../components/GlobalSearch.jsx";
 import DateiVorschau from "../components/DateiVorschau.jsx";
 import StabilesFeld from "../components/StabilesFeld.jsx";
+import DurchfuehrungBoard from "../modules/durchfuehrung/components/DurchfuehrungBoard.jsx";
 import MaSearch from "../components/MaSearch.jsx";
 import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataUrl } from "../lib/files.js";
 import { DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, vornameVon, DISPO_ALLOW, DISPO_PLAN_SCHREIBT, MATERIAL_SCHREIBT, BILANZ_SECS, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER, droleListe } from "../lib/roles.js";
 import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setPausenregel, normSd, isSakraFn, netMinutes, maByName, rateFor } from "../lib/lohn.js";
 import { PSA_BASE, PSA, SAFE_BASE, SAFE, psaFor, safeFor } from "../lib/psa.js";
-import { FUNKTIONEN, STATUS, MAT_STATUS, packWeek, unpackWeek, emptyBlock, weekEinsaetze, blockDays, computeWeek, allEinsaetze, weekIndexForDate, sakraOf, buildAbsences, isAbsent, nextShifts, buildICS, weekAuslastung, auslastungStufe, AUSLASTUNG_SEUIL_H, noteStufe, aktiveBaustellenNamen } from "../lib/woche.js";
+import { FUNKTIONEN, STATUS, MAT_STATUS, packWeek, unpackWeek, emptyBlock, weekEinsaetze, blockDays, computeWeek, allEinsaetze, weekIndexForDate, sakraOf, buildAbsences, isAbsent, nextShifts, buildICS, weekAuslastung, auslastungStufe, AUSLASTUNG_SEUIL_H, noteStufe, aktiveBaustellenNamen, setDurchfuehrung } from "../lib/woche.js";
 import { planungRepository } from "../data/repositories/planung.js";
 import { queryClient } from "../data/queryClient.js";
 import { useQuery } from "@tanstack/react-query";
@@ -557,6 +558,7 @@ export default function App({account,onSignOut}={}){
     setDispoProfilesS(await sGet("state:dispoprofiles",{}));
     setDispoMsgsS(await sGet("state:dispomsgs",[]));
     setShowroomS(await sGet("state:showroom",[]));
+    setDurchfuehrung(await sGet("state:durchfuehrung",{})); // constat post-Schicht → Lohn/Statistik
     const u=await sGet("app:ui",{theme:"hell",fs:"normal"});setUiS(u);applyUi(u);
     setLoaded(true);})();},[]);
 
@@ -593,6 +595,10 @@ export default function App({account,onSignOut}={}){
         lade("state:brettack",setBrettAckS,{}),lade("state:psaq",setPsaqS,{}),
         lade("state:anwesen",setAnwesenS,{}),lade("state:dispoprofiles",setDispoProfilesS,{}),
         lade("state:dispomsgs",setDispoMsgsS,[]),lade("state:showroom",setShowroomS,[]),
+        // Le constat de Durchführung change la PAIE : il doit être relu comme
+        // le reste, sinon un « nicht durchgeführt » saisi ailleurs resterait
+        // invisible dans les calculs de ce navigateur.
+        lade("state:durchfuehrung",setDurchfuehrung,{}),
         lade("app:ui",setUiS,{theme:"hell",fs:"normal",lang:"de"},x=>{applyUi(x);return x;}),
       ]);
       // Tous les repositories (Material, Fuhrpark, Kraftstoff, Verwaltung,
@@ -923,7 +929,7 @@ const NAVG=[
  // n'apparaissent que pour statistiker (+ GF/Admin), filtrées par `allow`.
  ["STATISTIK",[["rentab","Rentabilität je Baustelle",I.chart],["statzuord","Kosten-Zuordnung",I.inbox],["statkosten","Kostenmodell",I.euro],["defizit","Defizit-Analyse",I.alert]]],
  ["PLANUNG",[["plan","Wochenplan",I.plan],["quartal","Wochen-Übersicht",I.grid],["bilanz","Wochenbilanz",I.rows],["postfach","Baustellen-Postfach",I.box],["datencenter","Datencenter",I.box],["fuel","Kraftstoff",I.fuel],["material","Material",I.box],["matverfolgung","Material-QR",I.qr],["ln","Leistungsnachweise",I.check],["notation","Notation & Stellungnahme",I.alert]]],
- ["KOMMUNIKATION",[["wa","WhatsApp",I.send],["unbest","Bestätigungen",I.clock],["msgs","Mitteilungen",I.mail],["antr","Anträge",I.inbox]]],
+ ["KOMMUNIKATION",[["wa","WhatsApp",I.send],["unbest","Bestätigungen",I.clock],["durchfuehrung","Durchführung",I.check],["msgs","Mitteilungen",I.mail],["antr","Anträge",I.inbox]]],
  // P6 (Wortlaut §25) : réception des fichiers classés — chaque profil Dispo voit
  // les fichiers de SON domaine (klassifikation). Présent pour tous (STATS_BASE).
  ["DATEIEN",[["eingang","Eingang",I.inbox]]],
@@ -1179,6 +1185,9 @@ function Dispo(props){
           matDeepId={matDeepId} matDeepUnit={matDeepUnit} onMatDeepConsumed={()=>{setMatDeepId(null);setMatDeepUnit(null);}}/>}
         {view==="wa"&&(week?<WhatsAppExport {...props} week={week} drole={drole}/>:<Empty>{tt("Keine Woche vorhanden.")}</Empty>)}
         {view==="unbest"&&(week?<UnbestaetigtBoard {...props} week={week} drole={drole}/>:<Empty>{tt("Keine Woche vorhanden.")}</Empty>)}
+        {/* Wortlaut 24.07 : le constat APRÈS coup — le pendant du volet
+            Bestätigung (promesse AVANT). */}
+        {view==="durchfuehrung"&&(week?<DurchfuehrungBoard week={week} data={data} drole={drole} toast={props.toast}/>:<Empty>{tt("Keine Woche vorhanden.")}</Empty>)}
         {view==="msgs"&&<MsgsView {...props} topics={topics}/>}
         {view==="antr"&&<>
           {/* Wortlaut 18.07 : Tausch & Vorschuss ne sont PLUS une navigation à part —

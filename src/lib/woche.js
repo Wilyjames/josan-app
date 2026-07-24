@@ -3,6 +3,22 @@ import { revDate, dayDate, isoDay } from "./dates.js";
 import { netMinutes, statusWirkung, maByName, isSakraFn } from "./lohn.js";
 import { psaFor, safeFor } from "./psa.js";
 
+// ---------- Durchführung : le constat de l'Einsatzplaner APRÈS la Schicht ----------
+// Wortlaut 24.07 : « le einsatzplaner doit pouvoir dire signifier a la fin si le
+// mitarbeiter a fait le schicht ou pas ». Une Schicht constatée NON effectuée ne
+// doit ni être payée, ni compter en statistique, ni porter de carburant.
+// Le constat vit dans un sidecar KV (state:durchfuehrung) chargé par l'app ; on
+// l'enregistre ici, à la source de TOUTES les listes d'Einsätze, pour que Lohn,
+// Statistik, Rentabilität et Kraftstoff l'appliquent sans exception — même
+// procédé que setPausenregel() pour la règle de pause.
+let DURCHFUEHRUNG={};
+export function setDurchfuehrung(state){DURCHFUEHRUNG=state&&typeof state==="object"?state:{};}
+export function durchfuehrungStatus(weekTag,name,block,tag,pi){
+  const w=DURCHFUEHRUNG[`${weekTag}_${name}`];
+  const e=w&&w.schichten&&w.schichten[`b${block}:t${tag}:p${pi}`];
+  return (e&&e.st)||"offen";}
+const NICHT_DURCHGEFUEHRT={zaehlt:false,lohn:false,zuschl:false,fuel:false,pending:false,label:"Nicht durchgeführt"};
+
 export const FUNKTIONEN=["100 SiPO","150 SA","175 SA W","200 ARB","225 ARB W","250 BE","275 MO LF","300 SAS","325 BÜP","350 HBÜP","375 HIBa","ATWS-BED","HFE","Helfer FA","SA-UV","Koordinator"];
 export const STATUS=["","Erfolgreich","Ausfallschicht bezahlt","Ausfallschicht unbezahlt","Storniert","Problem"];
 export const MAT_STATUS=["","Ausgabe geplant","Ausgabe in Prüfung","Rückgabe in Prüfung","Rückgabe abgelehnt","auf Baustelle","bei Mitarbeiter","im Lager","in Rückgabe","nicht im Bestand","defekt"];
@@ -43,7 +59,8 @@ export function weekEinsaetze(week){const out=[];if(!week)return out;
         net:(von&&bis)?netMinutes(von,bis):0,baustelle:(b.titles[d]||b.titles.find(Boolean)||"—"),
         kunde:D.kunde,anr:clean(D.anr),tp:D.tp||"",ap:D.ap||"",auto:isX(pd.auto),ln:isX(D.ln),lo:isX(D.lo),re:isX(D.re),
         status:D.status,kritisch:clean(D.kritisch).toUpperCase()==="JA",block:bi,pi,uhrzeit:D.uhrzeit,
-        wirk:statusWirkung(D.status)});});}});
+        wirk:durchfuehrungStatus(week.tag,name,bi,d,pi)==="nicht_durchgefuehrt"
+          ?NICHT_DURCHGEFUEHRT:statusWirkung(D.status)});});}});
   return out;}
 export function blockDays(week){const out=[];if(!week)return out;
   week.blocks.forEach((b,bi)=>{for(let d=0;d<7;d++){const D=b.days[d];
