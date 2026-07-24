@@ -33,12 +33,16 @@ import { erzeugePremiumPdf } from "../../../lib/export/pdf.js";
 import { erzeugePremiumExcel } from "../../../lib/export/excel.js";
 import { exEuro, dateiName, FARBEN } from "../../../lib/export/brand.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
+import { herkunftText } from "../../../lib/herkunft.js";
 import { normFin, isRegStorno } from "../../../lib/geld.js";
 import {
   datevLohnCsv, datevBuchungenCsv, rechnungenZuBuchungen, kostenZuBuchungen, csvDownload,
 } from "../../../lib/export/datev.js";
 
 // « Erstellt von » (639) : traçabilité de l'auteur + horodatage sur les exports.
+/** Nom affichable du profil qui agit — utilisé sur toute Zuordnung. */
+function akteurName(drole) { return DROLE_LABEL[drole] || tt("Statistiker"); }
+
 function erstelltVonZeile(drole) {
   return [tt("Erstellt von"), (DROLE_LABEL[drole] || tt("Statistiker")) + " · " + new Date().toLocaleString(activeLocale())];
 }
@@ -106,7 +110,7 @@ function baustellenNamen(data) {
 // ============================================================
 //  1) KOSTEN-ZUORDNUNG — Vorschläge à prüfen (Wortlaut §20)
 // ============================================================
-function ZuordnungTab({ st, data, toast }) {
+function ZuordnungTab({ st, data, toast, drole }) {
   const namen = useMemo(() => baustellenNamen(data), [data]);
   const liste = useMemo(() => kostenZuordnungListe({ kostenPositionen: st.alleKosten, decisions: st.zuordnungen }),
     [st.alleKosten, st.zuordnungen]);
@@ -116,7 +120,7 @@ function ZuordnungTab({ st, data, toast }) {
   const [busy, setBusy] = useState(false);
   const entscheide = async (kp, status, baustelle) => {
     try {
-      await st.zuordnungSetzen({ kostenId: kp.id, status, baustelle });
+      await st.zuordnungSetzen({ kostenId: kp.id, status, baustelle, akteur: akteurName(drole) });
       toast && toast(tt("Zuordnung gespeichert"));
     } catch (e) { toast && toast(String(e.message || e)); }
   };
@@ -126,7 +130,7 @@ function ZuordnungTab({ st, data, toast }) {
     if (typeof window !== "undefined" && !window.confirm(tt("Alle offenen Vorschläge übernehmen?"))) return;
     setBusy(true);
     try {
-      for (const kp of offen) await st.zuordnungSetzen({ kostenId: kp.id, status: "bestaetigt" });
+      for (const kp of offen) await st.zuordnungSetzen({ kostenId: kp.id, status: "bestaetigt", akteur: akteurName(drole) });
       toast && toast(tt("Alle Vorschläge übernommen") + ` (${offen.length})`);
     } catch (e) { toast && toast(String(e.message || e)); }
     setBusy(false);
@@ -173,6 +177,8 @@ function ZuordnungItem({ kp, namen, onEntscheide, erledigt }) {
   const [bs, setBs] = useState(kp.zielBaustelle || (namen[0] || ""));
   const chip = zuordnungStatusInfo(kp.status);
   const quelleLabel = kp.eigen ? tt("Statistiker (selbst)") : tt("Verwaltung");
+  // Wortlaut 24.07 : toute Zuordnung porte le nom de son auteur et sa date.
+  const wannWer = herkunftText(kp.decision);
   return (
     <div className={"kf-item " + chip.farbe}>
       <div className="kf-item-h">
@@ -189,6 +195,7 @@ function ZuordnungItem({ kp, namen, onEntscheide, erledigt }) {
         🎯 {tt("Vorschlag")}: <b>{kp.vorschlag.label}</b>
         {kp.status === "manuell" && kp.zielBaustelle ? ` → ${kp.zielBaustelle}` : ""}
         {kp.status === "abgelehnt" ? ` → ${tt("Pauschal-Umlage")}` : ""}
+        {wannWer ? <span className="fns"> · {wannWer}</span> : null}
       </div>
       {!manuell && (
         <div className="st-actions">
@@ -848,7 +855,7 @@ export default function StatistikBereich({ view, data, fin, setFin, fuelwk, rech
 
   if (st.laedt) return <div className="kf-lt stk"><section className="sec"><div className="sec-b"><div className="hint">{tt("Lädt …")}</div></div></section></div>;
 
-  if (view === "statzuord") return <ZuordnungTab st={st} data={data} toast={toast} />;
+  if (view === "statzuord") return <ZuordnungTab st={st} data={data} toast={toast} drole={drole} />;
   if (view === "rentab")    return <RentabilitaetTab ctx={ctx} goto={goto} />;
   if (view === "statkosten") return <KostenTab st={st} data={data} toast={toast} />;
   if (view === "defizit")   return <DefizitTab ctx={ctx} />;

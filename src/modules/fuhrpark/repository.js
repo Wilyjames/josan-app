@@ -21,6 +21,7 @@
 //  (4 véhicules : 2 Autos, 2 Busse, 1 TÜV proche, 1 Werkstatt).
 // ============================================================
 import { sGet, sSet, DEMO, dualSchreiben } from "../../lib/storage.js";
+import { herkunftFelder } from "../../lib/herkunft.js";
 import { queryClient } from "../../data/queryClient.js";
 import { isoDay } from "../../lib/dates.js";
 import { clean } from "../../lib/format.js";
@@ -129,7 +130,7 @@ const kv = {
   /** Zuordnung véhicule ↔ MA — HISTORISÉE (miroir du trigger serveur) :
    *  la période ouverte est close, une nouvelle s'ouvre si un MA est
    *  nommé ; mitarbeiterId null = véhicule freigegeben. */
-  async zuordnen({ fahrzeugId, mitarbeiterId, mitarbeiterName }) {
+  async zuordnen({ fahrzeugId, mitarbeiterId, mitarbeiterName, akteur }) {
     const S = norm(await sGet(FUHRPARK_KEY, null));
     const f = S.fahrzeuge.find((x) => x.id === fahrzeugId);
     if (!f) throw new Error("Fahrzeug nicht gefunden");
@@ -141,7 +142,8 @@ const kv = {
       ...S,
       fahrzeuge: S.fahrzeuge.map((x) => x.id === fahrzeugId ? { ...x, mitarbeiterId: neuId } : x),
       zuordnungen: zuordnungenAktualisiert(S.zuordnungen,
-        { id: uid(), fahrzeugId, mitarbeiterId: neuId, mitarbeiterName }, jetzt),
+        { id: uid(), fahrzeugId, mitarbeiterId: neuId, mitarbeiterName,
+          ...herkunftFelder(akteur, jetzt) }, jetzt),
     });
     return { fahrzeugId, mitarbeiterId: neuId };
   },
@@ -150,7 +152,7 @@ const kv = {
    *  saisis explicitement (les conducteurs changent vite). bis vide = nouvelle
    *  période ouverte (= conducteur courant) → met à jour mitarbeiterId ; bis fixé
    *  = période bornée ajoutée à l'historique sans toucher le courant. */
-  async zuordnungPeriodeSpeichern({ fahrzeugId, mitarbeiterId, mitarbeiterName, von, bis }) {
+  async zuordnungPeriodeSpeichern({ fahrzeugId, mitarbeiterId, mitarbeiterName, von, bis, akteur }) {
     const fehler = zuordnungPeriodeFehler({ mitarbeiterId, von, bis });
     if (fehler) throw new Error(fehler);
     const S = norm(await sGet(FUHRPARK_KEY, null));
@@ -159,7 +161,8 @@ const kv = {
     const vonIso = new Date(von).toISOString();
     const bisIso = bis ? new Date(bis).toISOString() : null;
     const zuordnungen = zuordnungMitPeriode(S.zuordnungen,
-      { id: uid(), fahrzeugId, mitarbeiterId, mitarbeiterName: mitarbeiterName || null, von: vonIso, bis: bisIso });
+      { id: uid(), fahrzeugId, mitarbeiterId, mitarbeiterName: mitarbeiterName || null,
+        von: vonIso, bis: bisIso, ...herkunftFelder(akteur) });
     // Nur eine OFFENE Periode (bis leer) verschiebt den aktuellen Fahrer.
     const fahrzeuge = bisIso ? S.fahrzeuge
       : S.fahrzeuge.map((x) => x.id === fahrzeugId ? { ...x, mitarbeiterId: mitarbeiterId || null } : x);

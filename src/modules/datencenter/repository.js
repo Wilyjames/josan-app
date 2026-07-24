@@ -11,6 +11,7 @@
 //  des catégories. Clé à part, sans effet sur les données métier.
 // ============================================================
 import { sGet, sSet } from "../../lib/storage.js";
+import { herkunftFelder } from "../../lib/herkunft.js";
 import { queryClient } from "../../data/queryClient.js";
 import { FUELREQ_KEY } from "../kraftstoff/repository.js";
 import { FUHRPARK_KEY } from "../fuhrpark/repository.js";
@@ -45,13 +46,15 @@ export const datencenterRepository = {
   /** Modifier / retirer / restaurer un document — COUCHE DOCUMENT UNIQUEMENT.
    *  `patch` : { name?, kategorie?, geloescht? }. Aucune écriture métier :
    *  la pièce d'origine et son dossier ne bougent pas (Wortlaut 22). */
-  async dokumentSetzen(id, patch) {
+  async dokumentSetzen(id, patch, akteur) {
     if (!id) return null;
     const alt = await this.einstellungen();
     const vorher = (alt.dokumente || {})[id] || {};
-    const neu = { ...vorher, ...(patch || {}) };
+    // Wortlaut 24.07 : « dans tout les zuordnung il doit avoir le nom et la
+    // date » — reclasser ou renommer une pièce EST une Zuordnung.
+    const neu = { ...vorher, ...(patch || {}), ...herkunftFelder(akteur) };
     // Un patch qui ne dit plus rien ne doit pas laisser d'entrée fantôme.
-    const leer = !neu.name && !neu.kategorie && !neu.geloescht;
+    const leer = !neu.name && !neu.kategorie && !neu.geloescht; // herkunft seule ≠ entrée
     const dokumente = { ...(alt.dokumente || {}) };
     if (leer) delete dokumente[id]; else dokumente[id] = neu;
     return this.einstellungenSpeichern({ dokumente });

@@ -82,7 +82,7 @@ export function useDatencenter(weeks) {
   return {
     laedt: einstQ.isLoading || quellenQ.isLoading,
     alle, sichtbar, zaehler, papierkorb, setPapierkorb, imPapierkorb,
-    dokumentSetzen: (id, patch) => datencenterRepository.dokumentSetzen(id, patch),
+    dokumentSetzen: (id, patch, akteur) => datencenterRepository.dokumentSetzen(id, patch, akteur),
     suche, setSuche, kategorie, setKategorie,
     einst,
     sortSetzen: (feld, richtung) => datencenterRepository.einstellungenSpeichern({ sortFeld: feld, sortRichtung: richtung }),

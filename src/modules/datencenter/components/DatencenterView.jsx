@@ -7,6 +7,7 @@
 //  et l'ORDRE DES CATÉGORIES sont réglables et persistés.
 // ============================================================
 import { useState } from "react";
+import { DROLE_LABEL } from "../../../lib/roles.js";
 import { tt, activeLocale } from "../../../i18n.js";
 import { getFile, downloadDataUrl } from "../../../lib/files.js";
 import { useDatencenter } from "../hooks.js";
@@ -19,8 +20,11 @@ const datumLabel = (iso) => {
     : d.toLocaleDateString(activeLocale(), { day: "2-digit", month: "2-digit", year: "2-digit" });
 };
 
-export default function DatencenterView({ data, toast }) {
+export default function DatencenterView({ data, toast, drole = "" }) {
   const dz = useDatencenter((data && data.weeks) || []);
+  // Wortlaut 24.07 : toute Zuordnung (ici : classer / renommer une pièce)
+  // porte le NOM de qui l'a faite et la DATE.
+  const akteur = DROLE_LABEL[drole] || tt("Datencenter");
   const [ordnen, setOrdnen] = useState(false);
   const [ansicht, setAnsicht] = useState(null);   // { dok, datei } — aperçu
   const [bearbeiten, setBearbeiten] = useState(null); // { id, name, kategorie }
@@ -42,15 +46,15 @@ export default function DatencenterView({ data, toast }) {
    *  pièce d'origine, son dossier et les données métier restent intacts. */
   const entfernen = async (d) => {
     if (!confirm(tt("Aus dem Datencenter entfernen? Die Originaldatei und alle Daten der App bleiben unverändert."))) return;
-    await dz.dokumentSetzen(d.id, { geloescht: true });
+    await dz.dokumentSetzen(d.id, { geloescht: true }, akteur);
     toast && toast(tt("Aus dem Datencenter entfernt — Daten der App unverändert."));
   };
   const wiederherstellen = async (d) => {
-    await dz.dokumentSetzen(d.id, { geloescht: false });
+    await dz.dokumentSetzen(d.id, { geloescht: false }, akteur);
     toast && toast(tt("Wiederhergestellt"));
   };
   const bearbeitenSpeichern = async () => {
-    await dz.dokumentSetzen(bearbeiten.id, { name: bearbeiten.name, kategorie: bearbeiten.kategorie });
+    await dz.dokumentSetzen(bearbeiten.id, { name: bearbeiten.name, kategorie: bearbeiten.kategorie }, akteur);
     setBearbeiten(null);
     toast && toast(tt("Gespeichert — nur im Datencenter, die App-Daten bleiben unverändert."));
   };
@@ -136,7 +140,8 @@ export default function DatencenterView({ data, toast }) {
                   <tr key={d.id}>
                     <td><span className="wchip">{katMeta(d.kategorie).ic} {tt(katMeta(d.kategorie).label)}</span></td>
                     <td className="b">{d.name}
-                      {d.bearbeitet && <span className="wchip blue" style={{ marginLeft: 6 }}>{tt("bearbeitet")}</span>}</td>
+                      {d.bearbeitet && <span className="wchip blue" style={{ marginLeft: 6 }}>{tt("bearbeitet")}</span>}
+                      {d.zuordnungHerkunft && <div className="fns">{tt("Zugeordnet von")} {d.zuordnungHerkunft}</div>}</td>
                     <td>{d.bezug || "—"}</td>
                     <td>{datumLabel(d.datum)}</td>
                     <td>{d.wer || "—"}</td>

@@ -21,6 +21,7 @@ import { weekEinsaetze } from "../../../lib/woche.js";
 import { maByName } from "../../../lib/lohn.js";
 import { getFile, prepFile, saveFile } from "../../../lib/files.js";
 import { sGet } from "../../../lib/storage.js";
+import { herkunftText } from "../../../lib/herkunft.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import ContactActions from "../../../components/ContactActions.jsx";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
@@ -389,6 +390,13 @@ export default function BaustellenPostfach(props) {
     alleAnschlaege(anschlaegeQ.data).filter((a) => istGueltig(a)).slice(0, 5),
     [anschlaegeQ.data]);
 
+  // Wortlaut 24.07 : la Zuordnung de la Rechnung doit dire QUI et QUAND.
+  const reZuordnungQ = useQuery({ queryKey: ["ln", "rechnungzuordnung"], queryFn: () => rechnungRepository.list() });
+  const reHerkunft = useMemo(() => {
+    const rec = kasten ? (reZuordnungQ.data || {})[`${kasten.weekTag}|${kasten.bi}`] : null;
+    return rec ? herkunftText(rec) : "";
+  }, [reZuordnungQ.data, kasten]);
+
   // Rechnung : n° du Kasten + lignes du Registre correspondantes (par Nr ou A-Nr).
   const rechnungen = useMemo(() => {
     const rows = (rechnreg && rechnreg.rows) || [];
@@ -530,7 +538,8 @@ export default function BaustellenPostfach(props) {
           {ln && ln.tage.length
             ? <div className="table-scroll"><table className="tbl">
                 <thead><tr><th>{tt("Tag")}</th><th>{tt("A-Nr.")}</th><th>{tt("Status")}</th>
-                  <th className="r">LN</th><th className="r">RE</th><th>{tt("Datei")}</th></tr></thead>
+                  <th className="r">LN</th><th className="r">RE</th><th>{tt("Datei")}</th>
+                  <th>{tt("Zugeordnet von")}</th></tr></thead>
                 <tbody>{ln.tage.map((t) => (
                   <tr key={t.d}>
                     <td className="b">{tt(DAYS_S[t.d])} {t.dd ? dateLabel(t.dd) : ""}</td>
@@ -539,6 +548,7 @@ export default function BaustellenPostfach(props) {
                     <td className="r"><span style={{ color: t.ln ? C.green : C.red, fontWeight: 800 }}>{t.ln ? "✓" : "—"}</span></td>
                     <td className="r"><span style={{ color: t.re ? C.green : C.amber, fontWeight: 800 }}>{t.re ? "✓" : "—"}</span></td>
                     <td>{t.lnDatei ? <button className="linkbtn" onClick={() => dl(t.lnDatei, t.lnName || "Leistungsnachweis")}>📎 {tt("öffnen")}</button> : <span className="fns">—</span>}</td>
+                    <td className="fns">{t.lnHerkunft || "—"}</td>
                   </tr>))}</tbody></table></div>
             : <div className="empty">{tt("Keine Einsatztage.")}</div>}
           {canLn && kannSchreiben && ln && ln.tage.some((t) => t.ln || t.lnDatei) &&
@@ -553,6 +563,7 @@ export default function BaustellenPostfach(props) {
                   <span className="grow" />
                   <span className="mono">{eur(r.brutto != null ? r.brutto : r.betrag)}</span>
                   {r.status && <span className="wchip blue">{r.status}</span>}
+                  {reHerkunft && <span className="fns">· {reHerkunft}</span>}
                 </div>))
             : <div className="fns">{kasten.rechnr
                 ? tt("Rechnungs-Nr. am Kasten hinterlegt — keine Registerzeile gefunden.")
@@ -576,7 +587,8 @@ export default function BaustellenPostfach(props) {
                 <div key={b.belegId} className="drow">
                   <span className="b w150">⛽ {b.maName || "—"}</span>
                   <span className="mono">{eur(b.belegBetrag)}</span>
-                  <span className="grow fns">{b.note ? "📝 „" + b.note + "“" : (b.fahrt || "")}</span>
+                  <span className="grow fns">{b.note ? "📝 „" + b.note + "“" : (b.fahrt || "")}
+                    {b.herkunft ? " · " + b.herkunft : ""}</span>
                   {b.dateiId && <button className="linkbtn" onClick={() => dl(b.dateiId, "Tankbeleg")}>📎 {tt("öffnen")}</button>}
                   {canTank && kannSchreiben && <button className="linkbtn" style={{ color: C.red }} title={tt("Tankbeleg entfernen")} onClick={() => delTankbeleg(b)}>🗑</button>}
                 </div>))

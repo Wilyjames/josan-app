@@ -9,6 +9,7 @@
 //  au centime) pour que démo/KV et tables affichent pareil.
 // ============================================================
 import { clean } from "../../lib/format.js";
+import { herkunftText } from "../../lib/herkunft.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 
 import { activeLocale } from "../../i18n.js";
@@ -680,6 +681,8 @@ export function tankbelegeLeitstand({ anfragen = [], zuordnung = {}, kaesten = [
       fahrt: a.besonderheit ? (a.besonderheitGrund || a.zielAdresse || "")
         : ((a.schichtInfo && a.schichtInfo.baustelle) || a.zielAdresse || ""),
       note: z ? (z.note || "") : "",
+      // Wortlaut 24.07 : la Zuordnung affiche QUI l'a faite et QUAND.
+      herkunft: herkunftText(z),
       autoKey: auto ? auto.key : null, autoBaustelle: auto ? auto.baustelle : "",
       status, baustelleKey, baustelle,
       createdAt: b.createdAt || a.createdAt || "",

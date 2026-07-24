@@ -1214,7 +1214,7 @@ function Dispo(props){
           klassisch={<LNView {...props} week={week} drole={drole}/>}/>}
         {/* Wortlaut 24.07 (15) : DATENCENTER — tous les documents de l'app en un
             seul endroit, classés AUTOMATIQUEMENT par catégorie, tri modifiable. */}
-        {view==="datencenter"&&<DatencenterView data={data} toast={props.toast}/>}
+        {view==="datencenter"&&<DatencenterView data={data} toast={props.toast} drole={drole}/>}
         {view==="speicher"&&<SpeicherView {...props}/>}
         {/* P6 (Wortlaut §25) : Eingang — réception classée des fichiers par domaine.
             Sources React (lnState/antraege/qualis/lohn) + sidecars KV (fuelreq,

@@ -15,6 +15,7 @@
 // ============================================================
 import { clean } from "../../lib/format.js";
 import { dayDate } from "../../lib/dates.js";
+import { herkunftText } from "../../lib/herkunft.js";
 
 /** Catégories automatiques. `ord` = ordre d'affichage par défaut, que
  *  l'utilisateur peut réordonner (Wortlaut : « on peut nous meme modifier le
@@ -188,7 +189,9 @@ export function wendeOverlayAn(dokumente, overlay = {}, { papierkorb = false } =
     if (geloescht !== papierkorb) continue;
     out.push(o
       ? { ...d, name: o.name || d.name, kategorie: o.kategorie || d.kategorie,
-        bearbeitet: !!(o.name || o.kategorie), geloescht }
+        bearbeitet: !!(o.name || o.kategorie), geloescht,
+        // Wortlaut 24.07 : qui a re-classé/renommé ce document, et quand.
+        zuordnungHerkunft: herkunftText(o) }
       : d);
   }
   return out;

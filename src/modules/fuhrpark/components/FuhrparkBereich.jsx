@@ -28,6 +28,8 @@ function useFormularSichtbar(offen) {
   return ref;
 }
 import { tt } from "../../../i18n.js";
+import { DROLE_LABEL } from "../../../lib/roles.js";
+import { herkunftText } from "../../../lib/herkunft.js";
 import { dateLabel, isoDay, dayDate } from "../../../lib/dates.js";
 import { clean, euro } from "../../../lib/format.js";
 import { allEinsaetze } from "../../../lib/woche.js";
@@ -241,7 +243,7 @@ function FahrzeuglisteTab({ fp, mitarbeiter, toast }) {
 // ============================================================
 //  ③ Zuordnung Auto ↔ Mitarbeiter (historisiert)
 // ============================================================
-function ZuordnungKarte({ f, zuordnungen, mitarbeiter, zuordnen, zuordnenPeriode, periodeBearbeiten, periodeLoeschen, toast }) {
+function ZuordnungKarte({ f, zuordnungen, mitarbeiter, zuordnen, zuordnenPeriode, periodeBearbeiten, periodeLoeschen, toast, akteur }) {
   const [busy, setBusy] = useState(false);
   const [historie, setHistorie] = useState(false);
   // Formulaire « Neue Periode » (saisie rapide von→bis, Wortlaut §126).
@@ -266,7 +268,7 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, zuordnen, zuordnenPeriode
     setBusy(true);
     try {
       const m = (mitarbeiter || []).find((x) => x.id === mitarbeiterId) || null;
-      await zuordnen({ fahrzeugId: f.id, mitarbeiterId: mitarbeiterId || null, mitarbeiterName: m ? m.name : null });
+      await zuordnen({ fahrzeugId: f.id, mitarbeiterId: mitarbeiterId || null, mitarbeiterName: m ? m.name : null, akteur });
       toast && toast("✓ " + tt("Zuordnung gespeichert"));
     } catch (e) { toast && toast(tt(e.message), "err"); }
     setBusy(false);
@@ -279,7 +281,7 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, zuordnen, zuordnenPeriode
     setBusy(true);
     try {
       const m = (mitarbeiter || []).find((x) => x.id === pMa) || null;
-      await zuordnenPeriode({ fahrzeugId: f.id, mitarbeiterId: pMa, mitarbeiterName: m ? m.name : null, von: pVon, bis: pBis || null });
+      await zuordnenPeriode({ fahrzeugId: f.id, mitarbeiterId: pMa, mitarbeiterName: m ? m.name : null, von: pVon, bis: pBis || null, akteur });
       toast && toast("✓ " + tt("Periode gespeichert"));
       setPeriodeOffen(false); setPMa(""); setPBis("");
     } catch (e) { toast && toast(tt(e.message), "err"); }
@@ -363,6 +365,8 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, zuordnen, zuordnenPeriode
                     <b>{z.mitarbeiterName || z.mitarbeiterId}</b>
                     <span>{z.bis ? `${tt("von")} ${tagLbl(z.von)} ${tt("bis")} ${tagLbl(z.bis)}` : `${tt("seit")} ${tagLbl(z.von)}`}</span>
                     {!z.bis && <span className="kf-chip gruen">{tt("aktiv")}</span>}
+                    {/* Wortlaut 24.07 : nom + date de CELUI qui a attribué. */}
+                    {herkunftText(z) && <span className="fns">· {herkunftText(z)}</span>}
                     <span className="grow" />
                     <button className="linkbtn no-print" onClick={() => editStart(z)}>✎ {tt("bearbeiten")}</button>
                     <button className="linkbtn del no-print" onClick={() => periodeEntfernen(z)}>🗑 {tt("löschen")}</button>
@@ -669,7 +673,7 @@ function AdacTab({ fp, toast }) {
   </>);
 }
 
-function ZuordnungTab({ fp, mitarbeiter, toast }) {
+function ZuordnungTab({ fp, mitarbeiter, toast, akteur }) {
   const [protFz, setProtFz] = useState(null);
   const [postfach, setPostfach] = useState(null); // {f, artStart}
   return (<>
@@ -685,7 +689,7 @@ function ZuordnungTab({ fp, mitarbeiter, toast }) {
               <ZuordnungKarte f={f} zuordnungen={fp.zuordnungen}
                 mitarbeiter={mitarbeiter} zuordnen={fp.zuordnen}
                 zuordnenPeriode={fp.zuordnenPeriode} periodeBearbeiten={fp.periodeBearbeiten}
-                periodeLoeschen={fp.periodeLoeschen} toast={toast} />
+                periodeLoeschen={fp.periodeLoeschen} toast={toast} akteur={akteur} />
               <div className="kf-lt-akt no-print" style={{ margin: "4px 0 10px", flexWrap: "wrap", gap: 6 }}>
                 <button className="btn-ghost sm" onClick={() => setProtFz(f)}>📝 {tt("Übergabe / Rückgabe-Protokoll (unterschreiben)")}</button>
                 {/* Wortlaut 23.07 (6) : le Protokoll signé sur PAPIER s'uploade
@@ -1194,9 +1198,11 @@ export default function FuhrparkBereich({ view, mitarbeiter, data, toast, drole 
   //   <fieldset disabled> désactive TOUS les contrôles descendants — aucun
   //   bouton d'écriture ne peut être oublié, y compris ceux ajoutés plus tard.
   const nurLesen = !darfFuhrparkSchreiben(drole);
+  // Wortlaut 24.07 : toute Zuordnung porte le NOM de qui l'a faite + la DATE.
+  const akteur = DROLE_LABEL[drole] || tt("Fuhrpark");
   const inhalt = (() => {
     switch (view) {
-    case "fzzuord":    return <ZuordnungTab fp={fp} mitarbeiter={ma} toast={toast} />;
+    case "fzzuord":    return <ZuordnungTab fp={fp} mitarbeiter={ma} toast={toast} akteur={akteur} />;
     // Wortlaut 23.07 (9) : le paquet Fuhrpark en MENUS PRINCIPAUX.
     case "fzprotokoll": return <ProtokollTab fp={fp} mitarbeiter={ma} toast={toast} />;
     case "fzpostfach":  return <PostfachTab fp={fp} toast={toast} />;

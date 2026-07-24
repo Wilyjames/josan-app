@@ -19,6 +19,7 @@
 //               non consommé tant que la bascule tables n'est pas câblée.
 // ============================================================
 import { sGet, sSet, DEMO, dualSchreiben } from "../../lib/storage.js";
+import { herkunftFelder } from "../../lib/herkunft.js";
 import { queryClient } from "../../data/queryClient.js";
 import { isoDay } from "../../lib/dates.js";
 import { clean } from "../../lib/format.js";
@@ -54,7 +55,7 @@ const kv = {
   // ---------- Décision de Zuordnung d'un Kosten-Item ----------
   //  status : 'bestaetigt' (accepte le Vorschlag) | 'manuell' (réaffecte +
   //  baustelle) | 'abgelehnt' (refuse → pauschal) | 'vorschlag' (réinitialise).
-  async zuordnungSetzen({ kostenId, status, baustelle }) {
+  async zuordnungSetzen({ kostenId, status, baustelle, akteur }) {
     if (!kostenId) throw new Error("Kosten-ID fehlt");
     if (!ZUORDNUNG_STATUS.includes(status)) throw new Error("Unbekannter Zuordnungs-Status");
     if (status === "manuell" && !clean(baustelle)) throw new Error("Baustelle für manuelle Zuordnung wählen");
@@ -67,6 +68,7 @@ const kv = {
         status,
         baustelle: status === "manuell" ? clean(baustelle) : null,
         ts: new Date().toISOString(),
+        ...herkunftFelder(akteur), // Wortlaut : nom + date sur TOUTE Zuordnung
       };
     }
     await sSet(STATISTIK_KEY, { ...S, zuordnungen });

@@ -19,6 +19,7 @@
 //  Fonctions pures et testables sans React.
 // ============================================================
 import { clean } from "../../lib/format.js";
+import { herkunftText } from "../../lib/herkunft.js";
 import { dayDate } from "../../lib/dates.js";
 import { kraftstoffProBaustelle } from "../kraftstoff/logic.js";
 
@@ -351,6 +352,8 @@ export function postfachLn(week, bi, lnState = {}) {
       d, dd: dayDate(week.monday, d), uhrzeit: D.uhrzeit || "", anr: D.anr || "",
       status: D.status || "", ln: !!lnVor, re: isX(D.re),
       lnStatus: rec ? rec.st : "", lnDatei: rec ? rec.fileId || null : null, lnName: rec ? rec.fname || "" : "",
+      // Wortlaut 24.07 : « dans tout les zuordnung il doit avoir le nom et la date ».
+      lnHerkunft: rec ? herkunftText(rec) : "",
     });
   }
   const ohneLn = tage.filter((t) => !t.ln).length;
@@ -383,6 +386,7 @@ export function postfachKraftstoff(fuelreq, kasten, tbZuordnung = {}, verbrauch 
       belegBetrag: b.belegBetrag != null ? b.belegBetrag : null,
       maName: (anf && anf.name) || "", note: z.note || "",
       fahrt: (anf && (anf.zielAdresse || anf.besonderheitGrund)) || "",
+      herkunft: herkunftText(z), // qui a rattaché ce Beleg au chantier, et quand
     });
   }
   return {

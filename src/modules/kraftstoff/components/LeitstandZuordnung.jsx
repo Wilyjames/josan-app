@@ -127,7 +127,8 @@ export default function LeitstandZuordnung({ lt, kaesten = [], zuordnung = {}, o
         </div>
         <div className="kf-item-z">
           {(t.status === "manuell") && t.baustelle &&
-            <span>🛠 <b>{t.baustelle}</b>{t.note ? ` · 📝 „${t.note}“` : ""}</span>}
+            <span>🛠 <b>{t.baustelle}</b>{t.note ? ` · 📝 „${t.note}“` : ""}
+              {t.herkunft ? ` · ${t.herkunft}` : ""}</span>}
           {(t.status === "auto") &&
             <span>{tt("Vorschlag")}: 🛠 <b>{t.autoBaustelle}</b> — {tt("aus der Schicht des Mitarbeiters mit Auto")}</span>}
           {(t.status === "pauschal") &&
