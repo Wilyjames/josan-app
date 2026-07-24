@@ -9,7 +9,7 @@ import { useEffect, useMemo, useRef } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
 import { prepFile, saveFile } from "../../lib/files.js";
-import { uid } from "../../lib/format.js";
+import { uid, clean } from "../../lib/format.js";
 import { sGet } from "../../lib/storage.js";
 import { maByName } from "../../lib/lohn.js";
 import { dateLabel, DAYS, dayDate, isoDay } from "../../lib/dates.js";
@@ -22,6 +22,7 @@ import {
   lnManagementListe, arbeitsliste, pruefliste, mgmtBilanz, sakraQualitaet,
   tankbelegDateien, grundLabel, sakraZiele,
   lnBaustellenboxen, boxenArbeitsliste, boxenBilanz, boxenImZeitraum, boxenNachAnr,
+  boxenGleicherBaustelle, boxenNachWoche,
   kaestenImZeitraum, kaestenNachAnr,
 } from "./management.js";
 import { lnManagementRepository, logEreignis, TANKBELEG_ZUORDNUNG_QK } from "./managementRepository.js";
@@ -126,8 +127,11 @@ export function useLnManagement(data, week, wi, opts = {}) {
   // Refs pour garder des callbacks stables malgré le flux de props legacy.
   const ref = useRef({});
   useEffect(() => {
-    ref.current = { lnState, setLnState, updateWeek, msgs, setMsgs, akteur, sd, wi };
-  }, [lnState, setLnState, updateWeek, msgs, setMsgs, akteur, sd, wi]);
+    // `weeks` : l'attribution groupée (même nom + même A-Nummer) traverse
+    // TOUTES les semaines — pas seulement celle affichée (Wortlaut 24.07).
+    ref.current = { lnState, setLnState, updateWeek, msgs, setMsgs, akteur, sd, wi,
+      weeks: (data && data.weeks) || [] };
+  }, [lnState, setLnState, updateWeek, msgs, setMsgs, akteur, sd, wi, data]);
 
   return useMemo(() => {
     const sakraId = (name) => { const m = maByName(ref.current.sd || { mitarbeiter: [] }, name); return m ? m.id : null; };
@@ -344,6 +348,30 @@ export function useLnManagement(data, week, wi, opts = {}) {
     // Source (c) — le LN-Manager uploade LUI-MÊME le LN d'une Baustellenbox
     // (Wortlaut §92). Le fichier est déposé sur le 1er jour zählend de la box en
     // quelle='ln_manager' → la box passe « eingereicht » puis se zuordnet par Zeitraum.
+    /** Wortlaut 24.07 (19-FINAL) : « tous les chantiers ayant le même nom et
+     *  la même A-Nummer sur le Einsatzzeitraum programmé, LORS DE L'UPLOAD du
+     *  Rechnung ou du LN, reçoivent le même LN ou le RE upload. »
+     *  Coche `feld` ('ln' | 're') sur TOUTES les semaines concernées — avant,
+     *  seule la semaine affichée était traitée. Retourne le détail appliqué. */
+    const gleicheBaustellenZuordnen = ({ titel, anr, von, bis, feld = "ln" }) => {
+      const { updateWeek: uw, weeks, lnState: ls, sd: stamm } = ref.current;
+      const treffer = boxenGleicherBaustelle(weeks, ls, stamm, { titel, anr, von, bis });
+      if (!uw || !treffer.length) return { boxen: treffer, wochen: 0, tage: 0 };
+      let tage = 0;
+      const proWoche = boxenNachWoche(treffer);
+      for (const [wIdx, boxes] of proWoche) {
+        uw(wIdx, (ww) => {
+          boxes.forEach((box) => {
+            const b = ww.blocks[box.bi];
+            if (!b) return;
+            box.gedeckteTage.forEach((d) => { if (b.days[d]) b.days[d][feld] = "X"; });
+          });
+        });
+        tage += boxes.reduce((n, b) => n + b.gedeckteTage.length, 0);
+      }
+      return { boxen: treffer, wochen: proWoche.size, tage };
+    };
+
     const lnSelbstHochladen = async (box, file) => {
       const tage = box.zaehlendTage && box.zaehlendTage.length ? box.zaehlendTage : box.aktiveTage || [];
       const d0 = tage[0];
@@ -359,7 +387,18 @@ export function useLnManagement(data, week, wi, opts = {}) {
       });
       sync(r.ln);
       verlaufQ.refetch();
-      toast && toast(`${tt("LN hochgeladen")} · ${box.title} — ${tt("jetzt Zeitraum zuordnen")}`);
+      // Wortlaut 24.07 : à l'UPLOAD, tous les chantiers de MÊME NOM et MÊME
+      // A-NUMMER sur le Einsatzzeitraum reçoivent CE MÊME LN — toutes semaines
+      // confondues. `anr` vient du 1er jour couvert de la box.
+      const anrDerBox = ((box.tage || []).find((t) => t.anr) || {}).anr || "";
+      const gruppe = anrDerBox
+        ? gleicheBaustellenZuordnen({ titel: box.title, anr: anrDerBox,
+          von: box.von, bis: box.bis, feld: "ln" })
+        : { boxen: [], wochen: 0 };
+      toast && toast(gruppe.boxen.length > 1
+        ? `${tt("LN hochgeladen")} · ${box.title} → ${gruppe.boxen.length} ${tt("Baustellen")} (${anrDerBox}) ✓`
+        : `${tt("LN hochgeladen")} · ${box.title} — ${tt("jetzt Zeitraum zuordnen")}`);
+      return gruppe;
     };
 
     const alsErhalten = async (e) => {
@@ -467,6 +506,16 @@ export function useLnManagement(data, week, wi, opts = {}) {
       return ziele.length;
     };
 
+    /** Wortlaut 24.07 : une RECHNUNG attribuee vaut, elle aussi, pour tous les
+     *  chantiers de MEME NOM et MEME A-NUMMER sur le Einsatzzeitraum — toutes
+     *  semaines confondues. `e` porte l'entree (Kasten/Baustelle) traitee. */
+    const reAufGleicheBaustellen = (e) => {
+      const anr = clean(e && (e.anr || ((e.tage || []).find((t) => t && t.anr) || {}).anr));
+      if (!anr || !e || !e.title) return { boxen: [], wochen: 0 };
+      return gleicheBaustellenZuordnen({ titel: e.title, anr,
+        von: e.von || null, bis: e.bis || null, feld: "re" });
+    };
+
     // ============ Rapprochement Rechnung ============
     // Confirmer le Vorschlag 1:1 : pose rechnr + RE sur la Baustelle, note l'audit.
     const rechnungBestaetigen = async (e) => {
@@ -476,7 +525,10 @@ export function useLnManagement(data, week, wi, opts = {}) {
       await rechnungRepository.bestaetigen({ key: e.key, nr, betrag: e.vorschlag.betrag, akteur: ref.current.akteur, baustelle: e.title, manuell: false });
       zuordnungQ.refetch();
       verlaufQ.refetch();
-      toast && toast(`${tt("Rechnung bestätigt")} ${nr} — ${tt("RE auf der Baustelle gesetzt ✓")}`);
+      const g = reAufGleicheBaustellen(e);
+      toast && toast(g.boxen.length > 1
+        ? `${tt("Rechnung bestätigt")} ${nr} → ${g.boxen.length} ${tt("Baustellen")} ✓`
+        : `${tt("Rechnung bestätigt")} ${nr} — ${tt("RE auf der Baustelle gesetzt ✓")}`);
     };
     // Refuser un Vorschlag auto (Wortlaut : « le ln manager doit pouvoir
     // refuser »). N'attribue rien (pas de rechnr / RE) : marque abgelehnt + audit.
@@ -502,7 +554,10 @@ export function useLnManagement(data, week, wi, opts = {}) {
       await rechnungRepository.bestaetigen({ key: e.key, nr, betrag, akteur: ref.current.akteur, baustelle: e.title, manuell: true });
       zuordnungQ.refetch();
       verlaufQ.refetch();
-      toast && toast(`${tt("Rechnung manuell zugeordnet")} ${nr} ✓`);
+      const gm = reAufGleicheBaustellen(e);
+      toast && toast(gm.boxen.length > 1
+        ? `${tt("Rechnung manuell zugeordnet")} ${nr} → ${gm.boxen.length} ${tt("Baustellen")} ✓`
+        : `${tt("Rechnung manuell zugeordnet")} ${nr} ✓`);
     };
     // Retirer une Zuordnung (rechnr + RE) — corrige un rapprochement erroné.
     const rechnungAufheben = async (e) => {
@@ -586,6 +641,8 @@ export function useLnManagement(data, week, wi, opts = {}) {
       boxAkzeptieren, boxManuellZuordnen,
       // Leistungszeitraum multi-Baustelle + par A-Nummer + réassignation + upload (source c).
       zeitraumAufAlleAnwenden, lnAnrAnwenden, boxNeuZuordnen, lnSelbstHochladen,
+      // Attribution groupée nom+A-Nummer sur toutes les semaines (LN ou RE).
+      gleicheBaustellenZuordnen,
       qualitaet,
       tankbelege,
       tankbelegZuordnen, tankbelegAufheben, tankbelegZeitraumZuordnen, tankbelegAnrZuordnen,
