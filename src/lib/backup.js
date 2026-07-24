@@ -162,8 +162,12 @@ export async function dashboardsZuruecksetzen({ wer, grund } = {}) {
   }
   const eintrag = { id: "admin-reset-" + Date.now(), aktion: "dashboards_zurueckgesetzt", wer: String(wer || "Administrator"),
     grund: g, ts: new Date().toISOString(), bereiche: anzahl, backupAm: backup.erstelltAm };
-  // Les protocoles font partie des contenus opérationnels demandés à vider.
-  await sSet(ADMIN_RESET_AUDIT_KEY, []);
+  // Les protocoles font partie des contenus opérationnels demandés à vider —
+  // MAIS la trace de CETTE remise à zéro doit survivre : sinon l'écran d'audit
+  // reste vide et plus personne ne peut dire qui a effacé quoi, ni pourquoi.
+  // (AUDIT 24.07, scénario Administrator : l'entrée était construite puis
+  // jetée par le vidage qui la suivait.)
+  await sSet(ADMIN_RESET_AUDIT_KEY, [eintrag]);
   return eintrag;
 }
 

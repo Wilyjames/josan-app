@@ -62,7 +62,13 @@ describe("backup KV", () => {
     expect(await sGet("state:anschlaege",null)).toEqual({items:[]});
     expect(await sGet("state:fuelreq",null)).toMatchObject({anfragen:[],belege:[],konten:{}});
     expect(await sGet("state:material",null)).toMatchObject({inventar:[{id:"g",name:"GMSR"}],bewegungen:[],qrEinzelKategorien:{signalmittel:true}});
-    expect(await dashboardResetAudit()).toEqual([]);
+    // Les protocoles opérationnels sont vidés — MAIS la trace de cette remise
+    // à zéro doit survivre, sinon plus personne ne peut dire qui a effacé quoi.
+    const audit = await dashboardResetAudit();
+    expect(audit, "la remise à zéro se documente elle-même").toHaveLength(1);
+    expect(audit[0].aktion).toBe("dashboards_zurueckgesetzt");
+    expect(audit[0].wer, "avec son auteur").toBeTruthy();
+    expect(audit[0].grund, "et son motif").toBeTruthy();
     expect((await letztesResetBackup()).keys["state:antraege"]).toEqual([{id:"a"}]);
     await letztesResetBackupWiederherstellen();
     expect(await sGet("state:antraege",null)).toEqual([{id:"a"}]);
