@@ -101,6 +101,7 @@ Deno.serve(async (req) => {
     const p2 = phase === 2 || phase === "2" || phase === "alle";
     const p3 = phase === 3 || phase === "3" || phase === "alle";
     const p4 = phase === 4 || phase === "4" || phase === "alle";
+    const p5 = phase === 5 || phase === "5" || phase === "alle";
 
     // ---- Lire le KV ----
     const kv = async (key: string) => {
@@ -109,7 +110,7 @@ Deno.serve(async (req) => {
     };
     const stamm = (await kv("app:stammdaten")) || {};
     const maListe = Array.isArray(stamm.mitarbeiter) ? stamm.mitarbeiter : [];
-    const stats: Record<string, unknown> = { version: 8, phase };
+    const stats: Record<string, unknown> = { version: 9, phase };
 
     // ---- 1) mitarbeiter (source_key = id KV) — toujours exécuté : les deux
     //         phases ont besoin du mapping id KV → uuid. ----
@@ -683,6 +684,84 @@ Deno.serve(async (req) => {
           if (!error) { stats.chNachrichten = (stats.chNachrichten as number) + 1;
             if (ts) vorhanden.add(exKey(ts, text)); }
         }
+      }
+    }
+
+    // =========================================================================
+    //  PHASE 5 — DOCUMENTS FUHRPARK (migration P9d) : Führerscheine,
+    //  Protokolle signés (immuables → insert unique par source_key),
+    //  Fahrzeugpostfach, Fahrzeug-Anfragen.
+    // =========================================================================
+    if (p5) {
+      Object.assign(stats, { fsScheine: 0, fzProtokolle: 0, fzDokumente: 0, fzAnfragen: 0,
+        p5OhneFahrzeug: 0, p5OhneMa: 0 });
+      const fp5 = (await kv("state:fuhrpark")) || {};
+      const fpN5 = Array.isArray(fp5) ? {} : fp5;
+      const { data: fzDb5 } = await admin.from("fahrzeuge").select("id,source_key").not("source_key", "is", null);
+      const fzUuid5 = new Map((fzDb5 || []).map((r: any) => [r.source_key, r.id]));
+
+      // 1) Führerscheine (clé primaire = mitarbeiter_id → upsert direct).
+      for (const [maKvId, fs] of Object.entries(fpN5.fuehrerscheine || {})) {
+        const maId = maUuid.get(maKvId);
+        if (!maId || !fs) { stats.p5OhneMa = (stats.p5OhneMa as number) + 1; continue; }
+        const f = fs as any;
+        const { error } = await admin.from("fuehrerscheine").upsert({
+          mitarbeiter_id: maId, nummer: oderNull(f.nummer), klasse: clean(f.klasse) || "B",
+          gueltig_bis: f.gueltigBis || null, geprueft_am: f.geprueftAm || null,
+          geprueft_von: oderNull(f.geprueftVon), privat_auto: !!f.privatAuto,
+        }, { onConflict: "mitarbeiter_id" });
+        if (!error) stats.fsScheine = (stats.fsScheine as number) + 1;
+      }
+
+      // 2) Protokolle — IMMUABLES : jamais d'update, insert ignoré si le
+      //    source_key existe déjà (idempotence sans réécriture).
+      const { data: prDb } = await admin.from("fahrzeug_protokolle")
+        .select("source_key").not("source_key", "is", null);
+      const prVorh = new Set((prDb || []).map((r: any) => r.source_key));
+      for (const p of Array.isArray(fpN5.protokolle) ? fpN5.protokolle : []) {
+        if (!p || !p.id || prVorh.has(p.id)) continue;
+        const fzId = p.fahrzeugId && fzUuid5.get(p.fahrzeugId);
+        if (!fzId) { stats.p5OhneFahrzeug = (stats.p5OhneFahrzeug as number) + 1; continue; }
+        const { error } = await admin.from("fahrzeug_protokolle").insert({
+          source_key: p.id, fahrzeug_id: fzId,
+          mitarbeiter_id: (p.maId && maUuid.get(p.maId)) || null,
+          ma_name: clean(p.maName) || "—",
+          art: imEnum(p.art, ["uebernahme", "rueckgabe"], "uebernahme"),
+          km: Math.round(Number(p.km) || 0), tank: oderNull(p.tank),
+          zustand: oderNull(p.zustand), maengel: oderNull(p.maengel),
+          bedingungen: oderNull(p.bedingungen), bedingungen_ok: !!p.bedingungenOk,
+          schaeden_uebernahme: !!p.schaedenUebernahme, ort: clean(p.ort) || "Betrieb",
+          selbst_abholung: !!p.selbstAbholung, unterschrift_id: oderNull(p.unterschriftId),
+          wer: oderNull(p.wer), created_at: p.ts || new Date().toISOString(),
+        });
+        if (!error) { prVorh.add(p.id); stats.fzProtokolle = (stats.fzProtokolle as number) + 1; }
+      }
+
+      // 3) Fahrzeugpostfach.
+      for (const d of Array.isArray(fpN5.dokumente) ? fpN5.dokumente : []) {
+        if (!d || !d.id || !d.dateiId) continue;
+        const fzId = d.fahrzeugId && fzUuid5.get(d.fahrzeugId);
+        if (!fzId) { stats.p5OhneFahrzeug = (stats.p5OhneFahrzeug as number) + 1; continue; }
+        const { error } = await admin.from("fahrzeug_dokumente").upsert({
+          source_key: d.id, fahrzeug_id: fzId, art: clean(d.art) || "sonstiges",
+          titel: clean(d.titel) || clean(d.dateiName) || "Dokument",
+          datei_id: String(d.dateiId), datei_name: oderNull(d.dateiName),
+          wer: oderNull(d.wer), created_at: d.ts || new Date().toISOString(),
+        }, { onConflict: "source_key" });
+        if (!error) stats.fzDokumente = (stats.fzDokumente as number) + 1;
+      }
+
+      // 4) Fahrzeug-Anfragen des Mitarbeiters.
+      for (const a of Array.isArray(fpN5.fahrzeugAnfragen) ? fpN5.fahrzeugAnfragen : []) {
+        if (!a || !a.id) continue;
+        const { error } = await admin.from("fahrzeug_anfragen").upsert({
+          source_key: a.id, mitarbeiter_id: (a.maId && maUuid.get(a.maId)) || null,
+          ma_name: clean(a.maName) || "—", grund: clean(a.grund) || "—",
+          status: imEnum(a.status, ["offen", "erledigt"], "offen"),
+          antwort: oderNull(a.antwort), erledigt_am: a.erledigtAm || null,
+          created_at: a.createdAt || new Date().toISOString(),
+        }, { onConflict: "source_key" });
+        if (!error) stats.fzAnfragen = (stats.fzAnfragen as number) + 1;
       }
     }
 
