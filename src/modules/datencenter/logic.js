@@ -44,11 +44,21 @@ export const KATEGORIEN = [
 export const ALLES_ROLLEN = ["master", "chefin", "teamleiter"];
 
 /** Catégories qui « appartiennent » à un profil (routage repris de l'Eingang). */
+/** Catégories que personne ne voit « par défaut » : elles touchent la santé
+ *  ou la paie d'une personne. Elles n'appartiennent qu'à leur service. */
+const VERTRAULICH = new Set(["au", "ma_dokument", "lohn"]);
+
 export function kategorienFuer(drole) {
   if (!drole || ALLES_ROLLEN.includes(drole)) return KATEGORIEN.map((k) => k.id);
   const eigene = KATEGORIEN.filter((k) => (k.rollen || []).includes(drole)).map((k) => k.id);
-  // Un profil sans domaine propre n'est pas laissé devant un centre vide.
-  return eigene.length ? eigene : KATEGORIEN.map((k) => k.id);
+  if (eigene.length) return eigene;
+  // AUDIT 24.07 (scénario Verwaltung) : un profil sans domaine propre
+  // (Material, Statistiker…) recevait TOUTES les catégories pour ne pas se
+  // retrouver devant un écran vide — y compris les arrêts maladie et les
+  // fiches de paie. Un écran vide est gênant ; un arrêt maladie lu par la
+  // Materialwirtschaft ne l'est pas, c'est une faute. On ouvre donc tout
+  // SAUF ce qui touche la santé et la paie.
+  return KATEGORIEN.filter((k) => !VERTRAULICH.has(k.id)).map((k) => k.id);
 }
 
 // ------------------------------------------------------------

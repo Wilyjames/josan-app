@@ -77,13 +77,27 @@ export function istVoraussetzung(typ, funktionen) {
  *  not exists(... ablauf_am < current_date)). Retourne {planbar, gruende}. */
 export function maPlanbar(maDokumente, dokumentTypen, funktionen, now = new Date()) {
   const typById = new Map((dokumentTypen || []).map((t) => [t.id, t]));
-  const gruende = [];
+  // AUDIT 24.07 (scénario Verwaltung) : on jugeait DOCUMENT PAR DOCUMENT, si
+  // bien qu'un renouvellement ne débloquait pas — l'ancien exemplaire périmé
+  // restait au dossier et continuait de bloquer. La Verwaltung renouvelait,
+  // et le planificateur voyait toujours la personne bloquée, sans motif
+  // compréhensible. On juge donc PAR TYPE : ce qui compte est de posséder
+  // un exemplaire ENCORE VALABLE, l'historique n'a pas à punir.
+  const jeTyp = new Map();
   for (const d of (maDokumente || [])) {
     if (d.deletedAt) continue;
     const t = typById.get(d.typId);
     if (!t || !istVoraussetzung(t, funktionen)) continue;
-    if (d.ablaufAm && tageBis(d.ablaufAm, now) < 0) gruende.push({ dokumentId: d.id, typName: t.name });
+    const gueltig = !d.ablaufAm || tageBis(d.ablaufAm, now) >= 0;
+    const bisher = jeTyp.get(d.typId);
+    // on garde l'exemplaire valable s'il en existe un ; sinon le plus récent
+    if (!bisher || (gueltig && !bisher.gueltig)
+      || (gueltig === bisher.gueltig && String(d.ablaufAm || "") > String(bisher.dok.ablaufAm || "")))
+      jeTyp.set(d.typId, { dok: d, gueltig, typName: t.name });
   }
+  const gruende = [...jeTyp.values()]
+    .filter((x) => !x.gueltig)
+    .map((x) => ({ dokumentId: x.dok.id, typName: x.typName }));
   return { planbar: gruende.length === 0, gruende };
 }
 

@@ -149,8 +149,17 @@ describe("routage par profil — chacun trouve d'abord son domaine", () => {
     for (const r of ALLES_ROLLEN) expect(kategorienFuer(r).length).toBe(KATEGORIEN.length);
   });
 
-  it("un profil sans domaine propre n'est pas laissé devant un centre vide", () => {
-    expect(kategorienFuer("unbekannt").length).toBe(KATEGORIEN.length);
+  it("un profil sans domaine propre voit le reste — mais JAMAIS santé ni paie", () => {
+    // Repli utile : Material, Statistiker… ne doivent pas tomber sur un écran
+    // vide. Mais ce repli ne doit pas ouvrir les arrêts maladie, les dossiers
+    // du personnel et les fiches de paie : un écran vide est gênant, un arrêt
+    // maladie lu par la Materialwirtschaft est une faute.
+    const erlaubt = kategorienFuer("material");
+    expect(erlaubt.length).toBeGreaterThan(0);
+    expect(erlaubt.length).toBeLessThan(KATEGORIEN.length);
+    for (const heikel of ["au", "ma_dokument", "lohn"])
+      expect(erlaubt, `${heikel} darf nicht im Rückfall stecken`).not.toContain(heikel);
+    expect(erlaubt, "das Unverfängliche bleibt sichtbar").toContain("sonstiges");
   });
 
   it("le filtre applique ce routage", () => {
