@@ -31,7 +31,7 @@ import { sicheresZiel } from "../modules/notifications/logic.js";
 import { useBestaetigung, useUnbestaetigt, SchichtBestaetigung, GanzeWocheLeiste, UnbestaetigtBoard, seedeDemoBestaetigung, bestaetigungRepository, sKey as bstKey, schnappschuss as bstSchnappschuss, alleSchichtenVon as bstAlleSchichten } from "../modules/bestaetigung/index.js";
 import { rueckRepository } from "../modules/bestaetigung/repository.js";
 import { KraftstoffBereich, KraftstoffLeitstand, MitAutoRecap, useLeitstand, useLeitstandBadge, seedeDemoKraftstoff, wocheDynamisch, besondereFahrten, schichtTag, FUELREQ_KEY, kraftstoffProBaustelle, baustellenkaesten, pauschalKraftstoff, fuelPrognose } from "../modules/kraftstoff/index.js";
-import { SakraLnBereich, LnManagementView, seedeDemoLn, seedeDemoLnManagement, seedeDemoSakraKanal, istSakra, tankbelegDateien, lnManagementRepository, TANKBELEG_ZUORDNUNG_QK } from "../modules/ln/index.js";
+import { SakraLnBereich, LnManagementView, seedeDemoLn, seedeDemoLnManagement, seedeDemoSakraKanal, istSakra, istLnPflichtig, tankbelegDateien, lnManagementRepository, TANKBELEG_ZUORDNUNG_QK } from "../modules/ln/index.js";
 import { MaChatSchichten, seedeDemoChat, chatRepository } from "../modules/chat/index.js";
 import { EingangView, BaustellenPostfach, seedeDemoDateien, useEingang } from "../modules/dateien/index.js";
 import { FuhrparkBereich, FuhrparkWaechter, FahrzeugProtokollSheet, useFuhrpark, fuehrerscheinStatus } from "../modules/fuhrpark/index.js";
@@ -5070,7 +5070,10 @@ function MaChat({data,name,me,msgs,setMsgs,toast}){
 function MaAntraege({antraege,name,setModal,me,data,toast,setLnState,oeffne}){
   const[bereich,setBereich]=useState(null); // null | "kraftstoff" | "ln" — monte le module v2
   const meine=antraege.filter(a=>a.name===name).sort((a,b)=>b.erstellt.localeCompare(a.erstellt));
-  const sakra=istSakra(data,name); // Bereich LN visible seulement pour un Sakra
+  // Wortlaut 24.07 : le Bereich LN s'ouvre à QUICONQUE répond d'un LN — le
+  // Sakra, ou TOUTE L'ÉQUIPE quand la Schicht n'a pas de Sakra (avant :
+  // istSakra seul → une équipe sans Sakra ne pouvait PAS déposer son LN).
+  const sakra=istLnPflichtig(data,name);
   // Notification LN/Kraftstoff cliquée (ziel.bereich) → ouvre directement le Fall.
   useEffect(()=>{if(oeffne&&oeffne.bereich)setBereich(oeffne.bereich);},[oeffne]);
   // Resync de l'état React legacy après une écriture du module (clé state:ln partagée avec la vue v1).

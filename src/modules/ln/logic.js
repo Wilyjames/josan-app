@@ -91,10 +91,43 @@ export function istSakra(data, name) {
     weekEinsaetze(week).some((e) => e.name === name && isSakraFn(e.funktion)));
 }
 
-/** Le Sakra désigné d'un bloc/jour = 1er Einsatz de fonction Sakra (aligné sur
- *  sakraOf de lib/woche : le LN est demandé à CE Sakra). */
-function sakraDesEinsatzes(team) {
-  return team.find((e) => isSakraFn(e.funktion)) || null;
+/** Wortlaut 24.07 : « c'est le Sakra qui est responsable ; s'il n'y a pas de
+ *  Sakra dans une équipe c'est TOUTE L'ÉQUIPE ; et il peut y avoir 2 Sakras,
+ *  alors les 2 sont responsables. »
+ *  Ces deux fonctions sont la SEULE définition de la responsabilité LN côté
+ *  client — miroir exact de ln_zustaendig() en base (migration P9l). */
+export function sakrasDesTeams(team) {
+  return (team || []).filter((e) => isSakraFn(e.funktion));
+}
+
+export function istLnZustaendig(team, name) {
+  if (!team || !name) return false;
+  const sakras = sakrasDesTeams(team);
+  // Un ou PLUSIEURS Sakras → eux seuls, tous.
+  if (sakras.length) return sakras.some((e) => e.name === name);
+  // Aucun Sakra → toute l'équipe planifiée répond du LN.
+  return team.some((e) => e.name === name);
+}
+
+/** Le Bereich « Leistungsnachweise » du MA doit s'ouvrir dès qu'il répond
+ *  d'AU MOINS UN LN — pas seulement s'il est Sakra quelque part : une équipe
+ *  SANS Sakra n'aurait sinon personne pour déposer son LN (défaut 24.07). */
+export function istLnPflichtig(data, name) {
+  if (!data || !name) return false;
+  return (data.weeks || []).some((week) => {
+    const byBt = new Map();
+    for (const e of weekEinsaetze(week)) {
+      const k = `${e.block}:${e.tag}`;
+      if (!byBt.has(k)) byBt.set(k, []);
+      byBt.get(k).push(e);
+    }
+    for (const [, team] of byBt) {
+      if (!istLnZustaendig(team, name)) continue;
+      const mein = team.find((e) => e.name === name);
+      if (mein && mein.wirk && mein.wirk.zaehlt) return true;
+    }
+    return false;
+  });
 }
 
 /** Toutes les Schichten où CE Mitarbeiter est le Sakra désigné (le LN lui est
@@ -111,9 +144,12 @@ export function sakraSchichten(data, name) {
       byBt.get(k).push(e);
     }
     for (const [k, team] of byBt) {
-      const sak = sakraDesEinsatzes(team);
-      if (!sak || sak.name !== name) continue;
-      if (!(sak.wirk && sak.wirk.zaehlt)) continue;
+      // Wortlaut 24.07 : les Sakras (TOUS) sinon TOUTE l'équipe — avant, seul
+      // le PREMIER Sakra était retenu et une équipe sans Sakra était ignorée
+      // (le LN n'apparaissait alors chez personne).
+      if (!istLnZustaendig(team, name)) continue;
+      const sak = team.find((e) => e.name === name);
+      if (!(sak && sak.wirk && sak.wirk.zaehlt)) continue;
       const [bi, d] = k.split(":").map(Number);
       const dayCell = (week.blocks && week.blocks[bi] && week.blocks[bi].days[d]) || {};
       out.push({
@@ -152,8 +188,11 @@ export function maSchichten(data, name) {
     for (const [k, team] of byBt) {
       const mine = team.find((e) => e.name === name);
       if (!mine) continue;
-      const sak = sakraDesEinsatzes(team);
-      if (sak && sak.name === name) continue; // déjà listé par sakraSchichten
+      const sakras = sakrasDesTeams(team);
+      // Exclusion alignée sur la responsabilité (Wortlaut 24.07) : sans ça, le
+      // 2ᵉ Sakra et les équipes SANS Sakra apparaîtraient DEUX fois (déjà
+      // listés par sakraSchichten, qui couvre désormais tous les responsables).
+      if (istLnZustaendig(team, name)) continue;
       if (!(mine.wirk && mine.wirk.zaehlt)) continue;
       const [bi, d] = k.split(":").map(Number);
       const dayCell = (week.blocks && week.blocks[bi] && week.blocks[bi].days[d]) || {};
@@ -168,7 +207,8 @@ export function maSchichten(data, name) {
         status: mine.status || "",
         zaehlt: !!(mine.wirk && mine.wirk.zaehlt),
         planX: isX(dayCell.ln || ""),
-        sakra: sak ? sak.name : "",
+        // TOUS les Sakras (il peut y en avoir 2) — « — » si l'équipe n'en a pas.
+        sakra: sakras.map((e) => e.name).join(", "),
       });
     }
   });

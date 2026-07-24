@@ -17,7 +17,7 @@ import { tt, ttFor } from "../../i18n.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { FUELREQ_KEY } from "../kraftstoff/repository.js";
 import { lnRepository } from "./repository.js";
-import { lnEintraege, lnBilanz, istSakra } from "./logic.js";
+import { lnEintraege, lnBilanz, istLnPflichtig } from "./logic.js";
 import {
   lnManagementListe, arbeitsliste, pruefliste, mgmtBilanz, sakraQualitaet,
   tankbelegDateien, grundLabel, sakraZiele,
@@ -75,7 +75,9 @@ export function useSakraLn(data, name, { onSync } = {}) {
       laedt: q.isLoading,
       eintraege,
       bilanz: lnBilanz(eintraege),
-      eligible: istSakra(data, name),
+      // Wortlaut 24.07 : accès dès qu'on répond d'AU MOINS UN LN — une équipe
+      // SANS Sakra n'avait sinon personne pour le déposer (istSakra seul).
+      eligible: istLnPflichtig(data, name),
       einreichen, entfernen, refresh,
     };
   }, [q.isLoading, eintraege, data, name]);

@@ -215,3 +215,25 @@ ADMINISTRATOR : accès à TOUT dans l'app et à TOUS les profils de n'importe qu
 « bon retravaille la barre de navigation sur la vue mobile..surtout en bas c est moche et surcharge ..depuis que u as ajouter profil wechsel. pour le führpark ajoute adc..voici les voiture qui ont deja adac » [+ PDF « ADAC Ausweis.pdf », 155 pages scannées]
 
 [→ (12) PIED DU TIROIR MOBILE À ALLÉGER : depuis l'ajout de « Profil wechseln », le bas du tiroir est moche et surchargé → compacter (2 lignes : outils+langue / Profil wechseln|Abmelden). (13) ADAC AU FUHRPARK : champ « Hat ADAC-Schutz » par véhicule (+ Nr., gültig bis) ; le PDF fourni liste les voitures qui ont DÉJÀ l'ADAC (scans sans couche texte — à cocher manuellement, les cartes s'uploadent dans le Fahrzeugpostfach, type « ADAC-Ausweis »).]
+
+## 24.07.2026 — Baustellenboxen ohne LN + DATENCENTER
+
+« BAUSTELLEN­BOXEN OHNE LN · fonctionne comment? tu dois optimiser la logique..quand il ya un chantier entre il doit pouvoir reclamer le Ln au sakra ou a toute l equipe..ou bien aller dans sa base de donnée de toutes les Ln et zuordner un de la bas..ou bien selbst hochladen lui meme.. il doit avoir un Datencenter ou tout les document sont retrouvable et classer automatiquement par cathegorie. on peut nous meme modifier le sortierung de ces documents »
+
+[→ (14) BAUSTELLENBOX SANS LN — TROIS voies, toutes depuis la box :
+   (a) RÉCLAMER le LN — au Sakra, ou à TOUTE L'ÉQUIPE s'il n'y a pas de Sakra
+       (cf. règle du 24.07 : Sakra(s) responsables, sinon toute l'équipe) ;
+   (b) ZUORDNEN depuis la BASE DE DONNÉES DE TOUS LES LN — le LN-Manager
+       parcourt l'ensemble des LN déjà présents et en rattache un à la box ;
+   (c) SELBST HOCHLADEN — il le dépose lui-même (existe déjà).
+ (15) DATENCENTER : un centre où TOUS les documents sont retrouvables,
+   CLASSÉS AUTOMATIQUEMENT par catégorie, et dont on peut MODIFIER SOI-MÊME
+   la SORTIERUNG (ordre/tri des documents).]
+
+« relie cela avec egalement le cote mitarbeiter et les anfrage..regarde bien les concept de leistungsnachweis et restructure ca bien »
+
+[→ (16) RELIER le Datencenter et la réclamation de LN AU CÔTÉ MITARBEITER et
+   aux ANFRAGEN : le MA/Sakra doit recevoir la réclamation comme une Anfrage
+   traçable et pouvoir y répondre (déposer le LN) depuis son profil ; les
+   Anfragen existantes et le cycle LN doivent former UN SEUL concept cohérent
+   — à RESTRUCTURER, pas à empiler.]

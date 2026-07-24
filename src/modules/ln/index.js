@@ -28,7 +28,7 @@ export {
   TANKBELEG_ZUORDNUNG_KEY, TANKBELEG_ZUORDNUNG_QK,
 } from "./managementRepository.js";
 export {
-  lnKey, mapStatus, istSakra, sakraSchichten, lnEintraege, lnBilanz,
+  lnKey, mapStatus, istSakra, istLnPflichtig, istLnZustaendig, sakrasDesTeams, sakraSchichten, lnEintraege, lnBilanz,
   lnFarbe, LN_STATUS, LN_STATUS_META,
 } from "./logic.js";
 export {

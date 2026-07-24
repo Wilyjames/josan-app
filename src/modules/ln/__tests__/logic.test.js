@@ -4,7 +4,7 @@
 import { describe, it, expect } from "vitest";
 import { emptyBlock } from "../../../lib/woche.js";
 import {
-  lnKey, mapStatus, istSakra, sakraSchichten, maSchichten, lnEintraege, lnBilanz,
+  lnKey, mapStatus, istSakra, istLnPflichtig, istLnZustaendig, sakraSchichten, maSchichten, lnEintraege, lnBilanz,
   LN_STATUS_META, LN_QUELLE, LN_QUELLE_META, quelleVon,
 } from "../logic.js";
 import { seedeDemoLn, lnRepository } from "../repository.js";
@@ -186,5 +186,81 @@ describe("seedeDemoLn — recette Sakra (angefordert / eingereicht / abgelehnt)"
     expect(bilanz.eingereicht).toBeGreaterThanOrEqual(1);
     expect(bilanz.abgelehnt).toBeGreaterThanOrEqual(1);
     expect(bilanz.angefordert).toBeGreaterThanOrEqual(1);
+  });
+});
+
+// ============================================================
+//  Wortlaut 24.07 — QUI répond du Leistungsnachweis :
+//  « c'est le Sakra qui est responsable ; s'il n'y a pas de Sakra dans une
+//    équipe c'est TOUTE L'ÉQUIPE ; et il peut y avoir 2 Sakras, alors les 2
+//    sont responsables. »
+//  Défaut corrigé : une équipe SANS Sakra n'avait PERSONNE pour déposer le LN
+//  (le Bereich MA était verrouillé sur istSakra, et sakraSchichten ignorait la
+//  Schicht) ; avec 2 Sakras, seul le PREMIER était retenu.
+// ============================================================
+/** Équipe SANS Sakra : Anna (SiPO) + Carl (ARB) sur un jour zählend. */
+function mkWeekOhneSakra(tag = "20.07-26.07.26", monday = new Date(2026, 6, 20)) {
+  const b = emptyBlock();
+  b.titles[0] = "Speyer Bf";
+  b.days[0] = { ...b.days[0], uhrzeit: "07:00-17:00", kunde: "InfraGo" };
+  b.pers = [mkPers(), mkPers()];
+  b.pers[0].perDay[0] = { funktion: "100 SiPO", gemeldet: "Anna", abgerechnet: "", auto: "" };
+  b.pers[1].perDay[0] = { funktion: "200 ARB", gemeldet: "Carl", abgerechnet: "", auto: "" };
+  return { tag, monday: monday.toISOString(), blocks: [b] };
+}
+/** Équipe avec DEUX Sakras : Ben et Dora. */
+function mkWeekZweiSakras(tag = "27.07-02.08.26", monday = new Date(2026, 6, 27)) {
+  const b = emptyBlock();
+  b.titles[0] = "Mannheim Rbf";
+  b.days[0] = { ...b.days[0], uhrzeit: "06:00-16:00", kunde: "InfraGo" };
+  b.pers = [mkPers(), mkPers(), mkPers()];
+  b.pers[0].perDay[0] = { funktion: "150 SA", gemeldet: "Ben", abgerechnet: "", auto: "" };
+  b.pers[1].perDay[0] = { funktion: "175 SA W", gemeldet: "Dora", abgerechnet: "", auto: "" };
+  b.pers[2].perDay[0] = { funktion: "100 SiPO", gemeldet: "Anna", abgerechnet: "", auto: "" };
+  return { tag, monday: monday.toISOString(), blocks: [b] };
+}
+
+describe("responsabilité LN (Wortlaut 24.07)", () => {
+  it("équipe SANS Sakra → TOUTE l'équipe répond du LN", () => {
+    const data = { weeks: [mkWeekOhneSakra()] };
+    // Le Bereich doit s'ouvrir pour les deux (avant : fermé pour tous).
+    expect(istLnPflichtig(data, "Anna")).toBe(true);
+    expect(istLnPflichtig(data, "Carl")).toBe(true);
+    // Et la Schicht apparaît chez chacun.
+    expect(sakraSchichten(data, "Anna")).toHaveLength(1);
+    expect(sakraSchichten(data, "Carl")).toHaveLength(1);
+    // Quelqu'un qui n'est PAS dans l'équipe ne répond de rien.
+    expect(istLnPflichtig(data, "Ben")).toBe(false);
+  });
+
+  it("DEUX Sakras → les DEUX sont responsables, les autres non", () => {
+    const data = { weeks: [mkWeekZweiSakras()] };
+    expect(sakraSchichten(data, "Ben")).toHaveLength(1);
+    expect(sakraSchichten(data, "Dora")).toHaveLength(1);   // avant : 0 (2ᵉ Sakra ignoré)
+    // Anna est dans l'équipe mais il Y A des Sakras → elle n'en répond pas.
+    expect(sakraSchichten(data, "Anna")).toEqual([]);
+    expect(istLnPflichtig(data, "Anna")).toBe(false);
+  });
+
+  it("aucun DOUBLON : une Schicht dont on répond n'est pas aussi listée par maSchichten", () => {
+    const ohne = { weeks: [mkWeekOhneSakra()] };
+    expect(maSchichten(ohne, "Anna")).toEqual([]);          // déjà dans sakraSchichten
+    const zwei = { weeks: [mkWeekZweiSakras()] };
+    expect(maSchichten(zwei, "Dora")).toEqual([]);          // 2ᵉ Sakra : pas de doublon
+    // Anna n'est pas responsable ici → elle reste dans la source (b).
+    expect(maSchichten(zwei, "Anna")).toHaveLength(1);
+  });
+
+  it("istLnZustaendig applique la règle sur une équipe isolée", () => {
+    const team = [{ name: "Ben", funktion: "150 SA" }, { name: "Anna", funktion: "100 SiPO" }];
+    expect(istLnZustaendig(team, "Ben")).toBe(true);
+    expect(istLnZustaendig(team, "Anna")).toBe(false);
+    const ohne = [{ name: "Anna", funktion: "100 SiPO" }, { name: "Carl", funktion: "200 ARB" }];
+    expect(istLnZustaendig(ohne, "Anna")).toBe(true);
+    expect(istLnZustaendig(ohne, "Carl")).toBe(true);
+    // « 300 SAS » (Sicherungsaufsicht) n'est PAS un Sakra — piège classique.
+    const sas = [{ name: "Emil", funktion: "300 SAS" }, { name: "Anna", funktion: "100 SiPO" }];
+    expect(istLnZustaendig(sas, "Emil")).toBe(true);   // aucun Sakra → toute l'équipe
+    expect(istLnZustaendig(sas, "Anna")).toBe(true);
   });
 });
