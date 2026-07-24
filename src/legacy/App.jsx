@@ -11,7 +11,7 @@ import { LANG, tt, ttFor, LANGS, setActiveLang, activeLocale } from "../i18n.js"
 import { supabase } from "../supabase.js";
 import { DAYS, DAYS_S, isoWeek, dateLabel, isoDay, weekTagFor, weekLabel, dayDate, revDate, today0, monthKey, monthLabel } from "../lib/dates.js";
 import { emLow, tsLabel, clean, isX, euro, parseHM, fmtH, initials, normTel, waLink, slug, uid, fmtCountdown } from "../lib/format.js";
-import { HAS_WS, DEMO, setDemo, sGet, sSet, MODE } from "../lib/storage.js";
+import { HAS_WS, DEMO, setDemo, sGet, sSet, MODE, istEigeneSchreibung } from "../lib/storage.js";
 import { distanceKm, naehe, NAEHE_BONUS } from "../lib/geo.js";
 import GlobalSearch from "../components/GlobalSearch.jsx";
 import DateiVorschau from "../components/DateiVorschau.jsx";
@@ -566,7 +566,13 @@ export default function App({account,onSignOut}={}){
       // Les semaines font partie du même graphe de données que Material/QR :
       // une modification distante du planning doit donc remplacer la copie
       // React locale, pas seulement invalider un badge.
-      if(tout||key==="plan:index"||key.startsWith("plan:week:")){
+      // (a) une sauvegarde est encore en attente -> des frappes ne sont pas
+      //     encore parties : les ecraser ferait disparaitre des caracteres ;
+      // (b) l'evenement est l'ECHO de notre propre ecriture -> rien de neuf a
+      //     lire, et le relire ramenerait une version plus ancienne.
+      const offeneEingabe=Object.keys(saveT.current||{}).length>0;
+      const eigenerEcho=!!key&&istEigeneSchreibung(key);
+      if((tout||key==="plan:index"||key.startsWith("plan:week:"))&&!offeneEingabe&&!eigenerEcho){
         const idx=await planungRepository.listWeeks();const weeks=[];
         for(const tag of idx||[]){const w=await planungRepository.readWeek(tag);if(w)weeks.push(w);}
         setData(d=>d?{...d,weeks}:d);setWi(i=>Math.max(0,Math.min(i,Math.max(0,weeks.length-1))));
@@ -627,8 +633,12 @@ export default function App({account,onSignOut}={}){
   const persistAll=async(d)=>{await planungRepository.writeIndex(d.weeks.map(w=>w.tag));
     for(const w of d.weeks)await planungRepository.writeWeek(w.tag,w);
     await sSet("app:stammdaten",d.stammdaten);};
+  // La saisie est protegee de deux facons (correctif 24.07) : l'entree est
+  // RETIREE de la file une fois ecrite, ce qui permet a `refresh` de savoir
+  // s'il reste des frappes non sauvegardees.
   const saveWeekDebounced=(w)=>{clearTimeout(saveT.current[w.tag]);
-    saveT.current[w.tag]=setTimeout(()=>planungRepository.writeWeek(w.tag,w),400);};
+    saveT.current[w.tag]=setTimeout(()=>{delete saveT.current[w.tag];
+      planungRepository.writeWeek(w.tag,w);},400);};
 
   const updateWeek=useCallback((i,mut)=>{setData(d=>{const weeks=d.weeks.slice();
     const w=JSON.parse(JSON.stringify(weeks[i]));mut(w);weeks[i]=w;saveWeekDebounced(w);

@@ -36,7 +36,23 @@ export function aufSchreiben(fn){
   schreibHorcher.add(fn);
   return()=>schreibHorcher.delete(fn);
 }
+// ---------- Écho de nos PROPRES écritures (correctif saisie 24.07) ----------
+// Le temps réel renvoie AUSSI nos propres écritures. Si l'app relit alors le
+// serveur pendant qu'on tape, elle remplace l'écran par la version d'AVANT les
+// dernières lettres (encore non sauvegardées) : les caractères sautent.
+// On horodate chaque clé écrite ici pour pouvoir ignorer notre propre écho.
+const eigeneSchreibungen=new Map();
+export function istEigeneSchreibung(key,fensterMs=4000){
+  const t=eigeneSchreibungen.get(key);
+  return !!t&&(Date.now()-t)<fensterMs;
+}
+
 function meldeSchreiben(key){
+  eigeneSchreibungen.set(key,Date.now());
+  if(eigeneSchreibungen.size>200){ // borne mémoire : on purge les plus vieilles
+    const grenze=Date.now()-30000;
+    for(const [k,t] of eigeneSchreibungen)if(t<grenze)eigeneSchreibungen.delete(k);
+  }
   for(const fn of schreibHorcher){
     try{fn(key);}catch(e){console.warn("[storage] Horcher",e);} // un abonné ne bloque jamais l'écriture
   }
