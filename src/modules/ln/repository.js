@@ -15,6 +15,7 @@
 //  recette exerce EXACTEMENT le code de prod, seedé par seedeDemoLn().
 // ============================================================
 import { sGet, sSet, DEMO, dualSchreiben } from "../../lib/storage.js";
+import { backendFuer } from "../../data/backendFlag.js";
 import { queryClient } from "../../data/queryClient.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 import { isSakraFn } from "../../lib/lohn.js";
@@ -25,11 +26,7 @@ export const LN_KEY = "state:ln"; // clé v1 — lue/écrite à l'identique
 
 export function lnBackend() {
   if (DEMO) return "kv"; // démo = adapter kv sur la mémoire (recette réelle)
-  try {
-    if (typeof localStorage !== "undefined" && localStorage.getItem("v2:read_from") === "tables")
-      return "tables";
-  } catch { /* localStorage indisponible */ }
-  return "kv";
+  return backendFuer("ln"); // levier local OU d'équipe (System-Health)
 }
 
 const rid = () =>
@@ -84,9 +81,31 @@ const kv = {
 // ============================================================
 //  Backend TABLES — RPC P4 (best-effort tant que le mapping arrive)
 // ============================================================
+/** Clé v1 `${tag}|${bi}|${d}` → uuid du LN en table. Deux chemins : le LN
+ *  backfillé porte source_key 'kv:<clé>' ; un LN créé par le trigger serveur
+ *  (à la planification d'un Sakra) n'a que son schicht_id → on passe par le
+ *  source_key canonique du Schicht. null si absent : la RPC se saute. */
+async function lnIdFinden(key) {
+  const teile = String(key || "").split("|");
+  if (teile.length < 3) return null;
+  const d = teile.pop(), bi = teile.pop(), tag = teile.join("|");
+  try {
+    const supabase = await sb();
+    const { data: direkt } = await supabase.from("leistungsnachweise")
+      .select("id").eq("source_key", "kv:" + key).maybeSingle();
+    if (direkt) return direkt.id;
+    const { data: sch } = await supabase.from("schichten")
+      .select("id").eq("source_key", `plan:${tag}:b${bi}:t${d}`).maybeSingle();
+    if (!sch) return null;
+    const { data: ln } = await supabase.from("leistungsnachweise")
+      .select("id").eq("schicht_id", sch.id).maybeSingle();
+    return ln ? ln.id : null;
+  } catch { return null; }
+}
+
 async function rpcEinreichen({ lnId, dateiId }) {
   if (!lnId) {
-    console.warn("[ln] RPC übersprungen — ln_id fehlt (Mapping kommt später)");
+    console.warn("[ln] RPC übersprungen — LN (noch) nicht in den Tables");
     return null;
   }
   const supabase = await sb();
@@ -100,20 +119,76 @@ async function rpcEinreichen({ lnId, dateiId }) {
 // ============================================================
 //  Façade
 // ============================================================
-export const lnRepository = {
-  /** Map state:ln (format v1) de toutes les semaines. */
-  async list() { return kv.list(); },
+/** TABLES → map v1 `${tag}|${bi}|${d}` → rec. Le rec est repris TEL QUEL
+ *  depuis v2kv (P9k) : aucune perte du canal d'arrivée. Une ligne créée par
+ *  le trigger serveur (LN demandé à la planification d'un Sakra) n'a pas de
+ *  v2kv → rec reconstruit depuis le statut v2. */
+async function listeAusTabellen() {
+  const supabase = await sb();
+  const { data, error } = await supabase.from("leistungsnachweise")
+    .select("status,eingereicht_am,v2kv,source_key,schichten!inner(source_key)");
+  if (error) throw new Error("leistungsnachweise: " + error.message);
+  const V2_V1 = { angefordert: null, eingereicht: "hochgeladen", abgelehnt: "abgelehnt", akzeptiert: "geprueft" };
+  const out = {};
+  for (const r of data || []) {
+    // `plan:<tag>:b<bi>:t<d>` → `${tag}|${bi}|${d}` (le tag peut contenir « : »).
+    const sk = String((r.schichten && r.schichten.source_key) || "");
+    const m = sk.match(/^plan:(.+):b(\d+):t(\d+)$/);
+    if (!m) continue;
+    const key = `${m[1]}|${m[2]}|${m[3]}`;
+    if (r.v2kv && typeof r.v2kv === "object") { out[key] = r.v2kv; continue; }
+    const st = V2_V1[r.status];
+    if (st) out[key] = { st, quelle: "sakra", fileId: null, fname: "", wer: "", ts: r.eingereicht_am || null };
+  }
+  return out;
+}
 
-  /** Dépôt/correction. 'tables' : RPC en plus (best-effort), le sidecar KV
-   *  reste le modèle de lecture jusqu'au câblage des ids. */
-  async einreichen(args) {
-    if (dualSchreiben())
-      await rpcEinreichen({ lnId: args.lnId, dateiId: args.fileId }).catch((e) => console.error("[ln] RPC", e));
-    return kv.einreichen(args);
+export const lnRepository = {
+  /** Map state:ln (format v1) de toutes les semaines. En 'tables' : lecture
+   *  serveur, repli KV si elle échoue (l'écran LN ne doit jamais se vider). */
+  async list() {
+    if (lnBackend() !== "tables") return kv.list();
+    try { return await listeAusTabellen(); }
+    catch (e) { console.error("[ln] Tabellen-Lesung", e); return kv.list(); }
   },
 
-  async entfernen(args) { return kv.entfernen(args); },
+  /** Dépôt/correction : le KV est TOUJOURS écrit (rollback sans perte) et,
+   *  en mode équipe, la RPC serveur est exécutée — l'uuid du LN est résolu
+   *  depuis la clé v1 (backfill ou trigger de planification). */
+  async einreichen(args) {
+    if (dualSchreiben())
+      await (async () => {
+        const lnId = args.lnId || await lnIdFinden(args.key);
+        return rpcEinreichen({ lnId, dateiId: args.fileId });
+      })().catch((e) => console.error("[ln] RPC", e));
+    const res = await kv.einreichen(args);
+    // Miroir tables : le sidecar v2kv doit refléter le rec v1 fraîchement
+    // écrit, sinon la lecture tables rendrait l'état d'AVANT le dépôt.
+    if (dualSchreiben()) spiegleLnRec(args.key, res.rec);
+    return res;
+  },
+
+  async entfernen(args) {
+    const res = await kv.entfernen(args);
+    if (!res.verweigert && dualSchreiben()) spiegleLnRec(args.key, null);
+    return res;
+  },
 };
+
+/** Aligne le sidecar v2kv (et le statut v2) sur le rec v1 — fire-and-forget. */
+function spiegleLnRec(key, rec) {
+  (async () => {
+    const lnId = await lnIdFinden(key);
+    if (!lnId) return; // pas encore en table : le backfill le reprendra
+    const supabase = await sb();
+    const status = !rec ? "angefordert"
+      : rec.st === "abgelehnt" ? "abgelehnt"
+        : ["geprueft", "whatsapp", "excel", "akzeptiert"].includes(rec.st) ? "akzeptiert"
+          : "eingereicht";
+    await supabase.from("leistungsnachweise")
+      .update({ v2kv: rec, status, eingereicht_am: (rec && rec.ts) || null }).eq("id", lnId);
+  })().catch((e) => console.warn("[ln] Spiegel v2kv", e));
+}
 
 // ============================================================
 //  Seed DÉMO — un Sakra (le plus chargé du plan) avec ses Schichten :
