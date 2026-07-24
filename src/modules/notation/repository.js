@@ -66,6 +66,21 @@ const kv = {
     return kv.bewertungHinzufuegen({ mitarbeiterId, quelle, delta, refTabelle, refId, notiz, erstelltVon });
   },
 
+  /** Retire un événement posé par une détection automatique, quand le fait
+   *  lui-même est annulé (SCÉNARIO 1B : l'Einsatzplaner constate « nicht
+   *  durchgeführt », puis reconnaît son erreur). Sans cela, la note du
+   *  Mitarbeiter reste punie pour une faute qui n'a pas eu lieu — et il n'a
+   *  aucun moyen de le faire corriger. */
+  async bewertungZuruecknehmen({ mitarbeiterId, quelle, refId }) {
+    if (!mitarbeiterId || !refId) return { entfernt: 0 };
+    const S = norm(await sGet(NOTATION_KEY, null));
+    const bleibt = S.bewertungEreignisse.filter((e) =>
+      !(e.mitarbeiterId === mitarbeiterId && e.refId === refId && (!quelle || e.quelle === quelle)));
+    const entfernt = S.bewertungEreignisse.length - bleibt.length;
+    if (entfernt) await sSet(NOTATION_KEY, { ...S, bewertungEreignisse: bleibt });
+    return { entfernt };
+  },
+
   /** Événement de ponctualité déduit d'un check-in (retard en minutes). */
   async puenktlichkeitBuchen({ mitarbeiterId, minutenVerspaetung, refId }) {
     return kv.bewertungHinzufuegen({
@@ -141,6 +156,7 @@ export const notationRepository = {
   async uebersicht() { return kv.uebersicht(); },
   async bewertungHinzufuegen(a) { return kv.bewertungHinzufuegen(a); },
   async bewertungEinmalig(a) { return kv.bewertungEinmalig(a); },
+  async bewertungZuruecknehmen(a) { return kv.bewertungZuruecknehmen(a); },
   async puenktlichkeitBuchen(a) { return kv.puenktlichkeitBuchen(a); },
   async stellungnahmeSpeichern(a) { return kv.stellungnahmeSpeichern(a); },
   async stellungnahmeStatus(a) { return kv.stellungnahmeStatus(a); },

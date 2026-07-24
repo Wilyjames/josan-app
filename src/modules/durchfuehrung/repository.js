@@ -64,6 +64,12 @@ export const durchfuehrungRepository = {
 
     if (status === "offen") {
       delete schichten[schichtKey]; // retour à « rien constaté »
+    } else if (status === "durchgefuehrt") {
+      schichten[schichtKey] = {
+        st: status, ts, akteur: akteur || "Einsatzplanung",
+        grundId: "", notiz: clean(notiz) || "",
+        ...herkunftFelder(akteur, ts),
+      };
     } else {
       schichten[schichtKey] = {
         st: status, ts, akteur: akteur || "Einsatzplanung",
@@ -102,6 +108,16 @@ export const durchfuehrungRepository = {
           });
         } catch (e) { console.warn("[durchfuehrung] Bewertung", e); }
       }
+    }
+    // SCÉNARIO 1B : le constat est RETIRÉ (erreur reconnue) ou remplacé par
+    // « durchgeführt ». La pénalité de note doit partir avec lui, sinon le
+    // Mitarbeiter reste puni pour une faute qui n'a pas eu lieu.
+    if (maId && status !== "nicht_durchgefuehrt") {
+      try {
+        await notationRepository.bewertungZuruecknehmen({
+          mitarbeiterId: maId, quelle: "manuell", refId: `${tag}:${schichtKey}`,
+        });
+      } catch (e) { console.warn("[durchfuehrung] Bewertung zurücknehmen", e); }
     }
     invalidate();
     return schichten[schichtKey] || null;

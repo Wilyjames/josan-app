@@ -11,6 +11,7 @@ import { LANG, tt, ttFor, LANGS, setActiveLang, activeLocale } from "../i18n.js"
 import { supabase } from "../supabase.js";
 import { DAYS, DAYS_S, isoWeek, dateLabel, isoDay, weekTagFor, weekLabel, dayDate, revDate, today0, monthKey, monthLabel } from "../lib/dates.js";
 import { emLow, tsLabel, clean, isX, euro, parseHM, fmtH, initials, normTel, waLink, slug, uid, fmtCountdown } from "../lib/format.js";
+import { planNachricht, planNachrichtenAlle } from "../lib/planNachricht.js";
 import { HAS_WS, DEMO, setDemo, sGet, sSet, MODE } from "../lib/storage.js";
 import { distanceKm, naehe, NAEHE_BONUS } from "../lib/geo.js";
 import GlobalSearch from "../components/GlobalSearch.jsx";
@@ -2364,44 +2365,6 @@ function QuartalView({data,openWeek}){
 function heat(net){const h=net/60;const a=0.10+Math.min(0.45,h/70*0.45);return`rgba(185,154,86,${a.toFixed(2)})`;}
 
 // ---------- WHATSAPP (Neutext: Überblick · Treffpunkt · AP · Sakra · Team) ----------
-function buildMessage(name,week,eins,wi,hinweise,sd){
-  const m=revDate(week.monday);const kw=m?isoWeek(m):"?";
-  const mine=eins.filter(e=>e.name===name);
-  const totalH=fmtH(mine.reduce((s,e)=>s+e.net,0));
-  let msg=`*JOSAN-BAHNBETRIEB · Einsatzplan KW ${String(kw).padStart(2,"0")}*\n_${week.tag}_\n*Mitarbeiter:* ${name}\n\n`;
-  msg+=`*Deine Woche im Überblick:* ${mine.length} Einsätze · ${totalH} h netto\n\n`;
-  for(let d=0;d<7;d++){const dayE=mine.filter(e=>e.tag===d);
-    if(!dayE.length)continue;
-    const dd=dayDate(week.monday,d);
-    const dl=dd?`${String(dd.getDate()).padStart(2,"0")}.${String(dd.getMonth()+1).padStart(2,"0")}.`:"";
-    dayE.forEach((e,i)=>{
-      const blk=week.blocks[e.block]||{};
-      const L=[`*${tt(DAYS[d])}, ${dl}*${dayE.length>1?` (Einsatz ${i+1})`:""}`,
-        `🏗 ${e.baustelle} — ${e.funktion}`,
-        `🕒 Arbeitszeit: ${e.uhrzeit||"bitte prüfen"}`];
-      if(e.kunde||e.anr)L.push(`🧾 ${e.kunde||""}${e.kunde&&e.anr?" · ":""}${e.anr?`A-Nr. ${e.anr}`:""}`);
-      if(blk.addr)L.push(`🗺 Adresse: ${blk.addr}`);
-      if(e.tp)L.push(`📍 Treffpunkt: ${e.tp}`);
-      const ziel=e.tp||blk.addr;
-      if(ziel)L.push(`➡️ Route: https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(ziel)}`);
-      if(e.ap)L.push(`👤 Ansprechpartner: ${e.ap}`);
-      const sak=sakraOf(week,e.block,e.tag,sd,eins);
-      if(sak){L.push(sak.name===name
-        ?`⭐ Du bist Sakra dieser Schicht (${sak.funktion})`
-        :`⭐ Sakra: ${sak.name}${sak.tel?` (+${sak.tel})`:""}`);}
-      const team=[...new Set(eins.filter(x=>x.block===e.block&&x.tag===d&&x.name!==name).map(x=>x.name))];
-      if(team.length)L.push(`👥 Team: ${team.map(n=>{const tm=maByName(sd,n);return tm&&tm.tel?`${n} (+${tm.tel})`:n;}).join(", ")}`);
-      const drivers=[...new Set(eins.filter(x=>x.block===e.block&&x.tag===d&&x.auto).map(x=>x.name))];
-      if(e.auto)L.push("🚗 Fahrzeug: Du fährst (Auto) — bitte Fahrgemeinschaft koordinieren");
-      else if(drivers.length)L.push(`🚗 Fahrgemeinschaft: mit ${drivers.map(n=>{const tm=maByName(sd,n);return tm&&tm.tel?`${n} (+${tm.tel})`:n;}).join(", ")}`);
-      const mat=(blk.mat||[]).filter(mm=>+mm.tag===d);
-      if(mat.length)L.push(`🧰 Material: ${mat.map(mm=>`${mm.name}${mm.menge?` ×${mm.menge}`:""}${mm.standort?` (${mm.standort})`:""}`).join(" · ")}`);
-      if(e.kritisch)L.push(`⚠️ KRITISCHER EINSATZ — besondere Vorsicht!`);
-      const hw=hinweise?.[`${wi}_${e.block}`];
-      if(hw)L.push(`⚑ Hinweis: ${hw}`);
-      msg+=L.join("\n")+"\n\n";});}
-  msg+="Bitte kurz in der App bestätigen. Danke!\n\nJosan-Bahnbetrieb · Disposition";
-  return msg;}
 function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,toast,msgs,setMsgs,drole}){
   const darfConf=["master","chefin","einsatzleiter"].includes(drole||"");
   const[selName,setSelName]=useState("");
@@ -2416,14 +2379,14 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
   const copy=async(msg)=>{try{await navigator.clipboard.writeText(msg);}catch{
     const ta=document.createElement("textarea");ta.value=msg;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();}
     toast(tt("Kopiert"));};
-  const allText=names.map(n=>buildMessage(n,week,eins,wi,hinweise,data.stammdaten)).join("\n\n=========================\n\n");
+  const allText=planNachrichtenAlle(week,eins,wi,hinweise,data.stammdaten);
   const sendAll=()=>{
     if(!names.length)return;
     if(!confirm(`Einsatzplan jetzt als App-Mitteilung an ${names.length} eingeplante Mitarbeiter senden?`))return;
     const now=new Date().toISOString();const add=[];
     names.forEach(n=>{const m=maByName(data.stammdaten,n);if(!m)return;
       add.push({id:uid(),maId:m.id,name:n,from:"dispo",topic:"allgemein",
-        text:buildMessage(n,week,eins,wi,hinweise,data.stammdaten),ts:now,rd:true,rm:false});});
+        text:planNachricht(n,week,eins,wi,hinweise,data.stammdaten),ts:now,rd:true,rm:false});});
     setMsgs([...(msgs||[]),...add]);
     toast(`Plan an ${add.length} Mitarbeiter gesendet (In-App-Mitteilung)`);};
   const unbest=names.filter(n=>!conf[`${week.tag}_${n}`]);
@@ -2435,7 +2398,7 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
         text:"⏰ "+ttFor(m.sprache||"de","Wochenplan bestätigen")+" · "+week.tag,ts:now,rd:true,rm:false});});
     setMsgs([...(msgs||[]),...add]);toast(`Erinnerung an ${add.length} MA gesendet`);};
   const cur=names.includes(selName)?selName:(names[0]||"");
-  const curMsg=cur?buildMessage(cur,week,eins,wi,hinweise,data.stammdaten):"";
+  const curMsg=cur?planNachricht(cur,week,eins,wi,hinweise,data.stammdaten):"";
   const curTel=telOf(cur);const curKey=`${week.tag}_${cur}`;
   const curSent=!!waState[curKey];const curOk=!!conf[curKey];
   const curCount=eins.filter(e=>e.name===cur).length;
