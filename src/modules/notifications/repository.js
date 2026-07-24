@@ -401,6 +401,25 @@ const tables = {
 // ============================================================
 const backends = { demo, kv, tables };
 
+/** AUDIT 24.07 — une notification adressée à un destinataire qui n'existe pas
+ *  (« dispo:Teamleiter » au lieu de « dispo:teamleiter », un profil supprimé…)
+ *  ne lève aucune erreur : elle est simplement livrée à personne. C'est le pire
+ *  cas, parce que tout paraît fonctionner. On la signale donc bruyamment.
+ *  On ne corrige PAS l'adresse automatiquement : deviner un destinataire serait
+ *  pire que de le signaler. */
+function pruefeEmpfaenger(n) {
+  const an = n && n.an;
+  if (!an) { console.warn("[notif] ohne Empfänger:", n && n.typ); return; }
+  if (an === "dispo" || an === "ma:*" || String(an).startsWith("ma:")) return;
+  if (String(an).startsWith("dispo:")) {
+    const drole = String(an).slice(6);
+    if (!DISPO_ALLOW[drole])
+      console.warn(`[notif] unbekannter Empfänger „${an}" — diese Nachricht erreicht NIEMANDEN`, n.typ);
+    return;
+  }
+  console.warn(`[notif] unbekanntes Adressformat „${an}"`, n && n.typ);
+}
+
 export const notificationsRepository = {
   async list(who) { return backends[notificationsBackend()].list(who); },
   async markGelesen(who, id) { return backends[notificationsBackend()].markGelesen(who, id); },
@@ -412,6 +431,7 @@ export const notificationsRepository = {
   async deletePushSubscription(endpoint) { return backends[notificationsBackend()].deletePushSubscription(endpoint); },
   async hatPushSubscription(endpoint) { return backends[notificationsBackend()].hatPushSubscription(endpoint); },
   async sende(n) {
+    pruefeEmpfaenger(n); // adresse inconnue = notification perdue en silence
     // Bascule 24.07 — Doppelschreiben : le KV reste TOUJOURS écrit (rollback
     // d'équipe possible à tout instant), et en mode équipe chaque émission
     // part AUSSI dans la table `notifications` via l'Edge Function `notify`
