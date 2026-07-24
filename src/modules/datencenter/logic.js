@@ -1,0 +1,177 @@
+// ============================================================
+//  DATENCENTER — Wortlaut 24.07 (point 15) :
+//    « il doit avoir un Datencenter ou tout les document sont retrouvable et
+//      classer automatiquement par cathegorie. on peut nous meme modifier le
+//      sortierung de ces documents »
+//
+//  Principe : les documents ne sont PAS recopiés dans un nouveau magasin —
+//  ils restent chez leur domaine (state:ln, state:fuelreq, state:fuhrpark,
+//  state:verwaltung …). Le Datencenter les AGRÈGE en lecture et les classe
+//  automatiquement d'après LEUR ORIGINE : c'est la source qui détermine la
+//  catégorie, donc aucun classement manuel à tenir à jour, et rien ne peut
+//  diverger de la pièce d'origine.
+//
+//  Logique pure (aucun React, aucune écriture) — testable directement.
+// ============================================================
+import { clean } from "../../lib/format.js";
+import { dayDate } from "../../lib/dates.js";
+
+/** Catégories automatiques. `ord` = ordre d'affichage par défaut, que
+ *  l'utilisateur peut réordonner (Wortlaut : « on peut nous meme modifier le
+ *  sortierung »). */
+export const KATEGORIEN = [
+  { id: "ln",         label: "Leistungsnachweise", ic: "📄", ord: 10 },
+  { id: "rechnung",   label: "Rechnungen",         ic: "🧾", ord: 20 },
+  { id: "tankbeleg",  label: "Tankbelege",         ic: "⛽", ord: 30 },
+  { id: "fahrzeug",   label: "Fahrzeug-Dokumente", ic: "🚐", ord: 40 },
+  { id: "protokoll",  label: "Übergabe-Protokolle", ic: "✍️", ord: 50 },
+  { id: "ma_dokument", label: "Mitarbeiter-Dokumente", ic: "🎓", ord: 60 },
+  { id: "sonstiges",  label: "Sonstiges",          ic: "📎", ord: 99 },
+];
+export const katMeta = (id) => KATEGORIEN.find((k) => k.id === id) || KATEGORIEN[KATEGORIEN.length - 1];
+
+const iso = (x) => {
+  if (!x) return null;
+  const d = x instanceof Date ? x : new Date(String(x));
+  return isNaN(d.getTime()) ? null : d.toISOString();
+};
+
+/** Un document du centre : forme unique quelle que soit son origine. */
+const dok = ({ id, dateiId, name, kategorie, bezug, datum, wer, herkunft }) => ({
+  id, dateiId: dateiId || null,
+  name: clean(name) || "Dokument",
+  kategorie, bezug: clean(bezug) || "",
+  datum: iso(datum), wer: clean(wer) || "",
+  herkunft, // écran d'origine — sert au clic « ouvrir la source »
+});
+
+/** Agrégation de TOUTES les sources. Chaque paramètre est optionnel : le
+ *  centre affiche ce qui est disponible (un profil qui n'a pas accès au
+ *  Fuhrpark ne fournit simplement pas ces documents). */
+export function sammleDokumente({ weeks = [], lnState = {}, fuelreq = null, fuhrpark = null, verwaltung = null } = {}) {
+  const out = [];
+
+  // (1) Leistungsnachweise — state:ln, clé `${tag}|${bi}|${d}`.
+  for (const [key, rec] of Object.entries(lnState || {})) {
+    if (!rec || (!rec.fileId && !rec.fname)) continue;
+    const [tag, bi, d] = String(key).split("|");
+    const w = (weeks || []).find((x) => x && x.tag === tag);
+    const b = w && w.blocks && w.blocks[Number(bi)];
+    const titel = b ? ((b.titles || []).find(Boolean) || "") : "";
+    out.push(dok({
+      id: "ln:" + key, dateiId: rec.fileId, name: rec.fname || `LN ${titel}`,
+      kategorie: "ln", bezug: titel || tag,
+      datum: rec.ts || (w && w.monday ? dayDate(w.monday, Number(d)) : null),
+      wer: rec.wer, herkunft: { view: "ln", key },
+    }));
+  }
+
+  // (2) Rechnungen + (3) Tankbelege — sidecar state:fuelreq.
+  const fr = fuelreq || {};
+  for (const b of Array.isArray(fr.belege) ? fr.belege : []) {
+    if (!b || !b.dateiId) continue;
+    out.push(dok({
+      id: "tb:" + b.id, dateiId: b.dateiId,
+      name: b.fname || `Tankbeleg ${b.belegBetrag != null ? b.belegBetrag + " €" : ""}`,
+      kategorie: "tankbeleg", bezug: b.note || "",
+      datum: b.createdAt, wer: b.erfasstVon, herkunft: { view: "fuel", id: b.id },
+    }));
+  }
+
+  // (4) Fahrzeugpostfach + (5) Protokolle — sidecar state:fuhrpark.
+  const fp = fuhrpark || {};
+  const fzName = (id) => {
+    const f = (Array.isArray(fp.fahrzeuge) ? fp.fahrzeuge : []).find((x) => x.id === id);
+    return f ? `${f.kennzeichen}${f.name ? " · " + f.name : ""}` : "";
+  };
+  for (const d of Array.isArray(fp.dokumente) ? fp.dokumente : []) {
+    if (!d || !d.dateiId) continue;
+    out.push(dok({
+      id: "fz:" + d.id, dateiId: d.dateiId, name: d.titel || d.dateiName,
+      kategorie: "fahrzeug", bezug: fzName(d.fahrzeugId),
+      datum: d.ts, wer: d.wer, herkunft: { view: "fzpostfach", id: d.fahrzeugId },
+    }));
+  }
+  for (const p of Array.isArray(fp.protokolle) ? fp.protokolle : []) {
+    if (!p) continue;
+    out.push(dok({
+      id: "pr:" + p.id, dateiId: p.unterschriftId,
+      name: `${p.art === "rueckgabe" ? "Rückgabe" : "Übernahme"} · ${p.kennzeichen || ""} · ${p.km || 0} km`,
+      kategorie: "protokoll", bezug: p.maName,
+      datum: p.ts, wer: p.wer, herkunft: { view: "fzprotokoll", id: p.id },
+    }));
+  }
+
+  // (6) Dokumente der Mitarbeiter — sidecar state:verwaltung.
+  const vw = verwaltung || {};
+  const typLabel = (id) => {
+    const t = (Array.isArray(vw.dokumentTypen) ? vw.dokumentTypen : []).find((x) => x.id === id);
+    return t ? t.name || t.label || "" : "";
+  };
+  for (const d of Array.isArray(vw.maDokumente) ? vw.maDokumente : []) {
+    if (!d || d.deletedAt || (!d.dateiId && !d.fname)) continue;
+    out.push(dok({
+      id: "md:" + d.id, dateiId: d.dateiId, name: d.fname || typLabel(d.typId) || "Dokument",
+      kategorie: "ma_dokument", bezug: d.mitarbeiterId || "",
+      datum: d.ausgestelltAm || d.createdAt, wer: "",
+      herkunft: { view: "stamm", id: d.mitarbeiterId },
+    }));
+  }
+
+  return out;
+}
+
+// ------------------------------------------------------------
+//  Tri — modifiable par l'utilisateur (Wortlaut)
+// ------------------------------------------------------------
+export const SORT_FELDER = [
+  { id: "datum", label: "Datum" },
+  { id: "name", label: "Name" },
+  { id: "kategorie", label: "Kategorie" },
+  { id: "bezug", label: "Zuordnung" },
+];
+
+/** Ordre des catégories : celui choisi par l'utilisateur d'abord, puis les
+ *  catégories non citées dans leur ordre par défaut (une catégorie ajoutée
+ *  plus tard n'est jamais perdue). */
+export function kategorieReihenfolge(eigene) {
+  const alle = KATEGORIEN.map((k) => k.id);
+  const gewaehlt = (Array.isArray(eigene) ? eigene : []).filter((id) => alle.includes(id));
+  return [...gewaehlt, ...alle.filter((id) => !gewaehlt.includes(id))];
+}
+
+/** Tri stable : le champ choisi, puis toujours la date décroissante en
+ *  départage — deux documents du même nom restent dans un ordre prévisible. */
+export function sortiereDokumente(dokumente, { feld = "datum", richtung = "desc", kategorien = null } = {}) {
+  const ordKat = kategorieReihenfolge(kategorien);
+  const rang = (k) => { const i = ordKat.indexOf(k); return i < 0 ? 999 : i; };
+  const vz = richtung === "asc" ? 1 : -1;
+  const txt = (s) => clean(s).toLowerCase();
+  return [...(dokumente || [])].sort((a, b) => {
+    let c;
+    if (feld === "kategorie") c = rang(a.kategorie) - rang(b.kategorie);
+    else if (feld === "name") c = txt(a.name).localeCompare(txt(b.name));
+    else if (feld === "bezug") c = txt(a.bezug).localeCompare(txt(b.bezug));
+    else c = String(a.datum || "").localeCompare(String(b.datum || ""));
+    if (c !== 0) return c * vz;
+    return String(b.datum || "").localeCompare(String(a.datum || ""));
+  });
+}
+
+/** Recherche plein-texte simple (nom, zuordnung, auteur, catégorie). */
+export function filtereDokumente(dokumente, { suche = "", kategorie = null } = {}) {
+  const q = clean(suche).toLowerCase();
+  return (dokumente || []).filter((d) => {
+    if (kategorie && d.kategorie !== kategorie) return false;
+    if (!q) return true;
+    return [d.name, d.bezug, d.wer, katMeta(d.kategorie).label]
+      .some((v) => clean(v).toLowerCase().includes(q));
+  });
+}
+
+/** Compte par catégorie — alimente les puces de filtre. */
+export function zaehleNachKategorie(dokumente) {
+  const z = {};
+  for (const d of dokumente || []) z[d.kategorie] = (z[d.kategorie] || 0) + 1;
+  return z;
+}

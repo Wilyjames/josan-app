@@ -22,10 +22,31 @@ export async function sGet(key,fb){
       if(MEM[key]!=null)return MEM[key];
       return spiegelLesen(key,fb);}}
   try{const v=localStorage.getItem(key);return v!=null?withFallback(JSON.parse(v),fb):fb;}catch{return MEM[key]??fb;}}
+// ---------- Bus d'écritures LOCALES (24.07) ----------
+// Wortlaut : « le datencenter devrait être DYNAMIQUE et SYNCHRONE avec toute
+// l'application ». Les écritures d'un AUTRE navigateur arrivent déjà par le
+// temps réel (window.storage.subscribe) ; les écritures de CELUI-CI n'étaient
+// visibles que si le module concerné pensait à invalider son cache — ce que
+// tous ne font pas (p. ex. fahrzeugDokumentAnlegen). sSet étant le point de
+// passage UNIQUE de toute écriture, on notifie ici : n'importe quel écran peut
+// réagir à n'importe quelle écriture, sans rien câbler dans chaque repository.
+const schreibHorcher=new Set();
+export function aufSchreiben(fn){
+  if(typeof fn!=="function")return()=>{};
+  schreibHorcher.add(fn);
+  return()=>schreibHorcher.delete(fn);
+}
+function meldeSchreiben(key){
+  for(const fn of schreibHorcher){
+    try{fn(key);}catch(e){console.warn("[storage] Horcher",e);} // un abonné ne bloque jamais l'écriture
+  }
+}
+
 export async function sSet(key,val){MEM[key]=val;
-  if(DEMO)return;
-  if(HAS_WS){try{await window.storage.set(key,JSON.stringify(val),true);spiegel(key,JSON.stringify(val));}catch(e){console.error("storage",e);}return;}
-  try{localStorage.setItem(key,JSON.stringify(val));}catch{}}
+  if(DEMO){meldeSchreiben(key);return;}
+  if(HAS_WS){try{await window.storage.set(key,JSON.stringify(val),true);spiegel(key,JSON.stringify(val));}catch(e){console.error("storage",e);}meldeSchreiben(key);return;}
+  try{localStorage.setItem(key,JSON.stringify(val));}catch{}
+  meldeSchreiben(key);}
 export const MODE=HAS_WS?"team":"lokal";
 // ---------- Bascule tables (24.07) : Doppelschreiben par défaut ----------
 // En mode ÉQUIPE, les repositories font AUSSI leur miroir tables (best-effort,

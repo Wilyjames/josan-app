@@ -270,3 +270,18 @@ ADMINISTRATOR : accès à TOUT dans l'app et à TOUS les profils de n'importe qu
    RECHNUNG en précisant l'EINSATZZEITRAUM, TOUS les chantiers ayant
    LE MÊME NOM **ET** LA MÊME A-NUMMER sur cette période reçoivent
    automatiquement ce même LN / cette même RE — à travers toutes les semaines.]
+
+« le datencenter devrait etre dynamiqu et synchrone avec toute l application..,, »
+
+[→ (20) Le DATENCENTER doit être DYNAMIQUE et SYNCHRONE avec toute l'app :
+   tout document ajouté/supprimé/modifié n'importe où (LN, Rechnung,
+   Tankbeleg, Fahrzeugpostfach, protocole, dossier Mitarbeiter…) apparaît ou
+   disparaît IMMÉDIATEMENT dans le centre — y compris quand la modification
+   vient d'un AUTRE utilisateur — sans rechargement.]
+
+« pour remplir le baustelle box on doitpouvoir tout importer du datencenter par exemple »
+
+[→ (21) IMPORT DEPUIS LE DATENCENTER : pour remplir un BAUSTELLEN-BOX
+   (Postfach du chantier), on doit pouvoir IMPORTER les pièces directement
+   DEPUIS LE DATENCENTER — choisir un document déjà présent dans le centre et
+   le rattacher au chantier, au lieu de le re-téléverser.]
