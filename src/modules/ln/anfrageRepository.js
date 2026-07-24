@@ -15,7 +15,7 @@
 //
 //  Sidecar KV dédié (state:lnanfragen) — aucune clé v1 touchée.
 // ============================================================
-import { sGet, sSet } from "../../lib/storage.js";
+import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
 import { clean, uid } from "../../lib/format.js";
 import { notificationsRepository } from "../notifications/repository.js";
@@ -30,7 +30,7 @@ const invalidate = () => {
   try { queryClient.invalidateQueries({ queryKey: LNANFRAGE_QK }); } catch { /* hors React */ }
 };
 
-export const lnAnfrageRepository = {
+const _lnAnfrageRepositoryRoh = {
   async list() { return (await sGet(LNANFRAGE_KEY, [])) || []; },
 
   /** Réclamer le LN d'une Baustellenbox. `empfaenger` = [{id, name}] : les
@@ -97,3 +97,8 @@ export const lnAnfrageRepository = {
       && (a.empfaenger || []).some((e) => (e.id && e.id === maId) || (e.name && e.name === name)));
   },
 };
+// Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin
+// ne se chevauchent plus — la seconde relit ce que la première a écrit.
+// Sans cette file, cinq enregistrements lancés ensemble n'en laissaient
+// qu'un. Les lectures pures restent hors file (elles ne perdent rien).
+export const lnAnfrageRepository = seriellesRepository(LNANFRAGE_KEY, _lnAnfrageRepositoryRoh, { nurLesen: ["list", "fuerMitarbeiter"] });

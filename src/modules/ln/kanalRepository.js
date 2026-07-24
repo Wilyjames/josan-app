@@ -8,7 +8,7 @@
 //    'tables' → réservé (konversationen/nachrichten P5) — non câblé ici.
 //  Mode DÉMO : backend 'kv' en mémoire, seedé par seedeDemoSakraKanal().
 // ============================================================
-import { sGet, sSet } from "../../lib/storage.js";
+import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
 import { baueNachricht, sakraKanalMitglieder } from "./kanal.js";
 
@@ -22,7 +22,7 @@ function invalidate() {
   try { queryClient.invalidateQueries({ queryKey: KANAL_QK }); } catch { /* hors React */ }
 }
 
-export const kanalRepository = {
+const _kanalRepositoryRoh = {
   async list() { return sGet(SAKRA_KANAL_KEY, { messages: [] }); },
 
   /** Poster un message (LN-Manager, rôle Dispo ou Sakra). */
@@ -75,6 +75,11 @@ export const kanalRepository = {
     return { store: neu };
   },
 };
+// Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin
+// ne se chevauchent plus — la seconde relit ce que la première a écrit.
+// Sans cette file, cinq enregistrements lancés ensemble n'en laissaient
+// qu'un. Les lectures pures restent hors file (elles ne perdent rien).
+export const kanalRepository = seriellesRepository(SAKRA_KANAL_KEY, _kanalRepositoryRoh, { nurLesen: ["list"] });
 
 // ============================================================
 //  Seed DÉMO — un fil réaliste : le LN-Manager relance sur les LN manquants,

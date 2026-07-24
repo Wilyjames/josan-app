@@ -20,7 +20,7 @@
 //  de recette exerce EXACTEMENT le code de prod, seedé par
 //  seedeDemoBestaetigung() avec les 4 états visibles.
 // ============================================================
-import { sGet, sSet, DEMO, dualSchreiben } from "../../lib/storage.js";
+import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository } from "../../lib/storage.js";
 import { isoWeek } from "../../lib/dates.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 import { queryClient } from "../../data/queryClient.js";
@@ -178,7 +178,7 @@ async function rpcWoche({ monday }) {
 // ============================================================
 //  Façade
 // ============================================================
-export const bestaetigungRepository = {
+const _bestaetigungRepositoryRoh = {
   /** { conf, conf2 } de la semaine `tag` (formes v1 + extension). */
   async list(tag) { return kv.list(tag); },
 
@@ -223,6 +223,11 @@ export const bestaetigungRepository = {
     await sSet(CONF2_KEY, neu);
   },
 };
+// Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin
+// ne se chevauchent plus — la seconde relit ce que la première a écrit.
+// Sans cette file, cinq enregistrements lancés ensemble n'en laissaient
+// qu'un. Les lectures pures restent hors file (elles ne perdent rien).
+export const bestaetigungRepository = seriellesRepository(CONF2_KEY, _bestaetigungRepositoryRoh, { nurLesen: ["list"] });
 
 // ============================================================
 //  Repository Rückmeldung WhatsApp + relances + planungs_faelle
@@ -233,7 +238,7 @@ export const bestaetigungRepository = {
 //  conflits sont EN PLUS documentés dans la table P1 planungs_faelle
 //  (best-effort : zuweisung_id nullable tant que le mapping P3 manque).
 // ============================================================
-export const rueckRepository = {
+const _rueckRepositoryRoh = {
   /** Tout ce que voit le board d'une semaine : retours, fälle, relances. */
   async uebersicht(tag) {
     const [rueck, faelle, erinner] = await Promise.all([
@@ -370,6 +375,11 @@ export const rueckRepository = {
     return { faelle: neueFaelle, notifs };
   },
 };
+// Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin
+// ne se chevauchent plus — la seconde relit ce que la première a écrit.
+// Sans cette file, cinq enregistrements lancés ensemble n'en laissaient
+// qu'un. Les lectures pures restent hors file (elles ne perdent rien).
+export const rueckRepository = seriellesRepository(RUECK_KEY, _rueckRepositoryRoh, { nurLesen: ["list"] });
 
 // ============================================================
 //  Seed DÉMO — la semaine courante montre les 4 états (recette) :

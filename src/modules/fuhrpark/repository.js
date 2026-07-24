@@ -20,7 +20,7 @@
 //  exerce EXACTEMENT le code de prod, seedé par seedeDemoFuhrpark()
 //  (4 véhicules : 2 Autos, 2 Busse, 1 TÜV proche, 1 Werkstatt).
 // ============================================================
-import { sGet, sSet, DEMO, dualSchreiben } from "../../lib/storage.js";
+import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository } from "../../lib/storage.js";
 import { herkunftFelder } from "../../lib/herkunft.js";
 import { queryClient } from "../../data/queryClient.js";
 import { isoDay } from "../../lib/dates.js";
@@ -538,7 +538,7 @@ async function tEinstellungen(e) {
 // ============================================================
 //  Façade
 // ============================================================
-export const fuhrparkRepository = {
+const _fuhrparkRepositoryRoh = {
   async uebersicht() { return kv.uebersicht(); },
   async liste() { return kv.liste(); },
   async einstellungen() { return kv.einstellungen(); },
@@ -591,6 +591,11 @@ export const fuhrparkRepository = {
   async panneMelden(args) { return kv.panneMelden(args); },
   async panneStatusSetzen(id, patch) { return kv.panneStatusSetzen(id, patch); },
 };
+// Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin
+// ne se chevauchent plus — la seconde relit ce que la première a écrit.
+// Sans cette file, cinq enregistrements lancés ensemble n'en laissaient
+// qu'un. Les lectures pures restent hors file (elles ne perdent rien).
+export const fuhrparkRepository = seriellesRepository(FUHRPARK_KEY, _fuhrparkRepositoryRoh, { nurLesen: ["uebersicht"] });
 
 // ============================================================
 //  Seed DÉMO — 4 véhicules cohérents avec les Anfragen seedées du

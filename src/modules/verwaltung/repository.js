@@ -20,7 +20,7 @@
 //  mitarbeiter_planbar_setzen) ; l'ouverture d'un document médical passe
 //  par un flux LOGGÉ (miroir de dokument_medizinisch_oeffnen, Art. 9 DSGVO).
 // ============================================================
-import { sGet, sSet, DEMO, dualSchreiben } from "../../lib/storage.js";
+import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
 import { isoDay } from "../../lib/dates.js";
 import { clean } from "../../lib/format.js";
@@ -347,7 +347,7 @@ async function tUpsert(table, row, konflikt = "source_key") {
 // ============================================================
 //  Façade
 // ============================================================
-export const verwaltungRepository = {
+const _verwaltungRepositoryRoh = {
   async uebersicht() { return kv.uebersicht(); },
 
   async dokumentTypSpeichern(typ) {
@@ -412,6 +412,11 @@ export const verwaltungRepository = {
   },
   async psaBestellungLoeschen(id) { return kv.psaBestellungLoeschen(id); },
 };
+// Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin
+// ne se chevauchent plus — la seconde relit ce que la première a écrit.
+// Sans cette file, cinq enregistrements lancés ensemble n'en laissaient
+// qu'un. Les lectures pures restent hors file (elles ne perdent rien).
+export const verwaltungRepository = seriellesRepository(VERWALTUNG_KEY, _verwaltungRepositoryRoh, { nurLesen: ["uebersicht"] });
 
 // ============================================================
 //  Seed DÉMO — banc de recette (cohérent avec les MA de demoData)

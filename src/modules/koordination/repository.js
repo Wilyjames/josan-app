@@ -15,7 +15,7 @@
 //  « notifié » (log) → il peut passer 'akzeptiert' ; à la clôture,
 //  retour au demandeur (überwachung de l'avancée).
 // ============================================================
-import { sGet, sSet, DEMO } from "../../lib/storage.js";
+import { sGet, sSet, DEMO, seriellesRepository } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
 import { clean } from "../../lib/format.js";
 import { isoDay } from "../../lib/dates.js";
@@ -217,7 +217,7 @@ const kv = {
 // ============================================================
 //  Façade (miroir tables best-effort plus tard, comme les autres modules)
 // ============================================================
-export const koordinationRepository = {
+const _koordinationRepositoryRoh = {
   async uebersicht() { return kv.uebersicht(); },
   async todoSpeichern(a) { return kv.todoSpeichern(a); },
   async todoStatus(a) { return kv.todoStatus(a); },
@@ -231,6 +231,11 @@ export const koordinationRepository = {
   async berichtSpeichern(a) { return kv.berichtSpeichern(a); },
   async berichtLoeschen(id) { return kv.berichtLoeschen(id); },
 };
+// Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin
+// ne se chevauchent plus — la seconde relit ce que la première a écrit.
+// Sans cette file, cinq enregistrements lancés ensemble n'en laissaient
+// qu'un. Les lectures pures restent hors file (elles ne perdent rien).
+export const koordinationRepository = seriellesRepository(KOORD_KEY, _koordinationRepositoryRoh, { nurLesen: ["uebersicht"] });
 
 // ============================================================
 //  Seed DÉMO — todos des 3 sources, objectifs jour/semaine (dont un

@@ -10,7 +10,7 @@
 //  « on peut nous meme modifier le sortierung de ces documents ») + l'ordre
 //  des catégories. Clé à part, sans effet sur les données métier.
 // ============================================================
-import { sGet, sSet } from "../../lib/storage.js";
+import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { herkunftFelder } from "../../lib/herkunft.js";
 import { queryClient } from "../../data/queryClient.js";
 import { FUELREQ_KEY } from "../kraftstoff/repository.js";
@@ -29,7 +29,7 @@ export const DATENCENTER_QK = ["datencenter"];
 // l'action est réversible (corbeille).
 const LEER = { sortFeld: "datum", sortRichtung: "desc", kategorien: null, dokumente: {} };
 
-export const datencenterRepository = {
+const _datencenterRepositoryRoh = {
   /** Préférences de tri (jamais d'exception : le centre doit toujours s'ouvrir). */
   async einstellungen() {
     const s = await sGet(DATENCENTER_KEY, null);
@@ -99,3 +99,8 @@ export const datencenterRepository = {
 
   async bearbStatusList() { return sGet(DATEIEN_STATUS_KEY, {}); },
 };
+// Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin
+// ne se chevauchent plus — la seconde relit ce que la première a écrit.
+// Sans cette file, cinq enregistrements lancés ensemble n'en laissaient
+// qu'un. Les lectures pures restent hors file (elles ne perdent rien).
+export const datencenterRepository = seriellesRepository(DATENCENTER_KEY, _datencenterRepositoryRoh, { nurLesen: ["einstellungen", "quellen", "bearbStatusList"] });

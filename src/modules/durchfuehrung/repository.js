@@ -17,7 +17,7 @@
 //   · le calcul du salaire cesse de compter la Schicht (voir wirkungVon()).
 //  Aucune de ces trois retombées ne doit faire échouer le constat lui-même.
 // ============================================================
-import { sGet, sSet } from "../../lib/storage.js";
+import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
 import { setDurchfuehrung } from "../../lib/woche.js";
 import { clean } from "../../lib/format.js";
@@ -47,7 +47,7 @@ const invalidate = () => {
   } catch { /* hors React */ }
 };
 
-export const durchfuehrungRepository = {
+const _durchfuehrungRepositoryRoh = {
   async list() { return sGet(DURCH_KEY, {}); },
 
   /** Constat pour UNE Schicht d'UN Mitarbeiter. `status` vaut 'durchgefuehrt',
@@ -143,3 +143,8 @@ export const durchfuehrungRepository = {
     return eintraege.length;
   },
 };
+// Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin
+// ne se chevauchent plus — la seconde relit ce que la première a écrit.
+// Sans cette file, cinq enregistrements lancés ensemble n'en laissaient
+// qu'un. Les lectures pures restent hors file (elles ne perdent rien).
+export const durchfuehrungRepository = seriellesRepository(DURCH_KEY, _durchfuehrungRepositoryRoh, { nurLesen: ["list"] });

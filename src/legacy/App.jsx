@@ -14,7 +14,8 @@ import { emLow, tsLabel, clean, isX, euro, parseHM, fmtH, initials, normTel, waL
 import { planNachricht, planNachrichtenAlle } from "../lib/planNachricht.js";
 import { DOKUMENT_REGELN, dokumentRegel, dokumentRegelLabel } from "../modules/verwaltung/logic.js";
 import { HAS_WS, DEMO, setDemo, sGet, sSet, MODE } from "../lib/storage.js";
-import { distanceKm, naehe, NAEHE_BONUS } from "../lib/geo.js";
+import { distanceKm, naehe } from "../lib/geo.js";
+import { expiredCerts, arbzgMap, freieKandidaten } from "../lib/planungsAssistent.js";
 import GlobalSearch from "../components/GlobalSearch.jsx";
 import DateiVorschau from "../components/DateiVorschau.jsx";
 import StabilesFeld from "../components/StabilesFeld.jsx";
@@ -1488,16 +1489,6 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
 
 // ---------- PLAN (editierbar · Gemeldet/Abgerechnet · Treffpunkt/Ansprechpartner) ----------
 // Hinweise (KEIN Blocker): abgelaufene Zertifikate + Arbeitszeitgesetz (11h Ruhe, >10h)
-function expiredCerts(qualis,name,dd){if(!qualis||!name||!dd)return[];const id=slug(name),today=isoDay(dd);
-  return qualis.filter(q=>q.maId===id&&q.ablauf&&String(q.ablauf)<today).map(q=>q.name||"Zertifikat");}
-function arbzgMap(week){const out={};if(!week)return out;
-  const E=weekEinsaetze(week).filter(e=>e.name&&e.von&&e.bis);const byName={};E.forEach(e=>{(byName[e.name]=byName[e.name]||[]).push(e);});
-  Object.values(byName).forEach(list=>{const nm=list[0].name;const perDay={};list.forEach(e=>{perDay[e.tag]=(perDay[e.tag]||0)+(e.net||0);});
-    Object.entries(perDay).forEach(([d,mins])=>{if(mins>600){const k=nm+"|"+d;out[k]=out[k]||[];if(!out[k].includes(">10h"))out[k].push(">10h");}});
-    const seg=list.map(e=>{const[vh,vm]=(e.von||"0:0").split(":").map(Number);const[bh,bm]=(e.bis||"0:0").split(":").map(Number);
-      let s=e.tag*1440+vh*60+vm,en=e.tag*1440+bh*60+bm;if(en<=s)en+=1440;return{tag:e.tag,s,en};}).sort((a,b)=>a.s-b.s);
-    for(let i=1;i<seg.length;i++){const gap=seg[i].s-seg[i-1].en;if(gap>=0&&gap<660){const k=nm+"|"+seg[i].tag;out[k]=out[k]||[];if(!out[k].includes("<11h Ruhe"))out[k].push("<11h Ruhe");}}});
-  return out;}
 function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise,conf,antraege,toast,fin,fuelwk,drole,verf,ist,qualis,lnState,setLnState,rechnreg,planZiel,setStammdaten}){
   const[newMon,setNewMon]=useState("");
   const[freiOpen,setFreiOpen]=useState({});
@@ -1633,20 +1624,16 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   const startVon=(n)=>{const m=maByName(data.stammdaten,n);return (m&&m.start)||"";};
   // Proximité domicile → Baustelle (Planungs-Assistent) : instantané via PLZ/Ort.
   const naeheVon=(n,bAddr)=>bAddr?naehe(startVon(n),bAddr):{stufe:null,grund:""};
-  const kandidatScore=(n,dd,vOf,fn=null,bAddr=null,d=null)=>{const m=maByName(data.stammdaten,n);
-    const note=m?+(noten[m.id]||0):0; const satz=kandidatSatz(n,fn); const wl=monthH[n]||0;
-    const nh=bAddr?(NAEHE_BONUS[naeheVon(n,bAddr).stufe]||0):0;
-    // Le tri doit refléter les WARNINGS affichés (sinon un candidat au certificat
-    // expiré ou déjà >10h ce jour peut sortir n°1) + la charge de la SEMAINE.
-    const exp=dd?expiredCerts(qualis,n,dd).length:0;
-    const az=d!=null?(((arbzg[n+"|"+d])||[]).length):0;
-    const wh=weekH[n]||0;
-    return (vOf(n)==="plus"?100:0) + nh + note*8 - satz*0.6 - wl*0.02
-      - exp*30 - az*20 - Math.min(25,wh*0.3);};
-  const freiFor=(d,fn=null,bAddr=null)=>{const busy=new Set(E.filter(x=>x.tag===d).map(x=>x.name));const dd=dayDate(week.monday,d);
-    const vOf=(n)=>{const m=maByName(data.stammdaten,n);return dd&&m?((verf||{})[m.id]||{})[isoDay(dd)]||"":"";};
-    return maNames.filter(n=>!busy.has(n)&&!isAbsent(abs,n,dd)&&vOf(n)!=="nein")
-      .sort((a,b)=>kandidatScore(b,dd,vOf,fn,bAddr,d)-kandidatScore(a,dd,vOf,fn,bAddr,d));};
+  // Le classement lui-même vit dans lib/planungsAssistent.js — c'est le seul
+  // endroit où la machine CONSEILLE un humain sur le choix d'une personne,
+  // il devait devenir testable. Ici on ne fait plus que fournir le contexte.
+  const verfAmTag=(n,dd)=>{const m=maByName(data.stammdaten,n);
+    return dd&&m?(((verf||{})[m.id]||{})[isoDay(dd)]||""):"";};
+  const assistCtx=(dd)=>({stammdaten:data.stammdaten,sd:data.stammdaten,noten,
+    monatsMinuten:monthH,wochenMinuten:weekH,qualis,arbzg,namen:maNames,abwesenheiten:abs,
+    verfuegbar:(n)=>verfAmTag(n,dd)});
+  const freiFor=(d,fn=null,bAddr=null)=>freieKandidaten(week,d,
+    assistCtx(dayDate(week.monday,d)),{funktion:fn,adresse:bAddr});
   // Team vom Vortag (audit per-profil) : reprend fonctions + noms du dernier
   // jour actif AVANT d, sans écraser l'existant ; notifs dédupliquées.
   const teamVomVortag=(bi,d)=>{if(nurLesen)return;

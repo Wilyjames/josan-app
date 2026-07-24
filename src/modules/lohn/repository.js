@@ -16,7 +16,7 @@
 //    'tables' → miroir best-effort (app_config) non consommé tant que la
 //               bascule tables n'est pas câblée.
 // ============================================================
-import { sGet, sSet, DEMO, dualSchreiben } from "../../lib/storage.js";
+import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
 import { LOHN_KONFIG_DEF, normLohnKonfig } from "./logic.js";
 
@@ -62,7 +62,7 @@ async function tUpsertConfig(neu) {
 // ============================================================
 //  Façade
 // ============================================================
-export const lohnRepository = {
+const _lohnRepositoryRoh = {
   async konfig() { return kv.konfig(); },
   async konfigSetzen(patch) {
     const neu = await kv.konfigSetzen(patch);
@@ -70,6 +70,11 @@ export const lohnRepository = {
     return neu;
   },
 };
+// Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin
+// ne se chevauchent plus — la seconde relit ce que la première a écrit.
+// Sans cette file, cinq enregistrements lancés ensemble n'en laissaient
+// qu'un. Les lectures pures restent hors file (elles ne perdent rien).
+export const lohnRepository = seriellesRepository(LOHN_KONFIG_KEY, _lohnRepositoryRoh);
 
 // ============================================================
 //  Seed DÉMO — banc de recette. La configuration par défaut suffit

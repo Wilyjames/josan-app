@@ -18,7 +18,7 @@
 //    (Pas de miroir 'tables' tant que la migration d'inventaire n'existe
 //     pas ; la lecture reste le sidecar KV, comme fuhrpark/kraftstoff.)
 // ============================================================
-import { sGet, sSet, DEMO } from "../../lib/storage.js";
+import { sGet, sSet, DEMO, seriellesRepository } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
 import { clean } from "../../lib/format.js";
 import { inventarArtikelFehler, MATERIAL_STAMMDATEN, meinMaterial, mengeZahl, normName, offeneRueckgabeMenge, artikelStand } from "./logic.js";
@@ -417,7 +417,7 @@ function matKategorieGruppe(kategorie) {
 // ============================================================
 //  Façade
 // ============================================================
-export const materialRepository = {
+const _materialRepositoryRoh = {
   async uebersicht() { return kv.uebersicht(); },
   async inventarSpeichern(a) { return kv.inventarSpeichern(a); },
   async inventarFeld(id, feld, wert) { return kv.inventarFeld(id, feld, wert); },
@@ -431,6 +431,11 @@ export const materialRepository = {
   async rueckgabeEinreichen(a) { return kv.rueckgabeEinreichen(a); },
   async rueckgabeEntscheiden(a) { return kv.rueckgabeEntscheiden(a); },
 };
+// Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin
+// ne se chevauchent plus — la seconde relit ce que la première a écrit.
+// Sans cette file, cinq enregistrements lancés ensemble n'en laissaient
+// qu'un. Les lectures pures restent hors file (elles ne perdent rien).
+export const materialRepository = seriellesRepository(MATERIAL_KEY, _materialRepositoryRoh, { nurLesen: ["uebersicht"] });
 
 // ============================================================
 //  Seed DÉMO — inventaire réaliste du Lager (banc de recette).

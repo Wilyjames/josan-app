@@ -20,7 +20,7 @@
 //  seedeDemoKraftstoff() : 3 Anfragen (eingereicht / angenommen /
 //  abgelehnt), 1 transaction au Beleg manquant, saldo −12,40 €.
 // ============================================================
-import { sGet, sSet, DEMO, MEM, dualSchreiben } from "../../lib/storage.js";
+import { sGet, sSet, DEMO, MEM, dualSchreiben, seriellesRepository } from "../../lib/storage.js";
 import { backendFuer } from "../../data/backendFlag.js";
 import { queryClient } from "../../data/queryClient.js";
 import { packWeek } from "../../lib/woche.js";
@@ -577,7 +577,7 @@ async function mitarbeiterUuidFinden(maId) {
 // ============================================================
 //  Façade
 // ============================================================
-export const kraftstoffRepository = {
+const _kraftstoffRepositoryRoh = {
   async uebersicht(maId) { return kv.uebersicht(maId); },
 
   /** 'tables' : RPC en plus (best-effort) — le sidecar KV reste le modèle
@@ -703,6 +703,11 @@ export const kraftstoffRepository = {
   async erinnern(args) { return kv.erinnern(args); },
   async chatSenden(args) { return kv.chatSenden(args); },
 };
+// Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin
+// ne se chevauchent plus — la seconde relit ce que la première a écrit.
+// Sans cette file, cinq enregistrements lancés ensemble n'en laissaient
+// qu'un. Les lectures pures restent hors file (elles ne perdent rien).
+export const kraftstoffRepository = seriellesRepository(FUELREQ_KEY, _kraftstoffRepositoryRoh, { nurLesen: ["uebersicht", "liste", "offeneAnfragen"] });
 
 // ============================================================
 //  Seed DÉMO — recette réaliste, DEUX perspectives :

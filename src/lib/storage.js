@@ -64,6 +64,46 @@ export async function sSet(key,val){MEM[key]=val;
   try{localStorage.setItem(key,JSON.stringify(val));}catch{}
   meldeSchreiben(key);}
 export const MODE=HAS_WS?"team":"lokal";
+// ---------- Écrasements concurrents (25.07) ----------
+// Wortlaut : « la synchronisation des taches qui se passe au meme moment pour
+// eviter au maximum les ecrasements … par l optimisation du code ».
+//
+// LE PROBLÈME. Chaque repository travaille en lire-modifier-écrire sur UN seul
+// objet KV : `const S = await sGet(K); … await sSet(K, {...S, neu})`. Entre le
+// `await sGet` et le `await sSet`, l'exécution rend la main. Si une seconde
+// action part pendant ce temps, elle lit le MÊME état d'avant et le réécrit :
+// la première disparaît sans bruit. Mesuré le 25.07 : sur cinq enregistrements
+// lancés en même temps, **un seul** survivait — dans neuf domaines sur dix.
+// Personne ne s'en apercevait : rien ne plante, la donnée manque, c'est tout.
+// En équipe (deux écrans, une tablette de chantier), la fenêtre n'est plus de
+// quelques microsecondes mais d'un aller-retour réseau.
+//
+// LE REMÈDE. Une file d'attente par clé : deux actions qui touchent le même
+// magasin ne se chevauchent plus, la seconde relit ce que la première a écrit.
+// Le corps des repositories n'a pas changé d'une ligne — c'est l'ENTRÉE qui
+// est sérialisée. Les appels internes (`this.autreMethode()`) passent par
+// l'objet brut, jamais par la file : aucune ré-entrance, donc aucun blocage.
+const schlangen=new Map();
+export function sSeriell(key,fn){
+  const vorher=schlangen.get(key)||Promise.resolve();
+  const lauf=vorher.then(fn,fn); // un échec précédent ne bloque jamais la file
+  // La file ne retient que l'ACHÈVEMENT, jamais l'erreur : sinon un rejet
+  // non capturé remonterait à chaque maillon suivant.
+  schlangen.set(key,lauf.then(()=>{},()=>{}));
+  return lauf;
+}
+/** Sérialise les écritures d'un repository sur SA clé. `nurLesen` : méthodes
+ *  laissées hors file (lectures pures, très fréquentes). */
+export function seriellesRepository(key,repo,{nurLesen=[]}={}){
+  const raus={};
+  for(const name of Object.keys(repo)){
+    const wert=repo[name];
+    if(typeof wert!=="function"){raus[name]=wert;continue;}
+    if(nurLesen.includes(name)){raus[name]=(...a)=>wert.apply(repo,a);continue;}
+    raus[name]=(...a)=>sSeriell(key,()=>wert.apply(repo,a));
+  }
+  return raus;
+}
 // ---------- Bascule tables (24.07) : Doppelschreiben par défaut ----------
 // En mode ÉQUIPE, les repositories font AUSSI leur miroir tables (best-effort,
 // jamais bloquant) à chaque écriture — le KV reste la vérité LUE tant que la

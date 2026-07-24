@@ -9,7 +9,7 @@
 //  Backend 'kv' (défaut + démo en mémoire) ; le backend 'tables' (dateien.status
 //  + Storage) arrivera avec la bascule read_from=tables — même façade.
 // ============================================================
-import { sGet, sSet } from "../../lib/storage.js";
+import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { demoPreviewDataUrl } from "../../lib/files.js";
 import { queryClient } from "../../data/queryClient.js";
 
@@ -22,7 +22,7 @@ function invalidate(qk) {
   try { queryClient.invalidateQueries({ queryKey: qk }); } catch { /* hors React */ }
 }
 
-export const dateienRepository = {
+const _dateienRepositoryRoh = {
   // ---- Suivi de statut (overlay) ----
   async statusList() { return sGet(DATEIEN_STATUS_KEY, {}); },
 
@@ -69,6 +69,11 @@ export const dateienRepository = {
     return neu;
   },
 };
+// Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin
+// ne se chevauchent plus — la seconde relit ce que la première a écrit.
+// Sans cette file, cinq enregistrements lancés ensemble n'en laissaient
+// qu'un. Les lectures pures restent hors file (elles ne perdent rien).
+export const dateienRepository = seriellesRepository(DATEIEN_STATUS_KEY, _dateienRepositoryRoh, { nurLesen: ["statusList", "fotosList"] });
 
 // ============================================================
 //  Seed DÉMO — remplit l'Eingang de plusieurs domaines et le Postfach d'une

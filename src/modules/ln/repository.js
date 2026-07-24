@@ -14,7 +14,7 @@
 //  Mode DÉMO : backend 'kv' sur la mémoire (sGet/sSet gèrent MEM) — le banc de
 //  recette exerce EXACTEMENT le code de prod, seedé par seedeDemoLn().
 // ============================================================
-import { sGet, sSet, DEMO, dualSchreiben } from "../../lib/storage.js";
+import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository } from "../../lib/storage.js";
 import { backendFuer } from "../../data/backendFlag.js";
 import { queryClient } from "../../data/queryClient.js";
 import { weekEinsaetze } from "../../lib/woche.js";
@@ -143,7 +143,7 @@ async function listeAusTabellen() {
   return out;
 }
 
-export const lnRepository = {
+const _lnRepositoryRoh = {
   /** Map state:ln (format v1) de toutes les semaines. En 'tables' : lecture
    *  serveur, repli KV si elle échoue (l'écran LN ne doit jamais se vider). */
   async list() {
@@ -174,6 +174,11 @@ export const lnRepository = {
     return res;
   },
 };
+// Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin
+// ne se chevauchent plus — la seconde relit ce que la première a écrit.
+// Sans cette file, cinq enregistrements lancés ensemble n'en laissaient
+// qu'un. Les lectures pures restent hors file (elles ne perdent rien).
+export const lnRepository = seriellesRepository(LN_KEY, _lnRepositoryRoh, { nurLesen: ["list", "uebersicht"] });
 
 /** Aligne le sidecar v2kv (et le statut v2) sur le rec v1 — fire-and-forget. */
 function spiegleLnRec(key, rec) {

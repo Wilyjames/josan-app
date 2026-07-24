@@ -7,9 +7,8 @@
 import { useMemo, useState, useEffect, useRef } from "react";
 import { tt } from "../i18n.js";
 import { C } from "../styles.js";
-import { clean } from "../lib/format.js";
 import { useMaterial } from "../modules/material/hooks.js";
-import { artikelStand, matArtikelCode } from "../modules/material/logic.js";
+import { sucheAlles, MIN_ZEICHEN } from "../lib/globalSuche.js";
 
 const norm = (s) => String(s || "").toLowerCase();
 
@@ -29,65 +28,13 @@ export default function GlobalSearch({ data, antraege = [], rechnreg = null, all
   const sd = useMemo(() => (data && data.stammdaten) || {}, [data]);
   const weeks = useMemo(() => (data && data.weeks) || [], [data]);
 
-  const results = useMemo(() => {
-    if (query.length < 2) return [];
-    const out = [];
-    const add = (art, ic, titel, sub, view, ziel) => out.push({ art, ic, titel, sub, view, ziel });
-
-    // Mitarbeiter
-    for (const m of (sd.mitarbeiter || [])) {
-      const hay = norm([m.name, m.tel, m.email, m.funktion, m.start].filter(Boolean).join(" "));
-      if (hay.includes(query))
-        add(tt("Mitarbeiter"), "👷", m.name, [m.funktion, m.tel].filter(Boolean).join(" · "),
-          allow.includes("stamm") ? "stamm" : (allow.includes("plan") ? "plan" : null));
-    }
-    // Baustellen (blocs des semaines) — dédup par titre + adresse
-    const seen = new Set();
-    weeks.forEach((w) => (w.blocks || []).forEach((b, bi) => {
-      const titel = (b.titles || []).find(Boolean) || "";
-      const anrs = [...new Set((b.days || []).map((d) => clean(d && d.anr)).filter(Boolean))];
-      const kunden = [...new Set((b.days || []).map((d) => clean(d && d.kunde)).filter(Boolean))];
-      const hay = norm([titel, b.addr, ...anrs, ...kunden].join(" "));
-      const key = titel + "|" + (b.addr || "");
-      if (titel && hay.includes(query) && !seen.has(key)) {
-        seen.add(key);
-        add(tt("Baustelle"), "🛠", titel, [b.addr, anrs[0], kunden[0]].filter(Boolean).join(" · "),
-          allow.includes("plan") ? "plan" : null, { weekTag: w.tag, bi });
-      }
-    }));
-    // Material/QR — recherche par nom, code, catégorie, Lagerort, chantier,
-    // détenteur et dernier état documenté. Les résultats utilisent la même
-    // source dynamique que Bestand, QR-Verfolgung et Mein Material.
-    for (const a of (material.inventar || [])) {
-      const stand = artikelStand(a, material.bewegungen || []);
-      const letzte = [...(material.bewegungen || [])].filter((b)=>b.artikelId===a.id)
-        .sort((x,z)=>String(z.ts||"").localeCompare(String(x.ts||"")))[0];
-      const orte = Object.keys(stand.jeBaustelle || {});
-      const hay = norm([a.name, matArtikelCode(a), a.kategorie, a.gruppe, a.standort,
-        ...orte, letzte && letzte.empfaenger, letzte && letzte.wer, letzte && letzte.zustand].filter(Boolean).join(" "));
-      if (hay.includes(query)) add(tt("Material"), "📦", a.name,
-        [matArtikelCode(a), `${stand.imLager} ${tt("im Lager")}`, orte.join(", "), letzte && letzte.empfaenger].filter(Boolean).join(" · "),
-        allow.includes("material") ? "material" : (allow.includes("matverfolgung") ? "matverfolgung" : null), { matId: a.id });
-    }
-    for (const k of (sd.kunden || [])) if (norm(k).includes(query))
-      add(tt("Kunde"), "🏢", k, tt("Kunden-Stammdaten"), allow.includes("stamm") ? "stamm" : (allow.includes("plan") ? "plan" : null));
-    // Anträge
-    for (const a of (antraege || [])) {
-      const hay = norm([a.name, a.typ, a.detail, a.grund].filter(Boolean).join(" "));
-      if (hay.includes(query))
-        add(tt("Antrag"), "📩", `${a.name || ""} — ${a.typ || ""}`, a.detail || a.grund || "",
-          allow.includes("antr") ? "antr" : null);
-    }
-    // Rechnungen
-    for (const r of ((rechnreg && rechnreg.rows) || [])) {
-      const hay = norm([r.nr, r.kunde, r.anr, r.baustelle].filter(Boolean).join(" "));
-      if (hay.includes(query))
-        add(tt("Rechnung"), "🧾", `Nr. ${r.nr}`, [r.kunde, r.baustelle, r.anr].filter(Boolean).join(" · "),
-          // Le registre des Rechnungen vit dans « Kosten & Erlöse » — priorité finanzen.
-          allow.includes("finanzen") ? "finanzen" : (allow.includes("ln") ? "ln" : null));
-    }
-    return out.slice(0, 50);
-  }, [query, sd, weeks, antraege, rechnreg, allow, material.inventar, material.bewegungen]);
+  // Le moteur vit dans lib/globalSuche.js — testable, et testé jusqu'à ses
+  // verrous (`allow`) : une recherche traverse tous les domaines à la fois,
+  // c'est la porte la plus large de l'app.
+  const results = useMemo(
+    () => sucheAlles(query, { sd, weeks, material, antraege, rechnreg, allow, uebersetze: tt }),
+    [query, sd, weeks, antraege, rechnreg, allow, material],
+  );
 
   // Sélection clavier DÉRIVÉE : nouvelle requête → index 0 (aucun effet).
   const aktiv = sel.q === query ? Math.min(sel.i, Math.max(0, results.length - 1)) : 0;
@@ -108,9 +55,9 @@ export default function GlobalSearch({ data, antraege = [], rechnreg = null, all
         <input ref={inputRef} className="inp" value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={tastatur}
           role="combobox" aria-expanded={results.length > 0} aria-activedescendant={results.length ? "gs-opt-" + aktiv : undefined}
           placeholder={tt("Mitarbeiter, Baustelle, Material/QR, Kunde, A-Nr., Rechnung, Antrag …")} />
-        {query.length >= 2 && !results.length &&
+        {query.length >= MIN_ZEICHEN && !results.length &&
           <div className="hint" style={{ marginTop: 10 }}>{tt("Nichts gefunden.")}</div>}
-        {query.length < 2 &&
+        {query.length < MIN_ZEICHEN &&
           <div className="hint" style={{ marginTop: 10 }}>{tt("Mindestens 2 Zeichen eingeben — ↑/↓ wählen, Enter öffnen.")}</div>}
         <div role="listbox" style={{ margin: "8px 22px 20px", display: "flex", flexDirection: "column", gap: 6 }}>
           {results.map((r, i) => (

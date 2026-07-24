@@ -14,7 +14,7 @@
 //    'tables' → RPC P4 (ln_pruefen / ln_neu_zuordnen) EN PLUS, best-effort.
 //  Mode DÉMO : backend 'kv' en mémoire — le banc de recette exerce le code réel.
 // ============================================================
-import { sGet, sSet } from "../../lib/storage.js";
+import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
 import { LN_KEY } from "./repository.js";
 import { grundLabel, boxKey, kaestenDerWoche } from "./management.js";
@@ -110,7 +110,7 @@ async function rpcZeitraumManuell({ lnId, baustelleId, von, bis }) {
 // ============================================================
 //  Façade LN-Management
 // ============================================================
-export const lnManagementRepository = {
+const _lnManagementRepositoryRoh = {
   async list() { return sGet(LN_KEY, {}); },
 
   /** Akzeptieren : coche le LN (le haken est posé par le hook via updateWeek).
@@ -394,6 +394,11 @@ export const lnManagementRepository = {
 
   logEreignis, verlaufListe,
 };
+// Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin
+// ne se chevauchent plus — la seconde relit ce que la première a écrit.
+// Sans cette file, cinq enregistrements lancés ensemble n'en laissaient
+// qu'un. Les lectures pures restent hors file (elles ne perdent rien).
+export const lnManagementRepository = seriellesRepository("ln:management", _lnManagementRepositoryRoh);
 
 // ============================================================
 //  Seed DÉMO — enrichit la recette du LN-Management (après seedeDemoLn) :

@@ -13,7 +13,7 @@
 //  Mode DÉMO : backend 'kv' EN MÉMOIRE (sGet/sSet → MEM), seedé par
 //  seedeDemoChat(data) — même convention que le Sakra-Kanal (ln/kanalRepository).
 // ============================================================
-import { sGet, sSet, DEMO } from "../../lib/storage.js";
+import { sGet, sSet, DEMO, seriellesRepository } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
 import { backendFuer } from "../../data/backendFlag.js";
 import { baueChatNachricht, sortNachrichten, chatBilanz, maBaustellen, direktKonvId } from "./logic.js";
@@ -221,7 +221,7 @@ const tables = {
 // ============================================================
 const backends = { kv, tables };
 
-export const chatRepository = {
+const _chatRepositoryRoh = {
   async nachrichten(konvId) { return backends[chatBackend()].nachrichten(konvId); },
   async senden(konvId, msg) { return backends[chatBackend()].senden(konvId, msg); },
   async alsGelesen(konvId, michId) { return backends[chatBackend()].alsGelesen(konvId, michId); },
@@ -264,6 +264,11 @@ export const chatRepository = {
     return moves.length;
   },
 };
+// Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin
+// ne se chevauchent plus — la seconde relit ce que la première a écrit.
+// Sans cette file, cinq enregistrements lancés ensemble n'en laissaient
+// qu'un. Les lectures pures restent hors file (elles ne perdent rien).
+export const chatRepository = seriellesRepository("chat:schreiben", _chatRepositoryRoh);
 
 // ============================================================
 //  Seed DÉMO — Daniel Hebinger, 2 Schichten AVEC équipe → 2 chats de groupe

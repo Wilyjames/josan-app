@@ -8,7 +8,7 @@
 //  Backend : 'kv' (sert aussi la démo, en mémoire). Realtime : topic Broadcast
 //  « anschlaege » → invalidation debouncée (§1.3).
 // ============================================================
-import { sGet, sSet } from "../../lib/storage.js";
+import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
 import { baueAnschlag, migriereBrett } from "./logic.js";
 
@@ -26,7 +26,7 @@ function invalidate() {
   } catch { /* hors React */ }
 }
 
-export const anschlaegeRepository = {
+const _anschlaegeRepositoryRoh = {
   async list() { return sGet(ANSCHLAEGE_KEY, { items: [] }); },
   async lesungen() { return sGet(LESUNGEN_KEY, {}); },
 
@@ -83,6 +83,11 @@ export const anschlaegeRepository = {
     return { migriert: r.migriert };
   },
 };
+// Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin
+// ne se chevauchent plus — la seconde relit ce que la première a écrit.
+// Sans cette file, cinq enregistrements lancés ensemble n'en laissaient
+// qu'un. Les lectures pures restent hors file (elles ne perdent rien).
+export const anschlaegeRepository = seriellesRepository(ANSCHLAEGE_KEY, _anschlaegeRepositoryRoh, { nurLesen: ["list", "lesungen"] });
 
 // ============================================================
 //  Seed DÉMO — 2 annonces au Schwarzes Brett dont 1 CIBLÉE (Sakras).

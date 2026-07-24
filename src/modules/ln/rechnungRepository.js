@@ -14,7 +14,7 @@
 //    'tables' → réservé (rechnung_zuordnungen P4) — non câblé ici (fichiers only).
 //  Mode DÉMO : backend 'kv' en mémoire — le banc de recette exerce ce code réel.
 // ============================================================
-import { sGet, sSet } from "../../lib/storage.js";
+import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { clean } from "../../lib/format.js";
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis } from "./managementRepository.js";
@@ -26,7 +26,7 @@ function invalidate() {
   try { queryClient.invalidateQueries({ queryKey: RECHNUNG_QK }); } catch { /* hors React */ }
 }
 
-export const rechnungRepository = {
+const _rechnungRepositoryRoh = {
   /** Map d'audit des Zuordnungen confirmées. */
   async list() { return sGet(RECHNUNG_ZUORDNUNG_KEY, {}); },
 
@@ -126,3 +126,8 @@ export const rechnungRepository = {
     return { zuordnung: neu };
   },
 };
+// Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin
+// ne se chevauchent plus — la seconde relit ce que la première a écrit.
+// Sans cette file, cinq enregistrements lancés ensemble n'en laissaient
+// qu'un. Les lectures pures restent hors file (elles ne perdent rien).
+export const rechnungRepository = seriellesRepository(RECHNUNG_ZUORDNUNG_KEY, _rechnungRepositoryRoh);

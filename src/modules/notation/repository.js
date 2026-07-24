@@ -5,7 +5,7 @@
 //  modules P5. Ajouter un Verursacher crée AUTOMATIQUEMENT un événement négatif
 //  (miroir du trigger stellungnahme_verursacher_bewertung).
 // ============================================================
-import { sGet, sSet, DEMO } from "../../lib/storage.js";
+import { sGet, sSet, DEMO, seriellesRepository } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { clean } from "../../lib/format.js";
@@ -152,7 +152,7 @@ const kv = {
   },
 };
 
-export const notationRepository = {
+const _notationRepositoryRoh = {
   async uebersicht() { return kv.uebersicht(); },
   async bewertungHinzufuegen(a) { return kv.bewertungHinzufuegen(a); },
   async bewertungEinmalig(a) { return kv.bewertungEinmalig(a); },
@@ -162,6 +162,11 @@ export const notationRepository = {
   async stellungnahmeStatus(a) { return kv.stellungnahmeStatus(a); },
   async stellungnahmeLoeschen(id) { return kv.stellungnahmeLoeschen(id); },
 };
+// Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin
+// ne se chevauchent plus — la seconde relit ce que la première a écrit.
+// Sans cette file, cinq enregistrements lancés ensemble n'en laissaient
+// qu'un. Les lectures pures restent hors file (elles ne perdent rien).
+export const notationRepository = seriellesRepository(NOTATION_KEY, _notationRepositoryRoh, { nurLesen: ["uebersicht"] });
 
 // ============================================================
 //  Seed DÉMO — 1 Stellungnahme ouverte (chantier + Verursacher → note

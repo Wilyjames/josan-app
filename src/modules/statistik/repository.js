@@ -18,7 +18,7 @@
 //    'tables' → miroir best-effort (kosten_zuordnungen / kosten_positionen)
 //               non consommé tant que la bascule tables n'est pas câblée.
 // ============================================================
-import { sGet, sSet, DEMO, dualSchreiben } from "../../lib/storage.js";
+import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository } from "../../lib/storage.js";
 import { herkunftFelder } from "../../lib/herkunft.js";
 import { queryClient } from "../../data/queryClient.js";
 import { isoDay } from "../../lib/dates.js";
@@ -154,7 +154,7 @@ async function tUpsert(table, row, konflikt = "source_key") {
 // ============================================================
 //  Façade
 // ============================================================
-export const statistikRepository = {
+const _statistikRepositoryRoh = {
   async uebersicht() { return kv.uebersicht(); },
 
   async zuordnungSetzen(args) {
@@ -182,6 +182,11 @@ export const statistikRepository = {
 
   async eigeneKostenLoeschen(id) { return kv.eigeneKostenLoeschen(id); },
 };
+// Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin
+// ne se chevauchent plus — la seconde relit ce que la première a écrit.
+// Sans cette file, cinq enregistrements lancés ensemble n'en laissaient
+// qu'un. Les lectures pures restent hors file (elles ne perdent rien).
+export const statistikRepository = seriellesRepository(STATISTIK_KEY, _statistikRepositoryRoh, { nurLesen: ["uebersicht"] });
 
 // ============================================================
 //  Seed DÉMO — banc de recette. Vorschläge à traiter + décisions déjà

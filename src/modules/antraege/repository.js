@@ -5,7 +5,7 @@
 //  début de Schicht comme composante PÜNKTLICHKEIT (module notation) —
 //  dépendance à sens unique antraege → notation (pas de cycle).
 // ============================================================
-import { sGet, sSet, DEMO } from "../../lib/storage.js";
+import { sGet, sSet, DEMO, seriellesRepository } from "../../lib/storage.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { queryClient } from "../../data/queryClient.js";
 import { clean } from "../../lib/format.js";
@@ -129,13 +129,18 @@ const kv = {
   },
 };
 
-export const sonstigeAntraegeRepository = {
+const _sonstigeAntraegeRepositoryRoh = {
   async uebersicht() { return kv.uebersicht(); },
   async antragStellen(a) { return kv.antragStellen(a); },
   async antragBearbeiten(a) { return kv.antragBearbeiten(a); },
   async antragLoeschen(id) { return kv.antragLoeschen(id); },
   async checkinBuchen(a) { return kv.checkinBuchen(a); },
 };
+// Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin
+// ne se chevauchent plus — la seconde relit ce que la première a écrit.
+// Sans cette file, cinq enregistrements lancés ensemble n'en laissaient
+// qu'un. Les lectures pures restent hors file (elles ne perdent rien).
+export const sonstigeAntraegeRepository = seriellesRepository(SONSTIGE_KEY, _sonstigeAntraegeRepositoryRoh, { nurLesen: ["uebersicht"] });
 
 // ============================================================
 //  Seed DÉMO — 1 Tausch (→ Einsatzleiter) + 1 Vorschuss (→ Lohn/GF), tous
