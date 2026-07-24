@@ -32,6 +32,7 @@ import { useBestaetigung, useUnbestaetigt, SchichtBestaetigung, GanzeWocheLeiste
 import { rueckRepository } from "../modules/bestaetigung/repository.js";
 import { KraftstoffBereich, KraftstoffLeitstand, MitAutoRecap, useLeitstand, useLeitstandBadge, seedeDemoKraftstoff, wocheDynamisch, besondereFahrten, schichtTag, FUELREQ_KEY, kraftstoffProBaustelle, baustellenkaesten, pauschalKraftstoff, fuelPrognose } from "../modules/kraftstoff/index.js";
 import { DatencenterView } from "../modules/datencenter/index.js";
+import { lnAnfrageRepository } from "../modules/ln/anfrageRepository.js";
 import { SakraLnBereich, LnManagementView, seedeDemoLn, seedeDemoLnManagement, seedeDemoSakraKanal, istSakra, istLnPflichtig, tankbelegDateien, lnManagementRepository, TANKBELEG_ZUORDNUNG_QK } from "../modules/ln/index.js";
 import { MaChatSchichten, seedeDemoChat, chatRepository } from "../modules/chat/index.js";
 import { EingangView, BaustellenPostfach, seedeDemoDateien, useEingang } from "../modules/dateien/index.js";
@@ -5078,6 +5079,12 @@ function MaAntraege({antraege,name,setModal,me,data,toast,setLnState,oeffne}){
   // Sakra, ou TOUTE L'ÉQUIPE quand la Schicht n'a pas de Sakra (avant :
   // istSakra seul → une équipe sans Sakra ne pouvait PAS déposer son LN).
   const sakra=istLnPflichtig(data,name);
+  // Reclamations de LN ouvertes qui me concernent (Sakra, ou toute l'equipe).
+  const[lnAnfragen,setLnAnfragen]=useState([]);
+  useEffect(()=>{let ab=false;
+    lnAnfrageRepository.fuerMitarbeiter(me&&me.id,name)
+      .then(r=>{if(!ab)setLnAnfragen(r||[]);}).catch(()=>{});
+    return()=>{ab=true;};},[me,name,bereich]);
   // Notification LN/Kraftstoff cliquée (ziel.bereich) → ouvre directement le Fall.
   useEffect(()=>{if(oeffne&&oeffne.bereich)setBereich(oeffne.bereich);},[oeffne]);
   // Resync de l'état React legacy après une écriture du module (clé state:ln partagée avec la vue v1).
@@ -5103,6 +5110,16 @@ function MaAntraege({antraege,name,setModal,me,data,toast,setLnState,oeffne}){
       <button className="kf-entry antr-tausch" onClick={()=>setBereich("tausch")}>🔄<span>{tt("Schicht-Tausch")}</span><small>{tt("Eigener Bereich")}</small></button>
       <button className="kf-entry antr-vorschuss" onClick={()=>setBereich("vorschuss")}>💶<span>{tt("Vorschuss")}</span><small>{tt("Eigener Bereich")}</small></button>
       <button className="kf-entry antr-checkin" onClick={()=>setBereich("checkin")}>📍<span>{tt("Check-in")}</span><small>{tt("Ich bin vor Ort")}</small></button></div>
+    {/* Wortlaut 24.07 (16) : une reclamation de LN est une ANFRAGE — elle
+        apparait ici, a cote des autres demandes, avec un acces direct au depot. */}
+    {lnAnfragen.length>0&&<div className="antr-list">{lnAnfragen.map(a=>(
+      <div key={a.id} className="antr-item" style={{cursor:"pointer"}} onClick={()=>setBereich("ln")}>
+        <span className="antrag-ic sm" style={{background:C.amber}}>📄</span>
+        <div className="grow"><b>{tt("Leistungsnachweis angefordert")}</b>
+          <span className="antr-detail">{a.titel}{a.von?` · ${a.von}${a.bis&&a.bis!==a.von?`→${a.bis}`:""}`:""}
+            {a.ganzesTeam?` · ${tt("ganzes Team zuständig")}`:""}
+            {a.mahnungen?` · ${a.mahnungen}× ${tt("erinnert")}`:""}</span></div>
+        <span className="st-chip eingereicht">{tt("offen")}</span></div>))}</div>}
     {meine.length?<div className="antr-list">{meine.map(a=>{const M=ANTRAG_META[a.typ]||ANTRAG_META.urlaub;
       return(<div key={a.id} className="antr-item">
         <span className="antrag-ic sm" style={{background:M.c}}>{M.ic}</span>

@@ -22,10 +22,11 @@ import {
   lnManagementListe, arbeitsliste, pruefliste, mgmtBilanz, sakraQualitaet,
   tankbelegDateien, grundLabel, sakraZiele,
   lnBaustellenboxen, boxenArbeitsliste, boxenBilanz, boxenImZeitraum, boxenNachAnr,
-  boxenGleicherBaustelle, boxenNachWoche,
+  boxenGleicherBaustelle, boxenNachWoche, verantwortlicheDerBox,
   kaestenImZeitraum, kaestenNachAnr,
 } from "./management.js";
 import { lnManagementRepository, logEreignis, TANKBELEG_ZUORDNUNG_QK } from "./managementRepository.js";
+import { lnAnfrageRepository, LNANFRAGE_QK } from "./anfrageRepository.js";
 import { rechnungAbgleich, baustellenImZeitraum, baustellenNachAnr } from "./rechnung.js";
 import { rechnungRepository, RECHNUNG_QK } from "./rechnungRepository.js";
 import { kanalNachrichten, kanalBilanz, sakraKanalMitglieder, istKanalRolle, gepinnteNachrichten } from "./kanal.js";
@@ -111,6 +112,8 @@ export function useLnManagement(data, week, wi, opts = {}) {
   const zuordnungQ = useQuery({ queryKey: RECHNUNG_QK, queryFn: () => rechnungRepository.list() });
   // Sidecar Tankbeleg → Baustellenkasten (+ note) — state:tankbelegzuordnung.
   const tbZuordnungQ = useQuery({ queryKey: TANKBELEG_ZUORDNUNG_QK, queryFn: () => lnManagementRepository.tankbelegZuordnungList() });
+  // Réclamations de LN en cours (Wortlaut 24.07 : une Anfrage, pas un message).
+  const anfragenQ = useQuery({ queryKey: LNANFRAGE_QK, queryFn: () => lnAnfrageRepository.list() });
 
   const liste = useMemo(() => lnManagementListe(week, lnState, sd),
     [week, lnState, sd]);
@@ -372,6 +375,50 @@ export function useLnManagement(data, week, wi, opts = {}) {
       return { boxen: treffer, wochen: proWoche.size, tage };
     };
 
+    /** (1) RÉCLAMER le LN depuis la BOX — Wortlaut 24.07 (14a). Adressée aux
+     *  Sakras, ou à TOUTE l'équipe s'il n'y en a aucun (même règle qu'en base).
+     *  Une réclamation déjà ouverte est RELANCÉE, pas dupliquée. */
+    const lnAnfordern = async (box) => {
+      const { weeks: ws, wi: w, sd: stamm, akteur: wer } = ref.current;
+      const woche = (ws || [])[w] || week;
+      const v = verantwortlicheDerBox(woche, box.bi, stamm);
+      if (!v.personen.length) {
+        toast && toast(tt("Kein Team auf dieser Baustelle — niemand zum Anfordern."), "warn");
+        return null;
+      }
+      const iso = (dd) => (dd instanceof Date ? isoDay(dd) : dd || null);
+      const a = await lnAnfrageRepository.anfordern({
+        key: box.key, tag: week.tag, bi: box.bi, titel: box.title, anr: box.anr,
+        von: iso(box.von), bis: iso(box.bis), wer,
+        empfaenger: v.personen, ganzesTeam: v.ganzesTeam,
+      });
+      anfragenQ.refetch();
+      const namen = v.personen.map((x) => x.name).join(", ");
+      toast && toast(a.mahnungen
+        ? `${tt("Erinnerung gesendet")} → ${namen}`
+        : `${tt("LN angefordert")} → ${namen}${v.ganzesTeam ? ` (${tt("ganzes Team")})` : ""}`);
+      return a;
+    };
+
+    /** (3) RATTACHER un LN déjà présent dans le Datencenter à cette box. */
+    const lnAusDatencenter = async (box, dok) => {
+      const tage = box.zaehlendTage && box.zaehlendTage.length ? box.zaehlendTage : box.aktiveTage || [];
+      const d0 = tage[0];
+      if (d0 == null) { toast && toast(tt("Keine Schicht zum Zuordnen"), "warn"); return; }
+      const iso = (dd) => (dd instanceof Date ? isoDay(dd) : dd || null);
+      const r = await lnManagementRepository.lnHochladen({
+        key: `${week.tag}|${box.bi}|${d0}`,
+        fileId: dok.dateiId, fname: dok.name, akteur: ref.current.akteur,
+        baustelle: box.title, von: iso(box.von), bis: iso(box.bis), tage,
+      });
+      sync(r.ln);
+      await lnAnfrageRepository.erledigen({ key: box.key, grund: "aus_datencenter" });
+      anfragenQ.refetch();
+      verlaufQ.refetch();
+      toast && toast(`${tt("LN aus dem Datencenter zugeordnet")} · ${dok.name} ✓`);
+      return r;
+    };
+
     const lnSelbstHochladen = async (box, file) => {
       const tage = box.zaehlendTage && box.zaehlendTage.length ? box.zaehlendTage : box.aktiveTage || [];
       const d0 = tage[0];
@@ -390,6 +437,9 @@ export function useLnManagement(data, week, wi, opts = {}) {
       // Wortlaut 24.07 : à l'UPLOAD, tous les chantiers de MÊME NOM et MÊME
       // A-NUMMER sur le Einsatzzeitraum reçoivent CE MÊME LN — toutes semaines
       // confondues. `anr` vient du 1er jour couvert de la box.
+      // (2) La réclamation se referme d'elle-même dès que le LN arrive.
+      await lnAnfrageRepository.erledigen({ key: box.key, grund: "hochgeladen" });
+      anfragenQ.refetch();
       const anrDerBox = ((box.tage || []).find((t) => t.anr) || {}).anr || "";
       const gruppe = anrDerBox
         ? gleicheBaustellenZuordnen({ titel: box.title, anr: anrDerBox,
@@ -643,6 +693,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       zeitraumAufAlleAnwenden, lnAnrAnwenden, boxNeuZuordnen, lnSelbstHochladen,
       // Attribution groupée nom+A-Nummer sur toutes les semaines (LN ou RE).
       gleicheBaustellenZuordnen,
+      lnAnfordern, lnAusDatencenter, anfragen: anfragenQ.data || [],
       qualitaet,
       tankbelege,
       tankbelegZuordnen, tankbelegAufheben, tankbelegZeitraumZuordnen, tankbelegAnrZuordnen,

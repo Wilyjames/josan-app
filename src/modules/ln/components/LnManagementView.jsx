@@ -14,6 +14,7 @@
 // ============================================================
 import { useRef, useState } from "react";
 import { tt, activeLocale } from "../../../i18n.js";
+import DokumentWaehler from "../../datencenter/components/DokumentWaehler.jsx";
 import { C } from "../../../styles.js";
 import { DAYS_S, dateLabel } from "../../../lib/dates.js";
 import { getFile, downloadDataUrl } from "../../../lib/files.js";
@@ -94,6 +95,10 @@ export default function LnManagementView(props) {
   const [anrZiel, setAnrZiel] = useState(null);           // box.key ciblée
   const [anrVal, setAnrVal] = useState("");               // A-Nummer choisie
   const [anrImZeitraum, setAnrImZeitraum] = useState(false);
+  // Sélecteur « Aus Datencenter zuordnen » (Wortlaut 24.07, 14b) — la box visée.
+  const [dcBox, setDcBox] = useState(null);
+  const offeneAnfrage = (box) =>
+    (mgmt.anfragen || []).find((a) => a.key === box.key && a.status === "offen") || null;
   const [anrVon, setAnrVon] = useState(null);
   const [anrBis, setAnrBis] = useState(null);
   // P4 : réassignation d'une Baustellenbox à une autre box.
@@ -378,6 +383,12 @@ export default function LnManagementView(props) {
               <button className="btn-mini" onClick={() => alleStart(box)}>🗓 {tt("Zeitraum auf alle Baustellen")}</button>
               <button className="btn-mini" onClick={() => anrStart(box)}>🔑 {tt("Nach A-Nummer")}</button>
               <button className="linkbtn" onClick={() => lnUploadStart(box)}>🗂 {tt("LN selbst hochladen")}</button>
+              {/* Wortlaut 24.07 (14) : depuis la BOX, trois voies —
+                  réclamer · piocher dans le Datencenter · déposer soi-même. */}
+              <button className="btn-mini" onClick={() => mgmt.lnAnfordern(box)}>
+                📨 {offeneAnfrage(box) ? tt("Erneut erinnern") : tt("LN anfordern")}</button>
+              <button className="btn-mini" onClick={() => setDcBox(box)}>
+                🗄 {tt("Aus Datencenter zuordnen")}</button>
             </div>
           </div>}
 
@@ -663,6 +674,16 @@ export default function LnManagementView(props) {
 
       {/* ---------- Vue classique v1 (inchangée, préservée) ---------- */}
       {seg === "klassisch" && klassisch}
+
+      {/* Wortlaut 24.07 (14b) : rattacher un LN DÉJÀ présent dans le Datencenter
+          — le document reste à son origine, on ne fait que le VERROUILLER ici. */}
+      {dcBox &&
+        <DokumentWaehler
+          weeks={(props.data && props.data.weeks) || []}
+          kategorie="ln"
+          titel={`${tt("LN aus dem Datencenter zuordnen")} · ${dcBox.title}`}
+          onWaehlen={async (dok) => { await mgmt.lnAusDatencenter(dcBox, dok); setDcBox(null); }}
+          onSchliessen={() => setDcBox(null)} />}
     </div>);
 }
 
@@ -855,5 +876,6 @@ function TankbelegZuordnung({ mgmt, kaesten = [], tankbelege = [], week = null, 
               {g.belege.map((b) => <div key={b.belegId + "-p"}>{PickPanel(b)}</div>)}
             </div>))}
         </Sec>}
+
     </div>);
 }

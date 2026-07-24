@@ -12,6 +12,7 @@
 // ============================================================
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import DokumentWaehler from "../../datencenter/components/DokumentWaehler.jsx";
 import { tt, activeLocale } from "../../../i18n.js";
 import { C } from "../../../styles.js";
 import { DAYS_S, dateLabel, dayDate } from "../../../lib/dates.js";
@@ -98,6 +99,8 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
   const isoOf = (d) => dayDate(week.monday, d).toISOString().slice(0, 10);
 
   const [typ, setTyp] = useState(canLn ? "ln" : canRech ? "rechnung" : "tankbeleg");
+  // Wortlaut 24.07 (21) : garnir la box DEPUIS le Datencenter, sans re-téléverser.
+  const [dcOffen, setDcOffen] = useState(false);
   // Cible : le LN-Manager choisit AUSSI le nom de la Baustelle et l'A-Nummer
   // (Wortlaut 19.07), en plus du Leistungszeitraum. Défauts = la Baustelle
   // courante. « — alle — » = ne pas filtrer sur ce critère.
@@ -128,14 +131,22 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
   const zeitraumLabel = `${dateLabel(new Date(vD_iso))} – ${dateLabel(new Date(bD_iso))}`;
   const cibleWort = (n) => ` · ${n} ${n > 1 ? tt("Baustellen") : tt("Baustelle")}`;
 
-  const addLn = async (file) => {
-    if (!file) return;
+  /** `file` = nouveau fichier à téléverser ; `vorhanden` = document DÉJÀ dans
+   *  le Datencenter (Wortlaut 24.07, 21 : « pour remplir le baustelle box on
+   *  doit pouvoir tout importer du datencenter »). Dans ce cas rien n'est
+   *  recopié : on réutilise le fichier existant, on ne fait que le rattacher. */
+  const addLn = async (file, vorhanden = null) => {
+    if (!file && !vorhanden) return;
     if (!ziele.length) return toast && toast(tt("Keine Baustelle im Zeitraum"), "warn");
     setBusy(true);
     try {
-      const pf = await prepFile(file, 1600);
-      const fileId = uid();
-      await saveFile(fileId, pf);
+      let pf, fileId;
+      if (vorhanden) { fileId = vorhanden.dateiId; pf = { name: vorhanden.name }; }
+      else {
+        pf = await prepFile(file, 1600);
+        fileId = uid();
+        await saveFile(fileId, pf);
+      }
       for (const z of ziele) {
         await lnManagementRepository.lnHochladen({
           key: `${z.weekTag}|${z.bi}|${z.tage[0]}`, fileId, fname: pf.name,
@@ -273,6 +284,9 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
           <button className="btn-dark sm" disabled={busy} onClick={() => lnFile.current && lnFile.current.click()}>
             {busy ? tt("lädt…") : "📎 " + tt("LN hochladen")}
           </button>
+          <button className="btn-ghost sm" disabled={busy} onClick={() => setDcOffen(true)}>
+            🗄 {tt("Aus Datencenter importieren")}
+          </button>
         </div>
       )}
 
@@ -311,6 +325,16 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
           </button>
         </div>
       )}
+
+      {/* Wortlaut 24.07 (21) : importer une pièce DÉJÀ dans le Datencenter —
+          elle est seulement RATTACHÉE au chantier, jamais recopiée. */}
+      {dcOffen &&
+        <DokumentWaehler
+          weeks={weeks}
+          kategorie="ln"
+          titel={tt("LN aus dem Datencenter importieren")}
+          onWaehlen={async (dok) => { setDcOffen(false); await addLn(null, dok); }}
+          onSchliessen={() => setDcOffen(false)} />}
     </Sec>
   );
 }

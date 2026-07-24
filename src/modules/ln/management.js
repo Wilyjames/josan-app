@@ -710,3 +710,25 @@ export function boxenNachWoche(boxen) {
   }
   return m;
 }
+
+/** Wortlaut 24.07 : QUI répond du LN d'une Baustellenbox — les Sakras (TOUS)
+ *  s'il y en a, sinon TOUTE l'équipe planifiée. Miroir exact d'istLnZustaendig
+ *  (logic.js) et de ln_zustaendig() en base : une seule règle, trois endroits.
+ *  Sert à adresser la RÉCLAMATION de LN aux bonnes personnes. */
+export function verantwortlicheDerBox(week, bi, sd) {
+  const namen = new Map();
+  for (const e of weekEinsaetze(week || { blocks: [] })) {
+    if (e.block !== bi || !e.name) continue;
+    if (!namen.has(e.name)) namen.set(e.name, e.funktion || "");
+  }
+  const alle = [...namen.entries()].map(([name, funktion]) => ({ name, funktion }));
+  const sakras = alle.filter((x) => isSakraFn(x.funktion));
+  const ziel = sakras.length ? sakras : alle;
+  return {
+    ganzesTeam: !sakras.length,
+    personen: ziel.map((x) => {
+      const m = maByName(sd || { mitarbeiter: [] }, x.name);
+      return { id: m ? m.id : null, name: x.name, funktion: x.funktion };
+    }),
+  };
+}
