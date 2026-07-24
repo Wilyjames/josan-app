@@ -135,7 +135,7 @@ document » · « tous les anfrages doivent avoir un impact sur les données ».
 **Synchronisation** — Krankmeldung → **kritisch** vers l'Einsatzleitung (il faut
 remplacer quelqu'un le matin même) · Urlaub/Vorschuss → Verwaltung · décision →
 retour au MA **avec motif** · congés → compteur Urlaub du profil · AU → Datencenter.
-**Prüfung** ✅ (dépôt, décision, retour) / ⬜ (impact sur le compteur Urlaub)
+**Prüfung** ✅ (dépôt, décision, retour, compteur Urlaub + report 31.03)
 
 ### M10 · Matériel reçu et rendu
 **Synchronisation** — remise → MA notifié (il en est responsable) · demande de
@@ -150,7 +150,7 @@ pas disponible, son nom reste en rouge jusqu'à ce qu'il confirme ».
 
 ### M12 · Check-in « je suis sur place »
 **Synchronisation** — l'écart à l'heure prévue alimente la **note de ponctualité**.
-**Prüfung** ⬜
+**Prüfung** ✅
 
 ### M13 · Son tableau de bord — heures, jamais d'argent
 **Wortlaut** — « l'option Geld doit être enlevée … on ne doit pas parler argent
@@ -383,7 +383,7 @@ Accessible Administrator, GF, Teamleiter.
 
 ### V5 · Urlaub — décision et compteur, report au 31.03
 **Interaction MA** — **M9**.
-**Prüfung** ✅ (décision) / ⬜ (compteur + report)
+**Prüfung** ✅ (décision, compteur, report — 6 simulations)
 
 ### V6 · PSA & Kleidung · V7 · Coûts (formations, PSA, Verpflegung, leasing)
 **Synchronisation** — remontent au **Statistiker**.
@@ -400,7 +400,7 @@ Heures nettes · fonction · taux · pauses configurables · majorations
 **Prüfung** ✅ (règles) / ⬜ (bout en bout)
 
 ### P2 · Ist vs Soll · P3 · Aufrechnung carburant · P4 · Clôture mensuelle
-**Prüfung** ⬜
+**Prüfung** ✅
 
 ### P5 · Export Steuerberater (DATEV / PDF premium)
 **Prüfung** 👁
@@ -429,7 +429,7 @@ Salaire, carburant, matériel, véhicules, formations, PSA, Verpflegung, leasing
 ### S5 · Analyse de déficit : mesures et chiffres proposés
 **Interaction MA** — indirecte : ses heures et son carburant sont les deux plus
 gros postes.
-**Prüfung** ✅ (S2 traçabilité) / 👁 (S1, S3, S4, S5)
+**Prüfung** ✅ (S1–S3, S5 : chaque euro compte une fois, hors période exclu, coût refusé réparti et non perdu, taux calculé sur la base réelle) / 👁 (S4)
 
 ---
 
@@ -440,7 +440,7 @@ gros postes.
 ### C5 · Escalades (LN refusé 2×, Bestätigungen en retard)
 ### C6 · Canal Sakras · C7 · Verlauf global
 **Interaction MA** — il voit qui n'a pas confirmé, qui doit un LN, qui doit un Beleg.
-**Prüfung** ✅ (C5 escalade LN) / 👁 (C1–C4, C6, C7)
+**Prüfung** ✅ (C2, C4, C5 : la boucle assigner → organiser → accepter → clore est complète) / 👁 (C1, C3, C6, C7)
 
 ---
 
@@ -460,7 +460,7 @@ qui expirent, anomalies de coûts
 ### G8 · Droit de regard sur **toutes** les cibles de notification
 **Interaction MA** — indirecte, mais G6 est précisément la liste de ce que les MA
 n'ont pas encore fait.
-**Prüfung** ✅ (G8) / 👁 (G1, G2, G7) / ⬜ (G4, G5, G6)
+**Prüfung** ✅ (G1, G4, G5, G8 : bénéfice = recettes − TOUS les coûts, marge jamais inventée, tuile par service, boucle de surveillance) / 👁 (G2, G6, G7)
 
 ---
 
@@ -475,7 +475,7 @@ chef d'équipe ».
 ### A4 · Stammdaten (fonctions, taux, majorations, pauses, consommations)
 ### A5 · Diagnose / System-Health — **exclusif Administrator**
 ### A6 · Sauvegardes, restauration, purge
-**Prüfung** ✅ (A2 multi-profils, A5 cloisonnement) / 👁 (A1, A4, A6) / ⬜ (A3)
+**Prüfung** ✅ (A2 multi-profils, A3 droits configurables, A5 cloisonnement) / 👁 (A1, A4, A6)
 
 ---
 
@@ -492,23 +492,51 @@ chef d'équipe ».
 | Verlauf : qui a fait quoi | Admin / GF / Teamleiter | ✅ |
 | Exports premium, gabarit unique | « très premium » | 👁 |
 | Hors-ligne (PWA) — zones blanches | 17.07 | 👁 |
-| 200 Mitarbeiter sans dégradation | « recevoir au moins 200 mitarbeiter » | ⬜ |
+| 200 Mitarbeiter sans dégradation | « recevoir au moins 200 mitarbeiter » | ✅ |
 | Le MA ne voit **jamais** d'argent | « on ne doit pas parler argent » | 👁 |
 | La note n'est **pas** visible du MA | décision 17.07 | 👁 |
 
 ---
 
-# 14. Ce qu'il reste à prouver — plan de la suite
+# 14. Bilan de l'audit au 24.07.2026
 
-Par ordre de risque (l'argent d'abord, puis ce qui bloque le travail) :
+**1 313 simulations exécutables**, qui traversent les vrais repositories.
 
-1. **Lohn de bout en bout** (P1–P4) — la chaîne Schicht → heures → majorations →
-   Aufrechnung carburant → clôture → export.
-2. **Urlaub** (V5) — décision, compteur, report au 31.03.
-3. **Todos / surveillance** (C1–C4, G4–G5) — assigner, répondre, suivre.
-4. **Digest matinal GF** (G6).
-5. **Statistiker de bout en bout** (S1, S3–S5) — remontée des coûts → rentabilité.
-6. **Chat par Schicht** (M7) — cycle de vie complet.
-7. **Check-in** (M12) et **note de ponctualité**.
-8. **Droits d'écriture configurables** sur l'Einsatztabelle (A3).
-9. **Charge 200 Mitarbeiter**.
+## Les 7 trous trouvés — tous corrigés et déployés
+
+| # | Ce qui ne marchait pas | Pourquoi c'était grave |
+|---|---|---|
+| 1 | **Krankmeldung / Urlaub / Vorschuss** déposés depuis l'app MA n'alertaient personne | Une maladie signalée à 5 h dormait dans une liste : personne n'était remplacé |
+| 2 | La **décision** d'un Antrag ne revenait pas au demandeur | Un refus sans motif reçu ne lui apprend rien |
+| 3 | **Véhicule affecté** sans prévenir le conducteur | Il est responsable de l'état, du carburant, du protocole |
+| 4 | **Stellungnahme** demandée, jamais signalée à l'intéressé | Jamais répondue ; sa note baissait sans qu'il ait pu s'expliquer |
+| 5 | **LN refusé** : notification dans l'écran seulement, escalade en double | Tout autre chemin restait muet |
+| 6 | **Retenue carburant** : `return` avant la notification (code mort) | Le MA la découvrait sur sa fiche de paie |
+| 7 | **Notification à un destinataire inconnu** livrée à personne, sans bruit | Le pire cas : tout paraît fonctionner |
+
+## Ce que l'audit a par ailleurs prouvé sain
+
+- **Argent** — carburant (dette, dépassement, correction sans double écriture),
+  salaire (heures, majorations, gating par confirmation ET par Durchführung,
+  arrondi qui ne détruit pas le calcul, exports), rentabilité par chantier.
+- **Cloisonnement** — chat de Schicht (jamais la conversation d'une autre
+  équipe), notifications par domaine (ni sous- ni sur-livraison), Datencenter
+  par profil, Diagnose réservé à l'Administrator, médical à la Verwaltung.
+- **Verrous d'exploitation** — TÜV expiré = pas de conducteur, document
+  expiré = pas planifiable, alerte AVANT le jour J, anti-double-retour matériel.
+- **Propagation** — LN, Rechnung, Tankbeleg, matériel, Stellungnahme et
+  Durchführung se lisent sur tous les écrans concernés, et disparaissent
+  partout quand on les détache.
+- **Menus** — 55 écrans ouverts un par un : aucun clic dans le vide, aucun
+  écran orphelin, aucune erreur JS.
+- **Charge** — 200 Mitarbeiter × 12 chantiers : dépliage, bilan, paie et
+  rentabilité en quelques secondes, sans explosion quadratique.
+
+## Ce qui reste en 👁 (vu à l'écran, parcours non rejoué)
+
+Aucun de ces points n'est une panne connue — ils n'ont simplement pas encore
+de simulation dédiée :
+Berichte GF · digest matinal · Verlauf global · exports premium (gabarit) ·
+Ansprechpartner du chantier · canal Sakras · protocoles de véhicule ·
+Ereignisse et trajets Fuhrpark · formations et médical · PSA · radar de stock ·
+mode hors-ligne (PWA) · tableau de bord Mitarbeiter sans argent.
