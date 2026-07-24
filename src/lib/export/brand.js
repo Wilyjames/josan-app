@@ -43,7 +43,10 @@ export const argb = (hex) => "FF" + String(hex || "").replace(/^#/, "").toUpperC
 
 /** Hex (ohne #) → jsPDF-RGB-Tripel [r,g,b]. */
 export function rgb(hex) {
-  const h = String(hex || "").replace(/^#/, "");
+  const h = String(hex || "").replace(/^#/, "").trim();
+  // Une couleur illisible ne doit JAMAIS produire NaN : le générateur PDF
+  // rendrait un document cassé au moment où il part chez un tiers. Repli noir.
+  if (!/^[0-9a-fA-F]{6}$/.test(h)) return [0, 0, 0];
   return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
 }
 

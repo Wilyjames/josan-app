@@ -2374,6 +2374,7 @@ export default {
     "Allgemein": "Général",
     "allgemein": "général",
     "problem": "problème",
+    "Einsatztabelle": "Tableau des paris",
     "×": "×",
     "☁ SharePoint": "☁ SharePoint",
     "/h": "/h",
@@ -2412,8 +2413,7 @@ export default {
     "#8F7434": "#8F7434",
     "#B45A1B": "#B45A1B",
     "#5B3E7A": "#5B3E7A",
-    "#2F6B33": "#2F6B33",
-    "Einsatztabelle": "Tableau des paris"
+    "#2F6B33": "#2F6B33"
   },
   "en": {
     "Kontakt": "Contact",
@@ -4745,6 +4745,7 @@ export default {
     "konto": "account",
     "Allgemein": "General",
     "allgemein": "general",
+    "Einsatztabelle": "Betting table",
     "×": "×",
     "🎭 Demo": "🎭 Demo",
     "☁ SharePoint": "☁ SharePoint",
@@ -4827,8 +4828,7 @@ export default {
     "#B45A1B": "#B45A1B",
     "#5B3E7A": "#5B3E7A",
     "#2F6B33": "#2F6B33",
-    "problem": "problem",
-    "Einsatztabelle": "Betting table"
+    "problem": "problem"
   },
   "tr": {
     "Kontakt": "İletişim",
@@ -7212,6 +7212,7 @@ export default {
     "Allgemein": "Genel",
     "allgemein": "genel",
     "problem": "sorun",
+    "Einsatztabelle": "Bahis masası",
     "×": "×",
     "☁ SharePoint": "☁ SharePoint",
     "⭐ Sakra": "⭐ Sakra",
@@ -7242,8 +7243,7 @@ export default {
     "#8F7434": "#8F7434",
     "#B45A1B": "#B45A1B",
     "#5B3E7A": "#5B3E7A",
-    "#2F6B33": "#2F6B33",
-    "Einsatztabelle": "Bahis masası"
+    "#2F6B33": "#2F6B33"
   },
   "pl": {
     "Anrufen": "Zadzwoń",
@@ -9610,6 +9610,7 @@ export default {
     "Allgemein": "Ogólne",
     "allgemein": "generał",
     "problem": "problemu",
+    "Einsatztabelle": "Tabela zakładów",
     "Kontakt": "Kontakt",
     "×": "×",
     "🎭 Demo": "🎭 Demo",
@@ -9657,8 +9658,7 @@ export default {
     "#8F7434": "#8F7434",
     "#B45A1B": "#B45A1B",
     "#5B3E7A": "#5B3E7A",
-    "#2F6B33": "#2F6B33",
-    "Einsatztabelle": "Tabela zakładów"
+    "#2F6B33": "#2F6B33"
   },
   "ro": {
     "Kontakt": "Contact",
@@ -12011,6 +12011,7 @@ export default {
     "Allgemein": "General",
     "allgemein": "generală",
     "problem": "problema",
+    "Einsatztabelle": "Masa de pariuri",
     "×": "×",
     "🎭 Demo": "🎭 Demo",
     "☁ SharePoint": "☁ SharePoint",
@@ -12072,7 +12073,6 @@ export default {
     "#8F7434": "#8F7434",
     "#B45A1B": "#B45A1B",
     "#5B3E7A": "#5B3E7A",
-    "#2F6B33": "#2F6B33",
-    "Einsatztabelle": "Masa de pariuri"
+    "#2F6B33": "#2F6B33"
   }
 };
