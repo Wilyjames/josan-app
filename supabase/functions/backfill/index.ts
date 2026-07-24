@@ -29,6 +29,11 @@ const DIAKRITIKA = new RegExp("[\\u0300-\\u036f]", "g"); // plage explicite (enc
 const slug = (s: unknown) => clean(s).toLowerCase().normalize("NFD")
   .replace(DIAKRITIKA, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const isX = (s: unknown) => clean(s).toUpperCase() === "X";
+// Réplique d'isSakraFn (src/lib/lohn.js) — « SA-UV » ou « SA » isolé, jamais « SAS ».
+const isSakraFn = (fn: unknown) => {
+  const s = " " + String(fn || "").toUpperCase() + " ";
+  return s.includes("SA-UV") || (/\sSA[\s-]/.test(s) && !s.includes("SAS"));
+};
 const oderNull = (s: unknown) => clean(s) || null;
 const zahlOderNull = (x: unknown) => (x == null || String(x) === "" || isNaN(+String(x)) ? null : +String(x));
 /** Restreint une valeur à un enum Postgres (une valeur hors liste ferait
@@ -806,9 +811,16 @@ Deno.serve(async (req) => {
         const { data: sch } = await admin.from("schichten")
           .select("id,baustelle_id").eq("source_key", `plan:${tag}:b${bi}:t${d}`).maybeSingle();
         if (!sch) { stats.lnOhneSchicht = (stats.lnOhneSchicht as number) + 1; continue; }
+        // Le Sakra du Schicht : SANS lui, la RLS masque le LN à celui-là même
+        // qui doit le fournir (un MA n'a pas ln.select — il ne voit que les
+        // lignes où sakra_mitarbeiter_id est le sien).
+        const { data: zuw } = await admin.from("zuweisungen")
+          .select("mitarbeiter_id,funktion").eq("schicht_id", sch.id);
+        const sakra = (zuw || []).find((z: any) => isSakraFn(z.funktion));
         const { error } = await admin.from("leistungsnachweise").upsert({
           source_key: "kv:" + key,
           schicht_id: sch.id, baustelle_id: sch.baustelle_id,
+          sakra_mitarbeiter_id: sakra ? sakra.mitarbeiter_id : null,
           status: lnStatus(rec.st),
           eingereicht_am: rec.ts || null,
           v2kv: rec,
