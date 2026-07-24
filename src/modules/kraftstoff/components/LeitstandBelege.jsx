@@ -8,59 +8,20 @@
 // ============================================================
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
-import { euro, clean, tsLabel } from "../../../lib/format.js";
+import { euro, tsLabel } from "../../../lib/format.js";
 import { nachPhasen, belegFehltSeitTagen, ocrAbweichung, saldenListe } from "../logic.js";
 import DateiLink from "./DateiLink.jsx";
+// Le fil vit maintenant dans son propre fichier : le MITARBEITER le voit aussi
+// (Wortlaut 25.07, 25). Un seul composant, donc un seul fil, dans les deux sens.
+import TransaktionsChat from "./TransaktionsChat.jsx";
 
 const BEWEGUNG_LABEL = {
   tankbeleg_differenz: "Tankbeleg-Differenz",
   aufrechnung: "Aufrechnung",
+  lohnabzug: "Lohnabzug",
   korrektur: "Korrektur",
   auszahlung: "Auszahlung",
 };
-
-// ---------- Chat léger attaché à la transaction ----------
-function TransaktionsChat({ transaktionId, chats, chatSenden, wer, toast }) {
-  const [offen, setOffen] = useState(false);
-  const [text, setText] = useState("");
-  const [busy, setBusy] = useState(false);
-  const faden = (chats || []).filter((c) => c.transaktionId === transaktionId)
-    .sort((a, b) => String(a.createdAt).localeCompare(String(b.createdAt)));
-
-  const senden = async () => {
-    if (!clean(text) || busy) return;
-    setBusy(true);
-    try {
-      await chatSenden({ transaktionId, von: "kraftstoff", name: wer, text });
-      setText("");
-    } catch (e) { toast && toast(e.message, "err"); }
-    setBusy(false);
-  };
-
-  return (
-    <div className="kf-txchat no-print">
-      <button className="linkbtn" onClick={() => setOffen((o) => !o)}>
-        💬 {tt("Chat zur Transaktion")} ({faden.length}) {offen ? "▴" : "▾"}
-      </button>
-      {offen && <div className="kf-txchat-b">
-        {faden.map((c) => (
-          <div key={c.id} className={"kf-txmsg" + (c.von === "ma" ? " ma" : "")}>
-            <span className="kf-txmsg-w">{c.name || (c.von === "ma" ? tt("Mitarbeiter") : tt("Kraftstoff"))}</span>
-            <span className="kf-txmsg-t">{c.text}</span>
-            <span className="kf-txmsg-d">{tsLabel(c.createdAt)}</span>
-          </div>
-        ))}
-        {!faden.length && <div className="hint">{tt("Noch keine Nachrichten zu dieser Transaktion.")}</div>}
-        <div className="kf-beleg-row">
-          <input className="inp" value={text} placeholder={tt("Nachricht schreiben …")}
-            onChange={(e) => setText(e.target.value)}
-            onKeyDown={(e) => { if (e.key === "Enter") senden(); }} />
-          <button className="btn-ghost sm" disabled={busy || !clean(text)} onClick={senden}>{tt("Senden")}</button>
-        </div>
-      </div>}
-    </div>
-  );
-}
 
 // ---------- Prüfung : saisie MA vs OCR côte à côte ----------
 function BelegPruefung({ a, belegPruefen, toast }) {
@@ -238,6 +199,21 @@ export default function LeitstandBelege({ lt, wer, toast }) {
               }} />
             {tt("Aufrechnung")}
           </label>
+          {/* Wortlaut 25.07 (24) : la dette a une SECONDE sortie — la paie. Le
+              gestionnaire propose, il ne coupe pas : la fiche de paie n'est pas
+              son domaine. Seul le Lohn-Manager remet le compte à zéro. */}
+          {s.saldo < 0 && (() => {
+            const offen = (lt.lohnabzuege || []).find((l) => l.maId === s.maId && l.status === "vorgeschlagen");
+            return offen
+              ? <span className="kf-chip amber" title={tt("Wartet auf die Lohnbuchhaltung")}>
+                  ⏳ {tt("Lohnabzug vorgeschlagen")}: {euro(offen.betrag)}</span>
+              : <button className="btn-ghost sm" onClick={async () => {
+                  try {
+                    const r = await lt.lohnabzugVorschlagen({ maId: s.maId, maName: s.name, bearbeiter: wer });
+                    toast && toast(`✓ ${tt("An die Lohnbuchhaltung gemeldet")} — ${euro(r.betrag)}`);
+                  } catch (err) { toast && toast(err.message, "err"); }
+                }}>💶 {tt("Vom Lohn abziehen")}</button>;
+          })()}
           {verlaufVon === s.maId && <div className="kf-saldozeile-verlauf">
             {s.bewegungen.map((b) => (
               <div key={b.id} className="kf-bew">
@@ -251,7 +227,7 @@ export default function LeitstandBelege({ lt, wer, toast }) {
           </div>}
         </div>
       )) : <div className="hint">{tt("Noch keine Konten oder Bewegungen.")}</div>}
-      <div className="hint">{tt("Negativer Saldo = offene Tankbeleg-Differenzen. Freigeschaltete Aufrechnung zieht den Saldo automatisch von der NÄCHSTEN Freigabe ab — pro Mitarbeiter steuerbar.")}</div>
+      <div className="hint">{tt("Negativer Saldo = offene Tankbeleg-Differenzen. Zwei Wege zurück auf 0: die freigeschaltete Aufrechnung zieht den Saldo automatisch von der NÄCHSTEN Freigabe ab — oder der Betrag wird der Lohnbuchhaltung als Abzug gemeldet. Erst deren Bestätigung setzt das Konto auf 0.")}</div>
     </section>
   </>);
 }

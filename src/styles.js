@@ -1875,6 +1875,13 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .kf-saldo-v{font-size:21px;font-weight:900;color:${C.green}}
 .kf-saldo.neg .kf-saldo-v{color:${C.red}}
 .kf-saldo-h{font-size:11px;color:${C.slate};line-height:1.4}
+/* Coupure sur salaire (Wortlaut 25.07, 24) : annoncée en ambre tant que la
+   paie n'a pas tranché, verte une fois le compte remis à zéro. */
+.kf-abzug{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;padding:10px 13px;
+  border-radius:12px;font-size:13px;line-height:1.45;border:1px solid ${C.line};background:#fff;box-shadow:var(--sh)}
+.kf-abzug.warn{border-left:4px solid ${C.amber};background:linear-gradient(180deg,rgba(214,158,46,.07),transparent)}
+.kf-abzug.ok{border-left:4px solid ${C.green};background:linear-gradient(180deg,rgba(45,140,80,.07),transparent)}
+.kf-abzug b{font-weight:900}
 .kf-bew{display:flex;align-items:baseline;gap:8px;font-size:12px;background:#fff;border:1px solid ${C.lineSoft};border-radius:11px;padding:8px 12px;flex-wrap:wrap}
 .kf-bew-g{font-weight:800;color:${C.ink}}
 .kf-bew-n{flex:1;color:${C.slate};font-size:11px;min-width:120px}

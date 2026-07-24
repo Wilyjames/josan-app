@@ -21,7 +21,7 @@ export function useKraftstoff(me) {
     queryFn: () => kraftstoffRepository.uebersicht(maId),
     enabled: !!maId,
   });
-  const daten = q.data || { anfragen: [], bewegungen: [], saldo: 0 };
+  const daten = q.data || { anfragen: [], bewegungen: [], saldo: 0, chats: [], lohnabzuege: [] };
 
   return useMemo(() => {
     const refresh = () =>
@@ -31,7 +31,16 @@ export function useKraftstoff(me) {
       anfragen: daten.anfragen,
       bewegungen: daten.bewegungen,
       saldo: daten.saldo,
+      // Wortlaut 25.07 (25) : le fil du Tankbeleg doit être lisible ET répondable
+      // ici. (24) : la coupure sur salaire proposée/confirmée le concernant.
+      chats: daten.chats || [],
+      lohnabzuege: daten.lohnabzuege || [],
       refresh,
+      chatSenden: async (args) => {
+        const r = await kraftstoffRepository.chatSenden({ ...args, von: "ma" });
+        refresh();
+        return r;
+      },
       einreichen: async (anfrage) => {
         const r = await kraftstoffRepository.einreichen({ ...anfrage, maId });
         refresh();
@@ -64,7 +73,7 @@ export function useLeitstand({ enabled = true, bearbeiter } = {}) {
     queryFn: () => kraftstoffRepository.leitstand(),
     enabled: !!enabled,
   });
-  const daten = q.data || { anfragen: [], bewegungen: [], konten: {}, chats: [], rueckzahlungen: [] };
+  const daten = q.data || { anfragen: [], bewegungen: [], konten: {}, chats: [], rueckzahlungen: [], lohnabzuege: [] };
 
   return useMemo(() => {
     const refresh = () => {
@@ -92,6 +101,9 @@ export function useLeitstand({ enabled = true, bearbeiter } = {}) {
       rueckzahlungen: daten.rueckzahlungen || [],
       rueckzahlungAnfordern: aktion((a) => kraftstoffRepository.rueckzahlungAnfordern(a)),
       rueckzahlungErledigen: aktion((a) => kraftstoffRepository.rueckzahlungErledigen(a)),
+      // Coupure sur salaire (Wortlaut 25.07, 24) : le gestionnaire PROPOSE.
+      lohnabzuege: daten.lohnabzuege || [],
+      lohnabzugVorschlagen: aktion((a) => kraftstoffRepository.lohnabzugVorschlagen(a)),
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [q.data, q.isLoading, bearbeiter]);
@@ -168,4 +180,37 @@ export function useMeineSchichten(name, sd) {
     },
   });
   return { schichten: q.data || [], laedt: q.isLoading };
+}
+
+/** Vue LOHNBUCHHALTUNG (Wortlaut 25.07, 24) : les coupures proposées par le
+ *  Kraftstoff, à confirmer ou à refuser. C'est le SEUL endroit d'où une dette
+ *  carburant peut être soldée par la paie — le compte revient alors à zéro. */
+export function useLohnabzuege({ monat = null, bearbeiter } = {}) {
+  const q = useQuery({
+    queryKey: ["kraftstoff", "lohnabzuege", monat || "alle"],
+    queryFn: () => kraftstoffRepository.lohnabzuege(monat),
+  });
+  return useMemo(() => {
+    const refresh = () => {
+      queryClient.invalidateQueries({ queryKey: ["kraftstoff"] });
+      queryClient.invalidateQueries({ queryKey: ["notifications"] });
+    };
+    const liste = q.data || [];
+    return {
+      laedt: q.isLoading,
+      liste,
+      offen: liste.filter((l) => l.status === "vorgeschlagen"),
+      bestaetigen: async (args) => {
+        const r = await kraftstoffRepository.lohnabzugBestaetigen({ bearbeiter, ...args });
+        refresh();
+        return r;
+      },
+      ablehnen: async (args) => {
+        const r = await kraftstoffRepository.lohnabzugAblehnen({ bearbeiter, ...args });
+        refresh();
+        return r;
+      },
+      refresh,
+    };
+  }, [q.data, q.isLoading, bearbeiter]);
 }

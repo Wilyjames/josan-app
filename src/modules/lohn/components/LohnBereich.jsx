@@ -25,6 +25,9 @@ import { setPausenregel } from "../../../lib/lohn.js";
 import { sGet } from "../../../lib/storage.js";
 import { CONF_KEY, CONF2_KEY } from "../../bestaetigung/repository.js";
 import { useLohnKonfig } from "../hooks.js";
+// Wortlaut 25.07 (24) : les coupures carburant remontent dans la paie et se
+// tranchent ici — la confirmation remet le compte du Mitarbeiter à zéro.
+import LohnabzuegeTab from "./LohnabzuegeTab.jsx";
 import {
   PERIODEN, periodeLabel, periodenKey, periodenTitel,
   berechneLohnMonat, maVerlauf, maMonatDetail, monateVerfuegbar,
@@ -521,11 +524,13 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, toast }) {
         <div className="seg2">
           <button className={seg === "monat" ? "on" : ""} onClick={() => setSeg("monat")}>{tt("Lohn-Monat")}</button>
           <button className={seg === "verlauf" ? "on" : ""} onClick={() => setSeg("verlauf")}>{tt("Mitarbeiter-Verlauf")}</button>
+          <button className={seg === "abzuege" ? "on" : ""} onClick={() => setSeg("abzuege")}>{tt("Abzüge")}</button>
           <button className={seg === "konditionen" ? "on" : ""} onClick={() => setSeg("konditionen")}>{tt("Konditionen")}</button>
         </div>
       </div>
       {seg === "monat" && <MonatTab {...gemein} />}
       {seg === "verlauf" && <VerlaufTab {...gemein} />}
+      {seg === "abzuege" && <LohnabzuegeTab bearbeiter={tt("Lohnbuchhaltung")} toast={toast} />}
       {seg === "konditionen" && <KonditionenTab sd={sd} setStammdaten={setStammdaten} kf={kf} toast={toast} />}
     </div>
   );

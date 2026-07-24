@@ -11,10 +11,12 @@ import { prepFile, saveFile } from "../../../lib/files.js";
 import { statusInfo, belegFehlt, belegDifferenz, routenPunkte } from "../logic.js";
 import { erkenneBetrag } from "../ocr.js";
 import { useKraftstoff } from "../hooks.js";
+import TransaktionsChat from "./TransaktionsChat.jsx";
 
 const BEWEGUNG_LABEL = {
   tankbeleg_differenz: "Tankbeleg-Differenz",
   aufrechnung: "Aufrechnung",
+  lohnabzug: "Lohnabzug",
   korrektur: "Korrektur",
   auszahlung: "Auszahlung",
 };
@@ -111,7 +113,7 @@ function BelegUpload({ anfrage, onEinreichen, toast }) {
 }
 
 export default function MeineAnfragen({ me, toast }) {
-  const { laedt, anfragen, bewegungen, saldo, belegEinreichen } = useKraftstoff(me);
+  const { laedt, anfragen, bewegungen, saldo, chats, lohnabzuege, belegEinreichen, chatSenden } = useKraftstoff(me);
   const [verlaufOffen, setVerlaufOffen] = useState(false);
 
   return (
@@ -128,6 +130,18 @@ export default function MeineAnfragen({ me, toast }) {
             {verlaufOffen ? tt("Verlauf verbergen") : tt("Verlauf ansehen")} ({bewegungen.length})
           </button>}
       </div>
+      {/* Wortlaut 25.07 (24) : la coupure sur salaire ne doit pas tomber sans
+          prévenir. Elle s'annonce ici, puis se confirme ici. */}
+      {(lohnabzuege || []).filter((l) => l.status !== "abgelehnt").map((l) => (
+        <div key={l.id} className={"kf-abzug " + (l.status === "bestaetigt" ? "ok" : "warn")}>
+          {l.status === "bestaetigt"
+            ? <>✓ <b>{euro(l.betrag)}</b> {tt("wurden mit deinem Lohn verrechnet")} ({l.monat})
+              {l.bestaetigtVon ? <span className="kf-bew-n"> — {tt("bestätigt von")} {l.bestaetigtVon}</span> : null}
+              {l.bestaetigtAm ? <span className="kf-bew-d"> {tsLabel(l.bestaetigtAm)}</span> : null}</>
+            : <>⏳ <b>{euro(l.betrag)}</b> {tt("sollen mit deinem Lohn verrechnet werden")} ({l.monat}) — {tt("die Lohnbuchhaltung prüft noch.")}
+              {l.grund ? <span className="kf-bew-n"> {l.grund}</span> : null}</>}
+        </div>
+      ))}
       {verlaufOffen && bewegungen.map((b) => (
         <div key={b.id} className="kf-bew">
           <span className="kf-bew-g">{tt(BEWEGUNG_LABEL[b.grund] || b.grund)}</span>
@@ -179,6 +193,14 @@ export default function MeineAnfragen({ me, toast }) {
             {a.status === "abgelehnt" && a.ablehnungsgrund &&
               <div className="kf-abl">✕ {tt("Ablehnungsgrund")}: {a.ablehnungsgrund}</div>}
             {fehlt && <BelegUpload anfrage={a} onEinreichen={belegEinreichen} toast={toast} />}
+            {/* Le fil du Tankbeleg — il n'existait que chez le gestionnaire.
+                Il s'ouvre tout seul quand il y a un message non lu de sa part. */}
+            {a.transaktion && (
+              <TransaktionsChat transaktionId={a.transaktion.id} chats={chats}
+                chatSenden={chatSenden} von="ma" name={(me && me.name) || ""} toast={toast}
+                titel={tt("Nachrichten zum Tankbeleg")}
+                offenStandard={(chats || []).some((c) => c.transaktionId === a.transaktion.id && c.von !== "ma")} />
+            )}
             {a.beleg && a.beleg.status !== "fehlt" && (
               <div className="kf-belegok">
                 🧾 {tt("Beleg")}: <b>{euro(a.beleg.belegBetrag)}</b>

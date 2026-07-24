@@ -1,0 +1,116 @@
+// ============================================================
+//  LOHNABZÜGE — les coupures proposées par le Kraftstoff, tranchées ici.
+//
+//  Wortlaut 25.07 (24) : « le montant abweichung doit pouvoir remonter dans le
+//  lohn de la personne .. si c est confirmer comme Coupure par le lohn manager
+//  le montant e zurucksztezen ».
+//
+//  Une dette carburant a deux sorties : l'Aufrechnung sur la demande suivante,
+//  ou cette coupure-ci. Le Kraftstoff-Manager PROPOSE — la paie n'est pas son
+//  domaine. C'est la Lohnbuchhaltung qui tranche, et sa confirmation est le
+//  SEUL geste qui remet le compte du Mitarbeiter à zéro.
+//
+//  Refuser est un choix légitime, pas un oubli : la dette reste alors entière
+//  et le Kraftstoff en est averti, avec le motif.
+// ============================================================
+import { useState } from "react";
+import { tt } from "../../../i18n.js";
+import { euro, tsLabel, clean } from "../../../lib/format.js";
+import { useLohnabzuege } from "../../kraftstoff/hooks.js";
+
+const STATUS_CHIP = {
+  vorgeschlagen: { klasse: "amber", ic: "⏳", label: "Wartet auf Entscheidung" },
+  bestaetigt: { klasse: "gruen", ic: "✓", label: "Abgezogen" },
+  abgelehnt: { klasse: "rot", ic: "✕", label: "Abgelehnt" },
+};
+
+function AbzugZeile({ l, bestaetigen, ablehnen, toast }) {
+  const [busy, setBusy] = useState(false);
+  const [ablOffen, setAblOffen] = useState(false);
+  const [grund, setGrund] = useState("");
+  const chip = STATUS_CHIP[l.status] || STATUS_CHIP.vorgeschlagen;
+
+  const ok = async () => {
+    setBusy(true);
+    try {
+      const r = await bestaetigen({ id: l.id });
+      toast && toast(`✓ ${tt("Abgezogen")} ${euro(r.lohnabzug.betrag)} — ${tt("Kraftstoff-Konto steht wieder auf")} ${euro(r.saldo)}`);
+    } catch (e) { toast && toast(e.message, "err"); }
+    setBusy(false);
+  };
+  const nein = async () => {
+    setBusy(true);
+    try {
+      await ablehnen({ id: l.id, grund });
+      toast && toast(tt("Abgelehnt — die Differenz bleibt offen."));
+      setAblOffen(false); setGrund("");
+    } catch (e) { toast && toast(e.message, "err"); }
+    setBusy(false);
+  };
+
+  return (
+    <div className="kf-saldozeile">
+      <b className="kf-saldozeile-n">{l.maName || l.maId}</b>
+      <b className="kf-bew-b neg">{euro(l.betrag)}</b>
+      <span className="fns">{l.monat}</span>
+      <span className="fns">{l.grund}</span>
+      <span className={"kf-chip " + chip.klasse}>{chip.ic} {tt(chip.label)}</span>
+
+      {l.status === "vorgeschlagen" && <>
+        <button className="btn-prim sm no-print" disabled={busy} onClick={ok}>
+          💶 {tt("Abzug bestätigen")}</button>
+        <button className="btn-ghost sm no-print" disabled={busy}
+          onClick={() => setAblOffen((v) => !v)}>{tt("Ablehnen")}</button>
+      </>}
+
+      {/* Ce que le Kraftstoff a écrit en proposant — qui, quand. */}
+      <span className="kf-bew-d">
+        {l.vorgeschlagenVon ? `${tt("vorgeschlagen von")} ${l.vorgeschlagenVon}` : ""}
+        {l.vorgeschlagenAm ? ` · ${tsLabel(l.vorgeschlagenAm)}` : ""}
+      </span>
+
+      {l.status === "bestaetigt" && <span className="kf-bew-d">
+        ✓ {l.bestaetigtVon || tt("Lohnbuchhaltung")} · {tsLabel(l.bestaetigtAm)}
+        {l.gekuerzt ? ` · ${tt("gekürzt von")} ${euro(l.gekuerzt)}` : ""}
+      </span>}
+      {l.status === "abgelehnt" && l.abgelehntGrund &&
+        <span className="kf-bew-n">„{l.abgelehntGrund}“</span>}
+
+      {ablOffen && l.status === "vorgeschlagen" && (
+        <div className="kf-beleg-row" style={{ width: "100%" }}>
+          <input className="inp" value={grund} placeholder={tt("Warum wird nicht abgezogen?")}
+            onChange={(e) => setGrund(e.target.value)} />
+          <button className="btn-ghost sm" disabled={busy || !clean(grund)} onClick={nein}>
+            {tt("Ablehnung senden")}</button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default function LohnabzuegeTab({ monat = null, bearbeiter, toast }) {
+  const az = useLohnabzuege({ monat, bearbeiter });
+  const summeOffen = az.offen.reduce((s, l) => s + (+l.betrag || 0), 0);
+
+  return (
+    <section className="sec">
+      <div className="sec-h"><span className="sec-n">💶</span>
+        <span className="sec-t">{tt("KRAFTSTOFF-ABZÜGE")} ({az.liste.length})</span>
+        <span className="grow" />
+        {az.offen.length > 0 &&
+          <span className="kf-chip amber">{az.offen.length} {tt("offen")} · {euro(summeOffen)}</span>}
+      </div>
+      <div className="sec-b">
+        <div className="hint">
+          {tt("Offene Tankbeleg-Differenzen, die der Kraftstoff-Manager zum Abzug vorschlägt. Erst deine Bestätigung zieht den Betrag ab UND setzt das Kraftstoff-Konto des Mitarbeiters auf 0. Lehnst du ab, bleibt die Differenz offen.")}
+        </div>
+        {az.laedt && <div className="hint">{tt("Wird geladen …")}</div>}
+        {!az.laedt && !az.liste.length &&
+          <div className="hint">{tt("Kein Abzug vorgeschlagen.")}</div>}
+        {az.liste.map((l) => (
+          <AbzugZeile key={l.id} l={l} bestaetigen={az.bestaetigen} ablehnen={az.ablehnen} toast={toast} />
+        ))}
+      </div>
+    </section>
+  );
+}

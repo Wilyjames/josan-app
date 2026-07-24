@@ -299,3 +299,80 @@ ADMINISTRATOR : accès à TOUT dans l'app et à TOUS les profils de n'importe qu
    SEULE (nur lesen) : il voit tout (véhicules, Zuordnungen, TÜV/Wartung,
    Ereignisse, Fahrten, Versicherungen, Kfz-Kosten, Postfach, Führerscheine,
    ADAC, protocoles) et ne peut RIEN modifier.]
+
+---
+
+## Dictée du 25.07.2026 — Kraftstoff-Differenz, Lohn et conversation du Beleg
+
+« le montant de differenz peu etre zurucksezbar lorsquon coupe ca sur le salaire ou lorsqua la prochaine demande la difference est couper..le montant abweichung doit pouvoir remonter dans  le lohn de la personne..si c est confirmer comme Coupure par le lohn manager le montant e zurucksztezen »
+
+[→ (24) LA DIFFÉRENCE DU TANKBELEG SE SOLDE, ET LA DETTE SE REMET À ZÉRO.
+   Le montant de la DIFFERENZ doit être ZURÜCKSETZBAR (remis à zéro) de DEUX
+   façons :
+     a) quand on le COUPE SUR LE SALAIRE (Lohnabzug), ou
+     b) quand, À LA PROCHAINE DEMANDE de carburant, la différence est COUPÉE
+        sur le montant versé (Aufrechnung — déjà en place).
+   Le montant de l'ABWEICHUNG doit pouvoir REMONTER DANS LE LOHN de la
+   personne : le Lohn-Manager le voit sur la fiche de paie du mois comme une
+   coupure proposée.
+   SI LE LOHN-MANAGER LE CONFIRME COMME COUPURE, LE MONTANT EST ZURÜCKGESETZT
+   — le compte carburant du Mitarbeiter revient à zéro, et la trace dit qui a
+   confirmé et quand.]
+
+« quand  on lance la conversation avec un mitarbeiter pour le tank ..quand obn l ecrit par rapport a son beleg ou est ce qu il recoit le message? » — puis : « corrige le trou stp »
+
+[→ (25) LA CONVERSATION AUTOUR DU TANKBELEG DOIT ÊTRE VISIBLE ET RÉPONDABLE
+   CÔTÉ MITARBEITER. Aujourd'hui le gestionnaire écrit, le Mitarbeiter ne
+   reçoit que les 120 premiers caractères dans sa cloche et n'a NULLE PART où
+   lire le message entier ni y répondre. Le fil de la transaction doit
+   s'afficher chez lui, sous la demande concernée, avec un champ de réponse ;
+   sa réponse repart vers le Kraftstoff-Manager.]
+
+---
+
+## Dictée du 25.07.2026 (suite) — la Kostenzuordnung est fausse
+
+« le kostenzuronung est falsh..le kfz doit se pauschaliser sur tout les chantier..les kfz versicherung sont des kostens qui sont paushaliser..on ne peut pas paushaliser ces kosten..il doit avoir un panel ou on choisit les kosten et on defini ceux qui sont pauschaliser ou ceux qui sont distribuer un un chantier particulier ( A-nummer , meme nom ) sur une periode precise etc »
+
+[→ (26) LA RÉPARTITION DES COÛTS EST FAUSSE — IL FAUT UN PANNEAU QUI LA RÈGLE.
+   Constat : les coûts KFZ doivent se PAUSCHALISER sur TOUS les chantiers ; les
+   assurances KFZ sont des coûts qui se pauschalisent — or AUJOURD'HUI ON NE
+   PEUT PAS les pauschaliser.
+   Il faut un PANNEAU où l'on CHOISIT les coûts et où l'on DÉFINIT, pour
+   chacun :
+     · ceux qui sont PAUSCHALISÉS (répartis sur tous les chantiers), ou
+     · ceux qui sont DISTRIBUÉS À UN CHANTIER PARTICULIER — identifié par son
+       A-NUMMER ou par son NOM (le même nom vaut le même chantier) — SUR UNE
+       PÉRIODE PRÉCISE, etc.]
+
+« il en ai de meme pour les psa kleidung..on doit pouvoir avoir un inventaire de kosten..einstellen comment ces kostens wirken..ensuite on a le vorschlag »
+
+[→ (27) MÊME CHOSE POUR LA PSA & LA KLEIDUNG. IL FAUT UN INVENTAIRE DES COÛTS :
+   la liste de tous les types de coûts de la maison, et pour chacun on
+   EINSTELLEN COMMENT CE COÛT AGIT (wie diese Kosten wirken) — pauschalisé sur
+   tous les chantiers, affecté à un chantier précis sur une période, ou autre.
+   ET C'EST SEULEMENT ENSUITE QU'ON A LE VORSCHLAG : la proposition de
+   répartition découle des règles réglées dans l'inventaire, elle n'est plus
+   décidée en dur dans le code.]
+
+« lorsquon clique sur un schicht ( sa minuature) pour le loschen on doit avoir un message pour se rassurer s il klique sur ok ca se löschen »
+
+[→ (28) SUPPRIMER UNE SCHICHT DEPUIS SA MINIATURE DOIT DEMANDER CONFIRMATION.
+   Au clic sur la croix de la miniature d'une Schicht, un message doit
+   apparaître pour s'assurer de l'intention ; si l'utilisateur clique sur OK,
+   ALORS la Schicht est supprimée.]
+
+« le kraftoss doit avoir aussi un endroit ou il entre les adresse rprecise de chaque baustelle et ca se übernehmen dans le tableau du plannung »
+
+[→ (29) LE KRAFTSTOFF SAISIT LES ADRESSES PRÉCISES DES BAUSTELLEN.
+   Le Kraftstoff-Manager doit avoir lui aussi un endroit où il entre l'ADRESSE
+   PRÉCISE de chaque Baustelle — et cette adresse est REPRISE (übernommen)
+   dans le tableau de la planification.]
+
+« les nom des mitarbeiter qui sont proposer doivent etre ceux qui match avec la fonction voulu..par exemple dans la planification »
+
+[→ (30) LES NOMS PROPOSÉS DOIVENT CORRESPONDRE À LA FONCTION VOULUE.
+   Quand l'app propose des Mitarbeiter — par exemple dans la PLANIFICATION —
+   ce doivent être ceux qui MATCHENT avec la FONCTION demandée (Sakra, ARB…) :
+   celui qui n'a pas la qualification de cette fonction n'a rien à faire en
+   tête de liste.]

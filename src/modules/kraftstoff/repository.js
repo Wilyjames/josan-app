@@ -50,8 +50,39 @@ const uid = () =>
     ? crypto.randomUUID()
     : "kf-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
 
-const LEER = { anfragen: [], transaktionen: [], belege: [], bewegungen: [], konten: {}, chats: [], rueckzahlungen: [] };
+const LEER = { anfragen: [], transaktionen: [], belege: [], bewegungen: [], konten: {}, chats: [],
+  rueckzahlungen: [], lohnabzuege: [] };
 const norm = (s) => ({ ...LEER, ...(s || {}) });
+
+// ------------------------------------------------------------
+//  COUPURE SUR SALAIRE (Wortlaut 25.07, point 24)
+//
+//  « le montant de differenz peu etre zurucksezbar lorsquon coupe ca sur le
+//    salaire … le montant abweichung doit pouvoir remonter dans le lohn de la
+//    personne .. si c est confirmer comme Coupure par le lohn manager le
+//    montant e zurucksztezen »
+//
+//  La dette carburant naît d'un Tankbeleg inférieur au montant versé
+//  (bewegung négative, grund 'tankbeleg_differenz'). Elle avait jusqu'ici UNE
+//  seule sortie : l'Aufrechnung sur la demande suivante. Si le Mitarbeiter ne
+//  redemandait plus de carburant, elle restait ouverte indéfiniment.
+//
+//  Deuxième sortie, celle-ci : le Kraftstoff-Manager PROPOSE la coupure, elle
+//  remonte dans la paie du mois, et c'est le LOHN-MANAGER qui tranche. Sa
+//  confirmation — et elle seule — écrit la bewegung compensatoire : le compte
+//  revient à zéro. Personne d'autre ne peut solder une dette d'argent.
+// ------------------------------------------------------------
+export const LOHNABZUG_STATUS = ["vorgeschlagen", "bestaetigt", "abgelehnt"];
+
+/** Mois de paie « AAAA-MM » — celui d'aujourd'hui par défaut. */
+const monatKey = (d = new Date()) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+
+/** La dette d'un Mitarbeiter, en positif (0 s'il ne doit rien). */
+const schuldVon = (bewegungen, maId) => {
+  const s = saldoAus((bewegungen || []).filter((b) => b.maId === maId));
+  return s < 0 ? rund2(-s) : 0;
+};
 
 /** Notification best-effort (miroir des benachrichtige_* serveur) — un échec
  *  de cloche ne doit jamais faire échouer l'action métier. */
@@ -89,7 +120,19 @@ const kv = {
     const bewegungen = S.bewegungen
       .filter((b) => b.maId === maId)
       .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
-    return { anfragen, bewegungen, saldo: saldoAus(bewegungen) };
+    // Wortlaut 25.07 (25) : le fil de discussion du Tankbeleg doit être VISIBLE
+    // chez le Mitarbeiter. Il ne recevait que les 120 premiers caractères dans sa
+    // cloche et n'avait nulle part où lire la suite ni répondre. On ne rend que
+    // les fils de SES transactions — la cloison entre collègues tient.
+    const meineTx = new Set(anfragen.map((a) => a.transaktion && a.transaktion.id).filter(Boolean));
+    const chats = (S.chats || [])
+      .filter((c) => meineTx.has(c.transaktionId))
+      .sort((a, b) => String(a.createdAt || "").localeCompare(String(b.createdAt || "")));
+    // Coupures sur salaire le concernant : proposée, confirmée ou refusée.
+    const lohnabzuege = (S.lohnabzuege || [])
+      .filter((l) => l.maId === maId)
+      .sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")));
+    return { anfragen, bewegungen, saldo: saldoAus(bewegungen), chats, lohnabzuege };
   },
 
   /** Le MA soumet — statut 'eingereicht', les montants restent des Vorschläge. */
@@ -225,7 +268,8 @@ const kv = {
       const transaktion = txVon.get(a.id) || null;
       return { ...a, transaktion, beleg: transaktion ? belegVon.get(transaktion.id) || null : null };
     });
-    return { anfragen, bewegungen: S.bewegungen, konten: S.konten || {}, chats: S.chats || [], rueckzahlungen: S.rueckzahlungen || [] };
+    return { anfragen, bewegungen: S.bewegungen, konten: S.konten || {}, chats: S.chats || [],
+      rueckzahlungen: S.rueckzahlungen || [], lohnabzuege: S.lohnabzuege || [] };
   },
 
   /** Miroir de la RPC anfrage_annehmen : notiz OBLIGATOIRE, betrag fixé par
@@ -337,6 +381,109 @@ const kv = {
         text: `Geprüfter Betrag: ${euro(final)} — Konto um ${euro(delta)} angepasst.`,
         ziel: { tab: "antr" } });
     return { belegId, betragFinal: final, differenz: rund2(final - b.betragGesendet), korrektur: delta };
+  },
+
+  // ---- Coupure sur salaire : proposer → confirmer / refuser (Wortlaut 24) ----
+
+  /** Le Kraftstoff-Manager fait remonter la dette dans la paie du mois.
+   *  Il PROPOSE, il ne coupe pas : la paie n'est pas son domaine. */
+  async lohnabzugVorschlagen({ maId, maName, monat, bearbeiter, grund }) {
+    const S = norm(await sGet(FUELREQ_KEY, null));
+    if (!maId) throw new Error("Mitarbeiter fehlt");
+    const schuld = schuldVon(S.bewegungen, maId);
+    if (!(schuld > 0)) throw new Error("Keine offene Differenz — nichts abzuziehen");
+    if ((S.lohnabzuege || []).some((l) => l.maId === maId && l.status === "vorgeschlagen"))
+      throw new Error("Lohnabzug bereits vorgeschlagen");
+    const jetzt = new Date().toISOString();
+    const neu = {
+      id: uid(), maId, maName: maName || null,
+      betrag: schuld, monat: monat || monatKey(),
+      grund: clean(grund) || "Tankbeleg-Differenz",
+      status: "vorgeschlagen",
+      // Wortlaut 24.07 : « dans tout les zuordnung il doit avoir le nom et la date ».
+      vorgeschlagenVon: bearbeiter || null, vorgeschlagenAm: jetzt, createdAt: jetzt,
+      bestaetigtVon: null, bestaetigtAm: null, ausgleichId: null, abgelehntGrund: null,
+    };
+    await sSet(FUELREQ_KEY, { ...S, lohnabzuege: [...(S.lohnabzuege || []), neu] });
+    // La paie décide : c'est SA file, pas une diffusion générale.
+    await melde({ an: "dispo:lohn", typ: "kraftstoff_lohnabzug", prioritaet: "wichtig",
+      id: "ks-lohnabzug:" + neu.id,
+      titel: `Lohnabzug prüfen: ${euro(neu.betrag)}`,
+      text: `${neu.maName || maId} — ${neu.grund}. Bei Bestätigung wird das Kraftstoff-Konto auf 0 gesetzt.`,
+      ziel: { view: "lohn" } });
+    // Le Mitarbeiter apprend qu'une coupure est proposée AVANT qu'elle tombe.
+    await melde({ an: "ma:" + maId, typ: "kraftstoff_lohnabzug", prioritaet: "wichtig",
+      id: "ks-lohnabzug-ma:" + neu.id,
+      titel: "Abzug vom Lohn vorgeschlagen",
+      text: `${euro(neu.betrag)} — ${neu.grund}. Die Lohnbuchhaltung prüft; du wirst informiert.`,
+      ziel: { tab: "antr", bereich: "kraftstoff" } });
+    return neu;
+  },
+
+  /** LE LOHN-MANAGER CONFIRME LA COUPURE → le compte revient à zéro.
+   *  Le montant réellement crédité est PLAFONNÉ à la dette du moment : si une
+   *  Aufrechnung est passée entre-temps, on ne rembourse jamais plus que dû —
+   *  sinon la confirmation transformerait une dette en cadeau. */
+  async lohnabzugBestaetigen({ id, bearbeiter, monat }) {
+    const S = norm(await sGet(FUELREQ_KEY, null));
+    const alt = (S.lohnabzuege || []).find((l) => l.id === id);
+    if (!alt) throw new Error("Lohnabzug nicht gefunden");
+    if (alt.status !== "vorgeschlagen") throw new Error("Lohnabzug bereits bearbeitet");
+    const jetzt = new Date().toISOString();
+    const schuld = schuldVon(S.bewegungen, alt.maId);
+    const betrag = rund2(Math.min(alt.betrag, schuld));
+    if (!(betrag > 0)) throw new Error("Keine offene Differenz mehr — nichts abzuziehen");
+    const ausgleich = {
+      id: uid(), maId: alt.maId, betrag, grund: "lohnabzug", refId: alt.id,
+      notiz: `${alt.grund} — mit Lohn ${alt.monat} verrechnet`,
+      // La trace vit SUR la bewegung : le Verlauf du Mitarbeiter dit qui a coupé.
+      zugeordnetVon: bearbeiter || null, zugeordnetAm: jetzt, createdAt: jetzt,
+    };
+    const neu = { ...alt, status: "bestaetigt", betrag,
+      gekuerzt: betrag < alt.betrag ? alt.betrag : null,
+      monat: monat || alt.monat,
+      bestaetigtVon: bearbeiter || null, bestaetigtAm: jetzt, ausgleichId: ausgleich.id };
+    await sSet(FUELREQ_KEY, { ...S,
+      bewegungen: [...S.bewegungen, ausgleich],
+      lohnabzuege: (S.lohnabzuege || []).map((l) => (l.id === id ? neu : l)) });
+    await melde({ an: "ma:" + alt.maId, typ: "kraftstoff_lohnabzug", prioritaet: "wichtig",
+      id: "ks-lohnabzug-ma:" + id,
+      titel: "Vom Lohn abgezogen",
+      text: `${euro(betrag)} — ${alt.grund}, Lohn ${neu.monat}. Dein Kraftstoff-Konto ist wieder ausgeglichen.`,
+      ziel: { tab: "antr", bereich: "kraftstoff" } });
+    await melde({ an: "dispo:kraftstoff", typ: "kraftstoff_lohnabzug", prioritaet: "normal",
+      id: "ks-lohnabzug-kf:" + id,
+      titel: "Lohnabzug bestätigt",
+      text: `${alt.maName || alt.maId}: ${euro(betrag)} abgezogen — Konto auf 0.`,
+      ziel: { view: "fuel" } });
+    return { lohnabzug: neu, ausgleich, saldo: saldoAus(
+      [...S.bewegungen, ausgleich].filter((b) => b.maId === alt.maId)) };
+  },
+
+  /** La paie refuse : la dette RESTE. Rien n'est écrit sur le compte. */
+  async lohnabzugAblehnen({ id, grund, bearbeiter }) {
+    const S = norm(await sGet(FUELREQ_KEY, null));
+    const alt = (S.lohnabzuege || []).find((l) => l.id === id);
+    if (!alt) throw new Error("Lohnabzug nicht gefunden");
+    if (alt.status !== "vorgeschlagen") throw new Error("Lohnabzug bereits bearbeitet");
+    const neu = { ...alt, status: "abgelehnt", abgelehntGrund: clean(grund) || null,
+      bestaetigtVon: bearbeiter || null, bestaetigtAm: new Date().toISOString() };
+    await sSet(FUELREQ_KEY, { ...S,
+      lohnabzuege: (S.lohnabzuege || []).map((l) => (l.id === id ? neu : l)) });
+    await melde({ an: "dispo:kraftstoff", typ: "kraftstoff_lohnabzug", prioritaet: "wichtig",
+      id: "ks-lohnabzug-kf:" + id,
+      titel: "Lohnabzug abgelehnt",
+      text: `${alt.maName || alt.maId}: ${euro(alt.betrag)} NICHT abgezogen${neu.abgelehntGrund ? " — " + neu.abgelehntGrund : ""}. Die Differenz bleibt offen.`,
+      ziel: { view: "fuel" } });
+    return neu;
+  },
+
+  /** Ce que voit la Lohnbuchhaltung : les coupures d'un mois (toutes par défaut). */
+  async lohnabzuege(monat = null) {
+    const S = norm(await sGet(FUELREQ_KEY, null));
+    return (S.lohnabzuege || [])
+      .filter((l) => !monat || l.monat === monat)
+      .sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")));
   },
 
   /** Freischaltung de l'Aufrechnung par MA (cahier §15) — miroir de la RPC. */
@@ -702,6 +849,12 @@ const _kraftstoffRepositoryRoh = {
   // le KV porte la version légère jusqu'à ces bascules.
   async erinnern(args) { return kv.erinnern(args); },
   async chatSenden(args) { return kv.chatSenden(args); },
+  // Coupure sur salaire (Wortlaut 25.07, 24) : proposée par le Kraftstoff,
+  // tranchée par la Lohnbuchhaltung — elle seule remet le compte à zéro.
+  async lohnabzugVorschlagen(args) { return kv.lohnabzugVorschlagen(args); },
+  async lohnabzugBestaetigen(args) { return kv.lohnabzugBestaetigen(args); },
+  async lohnabzugAblehnen(args) { return kv.lohnabzugAblehnen(args); },
+  async lohnabzuege(monat) { return kv.lohnabzuege(monat); },
 };
 // Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin
 // ne se chevauchent plus — la seconde relit ce que la première a écrit.

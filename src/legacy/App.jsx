@@ -16,6 +16,7 @@ import { DOKUMENT_REGELN, dokumentRegel, dokumentRegelLabel } from "../modules/v
 import { HAS_WS, DEMO, setDemo, sGet, sSet, MODE } from "../lib/storage.js";
 import { distanceKm, naehe } from "../lib/geo.js";
 import { demoData } from "../lib/demoData.js";
+import Bestaetigen from "../components/Bestaetigen.jsx";
 import { expiredCerts, arbzgMap, freieKandidaten } from "../lib/planungsAssistent.js";
 import GlobalSearch from "../components/GlobalSearch.jsx";
 import DateiVorschau from "../components/DateiVorschau.jsx";
@@ -1346,6 +1347,9 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   const[freiOpen,setFreiOpen]=useState({});
   const[search,setSearch]=useState("");
   const[openBi,setOpenBi]=useState(null);
+  // La question posée par la miniature avant de supprimer une Schicht
+  // (Wortlaut 25.07, 28) — null tant que personne ne demande rien.
+  const[loeschFrage,setLoeschFrage]=useState(null);
   const[mosaicH,setMosaicH]=useState(300);
   // P6 : Baustellen-Postfach ouvert depuis le Kasten (modal, LECTURE) — dossier
   // complet du chantier (LN, RE, Tankbelege, conso, matériel, photos, Ereignisse).
@@ -1538,17 +1542,30 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     const move=(ev)=>{const y=ev.touches?ev.touches[0].clientY:ev.clientY;setMosaicH(Math.max(160,Math.min(760,h0+(y-y0))));};
     const up=()=>{window.removeEventListener("mousemove",move);window.removeEventListener("mouseup",up);window.removeEventListener("touchmove",move);window.removeEventListener("touchend",up);};
     window.addEventListener("mousemove",move);window.addEventListener("mouseup",up);window.addEventListener("touchmove",move,{passive:false});window.addEventListener("touchend",up);};
-  const delSchicht=(bi,d)=>{const b=week.blocks[bi];if(!b)return;
-    // Si c'est la derniere Schicht, supprimer le Kasten via la cascade globale
-    // au lieu d'un splice local qui laisserait Material/Kosten orphelins.
-    const autres=b.days.some((x,i)=>i!==d&&(x.uhrzeit||x.kunde||x.anr));
-    if(!autres){delB(bi);return;}
-    if(!confirm(tt("Diese Schicht wirklich löschen?")))return;
+  // Wortlaut 25.07 (28) : la miniature demande confirmation AVANT de supprimer.
+  // La boîte de la maison remplace le confirm() du navigateur — celui-ci
+  // disparaît dans une WebView native, et ne peut pas dire CE QU'ON PERD.
+  const delSchichtAusfuehren=(bi,d)=>{
+    const b=week.blocks[bi];if(!b)return;
     // Un MA confirmé retiré par la suppression du jour doit être prévenu —
     // même trou de synchro que delP/setP (audit 23.07, « Aus Schicht entfernt »).
     b.pers.forEach((p,pi)=>{const nm=clean(p.perDay[d]&&p.perDay[d].gemeldet);if(nm)meldeEntfernt(bi,pi,d,nm);});
     mut(w=>{const z=w.blocks[bi];if(!z)return;Object.assign(z.days[d],{uhrzeit:"",kunde:"",anr:"",ln:"",lo:"",re:"",status:"",kritisch:"",tp:"",ap:""});z.titles[d]="";z.pers.forEach(p=>Object.assign(p.perDay[d],{funktion:"",gemeldet:"",abgerechnet:"",auto:""}));});
     setOpenBi(null);};
+  const delSchicht=(bi,d)=>{const b=week.blocks[bi];if(!b)return;
+    // Si c'est la derniere Schicht, supprimer le Kasten via la cascade globale
+    // au lieu d'un splice local qui laisserait Material/Kosten orphelins.
+    const autres=b.days.some((x,i)=>i!==d&&(x.uhrzeit||x.kunde||x.anr));
+    if(!autres){delB(bi);return;}
+    const D=b.days[d]||{};
+    const titel=clean(b.titles[d])||clean((b.titles||[]).find(Boolean))||tt("Baustelle");
+    const team=b.pers.map(p=>clean(p.perDay[d]&&p.perDay[d].gemeldet)).filter(Boolean);
+    setLoeschFrage({bi,d,titel,
+      text:`${tt(DAYS[d])} · ${titel}${D.uhrzeit?" · "+D.uhrzeit:""}`,
+      details:[
+        team.length?`${team.length} ${tt("eingeplante Person(en) werden entfernt und benachrichtigt")}: ${team.join(", ")}`:tt("Niemand ist an diesem Tag eingeplant."),
+        tt("Die Baustelle selbst bleibt bestehen — nur dieser Tag wird geleert."),
+      ].join(" · ")});};
   const dupB=(bi)=>{
     mut(w=>{const cp=JSON.parse(JSON.stringify(w.blocks[bi]));
     cp.days.forEach(D=>{D.status="";D.kritisch="";D.ln="";D.lo="";D.re="";});w.blocks.splice(bi+1,0,cp);});
@@ -1937,6 +1954,14 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
           :<span style={{color:"#8894A2"}}> {tt("· noch keine Rechnung zu den A-Nummern dieser Woche")}</span>}
       </div>);})()}
     <WochenboardGrid week={week} wi={wi} conf={conf} bestVon={(bi,d,pi)=>best.farbeVonId(`${week.tag}_${bi}_${d}_${pi}`)} search={search} filters={filters} maxH={openBi!=null?mosaicH:null} qualis={qualis} arbzg={arbzg} onOpen={openKasten} onAddDay={nurLesen?null:addForDay} onDelSchicht={nurLesen?null:delSchicht}/>
+    {/* Wortlaut 25.07 (28) : la miniature demande d'abord, supprime ensuite. */}
+    {loeschFrage&&<Bestaetigen
+      titel={tt("Diese Schicht wirklich löschen?")}
+      text={loeschFrage.text} details={loeschFrage.details}
+      okLabel={tt("OK, Schicht löschen")}
+      onAbbrechen={()=>setLoeschFrage(null)}
+      onOk={()=>{const f=loeschFrage;setLoeschFrage(null);delSchichtAusfuehren(f.bi,f.d);
+        toast(`🗑 ${tt("Schicht gelöscht")} — ${f.titel}`);}}/>}
     <div className="print-title">{tt("Einsatzplan ·")} {weekLabel(week)} {tt("· Josan-Bahnbetrieb")}</div>
     <datalist id="k2-manames">{maNames.map(n=><option key={n} value={n}/>)}</datalist>
     <datalist id="k2-matnames">{matCatalog.map(n=><option key={n} value={n}/>)}</datalist>
