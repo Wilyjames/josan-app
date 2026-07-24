@@ -74,7 +74,12 @@ export default function DatencenterView({ data, toast, drole = "" }) {
     <div className="kf-lt">
       <section className="sec">
         <div className="sec-h"><span className="sec-n">🗄</span>
-          <span className="sec-t">{tt("DATENCENTER")} ({dz.alle.length})</span>
+          {/* CORRECTION 25.07 (démo) : le titre comptait TOUT le centre alors que
+              l'écran n'affiche que « Mein Bereich ». L'Einsatzleitung lisait
+              « DATENCENTER (17) » au-dessus de trois lignes — et les puces de
+              catégorie, elles, comptaient juste. Le compteur suit désormais la
+              portée réellement affichée. */}
+          <span className="sec-t">{tt("DATENCENTER")} ({dz.meine.length})</span>
           <span className="grow" />
           <button className="btn-ghost sm no-print" onClick={() => setOrdnen((v) => !v)}>
             ⇅ {tt("Kategorien ordnen")}</button>
@@ -145,7 +150,7 @@ export default function DatencenterView({ data, toast, drole = "" }) {
           {/* Filtres par catégorie (comptés) */}
           <div className="kf-lt-akt no-print" style={{ marginTop: 8, flexWrap: "wrap", gap: 6 }}>
             <button className={"btn-ghost sm" + (dz.kategorie ? "" : " fp-typ-on")}
-              onClick={() => dz.setKategorie(null)}>{tt("Alle")} ({dz.alle.length})</button>
+              onClick={() => dz.setKategorie(null)}>{tt("Alle")} ({dz.meine.length})</button>
             {reihenfolge.filter((id) => dz.zaehler[id]).map((id) => (
               <button key={id} className={"btn-ghost sm" + (dz.kategorie === id ? " fp-typ-on" : "")}
                 onClick={() => dz.setKategorie(dz.kategorie === id ? null : id)}>
@@ -154,9 +159,18 @@ export default function DatencenterView({ data, toast, drole = "" }) {
           </div>
 
           {dz.laedt && <div className="hint">{tt("Wird geladen …")}</div>}
+          {/* Trois vides différents, trois phrases différentes. Dire « rien ne
+              correspond à la recherche » à un profil dont le domaine est
+              simplement vide l'envoie chercher une faute de frappe qui
+              n'existe pas — alors qu'il lui suffit d'ouvrir le reste. */}
           {!dz.laedt && !dz.sichtbar.length &&
             <div className="hint" style={{ marginTop: 10 }}>
-              {dz.alle.length ? tt("Kein Dokument passt zur Suche.") : tt("Noch keine Dokumente vorhanden.")}</div>}
+              {!dz.alle.length ? tt("Noch keine Dokumente vorhanden.")
+                : !dz.meine.length ? (
+                  <>{tt("In deinem Bereich liegt nichts.")}{" "}
+                    <button className="btn-ghost sm" onClick={() => dz.setNurMeine(false)}>
+                      🗄 {tt("Ganzes Haus zeigen")} ({dz.alle.length})</button></>
+                ) : tt("Kein Dokument passt zur Suche.")}</div>}
 
           {!!dz.sichtbar.length &&
             <div className="table-scroll" style={{ marginTop: 10 }}>

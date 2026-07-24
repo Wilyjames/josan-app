@@ -1,0 +1,166 @@
+// ============================================================
+//  LES DONNÉES DE LA DÉMO — sorties de App.jsx (25.07).
+//
+//  La démo est la seule chose que voit un visiteur avant de travailler pour
+//  de bon. Tant qu'elle vivait enfermée dans le composant, aucun test ne
+//  pouvait dire si elle était COHÉRENTE : ses trous ne se voyaient qu'à
+//  l'écran, un profil et un onglet à la fois. Importer App.jsx dans un test
+//  était impossible (il tire supabase.js, donc `window`) — d'où ce fichier,
+//  qui ne contient QUE des données et se charge partout.
+//
+//  Rien n'a changé du contenu : mêmes semaines, mêmes personnes, mêmes
+//  chantiers. Seul l'emplacement a bougé.
+// ============================================================
+import { emptyBlock } from "./woche.js";
+import { today0, weekTagFor, isoDay } from "./dates.js";
+
+export function demoData(){
+  const monday=(()=>{const t=today0();t.setDate(t.getDate()-((t.getDay()+6)%7));return t;})();
+  const nm=new Date(monday);nm.setDate(monday.getDate()+7);
+  const B=(name,acts,addr)=>{const b=emptyBlock();b.addr=addr||"";
+    Object.entries(acts).forEach(([d,cfg])=>{d=+d;b.titles[d]=name;
+      Object.assign(b.days[d],{uhrzeit:cfg.u,kunde:cfg.k||"",anr:cfg.a||"",ln:cfg.ln||"",status:cfg.st||"",kritisch:cfg.kr||"",tp:cfg.tp||"",ap:cfg.ap||""});
+      (cfg.p||[]).forEach(([fn,who,auto])=>{const row={perDay:Array(7).fill(null).map(()=>({funktion:"",gemeldet:"",abgerechnet:"",auto:""}))};
+        row.perDay[d]={funktion:fn,gemeldet:who,abgerechnet:"",auto:auto?"X":""};b.pers.push(row);});
+      (cfg.m||[]).forEach(([nm,mg,st,so])=>b.mat.push({tag:d,name:nm,menge:mg||"",status:st||"",standort:so||""}));});return b;};
+  const w1={tag:weekTagFor(monday),monday:monday.toISOString(),blocks:[
+    B("Kaiserslautern Hbf",{
+      0:{u:"07:00-19:00",k:"InfraGo",a:"A-2291",ln:"X",st:"Erfolgreich",tp:"Parkplatz Gleis 1, KL Hbf",ap:"Hr. Weber · 0170 5551212 · weber@infrago.de",p:[["100 SiPO","Daniel Hebinger",1],["150 SA","Franck Nami"]],m:[["ATWS","1","auf Baustelle","Baustelle Gleis 1"],["Warnweste","4","auf Baustelle","LKW"]]},
+      1:{u:"07:00-17:00",k:"InfraGo",a:"A-2291",st:"Erfolgreich",p:[["100 SiPO","Daniel Hebinger",1],["150 SA","Franck Nami"]],m:[["ATWS","1","auf Baustelle","Baustelle Gleis 1"],["Handlampe","2","bei Mitarbeiter","Daniel Hebinger"]]},
+      2:{u:"08:00-16:00",k:"InfraGo",a:"A-2291",p:[["325 BÜP","Daniel Hebinger",1]]}},"Hauptbahnhof Kaiserslautern"),
+    B("Mannheim Rbf",{
+      1:{u:"06:00-16:00",k:"DB Netz",a:"A-2301",tp:"Gleis 7, Rangierbahnhof",ap:"Hr. Schuster · 0160 7788990 · schuster@dbnetz.de",p:[["300 SAS","Teddy Noumsi",1],["200 ARB","Mesut Akbas"]],m:[["Rottenwarngerät","1","im Lager","Lager Rodgau"],["Absperrbake","6","auf Baustelle","Gleis 7"]]},
+      2:{u:"06:00-16:00",k:"DB Netz",a:"A-2301",p:[["300 SAS","Teddy Noumsi",1],["200 ARB","Mesut Akbas"]]},
+      3:{u:"06:00-14:00",k:"DB Netz",a:"A-2301",p:[["300 SAS","Teddy Noumsi",1]]}},"Mannheim Hauptbahnhof"),
+    B("Karlsruhe Gbf",{
+      0:{u:"06:00-15:00",k:"InfraGo",a:"A-2305",st:"Problem",tp:"Einfahrt Gbf West",ap:"Fr. Lang · 0171 4455667 · lang@infrago.de",p:[["100 SiPO","Franck Nami"],["325 BÜP","Bertan Bogazkaya",1]]}},"Güterbahnhof Karlsruhe"),
+    B("Homburg (Saar)",{
+      0:{u:"08:00-16:00",k:"Fwd",a:"A-2316",st:"Storniert",p:[["200 ARB","Mesut Akbas"]]}},"Bahnhof Homburg (Saar)"),
+    B("Bf Bruchsal",{
+      2:{u:"22:00-06:00",k:"Fwd",a:"A-2288",st:"Kritisch",kr:"JA",tp:"BÜ km 4,2",ap:"Fr. Kaiser · 0151 2233445 · kaiser@fwd-bahn.de",p:[["300 SAS","Teddy Noumsi"],["100 SiPO","Daniel Hebinger",1]]}},"Bahnhof Bruchsal"),
+    B("Ludwigshafen Rbf",{
+      3:{u:"07:00-15:00",k:"InfraGo",a:"A-2312",st:"Ausfallschicht bezahlt",ap:"Hr. Braun · 0170 3344556 · braun@infrago.de",p:[["150 SA","Mesut Akbas"]]}},"Rangierbahnhof Ludwigshafen"),
+    B("BÜ Wiesloch",{
+      3:{u:"05:00-13:00",k:"Fwd",a:"A-2280",ln:"X",st:"Erfolgreich",ap:"Hr. Vogel · 0152 6677889 · vogel@fwd-bahn.de",p:[["325 BÜP","Bertan Bogazkaya",1]]},
+      4:{u:"13:00-21:00",k:"Fwd",a:"A-2280",p:[["325 BÜP","Bertan Bogazkaya",1]]}},"Bahnübergang Wiesloch"),
+    B("Neustadt (Weinstr.)",{
+      4:{u:"08:00-16:00",k:"DB Bahnbau",a:"A-2314",tp:"Stellwerk Nord",ap:"Fr. Sommer · 0163 2211334 · sommer@dbbahnbau.de",p:[["100 SiPO","Franck Nami",1],["300 SAS","Teddy Noumsi"]]}},"Bahnhof Neustadt (Weinstraße)"),
+    B("Wörth Hafen",{
+      4:{u:"06:00-14:00",k:"InfraGo",a:"A-2318",ln:"X",st:"Erfolgreich",p:[["100 SiPO","Daniel Hebinger",1],["200 ARB","Mesut Akbas"]]}},"Hafenbahn Wörth"),
+    B("Speyer Bf",{
+      1:{u:"09:00-17:00",k:"Fwd",a:"A-2320",ap:"Hr. Wagner · 0170 9988776 · wagner@fwd-bahn.de",p:[["150 SA","Franck Nami"],["200 ARB","Mesut Akbas"]]}},"Bahnhof Speyer"),
+    // B2 — Daniel Hebinger (Demo-Konto Mitarbeiter) tient une Schicht « 150 SA » :
+    // istSakra(data,"Daniel Hebinger") devient vrai → le Bereich ⭐ Leistungsnachweise
+    // apparaît dans son Konto (sinon invisible, aucun compte d'accueil n'était Sakra).
+    B("Bf Landau",{
+      3:{u:"07:00-15:00",k:"InfraGo",a:"A-2330",st:"Erfolgreich",ap:"Hr. Keller · 0170 4455112 · keller@infrago.de",p:[["150 SA","Daniel Hebinger",1]]}},"Bahnhof Landau (Pfalz)")]};
+  w1.blocks[0].rechnr="26010"; // Kaiserslautern -> facture payee (Erloes)
+  w1.blocks[2].rechnr="26011"; // Karlsruhe -> facture STORNIERT (garde-fou)
+  w1.blocks[6].rechnr="26005";
+  const w2={tag:weekTagFor(nm),monday:nm.toISOString(),blocks:[
+    B("Mannheim Strecke",{0:{u:"06:00-18:00",k:"DB Bahnbau",a:"A-2301",tp:"BÜ km 12,4",
+        p:[["325 BÜP","Bertan Bogazkaya",1],["100 SiPO","Daniel Hebinger",1]]},
+      2:{u:"06:00-16:00",k:"DB Bahnbau",a:"A-2301",p:[["375 HIBa","Bertan Bogazkaya",1]]}},"Mannheim Hbf")]};
+  const pm=new Date(monday);pm.setDate(monday.getDate()-7);
+  const w0={tag:weekTagFor(pm),monday:pm.toISOString(),blocks:[
+    B("Karlsruhe Gbf",{0:{u:"07:00-15:00",k:"InfraGo",a:"A-2270",ln:"X",st:"Erfolgreich",
+        p:[["100 SiPO","Daniel Hebinger",1],["150 SA","Franck Nami"]]},
+      1:{u:"20:00-04:30",k:"InfraGo",a:"A-2270",ln:"X",st:"Erfolgreich",p:[["100 SiPO","Daniel Hebinger",1]]},
+      2:{u:"08:00-16:00",k:"InfraGo",a:"A-2270",st:"Storniert",p:[["100 SiPO","Daniel Hebinger"]]},
+      3:{u:"08:00-16:00",k:"InfraGo",a:"A-2270",st:"Ausfallschicht",p:[["150 SA","Franck Nami"]]},
+      6:{u:"06:00-14:00",k:"InfraGo",a:"A-2270",ln:"X",st:"Erfolgreich",p:[["100 SiPO","Mesut Akbas",1]]}},"Güterbahnhof Karlsruhe"),
+    B("BÜ Wiesloch",{4:{u:"22:00-06:00",k:"Fwd",a:"A-2280",st:"Ausfallschicht bezahlt",p:[["325 BÜP","Bertan Bogazkaya",1]]},
+      5:{u:"14:00-22:00",k:"Fwd",a:"A-2280",ln:"X",st:"Erfolgreich",kr:"JA",p:[["300 SAS","Teddy Noumsi"],["100 SiPO","Teddy Noumsi"]]}},"Bahnübergang Wiesloch")]};
+  w0.blocks[0].rechnr="26001";
+  const doNext=new Date(nm);doNext.setDate(nm.getDate()+3);
+  const iso2=(d)=>d.toISOString();
+  const heute=new Date();
+  const geb=(off)=>{const d=new Date(heute.getFullYear()-30,heute.getMonth(),heute.getDate()+off);return isoDay(d);};
+  const demoStates={
+   rechnreg:{stand:iso2(heute),rows:[
+    {nr:"26001",anr:"A-2270",von:null,bis:null,netto:2400,brutto:2856,eingB:2856,eingNetto:2400,offen:0,status:"bez.",kunde:"InfraGo",baustelle:"Karlsruhe Gbf",datum:iso2(heute),faellig:iso2(heute),jahr:heute.getFullYear(),blatt:"Demo"},
+    {nr:"26005",anr:"A-2280",von:null,bis:null,netto:900,brutto:1071,eingB:0,eingNetto:0,offen:1071,status:"offen",kunde:"Fwd",baustelle:"BÜ Wiesloch",datum:iso2(new Date(heute.getTime()-45*86400000)),faellig:iso2(new Date(heute.getTime()-38*86400000)),jahr:heute.getFullYear(),blatt:"Demo"},
+    {nr:"26010",anr:"A-2291",von:null,bis:null,netto:3200,brutto:3808,eingB:3808,eingNetto:3200,offen:0,status:"bez.",kunde:"InfraGo",baustelle:"Kaiserslautern Hbf",datum:iso2(heute),faellig:iso2(heute),jahr:heute.getFullYear(),blatt:"Demo"},
+    {nr:"26011",anr:"A-2305",von:null,bis:null,netto:1800,brutto:2142,eingB:0,eingNetto:0,offen:0,status:"Storniert",kunde:"InfraGo",baustelle:"Karlsruhe Gbf",datum:iso2(heute),faellig:null,jahr:heute.getFullYear(),blatt:"Demo"},
+    {nr:"25040",anr:"ALT",von:null,bis:null,netto:2100,brutto:2499,eingB:2499,eingNetto:2100,offen:0,status:"bez.",kunde:"InfraGo",baustelle:"Alt 2025",datum:iso2(new Date(heute.getFullYear()-1,heute.getMonth(),12)),faellig:null,jahr:heute.getFullYear()-1,blatt:"2025"},
+    // P4 : rapprochement Rechnung — 1 facture 1:1 à confirmer (Mannheim Rbf, A-2301)
+    {nr:"26020",anr:"A-2301",von:null,bis:null,netto:2650,brutto:3153,eingB:3153,eingNetto:2650,offen:0,status:"bez.",kunde:"DB Netz",baustelle:"Mannheim Rbf",datum:iso2(heute),faellig:iso2(heute),jahr:heute.getFullYear(),blatt:"Demo"},
+    // P4 : 1 Sammelrechnung multi-chantiers → file manuelle (Neustadt A-2314 + Wörth A-2318)
+    {nr:"26021",anr:"A-2314, A-2318",sammel:true,von:null,bis:null,netto:4100,brutto:4879,eingB:4879,eingNetto:4100,offen:0,status:"bez.",kunde:"InfraGo",baustelle:"Sammelrechnung Neustadt + Wörth",datum:iso2(heute),faellig:iso2(heute),jahr:heute.getFullYear(),blatt:"Demo"},
+    // P4 : 1 Rechnung mit LEISTUNGSZEITRAUM — vom LN-Manager per Einsatzzeitraum allen Baustellen der Woche zuzuordnen (Wortlaut §88)
+    {nr:"26030",anr:"A-2270, A-2280",sammel:true,von:isoDay(monday),bis:isoDay(new Date(monday.getTime()+6*86400000)),netto:5400,brutto:6426,eingB:6426,eingNetto:5400,offen:0,status:"bez.",kunde:"InfraGo",baustelle:"Rahmenrechnung KW (Leistungszeitraum)",datum:iso2(heute),faellig:iso2(heute),jahr:heute.getFullYear(),blatt:"Demo"}]},
+   finanzen:{rechnungen:[{id:"dr1",nr:"M-77",anr:"A-2291",baustelle:"Kaiserslautern Hbf",betrag:850,datum:isoDay(heute),von:isoDay(monday),bis:isoDay(new Date(monday.getTime()+6*86400000)),bezahlt:false}],
+    ausgaben:[{id:"da1",typ:"Miete/Lager",betrag:800,monatlich:true,notiz:"Halle Rodgau"},{id:"da2",typ:"Material",betrag:240,datum:isoDay(heute),notiz:"Sicherungsmittel"}],
+    margeZiel:20,matpreise:{},reglinks:{},
+    kostenmodell:[{id:"dk1",kat:"PSA/Kleidung",funktion:"",betrag:35,einheit:"monat_ma"},{id:"dk2",kat:"Ausbildung/Fortbildung",funktion:"100 SiPO",betrag:300,einheit:"jahr_ma"}]},
+   antraege:[
+    {id:"demo1",typ:"urlaub",art:"Urlaub",name:"Teddy Noumsi",status:"genehmigt",erstellt:iso2(heute),von:isoDay(doNext),bis:isoDay(doNext),detail:"Urlaub – Demo"},
+    {id:"demo2",typ:"krank",name:"Mesut Akbas",status:"eingereicht",erstellt:iso2(heute),von:isoDay(heute),bis:isoDay(heute),detail:"Krank "+isoDay(heute),fileId:"au-demo-mesut",fname:"AU_Mesut_Akbas.pdf"},
+    {id:"demo3",typ:"tausch",name:"Franck Nami",status:"eingereicht",erstellt:iso2(heute),detail:"Tausch: Familientermin"},
+    {id:"demo4",typ:"vorschuss",name:"Bertan Bogazkaya",status:"genehmigt",erstellt:iso2(heute),betrag:300,detail:"Vorschuss"}],
+   msgs:[
+    {id:"m-demo",maId:"daniel-hebinger",name:"Daniel Hebinger",from:"dispo",von:"Disposition",topic:"allgemein",text:"Willkommen in der neuen Josan-App! Bitte bestätige deinen Wochenplan. – Disposition",ts:iso2(heute),rd:true,rm:false},
+    {id:"m-prob",maId:"teddy-noumsi",name:"Teddy Noumsi",from:"ma",topic:"allgemein",text:"Alles bereit für morgen — Material vollständig. Danke!",ts:iso2(heute),rd:false,rm:false},
+    {id:"m-lohn",maId:"franck-nami",name:"Franck Nami",from:"ma",topic:"lohn",text:"Frage zur letzten Abrechnung — Nachtzuschlag fehlt?",ts:iso2(heute),rd:false,rm:true},
+    {id:"m-fuel",maId:"mesut-akbas",name:"Mesut Akbas",from:"ma",topic:"kraftstoff",text:"Tankkarte 2 funktioniert nicht an der Aral.",ts:iso2(heute),rd:false,rm:true}],
+   brett:[{id:"b-demo",text:"Sicherheitsunterweisung am Montag 08:00 im Lager — Teilnahme Pflicht.",ts:iso2(heute),von:"Geschäftsführung",wichtig:true}],
+   brettack:{"b-demo":{"daniel-hebinger":iso2(heute)}},
+   // CORRECTION 25.07 : ce LN annonçait un nom de fichier sans fichier — le
+   // bouton « Ansehen » du Datencenter n'ouvrait rien. L'aperçu est semé par
+   // seedeDemoLnManagement (seedLnVorschauEinmal, idempotent).
+   ln:{[w0.tag+"|1|5"]:{st:"hochgeladen",wer:"Teddy Noumsi",ts:iso2(heute),fileId:"lnf-demo-wiesloch",fname:"ln_wiesloch.jpg"},
+       [w0.tag+"|0|6"]:{st:"digital",wer:"Mesut Akbas",ts:iso2(heute)},
+       // B3 — LN akzeptiert MIT Datei (fileId + fname) : rend l'onglet « Dateien » du
+       // LN-Managements non vide (bearbeiten/löschen démontrable). Le contenu file:lnf-demo-kl
+       // est seedé par seedeDemoLnManagement (idempotent).
+       [w1.tag+"|0|0"]:{st:"geprueft",wer:"Daniel Hebinger",pruefer:"LN-Management",ts:iso2(heute),pruefTs:iso2(heute),fileId:"lnf-demo-kl",fname:"LN_kaiserslautern_hbf.jpg"},
+       // B4 — LN 2× abgelehnt : déclenche le badge Eskalation (anzahlAblehnungen>=2)
+       // + s'aligne sur la notif dn04 (Teddy · Mannheim Rbf, an:dispo:lnb).
+       [w1.tag+"|1|1"]:{st:"abgelehnt",wer:"Teddy Noumsi",motiv:"unleserlich",grundId:"unleserlich",note:"Auch der 2. Nachweis ist unscharf — bitte gerade und lesbar neu hochladen.",anzahlAblehnungen:2,pruefer:"LN-Management",pruefTs:iso2(heute),ts:iso2(heute)}},
+   ist:{[w1.tag+"_0_0_0"]:{von:"07:05",bis:"19:02",st:"ok",ts:iso2(heute),plan:690},
+        [w1.tag+"_1_1_0"]:{von:"07:00",bis:"17:30",st:"offen",ts:iso2(heute),plan:450}},
+   verf:{"franck-nami":{[isoDay(new Date(heute.getTime()+2*86400000))]:"plus",[isoDay(new Date(heute.getTime()+3*86400000))]:"plus"}},
+   anwesen:{[w1.tag+"_0_4_0"]:{st:"vorort",ts:iso2(heute),name:"Daniel Hebinger"}},
+   psaq:{[w1.tag+"_0_0_0"]:{ts:iso2(heute),name:"Daniel Hebinger"}},
+   qualis:[{id:"dq1",maId:"daniel-hebinger",name:"Sehtest G25",ablauf:isoDay(new Date(heute.getTime()+300*86400000))},
+           {id:"dq2",maId:"teddy-noumsi",name:"Tauglichkeit",ablauf:isoDay(new Date(heute.getTime()+200*86400000))}],
+   fuelwk:{[w0.tag]:{l:31.2,eur:62.4,km:390,ts:iso2(heute)}},
+   hinweise:{"0_0":"Zufahrt über Tor 3 — Schlüssel beim Fahrdienstleiter."},
+   conf:{[w1.tag+"_Daniel Hebinger"]:iso2(heute)},
+   dispoprofiles:{
+    "master@josan.local":{email:"master@josan.local",drole:"master",name:"Wilfrid"},
+    "annie@josan.app":{email:"annie@josan.app",drole:"chefin",name:"Annie",tel:"+49 151 2345678"},
+    "thierry@josan.app":{email:"thierry@josan.app",drole:"einsatzleiter",name:"Thierry",tel:"+49 160 1122334"},
+    "medard@josan.app":{email:"medard@josan.app",drole:"lohn",name:"Medard",tel:"+49 160 9988776"},
+    "leo.ln@josan.app":{email:"leo.ln@josan.app",drole:"lnb",name:"Leo"},
+    "leo.fuel@josan.app":{email:"leo.fuel@josan.app",drole:"kraftstoff",name:"Leo"}},
+   dispomsgs:[
+    {id:"dm-demo1",from:"thierry@josan.app",fromName:"Thierry",to:["master@josan.local"],cc:["annie@josan.app"],text:"Kannst du den Wochenplan für KW28 gegenprüfen? Danke!",ts:iso2(heute),readBy:["thierry@josan.app"]}],
+   showroom:[
+    {id:"sr-demo1",from:"annie@josan.app",fromName:"Annie",drole:"chefin",text:"Willkommen im neuen Showroom! Hier tauschen wir uns als ganzes Dispo-Team aus. 👋",ts:iso2(new Date(heute.getTime()-5400000)),pinned:true,replies:[]},
+    {id:"sr-demo2",from:"thierry@josan.app",fromName:"Thierry",drole:"einsatzleiter",text:"Wer kann Freitag früh die Baustelle Kaiserslautern übernehmen?",ts:iso2(new Date(heute.getTime()-1800000)),pinned:false,replies:[{id:"sr-r1",from:"medard@josan.app",fromName:"Medard",text:"Ich frage nach — melde mich gleich.",ts:iso2(new Date(heute.getTime()-900000))}]}]
+  };
+  return{weeks:[w0,w1,w2],demoStates,stammdaten:{verbrauch:8,preis:2,dispoPin:"2026",psa:{},
+    social:{facebook:"https://facebook.com/josanbahnbetrieb",instagram:"https://instagram.com/josanbahnbetrieb",tiktok:"https://tiktok.com/@josanbahnbetrieb"},
+    imports:[{name:"Einsatzplanung_2026_Q3_JulSep.xlsx",ts:iso2(heute),n:3}],
+    rollen:{chefin:"1111",einsatzleiter:"2222",statistiker:"3333",lohn:"4444",kraftstoff:"5555",material:"6666",lnb:"7777"},
+    loehne:{"daniel-hebinger":{std:18,"100 SiPO":19.5,"325 BÜP":20.5},
+      "teddy-noumsi":{std:17.5,"300 SAS":21},
+      "franck-nami":{std:17,"150 SA":19},
+      "mesut-akbas":{std:16.5},
+      "bertan-bogazkaya":{std:17,"325 BÜP":20}},
+    // Leistungsnote (Zuverlässigkeit 0–5) je Mitarbeiter — Demo-Quelle, bis die
+    // echte Bewertungstabelle in P5 kommt (Wortlaut: „chaque mitarbeiter doit
+    // pouvoir etre noté"). Nur Dispo/Leitung sichtbar, NIE für den Mitarbeiter.
+    noten:{"daniel-hebinger":4.6,"teddy-noumsi":3.2,"franck-nami":4.9,"mesut-akbas":2.8,"bertan-bogazkaya":4.1},
+    mitarbeiter:[
+    {id:"daniel-hebinger",name:"Daniel Hebinger",start:"Alzeyer Str. 113, Flörsheim-Dalsheim",tel:"491603341804",pin:"1804",setupOk:true,sprache:"de",geburtstag:geb(0)},
+    {id:"teddy-noumsi",name:"Teddy Noumsi",start:"Langgasse 27, Messel",tel:"4917645972605",pin:"2605",setupOk:true,sprache:"fr",geburtstag:geb(40)},
+    {id:"franck-nami",name:"Franck Nami",start:"Pfungstädter Str. 23, Griesheim",tel:"",pin:"0000",sprache:"fr"},
+    {id:"mesut-akbas",name:"Mesut Akbas",start:"Heidelberger Str. 15, Rodgau",tel:"",pin:"0000",setupOk:true,sprache:"tr",geburtstag:geb(70)},
+    {id:"bertan-bogazkaya",name:"Bertan Bogazkaya",start:"Jahnstraße 2, Kirrweiler",tel:"",pin:"0000",setupOk:true,sprache:"tr"}]},
+    demoAntrag:{id:"demo1",typ:"urlaub",art:"Urlaub",name:"Teddy Noumsi",status:"genehmigt",
+      erstellt:new Date().toISOString(),von:isoDay(doNext),bis:isoDay(doNext),detail:"Urlaub – Demo"},
+    demoMsg:{id:"m-demo",maId:"daniel-hebinger",name:"Daniel Hebinger",from:"dispo",
+      text:"Willkommen in der neuen Josan-App! Bitte bestätige deinen Wochenplan. – Disposition",
+      ts:new Date().toISOString(),rd:true,rm:false}};}

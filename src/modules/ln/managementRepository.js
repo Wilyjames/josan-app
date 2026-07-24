@@ -450,17 +450,25 @@ export function seedeDemoLnManagement(weeks, basis = {}) {
   });
   const ziel = freie[0] || null;
   if (ziel) {
+    // Même correction que dans le seed LN : un justificatif qu'on demande de
+    // RE-AFFECTER doit pouvoir être ouvert, sinon la démonstration s'arrête au
+    // premier clic.
+    const fidZ = "lnf-demo-mz-" + (_slug(ziel.baustelle) || "b");
+    const fnZ = `LN_${_slug(ziel.baustelle) || "baustelle"}.svg`;
+    seedLnVorschauEinmal(fidZ, fnZ, ziel.baustelle);
     merged[ziel.key] = {
-      st: "hochgeladen", quelle: "mitarbeiter", wer: ziel.sakra, fileId: null,
-      fname: `LN_${_slug(ziel.baustelle) || "baustelle"}.jpg`,
-      verdachtFalschZugeordnet: true, ts: now,
+      st: "hochgeladen", quelle: "mitarbeiter", wer: ziel.sakra, fileId: fidZ,
+      fname: fnZ, verdachtFalschZugeordnet: true, ts: now,
     };
   }
   const znmg = freie[1] || null;
   if (znmg) {
+    const fidN = "lnf-demo-lnm-" + (_slug(znmg.baustelle) || "b");
+    const fnN = `LN_${_slug(znmg.baustelle) || "baustelle"}_LNM.svg`;
+    seedLnVorschauEinmal(fidN, fnN, znmg.baustelle);
     merged[znmg.key] = {
-      st: "hochgeladen", quelle: "ln_manager", wer: "LN-Management", fileId: null,
-      fname: `LN_${_slug(znmg.baustelle) || "baustelle"}_LNM.pdf`, ts: now,
+      st: "hochgeladen", quelle: "ln_manager", wer: "LN-Management", fileId: fidN,
+      fname: fnN, ts: now,
     };
   }
 
@@ -469,6 +477,8 @@ export function seedeDemoLnManagement(weeks, basis = {}) {
   // B3 — contenu du fichier de l'LN akzeptiert (state:ln|…|0|0 = fileId lnf-demo-kl) :
   // rend l'onglet « Dateien » non vide (öffnen + löschen démontrables).
   seedLnDateiEinmal();
+  // …et l'aperçu du LN « BÜ Wiesloch » écrit en dur dans demoData.
+  seedLnVorschauEinmal("lnf-demo-wiesloch", "ln_wiesloch.svg", "BÜ Wiesloch");
   // Tankbelege : 2 Tankbelege sur un MÊME Baustellenkasten, chacun avec une note.
   seedTankbelegDemoEinmal(week);
 
@@ -491,6 +501,16 @@ const DEMO_TB_PNG = demoPreviewDataUrl("Tankbeleg Material", "Kraftstoff-Beleg",
 // state:ln `${w1.tag}|0|0` fileId "lnf-demo-kl"). Aperçu autonome et lisible,
 // et supprimable depuis l'onglet « Dateien » du LN-Managements. Idempotent (garde par clé).
 const DEMO_LN_PNG = demoPreviewDataUrl("Leistungsnachweis", "Kaiserslautern Hbf", "dokument");
+/** Aperçu autonome pour un LN de démo — idempotent, jamais destructif. */
+async function seedLnVorschauEinmal(fileId, fname, baustelle) {
+  try {
+    const cur = await sGet("file:" + fileId, null);
+    if (cur && String(cur.data || "").length > 500) return;
+    await sSet("file:" + fileId, { name: fname, type: "image/svg+xml",
+      data: demoPreviewDataUrl("Leistungsnachweis", baustelle || "Baustelle", "dokument") });
+  } catch (e) { console.warn("[ln-mgmt] seed vorschau", e); }
+}
+
 async function seedLnDateiEinmal() {
   try {
     const cur = await sGet("file:lnf-demo-kl", null);

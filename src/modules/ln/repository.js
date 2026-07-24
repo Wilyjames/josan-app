@@ -20,6 +20,7 @@ import { queryClient } from "../../data/queryClient.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 import { isSakraFn } from "../../lib/lohn.js";
 import { slug } from "../../lib/format.js";
+import { demoPreviewDataUrl } from "../../lib/files.js";
 import { sakraSchichten } from "./logic.js";
 
 export const LN_KEY = "state:ln"; // clé v1 — lue/écrite à l'identique
@@ -203,6 +204,21 @@ function spiegleLnRec(key, rec) {
 //  Merge NON destructif dans state:ln (les recs v1 existants sont préservés) ;
 //  retourne la map fusionnée pour resynchroniser l'état React legacy.
 // ============================================================
+// CORRECTION 25.07 (démo) : les LN de démo étaient semés avec `fileId: null`.
+// Résultat à l'écran : « ohne Datei » sur CHAQUE ligne du Datencenter, et un
+// LN-Manager à qui l'on demande de contrôler un justificatif qu'il ne peut pas
+// ouvrir. C'est la catégorie la plus importante de la démo — elle doit être
+// cliquable. Chaque LN semé reçoit donc un aperçu autonome, comme le fait
+// déjà le Tankbeleg. Idempotent : on n'écrase jamais un fichier existant.
+async function seedLnVorschau(fileId, fname, baustelle) {
+  try {
+    const cur = await sGet("file:" + fileId, null);
+    if (cur && String(cur.data || "").length > 500) return;
+    await sSet("file:" + fileId, { name: fname, type: "image/svg+xml",
+      data: demoPreviewDataUrl("Leistungsnachweis", baustelle || "Baustelle", "dokument") });
+  } catch (e) { console.warn("[ln] seed vorschau", e); }
+}
+
 export function seedeDemoLn(weeks, basis = {}) {
   const merged = { ...(basis || {}) };
   if (!weeks || !weeks.length) return merged;
@@ -227,16 +243,26 @@ export function seedeDemoLn(weeks, basis = {}) {
   // eingereicht = 1re Schicht propre ; angefordert = 2e Schicht propre (aucun
   // rec = état par défaut, on ne l'écrit pas) ; abgelehnt = Schicht à haken
   // sans rec (sinon repli sur une 3e propre).
+  // Le jour entre dans le nom : deux Schichten du MÊME chantier produisaient
+  // deux lignes rigoureusement identiques au Datencenter — un visiteur y voit
+  // un doublon, alors que ce sont deux justificatifs différents.
+  const tagVon = (k) => String(k).split("|")[2] || "";
   if (frei[0]) {
+    const fid = "lnf-demo-" + (slug(frei[0].baustelle) || "b0") + "-" + tagVon(frei[0].key);
+    const fname = `LN_${slug(frei[0].baustelle) || "baustelle"}_T${tagVon(frei[0].key)}.svg`;
+    seedLnVorschau(fid, fname, frei[0].baustelle);
     merged[frei[0].key] = {
-      st: "hochgeladen", quelle: "sakra", wer: ziel, fileId: null,
-      fname: `LN_${slug(frei[0].baustelle) || "baustelle"}.jpg`, ts: now,
+      st: "hochgeladen", quelle: "sakra", wer: ziel, fileId: fid, fname, ts: now,
     };
   }
   const abl = planXFrei[0] || frei[2] || null;
   if (abl) {
+    const fidAbl = "lnf-demo-" + (slug(abl.baustelle) || "b1") + "-" + tagVon(abl.key);
+    const fnAbl = `LN_${slug(abl.baustelle) || "baustelle"}_T${tagVon(abl.key)}.svg`;
+    seedLnVorschau(fidAbl, fnAbl, abl.baustelle);
     merged[abl.key] = {
       st: "abgelehnt", quelle: "sakra", wer: ziel, motiv: "unleserlich",
+      fileId: fidAbl, fname: fnAbl,
       note: "Bitte den Nachweis besser lesbar (scharf, gerade) neu hochladen.",
       pruefer: "LN-Management", pruefTs: now, ts: now,
     };
