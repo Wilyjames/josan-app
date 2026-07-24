@@ -785,7 +785,12 @@ Deno.serve(async (req) => {
     //  l'enum v2 et serait perdu par un simple mapping de statut.
     // =========================================================================
     if (p6) await phaseLauf("p6", async () => {
-      Object.assign(stats, { lnGesamt: 0, lnUebertragen: 0, lnOhneSchicht: 0 });
+      Object.assign(stats, { lnGesamt: 0, lnUebertragen: 0, lnOhneSchicht: 0,
+        // Diagnostic : QUELLE clé n'a pas trouvé sa Schicht, et la Schicht
+        // existe-t-elle encore dans le KV ? (orphelin légitime d'un planning
+        // supprimé vs. clé mal interprétée). Sans ça, on bascule à l'aveugle
+        // et le LN concerné disparaîtrait de l'écran.
+        lnVerwaist: [] as unknown[] });
       const lnKv = (await kv("state:ln")) || {};
       const schluessel = Object.keys(lnKv);
       stats.lnGesamt = schluessel.length;
@@ -810,7 +815,22 @@ Deno.serve(async (req) => {
         const d = teile.pop(), bi = teile.pop(), tag = teile.join("|");
         const { data: sch } = await admin.from("schichten")
           .select("id,baustelle_id").eq("source_key", `plan:${tag}:b${bi}:t${d}`).maybeSingle();
-        if (!sch) { stats.lnOhneSchicht = (stats.lnOhneSchicht as number) + 1; continue; }
+        if (!sch) {
+          stats.lnOhneSchicht = (stats.lnOhneSchicht as number) + 1;
+          if ((stats.lnVerwaist as unknown[]).length < 5) {
+            // La semaine et le jour existent-ils encore côté KV ?
+            const w = unpackWeek(await kv("plan:week:" + tag));
+            const b = w && Array.isArray(w.blocks) ? w.blocks[Number(bi)] : null;
+            const D = b && Array.isArray(b.days) ? b.days[Number(d)] : null;
+            (stats.lnVerwaist as unknown[]).push({
+              key, gesuchterSourceKey: `plan:${tag}:b${bi}:t${d}`,
+              st: clean(rec.st) || null,
+              wocheImKv: !!w, blockImKv: !!b,
+              tagBelegtImKv: !!(D && (D.uhrzeit || D.kunde || D.anr)),
+            });
+          }
+          continue;
+        }
         // Le Sakra du Schicht : SANS lui, la RLS masque le LN à celui-là même
         // qui doit le fournir (un MA n'a pas ln.select — il ne voit que les
         // lignes où sakra_mitarbeiter_id est le sien).
