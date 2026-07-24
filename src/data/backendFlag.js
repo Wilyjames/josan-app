@@ -103,6 +103,9 @@ export async function pruefeJwtRolle() {
     return {
       angemeldet: true,
       userRole: claims.user_role || null,
+      // Multi-profils (Wortlaut 24.07) : le jeton porte TOUS les rôles du
+      // compte — un profil secondaire ne doit pas perdre ses droits.
+      userRoles: Array.isArray(claims.user_roles) ? claims.user_roles : [],
       hookAktiv: !!claims.user_role,
       ausgestelltAm: claims.iat ? new Date(claims.iat * 1000).toISOString() : null,
     };

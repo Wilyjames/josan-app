@@ -421,6 +421,8 @@ export default function DiagnoseView(props) {
             {rfPruef.jwt && <div style={{ marginTop: 4 }}>
               {rfPruef.jwt.hookAktiv
                 ? `✅ ${tt("Token-Rolle")}: ${rfPruef.jwt.userRole}`
+                  + ((rfPruef.jwt.userRoles || []).length > 1
+                    ? ` · ${tt("alle Profile")}: ${rfPruef.jwt.userRoles.join(", ")}` : "")
                 : `⛔ ${tt("Token OHNE Rolle — Hook „Custom Access Token“ im Supabase-Dashboard aktivieren (Authentication → Hooks)")}`}
             </div>}
             {/* Verdict EFFECTIF : le contrôle serveur ne voit pas le jeton.
