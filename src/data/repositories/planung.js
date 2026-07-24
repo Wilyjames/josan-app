@@ -393,8 +393,13 @@ function queueTablesWrite(tag, week) {
 
 export const planungRepository = {
   /** Semaine dépliée (unpackWeek) ou null. */
+  /** En 'tables', une semaine SANS Schicht n'a aucune ligne → rowsToWeek rend
+   *  null et la semaine disparaîtrait de l'app. Repli KV : la structure vide
+   *  (blocs, titres) reste visible et planifiable. */
   async readWeek(tag) {
-    return planungBackend() === "tables" ? readWeekTables(tag) : kv.readWeek(tag);
+    if (planungBackend() !== "tables") return kv.readWeek(tag);
+    const w = await readWeekTables(tag);
+    return w || kv.readWeek(tag);
   },
 
   /** `week` est la semaine dépliée. 'kv' = comportement historique exact ;
@@ -413,13 +418,25 @@ export const planungRepository = {
     if (backend === "dual") queueTablesWrite(tag, week).catch((e) => logSyncFehler(tag, e));
   },
 
-  /** Liste ordonnée des tags de semaines (null si aucune, comme plan:index). */
+  /** Liste ordonnée des tags de semaines (null si aucune, comme plan:index).
+   *  En 'tables' : UNION avec plan:index — les tables ne connaissent que les
+   *  semaines ayant au moins une Schicht ; les semaines VIDES (créées, pas
+   *  encore planifiées) doivent rester dans la navigation. L'ordre de
+   *  plan:index fait foi, les semaines vues seulement côté tables sont
+   *  ajoutées à la fin. */
   async listWeeks() {
-    return planungBackend() === "tables" ? listWeeksTables() : kv.listWeeks();
+    if (planungBackend() !== "tables") return kv.listWeeks();
+    const [ausTabellen, ausKv] = await Promise.all([
+      listWeeksTables().catch(() => null),
+      kv.listWeeks().catch(() => null),
+    ]);
+    if (!ausKv || !ausKv.length) return ausTabellen;
+    const bekannt = new Set(ausKv);
+    const zusatz = (ausTabellen || []).filter((t) => !bekannt.has(t));
+    return zusatz.length ? [...ausKv, ...zusatz] : ausKv;
   },
 
-  /** plan:index — n'existe qu'en KV (dérivé des source_keys côté tables). */
-  async writeIndex(tags) {
-    if (planungBackend() !== "tables") await kv.writeIndex(tags);
-  },
+  /** plan:index : écrit AUSSI en 'tables' — c'est lui qui porte les semaines
+   *  vides (les tables ne les représentent pas) et l'ordre de navigation. */
+  async writeIndex(tags) { await kv.writeIndex(tags); },
 };

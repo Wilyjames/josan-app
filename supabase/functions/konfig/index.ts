@@ -54,8 +54,25 @@ Deno.serve(async (req) => {
 
       const ohneRolle = aktiv.filter((p: any) => !p.rolle);
       const maOhneLink = aktiv.filter((p: any) => p.role === "mitarbeiter" && !p.mitarbeiter_uuid);
+      // MULTI-PROFILS (Wortlaut 24.07) : depuis P9g le jeton porte TOUS les
+      // rôles du compte et authorize() accorde si l'UN d'eux suffit. Le
+      // contrôle doit raisonner pareil, sinon il déclare « non prêt » un
+      // compte qui a le droit via son second profil.
+      const V1_V2: Record<string, string> = {
+        master: "administrator", chefin: "geschaeftsfuehrung", teamleiter: "teamleiter",
+        einsatzleiter: "einsatzleiter", statistiker: "statistiker", kraftstoff: "kraftstoff",
+        fuhrpark: "fuhrpark", verwaltung: "verwaltung", lohn: "lohn",
+        material: "materialwirtschaft", lnb: "ln_manager",
+      };
+      const alleRollen = (p: any): string[] => {
+        if (p.role === "mitarbeiter") return ["mitarbeiter"];
+        const v1 = [p.drole, ...(Array.isArray(p.droles) ? p.droles : [])].filter(Boolean);
+        const v2 = v1.map((d: string) => V1_V2[d]).filter(Boolean);
+        return v2.length ? [...new Set(v2)] : (p.rolle ? [p.rolle] : []);
+      };
       const dispoOhnePlanSelect = aktiv.filter((p: any) =>
-        p.role === "disposition" && p.rolle && !mitPerm(p.rolle, "plan.select"));
+        p.role === "disposition" && p.rolle
+        && !alleRollen(p).some((r) => mitPerm(r, "plan.select")));
       const rollenZaehlung: Record<string, number> = {};
       for (const p of aktiv) rollenZaehlung[String(p.rolle || "—")] = (rollenZaehlung[String(p.rolle || "—")] || 0) + 1;
 
@@ -67,6 +84,9 @@ Deno.serve(async (req) => {
         maOhneMitarbeiterLink: maOhneLink.length,
         maOhneLinkBeispiele: maOhneLink.slice(0, 5).map((p: any) => p.email || p.id),
         dispoOhnePlanSelect: dispoOhnePlanSelect.length,
+        // Combien de comptes portent plusieurs profils (contrôle du claim
+        // user_roles côté client : « alle Profile: … »).
+        multiProfil: aktiv.filter((p: any) => alleRollen(p).length > 1).length,
         // Verdict par domaine : ce qui casserait si on basculait maintenant.
         bereit: {
           notifications: true, // empfaenger_id = auth.uid() — aucun rôle requis

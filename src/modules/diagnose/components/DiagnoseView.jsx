@@ -415,7 +415,8 @@ export default function DiagnoseView(props) {
             ))}
           </div>}
           {rfPruef && <div className="fns" style={{ marginTop: 6, overflowWrap: "anywhere" }}>
-            <div>{tt("Konten")}: <b>{rfPruef.konten}</b> · {tt("ohne v2-Rolle")}: <b>{rfPruef.ohneRolleV2}</b> · {tt("MA ohne Verknüpfung")}: <b>{rfPruef.maOhneMitarbeiterLink}</b></div>
+            <div>{tt("Konten")}: <b>{rfPruef.konten}</b> · {tt("ohne v2-Rolle")}: <b>{rfPruef.ohneRolleV2}</b> · {tt("MA ohne Verknüpfung")}: <b>{rfPruef.maOhneMitarbeiterLink}</b>
+              {rfPruef.multiProfil > 0 && <> · {tt("Multi-Profil")}: <b>{rfPruef.multiProfil}</b></>}</div>
             {/* Décisif : sans le hook « Custom Access Token », profiles.rolle
                 n'atteint jamais le jeton → authorize() faux → écrans vides. */}
             {rfPruef.jwt && <div style={{ marginTop: 4 }}>
