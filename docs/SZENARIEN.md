@@ -1,5 +1,27 @@
 # 24 scénarios profonds — 2 par profil
 
+> **ÉTAT AU 25.07.2026 — les 24 scénarios sont joués, et verts.**
+> Chacun existe comme test exécutable dans `src/__tests__/szenario.*.test.js`
+> et traverse les vrais repositories. Ils ont mis au jour **9 défauts réels**,
+> tous corrigés et déployés — aucun n'avait été vu par les 1 300 tests
+> précédents, qui vérifiaient les gestes un par un et jamais la journée
+> entière.
+>
+> | # | Défaut | Trouvé par |
+> |---|---|---|
+> | 1 | Annuler un constat « nicht durchgeführt » laissait la note du MA pénalisée | Mitarbeiter 1B |
+> | 2 | La Zuordnung véhicule sur période perdait son auteur | Fuhrpark 4A |
+> | 3 | Le protocole de reprise créait une affectation sans nom ni auteur | Fuhrpark 4B |
+> | 4 | Une panne sans chiffrage pouvait être remontée (`+null` = 0 €) | Fuhrpark 4A |
+> | 5 | **Material et Statistiker voyaient les arrêts maladie et les fiches de paie** | Verwaltung 6B |
+> | 6 | Un document renouvelé ne débloquait pas le Mitarbeiter | Verwaltung 6A |
+> | 7 | Le message WhatsApp du plan n'était pas testable (enfermé dans App.jsx) | Mitarbeiter 1B |
+> | 8 | La remise à zéro effaçait sa PROPRE trace d'audit | Administrator 12A |
+> | 9 | `rgb()` rendait `NaN` — PDF cassé au moment de l'envoi | Exports |
+>
+> Une règle est devenue **réglable** plutôt que figée : le blocage de la
+> planification par les documents (souple / strict), dans les Stammdaten.
+
 > **Pourquoi ce document.** Les audits précédents vérifiaient des maillons :
 > « quand X fait A, Y est-il prévenu ? ». Utile, mais insuffisant. Un maillon
 > peut être juste alors que la **journée entière** casse — parce qu'une action
