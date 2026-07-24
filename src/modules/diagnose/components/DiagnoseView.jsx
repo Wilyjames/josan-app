@@ -156,8 +156,14 @@ export default function DiagnoseView(props) {
     try {
       const { supabase } = await import("../../../supabase.js");
       const { data, error } = await supabase.functions.invoke("backfill", { body: { phase: "alle" } });
-      if (error) throw new Error(error.message || String(error));
-      if (data && data.error) throw new Error(data.error);
+      if (error || (data && data.error)) {
+        const { edgeFehler } = await import("../../../data/backendFlag.js");
+        const msg = await edgeFehler(error, data);
+        // Le corps porte AUSSI les compteurs atteints avant l'échec — les
+        // afficher dit à quelle phase ça a cassé.
+        if (data && data.stats) setBfErgebnis(data.stats);
+        throw new Error(msg);
+      }
       setBfErgebnis(data && data.stats ? data.stats : { ok: 1 });
       toast && toast("✓ " + tt("Backfill abgeschlossen"));
     } catch (e) { toast && toast(tt(e.message || "Backfill fehlgeschlagen"), "err"); }

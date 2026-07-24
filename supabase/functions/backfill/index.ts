@@ -110,7 +110,14 @@ Deno.serve(async (req) => {
     };
     const stamm = (await kv("app:stammdaten")) || {};
     const maListe = Array.isArray(stamm.mitarbeiter) ? stamm.mitarbeiter : [];
-    const stats: Record<string, unknown> = { version: 9, phase };
+    const stats: Record<string, unknown> = { version: 10, phase };
+    // Une phase qui casse ne doit pas anéantir les autres ni les compteurs
+    // déjà atteints : on isole, on note le motif, on continue.
+    const fehler: Record<string, string> = {};
+    const phaseLauf = async (name: string, fn: () => Promise<void>) => {
+      try { await fn(); }
+      catch (e) { fehler[name] = String((e as Error)?.message || e).slice(0, 300); }
+    };
 
     // ---- 1) mitarbeiter (source_key = id KV) — toujours exécuté : les deux
     //         phases ont besoin du mapping id KV → uuid. ----
@@ -135,7 +142,7 @@ Deno.serve(async (req) => {
     //  PHASE 1 — profiles-Link + baustellen + schichten + zuweisungen au
     //  format CANONIQUE du repository planung (weekToRows).
     // =========================================================================
-    if (p1) {
+    if (p1) await phaseLauf("p1", async () => {
       const planIndex: string[] = (await kv("plan:index")) || [];
       const conf2 = (await kv("state:conf2")) || {};
       Object.assign(stats, { profileLinks: 0, baustellen: 0, schichten: 0, zuweisungen: 0,
@@ -225,7 +232,7 @@ Deno.serve(async (req) => {
                 kritisch: isX(D.kritisch) || clean(D.kritisch).toUpperCase() === "JA",
                 notiz }, { onConflict: "source_key" })
               .select("id").single();
-            if (sErr || !sRow) return json({ error: "schichten: " + (sErr?.message || "?"), stats }, 500);
+            if (sErr || !sRow) throw new Error("schichten: " + (sErr?.message || "?"));
             stats.schichten = (stats.schichten as number) + 1;
             // Zuweisungen : remplacement complet (KV = vérité), statut réel
             // depuis conf2 (`${tag}_${Name}` → schichten[b<bi>:t<d>:p<pi>]).
@@ -261,7 +268,7 @@ Deno.serve(async (req) => {
           if (count) stats.altFormatBereinigt = (stats.altFormatBereinigt as number) + count;
         } catch { /* FK résiduelle : on continue */ }
       }
-    }
+    });
 
     // =========================================================================
     //  PHASE 2a — FUHRPARK : fahrzeuge (source_key = id KV, la Zuordnung
@@ -270,7 +277,7 @@ Deno.serve(async (req) => {
     //  von), historique fermé inséré à la main (dédup fahrzeug|ma|von),
     //  ereignisse + kfz-kosten dédupliqués par clé naturelle.
     // =========================================================================
-    if (p2) {
+    if (p2) await phaseLauf("p2", async () => {
       const fp = (await kv("state:fuhrpark")) || {};
       const fpN = Array.isArray(fp) ? { fahrzeuge: fp } : fp; // compat seed P3 (tableau nu)
       const fahrzeuge: any[] = Array.isArray(fpN.fahrzeuge) ? fpN.fahrzeuge : [];
@@ -297,7 +304,7 @@ Deno.serve(async (req) => {
           aktueller_mitarbeiter_id: offen ? zuMaUuid(offen) : null,
           notiz: [clean(f.name), adac, clean(f.notiz)].filter(Boolean).join(" · ") || null,
         }, { onConflict: "source_key" });
-        if (error) return json({ error: "fahrzeuge: " + error.message, stats }, 500);
+        if (error) throw new Error("fahrzeuge: " + error.message);
         stats.fahrzeuge = (stats.fahrzeuge as number) + 1;
       }
       const { data: fzDb } = await admin.from("fahrzeuge").select("id,source_key").not("source_key", "is", null);
@@ -418,7 +425,7 @@ Deno.serve(async (req) => {
             ["eingereicht", "angenommen", "abgelehnt", "ausgezahlt", "beleg_erhalten", "abgeschlossen"], "eingereicht"),
           ablehnungsgrund: oderNull(a.ablehnungsgrund), bearbeitung_notiz: oderNull(a.notiz || a.bearbeitungNotiz),
         }, { onConflict: "client_request_id" });
-        if (error) return json({ error: "kraftstoff_anfragen: " + error.message, stats }, 500);
+        if (error) throw new Error("kraftstoff_anfragen: " + error.message);
         stats.ksAnfragen = (stats.ksAnfragen as number) + 1;
       }
       const { data: kaDb } = await admin.from("kraftstoff_anfragen").select("id,client_request_id").like("client_request_id", "kv:%");
@@ -469,7 +476,7 @@ Deno.serve(async (req) => {
         });
         if (!error) { bwVorh.add(bw.id); stats.ksBewegungen = (stats.ksBewegungen as number) + 1; }
       }
-    }
+    });
 
     // =========================================================================
     //  PHASE 3 — CLOCHE : historique state:notifv2 → table notifications via
@@ -478,7 +485,7 @@ Deno.serve(async (req) => {
     //  created_at d'origine sont reportés. Todos et Noten restent au KV
     //  (mappings non fiables — voir docs/STAGING-BASCULE.md).
     // =========================================================================
-    if (p3) {
+    if (p3) await phaseLauf("p3", async () => {
       Object.assign(stats, { nfNotifs: 0, nfEmpfaenger: 0, nfStatus: 0, nfOhneEmpfaenger: 0 });
       const v2: any[] = (await kv("state:notifv2")) || [];
       const statusRaw = (await kv("state:notifstatus")) || {};
@@ -533,7 +540,8 @@ Deno.serve(async (req) => {
             // n'insiste pas (200 appels en échec), hint clair dans les stats.
             stats.nfHinweis = "notification_upsert fehlt — zuerst `npx supabase db push` (P9a): "
               + String(error.message).slice(0, 100);
-            return json({ ok: true, stats });
+            if (Object.keys(fehler).length) stats.fehler = fehler;
+    return json({ ok: true, stats });
           }
           stats.nfEmpfaenger = (stats.nfEmpfaenger as number) + 1;
           // created_at d'origine + lu/accusé du destinataire (service_role
@@ -549,7 +557,7 @@ Deno.serve(async (req) => {
           }
         }
       }
-    }
+    });
 
     // =========================================================================
     //  PHASE 4 — CHAT : fils KV chat:konv:* (index state:chatindex) → tables
@@ -562,7 +570,7 @@ Deno.serve(async (req) => {
     //  (created_at, text) ; auteur → profil via mitarbeiter, sinon le nom est
     //  préservé en préfixe du texte.
     // =========================================================================
-    if (p4) {
+    if (p4) await phaseLauf("p4", async () => {
       Object.assign(stats, { chThreads: 0, chNachrichten: 0, chTeilnehmer: 0,
         chOhneZuordnung: 0, chDirektOhneProfil: 0 });
       // Source = state:chatindex ∪ les clés chat:konv:* d'app_state — l'index
@@ -685,14 +693,14 @@ Deno.serve(async (req) => {
             if (ts) vorhanden.add(exKey(ts, text)); }
         }
       }
-    }
+    });
 
     // =========================================================================
     //  PHASE 5 — DOCUMENTS FUHRPARK (migration P9d) : Führerscheine,
     //  Protokolle signés (immuables → insert unique par source_key),
     //  Fahrzeugpostfach, Fahrzeug-Anfragen.
     // =========================================================================
-    if (p5) {
+    if (p5) await phaseLauf("p5", async () => {
       Object.assign(stats, { fsScheine: 0, fzProtokolle: 0, fzDokumente: 0, fzAnfragen: 0,
         p5OhneFahrzeug: 0, p5OhneMa: 0 });
       const fp5 = (await kv("state:fuhrpark")) || {};
@@ -763,7 +771,7 @@ Deno.serve(async (req) => {
         }, { onConflict: "source_key" });
         if (!error) stats.fzAnfragen = (stats.fzAnfragen as number) + 1;
       }
-    }
+    });
 
     return json({ ok: true, stats });
   } catch (e) {

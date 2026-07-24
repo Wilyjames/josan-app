@@ -19,6 +19,29 @@ async function sb() {
   return m.supabase;
 }
 
+/** supabase.functions.invoke ne remonte que « non-2xx status code » et JETTE le
+ *  corps de la réponse — or c'est lui qui porte le VRAI motif ({error: …}).
+ *  On le récupère depuis error.context (une Response), en clonant d'abord :
+ *  un corps ne se lit qu'une fois. */
+export async function edgeFehler(error, data) {
+  if (data && data.error) return String(data.error);
+  const ctx = error && error.context;
+  if (ctx) {
+    try {
+      const r = typeof ctx.clone === "function" ? ctx.clone() : ctx;
+      const body = await r.json();
+      if (body && body.error) return String(body.error);
+      if (body) return JSON.stringify(body).slice(0, 300);
+    } catch { /* pas du JSON — on tente le texte brut ci-dessous */ }
+    try {
+      const t = typeof ctx.clone === "function" ? await ctx.clone().text() : null;
+      if (t) return t.slice(0, 300);
+    } catch { /* corps illisible */ }
+    if (ctx.status) return `HTTP ${ctx.status}${ctx.statusText ? " " + ctx.statusText : ""}`;
+  }
+  return (error && error.message) || "Edge Function fehlgeschlagen";
+}
+
 function ladeKonfig() {
   if (geladen || DEMO || typeof window === "undefined" || !window.storage) return;
   geladen = true;
@@ -60,8 +83,7 @@ export async function leseReadFrom() {
 export async function pruefeBereitschaft() {
   const supabase = await sb();
   const { data, error } = await supabase.functions.invoke("konfig", { body: { action: "pruefen" } });
-  if (error) throw new Error(error.message || String(error));
-  if (data && data.error) throw new Error(data.error);
+  if (error || (data && data.error)) throw new Error(await edgeFehler(error, data));
   return (data && data.pruefung) || {};
 }
 
@@ -96,8 +118,7 @@ export async function setzeRollenV2({ trocken = false } = {}) {
   const { data, error } = await supabase.functions.invoke("konfig", {
     body: { action: "rollen_setzen", trocken },
   });
-  if (error) throw new Error(error.message || String(error));
-  if (data && data.error) throw new Error(data.error);
+  if (error || (data && data.error)) throw new Error(await edgeFehler(error, data));
   return data || {};
 }
 
@@ -110,8 +131,7 @@ export async function setzeReadFrom(domain, wert) {
   const { data, error } = await supabase.functions.invoke("konfig", {
     body: { action: "setzen", domain, wert },
   });
-  if (error) throw new Error(error.message || String(error));
-  if (data && data.error) throw new Error(data.error);
+  if (error || (data && data.error)) throw new Error(await edgeFehler(error, data));
   konfig = (data && data.read_from) || konfig; // effet immédiat sur CE navigateur
   return konfig;
 }
