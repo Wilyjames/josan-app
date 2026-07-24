@@ -292,3 +292,10 @@ ADMINISTRATOR : accès à TOUT dans l'app et à TOUS les profils de n'importe qu
    l'écran), SUPPRIMABLE et MODIFIABLE — le tout SANS ALTÉRER LES DONNÉES DE
    L'APPLICATION : ni le haken LN/RE du plan, ni le statut du dossier, ni les
    montants. Ces actions appartiennent à la COUCHE DOCUMENT, pas au métier.]
+
+« le kraftstoß manager doit avoir completement acces au fuhrparkt en mode lesen uniquement nur »
+
+[→ (23) Le KRAFTSTOFF-MANAGER a accès COMPLET au FUHRPARK, mais en LECTURE
+   SEULE (nur lesen) : il voit tout (véhicules, Zuordnungen, TÜV/Wartung,
+   Ereignisse, Fahrten, Versicherungen, Kfz-Kosten, Postfach, Führerscheine,
+   ADAC, protocoles) et ne peut RIEN modifier.]

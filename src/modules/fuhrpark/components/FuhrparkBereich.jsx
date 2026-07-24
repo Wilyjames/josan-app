@@ -41,6 +41,7 @@ import {
   panneStatusInfo, fuehrerscheinStatus, FS_KLASSEN,
 } from "../logic.js";
 import { useFuhrpark } from "../hooks.js";
+import { darfFuhrparkSchreiben } from "../../../lib/roles.js";
 import { useLeitstand } from "../../kraftstoff/hooks.js";
 import { fzDeepLink } from "../../../lib/qr.js";
 import { druckeQrEtiketten } from "../../../components/QrCode.jsx";
@@ -1181,12 +1182,20 @@ function KfzKostenTab({ fp, toast }) {
 // ============================================================
 //  Écran — routage par la prop `view`
 // ============================================================
-export default function FuhrparkBereich({ view, mitarbeiter, data, toast }) {
+export default function FuhrparkBereich({ view, mitarbeiter, data, toast, drole = "" }) {
   const fp = useFuhrpark();
   const ma = mitarbeiter || [];
   if (fp.laedt) return <div className="hint">{tt("Wird geladen …")}</div>;
 
-  switch (view) {
+  // Wortlaut 24.07 (23) : le Kraftstoff-Manager voit TOUT le Fuhrpark mais
+  // n'y écrit RIEN. Le serveur l'impose déjà (pas de permission
+  // fuhrpark.write) ; ici on neutralise les commandes plutôt que de laisser
+  // l'utilisateur cliquer sur des boutons qui échoueraient.
+  //   <fieldset disabled> désactive TOUS les contrôles descendants — aucun
+  //   bouton d'écriture ne peut être oublié, y compris ceux ajoutés plus tard.
+  const nurLesen = !darfFuhrparkSchreiben(drole);
+  const inhalt = (() => {
+    switch (view) {
     case "fzzuord":    return <ZuordnungTab fp={fp} mitarbeiter={ma} toast={toast} />;
     // Wortlaut 23.07 (9) : le paquet Fuhrpark en MENUS PRINCIPAUX.
     case "fzprotokoll": return <ProtokollTab fp={fp} mitarbeiter={ma} toast={toast} />;
@@ -1200,5 +1209,18 @@ export default function FuhrparkBereich({ view, mitarbeiter, data, toast }) {
     case "fzkosten":   return <KfzKostenTab fp={fp} toast={toast} />;
     case "fzliste":
     default:           return <FahrzeuglisteTab fp={fp} mitarbeiter={ma} toast={toast} />;
-  }
+    }
+  })();
+
+  if (!nurLesen) return inhalt;
+  return (
+    <div>
+      <div className="hint" style={{ marginBottom: 8 }}>
+        👁 {tt("Nur-Lese-Zugriff: Du siehst den kompletten Fuhrpark, kannst aber nichts ändern.")}
+      </div>
+      <fieldset disabled style={{ border: 0, padding: 0, margin: 0, minWidth: 0 }}>
+        {inhalt}
+      </fieldset>
+    </div>
+  );
 }

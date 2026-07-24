@@ -72,7 +72,7 @@ export const DISPO_ALLOW={
  statistiker:["datencenter",...STATS_BASE,"rentab","statzuord","statkosten","defizit","finanzen","todos","konto","showroom"],
  // A4 : + le pack STATS_BASE (dont "plan" en LECTURE SEULE — PlanEdit gèle
  // toute mutation pour ce rôle, sauf la colonne « mit Auto » §3.2).
- kraftstoff:["datencenter",...STATS_BASE,"fuel","msgs","todos","konto","showroom"],
+ kraftstoff:["datencenter","fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","fzversicherung","fzkosten",...STATS_BASE,"fuel","msgs","todos","konto","showroom"],
  // Fuhrpark = profil SÉPARÉ de Kraftstoff (Wortlaut 17.07 : « fuhrpark est
  // un profil à lui tout seul … ses menus doivent être ultra détaillés » ;
  // 18.07 : transfert net depuis Kraftstoff). SIX menus détaillés :
@@ -133,3 +133,13 @@ export const TOPIC_C={allgemein:"#31598A",problem:"#8B1E1E",lohn:"#8F7434",kraft
 export const ROLE_TOPICS={master:Object.keys(TOPICS),chefin:Object.keys(TOPICS),teamleiter:Object.keys(TOPICS),
  einsatzleiter:["allgemein","problem"],lohn:["lohn"],kraftstoff:["kraftstoff"],fuhrpark:["allgemein","problem"],verwaltung:["allgemein","problem"],material:["material"],statistiker:[],lnb:["ln"]};
 export const msgTopic=(m)=>(m&&m.topic)||"allgemein";
+
+// ------------------------------------------------------------
+//  Fuhrpark : lecture large, ÉCRITURE restreinte (Wortlaut 24.07, point 23)
+//  « le kraftstoff manager doit avoir completement acces au fuhrpark en mode
+//    lesen uniquement nur ». Le serveur applique déjà la règle (permission
+//    fuhrpark.write absente pour kraftstoff) ; côté écran, les commandes
+//    d'écriture sont neutralisées pour ces profils.
+// ------------------------------------------------------------
+export const FUHRPARK_SCHREIBT = ["master", "chefin", "fuhrpark"];
+export const darfFuhrparkSchreiben = (drole) => FUHRPARK_SCHREIBT.includes(drole);
