@@ -13,6 +13,7 @@ import {
   wochenTage, boxenImZeitraum, kaestenDerWoche, tankbelegeProKasten,
   sakraZiele,
   anrDerBoxen, boxenNachAnr, kaestenImZeitraum, anrDerKaesten, kaestenNachAnr, tankbelegZiele,
+  boxenGleicherBaustelle, boxenNachWoche,
 } from "../management.js";
 import { seedeDemoLnManagement, lnManagementRepository, TANKBELEG_ZUORDNUNG_KEY } from "../managementRepository.js";
 import { rechnungRepository, RECHNUNG_ZUORDNUNG_KEY } from "../rechnungRepository.js";
@@ -566,5 +567,69 @@ describe("seedeDemoLnManagement — recette re-Zuordnung, non destructif", () =>
     const m1 = seedeDemoLnManagement([mkWeek()], {});
     const m2 = seedeDemoLnManagement([mkWeek()], m1);
     expect(Object.values(m2).filter((r) => r && r.verdachtFalschZugeordnet).length).toBeGreaterThanOrEqual(1);
+  });
+});
+
+// ============================================================
+//  Wortlaut 24.07 (19-FINAL) : « tous les chantiers ayant le MÊME NOM et la
+//  MÊME A-NUMMER sur le Einsatzzeitraum programmé, lors de l'upload du
+//  Rechnung ou du LN, reçoivent le même LN ou le RE upload. »
+//  Défaut couvert : l'attribution groupée ne balayait QUE la semaine affichée
+//  (index de jour 0-6) — un chantier sur 2 semaines n'était coché qu'à moitié.
+// ============================================================
+function mkBoxWeek(tag, monday, titel, anr, tage) {
+  const b = emptyBlock();
+  tage.forEach((d) => {
+    b.titles[d] = titel;
+    b.days[d] = { ...b.days[d], uhrzeit: "07:00-17:00", kunde: "InfraGo", anr };
+  });
+  b.pers = [{ perDay: Array(7).fill(null).map(() => ({ funktion: "", gemeldet: "", abgerechnet: "", auto: "" })) }];
+  tage.forEach((d) => { b.pers[0].perDay[d] = { funktion: "150 SA", gemeldet: "Ben", abgerechnet: "", auto: "" }; });
+  return { tag, monday: monday.toISOString(), blocks: [b] };
+}
+
+describe("boxenGleicherBaustelle — même nom + même A-Nummer sur le Zeitraum", () => {
+  // Même chantier « Speyer Bf » / A-4711 sur DEUX semaines consécutives.
+  const w1 = mkBoxWeek("KW30", new Date(2026, 6, 20), "Speyer Bf", "A-4711", [0, 1]);
+  const w2 = mkBoxWeek("KW31", new Date(2026, 6, 27), "Speyer Bf", "A-4711", [0]);
+  // Même A-Nummer mais AUTRE nom → ne doit PAS être regroupé (décision : les deux).
+  const w3 = mkBoxWeek("KW32", new Date(2026, 7, 3), "Homburg", "A-4711", [0]);
+  const weeks = [w1, w2, w3];
+
+  it("traverse les semaines : le chantier sur 2 semaines est couvert en entier", () => {
+    const r = boxenGleicherBaustelle(weeks, {}, null,
+      { titel: "Speyer Bf", anr: "A-4711", von: "2026-07-20", bis: "2026-07-31" });
+    expect(r.map((b) => b.tag)).toEqual(["KW30", "KW31"]);   // avant : KW30 seule
+    expect(r.every((b) => b.vollGedeckt)).toBe(true);
+  });
+
+  it("exige le NOM autant que la A-Nummer", () => {
+    const r = boxenGleicherBaustelle(weeks, {}, null,
+      { titel: "Speyer Bf", anr: "A-4711", von: "2026-07-20", bis: "2026-08-10" });
+    expect(r.map((b) => b.tag)).not.toContain("KW32"); // même A-Nr, autre nom
+  });
+
+  it("respecte l'Einsatzzeitraum en vraies DATES", () => {
+    const r = boxenGleicherBaustelle(weeks, {}, null,
+      { titel: "Speyer Bf", anr: "A-4711", von: "2026-07-27", bis: "2026-07-31" });
+    expect(r.map((b) => b.tag)).toEqual(["KW31"]); // la 1re semaine est hors période
+  });
+
+  it("comparaison du nom insensible à la casse/aux espaces", () => {
+    const r = boxenGleicherBaustelle(weeks, {}, null,
+      { titel: "  speyer   bf ", anr: "A-4711", von: null, bis: null });
+    expect(r).toHaveLength(2);
+  });
+
+  it("sans nom OU sans A-Nummer → aucun regroupement (jamais d'attribution large)", () => {
+    expect(boxenGleicherBaustelle(weeks, {}, null, { titel: "Speyer Bf", anr: "" })).toEqual([]);
+    expect(boxenGleicherBaustelle(weeks, {}, null, { titel: "", anr: "A-4711" })).toEqual([]);
+  });
+
+  it("boxenNachWoche regroupe par semaine (updateWeek n'en touche qu'une)", () => {
+    const r = boxenGleicherBaustelle(weeks, {}, null, { titel: "Speyer Bf", anr: "A-4711" });
+    const m = boxenNachWoche(r);
+    expect([...m.keys()].sort()).toEqual([0, 1]);
+    expect(m.get(0)).toHaveLength(1);
   });
 });

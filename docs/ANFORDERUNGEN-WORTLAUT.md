@@ -237,3 +237,36 @@ ADMINISTRATOR : accès à TOUT dans l'app et à TOUS les profils de n'importe qu
    traçable et pouvoir y répondre (déposer le LN) depuis son profil ; les
    Anfragen existantes et le cycle LN doivent former UN SEUL concept cohérent
    — à RESTRUCTURER, pas à empiler.]
+
+« et tout doit egalement supdate dans le baustele box et sur le wochenplan..quand un rechnung est zugeordet ou un Ln zugeordnet..tout doit s update partt »
+
+[→ (17) PROPAGATION UNIVERSELLE : dès qu'un LN OU une RECHNUNG est zugeordnet,
+   TOUT doit se mettre à jour PARTOUT et immédiatement — le BAUSTELLEN-BOX
+   (Postfach du chantier) ET le WOCHENPLAN (haken LN/RE de la mosaïque), sans
+   rechargement ni action supplémentaire.]
+
+« recoivent le Anummer sur le Einsatzeiraum..(a preciser) »
+
+[→ (18) L'attribution par A-NUMMER porte sur un EINSATZZEITRAUM À PRÉCISER :
+   le LN-Manager indique la période (vraies dates von→bis) et TOUTES les
+   Baustellenboxen portant cette A-Nummer DANS CETTE PÉRIODE reçoivent le LN —
+   à travers TOUTES les semaines, pas seulement la semaine affichée.]
+
+« tout les chantier yanatle meme nom et le meme Anummer sur le einsatzzeitraum pogrammer recoivent le meme LN ou le RE upload »
+
+[→ (19) CRITÈRE EXACT de l'attribution groupée : TOUS les chantiers ayant
+   LE MÊME NOM **ET** LA MÊME A-NUMMER, sur l'EINSATZZEITRAUM PROGRAMMÉ,
+   reçoivent le MÊME LN — et de même pour la RECHNUNG (RE) uploadée.
+   Vaut à travers TOUTES les semaines concernées par la période.]
+
+[DÉCISIONS 24.07 (questions posées à Wilfrid) :
+  · regroupement = NOM **ET** A-NUMMER (les deux doivent correspondre) ;
+  · Einsatzzeitraum = DATES LIBRES von→bis (peut couvrir plusieurs semaines).]
+
+« voila la bonne formulation plutot tout les chantier ayant le meme nom et le meme Anummer sur le einsatzzeitraum pogrammer lors de l upload du Rechnung ou du LN recoivent le meme LN ou le RE upload »
+
+[→ (19-FINAL, remplace la formulation précédente) : le regroupement se fait
+   AU MOMENT DE L'UPLOAD. Quand le LN-Manager uploade un LN **ou** une
+   RECHNUNG en précisant l'EINSATZZEITRAUM, TOUS les chantiers ayant
+   LE MÊME NOM **ET** LA MÊME A-NUMMER sur cette période reçoivent
+   automatiquement ce même LN / cette même RE — à travers toutes les semaines.]

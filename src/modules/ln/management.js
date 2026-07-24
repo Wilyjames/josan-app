@@ -642,3 +642,71 @@ export const VERLAUF_LABEL = {
 };
 export const verlaufMeta = (aktion) =>
   VERLAUF_LABEL[aktion] || { label: aktion || "Aktion", ic: "•", farbe: "slate" };
+
+// ============================================================
+//  Wortlaut 24.07 (19-FINAL) : « tous les chantiers ayant le MÊME NOM et la
+//  MÊME A-NUMMER sur le Einsatzzeitraum programmé, lors de l'upload du
+//  Rechnung ou du LN, reçoivent le même LN ou le RE upload. »
+//
+//  Décisions actées avec Wilfrid : regroupement = NOM **ET** A-Nummer (les
+//  deux) ; Einsatzzeitraum = DATES LIBRES von→bis.
+//
+//  Pourquoi une fonction à part : les attributions groupées existantes
+//  (zeitraumAufAlleAnwenden / lnAnrAnwenden) ne balayaient QUE la semaine
+//  affichée et raisonnaient en INDEX DE JOUR (0-6) — un chantier courant sur
+//  plusieurs semaines n'était donc coché que sur la semaine à l'écran, alors
+//  que l'app promet « la A-Nummer est la clé universelle du chantier ».
+// ============================================================
+
+/** Normalisation de comparaison : insensible à la casse, aux accents et aux
+ *  espaces multiples — « Kaiserslautern  Hbf » = « kaiserslautern hbf ». */
+const DIAKRITIKA = new RegExp("[\u0300-\u036f]", "g");
+const vergleichbar = (s) => clean(s).toLowerCase()
+  .normalize("NFD").replace(DIAKRITIKA, "").replace(/\s+/g, " ");
+
+/** Toutes les Baustellenboxen de TOUTES les semaines qui portent le même nom
+ *  ET la même A-Nummer, dont les jours zählenden tombent dans [von, bis]
+ *  (vraies dates — la période peut franchir les semaines).
+ *  Retourne chaque box enrichie de { wi, tag, gedeckteTage, vollGedeckt }.
+ *  von/bis absents = aucune borne de ce côté. */
+export function boxenGleicherBaustelle(weeks, lnState, sd, { titel, anr, von, bis } = {}) {
+  const T = vergleichbar(titel);
+  const A = clean(anr);
+  if (!T || !A) return []; // les DEUX critères sont exigés (décision 24.07)
+  const grenze = (x, ende) => {
+    if (!x) return ende ? Infinity : -Infinity;
+    const d = x instanceof Date ? new Date(x) : new Date(String(x));
+    if (isNaN(d.getTime())) return ende ? Infinity : -Infinity;
+    d.setHours(ende ? 23 : 0, ende ? 59 : 0, ende ? 59 : 0, ende ? 999 : 0);
+    return d.getTime();
+  };
+  const lo = grenze(von, false), hi = grenze(bis, true);
+  const out = [];
+  (weeks || []).forEach((w, wi) => {
+    lnBaustellenboxen(w, lnState, sd).forEach((box) => {
+      if (!box.zaehlt) return;
+      if (vergleichbar(box.title) !== T) return;
+      const gedeckteTage = (box.zaehlendTage || []).filter((d) => {
+        const t = (box.tage || []).find((x) => x.d === d);
+        if (!t || clean(t.anr) !== A) return false;
+        const ts = t.dd instanceof Date ? t.dd.getTime() : null;
+        return ts == null ? true : (ts >= lo && ts <= hi);
+      });
+      if (!gedeckteTage.length) return;
+      out.push({ ...box, wi, tag: w.tag, gedeckteTage,
+        vollGedeckt: gedeckteTage.length === (box.zaehlendTage || []).length });
+    });
+  });
+  return out;
+}
+
+/** Regroupement par semaine — l'application du haken passe par updateWeek(wi),
+ *  qui ne touche qu'UNE semaine à la fois. */
+export function boxenNachWoche(boxen) {
+  const m = new Map();
+  for (const b of boxen || []) {
+    if (!m.has(b.wi)) m.set(b.wi, []);
+    m.get(b.wi).push(b);
+  }
+  return m;
+}
