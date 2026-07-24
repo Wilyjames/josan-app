@@ -53,7 +53,12 @@ export function useDatencenter(weeks) {
   const [suche, setSuche] = useState("");
   const [kategorie, setKategorie] = useState(null);
 
-  const einst = einstQ.data || { sortFeld: "datum", sortRichtung: "desc", kategorien: null };
+  // Objet stable : recréé à chaque rendu, il ferait retourner tous les useMemo
+  // qui en dépendent (tri, filtre) — donc une liste « qui bouge » à l'écran.
+  const einst = useMemo(
+    () => einstQ.data || { sortFeld: "datum", sortRichtung: "desc", kategorien: null },
+    [einstQ.data]
+  );
   const [papierkorb, setPapierkorb] = useState(false);
   const roh = useMemo(
     () => sammleDokumente({ weeks: weeks || [], ...(quellenQ.data || {}) }),

@@ -46,8 +46,8 @@ export const ERINNER_KEY = "state:erinner";       // relances par TAG_Name (stuf
 export function bestaetigungBackend() {
   if (DEMO) return "kv"; // démo = adapter kv sur la mémoire (recette réelle)
   try {
-    if (typeof localStorage !== "undefined" && localStorage.getItem("v2:read_from") === "tables")
-      return "tables";
+    // Le drapeau LOCAL de recette est purgé au démarrage (backendFlag.js) :
+    // on ne le consulte plus ici, sinon la purge ne protégerait pas ce module.
   } catch { /* localStorage indisponible */ }
   return "kv";
 }

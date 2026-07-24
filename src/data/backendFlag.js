@@ -57,12 +57,32 @@ function ladeKonfig() {
   try { setInterval(lesen, 5 * 60 * 1000); } catch { /* hors navigateur */ }
 }
 
+// ---------------------------------------------------------------------------
+//  PURGE du drapeau de recette (24.07) — CAUSE de « rien ne fonctionne plus ».
+//  Pendant la recette, chaque testeur posait `localStorage v2:read_from=tables`
+//  dans sa console. Ce drapeau LOCAL prime sur la décision d'équipe : après le
+//  rollback (tous les domaines revenus au KV, miroirs vers les tables coupés),
+//  un navigateur ayant gardé le drapeau continuait de LIRE LES TABLES — qui ne
+//  reçoivent plus rien. D'où une cloche vide, un workflow figé… et AUCUNE
+//  erreur en console, puisque le code lisait simplement la mauvaise source.
+//  La recette étant terminée, le drapeau est effacé au démarrage : personne ne
+//  doit dépendre d'une commande console pour retrouver une app fonctionnelle.
+let purgeGemacht = false;
+function purgeRezeptFlag() {
+  if (purgeGemacht) return;
+  purgeGemacht = true;
+  try {
+    if (typeof localStorage === "undefined") return;
+    if (localStorage.getItem("v2:read_from") != null) {
+      localStorage.removeItem("v2:read_from");
+      console.warn("[v2] Recette-Flag »v2:read_from« entfernt — die App liest wieder das KV.");
+    }
+  } catch { /* localStorage indisponible */ }
+}
+
 /** Backend de LECTURE d'un domaine : 'tables' ou 'kv'. */
 export function backendFuer(domain) {
-  try {
-    const v = typeof localStorage !== "undefined" ? localStorage.getItem("v2:read_from") : null;
-    if (v === "tables" || v === "kv") return v;
-  } catch { /* localStorage indisponible */ }
+  purgeRezeptFlag();
   ladeKonfig();
   return konfig && konfig[domain] === "tables" ? "tables" : "kv";
 }

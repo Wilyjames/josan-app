@@ -35,8 +35,8 @@ export const MATERIAL_KEY = "state:material";
 export function materialBackend() {
   if (DEMO) return "kv";
   try {
-    if (typeof localStorage !== "undefined" && localStorage.getItem("v2:read_from") === "tables")
-      return "tables";
+    // Le drapeau LOCAL de recette est purgé au démarrage (backendFlag.js) :
+    // on ne le consulte plus ici, sinon la purge ne protégerait pas ce module.
   } catch { /* localStorage indisponible */ }
   return "kv";
 }

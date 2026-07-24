@@ -125,7 +125,7 @@ export default function DiagnoseView(props) {
   // ---- Synchro (d) ----
   const backend = (() => {
     if (DEMO) return "kv";
-    try { return (typeof localStorage !== "undefined" && localStorage.getItem("v2:read_from") === "tables") ? "tables" : (dualSchreiben() ? "dual" : "kv"); }
+    try { return dualSchreiben() ? "dual" : "kv"; } // le drapeau de recette est purgé au démarrage
     catch { return "kv"; }
   })();
   const sync = synchroStatus({ mode: MODE, demo: DEMO, backend, letzteMessung: new Date().toISOString() });

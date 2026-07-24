@@ -39,8 +39,8 @@ export { FUHRPARK_KEY };                       // Fuhrpark (module fuhrpark, P3)
 export function kraftstoffBackend() {
   if (DEMO) return "kv"; // démo = adapter kv sur la mémoire (recette réelle)
   try {
-    if (typeof localStorage !== "undefined" && localStorage.getItem("v2:read_from") === "tables")
-      return "tables";
+    // Le drapeau LOCAL de recette est purgé au démarrage (backendFlag.js) :
+    // on ne le consulte plus ici, sinon la purge ne protégerait pas ce module.
   } catch { /* localStorage indisponible */ }
   return backendFuer("kraftstoff"); // levier d'équipe (System-Health)
 }
@@ -107,6 +107,14 @@ const kv = {
       betragFreigegeben: null,
     };
     await sSet(FUELREQ_KEY, { ...S, anfragen: [...S.anfragen, neu] });
+    // Correctif 24.07 : une demande deposee n'alertait PERSONNE — le
+    // gestionnaire devait ouvrir l'ecran par hasard pour la decouvrir.
+    await melde({ an: "dispo:kraftstoff", typ: "kraftstoff_anfrage", prioritaet: "wichtig",
+      id: "ks-anfrage:" + neu.id,
+      titel: "Neue Kraftstoff-Anfrage",
+      text: `${clean(neu.name) || "Mitarbeiter"} — ${neu.betragVorschlag != null ? euro(neu.betragVorschlag) : "Betrag offen"}`
+        + (neu.besonderheit ? " · Besondere Fahrt" : ""),
+      ziel: { view: "fuel" } });
     return neu;
   },
 
@@ -338,6 +346,16 @@ const kv = {
       ...S,
       konten: { ...(S.konten || {}), [maId]: { ...((S.konten || {})[maId] || {}), aufrechnungFreigeschaltet: !!an } },
     });
+    // Cela touche le SALAIRE du MA : il doit en être informé, pas le découvrir
+    // sur sa fiche de paie.
+    if (maId) await melde({ an: "ma:" + maId, typ: "kraftstoff_aufrechnung",
+      prioritaet: an ? "wichtig" : "info",
+      id: "ks-aufrechnung:" + maId,
+      titel: an ? "Verrechnung mit dem Lohn freigeschaltet" : "Verrechnung mit dem Lohn aufgehoben",
+      text: an
+        ? "Dein offener Kraftstoff-Saldo darf jetzt mit dem Lohn verrechnet werden."
+        : "Dein Kraftstoff-Saldo wird nicht mehr mit dem Lohn verrechnet.",
+      ziel: { tab: "antr", bereich: "kraftstoff" } });
     return { maId, aufrechnungFreigeschaltet: !!an,
       saldo: saldoAus(S.bewegungen.filter((b) => b.maId === maId)) };
   },
@@ -367,14 +385,42 @@ const kv = {
   },
 
   /** Chat léger par transaction (fil attaché à la transaction). */
+  /** Message sur une transaction (Abweichung / problème sur le Tankbeleg).
+   *  Correctif 24.07 — Wortlaut : « quand le kraftstoff manager ecrit pour
+   *  signaler un abweichung ou un probleme par rapport au beleg qui est
+   *  upload, le mitarbeiter ne recoit pas le message ». Le message était
+   *  simplement DÉPOSÉ dans le fil : aucune notification n'était émise, donc
+   *  le destinataire n'avait AUCUN moyen d'apprendre qu'on lui écrivait — il
+   *  aurait fallu qu'il rouvre le fil par hasard. On notifie désormais dans
+   *  les DEUX sens (le gestionnaire doit aussi voir la réponse du MA). */
   async chatSenden({ transaktionId, von, name, text }) {
     const S = norm(await sGet(FUELREQ_KEY, null));
-    if (!S.transaktionen.some((t) => t.id === transaktionId))
-      throw new Error("Transaktion nicht gefunden");
+    const tx = S.transaktionen.find((t) => t.id === transaktionId);
+    if (!tx) throw new Error("Transaktion nicht gefunden");
     if (!clean(text)) throw new Error("Leere Nachricht");
-    const msg = { id: uid(), transaktionId, von: von || "kraftstoff", name: name || null,
+    const absender = von || "kraftstoff";
+    const msg = { id: uid(), transaktionId, von: absender, name: name || null,
       text: clean(text), createdAt: new Date().toISOString() };
     await sSet(FUELREQ_KEY, { ...S, chats: [...(S.chats || []), msg] });
+
+    const auszug = clean(text).slice(0, 120);
+    const anfrage = S.anfragen.find((a) => a.id === tx.anfrageId);
+    const maId = anfrage && anfrage.maId;
+    if (absender === "ma") {
+      // Réponse du Mitarbeiter → la file du gestionnaire.
+      await melde({ an: "dispo:kraftstoff", typ: "kraftstoff_nachricht", prioritaet: "normal",
+        id: "ks-chat-ma:" + transaktionId,
+        titel: "Antwort zum Tankbeleg",
+        text: `${clean(name) || "Mitarbeiter"}: ${auszug}`,
+        ziel: { view: "fuel" } });
+    } else if (maId) {
+      // Le gestionnaire signale un écart / un problème → le MA doit le savoir.
+      await melde({ an: "ma:" + maId, typ: "kraftstoff_nachricht", prioritaet: "wichtig",
+        id: "ks-chat:" + transaktionId,
+        titel: "Nachricht zu deinem Tankbeleg",
+        text: auszug,
+        ziel: { tab: "antr", bereich: "kraftstoff" } });
+    }
     return msg;
   },
 

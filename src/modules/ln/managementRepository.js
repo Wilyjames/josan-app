@@ -14,7 +14,7 @@
 //    'tables' → RPC P4 (ln_pruefen / ln_neu_zuordnen) EN PLUS, best-effort.
 //  Mode DÉMO : backend 'kv' en mémoire — le banc de recette exerce le code réel.
 // ============================================================
-import { sGet, sSet, DEMO } from "../../lib/storage.js";
+import { sGet, sSet } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
 import { LN_KEY } from "./repository.js";
 import { grundLabel, boxKey, kaestenDerWoche } from "./management.js";
@@ -35,11 +35,10 @@ async function sb() {
   const m = await import("../../supabase.js");
   return m.supabase;
 }
+// Rollback 24.07 : la lecture revient au KV pour tout le monde. Le drapeau
+// local de recette est purgé au démarrage (backendFlag.js) — on ne le lit plus.
 function tablesAktiv() {
-  if (DEMO) return false;
-  try {
-    return typeof localStorage !== "undefined" && localStorage.getItem("v2:read_from") === "tables";
-  } catch { return false; }
+  return false;
 }
 
 // ============================================================

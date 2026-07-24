@@ -26,11 +26,22 @@ describe("backendFuer — priorité des sources", () => {
     expect(backendFuer("notifications")).toBe("kv");
   });
 
-  it("localStorage 'tables' → tables pour TOUS les domaines (recette locale)", async () => {
-    globalThis.localStorage = { getItem: () => "tables", setItem: () => {} };
+  // ROLLBACK 24.07 : la recette est finie. Un navigateur ayant gardé le drapeau
+  // continuait de LIRE les tables — qui ne reçoivent plus rien : cloche vide,
+  // workflow figé, AUCUNE erreur en console. Le drapeau est donc effacé au
+  // démarrage : c'est le correctif de « rien ne fonctionne plus ».
+  it("drapeau de recette 'tables' → purgé au démarrage, retour au kv", async () => {
+    let wert = "tables";
+    const entfernt = [];
+    globalThis.localStorage = {
+      getItem: () => wert,
+      setItem: () => {},
+      removeItem: (k) => { entfernt.push(k); wert = null; },
+    };
     const backendFuer = await frisch();
-    expect(backendFuer("planung")).toBe("tables");
-    expect(backendFuer("chat")).toBe("tables");
+    expect(backendFuer("planung")).toBe("kv");
+    expect(backendFuer("chat")).toBe("kv");
+    expect(entfernt).toContain("v2:read_from");
   });
 
   it("localStorage 'kv' força le repli même si l'équipe est en tables", async () => {
