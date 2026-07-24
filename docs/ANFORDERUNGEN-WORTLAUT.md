@@ -285,3 +285,10 @@ ADMINISTRATOR : accès à TOUT dans l'app et à TOUS les profils de n'importe qu
    (Postfach du chantier), on doit pouvoir IMPORTER les pièces directement
    DEPUIS LE DATENCENTER — choisir un document déjà présent dans le centre et
    le rattacher au chantier, au lieu de le re-téléverser.]
+
+« les documents doivent pouvoir etre visionable , supprimable , modifiable sans que ca ne change les donnes de l application »
+
+[→ (22) Dans le DATENCENTER, chaque document doit être VISIONNABLE (aperçu à
+   l'écran), SUPPRIMABLE et MODIFIABLE — le tout SANS ALTÉRER LES DONNÉES DE
+   L'APPLICATION : ni le haken LN/RE du plan, ni le statut du dossier, ni les
+   montants. Ces actions appartiennent à la COUCHE DOCUMENT, pas au métier.]

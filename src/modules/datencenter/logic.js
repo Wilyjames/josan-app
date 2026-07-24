@@ -175,3 +175,21 @@ export function zaehleNachKategorie(dokumente) {
   for (const d of dokumente || []) z[d.kategorie] = (z[d.kategorie] || 0) + 1;
   return z;
 }
+
+/** Applique la COUCHE DOCUMENT (Wortlaut 24.07, point 22) : renommage,
+ *  re-classement et retrait vivent DANS le centre — jamais dans le domaine
+ *  d'origine. Les données métier restent donc intactes, et l'opération est
+ *  réversible. `papierkorb: true` renvoie au contraire les seuls retirés. */
+export function wendeOverlayAn(dokumente, overlay = {}, { papierkorb = false } = {}) {
+  const out = [];
+  for (const d of dokumente || []) {
+    const o = overlay[d.id];
+    const geloescht = !!(o && o.geloescht);
+    if (geloescht !== papierkorb) continue;
+    out.push(o
+      ? { ...d, name: o.name || d.name, kategorie: o.kategorie || d.kategorie,
+        bearbeitet: !!(o.name || o.kategorie), geloescht }
+      : d);
+  }
+  return out;
+}

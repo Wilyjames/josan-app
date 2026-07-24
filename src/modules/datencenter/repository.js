@@ -20,7 +20,12 @@ import { LN_KEY } from "../ln/repository.js";
 export const DATENCENTER_KEY = "state:datencenter";
 export const DATENCENTER_QK = ["datencenter"];
 
-const LEER = { sortFeld: "datum", sortRichtung: "desc", kategorien: null };
+// `dokumente` : couche DOCUMENT propre au centre (Wortlaut 24.07, point 22).
+// Renommer, re-classer ou retirer un document n'écrit QUE là — jamais dans
+// state:ln / state:fuhrpark / state:verwaltung. Les données métier (haken
+// LN/RE du plan, statuts, montants) restent donc strictement intactes, et
+// l'action est réversible (corbeille).
+const LEER = { sortFeld: "datum", sortRichtung: "desc", kategorien: null, dokumente: {} };
 
 export const datencenterRepository = {
   /** Préférences de tri (jamais d'exception : le centre doit toujours s'ouvrir). */
@@ -35,6 +40,21 @@ export const datencenterRepository = {
     await sSet(DATENCENTER_KEY, neu);
     try { queryClient.invalidateQueries({ queryKey: DATENCENTER_QK }); } catch { /* hors React */ }
     return neu;
+  },
+
+  /** Modifier / retirer / restaurer un document — COUCHE DOCUMENT UNIQUEMENT.
+   *  `patch` : { name?, kategorie?, geloescht? }. Aucune écriture métier :
+   *  la pièce d'origine et son dossier ne bougent pas (Wortlaut 22). */
+  async dokumentSetzen(id, patch) {
+    if (!id) return null;
+    const alt = await this.einstellungen();
+    const vorher = (alt.dokumente || {})[id] || {};
+    const neu = { ...vorher, ...(patch || {}) };
+    // Un patch qui ne dit plus rien ne doit pas laisser d'entrée fantôme.
+    const leer = !neu.name && !neu.kategorie && !neu.geloescht;
+    const dokumente = { ...(alt.dokumente || {}) };
+    if (leer) delete dokumente[id]; else dokumente[id] = neu;
+    return this.einstellungenSpeichern({ dokumente });
   },
 
   /** Les sidecars bruts dont le centre a besoin. Chaque lecture est isolée :

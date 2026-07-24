@@ -7,7 +7,7 @@ import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
 import { aufSchreiben } from "../../lib/storage.js";
 import { datencenterRepository, DATENCENTER_QK } from "./repository.js";
-import { sammleDokumente, sortiereDokumente, filtereDokumente, zaehleNachKategorie } from "./logic.js";
+import { sammleDokumente, sortiereDokumente, filtereDokumente, zaehleNachKategorie, wendeOverlayAn } from "./logic.js";
 
 const QUELLEN_QK = ["datencenter", "quellen"];
 
@@ -54,9 +54,19 @@ export function useDatencenter(weeks) {
   const [kategorie, setKategorie] = useState(null);
 
   const einst = einstQ.data || { sortFeld: "datum", sortRichtung: "desc", kategorien: null };
-  const alle = useMemo(
+  const [papierkorb, setPapierkorb] = useState(false);
+  const roh = useMemo(
     () => sammleDokumente({ weeks: weeks || [], ...(quellenQ.data || {}) }),
     [weeks, quellenQ.data]
+  );
+  // Couche document : renommage / re-classement / retrait — sans toucher au métier.
+  const alle = useMemo(
+    () => wendeOverlayAn(roh, einst.dokumente || {}, { papierkorb }),
+    [roh, einst.dokumente, papierkorb]
+  );
+  const imPapierkorb = useMemo(
+    () => wendeOverlayAn(roh, einst.dokumente || {}, { papierkorb: true }).length,
+    [roh, einst.dokumente]
   );
   const zaehler = useMemo(() => zaehleNachKategorie(alle), [alle]);
   const sichtbar = useMemo(() => sortiereDokumente(
@@ -66,7 +76,8 @@ export function useDatencenter(weeks) {
 
   return {
     laedt: einstQ.isLoading || quellenQ.isLoading,
-    alle, sichtbar, zaehler,
+    alle, sichtbar, zaehler, papierkorb, setPapierkorb, imPapierkorb,
+    dokumentSetzen: (id, patch) => datencenterRepository.dokumentSetzen(id, patch),
     suche, setSuche, kategorie, setKategorie,
     einst,
     sortSetzen: (feld, richtung) => datencenterRepository.einstellungenSpeichern({ sortFeld: feld, sortRichtung: richtung }),

@@ -22,15 +22,37 @@ const datumLabel = (iso) => {
 export default function DatencenterView({ data, toast }) {
   const dz = useDatencenter((data && data.weeks) || []);
   const [ordnen, setOrdnen] = useState(false);
+  const [ansicht, setAnsicht] = useState(null);   // { dok, datei } — aperçu
+  const [bearbeiten, setBearbeiten] = useState(null); // { id, name, kategorie }
   const reihenfolge = kategorieReihenfolge(dz.einst.kategorien);
 
-  const oeffnen = async (d) => {
+  /** VISIONNER (Wortlaut 22) : aperçu à l'écran — images en clair, PDF dans
+   *  la visionneuse du navigateur ; le téléchargement reste possible. */
+  const ansehen = async (d) => {
     if (!d.dateiId) { toast && toast(tt("Zu diesem Eintrag ist keine Datei hinterlegt."), "warn"); return; }
     try {
       const f = await getFile(d.dateiId);
       if (!f || !f.data) { toast && toast(tt("Datei nicht gefunden."), "err"); return; }
-      downloadDataUrl(f.name || d.name, f.data);
+      setAnsicht({ dok: d, datei: f });
     } catch (e) { toast && toast(tt(e.message || "Öffnen fehlgeschlagen"), "err"); }
+  };
+  const herunterladen = (a) => downloadDataUrl((a.datei && a.datei.name) || a.dok.name, a.datei.data);
+
+  /** RETIRER / RESTAURER — n'écrit QUE la couche document du centre : la
+   *  pièce d'origine, son dossier et les données métier restent intacts. */
+  const entfernen = async (d) => {
+    if (!confirm(tt("Aus dem Datencenter entfernen? Die Originaldatei und alle Daten der App bleiben unverändert."))) return;
+    await dz.dokumentSetzen(d.id, { geloescht: true });
+    toast && toast(tt("Aus dem Datencenter entfernt — Daten der App unverändert."));
+  };
+  const wiederherstellen = async (d) => {
+    await dz.dokumentSetzen(d.id, { geloescht: false });
+    toast && toast(tt("Wiederhergestellt"));
+  };
+  const bearbeitenSpeichern = async () => {
+    await dz.dokumentSetzen(bearbeiten.id, { name: bearbeiten.name, kategorie: bearbeiten.kategorie });
+    setBearbeiten(null);
+    toast && toast(tt("Gespeichert — nur im Datencenter, die App-Daten bleiben unverändert."));
   };
 
   // Réordonner les catégories : monter/descendre (persisté).
@@ -51,6 +73,9 @@ export default function DatencenterView({ data, toast }) {
           <span className="grow" />
           <button className="btn-ghost sm no-print" onClick={() => setOrdnen((v) => !v)}>
             ⇅ {tt("Kategorien ordnen")}</button>
+          <button className={"btn-ghost sm no-print" + (dz.papierkorb ? " fp-typ-on" : "")}
+            onClick={() => dz.setPapierkorb(!dz.papierkorb)}>
+            🗑 {tt("Papierkorb")}{dz.imPapierkorb ? ` (${dz.imPapierkorb})` : ""}</button>
         </div>
         <div className="sec-b">
           <div className="hint">{tt("Alle Dokumente der App an einem Ort — automatisch nach Herkunft klassiert. Sortierung und Reihenfolge der Kategorien sind frei einstellbar und bleiben gespeichert.")}</div>
@@ -110,14 +135,23 @@ export default function DatencenterView({ data, toast }) {
                 {dz.sichtbar.map((d) => (
                   <tr key={d.id}>
                     <td><span className="wchip">{katMeta(d.kategorie).ic} {tt(katMeta(d.kategorie).label)}</span></td>
-                    <td className="b">{d.name}</td>
+                    <td className="b">{d.name}
+                      {d.bearbeitet && <span className="wchip blue" style={{ marginLeft: 6 }}>{tt("bearbeitet")}</span>}</td>
                     <td>{d.bezug || "—"}</td>
                     <td>{datumLabel(d.datum)}</td>
                     <td>{d.wer || "—"}</td>
                     <td className="no-print">
                       {d.dateiId
-                        ? <button className="linkbtn" onClick={() => oeffnen(d)}>📎 {tt("Öffnen")}</button>
+                        ? <button className="linkbtn" onClick={() => ansehen(d)}>👁 {tt("Ansehen")}</button>
                         : <span className="fns">{tt("ohne Datei")}</span>}
+                      {" "}
+                      {dz.papierkorb
+                        ? <button className="linkbtn" onClick={() => wiederherstellen(d)}>↩ {tt("Wiederherstellen")}</button>
+                        : <>
+                          <button className="linkbtn" onClick={() => setBearbeiten({ id: d.id, name: d.name, kategorie: d.kategorie })}>✎ {tt("Bearbeiten")}</button>
+                          {" "}
+                          <button className="linkbtn del" onClick={() => entfernen(d)}>🗑</button>
+                        </>}
                     </td>
                   </tr>
                 ))}
@@ -125,6 +159,64 @@ export default function DatencenterView({ data, toast }) {
             </div>}
         </div>
       </section>
+
+      {/* VISIONNER — aperçu à l'écran (Wortlaut 22) */}
+      {ansicht &&
+        <div className="modal-bg" onClick={(e) => e.target === e.currentTarget && setAnsicht(null)}>
+          <div className="modal" style={{ maxWidth: 900 }}>
+            <div className="modal-h">
+              <span className="antrag-ic" style={{ background: "#2C6BED" }}>👁</span>
+              <b>{ansicht.dok.name}</b>
+              <button className="m-x" onClick={() => setAnsicht(null)}>{tt("×")}</button>
+            </div>
+            <div style={{ padding: "12px 18px" }}>
+              <div className="fns" style={{ marginBottom: 8 }}>
+                {katMeta(ansicht.dok.kategorie).ic} {tt(katMeta(ansicht.dok.kategorie).label)}
+                {ansicht.dok.bezug ? ` · ${ansicht.dok.bezug}` : ""} · {datumLabel(ansicht.dok.datum)}
+              </div>
+              {/^data:image\//.test(ansicht.datei.data || "")
+                ? <img src={ansicht.datei.data} alt={ansicht.dok.name}
+                    style={{ maxWidth: "100%", maxHeight: "60vh", borderRadius: 8 }} />
+                : <object data={ansicht.datei.data} type="application/pdf"
+                    style={{ width: "100%", height: "60vh", borderRadius: 8 }}>
+                    <div className="hint">{tt("Vorschau nicht möglich — bitte herunterladen.")}</div>
+                  </object>}
+              <div className="m-actions">
+                <button className="btn-ghost" onClick={() => setAnsicht(null)}>{tt("Schließen")}</button>
+                <button className="btn-prim" style={{ width: "auto" }}
+                  onClick={() => herunterladen(ansicht)}>⤓ {tt("Herunterladen")}</button>
+              </div>
+            </div>
+          </div>
+        </div>}
+
+      {/* MODIFIER — nom et catégorie, DANS LE CENTRE uniquement */}
+      {bearbeiten &&
+        <div className="modal-bg" onClick={(e) => e.target === e.currentTarget && setBearbeiten(null)}>
+          <div className="modal">
+            <div className="modal-h">
+              <span className="antrag-ic" style={{ background: "#2C6BED" }}>✎</span>
+              <b>{tt("Dokument bearbeiten")}</b>
+              <button className="m-x" onClick={() => setBearbeiten(null)}>{tt("×")}</button>
+            </div>
+            <div style={{ padding: "12px 18px 20px" }}>
+              <label className="lbl">{tt("Name")}
+                <input className="inp" value={bearbeiten.name}
+                  onChange={(e) => setBearbeiten({ ...bearbeiten, name: e.target.value })} /></label>
+              <label className="lbl">{tt("Kategorie")}
+                <select className="inp" value={bearbeiten.kategorie}
+                  onChange={(e) => setBearbeiten({ ...bearbeiten, kategorie: e.target.value })}>
+                  {KATEGORIEN.map((k) => <option key={k.id} value={k.id}>{k.ic} {tt(k.label)}</option>)}
+                </select></label>
+              <div className="hint" style={{ marginTop: 8 }}>
+                {tt("Gilt nur im Datencenter: das Originaldokument, seine Akte und alle Daten der App bleiben unverändert.")}</div>
+              <div className="m-actions">
+                <button className="btn-ghost" onClick={() => setBearbeiten(null)}>{tt("Abbrechen")}</button>
+                <button className="btn-prim" style={{ width: "auto" }} onClick={bearbeitenSpeichern}>{tt("Speichern")}</button>
+              </div>
+            </div>
+          </div>
+        </div>}
     </div>
   );
 }
