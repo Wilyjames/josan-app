@@ -407,11 +407,13 @@ export const planungRepository = {
   async writeWeek(tag, week) {
     const backend = planungBackend();
     if (backend === "tables") {
+      // ORDRE VOULU : le KV D'ABORD (il ne peut pas échouer côté droits) —
+      // la saisie n'est JAMAIS perdue et reste rejouable par le backfill.
+      // Puis les tables, qui sont la source LUE : si elles refusent (droit
+      // manquant, contrainte), l'erreur REMONTE à l'utilisateur au lieu de
+      // lui laisser croire que c'est enregistré alors qu'il ne le reverra pas.
+      await kv.writeWeek(tag, week);
       await queueTablesWrite(tag, week);
-      // Miroir KV inverse (bascule 24.07) : le cahier reste à jour tant que
-      // la bascule n'est pas définitive — rollback d'équipe sans perte, et
-      // les navigateurs encore en lecture KV voient les modifications.
-      kv.writeWeek(tag, week).catch((e) => logSyncFehler(tag, e));
       return;
     }
     await kv.writeWeek(tag, week);
