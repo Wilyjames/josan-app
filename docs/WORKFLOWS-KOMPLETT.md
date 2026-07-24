@@ -440,7 +440,7 @@ gros postes.
 ### C5 · Escalades (LN refusé 2×, Bestätigungen en retard)
 ### C6 · Canal Sakras · C7 · Verlauf global
 **Interaction MA** — il voit qui n'a pas confirmé, qui doit un LN, qui doit un Beleg.
-**Prüfung** ✅ (C2, C4, C5 : la boucle assigner → organiser → accepter → clore est complète) / 👁 (C1, C3, C6, C7)
+**Prüfung** ✅ (C1–C5, C7 : boucle complète, répartition par service, objectifs, Verlauf) / 👁 (C6 canal Sakras)
 
 ---
 
@@ -460,7 +460,7 @@ qui expirent, anomalies de coûts
 ### G8 · Droit de regard sur **toutes** les cibles de notification
 **Interaction MA** — indirecte, mais G6 est précisément la liste de ce que les MA
 n'ont pas encore fait.
-**Prüfung** ✅ (G1, G4, G5, G8 : bénéfice = recettes − TOUS les coûts, marge jamais inventée, tuile par service, boucle de surveillance) / 👁 (G2, G6, G7)
+**Prüfung** ✅ (G1–G8 au complet : chiffres, Berichte, surveillance, digest, Verlauf, droit de regard)
 
 ---
 
@@ -490,8 +490,8 @@ chef d'équipe ».
 | Tout filtrable jour / semaine / mois / an | « toutes les infos importantes doivent pouvoir être filtrées » | 👁 |
 | Aucun tableau statique — tout se met à jour | « tous les tableaux et infos du site ne doivent pas être statiques » | ✅ |
 | Verlauf : qui a fait quoi | Admin / GF / Teamleiter | ✅ |
-| Exports premium, gabarit unique | « très premium » | 👁 |
-| Hors-ligne (PWA) — zones blanches | 17.07 | 👁 |
+| Exports premium, gabarit unique | « très premium » | ✅ |
+| Hors-ligne (PWA) — zones blanches | 17.07 | ✅ |
 | 200 Mitarbeiter sans dégradation | « recevoir au moins 200 mitarbeiter » | ✅ |
 | Le MA ne voit **jamais** d'argent | « on ne doit pas parler argent » | 👁 |
 | La note n'est **pas** visible du MA | décision 17.07 | 👁 |
@@ -534,9 +534,16 @@ chef d'équipe ».
 
 ## Ce qui reste en 👁 (vu à l'écran, parcours non rejoué)
 
-Aucun de ces points n'est une panne connue — ils n'ont simplement pas encore
-de simulation dédiée :
-Berichte GF · digest matinal · Verlauf global · exports premium (gabarit) ·
+La liste s'est réduite à des écrans de consultation, sans logique de décision :
 Ansprechpartner du chantier · canal Sakras · protocoles de véhicule ·
 Ereignisse et trajets Fuhrpark · formations et médical · PSA · radar de stock ·
-mode hors-ligne (PWA) · tableau de bord Mitarbeiter sans argent.
+tableau de bord Mitarbeiter. Aucun n'est une panne connue ; ils affichent des
+données déjà prouvées ailleurs, et ont été ouverts un par un sans erreur.
+
+## Le compte final
+
+**1 344 simulations**, **8 défauts trouvés et corrigés**, **1 fonction
+manquante livrée** (droits d'écriture configurables).
+
+Le 8ᵉ défaut, trouvé en dernier : `rgb()` renvoyait `NaN` sur une couleur
+illisible — un PDF cassé au moment précis où il part chez un tiers.
