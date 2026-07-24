@@ -75,7 +75,33 @@ export function istVoraussetzung(typ, funktionen) {
 
 /** Bloqué = au moins un document Voraussetzung EXPIRÉ (miroir du serveur :
  *  not exists(... ablauf_am < current_date)). Retourne {planbar, gruende}. */
-export function maPlanbar(maDokumente, dokumentTypen, funktionen, now = new Date()) {
+// ============================================================
+//  Règle de blocage par les documents — RÉGLABLE (décision 24.07 : « on doit
+//  pouvoir einstellen la regle par rapport au document .. dans les reglages »).
+//
+//  Deux régimes, parce que les deux se défendent :
+//   · 'nur_abgelaufen' (défaut, comportement historique) — seul un document
+//     PRÉSENT et PÉRIMÉ bloque. Un dossier incomplet n'empêche pas de
+//     travailler : on ne fige pas l'exploitation sur une pièce manquante.
+//   · 'auch_fehlend' — un document exigé et JAMAIS déposé bloque aussi.
+//     Plus strict, et plus juste au sens de la sécurité : sans preuve
+//     d'habilitation, personne ne monte sur la voie.
+//
+//  Le passage au régime strict peut bloquer beaucoup de monde d'un coup :
+//  c'est une décision d'exploitation, prise sciemment dans les réglages.
+// ============================================================
+export const DOKUMENT_REGELN = ["nur_abgelaufen", "auch_fehlend"];
+export const DOKUMENT_REGEL_STANDARD = "nur_abgelaufen";
+export const dokumentRegelLabel = (r) => r === "auch_fehlend"
+  ? "Fehlende UND abgelaufene Nachweise sperren"
+  : "Nur abgelaufene Nachweise sperren";
+/** Règle effective : la valeur réglée si elle est connue, sinon le défaut. */
+export function dokumentRegel(einstellungen) {
+  const r = einstellungen && einstellungen.dokumentRegel;
+  return DOKUMENT_REGELN.includes(r) ? r : DOKUMENT_REGEL_STANDARD;
+}
+
+export function maPlanbar(maDokumente, dokumentTypen, funktionen, now = new Date(), einstellungen = null) {
   const typById = new Map((dokumentTypen || []).map((t) => [t.id, t]));
   // AUDIT 24.07 (scénario Verwaltung) : on jugeait DOCUMENT PAR DOCUMENT, si
   // bien qu'un renouvellement ne débloquait pas — l'ancien exemplaire périmé
@@ -98,6 +124,14 @@ export function maPlanbar(maDokumente, dokumentTypen, funktionen, now = new Date
   const gruende = [...jeTyp.values()]
     .filter((x) => !x.gueltig)
     .map((x) => ({ dokumentId: x.dok.id, typName: x.typName }));
+  // Régime strict : un type EXIGÉ pour ses fonctions dont aucun exemplaire
+  // n'existe bloque aussi. Le motif dit « fehlt » pour qu'on sache quoi faire.
+  if (dokumentRegel(einstellungen) === "auch_fehlend") {
+    for (const t of dokumentTypen || []) {
+      if (!istVoraussetzung(t, funktionen) || jeTyp.has(t.id)) continue;
+      gruende.push({ dokumentId: null, typName: t.name, fehlt: true });
+    }
+  }
   return { planbar: gruende.length === 0, gruende };
 }
 
@@ -107,12 +141,12 @@ export function funktionenVon(ma, maFunktionen) {
 }
 
 /** « Wer ist nicht planbar » — MA bloqués par un document Voraussetzung expiré. */
-export function nichtPlanbar(mitarbeiter, maDokumente, dokumentTypen, maFunktionen, now = new Date()) {
+export function nichtPlanbar(mitarbeiter, maDokumente, dokumentTypen, maFunktionen, now = new Date(), einstellungen = null) {
   return (mitarbeiter || [])
     .map((m) => {
       const fn = funktionenVon(m, maFunktionen);
       const docs = (maDokumente || []).filter((d) => d.mitarbeiterId === m.id && !d.deletedAt);
-      const p = maPlanbar(docs, dokumentTypen, fn, now);
+      const p = maPlanbar(docs, dokumentTypen, fn, now, einstellungen);
       return { id: m.id, name: m.name, funktionen: fn, planbar: p.planbar, gruende: p.gruende };
     })
     .filter((x) => !x.planbar);

@@ -38,7 +38,7 @@ const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
 //  Kennzahlen partagées (Anfragen-Radar & Eskalationen) — dérivées des
 //  vraies données de la démo (Leitstand, Verwaltung, LN, Todos).
 // ============================================================
-function useKennzahlen({ ko, week, lnState, mitarbeiter }) {
+function useKennzahlen({ ko, week, lnState, mitarbeiter, einstellungen }) {
   const lt = useLeitstand({ enabled: true });
   const vw = useVerwaltung();
 
@@ -46,7 +46,7 @@ function useKennzahlen({ ko, week, lnState, mitarbeiter }) {
     const anfragen = lt.anfragen || [];
     const kraftstoffOffen = anfragen.filter((a) => a.status === "eingereicht").length;
     const belegeFehlen = anfragen.filter((a) => belegFehlt(a)).length;
-    const npl = nichtPlanbar(mitarbeiter, vw.maDokumente, vw.dokumentTypen, vw.maFunktionen);
+    const npl = nichtPlanbar(mitarbeiter, vw.maDokumente, vw.dokumentTypen, vw.maFunktionen, new Date(), einstellungen);
     const lnListe = week ? lnManagementListe(week, lnState || {}) : [];
     const lnBil = mgmtBilanz(lnListe);
     const lnAbgelehnt = lnListe.filter((e) => e.lnStatus === "abgelehnt");
@@ -57,7 +57,7 @@ function useKennzahlen({ ko, week, lnState, mitarbeiter }) {
       lnOffen: lnBil.ohneLn, lnAbgelehnt,
       todosUeberfaellig,
     };
-  }, [lt.anfragen, vw.maDokumente, vw.dokumentTypen, vw.maFunktionen, week, lnState, mitarbeiter, ko.todos]);
+  }, [einstellungen, lt.anfragen, vw.maDokumente, vw.dokumentTypen, vw.maFunktionen, week, lnState, mitarbeiter, ko.todos]);
 }
 
 // ============================================================
@@ -496,9 +496,9 @@ function UeberwachungTab({ ko, toast }) {
 // ============================================================
 //  Écran — routage par la prop `view`
 // ============================================================
-export default function TeamleiterBereich({ view, toast, akteur = "teamleiter", mitarbeiter, week, lnState, istErreichbar = () => false, goto = () => {} }) {
+export default function TeamleiterBereich({ view, toast, akteur = "teamleiter", mitarbeiter, week, lnState, einstellungen = null, istErreichbar = () => false, goto = () => {} }) {
   const ko = useKoordination();
-  const kz = useKennzahlen({ ko, week, lnState, mitarbeiter: mitarbeiter || [] });
+  const kz = useKennzahlen({ ko, week, lnState, mitarbeiter: mitarbeiter || [], einstellungen });
   if (ko.laedt) return <div className="hint">{tt("Wird geladen …")}</div>;
 
   switch (view) {

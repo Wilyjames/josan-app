@@ -43,10 +43,10 @@ function StatusChip({ status, tage }) {
 // ============================================================
 //  1) DOKUMENTE / SCHEINE — registre + blocage planbar
 // ============================================================
-function DokumenteTab({ vw, mitarbeiter, toast }) {
+function DokumenteTab({ vw, mitarbeiter, toast, einstellungen }) {
   const now = new Date();
   const [maId, setMaId] = useState((mitarbeiter[0] && mitarbeiter[0].id) || "");
-  const gesperrt = nichtPlanbar(mitarbeiter, vw.maDokumente, vw.dokumentTypen, vw.maFunktionen, now);
+  const gesperrt = nichtPlanbar(mitarbeiter, vw.maDokumente, vw.dokumentTypen, vw.maFunktionen, now, einstellungen);
   const baldAb = laeuftAbListe(vw.maDokumente, vw.dokumentTypen, mitarbeiter, now);
 
   return (
@@ -902,7 +902,7 @@ function PsaKleidungTab({ vw, toast }) {
 // ============================================================
 //  Écran — routage par la prop `view`
 // ============================================================
-export default function VerwaltungBereich({ view, mitarbeiter, toast, akteur, baustellen = [] }) {
+export default function VerwaltungBereich({ view, mitarbeiter, toast, akteur, baustellen = [], einstellungen = null }) {
   const vw = useVerwaltung();
   const ma = mitarbeiter || [];
   if (vw.laedt) return <div className="hint">{tt("Wird geladen …")}</div>;
@@ -914,6 +914,6 @@ export default function VerwaltungBereich({ view, mitarbeiter, toast, akteur, ba
     case "psakleidung":  return <PsaKleidungTab vw={vw} toast={toast} />;
     case "medizinisch":  return <MedizinischTab vw={vw} mitarbeiter={ma} toast={toast} akteur={akteur} />;
     case "dokumente":
-    default:             return <DokumenteTab vw={vw} mitarbeiter={ma} toast={toast} />;
+    default:             return <DokumenteTab vw={vw} mitarbeiter={ma} toast={toast} einstellungen={einstellungen} />;
   }
 }

@@ -73,7 +73,8 @@ function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter })
     const anfragen = lt.anfragen || [];
     const kraftstoffOffen = anfragen.filter((a) => a.status === "eingereicht").length;
     const belegeFehlen = anfragen.filter((a) => belegFehlt(a)).length;
-    const npl = nichtPlanbar(mitarbeiter, vw.maDokumente, vw.dokumentTypen, vw.maFunktionen);
+    const npl = nichtPlanbar(mitarbeiter, vw.maDokumente, vw.dokumentTypen, vw.maFunktionen,
+      new Date(), (data && data.stammdaten) || null);
     const dokAb = laeuftAbListe(vw.maDokumente, vw.dokumentTypen, mitarbeiter);
     const lnListe = week ? lnManagementListe(week, lnState || {}) : [];
     const lnBil = mgmtBilanz(lnListe);
