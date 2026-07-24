@@ -6,10 +6,18 @@
 //  dépendance à sens unique antraege → notation (pas de cycle).
 // ============================================================
 import { sGet, sSet, DEMO } from "../../lib/storage.js";
+import { notificationsRepository } from "../notifications/repository.js";
 import { queryClient } from "../../data/queryClient.js";
 import { clean } from "../../lib/format.js";
 import { antragFehler, puenktlichkeit } from "./logic.js";
 import { notationRepository } from "../notation/repository.js";
+
+/** Notification best-effort : une cloche muette ne fait jamais échouer
+ *  l'action métier (miroir des benachrichtige_* serveur). */
+async function melde(n) {
+  try { await notificationsRepository.sende(n); }
+  catch (e) { console.warn("[antraege] notification", e); }
+}
 
 export const SONSTIGE_KEY = "state:sonstige_antraege";
 
@@ -54,6 +62,16 @@ const kv = {
       createdAt: jetzt(), updatedAt: jetzt(),
     };
     await sSet(SONSTIGE_KEY, { ...S, antraege: [...S.antraege, neu] });
+    // AUDIT 24.07 : un Antrag déposé n'alertait PERSONNE — il attendait qu'un
+    // profil ouvre l'écran par hasard. Un Vorschuss ou un Tausch non traité
+    // bloque le Mitarbeiter sans que personne ne le sache.
+    await melde({ an: "dispo:verwaltung", typ: "antrag_neu", prioritaet: "wichtig",
+      id: "antrag:" + neu.id,
+      titel: neu.typ === "vorschuss" ? "Neuer Vorschuss-Antrag" : "Neuer Schichttausch-Antrag",
+      text: `${neu.name || "Mitarbeiter"}`
+        + (neu.typ === "vorschuss" && neu.betrag != null ? ` — ${neu.betrag} €` : "")
+        + (neu.grund ? ` · ${neu.grund}` : ""),
+      ziel: { view: "antr" } });
     return neu;
   },
 
@@ -65,6 +83,18 @@ const kv = {
     const neu = { ...a, status, bearbeitungNotiz: clean(notiz) || null,
       bearbeitetVon: bearbeitetVon || null, updatedAt: jetzt() };
     await sSet(SONSTIGE_KEY, { ...S, antraege: S.antraege.map((x) => x.id === id ? neu : x) });
+    // AUDIT 24.07 : la décision restait dans la liste. Le demandeur devait la
+    // chercher lui-même — et un refus sans motif reçu ne lui apprend rien.
+    if (neu.mitarbeiterId && (status === "genehmigt" || status === "abgelehnt")) {
+      const was = neu.typ === "vorschuss" ? "Vorschuss-Antrag" : "Schichttausch-Antrag";
+      await melde({ an: "ma:" + neu.mitarbeiterId, typ: "antrag_entschieden",
+        prioritaet: status === "abgelehnt" ? "wichtig" : "info",
+        id: "antrag-entscheid:" + neu.id,
+        titel: `${was} ${status === "genehmigt" ? "genehmigt" : "abgelehnt"}`,
+        text: (neu.bearbeitungNotiz ? `Begründung: ${neu.bearbeitungNotiz}.` : "")
+          + (neu.bearbeitetVon ? ` (${neu.bearbeitetVon})` : ""),
+        ziel: { tab: "antr" } });
+    }
     return neu;
   },
 

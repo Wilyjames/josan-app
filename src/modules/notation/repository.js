@@ -7,6 +7,7 @@
 // ============================================================
 import { sGet, sSet, DEMO } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
+import { notificationsRepository } from "../notifications/repository.js";
 import { clean } from "../../lib/format.js";
 import {
   stellungnahmeFehler, verursacherEreignis, puenktlichkeitDelta,
@@ -99,6 +100,23 @@ const kv = {
       S2 = { ...S2, bewertungEreignisse: [...S2.bewertungEreignisse, { id: uid(), ...ev, erstelltVon: neu.erstelltVon || null, createdAt: jetzt() }] };
     }
     await sSet(NOTATION_KEY, S2);
+    // AUDIT 24.07 : une Stellungnahme demandée à un Mitarbeiter ne lui était
+    // signalée par RIEN — donc jamais répondue, et sa note en pâtissait sans
+    // qu'il ait eu la moindre occasion de s'expliquer.
+    if (!alt) {
+      for (const maId of neu.verursacher) {
+        try {
+          await notificationsRepository.sende({
+            an: "ma:" + maId, typ: "stellungnahme_offen", prioritaet: "wichtig",
+            id: "stellungnahme:" + neu.id + ":" + maId,
+            titel: "Stellungnahme erbeten",
+            text: `${neu.betreff}${neu.baustelle ? " · " + neu.baustelle : ""}`
+              + " — bitte kurz schildern, was passiert ist.",
+            ziel: { tab: "antr" },
+          });
+        } catch (e) { console.warn("[notation] notification", e); }
+      }
+    }
     return neu;
   },
 

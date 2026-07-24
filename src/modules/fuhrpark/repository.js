@@ -49,6 +49,29 @@ export function fuhrparkBackend() {
   return "kv";
 }
 
+/** Notification best-effort autour d'une Zuordnung Fahrzeug↔MA. */
+async function meldeZuordnung({ fahrzeug, mitarbeiterId, alterMaId, akteur, von, bis }) {
+  const bez = `${fahrzeug.kennzeichen}${fahrzeug.name ? " · " + fahrzeug.name : ""}`;
+  const zeitraum = von ? ` (${String(von).slice(0, 10)}${bis ? " – " + String(bis).slice(0, 10) : ""})` : "";
+  try {
+    if (mitarbeiterId)
+      await notificationsRepository.sende({ an: "ma:" + mitarbeiterId, typ: "fahrzeug_zugeordnet",
+        prioritaet: "wichtig", id: `fz-zuordnung:${fahrzeug.id}:${mitarbeiterId}`,
+        titel: "Fahrzeug zugeordnet",
+        text: `${bez}${zeitraum} — bitte Zustand prüfen und das Übergabe-Protokoll ausfüllen.`
+          + (akteur ? ` (${akteur})` : ""),
+        ziel: { tab: "profil" } });
+    // Le conducteur PRÉCÉDENT doit savoir qu'il n'a plus la voiture — sinon il
+    // reste comptable d'un véhicule qu'il a rendu.
+    if (alterMaId && alterMaId !== mitarbeiterId)
+      await notificationsRepository.sende({ an: "ma:" + alterMaId, typ: "fahrzeug_entzogen",
+        prioritaet: "info", id: `fz-entzug:${fahrzeug.id}:${alterMaId}`,
+        titel: "Fahrzeug nicht mehr zugeordnet",
+        text: `${bez} ist dir nicht mehr zugeordnet.`,
+        ziel: { tab: "profil" } });
+  } catch (e) { console.warn("[fuhrpark] notification", e); }
+}
+
 const uid = () =>
   (typeof crypto !== "undefined" && crypto.randomUUID)
     ? crypto.randomUUID()
@@ -145,6 +168,9 @@ const kv = {
         { id: uid(), fahrzeugId, mitarbeiterId: neuId, mitarbeiterName,
           ...herkunftFelder(akteur, jetzt) }, jetzt),
     });
+    // AUDIT 24.07 : le conducteur désigné n'était prévenu par RIEN. Il est
+    // pourtant responsable du véhicule (état, carburant, protocole).
+    await meldeZuordnung({ fahrzeug: f, mitarbeiterId: neuId, alterMaId: f.mitarbeiterId || null, akteur });
     return { fahrzeugId, mitarbeiterId: neuId };
   },
 
@@ -163,6 +189,7 @@ const kv = {
     const zuordnungen = zuordnungMitPeriode(S.zuordnungen,
       { id: uid(), fahrzeugId, mitarbeiterId, mitarbeiterName: mitarbeiterName || null,
         von: vonIso, bis: bisIso, ...herkunftFelder(akteur) });
+    await meldeZuordnung({ fahrzeug: f, mitarbeiterId, alterMaId: null, akteur, von: vonIso, bis: bisIso });
     // Nur eine OFFENE Periode (bis leer) verschiebt den aktuellen Fahrer.
     const fahrzeuge = bisIso ? S.fahrzeuge
       : S.fahrzeuge.map((x) => x.id === fahrzeugId ? { ...x, mitarbeiterId: mitarbeiterId || null } : x);
