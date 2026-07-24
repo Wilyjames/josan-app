@@ -13,7 +13,6 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import { MEM, setDemo } from "../lib/storage.js";
 import { notificationsRepository, _resetDemo } from "../modules/notifications/repository.js";
-import { emptyBlock } from "../lib/woche.js";
 import { fuhrparkRepository } from "../modules/fuhrpark/repository.js";
 import { tuevInfo, fahrzeugNutzungssperre, historieVon, wartungFaellig } from "../modules/fuhrpark/logic.js";
 import { kraftstoffRepository } from "../modules/kraftstoff/repository.js";
@@ -21,7 +20,6 @@ import { sammleDokumente, nurMeineKategorien } from "../modules/datencenter/logi
 import { datencenterRepository } from "../modules/datencenter/repository.js";
 
 const TAG = "20.07-26.07";
-const MONTAG = new Date("2026-07-20T00:00:00.000Z").toISOString();
 const ANNA = { id: "ma-anna", name: "Anna Muster" };
 const BERND = { id: "ma-bernd", name: "Bernd Klein" };
 const AKTEUR = "Fuhrpark";
@@ -30,19 +28,6 @@ const glockeMa = (id) => notificationsRepository.list({ art: "ma", id });
 const glockeDispo = (drole) => notificationsRepository.list({ art: "dispo", drole });
 const txt = (n) => (n.titel || "") + " " + (n.text || "");
 const inTagen = (n) => new Date(Date.now() + n * 86400000).toISOString().slice(0, 10);
-
-function macheWoche() {
-  const b = emptyBlock();
-  b.addr = "Bahnhofstr. 1, Speyer";
-  for (let d = 0; d < 5; d++) {
-    b.titles[d] = "Speyer Bf";
-    b.days[d] = { ...b.days[d], uhrzeit: "07:00-15:00", kunde: "DB Netz", anr: "A-4711" };
-  }
-  b.pers = [{ perDay: Array(7).fill(null).map((_, d) => ({
-    funktion: d < 5 ? "150 SA" : "", gemeldet: d < 5 ? ANNA.name : "",
-    abgerechnet: "", auto: d < 5 ? "X" : "" })) }];
-  return { tag: TAG, monday: MONTAG, blocks: [b] };
-}
 
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
