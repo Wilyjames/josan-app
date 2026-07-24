@@ -1,8 +1,10 @@
-# 24 scénarios profonds — 2 par profil
+# Scénarios profonds — 2 par profil, puis les scénarios croisés
 
-> **ÉTAT AU 25.07.2026 — les 24 scénarios sont joués, et verts.**
+> **ÉTAT AU 25.07.2026 — les 24 scénarios de profil sont joués et verts, et
+> trois scénarios croisés s'y ajoutent** (13 · entre Mitarbeiter, 14 · entre
+> bureaux, 15 · l'app dans ses retranchements).
 > Chacun existe comme test exécutable dans `src/__tests__/szenario.*.test.js`
-> et traverse les vrais repositories. Ils ont mis au jour **9 défauts réels**,
+> et traverse les vrais repositories. Ils ont mis au jour **10 défauts réels**,
 > tous corrigés et déployés — aucun n'avait été vu par les 1 300 tests
 > précédents, qui vérifiaient les gestes un par un et jamais la journée
 > entière.
@@ -18,9 +20,16 @@
 > | 7 | Le message WhatsApp du plan n'était pas testable (enfermé dans App.jsx) | Mitarbeiter 1B |
 > | 8 | La remise à zéro effaçait sa PROPRE trace d'audit | Administrator 12A |
 > | 9 | `rgb()` rendait `NaN` — PDF cassé au moment de l'envoi | Exports |
+> | 10 | **`07:00-07:00` était payé 23 h nettes** — une faute de frappe valait une garde de 24 h | Grenzfälle 15C |
 >
 > Une règle est devenue **réglable** plutôt que figée : le blocage de la
 > planification par les documents (souple / strict), dans les Stammdaten.
+>
+> Le défaut n° 10 mérite un mot : il était **documenté** dans les tests comme
+> une « bizarrerie » connue, donc vu, mais jamais jugé. Une heure de fin égale
+> à l'heure de début ne peut pas être une garde de 24 h — l'ArbZG n'en connaît
+> aucune. C'est donc forcément une faute de frappe, et elle vaut désormais
+> **zéro** : visible, plutôt que payée.
 
 > **Pourquoi ce document.** Les audits précédents vérifiaient des maillons :
 > « quand X fait A, Y est-il prévenu ? ». Utile, mais insuffisant. Un maillon
@@ -739,6 +748,131 @@ des 55 écrans ne lève d'erreur.
 le Verlauf de ⑦ nomme l'auteur, la date **et** le motif · la restauration de ⑨
 remet le LN **au bon chantier et au bon jour** · la purge de ⑬ ne touche **aucune**
 donnée métier · après ⑭, une restauration reste possible.
+
+---
+
+# 13. ENTRE MITARBEITER
+
+> Wortlaut 25.07 : « refait les scenario maintenant entre mitarbeiter et aussi
+> entre dispo ». Les douze profils avaient été éprouvés **verticalement** — un
+> profil, du début à la fin. Restait l'horizontale : deux personnes du **même**
+> rang qui partagent un chantier. C'est là que se joue la confidentialité, car
+> il n'y a plus de hiérarchie pour l'arbitrer.
+> Test : `src/__tests__/szenario.13-mitarbeiter-untereinander.test.js`
+
+## A — « Le Schicht partagé : ce que je vois de mon collègue »
+
+Anna et Bernd sont à Speyer lundi. Carla est à Homburg le même jour.
+
+1. L'équipe du lundi se lit depuis le plan : Anna + Bernd. **Carla n'y est pas.**
+2. Anna est **Sakra** : Bernd le lit dans *son* message WhatsApp, avec le numéro.
+3. Anna conduit : son message dit « Du fährst », celui de Bernd dit qui conduit.
+4. Le message de **Carla** ne mentionne ni Speyer ni ses occupants.
+5. Le **salon du Schicht** : Anna et Bernd s'y écrivent.
+6. Le fil **privé** Anna↔Bernd est le même quel que soit celui qui l'ouvre — et
+   ce n'est pas le salon d'équipe.
+7. Les non-lus : **mes propres messages** ne me sont jamais comptés non lus.
+8. Le salon de **chantier** couvre la semaine, pas le jour.
+9. Chacun ne voit que **ses** Schichten dans son app.
+10. Le partenaire de conversation se résout **par son nom**.
+
+**Bilan de vérité** — l'appartenance à une équipe donne accès au salon *et aux
+coordonnées* de cette équipe, à rien d'autre · Carla, à 80 km, ne sait même pas
+que Speyer existe · le fil privé est unique dans les deux sens.
+
+## B — « L'échange de Schicht : Anna passe la main à Bernd »
+
+1. Anna et Bernd **confirment** lundi.
+2. Anna demande un **échange** nommant Bernd — le bureau est prévenu : un
+   échange se **valide**, il ne se décide pas entre collègues.
+3. Tant que ce n'est pas validé, **rien** ne bouge : Anna reste confirmée.
+4. Le bureau accepte → Anna l'apprend **avec** la décision.
+5. Bernd tient les **deux** postes du lundi ; Anna n'y est plus.
+6. La fonction **Sakra** suit le poste, pas la personne.
+7. Le message régénéré de Bernd porte **deux** lundis, le second numéroté
+   « Einsatz 2 » ; celui d'Anna a perdu le lundi et gardé le mardi.
+8. **La confirmation ne se transmet pas avec le poste** : le Schicht que Bernd
+   hérite repart à confirmer, seul le sien reste vert.
+9. Le carburant suit : le conducteur du lundi est désormais Bernd.
+
+**Bilan de vérité** — un échange validé déplace le poste, la fonction, la
+conduite et le message · il ne déplace **jamais** un engagement : personne n'est
+réputé s'être engagé sur un Schicht qu'il n'a pas vu.
+
+## C — « Ce qu'un Mitarbeiter ne doit JAMAIS voir d'un autre »
+
+Carburant (demandes et solde), dette, matériel sorti, notifications
+personnelles, LN d'un chantier, salon d'un Schicht étranger : **neuf cloisons**
+vérifiées une à une. Et la contre-épreuve, tout aussi importante : une annonce
+adressée à **tous** atteint bien tout le monde — la cloison n'est pas un mur.
+
+---
+
+# 14. ENTRE LES BUREAUX
+
+> Chaque bureau avait été éprouvé seul. Mais ils écrivent tous sur la **même**
+> donnée. Ce chapitre cherche trois choses que rien d'autre ne cherchait : qui
+> gagne quand deux services décident le contraire, ce que devient un chiffre
+> qui traverse six bureaux, et où passent les frontières.
+> Test : `src/__tests__/szenario.14-dispo-untereinander.test.js`
+
+## A — « Deux bureaux décident le contraire : qui gagne ? »
+
+1. Anna **refuse** dans l'app · l'Einsatzleitung saisit un « oui » venu de WhatsApp.
+2. Tant que le retour n'est **pas validé**, la décision de l'app tient.
+3. Validé : c'est la **dernière** décision qui gagne — et elle est **tracée**.
+4. Anna reste maîtresse d'elle-même : elle peut re-refuser après.
+5. Un retour WhatsApp **rejeté** ne change jamais rien.
+6. Conflit **Verwaltung ↔ Einsatzleitung** : un congé validé sur un jour planifié.
+7. Conflit **Verwaltung ↔ planification** : document expiré = non planifiable…
+8. …et le **renouvellement** débloque aussitôt, sans intervention d'un tiers.
+9. Conflit **Fuhrpark ↔ Einsatzleitung** : TÜV expiré, pas de conducteur.
+
+**Bilan de vérité** — la préséance est **une seule règle**, la même partout :
+la dernière décision validée gagne, et son auteur est écrit. Aucun bureau ne
+peut annuler silencieusement un autre.
+
+## B — « La chaîne complète : un chantier traverse six bureaux »
+
+Einsatzleitung planifie → Kraftstoff (demande, acceptation, Beleg, différence)
+→ Material (sortie, retour partiel) → LN-Management (LN reçu, accepté, facture
+affectée) → Verwaltung (coût de formation imputé) → Fuhrpark (véhicule et coût)
+→ Einsatzleitung (constat de fin de semaine) → Lohn (le mois se calcule sur ce
+qui **reste**) → Statistiker (rentabilité **avec tous** les coûts remontés) →
+Teamleiter (assignation, réponse, boucle refermée).
+
+**Bilan de vérité** — le chiffre final du Statistiker contient **chacun** des
+coûts saisis en amont par un autre service · aucun n'est compté deux fois ·
+aucun ne disparaît au passage d'un bureau à l'autre.
+
+## C — « Ce qu'un bureau ne doit PAS pouvoir faire chez l'autre »
+
+Qui écrit dans l'Einsatztabelle · le Kraftstoff **lit** tout le Fuhrpark mais
+n'y écrit rien · le matériel appartient à son service et à ceux qui planifient ·
+seule la **direction** déplace ces frontières, l'effet est immédiat, et elle ne
+peut **jamais s'exclure elle-même** · au Datencenter chacun ne voit que son
+domaine · les notifications de domaine ne débordent pas — mais la direction
+garde son droit de regard.
+
+---
+
+# 15. L'APPLICATION DANS SES RETRANCHEMENTS
+
+> Wortlaut 25.07 : « refait encore des scenario encore bien plus approfondie
+> qui teste l app dans ses retranchements ». Les scénarios précédents suivent
+> des journées **normales**. Celui-ci fait l'inverse : il cherche les endroits
+> où l'app devrait casser. Un défaut trouvé ici ne se voit jamais en usage
+> courant — il se voit le jour où il coûte cher.
+> Test : `src/__tests__/szenario.15-grenzfaelle.test.js`
+
+| Bloc | Ce qu'on attaque | Ce qui doit tenir |
+|---|---|---|
+| **A — Le doublon** | réseau hors ligne qui réémet, bouton cliqué deux fois | demande de carburant rejouée = **une** demande · seconde acceptation **refusée**, pas silencieuse · un seul Beleg par transaction · le même fait ne pénalise la note qu'**une** fois · trois clics de réclamation LN = une demande relancée · une cloche à id déterministe **remplace** au lieu d'empiler · un retour de matériel validé deux fois ne rentre qu'une fois |
+| **B — L'ordre** | une action tardive qui contredit la précédente | oui→non→oui→non : le **dernier** compte · modifier le Schicht après confirmation **invalide** la promesse · constat / annulation / re-constat : chaque état est net · une facture réaffectée **quitte** vraiment l'ancien chantier · un LN déplacé deux fois finit au bon endroit en **un** exemplaire · l'écho tardif du serveur n'écrase **jamais** la frappe en cours |
+| **C — Les valeurs limites** | 0, négatif, vide, énorme, accents, apostrophes | aucun `NaN` nulle part · CSV : point-virgule, guillemet, retour à la ligne · DATEV : virgule décimale à 7 chiffres · nom de fichier accentué utilisable · **durée nulle = 0, pas 24 h** (défaut n° 10) · sans recette, aucune marge inventée · un enregistrement muet n'invente pas d'auteur · et les valeurs refusées le sont **avant** d'entrer, avec un motif |
+| **D — Les bords du calendrier** | minuit, changement de mois, 29 février, semaine ISO à cheval sur l'année | une nuit à cheval compte ses heures **une seule** fois · une semaine à cheval sur deux mois range chaque jour dans **son** mois · le 29 février ne fait rien planter |
+| **E — Les cas tordus** | la réalité, telle qu'elle est | la **même** personne deux fois le même jour sur deux chantiers · un nom vide ne crée pas de destinataire fantôme · apostrophes et accents traversent tout · un chantier sans nom ne fait pas **disparaître** ses coûts · une suppression en cascade ne laisse pas d'orphelins · l'arrondi ne dérive pas sur cent lignes · une semaine vide ne casse aucun calcul |
+| **F — Les garde-fous** | peut-on se verrouiller dehors, ou ouvrir les secrets ? | l'Administrator ne peut **pas** être exclu, quoi qu'on écrive · un réglage inexploitable retombe sur la **règle standard** |
 
 ---
 

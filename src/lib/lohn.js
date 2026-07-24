@@ -75,8 +75,15 @@ export const normSd=(sd)=>{sd=mitStandardStammdaten(sd||{});const pr=normPausen(
   istToleranz:(sd&&sd.istToleranz)||15,urlaubTage:(sd&&sd.urlaubTage)||25,pausenregel:pr};};
 export const isSakraFn=(fn)=>{const s=" "+String(fn||"").toUpperCase()+" ";return s.includes("SA-UV")||(/\sSA[\s-]/.test(s)&&!s.includes("SAS"));};
 // Pause = konfigurierbar via Stammdaten (PAUSENREGEL). Standard: ab 5h→30, ab 9h→45, ab 10h→60.
+// AUDIT 25.07 (scénario « retranchements ») : `d<=0 ⇒ +1440` transformait une
+// heure de fin IDENTIQUE à l'heure de début (07:00-07:00, faute de frappe
+// courante) en une garde de 24 h — soit 23 h nettes payées. Aucune Schicht de
+// 24 h n'est légale (ArbZG : 10 h, 12 h à titre exceptionnel), et une saisie
+// « 07:00-07:00 » ne peut donc être qu'une erreur : elle vaut zéro, ce qui la
+// rend visible au lieu de la payer. Le franchissement de minuit (22:00-06:00,
+// d strictement négatif) reste traité comme avant.
 export function netMinutes(von,bis){const a=parseHM(von),b=parseHM(bis);if(a==null||b==null)return 0;
-  let d=b-a;if(d<=0)d+=1440;
+  let d=b-a;if(d===0)return 0;if(d<0)d+=1440;
   return Math.max(0,d-pauseMinFor(d));}
 export const maByName=(sd,name)=>sd.mitarbeiter.find(m=>m.name===name);
 export function rateFor(sd,maId,fn){const l=sd.loehne?.[maId];if(!l)return 0;

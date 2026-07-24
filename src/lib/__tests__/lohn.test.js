@@ -57,8 +57,16 @@ describe("netMinutes — brut moins pause", () => {
   it("4h sans pause", () => {
     expect(netMinutes("07:00", "11:00")).toBe(240);
   });
-  it("BIZARRERIE : heures identiques 07:00-07:00 = poste de 24h (1440 − 60 = 1380)", () => {
-    expect(netMinutes("07:00", "07:00")).toBe(1380);
+  // Corrigé le 25.07 : cette « bizarrerie » était un risque d'ARGENT. Une
+  // faute de frappe (fin identique au début) payait 23 heures nettes. Aucune
+  // Schicht de 24 h n'est légale — c'est donc forcément une erreur de saisie,
+  // et elle vaut zéro pour se faire remarquer plutôt que se faire payer.
+  it("heures identiques 07:00-07:00 = faute de frappe, donc 0 — pas 24 h", () => {
+    expect(netMinutes("07:00", "07:00")).toBe(0);
+  });
+  it("…mais une VRAIE nuit franchit toujours minuit", () => {
+    expect(netMinutes("22:00", "06:00"), "8 h brutes − 30 min de pause").toBe(450);
+    expect(netMinutes("23:30", "00:30"), "une heure après minuit").toBe(60);
   });
   it("entrées non parsables → 0", () => {
     expect(netMinutes("frei", "")).toBe(0);
