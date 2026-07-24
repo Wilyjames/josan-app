@@ -427,8 +427,14 @@ const kv = {
       fahrzeuge: S.fahrzeuge.map((f) => f.id === fz.id
         ? { ...f, mitarbeiterId: p.art === "uebernahme" ? (p.maId || f.mitarbeiterId) : null }
         : f),
+      // AUDIT 24.07 (scénario Fuhrpark) : la Zuordnung créée par le protocole
+      // n'avait NI le nom du conducteur NI son auteur — la fiche du véhicule
+      // affichait alors une période courante anonyme, impossible à imputer.
       zuordnungen: zuordnungenAktualisiert(S.zuordnungen,
-        { fahrzeugId: fz.id, mitarbeiterId: p.art === "uebernahme" ? (p.maId || null) : null },
+        { id: uid(), fahrzeugId: fz.id,
+          mitarbeiterId: p.art === "uebernahme" ? (p.maId || null) : null,
+          mitarbeiterName: p.art === "uebernahme" ? (clean(p.maName) || null) : null,
+          ...herkunftFelder(clean(p.wer) || clean(p.maName)) },
         new Date().toISOString()) });
     // Notification : self-service QR → contrôle par le Manager ; sinon copie au MA.
     const titel = p.art === "uebernahme" ? "Fahrzeug übernommen" : "Fahrzeug zurückgegeben";
@@ -468,7 +474,12 @@ const kv = {
     const status = patch?.panneStatus;
     if (status && !PANNE_STATUS.includes(status)) throw new Error("Unbekannter Status");
     if (status === "geschaetzt" && !(+patch.kosten >= 0)) throw new Error("Kostenschätzung ist Pflicht");
-    if (status === "an_leitung" && !(+(patch.kosten ?? alt.kosten) >= 0)) throw new Error("Zuerst die Kosten schätzen");
+    // AUDIT 24.07 : `+null` vaut 0, donc une panne SANS chiffrage passait pour
+    // « estimée à 0 € » et pouvait être remontée à la direction telle quelle.
+    // On exige une valeur réellement saisie.
+    const kostenJetzt = patch && patch.kosten != null ? patch.kosten : alt.kosten;
+    if (status === "an_leitung" && !(kostenJetzt != null && +kostenJetzt >= 0))
+      throw new Error("Zuerst die Kosten schätzen");
     const neu = { ...alt, ...("kosten" in (patch || {}) ? { kosten: +patch.kosten } : {}),
       ...(patch?.rechnungDateiId ? { rechnungDateiId: patch.rechnungDateiId, rechnungDateiName: patch.rechnungDateiName || null } : {}),
       ...(status ? { panneStatus: status } : {}) };

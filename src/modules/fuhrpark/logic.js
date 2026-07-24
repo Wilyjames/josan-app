@@ -102,11 +102,14 @@ export function fahrzeugFehler(f, vorhandene = []) {
 //  changement clôt la période ouverte (bis=jetzt) et en ouvre une
 //  nouvelle si un MA est nommé. Pure : retourne le nouveau tableau.
 export function zuordnungenAktualisiert(zuordnungen, neu, jetztIso) {
-  const { id, fahrzeugId, mitarbeiterId, mitarbeiterName } = neu || {};
+  const { fahrzeugId, mitarbeiterId, mitarbeiterName } = neu || {};
   const zu = (zuordnungen || []).map((z) =>
     z.fahrzeugId === fahrzeugId && !z.bis ? { ...z, bis: jetztIso } : z);
+  // Comme zuordnungMitPeriode : on repart du rec fourni au lieu de le
+  // reconstruire, sinon zugeordnetVon / zugeordnetAm sont perdus et la
+  // Zuordnung n'a plus d'auteur (Wortlaut : nom + date sur toute Zuordnung).
   if (mitarbeiterId)
-    zu.push({ id, fahrzeugId, mitarbeiterId, mitarbeiterName: mitarbeiterName || null,
+    zu.push({ ...(neu || {}), mitarbeiterName: mitarbeiterName || null,
       von: jetztIso, bis: null });
   return zu;
 }
@@ -165,14 +168,18 @@ export function zuordnungPeriodeFehler({ mitarbeiterId, von, bis } = {}) {
  *                 toucher la période courante (permet d'enregistrer un passé/futur).
  *  Pure : retourne le nouveau tableau. */
 export function zuordnungMitPeriode(zuordnungen, neu) {
-  const { id, fahrzeugId, mitarbeiterId, mitarbeiterName, von, bis } = neu || {};
+  const { fahrzeugId, mitarbeiterId, mitarbeiterName, von, bis } = neu || {};
   let zu = (zuordnungen || []).slice();
+  // AUDIT 24.07 (scénario Fuhrpark) : cette fonction reconstruisait l'objet
+  // champ par champ et JETAIT donc tout le reste — dont zugeordnetVon /
+  // zugeordnetAm. La Zuordnung sur période perdait son auteur, alors que le
+  // Wortlaut l'exige sur TOUTE Zuordnung. On repart du rec fourni.
+  const basis = { ...(neu || {}), mitarbeiterName: mitarbeiterName || null };
   if (!bis) {
     zu = zu.map((z) => z.fahrzeugId === fahrzeugId && !z.bis ? { ...z, bis: von } : z);
-    if (mitarbeiterId)
-      zu.push({ id, fahrzeugId, mitarbeiterId, mitarbeiterName: mitarbeiterName || null, von, bis: null });
+    if (mitarbeiterId) zu.push({ ...basis, bis: null });
   } else if (mitarbeiterId) {
-    zu.push({ id, fahrzeugId, mitarbeiterId, mitarbeiterName: mitarbeiterName || null, von, bis });
+    zu.push({ ...basis, bis });
   }
   return zu;
 }
