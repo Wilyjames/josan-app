@@ -129,7 +129,14 @@ export function useMeineSchichten(name, sd) {
     enabled: !!name,
     queryFn: async () => {
       const tags = (await planungRepository.listWeeks()) || [];
-      const ab = new Date(Date.now() - 36 * 3600000); // J-1 : Anfrage juste après la Schicht
+      // Correctif 24.07 (« le schicht du mitarbeiter n'est pas automatiquement
+      // reconnue dans le anfrage du tank ») : la fenêtre ne remontait que de
+      // 36 h. Or une demande de carburant se fait APRÈS avoir roulé — un MA qui
+      // réclame ses frais 3 jours plus tard ne voyait plus AUCUNE Schicht et
+      // croyait à une panne. On remonte à 21 jours (les Schichten à venir
+      // restent proposées, elles servent à anticiper le plein).
+      const RUECKBLICK_TAGE = 21;
+      const ab = new Date(Date.now() - RUECKBLICK_TAGE * 24 * 3600000);
       const out = [];
       // Correctif 24.07 (« l'Anfrage carburant ne détecte pas les Schichten ») :
       // on parcourait `tags.slice(-8)`. Dès que plan:index dépasse 8 semaines —

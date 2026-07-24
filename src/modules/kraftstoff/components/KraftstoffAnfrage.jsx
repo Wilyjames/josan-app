@@ -224,7 +224,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig }) {
                   {/* Une liste vide sans explication laisse croire à une panne :
                       on dit POURQUOI (règle métier) au lieu de rien. */}
                   <div className="fns" style={{ marginTop: 4 }}>
-                    {tt("Angezeigt werden nur Schichten ab gestern, und nur solche, die Fahrtkosten auslösen (nicht Storniert / Ausfallschicht).")}
+                    {tt("Angezeigt werden Schichten der letzten 3 Wochen und alle kommenden — außer Storniert und Ausfallschicht, die keine Fahrtkosten auslösen.")}
                   </div>
                 </div>}
               {schichten.map((s) => (
