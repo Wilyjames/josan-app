@@ -41,39 +41,64 @@ n'intervienne.
 13. Elle écrit en **privé** à un collègue du même Schicht.
 14. Elle dépose son **LN** de lundi (elle est Sakra).
 15. Elle demande un **Vorschuss** de 200 €, avec pièce jointe.
-16. Elle consulte son **tableau de bord** : heures nettes, historique.
+16. Elle demande un **Schichttausch** avec un collègue.
+17. Elle prend des **photos** du chantier et les dépose ; elle en **supprime**
+    une ratée.
+18. Elle lit une **annonce** (Anschlag) — l'app enregistre sa lecture.
+19. Elle ouvre sa **cloche** : marque une notification lue, en **reporte** une
+    (« rappelle-moi dans 3 h »), **accuse réception** d'une critique, en
+    **refuse** une avec motif.
+20. Elle **confirme la réception** du matériel qu'on lui a remis.
+21. Elle signale une **panne** de son véhicule.
+22. Elle **demande un véhicule** pour un Schicht sans voiture attribuée.
+23. Elle **active les notifications push** sur son téléphone, puis les coupe.
+24. Elle consulte son **solde de congés** et sa **fiche de paie** déposée.
+25. Elle consulte son **tableau de bord** : heures nettes, historique.
 
 **Bilan de vérité** — heures comptées : lundi + mardi + jeudi, jamais mercredi ·
 vendredi bloqué par l'absence · dette carburant exactement −12 €, pas −24 · le
 retard noté **une seule fois** · le LN visible chez LN-Management **et** au
 Datencenter · jeudi passé de rouge à vert · **aucun montant en euros** sur son
-tableau de bord · ses deux demandes carburant distinctes, avec des consommations
-différentes (Auto ≠ Bus).
+tableau de bord (ni brut, ni net — que des heures) · ses deux demandes carburant
+distinctes, avec des consommations différentes (Auto ≠ Bus) · la photo supprimée
+ne réapparaît nulle part · la notification reportée **ressort** après le délai,
+celle qu'elle a refusée quitte « à faire » avec son motif · l'accusé de ⑳ engage
+sa responsabilité sur le matériel · la panne de ㉑ atteint le **Fuhrpark**, pas le
+Kraftstoff · son solde de congés est celui tenu par la Verwaltung, pas une
+copie.
 
 ## B — « La journée où tout change à la dernière minute »
 Anna et l'Einsatzleitung se croisent toute la journée.
 
 1. L'Einsatzleiter la planifie mardi → elle est **notifiée**.
-2. Elle **confirme**.
-3. L'Einsatzleiter **change l'heure** (07:00 → 05:30) → sa coche **saute**, elle
+2. Il lui envoie son plan **par WhatsApp** : message généré avec ses Schichten,
+   heures, chantier, adresse, itinéraire, Treffpunkt, Ansprechpartner, Sakra,
+   coéquipiers et total d'heures.
+3. Elle répond **sur WhatsApp** : « lundi ok, mardi non ».
+4. L'Einsatzleiter **saisit ce retour** et le **valide**.
+5. Elle **confirme** aussi dans l'app.
+6. L'Einsatzleiter **change l'heure** (07:00 → 05:30) → sa coche **saute**, elle
    est re-notifiée.
-4. Elle **re-confirme** la nouvelle heure.
-5. L'Einsatzleiter **change le chantier** → la coche saute à nouveau.
-6. Elle **refuse** cette fois → l'Einsatzleitung est notifiée du refus.
-7. L'Einsatzleiter la **remplace** par Bernd → Bernd notifié, Anna non.
-8. Anna se **déclare malade** pour mercredi → alerte **kritisch** à
-   l'Einsatzleitung.
-9. L'Einsatzleiter passe le Schicht de mercredi en **Ausfallschicht bezahlt**.
-10. Jeudi : Anna **ne se présente pas**. L'Einsatzleiter constate
+7. Le message WhatsApp **régénéré** porte la nouvelle heure.
+8. Elle **re-confirme**.
+9. L'Einsatzleiter **change le chantier** → la coche saute à nouveau.
+10. Elle **refuse** cette fois → l'Einsatzleitung est notifiée du refus.
+11. L'Einsatzleiter la **remplace** par Bernd → Bernd notifié, Anna non.
+12. Anna se **déclare malade** pour mercredi → alerte **kritisch** à
+    l'Einsatzleitung.
+13. L'Einsatzleiter passe le Schicht de mercredi en **Ausfallschicht bezahlt**.
+14. Jeudi : Anna **ne se présente pas**. L'Einsatzleiter constate
     « **nicht durchgeführt** ».
-11. Anna est notifiée du constat ; sa note de fiabilité baisse.
-12. L'Einsatzleiter s'aperçoit de son erreur (Anna était bien là) et **annule**
+15. Anna est notifiée du constat ; sa note de fiabilité baisse.
+16. L'Einsatzleiter s'aperçoit de son erreur (Anna était bien là) et **annule**
     le constat.
 
-**Bilan de vérité** — après ⑤, la confirmation de ③ **ne vaut plus** · Bernd
-compte, Anna non · mercredi payé sans majoration · jeudi ne compte pas après ⑩,
-compte de nouveau après ⑫ · la note **remonte** après l'annulation · Anna a reçu
-exactement une notification par changement, pas deux · l'Einsatzleitung a reçu le
+**Bilan de vérité** — le message WhatsApp de ② contient **tous** les Schichten
+d'Anna et **aucun** de ceux d'un collègue · le retour de ③ ne s'applique qu'après
+la validation de ④ · le message de ⑦ diffère de celui de ② **exactement** sur
+l'heure · après ⑨, la confirmation de ⑧ **ne vaut plus** · Bernd compte, Anna non
+· mercredi payé sans majoration · jeudi ne compte pas après ⑭, compte de nouveau
+après ⑯ · la note **remonte** après l'annulation · l'Einsatzleitung a reçu le
 refus **et** la Krankmeldung, chacun une fois.
 
 ---
@@ -90,21 +115,41 @@ refus **et** la Krankmeldung, chacun une fois.
 6. Il saisit le **matériel** de chaque chantier.
 7. Il **duplique** la semaine sur +7 jours.
 8. Il passe un chantier en **Storniert**.
-9. Il ouvre la vue **« qui n'a pas confirmé »**.
-10. Il lance une **relance groupée**.
-11. Il saisit un **retour WhatsApp** : « Ali accepte lundi, refuse mardi ».
-12. Il **valide** ce retour → le tableau change.
-13. Il détecte un **conflit** : Ali avait déjà refusé lundi dans l'app.
-14. Il documente le **Planungsfall**.
-15. En fin de semaine, il constate la **Durchführung** de chaque Schicht.
-16. Il ouvre le **Baustellen-Postfach** d'un chantier : LN, factures, carburant,
-    matériel, photos, équipe.
+9. Il ouvre l'écran **WhatsApp** : un message par MA, généré depuis le plan.
+10. Il **copie tous les textes**, puis les **télécharge en TXT**.
+11. Il envoie le plan **à tous** en Mitteilung dans l'app.
+12. Il ouvre le lien **wa.me** d'un MA précis, pré-rempli — l'envoi est
+    **horodaté**.
+13. Il ouvre la vue **« qui n'a pas confirmé »** et lance une **relance
+    groupée**, puis une relance **individuelle**.
+14. Il saisit un **retour WhatsApp** : « Ali accepte lundi, refuse mardi ».
+15. Il **valide** ce retour → le tableau change.
+16. Il **rejette** un autre retour, douteux.
+17. Il détecte un **conflit** : Ali avait déjà refusé lundi dans l'app.
+18. Il documente le **Planungsfall**, puis le marque **traité**.
+19. Il **reprend** une confirmation validée par erreur.
+20. Il **confirme la semaine entière** pour un MA qui a répondu globalement.
+21. Il lance l'**alignement des absences** : un MA en congé validé mais planifié
+    ressort en rouge.
+22. Il **imprime** la semaine.
+23. En fin de semaine, il constate la **Durchführung** de chaque Schicht, puis
+    utilise **« tout durchgeführt »** pour un chantier entier.
+24. Il ouvre le **Baustellen-Postfach** : LN, factures, carburant, matériel,
+    photos, équipe — et y ajoute des **photos**.
+25. Il publie un **Anschlag** ciblé, **supprime** un périmé, consulte qui l'a
+    **lu**.
+26. Il ouvre le **chat d'un Schicht** et écrit à l'équipe.
 
-**Bilan de vérité** — la semaine dupliquée porte les mêmes Baustellen mais
-**aucune** confirmation reprise · le chantier storniert ne compte ni en heures ni
-en carburant · le conflit ⑬ n'écrase pas silencieusement la décision app · les
-constats de ⑮ retirent exactement les Schichten concernées des heures · le
-matériel de ⑥ apparaît dans le Postfach.
+**Bilan de vérité** — le message WhatsApp d'un MA contient **ses** Schichten,
+avec adresse, itinéraire, Treffpunkt, Ansprechpartner, Sakra, coéquipiers et
+total d'heures ; un MA sans Schicht n'apparaît pas dans la liste · le TXT de ⑩
+contient **autant de blocs que de MA planifiés** · la semaine dupliquée porte les
+mêmes Baustellen mais **aucune** confirmation reprise · le chantier storniert ne
+compte ni en heures ni en carburant · le conflit ⑰ n'écrase pas silencieusement
+la décision app · la reprise de ⑲ **remet** la Schicht en rouge · l'alignement de
+㉑ ne touche que le MA absent · les constats de ㉓ retirent exactement les
+Schichten concernées des heures · le matériel de ⑥ apparaît dans le Postfach ·
+l'Anschlag de ㉕ est visible de l'équipe et **pas** des autres services.
 
 ## B — « Mardi noir : trois absences et un chantier qui saute »
 1. 5 h 40 : Anna se déclare **malade** → alerte kritisch.
@@ -147,10 +192,19 @@ demandable, celui des Schichten annulés non.
 8. Il **pauschalise** 2 Besondere Fahrten non rattachables.
 9. Il ouvre les **comptes** : 3 MA en dette.
 10. Il **active l'Aufrechnung** pour l'un d'eux.
-11. Il relance un Beleg manquant depuis 8 jours.
-12. Il consulte son **Bericht** jour / semaine / mois.
-13. Il ouvre le **Fuhrpark** — en lecture seule : aucun bouton d'écriture.
-14. Il consulte le récapitulatif **« Mitarbeiter mit Auto »**.
+11. Il **demande un remboursement direct** à un autre (dette trop ancienne), puis
+    **clôture** la demande une fois payée.
+12. Il relance un Beleg manquant depuis 8 jours.
+13. Il **ajoute un Tankbeleg autonome** (facture reçue au bureau, sans demande),
+    puis **supprime** un doublon.
+14. Il règle les **consommations** de référence : Auto 7,5 L, Bus 12 L.
+15. Il consulte son **Bericht** jour / semaine / mois.
+16. Il envoie son **Bericht à la Chefin** par WhatsApp (message généré).
+17. Il ouvre le **Fuhrpark** — en lecture seule : aucun bouton d'écriture.
+18. Il consulte le récapitulatif **« Mitarbeiter mit Auto »**.
+19. Il consulte la **prévision** carburant de la semaine suivante, tirée du plan.
+20. Il coche **« mit Auto »** dans le plan pour un MA — sa seule écriture
+    autorisée sur l'Einsatztabelle.
 
 **Bilan de vérité** — les 6 acceptations créent 6 transactions et 6 Belege
 attendus · le Beleg corrigé à la hausse **efface la dette sans créer de crédit** ·
@@ -194,12 +248,20 @@ d'Anna reste **0**, jamais positif · le coût du chantier = 47 + 55, pas 63 + 5
 6. Il affecte 3 véhicules à 3 MA, **sur périodes précises** (von→bis).
 7. Il **modifie** une période (le conducteur part en congé plus tôt).
 8. Il **supprime** une période saisie par erreur.
-9. Il enregistre un **Ereignis** : rayure sur le pare-chocs.
-10. Il téléverse le **Fahrzeugschein** et le constat.
-11. Il saisit les **coûts** : Kfz-Steuer, assurance, leasing.
-12. Il consulte les **trajets** reconstitués depuis le planning.
-13. Il vérifie les **permis** : un expire dans 20 jours.
-14. Il consulte l'**ADAC**.
+9. Il enregistre un **Ereignis** (rayure), puis le **supprime** après
+   vérification : c'était l'autre véhicule.
+10. Il téléverse le **Fahrzeugschein** et le constat, puis **supprime** un
+    document périmé.
+11. Il saisit les **coûts** — Kfz-Steuer, assurance, leasing — en **corrige** un,
+    en **supprime** un autre.
+12. Il enregistre une **assurance** avec échéance, puis la **remplace**.
+13. Il consulte les **trajets** reconstitués depuis le planning.
+14. Il saisit le **permis** d'un nouveau MA ; un autre expire dans 20 jours.
+15. Il consulte l'**ADAC**.
+16. Il traite une **demande de véhicule** d'un MA : attribution puis **clôture**.
+17. Il traite une **panne signalée** : « en réparation », puis « réparée ».
+18. Il crée un **protocole** de remise (km, état, signature).
+19. Il **supprime** un véhicule vendu.
 
 **Bilan de vérité** — le véhicule au TÜV expiré est bloqué en ④ et **débloqué**
 en ⑤ · les périodes ne se chevauchent pas après ⑦ · la période supprimée
@@ -249,8 +311,13 @@ Bernd, sans chevauchement.
     groupée par Leistungszeitraum.
 13. Il **refuse** une proposition de rapprochement, puis la **rétablit**.
 14. Il **supprime** une affectation erronée.
-15. Il traite 3 **Tankbelege** reçus : rattache, renomme, supprime.
-16. Il consulte le **Verlauf** de ses décisions.
+15. Il traite 3 **Tankbelege** reçus : rattache, renomme, **supprime la pièce**.
+16. Il marque un LN reçu **par un autre canal** comme « reçu ».
+17. Il **téléverse lui-même** un LN qu'un client lui a envoyé par mail.
+18. Il **supprime** la pièce d'un LN remplacé par une meilleure version.
+19. Il écrit dans le **canal des Sakras**, **épingle** un message, et voit qui l'a
+    **lu**.
+20. Il consulte le **Verlauf** de ses décisions.
 
 **Bilan de vérité** — la réclamation de ③ atteint **tous** les membres, celle de
 ④ exactement **deux** personnes · après ⑥, « ohne LN » passe de 14 à 10 · le LN
@@ -295,10 +362,14 @@ et ne retire **pas** la coche du LN valide.
 8. Elle saisit les **congés** : droit 30, pris 12, report 5.
 9. Elle vérifie que le report **expire le 31.03**.
 10. Elle traite 3 **Anträge** : 1 accepté, 1 refusé avec motif, 1 en attente.
-11. Elle enregistre du matériel **PSA** remis.
-12. Elle saisit les **coûts** : formations, PSA, Verpflegung, leasing.
-13. Elle consulte les **données médicales** — accès **journalisé**.
-14. Elle renouvelle le document expiré → le MA redevient planifiable.
+11. Elle crée 4 **articles PSA** (casque, gants, chaussures, veste).
+12. Elle enregistre une **commande PSA** pour 3 MA, puis la marque **livrée**.
+13. Elle **supprime** une commande en double, et un **article** obsolète.
+14. Elle saisit les **coûts** — formations, PSA, Verpflegung, leasing — en
+    **corrige** un, en **supprime** un autre.
+15. Elle **supprime** une formation annulée et un **document** remplacé.
+16. Elle consulte les **données médicales** — accès **journalisé** à son nom.
+17. Elle renouvelle le document expiré → le MA redevient planifiable.
 
 **Bilan de vérité** — après ⑥, l'assistant de planification **écarte** ce MA ;
 après ⑭, il le **repropose** · le solde de congés = 30 + 5 − 12 = 23 · le report
@@ -341,12 +412,15 @@ Verwaltung **et** l'Einsatzleitung, chacune une fois.
 7. 3 Schichten « **nicht durchgeführt** » sortent aussi.
 8. 5 Ausfallschichten **bezahlt** restent, **sans** majoration.
 9. Il corrige 2 **heures IST** (pointage réel ≠ planifié).
-10. Il applique l'**Aufrechnung** carburant : 4 MA en dette.
+10. Il enregistre ses **conditions** (arrondi, heures cibles) et vérifie qu'elles
+    s'appliquent au calcul.
+11. Il applique l'**Aufrechnung** carburant : 4 MA en dette.
 11. Il consulte le **Verlauf** d'un MA : jour, semaine, mois.
-12. Il exporte en **CSV mensuel**.
-13. Il exporte en **DATEV**.
-14. Il exporte le **PDF** d'un MA pour le Steuerberater.
-15. Il **clôture** le mois.
+13. Il exporte en **CSV mensuel**.
+14. Il exporte en **DATEV**.
+15. Il exporte le **PDF premium** d'un MA pour le Steuerberater.
+16. Il **dépose** la fiche dans le profil du MA → le MA est **notifié**.
+17. Il **clôture** le mois.
 
 **Bilan de vérité** — le total = somme des lignes, à l'euro près · les 12 + 3 de
 ⑥⑦ n'apparaissent **nulle part** · les Ausfall bezahlt ont un Grundlohn mais
@@ -381,15 +455,21 @@ premier, il n'y a pas deux fiches pour un même mois.
 
 ## A — « La gestion du stock, d'un bout à l'autre »
 1. Il crée 10 articles, avec seuils bas.
-2. Il active le suivi **QR par unité** pour 2 catégories.
+2. Il active le suivi **QR par unité** pour 2 catégories, **imprime** les
+   étiquettes, puis **scanne** un QR : l'app ouvre la fiche de l'unité.
 3. Il reprend le matériel **planifié par l'Einsatzleiter** sur 4 chantiers.
 4. Il saisit les **statuts** : au dépôt, sur chantier, en réparation.
 5. Il fait 6 **sorties** vers 4 chantiers.
 6. Un article passe **sous le seuil** → alerte au radar.
 7. Il enregistre une **réservation** pour la semaine suivante.
-8. Il traite 3 **retours** : 2 acceptés, 1 refusé (matériel endommagé).
-9. Il tente de valider **deux fois** le même retour.
-10. Il enregistre une **perte**.
+8. Il traite une **proposition** issue du plan (l'Einsatzleiter a demandé du
+   matériel) : il l'accepte et la transforme en sortie ; il en **refuse** une
+   autre (article indisponible).
+9. Il traite 3 **retours** : 2 acceptés, 1 refusé (matériel endommagé).
+10. Il tente de valider **deux fois** le même retour.
+11. Il **corrige** une quantité directement dans l'inventaire.
+12. Il **supprime** un mouvement erroné, avec motif.
+13. Il enregistre une **perte**, et **supprime** un article obsolète.
 11. Il consulte le **Verlauf** : jour, semaine, mois.
 12. Il repère du matériel **en retard** sur un chantier terminé.
 13. Il relance le MA responsable.
@@ -434,7 +514,8 @@ chantier de Speyer, et nulle part ailleurs.
    refusées.
 5. Les 3 refusées partent en **forfaitaire**.
 6. Il crée un coût **au taux** : 12 €/jour de chantier.
-7. Il crée une **catégorie libre** : « nettoyage ».
+7. Il crée une **catégorie libre** (« nettoyage ») et y saisit 3 coûts, en
+   **corrige** un, en **supprime** un autre.
 8. Il identifie 3 chantiers **déficitaires**.
 9. Il ouvre l'**analyse de déficit** du pire : coûts par poste, comparaison.
 10. Il constate que le carburant y est **3× la moyenne**.
@@ -488,10 +569,15 @@ notification.
 9. Il traite une **escalade LN** (2ᵉ refus).
 10. Il écrit dans le **canal des Sakras**.
 11. Il consulte le **Verlauf global**.
-12. Il marque un objectif **atteint**, un autre **manqué**.
-13. Il modifie les **droits d'écriture** : il donne au Kraftstoff l'accès à la
+12. Il **reprend une tâche proposée par l'app** (« 6 Belege manquants ») et
+    l'assigne au Kraftstoff.
+13. Il **supprime** une tâche sans objet.
+14. Il marque un objectif **atteint**, un autre **manqué**, **supprime** un
+    obsolète.
+15. Il modifie les **droits d'écriture** : il donne au Kraftstoff l'accès à la
     colonne matériel.
-14. Il consulte les **Berichte** des services.
+16. Il consulte les **Berichte**, en **supprime** un doublon.
+17. Il **écrit** sur une tâche et lit la réponse du porteur.
 
 **Bilan de vérité** — les 6 tâches atteignent **6 destinataires distincts**,
 aucune diffusée à tous · le taux d'objectifs ne compte que les **tranchés** · le
@@ -540,8 +626,11 @@ partie à un profil non concerné · le Verlauf permet de reconstituer la chaîn
 10. Elle consulte le **Verlauf global**.
 11. Elle filtre les chiffres par **jour**, **semaine**, **mois**, **année**.
 12. Elle exporte un **rapport premium**.
-13. Elle modifie les **droits d'écriture** d'un service.
-14. Elle consulte la **note** de 3 MA (visible d'elle, pas du MA).
+13. Elle **rédige un Bericht** de synthèse.
+14. Elle modifie les **droits d'écriture** d'un service.
+15. Elle consulte la **note** de 3 MA (visible d'elle, pas du MA) et ajoute une
+    **appréciation manuelle**.
+16. Elle consulte les **Stellungnahmen** ouvertes et en **clôture** une.
 
 **Bilan de vérité** — le bénéfice = recettes − **tous** les coûts, sans poste
 oublié · sans recette, **aucune** marge inventée · les tuiles en alerte
@@ -587,11 +676,18 @@ est complète.
 8. Il règle les **Stammdaten** : fonctions, taux, majorations, pauses,
    consommations Auto et Bus.
 9. Il ajoute une **majoration** samedi 20 %.
-10. Il fait une **sauvegarde**.
-11. Il **restaure** un état antérieur en test.
-12. Il purge les journaux d'administration.
-13. Il consulte le **Verlauf global**.
-14. Il ouvre chacun des **55 écrans** de l'app.
+10. Il fait une **sauvegarde** (fichier de données).
+11. Il exporte l'**application autonome** (HTML avec les données incluses).
+12. Il **vérifie** une sauvegarde, puis **restaure** un état antérieur en test.
+13. Il **remet à zéro les tableaux de bord** — sauvegarde automatique préalable —
+    puis **annule** en restaurant cette sauvegarde.
+14. Il consulte l'**audit des remises à zéro**.
+15. Il purge les journaux d'administration.
+16. Il consulte le **Verlauf global**.
+17. Il génère un **QR** de matériel et un **QR** de véhicule : chacun ouvre le bon
+    écran.
+18. Il publie une annonce au **Showroom**.
+19. Il ouvre chacun des **55 écrans** de l'app.
 
 **Bilan de vérité** — l'écran de ① est **absent** de tous les autres profils · le
 compte de ⑤ peut **basculer** entre ses deux rôles, avec les bons menus à chaque
@@ -623,6 +719,65 @@ remet le LN **au bon chantier et au bon jour** · la purge de ⑬ ne touche **au
 donnée métier · après ⑭, une restauration reste possible.
 
 ---
+
+# Couverture : les fonctions « périphériques » sont DANS les scénarios
+
+Wortlaut 24.07 : « meme l export whassap pour donner le schicht au mitarbeiter
+tu n as pas tester… toutes les fonctions de l application doivent etre tester
+dans un workflow reel » · « tu as oublier plein d autres fonctions, integres
+toutes les fonctions oubliees ».
+
+L'application compte **182 opérations** de repository. Elles ne figurent pas dans
+une liste à part — une liste ne se joue jamais. Chacune est **exercée dans un
+scénario**, au moment où un vrai utilisateur s'en servirait :
+
+| Fonction longtemps oubliée | Où elle est exercée |
+|---|---|
+| Message WhatsApp du plan, généré par MA | Einsatzleiter A ⑨ · Mitarbeiter B ② |
+| Copier tous les textes · export TXT | Einsatzleiter A ⑩ |
+| Envoi du plan à tous en Mitteilung | Einsatzleiter A ⑪ |
+| Lien wa.me pré-rempli + horodatage d'envoi | Einsatzleiter A ⑫ |
+| Saisie, validation **et rejet** du retour WhatsApp | Einsatzleiter A ⑭⑮⑯ · Mitarbeiter B ③④ |
+| Reprendre une confirmation validée par erreur | Einsatzleiter A ⑲ |
+| Confirmer la semaine entière d'un MA | Einsatzleiter A ⑳ |
+| Alignement des absences ↔ planification | Einsatzleiter A ㉑ |
+| Vue impression | Einsatzleiter A ㉒ |
+| « Tout durchgeführt » sur un chantier | Einsatzleiter A ㉓ |
+| Photos du chantier : ajout et suppression | Einsatzleiter A ㉔ · Mitarbeiter A ⑰ |
+| Anschläge : publier, supprimer, voir les lectures | Einsatzleiter A ㉕ · Mitarbeiter A ⑱ |
+| Cloche : lu, reporté, accusé, refusé | Mitarbeiter A ⑲ |
+| Accusé de réception du matériel | Mitarbeiter A ⑳ |
+| Signaler une panne · demander un véhicule | Mitarbeiter A ㉑㉒ · Fuhrpark A ⑯⑰ |
+| Notifications push : activer et couper | Mitarbeiter A ㉓ |
+| Remboursement direct : demander et clôturer | Kraftstoff A ⑪ |
+| Tankbeleg autonome : ajouter et supprimer | Kraftstoff A ⑬ |
+| Consommations de référence Auto / Bus | Kraftstoff A ⑭ |
+| Bericht WhatsApp à la Chefin | Kraftstoff A ⑯ |
+| Prévision carburant hebdomadaire | Kraftstoff A ⑲ |
+| Colonne « mit Auto » — seule écriture du Kraftstoff | Kraftstoff A ⑳ |
+| Ereignis, document, coût, assurance : corriger **et** supprimer | Fuhrpark A ⑨⑩⑪⑫ |
+| Permis : saisir et surveiller | Fuhrpark A ⑭ |
+| Protocole de remise · suppression d'un véhicule | Fuhrpark A ⑱⑲ |
+| LN reçu par un autre canal · téléversé par le manager | LN-Management A ⑯⑰ |
+| Canal Sakras : écrire, épingler, voir les lectures | LN-Management A ⑲ |
+| PSA : articles, commande, livraison, suppressions | Verwaltung A ⑪⑫⑬ |
+| Coûts, formations, documents : corriger et supprimer | Verwaltung A ⑭⑮ |
+| Accès médical journalisé | Verwaltung A ⑯ |
+| Conditions de paie (arrondi, heures cibles) | Lohn A ⑩ |
+| PDF de paie déposé au profil + notification | Lohn A ⑯ |
+| Propositions de matériel : accepter / refuser | Material A ⑧ |
+| Correction d'inventaire · suppression de mouvement | Material A ⑪⑫ |
+| QR : imprimer et **scanner** | Material A ② · Administrator A ⑰ |
+| Coûts propres du Statistiker : corriger, supprimer | Statistiker A ⑦ |
+| Reprendre une tâche proposée par l'app | Teamleiter A ⑫ |
+| Tâches, objectifs, Berichte : supprimer | Teamleiter A ⑬⑭⑯ |
+| Écrire sur une tâche et lire la réponse | Teamleiter A ⑰ |
+| Appréciation manuelle · clôture d'une Stellungnahme | GF A ⑮⑯ |
+| Export de l'app autonome (HTML) | Administrator A ⑪ |
+| Vérification d'une sauvegarde | Administrator A ⑫ |
+| Remise à zéro des tableaux de bord + annulation | Administrator A ⑬ |
+| Audit des remises à zéro | Administrator A ⑭ |
+| Showroom | Administrator A ⑱ |
 
 # Ce que ces 24 scénarios cherchent, que les audits précédents ne cherchaient pas
 
