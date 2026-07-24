@@ -211,7 +211,10 @@ export default function DiagnoseView(props) {
   const rfSetzen = async (domain, wert) => {
     // Garde-fou : basculer un domaine « non prêt » viderait les écrans de
     // ceux dont le compte n'est pas encore relié (RLS) — on prévient.
-    if (wert === "tables" && rfPruef && rfPruef.bereit && rfPruef.bereit[domain] === false
+    const brauchtRolle = domain !== "notifications" && domain !== "chat";
+    const nichtBereit = rfPruef && (rfPruef.bereit?.[domain] === false
+      || (brauchtRolle && rfPruef.jwt && !rfPruef.jwt.hookAktiv));
+    if (wert === "tables" && nichtBereit
       && !confirm(tt("ACHTUNG — dieser Bereich ist laut Prüfung NICHT bereit: einige Konten würden leere Listen sehen. Trotzdem umstellen?"))) return;
     if (!confirm(tt("Lesequelle für das GANZE Team umstellen?") + `\n${domain} → ${wert}`)) return;
     setRfBusy(true);
@@ -414,8 +417,15 @@ export default function DiagnoseView(props) {
                 ? `✅ ${tt("Token-Rolle")}: ${rfPruef.jwt.userRole}`
                 : `⛔ ${tt("Token OHNE Rolle — Hook „Custom Access Token“ im Supabase-Dashboard aktivieren (Authentication → Hooks)")}`}
             </div>}
-            <div style={{ marginTop: 4 }}>{Object.entries(rfPruef.bereit || {}).map(([d, ok]) =>
-              `${ok ? "✅" : "⛔"} ${d}`).join(" · ")}</div>
+            {/* Verdict EFFECTIF : le contrôle serveur ne voit pas le jeton.
+                planung/kraftstoff dépendent d'un rôle → sans claim user_role
+                (hook désactivé) ils renverraient des listes VIDES malgré des
+                données correctes. notifications/chat : identité seule. */}
+            <div style={{ marginTop: 4 }}>{Object.entries(rfPruef.bereit || {}).map(([d, ok]) => {
+              const braucht = d !== "notifications" && d !== "chat";
+              const effektiv = ok && (!braucht || (rfPruef.jwt && rfPruef.jwt.hookAktiv));
+              return `${effektiv ? "✅" : "⛔"} ${d}`;
+            }).join(" · ")}</div>
             {rfPruef.ohneRolleV2 > 0 && <div style={{ marginTop: 4, opacity: .8 }}>
               {tt("Ohne v2-Rolle")}: {(rfPruef.ohneRolleV2Beispiele || []).join(", ")}</div>}
             {rfPruef.maOhneMitarbeiterLink > 0 && <div style={{ marginTop: 4, opacity: .8 }}>
