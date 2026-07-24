@@ -119,6 +119,10 @@ export function zielAdresseVon(week, e, sd) {
 
 /** Schichten à venir du MA (J-1 inclus), chargées via le repository planung —
  *  le Stepper ① ne dépend pas de l'état legacy. `sd` sert au repli d'adresse. */
+const gleicherName = (a, b) =>
+  String(a || "").trim().toLowerCase().replace(/\s+/g, " ")
+  === String(b || "").trim().toLowerCase().replace(/\s+/g, " ");
+
 export function useMeineSchichten(name, sd) {
   const q = useQuery({
     queryKey: ["kraftstoff", "schichten", name || "?"],
@@ -127,7 +131,12 @@ export function useMeineSchichten(name, sd) {
       const tags = (await planungRepository.listWeeks()) || [];
       const ab = new Date(Date.now() - 36 * 3600000); // J-1 : Anfrage juste après la Schicht
       const out = [];
-      for (const tag of tags.slice(-8)) { // les 8 dernières semaines suffisent (courante + futures)
+      // Correctif 24.07 (« l'Anfrage carburant ne détecte pas les Schichten ») :
+      // on parcourait `tags.slice(-8)`. Dès que plan:index dépasse 8 semaines —
+      // ou qu'il n'est pas rangé chronologiquement — des semaines VALIDES
+      // étaient purement ignorées et le MA ne voyait aucune Schicht. Le coût
+      // est négligeable (quelques semaines) : on les parcourt TOUTES.
+      for (const tag of tags) {
         const week = await planungRepository.readWeek(tag);
         if (!week) continue;
         for (const e of weekEinsaetze(week)) {
@@ -135,7 +144,10 @@ export function useMeineSchichten(name, sd) {
           // (payé ou non). statusWirkung.fuel est faux pour toutes ces variantes,
           // vrai pour une Schicht normale/Erfolgreich (contrairement à .zaehlt qui
           // reste vrai pour « Ausfall bezahlt »).
-          if (e.name !== name || !e.wirk.fuel) continue;
+          // Comparaison INSENSIBLE à la casse et aux espaces : « Franck Nami »
+          // et « franck  nami » sont la même personne. Une différence de frappe
+          // dans le plan ne doit pas priver le MA de sa demande.
+          if (!gleicherName(e.name, name) || !e.wirk.fuel) continue;
           const datum = dayDate(week.monday, e.tag);
           if (!datum || datum < ab) continue;
           out.push({

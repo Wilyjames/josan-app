@@ -72,6 +72,13 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig }) {
   }, [meinFahrzeug]);
 
   // ⑤ : estimation km client (indicative) — recalculée à l'entrée du récap.
+  // Tout ce qui influe sur la distance — comparé par VALEUR, pas par référence.
+  const routenSchluessel = JSON.stringify({
+    start: clean(entwurf.startAdresse), ziel: clean(entwurf.zielAdresse),
+    hinRueck: !!entwurf.hinRueck,
+    umwege: (entwurf.umwege || []).map((u) => [clean(u && u.adresse), u && u.km]),
+  });
+
   useEffect(() => {
     if (schritt !== 5) return;
     let aktiv = true;
@@ -84,8 +91,16 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig }) {
     }).then((r) => { if (aktiv) { setRoute(r); setRouteLaedt(false); } })
       .catch(() => { if (aktiv) setRouteLaedt(false); });
     return () => { aktiv = false; };
+    // Correctif 24.07 (« le compteur de l'estimation des distances ne prend pas
+    // en compte le hin und zurück ») : la dépendance était [schritt] SEUL —
+    // l'estimation n'était donc calculée qu'en ARRIVANT à l'étape, et basculer
+    // « aller-retour » (ou corriger une adresse / un détour) ne la recalculait
+    // jamais : le compteur restait figé sur l'ancienne valeur, donc sur un
+    // montant faux. `routenSchluessel` est une signature STABLE de tout ce qui
+    // change le trajet (les tableaux changent de référence à chaque frappe et
+    // reboucleraient s'ils étaient mis tels quels en dépendance).
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [schritt]);
+  }, [schritt, routenSchluessel]);
 
   const fahrzeug = fahrzeuge.find((f) => f.id === entwurf.fahrzeugId) || null;
   // Verbrauch : fiche véhicule > Einstellungen Fuhrpark (Auto ET Bus
@@ -204,7 +219,14 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig }) {
             <div className="kfs-list">
               {schichtenLaedt && <div className="hint">{tt("Schichten werden geladen …")}</div>}
               {!schichtenLaedt && !schichten.length &&
-                <div className="hint">{tt("Keine anstehende Schicht gefunden — wähle Besonderheit und beschreibe die Fahrt.")}</div>}
+                <div className="hint">
+                  {tt("Keine anstehende Schicht gefunden — wähle Besonderheit und beschreibe die Fahrt.")}
+                  {/* Une liste vide sans explication laisse croire à une panne :
+                      on dit POURQUOI (règle métier) au lieu de rien. */}
+                  <div className="fns" style={{ marginTop: 4 }}>
+                    {tt("Angezeigt werden nur Schichten ab gestern, und nur solche, die Fahrtkosten auslösen (nicht Storniert / Ausfallschicht).")}
+                  </div>
+                </div>}
               {schichten.map((s) => (
                 <button key={s.schichtId}
                   className={"kfs-schicht" + (entwurf.schichtId === s.schichtId ? " on" : "")}

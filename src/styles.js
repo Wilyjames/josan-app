@@ -2939,4 +2939,36 @@ img,svg,canvas,video{max-width:100%;height:auto}
   [data-theme=dark] .tabbar button.on{color:#E4C98D}
 }
 
+
+/* -- Wortlaut 24.07 : « la barre navigateur chez les mitarbeiter doit etre
+   mieux designer (vue computer) ». Le défaut : les boutons portaient flex:1
+   et s'étiraient sur TOUTE la largeur — sur un écran 24" chaque onglet faisait
+   300 px de large, très loin les uns des autres et visuellement vide.
+   Correctif : le groupe est CENTRÉ et de largeur naturelle, la barre reste
+   ancrée en bas sur toute la largeur (pas de barre flottante — décision du
+   23.07 pour les Mitarbeiter). Cible tactile et lisibilité conservées. -- */
+@media(min-width:900px){
+  .tabbar{justify-content:center;gap:4px;padding:9px 24px calc(9px + env(safe-area-inset-bottom));
+    border-top:1px solid rgba(19,26,38,.09);box-shadow:0 -10px 34px rgba(15,28,45,.10)}
+  .tabbar button{flex:0 0 auto;min-width:112px;justify-content:center;gap:9px;
+    min-height:44px;padding:10px 18px;border-radius:11px;font-size:12px;font-weight:750;
+    letter-spacing:.005em}
+  .tabbar button svg{width:19px;height:19px;opacity:.72}
+  .tabbar button:hover{background:#F2F5F9;color:#17263A}
+  .tabbar button:hover svg{opacity:.95}
+  /* Onglet actif : pastille sobre + trait supérieur, sans déplacement du texte
+     (le décalage vertical faisait « sauter » la barre au changement d'onglet). */
+  .tabbar button.on{color:#6E5219;background:linear-gradient(180deg,#FCF7EB,#F4E8CD);
+    box-shadow:inset 0 0 0 1px rgba(194,154,75,.28);position:relative}
+  .tabbar button.on::before{content:"";position:absolute;top:-9px;left:18px;right:18px;height:2px;
+    border-radius:0 0 2px 2px;background:${C.prim}}
+  .tabbar button.on svg{opacity:1}
+  [data-theme=dark] .tabbar button:hover{background:#1A212C;color:#E7EDF5}
+  [data-theme=dark] .tabbar button.on{color:#E8D5A8;background:linear-gradient(180deg,#232A36,#1B222D);
+    box-shadow:inset 0 0 0 1px rgba(194,154,75,.30)}
+}
+/* Très grands écrans : on borne la zone cliquable pour qu'elle reste groupée. */
+@media(min-width:1400px){
+  .tabbar button{min-width:124px;padding:10px 22px}
+}
 `;
