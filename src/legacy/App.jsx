@@ -15,6 +15,7 @@ import { HAS_WS, DEMO, setDemo, sGet, sSet, MODE } from "../lib/storage.js";
 import { distanceKm, naehe, NAEHE_BONUS } from "../lib/geo.js";
 import GlobalSearch from "../components/GlobalSearch.jsx";
 import DateiVorschau from "../components/DateiVorschau.jsx";
+import StabilesFeld from "../components/StabilesFeld.jsx";
 import MaSearch from "../components/MaSearch.jsx";
 import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataUrl } from "../lib/files.js";
 import { DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, vornameVon, DISPO_ALLOW, DISPO_PLAN_SCHREIBT, MATERIAL_SCHREIBT, BILANZ_SECS, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER, droleListe } from "../lib/roles.js";
@@ -1846,7 +1847,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       <div className="k2-head"><span className="k2-rail"/>
         <label className="k2-name-edit" title={tt("Baustellen-Name bearbeiten")}>
           <span className="k2-name-label">✎ {tt("Baustellen-Name")}</span>
-          <input className="k2-name" placeholder={tt("Baustellen-Name …")} value={title}
+          <StabilesFeld className="k2-name" placeholder={tt("Baustellen-Name …")} value={title}
             readOnly={nurLesen} onFocus={e=>e.currentTarget.select()} onChange={e=>setTitle(bi,e.target.value)}/>
         </label>
         {act.length>=2&&<span className="k2-span">{tt(DAYS_S[act[0]])} → {tt(DAYS_S[act[act.length-1]])}</span>}
@@ -1856,13 +1857,13 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
           {!nurLesen&&<button className="k2-mini danger" title={tt("Löschen")} onClick={()=>delB(bi)}>{tt("×")}</button>}
           <button className="k2-close" onClick={closeDetail}>✕ {tt("Zuklappen")}</button></div></div>
       <div className="k2-strip"><span className="k2-ic">⚑</span>
-        <input className="k2-in flat" placeholder={tt("Besondere Anforderungen (z. B. Sehtest · Zufahrt Tor 3) …")}
+        <StabilesFeld className="k2-in flat" placeholder={tt("Besondere Anforderungen (z. B. Sehtest · Zufahrt Tor 3) …")}
           value={hinweise[hk]||""} readOnly={nurLesen} onChange={e=>{if(!nurLesen)setHinweise({...hinweise,[hk]:e.target.value});}}/></div>
       <div className="k2-strip"><span className="k2-ic">📍</span>
-        <input className="k2-in flat" placeholder={tt("Baustellen-Adresse / Ort (für km- & Kraftstoffberechnung) …")}
+        <StabilesFeld className="k2-in flat" placeholder={tt("Baustellen-Adresse / Ort (für km- & Kraftstoffberechnung) …")}
           value={b.addr||""} onChange={e=>setAddr(bi,e.target.value)}/>
         <span className="k2-ic" title="Rechnungs-Nr. — verteilt die Rechnung des Registers auf diesen Kasten (und alle Kästen mit gleicher Baustelle + A-Nummer)">🧾</span>
-        <input className="k2-in flat k2-rechnr" placeholder={tt("Rechnungs-Nr. (optional)")}
+        <StabilesFeld className="k2-in flat k2-rechnr" placeholder={tt("Rechnungs-Nr. (optional)")}
           value={b.rechnr||""} onChange={e=>mut(w=>{w.blocks[bi].rechnr=e.target.value;})}/></div>
       {/* P5 (§2.6) : rappel bandeau si une Stellungnahme est ouverte pour ce chantier. */}
       <StellungnahmeBanner baustelle={title} mitarbeiter={data.stammdaten.mitarbeiter}/>
@@ -1888,12 +1889,12 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         return(<div key={d} className="k2-day" style={{borderLeft:`4px solid ${stC}`}}>
           <div className="k2-dayh"><b className="k2-dn">{tt(DAYS[d])}</b>
             {(()=>{const ok=!clean(D.uhrzeit)||/^\s*\d{1,2}[:.]\d{2}\s*-\s*\d{1,2}[:.]\d{2}\s*$/.test(D.uhrzeit);
-              return<input className="k2-in t" value={D.uhrzeit} placeholder={tt("07:00-15:00")}
+              return<StabilesFeld className="k2-in t" value={D.uhrzeit} placeholder={tt("07:00-15:00")}
                 style={ok?undefined:{borderColor:C.red,boxShadow:`0 0 0 2px ${C.red}33`}}
                 title={ok?undefined:tt("Format 07:00-15:00 — sonst zählt die Schicht 0 Stunden (Lohn/Statistik)!")}
                 onChange={e=>setDay(bi,d,"uhrzeit",e.target.value)}/>;})()}
-            <input className="k2-in grow" list="k2-kunden" value={D.kunde} placeholder={tt("Kunde")} onChange={e=>setDay(bi,d,"kunde",e.target.value)} onBlur={e=>kundeMerken(e.target.value)}/>
-            <input className="k2-in s" value={D.anr} placeholder={tt("A-Nr.")} onChange={e=>setDay(bi,d,"anr",e.target.value)}/>
+            <StabilesFeld className="k2-in grow" list="k2-kunden" value={D.kunde} placeholder={tt("Kunde")} onChange={e=>setDay(bi,d,"kunde",e.target.value)} onBlur={e=>kundeMerken(e.target.value)}/>
+            <StabilesFeld className="k2-in s" value={D.anr} placeholder={tt("A-Nr.")} onChange={e=>setDay(bi,d,"anr",e.target.value)}/>
             {!nurLesen&&<button className="linkbtn" title={tt("Funktionen + Namen des letzten aktiven Tages übernehmen (nichts wird überschrieben)")}
               onClick={()=>teamVomVortag(bi,d)}>👥 {tt("Team vom Vortag")}</button>}
             <button className="linkbtn" style={{marginLeft:nurLesen?"auto":undefined}} title={tt("Planungs-Assistent: beste Vorschläge — Nähe zur Baustelle · verfügbar · frisch · Note · günstigster Satz + Warnungen (Sakra, ArbZG, Zertifikate)")}
@@ -1958,8 +1959,8 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
             </div>);
           })()}
           <div className="k2-logi">
-            <input className="k2-in grow" value={D.tp} placeholder={tt("📍 Treffpunkt")} onChange={e=>setDay(bi,d,"tp",e.target.value)}/>
-            <input className="k2-in grow" value={D.ap} placeholder={tt("👤 Ansprechpartner (Name · Tel · Mail)")} onChange={e=>setDay(bi,d,"ap",e.target.value)}/></div>
+            <StabilesFeld className="k2-in grow" value={D.tp} placeholder={tt("📍 Treffpunkt")} onChange={e=>setDay(bi,d,"tp",e.target.value)}/>
+            <StabilesFeld className="k2-in grow" value={D.ap} placeholder={tt("👤 Ansprechpartner (Name · Tel · Mail)")} onChange={e=>setDay(bi,d,"ap",e.target.value)}/></div>
           <div className="k2-teamwrap"><table className="k2-team"><thead><tr>
             <th>{tt("Funktion")}</th><th>{tt("Gemeldet als")}</th><th>{tt("Abgerechnet als")}</th><th className="c">🚗</th><th className="c"/></tr></thead>
             <tbody>{b.pers.map((p,pi)=>{const pd=p.perDay[d];const has=clean(pd.gemeldet)||clean(pd.abgerechnet)||clean(pd.funktion);if(!has)return null;
@@ -3240,11 +3241,11 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
             <td style={{whiteSpace:"nowrap"}}><select className="inp cell" value={m.tag??0} onChange={e=>mut(w=>{w.blocks[bi].mat[mi].tag=+e.target.value;})}>
               {DAYS_S.map((d,i)=><option key={i} value={i}>{d}</option>)}</select>
               <span className="fns" style={{marginLeft:6,fontSize:11}}>{(()=>{const dd=dayDate(week.monday,m.tag??0);return dd?dateLabel(dd):"";})()}</span></td>
-            <td><input className="inp cell" list={`material-stammdaten-${bi}`} value={m.name||""} placeholder={tt("Material")} onChange={e=>setPlanMaterial(bi,mi,"name",e.target.value)}/></td>
-            <td><input className="inp cell mat-mg" value={m.menge??""} placeholder={tt("Mg.")} onChange={e=>setPlanMaterial(bi,mi,"menge",e.target.value)}/></td>
+            <td><StabilesFeld className="inp cell" list={`material-stammdaten-${bi}`} value={m.name||""} placeholder={tt("Material")} onChange={e=>setPlanMaterial(bi,mi,"name",e.target.value)}/></td>
+            <td><StabilesFeld className="inp cell mat-mg" value={m.menge??""} placeholder={tt("Mg.")} onChange={e=>setPlanMaterial(bi,mi,"menge",e.target.value)}/></td>
             <td><select className="inp cell" value={m.status||""} onChange={e=>setPlanMaterial(bi,mi,"status",e.target.value)}>
               <option value="">{tt("Automatisch")}: {tt(auto.status)}</option>{MAT_STATUS.filter(Boolean).map(s=><option key={s} value={s}>{tt(s)}</option>)}</select></td>
-            <td><input className="inp cell" value={m.standort||""} placeholder={auto.standort||tt("Standort")} onChange={e=>setPlanMaterial(bi,mi,"standort",e.target.value)}/></td>
+            <td><StabilesFeld className="inp cell" value={m.standort||""} placeholder={auto.standort||tt("Standort")} onChange={e=>setPlanMaterial(bi,mi,"standort",e.target.value)}/></td>
             <td><button className="edp-del" title={tt("Position löschen")} onClick={()=>mut(w=>{w.blocks[bi].mat.splice(mi,1);})}>{tt("×")}</button></td>
           </tr>);})}</tbody></table><datalist id={`material-stammdaten-${bi}`}>{mat.inventar.map(a=><option key={a.id} value={a.name}>{a.gruppe||matKategorieLabel(a.kategorie)}</option>)}</datalist></div>:<Empty>{tt("Kein Material erfasst.")}</Empty>}
         <button className="btn-addp" style={{marginTop:10}} onClick={()=>mut(w=>{w.blocks[bi].mat.push({tag:0,artikelId:"",name:"",menge:"",status:"",standort:""});})}>{tt("+ Material")}</button>
