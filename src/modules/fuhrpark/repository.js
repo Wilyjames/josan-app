@@ -494,6 +494,24 @@ const kv = {
       fpMelden({ an: "dispo:chefin", typ: "fz_panne", prioritaet: "hoch",
         titel: "Reparatur-Rechnung zur Freigabe", text: `${kz} — ${(+(neu.kosten || 0)).toFixed(2)} € · ${clean(alt.beschreibung).slice(0, 80)}`,
         id: `fz-panne-leitung:${id}`, ziel: { view: "fzereignis" } });
+    // CORRECTION 25.07 : la chaîne s'arrêtait ici. Celui qui a SIGNALÉ la panne
+    // apprenait qu'on estimait les frais, puis plus rien — il ne savait jamais
+    // que son véhicule était réparé. Il continuait à prendre le bus, ou
+    // rappelait le Fuhrpark pour demander. Une réparation, ça s'annonce.
+    if (status === "erledigt") {
+      if (alt.meldungMaId)
+        fpMelden({ an: "ma:" + alt.meldungMaId, typ: "fz_panne", prioritaet: "normal",
+          titel: "Fahrzeug wieder einsatzbereit",
+          text: `${kz} — ${clean(alt.beschreibung).slice(0, 60) || "Reparatur"} erledigt.`,
+          id: `fz-panne-ma:${id}`, ziel: { tab: "profil" } });
+      // Et la planification : c'est elle qui décide qui roule demain. Sans ce
+      // mot, un véhicule réparé reste « en panne » dans toutes les têtes.
+      for (const an of ["dispo:einsatzleiter", "dispo:kraftstoff"])
+        fpMelden({ an, typ: "fz_panne", prioritaet: "normal",
+          titel: "Fahrzeug wieder verfügbar",
+          text: `${kz} ist repariert und kann wieder eingeplant werden.`,
+          id: `fz-panne-frei:${id}:${an}`, ziel: { view: "fzliste" } });
+    }
     return neu;
   },
 };
