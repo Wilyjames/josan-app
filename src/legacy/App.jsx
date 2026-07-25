@@ -38,7 +38,7 @@ import { stornoNotifikationen, materialGeplantNotif, istStornoStatus, schichtZuw
 import { sicheresZiel } from "../modules/notifications/logic.js";
 import { useBestaetigung, useUnbestaetigt, SchichtBestaetigung, GanzeWocheLeiste, UnbestaetigtBoard, seedeDemoBestaetigung, bestaetigungRepository, sKey as bstKey, schnappschuss as bstSchnappschuss, alleSchichtenVon as bstAlleSchichten } from "../modules/bestaetigung/index.js";
 import { rueckRepository } from "../modules/bestaetigung/repository.js";
-import { KraftstoffBereich, KraftstoffLeitstand, MitAutoRecap, useLeitstand, useLeitstandBadge, seedeDemoKraftstoff, wocheDynamisch, besondereFahrten, schichtTag, FUELREQ_KEY, kraftstoffProBaustelle, baustellenkaesten, pauschalKraftstoff, fuelPrognose } from "../modules/kraftstoff/index.js";
+import { KraftstoffBereich, KraftstoffLeitstand, MitAutoRecap, useLeitstand, useLeitstandBadge, seedeDemoKraftstoff, wocheDynamisch, besondereFahrten, schichtTag, FUELREQ_KEY, kraftstoffProBaustelle, baustellenkaesten, pauschalKraftstoff, fuelPrognose, KraftstoffWaechter } from "../modules/kraftstoff/index.js";
 import { DatencenterView } from "../modules/datencenter/index.js";
 import { lnAnfrageRepository } from "../modules/ln/anfrageRepository.js";
 import { SakraLnBereich, LnManagementView, seedeDemoLn, seedeDemoLnManagement, seedeDemoSakraKanal, istSakra, istLnPflichtig, tankbelegDateien, lnManagementRepository, TANKBELEG_ZUORDNUNG_QK } from "../modules/ln/index.js";
@@ -996,6 +996,10 @@ function Dispo(props){
           {/* Sentinelle TÜV (Wortlaut 23.07) : Meldungen 2 Monate / 1 Monat /
               1 Woche vor Ablauf — Fuhrpark + Leitung, ids déterministes. */}
           <FuhrparkWaechter/>
+          {/* Sentinelle du Tankbeleg manquant (25.07) : la relance existait mais
+              exigeait qu'un humain y pense — donc elle n'arrivait jamais quand
+              tout le monde est occupé. 3 / 7 / 14 jours, ids déterministes. */}
+          <KraftstoffWaechter/>
           {/* P2 : cloche unifiée (PLAN-V2 §5) — le ziel navigue vers la vue legacy concernée.
               A5 : sicheresZiel garantit une cible ouvrable par le rôle courant (jamais de clic mort). */}
           <NotificationBell who={{art:"dispo",drole}}

@@ -128,3 +128,55 @@ describe("L'écart avec ce qui était prévu — le signal qui compte", () => {
     expect(r[0].kennzeichen, "17,5 L/100 avant 9,0").toBe("KL-JS 200");
   });
 });
+
+// ============================================================
+//  LA RELANCE DU TANKBELEG MANQUANT — sans qu'un humain y pense
+//
+//  La relance existait, mais elle exigeait un clic du gestionnaire. Quand il
+//  est occupé — c'est-à-dire toujours — personne n'était relancé, et l'argent
+//  avancé restait sans justificatif pendant des semaines.
+// ============================================================
+import { MAHN_STUFEN, belegFehltSeitTagen } from "../logic.js";
+
+const anfrageOhneBeleg = (tageOffen) => {
+  const ab = new Date(Date.now() - tageOffen * 86400000).toISOString();
+  return { id: "a1", maId: "ma-anna", name: "Anna", status: "ausgezahlt",
+    transaktion: { id: "t1", gesendetAm: ab },
+    beleg: { id: "b1", transaktionId: "t1", status: "fehlt", createdAt: ab } };
+};
+
+describe("Les étages de relance", () => {
+  it("ils montent du rappel poli au dossier à traiter", () => {
+    expect(MAHN_STUFEN.map((s) => s.tage), "3, 7, 14 jours").toEqual([3, 7, 14]);
+    expect(MAHN_STUFEN[0].prioritaet, "on ne crie pas au troisième jour").toBe("normal");
+    expect(MAHN_STUFEN[2].prioritaet, "…mais au bout de deux semaines, si").toBe("kritisch");
+  });
+
+  it("on choisit UN étage, le plus haut atteint — pas les trois d'un coup", () => {
+    // Le quatorzième jour, le Mitarbeiter doit recevoir UN message, pas trois.
+    const hoechste = (tage) => [...MAHN_STUFEN].reverse().find((s) => tage >= s.tage);
+    expect(hoechste(2), "avant trois jours : rien").toBeFalsy();
+    expect(hoechste(3).tage).toBe(3);
+    expect(hoechste(10).tage, "dix jours : l'étage de sept").toBe(7);
+    expect(hoechste(20).tage, "vingt jours : le dernier").toBe(14);
+  });
+
+  it("le compteur de jours part du versement, pas de la demande", () => {
+    // C'est l'argent sorti qui ouvre le délai — pas le moment où le
+    // Mitarbeiter a demandé.
+    expect(belegFehltSeitTagen(anfrageOhneBeleg(5)), "cinq jours").toBe(5);
+    expect(belegFehltSeitTagen(anfrageOhneBeleg(0)), "le jour même : zéro").toBe(0);
+  });
+
+  it("un Beleg DÉJÀ déposé ne relance plus personne", () => {
+    const a = anfrageOhneBeleg(30);
+    a.beleg.status = "eingereicht";
+    expect(belegFehltSeitTagen(a), "rien à relancer").toBeNull();
+  });
+
+  it("sans date de versement, on ne relance pas au hasard", () => {
+    const a = anfrageOhneBeleg(10);
+    a.transaktion.gesendetAm = null; a.beleg.createdAt = null;
+    expect(belegFehltSeitTagen(a)).toBeNull();
+  });
+});

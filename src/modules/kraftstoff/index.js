@@ -9,6 +9,8 @@ export { default as KraftstoffAnfrage } from "./components/KraftstoffAnfrage.jsx
 export { default as MeineAnfragen } from "./components/MeineAnfragen.jsx";
 export { default as KraftstoffLeitstand } from "./components/KraftstoffLeitstand.jsx";
 export { default as LeitstandZuordnung } from "./components/LeitstandZuordnung.jsx";
+// Sentinelle du Tankbeleg manquant : relance 3 / 7 / 14 jours, sans clic humain.
+export { default as KraftstoffWaechter } from "./components/KraftstoffWaechter.jsx";
 export { default as MitAutoRecap } from "./components/MitAutoRecap.jsx";
 export { default as KraftstoffAbweichungen } from "./components/KraftstoffAbweichungen.jsx";
 export { useKraftstoff, useFahrzeuge, useMeineSchichten, useLeitstand, useLeitstandBadge } from "./hooks.js";

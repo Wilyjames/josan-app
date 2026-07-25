@@ -321,6 +321,18 @@ export function nachPhasen(anfragen) {
 
 /** Jours entiers depuis l'envoi de la transaction sans Beleg (badge
  *  « Beleg fehlt seit X Tagen »). null si pas de transaction en attente. */
+/** Les étages de relance du Tankbeleg manquant, du rappel poli au dossier à
+ *  traiter. Ils vivent ici, pas dans le composant : une règle de relance est
+ *  une règle métier — elle doit être lisible et testable sans monter d'écran. */
+export const MAHN_STUFEN = [
+  { tage: 3, prioritaet: "normal", titel: "Tankbeleg fehlt noch",
+    text: "Bitte lade den Beleg deiner letzten Tankfüllung hoch." },
+  { tage: 7, prioritaet: "wichtig", titel: "Tankbeleg seit einer Woche offen",
+    text: "Ohne Beleg kann die Tankfüllung nicht abgerechnet werden." },
+  { tage: 14, prioritaet: "kritisch", titel: "Tankbeleg seit zwei Wochen offen",
+    text: "Bitte umgehend hochladen oder mit dem Kraftstoff-Manager klären." },
+];
+
 export function belegFehltSeitTagen(anfrage, now = new Date()) {
   if (!belegFehlt(anfrage)) return null;
   const ab = (anfrage.transaktion && anfrage.transaktion.gesendetAm)
