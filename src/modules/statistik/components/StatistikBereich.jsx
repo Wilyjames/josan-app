@@ -98,10 +98,13 @@ function useRentabilitaet({ data, fin, fuelwk, rechnreg, ist, st, ksAnfragen, pe
       kostenPositionen: expandRecurring(st.alleKosten), decisions: st.zuordnungen,
       // Le modèle réglé décide de la répartition (Wortlaut 25.07, 26-27).
       einstellungen: st.einstellungen,
+      // Là où le carburant RÉEL est connu, l'estimation hebdomadaire se tait —
+      // sinon la même essence serait comptée deux fois (25.07).
+      echterKraftstoff: st.echterKraftstoff,
       besondereKosten, periode, ankerIso: anker, sortBy,
     });
     return { geld, res };
-  }, [data, fin, fuelwk, rechnreg, ist, st.alleKosten, st.zuordnungen, st.einstellungen, ksAnfragen, periode, anker, sortBy]);
+  }, [data, fin, fuelwk, rechnreg, ist, st.alleKosten, st.zuordnungen, st.einstellungen, st.echterKraftstoff, ksAnfragen, periode, anker, sortBy]);
 }
 
 // Baustellen-Namen candidates pour la Zuordnung manuelle (depuis le plan).

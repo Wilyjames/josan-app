@@ -12,11 +12,19 @@
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
+import { sGet } from "../../lib/storage.js";
 import { statistikRepository } from "./repository.js";
 import { verwaltungRepository } from "../verwaltung/repository.js";
 import { fuhrparkRepository } from "../fuhrpark/repository.js";
+import { materialRepository } from "../material/repository.js";
+import { FUELREQ_KEY } from "../kraftstoff/repository.js";
+import { TANKBELEG_ZUORDNUNG_KEY } from "../ln/managementRepository.js";
+import {
+  abgeleiteteKosten, baustellenMitEchtemKraftstoff, lagerwert, herkunftsBilanz,
+} from "./sammler.js";
 
-const LEER = { zuordnungen: {}, eigeneKosten: [], verwaltungKosten: [], fuhrparkKosten: [], alleKosten: [] };
+const LEER = { zuordnungen: {}, eigeneKosten: [], verwaltungKosten: [], fuhrparkKosten: [],
+  abgeleiteteKosten: [], alleKosten: [], echterKraftstoff: new Set(), lagerwert: 0, herkunftsBilanz: [] };
 
 // Kosten de la Verwaltung normalisés vers le shape commun (déjà compatible).
 function ausVerwaltung(kp) {
@@ -24,6 +32,14 @@ function ausVerwaltung(kp) {
     id: kp.id, kategorie: kp.kategorie, kategorieFrei: kp.kategorieFrei || null,
     bezeichnung: kp.bezeichnung || null, betrag: +kp.betrag || 0, datum: kp.datum || null,
     baustelle: kp.baustelle || null, verteilungsregel: kp.verteilungsregel || "direkt",
+    // CORRECTION 25.07 : ces trois-là étaient PERDUS à l'entrée du Statistiker.
+    // La Verwaltung les écrit (mitarbeiterId, fahrzeugId, zielAnr, von/bis), et
+    // ils disparaissaient ici : le montant arrivait, plus jamais son
+    // rattachement. Impossible ensuite de dire à quel salarié ou quel véhicule
+    // se rapportait une dépense — ni d'appliquer la période précise du Wortlaut.
+    mitarbeiterId: kp.mitarbeiterId || null, fahrzeugId: kp.fahrzeugId || null,
+    zielAnr: kp.zielAnr || null, von: kp.von || null, bis: kp.bis || null,
+    wirkung: kp.wirkung || null, aufteilung: kp.aufteilung || null,
     erstelltRolle: kp.erstelltRolle || "verwaltung", quelle: kp.quelle || null, eigen: false,
   };
 }
@@ -87,21 +103,40 @@ export function useStatistik() {
   const q = useQuery({
     queryKey: ["statistik", "uebersicht"],
     queryFn: async () => {
-      const [st, vw, fp] = await Promise.all([
+      // Wortlaut §20 : « le statistiker doit avoir en sa possession TOUT LES
+      // KOSTEN ». Six domaines produisent de l'argent — on les lit tous.
+      const [st, vw, fp, mat, fuelreq, tbZuordnung, sd] = await Promise.all([
         statistikRepository.uebersicht(),
         verwaltungRepository.uebersicht(),
         fuhrparkRepository.uebersicht(),
+        materialRepository.uebersicht(),
+        sGet(FUELREQ_KEY, {}),
+        sGet(TANKBELEG_ZUORDNUNG_KEY, {}),
+        sGet("app:stammdaten", null),
       ]);
       const verwaltungKosten = (vw.kostenPositionen || []).map(ausVerwaltung);
       const fuhrparkKosten = kostenAusFuhrpark(fp);
       const eigeneKosten = st.eigeneKosten || [];
+      // Positions DÉRIVÉES : matériel consommé/cassé/perdu, carburant réel,
+      // formations, pannes. Recalculées à chaque lecture, jamais recopiées.
+      const abgeleitet = abgeleiteteKosten({
+        material: mat, fuelreq, verwaltung: vw, fuhrpark: fp,
+        tankbelegZuordnung: tbZuordnung,
+        mitarbeiter: (sd && sd.mitarbeiter) || [],
+      });
       return {
         zuordnungen: st.zuordnungen || {},
         einstellungen: st.einstellungen || { kostenmodell: {} },
         eigeneKosten,
         verwaltungKosten,
         fuhrparkKosten,
-        alleKosten: [...verwaltungKosten, ...fuhrparkKosten, ...eigeneKosten],
+        abgeleiteteKosten: abgeleitet,
+        // Les chantiers dont on connaît le carburant RÉEL : pour eux,
+        // l'estimation hebdomadaire doit se taire (sinon double compte).
+        echterKraftstoff: baustellenMitEchtemKraftstoff(abgeleitet),
+        lagerwert: lagerwert(mat),
+        herkunftsBilanz: herkunftsBilanz([...verwaltungKosten, ...fuhrparkKosten, ...eigeneKosten, ...abgeleitet]),
+        alleKosten: [...verwaltungKosten, ...fuhrparkKosten, ...eigeneKosten, ...abgeleitet],
       };
     },
   });
@@ -125,6 +160,10 @@ export function useStatistik() {
       verwaltungKosten: daten.verwaltungKosten,
       fuhrparkKosten: daten.fuhrparkKosten,
       alleKosten: daten.alleKosten,
+      abgeleiteteKosten: daten.abgeleiteteKosten || [],
+      echterKraftstoff: daten.echterKraftstoff || new Set(),
+      lagerwert: daten.lagerwert || 0,
+      herkunftsBilanz: daten.herkunftsBilanz || [],
       // Le modèle réglé (Wortlaut 25.07, 26-27) : c'est lui qui décide
       // désormais comment chaque catégorie de coûts se répartit.
       einstellungen: daten.einstellungen || { kostenmodell: {} },

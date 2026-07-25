@@ -156,6 +156,14 @@ export const KOSTENMODELL_STANDARD = {
   verpflegung:  "pauschal_tage",
   ausbildung:   "pauschal_tage",   // une formation profite à tous les chantiers suivants
   material:     "direkt",          // le matériel part SUR un chantier : il lui appartient
+  // Wortlaut §64 : « le tank pour un baustelle n'est rien qu'attribuer à ce
+  // baustelle … tout les anfrages de carburant qui n'ont pas trait aux
+  // chantier … seront pauschaliser ». Les deux moitiés sont déjà servies :
+  // un plein qui NOMME son chantier part en direct par la règle du plus
+  // précis ; celui qui n'en nomme aucun (Besondere Fahrt) retombe ici. Mettre
+  // « direkt » par défaut ne changerait rien au premier cas et rendrait le
+  // second incohérent — d'où pauschal, et c'est un test qui l'a montré.
+  kraftstoff:   "pauschal_tage",
   frei:         "pauschal_tage",
 };
 
@@ -337,7 +345,15 @@ export function offeneVorschlaege(kostenPositionen, decisions) {
  *  (Schicht), Erlös + méta (kunde, anzahl, tage). `maps` = buildGeld
  *  ({ lohnBy, fuelBy, erloes }) keyed par einsatz.id. */
 export function baustellenBasis({ einsaetze = [], lohnBy = {}, fuelBy = {}, erloes = {},
-  periode = "jahr", ankerIso = new Date() } = {}) {
+  periode = "jahr", ankerIso = new Date(), echterKraftstoff = null } = {}) {
+  // ANTI-DOUBLE-COMPTE (25.07). `fuelBy` est une ESTIMATION : km × consommation
+  // × prix, calculée depuis les adresses, et seulement si quelqu'un a lancé le
+  // calcul de la semaine. Depuis que le carburant RÉEL (demandes acceptées,
+  // Tankbelege) remonte en positions de coût, additionner les deux compterait
+  // la même essence deux fois — une fois vraie, une fois devinée.
+  // Là où le réel existe, l'estimation se tait. Ailleurs, elle reste : mieux
+  // vaut un ordre de grandeur que rien.
+  const echt = echterKraftstoff instanceof Set ? echterKraftstoff : null;
   const bs = new Map();
   const get = (name) => {
     const key = clean(name) || "—";
@@ -356,7 +372,7 @@ export function baustellenBasis({ einsaetze = [], lohnBy = {}, fuelBy = {}, erlo
     if (!row.kunde && e.kunde) row.kunde = e.kunde;
     if (!row.anr && e.anr) row.anr = e.anr;
     row.lohnCt += ct(lohnBy[e.id]);
-    row.kraftstoffCt += ct(fuelBy[e.id]);
+    if (!(echt && echt.has(row.baustelle))) row.kraftstoffCt += ct(fuelBy[e.id]);
     row.erloesCt += ct(erloes[e.id]);
     if (e.wirk && e.wirk.zaehlt) {
       row.anzahl += 1;
@@ -509,8 +525,9 @@ export function rentabilitaetJeBaustelle({
   kostenPositionen = [], decisions = {},
   besondereKosten = 0, materialJeBaustelle = {},
   periode = "jahr", ankerIso = new Date(), sortBy = "gewinn",
+  einstellungen = null, echterKraftstoff = null,
 } = {}) {
-  const bs = baustellenBasis({ einsaetze, lohnBy, fuelBy, erloes, periode, ankerIso });
+  const bs = baustellenBasis({ einsaetze, lohnBy, fuelBy, erloes, periode, ankerIso, echterKraftstoff });
 
   // Material (optionnel — priced par le module Material s'il existe).
   for (const [name, betrag] of Object.entries(materialJeBaustelle || {})) {
@@ -526,7 +543,7 @@ export function rentabilitaetJeBaustelle({
   // Kosten-Positionen directes → sonstige ; pauschal → 2 pools (pro_kopf_tag / umsatzanteil).
   const { pauschalTageCt, pauschalUmsatzCt, pauschalItems } =
     verteileKostenPositionen({ bs, kostenPositionen, decisions, periode, ankerIso,
-      satzBasis: { einsatztag: basisTage, einsatz: basisEinsatz }, einsaetze });
+      satzBasis: { einsatztag: basisTage, einsatz: basisEinsatz }, einsaetze, einstellungen });
 
   const carburantPauschalCt = ct(besondereKosten);
   const kostenPauschalCt = pauschalTageCt + pauschalUmsatzCt;

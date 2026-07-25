@@ -30,6 +30,7 @@ const KAT_LABEL = {
   ausbildung: "Ausbildung & Schulungen",
   leasing: "Leasing & Miete",
   material: "Material",
+  kraftstoff: "Kraftstoff (tatsächlich ausgezahlt)",
   frei: "Freie Kategorien",
 };
 const katLabel = (k) => KAT_LABEL[k] || k;

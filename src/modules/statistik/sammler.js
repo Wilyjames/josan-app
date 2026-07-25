@@ -1,0 +1,281 @@
+// ============================================================
+//  LE COLLECTEUR DE COÛTS — tout ce qui sort de la caisse, réuni.
+//
+//  Wortlaut §20 : « le statistiker doit avoir en sa possession TOUT LES KOSTEN
+//  (lohn egalement) qui remonte pour les chantier et sur cette base la
+//  rentabilite par chantier se calcul tout seul ».
+//  Question du 25.07 : « est ce que tout les kosten remonte vraiment chez le
+//  statistiker ? » — réponse : non. Recensement de six domaines, 54 constats.
+//
+//  CE QUI MANQUAIT, ET CE QUE CE FICHIER RÉPARE :
+//    · le MATÉRIEL sorti sur un chantier — l'inventaire porte des prix
+//      (jusqu'à 3 200 € l'ATWS), la sortie est enregistrée, et rien ne les
+//      reliait : un chantier qui vide le dépôt affichait la même marge qu'un
+//      chantier qui n'a rien pris ;
+//    · le matériel CASSÉ et le matériel JAMAIS RENDU — le seul écran qui
+//      chiffrait une perte l'affichait dans un titre et l'oubliait ;
+//    · le CARBURANT RÉEL — la rentabilité tournait sur une ESTIMATION
+//      (km × consommation × prix) pendant que l'argent partait ailleurs ;
+//    · les FORMATIONS — une Schulung a un champ `kosten` qui n'allait nulle part ;
+//    · les PANNES et entretiens de véhicules — 120 à 2 450 € par événement,
+//      enfermés dans le Fuhrpark.
+//
+//  COMMENT : des positions DÉRIVÉES, jamais recopiées. Chacune porte un id
+//  stable et préfixé (`material:aus:<id>`) : elle se recalcule à chaque
+//  lecture, ne peut pas se dédoubler, et se retrouve dans son domaine d'un
+//  coup d'œil. Aucune écriture, aucune migration — la source reste maîtresse.
+//
+//  Chaque position porte sa `kategorie` : c'est donc le MODÈLE DE COÛTS réglé
+//  par l'humain (Wortlaut 26-27) qui décide comment elle se répartit, pas ce
+//  fichier.
+// ============================================================
+import { clean } from "../../lib/format.js";
+import { artikelStand } from "../material/logic.js";
+import { istGenehmigt, betragDerAnfrage, zuordnungZiele } from "../kraftstoff/logic.js";
+
+const zahl = (x) => (x == null || x === "" || isNaN(+x) ? 0 : +x);
+const r2 = (x) => Math.round((+x || 0) * 100) / 100;
+const tag = (iso) => (iso ? String(iso).slice(0, 10) : null);
+
+// ------------------------------------------------------------
+//  MATÉRIEL — la consommation réelle d'un chantier
+// ------------------------------------------------------------
+/** Quantité rendue pour une sortie donnée, dans la limite de ce qui est sorti.
+ *  On apparie par article + chantier : c'est la seule clé que porte une
+ *  Rückgabe. Ce qui n'est jamais revenu reste à la charge du chantier. */
+function rueckgabenJeSchluessel(bewegungen) {
+  const zurueck = new Map();
+  for (const b of bewegungen || []) {
+    if (!b || b.typ !== "rueckgabe") continue;
+    const k = `${b.artikelId}|${clean(b.baustelle).toLowerCase()}`;
+    zurueck.set(k, (zurueck.get(k) || 0) + zahl(b.menge));
+  }
+  return zurueck;
+}
+
+/**
+ * Le matériel devient un coût de trois façons, et une seule fois chacune :
+ *   · CONSOMMÉ  — sorti sur un chantier et jamais revenu (ce qui revient est
+ *     réutilisable, donc ce n'est pas une dépense) ;
+ *   · CASSÉ     — rendu en `defekt` : la valeur est détruite ;
+ *   · PERDU     — Rückgabe refusée / déclarée manquante.
+ * Un article sans prix ne produit rien : mieux vaut zéro qu'un chiffre inventé.
+ */
+export function kostenAusMaterial(material = {}, { nurMitPreis = true } = {}) {
+  const inventar = material.inventar || [];
+  const bewegungen = material.bewegungen || [];
+  const preisVon = new Map(inventar.map((a) => [a.id, zahl(a.preis)]));
+  const nameVon = new Map(inventar.map((a) => [a.id, a.name || "Artikel"]));
+  const zurueck = rueckgabenJeSchluessel(bewegungen);
+  const out = [];
+
+  for (const b of bewegungen) {
+    if (!b || b.typ !== "ausgabe") continue;
+    const preis = preisVon.get(b.artikelId) || 0;
+    if (nurMitPreis && !(preis > 0)) continue;
+    const k = `${b.artikelId}|${clean(b.baustelle).toLowerCase()}`;
+    const offen = zurueck.get(k) || 0;
+    const menge = zahl(b.menge);
+    // On impute d'abord les retours sur les sorties les plus anciennes.
+    const verbraucht = Math.max(0, menge - Math.min(menge, offen));
+    zurueck.set(k, Math.max(0, offen - menge));
+    if (!(verbraucht > 0)) continue;
+    out.push({
+      id: "material:aus:" + b.id,
+      kategorie: "material",
+      bezeichnung: `${nameVon.get(b.artikelId) || "Material"} ×${verbraucht}`,
+      betrag: r2(verbraucht * preis),
+      datum: tag(b.ts),
+      baustelle: clean(b.baustelle) || null,
+      quelle: "material_ausgabe", quelleId: b.id,
+      erstelltRolle: "material", eigen: false, abgeleitet: true,
+    });
+  }
+
+  // Le matériel rendu CASSÉ : la valeur part, même si la pièce revient.
+  for (const b of bewegungen) {
+    if (!b || b.typ !== "rueckgabe") continue;
+    if (clean(b.zustand).toLowerCase() !== "defekt") continue;
+    const preis = preisVon.get(b.artikelId) || 0;
+    if (nurMitPreis && !(preis > 0)) continue;
+    const menge = zahl(b.menge);
+    if (!(menge > 0)) continue;
+    out.push({
+      id: "material:defekt:" + b.id,
+      kategorie: "material",
+      bezeichnung: `${nameVon.get(b.artikelId) || "Material"} ×${menge} — defekt zurück`,
+      betrag: r2(menge * preis),
+      datum: tag(b.ts),
+      baustelle: clean(b.baustelle) || null,
+      quelle: "material_defekt", quelleId: b.id,
+      erstelltRolle: "material", eigen: false, abgeleitet: true,
+    });
+  }
+
+  // Les Rückgaben REFUSÉES : la pièce n'est pas revenue en état.
+  for (const r of material.rueckgaben || []) {
+    if (!r || r.status !== "abgelehnt") continue;
+    const preis = preisVon.get(r.artikelId) || 0;
+    if (nurMitPreis && !(preis > 0)) continue;
+    const menge = zahl(r.menge);
+    if (!(menge > 0)) continue;
+    out.push({
+      id: "material:verlust:" + r.id,
+      kategorie: "material",
+      bezeichnung: `${nameVon.get(r.artikelId) || "Material"} ×${menge} — Rückgabe abgelehnt`,
+      betrag: r2(menge * preis),
+      datum: tag(r.entschiedenAm || r.createdAt),
+      baustelle: clean(r.baustelle) || null,
+      quelle: "material_verlust", quelleId: r.id,
+      erstelltRolle: "material", eigen: false, abgeleitet: true,
+    });
+  }
+  return out;
+}
+
+/** La valeur qui dort au dépôt — pas un coût, un CAPITAL. Elle ne doit peser
+ *  sur aucun chantier ; elle sert au tableau de bord de la direction. */
+export function lagerwert(material = {}) {
+  const bew = material.bewegungen || [];
+  return r2((material.inventar || []).reduce(
+    (s, a) => s + artikelStand(a, bew).imLager * zahl(a.preis), 0));
+}
+
+// ------------------------------------------------------------
+//  CARBURANT — l'argent réellement sorti, pas l'estimation
+// ------------------------------------------------------------
+/**
+ * Jusqu'ici la rentabilité utilisait `fuelBy` : une estimation calculée depuis
+ * les adresses (km × consommation × prix), et seulement si quelqu'un avait
+ * lancé le calcul de la semaine. Pendant ce temps l'argent VRAIMENT versé —
+ * les demandes acceptées — n'atteignait jamais le Statistiker.
+ *
+ * Ici, chaque demande acceptée rattachée à un chantier devient une position.
+ * Les demandes SANS chantier (Besondere Fahrten) restent pauschales : elles
+ * servent la maison, pas un chantier (Wortlaut §64).
+ */
+export function kostenAusKraftstoff(fuelreq = {}, { tankbelegZuordnung = {} } = {}) {
+  const anfragen = fuelreq.anfragen || [];
+  const belege = fuelreq.belege || [];
+  const txById = new Map((fuelreq.transaktionen || []).map((t) => [t.id, t]));
+  const out = [];
+
+  // Un Tankbeleg attribué à un Kasten désigne le chantier de façon définitive :
+  // c'est le lien le plus fort dont on dispose.
+  const baustelleVonAnfrage = new Map();
+  for (const [belegId, z] of Object.entries(tankbelegZuordnung || {})) {
+    const ziele = zuordnungZiele(z);
+    if (!ziele.length) continue;
+    const b = belege.find((x) => x.id === belegId);
+    const tx = b && txById.get(b.transaktionId);
+    if (!tx || !tx.anfrageId) continue;
+    const name = clean(ziele[0].baustelle);
+    if (name) baustelleVonAnfrage.set(tx.anfrageId, name);
+  }
+
+  for (const a of anfragen) {
+    if (!a || !istGenehmigt(a.status)) continue;
+    const betrag = betragDerAnfrage(a);
+    if (!(betrag > 0)) continue;
+    const baustelle = baustelleVonAnfrage.get(a.id)
+      || clean(a.schichtInfo && a.schichtInfo.baustelle) || null;
+    out.push({
+      id: "kraftstoff:anfrage:" + a.id,
+      kategorie: "kraftstoff",
+      bezeichnung: `Kraftstoff ${a.name || ""}${baustelle ? " — " + baustelle : " — Besondere Fahrt"}`.trim(),
+      betrag: r2(betrag),
+      datum: tag(a.createdAt),
+      // Sans chantier identifié, la dépense est pauschale (Wortlaut §64).
+      baustelle,
+      anr: clean(a.anr) || null,
+      quelle: "kraftstoff_anfrage", quelleId: a.id,
+      erstelltRolle: "kraftstoff", eigen: false, abgeleitet: true,
+    });
+  }
+  return out;
+}
+
+/** Les chantiers pour lesquels on connaît le carburant RÉEL. Pour eux,
+ *  l'estimation hebdomadaire doit se taire — sinon la même essence serait
+ *  comptée deux fois, une fois vraie et une fois devinée. */
+export function baustellenMitEchtemKraftstoff(positionen = []) {
+  return new Set(positionen
+    .filter((p) => p && p.quelle === "kraftstoff_anfrage" && clean(p.baustelle))
+    .map((p) => clean(p.baustelle)));
+}
+
+// ------------------------------------------------------------
+//  VERWALTUNG — les formations, qui n'allaient nulle part
+// ------------------------------------------------------------
+export function kostenAusSchulungen(verwaltung = {}, { mitarbeiter = [] } = {}) {
+  const nameVon = new Map((mitarbeiter || []).map((m) => [m.id, m.name]));
+  return (verwaltung.schulungen || [])
+    .filter((s) => s && zahl(s.kosten) > 0)
+    .map((s) => ({
+      id: "schulung:" + s.id,
+      kategorie: "ausbildung",
+      bezeichnung: `Schulung: ${clean(s.thema) || "—"}`
+        + (nameVon.get(s.mitarbeiterId) ? ` (${nameVon.get(s.mitarbeiterId)})` : ""),
+      betrag: r2(zahl(s.kosten)),
+      datum: tag(s.datum || s.createdAt),
+      baustelle: null,           // une formation profite à tous les chantiers suivants
+      mitarbeiterId: s.mitarbeiterId || null,
+      quelle: "schulung", quelleId: s.id,
+      erstelltRolle: "verwaltung", eigen: false, abgeleitet: true,
+    }));
+}
+
+// ------------------------------------------------------------
+//  FUHRPARK — pannes, entretiens, contrôles techniques
+// ------------------------------------------------------------
+const EREIGNIS_LABEL = { panne: "Panne", unfall: "Unfall", wartung: "Wartung", tuev: "TÜV", sonstiges: "Ereignis" };
+
+export function kostenAusEreignissen(fuhrpark = {}) {
+  const fz = new Map((fuhrpark.fahrzeuge || []).map((f) => [f.id, f]));
+  return (fuhrpark.ereignisse || [])
+    .filter((e) => e && zahl(e.kosten) > 0)
+    .map((e) => {
+      const f = fz.get(e.fahrzeugId);
+      const kfz = f ? `${f.kennzeichen || ""}${f.name ? " · " + f.name : ""}`.trim() : "";
+      return {
+        id: "ereignis:" + e.id,
+        kategorie: "steuern",     // même famille que les autres coûts de parc
+        bezeichnung: `${EREIGNIS_LABEL[e.typ] || "Ereignis"}${kfz ? " " + kfz : ""}`
+          + (clean(e.beschreibung) ? ` — ${clean(e.beschreibung)}` : ""),
+        betrag: r2(zahl(e.kosten)),
+        datum: tag(e.datum),
+        baustelle: null,          // un véhicule roule pour tous les chantiers
+        fahrzeugId: e.fahrzeugId || null,
+        quelle: "fuhrpark_ereignis", quelleId: e.id,
+        erstelltRolle: "fuhrpark", eigen: false, abgeleitet: true,
+      };
+    });
+}
+
+// ------------------------------------------------------------
+//  TOUT, D'UN COUP
+// ------------------------------------------------------------
+/** Les positions dérivées de tous les domaines. `quellen` = les états bruts
+ *  déjà chargés par le hook — aucune I/O ici. */
+export function abgeleiteteKosten({ material, fuelreq, verwaltung, fuhrpark,
+  tankbelegZuordnung = {}, mitarbeiter = [] } = {}) {
+  return [
+    ...kostenAusMaterial(material || {}),
+    ...kostenAusKraftstoff(fuelreq || {}, { tankbelegZuordnung }),
+    ...kostenAusSchulungen(verwaltung || {}, { mitarbeiter }),
+    ...kostenAusEreignissen(fuhrpark || {}),
+  ];
+}
+
+/** Le bilan par domaine — ce que la direction veut lire en une ligne :
+ *  combien d'euros chaque domaine fait remonter, et combien de pièces. */
+export function herkunftsBilanz(positionen = []) {
+  const z = {};
+  for (const p of positionen || []) {
+    const k = p.erstelltRolle || "sonstige";
+    if (!z[k]) z[k] = { rolle: k, anzahl: 0, summe: 0 };
+    z[k].anzahl += 1;
+    z[k].summe = r2(z[k].summe + zahl(p.betrag));
+  }
+  return Object.values(z).sort((a, b) => b.summe - a.summe);
+}
