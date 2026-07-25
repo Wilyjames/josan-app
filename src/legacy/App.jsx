@@ -2541,7 +2541,15 @@ function LohnView({data,lohn,setLohn,toast}){
       const ma=mas.find(m=>m.id===sel);
       setLohn([...lohn,{id:uid(),maId:sel,name:ma?.name||"",monat,fileId:fid,fname:pf.name,ts:new Date().toISOString()}]);
       fRef.current.value="";setFname("");
-      toast("Lohnabrechnung hochgeladen — für "+(ma?.name||"")+" sichtbar");}
+      // CORRECTION 25.07 : le toast disait « für X sichtbar » — mais X n'en
+      // savait rien. Sa fiche de paie l'attendait sans que personne le lui
+      // dise ; il devait penser à aller regarder. Une paie, ça se signale.
+      notificationsRepository.sende({an:"ma:"+sel,typ:"lohn_abrechnung",prioritaet:"wichtig",
+        id:"lohn:"+sel+":"+monat,
+        titel:tt("Deine Lohnabrechnung ist da"),
+        text:`${monthLabel(monat)} — ${pf.name}`,
+        ziel:{tab:"profil"}}).catch(e=>console.warn("[lohn] Notif",e));
+      toast("Lohnabrechnung hochgeladen — "+(ma?.name||"")+" wurde benachrichtigt");}
     catch(err){toast(err.message,"err");}};
   const down=async(l)=>{const f=await getFile(l.fileId);
     if(!f)return toast(tt("Datei nicht gefunden"),"err");

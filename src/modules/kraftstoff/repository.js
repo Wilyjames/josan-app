@@ -31,6 +31,10 @@ import { fuhrparkRepository, seedeDemoFuhrpark, FUHRPARK_KEY } from "../fuhrpark
 import { rund2, belegDifferenz, saldoAus, baustellenkaesten } from "./logic.js";
 
 export const FUELREQ_KEY = "state:fuelreq";    // sidecar v2 (jamais state:fuelwk)
+// Même clé que le LN-Management (state:tankbelegzuordnung). Déclarée ici et
+// pas importée : managementRepository importe déjà ce module — un import
+// croisé créerait un cycle.
+const TANKBELEG_ZUORDNUNG_KEY = "state:tankbelegzuordnung";
 // Sidecar PARTAGÉ Tankbeleg → Baustellenkasten (défini aussi côté LN-Management —
 // littéral pour garder le module kraftstoff découplé du module ln). Wortlaut 18.07.
 const TB_ZUORDNUNG_KEY = "state:tankbelegzuordnung";
@@ -77,6 +81,47 @@ export const LOHNABZUG_STATUS = ["vorgeschlagen", "bestaetigt", "abgelehnt"];
 /** Mois de paie « AAAA-MM » — celui d'aujourd'hui par défaut. */
 const monatKey = (d = new Date()) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+
+// ------------------------------------------------------------
+//  CLASSEMENT AUTOMATIQUE D'UN TANKBELEG APPROUVÉ (Wortlaut 25.07, 31)
+//
+//  « si un mitarbeiter envoit un tankbeleg ou un leistung Nachweis pour un
+//    chantier, il doit entrer le einsatzeitraum et le nom du chantier,
+//    Anummer .. et si ses documets sont approuver (tankbeleg par le
+//    kraftstop) .. le document par directement etre zugeordnet au baustelle
+//    corrrespondant dans le baustellepostfach »
+//
+//  Le classement se faisait au DÉPÔT, d'après ce que le Mitarbeiter voulait
+//  bien déclarer. S'il ne déclarait rien — et sur un chantier, à 6 h du matin,
+//  on ne déclare pas grand-chose — le justificatif restait orphelin POUR
+//  TOUJOURS : approuvé, payé, et rangé nulle part. Le dossier du chantier
+//  était incomplet sans que personne ne le sache.
+//
+//  L'approbation le range donc elle-même, à partir de la Schicht de sa
+//  demande — l'information existait déjà, on ne la demandait simplement à
+//  personne. Une attribution DÉJÀ faite (par le Mitarbeiter ou à la main par
+//  le LN-Management) n'est jamais écrasée : le plus récent geste humain gagne.
+// ------------------------------------------------------------
+async function belegAutoZuordnen(beleg, anfrage, akteur) {
+  try {
+    if (!beleg || !beleg.id) return null;
+    const z = await sGet(TANKBELEG_ZUORDNUNG_KEY, {});
+    if (z && z[beleg.id]) return null;              // déjà rangé : on ne touche pas
+    // `schichtId` = `${weekTag}_${bi}_${tag}` — les deux premiers segments
+    // désignent le Baustellenkasten.
+    const teile = String((anfrage && anfrage.schichtId) || "").split("_");
+    if (teile.length < 2) return null;              // Besondere Fahrt : aucun chantier
+    const baustelleKey = `${teile[0]}|${teile[1]}`;
+    const baustelle = clean(anfrage.schichtInfo && anfrage.schichtInfo.baustelle) || "";
+    const rec = {
+      baustelleKey, baustelle,
+      note: "Automatisch zugeordnet bei der Prüfung",
+      von: akteur || "Kraftstoff", ts: new Date().toISOString(), automatisch: true,
+    };
+    await sSet(TANKBELEG_ZUORDNUNG_KEY, { ...(z || {}), [beleg.id]: rec });
+    return rec;
+  } catch (e) { console.warn("[kraftstoff] Auto-Zuordnung", e); return null; }
+}
 
 /** La dette d'un Mitarbeiter, en positif (0 s'il ne doit rien). */
 const schuldVon = (bewegungen, maId) => {
@@ -380,7 +425,16 @@ const kv = {
         titel: "Tankbeleg korrigiert",
         text: `Geprüfter Betrag: ${euro(final)} — Konto um ${euro(delta)} angepasst.`,
         ziel: { tab: "antr" } });
-    return { belegId, betragFinal: final, differenz: rund2(final - b.betragGesendet), korrektur: delta };
+    // Wortlaut 25.07 (31) : « si ses documets sont approuver (tankbeleg par le
+    // kraftstop) … le document par directement etre zugeordnet au baustelle
+    // corrrespondant dans le baustellepostfach ».
+    // Le classement se faisait au DÉPÔT, à partir de ce que le Mitarbeiter
+    // déclarait. S'il ne déclarait rien, le justificatif restait orphelin pour
+    // toujours — approuvé, payé, et rangé nulle part. L'approbation le range
+    // maintenant elle-même, depuis la Schicht de sa demande.
+    const zugeordnet = await belegAutoZuordnen(b, a, bearbeiter);
+    return { belegId, betragFinal: final, differenz: rund2(final - b.betragGesendet),
+      korrektur: delta, zugeordnet };
   },
 
   // ---- Coupure sur salaire : proposer → confirmer / refuser (Wortlaut 24) ----

@@ -14,7 +14,7 @@
 //  solder sans le Lohn-Manager.
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
-import { MEM, setDemo, sGet } from "../../../lib/storage.js";
+import { MEM, setDemo, sGet, sSet } from "../../../lib/storage.js";
 import { kraftstoffRepository, FUELREQ_KEY } from "../repository.js";
 import { notificationsRepository, _resetDemo } from "../../notifications/repository.js";
 import { saldoAus } from "../logic.js";
@@ -285,5 +285,76 @@ describe("Le fil de discussion du Beleg — Wortlaut 25.07 (25)", () => {
     // ③ le fil reste privé : le voisin n'y a pas accès
     const bernd = await kraftstoffRepository.uebersicht("ma-bernd");
     expect(bernd.chats, "③ Bernd ne lit pas la conversation d'Anna").toHaveLength(0);
+  });
+});
+
+describe("Le Tankbeleg approuvé se range tout seul — Wortlaut 25.07 (31)", () => {
+  it("l'approbation le classe dans le Baustellenkasten de sa Schicht", async () => {
+    // Le classement se faisait au DÉPÔT, d'après ce que le Mitarbeiter
+    // déclarait. À 6 h du matin sur un chantier, il ne déclare rien — et le
+    // justificatif restait orphelin : approuvé, payé, rangé nulle part.
+    const a = await kraftstoffRepository.einreichen({
+      maId: ANNA.id, name: ANNA.name, zielAdresse: "Speyer", km: 100, betragGeschaetzt: 50,
+      schichtId: "20.07-26.07_0_1", schichtInfo: { baustelle: "Speyer Bf" } });
+    await kraftstoffRepository.annehmen({
+      anfrageId: a.id, betragFreigegeben: 50, notiz: "ok", bearbeiter: "Kraftstoff" });
+    const u = await kraftstoffRepository.uebersicht(ANNA.id);
+    const tx = u.anfragen[0].transaktion;
+    await kraftstoffRepository.belegEinreichen({
+      maId: ANNA.id, transaktionId: tx.id, dateiId: "f", belegBetrag: 48 });
+
+    // Rien de déclaré → rien de rangé, tant que personne n'a approuvé.
+    expect(await sGet("state:tankbelegzuordnung", {}),
+      "① avant la Prüfung, aucun classement").toEqual({});
+
+    const beleg = (await sGet(FUELREQ_KEY, {})).belege[0];
+    const r = await kraftstoffRepository.belegPruefen({
+      belegId: beleg.id, betragFinal: 48, ocrUebernommen: false, bearbeiter: "Leo" });
+
+    const z = await sGet("state:tankbelegzuordnung", {});
+    expect(z[beleg.id], "② l'approbation l'a rangé").toBeTruthy();
+    expect(z[beleg.id].baustelleKey, "③ dans le bon Kasten").toBe("20.07-26.07|0");
+    expect(z[beleg.id].baustelle, "④ nommément").toBe("Speyer Bf");
+    expect(z[beleg.id].von, "⑤ et on sait qui a approuvé").toBe("Leo");
+    expect(z[beleg.id].automatisch, "⑥ marqué automatique — pas un geste humain").toBe(true);
+    expect(r.zugeordnet, "⑦ l'appelant le sait aussi").toBeTruthy();
+  });
+
+  it("une attribution DÉJÀ faite n'est jamais écrasée", async () => {
+    // Le LN-Management a pu le ranger ailleurs à la main, en connaissance de
+    // cause. Un automatisme ne défait pas une décision humaine.
+    const a = await kraftstoffRepository.einreichen({
+      maId: ANNA.id, name: ANNA.name, zielAdresse: "Speyer", km: 100, betragGeschaetzt: 50,
+      schichtId: "20.07-26.07_0_1", schichtInfo: { baustelle: "Speyer Bf" } });
+    await kraftstoffRepository.annehmen({
+      anfrageId: a.id, betragFreigegeben: 50, notiz: "ok", bearbeiter: "K" });
+    const tx = (await kraftstoffRepository.uebersicht(ANNA.id)).anfragen[0].transaktion;
+    await kraftstoffRepository.belegEinreichen({
+      maId: ANNA.id, transaktionId: tx.id, dateiId: "f", belegBetrag: 48 });
+    const beleg = (await sGet(FUELREQ_KEY, {})).belege[0];
+    await sSet("state:tankbelegzuordnung", { [beleg.id]: {
+      baustelleKey: "20.07-26.07|3", baustelle: "Landau", von: "LN-Management" } });
+
+    await kraftstoffRepository.belegPruefen({
+      belegId: beleg.id, betragFinal: 48, ocrUebernommen: false, bearbeiter: "Leo" });
+    const z = await sGet("state:tankbelegzuordnung", {});
+    expect(z[beleg.id].baustelle, "le choix humain tient").toBe("Landau");
+  });
+
+  it("une Besondere Fahrt ne se range dans aucun chantier", async () => {
+    // Elle sert la maison, pas un chantier (Wortlaut §64) : l'y forcer
+    // ferait porter à un chantier une dépense qu'il n'a pas engagée.
+    const a = await kraftstoffRepository.einreichen({
+      maId: ANNA.id, name: ANNA.name, zielAdresse: "Werkstatt", km: 40,
+      betragGeschaetzt: 20, besonderheit: true, besonderheitGrund: "Werkstattfahrt" });
+    await kraftstoffRepository.annehmen({
+      anfrageId: a.id, betragFreigegeben: 20, notiz: "ok", bearbeiter: "K" });
+    const tx = (await kraftstoffRepository.uebersicht(ANNA.id)).anfragen[0].transaktion;
+    await kraftstoffRepository.belegEinreichen({
+      maId: ANNA.id, transaktionId: tx.id, dateiId: "f", belegBetrag: 19 });
+    const beleg = (await sGet(FUELREQ_KEY, {})).belege[0];
+    await kraftstoffRepository.belegPruefen({
+      belegId: beleg.id, betragFinal: 19, ocrUebernommen: false, bearbeiter: "Leo" });
+    expect(await sGet("state:tankbelegzuordnung", {}), "aucun chantier visé").toEqual({});
   });
 });
