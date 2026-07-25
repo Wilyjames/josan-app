@@ -142,6 +142,73 @@ export function todoZusammenfassung(todos, now = new Date()) {
 //  Wortlaut 18.07 : le Teamleiter/GF « überwacht le traitement … jusqu'à ce
 //  que tout soit fait ». On expose l'organisation proposée par le porteur
 //  (deadline) et l'état (vorgeschlagen/akzeptiert) + le retard éventuel.
+// ============================================================
+//  LES TROIS BEREICHE D'UN PROFIL — Wortlaut 18.07
+//
+//  « Quand quelqun übernehmen un aufgabe ca doit se voir dans son bereich
+//    "meine Aufgaben". il doit egalement avoir un bereich ou les profils
+//    organisent leur journee de travail .. un autre ou il organisent et fixe
+//    les frist a leur aufgabe recu et sorganise jusqua erledigen la tache. »
+//
+//  Trois questions différentes, donc trois écrans :
+//    · MEINE AUFGABEN — qu'est-ce qui m'appartient ?
+//    · MEIN ARBEITSTAG — qu'est-ce que je fais AUJOURD'HUI ?
+//    · FRISTEN — sur quoi dois-je m'engager, et jusqu'à quand ?
+//  Tout mélanger dans une seule liste, c'est ce qui faisait qu'on ne
+//  répondait à aucune des trois.
+// ============================================================
+export const BEREICHE = ["meine", "tag", "fristen"];
+
+/** Ce qui est à faire AUJOURD'HUI : ce qui échoit ce jour, plus ce qui est
+ *  déjà en retard — le retard passe devant, il ne s'oublie pas. */
+export function meinArbeitstag(todos, now = new Date()) {
+  const heute = isoTag(now);
+  const offen = (todos || []).filter((t) => t && istOffen(t));
+  const heutige = offen.filter((t) => t.deadline && isoTag(new Date(t.deadline)) === heute);
+  const spaet = offen.filter((t) => istUeberfaellig(t, now));
+  const ohneFrist = offen.filter((t) => !t.deadline);
+  return {
+    ueberfaellig: todosSortiert(spaet),
+    heute: todosSortiert(heutige.filter((t) => !spaet.includes(t))),
+    ohneFrist: todosSortiert(ohneFrist),
+    // Ce qui reste : ni aujourd'hui, ni en retard, ni sans échéance.
+    spaeter: todosSortiert(offen.filter((t) =>
+      t.deadline && !spaet.includes(t) && isoTag(new Date(t.deadline)) > heute)),
+  };
+}
+
+const isoTag = (d) => {
+  const x = d instanceof Date ? d : new Date(d);
+  return isNaN(x) ? "" : `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, "0")}-${String(x.getDate()).padStart(2, "0")}`;
+};
+
+/** Les tâches REÇUES sur lesquelles je dois encore m'engager, ou que je dois
+ *  mener jusqu'à erledigen. C'est le Bereich « Fristen » du Wortlaut :
+ *  on y fixe un Frist et on s'organise, jusqu'à ce que ce soit fait. */
+export function offeneFristen(todos, now = new Date()) {
+  const zug = (todos || []).filter((t) => t && t.quelle === "zugewiesen");
+  const zuBeantworten = zug.filter((t) => istOffen(t) && !t.organisationStatus);
+  const laufend = zug.filter((t) => istOffen(t) && t.organisationStatus);
+  return {
+    // Celles-ci bloquent quelqu'un : il attend ma réponse.
+    zuBeantworten: todosSortiert(zuBeantworten),
+    laufend: todosSortiert(laufend),
+    ueberfaellig: todosSortiert(zug.filter((t) => istUeberfaellig(t, now))),
+    erledigt: todosSortiert(zug.filter((t) => !istOffen(t))),
+  };
+}
+
+/** Le compteur de chaque Bereich, pour les pastilles de l'onglet. */
+export function bereichZaehler(todos, now = new Date()) {
+  const tag = meinArbeitstag(todos, now);
+  const fr = offeneFristen(todos, now);
+  return {
+    meine: (todos || []).filter((t) => istOffen(t)).length,
+    tag: tag.ueberfaellig.length + tag.heute.length,
+    fristen: fr.zuBeantworten.length,
+  };
+}
+
 export function ueberwachung(todos, now = new Date()) {
   return todosSortiert((todos || []).filter((t) => t.quelle === "zugewiesen"))
     .map((t) => ({

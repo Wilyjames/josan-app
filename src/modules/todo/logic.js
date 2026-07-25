@@ -19,12 +19,18 @@ import {
   TODO_STATUS, TODO_QUELLE, TODO_PRIO, ORG_STATUS,
   statusInfo, quelleInfo, prioInfo, todoFehler, istUeberfaellig,
   todosSortiert, todosFiltern, todoZusammenfassung,
+  // Les trois Bereiche du profil (Wortlaut 18.07) — définis chez koordination,
+  // ré-exportés ici comme tout le reste : une seule source de vérité.
+  bereichZaehler, meinArbeitstag, offeneFristen, BEREICHE,
 } from "../koordination/logic.js";
 
 export {
   TODO_STATUS, TODO_QUELLE, TODO_PRIO, ORG_STATUS,
   statusInfo, quelleInfo, prioInfo, todoFehler, istUeberfaellig,
   todosSortiert, todosFiltern, todoZusammenfassung,
+  // Les trois Bereiche du profil (Wortlaut 18.07) — définis chez koordination,
+  // ré-exportés ici comme tout le reste : une seule source de vérité.
+  bereichZaehler, meinArbeitstag, offeneFristen, BEREICHE,
 };
 
 const MONATE_LANG = [

@@ -27,6 +27,9 @@ import { lnManagementListe, arbeitsliste } from "../../ln/management.js";
 import {
   TODO_PRIO, statusInfo, quelleInfo, prioInfo, istUeberfaellig,
   todoZusammenfassung, todosSortiert, selbstTodo,
+  // Les trois Bereiche du Wortlaut 18.07 : ce qui m'appartient, ma journée,
+  // et mes engagements — trois questions, trois écrans.
+  bereichZaehler, meinArbeitstag, offeneFristen,
   autoTodos, neueVorschlaege, vorschlaegeFuer, todosKalender, monatVerschieben,
 } from "../logic.js";
 
@@ -244,18 +247,30 @@ export default function TodoEcke({ drole, kontoId, toast, week, lnState, mitarbe
   const wer = useMemo(() => ({ rolle: drole, id: kontoId || null }), [drole, kontoId]);
   const td = useMeineTodos(wer);
   const vorschlaege = useVorschlaege({ drole, week, lnState, mitarbeiter, todos: td.alleTodos });
+  // Wortlaut 18.07 : trois Bereiche, trois questions différentes — ce qui
+  // m'appartient, ce que je fais AUJOURD'HUI, ce sur quoi je m'engage.
+  const [bereich, setBereich] = useState("meine");     // meine | tag | fristen
   const [ansicht, setAnsicht] = useState("kalender"); // kalender | liste
   const [form, setForm] = useState(false);
   const [monat, setMonat] = useState(() => ({ jahr: new Date().getFullYear(), monat: new Date().getMonth() }));
   const [selIso, setSelIso] = useState(null);
 
   const zus = todoZusammenfassung(td.meine);
+  // L'heure du rendu : recalculée à chaque affichage, jamais mémorisée —
+  // sinon « aujourd'hui » resterait celui de l'ouverture de l'onglet.
+  const zaehler = useMemo(() => bereichZaehler(td.meine, new Date()), [td.meine]);
+  const tagPlan = useMemo(() => meinArbeitstag(td.meine, new Date()), [td.meine]);
+  const fristen = useMemo(() => offeneFristen(td.meine, new Date()), [td.meine]);
   const kal = useMemo(() => todosKalender(td.meine, monat), [td.meine, monat]);
   const liste = useMemo(() => {
+    if (bereich === "tag")
+      return [...tagPlan.ueberfaellig, ...tagPlan.heute, ...tagPlan.ohneFrist];
+    if (bereich === "fristen")
+      return [...fristen.zuBeantworten, ...fristen.laufend];
     if (ansicht === "kalender" && selIso)
       return todosSortiert(td.meine.filter((t) => t.deadline && isoDay(new Date(t.deadline)) === selIso));
     return todosSortiert(td.meine);
-  }, [td.meine, ansicht, selIso]);
+  }, [td.meine, ansicht, selIso, bereich, tagPlan, fristen]);
 
   const save = async (t) => {
     try { await td.todoSpeichern(t); toast && toast("✓ " + tt("Aufgabe hinzugefügt")); setForm(false); }
@@ -272,15 +287,51 @@ export default function TodoEcke({ drole, kontoId, toast, week, lnState, mitarbe
     <div className="kf-lt">
       <section className="sec">
         <div className="sec-h"><span className="sec-n">🗒️</span>
-          <span className="sec-t">{tt("MEINE AUFGABEN")} — {rolleLabel(drole)}</span>
+          <span className="sec-t">
+            {bereich === "tag" ? tt("MEIN ARBEITSTAG")
+              : bereich === "fristen" ? tt("FRISTEN — MEINE ZUSAGEN")
+                : tt("MEINE AUFGABEN")} — {rolleLabel(drole)}</span>
           <span className="grow" />
-          <div className="td-seg no-print">
-            <button className={ansicht === "kalender" ? "on" : ""} onClick={() => setAnsicht("kalender")}>📅 {tt("Kalender")}</button>
-            <button className={ansicht === "liste" ? "on" : ""} onClick={() => { setAnsicht("liste"); setSelIso(null); }}>≣ {tt("Liste")}</button>
-          </div>
+          {bereich === "meine" &&
+            <div className="td-seg no-print">
+              <button className={ansicht === "kalender" ? "on" : ""} onClick={() => setAnsicht("kalender")}>📅 {tt("Kalender")}</button>
+              <button className={ansicht === "liste" ? "on" : ""} onClick={() => { setAnsicht("liste"); setSelIso(null); }}>≣ {tt("Liste")}</button>
+            </div>}
           {!form && <button className="btn-ghost sm no-print" style={{ margin: "0 12px" }} onClick={() => setForm(true)}>＋ {tt("Aufgabe")}</button>}
         </div>
         <div className="sec-b">
+          {/* Wortlaut 18.07 : « un bereich où les profils organisent leur journée
+              de travail .. un autre où ils fixent les Frist à leur aufgabe reçue
+              et s'organisent jusqu'à erledigen la tâche ». */}
+          <div className="seg2 wide no-print" style={{ marginBottom: 10 }}>
+            <button className={bereich === "meine" ? "on" : ""} onClick={() => setBereich("meine")}>
+              🗒️ {tt("Meine Aufgaben")}{zaehler.meine ? ` (${zaehler.meine})` : ""}</button>
+            <button className={bereich === "tag" ? "on" : ""} onClick={() => { setBereich("tag"); setSelIso(null); }}>
+              ☀ {tt("Mein Arbeitstag")}{zaehler.tag ? ` (${zaehler.tag})` : ""}</button>
+            <button className={bereich === "fristen" ? "on" : ""} onClick={() => { setBereich("fristen"); setSelIso(null); }}>
+              ⏳ {tt("Fristen")}{zaehler.fristen ? ` (${zaehler.fristen})` : ""}</button>
+          </div>
+          {bereich === "tag" && (
+            <div className="hint" style={{ marginBottom: 8 }}>
+              {tagPlan.ueberfaellig.length
+                ? `⚠ ${tagPlan.ueberfaellig.length} ${tt("überfällig — zuerst diese.")} `
+                : ""}
+              {tt("Heute fällig")}: <b>{tagPlan.heute.length}</b>
+              {tagPlan.ohneFrist.length ? ` · ${tagPlan.ohneFrist.length} ${tt("ohne Frist")}` : ""}
+              {tagPlan.spaeter.length ? ` · ${tagPlan.spaeter.length} ${tt("später")}` : ""}
+            </div>
+          )}
+          {bereich === "fristen" && (
+            <div className="hint" style={{ marginBottom: 8 }}>
+              {fristen.zuBeantworten.length
+                ? `📌 ${fristen.zuBeantworten.length} ${tt("warten auf deine Zusage — jemand rechnet damit.")} `
+                : tt("Keine offene Zusage.") + " "}
+              {fristen.laufend.length ? `${fristen.laufend.length} ${tt("laufend")}` : ""}
+              {fristen.ueberfaellig.length
+                ? ` · ⚠ ${fristen.ueberfaellig.length} ${tt("Zusage überschritten")}`
+                : ""}
+            </div>
+          )}
           <div className="kf-lt-betraege" style={{ marginBottom: 10 }}>
             <div className="kf-lt-b frei"><span className="lbl" style={{ margin: 0 }}>{tt("offen")}</span><b>{zus.offen}</b></div>
             <div className="kf-lt-b"><span className="lbl" style={{ margin: 0 }}>{tt("überfällig")}</span>
@@ -289,7 +340,7 @@ export default function TodoEcke({ drole, kontoId, toast, week, lnState, mitarbe
             <div className="kf-lt-b"><span className="lbl" style={{ margin: 0 }}>{tt("erledigt")}</span><b>{zus.erledigt}</b></div>
           </div>
           {form && <SelbstFormular wer={wer} onSave={save} onClose={() => setForm(false)} />}
-          {ansicht === "kalender" &&
+          {bereich === "meine" && ansicht === "kalender" &&
             <Kalender kal={kal} selIso={selIso} onPick={setSelIso}
               onNav={(delta) => { setMonat((m) => monatVerschieben(m.jahr, m.monat, delta)); setSelIso(null); }} />}
         </div>
