@@ -2067,6 +2067,22 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .kf-txmsg-t{font-size:12.5px;color:${C.ink}}
 .kf-txmsg-d{font-size:10px;color:${C.slate2}}
 .kf-saldozeile{display:flex;align-items:center;gap:11px;flex-wrap:wrap;background:#fff;border:1px solid ${C.line};border-radius:12px;padding:9px 13px;margin-bottom:7px;box-shadow:var(--sh)}
+/* Inventaire des coûts (Wortlaut 25.07, 26-27) : une ligne = une catégorie,
+   sa règle réglable, et ce que ça donne. Quatre colonnes sur grand écran,
+   empilées sur téléphone — la colonne « Ergebnis » relit la règle en clair. */
+.ki-kopf,.ki-zeile{display:grid;grid-template-columns:minmax(180px,1.4fr) minmax(190px,1.3fr) auto minmax(150px,1fr);
+  gap:11px;align-items:center}
+.ki-kopf{padding:2px 13px 6px;color:${C.slate};font-weight:800;letter-spacing:.02em}
+.ki-zeile{background:#fff;border:1px solid ${C.line};border-radius:12px;padding:9px 13px;margin-bottom:7px;box-shadow:var(--sh)}
+.ki-kat{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ki-kat b{font-size:14px}
+.ki-wahl{max-width:100%}
+.ki-status{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.ki-wirkt{color:${C.slate};min-width:0}
+@media(max-width:820px){
+  .ki-kopf{display:none}
+  .ki-zeile{grid-template-columns:1fr;gap:7px}
+}
 .kf-saldozeile-n{flex:1;min-width:140px}
 .kf-saldozeile .kf-bew-b{font-size:14.5px}
 .kf-frei-tgl{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;color:${C.slate};border:1.5px solid ${C.line};border-radius:999px;padding:5px 11px;cursor:pointer;transition:border-color .13s,color .13s}

@@ -27,6 +27,8 @@ import {
   EINHEIT, einheitLabel,
 } from "../logic.js";
 import { ausgangNummern } from "../../ln/rechnung.js";
+// Le panneau où l'on règle comment chaque coût agit (Wortlaut 25.07, 26-27).
+import KostenInventar from "./KostenInventar.jsx";
 // Export premium (gabarit unique navy/or — PLAN-V2 §11)
 import { neuesDokument, kpiBlock, tabelleBlock, textBlock } from "../../../lib/export/dokument.js";
 import { erzeugePremiumPdf } from "../../../lib/export/pdf.js";
@@ -94,10 +96,12 @@ function useRentabilitaet({ data, fin, fuelwk, rechnreg, ist, st, ksAnfragen, pe
     const res = rentabilitaetJeBaustelle({
       einsaetze: geld.all, lohnBy: geld.lohnBy, fuelBy: geld.fuelBy, erloes: geld.erloes,
       kostenPositionen: expandRecurring(st.alleKosten), decisions: st.zuordnungen,
+      // Le modèle réglé décide de la répartition (Wortlaut 25.07, 26-27).
+      einstellungen: st.einstellungen,
       besondereKosten, periode, ankerIso: anker, sortBy,
     });
     return { geld, res };
-  }, [data, fin, fuelwk, rechnreg, ist, st.alleKosten, st.zuordnungen, ksAnfragen, periode, anker, sortBy]);
+  }, [data, fin, fuelwk, rechnreg, ist, st.alleKosten, st.zuordnungen, st.einstellungen, ksAnfragen, periode, anker, sortBy]);
 }
 
 // Baustellen-Namen candidates pour la Zuordnung manuelle (depuis le plan).
@@ -112,8 +116,17 @@ function baustellenNamen(data) {
 // ============================================================
 function ZuordnungTab({ st, data, toast, drole }) {
   const namen = useMemo(() => baustellenNamen(data), [data]);
-  const liste = useMemo(() => kostenZuordnungListe({ kostenPositionen: st.alleKosten, decisions: st.zuordnungen }),
-    [st.alleKosten, st.zuordnungen]);
+  // La file DÉCOULE du modèle réglé — « ensuite on a le vorschlag » (Wortlaut 27).
+  const baustellen = useMemo(
+    () => [...new Set(allEinsaetze(data).map((e) => `${clean(e.baustelle)}|${clean(e.anr)}`))]
+      .map((k) => { const [baustelle, anr] = k.split("|"); return { baustelle, anr }; })
+      .filter((b) => b.baustelle && b.baustelle !== "—"),
+    [data]
+  );
+  const liste = useMemo(() => kostenZuordnungListe({
+    kostenPositionen: st.alleKosten, decisions: st.zuordnungen,
+    einstellungen: st.einstellungen, baustellen,
+  }), [st.alleKosten, st.zuordnungen, st.einstellungen, baustellen]);
   const offen = liste.filter((x) => x.status === "vorschlag");
   const erledigt = liste.filter((x) => x.status !== "vorschlag");
 
@@ -855,7 +868,14 @@ export default function StatistikBereich({ view, data, fin, setFin, fuelwk, rech
 
   if (st.laedt) return <div className="kf-lt stk"><section className="sec"><div className="sec-b"><div className="hint">{tt("Lädt …")}</div></div></section></div>;
 
-  if (view === "statzuord") return <ZuordnungTab st={st} data={data} toast={toast} drole={drole} />;
+  // Wortlaut 25.07 (27) : « on doit pouvoir avoir un inventaire de kosten ..
+  // einstellen comment ces kostens wirken .. ENSUITE on a le vorschlag ».
+  // L'inventaire vient donc AVANT la file, sur le même écran : on règle, puis
+  // on lit ce que l'app propose — dans cet ordre.
+  if (view === "statzuord") return (<>
+    <KostenInventar st={st} toast={toast} />
+    <ZuordnungTab st={st} data={data} toast={toast} drole={drole} />
+  </>);
   if (view === "rentab")    return <RentabilitaetTab ctx={ctx} goto={goto} />;
   if (view === "statkosten") return <KostenTab st={st} data={data} toast={toast} />;
   if (view === "defizit")   return <DefizitTab ctx={ctx} />;

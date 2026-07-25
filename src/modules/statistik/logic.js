@@ -109,24 +109,175 @@ export function zuordnungStatusInfo(status) {
   }
 }
 
+// ============================================================
+//  LE MODÈLE DE COÛTS — « einstellen comment ces kosten wirken »
+//
+//  Wortlaut 25.07 (26) : « le kostenzuronung est falsh .. le kfz doit se
+//  pauschaliser sur tout les chantier .. on ne peut pas paushaliser ces kosten
+//  .. il doit avoir un panel ou on choisit les kosten et on defini ceux qui
+//  sont pauschaliser ou ceux qui sont distribuer un un chantier particulier
+//  ( A-nummer , meme nom ) sur une periode precise etc »
+//  Wortlaut 25.07 (27) : « il en ai de meme pour les psa kleidung .. on doit
+//  pouvoir avoir un inventaire de kosten .. einstellen comment ces kostens
+//  wirken .. ensuite on a le vorschlag »
+//
+//  LE DÉFAUT : le moteur de répartition savait déjà tout faire (direkt,
+//  aufteilen, umsatzanteil, pro_kopf_tag, Leistungszeitraum) — mais la règle
+//  était ÉCRITE EN DUR au moment où le coût naissait. Une commande PSA livrée
+//  recevait « pro_kopf_tag » dans le code de la Verwaltung ; une assurance KFZ
+//  aussi, dans le code du Fuhrpark. Personne, dans aucun écran, ne pouvait
+//  dire « celle-ci je la pauschalise, celle-là elle va sur l'A-Nr 2270 du 1er
+//  au 15 ». La répartition était donc juste… par accident.
+//
+//  LE REMÈDE : une règle par CATÉGORIE, réglable, que le Vorschlag lit. Ce
+//  qui est écrit sur la position elle-même reste prioritaire — régler le
+//  modèle ne doit jamais écraser une décision prise à la main sur un cas.
+// ============================================================
+
+/** Comment un coût agit. L'ordre est celui du panneau. */
+export const KOSTEN_WIRKUNG = ["pauschal_tage", "pauschal_umsatz", "direkt", "aufteilen", "nicht_umlegen"];
+
+export const WIRKUNG_META = {
+  pauschal_tage:  { label: "Pauschal auf alle Baustellen (nach Einsatztagen)", regel: "pro_kopf_tag",  ic: "⚖" },
+  pauschal_umsatz:{ label: "Pauschal auf alle Baustellen (nach Umsatz)",       regel: "umsatzanteil", ic: "📊" },
+  direkt:         { label: "Direkt auf EINE Baustelle (A-Nr. oder Name)",      regel: "direkt",       ic: "🎯" },
+  aufteilen:      { label: "Auf mehrere Baustellen verteilen (%)",             regel: "aufteilen",    ic: "✂" },
+  nicht_umlegen:  { label: "Nicht umlegen (Gemeinkosten, keine Baustelle)",    regel: "nicht_umlegen", ic: "∅" },
+};
+export const wirkungMeta = (w) => WIRKUNG_META[w] || WIRKUNG_META.pauschal_tage;
+
+/** Le modèle par défaut : ce que la maison considère comme juste tant que
+ *  personne n'a rien réglé. Les véhicules et leurs assurances servent TOUS les
+ *  chantiers — ils se pauschalisent, c'est le point de départ du Wortlaut. */
+export const KOSTENMODELL_STANDARD = {
+  steuern:      "pauschal_tage",   // Kfz-Steuer & Versicherung : tout le parc roule pour tout le monde
+  leasing:      "pauschal_tage",   // un véhicule loué sert tous les chantiers
+  psa_kleidung: "pauschal_tage",   // la PSA suit l'homme, pas le chantier
+  verpflegung:  "pauschal_tage",
+  ausbildung:   "pauschal_tage",   // une formation profite à tous les chantiers suivants
+  material:     "direkt",          // le matériel part SUR un chantier : il lui appartient
+  frei:         "pauschal_tage",
+};
+
+/** Le modèle effectif : le standard, corrigé par ce qui a été réglé. */
+export function kostenmodell(einstellungen) {
+  const eigen = (einstellungen && einstellungen.kostenmodell) || {};
+  const out = { ...KOSTENMODELL_STANDARD };
+  for (const [kat, w] of Object.entries(eigen))
+    if (KOSTEN_WIRKUNG.includes(w)) out[kat] = w;
+  return out;
+}
+
+/** La clé du modèle pour une position — la catégorie, « frei » compris. */
+export const modellSchluessel = (kp) => (kp && kp.kategorie) || "frei";
+
+/** La règle qui s'applique VRAIMENT à cette position.
+ *  Priorité : ce qui est écrit sur la position (décision d'un humain sur un
+ *  cas précis) > le modèle de la catégorie > le standard. */
+export function wirkungFuer(kp, modell = null) {
+  if (kp && kp.wirkung && KOSTEN_WIRKUNG.includes(kp.wirkung)) return kp.wirkung;
+  // Rétrocompatibilité : les positions d'avant portent `verteilungsregel`.
+  if (kp && kp.verteilungsregel) {
+    const alt = KOSTEN_WIRKUNG.find((w) => WIRKUNG_META[w].regel === kp.verteilungsregel);
+    // « direkt » sans Baustelle ne veut rien dire : on laisse le modèle trancher.
+    if (alt && !(alt === "direkt" && !clean(kp.baustelle) && !clean(kp.zielAnr))) return alt;
+  }
+  // Une position qui NOMME sa Baustelle (ou son A-Nr) a été rattachée à un cas
+  // précis par un humain. Le modèle de la catégorie est un défaut pour celles
+  // qui ne disent rien — il ne doit jamais diluer une facture qu'on a pris la
+  // peine d'affecter. Le plus précis gagne.
+  if (kp && (clean(kp.baustelle) || clean(kp.zielAnr))) return "direkt";
+  const m = modell || KOSTENMODELL_STANDARD;
+  return m[modellSchluessel(kp)] || "pauschal_tage";
+}
+
+/** L'inventaire des coûts : une ligne par catégorie, avec sa règle, combien de
+ *  positions elle porte et pour quel montant. C'est le panneau du Wortlaut —
+ *  on voit d'un coup d'œil ce que chaque euro va devenir. */
+export function kostenInventar({ kostenPositionen = [], einstellungen = null } = {}) {
+  const modell = kostenmodell(einstellungen);
+  const kats = [...new Set([...Object.keys(KOSTENMODELL_STANDARD), ...Object.keys(modell),
+    ...(kostenPositionen || []).map(modellSchluessel)])];
+  return kats.map((kat) => {
+    const pos = (kostenPositionen || []).filter((kp) => modellSchluessel(kp) === kat);
+    const wirkung = modell[kat] || "pauschal_tage";
+    return {
+      kategorie: kat,
+      wirkung,
+      istStandard: wirkung === (KOSTENMODELL_STANDARD[kat] || "pauschal_tage"),
+      anzahl: pos.length,
+      summe: Math.round(pos.reduce((s, kp) => s + (+kp.betrag || 0), 0) * 100) / 100,
+      // Celles qui portent leur propre règle échappent au modèle : il faut le dire,
+      // sinon on croit régler quelque chose qui ne bougera pas.
+      eigeneRegel: pos.filter((kp) => kp.wirkung && KOSTEN_WIRKUNG.includes(kp.wirkung)).length,
+    };
+  }).sort((a, b) => b.summe - a.summe || a.kategorie.localeCompare(b.kategorie));
+}
+
+/** La Baustelle visée par un coût direct. Wortlaut : « un chantier particulier
+ *  (A-nummer, meme nom) ». L'A-Nummer prime — c'est l'identifiant du client,
+ *  il ne change pas ; le nom, lui, se retape et se corrige. */
+export function zielBaustelleVon(kp, baustellen = []) {
+  const anr = clean(kp && kp.zielAnr);
+  if (anr) {
+    const treffer = (baustellen || []).find((b) => clean(b.anr) && clean(b.anr) === anr);
+    if (treffer) return clean(treffer.baustelle) || null;
+    // A-Nr. saisie mais introuvable : on ne devine pas, on ne l'affecte à personne.
+    return null;
+  }
+  return clean(kp && kp.baustelle) || null;
+}
+
+/** Le coût tombe-t-il dans la période visée ? Un coût direct peut porter une
+ *  PÉRIODE PRÉCISE (von/bis) : hors de cette fenêtre, il ne concerne pas le
+ *  chantier (Wortlaut : « sur une periode precise »). */
+export function giltInZeitraum(kp, datumIso) {
+  const von = clean(kp && kp.von), bis = clean(kp && kp.bis);
+  if (!von && !bis) return true;
+  const d = String(datumIso || "").slice(0, 10);
+  if (!d) return true;
+  if (von && d < von) return false;
+  if (bis && d > bis) return false;
+  return true;
+}
+
 /** Vorschlag de Zuordnung d'un Kosten-Item qui remonte : la Baustelle
- *  qu'il référence (direkt) sinon « Pauschal-Umlage » (global/pauschal). */
-export function kostenVorschlag(kp) {
-  const bs = clean(kp && kp.baustelle);
-  const pauschal = !bs || (kp && kp.verteilungsregel && kp.verteilungsregel !== "direkt");
+ *  qu'il référence (direkt) sinon « Pauschal-Umlage » (global/pauschal).
+ *  Depuis le 25.07, la règle vient du MODÈLE réglé, plus du code. */
+export function kostenVorschlag(kp, modell = null, baustellen = []) {
+  const w = wirkungFuer(kp, modell);
+  if (w === "nicht_umlegen") {
+    return { baustelle: null, pauschal: false, nichtUmlegen: true, wirkung: w,
+      label: "Gemeinkosten — nicht auf Baustellen umgelegt" };
+  }
+  const bs = w === "direkt" ? zielBaustelleVon(kp, baustellen) : null;
+  if (w === "direkt" && !bs) {
+    // Réglé « direkt » mais sans cible exploitable : c'est une question posée à
+    // l'humain, pas une répartition à inventer.
+    return { baustelle: null, pauschal: true, wirkung: w, offen: true,
+      label: clean(kp && kp.zielAnr)
+        ? `A-Nr. ${clean(kp.zielAnr)} — keine Baustelle gefunden`
+        : "Direkt gewünscht — Baustelle fehlt" };
+  }
   return {
     baustelle: bs || null,
-    pauschal: !!pauschal,
-    label: bs ? bs : "Pauschal-Umlage (alle Baustellen)",
+    pauschal: w !== "direkt",
+    wirkung: w,
+    label: bs ? bs : wirkungMeta(w).label,
   };
 }
 
 /** Baustelle EFFECTIVE d'un Kosten-Item après décision du Statistiker.
  *  decision = { status, baustelle } ; sans décision → le Vorschlag fait foi.
  *  Retour : { baustelle|null (null = pauschal/global), pauschal, status }. */
-export function effektiveZuordnung(kp, decision) {
-  const v = kostenVorschlag(kp);
+export function effektiveZuordnung(kp, decision, modell = null, baustellen = []) {
+  const v = kostenVorschlag(kp, modell, baustellen);
   const d = decision || null;
+  // « Gemeinkosten » : réglé pour ne PAS peser sur les chantiers. Ce n'est pas
+  // un oubli de répartition, c'est une décision — aucune décision de Zuordnung
+  // ne peut la contredire sans être explicite (manuell avec une Baustelle).
+  if (v.nichtUmlegen && (!d || d.status !== "manuell" || !clean(d.baustelle)))
+    return { baustelle: null, pauschal: false, nichtUmlegen: true, status: d && d.status ? d.status : "vorschlag" };
   if (!d || !d.status || d.status === "vorschlag") {
     return { baustelle: v.baustelle, pauschal: v.pauschal, status: "vorschlag" };
   }
@@ -144,11 +295,13 @@ export function effektiveZuordnung(kp, decision) {
 
 /** File de Zuordnung présentée au Statistiker (Vorschläge à prüfen d'abord).
  *  Enrichit chaque Kosten-Item de son Vorschlag, sa décision et son statut. */
-export function kostenZuordnungListe({ kostenPositionen = [], decisions = {} } = {}) {
+export function kostenZuordnungListe({ kostenPositionen = [], decisions = {},
+  einstellungen = null, baustellen = [] } = {}) {
+  const modell = kostenmodell(einstellungen);
   const liste = (kostenPositionen || []).map((kp) => {
-    const v = kostenVorschlag(kp);
+    const v = kostenVorschlag(kp, modell, baustellen);
     const d = decisions[kp.id] || null;
-    const eff = effektiveZuordnung(kp, d);
+    const eff = effektiveZuordnung(kp, d, modell, baustellen);
     return {
       ...kp,
       vorschlag: v,
@@ -156,6 +309,8 @@ export function kostenZuordnungListe({ kostenPositionen = [], decisions = {} } =
       status: eff.status,
       zielBaustelle: eff.baustelle,
       pauschal: eff.pauschal,
+      nichtUmlegen: !!eff.nichtUmlegen,
+      wirkung: v.wirkung,
     };
   });
   // Vorschläge encore ouverts d'abord (à traiter), puis par date décroissante.
@@ -231,13 +386,21 @@ const leereZeile = (key) => ({ baustelle: key, kunde: "", anr: "",
   erloesCt: 0, anzahl: 0, tage: 0, _tage: new Set() });
 
 export function verteileKostenPositionen({ bs, kostenPositionen = [], decisions = {},
-  periode = "jahr", ankerIso = new Date(), satzBasis = {}, einsaetze = [] } = {}) {
+  periode = "jahr", ankerIso = new Date(), satzBasis = {}, einsaetze = [],
+  einstellungen = null } = {}) {
   let pauschalTageCt = 0;   // Umlage pro_kopf_tag
   let pauschalUmsatzCt = 0; // Umlage umsatzanteil
   const pauschalItems = [];
+  const modell = kostenmodell(einstellungen);
+  // Les Baustellen connues, pour résoudre une A-Nummer en nom de chantier.
+  const bekannt = [...bs.values()].map((z) => ({ baustelle: z.baustelle, anr: z.anr }));
+  let nichtUmgelegtCt = 0;
   for (const kp of kostenPositionen || []) {
     if (kp.datum && !inPeriode(kp.datum, periode, ankerIso)) continue;
-    const eff = effektiveZuordnung(kp, decisions[kp.id]);
+    const eff = effektiveZuordnung(kp, decisions[kp.id], modell, bekannt);
+    // Gemeinkosten : réglés pour ne peser sur AUCUN chantier. On les compte à
+    // part — un montant écarté doit rester visible, jamais s'évaporer.
+    if (eff.nichtUmlegen) { nichtUmgelegtCt += positionBetragCt(kp, satzBasis); continue; }
     const betragCt = positionBetragCt(kp, satzBasis);
     // Répartition d'un coût sur PLUSIEURS Baustellen (Wortlaut 19.07, sehr wichtig) :
     // kp.aufteilung = [{ baustelle, prozent }] → le betrag est ventilé par % (direct).
@@ -301,7 +464,8 @@ export function verteileKostenPositionen({ bs, kostenPositionen = [], decisions 
     else bs.get(key).sonstigeCt += betragCt;
   }
   // pauschalCt : total (compat) ; détail par clé pour la double répartition.
-  return { pauschalCt: pauschalTageCt + pauschalUmsatzCt, pauschalTageCt, pauschalUmsatzCt, pauschalItems };
+  return { pauschalCt: pauschalTageCt + pauschalUmsatzCt, pauschalTageCt, pauschalUmsatzCt,
+    pauschalItems, nichtUmgelegtCt };
 }
 
 export function kostenPositionLabel(kp) {

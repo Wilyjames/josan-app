@@ -23,7 +23,7 @@ import { herkunftFelder } from "../../lib/herkunft.js";
 import { queryClient } from "../../data/queryClient.js";
 import { isoDay } from "../../lib/dates.js";
 import { clean } from "../../lib/format.js";
-import { eigeneKostenFehler, ZUORDNUNG_STATUS } from "./logic.js";
+import { eigeneKostenFehler, ZUORDNUNG_STATUS, KOSTEN_WIRKUNG } from "./logic.js";
 
 export const STATISTIK_KEY = "state:statistik";
 
@@ -41,8 +41,14 @@ const uid = () =>
     ? crypto.randomUUID()
     : "st-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
 
-const LEER = { zuordnungen: {}, eigeneKosten: [] };
-const norm = (s) => ({ ...LEER, ...(s || {}), zuordnungen: (s && s.zuordnungen) || {}, eigeneKosten: (s && s.eigeneKosten) || [] });
+// `einstellungen.kostenmodell` (Wortlaut 25.07, 26-27) : la règle de
+// répartition PAR CATÉGORIE, réglée par un humain au lieu d'être écrite en dur
+// à l'endroit où le coût naît. C'est un RÉGLAGE, pas une donnée métier : le
+// changer ne touche à aucun montant, il change ce que l'app PROPOSE.
+const LEER = { zuordnungen: {}, eigeneKosten: [], einstellungen: { kostenmodell: {} } };
+const norm = (s) => ({ ...LEER, ...(s || {}), zuordnungen: (s && s.zuordnungen) || {},
+  eigeneKosten: (s && s.eigeneKosten) || [],
+  einstellungen: { kostenmodell: {}, ...((s && s.einstellungen) || {}) } });
 
 // ============================================================
 //  Backend KV — sidecar state:statistik
@@ -50,6 +56,35 @@ const norm = (s) => ({ ...LEER, ...(s || {}), zuordnungen: (s && s.zuordnungen) 
 const kv = {
   async uebersicht() {
     return norm(await sGet(STATISTIK_KEY, null));
+  },
+
+  // ---------- Le modèle de coûts (Wortlaut 25.07, 26-27) ----------
+  /** Régler comment une CATÉGORIE de coûts agit. Une catégorie à la fois : un
+   *  réglage de masse silencieux serait impossible à relire ensuite. */
+  async kostenmodellSetzen({ kategorie, wirkung, akteur }) {
+    if (!kategorie) throw new Error("Kategorie fehlt");
+    if (!KOSTEN_WIRKUNG.includes(wirkung)) throw new Error("Unbekannte Wirkung");
+    const S = norm(await sGet(STATISTIK_KEY, null));
+    const einstellungen = {
+      ...S.einstellungen,
+      kostenmodell: { ...(S.einstellungen.kostenmodell || {}), [kategorie]: wirkung },
+      // Wortlaut 24.07 : « dans tout les zuordnung il doit avoir le nom et la date ».
+      ...herkunftFelder(akteur),
+    };
+    await sSet(STATISTIK_KEY, { ...S, einstellungen });
+    try { queryClient.invalidateQueries({ queryKey: ["statistik"] }); } catch { /* hors React */ }
+    return einstellungen;
+  },
+
+  /** Revenir au standard de la maison pour une catégorie. */
+  async kostenmodellZuruecksetzen({ kategorie, akteur }) {
+    const S = norm(await sGet(STATISTIK_KEY, null));
+    const kostenmodell = { ...(S.einstellungen.kostenmodell || {}) };
+    delete kostenmodell[kategorie];
+    const einstellungen = { ...S.einstellungen, kostenmodell, ...herkunftFelder(akteur) };
+    await sSet(STATISTIK_KEY, { ...S, einstellungen });
+    try { queryClient.invalidateQueries({ queryKey: ["statistik"] }); } catch { /* hors React */ }
+    return einstellungen;
   },
 
   // ---------- Décision de Zuordnung d'un Kosten-Item ----------
@@ -181,6 +216,9 @@ const _statistikRepositoryRoh = {
   },
 
   async eigeneKostenLoeschen(id) { return kv.eigeneKostenLoeschen(id); },
+  // Le modèle de coûts — réglable, jamais écrit en dur (Wortlaut 25.07, 26-27).
+  async kostenmodellSetzen(args) { return kv.kostenmodellSetzen(args); },
+  async kostenmodellZuruecksetzen(args) { return kv.kostenmodellZuruecksetzen(args); },
 };
 // Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin
 // ne se chevauchent plus — la seconde relit ce que la première a écrit.

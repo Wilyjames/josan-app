@@ -97,6 +97,7 @@ export function useStatistik() {
       const eigeneKosten = st.eigeneKosten || [];
       return {
         zuordnungen: st.zuordnungen || {},
+        einstellungen: st.einstellungen || { kostenmodell: {} },
         eigeneKosten,
         verwaltungKosten,
         fuhrparkKosten,
@@ -124,10 +125,15 @@ export function useStatistik() {
       verwaltungKosten: daten.verwaltungKosten,
       fuhrparkKosten: daten.fuhrparkKosten,
       alleKosten: daten.alleKosten,
+      // Le modèle réglé (Wortlaut 25.07, 26-27) : c'est lui qui décide
+      // désormais comment chaque catégorie de coûts se répartit.
+      einstellungen: daten.einstellungen || { kostenmodell: {} },
       refresh,
       zuordnungSetzen: aktion((a) => statistikRepository.zuordnungSetzen(a)),
       eigeneKostenSpeichern: aktion((a) => statistikRepository.eigeneKostenSpeichern(a)),
       eigeneKostenLoeschen: aktion((a) => statistikRepository.eigeneKostenLoeschen(a)),
+      kostenmodellSetzen: aktion((a) => statistikRepository.kostenmodellSetzen(a)),
+      kostenmodellZuruecksetzen: aktion((a) => statistikRepository.kostenmodellZuruecksetzen(a)),
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [q.data, q.isLoading]);

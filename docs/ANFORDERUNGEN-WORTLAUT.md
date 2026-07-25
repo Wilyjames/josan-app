@@ -376,3 +376,15 @@ ADMINISTRATOR : accès à TOUT dans l'app et à TOUS les profils de n'importe qu
    ce doivent être ceux qui MATCHENT avec la FONCTION demandée (Sakra, ARB…) :
    celui qui n'a pas la qualification de cette fonction n'a rien à faire en
    tête de liste.]
+
+« si un mitarbeiter envoit un tankbeleg ou un leistung Nachweis pour un chantier , il doit entrer le einsatzeitraum et le nom du chantier , Anummer..et si ses documets sont approuver (tankbeleg par le kraftstop) et Ln par le Lnmanager..le document par directement etre zugeordnet au baustelle corrrespondant dans le baustellepostfach »
+
+[→ (31) UN JUSTIFICATIF DÉPOSÉ PORTE SA BAUSTELLE, ET S'Y RANGE TOUT SEUL
+   UNE FOIS APPROUVÉ.
+   Quand un Mitarbeiter envoie un TANKBELEG ou un LEISTUNGSNACHWEIS pour un
+   chantier, il doit ENTRER : l'EINSATZZEITRAUM, le NOM DU CHANTIER et
+   l'A-NUMMER.
+   Et si ces documents sont APPROUVÉS — le Tankbeleg par le KRAFTSTOFF, le LN
+   par le LN-MANAGER — le document doit DIRECTEMENT être ZUGEORDNET à la
+   Baustelle correspondante, DANS LE BAUSTELLEN-POSTFACH. Sans geste
+   supplémentaire de personne.]
