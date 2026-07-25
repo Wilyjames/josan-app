@@ -58,6 +58,74 @@ export function arbzgMap(week) {
 }
 
 // ------------------------------------------------------------
+//  LA QUALIFICATION — Wortlaut 25.07 (30)
+//
+//  « les nom des mitarbeiter qui sont proposer doivent etre ceux qui match
+//    avec la fonction voulu..par exemple dans la planification »
+//
+//  LE DÉFAUT : l'assistant recevait bien `qualis`, mais ne s'en servait que
+//  pour repérer les certificats EXPIRÉS. Il ne demandait JAMAIS si la personne
+//  possède le titre correspondant à la fonction. Quelqu'un sans Sakra-Schein
+//  pouvait sortir en TÊTE pour un poste « 150 SA » — sur une voie ferrée.
+//
+//  LA PRUDENCE NÉCESSAIRE : un titre absent du fichier ne prouve pas un titre
+//  absent de la poche. Les qualifications ne sont pas toutes saisies. On ne
+//  cache donc personne en silence : quand AU MOINS UN candidat porte le titre
+//  demandé, seuls les titulaires sont proposés (les autres restent
+//  accessibles à la demande) ; quand PERSONNE ne l'a enregistré, tout le monde
+//  reste — avec la mention que le fichier est muet. Un assistant vide serait
+//  pire qu'un assistant prudent.
+// ------------------------------------------------------------
+
+/** Le titre qu'exige une fonction. On compare des MOTS-CLÉS, pas des libellés
+ *  exacts : « 150 SA » exige un titre qui parle de « SA » (Sakra), « 325 BÜP »
+ *  un titre « BÜP ». Les intitulés des Scheine varient d'un organisme à
+ *  l'autre — imposer une orthographe exacte reviendrait à ne jamais matcher. */
+export const FUNKTION_SCHEIN = {
+  "100 SiPO": ["SIPO", "SICHERUNGSPOSTEN"],
+  "150 SA": ["SAKRA", "SA-"],
+  "175 SA W": ["SAKRA", "SA-"],
+  "200 ARB": ["ARB", "ARBEITER"],
+  "225 ARB W": ["ARB", "ARBEITER"],
+  "250 BE": ["BE ", "BEDIENER"],
+  "275 MO LF": ["MO", "LF", "LOKFÜHRER", "LOKFUEHRER"],
+  "300 SAS": ["SAS"],
+  "325 BÜP": ["BÜP", "BUEP", "BUP"],
+  "350 HBÜP": ["HBÜP", "HBUEP", "BÜP"],
+  "375 HIBa": ["HIBA"],
+  "ATWS-BED": ["ATWS"],
+  "HFE": ["HFE"],
+  "Helfer FA": ["HELFER"],
+  "SA-UV": ["SAKRA", "SA-UV", "SA-"],
+  "Koordinator": ["KOORDINATOR"],
+};
+
+const gross = (s) => String(s || "").toUpperCase();
+
+/** Le Mitarbeiter porte-t-il le titre exigé par cette fonction, ce jour-là ?
+ *  → "ja" | "abgelaufen" | "fehlt" | "unbekannt" (fonction sans exigence
+ *  connue, ou aucun titre enregistré pour personne). */
+export function qualifikationFuer(qualis, name, funktion, dd) {
+  const noetig = FUNKTION_SCHEIN[String(funktion || "").trim()];
+  if (!noetig || !noetig.length) return "unbekannt";   // fonction sans exigence répertoriée
+  const id = slug(name);
+  const meine = (qualis || []).filter((q) => q && q.maId === id);
+  if (!meine.length) return "fehlt";
+  const passt = meine.filter((q) => noetig.some((n) => gross(q.name).includes(n)));
+  if (!passt.length) return "fehlt";
+  const heute = dd ? isoDay(dd) : null;
+  // Un seul titre valable suffit : on ne punit pas quelqu'un pour un vieux
+  // certificat périmé s'il en a un neuf.
+  const gueltig = passt.some((q) => !q.ablauf || !heute || String(q.ablauf) >= heute);
+  return gueltig ? "ja" : "abgelaufen";
+}
+
+/** Poids du titre dans le classement — délibérément écrasants : aucun cumul de
+ *  bonne note, de bas tarif et de proximité ne doit faire passer devant
+ *  quelqu'un qui n'a pas le titre. */
+export const SCHEIN_GEWICHT = { ja: 60, unbekannt: 0, fehlt: -400, abgelaufen: -500 };
+
+// ------------------------------------------------------------
 //  Le score
 // ------------------------------------------------------------
 /** Poids du classement — nommés pour qu'un test parle d'eux, et pour qu'on
@@ -88,7 +156,12 @@ export function kandidatScore(name, ctx = {}, { datum = null, tag = null, funkti
   const exp = datum ? expiredCerts(qualis, name, datum).length : 0;
   const az = tag != null ? ((arbzg[name + "|" + tag] || []).length) : 0;
   const wh = wochenMinuten[name] || 0;
+  // Wortlaut (30) : le TITRE d'abord. Son poids écrase tout le reste — aucune
+  // addition de bonne note, de bas tarif et de proximité ne doit faire passer
+  // devant quelqu'un qui n'a pas le Schein de la fonction.
+  const schein = SCHEIN_GEWICHT[qualifikationFuer(qualis, name, funktion, datum)] || 0;
   return (verfuegbar(name) === "plus" ? GEWICHT.willArbeiten : 0)
+    + schein
     + nh
     + note * GEWICHT.note
     + satz * GEWICHT.satz
@@ -104,16 +177,48 @@ const startVon = (sd, n) => { const m = maByName(sd, n); return (m && m.start) |
  *  Trois exclusions dures, jamais négociables : déjà planifié ce jour ·
  *  absent (congé / maladie) · s'est déclaré indisponible (« nein »). Tout le
  *  reste n'est qu'un classement — un avertissement ne retire personne. */
-export function freieKandidaten(week, tag, ctx = {}, { funktion = null, adresse = null } = {}) {
-  const { sd = {}, namen = null, abwesenheiten = null, verfuegbar = () => "" } = ctx;
+export function freieKandidaten(week, tag, ctx = {}, { funktion = null, adresse = null, alleZeigen = false } = {}) {
+  const { sd = {}, namen = null, abwesenheiten = null, verfuegbar = () => "", qualis = [] } = ctx;
   const E = weekEinsaetze(week);
   const busy = new Set(E.filter((x) => x.tag === tag).map((x) => x.name));
   const datum = week && week.monday ? dayDate(week.monday, tag) : null;
   const alle = namen || (sd.mitarbeiter || []).map((m) => m.name);
-  return alle
+  const frei = alle
     .filter((n) => !busy.has(n)
       && !(abwesenheiten && datum && isAbsent(abwesenheiten, n, datum))
-      && verfuegbar(n) !== "nein")
-    .sort((a, b) => kandidatScore(b, ctx, { datum, tag, funktion, adresse })
-      - kandidatScore(a, ctx, { datum, tag, funktion, adresse }));
+      && verfuegbar(n) !== "nein");
+
+  // Wortlaut (30) : « les noms proposés doivent être CEUX QUI MATCHENT avec la
+  // fonction voulue ». On filtre — mais seulement si le fichier sait de quoi il
+  // parle : si PERSONNE n'a le titre enregistré, la liste vide serait un
+  // mensonge (les Scheine ne sont pas tous saisis), alors on garde tout le
+  // monde et c'est le score qui trie.
+  const mitSchein = funktion
+    ? frei.filter((n) => qualifikationFuer(qualis, n, funktion, datum) === "ja")
+    : [];
+  const basis = (!alleZeigen && mitSchein.length) ? mitSchein : frei;
+
+  return basis.sort((a, b) => kandidatScore(b, ctx, { datum, tag, funktion, adresse })
+    - kandidatScore(a, ctx, { datum, tag, funktion, adresse }));
+}
+
+/** Ce que l'assistant doit DIRE au planificateur, en plus de la liste : combien
+ *  de personnes il a écartées faute de titre, et combien restent en réserve.
+ *  Un filtre silencieux est un filtre dangereux. */
+export function kandidatenBefund(week, tag, ctx = {}, { funktion = null, adresse = null } = {}) {
+  const mitFilter = freieKandidaten(week, tag, ctx, { funktion, adresse });
+  const ohneFilter = freieKandidaten(week, tag, ctx, { funktion, adresse, alleZeigen: true });
+  const datum = week && week.monday ? dayDate(week.monday, tag) : null;
+  const { qualis = [] } = ctx;
+  const stand = (n) => qualifikationFuer(qualis, n, funktion, datum);
+  return {
+    kandidaten: mitFilter,
+    gefiltert: ohneFilter.length - mitFilter.length,
+    inReserve: ohneFilter.filter((n) => !mitFilter.includes(n)),
+    // Aucun titre enregistré nulle part : on le dit, au lieu de laisser croire
+    // que tout le monde est habilité.
+    keinScheinHinterlegt: !!funktion && ohneFilter.length > 0
+      && ohneFilter.every((n) => stand(n) === "fehlt" || stand(n) === "unbekannt"),
+    abgelaufen: ohneFilter.filter((n) => stand(n) === "abgelaufen"),
+  };
 }

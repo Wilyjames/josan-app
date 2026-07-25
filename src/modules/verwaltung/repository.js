@@ -22,12 +22,12 @@
 // ============================================================
 import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
+import { herkunftFelder } from "../../lib/herkunft.js";
 import { isoDay } from "../../lib/dates.js";
 import { clean } from "../../lib/format.js";
 import {
   dokumentFehler, dokumentTypFehler, schulungFehler, urlaubFehler, kostenFehler,
-  psaArtikelFehler, psaBestellungFehler,
-} from "./logic.js";
+  psaArtikelFehler, psaBestellungFehler, urlaubstage } from "./logic.js";
 
 export const VERWALTUNG_KEY = "state:verwaltung";
 
@@ -47,7 +47,7 @@ const uid = () =>
 
 const LEER = {
   dokumentTypen: [], maDokumente: [], schulungen: [], kostenPositionen: [],
-  urlaubKonto: {}, maFunktionen: {}, medizinischZugriffe: [],
+  urlaubKonto: {}, urlaubFreigaben: {}, maFunktionen: {}, medizinischZugriffe: [],
   psaArtikel: [], psaBestellungen: [],
 };
 const norm = (s) => ({ ...LEER, ...(s || {}) });
@@ -180,6 +180,97 @@ const kv = {
   },
 
   // ---------- Kosten ----------
+  /** Décompte des jours d'un congé APPROUVÉ sur le compte du Mitarbeiter.
+   *  Idempotent par `antragId` : approuver deux fois (ou rouvrir puis
+   *  re-valider) ne décompte jamais deux fois — sans cette garde, le solde
+   *  fondrait à chaque clic. */
+  async urlaubVerbuchen({ maId, antragId, von, bis, akteur }) {
+    if (!maId) throw new Error("Mitarbeiter fehlt");
+    const tage = urlaubstage(von, bis);
+    if (!(tage > 0)) return { tage: 0, konto: null };
+    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const konto = { ...((S.urlaubKonto || {})[maId] || {}) };
+    const gebucht = { ...(konto.gebuchteAntraege || {}) };
+    if (antragId && gebucht[antragId]) return { tage: 0, konto, schonGebucht: true };
+    if (antragId) gebucht[antragId] = { tage, am: new Date().toISOString(), von, bis };
+    const neu = {
+      ...konto,
+      genommen: (+konto.genommen || 0) + tage,
+      gebuchteAntraege: gebucht,
+      ...herkunftFelder(akteur),
+    };
+    await sSet(VERWALTUNG_KEY, { ...S, urlaubKonto: { ...(S.urlaubKonto || {}), [maId]: neu } });
+    try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
+    return { tage, konto: neu };
+  },
+
+  // ---------- Le congé face au PLAN (Wortlaut 25.07, 33) ----------
+  //  « pour les urlaub l influence sur le insatz doit au prealable etre
+  //    freigegeben par le einsatzleiter »
+  //
+  //  La Verwaltung approuve le congé — c'est son domaine : les jours, le
+  //  solde, le justificatif. Mais RETIRER quelqu'un d'une Schicht déjà
+  //  planifiée n'est pas son domaine : seule l'Einsatzleitung sait si le
+  //  chantier tient sans lui. Tant qu'elle n'a pas libéré, le congé existe et
+  //  la Schicht aussi — le conflit est VISIBLE, pas résolu en douce.
+
+  /** Le congé approuvé demande sa libération à l'Einsatzleitung. */
+  async einsatzFreigabeAnfordern({ antragId, maId, maName, von, bis, schichten = [] }) {
+    if (!antragId) throw new Error("Antrag fehlt");
+    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const offen = { ...(S.urlaubFreigaben || {}) };
+    if (offen[antragId] && offen[antragId].status !== "offen") return offen[antragId];
+    offen[antragId] = {
+      antragId, maId: maId || null, maName: maName || null, von: von || null, bis: bis || null,
+      schichten, status: "offen", angefordertAm: new Date().toISOString(),
+      entschiedenVon: null, entschiedenAm: null, grund: null,
+    };
+    await sSet(VERWALTUNG_KEY, { ...S, urlaubFreigaben: offen });
+    try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
+    return offen[antragId];
+  },
+
+  /** L'Einsatzleitung tranche : « freigegeben » (le MA sort de ses Schichten)
+   *  ou « abgelehnt » (le congé ne touche pas au plan — à discuter entre eux). */
+  async einsatzFreigabeEntscheiden({ antragId, status, grund, akteur }) {
+    if (status !== "freigegeben" && status !== "abgelehnt") throw new Error("Ungültige Entscheidung");
+    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const alt = (S.urlaubFreigaben || {})[antragId];
+    if (!alt) throw new Error("Freigabe nicht gefunden");
+    if (alt.status !== "offen") throw new Error("Bereits entschieden");
+    const neu = { ...alt, status, grund: clean(grund) || null,
+      entschiedenVon: akteur || null, entschiedenAm: new Date().toISOString() };
+    await sSet(VERWALTUNG_KEY, { ...S, urlaubFreigaben: { ...(S.urlaubFreigaben || {}), [antragId]: neu } });
+    try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
+    return neu;
+  },
+
+  /** Les libérations en attente — la file de l'Einsatzleitung. */
+  async einsatzFreigaben() {
+    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    return Object.values(S.urlaubFreigaben || {})
+      .sort((a, b) => String(a.von || "").localeCompare(String(b.von || "")));
+  },
+
+  /** Congé annulé / refusé après coup : on rend les jours. */
+  async urlaubStornieren({ maId, antragId, akteur }) {
+    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const konto = { ...((S.urlaubKonto || {})[maId] || {}) };
+    const gebucht = { ...(konto.gebuchteAntraege || {}) };
+    const eintrag = antragId && gebucht[antragId];
+    if (!eintrag) return { tage: 0, konto };
+    delete gebucht[antragId];
+    const neu = {
+      ...konto,
+      genommen: Math.max(0, (+konto.genommen || 0) - (+eintrag.tage || 0)),
+      gebuchteAntraege: gebucht,
+      ...herkunftFelder(akteur),
+    };
+    await sSet(VERWALTUNG_KEY, { ...S, urlaubKonto: { ...(S.urlaubKonto || {}), [maId]: neu } });
+    try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
+    return { tage: eintrag.tage, konto: neu };
+  },
+
   async kostenSpeichern(k) {
     const S = norm(await sGet(VERWALTUNG_KEY, null));
     const fehler = kostenFehler(k);
@@ -380,6 +471,13 @@ const _verwaltungRepositoryRoh = {
   async schulungLoeschen(id) { return kv.schulungLoeschen(id); },
 
   async urlaubSpeichern(maId, konto) { return kv.urlaubSpeichern(maId, konto); },
+  // Décompte automatique d'un congé approuvé (correction 25.07).
+  async urlaubVerbuchen(args) { return kv.urlaubVerbuchen(args); },
+  async urlaubStornieren(args) { return kv.urlaubStornieren(args); },
+  // Libération par l'Einsatzleitung avant que le congé touche au plan (33).
+  async einsatzFreigabeAnfordern(args) { return kv.einsatzFreigabeAnfordern(args); },
+  async einsatzFreigabeEntscheiden(args) { return kv.einsatzFreigabeEntscheiden(args); },
+  async einsatzFreigaben() { return kv.einsatzFreigaben(); },
 
   async kostenSpeichern(k) {
     const neu = await kv.kostenSpeichern(k);

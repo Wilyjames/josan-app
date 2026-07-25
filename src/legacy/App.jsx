@@ -16,8 +16,9 @@ import { DOKUMENT_REGELN, dokumentRegel, dokumentRegelLabel } from "../modules/v
 import { HAS_WS, DEMO, setDemo, sGet, sSet, MODE } from "../lib/storage.js";
 import { distanceKm, naehe } from "../lib/geo.js";
 import { demoData } from "../lib/demoData.js";
+import { verwaltungRepository } from "../modules/verwaltung/repository.js";
 import Bestaetigen from "../components/Bestaetigen.jsx";
-import { expiredCerts, arbzgMap, freieKandidaten } from "../lib/planungsAssistent.js";
+import { expiredCerts, arbzgMap, kandidatenBefund } from "../lib/planungsAssistent.js";
 import GlobalSearch from "../components/GlobalSearch.jsx";
 import DateiVorschau from "../components/DateiVorschau.jsx";
 import StabilesFeld from "../components/StabilesFeld.jsx";
@@ -1488,8 +1489,14 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   const assistCtx=(dd)=>({stammdaten:data.stammdaten,sd:data.stammdaten,noten,
     monatsMinuten:monthH,wochenMinuten:weekH,qualis,arbzg,namen:maNames,abwesenheiten:abs,
     verfuegbar:(n)=>verfAmTag(n,dd)});
-  const freiFor=(d,fn=null,bAddr=null)=>freieKandidaten(week,d,
-    assistCtx(dayDate(week.monday,d)),{funktion:fn,adresse:bAddr});
+  // Wortlaut (30) : l'assistant doit proposer ceux qui MATCHENT avec la
+  // fonction voulue. Encore faut-il savoir laquelle : c'est celle du premier
+  // poste ouvert du jour — exactement celui que « 1-Klick einplanen » remplira.
+  const offeneFunktion=(bi,d)=>{const b=week.blocks[bi];if(!b)return null;
+    const p=b.pers.find(pp=>{const pd=pp.perDay[d];return clean(pd.funktion)&&!clean(pd.gemeldet)&&!clean(pd.abgerechnet);});
+    return p?clean(p.perDay[d].funktion)||null:null;};
+  const befundFor=(bi,d,bAddr)=>kandidatenBefund(week,d,
+    assistCtx(dayDate(week.monday,d)),{funktion:offeneFunktion(bi,d),adresse:bAddr});
   // Team vom Vortag (audit per-profil) : reprend fonctions + noms du dernier
   // jour actif AVANT d, sans écraser l'existant ; notifs dédupliquées.
   const teamVomVortag=(bi,d)=>{if(nurLesen)return;
@@ -1761,10 +1768,12 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
             {!nurLesen&&<button className="linkbtn" title={tt("Funktionen + Namen des letzten aktiven Tages übernehmen (nichts wird überschrieben)")}
               onClick={()=>teamVomVortag(bi,d)}>👥 {tt("Team vom Vortag")}</button>}
             <button className="linkbtn" style={{marginLeft:nurLesen?"auto":undefined}} title={tt("Planungs-Assistent: beste Vorschläge — Nähe zur Baustelle · verfügbar · frisch · Note · günstigster Satz + Warnungen (Sakra, ArbZG, Zertifikate)")}
-              onClick={()=>setFreiOpen({...freiOpen,[d]:!freiOpen[d]})}>🧠 {tt("Assistent")}: {freiFor(d,null,b.addr).length}</button></div>
+              onClick={()=>setFreiOpen({...freiOpen,[d]:!freiOpen[d]})}>🧠 {tt("Assistent")}: {befundFor(bi,d,b.addr).kandidaten.length}</button></div>
           {freiOpen[d]&&(()=>{
             const bAddr=b.addr;const dd=dayDate(week.monday,d);
-            const frei=freiFor(d,null,bAddr);
+            const zielFn=offeneFunktion(bi,d);
+            const befund=befundFor(bi,d,bAddr);
+            const frei=befund.kandidaten;
             const busy=new Set(E.filter(x=>x.tag===d).map(x=>x.name));
             const vOf=(n)=>{const m=maByName(data.stammdaten,n);return dd&&m?((verf||{})[m.id]||{})[isoDay(dd)]||"":"";};
             const saetze=frei.map(n=>kandidatSatz(n)).filter(s=>s>0);const minSatz=saetze.length?Math.min(...saetze):0;
@@ -1810,6 +1819,14 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                 <span className={"wchip "+(freieAutos.length?"blue":"slate")} title={freieAutos.map(f=>f.kennzeichen+(f.name?" ("+f.name+")":"")).join(", ")||tt("kein Fahrzeug frei")}>🚘 {freieAutos.length} {tt("Fahrzeug(e) frei")}</span>
               </div>
               <div className="fns" style={{color:C.slate}}>🧠 {tt("Beste Vorschläge — Nähe · verfügbar · frisch · Note · günstig")}{bAddr?"":" · "+tt("Baustellen-Adresse setzen für Nähe")}</div>
+              {/* Wortlaut (30) : proposer ceux qui MATCHENT la fonction — et DIRE
+                  qui a été écarté. Un filtre muet ferait croire à une pénurie. */}
+              {zielFn&&<div className="fns" style={{color:C.prim,fontWeight:700}}>
+                🎓 {tt("Schein für")} {zielFn}
+                {befund.gefiltert>0?` · ${befund.gefiltert} ${tt("ohne Schein ausgeblendet")}`:""}
+                {befund.abgelaufen.length?` · ${befund.abgelaufen.length} ${tt("Schein abgelaufen")}: ${befund.abgelaufen.join(", ")}`:""}
+                {befund.keinScheinHinterlegt?` · ${tt("kein Schein hinterlegt — alle werden gezeigt")}`:""}
+              </div>}
               {frei.slice(0,10).map((n)=>row(n))}
               {!frei.length&&<span className="fns">{tt("niemand frei")}</span>}
               {nichtFrei.length>0&&<>
@@ -2322,6 +2339,42 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
   const setStatus=(id,status)=>{const a=antraege.find(x=>x.id===id);
     setAntraege(antraege.map(x=>x.id===id?{...x,status,entschieden:new Date().toISOString()}:x));
     toast(status==="genehmigt"?"Antrag genehmigt":"Antrag abgelehnt");
+    // CORRECTION 25.07 : approuver un congé ne décomptait RIEN. Le compteur de
+    // jours pris (Verwaltung → Urlaubskonto) restait figé jusqu'à ce que
+    // quelqu'un le corrige à la main — et personne ne le corrigeait. Le solde
+    // affiché au Mitarbeiter était donc faux toute l'année.
+    // Retirer une approbation rend les jours — sinon le solde ne remonte jamais.
+    if(a&&a.typ==="urlaub"&&status!=="genehmigt"&&a.status==="genehmigt"){
+      const m0=maByName(data&&data.stammdaten,a.name);
+      if(m0)verwaltungRepository.urlaubStornieren({maId:m0.id,antragId:a.id,
+        akteur:DROLE_LABEL[drole]||"Verwaltung"}).catch(e=>console.warn("[urlaub] Storno",e));
+    }
+    if(a&&a.typ==="urlaub"&&status==="genehmigt"&&a.status!=="genehmigt"){
+      const m=maByName(data&&data.stammdaten,a.name);
+      if(m){
+        verwaltungRepository.urlaubVerbuchen({maId:m.id,antragId:a.id,von:a.von,bis:a.bis,
+          akteur:DROLE_LABEL[drole]||"Verwaltung"})
+          .then(r=>{if(r.tage>0)toast(`🏖 ${r.tage} ${tt("Urlaubstag(e) vom Konto abgezogen")}`);})
+          .catch(e=>console.warn("[urlaub] Verbuchung",e));
+        // Wortlaut (33) : le congé ne retire personne du plan tout seul. Si des
+        // Schichten sont touchées, l'EINSATZLEITUNG doit libérer d'abord —
+        // c'est elle qui sait si le chantier tient sans lui.
+        const betroffen=allEinsaetze(data).filter(x=>x.name===a.name&&x.date
+          &&isoDay(x.date)>=String(a.von||"").slice(0,10)
+          &&isoDay(x.date)<=String(a.bis||a.von||"").slice(0,10))
+          .map(x=>({weekTag:x.weekTag||x.tagLabel||"",baustelle:x.baustelle,datum:isoDay(x.date)}));
+        if(betroffen.length){
+          verwaltungRepository.einsatzFreigabeAnfordern({antragId:a.id,maId:m.id,maName:a.name,
+            von:a.von,bis:a.bis,schichten:betroffen}).catch(e=>console.warn("[urlaub] Freigabe",e));
+          notificationsRepository.sende({an:"dispo:einsatzleiter",typ:"urlaub_freigabe",
+            prioritaet:"wichtig",id:"urlaub-frei:"+a.id,
+            titel:tt("Urlaub genehmigt — Einsatz freigeben?"),
+            text:`${a.name}: ${betroffen.length} ${tt("geplante Schicht(en) betroffen")} (${a.von} – ${a.bis||a.von}).`,
+            ziel:{view:"plan"}}).catch(()=>{});
+          toast(`⚠ ${betroffen.length} ${tt("geplante Schicht(en) — Einsatzleitung muss freigeben")}`,"warn");
+        }
+      }
+    }
     if(a&&setMsgs&&data){const m=maByName(data.stammdaten,a.name);const L=(m&&m.sprache)||"de";
       const lbl=(ANTRAG_META[a.typ]&&ANTRAG_META[a.typ].label)||"Antrag";
       const txt=(status==="genehmigt"?"✅ ":"❌ ")+ttFor(L,lbl)+" \u2014 "+ttFor(L,status==="genehmigt"?"genehmigt":"abgelehnt");

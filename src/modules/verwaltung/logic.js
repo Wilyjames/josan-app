@@ -247,6 +247,27 @@ export function urlaubRest(konto) {
   const k = konto || {};
   return (+k.anspruch || 0) + (+k.uebertrag || 0) - (+k.genommen || 0);
 }
+
+/** Jours de congé À DÉCOMPTER pour une demande : les jours OUVRÉS de la
+ *  période (samedi et dimanche ne se prennent pas sur le solde).
+ *  Wortlaut/usage allemand : Urlaubstage = Werktage.
+ *
+ *  CORRECTION 25.07 : personne ne décomptait quoi que ce soit. Un congé
+ *  approuvé laissait `genommen` intact, donc le solde affiché restait faux
+ *  jusqu'à ce qu'un humain le corrige — ce que personne ne faisait. */
+export function urlaubstage(vonIso, bisIso) {
+  const von = String(vonIso || "").slice(0, 10);
+  const bis = String(bisIso || vonIso || "").slice(0, 10);
+  if (!von) return 0;
+  const a = new Date(von + "T12:00:00"), b = new Date((bis || von) + "T12:00:00");
+  if (isNaN(a) || isNaN(b) || b < a) return 0;
+  let n = 0;
+  for (const d = new Date(a); d <= b; d.setDate(d.getDate() + 1)) {
+    const wd = d.getDay();
+    if (wd !== 0 && wd !== 6) n++;   // 0 = dimanche, 6 = samedi
+  }
+  return n;
+}
 /** Date de péremption du Übertrag pour un Jahr donné (31.03). */
 export function uebertragVerfaelltAm(jahr) { return `${jahr}-03-31`; }
 /** Le Übertrag est-il encore valable (avant le 31.03 du Jahr du compte) ? */

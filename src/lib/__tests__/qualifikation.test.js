@@ -1,0 +1,155 @@
+// ============================================================
+//  LA QUALIFICATION DANS L'ASSISTANT — Wortlaut 25.07 (30)
+//
+//  « les nom des mitarbeiter qui sont proposer doivent etre ceux qui match
+//    avec la fonction voulu..par exemple dans la planification »
+//
+//  Avant le 25.07, l'assistant regardait la note, le tarif, la distance et la
+//  charge — jamais le TITRE. Quelqu'un sans Sakra-Schein pouvait sortir n°1
+//  pour un poste « 150 SA ». Sur une voie ferrée, ce n'est pas une erreur de
+//  confort.
+// ============================================================
+import { describe, it, expect } from "vitest";
+import { normSd } from "../lohn.js";
+import { emptyBlock } from "../woche.js";
+import {
+  qualifikationFuer, freieKandidaten, kandidatScore, kandidatenBefund,
+  FUNKTION_SCHEIN, SCHEIN_GEWICHT,
+} from "../planungsAssistent.js";
+
+const TAG = "20.07-26.07";
+const MONTAG = new Date("2026-07-20T00:00:00.000Z").toISOString();
+
+// Anna a le Schein Sakra. Bernd est meilleur sur TOUT le reste — meilleure
+// note, moins cher — mais il ne l'a pas. C'est tout l'enjeu du test.
+const ANNA = { id: "ma-anna", name: "Anna Muster", start: "67346 Speyer" };
+const BERND = { id: "ma-bernd", name: "Bernd Klein", start: "67346 Speyer" };
+const CARLA = { id: "ma-carla", name: "Carla Weiss", start: "67346 Speyer" };
+
+const sd = normSd({
+  mitarbeiter: [ANNA, BERND, CARLA],
+  loehne: { [ANNA.id]: { "150 SA": 28 }, [BERND.id]: { "150 SA": 16 }, [CARLA.id]: { "150 SA": 16 } },
+  noten: { [ANNA.id]: 3, [BERND.id]: 5, [CARLA.id]: 5 },
+});
+
+const QUALIS = [
+  { id: "q1", maId: "anna-muster", name: "Sakra-Schein", ablauf: "2027-12-31" },
+  { id: "q2", maId: "bernd-klein", name: "Sehtest G25", ablauf: "2027-12-31" },
+  { id: "q3", maId: "carla-weiss", name: "Sakra-Schein", ablauf: "2020-01-01" }, // périmé
+];
+
+function leereWoche() {
+  const b = emptyBlock();
+  b.addr = "67346 Speyer";
+  b.days[0] = { ...b.days[0], uhrzeit: "07:00-15:00", kunde: "DB Netz", anr: "A-4711" };
+  b.titles[0] = "Speyer Bf";
+  b.pers = [{ perDay: Array(7).fill(null).map(() => ({ funktion: "", gemeldet: "", abgerechnet: "", auto: "" })) }];
+  return { tag: TAG, monday: MONTAG, blocks: [b] };
+}
+
+const ctx = { sd, noten: sd.noten, qualis: QUALIS, namen: [ANNA.name, BERND.name, CARLA.name],
+  verfuegbar: () => "" };
+
+describe("Lire un titre : qui a quoi, et depuis quand", () => {
+  it("le titre valable est reconnu, le périmé aussi, l'absent également", () => {
+    const dd = new Date("2026-07-20");
+    expect(qualifikationFuer(QUALIS, ANNA.name, "150 SA", dd), "① Anna a son Sakra").toBe("ja");
+    expect(qualifikationFuer(QUALIS, BERND.name, "150 SA", dd), "② Bernd ne l'a pas").toBe("fehlt");
+    expect(qualifikationFuer(QUALIS, CARLA.name, "150 SA", dd), "③ Carla l'a eu — il est périmé").toBe("abgelaufen");
+  });
+
+  it("un titre neuf efface un vieux périmé de la même famille", () => {
+    const zwei = [...QUALIS, { id: "q4", maId: "carla-weiss", name: "Sakra-Schein (neu)", ablauf: "2028-01-01" }];
+    expect(qualifikationFuer(zwei, CARLA.name, "150 SA", new Date("2026-07-20")),
+      "on ne punit personne pour un vieux papier s'il en a un neuf").toBe("ja");
+  });
+
+  it("les libellés de Scheine varient — on compare des mots-clés, pas des orthographes", () => {
+    // Un organisme écrit « BÜP-Schein », un autre « Buep Bescheinigung ».
+    // Exiger l'orthographe exacte reviendrait à ne jamais rien reconnaître.
+    const q = [{ id: "x", maId: "anna-muster", name: "BÜP Bescheinigung 2026", ablauf: "2027-01-01" }];
+    expect(qualifikationFuer(q, ANNA.name, "325 BÜP", new Date("2026-07-20"))).toBe("ja");
+  });
+
+  it("une fonction sans exigence répertoriée n'invente aucune obligation", () => {
+    expect(qualifikationFuer(QUALIS, BERND.name, "Fonction inconnue", new Date("2026-07-20")))
+      .toBe("unbekannt");
+    expect(qualifikationFuer(QUALIS, BERND.name, null, new Date("2026-07-20"))).toBe("unbekannt");
+  });
+
+  it("chaque fonction du plan a son exigence — aucune n'est oubliée en silence", () => {
+    // Si une fonction manquait à la table, l'assistant proposerait n'importe qui
+    // pour elle sans jamais le dire.
+    for (const fn of ["100 SiPO", "150 SA", "200 ARB", "300 SAS", "325 BÜP", "ATWS-BED"])
+      expect(FUNKTION_SCHEIN[fn], `${fn} a son exigence`).toBeTruthy();
+  });
+});
+
+describe("Le classement : le titre passe avant tout le reste", () => {
+  it("le titulaire passe devant le meilleur candidat SANS titre", () => {
+    const opt = { funktion: "150 SA", datum: new Date("2026-07-20") };
+    // Bernd est mieux noté (5 contre 3) ET moins cher (16 € contre 28 €).
+    // S'il passait devant, l'app enverrait un homme sans habilitation.
+    expect(kandidatScore(ANNA.name, ctx, opt))
+      .toBeGreaterThan(kandidatScore(BERND.name, ctx, opt));
+    expect(SCHEIN_GEWICHT.fehlt, "le poids du titre absent écrase tout").toBeLessThan(-100);
+  });
+
+  it("le titre PÉRIMÉ est pire que le titre absent — on le sait, et on l'ignore", () => {
+    const opt = { funktion: "150 SA", datum: new Date("2026-07-20") };
+    expect(kandidatScore(CARLA.name, ctx, opt))
+      .toBeLessThan(kandidatScore(BERND.name, ctx, opt));
+  });
+});
+
+describe("La liste proposée — Wortlaut (30)", () => {
+  it("seuls les titulaires sont proposés quand quelqu'un a le titre", () => {
+    const liste = freieKandidaten(leereWoche(), 0, ctx, { funktion: "150 SA" });
+    expect(liste, "① Anna seule est proposée").toEqual([ANNA.name]);
+    expect(liste, "② Bernd n'a pas le Schein").not.toContain(BERND.name);
+    expect(liste, "③ celui de Carla est périmé").not.toContain(CARLA.name);
+  });
+
+  it("SI PERSONNE n'a le titre enregistré, tout le monde reste — un fichier muet n'est pas une preuve", () => {
+    // Les Scheine ne sont pas tous saisis. Rendre une liste vide ferait croire
+    // que personne n'est habilité, et bloquerait la planification pour de faux.
+    const ohne = { ...ctx, qualis: [] };
+    const liste = freieKandidaten(leereWoche(), 0, ohne, { funktion: "150 SA" });
+    expect(liste.length, "les trois restent proposables").toBe(3);
+  });
+
+  it("on peut toujours demander à voir les autres — rien n'est caché définitivement", () => {
+    const alle = freieKandidaten(leereWoche(), 0, ctx, { funktion: "150 SA", alleZeigen: true });
+    expect(alle.length, "la réserve reste accessible").toBe(3);
+    expect(alle[0], "…et le titulaire reste en tête").toBe(ANNA.name);
+  });
+
+  it("sans fonction demandée, l'assistant ne filtre rien", () => {
+    expect(freieKandidaten(leereWoche(), 0, ctx, {}).length).toBe(3);
+  });
+
+  it("les exclusions dures restent au-dessus du titre", () => {
+    // Anna a le Schein, mais elle est en congé : elle ne doit pas apparaître,
+    // même s'il ne reste plus personne d'habilité.
+    const abs = new Map([[`${ANNA.name}|2026-07-20`, "Urlaub"]]);
+    const liste = freieKandidaten(leereWoche(), 0, { ...ctx, abwesenheiten: abs }, { funktion: "150 SA" });
+    expect(liste, "un homme en congé n'est jamais un candidat").not.toContain(ANNA.name);
+  });
+});
+
+describe("Ce que l'assistant DOIT dire — un filtre silencieux est dangereux", () => {
+  it("il annonce combien de personnes il a écartées, et lesquelles restent en réserve", () => {
+    const b = kandidatenBefund(leereWoche(), 0, ctx, { funktion: "150 SA" });
+    expect(b.kandidaten, "① un candidat retenu").toEqual([ANNA.name]);
+    expect(b.gefiltert, "② deux écartés — et on le DIT").toBe(2);
+    expect(b.inReserve.sort(), "③ nommément").toEqual([BERND.name, CARLA.name].sort());
+    expect(b.abgelaufen, "④ dont un au titre périmé, à faire renouveler").toEqual([CARLA.name]);
+  });
+
+  it("il signale quand le fichier des Scheine est simplement vide", () => {
+    const b = kandidatenBefund(leereWoche(), 0, { ...ctx, qualis: [] }, { funktion: "150 SA" });
+    expect(b.keinScheinHinterlegt,
+      "dire « aucun Schein enregistré » vaut mieux que laisser croire à une habilitation").toBe(true);
+    expect(b.gefiltert, "…et personne n'est écarté sur une base vide").toBe(0);
+  });
+});

@@ -388,3 +388,21 @@ ADMINISTRATOR : accès à TOUT dans l'app et à TOUS les profils de n'importe qu
    par le LN-MANAGER — le document doit DIRECTEMENT être ZUGEORDNET à la
    Baustelle correspondante, DANS LE BAUSTELLEN-POSTFACH. Sans geste
    supplémentaire de personne.]
+
+« corrige tout sauf la note..la note c est interne il nedoit pas la voir »
+
+[→ (32) LA LEISTUNGSNOTE RESTE INTERNE. Le Mitarbeiter NE DOIT PAS voir sa
+   note. Elle sert à la Disposition pour choisir qui envoyer ; elle ne lui est
+   ni montrée ni contestable. Ce n'est donc PAS un trou à combler — c'est une
+   décision, et elle est définitive. L'écran Stellungnahme reste côté Dispo.]
+
+« pour les urlaub l influence sur le insatz doit au prealable etre freigegeben par le einsatzleiter corrige egalemnt  les troux dans verwaltung , lohn , fuhrpark et lm » — puis : « et le LNachweis managemnt »
+
+[→ (33) UN CONGÉ NE TOUCHE PAS AU PLAN SANS L'ACCORD DE L'EINSATZLEITER.
+   Quand un congé recouvre une Schicht DÉJÀ PLANIFIÉE, son influence sur
+   l'Einsatz doit être FREIGEGEBEN AU PRÉALABLE par l'EINSATZLEITER. La
+   Verwaltung approuve le congé (côté RH, décompte des jours) ; mais le retrait
+   du Mitarbeiter de sa Schicht n'a lieu QUE si l'Einsatzleitung le libère —
+   c'est elle qui sait si le chantier peut se passer de lui.
+   Tant qu'elle n'a pas tranché, le congé est approuvé mais la Schicht reste
+   en l'état, signalée comme conflit à arbitrer.]
