@@ -406,3 +406,16 @@ ADMINISTRATOR : accès à TOUT dans l'app et à TOUS les profils de n'importe qu
    c'est elle qui sait si le chantier peut se passer de lui.
    Tant qu'elle n'a pas tranché, le congé est approuvé mais la Schicht reste
    en l'état, signalée comme conflit à arbitrer.]
+
+« tout ce qui se fait automatiquement doit tjrs etre freigegeben par ll homme » — précision : « jE Parle des zuordnung »
+
+[→ (34) AUCUNE ZUORDNUNG AUTOMATIQUE N'EST DÉFINITIVE SANS UN HOMME.
+   Tout ce que l'application rattache TOUTE SEULE — un Tankbeleg à un
+   chantier, un coût à une Baustelle, un document à un dossier — n'est qu'un
+   VORSCHLAG. Il doit être FREIGEGEBEN par un humain avant de compter.
+   La machine peut préparer le travail ; elle ne décide pas à la place de
+   l'homme où va l'argent. Tant que la libération n'est pas donnée :
+     · la proposition est VISIBLE (sinon personne ne la libérerait),
+     · mais elle ne COMPTE dans aucun calcul.
+   Une Zuordnung faite à la main par un humain est, elle, immédiatement
+   valable — elle EST déjà la décision.]

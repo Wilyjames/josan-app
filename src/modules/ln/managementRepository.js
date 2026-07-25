@@ -346,9 +346,43 @@ const _lnManagementRepositoryRoh = {
   /** Attribue un Tankbeleg reçu à un Baustellenkasten avec une note explicative
    *  (Wortlaut §94 : plusieurs Tankbelege → un même Kasten). Ré-appel =
    *  réattribution (note mise à jour). Miroir KV du RPC tankbeleg_baustelle_zuordnen. */
+  /** Libérer une attribution PROPOSÉE par la machine (Wortlaut 25.07, 34) :
+   *  « tout ce qui se fait automatiquement doit tjrs etre freigegeben par
+   *  l'homme … je parle des zuordnung ». Tant que ce geste n'a pas eu lieu,
+   *  la proposition se voit mais ne compte dans aucun chiffre. */
+  async tankbelegZuordnungFreigeben({ belegId, akteur }) {
+    const z = await sGet(TANKBELEG_ZUORDNUNG_KEY, {});
+    const alt = (z || {})[belegId];
+    if (!alt) throw new Error("Zuordnung nicht gefunden");
+    if (!alt.automatisch || alt.status === "freigegeben") return alt;   // déjà humaine
+    const rec = { ...alt, status: "freigegeben",
+      note: "Freigegeben", freigegebenVon: akteur || null, freigegebenAm: new Date().toISOString() };
+    await sSet(TANKBELEG_ZUORDNUNG_KEY, { ...(z || {}), [belegId]: rec });
+    await logEreignis({ aktion: "tankbeleg_zuordnung_freigegeben", akteur, ref: belegId,
+      details: { baustelle: alt.baustelle, art: "tankbeleg" } });
+    try { queryClient.invalidateQueries({ queryKey: ["ln"] }); } catch { /* hors React */ }
+    return rec;
+  },
+
+  /** Refuser la proposition : l'attribution disparaît, le Beleg redevient
+   *  libre. On ne garde pas une proposition rejetée — elle repolluerait la file. */
+  async tankbelegZuordnungVerwerfen({ belegId, akteur }) {
+    const z = await sGet(TANKBELEG_ZUORDNUNG_KEY, {});
+    const alt = (z || {})[belegId];
+    if (!alt || !alt.automatisch || alt.status === "freigegeben") return null;
+    const neu = { ...(z || {}) };
+    delete neu[belegId];
+    await sSet(TANKBELEG_ZUORDNUNG_KEY, neu);
+    await logEreignis({ aktion: "tankbeleg_zuordnung_verworfen", akteur, ref: belegId,
+      details: { baustelle: alt.baustelle, art: "tankbeleg" } });
+    try { queryClient.invalidateQueries({ queryKey: ["ln"] }); } catch { /* hors React */ }
+    return { belegId };
+  },
+
   async tankbelegZuordnen({ belegId, baustelleKey, baustelle, note, akteur }) {
     if (!belegId || !baustelleKey) return { zuordnung: await sGet(TANKBELEG_ZUORDNUNG_KEY, {}) };
     const z = await sGet(TANKBELEG_ZUORDNUNG_KEY, {});
+    // Un geste humain EST la décision : il vaut tout de suite, sans libération.
     const rec = { baustelleKey, baustelle: baustelle || "", note: note || "",
       von: akteur || "LN-Management", ts: new Date().toISOString() };
     const neu = { ...(z || {}), [belegId]: rec };

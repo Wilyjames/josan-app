@@ -31,7 +31,7 @@
 // ============================================================
 import { clean } from "../../lib/format.js";
 import { artikelStand } from "../material/logic.js";
-import { istGenehmigt, betragDerAnfrage, zuordnungZiele } from "../kraftstoff/logic.js";
+import { istGenehmigt, betragDerAnfrage, zuordnungZieleFreigegeben } from "../kraftstoff/logic.js";
 
 const zahl = (x) => (x == null || x === "" || isNaN(+x) ? 0 : +x);
 const r2 = (x) => Math.round((+x || 0) * 100) / 100;
@@ -164,7 +164,9 @@ export function kostenAusKraftstoff(fuelreq = {}, { tankbelegZuordnung = {} } = 
   // c'est le lien le plus fort dont on dispose.
   const baustelleVonAnfrage = new Map();
   for (const [belegId, z] of Object.entries(tankbelegZuordnung || {})) {
-    const ziele = zuordnungZiele(z);
+    // Wortlaut (34) : une attribution PROPOSÉE par la machine ne rattache
+    // aucun euro à un chantier tant qu'un humain ne l'a pas libérée.
+    const ziele = zuordnungZieleFreigegeben(z);
     if (!ziele.length) continue;
     const b = belege.find((x) => x.id === belegId);
     const tx = b && txById.get(b.transaktionId);

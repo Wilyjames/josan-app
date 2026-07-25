@@ -25,6 +25,35 @@ export function zuordnungZiele(z) {
   return [];
 }
 
+/** Wortlaut 25.07 (34) : « tout ce qui se fait automatiquement doit tjrs etre
+ *  freigegeben par l'homme … je parle des zuordnung ».
+ *
+ *  Une attribution FAITE PAR UN HUMAIN est déjà la décision — elle vaut tout
+ *  de suite. Une attribution que la machine a PROPOSÉE ne compte nulle part
+ *  tant qu'un humain ne l'a pas libérée : elle se voit (sinon personne ne la
+ *  libérerait) mais elle ne pèse sur aucun chiffre.
+ *
+ *  Les enregistrements d'avant n'ont pas de `automatisch` : ils ont tous été
+ *  faits à la main, donc ils restent valables — on ne les invalide pas
+ *  rétroactivement. */
+export function istZuordnungFreigegeben(z) {
+  if (!z) return false;
+  if (!z.automatisch) return true;              // geste humain (ou héritage)
+  return z.status === "freigegeben";
+}
+
+/** Les cibles qui COMPTENT réellement — les propositions en attente exclues. */
+export function zuordnungZieleFreigegeben(z) {
+  return istZuordnungFreigegeben(z) ? zuordnungZiele(z) : [];
+}
+
+/** Les propositions encore à libérer, pour la file de l'humain qui décide. */
+export function offeneZuordnungen(zuordnung = {}) {
+  return Object.entries(zuordnung || {})
+    .filter(([, z]) => z && z.automatisch && z.status !== "freigegeben")
+    .map(([belegId, z]) => ({ belegId, ...z }));
+}
+
 // ---------- Statuts (miroir de l'enum kraftstoff_status P3) ----------
 export const KRAFTSTOFF_STATUS = [
   "eingereicht", "angenommen", "abgelehnt",

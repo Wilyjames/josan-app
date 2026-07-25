@@ -17,7 +17,8 @@ import { describe, it, expect, beforeEach } from "vitest";
 import { MEM, setDemo, sGet, sSet } from "../../../lib/storage.js";
 import { kraftstoffRepository, FUELREQ_KEY } from "../repository.js";
 import { notificationsRepository, _resetDemo } from "../../notifications/repository.js";
-import { saldoAus } from "../logic.js";
+import { saldoAus, istZuordnungFreigegeben, zuordnungZieleFreigegeben, offeneZuordnungen } from "../logic.js";
+import { lnManagementRepository } from "../../ln/managementRepository.js";
 
 const ANNA = { id: "ma-anna", name: "Anna Muster" };
 const txt = (n) => (n.titel || "") + " " + (n.text || "");
@@ -312,12 +313,59 @@ describe("Le Tankbeleg approuvé se range tout seul — Wortlaut 25.07 (31)", ()
       belegId: beleg.id, betragFinal: 48, ocrUebernommen: false, bearbeiter: "Leo" });
 
     const z = await sGet("state:tankbelegzuordnung", {});
-    expect(z[beleg.id], "② l'approbation l'a rangé").toBeTruthy();
+    expect(z[beleg.id], "② l'approbation a PROPOSÉ un rangement").toBeTruthy();
     expect(z[beleg.id].baustelleKey, "③ dans le bon Kasten").toBe("20.07-26.07|0");
     expect(z[beleg.id].baustelle, "④ nommément").toBe("Speyer Bf");
-    expect(z[beleg.id].von, "⑤ et on sait qui a approuvé").toBe("Leo");
-    expect(z[beleg.id].automatisch, "⑥ marqué automatique — pas un geste humain").toBe(true);
+    expect(z[beleg.id].von, "⑤ et on sait d'où vient la proposition").toBe("Leo");
+    expect(z[beleg.id].automatisch, "⑥ marquée automatique").toBe(true);
     expect(r.zugeordnet, "⑦ l'appelant le sait aussi").toBeTruthy();
+
+    // ⑧ Wortlaut (34) : « tout ce qui se fait automatiquement doit tjrs etre
+    //    freigegeben par l'homme ». Tant que personne n'a libéré, la
+    //    proposition se VOIT mais ne COMPTE pas.
+    expect(z[beleg.id].status, "⑧ elle attend une décision").toBe("vorschlag");
+    expect(istZuordnungFreigegeben(z[beleg.id]), "…donc elle n'est pas libérée").toBe(false);
+    expect(zuordnungZieleFreigegeben(z[beleg.id]),
+      "…et elle ne rattache le Beleg à aucun chantier").toEqual([]);
+    expect(offeneZuordnungen(z).map((x) => x.belegId),
+      "⑨ elle apparaît dans la file de celui qui décide").toEqual([beleg.id]);
+
+    // ⑩ un humain libère → là seulement, l'attribution compte
+    const frei = await lnManagementRepository.tankbelegZuordnungFreigeben({
+      belegId: beleg.id, akteur: "LN-Management" });
+    expect(frei.status).toBe("freigegeben");
+    expect(frei.freigegebenVon, "avec le nom de qui a libéré").toBe("LN-Management");
+    const z2 = await sGet("state:tankbelegzuordnung", {});
+    expect(zuordnungZieleFreigegeben(z2[beleg.id]).map((t) => t.baustelle),
+      "⑩ le Beleg est enfin rattaché").toEqual(["Speyer Bf"]);
+    expect(offeneZuordnungen(z2), "…et la file est vide").toEqual([]);
+  });
+
+  it("refuser la proposition la fait disparaître — le Beleg redevient libre", async () => {
+    const a = await kraftstoffRepository.einreichen({
+      maId: ANNA.id, name: ANNA.name, zielAdresse: "Speyer", km: 100, betragGeschaetzt: 50,
+      schichtId: "20.07-26.07_0_1", schichtInfo: { baustelle: "Speyer Bf" } });
+    await kraftstoffRepository.annehmen({
+      anfrageId: a.id, betragFreigegeben: 50, notiz: "ok", bearbeiter: "K" });
+    const tx = (await kraftstoffRepository.uebersicht(ANNA.id)).anfragen[0].transaktion;
+    await kraftstoffRepository.belegEinreichen({
+      maId: ANNA.id, transaktionId: tx.id, dateiId: "f", belegBetrag: 48 });
+    const beleg = (await sGet(FUELREQ_KEY, {})).belege[0];
+    await kraftstoffRepository.belegPruefen({
+      belegId: beleg.id, betragFinal: 48, ocrUebernommen: false, bearbeiter: "Leo" });
+
+    await lnManagementRepository.tankbelegZuordnungVerwerfen({
+      belegId: beleg.id, akteur: "LN-Management" });
+    const z = await sGet("state:tankbelegzuordnung", {});
+    expect(z[beleg.id], "une proposition rejetée ne traîne pas dans la file").toBeFalsy();
+  });
+
+  it("une attribution faite À LA MAIN vaut tout de suite — elle EST la décision", async () => {
+    await sSet("state:tankbelegzuordnung", { "b-manuell": {
+      baustelleKey: "20.07-26.07|1", baustelle: "Homburg", von: "LN-Management" } });
+    const z = await sGet("state:tankbelegzuordnung", {});
+    expect(istZuordnungFreigegeben(z["b-manuell"]), "aucune libération à demander").toBe(true);
+    expect(offeneZuordnungen(z), "…et rien dans la file").toEqual([]);
   });
 
   it("une attribution DÉJÀ faite n'est jamais écrasée", async () => {

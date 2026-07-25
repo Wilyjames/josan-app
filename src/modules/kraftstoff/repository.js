@@ -115,8 +115,12 @@ async function belegAutoZuordnen(beleg, anfrage, akteur) {
     const baustelle = clean(anfrage.schichtInfo && anfrage.schichtInfo.baustelle) || "";
     const rec = {
       baustelleKey, baustelle,
-      note: "Automatisch zugeordnet bei der Prüfung",
-      von: akteur || "Kraftstoff", ts: new Date().toISOString(), automatisch: true,
+      note: "Vorschlag aus der Prüfung — bitte freigeben",
+      von: akteur || "Kraftstoff", ts: new Date().toISOString(),
+      // Wortlaut (34) : la machine PROPOSE, l'homme libère. Tant que
+      // `status` n'est pas « freigegeben », cette attribution ne compte
+      // dans aucun calcul — elle attend une décision.
+      automatisch: true, status: "vorschlag",
     };
     await sSet(TANKBELEG_ZUORDNUNG_KEY, { ...(z || {}), [beleg.id]: rec });
     return rec;
