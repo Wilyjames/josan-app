@@ -9,7 +9,8 @@
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { euro, tsLabel } from "../../../lib/format.js";
-import { nachPhasen, belegFehltSeitTagen, ocrAbweichung, saldenListe } from "../logic.js";
+import { nachPhasen, belegFehltSeitTagen, ocrAbweichung, saldenListe,
+  echterVerbrauch, verbrauchAbweichung } from "../logic.js";
 import DateiLink from "./DateiLink.jsx";
 // Le fil vit maintenant dans son propre fichier : le MITARBEITER le voit aussi
 // (Wortlaut 25.07, 25). Un seul composant, donc un seul fil, dans les deux sens.
@@ -57,6 +58,21 @@ function BelegPruefung({ a, belegPruefen, toast }) {
         {abw && abw.weicht &&
           <span className="kf-pruef-abw">⚠ {tt("Abweichung")} {euro(abw.differenz)}</span>}
       </div>
+      {/* CORRECTION 25.07 : le Mitarbeiter saisissait le TRAJET RÉEL et le
+          COMPTEUR à chaque plein — et personne ne les relisait jamais. Deux
+          gestes demandés pour rien. Ce sont pourtant les deux seules choses
+          qui permettent de contrôler un plein : d'où il vient, et combien de
+          kilomètres il a servi. */}
+      {(b.trajektReal || b.kmStand != null || (b.baustellen || []).length > 0) &&
+        <div className="fns" style={{ marginTop: 6, display: "flex", gap: 12, flexWrap: "wrap" }}>
+          {b.trajektReal && <span title={tt("Vom Mitarbeiter angegebene tatsächliche Fahrt")}>
+            🛣 {b.trajektReal}</span>}
+          {b.kmStand != null && <span title={tt("Tachostand beim Tanken — Grundlage des tatsächlichen Verbrauchs")}>
+            🔢 {tt("km-Stand")}: {b.kmStand}</span>}
+          {(b.baustellen || []).length > 0 &&
+            <span title={tt("Vom Mitarbeiter angegebene bediente Baustellen")}>
+              🛠 {(b.baustellen || []).map((x) => x.baustelle).filter(Boolean).join(", ")}</span>}
+        </div>}
       <div className="kf-item-z">
         <span>{tt("Gesendet")}: <b>{euro(b.betragGesendet)}</b></span>
         {b.dateiId && <DateiLink dateiId={b.dateiId} name={tt("Beleg-Foto")} />}
@@ -149,7 +165,7 @@ const PHASEN_UI = [
   ["abgeschlossen", "✓", "ABGESCHLOSSEN"],
 ];
 
-export default function LeitstandBelege({ lt, wer, toast }) {
+export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisEurL = null }) {
   const phasen = nachPhasen(lt.anfragen);
   const salden = saldenListe(lt);
   const [verlaufVon, setVerlaufVon] = useState(null);
@@ -175,6 +191,43 @@ export default function LeitstandBelege({ lt, wer, toast }) {
         </section>
       );
     })}
+
+    {/* ---------- Consommation RÉELLE (le km-Stand enfin lu, 25.07) ---------- */}
+    {(() => {
+      const zeilen = echterVerbrauch(lt, { preisEurL: preisEurL || null, fahrzeuge: fahrzeuge || [] });
+      const gemessen = zeilen.filter((z) => z.messungen > 0);
+      if (!gemessen.length) return null;
+      return (
+        <section className="sec">
+          <div className="sec-h"><span className="sec-n">⛽</span>
+            <span className="sec-t">{tt("TATSÄCHLICHER VERBRAUCH — VON TANK ZU TANK")} ({gemessen.length})</span></div>
+          <div className="sec-b">
+            <div className="hint">
+              {tt("Aus dem km-Stand, den der Mitarbeiter beim Tanken einträgt. Zwischen zwei Volltankungen: gefahrene Kilometer gegen getankte Liter. Genau so rechnet ein Fahrer mit dem Heft — nur automatisch. Sprünge über 2 500 km werden übersprungen (dann fehlt ein Beleg).")}
+            </div>
+            {gemessen.map((z) => {
+              const ab = verbrauchAbweichung(z);
+              return (
+                <div key={z.fahrzeugId} className="kf-saldozeile">
+                  <b className="kf-saldozeile-n">{z.kennzeichen}{z.name ? " · " + z.name : ""}</b>
+                  {z.istVerbrauch != null &&
+                    <b className={"kf-bew-b " + (ab && ab.auffaellig ? "neg" : "pos")}>
+                      {String(z.istVerbrauch).replace(".", ",")} {tt("L/100 km")}</b>}
+                  {z.sollVerbrauch != null &&
+                    <span className="fns">{tt("laut Fahrzeug")}: {String(z.sollVerbrauch).replace(".", ",")}</span>}
+                  {ab && ab.auffaellig &&
+                    <span className="kf-chip rot" title={tt("Bitte prüfen: Leck, Einspritzung, oder Fahrten, die nicht der Firma gehören.")}>
+                      ⚠ {ab.prozent > 0 ? "+" : ""}{String(ab.prozent).replace(".", ",")} %</span>}
+                  <span className="fns">{z.km} {tt("km")} · {euro(z.eur)}
+                    {z.eurJe100 != null ? ` · ${euro(z.eurJe100)}/100 km` : ""}</span>
+                  <span className="kf-bew-d">{z.messungen} {tt("Messung(en)")}</span>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      );
+    })()}
 
     {/* ---------- Saldi & Freischaltung Aufrechnung (§15) ---------- */}
     <section className="sec">

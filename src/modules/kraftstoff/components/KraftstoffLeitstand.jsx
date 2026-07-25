@@ -19,7 +19,7 @@ import LeitstandBericht from "./LeitstandBericht.jsx";
 import LeitstandZuordnung from "./LeitstandZuordnung.jsx";
 import { tankbelegeLeitstand, rueckzahlungsFaelle } from "../logic.js";
 
-export default function KraftstoffLeitstand({ wer, toast, kaesten, zuordnung, onZuordnen, onAufheben, weeks = [] }) {
+export default function KraftstoffLeitstand({ wer, toast, kaesten, zuordnung, onZuordnen, onAufheben, weeks = [], preisEurL = null }) {
   const lt = useLeitstand({ bearbeiter: wer || "Kraftstoff" });
   const { fahrzeuge } = useFahrzeuge();
   const [seg, setSeg] = useState("anfragen");
@@ -53,7 +53,8 @@ export default function KraftstoffLeitstand({ wer, toast, kaesten, zuordnung, on
           onClick={() => setSeg("bericht")}>Σ {tt("Bericht")}</button>
       </div>
       {seg === "anfragen" && <LeitstandAnfragen lt={lt} fahrzeuge={fahrzeuge} toast={toast} />}
-      {seg === "belege" && <LeitstandBelege lt={lt} wer={wer} toast={toast} />}
+      {seg === "belege" && <LeitstandBelege lt={lt} wer={wer} toast={toast}
+        fahrzeuge={fahrzeuge} preisEurL={preisEurL} />}
       {seg === "rueck" && <LeitstandRueckzahlungen lt={lt} weeks={weeks} toast={toast} />}
       {seg === "zuordnung" && kannZuordnen &&
         <LeitstandZuordnung lt={lt} kaesten={kaesten || []} zuordnung={zuordnung || {}}

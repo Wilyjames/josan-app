@@ -47,6 +47,93 @@ export function zuordnungZieleFreigegeben(z) {
   return istZuordnungFreigegeben(z) ? zuordnungZiele(z) : [];
 }
 
+// ------------------------------------------------------------
+//  LA CONSOMMATION RÉELLE — enfin une raison de saisir le km-Stand
+//
+//  Le Mitarbeiter tape le compteur à chaque plein. Ce chiffre était écrit
+//  dans le Beleg et RELU PAR PERSONNE : un geste demandé pour rien, à 6 h du
+//  matin, sur un chantier. Or c'est le seul moyen de savoir ce qu'un véhicule
+//  boit VRAIMENT — donc de repérer une fuite, un injecteur mort, ou des
+//  kilomètres qui ne sont pas ceux de l'entreprise.
+//
+//  Méthode du plein à plein : entre deux pleins du même véhicule, les litres
+//  du second ont servi à faire les kilomètres parcourus depuis le premier.
+//  C'est la mesure que fait n'importe quel chauffeur avec un carnet.
+// ------------------------------------------------------------
+
+/** Écart entre deux pleins jugé exploitable. Au-delà, un plein a été oublié
+ *  (ou payé en privé) et l'intervalle mentirait — mieux vaut ne rien dire. */
+export const VERBRAUCH_MAX_KM = 2500;
+
+export function echterVerbrauch(fuelreq = {}, { preisEurL = null, fahrzeuge = [] } = {}) {
+  const S = fuelreq || {};
+  const anfById = new Map((S.anfragen || []).map((a) => [a.id, a]));
+  const txById = new Map((S.transaktionen || []).map((t) => [t.id, t]));
+  const fzById = new Map((fahrzeuge || []).map((f) => [f.id, f]));
+
+  // Regrouper les pleins par véhicule — seuls ceux qui portent un compteur.
+  const jeFahrzeug = new Map();
+  for (const b of S.belege || []) {
+    if (!b || b.kmStand == null || !(+b.kmStand > 0)) continue;
+    const tx = txById.get(b.transaktionId);
+    const a = tx && anfById.get(tx.anfrageId);
+    const fzId = a && a.fahrzeugId;
+    if (!fzId) continue;
+    const betrag = b.belegBetrag != null ? +b.belegBetrag : null;
+    if (!(betrag > 0)) continue;
+    if (!jeFahrzeug.has(fzId)) jeFahrzeug.set(fzId, []);
+    jeFahrzeug.get(fzId).push({ km: +b.kmStand, betrag, datum: b.createdAt || null,
+      name: (a && a.name) || null });
+  }
+
+  const out = [];
+  for (const [fahrzeugId, liste] of jeFahrzeug) {
+    liste.sort((x, y) => x.km - y.km);
+    let kmSumme = 0, literSumme = 0, eurSumme = 0;
+    const strecken = [];
+    for (let i = 1; i < liste.length; i++) {
+      const km = liste[i].km - liste[i - 1].km;
+      // Un compteur qui recule, ou un saut absurde : on écarte l'intervalle
+      // au lieu de publier un chiffre faux.
+      if (!(km > 0) || km > VERBRAUCH_MAX_KM) continue;
+      const liter = preisEurL > 0 ? liste[i].betrag / preisEurL : null;
+      kmSumme += km;
+      eurSumme += liste[i].betrag;
+      if (liter != null) literSumme += liter;
+      strecken.push({ vonKm: liste[i - 1].km, bisKm: liste[i].km, km,
+        eur: rund2(liste[i].betrag), liter: liter == null ? null : rund1(liter),
+        lJe100: liter != null && km > 0 ? rund1(liter / km * 100) : null,
+        datum: liste[i].datum, name: liste[i].name });
+    }
+    const f = fzById.get(fahrzeugId);
+    out.push({
+      fahrzeugId,
+      kennzeichen: (f && f.kennzeichen) || fahrzeugId,
+      name: (f && f.name) || "",
+      // La consommation configurée sur la fiche — celle qui sert aux devis.
+      sollVerbrauch: f && f.verbrauch != null ? +f.verbrauch : null,
+      messungen: strecken.length,
+      km: kmSumme,
+      liter: literSumme > 0 ? rund1(literSumme) : null,
+      eur: rund2(eurSumme),
+      istVerbrauch: literSumme > 0 && kmSumme > 0 ? rund1(literSumme / kmSumme * 100) : null,
+      eurJe100: kmSumme > 0 ? rund2(eurSumme / kmSumme * 100) : null,
+      strecken,
+    });
+  }
+  // Le plus gourmand d'abord : c'est celui qu'on veut voir en ouvrant l'écran.
+  return out.sort((a, b) => (b.istVerbrauch || 0) - (a.istVerbrauch || 0));
+}
+
+/** L'écart entre ce que le véhicule boit et ce qu'on a prévu qu'il boive.
+ *  Au-delà du seuil, ce n'est plus de la variation de conduite. */
+export function verbrauchAbweichung(zeile, schwellePz = 20) {
+  if (!zeile || zeile.istVerbrauch == null || !(zeile.sollVerbrauch > 0)) return null;
+  const pz = (zeile.istVerbrauch - zeile.sollVerbrauch) / zeile.sollVerbrauch * 100;
+  return { prozent: rund1(pz), auffaellig: Math.abs(pz) >= schwellePz,
+    richtung: pz > 0 ? "mehr" : "weniger" };
+}
+
 /** Les propositions encore à libérer, pour la file de l'humain qui décide. */
 export function offeneZuordnungen(zuordnung = {}) {
   return Object.entries(zuordnung || {})

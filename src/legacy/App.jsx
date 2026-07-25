@@ -2892,6 +2892,7 @@ function KraftstoffFuelView(props){
       <button className={seg==="v1"?"on":""} onClick={()=>setSeg("v1")}>📊 {tt("Auswertung (Wochen-Tabelle)")}</button>
     </div>
     {seg==="leitstand"&&<KraftstoffLeitstand wer={wer} toast={props.toast} weeks={props.data.weeks}
+      preisEurL={+((props.data.stammdaten||{}).preis)||null}
       kaesten={kaesten} zuordnung={tbZuordnungQ.data||{}} onZuordnen={tbZuordnen} onAufheben={tbAufheben}/>}
     {seg==="v1"&&<KraftstoffView {...props} anfragen={lt.anfragen}/>}
   </div>);
