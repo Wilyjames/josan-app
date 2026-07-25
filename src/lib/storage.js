@@ -60,10 +60,93 @@ function meldeSchreiben(key){
 
 export async function sSet(key,val){MEM[key]=val;
   if(DEMO){meldeSchreiben(key);return;}
-  if(HAS_WS){try{await window.storage.set(key,JSON.stringify(val),true);spiegel(key,JSON.stringify(val));}catch(e){console.error("storage",e);}meldeSchreiben(key);return;}
+  if(HAS_WS){
+    const json=JSON.stringify(val);
+    try{await window.storage.set(key,json,true);spiegel(key,json);ausstandErledigt(key);}
+    catch{
+      // HORS LIGNE (P8) : la saisie n'est PAS perdue. Elle est mise en attente
+      // et repartira dès le retour du réseau. Sans cette file, un Mitarbeiter
+      // qui note son Tankbeleg dans un tunnel voyait son écran dire « ok » et
+      // retrouvait l'écran vide au rechargement. On lui aurait menti.
+      console.warn("[storage] hors ligne — mis en attente:",key);
+      ausstandMerken(key,json);
+      spiegel(key,json);   // l'écran garde ce que l'utilisateur vient de saisir
+    }
+    meldeSchreiben(key);return;}
   try{localStorage.setItem(key,JSON.stringify(val));}catch{}
   meldeSchreiben(key);}
 export const MODE=HAS_WS?"team":"lokal";
+
+// ---------- FILE D'ATTENTE HORS LIGNE (P8) ----------
+//  Sur un chantier, le réseau tombe. Ce qui est saisi doit survivre au tunnel,
+//  au rechargement de la page et à la fermeture de l'app — sinon on demande
+//  aux gens de tout retaper, et ils cessent de saisir.
+//
+//  UNE ENTRÉE PAR CLÉ, jamais un journal : si la même clé est réécrite dix
+//  fois hors ligne, seule la DERNIÈRE valeur compte — c'est l'état, pas
+//  l'historique, qu'on veut rétablir. Rejouer les dix serait plus lent et
+//  donnerait exactement le même résultat.
+const AUSSTAND_KEY="ausstand:schreiben";
+let ausstandCache=null;
+
+function ausstandLesen(){
+  if(ausstandCache)return ausstandCache;
+  try{const v=localStorage.getItem(AUSSTAND_KEY);ausstandCache=v?JSON.parse(v):{};}
+  catch{ausstandCache={};}
+  return ausstandCache;
+}
+function ausstandSchreiben(o){
+  ausstandCache=o;
+  try{localStorage.setItem(AUSSTAND_KEY,JSON.stringify(o));}
+  catch{/* quota : on garde au moins la copie mémoire */}
+}
+function ausstandMerken(key,json){
+  // Les binaires ne passent pas par la file : un PDF de 4 Mo la ferait tomber
+  // entière, et avec elle tout ce qui attendait.
+  if(SPIEGEL_AUS(key))return;
+  const o={...ausstandLesen()};
+  o[key]={json,ts:Date.now()};
+  ausstandSchreiben(o);
+}
+function ausstandErledigt(key){
+  const o=ausstandLesen();
+  if(!o[key])return;
+  const n={...o};delete n[key];
+  ausstandSchreiben(n);
+}
+
+/** Ce qui attend encore d'être envoyé — pour le dire à l'utilisateur. */
+export function ausstehendeSchreibungen(){
+  const o=ausstandLesen();
+  return Object.entries(o).map(([key,v])=>({key,ts:v&&v.ts||null}));
+}
+
+/** Rejouer la file. Rendu : { gesendet, offen }. Un échec ne vide jamais la
+ *  file — ce qui n'est pas parti reste, et repartira au prochain essai. */
+export async function ausstandSenden(){
+  if(DEMO||!HAS_WS)return{gesendet:0,offen:0};
+  const o=ausstandLesen();
+  const keys=Object.keys(o);
+  if(!keys.length)return{gesendet:0,offen:0};
+  let gesendet=0;
+  for(const key of keys){
+    try{
+      await window.storage.set(key,o[key].json,true);
+      ausstandErledigt(key);
+      gesendet++;
+    }catch{/* toujours hors ligne : on garde, on réessaiera */}
+  }
+  return{gesendet,offen:Object.keys(ausstandLesen()).length};
+}
+
+// Le retour du réseau vide la file tout seul — personne n'a à y penser.
+if(typeof window!=="undefined"&&window.addEventListener){
+  window.addEventListener("online",()=>{
+    ausstandSenden().then((r)=>{
+      if(r.gesendet)console.info(`[storage] ${r.gesendet} Aenderung(en) nachgesendet`);
+    }).catch(()=>{});
+  });
+}
 // ---------- Écrasements concurrents (25.07) ----------
 // Wortlaut : « la synchronisation des taches qui se passe au meme moment pour
 // eviter au maximum les ecrasements … par l optimisation du code ».

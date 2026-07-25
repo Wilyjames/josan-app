@@ -28,6 +28,8 @@ import { useLohnKonfig } from "../hooks.js";
 // Wortlaut 25.07 (24) : les coupures carburant remontent dans la paie et se
 // tranchent ici — la confirmation remet le compte du Mitarbeiter à zéro.
 import LohnabzuegeTab from "./LohnabzuegeTab.jsx";
+// P8 : la clôture vit là où les chiffres du mois se forment.
+import { MonatsAbschluss, abschlussPruefung } from "../../abschluss/index.js";
 import {
   PERIODEN, periodeLabel, periodenKey, periodenTitel,
   berechneLohnMonat, maVerlauf, maMonatDetail, monateVerfuegbar,
@@ -81,7 +83,7 @@ function PeriodSwitch({ periode, setPeriode, anker, setAnker }) {
 // ============================================================
 //  1) LOHN-MONAT AUTOMATISCH
 // ============================================================
-function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast }) {
+function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole }) {
   const monate = useMemo(() => monateVerfuegbar(einsaetze), [einsaetze]);
   const [mk, setMk] = useState(() => {
     const c = monthKey(new Date());
@@ -94,6 +96,10 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast }) {
     () => berechneLohnMonat({ einsaetze, sd, konfig, ist, monat: mk, statusMap }),
     [einsaetze, sd, konfig, ist, mk, statusMap]
   );
+
+  // P8 : l'état du mois — ce qui reste ouvert avant de pouvoir le fermer.
+  const pruefung = useMemo(() => abschlussPruefung({ einsaetze, statusMap, monat: mk }),
+    [einsaetze, statusMap, mk]);
 
   const csv = () => { ladeCsv(`Josan_Lohn_${mk}.csv`, csvMonat(res)); toast && toast(tt("Lohn-CSV exportiert")); };
   const datev = () => { ladeCsv(`Josan_DATEV_Lohn_${mk}.csv`, csvDatev(res, sd)); toast && toast(tt("DATEV-Export erstellt")); };
@@ -200,6 +206,9 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast }) {
           )}
         </div>
       </section>
+      {/* P8 : fermer le mois — et garder la photo de ce qu'on a arrêté. */}
+      <MonatsAbschluss monat={mk} monatLabel={monthLabel(mk)} pruefung={pruefung}
+        lohnRes={res} drole={drole} toast={toast} />
     </div>
   );
 }
@@ -494,7 +503,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast }) {
 // ============================================================
 //  Écran — onglets internes
 // ============================================================
-export default function LohnBereich({ data, ist = {}, setStammdaten, toast }) {
+export default function LohnBereich({ data, ist = {}, setStammdaten, toast, drole }) {
   const sd = data.stammdaten;
   const kf = useLohnKonfig();
   const [seg, setSeg] = useState("monat");
@@ -517,7 +526,7 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, toast }) {
 
   if (kf.laedt) return <div className="kf-lt stk"><section className="sec"><div className="sec-b"><div className="hint">{tt("Lädt …")}</div></div></section></div>;
 
-  const gemein = { einsaetze, sd, konfig: kf.konfig, ist, statusMap, toast };
+  const gemein = { einsaetze, sd, konfig: kf.konfig, ist, statusMap, toast, drole };
   return (
     <div>
       <div className="plan-toolbar no-print">

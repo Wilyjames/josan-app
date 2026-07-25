@@ -18,6 +18,7 @@ import { distanceKm, naehe } from "../lib/geo.js";
 import { demoData } from "../lib/demoData.js";
 import { verwaltungRepository } from "../modules/verwaltung/repository.js";
 import Bestaetigen from "../components/Bestaetigen.jsx";
+import OfflineLeiste from "../components/OfflineLeiste.jsx";
 import { expiredCerts, arbzgMap, kandidatenBefund } from "../lib/planungsAssistent.js";
 import GlobalSearch from "../components/GlobalSearch.jsx";
 import DateiVorschau from "../components/DateiVorschau.jsx";
@@ -640,6 +641,9 @@ export default function App({account,onSignOut}={}){
       <div style={{minHeight:"100svh",display:"flex",alignItems:"center",justifyContent:"center",color:"#8894A2",fontFamily:"Inter, sans-serif"}}>{tt("Lädt …")}</div></div>);
 
   return(<div className={"app-bg"+(demoOn?" demoact":"")}><style>{css}</style>
+    {/* P8 : le bandeau hors ligne, au-dessus de tout — une file d'attente
+        invisible est presque aussi mauvaise qu'une perte. */}
+    <OfflineLeiste/>
     {demoOn&&<div className="demo-bar no-print">
       <span className="demo-badge">{tt("🎭 Demo")}</span>
       <DemoRolePicker
@@ -1064,7 +1068,7 @@ function Dispo(props){
             Tag/Woche/Monat (base d'export CSV/DATEV), Konditionen einstellbar
             (Stundensätze, Zuschläge, Pausenregeln + réglages v2). Réutilise
             lib/lohn.js — mêmes chiffres que Lohn-Monat v1 & buildGeld. */}
-        {view==="lohnauto"&&<LohnBereich data={data} ist={props.ist}
+        {view==="lohnauto"&&<LohnBereich data={data} ist={props.ist} drole={drole}
           setStammdaten={props.setStammdaten} toast={props.toast}/>}
         {view==="finanzen"&&<FinanzenView {...props}/>}
         {/* P7 (Wortlaut §20/§64) : profil STATISTIKER — quatre menus détaillés

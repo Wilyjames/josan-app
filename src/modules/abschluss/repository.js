@@ -1,0 +1,85 @@
+// ============================================================
+//  Repository CLÔTURE DU MOIS — P8
+//
+//  Un mois clôturé porte sa PHOTO. Rouvrir n'efface pas la photo : elle
+//  devient la trace de ce qu'on avait arrêté, et l'écart avec aujourd'hui
+//  reste montrable. Effacer la photo à la réouverture rendrait la clôture
+//  inutile — il suffirait de rouvrir pour faire disparaître le passé.
+// ============================================================
+import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
+import { herkunftFelder } from "../../lib/herkunft.js";
+import { queryClient } from "../../data/queryClient.js";
+import { abschlussFehler } from "./logic.js";
+
+export const ABSCHLUSS_KEY = "state:monatsabschluss";
+
+const uid = () =>
+  (typeof crypto !== "undefined" && crypto.randomUUID)
+    ? crypto.randomUUID()
+    : "ab-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
+
+const kv = {
+  async list() { return sGet(ABSCHLUSS_KEY, {}); },
+
+  async fuerMonat(monat) {
+    const S = await sGet(ABSCHLUSS_KEY, {});
+    return (S || {})[monat] || null;
+  },
+
+  /** FERMER le mois. `erzwungen` : on ferme malgré des points ouverts — c'est
+   *  permis (la vie ne s'arrête pas), mais c'est ÉCRIT. */
+  async schliessen({ monat, schnappschuss, akteur, erzwungen = false, notiz }) {
+    const fehler = abschlussFehler({ monat });
+    if (fehler) throw new Error(fehler);
+    const S = await sGet(ABSCHLUSS_KEY, {});
+    const alt = (S || {})[monat];
+    if (alt && alt.status === "geschlossen") throw new Error("Monat ist bereits geschlossen");
+    const jetzt = new Date().toISOString();
+    const neu = {
+      monat, status: "geschlossen",
+      schnappschuss: schnappschuss || null,
+      erzwungen: !!erzwungen,
+      notiz: notiz || null,
+      geschlossenVon: akteur || null, geschlossenAm: jetzt,
+      // Historique des ouvertures/fermetures : qui a touché à quoi, et quand.
+      verlauf: [...((alt && alt.verlauf) || []),
+        { id: uid(), aktion: "geschlossen", akteur: akteur || null, ts: jetzt, erzwungen: !!erzwungen }],
+      ...herkunftFelder(akteur, jetzt),
+    };
+    await sSet(ABSCHLUSS_KEY, { ...(S || {}), [monat]: neu });
+    try { queryClient.invalidateQueries({ queryKey: ["abschluss"] }); } catch { /* hors React */ }
+    return neu;
+  },
+
+  /** ROUVRIR — jamais en silence : un motif est exigé. Rouvrir un mois
+   *  clôturé, c'est toucher à des chiffres sur lesquels quelqu'un s'est déjà
+   *  appuyé (une paie versée, une facture partie). */
+  async oeffnen({ monat, grund, akteur }) {
+    const S = await sGet(ABSCHLUSS_KEY, {});
+    const alt = (S || {})[monat];
+    if (!alt || alt.status !== "geschlossen") throw new Error("Monat ist nicht geschlossen");
+    if (!grund || !String(grund).trim()) throw new Error("Grund ist Pflicht");
+    const jetzt = new Date().toISOString();
+    const neu = {
+      ...alt, status: "offen",
+      // La photo RESTE : c'est elle qui permet de montrer l'écart ensuite.
+      wiedergeoeffnetVon: akteur || null, wiedergeoeffnetAm: jetzt,
+      wiedergeoeffnetGrund: String(grund).trim(),
+      verlauf: [...(alt.verlauf || []),
+        { id: uid(), aktion: "geoeffnet", akteur: akteur || null, ts: jetzt, grund: String(grund).trim() }],
+    };
+    await sSet(ABSCHLUSS_KEY, { ...(S || {}), [monat]: neu });
+    try { queryClient.invalidateQueries({ queryKey: ["abschluss"] }); } catch { /* hors React */ }
+    return neu;
+  },
+
+  /** Le mois est-il verrouillé ? Une seule question, posée partout où l'on
+   *  s'apprête à modifier quelque chose de daté. */
+  async istGeschlossen(monat) {
+    const a = await kv.fuerMonat(monat);
+    return !!(a && a.status === "geschlossen");
+  },
+};
+
+export const abschlussRepository = seriellesRepository(ABSCHLUSS_KEY, kv,
+  { nurLesen: ["list", "fuerMonat", "istGeschlossen"] });

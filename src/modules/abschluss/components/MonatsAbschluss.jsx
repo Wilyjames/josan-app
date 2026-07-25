@@ -1,0 +1,165 @@
+// ============================================================
+//  MonatsAbschluss — fermer le mois, et le tenir fermé.
+//
+//  P8. Le panneau vit dans l'écran du Lohn-Monat : c'est là que les chiffres
+//  se forment, donc c'est là qu'on les arrête. Trois états, trois messages :
+//    · le mois n'est pas prêt → on dit CE QUI manque, point par point ;
+//    · il est prêt → on ferme, et on garde la photo ;
+//    · il est fermé → on montre la photo, et l'écart s'il a bougé.
+// ============================================================
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { queryClient } from "../../../data/queryClient.js";
+import { tt } from "../../../i18n.js";
+import { euro } from "../../../lib/format.js";
+import { C } from "../../../styles.js";
+import { abschlussRepository } from "../repository.js";
+import { schnappschuss, abweichungZumSchnappschuss } from "../logic.js";
+
+const std = (min) => `${Math.floor((min || 0) / 60)}:${String(Math.abs(min || 0) % 60).padStart(2, "0")}`;
+
+export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, drole, toast }) {
+  const [busy, setBusy] = useState(false);
+  const [grund, setGrund] = useState("");
+  const [oeffnenOffen, setOeffnenOffen] = useState(false);
+
+  const darfSchliessen = ["master", "chefin", "lohn"].includes(drole || "");
+
+  // TanStack Query plutôt qu'un useEffect + setState : c'est le mécanisme de
+  // la maison pour lire, et il ne déclenche pas de rendu en cascade.
+  const q = useQuery({
+    queryKey: ["abschluss", monat],
+    queryFn: () => abschlussRepository.fuerMonat(monat),
+  });
+  const ab = q.data || null;
+  const laedt = q.isLoading;
+  const laden = () => queryClient.invalidateQueries({ queryKey: ["abschluss"] });
+
+  const geschlossen = !!(ab && ab.status === "geschlossen");
+  const abweichung = ab && ab.schnappschuss
+    ? abweichungZumSchnappschuss(ab.schnappschuss, lohnRes) : null;
+
+  const schliessen = async (erzwungen) => {
+    setBusy(true);
+    try {
+      await abschlussRepository.schliessen({
+        monat, akteur: tt(drole === "lohn" ? "Lohnbuchhaltung" : "Geschäftsführung"),
+        erzwungen, schnappschuss: schnappschuss({ monat, lohnRes, pruefung }),
+      });
+      toast && toast(`🔒 ${monatLabel} ${tt("geschlossen")}`);
+      laden();
+    } catch (e) { toast && toast(e.message, "err"); }
+    setBusy(false);
+  };
+
+  const oeffnen = async () => {
+    setBusy(true);
+    try {
+      await abschlussRepository.oeffnen({ monat, grund,
+        akteur: tt(drole === "lohn" ? "Lohnbuchhaltung" : "Geschäftsführung") });
+      toast && toast(tt("Monat wieder geöffnet"));
+      setOeffnenOffen(false); setGrund("");
+      laden();
+    } catch (e) { toast && toast(e.message, "err"); }
+    setBusy(false);
+  };
+
+  if (laedt) return null;
+
+  return (
+    <section className="sec">
+      <div className="sec-h">
+        <span className="sec-n">{geschlossen ? "🔒" : "📋"}</span>
+        <span className="sec-t">{tt("MONATSABSCHLUSS")} — {monatLabel}</span>
+        <span className="grow" />
+        {geschlossen
+          ? <span className="wchip" style={{ background: C.lineSoft, color: C.green }}>
+            ✓ {tt("geschlossen")}{ab.geschlossenVon ? " · " + ab.geschlossenVon : ""}</span>
+          : pruefung && pruefung.bereit
+            ? <span className="wchip" style={{ background: C.lineSoft, color: C.green }}>{tt("bereit")}</span>
+            : <span className="wchip" style={{ background: C.lineSoft, color: C.amber }}>
+              {pruefung ? pruefung.offenGesamt : "—"} {tt("offen")}</span>}
+      </div>
+      <div className="sec-b">
+        {!geschlossen && (
+          <>
+            <div className="hint">
+              {tt("Ein Monat, der nicht geschlossen wird, hört nie auf: jemand korrigiert später eine Schicht, und der bereits gezahlte Lohn stimmt nicht mehr mit dem überein, was die App zeigt. Beim Schließen wird ein Stand festgehalten — danach ist jede Abweichung sichtbar statt unbemerkt.")}
+            </div>
+            {pruefung && pruefung.punkte.map((p) => (
+              <div key={p.id} className="drow">
+                <span style={{ color: p.offen ? C.amber : C.green, fontWeight: 900, width: 20 }}>
+                  {p.offen ? "•" : "✓"}</span>
+                <span className="b w150">{tt(p.label)}</span>
+                {p.offen
+                  ? <><b style={{ color: C.amber }}>{p.offen} {tt("offen")}</b>
+                    <span className="fns">{tt(p.hinweis)}</span></>
+                  : <span className="fns">{tt("in Ordnung")}</span>}
+              </div>
+            ))}
+            {darfSchliessen && (
+              <div className="kf-beleg-row" style={{ marginTop: 10 }}>
+                {pruefung && pruefung.bereit
+                  ? <button className="btn-prim" disabled={busy} onClick={() => schliessen(false)}>
+                    🔒 {tt("Monat schließen")}</button>
+                  : <button className="btn-ghost" disabled={busy} onClick={() => schliessen(true)}
+                    title={tt("Der Monat wird geschlossen, obwohl noch Punkte offen sind. Das wird festgehalten.")}>
+                    🔒 {tt("Trotzdem schließen")}</button>}
+                {pruefung && !pruefung.bereit &&
+                  <span className="fns">{tt("Die offenen Punkte werden im Abschluss vermerkt.")}</span>}
+              </div>
+            )}
+          </>
+        )}
+
+        {geschlossen && ab.schnappschuss && (
+          <>
+            <div className="kf-lt-betraege" style={{ marginBottom: 8 }}>
+              <div className="kf-lt-b"><span className="lbl" style={{ margin: 0 }}>{tt("Mitarbeiter")}</span>
+                <b>{ab.schnappschuss.lohn.mitarbeiter}</b></div>
+              <div className="kf-lt-b"><span className="lbl" style={{ margin: 0 }}>{tt("Netto-Stunden")}</span>
+                <b>{std(ab.schnappschuss.lohn.netMin)}</b></div>
+              <div className="kf-lt-b frei"><span className="lbl" style={{ margin: 0 }}>{tt("Brutto")}</span>
+                <b>{euro(ab.schnappschuss.lohn.brutto)}</b></div>
+              {ab.schnappschuss.rentabilitaet &&
+                <div className="kf-lt-b"><span className="lbl" style={{ margin: 0 }}>{tt("Gewinn")}</span>
+                  <b>{euro(ab.schnappschuss.rentabilitaet.gewinn)}</b></div>}
+            </div>
+            {ab.erzwungen &&
+              <div className="hint" style={{ color: C.amber }}>
+                ⚠ {tt("Beim Schließen waren noch")} {ab.schnappschuss.offenBeimSchliessen} {tt("Punkte offen.")}
+                {ab.notiz ? ` „${ab.notiz}“` : ""}
+              </div>}
+            {abweichung && abweichung.auffaellig &&
+              <div className="hint" style={{ color: C.red, fontWeight: 700 }}>
+                ⚠ {tt("Der Monat hat sich seit dem Abschluss verändert")}:
+                {" "}{euro(abweichung.damals)} → {euro(abweichung.jetzt)}
+                {" "}({abweichung.differenz > 0 ? "+" : ""}{euro(abweichung.differenz)}).
+                {" "}{tt("Bitte erklären oder Monat neu abschließen.")}
+              </div>}
+            {abweichung && !abweichung.auffaellig &&
+              <div className="hint" style={{ color: C.green }}>
+                ✓ {tt("Unverändert seit dem Abschluss.")}</div>}
+
+            {darfSchliessen && !oeffnenOffen &&
+              <button className="linkbtn" onClick={() => setOeffnenOffen(true)}>
+                {tt("Monat wieder öffnen")}</button>}
+            {darfSchliessen && oeffnenOffen && (
+              <div className="kf-beleg-row" style={{ marginTop: 8 }}>
+                <input className="inp" value={grund} placeholder={tt("Warum wird der Monat wieder geöffnet?")}
+                  onChange={(e) => setGrund(e.target.value)} />
+                <button className="btn-ghost sm" disabled={busy || !grund.trim()} onClick={oeffnen}>
+                  {tt("Öffnen")}</button>
+              </div>
+            )}
+            {ab.verlauf && ab.verlauf.length > 1 &&
+              <div className="fns" style={{ marginTop: 6, color: C.slate }}>
+                {ab.verlauf.length} {tt("Einträge im Verlauf")}
+                {ab.wiedergeoeffnetGrund ? ` · ${tt("zuletzt geöffnet")}: „${ab.wiedergeoeffnetGrund}“` : ""}
+              </div>}
+          </>
+        )}
+      </div>
+    </section>
+  );
+}

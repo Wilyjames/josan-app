@@ -1882,6 +1882,17 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .kf-abzug.warn{border-left:4px solid ${C.amber};background:linear-gradient(180deg,rgba(214,158,46,.07),transparent)}
 .kf-abzug.ok{border-left:4px solid ${C.green};background:linear-gradient(180deg,rgba(45,140,80,.07),transparent)}
 .kf-abzug b{font-weight:900}
+/* Bandeau hors ligne (P8) : discret mais impossible à manquer, tout en haut,
+   au-dessus de tout le reste. Il ne s'affiche que s'il a quelque chose à dire. */
+.off-leiste{position:sticky;top:0;z-index:9800;display:flex;align-items:center;gap:9px;flex-wrap:wrap;
+  padding:7px 14px;color:#fff;font-size:12.5px;line-height:1.45;box-shadow:0 4px 14px rgba(0,0,0,.28)}
+.off-leiste b{font-weight:900;letter-spacing:.01em}
+.off-punkt{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.92);flex:none;
+  animation:offPuls 1.6s ease-in-out infinite}
+@keyframes offPuls{0%,100%{opacity:1}50%{opacity:.35}}
+.off-btn{margin-left:auto;padding:5px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.55);
+  background:rgba(255,255,255,.16);color:#fff;font-weight:800;font-size:12px;cursor:pointer;font-family:inherit}
+.off-btn:disabled{opacity:.55;cursor:default}
 .kf-bew{display:flex;align-items:baseline;gap:8px;font-size:12px;background:#fff;border:1px solid ${C.lineSoft};border-radius:11px;padding:8px 12px;flex-wrap:wrap}
 .kf-bew-g{font-weight:800;color:${C.ink}}
 .kf-bew-n{flex:1;color:${C.slate};font-size:11px;min-width:120px}
