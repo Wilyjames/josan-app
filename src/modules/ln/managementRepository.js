@@ -15,6 +15,7 @@
 //  Mode DÉMO : backend 'kv' en mémoire — le banc de recette exerce le code réel.
 // ============================================================
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
+import { logEreignis as logEreignisLib, verlaufListe, EVENTLOG_KEY } from "../../lib/verlauf.js";
 import { queryClient } from "../../data/queryClient.js";
 import { LN_KEY } from "./repository.js";
 import { grundLabel, boxKey, kaestenDerWoche } from "./management.js";
@@ -22,7 +23,7 @@ import { demoPreviewDataUrl } from "../../lib/files.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { ttFor } from "../../i18n.js";
 
-export const EVENTLOG_KEY = "state:eventlog";       // Verlauf global (§2.9)
+export { EVENTLOG_KEY }; // Verlauf global (§2.9 → lib/verlauf.js, Bloc 1.2)
 export const TANKBELEG_ZUORDNUNG_KEY = "state:tankbelegzuordnung"; // Beleg → Baustellenkasten (+ note)
 export const TANKBELEG_ZUORDNUNG_QK = ["ln", "tankbelegzuordnung"];
 export const LN_ESKALATION_SCHWELLE = 2;            // seuil escalade (décision actée, app_config)
@@ -44,28 +45,15 @@ function tablesAktiv() {
 }
 
 // ============================================================
-//  Event log KV — colonne vertébrale « qui a fait quoi » (§2.9). Lecture
-//  réservée (côté UI) à Administrator / GF / Teamleiter.
+//  Event log — la trace UNIVERSELLE vit désormais dans lib/verlauf.js
+//  (cahier §1, Bloc 1.2) : un seul helper pour toute l'app, sérialisé.
+//  Ici : un wrapper qui garde le domaine « ln » par défaut, pour que les
+//  dizaines d'appels historiques de ce module restent exacts tels quels.
 // ============================================================
-export async function logEreignis({ aktion, akteur, domaene = "ln", ref = null, details = null, demo = false }) {
-  const log = await sGet(EVENTLOG_KEY, []);
-  const ev = {
-    id: rid(), ts: new Date().toISOString(),
-    domaene, aktion, akteur: akteur || "LN-Management",
-    ref, details, demo: !!demo,
-  };
-  const neu = [...(Array.isArray(log) ? log : []), ev].slice(-EVENTLOG_MAX);
-  await sSet(EVENTLOG_KEY, neu);
-  try { queryClient.invalidateQueries({ queryKey: ["eventlog"] }); } catch { /* hors React */ }
-  return ev;
+export function logEreignis(e) {
+  return logEreignisLib({ domaene: "ln", akteur: "LN-Management", ...e });
 }
-
-/** Verlauf le plus récent d'abord ; filtrable par domaine. */
-export async function verlaufListe(domaene = null) {
-  const log = await sGet(EVENTLOG_KEY, []);
-  const arr = (Array.isArray(log) ? log : []).slice().reverse();
-  return domaene ? arr.filter((e) => e.domaene === domaene) : arr;
-}
+export { verlaufListe };
 
 // ============================================================
 //  Écriture des recs state:ln (format v1 strict)

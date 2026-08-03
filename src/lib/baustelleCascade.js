@@ -4,6 +4,7 @@
 // afin que LN, fichiers, factures et notifications continuent de viser la bonne
 // carte. Un audit minimal est conserve, sans conserver les donnees supprimees.
 import { sGet, sSet } from "./storage.js";
+import { logEreignis } from "./verlauf.js";
 import { clean, slug } from "./format.js";
 import { queryClient } from "../data/queryClient.js";
 import { blockHatEinsatz, aktiveBaustellenNamen } from "./woche.js";
@@ -406,6 +407,16 @@ export async function baustelleSidecarsLoeschen(plan, { wer = "Disposition", gru
     baustellen: planNamen(plan), wer, grund,
     ts: new Date().toISOString(), kaesten: (plan.refs || []).length, bereiche, dateien: fileIds.size };
   await sSet(BAUSTELLE_DELETE_AUDIT_KEY, [...(Array.isArray(altAudit) ? altAudit : []), eintrag]);
+  // La trace universelle (cahier §1) reçoit l'acte de suppression. Le champ
+  // s'appelle `geloescht`, PAS `baustelle(n)` : une cascade ULTÉRIEURE d'un
+  // chantier homonyme purgerait sinon ce protocole — or il est la seule chose
+  // qui doit survivre à une suppression.
+  try {
+    await logEreignis({ domaene: "planung", aktion: "baustelle_geloescht", akteur: wer, grund,
+      details: { geloescht: [...new Set([...(plan.refs || []).map((r) => clean(r.titel)),
+        ...((plan.baustellen || []).map(clean))])].filter(Boolean),
+        kaesten: eintrag.kaesten, bereiche, dateien: fileIds.size } });
+  } catch { /* la cloche ne fait jamais échouer l'acte */ }
   queryClient.invalidateQueries();
   return eintrag;
 }
