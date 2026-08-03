@@ -1,0 +1,192 @@
+// ============================================================
+//  LE NACHWEIS MENSUEL — cahier §6 (Bloc 2.4), Wortlaut 38
+//
+//  « Josan GmbH — Stundenzettel · Zusammenstellung » : le template vide
+//  (docs/vorlagen/Vorlage_Nachweis_leer.pdf, décodé cellule par cellule dans
+//  docs/VORLAGE-NACHWEIS.md) devient un CALCUL. Un exemplaire par Mitarbeiter
+//  et par mois, rempli de SES valeurs — jamais un chiffre recopié d'ailleurs.
+//
+//  Ce module est PUR : il reçoit les Einsätze déjà flattenés (la porte de
+//  confirmation et les statuts sont DÉJÀ dans e.wirk — rien de non confirmé,
+//  de storniert ou de gelöscht n'arrive jusqu'ici avec zaehlt=true).
+//
+//  Les taux imprimés sur le template — ÜZ 25 % · NZ 25 % · SZ 50 % ·
+//  FZ 100 % — sont les taux OFFICIELS de la maison ; ils restent réglables
+//  (sd.nachweisSaetze) parce qu'aucun montant ne vit en dur (Wortlaut 37).
+//
+//  ÜZ (Überzeit) : le cahier dit « au-delà du contrat, l'excédent tombe dans
+//  l'AZK » — pas dans une majoration. La colonne ÜZ existe donc, mais elle ne
+//  s'invente pas : elle reste à zéro tant qu'une règle d'Überzeit n'est pas
+//  décidée par Wilfrid. Un zéro honnête vaut mieux qu'une règle devinée.
+// ============================================================
+import { dayDate, isoDay } from "../../lib/dates.js";
+import { rateFor, zuschlaegeFuer, maByName } from "../../lib/lohn.js";
+import { funktionsCode, funktionsLabel, FUNKTIONS_KATALOG, ZEIT_KATEGORIEN, zeitKategorie, funktionsZusatz } from "../../lib/funktionen.js";
+import { vertragVon, zuschlaegeErlaubt, azkMonat } from "../../lib/vertrag.js";
+
+export const NACHWEIS_SAETZE_STANDARD = { uez: 25, nz: 25, sz: 50, fz: 100 };
+export const nachweisSaetze = (sd) => ({ ...NACHWEIS_SAETZE_STANDARD, ...((sd && sd.nachweisSaetze) || {}) });
+
+/** VMA (Verpflegungsmehraufwand) : dû à partir de `vmaAbStunden` nettes par
+ *  jour (règle allemande des 8 h), au taux réglé — rien en dur. */
+export const VMA_STANDARD = { satz: 14, abStunden: 8 };
+export const vmaRegel = (sd) => ({ ...VMA_STANDARD, ...((sd && sd.vma) || {}) });
+
+const H = (min) => Math.round((min / 60) * 100) / 100; // minutes → heures (2 déc.)
+const R2 = (x) => Math.round(x * 100) / 100;
+
+/** Les paniers d'heures Zuschlag d'un Einsatz — on réutilise le MÊME moteur
+ *  de fenêtres que la paie (zuschlaegeFuer), pour que le Nachweis et le Lohn
+ *  ne racontent jamais deux histoires. rate=1 : seuls les h nous servent. */
+function zuschlagStunden(sd, e, date) {
+  const zu = zuschlaegeFuer(sd, e, date, 1);
+  const out = { nz: 0, sz: 0, fz: 0 };
+  for (const r of zu.list || []) {
+    // Les règles configurables portent un TYP : nacht → NZ ; tag(dimanche)
+    // → SZ ; feiertag → FZ. Une règle Samstag n'a pas de colonne au template.
+    if (r.name === "Nachtzuschlag") out.nz += r.h;
+    else if (r.name === "Sonntagszuschlag") out.sz += r.h;
+    else if (r.name === "Feiertagszuschlag") out.fz += r.h;
+  }
+  return { nz: R2(out.nz), sz: R2(out.sz), fz: R2(out.fz) };
+}
+
+const TAGE_KURZ = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
+
+/** LE GÉNÉRATEUR. Entrées :
+ *   monat        — "YYYY-MM"
+ *   name         — le Mitarbeiter (nom du plan)
+ *   sd           — normSd (loehne, funktionsZusaetze, zuschlaege, vma, nachweisSaetze)
+ *   einsaetze    — allEinsaetze(data) : flatten complet, wirk inclus
+ *   kategorien   — [{datum:"YYYY-MM-DD", kuerzel:"UP|Krank|Urlaub|Feiertag", stunden}]
+ *                  (saisies Verwaltung : Schulungen, Krankmeldungen, Urlaube…)
+ *   azkVormonat  — le solde AZK du mois précédent (chaîne du template)
+ *
+ *  Sortie : { kopf, zeilen, zaehler, lohnkosten, azk, kontrollen } — chaque
+ *  section du template, prête à imprimer. */
+export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = [], azkVormonat = 0 }) {
+  const ma = maByName(sd, name) || { name };
+  const vertrag = vertragVon(ma);
+  const saetze = nachweisSaetze(sd);
+  const vma = vmaRegel(sd);
+  const mitZuschlag = zuschlaegeErlaubt(ma);
+
+  // ---------- 1. Les lignes journalières : les Einsätze du mois ----------
+  const zeilen = [];
+  for (const e of einsaetze) {
+    if (e.name !== name || !e.monday) continue;
+    const d = dayDate(e.monday, e.tag);
+    if (!d || isoDay(d).slice(0, 7) !== monat) continue;
+    if (!e.wirk || !e.wirk.zaehlt) continue; // storniert / gelöscht / non confirmé : dehors
+    const code = funktionsCode(e.funktion);
+    const zs = e.wirk.zuschl ? zuschlagStunden(sd, e, d) : { nz: 0, sz: 0, fz: 0 };
+    const std = H(e.net);
+    zeilen.push({
+      art: "einsatz", datum: isoDay(d), tagKurz: TAGE_KURZ[d.getDay() === 0 ? 6 : d.getDay() - 1],
+      als: code ? funktionsLabel(code) : "", code,
+      von: e.von || "", bis: e.bis || "", pause: e.net && e.von && e.bis ? R2(H((parseHMdiff(e.von, e.bis)) - e.net)) : 0,
+      std, uez: 0, ...zs,
+      baustelle: e.baustelle || "", anr: e.anr || "",
+      vma: std >= vma.abStunden ? vma.satz : 0,
+      ausfall: /Ausfall/.test(e.wirk.label || ""), // documentée comme telle, jamais comme prestation
+    });
+  }
+  // ---------- …plus les catégories sans code (UP, Krank, Urlaub, Feiertag) ----------
+  for (const k of kategorien) {
+    const z = zeitKategorie(k.kuerzel);
+    if (!z || String(k.datum || "").slice(0, 7) !== monat) continue;
+    const d = new Date(k.datum + "T00:00:00");
+    zeilen.push({
+      art: "kategorie", datum: k.datum, tagKurz: isNaN(d) ? "" : TAGE_KURZ[d.getDay() === 0 ? 6 : d.getDay() - 1],
+      als: z.kuerzel, code: null, kategorie: z.id,
+      von: "", bis: "", pause: 0,
+      std: R2(+k.stunden || 0), uez: 0, nz: 0, sz: 0, fz: 0,
+      baustelle: z.name, vma: 0, // une catégorie n'ouvre jamais un VMA
+    });
+  }
+  zeilen.sort((a, b) => a.datum.localeCompare(b.datum));
+
+  // ---------- 2. Le damier des compteurs ----------
+  const zaehler = { funktionen: {}, kategorien: {} };
+  for (const f of FUNKTIONS_KATALOG) zaehler.funktionen[f.code] = 0;
+  for (const z of ZEIT_KATEGORIEN) zaehler.kategorien[z.id] = 0;
+  for (const z of zeilen) {
+    if (z.art === "einsatz" && z.code) zaehler.funktionen[z.code] = R2(zaehler.funktionen[z.code] + z.std);
+    else if (z.art === "kategorie") zaehler.kategorien[z.kategorie] = R2(zaehler.kategorien[z.kategorie] + z.std);
+  }
+
+  // ---------- 3. Le panneau Lohnkosten ----------
+  const grundsatz = Number(((sd.loehne || {})[ma.id] || {}).std || 0);
+  const zusaetze = sd.funktionsZusaetze || {};
+  const einsatzStd = R2(zeilen.filter((z) => z.art === "einsatz").reduce((s, z) => s + z.std, 0));
+  const kategorieBezahlt = R2(zeilen.filter((z) => z.art === "kategorie" && zeitKategorie(z.als)?.bezahlt)
+    .reduce((s, z) => s + z.std, 0));
+
+  // Grundlohn : TOUTES les heures payées (Einsätze + catégories payées) au taux nu.
+  const grundStunden = R2(einsatzStd + kategorieBezahlt);
+  const lohnkosten = {
+    grundlohn: { stunden: grundStunden, satz: grundsatz, summe: R2(grundStunden * grundsatz) },
+    funktionen: {},   // par code : la ligne ne porte que le ZUSATZ (le Grundlohn est déjà compté)
+    kategorien: {},   // UP/Krank/Urlaub/Feiertag : mémo des heures (déjà dans grundlohn)
+    zuschlaege: {},   // ÜZ/NZ/SZ/FZ : heures × (Grundlohn+Zusatz moyen) × %
+    vma: R2(zeilen.reduce((s, z) => s + (z.vma || 0), 0)),
+  };
+  for (const f of FUNKTIONS_KATALOG) {
+    const std = zaehler.funktionen[f.code];
+    const zusatz = funktionsZusatz(f.code, zusaetze);
+    if (std || zusatz) lohnkosten.funktionen[f.code] = { stunden: std, zusatz, summe: R2(std * zusatz) };
+  }
+  for (const z of ZEIT_KATEGORIEN) {
+    const std = zaehler.kategorien[z.id];
+    if (std) lohnkosten.kategorien[z.id] = { stunden: std, bezahlt: z.bezahlt, satz: z.bezahlt ? grundsatz : 0, summe: R2(z.bezahlt ? std * grundsatz : 0) };
+  }
+  // Zuschläge : le taux horaire de référence d'une heure majorée est celui de
+  // la ligne qui l'a produite (Grundlohn + Zusatz du code exercé ce jour-là).
+  const zuschlagBasis = { uez: 0, nz: 0, sz: 0, fz: 0 }; // € de base cumulés (h × satz)
+  for (const z of zeilen) {
+    if (z.art !== "einsatz") continue;
+    const satz = ma.id ? rateFor(sd, ma.id, z.als) : grundsatz;
+    zuschlagBasis.nz += z.nz * satz; zuschlagBasis.sz += z.sz * satz; zuschlagBasis.fz += z.fz * satz;
+  }
+  for (const key of ["uez", "nz", "sz", "fz"]) {
+    const stunden = R2(zeilen.reduce((s, z) => s + (z[key] || 0), 0));
+    const summe = mitZuschlag ? R2(zuschlagBasis[key] * saetze[key] / 100) : 0;
+    lohnkosten.zuschlaege[key] = { stunden, prozent: saetze[key], summe };
+  }
+  const zulagenSumme = R2(Object.values(lohnkosten.funktionen).reduce((s, x) => s + x.summe, 0)
+    + Object.values(lohnkosten.zuschlaege).reduce((s, x) => s + x.summe, 0));
+  lohnkosten.stdUndZulagen = R2(lohnkosten.grundlohn.summe + zulagenSumme);
+  lohnkosten.gesamt = R2(lohnkosten.stdUndZulagen + lohnkosten.vma);
+
+  // ---------- 4. La chaîne AZK ----------
+  const azk = vertrag
+    ? azkMonat({ soll: vertrag.stunden, ist: grundStunden, vormonat: azkVormonat })
+    : { soll: 0, ist: grundStunden, vormonat: +azkVormonat || 0, aufbau: 0, abbau: 0, neu: +azkVormonat || 0, unterdeckung: false, ohneVertrag: true };
+
+  // ---------- 5. L'en-tête + les contrôles du template ----------
+  const zusatzStunden = R2(Object.values(lohnkosten.funktionen).filter((x) => x.zusatz).reduce((s, x) => s + x.stunden, 0));
+  const kopf = {
+    firma: "Josan GmbH", titel: "Stundenzettel – Zusammenstellung",
+    mitarbeiter: ma.name, monat, jahr: monat.slice(0, 4),
+    standArbeitsvertrag: vertrag ? `${vertrag.label}` : "—",
+    grundlohnStunden: grundStunden, zusLohnkStunden: zusatzStunden, gesLohnStunden: grundStunden,
+  };
+  const summeZeilen = R2(zeilen.reduce((s, z) => s + z.std, 0));
+  const summeZaehler = R2(Object.values(zaehler.funktionen).reduce((a, b) => a + b, 0)
+    + Object.values(zaehler.kategorien).reduce((a, b) => a + b, 0));
+  const kontrollen = {
+    zeilenGleichZaehler: summeZeilen === summeZaehler,   // contrôle n° 1 du décodage
+    azkKette: azk.neu === R2(azk.vormonat + azk.aufbau - azk.abbau), // n° 3
+    keinZusatzAufKategorien: !Object.values(lohnkosten.kategorien).some((k) => k.zusatz), // n° 4
+  };
+  return { kopf, zeilen, zaehler, lohnkosten, azk, kontrollen };
+}
+
+// Durée brute (minutes) d'un von–bis, pour afficher la Pause de la ligne.
+function parseHMdiff(von, bis) {
+  const p = (s) => { const m = String(s || "").match(/^(\d{1,2}):(\d{2})$/); return m ? +m[1] * 60 + +m[2] : null; };
+  const a = p(von), b = p(bis);
+  if (a == null || b == null) return 0;
+  let d = b - a; if (d <= 0) d += 1440;
+  return d;
+}

@@ -544,3 +544,14 @@ valeurs propres à CHAQUE Mitarbeiter, chaque mois.
    double calcul, pas de double saisie, listes et projections dérivées de
    la source unique). Le Baustellen-Postfach (36) en est le premier cas
    nommé ; la règle vaut pour tous.]
+
+« tu ne suppimera pas les invitation et toute les personne connecter dasns l app..juste tout ce que nous avons ajouter pour tester les fonctionaliter..donc l app doit etre comme sortie d usine..sans toucher les bases de donner..de chAQUE ABTEILUNG ; MITARBEITER ; FONCTION ETC »
+
+[→ (41bis) PRÉCISION SUR LA SORTIE D'USINE.
+   RESTENT INTACTS : les comptes et invitations (toutes les personnes
+   connectées à l'app), les bases de référence de CHAQUE Abteilung —
+   Mitarbeiter, Fonctions (catalogue codé), Fuhrpark, Lager, rôles,
+   réglages. NE PART QUE ce qui a été ajouté pour tester les
+   fonctionnalités : plannings de test, confirmations, LN, Tankbelege,
+   chats, notifications, protocoles de test. Sortie d'usine = zéro
+   SAISIE d'exploitation, pas zéro CONFIGURATION.]

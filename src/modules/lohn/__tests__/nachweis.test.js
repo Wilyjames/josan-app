@@ -1,0 +1,175 @@
+// ============================================================
+//  LE NACHWEIS MENSUEL — cahier §6 (Bloc 2.4), Wortlaut 38
+//
+//  Le générateur doit remplir le template officiel avec les valeurs PROPRES
+//  de chaque Mitarbeiter — et se soumettre aux contrôles de cohérence de
+//  docs/VORLAGE-NACHWEIS.md : lignes = damier = panneau ; AZK en chaîne ;
+//  jamais de Zusatz sur une catégorie.
+//
+//  Le cas d'essai reprend « Lili » : Grundlohn 15 €/h (l'exemplaire rempli
+//  remis le 25.07), contrat Teilzeit 80 h, Zusätze +1 € Bahnerder / +2 € ATWS.
+// ============================================================
+import { describe, it, expect } from "vitest";
+import { normSd } from "../../../lib/lohn.js";
+import { nachweisMonat, NACHWEIS_SAETZE_STANDARD, vmaRegel } from "../nachweis.js";
+import { statusWirkung } from "../../../lib/lohn.js";
+
+const MONTAG = new Date("2026-08-10T00:00:00.000Z").toISOString(); // lundi 10.08.2026
+
+const sd = normSd({
+  mitarbeiter: [{ id: "m1", name: "Lili Muster", vertrag: "teilzeit_80" }],
+  loehne: { m1: { std: 15 } },
+  funktionsZusaetze: { "250": 1, "400": 2 },
+});
+
+/** Un Einsatz flatten é minimal — la porte/statuts sont déjà dans wirk. */
+const einsatz = (over = {}) => ({
+  name: "Lili Muster", monday: MONTAG, tag: 0, funktion: "100 SI",
+  von: "07:00", bis: "15:00", net: 450, baustelle: "Speyer Bf", anr: "A-1",
+  wirk: statusWirkung(""), uhrzeit: "07:00-15:00", ...over,
+});
+
+describe("le générateur remplit le template", () => {
+  it("l'en-tête porte le nom, le mois et le contrat (Stand-Arbeitsvertrag)", () => {
+    const n = nachweisMonat({ monat: "2026-08", name: "Lili Muster", sd, einsaetze: [einsatz()] });
+    expect(n.kopf.mitarbeiter).toBe("Lili Muster");
+    expect(n.kopf.monat).toBe("2026-08");
+    expect(n.kopf.standArbeitsvertrag).toContain("Teilzeit 80");
+  });
+
+  it("une journée 07:00–15:00 : 7,5 h nettes, 0,5 h de pause, ligne datée", () => {
+    const n = nachweisMonat({ monat: "2026-08", name: "Lili Muster", sd, einsaetze: [einsatz()] });
+    expect(n.zeilen).toHaveLength(1);
+    const z = n.zeilen[0];
+    expect(z.datum).toBe("2026-08-10");
+    expect(z.als, "la fonction s'écrit par CODE").toBe("100 SI");
+    expect(z.std).toBe(7.5);
+    expect(z.pause, "8 h brutes − 7,5 h nettes").toBe(0.5);
+    expect(z.baustelle).toBe("Speyer Bf");
+  });
+
+  it("hors mois, autre Mitarbeiter, storniert, non confirmé : DEHORS", () => {
+    const n = nachweisMonat({ monat: "2026-08", name: "Lili Muster", sd, einsaetze: [
+      einsatz(),
+      einsatz({ monday: new Date("2026-07-06T00:00:00.000Z").toISOString() }), // juillet
+      einsatz({ name: "Autre" }),
+      einsatz({ tag: 1, wirk: statusWirkung("Storniert") }),
+      einsatz({ tag: 2, wirk: { zaehlt: false, lohn: false, zuschl: false, fuel: false, label: "Nicht bestätigt" } }),
+    ] });
+    expect(n.zeilen, "seule la journée valable reste").toHaveLength(1);
+  });
+
+  it("le damier compte par CODE, les catégories à part — et lignes = damier (contrôle n° 1)", () => {
+    const n = nachweisMonat({ monat: "2026-08", name: "Lili Muster", sd,
+      einsaetze: [einsatz(), einsatz({ tag: 1, funktion: "250 BE" })],
+      kategorien: [{ datum: "2026-08-13", kuerzel: "Krank", stunden: 8 }],
+    });
+    expect(n.zaehler.funktionen["100"]).toBe(7.5);
+    expect(n.zaehler.funktionen["250"]).toBe(7.5);
+    expect(n.zaehler.kategorien.krank).toBe(8);
+    expect(n.kontrollen.zeilenGleichZaehler, "somme des lignes = damier").toBe(true);
+  });
+});
+
+describe("le panneau Lohnkosten — Grundlohn nu + lignes de Zusatz", () => {
+  const n = nachweisMonat({ monat: "2026-08", name: "Lili Muster", sd,
+    einsaetze: [
+      einsatz(),                                  // 7,5 h en 100 SI (sans Zusatz)
+      einsatz({ tag: 1, funktion: "250 BE" }),    // 7,5 h Bahnerder (+1 €)
+    ],
+    kategorien: [{ datum: "2026-08-13", kuerzel: "Krank", stunden: 8 }],
+  });
+
+  it("Grundlohn : TOUTES les heures payées au taux nu (15 €)", () => {
+    // 7,5 + 7,5 (Einsätze) + 8 (Krank, payée) = 23 h × 15 € = 345 €
+    expect(n.lohnkosten.grundlohn.stunden).toBe(23);
+    expect(n.lohnkosten.grundlohn.summe).toBe(345);
+  });
+
+  it("la ligne du code ne porte QUE le supplément — jamais le Grundlohn en double", () => {
+    expect(n.lohnkosten.funktionen["250"].summe, "7,5 h × 1 €").toBe(7.5);
+    // Le template liste chaque code : la ligne 100 SI garde ses HEURES
+    // (colonne Total), mais sans Zusatz réglé elle ne porte AUCUN argent.
+    expect(n.lohnkosten.funktionen["100"].stunden).toBe(7.5);
+    expect(n.lohnkosten.funktionen["100"].summe, "zéro euro — le Grundlohn est déjà compté").toBe(0);
+  });
+
+  it("Krank : mémo au Grundlohn nu, JAMAIS de Zusatz (contrôle n° 4)", () => {
+    expect(n.lohnkosten.kategorien.krank.summe).toBe(120); // 8 × 15
+    expect(n.kontrollen.keinZusatzAufKategorien).toBe(true);
+  });
+
+  it("total : Grundlohn + Zulagen (+ VMA) — 345 + 7,5 + VMA", () => {
+    const vmaErwartet = 2 * vmaRegel(sd).satz; // deux journées ≥ 8 h ? 7,5 h < 8 → 0
+    expect(n.lohnkosten.vma, "7,5 h nettes < 8 h : pas de VMA").toBe(vmaErwartet - vmaErwartet);
+    expect(n.lohnkosten.stdUndZulagen).toBe(352.5);
+    expect(n.lohnkosten.gesamt).toBe(352.5);
+  });
+});
+
+describe("Zuschläge — les taux imprimés du template", () => {
+  it("ÜZ 25 · NZ 25 · SZ 50 · FZ 100 — et réglables, rien en dur", () => {
+    expect(NACHWEIS_SAETZE_STANDARD).toEqual({ uez: 25, nz: 25, sz: 50, fz: 100 });
+  });
+
+  it("un DIMANCHE travaillé : les heures tombent dans SZ, payées à 50 %", () => {
+    const n = nachweisMonat({ monat: "2026-08", name: "Lili Muster", sd,
+      einsaetze: [einsatz({ tag: 6 })] }); // dimanche 16.08
+    const z = n.zeilen[0];
+    expect(z.sz, "7,5 h de dimanche").toBe(7.5);
+    expect(n.lohnkosten.zuschlaege.sz.summe, "7,5 h × 15 € × 50 %").toBe(56.25);
+  });
+
+  it("ÜZ ne s'invente pas : zéro tant que la règle n'est pas décidée", () => {
+    const n = nachweisMonat({ monat: "2026-08", name: "Lili Muster", sd, einsaetze: [einsatz()] });
+    expect(n.lohnkosten.zuschlaege.uez.stunden).toBe(0);
+    expect(n.lohnkosten.zuschlaege.uez.summe).toBe(0);
+  });
+
+  it("contrat « ohne Zuschläge » : les heures du dimanche se VOIENT, l'argent ne suit pas", () => {
+    const sdOz = normSd({ mitarbeiter: [{ id: "m1", name: "Lili Muster", vertrag: "teilzeit_80_oz" }],
+      loehne: { m1: { std: 15 } } });
+    const n = nachweisMonat({ monat: "2026-08", name: "Lili Muster", sd: sdOz,
+      einsaetze: [einsatz({ tag: 6, wirk: statusWirkung("") })] });
+    expect(n.lohnkosten.zuschlaege.sz.summe).toBe(0);
+  });
+});
+
+describe("la chaîne AZK sur le Nachweis", () => {
+  it("Teilzeit 80 h, 23 h faites, Vormonat 10 : Abbau 57, NEU −47 signalé", () => {
+    const n = nachweisMonat({ monat: "2026-08", name: "Lili Muster", sd,
+      einsaetze: [einsatz(), einsatz({ tag: 1, funktion: "250 BE" })],
+      kategorien: [{ datum: "2026-08-13", kuerzel: "Krank", stunden: 8 }],
+      azkVormonat: 10 });
+    expect(n.azk.soll).toBe(80);
+    expect(n.azk.ist).toBe(23);
+    expect(n.azk.abbau).toBe(57);
+    expect(n.azk.neu).toBe(-47);
+    expect(n.azk.unterdeckung).toBe(true);
+    expect(n.kontrollen.azkKette, "NEU = Vormonat + Aufbau − Abbau").toBe(true);
+  });
+
+  it("sans contrat réglé : pas d'AZK inventé", () => {
+    const sdOhne = normSd({ mitarbeiter: [{ id: "m1", name: "Lili Muster" }], loehne: { m1: { std: 15 } } });
+    const n = nachweisMonat({ monat: "2026-08", name: "Lili Muster", sd: sdOhne, einsaetze: [einsatz()], azkVormonat: 4 });
+    expect(n.azk.ohneVertrag).toBe(true);
+    expect(n.azk.neu, "le solde traverse, immobile").toBe(4);
+  });
+});
+
+describe("le VMA — dû à partir de 8 h nettes, au taux réglé", () => {
+  it("une garde de 12 h brutes (11 h nettes) ouvre le VMA du jour", () => {
+    const n = nachweisMonat({ monat: "2026-08", name: "Lili Muster", sd,
+      einsaetze: [einsatz({ von: "06:00", bis: "18:00", net: 660, uhrzeit: "06:00-18:00" })] });
+    expect(n.zeilen[0].vma).toBe(14);
+    expect(n.lohnkosten.vma).toBe(14);
+    expect(n.lohnkosten.gesamt).toBe(n.lohnkosten.stdUndZulagen + 14);
+  });
+
+  it("une catégorie (Urlaub) n'ouvre jamais un VMA", () => {
+    const n = nachweisMonat({ monat: "2026-08", name: "Lili Muster", sd,
+      kategorien: [{ datum: "2026-08-12", kuerzel: "Urlaub", stunden: 8 }] });
+    expect(n.zeilen[0].vma).toBe(0);
+    expect(n.lohnkosten.vma).toBe(0);
+  });
+});

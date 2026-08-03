@@ -118,10 +118,12 @@ Stundenlohn se recoupent — les regrouper, une fonction à un seul endroit.
 
 ### Bloc 6 — LA CLÔTURE DU CHANTIER *(Wortlaut 04.08, n° 41-42 — à la FIN, pas avant)*
 
-**6.1 · Sortie d'usine.** Remise à neuf complète : les bases de référence restent
-(Mitarbeiter, Fuhrpark, Lager, Stammdaten), TOUTES les saisies fictives de test
-partent — plannings, confirmations, LN, Tankbelege, chats, notifications, même les
-Protokolle de test. Zéro entrée, prête pour l'exploitation réelle.
+**6.1 · Sortie d'usine.** Remise à neuf complète : restent intacts les comptes et
+invitations (toutes les personnes connectées), et les bases de référence de chaque
+Abteilung — Mitarbeiter, catalogue des fonctions, Fuhrpark, Lager, rôles, réglages.
+TOUTES les saisies fictives de test partent — plannings, confirmations, LN,
+Tankbelege, chats, notifications, protocoles de test. Zéro SAISIE d'exploitation,
+pas zéro CONFIGURATION *(précision 41bis du 04.08)*.
 
 **6.2 · La démo partagée, en ligne.** Un interrupteur global que SEUL le master
 actionne : branché, toute personne qui se connecte est automatiquement en démo —
