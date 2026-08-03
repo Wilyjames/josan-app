@@ -59,6 +59,7 @@ import { materialVerlauf, materialDokumentVerlauf, verlaufFiltern, stornoMateria
 import { parseWorkbook, exportWorkbook, parseRegister, exportBaukastenExcel } from "../lib/excel.js";
 import { AUSGABE_TYPEN, FIN_DEF, normFin, KM_EINHEIT, KM_KAT, isRegStorno, buildGeld, calcFuelWeek, kostenmodellRechnen } from "../lib/geld.js";
 import { baustellenLoeschplan, baustelleSidecarsLoeschen } from "../lib/baustelleCascade.js";
+import { VERTRAGSARTEN, STEUERKLASSEN } from "../lib/vertrag.js";
 
 
 const {useState,useMemo,useRef,useEffect,useCallback}=React;
@@ -2611,6 +2612,9 @@ function LohnSaetze({data,setStammdaten}){
   const setZusatz=(code,v)=>{const Z={...(sd.funktionsZusaetze||{})};
     if(v==="")delete Z[code];else Z[code]=+v;
     setStammdaten({...sd,funktionsZusaetze:Z});};
+  // Bloc 2.2/2.5 : Vertragsart et Lohnsteuerklasse — par Mitarbeiter, dans l'app.
+  const setMa=(id,patch)=>setStammdaten({...sd,
+    mitarbeiter:sd.mitarbeiter.map(x=>x.id===id?{...x,...patch}:x)});
   return(<>
     <Sec n="+€" t="FUNKTIONSZUSATZ (€/H) — JE FUNKTIONSCODE"
       sub="Cahier §6: Stundenlohn = individueller Grundlohn (Std.) + Zusatz der Funktion (z. B. Bahnerder +1 €, ATWS +2 €). Gilt überall, wo unten KEIN expliziter Satz je Mitarbeiter & Funktion steht. UP, Krank, Urlaub und Feiertag erhalten NIE einen Zusatz — nackter Grundlohn.">
@@ -2624,11 +2628,22 @@ function LohnSaetze({data,setStammdaten}){
     <Sec n="€/h" t="STUNDENLÖHNE (BRUTTO €/H) — JE MITARBEITER & FUNKTION"
       sub="Std. = individueller GRUNDLOHN. Leere Funktions-Felder: Grundlohn + Funktionszusatz (oben). Ein ausgefülltes Feld übersteuert beides — es IST der Endsatz. Grundlage der Verdienst-Schätzung in Monat/Statistik und beim Mitarbeiter.">
       <div className="table-scroll"><table className="tbl loehne">
-        <thead><tr><th>{tt("Mitarbeiter")}</th><th className="r">{tt("Std.")}</th>
+        <thead><tr><th>{tt("Mitarbeiter")}</th>
+          <th title={tt("Vertragsart — Monatsstunden; Überschuss/Fehl geht in das AZK")}>{tt("Vertrag")}</th>
+          <th className="r" title={tt("Lohnsteuerklasse 1–6")}>{tt("StKl.")}</th>
+          <th className="r">{tt("Std.")}</th>
           {FUNKTIONEN.map(f=><th key={f} className="r" title={f}>{f.split(" ")[0]}<small>{f.split(" ").slice(1).join(" ")}</small></th>)}
         </tr></thead>
         <tbody>{sd.mitarbeiter.map(m=>{const L=(sd.loehne||{})[m.id]||{};
           return(<tr key={m.id}><td className="b">{m.name}</td>
+            <td><select className="inp cell" style={{minWidth:150}} value={m.vertrag||""}
+              onChange={e=>setMa(m.id,{vertrag:e.target.value||undefined})}>
+              <option value="">{tt("— kein Vertrag —")}</option>
+              {VERTRAGSARTEN.map(v=><option key={v.id} value={v.id}>{v.label}</option>)}</select></td>
+            <td className="r"><select className="inp cell" value={m.steuerklasse||""}
+              onChange={e=>setMa(m.id,{steuerklasse:e.target.value?+e.target.value:undefined})}>
+              <option value="">{tt("—")}</option>
+              {STEUERKLASSEN.map(k=><option key={k} value={k}>{k}</option>)}</select></td>
             <td className="r"><input className="inp cell lohn" type="number" step="0.5" value={L.std??""}
               placeholder="—" onChange={e=>setLohnSatz(m.id,"std",e.target.value)}/></td>
             {FUNKTIONEN.map(f=><td key={f} className="r"><input className="inp cell lohn" type="number" step="0.5"

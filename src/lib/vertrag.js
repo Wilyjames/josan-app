@@ -1,0 +1,80 @@
+// ============================================================
+//  VERTRAGSARTEN & AZK — cahier §6 (Bloc 2.2) + Lohnsteuerklasse (Bloc 2.5)
+//
+//  « Geringfügig 36 h (SAKRA) ou 40 h ; Teilzeit 80/100 h avec ou sans
+//    Zuschläge ; Werkstudent 80 h ; Vollzeit 168 h. Au-delà du contrat,
+//    l'excédent tombe dans l'AZK : Aufbau, Abbau, solde précédent,
+//    nouveau solde. »
+//
+//  Le template officiel (docs/vorlagen/Vorlage_Nachweis_leer.pdf) écrit la
+//  chaîne noir sur blanc : AZK Aufbau (−) · AZK Abbau (+) · AZK Vormonat ·
+//  AZK NEU. Le signe dit tout : ce qui dépasse le contrat QUITTE le mois payé
+//  (Aufbau, −) ; ce qui manque au contrat en REVIENT (Abbau, +) — le salaire
+//  contractuel, lui, ne bouge pas d'un mois à l'autre.
+// ============================================================
+
+/** Le catalogue des contrats de la maison — les heures sont MENSUELLES.
+ *  `zuschlaege:false` = contrat SANS Zuschläge : les majorations ÜZ/NZ/SZ/FZ
+ *  ne se calculent pas pour ce Mitarbeiter (cahier : « Teilzeit 80/100 h
+ *  avec ou sans Zuschläge »). */
+export const VERTRAGSARTEN = [
+  { id: "geringfuegig_36",  label: "Geringfügig 36 h (SAKRA)",     stunden: 36,  zuschlaege: true },
+  { id: "geringfuegig_40",  label: "Geringfügig 40 h",             stunden: 40,  zuschlaege: true },
+  { id: "teilzeit_80",      label: "Teilzeit 80 h",                stunden: 80,  zuschlaege: true },
+  { id: "teilzeit_80_oz",   label: "Teilzeit 80 h · ohne Zuschläge",  stunden: 80,  zuschlaege: false },
+  { id: "teilzeit_100",     label: "Teilzeit 100 h",               stunden: 100, zuschlaege: true },
+  { id: "teilzeit_100_oz",  label: "Teilzeit 100 h · ohne Zuschläge", stunden: 100, zuschlaege: false },
+  { id: "werkstudent_80",   label: "Werkstudent 80 h",             stunden: 80,  zuschlaege: true },
+  { id: "vollzeit_168",     label: "Vollzeit 168 h",               stunden: 168, zuschlaege: true },
+];
+
+export const vertragsart = (id) => VERTRAGSARTEN.find((v) => v.id === id) || null;
+
+/** Le contrat d'un Mitarbeiter — `null` si rien n'est réglé : l'AZK et la
+ *  suppression de Zuschläge ne s'inventent pas sans décision humaine. */
+export const vertragVon = (ma) => vertragsart(ma && ma.vertrag);
+
+/** Ce contrat calcule-t-il des Zuschläge ? Sans contrat réglé : OUI —
+ *  le comportement historique de l'app ne change pas en douce. */
+export function zuschlaegeErlaubt(ma) {
+  const v = vertragVon(ma);
+  return v ? v.zuschlaege !== false : true;
+}
+
+// ---------- Lohnsteuerklasse 1–6 (Bloc 2.5) ----------
+export const STEUERKLASSEN = [1, 2, 3, 4, 5, 6];
+export function steuerklasseVon(ma) {
+  const k = Number(ma && ma.steuerklasse);
+  return STEUERKLASSEN.includes(k) ? k : null;
+}
+
+// ---------- La chaîne AZK ----------
+/** Un mois d'AZK. Entrées en HEURES :
+ *    soll     — les heures du contrat (vertragsart.stunden)
+ *    ist      — les heures réellement comptées du mois (porte de confirmation
+ *               déjà appliquée : rien de non confirmé n'arrive ici)
+ *    vormonat — le solde AZK du mois précédent
+ *  Sortie : { aufbau, abbau, vormonat, neu, unterdeckung } —
+ *    NEU = Vormonat + Aufbau − Abbau, la ligne du template.
+ *  L'Abbau n'est jamais inventé au-delà du manque réel ; un solde NÉGATIF
+ *  est possible (le mois a manqué d'heures ET le compte était vide) — il se
+ *  SIGNALE (unterdeckung), il ne se maquille pas. */
+export function azkMonat({ soll = 0, ist = 0, vormonat = 0 } = {}) {
+  const s = Math.max(0, +soll || 0), i = Math.max(0, +ist || 0), v = +vormonat || 0;
+  const diff = i - s;
+  const aufbau = Math.max(0, diff);   // au-delà du contrat → versé au compte (−)
+  const abbau = Math.max(0, -diff);   // sous le contrat → repris du compte (+)
+  const neu = v + aufbau - abbau;
+  return { soll: s, ist: i, vormonat: v, aufbau, abbau, neu, unterdeckung: neu < 0 };
+}
+
+/** La chaîne sur plusieurs mois : le NEU d'un mois EST le Vormonat du
+ *  suivant — c'est le contrôle n° 3 de docs/VORLAGE-NACHWEIS.md. */
+export function azkKette(monate = [], startSaldo = 0) {
+  let saldo = +startSaldo || 0;
+  return monate.map((m) => {
+    const r = azkMonat({ ...m, vormonat: saldo });
+    saldo = r.neu;
+    return r;
+  });
+}

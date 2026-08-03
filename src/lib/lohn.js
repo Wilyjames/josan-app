@@ -3,6 +3,7 @@ import { revDate, isoDay } from "./dates.js";
 import { ROLLEN_DEF } from "./roles.js";
 import { mitStandardStammdaten } from "./stammdaten.js";
 import { funktionsCode, normFunktion, funktionsZusatz } from "./funktionen.js";
+import { zuschlaegeErlaubt } from "./vertrag.js";
 
 // ---------- Status-Wirkung (V11): Storniert & Ausfall steuern Lohn/Erlös/Kraftstoff ----------
 export function statusWirkung(st){st=clean(st);
@@ -49,7 +50,7 @@ export function zuschlaegeFuer(sd,e,date,rate){
   return{list:res,sum:res.reduce((s,x)=>s+x.eur,0)};}
 export function lohnVoll(sd,e,date,istRec){
   const w=e.wirk||statusWirkung(e.status);
-  const id=maByName(sd,e.name)?.id;
+  const m=maByName(sd,e.name);const id=m?.id;
   const rate=id?rateFor(sd,id,e.funktion):0;
   if(!w.lohn)return{rate,grund:0,zu:{list:[],sum:0},total:0,wirk:w,net:0,ist:false};
   let eff=e;let useIst=false;
@@ -57,7 +58,9 @@ export function lohnVoll(sd,e,date,istRec){
     const n=netMinutes(istRec.von,istRec.bis);
     if(n>0){eff={...e,von:istRec.von,bis:istRec.bis,net:n};useIst=true;}}
   const grund=eff.net/60*rate;
-  const zu=w.zuschl?zuschlaegeFuer(sd,eff,date,rate):{list:[],sum:0};
+  // Cahier §6 : un contrat « ohne Zuschläge » (Teilzeit-Variante) ne calcule
+  // JAMAIS de majoration — quelle que soit l'heure ou le jour travaillé.
+  const zu=(w.zuschl&&zuschlaegeErlaubt(m))?zuschlaegeFuer(sd,eff,date,rate):{list:[],sum:0};
   return{rate,grund,zu,total:grund+zu.sum,wirk:w,net:eff.net,ist:useIst};}
 // Pausenregel (konfigurierbar in Stammdaten): frei wählbare Stufen "ab X Std Arbeit -> Y Min Pause"
 export let PAUSENREGEL=[{h:5,min:30},{h:9,min:45},{h:10,min:60}];
