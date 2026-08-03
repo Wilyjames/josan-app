@@ -6,11 +6,13 @@
 //  Le classement est automatique (déduit de l'origine du document) ; le TRI
 //  et l'ORDRE DES CATÉGORIES sont réglables et persistés.
 // ============================================================
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { C } from "../../../styles.js";
 import { tt, activeLocale } from "../../../i18n.js";
 import { getFile, downloadDataUrl } from "../../../lib/files.js";
+import { sGet } from "../../../lib/storage.js";
+import { BAUSTELLE_DELETE_AUDIT_KEY } from "../../../lib/baustelleCascade.js";
 import { useDatencenter } from "../hooks.js";
 import { KATEGORIEN, SORT_FELDER, katMeta, kategorieReihenfolge, BEARB_STATUS, bearbMeta } from "../logic.js";
 
@@ -29,6 +31,11 @@ export default function DatencenterView({ data, toast, drole = "" }) {
   const [ordnen, setOrdnen] = useState(false);
   const [ansicht, setAnsicht] = useState(null);   // { dok, datei } — aperçu
   const [bearbeiten, setBearbeiten] = useState(null); // { id, name, kategorie }
+  // Wortlaut 04.08 (40) : la suppression est une cascade automatique « avec
+  // une documentation ». Ce protocole est la SEULE chose qui survit à une
+  // Baustelle supprimée — il doit donc être lisible, pas seulement stocké.
+  const [protokoll, setProtokoll] = useState([]);
+  useEffect(() => { sGet(BAUSTELLE_DELETE_AUDIT_KEY, []).then((p) => setProtokoll(Array.isArray(p) ? p : [])); }, []);
   const reihenfolge = kategorieReihenfolge(dz.einst.kategorien);
 
   /** VISIONNER (Wortlaut 22) : aperçu à l'écran — images en clair, PDF dans
@@ -213,6 +220,35 @@ export default function DatencenterView({ data, toast, drole = "" }) {
             </div>}
         </div>
       </section>
+
+      {/* LÖSCH-PROTOKOLL (Wortlaut 40) : ce qui reste d'une suppression. */}
+      {protokoll.length > 0 &&
+        <section className="sec">
+          <div className="sec-h"><span className="sec-n">🗑</span>
+            <span className="sec-t">{tt("LÖSCH-PROTOKOLL")} ({protokoll.length})</span></div>
+          <div className="sec-b">
+            <div className="hint">{tt("Eine gelöschte Baustelle zieht ALLES mit — automatisch, in der ganzen App. Nur dieses Protokoll bleibt: wer, wann, was, warum.")}</div>
+            <div className="table-scroll" style={{ marginTop: 10 }}>
+              <table className="tbl"><thead><tr>
+                <th>{tt("Datum")}</th><th>{tt("Baustelle(n)")}</th><th>{tt("Wer")}</th>
+                <th>{tt("Grund")}</th><th>{tt("Kästen")}</th><th>{tt("Bereiche")}</th><th>{tt("Dateien")}</th>
+              </tr></thead><tbody>
+                {[...protokoll].reverse().map((p) => (
+                  <tr key={p.id}>
+                    <td>{p.ts ? new Date(p.ts).toLocaleString(activeLocale(),
+                      { day: "2-digit", month: "2-digit", year: "2-digit", hour: "2-digit", minute: "2-digit" }) : "—"}</td>
+                    <td className="b">{(p.baustellen && p.baustellen.length ? p.baustellen : [p.baustelle]).filter(Boolean).join(", ") || "—"}</td>
+                    <td>{p.wer || "—"}</td>
+                    <td>{p.grund || "—"}</td>
+                    <td className="r">{p.kaesten ?? "—"}</td>
+                    <td className="r">{p.bereiche ?? "—"}</td>
+                    <td className="r">{p.dateien ?? "—"}</td>
+                  </tr>
+                ))}
+              </tbody></table>
+            </div>
+          </div>
+        </section>}
 
       {/* VISIONNER — aperçu à l'écran (Wortlaut 22) */}
       {ansicht &&

@@ -116,6 +116,25 @@ de perdu quand on rouvre un ancien planning.
 **5.3 · Menus** : Material / Material QR / Lohn / Lohn automatisch / Lohnmonat /
 Stundenlohn se recoupent — les regrouper, une fonction à un seul endroit.
 
+### Bloc 6 — LA CLÔTURE DU CHANTIER *(Wortlaut 04.08, n° 41-42 — à la FIN, pas avant)*
+
+**6.1 · Sortie d'usine.** Remise à neuf complète : les bases de référence restent
+(Mitarbeiter, Fuhrpark, Lager, Stammdaten), TOUTES les saisies fictives de test
+partent — plannings, confirmations, LN, Tankbelege, chats, notifications, même les
+Protokolle de test. Zéro entrée, prête pour l'exploitation réelle.
+
+**6.2 · La démo partagée, en ligne.** Un interrupteur global que SEUL le master
+actionne : branché, toute personne qui se connecte est automatiquement en démo —
+interactive, en ligne, partagée entre tous — et rien n'y compte dans le réel.
+Mécanique visée : les écritures basculent vers un espace de clés `demo:` séparé
+(le mode démo local par navigateur existe déjà ; celui-ci est GLOBAL et commun).
+Débranché, chacun retrouve l'app réelle intacte.
+
+**6.3 · La grande recette finale** *(Wortlaut 04.08, n° 43)*. Des tests
+ultra-puissants sur TOUS les scénarios possibles, tous les modules, tous les
+profils de bout en bout — chaque défaillance corrigée dans la foulée. Sans
+agents parallèles : le banc vitest existant s'étend, un scénario à la fois.
+
 ### Contrôle transversal — à chaque bloc *(Wortlaut 04.08, n° 39)*
 
 **Synchronicité & Echtzeit.** Toute modification se reflète immédiatement dans les

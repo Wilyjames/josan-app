@@ -133,6 +133,40 @@ describe("Baustelle cascade — les semaines non affectées survivent", () => {
     expect(r.bereiche).toBeGreaterThan(10); // compteur honnête, plus de 25 en dur
   });
 
+  it("la Durchführung suit la réindexation — un « nicht durchgeführt » ne glisse JAMAIS sur un autre chantier", async () => {
+    // AUDIT 04.08 (Wortlaut 40) : les constats portent b<bi>:t<d>:p<p> comme
+    // conf2. Sans réindexation, supprimer b1 faisait glisser le constat de b2
+    // (devenu b1) sous la clé d'un AUTRE chantier — paie coupée au mauvais
+    // homme, sans que personne ne le voie.
+    const weeks = [{ tag:"KW1", blocks:[block("Nord"),block("Ziel"),block("Sued")] }];
+    const plan = baustellenLoeschplan(weeks,{weekTag:"KW1",bi:1,baustelle:"Ziel"});
+    await sSet("state:durchfuehrung",{
+      "KW1_Max":{schichten:{
+        "b0:t0:p0":{st:"durchgefuehrt"},        // Nord : reste b0
+        "b1:t0:p0":{st:"nicht_durchgefuehrt"},  // Ziel : part avec le chantier
+        "b2:t0:p0":{st:"nicht_durchgefuehrt"}}},// Sued : devient b1
+      "KW9_Eva":{schichten:{"b1:t2:p0":{st:"durchgefuehrt"}}}, // autre semaine : intacte
+    });
+    await baustelleSidecarsLoeschen(plan,{wer:"Test"});
+    const d = await sGet("state:durchfuehrung",{});
+    expect(Object.keys(d["KW1_Max"].schichten).sort()).toEqual(["b0:t0:p0","b1:t0:p0"]);
+    expect(d["KW1_Max"].schichten["b0:t0:p0"].st, "Nord garde son constat").toBe("durchgefuehrt");
+    expect(d["KW1_Max"].schichten["b1:t0:p0"].st, "…et Sued garde le SIEN sous sa nouvelle clé").toBe("nicht_durchgefuehrt");
+    expect(d["KW9_Eva"], "l'autre semaine ne bouge pas").toEqual({schichten:{"b1:t2:p0":{st:"durchgefuehrt"}}});
+  });
+
+  it("une correction de paie qui NOMME le chantier supprimé part avec lui", async () => {
+    const weeks = [{ tag:"KW1", blocks:[block("Nord"),block("Ziel")] }];
+    const plan = baustellenLoeschplan(weeks,{weekTag:"KW1",bi:1,baustelle:"Ziel"});
+    await sSet("state:lohn",[
+      {id:"l1",name:"Max",baustelle:"Ziel",betrag:120},
+      {id:"l2",name:"Eva",baustelle:"Nord",betrag:80},
+      {id:"l3",name:"Ida",betrag:50}, // sans chantier : intacte
+    ]);
+    await baustelleSidecarsLoeschen(plan,{wer:"Test"});
+    expect((await sGet("state:lohn",[])).map((x)=>x.id)).toEqual(["l2","l3"]);
+  });
+
   it("un nom court/commun ne supprime plus par sous-chaîne (adresse MA, chats)", async () => {
     const weeks = [{ tag:"KW1", blocks:[block("Nord"),block("Mainz")] }];
     const plan = baustellenLoeschplan(weeks,{weekTag:"KW1",bi:1,baustelle:"Mainz"});

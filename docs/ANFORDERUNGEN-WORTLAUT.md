@@ -505,3 +505,42 @@ valeurs propres à CHAQUE Mitarbeiter, chaque mois.
    suppression (qui, quand, quoi, pourquoi), archivé. La cascade existante
    (lib/baustelleCascade.js) doit être auditée et complétée jusqu'à couvrir
    TOUT, avec sa documentation de suppression. Bloc 1.4 du plan.]
+
+« quand u as fini tu mets l application en sortie d unsine..toute neue ..ganz neue..tout es neuf aucune entrerr..mais u n enleve pas les bases de donnée (fuhrpark non de mitarbeiter , laga etc)..mais tout les autres element que j ai eu a mettre ficitivement pour tester tout les profil doivent etre geloscht meme les protokol..pour les prochain test tu elabore la version demo..qui peu etre interactive..genre quand le branche la vrsion demo ( seul le master peut le faire)..tout ceux qui intervienne dans l app ou se connecte dans l app est automatiquement dans une version demo..et tout ce qu il fait ne compte pas exactement..bref la version demo doit etre egalemnt online pour tout ceux qui interargisse.. »
+
+[→ (41) LA SORTIE D'USINE — à la FIN du chantier, pas avant.
+   Une fois le cahier terminé : remise à neuf complète de l'application.
+   RESTE : les bases de référence — Mitarbeiter (noms), Fuhrpark, Lager,
+   et les données de même nature (Stammdaten). PART : toutes les saisies
+   fictives de test — plannings, confirmations, LN, Tankbelege, chats,
+   notifications, MÊME les Protokolle/Verläufe de test. L'app se présente
+   « ganz neu », zéro entrée, prête pour l'exploitation réelle.]
+
+[→ (42) LA DÉMO PARTAGÉE, EN LIGNE, BRANCHÉE PAR LE SEUL MASTER.
+   Pour les tests futurs : un interrupteur de démo GLOBAL, que seul le
+   master peut actionner. Quand il est branché, TOUTE personne qui se
+   connecte ou intervient dans l'app est automatiquement dans la version
+   démo : interactive, en ligne, partagée entre tous ceux qui interagissent
+   — et rien de ce qui s'y fait ne compte dans les données réelles.
+   Débranché, chacun retrouve l'app réelle intacte.]
+
+« ensuite u cree des tests ultra puissant pour tout les scenarios possible ettu test toutes l app..et tout les scenario..ce qui est defaillant tu complete..tu teste tout les module..tu ne mettra pas les agent en parallele pour ca..ca consomme trop de token... »
+
+[→ (43) LA GRANDE RECETTE FINALE — DES TESTS ULTRA-PUISSANTS, SANS AGENTS.
+   Après la clôture (41/42) : une campagne de tests couvrant TOUS les
+   scénarios possibles, TOUS les modules, tous les profils de bout en bout
+   — et chaque défaillance trouvée est corrigée/complétée dans la foulée.
+   Interdiction re-confirmée : PAS d'agents en parallèle (consommation de
+   tokens) — les tests s'écrivent et s'exécutent directement, un par un,
+   dans le banc vitest existant (1600+ tests) qui s'étend à cette occasion.]
+
+« tout les modules doivent etre optimiser , restructurer ..ajoute ca dans le cachier de charge »
+
+[→ (44) TOUS LES MODULES : OPTIMISÉS ET RESTRUCTURÉS.
+   Exigence transversale, sœur de la (39) : chaque module traversé pendant
+   le chantier n'est pas seulement complété — il est repris dans sa
+   STRUCTURE (une règle à un seul endroit, logique pure testée séparée des
+   écrans, repository unique par domaine) et dans sa PERFORMANCE (pas de
+   double calcul, pas de double saisie, listes et projections dérivées de
+   la source unique). Le Baustellen-Postfach (36) en est le premier cas
+   nommé ; la règle vaut pour tous.]

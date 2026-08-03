@@ -236,6 +236,24 @@ export async function baustelleSidecarsLoeschen(plan, { wer = "Disposition", gru
   await schreibe("state:conf", Object.fromEntries(Object.entries(conf || {}).filter(([k]) =>
     !betroffen.some((tag) => k.startsWith(tag + "_")))));
 
+  // Durchführung (constat « fait / pas fait ») porte les MÊMES clés b<bi>:t<d>:p<p>
+  // que conf2 — sans réindexation, un « nicht durchgeführt » GLISSERAIT sur le
+  // chantier qui prend la place du supprimé : une paie coupée au mauvais homme.
+  const durch = await sGet("state:durchfuehrung", {}); const durchNeu = {};
+  for (const [wk, value] of Object.entries(durch || {})) {
+    const tag = [...plan.maps.keys()].find((t) => wk.startsWith(t + "_"));
+    if (!tag || !value || typeof value !== "object") { durchNeu[wk] = value; continue; }
+    const map = plan.maps.get(tag); const schichten = {};
+    for (const [sk, sv] of Object.entries(value.schichten || {})) {
+      const m = sk.match(/^b(\d+)(:t\d+(?::p\d+)?)$/); if (!m) { schichten[sk] = sv; continue; }
+      const oldBi = Number(m[1]); if (map.entfernen.has(oldBi)) { removed.push(sv); continue; }
+      const next = map.indexMap.get(oldBi);
+      schichten[next == null ? sk : `b${next}${m[2]}`] = sv;
+    }
+    if (Object.keys(schichten).length) durchNeu[wk] = { ...value, schichten };
+  }
+  await schreibe("state:durchfuehrung", durchNeu);
+
   // Chats par Baustelle/Schicht (audit 23.07) : les ids portent l'INDEX du bloc
   // (b_<slug(tag)>_b<bi>[, s_…_t<d>, d_<basis>_<paar>]) — même réindexation que
   // conf2, sinon les fils GLISSENT vers une autre équipe après une suppression.
@@ -296,7 +314,9 @@ export async function baustelleSidecarsLoeschen(plan, { wer = "Disposition", gru
     for (const [feld, value] of Object.entries(neu)) if (Array.isArray(value)) neu[feld] = filterListe(value, plan, removed);
     await schreibe(key, neu);
   }
-  for (const key of ["state:eventlog", "state:planungsfaelle", "state:dispomsgs", "state:msgs", "state:antraege", "state:showroom"]) {
+  // state:lohn : corrections manuelles de paie — celles qui NOMMENT le chantier
+  // supprimé partent avec lui (le reste, indexé par MA, ne bouge pas).
+  for (const key of ["state:eventlog", "state:planungsfaelle", "state:dispomsgs", "state:msgs", "state:antraege", "state:showroom", "state:lohn"]) {
     await schreibe(key, filterListe(await sGet(key, []), plan, removed));
   }
 
