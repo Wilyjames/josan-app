@@ -47,6 +47,9 @@ import { MaChatSchichten, seedeDemoChat, chatRepository } from "../modules/chat/
 import { BaustellenPostfach, seedeDemoDateien } from "../modules/dateien/index.js";
 import { FuhrparkBereich, FuhrparkWaechter, FahrzeugProtokollSheet, useFuhrpark, fuehrerscheinStatus } from "../modules/fuhrpark/index.js";
 import { VerwaltungBereich, seedeDemoVerwaltung } from "../modules/verwaltung/index.js";
+// Cahier §9 (Bloc 3) : les deux modules qui n'existaient pas.
+import { UnterkunftBereich, unterkunftRepository, UNTERKUNFT_QK, maUnterkunftAm } from "../modules/unterkunft/index.js";
+import { FahrgemeinschaftBereich } from "../modules/fahrgemeinschaft/index.js";
 import { StatistikBereich, seedeDemoStatistik } from "../modules/statistik/index.js";
 import { LohnBereich, seedeDemoLohn } from "../modules/lohn/index.js";
 import { TeamleiterBereich, GfCockpit, seedeDemoKoordination } from "../modules/koordination/index.js";
@@ -810,6 +813,9 @@ const NAVG=[
  ["MEINE AUFGABEN",[["todos","Meine Aufgaben",I.inbox]]],
  // P5 : profil Fuhrpark — SÉPARÉ de Kraftstoff (Wortlaut 17.07/18.07),
  // menus ultra-détaillés. Ces vues n'apparaissent que pour fuhrpark (+ GF/Admin).
+ // Cahier §9 (Bloc 3) : Unterkunft (🏠 logements) + Fahrgemeinschaft (covoiturage
+ // de chantier) — géré Einsatzplanung/Verwaltung/Fuhrpark, filtré par `allow`.
+ ["UNTERKUNFT & FAHRTEN",[["unterkunft","Unterkunft",I.box],["fahrgemeinschaft","Fahrgemeinschaft",I.users]]],
  ["FUHRPARK",[["fzliste","Fahrzeugliste",I.grid],["fzzuord","Auto ↔ Mitarbeiter",I.users],["fzprotokoll","Übergabe-Protokolle",I.doc],["fzpostfach","Fahrzeugpostfach",I.inbox],["fzfuehrerschein","Führerscheine",I.user],["fzadac","ADAC",I.check],["fzwartung","TÜV & Wartung",I.clock],["fzereignis","Ereignisse",I.alert],["fzfahrten","Fahrten je Fahrzeug",I.chart],["fzversicherung","Versicherung",I.doc],["fzkosten","Kfz-Kosten",I.euro]]],
  // P5 : profil Verwaltung — cinq menus détaillés (Dokumente pilote le blocage
  // planbar J-30/J-7 ; les Kosten remontent au Statistiker ; medizinisch = DSGVO).
@@ -1115,6 +1121,13 @@ function Dispo(props){
             Fahrten je Fahrzeug (aus Einsatzplan + Anfragen), Kfz-Kosten. */}
         {["fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","fzversicherung","fzkosten"].includes(view)&&
           <FuhrparkBereich view={view} mitarbeiter={data.stammdaten.mitarbeiter} data={data} toast={props.toast} drole={drole}/>}
+        {/* Cahier §9 (Bloc 3) : Unterkunft + Fahrgemeinschaft. */}
+        {view==="unterkunft"&&<UnterkunftBereich mitarbeiter={data.stammdaten.mitarbeiter}
+          baustellen={aktiveBaustellenNamen(data.weeks)} toast={props.toast}
+          akteur={DROLE_LABEL[drole]||"Verwaltung"}/>}
+        {view==="fahrgemeinschaft"&&<FahrgemeinschaftBereich mitarbeiter={data.stammdaten.mitarbeiter}
+          baustellen={aktiveBaustellenNamen(data.weeks)} toast={props.toast}
+          akteur={DROLE_LABEL[drole]||"Einsatzplanung"}/>}
         {/* P5 : profil Verwaltung — cinq menus détaillés (un seul composant routé
             par `view` : Dokumente/planbar, Schulungen, Urlaub, Kosten, medizinisch DSGVO). */}
         {["dokumente","schulungen","urlaubverw","kosten","psakleidung","medizinisch"].includes(view)&&
@@ -1407,6 +1420,10 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   // Wortlaut 23.07 (11) : le planner voit le FUHRPARK en planifiant —
   // Führerschein, voiture privée/de firme, véhicules encore verfügbar.
   const fpk=useFuhrpark();
+  // Cahier §9 (Bloc 3.1) : la 🏠 à côté de chaque Mitarbeiter du plan —
+  // où dort-il ce jour-là, d'après le module Unterkunft.
+  const ukQ=useQuery({queryKey:UNTERKUNFT_QK,queryFn:()=>unterkunftRepository.liste()});
+  const unterkuenfte=ukQ.data||[];
   const freieAutos=useMemo(()=>(fpk.fahrzeuge||[]).filter(f=>!f.mitarbeiterId&&f.status==="verfuegbar"),[fpk.fahrzeuge]);
   const autoInfoVon=(maId)=>{
     if(!maId)return null;
@@ -1873,7 +1890,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
               return(<tr key={pi}>
                 <td><select className="k2-in cell" value={pd.funktion} onChange={e=>setP(bi,pi,d,"funktion",e.target.value)}>
                   <option value="">{tt("— Funktion —")}</option>{[...new Set([pd.funktion,...FUNKTIONEN])].filter(Boolean).map(f=><option key={f}>{f}</option>)}</select>{isSakraFn(pd.funktion)&&<span className="sakra-chip">⭐</span>}</td>
-                <td><input list="k2-manames" className={"k2-in cell"+(bstFarbe?" bst-nm-"+bstFarbe:"")} title={bstFarbe==="gruen"?tt("bestätigt"):bstFarbe==="orange"?tt("unsicher / neu zu bestätigen"):bstFarbe==="rot"?tt("nicht bestätigt"):""} value={pd.gemeldet||""} placeholder={tt("Name …")} onChange={e=>setP(bi,pi,d,"gemeldet",e.target.value)}/>{auslChip(nmC)}{noteChip(nmC)}{a&&<span className="wchip red">{a}!</span>}{dbl&&<span className="wchip amber" title={tt("Am selben Tag mehrfach eingeplant")+": "+dblWo}>{tt("Doppel:")} {dayCount[pd.gemeldet+"|"+d]}{tt("×")}</span>}{exp.length>0&&<span className="wchip red" title={exp.join(", ")}>⚠ {tt("Zert. abgelaufen")}</span>}{az.map((w,wj)=><span key={wj} className="wchip amber" title="Arbeitszeitgesetz">⚠ {w}</span>)}</td>
+                <td><input list="k2-manames" className={"k2-in cell"+(bstFarbe?" bst-nm-"+bstFarbe:"")} title={bstFarbe==="gruen"?tt("bestätigt"):bstFarbe==="orange"?tt("unsicher / neu zu bestätigen"):bstFarbe==="rot"?tt("nicht bestätigt"):""} value={pd.gemeldet||""} placeholder={tt("Name …")} onChange={e=>setP(bi,pi,d,"gemeldet",e.target.value)}/>{auslChip(nmC)}{noteChip(nmC)}{(()=>{const uh=nmw&&dd?maUnterkunftAm(unterkuenfte,nmw,dd):null;return uh?<span className="wchip blue" title={uh.unterkunft.name+(uh.unterkunft.adresse?" · "+uh.unterkunft.adresse:"")}>🏠</span>:null;})()}{a&&<span className="wchip red">{a}!</span>}{dbl&&<span className="wchip amber" title={tt("Am selben Tag mehrfach eingeplant")+": "+dblWo}>{tt("Doppel:")} {dayCount[pd.gemeldet+"|"+d]}{tt("×")}</span>}{exp.length>0&&<span className="wchip red" title={exp.join(", ")}>⚠ {tt("Zert. abgelaufen")}</span>}{az.map((w,wj)=><span key={wj} className="wchip amber" title="Arbeitszeitgesetz">⚠ {w}</span>)}</td>
                 <td><input list="k2-manames" className="k2-in cell" value={pd.abgerechnet||""} placeholder={tt("wie gemeldet")} onChange={e=>setP(bi,pi,d,"abgerechnet",e.target.value)}/></td>
                 <td className="c"><input type="checkbox" checked={isX(pd.auto)} disabled={nurLesen&&!kannAuto} onChange={e=>setP(bi,pi,d,"auto",e.target.checked?"X":"")}/></td>
                 <td className="c">{!nurLesen&&<button className="edp-del" onClick={()=>delP(bi,pi,d)}>{tt("×")}</button>}</td></tr>);})}
