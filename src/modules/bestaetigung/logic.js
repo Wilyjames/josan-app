@@ -19,8 +19,9 @@
 //  treffpunkt) ; côté tables c'est schichten.version (comparée par le
 //  backend). Divergence → statut dérivé 'geaendert' (orange, neu bestätigen).
 // ============================================================
-import { isoDay, dayDate } from "../../lib/dates.js";
-import { weekEinsaetze } from "../../lib/woche.js";
+import { dayDate } from "../../lib/dates.js";
+import { parseHM } from "../../lib/format.js";
+import { weekEinsaetze, schnappschuss, fingerprint } from "../../lib/woche.js";
 
 export const wKey = (tag, name) => `${tag}_${name}`;
 /** Clé stable d'un Einsatz dans conf2 (block/tag/pers — même identité que e.id). */
@@ -28,14 +29,33 @@ export const sKey = (e) => `b${e.block}:t${e.tag}:p${e.pi}`;
 
 // ------------------------------------------------------------
 //  Version KV : snapshot + fingerprint (date / heure / lieu)
+//  Le couple vit désormais dans lib/woche.js — le Bestätigungs-Tor (la porte
+//  « sans confirmation, rien ne remonte ») doit vérifier la règle verte au
+//  même endroit que le flatten, sans cycle d'import. Ré-exporté ici : l'API
+//  de ce module ne bouge pas.
 // ------------------------------------------------------------
-export function schnappschuss(e, monday) {
-  const dd = monday ? dayDate(monday, e.tag) : null;
-  return { d: dd ? isoDay(dd) : "", u: e.uhrzeit || "", b: e.baustelle || "", t: e.tp || "" };
-}
-export const fingerprint = (snap) =>
-  snap ? `${snap.d}|${snap.u}|${snap.b}|${snap.t}` : "";
+export { schnappschuss, fingerprint } from "../../lib/woche.js";
 export const fingerprintVon = (e, monday) => fingerprint(schnappschuss(e, monday));
+
+// ------------------------------------------------------------
+//  Fin de Schicht : après elle, le MA ne se confirme plus lui-même
+//  (cahier §2 : « Seul l'Einsatzleiter peut effectuer une confirmation
+//  rétroactive manuelle »).
+// ------------------------------------------------------------
+export function schichtEnde(e, monday) {
+  const d = monday ? dayDate(monday, e.tag) : null;
+  const a = parseHM(e.von || ""), b = parseHM(e.bis || "");
+  if (!d || b == null) return null;
+  let en = new Date(d.getTime() + b * 60000);
+  if (a != null && b <= a) en = new Date(en.getTime() + 86400000); // franchit minuit
+  return en;
+}
+/** Le MA peut-il encore répondre LUI-MÊME ? (la saisie Dispo/Einsatzleiter
+ *  — retours WhatsApp, board Unbestätigt — n'est jamais limitée ici). */
+export function selbstAntwortErlaubt(e, monday, now = new Date()) {
+  const en = schichtEnde(e, monday);
+  return !en || now <= en;
+}
 
 /** Liste ce qui a changé entre la version confirmée et l'actuelle —
  *  alimente le bandeau « Geändert — bitte neu bestätigen ». */
@@ -66,8 +86,14 @@ export function leseLegacyConf(val) {
 /** Fusionne l'entrée v1 (semaine entière) et l'entrée tri-état (par Schicht).
  *  L'horodatage le plus récent fait foi ; un marquage v1 (dispo/WhatsApp)
  *  postérieur à un refus le supplante — et inversement. */
-export function statusFuer(e, monday, legacyVal, eintrag) {
+export function statusFuer(e, monday, legacyVal, eintrag, hatConf2Woche = false) {
   const legacy = leseLegacyConf(legacyVal);
+  // Cahier §2 : « Une ancienne confirmation ne doit jamais confirmer
+  // automatiquement les futures planifications. » Si la semaine possède une
+  // entrée tri-état et que CETTE Schicht n'y figure pas, elle a été ajoutée
+  // APRÈS — l'entrée v1 « semaine entière » ne la couvre pas : elle repart
+  // à « offen », à confirmer séparément.
+  if (!eintrag && legacy && hatConf2Woche) return { st: "offen", ts: null, neuNachBestaetigung: true };
   let E = eintrag || null;
   if (!E) E = legacy;
   // Last-write-wins SYMÉTRIQUE (Wortlaut 18.07 : la dernière décision gagne,
@@ -96,12 +122,15 @@ export function wochenStatus(week, conf, conf2) {
   const map = new Map();
   if (!week) return map;
   for (const e of weekEinsaetze(week)) {
-    if (!e.wirk.zaehlt) continue;
+    // `unbestaetigt` (porte de confirmation) : la Schicht ne compte pas ENCORE,
+    // mais elle doit rester dans la liste — c'est ici qu'on la confirme.
+    if (!e.wirk.zaehlt && !e.unbestaetigt) continue;
     const wk = conf2 && conf2[wKey(week.tag, e.name)];
     const proSchicht = (wk && wk.schichten) || {};
     // clé exacte (kv, avec pers) puis clé sans pers (backend tables, P3)
     const eintrag = proSchicht[sKey(e)] || proSchicht[`b${e.block}:t${e.tag}`] || null;
-    map.set(e.id, statusFuer(e, week.monday, conf && conf[wKey(week.tag, e.name)], eintrag));
+    map.set(e.id, statusFuer(e, week.monday, conf && conf[wKey(week.tag, e.name)], eintrag,
+      Object.keys(proSchicht).length > 0));
   }
   return map;
 }
@@ -113,7 +142,7 @@ export const FARBE = { bestaetigt: "gruen", pendeln: "orange", geaendert: "orang
 export const farbeFuer = (st) => FARBE[st] || "rot";
 
 const zaehlende = (week, name) =>
-  weekEinsaetze(week).filter((e) => e.wirk.zaehlt && (!name || e.name === name));
+  weekEinsaetze(week).filter((e) => (e.wirk.zaehlt || e.unbestaetigt) && (!name || e.name === name));
 
 /** Projection v1 : state:conf[TAG_Name] n'existe que si TOUS les Einsätze
  *  zählenden du MA sont verts (bestätigt à la version courante). */
@@ -148,7 +177,7 @@ export function wochenBilanz(week, statusMap) {
   let minuten = 0;
   if (!week) return { gruen: 0, gesamt: 0, minuten: 0 };
   for (const e of weekEinsaetze(week)) {
-    if (!e.wirk.zaehlt) continue;
+    if (!e.wirk.zaehlt && !e.unbestaetigt) continue;
     const st = (statusMap.get(e.id) || { st: "offen" }).st;
     if (!proName.has(e.name)) proName.set(e.name, []);
     proName.get(e.name).push(st);

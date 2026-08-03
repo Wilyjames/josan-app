@@ -17,6 +17,7 @@ import { unbestaetigteZeilen } from "./rueck.js";
 import {
   wochenStatus, legacyProjektion, offeneVon, geaenderteVon, abgelehnteVon,
   alleSchichtenVon, wochenBilanz, farbeFuer, sKey, schnappschuss,
+  selbstAntwortErlaubt,
 } from "./logic.js";
 
 export function useBestaetigung(week, name, { onLegacy } = {}) {
@@ -51,6 +52,11 @@ export function useBestaetigung(week, name, { onLegacy } = {}) {
     };
 
     const antworten = async (e, status, grund) => {
+      // Cahier §2 : après la fin de la Schicht, le MA ne se confirme plus
+      // lui-même — seule l'Einsatzleitung (board Unbestätigt / retours
+      // WhatsApp) tranche rétroactivement, en connaissance de cause.
+      if (!selbstAntwortErlaubt(e, week.monday))
+        throw new Error("Die Schicht ist vorbei — nachträglich bestätigt nur die Einsatzleitung.");
       await bestaetigungRepository.antwort({
         tag, name: e.name, monday: week.monday,
         schichtKey: sKey(e), status, grund: grund || null,
@@ -68,6 +74,7 @@ export function useBestaetigung(week, name, { onLegacy } = {}) {
     const wocheBestaetigen = async () => {
       if (!name || !tag) return 0;
       const faellige = offeneVon(week, name, statusMap)
+        .filter((e) => selbstAntwortErlaubt(e, week.monday)) // les finies : Einsatzleitung
         .map((e) => ({ schichtKey: sKey(e), snap: schnappschuss(e, week.monday) }));
       if (!faellige.length) return 0;
       await bestaetigungRepository.wocheBestaetigen({

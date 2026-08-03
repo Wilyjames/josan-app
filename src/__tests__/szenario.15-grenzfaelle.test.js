@@ -20,7 +20,7 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import { MEM, setDemo, sGet, sSet } from "../lib/storage.js";
 import { notificationsRepository, _resetDemo } from "../modules/notifications/repository.js";
-import { emptyBlock, weekEinsaetze, allEinsaetze, setDurchfuehrung, computeWeek } from "../lib/woche.js";
+import { emptyBlock, weekEinsaetze, allEinsaetze, setDurchfuehrung, setBestaetigungsTor, computeWeek } from "../lib/woche.js";
 import { dayDate, isoWeek, revDate } from "../lib/dates.js";
 import { normSd, netMinutes, statusWirkung } from "../lib/lohn.js";
 import { berechneLohnMonat, lohnEinsatz } from "../modules/lohn/logic.js";
@@ -70,6 +70,11 @@ beforeEach(() => {
   setDemo(true);
   _resetDemo();
   setDurchfuehrung({});
+  // Ce banc mesure le calendrier et la concurrence, pas la porte de
+  // confirmation (elle a son propre banc : bestaetigung/tor.test.js). Un
+  // list() du repository la brancherait pour tout le fichier — on repart
+  // porte débranchée avant chaque cas.
+  setBestaetigungsTor(null);
 });
 
 // ============================================================

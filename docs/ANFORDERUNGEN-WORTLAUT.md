@@ -467,3 +467,41 @@ valeurs propres à CHAQUE Mitarbeiter, chaque mois.
    individuel de celui qui exerce la fonction. Aucun montant n'est codé en
    dur : la mécanique vit dans le code, les chiffres vivent dans les
    réglages. Bloc 2.1 du plan.]
+
+« voici le template leer que l applicaton doit pouvoir calculer et remplir pour chaque mitarbeiter..donc le system doit comprendre en profondeur comment remplir letemplate » (pièce jointe : Vorlage_Nachweis_leer.pdf)
+
+[→ (38) LE TEMPLATE VIDE EST LIVRÉ — LE GÉNÉRATEUR N'A PLUS D'EXCUSE.
+   Le PDF vide est archivé dans docs/vorlagen/Vorlage_Nachweis_leer.pdf et
+   décodé cellule par cellule dans docs/VORLAGE-NACHWEIS.md : en-tête
+   (Mitarbeiter/Monat/Jahr/Stand-Arbeitsvertrag), damier des compteurs par
+   code + catégories + AZK (Aufbau − / Abbau + / Vormonat / NEU), tableau
+   journalier (als/von/bis/Pause/Std./ÜZ/NZ/SZ/FZ/Baustelle/VMA), panneau
+   Lohnkosten (Grundlohn, une ligne par code au Zusatz, catégories au
+   Grundlohn nu, ÜZ 25 % · NZ 25 % · SZ 50 % · FZ 100 %, VMA, Gesamt).
+   Les pourcentages des Zuschläge sont IMPRIMÉS sur le template : ce sont
+   les taux officiels. Bloc 2.4 du plan.]
+
+« ajoute dans le cachier de charge , synchronicite , echtzeit dans l app..systeme de notification doit etre optimiser.. »
+
+[→ (39) SYNCHRONICITÉ, ECHTZEIT, NOTIFICATIONS OPTIMISÉES.
+   Reprend et renforce le §1 du cahier (« Tous les modules doivent être
+   reliés entre eux en Echtzeit ») comme exigence transversale à VÉRIFIER
+   partout : une modification dans un module se reflète immédiatement dans
+   tous les modules concernés, sans double saisie et sans rechargement
+   manuel. Le système de notification doit être OPTIMISÉ : bonnes personnes,
+   bon moment, pas de doublons ni de bruit, notifications actionnables
+   (le clic ouvre la chose visée), et remplacement des anciennes par les
+   nouvelles quand elles portent sur le même objet. Intégré au cahier des
+   charges — contrôle transversal appliqué à chaque bloc.]
+
+« quand un schicht est geloscht tout doit se loschen automatiquement..ce n est pas l admin qui doit le faire de son cte ca doit se faire automatiquement..tout..tout ce qui avait trait a ce baustelle dans tout l app doit se loschen avec une documentation.. »
+
+[→ (40) LA SUPPRESSION EST UNE CASCADE AUTOMATIQUE, DOCUMENTÉE.
+   Quand une Schicht (ou une Baustelle) est gelöscht, TOUT ce qui s'y
+   rattache disparaît automatiquement de TOUTE l'app — confirmations, LN,
+   Tankbeleg-Zuordnungen, matériel, chat, notifications, Durchführung,
+   Ist-Zeiten, Hinweise, statistiques — sans qu'un admin ait à nettoyer
+   derrière. Ce qui RESTE, et le seul qui reste : l'historique de
+   suppression (qui, quand, quoi, pourquoi), archivé. La cascade existante
+   (lib/baustelleCascade.js) doit être auditée et complétée jusqu'à couvrir
+   TOUT, avec sa documentation de suppression. Bloc 1.4 du plan.]

@@ -22,7 +22,7 @@
 // ============================================================
 import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository } from "../../lib/storage.js";
 import { isoWeek } from "../../lib/dates.js";
-import { weekEinsaetze } from "../../lib/woche.js";
+import { weekEinsaetze, setBestaetigungsTor } from "../../lib/woche.js";
 import { queryClient } from "../../data/queryClient.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { zuweisungStatusNotif } from "../notifications/ereignisse.js";
@@ -84,6 +84,10 @@ function materialisiereLegacy(schichten, legacyVal, alleSchichten) {
 const kv = {
   async list(tag) {
     const [conf, conf2] = await Promise.all([sGet(CONF_KEY, {}), sGet(CONF2_KEY, {})]);
+    // La porte de confirmation (lib/woche.js) lit ces deux cartes : chaque
+    // list() — donc chaque invalidation après une réponse, un retour WhatsApp
+    // ou un événement temps réel — la rafraîchit. Un seul point de passage.
+    try { setBestaetigungsTor({ conf, conf2 }); } catch { /* hors app */ }
     return { conf: nurWoche(conf, tag), conf2: nurWoche(conf2, tag) };
   },
 

@@ -29,7 +29,7 @@ import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataU
 import { DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, vornameVon, DISPO_ALLOW, darfSchreiben, DARF_RECHTE_AENDERN, BILANZ_SECS, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER, droleListe } from "../lib/roles.js";
 import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setPausenregel, normSd, isSakraFn, netMinutes, maByName, rateFor } from "../lib/lohn.js";
 import { PSA_BASE, PSA, SAFE_BASE, SAFE, psaFor, safeFor } from "../lib/psa.js";
-import { FUNKTIONEN, STATUS, MAT_STATUS, packWeek, unpackWeek, emptyBlock, weekEinsaetze, blockDays, computeWeek, allEinsaetze, weekIndexForDate, sakraOf, buildAbsences, isAbsent, nextShifts, buildICS, weekAuslastung, auslastungStufe, AUSLASTUNG_SEUIL_H, noteStufe, aktiveBaustellenNamen, setDurchfuehrung } from "../lib/woche.js";
+import { FUNKTIONEN, STATUS, MAT_STATUS, packWeek, unpackWeek, emptyBlock, weekEinsaetze, blockDays, computeWeek, allEinsaetze, weekIndexForDate, sakraOf, buildAbsences, isAbsent, nextShifts, buildICS, weekAuslastung, auslastungStufe, AUSLASTUNG_SEUIL_H, noteStufe, aktiveBaustellenNamen, setDurchfuehrung, setBestaetigungsTor } from "../lib/woche.js";
 import { planungRepository } from "../data/repositories/planung.js";
 import { queryClient } from "../data/queryClient.js";
 import { useQuery } from "@tanstack/react-query";
@@ -394,7 +394,12 @@ export default function App({account,onSignOut}={}){
     const t=weekIndexForDate({weeks},today0());if(t>=0)setWi(t);
     setAntraegeS(await sGet("state:antraege",[]));
     setHinweiseS(await sGet("state:hinweise",{}));
-    setConfS(await sGet("state:conf",{}));
+    {const c1=await sGet("state:conf",{}),c2=await sGet("state:conf2",{});
+      setConfS(c1);
+      // Porte de confirmation (cahier §2) : sans elle branchée, une Schicht
+      // non confirmée compterait comme avant — la brancher AVANT le premier
+      // rendu des totaux.
+      setBestaetigungsTor({conf:c1,conf2:c2});}
     setWaStateS(await sGet("state:wa",{}));
     setMsgsS(await sGet("state:msgs",[]));
     setLohnS(await sGet("state:lohn",[]));
@@ -444,6 +449,11 @@ export default function App({account,onSignOut}={}){
         lade("app:stammdaten",sd=>setData(d=>d?{...d,stammdaten:normSd(sd)}:d),null,normSd),
         lade("state:antraege",setAntraegeS,[]),lade("state:hinweise",setHinweiseS,{}),
         lade("state:conf",setConfS,{}),lade("state:wa",setWaStateS,{}),
+        // La porte de confirmation relit ses deux cartes à chaque cycle —
+        // une confirmation donnée sur un autre appareil doit compter ICI.
+        (async()=>{if(tout||key==="state:conf"||key==="state:conf2"){
+          const[c1,c2]=await Promise.all([sGet("state:conf",{}),sGet("state:conf2",{})]);
+          setBestaetigungsTor({conf:c1,conf2:c2});}})(),
         lade("state:msgs",setMsgsS,[]),lade("state:lohn",setLohnS,[]),
         lade("state:finanzen",setFinS,null,normFin),lade("state:fuelwk",setFuelwkS,{}),
         lade("state:lohnabschluss",setLohnAbS,{}),lade("state:abschluss",setAbschlussS,{}),
@@ -472,6 +482,7 @@ export default function App({account,onSignOut}={}){
   const setAntraege=(v)=>{setAntraegeS(v);sSet("state:antraege",v);};
   const setHinweise=(v)=>{setHinweiseS(v);sSet("state:hinweise",v);};
   const setConf=(v)=>{setConfS(v);sSet("state:conf",v);
+    setBestaetigungsTor({conf:v}); // la porte voit la projection v1 fraîche
     queryClient.invalidateQueries({queryKey:["bestaetigung"]});}; // P2 : tri-état à jour (Wochenboard/MA)
   const setWaState=(v)=>{setWaStateS(v);sSet("state:wa",v);};
   const setMsgs=(v)=>{setMsgsS(v);sSet("state:msgs",v);};

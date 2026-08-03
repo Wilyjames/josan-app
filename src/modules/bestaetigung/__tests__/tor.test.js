@@ -1,0 +1,160 @@
+// ============================================================
+//  LA PORTE DE CONFIRMATION — cahier §2 (25.07)
+//
+//  « Un Mitarbeiter ne doit être pris en compte que s'il a confirmé sa
+//    Schicht. [...] ses heures ne doivent pas être calculées ; il ne doit pas
+//    apparaître dans le Lohn, les statistiques, les bilans ou les
+//    Leistungsnachweise ; il ne peut pas faire une Tank-Anfrage. »
+//
+//  Et les deux garde-fous qui vont avec :
+//  · « Une ancienne confirmation ne doit jamais confirmer automatiquement
+//      les futures planifications. »
+//  · « Après la fin de la Schicht, le Mitarbeiter ne peut plus la confirmer
+//      lui-même. Seul l'Einsatzleiter peut confirmer rétroactivement. »
+// ============================================================
+import { describe, it, expect, afterEach } from "vitest";
+import {
+  emptyBlock, weekEinsaetze, computeWeek, setBestaetigungsTor,
+  BESTAETIGUNG_PFLICHT_AB, schnappschuss, fingerprint,
+} from "../../../lib/woche.js";
+import { wochenStatus, offeneVon, selbstAntwortErlaubt, schichtEnde, sKey } from "../logic.js";
+
+// Deux mondes : une semaine APRÈS le Stichtag (le régime s'applique), une
+// semaine AVANT (le passé payé reste payé — on ne réécrit pas des salaires).
+const MONTAG_NEU = new Date("2026-08-10T00:00:00.000Z").toISOString();
+const MONTAG_ALT = new Date("2026-07-13T00:00:00.000Z").toISOString();
+
+function mkWeek(monday, tag) {
+  const b = emptyBlock();
+  b.titles[0] = "Speyer Bf";
+  b.days[0] = { ...b.days[0], uhrzeit: "07:00-15:00", kunde: "DB Netz", anr: "A-1" };
+  b.pers = [{ perDay: Array(7).fill(null).map(() => ({ funktion: "", gemeldet: "", abgerechnet: "", auto: "" })) }];
+  b.pers[0].perDay[0] = { funktion: "100 SI", gemeldet: "Max Muster", abgerechnet: "", auto: "" };
+  return { tag, monday, blocks: [b] };
+}
+
+// L'Einsatz vu PORTE DÉBRANCHÉE — pour construire des confirmations exactes.
+function ohneTor(week) {
+  setBestaetigungsTor(null);
+  return weekEinsaetze(week)[0];
+}
+function conf2Fuer(week, e, status = "bestaetigt") {
+  const snap = schnappschuss(e, week.monday);
+  return { [`${week.tag}_${e.name}`]: { ts: "2026-08-05T08:00:00Z", schichten: {
+    [sKey(e)]: { st: status, ts: "2026-08-05T08:00:00Z", quelle: "app", v: fingerprint(snap), snap } } } };
+}
+
+afterEach(() => setBestaetigungsTor(null));
+
+describe("La porte : sans confirmation, rien ne remonte", () => {
+  it("porte débranchée (tests/outillage) : comportement historique intact", () => {
+    const e = weekEinsaetze(mkWeek(MONTAG_NEU, "10.08-16.08"))[0];
+    expect(e.wirk.zaehlt, "sans porte, la Schicht compte comme avant").toBe(true);
+  });
+
+  it("porte branchée, aucune réponse : ni heure, ni paie, ni carburant", () => {
+    const w = mkWeek(MONTAG_NEU, "10.08-16.08");
+    setBestaetigungsTor({ conf: {}, conf2: {} });
+    const e = weekEinsaetze(w)[0];
+    expect(e.wirk.zaehlt, "① pas d'heure").toBe(false);
+    expect(e.wirk.lohn, "② pas de paie").toBe(false);
+    expect(e.wirk.fuel, "③ pas de Tank-Anfrage").toBe(false);
+    expect(e.wirk.label).toBe("Nicht bestätigt");
+    expect(e.unbestaetigt, "④ mais la Schicht reste désignée confirmable").toBe(true);
+    expect(computeWeek(w).net, "⑤ la Wochenbilanz ne voit rien").toBe(0);
+  });
+
+  it("AVANT le Stichtag, le passé reste ce qu'il était — on ne réécrit pas des salaires versés", () => {
+    const w = mkWeek(MONTAG_ALT, "13.07-19.07");
+    setBestaetigungsTor({ conf: {}, conf2: {} });
+    expect(weekEinsaetze(w)[0].wirk.zaehlt).toBe(true);
+    expect(BESTAETIGUNG_PFLICHT_AB, "le Stichtag est daté, écrit, assumé").toBe("2026-08-04");
+  });
+
+  it("confirmée à la version courante : tout compte", () => {
+    const w = mkWeek(MONTAG_NEU, "10.08-16.08");
+    const e0 = ohneTor(w);
+    setBestaetigungsTor({ conf: {}, conf2: conf2Fuer(w, e0) });
+    const e = weekEinsaetze(w)[0];
+    expect(e.wirk.zaehlt).toBe(true);
+    expect(e.wirk.fuel).toBe(true);
+    expect(e.unbestaetigt).toBeUndefined();
+  });
+
+  it("confirmée PUIS déplacée : la règle verte reprend la main — à re-confirmer", () => {
+    const w = mkWeek(MONTAG_NEU, "10.08-16.08");
+    const conf2 = conf2Fuer(w, ohneTor(w));
+    w.blocks[0].days[0].uhrzeit = "12:00-20:00"; // l'Einsatzleiter déplace la garde
+    setBestaetigungsTor({ conf: {}, conf2 });
+    expect(weekEinsaetze(w)[0].wirk.zaehlt,
+      "un oui donné pour 07:00 ne vaut pas pour 12:00").toBe(false);
+  });
+
+  it("refusée : ne compte évidemment pas", () => {
+    const w = mkWeek(MONTAG_NEU, "10.08-16.08");
+    setBestaetigungsTor({ conf: {}, conf2: conf2Fuer(w, ohneTor(w), "abgelehnt") });
+    expect(weekEinsaetze(w)[0].wirk.zaehlt).toBe(false);
+  });
+
+  it("Storniert reste Storniert — la porte ne maquille pas un autre statut", () => {
+    const w = mkWeek(MONTAG_NEU, "10.08-16.08");
+    w.blocks[0].days[0].status = "Storniert";
+    setBestaetigungsTor({ conf: {}, conf2: {} });
+    const e = weekEinsaetze(w)[0];
+    expect(e.wirk.label).toBe("Storniert");
+    expect(e.unbestaetigt, "un Storniert n'est pas « à confirmer »").toBeUndefined();
+  });
+});
+
+describe("La vieille confirmation ne couvre jamais l'avenir", () => {
+  it("une entrée v1 « semaine entière » SANS tri-état couvre sa semaine (données historiques)", () => {
+    const w = mkWeek(MONTAG_NEU, "10.08-16.08");
+    setBestaetigungsTor({ conf: { [`${w.tag}_Max Muster`]: "2026-08-05T08:00:00Z" }, conf2: {} });
+    expect(weekEinsaetze(w)[0].wirk.zaehlt).toBe(true);
+  });
+
+  it("mais dès qu'un tri-état existe, une Schicht AJOUTÉE APRÈS repart à zéro", () => {
+    const w = mkWeek(MONTAG_NEU, "10.08-16.08");
+    const conf2 = conf2Fuer(w, ohneTor(w));
+    // Le planificateur ajoute une DEUXIÈME journée après la confirmation.
+    w.blocks[0].days[2] = { ...w.blocks[0].days[2], uhrzeit: "07:00-15:00", kunde: "DB Netz", anr: "A-1" };
+    w.blocks[0].pers[0].perDay[2] = { funktion: "100 SI", gemeldet: "Max Muster", abgerechnet: "", auto: "" };
+    setBestaetigungsTor({ conf: { [`${w.tag}_Max Muster`]: "2026-08-05T08:00:00Z" }, conf2 });
+    const eins = weekEinsaetze(w);
+    expect(eins.find((e) => e.tag === 0).wirk.zaehlt, "① la confirmée compte").toBe(true);
+    expect(eins.find((e) => e.tag === 2).wirk.zaehlt, "② l'ajoutée ne compte PAS").toBe(false);
+    // …et côté liste de Bestätigung, elle est OFFEN, à confirmer séparément.
+    const map = wochenStatus(w, { [`${w.tag}_Max Muster`]: "2026-08-05T08:00:00Z" }, conf2);
+    expect(map.get(eins.find((e) => e.tag === 2).id).st).toBe("offen");
+  });
+
+  it("PAS de deadlock : la Schicht bloquée par la porte reste dans la liste à confirmer", () => {
+    const w = mkWeek(MONTAG_NEU, "10.08-16.08");
+    setBestaetigungsTor({ conf: {}, conf2: {} });
+    const map = wochenStatus(w, {}, {});
+    expect(map.size, "① elle apparaît dans wochenStatus").toBe(1);
+    expect(offeneVon(w, "Max Muster", map), "② et dans les offene du MA").toHaveLength(1);
+  });
+});
+
+describe("Après la fin de la Schicht, le MA ne se confirme plus lui-même", () => {
+  const w = mkWeek(MONTAG_NEU, "10.08-16.08");
+  const e = { tag: 0, von: "07:00", bis: "15:00" };
+
+  it("avant la fin : le MA répond librement", () => {
+    expect(selbstAntwortErlaubt(e, w.monday, new Date("2026-08-09T12:00:00Z"))).toBe(true);
+  });
+  it("après la fin : la main passe à l'Einsatzleitung", () => {
+    expect(selbstAntwortErlaubt(e, w.monday, new Date("2026-08-11T00:00:00Z"))).toBe(false);
+  });
+  it("une garde de nuit finit LE LENDEMAIN — pas à minuit", () => {
+    const nacht = { tag: 0, von: "22:00", bis: "06:00" };
+    const ende = schichtEnde(nacht, w.monday);
+    const tagsdrauf = new Date(ende.getTime() - 3600000); // 1 h avant la fin réelle
+    expect(selbstAntwortErlaubt(nacht, w.monday, tagsdrauf)).toBe(true);
+  });
+  it("sans horaire, on ne bloque personne", () => {
+    expect(selbstAntwortErlaubt({ tag: 0, von: "", bis: "" }, w.monday)).toBe(true);
+    expect(schichtEnde({ tag: 0, von: "", bis: "" }, null)).toBeNull();
+  });
+});

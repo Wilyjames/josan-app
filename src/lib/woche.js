@@ -19,6 +19,46 @@ export function durchfuehrungStatus(weekTag,name,block,tag,pi){
   return (e&&e.st)||"offen";}
 const NICHT_DURCHGEFUEHRT={zaehlt:false,lohn:false,zuschl:false,fuel:false,pending:false,label:"Nicht durchgeführt"};
 
+// ---------- Bestätigungs-Tor (cahier §2 25.07 : « Un Mitarbeiter ne doit être
+// pris en compte que s'il a confirmé sa Schicht ») ----------
+// Une Schicht NON CONFIRMÉE ne produit RIEN : ni heure, ni ligne de paie, ni
+// LN, ni droit à une Tank-Anfrage. La porte vit ici, à la source de toutes les
+// listes d'Einsätze — même procédé que la Durchführung ci-dessus.
+//
+// Le STICHTAG protège le passé : des mois de planification ont été payés sans
+// ce régime ; les re-juger effacerait rétroactivement des salaires versés.
+// Avant le Stichtag, l'ancien monde ; à partir de lui, rien sans confirmation.
+export const BESTAETIGUNG_PFLICHT_AB="2026-08-04";
+let TOR=null; // null = porte débranchée (le test unitaire choisit son monde)
+/** Branche la porte : {conf, conf2, ab}. Fusionne avec l'état connu (on peut
+ *  ne rafraîchir que conf OU conf2) ; `null` débranche. */
+export function setBestaetigungsTor(t){TOR=t?{...(TOR||{}),...t}:null;}
+export function schnappschuss(e,monday){const dd=monday?dayDate(monday,e.tag):null;
+  return{d:dd?isoDay(dd):"",u:e.uhrzeit||"",b:e.baustelle||"",t:e.tp||""};}
+export const fingerprint=(snap)=>snap?`${snap.d}|${snap.u}|${snap.b}|${snap.t}`:"";
+const NICHT_BESTAETIGT={zaehlt:false,lohn:false,zuschl:false,fuel:false,pending:false,label:"Nicht bestätigt"};
+function torBestaetigt(weekTag,e,monday){
+  if(!TOR)return true;
+  const dd=monday?dayDate(monday,e.tag):null;
+  if(!dd||isoDay(dd)<(TOR.ab||BESTAETIGUNG_PFLICHT_AB))return true; // Bestand geschützt
+  const wk=(TOR.conf2||{})[`${weekTag}_${e.name}`];
+  const proSchicht=(wk&&wk.schichten)||{};
+  const per=proSchicht[`b${e.block}:t${e.tag}:p${e.pi}`]||proSchicht[`b${e.block}:t${e.tag}`]||null;
+  const legacyVal=(TOR.conf||{})[`${weekTag}_${e.name}`];
+  const legacyTs=typeof legacyVal==="string"&&legacyVal?legacyVal.split("|")[0]:"";
+  let E=per;
+  // Cahier §2 : « Une ancienne confirmation ne doit jamais confirmer
+  // automatiquement les futures planifications. » Une entrée v1 « semaine
+  // entière » ne couvre donc JAMAIS une Schicht absente d'une entrée
+  // tri-état existante — celle-là a été ajoutée APRÈS, elle repart à zéro.
+  if(!E&&legacyTs&&!Object.keys(proSchicht).length)E={st:"bestaetigt",ts:legacyTs,v:null,snap:null};
+  else if(E&&legacyTs&&String(legacyTs)>String(E.ts||""))E={st:"bestaetigt",ts:legacyTs,v:null,snap:null};
+  if(!E||E.st!=="bestaetigt")return false;
+  // Règle verte : bestätigt ne vaut qu'à la VERSION confirmée du Schicht.
+  if(E.v!=null&&E.snap&&fingerprint(schnappschuss(e,monday))!==E.v)return false;
+  return true;
+}
+
 // Wortlaut 25.07 : « toutes les fonctions doivent avoir les numéro comme dans
 // ce pdf ». La liste vit désormais dans lib/funktionen.js, avec son catalogue
 // officiel (code + kürzel) et la reconnaissance des anciennes orthographes —
@@ -61,12 +101,19 @@ export function weekEinsaetze(week){const out=[];if(!week)return out;
     b.pers.forEach((p,pi)=>{const pd=p.perDay[d];
       const gm=clean(pd.gemeldet),ab=clean(pd.abgerechnet);
       const name=ab||gm;if(!name)return;
-      out.push({id:`${week.tag}_${bi}_${d}_${pi}`,tag:d,name,gm,ab,funktion:normFunktion(pd.funktion),von,bis,
+      const e={id:`${week.tag}_${bi}_${d}_${pi}`,tag:d,name,gm,ab,funktion:normFunktion(pd.funktion),von,bis,
         net:(von&&bis)?netMinutes(von,bis):0,baustelle:(b.titles[d]||b.titles.find(Boolean)||"—"),
         kunde:D.kunde,anr:clean(D.anr),tp:D.tp||"",ap:D.ap||"",auto:isX(pd.auto),ln:isX(D.ln),lo:isX(D.lo),re:isX(D.re),
-        status:D.status,kritisch:clean(D.kritisch).toUpperCase()==="JA",block:bi,pi,uhrzeit:D.uhrzeit,
-        wirk:durchfuehrungStatus(week.tag,name,bi,d,pi)==="nicht_durchgefuehrt"
-          ?NICHT_DURCHGEFUEHRT:statusWirkung(D.status)});});}});
+        status:D.status,kritisch:clean(D.kritisch).toUpperCase()==="JA",block:bi,pi,uhrzeit:D.uhrzeit,wirk:null};
+      const nd=durchfuehrungStatus(week.tag,name,bi,d,pi)==="nicht_durchgefuehrt";
+      const basis=nd?NICHT_DURCHGEFUEHRT:statusWirkung(D.status);
+      // La porte ne juge que ce qui compterait : un Storniert reste Storniert.
+      // `unbestaetigt` garde la Schicht VISIBLE pour être confirmée — sans ce
+      // drapeau, exclue des listes de Bestätigung, elle ne pourrait plus
+      // jamais le devenir.
+      if(!nd&&basis.zaehlt&&!torBestaetigt(week.tag,e,week.monday)){e.wirk=NICHT_BESTAETIGT;e.unbestaetigt=true;}
+      else e.wirk=basis;
+      out.push(e);});}});
   return out;}
 export function blockDays(week){const out=[];if(!week)return out;
   week.blocks.forEach((b,bi)=>{for(let d=0;d<7;d++){const D=b.days[d];
@@ -79,7 +126,9 @@ export function computeWeek(week,nameOf){const E0=weekEinsaetze(week),BD=blockDa
   E.forEach(e=>{const n=nm(e);perMA[n]=perMA[n]||{count:0,net:0,fns:new Set()};perMA[n].count++;perMA[n].net+=e.net;
     if(e.funktion){perMA[n].fns.add(e.funktion);perFn[e.funktion]=perFn[e.funktion]||{count:0,net:0};perFn[e.funktion].count++;perFn[e.funktion].net+=e.net;}});
   BD.forEach(b=>{if(b.status)status[b.status]=(status[b.status]||0)+1;});
-  const dk={};E.forEach(e=>{if(!e.gm)return;const k=`${e.gm}|${e.tag}`;(dk[k]=dk[k]||[]).push(e);});
+  // Doppelschicht : se juge sur le PLAN (une double réservation doit se voir
+  // avant même la confirmation), pas seulement sur ce qui compte déjà.
+  const dk={};E0.filter(e=>e.wirk.zaehlt||e.unbestaetigt).forEach(e=>{if(!e.gm)return;const k=`${e.gm}|${e.tag}`;(dk[k]=dk[k]||[]).push(e);});
   const doppel=Object.entries(dk).filter(([,l])=>l.length>1).map(([k,list])=>({name:k.split("|")[0],tag:+k.split("|")[1],list}));
   const pend=BD.filter(b=>statusWirkung(b.status).pending);
   return{schichten:E.length,net:E.reduce((s,e)=>s+e.net,0),bstTage:BD.length,maCount:new Set(E.map(e=>nm(e))).size,
@@ -101,7 +150,9 @@ export function sakraOf(week,bi,d,sd,eins){
 // Netto-Minuten je Mitarbeiter in der ANGEZEIGTEN Woche (nur zählende Einsätze,
 // gleiche Namens-Konvention wie weekEinsaetze/monthH: Abgerechnet, sonst Gemeldet).
 export function weekAuslastung(week){const m={};
-  weekEinsaetze(week).forEach(e=>{if(e.wirk.zaehlt)m[e.name]=(m[e.name]||0)+e.net;});return m;}
+  // Charge PLANIFIÉE : une Schicht pas encore confirmée pèse déjà sur la
+  // semaine du MA — l'assistant ne doit pas surplanifier en attendant le vert.
+  weekEinsaetze(week).forEach(e=>{if(e.wirk.zaehlt||e.unbestaetigt)m[e.name]=(m[e.name]||0)+e.net;});return m;}
 // Ampel zur Wochen-Auslastung. Referenz ArbZG §3: max. Ø 48 h/Woche.
 // grün < warnH · orange warnH..seuil · rot >= seuil.  Eingabe: Minuten.
 export const AUSLASTUNG_SEUIL_H=48;
@@ -115,7 +166,9 @@ export function noteStufe(note){if(note==null||note==="")return null;
 // ---------- Ruhezeit-Radar (V11): < 11 h zwischen Schichtende und nächstem Beginn ----------
 export function ruheVerstoesse(data,fromD,toD){
   const out=[];const byName={};
-  allEinsaetze(data).forEach(e=>{if(!e.wirk.zaehlt||!e.monday)return;
+  // Une Schicht pas encore confirmée reste PLANIFIÉE : le repos entre deux
+  // gardes se juge sur le plan, pas sur la paie — la sécurité n'attend pas.
+  allEinsaetze(data).forEach(e=>{if(!(e.wirk.zaehlt||e.unbestaetigt)||!e.monday)return;
     const d=dayDate(e.monday,e.tag);if(!d)return;
     const a=parseHM(e.von||""),b=parseHM(e.bis||"");if(a==null||b==null)return;
     const s=new Date(d.getTime()+a*60000);let en=new Date(d.getTime()+b*60000);
@@ -137,7 +190,9 @@ export const isAbsent=(abs,name,date)=>date?abs.get(`${name}|${isoDay(date)}`):n
 
 // ---------- ICS (mit Treffpunkt & Ansprechpartner) ----------
 export function nextShifts(data,name,now=new Date()){
-  return allEinsaetze(data).filter(e=>e.name===name&&e.monday&&e.wirk.zaehlt).map(e=>{
+  // Le MA doit VOIR ses Schichten planifiées même avant de les confirmer —
+  // sinon il ne saurait pas quoi confirmer. Seule la PAIE attend la porte.
+  return allEinsaetze(data).filter(e=>e.name===name&&e.monday&&(e.wirk.zaehlt||e.unbestaetigt)).map(e=>{
     const d=dayDate(e.monday,e.tag);const[von]=splitUhrzeit(e.uhrzeit);const t=parseHM(von||"07:00");
     const start=new Date(d);start.setHours(Math.floor(t/60),t%60,0,0);return{...e,start};})
     .filter(e=>e.start>=new Date(now.getTime()-6*36e5)).sort((a,b)=>a.start-b.start);}

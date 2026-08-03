@@ -35,6 +35,12 @@ Une Schicht non confirmée ne produit ni heure, ni ligne de paie, ni LN, ni droi
 demande de carburant. Après la fin de la Schicht, seul l'Einsatzleiter peut confirmer
 rétroactivement. Et une confirmation d'hier ne confirme jamais ce qu'on ajoute demain.
 
+**1.4 · Gelöscht = cascade automatique, documentée** *(Wortlaut 04.08, n° 40)*.
+Une Schicht/Baustelle supprimée entraîne TOUT ce qui s'y rattache, partout, sans
+nettoyage manuel d'un admin — et seul l'historique de suppression reste archivé.
+Auditer et compléter `lib/baustelleCascade.js` jusqu'à couvrir tout (confirmations,
+LN, Tankbelege, matériel, chat, notifications, Durchführung, Ist, Hinweise, stats).
+
 ### Bloc 2 — L'ARGENT (le plus coûteux si c'est faux)
 
 **2.1 · Grundlohn individuel + Zusatz par fonction.**
@@ -53,10 +59,11 @@ Deux calculs qui ne se mélangent jamais, même pour la même personne. Le burea
 le Lohnmanager saisit et valide, pas l'Einsatztabelle.
 
 **2.4 · Le Nachweis mensuel, par Mitarbeiter.**
-Le formulaire vide de Wilfrid devient le gabarit : l'app le remplit avec les valeurs de
-chacun. Colonnes : Arbeitstage, Arbeitsstunden, Funktionen, Baustellen, Grundlohn,
-Funktionszusätze, UP, Krank, Urlaub, Feiertag, ÜZ, NZ, SZ, FZ, AZK (Aufbau/Abbau/Vormonat/
-Neu), VMA, Lohnkosten gesamt, Lohnkosten Std. & Zulagen.
+Le template VIDE est livré (04.08) : `docs/vorlagen/Vorlage_Nachweis_leer.pdf`, décodé
+cellule par cellule dans `docs/VORLAGE-NACHWEIS.md` — en-tête, damier des compteurs par
+code, tableau journalier (als/von/bis/Pause/Std./ÜZ/NZ/SZ/FZ/Baustelle/VMA), panneau
+Lohnkosten avec les taux imprimés (ÜZ 25 % · NZ 25 % · SZ 50 % · FZ 100 %), chaîne AZK
+(NEU = Vormonat + Aufbau − Abbau). L'app le génère rempli des valeurs de chacun.
 
 **2.5 · Lohnsteuerklasse 1 à 6**, et les congés reportés remis à zéro le **30 mars**.
 
@@ -108,6 +115,14 @@ de perdu quand on rouvre un ancien planning.
 **5.2 · Aufgabenverwaltung** : attribution simple, priorité, échéance, pièces jointes.
 **5.3 · Menus** : Material / Material QR / Lohn / Lohn automatisch / Lohnmonat /
 Stundenlohn se recoupent — les regrouper, une fonction à un seul endroit.
+
+### Contrôle transversal — à chaque bloc *(Wortlaut 04.08, n° 39)*
+
+**Synchronicité & Echtzeit.** Toute modification se reflète immédiatement dans les
+modules concernés, sans double saisie ni rechargement manuel. À vérifier à CHAQUE
+livraison, pas une fois à la fin. **Notifications optimisées** : bonnes personnes,
+bon moment, zéro doublon, actionnables (le clic ouvre la chose visée), remplacement
+des anciennes quand elles portent sur le même objet.
 
 ## Comment je travaille
 
