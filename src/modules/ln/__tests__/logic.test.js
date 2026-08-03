@@ -20,7 +20,7 @@ function mkWeek(tag = "13.07-19.07.26", monday = new Date(2026, 6, 13)) {
   b1.days[0] = { ...b1.days[0], uhrzeit: "07:00-19:00", kunde: "InfraGo" };
   b1.days[1] = { ...b1.days[1], uhrzeit: "07:00-17:00", kunde: "InfraGo", ln: "X" };
   b1.pers = [mkPers(), mkPers()];
-  b1.pers[0].perDay[0] = { funktion: "100 SiPO", gemeldet: "Anna", abgerechnet: "", auto: "X" };
+  b1.pers[0].perDay[0] = { funktion: "100 SI", gemeldet: "Anna", abgerechnet: "", auto: "X" };
   b1.pers[1].perDay[0] = { funktion: "150 SA", gemeldet: "Ben", abgerechnet: "", auto: "" };
   b1.pers[1].perDay[1] = { funktion: "150 SA", gemeldet: "Ben", abgerechnet: "", auto: "" };
   const b2 = emptyBlock();
@@ -68,7 +68,7 @@ describe("istSakra — éligibilité du Bereich", () => {
   it("vrai pour un porteur de fonction Sakra, faux sinon", () => {
     const data = mkData();
     expect(istSakra(data, "Ben")).toBe(true);   // 150 SA
-    expect(istSakra(data, "Anna")).toBe(false); // 100 SiPO
+    expect(istSakra(data, "Anna")).toBe(false); // 100 SI
     expect(istSakra(data, "Niemand")).toBe(false);
     expect(istSakra(null, "Ben")).toBe(false);
   });
@@ -91,11 +91,11 @@ describe("sakraSchichten — Schichten dont le Sakra est ce MA", () => {
 
 describe("maSchichten — source (b) : LN d'un Mitarbeiter non-Sakra", () => {
   it("liste les Schichten où le MA participe sans être le Sakra désigné", () => {
-    // Anna (100 SiPO) est dans l'équipe de Kaiserslautern Mo, Ben en est le Sakra.
+    // Anna (100 SI) est dans l'équipe de Kaiserslautern Mo, Ben en est le Sakra.
     const anna = maSchichten(mkData(), "Anna");
     expect(anna.map((s) => s.key)).toEqual(["13.07-19.07.26|0|0"]);
     expect(anna[0].sakra).toBe("Ben"); // le Sakra désigné reste Ben
-    expect(anna[0].funktion).toBe("100 SiPO");
+    expect(anna[0].funktion).toBe("100 SI");
   });
   it("n'inclut PAS les Schichten dont le MA est le Sakra (déjà dans sakraSchichten)", () => {
     // Ben est Sakra sur ses 2 Schichten Kaiserslautern → maSchichten vide.
@@ -204,7 +204,7 @@ function mkWeekOhneSakra(tag = "20.07-26.07.26", monday = new Date(2026, 6, 20))
   b.titles[0] = "Speyer Bf";
   b.days[0] = { ...b.days[0], uhrzeit: "07:00-17:00", kunde: "InfraGo" };
   b.pers = [mkPers(), mkPers()];
-  b.pers[0].perDay[0] = { funktion: "100 SiPO", gemeldet: "Anna", abgerechnet: "", auto: "" };
+  b.pers[0].perDay[0] = { funktion: "100 SI", gemeldet: "Anna", abgerechnet: "", auto: "" };
   b.pers[1].perDay[0] = { funktion: "200 ARB", gemeldet: "Carl", abgerechnet: "", auto: "" };
   return { tag, monday: monday.toISOString(), blocks: [b] };
 }
@@ -216,7 +216,7 @@ function mkWeekZweiSakras(tag = "27.07-02.08.26", monday = new Date(2026, 6, 27)
   b.pers = [mkPers(), mkPers(), mkPers()];
   b.pers[0].perDay[0] = { funktion: "150 SA", gemeldet: "Ben", abgerechnet: "", auto: "" };
   b.pers[1].perDay[0] = { funktion: "175 SA W", gemeldet: "Dora", abgerechnet: "", auto: "" };
-  b.pers[2].perDay[0] = { funktion: "100 SiPO", gemeldet: "Anna", abgerechnet: "", auto: "" };
+  b.pers[2].perDay[0] = { funktion: "100 SI", gemeldet: "Anna", abgerechnet: "", auto: "" };
   return { tag, monday: monday.toISOString(), blocks: [b] };
 }
 
@@ -252,14 +252,14 @@ describe("responsabilité LN (Wortlaut 24.07)", () => {
   });
 
   it("istLnZustaendig applique la règle sur une équipe isolée", () => {
-    const team = [{ name: "Ben", funktion: "150 SA" }, { name: "Anna", funktion: "100 SiPO" }];
+    const team = [{ name: "Ben", funktion: "150 SA" }, { name: "Anna", funktion: "100 SI" }];
     expect(istLnZustaendig(team, "Ben")).toBe(true);
     expect(istLnZustaendig(team, "Anna")).toBe(false);
-    const ohne = [{ name: "Anna", funktion: "100 SiPO" }, { name: "Carl", funktion: "200 ARB" }];
+    const ohne = [{ name: "Anna", funktion: "100 SI" }, { name: "Carl", funktion: "200 ARB" }];
     expect(istLnZustaendig(ohne, "Anna")).toBe(true);
     expect(istLnZustaendig(ohne, "Carl")).toBe(true);
     // « 300 SAS » (Sicherungsaufsicht) n'est PAS un Sakra — piège classique.
-    const sas = [{ name: "Emil", funktion: "300 SAS" }, { name: "Anna", funktion: "100 SiPO" }];
+    const sas = [{ name: "Emil", funktion: "300 SAS" }, { name: "Anna", funktion: "100 SI" }];
     expect(istLnZustaendig(sas, "Emil")).toBe(true);   // aucun Sakra → toute l'équipe
     expect(istLnZustaendig(sas, "Anna")).toBe(true);
   });

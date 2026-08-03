@@ -40,6 +40,8 @@ rétroactivement. Et une confirmation d'hier ne confirme jamais ce qu'on ajoute 
 **2.1 · Grundlohn individuel + Zusatz par fonction.**
 15 €/h de base, +1 € Bahnerder, +2 € ATWS. Et **aucun** Zusatz sur UP, Krank, Urlaub,
 Feiertag — ces heures se paient au Grundlohn nu.
+*(Wortlaut 04.08, n° 37 : les montants se règlent DANS L'APP — Grundlohn par
+Mitarbeiter, Zusatz par code de fonction, tenus par le Lohn-Manager. Rien en dur.)*
 
 **2.2 · Vertragsarten et AZK.**
 Geringfügig 36 h (SAKRA) ou 40 h, Teilzeit 80/100 h avec ou sans Zuschläge, Werkstudent
@@ -92,6 +94,12 @@ la Schicht.
 planification, ni libération du salaire. Les échéances visibles dans les trois écrans.
 Urlaubsantrag : modèle téléchargeable, rempli, redéposé, suivi (eingereicht → in Prüfung →
 genehmigt / abgelehnt).
+
+**4.6 · Baustellen-Postfach restructuré, en osmose** *(Wortlaut 04.08, n° 36)*.
+Repenser la structure du Postfach de chaque chantier — les pièces (LN, Rechnungen,
+Tankbelege, documents) rangées par période et par type, lisibles d'un coup d'œil — et
+le brancher des deux sens : tout ce qu'un module produit pour un chantier s'y retrouve
+sans double saisie, tout ce qui s'y décide se reflète chez les modules concernés.
 
 ### Bloc 5 — LA FORME
 

@@ -431,3 +431,39 @@ titre que le reste de ce fichier ; le plan d'exécution est dans **docs/PLAN-CAH
 Pièce jointe : `Vorlage_Nachweis.pdf` (exemplaire REMPLI, Mitarbeiterin « Lili », Grundlohn
 15 €/h). C'est le formulaire VIDE qui sert de gabarit : l'app doit le générer rempli des
 valeurs propres à CHAQUE Mitarbeiter, chaque mois.
+
+---
+
+## Directives du 04.08.2026 (pendant l'exécution du cahier)
+
+« je t ai dit que je ne veux que les fonction avec numero de code..c est ca qui remontera au lohn..pas de fonction sans code..ls ancienes fonction sans code doivent etre effacées »
+
+[→ (35) AUCUNE FONCTION SANS CODE, NULLE PART.
+   Le catalogue codé (100 SI … 425 WS HFE) n'est pas seulement la liste des
+   menus : c'est la SEULE écriture admise dans les données. Les anciennes
+   graphies (« 100 SiPO », « ATWS-BED », « HFE », « SA-UV », « Helfer FA »,
+   « Koordinator ») sont EFFACÉES : toute semaine lue est réécrite en écriture
+   officielle (unpackWeek / weekEinsaetze), les barèmes Lohn et les fiches PSA
+   sont re-clés par code, et une chaîne qui ne désigne aucune fonction codée
+   est effacée — rien sans code ne remonte au Lohn. La reconnaissance des
+   vieilles graphies ne survit qu'en interne, comme moteur de migration.]
+
+« meme le baustelle postfach doit etre optimser par raport a sa structure est etre mieuxen osmose avec l reste de l app..ajoute tout dans le cahier de charge »
+
+[→ (36) LE BAUSTELLEN-POSTFACH, RESTRUCTURÉ ET EN OSMOSE.
+   Le Postfach de chaque Baustelle doit être repensé dans sa STRUCTURE
+   (organisation claire des pièces : LN, Rechnungen, Tankbelege, documents,
+   par période et par type) et vivre en OSMOSE avec le reste de l'app :
+   ce que les autres modules produisent pour un chantier doit s'y retrouver
+   sans double saisie, et ce qui s'y passe doit se refléter chez les modules
+   concernés. Intégré au cahier des charges, Bloc 4.]
+
+« * dire quel Grundlohn et quel Zusatz s'appliquent réellement à chaque fonction — je mets la mécanique en place, les montants sont les siens. ca doit etre configurable dans l app pour chaque mitarbeiter »
+
+[→ (37) LES MONTANTS SE RÈGLENT DANS L'APP, PAR MITARBEITER.
+   Le Grundlohn est INDIVIDUEL : un écran de réglage par Mitarbeiter, dans
+   l'app, tenu par le Lohn-Manager. Le Funktionszusatz se règle par CODE de
+   fonction (250 BE +1 €, 400 ATWS B +2 €, …) et s'ajoute au Grundlohn
+   individuel de celui qui exerce la fonction. Aucun montant n'est codé en
+   dur : la mécanique vit dans le code, les chiffres vivent dans les
+   réglages. Bloc 2.1 du plan.]

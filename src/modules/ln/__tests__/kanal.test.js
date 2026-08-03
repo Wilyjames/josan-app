@@ -10,7 +10,7 @@ import {
 
 const mkPers = () => ({ perDay: Array(7).fill(null).map(() => ({ funktion: "", gemeldet: "", abgerechnet: "", auto: "" })) });
 
-/** Semaine : Ben (Sakra 150 SA) sur deux jours + Anna (Sakra 100 SiPO). Ben
+/** Semaine : Ben (Sakra 150 SA) sur deux jours + Anna (Sakra 100 SI). Ben
  *  apparaît deux fois → doit être dédupliqué. Anna est Sakra ; Carl (ARB) non. */
 function mkWeek() {
   const b = emptyBlock();

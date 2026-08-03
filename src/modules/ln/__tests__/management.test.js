@@ -30,7 +30,7 @@ function mkWeek(tag = "13.07-19.07.26", monday = new Date(2026, 6, 13)) {
   b0.days[0] = { ...b0.days[0], uhrzeit: "07:00-19:00", kunde: "InfraGo", ap: "Hr. Weber · 0170 5551212" };
   b0.days[1] = { ...b0.days[1], uhrzeit: "07:00-17:00", kunde: "InfraGo", ln: "X", re: "X" };
   b0.pers = [mkPers(), mkPers()];
-  b0.pers[0].perDay[0] = { funktion: "100 SiPO", gemeldet: "Anna", abgerechnet: "", auto: "X" };
+  b0.pers[0].perDay[0] = { funktion: "100 SI", gemeldet: "Anna", abgerechnet: "", auto: "X" };
   b0.pers[1].perDay[0] = { funktion: "150 SA", gemeldet: "Ben", abgerechnet: "", auto: "" };
   b0.pers[1].perDay[1] = { funktion: "150 SA", gemeldet: "Ben", abgerechnet: "", auto: "" };
   const b1 = emptyBlock();

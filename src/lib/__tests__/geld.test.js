@@ -14,8 +14,8 @@ function mkData() {
     pers: [mkPers()], mat: [],
   };
   b.days[0] = { ...b.days[0], uhrzeit: "07:00 - 15:00", kunde: "DB Netz", anr: "A123" };
-  b.pers[0].perDay[0] = { funktion: "100 SiPO", gemeldet: "Max Muster", abgerechnet: "", auto: "x" };
-  const sd = normSd({ mitarbeiter: [{ id: "m1", name: "Max Muster" }], loehne: { m1: { std: 18, "100 SiPO": 21 } } });
+  b.pers[0].perDay[0] = { funktion: "100 SI", gemeldet: "Max Muster", abgerechnet: "", auto: "x" };
+  const sd = normSd({ mitarbeiter: [{ id: "m1", name: "Max Muster" }], loehne: { m1: { std: 18, "100 SI": 21 } } });
   return { weeks: [{ tag: "13.07-19.07.26", monday: new Date(2026, 6, 13).toISOString(), blocks: [b] }], stammdaten: sd };
 }
 const EID = "13.07-19.07.26_0_0_0";
@@ -85,8 +85,8 @@ describe("buildGeld — moteur d'appariement facture ↔ Einsatz", () => {
 describe("kostenmodellRechnen — répartition des coûts fixes", () => {
   it("10 €/Einsatztag sur 2 Einsätze même fonction → soll 20, réparti au prorata du net", () => {
     const pe = [
-      { id: "a", funktion: "100 SiPO", name: "Max", net: 450, auto: false, wirk: { fuel: true } },
-      { id: "b", funktion: "100 SiPO", name: "Eva", net: 450, auto: false, wirk: { fuel: true } },
+      { id: "a", funktion: "100 SI", name: "Max", net: 450, auto: false, wirk: { fuel: true } },
+      { id: "b", funktion: "100 SI", name: "Eva", net: 450, auto: false, wirk: { fuel: true } },
     ];
     const r = kostenmodellRechnen({ kostenmodell: [{ betrag: 10, einheit: "tag", funktion: "" }] }, pe, "monat");
     expect(r.zeilen).toHaveLength(1);
@@ -95,7 +95,7 @@ describe("kostenmodellRechnen — répartition des coûts fixes", () => {
     expect(r.kmBy.b).toBeCloseTo(10, 5);
   });
   it("mode 'woche' : les montants mensuels par MA sont pondérés 12/52", () => {
-    const pe = [{ id: "a", funktion: "100 SiPO", name: "Max", net: 450, auto: false, wirk: { fuel: true } }];
+    const pe = [{ id: "a", funktion: "100 SI", name: "Max", net: 450, auto: false, wirk: { fuel: true } }];
     const r = kostenmodellRechnen({ kostenmodell: [{ betrag: 52, einheit: "monat_ma", funktion: "" }] }, pe, "woche");
     expect(r.zeilen[0].soll).toBeCloseTo(12, 5);
   });

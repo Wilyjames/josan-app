@@ -25,12 +25,12 @@ describe("sélection de backend", () => {
 
 describe("Dokumenttypen — catalogue", () => {
   it("ajoute, refuse le doublon de nom (insensible casse), édite", async () => {
-    const t = await verwaltungRepository.dokumentTypSpeichern({ name: "SiPO-Schein", kategorie: "schein", voraussetzungFuerFunktionen: ["100 SiPO"] });
+    const t = await verwaltungRepository.dokumentTypSpeichern({ name: "SiPO-Schein", kategorie: "schein", voraussetzungFuerFunktionen: ["100 SI"] });
     expect(t.id).toBeTruthy();
     await expect(verwaltungRepository.dokumentTypSpeichern({ name: "sipo-schein", kategorie: "schein" }))
       .rejects.toThrow(/bereits vorhanden/);
-    const t2 = await verwaltungRepository.dokumentTypSpeichern({ id: t.id, name: "SiPO-Schein", kategorie: "schein", voraussetzungFuerFunktionen: ["100 SiPO", "325 BÜP"] });
-    expect(t2.voraussetzungFuerFunktionen).toEqual(["100 SiPO", "325 BÜP"]);
+    const t2 = await verwaltungRepository.dokumentTypSpeichern({ id: t.id, name: "SiPO-Schein", kategorie: "schein", voraussetzungFuerFunktionen: ["100 SI", "325 BÜP"] });
+    expect(t2.voraussetzungFuerFunktionen).toEqual(["100 SI", "325 BÜP"]);
     const u = await verwaltungRepository.uebersicht();
     expect(u.dokumentTypen).toHaveLength(1);
   });

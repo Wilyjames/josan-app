@@ -79,11 +79,15 @@ describe("Lire une fonction, quelle que soit son écriture", () => {
     expect(funktionsCode(null)).toBeNull();
   });
 
-  it("normFunktion réécrit proprement, sans jamais effacer l'inconnu", () => {
+  it("normFunktion réécrit en fonction codée — et EFFACE ce qui n'a pas de code", () => {
+    // Wortlaut 04.08 : « je ne veux que les fonctions avec numero de code..
+    // c est ca qui remontera au lohn..pas de fonction sans code..les anciennes
+    // fonctions sans code doivent etre effacées ».
     expect(normFunktion("ATWS-BED"), "l'ancienne devient l'officielle").toBe("400 ATWS B");
     expect(normFunktion("100 SiPO")).toBe("100 SI");
     expect(normFunktion("Chef de chantier"),
-      "une fonction inconnue reste lisible telle quelle").toBe("Chef de chantier");
+      "une chaîne sans code est effacée — rien sans code ne remonte au Lohn").toBe("");
+    expect(normFunktion(""), "le vide reste vide").toBe("");
   });
 });
 

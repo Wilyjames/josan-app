@@ -18,7 +18,7 @@ function mkWeek() {
   b.rechnr = "R-100";
   b.days[0] = { ...b.days[0], uhrzeit: "07:00 - 15:00", kunde: "DB Netz", anr: "A123", ln: "x", status: "" };
   b.pers = [mkPers(), mkPers()];
-  b.pers[0].perDay[0] = { funktion: "100 SiPO", gemeldet: "Max Muster", abgerechnet: "", auto: "x" };
+  b.pers[0].perDay[0] = { funktion: "100 SI", gemeldet: "Max Muster", abgerechnet: "", auto: "x" };
   b.pers[1].perDay[0] = { funktion: "150 SA", gemeldet: "Eva Beispiel", abgerechnet: "Ole Ersatz", auto: "" };
   return { tag: "13.07-19.07.26", monday: new Date(2026, 6, 13).toISOString(), blocks: [b] };
 }
@@ -39,6 +39,24 @@ describe("constantes métier", () => {
     expect(FUNKTIONEN, "l'ancienne graphie disparaît du menu").not.toContain("100 SiPO");
     expect(funktionsCode("100 SiPO"), "…mais reste comprise").toBe("100");
     expect(funktionsCode("SA-UV"), "…comme les trois fonctions hors Nachweis").toBe("150");
+  });
+
+  it("la LECTURE réécrit toute vieille graphie en fonction codée (Wortlaut 04.08)", () => {
+    // « pas de fonction sans code..les anciennes fonctions sans code doivent
+    // etre effacées » — la migration se fait au goulot par lequel passe toute
+    // semaine : unpackWeek (stockage) et weekEinsaetze (calculs).
+    const w = mkWeek();
+    w.blocks[0].pers[0].perDay[0].funktion = "ATWS-BED";       // sans code
+    w.blocks[0].pers[0].perDay[1] = { funktion: "100 SiPO", gemeldet: "Max Muster", abgerechnet: "", auto: "" };
+    w.blocks[0].days[1].uhrzeit = "07:00 - 15:00";
+    const eins = weekEinsaetze(w);
+    expect(eins[0].funktion, "l'ancienne sans code devient l'officielle").toBe("400 ATWS B");
+    expect(eins.find((e) => e.tag === 1).funktion).toBe("100 SI");
+    const zurueck = unpackWeek(packWeek(w));
+    expect(zurueck.blocks[0].pers[0].perDay[0].funktion, "le STOCKAGE aussi est réécrit").toBe("400 ATWS B");
+    // Une chaîne qui ne désigne aucune fonction codée est effacée, pas devinée.
+    w.blocks[0].pers[0].perDay[0].funktion = "Chef de chantier";
+    expect(unpackWeek(packWeek(w)).blocks[0].pers[0].perDay[0].funktion).toBe("");
   });
 
   it("statuts inchangés", () => {
@@ -72,7 +90,7 @@ describe("weekEinsaetze — flatten ; le nom est ABGERECHNET puis repli GEMELDET
     expect(E).toHaveLength(2);
     expect(E[0]).toMatchObject({
       id: "13.07-19.07.26_0_0_0", tag: 0, name: "Max Muster", gm: "Max Muster", ab: "",
-      funktion: "100 SiPO", von: "07:00", bis: "15:00", net: 450,
+      funktion: "100 SI", von: "07:00", bis: "15:00", net: 450,
       baustelle: "Köln Süd", anr: "A123", auto: true, ln: true, re: false,
     });
     expect(E[1].name).toBe("Ole Ersatz"); // abgerechnet prime sur gemeldet
@@ -137,7 +155,7 @@ describe("ruheVerstoesse — repos < 11 h entre deux Schichten", () => {
     const w = mkWeek();
     w.blocks[0].days[1] = { ...w.blocks[0].days[1], uhrzeit: "12:00 - 20:00", kunde: "DB Netz" };
     w.blocks[0].days[0].uhrzeit = "22:00 - 06:00";
-    w.blocks[0].pers[0].perDay[1] = { funktion: "100 SiPO", gemeldet: "Max Muster", abgerechnet: "", auto: "" };
+    w.blocks[0].pers[0].perDay[1] = { funktion: "100 SI", gemeldet: "Max Muster", abgerechnet: "", auto: "" };
     const v = ruheVerstoesse({ weeks: [w] });
     expect(v).toHaveLength(1);
     expect(v[0].name).toBe("Max Muster");
@@ -182,7 +200,7 @@ describe("weekAuslastung — Netto-Minuten je Mitarbeiter de la semaine affiché
   it("cumule plusieurs jours pour le même Mitarbeiter", () => {
     const w = mkWeek();
     w.blocks[0].days[1] = { ...w.blocks[0].days[1], uhrzeit: "07:00 - 15:00", kunde: "DB Netz" };
-    w.blocks[0].pers[0].perDay[1] = { funktion: "100 SiPO", gemeldet: "Max Muster", abgerechnet: "", auto: "" };
+    w.blocks[0].pers[0].perDay[1] = { funktion: "100 SI", gemeldet: "Max Muster", abgerechnet: "", auto: "" };
     expect(weekAuslastung(w)["Max Muster"]).toBe(900);
   });
 });

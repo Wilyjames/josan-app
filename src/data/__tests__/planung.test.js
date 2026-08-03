@@ -20,8 +20,8 @@ function mkWeek() {
   b.days[0] = { ...b.days[0], uhrzeit: "07:00 - 15:00", kunde: "DB Netz", anr: "A123", ln: "x", lo: "", re: "x", status: "Erfolgreich", kritisch: "JA", tp: "Gleis 4", ap: "Herr Kran" };
   b.days[2] = { ...b.days[2], uhrzeit: "22:00 - 06:00", kunde: "DB Netz", anr: "A124", status: "Problem" };
   b.pers = [mkPers(), mkPers()];
-  b.pers[0].perDay[0] = { funktion: "100 SiPO", gemeldet: "Max Muster", abgerechnet: "", auto: "x" };
-  b.pers[0].perDay[2] = { funktion: "100 SiPO", gemeldet: "Max Muster", abgerechnet: "", auto: "" };
+  b.pers[0].perDay[0] = { funktion: "100 SI", gemeldet: "Max Muster", abgerechnet: "", auto: "x" };
+  b.pers[0].perDay[2] = { funktion: "100 SI", gemeldet: "Max Muster", abgerechnet: "", auto: "" };
   b.pers[1].perDay[0] = { funktion: "150 SA", gemeldet: "Eva Beispiel", abgerechnet: "Ole Ersatz", auto: "" };
   b.mat = [{ tag: 0, name: "ATWS", menge: 2, status: "auf Baustelle", standort: "Köln" }];
   const b2 = emptyBlock();

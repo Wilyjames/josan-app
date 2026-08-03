@@ -171,7 +171,7 @@ export function seedeDemoSonstigeAntraege(mitarbeiter = [], week = null) {
   // dans les événements de note seedés par seedeDemoNotation.
   const checkins = [
     { id: "ci-1", zuweisungRef: "demo-z1", mitarbeiterId: id(0) || "daniel-hebinger",
-      am: j, startIso: j, baustelle: "100 SiPO", minuten: -4, stufe: "puenktlich" },
+      am: j, startIso: j, baustelle: "100 SI", minuten: -4, stufe: "puenktlich" },
     { id: "ci-2", zuweisungRef: "demo-z2", mitarbeiterId: teddy,
       am: j, startIso: j, baustelle: "300 SAS", minuten: 18, stufe: "spaet" },
   ];

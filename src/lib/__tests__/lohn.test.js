@@ -115,15 +115,15 @@ describe("zuschlaegeFuer — règles par défaut (sd=null → ZUSCHLAG_DEF), tau
 });
 
 describe("rateFor / maByName / lohnVoll", () => {
-  const sd = normSd({ mitarbeiter: [{ id: "m1", name: "Max Muster" }], loehne: { m1: { std: 18, "100 SiPO": 21 } } });
-  const e1 = { name: "Max Muster", funktion: "100 SiPO", von: "07:00", bis: "15:00", net: 450, status: "" };
+  const sd = normSd({ mitarbeiter: [{ id: "m1", name: "Max Muster" }], loehne: { m1: { std: 18, "100 SI": 21 } } });
+  const e1 = { name: "Max Muster", funktion: "100 SI", von: "07:00", bis: "15:00", net: 450, status: "" };
 
   it("taux par fonction, repli sur std ; chaîne vide = repli", () => {
-    expect(rateFor(sd, "m1", "100 SiPO")).toBe(21);
+    expect(rateFor(sd, "m1", "100 SI")).toBe(21);
     expect(rateFor(sd, "m1", "200 ARB")).toBe(18);
     const sd2 = normSd({ mitarbeiter: [{ id: "m1", name: "X" }], loehne: { m1: { std: 18, "150 SA": "" } } });
     expect(rateFor(sd2, "m1", "150 SA")).toBe(18);
-    expect(rateFor(sd, "inconnu", "100 SiPO")).toBe(0);
+    expect(rateFor(sd, "inconnu", "100 SI")).toBe(0);
   });
   it("maByName : correspondance EXACTE sur le nom", () => {
     expect(maByName(sd, "Max Muster")?.id).toBe("m1");
@@ -156,12 +156,12 @@ describe("rateFor / maByName / lohnVoll", () => {
 });
 
 describe("isSakraFn — détection fonction Sakra", () => {
-  it("'150 SA', '175 SA W', 'SA-UV' → oui ; '300 SAS', '100 SiPO' → non", () => {
+  it("'150 SA', '175 SA W', 'SA-UV' → oui ; '300 SAS', '100 SI' → non", () => {
     expect(isSakraFn("150 SA")).toBe(true);
     expect(isSakraFn("175 SA W")).toBe(true);
     expect(isSakraFn("SA-UV")).toBe(true);
     expect(isSakraFn("300 SAS")).toBe(false);
-    expect(isSakraFn("100 SiPO")).toBe(false);
+    expect(isSakraFn("100 SI")).toBe(false);
   });
 });
 

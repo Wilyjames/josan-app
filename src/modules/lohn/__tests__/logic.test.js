@@ -20,7 +20,7 @@ const SD = {
   ],
   loehne: {
     m1: { std: 20 },          // 20 €/h partout
-    m2: { std: 18, "100 SiPO": 24 }, // 18 €/h, mais 24 pour SiPO
+    m2: { std: 18, "100 SI": 24 }, // 18 €/h, mais 24 pour SiPO
   },
   zuschlaege: {
     regeln: [
@@ -37,7 +37,7 @@ const SD = {
 function einsatz(over = {}) {
   const d = over.date || new Date("2026-07-15T00:00:00"); // mercredi
   return {
-    id: over.id || "e1", name: over.name || "Anton", funktion: over.funktion || "100 SiPO",
+    id: over.id || "e1", name: over.name || "Anton", funktion: over.funktion || "100 SI",
     von: over.von || "08:00", bis: over.bis || "16:00", net: over.net != null ? over.net : 450, // 8h - 30min pause
     baustelle: over.baustelle || "BS", date: d, tag: 2, uhrzeit: `${over.von || "08:00"}–${over.bis || "16:00"}`,
     status: over.status || "Erfolgreich",

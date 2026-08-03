@@ -25,28 +25,28 @@ export function demoData(){
       (cfg.m||[]).forEach(([nm,mg,st,so])=>b.mat.push({tag:d,name:nm,menge:mg||"",status:st||"",standort:so||""}));});return b;};
   const w1={tag:weekTagFor(monday),monday:monday.toISOString(),blocks:[
     B("Kaiserslautern Hbf",{
-      0:{u:"07:00-19:00",k:"InfraGo",a:"A-2291",ln:"X",st:"Erfolgreich",tp:"Parkplatz Gleis 1, KL Hbf",ap:"Hr. Weber · 0170 5551212 · weber@infrago.de",p:[["100 SiPO","Daniel Hebinger",1],["150 SA","Franck Nami"]],m:[["ATWS","1","auf Baustelle","Baustelle Gleis 1"],["Warnweste","4","auf Baustelle","LKW"]]},
-      1:{u:"07:00-17:00",k:"InfraGo",a:"A-2291",st:"Erfolgreich",p:[["100 SiPO","Daniel Hebinger",1],["150 SA","Franck Nami"]],m:[["ATWS","1","auf Baustelle","Baustelle Gleis 1"],["Handlampe","2","bei Mitarbeiter","Daniel Hebinger"]]},
+      0:{u:"07:00-19:00",k:"InfraGo",a:"A-2291",ln:"X",st:"Erfolgreich",tp:"Parkplatz Gleis 1, KL Hbf",ap:"Hr. Weber · 0170 5551212 · weber@infrago.de",p:[["100 SI","Daniel Hebinger",1],["150 SA","Franck Nami"]],m:[["ATWS","1","auf Baustelle","Baustelle Gleis 1"],["Warnweste","4","auf Baustelle","LKW"]]},
+      1:{u:"07:00-17:00",k:"InfraGo",a:"A-2291",st:"Erfolgreich",p:[["100 SI","Daniel Hebinger",1],["150 SA","Franck Nami"]],m:[["ATWS","1","auf Baustelle","Baustelle Gleis 1"],["Handlampe","2","bei Mitarbeiter","Daniel Hebinger"]]},
       2:{u:"08:00-16:00",k:"InfraGo",a:"A-2291",p:[["325 BÜP","Daniel Hebinger",1]]}},"Hauptbahnhof Kaiserslautern"),
     B("Mannheim Rbf",{
       1:{u:"06:00-16:00",k:"DB Netz",a:"A-2301",tp:"Gleis 7, Rangierbahnhof",ap:"Hr. Schuster · 0160 7788990 · schuster@dbnetz.de",p:[["300 SAS","Teddy Noumsi",1],["200 ARB","Mesut Akbas"]],m:[["Rottenwarngerät","1","im Lager","Lager Rodgau"],["Absperrbake","6","auf Baustelle","Gleis 7"]]},
       2:{u:"06:00-16:00",k:"DB Netz",a:"A-2301",p:[["300 SAS","Teddy Noumsi",1],["200 ARB","Mesut Akbas"]]},
       3:{u:"06:00-14:00",k:"DB Netz",a:"A-2301",p:[["300 SAS","Teddy Noumsi",1]]}},"Mannheim Hauptbahnhof"),
     B("Karlsruhe Gbf",{
-      0:{u:"06:00-15:00",k:"InfraGo",a:"A-2305",st:"Problem",tp:"Einfahrt Gbf West",ap:"Fr. Lang · 0171 4455667 · lang@infrago.de",p:[["100 SiPO","Franck Nami"],["325 BÜP","Bertan Bogazkaya",1]]}},"Güterbahnhof Karlsruhe"),
+      0:{u:"06:00-15:00",k:"InfraGo",a:"A-2305",st:"Problem",tp:"Einfahrt Gbf West",ap:"Fr. Lang · 0171 4455667 · lang@infrago.de",p:[["100 SI","Franck Nami"],["325 BÜP","Bertan Bogazkaya",1]]}},"Güterbahnhof Karlsruhe"),
     B("Homburg (Saar)",{
       0:{u:"08:00-16:00",k:"Fwd",a:"A-2316",st:"Storniert",p:[["200 ARB","Mesut Akbas"]]}},"Bahnhof Homburg (Saar)"),
     B("Bf Bruchsal",{
-      2:{u:"22:00-06:00",k:"Fwd",a:"A-2288",st:"Kritisch",kr:"JA",tp:"BÜ km 4,2",ap:"Fr. Kaiser · 0151 2233445 · kaiser@fwd-bahn.de",p:[["300 SAS","Teddy Noumsi"],["100 SiPO","Daniel Hebinger",1]]}},"Bahnhof Bruchsal"),
+      2:{u:"22:00-06:00",k:"Fwd",a:"A-2288",st:"Kritisch",kr:"JA",tp:"BÜ km 4,2",ap:"Fr. Kaiser · 0151 2233445 · kaiser@fwd-bahn.de",p:[["300 SAS","Teddy Noumsi"],["100 SI","Daniel Hebinger",1]]}},"Bahnhof Bruchsal"),
     B("Ludwigshafen Rbf",{
       3:{u:"07:00-15:00",k:"InfraGo",a:"A-2312",st:"Ausfallschicht bezahlt",ap:"Hr. Braun · 0170 3344556 · braun@infrago.de",p:[["150 SA","Mesut Akbas"]]}},"Rangierbahnhof Ludwigshafen"),
     B("BÜ Wiesloch",{
       3:{u:"05:00-13:00",k:"Fwd",a:"A-2280",ln:"X",st:"Erfolgreich",ap:"Hr. Vogel · 0152 6677889 · vogel@fwd-bahn.de",p:[["325 BÜP","Bertan Bogazkaya",1]]},
       4:{u:"13:00-21:00",k:"Fwd",a:"A-2280",p:[["325 BÜP","Bertan Bogazkaya",1]]}},"Bahnübergang Wiesloch"),
     B("Neustadt (Weinstr.)",{
-      4:{u:"08:00-16:00",k:"DB Bahnbau",a:"A-2314",tp:"Stellwerk Nord",ap:"Fr. Sommer · 0163 2211334 · sommer@dbbahnbau.de",p:[["100 SiPO","Franck Nami",1],["300 SAS","Teddy Noumsi"]]}},"Bahnhof Neustadt (Weinstraße)"),
+      4:{u:"08:00-16:00",k:"DB Bahnbau",a:"A-2314",tp:"Stellwerk Nord",ap:"Fr. Sommer · 0163 2211334 · sommer@dbbahnbau.de",p:[["100 SI","Franck Nami",1],["300 SAS","Teddy Noumsi"]]}},"Bahnhof Neustadt (Weinstraße)"),
     B("Wörth Hafen",{
-      4:{u:"06:00-14:00",k:"InfraGo",a:"A-2318",ln:"X",st:"Erfolgreich",p:[["100 SiPO","Daniel Hebinger",1],["200 ARB","Mesut Akbas"]]}},"Hafenbahn Wörth"),
+      4:{u:"06:00-14:00",k:"InfraGo",a:"A-2318",ln:"X",st:"Erfolgreich",p:[["100 SI","Daniel Hebinger",1],["200 ARB","Mesut Akbas"]]}},"Hafenbahn Wörth"),
     B("Speyer Bf",{
       1:{u:"09:00-17:00",k:"Fwd",a:"A-2320",ap:"Hr. Wagner · 0170 9988776 · wagner@fwd-bahn.de",p:[["150 SA","Franck Nami"],["200 ARB","Mesut Akbas"]]}},"Bahnhof Speyer"),
     // B2 — Daniel Hebinger (Demo-Konto Mitarbeiter) tient une Schicht « 150 SA » :
@@ -59,18 +59,18 @@ export function demoData(){
   w1.blocks[6].rechnr="26005";
   const w2={tag:weekTagFor(nm),monday:nm.toISOString(),blocks:[
     B("Mannheim Strecke",{0:{u:"06:00-18:00",k:"DB Bahnbau",a:"A-2301",tp:"BÜ km 12,4",
-        p:[["325 BÜP","Bertan Bogazkaya",1],["100 SiPO","Daniel Hebinger",1]]},
-      2:{u:"06:00-16:00",k:"DB Bahnbau",a:"A-2301",p:[["375 HIBa","Bertan Bogazkaya",1]]}},"Mannheim Hbf")]};
+        p:[["325 BÜP","Bertan Bogazkaya",1],["100 SI","Daniel Hebinger",1]]},
+      2:{u:"06:00-16:00",k:"DB Bahnbau",a:"A-2301",p:[["375 HIB","Bertan Bogazkaya",1]]}},"Mannheim Hbf")]};
   const pm=new Date(monday);pm.setDate(monday.getDate()-7);
   const w0={tag:weekTagFor(pm),monday:pm.toISOString(),blocks:[
     B("Karlsruhe Gbf",{0:{u:"07:00-15:00",k:"InfraGo",a:"A-2270",ln:"X",st:"Erfolgreich",
-        p:[["100 SiPO","Daniel Hebinger",1],["150 SA","Franck Nami"]]},
-      1:{u:"20:00-04:30",k:"InfraGo",a:"A-2270",ln:"X",st:"Erfolgreich",p:[["100 SiPO","Daniel Hebinger",1]]},
-      2:{u:"08:00-16:00",k:"InfraGo",a:"A-2270",st:"Storniert",p:[["100 SiPO","Daniel Hebinger"]]},
+        p:[["100 SI","Daniel Hebinger",1],["150 SA","Franck Nami"]]},
+      1:{u:"20:00-04:30",k:"InfraGo",a:"A-2270",ln:"X",st:"Erfolgreich",p:[["100 SI","Daniel Hebinger",1]]},
+      2:{u:"08:00-16:00",k:"InfraGo",a:"A-2270",st:"Storniert",p:[["100 SI","Daniel Hebinger"]]},
       3:{u:"08:00-16:00",k:"InfraGo",a:"A-2270",st:"Ausfallschicht",p:[["150 SA","Franck Nami"]]},
-      6:{u:"06:00-14:00",k:"InfraGo",a:"A-2270",ln:"X",st:"Erfolgreich",p:[["100 SiPO","Mesut Akbas",1]]}},"Güterbahnhof Karlsruhe"),
+      6:{u:"06:00-14:00",k:"InfraGo",a:"A-2270",ln:"X",st:"Erfolgreich",p:[["100 SI","Mesut Akbas",1]]}},"Güterbahnhof Karlsruhe"),
     B("BÜ Wiesloch",{4:{u:"22:00-06:00",k:"Fwd",a:"A-2280",st:"Ausfallschicht bezahlt",p:[["325 BÜP","Bertan Bogazkaya",1]]},
-      5:{u:"14:00-22:00",k:"Fwd",a:"A-2280",ln:"X",st:"Erfolgreich",kr:"JA",p:[["300 SAS","Teddy Noumsi"],["100 SiPO","Teddy Noumsi"]]}},"Bahnübergang Wiesloch")]};
+      5:{u:"14:00-22:00",k:"Fwd",a:"A-2280",ln:"X",st:"Erfolgreich",kr:"JA",p:[["300 SAS","Teddy Noumsi"],["100 SI","Teddy Noumsi"]]}},"Bahnübergang Wiesloch")]};
   w0.blocks[0].rechnr="26001";
   const doNext=new Date(nm);doNext.setDate(nm.getDate()+3);
   const iso2=(d)=>d.toISOString();
@@ -92,7 +92,7 @@ export function demoData(){
    finanzen:{rechnungen:[{id:"dr1",nr:"M-77",anr:"A-2291",baustelle:"Kaiserslautern Hbf",betrag:850,datum:isoDay(heute),von:isoDay(monday),bis:isoDay(new Date(monday.getTime()+6*86400000)),bezahlt:false}],
     ausgaben:[{id:"da1",typ:"Miete/Lager",betrag:800,monatlich:true,notiz:"Halle Rodgau"},{id:"da2",typ:"Material",betrag:240,datum:isoDay(heute),notiz:"Sicherungsmittel"}],
     margeZiel:20,matpreise:{},reglinks:{},
-    kostenmodell:[{id:"dk1",kat:"PSA/Kleidung",funktion:"",betrag:35,einheit:"monat_ma"},{id:"dk2",kat:"Ausbildung/Fortbildung",funktion:"100 SiPO",betrag:300,einheit:"jahr_ma"}]},
+    kostenmodell:[{id:"dk1",kat:"PSA/Kleidung",funktion:"",betrag:35,einheit:"monat_ma"},{id:"dk2",kat:"Ausbildung/Fortbildung",funktion:"100 SI",betrag:300,einheit:"jahr_ma"}]},
    antraege:[
     {id:"demo1",typ:"urlaub",art:"Urlaub",name:"Teddy Noumsi",status:"genehmigt",erstellt:iso2(heute),von:isoDay(doNext),bis:isoDay(doNext),detail:"Urlaub – Demo"},
     {id:"demo2",typ:"krank",name:"Mesut Akbas",status:"eingereicht",erstellt:iso2(heute),von:isoDay(heute),bis:isoDay(heute),detail:"Krank "+isoDay(heute),fileId:"au-demo-mesut",fname:"AU_Mesut_Akbas.pdf"},
@@ -144,7 +144,7 @@ export function demoData(){
     social:{facebook:"https://facebook.com/josanbahnbetrieb",instagram:"https://instagram.com/josanbahnbetrieb",tiktok:"https://tiktok.com/@josanbahnbetrieb"},
     imports:[{name:"Einsatzplanung_2026_Q3_JulSep.xlsx",ts:iso2(heute),n:3}],
     rollen:{chefin:"1111",einsatzleiter:"2222",statistiker:"3333",lohn:"4444",kraftstoff:"5555",material:"6666",lnb:"7777"},
-    loehne:{"daniel-hebinger":{std:18,"100 SiPO":19.5,"325 BÜP":20.5},
+    loehne:{"daniel-hebinger":{std:18,"100 SI":19.5,"325 BÜP":20.5},
       "teddy-noumsi":{std:17.5,"300 SAS":21},
       "franck-nami":{std:17,"150 SA":19},
       "mesut-akbas":{std:16.5},

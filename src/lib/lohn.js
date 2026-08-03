@@ -2,6 +2,7 @@ import { clean, parseHM } from "./format.js";
 import { revDate, isoDay } from "./dates.js";
 import { ROLLEN_DEF } from "./roles.js";
 import { mitStandardStammdaten } from "./stammdaten.js";
+import { funktionsCode, normFunktion } from "./funktionen.js";
 
 // ---------- Status-Wirkung (V11): Storniert & Ausfall steuern Lohn/Erlös/Kraftstoff ----------
 export function statusWirkung(st){st=clean(st);
@@ -64,16 +65,30 @@ export const PAUSE_DEF=()=>[{h:5,min:30},{h:9,min:45},{h:10,min:60}];
 export const normPausen=(arr)=>(Array.isArray(arr)&&arr.length)?arr.map(r=>({h:+r.h||0,min:Math.max(0,Math.round(+r.min||0))})).filter(r=>r.h>0).sort((a,b)=>a.h-b.h):PAUSE_DEF();
 export function setPausenregel(rules){PAUSENREGEL=normPausen(rules);}
 export function pauseMinFor(grossMin){let p=0;const gh=grossMin/60;for(const r of PAUSENREGEL){if(gh>=r.h)p=r.min;}return p;}
+// Wortlaut 04.08 : les clés par fonction (barèmes, PSA, listes de fonctions
+// d'un MA) se réécrivent en écriture officielle ; une clé sans code est
+// effacée — elle ne désignerait rien au moment de payer.
+const normFnSchluessel=(obj)=>{const out={};for(const[k,v]of Object.entries(obj||{})){
+  if(k==="std"){out.std=v;continue;}
+  const nk=normFunktion(k);if(!nk)continue;
+  if(out[nk]==null||out[nk]==="")out[nk]=v;}
+  return out;};
+const normMaFunktionen=(m)=>Array.isArray(m&&m.funktionen)
+  ?{...m,funktionen:[...new Set(m.funktionen.map(normFunktion).filter(Boolean))]}:m;
 export const normSd=(sd)=>{sd=mitStandardStammdaten(sd||{});const pr=normPausen(sd&&sd.pausenregel);setPausenregel(pr);
   return{...sd,rollen:{...ROLLEN_DEF,...((sd&&sd.rollen)||{})},
-  kunden:(sd&&sd.kunden)||[],mitarbeiter:(sd&&sd.mitarbeiter)||[],psa:(sd&&sd.psa)||{},loehne:(sd&&sd.loehne)||{},
+  kunden:(sd&&sd.kunden)||[],mitarbeiter:((sd&&sd.mitarbeiter)||[]).map(normMaFunktionen),
+  psa:normFnSchluessel(sd&&sd.psa),
+  loehne:Object.fromEntries(Object.entries((sd&&sd.loehne)||{}).map(([id,l])=>[id,normFnSchluessel(l)])),
   baustellenAdr:(sd&&sd.baustellenAdr)||{},
   verbrauch:(sd&&sd.verbrauch)||8,preis:(sd&&sd.preis)||2,
   zuschlaege:{regeln:(sd&&sd.zuschlaege&&sd.zuschlaege.regeln)||ZUSCHLAG_DEF.regeln.map(r=>({...r})),
     feiertage:(sd&&sd.zuschlaege&&sd.zuschlaege.feiertage)||[...ZUSCHLAG_DEF.feiertage]},
   chefTel:(sd&&sd.chefTel)||"",fuelBudget:(sd&&sd.fuelBudget)||0,zielStunden:(sd&&sd.zielStunden)||40,
   istToleranz:(sd&&sd.istToleranz)||15,urlaubTage:(sd&&sd.urlaubTage)||25,pausenregel:pr};};
-export const isSakraFn=(fn)=>{const s=" "+String(fn||"").toUpperCase()+" ";return s.includes("SA-UV")||(/\sSA[\s-]/.test(s)&&!s.includes("SAS"));};
+// Wortlaut 04.08 : le CODE fait foi, plus l'orthographe. 150/175 = le Sakra
+// de l'équipe (300 SAS se sécurise lui-même : il n'est pas le Sakra du chantier).
+export const isSakraFn=(fn)=>{const c=funktionsCode(fn);return c==="150"||c==="175";};
 // Pause = konfigurierbar via Stammdaten (PAUSENREGEL). Standard: ab 5h→30, ab 9h→45, ab 10h→60.
 // AUDIT 25.07 (scénario « retranchements ») : `d<=0 ⇒ +1440` transformait une
 // heure de fin IDENTIQUE à l'heure de début (07:00-07:00, faute de frappe
@@ -87,4 +102,9 @@ export function netMinutes(von,bis){const a=parseHM(von),b=parseHM(bis);if(a==nu
   return Math.max(0,d-pauseMinFor(d));}
 export const maByName=(sd,name)=>sd.mitarbeiter.find(m=>m.name===name);
 export function rateFor(sd,maId,fn){const l=sd.loehne?.[maId];if(!l)return 0;
-  const v=l[fn]!=null&&l[fn]!==""?l[fn]:l.std;return Number(v||0);}
+  // Le barème est clé par l'écriture OFFICIELLE (les clés sont re-clées par
+  // normSd) ; on lit d'abord la fonction normalisée, puis la clé brute
+  // (donnée pas encore re-clée), puis le taux standard.
+  const nf=normFunktion(fn);
+  const v=(nf&&l[nf]!=null&&l[nf]!=="")?l[nf]:(l[fn]!=null&&l[fn]!==""?l[fn]:l.std);
+  return Number(v||0);}

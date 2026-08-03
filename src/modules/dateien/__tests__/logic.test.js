@@ -17,8 +17,8 @@ function mkWeek() {
   b.days[0] = { ...b.days[0], uhrzeit: "07:00-15:00", kunde: "InfraGo", anr: "A-2291", ln: "X", re: "X", status: "Erfolgreich" };
   b.days[1] = { ...b.days[1], uhrzeit: "07:00-15:00", kunde: "InfraGo", anr: "A-2291", ln: "", re: "", status: "Problem" };
   b.pers = [mkPers()];
-  b.pers[0].perDay[0] = { funktion: "100 SiPO", gemeldet: "Daniel Hebinger", abgerechnet: "", auto: "X" };
-  b.pers[0].perDay[1] = { funktion: "100 SiPO", gemeldet: "Daniel Hebinger", abgerechnet: "", auto: "" };
+  b.pers[0].perDay[0] = { funktion: "100 SI", gemeldet: "Daniel Hebinger", abgerechnet: "", auto: "X" };
+  b.pers[0].perDay[1] = { funktion: "100 SI", gemeldet: "Daniel Hebinger", abgerechnet: "", auto: "" };
   b.mat = [{ tag: 0, name: "Absperrgitter", menge: "10", status: "geliefert", standort: "Baustelle" }];
   return { tag: "13.07-19.07.26", monday: new Date(2026, 6, 13).toISOString(), blocks: [b] };
 }

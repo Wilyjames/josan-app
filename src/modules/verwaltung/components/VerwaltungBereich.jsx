@@ -222,7 +222,7 @@ function MaDokumente({ vw, maId, mitarbeiter, toast }) {
       </div>
       {fnEdit && (
         <div className="kf-lt-form no-print" style={{ marginBottom: 10 }}>
-          <label className="lbl">{tt("Funktionen (Komma-getrennt, z. B. 100 SiPO, 325 BÜP)")}</label>
+          <label className="lbl">{tt("Funktionen (Komma-getrennt, z. B. 100 SI, 325 BÜP)")}</label>
           <input className="inp" value={fnText} onChange={(e) => setFnText(e.target.value)} />
           <div className="kf-lt-akt">
             <button className="btn-prim fp-einst-btn" onClick={speichernFn}>{tt("Speichern")}</button>

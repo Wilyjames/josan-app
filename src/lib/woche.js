@@ -25,6 +25,7 @@ const NICHT_DURCHGEFUEHRT={zaehlt:false,lohn:false,zuschl:false,fuel:false,pendi
 // deux fonctions n'avaient aucun code, et c'est le code qui portera le
 // Funktionszusatz du calcul de paie.
 export { FUNKTIONEN } from "./funktionen.js";
+import { normFunktion } from "./funktionen.js";
 export const STATUS=["","Erfolgreich","Ausfallschicht bezahlt","Ausfallschicht unbezahlt","Storniert","Problem"];
 export const MAT_STATUS=["","Ausgabe geplant","Ausgabe in Prüfung","Rückgabe in Prüfung","Rückgabe abgelehnt","auf Baustelle","bei Mitarbeiter","im Lager","in Rückgabe","nicht im Bestand","defekt"];
 // ---------- Wochen-Serialisierung ----------
@@ -37,7 +38,7 @@ export function packWeek(w){return {tag:w.tag,monday:revDate(w.monday)?.toISOStr
 export function unpackWeek(x){return {tag:x.tag,monday:x.monday,
   blocks:(x.blocks||[]).map(b=>({addr:b.a||"",rechnr:b.rn||"",titles:b.t||Array(7).fill(""),
     days:(b.d||[]).map(a=>({uhrzeit:a[0]||"",kunde:a[1]||"",anr:a[2]||"",ln:a[3]||"",lo:a[4]||"",re:a[5]||"",status:a[6]||"",kritisch:a[7]||"",tp:a[8]||"",ap:a[9]||""})),
-    pers:(b.p||[]).map(r=>({perDay:r.map(x=>({funktion:x[0]||"",gemeldet:x[1]||"",abgerechnet:x[2]||"",auto:x[3]||""}))})),
+    pers:(b.p||[]).map(r=>({perDay:r.map(x=>({funktion:normFunktion(x[0]||""),gemeldet:x[1]||"",abgerechnet:x[2]||"",auto:x[3]||""}))})),
     mat:(b.m||[]).map(a=>{const m={tag:a[0],name:a[1],menge:a[2],status:a[3],standort:a[4]};
       if(a.length>5){m.artikelId=a[5]||"";m.empfaengerId=a[6]||"";m.empfaenger=a[7]||"";}return m;})}))};}
 export function emptyBlock(){return {addr:"",rechnr:"",titles:Array(7).fill(""),
@@ -60,7 +61,7 @@ export function weekEinsaetze(week){const out=[];if(!week)return out;
     b.pers.forEach((p,pi)=>{const pd=p.perDay[d];
       const gm=clean(pd.gemeldet),ab=clean(pd.abgerechnet);
       const name=ab||gm;if(!name)return;
-      out.push({id:`${week.tag}_${bi}_${d}_${pi}`,tag:d,name,gm,ab,funktion:pd.funktion,von,bis,
+      out.push({id:`${week.tag}_${bi}_${d}_${pi}`,tag:d,name,gm,ab,funktion:normFunktion(pd.funktion),von,bis,
         net:(von&&bis)?netMinutes(von,bis):0,baustelle:(b.titles[d]||b.titles.find(Boolean)||"—"),
         kunde:D.kunde,anr:clean(D.anr),tp:D.tp||"",ap:D.ap||"",auto:isX(pd.auto),ln:isX(D.ln),lo:isX(D.lo),re:isX(D.re),
         status:D.status,kritisch:clean(D.kritisch).toUpperCase()==="JA",block:bi,pi,uhrzeit:D.uhrzeit,

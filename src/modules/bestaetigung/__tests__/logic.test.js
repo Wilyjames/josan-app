@@ -19,8 +19,8 @@ function mkWeek() {
   b1.days[0] = { ...b1.days[0], uhrzeit: "07:00-19:00", kunde: "InfraGo", tp: "Gleis 1" };
   b1.days[1] = { ...b1.days[1], uhrzeit: "07:00-17:00", kunde: "InfraGo" };
   b1.pers = [mkPers(), mkPers()];
-  b1.pers[0].perDay[0] = { funktion: "100 SiPO", gemeldet: "Anna", abgerechnet: "", auto: "X" };
-  b1.pers[0].perDay[1] = { funktion: "100 SiPO", gemeldet: "Anna", abgerechnet: "", auto: "" };
+  b1.pers[0].perDay[0] = { funktion: "100 SI", gemeldet: "Anna", abgerechnet: "", auto: "X" };
+  b1.pers[0].perDay[1] = { funktion: "100 SI", gemeldet: "Anna", abgerechnet: "", auto: "" };
   b1.pers[1].perDay[0] = { funktion: "150 SA", gemeldet: "Ben", abgerechnet: "", auto: "" };
   const b2 = emptyBlock();
   b2.titles[2] = "Homburg";

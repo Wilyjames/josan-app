@@ -13,11 +13,14 @@
 //  chapitre 6 : sans identifiant stable, on ne peut pas dire « +2 € pour
 //  l'ATWS-Bediener » — on ne saurait pas de quoi on parle.
 //
-//  LE PIÈGE ÉVITÉ. Des années de planification portent les ANCIENNES
-//  orthographes. Les renommer d'un coup effacerait le passé : une Schicht de
-//  mars dirait soudain « fonction inconnue ». `normFunktion()` reconnaît donc
-//  les deux — l'ancienne écriture et la nouvelle — et rend toujours le code.
-//  On ne réécrit rien dans les données ; on lit mieux.
+//  LA MIGRATION. Wortlaut 04.08 : « je ne veux que les fonctions avec numero
+//  de code..c est ca qui remontera au lohn..pas de fonction sans code..les
+//  anciennes fonctions sans code doivent etre effacées ». Les anciennes
+//  écritures ne sont donc plus tolérées à l'affichage : `funktionsCode()` les
+//  RECONNAÎT (c'est le moteur de la migration), et `normFunktion()` les
+//  RÉÉCRIT en écriture officielle partout où une semaine est lue
+//  (unpackWeek / weekEinsaetze). Une chaîne qui ne désigne AUCUNE fonction
+//  codée est effacée — rien sans code ne remonte au Lohn.
 // ============================================================
 import { clean } from "./format.js";
 
@@ -140,11 +143,12 @@ export function funktionsCode(fn) {
   return ALTE_SCHREIBWEISEN[ohneZahl] || null;
 }
 
-/** L'écriture officielle d'une fonction quelconque. Une fonction inconnue est
- *  rendue telle quelle — jamais effacée, jamais rebaptisée d'office. */
+/** L'écriture officielle d'une fonction quelconque. Une chaîne sans code est
+ *  EFFACÉE (Wortlaut 04.08 : « pas de fonction sans code ») — elle ne peut
+ *  ni s'afficher ni remonter au Lohn. */
 export function normFunktion(fn) {
   const code = funktionsCode(fn);
-  return code ? funktionsLabel(code) : clean(fn);
+  return code ? funktionsLabel(code) : "";
 }
 
 /** La fonction est-elle celle du Sakra ? Le Sakra porte la responsabilité de

@@ -59,14 +59,14 @@ describe("Kategorien", () => {
 
 describe("planbar — Voraussetzung expirée bloque (miroir mitarbeiter_planbar_setzen)", () => {
   const typen = [
-    { id: "t-sipo", name: "SiPO", kategorie: "schein", voraussetzungFuerFunktionen: ["100 SiPO"], warnungTage: [30, 7] },
+    { id: "t-sipo", name: "SiPO", kategorie: "schein", voraussetzungFuerFunktionen: ["100 SI"], warnungTage: [30, 7] },
     { id: "t-buep", name: "BÜP", kategorie: "schein", voraussetzungFuerFunktionen: ["325 BÜP"], warnungTage: [30, 7] },
     { id: "t-fs", name: "Führerschein", kategorie: "schein", voraussetzungFuerFunktionen: [], warnungTage: [30, 7] },
   ];
   it("istVoraussetzung : chevauchement des funktionen", () => {
-    expect(istVoraussetzung(typen[0], ["100 SiPO", "325 BÜP"])).toBe(true);
-    expect(istVoraussetzung(typen[1], ["100 SiPO"])).toBe(false);
-    expect(istVoraussetzung(typen[2], ["100 SiPO"])).toBe(false); // pas de Voraussetzung
+    expect(istVoraussetzung(typen[0], ["100 SI", "325 BÜP"])).toBe(true);
+    expect(istVoraussetzung(typen[1], ["100 SI"])).toBe(false);
+    expect(istVoraussetzung(typen[2], ["100 SI"])).toBe(false); // pas de Voraussetzung
   });
   it("un doc Voraussetzung expiré → planbar false, avec le motif", () => {
     const docs = [{ id: "d1", typId: "t-buep", ablaufAm: inTagen(-1) }];
@@ -81,11 +81,11 @@ describe("planbar — Voraussetzung expirée bloque (miroir mitarbeiter_planbar_
   });
   it("doc expiré mais pas Voraussetzung des funktionen du MA → n'affecte pas", () => {
     const docs = [{ id: "d1", typId: "t-buep", ablaufAm: inTagen(-5) }];
-    expect(maPlanbar(docs, typen, ["100 SiPO"], NOW).planbar).toBe(true);
+    expect(maPlanbar(docs, typen, ["100 SI"], NOW).planbar).toBe(true);
   });
   it("un doc sans Voraussetzung (Führerschein) expiré ne bloque jamais", () => {
     const docs = [{ id: "d1", typId: "t-fs", ablaufAm: inTagen(-10) }];
-    expect(maPlanbar(docs, typen, ["100 SiPO"], NOW).planbar).toBe(true);
+    expect(maPlanbar(docs, typen, ["100 SI"], NOW).planbar).toBe(true);
   });
   it("document supprimé (deletedAt) ignoré", () => {
     const docs = [{ id: "d1", typId: "t-buep", ablaufAm: inTagen(-1), deletedAt: "2026-01-01" }];
@@ -95,12 +95,12 @@ describe("planbar — Voraussetzung expirée bloque (miroir mitarbeiter_planbar_
 
 describe("nichtPlanbar & laeuftAbListe — les deux radars", () => {
   const typen = [
-    { id: "t-sipo", name: "SiPO", kategorie: "schein", voraussetzungFuerFunktionen: ["100 SiPO"], warnungTage: [30, 7] },
+    { id: "t-sipo", name: "SiPO", kategorie: "schein", voraussetzungFuerFunktionen: ["100 SI"], warnungTage: [30, 7] },
     { id: "t-buep", name: "BÜP", kategorie: "schein", voraussetzungFuerFunktionen: ["325 BÜP"], warnungTage: [30, 7] },
     { id: "t-g25", name: "G25", kategorie: "medizinisch", voraussetzungFuerFunktionen: [], warnungTage: [30, 7] },
   ];
   const mitarbeiter = [{ id: "m1", name: "Daniel" }, { id: "m2", name: "Bertan" }];
-  const maFunktionen = { m1: ["100 SiPO"], m2: ["325 BÜP"] };
+  const maFunktionen = { m1: ["100 SI"], m2: ["325 BÜP"] };
   const docs = [
     { id: "d1", mitarbeiterId: "m1", typId: "t-sipo", ablaufAm: inTagen(15) },   // läuft ab
     { id: "d2", mitarbeiterId: "m2", typId: "t-buep", ablaufAm: inTagen(-10) },  // abgelaufen → bloque m2
@@ -125,7 +125,7 @@ describe("nichtPlanbar & laeuftAbListe — les deux radars", () => {
     expect(l[1].kategorie).toBe("medizinisch");
   });
   it("funktionenVon : mapping prioritaire sinon champ MA", () => {
-    expect(funktionenVon({ id: "m1" }, maFunktionen)).toEqual(["100 SiPO"]);
+    expect(funktionenVon({ id: "m1" }, maFunktionen)).toEqual(["100 SI"]);
     expect(funktionenVon({ id: "mx", funktionen: ["X"] }, maFunktionen)).toEqual(["X"]);
     expect(funktionenVon({ id: "my" }, maFunktionen)).toEqual([]);
   });

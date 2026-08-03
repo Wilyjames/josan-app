@@ -103,14 +103,14 @@ describe("Stellungnahmen — validation & filtres", () => {
   const stn = [
     { id: "a", baustelle: "325 BÜP KL", betreff: "V1", status: "offen", verursacher: ["m1"], createdAt: "2026-07-10" },
     { id: "b", baustelle: "325 BÜP KL", betreff: "V2", status: "offen", verursacher: ["m2"], createdAt: "2026-07-12" },
-    { id: "c", baustelle: "100 SiPO", betreff: "V3", status: "erledigt", verursacher: ["m1"], createdAt: "2026-07-01" },
+    { id: "c", baustelle: "100 SI", betreff: "V3", status: "erledigt", verursacher: ["m1"], createdAt: "2026-07-01" },
   ];
   it("offeneStellungnahmen exclut erledigt, plus récentes d'abord", () => {
     expect(offeneStellungnahmen(stn).map((s) => s.id)).toEqual(["b", "a"]);
   });
   it("stellungnahmenFuerBaustelle : match par nom, seulement offen", () => {
     expect(stellungnahmenFuerBaustelle(stn, "325 büp kl").map((s) => s.id)).toEqual(["b", "a"]);
-    expect(hatOffeneStellungnahme(stn, "100 SiPO")).toBe(false); // erledigt
+    expect(hatOffeneStellungnahme(stn, "100 SI")).toBe(false); // erledigt
   });
   it("verursacherFuerBaustelle cumule les ids", () => {
     expect(verursacherFuerBaustelle(stn, "325 BÜP KL").sort()).toEqual(["m1", "m2"]);

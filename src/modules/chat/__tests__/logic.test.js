@@ -18,14 +18,14 @@ function mkWeek() {
   b0.titles[0] = "Bf Nord";
   b0.days[0] = { ...b0.days[0], uhrzeit: "07:00-15:00", kunde: "InfraGo" };
   b0.pers = [mkPers(), mkPers()];
-  b0.pers[0].perDay[0] = { funktion: "100 SiPO", gemeldet: "Anna Muster", abgerechnet: "", auto: "" };
+  b0.pers[0].perDay[0] = { funktion: "100 SI", gemeldet: "Anna Muster", abgerechnet: "", auto: "" };
   b0.pers[1].perDay[0] = { funktion: "150 SA", gemeldet: "Ben Klar", abgerechnet: "", auto: "X" };
 
   const b1 = emptyBlock();
   b1.titles[2] = "Bf Süd";
   b1.days[2] = { ...b1.days[2], uhrzeit: "06:00-14:00", kunde: "DB Netz" };
   b1.pers = [mkPers(), mkPers()];
-  b1.pers[0].perDay[2] = { funktion: "100 SiPO", gemeldet: "Anna Muster", abgerechnet: "", auto: "" };
+  b1.pers[0].perDay[2] = { funktion: "100 SI", gemeldet: "Anna Muster", abgerechnet: "", auto: "" };
   b1.pers[1].perDay[2] = { funktion: "200 ARB", gemeldet: "Carl Weiss", abgerechnet: "", auto: "" };
 
   return { tag: "13.07-19.07.26", monday: new Date(2026, 6, 13).toISOString(), blocks: [b0, b1] };
@@ -71,15 +71,15 @@ describe("maBaustellen — UN fil par Baustelle (regroupe les journées)", () =>
     b0.days[0] = { ...b0.days[0], uhrzeit: "07:00-15:00", kunde: "InfraGo" };
     b0.days[1] = { ...b0.days[1], uhrzeit: "07:00-15:00", kunde: "InfraGo" };
     b0.pers = [mkPers(), mkPers()];
-    b0.pers[0].perDay[0] = { funktion: "100 SiPO", gemeldet: "Anna Muster", abgerechnet: "", auto: "" };
-    b0.pers[0].perDay[1] = { funktion: "100 SiPO", gemeldet: "Anna Muster", abgerechnet: "", auto: "" };
+    b0.pers[0].perDay[0] = { funktion: "100 SI", gemeldet: "Anna Muster", abgerechnet: "", auto: "" };
+    b0.pers[0].perDay[1] = { funktion: "100 SI", gemeldet: "Anna Muster", abgerechnet: "", auto: "" };
     b0.pers[1].perDay[0] = { funktion: "150 SA", gemeldet: "Ben Klar", abgerechnet: "", auto: "" };
     b0.pers[1].perDay[1] = { funktion: "150 SA", gemeldet: "Carl Weiss", abgerechnet: "", auto: "" }; // autre jour, autre collègue
     const b1 = emptyBlock();
     b1.titles[2] = "Bf Süd";
     b1.days[2] = { ...b1.days[2], uhrzeit: "06:00-14:00", kunde: "DB Netz" };
     b1.pers = [mkPers()];
-    b1.pers[0].perDay[2] = { funktion: "100 SiPO", gemeldet: "Anna Muster", abgerechnet: "", auto: "" };
+    b1.pers[0].perDay[2] = { funktion: "100 SI", gemeldet: "Anna Muster", abgerechnet: "", auto: "" };
     return { tag: "13.07-19.07.26", monday: new Date(2026, 6, 13).toISOString(), blocks: [b0, b1] };
   }
   const data2 = { weeks: [mkWeek2()], stammdaten: { mitarbeiter: [

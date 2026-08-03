@@ -18,7 +18,7 @@ import { normSd } from "../lib/lohn.js";
 import { berechneLohnMonat } from "../modules/lohn/logic.js";
 import { baustellenBasis } from "../modules/statistik/logic.js";
 
-const FUNKTIONEN = ["150 SA", "200 ARB", "300 SAS", "100 SiPO", "325 BÜP"];
+const FUNKTIONEN = ["150 SA", "200 ARB", "300 SAS", "100 SI", "325 BÜP"];
 const MONTAG = new Date("2026-07-20T00:00:00.000Z").toISOString();
 
 /** Un jeu de données réaliste : `anzahl` Mitarbeiter, `baustellen` chantiers,

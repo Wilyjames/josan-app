@@ -32,8 +32,8 @@ function mkDemoWeek() {
   };
   return { tag: "13.07-19.07.26", monday: new Date(2026, 6, 13).toISOString(), blocks: [
     mk("Kaiserslautern Hbf", {
-      0: { u: "07:00-19:00", tp: "Gleis 1", p: [["100 SiPO", "Daniel Hebinger"], ["150 SA", "Franck Nami"]] },
-      1: { u: "07:00-17:00", p: [["100 SiPO", "Daniel Hebinger"], ["150 SA", "Franck Nami"]] } }),
+      0: { u: "07:00-19:00", tp: "Gleis 1", p: [["100 SI", "Daniel Hebinger"], ["150 SA", "Franck Nami"]] },
+      1: { u: "07:00-17:00", p: [["100 SI", "Daniel Hebinger"], ["150 SA", "Franck Nami"]] } }),
     mk("Mannheim Rbf", {
       1: { u: "06:00-16:00", p: [["300 SAS", "Teddy Noumsi"], ["200 ARB", "Mesut Akbas"]] } }),
     mk("BÜ Wiesloch", {
