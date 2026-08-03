@@ -290,11 +290,17 @@ export function schulungenAngereichert(schulungen, mitarbeiter, now = new Date()
 }
 
 // ============================================================
-//  3) Urlaub-Verwaltung (§2.5) — Übertrag verfällt 31.03 (Wortlaut)
+//  3) Urlaub-Verwaltung (§2.5) — cahier 25.07 : « Les jours de congé
+//  restants de l'année précédente doivent être automatiquement remis à
+//  zéro le 30 MARS de l'année suivante. »
+//  CORRECTION 04.08 : le code disait 31.03 — le Wortlaut fait foi (30.03),
+//  et la remise à zéro est AUTOMATIQUE : le solde l'applique lui-même,
+//  personne n'a besoin d'aller corriger un compteur à la main.
 // ============================================================
-export function urlaubRest(konto) {
+export function urlaubRest(konto, now = new Date()) {
   const k = konto || {};
-  return (+k.anspruch || 0) + (+k.uebertrag || 0) - (+k.genommen || 0);
+  const uebertrag = uebertragGueltig(k, now) ? (+k.uebertrag || 0) : 0;
+  return (+k.anspruch || 0) + uebertrag - (+k.genommen || 0);
 }
 
 /** Jours de congé À DÉCOMPTER pour une demande : les jours OUVRÉS de la
@@ -317,14 +323,16 @@ export function urlaubstage(vonIso, bisIso) {
   }
   return n;
 }
-/** Date de péremption du Übertrag pour un Jahr donné (31.03). */
-export function uebertragVerfaelltAm(jahr) { return `${jahr}-03-31`; }
-/** Le Übertrag est-il encore valable (avant le 31.03 du Jahr du compte) ? */
+/** Date de remise à zéro du Übertrag pour un Jahr donné : LE 30 MARS.
+ *  « Remis à zéro le 30 mars » = le 30, c'est déjà zéro — le report se
+ *  prend jusqu'au 29 inclus. */
+export function uebertragVerfaelltAm(jahr) { return `${jahr}-03-30`; }
+/** Le Übertrag est-il encore valable (avant le 30.03 du Jahr du compte) ? */
 export function uebertragGueltig(konto, now = new Date()) {
   const k = konto || {};
   if (!(+k.uebertrag > 0)) return false;
   const jahr = k.jahr || now.getFullYear();
-  return new Date(now) <= new Date(`${jahr}-03-31T23:59:59`);
+  return new Date(now) < new Date(`${jahr}-03-30T00:00:00`);
 }
 export function urlaubFehler(k) {
   for (const f of ["anspruch", "genommen", "uebertrag"]) {

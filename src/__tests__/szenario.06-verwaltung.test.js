@@ -97,16 +97,16 @@ describe("Szenario 6A — Verwaltung : le dossier du personnel, seule", () => {
     vw = await verwaltungRepository.uebersicht();
     expect(vw.schulungen.some((s) => s.id === schulung.id), "⑦ la formation est au dossier").toBe(true);
 
-    // ⑧⑨ congés : droit, pris, report — et la règle du 31.03
+    // ⑧⑨ congés : droit, pris, report — et la règle du 30.03 (lectures datées avant le couperet)
     await verwaltungRepository.urlaubSpeichern(ANNA.id, {
       anspruch: 30, genommen: 12, uebertrag: 5, jahr: 2026,
     });
     vw = await verwaltungRepository.uebersicht();
-    expect(urlaubRest(vw.urlaubKonto[ANNA.id]), "⑧ 30 + 5 − 12 = 23").toBe(23);
-    expect(uebertragGueltig(vw.urlaubKonto[ANNA.id], new Date("2026-03-31T12:00:00")),
-      "⑨ le report vaut jusqu'au 31.03 inclus").toBe(true);
-    expect(uebertragGueltig(vw.urlaubKonto[ANNA.id], new Date("2026-04-01")),
-      "…et plus après").toBe(false);
+    expect(urlaubRest(vw.urlaubKonto[ANNA.id], new Date("2026-02-15")), "⑧ 30 + 5 − 12 = 23").toBe(23);
+    expect(uebertragGueltig(vw.urlaubKonto[ANNA.id], new Date("2026-03-29T12:00:00")),
+      "⑨ le report vaut jusqu'au 29.03 inclus").toBe(true);
+    expect(uebertragGueltig(vw.urlaubKonto[ANNA.id], new Date("2026-03-30T06:00:00")),
+      "…remis à zéro LE 30 mars (Wortlaut)").toBe(false);
     // une valeur négative est refusée à la saisie
     await expect(verwaltungRepository.urlaubSpeichern(ANNA.id, { anspruch: -1 }))
       .rejects.toThrow(/negativ/);
@@ -224,7 +224,7 @@ describe("Szenario 6A — Verwaltung : le dossier du personnel, seule", () => {
       "le renouvellement débloque").not.toContain(BERND.id);
 
     // ---- BILAN DE VÉRITÉ ----
-    expect(urlaubRest(vw.urlaubKonto[ANNA.id]), "le solde n'a pas bougé tout seul").toBe(23);
+    expect(urlaubRest(vw.urlaubKonto[ANNA.id], new Date("2026-02-15")), "le solde n'a pas bougé tout seul").toBe(23);
     // les coûts remontent au Statistiker, une seule fois chacun
     expect(vw.kostenPositionen.filter((k) => k.id === k1.id)).toHaveLength(1);
     // les pièces médicales ne sortent PAS du domaine Verwaltung
@@ -245,7 +245,7 @@ describe("Szenario 6B — Verwaltung × Mitarbeiter : le congé et l'arrêt", ()
       anspruch: 30, genommen: 7, uebertrag: 0, jahr: 2026,
     });
     let vw = await verwaltungRepository.uebersicht();
-    expect(urlaubRest(vw.urlaubKonto[ANNA.id]), "③ 23 jours disponibles").toBe(23);
+    expect(urlaubRest(vw.urlaubKonto[ANNA.id], new Date("2026-02-15")), "③ 23 jours disponibles").toBe(23);
 
     // ①② Anna demande 2 semaines → la Verwaltung est prévenue
     _resetDemo();
@@ -265,7 +265,7 @@ describe("Szenario 6B — Verwaltung × Mitarbeiter : le congé et l'arrêt", ()
     expect(nAnna.some((x) => /zu dünn/i.test(txt(x))), "⑥ elle reçoit le motif").toBe(true);
     // le refus ne consomme AUCUN jour
     vw = await verwaltungRepository.uebersicht();
-    expect(urlaubRest(vw.urlaubKonto[ANNA.id]), "un refus ne coûte pas de jours").toBe(23);
+    expect(urlaubRest(vw.urlaubKonto[ANNA.id], new Date("2026-02-15")), "un refus ne coûte pas de jours").toBe(23);
 
     // ⑦⑧ elle redemande une semaine → acceptée → le solde bouge UNE fois
     const klein = await sonstigeAntraegeRepository.antragStellen({
@@ -280,7 +280,7 @@ describe("Szenario 6B — Verwaltung × Mitarbeiter : le congé et l'arrêt", ()
       anspruch: 30, genommen: 12, uebertrag: 0, jahr: 2026,
     });
     vw = await verwaltungRepository.uebersicht();
-    expect(urlaubRest(vw.urlaubKonto[ANNA.id]), "⑧ 23 − 5 = 18").toBe(18);
+    expect(urlaubRest(vw.urlaubKonto[ANNA.id], new Date("2026-02-15")), "⑧ 23 − 5 = 18").toBe(18);
     const nAnna2 = await glockeMa(ANNA.id);
     expect(nAnna2.some((x) => /genehmigt/i.test(txt(x))), "⑨ l'accord lui revient").toBe(true);
 
@@ -326,7 +326,7 @@ describe("Szenario 6B — Verwaltung × Mitarbeiter : le congé et l'arrêt", ()
     expect(ablauf.length, "⑭ l'échéance est signalée pendant l'absence").toBeGreaterThan(0);
 
     // ---- BILAN DE VÉRITÉ ----
-    expect(urlaubRest(vw.urlaubKonto[ANNA.id]), "le solde a bougé UNE fois, pas deux").toBe(18);
+    expect(urlaubRest(vw.urlaubKonto[ANNA.id], new Date("2026-02-15")), "le solde a bougé UNE fois, pas deux").toBe(18);
     const antraege = (await sonstigeAntraegeRepository.uebersicht()).antraege;
     expect(antraege.find((a) => a.id === gross.id).status).toBe("abgelehnt");
     expect(antraege.find((a) => a.id === klein.id).status).toBe("genehmigt");

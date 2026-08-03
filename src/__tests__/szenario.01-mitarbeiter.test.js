@@ -265,7 +265,7 @@ describe("Szenario 1A — Mitarbeiter : sa semaine entière, seule", () => {
       anspruch: 30, genommen: 12, uebertrag: 5, jahr: 2026,
     });
     const vw = await verwaltungRepository.uebersicht();
-    expect(urlaubRest(vw.urlaubKonto[ANNA.id]), "㉔ 30 + 5 − 12 = 23").toBe(23);
+    expect(urlaubRest(vw.urlaubKonto[ANNA.id], new Date("2026-02-15")), "㉔ 30 + 5 − 12 = 23").toBe(23);
 
     // ---- BILAN DE VÉRITÉ ----
     d2 = await bestaetigungRepository.list(TAG);

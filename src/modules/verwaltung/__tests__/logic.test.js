@@ -131,13 +131,15 @@ describe("nichtPlanbar & laeuftAbListe — les deux radars", () => {
   });
 });
 
-describe("Urlaub — Rest & Übertrag verfällt 31.03", () => {
-  it("Rest = Anspruch + Übertrag − Genommen", () => {
-    expect(urlaubRest({ anspruch: 30, genommen: 12, uebertrag: 3 })).toBe(21);
+describe("Urlaub — Rest & Übertrag : remis à zéro LE 30.03 (Wortlaut, corrigé 04.08)", () => {
+  it("Rest = Anspruch + Übertrag − Genommen (lu avant le couperet)", () => {
+    expect(urlaubRest({ anspruch: 30, genommen: 12, uebertrag: 3, jahr: 2026 }, new Date("2026-02-01"))).toBe(21);
+    // …et APRÈS le 30.03, la remise à zéro est automatique :
+    expect(urlaubRest({ anspruch: 30, genommen: 12, uebertrag: 3, jahr: 2026 }, new Date("2026-04-01"))).toBe(18);
     expect(urlaubRest({})).toBe(0);
   });
-  it("date de péremption = 31.03 du Jahr", () => {
-    expect(uebertragVerfaelltAm(2026)).toBe("2026-03-31");
+  it("date de remise à zéro = 30.03 du Jahr", () => {
+    expect(uebertragVerfaelltAm(2026)).toBe("2026-03-30");
   });
   it("Übertrag valable avant le 31.03, périmé après", () => {
     expect(uebertragGueltig({ uebertrag: 3, jahr: 2026 }, new Date("2026-02-01"))).toBe(true);

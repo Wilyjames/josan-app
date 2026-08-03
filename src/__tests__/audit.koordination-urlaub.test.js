@@ -42,7 +42,8 @@ describe("A) Urlaub : droit, pris, report — et le solde du Mitarbeiter", () =>
     });
     const u = await verwaltungRepository.uebersicht();
     const konto = u.urlaubKonto[MA.id];
-    expect(urlaubRest(konto), "30 + 5 − 12 = 23 Tage").toBe(23);
+    // Lecture datée AVANT le 30.03 : le report compte encore.
+    expect(urlaubRest(konto, new Date("2026-02-15")), "30 + 5 − 12 = 23 Tage").toBe(23);
   });
 
   it("② un compte vide ne produit pas NaN mais 0 — jamais de solde fantôme", () => {
@@ -56,15 +57,18 @@ describe("A) Urlaub : droit, pris, report — et le solde du Mitarbeiter", () =>
       .rejects.toThrow(/negativ/);
   });
 
-  it("④ le report expire le 31.03 — avant, il compte ; après, non", () => {
+  it("④ le report est remis à zéro LE 30 MARS (Wortlaut) — le 29 il compte, le 30 plus", () => {
     const konto = { anspruch: 30, genommen: 0, uebertrag: 5, jahr: 2026 };
-    expect(uebertragVerfaelltAm(2026)).toBe("2026-03-31");
+    expect(uebertragVerfaelltAm(2026)).toBe("2026-03-30");
     expect(uebertragGueltig(konto, new Date("2026-02-15")), "im Februar noch gültig").toBe(true);
-    expect(uebertragGueltig(konto, new Date("2026-03-31T12:00:00")), "am Stichtag noch gültig").toBe(true);
-    expect(uebertragGueltig(konto, new Date("2026-04-01")), "danach verfallen").toBe(false);
+    expect(uebertragGueltig(konto, new Date("2026-03-29T12:00:00")), "am 29.03 noch gültig").toBe(true);
+    expect(uebertragGueltig(konto, new Date("2026-03-30T00:00:01")), "am 30.03: automatisch NULL").toBe(false);
+    // …et le SOLDE applique la règle tout seul — personne ne corrige à la main.
+    expect(urlaubRest(konto, new Date("2026-03-29"))).toBe(35);
+    expect(urlaubRest(konto, new Date("2026-03-30"))).toBe(30);
   });
 
-  it("⑤ sans report, la règle du 31.03 ne s'applique à rien", () => {
+  it("⑤ sans report, la règle du 30.03 ne s'applique à rien", () => {
     expect(uebertragGueltig({ anspruch: 30, uebertrag: 0, jahr: 2026 }, new Date("2026-02-01"))).toBe(false);
   });
 

@@ -50,7 +50,8 @@ describe("Le décompte sur le compte du Mitarbeiter", () => {
     expect(r.tage, "① cinq jours ouvrés").toBe(5);
     const u = await verwaltungRepository.uebersicht();
     expect(u.urlaubKonto[ANNA.id].genommen, "② décomptés").toBe(5);
-    expect(urlaubRest(u.urlaubKonto[ANNA.id]), "③ 30 + 3 − 5 = 28 restants").toBe(28);
+    // Lecture datée avant le 30.03 — après, le report de 3 serait déjà tombé.
+    expect(urlaubRest(u.urlaubKonto[ANNA.id], new Date("2026-02-15")), "③ 30 + 3 − 5 = 28 restants").toBe(28);
   });
 
   it("approuver DEUX FOIS le même congé ne décompte qu'une fois", async () => {
