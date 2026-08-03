@@ -2,7 +2,7 @@ import { clean, parseHM } from "./format.js";
 import { revDate, isoDay } from "./dates.js";
 import { ROLLEN_DEF } from "./roles.js";
 import { mitStandardStammdaten } from "./stammdaten.js";
-import { funktionsCode, normFunktion } from "./funktionen.js";
+import { funktionsCode, normFunktion, funktionsZusatz } from "./funktionen.js";
 
 // ---------- Status-Wirkung (V11): Storniert & Ausfall steuern Lohn/Erlös/Kraftstoff ----------
 export function statusWirkung(st){st=clean(st);
@@ -80,6 +80,7 @@ export const normSd=(sd)=>{sd=mitStandardStammdaten(sd||{});const pr=normPausen(
   kunden:(sd&&sd.kunden)||[],mitarbeiter:((sd&&sd.mitarbeiter)||[]).map(normMaFunktionen),
   psa:normFnSchluessel(sd&&sd.psa),
   loehne:Object.fromEntries(Object.entries((sd&&sd.loehne)||{}).map(([id,l])=>[id,normFnSchluessel(l)])),
+  funktionsZusaetze:(sd&&sd.funktionsZusaetze)||{},
   baustellenAdr:(sd&&sd.baustellenAdr)||{},
   verbrauch:(sd&&sd.verbrauch)||8,preis:(sd&&sd.preis)||2,
   zuschlaege:{regeln:(sd&&sd.zuschlaege&&sd.zuschlaege.regeln)||ZUSCHLAG_DEF.regeln.map(r=>({...r})),
@@ -102,9 +103,15 @@ export function netMinutes(von,bis){const a=parseHM(von),b=parseHM(bis);if(a==nu
   return Math.max(0,d-pauseMinFor(d));}
 export const maByName=(sd,name)=>sd.mitarbeiter.find(m=>m.name===name);
 export function rateFor(sd,maId,fn){const l=sd.loehne?.[maId];if(!l)return 0;
-  // Le barème est clé par l'écriture OFFICIELLE (les clés sont re-clées par
-  // normSd) ; on lit d'abord la fonction normalisée, puis la clé brute
-  // (donnée pas encore re-clée), puis le taux standard.
+  // Cahier §6 + Wortlaut 37 : le taux se compose — GRUNDLOHN INDIVIDUEL du
+  // Mitarbeiter + FUNKTIONSZUSATZ du code (Bahnerder +1 €, ATWS +2 €…), les
+  // deux réglés dans l'app par le Lohn-Manager. Un taux EXPLICITE saisi pour
+  // ce MA et cette fonction garde la priorité (il DIT déjà le total).
+  // Le barème est clé par l'écriture officielle (re-clé par normSd) ; on lit
+  // la fonction normalisée d'abord, puis la clé brute (pas encore re-clée).
   const nf=normFunktion(fn);
-  const v=(nf&&l[nf]!=null&&l[nf]!=="")?l[nf]:(l[fn]!=null&&l[fn]!==""?l[fn]:l.std);
-  return Number(v||0);}
+  const expl=(nf&&l[nf]!=null&&l[nf]!=="")?l[nf]:(l[fn]!=null&&l[fn]!==""?l[fn]:null);
+  if(expl!=null)return Number(expl||0);
+  const std=Number(l.std||0);
+  // Sans Grundlohn, pas de paie estimée — un Zusatz seul ne paie personne.
+  return std?std+funktionsZusatz(fn,sd.funktionsZusaetze):0;}

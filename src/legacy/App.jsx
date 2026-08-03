@@ -2607,8 +2607,22 @@ function LohnSaetze({data,setStammdaten}){
   const setLohnSatz=(id,key,v)=>{const L={...(sd.loehne||{})};
     L[id]={...(L[id]||{}),[key]:v===""?"":+v};
     setStammdaten({...sd,loehne:L});};
-  return(<Sec n="€/h" t="STUNDENLÖHNE (BRUTTO €/H) — JE MITARBEITER & FUNKTION"
-      sub="Std. = Standardsatz. Leere Funktions-Felder nutzen den Standardsatz. Grundlage der Verdienst-Schätzung in Monat/Statistik und beim Mitarbeiter.">
+  // Cahier §6 + Wortlaut 37 : le Zusatz se règle PAR CODE, dans l'app.
+  const setZusatz=(code,v)=>{const Z={...(sd.funktionsZusaetze||{})};
+    if(v==="")delete Z[code];else Z[code]=+v;
+    setStammdaten({...sd,funktionsZusaetze:Z});};
+  return(<>
+    <Sec n="+€" t="FUNKTIONSZUSATZ (€/H) — JE FUNKTIONSCODE"
+      sub="Cahier §6: Stundenlohn = individueller Grundlohn (Std.) + Zusatz der Funktion (z. B. Bahnerder +1 €, ATWS +2 €). Gilt überall, wo unten KEIN expliziter Satz je Mitarbeiter & Funktion steht. UP, Krank, Urlaub und Feiertag erhalten NIE einen Zusatz — nackter Grundlohn.">
+      <div className="table-scroll"><table className="tbl loehne">
+        <thead><tr>{FUNKTIONEN.map(f=><th key={f} className="r" title={f}>{f.split(" ")[0]}<small>{f.split(" ").slice(1).join(" ")}</small></th>)}</tr></thead>
+        <tbody><tr>{FUNKTIONEN.map(f=>{const code=f.split(" ")[0];
+          return(<td key={f} className="r"><input className="inp cell lohn" type="number" step="0.5"
+            value={(sd.funktionsZusaetze||{})[code]??""} placeholder="0"
+            onChange={e=>setZusatz(code,e.target.value)}/></td>);})}</tr></tbody>
+      </table></div></Sec>
+    <Sec n="€/h" t="STUNDENLÖHNE (BRUTTO €/H) — JE MITARBEITER & FUNKTION"
+      sub="Std. = individueller GRUNDLOHN. Leere Funktions-Felder: Grundlohn + Funktionszusatz (oben). Ein ausgefülltes Feld übersteuert beides — es IST der Endsatz. Grundlage der Verdienst-Schätzung in Monat/Statistik und beim Mitarbeiter.">
       <div className="table-scroll"><table className="tbl loehne">
         <thead><tr><th>{tt("Mitarbeiter")}</th><th className="r">{tt("Std.")}</th>
           {FUNKTIONEN.map(f=><th key={f} className="r" title={f}>{f.split(" ")[0]}<small>{f.split(" ").slice(1).join(" ")}</small></th>)}
@@ -2619,7 +2633,7 @@ function LohnSaetze({data,setStammdaten}){
               placeholder="—" onChange={e=>setLohnSatz(m.id,"std",e.target.value)}/></td>
             {FUNKTIONEN.map(f=><td key={f} className="r"><input className="inp cell lohn" type="number" step="0.5"
               value={L[f]??""} placeholder="·" onChange={e=>setLohnSatz(m.id,f,e.target.value)}/></td>)}
-          </tr>);})}</tbody></table></div></Sec>);}
+          </tr>);})}</tbody></table></div></Sec></>);}
 function LohnSaetzeView(props){return(<div>
   <LohnSaetze data={props.data} setStammdaten={props.setStammdaten}/>
   <div className="hint">{tt("Änderungen wirken sofort auf alle Verdienst-Schätzungen (Monat & Statistik). Der Mitarbeiter sieht nur seine Netto-Arbeitsstunden — nie Geldbeträge.")}</div></div>);}

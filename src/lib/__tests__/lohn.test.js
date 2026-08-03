@@ -155,6 +155,50 @@ describe("rateFor / maByName / lohnVoll", () => {
   });
 });
 
+describe("Grundlohn + Funktionszusatz — cahier §6, Wortlaut 37", () => {
+  // « Grundlohn individuel + Zusatz par fonction : 15 €/h de base, +1 €
+  //   Bahnerder, +2 € ATWS. » Les montants se règlent dans l'app.
+  const sd = normSd({
+    mitarbeiter: [{ id: "m1", name: "Lili Muster" }],
+    loehne: { m1: { std: 15, "150 SA": 19 } },
+    funktionsZusaetze: { "250": 1, "400": 2 },
+  });
+
+  it("le taux se COMPOSE : Grundlohn du MA + Zusatz du code", () => {
+    expect(rateFor(sd, "m1", "250 BE"), "① Bahnerder : 15 + 1").toBe(16);
+    expect(rateFor(sd, "m1", "400 ATWS B"), "② ATWS : 15 + 2").toBe(17);
+    expect(rateFor(sd, "m1", "100 SI"), "③ sans Zusatz réglé : Grundlohn nu").toBe(15);
+  });
+
+  it("un taux EXPLICITE par MA & fonction reste prioritaire — il EST le total", () => {
+    expect(rateFor(sd, "m1", "150 SA"), "19 saisi à la main, pas 15+x").toBe(19);
+  });
+
+  it("l'ancienne graphie touche le même Zusatz — le code fait foi", () => {
+    expect(rateFor(sd, "m1", "ATWS-BED")).toBe(17);
+  });
+
+  it("une catégorie (Krank, UP…) ne touche JAMAIS un Zusatz", () => {
+    // L'interdit du cahier : une heure de maladie payée « ATWS +2 € » serait
+    // une erreur qu'aucun contrôle ne rattraperait.
+    expect(rateFor(sd, "m1", "Krank"), "Krank : Grundlohn nu").toBe(15);
+    expect(rateFor(sd, "m1", ""), "sans fonction : Grundlohn nu").toBe(15);
+  });
+
+  it("sans Grundlohn, un Zusatz seul ne paie personne", () => {
+    const ohne = normSd({ mitarbeiter: [{ id: "m2", name: "Y" }],
+      loehne: { m2: {} }, funktionsZusaetze: { "250": 1 } });
+    expect(rateFor(ohne, "m2", "250 BE")).toBe(0);
+  });
+
+  it("…et la paie complète suit : 450 min à 16 €/h = 120 €", () => {
+    const L = lohnVoll(sd, { name: "Lili Muster", funktion: "250 BE", von: "07:00", bis: "15:00", net: 450, status: "" },
+      new Date(2026, 6, 15), null);
+    expect(L.rate).toBe(16);
+    expect(L.grund).toBeCloseTo(120, 5);
+  });
+});
+
 describe("isSakraFn — détection fonction Sakra", () => {
   it("'150 SA', '175 SA W', 'SA-UV' → oui ; '300 SAS', '100 SI' → non", () => {
     expect(isSakraFn("150 SA")).toBe(true);
