@@ -1,6 +1,7 @@
 // Tests de CARACTÉRISATION : comportement ACTUEL de src/lib/woche.js
 // (sérialisation semaine, flatten des Einsätze, agrégats, Ruhezeit-Radar, absences).
 import { describe, it, expect } from "vitest";
+import { funktionsCode } from "../funktionen.js";
 import {
   FUNKTIONEN, STATUS, emptyBlock, packWeek, unpackWeek,
   weekEinsaetze, computeWeek, allEinsaetze, weekIndexForDate,
@@ -23,9 +24,24 @@ function mkWeek() {
 }
 
 describe("constantes métier", () => {
-  it("catalogue des fonctions et statuts inchangé", () => {
-    expect(FUNKTIONEN).toContain("100 SiPO");
-    expect(FUNKTIONEN).toContain("SA-UV");
+  it("catalogue des fonctions : chaque fonction porte son code officiel", () => {
+    // Wortlaut 25.07 : « toutes les fonctions doivent avoir les numéro comme
+    // dans ce pdf ». Ce test gardait l'ANCIENNE liste (« 100 SiPO », « SA-UV »,
+    // « ATWS-BED » sans code) — c'est justement ce que le cahier corrige.
+    // Il garde maintenant la règle neuve : treize fonctions, toutes numérotées.
+    expect(FUNKTIONEN).toHaveLength(13);
+    expect(FUNKTIONEN.every((f) => /^\d{3} /.test(f)), "toutes numérotées").toBe(true);
+    expect(FUNKTIONEN).toContain("100 SI");
+    expect(FUNKTIONEN).toContain("400 ATWS B");   // n'avait aucun code avant
+    expect(FUNKTIONEN).toContain("425 WS HFE");   // idem
+    // Les anciennes écritures ne sont plus PROPOSÉES, mais restent LISIBLES —
+    // sinon des mois de planning perdraient le sens de leurs fonctions.
+    expect(FUNKTIONEN, "l'ancienne graphie disparaît du menu").not.toContain("100 SiPO");
+    expect(funktionsCode("100 SiPO"), "…mais reste comprise").toBe("100");
+    expect(funktionsCode("SA-UV"), "…comme les trois fonctions hors Nachweis").toBe("150");
+  });
+
+  it("statuts inchangés", () => {
     expect(STATUS).toEqual(["", "Erfolgreich", "Ausfallschicht bezahlt", "Ausfallschicht unbezahlt", "Storniert", "Problem"]);
   });
 });

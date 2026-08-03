@@ -18,6 +18,8 @@ import { isoDay, dayDate } from "./dates.js";
 import { maByName, rateFor } from "./lohn.js";
 import { weekEinsaetze, isAbsent } from "./woche.js";
 import { naehe, NAEHE_BONUS } from "./geo.js";
+import { inSchulung } from "../modules/verwaltung/logic.js";
+import { funktionsCode } from "./funktionen.js";
 
 // ------------------------------------------------------------
 //  Avertissements (JAMAIS bloquants) : certificats expirés + ArbZG
@@ -81,23 +83,23 @@ export function arbzgMap(week) {
  *  exacts : « 150 SA » exige un titre qui parle de « SA » (Sakra), « 325 BÜP »
  *  un titre « BÜP ». Les intitulés des Scheine varient d'un organisme à
  *  l'autre — imposer une orthographe exacte reviendrait à ne jamais matcher. */
+// Clée par CODE, pas par libellé : le code ne bouge pas, l'écriture si. La
+// version d'avant utilisait « ATWS-BED » et « 100 SiPO » — le jour où le
+// catalogue officiel est arrivé, la table entière serait devenue muette.
 export const FUNKTION_SCHEIN = {
-  "100 SiPO": ["SIPO", "SICHERUNGSPOSTEN"],
-  "150 SA": ["SAKRA", "SA-"],
-  "175 SA W": ["SAKRA", "SA-"],
-  "200 ARB": ["ARB", "ARBEITER"],
-  "225 ARB W": ["ARB", "ARBEITER"],
-  "250 BE": ["BE ", "BEDIENER"],
-  "275 MO LF": ["MO", "LF", "LOKFÜHRER", "LOKFUEHRER"],
-  "300 SAS": ["SAS"],
-  "325 BÜP": ["BÜP", "BUEP", "BUP"],
-  "350 HBÜP": ["HBÜP", "HBUEP", "BÜP"],
-  "375 HIBa": ["HIBA"],
-  "ATWS-BED": ["ATWS"],
-  "HFE": ["HFE"],
-  "Helfer FA": ["HELFER"],
-  "SA-UV": ["SAKRA", "SA-UV", "SA-"],
-  "Koordinator": ["KOORDINATOR"],
+  "100": ["SIPO", "SICHERUNGSPOSTEN"],
+  "150": ["SAKRA", "SA-"],
+  "175": ["SAKRA", "SA-"],
+  "200": ["ARB", "ARBEITER"],
+  "225": ["ARB", "ARBEITER"],
+  "250": ["BAHNERDER", "BEDIENER"],
+  "275": ["MO", "LF", "LOKFÜHRER", "LOKFUEHRER", "MONTEUR"],
+  "300": ["SAS", "SELBSTSICHERUNG"],
+  "325": ["BÜP", "BUEP", "BUP"],
+  "350": ["HBÜP", "HBUEP", "BÜP"],
+  "375": ["HIB", "HILFSBEDIENER"],
+  "400": ["ATWS"],
+  "425": ["HFE", "WEICHENSCH"],
 };
 
 const gross = (s) => String(s || "").toUpperCase();
@@ -106,7 +108,7 @@ const gross = (s) => String(s || "").toUpperCase();
  *  → "ja" | "abgelaufen" | "fehlt" | "unbekannt" (fonction sans exigence
  *  connue, ou aucun titre enregistré pour personne). */
 export function qualifikationFuer(qualis, name, funktion, dd) {
-  const noetig = FUNKTION_SCHEIN[String(funktion || "").trim()];
+  const noetig = FUNKTION_SCHEIN[funktionsCode(funktion)];
   if (!noetig || !noetig.length) return "unbekannt";   // fonction sans exigence répertoriée
   const id = slug(name);
   const meine = (qualis || []).filter((q) => q && q.maId === id);
@@ -172,13 +174,15 @@ export function kandidatScore(name, ctx = {}, { datum = null, tag = null, funkti
 }
 
 const startVon = (sd, n) => { const m = maByName(sd, n); return (m && m.start) || ""; };
+const maIdVon = (sd, n) => { const m = maByName(sd, n); return (m && m.id) || null; };
 
 /** Les candidats LIBRES ce jour-là, du meilleur au moins bon.
  *  Trois exclusions dures, jamais négociables : déjà planifié ce jour ·
  *  absent (congé / maladie) · s'est déclaré indisponible (« nein »). Tout le
  *  reste n'est qu'un classement — un avertissement ne retire personne. */
 export function freieKandidaten(week, tag, ctx = {}, { funktion = null, adresse = null, alleZeigen = false } = {}) {
-  const { sd = {}, namen = null, abwesenheiten = null, verfuegbar = () => "", qualis = [] } = ctx;
+  const { sd = {}, namen = null, abwesenheiten = null, verfuegbar = () => "", qualis = [],
+    schulungen = null } = ctx;
   const E = weekEinsaetze(week);
   const busy = new Set(E.filter((x) => x.tag === tag).map((x) => x.name));
   const datum = week && week.monday ? dayDate(week.monday, tag) : null;
@@ -186,6 +190,9 @@ export function freieKandidaten(week, tag, ctx = {}, { funktion = null, adresse 
   const frei = alle
     .filter((n) => !busy.has(n)
       && !(abwesenheiten && datum && isAbsent(abwesenheiten, n, datum))
+      // Wortlaut 25.07 : en formation, il n'est PAS programmable. C'est une
+      // exclusion dure, au même titre qu'un congé — l'homme est ailleurs.
+      && !(schulungen && datum && inSchulung(schulungen, maIdVon(sd, n), datum))
       && verfuegbar(n) !== "nein");
 
   // Wortlaut (30) : « les noms proposés doivent être CEUX QUI MATCHENT avec la

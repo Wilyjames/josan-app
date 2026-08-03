@@ -419,3 +419,15 @@ ADMINISTRATOR : accès à TOUT dans l'app et à TOUS les profils de n'importe qu
      · mais elle ne COMPTE dans aucun calcul.
    Une Zuordnung faite à la main par un humain est, elle, immédiatement
    valable — elle EST déjà la décision.]
+
+---
+
+## Cahier des mises à jour du 25.07.2026 (document consolidé remis par Wilfrid)
+
+Le texte intégral est conservé tel quel dans **docs/CAHIER-2026-07-25.md** — 14 chapitres,
+de la traçabilité universelle jusqu'à l'optimisation des menus. Il fait autorité au même
+titre que le reste de ce fichier ; le plan d'exécution est dans **docs/PLAN-CAHIER.md**.
+
+Pièce jointe : `Vorlage_Nachweis.pdf` (exemplaire REMPLI, Mitarbeiterin « Lili », Grundlohn
+15 €/h). C'est le formulaire VIDE qui sert de gabarit : l'app doit le générer rempli des
+valeurs propres à CHAQUE Mitarbeiter, chaque mois.

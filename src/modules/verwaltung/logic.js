@@ -10,6 +10,7 @@
 //  Aucune I/O ici — le repository (kv/tables) branche ces fonctions.
 // ============================================================
 import { clean } from "../../lib/format.js";
+import { isoDay } from "../../lib/dates.js";
 
 // ---------- Jours restants avant une échéance (00:00 local) ----------
 export function tageBis(iso, now = new Date()) {
@@ -224,6 +225,54 @@ export function schulungFehler(s) {
   if (x.ablaufAm && x.datum && x.ablaufAm < x.datum) return "Ablaufdatum liegt vor dem Kursdatum";
   return null;
 }
+// ------------------------------------------------------------
+//  LA SCHULUNG BLOQUE LA PLANIFICATION — Wortlaut 25.07
+//
+//  « quand un mitarbeiter va au schulung on doit pouvoir faire ce suivie dans
+//    l app .. et il ne doit pas etre programmable .. le suivie des schulung est
+//    tres tres important »
+//
+//  Une formation n'est pas un jour libre : l'homme est ailleurs. Le planifier
+//  ce jour-là, c'est découvrir le matin même que le chantier est à découvert.
+//  Ses heures de formation sont des heures UP, payées au Grundlohn nu.
+//
+//  Une Schulung peut durer plusieurs jours : `bisDatum` ferme la période.
+//  Sans lui, c'est la seule journée `datum` qui est bloquée.
+// ------------------------------------------------------------
+
+/** Les jours où chaque Mitarbeiter est en formation.
+ *  Même forme que `buildAbsences` (Map « id|jour » → libellé) pour se brancher
+ *  sur le mécanisme d'indisponibilité qui existe déjà. */
+export function schulungsSperren(schulungen) {
+  const map = new Map();
+  for (const s of schulungen || []) {
+    if (!s || !s.mitarbeiterId || !s.datum) continue;
+    const von = new Date(String(s.datum).slice(0, 10) + "T12:00:00");
+    const bis = new Date(String(s.bisDatum || s.datum).slice(0, 10) + "T12:00:00");
+    if (isNaN(von) || isNaN(bis) || bis < von) continue;
+    for (const d = new Date(von); d <= bis; d.setDate(d.getDate() + 1))
+      map.set(`${s.mitarbeiterId}|${isoDay(d)}`, clean(s.thema) || "Schulung");
+  }
+  return map;
+}
+
+/** Ce Mitarbeiter est-il en formation ce jour-là ? Rend le thème, pour que
+ *  l'Einsatzleiter voie POURQUOI il est bloqué — pas seulement qu'il l'est. */
+export function inSchulung(sperren, maId, datum) {
+  if (!sperren || !maId || !datum) return null;
+  return sperren.get(`${maId}|${isoDay(datum instanceof Date ? datum : new Date(datum))}`) || null;
+}
+
+/** Les formations à venir d'un Mitarbeiter — pour son écran et celui de la
+ *  Verwaltung. Triées, la plus proche d'abord. */
+export function kommendeSchulungen(schulungen, maId, now = new Date()) {
+  const heute = isoDay(now);
+  return (schulungen || [])
+    .filter((s) => s && s.mitarbeiterId === maId && s.datum
+      && String(s.bisDatum || s.datum).slice(0, 10) >= heute)
+    .sort((a, b) => String(a.datum).localeCompare(String(b.datum)));
+}
+
 export function schulungenKosten(schulungen) {
   return (schulungen || []).reduce((s, x) => s + (+x.kosten || 0), 0);
 }

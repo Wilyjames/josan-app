@@ -80,8 +80,10 @@ describe("Lire un titre : qui a quoi, et depuis quand", () => {
   it("chaque fonction du plan a son exigence — aucune n'est oubliée en silence", () => {
     // Si une fonction manquait à la table, l'assistant proposerait n'importe qui
     // pour elle sans jamais le dire.
-    for (const fn of ["100 SiPO", "150 SA", "200 ARB", "300 SAS", "325 BÜP", "ATWS-BED"])
-      expect(FUNKTION_SCHEIN[fn], `${fn} a son exigence`).toBeTruthy();
+    // Clée par CODE depuis le catalogue officiel : le code ne bouge jamais,
+    // l'écriture du libellé, si.
+    for (const code of ["100", "150", "200", "300", "325", "400", "425"])
+      expect(FUNKTION_SCHEIN[code], `la fonction ${code} a son exigence`).toBeTruthy();
   });
 });
 

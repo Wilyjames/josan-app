@@ -19,7 +19,12 @@ export function durchfuehrungStatus(weekTag,name,block,tag,pi){
   return (e&&e.st)||"offen";}
 const NICHT_DURCHGEFUEHRT={zaehlt:false,lohn:false,zuschl:false,fuel:false,pending:false,label:"Nicht durchgeführt"};
 
-export const FUNKTIONEN=["100 SiPO","150 SA","175 SA W","200 ARB","225 ARB W","250 BE","275 MO LF","300 SAS","325 BÜP","350 HBÜP","375 HIBa","ATWS-BED","HFE","Helfer FA","SA-UV","Koordinator"];
+// Wortlaut 25.07 : « toutes les fonctions doivent avoir les numéro comme dans
+// ce pdf ». La liste vit désormais dans lib/funktionen.js, avec son catalogue
+// officiel (code + kürzel) et la reconnaissance des anciennes orthographes —
+// deux fonctions n'avaient aucun code, et c'est le code qui portera le
+// Funktionszusatz du calcul de paie.
+export { FUNKTIONEN } from "./funktionen.js";
 export const STATUS=["","Erfolgreich","Ausfallschicht bezahlt","Ausfallschicht unbezahlt","Storniert","Problem"];
 export const MAT_STATUS=["","Ausgabe geplant","Ausgabe in Prüfung","Rückgabe in Prüfung","Rückgabe abgelehnt","auf Baustelle","bei Mitarbeiter","im Lager","in Rückgabe","nicht im Bestand","defekt"];
 // ---------- Wochen-Serialisierung ----------
