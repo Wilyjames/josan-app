@@ -182,6 +182,37 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
   return { kopf, zeilen, zaehler, lohnkosten, azk, kontrollen };
 }
 
+// ============================================================
+//  LE PONT DE DONNÉES : d'où viennent les catégories sans code.
+//  Urlaub/Krank — des Anträge GENEHMIGT (Verwaltung) ; UP — des Schulungen
+//  (« quand un mitarbeiter va au schulung on doit pouvoir faire ce suivi »).
+//  Seuls les Werktage comptent (même règle que urlaubstage() côté Verwaltung).
+// ============================================================
+export function kategorienAusDaten({ monat, ma, antraege = [], schulungen = [], stundenProTag = 8 }) {
+  const out = [];
+  const jeTag = (von, bis, f) => {
+    if (!von) return;
+    const ende = String(bis || von);
+    for (let d = new Date(von + "T00:00:00"); !isNaN(d) && isoDay(d) <= ende; d.setDate(d.getDate() + 1)) {
+      const wd = d.getDay();
+      if (wd === 0 || wd === 6) continue;           // Werktage
+      const iso = isoDay(d);
+      if (iso.slice(0, 7) === monat) f(iso);
+    }
+  };
+  for (const a of antraege) {
+    if (a.status !== "genehmigt" || a.name !== (ma && ma.name)) continue;
+    const kuerzel = a.typ === "krank" ? "Krank" : a.typ === "urlaub" ? "Urlaub" : null;
+    if (!kuerzel) continue;
+    jeTag(a.von, a.bis, (iso) => out.push({ datum: iso, kuerzel, stunden: stundenProTag }));
+  }
+  for (const s of schulungen) {
+    if (s.mitarbeiterId !== (ma && ma.id)) continue;
+    jeTag(s.von, s.bis, (iso) => out.push({ datum: iso, kuerzel: "UP", stunden: +s.stundenProTag || stundenProTag }));
+  }
+  return out.sort((a, b) => a.datum.localeCompare(b.datum));
+}
+
 // Durée brute (minutes) d'un von–bis, pour afficher la Pause de la ligne.
 function parseHMdiff(von, bis) {
   const p = (s) => { const m = String(s || "").match(/^(\d{1,2}):(\d{2})$/); return m ? +m[1] * 60 + +m[2] : null; };

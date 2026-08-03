@@ -28,6 +28,8 @@ import { useLohnKonfig } from "../hooks.js";
 // Wortlaut 25.07 (24) : les coupures carburant remontent dans la paie et se
 // tranchent ici — la confirmation remet le compte du Mitarbeiter à zéro.
 import LohnabzuegeTab from "./LohnabzuegeTab.jsx";
+// Bloc 2.4 (Wortlaut 38) : le Vorlage-Nachweis rempli par l'app, par MA et par mois.
+import NachweisTab from "./NachweisTab.jsx";
 // P8 : la clôture vit là où les chiffres du mois se forment.
 import { MonatsAbschluss, abschlussPruefung } from "../../abschluss/index.js";
 import {
@@ -533,12 +535,14 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, toast, drol
         <div className="seg2">
           <button className={seg === "monat" ? "on" : ""} onClick={() => setSeg("monat")}>{tt("Lohn-Monat")}</button>
           <button className={seg === "verlauf" ? "on" : ""} onClick={() => setSeg("verlauf")}>{tt("Mitarbeiter-Verlauf")}</button>
+          <button className={seg === "nachweis" ? "on" : ""} onClick={() => setSeg("nachweis")}>{tt("Nachweis")}</button>
           <button className={seg === "abzuege" ? "on" : ""} onClick={() => setSeg("abzuege")}>{tt("Abzüge")}</button>
           <button className={seg === "konditionen" ? "on" : ""} onClick={() => setSeg("konditionen")}>{tt("Konditionen")}</button>
         </div>
       </div>
       {seg === "monat" && <MonatTab {...gemein} />}
       {seg === "verlauf" && <VerlaufTab {...gemein} />}
+      {seg === "nachweis" && <NachweisTab einsaetze={einsaetze} sd={sd} toast={toast} />}
       {seg === "abzuege" && <LohnabzuegeTab bearbeiter={tt("Lohnbuchhaltung")} toast={toast} />}
       {seg === "konditionen" && <KonditionenTab sd={sd} setStammdaten={setStammdaten} kf={kf} toast={toast} />}
     </div>

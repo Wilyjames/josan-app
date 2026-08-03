@@ -11,7 +11,7 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { normSd } from "../../../lib/lohn.js";
-import { nachweisMonat, NACHWEIS_SAETZE_STANDARD, vmaRegel } from "../nachweis.js";
+import { nachweisMonat, kategorienAusDaten, NACHWEIS_SAETZE_STANDARD, vmaRegel } from "../nachweis.js";
 import { statusWirkung } from "../../../lib/lohn.js";
 
 const MONTAG = new Date("2026-08-10T00:00:00.000Z").toISOString(); // lundi 10.08.2026
@@ -171,5 +171,39 @@ describe("le VMA — dû à partir de 8 h nettes, au taux réglé", () => {
       kategorien: [{ datum: "2026-08-12", kuerzel: "Urlaub", stunden: 8 }] });
     expect(n.zeilen[0].vma).toBe(0);
     expect(n.lohnkosten.vma).toBe(0);
+  });
+});
+
+describe("le pont de données — d'où viennent UP, Krank, Urlaub", () => {
+  const ma = { id: "m1", name: "Lili Muster" };
+
+  it("un Urlaub genehmigt Me→Ve donne trois jours Urlaub — Werktage seulement", () => {
+    // 12.08.2026 = mercredi ; 16.08 = dimanche. Sa/Di ne comptent pas.
+    const k = kategorienAusDaten({ monat: "2026-08", ma,
+      antraege: [{ name: "Lili Muster", typ: "urlaub", status: "genehmigt", von: "2026-08-12", bis: "2026-08-16" }] });
+    expect(k.map((x) => x.datum)).toEqual(["2026-08-12", "2026-08-13", "2026-08-14"]);
+    expect(k.every((x) => x.kuerzel === "Urlaub" && x.stunden === 8)).toBe(true);
+  });
+
+  it("un Antrag NON genehmigt ou d'un AUTRE Mitarbeiter ne produit rien", () => {
+    expect(kategorienAusDaten({ monat: "2026-08", ma, antraege: [
+      { name: "Lili Muster", typ: "urlaub", status: "eingereicht", von: "2026-08-12" },
+      { name: "Autre", typ: "krank", status: "genehmigt", von: "2026-08-12" },
+    ] })).toEqual([]);
+  });
+
+  it("une Schulung donne des jours UP — « UP est mis pour unproduktiv »", () => {
+    const k = kategorienAusDaten({ monat: "2026-08", ma,
+      schulungen: [{ mitarbeiterId: "m1", von: "2026-08-17", bis: "2026-08-18" }] });
+    expect(k.map((x) => [x.datum, x.kuerzel])).toEqual([
+      ["2026-08-17", "UP"], ["2026-08-18", "UP"]]);
+  });
+
+  it("hors mois : rien — chaque jour tombe dans SON mois", () => {
+    const k = kategorienAusDaten({ monat: "2026-08", ma,
+      antraege: [{ name: "Lili Muster", typ: "krank", status: "genehmigt", von: "2026-07-30", bis: "2026-08-03" }] });
+    // 30-31.07 hors mois ; 01-02.08 = week-end ; reste le lundi 03.08.
+    expect(k.map((x) => x.datum)).toEqual(["2026-08-03"]);
+    expect(k[0].kuerzel).toBe("Krank");
   });
 });

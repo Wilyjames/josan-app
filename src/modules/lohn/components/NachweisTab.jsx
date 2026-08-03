@@ -1,0 +1,181 @@
+// ============================================================
+//  NACHWEIS-TAB — le Vorlage-Nachweis rempli à l'écran (Bloc 2.4).
+//  Le Lohn-Manager choisit le Mitarbeiter et le mois ; l'app remplit le
+//  template avec SES valeurs (moteur : ../nachweis.js) et l'imprime.
+//  Le solde AZK du mois précédent se saisit UNE fois (la chaîne s'établit
+//  à partir du premier mois tenu ici) et reste mémorisé.
+// ============================================================
+import { useMemo, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { tt } from "../../../i18n.js";
+import { euro } from "../../../lib/format.js";
+import { monthKey, monthLabel } from "../../../lib/dates.js";
+import { sGet, sSet } from "../../../lib/storage.js";
+import { maByName } from "../../../lib/lohn.js";
+import { FUNKTIONS_KATALOG, ZEIT_KATEGORIEN } from "../../../lib/funktionen.js";
+import { queryClient } from "../../../data/queryClient.js";
+import { nachweisMonat, kategorienAusDaten } from "../nachweis.js";
+
+const NACHWEIS_KEY = "state:nachweis"; // { `${maId}|${monat}`: { azkVormonat } }
+const fh = (h) => (h ? (Math.round(h * 100) / 100).toLocaleString("de-DE") : "—");
+
+export default function NachweisTab({ einsaetze, sd, toast }) {
+  const [name, setName] = useState("");
+  const [monat, setMonat] = useState(monthKey(new Date()));
+  const ma = maByName(sd, name) || null;
+
+  const q = useQuery({
+    queryKey: ["nachweis", "quellen"],
+    queryFn: async () => ({
+      antraege: await sGet("state:antraege", []),
+      verwaltung: await sGet("state:verwaltung", {}),
+      merk: await sGet(NACHWEIS_KEY, {}),
+    }),
+  });
+  const quellen = useMemo(() => q.data || { antraege: [], verwaltung: {}, merk: {} }, [q.data]);
+  const merkKey = ma ? `${ma.id}|${monat}` : null;
+  const azkVormonat = merkKey != null && quellen.merk[merkKey] != null
+    ? +quellen.merk[merkKey].azkVormonat || 0 : 0;
+
+  const setVormonat = async (v) => {
+    if (!merkKey) return;
+    const merk = await sGet(NACHWEIS_KEY, {});
+    await sSet(NACHWEIS_KEY, { ...merk, [merkKey]: { azkVormonat: v === "" ? 0 : +v } });
+    queryClient.invalidateQueries({ queryKey: ["nachweis"] });
+  };
+
+  const n = useMemo(() => {
+    if (!ma) return null;
+    const kategorien = kategorienAusDaten({
+      monat, ma, antraege: quellen.antraege || [],
+      schulungen: (quellen.verwaltung && quellen.verwaltung.schulungen) || [],
+    });
+    return nachweisMonat({ monat, name: ma.name, sd, einsaetze, kategorien, azkVormonat });
+  }, [ma, monat, sd, einsaetze, quellen, azkVormonat]);
+
+  const monate = useMemo(() => {
+    const s = new Set([monat]);
+    for (const e of einsaetze) if (e.date) s.add(monthKey(e.date));
+    return [...s].sort().reverse();
+  }, [einsaetze, monat]);
+
+  return (
+    <div className="kf-lt">
+      <section className="sec">
+        <div className="sec-h"><span className="sec-n">📄</span>
+          <span className="sec-t">{tt("STUNDENZETTEL – ZUSAMMENSTELLUNG")}</span>
+          <span className="grow" />
+          {n && <button className="btn-ghost sm no-print" onClick={() => window.print()}>🖨 {tt("Drucken")}</button>}
+        </div>
+        <div className="sec-b">
+          <div className="hint no-print">{tt("Das offizielle Vorlage-Nachweis, von der App gefüllt — je Mitarbeiter, je Monat, mit SEINEN Werten. Storniert, gelöscht oder nicht bestätigt: erscheint hier nie.")}</div>
+          <div className="kf-lt-akt no-print" style={{ marginTop: 8, flexWrap: "wrap", gap: 6 }}>
+            <select className="inp" style={{ maxWidth: 240 }} value={name} onChange={(e) => setName(e.target.value)}>
+              <option value="">{tt("— Mitarbeiter wählen —")}</option>
+              {(sd.mitarbeiter || []).map((m) => <option key={m.id} value={m.name}>{m.name}</option>)}
+            </select>
+            <select className="inp" value={monat} onChange={(e) => setMonat(e.target.value)}>
+              {monate.map((m) => <option key={m} value={m}>{monthLabel(m)}</option>)}
+            </select>
+            <label className="fns">{tt("AZK Vormonat (h)")}{" "}
+              <input className="inp" style={{ width: 90 }} type="number" step="0.5" value={azkVormonat}
+                onChange={(e) => setVormonat(e.target.value)} disabled={!ma} /></label>
+          </div>
+
+          {!ma && <div className="hint" style={{ marginTop: 10 }}>{tt("Bitte einen Mitarbeiter wählen.")}</div>}
+
+          {n && <>
+            {/* ---------- En-tête du template ---------- */}
+            <div className="ln-panel" style={{ marginTop: 10 }}>
+              <div className="ln-panel-t">{n.kopf.firma} · {tt(n.kopf.titel)}</div>
+              <div className="fns" style={{ display: "flex", flexWrap: "wrap", gap: 14, marginTop: 4 }}>
+                <span><b>{tt("Mitarbeiter")}:</b> {n.kopf.mitarbeiter}</span>
+                <span><b>{tt("Monat")}:</b> {monthLabel(monat)}</span>
+                <span><b>{tt("Stand – Arbeitsvertrag")}:</b> {n.kopf.standArbeitsvertrag}</span>
+                <span><b>{tt("Grundlohn")}:</b> {fh(n.kopf.grundlohnStunden)} {tt("Std.")}</span>
+                <span><b>{tt("Zus. Lohnk.")}:</b> {fh(n.kopf.zusLohnkStunden)} {tt("Std.")}</span>
+              </div>
+            </div>
+
+            {/* ---------- Tableau journalier ---------- */}
+            <div className="table-scroll" style={{ marginTop: 10 }}>
+              <table className="tbl"><thead><tr>
+                <th>{tt("Tag")}</th><th>{tt("Datum")}</th><th>{tt("als")}</th>
+                <th>{tt("von")}</th><th>{tt("bis")}</th><th className="r">{tt("Pause")}</th>
+                <th className="r">{tt("Std.")}</th><th className="r">{tt("ÜZ")}</th><th className="r">{tt("NZ")}</th>
+                <th className="r">{tt("SZ")}</th><th className="r">{tt("FZ")}</th><th>{tt("Baustelle")}</th><th className="r">{tt("VMA")}</th>
+              </tr></thead><tbody>
+                {n.zeilen.map((z, i) => (
+                  <tr key={i}>
+                    <td>{z.tagKurz}</td><td>{z.datum.slice(8)}.{z.datum.slice(5, 7)}.</td>
+                    <td className="b">{z.als}{z.ausfall && <span className="wchip red" style={{ marginLeft: 4 }}>{tt("Ausfall")}</span>}</td>
+                    <td>{z.von || "—"}</td><td>{z.bis || "—"}</td><td className="r">{fh(z.pause)}</td>
+                    <td className="r b">{fh(z.std)}</td>
+                    <td className="r">{fh(z.uez)}</td><td className="r">{fh(z.nz)}</td>
+                    <td className="r">{fh(z.sz)}</td><td className="r">{fh(z.fz)}</td>
+                    <td>{z.baustelle}</td><td className="r">{z.vma ? euro(z.vma) : "—"}</td>
+                  </tr>))}
+                {!n.zeilen.length && <tr><td colSpan={13} className="fns">{tt("Kein Eintrag in diesem Monat.")}</td></tr>}
+              </tbody></table>
+            </div>
+
+            {/* ---------- Panneau Lohnkosten + AZK ---------- */}
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 12 }}>
+              <div className="ln-panel" style={{ flex: "1 1 340px" }}>
+                <div className="ln-panel-t">{tt("Lohnkosten")}</div>
+                <table className="tbl"><thead><tr>
+                  <th>{tt("Funktion")}</th><th className="r">{tt("Total (h)")}</th>
+                  <th className="r">{tt("Menge (€)")}</th><th className="r">{tt("Summe")}</th>
+                </tr></thead><tbody>
+                  <tr><td className="b">{tt("Grundlohn")}</td><td className="r">{fh(n.lohnkosten.grundlohn.stunden)}</td>
+                    <td className="r">{euro(n.lohnkosten.grundlohn.satz)}</td><td className="r b">{euro(n.lohnkosten.grundlohn.summe)}</td></tr>
+                  {FUNKTIONS_KATALOG.filter((f) => n.lohnkosten.funktionen[f.code]).map((f) => {
+                    const x = n.lohnkosten.funktionen[f.code];
+                    return (<tr key={f.code}><td>{f.code} – {f.kuerzel}</td>
+                      <td className="r">{fh(x.stunden)}</td><td className="r">{x.zusatz ? euro(x.zusatz) : "—"}</td>
+                      <td className="r">{x.summe ? euro(x.summe) : "—"}</td></tr>);
+                  })}
+                  {ZEIT_KATEGORIEN.filter((z) => n.lohnkosten.kategorien[z.id]).map((z) => {
+                    const x = n.lohnkosten.kategorien[z.id];
+                    return (<tr key={z.id}><td>{z.kuerzel}</td>
+                      <td className="r">{fh(x.stunden)}</td><td className="r">{x.bezahlt ? euro(x.satz) : "—"}</td>
+                      <td className="r">{x.bezahlt ? euro(x.summe) : "—"}</td></tr>);
+                  })}
+                  {["uez", "nz", "sz", "fz"].map((k) => {
+                    const x = n.lohnkosten.zuschlaege[k];
+                    return (<tr key={k}><td>{k.toUpperCase()} – {x.prozent} %</td>
+                      <td className="r">{fh(x.stunden)}</td><td className="r">—</td>
+                      <td className="r">{x.summe ? euro(x.summe) : "—"}</td></tr>);
+                  })}
+                  <tr><td className="b">{tt("Lohnkosten-Std. + Zulagen")}</td><td /><td />
+                    <td className="r b">{euro(n.lohnkosten.stdUndZulagen)}</td></tr>
+                  <tr><td>{tt("Lohnkosten-VMA")}</td><td /><td />
+                    <td className="r">{euro(n.lohnkosten.vma)}</td></tr>
+                  <tr><td className="b">{tt("Lohnkosten-Gesamt")}</td><td /><td />
+                    <td className="r b">{euro(n.lohnkosten.gesamt)}</td></tr>
+                </tbody></table>
+              </div>
+              <div className="ln-panel" style={{ flex: "0 1 260px" }}>
+                <div className="ln-panel-t">{tt("AZK")}</div>
+                <table className="tbl"><tbody>
+                  <tr><td>{tt("AZK Vormonat")}</td><td className="r">{fh(n.azk.vormonat)}</td></tr>
+                  <tr><td>{tt("AZK Aufbau (−)")}</td><td className="r">{fh(n.azk.aufbau)}</td></tr>
+                  <tr><td>{tt("AZK Abbau (+)")}</td><td className="r">{fh(n.azk.abbau)}</td></tr>
+                  <tr><td className="b">{tt("AZK NEU")}</td><td className={"r b" + (n.azk.unterdeckung ? " red" : "")}>{fh(n.azk.neu)}</td></tr>
+                </tbody></table>
+                {n.azk.ohneVertrag &&
+                  <div className="hint">{tt("Kein Vertrag hinterlegt — das AZK rechnet erst, wenn die Vertragsart (Konditionen/Stundenlöhne) gesetzt ist.")}</div>}
+                {n.azk.unterdeckung &&
+                  <div className="hint" style={{ color: "#C0392B" }}>{tt("Unterdeckung: das Konto ist im Minus.")}</div>}
+              </div>
+            </div>
+            {!(n.kontrollen.zeilenGleichZaehler && n.kontrollen.azkKette) &&
+              <div className="hint" style={{ marginTop: 8, color: "#C0392B" }}>
+                {tt("Selbstkontrolle fehlgeschlagen — bitte melden (Zeilen/Zähler oder AZK-Kette).")}</div>}
+          </>}
+          {q.isError && toast ? null : null}
+        </div>
+      </section>
+    </div>
+  );
+}
