@@ -981,11 +981,18 @@ export const RUECKZAHLUNG_GRUND = {
   storniert: "Schicht storniert",
   ausfall: "Ausfallschicht",
   nicht_erschienen: "nicht zum Schicht erschienen / aus dem Plan entfernt",
+  // Bloc 17 : les CINQ cas de la mission — gelöscht et « non exécutée »
+  // déclenchent aussi le remboursement.
+  geloescht: "Schicht gelöscht",
+  nicht_durchgefuehrt: "Schicht nicht durchgeführt",
 };
 const RZ_AUSGEZAHLT = ["ausgezahlt", "beleg_erhalten", "abgeschlossen"];
 
-/** Cas détectés automatiquement (pas encore angefordert). */
-export function rueckzahlungsFaelle({ anfragen = [], weeks = [], rueckzahlungen = [] } = {}) {
+/** Cas détectés automatiquement (pas encore angefordert).
+ *  `durchfuehrungNicht` (Bloc 17, optionnel) : callback ({tag,bi,d,pi,name})
+ *  → true si la Schicht est marquée « nicht durchgeführt » — le cas
+ *  « non exécutée » de la mission. */
+export function rueckzahlungsFaelle({ anfragen = [], weeks = [], rueckzahlungen = [], durchfuehrungNicht = null } = {}) {
   const schon = new Set((rueckzahlungen || []).filter((r) => r.status !== "storniert").map((r) => r.anfrageId));
   const wkByTag = new Map((weeks || []).map((w) => [w.tag, w]));
   const out = [];
@@ -996,17 +1003,26 @@ export function rueckzahlungsFaelle({ anfragen = [], weeks = [], rueckzahlungen 
     if (teile.length < 4) continue;
     const pi = +teile[teile.length - 1], d = +teile[teile.length - 2], bi = +teile[teile.length - 3];
     const tag = teile.slice(0, teile.length - 3).join("_");
-    const w = wkByTag.get(tag); const b = w && w.blocks && w.blocks[bi];
-    if (!b || !Number.isInteger(d) || d < 0 || d > 6) continue;
-    const D = (b.days || [])[d];
-    const status = clean((D && D.status) || "");
-    const pd = b.pers && b.pers[pi] && b.pers[pi].perDay && b.pers[pi].perDay[d];
-    const nameJetzt = clean((pd && (pd.abgerechnet || pd.gemeldet)) || "");
+    const w = wkByTag.get(tag);
+    if (!w) continue; // semaine hors fenêtre chargée : on ne juge pas à l'aveugle
+    const b = w.blocks && w.blocks[bi];
+    if (!Number.isInteger(d) || d < 0 || d > 6) continue;
     let grund = null;
-    if (status === "Storniert") grund = "storniert";
-    else if (status.startsWith("Ausfallschicht")) grund = "ausfall";
-    else if (!nameJetzt || (clean(a.name) && nameJetzt.toLowerCase() !== clean(a.name).toLowerCase()))
-      grund = "nicht_erschienen";
+    if (!b) {
+      // Bloc 17 : la semaine est là mais le Kasten a disparu — GELÖSCHT.
+      grund = "geloescht";
+    } else {
+      const D = (b.days || [])[d];
+      const status = clean((D && D.status) || "");
+      const pd = b.pers && b.pers[pi] && b.pers[pi].perDay && b.pers[pi].perDay[d];
+      const nameJetzt = clean((pd && (pd.abgerechnet || pd.gemeldet)) || "");
+      if (status === "Storniert") grund = "storniert";
+      else if (status.startsWith("Ausfallschicht")) grund = "ausfall";
+      else if (!nameJetzt || (clean(a.name) && nameJetzt.toLowerCase() !== clean(a.name).toLowerCase()))
+        grund = "nicht_erschienen";
+      else if (durchfuehrungNicht && durchfuehrungNicht({ tag, bi, d, pi, name: nameJetzt }))
+        grund = "nicht_durchgefuehrt"; // Bloc 17 : « non exécutée »
+    }
     if (!grund) continue;
     const betrag = a.betragFreigegeben != null ? +a.betragFreigegeben : betragDerAnfrage(a);
     if (!(betrag > 0)) continue;

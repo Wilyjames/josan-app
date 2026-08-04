@@ -10,10 +10,27 @@ import { euro } from "../../../lib/format.js";
 import { dateLabel } from "../../../lib/dates.js";
 import { rueckzahlungsFaelle } from "../logic.js";
 
-export default function LeitstandRueckzahlungen({ lt, weeks = [], toast }) {
+export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole, durchfuehrungNicht }) {
   const faelle = useMemo(
-    () => rueckzahlungsFaelle({ anfragen: lt.anfragen, weeks, rueckzahlungen: lt.rueckzahlungen }),
-    [lt.anfragen, weeks, lt.rueckzahlungen]);
+    () => rueckzahlungsFaelle({ anfragen: lt.anfragen, weeks, rueckzahlungen: lt.rueckzahlungen, durchfuehrungNicht }),
+    [lt.anfragen, weeks, lt.rueckzahlungen, durchfuehrungNicht]);
+
+  // Bloc 17 : « si elle n'est pas remboursée, elle doit être enregistrée
+  // comme argent manquant » — la dette part au KONTO carburant du MA
+  // (canal des bewegungen — jamais mélangée au salaire), la Rückzahlung
+  // se clôt avec ce motif. Wortlaut 34 : seul le Tank-Manager tranche.
+  const alsFehlend = async (r) => {
+    const a = (lt.anfragen || []).find((x) => x.id === r.anfrageId);
+    const txId = a && a.transaktion && a.transaktion.id;
+    if (!txId) { toast && toast(tt("Keine Transaktion zu diesem Fall gefunden"), "err"); return; }
+    try {
+      await lt.vorschussFehlend({ transaktionId: txId,
+        grund: tt("Rückzahlung nicht erfolgt — als fehlendes Geld gebucht"),
+        akteur: r.bearbeiter || "Kraftstoff", rolle: drole });
+      await lt.rueckzahlungErledigen({ id: r.id, art: tt("fehlendes Geld gebucht") });
+      toast && toast("✗ " + tt("Als fehlendes Geld gebucht — Konto des Mitarbeiters belastet"));
+    } catch (e) { toast && toast(tt(e.message), "err"); }
+  };
   const offene = (lt.rueckzahlungen || []).filter((r) => r.status === "offen");
   const erledigt = (lt.rueckzahlungen || []).filter((r) => r.status === "erledigt")
     .sort((a, b) => String(b.erledigtAm || "").localeCompare(String(a.erledigtAm || ""))).slice(0, 12);
@@ -77,6 +94,9 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast }) {
                 <div className="kf-lt-akt no-print">
                   <button className="btn-ghost sm" onClick={() => erledigen(r, tt("zurückgezahlt"))}>✓ {tt("Zurückgezahlt")}</button>
                   <button className="btn-ghost sm" onClick={() => erledigen(r, tt("mit Lohn aufgerechnet"))}>⚖ {tt("Mit Lohn aufgerechnet")}</button>
+                  {(drole === "kraftstoff" || drole === "master") &&
+                    <button className="btn-ghost sm" title={tt("Bloc 17: nicht zurückgezahlt → fehlendes Geld (Konto, getrennt vom Lohn)")}
+                      onClick={() => alsFehlend(r)}>✗ {tt("Nicht zurückgezahlt → fehlendes Geld")}</button>}
                 </div>
               </div>
             ))}

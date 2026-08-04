@@ -897,6 +897,21 @@ Lohn (automatisch)→Konditionen pour ÜZ/NZ/SZ/FZ % ; →Büro pour Fixgehalt/S
 
 « meme dans medezinische unterlagen tout doit pouvoir etre löschbar » (04.08.2026, en cours de Bloc 16)
 
+« ÜBERSICHT — ALLE MITARBEITER × DOKUMENTTYPEN  quand un documet est manquant ou abgelaufen c est tout lesfonctons qui sont bloquer.. je ne voit pas pk tu mets dans le tableau (Sipo) ca a quel sens? il doit avoir plutot le prüfung(schein) et d autre colononnes doivent pouvoir etre ajoutable... les document type  ou les register ne doivent pas etre je funktion.parceque si les voraussetzung ne sont pas respecter c est tout les fonctions qui sont bloqué » (04.08.2026, en cours de Bloc 17)
+
+[→ (75) LES DOKUMENTTYPEN NE SONT PAS « JE FUNKTION » — UN PFLICHT-DOKUMENT
+   MANQUANT BLOQUE TOUT.
+   Corrige le (70) : le registre des Dokumenttypen n'associe PAS un type
+   à des fonctions. Un type est simplement PFLICHT (Voraussetzung) ou
+   non ; si un document Pflicht est manquant, abgelaufen ou non contrôlé,
+   le Mitarbeiter est bloqué pour TOUTES les fonctions (planification
+   entière). L'Übersicht garde les colonnes = les types (Prüfung/Schein…)
+   et une nouvelle colonne apparaît quand on ajoute un type — ajoutables
+   librement. Rétrocompatibilité : un ancien type qui portait des
+   fonctions devient Pflicht.]
+
+« sipo n est pas un schein le ducument typ c est prüfungsschein..on doit egaleent pouvoir ajouter ou loschen  ou modifer les documenttyp » (04.08.2026 — précision du (75) : le type s'appelle « Prüfungsschein », pas « SiPo-Schein » ; ajouter/löschen/modifier les Dokumenttypen = livré au (70), reconfirmé.)
+
 [→ (74) MEDIZINISCHE UNTERLAGEN : TOUT EST LÖSCHBAR.
    Les documents médicaux (Art. 9 DSGVO) doivent aussi pouvoir être
    supprimés — bouton löschen sur chaque pièce, avec confirmation, accès

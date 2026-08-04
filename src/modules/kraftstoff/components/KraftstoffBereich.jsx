@@ -21,7 +21,8 @@ export default function KraftstoffBereich({ me, name, sd, toast, onZurueck }) {
       </div>
       {seg === "liste"
         ? <MeineAnfragen me={me} toast={toast} />
-        : <KraftstoffAnfrage me={me} name={name} sd={sd} toast={toast} onFertig={() => setSeg("liste")} />}
+        : <KraftstoffAnfrage me={me} name={name} sd={sd} toast={toast} onFertig={() => setSeg("liste")}
+            onZurBestaetigung={onZurueck} /> /* Bloc 17 : le chemin vers la confirmation */}
     </div>
   );
 }

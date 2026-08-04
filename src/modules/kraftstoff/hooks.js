@@ -13,6 +13,11 @@ import { weekEinsaetze } from "../../lib/woche.js";
 import { dayDate } from "../../lib/dates.js";
 import { clean } from "../../lib/format.js";
 import { kraftstoffRepository } from "./repository.js";
+// Bloc 17 : « une Tank-Anfrage ne peut être créée que pour une Schicht
+// CONFIRMÉE » — l'état Bestätigung voyage avec chaque Schicht proposée.
+import { sGet } from "../../lib/storage.js";
+import { CONF_KEY, CONF2_KEY } from "../bestaetigung/repository.js";
+import { wochenStatus } from "../bestaetigung/logic.js";
 
 export function useKraftstoff(me) {
   const maId = (me && me.id) || null;
@@ -101,6 +106,9 @@ export function useLeitstand({ enabled = true, bearbeiter } = {}) {
       rueckzahlungen: daten.rueckzahlungen || [],
       rueckzahlungAnfordern: aktion((a) => kraftstoffRepository.rueckzahlungAnfordern(a)),
       rueckzahlungErledigen: aktion((a) => kraftstoffRepository.rueckzahlungErledigen(a)),
+      // Bloc 17 : « si elle n'est pas remboursée → argent manquant » — la
+      // dette part au KONTO carburant du MA (jamais mélangée au salaire).
+      vorschussFehlend: aktion(({ akteur, rolle, ...a }) => kraftstoffRepository.vorschussFehlend(a, akteur, rolle)),
       // Coupure sur salaire (Wortlaut 25.07, 24) : le gestionnaire PROPOSE.
       lohnabzuege: daten.lohnabzuege || [],
       lohnabzugVorschlagen: aktion((a) => kraftstoffRepository.lohnabzugVorschlagen(a)),
@@ -150,6 +158,9 @@ export function useMeineSchichten(name, sd) {
       const RUECKBLICK_TAGE = 21;
       const ab = new Date(Date.now() - RUECKBLICK_TAGE * 24 * 3600000);
       const out = [];
+      // Bloc 17 : la porte de confirmation — lue UNE fois pour toutes les semaines.
+      const conf = await sGet(CONF_KEY, {});
+      const conf2 = await sGet(CONF2_KEY, {});
       // Correctif 24.07 (« l'Anfrage carburant ne détecte pas les Schichten ») :
       // on parcourait `tags.slice(-8)`. Dès que plan:index dépasse 8 semaines —
       // ou qu'il n'est pas rangé chronologiquement — des semaines VALIDES
@@ -158,6 +169,7 @@ export function useMeineSchichten(name, sd) {
       for (const tag of tags) {
         const week = await planungRepository.readWeek(tag);
         if (!week) continue;
+        const bstMap = wochenStatus(week, conf, conf2);
         for (const e of weekEinsaetze(week)) {
           // 508/509 : pas de Kraftstoff-Anfrage pour un jour Storniert NI Ausfallschicht
           // (payé ou non). statusWirkung.fuel est faux pour toutes ces variantes,
@@ -169,10 +181,13 @@ export function useMeineSchichten(name, sd) {
           if (!gleicherName(e.name, name) || !e.wirk.fuel) continue;
           const datum = dayDate(week.monday, e.tag);
           if (!datum || datum < ab) continue;
+          const bst = (bstMap.get(e.id) || { st: "offen" }).st;
           out.push({
             schichtId: e.id, datum, baustelle: e.baustelle, uhrzeit: e.uhrzeit,
             funktion: e.funktion, tag: e.tag,
             zielAdresse: zielAdresseVon(week, e, sd),
+            // Bloc 17 : seule une Schicht CONFIRMÉE ouvre la Tank-Anfrage.
+            bestaetigt: bst === "bestaetigt", bestaetigungSt: bst,
           });
         }
       }

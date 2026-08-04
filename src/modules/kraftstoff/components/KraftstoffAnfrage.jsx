@@ -12,6 +12,8 @@ import { euro, clean, uid } from "../../../lib/format.js";
 import { DAYS, dateLabel } from "../../../lib/dates.js";
 import { prepFile, saveFile } from "../../../lib/files.js";
 import { schrittFehler, ersteOffeneStufe, verbrauchFuer, betragVorschlag, routenPunkte, umwegGueltig } from "../logic.js";
+// Bloc 17 : validation d'adresse réelle (Nominatim/OSM, Allemagne).
+import { adressePruefen } from "../../../lib/geo.js";
 import { schaetzeRoute } from "../km.js";
 import { useKraftstoff, useFahrzeuge, useMeineSchichten } from "../hooks.js";
 import { useVerbrauchEinstellungen } from "../../fuhrpark/hooks.js";
@@ -38,7 +40,7 @@ function ladeEntwurf(maId) {
   return { ...LEERER_ENTWURF };
 }
 
-export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig }) {
+export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZurBestaetigung }) {
   const maId = me && me.id;
   const [entwurf, setEntwurf] = useState(() => ladeEntwurf(maId));
   const [schritt, setSchritt] = useState(() => Math.min(4, ersteOffeneStufe(ladeEntwurf(maId))));
@@ -48,6 +50,39 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig }) {
   const [routeLaedt, setRouteLaedt] = useState(false);
   const [datei, setDatei] = useState(null);       // { name, type, data } (optionnel)
   const dateiRef = useRef();
+  // Bloc 17 : adresses RÉELLES — statut par champ (start/ziel/umweg-i) +
+  // autocomplétion (datalist photon, deutsch). L'incorrect BLOQUE l'envoi.
+  const [adressStatus, setAdressStatus] = useState({});
+  const [vorschlaege, setVorschlaege] = useState([]);
+  const sucheTimer = useRef();
+  const adresseTippen = (txt) => {
+    clearTimeout(sucheTimer.current);
+    if (clean(txt).length < 4) return;
+    sucheTimer.current = setTimeout(async () => {
+      try {
+        const r = await fetch("https://photon.komoot.io/api/?limit=5&lang=de&q=" + encodeURIComponent(txt));
+        const j = await r.json();
+        setVorschlaege([...new Set((j.features || []).map((f) => {
+          const p = f.properties || {};
+          return [p.name || p.street, p.housenumber, p.postcode, p.city].filter(Boolean).join(" ");
+        }).filter(Boolean))]);
+      } catch { /* hors-ligne : pas de suggestions */ }
+    }, 500);
+  };
+  const feldPruefen = async (key, adresse) => {
+    if (!clean(adresse)) { setAdressStatus((s) => ({ ...s, [key]: "leer" })); return; }
+    setAdressStatus((s) => ({ ...s, [key]: "prueft" }));
+    const r = await adressePruefen(adresse);
+    setAdressStatus((s) => ({ ...s, [key]: r.status }));
+  };
+  // Simple fonction de rendu (pas un composant : l'état vit au parent).
+  const adrChip = (k) => {
+    const st = adressStatus[k];
+    if (st === "prueft") return <span className="kf-ocr laeuft"> 🔍 {tt("wird geprüft …")}</span>;
+    if (st === "geprueft") return <span className="kf-chip gruen"> ✓ {tt("Adresse geprüft")}</span>;
+    if (st === "unbekannt") return <span className="kf-chip rot"> ⚠ {tt("nicht gefunden — bitte echte deutsche Adresse")}</span>;
+    return null;
+  };
 
   const { schichten, laedt: schichtenLaedt } = useMeineSchichten(name, sd);
   const { fahrzeuge } = useFahrzeuge();
@@ -120,12 +155,22 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig }) {
   };
   const zurueck = () => { setFehler(""); setSchritt((s) => Math.max(1, s - 1)); };
 
-  const waehleSchicht = (s) => patch({
-    besonderheit: false, besonderheitGrund: "",
-    schichtId: s.schichtId, zielAdresse: s.zielAdresse,
-    schichtInfo: { baustelle: s.baustelle, uhrzeit: s.uhrzeit, tagLabel: DAYS[s.tag], datum: dateLabel(s.datum) },
-    baustellen: [],
-  });
+  const waehleSchicht = (s) => {
+    // Bloc 17 : « Une Tank-Anfrage ne peut être créée que pour une Schicht
+    // confirmée » — bloqué ICI, avec notification et chemin vers la
+    // confirmation (bouton « Zur Bestätigung » sous la liste).
+    if (!s.bestaetigt) {
+      setFehler(tt("Diese Schicht ist noch NICHT bestätigt — erst bestätigen, dann Kraftstoff anfragen."));
+      toast && toast(tt("Schicht zuerst bestätigen (Meine Schichten)"), "warn");
+      return;
+    }
+    patch({
+      besonderheit: false, besonderheitGrund: "",
+      schichtId: s.schichtId, zielAdresse: s.zielAdresse,
+      schichtInfo: { baustelle: s.baustelle, uhrzeit: s.uhrzeit, tagLabel: DAYS[s.tag], datum: dateLabel(s.datum) },
+      baustellen: [],
+    });
+  };
 
   const dateiWaehlen = async (ev) => {
     const f = ev.target.files && ev.target.files[0];
@@ -140,7 +185,38 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig }) {
       const f = schrittFehler(s, entwurf);
       if (f) { setFehler(f); setSchritt(s); return; }
     }
+    // Bloc 17 : la porte de CONFIRMATION — pas de Tank-Anfrage pour une
+    // Schicht non confirmée (blocage + notification + chemin étape ①).
+    if (!entwurf.besonderheit && entwurf.schichtId) {
+      const s = schichten.find((x) => x.schichtId === entwurf.schichtId);
+      if (s && !s.bestaetigt) {
+        setFehler(tt("Diese Schicht ist noch NICHT bestätigt — erst bestätigen, dann Kraftstoff anfragen."));
+        toast && toast(tt("Schicht zuerst bestätigen (Meine Schichten)"), "warn");
+        setSchritt(1);
+        return;
+      }
+    }
     setBusy(true);
+    // Bloc 17 : adresses exactes, réelles, existantes en Allemagne — ce que
+    // le MA a TAPÉ se vérifie ; l'introuvable bloque (hors-ligne : le
+    // serveur/l'humain revérifie, on ne punit pas une panne réseau).
+    const online = typeof navigator === "undefined" || navigator.onLine !== false;
+    if (online) {
+      const zuPruefen = [["start", entwurf.startAdresse, 2]];
+      if (entwurf.besonderheit) zuPruefen.push(["ziel", entwurf.zielAdresse, 1]);
+      (entwurf.umwege || []).forEach((u, i) => zuPruefen.push([`umweg${i}`, u.adresse, 3]));
+      for (const [key, adr, schrittNr] of zuPruefen) {
+        const r = await adressePruefen(adr);
+        setAdressStatus((s) => ({ ...s, [key]: r.status }));
+        if (r.status !== "geprueft") {
+          setFehler(`${tt("Adresse nicht gefunden oder unvollständig")}: „${clean(adr) || "—"}“ — ${tt("bitte eine exakte, echte deutsche Adresse angeben.")}`);
+          toast && toast(tt("Anfrage blockiert — Adresse prüfen"), "err");
+          setSchritt(schrittNr);
+          setBusy(false);
+          return;
+        }
+      }
+    }
     try {
       let dateiId = null;
       if (datei) { dateiId = uid(); await saveFile(dateiId, datei); }
@@ -194,6 +270,11 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig }) {
           );
         })}
         <div className="kfs-bar"><div style={{ width: ((schritt - 1) / 4) * 100 + "%" }} /></div>
+      {/* Bloc 17 : l'autocomplétion d'adresses (photon, deutsch) — partagée
+           par Start, Ziel et Umwege. */}
+      <datalist id="kf-adr-liste">
+        {vorschlaege.map((v) => <option key={v} value={v} />)}
+      </datalist>
       </div>
 
       {/* ---- ① Schicht ou Besonderheit ---- */}
@@ -230,12 +311,19 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig }) {
               {schichten.map((s) => (
                 <button key={s.schichtId}
                   className={"kfs-schicht" + (entwurf.schichtId === s.schichtId ? " on" : "")}
+                  style={!s.bestaetigt ? { opacity: 0.6 } : undefined}
+                  title={!s.bestaetigt ? tt("Erst bestätigen, dann Kraftstoff anfragen") : undefined}
                   onClick={() => waehleSchicht(s)}>
                   <span className="kfs-sd"><b>{dateLabel(s.datum)}</b><em>{tt(DAYS[s.tag])}</em></span>
                   <span className="kfs-sm"><b>{s.baustelle}</b><span>{s.uhrzeit} · {s.funktion}</span></span>
+                  {/* Bloc 17 : l'état de la porte se VOIT sur la carte. */}
+                  {!s.bestaetigt && <span className="kf-chip rot">⛔ {tt("nicht bestätigt")}</span>}
                   {entwurf.schichtId === s.schichtId && <span className="kfs-check">✓</span>}
                 </button>
               ))}
+              {schichten.some((s) => !s.bestaetigt) && onZurBestaetigung &&
+                <button className="btn-ghost sm no-print" style={{ marginTop: 6 }} onClick={onZurBestaetigung}>
+                  ✅ {tt("Zur Bestätigung — Meine Schichten")}</button>}
             </div>
             {/* Multi-Baustelle : « pour combien de chantiers » (Wortlaut 19.07) */}
             {entwurf.schichtId && schichten.length > 1 && (
@@ -263,10 +351,12 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig }) {
               <textarea className="inp ta" rows={3} value={entwurf.besonderheitGrund}
                 placeholder={tt("z. B. Material vom Lager zur Baustelle bringen …")}
                 onChange={(e) => patch({ besonderheitGrund: e.target.value })} />
-              <label className="lbl">{tt("Ziel-Adresse")}</label>
-              <input className="inp" value={entwurf.zielAdresse}
+              <label className="lbl">{tt("Ziel-Adresse")}{adrChip("ziel")}</label>
+              <input className="inp" value={entwurf.zielAdresse} list="kf-adr-liste"
                 placeholder={tt("Wohin ging die Fahrt?")}
-                onChange={(e) => patch({ zielAdresse: e.target.value })} />
+                onChange={(e) => { patch({ zielAdresse: e.target.value }); adresseTippen(e.target.value);
+                  setAdressStatus((s) => ({ ...s, ziel: null })); }}
+                onBlur={() => feldPruefen("ziel", entwurf.zielAdresse)} />
             </>
           )}
         </div>
@@ -279,10 +369,12 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig }) {
       {schritt === 2 && (
         <div className="kfs-body">
           <div className="kfs-t">{tt("Von wo startest du?")}</div>
-          <label className="lbl">{tt("Startadresse")}</label>
-          <input className="inp" value={entwurf.startAdresse}
+          <label className="lbl">{tt("Startadresse")}{adrChip("start")}</label>
+          <input className="inp" value={entwurf.startAdresse} list="kf-adr-liste"
             placeholder={tt("Straße Nr., PLZ Ort")}
-            onChange={(e) => patch({ startAdresse: e.target.value })} />
+            onChange={(e) => { patch({ startAdresse: e.target.value }); adresseTippen(e.target.value);
+              setAdressStatus((s) => ({ ...s, start: null })); }}
+            onBlur={() => feldPruefen("start", entwurf.startAdresse)} />
           {me && me.start && clean(entwurf.startAdresse) !== clean(me.start) &&
             <button className="linkbtn mt" onClick={() => patch({ startAdresse: me.start })}>
               ↩ {tt("Adresse aus dem Profil übernehmen")}
@@ -300,8 +392,11 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig }) {
           {entwurf.umwege.map((u, i) => (
             <div key={i} className={"kfs-umweg" + (umwegGueltig(u) ? "" : " miss")}>
               <div className="kfs-un">{tt("Umweg")} {i + 1}</div>
-              <input className="inp" value={u.adresse} placeholder={tt("Adresse des Umwegs")}
-                onChange={(e) => patch({ umwege: entwurf.umwege.map((x, j) => j === i ? { ...x, adresse: e.target.value } : x) })} />
+              <input className="inp" value={u.adresse} placeholder={tt("Adresse des Umwegs")} list="kf-adr-liste"
+                onChange={(e) => { patch({ umwege: entwurf.umwege.map((x, j) => j === i ? { ...x, adresse: e.target.value } : x) });
+                  adresseTippen(e.target.value); setAdressStatus((s) => ({ ...s, ["umweg" + i]: null })); }}
+                onBlur={() => feldPruefen("umweg" + i, u.adresse)} />
+              {adrChip("umweg" + i)}
               <input className="inp" value={u.grund} placeholder={tt("Warum dieser Umweg? (Pflicht)")}
                 onChange={(e) => patch({ umwege: entwurf.umwege.map((x, j) => j === i ? { ...x, grund: e.target.value } : x) })} />
               <button className="linkbtn del" onClick={() => patch({ umwege: entwurf.umwege.filter((_, j) => j !== i) })}>

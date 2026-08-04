@@ -63,10 +63,15 @@ describe("planbar — Voraussetzung expirée bloque (miroir mitarbeiter_planbar_
     { id: "t-buep", name: "BÜP", kategorie: "schein", voraussetzungFuerFunktionen: ["325 BÜP"], warnungTage: [30, 7] },
     { id: "t-fs", name: "Führerschein", kategorie: "schein", voraussetzungFuerFunktionen: [], warnungTage: [30, 7] },
   ];
-  it("istVoraussetzung : chevauchement des funktionen", () => {
+  it("n°75 : istVoraussetzung = PFLICHT — les fonctions ne décident plus rien", () => {
     expect(istVoraussetzung(typen[0], ["100 SI", "325 BÜP"])).toBe(true);
-    expect(istVoraussetzung(typen[1], ["100 SI"])).toBe(false);
-    expect(istVoraussetzung(typen[2], ["100 SI"])).toBe(false); // pas de Voraussetzung
+    expect(istVoraussetzung(typen[1], ["100 SI"]),
+      "un ancien type à fonctions vaut Pflicht — quel que soit le MA").toBe(true);
+    expect(istVoraussetzung(typen[2], ["100 SI"]), "sans Pflicht : libre").toBe(false);
+    expect(istVoraussetzung({ pflicht: true, voraussetzungFuerFunktionen: [] }),
+      "le drapeau pflicht prime").toBe(true);
+    expect(istVoraussetzung({ pflicht: false, voraussetzungFuerFunktionen: ["100 SI"] }),
+      "pflicht:false désarme même un ancien type à fonctions").toBe(false);
   });
   it("un doc Voraussetzung expiré → planbar false, avec le motif", () => {
     const docs = [{ id: "d1", typId: "t-buep", ablaufAm: inTagen(-1) }];
@@ -79,9 +84,10 @@ describe("planbar — Voraussetzung expirée bloque (miroir mitarbeiter_planbar_
     const docs = [{ id: "d1", typId: "t-buep", ablaufAm: inTagen(15) }];
     expect(maPlanbar(docs, typen, ["325 BÜP"], NOW).planbar).toBe(true);
   });
-  it("doc expiré mais pas Voraussetzung des funktionen du MA → n'affecte pas", () => {
+  it("n°75 : un Pflicht-Doc expiré bloque TOUTES les fonctions — même 100 SI", () => {
     const docs = [{ id: "d1", typId: "t-buep", ablaufAm: inTagen(-5) }];
-    expect(maPlanbar(docs, typen, ["100 SI"], NOW).planbar).toBe(true);
+    expect(maPlanbar(docs, typen, ["100 SI"], NOW).planbar,
+      "le BÜP expiré bloque le MA entier, pas seulement la fonction BÜP").toBe(false);
   });
   it("un doc sans Voraussetzung (Führerschein) expiré ne bloque jamais", () => {
     const docs = [{ id: "d1", typId: "t-fs", ablaufAm: inTagen(-10) }];

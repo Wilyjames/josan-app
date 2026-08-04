@@ -7,6 +7,7 @@ import {
   gesamtKm, umwegKmSumme, umwegMehrKm, betragVorschlag, verbrauchFuer,
   schrittFehler, ersteOffeneStufe, umwegGueltig, statusInfo, belegFehlt,
   saldoAus, belegDifferenz, ocrBetragAusText, ocrFelderAusText, routenPunkte, rund2,
+  rueckzahlungsFaelle,
   leitstandSortiert, transaktionsPhase, nachPhasen, belegFehltSeitTagen,
   ocrAbweichung, saldenListe, berichtAggregat, periodenKey, periodenLabel,
   istGenehmigt, genehmigteJeSchicht, wocheDynamisch, schichtTag,
@@ -527,3 +528,44 @@ describe("mitAutoRecap — « Plan der Woche (lesen) » = UNIQUEMENT les MA mit 
     expect(zeilen[0].belegFehlt).toBe(false);
   });
 });
+
+// ============================================================
+//  Bloc 17 — « Argent reçu pour une Schicht non exécutée » : les CINQ cas
+//  (storniert, gelöscht, Ausfall bezahlt, Ausfall unbezahlt, non exécutée)
+//  déclenchent le remboursement.
+// ============================================================
+describe("Bloc 17 — rueckzahlungsFaelle : les cinq cas de la mission", () => {
+  const TAG = "10.08-16.08";
+  const tage = (status = "") => Array.from({ length: 7 }, () => ({ uhrzeit: "07:00-15:00", kunde: "DB", anr: "A-1", status }));
+  const woche = (status, name = "Lili") => ({ tag: TAG, monday: "10.08.2026", blocks: [{
+    titles: ["Speyer Bf", "", "", "", "", "", ""], days: tage(status),
+    pers: [{ perDay: Array.from({ length: 7 }, () => ({ funktion: "100 SI", gemeldet: name, abgerechnet: "", auto: "" })) }],
+  }] });
+  const anfrage = { id: "a1", name: "Lili", schichtId: `${TAG}_0_2_0`, status: "ausgezahlt", betragFreigegeben: 80 };
+
+  const faelle = (w, extra = {}) => rueckzahlungsFaelle({ anfragen: [anfrage], weeks: w ? [w] : [], rueckzahlungen: [], ...extra });
+
+  it("storniert / Ausfall BEZAHLT / Ausfall unbezahlt → candidat", () => {
+    expect(faelle(woche("Storniert"))[0].grund).toBe("storniert");
+    expect(faelle(woche("Ausfallschicht bezahlt"))[0].grund, "même bezahlt : l'avance revient").toBe("ausfall");
+    expect(faelle(woche("Ausfallschicht unbezahlt"))[0].grund).toBe("ausfall");
+  });
+
+  it("GELÖSCHT : le Kasten a disparu de la semaine → candidat", () => {
+    const w = { tag: TAG, monday: "10.08.2026", blocks: [] };
+    expect(faelle(w)[0].grund).toBe("geloescht");
+  });
+
+  it("retiré du plan → nicht_erschienen ; NON EXÉCUTÉE via le constat Durchführung", () => {
+    expect(faelle(woche("", "Anders"))[0].grund, "un autre nom occupe la ligne").toBe("nicht_erschienen");
+    const nd = faelle(woche(""), { durchfuehrungNicht: ({ tag, bi, d, pi }) =>
+      tag === TAG && bi === 0 && d === 2 && pi === 0 });
+    expect(nd[0].grund).toBe("nicht_durchgefuehrt");
+  });
+
+  it("garde-fous : Schicht normale gefahren → rien ; semaine hors fenêtre → rien (pas de faux gelöscht)", () => {
+    expect(faelle(woche(""))).toHaveLength(0);
+    expect(faelle(null), "semaine non chargée : on ne juge pas à l'aveugle").toHaveLength(0);
+  });
+});
+

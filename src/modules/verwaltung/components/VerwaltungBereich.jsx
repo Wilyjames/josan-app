@@ -24,15 +24,14 @@ import {
   DOKUMENT_KATEGORIEN, KOSTEN_KATEGORIEN, KOSTEN_VERTEILUNG,
   kategorieLabel, kostenKategorieLabel, verteilungLabel, statusInfo,
   dokumenteVon, nichtPlanbar, laeuftAbListe, funktionenVon,
-  dokumentPruefung, PRUEF_LABEL,
+  dokumentPruefung, PRUEF_LABEL, istVoraussetzung,
   schulungenAngereichert, schulungenKosten,
   urlaubRest, uebertragVerfaelltAm, uebertragGueltig,
   kostenSumme, kostenNachKategorie, kostenLabel, istMedizinisch,
   psaStatusInfo, psaUnterMindest, psaBestellungenSumme,
 } from "../logic.js";
-// n°70 : le registre offre TOUT le catalogue de fonctions — pas seulement
-// celles déjà saisies chez un Mitarbeiter.
-import { FUNKTIONS_KATALOG, funktionsLabel } from "../../../lib/funktionen.js";
+// n°75 : un type est PFLICHT ou non — plus de lien aux fonctions.
+const istVoraussetzungTyp = (t) => istVoraussetzung(t);
 
 const tag = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
 const zahl = (s) => (clean(String(s)) === "" ? null : parseFloat(String(s).replace(",", ".")));
@@ -198,19 +197,13 @@ function MaDokUebersicht({ vw, mitarbeiter, gesperrt, maId, setMaId }) {
 }
 
 // ============================================================
-//  n°70 : le registre est FREI programmierbar — ajouter, éditer, LÖSCHEN.
-//  La matrice Typ × Funktion se coche DIRECTEMENT (un clic = requis/
-//  non requis) et propose TOUT le catalogue de fonctions, pas seulement
-//  celles déjà saisies chez un Mitarbeiter.
+//  n°70/75 : le registre est FREI programmierbar — ajouter, éditer,
+//  LÖSCHEN. Un type n'est PAS lié à des fonctions (n°75) : il est
+//  PFLICHT ou il ne l'est pas — un Pflicht-Dokument manquant/abgelaufen
+//  bloque le Mitarbeiter pour TOUTES les fonctions.
 // ============================================================
 function DokumentTypen({ vw, toast }) {
-  const [form, setForm] = useState(null); // null | {id?,name,kategorie,voraussetzungFuerFunktionen[]}
-  const alleFunktionen = useMemo(() => {
-    const s = new Set(FUNKTIONS_KATALOG.map((f) => funktionsLabel(f.code)));
-    Object.values(vw.maFunktionen || {}).forEach((arr) => (arr || []).forEach((f) => s.add(f)));
-    (vw.dokumentTypen || []).forEach((t) => (t.voraussetzungFuerFunktionen || []).forEach((f) => s.add(f)));
-    return [...s].sort();
-  }, [vw.maFunktionen, vw.dokumentTypen]);
+  const [form, setForm] = useState(null); // null | {id?,name,kategorie,pflicht}
 
   const speichern = async () => {
     try {
@@ -220,11 +213,8 @@ function DokumentTypen({ vw, toast }) {
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
 
-  // La matrice écrit DIRECTEMENT : un clic bascule l'exigence du type.
-  const umschalten = async (t, f) => {
-    const alt = t.voraussetzungFuerFunktionen || [];
-    const neu = alt.includes(f) ? alt.filter((x) => x !== f) : [...alt, f];
-    try { await vw.dokumentTypSpeichern({ ...t, voraussetzungFuerFunktionen: neu }); }
+  const pflichtUmschalten = async (t) => {
+    try { await vw.dokumentTypSpeichern({ ...t, pflicht: !istVoraussetzungTyp(t) }); }
     catch (e) { toast && toast(tt(e.message), "err"); }
   };
 
@@ -240,13 +230,13 @@ function DokumentTypen({ vw, toast }) {
   return (
     <section className="sec">
       <div className="sec-h"><span className="sec-n">🗂️</span>
-        <span className="sec-t">{tt("DOKUMENTTYPEN — REGISTER JE FUNKTION")} ({vw.dokumentTypen.length})</span>
+        <span className="sec-t">{tt("DOKUMENTTYPEN — REGISTER")} ({vw.dokumentTypen.length})</span>
         <span className="grow" />
         {!form && <button className="btn-ghost sm no-print" style={{ margin: "0 12px" }}
-          onClick={() => setForm({ name: "", kategorie: "schein", voraussetzungFuerFunktionen: [] })}>＋ {tt("Typ")}</button>}
+          onClick={() => setForm({ name: "", kategorie: "schein", pflicht: false })}>＋ {tt("Typ")}</button>}
       </div>
       <div className="sec-b">
-        <div className="hint">{tt("Frei programmierbar: Typ anlegen, umbenennen, löschen. Ein Häkchen in der Matrix = das Dokument ist Voraussetzung für die Funktion — läuft es ab, ist der Mitarbeiter dafür gesperrt (J-30/J-7 Warnung).")}</div>
+        <div className="hint">{tt("Frei programmierbar: Typ anlegen, umbenennen, löschen — jede Spalte der Übersicht kommt von hier. PFLICHT = Voraussetzung: fehlt das Dokument oder ist es abgelaufen/ungeprüft, ist der Mitarbeiter für ALLE Funktionen gesperrt (J-30/J-7 Warnung).")}</div>
         {form && (
           <div className="kf-item blau" style={{ marginTop: 10 }}>
             <div className="fp-form">
@@ -256,6 +246,10 @@ function DokumentTypen({ vw, toast }) {
                 <select className="inp" value={form.kategorie} onChange={(e) => setForm({ ...form, kategorie: e.target.value })}>
                   {DOKUMENT_KATEGORIEN.map((k) => <option key={k} value={k}>{tt(kategorieLabel(k))}</option>)}
                 </select></label>
+              <label className="chk" style={{ alignSelf: "end" }}>
+                <input type="checkbox" checked={!!form.pflicht}
+                  onChange={(e) => setForm({ ...form, pflicht: e.target.checked })} />
+                {tt("Pflicht — fehlt/abgelaufen sperrt ALLE Funktionen")}</label>
             </div>
             <div className="kf-lt-akt" style={{ marginTop: 10 }}>
               <button className="btn-prim fp-einst-btn" onClick={speichern}>{tt("Speichern")}</button>
@@ -263,32 +257,27 @@ function DokumentTypen({ vw, toast }) {
             </div>
           </div>
         )}
-        {/* --- LA MATRICE : une ligne par Typ, une colonne par Funktion --- */}
         <div className="table-scroll" style={{ marginTop: 10 }}>
           <table className="tbl"><thead><tr>
             <th>{tt("Dokumenttyp")}</th><th>{tt("Kategorie")}</th>
-            {alleFunktionen.map((f) => <th key={f} className="r" title={f}>{f.split(" ")[0]}<small>{f.split(" ").slice(1).join(" ")}</small></th>)}
-            <th className="no-print" />
+            <th>{tt("Pflicht (sperrt alles)")}</th><th className="no-print" />
           </tr></thead><tbody>
             {vw.dokumentTypen.map((t) => (
               <tr key={t.id}>
                 <td className="b">{istMedizinisch(t.kategorie) ? "🔒 " : "📄 "}{t.name}</td>
                 <td><span className="kf-chip grau">{tt(kategorieLabel(t.kategorie))}</span></td>
-                {alleFunktionen.map((f) => {
-                  const on = (t.voraussetzungFuerFunktionen || []).includes(f);
-                  return (<td key={f} className="r">
-                    <button className={"btn-ghost sm no-print" + (on ? " fp-typ-on" : "")}
-                      title={on ? tt("Voraussetzung — Klick entfernt") : tt("Klick macht dieses Dokument zur Voraussetzung")}
-                      onClick={() => umschalten(t, f)}>{on ? "✓" : "·"}</button>
-                    <span className="print-only">{on ? "✓" : ""}</span>
-                  </td>);
-                })}
+                <td>
+                  <button className={"btn-ghost sm no-print" + (istVoraussetzungTyp(t) ? " fp-typ-on" : "")}
+                    title={istVoraussetzungTyp(t) ? tt("Pflicht — Klick hebt auf") : tt("Klick macht dieses Dokument zur Pflicht")}
+                    onClick={() => pflichtUmschalten(t)}>{istVoraussetzungTyp(t) ? "⚠ " + tt("Pflicht") : "·"}</button>
+                  <span className="print-only">{istVoraussetzungTyp(t) ? "⚠" : ""}</span>
+                </td>
                 <td className="no-print" style={{ whiteSpace: "nowrap" }}>
-                  <button className="linkbtn" onClick={() => setForm({ ...t })}>✎</button>
+                  <button className="linkbtn" onClick={() => setForm({ ...t, pflicht: istVoraussetzungTyp(t) })}>✎</button>
                   <button className="linkbtn del" title={tt("Dokumenttyp löschen")} onClick={() => loeschen(t)}>🗑</button>
                 </td>
               </tr>))}
-            {!vw.dokumentTypen.length && <tr><td colSpan={3 + alleFunktionen.length} className="fns">{tt("Noch kein Dokumenttyp — mit ＋ Typ anlegen.")}</td></tr>}
+            {!vw.dokumentTypen.length && <tr><td colSpan={4} className="fns">{tt("Noch kein Dokumenttyp — mit ＋ Typ anlegen.")}</td></tr>}
           </tbody></table>
         </div>
       </div>

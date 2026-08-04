@@ -648,3 +648,43 @@ StKl dans le Nachweis. Rétractation n°69 respectée (PDF Verlauf intact).
 Preuves : 1838/1838 (+5 : Büro validé→Nachweis complet ; typ löschen
 gardé ; Schulung von/bis/bezahlt + refus bis<von ; catalogue Büro),
 eslint propre, build, deploy, console vierge.
+
+### BLOC 17 — Règles de la Tank-Anfrage · TERMINÉ le 04.08.2026 (+ n°75)
+
+**Exigences du bloc, mot à mot** : voir docs/MISSION-BLOECKE.md BLOC 17 —
+récitées intégralement à l'ouverture et à la clôture dans la conversation :
+Schicht confirmée obligatoire (bloque + notification + lien) ; adresses
+exactes/réelles/existantes en Allemagne avec autocomplétion + validation,
+l'incorrect bloque ; Belegverlust Tank-Manager-only 1/MA/mois, archivé,
+ni remboursement ni argent manquant ; argent remis pour Schicht
+storniert/gelöscht/Ausfall bezahlt/Ausfall unbezahlt/non exécutée →
+remboursement, sinon argent manquant, distinct du salaire.
+
+**Fait** : EXISTAIT — Belegverlust complet (rolle-gate, 1/mois via
+belegverlustErlaubt, archivé, belegFehlt=false → ni Differenz ni Mahnung,
+stornoKandidaten l'ignore) ; cycle Rückzahlung (Wortlaut 23.07). COMPLÉTÉ :
+1. PORTE DE CONFIRMATION : useMeineSchichten porte l'état Bestätigung
+   (wochenStatus conf/conf2) ; le wizard bloque la sélection ET l'envoi
+   d'une Schicht non confirmée (toast + chip ⛔ nicht bestätigt + bouton
+   « Zur Bestätigung — Meine Schichten »).
+2. ADRESSES RÉELLES : autocomplétion datalist (photon, deutsch, debounce)
+   sur Start/Ziel/Umwege ; validation adressePruefen (Nominatim
+   countrycodes=de, n°47) au blur (chips geprüft/nicht gefunden) et à
+   l'ENVOI — l'introuvable BLOQUE avec renvoi à l'étape fautive
+   (hors-ligne : pas de faux blocage, l'humain revérifie).
+3. LES CINQ CAS : rueckzahlungsFaelle couvre désormais gelöscht (Kasten
+   disparu de la semaine chargée — semaine hors fenêtre = pas de faux
+   positif) et nicht durchgeführt (constat Durchführung via callback) en
+   plus de storniert/Ausfall (bezahlt ET unbezahlt)/nicht erschienen.
+4. ARGENT MANQUANT : bouton « Nicht zurückgezahlt → fehlendes Geld »
+   (Tank-Manager/Admin) — vorschussFehlend débite le KONTO carburant du
+   MA (canal bewegungen, DISTINCT du salaire), la Rückzahlung se clôt
+   avec ce motif.
+Pendant ce bloc : n°75 (les Dokumenttypen ne sont PAS je Funktion — un
+Pflicht-Dokument manquant/abgelaufen bloque TOUTES les fonctions ;
+istVoraussetzung=pflicht avec rétrocompat, registre simplifié
+Typ/Kategorie/Pflicht, « Prüfungsschein » au catalogue standard) —
+4 tests mis à la nouvelle vérité.
+Preuves : 1842/1842 (+4 : les cinq cas dont Ausfall BEZAHLT et gelöscht,
+garde-fous semaine hors fenêtre), eslint propre, build, deploy, console
+vierge.

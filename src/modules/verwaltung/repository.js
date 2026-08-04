@@ -79,6 +79,11 @@ const kv = {
       name: clean(typ.name),
       kategorie: typ.kategorie || "sonstiges",
       voraussetzungFuerFunktionen: Array.isArray(typ.voraussetzungFuerFunktionen) ? typ.voraussetzungFuerFunktionen : [],
+      // n°75 : PFLICHT ou pas — un Pflicht-Dokument manquant/abgelaufen
+      // bloque le Mitarbeiter pour TOUTES les fonctions. Rétrocompatible :
+      // sans champ, un type qui portait des fonctions vaut Pflicht.
+      pflicht: typ.pflicht != null ? !!typ.pflicht
+        : (Array.isArray(typ.voraussetzungFuerFunktionen) && typ.voraussetzungFuerFunktionen.length > 0),
       warnungTage: Array.isArray(typ.warnungTage) && typ.warnungTage.length ? typ.warnungTage : [30, 7],
     };
     const alt = typ.id && S.dokumentTypen.find((t) => t.id === typ.id);
@@ -187,10 +192,13 @@ const kv = {
       { name: "Bahnarzt-Untersuchung", kategorie: "medizinisch" },
       { name: "Aufenthaltstitel", kategorie: "aufenthalt" },
       { name: "Arbeitserlaubnis", kategorie: "aufenthalt" },
+      // n°75 : « le document typ c est prüfungsschein » — le certificat
+      // d'examen porte SON nom au catalogue.
+      { name: "Prüfungsschein", kategorie: "schein" },
     ];
     const neue = STANDARD.filter((t) => !vorhanden.has(t.name.toLowerCase()))
       .map((t) => ({ id: uid(), name: t.name, kategorie: t.kategorie,
-        voraussetzungFuerFunktionen: [], warnungTage: [30, 7] }));
+        voraussetzungFuerFunktionen: [], pflicht: false, warnungTage: [30, 7] }));
     if (!neue.length) return { angelegt: 0 };
     await sSet(VERWALTUNG_KEY, { ...S, dokumentTypen: [...S.dokumentTypen, ...neue] });
     try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }

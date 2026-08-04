@@ -100,9 +100,12 @@ describe("régime STRICT — un justificatif absent bloque aussi", () => {
     expect(maPlanbar(docs, TYPEN, FUNKTIONEN, new Date(), streng).planbar).toBe(true);
   });
 
-  it("une fonction sans exigence ne bloque personne", () => {
+  it("n°75 : un Pflicht-Typ bloque quelle que soit la fonction", () => {
+    // Avant : « une fonction sans exigence ne bloque personne ». Le n°75
+    // renverse : les Voraussetzungen ne sont plus « je Funktion » — un
+    // Pflicht-Dokument manquant bloque TOUTES les fonctions.
     expect(maPlanbar([], TYPEN, ["200 ARB"], new Date(), streng).planbar,
-      "aucun des types n'est exigé pour cette fonction").toBe(true);
+      "les types Pflicht manquent — bloqué, même pour 200 ARB").toBe(false);
   });
 });
 

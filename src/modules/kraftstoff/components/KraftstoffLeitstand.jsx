@@ -10,7 +10,10 @@
 //  (câblées au repository partagé state:tankbelegzuordnung).
 // ============================================================
 import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
+import { sGet } from "../../../lib/storage.js";
+import { DURCH_KEY, DURCH_QK } from "../../durchfuehrung/logic.js";
 import { useLeitstand, useFahrzeuge } from "../hooks.js";
 import LeitstandAnfragen from "./LeitstandAnfragen.jsx";
 import LeitstandBelege from "./LeitstandBelege.jsx";
@@ -19,14 +22,21 @@ import LeitstandBericht from "./LeitstandBericht.jsx";
 import LeitstandZuordnung from "./LeitstandZuordnung.jsx";
 import { tankbelegeLeitstand, rueckzahlungsFaelle } from "../logic.js";
 
-export default function KraftstoffLeitstand({ wer, toast, kaesten, zuordnung, onZuordnen, onAufheben, weeks = [], preisEurL = null }) {
+export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordnung, onZuordnen, onAufheben, weeks = [], preisEurL = null }) {
   const lt = useLeitstand({ bearbeiter: wer || "Kraftstoff" });
   const { fahrzeuge } = useFahrzeuge();
   const [seg, setSeg] = useState("anfragen");
 
   const kannZuordnen = !!(onZuordnen && onAufheben);
+  // Bloc 17 : le cas « non exécutée » lit le constat de la Durchführung.
+  const durchQ = useQuery({ queryKey: DURCH_QK, queryFn: () => sGet(DURCH_KEY, {}) });
+  const durchfuehrungNicht = ({ tag, bi, d, pi, name }) => {
+    const wk = (durchQ.data || {})[`${tag}_${name}`];
+    const rec = wk && wk.schichten && wk.schichten[`b${bi}:t${d}:p${pi}`];
+    return !!(rec && rec.status === "nicht_durchgefuehrt");
+  };
   // Wortlaut 23.07 (8) : cas de remboursement détectés + offene
-  const rueckOffen = rueckzahlungsFaelle({ anfragen: lt.anfragen, weeks, rueckzahlungen: lt.rueckzahlungen }).length
+  const rueckOffen = rueckzahlungsFaelle({ anfragen: lt.anfragen, weeks, rueckzahlungen: lt.rueckzahlungen, durchfuehrungNicht }).length
     + (lt.rueckzahlungen || []).filter((r) => r.status === "offen").length;
   const offen = lt.anfragen.filter((a) => a.status === "eingereicht").length;
   const zuPruefen = lt.anfragen.filter((a) => a.beleg && a.beleg.status === "eingereicht").length;
@@ -55,7 +65,8 @@ export default function KraftstoffLeitstand({ wer, toast, kaesten, zuordnung, on
       {seg === "anfragen" && <LeitstandAnfragen lt={lt} fahrzeuge={fahrzeuge} toast={toast} />}
       {seg === "belege" && <LeitstandBelege lt={lt} wer={wer} toast={toast}
         fahrzeuge={fahrzeuge} preisEurL={preisEurL} />}
-      {seg === "rueck" && <LeitstandRueckzahlungen lt={lt} weeks={weeks} toast={toast} />}
+      {seg === "rueck" && <LeitstandRueckzahlungen lt={lt} weeks={weeks} toast={toast}
+        drole={drole} durchfuehrungNicht={durchfuehrungNicht} />}
       {seg === "zuordnung" && kannZuordnen &&
         <LeitstandZuordnung lt={lt} kaesten={kaesten || []} zuordnung={zuordnung || {}}
           onZuordnen={onZuordnen} onAufheben={onAufheben} toast={toast} />}

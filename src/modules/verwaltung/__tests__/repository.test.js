@@ -321,17 +321,17 @@ describe("Bloc 9 — Prüfung des documents", () => {
     expect(ev.rolle).toBe("verwaltung");
   });
 
-  it("standardTypenSicherstellen : les 4 types nommés existent, idempotent", async () => {
+  it("standardTypenSicherstellen : les types nommés existent (+ Prüfungsschein n°75), idempotent", async () => {
     const r1 = await verwaltungRepository.standardTypenSicherstellen();
-    expect(r1.angelegt).toBe(4);
+    expect(r1.angelegt).toBe(5);
     const r2 = await verwaltungRepository.standardTypenSicherstellen();
     expect(r2.angelegt, "déjà là → rien").toBe(0);
     const u = await verwaltungRepository.uebersicht();
     const namen = u.dokumentTypen.map((t) => t.name);
-    for (const n of ["Psychologische Untersuchung", "Bahnarzt-Untersuchung", "Aufenthaltstitel", "Arbeitserlaubnis"])
+    for (const n of ["Psychologische Untersuchung", "Bahnarzt-Untersuchung", "Aufenthaltstitel", "Arbeitserlaubnis", "Prüfungsschein"])
       expect(namen).toContain(n);
-    expect(u.dokumentTypen.find((t) => t.name === "Aufenthaltstitel").voraussetzungFuerFunktionen,
-      "rien n'est bloqué d'office — la Verwaltung décide").toEqual([]);
+    expect(u.dokumentTypen.find((t) => t.name === "Aufenthaltstitel").pflicht,
+      "rien n'est bloqué d'office — la Verwaltung décide (Pflicht à la main)").toBe(false);
   });
 });
 

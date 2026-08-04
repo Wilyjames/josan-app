@@ -83,12 +83,17 @@ export function dokumentPruefung(d) {
 }
 
 // ---------- Voraussetzung & planbar (miroir mitarbeiter_planbar_setzen) ----------
-/** Le type est-il une Voraussetzung pour au moins une des funktionen du MA ? */
-export function istVoraussetzung(typ, funktionen) {
-  const vf = (typ && typ.voraussetzungFuerFunktionen) || [];
-  if (!vf.length) return false;
-  const fn = funktionen || [];
-  return vf.some((f) => fn.includes(f));
+/** n°75 (04.08) : « les Dokumenttypen ne doivent pas être je Funktion —
+ *  si les Voraussetzungen ne sont pas respectées, ce sont TOUTES les
+ *  fonctions qui sont bloquées. » Un type est PFLICHT ou il ne l'est pas ;
+ *  un Pflicht-Dokument manquant/abgelaufen/non contrôlé bloque le
+ *  Mitarbeiter entièrement. Rétrocompatibilité : un ancien type qui
+ *  portait des fonctions vaut Pflicht. Le paramètre `funktionen` reste
+ *  dans la signature (appelants inchangés) mais ne décide plus rien. */
+export function istVoraussetzung(typ) {
+  if (!typ) return false;
+  if (typ.pflicht != null) return !!typ.pflicht;
+  return ((typ.voraussetzungFuerFunktionen || []).length > 0);
 }
 
 /** Bloqué = au moins un document Voraussetzung EXPIRÉ (miroir du serveur :
