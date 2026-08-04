@@ -550,3 +550,34 @@ et n°68 (nouveau BLOC 27c GLOBALE DEMO) enregistrés — mission amendée.
 Preuves : 1824/1824 (+3 : foi validée seulement ; fixe écrase l'horaire +
 Soll ; mois clos verrouillé partout, l'autre mois ouvert), eslint propre,
 build, deploy, console vierge.
+
+### BLOC 15b — Templates / PDF du Nachweis · TERMINÉ le 04.08.2026
+
+**Exigences du bloc, mot à mot** : voir docs/MISSION-BLOECKE.md BLOC 15b —
+récitées intégralement à l'ouverture et à la clôture dans la conversation
+(Wortlaut 66 cité dans le bloc ; références Vorlage_Nachweis_leer.pdf,
+2026-Nachweis-Beispiel-Abdullahi.xls, VORLAGE-NACHWEIS.md ; le nouveau
+template remplace complètement l'ancien, n°65).
+
+**Fait** : le moment prévu (« quand le module lohnt est presque
+completement fini ») est atteint — Blocs 11–15 terminés. COMPLÉTÉ :
+1. nachweisVorlage.js (PUR) : la sortie de nachweisMonat → les CELLULES
+   du template, section par section, dans l'ordre du gabarit : en-tête
+   (firma/titel/Mitarbeiter/Monat/Jahr/Stand-Arbeitsvertrag + les trois
+   compteurs Grundlohn/Zus. Lohnk./Ges. Lohn en Stunden), damier
+   (13 codes puis Krank jaune/Urlaub bleu/Feiertag rouge/UP orange puis
+   bloc AZK vert Aufbau−/Abbau+/Vormonat/NEU), tableau journalier
+   (13 colonnes + ligne Gesamt sommée), panneau Lohnkosten (Funktion/
+   Total/Menge/Summe : Grundlohn gris → les 13 codes Zusatz seul →
+   Unproduktiv/Krank/Urlaub/Feiertag au Grundlohn nu → AZK Auf/Ab
+   compteurs sans paie → ÜZ/NZ/SZ/FZ en % → Std.+Zulagen/VMA/Gesamt),
+   AZK complet avec Soll/Ist/Überschreitung (Bloc 12).
+2. nachweisPdf.js : le rendu jsPDF+autotable sur CE gabarit (couleurs du
+   template, import dynamique comme lib/export/pdf) — bouton
+   « ⬇ PDF (Vorlage) » dans l'onglet Nachweis.
+3. Le BLOC 29 (téléchargement Mitarbeiterverlauf) s'appuiera sur ces
+   deux modules — le remplacement de l'ancien gabarit y sera consommé.
+Preuves : 1829/1829 (+5 : en-tête, damier ordonné+couleurs, tableau
+13 colonnes+Gesamt, ordre des 27 lignes Lohnkosten + AZK-compteur sans
+paie + n°64 Krank documenté payé 0, contrôles du générateur), eslint
+propre, build, deploy, console vierge.

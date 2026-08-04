@@ -105,6 +105,12 @@ export default function NachweisTab({ einsaetze, sd, toast, suche }) {
         <div className="sec-h"><span className="sec-n">📄</span>
           <span className="sec-t">{tt("STUNDENZETTEL – ZUSAMMENSTELLUNG")}</span>
           <span className="grow" />
+          {n && <button className="btn-ghost sm no-print" title={tt("Bloc 15b: das PDF auf DER Vorlage — der neue Template ersetzt den alten vollständig")}
+            onClick={async () => {
+              try { const { nachweisPdfErzeugen } = await import("../nachweisPdf.js");
+                await nachweisPdfErzeugen(n); toast && toast(tt("PDF erzeugt ✓")); }
+              catch (e) { toast && toast(tt(e.message || "PDF fehlgeschlagen"), "err"); }
+            }}>⬇ {tt("PDF (Vorlage)")}</button>}
           {n && <button className="btn-ghost sm no-print" onClick={() => window.print()}>🖨 {tt("Drucken")}</button>}
         </div>
         <div className="sec-b">

@@ -1,0 +1,116 @@
+// ============================================================
+//  LA VORLAGE, CELLULE PAR CELLULE — Bloc 15b (Wortlaut 65/66).
+//
+//  « comprend cela en profondeur prceque tu dois le remplir de cette
+//    facon » — l'exemple rempli d'Abdullahi (docs/vorlagen/
+//    2026-Nachweis-Beispiel-Abdullahi.xls) et le template vide
+//    (Vorlage_Nachweis_leer.pdf, décodé dans docs/VORLAGE-NACHWEIS.md)
+//    dictent CHAQUE section. Ce module est PUR : il transforme la sortie
+//    de nachweisMonat en cellules du template — le rendu (PDF, écran)
+//    consomme ces cellules, jamais un deuxième calcul.
+//
+//  Sections, dans l'ordre du gabarit :
+//   1. En-tête : Josan GmbH · Stundenzettel – Zusammenstellung ;
+//      Mitarbeiter, Monat, Jahr, Stand-Arbeitsvertrag ; à droite les
+//      compteurs Grundlohn / Zus. Lohnk. / Ges. Lohn (Stunden).
+//   2. Le damier : 100…425, puis Krank/Urlaub/Feiertag/UP (couleurs du
+//      template), puis AZK Aufbau (−) / Abbau (+) / Vormonat / NEU.
+//   3. Le tableau journalier : Tag Datum als von bis Pause Std. ÜZ NZ SZ
+//      FZ Baustelle VMA — dernière ligne Gesamt.
+//   4. Le panneau Lohnkosten : Funktion | Total | Menge | Summe —
+//      Grundlohn, une ligne PAR code (Zusatz seul), les catégories au
+//      Grundlohn nu, AZK Auf/Ab (compteurs, pas de paie), ÜZ/NZ/SZ/FZ
+//      en %, puis Std.+Zulagen / VMA / Gesamt.
+// ============================================================
+import { FUNKTIONS_KATALOG, ZEIT_KATEGORIEN } from "../../lib/funktionen.js";
+
+const R2 = (x) => Math.round((+x || 0) * 100) / 100;
+
+// Les couleurs des catégories, telles qu'imprimées sur le template.
+export const VORLAGE_FARBEN = {
+  krank: "#F2D24B", urlaub: "#7EA6E0", feiertag: "#E06666", up: "#F0A45C",
+  azk: "#93C47D", grundlohn: "#D9D9D9",
+};
+
+/** LA transformation : sortie de nachweisMonat → cellules du template. */
+export function nachweisVorlageDaten(n) {
+  if (!n || !n.kopf) return null;
+  const zk = (id) => ZEIT_KATEGORIEN.find((z) => z.id === id);
+
+  // ---------- 1. En-tête ----------
+  const kopf = {
+    firma: n.kopf.firma, titel: n.kopf.titel,
+    mitarbeiter: n.kopf.mitarbeiter, monat: n.kopf.monat, jahr: n.kopf.jahr,
+    standArbeitsvertrag: n.kopf.standArbeitsvertrag,
+    zaehlerRechts: [
+      { label: "Grundlohn", wert: n.kopf.grundlohnStunden, einheit: "Stunden" },
+      { label: "Zus. Lohnk.", wert: n.kopf.zusLohnkStunden, einheit: "Stunden" },
+      { label: "Ges. Lohn", wert: n.kopf.gesLohnStunden, einheit: "Stunden" },
+    ],
+  };
+
+  // ---------- 2. Le damier ----------
+  const damier = [
+    ...FUNKTIONS_KATALOG.map((f) => ({ label: f.code, wert: R2(n.zaehler.funktionen[f.code]) })),
+    { label: "Krank", wert: R2(n.zaehler.kategorien.krank), farbe: VORLAGE_FARBEN.krank },
+    { label: "Urlaub", wert: R2(n.zaehler.kategorien.urlaub), farbe: VORLAGE_FARBEN.urlaub },
+    { label: "Feiertag", wert: R2(n.zaehler.kategorien.feiertag), farbe: VORLAGE_FARBEN.feiertag },
+    { label: "UP", wert: R2(n.zaehler.kategorien.up), farbe: VORLAGE_FARBEN.up },
+    { label: "AZK Aufbau (-)", wert: R2(n.azk.aufbau), farbe: VORLAGE_FARBEN.azk },
+    { label: "AZK Abbau (+)", wert: R2(n.azk.abbau), farbe: VORLAGE_FARBEN.azk },
+    { label: "AZK Vormonat", wert: R2(n.azk.vormonat), farbe: VORLAGE_FARBEN.azk },
+    { label: "AZK NEU", wert: R2(n.azk.neu), farbe: VORLAGE_FARBEN.azk },
+  ];
+
+  // ---------- 3. Le tableau journalier ----------
+  const spalten = ["Tag", "Datum", "als", "von", "bis", "Pause", "Std.", "ÜZ", "NZ", "SZ", "FZ", "Baustelle", "VMA"];
+  const zeilen = n.zeilen.map((z) => ([
+    z.tagKurz, `${z.datum.slice(8)}.${z.datum.slice(5, 7)}.`, z.als,
+    z.von || "", z.bis || "", z.pause || 0, z.std,
+    z.uez || 0, z.nz || 0, z.sz || 0, z.fz || 0,
+    z.baustelle || "", z.vma || 0,
+  ]));
+  const sum = (k) => R2(n.zeilen.reduce((s, z) => s + (+z[k] || 0), 0));
+  const gesamt = ["", "", "Gesamt", "", "", sum("pause"), sum("std"),
+    sum("uez"), sum("nz"), sum("sz"), sum("fz"), "", sum("vma")];
+
+  // ---------- 4. Le panneau Lohnkosten ----------
+  const lz = [];
+  lz.push({ label: "Grundlohn", total: n.lohnkosten.grundlohn.stunden,
+    menge: n.lohnkosten.grundlohn.satz, summe: n.lohnkosten.grundlohn.summe,
+    farbe: VORLAGE_FARBEN.grundlohn });
+  for (const f of FUNKTIONS_KATALOG) {
+    const x = n.lohnkosten.funktionen[f.code] || { stunden: 0, zusatz: 0, summe: 0 };
+    lz.push({ label: `${f.code} - ${f.kuerzel}`, total: x.stunden, menge: x.zusatz, summe: x.summe });
+  }
+  for (const id of ["up", "krank", "urlaub", "feiertag"]) {
+    const z = zk(id);
+    const x = n.lohnkosten.kategorien[id] || { stunden: 0, satz: 0, summe: 0, bezahlt: false };
+    lz.push({ label: z.name === "Unproduktiv (Schulung)" ? "Unproduktiv" : z.name,
+      total: x.stunden, menge: x.bezahlt ? x.satz : 0, summe: x.summe, farbe: VORLAGE_FARBEN[id] });
+  }
+  // AZK Auf/Ab : des compteurs — jamais des lignes de paie (Summe vide).
+  lz.push({ label: "AZK Auf", total: R2(n.azk.aufbau), menge: null, summe: null, farbe: VORLAGE_FARBEN.azk });
+  lz.push({ label: "AZK Ab", total: R2(n.azk.abbau), menge: null, summe: null, farbe: VORLAGE_FARBEN.azk });
+  for (const k of ["uez", "nz", "sz", "fz"]) {
+    const x = n.lohnkosten.zuschlaege[k];
+    lz.push({ label: `${k === "uez" ? "ÜZ" : k.toUpperCase()} - ${x.prozent}%`,
+      total: x.stunden, menge: null, summe: x.summe });
+  }
+  const lohnkosten = {
+    spalten: ["Funktion", "Total", "Menge", "Summe"],
+    zeilen: lz,
+    stdUndZulagen: n.lohnkosten.stdUndZulagen,
+    vma: n.lohnkosten.vma,
+    gesamt: n.lohnkosten.gesamt,
+  };
+
+  // ---------- L'AZK complet (Bloc 12 : Soll/Ist/Überschreitung inclus) ----------
+  const azk = { soll: n.azk.soll, ist: n.azk.ist,
+    ueberschreitung: R2(Math.max(0, n.azk.ist - n.azk.soll)),
+    vormonat: n.azk.vormonat, aufbau: n.azk.aufbau, abbau: n.azk.abbau,
+    neu: n.azk.neu, unterdeckung: !!n.azk.unterdeckung };
+
+  return { kopf, damier, tabelle: { spalten, zeilen, gesamt }, lohnkosten, azk,
+    kontrollen: n.kontrollen };
+}
