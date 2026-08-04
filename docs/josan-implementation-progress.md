@@ -773,3 +773,32 @@ Preuves : 1846/1846 (+1 net : Empfänger Pflicht ; non-planifié sans Grund
 refusé ; avec Grund passe et l'audit porte empfaengerGeplant/
 abweichungGrund/zustand jusqu'au bout), eslint propre, build, deploy,
 console vierge.
+
+### BLOC 21 — Acceptation et refus du matériel · TERMINÉ le 04.08.2026
+
+**Exigences du bloc, mot à mot** : voir docs/MISSION-BLOECKE.md BLOC 21 —
+récitées intégralement à l'ouverture et à la clôture dans la conversation :
+accepter tout / refuser tout / partie ; refus/partiel exigent quantité
+acceptée + quantité refusée + motif + état + défauts + documents/photos
+éventuels ; le MA peut déclarer défectueux ; tout documenté.
+
+**Fait** : EXISTAIT — uebergabeBestaetigen (voll/teilweise/abgelehnt,
+mouvement compensatoire, audit, notifications, Verlauf), zustand defekt
+déclarable. COMPLÉTÉ :
+1. MOTIF PFLICHT aussi pour la TEILANNAHME (n'était exigé que pour
+   l'Ablehnung).
+2. DÉFAUTS : champ Mängel — Pflicht dès que zustand defekt/beschädigt
+   (« Mängel beschreiben »), archivé (empfangMaengel) jusqu'à l'audit et
+   au Verlauf.
+3. DOCUMENTS/PHOTOS : upload éventuel (empfangFotoId/Name), au Verlauf
+   (dateien).
+4. QUANTITÉS : l'audit documente mengeErhalten ET mengeAbgelehnt.
+5. RETOUR DANS SON ÉTAT : le refusé/partiel défectueux repart DEFEKT
+   (plus « einsatzbereit » en dur) — le Lager voit ce qui revient.
+6. UI DESTINATAIRE : les TROIS issues sur la carte d'Übergabe du MA —
+   « ✓ Alles annehmen », « ◐ Nur teilweise… » (menge acceptée + refusée
+   calculée + motif Pflicht), « ✗ Ablehnen » (confirmation + motif) ;
+   champ Mängel conditionnel, photo/PDF en pièce.
+Preuves : 1848/1848 (+2 : Teilannahme sans motif refusée ; defekt sans
+Mängel refusé, avec — quantités/défauts/photo dans l'audit et retour
+DEFEKT), eslint propre, build, deploy.

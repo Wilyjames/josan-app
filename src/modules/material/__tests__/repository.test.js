@@ -272,6 +272,45 @@ describe("Réception à la remise — totale, PARTIELLE ou refusée, documentée
 });
 
 // ============================================================
+//  Bloc 21 — acceptation/refus : quantités acceptée ET refusée, motif,
+//  état, DÉFAUTS, documents — tout documenté ; le défectueux repart
+//  dans son état.
+// ============================================================
+describe("Bloc 21 — l'annahme documente tout", () => {
+  const depotAusgabe = async () => {
+    const a = await materialRepository.inventarSpeichern({ name: "Kabelbrücke", kategorie: "absperrung", bestand: 8 });
+    const aus = await materialRepository.bewegungBuchen({ artikelId: a.id, typ: "ausgabe",
+      baustelle: "Speyer Bf", menge: 6, wer: "Lager", empfaenger: "Anna", uebergabeArt: "depot" });
+    return { a, aus };
+  };
+
+  it("Teilannahme : le motif est Pflicht (n'était exigé que pour l'Ablehnung)", async () => {
+    const { aus } = await depotAusgabe();
+    await expect(materialRepository.uebergabeBestaetigen(aus.id, "Anna",
+      { annahme: "teilweise", mengeErhalten: 4 })).rejects.toThrow(/Grund ist Pflicht/);
+  });
+
+  it("defekt sans description des Mängel : refusé ; avec — tout part dans l'audit et le retour est DEFEKT", async () => {
+    const { a, aus } = await depotAusgabe();
+    await expect(materialRepository.uebergabeBestaetigen(aus.id, "Anna",
+      { annahme: "abgelehnt", notiz: "Kaputt geliefert", zustand: "defekt" }))
+      .rejects.toThrow(/Mängel beschreiben/);
+    const neu = await materialRepository.uebergabeBestaetigen(aus.id, "Anna",
+      { annahme: "abgelehnt", notiz: "Kaputt geliefert", zustand: "defekt",
+        maengel: "Beide Rampen gebrochen", fotoId: "f-123", fotoName: "schaden.jpg" });
+    expect(neu.empfangMaengel, "① les défauts sont archivés").toBe("Beide Rampen gebrochen");
+    expect(neu.empfangFotoId, "② la photo aussi").toBe("f-123");
+    const S = await materialRepository.uebersicht();
+    const audit = S.audit.find((x) => x.aktion === "uebergabe_abgelehnt");
+    expect(audit.nachher.mengeErhalten, "③ quantité acceptée").toBe(0);
+    expect(audit.nachher.mengeAbgelehnt, "④ quantité refusée").toBe(6);
+    expect(audit.nachher.maengel).toBe("Beide Rampen gebrochen");
+    const rueck = S.bewegungen.find((b) => b.quelle === "annahme_abgelehnt" && b.artikelId === a.id);
+    expect(rueck.zustand, "⑤ le défectueux repart DANS SON ÉTAT").toBe("defekt");
+  });
+});
+
+// ============================================================
 //  Bloc 19 — « protégé contre les doubles scans » : la même écriture dans
 //  les 10 secondes est un rebond, pas une deuxième sortie.
 // ============================================================

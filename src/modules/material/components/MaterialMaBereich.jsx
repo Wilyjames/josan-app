@@ -148,7 +148,39 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
               <option value="einsatzbereit">{tt("Einsatzbereit")}</option><option value="gebraucht">{tt("Gebraucht")}</option><option value="beschaedigt">{tt("Beschädigt")}</option><option value="unvollstaendig">{tt("Unvollständig")}</option><option value="defekt">{tt("Defekt")}</option>
             </select>
             <input className="inp" value={uebergabeDetails[b.id]?.notiz||""} placeholder={tt("Zustand / Besonderheiten")} onChange={(e)=>setUebergabeDetails(x=>({...x,[b.id]:{...(x[b.id]||{}),notiz:e.target.value}}))}/>
-            <button className="ma-mat-return no-print" disabled={!!b.fotoId&&!uebergabeDetails[b.id]?.fotoGeprueft} onClick={async()=>{if(!window.confirm(tt("Material geprüft und erhalten?")))return;await mat.uebergabeBestaetigen(b.id,maName,uebergabeDetails[b.id]||{zustand:"einsatzbereit"});toast&&toast(tt("Empfang bestätigt"));}}>✓ {tt("Empfang bestätigen")}</button>
+            {/* Bloc 21 : défauts (Pflicht si defekt/beschädigt) + photo éventuelle. */}
+            {["defekt","beschaedigt"].includes(uebergabeDetails[b.id]?.zustand)&&
+              <input className="inp" value={uebergabeDetails[b.id]?.maengel||""} placeholder={tt("Mängel beschreiben (Pflicht)")} onChange={(e)=>setUebergabeDetails(x=>({...x,[b.id]:{...(x[b.id]||{}),maengel:e.target.value}}))}/>}
+            <input type="file" accept="image/*,application/pdf" className="no-print" onChange={async(e)=>{const f=e.target.files&&e.target.files[0];e.target.value="";if(!f)return;
+              try{const pf=await prepFile(f,1600);setUebergabeDetails(x=>({...x,[b.id]:{...(x[b.id]||{}),foto:pf}}));toast&&toast(tt("Foto/Dokument angehängt ✓"));}catch(err){toast&&toast(err.message,"err");}}}/>
+            {/* Bloc 21 : les TROIS issues du destinataire — tout, partie, rien. */}
+            {uebergabeDetails[b.id]?.teil&&<div className="ma-mat-handover-info">
+              <span>{tt("Angenommen")}: <input className="inp" style={{width:70,display:"inline-block"}} type="number" min="1" max={Number(b.menge)-1}
+                value={uebergabeDetails[b.id]?.mengeErhalten||""} onChange={(e)=>setUebergabeDetails(x=>({...x,[b.id]:{...(x[b.id]||{}),mengeErhalten:e.target.value}}))}/></span>
+              <span>{tt("Abgelehnt (geht zurück)")}: <strong>{Math.max(0,Number(b.menge)-(Number(uebergabeDetails[b.id]?.mengeErhalten)||0))}</strong></span>
+              <span className="fns">{tt("Grund oben in „Zustand / Besonderheiten“ — Pflicht.")}</span>
+            </div>}
+            <div className="kf-lt-akt no-print" style={{gap:6,flexWrap:"wrap"}}>
+              <button className="ma-mat-return" disabled={!!b.fotoId&&!uebergabeDetails[b.id]?.fotoGeprueft} onClick={async()=>{
+                const d=uebergabeDetails[b.id]||{};
+                if(!window.confirm(tt("Material geprüft und ALLES erhalten?")))return;
+                try{let fotoId=null;if(d.foto){fotoId="matan-"+Date.now();await saveFile(fotoId,d.foto);}
+                  await mat.uebergabeBestaetigen(b.id,maName,{zustand:d.zustand||"einsatzbereit",notiz:d.notiz,maengel:d.maengel,fotoId,fotoName:d.foto?d.foto.name:null,annahme:"voll"});
+                  toast&&toast(tt("Empfang bestätigt — alles angenommen ✓"));}catch(err){toast&&toast(err.message,"err");}}}>✓ {tt("Alles annehmen")}</button>
+              {!uebergabeDetails[b.id]?.teil
+                ?<button className="btn-ghost sm" onClick={()=>setUebergabeDetails(x=>({...x,[b.id]:{...(x[b.id]||{}),teil:true}}))}>◐ {tt("Nur teilweise …")}</button>
+                :<button className="btn-ghost sm" onClick={async()=>{
+                  const d=uebergabeDetails[b.id]||{};
+                  try{let fotoId=null;if(d.foto){fotoId="matan-"+Date.now();await saveFile(fotoId,d.foto);}
+                    await mat.uebergabeBestaetigen(b.id,maName,{zustand:d.zustand||"einsatzbereit",notiz:d.notiz,maengel:d.maengel,fotoId,fotoName:d.foto?d.foto.name:null,annahme:"teilweise",mengeErhalten:d.mengeErhalten});
+                    toast&&toast(tt("Teilannahme dokumentiert — der Rest geht zurück ✓"));}catch(err){toast&&toast(err.message,"err");}}}>◐ {tt("Teilannahme bestätigen")}</button>}
+              <button className="btn-ghost sm" onClick={async()=>{
+                const d=uebergabeDetails[b.id]||{};
+                if(!window.confirm(tt("Material wirklich KOMPLETT ablehnen? Es geht zurück ins Lager.")))return;
+                try{let fotoId=null;if(d.foto){fotoId="matan-"+Date.now();await saveFile(fotoId,d.foto);}
+                  await mat.uebergabeBestaetigen(b.id,maName,{zustand:d.zustand||"einsatzbereit",notiz:d.notiz,maengel:d.maengel,fotoId,fotoName:d.foto?d.foto.name:null,annahme:"abgelehnt"});
+                  toast&&toast(tt("Ablehnung dokumentiert — Material geht zurück"));}catch(err){toast&&toast(err.message,"err");}}}>✗ {tt("Ablehnen")}</button>
+            </div>
           </article>;})}</div></div></section>}
 
       <section className="sec ma-mat-open">

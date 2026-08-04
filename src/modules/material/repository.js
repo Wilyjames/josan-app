@@ -286,7 +286,7 @@ const kv = {
    *  refus, ou réception partielle documentée ». Le refus et le reliquat d'une
    *  réception partielle REVIENNENT au Lager par un mouvement compensatoire ;
    *  l'écriture d'origine reste, marquée — un statut ne disparaît pas. */
-  async uebergabeBestaetigen(id, maName, { zustand, notiz, annahme = "voll", mengeErhalten } = {}) {
+  async uebergabeBestaetigen(id, maName, { zustand, notiz, annahme = "voll", mengeErhalten, maengel, fotoId, fotoName } = {}) {
     if (!["voll", "teilweise", "abgelehnt"].includes(annahme)) throw new Error("Unbekannte Annahme");
     const S = norm(await sGet(MATERIAL_KEY, null));
     const alt = S.bewegungen.find((b) => b.id === id);
@@ -299,19 +299,31 @@ const kv = {
       : Math.min(gesamt, zahl(mengeErhalten));
     if (annahme === "teilweise" && !(erhalten > 0 && erhalten < gesamt))
       throw new Error("Teilannahme: erhaltene Menge zwischen 0 und der Ausgabemenge angeben");
-    if (annahme === "abgelehnt" && !clean(notiz))
-      throw new Error("Ablehnung: der Grund ist Pflicht");
+    // Bloc 21 : « pour un refus OU une acceptation partielle, demande
+    // obligatoirement … motif » — le motif est Pflicht pour les DEUX.
+    if ((annahme === "abgelehnt" || annahme === "teilweise") && !clean(notiz))
+      throw new Error(annahme === "abgelehnt" ? "Ablehnung: der Grund ist Pflicht" : "Teilannahme: der Grund ist Pflicht");
+    // Bloc 21 : les DÉFAUTS se décrivent — un zustand defekt/beschädigt
+    // sans description ne dit rien à personne.
+    const zs = clean(zustand) || "einsatzbereit";
+    if ((zs === "defekt" || zs === "beschaedigt") && !clean(maengel))
+      throw new Error("Mängel beschreiben — was genau ist defekt/beschädigt?");
     const zurueck = gesamt - erhalten;
     const neu = { ...alt, annahme, mengeErhalten: erhalten,
       empfangBestaetigt: annahme !== "abgelehnt",
       empfangBestaetigtVon: clean(maName) || null,
-      empfangZustand: clean(zustand) || "einsatzbereit", empfangNotiz: clean(notiz) || null,
+      empfangZustand: zs, empfangNotiz: clean(notiz) || null,
+      // Bloc 21 : défauts + documents/photos éventuels — archivés sur l'écriture.
+      empfangMaengel: clean(maengel) || null,
+      empfangFotoId: fotoId || null,
+      empfangFotoName: clean(fotoName) || null,
       empfangBestaetigtTs: ts };
     const rueck = zurueck > 0 ? {
       id: uid(), artikelId: alt.artikelId, typ: "rueckgabe", menge: zurueck,
       baustelle: alt.baustelle, wer: clean(maName) || null, einheitNr: null,
-      zustand: "einsatzbereit",
-      notiz: annahme === "abgelehnt" ? `Annahme abgelehnt — ${clean(notiz)}` : "Teilannahme — Rest zurück ins Lager",
+      // Bloc 21 : le refusé/défectueux repart DANS SON ÉTAT — pas « einsatzbereit ».
+      zustand: (zs === "defekt" || zs === "beschaedigt") ? "defekt" : "einsatzbereit",
+      notiz: annahme === "abgelehnt" ? `Annahme abgelehnt — ${clean(notiz)}` : `Teilannahme — ${clean(notiz)}`,
       quelle: annahme === "abgelehnt" ? "annahme_abgelehnt" : "teilannahme",
       annahmeVon: id, ts,
     } : null;
@@ -325,7 +337,9 @@ const kv = {
       mengeErhalten: erhalten, wer: clean(maName) || null, ts,
       vorher: { status: "Ausgabe in Prüfung", empfangBestaetigt: false },
       nachher: { status: statusNachher, empfangBestaetigt: neu.empfangBestaetigt,
-        mengeErhalten: erhalten, zustand: neu.empfangZustand, notiz: neu.empfangNotiz },
+        mengeErhalten: erhalten, mengeAbgelehnt: zurueck,
+        zustand: neu.empfangZustand, notiz: neu.empfangNotiz,
+        maengel: neu.empfangMaengel, fotoId: neu.empfangFotoId },
       daten: { ...neu, rueck: rueck ? { ...rueck } : null } }];
     await sSet(MATERIAL_KEY, { ...S,
       bewegungen: [...S.bewegungen.map((b) => (b.id === id ? neu : b)), ...(rueck ? [rueck] : [])], audit });
@@ -336,7 +350,9 @@ const kv = {
       aktion: annahme === "voll" ? "annahme_voll" : annahme === "teilweise" ? "annahme_teilweise" : "annahme_abgelehnt",
       akteur: clean(maName) || "Mitarbeiter", grund: annahme !== "voll" ? clean(notiz) || null : null,
       vorher: "Ausgabe in Prüfung", nachher: statusNachher,
-      ref: id, details: { artikel: artikel && artikel.name, menge: gesamt, erhalten } });
+      ref: id, dateien: neu.empfangFotoId ? [neu.empfangFotoId] : null,
+      details: { artikel: artikel && artikel.name, menge: gesamt, erhalten,
+        abgelehnt: zurueck, zustand: neu.empfangZustand, maengel: neu.empfangMaengel } });
     return neu;
   },
 
