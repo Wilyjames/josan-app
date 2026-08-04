@@ -14,7 +14,7 @@ import { C } from "../../../styles.js";
 import { clean } from "../../../lib/format.js";
 import { berlinDatum, berlinZeit } from "../../../lib/dates.js";
 import { aktiveBaustellenNamen } from "../../../lib/woche.js";
-import { getFile } from "../../../lib/files.js";
+import { getFile, prepFile, saveFile } from "../../../lib/files.js";
 import ContactActions from "../../../components/ContactActions.jsx";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { QrCode, druckeQrEtiketten } from "../../../components/QrCode.jsx";
@@ -23,7 +23,7 @@ import {
   offeneRueckgaben, verfolgungKennzahlen, artikelStand, matArtikelCode, matKategorieLabel,
   matKategorieIcon, materialVorschlaege, letzterEmpfaenger, materialWochenBericht,
   qrEinheiten, geplanteAusgabe, MAT_LAGER, artikelLager, matLagerIcon,
-  echtzeitUebersicht, MAT_STATUS,
+  echtzeitUebersicht, MAT_STATUS, normName,
 } from "../logic.js";
 import MaterialAktionSheet from "./MaterialAktionSheet.jsx";
 import MaterialScan from "./MaterialScan.jsx";
@@ -74,6 +74,20 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
   const echtzeit = useMemo(() => echtzeitUebersicht({ inventar, bewegungen, weeks }),
     [inventar, bewegungen, weeks]);
   const [echtzeitStatus, setEchtzeitStatus] = useState("");
+  // Bloc 20 : qui est PLANIFIÉ sur une Baustelle — le destinataire normal
+  // du transfert ; un autre nom exige un Grund.
+  const geplanteAuf = (bs) => {
+    const s = new Set();
+    if (!clean(bs)) return [];
+    for (const w of weeks || []) for (const b of w.blocks || []) {
+      if (!(b.titles || []).some((t) => normName(t) === normName(bs))) continue;
+      for (const p of b.pers || []) for (const pd of p.perDay || []) {
+        const n = clean((pd && (pd.abgerechnet || pd.gemeldet)) || "");
+        if (n) s.add(n);
+      }
+    }
+    return [...s].sort((a, b) => a.localeCompare(b, "de"));
+  };
 
   const offen = useMemo(() => offeneRueckgaben(inventar, bewegungen, weeks, new Date(), rueckgaben), [inventar, bewegungen, weeks, rueckgaben]);
   const kz = useMemo(() => verfolgungKennzahlen(inventar, bewegungen, weeks, new Date(), rueckgaben), [inventar, bewegungen, weeks, rueckgaben]);
@@ -353,33 +367,71 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                             <button className="linkbtn no-print" style={{ marginLeft: 4 }}
                               title={tt("Auf eine andere Baustelle transferieren")}
                               onClick={() => setTransfer({ artikelId: p.artikelId, artikel: p.name,
-                                von: g.baustelle, max: p.offen, menge: p.offen, nach: "", grund: "" })}>⇄</button></span>
+                                von: g.baustelle, max: p.offen, menge: p.offen, nach: "", grund: "",
+                                empfaenger: "", zustand: "einsatzbereit", abwGrund: "", foto: null })}>⇄</button></span>
                         ))}
                         {!g.posten.some((p) => p.offen > 0) && <span className="fns">✓ {tt("alles zurück")}</span>}
                       </div>
                       {transfer && transfer.von === g.baustelle &&
                         g.posten.some((p) => p.artikelId === transfer.artikelId) &&
+                        (() => {
+                          // Bloc 20 : les planifiés de la Ziel-Baustelle d'abord —
+                          // un autre destinataire exige un Grund.
+                          const geplant = geplanteAuf(transfer.nach);
+                          const istGeplant = geplant.some((n) => normName(n) === normName(transfer.empfaenger));
+                          return (
                         <div className="kf-lt-akt no-print" style={{ marginTop: 6, gap: 6, flexWrap: "wrap" }}>
                           <span className="fns b">⇄ {transfer.artikel} · {transfer.von} →</span>
                           <input className="inp" list="mat-transfer-ziele" style={{ minWidth: 160 }}
                             placeholder={tt("Ziel-Baustelle")} value={transfer.nach}
-                            onChange={(e) => setTransfer({ ...transfer, nach: e.target.value })} />
+                            onChange={(e) => setTransfer({ ...transfer, nach: e.target.value, empfaenger: "" })} />
                           <datalist id="mat-transfer-ziele">{baustellen.map((b) => <option key={b} value={b} />)}</datalist>
                           <input className="inp" style={{ width: 80 }} type="number" min="1" max={transfer.max}
                             value={transfer.menge} onChange={(e) => setTransfer({ ...transfer, menge: e.target.value })} />
+                          <select className="inp" style={{ minWidth: 180 }} value={transfer.empfaenger}
+                            onChange={(e) => setTransfer({ ...transfer, empfaenger: e.target.value })}>
+                            <option value="">{tt("— Empfänger (Pflicht) —")}</option>
+                            {geplant.length > 0 && <optgroup label={tt("Auf der Ziel-Baustelle eingeplant")}>
+                              {geplant.map((n) => <option key={n} value={n}>✓ {n}</option>)}</optgroup>}
+                            <optgroup label={tt("Andere (Grund Pflicht)")}>
+                              {mitarbeiter.filter((m) => !geplant.some((n) => normName(n) === normName(m.name)))
+                                .map((m) => <option key={m.id} value={m.name}>{m.name}</option>)}</optgroup>
+                          </select>
+                          <select className="inp" style={{ width: 130 }} value={transfer.zustand}
+                            onChange={(e) => setTransfer({ ...transfer, zustand: e.target.value })}>
+                            <option value="einsatzbereit">{tt("einsatzbereit")}</option>
+                            <option value="defekt">{tt("defekt")}</option>
+                          </select>
                           <input className="inp" style={{ minWidth: 180 }} placeholder={tt("Grund (Pflicht)")}
                             value={transfer.grund} onChange={(e) => setTransfer({ ...transfer, grund: e.target.value })} />
+                          {transfer.empfaenger && !istGeplant &&
+                            <input className="inp" style={{ minWidth: 200 }}
+                              placeholder={tt("Warum NICHT ein Eingeplanter? (Pflicht)")}
+                              value={transfer.abwGrund} onChange={(e) => setTransfer({ ...transfer, abwGrund: e.target.value })} />}
+                          <input type="file" accept="image/*,application/pdf" style={{ maxWidth: 190 }}
+                            onChange={async (e) => { const f = e.target.files && e.target.files[0]; e.target.value = "";
+                              if (!f) return;
+                              try { setTransfer((t) => ({ ...t, foto: null, _laedt: true }));
+                                const pf = await prepFile(f, 1600); setTransfer((t) => ({ ...t, foto: pf, _laedt: false })); }
+                              catch (err) { toast && toast(err.message, "err"); } }} />
                           <button className="btn-prim" style={{ width: "auto" }} onClick={async () => {
                             try {
+                              let fotoId = null;
+                              if (transfer.foto) { fotoId = "mattr-" + Date.now(); await saveFile(fotoId, transfer.foto); }
+                              const ma = mitarbeiter.find((m) => normName(m.name) === normName(transfer.empfaenger));
                               await mat.transferBuchen({ artikelId: transfer.artikelId, vonBaustelle: transfer.von,
                                 nachBaustelle: transfer.nach, menge: transfer.menge, wer, grund: transfer.grund,
+                                empfaenger: transfer.empfaenger, empfaengerId: (ma && ma.id) || null,
+                                zustand: transfer.zustand, fotoId, fotoName: transfer.foto ? transfer.foto.name : null,
+                                empfaengerGeplant: istGeplant, abweichungGrund: transfer.abwGrund,
                                 gueltigeBaustellen: baustellen });
                               setTransfer(null);
-                              toast && toast(tt("Transferiert ✓ — beide Baustellen und der Grund stehen im Journal."));
+                              toast && toast(tt("Transferiert ✓ — Empfänger, Zustand, Grund und Beleg stehen im Journal."));
                             } catch (err) { toast && toast(err.message, "err"); }
                           }}>{tt("Transferieren")}</button>
                           <button className="btn-ghost sm" onClick={() => setTransfer(null)}>{tt("Abbrechen")}</button>
-                        </div>}
+                        </div>);
+                        })()}
                     </div>
                   ))}
                 </div>}

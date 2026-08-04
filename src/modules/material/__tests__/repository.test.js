@@ -160,8 +160,10 @@ describe("Transfert Baustelle → Baustelle — deux noms, un motif, deux mouvem
     await materialRepository.bewegungBuchen({ artikelId: a.id, typ: "ausgabe", baustelle: "Speyer Bf", menge: 2, wer: "Lager" });
     const t = await materialRepository.transferBuchen({
       artikelId: a.id, vonBaustelle: "Speyer Bf", nachBaustelle: "Mannheim Hbf",
-      menge: 1, wer: "Material-Manager", grund: "Baustelle Speyer pausiert" });
+      menge: 1, wer: "Material-Manager", grund: "Baustelle Speyer pausiert",
+      empfaenger: "Bogdan", empfaengerGeplant: true, zustand: "einsatzbereit" });
     expect(t.rueck.transferId, "① les deux mouvements portent le même lien").toBe(t.aus.transferId);
+    expect(t.aus.empfaenger, "①b Bloc 20 : qui REÇOIT, sur l'écriture d'arrivée").toBe("Bogdan");
     const S = await materialRepository.uebersicht();
     const stand = artikelStand(S.inventar[0], S.bewegungen);
     expect(stand.jeBaustelle["Speyer Bf"], "② Speyer garde 1").toBe(1);
@@ -171,6 +173,9 @@ describe("Transfert Baustelle → Baustelle — deux noms, un motif, deux mouvem
     expect(audit.vonBaustelle, "⑤ les DEUX noms").toBe("Speyer Bf");
     expect(audit.nachBaustelle).toBe("Mannheim Hbf");
     expect(audit.grund, "⑥ et le motif").toBe("Baustelle Speyer pausiert");
+    expect(audit.empfaenger, "⑥b Bloc 20 : la documentation complète").toBe("Bogdan");
+    expect(audit.zustand).toBe("einsatzbereit");
+    expect(audit.empfaengerGeplant).toBe(true);
     const v = await verlaufListe("material");
     expect(v[0].aktion, "⑦ la trace universelle aussi").toBe("transfer");
   });
@@ -180,10 +185,30 @@ describe("Transfert Baustelle → Baustelle — deux noms, un motif, deux mouvem
     await materialRepository.bewegungBuchen({ artikelId: a.id, typ: "ausgabe", baustelle: "A", menge: 2, wer: "L" });
     await expect(materialRepository.transferBuchen({ artikelId: a.id, vonBaustelle: "A", nachBaustelle: "B", menge: 1, wer: "M" }))
       .rejects.toThrow(/Grund/);
-    await expect(materialRepository.transferBuchen({ artikelId: a.id, vonBaustelle: "A", nachBaustelle: "B", menge: 5, wer: "M", grund: "x" }))
+    await expect(materialRepository.transferBuchen({ artikelId: a.id, vonBaustelle: "A", nachBaustelle: "B", menge: 5, wer: "M", grund: "x", empfaenger: "Tom", empfaengerGeplant: true }))
       .rejects.toThrow(/nicht so viel/);
     await expect(materialRepository.transferBuchen({ artikelId: a.id, vonBaustelle: "A", nachBaustelle: "a", menge: 1, wer: "M", grund: "x" }))
       .rejects.toThrow(/identisch/);
+  });
+
+  it("Bloc 20 : Empfänger Pflicht — nicht Eingeplanter nur mit Grund", async () => {
+    const a = await materialRepository.inventarSpeichern({ name: "Funkgerät X", kategorie: "atws", bestand: 4 });
+    await materialRepository.bewegungBuchen({ artikelId: a.id, typ: "ausgabe", baustelle: "A", menge: 2, wer: "L" });
+    await expect(materialRepository.transferBuchen({ artikelId: a.id, vonBaustelle: "A", nachBaustelle: "B",
+      menge: 1, wer: "M", grund: "Bedarf B" }),
+      "① sans destinataire : refusé").rejects.toThrow(/Empfänger ist Pflicht/);
+    await expect(materialRepository.transferBuchen({ artikelId: a.id, vonBaustelle: "A", nachBaustelle: "B",
+      menge: 1, wer: "M", grund: "Bedarf B", empfaenger: "Tom", empfaengerGeplant: false }),
+      "② pas planifié sur B, sans Grund : refusé").rejects.toThrow(/eingeplant.*Grund/);
+    const t = await materialRepository.transferBuchen({ artikelId: a.id, vonBaustelle: "A", nachBaustelle: "B",
+      menge: 1, wer: "M", grund: "Bedarf B", empfaenger: "Tom", empfaengerGeplant: false,
+      abweichungGrund: "Kein Eingeplanter erreichbar — Tom fährt ohnehin hin", zustand: "defekt" });
+    expect(t.aus.empfaenger, "③ avec Grund : passe, tout documenté").toBe("Tom");
+    const S = await materialRepository.uebersicht();
+    const audit = S.audit.find((x) => x.aktion === "material_transfer" && x.artikelId === a.id);
+    expect(audit.empfaengerGeplant).toBe(false);
+    expect(audit.abweichungGrund).toMatch(/Kein Eingeplanter/);
+    expect(audit.zustand, "④ l'état voyage jusqu'à l'audit").toBe("defekt");
   });
 });
 

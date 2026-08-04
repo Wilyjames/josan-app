@@ -748,3 +748,28 @@ Preuves : 1845/1845 (+1 net : double-scan refusé/écriture différente
 passe/Rückgabe pas un double ; step ② genau Start+Ziel, deux formes
 d'adresse, PLZ seule refusée ; perf-test audit.last-200 ⑤ flaky sous
 charge — vert en isolation), eslint propre, build, deploy.
+
+### BLOC 20 — Transfert du matériel entre Baustellen · TERMINÉ le 04.08.2026
+
+**Exigences du bloc, mot à mot** : voir docs/MISSION-BLOECKE.md BLOC 20 —
+récitées intégralement à l'ouverture et à la clôture dans la conversation :
+transfert/umbuchen A→B ; documenter matériel/quantité/origine/destination/
+qui remet/qui reçoit/date/heure/état/motif/documents ; destinataire
+normalement PLANIFIÉ sur B, sinon le Material Manager choisit une autre
+personne avec Grund obligatoire.
+
+**Fait** : EXISTAIT — transferBuchen (paire rueckgabe+ausgabe liée par
+transferId, sans transit par le Lager, motif Pflicht, garde-fous stock/
+identisch/Baustelle valide, audit + Verlauf). COMPLÉTÉ :
+1. DOCUMENTATION COMPLÈTE : empfaenger (Pflicht — « wer nimmt an »),
+   zustand (einsatzbereit/defekt) sur les deux mouvements, fotoId/fotoName
+   (document/photo, aussi au Verlauf), tout dans l'audit.
+2. RÈGLE DU DESTINATAIRE : empfaengerGeplant + abweichungGrund — un
+   destinataire NON planifié sur la Ziel-Baustelle sans Grund est REFUSÉ ;
+   l'UI liste d'abord les planifiés de B (« ✓ eingeplant », dérivés du
+   plan), puis les autres avec champ « Warum NICHT ein Eingeplanter? »
+   (Pflicht) ; upload document optionnel ; date+heure = ts (déjà).
+Preuves : 1846/1846 (+1 net : Empfänger Pflicht ; non-planifié sans Grund
+refusé ; avec Grund passe et l'audit porte empfaengerGeplant/
+abweichungGrund/zustand jusqu'au bout), eslint propre, build, deploy,
+console vierge.

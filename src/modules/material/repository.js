@@ -344,7 +344,13 @@ const kv = {
    *  noms et le motif ». UNE opération, DEUX mouvements liés par transferId —
    *  le chantier source rend, le chantier cible reçoit, rien ne passe par un
    *  Lager fantôme et rien ne se perd entre les deux. */
-  async transferBuchen({ artikelId, vonBaustelle, nachBaustelle, menge, wer, grund, gueltigeBaustellen }) {
+  // Bloc 20 : le transfert documente TOUT — matériel, quantité, origine,
+  // destination, qui remet (wer), qui reçoit (empfaenger), date+heure (ts),
+  // état (zustand), motif (grund), documents (fotoId). Le destinataire est
+  // normalement PLANIFIÉ sur la Baustelle B ; sinon le Material-Manager
+  // choisit une autre personne — avec Grund OBLIGATOIRE.
+  async transferBuchen({ artikelId, vonBaustelle, nachBaustelle, menge, wer, grund, gueltigeBaustellen,
+    empfaenger, empfaengerId, zustand, fotoId, fotoName, empfaengerGeplant = null, abweichungGrund }) {
     const S = norm(await sGet(MATERIAL_KEY, null));
     const artikel = S.inventar.find((a) => a.id === artikelId);
     if (!artikel) throw new Error("Artikel nicht gefunden");
@@ -353,6 +359,10 @@ const kv = {
     if (!clean(vonBaustelle) || !clean(nachBaustelle)) throw new Error("Beide Baustellen angeben");
     if (normName(vonBaustelle) === normName(nachBaustelle)) throw new Error("Quelle und Ziel sind identisch");
     if (!clean(grund)) throw new Error("Der Grund des Transfers ist Pflicht");
+    // Bloc 20 : la personne qui REÇOIT est documentée — obligatoirement.
+    if (!clean(empfaenger)) throw new Error("Empfänger ist Pflicht — wer nimmt das Material auf der Ziel-Baustelle an?");
+    if (empfaengerGeplant === false && !clean(abweichungGrund))
+      throw new Error("Empfänger ist nicht auf der Ziel-Baustelle eingeplant — ein Grund ist Pflicht");
     if (Array.isArray(gueltigeBaustellen)
       && !gueltigeBaustellen.some((b) => normName(b) === normName(nachBaustelle)))
       throw new Error("Ziel-Baustelle existiert nicht mehr in der Einsatzplanung");
@@ -362,22 +372,35 @@ const kv = {
     if (m > draussen) throw new Error("Auf der Quell-Baustelle liegt nicht so viel");
     const ts = new Date().toISOString();
     const transferId = uid();
+    const zs = clean(zustand) || "einsatzbereit";
     const notiz = `Transfer ${clean(vonBaustelle)} → ${clean(nachBaustelle)} — ${clean(grund)}`;
     const rueck = { id: uid(), artikelId, typ: "rueckgabe", menge: m, baustelle: clean(vonBaustelle),
       wer: clean(wer) || null, empfaenger: null, empfaengerId: null, einheitNr: null,
-      zustand: "einsatzbereit", notiz, quelle: "transfer", transferId, ts };
+      zustand: zs, notiz, quelle: "transfer", transferId, ts };
     const aus = { id: uid(), artikelId, typ: "ausgabe", menge: m, baustelle: clean(nachBaustelle),
-      wer: clean(wer) || null, empfaenger: null, empfaengerId: null, einheitNr: null,
-      uebergabeArt: "direkt", zustand: "einsatzbereit", notiz, quelle: "transfer", transferId, ts };
+      wer: clean(wer) || null,
+      // Bloc 20 : qui REÇOIT — sur l'écriture d'arrivée, comme une Ausgabe.
+      empfaenger: clean(empfaenger), empfaengerId: clean(empfaengerId) || null, einheitNr: null,
+      uebergabeArt: "direkt", zustand: zs,
+      fotoId: fotoId || null, fotoName: clean(fotoName) || null,
+      notiz, quelle: "transfer", transferId, ts };
     const audit = [...S.audit, { id: uid(), aktion: "material_transfer", zielId: transferId,
       artikelId, artikel: artikel.name, menge: m, wer: clean(wer) || null, grund: clean(grund),
       vonBaustelle: clean(vonBaustelle), nachBaustelle: clean(nachBaustelle),
+      // Bloc 20 : la documentation complète du transfert.
+      empfaenger: clean(empfaenger), zustand: zs,
+      empfaengerGeplant: empfaengerGeplant == null ? null : !!empfaengerGeplant,
+      abweichungGrund: clean(abweichungGrund) || null,
+      fotoId: fotoId || null, fotoName: clean(fotoName) || null,
       vorher: { baustelle: clean(vonBaustelle) }, nachher: { baustelle: clean(nachBaustelle) },
       ts, daten: { rueck: { ...rueck }, aus: { ...aus } } }];
     await sSet(MATERIAL_KEY, { ...S, bewegungen: [...S.bewegungen, rueck, aus], audit });
     await logEreignis({ domaene: "material", aktion: "transfer", akteur: clean(wer) || "Material",
       grund: clean(grund), vorher: clean(vonBaustelle), nachher: clean(nachBaustelle),
-      ref: transferId, details: { artikel: artikel.name, menge: m } });
+      ref: transferId, dateien: fotoId ? [fotoId] : null,
+      details: { artikel: artikel.name, menge: m, empfaenger: clean(empfaenger), zustand: zs,
+        empfaengerGeplant: empfaengerGeplant == null ? null : !!empfaengerGeplant,
+        abweichungGrund: clean(abweichungGrund) || null } });
     return { transferId, rueck, aus };
   },
 
