@@ -32,6 +32,7 @@
 import { clean } from "../../lib/format.js";
 import { artikelStand } from "../material/logic.js";
 import { istGenehmigt, betragDerAnfrage, zuordnungZieleFreigegeben } from "../kraftstoff/logic.js";
+import { monateVon as unterkunftMonate } from "../unterkunft/logic.js";
 
 const zahl = (x) => (x == null || x === "" || isNaN(+x) ? 0 : +x);
 const r2 = (x) => Math.round((+x || 0) * 100) / 100;
@@ -255,17 +256,50 @@ export function kostenAusEreignissen(fuhrpark = {}) {
 }
 
 // ------------------------------------------------------------
+//  UNTERKUNFT — le loyer de chaque mois de vie du logement
+//  (Wortlaut 45 : « les kosten dus aux unterkunft doivent remonter
+//  également dans les kosten au niveau des statistiques »).
+//  Le coût est l'ATTENDU mensuel (le loyer court, payé ou non) — le suivi
+//  des paiements est un autre regard sur la même somme, jamais une
+//  deuxième position. Un logement qui NOMME sa Baustelle part en direct
+//  (règle du plus précis) ; sans chantier, le modèle décide.
+// ------------------------------------------------------------
+export function kostenAusUnterkunft(unterkunft = {}, { bisMonat = null } = {}) {
+  if (!bisMonat) return [];
+  const out = [];
+  for (const u of unterkunft.unterkuenfte || []) {
+    const miete = zahl(u.kostenMonat);
+    if (!(miete > 0)) continue;
+    for (const monat of unterkunftMonate(u, bisMonat)) {
+      out.push({
+        id: `unterkunft:${u.id}:${monat}`,
+        kategorie: "unterkunft",
+        bezeichnung: `Unterkunft ${clean(u.name) || "—"} · ${monat}`,
+        betrag: r2(miete),
+        datum: monat + "-01",
+        baustelle: clean(u.baustelle) || null,
+        quelle: "unterkunft", quelleId: u.id,
+        erstelltRolle: "verwaltung", eigen: false, abgeleitet: true,
+      });
+    }
+  }
+  return out;
+}
+
+// ------------------------------------------------------------
 //  TOUT, D'UN COUP
 // ------------------------------------------------------------
 /** Les positions dérivées de tous les domaines. `quellen` = les états bruts
  *  déjà chargés par le hook — aucune I/O ici. */
 export function abgeleiteteKosten({ material, fuelreq, verwaltung, fuhrpark,
+  unterkunft, bisMonat = null,
   tankbelegZuordnung = {}, mitarbeiter = [] } = {}) {
   return [
     ...kostenAusMaterial(material || {}),
     ...kostenAusKraftstoff(fuelreq || {}, { tankbelegZuordnung }),
     ...kostenAusSchulungen(verwaltung || {}, { mitarbeiter }),
     ...kostenAusEreignissen(fuhrpark || {}),
+    ...kostenAusUnterkunft(unterkunft || {}, { bisMonat }),
   ];
 }
 

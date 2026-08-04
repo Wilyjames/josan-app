@@ -9,6 +9,7 @@ import { MEM, setDemo } from "../../../lib/storage.js";
 import {
   belegungAm, auslastungAm, maUnterkunftAm, kostenJeKopf,
   verschwendung, doppelBelegungen, unterkunftFehler,
+  monateVon, zahlungsStand, aktivAb, tagVorher, unterkunftFuerBaustelle,
 } from "../logic.js";
 import { unterkunftRepository } from "../repository.js";
 import { verlaufListe } from "../../../lib/verlauf.js";
@@ -86,6 +87,42 @@ describe("le repérage — ce qui coûte pour rien", () => {
   });
 });
 
+describe("le suivi des paiements — Wortlaut 45", () => {
+  const HAUS = { id: "u1", name: "WG Speyer", kostenMonat: 1200, vertragsBeginn: "2026-06-15",
+    belegungen: [], zahlungen: [
+      { id: "z1", monat: "2026-06", betrag: 1200 },
+      { id: "z2", monat: "2026-07", betrag: 600 },
+    ] };
+  it("les mois de vie : du début du contrat jusqu'au mois courant (ou au terme)", () => {
+    expect(monateVon(HAUS, "2026-08")).toEqual(["2026-06", "2026-07", "2026-08"]);
+    expect(monateVon({ ...HAUS, vertragsEnde: "2026-07-31" }, "2026-08"),
+      "le terme du contrat arrête la chaîne").toEqual(["2026-06", "2026-07"]);
+  });
+
+  it("sans vertragsBeginn : la vie commence à la première occupation", () => {
+    const u = { id: "x", kostenMonat: 900, belegungen: [{ von: "2026-07-10", bis: "" }], zahlungen: [] };
+    expect(aktivAb(u)).toBe("2026-07");
+    expect(aktivAb({ id: "y", belegungen: [], zahlungen: [] }), "rien : pas de vie inventée").toBeNull();
+  });
+
+  it("attendu contre payé : bezahlt · teilweise · offen — et la somme des arriérés", () => {
+    const s = zahlungsStand(HAUS, "2026-08");
+    expect(s.zeilen.map((z) => z.status)).toEqual(["bezahlt", "teilweise", "offen"]);
+    expect(s.summeOffen, "600 (juillet) + 1200 (août)").toBe(1800);
+  });
+
+  it("sans kostenMonat, rien n'est « attendu » — zéro chiffre inventé", () => {
+    expect(zahlungsStand({ id: "x", zahlungen: [] }, "2026-08")).toEqual({ zeilen: [], summeOffen: 0 });
+  });
+
+  it("tagVorher et la suggestion de logement du chantier", () => {
+    expect(tagVorher("2026-08-01"), "veille à cheval sur le mois").toBe("2026-07-31");
+    const u = { id: "u9", name: "P B", baustelle: "Speyer Bf", plaetze: 2, belegungen: [] };
+    expect(unterkunftFuerBaustelle([u], "speyer bf", "2026-08-05").id).toBe("u9");
+    expect(unterkunftFuerBaustelle([u], "Mannheim", "2026-08-05")).toBeNull();
+  });
+});
+
 describe("le repository — chaque acte tracé (cahier §1)", () => {
   beforeEach(() => { setDemo(true); Object.keys(MEM).forEach((k) => delete MEM[k]); });
 
@@ -100,6 +137,49 @@ describe("le repository — chaque acte tracé (cahier §1)", () => {
     expect(v[1].nachher).toBe("2026-08-20");
     expect(v[0].grund, "la suppression porte son motif").toBe("Baustelle beendet");
     expect(await unterkunftRepository.liste()).toEqual([]);
+  });
+
+  it("la COLONNE de l'Einsatztabelle : setzen par jour, l'ancien logement s'ajuste (45bis)", async () => {
+    const a = await unterkunftRepository.anlegen({ name: "WG A" }, "Dispo");
+    const b = await unterkunftRepository.anlegen({ name: "Pension B" }, "Dispo");
+    // Anna vit en WG A depuis le 01.08, période ouverte.
+    await unterkunftRepository.belegen(a.id, { maId: "m1", name: "Anna", von: "2026-08-01" }, "Dispo");
+    // Le planificateur la met en Pension B pour le 10.08 (depuis la colonne).
+    await unterkunftRepository.tagSetzen({ maId: "m1", name: "Anna", datum: "2026-08-10", unterkunftId: b.id }, "Einsatzplanung");
+    const liste = await unterkunftRepository.liste();
+    const wgA = liste.find((x) => x.id === a.id), penB = liste.find((x) => x.id === b.id);
+    expect(wgA.belegungen[0].bis, "① la période ouverte de WG A se ferme la veille — déménagée").toBe("2026-08-09");
+    expect(penB.belegungen[0], "② la journée existe en Pension B").toMatchObject({ von: "2026-08-10", bis: "2026-08-10" });
+    // Retirer la journée : la colonne revient à « — ».
+    await unterkunftRepository.tagSetzen({ maId: "m1", name: "Anna", datum: "2026-08-10", unterkunftId: null }, "Einsatzplanung");
+    const danach = await unterkunftRepository.liste();
+    expect(danach.find((x) => x.id === b.id).belegungen, "③ la journée est partie").toHaveLength(0);
+  });
+
+  it("périodes RÉGLABLES : von/bis se modifient après coup — tracé ancien → nouveau", async () => {
+    const u = await unterkunftRepository.anlegen({ name: "WG C" }, "Dispo");
+    const b = await unterkunftRepository.belegen(u.id, { name: "Fremdmonteur Karl", von: "2026-08-01" }, "Dispo");
+    await unterkunftRepository.belegungAendern(u.id, b.id, { von: "2026-08-03", bis: "2026-08-20" }, "Verwaltung");
+    const nb = (await unterkunftRepository.liste())[0].belegungen[0];
+    expect([nb.von, nb.bis]).toEqual(["2026-08-03", "2026-08-20"]);
+    const v = await verlaufListe("unterkunft");
+    expect(v[0].aktion).toBe("belegung_geaendert");
+    expect(v[0].vorher).toBe("2026-08-01→offen");
+    expect(v[0].nachher).toBe("2026-08-03→2026-08-20");
+    await expect(unterkunftRepository.belegungAendern(u.id, b.id, { bis: "2026-08-01" }, "V"))
+      .rejects.toThrow(/vor dem Beginn/);
+  });
+
+  it("les paiements s'enregistrent, se tracent, se refusent sans montant", async () => {
+    const u = await unterkunftRepository.anlegen({ name: "WG D", kostenMonat: 900, vertragsBeginn: "2026-08-01" }, "Dispo");
+    await unterkunftRepository.zahlungErfassen(u.id, { monat: "2026-08", betrag: 900, bezahltAm: "2026-08-03" }, "Verwaltung");
+    const stand = zahlungsStand((await unterkunftRepository.liste())[0], "2026-08");
+    expect(stand.zeilen[0].status).toBe("bezahlt");
+    expect(stand.summeOffen).toBe(0);
+    await expect(unterkunftRepository.zahlungErfassen(u.id, { monat: "2026-09" }, "V"))
+      .rejects.toThrow(/Betrag/);
+    const v = await verlaufListe("unterkunft");
+    expect(v[0].aktion).toBe("zahlung_erfasst");
   });
 
   it("les garde-fous refusent l'insaisissable", async () => {

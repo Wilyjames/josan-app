@@ -172,7 +172,10 @@ describe("Kosten — récap & validation (remontent au Statistiker P7)", () => {
     expect(kostenLabel({ kategorie: "frei", kategorieFrei: "Büromaterial" })).toBe("Büromaterial");
     expect(kostenLabel({ kategorie: "leasing" })).toMatch(/Leasing/);
     expect(kostenKategorieLabel("steuern")).toMatch(/Versicherung/);
-    expect(KOSTEN_KATEGORIEN).toEqual(["steuern", "psa_kleidung", "verpflegung", "ausbildung", "leasing", "frei"]);
+    // Wortlaut 45 (04.08) : les loyers d'Unterkunft sont une catégorie de
+    // coûts à part entière — ils remontent au Statistiker.
+    expect(KOSTEN_KATEGORIEN).toEqual(["steuern", "psa_kleidung", "verpflegung", "ausbildung", "leasing", "unterkunft", "frei"]);
+    expect(kostenKategorieLabel("unterkunft")).toBe("Unterkunft");
   });
   it("validation : catégorie/betrag obligatoires, frei exige un libellé", () => {
     expect(kostenFehler({ kategorie: "steuern", betrag: 100 })).toBe(null);

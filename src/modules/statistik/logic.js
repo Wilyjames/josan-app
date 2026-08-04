@@ -154,6 +154,9 @@ export const KOSTENMODELL_STANDARD = {
   leasing:      "pauschal_tage",   // un véhicule loué sert tous les chantiers
   psa_kleidung: "pauschal_tage",   // la PSA suit l'homme, pas le chantier
   verpflegung:  "pauschal_tage",
+  // Wortlaut 45 : un logement qui NOMME sa Baustelle part en direct (règle du
+  // plus précis) ; celui qui ne dit rien se répartit comme les frais de parc.
+  unterkunft:   "pauschal_tage",
   ausbildung:   "pauschal_tage",   // une formation profite à tous les chantiers suivants
   material:     "direkt",          // le matériel part SUR un chantier : il lui appartient
   // Wortlaut §64 : « le tank pour un baustelle n'est rien qu'attribuer à ce

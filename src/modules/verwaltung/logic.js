@@ -346,7 +346,7 @@ export function urlaubFehler(k) {
 //  4) Kosten (§2.5) — remontent au Statistiker (P7)
 // ============================================================
 // Miroir enum kosten_kategorie ; « steuern » couvre Kfz-Steuer & Versicherung.
-export const KOSTEN_KATEGORIEN = ["steuern", "psa_kleidung", "verpflegung", "ausbildung", "leasing", "frei"];
+export const KOSTEN_KATEGORIEN = ["steuern", "psa_kleidung", "verpflegung", "ausbildung", "leasing", "unterkunft", "frei"];
 export const KOSTEN_VERTEILUNG = ["direkt", "pro_kopf_tag", "umsatzanteil"];
 
 export function kostenKategorieLabel(k) {
@@ -357,6 +357,7 @@ export function kostenKategorieLabel(k) {
     case "ausbildung":   return "Ausbildung";
     case "leasing":      return "Leasing (Fahrzeuge)";
     case "material":     return "Material";
+    case "unterkunft":   return "Unterkunft";
     case "frei":         return "Freie Kategorie";
     default:             return k || "—";
   }

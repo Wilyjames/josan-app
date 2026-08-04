@@ -12,6 +12,7 @@
 import { describe, it, expect } from "vitest";
 import {
   kostenAusMaterial, kostenAusKraftstoff, kostenAusSchulungen, kostenAusEreignissen,
+  kostenAusUnterkunft,
   abgeleiteteKosten, baustellenMitEchtemKraftstoff, lagerwert, herkunftsBilanz,
 } from "../sammler.js";
 import { wirkungFuer, kostenVorschlag, kostenmodell, rentabilitaetJeBaustelle } from "../logic.js";
@@ -319,5 +320,36 @@ describe("DANS LE MOTEUR : l'essence n'est jamais comptée deux fois", () => {
     const speyer = ohneSchutz.zeilen.find((z) => z.baustelle === "Speyer Bf");
     expect(speyer.kraftstoff + speyer.sonstige,
       "30 estimés + 50 réels = 80 : exactement ce qu'il ne faut pas").toBe(80);
+  });
+});
+
+// ============================================================
+//  UNTERKUNFT — Wortlaut 45 : « les kosten dus aux unterkunft doivent
+//  remonter également dans les kosten au niveau des statistiques »
+// ============================================================
+describe("kostenAusUnterkunft — le loyer de chaque mois de vie", () => {
+  const HAUS = { id: "u1", name: "WG Speyer", baustelle: "Speyer Bf",
+    kostenMonat: 1200, vertragsBeginn: "2026-06-01", belegungen: [], zahlungen: [] };
+
+  it("une position PAR MOIS, id stable, rattachée au chantier du logement", () => {
+    const k = kostenAusUnterkunft({ unterkuenfte: [HAUS] }, { bisMonat: "2026-08" });
+    expect(k.map((x) => x.id)).toEqual(
+      ["unterkunft:u1:2026-06", "unterkunft:u1:2026-07", "unterkunft:u1:2026-08"]);
+    expect(k[0].betrag).toBe(1200);
+    expect(k[0].kategorie).toBe("unterkunft");
+    expect(k[0].baustelle, "nommé -> direct par la règle du plus précis").toBe("Speyer Bf");
+    expect(k[0].abgeleitet, "dérivée, jamais recopiée").toBe(true);
+  });
+
+  it("sans loyer réglé : rien — zéro chiffre inventé ; sans bisMonat : rien non plus", () => {
+    expect(kostenAusUnterkunft({ unterkuenfte: [{ ...HAUS, kostenMonat: 0 }] }, { bisMonat: "2026-08" })).toEqual([]);
+    expect(kostenAusUnterkunft({ unterkuenfte: [HAUS] }, {})).toEqual([]);
+  });
+
+  it("le terme du contrat arrête la facture ; le collecteur global l'embarque", () => {
+    const k = kostenAusUnterkunft({ unterkuenfte: [{ ...HAUS, vertragsEnde: "2026-07-15" }] }, { bisMonat: "2026-12" });
+    expect(k.map((x) => x.id.slice(-7))).toEqual(["2026-06", "2026-07"]);
+    const alle = abgeleiteteKosten({ unterkunft: { unterkuenfte: [HAUS] }, bisMonat: "2026-06" });
+    expect(alle.some((x) => x.id === "unterkunft:u1:2026-06"), "présent dans alleKosten").toBe(true);
   });
 });

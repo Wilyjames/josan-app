@@ -111,6 +111,79 @@ export function doppelBelegungen(unterkuenfte, datum = new Date()) {
     .map(([ma, orte]) => ({ ma, orte: orte.map((o) => o.unterkunft) }));
 }
 
+/** L'Unterkunft du CHANTIER qui a encore une place ce jour-là — pour
+ *  suggérer l'einquartierung depuis la table. */
+export function unterkunftFuerBaustelle(unterkuenfte, baustelle, datum) {
+  const ziel = clean(baustelle).toLowerCase();
+  if (!ziel) return null;
+  for (const u of unterkuenfte || []) {
+    if (clean(u.baustelle).toLowerCase() !== ziel) continue;
+    const frei = (+u.plaetze || 0) - belegungAm(u, datum).length;
+    if (frei > 0 || !+u.plaetze) return u;
+  }
+  return null;
+}
+
+/** Le jour d'avant, en ISO — pour borner une période quand l'homme déménage. */
+export function tagVorher(datum) {
+  const d = new Date(tag(datum) + "T12:00:00");
+  d.setDate(d.getDate() - 1);
+  return isoDay(d);
+}
+
+// ============================================================
+//  LE SUIVI DES PAIEMENTS (Wortlaut 45) — mois par mois, le loyer
+//  attendu contre ce qui a été payé. Rien ne se devine : sans
+//  kostenMonat, rien n'est « attendu ».
+// ============================================================
+/** Le premier mois de vie du logement : vertragsBeginn s'il est réglé,
+ *  sinon la première occupation, sinon le premier paiement. */
+export function aktivAb(u) {
+  const kandidaten = [
+    tag(u && u.vertragsBeginn),
+    ...((u && u.belegungen) || []).map((b) => tag(b.von)),
+    ...((u && u.zahlungen) || []).map((z) => (z.monat ? z.monat + "-01" : null)),
+  ].filter(Boolean).sort();
+  return kandidaten.length ? kandidaten[0].slice(0, 7) : null;
+}
+
+/** Les mois de vie du logement, du début jusqu'à `bisMonat` (ou au terme
+ *  du contrat si plus tôt). */
+export function monateVon(u, bisMonat) {
+  const ab = aktivAb(u);
+  if (!ab || !bisMonat) return [];
+  const ende = u && u.vertragsEnde ? String(u.vertragsEnde).slice(0, 7) : null;
+  const stop = ende && ende < bisMonat ? ende : bisMonat;
+  const out = [];
+  let [j, m] = ab.split("-").map(Number);
+  for (let i = 0; i < 240; i++) { // borne dure : 20 ans
+    const mm = `${j}-${String(m).padStart(2, "0")}`;
+    if (mm > stop) break;
+    out.push(mm);
+    m++; if (m > 12) { m = 1; j++; }
+  }
+  return out;
+}
+
+/** L'état des paiements : par mois, l'attendu (kostenMonat) contre le payé.
+ *  `status` : bezahlt · teilweise · offen. */
+export function zahlungsStand(u, bisMonat) {
+  const soll = +(u && u.kostenMonat) || 0;
+  if (!soll) return { zeilen: [], summeOffen: 0 };
+  const je = new Map();
+  for (const z of (u && u.zahlungen) || []) {
+    if (!z.monat) continue;
+    je.set(z.monat, Math.round(((je.get(z.monat) || 0) + (+z.betrag || 0)) * 100) / 100);
+  }
+  const zeilen = monateVon(u, bisMonat).map((monat) => {
+    const ist = je.get(monat) || 0;
+    return { monat, soll, ist,
+      status: ist >= soll ? "bezahlt" : ist > 0 ? "teilweise" : "offen" };
+  });
+  const summeOffen = Math.round(zeilen.reduce((s, z) => s + Math.max(0, z.soll - z.ist), 0) * 100) / 100;
+  return { zeilen, summeOffen };
+}
+
 export function unterkunftFehler(u) {
   if (!clean(u && u.name)) return "Name ist Pflicht";
   if (u.plaetze != null && String(u.plaetze) !== "" && !(+u.plaetze > 0)) return "Plätze: positive Zahl";

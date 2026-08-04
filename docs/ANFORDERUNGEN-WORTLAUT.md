@@ -555,3 +555,30 @@ valeurs propres à CHAQUE Mitarbeiter, chaque mois.
    fonctionnalités : plannings de test, confirmations, LN, Tankbelege,
    chats, notifications, protocoles de test. Sortie d'usine = zéro
    SAISIE d'exploitation, pas zéro CONFIGURATION.]
+
+« NON TON module unterkunft est trop simple tu dois pouvoir einstellen les periode et tu dois avoir la possibiliter d ecrire les nom miarbeiter qui sont dans le unterkunft..et ca doit remonter dans le einsatztabelle lorsqu ils sont eingesetzt,,ou ont peut le setzen manuellement..on doit pouvoir suivre egalement le payemet des unterkunft..et les kosten du aux unterkunft doit remonter egalement dans les kosten aux niveau des statistiques..bref ameliore le module »
+
+[→ (45) UNTERKUNFT, VERSION COMPLÈTE.
+   · Les PÉRIODES d'occupation s'einstellen : von/bis modifiables après
+     coup, pas seulement à la création.
+   · Les NOMS s'écrivent librement — un occupant n'est pas forcément dans
+     la liste des Mitarbeiter (sous-traitant, intérimaire).
+   · La remontée dans l'EINSATZTABELLE : quand un occupant est eingesetzt,
+     sa 🏠 apparaît dans le plan — et l'affectation peut aussi se setzen
+     manuellement (le module est la main, la table est le miroir).
+   · Le SUIVI DES PAIEMENTS : mois par mois, le loyer attendu contre ce
+     qui a été payé — offen / teilweise / bezahlt, avec date et acteur.
+   · Les KOSTEN des Unterkünfte REMONTENT AUX STATISTIQUES comme toute
+     autre source de coût (inventaire du Statistiker, Zuordnung au
+     chantier de rattachement).]
+
+« je t ai ditg que dans le einsatztabelle on doit pouvoir ajouter une colonne pour les unterkunft...reprend ton cahier de charge tu dois exactement appliquer tout ce que je te dis,.,tu as tjrs tandance a simplifier et abandonner tout ce que j ai demander »
+
+[→ (45bis) LA COLONNE UNTERKUNFT DANS L'EINSATZTABELLE — UNE VRAIE COLONNE.
+   Dans le tableau des personnes de chaque Kasten (Funktion · Gemeldet ·
+   Abgerechnet · 🚗), une colonne 🏠 avec un CHOIX par homme et par jour :
+   on y VOIT où il dort (remontée automatique du module), et on peut le
+   SETZEN à la main — choisir un logement ferme proprement la période
+   couvrante d'un autre logement (l'homme a déménagé, la période s'ajuste,
+   tout est tracé). RÈGLE DE MÉTHODE re-confirmée : appliquer EXACTEMENT
+   ce qui est demandé, ne jamais simplifier ni abandonner une exigence.]
