@@ -164,8 +164,53 @@ export function statusInfo(status) {
  *  Rappels SANS blocage (§2.3) : le badge n'empêche aucune nouvelle Anfrage. */
 export function belegFehlt(anfrage) {
   if (!anfrage || !anfrage.transaktion) return false;
+  // Cahier §7 (Bloc 4.2) : un Belegverlust ENREGISTRÉ par le Tank-Manager
+  // clôt la chasse au Beleg — plus de badge, plus de Mahnungen.
+  if (anfrage.belegVerlust) return false;
   const b = anfrage.beleg;
   return !b || b.status === "fehlt";
+}
+
+// ============================================================
+//  BELEGVERLUST — cahier §7 : « une fois par mois et par personne,
+//  enregistrable par le seul Tank-Manager ».
+// ============================================================
+export function belegverlustErlaubt(verluste, maId, monat) {
+  return !(verluste || []).some((v) => v.maId === maId && v.monat === monat);
+}
+
+/** OCR multi-tickets (cahier §7 : « OCR multi-tickets et Multitank ») :
+ *  chaque ticket est lu séparément, la somme fait le montant du Beleg. */
+export function ocrSummeAusTexten(texte) {
+  const betraege = (texte || []).map((t) => ocrBetragAusText(t)).filter((x) => x != null);
+  if (!betraege.length) return null;
+  return Math.round(betraege.reduce((s, x) => s + x, 0) * 100) / 100;
+}
+
+// ============================================================
+//  ARGENT MANQUANT — cahier §7 : « avance non remboursée sur Schicht
+//  annulée = argent manquant ». La machine LISTE les candidats (l'avance
+//  est partie, la Schicht ne compte plus, aucun Beleg) ; l'humain TRANCHE
+//  (Wortlaut 34) via vorschussFehlend() du repository.
+// ============================================================
+export function stornoKandidaten(fuelreq = {}, zaehltNoch = null) {
+  const belegVon = new Map((fuelreq.belege || []).map((b) => [b.transaktionId, b]));
+  const schonGebucht = new Set((fuelreq.bewegungen || [])
+    .filter((bw) => bw.grund === "storno_vorschuss").map((bw) => bw.refId));
+  const out = [];
+  for (const t of fuelreq.transaktionen || []) {
+    if (!t || !(+t.betrag > 0) || schonGebucht.has(t.id)) continue;
+    const a = (fuelreq.anfragen || []).find((x) => x.id === t.anfrageId);
+    if (!a || a.fehlendesGeld) continue;
+    const beleg = belegVon.get(t.id);
+    if (beleg && beleg.status !== "fehlt") continue;      // remboursé par le Beleg
+    if (a.belegVerlust) continue;                          // perte reconnue : autre régime
+    // La Schicht ne compte plus ? (le callback vient du plan — storniert/gelöscht)
+    if (typeof zaehltNoch === "function" && zaehltNoch(a) !== false) continue;
+    out.push({ anfrageId: a.id, transaktionId: t.id, maId: t.maId || a.maId,
+      betrag: rund2(t.betrag), baustelle: (a.schichtInfo && a.schichtInfo.baustelle) || null });
+  }
+  return out;
 }
 
 // ---------- Kilomètres & montant (miroir de la formule serveur) ----------

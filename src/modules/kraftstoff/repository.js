@@ -21,6 +21,7 @@
 //  abgelehnt), 1 transaction au Beleg manquant, saldo −12,40 €.
 // ============================================================
 import { sGet, sSet, DEMO, MEM, dualSchreiben, seriellesRepository } from "../../lib/storage.js";
+import { logEreignis } from "../../lib/verlauf.js";
 import { backendFuer } from "../../data/backendFlag.js";
 import { queryClient } from "../../data/queryClient.js";
 import { packWeek } from "../../lib/woche.js";
@@ -28,7 +29,7 @@ import { clean, euro } from "../../lib/format.js";
 import { demoPreviewDataUrl } from "../../lib/files.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { fuhrparkRepository, seedeDemoFuhrpark, FUHRPARK_KEY } from "../fuhrpark/repository.js";
-import { rund2, belegDifferenz, saldoAus, baustellenkaesten } from "./logic.js";
+import { rund2, belegDifferenz, saldoAus, baustellenkaesten, belegverlustErlaubt } from "./logic.js";
 
 export const FUELREQ_KEY = "state:fuelreq";    // sidecar v2 (jamais state:fuelwk)
 // Même clé que le LN-Management (state:tankbelegzuordnung). Déclarée ici et
@@ -213,7 +214,7 @@ const kv = {
   /** Upload du Tankbeleg par le MA (cahier §15) : la SAISIE du MA fait foi,
    *  l'OCR n'est stocké que comme Vorschlag ; Beleg < gesendet → bewegung
    *  négative (dette) sur le konto — miroir exact de la RPC serveur. */
-  async belegEinreichen({ maId, transaktionId, dateiId, belegBetrag, ocrBetrag, baustellen = [], trajektReal = "", kmStand = null }) {
+  async belegEinreichen({ maId, transaktionId, dateiId, dateiIds = [], belegBetrag, ocrBetrag, baustellen = [], trajektReal = "", kmStand = null }) {
     const S = norm(await sGet(FUELREQ_KEY, null));
     const tx = S.transaktionen.find((t) => t.id === transaktionId);
     if (!tx) throw new Error("Transaktion nicht gefunden");
@@ -224,6 +225,9 @@ const kv = {
     const beleg = {
       id: alt ? alt.id : uid(), transaktionId,
       dateiId: dateiId || null,
+      // Cahier §7 (Bloc 4.2) : PLUSIEURS PDF par demande (Multitank) —
+      // dateiId reste le premier (compat), dateien porte la liste complète.
+      dateien: [...new Set([dateiId, ...(Array.isArray(dateiIds) ? dateiIds : [])].filter(Boolean))],
       belegBetrag: rund2(belegBetrag), betragGesendet: tx.betrag,
       ocrBetrag: ocrBetrag == null ? null : rund2(ocrBetrag),
       ocrStatus: ocrBetrag == null ? null : "vorschlag",
@@ -370,6 +374,76 @@ const kv = {
   },
 
   /** Miroir de la RPC anfrage_ablehnen : motif OBLIGATOIRE, notification MA. */
+  /** PDF SUPPLÉMENTAIRE sur un Beleg existant (cahier §7 : plusieurs PDF
+   *  par demande — un deuxième ticket retrouvé se NACHREICHT, il n'écrase
+   *  jamais le premier). */
+  async belegErgaenzen({ transaktionId, dateiId, ocrBetrag = null }, akteur) {
+    if (!dateiId) throw new Error("Datei fehlt");
+    const S = norm(await sGet(FUELREQ_KEY, null));
+    const alt = S.belege.find((b) => b.transaktionId === transaktionId);
+    if (!alt) throw new Error("Kein Beleg zu dieser Transaktion");
+    const dateien = [...new Set([...(alt.dateien || [alt.dateiId].filter(Boolean)), dateiId])];
+    const beleg = { ...alt, dateien,
+      belegBetrag: ocrBetrag != null ? rund2((+alt.belegBetrag || 0) + (+ocrBetrag || 0)) : alt.belegBetrag };
+    await sSet(FUELREQ_KEY, { ...S, belege: S.belege.map((b) => (b.id === alt.id ? beleg : b)) });
+    await logEreignis({ domaene: "kraftstoff", aktion: "beleg_ergaenzt", akteur: akteur || "Mitarbeiter",
+      ref: alt.id, details: { transaktionId, dateien: dateien.length } });
+    return beleg;
+  },
+
+  /** BELEGVERLUST — cahier §7 : « une fois par mois et par personne,
+   *  enregistrable par le SEUL Tank-Manager ». Clôt la chasse au Beleg
+   *  (badge + Mahnungen s'arrêtent), tracé avec motif. */
+  async belegverlustErfassen({ transaktionId, grund }, akteur, rolle) {
+    if (rolle !== "kraftstoff" && rolle !== "master")
+      throw new Error("Belegverlust kann NUR der Kraftstoff-Manager erfassen");
+    if (!clean(grund)) throw new Error("Der Grund ist Pflicht");
+    const S = norm(await sGet(FUELREQ_KEY, null));
+    const tx = S.transaktionen.find((t) => t.id === transaktionId);
+    if (!tx) throw new Error("Transaktion nicht gefunden");
+    const a = S.anfragen.find((x) => x.id === tx.anfrageId);
+    const maId = tx.maId || (a && a.maId);
+    const monat = new Date().toISOString().slice(0, 7);
+    const verluste = S.belegverluste || [];
+    if (!belegverlustErlaubt(verluste, maId, monat))
+      throw new Error("Belegverlust ist nur EINMAL pro Monat und Person möglich");
+    const eintrag = { id: uid(), maId, maName: (a && a.maName) || null, monat,
+      transaktionId, grund: clean(grund), akteur: akteur || "Kraftstoff", ts: new Date().toISOString() };
+    await sSet(FUELREQ_KEY, { ...S,
+      belegverluste: [...verluste, eintrag],
+      anfragen: S.anfragen.map((x) => (x.id === tx.anfrageId ? { ...x, belegVerlust: true } : x)) });
+    await logEreignis({ domaene: "kraftstoff", aktion: "belegverlust", akteur: eintrag.akteur,
+      grund: eintrag.grund, ref: transaktionId, details: { maId, monat } });
+    return eintrag;
+  },
+
+  /** ARGENT MANQUANT — cahier §7 : « avance non remboursée sur Schicht
+   *  annulée ». Le Tank-Manager tranche (Wortlaut 34) : la somme devient
+   *  une dette au compte du MA — même canal que la Tankbeleg-Differenz,
+   *  donc même remontée vers la coupure de salaire (Wortlaut 24). */
+  async vorschussFehlend({ transaktionId, grund }, akteur, rolle) {
+    if (rolle !== "kraftstoff" && rolle !== "master")
+      throw new Error("Fehlendes Geld bucht NUR der Kraftstoff-Manager");
+    if (!clean(grund)) throw new Error("Der Grund ist Pflicht");
+    const S = norm(await sGet(FUELREQ_KEY, null));
+    const tx = S.transaktionen.find((t) => t.id === transaktionId);
+    if (!tx || !(+tx.betrag > 0)) throw new Error("Transaktion nicht gefunden");
+    if ((S.bewegungen || []).some((bw) => bw.grund === "storno_vorschuss" && bw.refId === transaktionId))
+      return null; // idempotent — déjà acté
+    const a = S.anfragen.find((x) => x.id === tx.anfrageId);
+    const maId = tx.maId || (a && a.maId);
+    const jetzt = new Date().toISOString();
+    const bewegung = { id: uid(), maId, betrag: -rund2(tx.betrag), grund: "storno_vorschuss",
+      refId: transaktionId, notiz: clean(grund), createdAt: jetzt };
+    await sSet(FUELREQ_KEY, { ...S,
+      bewegungen: [...S.bewegungen, bewegung],
+      anfragen: S.anfragen.map((x) => (x.id === tx.anfrageId ? { ...x, fehlendesGeld: true } : x)) });
+    await logEreignis({ domaene: "kraftstoff", aktion: "vorschuss_fehlend", akteur: akteur || "Kraftstoff",
+      grund: clean(grund), ref: transaktionId,
+      details: { maId, betrag: rund2(tx.betrag) } });
+    return bewegung;
+  },
+
   async ablehnen({ anfrageId, grund, bearbeiter }) {
     const S = norm(await sGet(FUELREQ_KEY, null));
     const a = S.anfragen.find((x) => x.id === anfrageId);
@@ -808,6 +882,11 @@ const _kraftstoffRepositoryRoh = {
       })().catch((e) => console.error("[kraftstoff] RPC", e));
     return kv.belegEinreichen(args);
   },
+
+  // Cahier §7 (Bloc 4.2) : Belegverlust / fehlendes Geld / PDF nachreichen.
+  async belegErgaenzen(a, akteur) { return kv.belegErgaenzen(a, akteur); },
+  async belegverlustErfassen(a, akteur, rolle) { return kv.belegverlustErfassen(a, akteur, rolle); },
+  async vorschussFehlend(a, akteur, rolle) { return kv.vorschussFehlend(a, akteur, rolle); },
 
   /** Tankbeleg autonome depuis le Baustellen-Postfach (Wortlaut 18.07) — KV
    *  seulement (pas de RPC : aucun transaktion/schicht à mapper). */
