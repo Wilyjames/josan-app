@@ -136,10 +136,28 @@ export default function NachweisTab({ einsaetze, sd, toast, suche }) {
               <div className="fns" style={{ display: "flex", flexWrap: "wrap", gap: 14, marginTop: 4 }}>
                 <span><b>{tt("Mitarbeiter")}:</b> {n.kopf.mitarbeiter}</span>
                 <span><b>{tt("Monat")}:</b> {monthLabel(monat)}</span>
+                {/* Bloc 14 : Monat ET Jahr — deux champs du modèle, comme imprimé. */}
+                <span><b>{tt("Jahr")}:</b> {n.kopf.jahr}</span>
                 <span><b>{tt("Stand – Arbeitsvertrag")}:</b> {n.kopf.standArbeitsvertrag}</span>
                 <span><b>{tt("Grundlohn")}:</b> {fh(n.kopf.grundlohnStunden)} {tt("Std.")}</span>
                 <span><b>{tt("Zus. Lohnk.")}:</b> {fh(n.kopf.zusLohnkStunden)} {tt("Std.")}</span>
+                <span><b>{tt("Ges. Lohn Stunden")}:</b> {fh(n.kopf.gesLohnStunden)} {tt("Std.")}</span>
               </div>
+            </div>
+
+            {/* ---------- Le damier des compteurs (Bloc 14 : la structure du
+                 modèle — chaque Funktionscode et chaque Kategorie, ses heures
+                 du mois) ---------- */}
+            <div className="table-scroll" style={{ marginTop: 10 }}>
+              <table className="tbl"><thead><tr>
+                {FUNKTIONS_KATALOG.map((f) => <th key={f.code} className="r" title={f.name}>{f.code}<small> {f.kuerzel}</small></th>)}
+                {ZEIT_KATEGORIEN.filter((z) => z.id !== "azk_auf" && z.id !== "azk_ab")
+                  .map((z) => <th key={z.id} className="r" title={z.name}>{z.kuerzel}</th>)}
+              </tr></thead><tbody><tr>
+                {FUNKTIONS_KATALOG.map((f) => <td key={f.code} className="r">{fh(n.zaehler.funktionen[f.code])}</td>)}
+                {ZEIT_KATEGORIEN.filter((z) => z.id !== "azk_auf" && z.id !== "azk_ab")
+                  .map((z) => <td key={z.id} className="r">{fh(n.zaehler.kategorien[z.id])}</td>)}
+              </tr></tbody></table>
             </div>
 
             {/* ---------- Tableau journalier ---------- */}

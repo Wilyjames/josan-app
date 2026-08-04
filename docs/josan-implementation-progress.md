@@ -487,3 +487,30 @@ Präsenz-Kontrolle Bloc 7). COMPLÉTÉ :
 Preuves : 1815/1815 (+4 : les cinq statuts tels quels ; circuit complet
 tracé ; garde-fous et ordre du circuit ; candidats du plan), eslint propre,
 build, deploy, l'écran de connexion rend.
+
+### BLOC 14 — Vorlage-Nachweis · TERMINÉ le 04.08.2026
+
+**Exigences du bloc, mot à mot** : voir docs/MISSION-BLOECKE.md BLOC 14 —
+récitées intégralement à l'ouverture et à la clôture dans la conversation :
+Vorlage_Nachweis.pdf (exemple rempli) + Vorlage_Nachweis_leer.pdf (modèle
+vide) ; Nachweis mensuel individuel par Mitarbeiter ; les 32 contenus
+(Mitarbeiter→Lohnkosten VMA) ; respecter autant que possible la structure
+du modèle.
+
+**Fait** : EXISTAIT — le générateur nachweisMonat (Wortlaut 38, bâti sur le
+décodage cellule par cellule docs/VORLAGE-NACHWEIS.md) porte les 32
+contenus ; l'écran suit les sections du modèle. COMPLÉTÉ (affichage) :
+1. En-tête : champ « Jahr » explicite (Monat ET Jahr, comme imprimé) +
+   compteur « Ges. Lohn Stunden » (Gesamtlohn) à côté de Grundlohn/
+   Zus. Lohnk.
+2. LE DAMIER DES COMPTEURS rendu à l'écran (structure du modèle : sous
+   l'en-tête, chaque Funktionscode 100…425 et chaque Kategorie UP/Krank/
+   Urlaub/Feiertag avec ses heures du mois).
+3. TEST DE COMPLÉTUDE « Bloc 14 » : les 32 contenus verrouillés un par un
+   sur un mois d'essai (en-tête, ligne journalière complète, Grundlohn/
+   Funktionszusatz/catégories au taux nu, 25/25/50/100, chaîne AZK,
+   Lohnkosten Std+Zulagen/VMA/Gesamt) — n°64 revérifié au passage (Krank
+   Teilzeit documenté, jamais compté).
+Le remplacement COMPLET par le nouveau template d'Abdullahi (n°65/66)
+reste au BLOC 15b/29, comme ordonné.
+Preuves : 1821/1821 (+6), eslint propre, build, deploy, console vierge.

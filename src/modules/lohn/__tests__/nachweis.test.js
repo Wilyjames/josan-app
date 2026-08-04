@@ -350,6 +350,88 @@ describe("n°64 — Krank payé seulement en Vollzeit ; droits 12/24", () => {
 });
 
 // ============================================================
+//  Bloc 14 — VORLAGE-NACHWEIS : « Le document doit contenir notamment »
+//  les 32 contenus de la mission — verrouillés UN PAR UN sur un mois
+//  d'essai. Si un champ disparaît du générateur, ce test le dit.
+// ============================================================
+describe("Bloc 14 — le Nachweis contient chacun des contenus exigés", () => {
+  const n = nachweisMonat({
+    monat: "2026-08", name: "Lili Muster", sd,
+    einsaetze: [
+      einsatz(),                                                            // Mo 10.08 · 100 SI · 7,5 h
+      einsatz({ tag: 1, funktion: "250 BE", net: 480 }),                    // Di 11.08 · 250 BE · 8 h → VMA
+    ],
+    kategorien: [
+      { datum: "2026-08-12", kuerzel: "UP", stunden: 8 },
+      { datum: "2026-08-13", kuerzel: "Krank", stunden: 8 },
+      { datum: "2026-08-14", kuerzel: "Urlaub", stunden: 8 },
+      { datum: "2026-08-17", kuerzel: "Feiertag", stunden: 8 },
+    ],
+    azkVormonat: 10,
+  });
+  const z1 = n.zeilen.find((z) => z.datum === "2026-08-10");
+  const z2 = n.zeilen.find((z) => z.datum === "2026-08-11");
+
+  it("① l'en-tête : Mitarbeiter, Monat, Jahr, Vertragsart, Gesamtlohn (Std.)", () => {
+    expect(n.kopf.mitarbeiter).toBe("Lili Muster");
+    expect(n.kopf.monat).toBe("2026-08");
+    expect(n.kopf.jahr).toBe("2026");
+    expect(n.kopf.standArbeitsvertrag).toContain("Teilzeit 80");
+    // Gesamtlohn (Ges. Lohn Stunden) : Einsätze 15,5 + UP/Urlaub/Feiertag 24
+    // — le Krank ne compte PAS (Teilzeit, n°64), il reste documenté.
+    expect(n.kopf.gesLohnStunden).toBe(39.5);
+  });
+
+  it("② la ligne journalière : Tag, Datum, Funktion, von, bis, Pause, Stunden, ÜZ/NZ/SZ/FZ, Baustelle, VMA", () => {
+    expect(z1.tagKurz).toBe("Mo");
+    expect(z1.datum).toBe("2026-08-10");
+    expect(z1.als).toBe("100 SI");
+    expect(z1.von).toBe("07:00");
+    expect(z1.bis).toBe("15:00");
+    expect(z1.pause).toBe(0.5);
+    expect(z1.std).toBe(7.5);
+    for (const k of ["uez", "nz", "sz", "fz"]) expect(z1[k], k).toBe(0); // jour ouvrable de jour
+    expect(z1.baustelle).toBe("Speyer Bf");
+    expect(z1.vma, "7,5 h < 8 h : pas de VMA").toBe(0);
+    expect(z2.vma, "8 h : le VMA tombe").toBe(14);
+  });
+
+  it("③ Grundlohn, Funktionszusatz, UP/Krank/Urlaub/Feiertag — au taux nu, jamais de Zusatz", () => {
+    expect(n.lohnkosten.grundlohn.satz).toBe(15);
+    expect(n.lohnkosten.grundlohn.stunden).toBe(39.5);
+    expect(n.lohnkosten.funktionen["250"].zusatz, "Funktionszusatz BE +1 €").toBe(1);
+    expect(n.zaehler.kategorien.up).toBe(8);
+    expect(n.zaehler.kategorien.krank).toBe(8);
+    expect(n.zaehler.kategorien.urlaub).toBe(8);
+    expect(n.zaehler.kategorien.feiertag).toBe(8);
+    expect(n.lohnkosten.kategorien.krank.bezahlt, "n°64 : Krank non payé en Teilzeit").toBe(false);
+    expect(n.lohnkosten.kategorien.urlaub.bezahlt).toBe(true);
+    expect(n.kontrollen.keinZusatzAufKategorien).toBe(true);
+  });
+
+  it("④ les taux ÜZ/NZ/SZ/FZ du modèle : 25/25/50/100, réglables (Bloc 13)", () => {
+    expect(n.lohnkosten.zuschlaege.uez.prozent).toBe(25);
+    expect(n.lohnkosten.zuschlaege.nz.prozent).toBe(25);
+    expect(n.lohnkosten.zuschlaege.sz.prozent).toBe(50);
+    expect(n.lohnkosten.zuschlaege.fz.prozent).toBe(100);
+  });
+
+  it("⑤ la chaîne AZK : Vormonat, Aufbau, Abbau, NEU", () => {
+    expect(n.azk.vormonat).toBe(10);
+    expect(n.azk.aufbau).toBe(0);
+    expect(n.azk.abbau, "39,5 h payées sous le Soll 80").toBe(40.5);
+    expect(n.azk.neu).toBe(-30.5);
+    expect(n.kontrollen.azkKette).toBe(true);
+  });
+
+  it("⑥ les Lohnkosten : Stunden und Zulagen, VMA, Gesamt", () => {
+    expect(n.lohnkosten.stdUndZulagen, "39,5 × 15 + 8 × 1").toBe(600.5);
+    expect(n.lohnkosten.vma).toBe(14);
+    expect(n.lohnkosten.gesamt).toBe(614.5);
+  });
+});
+
+// ============================================================
 //  Bloc 12 — le JOURNAL AZK : « Chaque mouvement doit enregistrer :
 //  date ; Aufbau ou Abbau ; nombre d'heures ; motif ; Schicht éventuelle ;
 //  auteur ; solde avant ; solde après. » Et les volumes restent CONFIGURABLES.
