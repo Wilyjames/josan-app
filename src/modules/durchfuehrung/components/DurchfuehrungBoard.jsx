@@ -24,6 +24,8 @@ import { useDurchfuehrung } from "../hooks.js";
 // Cahier §3/§4 (Bloc 4.3) : les questions du LN-Managements atterrissent ICI —
 // l'Einsatzleitung répond, la réponse reste accrochée à la Schicht.
 import { klaerungRepository, offeneKlaerungen, KLAERUNG_QK } from "../../ln/klaerung.js";
+// Bloc 13 : les Lohn-Klärungen — la question du Lohnbüros se répond ICI.
+import { lohnKlaerungRepository, LOHN_KLAERUNG_QK } from "../../lohn/klaerung.js";
 import { durchMeta, AUSFALL_GRUENDE, grundLabel } from "../logic.js";
 import PraesenzKontrolle from "./PraesenzKontrolle.jsx";
 
@@ -45,6 +47,11 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
   const offeneFragen = offeneKlaerungen(klaerQ.data || []).filter((k) => k.status === "offen");
   const [antwortFuer, setAntwortFuer] = useState(null);
   const [antwortTxt, setAntwortTxt] = useState("");
+  // Bloc 13 : les questions du Lohnbüros (« Frage gesendet ») attendent ici.
+  const lohnKlaerQ = useQuery({ queryKey: LOHN_KLAERUNG_QK, queryFn: () => lohnKlaerungRepository.liste() });
+  const lohnFragen = (lohnKlaerQ.data || []).filter((f) => f.status === "Frage gesendet");
+  const [lohnAntwortFuer, setLohnAntwortFuer] = useState(null);
+  const [lohnAntwortTxt, setLohnAntwortTxt] = useState("");
   const darf = ["master", "chefin", "einsatzleiter", "teamleiter"].includes(drole);
   const sd = data && data.stammdaten;
   const maIdVon = (name) => { const m = maByName(sd, name); return (m && m.id) || null; };
@@ -111,6 +118,36 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
                     </div>
                   : <button className="btn-mini no-print" style={{ marginTop: 6 }}
                       onClick={() => { setAntwortFuer(k.id); setAntwortTxt(""); }}>💬 {tt("Antworten")}</button>}
+              </div>))}
+          </div>
+        </section>}
+      {/* Bloc 13 : les Klärungen du LOHNBÜROS — répondre ici, la réponse
+          revient sur le cas (« Antwort erhalten ») et le Lohn est prévenu. */}
+      {darf && lohnFragen.length > 0 &&
+        <section className="sec">
+          <div className="sec-h"><span className="sec-n">⚖</span>
+            <span className="sec-t">{tt("KLÄRUNGEN DES LOHNBÜROS")} ({lohnFragen.length})</span></div>
+          <div className="sec-b">
+            {lohnFragen.map((f) => (
+              <div key={f.id} className="ln-panel" style={{ marginBottom: 8 }}>
+                <div className="fns"><b>{f.name}</b>{f.schicht ? <> · 🚧 {f.schicht}</> : null}
+                  {" · "}{f.von} · {new Date(f.frageTs || f.createdAt).toLocaleString(undefined, { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}</div>
+                <div className="fns" style={{ marginTop: 2 }}>⚖ {f.grund}</div>
+                <div style={{ marginTop: 4 }}>❓ {f.frage}</div>
+                {lohnAntwortFuer === f.id
+                  ? <div className="rowbtns no-print" style={{ marginTop: 6 }}>
+                      <textarea className="inp" rows={2} style={{ flex: 1 }} placeholder={tt("Antwort — sie bleibt am Fall")}
+                        value={lohnAntwortTxt} onChange={(e) => setLohnAntwortTxt(e.target.value)} />
+                      <button className="btn-mini" onClick={async () => {
+                        try { await lohnKlaerungRepository.antworten(f.id, lohnAntwortTxt, akteur);
+                          setLohnAntwortFuer(null); setLohnAntwortTxt("");
+                          toast && toast(tt("Beantwortet — das Lohnbüro ist benachrichtigt.")); }
+                        catch (e) { toast && toast(e.message, "err"); }
+                      }}>{tt("Antworten")}</button>
+                      <button className="linkbtn" onClick={() => setLohnAntwortFuer(null)}>{tt("Abbrechen")}</button>
+                    </div>
+                  : <button className="btn-mini no-print" style={{ marginTop: 6 }}
+                      onClick={() => { setLohnAntwortFuer(f.id); setLohnAntwortTxt(""); }}>💬 {tt("Antworten")}</button>}
               </div>))}
           </div>
         </section>}

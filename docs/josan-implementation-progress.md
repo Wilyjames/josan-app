@@ -447,3 +447,43 @@ COMPLÉTÉ :
 Preuves : 1811/1811 (+6 : vertragMitVolumen défaut/réglé/invalide ; journal
 Aufbau→Abbau davor/danach ; correction manuelle intercalée ; Soll réglé 7 h),
 eslint propre, build, deploy, l'écran de connexion rend.
+
+### BLOC 13 — Règles de calcul du Lohn · TERMINÉ le 04.08.2026
+
+**Exigences du bloc, mot à mot** : voir docs/MISSION-BLOECKE.md BLOC 13 —
+récitées intégralement à l'ouverture et à la clôture dans la conversation :
+catégories UP (Unproduktiv, notamment Schulung)/Krank/Urlaub/Feiertag
+toujours au Grundlohn, jamais de Funktionszusatz ; Zuschläge ÜZ/NZ/SZ/FZ,
+valeurs initiales 25/25/50/100 %, configurables ; statuts dans le Lohn
+(storniert exclue, gelöscht exclue, Ausfall bezahlt payée, unbezahlt non
+payée, réellement exécutée après confirmation de présence) ; liste des cas à
+clarifier du Lohnmanagers, communication avec l'Einsatzleiter depuis le cas,
+statuts Klärung erforderlich / Frage gesendet / Antwort erhalten / geklärt /
+für Lohn freigegeben.
+
+**Fait** : EXISTAIT — catégories au Grundlohn nu (ZEIT_KATEGORIEN zusatz:false,
+contrôle n°4 du template, UP = Schulungen via kategorienAusDaten, n°64
+Krank-Vollzeit intact) ; moteur ÜZ/NZ/SZ/FZ 25/25/50/100 (sd.nachweisSaetze,
+rien en dur) ; statuts dans le Lohn (statusWirkung n°53/54/55 INTOUCHÉ :
+Storniert exclue, gelöscht = disparition du plan donc exclue structurellement,
+Ausfall bezahlt lohn:true, unbezahlt lohn:false, porte de confirmation +
+Präsenz-Kontrolle Bloc 7). COMPLÉTÉ :
+1. UI DES POURCENTAGES : panneau « Zuschläge ÜZ·NZ·SZ·FZ (%) » dans
+   Lohn→Konditionen (placeholder = valeur initiale, champ vide = défaut).
+2. LOHN-KLÄRUNG (le cœur) : modules/lohn/klaerung.js — les CINQ statuts
+   mot à mot ; anlegen→fragen→antworten→geklaert→freigeben, chaque pas
+   tracé au Verlauf (domaene lohn, vorher→nachher) ; question à
+   l'Einsatzleitung DEPUIS le cas (notification dispo:einsatzleiter),
+   réponse notifiée au Lohn (dispo:lohn) ; garde-fous (grund/frage/
+   antwort/entscheidung obligatoires, pas de réponse sans question, pas
+   de libération sans geklärt, un cas libéré ne se rouvre pas).
+3. ONGLET « Klärung » dans le Lohn-Bereich : liste des cas (recherche
+   globale Bloc 11 active), compteurs par statut, création manuelle +
+   CANDIDATS AUTOMATIQUES du mois (Ausfall « Entscheidung offen », Schicht
+   non confirmée — dédoublonnés), fil complet (grund/frage/antwort/
+   entscheidung) et actions selon le statut.
+4. CÔTÉ EINSATZLEITER : panneau « Klärungen des Lohnbüros » dans la
+   Durchführung — répondre directement, la réponse revient sur le cas.
+Preuves : 1815/1815 (+4 : les cinq statuts tels quels ; circuit complet
+tracé ; garde-fous et ordre du circuit ; candidats du plan), eslint propre,
+build, deploy, l'écran de connexion rend.

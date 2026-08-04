@@ -35,8 +35,12 @@ import { useLohnKonfig } from "../hooks.js";
 import LohnabzuegeTab from "./LohnabzuegeTab.jsx";
 // Bloc 2.4 (Wortlaut 38) : le Vorlage-Nachweis rempli par l'app, par MA et par mois.
 import NachweisTab from "./NachweisTab.jsx";
+// Bloc 13 : les défauts ÜZ/NZ/SZ/FZ — placeholders de l'éditeur Konditionen.
+import { NACHWEIS_SAETZE_STANDARD } from "../nachweis.js";
 // Bloc 2.3 : Baustelle et Büro — deux calculs jamais mélangés.
 import BueroTab from "./BueroTab.jsx";
+// Bloc 13 : la liste des cas à clarifier — le circuit à cinq statuts.
+import KlaerungTab from "./KlaerungTab.jsx";
 // P8 : la clôture vit là où les chiffres du mois se forment.
 import { MonatsAbschluss, abschlussPruefung } from "../../abschluss/index.js";
 import {
@@ -462,8 +466,33 @@ function KonditionenTab({ sd, setStammdaten, kf, toast }) {
 
   const setKonfig = async (patch) => { await kf.konfigSetzen(patch); toast && toast(tt("Konditionen gespeichert")); };
 
+  // Bloc 13 : « ÜZ 25 % · NZ 25 % · SZ 50 % · FZ 100 % — ces pourcentages
+  // doivent rester configurables. » Champ vide = valeur initiale.
+  const setNachweisSatz = (k, v) => {
+    const S = { ...(sd.nachweisSaetze || {}) };
+    if (v === "") delete S[k]; else S[k] = +v;
+    setStammdaten({ ...sd, nachweisSaetze: S });
+  };
+
   return (
     <div className="kf-lt stk">
+      {/* Bloc 13 : les quatre Zuschläge du template, réglables */}
+      <section className="sec">
+        <div className="sec-h"><span className="sec-n">%</span>
+          <span className="sec-t">{tt("ZUSCHLÄGE ÜZ · NZ · SZ · FZ (% DES GRUNDLOHNS)")}</span></div>
+        <div className="sec-b">
+          <div className="hint">{tt("Ausgangswerte des Beispiels: ÜZ 25 % · NZ 25 % · SZ 50 % · FZ 100 %. Leeres Feld = Ausgangswert. Gilt für Nachweis und Lohnkosten — nichts steht fest im Code.")}</div>
+          <div className="st-form" style={{ marginTop: 6 }}>
+            {[["uez", "ÜZ (Überzeit)"], ["nz", "NZ (Nacht)"], ["sz", "SZ (Sonntag)"], ["fz", "FZ (Feiertag)"]].map(([k, l]) => (
+              <label key={k}>{tt(l)}
+                <input className="inp" type="number" step="5" min="0"
+                  value={(sd.nachweisSaetze || {})[k] ?? ""} placeholder={String(NACHWEIS_SAETZE_STANDARD[k])}
+                  onChange={(e) => setNachweisSatz(k, e.target.value)} /> %
+              </label>))}
+          </div>
+        </div>
+      </section>
+
       {/* Réglages automatiques v2 */}
       <section className="sec">
         <div className="sec-h"><span className="sec-n">⚙</span>
@@ -600,6 +629,7 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, toast, drol
           <button className={seg === "nachweis" ? "on" : ""} onClick={() => setSeg("nachweis")}>{tt("Nachweis")}</button>
           <button className={seg === "buero" ? "on" : ""} onClick={() => setSeg("buero")}>{tt("Büro")}</button>
           <button className={seg === "abzuege" ? "on" : ""} onClick={() => setSeg("abzuege")}>{tt("Abzüge")}</button>
+          <button className={seg === "klaerung" ? "on" : ""} onClick={() => setSeg("klaerung")}>{tt("Klärung")}</button>
           <button className={seg === "konditionen" ? "on" : ""} onClick={() => setSeg("konditionen")}>{tt("Konditionen")}</button>
         </div>
         <input className="inp search" style={{ maxWidth: 220 }} value={suche}
@@ -611,6 +641,7 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, toast, drol
       {seg === "nachweis" && <NachweisTab einsaetze={einsaetze} sd={sd} toast={toast} suche={suche} />}
       {seg === "buero" && <BueroTab {...gemein} />}
       {seg === "abzuege" && <LohnabzuegeTab bearbeiter={tt("Lohnbuchhaltung")} toast={toast} suche={suche} />}
+      {seg === "klaerung" && <KlaerungTab einsaetze={einsaetze} sd={sd} toast={toast} suche={suche} drole={drole} />}
       {seg === "konditionen" && <KonditionenTab sd={sd} setStammdaten={setStammdaten} kf={kf} toast={toast} />}
     </div>
   );
