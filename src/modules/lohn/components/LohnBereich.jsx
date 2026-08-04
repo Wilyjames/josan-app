@@ -24,6 +24,10 @@ import { allEinsaetze, FUNKTIONEN } from "../../../lib/woche.js";
 import { setPausenregel } from "../../../lib/lohn.js";
 import { sGet } from "../../../lib/storage.js";
 import { CONF_KEY, CONF2_KEY } from "../../bestaetigung/repository.js";
+// Cahier §12 (Bloc 4.5) : « document manquant, expiré, invalide ou non
+// vérifié → ni planification, NI LIBÉRATION DU SALAIRE ».
+import { verwaltungRepository } from "../../verwaltung/repository.js";
+import { nichtPlanbar } from "../../verwaltung/logic.js";
 import { useLohnKonfig } from "../hooks.js";
 // Wortlaut 25.07 (24) : les coupures carburant remontent dans la paie et se
 // tranchent ici — la confirmation remet le compte du Mitarbeiter à zéro.
@@ -105,6 +109,16 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole }) {
   const pruefung = useMemo(() => abschlussPruefung({ einsaetze, statusMap, monat: mk }),
     [einsaetze, statusMap, mk]);
 
+  // Cahier §12 (Bloc 4.5) : un document bloquant gèle AUSSI la libération du
+  // salaire — la ligne du MA le dit en rouge, avec le nom du document.
+  const vwQ = useQuery({ queryKey: ["verwaltung", "lohnsperre"], queryFn: () => verwaltungRepository.uebersicht() });
+  const lohnSperren = useMemo(() => {
+    const vw = vwQ.data;
+    if (!vw) return new Map();
+    return new Map(nichtPlanbar(sd.mitarbeiter || [], vw.maDokumente, vw.dokumentTypen,
+      vw.maFunktionen, new Date(), sd).map((x) => [x.name, x.gruende]));
+  }, [vwQ.data, sd]);
+
   const csv = () => { ladeCsv(`Josan_Lohn_${mk}.csv`, csvMonat(res)); toast && toast(tt("Lohn-CSV exportiert")); };
   const datev = () => { ladeCsv(`Josan_DATEV_Lohn_${mk}.csv`, csvDatev(res, sd)); toast && toast(tt("DATEV-Export erstellt")); };
 
@@ -182,6 +196,13 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole }) {
             {" "}{konfig.ausfallBezahltZuschlaege ? tt("inkl. Zuschläge.") : tt("ohne Zuschläge.")}
             {konfig.nurBestaetigt ? " " + tt("Es zählen nur bestätigte Stunden (grün).") : ""}
           </div>
+          {lohnSperren.size > 0 &&
+            <div className="hint" style={{ color: "#C0392B", fontWeight: 600 }}>
+              🔒 {tt("Lohn-Freigabe gesperrt (Dokumente fehlen/abgelaufen):")}{" "}
+              {[...lohnSperren.entries()].map(([n, g]) =>
+                `${n} (${(g || []).map((x) => x.typName + (x.fehlt ? " fehlt" : " abgelaufen")).join(", ")})`).join(" · ")}
+              {" — "}{tt("erst wenn die Verwaltung das Dossier schließt, wird der Lohn freigegeben.")}
+            </div>}
           {!res.rows.length && <div className="hint">{tt("Keine Einsätze in diesem Monat.")}</div>}
           {!!res.rows.length && (
             <div className="tbl-wrap">

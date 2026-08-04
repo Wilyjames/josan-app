@@ -951,7 +951,7 @@ function Dispo(props){
     return drole==="einsatzleiter"?(a.typ==="urlaub"||a.typ==="krank"):true;
   };
   const topics=ROLE_TOPICS[drole]||Object.keys(TOPICS);
-  const openA=antraege.filter(a=>a.status==="eingereicht"&&seesAntrag(a)).length;
+  const openA=antraege.filter(a=>(a.status==="eingereicht"||a.status==="in_pruefung")&&seesAntrag(a)).length;
   const unread=msgs.filter(m=>m.from==="ma"&&!m.rd&&topics.includes(msgTopic(m))).length;
   // Audit 23.07 : le badge doit décompter (a) le haken LN du plan, (b) une
   // acceptation par BOX (Leistungszeitraum, clé `${tag}|${bi}|box`), (c) les
@@ -2390,7 +2390,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
   };
   const setStatus=(id,status)=>{const a=antraege.find(x=>x.id===id);
     setAntraege(antraege.map(x=>x.id===id?{...x,status,entschieden:new Date().toISOString()}:x));
-    toast(status==="genehmigt"?"Antrag genehmigt":"Antrag abgelehnt");
+    toast(status==="genehmigt"?"Antrag genehmigt":status==="in_pruefung"?"Antrag in Prüfung":status==="abgelehnt"?"Antrag abgelehnt":"Antrag wieder offen");
     // CORRECTION 25.07 : approuver un congé ne décomptait RIEN. Le compteur de
     // jours pris (Verwaltung → Urlaubskonto) restait figé jusqu'à ce que
     // quelqu'un le corrige à la main — et personne ne le corrigeait. Le solde
@@ -2434,7 +2434,9 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
   const openAU=async(a)=>{const f=await getFile(a.fileId);
     if(!f)return toast(tt("Datei nicht gefunden"),"err");
     downloadDataUrl(f.name||("AU_"+a.name+".jpg"),f.data);setSeenAU(v=>new Set(v).add(a.id));};
-  const groups=[["eingereicht","Offen"],["genehmigt","Genehmigt"],["abgelehnt","Abgelehnt"]];
+  // Cahier §12 (Bloc 4.5) : le suivi complet — eingereicht → in Prüfung →
+  // genehmigt / abgelehnt. « in Prüfung » dit au Mitarbeiter : on s'en occupe.
+  const groups=[["eingereicht","Offen"],["in_pruefung","In Prüfung"],["genehmigt","Genehmigt"],["abgelehnt","Abgelehnt"]];
   return(<div>
     {limited&&<div className="hint" style={{marginBottom:12}}>{tt("Einsatzleiter-Zugriff: nur Urlaub / Abwesenheit und Krankmeldungen (inkl. AU-Download & Entscheidung). Vorschüsse und Gespräche bearbeitet die Chefin.")}</div>}
     {groups.map(([st,label])=>{const list=antraege.filter(a=>a.status===st&&sees(a));
@@ -2446,8 +2448,9 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
               <div className="antrag-d">{a.detail}</div>
               <div className="antrag-m">{new Date(a.erstellt).toLocaleDateString(activeLocale())}{a.betrag?` · ${euro(a.betrag)}`:""}{a.von?` · ${a.von} → ${a.bis||a.von}`:""}</div>
               {a.fileId&&<button className="linkbtn" style={{marginTop:6}} onClick={()=>openAU(a)}>{tt("📎 AU-Bescheinigung herunterladen")}{a.fname?` (${a.fname})`:""}</button>}</div>
-            {st==="eingereicht"?<div className="antrag-btns">
+            {(st==="eingereicht"||st==="in_pruefung")?<div className="antrag-btns">
               {locked&&<span className="fns" style={{fontSize:11,color:C.amber,alignSelf:"center"}}>{tt("📎 zuerst öffnen")}</span>}
+              {st==="eingereicht"&&<button className="btn-ghost sm" onClick={()=>setStatus(a.id,"in_pruefung")}>{tt("→ in Prüfung")}</button>}
               <button className="ok" disabled={locked} onClick={()=>setStatus(a.id,"genehmigt")}>{a.typ==="krank"?tt("Bestätigen"):tt("Genehmigen")}</button>
               <button className="no" disabled={locked} onClick={()=>setStatus(a.id,"abgelehnt")}>{tt("Ablehnen")}</button></div>
               :<div className="antrag-btns" style={{flexDirection:"column",alignItems:"flex-end",gap:4}}>
@@ -4677,7 +4680,7 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
         if(zielTab==="plan"&&z){if(z.wi!=null&&data.weeks[z.wi])setWi(z.wi);
           if(z.block!=null&&z.tag!=null)setSchichtZiel({block:z.block,tag:z.tag,t:Date.now()});}
         if(zielTab==="material"&&z&&z.matId){setMatDeepId(z.matId);setMatDeepUnit(null);}}}/>}
-    {modal&&<AntragModal typ={modal} onClose={()=>setModal(null)} onSubmit={submit}
+    {modal&&<AntragModal typ={modal} maName={name} onClose={()=>setModal(null)} onSubmit={submit}
       shifts={nextShifts(data,name).slice(0,15)}/>}
     {me&&!me.setupOk&&<FirstLogin me={me} sd={data.stammdaten} setStammdaten={setStammdaten} toast={toast}/>}
   </div>);
@@ -5319,7 +5322,7 @@ function FirstLogin({me,sd,setStammdaten,toast}){
 }
 
 // ---------- ANTRAG-MODAL (Urlaub · Krankmeldung+AU · Gespräch · Vorschuss) ----------
-function AntragModal({typ,onClose,onSubmit,shifts}){
+function AntragModal({typ,maName="",onClose,onSubmit,shifts}){
   const M=ANTRAG_META[typ];
   const[von,setVon]=useState("");const[bis,setBis]=useState("");
   const[detail,setDetail]=useState("");const[betrag,setBetrag]=useState("");
@@ -5346,6 +5349,28 @@ function AntragModal({typ,onClose,onSubmit,shifts}){
       <div className="modal-h"><span className="antrag-ic" style={{background:M.c}}>{M.ic}</span>
         <b>{tt(M.label)}</b><button className="m-x" onClick={onClose}>{tt("×")}</button></div>
       {typ==="urlaub"&&<>
+        {/* Cahier §12 (Bloc 4.5) : le MODÈLE téléchargeable — rempli des
+            champs déjà saisis, imprimable, signable, redéposable en pièce. */}
+        <button type="button" className="linkbtn no-print" style={{marginBottom:6}} onClick={()=>{
+          const z=(x)=>String(x||"").replace(/</g,"&lt;");
+          const html="<!doctype html><html><head><meta charset=\"utf-8\"><title>Urlaubsantrag</title>"
+            +"<style>body{font-family:Arial,sans-serif;max-width:640px;margin:40px auto;color:#1a2b4a}"
+            +"h1{font-size:20px;border-bottom:2px solid #1a2b4a;padding-bottom:8px}"
+            +"table{width:100%;border-collapse:collapse;margin-top:16px}td{border:1px solid #999;padding:10px;font-size:14px}"
+            +".sig{margin-top:60px;display:flex;justify-content:space-between}.sig div{border-top:1px solid #333;width:40%;padding-top:6px;font-size:12px}</style>"
+            +"</head><body><h1>Josan GmbH — Urlaubsantrag</h1><table>"
+            +"<tr><td><b>Mitarbeiter</b></td><td>"+z(maName)+"</td></tr>"
+            +"<tr><td><b>Art</b></td><td>"+z(art)+"</td></tr>"
+            +"<tr><td><b>Von</b></td><td>"+z(von||"____________")+"</td></tr>"
+            +"<tr><td><b>Bis</b></td><td>"+z(bis||von||"____________")+"</td></tr>"
+            +"<tr><td><b>Anmerkung</b></td><td>"+z(detail)+"</td></tr>"
+            +"<tr><td><b>Datum des Antrags</b></td><td>"+new Date().toLocaleDateString("de-DE")+"</td></tr></table>"
+            +"<p style=\"font-size:12px;margin-top:16px\">Verlauf: eingereicht → in Prüfung → genehmigt / abgelehnt. "
+            +"Das unterschriebene Formular kann als Foto/PDF dem Antrag beigefügt werden.</p>"
+            +"<div class=\"sig\"><div>Unterschrift Mitarbeiter</div><div>Unterschrift Verwaltung</div></div>"
+            +"<scr"+"ipt>window.print()</scr"+"ipt></body></html>";
+          const w2=window.open("","_blank");if(w2){w2.document.write(html);w2.document.close();}
+        }}>📄 {tt("Urlaubsantrag-Formular herunterladen / drucken")}</button>
         <label className="lbl">{tt("Art")}</label>
         <select className="inp" value={art} onChange={e=>setArt(e.target.value)}>
           {["Urlaub","Unbezahlt frei","Fortbildung","Sonstiges"].map(a=><option key={a} value={a}>{tt(a)}</option>)}</select>
