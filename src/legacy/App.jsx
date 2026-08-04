@@ -13,6 +13,7 @@ import { DAYS, DAYS_S, isoWeek, dateLabel, isoDay, weekTagFor, weekLabel, dayDat
 import { setVerlaufAkteur, logEreignis } from "../lib/verlauf.js";
 import { schichtStatusSpur } from "../lib/planspur.js";
 import { wochenFenster, inBloecken, ordneNachIndex } from "../lib/ladeplan.js";
+import { letzterTagMitTeam, teamVomVortagAnwenden } from "../lib/vortag.js";
 import { emLow, tsLabel, clean, isX, euro, parseHM, fmtH, initials, normTel, waLink, slug, uid, fmtCountdown } from "../lib/format.js";
 import { planNachricht, planNachrichtenAlle } from "../lib/planNachricht.js";
 import { DOKUMENT_REGELN, dokumentRegel, dokumentRegelLabel } from "../modules/verwaltung/logic.js";
@@ -1611,21 +1612,14 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     assistCtx(dayDate(week.monday,d)),{funktion:offeneFunktion(bi,d),adresse:bAddr});
   // Team vom Vortag (audit per-profil) : reprend fonctions + noms du dernier
   // jour actif AVANT d, sans écraser l'existant ; notifs dédupliquées.
+  // Bloc 6 (mission 48) : la règle de fusion vit dans lib/vortag.js (testée) —
+  // un VORSCHLAG pur : seules les cellules vides sont remplies.
   const teamVomVortag=(bi,d)=>{if(nurLesen)return;
     const b=week.blocks[bi];if(!b)return;
-    let p=-1;
-    for(let x=d-1;x>=0;x--){
-      const on=b.days[x]&&(b.days[x].uhrzeit||b.days[x].kunde||b.days[x].anr);
-      const hat=b.pers.some(pp=>clean(pp.perDay[x]?.gemeldet)||clean(pp.perDay[x]?.funktion));
-      if(on&&hat){p=x;break;}}
+    const p=letzterTagMitTeam(b,d);
     if(p<0){toast(tt("Kein vorheriger Tag mit Team in dieser Baustelle."),"warn");return;}
-    const namen=[];
-    mut(w=>{const wb=w.blocks[bi];wb.pers.forEach(pp=>{const von=pp.perDay[p];const zu=pp.perDay[d];
-      // nom = abgerechnet ∥ gemeldet (même sémantique que weekEinsaetze)
-      const nameVon=clean(von.abgerechnet)||clean(von.gemeldet);
-      if(!nameVon&&!clean(von.funktion))return;
-      if(!clean(zu.funktion))zu.funktion=von.funktion;
-      if(!clean(zu.gemeldet)&&!clean(zu.abgerechnet)&&nameVon){zu.gemeldet=nameVon;namen.push(nameVon);}});});
+    let namen=[];
+    mut(w=>{namen=teamVomVortagAnwenden(w.blocks[bi],p,d);});
     namen.forEach(nm=>{const id=maByName(data.stammdaten,nm)?.id;if(!id)return;
       const key=`${week.tag}:${bi}:${d}:${id}`;
       if(zuweisNotifiziert.current.has(key))return;

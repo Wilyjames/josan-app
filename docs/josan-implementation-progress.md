@@ -15,7 +15,7 @@ Statuts : `NON VÉRIFIÉ` · `DÉJÀ OPÉRATIONNEL` · `PARTIELLEMENT OPÉRATION
 | 3 | Statuts des Schichten | TERMINÉ | les 8 statuts + statusWirkung (autorité), porte de confirmation, Durchführung, cascade Gelöscht, exclusions Lohn/AZK/Wochen/Statistik/Kraftstoff/Nachweis | trace du changement de statut (ancien/nouveau/responsable/date/heure/motif) ; listes LN trop strictes (excluaient l'Ausfall unbezahlt — n°55) | lib/planspur.js (neuf), legacy/App.jsx (setDay), modules/ln/logic.js (lnRelevant) + 2 fichiers de test | aucune | `npx vitest run` | 1755/1755 ✓ (+4) | 04.08.2026 | statuts INTACTS (n°53/54) ; LN : seul Storniert exclu (n°55) |
 | 4 | Einsatzplanung sans limite | TERMINÉ | horizon libre (addWeek toute date, index illimité), pagination ‹› + liste des semaines, archive auto >8 sem., filtres statut/MA, création par date | boot chargait TOUT d'un coup ; temps réel rechargait TOUT par événement ; pas de saut à une date | lib/ladeplan.js (neuf), legacy/App.jsx (boot fenêtré + hydratation par vagues + rechargement ciblé plan:week + saut de date WeekPicker) + ladeplan.test.js | aucune | `npx vitest run` | 1767/1767 ✓ (+10) | 04.08.2026 | l'état vivant gagne sur l'hydratation ; wi ré-ancré par tag |
 | 5 | Confirmation des Schichten | DÉJÀ OPÉRATIONNEL | porte complète : NICHT_BESTAETIGT (zaehlt/lohn/fuel false), verrou après fin de Schicht (selbstAntwortErlaubt), rétroactif = Einsatzleitung (UnbestaetigtBoard, erfasstVon/entschieden_von/ts/grund + trace Bloc 2), semaine = seulement les Schichten présentes (fingerprint/snap, clé b:t:p), sélecteur Tank = wirk.fuel | rien | aucun (vérification pure) | aucune | vitest ciblé bestaetigung+kraftstoff+lohn+MA | 235/235 ✓ | 04.08.2026 | rien reprogrammé — preuves noteées au journal |
-| 6 | Team vom Vortag | NON VÉRIFIÉ | | | | | | | | |
+| 6 | Team vom Vortag | DÉJÀ OPÉRATIONNEL | bouton-Vorschlag pur : remplit UNIQUEMENT les cellules vides (fonction + nom), jamais d'écrasement, tout reste éditable, aucun automatisme | seul un test dédié manquait → règle extraite en lib/vortag.js (comportement identique) + 6 tests | lib/vortag.js (neuf), legacy/App.jsx (appel), lib/__tests__/vortag.test.js | aucune | `npx vitest run` | 1773/1773 ✓ (+6) | 04.08.2026 | « une modification de l'utilisateur ne doit pas être écrasée » testé mot à mot |
 | 7 | Présence réelle sur le chantier | NON VÉRIFIÉ | | | | | | | | |
 | 8 | Leistungsnachweise et SAKRA-Kanal | NON VÉRIFIÉ | | | | | | | | |
 | 9 | Verwaltung et validité des documents | NON VÉRIFIÉ | | | | | | | | |
@@ -206,3 +206,23 @@ précise, pas au numéro de semaine).
    bestaetigung/repository.test.js).
 Preuve d'ensemble : vitest ciblé bestaetigung+kraftstoff+szenario.07+01 →
 235/235 ; la suite complète 1767/1767 date du même jour (Bloc 4).
+
+### BLOC 6 — Team vom Vortag · DÉJÀ OPÉRATIONNEL (testé le 04.08.2026)
+
+**Exigences du bloc, mot à mot** : « La fonction Team vom Vortag doit
+uniquement être un Vorschlag. Toutes les valeurs doivent rester modifiables :
+Mitarbeiter ; fonctions ; horaires ; Baustelle ; abgerechnet als ; gemeldet
+als ; autres colonnes. Les valeurs du jour précédent ne doivent jamais être
+considérées comme définitives. Une modification faite par l'utilisateur ne
+doit pas être écrasée par le Vorschlag. Termine et teste ce bloc avant le
+bloc 7. »
+
+**Constat** : bouton manuel par Kasten/jour — jamais d'automatisme ; reprend
+fonctions + noms du dernier jour actif ; ne remplit QUE les cellules vides
+(gardes if(!clean(...))) ; toutes les valeurs proposées atterrissent dans des
+cellules normales, librement modifiables ; horaires/Baustelle du jour cible
+jamais touchés. COMPLÉTÉ : la règle de fusion est extraite TELLE QUELLE dans
+lib/vortag.js (letzterTagMitTeam + teamVomVortagAnwenden, comportement
+identique) pour être testable — 6 tests dont un qui reprend la phrase de la
+mission mot à mot (l'utilisateur a saisi → le Vorschlag ne touche rien, même
+pas les autres colonnes). Preuves : 1773/1773 (+6), build, deploy ce98c70d.
