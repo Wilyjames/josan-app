@@ -837,3 +837,25 @@ archivée dans docs/vorlagen/2026-Nachweis-Beispiel-Abdullahi.xls)
    cellule, remplir le template ainsi, produire le PDF sur CE gabarit
    (le nouveau template remplace complètement l'ancien — n°65) ; le
    BLOC 29 (téléchargement dans le Mitarbeiterverlauf) s'appuiera dessus.]
+
+« continu ssans t aretter jusqua ce que u termine tout les block » (04.08.2026)
+
+[→ (67) ENCHAÎNER TOUS LES BLOCS SANS S'ARRÊTER.
+   À partir du BLOC 15 : exécuter les blocs restants (15, 15b, 16–27,
+   27b, 28, 29) l'un après l'autre, SANS pause de validation entre eux —
+   le rituel complet reste dû pour CHAQUE bloc (ouverture mot à mot,
+   inspection, complément, tests, suivi, commit, déploiement, clôture
+   mot à mot avec comparaison). Les ordres en cours de route gardent
+   la priorité s'il en arrive.]
+
+« ajouteun autre block dans le globale demo lesite doit fonctionner comme si cetait normal..mais les changement ne zahlen que innerhalb la demo. le globale demo doit servir a tester tout le site dansles conditions normales..juste que les changements ne seront pas berucksichtig..lorsque lon va enlever le mode demo..tout les donnes des test doivent ne pas etre cnsideres » (04.08.2026, en cours de Bloc 15)
+
+[→ (68) NOUVEAU BLOC 27c — GLOBALE DEMO : LE SITE ENTIER, SANS TRACE.
+   En GLOBALE DEMO, le site entier fonctionne comme en conditions
+   NORMALES (tous les modules, tous les circuits) — mais chaque
+   changement ne compte qu'À L'INTÉRIEUR de la démo, jamais dans les
+   vraies données. À la sortie du mode démo : TOUTES les données de test
+   sont écartées, rien n'est considéré. Bloc ajouté à la mission comme
+   BLOC 27c (avant le bloc final 28), exécuté à son tour dans la chaîne
+   du n°67. Le socle existe déjà (préfixe demo:, modules/demo/global.js)
+   — le bloc devra le vérifier module par module et combler les trous.]

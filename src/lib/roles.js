@@ -69,7 +69,11 @@ export const DISPO_ALLOW={
  // voitures, Führerscheine, protocoles) pour planifier entsprechend.
  // Cahier §9 (Bloc 3, 04.08) : Unterkunft (🏠) + Fahrgemeinschaft — la planification
  // les voit et les tient (avec Verwaltung pour les logements, Fuhrpark pour les fahrten).
- einsatzleiter:["datencenter","cockpit",...STATS_BASE,"matverfolgung","unterkunft","fahrgemeinschaft","fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","wa","unbest","durchfuehrung","msgs","antr","notation","todos","konto","showroom"],
+ // Bloc 15 (mission 48) : « Le suivi doit être accessible au : Lohnmanager ;
+ // Einsatzleiter ; Geschäftsführer ; Admin. » — l'Einsatzleitung reçoit
+ // lohnauto en LECTURE : le LohnBereich ne lui montre QUE le suivi Büro/
+ // Baustelle (segments réduits), sans saisie ni validation.
+ einsatzleiter:["datencenter","cockpit",...STATS_BASE,"matverfolgung","unterkunft","fahrgemeinschaft","fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","wa","unbest","durchfuehrung","msgs","antr","lohnauto","notation","todos","konto","showroom"],
  // P7 : le Statistiker consolide TOUS les Kosten qui remontent (Lohn/Kraftstoff/
  // Material/kosten_positionen) avec Vorschlag de Zuordnung, calcule la rentabilité
  // par chantier (auto + Pauschal-Umlage carburant), erfasst ses propres Kosten

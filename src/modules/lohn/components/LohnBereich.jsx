@@ -595,7 +595,10 @@ function KonditionenTab({ sd, setStammdaten, kf, toast }) {
 export default function LohnBereich({ data, ist = {}, setStammdaten, toast, drole }) {
   const sd = data.stammdaten;
   const kf = useLohnKonfig();
-  const [seg, setSeg] = useState("monat");
+  // Bloc 15 : l'Einsatzleitung accède au SUIVI Büro/Baustelle — et à rien
+  // d'autre du module Lohn (pas de Nachweis, Abzüge, Klärung, Konditionen).
+  const nurSuivi = drole === "einsatzleiter";
+  const [seg, setSeg] = useState(nurSuivi ? "buero" : "monat");
   // Bloc 11 (mission 48) : « Ajoute une recherche globale par Mitarbeiter
   // dans tout le module Lohn » — UN champ, valable pour TOUS les onglets
   // (Lohn-Monat, Verlauf, Nachweis/AZK, Büro, Abzüge/corrections).
@@ -624,13 +627,17 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, toast, drol
     <div>
       <div className="plan-toolbar no-print">
         <div className="seg2">
-          <button className={seg === "monat" ? "on" : ""} onClick={() => setSeg("monat")}>{tt("Lohn-Monat")}</button>
-          <button className={seg === "verlauf" ? "on" : ""} onClick={() => setSeg("verlauf")}>{tt("Mitarbeiter-Verlauf")}</button>
-          <button className={seg === "nachweis" ? "on" : ""} onClick={() => setSeg("nachweis")}>{tt("Nachweis")}</button>
+          {!nurSuivi && <>
+            <button className={seg === "monat" ? "on" : ""} onClick={() => setSeg("monat")}>{tt("Lohn-Monat")}</button>
+            <button className={seg === "verlauf" ? "on" : ""} onClick={() => setSeg("verlauf")}>{tt("Mitarbeiter-Verlauf")}</button>
+            <button className={seg === "nachweis" ? "on" : ""} onClick={() => setSeg("nachweis")}>{tt("Nachweis")}</button>
+          </>}
           <button className={seg === "buero" ? "on" : ""} onClick={() => setSeg("buero")}>{tt("Büro")}</button>
-          <button className={seg === "abzuege" ? "on" : ""} onClick={() => setSeg("abzuege")}>{tt("Abzüge")}</button>
-          <button className={seg === "klaerung" ? "on" : ""} onClick={() => setSeg("klaerung")}>{tt("Klärung")}</button>
-          <button className={seg === "konditionen" ? "on" : ""} onClick={() => setSeg("konditionen")}>{tt("Konditionen")}</button>
+          {!nurSuivi && <>
+            <button className={seg === "abzuege" ? "on" : ""} onClick={() => setSeg("abzuege")}>{tt("Abzüge")}</button>
+            <button className={seg === "klaerung" ? "on" : ""} onClick={() => setSeg("klaerung")}>{tt("Klärung")}</button>
+            <button className={seg === "konditionen" ? "on" : ""} onClick={() => setSeg("konditionen")}>{tt("Konditionen")}</button>
+          </>}
         </div>
         <input className="inp search" style={{ maxWidth: 220 }} value={suche}
           placeholder={tt("Mitarbeiter suchen …")} onChange={(e) => setSuche(e.target.value)}

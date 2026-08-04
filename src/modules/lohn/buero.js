@@ -15,13 +15,25 @@ import { queryClient } from "../../data/queryClient.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { netMinutes } from "../../lib/lohn.js";
 
-export const BUERO_KEY = "state:buero"; // [{id, maId, datum, von, bis, stunden, notiz, akteur, ts}]
+export const BUERO_KEY = "state:buero"; // [{id, maId, datum, von, bis, stunden, notiz, akteur, ts, geprueft?}]
 export const BUERO_QK = ["lohn", "buero"];
+// Bloc 15 : les KONDITIONEN du Bürolohns — par Mitarbeiter, réglées et
+// validées par le Lohnmanager. { maId: { modus: "stunden"|"fix", fixgehalt,
+// stundenTag, stundenWoche, stundenMonat, notiz, von, ts } }
+export const BUERO_KONFIG_KEY = "state:buerokonfig";
+// Bloc 15 : la CLÔTURE du mois Büro — { "YYYY-MM": { von, ts } }.
+export const BUERO_ABSCHLUSS_KEY = "state:bueroabschluss";
 
 const rid = () =>
   (typeof crypto !== "undefined" && crypto.randomUUID)
     ? crypto.randomUUID()
     : "rid-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
+
+// Bloc 15 : un mois clôturé n'accepte plus AUCUNE écriture Büro.
+const wennOffen = async (monat) => {
+  const ab = await sGet(BUERO_ABSCHLUSS_KEY, {});
+  if (ab && ab[monat]) throw new Error(`Büro-Monat ${monat} ist geschlossen.`);
+};
 
 const _roh = {
   async liste() {
@@ -33,6 +45,7 @@ const _roh = {
    *  soit un nombre d'heures direct. */
   async eintragen({ maId, datum, von = "", bis = "", stunden = null, notiz = "", akteur }) {
     if (!maId || !datum) throw new Error("Mitarbeiter und Datum sind Pflicht.");
+    await wennOffen(String(datum).slice(0, 7));
     const net = stunden != null && stunden !== ""
       ? Math.max(0, +stunden || 0)
       : Math.round((netMinutes(von, bis) / 60) * 100) / 100;
@@ -50,15 +63,91 @@ const _roh = {
     const alt = await _roh.liste();
     const weg = alt.find((x) => x.id === id);
     if (!weg) return false;
+    await wennOffen(String(weg.datum).slice(0, 7));
     await sSet(BUERO_KEY, alt.filter((x) => x.id !== id));
     await logEreignis({ domaene: "lohn", aktion: "buero_geloescht", akteur: akteur || "Lohnbüro",
       ref: `${weg.maId}|${weg.datum}`, details: { stunden: weg.stunden } });
     try { queryClient.invalidateQueries({ queryKey: BUERO_QK }); } catch { /* hors React */ }
     return true;
   },
+
+  // ---------- Bloc 15 : « saisir, corriger, VALIDER les heures » ----------
+  /** La validation du Lohn-Managers — seules les heures VALIDÉES font foi. */
+  async pruefen(id, akteur) {
+    const alt = await _roh.liste();
+    const e = alt.find((x) => x.id === id);
+    if (!e) throw new Error("Eintrag nicht gefunden");
+    await wennOffen(String(e.datum).slice(0, 7));
+    const neu = { ...e, geprueft: { von: akteur || "Lohnbüro", ts: new Date().toISOString() } };
+    await sSet(BUERO_KEY, alt.map((x) => (x.id === id ? neu : x)));
+    await logEreignis({ domaene: "lohn", aktion: "buero_geprueft", akteur: neu.geprueft.von,
+      ref: `${e.maId}|${e.datum}`, details: { stunden: e.stunden } });
+    try { queryClient.invalidateQueries({ queryKey: BUERO_QK }); } catch { /* hors React */ }
+    return neu;
+  },
+
+  /** Tout le mois d'un coup — chaque écriture non validée reçoit son haken. */
+  async monatPruefen(monat, akteur) {
+    await wennOffen(monat);
+    const alt = await _roh.liste();
+    const wer = akteur || "Lohnbüro";
+    let n = 0;
+    const neu = alt.map((e) => {
+      if (String(e.datum || "").slice(0, 7) !== monat || e.geprueft) return e;
+      n++;
+      return { ...e, geprueft: { von: wer, ts: new Date().toISOString() } };
+    });
+    if (n) {
+      await sSet(BUERO_KEY, neu);
+      await logEreignis({ domaene: "lohn", aktion: "buero_monat_geprueft", akteur: wer,
+        ref: monat, details: { eintraege: n } });
+      try { queryClient.invalidateQueries({ queryKey: BUERO_QK }); } catch { /* hors React */ }
+    }
+    return n;
+  },
+
+  // ---------- Bloc 15 : les Konditionen du Bürolohns ----------
+  async konfigListe() {
+    const k = await sGet(BUERO_KONFIG_KEY, {});
+    return k && typeof k === "object" ? k : {};
+  },
+
+  /** Fixgehalt, Soll-Stunden (Tag/Woche/Monat), Modus — par Mitarbeiter,
+   *  saisi par le Lohnmanager, tracé. */
+  async konditionSetzen(maId, patch, akteur) {
+    if (!maId) throw new Error("Mitarbeiter ist Pflicht");
+    const alt = await _roh.konfigListe();
+    const vorher = alt[maId] || null;
+    const neu = { ...(vorher || {}), ...patch, von: akteur || "Lohnbüro", ts: new Date().toISOString() };
+    await sSet(BUERO_KONFIG_KEY, { ...alt, [maId]: neu });
+    await logEreignis({ domaene: "lohn", aktion: "buero_kondition", akteur: neu.von,
+      ref: maId, vorher: vorher ? JSON.stringify({ modus: vorher.modus, fixgehalt: vorher.fixgehalt }) : null,
+      nachher: JSON.stringify({ modus: neu.modus, fixgehalt: neu.fixgehalt }),
+      details: { stundenTag: neu.stundenTag, stundenWoche: neu.stundenWoche, stundenMonat: neu.stundenMonat } });
+    try { queryClient.invalidateQueries({ queryKey: BUERO_QK }); } catch { /* hors React */ }
+    return neu;
+  },
+
+  // ---------- Bloc 15 : « clôturer le mois » ----------
+  async abschluesse() {
+    const a = await sGet(BUERO_ABSCHLUSS_KEY, {});
+    return a && typeof a === "object" ? a : {};
+  },
+
+  async monatSchliessen(monat, akteur) {
+    if (!monat) throw new Error("Monat ist Pflicht");
+    const alt = await _roh.abschluesse();
+    if (alt[monat]) throw new Error(`Büro-Monat ${monat} ist bereits geschlossen.`);
+    const rec = { von: akteur || "Lohnbüro", ts: new Date().toISOString() };
+    await sSet(BUERO_ABSCHLUSS_KEY, { ...alt, [monat]: rec });
+    await logEreignis({ domaene: "lohn", aktion: "buero_monat_geschlossen", akteur: rec.von, ref: monat });
+    try { queryClient.invalidateQueries({ queryKey: BUERO_QK }); } catch { /* hors React */ }
+    return rec;
+  },
 };
 
-export const bueroRepository = seriellesRepository(BUERO_KEY, _roh, { nurLesen: ["liste"] });
+export const bueroRepository = seriellesRepository(BUERO_KEY, _roh,
+  { nurLesen: ["liste", "konfigListe", "abschluesse"] });
 
 // ============================================================
 //  Logique pure — la ventilation qui ne mélange JAMAIS
@@ -77,6 +166,42 @@ export function bueroMonat(eintraege, sd, monat) {
     je[e.maId].eintraege++;
   }
   return je;
+}
+
+/** Bloc 15 : « Seules les informations saisies et validées par le
+ *  Lohnmanager font foi pour le Bürolohn. » — le calcul FOI ne compte que
+ *  les écritures VALIDÉES (geprueft). Modus « fix » : le salaire mensuel
+ *  FIXE tombe tel quel (les heures restent affichées à titre de suivi) ;
+ *  sinon : heures validées × Grundlohn individuel. */
+export function bueroLohnMonat(eintraege, sd, monat, konfig = {}) {
+  const je = {};
+  for (const e of eintraege || []) {
+    if (String(e.datum || "").slice(0, 7) !== monat) continue;
+    if (!je[e.maId]) je[e.maId] = { stunden: 0, erfasst: 0, betrag: 0, eintraege: 0, fix: false };
+    je[e.maId].erfasst = Math.round((je[e.maId].erfasst + (+e.stunden || 0)) * 100) / 100;
+    je[e.maId].eintraege++;
+    if (!e.geprueft) continue;                       // non validé : ne fait pas foi
+    const satz = Number(((sd && sd.loehne || {})[e.maId] || {}).std || 0);
+    je[e.maId].stunden = Math.round((je[e.maId].stunden + (+e.stunden || 0)) * 100) / 100;
+    je[e.maId].betrag = Math.round((je[e.maId].betrag + (+e.stunden || 0) * satz) * 100) / 100;
+  }
+  // Le salaire mensuel FIXE écrase le calcul horaire — jamais les deux.
+  for (const [maId, k] of Object.entries(konfig || {})) {
+    if (!k || k.modus !== "fix" || !(+k.fixgehalt > 0)) continue;
+    if (!je[maId]) je[maId] = { stunden: 0, erfasst: 0, betrag: 0, eintraege: 0, fix: false };
+    je[maId].betrag = Math.round((+k.fixgehalt) * 100) / 100;
+    je[maId].fix = true;
+  }
+  return je;
+}
+
+/** Bloc 15 : les heures PRÉVUES (Soll) du Büro — Tag / Woche / Monat,
+ *  telles que réglées par le Lohnmanager (null = pas de règle). */
+export function bueroSoll(konfigMa) {
+  const n = (x) => (Number.isFinite(+x) && +x > 0 ? +x : null);
+  return { tag: n(konfigMa && konfigMa.stundenTag),
+    woche: n(konfigMa && konfigMa.stundenWoche),
+    monat: n(konfigMa && konfigMa.stundenMonat) };
 }
 
 /** LA VENTILATION du cahier : Baustelle | Büro | total — trois colonnes,

@@ -1363,6 +1363,28 @@ Termine et teste ce bloc avant le bloc 28 (le bloc final).
 
 ---
 
+# BLOC 27c — GLOBALE DEMO : LE SITE ENTIER, SANS TRACE (ajouté le 04.08.2026, Wortlaut 68)
+
+> Texte de Wilfrid, mot à mot : « ajouteun autre block dans le globale demo
+> lesite doit fonctionner comme si cetait normal..mais les changement ne
+> zahlen que innerhalb la demo. le globale demo doit servir a tester tout le
+> site dansles conditions normales..juste que les changements ne seront pas
+> berucksichtig..lorsque lon va enlever le mode demo..tout les donnes des
+> test doivent ne pas etre cnsideres »
+
+En mode GLOBALE DEMO :
+
+- le site doit fonctionner comme si c'était normal — tout le site, toutes
+  les conditions normales ;
+- les changements ne comptent (zählen) qu'à l'intérieur de la démo ;
+- les changements ne sont pas berücksichtigt en dehors ;
+- quand on enlève le mode démo : toutes les données des tests ne doivent
+  pas être considérées (aucune trace dans les vraies données).
+
+Termine et teste ce bloc avant le bloc 28 (le bloc final).
+
+---
+
 # BLOC 28 — TESTS GLOBAUX ET RECETTE FINALE
 
 Après avoir terminé tous les blocs précédents :

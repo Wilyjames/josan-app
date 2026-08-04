@@ -1,33 +1,53 @@
 // ============================================================
-//  BÜRO-TAB — cahier §6 (Bloc 2.3) : « Baustelle et bureau, séparés. »
-//  Le Lohn-Manager SAISIT les heures Büro (jamais déduites du plan) ; la
-//  ventilation affiche Baustelle | Büro | Gesamt — trois colonnes, jamais
-//  fusionnées en amont. Accessible : Lohn, GF, Admin, Einsatzleitung.
+//  BÜRO-TAB — cahier §6 (Bloc 2.3) + Bloc 15 (mission 48).
+//  Le Lohn-Manager SAISIT, CORRIGE et VALIDE les heures Büro (jamais
+//  déduites du plan) — seules les heures VALIDÉES font foi. Chaque MA de
+//  bureau peut porter un salaire mensuel FIXE et des heures prévues
+//  Tag/Woche/Monat ; le mois se CLÔTURE. La ventilation affiche
+//  Baustelle | Büro | Gesamt — trois colonnes, jamais fusionnées.
+//  Accessible : Lohn, GF, Admin — et Einsatzleitung en LECTURE (Bloc 15).
 // ============================================================
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
-import { monthKey, monthLabel } from "../../../lib/dates.js";
+import { monthKey, monthLabel, berlinZeit } from "../../../lib/dates.js";
 import { berechneLohnMonat } from "../logic.js";
-import { bueroRepository, bueroMonat, ventilation, BUERO_QK } from "../buero.js";
+import { bueroRepository, bueroMonat, bueroLohnMonat, bueroSoll, ventilation, BUERO_QK } from "../buero.js";
 
 const fh = (h) => (Math.round((+h || 0) * 100) / 100).toLocaleString("de-DE");
 
-export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche }) {
+export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, drole }) {
   const [monat, setMonat] = useState(monthKey(new Date()));
   const [form, setForm] = useState({ maId: "", datum: "", von: "", bis: "", stunden: "", notiz: "" });
+  // Bloc 15 : les Konditionen d'un MA de bureau (fixe, Soll Tag/Woche/Monat).
+  const [kForm, setKForm] = useState({ maId: "", modus: "stunden", fixgehalt: "", stundenTag: "", stundenWoche: "", stundenMonat: "", notiz: "" });
 
-  const q = useQuery({ queryKey: BUERO_QK, queryFn: () => bueroRepository.liste() });
-  const eintraege = useMemo(() => (q.data || []).filter((e) => String(e.datum || "").slice(0, 7) === monat)
-    .sort((a, b) => String(a.datum).localeCompare(String(b.datum))), [q.data, monat]);
+  // Bloc 15 : l'Einsatzleitung SUIT (lecture) — saisir/valider/clôturer
+  // reste au Lohnmanager (GF/Admin compris).
+  const darfBuchen = !drole || ["master", "chefin", "lohn"].includes(drole);
+  const wer = drole === "master" ? tt("Admin") : drole === "chefin" ? tt("Geschäftsführung") : tt("Lohnbüro");
+
+  const q = useQuery({ queryKey: BUERO_QK, queryFn: async () => ({
+    liste: await bueroRepository.liste(),
+    bkonfig: await bueroRepository.konfigListe(),
+    abschluesse: await bueroRepository.abschluesse(),
+  }) });
+  const liste = useMemo(() => (q.data && q.data.liste) || [], [q.data]);
+  const bkonfig = useMemo(() => (q.data && q.data.bkonfig) || {}, [q.data]);
+  const geschlossen = !!((q.data && q.data.abschluesse) || {})[monat];
+
+  const eintraege = useMemo(() => liste.filter((e) => String(e.datum || "").slice(0, 7) === monat)
+    .sort((a, b) => String(a.datum).localeCompare(String(b.datum))), [liste, monat]);
 
   // Baustelle : le calcul EXISTANT du Lohn-Monat — pas un deuxième moteur.
   const baustelle = useMemo(
     () => berechneLohnMonat({ einsaetze, sd, konfig, ist, monat, statusMap }),
     [einsaetze, sd, konfig, ist, monat, statusMap]
   );
-  const buero = useMemo(() => bueroMonat(q.data || [], sd, monat), [q.data, sd, monat]);
+  // Bloc 15 : le Büro FOI — heures VALIDÉES (et salaire fixe si réglé).
+  const buero = useMemo(() => bueroLohnMonat(liste, sd, monat, bkonfig), [liste, sd, monat, bkonfig]);
+  const erfasst = useMemo(() => bueroMonat(liste, sd, monat), [liste, sd, monat]);
 
   const zeilen = useMemo(() => {
     const je = new Map();
@@ -37,18 +57,40 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
       const m = (sd.mitarbeiter || []).find((x) => x.id === maId);
       const k = je.get(maId) || { name: (m && m.name) || maId, maId, bst: { stunden: 0, betrag: 0 } };
       k.buero = { stunden: b.stunden, betrag: b.betrag };
+      k.fix = b.fix; k.erfasst = (erfasst[maId] || {}).stunden || 0;
       je.set(maId, k);
     }
     return [...je.values()].map((x) => ({ ...x, v: ventilation(x.bst, x.buero) }))
       .sort((a, b) => String(a.name).localeCompare(String(b.name), "de"));
-  }, [baustelle, buero, sd]);
+  }, [baustelle, buero, erfasst, sd]);
 
   const speichern = async () => {
     try {
-      await bueroRepository.eintragen({ ...form, akteur: tt("Lohnbüro") });
+      await bueroRepository.eintragen({ ...form, akteur: wer });
       setForm({ maId: form.maId, datum: form.datum, von: "", bis: "", stunden: "", notiz: "" });
       toast && toast(tt("Büro-Stunden erfasst ✓"));
     } catch (e) { toast && toast(e.message, "err"); }
+  };
+
+  const konditionSpeichern = async () => {
+    try {
+      if (!kForm.maId) throw new Error(tt("Mitarbeiter wählen"));
+      await bueroRepository.konditionSetzen(kForm.maId, {
+        modus: kForm.modus, fixgehalt: kForm.fixgehalt === "" ? null : +kForm.fixgehalt,
+        stundenTag: kForm.stundenTag === "" ? null : +kForm.stundenTag,
+        stundenWoche: kForm.stundenWoche === "" ? null : +kForm.stundenWoche,
+        stundenMonat: kForm.stundenMonat === "" ? null : +kForm.stundenMonat,
+        notiz: kForm.notiz,
+      }, wer);
+      toast && toast(tt("Büro-Konditionen gespeichert ✓"));
+    } catch (e) { toast && toast(e.message, "err"); }
+  };
+
+  const kWahl = (maId) => {
+    const k = bkonfig[maId] || {};
+    setKForm({ maId, modus: k.modus || "stunden",
+      fixgehalt: k.fixgehalt ?? "", stundenTag: k.stundenTag ?? "",
+      stundenWoche: k.stundenWoche ?? "", stundenMonat: k.stundenMonat ?? "", notiz: k.notiz || "" });
   };
 
   return (
@@ -56,38 +98,70 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
       <section className="sec">
         <div className="sec-h"><span className="sec-n">🏢</span>
           <span className="sec-t">{tt("BÜRO-STUNDEN")} · {monthLabel(monat)}</span>
+          {geschlossen && <span className="wchip green" style={{ marginLeft: 8 }}>{tt("Monat geschlossen")}</span>}
           <span className="grow" />
           <input className="inp no-print" type="month" value={monat} onChange={(e) => setMonat(e.target.value)} />
         </div>
         <div className="sec-b">
-          <div className="hint">{tt("Cahier §6: Baustelle und Büro werden GETRENNT gerechnet und nie vermischt. Büro folgt dem, was hier erfasst wird — nie der Einsatztabelle. Büro zahlt den individuellen Grundlohn: kein Funktionszusatz, keine Zuschläge.")}</div>
+          <div className="hint">{tt("Cahier §6 + Bloc 15: Baustelle und Büro werden GETRENNT gerechnet. Büro folgt dem, was der Lohnmanager erfasst und VALIDIERT — nur validierte Stunden zählen. Grundlohn oder Fixgehalt, kein Funktionszusatz, keine Zuschläge.")}</div>
 
-          {/* ---------- Saisie ---------- */}
-          <div className="kf-lt-akt no-print" style={{ marginTop: 10, flexWrap: "wrap", gap: 6 }}>
-            <select className="inp" style={{ maxWidth: 220 }} value={form.maId}
-              onChange={(e) => setForm({ ...form, maId: e.target.value })}>
-              <option value="">{tt("— Mitarbeiter —")}</option>
-              {(sd.mitarbeiter || []).map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
-            </select>
-            <input className="inp" type="date" value={form.datum} onChange={(e) => setForm({ ...form, datum: e.target.value })} />
-            <input className="inp" style={{ width: 84 }} placeholder={tt("von")} value={form.von}
-              onChange={(e) => setForm({ ...form, von: e.target.value })} />
-            <input className="inp" style={{ width: 84 }} placeholder={tt("bis")} value={form.bis}
-              onChange={(e) => setForm({ ...form, bis: e.target.value })} />
-            <span className="fns">{tt("oder")}</span>
-            <input className="inp" style={{ width: 90 }} type="number" step="0.25" placeholder={tt("Std.")}
-              value={form.stunden} onChange={(e) => setForm({ ...form, stunden: e.target.value })} />
-            <input className="inp" style={{ minWidth: 160 }} placeholder={tt("Notiz")} value={form.notiz}
-              onChange={(e) => setForm({ ...form, notiz: e.target.value })} />
-            <button className="btn-prim" style={{ width: "auto" }} onClick={speichern}>{tt("Erfassen")}</button>
-          </div>
+          {/* ---------- Bloc 15 : Konditionen je Büro-Mitarbeiter ---------- */}
+          {darfBuchen &&
+            <div className="ln-panel no-print" style={{ marginTop: 10 }}>
+              <div className="ln-panel-t">{tt("Büro-Konditionen — Fixgehalt & Soll-Stunden")}</div>
+              <div className="rowbtns" style={{ flexWrap: "wrap", gap: 6, marginTop: 4 }}>
+                <select className="inp" style={{ maxWidth: 200 }} value={kForm.maId} onChange={(e) => kWahl(e.target.value)}>
+                  <option value="">{tt("— Mitarbeiter —")}</option>
+                  {(sd.mitarbeiter || []).map((m) => <option key={m.id} value={m.id}>{m.name}{bkonfig[m.id] ? " ⚙" : ""}</option>)}
+                </select>
+                <select className="inp" value={kForm.modus} onChange={(e) => setKForm({ ...kForm, modus: e.target.value })}>
+                  <option value="stunden">{tt("Stundenlohn (Grundlohn)")}</option>
+                  <option value="fix">{tt("Fixgehalt / Monat")}</option>
+                </select>
+                <input className="inp" style={{ width: 110 }} type="number" step="50" placeholder={tt("Fix €/Monat")}
+                  value={kForm.fixgehalt} onChange={(e) => setKForm({ ...kForm, fixgehalt: e.target.value })} />
+                <input className="inp" style={{ width: 90 }} type="number" step="0.5" placeholder={tt("Soll/Tag")}
+                  value={kForm.stundenTag} onChange={(e) => setKForm({ ...kForm, stundenTag: e.target.value })} />
+                <input className="inp" style={{ width: 96 }} type="number" step="0.5" placeholder={tt("Soll/Woche")}
+                  value={kForm.stundenWoche} onChange={(e) => setKForm({ ...kForm, stundenWoche: e.target.value })} />
+                <input className="inp" style={{ width: 96 }} type="number" step="1" placeholder={tt("Soll/Monat")}
+                  value={kForm.stundenMonat} onChange={(e) => setKForm({ ...kForm, stundenMonat: e.target.value })} />
+                <input className="inp" style={{ minWidth: 140 }} placeholder={tt("Zahlungskonditionen / Notiz")}
+                  value={kForm.notiz} onChange={(e) => setKForm({ ...kForm, notiz: e.target.value })} />
+                <button className="btn-mini" onClick={konditionSpeichern}>{tt("Speichern")}</button>
+              </div>
+              {kForm.maId && bkonfig[kForm.maId] &&
+                <div className="fns" style={{ marginTop: 4 }}>
+                  {tt("Zuletzt gesetzt")}: {bkonfig[kForm.maId].von} · {berlinZeit(bkonfig[kForm.maId].ts)}</div>}
+            </div>}
 
-          {/* ---------- Écritures du mois ---------- */}
+          {/* ---------- Saisie (Lohnmanager) ---------- */}
+          {darfBuchen && !geschlossen &&
+            <div className="kf-lt-akt no-print" style={{ marginTop: 10, flexWrap: "wrap", gap: 6 }}>
+              <select className="inp" style={{ maxWidth: 220 }} value={form.maId}
+                onChange={(e) => setForm({ ...form, maId: e.target.value })}>
+                <option value="">{tt("— Mitarbeiter —")}</option>
+                {(sd.mitarbeiter || []).map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
+              </select>
+              <input className="inp" type="date" value={form.datum} onChange={(e) => setForm({ ...form, datum: e.target.value })} />
+              <input className="inp" style={{ width: 84 }} placeholder={tt("von")} value={form.von}
+                onChange={(e) => setForm({ ...form, von: e.target.value })} />
+              <input className="inp" style={{ width: 84 }} placeholder={tt("bis")} value={form.bis}
+                onChange={(e) => setForm({ ...form, bis: e.target.value })} />
+              <span className="fns">{tt("oder")}</span>
+              <input className="inp" style={{ width: 90 }} type="number" step="0.25" placeholder={tt("Std.")}
+                value={form.stunden} onChange={(e) => setForm({ ...form, stunden: e.target.value })} />
+              <input className="inp" style={{ minWidth: 160 }} placeholder={tt("Notiz")} value={form.notiz}
+                onChange={(e) => setForm({ ...form, notiz: e.target.value })} />
+              <button className="btn-prim" style={{ width: "auto" }} onClick={speichern}>{tt("Erfassen")}</button>
+            </div>}
+
+          {/* ---------- Écritures du mois — valider fait foi ---------- */}
           {!!eintraege.length &&
             <div className="table-scroll" style={{ marginTop: 10 }}>
               <table className="tbl"><thead><tr>
                 <th>{tt("Datum")}</th><th>{tt("Mitarbeiter")}</th><th className="r">{tt("Std.")}</th>
-                <th>{tt("Notiz")}</th><th>{tt("Erfasst von")}</th><th className="no-print" />
+                <th>{tt("Notiz")}</th><th>{tt("Erfasst von")}</th><th>{tt("Validiert")}</th><th className="no-print" />
               </tr></thead><tbody>
                 {eintraege.map((e) => {
                   const m = (sd.mitarbeiter || []).find((x) => x.id === e.maId);
@@ -95,33 +169,66 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                     <td>{e.datum}</td><td className="b">{(m && m.name) || e.maId}</td>
                     <td className="r">{fh(e.stunden)}</td><td>{e.notiz || "—"}</td>
                     <td className="fns">{e.akteur}</td>
-                    <td className="no-print"><button className="edp-del"
-                      onClick={async () => { await bueroRepository.loeschen(e.id, tt("Lohnbüro")); toast && toast(tt("Gelöscht")); }}>{tt("×")}</button></td>
+                    <td className="fns">{e.geprueft
+                      ? <span className="wchip green" title={berlinZeit(e.geprueft.ts)}>✓ {e.geprueft.von}</span>
+                      : darfBuchen && !geschlossen
+                        ? <button className="btn-mini" onClick={async () => {
+                            try { await bueroRepository.pruefen(e.id, wer); toast && toast(tt("Validiert ✓")); }
+                            catch (err) { toast && toast(err.message, "err"); }
+                          }}>{tt("Validieren")}</button>
+                        : <span className="wchip red">{tt("offen")}</span>}</td>
+                    <td className="no-print">{darfBuchen && !geschlossen &&
+                      <button className="edp-del" onClick={async () => {
+                        try { await bueroRepository.loeschen(e.id, wer); toast && toast(tt("Gelöscht")); }
+                        catch (err) { toast && toast(err.message, "err"); }
+                      }}>{tt("×")}</button>}</td>
                   </tr>);
                 })}
               </tbody></table>
             </div>}
 
+          {/* ---------- Bloc 15 : Monat prüfen & schließen ---------- */}
+          {darfBuchen && !geschlossen && !!eintraege.length &&
+            <div className="rowbtns no-print" style={{ marginTop: 8, gap: 8 }}>
+              <button className="btn-mini" onClick={async () => {
+                try { const n = await bueroRepository.monatPruefen(monat, wer);
+                  toast && toast(tt("Validiert") + `: ${n}`); }
+                catch (err) { toast && toast(err.message, "err"); }
+              }}>✓ {tt("Alle Einträge des Monats validieren")}</button>
+              <button className="btn-mini" onClick={async () => {
+                if (typeof window !== "undefined" &&
+                  !window.confirm(tt("Büro-Monat schließen? Danach sind keine Änderungen mehr möglich.") + ` (${monthLabel(monat)})`)) return;
+                try { await bueroRepository.monatSchliessen(monat, wer); toast && toast(tt("Monat geschlossen ✓")); }
+                catch (err) { toast && toast(err.message, "err"); }
+              }}>🔒 {tt("Monat schließen")}</button>
+            </div>}
+
           {/* ---------- LA VENTILATION : Baustelle | Büro | Gesamt ---------- */}
           <div className="ln-panel" style={{ marginTop: 12 }}>
-            <div className="ln-panel-t">{tt("Ventilation — Baustelle · Büro · Gesamt")}</div>
+            <div className="ln-panel-t">{tt("Ventilation — Baustelle · Büro · Gesamt (Büro: nur validierte Stunden)")}</div>
             <div className="table-scroll">
               <table className="tbl"><thead><tr>
                 <th>{tt("Mitarbeiter")}</th>
                 <th className="r">{tt("Baustelle (h)")}</th><th className="r">{tt("Baustelle (€)")}</th>
                 <th className="r">{tt("Büro (h)")}</th><th className="r">{tt("Büro (€)")}</th>
+                <th className="r" title={tt("Soll-Stunden des Monats (Büro-Konditionen)")}>{tt("Büro-Soll")}</th>
                 <th className="r">{tt("Gesamt (h)")}</th><th className="r">{tt("Gesamt (€)")}</th>
               </tr></thead><tbody>
                 {/* Bloc 11 : recherche globale par Mitarbeiter. */}
-                {zeilen.filter((z) => !suche || String(z.name || "").toLowerCase().includes(String(suche).toLowerCase())).map((z) => (
-                  <tr key={z.maId || z.name}>
-                    <td className="b">{z.name}</td>
+                {zeilen.filter((z) => !suche || String(z.name || "").toLowerCase().includes(String(suche).toLowerCase())).map((z) => {
+                  const soll = bueroSoll(bkonfig[z.maId]);
+                  return (<tr key={z.maId || z.name}>
+                    <td className="b">{z.name}{z.fix && <span className="wchip blue" style={{ marginLeft: 4 }} title={tt("Fixgehalt / Monat")}>{tt("fix")}</span>}</td>
                     <td className="r">{fh(z.v.baustelle.stunden)}</td><td className="r">{euro(z.v.baustelle.betrag)}</td>
-                    <td className="r">{z.v.buero.stunden ? fh(z.v.buero.stunden) : "—"}</td>
+                    <td className="r">{z.v.buero.stunden ? fh(z.v.buero.stunden) : "—"}
+                      {z.erfasst > (z.v.buero.stunden || 0) &&
+                        <span className="wchip red" style={{ marginLeft: 4 }} title={tt("erfasst, aber noch nicht validiert")}>+{fh(z.erfasst - (z.v.buero.stunden || 0))}</span>}</td>
                     <td className="r">{z.v.buero.betrag ? euro(z.v.buero.betrag) : "—"}</td>
+                    <td className="r fns">{soll.monat ? fh(soll.monat) : "—"}</td>
                     <td className="r b">{fh(z.v.gesamt.stunden)}</td><td className="r b">{euro(z.v.gesamt.betrag)}</td>
-                  </tr>))}
-                {!zeilen.length && <tr><td colSpan={7} className="fns">{tt("Kein Eintrag in diesem Monat.")}</td></tr>}
+                  </tr>);
+                })}
+                {!zeilen.length && <tr><td colSpan={8} className="fns">{tt("Kein Eintrag in diesem Monat.")}</td></tr>}
               </tbody></table>
             </div>
           </div>

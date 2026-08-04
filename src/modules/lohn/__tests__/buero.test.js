@@ -8,7 +8,7 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import { MEM, setDemo, sGet } from "../../../lib/storage.js";
 import { normSd } from "../../../lib/lohn.js";
-import { bueroRepository, bueroMonat, ventilation, BUERO_KEY } from "../buero.js";
+import { bueroRepository, bueroMonat, bueroLohnMonat, bueroSoll, ventilation, BUERO_KEY } from "../buero.js";
 import { verlaufListe } from "../../../lib/verlauf.js";
 
 const sd = normSd({ mitarbeiter: [{ id: "m1", name: "Lili Muster" }], loehne: { m1: { std: 15, "150 SA": 22 } } });
@@ -65,5 +65,53 @@ describe("la ventilation — trois colonnes, jamais fusionnées en amont", () =>
   it("sans Büro : le total EST la Baustelle — rien d'inventé", () => {
     const v = ventilation({ stunden: 40, betrag: 600 }, null);
     expect(v.gesamt).toEqual({ stunden: 40, betrag: 600 });
+  });
+});
+
+// ============================================================
+//  Bloc 15 — « Seules les informations saisies et validées par le
+//  Lohnmanager font foi » · Fixgehalt · Soll Tag/Woche/Monat · clôture.
+// ============================================================
+describe("Bloc 15 — validation, Fixgehalt, Soll et clôture du mois", () => {
+  it("seules les heures VALIDÉES font foi — l'erfasst reste visible à part", async () => {
+    const a = await bueroRepository.eintragen({ maId: "m1", datum: "2026-08-05", stunden: 4 });
+    await bueroRepository.eintragen({ maId: "m1", datum: "2026-08-06", stunden: 3 }); // jamais validée
+    await bueroRepository.pruefen(a.id, "Lohnbüro");
+    const foi = bueroLohnMonat(await bueroRepository.liste(), sd, "2026-08");
+    expect(foi.m1.stunden, "① seules les 4 h validées comptent").toBe(4);
+    expect(foi.m1.betrag, "② 4 × 15 €").toBe(60);
+    expect(foi.m1.erfasst, "③ les 7 h saisies restent visibles").toBe(7);
+    const v = await verlaufListe("lohn");
+    expect(v[0].aktion, "la validation est tracée").toBe("buero_geprueft");
+  });
+
+  it("« Alle validieren » couvre le mois ; le salaire FIXE écrase le calcul horaire", async () => {
+    await bueroRepository.eintragen({ maId: "m1", datum: "2026-08-05", stunden: 4 });
+    await bueroRepository.eintragen({ maId: "m1", datum: "2026-08-12", stunden: 6 });
+    expect(await bueroRepository.monatPruefen("2026-08", "Lohnbüro")).toBe(2);
+    await bueroRepository.konditionSetzen("m1", { modus: "fix", fixgehalt: 2500,
+      stundenTag: 8, stundenWoche: 40, stundenMonat: 160 }, "Lohnbüro");
+    const konfig = await bueroRepository.konfigListe();
+    const foi = bueroLohnMonat(await bueroRepository.liste(), sd, "2026-08", konfig);
+    expect(foi.m1.stunden, "① les heures validées restent le suivi").toBe(10);
+    expect(foi.m1.betrag, "② le FIXGEHALT fait foi — pas 10 × 15").toBe(2500);
+    expect(foi.m1.fix).toBe(true);
+    expect(bueroSoll(konfig.m1), "③ Soll Tag/Woche/Monat").toEqual({ tag: 8, woche: 40, monat: 160 });
+    expect(bueroSoll(null), "sans réglage : pas de règle inventée").toEqual({ tag: null, woche: null, monat: null });
+  });
+
+  it("le mois CLÔTURÉ n'accepte plus rien — saisie, correction, validation, re-clôture", async () => {
+    const e = await bueroRepository.eintragen({ maId: "m1", datum: "2026-08-05", stunden: 4 });
+    await bueroRepository.monatSchliessen("2026-08", "Lohnbüro");
+    await expect(bueroRepository.eintragen({ maId: "m1", datum: "2026-08-20", stunden: 2 }))
+      .rejects.toThrow(/geschlossen/);
+    await expect(bueroRepository.loeschen(e.id, "Lohnbüro")).rejects.toThrow(/geschlossen/);
+    await expect(bueroRepository.pruefen(e.id, "Lohnbüro")).rejects.toThrow(/geschlossen/);
+    await expect(bueroRepository.monatSchliessen("2026-08", "L")).rejects.toThrow(/bereits/);
+    // Un AUTRE mois reste ouvert — la clôture ne déborde jamais.
+    const s = await bueroRepository.eintragen({ maId: "m1", datum: "2026-09-01", stunden: 2 });
+    expect(s.stunden).toBe(2);
+    const v = await verlaufListe("lohn");
+    expect(v.map((x) => x.aktion)).toContain("buero_monat_geschlossen");
   });
 });

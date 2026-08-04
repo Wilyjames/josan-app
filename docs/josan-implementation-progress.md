@@ -514,3 +514,39 @@ contenus ; l'écran suit les sections du modèle. COMPLÉTÉ (affichage) :
 Le remplacement COMPLET par le nouveau template d'Abdullahi (n°65/66)
 reste au BLOC 15b/29, comme ordonné.
 Preuves : 1821/1821 (+6), eslint propre, build, deploy, console vierge.
+
+### BLOC 15 — Personnel de bureau et personnel de chantier · TERMINÉ le 04.08.2026
+
+**Exigences du bloc, mot à mot** : voir docs/MISSION-BLOECKE.md BLOC 15 —
+récitées intégralement à l'ouverture et à la clôture dans la conversation :
+deux calculs distincts ; Baustellenlohn (Einsatztabelle, Schicht confirmée,
+présence réelle validée, fonction réelle, Grundlohn, Funktionszusatz,
+Zuschläge, statut) ; Bürolohn (salaire mensuel fixe, Vertragsart, heures
+prévues Tag/Woche/Monat, conditions configurables ; seules les infos
+saisies ET VALIDÉES par le Lohnmanager font foi ; saisir/corriger/valider/
+salaire fixe/clôturer le mois) ; les deux domaines séparés avec affichage
+Büro-Stunden/Büro-Lohn/Baustellen-Stunden/Baustellen-Lohn/total consolidé ;
+suivi accessible Lohnmanager/Einsatzleiter/Geschäftsführer/Admin.
+
+**Fait** : EXISTAIT — Baustellenlohn complet (Blocs 1/7/11/13) ; Büro :
+saisie/correction von-bis ou heures directes + ventilation trois colonnes
+(Bloc 2.3). COMPLÉTÉ :
+1. VALIDATION « FAIT FOI » : pruefen/monatPruefen (tracés) ; bueroLohnMonat
+   ne compte QUE les heures validées — l'erfasst reste visible à part
+   (chip rouge +n h non validées dans la ventilation).
+2. FIXGEHALT & KONDITIONEN : konditionSetzen par MA (modus Stundenlohn/
+   Fixgehalt, fixgehalt €/Monat, Soll Tag/Woche/Monat, notiz Zahlungs-
+   konditionen) — le fixe écrase le calcul horaire, jamais les deux ;
+   panneau Büro-Konditionen dans l'onglet Büro ; colonne Büro-Soll.
+3. CLÔTURE DU MOIS : monatSchliessen — un mois clos n'accepte plus
+   saisie/correction/validation (les autres mois restent ouverts) ;
+   badge « Monat geschlossen », bouton 🔒 avec confirmation.
+4. ACCÈS EINSATZLEITER : lohnauto ajouté à son DISPO_ALLOW — le
+   LohnBereich ne lui montre QUE le suivi Büro/Baustelle (segments
+   réduits), en LECTURE (pas de saisie/validation/clôture) ; GF/Admin/
+   Lohn gardent tout. Aucun menu existant modifié (ajout pur, n°60).
+Pendant ce bloc : ordre n°67 (enchaîner tous les blocs sans s'arrêter)
+et n°68 (nouveau BLOC 27c GLOBALE DEMO) enregistrés — mission amendée.
+Preuves : 1824/1824 (+3 : foi validée seulement ; fixe écrase l'horaire +
+Soll ; mois clos verrouillé partout, l'autre mois ouvert), eslint propre,
+build, deploy, console vierge.
