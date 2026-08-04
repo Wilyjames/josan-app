@@ -48,6 +48,9 @@ export function useMaterial() {
       bewegungLoeschen: aktion((id, wer, grund) => materialRepository.bewegungLoeschen(id, wer, grund)),
       bewegungenLeeren: aktion((wer, grund) => materialRepository.bewegungenLeeren(wer, grund)),
       uebergabeBestaetigen: aktion((id, maName, details) => materialRepository.uebergabeBestaetigen(id, maName, details)),
+      // Cahier §8 (Bloc 4.1) : transfert lié + storno avec retour au stock.
+      transferBuchen: aktion((a) => materialRepository.transferBuchen(a)),
+      ausgabeStornieren: aktion((id, wer, grund) => materialRepository.ausgabeStornieren(id, wer, grund)),
       qrEinzelKategorieSetzen: aktion((kategorie, aktiv, wer) => materialRepository.qrEinzelKategorieSetzen(kategorie, aktiv, wer)),
       vorschlagEntscheiden: aktion((a) => materialRepository.vorschlagEntscheiden(a)),
       rueckgabeEinreichen: aktion((a) => materialRepository.rueckgabeEinreichen(a)),

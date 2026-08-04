@@ -75,6 +75,8 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
   const [aktiv, setAktiv] = useState(null);
   const [aktivEinheit, setAktivEinheit] = useState(null);
   const [vorschlagAktion, setVorschlagAktion] = useState(null);
+  // Cahier §8 (Bloc 4.1) : transfert Baustelle → Baustelle, deux noms + motif.
+  const [transfer, setTransfer] = useState(null);
   const [scan, setScan] = useState(false);
   const [suche, setSuche] = useState("");
   const [lager, setLager] = useState("baustelle"); // 2 Lager : baustelle | buero
@@ -302,10 +304,38 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                       </div>
                       <div className="kf-item-z" style={{ flexWrap: "wrap", gap: 4 }}>
                         {g.posten.filter((p) => p.offen > 0).map((p) => (
-                          <span key={p.artikelId || p.name} className="kf-chip grau" style={{ fontSize: 11 }}>{p.name}: {p.offen}</span>
+                          <span key={p.artikelId || p.name} className="kf-chip grau" style={{ fontSize: 11 }}>{p.name}: {p.offen}
+                            {/* Cahier §8 : transfert d'une Baustelle à l'autre — deux noms + motif. */}
+                            <button className="linkbtn no-print" style={{ marginLeft: 4 }}
+                              title={tt("Auf eine andere Baustelle transferieren")}
+                              onClick={() => setTransfer({ artikelId: p.artikelId, artikel: p.name,
+                                von: g.baustelle, max: p.offen, menge: p.offen, nach: "", grund: "" })}>⇄</button></span>
                         ))}
                         {!g.posten.some((p) => p.offen > 0) && <span className="fns">✓ {tt("alles zurück")}</span>}
                       </div>
+                      {transfer && transfer.von === g.baustelle &&
+                        g.posten.some((p) => p.artikelId === transfer.artikelId) &&
+                        <div className="kf-lt-akt no-print" style={{ marginTop: 6, gap: 6, flexWrap: "wrap" }}>
+                          <span className="fns b">⇄ {transfer.artikel} · {transfer.von} →</span>
+                          <input className="inp" list="mat-transfer-ziele" style={{ minWidth: 160 }}
+                            placeholder={tt("Ziel-Baustelle")} value={transfer.nach}
+                            onChange={(e) => setTransfer({ ...transfer, nach: e.target.value })} />
+                          <datalist id="mat-transfer-ziele">{baustellen.map((b) => <option key={b} value={b} />)}</datalist>
+                          <input className="inp" style={{ width: 80 }} type="number" min="1" max={transfer.max}
+                            value={transfer.menge} onChange={(e) => setTransfer({ ...transfer, menge: e.target.value })} />
+                          <input className="inp" style={{ minWidth: 180 }} placeholder={tt("Grund (Pflicht)")}
+                            value={transfer.grund} onChange={(e) => setTransfer({ ...transfer, grund: e.target.value })} />
+                          <button className="btn-prim" style={{ width: "auto" }} onClick={async () => {
+                            try {
+                              await mat.transferBuchen({ artikelId: transfer.artikelId, vonBaustelle: transfer.von,
+                                nachBaustelle: transfer.nach, menge: transfer.menge, wer, grund: transfer.grund,
+                                gueltigeBaustellen: baustellen });
+                              setTransfer(null);
+                              toast && toast(tt("Transferiert ✓ — beide Baustellen und der Grund stehen im Journal."));
+                            } catch (err) { toast && toast(err.message, "err"); }
+                          }}>{tt("Transferieren")}</button>
+                          <button className="btn-ghost sm" onClick={() => setTransfer(null)}>{tt("Abbrechen")}</button>
+                        </div>}
                     </div>
                   ))}
                 </div>}
@@ -334,6 +364,11 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                       <td className="fns">{b.baustelle || "—"}</td>
                       <td className="fns">{b.empfaenger || b.wer || "—"}</td>
                       <td className="fns"><b>{tt(b.zustand || "einsatzbereit")}</b>{b.notiz ? ` · ${b.notiz}` : ""}
+                        {b.quelle === "transfer" && <span className="wchip blue" style={{marginLeft:4}}>⇄ {tt("Transfer")}</span>}
+                        {b.quelle === "storno" && <span className="wchip amber" style={{marginLeft:4}}>{tt("Storno-Rückbuchung")}</span>}
+                        {b.storniert && <span className="wchip red" style={{marginLeft:4}} title={(b.storniertGrund||"")+(b.storniertVon?` · ${b.storniertVon}`:"")}>{tt("storniert")}</span>}
+                        {b.annahme === "teilweise" && <span className="wchip amber" style={{marginLeft:4}}>{tt("teilweise erhalten")} ({b.mengeErhalten})</span>}
+                        {b.annahme === "abgelehnt" && <span className="wchip red" style={{marginLeft:4}}>{tt("Annahme abgelehnt")}</span>}
                         {b.quelle === "rueckgabe_pruefung" && <div className="mat-pruef-details" style={{marginTop:4}}>
                           <span>✓ {tt("Rückgabe freigegeben")}{b.freigegebenVon ? ` · ${b.freigegebenVon}` : ""}</span>
                           {b.pruefTs && <span>{zeitLang(b.pruefTs)}</span>}
@@ -341,7 +376,13 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                         </div>}
                         {b.fotoId && <button className="linkbtn no-print" onClick={()=>dokumentOeffnen(b.fotoId, b.fotoName)}>📎 {tt("Foto öffnen")}</button>}
                       </td>
-                      {admin&&<td className="no-print"><button className="linkbtn del" onClick={()=>journalLoeschen(b)}>🗑</button></td>}
+                      {admin&&<td className="no-print">
+                        {b.typ === "ausgabe" && !b.storniert &&
+                          <button className="linkbtn no-print" title={tt("Ausgabe stornieren — Menge kehrt ins Lager zurück, die Buchung bleibt dokumentiert")}
+                            onClick={async()=>{const grund=prompt(tt("Grund des Stornos?"));if(grund==null||!grund.trim())return;
+                              try{await mat.ausgabeStornieren(b.id, wer, grund);toast&&toast(tt("Storniert — Menge zurück im Lager ✓"));}
+                              catch(err){toast&&toast(err.message,"err");}}}>↩ {tt("Storno")}</button>}
+                        {" "}<button className="linkbtn del" onClick={()=>journalLoeschen(b)}>🗑</button></td>}
                     </tr>))}</tbody>
                 </table></div>}
             {admin && mat.audit?.length>0 && <details className="hint" style={{marginTop:10}}><summary>{tt("Audit der administrativen Aktionen")} ({mat.audit.length})</summary>
