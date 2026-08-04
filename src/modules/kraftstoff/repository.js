@@ -214,7 +214,7 @@ const kv = {
   /** Upload du Tankbeleg par le MA (cahier §15) : la SAISIE du MA fait foi,
    *  l'OCR n'est stocké que comme Vorschlag ; Beleg < gesendet → bewegung
    *  négative (dette) sur le konto — miroir exact de la RPC serveur. */
-  async belegEinreichen({ maId, transaktionId, dateiId, dateiIds = [], belegBetrag, ocrBetrag, baustellen = [], trajektReal = "", kmStand = null }) {
+  async belegEinreichen({ maId, transaktionId, dateiId, dateiIds = [], belegBetrag, ocrBetrag, ocrTickets = [], baustellen = [], trajektReal = "", kmStand = null }) {
     const S = norm(await sGet(FUELREQ_KEY, null));
     const tx = S.transaktionen.find((t) => t.id === transaktionId);
     if (!tx) throw new Error("Transaktion nicht gefunden");
@@ -231,6 +231,10 @@ const kv = {
       belegBetrag: rund2(belegBetrag), betragGesendet: tx.betrag,
       ocrBetrag: ocrBetrag == null ? null : rund2(ocrBetrag),
       ocrStatus: ocrBetrag == null ? null : "vorschlag",
+      // Bloc 16 : TOUS les champs lus par l'OCR, ticket par ticket (datum,
+      // station, kraftstoff, menge, ticketNr, fahrzeug, waehrung, unsicher)
+      // — des VORSCHLÄGE archivés pour la Prüfung, jamais la vérité.
+      ocrTickets: Array.isArray(ocrTickets) ? ocrTickets : [],
       status: "eingereicht", createdAt: jetzt,
       verbuchtDifferenz: Math.min(diff, 0), // pour le rebooking de la Prüfung
       // Wortlaut 19.07 : le MA déclare le trajet RÉEL + les Baustellen servies.

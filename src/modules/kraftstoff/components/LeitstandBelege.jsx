@@ -75,8 +75,26 @@ function BelegPruefung({ a, belegPruefen, toast }) {
         </div>}
       <div className="kf-item-z">
         <span>{tt("Gesendet")}: <b>{euro(b.betragGesendet)}</b></span>
-        {b.dateiId && <DateiLink dateiId={b.dateiId} name={tt("Beleg-Foto")} />}
+        {/* Bloc 16 : TOUTES les pièces jointes du Belegs — pas seulement la
+             première (plusieurs PDF/photos par demande). */}
+        {(b.dateien && b.dateien.length ? b.dateien : [b.dateiId].filter(Boolean))
+          .map((id, i) => <DateiLink key={id} dateiId={id}
+            name={`${tt("Beleg")} ${i + 1}`} />)}
       </div>
+      {/* Bloc 16 : les champs lus par l'OCR, ticket par ticket — Vorschläge
+           pour la Prüfung, l'incertain est nommé. */}
+      {Array.isArray(b.ocrTickets) && b.ocrTickets.length > 0 &&
+        <div className="fns" style={{ marginTop: 4 }}>
+          {b.ocrTickets.map((t, i) => (
+            <div key={i}>🎫 {t.datei}{t.seite ? ` · S.${t.seite}` : ""} — {[
+              t.betrag != null && euro(t.betrag), t.datum, t.station, t.kraftstoff,
+              t.menge != null && `${String(t.menge).replace(".", ",")} L`,
+              t.ticketNr && `Nr. ${t.ticketNr}`, t.fahrzeug, t.waehrung,
+            ].filter(Boolean).join(" · ") || tt("nichts erkannt")}
+              {t.unsicher && t.unsicher.length > 0 &&
+                <span style={{ color: "#B4530A" }}> · ⚠ {tt("unsicher")}: {t.unsicher.join(", ")}</span>}
+            </div>))}
+        </div>}
       <div className="kf-lt-akt no-print">
         <button className="bst-ok" disabled={busy} onClick={() => pruefe({}, tt("Eingabe übernommen"))}>
           ✓ {tt("Eingabe behalten")} ({euro(b.belegBetrag)})

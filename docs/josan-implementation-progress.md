@@ -581,3 +581,37 @@ Preuves : 1829/1829 (+5 : en-tête, damier ordonné+couleurs, tableau
 13 colonnes+Gesamt, ordre des 27 lignes Lohnkosten + AZK-compteur sans
 paie + n°64 Krank documenté payé 0, contrôles du générateur), eslint
 propre, build, deploy, console vierge.
+
+### BLOC 16 — Tank-Anfrage et plusieurs PDF · TERMINÉ le 04.08.2026
+
+**Exigences du bloc, mot à mot** : voir docs/MISSION-BLOECKE.md BLOC 16 —
+récitées intégralement à l'ouverture et à la clôture dans la conversation :
+plusieurs fichiers PDF par Tank-Anfrage (ajouter/voir/supprimer avant
+envoi/consulter après) ; OCR multi-PDF/multi-pages/multi-tickets/Multitank/
+plusieurs montants ; extraire montant/date/station/type carburant/quantité/
+n° ticket/véhicule/devise ; l'incertain demande une validation manuelle.
+
+**Fait** : EXISTAIT — upload multiple avec liste + ✕ avant envoi (photos),
+OCR tesseract lazy du montant (somme multi-tickets), beleg.dateien
+(liste complète archivée). COMPLÉTÉ :
+1. PDF ACCEPTÉS : accept image/*+application/pdf (capture retirée —
+   incompatible avec multiple), pdfjs-dist (lazy) rend chaque page en
+   image ; garde-fou 8 pages ; une page = un ticket potentiel (page sans
+   montant ignorée : verso, CGV).
+2. OCR TOUS LES CHAMPS : ocrFelderAusText (pur) — betrag + betraege
+   (Multitank : plusieurs montants), datum (ISO), station (enseignes),
+   kraftstoff, menge (L), ticketNr, fahrzeug (Kennzeichen), waehrung
+   (EUR/CHF/PLN) ; unsicher = champs non lus → « bitte manuell prüfen »
+   affiché au MA ; erkenneDateien orchestre fichiers+pages ; les tickets
+   lus sont ARCHIVÉS sur le Beleg (ocrTickets) pour la Prüfung.
+3. CONSULTER APRÈS ENVOI : boutons 📎 par pièce côté MA (getFile →
+   téléchargement) ; le Leitstand montre TOUTES les dateien (plus
+   seulement la première) + les tickets lus avec incertitudes.
+Pendant ce bloc : reproche Mitarbeiterverlauf-PDF puis RÉTRACTATION de
+Wilfrid (« tt etait bon ne change plus rien ») — AUCUN changement aux
+boutons PDF Verlauf/Lohn-Monat (n°69) ; question Einstellungen répondue ;
+ordre n°70 (Dokumenttypen Register je Funktion à optimiser) enregistré,
+traité juste après ce bloc.
+Preuves : 1833/1833 (+4 : ticket complet tous champs, Multitank montants
+multiples, incertain nommé champ par champ, texte vide 8 incertains),
+eslint propre, build, deploy.

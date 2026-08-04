@@ -850,6 +850,32 @@ archivée dans docs/vorlagen/2026-Nachweis-Beispiel-Abdullahi.xls)
 
 « ajouteun autre block dans le globale demo lesite doit fonctionner comme si cetait normal..mais les changement ne zahlen que innerhalb la demo. le globale demo doit servir a tester tout le site dansles conditions normales..juste que les changements ne seront pas berucksichtig..lorsque lon va enlever le mode demo..tout les donnes des test doivent ne pas etre cnsideres » (04.08.2026, en cours de Bloc 15)
 
+« .. a Mitarbeiter verlauf c est tjrs lancien template lorquon tellecharge le pdf ..pourquoi tu fais ca? ne t ai je pas remander de rremplacer tout les templates du lohn »
+« as tu deployer...or c est decourageant »
+« non c etait bien programmeer-..ne considerer pas ce que j ai t par rapportau mitarbeiterbverlauf »
+« tt etait bon ne change plus rien stp c etait mon erreur » (04.08.2026, en cours de Bloc 16)
+
+« ou est ce quon einstellen les vertrag art , les lohnsteur etc? » (04.08.2026 — question, répondu :
+Stundenlöhne pour Vertrag/StKl./ÜZ/Grundlohn/±Zusätze + panneau Vertragsvolumen ;
+Lohn (automatisch)→Konditionen pour ÜZ/NZ/SZ/FZ % ; →Büro pour Fixgehalt/Soll.)
+
+« DOKUMENTTYPEN — REGISTER JE FUNKTION (5) c est tres tres mal configuerer..ca doit etre optimiser » (04.08.2026, en cours de Bloc 16)
+
+[→ (70) LE REGISTRE DOKUMENTTYPEN JE FUNKTION DOIT ÊTRE OPTIMISÉ.
+   La section « Dokumenttypen — Register je Funktion » de la Verwaltung
+   (Dokumente & Scheine) est jugée très mal configurée. À reprendre :
+   lisibilité et maniement du registre (types de documents, validité,
+   Pflicht je Funktion) — traité immédiatement après la clôture du
+   Bloc 16, avant d'ouvrir le Bloc 17.]
+
+[→ (69) MITARBEITERVERLAUF-PDF — REPROCHE PUIS RÉTRACTATION.
+   Wilfrid a d'abord reproché que le PDF du Mitarbeiterverlaufs sorte
+   encore sur l'ancien gabarit, puis a RETIRÉ sa remarque : « c'était
+   bien programmé — ne considère pas ce que j'ai dit ». AUCUN changement
+   effectué sur les boutons PDF du Verlauf/Lohn-Monat (rien n'avait été
+   modifié entre les deux messages). Le BLOC 29 reste, comme prévu au
+   n°50/65, le moment où le téléchargement bascule sur la Vorlage.]
+
 [→ (68) NOUVEAU BLOC 27c — GLOBALE DEMO : LE SITE ENTIER, SANS TRACE.
    En GLOBALE DEMO, le site entier fonctionne comme en conditions
    NORMALES (tous les modules, tous les circuits) — mais chaque

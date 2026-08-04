@@ -6,7 +6,7 @@ import { describe, it, expect } from "vitest";
 import {
   gesamtKm, umwegKmSumme, umwegMehrKm, betragVorschlag, verbrauchFuer,
   schrittFehler, ersteOffeneStufe, umwegGueltig, statusInfo, belegFehlt,
-  saldoAus, belegDifferenz, ocrBetragAusText, routenPunkte, rund2,
+  saldoAus, belegDifferenz, ocrBetragAusText, ocrFelderAusText, routenPunkte, rund2,
   leitstandSortiert, transaktionsPhase, nachPhasen, belegFehltSeitTagen,
   ocrAbweichung, saldenListe, berichtAggregat, periodenKey, periodenLabel,
   istGenehmigt, genehmigteJeSchicht, wocheDynamisch, schichtTag,
@@ -173,6 +173,55 @@ describe("OCR — lecture du montant (Vorschlag, jamais appliqué seul)", () => 
     expect(ocrBetragAusText("")).toBe(null);
     expect(ocrBetragAusText(null)).toBe(null);
     expect(ocrBetragAusText("Danke fuer Ihren Einkauf")).toBe(null);
+  });
+});
+
+// ============================================================
+//  Bloc 16 — l'OCR essaie TOUS les champs : « montant ; date ; station ;
+//  type de carburant ; quantité ; numéro de ticket ; véhicule ; devise »
+//  — l'incertain se NOMME (validation manuelle).
+// ============================================================
+describe("Bloc 16 — ocrFelderAusText : tous les champs, l'incertain nommé", () => {
+  it("un ticket complet : chaque champ trouvé, unsicher vide", () => {
+    const f = ocrFelderAusText(
+      "ARAL Tankstelle Speyer\n12.08.2026 14:32\nDiesel 32,45 L\n1,899 EUR/l\n" +
+      "Summe 61,63 €\nBeleg-Nr. 483920\nKennzeichen SP-JO 123\nMwSt 9,84");
+    expect(f.betrag).toBe(61.63);
+    expect(f.datum).toBe("2026-08-12");
+    expect(f.station).toBe("ARAL");
+    expect(f.kraftstoff).toBe("DIESEL");
+    expect(f.menge).toBe(32.45);
+    expect(f.ticketNr).toBe("483920");
+    expect(f.fahrzeug).toBe("SP-JO 123");
+    expect(f.waehrung).toBe("EUR");
+    expect(f.unsicher).toEqual([]);
+  });
+
+  it("MULTITANK : plusieurs montants différents sur le même document — tous listés", () => {
+    const f = ocrFelderAusText("Multitank Abrechnung\nBetrag 45,20 €\nBetrag 61,63 €\nGesamt 106,83 €");
+    expect(f.betraege).toContain(45.2);
+    expect(f.betraege).toContain(61.63);
+    expect(f.betraege).toContain(106.83);
+    expect(f.betrag, "le montant principal reste le plus grand des lignes à mot-clé").toBe(106.83);
+  });
+
+  it("une donnée absente est INCERTAINE — elle demande la validation manuelle", () => {
+    const f = ocrFelderAusText("Summe 45,20 €");
+    expect(f.betrag).toBe(45.2);
+    expect(f.unsicher).toContain("datum");
+    expect(f.unsicher).toContain("station");
+    expect(f.unsicher).toContain("kraftstoff");
+    expect(f.unsicher).toContain("menge");
+    expect(f.unsicher).toContain("ticketNr");
+    expect(f.unsicher).toContain("fahrzeug");
+    expect(f.unsicher, "l'euro est lu au signe €").not.toContain("waehrung");
+  });
+
+  it("texte vide : tout est incertain, rien d'inventé", () => {
+    const f = ocrFelderAusText("");
+    expect(f.betrag).toBe(null);
+    expect(f.betraege).toEqual([]);
+    expect(f.unsicher).toHaveLength(8);
   });
 });
 

@@ -7,7 +7,7 @@
 //  JAMAIS substitué à la saisie du MA ; toute erreur est SILENCIEUSE
 //  (l'OCR est une aide, pas un arbitre — PLAN-V2 §2.3).
 // ============================================================
-import { ocrBetragAusText } from "./logic.js";
+import { ocrBetragAusText, ocrFelderAusText } from "./logic.js";
 
 let workerPromise = null;
 
@@ -44,4 +44,59 @@ export async function erkenneSumme(bilder) {
   const summe = gelesen.length
     ? Math.round(gelesen.reduce((s, x) => s + x, 0) * 100) / 100 : null;
   return { betraege, summe };
+}
+
+// ============================================================
+//  Bloc 16 : « L'OCR doit pouvoir analyser : plusieurs PDF ; plusieurs
+//  pages ; plusieurs tickets dans le même PDF ; les documents Multitank ;
+//  plusieurs montants différents. » — pdfjs-dist (lazy) rend chaque page
+//  en image, tesseract lit chaque page : UNE page = UN ticket potentiel.
+// ============================================================
+const PDF_MAX_SEITEN = 8; // garde-fou : personne ne tanke 50 pages
+
+async function pdfZuBildern(dataUrl) {
+  const pdfjs = await import("pdfjs-dist");
+  const workerUrl = (await import("pdfjs-dist/build/pdf.worker.min.mjs?url")).default;
+  pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
+  const b64 = String(dataUrl).split(",")[1] || "";
+  const roh = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+  const doc = await pdfjs.getDocument({ data: roh }).promise;
+  const bilder = [];
+  const n = Math.min(doc.numPages, PDF_MAX_SEITEN);
+  for (let s = 1; s <= n; s++) {
+    const page = await doc.getPage(s);
+    const vp = page.getViewport({ scale: 2 });
+    const canvas = document.createElement("canvas");
+    canvas.width = vp.width; canvas.height = vp.height;
+    await page.render({ canvasContext: canvas.getContext("2d"), viewport: vp, canvas }).promise;
+    bilder.push(canvas.toDataURL("image/png"));
+  }
+  return bilder;
+}
+
+/** L'analyse COMPLÈTE d'un lot de fichiers ({name, type, data}) — images
+ *  ET PDF mélangés. Chaque page devient un ticket avec TOUS les champs
+ *  (Bloc 16 : montant, date, station, carburant, quantité, n° ticket,
+ *  véhicule, devise) + ses incertitudes. La somme des montants lus fait
+ *  le Vorschlag global — jamais substituée à la saisie humaine. */
+export async function erkenneDateien(dateien) {
+  const tickets = [];
+  for (const f of dateien || []) {
+    try {
+      const istPdf = /pdf/i.test(f.type || "") || /\.pdf$/i.test(f.name || "");
+      const seiten = istPdf ? await pdfZuBildern(f.data) : [f.data];
+      for (let i = 0; i < seiten.length; i++) {
+        const worker = await holeWorker();
+        const { data } = await worker.recognize(seiten[i]);
+        const felder = ocrFelderAusText(data && data.text);
+        // Une page sans le moindre montant n'est pas un ticket (verso, CGV…).
+        if (felder.betrag == null && !felder.betraege.length && seiten.length > 1) continue;
+        tickets.push({ datei: f.name, seite: istPdf ? i + 1 : null, ...felder });
+      }
+    } catch { /* silencieux : l'OCR aide, il n'arbitre pas */ }
+  }
+  const gelesen = tickets.map((t) => t.betrag).filter((x) => x != null);
+  const summe = gelesen.length
+    ? Math.round(gelesen.reduce((s, x) => s + x, 0) * 100) / 100 : null;
+  return { tickets, summe };
 }

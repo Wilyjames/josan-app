@@ -309,6 +309,52 @@ export function ocrBetragAusText(text) {
   return alle.length ? rund2(Math.max(...alle)) : null;
 }
 
+// ---------- Bloc 16 : l'OCR essaie TOUS les champs du ticket ----------
+//  « montant ; date ; station ; type de carburant ; quantité ; numéro de
+//    ticket ; véhicule ; devise » — chaque champ est un VORSCHLAG ; ce qui
+//  n'est pas lu part dans `unsicher` : « une donnée incertaine doit
+//  demander une validation manuelle » — la saisie humaine fait toujours foi.
+const STATION_RE = /\b(ARAL|SHELL|ESSO|TOTAL(?:ENERGIES)?|JET|AVIA|AGIP|OMV|HEM|STAR|BFT|WESTFALEN|RAIFFEISEN|Q1|ORLEN|EDEKA|SUPERMARKT|TANKSTELLE)\b/i;
+const KRAFTSTOFF_RE = /\b(DIESEL|LKW.?DIESEL|SUPER\s?PLUS|SUPER\s?E?10|SUPER\s?E?5|SUPER|E10|E5|BENZIN|AD\s?BLUE|ADBLUE)\b/i;
+const MENGE_RE = /(\d{1,3}[.,]\d{1,3})\s?(?:L(?:TR)?|LITER)\b/i;
+const TICKET_RE = /(?:BELEG|BON|TICKET|TA|QUITTUNG|RECHN(?:UNG)?)[\s.\-:NRO°]{0,8}(\d{3,12})/i;
+const KENNZEICHEN_RE = /\b([A-ZÄÖÜ]{1,3})-([A-Z]{1,2})[\s-]?(\d{1,4})\b/;
+const DATUM_RE = /\b([0-3]?\d)[./]([01]?\d)[./](20\d{2}|\d{2})\b/;
+
+/** Extraction complète d'un TEXTE de ticket → Vorschläge + incertitudes.
+ *  `betraege` : TOUS les montants des lignes à mot-clé (Multitank :
+ *  plusieurs montants différents sur un même document). */
+export function ocrFelderAusText(text) {
+  const t = String(text || "");
+  const zeilen = t.split(/\r?\n/);
+  const plausibel = (x) => x >= 0.5 && x <= 500;
+  const betraege = [...new Set(zeilen.filter((z) => KEYWORD_RE.test(z))
+    .flatMap(betraegeAus).filter(plausibel))];
+  const betrag = ocrBetragAusText(t);
+
+  const dm = t.match(DATUM_RE);
+  const datum = dm
+    ? `${dm[3].length === 2 ? "20" + dm[3] : dm[3]}-${String(dm[2]).padStart(2, "0")}-${String(dm[1]).padStart(2, "0")}`
+    : null;
+  const sm = t.match(STATION_RE);
+  const station = sm ? sm[1].toUpperCase() : null;
+  const km = t.match(KRAFTSTOFF_RE);
+  const kraftstoff = km ? km[1].toUpperCase().replace(/\s+/g, " ") : null;
+  const mm = t.match(MENGE_RE);
+  const menge = mm ? rund2(+mm[1].replace(",", ".")) : null;
+  const tm = t.match(TICKET_RE);
+  const ticketNr = tm ? tm[1] : null;
+  const fz = t.match(KENNZEICHEN_RE);
+  const fahrzeug = fz ? `${fz[1]}-${fz[2]} ${fz[3]}` : null;
+  // Devise : l'euro se reconnaît au signe/au code ; tout le reste est incertain.
+  const waehrung = /€|\bEUR\b/i.test(t) ? "EUR" : /\bCHF\b/i.test(t) ? "CHF" : /\bPLN\b|ZŁ/i.test(t) ? "PLN" : null;
+
+  const felder = { betrag, betraege, datum, station, kraftstoff, menge, ticketNr, fahrzeug, waehrung };
+  const unsicher = ["betrag", "datum", "station", "kraftstoff", "menge", "ticketNr", "fahrzeug", "waehrung"]
+    .filter((k) => felder[k] == null);
+  return { ...felder, unsicher };
+}
+
 // ---------- Récapitulatif itinéraire (étape ⑤ + carte Anfrage) ----------
 export function routenPunkte(entwurf) {
   const e = entwurf || {};
