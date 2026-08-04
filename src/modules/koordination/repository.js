@@ -19,7 +19,7 @@ import { sGet, sSet, DEMO, seriellesRepository } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
 import { clean } from "../../lib/format.js";
 import { isoDay } from "../../lib/dates.js";
-import { todoFehler, zielFehler, berichtFehler } from "./logic.js";
+import { todoFehler, zielFehler, berichtFehler, TODO_STATUS } from "./logic.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { aufgabeZugewiesenNotif, organisationVorgeschlagenNotif, organisationAkzeptiertNotif } from "../notifications/ereignisse.js";
 
@@ -60,9 +60,22 @@ const kv = {
     const fehler = todoFehler(t);
     if (fehler) throw new Error(fehler);
     const S = norm(await sGet(KOORD_KEY, null));
+    const bisher = t.id && S.todos.find((x) => x.id === t.id);
     const felder = {
+      // Bloc 26 : collaborateurs + sous-tâches — préservés quand l'appelant
+      // ne les renvoie pas (une édition du titre n'efface pas la checklist).
+      mitwirkende: Array.isArray(t.mitwirkende) ? t.mitwirkende
+        : ((bisher && bisher.mitwirkende) || []),
+      unteraufgaben: Array.isArray(t.unteraufgaben)
+        ? t.unteraufgaben.filter((u) => u && clean(u.titel))
+            .map((u) => ({ id: u.id || uid(), titel: clean(u.titel), erledigt: !!u.erledigt }))
+        : ((bisher && bisher.unteraufgaben) || []),
       besitzerRolle: t.besitzerRolle || null,
       besitzerId: t.besitzerId || null,
+      // Bloc 26 : le RESPONSABLE — une personne nommée, en plus du service.
+      besitzerName: t.besitzerName !== undefined
+        ? (clean(t.besitzerName) || null)
+        : ((bisher && bisher.besitzerName) || null),
       titel: clean(t.titel),
       beschreibung: clean(t.beschreibung) || null,
       prioritaet: t.prioritaet || "wichtig",
@@ -76,8 +89,10 @@ const kv = {
       refTabelle: t.refTabelle || null,
       refId: t.refId || null,
       // Cahier §13 (Bloc 5.2) : une tâche porte ses PIÈCES JOINTES —
-      // [{dateiId, name}] via le mécanisme file: existant.
-      dateien: Array.isArray(t.dateien) ? t.dateien.filter((d) => d && d.dateiId) : [],
+      // [{dateiId, name}] via le mécanisme file: existant. Bloc 26 : comme
+      // les sous-tâches, préservées quand l'appelant ne les renvoie pas.
+      dateien: Array.isArray(t.dateien) ? t.dateien.filter((d) => d && d.dateiId)
+        : ((bisher && bisher.dateien) || []),
     };
     const alt = t.id && S.todos.find((x) => x.id === t.id);
     const neu = alt
@@ -95,13 +110,19 @@ const kv = {
     return neu;
   },
 
-  /** Changement de statut (offen → in_arbeit → erledigt / verworfen). */
-  async todoStatus({ id, status }) {
+  /** Changement de statut — Bloc 26 : les sept statuts de la mission, un
+   *  HISTORIQUE par tâche (statusVerlauf : ancien → nouveau, qui, quand),
+   *  et la VALIDATION FINALE (« geprüft » porte son prüfer). */
+  async todoStatus({ id, status, wer }) {
+    if (!TODO_STATUS.includes(status)) throw new Error("Unbekannter Status");
     const S = norm(await sGet(KOORD_KEY, null));
     const t = S.todos.find((x) => x.id === id);
     if (!t) throw new Error("Aufgabe nicht gefunden");
+    const eintrag = { von: t.status || "offen", nach: status, wer: wer || null, ts: jetzt() };
     const neu = { ...t, status, updatedAt: jetzt(),
-      erledigtAm: status === "erledigt" ? jetzt() : (status === "offen" || status === "in_arbeit" ? null : t.erledigtAm) };
+      statusVerlauf: [...(t.statusVerlauf || []), eintrag],
+      erledigtAm: status === "erledigt" ? jetzt() : (status === "offen" || status === "in_arbeit" ? null : t.erledigtAm),
+      ...(status === "geprueft" ? { geprueftVon: wer || null, geprueftAm: jetzt() } : {}) };
     await sSet(KOORD_KEY, { ...S, todos: S.todos.map((x) => x.id === id ? neu : x) });
     return neu;
   },

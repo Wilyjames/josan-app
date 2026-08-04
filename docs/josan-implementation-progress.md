@@ -21,22 +21,22 @@ Statuts : `NON VÉRIFIÉ` · `DÉJÀ OPÉRATIONNEL` · `PARTIELLEMENT OPÉRATION
 | 9 | Verwaltung et validité des documents | TERMINÉ | types/documents (typ, émission, expiration, fichier, statut), maPlanbar+régime, alertes warnungTage, Lohn-Sperre, médical DSGVO | pruefung wer/am/status (Bestandsschutz 04.08) ; verrou de planification réel (setP/1-Klick/Vortag) ; UI Prüfen + motifs exacts ; 4 types nommés ; cloche avant expiration ; Lohn-Sperre alignée | verwaltung/logic+repository+hooks+index+VerwaltungBereich, legacy/App.jsx, lib/vortag.js, lohn/LohnBereich.jsx + tests | aucune | `npx vitest run` | 1793/1793 ✓ | 04.08.2026 | blocage appliqué dans la LOGIQUE partagée (KV sans serveur) ; trigger serveur prêt dans les migrations dormantes |
 | 10 | Krank, Urlaub et indisponibilité | TERMINÉ | absences genehmigt → isAbsent/assistant/réconciliation pendeln ; formulaire généré ; statuts 4/5 ; reset 30.03 dérivé (urlaubRest) | verrou d'affectation (raison+von+bis) aux 3 chemins ; Vorlage TÉLÉVERSÉE par la Verwaltung + cycle MA 1-5 ; statut storniert (+remboursement des jours) ; verfall 30.03 DOCUMENTÉ 1×/an (marque anti-double) ; n°63 : Krank/Urlaub/UP remontent dans le Lohn-Monat | legacy/App.jsx, verwaltung/repository+hooks+VerwaltungBereich, lohn/LohnBereich.jsx + tests | aucune | `npx vitest run` | 1798/1798 ✓ (+2) | 04.08.2026 | même source que le Nachweis (kategorienAusDaten) |
 | 11 | Base du module Lohn | TERMINÉ | Grundlohn individuel + composition Grundlohn+Zusatz (global) + taux explicites + 13 codes (n°35) | recherche globale par MA dans TOUT le module (Bereich : Monat/Verlauf/Nachweis-AZK/Büro/Abzüge ; matrice Stundenlöhne ; Lohn-Monat legacy ; Lohnabrechnungen) ; Funktionszusatz INDIVIDUEL par MA (barème de Lili : rateFor + normSd re-clé par code + éditeur ±) | lib/lohn.js, LohnBereich.jsx, BueroTab.jsx, LohnabzuegeTab.jsx, NachweisTab.jsx, legacy/App.jsx + tests | aucune | `npx vitest run` | 1802/1802 ✓ (+4) | 04.08.2026 | +0 explicite bloque le global ; jamais imposé à tous |
-| 12 | Vertragsart, Lohnsteuerklasse et AZK | NON VÉRIFIÉ | | | | | | | | |
-| 13 | Règles de calcul du Lohn | NON VÉRIFIÉ | | | | | | | | |
-| 14 | Vorlage-Nachweis | NON VÉRIFIÉ | | | | | | | | |
-| 15 | Personnel de bureau et de chantier | NON VÉRIFIÉ | | | | | | | | |
-| 15b | Templates / PDF du Nachweis (exemple Abdullahi) | NON VÉRIFIÉ | | | | | | | | ajouté le 04.08 (n°66) ; après le module Lohn |
-| 16 | Tank-Anfrage et plusieurs PDF | NON VÉRIFIÉ | | | | | | | | |
-| 17 | Règles de la Tank-Anfrage | NON VÉRIFIÉ | | | | | | | | |
-| 18 | Aperçu du matériel en temps réel | NON VÉRIFIÉ | | | | | | | | |
-| 19 | Scan QR et Einsatztabelle | NON VÉRIFIÉ | | | | | | | | |
-| 20 | Transfert du matériel entre Baustellen | NON VÉRIFIÉ | | | | | | | | |
-| 21 | Acceptation et refus du matériel | NON VÉRIFIÉ | | | | | | | | |
-| 22 | Annulation et échec d'une Materialausgabe | NON VÉRIFIÉ | | | | | | | | |
-| 23 | Matériel et Schichten annulées | NON VÉRIFIÉ | | | | | | | | |
-| 24 | Module Unterkunft | NON VÉRIFIÉ | | | | | | | | |
-| 25 | Fahrgemeinschaft et Fuhrpark | NON VÉRIFIÉ | | | | | | | | |
-| 26 | Aufgabenverwaltung | NON VÉRIFIÉ | | | | | | | | |
+| 12 | Vertragsart, Lohnsteuerklasse et AZK | TERMINÉ | voir journal | | | | | | 04.08.2026 | |
+| 13 | Règles de calcul du Lohn | TERMINÉ | voir journal | | | | | | 04.08.2026 | |
+| 14 | Vorlage-Nachweis | TERMINÉ | voir journal | | | | | | 04.08.2026 | |
+| 15 | Personnel de bureau et de chantier | TERMINÉ | voir journal | | | | | | 04.08.2026 | |
+| 15b | Templates / PDF du Nachweis (exemple Abdullahi) | TERMINÉ | voir journal | | | | | | 04.08.2026 | ajouté le 04.08 (n°66) ; après le module Lohn |
+| 16 | Tank-Anfrage et plusieurs PDF | TERMINÉ | voir journal | | | | | | 04.08.2026 | |
+| 17 | Règles de la Tank-Anfrage | TERMINÉ | voir journal | | | | | | 04.08.2026 | + n°75 |
+| 18 | Aperçu du matériel en temps réel | TERMINÉ | voir journal | | | | | | 04.08.2026 | |
+| 19 | Scan QR et Einsatztabelle | TERMINÉ | voir journal | | | | | | 04.08.2026 | + n°76 |
+| 20 | Transfert du matériel entre Baustellen | TERMINÉ | voir journal | | | | | | 04.08.2026 | |
+| 21 | Acceptation et refus du matériel | TERMINÉ | voir journal | | | | | | 04.08.2026 | |
+| 22 | Annulation et échec d'une Materialausgabe | TERMINÉ | voir journal | | | | | | 04.08.2026 | |
+| 23 | Matériel et Schichten annulées | TERMINÉ | voir journal | | | | | | 04.08.2026 | |
+| 24 | Module Unterkunft | TERMINÉ | voir journal | | | | | | 04.08.2026 | + n°77 (bug) |
+| 25 | Fahrgemeinschaft et Fuhrpark | TERMINÉ | voir journal | | | | | | 04.08.2026 | |
+| 26 | Aufgabenverwaltung | TERMINÉ | commentaires (nachrichten), pièces jointes (dateien/file:), organisation, calendrier | 7 statuts + historique + geprüft ; responsable (personne) ; collaborateurs ; sous-tâches ; 6 filtres ; UI commentaires/anhang côté Teamleiter | koordination/logic.js, repository.js, TeamleiterBereich.jsx + 2 fichiers de test | aucune | `npm test` | 1865/1865 ✓ (+14) | 05.08.2026 | rien retiré des menus (n°60) ; verworfen conservé (historique) |
 | 27 | Optimisation des menus | NON VÉRIFIÉ | | | | | | | | |
 | 27b | Optimisation de chaque module (front+back) | NON VÉRIFIÉ | état des lieux 04.08 : chunk principal 3,9 MB (1,25 MB gzip) ; exceljs/jspdf/sharepoint/html2canvas déjà séparés ; modules max ln 7004 / kraftstoff 6434 lignes ; piste : lazy-load des grandes vues + fenêtre useMeineSchichten | | | | | | | repositionné n°59 : à la fin, avant le bloc final |
 | 28 | Tests globaux et recette finale | NON VÉRIFIÉ | | | | | | | | |
@@ -912,3 +912,38 @@ ueberbelegt. COMPLÉTÉ :
 Preuves : 1856/1856 (+2 : zielOrt défaut/propre ; 2e véhicule sans
 Grund refusé, avec Grund documenté, autre jour libre), eslint propre,
 build, deploy.
+
+### BLOC 26 — Aufgabenverwaltung · TERMINÉ le 05.08.2026
+
+**Exigences du bloc, mot à mot** : voir docs/MISSION-BLOECKE.md BLOC 26 —
+récitées intégralement à l'ouverture et à la clôture dans la conversation :
+13 champs par Aufgabe (titre→validation finale) ; 7 statuts (offen,
+zugewiesen, in Bearbeitung, blockiert, erledigt, geprüft, storniert) ;
+6 filtres (Mitarbeiter, service, statut, priorité, date, échéance).
+
+**Fait** : EXISTAIT — titre/description/service (besitzerRolle)/priorité/
+échéance/statut ; commentaires = fil nachrichten (todoNachricht, déjà dans
+le coin todo) ; pièces jointes = dateien via mécanisme file: (Cahier §13).
+COMPLÉTÉ :
+1. STATUTS : catalogue porté à 7 (+ verworfen conservé pour l'historique) ;
+   zugewiesen/blockiert comptent comme ouvertes (tri, überfällig) ;
+   todoStatus refuse un statut inconnu.
+2. HISTORIQUE : statusVerlauf par tâche (von → nach, wer, ts) à chaque
+   changement ; dernier pas affiché sur la carte.
+3. VALIDATION FINALE : erledigt → geprüft avec geprueftVon/geprueftAm,
+   chip 🔎 sur la carte.
+4. RESPONSABLE : besitzerName (personne, en plus du service), formulaire +
+   affichage 👤.
+5. COLLABORATEURS : mitwirkende [{name}] (saisie virgule), affichage 👥.
+6. SOUS-TÂCHES : unteraufgaben normalisées (id/titel/erledigt), checklist
+   cochable sur place + ajout inline.
+7. FILTRES : todosFiltern étendu (priorité, Mitarbeiter — responsable OU
+   collaborateur OU id —, Frist von/bis, date de création) ; barre de
+   filtres « Alle Aufgaben ».
+8. UI Teamleiter : fil de commentaires 💬 + pièce jointe 📎 (ajout sur
+   tâche existante, ouverture DateiLink) ; repo préserve mitwirkende/
+   unteraufgaben/dateien/besitzerName quand l'appelant ne les renvoie pas.
+Preuves : 1865/1865 (+14 : enums 7 statuts, chips, filtres combinables,
+überfällig zugewiesen/blockiert, statusVerlauf, geprüft, sous-tâches
+normalisées, préservation à l'édition, fil de commentaires), eslint
+propre, i18n complet, build, deploy.

@@ -25,10 +25,11 @@ import { lnManagementListe, mgmtBilanz } from "../../ln/management.js";
 import {
   KOORD_ROLLEN, TODO_PRIO, TODO_STATUS,
   statusInfo, quelleInfo, prioInfo, istUeberfaellig,
-  todosNachRolle, todosSortiert, todoZusammenfassung, ueberwachung,
+  todosNachRolle, todosSortiert, todosFiltern, todoZusammenfassung, ueberwachung,
   zielStatusInfo, zieleDerPeriode, zielFortschritt, eskalationen,
 } from "../logic.js";
 import { todosKalender, monatVerschieben } from "../../todo/logic.js";
+import DateiLink from "../../kraftstoff/components/DateiLink.jsx";
 import Kalender from "../../todo/components/Kalender.jsx";
 
 const rolleLabel = (r) => tt(DROLE_LABEL[r] || r);
@@ -126,7 +127,7 @@ function KoordCockpit({ ko, kz, istErreichbar, goto }) {
 // ============================================================
 //  ② Alle Aufgaben — todos aller Abteilungen + zuweisen
 // ============================================================
-const LEER_TODO = { besitzerRolle: "", titel: "", beschreibung: "", prioritaet: "wichtig", deadline: "" };
+const LEER_TODO = { besitzerRolle: "", besitzerName: "", titel: "", beschreibung: "", prioritaet: "wichtig", deadline: "", mitwirkendeText: "", dateien: [] };
 
 function AufgabeFormular({ start, onSave, onClose, akteur }) {
   const [f, setF] = useState(start);
@@ -137,7 +138,11 @@ function AufgabeFormular({ start, onSave, onClose, akteur }) {
     try {
       await onSave({
         ...f, titel: clean(f.titel), beschreibung: clean(f.beschreibung) || null,
+        besitzerName: clean(f.besitzerName) || null,
         deadline: f.deadline ? new Date(f.deadline).toISOString() : null,
+        // Bloc 26 : les COLLABORATEURS — saisis en liste, séparés par virgule.
+        mitwirkende: String(f.mitwirkendeText || "").split(",")
+          .map((x) => clean(x)).filter(Boolean).map((name) => ({ name })),
         quelle: "zugewiesen", zugewiesenVon: akteur,
       });
       onClose();
@@ -162,6 +167,27 @@ function AufgabeFormular({ start, onSave, onClose, akteur }) {
           <input className="inp" value={f.titel} onChange={(e) => patch({ titel: e.target.value })} /></label>
         <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Beschreibung")}
           <textarea className="inp ta" rows={2} value={f.beschreibung} onChange={(e) => patch({ beschreibung: e.target.value })} /></label>
+        {/* Bloc 26 : collaborateurs (Mitwirkende), séparés par virgule. */}
+        <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Mitwirkende (Komma-getrennt)")}
+          <input className="inp" value={f.mitwirkendeText || ""} placeholder={tt("z. B. Anna, Bogdan")}
+            onChange={(e) => patch({ mitwirkendeText: e.target.value })} /></label>
+        {/* Bloc 26 : le RESPONSABLE (personne) — en plus de l'Abteilung. */}
+        <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Verantwortlich (Name, optional)")}
+          <input className="inp" value={f.besitzerName || ""}
+            onChange={(e) => patch({ besitzerName: e.target.value })} /></label>
+        {/* Bloc 26 : pièces jointes — même mécanisme file: que le coin todo. */}
+        <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Anhang (optional)")}
+          <input className="inp" type="file" accept="image/*,application/pdf"
+            onChange={async (e) => {
+              const file = e.target.files && e.target.files[0];
+              if (!file) return;
+              const { prepFile, saveFile } = await import("../../../lib/files.js");
+              const bereit = await prepFile(file, 1400);
+              const id = "todo-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8);
+              await saveFile(id, bereit);
+              patch({ dateien: [...(f.dateien || []), { dateiId: id, name: file.name }] });
+            }} />
+          {(f.dateien || []).map((d) => <span key={d.dateiId} className="wchip slate" style={{ marginRight: 4 }}>📎 {d.name}</span>)}</label>
       </div>
       <div className="kf-lt-akt" style={{ marginTop: 8 }}>
         <button className="btn-prim fp-einst-btn" disabled={busy} onClick={save}>{tt("Zuweisen")}</button>
@@ -171,12 +197,20 @@ function AufgabeFormular({ start, onSave, onClose, akteur }) {
   );
 }
 
-function AufgabeZeile({ t, ko, toast }) {
+function AufgabeZeile({ t, ko, toast, akteur }) {
   const st = statusInfo(t.status);
   const q = quelleInfo(t.quelle);
   const ueber = istUeberfaellig(t);
+  const [neuUnter, setNeuUnter] = useState("");
+  const [msgOpen, setMsgOpen] = useState(false);
+  const [msgText, setMsgText] = useState("");
   const setStatus = async (status) => {
-    try { await ko.todoStatus({ id: t.id, status }); toast && toast("✓ " + tt("Aufgabe aktualisiert")); }
+    try { await ko.todoStatus({ id: t.id, status, wer: akteur }); toast && toast("✓ " + tt("Aufgabe aktualisiert")); }
+    catch (e) { toast && toast(tt(e.message), "err"); }
+  };
+  // Bloc 26 : les SOUS-TÂCHES s'éditent sur place (todoSpeichern préserve le reste).
+  const unterSpeichern = async (liste) => {
+    try { await ko.todoSpeichern({ ...t, unteraufgaben: liste }); }
     catch (e) { toast && toast(tt(e.message), "err"); }
   };
   return (
@@ -187,21 +221,94 @@ function AufgabeZeile({ t, ko, toast }) {
         <span className={"kf-chip " + prioInfo(t.prioritaet).farbe}>{tt(prioInfo(t.prioritaet).label)}</span>
         <span className={"kf-chip " + st.farbe}>{tt(st.label)}</span>
         {ueber && <span className="kf-chip rot">⏰ {tt("überfällig")}</span>}
+        {t.status === "geprueft" && t.geprueftVon &&
+          <span className="kf-chip gruen" title={t.geprueftAm}>🔎 {t.geprueftVon}</span>}
       </div>
       <div className="kf-item-z">
         <span>{q.ic} {tt(q.label)}{t.zugewiesenVon ? " · " + tt("von") + " " + rolleLabel(t.zugewiesenVon) : ""}</span>
+        {t.besitzerName && <span>👤 {t.besitzerName}</span>}
+        {(t.mitwirkende || []).length > 0 &&
+          <span>👥 {(t.mitwirkende || []).map((m) => (m && (m.name || m))).join(", ")}</span>}
         {t.deadline && <span>📅 {tt("bis")} {tagLbl(t.deadline)}</span>}
       </div>
+      {/* Bloc 26 : pièces jointes — chargées à la demande (DateiLink). */}
+      {(t.dateien || []).length > 0 &&
+        <div className="fns" style={{ marginTop: 4 }}>
+          {(t.dateien || []).map((d) => <DateiLink key={d.dateiId} dateiId={d.dateiId} name={d.name} />)}
+        </div>}
       {t.beschreibung && <div className="kf-item-g">{t.beschreibung}</div>}
-      <div className="kf-lt-akt no-print">
-        {t.status !== "in_arbeit" && t.status !== "erledigt" &&
-          <button className="btn-ghost sm" onClick={() => setStatus("in_arbeit")}>▶ {tt("In Arbeit")}</button>}
-        {t.status !== "erledigt" &&
+      {/* Bloc 26 : la checklist des sous-tâches, cochable sur place. */}
+      {((t.unteraufgaben || []).length > 0) &&
+        <div className="fns" style={{ marginTop: 4 }}>
+          {(t.unteraufgaben || []).map((u) => (
+            <label key={u.id} className="chk" style={{ display: "block" }}>
+              <input type="checkbox" checked={!!u.erledigt}
+                onChange={() => unterSpeichern((t.unteraufgaben || []).map((x) =>
+                  x.id === u.id ? { ...x, erledigt: !x.erledigt } : x))} />
+              {" "}{u.erledigt ? <s>{u.titel}</s> : u.titel}
+            </label>))}
+        </div>}
+      {/* Bloc 26 : le dernier pas de l'HISTORIQUE de statut, visible. */}
+      {(t.statusVerlauf || []).length > 0 && (() => {
+        const l = t.statusVerlauf[t.statusVerlauf.length - 1];
+        return <div className="fns">🕓 {tt(statusInfo(l.von).label)} → {tt(statusInfo(l.nach).label)}
+          {l.wer ? ` · ${l.wer}` : ""} · {String(l.ts).slice(0, 16).replace("T", " ")}</div>;
+      })()}
+      <div className="kf-lt-akt no-print" style={{ flexWrap: "wrap", gap: 6 }}>
+        {t.status !== "in_arbeit" && t.status !== "erledigt" && t.status !== "geprueft" &&
+          <button className="btn-ghost sm" onClick={() => setStatus("in_arbeit")}>▶ {tt("In Bearbeitung")}</button>}
+        {["offen", "zugewiesen", "in_arbeit"].includes(t.status) &&
+          <button className="btn-ghost sm" onClick={() => setStatus("blockiert")}>⛔ {tt("Blockiert")}</button>}
+        {t.status === "blockiert" &&
+          <button className="btn-ghost sm" onClick={() => setStatus("in_arbeit")}>▶ {tt("Weiter")}</button>}
+        {t.status !== "erledigt" && t.status !== "geprueft" && t.status !== "storniert" &&
           <button className="btn-ghost sm" onClick={() => setStatus("erledigt")}>✓ {tt("Erledigt")}</button>}
-        {t.status === "erledigt" &&
-          <button className="btn-ghost sm" onClick={() => setStatus("offen")}>↺ {tt("Wieder öffnen")}</button>}
+        {/* Bloc 26 : la VALIDATION FINALE — erledigt → geprüft, avec prüfer. */}
+        {t.status === "erledigt" && <>
+          <button className="btn-ghost sm" onClick={() => setStatus("geprueft")}>🔎 {tt("Geprüft (Endabnahme)")}</button>
+          <button className="btn-ghost sm" onClick={() => setStatus("offen")}>↺ {tt("Wieder öffnen")}</button>
+        </>}
+        {t.status !== "storniert" && t.status !== "geprueft" &&
+          <button className="btn-ghost sm" onClick={() => setStatus("storniert")}>✕ {tt("Stornieren")}</button>}
+        <input className="inp" style={{ maxWidth: 180 }} placeholder={tt("+ Unteraufgabe")} value={neuUnter}
+          onChange={(e) => setNeuUnter(e.target.value)}
+          onKeyDown={(e) => { if (e.key === "Enter" && neuUnter.trim()) {
+            unterSpeichern([...(t.unteraufgaben || []), { titel: neuUnter }]); setNeuUnter(""); } }} />
+        {/* Bloc 26 : commentaires — le fil nachrichten existant, ouvert ici. */}
+        <button className="btn-ghost sm" onClick={() => setMsgOpen((o) => !o)}>
+          💬 {tt("Kommentare")}{(t.nachrichten || []).length > 0 ? ` (${(t.nachrichten || []).length})` : ""}</button>
+        {/* Bloc 26 : une pièce jointe s'ajoute aussi sur une tâche existante. */}
+        <label className="btn-ghost sm" style={{ cursor: "pointer" }}>📎 {tt("Anhang")}
+          <input type="file" accept="image/*,application/pdf" style={{ display: "none" }}
+            onChange={async (e) => {
+              const file = e.target.files && e.target.files[0];
+              if (!file) return;
+              try {
+                const { prepFile, saveFile } = await import("../../../lib/files.js");
+                const bereit = await prepFile(file, 1400);
+                const id = "todo-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8);
+                await saveFile(id, bereit);
+                await ko.todoSpeichern({ ...t, dateien: [...(t.dateien || []), { dateiId: id, name: file.name }] });
+              } catch (err) { toast && toast(tt(err.message), "err"); }
+            }} /></label>
         <button className="linkbtn" onClick={() => ko.todoLoeschen(t.id)}>🗑</button>
       </div>
+      {msgOpen &&
+        <div className="td-thread">
+          {(t.nachrichten || []).map((n) => (
+            <div key={n.id} className="td-msg">
+              <b>{rolleLabel(n.von)}:</b> <span>{n.text}</span>
+              <em className="fns"> · {tagLbl(n.ts)}</em>
+            </div>
+          ))}
+          <div className="td-msg-in no-print">
+            <input className="inp" placeholder={tt("Kommentar …")} value={msgText}
+              onChange={(e) => setMsgText(e.target.value)}
+              onKeyDown={async (e) => { if (e.key === "Enter" && msgText.trim()) {
+                try { await ko.todoNachricht({ id: t.id, von: akteur, text: msgText }); setMsgText(""); }
+                catch (err) { toast && toast(tt(err.message), "err"); } } }} />
+          </div>
+        </div>}
     </div>
   );
 }
@@ -210,11 +317,19 @@ function AlleAufgaben({ ko, toast, akteur }) {
   const [form, setForm] = useState(null);
   const [fRolle, setFRolle] = useState("");
   const [fStatus, setFStatus] = useState("");
+  // Bloc 26 : les six filtres de la mission — Mitarbeiter, service, statut,
+  // priorité, date (création) et échéance.
+  const [fPrio, setFPrio] = useState("");
+  const [fPerson, setFPerson] = useState("");
+  const [fFristVon, setFFristVon] = useState("");
+  const [fFristBis, setFFristBis] = useState("");
+  const [fVon, setFVon] = useState("");
   const [ansicht, setAnsicht] = useState("liste");   // liste | kalender (Frist de tous les profils)
   const [monat, setMonat] = useState(() => ({ jahr: new Date().getFullYear(), monat: new Date().getMonth() }));
   const [selIso, setSelIso] = useState(null);
-  const gefiltert = useMemo(() => (ko.todos || []).filter((t) =>
-    (!fRolle || t.besitzerRolle === fRolle) && (!fStatus || t.status === fStatus)), [ko.todos, fRolle, fStatus]);
+  const gefiltert = useMemo(() => todosFiltern(ko.todos, { rolle: fRolle, status: fStatus,
+    prioritaet: fPrio, person: fPerson, fristVon: fFristVon, fristBis: fFristBis, vonDatum: fVon }),
+    [ko.todos, fRolle, fStatus, fPrio, fPerson, fFristVon, fFristBis, fVon]);
   const gruppen = useMemo(() => todosNachRolle(gefiltert), [gefiltert]);
   // Calendrier des Frist de TOUS les profils (filtrés) — Wortlaut 18.07.
   const kal = useMemo(() => todosKalender(gefiltert, monat), [gefiltert, monat]);
@@ -256,6 +371,18 @@ function AlleAufgaben({ ko, toast, akteur }) {
               <option value="">{tt("alle Status")}</option>
               {TODO_STATUS.map((s) => <option key={s} value={s}>{tt(statusInfo(s).label)}</option>)}
             </select>
+            {/* Bloc 26 : priorité, Mitarbeiter, échéance (von–bis), date. */}
+            <select className="inp" style={{ maxWidth: 130 }} value={fPrio} onChange={(e) => setFPrio(e.target.value)}>
+              <option value="">{tt("alle Prioritäten")}</option>
+              {TODO_PRIO.map((p) => <option key={p} value={p}>{tt(prioInfo(p).label)}</option>)}
+            </select>
+            <input className="inp" style={{ maxWidth: 160 }} placeholder={tt("Mitarbeiter …")}
+              value={fPerson} onChange={(e) => setFPerson(e.target.value)} />
+            <label className="fns">{tt("Frist")} <input className="inp" type="date" value={fFristVon}
+              onChange={(e) => setFFristVon(e.target.value)} /> – <input className="inp" type="date"
+              value={fFristBis} onChange={(e) => setFFristBis(e.target.value)} /></label>
+            <label className="fns">{tt("erstellt ab")} <input className="inp" type="date" value={fVon}
+              onChange={(e) => setFVon(e.target.value)} /></label>
           </div>
           {ansicht === "kalender" &&
             <Kalender kal={kal} selIso={selIso} onPick={setSelIso}
@@ -277,7 +404,7 @@ function AlleAufgaben({ ko, toast, akteur }) {
               {tagListe.map((t) => (
                 <div key={t.id}>
                   <div className="fns" style={{ margin: "2px 0 0" }}>{rolleLabel(t.besitzerRolle)}</div>
-                  <AufgabeZeile t={t} ko={ko} toast={toast} />
+                  <AufgabeZeile t={t} ko={ko} toast={toast} akteur={akteur} />
                 </div>
               ))}
             </div>
@@ -293,7 +420,7 @@ function AlleAufgaben({ ko, toast, akteur }) {
             {g.ueberfaellig > 0 && <span className="kf-chip rot">{g.ueberfaellig} {tt("überfällig")}</span>}
           </div>
           <div className="sec-b"><div className="kf-liste">
-            {g.liste.map((t) => <AufgabeZeile key={t.id} t={t} ko={ko} toast={toast} />)}
+            {g.liste.map((t) => <AufgabeZeile key={t.id} t={t} ko={ko} toast={toast} akteur={akteur} />)}
           </div></div>
         </section>
       ))}

@@ -16,10 +16,17 @@ const NOW = new Date("2026-07-18T10:00:00");
 const inTagen = (t) => new Date(NOW.getTime() + t * 86400000).toISOString();
 
 describe("statuts / sources / priorité", () => {
-  it("couvre les enums", () => {
-    expect(TODO_STATUS).toEqual(["offen", "in_arbeit", "erledigt", "verworfen"]);
+  it("couvre les enums — Bloc 26 : les sept statuts de la mission (+ verworfen historique)", () => {
+    expect(TODO_STATUS).toEqual(["offen", "zugewiesen", "in_arbeit", "blockiert", "erledigt", "geprueft", "storniert", "verworfen"]);
     expect(TODO_QUELLE).toEqual(["auto_vorschlag", "zugewiesen", "selbst"]);
     expect(TODO_PRIO).toEqual(["info", "wichtig", "kritisch"]);
+  });
+  it("Bloc 26 : chips des nouveaux statuts", () => {
+    expect(statusInfo("zugewiesen")).toEqual({ farbe: "orange", label: "zugewiesen" });
+    expect(statusInfo("in_arbeit").label).toBe("in Bearbeitung");
+    expect(statusInfo("blockiert")).toEqual({ farbe: "rot", label: "blockiert" });
+    expect(statusInfo("geprueft")).toEqual({ farbe: "gruen", label: "geprüft" });
+    expect(statusInfo("storniert")).toEqual({ farbe: "grau", label: "storniert" });
   });
   it("statusInfo → chip couleur", () => {
     expect(statusInfo("offen").farbe).toBe("orange");
@@ -85,6 +92,35 @@ describe("todosSortiert / filtern / nachRolle", () => {
     expect(todosFiltern(todos, { rolle: "lohn" })).toHaveLength(2);
     expect(todosFiltern(todos, { status: "offen" })).toHaveLength(2);
     expect(todosFiltern(todos, { quelle: "zugewiesen" })).toHaveLength(1);
+  });
+  it("Bloc 26 : filtre par priorité, Mitarbeiter, échéance et date de création", () => {
+    const liste = [
+      { id: "p1", status: "offen", prioritaet: "kritisch", besitzerName: "Anna Meier",
+        deadline: "2026-08-10T00:00:00Z", createdAt: "2026-08-01T08:00:00Z" },
+      { id: "p2", status: "offen", prioritaet: "info", mitwirkende: [{ name: "Bogdan" }],
+        deadline: "2026-08-20T00:00:00Z", createdAt: "2026-08-03T08:00:00Z" },
+      { id: "p3", status: "offen", prioritaet: "wichtig", besitzerId: "m-7", createdAt: "2026-07-20T08:00:00Z" },
+    ];
+    expect(todosFiltern(liste, { prioritaet: "kritisch" }).map((t) => t.id)).toEqual(["p1"]);
+    expect(todosFiltern(liste, { person: "anna" }).map((t) => t.id)).toEqual(["p1"]);
+    expect(todosFiltern(liste, { person: "bogdan" }).map((t) => t.id)).toEqual(["p2"]);   // collaborateur compte aussi
+    expect(todosFiltern(liste, { person: "m-7" }).map((t) => t.id)).toEqual(["p3"]);      // par id exact
+    expect(todosFiltern(liste, { fristVon: "2026-08-15" }).map((t) => t.id)).toEqual(["p2"]); // sans deadline → exclu
+    expect(todosFiltern(liste, { fristBis: "2026-08-15" }).map((t) => t.id)).toEqual(["p1"]);
+    expect(todosFiltern(liste, { vonDatum: "2026-08-01" }).map((t) => t.id)).toEqual(["p1", "p2"]);
+    expect(todosFiltern(liste, { bisDatum: "2026-07-31" }).map((t) => t.id)).toEqual(["p3"]);
+    expect(todosFiltern(liste, { prioritaet: "kritisch", person: "bogdan" })).toHaveLength(0); // combinables
+  });
+  it("Bloc 26 : zugewiesen et blockiert sont ouverts — überfällig et triés en tête", () => {
+    expect(istUeberfaellig({ status: "zugewiesen", deadline: inTagen(-1) }, NOW)).toBe(true);
+    expect(istUeberfaellig({ status: "blockiert", deadline: inTagen(-1) }, NOW)).toBe(true);
+    expect(istUeberfaellig({ status: "storniert", deadline: inTagen(-1) }, NOW)).toBe(false);
+    expect(istUeberfaellig({ status: "geprueft", deadline: inTagen(-1) }, NOW)).toBe(false);
+    const s = todosSortiert([
+      { id: "fertig", status: "geprueft", prioritaet: "kritisch", createdAt: inTagen(-1) },
+      { id: "wartet", status: "blockiert", prioritaet: "info", createdAt: inTagen(-1) },
+    ]);
+    expect(s[0].id).toBe("wartet"); // ouvert avant clôturé
   });
   it("regroupe par Abteilung, garde seulement les non-vides", () => {
     const g = todosNachRolle(todos);

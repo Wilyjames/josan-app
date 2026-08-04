@@ -57,6 +57,62 @@ describe("todos — CRUD & validation", () => {
   });
 });
 
+describe("Bloc 26 — Aufgabenverwaltung", () => {
+  it("refuse un statut inconnu", async () => {
+    const t = await koordinationRepository.todoSpeichern({ besitzerRolle: "lohn", titel: "A" });
+    await expect(koordinationRepository.todoStatus({ id: t.id, status: "fertig" }))
+      .rejects.toThrow(/Unbekannter Status/);
+  });
+  it("chaque changement de statut alimente l'HISTORIQUE (von → nach, wer, ts)", async () => {
+    const t = await koordinationRepository.todoSpeichern({ besitzerRolle: "lohn", titel: "A" });
+    await koordinationRepository.todoStatus({ id: t.id, status: "zugewiesen", wer: "teamleiter" });
+    await koordinationRepository.todoStatus({ id: t.id, status: "blockiert", wer: "lohn" });
+    const e = await koordinationRepository.todoStatus({ id: t.id, status: "in_arbeit" });
+    expect(e.statusVerlauf).toHaveLength(3);
+    expect(e.statusVerlauf[0]).toMatchObject({ von: "offen", nach: "zugewiesen", wer: "teamleiter" });
+    expect(e.statusVerlauf[1]).toMatchObject({ von: "zugewiesen", nach: "blockiert", wer: "lohn" });
+    expect(e.statusVerlauf[2].wer).toBeNull();
+    expect(e.statusVerlauf[2].ts).toBeTruthy();
+  });
+  it("VALIDATION FINALE : geprüft porte son prüfer et sa date", async () => {
+    const t = await koordinationRepository.todoSpeichern({ besitzerRolle: "lohn", titel: "A" });
+    await koordinationRepository.todoStatus({ id: t.id, status: "erledigt" });
+    const g = await koordinationRepository.todoStatus({ id: t.id, status: "geprueft", wer: "teamleiter" });
+    expect(g.status).toBe("geprueft");
+    expect(g.geprueftVon).toBe("teamleiter");
+    expect(g.geprueftAm).toBeTruthy();
+  });
+  it("sous-tâches normalisées (id, titre net, erledigt booléen)", async () => {
+    const t = await koordinationRepository.todoSpeichern({
+      besitzerRolle: "material", titel: "A",
+      unteraufgaben: [{ titel: "  Zählen  " }, { titel: "" }, { titel: "Melden", erledigt: 1 }],
+    });
+    expect(t.unteraufgaben).toHaveLength(2); // la vide est écartée
+    expect(t.unteraufgaben[0]).toMatchObject({ titel: "Zählen", erledigt: false });
+    expect(t.unteraufgaben[0].id).toBeTruthy();
+    expect(t.unteraufgaben[1]).toMatchObject({ titel: "Melden", erledigt: true });
+  });
+  it("édition sans les champs Bloc 26 → collaborateurs, sous-tâches, pièces jointes et responsable PRÉSERVÉS", async () => {
+    const t = await koordinationRepository.todoSpeichern({
+      besitzerRolle: "material", titel: "A", besitzerName: "Anna",
+      mitwirkende: [{ name: "Bogdan" }], unteraufgaben: [{ titel: "U1" }],
+      dateien: [{ dateiId: "d-1", name: "plan.pdf" }],
+    });
+    const u = await koordinationRepository.todoSpeichern({ id: t.id, besitzerRolle: "material", titel: "B" });
+    expect(u.besitzerName).toBe("Anna");
+    expect(u.mitwirkende).toEqual([{ name: "Bogdan" }]);
+    expect(u.unteraufgaben.map((x) => x.titel)).toEqual(["U1"]);
+    expect(u.dateien).toEqual([{ dateiId: "d-1", name: "plan.pdf" }]);
+  });
+  it("commentaires : le fil nachrichten accepte les entrées et les garde", async () => {
+    const t = await koordinationRepository.todoSpeichern({ besitzerRolle: "lohn", titel: "A" });
+    await koordinationRepository.todoNachricht({ id: t.id, von: "teamleiter", text: "Stand?" });
+    const n = await koordinationRepository.todoNachricht({ id: t.id, von: "lohn", text: "Läuft." });
+    expect(n.nachrichten).toHaveLength(2);
+    expect(n.nachrichten[1]).toMatchObject({ von: "lohn", text: "Läuft." });
+  });
+});
+
 describe("cycle Organisation (Wortlaut 18.07)", () => {
   it("vorgeschlagen puis akzeptiert", async () => {
     const t = await koordinationRepository.todoSpeichern({

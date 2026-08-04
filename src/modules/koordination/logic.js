@@ -32,7 +32,10 @@ export const KOORD_ROLLEN = [
 // ============================================================
 //  1) TODOS — statuts / sources / priorité / validation / tri
 // ============================================================
-export const TODO_STATUS = ["offen", "in_arbeit", "erledigt", "verworfen"];
+// Bloc 26 (mission 48) : le catalogue porte les SEPT statuts de la mission
+// — offen, zugewiesen, in Bearbeitung (id historique in_arbeit), blockiert,
+// erledigt, geprüft, storniert. « verworfen » reste lisible (historique).
+export const TODO_STATUS = ["offen", "zugewiesen", "in_arbeit", "blockiert", "erledigt", "geprueft", "storniert", "verworfen"];
 export const TODO_QUELLE = ["auto_vorschlag", "zugewiesen", "selbst"];
 export const TODO_PRIO   = ["info", "wichtig", "kritisch"];
 export const ORG_STATUS  = ["vorgeschlagen", "akzeptiert"];
@@ -40,8 +43,12 @@ export const ORG_STATUS  = ["vorgeschlagen", "akzeptiert"];
 /** Chip couleur (classes .kf-chip.*) + libellé DE d'un statut de tâche. */
 export function statusInfo(status) {
   switch (status) {
-    case "in_arbeit": return { farbe: "blau",   label: "in Arbeit" };
+    case "zugewiesen": return { farbe: "orange", label: "zugewiesen" };
+    case "in_arbeit": return { farbe: "blau",   label: "in Bearbeitung" };
+    case "blockiert": return { farbe: "rot",    label: "blockiert" };
     case "erledigt":  return { farbe: "gruen",  label: "erledigt" };
+    case "geprueft":  return { farbe: "gruen",  label: "geprüft" };
+    case "storniert": return { farbe: "grau",   label: "storniert" };
     case "verworfen": return { farbe: "grau",   label: "verworfen" };
     case "offen":
     default:          return { farbe: "orange", label: "offen" };
@@ -67,7 +74,9 @@ export function prioInfo(prio) {
   }
 }
 
-const istOffen = (t) => t && (t.status === "offen" || t.status === "in_arbeit");
+// Bloc 26 : zugewiesen et blockiert sont AUSSI des tâches ouvertes —
+// elles trient en tête et deviennent überfällig comme les autres.
+const istOffen = (t) => t && ["offen", "zugewiesen", "in_arbeit", "blockiert"].includes(t.status);
 
 /** null = valide, sinon clé du message d'erreur (tt). */
 export function todoFehler(t) {
@@ -100,12 +109,24 @@ export function todosSortiert(todos) {
   });
 }
 
-/** Filtre combinable (rôle / statut / source). Vide = pas de filtre. */
-export function todosFiltern(todos, { rolle, status, quelle } = {}) {
+/** Filtre combinable — Bloc 26 : Mitarbeiter (person), service (rolle),
+ *  statut, priorité, date (création von/bis) et échéance (frist von/bis).
+ *  Vide = pas de filtre. */
+export function todosFiltern(todos, { rolle, status, quelle, prioritaet, person,
+  fristVon, fristBis, vonDatum, bisDatum } = {}) {
+  const p = clean(person).toLowerCase();
   return (todos || []).filter((t) =>
     (!rolle  || t.besitzerRolle === rolle) &&
     (!status || t.status === status) &&
-    (!quelle || t.quelle === quelle));
+    (!quelle || t.quelle === quelle) &&
+    (!prioritaet || t.prioritaet === prioritaet) &&
+    (!p || t.besitzerId === person
+      || clean(t.besitzerName).toLowerCase().includes(p)
+      || (t.mitwirkende || []).some((m) => clean(m && (m.name || m)).toLowerCase().includes(p))) &&
+    (!fristVon || (t.deadline && String(t.deadline).slice(0, 10) >= fristVon)) &&
+    (!fristBis || (t.deadline && String(t.deadline).slice(0, 10) <= fristBis)) &&
+    (!vonDatum || String(t.createdAt || "").slice(0, 10) >= vonDatum) &&
+    (!bisDatum || String(t.createdAt || "").slice(0, 10) <= bisDatum));
 }
 
 /** Regroupement par Abteilung (rôle) — pour la vue « alle Aufgaben ». */
