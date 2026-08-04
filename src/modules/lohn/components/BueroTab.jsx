@@ -14,7 +14,7 @@ import { bueroRepository, bueroMonat, ventilation, BUERO_QK } from "../buero.js"
 
 const fh = (h) => (Math.round((+h || 0) * 100) / 100).toLocaleString("de-DE");
 
-export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast }) {
+export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche }) {
   const [monat, setMonat] = useState(monthKey(new Date()));
   const [form, setForm] = useState({ maId: "", datum: "", von: "", bis: "", stunden: "", notiz: "" });
 
@@ -112,7 +112,8 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast 
                 <th className="r">{tt("Büro (h)")}</th><th className="r">{tt("Büro (€)")}</th>
                 <th className="r">{tt("Gesamt (h)")}</th><th className="r">{tt("Gesamt (€)")}</th>
               </tr></thead><tbody>
-                {zeilen.map((z) => (
+                {/* Bloc 11 : recherche globale par Mitarbeiter. */}
+                {zeilen.filter((z) => !suche || String(z.name || "").toLowerCase().includes(String(suche).toLowerCase())).map((z) => (
                   <tr key={z.maId || z.name}>
                     <td className="b">{z.name}</td>
                     <td className="r">{fh(z.v.baustelle.stunden)}</td><td className="r">{euro(z.v.baustelle.betrag)}</td>

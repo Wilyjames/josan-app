@@ -2779,11 +2779,16 @@ function LohnView({data,lohn,setLohn,toast}){
   const del=async(l)=>{if(!confirm("Diese Lohnabrechnung löschen?"))return;
     setLohn(lohn.filter(x=>x.id!==l.id));await sSet("file:"+l.fileId,null);};
   const grouped={};lohn.forEach(l=>{(grouped[l.name]=grouped[l.name]||[]).push(l);});
+  // Bloc 11 (mission 48) : recherche globale par Mitarbeiter — aussi ici.
+  const[q,setQ]=useState("");
+  const passt=(n)=>!q||String(n||"").toLowerCase().includes(q.toLowerCase());
   return(<div>
+    <div className="plan-toolbar no-print"><input className="inp search" style={{maxWidth:240}} value={q}
+      placeholder={tt("Mitarbeiter suchen …")} onChange={e=>setQ(e.target.value)}/></div>
     <Sec n="⇧" t="LOHNABRECHNUNG HOCHLADEN" sub="PDF oder Foto (max. ~2,5 MB). Der Mitarbeiter sieht sie sofort in seinem Profil.">
       <div className="lohn-form">
         <select className="inp" value={sel} onChange={e=>setSel(e.target.value)}>
-          {mas.map(m=><option key={m.id} value={m.id}>{m.name}</option>)}</select>
+          {mas.filter(m=>passt(m.name)).map(m=><option key={m.id} value={m.id}>{m.name}</option>)}</select>
         <input className="inp" type="month" value={monat} onChange={e=>setMonat(e.target.value)}/>
         <label className="btn-ghost filebtn">{I.doc}<span>{fname||tt("Datei wählen")}</span>
           <input ref={fRef} type="file" accept="application/pdf,image/*" style={{display:"none"}}
@@ -2792,7 +2797,7 @@ function LohnView({data,lohn,setLohn,toast}){
         <button className="btn-prim" style={{width:"auto",padding:"11px 18px"}} onClick={up}>{tt("Hochladen")}</button>
       </div></Sec>
     <Sec n="≡" t={`ABGELEGTE ABRECHNUNGEN (${lohn.length})`}>
-      {Object.keys(grouped).length?Object.entries(grouped).sort().map(([name,list])=>(
+      {Object.keys(grouped).length?Object.entries(grouped).filter(([name])=>passt(name)).sort().map(([name,list])=>(
         <div key={name} className="dayblk"><div className="dayname">{name}</div>
           {list.sort((a,b)=>b.monat.localeCompare(a.monat)).map(l=>(
             <div key={l.id} className="drow"><span className="b w150">{monthLabel(l.monat)}</span>
@@ -2807,9 +2812,18 @@ function LohnView({data,lohn,setLohn,toast}){
 // ---------- STUNDENLÖHNE (Stammdaten & eigene Ansicht für Rolle Lohnbüro) ----------
 function LohnSaetze({data,setStammdaten}){
   const sd=data.stammdaten;
+  // Bloc 11 (mission 48) : recherche globale par Mitarbeiter + barème
+  // INDIVIDUEL des Zusätze (l'exemple de Lili : Grundlohn 15 €, SA +1,
+  // ATWS B +2 … PAR Mitarbeiter — jamais imposé à tous).
+  const[q,setQ]=useState("");
+  const[zOffen,setZOffen]=useState(null); // maId de l'éditeur ouvert
   const setLohnSatz=(id,key,v)=>{const L={...(sd.loehne||{})};
     L[id]={...(L[id]||{}),[key]:v===""?"":+v};
     setStammdaten({...sd,loehne:L});};
+  const setMaZusatz=(id,code,v)=>{const L={...(sd.loehne||{})};
+    const l={...(L[id]||{})};const z={...(l.zusaetze||{})};
+    if(v==="")delete z[code];else z[code]=+v;
+    l.zusaetze=z;L[id]=l;setStammdaten({...sd,loehne:L});};
   // Cahier §6 + Wortlaut 37 : le Zusatz se règle PAR CODE, dans l'app.
   const setZusatz=(code,v)=>{const Z={...(sd.funktionsZusaetze||{})};
     if(v==="")delete Z[code];else Z[code]=+v;
@@ -2828,7 +2842,9 @@ function LohnSaetze({data,setStammdaten}){
             onChange={e=>setZusatz(code,e.target.value)}/></td>);})}</tr></tbody>
       </table></div></Sec>
     <Sec n="€/h" t="STUNDENLÖHNE (BRUTTO €/H) — JE MITARBEITER & FUNKTION"
-      sub="Std. = individueller GRUNDLOHN. Leere Funktions-Felder: Grundlohn + Funktionszusatz (oben). Ein ausgefülltes Feld übersteuert beides — es IST der Endsatz. Grundlage der Verdienst-Schätzung in Monat/Statistik und beim Mitarbeiter.">
+      sub="Std. = individueller GRUNDLOHN. Leere Funktions-Felder: Grundlohn + INDIVIDUELLER Zusatz (±, je Mitarbeiter) — sonst Funktionszusatz oben. Ein ausgefülltes Feld übersteuert alles — es IST der Endsatz.">
+      <input className="inp search no-print" style={{maxWidth:240,marginBottom:8}} value={q}
+        placeholder={tt("Mitarbeiter suchen …")} onChange={e=>setQ(e.target.value)}/>
       <div className="table-scroll"><table className="tbl loehne">
         <thead><tr><th>{tt("Mitarbeiter")}</th>
           <th title={tt("Vertragsart — Monatsstunden; Überschuss/Fehl geht in das AZK")}>{tt("Vertrag")}</th>
@@ -2837,8 +2853,13 @@ function LohnSaetze({data,setStammdaten}){
           <th className="r">{tt("Std.")}</th>
           {FUNKTIONEN.map(f=><th key={f} className="r" title={f}>{f.split(" ")[0]}<small>{f.split(" ").slice(1).join(" ")}</small></th>)}
         </tr></thead>
-        <tbody>{sd.mitarbeiter.map(m=>{const L=(sd.loehne||{})[m.id]||{};
-          return(<tr key={m.id}><td className="b">{m.name}</td>
+        <tbody>{sd.mitarbeiter.filter(m=>!q||m.name.toLowerCase().includes(q.toLowerCase())).map(m=>{const L=(sd.loehne||{})[m.id]||{};
+          return(<React.Fragment key={m.id}><tr><td className="b">{m.name}
+            {/* Bloc 11 : ± ouvre le barème INDIVIDUEL des Zusätze de CE MA. */}
+            <button className="linkbtn no-print" title={tt("Individuelle Funktions-Zusätze dieses Mitarbeiters (Beispiel Lili)")}
+              onClick={()=>setZOffen(zOffen===m.id?null:m.id)}>±</button>
+            {L.zusaetze&&Object.keys(L.zusaetze).length>0&&<span className="wchip blue" title={tt("hat individuelle Zusätze")}>±{Object.keys(L.zusaetze).length}</span>}
+          </td>
             <td><select className="inp cell" style={{minWidth:150}} value={m.vertrag||""}
               onChange={e=>setMa(m.id,{vertrag:e.target.value||undefined})}>
               <option value="">{tt("— kein Vertrag —")}</option>
@@ -2854,7 +2875,15 @@ function LohnSaetze({data,setStammdaten}){
               placeholder="—" onChange={e=>setLohnSatz(m.id,"std",e.target.value)}/></td>
             {FUNKTIONEN.map(f=><td key={f} className="r"><input className="inp cell lohn" type="number" step="0.5"
               value={L[f]??""} placeholder="·" onChange={e=>setLohnSatz(m.id,f,e.target.value)}/></td>)}
-          </tr>);})}</tbody></table></div></Sec></>);}
+          </tr>
+          {zOffen===m.id&&<tr className="lm-det"><td colSpan={5} className="fns" style={{textAlign:"right"}}>
+              ± {tt("Individuelle Zusätze (€/h) — leer = globaler Zusatz oben")}:</td>
+            {FUNKTIONEN.map(f=>{const code=f.split(" ")[0];
+              return(<td key={f} className="r"><input className="inp cell lohn" type="number" step="0.5"
+                value={(L.zusaetze||{})[code]??""} placeholder={String((sd.funktionsZusaetze||{})[code]??"·")}
+                onChange={e=>setMaZusatz(m.id,code,e.target.value)}/></td>);})}
+          </tr>}
+          </React.Fragment>);})}</tbody></table></div></Sec></>);}
 function LohnSaetzeView(props){return(<div>
   <LohnSaetze data={props.data} setStammdaten={props.setStammdaten}/>
   <div className="hint">{tt("Änderungen wirken sofort auf alle Verdienst-Schätzungen (Monat & Statistik). Der Mitarbeiter sieht nur seine Netto-Arbeitsstunden — nie Geldbeträge.")}</div></div>);}
@@ -3662,6 +3691,9 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
   useEffect(()=>{if(months.length&&!months.includes(mk))setMk(months[months.length-1]);},[months.join("|")]);
   const[open,setOpen]=useState({});
   const[selMa,setSelMa]=useState(sd.mitarbeiter[0]?.name||"");
+  // Bloc 11 (mission 48) : recherche globale par Mitarbeiter — aussi ici.
+  const[qMa,setQMa]=useState("");
+  const passtMa=(n)=>!qMa||String(n||"").toLowerCase().includes(qMa.toLowerCase());
   const mi=months.indexOf(mk);
   const list=all.filter(e=>monthKey(e.date)===mk&&(!nurOk||e.status==="Erfolgreich"||e.status==="Ausfallschicht bezahlt"));
   const rows=useMemo(()=>{const m={};
@@ -3709,6 +3741,8 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
       {seg!=="regeln"&&mp}
       {seg==="alle"&&<label className="chk" style={{whiteSpace:"nowrap"}}>
         <input type="checkbox" checked={nurOk} onChange={e=>setNurOk(e.target.checked)}/>{tt("nur Erfolgreich / Ausfall bezahlt")}</label>}
+      <input className="inp search no-print" style={{maxWidth:200}} value={qMa}
+        placeholder={tt("Mitarbeiter suchen …")} onChange={e=>setQMa(e.target.value)}/>
       {seg==="alle"&&<button className="btn-ghost sm" onClick={csv}>{tt("CSV exportieren")}</button>}
       {seg==="alle"&&<button className="btn-ghost sm" onClick={datev} title={tt("Eine Zeile je Mitarbeiter und Lohnart — für das Lohnbüro/DATEV")}>DATEV-Export</button>}
       {seg==="alle"&&<button className="btn-ghost sm" onClick={()=>window.print()}>{I.print}<span>{tt("Drucken")}</span></button>}
@@ -3719,7 +3753,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
       sub="Kalendermonat · Grundlohn = Netto-Stunden × Stundenlohn je Funktion · Zuschläge nach den Regeln (Tab oben). Storniert & Ausfall (unbezahlt/offen) zählen nicht · Ausfall (bezahlt) = Grundlohn ohne Zuschläge. Zeile anklicken = alle Einsätze.">
       <div className="table-scroll"><table className="tbl">
         <thead><tr><th>{tt("Mitarbeiter")}</th><th className="r">{tt("Einsätze")}</th><th className="r">{tt("Netto h")}</th><th className="r">{tt("Grundlohn")}</th><th className="r">{tt("Zuschläge")}</th><th className="r">{tt("Brutto €")}</th><th>{tt("abgerechnet")}</th><th/></tr></thead>
-        <tbody>{Object.entries(rows).sort((a,b)=>a[0].localeCompare(b[0])).map(([n,v])=>{
+        <tbody>{Object.entries(rows).filter(([n])=>passtMa(n)).sort((a,b)=>a[0].localeCompare(b[0])).map(([n,v])=>{
           const id=maByName(sd,n)?.id||n;
           return(<React.Fragment key={n}>
           <tr className="lm-row" onClick={()=>setOpen({...open,[n]:!open[n]})}>

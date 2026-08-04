@@ -51,6 +51,10 @@ import { erzeugePremiumExcel } from "../../../lib/export/excel.js";
 import { exEuro, exStundenDez, dateiName } from "../../../lib/export/brand.js";
 import { mitarbeiterVerlaufDokument } from "../export.js";
 
+// Bloc 11 (mission 48) : le filtre de la recherche globale par Mitarbeiter.
+const sucheTrifft = (suche, name) =>
+  !suche || String(name || "").toLowerCase().includes(String(suche).toLowerCase());
+
 const eur = (x) => euro(Math.round((+x || 0) * 100) / 100);
 function ladeCsv(name, text) {
   const blob = new Blob([text], { type: "text/csv;charset=utf-8" });
@@ -92,7 +96,7 @@ function PeriodSwitch({ periode, setPeriode, anker, setAnker }) {
 // ============================================================
 //  1) LOHN-MONAT AUTOMATISCH
 // ============================================================
-function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole }) {
+function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche }) {
   const monate = useMemo(() => monateVerfuegbar(einsaetze), [einsaetze]);
   const [mk, setMk] = useState(() => {
     const c = monthKey(new Date());
@@ -234,7 +238,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole }) {
                   <th className="r">{tt("Zuschläge")}</th><th className="r">{tt("Brutto €")}</th><th />
                 </tr></thead>
                 <tbody>
-                  {res.rows.map((A) => (
+                  {res.rows.filter((A) => sucheTrifft(suche, A.name)).map((A) => (
                     <FragmentRow key={A.name} A={A} offen={!!open[A.name]} kats={katsJeMa.get(A.name)}
                       onToggle={() => setOpen({ ...open, [A.name]: !open[A.name] })} />
                   ))}
@@ -298,9 +302,15 @@ function FragmentRow({ A, offen, onToggle, kats }) {
 // ============================================================
 //  2) MITARBEITER-VERLAUF (base d'export §24)
 // ============================================================
-function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast }) {
-  const namen = sd.mitarbeiter.map((m) => m.name);
-  const [name, setName] = useState(namen[0] || "");
+function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche }) {
+  // Bloc 11 : la recherche globale filtre le sélecteur du Verlauf. Le nom
+  // EFFECTIF est dérivé au rendu (pas de setState dans un effet) : si la
+  // recherche exclut le nom choisi, le premier de la liste filtrée prend.
+  const namen = sd.mitarbeiter.map((m) => m.name).filter((n) => sucheTrifft(suche, n));
+  const namenKey = namen.join("|");
+  const [gewaehlt, setName] = useState(namen[0] || "");
+  const name = useMemo(() => (namen.includes(gewaehlt) ? gewaehlt : (namen[0] || "")),
+    [namenKey, gewaehlt]); // eslint-disable-line react-hooks/exhaustive-deps
   const [periode, setPeriode] = useState("monat");
   const [anker, setAnker] = useState(() => new Date());
 
@@ -557,6 +567,10 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, toast, drol
   const sd = data.stammdaten;
   const kf = useLohnKonfig();
   const [seg, setSeg] = useState("monat");
+  // Bloc 11 (mission 48) : « Ajoute une recherche globale par Mitarbeiter
+  // dans tout le module Lohn » — UN champ, valable pour TOUS les onglets
+  // (Lohn-Monat, Verlauf, Nachweis/AZK, Büro, Abzüge/corrections).
+  const [suche, setSuche] = useState("");
 
   const einsaetze = useMemo(
     () => allEinsaetze(data).map((e) => ({ ...e, date: dayDate(e.monday, e.tag) })).filter((e) => e.date),
@@ -576,7 +590,7 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, toast, drol
 
   if (kf.laedt) return <div className="kf-lt stk"><section className="sec"><div className="sec-b"><div className="hint">{tt("Lädt …")}</div></div></section></div>;
 
-  const gemein = { einsaetze, sd, konfig: kf.konfig, ist, statusMap, toast, drole };
+  const gemein = { einsaetze, sd, konfig: kf.konfig, ist, statusMap, toast, drole, suche };
   return (
     <div>
       <div className="plan-toolbar no-print">
@@ -588,12 +602,15 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, toast, drol
           <button className={seg === "abzuege" ? "on" : ""} onClick={() => setSeg("abzuege")}>{tt("Abzüge")}</button>
           <button className={seg === "konditionen" ? "on" : ""} onClick={() => setSeg("konditionen")}>{tt("Konditionen")}</button>
         </div>
+        <input className="inp search" style={{ maxWidth: 220 }} value={suche}
+          placeholder={tt("Mitarbeiter suchen …")} onChange={(e) => setSuche(e.target.value)}
+          title={tt("Gilt in allen Lohn-Bereichen: Monat, Verlauf, Nachweis/AZK, Büro, Abzüge")}/>
       </div>
       {seg === "monat" && <MonatTab {...gemein} />}
       {seg === "verlauf" && <VerlaufTab {...gemein} />}
-      {seg === "nachweis" && <NachweisTab einsaetze={einsaetze} sd={sd} toast={toast} />}
+      {seg === "nachweis" && <NachweisTab einsaetze={einsaetze} sd={sd} toast={toast} suche={suche} />}
       {seg === "buero" && <BueroTab {...gemein} />}
-      {seg === "abzuege" && <LohnabzuegeTab bearbeiter={tt("Lohnbuchhaltung")} toast={toast} />}
+      {seg === "abzuege" && <LohnabzuegeTab bearbeiter={tt("Lohnbuchhaltung")} toast={toast} suche={suche} />}
       {seg === "konditionen" && <KonditionenTab sd={sd} setStammdaten={setStammdaten} kf={kf} toast={toast} />}
     </div>
   );

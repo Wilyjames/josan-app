@@ -19,7 +19,7 @@ import { nachweisMonat, kategorienAusDaten, azkVormonatAuto } from "../nachweis.
 const NACHWEIS_KEY = "state:nachweis"; // { `${maId}|${monat}`: { azkVormonat } }
 const fh = (h) => (h ? (Math.round(h * 100) / 100).toLocaleString("de-DE") : "—");
 
-export default function NachweisTab({ einsaetze, sd, toast }) {
+export default function NachweisTab({ einsaetze, sd, toast, suche }) {
   const [name, setName] = useState("");
   const [monat, setMonat] = useState(monthKey(new Date()));
   const ma = maByName(sd, name) || null;
@@ -84,7 +84,10 @@ export default function NachweisTab({ einsaetze, sd, toast }) {
           <div className="kf-lt-akt no-print" style={{ marginTop: 8, flexWrap: "wrap", gap: 6 }}>
             <select className="inp" style={{ maxWidth: 240 }} value={name} onChange={(e) => setName(e.target.value)}>
               <option value="">{tt("— Mitarbeiter wählen —")}</option>
-              {(sd.mitarbeiter || []).map((m) => <option key={m.id} value={m.name}>{m.name}</option>)}
+              {/* Bloc 11 : la recherche globale filtre aussi le Nachweis/AZK. */}
+              {(sd.mitarbeiter || [])
+                .filter((m) => !suche || String(m.name || "").toLowerCase().includes(String(suche).toLowerCase()))
+                .map((m) => <option key={m.id} value={m.name}>{m.name}</option>)}
             </select>
             <select className="inp" value={monat} onChange={(e) => setMonat(e.target.value)}>
               {monate.map((m) => <option key={m} value={m}>{monthLabel(m)}</option>)}

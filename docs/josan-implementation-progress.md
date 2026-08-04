@@ -20,7 +20,7 @@ Statuts : `NON VÉRIFIÉ` · `DÉJÀ OPÉRATIONNEL` · `PARTIELLEMENT OPÉRATION
 | 8 | Leistungsnachweise et SAKRA-Kanal | TERMINÉ | LN cycle complet, storniert exclu (n°55), Ausfall documenté jamais prestation ; Kanal : personne précise, pièces, rapport-Schicht, fil archivé | plusieurs destinataires ; rattachement Baustelle sans Schicht ; multi-PDF par LN (n°57) ; vue Praesenz chez le LN-Manager (données validées) | ln/kanal.js, kanalRepository.js, SakraKanal.jsx, repository.js, hooks.js, logic.js, SakraLnBereich.jsx, LnManagementView.jsx + tests | aucune | `npx vitest run` | 1787/1787 OK (+5) | 04.08.2026 | n°57 intégré ; rétrocompat v1 stricte (fileId=1er) |
 | 9 | Verwaltung et validité des documents | TERMINÉ | types/documents (typ, émission, expiration, fichier, statut), maPlanbar+régime, alertes warnungTage, Lohn-Sperre, médical DSGVO | pruefung wer/am/status (Bestandsschutz 04.08) ; verrou de planification réel (setP/1-Klick/Vortag) ; UI Prüfen + motifs exacts ; 4 types nommés ; cloche avant expiration ; Lohn-Sperre alignée | verwaltung/logic+repository+hooks+index+VerwaltungBereich, legacy/App.jsx, lib/vortag.js, lohn/LohnBereich.jsx + tests | aucune | `npx vitest run` | 1793/1793 ✓ | 04.08.2026 | blocage appliqué dans la LOGIQUE partagée (KV sans serveur) ; trigger serveur prêt dans les migrations dormantes |
 | 10 | Krank, Urlaub et indisponibilité | TERMINÉ | absences genehmigt → isAbsent/assistant/réconciliation pendeln ; formulaire généré ; statuts 4/5 ; reset 30.03 dérivé (urlaubRest) | verrou d'affectation (raison+von+bis) aux 3 chemins ; Vorlage TÉLÉVERSÉE par la Verwaltung + cycle MA 1-5 ; statut storniert (+remboursement des jours) ; verfall 30.03 DOCUMENTÉ 1×/an (marque anti-double) ; n°63 : Krank/Urlaub/UP remontent dans le Lohn-Monat | legacy/App.jsx, verwaltung/repository+hooks+VerwaltungBereich, lohn/LohnBereich.jsx + tests | aucune | `npx vitest run` | 1798/1798 ✓ (+2) | 04.08.2026 | même source que le Nachweis (kategorienAusDaten) |
-| 11 | Base du module Lohn | NON VÉRIFIÉ | | | | | | | | |
+| 11 | Base du module Lohn | TERMINÉ | Grundlohn individuel + composition Grundlohn+Zusatz (global) + taux explicites + 13 codes (n°35) | recherche globale par MA dans TOUT le module (Bereich : Monat/Verlauf/Nachweis-AZK/Büro/Abzüge ; matrice Stundenlöhne ; Lohn-Monat legacy ; Lohnabrechnungen) ; Funktionszusatz INDIVIDUEL par MA (barème de Lili : rateFor + normSd re-clé par code + éditeur ±) | lib/lohn.js, LohnBereich.jsx, BueroTab.jsx, LohnabzuegeTab.jsx, NachweisTab.jsx, legacy/App.jsx + tests | aucune | `npx vitest run` | 1802/1802 ✓ (+4) | 04.08.2026 | +0 explicite bloque le global ; jamais imposé à tous |
 | 12 | Vertragsart, Lohnsteuerklasse et AZK | NON VÉRIFIÉ | | | | | | | | |
 | 13 | Règles de calcul du Lohn | NON VÉRIFIÉ | | | | | | | | |
 | 14 | Vorlage-Nachweis | NON VÉRIFIÉ | | | | | | | | |
@@ -368,3 +368,32 @@ seule fois par année (uebertragVerfallBuchen, marque anti-double testée) ;
 libellé 31.03→30.03 corrigé ; (5) n°63 : chips Krank/Urlaub/UP par MA dans
 le Lohn-Monat — même source que le Nachweis. Preuves : 1798/1798 (+2),
 eslint propre, build, deploy 6829aa31, console propre.
+
+### BLOC 11 — Base du module Lohn · TERMINÉ le 04.08.2026
+
+**Exigences du bloc, mot à mot** : voir docs/MISSION-BLOECKE.md BLOC 11 —
+récitées intégralement à l'ouverture et à la clôture dans la conversation :
+recherche globale par Mitarbeiter dans tout le module Lohn (Lohnmonat,
+Stundenlohn, Lohn automatisch, AZK, Zuschläge, Bürolohn, Baustellenlohn,
+Nachweise, corrections) ; Grundlohn individuel ; salaire = Grundlohn +
+Funktionszusatz, configurable ; les 13 codes conservés ; l'exemple de Lili =
+valeurs INDIVIDUELLES, jamais imposées à tous.
+
+**Fait** : EXISTAIT — Grundlohn individuel (loehne[ma].std), composition
+Grundlohn+Zusatz global par code (n°37), taux explicites prioritaires, les 13
+codes exacts de la table (catalogue n°35, vérifié 1:1). COMPLÉTÉ :
+1. RECHERCHE GLOBALE : un champ dans le Lohn-Bereich qui filtre TOUS ses
+   onglets (Lohn-Monat automatisch avec Zuschläge par MA, Mitarbeiter-
+   Verlauf, Nachweis avec AZK, Bürolohn, Abzüge/corrections) + un champ
+   dans la matrice Stundenlöhne, dans le Lohn-Monat legacy et dans les
+   Lohnabrechnungen — les neuf zones de la mission couvertes.
+2. FUNKTIONSZUSATZ INDIVIDUEL (l'exemple de Lili) : loehne[ma].zusaetze
+   {code→€} — rateFor : taux explicite > Grundlohn + Zusatz INDIVIDUEL >
+   Grundlohn + Zusatz global ; normSd re-cle le barème par CODE (graphies
+   mixtes et anciennes écritures acceptées, clé sans code effacée n°35) ;
+   un +0 explicite BLOQUE le global (SI +0 de Lili) ; « ne les impose pas
+   à tous » : sans barème propre → global (testé avec Tom). Éditeur ±
+   par MA dans la matrice (placeholder = valeur globale), chip ±n.
+Preuves : 1802/1802 (+4 : Lili SA/ATWS/SI+0, re-clé par code, Tom global,
+explicite prioritaire), eslint propre, build, deploy 2869ee21, l'écran de
+connexion rend (les 2 erreurs Vite étaient le tampon HMR des éditions).

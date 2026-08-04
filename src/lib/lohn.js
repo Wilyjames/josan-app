@@ -73,6 +73,13 @@ export function pauseMinFor(grossMin){let p=0;const gh=grossMin/60;for(const r o
 // effacée — elle ne désignerait rien au moment de payer.
 const normFnSchluessel=(obj)=>{const out={};for(const[k,v]of Object.entries(obj||{})){
   if(k==="std"){out.std=v;continue;}
+  // Bloc 11 (mission 48) : `zusaetze` = le barème INDIVIDUEL par code
+  // (l'exemple de Lili). Ses clés se re-clent par CODE (accepte « 100 »,
+  // « 100 SI », anciennes graphies) ; une clé sans code est effacée (n°35).
+  if(k==="zusaetze"&&v&&typeof v==="object"){const z={};
+    for(const[zk,zv]of Object.entries(v)){const c=funktionsCode(zk);
+      if(c&&(z[c]==null||z[c]===""))z[c]=zv;}
+    if(Object.keys(z).length)out.zusaetze=z;continue;}
   const nk=normFunktion(k);if(!nk)continue;
   if(out[nk]==null||out[nk]==="")out[nk]=v;}
   return out;};
@@ -117,4 +124,12 @@ export function rateFor(sd,maId,fn){const l=sd.loehne?.[maId];if(!l)return 0;
   if(expl!=null)return Number(expl||0);
   const std=Number(l.std||0);
   // Sans Grundlohn, pas de paie estimée — un Zusatz seul ne paie personne.
-  return std?std+funktionsZusatz(fn,sd.funktionsZusaetze):0;}
+  if(!std)return 0;
+  // Bloc 11 (mission 48) : le Zusatz peut être INDIVIDUEL — le barème de
+  // Lili (par MA, par code : SI +0, SA +1, ATWS B +2 …) vit dans
+  // l.zusaetze{code→€}. Sans barème propre, le Zusatz GLOBAL du code
+  // s'applique (« Ne les impose pas à tous les Mitarbeiter »).
+  const code=funktionsCode(fn);
+  const eigen=l.zusaetze&&code&&l.zusaetze[code]!=null&&l.zusaetze[code]!==""
+    ?Number(l.zusaetze[code]):null;
+  return std+(eigen!=null?eigen:funktionsZusatz(fn,sd.funktionsZusaetze));}

@@ -88,7 +88,7 @@ function AbzugZeile({ l, bestaetigen, ablehnen, toast }) {
   );
 }
 
-export default function LohnabzuegeTab({ monat = null, bearbeiter, toast }) {
+export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche }) {
   const az = useLohnabzuege({ monat, bearbeiter });
   const summeOffen = az.offen.reduce((s, l) => s + (+l.betrag || 0), 0);
 
@@ -107,7 +107,8 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast }) {
         {az.laedt && <div className="hint">{tt("Wird geladen …")}</div>}
         {!az.laedt && !az.liste.length &&
           <div className="hint">{tt("Kein Abzug vorgeschlagen.")}</div>}
-        {az.liste.map((l) => (
+        {/* Bloc 11 : recherche globale par Mitarbeiter. */}
+        {az.liste.filter((l) => !suche || String(l.maName || l.name || "").toLowerCase().includes(String(suche).toLowerCase())).map((l) => (
           <AbzugZeile key={l.id} l={l} bestaetigen={az.bestaetigen} ablehnen={az.ablehnen} toast={toast} />
         ))}
       </div>

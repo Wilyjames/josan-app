@@ -219,3 +219,37 @@ describe("normSd — valeurs par défaut des Stammdaten", () => {
     expect(nd.zuschlaege.regeln).toHaveLength(4);
   });
 });
+
+// ============================================================
+//  Bloc 11 (mission 48) — le barème INDIVIDUEL de Lili :
+//  « Grundlohn : 15 € ; SI : +0 ; SA : +1 ; ATWS B : +2 … Ce sont des
+//  valeurs individuelles d'exemple. Ne les impose pas à tous. »
+// ============================================================
+describe("Bloc 11 — Grundlohn + Funktionszusatz INDIVIDUEL (Lili)", () => {
+  const SD = normSd({
+    mitarbeiter: [{ id: "lili", name: "Lili" }, { id: "tom", name: "Tom" }],
+    funktionsZusaetze: { 150: 0.5, 400: 1 }, // Zusätze GLOBAUX (SA +0.5, ATWS B +1)
+    loehne: {
+      lili: { std: 15, zusaetze: { "100 SI": 0, "150": 1, "ATWS-BED": 2 } }, // graphies mixtes
+      tom: { std: 14 }, // PAS de barème propre → global
+    },
+  });
+  it("Lili : Grundlohn 15 + SES Zusätze (SA +1, ATWS B +2, SI +0)", () => {
+    expect(rateFor(SD, "lili", "150 SA")).toBe(16);
+    expect(rateFor(SD, "lili", "400 ATWS B")).toBe(17);
+    expect(rateFor(SD, "lili", "100 SI"), "+0 explicite ≠ absent : bloque le global").toBe(15);
+  });
+  it("normSd re-cle le barème par CODE (graphies mixtes, ancienne écriture)", () => {
+    expect(SD.loehne.lili.zusaetze).toEqual({ 100: 0, 150: 1, 400: 2 });
+  });
+  it("« Ne les impose pas à tous » : Tom sans barème → Zusatz GLOBAL", () => {
+    expect(rateFor(SD, "tom", "150 SA")).toBe(14.5);
+    expect(rateFor(SD, "tom", "400 ATWS B")).toBe(15);
+    expect(rateFor(SD, "tom", "300 SAS"), "sans Zusatz global → Grundlohn nu").toBe(14);
+  });
+  it("un taux EXPLICITE garde la priorité sur tout", () => {
+    const SD2 = normSd({ ...SD, loehne: { ...SD.loehne,
+      lili: { ...SD.loehne.lili, "150 SA": 22 } } });
+    expect(rateFor(SD2, "lili", "150 SA"), "l'explicite DIT le total").toBe(22);
+  });
+});
