@@ -37,7 +37,7 @@ Statuts : `NON VÉRIFIÉ` · `DÉJÀ OPÉRATIONNEL` · `PARTIELLEMENT OPÉRATION
 | 24 | Module Unterkunft | TERMINÉ | voir journal | | | | | | 04.08.2026 | + n°77 (bug) |
 | 25 | Fahrgemeinschaft et Fuhrpark | TERMINÉ | voir journal | | | | | | 04.08.2026 | |
 | 26 | Aufgabenverwaltung | TERMINÉ | commentaires (nachrichten), pièces jointes (dateien/file:), organisation, calendrier | 7 statuts + historique + geprüft ; responsable (personne) ; collaborateurs ; sous-tâches ; 6 filtres ; UI commentaires/anhang côté Teamleiter | koordination/logic.js, repository.js, TeamleiterBereich.jsx + 2 fichiers de test | aucune | `npm test` | 1865/1865 ✓ (+14) | 05.08.2026 | rien retiré des menus (n°60) ; verworfen conservé (historique) |
-| 27 | Optimisation des menus | NON VÉRIFIÉ | | | | | | | | |
+| 27 | Optimisation des menus | SAUTÉ | | | | | | | 05.08.2026 | sauté sur ordre de Wilfrid (« non saute le block 27 », 05.08.2026) — ne PAS y revenir sans son signal |
 | 27b | Optimisation de chaque module (front+back) | NON VÉRIFIÉ | état des lieux 04.08 : chunk principal 3,9 MB (1,25 MB gzip) ; exceljs/jspdf/sharepoint/html2canvas déjà séparés ; modules max ln 7004 / kraftstoff 6434 lignes ; piste : lazy-load des grandes vues + fenêtre useMeineSchichten | | | | | | | repositionné n°59 : à la fin, avant le bloc final |
 | 28 | Tests globaux et recette finale | NON VÉRIFIÉ | | | | | | | | |
 | 29 | PDF du Mitarbeiterverlauf (template) | NON VÉRIFIÉ | | | | | | | | ajouté le 04.08 (Wortlaut 50) |

@@ -1352,12 +1352,32 @@ Termine et teste ce bloc avant le bloc 28.
 
 ---
 
-# BLOC 27b — OPTIMISATION DE CHAQUE MODULE (Wortlaut 58, repositionné par Wortlaut 59 : à la fin, avant le bloc final)
+# BLOC 27b — OPTIMISATION DE CHAQUE MODULE (Wortlaut 58, repositionné par Wortlaut 59 : à la fin, avant le bloc final ; précisé par Wortlaut 79)
 
 > Texte de Wilfrid, mot à mot : « et ajoute comme block sivant  l optimisation
 > de chaque module. en frontend comme backend »
 
+> Précision de Wilfrid du 05.08.2026, mot à mot (Wortlaut 79) : « pour
+> optimiser chaque menu tu connais le concept general de l app..tu connais
+> tout les anforderung en detail de chaque module..tu dois optimiser et te
+> rassurer que tout les modules fonctionnent normalement..s il ya pas de
+> trous..ou si  tout les donnees remontent dans le module..pour finir un
+> module..u vas incventer 50 scenario par module qui vont simuler tout le
+> concept et voir si tout repond normalement..si letest echoue tu corrige
+> jusqua ce que ca marche.. »
+
+> Deuxième précision du 05.08.2026, mot à mot (Wortlaut 80) : « le but du
+> test c est aussi de voir si l application peut tenir dans les conditions
+> d utilisation reel..que l interconnection entre chaque profile et
+> mitarbeiter fonctonne..que lesconcept de chaque profile marche tres bien
+> et reponde..en front end comme back end..qu il yai pas de trous..etc »
+
 Optimiser chaque module de l'application, en frontend comme en backend.
+Pour FINIR un module : 50 scénarios simulant tout le concept du module
+(selon ses Anforderungen en détail) — pas de trous, toutes les données
+remontent ; si un test échoue, corriger jusqu'à ce que ça marche.
+Les scénarios simulent les CONDITIONS RÉELLES (volumes réalistes,
+enchaînements complets) et l'INTERCONNEXION entre profils et Mitarbeiter.
 
 Termine et teste ce bloc avant le bloc 28 (le bloc final).
 

@@ -930,6 +930,32 @@ Lohn (automatisch)→Konditionen pour ÜZ/NZ/SZ/FZ % ; →Büro pour Fixgehalt/S
    magasins). Corriger : paralléliser/regrouper les écritures, feedback
    à l'écran, aucune attente infinie.]
 
+« non saute le block 27 » (05.08.2026, après clôture du Bloc 26)
+
+[→ (78) LE BLOC 27 (OPTIMISATION DES MENUS) EST SAUTÉ.
+   Ordre direct de Wilfrid : ne pas exécuter le bloc 27. La chaîne
+   continue au bloc 27b. Ne pas y revenir sans son signal.]
+
+« pour optimiser chaque menu tu connais le concept general de l app..tu connais tout les anforderung en detail de chaque module..tu dois optimiser et te rassurer que tout les modules fonctionnent normalement..s il ya pas de trous..ou si  tout les donnees remontent dans le module..pour finir un module..u vas incventer 50 scenario par module qui vont simuler tout le concept et voir si tout repond normalement..si letest echoue tu corrige jusqua ce que ca marche.. » (05.08.2026, ouverture du Bloc 27b)
+
+[→ (79) BLOC 27b PRÉCISÉ : 50 SCÉNARIOS PAR MODULE, CORRIGER JUSQU'À CE QUE ÇA MARCHE.
+   Optimiser chaque module = se rassurer que TOUT fonctionne normalement :
+   pas de trous, toutes les données remontent dans le module. Pour FINIR
+   un module : inventer 50 scénarios par module qui simulent tout le
+   concept (les Anforderungen en détail) et vérifier que tout répond
+   normalement. Si un test échoue → corriger jusqu'à ce que ça marche.]
+
+« le but du test c est aussi de voir si l application peut tenir dans les conditions d utilisation reel..que l interconnection entre chaque profile et mitarbeiter fonctonne..que lesconcept de chaque profile marche tres bien et reponde..en front end comme back end..qu il yai pas de trous..etc » (05.08.2026, en cours de Bloc 27b)
+
+[→ (80) LES SCÉNARIOS DU 27b SIMULENT LES CONDITIONS RÉELLES ET
+   L'INTERCONNEXION ENTRE PROFILS.
+   Le but du test : voir si l'application TIENT dans les conditions
+   d'utilisation réelles (volumes réalistes, enchaînements complets) ;
+   que l'INTERCONNEXION entre chaque profil et les Mitarbeiter fonctionne
+   (ce qu'un profil décide se répercute chez les autres) ; que le concept
+   de chaque profil marche très bien et réponde — en frontend comme en
+   backend ; qu'il n'y ait pas de trous.]
+
 [→ (74) MEDIZINISCHE UNTERLAGEN : TOUT EST LÖSCHBAR.
    Les documents médicaux (Art. 9 DSGVO) doivent aussi pouvoir être
    supprimés — bouton löschen sur chaque pièce, avec confirmation, accès

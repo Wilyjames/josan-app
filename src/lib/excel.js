@@ -6,6 +6,10 @@ import { ROLLEN_DEF } from "./roles.js";
 import { emptyBlock, weekEinsaetze } from "./woche.js";
 
 // ---------- Excel Import (liest auch A=Ansprechpartner, R=Treffpunkt) ----------
+// Bloc 27b : App.jsx charge ce fichier À LA DEMANDE (import dynamique) —
+// xlsx sort ainsi du chunk principal. leseWorkbook évite à l'appelant
+// d'importer xlsx lui-même.
+export const leseWorkbook=(buf)=>XLSX.read(buf,{type:"array",cellDates:true});
 export const cellV=(ws,a)=>ws[a]?(ws[a].v??ws[a].w??""):"";
 export const addr=(c,r)=>XLSX.utils.encode_cell({c:c-1,r:r-1});
 export const vv=(ws,c,r)=>clean(cellV(ws,addr(c,r)));

@@ -4,7 +4,6 @@
 //  Couleurs+CSS -> ./styles.js   ·   Traductions -> ./i18n.js
 // ============================================================
 import React from "react";
-import * as XLSX from "xlsx";
 import { C, css } from "../styles.js";
 import { LOGO } from "../lib/logo.js";
 import { LANG, tt, ttFor, LANGS, setActiveLang, activeLocale } from "../i18n.js";
@@ -43,27 +42,23 @@ import { stornoNotifikationen, materialGeplantNotif, istStornoStatus, schichtZuw
 import { sicheresZiel } from "../modules/notifications/logic.js";
 import { useBestaetigung, useUnbestaetigt, SchichtBestaetigung, GanzeWocheLeiste, UnbestaetigtBoard, seedeDemoBestaetigung, bestaetigungRepository, sKey as bstKey, schnappschuss as bstSchnappschuss, alleSchichtenVon as bstAlleSchichten } from "../modules/bestaetigung/index.js";
 import { rueckRepository } from "../modules/bestaetigung/repository.js";
-import { KraftstoffBereich, KraftstoffLeitstand, MitAutoRecap, useLeitstand, useLeitstandBadge, seedeDemoKraftstoff, wocheDynamisch, besondereFahrten, schichtTag, FUELREQ_KEY, kraftstoffProBaustelle, baustellenkaesten, pauschalKraftstoff, fuelPrognose, KraftstoffWaechter } from "../modules/kraftstoff/index.js";
-import { DatencenterView } from "../modules/datencenter/index.js";
+import { MitAutoRecap, useLeitstand, useLeitstandBadge, seedeDemoKraftstoff, wocheDynamisch, besondereFahrten, schichtTag, FUELREQ_KEY, kraftstoffProBaustelle, baustellenkaesten, pauschalKraftstoff, fuelPrognose, KraftstoffWaechter } from "../modules/kraftstoff/index.js";
 import { lnAnfrageRepository } from "../modules/ln/anfrageRepository.js";
-import { SakraLnBereich, LnManagementView, seedeDemoLn, seedeDemoLnManagement, seedeDemoSakraKanal, istSakra, istLnPflichtig, tankbelegDateien, lnManagementRepository, TANKBELEG_ZUORDNUNG_QK } from "../modules/ln/index.js";
-import { MaChatSchichten, seedeDemoChat, chatRepository } from "../modules/chat/index.js";
-import { BaustellenPostfach, seedeDemoDateien } from "../modules/dateien/index.js";
-import { FuhrparkBereich, FuhrparkWaechter, FahrzeugProtokollSheet, useFuhrpark, fuehrerscheinStatus } from "../modules/fuhrpark/index.js";
-import { VerwaltungBereich, seedeDemoVerwaltung, useVerwaltung, maPlanbar, funktionenVon, PRUEF_LABEL } from "../modules/verwaltung/index.js";
+import { seedeDemoLn, seedeDemoLnManagement, seedeDemoSakraKanal, istSakra, istLnPflichtig, tankbelegDateien, lnManagementRepository, TANKBELEG_ZUORDNUNG_QK } from "../modules/ln/index.js";
+import { seedeDemoChat, chatRepository } from "../modules/chat/index.js";
+import { seedeDemoDateien } from "../modules/dateien/index.js";
+import { FuhrparkWaechter, FahrzeugProtokollSheet, useFuhrpark, fuehrerscheinStatus } from "../modules/fuhrpark/index.js";
+import { seedeDemoVerwaltung, useVerwaltung, maPlanbar, funktionenVon, PRUEF_LABEL } from "../modules/verwaltung/index.js";
 // Cahier §9 (Bloc 3) : les deux modules qui n'existaient pas.
-import { UnterkunftBereich, unterkunftRepository, UNTERKUNFT_QK, maUnterkunftAm } from "../modules/unterkunft/index.js";
-import { FahrgemeinschaftBereich } from "../modules/fahrgemeinschaft/index.js";
-import { StatistikBereich, seedeDemoStatistik } from "../modules/statistik/index.js";
-import { LohnBereich, seedeDemoLohn } from "../modules/lohn/index.js";
-import { TeamleiterBereich, GfCockpit, seedeDemoKoordination } from "../modules/koordination/index.js";
-import { TodoEcke } from "../modules/todo/index.js";
-import { StellungnahmeBereich, StellungnahmeBanner, seedeDemoNotation } from "../modules/notation/index.js";
-import { DiagnoseView, installFehlerCapture, seedeDemoDiagnose, ladeDiagnose } from "../modules/diagnose/index.js";
-import { SonstigeAntraegeBereich, MaSonstigeAntraege, seedeDemoSonstigeAntraege } from "../modules/antraege/index.js";
-import { SchwarzesBrett, MaAnschlaege, seedeDemoAnschlaege, anschlaegeRepository } from "../modules/anschlaege/index.js";
-import { materialVerlauf, materialDokumentVerlauf, verlaufFiltern, stornoMaterial, periodenLabel as matPeriodenLabel, periodenKey as matPeriodenKey, useMaterial, seedeDemoMaterial, lagerInventar, inventarRadar, inventarKennzahlen, MAT_KATEGORIEN, MAT_LAGER, artikelLager, matLagerIcon, matKategorieLabel, MaterialVerfolgung, MaterialMaBereich, MaterialWaechter, materialEngpass, meinMaterial, materialPlanStatus, artikelStand, offeneRueckgaben } from "../modules/material/index.js";
-import { parseWorkbook, exportWorkbook, parseRegister, exportBaukastenExcel } from "../lib/excel.js";
+import { unterkunftRepository, UNTERKUNFT_QK, maUnterkunftAm } from "../modules/unterkunft/index.js";
+import { seedeDemoStatistik } from "../modules/statistik/index.js";
+import { seedeDemoLohn } from "../modules/lohn/index.js";
+import { seedeDemoKoordination } from "../modules/koordination/index.js";
+import { StellungnahmeBanner, seedeDemoNotation } from "../modules/notation/index.js";
+import { installFehlerCapture, seedeDemoDiagnose, ladeDiagnose } from "../modules/diagnose/index.js";
+import { seedeDemoSonstigeAntraege } from "../modules/antraege/index.js";
+import { seedeDemoAnschlaege, anschlaegeRepository } from "../modules/anschlaege/index.js";
+import { materialVerlauf, materialDokumentVerlauf, verlaufFiltern, stornoMaterial, periodenLabel as matPeriodenLabel, periodenKey as matPeriodenKey, useMaterial, seedeDemoMaterial, lagerInventar, inventarRadar, inventarKennzahlen, MAT_KATEGORIEN, MAT_LAGER, artikelLager, matLagerIcon, matKategorieLabel, MaterialWaechter, materialEngpass, meinMaterial, materialPlanStatus, artikelStand, offeneRueckgaben } from "../modules/material/index.js";
 import { AUSGABE_TYPEN, FIN_DEF, normFin, KM_EINHEIT, KM_KAT, isRegStorno, buildGeld, calcFuelWeek, kostenmodellRechnen } from "../lib/geld.js";
 import { baustellenLoeschplan, baustelleSidecarsLoeschen } from "../lib/baustelleCascade.js";
 import { VERTRAGSARTEN, STEUERKLASSEN, UEBERZEIT_REGELN, ueberzeitRegelLabel } from "../lib/vertrag.js";
@@ -73,6 +68,40 @@ import { globalDemoStatus } from "../modules/demo/global.js";
 
 
 const {useState,useMemo,useRef,useEffect,useCallback}=React;
+
+// ============================================================
+//  Bloc 27b (Wortlaut 58/79) : OPTIMISATION FRONTEND — les écrans de
+//  module se chargent À LA DEMANDE (React.lazy). Le shell démarre léger,
+//  chaque profil ne télécharge que ses vues. Aucune fonction retirée
+//  (n°60 : menus sacrés) — seul le MOMENT du chargement change.
+// ============================================================
+const faul=(lade)=>{const L=React.lazy(lade);
+  const F=(props)=><React.Suspense fallback={<div className="hint">{tt("Wird geladen …")}</div>}><L {...props}/></React.Suspense>;
+  return F;};
+const KraftstoffBereich=faul(()=>import("../modules/kraftstoff/components/KraftstoffBereich.jsx"));
+const KraftstoffLeitstand=faul(()=>import("../modules/kraftstoff/components/KraftstoffLeitstand.jsx"));
+const DatencenterView=faul(()=>import("../modules/datencenter/components/DatencenterView.jsx"));
+const SakraLnBereich=faul(()=>import("../modules/ln/components/SakraLnBereich.jsx"));
+const LnManagementView=faul(()=>import("../modules/ln/components/LnManagementView.jsx"));
+const MaChatSchichten=faul(()=>import("../modules/chat/components/MaChatSchichten.jsx"));
+const BaustellenPostfach=faul(()=>import("../modules/dateien/components/BaustellenPostfach.jsx"));
+const FuhrparkBereich=faul(()=>import("../modules/fuhrpark/components/FuhrparkBereich.jsx"));
+const VerwaltungBereich=faul(()=>import("../modules/verwaltung/components/VerwaltungBereich.jsx"));
+const UnterkunftBereich=faul(()=>import("../modules/unterkunft/components/UnterkunftBereich.jsx"));
+const FahrgemeinschaftBereich=faul(()=>import("../modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx"));
+const StatistikBereich=faul(()=>import("../modules/statistik/components/StatistikBereich.jsx"));
+const LohnBereich=faul(()=>import("../modules/lohn/components/LohnBereich.jsx"));
+const TeamleiterBereich=faul(()=>import("../modules/koordination/components/TeamleiterBereich.jsx"));
+const GfCockpit=faul(()=>import("../modules/koordination/components/GfCockpit.jsx"));
+const TodoEcke=faul(()=>import("../modules/todo/components/TodoEcke.jsx"));
+const StellungnahmeBereich=faul(()=>import("../modules/notation/components/StellungnahmeBereich.jsx"));
+const DiagnoseView=faul(()=>import("../modules/diagnose/components/DiagnoseView.jsx"));
+const SonstigeAntraegeBereich=faul(()=>import("../modules/antraege/components/SonstigeAntraegeBereich.jsx"));
+const MaSonstigeAntraege=faul(()=>import("../modules/antraege/components/MaSonstigeAntraege.jsx"));
+const SchwarzesBrett=faul(()=>import("../modules/anschlaege/components/SchwarzesBrett.jsx"));
+const MaAnschlaege=faul(()=>import("../modules/anschlaege/components/MaAnschlaege.jsx"));
+const MaterialVerfolgung=faul(()=>import("../modules/material/components/MaterialVerfolgung.jsx"));
+const MaterialMaBereich=faul(()=>import("../modules/material/components/MaterialMaBereich.jsx"));
 
 // ---------- V13: Sprachen (DE Standard · FR · EN · TR · PL · RO) ----------
 
@@ -607,7 +636,10 @@ export default function App({account,onSignOut}={}){
     setWi(weeks.findIndex(x=>x.tag===tag));toast("Woche kopiert → "+tag);return nd;});};
 
   const loadFile=(f)=>{const rd=new FileReader();
-    rd.onload=async(e)=>{try{const wb=XLSX.read(e.target.result,{type:"array",cellDates:true});
+    rd.onload=async(e)=>{try{
+      // Bloc 27b : xlsx + parseur chargés à la demande (hors chunk principal).
+      const {leseWorkbook,parseWorkbook}=await import("../lib/excel.js");
+      const wb=leseWorkbook(e.target.result);
       const p=parseWorkbook(wb);if(!p.weeks.length)throw new Error("Keine Wochenblätter gefunden");
       const oldSd=data?.stammdaten;const merged=p.stammdaten;
       if(oldSd){merged.dispoPin=oldSd.dispoPin||"2026";merged.loehne=oldSd.loehne||{};merged.psa=oldSd.psa||{};
@@ -757,7 +789,7 @@ export default function App({account,onSignOut}={}){
       dispoProfiles={dispoProfiles} setDispoProfiles={setDispoProfiles}
       dispoMsgs={dispoMsgs} setDispoMsgs={setDispoMsgs} showroom={showroom} setShowroom={setShowroom}
       updateWeek={updateWeek} addWeek={addWeek} copyWeek={copyWeek}
-      onExport={()=>{exportWorkbook(data);toast(tt("Excel exportiert"));}} onImport={()=>fileRef.current.click()}
+      onExport={async()=>{const {exportWorkbook}=await import("../lib/excel.js");exportWorkbook(data);toast(tt("Excel exportiert"));}} onImport={()=>fileRef.current.click()}
       onViewAsMa={setViewAsMa}
       onHome={()=>{if(onSignOut)onSignOut();else{setScreen("landing");setSession(null);}}}/>}
     {screen==="ma"&&data&&<MA {...shared} name={session.name}
@@ -2124,7 +2156,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       {!nurLesen&&<button className="btn-ghost" onClick={()=>copyWeek(wi)}>{I.copy}<span>{tt("Woche kopieren → +7")} {tt("Tage")}</span></button>}
       <button className="btn-ghost" onClick={()=>window.print()}>{I.print}<span>{tt("Drucken")}</span></button>
       <button className="btn-ghost" onClick={()=>printEinsatzplan(week)}>📄<span>{tt("Plan als PDF")}</span></button>
-      {!nurLesen&&<button className="btn-ghost" onClick={()=>exportBaukastenExcel(data,toast)}>📊<span>{tt("Excel (Baukasten)")}</span></button>}
+      {!nurLesen&&<button className="btn-ghost" onClick={async()=>{const {exportBaukastenExcel}=await import("../lib/excel.js");exportBaukastenExcel(data,toast);}}>📊<span>{tt("Excel (Baukasten)")}</span></button>}
       <div className="conf-pill" title={tt("Nur grün bestätigte Schichten zählen in die bestätigten Stunden")}>✓ {best.bilanz.gruen}/{withE.length} {tt("bestätigt")} · {fmtH(best.bilanz.minuten)} h</div>
       {!nurLesen&&<div className="addweek"><input type="date" className="inp" value={newMon} onChange={e=>setNewMon(e.target.value)}/>
         <button className="btn-ghost" disabled={!newMon} onClick={()=>{addWeek(newMon)?toast(tt("Woche angelegt")):toast(tt("Woche existiert schon"),"warn");setNewMon("");}}>{tt("+ Woche")}</button></div>}
@@ -4030,7 +4062,9 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
     setFin({...F,kostenmodell:[...F.kostenmodell,{...nk,id:uid(),betrag:+nk.betrag}]});setNk({...nk,betrag:""});toast(tt("Pauschale angelegt"));};
   const upReg=(e)=>{const f=e.target.files&&e.target.files[0];if(!f)return;
     const rd=new FileReader();
-    rd.onload=(ev)=>{try{const wb=XLSX.read(ev.target.result,{type:"array",cellDates:true});
+    rd.onload=async(ev)=>{try{
+      const {leseWorkbook,parseRegister}=await import("../lib/excel.js");
+      const wb=leseWorkbook(ev.target.result);
       const rows=parseRegister(wb);
       if(!rows.length)throw new Error("Keine Rechnungszeilen erkannt");
       const alt=((rechnreg&&rechnreg.rows)||[]).length;
