@@ -30,7 +30,7 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [], b
   };
   const q = useQuery({ queryKey: UNTERKUNFT_QK, queryFn: () => unterkunftRepository.liste() });
   const unterkuenfte = useMemo(() => q.data || [], [q.data]);
-  const [form, setForm] = useState({ name: "", adresse: "", baustelle: "", entfernungKm: "", plaetze: "", kostenMonat: "", vertragsBeginn: "", vertragsEnde: "" });
+  const [form, setForm] = useState({ name: "", adresse: "", baustelle: "", entfernungKm: "", plaetze: "", kostenMonat: "", vertragsBeginn: "", vertragsEnde: "", kontakt: "", eigentuemer: "", notiz: "" });
   const [beleg, setBeleg] = useState(null);     // { unterkunftId, wer, von, bis }
   const [zahlung, setZahlung] = useState(null); // { unterkunftId, monat, betrag }
 
@@ -43,7 +43,7 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [], b
   const anlegen = async () => {
     try {
       await unterkunftRepository.anlegen(form, akteur);
-      setForm({ name: "", adresse: "", baustelle: "", entfernungKm: "", plaetze: "", kostenMonat: "", vertragsBeginn: "", vertragsEnde: "" });
+      setForm({ name: "", adresse: "", baustelle: "", entfernungKm: "", plaetze: "", kostenMonat: "", vertragsBeginn: "", vertragsEnde: "", kontakt: "", eigentuemer: "", notiz: "" });
       toast && toast(tt("Unterkunft angelegt ✓"));
     } catch (e) { toast && toast(e.message, "err"); }
   };
@@ -125,7 +125,12 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [], b
                 <div className="fns">{u.adresse || "—"}
                   {u.baustelle ? ` · ${tt("Baustelle")}: ${u.baustelle}` : ""}
                   {u.entfernungKm ? ` · ${u.entfernungKm} km` : ""}
-                  {(u.vertragsBeginn || u.vertragsEnde) ? ` · ${tt("Vertrag")} ${u.vertragsBeginn || "…"} → ${u.vertragsEnde || tt("offen")}` : ""}</div>
+                  {(u.vertragsBeginn || u.vertragsEnde) ? ` · ${tt("Vertrag")} ${u.vertragsBeginn || "…"} → ${u.vertragsEnde || tt("offen")}` : ""}
+                  {/* Bloc 24 : places libres, contact, propriétaire, remarques. */}
+                  {u.plaetze > 0 ? ` · ${Math.max(0, u.plaetze - belegt.length)} ${tt("Plätze frei")}` : ""}
+                  {u.kontakt ? ` · ☎ ${u.kontakt}` : ""}
+                  {u.eigentuemer ? ` · ${tt("Eigentümer")}: ${u.eigentuemer}` : ""}
+                  {u.notiz ? ` · 📝 ${u.notiz}` : ""}</div>
 
                 {/* ---- Occupations : périodes RÉGLABLES, noms libres ---- */}
                 {(u.belegungen || []).length > 0 &&
@@ -238,6 +243,10 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [], b
                 <input className="inp" type="date" value={form.vertragsBeginn} onChange={(e) => setForm({ ...form, vertragsBeginn: e.target.value })} /></label>
               <label className="fns">{tt("bis")}{" "}
                 <input className="inp" type="date" value={form.vertragsEnde} onChange={(e) => setForm({ ...form, vertragsEnde: e.target.value })} /></label>
+              {/* Bloc 24 : coordonnées, propriétaire, remarques. */}
+              <input className="inp" style={{ minWidth: 180 }} placeholder={tt("Kontakt (Tel./E-Mail)")} value={form.kontakt} onChange={(e) => setForm({ ...form, kontakt: e.target.value })} />
+              <input className="inp" style={{ minWidth: 160 }} placeholder={tt("Eigentümer")} value={form.eigentuemer} onChange={(e) => setForm({ ...form, eigentuemer: e.target.value })} />
+              <input className="inp" style={{ minWidth: 200 }} placeholder={tt("Bemerkungen")} value={form.notiz} onChange={(e) => setForm({ ...form, notiz: e.target.value })} />
               <button className="btn-prim" style={{ width: "auto" }} onClick={anlegen}>{tt("Anlegen")}</button>
             </div>
           </div>

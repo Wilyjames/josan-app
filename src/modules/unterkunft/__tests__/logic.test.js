@@ -190,3 +190,41 @@ describe("le repository — chaque acte tracé (cahier §1)", () => {
     await expect(unterkunftRepository.belegen(u.id, { maId: "m1" }, "X")).rejects.toThrow(/von/);
   });
 });
+
+// ============================================================
+//  Bloc 24 — le module gère TOUS les champs de la mission et détecte
+//  aussi les Unterkünfte INUTILES (vides ET sans chantier actif).
+// ============================================================
+describe("Bloc 24 — champs complets et détection « nutzlos »", () => {
+  it("kontakt, eigentümer, remarques et documents sont persistés", async () => {
+    const u = await unterkunftRepository.anlegen({
+      name: "Pension Adler", adresse: "Bahnhofstr. 2, 67346 Speyer",
+      plaetze: 6, kostenMonat: 900,
+      kontakt: "0176 555 001 / adler@mail.de", eigentuemer: "Fam. Adler",
+      notiz: "Frühstück inklusive", dateien: ["f-vertrag-1"],
+    }, "Verwaltung");
+    expect(u.kontakt).toBe("0176 555 001 / adler@mail.de");
+    expect(u.eigentuemer).toBe("Fam. Adler");
+    expect(u.notiz).toBe("Frühstück inklusive");
+    expect(u.dateien).toEqual(["f-vertrag-1"]);
+  });
+
+  it("nutzlos : vide ET sans chantier actif — distinct de « unnoetig » et de « leer »", () => {
+    const leerOhne = { id: "u9", name: "Leer & ohne", plaetze: 4, kostenMonat: 800,
+      baustelle: "", belegungen: [] };
+    const leerInaktiv = { id: "u8", name: "Leer & inaktiv", plaetze: 4, kostenMonat: 700,
+      baustelle: "Alte Baustelle", belegungen: [] };
+    const belegtInaktiv = { id: "u7", name: "Belegt & inaktiv", plaetze: 4, kostenMonat: 700,
+      baustelle: "Alte Baustelle",
+      belegungen: [{ maId: "m1", name: "Lili", von: "2026-01-01", bis: "" }] };
+    const funde = verschwendung([leerOhne, leerInaktiv, belegtInaktiv],
+      { datum: new Date("2026-08-04"), baustellenAktiv: ["Speyer Bf"] });
+    const typen = (id) => funde.filter((f) => f.unterkunftId === id).map((f) => f.typ);
+    expect(typen("u9"), "① vide sans chantier → leer + nutzlos").toEqual(
+      expect.arrayContaining(["leer", "nutzlos"]));
+    expect(typen("u8"), "② vide + chantier inactif → aussi unnoetig").toEqual(
+      expect.arrayContaining(["leer", "unnoetig", "nutzlos"]));
+    expect(typen("u7"), "③ occupée : unnoetig oui, nutzlos NON").toContain("unnoetig");
+    expect(typen("u7")).not.toContain("nutzlos");
+  });
+});

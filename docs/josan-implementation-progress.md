@@ -854,3 +854,34 @@ statut du jour (Blocs 20–22) ; stock corrigé via Rückgabe-fällig
 Preuves : 1852/1852 (+2 : normal→Vorschlag, storniert/Ausfall bezahlt/
 unbezahlt→rien ; geplanteAusgabe null sur jour annulé, l'historique
 stornoMaterial reste listé), eslint propre, build, deploy.
+
+### BLOC 24 — Module Unterkunft · TERMINÉ le 04.08.2026 (+ n°77 bug)
+
+**Exigences du bloc, mot à mot** : voir docs/MISSION-BLOECKE.md BLOC 24 —
+récitées intégralement à l'ouverture et à la clôture dans la conversation :
+module Unterkunft relié à l'Einsatzplanung ; 17 champs (nom→remarques) ;
+colonne 🏠 au plan (Unterkunft, période, Baustelle, date de fin,
+problèmes) ; détections vides/sous-utilisées/sans Baustelle active/
+inutiles/bientôt expirées.
+
+**Fait** : EXISTAIT — module complet (cahier Bloc 3 : belegungen von–bis,
+auslastung, kostenJeKopf, zahlungen+zahlungsStand, distance auto n°47,
+colonne 🏠 setzen par jour/MA, détections leer/unterbelegt/unnoetig/
+vertrag_endet+abgelaufen, doppelBelegungen). COMPLÉTÉ :
+1. CHAMPS : kontakt (coordonnées), eigentuemer, notiz (remarques),
+   dateien (documents) au repository + formulaire + carte (avec
+   « n Plätze frei » affiché).
+2. COLONNE 🏠 : le tooltip dit désormais les CINQ infos — Unterkunft,
+   Zeitraum (von–bis de la belegung), Baustelle, Vertragsende, ⚠
+   problème (Vertrag abgelaufen / endet in n Tagen).
+3. DÉTECTION « NUTZLOS » : vide ET sans chantier actif (ou sans
+   chantier) — distincte de leer/unnoetig.
+n°77 BUG (ordre en route) : LA SUPPRESSION MANUELLE D'UNE BAUSTELLE
+était lente/muette — la cascade faisait ~30 lectures + ~30 écritures KV
+EN SÉRIE. Correction : toutes les lectures en UN Promise.all (cache
+lese), écritures collectées puis vidées d'un coup, fils de chat lus/
+écrits par phases parallèles, fichiers en parallèle, writeWeek du
+nettoyage admin parallélisé, toast « wird gelöscht … » immédiat.
+Transformations inchangées — les tests de cascade passent tels quels.
+Preuves : 1854/1854 (+2 : champs persistés ; nutzlos vs leer/unnoetig
+sur 3 cas), eslint propre, build, deploy.

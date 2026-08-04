@@ -77,10 +77,17 @@ export function verschwendung(unterkuenfte, { datum = new Date(), baustellenAkti
       funde.push({ typ: "unterbelegt", unterkunftId: u.id, name: u.name,
         belegt, plaetze: +u.plaetze, kostenJeKopf: kostenJeKopf(u, heute),
         text: `${u.name}: ${belegt}/${u.plaetze} belegt — ${kostenJeKopf(u, heute)} € je Kopf` });
-    // ③ INUTILE : son chantier n'existe plus au plan.
+    // ③ SANS BAUSTELLE ACTIVE : son chantier n'existe plus au plan.
     if (aktiv && clean(u.baustelle) && !aktiv.has(clean(u.baustelle).toLowerCase()))
       funde.push({ typ: "unnoetig", unterkunftId: u.id, name: u.name, baustelle: u.baustelle,
         text: `${u.name}: Baustelle „${u.baustelle}" ist nicht mehr im Plan` });
+    // ③b Bloc 24 : INUTILE — vide ET sans chantier actif (ou sans chantier
+    //     du tout) : elle ne sert à rien ni à personne.
+    if (kosten > 0 && belegt === 0
+      && (!clean(u.baustelle) || (aktiv && !aktiv.has(clean(u.baustelle).toLowerCase()))))
+      funde.push({ typ: "nutzlos", unterkunftId: u.id, name: u.name,
+        kostenMonat: kosten,
+        text: `${u.name}: nutzlos — leer und ohne aktive Baustelle (${kosten} €/Monat)` });
     // ④ CONTRAT QUI EXPIRE : décider avant l'échéance, pas après.
     if (u.vertragsEnde) {
       const rest = Math.round((new Date(u.vertragsEnde + "T00:00:00") - new Date(heute + "T00:00:00")) / 86400000);

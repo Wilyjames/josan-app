@@ -1703,6 +1703,8 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     plan.refs.forEach((r)=>{const w=data.weeks.find(x=>x.tag===r.weekTag);const b=w&&w.blocks[r.bi];
       (b&&b.pers||[]).forEach(p=>(p.perDay||[]).forEach(pd=>{const n=clean(pd.gemeldet)||clean(pd.abgerechnet);if(n)maNamen.add(n);}));});
     try{
+      // n°77 : feedback immédiat — la cascade travaille, l'écran le dit.
+      toast(`⏳ ${titel} ${tt("wird gelöscht …")}`);
       const erg=await baustelleSidecarsLoeschen(plan,{wer:drole||"Disposition",grund:"Baustelle im Einsatzplan gelöscht"});
       const proWoche={};plan.refs.forEach(r=>(proWoche[r.weekTag]||(proWoche[r.weekTag]=new Set())).add(r.bi));
       data.weeks.forEach((w,i)=>{const ids=proWoche[w.tag];if(ids)updateWeek(i,nw=>{nw.blocks=nw.blocks.filter((_,idx)=>!ids.has(idx));});});
@@ -2018,9 +2020,22 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                     du module, setzen manuel par jour et par homme. Choisir un
                     logement ferme proprement la période d'un autre (déménagé). */}
                 <td className="c">{(()=>{const uh=nmw&&dd?maUnterkunftAm(unterkuenfte,nmw,dd):null;
+                  // Bloc 24 : la colonne 🏠 dit TOUT — Unterkunft, période,
+                  // Baustelle, date de fin, problèmes éventuels.
+                  const uhTitel=(()=>{if(!uh)return tt("Keine Unterkunft an diesem Tag");
+                    const u=uh.unterkunft,b=uh.belegung||{};
+                    const heute=isoDay(new Date());let problem="";
+                    if(u.vertragsEnde&&u.vertragsEnde<heute)problem=tt("Vertrag abgelaufen");
+                    else if(u.vertragsEnde){const rest=Math.round((new Date(u.vertragsEnde+"T00:00:00")-new Date(heute+"T00:00:00"))/86400000);
+                      if(rest<=60)problem=tt("Vertrag endet in")+" "+rest+" "+tt("Tagen");}
+                    return `🏠 ${u.name}${u.adresse?" · "+u.adresse:""}`
+                      +` · ${tt("Zeitraum")}: ${b.von||"?"} – ${b.bis||tt("offen")}`
+                      +` · ${tt("Baustelle")}: ${u.baustelle||"—"}`
+                      +` · ${tt("Vertragsende")}: ${u.vertragsEnde||"—"}`
+                      +(problem?` · ⚠ ${problem}`:"");})();
                   return(<select className="k2-in cell" style={{minWidth:78}} disabled={nurLesen||!nmw||!dd}
                     value={(uh&&uh.unterkunft.id)||""}
-                    title={uh?uh.unterkunft.name+(uh.unterkunft.adresse?" · "+uh.unterkunft.adresse:""):tt("Keine Unterkunft an diesem Tag")}
+                    title={uhTitel}
                     onChange={async e=>{try{
                       const maId=(data.stammdaten.mitarbeiter.find(x=>x.name===nmw)||{}).id||null;
                       await unterkunftRepository.tagSetzen({maId,name:nmw,datum:isoDay(dd),unterkunftId:e.target.value||null},DROLE_LABEL[drole]||"Einsatzplanung");

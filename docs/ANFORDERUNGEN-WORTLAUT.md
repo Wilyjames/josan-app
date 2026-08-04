@@ -921,6 +921,15 @@ Lohn (automatisch)→Konditionen pour ÜZ/NZ/SZ/FZ % ; →Büro pour Fixgehalt/S
    depuis la Schicht), et tout passe par la validation structurelle
    (adresseGenau) PUIS géographique (Nominatim DE, Bloc 17).]
 
+« le löschung d un baustelle manuellement ne marche pas ou prend enormement de temps..ce n est pas normal » (04.08.2026, en cours de Bloc 24)
+
+[→ (77) LA SUPPRESSION MANUELLE D'UNE BAUSTELLE DOIT ÊTRE RAPIDE ET FIABLE.
+   Bug signalé : le löschen manuel d'une Baustelle ne marche pas ou
+   prend énormément de temps. Cause à chercher dans la cascade
+   (baustelleCascade — appels KV séquentiels sur des dizaines de
+   magasins). Corriger : paralléliser/regrouper les écritures, feedback
+   à l'écran, aucune attente infinie.]
+
 [→ (74) MEDIZINISCHE UNTERLAGEN : TOUT EST LÖSCHBAR.
    Les documents médicaux (Art. 9 DSGVO) doivent aussi pouvoir être
    supprimés — bouton löschen sur chaque pièce, avec confirmation, accès

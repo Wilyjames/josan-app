@@ -33,6 +33,9 @@ const _roh = {
       baustelle: daten.baustelle || "", entfernungKm: +daten.entfernungKm || 0,
       plaetze: +daten.plaetze || 0, kostenMonat: +daten.kostenMonat || 0,
       vertragsBeginn: daten.vertragsBeginn || "", vertragsEnde: daten.vertragsEnde || "",
+      // Bloc 24 : coordonnées (contact), propriétaire, remarques, documents.
+      kontakt: daten.kontakt || "", eigentuemer: daten.eigentuemer || "",
+      notiz: daten.notiz || "", dateien: Array.isArray(daten.dateien) ? daten.dateien : [],
       belegungen: [], zahlungen: [], ts: new Date().toISOString() };
     const alt = await _roh.liste();
     await sSet(UNTERKUNFT_KEY, { unterkuenfte: [...alt, u] });
