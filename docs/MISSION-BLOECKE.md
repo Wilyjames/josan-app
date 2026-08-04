@@ -904,7 +904,25 @@ Termine et teste ce bloc avant le bloc 16.
 
 ---
 
-# BLOC 16 — TANK-ANFRAGE ET PLUSIEURS PDF
+# BLOC 15b — TEMPLATES / PDF DU NACHWEIS (ajouté le 04.08.2026, Wortlaut 66)
+
+> Texte de Wilfrid, mot à mot : « voici par exemple un template pour un
+> mitarbeiter..c est comme ca que ca doit etre rempli..comprend cela en
+> profondeur prceque tu dois le remplir de cette facon.. ajoute un block
+> uniquement pour les template..pdf..t dois vraiment comprendre comment le
+> replir..ajoute ca comme block que tu fera quand le module lohnt est pesque
+> completement fini »
+
+Références : docs/vorlagen/Vorlage_Nachweis_leer.pdf (template vide, n°38/50),
+docs/vorlagen/2026-Nachweis-Beispiel-Abdullahi.xls (exemple REMPLI, n°66),
+docs/VORLAGE-NACHWEIS.md (décodage). Le nouveau template remplace
+complètement l'ancien (n°65).
+
+Termine et teste ce bloc avant le bloc 16.
+
+---
+
+# BLOC 16 —# BLOC 16 — TANK-ANFRAGE ET PLUSIEURS PDF
 
 Une Tank-Anfrage doit accepter plusieurs fichiers PDF.
 

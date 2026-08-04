@@ -17,6 +17,7 @@ import { prepFile, saveFile, getFile, downloadDataUrl } from "../../../lib/files
 import { useFuhrpark } from "../../fuhrpark/hooks.js";
 import { useVerwaltung } from "../hooks.js";
 import { verlaufAkteur } from "../../../lib/verlauf.js";
+import { urlaubsAnspruchStandard } from "../../../lib/vertrag.js";
 import { notificationsRepository } from "../../notifications/repository.js";
 import {
   DOKUMENT_KATEGORIEN, KOSTEN_KATEGORIEN, KOSTEN_VERTEILUNG,
@@ -465,7 +466,11 @@ function UrlaubTab({ vw, mitarbeiter, toast }) {
 
   const start = (m) => {
     const k = vw.urlaubKonto[m.id] || { anspruch: "", genommen: "", uebertrag: "", jahr: now.getFullYear() };
-    setEntwurf({ anspruch: k.anspruch ?? "", genommen: k.genommen ?? "", uebertrag: k.uebertrag ?? "", jahr: k.jahr || now.getFullYear() });
+    // n°64 (04.08) : droit dérivé du contrat — Vollzeit 24 / Teilzeit 12 —
+    // prérempli quand aucun Anspruch n'a été saisi ; la main garde le dernier mot.
+    const std = urlaubsAnspruchStandard(m);
+    setEntwurf({ anspruch: (k.anspruch ?? "") === "" && std != null ? std : (k.anspruch ?? ""),
+      genommen: k.genommen ?? "", uebertrag: k.uebertrag ?? "", jahr: k.jahr || now.getFullYear() });
     setEdit(m.id);
   };
   const speichern = async (maId) => {
@@ -494,7 +499,7 @@ function UrlaubTab({ vw, mitarbeiter, toast }) {
           <button className="btn-ghost sm" onClick={() => vorlageRef.current && vorlageRef.current.click()}>📤 {tt("Vorlage hochladen")}</button>
           <input ref={vorlageRef} type="file" accept="application/pdf,image/*" style={{ display: "none" }} onChange={vorlageWaehlen}/>
         </div>
-        <div className="hint">{tt("Wird beim Mitarbeiter angezeigt. Übertrag aus dem Vorjahr verfällt am 30.03 — automatisch, einmal dokumentiert.")}</div>
+        <div className="hint">{tt("Wird beim Mitarbeiter angezeigt. Anspruch-Standard: Vollzeit 24 · Teilzeit 12 Tage (aus dem Vertrag, von Hand änderbar). Übertrag aus dem Vorjahr verfällt am 30.03 — automatisch, einmal dokumentiert.")}</div>
         <div className="table-scroll" style={{ marginTop: 10 }}>
           <table className="tbl">
             <thead><tr><th>{tt("Mitarbeiter")}</th><th className="r">{tt("Anspruch")}</th><th className="r">{tt("Genommen")}</th>

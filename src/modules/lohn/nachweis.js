@@ -22,7 +22,7 @@
 import { dayDate, isoDay } from "../../lib/dates.js";
 import { rateFor, zuschlaegeFuer, maByName } from "../../lib/lohn.js";
 import { funktionsCode, funktionsLabel, FUNKTIONS_KATALOG, ZEIT_KATEGORIEN, zeitKategorie, funktionsZusatz } from "../../lib/funktionen.js";
-import { vertragVon, zuschlaegeErlaubt, azkMonat, ueberzeitRegel } from "../../lib/vertrag.js";
+import { vertragVon, zuschlaegeErlaubt, azkMonat, ueberzeitRegel , krankBezahlt } from "../../lib/vertrag.js";
 
 export const NACHWEIS_SAETZE_STANDARD = { uez: 25, nz: 25, sz: 50, fz: 100 };
 export const nachweisSaetze = (sd) => ({ ...NACHWEIS_SAETZE_STANDARD, ...((sd && sd.nachweisSaetze) || {}) });
@@ -119,7 +119,10 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
   const grundsatz = Number(((sd.loehne || {})[ma.id] || {}).std || 0);
   const zusaetze = sd.funktionsZusaetze || {};
   const einsatzStd = R2(zeilen.filter((z) => z.art === "einsatz").reduce((s, z) => s + z.std, 0));
-  const kategorieBezahlt = R2(zeilen.filter((z) => z.art === "kategorie" && zeitKategorie(z.als)?.bezahlt)
+  // n°64 (04.08, TRÈS IMPORTANT) : le Krank n'est PAYÉ qu'en Vollzeit —
+  // pour toutes les autres Vertragsarten il reste DOCUMENTÉ, jamais compté.
+  const katBezahlt = (zk) => !!(zk && zk.bezahlt && (zk.id !== "krank" || krankBezahlt(ma)));
+  const kategorieBezahlt = R2(zeilen.filter((z) => z.art === "kategorie" && katBezahlt(zeitKategorie(z.als)))
     .reduce((s, z) => s + z.std, 0));
 
   // Grundlohn : TOUTES les heures payées (Einsätze + catégories payées) au taux nu.
@@ -138,7 +141,8 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
   }
   for (const z of ZEIT_KATEGORIEN) {
     const std = zaehler.kategorien[z.id];
-    if (std) lohnkosten.kategorien[z.id] = { stunden: std, bezahlt: z.bezahlt, satz: z.bezahlt ? grundsatz : 0, summe: R2(z.bezahlt ? std * grundsatz : 0) };
+    const bez = katBezahlt(z); // n°64 : Krank payé seulement en Vollzeit
+    if (std) lohnkosten.kategorien[z.id] = { stunden: std, bezahlt: bez, satz: bez ? grundsatz : 0, summe: R2(bez ? std * grundsatz : 0) };
   }
   // Zuschläge : le taux horaire de référence d'une heure majorée est celui de
   // la ligne qui l'a produite (Grundlohn + Zusatz du code exercé ce jour-là).

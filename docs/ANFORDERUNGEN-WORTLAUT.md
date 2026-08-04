@@ -804,3 +804,36 @@ docs/MISSION-BLOECKE.md, BLOC 3.)
    mois). Même source de vérité que le Nachweis (Anträge genehmigt,
    Schulungen→UP) — jamais deux calculs divergents. Intégré au BLOC 10
    en cours.]
+
+« tu as prufen en cas de abwesenheit , krankheit , urlaub ..tout remonte bien dans le lohn?  attention le krank est berucksichtigt ( cet a dire payer ) que lorsque il sagit uniquement du vertragart Vollzeit. le teilzeit a droit a 12jour de urlaud et le vollzeit a 24 jour de urlaub. pour tout les autre vertragsart le krankheit n est pas berucksichtigt.. c est tres tres important..meme l incidence des statut des schichts doiven jouer dans le lohnt. si un schict est storniert etc..u connais l incidence » (04.08.2026)
+
+[→ (64) KRANK PAYÉ UNIQUEMENT EN VOLLZEIT — URLAUB 12/24 JOURS. TRÈS IMPORTANT.
+   1. La catégorie Krank n'est BERÜCKSICHTIGT (payée) que pour la
+      Vertragsart VOLLZEIT. Pour TOUTES les autres Vertragsarten, le
+      Krankheit n'est pas payé (il reste documenté, jamais compté).
+   2. Droit aux congés : TEILZEIT = 12 jours, VOLLZEIT = 24 jours
+      (défaut dérivé du contrat ; la Verwaltung peut ajuster à la main).
+   3. Les statuts des Schichten jouent dans le Lohn (déjà en place :
+      storniert/Ausfall via statusWirkung — confirmé).]
+
+« et je t ai donner le nouveau template de lohn qui doit completement remplacer l ancien » (04.08.2026)
+
+[→ (65) LE NOUVEAU TEMPLATE DE LOHN REMPLACE COMPLÈTEMENT L'ANCIEN.
+   Renforce le (38)/(50) : la Vorlage_Nachweis_leer.pdf (archivée dans
+   docs/vorlagen/, décodée dans docs/VORLAGE-NACHWEIS.md) est LE gabarit
+   du Lohn par Mitarbeiter — le PDF téléchargé (Mitarbeiterverlauf/Lohn)
+   sort sur CE template, l'ancien gabarit ne doit plus servir pour ces
+   documents. Traité à fond au BLOC 29 (le bloc dédié au template).]
+
+« voici par exemple un template pour un mitarbeiter..c est comme ca que ca doit etre rempli..comprend cela en profondeur prceque tu dois le remplir de cette facon.. ajoute un block uniquement pour les template..pdf..t dois vraiment comprendre comment le replir..ajoute ca comme block que tu fera quand le module lohnt est pesque completement fini »
+(04.08.2026 — pièce jointe : « 2026 Nachweis - Abdullahi Ahmed Mohamoud.xls »,
+archivée dans docs/vorlagen/2026-Nachweis-Beispiel-Abdullahi.xls)
+
+[→ (66) UN BLOC DÉDIÉ AUX TEMPLATES/PDF — APRÈS LE MODULE LOHN.
+   L'exemple REMPLI d'Abdullahi montre COMMENT le template se remplit —
+   à comprendre en profondeur et à reproduire exactement. Nouveau
+   BLOC 15b inséré dans la mission (exécuté quand le module Lohn est
+   presque fini, après le Bloc 15) : comprendre l'exemple cellule par
+   cellule, remplir le template ainsi, produire le PDF sur CE gabarit
+   (le nouveau template remplace complètement l'ancien — n°65) ; le
+   BLOC 29 (téléchargement dans le Mitarbeiterverlauf) s'appuiera dessus.]

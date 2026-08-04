@@ -30,6 +30,16 @@ export const VERTRAGSARTEN = [
 
 export const vertragsart = (id) => VERTRAGSARTEN.find((v) => v.id === id) || null;
 
+// n°64 (04.08, TRÈS IMPORTANT) : « le krank est berücksichtigt (payé)
+// UNIQUEMENT pour la Vertragsart Vollzeit — pour toutes les autres, non. »
+// Et le droit aux congés découle du contrat : Teilzeit 12 jours,
+// Vollzeit 24 (défaut dérivé — la Verwaltung peut ajuster à la main).
+export const istVollzeit = (ma) => String((ma && ma.vertrag) || "").startsWith("vollzeit");
+export const istTeilzeit = (ma) => String((ma && ma.vertrag) || "").startsWith("teilzeit");
+export const krankBezahlt = (ma) => istVollzeit(ma);
+export const urlaubsAnspruchStandard = (ma) =>
+  istVollzeit(ma) ? 24 : istTeilzeit(ma) ? 12 : null;
+
 /** Le contrat d'un Mitarbeiter — `null` si rien n'est réglé : l'AZK et la
  *  suppression de Zuschläge ne s'inventent pas sans décision humaine. */
 export const vertragVon = (ma) => vertragsart(ma && ma.vertrag);

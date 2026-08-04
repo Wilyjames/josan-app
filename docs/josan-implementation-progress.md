@@ -25,6 +25,7 @@ Statuts : `NON VÉRIFIÉ` · `DÉJÀ OPÉRATIONNEL` · `PARTIELLEMENT OPÉRATION
 | 13 | Règles de calcul du Lohn | NON VÉRIFIÉ | | | | | | | | |
 | 14 | Vorlage-Nachweis | NON VÉRIFIÉ | | | | | | | | |
 | 15 | Personnel de bureau et de chantier | NON VÉRIFIÉ | | | | | | | | |
+| 15b | Templates / PDF du Nachweis (exemple Abdullahi) | NON VÉRIFIÉ | | | | | | | | ajouté le 04.08 (n°66) ; après le module Lohn |
 | 16 | Tank-Anfrage et plusieurs PDF | NON VÉRIFIÉ | | | | | | | | |
 | 17 | Règles de la Tank-Anfrage | NON VÉRIFIÉ | | | | | | | | |
 | 18 | Aperçu du matériel en temps réel | NON VÉRIFIÉ | | | | | | | | |
@@ -397,3 +398,16 @@ codes exacts de la table (catalogue n°35, vérifié 1:1). COMPLÉTÉ :
 Preuves : 1802/1802 (+4 : Lili SA/ATWS/SI+0, re-clé par code, Tom global,
 explicite prioritaire), eslint propre, build, deploy 2869ee21, l'écran de
 connexion rend (les 2 erreurs Vite étaient le tampon HMR des éditions).
+
+### COMPLÉMENT n°64/65/66 (pendant le BLOC 12 à venir) · 04.08.2026
+
+n°64 (TRÈS IMPORTANT) livré : le Krank n'est PAYÉ qu'en VOLLZEIT — pour
+toutes les autres Vertragsarten il reste documenté (heures visibles) mais ne
+compte ni au Grundlohn ni à l'AZK-Ist ; l'Urlaub reste payé pour tous ;
+droits dérivés du contrat : Vollzeit 24 jours / Teilzeit 12 (prérempli dans
+l'onglet Urlaub de la Verwaltung, main prioritaire). Statuts des Schichten
+dans le Lohn : déjà en place (statusWirkung), reconfirmé.
+n°65 : le nouveau template remplace COMPLÈTEMENT l'ancien → Bloc 29.
+n°66 : exemple rempli d'Abdullahi archivé (docs/vorlagen/) + BLOC 15b
+« Templates/PDF du Nachweis » inséré (exécuté quand le module Lohn est
+presque fini). Tests 1805/1805, deploy 4f66ac33.

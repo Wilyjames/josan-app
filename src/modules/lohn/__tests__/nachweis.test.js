@@ -72,7 +72,14 @@ describe("le générateur remplit le template", () => {
 });
 
 describe("le panneau Lohnkosten — Grundlohn nu + lignes de Zusatz", () => {
-  const n = nachweisMonat({ monat: "2026-08", name: "Lili Muster", sd,
+  // n°64 : le Krank n'est payé qu'en VOLLZEIT — ce panneau modélise donc
+  // un temps plein (la variante Teilzeit est testée au describe n°64).
+  const sdVoll = normSd({
+    mitarbeiter: [{ id: "m1", name: "Lili Muster", vertrag: "vollzeit_168" }],
+    loehne: { m1: { std: 15 } },
+    funktionsZusaetze: { "250": 1, "400": 2 },
+  });
+  const n = nachweisMonat({ monat: "2026-08", name: "Lili Muster", sd: sdVoll,
     einsaetze: [
       einsatz(),                                  // 7,5 h en 100 SI (sans Zusatz)
       einsatz({ tag: 1, funktion: "250 BE" }),    // 7,5 h Bahnerder (+1 €)
@@ -81,7 +88,7 @@ describe("le panneau Lohnkosten — Grundlohn nu + lignes de Zusatz", () => {
   });
 
   it("Grundlohn : TOUTES les heures payées au taux nu (15 €)", () => {
-    // 7,5 + 7,5 (Einsätze) + 8 (Krank, payée) = 23 h × 15 € = 345 €
+    // 7,5 + 7,5 (Einsätze) + 8 (Krank, payée en Vollzeit) = 23 h × 15 € = 345 €
     expect(n.lohnkosten.grundlohn.stunden).toBe(23);
     expect(n.lohnkosten.grundlohn.summe).toBe(345);
   });
@@ -136,15 +143,17 @@ describe("Zuschläge — les taux imprimés du template", () => {
 });
 
 describe("la chaîne AZK sur le Nachweis", () => {
-  it("Teilzeit 80 h, 23 h faites, Vormonat 10 : Abbau 57, NEU −47 signalé", () => {
+  it("Teilzeit 80 h : le Krank NE compte plus (n°64) — 15 h, Abbau 65, NEU −55", () => {
+    // n°64 : en Teilzeit le Krank n'est pas payé — ses 8 h ne remplissent
+    // donc PAS le Soll. Seules les 15 h d'Einsätze comptent.
     const n = nachweisMonat({ monat: "2026-08", name: "Lili Muster", sd,
       einsaetze: [einsatz(), einsatz({ tag: 1, funktion: "250 BE" })],
       kategorien: [{ datum: "2026-08-13", kuerzel: "Krank", stunden: 8 }],
       azkVormonat: 10 });
     expect(n.azk.soll).toBe(80);
-    expect(n.azk.ist).toBe(23);
-    expect(n.azk.abbau).toBe(57);
-    expect(n.azk.neu).toBe(-47);
+    expect(n.azk.ist).toBe(15);
+    expect(n.azk.abbau).toBe(65);
+    expect(n.azk.neu).toBe(-55);
     expect(n.azk.unterdeckung).toBe(true);
     expect(n.kontrollen.azkKette, "NEU = Vormonat + Aufbau − Abbau").toBe(true);
   });
@@ -287,5 +296,55 @@ describe("la chaîne AZK AUTOMATIQUE — le NEU d'hier nourrit le Vormonat d'auj
   it("la remontée est bornée — pas de récursion sans fond", () => {
     expect(azkVormonatAuto({ monat: "2026-08", name: "Lili Muster", sd,
       einsaetze: [], merk: {}, maId: "m1", tiefe: 3 })).toBe(0);
+  });
+});
+
+// ============================================================
+//  n°64 (04.08, TRÈS IMPORTANT) — « le krank est berücksichtigt (payé)
+//  que lorsque il sagit uniquement du vertragart Vollzeit … pour tout les
+//  autre vertragsart le krankheit n est pas berucksichtigt »
+//  + « le teilzeit a droit a 12 jour de urlaub et le vollzeit a 24 »
+// ============================================================
+import { istVollzeit, istTeilzeit, krankBezahlt, urlaubsAnspruchStandard } from "../../../lib/vertrag.js";
+
+describe("n°64 — Krank payé seulement en Vollzeit ; droits 12/24", () => {
+  const basis = (vertrag) => ({
+    monat: "2026-08", name: "Max",
+    sd: normSd({ mitarbeiter: [{ id: "m1", name: "Max", vertrag }],
+      loehne: { m1: { std: 20 } }, funktionsZusaetze: {} }),
+    einsaetze: [],
+    kategorien: [
+      { datum: "2026-08-05", kuerzel: "Krank", stunden: 8 },
+      { datum: "2026-08-06", kuerzel: "Urlaub", stunden: 8 },
+    ],
+  });
+
+  it("VOLLZEIT : le Krank est payé (8 h × 20 €) — et l'Urlaub aussi", () => {
+    const n = nachweisMonat(basis("vollzeit_168"));
+    expect(n.lohnkosten.kategorien.krank.summe).toBe(160);
+    expect(n.lohnkosten.kategorien.urlaub.summe).toBe(160);
+    expect(n.lohnkosten.grundlohn.stunden, "16 h payées").toBe(16);
+  });
+
+  it("TEILZEIT (et tout autre contrat) : le Krank est DOCUMENTÉ mais JAMAIS payé", () => {
+    for (const v of ["teilzeit_80", "geringfuegig_36", "werkstudent_80", undefined]) {
+      const n = nachweisMonat(basis(v));
+      expect(n.lohnkosten.kategorien.krank.stunden, "les heures restent visibles").toBe(8);
+      expect(n.lohnkosten.kategorien.krank.summe, `${v || "sans contrat"} → 0 €`).toBe(0);
+      expect(n.lohnkosten.kategorien.krank.bezahlt).toBe(false);
+      expect(n.lohnkosten.kategorien.urlaub.summe, "l'Urlaub, lui, reste payé").toBe(160);
+      expect(n.lohnkosten.grundlohn.stunden, "seul l'Urlaub entre au Grundlohn").toBe(8);
+    }
+  });
+
+  it("droits aux congés : Vollzeit 24 · Teilzeit 12 · autres = réglage manuel", () => {
+    expect(urlaubsAnspruchStandard({ vertrag: "vollzeit_168" })).toBe(24);
+    expect(urlaubsAnspruchStandard({ vertrag: "teilzeit_80" })).toBe(12);
+    expect(urlaubsAnspruchStandard({ vertrag: "teilzeit_100_oz" })).toBe(12);
+    expect(urlaubsAnspruchStandard({ vertrag: "geringfuegig_36" })).toBe(null);
+    expect(urlaubsAnspruchStandard({})).toBe(null);
+    expect(istVollzeit({ vertrag: "vollzeit_168" })).toBe(true);
+    expect(istTeilzeit({ vertrag: "teilzeit_80_oz" })).toBe(true);
+    expect(krankBezahlt({ vertrag: "teilzeit_100" })).toBe(false);
   });
 });
