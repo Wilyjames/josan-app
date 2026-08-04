@@ -13,6 +13,7 @@
 //  (passé en prop `klassisch`) — rien n'est cassé.
 // ============================================================
 import { useRef, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { tt, activeLocale } from "../../../i18n.js";
 import DokumentWaehler from "../../datencenter/components/DokumentWaehler.jsx";
 import { C } from "../../../styles.js";
@@ -25,6 +26,8 @@ import {
   kaestenDerWoche, kaestenImZeitraum, kaestenNachAnr, anrDerKaesten,
   tankbelegeProKasten, sakraZiele,
 } from "../management.js";
+// Cahier §3/§4 (Bloc 4.3) : le fil de clarification rattaché à la Schicht.
+import { klaerungRepository, klaerungenFuer, KLAERUNG_QK } from "../klaerung.js";
 import { useLnManagement } from "../hooks.js";
 import RechnungAbgleich from "./RechnungAbgleich.jsx";
 import SakraKanal from "./SakraKanal.jsx";
@@ -82,6 +85,12 @@ export default function LnManagementView(props) {
   const [zuordZiel, setZuordZiel] = useState(null);      // key ciblée
   const [zielKey, setZielKey] = useState("");
   const [schreibZiel, setSchreibZiel] = useState(null);  // key ciblée
+  // Klärung (Bloc 4.3) : question du LN-Managers à l'Einsatzleitung, sur LA Schicht.
+  const [klaerZiel, setKlaerZiel] = useState(null);
+  const [klaerTxt, setKlaerTxt] = useState("");
+  const [entschTxt, setEntschTxt] = useState("");
+  const klaerQ = useQuery({ queryKey: KLAERUNG_QK, queryFn: () => klaerungRepository.liste() });
+  const alleKlaerungen = klaerQ.data || [];
   const [schreibTxt, setSchreibTxt] = useState("");
   // P4-Korr : panneau « Manuell zuordnen » d'une Baustellenbox (édition période).
   const [zeitraumZiel, setZeitraumZiel] = useState(null); // box.key ciblée
@@ -274,6 +283,8 @@ export default function LnManagementView(props) {
           </>}
           {e.needsRe &&
             <button className="linkbtn" style={{ color: C.green }} onClick={() => mgmt.reSetzen(e, true)}>€ {tt("RE setzen ✓")}</button>}
+          <button className="linkbtn" title={tt("Frage an die Einsatzleitung — Antwort und Entscheidung bleiben an dieser Schicht")}
+            onClick={() => { setKlaerZiel(klaerZiel === e.key ? null : e.key); setKlaerTxt(""); }}>❓ {tt("Einsatzleitung fragen")}</button>
         </div>
 
         {/* Panneau : Ablehnen (motif standardisé + note) */}
@@ -307,6 +318,44 @@ export default function LnManagementView(props) {
               <button className="linkbtn" onClick={() => setZuordZiel(null)}>{tt("Abbrechen")}</button>
             </div>
           </div>}
+
+        {/* Fil de clarification (Bloc 4.3) : question → réponse → décision, sur LA Schicht */}
+        {(() => {
+          const faeden = klaerungenFuer(alleKlaerungen, { weekTag: week.tag, bi: e.bi, tag: e.d });
+          if (!faeden.length && klaerZiel !== e.key) return null;
+          return (<div className="ln-panel">
+            {faeden.map((k) => (
+              <div key={k.id} className="fns" style={{ marginBottom: 6 }}>
+                <div><b>❓ {k.von}:</b> {k.frage}</div>
+                {k.antwort && <div><b>💬 {k.antwortVon}:</b> {k.antwort}</div>}
+                {k.entscheidung && <div><b>✓ {k.entschiedenVon}:</b> {k.entscheidung}</div>}
+                {k.status === "beantwortet" &&
+                  <div className="rowbtns no-print" style={{ marginTop: 4 }}>
+                    <input className="inp" style={{ minWidth: 200 }} placeholder={tt("Finale Entscheidung …")}
+                      value={entschTxt} onChange={(ev) => setEntschTxt(ev.target.value)} />
+                    <button className="btn-mini" onClick={async () => {
+                      try { await klaerungRepository.abschliessen(k.id, entschTxt, tt("LN-Management")); setEntschTxt(""); toast(tt("Klärung abgeschlossen ✓")); }
+                      catch (err) { toast(err.message, "err"); }
+                    }}>{tt("Abschließen")}</button>
+                  </div>}
+                {k.status === "offen" && <span className="wchip amber">{tt("wartet auf die Einsatzleitung")}</span>}
+              </div>))}
+            {klaerZiel === e.key &&
+              <div className="rowbtns no-print">
+                <textarea className="inp" rows={2} style={{ flex: 1 }}
+                  placeholder={tt("Frage an die Einsatzleitung — z. B. „Laut LN 5 Mann, geplant 4 — wer war der Fünfte?“")}
+                  value={klaerTxt} onChange={(ev) => setKlaerTxt(ev.target.value)} />
+                <button className="btn-mini" onClick={async () => {
+                  try {
+                    await klaerungRepository.fragen({ ref: { weekTag: week.tag, bi: e.bi, tag: e.d },
+                      baustelle: e.title, frage: klaerTxt }, tt("LN-Management"));
+                    setKlaerZiel(null); toast(tt("Frage gestellt — die Einsatzleitung ist benachrichtigt."));
+                  } catch (err) { toast(err.message, "err"); }
+                }}>{tt("Fragen")}</button>
+                <button className="linkbtn" onClick={() => setKlaerZiel(null)}>{tt("Abbrechen")}</button>
+              </div>}
+          </div>);
+        })()}
 
         {/* Panneau : Sakra anschreiben */}
         {schreibZiel === e.key &&

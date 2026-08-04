@@ -12,6 +12,7 @@
 //  et le Mitarbeiter est prévenu (repository).
 // ============================================================
 import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { C } from "../../../styles.js";
 import { DAYS_S, dateLabel } from "../../../lib/dates.js";
@@ -20,6 +21,9 @@ import { maByName } from "../../../lib/lohn.js";
 import { herkunftText } from "../../../lib/herkunft.js";
 import StabilesFeld from "../../../components/StabilesFeld.jsx";
 import { useDurchfuehrung } from "../hooks.js";
+// Cahier §3/§4 (Bloc 4.3) : les questions du LN-Managements atterrissent ICI —
+// l'Einsatzleitung répond, la réponse reste accrochée à la Schicht.
+import { klaerungRepository, offeneKlaerungen, KLAERUNG_QK } from "../../ln/klaerung.js";
 import { durchMeta, AUSFALL_GRUENDE, grundLabel } from "../logic.js";
 
 function Kpi({ l, v, c }) {
@@ -36,6 +40,10 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast }) {
   const [filter, setFilter] = useState("offen"); // offen | alle
 
   const akteur = DROLE_LABEL[drole] || tt("Einsatzplanung");
+  const klaerQ = useQuery({ queryKey: KLAERUNG_QK, queryFn: () => klaerungRepository.liste() });
+  const offeneFragen = offeneKlaerungen(klaerQ.data || []).filter((k) => k.status === "offen");
+  const [antwortFuer, setAntwortFuer] = useState(null);
+  const [antwortTxt, setAntwortTxt] = useState("");
   const darf = ["master", "chefin", "einsatzleiter", "teamleiter"].includes(drole);
   const sd = data && data.stammdaten;
   const maIdVon = (name) => { const m = maByName(sd, name); return (m && m.id) || null; };
@@ -76,6 +84,35 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast }) {
 
   return (
     <div className="kf-lt">
+      {/* Bloc 4.3 : les Klärungen du LN-Managements — répondre ICI, la
+          réponse reste rattachée à la Schicht. */}
+      {darf && offeneFragen.length > 0 &&
+        <section className="sec">
+          <div className="sec-h"><span className="sec-n">❓</span>
+            <span className="sec-t">{tt("KLÄRUNGEN DES LN-MANAGEMENTS")} ({offeneFragen.length})</span></div>
+          <div className="sec-b">
+            {offeneFragen.map((k) => (
+              <div key={k.id} className="ln-panel" style={{ marginBottom: 8 }}>
+                <div className="fns"><b>🚧 {k.baustelle || `${k.ref.weekTag} · Kasten ${k.ref.bi + 1}`}</b>
+                  {" · "}{k.von} · {new Date(k.createdAt).toLocaleString(undefined, { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}</div>
+                <div style={{ marginTop: 4 }}>❓ {k.frage}</div>
+                {antwortFuer === k.id
+                  ? <div className="rowbtns no-print" style={{ marginTop: 6 }}>
+                      <textarea className="inp" rows={2} style={{ flex: 1 }} placeholder={tt("Antwort — sie bleibt an der Schicht")}
+                        value={antwortTxt} onChange={(e) => setAntwortTxt(e.target.value)} />
+                      <button className="btn-mini" onClick={async () => {
+                        try { await klaerungRepository.antworten(k.id, antwortTxt, akteur);
+                          setAntwortFuer(null); setAntwortTxt("");
+                          toast && toast(tt("Beantwortet — das LN-Management ist benachrichtigt.")); }
+                        catch (e) { toast && toast(e.message, "err"); }
+                      }}>{tt("Antworten")}</button>
+                      <button className="linkbtn" onClick={() => setAntwortFuer(null)}>{tt("Abbrechen")}</button>
+                    </div>
+                  : <button className="btn-mini no-print" style={{ marginTop: 6 }}
+                      onClick={() => { setAntwortFuer(k.id); setAntwortTxt(""); }}>💬 {tt("Antworten")}</button>}
+              </div>))}
+          </div>
+        </section>}
       <section className="sec">
         <div className="sec-h"><span className="sec-n">✓</span>
           <span className="sec-t">{tt("DURCHFÜHRUNG DER SCHICHTEN")}</span>
