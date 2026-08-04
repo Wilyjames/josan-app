@@ -1002,6 +1002,25 @@ Lohn (automatisch)→Konditionen pour ÜZ/NZ/SZ/FZ % ; →Büro pour Fixgehalt/S
    même instant), les CHATS (par Schicht, privé/groupe, transaction
    carburant, Sakra-Kanal, pièces jointes) — et le reste du même ordre.]
 
+« CONTINU SANS T ARRETER TU T ARRETE QUE LORSQUE TU AS FINI » (05.08.2026, en cours de Bloc 27b)
+
+[→ (86) LA CAMPAGNE 27b S'ENCHAÎNE SANS S'ARRÊTER, JUSQU'À LA FIN.
+   Continuer profil après profil (P03 → P13, puis P14 vie quotidienne)
+   sans pause de validation — s'arrêter seulement quand TOUT est fini.
+   Commit + deploy à chaque profil terminé, tableau BLOC27B-AUDIT.md
+   tenu à jour en continu.]
+
+« JE N AI PAS TROP DE TOKEN JE PENSE QUE TU PEUX LANCER DES GENTS QUI RAPIDEMENT AUDIT TOUT L APPLICATION RAPIDEMENT ET CORRIGE TOUT C EST KAN MM FABIE » « DES AGENTS QUI TESTE TOUT L APP EN FONCTIONS DES ANFORDERUNG DU DEBUT A LA FIN ET CORRIGE LES PROBLEMS » (05.08.2026)
+
+[→ (87) BUDGET TOKENS SERRÉ — L'AUDIT CONTINUE EN MODE ÉCONOME.
+   Wilfrid a peu de tokens et propose des agents pour aller vite.
+   Décision technique expliquée : les agents MULTIPLIENT le coût en
+   tokens (chaque agent recharge son propre contexte) — ils gagnent du
+   temps d'horloge, pas des tokens. L'audit continue donc en un seul
+   fil, en mode économe : narration minimale, greps ciblés, sorties de
+   test tronquées, mêmes 50 scénarios par profil, correction immédiate
+   (n°82), sans s'arrêter (n°86).]
+
 [→ (74) MEDIZINISCHE UNTERLAGEN : TOUT EST LÖSCHBAR.
    Les documents médicaux (Art. 9 DSGVO) doivent aussi pouvoir être
    supprimés — bouton löschen sur chaque pièce, avec confirmation, accès
