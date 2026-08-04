@@ -4,6 +4,7 @@
 // seed démo avec les 4 états, et garantie « state:conf jamais écrit ici ».
 import { describe, it, expect, beforeEach } from "vitest";
 import { MEM, setDemo } from "../../../lib/storage.js";
+import { verlaufListe, setVerlaufAkteur } from "../../../lib/verlauf.js";
 import { emptyBlock, weekEinsaetze } from "../../../lib/woche.js";
 import {
   bestaetigungRepository, bestaetigungBackend,
@@ -44,6 +45,7 @@ function mkDemoWeek() {
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(true); // backend kv sur MEM — exactement le chemin de la recette
+  setVerlaufAkteur(null);
 });
 
 describe("sélection de backend", () => {
@@ -159,5 +161,45 @@ describe("seed démo — les 4 états visibles pour la recette", () => {
     // le motif du refus est visible (carte MA + futur écran Dispo)
     const mesut = weekEinsaetze(w).find((e) => e.name === "Mesut Akbas");
     expect(map.get(mesut.id).grund).toBe("Bin krank — AU kommt");
+  });
+});
+
+// ============================================================
+//  Bloc 2 (mission 48) : la CONFIRMATION est une action importante —
+//  elle doit apparaître dans le Verlauf central avec date+heure,
+//  utilisateur, RÔLE, ancien→nouveau statut et motif.
+// ============================================================
+describe("Bloc 2 — la Bestätigung écrit le Verlauf central", () => {
+  it("antwort : ancien→nouveau, acteur, rôle de session, motif", async () => {
+    setVerlaufAkteur({ name: "Mesut Akbas", rolle: "mitarbeiter" });
+    const w = mkDemoWeek();
+    const e = weekEinsaetze(w).find((x) => x.name === "Mesut Akbas");
+    await bestaetigungRepository.antwort({ tag: w.tag, name: e.name, schichtKey: sKey(e),
+      status: "abgelehnt", grund: "Bin krank", snap: schnappschuss(e, w.monday),
+      alleSchichten: alleSchichtenVon(w, e.name) });
+    const v = await verlaufListe("bestaetigung");
+    expect(v.length, "① la réponse est tracée").toBeGreaterThanOrEqual(1);
+    const ev = v.find((x) => x.aktion === "schicht_abgelehnt");
+    expect(ev.ts, "② date+heure complètes").toMatch(/^\d{4}-\d{2}-\d{2}T/);
+    expect(ev.akteur, "③ utilisateur").toBe("Mesut Akbas");
+    expect(ev.rolle, "④ rôle — hérité de la session").toBe("mitarbeiter");
+    expect([ev.vorher, ev.nachher], "⑤ ancien→nouveau").toEqual(["offen", "abgelehnt"]);
+    expect(ev.grund, "⑥ motif").toBe("Bin krank");
+    expect(ev.ref.tag).toBe(w.tag);
+  });
+
+  it("zurücknehmen (Dispo) : l'annulation est tracée avec le rôle Dispo", async () => {
+    setVerlaufAkteur({ name: "Wilfrid", rolle: "einsatzleiter" });
+    const w = mkDemoWeek();
+    const e = weekEinsaetze(w).find((x) => x.name === "Daniel Hebinger");
+    await bestaetigungRepository.antwort({ tag: w.tag, name: e.name, schichtKey: sKey(e),
+      status: "bestaetigt", snap: schnappschuss(e, w.monday),
+      alleSchichten: alleSchichtenVon(w, e.name) });
+    await bestaetigungRepository.zuruecknehmen(w.tag, e.name);
+    const ev = (await verlaufListe("bestaetigung"))
+      .find((x) => x.aktion === "bestaetigung_zurueckgenommen");
+    expect(ev, "l'annulation apparaît").toBeTruthy();
+    expect(ev.rolle, "avec le rôle de celui qui l'a faite").toBe("einsatzleiter");
+    expect([ev.vorher, ev.nachher]).toEqual(["bestaetigt", "offen"]);
   });
 });

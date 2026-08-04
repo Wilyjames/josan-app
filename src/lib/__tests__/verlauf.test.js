@@ -8,12 +8,13 @@
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
 import { MEM, setDemo, sSet, sGet } from "../storage.js";
-import { logEreignis, verlaufListe, EVENTLOG_KEY } from "../verlauf.js";
+import { logEreignis, verlaufListe, verlaufArchiv, setVerlaufAkteur,
+  EVENTLOG_KEY, EVENTLOG_ARCHIV_KEY } from "../verlauf.js";
 import { baustellenLoeschplan, baustelleSidecarsLoeschen } from "../baustelleCascade.js";
 
 const block = (titel) => ({ titles: [titel, "", "", "", "", "", ""], days: [{ anr: "A-1" }], pers: [], mat: [] });
 
-beforeEach(() => { setDemo(true); Object.keys(MEM).forEach((k) => delete MEM[k]); });
+beforeEach(() => { setDemo(true); Object.keys(MEM).forEach((k) => delete MEM[k]); setVerlaufAkteur(null); });
 
 describe("logEreignis — la forme canonique du cahier", () => {
   it("chaque entrée porte date+heure, acteur, ancien→nouveau, motif et pièces", async () => {
@@ -36,6 +37,25 @@ describe("logEreignis — la forme canonique du cahier", () => {
       logEreignis({ domaene: "test", aktion: `a${i}`, akteur: "X" })));
     expect((await verlaufListe("test")).length, "les dix sont là").toBe(10);
   });
+
+  // Bloc 2 (mission 48, Wortlaut 52) : « utilisateur ; rôle » dans CHAQUE trace.
+  it("le RÔLE est enregistré — explicite, ou hérité de l'acteur de session", async () => {
+    const ev1 = await logEreignis({ domaene: "test", aktion: "explizit",
+      akteur: "Chef", rolle: "einsatzleiter" });
+    expect(ev1.rolle, "① rôle passé par l'appelant").toBe("einsatzleiter");
+
+    // L'App déclare l'acteur au login (statistiker aussi — TOUS les modules).
+    setVerlaufAkteur({ name: "Wilfrid", rolle: "statistiker" });
+    const ev2 = await logEreignis({ domaene: "test", aktion: "aus_session" });
+    expect(ev2.akteur, "② utilisateur hérité de la session").toBe("Wilfrid");
+    expect(ev2.rolle, "③ rôle hérité de la session").toBe("statistiker");
+
+    // Déconnexion : plus d'acteur — System, sans rôle inventé.
+    setVerlaufAkteur(null);
+    const ev3 = await logEreignis({ domaene: "test", aktion: "ohne_session" });
+    expect(ev3.akteur).toBe("System");
+    expect(ev3.rolle).toBe(null);
+  });
 });
 
 describe("le protocole de suppression SURVIT aux cascades suivantes", () => {
@@ -56,11 +76,17 @@ describe("le protocole de suppression SURVIT aux cascades suivantes", () => {
     expect(v2.length, "② les DEUX actes vivent — l'historique de suppression est éternel").toBe(2);
   });
 
-  it("le journal est borné — il ne gonfle pas sans fin", async () => {
-    await sSet(EVENTLOG_KEY, Array.from({ length: 500 }, (_, i) => ({ id: "e" + i, ts: "t", domaene: "x", aktion: "a" })));
+  it("le journal est borné — MAIS rien n'est jeté : le débordement part aux ARCHIVES", async () => {
+    await sSet(EVENTLOG_KEY, Array.from({ length: 500 }, (_, i) => ({ id: "e" + i, ts: "t", domaene: "x", aktion: "a" + i })));
     await logEreignis({ domaene: "x", aktion: "neu", akteur: "X" });
     const log = await sGet(EVENTLOG_KEY, []);
-    expect(log.length, "toujours 500 — le plus ancien est parti").toBe(500);
+    expect(log.length, "fenêtre vive : toujours 500").toBe(500);
     expect(log[log.length - 1].aktion).toBe("neu");
+    // Bloc 2 (mission 48) : « Conserve les historiques » — l'entrée sortie de
+    // la fenêtre vit désormais dans state:eventlog_archiv, pas dans le néant.
+    const archiv = await sGet(EVENTLOG_ARCHIV_KEY, []);
+    expect(archiv.length, "l'entrée la plus ancienne est archivée").toBe(1);
+    expect(archiv[0].aktion, "c'est bien la doyenne (a0)").toBe("a0");
+    expect((await verlaufArchiv("x")).length).toBe(1);
   });
 });

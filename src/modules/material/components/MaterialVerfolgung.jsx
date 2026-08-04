@@ -9,9 +9,10 @@
 //  Accès : Admin, Teamleiter, Chef, Einsatzplaner, Material-Manager.
 // ============================================================
 import { useEffect, useMemo, useState } from "react";
-import { tt, activeLocale } from "../../../i18n.js";
+import { tt } from "../../../i18n.js";
 import { C } from "../../../styles.js";
 import { clean } from "../../../lib/format.js";
+import { berlinDatum, berlinZeit } from "../../../lib/dates.js";
 import { aktiveBaustellenNamen } from "../../../lib/woche.js";
 import { getFile } from "../../../lib/files.js";
 import ContactActions from "../../../components/ContactActions.jsx";
@@ -27,8 +28,11 @@ import MaterialAktionSheet from "./MaterialAktionSheet.jsx";
 import MaterialScan from "./MaterialScan.jsx";
 import MaterialVorschlaege from "./MaterialVorschlaege.jsx";
 
-const zeit = (iso) => { if (!iso) return "—"; const d = new Date(iso); return isNaN(d) ? "—" : d.toLocaleDateString(activeLocale(), { day: "2-digit", month: "2-digit", year: "2-digit" }); };
-const zeitLang = (iso) => { if (!iso) return "—"; const d = new Date(iso); return isNaN(d) ? "—" : d.toLocaleString(activeLocale(), { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }); };
+// Bloc 2 (mission 48) : « Dans le scan du matériel, le Verlauf ne doit jamais
+// afficher uniquement le nom de la Baustelle. Chaque entrée doit avoir une
+// date complète. » — date COMPLÈTE (avec année) + heure, fuseau Europe/Berlin.
+const zeit = (iso) => berlinDatum(iso);
+const zeitLang = (iso) => berlinZeit(iso);
 
 function Kpi({ l, v, c }) {
   return (<div className="kpi"><div className="ka" style={{ background: c || C.ink }} />

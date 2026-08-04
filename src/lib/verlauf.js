@@ -17,7 +17,7 @@
 //  FORME CANONIQUE d'une entrée :
 //    { id, ts,                    — QUAND, toujours (jamais un nom seul)
 //      domaene, aktion,           — QUOI (domaine métier + verbe)
-//      akteur,                    — QUI
+//      akteur, rolle,             — QUI, et avec QUEL rôle (Bloc 2, mission 48)
 //      vorher, nachher,           — ancien → nouveau statut (si changement)
 //      grund,                     — motif (quand il est obligatoire)
 //      dateien,                   — ids des documents/justificatifs associés
@@ -27,7 +27,23 @@ import { sGet, sSet, sSeriell } from "./storage.js";
 import { queryClient } from "../data/queryClient.js";
 
 export const EVENTLOG_KEY = "state:eventlog";
-const EVENTLOG_MAX = 500; // borne de rétention KV — le journal ne gonfle pas sans fin
+export const EVENTLOG_ARCHIV_KEY = "state:eventlog_archiv";
+const EVENTLOG_MAX = 500;   // fenêtre vive (lectures rapides, temps réel)
+const ARCHIV_MAX = 4000;    // ce qui sort de la fenêtre part aux archives — rien n'est jeté en douce
+
+// ------------------------------------------------------------
+//  L'ACTEUR DE SESSION (Bloc 2, mission 48 + Wortlaut 52).
+//  « utilisateur ; rôle » doivent figurer dans CHAQUE trace, quel que soit
+//  le module — Statistiker, Unterkunft, Chat… App.jsx déclare l'acteur au
+//  login et à chaque changement de profil ; logEreignis le reprend partout
+//  où l'appelant ne le passe pas explicitement. Même recette que les
+//  sidecars setBestaetigungsTor/setDurchfuehrung (woche.js).
+// ------------------------------------------------------------
+let AKTEUR = null; // { name, rolle } | null (hors session)
+export function setVerlaufAkteur(a) {
+  AKTEUR = a && (a.name || a.rolle) ? { name: a.name || "", rolle: a.rolle || "" } : null;
+}
+export function verlaufAkteur() { return AKTEUR; }
 
 const rid = () =>
   (typeof crypto !== "undefined" && crypto.randomUUID)
@@ -36,19 +52,30 @@ const rid = () =>
 
 /** Écrit UNE entrée de Verlauf. Sérialisé sur la clé : deux modules qui
  *  tracent au même instant ne s'écrasent pas (leçon du scénario 16). */
-export function logEreignis({ aktion, akteur, domaene = "app", ref = null, details = null,
+export function logEreignis({ aktion, akteur, rolle, domaene = "app", ref = null, details = null,
   vorher = null, nachher = null, grund = null, dateien = null, demo = false }) {
   return sSeriell(EVENTLOG_KEY, async () => {
     const log = await sGet(EVENTLOG_KEY, []);
     const ev = {
       id: rid(), ts: new Date().toISOString(),
-      domaene, aktion, akteur: akteur || "System",
+      domaene, aktion,
+      akteur: akteur || (AKTEUR && AKTEUR.name) || "System",
+      rolle: rolle || (AKTEUR && AKTEUR.rolle) || null,
       ...(vorher != null || nachher != null ? { vorher, nachher } : {}),
       ...(grund ? { grund } : {}),
       ...(Array.isArray(dateien) && dateien.length ? { dateien } : {}),
       ref, details, demo: !!demo,
     };
-    const neu = [...(Array.isArray(log) ? log : []), ev].slice(-EVENTLOG_MAX);
+    const alle = [...(Array.isArray(log) ? log : []), ev];
+    const neu = alle.slice(-EVENTLOG_MAX);
+    // Bloc 2 (mission 48) : « Conserve les historiques » — ce que la fenêtre
+    // vive laisse sortir n'est PAS supprimé, il rejoint les archives.
+    const ueberlauf = alle.slice(0, alle.length - neu.length);
+    if (ueberlauf.length) {
+      const archiv = await sGet(EVENTLOG_ARCHIV_KEY, []);
+      await sSet(EVENTLOG_ARCHIV_KEY,
+        [...(Array.isArray(archiv) ? archiv : []), ...ueberlauf].slice(-ARCHIV_MAX));
+    }
     await sSet(EVENTLOG_KEY, neu);
     try { queryClient.invalidateQueries({ queryKey: ["eventlog"] }); } catch { /* hors React */ }
     return ev;
@@ -58,6 +85,13 @@ export function logEreignis({ aktion, akteur, domaene = "app", ref = null, detai
 /** Verlauf le plus récent d'abord ; filtrable par domaine. */
 export async function verlaufListe(domaene = null) {
   const log = await sGet(EVENTLOG_KEY, []);
+  const arr = (Array.isArray(log) ? log : []).slice().reverse();
+  return domaene ? arr.filter((e) => e.domaene === domaene) : arr;
+}
+
+/** Archives (entrées sorties de la fenêtre vive) — plus récent d'abord. */
+export async function verlaufArchiv(domaene = null) {
+  const log = await sGet(EVENTLOG_ARCHIV_KEY, []);
   const arr = (Array.isArray(log) ? log : []).slice().reverse();
   return domaene ? arr.filter((e) => e.domaene === domaene) : arr;
 }

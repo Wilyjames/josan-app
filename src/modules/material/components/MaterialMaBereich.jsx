@@ -6,8 +6,9 @@
 //  Deep-link ?mat=<id> (appareil photo natif iPhone/Android) ouvre l'article ici.
 // ============================================================
 import { useEffect, useMemo, useState } from "react";
-import { tt, activeLocale } from "../../../i18n.js";
+import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
+import { berlinZeit } from "../../../lib/dates.js";
 import { getFile, prepFile, saveFile } from "../../../lib/files.js";
 import { QrCode } from "../../../components/QrCode.jsx";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
@@ -16,7 +17,9 @@ import { useMaterial } from "../hooks.js";
 import { meinMaterial, artikelStand, matArtikelCode, matKategorieLabel, matKategorieIcon, offeneRueckgabeMenge, geplanteAusgabe } from "../logic.js";
 import MaterialScan from "./MaterialScan.jsx";
 
-const zeit = (iso) => { if (!iso) return "—"; const d = new Date(iso); return isNaN(d) ? "—" : d.toLocaleDateString(activeLocale(), { day: "2-digit", month: "2-digit", year: "2-digit" }); };
+// Bloc 2 (mission 48) : dans le scan du matériel, JAMAIS un nom de Baustelle
+// sans horodatage complet — date (avec année) + heure, fuseau Europe/Berlin.
+const zeit = (iso) => berlinZeit(iso);
 
 // Baustellen où CE MA est planifié (pour pré-remplir « auf welche Baustelle »).
 // Aperçu INTÉGRÉ (DateiVorschau) — un lien/onglet direct vers une data:-URL est

@@ -651,3 +651,31 @@ valeurs propres à CHAQUE Mitarbeiter, chaque mois.
    Quand je commence un bloc : d'abord LISTER ce que Wilfrid a demandé
    (mot à mot, sans reformulation), ensuite dire ce que je suis en train
    de faire. Complète la règle (49) qui vaut pour la clôture.]
+
+« ## Permissions
+
+Respecte au minimum les rôles suivants :
+
+- Admin ;
+- Geschäftsführer ;
+- Einsatzleiter ;
+- Lohnmanager ;
+- Verwaltung ;
+- Tank Manager ;
+- Material Manager ;
+- Leistungsnachweis Manager ;
+- SAKRA ;
+- Fuhrpark ;
+- Mitarbeiter. non tu modifie cette partie..tu dois considerer tout les module qui sont dans l application meme le statistiker , unterkunft , etc..tout les modules..au minimum u respecte tout les modules » (04.08.2026)
+
+[→ (52) PERMISSIONS — TOUS LES MODULES, TOUS LES RÔLES DE L'APP.
+   La liste « minimum » des rôles de la mission est MODIFIÉE sur ordre
+   de Wilfrid : elle ne se limite pas aux onze rôles cités. Chaque bloc
+   doit considérer TOUS les modules présents dans l'application —
+   Statistiker, Unterkunft, Fahrgemeinschaft, Notation, Chat/Sakra-Kanal,
+   Datencenter, Todos, Diagnose… — et TOUS les rôles de connexion de
+   src/lib/roles.js (master/Admin, chefin/Geschäftsführung, teamleiter,
+   einsatzleiter, statistiker, lohn, kraftstoff/Tank Manager, fuhrpark,
+   verwaltung, material, lnb/LN-Management) plus Mitarbeiter et le canal
+   SAKRA. La section Permissions de docs/MISSION-BLOECKE.md est amendée
+   en conséquence (l'original reste cité ici, mot à mot).]

@@ -10,6 +10,7 @@ import { LOGO } from "../lib/logo.js";
 import { LANG, tt, ttFor, LANGS, setActiveLang, activeLocale } from "../i18n.js";
 import { supabase } from "../supabase.js";
 import { DAYS, DAYS_S, isoWeek, dateLabel, isoDay, weekTagFor, weekLabel, dayDate, revDate, today0, monthKey, monthLabel } from "../lib/dates.js";
+import { setVerlaufAkteur, logEreignis } from "../lib/verlauf.js";
 import { emLow, tsLabel, clean, isX, euro, parseHM, fmtH, initials, normTel, waLink, slug, uid, fmtCountdown } from "../lib/format.js";
 import { planNachricht, planNachrichtenAlle } from "../lib/planNachricht.js";
 import { DOKUMENT_REGELN, dokumentRegel, dokumentRegelLabel } from "../modules/verwaltung/logic.js";
@@ -333,6 +334,17 @@ export default function App({account,onSignOut}={}){
       if(m){setSession({role:"ma",name:m.name});setScreen("ma");routedRef.current=true;}
     }
   },[account,data]);
+
+  // Bloc 2 (mission 48, Wortlaut 52) : CHAQUE trace porte l'utilisateur ET son
+  // rôle, quel que soit le module (Statistiker, Unterkunft, Chat…). La session
+  // déclare l'acteur ici une seule fois — logEreignis le reprend partout où
+  // l'appelant ne le précise pas. Déconnexion → acteur effacé.
+  useEffect(()=>{
+    if(!session){setVerlaufAkteur(null);return;}
+    if(session.role==="ma")setVerlaufAkteur({name:session.name||"",rolle:"mitarbeiter"});
+    else setVerlaufAkteur({name:dispoVorname(account?.email,dispoProfiles)||account?.email||"",
+      rolle:session.drole||"dispo"});
+  },[session,account,dispoProfiles]);
 
   // Accueil premium une fois par connexion (l'app se remonte à chaque login)
   useEffect(()=>{
@@ -2425,6 +2437,12 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
   const setStatus=(id,status)=>{const a=antraege.find(x=>x.id===id);
     setAntraege(antraege.map(x=>x.id===id?{...x,status,entschieden:new Date().toISOString()}:x));
     toast(status==="genehmigt"?"Antrag genehmigt":status==="in_pruefung"?"Antrag in Prüfung":status==="abgelehnt"?"Antrag abgelehnt":"Antrag wieder offen");
+    // Bloc 2 (mission 48) : validation/refus TRACÉS — qui, rôle, ancien→nouveau
+    // statut, entité concernée, documents. L'acteur/rôle viennent de la session.
+    if(a)logEreignis({domaene:"antraege",aktion:"antrag_"+status,
+      vorher:a.status,nachher:status,
+      ref:{antragId:a.id,typ:a.typ,name:a.name,von:a.von||null,bis:a.bis||null},
+      dateien:a.fileId?[a.fileId]:null}).catch(e=>console.warn("[antraege] Verlauf",e));
     // CORRECTION 25.07 : approuver un congé ne décomptait RIEN. Le compteur de
     // jours pris (Verwaltung → Urlaubskonto) restait figé jusqu'à ce que
     // quelqu'un le corrige à la main — et personne ne le corrigeait. Le solde
@@ -4637,6 +4655,12 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
       setAntraege([...antraege,{id:antragId,typ,name,status:"eingereicht",
         erstellt:new Date().toISOString(),...payload}]);
       setModal(null);
+      // Bloc 2 (mission 48) : la CRÉATION est tracée aussi (date+heure complètes,
+      // utilisateur, rôle, entité, documents joints).
+      logEreignis({domaene:"antraege",aktion:"antrag_eingereicht",
+        akteur:name,rolle:"mitarbeiter",nachher:"eingereicht",
+        ref:{antragId,typ,name,von:payload.von||null,bis:payload.bis||null},
+        dateien:payload.fileId?[payload.fileId]:null}).catch(e=>console.warn("[antrag] Verlauf",e));
       // AUDIT 24.07 : un Antrag depose n'alertait PERSONNE — il attendait qu'un
       // profil ouvre l'ecran. Pour une KRANKMELDUNG c'est le cas le plus grave :
       // il faut remplacer quelqu'un le matin meme. La demande part donc chez

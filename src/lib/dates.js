@@ -15,6 +15,15 @@ export function weekLabel(w){const m=revDate(w.monday),e=m?new Date(m.getTime()+
 export function dayDate(mon,tag){const m=revDate(mon);if(!m)return null;const d=new Date(m);d.setDate(d.getDate()+tag);return d;}
 export function revDate(x){if(x instanceof Date)return x;if(typeof x==="string"){const d=new Date(x);return isNaN(d)?null:d;}return null;}
 export const today0=()=>{const t=new Date();t.setHours(0,0,0,0);return t;};
+// Bloc 2 (mission 48) : fuseau Europe/Berlin — « Chaque Verlauf doit contenir
+// une date et une heure complètes. » Ces deux formateurs sont LA façon
+// d'afficher un horodatage de trace : jamais un jour/mois sans année, jamais
+// l'heure du navigateur d'un Mitarbeiter en déplacement.
+export const BERLIN_TZ="Europe/Berlin";
+export function berlinDatum(iso){const d=revDate(iso);
+  return d?d.toLocaleDateString("de-DE",{timeZone:BERLIN_TZ,day:"2-digit",month:"2-digit",year:"numeric"}):"—";}
+export function berlinZeit(iso){const d=revDate(iso);
+  return d?d.toLocaleString("de-DE",{timeZone:BERLIN_TZ,day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"}):"—";}
 export const monthKey=(d)=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`;
 export const monthLabel=(mk)=>{const[y,m]=mk.split("-").map(Number);return new Date(y,m-1,1).toLocaleDateString(activeLocale(),{month:"long",year:"numeric"});};
 export function quartalLabel(data){if(!data?.weeks?.length)return"";

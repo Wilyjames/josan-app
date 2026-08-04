@@ -29,6 +29,16 @@ import { zuweisungStatusNotif } from "../notifications/ereignisse.js";
 import { fingerprint, schnappschuss, sKey, wKey, leseLegacyConf, wochenStatus } from "./logic.js";
 import { wendeRueckAn, gedeckteEinsaetze } from "./rueck.js";
 import { abwesenheitsKonflikte, abwesenheitFallText, abwesenheitPendelnGrund, abwesenheitNotif } from "./absenz.js";
+import { logEreignis } from "../../lib/verlauf.js";
+
+/** Trace best-effort (Bloc 2, mission 48) : une confirmation/refus DOIT
+ *  apparaître dans le Verlauf central (date+heure, utilisateur, rôle,
+ *  ancien→nouveau statut, motif) — mais une trace qui échoue ne doit
+ *  jamais faire échouer la réponse du Mitarbeiter. */
+async function spure(e) {
+  try { await logEreignis({ domaene: "bestaetigung", ...e }); }
+  catch (err) { console.warn("[bestaetigung] Verlauf", err); }
+}
 
 /** Notification best-effort (miroir des benachrichtige_* serveur) — un échec
  *  de cloche ne doit jamais faire échouer l'action métier. */
@@ -97,11 +107,15 @@ const kv = {
     const alt = conf2[k] || { schichten: {} };
     const schichten = materialisiereLegacy({ ...alt.schichten }, conf[k], alleSchichten);
     const ts = new Date().toISOString();
+    const vorher = (schichten[schichtKey] && schichten[schichtKey].st) || "offen";
     const eintrag = { st: status, ts, quelle: quelle || "app" };
     if (status === "bestaetigt") { eintrag.v = fingerprint(snap); eintrag.snap = snap; }
     if (status === "abgelehnt" && grund) eintrag.grund = grund;
     schichten[schichtKey] = eintrag;
     await sSet(CONF2_KEY, { ...conf2, [k]: { ...alt, ts, schichten } });
+    await spure({ aktion: "schicht_" + status, akteur: name, vorher, nachher: status,
+      grund: grund || null, ref: { tag, schichtKey, name },
+      details: { quelle: eintrag.quelle, baustelle: (snap && snap.b) || null } });
     return eintrag;
   },
 
@@ -115,6 +129,10 @@ const kv = {
       schichten[f.schichtKey] = { st: "bestaetigt", ts, quelle: "app",
         v: fingerprint(f.snap), snap: f.snap };
     await sSet(CONF2_KEY, { ...conf2, [k]: { ...alt, ts, schichten } });
+    if ((faellige || []).length)
+      await spure({ aktion: "woche_bestaetigt", akteur: name, nachher: "bestaetigt",
+        ref: { tag, name }, details: { anzahl: faellige.length,
+          schichten: faellige.map((f) => f.schichtKey) } });
     return (faellige || []).length;
   },
 };
@@ -225,6 +243,9 @@ const _bestaetigungRepositoryRoh = {
     const neu = { ...conf2 };
     delete neu[k];
     await sSet(CONF2_KEY, neu);
+    // Annulation tracée (Bloc 2) — l'acteur/rôle Dispo viennent de la session.
+    await spure({ aktion: "bestaetigung_zurueckgenommen", vorher: "bestaetigt",
+      nachher: "offen", ref: { tag, name } });
   },
 };
 // Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin
@@ -298,16 +319,26 @@ const _rueckRepositoryRoh = {
     await sSet(RUECK_KEY, (all || []).map((r) => r.id === id
       ? { ...r, st: "validiert", entschieden_von: entschiedenVon || "", entschieden_am: ts, angewendet, uebersprungen }
       : r));
+    await spure({ aktion: "whatsapp_rueckmeldung_validiert", akteur: entschiedenVon || null,
+      vorher: "offen", nachher: "validiert",
+      ref: { tag: rueck.tag, name: rueck.name, rueckId: id },
+      details: { antwort: rueck.antwort, angewendet: angewendet.length,
+        uebersprungen: uebersprungen.length } });
     return { rueck: { ...rueck, st: "validiert", entschieden_am: ts }, angewendet, uebersprungen };
   },
 
   /** Refus Einsatzleiter : le retour est rejeté, rien n'est appliqué (tracé). */
   async verwerfen({ id, entschiedenVon }) {
     const all = await sGet(RUECK_KEY, []);
+    const alt = (all || []).find((r) => r.id === id && r.st === "offen");
     const ts = new Date().toISOString();
     await sSet(RUECK_KEY, (all || []).map((r) => r.id === id && r.st === "offen"
       ? { ...r, st: "verworfen", entschieden_von: entschiedenVon || "", entschieden_am: ts }
       : r));
+    if (alt)
+      await spure({ aktion: "whatsapp_rueckmeldung_verworfen", akteur: entschiedenVon || null,
+        vorher: "offen", nachher: "verworfen",
+        ref: { tag: alt.tag, name: alt.name, rueckId: id } });
   },
 
   /** Clôture d'un planungs_fall (aligné sur l'enum P1 offen/entschieden). */
@@ -363,6 +394,12 @@ const _rueckRepositoryRoh = {
     if (!neueFaelle.length) return { faelle: [], notifs: [] };
     await sSet(CONF2_KEY, neuConf2);
     await sSet(FAELLE_KEY, [...(bestand || []), ...neueFaelle]);
+    // Changement de statut AUTOMATIQUE (vert → pendeln) : tracé comme tel.
+    await spure({ aktion: "abwesenheit_abgeglichen", akteur: "System", rolle: "system",
+      vorher: "bestaetigt", nachher: "pendeln",
+      ref: { tag: week.tag },
+      details: { anzahl: neueFaelle.length,
+        betroffen: neueFaelle.map((f) => `${f.name} ${f.schichtKey}`) } });
     // best-effort : table P1 en backend 'tables' (même schéma que validieren)
     if (dualSchreiben()) {
       try {

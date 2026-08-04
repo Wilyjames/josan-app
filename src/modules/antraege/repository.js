@@ -11,6 +11,14 @@ import { queryClient } from "../../data/queryClient.js";
 import { clean } from "../../lib/format.js";
 import { antragFehler, puenktlichkeit } from "./logic.js";
 import { notationRepository } from "../notation/repository.js";
+import { logEreignis } from "../../lib/verlauf.js";
+
+/** Trace best-effort (Bloc 2, mission 48) : création/validation/refus d'un
+ *  Antrag dans le Verlauf central — sans jamais faire échouer l'action. */
+async function spure(e) {
+  try { await logEreignis({ domaene: "antraege", ...e }); }
+  catch (err) { console.warn("[antraege] Verlauf", err); }
+}
 
 /** Notification best-effort : une cloche muette ne fait jamais échouer
  *  l'action métier (miroir des benachrichtige_* serveur). */
@@ -62,6 +70,9 @@ const kv = {
       createdAt: jetzt(), updatedAt: jetzt(),
     };
     await sSet(SONSTIGE_KEY, { ...S, antraege: [...S.antraege, neu] });
+    await spure({ aktion: "antrag_gestellt", akteur: neu.name, rolle: "mitarbeiter",
+      nachher: "beantragt", ref: { antragId: neu.id, typ: neu.typ },
+      grund: neu.grund, dateien: neu.dateiId ? [neu.dateiId] : null });
     // AUDIT 24.07 : un Antrag déposé n'alertait PERSONNE — il attendait qu'un
     // profil ouvre l'écran par hasard. Un Vorschuss ou un Tausch non traité
     // bloque le Mitarbeiter sans que personne ne le sache.
@@ -83,6 +94,9 @@ const kv = {
     const neu = { ...a, status, bearbeitungNotiz: clean(notiz) || null,
       bearbeitetVon: bearbeitetVon || null, updatedAt: jetzt() };
     await sSet(SONSTIGE_KEY, { ...S, antraege: S.antraege.map((x) => x.id === id ? neu : x) });
+    await spure({ aktion: "antrag_" + status, akteur: bearbeitetVon || null,
+      vorher: a.status, nachher: status, grund: neu.bearbeitungNotiz,
+      ref: { antragId: id, typ: a.typ, name: a.name } });
     // AUDIT 24.07 : la décision restait dans la liste. Le demandeur devait la
     // chercher lui-même — et un refus sans motif reçu ne lui apprend rien.
     if (neu.mitarbeiterId && (status === "genehmigt" || status === "abgelehnt")) {
@@ -100,7 +114,12 @@ const kv = {
 
   async antragLoeschen(id) {
     const S = norm(await sGet(SONSTIGE_KEY, null));
+    const alt = S.antraege.find((x) => x.id === id);
     await sSet(SONSTIGE_KEY, { ...S, antraege: S.antraege.filter((x) => x.id !== id) });
+    // Suppression tracée — l'entrée du Verlauf survit à l'Antrag (Bloc 2 :
+    // « Conserve les historiques, même lorsque l'élément n'est plus actif »).
+    if (alt) await spure({ aktion: "antrag_geloescht", vorher: alt.status, nachher: "geloescht",
+      ref: { antragId: id, typ: alt.typ, name: alt.name } });
     return { id };
   },
 

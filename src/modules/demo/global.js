@@ -81,7 +81,7 @@ const KOMPLETT_LEEREN = [
   "state:msgs", "state:dispomsgs", "state:antraege", "state:lohn",
   "state:lohnabschluss", "state:abschluss", "state:finanzen", "state:fuelwk",
   "state:rechnreg", "state:brett", "state:brettack", "state:showroom",
-  "state:notifv2", "state:notifstatus", "state:eventlog", "state:planungsfaelle",
+  "state:notifv2", "state:notifstatus", "state:eventlog", "state:eventlog_archiv", "state:planungsfaelle",
   "state:durchfuehrung", "state:sakrakanal", "state:chatindex",
   "state:baustellenfotos", "state:rechnungzuordnung", "state:tankbelegzuordnung",
   "state:dateien_status", "state:datencenter", "state:notation",
@@ -90,6 +90,7 @@ const KOMPLETT_LEEREN = [
 ];
 const LEER_WERT = (k) => (["state:msgs", "state:dispomsgs", "state:antraege", "state:lohn",
   "state:brett", "state:showroom", "state:notifv2", "state:eventlog",
+  "state:eventlog_archiv",
   "state:planungsfaelle", "state:warueck", "state:buero", "state:chatindex",
   "state:lnklaerung", "state:baustelle_delete_audit"].includes(k) ? [] : {});
 

@@ -15,7 +15,7 @@ export const STATE_KEYS = [
   "state:abschluss", "state:anschlaege", "state:anschlag_lesungen", "state:antraege",
   "state:anwesen", "state:baustelle_delete_audit", "state:baustellenfotos", "state:brett", "state:brettack",
   "state:conf", "state:conf2", "state:dateien_status", "state:dispomsgs", "state:dispoprofiles",
-  "state:erinner", "state:eventlog", "state:finanzen", "state:fuelreq", "state:fuelwk",
+  "state:erinner", "state:eventlog", "state:eventlog_archiv", "state:finanzen", "state:fuelreq", "state:fuelwk",
   "state:fuhrpark", "state:hinweise", "state:ist", "state:koordination", "state:ln",
   "state:lohn", "state:lohnabschluss", "state:lohnkonfig", "state:material", "state:msgs",
   "state:notation", "state:notifstatus", "state:notifv2", "state:planungsfaelle", "state:psaq",
@@ -40,7 +40,7 @@ const RESET_DEFAULTS = {
   "state:baustelle_delete_audit": [], "state:conf2": {}, "state:notifv2": [],
   "state:baustellenfotos": {},
   "state:brett": [], "state:brettack": {}, "state:conf": {}, "state:dateien_status": {},
-  "state:dispomsgs": [], "state:erinner": {}, "state:eventlog": [], "state:finanzen": {},
+  "state:dispomsgs": [], "state:erinner": {}, "state:eventlog": [], "state:eventlog_archiv": [], "state:finanzen": {},
   "state:fuelreq": { anfragen: [], transaktionen: [], belege: [], bewegungen: [], konten: {}, chats: [] },
   "state:fuelwk": {},
   "state:fuhrpark": { fahrzeuge: [], zuordnungen: [], einstellungen: {}, ereignisse: [], kfzKosten: [] },
@@ -191,6 +191,7 @@ export async function letztesResetBackupWiederherstellen() {
  * par dashboardsZuruecksetzen, qui crée toujours un backup préalable. */
 export async function adminProtokolleLoeschen() {
   await sSet("state:eventlog", []);
+  await sSet("state:eventlog_archiv", []); // le backup préalable les garde (Bloc 2)
   await sSet(ADMIN_RESET_AUDIT_KEY, []);
   const m = await sGet("state:material", {});
   await sSet("state:material", { ...(m || {}), audit: [] });

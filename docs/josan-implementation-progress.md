@@ -11,7 +11,7 @@ Statuts : `NON VÉRIFIÉ` · `DÉJÀ OPÉRATIONNEL` · `PARTIELLEMENT OPÉRATION
 | # | Bloc | Statut | Déjà existant | Éléments manquants | Fichiers modifiés | Migrations | Tests | Résultat | Fin | Remarques |
 |---|------|--------|---------------|--------------------|-------------------|-----------|-------|----------|-----|-----------|
 | 1 | Audit technique du projet | TERMINÉ | audit jamais formalisé | résumé d'architecture, risques, inventaire | docs/josan-implementation-progress.md, docs/ARCHITEKTUR-AUDIT.md, docs/MISSION-BLOECKE.md | aucune | `npx vitest run` | 1744/1744 ✓ | 04.08.2026 | aucune fonction métier modifiée (consigne du bloc) |
-| 2 | Verlauf, dates et traçabilité | NON VÉRIFIÉ | | | | | | | | |
+| 2 | Verlauf, dates et traçabilité | TERMINÉ | système central lib/verlauf.js (ts/akteur/vorher/nachher/grund/dateien), audits par domaine | champ rôle ; acteur de session ; traces Bestätigung/Anträge/Freigabe ; date complète Europe/Berlin au scan matériel ; archives anti-perte | lib/verlauf.js, lib/dates.js, lib/backup.js, legacy/App.jsx, modules/bestaetigung/repository.js, modules/antraege/repository.js, modules/verwaltung/repository.js, modules/demo/global.js, modules/material/components/MaterialVerfolgung.jsx+MaterialMaBereich.jsx (+3 fichiers de test) | aucune (KV ; event_log tables déjà en migration P1, dormant) | `npx vitest run` | 1751/1751 ✓ (+7 neufs) | 04.08.2026 | vrai KV : rolle prouvé en ligne puis sondes nettoyées (4 entrées LN intactes) |
 | 3 | Statuts des Schichten | NON VÉRIFIÉ | | | | | | | | |
 | 4 | Einsatzplanung sans limite | NON VÉRIFIÉ | | | | | | | | |
 | 5 | Confirmation des Schichten | NON VÉRIFIÉ | | | | | | | | |
@@ -56,3 +56,32 @@ fonctionnalités déjà présentes.
 **Fait** : les 16 points d'inspection sont couverts dans `docs/ARCHITEKTUR-AUDIT.md`
 (résumé d'architecture + risques + inventaire des fonctionnalités présentes) ; ce
 fichier de suivi est créé. Aucune fonction métier n'a été modifiée.
+
+### BLOC 2 — Verlauf, dates et traçabilité · TERMINÉ le 04.08.2026
+
+**Exigences du bloc, mot à mot** (`docs/MISSION-BLOECKE.md`) : Vérifie d'abord si
+un système central de Verlauf existe déjà. Chaque action importante dans tous les
+modules doit enregistrer : date complète ; heure complète ; utilisateur ; rôle ;
+action ; entité concernée ; ancien statut ; nouveau statut ; motif ; documents
+éventuels. Cela concerne notamment : création ; modification ; confirmation ;
+validation ; refus ; suppression ; annulation ; transfert ; Umbuchung ; retour ;
+changement de statut ; correction manuelle. Dans le scan du matériel, le Verlauf
+ne doit jamais afficher uniquement le nom de la Baustelle. Chaque entrée doit
+avoir une date complète. Conserve les historiques, même lorsque l'élément n'est
+plus actif. Termine et teste ce bloc avant de passer au bloc 3. (+ principes :
+« Utilise le fuseau horaire : Europe/Berlin. Chaque Verlauf doit contenir une
+date et une heure complètes. » ; Wortlaut 52 : tous les modules, tous les rôles.)
+
+**Fait** : système central vérifié (lib/verlauf.js, déjà en place — conservé) ;
+champ `rolle` ajouté à chaque entrée + acteur de session (`setVerlaufAkteur`,
+réglé par App.jsx au login/changement de profil — TOUS les rôles, Wortlaut 52) ;
+traces ajoutées où elles manquaient — Bestätigung (réponse Schicht avec
+vorher→nachher+motif, semaine entière, reprise, validation/rejet WhatsApp,
+bascule automatique absence), Anträge legacy (dépôt + décision, avec pièces),
+Anträge sonstige (dépôt/décision/suppression), Freigabe Einsatzleitung ;
+affichage scan matériel : date COMPLÈTE (année) + heure, fuseau Europe/Berlin
+(`berlinDatum`/`berlinZeit` dans lib/dates.js) ; historiques conservés : le
+débordement de la fenêtre vive (500) part en archives (`state:eventlog_archiv`,
+lisible par `verlaufArchiv`), intégré backup/démo globale/Werksreset. Preuves :
+1751/1751 tests ; rolle constaté dans le vrai KV puis sondes retirées une à une
+(les 4 entrées LN du 27.07 intactes) ; console navigateur propre.

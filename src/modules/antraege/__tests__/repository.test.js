@@ -3,6 +3,7 @@
 // Pünktlichkeit de la note (module notation), et cohérence du seed démo.
 import { describe, it, expect, beforeEach } from "vitest";
 import { MEM, setDemo } from "../../../lib/storage.js";
+import { verlaufListe } from "../../../lib/verlauf.js";
 import { sonstigeAntraegeRepository, sonstigeBackend, seedeDemoSonstigeAntraege } from "../repository.js";
 import { notationRepository } from "../../notation/repository.js";
 import { antraegeFuer } from "../logic.js";
@@ -71,5 +72,33 @@ describe("seed démo", () => {
     const { checkins } = await sonstigeAntraegeRepository.uebersicht();
     expect(checkins.length).toBeGreaterThanOrEqual(2);
     expect(checkins.some((c) => c.stufe === "spaet")).toBe(true);
+  });
+});
+
+// ============================================================
+//  Bloc 2 (mission 48) : création / validation / refus / suppression
+//  d'un Antrag — tracés dans le Verlauf central.
+// ============================================================
+describe("Bloc 2 — les Anträge écrivent le Verlauf central", () => {
+  it("création → décision → suppression : trois traces, ancien→nouveau exacts", async () => {
+    const a = await sonstigeAntraegeRepository.antragStellen({
+      mitarbeiterId: "m1", name: "Franck Nami", typ: "vorschuss", betrag: 200,
+      grund: "Vorschuss nächster Lohn" });
+    await sonstigeAntraegeRepository.antragBearbeiten({
+      id: a.id, status: "genehmigt", notiz: "OK", bearbeitetVon: "Verwaltung Anna" });
+    await sonstigeAntraegeRepository.antragLoeschen(a.id);
+    const v = await verlaufListe("antraege");
+    const stellen = v.find((x) => x.aktion === "antrag_gestellt");
+    const decide = v.find((x) => x.aktion === "antrag_genehmigt");
+    const weg = v.find((x) => x.aktion === "antrag_geloescht");
+    expect(stellen, "① création tracée").toBeTruthy();
+    expect(stellen.akteur).toBe("Franck Nami");
+    expect(stellen.rolle).toBe("mitarbeiter");
+    expect(decide, "② décision tracée").toBeTruthy();
+    expect(decide.akteur).toBe("Verwaltung Anna");
+    expect([decide.vorher, decide.nachher]).toEqual(["beantragt", "genehmigt"]);
+    expect(decide.grund, "avec la Begründung").toBe("OK");
+    expect(weg, "③ suppression tracée — l'historique survit à l'Antrag").toBeTruthy();
+    expect([weg.vorher, weg.nachher]).toEqual(["genehmigt", "geloescht"]);
   });
 });

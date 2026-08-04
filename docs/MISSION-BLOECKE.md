@@ -149,19 +149,30 @@ Chaque Verlauf doit contenir une date et une heure complètes.
 
 ## Permissions
 
-Respecte au minimum les rôles suivants :
+> AMENDEMENT du 04.08.2026 (Wortlaut 52, ordre de Wilfrid) : « non tu
+> modifie cette partie..tu dois considerer tout les module qui sont dans
+> l application meme le statistiker , unterkunft , etc..tout les
+> modules..au minimum u respecte tout les modules »
 
-- Admin ;
-- Geschäftsführer ;
+Respecte au minimum TOUS les modules présents dans l'application et
+TOUS leurs rôles — c'est-à-dire au moins :
+
+- Admin (master) ;
+- Geschäftsführer (chefin) ;
+- Teamleiter ;
 - Einsatzleiter ;
-- Lohnmanager ;
+- Lohnmanager (lohn) ;
 - Verwaltung ;
-- Tank Manager ;
-- Material Manager ;
-- Leistungsnachweis Manager ;
-- SAKRA ;
+- Tank Manager (kraftstoff) ;
+- Material Manager (material) ;
+- Leistungsnachweis Manager (lnb) ;
+- Statistiker ;
 - Fuhrpark ;
-- Mitarbeiter.
+- SAKRA ;
+- Mitarbeiter ;
+- et chaque module de l'app — Unterkunft, Fahrgemeinschaft, Notation,
+  Chat/Sakra-Kanal, Datencenter, Todos, Statistik, Diagnose, Demo… —
+  avec les droits de lecture/écriture qui lui sont propres.
 
 Les données de santé, les salaires, les documents de séjour et les autorisations de travail doivent uniquement être visibles par les rôles autorisés.
 

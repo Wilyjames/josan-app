@@ -25,6 +25,13 @@ import { queryClient } from "../../data/queryClient.js";
 import { herkunftFelder } from "../../lib/herkunft.js";
 import { isoDay } from "../../lib/dates.js";
 import { clean } from "../../lib/format.js";
+import { logEreignis } from "../../lib/verlauf.js";
+
+/** Trace best-effort (Bloc 2, mission 48) — jamais bloquante. */
+async function spure(e) {
+  try { await logEreignis({ domaene: "verwaltung", ...e }); }
+  catch (err) { console.warn("[verwaltung] Verlauf", err); }
+}
 import {
   dokumentFehler, dokumentTypFehler, schulungFehler, urlaubFehler, kostenFehler,
   psaArtikelFehler, psaBestellungFehler, urlaubstage } from "./logic.js";
@@ -241,6 +248,10 @@ const kv = {
     const neu = { ...alt, status, grund: clean(grund) || null,
       entschiedenVon: akteur || null, entschiedenAm: new Date().toISOString() };
     await sSet(VERWALTUNG_KEY, { ...S, urlaubFreigaben: { ...(S.urlaubFreigaben || {}), [antragId]: neu } });
+    await spure({ aktion: "einsatz_freigabe_" + status, akteur: akteur || null,
+      vorher: "offen", nachher: status, grund: neu.grund,
+      ref: { antragId, maName: alt.maName, von: alt.von, bis: alt.bis },
+      details: { schichten: (alt.schichten || []).length } });
     try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
     return neu;
   },

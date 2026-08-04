@@ -4,6 +4,7 @@ import { describe, it, expect } from "vitest";
 import {
   DAYS, DAYS_S, isoWeek, excelDate, dateLabel, isoDay, weekTagFor,
   weekLabel, dayDate, revDate, monthKey, quartalLabel,
+  berlinDatum, berlinZeit,
 } from "../dates.js";
 
 describe("isoWeek — numéro de semaine ISO 8601", () => {
@@ -86,5 +87,23 @@ describe("constantes jours", () => {
   it("semaine commence lundi", () => {
     expect(DAYS[0]).toBe("Montag");
     expect(DAYS_S).toEqual(["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"]);
+  });
+});
+
+// Bloc 2 (mission 48) : « Utilise le fuseau horaire : Europe/Berlin.
+// Chaque Verlauf doit contenir une date et une heure complètes. »
+describe("berlinDatum / berlinZeit — l'horodatage des Verlauf", () => {
+  it("hiver (UTC+1) : 23:30 UTC le 15.01 = 00:30 le 16.01 à Berlin — année COMPLÈTE", () => {
+    expect(berlinDatum("2026-01-15T23:30:00.000Z")).toBe("16.01.2026");
+    expect(berlinZeit("2026-01-15T23:30:00.000Z")).toContain("16.01.2026");
+    expect(berlinZeit("2026-01-15T23:30:00.000Z")).toContain("00:30");
+  });
+  it("été (UTC+2) : 06:00 UTC le 04.08 = 08:00 à Berlin", () => {
+    expect(berlinZeit("2026-08-04T06:00:00.000Z")).toContain("04.08.2026");
+    expect(berlinZeit("2026-08-04T06:00:00.000Z")).toContain("08:00");
+  });
+  it("entrée vide ou invalide → tiret, jamais un plantage", () => {
+    expect(berlinDatum(null)).toBe("—");
+    expect(berlinZeit("garbage")).toBe("—");
   });
 });
