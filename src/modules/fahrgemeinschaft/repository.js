@@ -28,15 +28,27 @@ const _roh = {
   async anlegen(daten, akteur) {
     const fehler = fahrtFehler(daten);
     if (fehler) throw new Error(fehler);
+    const alt = await _roh.liste();
+    // Bloc 25 : « justification si plusieurs véhicules sont utilisés » —
+    // un DEUXIÈME véhicule vers la même Baustelle le même jour exige un
+    // Grund (l'objectif : pas de véhicules inutiles).
+    const gleich = (x) => String(x || "").trim().toLowerCase();
+    const schonDa = alt.filter((x) => x.datum === daten.datum
+      && gleich(x.baustelle) === gleich(daten.baustelle)).length;
+    if (schonDa > 0 && !String(daten.mehrfahrzeugGrund || "").trim())
+      throw new Error("Für diese Baustelle fährt an dem Tag schon ein Fahrzeug — Grund für das weitere Fahrzeug ist Pflicht");
     const f = { id: rid(), datum: daten.datum, baustelle: daten.baustelle,
       abfahrtOrt: daten.abfahrtOrt || "", abfahrtZeit: daten.abfahrtZeit || "",
+      // Bloc 25 : la DESTINATION est un champ propre (défaut : la Baustelle).
+      zielOrt: daten.zielOrt || daten.baustelle || "",
       fahrzeugId: daten.fahrzeugId || null, fahrerId: daten.fahrerId || null,
       fahrerName: daten.fahrerName || "", plaetze: +daten.plaetze || 0,
+      mehrfahrzeugGrund: schonDa > 0 ? String(daten.mehrfahrzeugGrund).trim() : null,
       mitfahrer: [], ts: new Date().toISOString() };
-    const alt = await _roh.liste();
     await sSet(FAHRG_KEY, { fahrten: [...alt, f] });
     await logEreignis({ domaene: "fahrgemeinschaft", aktion: "fahrt_angelegt", akteur,
-      ref: f.id, details: { datum: f.datum, ziel: f.baustelle, fahrer: f.fahrerName } });
+      ref: f.id, details: { datum: f.datum, ziel: f.zielOrt || f.baustelle, fahrer: f.fahrerName,
+        mehrfahrzeugGrund: f.mehrfahrzeugGrund } });
     invalidiere();
     return f;
   },

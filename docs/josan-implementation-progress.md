@@ -885,3 +885,30 @@ nettoyage admin parallélisé, toast « wird gelöscht … » immédiat.
 Transformations inchangées — les tests de cascade passent tels quels.
 Preuves : 1854/1854 (+2 : champs persistés ; nutzlos vs leer/unnoetig
 sur 3 cas), eslint propre, build, deploy.
+
+### BLOC 25 — Fahrgemeinschaft et Fuhrpark · TERMINÉ le 04.08.2026
+
+**Exigences du bloc, mot à mot** : voir docs/MISSION-BLOECKE.md BLOC 25 —
+récitées intégralement à l'ouverture et à la clôture dans la conversation :
+menu séparé Fahrgemeinschaft dans l'Einsatzplanung ; géré conjointement
+Einsatzplanung + Fuhrpark ; 10 champs (conducteur→justification) ;
+éviter véhicules inutiles / trajets en double / abus ; synchro
+Fuhrpark↔Einsatzplanung.
+
+**Fait** : EXISTAIT — menu « Fahrgemeinschaft » (UNTERKUNFT & FAHRTEN),
+allow einsatzleiter+fuhrpark (+GF/Admin/teamleiter/verwaltung) sur le
+MÊME magasin state:fahrgemeinschaft avec invalidations partagées
+(= gestion conjointe et synchro) ; conducteur/passagers (Mitfahrer
+zusteigen)/véhicule/plätze/abfahrtOrt+Zeit/Baustelle/freiePlaetze ;
+détections zusammenlegungsVorschlaege (véhicules inutiles),
+leerfahrten (autos vides), doppelFahrer (trajets en double),
+ueberbelegt. COMPLÉTÉ :
+1. DESTINATION : champ zielOrt propre (défaut = Baustelle), formulaire
+   + carte.
+2. JUSTIFICATION MULTI-VÉHICULES : un 2e véhicule vers la même
+   Baustelle le même jour exige mehrfahrzeugGrund (refus nommé sinon) ;
+   champ conditionnel au formulaire, chip 🚗+ sur la carte, motif au
+   Verlauf.
+Preuves : 1856/1856 (+2 : zielOrt défaut/propre ; 2e véhicule sans
+Grund refusé, avec Grund documenté, autre jour libre), eslint propre,
+build, deploy.

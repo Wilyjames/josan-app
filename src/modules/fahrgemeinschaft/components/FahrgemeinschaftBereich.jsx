@@ -18,7 +18,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
   const fpk = useFuhrpark();
   const fahrzeuge = fpk.fahrzeuge || [];
   const [datum, setDatum] = useState(heute());
-  const [form, setForm] = useState({ baustelle: "", abfahrtOrt: "", abfahrtZeit: "", fahrerId: "", fahrzeugId: "", plaetze: "" });
+  const [form, setForm] = useState({ baustelle: "", abfahrtOrt: "", abfahrtZeit: "", zielOrt: "", fahrerId: "", fahrzeugId: "", plaetze: "", mehrfahrzeugGrund: "" });
   const [zustieg, setZustieg] = useState(null); // { fahrtId, maId }
 
   const q = useQuery({ queryKey: FAHRG_QK, queryFn: () => fahrgemeinschaftRepository.liste() });
@@ -34,7 +34,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
     try {
       await fahrgemeinschaftRepository.anlegen({ ...form, datum,
         fahrerName: maName(form.fahrerId) || form.fahrerId }, akteur);
-      setForm({ baustelle: "", abfahrtOrt: "", abfahrtZeit: "", fahrerId: "", fahrzeugId: "", plaetze: "" });
+      setForm({ baustelle: "", abfahrtOrt: "", abfahrtZeit: "", zielOrt: "", fahrerId: "", fahrzeugId: "", plaetze: "", mehrfahrzeugGrund: "" });
       toast && toast(tt("Fahrt angelegt ✓"));
     } catch (e) { toast && toast(e.message, "err"); }
   };
@@ -81,6 +81,10 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
                 {tt("Fahrer")}: <b>{f.fahrerName || "—"}</b>
                 {f.fahrzeugId ? ` · ${((fahrzeuge.find((x) => x.id === f.fahrzeugId) || {}).kennzeichen) || f.fahrzeugId}` : ""}
                 {" · "}{tt("Mitfahrer")}: {(f.mitfahrer || []).map((m) => m.name || m.maId).join(", ") || "—"}
+                {/* Bloc 25 : destination propre + justification multi-véhicules. */}
+                {f.zielOrt && f.zielOrt !== f.baustelle ? ` · ${tt("Ziel")}: ${f.zielOrt}` : ""}
+                {f.mehrfahrzeugGrund ? <span className="wchip amber" style={{ marginLeft: 6 }}
+                  title={tt("Weiteres Fahrzeug — begründet")}>🚗+ {f.mehrfahrzeugGrund}</span> : null}
               </div>
               <div className="kf-lt-akt no-print" style={{ marginTop: 6, gap: 6, flexWrap: "wrap" }}>
                 {zustieg && zustieg.fahrtId === f.id
@@ -133,6 +137,15 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
                 onChange={(e) => setForm({ ...form, abfahrtZeit: e.target.value })} />
               <input className="inp" style={{ minWidth: 150 }} placeholder={tt("Abfahrtsort")} value={form.abfahrtOrt}
                 onChange={(e) => setForm({ ...form, abfahrtOrt: e.target.value })} />
+              {/* Bloc 25 : la DESTINATION est un champ propre (défaut Baustelle). */}
+              <input className="inp" style={{ minWidth: 150 }} placeholder={tt("Ziel-Adresse (Standard: Baustelle)")} value={form.zielOrt}
+                onChange={(e) => setForm({ ...form, zielOrt: e.target.value })} />
+              {/* Bloc 25 : un DEUXIÈME véhicule vers la même Baustelle exige un Grund. */}
+              {alle.some((x) => x.datum === datum
+                && String(x.baustelle || "").trim().toLowerCase() === String(form.baustelle || "").trim().toLowerCase()
+                && String(form.baustelle || "").trim()) &&
+                <input className="inp" style={{ minWidth: 220 }} placeholder={tt("Warum ein weiteres Fahrzeug? (Pflicht)")}
+                  value={form.mehrfahrzeugGrund} onChange={(e) => setForm({ ...form, mehrfahrzeugGrund: e.target.value })} />}
               <button className="btn-prim" style={{ width: "auto" }} onClick={anlegen}>{tt("Anlegen")}</button>
             </div>
           </div>

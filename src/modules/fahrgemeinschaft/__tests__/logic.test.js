@@ -105,3 +105,36 @@ describe("le repository — deux mains, une file, une trace", () => {
     expect(fahrtFehler({ datum: TAG, baustelle: "X" })).toMatch(/Fahrer/);
   });
 });
+
+// ============================================================
+//  Bloc 25 — destination propre + « justification si plusieurs véhicules
+//  sont utilisés » : le 2e véhicule vers la même Baustelle exige un Grund.
+// ============================================================
+describe("Bloc 25 — Ziel et Mehrfahrzeug-Grund", () => {
+  it("la destination a son champ (défaut : la Baustelle)", async () => {
+    const f = await fahrgemeinschaftRepository.anlegen({
+      datum: TAG, baustelle: "Speyer Bf", fahrerId: "m1", fahrerName: "Anna", plaetze: 3 }, "EL");
+    expect(f.zielOrt, "défaut = Baustelle").toBe("Speyer Bf");
+    const g = await fahrgemeinschaftRepository.anlegen({
+      datum: TAG, baustelle: "Mannheim Hbf", zielOrt: "Gleis 7, Nordkopf",
+      fahrerId: "m2", fahrerName: "Ben", plaetze: 2 }, "EL");
+    expect(g.zielOrt).toBe("Gleis 7, Nordkopf");
+  });
+
+  it("2e véhicule même Baustelle/jour : Grund Pflicht — avec Grund, documenté", async () => {
+    const TAG2 = "2026-08-12"; // indépendant des fahrten créées plus haut
+    await fahrgemeinschaftRepository.anlegen({
+      datum: TAG2, baustelle: "Worms Hbf", fahrerId: "m1", fahrerName: "Anna", plaetze: 3 }, "EL");
+    await expect(fahrgemeinschaftRepository.anlegen({
+      datum: TAG2, baustelle: "Worms Hbf", fahrerId: "m2", fahrerName: "Ben", plaetze: 2 }, "EL"),
+      "① sans Grund : refusé").rejects.toThrow(/Grund.*Pflicht/);
+    const f2 = await fahrgemeinschaftRepository.anlegen({
+      datum: TAG2, baustelle: "Worms Hbf", fahrerId: "m2", fahrerName: "Ben", plaetze: 2,
+      mehrfahrzeugGrund: "Werkzeuganhänger passt nicht in den Bus" }, "EL");
+    expect(f2.mehrfahrzeugGrund, "② le pourquoi reste sur la fahrt").toMatch(/Werkzeuganhänger/);
+    // un AUTRE jour ou une AUTRE Baustelle : pas de Grund exigé
+    const f3 = await fahrgemeinschaftRepository.anlegen({
+      datum: "2026-08-13", baustelle: "Worms Hbf", fahrerId: "m3", fahrerName: "Cem", plaetze: 2 }, "EL");
+    expect(f3.mehrfahrzeugGrund).toBe(null);
+  });
+});
