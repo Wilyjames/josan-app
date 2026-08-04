@@ -230,6 +230,19 @@ function SelbstFormular({ wer, onSave, onClose }) {
           <input className="inp" value={f.titel} onChange={(e) => patch({ titel: e.target.value })} /></label>
         <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Beschreibung")}
           <textarea className="inp ta" rows={2} value={f.beschreibung} onChange={(e) => patch({ beschreibung: e.target.value })} /></label>
+        {/* Cahier §13 (Bloc 5.2) : une tâche porte ses pièces jointes. */}
+        <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Anhang (optional)")}
+          <input className="inp" type="file" accept="image/*,application/pdf"
+            onChange={async (e) => {
+              const file = e.target.files && e.target.files[0];
+              if (!file) return;
+              const { prepFile, saveFile } = await import("../../../lib/files.js");
+              const bereit = await prepFile(file, 1400);
+              const id = "todo-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8);
+              await saveFile(id, bereit);
+              patch({ dateien: [...(f.dateien || []), { dateiId: id, name: file.name }] });
+            }} />
+          {(f.dateien || []).map((d) => <span key={d.dateiId} className="wchip slate" style={{ marginRight: 4 }}>📎 {d.name}</span>)}</label>
       </div>
       <div className="kf-lt-akt" style={{ marginTop: 8 }}>
         <button className="btn-prim fp-einst-btn" onClick={() => onSave(selbstTodo(f, wer))}>{tt("Hinzufügen")}</button>

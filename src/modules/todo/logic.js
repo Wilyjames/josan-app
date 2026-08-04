@@ -271,6 +271,7 @@ export function selbstTodo(f, { rolle, id } = {}) {
     titel: clean(f.titel),
     beschreibung: clean(f.beschreibung) || null,
     prioritaet: f.prioritaet || "info",
+    dateien: Array.isArray(f.dateien) ? f.dateien : [],
     deadline: f.deadline ? new Date(f.deadline).toISOString() : null,
     quelle: "selbst",
   };

@@ -804,7 +804,9 @@ const NAVG=[
  // Kostenmodell flexible, analyse de déficit (mesures + chiffres). Ces vues
  // n'apparaissent que pour statistiker (+ GF/Admin), filtrées par `allow`.
  ["STATISTIK",[["rentab","Rentabilität je Baustelle",I.chart],["statzuord","Kosten-Zuordnung",I.inbox],["statkosten","Kostenmodell",I.euro],["defizit","Defizit-Analyse",I.alert]]],
- ["PLANUNG",[["plan","Wochenplan",I.plan],["quartal","Wochen-Übersicht",I.grid],["bilanz","Wochenbilanz",I.rows],["postfach","Baustellen-Postfach",I.box],["datencenter","Datencenter",I.box],["fuel","Kraftstoff",I.fuel],["material","Material",I.box],["matverfolgung","Material-QR",I.qr],["ln","Leistungsnachweise",I.check],["notation","Notation & Stellungnahme",I.alert]]],
+ // Cahier §13 (Bloc 5.3) : menus consolidés — « Material » est LE module
+ // complet (l'ancienne mosaïque semaine s'édite dans le Wochenplan, #10).
+ ["PLANUNG",[["plan","Wochenplan",I.plan],["quartal","Wochen-Übersicht",I.grid],["bilanz","Wochenbilanz",I.rows],["postfach","Baustellen-Postfach",I.box],["datencenter","Datencenter",I.box],["fuel","Kraftstoff",I.fuel],["matverfolgung","Material",I.qr],["ln","Leistungsnachweise",I.check],["notation","Notation & Stellungnahme",I.alert]]],
  ["KOMMUNIKATION",[["wa","WhatsApp",I.send],["unbest","Bestätigungen",I.clock],["durchfuehrung","Durchführung",I.check],["msgs","Mitteilungen",I.mail],["antr","Anträge",I.inbox]]],
  // P6 (Wortlaut §25) : réception des fichiers classés — chaque profil Dispo voit
  // les fichiers de SON domaine (klassifikation). Présent pour tous (STATS_BASE).
@@ -820,7 +822,10 @@ const NAVG=[
  // P5 : profil Verwaltung — cinq menus détaillés (Dokumente pilote le blocage
  // planbar J-30/J-7 ; les Kosten remontent au Statistiker ; medizinisch = DSGVO).
  ["PERSONAL & KOSTEN",[["dokumente","Dokumente & Scheine",I.doc],["schulungen","Schulungen",I.check],["urlaubverw","Urlaub",I.calc],["kosten","Kosten",I.euro],["psakleidung","PSA & Kleidung",I.box],["medizinisch","Medizin. Unterlagen",I.users]]],
- ["VERWALTUNG",[["lohnauto","Lohn (automatisch)",I.calc],["lohn","Lohnabrechnungen",I.doc],["lohnmonat","Lohn-Monat",I.calc],["loehne","Stundenlöhne",I.wallet],["speicher","Speicher",I.grid],["stamm","Stammdaten",I.users]]],
+ // Cahier §13 (Bloc 5.3) : « Lohn / Lohn automatisch / Lohnmonat /
+ // Stundenlohn se recoupent » — Lohn-Monat et Stundenlöhne vivent dans le
+ // Lohn-Bereich (onglets) : le menu ne les double plus.
+ ["VERWALTUNG",[["lohnauto","Lohn",I.calc],["lohn","Lohnabrechnungen",I.doc],["speicher","Speicher",I.grid],["stamm","Stammdaten",I.users]]],
  // CORRECTION 3 : cockpit Diagnostic / Santé de l'app — EXCLUSIF Administrator
  // (« diagnose » n'est présent que dans DISPO_ALLOW.master → ce groupe
  //  n'apparaît que pour lui, filtré par `allow` comme les autres).
@@ -2275,17 +2280,31 @@ function MonatView({data,ist}){
 // ---------- QUARTAL-ÜBERSICHT (MA × Wochen) ----------
 function QuartalView({data,openWeek}){
   const[q,setQ]=useState("");
-  const grid=useMemo(()=>{const weeks=data.weeks.map(w=>({w,E:weekEinsaetze(w).filter(e=>e.wirk.zaehlt)}));
+  // Cahier §2 (Bloc 5.1) : « La planification ne doit plus être limitée à un
+  // Quartal … théoriquement jusqu'à 100 ans … Les anciennes planifications
+  // doivent être AUTOMATIQUEMENT ARCHIVÉES et rester consultables sans perte. »
+  // Rien ne s'efface jamais ; les semaines de plus de 8 semaines passent
+  // d'elles-mêmes à l'ARCHIV — un clic les rouvre, données complètes.
+  const[mitArchiv,setMitArchiv]=useState(false);
+  const archivGrenze=useMemo(()=>{const d=new Date();d.setDate(d.getDate()-8*7);return d.getTime();},[]);
+  const grid=useMemo(()=>{
+    const alle=data.weeks.map((w,i)=>({w,i,E:weekEinsaetze(w).filter(e=>e.wirk.zaehlt)}));
+    const istArchiv=(x)=>{const m=revDate(x.w.monday);return !!m&&m.getTime()<archivGrenze;};
+    const archiv=alle.filter(istArchiv);
+    const weeks=mitArchiv?alle:alle.filter(x=>!istArchiv(x));
     const names=[...new Set(weeks.flatMap(x=>x.E.map(e=>e.name)))].sort();
     const rows=names.map(name=>({name,cells:weeks.map(({E})=>{const m=E.filter(e=>e.name===name);
       return{count:m.length,net:m.reduce((s,e)=>s+e.net,0)};})}));
-    const totals=weeks.map(({E})=>({schichten:E.length}));return{weeks,rows,totals};},[data]);
+    const totals=weeks.map(({E})=>({schichten:E.length}));return{weeks,rows,totals,archivAnzahl:archiv.length};},[data,mitArchiv,archivGrenze]);
   const rows=grid.rows.filter(r=>r.name.toLowerCase().includes(q.toLowerCase()));
   return(<div>
     <div className="plan-toolbar"><input className="inp search" placeholder={tt("Mitarbeiter suchen …")} value={q} onChange={e=>setQ(e.target.value)}/>
-      <div className="conf-pill">{tt("Übersicht ·")} {rows.length} {tt("MA ·")} {grid.weeks.length} {tt("Wochen")}</div></div>
+      <div className="conf-pill">{tt("Übersicht ·")} {rows.length} {tt("MA ·")} {grid.weeks.length} {tt("Wochen")}</div>
+      {grid.archivAnzahl>0&&<button className={"btn-ghost sm"+(mitArchiv?" on":"")} onClick={()=>setMitArchiv(v=>!v)}
+        title={tt("Wochen älter als 8 Wochen — automatisch archiviert, vollständig konsultierbar, nichts geht verloren")}>
+        🗄 {tt("Archiv")} ({grid.archivAnzahl})</button>}</div>
     <div className="matrix-scroll"><table className="matrix"><thead><tr><th className="stick">{tt("Mitarbeiter")}</th>
-      {grid.weeks.map((x,i)=><th key={i} className="kwcol" onClick={()=>openWeek(i)}>
+      {grid.weeks.map((x,i)=><th key={i} className="kwcol" onClick={()=>openWeek(x.i)}>
         KW{revDate(x.w.monday)?isoWeek(revDate(x.w.monday)):"?"}<small>{x.w.tag}</small></th>)}
       <th className="sumcol">{tt("Σ h")}</th></tr></thead>
     <tbody>{rows.map(row=>{const tot=row.cells.reduce((s,c)=>s+c.net,0);

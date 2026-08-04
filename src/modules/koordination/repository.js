@@ -75,6 +75,9 @@ const kv = {
       organisationDeadline: t.organisationDeadline || null,
       refTabelle: t.refTabelle || null,
       refId: t.refId || null,
+      // Cahier §13 (Bloc 5.2) : une tâche porte ses PIÈCES JOINTES —
+      // [{dateiId, name}] via le mécanisme file: existant.
+      dateien: Array.isArray(t.dateien) ? t.dateien.filter((d) => d && d.dateiId) : [],
     };
     const alt = t.id && S.todos.find((x) => x.id === t.id);
     const neu = alt
