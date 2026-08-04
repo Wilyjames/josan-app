@@ -180,3 +180,40 @@ describe("Baustelle cascade — les semaines non affectées survivent", () => {
     expect((await sGet("state:antraege",[])).map((x)=>x.id)).toEqual(["a1"]);
   });
 });
+
+// ============================================================
+//  04.08 (question de Wilfrid : « si on loeschen manuellement un baustelle
+//  ques ce qui se passe? tout doit etre exclu ») — deux magasins nés APRÈS
+//  la cascade y échappaient : Klärungen (glissement d'index !) et
+//  Fahrgemeinschaft (trajets vers le chantier supprimé).
+// ============================================================
+describe("cascade — Klärungen et Fahrgemeinschaft suivent la suppression", () => {
+  const bloc = (titel) => ({ titles: [titel, "", "", "", "", "", ""], days: [{ anr: "A-1" }], pers: [], mat: [] });
+
+  it("la Klärung du chantier supprimé part ; celle du bloc suivant est RÉINDEXÉE", async () => {
+    const weeks = [{ tag: "KW1", blocks: [bloc("Ziel"), bloc("Nord")] }];
+    await sSet("state:lnklaerung", [
+      { id: "k1", ref: { weekTag: "KW1", bi: 0, tag: 2 }, baustelle: "Ziel", frage: "LN fehlt?" },
+      { id: "k2", ref: { weekTag: "KW1", bi: 1, tag: 3 }, baustelle: "Nord", frage: "Ersatz ok?" },
+    ]);
+    await baustelleSidecarsLoeschen(
+      baustellenLoeschplan(weeks, { weekTag: "KW1", bi: 0, baustelle: "Ziel" }),
+      { wer: "Dispo", grund: "Storno" });
+    const nach = await sGet("state:lnklaerung", []);
+    expect(nach.map((k) => k.id), "① la Klärung de Ziel est partie").toEqual(["k2"]);
+    expect(nach[0].ref.bi, "② Nord était b1, devient b0 — la Klärung SUIT (pas de glissement)").toBe(0);
+  });
+
+  it("les trajets Fahrgemeinschaft du chantier supprimé disparaissent, les autres restent", async () => {
+    const weeks = [{ tag: "KW1", blocks: [bloc("Ziel"), bloc("Nord")] }];
+    await sSet("state:fahrgemeinschaft", { fahrten: [
+      { id: "f1", datum: "2026-08-10", baustelle: "Ziel", fahrerName: "Ben", mitfahrer: [] },
+      { id: "f2", datum: "2026-08-10", baustelle: "Nord", fahrerName: "Anna", mitfahrer: [] },
+    ] });
+    await baustelleSidecarsLoeschen(
+      baustellenLoeschplan(weeks, { weekTag: "KW1", bi: 0, baustelle: "Ziel" }),
+      { wer: "Dispo", grund: "Storno" });
+    const nach = await sGet("state:fahrgemeinschaft", {});
+    expect((nach.fahrten || []).map((f) => f.id)).toEqual(["f2"]);
+  });
+});

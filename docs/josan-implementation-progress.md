@@ -113,3 +113,22 @@ nouveau, responsable+rôle de session, date du jour, motif demandé au passage e
 storno ; et n°55 : `lnRelevant` dans ln/logic.js — les listes LN du Sakra/MA
 gardent les Ausfallschichten (bezahlt ET unbezahlt), seul Storniert sort
 (management.js le faisait déjà). Preuves : 1755/1755 tests (+4), build, deploy.
+
+### COMPLÉMENT BLOC 3 · 04.08.2026 — question de Wilfrid : « SI ON LOSCHEN
+MANUELLEMENT UN BAUSTELLE QUES CE QUI SE PASSE? tout doit etre exclu... »
+
+Réponse vérifiée dans le code : la cascade (lib/baustelleCascade.js) retire le
+chantier de material (bewegungen/rueckgaben/audit/vorschläge), LN/factures/
+photos/statuts-fichiers (réindexés), hinweise, tankbelegzuordnung,
+confirmations conf/conf2 (réindexées), Durchführung (remappée), chats
+(réindexés), ist/anwesen/psaq, WhatsApp/relances, fuelreq/sonstige anträge/
+koordination, eventlog filtré, finances, Kosten Verwaltung+Statistik,
+Fuhrpark, adresses Stammdaten, notation, notifications, fichiers — puis
+écrit le Lösch-Protokoll (Datencenter) + la trace « baustelle_geloescht ».
+DEUX TROUS TROUVÉS ET CORRIGÉS (magasins nés après la cascade) :
+1. state:lnklaerung — les Klärungen glissaient sur le chantier héritant de
+   l'index libéré → purge du bloc supprimé + RÉINDEXATION (comme conf2).
+2. state:fahrgemeinschaft — les trajets du chantier supprimé restaient →
+   filtrés. L'Unterkunft reste VOLONTAIREMENT (contrat réel ; le radar
+   verschwendung signale « Baustelle nicht mehr im Plan » pour décision
+   humaine). Tests : +2 (cascade.test), 1757/1757. Déployé (b1733cf0).

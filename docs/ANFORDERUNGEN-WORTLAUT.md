@@ -718,3 +718,13 @@ docs/MISSION-BLOECKE.md, BLOC 3.)
    LN part quand même et l'entreprise facture. Corriger tout filtre LN
    qui écarte les Ausfallschichten ; l'exclusion LN ne vise que
    Storniert (et gelöscht). statusWirkung reste INTACT (53/54).]
+
+« et je t ai demander de ne rien reformuler..avant de commencer un block u me donne dabord mes exigences mot a mot...avant meme de commencer le block..pourquoi est tu tetu? » (04.08.2026)
+
+[→ (56) RAPPEL DISCIPLINAIRE — LE RITUEL D'OUVERTURE N'EST PAS NÉGOCIABLE.
+   AVANT MÊME de commencer un bloc (inspection comprise) : reproduire les
+   exigences du bloc MOT À MOT, intégralement, en citation — jamais en
+   paragraphe condensé, jamais « voir le fichier », jamais résumées.
+   Ensuite seulement : dire ce que je fais, puis travailler. La clôture
+   (49) répète les exigences de la même façon. Vaut aussi quand Wilfrid
+   relance un bloc en cours de route.]

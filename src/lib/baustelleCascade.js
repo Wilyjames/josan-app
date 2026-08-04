@@ -292,6 +292,23 @@ export async function baustelleSidecarsLoeschen(plan, { wer = "Disposition", gru
     if (aktionen.length) await schreibe("state:chatindex", indexNeu);
   }
 
+  // Klärungen LN⇄Einsatzleitung vivent sur {weekTag, bi, tag} — même
+  // réindexation que conf2/Durchführung, sinon une Klärung GLISSERAIT sur le
+  // chantier qui hérite de l'index libéré (Wortlaut 40 : « tout doit se
+  // löschen automatiquement », vérifié le 04.08 sur question de Wilfrid).
+  const klaerungen = await sGet("state:lnklaerung", []);
+  await schreibe("state:lnklaerung", (Array.isArray(klaerungen) ? klaerungen : []).filter((k) => {
+    const r = (k && k.ref) || {};
+    const del = istEntfernteRef(r.weekTag, r.bi, plan) || hatBaustellenFeld(k, plan);
+    if (del) removed.push(k);
+    return !del;
+  }).map((k) => {
+    const r = k.ref || {};
+    const map = plan.maps.get(String(r.weekTag || ""));
+    const next = map && map.indexMap.get(Number(r.bi));
+    return next == null || next === Number(r.bi) ? k : { ...k, ref: { ...r, bi: next } };
+  }));
+
   // Donnees terrain rattachees a une ligne du Kasten.
   for (const key of ["state:ist", "state:anwesen", "state:psaq"])
     await schreibe(key, remapEinsatzMap(await sGet(key, {}), plan));
@@ -309,8 +326,10 @@ export async function baustelleSidecarsLoeschen(plan, { wer = "Disposition", gru
     if (del) removed.push(r); return !del;
   }));
 
-  // Stores contenant plusieurs collections metier.
-  for (const key of ["state:fuelreq", "state:sonstige_antraege", "state:koordination"]) {
+  // Stores contenant plusieurs collections metier. state:fahrgemeinschaft
+  // ({fahrten:[…]}, chaque fahrt NOMME sa baustelle) rejoint la liste le
+  // 04.08 — les trajets d'un chantier supprimé n'ont plus de destination.
+  for (const key of ["state:fuelreq", "state:sonstige_antraege", "state:koordination", "state:fahrgemeinschaft"]) {
     const alt = await sGet(key, {}); const neu = { ...(alt || {}) };
     for (const [feld, value] of Object.entries(neu)) if (Array.isArray(value)) neu[feld] = filterListe(value, plan, removed);
     await schreibe(key, neu);
