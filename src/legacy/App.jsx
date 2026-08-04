@@ -1142,7 +1142,8 @@ function Dispo(props){
         {view==="unbest"&&(week?<UnbestaetigtBoard {...props} week={week} drole={drole}/>:<Empty>{tt("Keine Woche vorhanden.")}</Empty>)}
         {/* Wortlaut 24.07 : le constat APRÈS coup — le pendant du volet
             Bestätigung (promesse AVANT). */}
-        {view==="durchfuehrung"&&(week?<DurchfuehrungBoard week={week} data={data} drole={drole} toast={props.toast}/>:<Empty>{tt("Keine Woche vorhanden.")}</Empty>)}
+        {view==="durchfuehrung"&&(week?<DurchfuehrungBoard week={week} data={data} drole={drole} toast={props.toast}
+          ist={props.ist} anwesen={props.anwesen} setIst={props.setIst} setAnwesen={props.setAnwesen}/>:<Empty>{tt("Keine Woche vorhanden.")}</Empty>)}
         {view==="msgs"&&<MsgsView {...props} topics={topics}/>}
         {view==="antr"&&<>
           {/* Wortlaut 18.07 : Tausch & Vorschuss ne sont PLUS une navigation à part —
@@ -5001,6 +5002,24 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
                         onClick={()=>setAnwesen({...anwesen,[e.id]:{st:s,ts:new Date().toISOString(),name}})}>{ic} {s==="vorort"?tt("vor Ort"):tt(s)}</button>))}
                   </span>);})()}
               </div>
+              {/* Bloc 7 (mission 48) : « Le SAKRA doit pouvoir signaler les
+                  présences et les absences réelles » — de TOUTE son équipe,
+                  à la fin de la Schicht. Écrit les mêmes clés anwesen que le
+                  panneau de contrôle de l'Einsatzleitung. */}
+              {isToday&&sak&&sak.name===name&&(()=>{
+                const team=all.filter(x=>x.block===e.block&&x.tag===d&&x.name!==name);
+                if(!team.length)return null;
+                return(<div className="mc-team-meldung no-print">
+                  <div className="fns"><b>⭐ {tt("Team melden (Sakra):")}</b> {tt("wer war wirklich da?")}</div>
+                  {team.map(k2=>{const a2=anwesen[k2.id];const st2=a2&&(typeof a2==="object"?a2.st:a2);
+                    return(<div key={k2.id} className="mc-team-row">
+                      <span>{k2.name} <em className="tagfn">{k2.funktion}</em></span>
+                      <span className="anw-btns">
+                        {[["anwesend","🟢"],["abwesend","🔴"]].map(([s,ic])=>(
+                          <button key={s} className={"anw"+(st2===s?" on":"")}
+                            onClick={()=>setAnwesen({...anwesen,[k2.id]:{st:s,ts:new Date().toISOString(),name,von:"sakra"}})}>{ic} {tt(s)}</button>))}
+                      </span></div>);})}
+                </div>);})()}
               {(()=>{const sak=sakraOf(week,e.block,d,data.stammdaten,all);
                 const darfLn=!sak||sak.name===name;
                 const key=lnKey(week.tag,e.block,d);const rec=lnState[key];

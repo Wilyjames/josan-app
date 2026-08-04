@@ -82,7 +82,7 @@ const KOMPLETT_LEEREN = [
   "state:lohnabschluss", "state:abschluss", "state:finanzen", "state:fuelwk",
   "state:rechnreg", "state:brett", "state:brettack", "state:showroom",
   "state:notifv2", "state:notifstatus", "state:eventlog", "state:eventlog_archiv", "state:planungsfaelle",
-  "state:durchfuehrung", "state:sakrakanal", "state:chatindex",
+  "state:durchfuehrung", "state:elkontrolle", "state:sakrakanal", "state:chatindex",
   "state:baustellenfotos", "state:rechnungzuordnung", "state:tankbelegzuordnung",
   "state:dateien_status", "state:datencenter", "state:notation",
   "state:lnklaerung", "state:buero", "state:nachweis",

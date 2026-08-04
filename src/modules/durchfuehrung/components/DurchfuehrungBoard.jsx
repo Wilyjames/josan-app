@@ -25,6 +25,7 @@ import { useDurchfuehrung } from "../hooks.js";
 // l'Einsatzleitung répond, la réponse reste accrochée à la Schicht.
 import { klaerungRepository, offeneKlaerungen, KLAERUNG_QK } from "../../ln/klaerung.js";
 import { durchMeta, AUSFALL_GRUENDE, grundLabel } from "../logic.js";
+import PraesenzKontrolle from "./PraesenzKontrolle.jsx";
 
 function Kpi({ l, v, c }) {
   return (<div className="kpi"><div className="ka" style={{ background: c || C.ink }} />
@@ -32,7 +33,7 @@ function Kpi({ l, v, c }) {
     <div className="kl">{tt(l)}</div></div>);
 }
 
-export default function DurchfuehrungBoard({ week, data, drole = "", toast }) {
+export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist = {}, anwesen = {}, setIst, setAnwesen }) {
   const df = useDurchfuehrung(week);
   const [ausfallFuer, setAusfallFuer] = useState(null); // schichtKey+name en cours de saisie
   const [grundId, setGrundId] = useState("nicht_erschienen");
@@ -210,6 +211,15 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast }) {
             );
           })}
         </div>
+      </section>
+      {/* Bloc 7 (mission 48) : Planung ⇄ tatsächliche Durchführung — le
+          comparatif complet, les corrections et la décision finale. */}
+      <section className="sec">
+        <div className="sec-h"><span className="sec-n">⚖</span>
+          <div><div className="sec-t">{tt("PRÄSENZ-KONTROLLE — PLAN ⇄ REALITÄT")}</div>
+            <div className="sec-sub">{tt("Wer war wirklich da · Ersatz · echte Zeiten · Abweichungen — bestätigen und abschließen.")}</div></div></div>
+        <PraesenzKontrolle week={week} drole={drole} ist={ist} anwesen={anwesen}
+          setIst={setIst} setAnwesen={setAnwesen} toast={toast}/>
       </section>
     </div>
   );

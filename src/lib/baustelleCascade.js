@@ -201,7 +201,9 @@ export async function baustelleSidecarsLoeschen(plan, { wer = "Disposition", gru
 
   // Sidecars indexes par weekTag|Kasten : suppression + reindexation des cases
   // suivantes, sans casser leurs LN, photos, factures ou statuts.
-  for (const key of ["state:ln", "state:rechnungzuordnung", "state:baustellenfotos", "state:dateien_status"]) {
+  // state:elkontrolle (Bloc 7) porte les mêmes clés pipe `tag|bi|d` — même
+  // réindexation, sinon une décision de contrôle glisserait de Kasten.
+  for (const key of ["state:ln", "state:rechnungzuordnung", "state:baustellenfotos", "state:dateien_status", "state:elkontrolle"]) {
     const alt = await sGet(key, {}); const neu = remapMap(alt, plan);
     Object.entries(alt || {}).forEach(([k, v]) => { if (remapPipeKey(k, plan) == null || hatBaustellenFeld(v, plan)) removed.push(v); });
     await schreibe(key, neu);

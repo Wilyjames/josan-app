@@ -16,7 +16,7 @@ Statuts : `NON VÉRIFIÉ` · `DÉJÀ OPÉRATIONNEL` · `PARTIELLEMENT OPÉRATION
 | 4 | Einsatzplanung sans limite | TERMINÉ | horizon libre (addWeek toute date, index illimité), pagination ‹› + liste des semaines, archive auto >8 sem., filtres statut/MA, création par date | boot chargait TOUT d'un coup ; temps réel rechargait TOUT par événement ; pas de saut à une date | lib/ladeplan.js (neuf), legacy/App.jsx (boot fenêtré + hydratation par vagues + rechargement ciblé plan:week + saut de date WeekPicker) + ladeplan.test.js | aucune | `npx vitest run` | 1767/1767 ✓ (+10) | 04.08.2026 | l'état vivant gagne sur l'hydratation ; wi ré-ancré par tag |
 | 5 | Confirmation des Schichten | DÉJÀ OPÉRATIONNEL | porte complète : NICHT_BESTAETIGT (zaehlt/lohn/fuel false), verrou après fin de Schicht (selbstAntwortErlaubt), rétroactif = Einsatzleitung (UnbestaetigtBoard, erfasstVon/entschieden_von/ts/grund + trace Bloc 2), semaine = seulement les Schichten présentes (fingerprint/snap, clé b:t:p), sélecteur Tank = wirk.fuel | rien | aucun (vérification pure) | aucune | vitest ciblé bestaetigung+kraftstoff+lohn+MA | 235/235 ✓ | 04.08.2026 | rien reprogrammé — preuves noteées au journal |
 | 6 | Team vom Vortag | DÉJÀ OPÉRATIONNEL | bouton-Vorschlag pur : remplit UNIQUEMENT les cellules vides (fonction + nom), jamais d'écrasement, tout reste éditable, aucun automatisme | seul un test dédié manquait → règle extraite en lib/vortag.js (comportement identique) + 6 tests | lib/vortag.js (neuf), legacy/App.jsx (appel), lib/__tests__/vortag.test.js | aucune | `npx vitest run` | 1773/1773 ✓ (+6) | 04.08.2026 | « une modification de l'utilisateur ne doit pas être écrasée » testé mot à mot |
-| 7 | Présence réelle sur le chantier | NON VÉRIFIÉ | | | | | | | | |
+| 7 | Présence réelle sur le chantier | TERMINÉ | Durchführung (fait/pas fait+motif), ist (horaires réels), anwesen (check-in MA), praesenzVergleich (jamais affiché), Klärung complète LN⇄EL | signalement d'ÉQUIPE par le Sakra ; panneau Plan⇄Réalité à l'écran ; cycle 6 statuts ; décision EL (valider/clôturer) tracée | modules/durchfuehrung/kontrolle.js (neuf), components/PraesenzKontrolle.jsx (neuf), DurchfuehrungBoard.jsx, ln/klaerung.js (id/pi), legacy/App.jsx (Sakra-Team + props), backup.js, demo/global.js, baustelleCascade.js + kontrolle.test.js | aucune | `npx vitest run` | 1782/1782 ✓ (+9) | 04.08.2026 | statuts dérivés des faits ; décision EL seule saisie |
 | 8 | Leistungsnachweise et SAKRA-Kanal | NON VÉRIFIÉ | | | | | | | | |
 | 9 | Verwaltung et validité des documents | NON VÉRIFIÉ | | | | | | | | |
 | 10 | Krank, Urlaub et indisponibilité | NON VÉRIFIÉ | | | | | | | | |
@@ -226,3 +226,35 @@ lib/vortag.js (letzterTagMitTeam + teamVomVortagAnwenden, comportement
 identique) pour être testable — 6 tests dont un qui reprend la phrase de la
 mission mot à mot (l'utilisateur a saisi → le Vorschlag ne touche rien, même
 pas les autres colonnes). Preuves : 1773/1773 (+6), build, deploy ce98c70d.
+
+### BLOC 7 — Présence réelle sur le chantier · TERMINÉ le 04.08.2026
+
+**Exigences du bloc, mot à mot** : voir docs/MISSION-BLOECKE.md BLOC 7 —
+récitées intégralement à l'ouverture ET à la clôture dans la conversation :
+le planning n'est pas automatiquement la réalité ; documenter à la fin de
+chaque Schicht (présent/absent/remplaçant/fonction réelle/horaires réels/
+écarts/remarques/justificatifs) ; le SAKRA signale les présences et absences
+réelles ; le LN-Manager contrôle/signale/questionne/rapporte/joint/suit ;
+l'Einsatzleiter compare/corrige (présences, horaires, fonctions)/valide/
+clôture ; les six statuts suggérés.
+
+**Fait** : EXISTAIT — Durchführung fait/pas fait + motif obligatoire + notif
+MA + note (constat EL), state:ist (horaires réels), state:anwesen (check-in
+unterwegs/vorort/feierabend du MA), praesenzVergleich (consolidé mais JAMAIS
+affiché), Klärung LN⇄EL (question/réponse/clôture, fichiers, tracée), canal
+Sakra (rapport+pièces). COMPLÉTÉ :
+1. Sakra → signalement d'ÉQUIPE (carte MA du jour, « Team melden » :
+   anwesend/abwesend par collègue, clés anwesen exactes tag_bi_d_pi).
+2. PraesenzKontrolle (DurchfuehrungBoard) : le comparatif Plan⇄Réalité à
+   l'écran — bilan par Kasten-jour (geplant/Ersatz/abwesend/mit Ist),
+   corrections EL (présences anwesend/abwesend, horaires réels Ist von/bis ;
+   fonctions via le plan), Klärungen visibles.
+3. Cycle des six statuts (modules/durchfuehrung/kontrolle.js) : dérivés des
+   faits (noch nicht gemeldet / vom SAKRA gemeldet / Abweichung gemeldet / in
+   Klärung) + décision EL stockée (vom Einsatzleiter bestätigt /
+   abgeschlossen, réouverture possible) — chaque décision tracée au Verlauf
+   central (ancien→nouveau, acteur+rôle session, date+heure, motif).
+4. Intégrations : backup, démo globale/Werksreset, cascade Baustelle
+   (réindexation des clés pipe — testé : la décision SUIT le Kasten).
+Preuves : 1782/1782 (+9 : 6 statuts, traces vorher→nachher+rôle, réouverture,
+cascade), eslint propre, build, deploy a26220f4, console navigateur propre.

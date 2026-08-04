@@ -127,6 +127,9 @@ export function praesenzVergleich(week, { ist = {}, anwesen = {} } = {}) {
     const anwSt = anw && typeof anw === "object" ? anw.st : anw;
     const istRec = ist[e.id] || null;
     je.get(k).personen.push({
+      // id/pi : la clé EXACTE de l'Einsatz (`tag_bi_d_pi`) — le panneau de
+      // contrôle (Bloc 7) écrit anwesen/ist dessus, jamais par position.
+      id: e.id, pi: e.pi,
       name: e.name, funktion: e.funktion,
       geplant: { von: e.von, bis: e.bis },
       // remplacement : « abgerechnet als » diverge de « gemeldet als »
