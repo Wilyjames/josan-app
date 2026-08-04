@@ -14,7 +14,7 @@ Statuts : `NON VÉRIFIÉ` · `DÉJÀ OPÉRATIONNEL` · `PARTIELLEMENT OPÉRATION
 | 2 | Verlauf, dates et traçabilité | TERMINÉ | système central lib/verlauf.js (ts/akteur/vorher/nachher/grund/dateien), audits par domaine | champ rôle ; acteur de session ; traces Bestätigung/Anträge/Freigabe ; date complète Europe/Berlin au scan matériel ; archives anti-perte | lib/verlauf.js, lib/dates.js, lib/backup.js, legacy/App.jsx, modules/bestaetigung/repository.js, modules/antraege/repository.js, modules/verwaltung/repository.js, modules/demo/global.js, modules/material/components/MaterialVerfolgung.jsx+MaterialMaBereich.jsx (+3 fichiers de test) | aucune (KV ; event_log tables déjà en migration P1, dormant) | `npx vitest run` | 1751/1751 ✓ (+7 neufs) | 04.08.2026 | vrai KV : rolle prouvé en ligne puis sondes nettoyées (4 entrées LN intactes) |
 | 3 | Statuts des Schichten | TERMINÉ | les 8 statuts + statusWirkung (autorité), porte de confirmation, Durchführung, cascade Gelöscht, exclusions Lohn/AZK/Wochen/Statistik/Kraftstoff/Nachweis | trace du changement de statut (ancien/nouveau/responsable/date/heure/motif) ; listes LN trop strictes (excluaient l'Ausfall unbezahlt — n°55) | lib/planspur.js (neuf), legacy/App.jsx (setDay), modules/ln/logic.js (lnRelevant) + 2 fichiers de test | aucune | `npx vitest run` | 1755/1755 ✓ (+4) | 04.08.2026 | statuts INTACTS (n°53/54) ; LN : seul Storniert exclu (n°55) |
 | 4 | Einsatzplanung sans limite | TERMINÉ | horizon libre (addWeek toute date, index illimité), pagination ‹› + liste des semaines, archive auto >8 sem., filtres statut/MA, création par date | boot chargait TOUT d'un coup ; temps réel rechargait TOUT par événement ; pas de saut à une date | lib/ladeplan.js (neuf), legacy/App.jsx (boot fenêtré + hydratation par vagues + rechargement ciblé plan:week + saut de date WeekPicker) + ladeplan.test.js | aucune | `npx vitest run` | 1767/1767 ✓ (+10) | 04.08.2026 | l'état vivant gagne sur l'hydratation ; wi ré-ancré par tag |
-| 5 | Confirmation des Schichten | NON VÉRIFIÉ | | | | | | | | |
+| 5 | Confirmation des Schichten | DÉJÀ OPÉRATIONNEL | porte complète : NICHT_BESTAETIGT (zaehlt/lohn/fuel false), verrou après fin de Schicht (selbstAntwortErlaubt), rétroactif = Einsatzleitung (UnbestaetigtBoard, erfasstVon/entschieden_von/ts/grund + trace Bloc 2), semaine = seulement les Schichten présentes (fingerprint/snap, clé b:t:p), sélecteur Tank = wirk.fuel | rien | aucun (vérification pure) | aucune | vitest ciblé bestaetigung+kraftstoff+lohn+MA | 235/235 ✓ | 04.08.2026 | rien reprogrammé — preuves noteées au journal |
 | 6 | Team vom Vortag | NON VÉRIFIÉ | | | | | | | | |
 | 7 | Présence réelle sur le chantier | NON VÉRIFIÉ | | | | | | | | |
 | 8 | Leistungsnachweise et SAKRA-Kanal | NON VÉRIFIÉ | | | | | | | | |
@@ -174,3 +174,35 @@ CE fichier a planté (échappement surrogate) après troncature — et le commit
 code de sortie (même leçon que les pipes du 04.08). Restauré depuis 9c01c61 et
 réappliqué ici ; règle durcie : jamais de commit enchaîné après un script
 sans vérifier son succès.
+
+### BLOC 5 — Confirmation des Schichten · DÉJÀ OPÉRATIONNEL (constaté le 04.08.2026)
+
+**Exigences du bloc, mot à mot** : voir docs/MISSION-BLOECKE.md BLOC 5 —
+récitées intégralement à l'ouverture ET à la clôture dans la conversation
+(règles 49/51/56) : confirmation obligatoire (5 exclusions du non-confirmé),
+confirmation après la Schicht (seul l'Einsatzleiter, avec Einsatzleiter/date/
+heure/motif), confirmation de toute la semaine (seules les Schichten déjà
+présentes ; une nouvelle reste nicht bestätigt ; liée à chaque affectation
+précise, pas au numéro de semaine).
+
+**Constat, preuve par preuve — rien n'a été reprogrammé** :
+1. Exclusions du non-confirmé : NICHT_BESTAETIGT (woche.js:39) — zaehlt:false
+   (pas « travaillé », hors statistiques via computeWeek:129), lohn:false
+   (lohnVoll rend 0), hors LN (lnRelevant : zaehlt false + statut vide),
+   fuel:false → le sélecteur de Tank-Anfrage (kraftstoff/hooks.js:169) ne
+   propose JAMAIS une Schicht non confirmée ; la Besondere Fahrt (sans
+   Schicht) exige un motif obligatoire — voie légitime distincte.
+2. Après la fin : selbstAntwortErlaubt (bestaetigung/logic.js, testé dans
+   tor.test.js) — « Die Schicht ist vorbei — nachträglich bestätigt nur die
+   Einsatzleitung » (hooks.js:58, aussi filtré dans wocheBestaetigen:77).
+   Rétroactif : UnbestaetigtBoard → erfassen (erfasstVon, grund, horodaté)
+   → validieren (entschieden_von, entschieden_am) + trace centrale du Bloc 2
+   (whatsapp_rueckmeldung_validiert : acteur, rôle, ts, détails).
+3. Semaine : chaque confirmation vit sous la clé b<bi>:t<d>:p<pi> avec
+   fingerprint+snapshot ; une entrée v1 « semaine entière » ne couvre JAMAIS
+   une Schicht absente de cet instant (woche.js:50) ; wocheBestaetigen
+   n'écrit que les faellige du moment — une Schicht ajoutée après reste
+   offen/nicht bestätigt, les autres restent vertes (tor.test.js +
+   bestaetigung/repository.test.js).
+Preuve d'ensemble : vitest ciblé bestaetigung+kraftstoff+szenario.07+01 →
+235/235 ; la suite complète 1767/1767 date du même jour (Bloc 4).
