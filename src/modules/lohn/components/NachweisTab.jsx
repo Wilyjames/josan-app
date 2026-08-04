@@ -9,15 +9,19 @@ import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
-import { monthKey, monthLabel } from "../../../lib/dates.js";
+import { monthKey, monthLabel, isoDay } from "../../../lib/dates.js";
 import { sGet, sSet } from "../../../lib/storage.js";
 import { maByName } from "../../../lib/lohn.js";
 import { FUNKTIONS_KATALOG, ZEIT_KATEGORIEN } from "../../../lib/funktionen.js";
 import { queryClient } from "../../../data/queryClient.js";
-import { nachweisMonat, kategorienAusDaten, azkVormonatAuto } from "../nachweis.js";
+import { logEreignis, verlaufAkteur } from "../../../lib/verlauf.js";
+import { nachweisMonat, kategorienAusDaten, azkVormonatAuto, azkJournalFuer } from "../nachweis.js";
 
-const NACHWEIS_KEY = "state:nachweis"; // { `${maId}|${monat}`: { azkVormonat } }
+const NACHWEIS_KEY = "state:nachweis"; // { `${maId}|${monat}`: { azkVormonat, autor?, datum?, grund? } }
 const fh = (h) => (h ? (Math.round(h * 100) / 100).toLocaleString("de-DE") : "—");
+// Saldo-Anzeige (Bloc 12) : la valeur 0 s'écrit « 0 », pas « — » — un compte
+// à zéro est une information, pas une absence.
+const fs = (h) => (Math.round((+h || 0) * 100) / 100).toLocaleString("de-DE");
 
 export default function NachweisTab({ einsaetze, sd, toast, suche }) {
   const [name, setName] = useState("");
@@ -52,7 +56,20 @@ export default function NachweisTab({ einsaetze, sd, toast, suche }) {
   const setVormonat = async (v) => {
     if (!merkKey) return;
     const merk = await sGet(NACHWEIS_KEY, {});
-    await sSet(NACHWEIS_KEY, { ...merk, [merkKey]: { azkVormonat: v === "" ? 0 : +v } });
+    // Bloc 12 : une correction manuelle est un MOUVEMENT du journal AZK —
+    // elle porte son auteur, sa date et son motif, et se trace au Verlauf.
+    const davor = merk[merkKey] && merk[merkKey].azkVormonat != null
+      ? +merk[merkKey].azkVormonat : (autoWert != null ? autoWert : null);
+    const wert = v === "" ? 0 : +v;
+    const wer = (verlaufAkteur() && verlaufAkteur().name) || "Lohnbüro";
+    await sSet(NACHWEIS_KEY, { ...merk, [merkKey]: {
+      azkVormonat: wert, autor: wer, datum: isoDay(new Date()),
+      grund: "AZK Vormonat von Hand gesetzt" } });
+    logEreignis({ domaene: "lohn", aktion: "azk_korrektur",
+      vorher: davor == null ? "automatisch" : String(davor),
+      nachher: String(wert), ref: { maId: ma.id, monat },
+      grund: `AZK Vormonat ${ma.name} · ${monat} von Hand gesetzt`,
+    }).catch(() => {});
     queryClient.invalidateQueries({ queryKey: ["nachweis"] });
   };
 
@@ -64,6 +81,17 @@ export default function NachweisTab({ einsaetze, sd, toast, suche }) {
     });
     return nachweisMonat({ monat, name: ma.name, sd, einsaetze, kategorien, azkVormonat });
   }, [ma, monat, sd, einsaetze, quellen, azkVormonat]);
+
+  // Bloc 12 : le journal AZK — chaque mouvement (Datum, Aufbau/Abbau/Korrektur,
+  // Stunden, Grund, Schicht, Autor, Saldo davor → danach), jusqu'au mois choisi.
+  const journal = useMemo(() => {
+    if (!ma) return [];
+    const kategorienVon = (m) => kategorienAusDaten({ monat: m, ma,
+      antraege: quellen.antraege || [],
+      schulungen: (quellen.verwaltung && quellen.verwaltung.schulungen) || [] });
+    return azkJournalFuer({ name: ma.name, sd, einsaetze, kategorienVon,
+      merk: quellen.merk || {}, maId: ma.id, bisMonat: monat });
+  }, [ma, monat, sd, einsaetze, quellen]);
 
   const monate = useMemo(() => {
     const s = new Set([monat]);
@@ -175,6 +203,10 @@ export default function NachweisTab({ einsaetze, sd, toast, suche }) {
               <div className="ln-panel" style={{ flex: "0 1 260px" }}>
                 <div className="ln-panel-t">{tt("AZK")}</div>
                 <table className="tbl"><tbody>
+                  {/* Bloc 12 : Soll, Ist et Überschreitung stehen ausdrücklich da. */}
+                  <tr><td>{tt("Sollstunden (Vertrag)")}</td><td className="r">{fs(n.azk.soll)}</td></tr>
+                  <tr><td>{tt("Iststunden")}</td><td className="r">{fs(n.azk.ist)}</td></tr>
+                  <tr><td>{tt("Überschreitung")}</td><td className="r">{fs(Math.max(0, n.azk.ist - n.azk.soll))}</td></tr>
                   <tr><td>{tt("AZK Vormonat")}</td><td className="r">{fh(n.azk.vormonat)}</td></tr>
                   <tr><td>{tt("AZK Aufbau (−)")}</td><td className="r">{fh(n.azk.aufbau)}</td></tr>
                   <tr><td>{tt("AZK Abbau (+)")}</td><td className="r">{fh(n.azk.abbau)}</td></tr>
@@ -185,6 +217,30 @@ export default function NachweisTab({ einsaetze, sd, toast, suche }) {
                 {n.azk.unterdeckung &&
                   <div className="hint" style={{ color: "#C0392B" }}>{tt("Unterdeckung: das Konto ist im Minus.")}</div>}
               </div>
+            </div>
+
+            {/* ---------- Journal AZK (Bloc 12) : chaque mouvement, avec date,
+                 Aufbau/Abbau, heures, motif, Schicht éventuelle, auteur,
+                 solde avant et solde après. ---------- */}
+            <div className="ln-panel" style={{ marginTop: 12 }}>
+              <div className="ln-panel-t">{tt("AZK-Journal — jede Bewegung")}</div>
+              {journal.length === 0
+                ? <div className="hint">{tt("Noch keine AZK-Bewegung: kein Monat lag über oder unter dem Vertragsvolumen.")}</div>
+                : <div className="table-scroll"><table className="tbl"><thead><tr>
+                    <th>{tt("Datum")}</th><th>{tt("Bewegung")}</th><th className="r">{tt("Std.")}</th>
+                    <th>{tt("Grund")}</th><th>{tt("Schicht")}</th><th>{tt("Autor")}</th>
+                    <th className="r">{tt("Saldo davor")}</th><th className="r">{tt("Saldo danach")}</th>
+                  </tr></thead><tbody>
+                    {journal.map((b, i) => (
+                      <tr key={i}>
+                        <td>{b.datum}</td>
+                        <td className="b">{b.art === "aufbau" ? tt("AZK Aufbau") : b.art === "abbau" ? tt("AZK Abbau") : tt("Korrektur (Hand)")}</td>
+                        <td className="r b">{b.richtung}{fs(b.stunden)}</td>
+                        <td className="fns">{b.grund}</td>
+                        <td>{b.schicht || "—"}</td><td>{b.autor}</td>
+                        <td className="r">{fs(b.davor)}</td><td className="r b">{fs(b.danach)}</td>
+                      </tr>))}
+                  </tbody></table></div>}
             </div>
             {!(n.kontrollen.zeilenGleichZaehler && n.kontrollen.azkKette) &&
               <div className="hint" style={{ marginTop: 8, color: "#C0392B" }}>

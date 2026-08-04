@@ -11,7 +11,7 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { normSd } from "../../../lib/lohn.js";
-import { nachweisMonat, kategorienAusDaten, azkVormonatAuto, NACHWEIS_SAETZE_STANDARD, vmaRegel } from "../nachweis.js";
+import { nachweisMonat, kategorienAusDaten, azkVormonatAuto, azkJournalFuer, NACHWEIS_SAETZE_STANDARD, vmaRegel } from "../nachweis.js";
 import { statusWirkung } from "../../../lib/lohn.js";
 
 const MONTAG = new Date("2026-08-10T00:00:00.000Z").toISOString(); // lundi 10.08.2026
@@ -346,5 +346,61 @@ describe("n°64 — Krank payé seulement en Vollzeit ; droits 12/24", () => {
     expect(istVollzeit({ vertrag: "vollzeit_168" })).toBe(true);
     expect(istTeilzeit({ vertrag: "teilzeit_80_oz" })).toBe(true);
     expect(krankBezahlt({ vertrag: "teilzeit_100" })).toBe(false);
+  });
+});
+
+// ============================================================
+//  Bloc 12 — le JOURNAL AZK : « Chaque mouvement doit enregistrer :
+//  date ; Aufbau ou Abbau ; nombre d'heures ; motif ; Schicht éventuelle ;
+//  auteur ; solde avant ; solde après. » Et les volumes restent CONFIGURABLES.
+// ============================================================
+describe("Bloc 12 — le journal AZK et le volume réglable", () => {
+  // Soll réduit à 7 h/mois via sd.vertragStunden — c'est justement la preuve
+  // que le volume n'est PAS figé au code (une journée suffit alors à l'essai).
+  const sd12 = normSd({
+    mitarbeiter: [{ id: "m1", name: "Lili Muster", vertrag: "teilzeit_80" }],
+    loehne: { m1: { std: 15 } },
+    vertragStunden: { teilzeit_80: 7 },
+  });
+  const juli = einsatz({ monday: new Date("2026-07-06T00:00:00.000Z").toISOString() }); // 7,5 h
+  const august = einsatz({ von: "07:00", bis: "13:00", net: 330, uhrzeit: "07:00-13:00" }); // 5,5 h
+
+  it("le Soll du Nachweis suit le volume RÉGLÉ, pas le catalogue", () => {
+    const n = nachweisMonat({ monat: "2026-08", name: "Lili Muster", sd: sd12, einsaetze: [august] });
+    expect(n.azk.soll, "7 h réglées — pas les 80 du catalogue").toBe(7);
+  });
+
+  it("Aufbau puis Abbau : date, heures, motif, auteur, solde avant → après", () => {
+    const j = azkJournalFuer({ name: "Lili Muster", sd: sd12,
+      einsaetze: [juli, august], maId: "m1", bisMonat: "2026-08" });
+    expect(j).toHaveLength(2);
+    const [a, b] = j;
+    expect(a.monat).toBe("2026-07");
+    expect(a.art, "① juillet : 7,5 h > Soll 7 → Aufbau").toBe("aufbau");
+    expect(a.stunden).toBe(0.5);
+    expect(a.grund, "② le motif dit Ist et Soll").toContain("über Soll 7");
+    expect(a.autor).toBe("System (berechnet)");
+    expect([a.davor, a.danach], "③ solde 0 → 0,5").toEqual([0, 0.5]);
+    expect(b.art, "④ août : 5,5 h < Soll 7 → Abbau").toBe("abbau");
+    expect(b.stunden).toBe(1.5);
+    expect([b.davor, b.danach], "⑤ la chaîne : 0,5 → −1").toEqual([0.5, -1]);
+    expect(b.schicht, "⑥ pas de Schicht unique — le mouvement agrège le mois").toBeNull();
+  });
+
+  it("la correction MANUELLE s'intercale comme mouvement — auteur, date, motif, delta", () => {
+    const j = azkJournalFuer({ name: "Lili Muster", sd: sd12,
+      einsaetze: [juli, august], maId: "m1", bisMonat: "2026-08",
+      merk: { "m1|2026-08": { azkVormonat: 10, autor: "Wilfrid",
+        datum: "2026-08-04", grund: "Übertrag Altsystem" } } });
+    expect(j).toHaveLength(3);
+    const k = j[1];
+    expect(k.art).toBe("korrektur");
+    expect(k.autor, "① l'auteur de la main").toBe("Wilfrid");
+    expect(k.datum).toBe("2026-08-04");
+    expect(k.grund).toBe("Übertrag Altsystem");
+    expect([k.davor, k.danach], "② 0,5 → 10 : la main a priorité").toEqual([0.5, 10]);
+    expect(k.stunden).toBe(9.5);
+    expect(k.richtung).toBe("+");
+    expect([j[2].davor, j[2].danach], "③ l'Abbau d'août part du solde corrigé").toEqual([10, 8.5]);
   });
 });

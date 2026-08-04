@@ -411,3 +411,39 @@ n°65 : le nouveau template remplace COMPLÈTEMENT l'ancien → Bloc 29.
 n°66 : exemple rempli d'Abdullahi archivé (docs/vorlagen/) + BLOC 15b
 « Templates/PDF du Nachweis » inséré (exécuté quand le module Lohn est
 presque fini). Tests 1805/1805, deploy 4f66ac33.
+
+### BLOC 12 — Vertragsart, Lohnsteuerklasse et AZK · TERMINÉ le 04.08.2026
+
+**Exigences du bloc, mot à mot** : voir docs/MISSION-BLOECKE.md BLOC 12 —
+récitées intégralement à l'ouverture et à la clôture dans la conversation :
+Lohnsteuerklasse 1–6 par MA ; les six configurations initiales (Geringfügig
+SAKRA 36 / Geringfügig 40 / Teilzeit 80 / Teilzeit 100 / Werkstudent 80 /
+Vollzeit 168, volumes configurables, Teilzeit avec/sans Zuschläge) ; heures
+au-delà du contrat → AZK, chaque mouvement enregistré (date, Aufbau/Abbau,
+heures, motif, Schicht éventuelle, auteur, solde avant, solde après) ;
+afficher Sollstunden, Iststunden, dépassement, AZK Vormonat/Aufbau/Abbau/Neu.
+
+**Fait** : EXISTAIT — Steuerklasse 1–6 (matrice Stundenlöhne), les six
+Vertragsarten exactes + variantes ohne Zuschläge, excédent → AZK (chaîne
+azkMonat/azkKette + régime ÜZ n°46), Nachweis avec Vormonat/Aufbau/Abbau/NEU.
+COMPLÉTÉ :
+1. VOLUMES CONFIGURABLES : vertragMitVolumen(ma, sd) — sd.vertragStunden
+   {id→h} surcharge le catalogue (défauts intacts) ; panneau VERTRAGSVOLUMEN
+   dans Stundenlöhne (placeholder = défaut, champ vide = catalogue) ; le
+   sélecteur Vertrag par MA affiche « → n h » quand réglé ; le Soll du
+   Nachweis (et l'ÜZ ausbezahlt) suit le réglage.
+2. JOURNAL AZK PAR MOUVEMENT : azkJournalFuer — un mouvement par mois
+   (Aufbau si Ist>Soll, Abbau si Ist<Soll, auteur « System (berechnet) »,
+   motif « Ist X h über/unter Soll Y h ») + les corrections MANUELLES du
+   Vormonat intercalées (auteur, date, motif, delta ±) ; chaque mouvement
+   porte davor→danach ; mois non tenu : le solde traverse sans mouvement.
+   Panneau « AZK-Journal — jede Bewegung » sous le Nachweis (Datum,
+   Bewegung, Std., Grund, Schicht, Autor, Saldo davor/danach).
+3. CORRECTION MANUELLE TRACÉE : la saisie AZK-Vormonat mémorise auteur
+   (verlaufAkteur), date et motif, et écrit au Verlauf (azk_korrektur,
+   vorher « automatisch »/valeur → nachher).
+4. AFFICHAGE : Sollstunden (Vertrag), Iststunden et Überschreitung ajoutés
+   au panneau AZK du Nachweis (avant Vormonat/Aufbau/Abbau/NEU).
+Preuves : 1811/1811 (+6 : vertragMitVolumen défaut/réglé/invalide ; journal
+Aufbau→Abbau davor/danach ; correction manuelle intercalée ; Soll réglé 7 h),
+eslint propre, build, deploy, l'écran de connexion rend.

@@ -44,6 +44,17 @@ export const urlaubsAnspruchStandard = (ma) =>
  *  suppression de Zuschläge ne s'inventent pas sans décision humaine. */
 export const vertragVon = (ma) => vertragsart(ma && ma.vertrag);
 
+/** Bloc 12 : « Tous les volumes doivent rester configurables. » Le catalogue
+ *  ci-dessus donne les DÉFAUTS de la maison ; les Stundenlöhne peuvent régler
+ *  d'autres heures par contrat (sd.vertragStunden = { id → h/Monat }) — le
+ *  Soll de l'AZK suit alors le réglage, jamais une valeur figée au code. */
+export function vertragMitVolumen(ma, sd) {
+  const v = vertragVon(ma);
+  if (!v) return null;
+  const eigen = sd && sd.vertragStunden ? Number(sd.vertragStunden[v.id]) : NaN;
+  return Number.isFinite(eigen) && eigen > 0 ? { ...v, stunden: eigen } : v;
+}
+
 /** Ce contrat calcule-t-il des Zuschläge ? Sans contrat réglé : OUI —
  *  le comportement historique de l'app ne change pas en douce. */
 export function zuschlaegeErlaubt(ma) {

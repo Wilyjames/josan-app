@@ -22,7 +22,7 @@
 import { dayDate, isoDay } from "../../lib/dates.js";
 import { rateFor, zuschlaegeFuer, maByName } from "../../lib/lohn.js";
 import { funktionsCode, funktionsLabel, FUNKTIONS_KATALOG, ZEIT_KATEGORIEN, zeitKategorie, funktionsZusatz } from "../../lib/funktionen.js";
-import { vertragVon, zuschlaegeErlaubt, azkMonat, ueberzeitRegel , krankBezahlt } from "../../lib/vertrag.js";
+import { vertragMitVolumen, zuschlaegeErlaubt, azkMonat, ueberzeitRegel , krankBezahlt } from "../../lib/vertrag.js";
 
 export const NACHWEIS_SAETZE_STANDARD = { uez: 25, nz: 25, sz: 50, fz: 100 };
 export const nachweisSaetze = (sd) => ({ ...NACHWEIS_SAETZE_STANDARD, ...((sd && sd.nachweisSaetze) || {}) });
@@ -66,7 +66,9 @@ const TAGE_KURZ = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
  *  section du template, prête à imprimer. */
 export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = [], azkVormonat = 0 }) {
   const ma = maByName(sd, name) || { name };
-  const vertrag = vertragVon(ma);
+  // Bloc 12 : le Soll vient du contrat, mais son VOLUME reste réglable
+  // (sd.vertragStunden) — le catalogue ne fournit que les défauts.
+  const vertrag = vertragMitVolumen(ma, sd);
   const saetze = nachweisSaetze(sd);
   const vma = vmaRegel(sd);
   const mitZuschlag = zuschlaegeErlaubt(ma);
@@ -231,6 +233,69 @@ export function azkVormonatAuto({ monat, name, sd, einsaetze = [], kategorienVon
     return n.zeilen.length === 0 ? vm : n.azk.neu;
   };
   return vormonatVon(monat, tiefe);
+}
+
+// ============================================================
+//  LE JOURNAL AZK (Bloc 12) : « Chaque mouvement doit enregistrer :
+//  date ; Aufbau ou Abbau ; nombre d'heures ; motif ; Schicht éventuelle ;
+//  auteur ; solde avant ; solde après. »
+//
+//  Deux sortes de mouvements, dans l'ordre chronologique :
+//  – le mouvement CALCULÉ du mois (Aufbau si Ist > Soll, Abbau si Ist < Soll),
+//    auteur « System (berechnet) » — il agrège le mois, pas une Schicht seule ;
+//  – la CORRECTION MANUELLE du Vormonat (saisie du Lohnbüro, mémorisée avec
+//    auteur/date/motif), qui s'intercale AVANT le calcul de son mois.
+//  Même règle que la chaîne automatique : un mois sans la moindre ligne
+//  laisse passer le solde sans mouvement.
+// ============================================================
+export function azkJournalFuer({ name, sd, einsaetze = [], kategorienVon = () => [],
+  merk = {}, maId = null, bisMonat = null } = {}) {
+  const R = (x) => Math.round(x * 100) / 100;
+  // Les mois à parcourir : ceux où le Mitarbeiter a des Einsätze + ceux où
+  // une correction manuelle a été mémorisée pour lui.
+  const set = new Set();
+  for (const e of einsaetze) {
+    if (e.name !== name) continue;
+    // `date` est un objet Date côté app (LohnBereich), absent côté fixtures —
+    // monday+tag reste la source de vérité du générateur.
+    const d = e.date || dayDate(e.monday, e.tag);
+    if (!d) continue;
+    const iso = d instanceof Date ? (isNaN(d) ? null : isoDay(d)) : String(d);
+    if (iso) set.add(iso.slice(0, 7));
+  }
+  for (const k of Object.keys(merk)) {
+    const [id, m] = k.split("|");
+    if (id === String(maId) && m) set.add(m);
+  }
+  const monate = [...set].sort().filter((m) => !bisMonat || m <= bisMonat);
+  const out = [];
+  let saldo = 0;
+  for (const monat of monate) {
+    const hand = merk[`${maId}|${monat}`];
+    if (hand && hand.azkVormonat != null && R(+hand.azkVormonat || 0) !== R(saldo)) {
+      const wert = +hand.azkVormonat || 0;
+      out.push({ datum: hand.datum || monat, monat, art: "korrektur",
+        stunden: R(Math.abs(wert - saldo)), richtung: wert > saldo ? "+" : "−",
+        grund: hand.grund || "AZK Vormonat von Hand gesetzt",
+        schicht: hand.schicht || null, autor: hand.autor || "Hand (Lohnbüro)",
+        davor: R(saldo), danach: R(wert) });
+      saldo = wert;
+    }
+    const n = nachweisMonat({ monat, name, sd, einsaetze,
+      kategorien: kategorienVon(monat), azkVormonat: saldo });
+    if (n.zeilen.length === 0) continue;            // mois non tenu : le solde traverse
+    if (n.azk.aufbau > 0) {
+      out.push({ datum: monat, monat, art: "aufbau", stunden: n.azk.aufbau, richtung: "+",
+        grund: `Ist ${n.azk.ist} h über Soll ${n.azk.soll} h (Vertrag)`,
+        schicht: null, autor: "System (berechnet)", davor: R(saldo), danach: n.azk.neu });
+    } else if (n.azk.abbau > 0) {
+      out.push({ datum: monat, monat, art: "abbau", stunden: n.azk.abbau, richtung: "−",
+        grund: `Ist ${n.azk.ist} h unter Soll ${n.azk.soll} h (Vertrag)`,
+        schicht: null, autor: "System (berechnet)", davor: R(saldo), danach: n.azk.neu });
+    }
+    saldo = n.azk.neu;
+  }
+  return out;
 }
 
 // ============================================================

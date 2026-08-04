@@ -7,7 +7,7 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import {
-  VERTRAGSARTEN, vertragsart, vertragVon, zuschlaegeErlaubt,
+  VERTRAGSARTEN, vertragsart, vertragVon, vertragMitVolumen, zuschlaegeErlaubt,
   STEUERKLASSEN, steuerklasseVon, azkMonat, azkKette,
 } from "../vertrag.js";
 import { normSd, lohnVoll } from "../lohn.js";
@@ -40,6 +40,28 @@ describe("le catalogue des contrats", () => {
     expect(steuerklasseVon({ steuerklasse: 3 })).toBe(3);
     expect(steuerklasseVon({ steuerklasse: 9 }), "hors gamme : rien").toBeNull();
     expect(steuerklasseVon({})).toBeNull();
+  });
+});
+
+describe("Bloc 12 — « Tous les volumes doivent rester configurables »", () => {
+  const MA = { id: "m1", name: "Lili Muster", vertrag: "teilzeit_80" };
+
+  it("sans réglage : le volume du catalogue", () => {
+    expect(vertragMitVolumen(MA, {}).stunden).toBe(80);
+    expect(vertragMitVolumen(MA, null).stunden).toBe(80);
+  });
+
+  it("réglé (sd.vertragStunden) : le volume de la maison remplace le défaut — le catalogue, lui, ne bouge pas", () => {
+    const v = vertragMitVolumen(MA, { vertragStunden: { teilzeit_80: 85 } });
+    expect(v.stunden, "① 85 h réglées").toBe(85);
+    expect(v.zuschlaege, "② le reste du contrat est intact").toBe(true);
+    expect(VERTRAGSARTEN.find((x) => x.id === "teilzeit_80").stunden, "③ défaut inchangé").toBe(80);
+  });
+
+  it("réglage invalide (0, texte) : retour au défaut ; sans contrat : null", () => {
+    expect(vertragMitVolumen(MA, { vertragStunden: { teilzeit_80: 0 } }).stunden).toBe(80);
+    expect(vertragMitVolumen(MA, { vertragStunden: { teilzeit_80: "abc" } }).stunden).toBe(80);
+    expect(vertragMitVolumen({ id: "x" }, { vertragStunden: { teilzeit_80: 85 } })).toBeNull();
   });
 });
 

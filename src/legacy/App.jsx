@@ -2831,6 +2831,14 @@ function LohnSaetze({data,setStammdaten}){
   // Bloc 2.2/2.5 : Vertragsart et Lohnsteuerklasse — par Mitarbeiter, dans l'app.
   const setMa=(id,patch)=>setStammdaten({...sd,
     mitarbeiter:sd.mitarbeiter.map(x=>x.id===id?{...x,...patch}:x)});
+  // Bloc 12 : « Tous les volumes doivent rester configurables » — les
+  // Monatsstunden je Vertragsart sind nur DEFAULTS ; leer = Katalogwert,
+  // das AZK-Soll folgt sofort der Einstellung.
+  const setVolumen=(id,v)=>{const V={...(sd.vertragStunden||{})};
+    if(v==="")delete V[id];else V[id]=+v;
+    setStammdaten({...sd,vertragStunden:V});};
+  const volumenVon=(v)=>{const e=+((sd.vertragStunden||{})[v.id]);
+    return Number.isFinite(e)&&e>0?e:null;};
   return(<>
     <Sec n="+€" t="FUNKTIONSZUSATZ (€/H) — JE FUNKTIONSCODE"
       sub="Cahier §6: Stundenlohn = individueller Grundlohn (Std.) + Zusatz der Funktion (z. B. Bahnerder +1 €, ATWS +2 €). Gilt überall, wo unten KEIN expliziter Satz je Mitarbeiter & Funktion steht. UP, Krank, Urlaub und Feiertag erhalten NIE einen Zusatz — nackter Grundlohn.">
@@ -2840,6 +2848,14 @@ function LohnSaetze({data,setStammdaten}){
           return(<td key={f} className="r"><input className="inp cell lohn" type="number" step="0.5"
             value={(sd.funktionsZusaetze||{})[code]??""} placeholder="0"
             onChange={e=>setZusatz(code,e.target.value)}/></td>);})}</tr></tbody>
+      </table></div></Sec>
+    <Sec n="h/M" t="VERTRAGSVOLUMEN (STD./MONAT) — JE VERTRAGSART"
+      sub="Bloc 12: Geringfügig 36 h (SAKRA) / 40 h · Teilzeit 80/100 h (mit oder ohne Zuschläge) · Werkstudent 80 h · Vollzeit 168 h sind die Ausgangswerte — alle Volumen bleiben einstellbar. Leeres Feld = Katalogwert; das AZK-Soll aller Nachweise folgt sofort.">
+      <div className="table-scroll"><table className="tbl loehne">
+        <thead><tr>{VERTRAGSARTEN.map(v=><th key={v.id} className="r" title={v.label}>{v.label.split(" ")[0]}<small>{v.label.split(" ").slice(1).join(" ")}</small></th>)}</tr></thead>
+        <tbody><tr>{VERTRAGSARTEN.map(v=>(<td key={v.id} className="r"><input className="inp cell lohn" type="number" step="1" min="1"
+          value={(sd.vertragStunden||{})[v.id]??""} placeholder={String(v.stunden)}
+          onChange={e=>setVolumen(v.id,e.target.value)}/></td>))}</tr></tbody>
       </table></div></Sec>
     <Sec n="€/h" t="STUNDENLÖHNE (BRUTTO €/H) — JE MITARBEITER & FUNKTION"
       sub="Std. = individueller GRUNDLOHN. Leere Funktions-Felder: Grundlohn + INDIVIDUELLER Zusatz (±, je Mitarbeiter) — sonst Funktionszusatz oben. Ein ausgefülltes Feld übersteuert alles — es IST der Endsatz.">
@@ -2863,7 +2879,7 @@ function LohnSaetze({data,setStammdaten}){
             <td><select className="inp cell" style={{minWidth:150}} value={m.vertrag||""}
               onChange={e=>setMa(m.id,{vertrag:e.target.value||undefined})}>
               <option value="">{tt("— kein Vertrag —")}</option>
-              {VERTRAGSARTEN.map(v=><option key={v.id} value={v.id}>{v.label}</option>)}</select></td>
+              {VERTRAGSARTEN.map(v=><option key={v.id} value={v.id}>{v.label}{volumenVon(v)?` → ${volumenVon(v)} h`:""}</option>)}</select></td>
             <td className="r"><select className="inp cell" value={m.steuerklasse||""}
               onChange={e=>setMa(m.id,{steuerklasse:e.target.value?+e.target.value:undefined})}>
               <option value="">{tt("—")}</option>
