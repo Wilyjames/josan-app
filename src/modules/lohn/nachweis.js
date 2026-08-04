@@ -14,15 +14,15 @@
 //  FZ 100 % — sont les taux OFFICIELS de la maison ; ils restent réglables
 //  (sd.nachweisSaetze) parce qu'aucun montant ne vit en dur (Wortlaut 37).
 //
-//  ÜZ (Überzeit) : le cahier dit « au-delà du contrat, l'excédent tombe dans
-//  l'AZK » — pas dans une majoration. La colonne ÜZ existe donc, mais elle ne
-//  s'invente pas : elle reste à zéro tant qu'une règle d'Überzeit n'est pas
-//  décidée par Wilfrid. Un zéro honnête vaut mieux qu'une règle devinée.
+//  ÜZ (Überzeit) — TRANCHÉ le 04.08 (Wortlaut 46) : RÉGLABLE PAR
+//  MITARBEITER. « azk » (défaut) : l'excédent au-delà du contrat est versé
+//  au compte (Aufbau), pas payé en plus. « zuschlag » : il est PAYÉ avec la
+//  majoration ÜZ et ne va PAS au compte — jamais les deux à la fois.
 // ============================================================
 import { dayDate, isoDay } from "../../lib/dates.js";
 import { rateFor, zuschlaegeFuer, maByName } from "../../lib/lohn.js";
 import { funktionsCode, funktionsLabel, FUNKTIONS_KATALOG, ZEIT_KATEGORIEN, zeitKategorie, funktionsZusatz } from "../../lib/funktionen.js";
-import { vertragVon, zuschlaegeErlaubt, azkMonat } from "../../lib/vertrag.js";
+import { vertragVon, zuschlaegeErlaubt, azkMonat, ueberzeitRegel } from "../../lib/vertrag.js";
 
 export const NACHWEIS_SAETZE_STANDARD = { uez: 25, nz: 25, sz: 50, fz: 100 };
 export const nachweisSaetze = (sd) => ({ ...NACHWEIS_SAETZE_STANDARD, ...((sd && sd.nachweisSaetze) || {}) });
@@ -158,9 +158,26 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
   lohnkosten.stdUndZulagen = R2(lohnkosten.grundlohn.summe + zulagenSumme);
   lohnkosten.gesamt = R2(lohnkosten.stdUndZulagen + lohnkosten.vma);
 
-  // ---------- 4. La chaîne AZK ----------
+  // ---------- 4. Überzeit & la chaîne AZK (Wortlaut 46) ----------
+  // Régime « zuschlag » : l'excédent au-delà du contrat est PAYÉ majoré et ne
+  // va PAS au compte — l'AZK ne voit que les heures jusqu'au Soll. Régime
+  // « azk » (défaut) : l'excédent part en Aufbau, la ligne ÜZ reste à zéro.
+  const regel = ueberzeitRegel(ma);
+  const ueberzeitStd = vertrag && regel === "zuschlag"
+    ? Math.max(0, R2(grundStunden - vertrag.stunden)) : 0;
+  if (ueberzeitStd > 0) {
+    lohnkosten.zuschlaege.uez = { stunden: ueberzeitStd, prozent: saetze.uez,
+      summe: mitZuschlag ? R2(ueberzeitStd * grundsatz * saetze.uez / 100) : 0 };
+    // …et les totaux suivent la ligne qui vient de naître.
+    const zulagenNeu = R2(Object.values(lohnkosten.funktionen).reduce((s, x) => s + x.summe, 0)
+      + Object.values(lohnkosten.zuschlaege).reduce((s, x) => s + x.summe, 0));
+    lohnkosten.stdUndZulagen = R2(lohnkosten.grundlohn.summe + zulagenNeu);
+    lohnkosten.gesamt = R2(lohnkosten.stdUndZulagen + lohnkosten.vma);
+  }
   const azk = vertrag
-    ? azkMonat({ soll: vertrag.stunden, ist: grundStunden, vormonat: azkVormonat })
+    ? azkMonat({ soll: vertrag.stunden,
+        ist: regel === "zuschlag" ? Math.min(grundStunden, vertrag.stunden) : grundStunden,
+        vormonat: azkVormonat })
     : { soll: 0, ist: grundStunden, vormonat: +azkVormonat || 0, aufbau: 0, abbau: 0, neu: +azkVormonat || 0, unterdeckung: false, ohneVertrag: true };
 
   // ---------- 5. L'en-tête + les contrôles du template ----------

@@ -120,7 +120,7 @@ describe("Zuschläge — les taux imprimés du template", () => {
     expect(n.lohnkosten.zuschlaege.sz.summe, "7,5 h × 15 € × 50 %").toBe(56.25);
   });
 
-  it("ÜZ ne s'invente pas : zéro tant que la règle n'est pas décidée", () => {
+  it("ÜZ au régime par défaut (azk) : la ligne reste à zéro — l'excédent va au compte (Wortlaut 46)", () => {
     const n = nachweisMonat({ monat: "2026-08", name: "Lili Muster", sd, einsaetze: [einsatz()] });
     expect(n.lohnkosten.zuschlaege.uez.stunden).toBe(0);
     expect(n.lohnkosten.zuschlaege.uez.summe).toBe(0);
@@ -205,5 +205,49 @@ describe("le pont de données — d'où viennent UP, Krank, Urlaub", () => {
     // 30-31.07 hors mois ; 01-02.08 = week-end ; reste le lundi 03.08.
     expect(k.map((x) => x.datum)).toEqual(["2026-08-03"]);
     expect(k[0].kuerzel).toBe("Krank");
+  });
+});
+
+describe("l'Überzeit sur le Nachweis — deux régimes, jamais les deux (Wortlaut 46)", () => {
+  // 12 jours de 7,5 h = 90 h sur un contrat de 80 h → 10 h d'excédent.
+  const wochen = ["2026-08-03T00:00:00.000Z", "2026-08-10T00:00:00.000Z", "2026-08-17T00:00:00.000Z"];
+  const einsaetze = wochen.flatMap((monday) =>
+    [0, 1, 2, 3].map((tag) => ({
+      name: "Lili Muster", monday, tag, funktion: "100 SI",
+      von: "07:00", bis: "15:00", net: 450, baustelle: "Speyer Bf",
+      wirk: statusWirkung(""), uhrzeit: "07:00-15:00",
+    })));
+
+  it("régime AZK (défaut) : l'excédent part au compte, la ligne ÜZ reste à zéro", () => {
+    const n = nachweisMonat({ monat: "2026-08", name: "Lili Muster", sd, einsaetze, azkVormonat: 0 });
+    expect(n.lohnkosten.grundlohn.stunden).toBe(90);
+    expect(n.azk.aufbau, "① 10 h versées au compte").toBe(10);
+    expect(n.lohnkosten.zuschlaege.uez.stunden, "② ÜZ muet").toBe(0);
+    expect(n.lohnkosten.zuschlaege.uez.summe).toBe(0);
+  });
+
+  it("régime ZUSCHLAG : l'excédent est payé majoré et ne va PAS au compte", () => {
+    const sdUz = normSd({
+      mitarbeiter: [{ id: "m1", name: "Lili Muster", vertrag: "teilzeit_80", ueberzeit: "zuschlag" }],
+      loehne: { m1: { std: 15 } },
+    });
+    const n = nachweisMonat({ monat: "2026-08", name: "Lili Muster", sd: sdUz, einsaetze, azkVormonat: 5 });
+    expect(n.lohnkosten.zuschlaege.uez.stunden, "① 10 h d'Überzeit").toBe(10);
+    expect(n.lohnkosten.zuschlaege.uez.summe, "② 10 × 15 € × 25 %").toBe(37.5);
+    expect(n.azk.aufbau, "③ RIEN au compte — jamais les deux").toBe(0);
+    expect(n.azk.neu, "④ le solde traverse, immobile").toBe(5);
+    expect(n.lohnkosten.stdUndZulagen, "⑤ 90×15 + 37,50").toBe(1387.5);
+    expect(n.kontrollen.azkKette, "⑥ la chaîne tient toujours").toBe(true);
+  });
+
+  it("sous le contrat, le régime « zuschlag » ne change RIEN — l'Abbau reste l'Abbau", () => {
+    const sdUz = normSd({
+      mitarbeiter: [{ id: "m1", name: "Lili Muster", vertrag: "teilzeit_80", ueberzeit: "zuschlag" }],
+      loehne: { m1: { std: 15 } },
+    });
+    const wenig = einsaetze.slice(0, 4); // 30 h
+    const n = nachweisMonat({ monat: "2026-08", name: "Lili Muster", sd: sdUz, einsaetze: wenig, azkVormonat: 60 });
+    expect(n.lohnkosten.zuschlaege.uez.stunden).toBe(0);
+    expect(n.azk.abbau, "50 h reprises du compte, comme toujours").toBe(50);
   });
 });

@@ -582,3 +582,17 @@ valeurs propres à CHAQUE Mitarbeiter, chaque mois.
    couvrante d'un autre logement (l'homme a déménagé, la période s'ajuste,
    tout est tracé). RÈGLE DE MÉTHODE re-confirmée : appliquer EXACTEMENT
    ce qui est demandé, ne jamais simplifier ni abandonner une exigence.]
+
+« 1 et 2 ..uberzeit peut etre reglagble pour chaque mitarbeiter »
+
+[→ (46) L'ÜBERZEIT SE RÈGLE PAR MITARBEITER.
+   La question ouverte du template (ligne « ÜZ - 25% » contre la règle
+   « l'excédent tombe dans l'AZK ») est tranchée : c'est un RÉGLAGE PAR
+   MITARBEITER. Deux régimes :
+     · « AZK » (défaut, la règle du cahier) — les heures au-delà du
+       contrat sont VERSÉES au compte (Aufbau), pas payées en plus ;
+     · « Zuschlag » — les heures au-delà du contrat sont PAYÉES avec la
+       majoration ÜZ (25 %, taux réglable comme les autres) et ne vont
+       PAS au compte — jamais les deux à la fois.
+   Le réglage vit dans l'app (écran Stundenlöhne), par personne, tenu
+   par le Lohn-Manager — comme le contrat et la Steuerklasse (37).]

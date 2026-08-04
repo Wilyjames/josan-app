@@ -98,3 +98,14 @@ describe("le contrat parle dans la PAIE", () => {
     expect(lohnVoll(sd, einsatz, sonntag, null).zu.sum).toBeGreaterThan(0);
   });
 });
+
+describe("l'Überzeit — réglable PAR MITARBEITER (Wortlaut 46)", () => {
+   
+  it("« azk » est le défaut ; « zuschlag » se règle ; l'inconnu retombe sur le défaut", async () => {
+    const { ueberzeitRegel, UEBERZEIT_REGELN } = await import("../vertrag.js");
+    expect(UEBERZEIT_REGELN).toEqual(["azk", "zuschlag"]);
+    expect(ueberzeitRegel({ id: "m1" }), "sans réglage : la règle du cahier").toBe("azk");
+    expect(ueberzeitRegel({ ueberzeit: "zuschlag" })).toBe("zuschlag");
+    expect(ueberzeitRegel({ ueberzeit: "n'importe quoi" }), "l'inconnu ne s'invente pas").toBe("azk");
+  });
+});

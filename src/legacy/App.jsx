@@ -62,7 +62,7 @@ import { materialVerlauf, materialDokumentVerlauf, verlaufFiltern, stornoMateria
 import { parseWorkbook, exportWorkbook, parseRegister, exportBaukastenExcel } from "../lib/excel.js";
 import { AUSGABE_TYPEN, FIN_DEF, normFin, KM_EINHEIT, KM_KAT, isRegStorno, buildGeld, calcFuelWeek, kostenmodellRechnen } from "../lib/geld.js";
 import { baustellenLoeschplan, baustelleSidecarsLoeschen } from "../lib/baustelleCascade.js";
-import { VERTRAGSARTEN, STEUERKLASSEN } from "../lib/vertrag.js";
+import { VERTRAGSARTEN, STEUERKLASSEN, UEBERZEIT_REGELN, ueberzeitRegelLabel } from "../lib/vertrag.js";
 // Bloc 6 (Wortlaut 41/42) : les deux interrupteurs du master.
 import { setGlobalDemo } from "../lib/storage.js";
 import { globalDemoStatus } from "../modules/demo/global.js";
@@ -2700,6 +2700,7 @@ function LohnSaetze({data,setStammdaten}){
         <thead><tr><th>{tt("Mitarbeiter")}</th>
           <th title={tt("Vertragsart — Monatsstunden; Überschuss/Fehl geht in das AZK")}>{tt("Vertrag")}</th>
           <th className="r" title={tt("Lohnsteuerklasse 1–6")}>{tt("StKl.")}</th>
+          <th title={tt("Überzeit je Mitarbeiter (Wortlaut 46): Überstunden ins AZK-Konto ODER mit ÜZ-Zuschlag ausbezahlt — nie beides")}>{tt("ÜZ")}</th>
           <th className="r">{tt("Std.")}</th>
           {FUNKTIONEN.map(f=><th key={f} className="r" title={f}>{f.split(" ")[0]}<small>{f.split(" ").slice(1).join(" ")}</small></th>)}
         </tr></thead>
@@ -2713,6 +2714,9 @@ function LohnSaetze({data,setStammdaten}){
               onChange={e=>setMa(m.id,{steuerklasse:e.target.value?+e.target.value:undefined})}>
               <option value="">{tt("—")}</option>
               {STEUERKLASSEN.map(k=><option key={k} value={k}>{k}</option>)}</select></td>
+            <td><select className="inp cell" style={{minWidth:120}} value={m.ueberzeit||"azk"}
+              onChange={e=>setMa(m.id,{ueberzeit:e.target.value==="azk"?undefined:e.target.value})}>
+              {UEBERZEIT_REGELN.map(r=><option key={r} value={r}>{tt(ueberzeitRegelLabel(r))}</option>)}</select></td>
             <td className="r"><input className="inp cell lohn" type="number" step="0.5" value={L.std??""}
               placeholder="—" onChange={e=>setLohnSatz(m.id,"std",e.target.value)}/></td>
             {FUNKTIONEN.map(f=><td key={f} className="r"><input className="inp cell lohn" type="number" step="0.5"

@@ -41,6 +41,16 @@ export function zuschlaegeErlaubt(ma) {
   return v ? v.zuschlaege !== false : true;
 }
 
+// ---------- Überzeit — réglable PAR MITARBEITER (Wortlaut 46) ----------
+// « AZK » (défaut, la règle du cahier) : l'excédent au-delà du contrat est
+// VERSÉ au compte. « Zuschlag » : il est PAYÉ majoré (ÜZ %) et ne va PAS au
+// compte — jamais les deux à la fois.
+export const UEBERZEIT_REGELN = ["azk", "zuschlag"];
+export const ueberzeitRegel = (ma) =>
+  UEBERZEIT_REGELN.includes(ma && ma.ueberzeit) ? ma.ueberzeit : "azk";
+export const ueberzeitRegelLabel = (r) =>
+  r === "zuschlag" ? "ÜZ ausbezahlt (+%)" : "Überstunden → AZK";
+
 // ---------- Lohnsteuerklasse 1–6 (Bloc 2.5) ----------
 export const STEUERKLASSEN = [1, 2, 3, 4, 5, 6];
 export function steuerklasseVon(ma) {
