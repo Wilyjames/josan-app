@@ -615,3 +615,39 @@ valeurs propres à CHAQUE Mitarbeiter, chaque mois.
      routière estimée), bouton « berechnen », champ toujours éditable.
    Non retenus pour l'instant : app mobile Capacitor (1) et réactivation
    Supabase (4) — sur signal de Wilfrid.]
+
+« tu n as pas respecter mon wortlaut tu as oublier bcp de chose... » + MISSION EN 28 BLOCS (04.08, texte intégral)
+
+[→ (48) LA MISSION EN 28 BLOCS — LA MÉTHODE DEVIENT LOI.
+   Le texte intégral est archivé tel quel dans docs/MISSION-BLOECKE.md.
+   Règles cardinales : UN SEUL bloc à la fois, dans l'ordre ; pour chaque
+   bloc, INSPECTER l'existant d'abord (déjà fait / partiel / absent /
+   cassé), ne jamais reprogrammer ce qui marche, compléter seulement ce
+   qui manque, tester, PROUVER, mettre à jour le fichier de suivi
+   docs/josan-implementation-progress.md, afficher le rapport au format
+   imposé, puis seulement passer au bloc suivant. Interdictions listées
+   (pas d'anticipation, pas de hardcode, pas de suppression d'historique,
+   Europe/Berlin, permissions par rôle…). Reprise après interruption :
+   toujours au premier bloc non TERMINÉ.]
+
+« avant de finir un block tu repete tout les anforderung que j ai demandé sans les modifier ou les simplifier tu repete mot a mot..tu compare ce que tu as fait..tu ne continue que lorsque tu as tout fait..u n a pas le droit de reformuler un block »
+
+[→ (49) LA CLÔTURE D'UN BLOC RÉPÈTE LE WORTLAUT MOT À MOT.
+   Avant de marquer un bloc TERMINÉ : recopier TOUTES les exigences du
+   bloc telles qu'écrites dans docs/MISSION-BLOECKE.md — mot à mot, sans
+   modification, sans simplification, sans reformulation — et en face de
+   chaque exigence, dire ce qui a été fait et où est la preuve. On ne
+   passe au bloc suivant que quand CHAQUE ligne est couverte.]
+
+« ajoute un nouveau block..dans mitarbeiterverlauf je t ai dit que tu devais changer le template..lorsque l on tellecharge le pdf du lohn d un mitarbeiter ca doit utiliser ce template ci..tu doit comprendre comment le remplir....ca doit correspondre a la planification.. quand tu commence un block u me liste dabord ce que j ai deander et ensuite ce que tu es entrain de faire...une dois pas reformuler mes demande..u dois le faire mots a mots » (pièce jointe : Vorlage_Nachweis_leer.pdf)
+
+[→ (50) NOUVEAU BLOC 29 — LE PDF DU MITARBEITERVERLAUF UTILISE LE TEMPLATE.
+   Dans Mitarbeiterverlauf : quand on télécharge le PDF du Lohn d'un
+   Mitarbeiter, ce PDF doit utiliser CE template (Vorlage_Nachweis_leer.pdf).
+   Comprendre comment le remplir. Cela doit correspondre à la planification.
+   Le bloc 29 est ajouté à la mission (docs/MISSION-BLOECKE.md).]
+
+[→ (51) L'OUVERTURE D'UN BLOC RÉCITE D'ABORD LA DEMANDE, MOT À MOT.
+   Quand je commence un bloc : d'abord LISTER ce que Wilfrid a demandé
+   (mot à mot, sans reformulation), ensuite dire ce que je suis en train
+   de faire. Complète la règle (49) qui vaut pour la clôture.]
