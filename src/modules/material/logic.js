@@ -483,6 +483,68 @@ export function artikelStand(artikel, bewegungen = []) {
   return { bestand, draussen, imLager: Math.round(Math.max(0, bestand - draussen) * 100) / 100, jeBaustelle };
 }
 
+// ============================================================
+//  Bloc 18 : L'APERÇU ECHTZEIT DU MATÉRIEL — une table, huit colonnes :
+//  Material · Menge · Standort · Baustelle · Empfänger · letzte Bewegung ·
+//  Datum · Status. Une ligne LAGER par artikel, une ligne par présence
+//  draußen (Baustelle/Mitarbeiter/unterwegs), plus les positions du plan
+//  (mosaïque). Pur — l'Echtzeit vient des invalidations existantes.
+// ============================================================
+export function echtzeitUebersicht({ inventar = [], bewegungen = [], weeks = [] } = {}) {
+  const rows = [];
+  const bewegungLabel = (b) => !b ? "—"
+    : (b.typ === "ausgabe" ? "Ausgabe" : b.typ === "rueckgabe" ? "Rückgabe" : clean(b.typ) || "—")
+      + (b.uebergabeArt === "depot" ? " (Depot)" : "");
+  for (const a of inventar || []) {
+    const st = artikelStand(a, bewegungen);
+    const meine = [...(bewegungen || [])].filter((b) => b && b.artikelId === a.id)
+      .sort((x, y) => String(y.ts || "").localeCompare(String(x.ts || "")));
+    const letzteAll = meine[0] || null;
+    // ---- la ligne LAGER (le stock réel, même à zéro) ----
+    rows.push({
+      material: a.name, menge: st.imLager, standort: clean(a.standort) || "Lager",
+      baustelle: "—", empfaenger: "—",
+      letzteBewegung: bewegungLabel(letzteAll), datum: (letzteAll && letzteAll.ts) || null,
+      status: letzteAll && letzteAll.typ === "rueckgabe"
+        ? (letzteAll.zustand === "defekt" ? "defekt" : "zurück im Lager") : "im Lager",
+    });
+    // ---- unterwegs : Depot-Ausgaben pas encore bestätigt ----
+    for (const b of meine.filter((x) => x.typ === "ausgabe" && x.uebergabeArt === "depot" && !x.empfangBestaetigt)) {
+      rows.push({ material: a.name, menge: mengeZahl(b.menge) || 0,
+        standort: clean(b.empfaenger) || clean(b.baustelle) || "—",
+        baustelle: clean(b.baustelle) || "—", empfaenger: clean(b.empfaenger) || "—",
+        letzteBewegung: bewegungLabel(b), datum: b.ts || null, status: "unterwegs" });
+    }
+    // ---- draußen : une ligne par Baustelle qui porte encore du matériel ----
+    for (const [bs, menge] of Object.entries(st.jeBaustelle)) {
+      const letzte = meine.find((x) => x.typ === "ausgabe" && normName(x.baustelle) === normName(bs)) || null;
+      const bei = clean(letzte && letzte.empfaenger);
+      rows.push({ material: a.name, menge, standort: bei || bs,
+        baustelle: bs, empfaenger: bei || "—",
+        letzteBewegung: bewegungLabel(letzte), datum: (letzte && letzte.ts) || null,
+        // Mission Bloc 18 : chez un Mitarbeiter = ZUGEWIESEN ;
+        // sur le chantier = AUF BAUSTELLE ANGEKOMMEN.
+        status: bei ? "zugewiesen" : "auf Baustelle angekommen" });
+    }
+  }
+  // ---- les positions du PLAN (mosaïque Material des Kästen) ----
+  for (const w of weeks || []) {
+    const monday = w && w.monday ? revDate(w.monday) : null;
+    for (const b of (w && w.blocks) || []) {
+      for (const m of b.mat || []) {
+        if (!m || !clean(m.name)) continue;
+        const titel = (b.titles || [])[m.tag] || (b.titles || []).find(Boolean) || "—";
+        const d = monday ? dayDate(monday, m.tag) : null;
+        rows.push({ material: clean(m.name), menge: mengeZahl(m.menge) || 0,
+          standort: clean(m.standort) || titel, baustelle: titel, empfaenger: "—",
+          letzteBewegung: "Plan (Mosaik)", datum: d ? d.toISOString() : null,
+          status: clean(m.status) || "Ausgabe geplant" });
+      }
+    }
+  }
+  return rows.sort((x, y) => String(y.datum || "").localeCompare(String(x.datum || "")));
+}
+
 /** Bereits zur Prüfung eingereichte, aber noch nicht freigegebene Rückgabemenge. */
 export function offeneRueckgabeMenge(rueckgaben = [], { artikelId, baustelle, maId, maName } = {}) {
   const n = clean(maName).toLowerCase();

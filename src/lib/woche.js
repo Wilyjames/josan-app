@@ -71,7 +71,13 @@ export const STATUS=["","Erfolgreich","Ausfallschicht bezahlt","Ausfallschicht u
 // clarification » — unterwegs, nicht geliefert, abgelehnt, teilweise,
 // fehlgeschlagen, storniert rejoignent la liste ; un statut posé reste posé
 // jusqu'à ce qu'un humain tranche.
-export const MAT_STATUS=["","Ausgabe geplant","Ausgabe in Prüfung","Rückgabe in Prüfung","Rückgabe abgelehnt","auf Baustelle","bei Mitarbeiter","im Lager","in Rückgabe","nicht im Bestand","defekt","unterwegs","nicht geliefert","abgelehnt","teilweise erhalten","fehlgeschlagen","storniert"];
+// Bloc 18 (mission 48) : le catalogue porte AU MINIMUM les quatorze statuts
+// de la mission — les anciens libellés restent (aucun historique ne casse),
+// les manquants sont AJOUTÉS : reserviert, zugewiesen, auf Baustelle
+// angekommen, vollständig/teilweise angenommen, Rückgabe ausstehend,
+// zurück im Lager, umgebucht, Ausgabe fehlgeschlagen.
+export const MAT_STATUS=["","Ausgabe geplant","Ausgabe in Prüfung","Rückgabe in Prüfung","Rückgabe abgelehnt","auf Baustelle","bei Mitarbeiter","im Lager","in Rückgabe","nicht im Bestand","defekt","unterwegs","nicht geliefert","abgelehnt","teilweise erhalten","fehlgeschlagen","storniert",
+  "reserviert","zugewiesen","auf Baustelle angekommen","vollständig angenommen","teilweise angenommen","Rückgabe ausstehend","zurück im Lager","umgebucht","Ausgabe fehlgeschlagen"];
 // ---------- Wochen-Serialisierung ----------
 export function packWeek(w){return {tag:w.tag,monday:revDate(w.monday)?.toISOString()||null,
   blocks:w.blocks.map(b=>({a:b.addr||"",rn:b.rechnr||"",t:b.titles,

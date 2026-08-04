@@ -12,6 +12,7 @@ import {
   matArtikelCode, scanArtikelId, scanArtikel, qrEinheiten, geplanteAusgabe, artikelStand, baustelleEnde, offeneRueckgaben, verfolgungKennzahlen,
   materialVorschlaege, letzterEmpfaenger,
   meinMaterial, materialEngpass, materialWochenBericht, materialPlanStatus, offeneRueckgabeMenge,
+  echtzeitUebersicht, MAT_STATUS,
 } from "../logic.js";
 
 // Deux semaines : matériel sorti « auf Baustelle » il y a longtemps (radar)
@@ -439,5 +440,45 @@ describe("QR individuel et préremplissage Einsatzplan", () => {
     const bew=[{id:"b1",artikelId:a.id,typ:"ausgabe",baustelle:"Hamburg",menge:3,empfaenger:"Daniel",wer:"Lager",ts:"2026-08-03T06:00:00Z"}];
     expect(materialVorschlaege([a],bew,wk,{now:new Date("2026-08-01")})
       .some((v)=>v.typ==="ausgeben_geplant"&&v.baustelle==="Hamburg")).toBe(false);
+  });
+});
+
+// ============================================================
+//  Bloc 18 — l'aperçu ECHTZEIT : les quatorze statuts minimums existent
+//  au catalogue, et la table dit ses huit colonnes.
+// ============================================================
+describe("Bloc 18 — Echtzeit-Übersicht du matériel", () => {
+  it("les quatorze statuts de la mission existent au minimum", () => {
+    for (const s of ["im Lager", "reserviert", "zugewiesen", "unterwegs",
+      "auf Baustelle angekommen", "vollständig angenommen", "teilweise angenommen",
+      "abgelehnt", "defekt", "Rückgabe ausstehend", "zurück im Lager",
+      "umgebucht", "Ausgabe fehlgeschlagen", "storniert"])
+      expect(MAT_STATUS, s).toContain(s);
+  });
+
+  it("huit colonnes par ligne : QR (Lager/zugewiesen/angekommen/unterwegs) + plan (Mosaik)", () => {
+    const inventar = [{ id: "a1", name: "Absperrgitter", bestand: 10, standort: "Lager Rodgau" }];
+    const bewegungen = [
+      { id: "b1", artikelId: "a1", typ: "ausgabe", menge: 4, baustelle: "Baustelle Alpha",
+        empfaenger: "Teddy", ts: "2026-08-01T08:00:00Z" },
+      { id: "b2", artikelId: "a1", typ: "ausgabe", menge: 2, baustelle: "Baustelle Beta",
+        uebergabeArt: "depot", empfangBestaetigt: false, ts: "2026-08-02T08:00:00Z" },
+    ];
+    const rows = echtzeitUebersicht({ inventar, bewegungen, weeks });
+    const lager = rows.find((r) => r.status === "im Lager" && r.material === "Absperrgitter");
+    expect(lager.menge, "10 − 4 − 2").toBe(4);
+    expect(lager.standort).toBe("Lager Rodgau");
+    const zu = rows.find((r) => r.status === "zugewiesen");
+    expect(zu, "chez Teddy = ZUGEWIESEN (mission)").toMatchObject({
+      material: "Absperrgitter", menge: 4, baustelle: "Baustelle Alpha", empfaenger: "Teddy" });
+    expect(zu.letzteBewegung).toBe("Ausgabe");
+    expect(zu.datum).toBe("2026-08-01T08:00:00Z");
+    const uw = rows.find((r) => r.status === "unterwegs");
+    expect(uw, "Depot pas encore bestätigt = UNTERWEGS").toMatchObject({ menge: 2, baustelle: "Baustelle Beta" });
+    // les positions du plan (mosaïque) remontent aussi, avec leur statut
+    const plan = rows.find((r) => r.letzteBewegung === "Plan (Mosaik)" && r.material === "Kabeltrommel");
+    expect(plan).toMatchObject({ status: "bei Mitarbeiter", baustelle: "Baustelle Beta", standort: "Teddy" });
+    for (const k of ["material", "menge", "standort", "baustelle", "empfaenger", "letzteBewegung", "datum", "status"])
+      expect(Object.keys(zu), k).toContain(k);
   });
 });

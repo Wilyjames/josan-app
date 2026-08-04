@@ -23,6 +23,7 @@ import {
   offeneRueckgaben, verfolgungKennzahlen, artikelStand, matArtikelCode, matKategorieLabel,
   matKategorieIcon, materialVorschlaege, letzterEmpfaenger, materialWochenBericht,
   qrEinheiten, geplanteAusgabe, MAT_LAGER, artikelLager, matLagerIcon,
+  echtzeitUebersicht, MAT_STATUS,
 } from "../logic.js";
 import MaterialAktionSheet from "./MaterialAktionSheet.jsx";
 import MaterialScan from "./MaterialScan.jsx";
@@ -69,6 +70,10 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
   const offenePruefungen = useMemo(() => rueckgaben.filter((r) => r.status === "pruefung")
     .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt))), [rueckgaben]);
   const baustellen = useMemo(() => aktiveBaustellenNamen(weeks), [weeks]);
+  // Bloc 18 : l'aperçu Echtzeit — recalculé à chaque invalidation (QR + plan).
+  const echtzeit = useMemo(() => echtzeitUebersicht({ inventar, bewegungen, weeks }),
+    [inventar, bewegungen, weeks]);
+  const [echtzeitStatus, setEchtzeitStatus] = useState("");
 
   const offen = useMemo(() => offeneRueckgaben(inventar, bewegungen, weeks, new Date(), rueckgaben), [inventar, bewegungen, weeks, rueckgaben]);
   const kz = useMemo(() => verfolgungKennzahlen(inventar, bewegungen, weeks, new Date(), rueckgaben), [inventar, bewegungen, weeks, rueckgaben]);
@@ -207,6 +212,41 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
           <Kpi l="Menge draußen" v={kz.mengeDraussen} c={C.ink} />
           <Kpi l="Überfällig" v={kz.ueberfaellig} c={kz.ueberfaellig ? C.red : C.green} />
         </div>
+
+        {/* ---------- Bloc 18 : L'APERÇU ECHTZEIT — huit colonnes ---------- */}
+        <section className="sec">
+          <div className="sec-h"><span className="sec-n">📡</span>
+            <span className="sec-t">{tt("ECHTZEIT-ÜBERSICHT — MATERIAL")} ({echtzeit.length})</span>
+            <span className="grow" />
+            <select className="inp no-print" style={{ maxWidth: 210, margin: "0 12px" }}
+              value={echtzeitStatus} onChange={(e) => setEchtzeitStatus(e.target.value)}>
+              <option value="">{tt("— alle Status —")}</option>
+              {MAT_STATUS.filter(Boolean).map((s) => <option key={s} value={s}>{tt(s)}</option>)}
+            </select>
+          </div>
+          <div className="sec-b">
+            <div className="hint">{tt("Jede Zeile sagt: was, wie viel, wo, für welche Baustelle, bei wem, letzte Bewegung, wann, Status — live aus QR-Bewegungen UND Einsatzplan (Mosaik).")}</div>
+            <div className="table-scroll" style={{ marginTop: 8 }}>
+              <table className="tbl"><thead><tr>
+                <th>{tt("Material")}</th><th className="r">{tt("Menge")}</th>
+                <th>{tt("Standort")}</th><th>{tt("Baustelle")}</th><th>{tt("Empfänger")}</th>
+                <th>{tt("Letzte Bewegung")}</th><th>{tt("Datum")}</th><th>{tt("Status")}</th>
+              </tr></thead><tbody>
+                {echtzeit.filter((r) => !echtzeitStatus || r.status === echtzeitStatus).slice(0, 200).map((r, i) => (
+                  <tr key={i}>
+                    <td className="b">📦 {r.material}</td><td className="r">{r.menge}</td>
+                    <td>{r.standort}</td><td>{r.baustelle}</td><td>{r.empfaenger}</td>
+                    <td className="fns">{tt(r.letzteBewegung)}</td>
+                    <td className="fns">{r.datum ? zeit(r.datum) : "—"}</td>
+                    <td><span className={"kf-chip " + (r.status === "im Lager" || r.status === "zurück im Lager" || r.status === "vollständig angenommen" ? "gruen"
+                      : r.status === "defekt" || r.status === "abgelehnt" || r.status === "storniert" || r.status === "Ausgabe fehlgeschlagen" ? "rot"
+                      : "orange")}>{tt(r.status)}</span></td>
+                  </tr>))}
+                {!echtzeit.length && <tr><td colSpan={8} className="fns">{tt("Kein Material erfasst.")}</td></tr>}
+              </tbody></table>
+            </div>
+          </div>
+        </section>
         {vorschlaege.length > 0 &&
           <div className="okrow warte" style={{ cursor: "pointer" }} onClick={() => setTab("vorschlaege")}>
             🤖 <span>{vorschlaege.length} {tt("offene Vorschläge des Radars — ansehen")}</span></div>}

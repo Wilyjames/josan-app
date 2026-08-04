@@ -688,3 +688,30 @@ Typ/Kategorie/Pflicht, « Prüfungsschein » au catalogue standard) —
 Preuves : 1842/1842 (+4 : les cinq cas dont Ausfall BEZAHLT et gelöscht,
 garde-fous semaine hors fenêtre), eslint propre, build, deploy, console
 vierge.
+
+### BLOC 18 — Aperçu du matériel en temps réel · TERMINÉ le 04.08.2026
+
+**Exigences du bloc, mot à mot** : voir docs/MISSION-BLOECKE.md BLOC 18 —
+récitées intégralement à l'ouverture et à la clôture dans la conversation :
+aperçu Echtzeit ; 14 statuts minimums (im Lager…storniert) ; l'aperçu
+montre matériel/quantité/emplacement/Baustelle/destinataire/dernier
+mouvement/date/statut.
+
+**Fait** : EXISTAIT — suivi QR complet (KPIs, Rückgaben offen, Vorschläge,
+Journal, Artikel), 17 statuts au catalogue, Echtzeit via invalidations +
+realtime plan. COMPLÉTÉ :
+1. STATUTS : les 9 manquants AJOUTÉS au catalogue MAT_STATUS (reserviert,
+   zugewiesen, auf Baustelle angekommen, vollständig/teilweise angenommen,
+   Rückgabe ausstehend, zurück im Lager, umgebucht, Ausgabe
+   fehlgeschlagen) — les anciens libellés restent, aucun historique cassé.
+2. ECHTZEIT-ÜBERSICHT : echtzeitUebersicht (pur) — une ligne LAGER par
+   artikel (stock réel, « zurück im Lager » après retour, defekt), une
+   ligne par présence draußen (chez un MA = ZUGEWIESEN, sur chantier =
+   AUF BAUSTELLE ANGEKOMMEN), les Depot-Ausgaben non confirmées =
+   UNTERWEGS, plus les positions du PLAN (mosaïque) avec leur statut ;
+   table 8 colonnes (Material/Menge/Standort/Baustelle/Empfänger/letzte
+   Bewegung/Datum/Status) en tête de Material-QR, filtre par statut,
+   chips colorées.
+Preuves : 1844/1844 (+2 : les 14 statuts présents ; la table 8 colonnes
+QR+plan avec zugewiesen/angekommen/unterwegs/zurück im Lager), eslint
+propre, build, deploy.
