@@ -956,6 +956,22 @@ Lohn (automatisch)→Konditionen pour ÜZ/NZ/SZ/FZ % ; →Büro pour Fixgehalt/S
    de chaque profil marche très bien et réponde — en frontend comme en
    backend ; qu'il n'y ait pas de trous.]
 
+« bref je veux que tu fasse un test global un audit en detail de toute l application » (05.08.2026, en cours de Bloc 27b)
+
+[→ (81) BLOC 27b = TEST GLOBAL + AUDIT EN DÉTAIL DE TOUTE L'APPLICATION.
+   Synthèse de Wilfrid des (79)/(80) : un test global, un audit détaillé
+   de TOUTE l'application — module par module, 50 scénarios par module,
+   conditions réelles, interconnexions entre profils, front + back,
+   corriger jusqu'à ce que tout marche. Suivi : docs/BLOC27B-AUDIT.md.]
+
+« et a chaque fois que tu vois une erreur tu corrige avant de continuer » (05.08.2026, en cours de Bloc 27b)
+
+[→ (82) TOUTE ERREUR VUE EST CORRIGÉE AVANT DE CONTINUER.
+   Pendant l'audit global (et en général) : dès qu'une erreur est vue —
+   test qui échoue, bug, trou, donnée qui ne remonte pas — elle est
+   corrigée AVANT de passer à la suite. Pas de liste d'erreurs remises à
+   plus tard.]
+
 [→ (74) MEDIZINISCHE UNTERLAGEN : TOUT EST LÖSCHBAR.
    Les documents médicaux (Art. 9 DSGVO) doivent aussi pouvoir être
    supprimés — bouton löschen sur chaque pièce, avec confirmation, accès
