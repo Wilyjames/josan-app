@@ -755,3 +755,19 @@ docs/MISSION-BLOECKE.md, BLOC 3.)
    le bloc 27 (menus) et AVANT le bloc final 28 (tests globaux et
    recette finale). Renommé BLOC 27b dans la mission et le suivi.
    L'état des lieux chiffré pris le 04.08 reste noté pour ce moment.]
+
+« pardon tu as effacer et changer material et material Qr ... Lohn lohn automatique et stundenlohn ..tu as effacer les choses essentiel..je suis tres decu..remets tout ce que tu as effacer... »
+« restaure les menu d avant..Material /material qr..tu as effacer par exempl les 2 laga ou on ajoutait les materiaux..remets la version comme c etait »
+« Restaure tout..mme les menu lohn d avant...material material Qr..tout les 3 menu lohn d avnt..restaure tout ce que u as changer avant de continur avec les block »
+« et assure toi que ce que tu restaure est en harmony avec tout ce que tu as coder de nouveau » (04.08.2026)
+
+[→ (60) LES MENUS D'AVANT SONT RESTAURÉS — LA CONSOLIDATION EST ANNULÉE.
+   Le commit 12f0ef4 (« Menues entdoppelt », cahier 5.3) avait retiré du
+   menu : « Material » (mosaïque semaine avec les Lager), « Material-QR »
+   renommé, « Lohn-Monat » et « Stundenlöhne » (repliés en onglets).
+   RESTAURÉ À L'IDENTIQUE : PLANUNG porte à nouveau Material ET
+   Material-QR ; VERWALTUNG porte à nouveau Lohn (automatisch),
+   Lohnabrechnungen, Lohn-Monat ET Stundenlöhne. Les vues n'avaient
+   jamais été supprimées (routes vivantes) — harmonie garantie : menus
+   séparés et onglets lisent les MÊMES magasins. RÈGLE : ne plus jamais
+   retirer une entrée de menu existante sans ordre explicite de Wilfrid.]
