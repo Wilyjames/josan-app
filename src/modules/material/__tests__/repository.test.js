@@ -311,6 +311,44 @@ describe("Bloc 21 — l'annahme documente tout", () => {
 });
 
 // ============================================================
+//  Bloc 22 — échec d'une Ausgabe : retour AUTOMATIQUE documenté, l'écriture
+//  d'origine RESTE ; le Storno existant garde ses règles.
+// ============================================================
+import { fehlgeschlageneKandidaten } from "../logic.js";
+
+describe("Bloc 22 — fehlschlagVerbuchen et candidats automatiques", () => {
+  it("échec : matériel de retour au Lager, tout documenté, l'Ausgabe visible, idempotent", async () => {
+    const a = await materialRepository.inventarSpeichern({ name: "Blitzleuchte", kategorie: "absperrung", bestand: 5 });
+    const aus = await materialRepository.bewegungBuchen({ artikelId: a.id, typ: "ausgabe",
+      baustelle: "Speyer Bf", menge: 3, wer: "Lager", empfaenger: "Teddy", uebergabeArt: "depot" });
+    await expect(materialRepository.fehlschlagVerbuchen(aus.id, "MM", ""),
+      "① le motif est Pflicht").rejects.toThrow(/Grund/);
+    const m = await materialRepository.fehlschlagVerbuchen(aus.id, "MM", "Nie abgeholt");
+    expect(m.fehlgeschlagen, "② marquée, jamais effacée").toBe(true);
+    expect(m.fehlgeschlagenTs, "③ date+heure").toBeTruthy();
+    const S = await materialRepository.uebersicht();
+    expect(S.bewegungen.find((b) => b.id === aus.id), "④ l'Ausgabe reste visible").toBeTruthy();
+    const rueck = S.bewegungen.find((b) => b.quelle === "fehlschlag");
+    expect(rueck.menge, "⑤ le retour documenté ramène tout").toBe(3);
+    expect(artikelStand(S.inventar.find((x) => x.id === a.id), S.bewegungen).imLager, "⑥ stock corrigé").toBe(5);
+    expect(await materialRepository.fehlschlagVerbuchen(aus.id, "MM", "encore"),
+      "⑦ idempotent").toMatchObject({ fehlgeschlagen: true });
+  });
+
+  it("les candidats automatiques : Depot jamais répondu depuis 14 jours — les répondus non", () => {
+    const alt = new Date(Date.now() - 20 * 86400000).toISOString();
+    const kand = fehlgeschlageneKandidaten([
+      { id: "b1", typ: "ausgabe", uebergabeArt: "depot", ts: alt },
+      { id: "b2", typ: "ausgabe", uebergabeArt: "depot", ts: new Date().toISOString() }, // trop récent
+      { id: "b3", typ: "ausgabe", uebergabeArt: "depot", ts: alt, annahme: "abgelehnt" }, // répondu
+      { id: "b4", typ: "ausgabe", uebergabeArt: "direkt", ts: alt },                      // pas un dépôt
+      { id: "b5", typ: "ausgabe", uebergabeArt: "depot", ts: alt, fehlgeschlagen: true }, // déjà traité
+    ], new Date(), 14);
+    expect(kand.map((k) => k.id)).toEqual(["b1"]);
+  });
+});
+
+// ============================================================
 //  Bloc 19 — « protégé contre les doubles scans » : la même écriture dans
 //  les 10 secondes est un rebond, pas une deuxième sortie.
 // ============================================================

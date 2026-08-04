@@ -356,6 +356,39 @@ const kv = {
     return neu;
   },
 
+  /** Bloc 22 : une Ausgabe qui N'A PAS eu lieu ou a ÉCHOUÉ — le matériel
+   *  retourne au Lager (mouvement compensatoire documenté), l'écriture
+   *  d'origine RESTE, marquée fehlgeschlagen avec qui/quand/pourquoi. */
+  async fehlschlagVerbuchen(id, wer, grund) {
+    const S = norm(await sGet(MATERIAL_KEY, null));
+    const alt = S.bewegungen.find((b) => b.id === id);
+    if (!alt || alt.typ !== "ausgabe") throw new Error("Ausgabe nicht gefunden");
+    if (alt.fehlgeschlagen || alt.storniert) return alt; // idempotent
+    if (alt.empfangBestaetigt || alt.annahme)
+      throw new Error("Diese Übergabe wurde bereits beantwortet — Storno statt Fehlschlag nutzen");
+    if (!clean(grund)) throw new Error("Der Grund des Fehlschlags ist Pflicht");
+    const ts = new Date().toISOString();
+    const markiert = { ...alt, fehlgeschlagen: true, fehlgeschlagenGrund: clean(grund),
+      fehlgeschlagenVon: clean(wer) || null, fehlgeschlagenTs: ts };
+    const rueck = { id: uid(), artikelId: alt.artikelId, typ: "rueckgabe", menge: zahl(alt.menge),
+      baustelle: alt.baustelle, wer: clean(wer) || "System", einheitNr: alt.einheitNr || null,
+      zustand: "einsatzbereit", notiz: `Ausgabe fehlgeschlagen — ${clean(grund)}`,
+      quelle: "fehlschlag", fehlschlagVon: id, ts };
+    const audit = [...S.audit, { id: uid(), aktion: "ausgabe_fehlgeschlagen", zielId: id,
+      bewegungId: rueck.id, artikelId: alt.artikelId, baustelle: alt.baustelle,
+      menge: alt.menge, wer: clean(wer) || null, grund: clean(grund), ts,
+      vorher: { status: "unterwegs" }, nachher: { status: "Ausgabe fehlgeschlagen" },
+      daten: { ...markiert, rueck: { ...rueck } } }];
+    await sSet(MATERIAL_KEY, { ...S,
+      bewegungen: [...S.bewegungen.map((b) => (b.id === id ? markiert : b)), rueck], audit });
+    const artikel = S.inventar.find((a) => a.id === alt.artikelId);
+    await logEreignis({ domaene: "material", aktion: "ausgabe_fehlgeschlagen",
+      akteur: clean(wer) || "System", grund: clean(grund),
+      vorher: "unterwegs", nachher: "Ausgabe fehlgeschlagen", ref: id,
+      details: { artikel: artikel && artikel.name, menge: alt.menge, baustelle: alt.baustelle } });
+    return markiert;
+  },
+
   /** TRANSFERT Baustelle → Baustelle (cahier §8, Bloc 4.1) : « avec les deux
    *  noms et le motif ». UNE opération, DEUX mouvements liés par transferId —
    *  le chantier source rend, le chantier cible reçoit, rien ne passe par un
@@ -590,6 +623,7 @@ const _materialRepositoryRoh = {
   async uebergabeBestaetigen(id, maName, details) { return kv.uebergabeBestaetigen(id, maName, details); },
   async transferBuchen(a) { return kv.transferBuchen(a); },
   async ausgabeStornieren(id, wer, grund) { return kv.ausgabeStornieren(id, wer, grund); },
+  async fehlschlagVerbuchen(id, wer, grund) { return kv.fehlschlagVerbuchen(id, wer, grund); },
   async qrEinzelKategorieSetzen(kategorie, aktiv, wer) { return kv.qrEinzelKategorieSetzen(kategorie, aktiv, wer); },
   async vorschlagEntscheiden(a) { return kv.vorschlagEntscheiden(a); },
   async rueckgabeEinreichen(a) { return kv.rueckgabeEinreichen(a); },

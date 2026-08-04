@@ -484,6 +484,18 @@ export function artikelStand(artikel, bewegungen = []) {
 }
 
 // ============================================================
+//  Bloc 22 : les Übergaben JAMAIS répondues — candidates au retour
+//  AUTOMATIQUE au Lager (« nicht geliefert / fehlgeschlagen »). Pure.
+// ============================================================
+export function fehlgeschlageneKandidaten(bewegungen = [], now = new Date(), tage = 14) {
+  const limite = now.getTime() - tage * 86400000;
+  return (bewegungen || []).filter((b) => b && b.typ === "ausgabe"
+    && b.uebergabeArt === "depot" && !b.empfangBestaetigt && !b.annahme
+    && !b.storniert && !b.fehlgeschlagen
+    && b.ts && new Date(b.ts).getTime() < limite);
+}
+
+// ============================================================
 //  Bloc 18 : L'APERÇU ECHTZEIT DU MATÉRIEL — une table, huit colonnes :
 //  Material · Menge · Standort · Baustelle · Empfänger · letzte Bewegung ·
 //  Datum · Status. Une ligne LAGER par artikel, une ligne par présence
@@ -508,8 +520,10 @@ export function echtzeitUebersicht({ inventar = [], bewegungen = [], weeks = [] 
       status: letzteAll && letzteAll.typ === "rueckgabe"
         ? (letzteAll.zustand === "defekt" ? "defekt" : "zurück im Lager") : "im Lager",
     });
-    // ---- unterwegs : Depot-Ausgaben pas encore bestätigt ----
-    for (const b of meine.filter((x) => x.typ === "ausgabe" && x.uebergabeArt === "depot" && !x.empfangBestaetigt)) {
+    // ---- unterwegs : Depot-Ausgaben pas encore bestätigt (Bloc 22 : les
+    //      répondues/storniert/fehlgeschlagen ne sont plus « en route ») ----
+    for (const b of meine.filter((x) => x.typ === "ausgabe" && x.uebergabeArt === "depot"
+      && !x.empfangBestaetigt && !x.annahme && !x.storniert && !x.fehlgeschlagen)) {
       rows.push({ material: a.name, menge: mengeZahl(b.menge) || 0,
         standort: clean(b.empfaenger) || clean(b.baustelle) || "—",
         baustelle: clean(b.baustelle) || "—", empfaenger: clean(b.empfaenger) || "—",

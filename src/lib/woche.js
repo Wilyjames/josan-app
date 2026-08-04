@@ -77,7 +77,9 @@ export const STATUS=["","Erfolgreich","Ausfallschicht bezahlt","Ausfallschicht u
 // angekommen, vollständig/teilweise angenommen, Rückgabe ausstehend,
 // zurück im Lager, umgebucht, Ausgabe fehlgeschlagen.
 export const MAT_STATUS=["","Ausgabe geplant","Ausgabe in Prüfung","Rückgabe in Prüfung","Rückgabe abgelehnt","auf Baustelle","bei Mitarbeiter","im Lager","in Rückgabe","nicht im Bestand","defekt","unterwegs","nicht geliefert","abgelehnt","teilweise erhalten","fehlgeschlagen","storniert",
-  "reserviert","zugewiesen","auf Baustelle angekommen","vollständig angenommen","teilweise angenommen","Rückgabe ausstehend","zurück im Lager","umgebucht","Ausgabe fehlgeschlagen"];
+  "reserviert","zugewiesen","auf Baustelle angekommen","vollständig angenommen","teilweise angenommen","Rückgabe ausstehend","zurück im Lager","umgebucht","Ausgabe fehlgeschlagen",
+  // Bloc 22 : les statuts du cycle d'échec/annulation.
+  "ausstehend","teilweise geliefert"];
 // ---------- Wochen-Serialisierung ----------
 export function packWeek(w){return {tag:w.tag,monday:revDate(w.monday)?.toISOString()||null,
   blocks:w.blocks.map(b=>({a:b.addr||"",rn:b.rechnr||"",t:b.titles,

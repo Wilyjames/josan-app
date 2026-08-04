@@ -802,3 +802,31 @@ déclarable. COMPLÉTÉ :
 Preuves : 1848/1848 (+2 : Teilannahme sans motif refusée ; defekt sans
 Mängel refusé, avec — quantités/défauts/photo dans l'audit et retour
 DEFEKT), eslint propre, build, deploy.
+
+### BLOC 22 — Annulation et échec d'une Materialausgabe · TERMINÉ le 04.08.2026
+
+**Exigences du bloc, mot à mot** : voir docs/MISSION-BLOECKE.md BLOC 22 —
+récitées intégralement à l'ouverture et à la clôture dans la conversation :
+storno même après effectuée (retour Lager, stock actualisé, Ausgabe
+visible, motif Pflicht, date+heure) ; échec/non effectuée → retour
+AUTOMATIQUE documenté, Ausgabe visible ; statuts ausstehend/unterwegs/
+nicht geliefert/abgelehnt/teilweise geliefert/fehlgeschlagen/storniert ;
+les non réussies ne disparaissent pas.
+
+**Fait** : EXISTAIT — ausgabeStornieren complet (motif Pflicht, mouvement
+compensatoire, écriture marquée storniert+storniertTs, idempotent, même
+« déjà effectuée »). COMPLÉTÉ :
+1. FEHLSCHLAG : fehlschlagVerbuchen — une Übergabe jamais répondue est
+   marquée fehlgeschlagen (qui/quand/pourquoi), le matériel REVIENT au
+   Lager par mouvement documenté (quelle:fehlschlag), l'écriture RESTE ;
+   idempotent ; refuse si déjà répondue (→ Storno).
+2. RETOUR AUTOMATIQUE : fehlgeschlageneKandidaten (pur, 14 jours) +
+   effet dans Material-QR — booking automatique « System (automatisch) »
+   avec motif, une fois par écriture.
+3. STATUTS : ausstehend + teilweise geliefert ajoutés au catalogue (les
+   5 autres existaient).
+4. BUGFIX au passage : une Übergabe abgelehnt/storniert/fehlgeschlagen
+   ne se représente plus au MA ni comme « unterwegs » à l'Übersicht.
+Preuves : 1850/1850 (+2 : échec → retour total documenté, stock corrigé,
+visible, idempotent, motif Pflicht ; candidats 14 jours — répondu/récent/
+direkt/déjà traité exclus), eslint propre, build, deploy.

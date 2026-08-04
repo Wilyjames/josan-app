@@ -97,7 +97,10 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
   const [aktiv, setAktiv] = useState(null); // artikel
   const [aktivEinheit, setAktivEinheit] = useState(null);
   const [uebergabeDetails, setUebergabeDetails] = useState({});
+  // Bloc 22 : une Übergabe déjà répondue (abgelehnt), storniert ou
+  // fehlgeschlagen ne se représente plus au Mitarbeiter.
   const uebergaben = useMemo(()=>bewegungen.filter((b)=>b.typ==="ausgabe"&&b.uebergabeArt==="depot"&&!b.empfangBestaetigt
+    && !b.annahme && !b.storniert && !b.fehlgeschlagen
     && (b.empfaengerId===maId||clean(b.empfaenger).toLowerCase()===clean(maName).toLowerCase())),[bewegungen,maId,maName]);
 
   useEffect(() => {

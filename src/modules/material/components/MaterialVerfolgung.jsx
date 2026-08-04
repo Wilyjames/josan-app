@@ -8,7 +8,7 @@
 //    · Artikel     — grille QR, Ausgeben / Zurücknehmen, étiquettes.
 //  Accès : Admin, Teamleiter, Chef, Einsatzplaner, Material-Manager.
 // ============================================================
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { C } from "../../../styles.js";
 import { clean } from "../../../lib/format.js";
@@ -23,7 +23,7 @@ import {
   offeneRueckgaben, verfolgungKennzahlen, artikelStand, matArtikelCode, matKategorieLabel,
   matKategorieIcon, materialVorschlaege, letzterEmpfaenger, materialWochenBericht,
   qrEinheiten, geplanteAusgabe, MAT_LAGER, artikelLager, matLagerIcon,
-  echtzeitUebersicht, MAT_STATUS, normName,
+  echtzeitUebersicht, MAT_STATUS, normName, fehlgeschlageneKandidaten,
 } from "../logic.js";
 import MaterialAktionSheet from "./MaterialAktionSheet.jsx";
 import MaterialScan from "./MaterialScan.jsx";
@@ -74,6 +74,20 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
   const echtzeit = useMemo(() => echtzeitUebersicht({ inventar, bewegungen, weeks }),
     [inventar, bewegungen, weeks]);
   const [echtzeitStatus, setEchtzeitStatus] = useState("");
+  // Bloc 22 : « le matériel retourne AUTOMATIQUEMENT au Lager » — une
+  // Übergabe jamais répondue depuis 14 jours est verbuchée fehlgeschlagen
+  // (retour documenté, l'Ausgabe reste visible). Une seule fois par id.
+  const fehlschlagGebucht = useRef(new Set());
+  useEffect(() => {
+    for (const b of fehlgeschlageneKandidaten(bewegungen, new Date(), 14)) {
+      if (fehlschlagGebucht.current.has(b.id)) continue;
+      fehlschlagGebucht.current.add(b.id);
+      mat.fehlschlagVerbuchen(b.id, "System (automatisch)",
+        "Übergabe seit 14 Tagen nicht bestätigt — automatisch zurück ins Lager")
+        .catch(() => {});
+    }
+  }, [bewegungen]); // eslint-disable-line react-hooks/exhaustive-deps
+
   // Bloc 20 : qui est PLANIFIÉ sur une Baustelle — le destinataire normal
   // du transfert ; un autre nom exige un Grund.
   const geplanteAuf = (bs) => {
