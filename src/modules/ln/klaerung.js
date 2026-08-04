@@ -1,0 +1,149 @@
+// ============================================================
+//  KLÄRUNG — cahier §3/§4 (Bloc 4.3).
+//
+//  « Le Leistungsnachweis Manager doit pouvoir envoyer un rapport ou une
+//    demande de clarification à l'Einsatzleiter. La réponse et la décision
+//    finale doivent rester rattachées à la Schicht. »
+//
+//  Une Klärung vit sur UNE Schicht (weekTag/bi/tag) : question du
+//  LN-Managers → réponse de l'Einsatzleitung → décision finale du
+//  LN-Managers. Rien ne se perd, rien ne part en chat volatile — le fil
+//  reste accroché à la Schicht, avec ses pièces jointes.
+//
+//  ...et la PRÉSENCE RÉELLE : ce qui était planifié contre ce qui s'est
+//  passé — présents, absents, remplacements, horaires réels — consolidé
+//  par Schicht pour le SAKRA, le LN-Manager et l'Einsatzleiter.
+// ============================================================
+import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
+import { clean } from "../../lib/format.js";
+import { queryClient } from "../../data/queryClient.js";
+import { logEreignis } from "../../lib/verlauf.js";
+import { notificationsRepository } from "../notifications/repository.js";
+import { weekEinsaetze } from "../../lib/woche.js";
+
+export const KLAERUNG_KEY = "state:lnklaerung";
+export const KLAERUNG_QK = ["ln", "klaerung"];
+
+const rid = () =>
+  (typeof crypto !== "undefined" && crypto.randomUUID)
+    ? crypto.randomUUID()
+    : "rid-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
+
+const invalidiere = () => { try { queryClient.invalidateQueries({ queryKey: KLAERUNG_QK }); } catch { /* hors React */ } };
+const melde = async (n) => { try { await notificationsRepository.sende(n); } catch (e) { console.warn("[klaerung]", e); } };
+
+export const refKey = (ref) => `${ref.weekTag}|${ref.bi}|${ref.tag}`;
+
+/** Les Klärungen d'une Schicht précise — le fil rattaché. */
+export const klaerungenFuer = (liste, ref) =>
+  (liste || []).filter((k) => k.ref && refKey(k.ref) === refKey(ref));
+
+export const offeneKlaerungen = (liste) =>
+  (liste || []).filter((k) => k.status !== "abgeschlossen");
+
+const _roh = {
+  async liste() {
+    const l = await sGet(KLAERUNG_KEY, []);
+    return Array.isArray(l) ? l : [];
+  },
+
+  /** Le LN-Manager pose sa question — rattachée à la Schicht, avec pièces. */
+  async fragen({ ref, baustelle, frage, dateien = [] }, akteur) {
+    if (!ref || ref.weekTag == null || ref.bi == null || ref.tag == null)
+      throw new Error("Schicht-Bezug fehlt");
+    if (!clean(frage)) throw new Error("Die Frage ist Pflicht");
+    const k = { id: rid(), ref: { weekTag: ref.weekTag, bi: +ref.bi, tag: +ref.tag },
+      baustelle: clean(baustelle) || "", frage: clean(frage),
+      dateien: Array.isArray(dateien) ? dateien : [],
+      von: akteur || "LN-Management", status: "offen",
+      antwort: null, antwortVon: null, antwortTs: null,
+      entscheidung: null, entschiedenVon: null, abschlussTs: null,
+      createdAt: new Date().toISOString() };
+    const alt = await _roh.liste();
+    await sSet(KLAERUNG_KEY, [...alt, k]);
+    await logEreignis({ domaene: "ln", aktion: "klaerung_gefragt", akteur: k.von,
+      ref: refKey(k.ref), details: { baustelle: k.baustelle, frage: k.frage } });
+    await melde({ an: "dispo:einsatzleiter", typ: "ln_klaerung", prioritaet: "wichtig",
+      titel: "Klärung zur Schicht " + (k.baustelle || refKey(k.ref)),
+      text: k.frage, ziel: { weekTag: k.ref.weekTag, bi: k.ref.bi, tag: k.ref.tag } });
+    invalidiere();
+    return k;
+  },
+
+  /** L'Einsatzleitung répond — la réponse reste sur la Schicht. */
+  async antworten(id, antwort, akteur) {
+    if (!clean(antwort)) throw new Error("Die Antwort ist Pflicht");
+    const alt = await _roh.liste();
+    const k = alt.find((x) => x.id === id);
+    if (!k) throw new Error("Klärung nicht gefunden");
+    const neu = { ...k, antwort: clean(antwort), antwortVon: akteur || "Einsatzleitung",
+      antwortTs: new Date().toISOString(), status: "beantwortet" };
+    await sSet(KLAERUNG_KEY, alt.map((x) => (x.id === id ? neu : x)));
+    await logEreignis({ domaene: "ln", aktion: "klaerung_beantwortet", akteur: neu.antwortVon,
+      ref: refKey(k.ref), vorher: "offen", nachher: "beantwortet",
+      details: { antwort: neu.antwort } });
+    await melde({ an: "dispo:lnb", typ: "ln_klaerung", prioritaet: "normal",
+      titel: "Antwort der Einsatzleitung — " + (k.baustelle || refKey(k.ref)),
+      text: neu.antwort, ziel: { weekTag: k.ref.weekTag, bi: k.ref.bi, tag: k.ref.tag } });
+    invalidiere();
+    return neu;
+  },
+
+  /** La décision FINALE du LN-Managers clôt le fil — documentée. */
+  async abschliessen(id, entscheidung, akteur) {
+    if (!clean(entscheidung)) throw new Error("Die Entscheidung ist Pflicht");
+    const alt = await _roh.liste();
+    const k = alt.find((x) => x.id === id);
+    if (!k) throw new Error("Klärung nicht gefunden");
+    const neu = { ...k, entscheidung: clean(entscheidung),
+      entschiedenVon: akteur || "LN-Management",
+      abschlussTs: new Date().toISOString(), status: "abgeschlossen" };
+    await sSet(KLAERUNG_KEY, alt.map((x) => (x.id === id ? neu : x)));
+    await logEreignis({ domaene: "ln", aktion: "klaerung_abgeschlossen", akteur: neu.entschiedenVon,
+      ref: refKey(k.ref), vorher: k.status, nachher: "abgeschlossen",
+      details: { entscheidung: neu.entscheidung } });
+    invalidiere();
+    return neu;
+  },
+};
+
+export const klaerungRepository = seriellesRepository(KLAERUNG_KEY, _roh, { nurLesen: ["liste"] });
+
+// ============================================================
+//  PRÉSENCE RÉELLE — cahier §3 : « comparer ce qui était planifié et ce
+//  qui s'est réellement passé ». Consolidé par jour de Kasten.
+//  `ist`      : { einsatzId: { von, bis, st } }         — horaires réels
+//  `anwesen`  : { `${weekTag}_${bi}_${tag}_${pi}`: st } — constat sur place
+//  `durchfuehrung` déjà dans e.wirk (porte du Bloc 1).
+// ============================================================
+export function praesenzVergleich(week, { ist = {}, anwesen = {} } = {}) {
+  if (!week) return [];
+  const je = new Map();
+  for (const e of weekEinsaetze(week)) {
+    if (!e.wirk.zaehlt && !e.unbestaetigt && e.wirk.label !== "Nicht durchgeführt") continue;
+    const k = `${e.block}|${e.tag}`;
+    if (!je.has(k)) je.set(k, { bi: e.block, tag: e.tag, baustelle: e.baustelle, personen: [] });
+    const anw = anwesen[`${week.tag}_${e.block}_${e.tag}_${e.pi}`];
+    const anwSt = anw && typeof anw === "object" ? anw.st : anw;
+    const istRec = ist[e.id] || null;
+    je.get(k).personen.push({
+      name: e.name, funktion: e.funktion,
+      geplant: { von: e.von, bis: e.bis },
+      // remplacement : « abgerechnet als » diverge de « gemeldet als »
+      ersatz: !!(e.gm && e.ab && e.gm !== e.ab),
+      gemeldet: e.gm || null, abgerechnet: e.ab || null,
+      anwesend: anwSt || null,
+      real: istRec && istRec.von && istRec.bis ? { von: istRec.von, bis: istRec.bis, st: istRec.st } : null,
+      nichtDurchgefuehrt: e.wirk.label === "Nicht durchgeführt",
+    });
+  }
+  return [...je.values()].map((g) => ({
+    ...g,
+    bilanz: {
+      geplant: g.personen.length,
+      ersatz: g.personen.filter((p) => p.ersatz).length,
+      abwesend: g.personen.filter((p) => p.nichtDurchgefuehrt || p.anwesend === "abwesend").length,
+      mitIst: g.personen.filter((p) => p.real).length,
+    },
+  }));
+}
