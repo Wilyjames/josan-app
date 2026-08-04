@@ -144,9 +144,16 @@ describe("Le Funktionszusatz — la clé du calcul de paie", () => {
 });
 
 describe("La seconde famille : les catégories SANS code", () => {
-  it("les six catégories du document sont là", () => {
+  it("les catégories du document sont là — Büro incluse (n°71)", () => {
     expect(ZEIT_KATEGORIEN.map((z) => z.kuerzel))
-      .toEqual(["UP", "Krank", "Urlaub", "Feiertag", "AZK Auf", "AZK Ab"]);
+      .toEqual(["UP", "Krank", "Urlaub", "Feiertag", "Büro", "AZK Auf", "AZK Ab"]);
+  });
+
+  it("n°71 : les heures Büro se paient au Grundlohn NU — jamais de Zusatz", () => {
+    expect(zeitKategorie("Büro").id).toBe("buero");
+    expect(zeitKategorie("BUERO").id, "graphie sans tréma acceptée").toBe("buero");
+    expect(zeitKategorie("Büro").bezahlt).toBe(true);
+    expect(nurGrundlohn("Büro")).toBe(true);
   });
 
   it("UP veut dire Schulung — et se paie au Grundlohn", () => {

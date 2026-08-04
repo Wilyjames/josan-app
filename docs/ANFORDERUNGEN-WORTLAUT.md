@@ -859,7 +859,9 @@ archivée dans docs/vorlagen/2026-Nachweis-Beispiel-Abdullahi.xls)
 Stundenlöhne pour Vertrag/StKl./ÜZ/Grundlohn/±Zusätze + panneau Vertragsvolumen ;
 Lohn (automatisch)→Konditionen pour ÜZ/NZ/SZ/FZ % ; →Büro pour Fixgehalt/Soll.)
 
-« DOKUMENTTYPEN — REGISTER JE FUNKTION (5) c est tres tres mal configuerer..ca doit etre optimiser » (04.08.2026, en cours de Bloc 16)
+« DOKUMENTTYPEN — REGISTER JE FUNKTION (5) c est tres tres mal configuerer..ca doit etre optimiser »
+« les dokumentypen  register je funktion doit etre freiprogrammiertbar et surtout on doit pouvoir ajouter ou loschen.. »
+« je dis egalement avoir dans dokumentypen un übersichtpour tout les mitarbeiter..et ensuite je peux selectionner un mitarbeiter .il doit avoir pro mitarbeiter un unterlagenkasten. ou tout es rangé documenter avec le ablaufdatum.. » (04.08.2026, en cours de Bloc 16 — précisions du (70) : registre frei programmierbar avec ajouter/löschen, Übersicht MA×Dokumenttypen pour TOUS les Mitarbeiter, et un UNTERLAGENKASTEN par Mitarbeiter où tout est rangé avec l'Ablaufdatum.)
 
 [→ (70) LE REGISTRE DOKUMENTTYPEN JE FUNKTION DOIT ÊTRE OPTIMISÉ.
    La section « Dokumenttypen — Register je Funktion » de la Verwaltung
@@ -867,6 +869,48 @@ Lohn (automatisch)→Konditionen pour ÜZ/NZ/SZ/FZ % ; →Büro pour Fixgehalt/S
    lisibilité et maniement du registre (types de documents, validité,
    Pflicht je Funktion) — traité immédiatement après la clôture du
    Bloc 16, avant d'ouvrir le Bloc 17.]
+
+« ou est cequon  fait le stundennachweis des mitarbeiter qui sont au bureau? on devrait faire le suivie  des heres jours apres jours. et tou doit remonter dans l nachweis.ou estce que les info de krank , urlaub , abwesenheit , lohnsteur remonte dans le » (04.08.2026, en cours de Bloc 16)
+
+« le schulung et ausbildung n est pas un beschenigung avec le ablaufdatum..c est lorsque un mitarbeiter part se former...donc ca doit etre von....bis....et pendant ce temps ou il st en formation..il ne doit pas etre programmable..il doit avoir egalement un suivie des kosten du schulung et verfier le statuts le schulung est payer..et les kosten doivent remonter au statistiquer qui l utilisera pour calculer le gewin par baustelle..il doit avoir un suivie des kosten du schulung dans l app » (04.08.2026, en cours de Bloc 16)
+
+[→ (72) SCHULUNG = PÉRIODE VON–BIS, VERROU PLANNING, KOSTEN AVEC STATUT PAYÉ.
+   1. Une Schulung/Ausbildung n'est PAS une Bescheinigung à Ablaufdatum :
+      c'est une PÉRIODE von…bis pendant laquelle le Mitarbeiter part se
+      former.
+   2. Pendant cette période, le Mitarbeiter n'est PAS programmable
+      (verrou à la planification, motif « in Schulung », avec les dates).
+   3. Chaque Schulung porte ses KOSTEN et un STATUT de paiement
+      (bezahlt / offen) vérifiable — suivi des coûts dans l'app.
+   4. Les Kosten des Schulungen remontent au STATISTIKER, qui les
+      utilise pour le calcul du Gewinn par Baustelle.]
+
+« le urlaubsverwaltung est zu schwach..j ne vois pas de documentation..on doit pouvoir avoir un überscht pro mitarbeiter.. pour chaque mitarbeiter on doit pouvoir voir son anfrage , son formulire et la documentation si son urlaub a ete accepter ou refuser.. avant d avoir now le tableau general ci...et tout doit remonter dans tout l app » (04.08.2026, en cours de Bloc 16)
+
+[→ (73) URLAUBSVERWALTUNG : LE DOSSIER PAR MITARBEITER D'ABORD.
+   L'Urlaub-Verwaltung est trop faible : AVANT le tableau général actuel,
+   un ÜBERSICHT PRO MITARBEITER — pour chaque Mitarbeiter on voit son
+   Anfrage (l'Antrag), son FORMULAIRE (la Vorlage remplie/déposée) et la
+   DOCUMENTATION de la décision : accepté ou refusé, par qui, quand,
+   avec quel motif. Et tout remonte dans toute l'app (planning verrouillé,
+   Nachweis/Lohn — circuits existants à garder branchés).]
+
+« meme dans medezinische unterlagen tout doit pouvoir etre löschbar » (04.08.2026, en cours de Bloc 16)
+
+[→ (74) MEDIZINISCHE UNTERLAGEN : TOUT EST LÖSCHBAR.
+   Les documents médicaux (Art. 9 DSGVO) doivent aussi pouvoir être
+   supprimés — bouton löschen sur chaque pièce, avec confirmation, accès
+   toujours loggé.]
+
+[→ (71) LES HEURES BÜRO REMONTENT DANS LE NACHWEIS — JOUR APRÈS JOUR.
+   Le suivi Büro se fait jour après jour (onglet Büro, Bloc 15 — c'est
+   déjà le cas) ET tout doit remonter dans le Nachweis mensuel : chaque
+   jour Büro VALIDÉ devient une ligne du Nachweis (Datum, von/bis,
+   Stunden, « Büro »), compté au Grundlohn nu (jamais de Zusatz ni de
+   Zuschlag), présent au damier et dans l'AZK-Ist. Krank/Urlaub y
+   remontent déjà (Anträge genehmigt), Schulungen → UP ; l'Abwesenheit
+   documente et verrouille sans payer (pas de ligne) ; la
+   Lohnsteuerklasse vit dans Stundenlöhne et sort vers DATEV.]
 
 [→ (69) MITARBEITERVERLAUF-PDF — REPROCHE PUIS RÉTRACTATION.
    Wilfrid a d'abord reproché que le PDF du Mitarbeiterverlaufs sorte

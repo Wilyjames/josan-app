@@ -15,6 +15,8 @@ import { maByName } from "../../../lib/lohn.js";
 import { FUNKTIONS_KATALOG, ZEIT_KATEGORIEN } from "../../../lib/funktionen.js";
 import { queryClient } from "../../../data/queryClient.js";
 import { logEreignis, verlaufAkteur } from "../../../lib/verlauf.js";
+// n°71 : les jours Büro VALIDÉS remontent dans le Nachweis.
+import { bueroRepository } from "../buero.js";
 import { nachweisMonat, kategorienAusDaten, azkVormonatAuto, azkJournalFuer } from "../nachweis.js";
 
 const NACHWEIS_KEY = "state:nachweis"; // { `${maId}|${monat}`: { azkVormonat, autor?, datum?, grund? } }
@@ -34,9 +36,10 @@ export default function NachweisTab({ einsaetze, sd, toast, suche }) {
       antraege: await sGet("state:antraege", []),
       verwaltung: await sGet("state:verwaltung", {}),
       merk: await sGet(NACHWEIS_KEY, {}),
+      buero: await bueroRepository.liste(),   // n°71 : jour après jour
     }),
   });
-  const quellen = useMemo(() => q.data || { antraege: [], verwaltung: {}, merk: {} }, [q.data]);
+  const quellen = useMemo(() => q.data || { antraege: [], verwaltung: {}, merk: {}, buero: [] }, [q.data]);
   const merkKey = ma ? `${ma.id}|${monat}` : null;
   // Wortlaut 47.5 : la chaîne est AUTOMATIQUE — le NEU du mois précédent
   // nourrit le Vormonat de celui-ci. Une saisie manuelle mémorisée garde
@@ -47,7 +50,8 @@ export default function NachweisTab({ einsaetze, sd, toast, suche }) {
     if (!ma || handWert != null) return null;
     const kategorienVon = (m) => kategorienAusDaten({ monat: m, ma,
       antraege: quellen.antraege || [],
-      schulungen: (quellen.verwaltung && quellen.verwaltung.schulungen) || [] });
+      schulungen: (quellen.verwaltung && quellen.verwaltung.schulungen) || [],
+      buero: quellen.buero || [] });
     return azkVormonatAuto({ monat, name: ma.name, sd, einsaetze,
       kategorienVon, merk: quellen.merk || {}, maId: ma.id });
   }, [ma, monat, sd, einsaetze, quellen, handWert]);
@@ -78,6 +82,7 @@ export default function NachweisTab({ einsaetze, sd, toast, suche }) {
     const kategorien = kategorienAusDaten({
       monat, ma, antraege: quellen.antraege || [],
       schulungen: (quellen.verwaltung && quellen.verwaltung.schulungen) || [],
+      buero: quellen.buero || [],
     });
     return nachweisMonat({ monat, name: ma.name, sd, einsaetze, kategorien, azkVormonat });
   }, [ma, monat, sd, einsaetze, quellen, azkVormonat]);
@@ -88,7 +93,8 @@ export default function NachweisTab({ einsaetze, sd, toast, suche }) {
     if (!ma) return [];
     const kategorienVon = (m) => kategorienAusDaten({ monat: m, ma,
       antraege: quellen.antraege || [],
-      schulungen: (quellen.verwaltung && quellen.verwaltung.schulungen) || [] });
+      schulungen: (quellen.verwaltung && quellen.verwaltung.schulungen) || [],
+      buero: quellen.buero || [] });
     return azkJournalFuer({ name: ma.name, sd, einsaetze, kategorienVon,
       merk: quellen.merk || {}, maId: ma.id, bisMonat: monat });
   }, [ma, monat, sd, einsaetze, quellen]);

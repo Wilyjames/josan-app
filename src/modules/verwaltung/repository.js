@@ -90,6 +90,24 @@ const kv = {
     return neu;
   },
 
+  /** n°70 : le registre est FREI programmierbar — löschen inclus. Un typ
+   *  encore porté par des Dokumente ne part pas en silence : on refuse,
+   *  l'humain retire d'abord les documents (rien ne s'orphelinise). */
+  async dokumentTypLoeschen(id, akteur) {
+    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const typ = S.dokumentTypen.find((t) => t.id === id);
+    if (!typ) throw new Error("Dokumenttyp nicht gefunden");
+    const traeger = (S.maDokumente || []).filter((d) => d.typId === id && !d.deletedAt).length;
+    if (traeger > 0)
+      throw new Error(`Noch ${traeger} Dokument(e) dieses Typs — erst entfernen, dann löschen.`);
+    await sSet(VERWALTUNG_KEY, { ...S, dokumentTypen: S.dokumentTypen.filter((t) => t.id !== id) });
+    await logEreignis({ domaene: "verwaltung", aktion: "dokumenttyp_geloescht",
+      akteur: akteur || "Verwaltung", ref: id,
+      vorher: typ.name, nachher: null,
+      details: { kategorie: typ.kategorie, funktionen: typ.voraussetzungFuerFunktionen } });
+    return true;
+  },
+
   // ---------- Documents d'un MA (status dérivé par la logic) ----------
   async dokumentSpeichern(dok) {
     const S = norm(await sGet(VERWALTUNG_KEY, null));
@@ -205,9 +223,20 @@ const kv = {
     const felder = {
       mitarbeiterId: s.mitarbeiterId || null,
       thema: clean(s.thema),
-      datum: s.datum || null,
+      // n°72 : une Schulung est une PÉRIODE von–bis (pas une Bescheinigung
+      // à Ablaufdatum). `datum` reste aligné sur `von` — la statistique et
+      // les anciens lecteurs continuent de lire sans changement.
+      von: s.von || s.datum || null,
+      bis: s.bis || s.von || s.datum || null,
+      datum: s.von || s.datum || null,
+      // le lecteur historique (schulungsSperren/inSchulung, assistant) lit
+      // `bisDatum` — même période, deux graphies, une seule vérité.
+      bisDatum: s.bis || s.bisDatum || s.von || s.datum || null,
       ablaufAm: s.ablaufAm || null,
       kosten: s.kosten == null || String(s.kosten) === "" ? 0 : +s.kosten,
+      // n°72 : le statut de paiement se vérifie — offen tant que personne
+      // n'a confirmé le règlement.
+      bezahlt: s.bezahlt === "bezahlt" || s.bezahlt === true ? "bezahlt" : "offen",
       notiz: clean(s.notiz) || null,
     };
     const alt = s.id && S.schulungen.find((x) => x.id === s.id);
@@ -549,6 +578,8 @@ const _verwaltungRepositoryRoh = {
       });
     return neu;
   },
+  // n°70 : le registre est frei programmierbar — löschen inclus.
+  async dokumentTypLoeschen(id, akteur) { return kv.dokumentTypLoeschen(id, akteur); },
   async dokumentSpeichern(dok) {
     const neu = await kv.dokumentSpeichern(dok);
     if (verwaltungBackend() === "tables")

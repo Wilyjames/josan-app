@@ -245,6 +245,8 @@ export function schulungFehler(s) {
   if (!clean(x.thema)) return "Thema ist Pflicht";
   if (x.kosten != null && String(x.kosten) !== "" && !(+x.kosten >= 0)) return "Kosten dürfen nicht negativ sein";
   if (x.ablaufAm && x.datum && x.ablaufAm < x.datum) return "Ablaufdatum liegt vor dem Kursdatum";
+  // n°72 : la Schulung est une période von–bis — la fin ne précède pas le début.
+  if (x.von && x.bis && String(x.bis).slice(0, 10) < String(x.von).slice(0, 10)) return "Bis liegt vor Von";
   return null;
 }
 // ------------------------------------------------------------

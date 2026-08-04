@@ -45,6 +45,7 @@ export function useVerwaltung() {
       urlaubVorlage: daten.urlaubVorlage || null,
       refresh,
       dokumentTypSpeichern: aktion((a) => verwaltungRepository.dokumentTypSpeichern(a)),
+      dokumentTypLoeschen: aktion((a, b) => verwaltungRepository.dokumentTypLoeschen(a, b)),
       dokumentSpeichern: aktion((a) => verwaltungRepository.dokumentSpeichern(a)),
       dokumentLoeschen: aktion((a) => verwaltungRepository.dokumentLoeschen(a)),
       dokumentPruefen: aktion((a) => verwaltungRepository.dokumentPruefen(a)),

@@ -615,3 +615,36 @@ traité juste après ce bloc.
 Preuves : 1833/1833 (+4 : ticket complet tous champs, Multitank montants
 multiples, incertain nommé champ par champ, texte vide 8 incertains),
 eslint propre, build, deploy.
+
+### ORDRES n°70–74 (pendant/après le Bloc 16) · TERMINÉS le 04.08.2026
+
+n°70 DOKUMENTTYPEN : registre-MATRICE frei programmierbar (Typ × Funktion,
+un clic coche/décoche l'exigence, TOUT le catalogue des 13 codes proposé),
+ajouter/éditer/LÖSCHEN (garde-fou : un typ encore porté par des documents
+refuse — soft-deleted exclus, tracé au Verlauf) + ÜBERSICHT tous les
+Mitarbeiter × Dokumenttypen (✓/⚠/✗/— avec dates, chip gesperrt ; clic sur
+la ligne ouvre le kasten) + UNTERLAGENKASTEN par Mitarbeiter (section
+renommée, tout rangé avec Ablaufdatum).
+n°71 BÜRO→NACHWEIS : catégorie « Büro » (Grundlohn nu, jamais de Zusatz) ;
+chaque jour Büro VALIDÉ devient une ligne du Nachweis (von/bis/Std.),
+compté au damier, au Grundlohn et à l'AZK-Ist ; NachweisTab charge les
+écritures Büro ; Vorlage/PDF portent la colonne Büro.
+n°72 SCHULUNG : période VON–BIS (plus de Bescheinigung/Ablaufdatum au
+formulaire) ; VERROU planning dans absenzGrund (« in Schulung (Thema) ·
+von – bis », même point de passage que Krank/Urlaub) ; statut BEZAHLT/
+offen avec bouton de confirmation ; datum aligné sur von et bisDatum
+alimenté → la statistique (kostenAusSchulungen, Gewinn je Baustelle) et
+l'assistant lisent sans changement ; les jours comptent en UP au Nachweis.
+n°73 URLAUB : DOSSIER PRO MITARBEITER en tête de l'Urlaub-Verwaltung —
+sélecteur MA, konto (Anspruch/Genommen/Übertrag/Rest), chaque Antrag avec
+période, statut coloré, FORMULAIRE joint (📎 ouvrable), date d'envoi,
+décision documentée (entschieden am + renvoi Verlauf antrag_genehmigt/
+abgelehnt) — avant le tableau général.
+n°74 MEDIZINISCH : chaque document médical est LÖSCHBAR (confirmation,
+soft-delete tracé, accès toujours loggé DSGVO).
+Questions répondues en route : où régler Vertragsart/StKl/% (Stundenlöhne
++ Konditionen) ; où vit le Stundennachweis Büro ; Krank/Urlaub/Abwesenheit/
+StKl dans le Nachweis. Rétractation n°69 respectée (PDF Verlauf intact).
+Preuves : 1838/1838 (+5 : Büro validé→Nachweis complet ; typ löschen
+gardé ; Schulung von/bis/bezahlt + refus bis<von ; catalogue Büro),
+eslint propre, build, deploy, console vierge.

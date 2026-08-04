@@ -61,6 +61,9 @@ export const ZEIT_KATEGORIEN = [
   { id: "krank",    kuerzel: "Krank",   name: "Krank",                  bezahlt: true,  zusatz: false },
   { id: "urlaub",   kuerzel: "Urlaub",  name: "Urlaub",                 bezahlt: true,  zusatz: false },
   { id: "feiertag", kuerzel: "Feiertag", name: "Feiertag",              bezahlt: true,  zusatz: false },
+  // n°71 (04.08) : les heures BÜRO validées remontent dans le Nachweis —
+  // payées au Grundlohn NU (le Büro ne connaît ni Zusatz ni Zuschlag).
+  { id: "buero",    kuerzel: "Büro",    name: "Büro",                   bezahlt: true,  zusatz: false },
   // Les deux dernières ne paient rien : elles déplacent le compteur d'heures.
   { id: "azk_auf",  kuerzel: "AZK Auf", name: "AZK Aufbau",             bezahlt: false, zusatz: false },
   { id: "azk_ab",   kuerzel: "AZK Ab",  name: "AZK Abbau",              bezahlt: false, zusatz: false },
@@ -71,6 +74,7 @@ const ZEIT_ALIAS = {
   "KRANK": "krank", "KRANKHEIT": "krank",
   "URLAUB": "urlaub",
   "FEIERTAG": "feiertag",
+  "BÜRO": "buero", "BUERO": "buero", "BURO": "buero",
   "AZK AUF": "azk_auf", "AZKAUF": "azk_auf", "AZK AUFBAU": "azk_auf",
   "AZK AB": "azk_ab", "AZKAB": "azk_ab", "AZK ABBAU": "azk_ab",
 };

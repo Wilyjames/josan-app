@@ -14,6 +14,7 @@ import { tt, activeLocale } from "../../../i18n.js";
 import { dateLabel, berlinZeit, isoDay } from "../../../lib/dates.js";
 import { clean, euro } from "../../../lib/format.js";
 import { prepFile, saveFile, getFile, downloadDataUrl } from "../../../lib/files.js";
+import { sGet } from "../../../lib/storage.js";
 import { useFuhrpark } from "../../fuhrpark/hooks.js";
 import { useVerwaltung } from "../hooks.js";
 import { verlaufAkteur } from "../../../lib/verlauf.js";
@@ -29,6 +30,9 @@ import {
   kostenSumme, kostenNachKategorie, kostenLabel, istMedizinisch,
   psaStatusInfo, psaUnterMindest, psaBestellungenSumme,
 } from "../logic.js";
+// n°70 : le registre offre TOUT le catalogue de fonctions — pas seulement
+// celles déjà saisies chez un Mitarbeiter.
+import { FUNKTIONS_KATALOG, funktionsLabel } from "../../../lib/funktionen.js";
 
 const tag = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
 const zahl = (s) => (clean(String(s)) === "" ? null : parseFloat(String(s).replace(",", ".")));
@@ -112,13 +116,19 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen }) {
         </section>
       </div>
 
+      {/* --- n°70 : ÜBERSICHT — tous les Mitarbeiter × tous les types.
+           Un clic sur la ligne ouvre l'Unterlagenkasten du MA. --- */}
+      <MaDokUebersicht vw={vw} mitarbeiter={mitarbeiter} gesperrt={gesperrt}
+        maId={maId} setMaId={setMaId} />
+
       {/* --- Dokumenttypen : registre par fonction (Scheine requis) --- */}
       <DokumentTypen vw={vw} toast={toast} />
 
-      {/* --- Documents par Mitarbeiter --- */}
+      {/* --- n°70 : l'UNTERLAGENKASTEN du Mitarbeiter choisi — tout est
+           rangé, documenté, avec l'Ablaufdatum. --- */}
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">👤</span>
-          <span className="sec-t">{tt("DOKUMENTE JE MITARBEITER")}</span>
+        <div className="sec-h"><span className="sec-n">🗄️</span>
+          <span className="sec-t">{tt("UNTERLAGENKASTEN — JE MITARBEITER")}</span>
           <span className="grow" />
           <div style={{ padding: "0 12px" }}>
             <select className="inp" value={maId} onChange={(e) => setMaId(e.target.value)}>
@@ -134,10 +144,69 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen }) {
   );
 }
 
+// ============================================================
+//  n°70 : « un übersicht pour tout les mitarbeiter » — la matrice
+//  MA × Dokumenttyp. Chaque cellule dit l'état du document : gültig
+//  (avec date), läuft ab (jours restants), abgelaufen, fehlt.
+// ============================================================
+function MaDokUebersicht({ vw, mitarbeiter, gesperrt, maId, setMaId }) {
+  const now = new Date();
+  const gesperrtIds = useMemo(() => new Set((gesperrt || []).map((m) => m.id)), [gesperrt]);
+  const zeilen = useMemo(() => mitarbeiter.map((m) => {
+    const docs = dokumenteVon(vw.maDokumente, vw.dokumentTypen, m.id, now);
+    const jeTyp = new Map();
+    // Le document le plus récent d'un type parle pour le type.
+    for (const d of docs) if (!jeTyp.has(d.typId)) jeTyp.set(d.typId, d);
+    return { ma: m, jeTyp };
+  }), [mitarbeiter, vw.maDokumente, vw.dokumentTypen]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const zelle = (d) => {
+    if (!d) return <span className="fns" title={tt("fehlt")}>—</span>;
+    const st = statusInfo(d.status);
+    const sym = d.status === "abgelaufen" ? "✗" : d.status === "laeuft_ab" ? "⚠" : "✓";
+    return (
+      <span className={"kf-chip " + st.farbe}
+        title={`${tt(st.label)}${d.ablaufAm ? " · " + tt("bis") + " " + tag(d.ablaufAm) : ""}`}>
+        {sym}{d.ablaufAm ? ` ${tag(d.ablaufAm)}` : ""}
+      </span>);
+  };
+
+  return (
+    <section className="sec">
+      <div className="sec-h"><span className="sec-n">📊</span>
+        <span className="sec-t">{tt("ÜBERSICHT — ALLE MITARBEITER × DOKUMENTTYPEN")}</span></div>
+      <div className="sec-b">
+        <div className="hint">{tt("Eine Zeile je Mitarbeiter, eine Spalte je Dokumenttyp. Klick auf die Zeile öffnet seinen Unterlagenkasten.")}</div>
+        <div className="table-scroll" style={{ marginTop: 8 }}>
+          <table className="tbl"><thead><tr>
+            <th>{tt("Mitarbeiter")}</th>
+            {vw.dokumentTypen.map((t) => <th key={t.id} title={t.name}>{istMedizinisch(t.kategorie) ? "🔒 " : ""}{t.name}</th>)}
+          </tr></thead><tbody>
+            {zeilen.map(({ ma, jeTyp }) => (
+              <tr key={ma.id} style={{ cursor: "pointer", background: ma.id === maId ? "rgba(49,89,138,.08)" : undefined }}
+                onClick={() => setMaId(ma.id)} title={tt("Unterlagenkasten öffnen")}>
+                <td className="b">👤 {ma.name}
+                  {gesperrtIds.has(ma.id) && <span className="kf-chip rot" style={{ marginLeft: 6 }}>{tt("gesperrt")}</span>}</td>
+                {vw.dokumentTypen.map((t) => <td key={t.id}>{zelle(jeTyp.get(t.id))}</td>)}
+              </tr>))}
+            {!zeilen.length && <tr><td colSpan={1 + vw.dokumentTypen.length} className="fns">{tt("Keine Mitarbeiter.")}</td></tr>}
+          </tbody></table>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ============================================================
+//  n°70 : le registre est FREI programmierbar — ajouter, éditer, LÖSCHEN.
+//  La matrice Typ × Funktion se coche DIRECTEMENT (un clic = requis/
+//  non requis) et propose TOUT le catalogue de fonctions, pas seulement
+//  celles déjà saisies chez un Mitarbeiter.
+// ============================================================
 function DokumentTypen({ vw, toast }) {
   const [form, setForm] = useState(null); // null | {id?,name,kategorie,voraussetzungFuerFunktionen[]}
   const alleFunktionen = useMemo(() => {
-    const s = new Set();
+    const s = new Set(FUNKTIONS_KATALOG.map((f) => funktionsLabel(f.code)));
     Object.values(vw.maFunktionen || {}).forEach((arr) => (arr || []).forEach((f) => s.add(f)));
     (vw.dokumentTypen || []).forEach((t) => (t.voraussetzungFuerFunktionen || []).forEach((f) => s.add(f)));
     return [...s].sort();
@@ -151,6 +220,23 @@ function DokumentTypen({ vw, toast }) {
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
 
+  // La matrice écrit DIRECTEMENT : un clic bascule l'exigence du type.
+  const umschalten = async (t, f) => {
+    const alt = t.voraussetzungFuerFunktionen || [];
+    const neu = alt.includes(f) ? alt.filter((x) => x !== f) : [...alt, f];
+    try { await vw.dokumentTypSpeichern({ ...t, voraussetzungFuerFunktionen: neu }); }
+    catch (e) { toast && toast(tt(e.message), "err"); }
+  };
+
+  const loeschen = async (t) => {
+    if (typeof window !== "undefined" &&
+      !window.confirm(`${tt("Dokumenttyp löschen?")} — ${t.name}`)) return;
+    try {
+      await vw.dokumentTypLoeschen(t.id, tt("Verwaltung"));
+      toast && toast("🗑 " + tt("Dokumenttyp gelöscht"));
+    } catch (e) { toast && toast(tt(e.message), "err"); }
+  };
+
   return (
     <section className="sec">
       <div className="sec-h"><span className="sec-n">🗂️</span>
@@ -160,7 +246,7 @@ function DokumentTypen({ vw, toast }) {
           onClick={() => setForm({ name: "", kategorie: "schein", voraussetzungFuerFunktionen: [] })}>＋ {tt("Typ")}</button>}
       </div>
       <div className="sec-b">
-        <div className="hint">{tt("Ein Typ mit Voraussetzungs-Funktion sperrt den Mitarbeiter, sobald das Dokument abläuft (J-30/J-7 Warnung, Sperre bei Ablauf).")}</div>
+        <div className="hint">{tt("Frei programmierbar: Typ anlegen, umbenennen, löschen. Ein Häkchen in der Matrix = das Dokument ist Voraussetzung für die Funktion — läuft es ab, ist der Mitarbeiter dafür gesperrt (J-30/J-7 Warnung).")}</div>
         {form && (
           <div className="kf-item blau" style={{ marginTop: 10 }}>
             <div className="fp-form">
@@ -171,37 +257,39 @@ function DokumentTypen({ vw, toast }) {
                   {DOKUMENT_KATEGORIEN.map((k) => <option key={k} value={k}>{tt(kategorieLabel(k))}</option>)}
                 </select></label>
             </div>
-            <div className="lbl" style={{ marginTop: 6 }}>{tt("Voraussetzung für Funktionen (Sperre bei Ablauf)")}</div>
-            <div className="vw-chips">
-              {alleFunktionen.length === 0 && <span className="hint" style={{ margin: 0 }}>{tt("Noch keine Funktionen erfasst.")}</span>}
-              {alleFunktionen.map((f) => {
-                const on = (form.voraussetzungFuerFunktionen || []).includes(f);
-                return (
-                  <button key={f} className={"btn-ghost sm" + (on ? " fp-typ-on" : "")}
-                    onClick={() => setForm({ ...form, voraussetzungFuerFunktionen: on
-                      ? form.voraussetzungFuerFunktionen.filter((x) => x !== f)
-                      : [...(form.voraussetzungFuerFunktionen || []), f] })}>{on ? "✓ " : ""}{f}</button>
-                );
-              })}
-            </div>
             <div className="kf-lt-akt" style={{ marginTop: 10 }}>
               <button className="btn-prim fp-einst-btn" onClick={speichern}>{tt("Speichern")}</button>
               <button className="btn-ghost sm" onClick={() => setForm(null)}>{tt("Abbrechen")}</button>
             </div>
           </div>
         )}
-        <div className="kf-liste" style={{ marginTop: 10 }}>
-          {vw.dokumentTypen.map((t) => (
-            <div key={t.id} className="kf-item">
-              <div className="kf-item-h">
-                <b className="kf-item-t">{istMedizinisch(t.kategorie) ? "🔒 " : "📄 "}{t.name}</b>
-                <span className="kf-chip grau">{tt(kategorieLabel(t.kategorie))}</span>
-                {(t.voraussetzungFuerFunktionen || []).map((f) => <span key={f} className="kf-chip orange">⚠ {f}</span>)}
-                <span className="grow" />
-                <button className="linkbtn no-print" onClick={() => setForm({ ...t })}>✎ {tt("Bearbeiten")}</button>
-              </div>
-            </div>
-          ))}
+        {/* --- LA MATRICE : une ligne par Typ, une colonne par Funktion --- */}
+        <div className="table-scroll" style={{ marginTop: 10 }}>
+          <table className="tbl"><thead><tr>
+            <th>{tt("Dokumenttyp")}</th><th>{tt("Kategorie")}</th>
+            {alleFunktionen.map((f) => <th key={f} className="r" title={f}>{f.split(" ")[0]}<small>{f.split(" ").slice(1).join(" ")}</small></th>)}
+            <th className="no-print" />
+          </tr></thead><tbody>
+            {vw.dokumentTypen.map((t) => (
+              <tr key={t.id}>
+                <td className="b">{istMedizinisch(t.kategorie) ? "🔒 " : "📄 "}{t.name}</td>
+                <td><span className="kf-chip grau">{tt(kategorieLabel(t.kategorie))}</span></td>
+                {alleFunktionen.map((f) => {
+                  const on = (t.voraussetzungFuerFunktionen || []).includes(f);
+                  return (<td key={f} className="r">
+                    <button className={"btn-ghost sm no-print" + (on ? " fp-typ-on" : "")}
+                      title={on ? tt("Voraussetzung — Klick entfernt") : tt("Klick macht dieses Dokument zur Voraussetzung")}
+                      onClick={() => umschalten(t, f)}>{on ? "✓" : "·"}</button>
+                    <span className="print-only">{on ? "✓" : ""}</span>
+                  </td>);
+                })}
+                <td className="no-print" style={{ whiteSpace: "nowrap" }}>
+                  <button className="linkbtn" onClick={() => setForm({ ...t })}>✎</button>
+                  <button className="linkbtn del" title={tt("Dokumenttyp löschen")} onClick={() => loeschen(t)}>🗑</button>
+                </td>
+              </tr>))}
+            {!vw.dokumentTypen.length && <tr><td colSpan={3 + alleFunktionen.length} className="fns">{tt("Noch kein Dokumenttyp — mit ＋ Typ anlegen.")}</td></tr>}
+          </tbody></table>
         </div>
       </div>
     </section>
@@ -362,14 +450,18 @@ function SchulungenTab({ vw, mitarbeiter, toast }) {
         <span className="sec-t">{tt("AUSBILDUNG & SCHULUNGEN")} ({list.length})</span>
         <span className="grow" />
         {!form && <button className="btn-ghost sm no-print" style={{ margin: "0 12px" }}
-          onClick={() => setForm({ mitarbeiterId: "", thema: "", datum: "", ablaufAm: "", kosten: "", notiz: "" })}>＋ {tt("Schulung")}</button>}
+          onClick={() => setForm({ mitarbeiterId: "", thema: "", von: "", bis: "", kosten: "", bezahlt: "offen", notiz: "" })}>＋ {tt("Schulung")}</button>}
       </div>
       <div className="sec-b">
+        {/* n°72 : une Schulung est une PÉRIODE von–bis (pas une Bescheinigung
+             à Ablaufdatum) — pendant, le MA n'est pas programmable ; ses
+             Kosten portent un statut de paiement et vont au Statistiker. */}
         <div className="conf-pill" style={{ display: "inline-block", marginBottom: 10 }}>
-          {tt("Kosten gesamt")}: {euro(summe)} · {tt("fließt in die Statistik (Statistiker)")}
+          {tt("Kosten gesamt")}: {euro(summe)} · {tt("fließt in die Statistik (Statistiker, Gewinn je Baustelle)")}
         </div>
+        <div className="hint">{tt("Während der Schulung (von–bis) ist der Mitarbeiter NICHT planbar — die Planung verweigert die Zuweisung mit Grund und Daten. Die Tage zählen als UP im Nachweis.")}</div>
         {form && (
-          <div className="kf-item blau" style={{ marginBottom: 10 }}>
+          <div className="kf-item blau" style={{ marginBottom: 10, marginTop: 10 }}>
             <div className="fp-form">
               <label className="lbl">{tt("Thema")} *
                 <input className="inp" value={form.thema} onChange={(e) => setForm({ ...form, thema: e.target.value })} /></label>
@@ -378,12 +470,17 @@ function SchulungenTab({ vw, mitarbeiter, toast }) {
                   <option value="">{tt("— alle / Gruppenschulung —")}</option>
                   {mitarbeiter.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
                 </select></label>
-              <label className="lbl">{tt("Datum")}
-                <input className="inp" type="date" value={form.datum || ""} onChange={(e) => setForm({ ...form, datum: e.target.value })} /></label>
-              <label className="lbl">{tt("Ablaufdatum")}
-                <input className="inp" type="date" value={form.ablaufAm || ""} onChange={(e) => setForm({ ...form, ablaufAm: e.target.value })} /></label>
+              <label className="lbl">{tt("Von")} *
+                <input className="inp" type="date" value={form.von || form.datum || ""} onChange={(e) => setForm({ ...form, von: e.target.value })} /></label>
+              <label className="lbl">{tt("Bis")}
+                <input className="inp" type="date" value={form.bis || ""} onChange={(e) => setForm({ ...form, bis: e.target.value })} /></label>
               <label className="lbl">{tt("Kosten (€)")}
                 <input className="inp" type="number" step="0.01" min="0" inputMode="decimal" value={form.kosten} onChange={(e) => setForm({ ...form, kosten: e.target.value })} /></label>
+              <label className="lbl">{tt("Bezahlt?")}
+                <select className="inp" value={form.bezahlt || "offen"} onChange={(e) => setForm({ ...form, bezahlt: e.target.value })}>
+                  <option value="offen">{tt("offen — noch nicht bezahlt")}</option>
+                  <option value="bezahlt">{tt("bezahlt")}</option>
+                </select></label>
               <label className="lbl">{tt("Notiz")}
                 <input className="inp" value={form.notiz || ""} onChange={(e) => setForm({ ...form, notiz: e.target.value })} /></label>
             </div>
@@ -396,18 +493,30 @@ function SchulungenTab({ vw, mitarbeiter, toast }) {
         {!list.length && <div className="hint">{tt("Noch keine Schulungen erfasst.")}</div>}
         <div className="table-scroll">
           <table className="tbl">
-            <thead><tr><th>{tt("Thema")}</th><th>{tt("Mitarbeiter")}</th><th>{tt("Datum")}</th><th>{tt("Ablauf")}</th><th className="r">{tt("Kosten")}</th><th /></tr></thead>
+            <thead><tr><th>{tt("Thema")}</th><th>{tt("Mitarbeiter")}</th><th>{tt("Zeitraum (von – bis)")}</th><th>{tt("Status")}</th><th className="r">{tt("Kosten")}</th><th>{tt("Bezahlt")}</th><th /></tr></thead>
             <tbody>
-              {list.map((s) => (
+              {list.map((s) => {
+                const von = s.von || s.datum, bis = s.bis || s.von || s.datum;
+                const heute = isoDay(new Date());
+                const phase = !von ? "—"
+                  : heute < String(von).slice(0, 10) ? tt("geplant")
+                  : heute > String(bis).slice(0, 10) ? tt("vorbei")
+                  : tt("läuft — MA nicht planbar");
+                return (
                 <tr key={s.id}>
                   <td className="b">🎓 {s.thema}{s.notiz ? <span className="kf-item-g"> · {s.notiz}</span> : ""}</td>
                   <td>{s.maName || tt("alle")}</td>
-                  <td>{tag(s.datum)}</td>
-                  <td>{s.ablaufAm ? <><span>{tag(s.ablaufAm)}</span> <StatusChip status={s.status} tage={s.tage} /></> : "—"}</td>
+                  <td>{tag(von)} – {tag(bis)}</td>
+                  <td><span className={"kf-chip " + (phase === tt("läuft — MA nicht planbar") ? "orange" : "grau")}>{phase}</span></td>
                   <td className="r">{euro(s.kosten)}</td>
+                  <td>{s.bezahlt === "bezahlt"
+                    ? <span className="kf-chip gruen">✓ {tt("bezahlt")}</span>
+                    : <button className="btn-ghost sm no-print" title={tt("Als bezahlt markieren")}
+                        onClick={async () => { try { await vw.schulungSpeichern({ ...s, bezahlt: "bezahlt" }); toast && toast(tt("Schulung als bezahlt markiert ✓")); } catch (e) { toast && toast(tt(e.message), "err"); } }}>
+                        ⏳ {tt("offen — bezahlt?")}</button>}</td>
                   <td className="no-print"><button className="linkbtn" onClick={() => setForm({ ...s, kosten: s.kosten })}>✎</button> <button className="linkbtn" onClick={() => loeschen(s.id)}>🗑</button></td>
-                </tr>
-              ))}
+                </tr>);
+              })}
             </tbody>
           </table>
         </div>
@@ -423,6 +532,20 @@ function UrlaubTab({ vw, mitarbeiter, toast }) {
   const now = new Date();
   const [edit, setEdit] = useState(null); // maId | null
   const [entwurf, setEntwurf] = useState({});
+  // n°73 : le DOSSIER par Mitarbeiter d'abord — son Anfrage, son
+  // formulaire, la documentation accepté/refusé.
+  const [dossierMa, setDossierMa] = useState((mitarbeiter[0] && mitarbeiter[0].id) || "");
+  const [antraege, setAntraege] = useState([]);
+  useEffect(() => {
+    let ok = true;
+    sGet("state:antraege", []).then((l) => { if (ok) setAntraege(Array.isArray(l) ? l : []); }).catch(() => {});
+    return () => { ok = false; };
+  }, [vw.urlaubKonto]);
+  const formularOeffnen = async (a) => {
+    const f = a.fileId ? await getFile(a.fileId) : null;
+    if (f && f.data) downloadDataUrl(f.fname || a.fname || "Urlaubsantrag", f.data);
+    else toast && toast(tt("Kein Formular beigefügt"), "err");
+  };
 
   // Bloc 10 (mission 48) : la VORLAGE officielle de l'Urlaubsantrag —
   // téléversée ICI par la Verwaltung ; chaque Mitarbeiter la télécharge,
@@ -500,6 +623,54 @@ function UrlaubTab({ vw, mitarbeiter, toast }) {
           <input ref={vorlageRef} type="file" accept="application/pdf,image/*" style={{ display: "none" }} onChange={vorlageWaehlen}/>
         </div>
         <div className="hint">{tt("Wird beim Mitarbeiter angezeigt. Anspruch-Standard: Vollzeit 24 · Teilzeit 12 Tage (aus dem Vertrag, von Hand änderbar). Übertrag aus dem Vorjahr verfällt am 30.03 — automatisch, einmal dokumentiert.")}</div>
+
+        {/* ---------- n°73 : LE DOSSIER PRO MITARBEITER — d'abord ---------- */}
+        <div className="ln-panel" style={{ marginTop: 10 }}>
+          <div className="ln-panel-t" style={{ display: "flex", alignItems: "center", gap: 10 }}>
+            {tt("Urlaubs-Dossier je Mitarbeiter — Antrag, Formular, Entscheidung")}
+            <select className="inp no-print" style={{ maxWidth: 220 }} value={dossierMa}
+              onChange={(e) => setDossierMa(e.target.value)}>
+              {mitarbeiter.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
+            </select>
+          </div>
+          {(() => {
+            const m = mitarbeiter.find((x) => x.id === dossierMa);
+            if (!m) return <div className="hint">{tt("Bitte einen Mitarbeiter wählen.")}</div>;
+            const k = vw.urlaubKonto[m.id] || {};
+            const meine = antraege
+              .filter((a) => a.typ === "urlaub" && clean(a.name) === clean(m.name))
+              .sort((a, b) => String(b.erstellt || "").localeCompare(String(a.erstellt || "")));
+            const chip = (st) => st === "genehmigt" ? "gruen" : st === "abgelehnt" ? "rot"
+              : st === "storniert" ? "grau" : "orange";
+            return (<>
+              <div className="fns" style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 6 }}>
+                <span>{tt("Anspruch")}: <b>{k.anspruch ?? "—"}</b></span>
+                <span>{tt("Genommen")}: <b>{k.genommen ?? "—"}</b></span>
+                <span>{tt("Übertrag")}: <b>{k.uebertrag ?? "—"}</b></span>
+                <span>{tt("Rest")}: <b>{urlaubRest(k)}</b></span>
+              </div>
+              {!meine.length && <div className="hint" style={{ marginTop: 6 }}>{tt("Noch kein Urlaubsantrag dieses Mitarbeiters.")}</div>}
+              {meine.map((a) => (
+                <div key={a.id} className="kf-item" style={{ marginTop: 6 }}>
+                  <div className="kf-item-h">
+                    <b className="kf-item-t">🏖 {tag(a.von)} – {tag(a.bis || a.von)}</b>
+                    <span className={"kf-chip " + chip(a.status)}>{tt(a.status)}</span>
+                    {a.fileId
+                      ? <button className="linkbtn" onClick={() => formularOeffnen(a)}>📎 {tt("Formular")}</button>
+                      : <span className="fns">({tt("kein Formular beigefügt")})</span>}
+                    <span className="grow" />
+                    <span className="fns">{tt("eingereicht")}: {a.erstellt ? berlinZeit(a.erstellt) : "—"}</span>
+                  </div>
+                  {a.grund && <div className="kf-item-g">💬 {a.grund}</div>}
+                  {/* La DOCUMENTATION de la décision : quand — le qui/pourquoi
+                       complet vit au Verlauf (antrag_genehmigt/abgelehnt). */}
+                  {a.entschieden &&
+                    <div className="kf-item-g">{a.status === "genehmigt" ? "✅" : a.status === "abgelehnt" ? "❌" : "ℹ"} {tt("entschieden am")} {berlinZeit(a.entschieden)} — {tt("Details im Verlauf (antrag_" + a.status + ")")}</div>}
+                </div>))}
+            </>);
+          })()}
+        </div>
+
         <div className="table-scroll" style={{ marginTop: 10 }}>
           <table className="tbl">
             <thead><tr><th>{tt("Mitarbeiter")}</th><th className="r">{tt("Anspruch")}</th><th className="r">{tt("Genommen")}</th>
@@ -784,6 +955,15 @@ function MedizinischTab({ vw, mitarbeiter, toast, akteur }) {
                     {d.ablaufAm && <span className="kf-chip blau">⏳ {tag(d.ablaufAm)}</span>}
                     <span className="grow" />
                     <button className="btn-ghost sm no-print" onClick={() => oeffnen(d)}>🔓 {tt("Öffnen (protokolliert)")}</button>
+                    {/* n°74 : « meme dans medezinische unterlagen tout doit
+                         pouvoir etre löschbar » — suppression confirmée, tracée. */}
+                    <button className="linkbtn del no-print" title={tt("Dokument löschen")}
+                      onClick={async () => {
+                        if (typeof window !== "undefined" &&
+                          !window.confirm(`${tt("Medizinisches Dokument löschen?")} — ${d.typName} · ${d.maName}`)) return;
+                        try { await vw.dokumentLoeschen(d.id); toast && toast("🗑 " + tt("Dokument gelöscht")); }
+                        catch (e) { toast && toast(tt(e.message), "err"); }
+                      }}>🗑</button>
                   </div>
                 </div>
               );

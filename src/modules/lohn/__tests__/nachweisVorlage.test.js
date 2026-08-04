@@ -47,7 +47,7 @@ describe("Bloc 15b — la structure du template, section par section", () => {
   it("② le damier : les 13 codes puis Krank/Urlaub/Feiertag/UP puis le bloc AZK — dans l'ordre", () => {
     const labels = d.damier.map((c) => c.label);
     expect(labels.slice(0, 13)).toEqual(FUNKTIONS_KATALOG.map((f) => f.code));
-    expect(labels.slice(13)).toEqual(["Krank", "Urlaub", "Feiertag", "UP",
+    expect(labels.slice(13)).toEqual(["Krank", "Urlaub", "Feiertag", "UP", "Büro",
       "AZK Aufbau (-)", "AZK Abbau (+)", "AZK Vormonat", "AZK NEU"]);
     expect(d.damier.find((c) => c.label === "100").wert).toBe(7.5);
     expect(d.damier.find((c) => c.label === "Krank").wert).toBe(8);
@@ -67,9 +67,9 @@ describe("Bloc 15b — la structure du template, section par section", () => {
     const labels = d.lohnkosten.zeilen.map((z) => z.label);
     expect(labels[0]).toBe("Grundlohn");
     expect(labels.slice(1, 14)).toEqual(FUNKTIONS_KATALOG.map((f) => `${f.code} - ${f.kuerzel}`));
-    expect(labels.slice(14, 18)).toEqual(["Unproduktiv", "Krank", "Urlaub", "Feiertag"]);
-    expect(labels.slice(18, 20)).toEqual(["AZK Auf", "AZK Ab"]);
-    expect(labels.slice(20)).toEqual(["ÜZ - 25%", "NZ - 25%", "SZ - 50%", "FZ - 100%"]);
+    expect(labels.slice(14, 19)).toEqual(["Unproduktiv", "Krank", "Urlaub", "Feiertag", "Büro"]);
+    expect(labels.slice(19, 21)).toEqual(["AZK Auf", "AZK Ab"]);
+    expect(labels.slice(21)).toEqual(["ÜZ - 25%", "NZ - 25%", "SZ - 50%", "FZ - 100%"]);
     const be = d.lohnkosten.zeilen.find((z) => z.label === "250 - BE");
     expect(be.total, "la ligne de code ne porte que le ZUSATZ").toBe(8);
     expect(be.menge).toBe(1);

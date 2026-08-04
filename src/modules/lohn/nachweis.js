@@ -101,7 +101,9 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
     zeilen.push({
       art: "kategorie", datum: k.datum, tagKurz: isNaN(d) ? "" : TAGE_KURZ[d.getDay() === 0 ? 6 : d.getDay() - 1],
       als: z.kuerzel, code: null, kategorie: z.id,
-      von: "", bis: "", pause: 0,
+      // n°71 : le suivi Büro est JOUR APRÈS JOUR — von/bis voyagent
+      // jusqu'à la ligne du template quand la saisie les porte.
+      von: k.von || "", bis: k.bis || "", pause: 0,
       std: R2(+k.stunden || 0), uez: 0, nz: 0, sz: 0, fz: 0,
       baustelle: z.name, vma: 0, // une catégorie n'ouvre jamais un VMA
     });
@@ -304,8 +306,16 @@ export function azkJournalFuer({ name, sd, einsaetze = [], kategorienVon = () =>
 //  (« quand un mitarbeiter va au schulung on doit pouvoir faire ce suivi »).
 //  Seuls les Werktage comptent (même règle que urlaubstage() côté Verwaltung).
 // ============================================================
-export function kategorienAusDaten({ monat, ma, antraege = [], schulungen = [], stundenProTag = 8 }) {
+export function kategorienAusDaten({ monat, ma, antraege = [], schulungen = [], buero = [], stundenProTag = 8 }) {
   const out = [];
+  // n°71 (04.08) : « tout doit remonter dans le Nachweis » — chaque jour
+  // Büro VALIDÉ (Bloc 15 : seul le validé fait foi) devient une ligne.
+  for (const b of buero) {
+    if (!b || b.maId !== (ma && ma.id) || !b.geprueft) continue;
+    if (String(b.datum || "").slice(0, 7) !== monat) continue;
+    out.push({ datum: b.datum, kuerzel: "Büro", stunden: +b.stunden || 0,
+      von: b.von || "", bis: b.bis || "" });
+  }
   const jeTag = (von, bis, f) => {
     if (!von) return;
     const ende = String(bis || von);

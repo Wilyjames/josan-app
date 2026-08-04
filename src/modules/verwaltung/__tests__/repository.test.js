@@ -34,6 +34,38 @@ describe("Dokumenttypen — catalogue", () => {
     const u = await verwaltungRepository.uebersicht();
     expect(u.dokumentTypen).toHaveLength(1);
   });
+
+  it("n°70 : frei programmierbar — löschen inclus, mais jamais un typ encore porté", async () => {
+    const t = await verwaltungRepository.dokumentTypSpeichern({ name: "Testschein", kategorie: "schein" });
+    await verwaltungRepository.dokumentSpeichern({ mitarbeiterId: "m1", typId: t.id, ausgestelltAm: iso(-10), ablaufAm: iso(300) });
+    await expect(verwaltungRepository.dokumentTypLoeschen(t.id, "Verwaltung"),
+      "un typ porté par des documents ne part pas en silence").rejects.toThrow(/erst entfernen/i);
+    const u1 = await verwaltungRepository.uebersicht();
+    await verwaltungRepository.dokumentLoeschen(u1.maDokumente.find((d) => d.typId === t.id).id);
+    expect(await verwaltungRepository.dokumentTypLoeschen(t.id, "Verwaltung")).toBe(true);
+    const u2 = await verwaltungRepository.uebersicht();
+    expect(u2.dokumentTypen.find((x) => x.id === t.id)).toBeUndefined();
+  });
+});
+
+describe("n°72 — la Schulung est une PÉRIODE von–bis, payée ou non", () => {
+  it("von/bis/bezahlt sont stockés ; datum reste aligné sur von (statistique)", async () => {
+    const s = await verwaltungRepository.schulungSpeichern({
+      mitarbeiterId: "m1", thema: "SiPo-Auffrischung",
+      von: "2026-09-07", bis: "2026-09-09", kosten: 320 });
+    expect(s.von).toBe("2026-09-07");
+    expect(s.bis).toBe("2026-09-09");
+    expect(s.bisDatum, "le lecteur historique lit bisDatum").toBe("2026-09-09");
+    expect(s.datum, "la statistique lit datum = von").toBe("2026-09-07");
+    expect(s.bezahlt, "personne n'a confirmé le règlement").toBe("offen");
+    const b = await verwaltungRepository.schulungSpeichern({ ...s, bezahlt: "bezahlt" });
+    expect(b.bezahlt).toBe("bezahlt");
+  });
+
+  it("bis avant von : refusé", async () => {
+    await expect(verwaltungRepository.schulungSpeichern({
+      thema: "X", von: "2026-09-09", bis: "2026-09-07" })).rejects.toThrow(/Bis liegt vor Von/);
+  });
 });
 
 describe("Dokumente d'un MA + blocage planbar (via la logic)", () => {

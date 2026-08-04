@@ -432,6 +432,38 @@ describe("Bloc 14 — le Nachweis contient chacun des contenus exigés", () => {
 });
 
 // ============================================================
+//  n°71 — « tout doit remonter dans le Nachweis » : les jours Büro
+//  VALIDÉS deviennent des lignes du Nachweis, au Grundlohn nu.
+// ============================================================
+describe("n°71 — les heures Büro validées remontent dans le Nachweis", () => {
+  const ma = { id: "m1", name: "Lili Muster" };
+  it("geprüft → ligne datée avec von/bis, compté au Grundlohn ; non validé → RIEN", () => {
+    const kategorien = kategorienAusDaten({
+      monat: "2026-08", ma, antraege: [], schulungen: [],
+      buero: [
+        { maId: "m1", datum: "2026-08-03", stunden: 6, von: "08:00", bis: "14:30",
+          geprueft: { von: "Lohnbüro", ts: "2026-08-04T10:00:00Z" } },
+        { maId: "m1", datum: "2026-08-04", stunden: 4 },              // NON validé
+        { maId: "m2", datum: "2026-08-03", stunden: 8,                // autre MA
+          geprueft: { von: "Lohnbüro", ts: "2026-08-04T10:00:00Z" } },
+      ],
+    });
+    expect(kategorien).toHaveLength(1);
+    expect(kategorien[0]).toMatchObject({ datum: "2026-08-03", kuerzel: "Büro", stunden: 6, von: "08:00", bis: "14:30" });
+
+    const n = nachweisMonat({ monat: "2026-08", name: "Lili Muster", sd, einsaetze: [einsatz()], kategorien });
+    const zb = n.zeilen.find((z) => z.als === "Büro");
+    expect(zb, "① la ligne Büro du 03.08, jour après jour").toBeTruthy();
+    expect(zb.von).toBe("08:00");
+    expect(n.zaehler.kategorien.buero, "② le damier compte le Büro").toBe(6);
+    expect(n.lohnkosten.kategorien.buero.bezahlt, "③ payé…").toBe(true);
+    expect(n.lohnkosten.kategorien.buero.summe, "…au Grundlohn NU : 6 × 15").toBe(90);
+    expect(n.kopf.gesLohnStunden, "④ 7,5 Einsatz + 6 Büro").toBe(13.5);
+    expect(n.kontrollen.keinZusatzAufKategorien).toBe(true);
+  });
+});
+
+// ============================================================
 //  Bloc 12 — le JOURNAL AZK : « Chaque mouvement doit enregistrer :
 //  date ; Aufbau ou Abbau ; nombre d'heures ; motif ; Schicht éventuelle ;
 //  auteur ; solde avant ; solde après. » Et les volumes restent CONFIGURABLES.

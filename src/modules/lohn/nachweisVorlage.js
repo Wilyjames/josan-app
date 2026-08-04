@@ -56,6 +56,8 @@ export function nachweisVorlageDaten(n) {
     { label: "Urlaub", wert: R2(n.zaehler.kategorien.urlaub), farbe: VORLAGE_FARBEN.urlaub },
     { label: "Feiertag", wert: R2(n.zaehler.kategorien.feiertag), farbe: VORLAGE_FARBEN.feiertag },
     { label: "UP", wert: R2(n.zaehler.kategorien.up), farbe: VORLAGE_FARBEN.up },
+    // n°71 : les heures Büro validées ont leur compteur au damier.
+    { label: "Büro", wert: R2(n.zaehler.kategorien.buero) },
     { label: "AZK Aufbau (-)", wert: R2(n.azk.aufbau), farbe: VORLAGE_FARBEN.azk },
     { label: "AZK Abbau (+)", wert: R2(n.azk.abbau), farbe: VORLAGE_FARBEN.azk },
     { label: "AZK Vormonat", wert: R2(n.azk.vormonat), farbe: VORLAGE_FARBEN.azk },
@@ -83,7 +85,7 @@ export function nachweisVorlageDaten(n) {
     const x = n.lohnkosten.funktionen[f.code] || { stunden: 0, zusatz: 0, summe: 0 };
     lz.push({ label: `${f.code} - ${f.kuerzel}`, total: x.stunden, menge: x.zusatz, summe: x.summe });
   }
-  for (const id of ["up", "krank", "urlaub", "feiertag"]) {
+  for (const id of ["up", "krank", "urlaub", "feiertag", "buero"]) {
     const z = zk(id);
     const x = n.lohnkosten.kategorien[id] || { stunden: 0, satz: 0, summe: 0, bezahlt: false };
     lz.push({ label: z.name === "Unproduktiv (Schulung)" ? "Unproduktiv" : z.name,

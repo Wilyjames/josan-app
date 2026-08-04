@@ -1830,6 +1830,14 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       &&isoDay(dd)<=String(x.bis||x.von).slice(0,10));
     if(a){const von=dateLabel(new Date(a.von)),bis=dateLabel(new Date(a.bis||a.von));
       return `${a.typ==="krank"?tt("Krank"):tt("Urlaub genehmigt")} · ${von} – ${bis}`;}
+    // n°72 : pendant une Schulung (von–bis), le Mitarbeiter part se former —
+    // il n'est PAS programmable. Même point de passage que Krank/Urlaub.
+    const sm=maByName(data.stammdaten,n);
+    const su=sm&&(vw.schulungen||[]).find(x=>x.mitarbeiterId===sm.id
+      &&(x.von||x.datum)&&isoDay(dd)>=String(x.von||x.datum).slice(0,10)
+      &&isoDay(dd)<=String(x.bis||x.von||x.datum).slice(0,10));
+    if(su){const sv=dateLabel(new Date(su.von||su.datum)),sb=dateLabel(new Date(su.bis||su.von||su.datum));
+      return `${tt("in Schulung")}${su.thema?` (${su.thema})`:""} · ${sv} – ${sb}`;}
     if(verfAmTag(n,dd)==="nein")return `${tt("nicht verfügbar")} · ${dateLabel(dd)}`;
     return null;
   };
