@@ -5,7 +5,7 @@
 import { describe, it, expect } from "vitest";
 import {
   gesamtKm, umwegKmSumme, umwegMehrKm, betragVorschlag, verbrauchFuer,
-  schrittFehler, ersteOffeneStufe, umwegGueltig, statusInfo, belegFehlt,
+  schrittFehler, ersteOffeneStufe, umwegGueltig, statusInfo, belegFehlt, adresseGenau,
   saldoAus, belegDifferenz, ocrBetragAusText, ocrFelderAusText, routenPunkte, rund2,
   rueckzahlungsFaelle,
   leitstandSortiert, transaktionsPhase, nachPhasen, belegFehltSeitTagen,
@@ -104,9 +104,19 @@ describe("validation du Stepper (cahier §1)", () => {
     expect(schrittFehler(1, { besonderheit: true, besonderheitGrund: "  " })).toBeTruthy();
     expect(schrittFehler(1, { besonderheit: true, besonderheitGrund: "Materialfahrt" })).toBe(null);
   });
-  it("② Startadresse obligatoire", () => {
+  it("② n°76 : Start ET Ziel — Straße + Ort obligatoires, sinon rien ne part", () => {
     expect(schrittFehler(2, { startAdresse: "" })).toBeTruthy();
-    expect(schrittFehler(2, { startAdresse: "Langgasse 27, Messel" })).toBe(null);
+    expect(schrittFehler(2, { startAdresse: "Langgasse", zielAdresse: "Bahnhofstr. 5, Speyer" }),
+      "rue sans ville : GENAU exigé").toMatch(/genau/);
+    expect(schrittFehler(2, { startAdresse: "Langgasse 27, Messel", zielAdresse: "" }),
+      "l'arrivée aussi").toMatch(/Ziel/);
+    expect(schrittFehler(2, { startAdresse: "Langgasse 27, Messel", zielAdresse: "Speyer" }),
+      "ville seule : GENAU exigé").toMatch(/genau/);
+    expect(schrittFehler(2, { startAdresse: "Langgasse 27, Messel", zielAdresse: "Bahnhofstr. 5, 67346 Speyer" })).toBe(null);
+    expect(schrittFehler(2, { startAdresse: "Bahnhofstr. 5 67346 Speyer", zielAdresse: "Langgasse 27, Messel" }),
+      "sans virgule : rue + PLZ + ville passe").toBe(null);
+    expect(adresseGenau(""), "vide : non").toBe(false);
+    expect(adresseGenau("67346"), "PLZ seule : non").toBe(false);
   });
   it("③ chaque Umweg : adresse ET grund obligatoires", () => {
     expect(umwegGueltig({ adresse: "Lager Rodgau", grund: "" })).toBe(false);
@@ -123,7 +133,8 @@ describe("validation du Stepper (cahier §1)", () => {
   it("ersteOffeneStufe reprend le brouillon au bon endroit", () => {
     expect(ersteOffeneStufe({ besonderheit: true, besonderheitGrund: "" })).toBe(1);
     expect(ersteOffeneStufe({ besonderheit: true, besonderheitGrund: "x", startAdresse: "" })).toBe(2);
-    expect(ersteOffeneStufe({ besonderheit: true, besonderheitGrund: "x", startAdresse: "A 1",
+    expect(ersteOffeneStufe({ besonderheit: true, besonderheitGrund: "x",
+      startAdresse: "Langgasse 27, Messel", zielAdresse: "Bahnhofstr. 5, 67346 Speyer",
       umwege: [], fahrzeugTyp: "auto" })).toBe(5);
   });
 });

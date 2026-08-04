@@ -182,6 +182,16 @@ const kv = {
       if (typ === "ausgabe" && saldo > 0) throw new Error("Diese QR-Einheit ist bereits ausgegeben");
       if (typ === "rueckgabe" && saldo <= 0) throw new Error("Diese QR-Einheit ist bereits im Lager");
     }
+    // Bloc 19 : « protégé contre les doubles scans » — la MÊME écriture
+    // (artikel, typ, Baustelle, Menge, Empfänger) dans les 10 secondes est
+    // un double appui/scan, pas une deuxième sortie : refusée nommément.
+    const eben = S.bewegungen[S.bewegungen.length - 1];
+    if (eben && eben.artikelId === artikelId && eben.typ === typ
+      && normName(eben.baustelle) === normName(baustelle)
+      && Number(eben.menge) === m && Number(eben.einheitNr || 0) === (unit || 0)
+      && clean(eben.empfaenger || "") === (typ === "ausgabe" ? clean(empfaenger || "") : "")
+      && Date.now() - new Date(eben.ts).getTime() < 10000)
+      throw new Error("Doppelter Scan erkannt — diese Buchung wurde eben schon erfasst");
     const neu = {
       id: uid(), artikelId, typ, menge: m,
       baustelle: clean(baustelle) || null, wer: clean(wer) || null,

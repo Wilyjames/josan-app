@@ -252,13 +252,34 @@ export function umwegMehrKm(kmStartUmweg, kmUmwegZiel, kmDirekt) {
 export const umwegGueltig = (u) => !!(u && clean(u.adresse) && clean(u.grund));
 
 /** null = étape valide, sinon clé du message d'erreur (tt). */
+// n°76 (04.08) : l'adresse doit être GENAU — Straße ET Ort obligatoirement,
+// sinon l'Anfrage ne peut pas se faire. Deux formes acceptées :
+// « Bahnhofstr. 5, 67346 Speyer » (virgule) ou « Bahnhofstr. 5 67346 Speyer ».
+export function adresseGenau(s) {
+  const t = clean(s);
+  if (!t) return false;
+  const teile = t.split(",").map((x) => clean(x)).filter(Boolean);
+  if (teile.length >= 2 && /[A-Za-zÄÖÜäöüß]/.test(teile[0])
+    && /[A-Za-zÄÖÜäöüß]/.test(teile[teile.length - 1])) return true;
+  // sans virgule : rue (avec lettres) + PLZ à 5 chiffres + ville
+  return /[A-Za-zÄÖÜäöüß]/.test((t.split(/\b\d{5}\b/)[0] || ""))
+    && /\b\d{5}\b\s+[A-Za-zÄÖÜäöüß]/.test(t);
+}
+
 export function schrittFehler(schritt, e) {
   const x = e || {};
   if (schritt === 1) {
     if (x.besonderheit) return clean(x.besonderheitGrund) ? null : "Besonderheit: Grund ist Pflicht";
     return x.schichtId ? null : "Bitte Schicht wählen.";
   }
-  if (schritt === 2) return clean(x.startAdresse) ? null : "Startadresse angeben";
+  if (schritt === 2) {
+    // n°76 : Straße + Ort — au DÉPART comme à l'ARRIVÉE.
+    if (!clean(x.startAdresse)) return "Startadresse angeben";
+    if (!adresseGenau(x.startAdresse)) return "Startadresse muss genau sein: Straße + Ort (z. B. Bahnhofstr. 5, 67346 Speyer)";
+    if (!clean(x.zielAdresse)) return "Ziel-Adresse angeben (Straße + Ort)";
+    if (!adresseGenau(x.zielAdresse)) return "Ziel-Adresse muss genau sein: Straße + Ort";
+    return null;
+  }
   if (schritt === 3) {
     const alle = x.umwege || [];
     return alle.every(umwegGueltig) ? null : "Jeder Umweg braucht Adresse und Grund";

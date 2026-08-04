@@ -715,3 +715,36 @@ realtime plan. COMPLÉTÉ :
 Preuves : 1844/1844 (+2 : les 14 statuts présents ; la table 8 colonnes
 QR+plan avec zugewiesen/angekommen/unterwegs/zurück im Lager), eslint
 propre, build, deploy.
+
+### BLOC 19 — Scan QR et Einsatztabelle · TERMINÉ le 04.08.2026 (+ n°76)
+
+**Exigences du bloc, mot à mot** : voir docs/MISSION-BLOECKE.md BLOC 19 —
+récitées intégralement à l'ouverture et à la clôture dans la conversation :
+scan rapide/fiable/téléphones/anti-doubles-scans/Echtzeit ; lié à
+l'Einsatztabelle ; les 8 événements (scanné/attribué/transféré/remis/
+refusé/retourné/défectueux/umgebucht) actualisent stock ET Einsatztabelle ;
+une modification pertinente de l'Einsatztabelle actualise le suivi.
+
+**Fait** : EXISTAIT — scan multi-plateforme (caméra native via QR-URL
+?mat=, BarcodeDetector Android/Chrome, code court manuel), les 8
+événements couvrent stock+tabelle (bewegungBuchen ausgabe/rueckgabe,
+uebergabeBestaetigen voll/teilweise/abgelehnt, zustand defekt,
+transferBuchen A→B, ausgabeStornieren ; materialPlanStatus dérive le
+statut de la cellule mosaïque depuis les QR-Bewegungen — suivi→tabelle ;
+la mosaïque nourrit radar/Übersicht — tabelle→suivi), Echtzeit via
+invalidations+realtime. COMPLÉTÉ :
+1. ANTI-DOUBLE-SCAN (réservation) : la MÊME écriture (artikel, typ,
+   Baustelle, Menge, Einheit, Empfänger) dans les 10 s est refusée
+   nommément (« Doppelter Scan erkannt ») — en plus des gardes QR-Einheit
+   existants (bereits ausgegeben/bereits im Lager).
+2. ANTI-DOUBLE-SCAN (caméra) : le même code dans les 5 s est ignoré
+   (« Doppelter Scan ignoriert »).
+n°76 (ordre en route) : ADRESSE GENAU au carburant — Straße + Ort
+OBLIGATOIRES au départ ET à l'arrivée (adresseGenau : « rue, ville » ou
+« rue PLZ ville ») ; le Ziel se saisit/complète à l'étape ② (prérempli
+Schicht/profil, autocomplétion + Prüfung géo) ; sans cela l'Anfrage ne
+part pas ; l'envoi vérifie start+ziel+umwege.
+Preuves : 1845/1845 (+1 net : double-scan refusé/écriture différente
+passe/Rückgabe pas un double ; step ② genau Start+Ziel, deux formes
+d'adresse, PLZ seule refusée ; perf-test audit.last-200 ⑤ flaky sous
+charge — vert en isolation), eslint propre, build, deploy.

@@ -7,6 +7,7 @@
 // ============================================================
 import { useEffect, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
+import { clean } from "../../../lib/format.js";
 import { scanArtikel } from "../logic.js";
 
 export default function MaterialScan({ inventar = [], onErkannt, onClose, toast }) {
@@ -22,9 +23,19 @@ export default function MaterialScan({ inventar = [], onErkannt, onClose, toast 
     if (s) { s.getTracks().forEach((t) => t.stop()); streamRef.current = null; }
   };
 
+  // Bloc 19 : anti-double-scan — le MÊME code dans les 5 secondes est un
+  // rebond de la caméra, pas un deuxième matériel.
+  const letzterScan = useRef({ code: "", ts: 0 });
   const treffer = (text) => {
+    const jetzt = Date.now();
+    if (clean(text) && letzterScan.current.code === clean(text)
+      && jetzt - letzterScan.current.ts < 5000) {
+      toast && toast(tt("Doppelter Scan ignoriert — dieser Code wurde eben schon erkannt"), "warn");
+      return false;
+    }
     const hit = scanArtikel(text, inventar);
     if (!hit) { toast && toast(tt("Kein Artikel zu diesem Code gefunden"), "err"); return false; }
+    letzterScan.current = { code: clean(text), ts: jetzt };
     stopKamera(); setKamera(false); onErkannt(hit.artikelId, hit.einheitNr); return true;
   };
 

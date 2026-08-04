@@ -202,8 +202,8 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
     // serveur/l'humain revérifie, on ne punit pas une panne réseau).
     const online = typeof navigator === "undefined" || navigator.onLine !== false;
     if (online) {
-      const zuPruefen = [["start", entwurf.startAdresse, 2]];
-      if (entwurf.besonderheit) zuPruefen.push(["ziel", entwurf.zielAdresse, 1]);
+      // n°76 : départ ET arrivée — les deux se vérifient, toujours.
+      const zuPruefen = [["start", entwurf.startAdresse, 2], ["ziel", entwurf.zielAdresse, 2]];
       (entwurf.umwege || []).forEach((u, i) => zuPruefen.push([`umweg${i}`, u.adresse, 3]));
       for (const [key, adr, schrittNr] of zuPruefen) {
         const r = await adressePruefen(adr);
@@ -379,7 +379,15 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
             <button className="linkbtn mt" onClick={() => patch({ startAdresse: me.start })}>
               ↩ {tt("Adresse aus dem Profil übernehmen")}
             </button>}
-          <div className="hint">{tt("Vorausgefüllt aus deinem Profil — für diese Fahrt anpassbar. Gilt für Schicht- UND Besonderheits-Fahrten.")}</div>
+          {/* n°76 : « au départ comme à l'arrivée » — le Ziel se saisit/
+               complète ICI (prérempli depuis la Schicht), Straße + Ort Pflicht. */}
+          <label className="lbl" style={{ marginTop: 8 }}>{tt("Ziel-Adresse (Straße + Ort)")}{adrChip("ziel")}</label>
+          <input className="inp" value={entwurf.zielAdresse} list="kf-adr-liste"
+            placeholder={tt("z. B. Bahnhofstr. 5, 67346 Speyer")}
+            onChange={(e) => { patch({ zielAdresse: e.target.value }); adresseTippen(e.target.value);
+              setAdressStatus((s) => ({ ...s, ziel: null })); }}
+            onBlur={() => feldPruefen("ziel", entwurf.zielAdresse)} />
+          <div className="hint">{tt("Vorausgefüllt aus deinem Profil bzw. der Baustelle — Straße UND Ort sind Pflicht (n°76), sonst kann die Anfrage nicht gesendet werden.")}</div>
         </div>
       )}
 

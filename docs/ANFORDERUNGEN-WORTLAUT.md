@@ -912,6 +912,15 @@ Lohn (automatisch)→Konditionen pour ÜZ/NZ/SZ/FZ % ; →Büro pour Fixgehalt/S
 
 « sipo n est pas un schein le ducument typ c est prüfungsschein..on doit egaleent pouvoir ajouter ou loschen  ou modifer les documenttyp » (04.08.2026 — précision du (75) : le type s'appelle « Prüfungsschein », pas « SiPo-Schein » ; ajouter/löschen/modifier les Dokumenttypen = livré au (70), reconfirmé.)
 
+« le prüfung de l adresse pour le carburant doit etre genau..il doit avoir la straße la rue et la ville obligatoirement. sinon le anfrage de carburantne peut pas se faire. les angaben des adresse doivent etre genau,,au depart comme a l arrivee. » (04.08.2026, en cours de Bloc 19)
+
+[→ (76) ADRESSE CARBURANT : GENAU — STRASSE + ORT OBLIGATOIRES, DÉPART ET ARRIVÉE.
+   La Prüfung d'adresse de la Tank-Anfrage exige la STRASSE (rue) et la
+   VILLE — sinon l'Anfrage ne peut pas se faire. Vaut pour le DÉPART
+   comme pour l'ARRIVÉE : le Ziel se saisit/complète à l'étape ② (prérempli
+   depuis la Schicht), et tout passe par la validation structurelle
+   (adresseGenau) PUIS géographique (Nominatim DE, Bloc 17).]
+
 [→ (74) MEDIZINISCHE UNTERLAGEN : TOUT EST LÖSCHBAR.
    Les documents médicaux (Art. 9 DSGVO) doivent aussi pouvoir être
    supprimés — bouton löschen sur chaque pièce, avec confirmation, accès

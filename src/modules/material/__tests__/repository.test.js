@@ -245,3 +245,26 @@ describe("Réception à la remise — totale, PARTIELLE ou refusée, documentée
     expect(neu.mengeErhalten).toBe(6);
   });
 });
+
+// ============================================================
+//  Bloc 19 — « protégé contre les doubles scans » : la même écriture dans
+//  les 10 secondes est un rebond, pas une deuxième sortie.
+// ============================================================
+describe("Bloc 19 — anti-double-scan à la réservation", () => {
+  it("la MÊME Ausgabe immédiatement re-soumise est refusée ; une différente passe", async () => {
+    const a = await materialRepository.inventarSpeichern({ name: "Funkgerät", bestand: 10, mindest: 2, preis: 120 });
+    await materialRepository.bewegungBuchen({ artikelId: a.id, typ: "ausgabe",
+      baustelle: "Speyer Bf", menge: 2, wer: "Lager", empfaenger: "Teddy" });
+    await expect(materialRepository.bewegungBuchen({ artikelId: a.id, typ: "ausgabe",
+      baustelle: "Speyer Bf", menge: 2, wer: "Lager", empfaenger: "Teddy" }),
+      "double appui/scan → refus nommé").rejects.toThrow(/Doppelter Scan/);
+    // Une écriture DIFFÉRENTE (autre menge) passe tout de suite.
+    const b = await materialRepository.bewegungBuchen({ artikelId: a.id, typ: "ausgabe",
+      baustelle: "Speyer Bf", menge: 3, wer: "Lager", empfaenger: "Teddy" });
+    expect(b.menge).toBe(3);
+    // Et la Rückgabe de la même menge n'est pas un double (autre typ).
+    const r = await materialRepository.bewegungBuchen({ artikelId: a.id, typ: "rueckgabe",
+      baustelle: "Speyer Bf", menge: 3, wer: "Lager" });
+    expect(r.typ).toBe("rueckgabe");
+  });
+});
