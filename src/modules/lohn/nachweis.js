@@ -200,6 +200,36 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
 }
 
 // ============================================================
+//  LA CHAÎNE AZK AUTOMATIQUE (Wortlaut 47.5) : « le NEU d'un mois EST le
+//  Vormonat du suivant » — sans que le Lohn-Manager recopie quoi que ce
+//  soit. Une valeur SAISIE à la main garde toujours la priorité (elle
+//  arrête la remontée) ; un mois VIDE (ni Einsatz ni catégorie) laisse
+//  passer le solde sans le toucher — un compte ne se vide pas parce
+//  qu'un mois n'a pas été tenu dans l'app.
+// ============================================================
+const monatDavor = (m) => {
+  let [j, mo] = String(m).split("-").map(Number);
+  mo--; if (mo < 1) { mo = 12; j--; }
+  return `${j}-${String(mo).padStart(2, "0")}`;
+};
+
+export function azkVormonatAuto({ monat, name, sd, einsaetze = [], kategorienVon = () => [],
+  merk = {}, maId = null, tiefe = 12 } = {}) {
+  const vormonatVon = (m, rest) => {
+    const gespeichert = merk[`${maId}|${m}`];
+    if (gespeichert && gespeichert.azkVormonat != null) return +gespeichert.azkVormonat || 0;
+    if (rest <= 0) return 0;
+    const davor = monatDavor(m);
+    const vm = vormonatVon(davor, rest - 1);
+    const n = nachweisMonat({ monat: davor, name, sd, einsaetze,
+      kategorien: kategorienVon(davor), azkVormonat: vm });
+    // Mois non tenu : le solde traverse, immobile.
+    return n.zeilen.length === 0 ? vm : n.azk.neu;
+  };
+  return vormonatVon(monat, tiefe);
+}
+
+// ============================================================
 //  LE PONT DE DONNÉES : d'où viennent les catégories sans code.
 //  Urlaub/Krank — des Anträge GENEHMIGT (Verwaltung) ; UP — des Schulungen
 //  (« quand un mitarbeiter va au schulung on doit pouvoir faire ce suivi »).

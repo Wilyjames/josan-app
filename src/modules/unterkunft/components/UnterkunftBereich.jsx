@@ -17,7 +17,17 @@ import { belegungAm, auslastungAm, kostenJeKopf, verschwendung, doppelBelegungen
 
 const heute = () => new Date().toISOString().slice(0, 10);
 
-export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [], toast, akteur = "Verwaltung" }) {
+export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [], baustellenAdr = {}, toast, akteur = "Verwaltung" }) {
+  // Wortlaut 47.6 : la distance se CALCULE (géocodage + route) — le champ
+  // reste éditable, le calcul est une offre, pas une vérité imposée.
+  const kmBerechnen = async (adresse, baustelle) => {
+    const { distanceKm } = await import("../../../lib/geo.js");
+    const ziel = baustellenAdr[baustelle] || baustelle;
+    if (!adresse || !ziel) throw new Error("Adresse und Baustelle angeben");
+    const km = await distanceKm(adresse, ziel);
+    if (km == null) throw new Error("Adresse nicht gefunden — km bitte von Hand eintragen");
+    return km;
+  };
   const q = useQuery({ queryKey: UNTERKUNFT_QK, queryFn: () => unterkunftRepository.liste() });
   const unterkuenfte = useMemo(() => q.data || [], [q.data]);
   const [form, setForm] = useState({ name: "", adresse: "", baustelle: "", entfernungKm: "", plaetze: "", kostenMonat: "", vertragsBeginn: "", vertragsEnde: "" });
@@ -170,6 +180,13 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [], t
                     + {tt("einquartieren")}</button>
                   <button className="btn-ghost sm" onClick={() => setZahlung({ unterkunftId: u.id, monat: monthKey(new Date()), betrag: u.kostenMonat || "" })}>
                     💶 {tt("Zahlung erfassen")}</button>
+                  <button className="btn-ghost sm" title={tt("Entfernung zur Baustelle automatisch berechnen")}
+                    onClick={async () => {
+                      try { const km = await kmBerechnen(u.adresse, u.baustelle);
+                        await unterkunftRepository.aendern(u.id, { entfernungKm: km }, akteur);
+                        toast && toast(tt("Entfernung berechnet:") + " " + km + " km"); }
+                      catch (e) { toast && toast(e.message, "err"); }
+                    }}>🌍 {tt("km berechnen")}</button>
                   <button className="btn-ghost sm" onClick={async () => {
                     const grund = prompt(tt("Grund der Löschung?"));
                     if (grund == null) return;
@@ -208,6 +225,13 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [], t
               <input className="inp" list="uk-baustellen" placeholder={tt("Baustelle")} value={form.baustelle} onChange={(e) => setForm({ ...form, baustelle: e.target.value })} />
               <datalist id="uk-baustellen">{baustellen.map((b) => <option key={b} value={b} />)}</datalist>
               <input className="inp" style={{ width: 90 }} type="number" placeholder={tt("km")} value={form.entfernungKm} onChange={(e) => setForm({ ...form, entfernungKm: e.target.value })} />
+              <button className="btn-ghost sm" title={tt("Entfernung Unterkunft → Baustelle automatisch berechnen (OpenStreetMap-Route)")}
+                onClick={async () => {
+                  try { const km = await kmBerechnen(form.adresse, form.baustelle);
+                    setForm((f) => ({ ...f, entfernungKm: km }));
+                    toast && toast(tt("Entfernung berechnet:") + " " + km + " km"); }
+                  catch (e) { toast && toast(e.message, "err"); }
+                }}>🌍 {tt("km berechnen")}</button>
               <input className="inp" style={{ width: 90 }} type="number" placeholder={tt("Plätze")} value={form.plaetze} onChange={(e) => setForm({ ...form, plaetze: e.target.value })} />
               <input className="inp" style={{ width: 110 }} type="number" placeholder={tt("€/Monat")} value={form.kostenMonat} onChange={(e) => setForm({ ...form, kostenMonat: e.target.value })} />
               <label className="fns">{tt("Vertrag von")}{" "}

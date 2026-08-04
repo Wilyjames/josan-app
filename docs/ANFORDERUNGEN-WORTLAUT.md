@@ -596,3 +596,22 @@ valeurs propres à CHAQUE Mitarbeiter, chaque mois.
        PAS au compte — jamais les deux à la fois.
    Le réglage vit dans l'app (écran Stundenlöhne), par personne, tenu
    par le Lohn-Manager — comme le contrat et la Steuerklasse (37).]
+
+« 2,3,5,6 » (réponse au point d'état du 04.08 — les chantiers ouverts retenus)
+
+[→ (47) QUATRE CHANTIERS OUVERTS, COMMANDÉS :
+   · (2) OCR embarqué : lire les MONTANTS des Tankbelege depuis la photo
+     elle-même (moteur image→texte côté client), en Vorschlag que
+     l'humain confirme — jamais un montant définitif sans lui (34).
+   · (3) Vérification d'adresses RÉELLES (cahier §7) : les adresses
+     saisies (Baustellen, Kraftstoff) se vérifient contre la base
+     d'adresses allemande (OpenStreetMap/Nominatim, sans clé), avec
+     cache — ✓ vérifiée / ⚠ introuvable.
+   · (5) Chaîne AZK AUTOMATIQUE : le NEU d'un mois devient tout seul le
+     Vormonat du mois suivant sur le Nachweis — le champ reste éditable
+     (l'humain peut corriger, rien d'automatique n'est définitif).
+   · (6) Distance Unterkunft AUTOMATIQUE : km calculés entre l'adresse
+     du logement et celle de sa Baustelle (géocodage + distance
+     routière estimée), bouton « berechnen », champ toujours éditable.
+   Non retenus pour l'instant : app mobile Capacitor (1) et réactivation
+   Supabase (4) — sur signal de Wilfrid.]

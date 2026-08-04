@@ -14,7 +14,7 @@ import { sGet, sSet } from "../../../lib/storage.js";
 import { maByName } from "../../../lib/lohn.js";
 import { FUNKTIONS_KATALOG, ZEIT_KATEGORIEN } from "../../../lib/funktionen.js";
 import { queryClient } from "../../../data/queryClient.js";
-import { nachweisMonat, kategorienAusDaten } from "../nachweis.js";
+import { nachweisMonat, kategorienAusDaten, azkVormonatAuto } from "../nachweis.js";
 
 const NACHWEIS_KEY = "state:nachweis"; // { `${maId}|${monat}`: { azkVormonat } }
 const fh = (h) => (h ? (Math.round(h * 100) / 100).toLocaleString("de-DE") : "—");
@@ -34,8 +34,20 @@ export default function NachweisTab({ einsaetze, sd, toast }) {
   });
   const quellen = useMemo(() => q.data || { antraege: [], verwaltung: {}, merk: {} }, [q.data]);
   const merkKey = ma ? `${ma.id}|${monat}` : null;
-  const azkVormonat = merkKey != null && quellen.merk[merkKey] != null
-    ? +quellen.merk[merkKey].azkVormonat || 0 : 0;
+  // Wortlaut 47.5 : la chaîne est AUTOMATIQUE — le NEU du mois précédent
+  // nourrit le Vormonat de celui-ci. Une saisie manuelle mémorisée garde
+  // la priorité et arrête la remontée.
+  const handWert = merkKey != null && quellen.merk[merkKey] != null
+    ? +quellen.merk[merkKey].azkVormonat || 0 : null;
+  const autoWert = useMemo(() => {
+    if (!ma || handWert != null) return null;
+    const kategorienVon = (m) => kategorienAusDaten({ monat: m, ma,
+      antraege: quellen.antraege || [],
+      schulungen: (quellen.verwaltung && quellen.verwaltung.schulungen) || [] });
+    return azkVormonatAuto({ monat, name: ma.name, sd, einsaetze,
+      kategorienVon, merk: quellen.merk || {}, maId: ma.id });
+  }, [ma, monat, sd, einsaetze, quellen, handWert]);
+  const azkVormonat = handWert != null ? handWert : (autoWert || 0);
 
   const setVormonat = async (v) => {
     if (!merkKey) return;
@@ -77,9 +89,11 @@ export default function NachweisTab({ einsaetze, sd, toast }) {
             <select className="inp" value={monat} onChange={(e) => setMonat(e.target.value)}>
               {monate.map((m) => <option key={m} value={m}>{monthLabel(m)}</option>)}
             </select>
-            <label className="fns">{tt("AZK Vormonat (h)")}{" "}
+            <label className="fns" title={tt("Kette automatisch: das NEU des Vormonats fließt hierher; eine Hand-Eingabe hat Vorrang")}>
+              {tt("AZK Vormonat (h)")}{" "}
               <input className="inp" style={{ width: 90 }} type="number" step="0.5" value={azkVormonat}
-                onChange={(e) => setVormonat(e.target.value)} disabled={!ma} /></label>
+                onChange={(e) => setVormonat(e.target.value)} disabled={!ma} />
+              {handWert == null && ma && <span className="wchip blue" style={{ marginLeft: 4 }}>{tt("automatisch")}</span>}</label>
           </div>
 
           {!ma && <div className="hint" style={{ marginTop: 10 }}>{tt("Bitte einen Mitarbeiter wählen.")}</div>}

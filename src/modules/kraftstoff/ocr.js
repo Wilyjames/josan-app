@@ -32,3 +32,16 @@ export async function erkenneBetrag(bild) {
     return null; // silencieux : la saisie manuelle du MA fait foi
   }
 }
+
+/** MULTI-TICKETS (Wortlaut 47.2 / cahier §7 « OCR multi-tickets et
+ *  Multitank ») : chaque photo est lue séparément, la somme fait le
+ *  Vorschlag. { betraege:[…|null], summe:number|null } — null si aucune
+ *  lecture n'a abouti, jamais un zéro inventé. */
+export async function erkenneSumme(bilder) {
+  const betraege = [];
+  for (const b of bilder || []) betraege.push(await erkenneBetrag(b));
+  const gelesen = betraege.filter((x) => x != null);
+  const summe = gelesen.length
+    ? Math.round(gelesen.reduce((s, x) => s + x, 0) * 100) / 100 : null;
+  return { betraege, summe };
+}

@@ -9,7 +9,7 @@ import { tt } from "../../../i18n.js";
 import { euro, tsLabel, uid } from "../../../lib/format.js";
 import { prepFile, saveFile } from "../../../lib/files.js";
 import { statusInfo, belegFehlt, belegDifferenz, routenPunkte } from "../logic.js";
-import { erkenneBetrag } from "../ocr.js";
+import { erkenneSumme } from "../ocr.js";
 import { useKraftstoff } from "../hooks.js";
 import TransaktionsChat from "./TransaktionsChat.jsx";
 
@@ -22,7 +22,9 @@ const BEWEGUNG_LABEL = {
 };
 
 function BelegUpload({ anfrage, onEinreichen, toast }) {
-  const [foto, setFoto] = useState(null);      // { name, type, data }
+  // Wortlaut 47.2 : PLUSIEURS tickets par demande (Multitank) — chaque
+  // photo est lue par l'OCR, la somme fait le Vorschlag.
+  const [fotos, setFotos] = useState([]);      // [{ name, type, data }]
   const [betrag, setBetrag] = useState("");
   const [ocr, setOcr] = useState(null);        // montant lu — SEULEMENT affiché
   const [ocrLaeuft, setOcrLaeuft] = useState(false);
@@ -38,15 +40,18 @@ function BelegUpload({ anfrage, onEinreichen, toast }) {
   const [kmStand, setKmStand] = useState("");
 
   const fotoWaehlen = async (ev) => {
-    const f = ev.target.files && ev.target.files[0];
+    const files = [...(ev.target.files || [])];
     ev.target.value = "";
-    if (!f) return;
+    if (!files.length) return;
     try {
-      const pf = await prepFile(f, 1600);
-      setFoto(pf); setOcr(null); setOcrLaeuft(true);
-      // OCR en arrière-plan (tesseract.js lazy) — silencieux en cas d'échec,
-      // le montant lu n'est JAMAIS substitué à la saisie du MA.
-      erkenneBetrag(pf.data).then((b) => { setOcr(b); setOcrLaeuft(false); });
+      const neue = [];
+      for (const f of files) neue.push(await prepFile(f, 1600));
+      const alle = [...fotos, ...neue];
+      setFotos(alle); setOcr(null); setOcrLaeuft(true);
+      // OCR en arrière-plan (tesseract.js lazy) — chaque ticket est lu, la
+      // SOMME fait le Vorschlag ; silencieux en cas d'échec, le montant lu
+      // n'est JAMAIS substitué à la saisie du MA.
+      erkenneSumme(alle.map((x) => x.data)).then((r) => { setOcr(r.summe); setOcrLaeuft(false); });
     } catch (err) { toast && toast(err.message, "err"); }
   };
 
@@ -55,10 +60,13 @@ function BelegUpload({ anfrage, onEinreichen, toast }) {
     if (!(b >= 0)) { toast && toast(tt("Betrag angeben"), "warn"); return; }
     setBusy(true);
     try {
-      let dateiId = null;
-      if (foto) { dateiId = uid(); await saveFile(dateiId, foto); }
+      // Tous les tickets sont sauvés — le premier porte l'id historique,
+      // les suivants voyagent dans dateiIds (multi-PDF du Bloc 4.2).
+      const ids = [];
+      for (const f of fotos) { const id = uid(); await saveFile(id, f); ids.push(id); }
       const r = await onEinreichen({
-        transaktionId: anfrage.transaktion.id, dateiId,
+        transaktionId: anfrage.transaktion.id,
+        dateiId: ids[0] || null, dateiIds: ids.slice(1),
         belegBetrag: b, ocrBetrag: ocr,
         baustellen: belegOpt.filter((o) => served.has(o.schichtId)),
         trajektReal: trajekt, kmStand,
@@ -75,11 +83,17 @@ function BelegUpload({ anfrage, onEinreichen, toast }) {
     <div className="kf-beleg no-print">
       <div className="kf-beleg-h">🧾 <b>{tt("Tankbeleg fehlt")}</b> — {tt("bitte Foto + Betrag einreichen")}</div>
       <div className="kf-beleg-row">
-        {foto
-          ? <span className="kfs-upok">📷 {foto.name}
-              <button className="linkbtn del" onClick={() => { setFoto(null); setOcr(null); setOcrLaeuft(false); }}>✕</button></span>
-          : <button className="btn-ghost sm" onClick={() => ref.current && ref.current.click()}>📷 {tt("Beleg fotografieren")}</button>}
-        <input ref={ref} type="file" accept="image/*" capture="environment" style={{ display: "none" }} onChange={fotoWaehlen} />
+        {fotos.map((f, i) => (
+          <span key={i} className="kfs-upok">📷 {f.name}
+            <button className="linkbtn del" onClick={() => {
+              const rest = fotos.filter((_, j) => j !== i);
+              setFotos(rest); setOcr(null);
+              if (rest.length) { setOcrLaeuft(true);
+                erkenneSumme(rest.map((x) => x.data)).then((r2) => { setOcr(r2.summe); setOcrLaeuft(false); }); }
+            }}>✕</button></span>))}
+        <button className="btn-ghost sm" onClick={() => ref.current && ref.current.click()}>
+          📷 {fotos.length ? tt("weiteren Beleg hinzufügen") : tt("Beleg fotografieren")}</button>
+        <input ref={ref} type="file" accept="image/*" capture="environment" multiple style={{ display: "none" }} onChange={fotoWaehlen} />
       </div>
       {belegOpt.length > 0 && (
         <div className="kf-beleg-row" style={{ flexDirection: "column", alignItems: "stretch", gap: 4 }}>
@@ -102,7 +116,7 @@ function BelegUpload({ anfrage, onEinreichen, toast }) {
         <input className="inp kf-betrag" type="number" step="0.01" min="0" inputMode="decimal"
           value={betrag} placeholder={tt("Betrag €")} onChange={(e) => setBetrag(e.target.value)} />
         {ocrLaeuft && <span className="kf-ocr laeuft">🔍 {tt("Beleg wird gelesen …")}</span>}
-        {!ocrLaeuft && ocr != null && <span className="kf-ocr">🔍 {tt("Erkannt:")} {euro(ocr)}</span>}
+        {!ocrLaeuft && ocr != null && <span className="kf-ocr">🔍 {tt("Erkannt:")} {euro(ocr)}{fotos.length > 1 ? ` (${fotos.length} ${tt("Tickets")})` : ""}</span>}
         <button className="btn-prim kf-beleg-send" disabled={busy || !String(betrag).trim()} onClick={senden}>
           {busy ? tt("Wird gesendet …") : tt("Beleg senden")}
         </button>

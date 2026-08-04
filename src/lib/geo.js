@@ -72,3 +72,14 @@ export function naehe(maAddr,bAddr){
   return{stufe:null,grund:""};
 }
 export const NAEHE_BONUS={nah:40,mittel:15,fern:-8};
+
+// ---- Vérification d'adresse RÉELLE (Wortlaut 47.3, cahier §7) ----
+// « adresses allemandes réelles vérifiées » : l'adresse se contrôle contre
+// OpenStreetMap. ✓ geprüft / ⚠ nicht gefunden — JAMAIS un blocage : une
+// adresse de chantier peut être plus neuve que la carte, l'humain tranche.
+export async function adressePruefen(adresse){
+  const q=clean(adresse);
+  if(!q)return{status:"leer"};
+  const g=await geocode(q);
+  return g?{status:"geprueft",lat:g.lat,lon:g.lon}:{status:"unbekannt"};
+}

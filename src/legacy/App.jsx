@@ -1143,8 +1143,8 @@ function Dispo(props){
           <FuhrparkBereich view={view} mitarbeiter={data.stammdaten.mitarbeiter} data={data} toast={props.toast} drole={drole}/>}
         {/* Cahier §9 (Bloc 3) : Unterkunft + Fahrgemeinschaft. */}
         {view==="unterkunft"&&<UnterkunftBereich mitarbeiter={data.stammdaten.mitarbeiter}
-          baustellen={aktiveBaustellenNamen(data.weeks)} toast={props.toast}
-          akteur={DROLE_LABEL[drole]||"Verwaltung"}/>}
+          baustellen={aktiveBaustellenNamen(data.weeks)} baustellenAdr={data.stammdaten.baustellenAdr||{}}
+          toast={props.toast} akteur={DROLE_LABEL[drole]||"Verwaltung"}/>}
         {view==="fahrgemeinschaft"&&<FahrgemeinschaftBereich mitarbeiter={data.stammdaten.mitarbeiter}
           baustellen={aktiveBaustellenNamen(data.weeks)} toast={props.toast}
           akteur={DROLE_LABEL[drole]||"Einsatzplanung"}/>}
@@ -3128,18 +3128,38 @@ function KraftstoffView({data,week,fuelwk,setFuelwk,toast,drole,setStammdaten,an
       </div>}
     </Sec></>}
     {seg==="adressen"&&<Sec n="📍" t="BAUSTELLEN-ADRESSEN"
-      sub="Vollständige Adresse je Baustelle (Straße, PLZ, Ort) → genauere km-Schätzung. Gilt für ALLE Wochen, auch künftige.">
+      sub="Vollständige Adresse je Baustelle (Straße, PLZ, Ort) → genauere km-Schätzung. Gilt für ALLE Wochen, auch künftige. Prüfen = Abgleich mit der echten deutschen Adressbasis (OpenStreetMap) — Wortlaut 47.">
       {baustellen.length?<div className="table-scroll"><table className="tbl">
-        <thead><tr><th>{tt("Baustelle")}</th><th>{tt("Vollständige Adresse (Straße Nr., PLZ Ort)")}</th><th className="r">{tt("Einsätze")}</th></tr></thead>
+        <thead><tr><th>{tt("Baustelle")}</th><th>{tt("Vollständige Adresse (Straße Nr., PLZ Ort)")}</th><th>{tt("Prüfung")}</th><th className="r">{tt("Einsätze")}</th></tr></thead>
         <tbody>{baustellen.map(b=>(<tr key={b.name}>
           <td className="b">{b.name}</td>
           <td><input className="inp cell" defaultValue={(sd.baustellenAdr||{})[b.name]||""} placeholder="z. B. Bahnhofstr. 1, 67655 Kaiserslautern"
             onBlur={e=>{if(clean(e.target.value)!==clean((sd.baustellenAdr||{})[b.name]))setAdr(b.name,e.target.value);}}/></td>
+          <td><AdressePruefChip adresse={(sd.baustellenAdr||{})[b.name]||""}/></td>
           <td className="r fns">{b.count}</td></tr>))}</tbody></table></div>
         :<Empty>{tt("Noch keine Baustellen — zuerst einen Einsatzplan importieren.")}</Empty>}
       <div className="hint" style={{marginTop:8}}>{tt("Genutzt für die km-Berechnung (Wohnort Mitarbeiter → Baustelle, Hin & Rück). Je genauer die Adresse, desto genauer der Kraftstoff. Eine für eine Woche gesetzte Kasten-Adresse hat Vorrang.")}</div>
     </Sec>}
   </div>);
+}
+
+// ---------- Adresse prüfen (Wortlaut 47.3) : ✓ echte Adresse / ⚠ nicht gefunden ----------
+// Jamais un blocage : une adresse de chantier peut être plus neuve que la
+// carte — l'humain garde le dernier mot, le chip DIT seulement ce qu'il sait.
+function AdressePruefChip({adresse}){
+  const[st,setSt]=useState(null); // null | "laeuft" | "geprueft" | "unbekannt" | "leer"
+  const pruefen=async()=>{setSt("laeuft");
+    try{const{adressePruefen}=await import("../lib/geo.js");
+      setSt((await adressePruefen(adresse)).status);}
+    catch{setSt("unbekannt");}};
+  if(!clean(adresse))return<span className="fns">—</span>;
+  return(<span className="no-print">
+    {st==="geprueft"&&<span className="wchip green" title={tt("In der echten Adressbasis (OpenStreetMap) gefunden")}>✓ {tt("geprüft")}</span>}
+    {st==="unbekannt"&&<span className="wchip amber" title={tt("Nicht gefunden — Adresse prüfen oder sie ist neuer als die Karte")}>⚠ {tt("nicht gefunden")}</span>}
+    {st==="laeuft"&&<span className="fns">…</span>}
+    {(st==null)&&<button className="linkbtn" onClick={pruefen}>🌍 {tt("prüfen")}</button>}
+    {(st==="geprueft"||st==="unbekannt")&&<button className="linkbtn" style={{marginLeft:4}} onClick={pruefen}>↻</button>}
+  </span>);
 }
 
 // ---------- MATERIAL: Woche bearbeiten · Verlauf · Bestand & Rückgabe-Radar ----------

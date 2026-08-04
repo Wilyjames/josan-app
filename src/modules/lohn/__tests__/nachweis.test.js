@@ -11,7 +11,7 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { normSd } from "../../../lib/lohn.js";
-import { nachweisMonat, kategorienAusDaten, NACHWEIS_SAETZE_STANDARD, vmaRegel } from "../nachweis.js";
+import { nachweisMonat, kategorienAusDaten, azkVormonatAuto, NACHWEIS_SAETZE_STANDARD, vmaRegel } from "../nachweis.js";
 import { statusWirkung } from "../../../lib/lohn.js";
 
 const MONTAG = new Date("2026-08-10T00:00:00.000Z").toISOString(); // lundi 10.08.2026
@@ -249,5 +249,43 @@ describe("l'Überzeit sur le Nachweis — deux régimes, jamais les deux (Wortla
     const n = nachweisMonat({ monat: "2026-08", name: "Lili Muster", sd: sdUz, einsaetze: wenig, azkVormonat: 60 });
     expect(n.lohnkosten.zuschlaege.uez.stunden).toBe(0);
     expect(n.azk.abbau, "50 h reprises du compte, comme toujours").toBe(50);
+  });
+});
+
+describe("la chaîne AZK AUTOMATIQUE — le NEU d'hier nourrit le Vormonat d'aujourd'hui (47.5)", () => {
+  // Juillet : 12 jours de 7,5 h = 90 h sur 80 h → NEU +10.
+  const juli = ["2026-06-29T00:00:00.000Z", "2026-07-06T00:00:00.000Z", "2026-07-13T00:00:00.000Z"]
+    .flatMap((monday) => [0, 1, 2, 3].map((tag) => ({
+      name: "Lili Muster", monday, tag, funktion: "100 SI",
+      von: "07:00", bis: "15:00", net: 450, baustelle: "Speyer Bf",
+      wirk: statusWirkung(""), uhrzeit: "07:00-15:00",
+    }))).filter((e) => {
+      const d = new Date(e.monday); d.setDate(d.getDate() + e.tag);
+      return d.toISOString().slice(0, 7) === "2026-07";
+    });
+
+  it("août lit tout seul le NEU de juillet ; une saisie manuelle a priorité", () => {
+    const auto = azkVormonatAuto({ monat: "2026-08", name: "Lili Muster", sd,
+      einsaetze: juli, merk: {}, maId: "m1" });
+    // juillet : heures faites − 80 de Soll → NEU = ist − 80 (chaîne depuis 0)
+    const juliN = nachweisMonat({ monat: "2026-07", name: "Lili Muster", sd, einsaetze: juli, azkVormonat: 0 });
+    expect(auto, "① le NEU de juillet, sans recopie humaine").toBe(juliN.azk.neu);
+    const hand = azkVormonatAuto({ monat: "2026-08", name: "Lili Muster", sd,
+      einsaetze: juli, merk: { "m1|2026-08": { azkVormonat: 42 } }, maId: "m1" });
+    expect(hand, "② la main garde le dernier mot").toBe(42);
+  });
+
+  it("un mois VIDE laisse passer le solde — le compte ne fond pas tout seul", () => {
+    // Rien en juillet ; juin mémorisé à 7 → août doit lire 7, pas 7 − 80.
+    const auto = azkVormonatAuto({ monat: "2026-08", name: "Lili Muster", sd,
+      einsaetze: [], merk: { "m1|2026-07": { azkVormonat: 7 } }, maId: "m1" });
+    const juliLeer = nachweisMonat({ monat: "2026-07", name: "Lili Muster", sd, einsaetze: [], azkVormonat: 7 });
+    expect(juliLeer.zeilen).toHaveLength(0);
+    expect(auto, "le solde traverse le mois non tenu").toBe(7);
+  });
+
+  it("la remontée est bornée — pas de récursion sans fond", () => {
+    expect(azkVormonatAuto({ monat: "2026-08", name: "Lili Muster", sd,
+      einsaetze: [], merk: {}, maId: "m1", tiefe: 3 })).toBe(0);
   });
 });
