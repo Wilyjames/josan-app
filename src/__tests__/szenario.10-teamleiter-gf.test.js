@@ -236,12 +236,12 @@ describe("Szenario 10B — Teamleiter × terrain : l'incident", () => {
     });
     for (const m of [ANNA, FRANCK]) {
       await verwaltungRepository.funktionenSetzen(m.id, ["150 SA"]);
-      await verwaltungRepository.dokumentSpeichern({
+      await verwaltungRepository.dokumentSpeichern({ pruefung: { status: "geprueft", wer: "Verwaltung" }, 
         mitarbeiterId: m.id, typId: typ.id, ablaufAm: "2020-01-01",
       });
     }
     await verwaltungRepository.funktionenSetzen(BERND.id, ["150 SA"]);
-    await verwaltungRepository.dokumentSpeichern({
+    await verwaltungRepository.dokumentSpeichern({ pruefung: { status: "geprueft", wer: "Verwaltung" }, 
       mitarbeiterId: BERND.id, typId: typ.id, ablaufAm: inTagen(300),
     });
     const vw = await verwaltungRepository.uebersicht();

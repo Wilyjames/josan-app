@@ -771,3 +771,26 @@ docs/MISSION-BLOECKE.md, BLOC 3.)
    jamais été supprimées (routes vivantes) — harmonie garantie : menus
    séparés et onglets lisent les MÊMES magasins. RÈGLE : ne plus jamais
    retirer une entrée de menu existante sans ordre explicite de Wilfrid.]
+
+« dans baustelle ohne Ln / BAUSTELLEN­BOXEN OHNE LN · les vorschlag ne se font que sur les LN deja upload..comment est ce qe le systeme peut faire un vorschlag alors que le ln n existe pas?. et quand le mitarbeiter de son cote (le sakra) upload un LN met le zeitraum etc..ca doit etre gepruft par le LNmanager ets il accepte le prüfung le leistang nachweis est zugeordnet au chantier dan tout sont zeitraum » (04.08.2026)
+
+[→ (61) LN : PAS DE VORSCHLAG SANS UPLOAD — ZEITRAUM PAR LE SAKRA —
+   ZUORDNUNG SUR TOUT LE ZEITRAUM À L'ACCEPTATION.
+   1. Dans « Baustellenboxen ohne LN », un Vorschlag ne peut naître que
+      d'un LN déjà uploadé ; une box sans aucun LN n'affiche PAS de
+      Vorschlag — elle attend l'upload du Sakra.
+   2. Le Sakra, en uploadant son LN, saisit le ZEITRAUM (von–bis) du
+      Leistungsnachweis.
+   3. Le LN-Manager prüft ; quand il ACCEPTE, le LN est zugeordnet au
+      chantier sur TOUT son Zeitraum — chaque jour couvert reçoit le
+      haken LN, pas seulement le jour de la clé.]
+
+« pouquoi est ce que la planification est tjrs limiter au KW 40? je t ai dit que tout doit etre unbegrenz...pourkoi l ubersicht s arrete au kw40? » (04.08.2026)
+
+[→ (62) LA WOCHEN-ÜBERSICHT OFFRE LE FUTUR SANS FIN.
+   Constat : aucune limite codée — l'Übersicht ne listait que les
+   semaines DÉJÀ CRÉÉES (la dernière était KW 40). Correction : après
+   la dernière semaine existante, l'Übersicht affiche les semaines
+   futures en continu comme lignes à créer (un clic crée la semaine et
+   l'ouvre), avec « weitere Wochen » pour étendre encore — unbegrenzt,
+   sans jamais tout charger d'un coup (Bloc 4).]

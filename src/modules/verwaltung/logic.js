@@ -65,6 +65,23 @@ export function statusInfo(status) {
   }
 }
 
+// ---------- Prüfung des documents (Bloc 9, mission 48) ----------
+//  « Chaque document doit avoir : … personne ayant vérifié ; date de
+//  vérification. » et « non contrôlé / ambigu / invalide » BLOQUENT.
+//  Bestandsschutz (même recette que la porte de confirmation) : un document
+//  saisi AVANT le Stichtag vaut geprüft — sinon la mise en service aurait
+//  bloqué toute l'entreprise d'un coup. Un document NOUVEAU reste
+//  « ungeprueft » (bloquant) tant que la Verwaltung ne l'a pas contrôlé.
+export const PRUEF_STICHTAG = "2026-08-04";
+export const PRUEF_STATUS = ["geprueft", "unklar", "ungueltig"];
+export const PRUEF_LABEL = { geprueft: "geprüft", unklar: "unklar", ungueltig: "ungültig",
+  ungeprueft: "noch nicht kontrolliert" };
+export function dokumentPruefung(d) {
+  if (d && d.pruefung && PRUEF_STATUS.includes(d.pruefung.status)) return d.pruefung.status;
+  if (d && String(d.createdAt || "").slice(0, 10) < PRUEF_STICHTAG) return "geprueft"; // Bestand
+  return "ungeprueft";
+}
+
 // ---------- Voraussetzung & planbar (miroir mitarbeiter_planbar_setzen) ----------
 /** Le type est-il une Voraussetzung pour au moins une des funktionen du MA ? */
 export function istVoraussetzung(typ, funktionen) {
@@ -116,15 +133,20 @@ export function maPlanbar(maDokumente, dokumentTypen, funktionen, now = new Date
     const t = typById.get(d.typId);
     if (!t || !istVoraussetzung(t, funktionen)) continue;
     const gueltig = !d.ablaufAm || tageBis(d.ablaufAm, now) >= 0;
+    // Bloc 9 : un document ne SATISFAIT la Voraussetzung que s'il est valable
+    // ET contrôlé (geprüft). « non contrôlé / unklar / ungültig » bloquent.
+    const pruef = dokumentPruefung(d);
+    const zaehlt = gueltig && pruef === "geprueft";
     const bisher = jeTyp.get(d.typId);
-    // on garde l'exemplaire valable s'il en existe un ; sinon le plus récent
-    if (!bisher || (gueltig && !bisher.gueltig)
-      || (gueltig === bisher.gueltig && String(d.ablaufAm || "") > String(bisher.dok.ablaufAm || "")))
-      jeTyp.set(d.typId, { dok: d, gueltig, typName: t.name });
+    // on garde l'exemplaire qui SATISFAIT s'il existe ; sinon le plus récent
+    if (!bisher || (zaehlt && !bisher.zaehlt)
+      || (zaehlt === bisher.zaehlt && String(d.ablaufAm || "") > String(bisher.dok.ablaufAm || "")))
+      jeTyp.set(d.typId, { dok: d, gueltig, pruef, zaehlt, typName: t.name });
   }
   const gruende = [...jeTyp.values()]
-    .filter((x) => !x.gueltig)
-    .map((x) => ({ dokumentId: x.dok.id, typName: x.typName }));
+    .filter((x) => !x.zaehlt)
+    .map((x) => ({ dokumentId: x.dok.id, typName: x.typName,
+      ...(x.gueltig ? { pruef: x.pruef } : {}) }));
   // Régime strict : un type EXIGÉ pour ses fonctions dont aucun exemplaire
   // n'existe bloque aussi. Le motif dit « fehlt » pour qu'on sache quoi faire.
   if (dokumentRegel(einstellungen) === "auch_fehlend") {

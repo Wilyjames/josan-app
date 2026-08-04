@@ -50,7 +50,7 @@ import { SakraLnBereich, LnManagementView, seedeDemoLn, seedeDemoLnManagement, s
 import { MaChatSchichten, seedeDemoChat, chatRepository } from "../modules/chat/index.js";
 import { BaustellenPostfach, seedeDemoDateien } from "../modules/dateien/index.js";
 import { FuhrparkBereich, FuhrparkWaechter, FahrzeugProtokollSheet, useFuhrpark, fuehrerscheinStatus } from "../modules/fuhrpark/index.js";
-import { VerwaltungBereich, seedeDemoVerwaltung } from "../modules/verwaltung/index.js";
+import { VerwaltungBereich, seedeDemoVerwaltung, useVerwaltung, maPlanbar, funktionenVon, PRUEF_LABEL } from "../modules/verwaltung/index.js";
 // Cahier §9 (Bloc 3) : les deux modules qui n'existaient pas.
 import { UnterkunftBereich, unterkunftRepository, UNTERKUNFT_QK, maUnterkunftAm } from "../modules/unterkunft/index.js";
 import { FahrgemeinschaftBereich } from "../modules/fahrgemeinschaft/index.js";
@@ -851,13 +851,12 @@ function WeekPicker({data,wi,setWi}){
     <button onClick={()=>setWi(Math.max(0,wi-1))} disabled={wi===0}>‹</button>
     <select value={wi} onChange={e=>setWi(+e.target.value)}>
       {data.weeks.map((w,i)=><option key={w.tag} value={i}>{weekLabel(w)}</option>)}</select>
-    <button onClick={()=>setWi(Math.min(data.weeks.length-1,wi+1))} disabled={wi===data.weeks.length-1}>›</button>
-    {/* Bloc 4 (mission 48) : « sélection de période » — sauter directement à
-        la semaine qui contient une date, même à des années de distance. */}
-    <input type="date" className="no-print" style={{width:132}} title={tt("Zu Datum springen")}
-      onChange={e=>{const d=revDate(e.target.value);if(!d)return;
-        const i=weekIndexForDate(data,d);if(i>=0)setWi(i);}}/></div>);
+    <button onClick={()=>setWi(Math.min(data.weeks.length-1,wi+1))} disabled={wi===data.weeks.length-1}>›</button></div>);
 }
+// n°60/62 (04.08, capture de Wilfrid) : le 2ᵉ champ de date ajouté à côté du
+// sélecteur KW est RETIRÉ — « tu dois effacer une des dates et garder une
+// date ». UNE seule navigation : les flèches + le sélecteur KW. Le futur
+// sans fin vit dans la Wochen-Übersicht (colonnes ＋ KW cliquables).
 
 // ================================================================
 // DISPO — Sidebar mit Gruppen
@@ -1132,7 +1131,8 @@ function Dispo(props){
         {view==="cockpit"&&<Cockpit {...props} goto={(v,i)=>{if(i!=null)setWi(i);go(v);}}/>}
         {view==="monat"&&<MonatView {...props}/>}
         {view==="plan"&&<PlanEdit {...props} week={week} planZiel={planZiel}/>}
-        {view==="quartal"&&<QuartalView data={data} openWeek={(i)=>{setWi(i);go("plan");}}/>}
+        {view==="quartal"&&<QuartalView data={data} openWeek={(i)=>{setWi(i);go("plan");}}
+          anlegen={props.addWeek?(mon)=>{props.addWeek(mon);go("plan");}:null}/>}
         {view==="bilanz"&&(week?<Bilanz week={week} sd={data.stammdaten} drole={drole}/>:<Empty>{tt("Keine Woche vorhanden.")}</Empty>)}
         {view==="fuel"&&<KraftstoffFuelView {...props} week={week} drole={drole}/>}
         {view==="material"&&<MaterialView {...props} week={week} drole={drole}
@@ -1483,6 +1483,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   // Gemeinsame Material-Stammdaten/QR-Quelle: Planung, Bestand und Scanner
   // verwenden dieselben Artikel-IDs. Freie Altwerte bleiben sichtbar.
   const planMat=useMaterial();
+  const vw=useVerwaltung(); // Bloc 9 : documents obligatoires -> verrou de planification
   const matCatalog=useMemo(()=>[...new Set([
     ...(planMat.inventar||[]).map(a=>clean(a.name)),
     ...(data.weeks||[]).flatMap(w=>(w.blocks||[]).flatMap(b=>(b.mat||[]).map(m=>clean(m.name)))),
@@ -1621,7 +1622,8 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     const p=letzterTagMitTeam(b,d);
     if(p<0){toast(tt("Kein vorheriger Tag mit Team in dieser Baustelle."),"warn");return;}
     let namen=[];
-    mut(w=>{namen=teamVomVortagAnwenden(w.blocks[bi],p,d);});
+    // Bloc 9 : le Vorschlag ne propose pas un MA bloqué par ses documents.
+    mut(w=>{namen=teamVomVortagAnwenden(w.blocks[bi],p,d,{darfName:(n,fn)=>!planbarGrund(n,fn)});});
     namen.forEach(nm=>{const id=maByName(data.stammdaten,nm)?.id;if(!id)return;
       const key=`${week.tag}:${bi}:${d}:${id}`;
       if(zuweisNotifiziert.current.has(key))return;
@@ -1692,6 +1694,8 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     const block=week.blocks[bi];if(!block)return;
     const originalTitel=clean((block.titles||[]).find(Boolean));
     const titel=originalTitel||`${tt("Baustelle")} ${bi+1}`;
+    // Wortlaut 40 (réaffirmé le 04.08) : suppression manuelle = TOUT est
+    // exclu, dans toute l'application — la cascade complète, toujours.
     const plan=baustellenLoeschplan(data.weeks,{weekTag:week.tag,bi,baustelle:originalTitel});
     const details=`${titel}\n\n${plan.refs.length} ${tt("Baustellenkasten")} · Material/QR · Rückgaben · LN · Dateien · Zuordnungen · Benachrichtigungen\n\n${tt("Diese Löschung betrifft die ganze Anwendung und kann nur über ein Backup wiederhergestellt werden.")}`;
     if(!confirm(`${tt("Baustelle wirklich vollständig löschen?")}\n\n${details}`))return;
@@ -1803,7 +1807,22 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       titel:"Aus Schicht entfernt",
       text:`${baustelle} · ${tt(DAYS[d])} — du bist für diesen Einsatz NICHT mehr eingeplant.`,
       ziel:{tab:"plan",wi,weekTag:week.tag,block:bi,tag:d}});};
+  // Bloc 9 (mission 48) : « le Mitarbeiter ne doit pas pouvoir être planifié »
+  // quand un document obligatoire est manquant/expiré/non contrôlé/unklar/
+  // ungültig. Appliqué ICI — le point de passage de TOUTE affectation
+  // (cellule, 1-Klick, Team vom Vortag) — pas seulement à l'affichage.
+  const planbarGrund=(name,funktion)=>{
+    const m=maByName(data.stammdaten,clean(name));if(!m)return null;
+    const docs=(vw.maDokumente||[]).filter(x=>x.mitarbeiterId===m.id);
+    const fn=clean(funktion)?[clean(funktion)]:funktionenVon(m,vw.maFunktionen);
+    const p=maPlanbar(docs,vw.dokumentTypen||[],fn);
+    if(p.planbar)return null;
+    return p.gruende.map(g=>g.typName+(g.fehlt?` (${tt("fehlt")})`:g.pruef?` (${tt(PRUEF_LABEL[g.pruef]||g.pruef)})`:` (${tt("abgelaufen")})`)).join(", ");
+  };
   const setP=(bi,pi,d,f,v)=>{
+    if(!nurLesen&&(f==="gemeldet"||f==="abgerechnet")&&clean(v)){
+      const grund=planbarGrund(v,week.blocks[bi]?.pers[pi]?.perDay[d]?.funktion);
+      if(grund){toast(`⛔ ${clean(v)} ${tt("kann nicht eingeplant werden")} — ${grund}`,"err");return;}}
     if(!nurLesen&&f==="gemeldet"){const id=maByName(data.stammdaten,clean(v))?.id;
       const alt=week.blocks[bi]?.pers[pi]?.perDay[d]?.gemeldet;
       if(clean(alt)&&clean(alt).toLowerCase()!==clean(v).toLowerCase())meldeEntfernt(bi,pi,d,alt);
@@ -2354,8 +2373,13 @@ function MonatView({data,ist}){
 }
 
 // ---------- QUARTAL-ÜBERSICHT (MA × Wochen) ----------
-function QuartalView({data,openWeek}){
+function QuartalView({data,openWeek,anlegen}){
   const[q,setQ]=useState("");
+  // n°62 (04.08) : « pourkoi l ubersicht s arrete au kw40? … tout doit etre
+  // unbegrenz » — après la dernière semaine existante, l'Übersicht OFFRE les
+  // semaines futures en continu : un clic crée la semaine et l'ouvre.
+  // « weitere Wochen » étend encore — sans fin, sans jamais tout charger.
+  const[zukunftN,setZukunftN]=useState(12);
   // Cahier §2 (Bloc 5.1) : « La planification ne doit plus être limitée à un
   // Quartal … théoriquement jusqu'à 100 ans … Les anciennes planifications
   // doivent être AUTOMATIQUEMENT ARCHIVÉES et rester consultables sans perte. »
@@ -2371,7 +2395,19 @@ function QuartalView({data,openWeek}){
     const names=[...new Set(weeks.flatMap(x=>x.E.map(e=>e.name)))].sort();
     const rows=names.map(name=>({name,cells:weeks.map(({E})=>{const m=E.filter(e=>e.name===name);
       return{count:m.length,net:m.reduce((s,e)=>s+e.net,0)};})}));
-    const totals=weeks.map(({E})=>({schichten:E.length}));return{weeks,rows,totals,archivAnzahl:archiv.length};},[data,mitArchiv,archivGrenze]);
+    const totals=weeks.map(({E})=>({schichten:E.length}));
+    // Les mondays futurs proposés : après la DERNIÈRE semaine existante (ou
+    // le lundi courant), en sautant celles qui existent déjà.
+    const vorhanden=new Set(data.weeks.map(w=>w.tag));
+    const letzter=data.weeks.length?revDate(data.weeks[data.weeks.length-1].monday):null;
+    const basis=letzter||(()=>{const t=today0();t.setDate(t.getDate()-((t.getDay()+6)%7));return t;})();
+    const zukunft=[];
+    for(let k=1;zukunft.length<zukunftN&&k<zukunftN+120;k++){
+      const m=new Date(basis.getTime()+k*7*86400000);
+      const tag=weekTagFor(m);
+      if(!vorhanden.has(tag))zukunft.push({monday:m,tag});
+    }
+    return{weeks,rows,totals,archivAnzahl:archiv.length,zukunft};},[data,mitArchiv,archivGrenze,zukunftN]);
   const rows=grid.rows.filter(r=>r.name.toLowerCase().includes(q.toLowerCase()));
   return(<div>
     <div className="plan-toolbar"><input className="inp search" placeholder={tt("Mitarbeiter suchen …")} value={q} onChange={e=>setQ(e.target.value)}/>
@@ -2382,14 +2418,25 @@ function QuartalView({data,openWeek}){
     <div className="matrix-scroll"><table className="matrix"><thead><tr><th className="stick">{tt("Mitarbeiter")}</th>
       {grid.weeks.map((x,i)=><th key={i} className="kwcol" onClick={()=>openWeek(x.i)}>
         KW{revDate(x.w.monday)?isoWeek(revDate(x.w.monday)):"?"}<small>{x.w.tag}</small></th>)}
+      {/* n°62 : le futur en continu — cliquer crée la semaine et l'ouvre. */}
+      {anlegen&&grid.zukunft.map(z=><th key={"z"+z.tag} className="kwcol" style={{opacity:.55}}
+        title={tt("Woche anlegen & öffnen")} onClick={()=>anlegen(isoDay(z.monday))}>
+        {tt("＋ KW")}{isoWeek(z.monday)}<small>{z.tag}</small></th>)}
+      {anlegen&&<th className="kwcol" style={{opacity:.7}} title={tt("Noch mehr zukünftige Wochen anzeigen — unbegrenzt")}
+        onClick={()=>setZukunftN(n=>n+12)}>… +12</th>}
       <th className="sumcol">{tt("Σ h")}</th></tr></thead>
     <tbody>{rows.map(row=>{const tot=row.cells.reduce((s,c)=>s+c.net,0);
       return<tr key={row.name}><td className="stick b">{row.name}</td>
         {row.cells.map((c,i)=><td key={i} className={`mcell ${c.count?"has":""}`} style={c.count?{background:heat(c.net)}:{}}>
           {c.count?<><b>{c.count}</b><span>{fmtH(c.net)}</span></>:""}</td>)}
+        {anlegen&&grid.zukunft.map(z=><td key={"z"+z.tag} className="mcell"/>)}
+        {anlegen&&<td className="mcell"/>}
         <td className="sumcol">{fmtH(tot)}</td></tr>;})}
       <tr className="totrow"><td className="stick">{tt("Σ Schichten")}</td>
-        {grid.totals.map((t,i)=><td key={i} className="mcell tot">{t.schichten||""}</td>)}<td className="sumcol"/></tr></tbody></table></div>
+        {grid.totals.map((t,i)=><td key={i} className="mcell tot">{t.schichten||""}</td>)}
+        {anlegen&&grid.zukunft.map(z=><td key={"z"+z.tag} className="mcell tot"/>)}
+        {anlegen&&<td className="mcell tot"/>}
+        <td className="sumcol"/></tr></tbody></table></div>
     {!rows.length&&<Empty>{grid.rows.length?tt("Keine Treffer."):tt("Noch keine Einsätze.")}</Empty>}</div>);
 }
 function heat(net){const h=net/60;const a=0.10+Math.min(0.45,h/70*0.45);return`rgba(185,154,86,${a.toFixed(2)})`;}

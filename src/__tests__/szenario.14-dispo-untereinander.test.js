@@ -155,7 +155,7 @@ describe("Szenario 14A — entre Dispo : les décisions qui se contredisent", ()
       name: "Bahnärztliche Untersuchung", voraussetzungFuerFunktionen: ["150 SA"],
     });
     await verwaltungRepository.funktionenSetzen(ANNA.id, ["150 SA"]);
-    await verwaltungRepository.dokumentSpeichern({
+    await verwaltungRepository.dokumentSpeichern({ pruefung: { status: "geprueft", wer: "Verwaltung" }, 
       mitarbeiterId: ANNA.id, typId: typ.id, ablaufAm: "2020-01-01",
     });
     let vw = await verwaltungRepository.uebersicht();
@@ -163,7 +163,7 @@ describe("Szenario 14A — entre Dispo : les décisions qui se contredisent", ()
       .map((x) => x.id), "⑦ la Verwaltung bloque").toContain(ANNA.id);
 
     // ⑧ …et le RENOUVELLEMENT débloque aussitôt, sans intervention d'un tiers
-    await verwaltungRepository.dokumentSpeichern({
+    await verwaltungRepository.dokumentSpeichern({ pruefung: { status: "geprueft", wer: "Verwaltung" }, 
       mitarbeiterId: ANNA.id, typId: typ.id, ablaufAm: inTagen(365),
     });
     vw = await verwaltungRepository.uebersicht();
@@ -365,7 +365,7 @@ describe("Szenario 14C — entre Dispo : les frontières", () => {
     const typ = await verwaltungRepository.dokumentTypSpeichern({
       name: "AU", kategorie: "medizinisch",
     });
-    await verwaltungRepository.dokumentSpeichern({
+    await verwaltungRepository.dokumentSpeichern({ pruefung: { status: "geprueft", wer: "Verwaltung" }, 
       mitarbeiterId: ANNA.id, typId: typ.id, dateiId: "f-au", ablaufAm: inTagen(14),
     });
     const fz = await fuhrparkRepository.speichern({ kennzeichen: "GG-JS 2", typ: "auto" });

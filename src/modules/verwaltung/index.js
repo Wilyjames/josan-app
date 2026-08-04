@@ -13,6 +13,7 @@ export {
   DOKUMENT_KATEGORIEN, DOKUMENT_STATUS, WARNUNG_STANDARD, KOSTEN_KATEGORIEN, KOSTEN_VERTEILUNG,
   tageBis, kategorieLabel, istMedizinisch, dokumentStatus, statusInfo,
   istVoraussetzung, maPlanbar, funktionenVon, nichtPlanbar, laeuftAbListe, dokumenteVon,
+  dokumentPruefung, PRUEF_STATUS, PRUEF_LABEL, PRUEF_STICHTAG,
   dokumentFehler, dokumentTypFehler,
   schulungFehler, schulungenKosten, schulungenAngereichert,
   urlaubRest, uebertragVerfaelltAm, uebertragGueltig, urlaubFehler,

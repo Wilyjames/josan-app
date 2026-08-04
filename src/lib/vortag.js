@@ -24,8 +24,11 @@ export function letzterTagMitTeam(block, d) {
 
 /** Applique le Vorschlag du jour p sur le jour d du MÊME bloc (déjà cloné
  *  par l'appelant). Ne touche QUE les cellules vides ; retourne les noms
- *  effectivement proposés (pour notifier). */
-export function teamVomVortagAnwenden(block, p, d) {
+ *  effectivement proposés (pour notifier). `darfName` (optionnel, Bloc 9) :
+ *  prédicat (name, funktion) — un MA bloqué par ses documents n'est pas
+ *  proposé (sa fonction vide est proposée quand même, la ligne reste à
+ *  pourvoir). */
+export function teamVomVortagAnwenden(block, p, d, { darfName = null } = {}) {
   const namen = [];
   (block.pers || []).forEach((pp) => {
     const von = pp.perDay[p]; const zu = pp.perDay[d];
@@ -34,7 +37,8 @@ export function teamVomVortagAnwenden(block, p, d) {
     const nameVon = clean(von.abgerechnet) || clean(von.gemeldet);
     if (!nameVon && !clean(von.funktion)) return;
     if (!clean(zu.funktion)) zu.funktion = von.funktion;
-    if (!clean(zu.gemeldet) && !clean(zu.abgerechnet) && nameVon) { zu.gemeldet = nameVon; namen.push(nameVon); }
+    if (!clean(zu.gemeldet) && !clean(zu.abgerechnet) && nameVon
+      && (!darfName || darfName(nameVon, clean(von.funktion)))) { zu.gemeldet = nameVon; namen.push(nameVon); }
   });
   return namen;
 }

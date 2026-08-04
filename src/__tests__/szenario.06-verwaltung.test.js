@@ -60,19 +60,19 @@ describe("Szenario 6A — Verwaltung : le dossier du personnel, seule", () => {
     await verwaltungRepository.funktionenSetzen(CARLA.id, ["150 SA"]);
 
     // ④ documents avec échéances
-    await verwaltungRepository.dokumentSpeichern({
+    await verwaltungRepository.dokumentSpeichern({ pruefung: { status: "geprueft", wer: "Verwaltung" }, 
       mitarbeiterId: ANNA.id, typId: bahnaerztlich.id, ablaufAm: inTagen(400),
     });
-    const annaSeh = await verwaltungRepository.dokumentSpeichern({
+    const annaSeh = await verwaltungRepository.dokumentSpeichern({ pruefung: { status: "geprueft", wer: "Verwaltung" }, 
       mitarbeiterId: ANNA.id, typId: sehtest.id, ablaufAm: inTagen(20), // ⑤ bientôt
     });
-    await verwaltungRepository.dokumentSpeichern({
+    await verwaltungRepository.dokumentSpeichern({ pruefung: { status: "geprueft", wer: "Verwaltung" }, 
       mitarbeiterId: BERND.id, typId: bahnaerztlich.id, ablaufAm: "2020-01-01", // ⑥ expiré
     });
-    await verwaltungRepository.dokumentSpeichern({
+    await verwaltungRepository.dokumentSpeichern({ pruefung: { status: "geprueft", wer: "Verwaltung" }, 
       mitarbeiterId: CARLA.id, typId: bahnaerztlich.id, ablaufAm: inTagen(300),
     });
-    await verwaltungRepository.dokumentSpeichern({
+    await verwaltungRepository.dokumentSpeichern({ pruefung: { status: "geprueft", wer: "Verwaltung" }, 
       mitarbeiterId: CARLA.id, typId: sehtest.id, ablaufAm: inTagen(300),
     });
 
@@ -198,7 +198,7 @@ describe("Szenario 6A — Verwaltung : le dossier du personnel, seule", () => {
       "Anna ne l'est pas : son document est absent, pas périmé").not.toContain(ANNA.id);
 
     // ⑯ accès médical — journalisé AU NOM de qui l'ouvre
-    const attest = await verwaltungRepository.dokumentSpeichern({
+    const attest = await verwaltungRepository.dokumentSpeichern({ pruefung: { status: "geprueft", wer: "Verwaltung" }, 
       mitarbeiterId: CARLA.id, typId: medizinTyp.id, ablaufAm: inTagen(90),
     });
     await verwaltungRepository.medizinischOeffnen({ dokumentId: attest.id, akteur: VW });
@@ -207,7 +207,7 @@ describe("Szenario 6A — Verwaltung : le dossier du personnel, seule", () => {
     expect(vw.medizinischZugriffe[0].akteur, "…nominative").toBe(VW);
 
     // ⑰ le document renouvelé rend Anna planifiable de nouveau
-    await verwaltungRepository.dokumentSpeichern({
+    await verwaltungRepository.dokumentSpeichern({ pruefung: { status: "geprueft", wer: "Verwaltung" }, 
       mitarbeiterId: ANNA.id, typId: sehtest.id, ablaufAm: inTagen(365),
     });
     vw = await verwaltungRepository.uebersicht();
@@ -216,7 +216,7 @@ describe("Szenario 6A — Verwaltung : le dossier du personnel, seule", () => {
     expect(gesperrt.map((x) => x.id), "…Bernd reste bloqué, son document est toujours périmé")
       .toContain(BERND.id);
     // et si on remet à jour le document de Bernd, il redevient planifiable
-    await verwaltungRepository.dokumentSpeichern({
+    await verwaltungRepository.dokumentSpeichern({ pruefung: { status: "geprueft", wer: "Verwaltung" }, 
       mitarbeiterId: BERND.id, typId: bahnaerztlich.id, ablaufAm: inTagen(365),
     });
     vw = await verwaltungRepository.uebersicht();
@@ -299,7 +299,7 @@ describe("Szenario 6B — Verwaltung × Mitarbeiter : le congé et l'arrêt", ()
     const auTyp = await verwaltungRepository.dokumentTypSpeichern({
       name: "Arbeitsunfähigkeitsbescheinigung", kategorie: "medizinisch",
     });
-    await verwaltungRepository.dokumentSpeichern({
+    await verwaltungRepository.dokumentSpeichern({ pruefung: { status: "geprueft", wer: "Verwaltung" }, 
       mitarbeiterId: ANNA.id, typId: auTyp.id, dateiId: "f-au", ablaufAm: inTagen(14),
     });
     const quellen = await datencenterRepository.quellen();
@@ -318,7 +318,7 @@ describe("Szenario 6B — Verwaltung × Mitarbeiter : le congé et l'arrêt", ()
       name: "Sehtest", voraussetzungFuerFunktionen: ["150 SA"],
     });
     await verwaltungRepository.funktionenSetzen(ANNA.id, ["150 SA"]);
-    await verwaltungRepository.dokumentSpeichern({
+    await verwaltungRepository.dokumentSpeichern({ pruefung: { status: "geprueft", wer: "Verwaltung" }, 
       mitarbeiterId: ANNA.id, typId: typ.id, ablaufAm: inTagen(10),
     });
     vw = await verwaltungRepository.uebersicht();

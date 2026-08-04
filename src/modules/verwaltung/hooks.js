@@ -46,6 +46,8 @@ export function useVerwaltung() {
       dokumentTypSpeichern: aktion((a) => verwaltungRepository.dokumentTypSpeichern(a)),
       dokumentSpeichern: aktion((a) => verwaltungRepository.dokumentSpeichern(a)),
       dokumentLoeschen: aktion((a) => verwaltungRepository.dokumentLoeschen(a)),
+      dokumentPruefen: aktion((a) => verwaltungRepository.dokumentPruefen(a)),
+      standardTypenSicherstellen: aktion(() => verwaltungRepository.standardTypenSicherstellen()),
       medizinischOeffnen: aktion((a) => verwaltungRepository.medizinischOeffnen(a)),
       schulungSpeichern: aktion((a) => verwaltungRepository.schulungSpeichern(a)),
       schulungLoeschen: aktion((a) => verwaltungRepository.schulungLoeschen(a)),

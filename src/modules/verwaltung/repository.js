@@ -104,10 +104,18 @@ const kv = {
       fname: dok.fname || null,
       notiz: clean(dok.notiz) || null,
     };
+    // Bloc 9 : la Verwaltung peut contrôler EN sauvegardant (checkbox
+    // « geprüft ») — sinon le document reste « noch nicht kontrolliert »
+    // et BLOQUE la planification jusqu'au contrôle.
+    const pruefung = dok.pruefung && ["geprueft", "unklar", "ungueltig"].includes(dok.pruefung.status)
+      ? { status: dok.pruefung.status, wer: clean(dok.pruefung.wer) || null,
+          am: new Date().toISOString(), notiz: clean(dok.pruefung.notiz) || null }
+      : undefined;
     const alt = dok.id && S.maDokumente.find((d) => d.id === dok.id);
     const neu = alt
-      ? { ...alt, ...felder }
-      : { id: dok.id || uid(), ...felder, deletedAt: null, createdAt: new Date().toISOString() };
+      ? { ...alt, ...felder, ...(pruefung ? { pruefung } : {}) }
+      : { id: dok.id || uid(), ...felder, ...(pruefung ? { pruefung } : {}),
+          deletedAt: null, createdAt: new Date().toISOString() };
     await sSet(VERWALTUNG_KEY, {
       ...S,
       maDokumente: alt ? S.maDokumente.map((d) => (d.id === neu.id ? neu : d)) : [...S.maDokumente, neu],
@@ -122,6 +130,53 @@ const kv = {
       maDokumente: S.maDokumente.map((d) => (d.id === id ? { ...d, deletedAt: new Date().toISOString() } : d)),
     });
     return { id };
+  },
+
+  /** Bloc 9 (mission 48) : le CONTRÔLE d'un document — « personne ayant
+   *  vérifié ; date de vérification ». status : geprueft | unklar | ungueltig.
+   *  unklar/ungueltig exigent un motif ; tout est tracé au Verlauf central. */
+  async dokumentPruefen({ id, status, akteur, notiz }) {
+    if (!["geprueft", "unklar", "ungueltig"].includes(status))
+      throw new Error("Unbekannter Prüf-Status");
+    if (status !== "geprueft" && !clean(notiz))
+      throw new Error("Motiv fehlt — warum ist das Dokument " + status + "?");
+    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const alt = S.maDokumente.find((d) => d.id === id && !d.deletedAt);
+    if (!alt) throw new Error("Dokument nicht gefunden");
+    const pruefung = { status, wer: clean(akteur) || null,
+      am: new Date().toISOString(), notiz: clean(notiz) || null };
+    await sSet(VERWALTUNG_KEY, { ...S,
+      maDokumente: S.maDokumente.map((d) => (d.id === id ? { ...d, pruefung } : d)) });
+    await spure({ aktion: "dokument_" + status, akteur: akteur || null,
+      vorher: (alt.pruefung && alt.pruefung.status) || "ungeprueft", nachher: status,
+      grund: clean(notiz) || null, ref: { dokumentId: id, typId: alt.typId, mitarbeiterId: alt.mitarbeiterId },
+      dateien: alt.dateiId ? [alt.dateiId] : null });
+    try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
+    return pruefung;
+  },
+
+  /** Bloc 9 : les types de documents nommés par la mission existent TOUJOURS
+   *  au catalogue — Psychologische Untersuchung, Bahnarzt, Aufenthaltstitel,
+   *  Arbeitserlaubnis. Idempotent : n'ajoute que les manquants, ne touche
+   *  jamais un type existant. La Verwaltung décide ensuite pour quelles
+   *  fonctions chacun est une Voraussetzung (réglable, rien n'est bloqué
+   *  d'office — un citoyen allemand n'a pas d'Aufenthaltstitel). */
+  async standardTypenSicherstellen() {
+    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const vorhanden = new Set(S.dokumentTypen.map((t) => clean(t.name).toLowerCase()));
+    const STANDARD = [
+      { name: "Psychologische Untersuchung", kategorie: "medizinisch" },
+      { name: "Bahnarzt-Untersuchung", kategorie: "medizinisch" },
+      { name: "Aufenthaltstitel", kategorie: "aufenthalt" },
+      { name: "Arbeitserlaubnis", kategorie: "aufenthalt" },
+    ];
+    const neue = STANDARD.filter((t) => !vorhanden.has(t.name.toLowerCase()))
+      .map((t) => ({ id: uid(), name: t.name, kategorie: t.kategorie,
+        voraussetzungFuerFunktionen: [], warnungTage: [30, 7] }));
+    if (!neue.length) return { angelegt: 0 };
+    await sSet(VERWALTUNG_KEY, { ...S, dokumentTypen: [...S.dokumentTypen, ...neue] });
+    try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
+    return { angelegt: neue.length };
   },
 
   // ---------- Ouverture d'un document MÉDICAL — accès LOGGÉ (DSGVO) ----------
@@ -469,6 +524,9 @@ const _verwaltungRepositoryRoh = {
     return neu;
   },
   async dokumentLoeschen(id) { return kv.dokumentLoeschen(id); },
+  // Bloc 9 : contrôle des documents + types nommés de la mission.
+  async dokumentPruefen(args) { return kv.dokumentPruefen(args); },
+  async standardTypenSicherstellen() { return kv.standardTypenSicherstellen(); },
   async medizinischOeffnen(args) { return kv.medizinischOeffnen(args); },
 
   async schulungSpeichern(s) {
@@ -562,20 +620,20 @@ export function seedeDemoVerwaltung(jetzt = new Date()) {
 
   const maDokumente = [
     // Daniel : SiPO à J-15 (läuft ab, orange) — reste planbar ; BÜP gültig ; Vertrag unbefristet.
-    { id: "md-d-sipo", mitarbeiterId: "daniel-hebinger", typId: "dt-sipo", ausgestelltAm: inTagen(-1080), ablaufAm: inTagen(15), notiz: null, deletedAt: null, createdAt: jetzt.toISOString() },
-    { id: "md-d-buep", mitarbeiterId: "daniel-hebinger", typId: "dt-buep", ausgestelltAm: inTagen(-400), ablaufAm: inTagen(300), notiz: null, deletedAt: null, createdAt: jetzt.toISOString() },
-    { id: "md-d-vertr", mitarbeiterId: "daniel-hebinger", typId: "dt-vertrag", ausgestelltAm: inTagen(-1200), ablaufAm: null, notiz: "Unbefristeter Vertrag", deletedAt: null, createdAt: jetzt.toISOString() },
+    { id: "md-d-sipo", mitarbeiterId: "daniel-hebinger", typId: "dt-sipo", ausgestelltAm: inTagen(-1080), ablaufAm: inTagen(15), notiz: null, deletedAt: null, createdAt: jetzt.toISOString(), pruefung: { status: "geprueft", wer: "Verwaltung (Demo)", am: inTagen(-30) + "T09:00:00.000Z", notiz: null } },
+    { id: "md-d-buep", mitarbeiterId: "daniel-hebinger", typId: "dt-buep", ausgestelltAm: inTagen(-400), ablaufAm: inTagen(300), notiz: null, deletedAt: null, createdAt: jetzt.toISOString(), pruefung: { status: "geprueft", wer: "Verwaltung (Demo)", am: inTagen(-30) + "T09:00:00.000Z", notiz: null } },
+    { id: "md-d-vertr", mitarbeiterId: "daniel-hebinger", typId: "dt-vertrag", ausgestelltAm: inTagen(-1200), ablaufAm: null, notiz: "Unbefristeter Vertrag", deletedAt: null, createdAt: jetzt.toISOString(), pruefung: { status: "geprueft", wer: "Verwaltung (Demo)", am: inTagen(-30) + "T09:00:00.000Z", notiz: null } },
     // Bertan : BÜP EXPIRÉ (−10 j) → Voraussetzung {325 BÜP} → NON planbar.
-    { id: "md-b-buep", mitarbeiterId: "bertan-bogazkaya", typId: "dt-buep", ausgestelltAm: inTagen(-1110), ablaufAm: inTagen(-10), notiz: null, deletedAt: null, createdAt: jetzt.toISOString() },
+    { id: "md-b-buep", mitarbeiterId: "bertan-bogazkaya", typId: "dt-buep", ausgestelltAm: inTagen(-1110), ablaufAm: inTagen(-10), notiz: null, deletedAt: null, createdAt: jetzt.toISOString(), pruefung: { status: "geprueft", wer: "Verwaltung (Demo)", am: inTagen(-30) + "T09:00:00.000Z", notiz: null } },
     // Franck : SiPO gültig (+220 j) ; G25 medizinisch (cadenas).
-    { id: "md-f-sipo", mitarbeiterId: "franck-nami", typId: "dt-sipo", ausgestelltAm: inTagen(-500), ablaufAm: inTagen(220), notiz: null, deletedAt: null, createdAt: jetzt.toISOString() },
-    { id: "md-f-g25", mitarbeiterId: "franck-nami", typId: "dt-g25", ausgestelltAm: inTagen(-360), ablaufAm: inTagen(370), notiz: "Betriebsärztliche Untersuchung", dateiId: null, fname: "G25_Franck.pdf", deletedAt: null, createdAt: jetzt.toISOString() },
+    { id: "md-f-sipo", mitarbeiterId: "franck-nami", typId: "dt-sipo", ausgestelltAm: inTagen(-500), ablaufAm: inTagen(220), notiz: null, deletedAt: null, createdAt: jetzt.toISOString(), pruefung: { status: "geprueft", wer: "Verwaltung (Demo)", am: inTagen(-30) + "T09:00:00.000Z", notiz: null } },
+    { id: "md-f-g25", mitarbeiterId: "franck-nami", typId: "dt-g25", ausgestelltAm: inTagen(-360), ablaufAm: inTagen(370), notiz: "Betriebsärztliche Untersuchung", dateiId: null, fname: "G25_Franck.pdf", deletedAt: null, createdAt: jetzt.toISOString(), pruefung: { status: "geprueft", wer: "Verwaltung (Demo)", am: inTagen(-30) + "T09:00:00.000Z", notiz: null } },
     // Teddy : SAS gültig ; Erste-Hilfe à J-25 (läuft ab).
-    { id: "md-t-sas", mitarbeiterId: "teddy-noumsi", typId: "dt-sas", ausgestelltAm: inTagen(-300), ablaufAm: inTagen(400), notiz: null, deletedAt: null, createdAt: jetzt.toISOString() },
-    { id: "md-t-eh", mitarbeiterId: "teddy-noumsi", typId: "dt-eh", ausgestelltAm: inTagen(-700), ablaufAm: inTagen(25), notiz: null, deletedAt: null, createdAt: jetzt.toISOString() },
+    { id: "md-t-sas", mitarbeiterId: "teddy-noumsi", typId: "dt-sas", ausgestelltAm: inTagen(-300), ablaufAm: inTagen(400), notiz: null, deletedAt: null, createdAt: jetzt.toISOString(), pruefung: { status: "geprueft", wer: "Verwaltung (Demo)", am: inTagen(-30) + "T09:00:00.000Z", notiz: null } },
+    { id: "md-t-eh", mitarbeiterId: "teddy-noumsi", typId: "dt-eh", ausgestelltAm: inTagen(-700), ablaufAm: inTagen(25), notiz: null, deletedAt: null, createdAt: jetzt.toISOString(), pruefung: { status: "geprueft", wer: "Verwaltung (Demo)", am: inTagen(-30) + "T09:00:00.000Z", notiz: null } },
     // Mesut : SiPO gültig ; G25 medizinisch.
-    { id: "md-m-sipo", mitarbeiterId: "mesut-akbas", typId: "dt-sipo", ausgestelltAm: inTagen(-200), ablaufAm: inTagen(500), notiz: null, deletedAt: null, createdAt: jetzt.toISOString() },
-    { id: "md-m-g25", mitarbeiterId: "mesut-akbas", typId: "dt-g25", ausgestelltAm: inTagen(-90), ablaufAm: inTagen(640), notiz: null, dateiId: null, fname: "G25_Mesut.pdf", deletedAt: null, createdAt: jetzt.toISOString() },
+    { id: "md-m-sipo", mitarbeiterId: "mesut-akbas", typId: "dt-sipo", ausgestelltAm: inTagen(-200), ablaufAm: inTagen(500), notiz: null, deletedAt: null, createdAt: jetzt.toISOString(), pruefung: { status: "geprueft", wer: "Verwaltung (Demo)", am: inTagen(-30) + "T09:00:00.000Z", notiz: null } },
+    { id: "md-m-g25", mitarbeiterId: "mesut-akbas", typId: "dt-g25", ausgestelltAm: inTagen(-90), ablaufAm: inTagen(640), notiz: null, dateiId: null, fname: "G25_Mesut.pdf", deletedAt: null, createdAt: jetzt.toISOString(), pruefung: { status: "geprueft", wer: "Verwaltung (Demo)", am: inTagen(-30) + "T09:00:00.000Z", notiz: null } },
   ];
 
   const schulungen = [

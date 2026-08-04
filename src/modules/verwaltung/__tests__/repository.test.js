@@ -229,3 +229,76 @@ describe("seed démo — le banc de recette", () => {
     expect(u.kostenPositionen.find((k) => k.id === geliefert.kostenId && k.kategorie === "psa_kleidung")).toBeTruthy();
   });
 });
+
+// ============================================================
+//  Bloc 9 (mission 48) — le CONTRÔLE des documents : « personne ayant
+//  vérifié ; date de vérification », et les états manquant/expiré/
+//  invalide/non contrôlé/ambigu BLOQUENT la planification.
+// ============================================================
+import { dokumentPruefung, PRUEF_STICHTAG } from "../logic.js";
+import { verlaufListe, setVerlaufAkteur } from "../../../lib/verlauf.js";
+
+describe("Bloc 9 — Prüfung des documents", () => {
+  const TYP = [{ id: "t1", name: "SiPO-Schein", kategorie: "schein",
+    voraussetzungFuerFunktionen: ["100 SiPO"], warnungTage: [30, 7] }];
+  const dok = (extra = {}) => ({ id: "d1", mitarbeiterId: "m1", typId: "t1",
+    ausgestelltAm: "2026-01-01", ablaufAm: "2027-01-01", deletedAt: null,
+    createdAt: new Date().toISOString(), ...extra });
+
+  it("Bestandsschutz : un document d'AVANT le Stichtag vaut geprüft", () => {
+    expect(dokumentPruefung({ createdAt: "2026-07-01T08:00:00Z" })).toBe("geprueft");
+    expect(dokumentPruefung({})).toBe("geprueft"); // très ancien, sans createdAt
+    expect(PRUEF_STICHTAG).toBe("2026-08-04");
+  });
+
+  it("un document NOUVEAU sans contrôle est « ungeprueft » — et BLOQUE", () => {
+    expect(dokumentPruefung(dok())).toBe("ungeprueft");
+    const p = maPlanbar([dok()], TYP, ["100 SiPO"]);
+    expect(p.planbar, "non contrôlé → pas planifiable").toBe(false);
+    expect(p.gruende[0].pruef).toBe("ungeprueft");
+  });
+
+  it("unklar (ambigu) et ungueltig (invalide) bloquent aussi ; geprüft libère", () => {
+    for (const st of ["unklar", "ungueltig"]) {
+      const p = maPlanbar([dok({ pruefung: { status: st, wer: "V", am: "t" } })], TYP, ["100 SiPO"]);
+      expect(p.planbar, st + " → bloqué").toBe(false);
+    }
+    const ok = maPlanbar([dok({ pruefung: { status: "geprueft", wer: "V", am: "t" } })], TYP, ["100 SiPO"]);
+    expect(ok.planbar, "geprüft + gültig → planifiable").toBe(true);
+  });
+
+  it("expiré bloque même geprüft ; le renouvellement geprüft libère", () => {
+    const alt = dok({ id: "d-alt", ablaufAm: "2026-01-02", pruefung: { status: "geprueft", wer: "V", am: "t" } });
+    expect(maPlanbar([alt], TYP, ["100 SiPO"]).planbar).toBe(false);
+    const neu = dok({ id: "d-neu", pruefung: { status: "geprueft", wer: "V", am: "t" } });
+    expect(maPlanbar([alt, neu], TYP, ["100 SiPO"]).planbar, "l'exemplaire valable+geprüft gagne").toBe(true);
+  });
+
+  it("dokumentPruefen : écrit wer+am, exige un motif pour unklar/ungueltig, trace", async () => {
+    setVerlaufAkteur({ name: "Anna V.", rolle: "verwaltung" });
+    const d = await verwaltungRepository.dokumentSpeichern({ mitarbeiterId: "m9", typId: "t1",
+      ausgestelltAm: "2026-08-01", ablaufAm: "2027-08-01" });
+    await expect(verwaltungRepository.dokumentPruefen({ id: d.id, status: "unklar", akteur: "Anna V." }))
+      .rejects.toThrow(/Motiv fehlt/);
+    const pr = await verwaltungRepository.dokumentPruefen({ id: d.id, status: "geprueft", akteur: "Anna V." });
+    expect(pr.wer, "personne ayant vérifié").toBe("Anna V.");
+    expect(pr.am, "date de vérification").toMatch(/^\d{4}-\d{2}-\d{2}T/);
+    const v = await verlaufListe("verwaltung");
+    const ev = v.find((x) => x.aktion === "dokument_geprueft");
+    expect(ev && [ev.vorher, ev.nachher]).toEqual(["ungeprueft", "geprueft"]);
+    expect(ev.rolle).toBe("verwaltung");
+  });
+
+  it("standardTypenSicherstellen : les 4 types nommés existent, idempotent", async () => {
+    const r1 = await verwaltungRepository.standardTypenSicherstellen();
+    expect(r1.angelegt).toBe(4);
+    const r2 = await verwaltungRepository.standardTypenSicherstellen();
+    expect(r2.angelegt, "déjà là → rien").toBe(0);
+    const u = await verwaltungRepository.uebersicht();
+    const namen = u.dokumentTypen.map((t) => t.name);
+    for (const n of ["Psychologische Untersuchung", "Bahnarzt-Untersuchung", "Aufenthaltstitel", "Arbeitserlaubnis"])
+      expect(namen).toContain(n);
+    expect(u.dokumentTypen.find((t) => t.name === "Aufenthaltstitel").voraussetzungFuerFunktionen,
+      "rien n'est bloqué d'office — la Verwaltung décide").toEqual([]);
+  });
+});
