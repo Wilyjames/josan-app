@@ -1,0 +1,291 @@
+# Suivi d'implémentation — mission en 29 blocs (Wortlaut 48/50)
+
+> Fichier de suivi OBLIGATOIRE. Mis à jour après CHAQUE bloc, avant de continuer.
+> Reprise après interruption : toujours au premier bloc qui n'a pas le statut
+> `TERMINÉ` ou `DÉJÀ OPÉRATIONNEL`.
+> Texte de la mission : `docs/MISSION-BLOECKE.md` (mot à mot, non reformulé).
+> Registre des exigences : `docs/ANFORDERUNGEN-WORTLAUT.md`.
+
+Statuts : `NON VÉRIFIÉ` · `DÉJÀ OPÉRATIONNEL` · `PARTIELLEMENT OPÉRATIONNEL` · `EN COURS` · `TERMINÉ` · `BLOQUÉ`
+
+| # | Bloc | Statut | Déjà existant | Éléments manquants | Fichiers modifiés | Migrations | Tests | Résultat | Fin | Remarques |
+|---|------|--------|---------------|--------------------|-------------------|-----------|-------|----------|-----|-----------|
+| 1 | Audit technique du projet | TERMINÉ | audit jamais formalisé | résumé d'architecture, risques, inventaire | docs/josan-implementation-progress.md, docs/ARCHITEKTUR-AUDIT.md, docs/MISSION-BLOECKE.md | aucune | `npx vitest run` | 1744/1744 ✓ | 04.08.2026 | aucune fonction métier modifiée (consigne du bloc) |
+| 2 | Verlauf, dates et traçabilité | TERMINÉ | système central lib/verlauf.js (ts/akteur/vorher/nachher/grund/dateien), audits par domaine | champ rôle ; acteur de session ; traces Bestätigung/Anträge/Freigabe ; date complète Europe/Berlin au scan matériel ; archives anti-perte | lib/verlauf.js, lib/dates.js, lib/backup.js, legacy/App.jsx, modules/bestaetigung/repository.js, modules/antraege/repository.js, modules/verwaltung/repository.js, modules/demo/global.js, modules/material/components/MaterialVerfolgung.jsx+MaterialMaBereich.jsx (+3 fichiers de test) | aucune (KV ; event_log tables déjà en migration P1, dormant) | `npx vitest run` | 1751/1751 ✓ (+7 neufs) | 04.08.2026 | vrai KV : rolle prouvé en ligne puis sondes nettoyées (4 entrées LN intactes) |
+| 3 | Statuts des Schichten | TERMINÉ | les 8 statuts + statusWirkung (autorité), porte de confirmation, Durchführung, cascade Gelöscht, exclusions Lohn/AZK/Wochen/Statistik/Kraftstoff/Nachweis | trace du changement de statut (ancien/nouveau/responsable/date/heure/motif) ; listes LN trop strictes (excluaient l'Ausfall unbezahlt — n°55) | lib/planspur.js (neuf), legacy/App.jsx (setDay), modules/ln/logic.js (lnRelevant) + 2 fichiers de test | aucune | `npx vitest run` | 1755/1755 ✓ (+4) | 04.08.2026 | statuts INTACTS (n°53/54) ; LN : seul Storniert exclu (n°55) |
+| 4 | Einsatzplanung sans limite | TERMINÉ | horizon libre (addWeek toute date, index illimité), pagination ‹› + liste des semaines, archive auto >8 sem., filtres statut/MA, création par date | boot chargait TOUT d'un coup ; temps réel rechargait TOUT par événement ; pas de saut à une date | lib/ladeplan.js (neuf), legacy/App.jsx (boot fenêtré + hydratation par vagues + rechargement ciblé plan:week + saut de date WeekPicker) + ladeplan.test.js | aucune | `npx vitest run` | 1767/1767 ✓ (+10) | 04.08.2026 | l'état vivant gagne sur l'hydratation ; wi ré-ancré par tag |
+| 5 | Confirmation des Schichten | DÉJÀ OPÉRATIONNEL | porte complète : NICHT_BESTAETIGT (zaehlt/lohn/fuel false), verrou après fin de Schicht (selbstAntwortErlaubt), rétroactif = Einsatzleitung (UnbestaetigtBoard, erfasstVon/entschieden_von/ts/grund + trace Bloc 2), semaine = seulement les Schichten présentes (fingerprint/snap, clé b:t:p), sélecteur Tank = wirk.fuel | rien | aucun (vérification pure) | aucune | vitest ciblé bestaetigung+kraftstoff+lohn+MA | 235/235 ✓ | 04.08.2026 | rien reprogrammé — preuves noteées au journal |
+| 6 | Team vom Vortag | DÉJÀ OPÉRATIONNEL | bouton-Vorschlag pur : remplit UNIQUEMENT les cellules vides (fonction + nom), jamais d'écrasement, tout reste éditable, aucun automatisme | seul un test dédié manquait → règle extraite en lib/vortag.js (comportement identique) + 6 tests | lib/vortag.js (neuf), legacy/App.jsx (appel), lib/__tests__/vortag.test.js | aucune | `npx vitest run` | 1773/1773 ✓ (+6) | 04.08.2026 | « une modification de l'utilisateur ne doit pas être écrasée » testé mot à mot |
+| 7 | Présence réelle sur le chantier | TERMINÉ | Durchführung (fait/pas fait+motif), ist (horaires réels), anwesen (check-in MA), praesenzVergleich (jamais affiché), Klärung complète LN⇄EL | signalement d'ÉQUIPE par le Sakra ; panneau Plan⇄Réalité à l'écran ; cycle 6 statuts ; décision EL (valider/clôturer) tracée | modules/durchfuehrung/kontrolle.js (neuf), components/PraesenzKontrolle.jsx (neuf), DurchfuehrungBoard.jsx, ln/klaerung.js (id/pi), legacy/App.jsx (Sakra-Team + props), backup.js, demo/global.js, baustelleCascade.js + kontrolle.test.js | aucune | `npx vitest run` | 1782/1782 ✓ (+9) | 04.08.2026 | statuts dérivés des faits ; décision EL seule saisie |
+| 8 | Leistungsnachweise et SAKRA-Kanal | TERMINÉ | LN cycle complet, storniert exclu (n°55), Ausfall documenté jamais prestation ; Kanal : personne précise, pièces, rapport-Schicht, fil archivé | plusieurs destinataires ; rattachement Baustelle sans Schicht ; multi-PDF par LN (n°57) ; vue Praesenz chez le LN-Manager (données validées) | ln/kanal.js, kanalRepository.js, SakraKanal.jsx, repository.js, hooks.js, logic.js, SakraLnBereich.jsx, LnManagementView.jsx + tests | aucune | `npx vitest run` | 1787/1787 OK (+5) | 04.08.2026 | n°57 intégré ; rétrocompat v1 stricte (fileId=1er) |
+| 8b | Optimisation de chaque module (front+back) | NON VÉRIFIÉ | | | | | | | | ajouté le 04.08 (Wortlaut 58) |
+| 9 | Verwaltung et validité des documents | NON VÉRIFIÉ | | | | | | | | |
+| 10 | Krank, Urlaub et indisponibilité | NON VÉRIFIÉ | | | | | | | | |
+| 11 | Base du module Lohn | NON VÉRIFIÉ | | | | | | | | |
+| 12 | Vertragsart, Lohnsteuerklasse et AZK | NON VÉRIFIÉ | | | | | | | | |
+| 13 | Règles de calcul du Lohn | NON VÉRIFIÉ | | | | | | | | |
+| 14 | Vorlage-Nachweis | NON VÉRIFIÉ | | | | | | | | |
+| 15 | Personnel de bureau et de chantier | NON VÉRIFIÉ | | | | | | | | |
+| 16 | Tank-Anfrage et plusieurs PDF | NON VÉRIFIÉ | | | | | | | | |
+| 17 | Règles de la Tank-Anfrage | NON VÉRIFIÉ | | | | | | | | |
+| 18 | Aperçu du matériel en temps réel | NON VÉRIFIÉ | | | | | | | | |
+| 19 | Scan QR et Einsatztabelle | NON VÉRIFIÉ | | | | | | | | |
+| 20 | Transfert du matériel entre Baustellen | NON VÉRIFIÉ | | | | | | | | |
+| 21 | Acceptation et refus du matériel | NON VÉRIFIÉ | | | | | | | | |
+| 22 | Annulation et échec d'une Materialausgabe | NON VÉRIFIÉ | | | | | | | | |
+| 23 | Matériel et Schichten annulées | NON VÉRIFIÉ | | | | | | | | |
+| 24 | Module Unterkunft | NON VÉRIFIÉ | | | | | | | | |
+| 25 | Fahrgemeinschaft et Fuhrpark | NON VÉRIFIÉ | | | | | | | | |
+| 26 | Aufgabenverwaltung | NON VÉRIFIÉ | | | | | | | | |
+| 27 | Optimisation des menus | NON VÉRIFIÉ | | | | | | | | |
+| 28 | Tests globaux et recette finale | NON VÉRIFIÉ | | | | | | | | |
+| 29 | PDF du Mitarbeiterverlauf (template) | NON VÉRIFIÉ | | | | | | | | ajouté le 04.08 (Wortlaut 50) |
+
+## Journal des blocs
+
+### BLOC 1 — Audit technique du projet · TERMINÉ le 04.08.2026
+
+**Exigences du bloc, mot à mot** (`docs/MISSION-BLOECKE.md`) : inspecter la stack
+technique ; la structure du frontend ; la structure du backend ; la base de données ;
+les migrations ; l'authentification ; les rôles ; les permissions ; les modules
+existants ; les services temps réel ; les tests existants ; les tâches automatiques ;
+le stockage des fichiers ; la génération des PDF ; l'OCR existant ; les problèmes de
+duplication. Ne modifie pas encore les fonctions métier. Crée uniquement : le fichier
+de suivi ; un résumé de l'architecture ; la liste des risques ; la liste des
+fonctionnalités déjà présentes.
+
+**Fait** : les 16 points d'inspection sont couverts dans `docs/ARCHITEKTUR-AUDIT.md`
+(résumé d'architecture + risques + inventaire des fonctionnalités présentes) ; ce
+fichier de suivi est créé. Aucune fonction métier n'a été modifiée.
+
+### BLOC 2 — Verlauf, dates et traçabilité · TERMINÉ le 04.08.2026
+
+**Exigences du bloc, mot à mot** (`docs/MISSION-BLOECKE.md`) : Vérifie d'abord si
+un système central de Verlauf existe déjà. Chaque action importante dans tous les
+modules doit enregistrer : date complète ; heure complète ; utilisateur ; rôle ;
+action ; entité concernée ; ancien statut ; nouveau statut ; motif ; documents
+éventuels. Cela concerne notamment : création ; modification ; confirmation ;
+validation ; refus ; suppression ; annulation ; transfert ; Umbuchung ; retour ;
+changement de statut ; correction manuelle. Dans le scan du matériel, le Verlauf
+ne doit jamais afficher uniquement le nom de la Baustelle. Chaque entrée doit
+avoir une date complète. Conserve les historiques, même lorsque l'élément n'est
+plus actif. Termine et teste ce bloc avant de passer au bloc 3. (+ principes :
+« Utilise le fuseau horaire : Europe/Berlin. Chaque Verlauf doit contenir une
+date et une heure complètes. » ; Wortlaut 52 : tous les modules, tous les rôles.)
+
+**Fait** : système central vérifié (lib/verlauf.js, déjà en place — conservé) ;
+champ `rolle` ajouté à chaque entrée + acteur de session (`setVerlaufAkteur`,
+réglé par App.jsx au login/changement de profil — TOUS les rôles, Wortlaut 52) ;
+traces ajoutées où elles manquaient — Bestätigung (réponse Schicht avec
+vorher→nachher+motif, semaine entière, reprise, validation/rejet WhatsApp,
+bascule automatique absence), Anträge legacy (dépôt + décision, avec pièces),
+Anträge sonstige (dépôt/décision/suppression), Freigabe Einsatzleitung ;
+affichage scan matériel : date COMPLÈTE (année) + heure, fuseau Europe/Berlin
+(`berlinDatum`/`berlinZeit` dans lib/dates.js) ; historiques conservés : le
+débordement de la fenêtre vive (500) part en archives (`state:eventlog_archiv`,
+lisible par `verlaufArchiv`), intégré backup/démo globale/Werksreset. Preuves :
+1751/1751 tests ; rolle constaté dans le vrai KV puis sondes retirées une à une
+(les 4 entrées LN du 27.07 intactes) ; console navigateur propre.
+
+### BLOC 3 — Statuts des Schichten · TERMINÉ le 04.08.2026
+
+**Ordres directs reçus pendant le bloc** : n°53 « ne touche pas au statut des
+schichten c est deja bon comme c est.. » ; n°54 « commence le block 3 ici sans
+modifier les statut de schicht deja existant. » ; n°55 « non a ausfallschicht
+bezahl ou unbezalht le ln ne doit pasetre exclu..l exclusion est juste pour les
+schicht storniert..dans les ausfallschicht l entreprise recoit les sous..si le
+ausfallschicht est unbezahlt..l entreprise recoit les sous..c est le mitarbeiter
+qui ne recevra rien » (texte complet du bloc : docs/MISSION-BLOECKE.md, BLOC 3).
+
+**Fait** : les statuts eux-mêmes n'ont PAS été touchés (statusWirkung, porte,
+Durchführung, cascade — intacts). Vérification module par module des
+exclusions storniert/gelöscht : Lohn (lohnVoll w.lohn), AZK/Nachweis
+(nachweis.js « storniert / gelöscht / non confirmé : dehors »), Wochenübersicht/
+Wochenbilanz/totaux (computeWeek filtre wirk.zaehlt), statistiques/rapports
+(geld.js/abschluss), Tank-Anfragen (wirk.fuel, prognose kraftstoff), matériel
+(stock = mouvements réels ; stornoMaterial rapatrie le matériel des Schichten
+mortes), Unterkünfte (aucune occupation automatique par Schicht), historique
+visible (plan + Lösch-Protokoll Datencenter), Baustelle annulée = cascade
+testée. Ausfall bezahlt : payé sans Zuschläge, marqué « Ausfall » (jamais
+prestation exécutée), pas de matériel ni Tank. Ausfall unbezahlt : jamais payé.
+COMPLÉTÉ (autour des statuts) : trace du changement de statut —
+lib/planspur.js `schichtStatusSpur` appelé par setDay (PlanEdit) : ancien→
+nouveau, responsable+rôle de session, date du jour, motif demandé au passage en
+storno ; et n°55 : `lnRelevant` dans ln/logic.js — les listes LN du Sakra/MA
+gardent les Ausfallschichten (bezahlt ET unbezahlt), seul Storniert sort
+(management.js le faisait déjà). Preuves : 1755/1755 tests (+4), build, deploy.
+
+### COMPLÉMENT BLOC 3 · 04.08.2026 — question de Wilfrid : « SI ON LOSCHEN
+MANUELLEMENT UN BAUSTELLE QUES CE QUI SE PASSE? tout doit etre exclu... »
+
+Réponse vérifiée dans le code : la cascade (lib/baustelleCascade.js) retire le
+chantier de material (bewegungen/rueckgaben/audit/vorschläge), LN/factures/
+photos/statuts-fichiers (réindexés), hinweise, tankbelegzuordnung,
+confirmations conf/conf2 (réindexées), Durchführung (remappée), chats
+(réindexés), ist/anwesen/psaq, WhatsApp/relances, fuelreq/sonstige anträge/
+koordination, eventlog filtré, finances, Kosten Verwaltung+Statistik,
+Fuhrpark, adresses Stammdaten, notation, notifications, fichiers — puis
+écrit le Lösch-Protokoll (Datencenter) + la trace « baustelle_geloescht ».
+DEUX TROUS TROUVÉS ET CORRIGÉS (magasins nés après la cascade) :
+1. state:lnklaerung — les Klärungen glissaient sur le chantier héritant de
+   l'index libéré → purge du bloc supprimé + RÉINDEXATION (comme conf2).
+2. state:fahrgemeinschaft — les trajets du chantier supprimé restaient →
+   filtrés. L'Unterkunft reste VOLONTAIREMENT (contrat réel ; le radar
+   verschwendung signale « Baustelle nicht mehr im Plan » pour décision
+   humaine). Tests : +2 (cascade.test), 1757/1757. Déployé (b1733cf0).
+
+### BLOC 4 — Einsatzplanung sans limite · TERMINÉ le 04.08.2026
+
+**Exigences du bloc, mot à mot** (`docs/MISSION-BLOECKE.md`) : Supprime la
+limite actuelle liée à un Quartal. L'application doit pouvoir planifier sur une
+période très longue, notamment : plusieurs années ; plusieurs dizaines
+d'années ; jusqu'à 100 ans ou davantage. Ne charge pas toutes les années en
+une seule fois. Utilise une navigation performante : pagination ; sélection de
+période ; chargement progressif ; filtres. Les anciennes planifications
+doivent rester archivées et consultables. Elles doivent conserver :
+Mitarbeiter ; Baustelle ; Schicht ; fonctions ; dates ; horaires ;
+confirmations ; présence réelle ; matériel ; carburant ; Unterkunft ;
+Leistungsnachweise ; remarques ; historique. Termine et teste ce bloc avant le
+bloc 5.
+
+**Fait** : limite Quartal — déjà absente (addWeek accepte toute date, index
+sans borne, tri par lundi ; vérifié, rien reprogrammé). « Ne charge pas tout
+d'un coup » — lib/ladeplan.js : wochenFenster (fenêtre −240j/+420j chargée
+d'abord, peinture rapide), inBloecken (hydratation en vagues de 20 en
+arrière-plan), ordneNachIndex (ordre de l'index ; l'état vivant gagne sur
+l'hydratation) ; boot App.jsx réécrit ; la semaine affichée se ré-ancre par
+TAG (l'écran ne saute pas quand l'historique arrive). Temps réel : un
+événement plan:week:<tag> ne recharge plus QUE cette semaine (remplacée en
+place ; suppression et insertion gérées) ; l'index et le filet 15 s gardent la
+relecture complète. Navigation : pagination ‹› + liste complète (existant),
+archive auto >8 semaines (existant), filtres statut/MA (existant), sélection
+de période — saut direct « Zu Datum springen » ajouté au WeekPicker.
+Archives : rien ne purge jamais une semaine ; les 14 éléments vivent dans des
+magasins clés par tag/semaine qui survivent tous (blocks = Mitarbeiter/
+Baustelle/Schicht/fonctions/dates/horaires/matériel ; conf/conf2 =
+confirmations ; ist/anwesen = présence réelle ; fuelwk = carburant ; colonne
+Unterkunft du plan + state:unterkunft = Unterkunft ; state:ln =
+Leistungsnachweise ; hinweise = remarques ; eventlog + archives = historique).
+Preuves : 1767/1767 tests (+10 ladeplan), fenêtre/vagues recalculées dans le
+navigateur, console propre, build, deploy e1619f96.
+
+**Incident de procédure (04.08, assumé)** : la 1ʳᵉ tentative de mise à jour de
+CE fichier a planté (échappement surrogate) après troncature — et le commit
+0f5bc14 est parti avec le fichier VIDE parce que la chaîne ne vérifiait pas le
+code de sortie (même leçon que les pipes du 04.08). Restauré depuis 9c01c61 et
+réappliqué ici ; règle durcie : jamais de commit enchaîné après un script
+sans vérifier son succès.
+
+### BLOC 5 — Confirmation des Schichten · DÉJÀ OPÉRATIONNEL (constaté le 04.08.2026)
+
+**Exigences du bloc, mot à mot** : voir docs/MISSION-BLOECKE.md BLOC 5 —
+récitées intégralement à l'ouverture ET à la clôture dans la conversation
+(règles 49/51/56) : confirmation obligatoire (5 exclusions du non-confirmé),
+confirmation après la Schicht (seul l'Einsatzleiter, avec Einsatzleiter/date/
+heure/motif), confirmation de toute la semaine (seules les Schichten déjà
+présentes ; une nouvelle reste nicht bestätigt ; liée à chaque affectation
+précise, pas au numéro de semaine).
+
+**Constat, preuve par preuve — rien n'a été reprogrammé** :
+1. Exclusions du non-confirmé : NICHT_BESTAETIGT (woche.js:39) — zaehlt:false
+   (pas « travaillé », hors statistiques via computeWeek:129), lohn:false
+   (lohnVoll rend 0), hors LN (lnRelevant : zaehlt false + statut vide),
+   fuel:false → le sélecteur de Tank-Anfrage (kraftstoff/hooks.js:169) ne
+   propose JAMAIS une Schicht non confirmée ; la Besondere Fahrt (sans
+   Schicht) exige un motif obligatoire — voie légitime distincte.
+2. Après la fin : selbstAntwortErlaubt (bestaetigung/logic.js, testé dans
+   tor.test.js) — « Die Schicht ist vorbei — nachträglich bestätigt nur die
+   Einsatzleitung » (hooks.js:58, aussi filtré dans wocheBestaetigen:77).
+   Rétroactif : UnbestaetigtBoard → erfassen (erfasstVon, grund, horodaté)
+   → validieren (entschieden_von, entschieden_am) + trace centrale du Bloc 2
+   (whatsapp_rueckmeldung_validiert : acteur, rôle, ts, détails).
+3. Semaine : chaque confirmation vit sous la clé b<bi>:t<d>:p<pi> avec
+   fingerprint+snapshot ; une entrée v1 « semaine entière » ne couvre JAMAIS
+   une Schicht absente de cet instant (woche.js:50) ; wocheBestaetigen
+   n'écrit que les faellige du moment — une Schicht ajoutée après reste
+   offen/nicht bestätigt, les autres restent vertes (tor.test.js +
+   bestaetigung/repository.test.js).
+Preuve d'ensemble : vitest ciblé bestaetigung+kraftstoff+szenario.07+01 →
+235/235 ; la suite complète 1767/1767 date du même jour (Bloc 4).
+
+### BLOC 6 — Team vom Vortag · DÉJÀ OPÉRATIONNEL (testé le 04.08.2026)
+
+**Exigences du bloc, mot à mot** : « La fonction Team vom Vortag doit
+uniquement être un Vorschlag. Toutes les valeurs doivent rester modifiables :
+Mitarbeiter ; fonctions ; horaires ; Baustelle ; abgerechnet als ; gemeldet
+als ; autres colonnes. Les valeurs du jour précédent ne doivent jamais être
+considérées comme définitives. Une modification faite par l'utilisateur ne
+doit pas être écrasée par le Vorschlag. Termine et teste ce bloc avant le
+bloc 7. »
+
+**Constat** : bouton manuel par Kasten/jour — jamais d'automatisme ; reprend
+fonctions + noms du dernier jour actif ; ne remplit QUE les cellules vides
+(gardes if(!clean(...))) ; toutes les valeurs proposées atterrissent dans des
+cellules normales, librement modifiables ; horaires/Baustelle du jour cible
+jamais touchés. COMPLÉTÉ : la règle de fusion est extraite TELLE QUELLE dans
+lib/vortag.js (letzterTagMitTeam + teamVomVortagAnwenden, comportement
+identique) pour être testable — 6 tests dont un qui reprend la phrase de la
+mission mot à mot (l'utilisateur a saisi → le Vorschlag ne touche rien, même
+pas les autres colonnes). Preuves : 1773/1773 (+6), build, deploy ce98c70d.
+
+### BLOC 7 — Présence réelle sur le chantier · TERMINÉ le 04.08.2026
+
+**Exigences du bloc, mot à mot** : voir docs/MISSION-BLOECKE.md BLOC 7 —
+récitées intégralement à l'ouverture ET à la clôture dans la conversation :
+le planning n'est pas automatiquement la réalité ; documenter à la fin de
+chaque Schicht (présent/absent/remplaçant/fonction réelle/horaires réels/
+écarts/remarques/justificatifs) ; le SAKRA signale les présences et absences
+réelles ; le LN-Manager contrôle/signale/questionne/rapporte/joint/suit ;
+l'Einsatzleiter compare/corrige (présences, horaires, fonctions)/valide/
+clôture ; les six statuts suggérés.
+
+**Fait** : EXISTAIT — Durchführung fait/pas fait + motif obligatoire + notif
+MA + note (constat EL), state:ist (horaires réels), state:anwesen (check-in
+unterwegs/vorort/feierabend du MA), praesenzVergleich (consolidé mais JAMAIS
+affiché), Klärung LN⇄EL (question/réponse/clôture, fichiers, tracée), canal
+Sakra (rapport+pièces). COMPLÉTÉ :
+1. Sakra → signalement d'ÉQUIPE (carte MA du jour, « Team melden » :
+   anwesend/abwesend par collègue, clés anwesen exactes tag_bi_d_pi).
+2. PraesenzKontrolle (DurchfuehrungBoard) : le comparatif Plan⇄Réalité à
+   l'écran — bilan par Kasten-jour (geplant/Ersatz/abwesend/mit Ist),
+   corrections EL (présences anwesend/abwesend, horaires réels Ist von/bis ;
+   fonctions via le plan), Klärungen visibles.
+3. Cycle des six statuts (modules/durchfuehrung/kontrolle.js) : dérivés des
+   faits (noch nicht gemeldet / vom SAKRA gemeldet / Abweichung gemeldet / in
+   Klärung) + décision EL stockée (vom Einsatzleiter bestätigt /
+   abgeschlossen, réouverture possible) — chaque décision tracée au Verlauf
+   central (ancien→nouveau, acteur+rôle session, date+heure, motif).
+4. Intégrations : backup, démo globale/Werksreset, cascade Baustelle
+   (réindexation des clés pipe — testé : la décision SUIT le Kasten).
+Preuves : 1782/1782 (+9 : 6 statuts, traces vorher→nachher+rôle, réouverture,
+cascade), eslint propre, build, deploy a26220f4, console navigateur propre.
+
+### BLOC 8 — Leistungsnachweise et SAKRA-Kanal · TERMINÉ le 04.08.2026
+
+**Exigences du bloc, mot à mot** : voir docs/MISSION-BLOECKE.md BLOC 8 —
+récitées intégralement à l'ouverture et à la clôture dans la conversation :
+les LN utilisent les données réellement validées, pas seulement le planning
+initial ; storniert/gelöscht ne produisent pas de LN actif ; les
+Ausfallschichten jamais présentées comme prestations exécutées ; le canal :
+une personne précise ; plusieurs destinataires ; plusieurs fichiers ;
+rattacher à une Schicht ; rattacher à une Baustelle ; conserver les
+réponses ; enregistrer dates et heures. + n°57 en cours de bloc : « le sakra
+doit pouvoir upload plusieus pdf pour un leistungsnachweise ».
+
+**Fait** : données validées — le LN-Manager a un nouvel onglet « Praesenz »
+(PraesenzKontrolle en lecture, Bloc 7) : présence réelle/Ersatz/Ist à côté
+des uploads ; storniert hors circuit (lnRelevant n°55, cascade gelöscht) ;
+Ausfall = LN dû mais marqué Ausfall (nachweis.js : jamais comme prestation).
+Kanal : baueNachricht — `an` accepte une LISTE (anListe ; an = premier pour
+les anciens lecteurs), `baustelleRef` rattache sans Schicht précise,
+berichteFuerBaustelle retrouve par chantier (schichtRef OU baustelleRef) ;
+nachrichtenFuerLeser : chaque destinataire voit, les autres non ; UI : chips
+multi-destinataires + sélecteur Baustelle + destinataires/chantier visibles
+sur chaque message ; horodatage en date COMPLÈTE Berlin.
+n°57 : lnRepository.einreichen accepte dateien[] (multi-PDF, fileId = premier,
+format v1 strict sinon), hook multi-upload, input multiple (capture retiré),
+tous les fichiers listés côté Sakra ET côté LN-Management.
+Preuves : 1787/1787 (+5), eslint propre, build, deploy ee891e7d, console
+propre. (Incident de procédure : la 1ʳᵉ écriture de ce journal a encore
+tronqué le fichier — restauré de c7c5694, règle durcie : commit TOUJOURS
+conditionné au succès du script, plus jamais d'échappement emoji.)
