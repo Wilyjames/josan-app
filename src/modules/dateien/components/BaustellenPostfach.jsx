@@ -16,7 +16,7 @@ import DokumentWaehler from "../../datencenter/components/DokumentWaehler.jsx";
 import { tt, activeLocale } from "../../../i18n.js";
 import { C } from "../../../styles.js";
 import { DAYS_S, dateLabel, dayDate } from "../../../lib/dates.js";
-import { clean, uid } from "../../../lib/format.js";
+import { clean, uid, euro } from "../../../lib/format.js";
 import { weekEinsaetze } from "../../../lib/woche.js";
 import { maByName } from "../../../lib/lohn.js";
 import { getFile, prepFile, saveFile } from "../../../lib/files.js";
@@ -30,6 +30,11 @@ import { stellungnahmenFuerBaustelle } from "../../notation/logic.js";
 import { ANSCHLAEGE_KEY, ANSCHLAEGE_QK } from "../../anschlaege/repository.js";
 import { alleAnschlaege, istGueltig } from "../../anschlaege/logic.js";
 import { lnManagementRepository } from "../../ln/managementRepository.js";
+// Wortlaut 36 (Bloc 4.6) : l'OSMOSE — les nouveaux modules rejoignent le
+// dossier du chantier sans double saisie.
+import { klaerungRepository, KLAERUNG_QK } from "../../ln/klaerung.js";
+import { unterkunftRepository, UNTERKUNFT_QK, belegungAm } from "../../unterkunft/index.js";
+import { fahrgemeinschaftRepository, FAHRG_QK } from "../../fahrgemeinschaft/index.js";
 import { rechnungRepository } from "../../ln/rechnungRepository.js";
 import { ausgangNummern } from "../../ln/rechnung.js";
 import { kraftstoffRepository } from "../../kraftstoff/repository.js";
@@ -373,6 +378,25 @@ export default function BaustellenPostfach(props) {
   const anschlaegeQ = useQuery({ queryKey: ANSCHLAEGE_QK, queryFn: () => sGet(ANSCHLAEGE_KEY, { items: [] }) });
 
   const einsaetze = useMemo(() => (week ? weekEinsaetze(week) : []), [week]);
+  // Wortlaut 36 : Klärungen, Unterkunft et Fahrgemeinschaft du chantier.
+  const klaerQ = useQuery({ queryKey: KLAERUNG_QK, queryFn: () => klaerungRepository.liste() });
+  const ukQ = useQuery({ queryKey: UNTERKUNFT_QK, queryFn: () => unterkunftRepository.liste() });
+  const fgQ = useQuery({ queryKey: FAHRG_QK, queryFn: () => fahrgemeinschaftRepository.liste() });
+  const kKlaerungen = useMemo(() => {
+    if (!kasten) return [];
+    return (klaerQ.data || []).filter((k) => k.ref && k.ref.weekTag === kasten.weekTag && k.ref.bi === kasten.bi);
+  }, [klaerQ.data, kasten]);
+  const kUnterkuenfte = useMemo(() => {
+    if (!kasten) return [];
+    const ziel = clean(kasten.title).toLowerCase();
+    return (ukQ.data || []).filter((u) => clean(u.baustelle).toLowerCase() === ziel);
+  }, [ukQ.data, kasten]);
+  const kFahrten = useMemo(() => {
+    if (!kasten) return [];
+    const ziel = clean(kasten.title).toLowerCase();
+    return (fgQ.data || []).filter((f) => clean(f.baustelle).toLowerCase() === ziel)
+      .sort((a, b) => String(b.datum).localeCompare(String(a.datum))).slice(0, 20);
+  }, [fgQ.data, kasten]);
   const ln = useMemo(() => (week && kasten ? postfachLn(week, kasten.bi, lnState) : null), [week, kasten, lnState]);
   const kraftstoff = useMemo(() => postfachKraftstoff(fuelreq, kasten, tbZuordnung, sd && +sd.verbrauch), [fuelreq, kasten, tbZuordnung, sd]);
   const material = useMemo(() => (week && kasten ? postfachMaterial(week, kasten.bi) : []), [week, kasten]);
@@ -664,6 +688,39 @@ export default function BaustellenPostfach(props) {
               })}
             </div>}
         </Sec>
+
+        {/* ---------- Wortlaut 36 : l'osmose des nouveaux modules ---------- */}
+        {kKlaerungen.length > 0 &&
+          <Sec ic="❓" t="KLÄRUNGEN (LN ↔ EINSATZLEITUNG)" chip={<span className="wchip slate">{kKlaerungen.length}</span>}
+            sub="Fragen des LN-Managements zu dieser Baustelle — Antwort und Entscheidung bleiben hier.">
+            {kKlaerungen.map((k) => (
+              <div key={k.id} className="drow" style={{ flexDirection: "column", alignItems: "stretch", gap: 2 }}>
+                <div><span className={"wchip " + (k.status === "abgeschlossen" ? "green" : k.status === "beantwortet" ? "blue" : "amber")}>{tt(k.status)}</span>
+                  {" "}<b>❓ {k.von}:</b> {k.frage}</div>
+                {k.antwort && <div className="fns">💬 {k.antwortVon}: {k.antwort}</div>}
+                {k.entscheidung && <div className="fns">✓ {k.entschiedenVon}: {k.entscheidung}</div>}
+              </div>))}
+          </Sec>}
+        {kUnterkuenfte.length > 0 &&
+          <Sec ic="🏠" t="UNTERKUNFT" chip={<span className="wchip slate">{kUnterkuenfte.length}</span>}
+            sub="Die Logements dieser Baustelle — Belegung heute und Monatskosten.">
+            {kUnterkuenfte.map((u) => (
+              <div key={u.id} className="drow">
+                <span className="b w150">🏠 {u.name}</span>
+                <span className="grow fns">{u.adresse || "—"} · {belegungAm(u, new Date().toISOString().slice(0, 10)).length}/{u.plaetze || "?"} {tt("belegt")}</span>
+                <span className="fns">{u.kostenMonat ? euro(u.kostenMonat) + "/" + tt("Monat") : ""}</span>
+              </div>))}
+          </Sec>}
+        {kFahrten.length > 0 &&
+          <Sec ic="🚗" t="FAHRGEMEINSCHAFTEN" chip={<span className="wchip slate">{kFahrten.length}</span>}
+            sub="Wer fährt wann zu dieser Baustelle — Fahrer, Mitfahrer, Abfahrt.">
+            {kFahrten.map((f) => (
+              <div key={f.id} className="drow">
+                <span className="b w150">{f.datum}</span>
+                <span className="grow fns">🚗 {f.fahrerName || "—"}{(f.mitfahrer || []).length ? " + " + f.mitfahrer.map((m) => m.name || m.maId).join(", ") : ""}</span>
+                <span className="fns">{f.abfahrtZeit || ""}{f.abfahrtOrt ? " · " + f.abfahrtOrt : ""}</span>
+              </div>))}
+          </Sec>}
       </>}
     </div>);
 
