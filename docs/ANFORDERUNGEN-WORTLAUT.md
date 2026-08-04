@@ -972,6 +972,36 @@ Lohn (automatisch)→Konditionen pour ÜZ/NZ/SZ/FZ % ; →Büro pour Fixgehalt/S
    corrigée AVANT de passer à la suite. Pas de liste d'erreurs remises à
    plus tard.]
 
+« tu n as pas tout tester...meme le einsatzleitung bref tu dois tester tout les profil et tout les fonctions dechaqze profil et tu dois egalement tester toutes les fonctions des profil mitarbeiter..et en fonction du concept et des anforderung de chaque fonction tu cree egalement 50 scenarios clef pour simuler toutes les fonctions de tout les profils » (05.08.2026, en cours de Bloc 27b)
+
+[→ (83) L'AUDIT SE FAIT PAR PROFIL — TOUS LES PROFILS, TOUTES LEURS
+   FONCTIONS, 50 SCÉNARIOS CLÉS PAR PROFIL.
+   Tester TOUS les profils — y compris l'Einsatzleitung — et TOUTES les
+   fonctions de chaque profil ; tester aussi TOUTES les fonctions du
+   profil Mitarbeiter. Pour chaque profil : 50 scénarios clés, construits
+   en fonction du concept et des Anforderungen de CHAQUE fonction, qui
+   simulent toutes les fonctions du profil. Le découpage par module
+   (n°79) reste l'outil ; l'axe de couverture est le PROFIL.]
+
+« et ensuite tu ajoute encoe100 autres scenarios different qui simulent l interaction de tout les modules dans l utilisation de l app dansla VIE QUOTIDIENNE » (05.08.2026, en cours de Bloc 27b)
+
+[→ (84) APRÈS LES PROFILS : 100 SCÉNARIOS « VIE QUOTIDIENNE » EN PLUS.
+   Une fois les 50 scénarios par profil faits, ajouter ENCORE 100 autres
+   scénarios DIFFÉRENTS qui simulent l'interaction de TOUS les modules
+   dans l'utilisation de l'app dans la VIE QUOTIDIENNE — les journées
+   réelles de l'entreprise, plusieurs profils et Mitarbeiter en même
+   temps, les circuits complets de bout en bout.]
+
+« TU TESTE ENSUITES EGALEMENT LES NOTIFICATIONS ; SYNCHRONISATION ; LES CHATS ETC » (05.08.2026, en cours de Bloc 27b)
+
+[→ (85) TESTER AUSSI : NOTIFICATIONS, SYNCHRONISATION, CHATS, ETC.
+   L'audit couvre explicitement les circuits transverses : les
+   NOTIFICATIONS (routage strict par profil/MA, actions dynamiques,
+   priorités), la SYNCHRONISATION (écritures simultanées sans
+   écrasement, temps réel, cohérence entre profils qui travaillent au
+   même instant), les CHATS (par Schicht, privé/groupe, transaction
+   carburant, Sakra-Kanal, pièces jointes) — et le reste du même ordre.]
+
 [→ (74) MEDIZINISCHE UNTERLAGEN : TOUT EST LÖSCHBAR.
    Les documents médicaux (Art. 9 DSGVO) doivent aussi pouvoir être
    supprimés — bouton löschen sur chaque pièce, avec confirmation, accès

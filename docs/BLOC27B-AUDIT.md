@@ -30,34 +30,27 @@ Optimisations transverses déjà livrées (05.08.2026) :
 - Code-split : chunk principal 4 084 kB → 1 984 kB (gzip 1 300 → 560 kB) ;
   24 écrans de module en React.lazy ; xlsx chargé à la demande (excel.js).
 
-## Tableau de campagne
+## Tableau de campagne — PAR PROFIL (Wortlaut 83 : tous les profils,
+## toutes les fonctions de chaque profil, 50 scénarios clés par profil)
 
 Statuts : `À FAIRE` · `EN COURS` · `TERMINÉ (n tests)`
 
-| # | Module | Fichier scénarios | Statut | Trous trouvés / corrigés |
-|---|--------|-------------------|--------|--------------------------|
-| 01 | koordination (Teamleiter/GF, Aufgaben, Ziele, Überwachung) | szenario.27b-01-koordination.test.js | TERMINÉ (50 tests, 05.08) | aucun trou code : cycle complet, notifications routées strictement, 13 champs préservés, 200 tâches + écritures simultanées OK |
-| 02 | bestaetigung (porte de confirmation, WhatsApp-Rücklauf) | szenario.27b-02-bestaetigung.test.js | À FAIRE | |
-| 03 | kraftstoff (Anfragen, Leitstand, Tankbelege, tableau dynamique) | szenario.27b-03-kraftstoff.test.js | À FAIRE | |
-| 04 | ln (Sakra, LN-Management, Kanal, Rechnung-Abgleich) | szenario.27b-04-ln.test.js | À FAIRE | |
-| 05 | lohn (auto, AZK, Nachweis, Büro, DATEV) | szenario.27b-05-lohn.test.js | À FAIRE | |
-| 06 | verwaltung (Dokumente, planbar, Schulungen, Urlaub, Kosten, DSGVO) | szenario.27b-06-verwaltung.test.js | À FAIRE | |
-| 07 | material (Bestand, Radar, Scan, Transfer, Annahme, Storno) | szenario.27b-07-material.test.js | À FAIRE | |
-| 08 | fuhrpark (Fahrzeuge, Zuordnung, TÜV, Ereignisse, Kosten) | szenario.27b-08-fuhrpark.test.js | À FAIRE | |
-| 09 | fahrgemeinschaft (Fahrten, Zusammenlegung, Mehrfahrzeug-Grund) | szenario.27b-09-fahrgemeinschaft.test.js | À FAIRE | |
-| 10 | unterkunft (Buchungen, Kaskade Baustelle) | szenario.27b-10-unterkunft.test.js | À FAIRE | |
-| 11 | chat (par Schicht, pièces jointes, temps réel) | szenario.27b-11-chat.test.js | À FAIRE | |
-| 12 | notifications (routage strict par profil, actions dynamiques) | szenario.27b-12-notifications.test.js | À FAIRE | |
-| 13 | antraege (Krank/Urlaub/Tausch/Vorschuss + sonstige) | szenario.27b-13-antraege.test.js | À FAIRE | |
-| 14 | anschlaege (Schwarzes Brett) | szenario.27b-14-anschlaege.test.js | À FAIRE | |
-| 15 | dateien (Baustellen-Postfach, cycle de vie fichier) | szenario.27b-15-dateien.test.js | À FAIRE | |
-| 16 | datencenter (vitrine, catégories, overlay bearbeitet) | szenario.27b-16-datencenter.test.js | À FAIRE | |
-| 17 | todo (coin todo par profil, Vorschläge auto, Organisation) | szenario.27b-17-todo.test.js | À FAIRE | |
-| 18 | notation (note objective + Stellungnahme) | szenario.27b-18-notation.test.js | À FAIRE | |
-| 19 | statistik (Rentabilität, Zuordnung, Kostenmodell, Defizit) | szenario.27b-19-statistik.test.js | À FAIRE | |
-| 20 | durchfuehrung (Plan⇄Réalité, check-in, Klärung) | szenario.27b-20-durchfuehrung.test.js | À FAIRE | |
-| 21 | einsatzplanung (legacy : woche, planspur, ladeplan, vortag, cascade) | szenario.27b-21-einsatzplanung.test.js | À FAIRE | |
-| 22 | diagnose + demo + abschluss (System-Health, globale Demo, Abschluss) | szenario.27b-22-system.test.js | À FAIRE | |
+| # | Profil | Fonctions couvertes (concept/Anforderungen) | Fichier scénarios | Statut | Trous trouvés / corrigés |
+|---|--------|---------------------------------------------|-------------------|--------|--------------------------|
+| P01 | Teamleiter (+ GF Aufgaben/Ziele/Überwachung — koordination) | Aufgaben 13 champs/7 statuts, cycle Organisation, Ziele, Berichte, Zahlen-Cockpit, escalades | szenario.27b-01-koordination.test.js | TERMINÉ (50, 05.08) | aucun trou code : cycle complet, notifs routées strictement, 13 champs préservés, 200 tâches + simultanéité OK |
+| P02 | Einsatzleitung / Einsatzplaner | planification (semaine/Schichten/statuts + trace), porte de Bestätigung + rouge/heures, Team vom Vortag, WhatsApp-Rücklauf validé, présence/Durchführung, cascade Baustelle, matériel du Baustellenkasten, assistant (docs/ArbZG/absences/charge), Stellungnahme, notifications ciblées, horizon illimité | szenario.27b-P02-einsatzleitung.test.js | TERMINÉ (50, 05.08) | aucun trou code — 6 erreurs de scénario corrigées en route (porte TOR = état de module à réinitialiser entre tests ; motif dans conf2 ; pruefung objet) |
+| P03 | Mitarbeiter (toutes ses fonctions, y c. Sakra) | bestätigen/ablehnen/pendeln (einzel + semaine), Netto-Stunden sans argent, présence/check-in + disponibilité, Krank/Urlaub/Tausch/Vorschuss + sonstige Anträge, Tank-Anfrage (adresses genau, véhicule, Umwege), Tankbeleg, chat par Schicht + privé/groupe, LN du Sakra (upload/correction/Kanal), Mein Material, Anschläge, mes documents | szenario.27b-P03-mitarbeiter.test.js | À FAIRE | |
+| P04 | Kraftstoff | Anfragen accepter/refuser, tableau dynamique (Schicht + Besonderheiten), Belege, Rückzahlungen, chat transaction, adresses, scan-protection, berichte Tag/Woche/Monat | szenario.27b-P04-kraftstoff.test.js | À FAIRE | |
+| P05 | Fuhrpark | Fahrzeugliste, Zuordnung Auto↔MA, TÜV/Wartung, Ereignisse, Fahrten je Fahrzeug, Kfz-Kosten, Führerscheine, lecture Plan | szenario.27b-P05-fuhrpark.test.js | À FAIRE | |
+| P06 | Verwaltung | Dokumente/Pflicht → planbar-Verrou, types löschbar/ajoutables, Schulungen + Ablauf, Urlaub (suivi + verfall 30.03), Kosten (PSA/Verpflegung/Leasing…), medizinisch DSGVO, Unterkunft | szenario.27b-P06-verwaltung.test.js | À FAIRE | |
+| P07 | LN-Management (lnb) | LN prüfen/rejeter/re-zuordnen, chaque Baustelle a LN+RE, Rechnung-Abgleich auto + approbation, Sakra-Kanal (groupe + Chefin/TL), multi-PDF, Tankbelege reçus, Ansprechpartner ohne-LN | szenario.27b-P07-lnmanagement.test.js | À FAIRE | |
+| P08 | Lohn | calcul auto (Grundlohn+Zusatz individuel, Zuschläge, règles Ausfall/Krank Vollzeit/Urlaub dérivé), AZK-Journal, Nachweis (+ Büro jour par jour), Vertragsart/Steuerklasse, DATEV/exports, recherche globale MA, Lohn-Sperre docs | szenario.27b-P08-lohn.test.js | À FAIRE | |
+| P09 | Material | Bestand/Inventar/Radar, planification par l'EL → statuts par le Material, scan QR + Einsatztabelle, Transfer/Annahme/Fehlschlag/Storno, 14 statuts temps réel, Verlauf Tag/Woche/Monat | szenario.27b-P09-material.test.js | À FAIRE | |
+| P10 | Statistiker | Kosten remontent TOUS (Lohn/Kraftstoff/Kfz/Verwaltung) + Vorschlag Zuordnung annehmen/ablehnen/manuell, Kostenmodell, Rentabilität par Baustelle, Defizit-Analyse + mesures | szenario.27b-P10-statistiker.test.js | À FAIRE | |
+| P11 | Geschäftsführung / Chefin | tous les chiffres de toutes les Abteilungen, Kacheln + alarmes, Berichte reçus, Gewinn, überwachung générale, digest | szenario.27b-P11-gf.test.js | À FAIRE | |
+| P12 | Administrator / Master | droits d'écriture par profil (règle standard + modifiable), Verlauf global qui-a-fait-quoi, Diagnose/System-Health, interrupteurs (globale Demo), Datencenter/Speicher | szenario.27b-P12-admin.test.js | À FAIRE | |
+| P13 | Transversal — NOTIFICATIONS, SYNCHRONISATION, CHATS (n°85) | notifications routage strict + actions dynamiques + priorités ; synchronisation (écritures simultanées sans écrasement, cohérence temps réel entre profils) ; chats (par Schicht, privé/groupe, transaction carburant, Sakra-Kanal, pièces jointes) ; coin todo, Datencenter, Postfach, fichiers, recherche | szenario.27b-P13-transversal.test.js | À FAIRE | |
+| P14 | VIE QUOTIDIENNE (n°84 — après tous les profils) | 100 scénarios DIFFÉRENTS : journées réelles de l'entreprise, interaction de TOUS les modules, plusieurs profils + Mitarbeiter en même temps, circuits de bout en bout | szenario.27b-P14-alltag.test.js (100) | À FAIRE | |
 
 ## Journal
 
