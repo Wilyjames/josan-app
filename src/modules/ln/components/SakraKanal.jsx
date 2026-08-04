@@ -7,8 +7,11 @@
 //  P6 : annonces ÉPINGLÉES de la direction (gepinnt), temps réel (broadcast)
 //  et boutons d'appel (tel:/WhatsApp) sur chaque membre — Wortlaut §14 + §16.
 // ============================================================
-import { useEffect, useRef, useState } from "react";
-import { tt, activeLocale } from "../../../i18n.js";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { tt } from "../../../i18n.js";
+import { berlinZeit } from "../../../lib/dates.js";
+import { aktiveBaustellenNamen } from "../../../lib/woche.js";
+import { nachrichtZiele } from "../kanal.js";
 import { useSakraKanal } from "../hooks.js";
 import ContactActions from "../../../components/ContactActions.jsx";
 
@@ -27,17 +30,29 @@ export default function SakraKanal({ data, mich, toast }) {
   useEffect(() => { if (endRef.current) endRef.current.scrollIntoView({ block: "end" }); },
     [kanal.nachrichten.length]);
 
-  // Cahier §5 (Bloc 4.4) : destinataire individuel — "" = tout le canal.
-  const [anWen, setAnWen] = useState("");
+  // Cahier §5 + Bloc 8 (mission 48) : destinataires — aucun = tout le canal,
+  // UN ou PLUSIEURS choisis par chips. + rattachement optionnel à une Baustelle.
+  const [ziele, setZiele] = useState([]); // [{id,name}]
+  const [anBaustelle, setAnBaustelle] = useState("");
+  const zielHinzu = (key) => {
+    if (!key) return;
+    const m = (kanal.mitglieder || []).find((x) => (x.id || x.name) === key);
+    if (!m) return;
+    setZiele((z) => z.some((x) => (x.id || x.name) === (m.id || m.name)) ? z
+      : [...z, { id: m.id || null, name: m.name }]);
+  };
   const senden = async () => {
     const t = txt.trim();
     if (!t) return;
     setTxt("");
-    const ziel = anWen ? (kanal.mitglieder || []).find((m) => (m.id || m.name) === anWen) : null;
-    await kanal.senden(t, ziel ? { an: { id: ziel.id, name: ziel.name } } : {});
-    toast && toast(ziel
-      ? tt("Nachricht an") + " " + ziel.name + " " + tt("gesendet")
+    await kanal.senden(t, {
+      ...(ziele.length ? { an: ziele.length === 1 ? ziele[0] : ziele } : {}),
+      ...(anBaustelle ? { baustelleRef: { baustelle: anBaustelle } } : {}),
+    });
+    toast && toast(ziele.length
+      ? tt("Nachricht an") + " " + ziele.map((z) => z.name).join(", ") + " " + tt("gesendet")
       : tt("Nachricht an den Sakra-Kanal gesendet"));
+    setZiele([]); setAnBaustelle("");
   };
   const onKey = (e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); senden(); } };
 
@@ -46,7 +61,9 @@ export default function SakraKanal({ data, mich, toast }) {
     toast && toast(m.gepinnt ? tt("Anpinnung entfernt") : tt("Ans Schwarze Brett des Kanals gepinnt"));
   };
 
-  const zeit = (ts) => { try { return new Date(ts).toLocaleString(activeLocale(), { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }); } catch { return ""; } };
+  // Bloc 2/8 : date COMPLÈTE + heure, Europe/Berlin — jamais un jour/mois nu.
+  const zeit = (ts) => berlinZeit(ts);
+  const baustellen = useMemo(() => aktiveBaustellenNamen((data && data.weeks) || []), [data]);
 
   return (
     <section className="sec">
@@ -123,6 +140,13 @@ export default function SakraKanal({ data, mich, toast }) {
                             )}
                           </span>
                         </div>
+                        {(() => { const z = nachrichtZiele(m);
+                          return (z.length > 0 || m.baustelleRef || (m.schichtRef && m.schichtRef.baustelle)) ? (
+                            <div className="fns">
+                              {z.length > 0 && <span>→ {z.map((x) => x.name).join(", ")}</span>}
+                              {m.baustelleRef && <span className="wchip"> 🚧 {m.baustelleRef.baustelle}</span>}
+                              {m.schichtRef && m.schichtRef.baustelle && <span className="wchip"> 🚧 {m.schichtRef.baustelle}</span>}
+                            </div>) : null; })()}
                         <div>{m.text}</div>
                       </div>);
                   })
@@ -130,12 +154,25 @@ export default function SakraKanal({ data, mich, toast }) {
               <div ref={endRef} />
             </div>
             <div className="kanal-compose no-print">
-              <select className="inp no-print" style={{ maxWidth: 200, marginBottom: 4 }} value={anWen}
-                onChange={(e) => setAnWen(e.target.value)}
-                title={tt("Cahier §5: eine Nachricht kann EINE Person gezielt erreichen — sie bleibt archiviert mit Datum, Absender und Empfänger")}>
-                <option value="">{tt("An alle im Kanal")}</option>
-                {(kanal.mitglieder || []).map((m) => <option key={m.id || m.name} value={m.id || m.name}>@ {m.name}</option>)}
-              </select>
+              {/* Bloc 8 : une personne précise OU PLUSIEURS destinataires (chips). */}
+              <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 4, alignItems: "center" }}>
+                <select className="inp no-print" style={{ maxWidth: 200 }} value=""
+                  onChange={(e) => zielHinzu(e.target.value)}
+                  title={tt("Eine Nachricht kann EINE Person oder MEHRERE gezielt erreichen — archiviert mit Datum, Absender und Empfängern")}>
+                  <option value="">{ziele.length ? tt("+ weiterer Empfänger") : tt("An alle im Kanal")}</option>
+                  {(kanal.mitglieder || []).map((m) => <option key={m.id || m.name} value={m.id || m.name}>@ {m.name}</option>)}
+                </select>
+                {ziele.map((z) => (
+                  <span key={z.id || z.name} className="wchip">@ {z.name}
+                    <button className="linkbtn" style={{ marginLeft: 4 }}
+                      onClick={() => setZiele((l) => l.filter((x) => (x.id || x.name) !== (z.id || z.name)))}>✕</button></span>))}
+                {/* Bloc 8 : rattacher le message à une BAUSTELLE (sans Schicht précise). */}
+                <select className="inp no-print" style={{ maxWidth: 180 }} value={anBaustelle}
+                  onChange={(e) => setAnBaustelle(e.target.value)} title={tt("Nachricht an eine Baustelle heften — im Baustellen-Postfach wiederfindbar")}>
+                  <option value="">{tt("🚧 ohne Baustelle")}</option>
+                  {baustellen.map((b) => <option key={b} value={b}>🚧 {b}</option>)}
+                </select>
+              </div>
               <textarea className="inp" rows={2} value={txt} onChange={(e) => setTxt(e.target.value)} onKeyDown={onKey}
                 placeholder={tt("Nachricht an alle Sakras … (Strg/⌘ + Enter zum Senden)")} />
               <button className="btn-mini" disabled={!txt.trim()} onClick={senden}>{tt("Senden")}</button>

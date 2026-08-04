@@ -53,18 +53,26 @@ export function useSakraLn(data, name, { onSync } = {}) {
   return useMemo(() => {
     const refresh = () => queryClient.invalidateQueries({ queryKey: ["ln", "state"] });
 
-    /** Dépôt/correction d'un LN : compresse le fichier, l'archive, écrit le rec
-     *  v1 'hochgeladen'. Aligné 1:1 sur le upLn de la vue MA legacy. */
+    /** Dépôt/correction d'un LN : compresse, archive, écrit le rec v1
+     *  'hochgeladen'. Wortlaut 57 : `file` peut être UN fichier OU une LISTE —
+     *  un Leistungsnachweis peut porter plusieurs PDF/photos. */
     const einreichen = async (eintrag, file) => {
-      const pf = await prepFile(file, 1600);
-      const fileId = uid();
-      await saveFile(fileId, pf);
+      const files = Array.isArray(file) ? file.filter(Boolean) : [file];
+      const dateien = [];
+      for (const f of files) {
+        const pf = await prepFile(f, 1600);
+        const fileId = uid();
+        await saveFile(fileId, pf);
+        dateien.push({ fileId, fname: pf.name });
+      }
       await lnRepository.einreichen({
-        key: eintrag.key, fileId, fname: pf.name, wer: name, lnId: eintrag.lnId || null,
+        key: eintrag.key, fileId: dateien[0] && dateien[0].fileId,
+        fname: dateien[0] && dateien[0].fname, dateien,
+        wer: name, lnId: eintrag.lnId || null,
       });
       if (onSyncRef.current) await onSyncRef.current();
       refresh();
-      return pf;
+      return dateien;
     };
     const entfernen = async (eintrag) => {
       const r = await lnRepository.entfernen({ key: eintrag.key });

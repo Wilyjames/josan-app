@@ -75,12 +75,24 @@ export function kanalBilanz(store, michId = null) {
 }
 
 /** Fabrique un message normalisé (rôle-émetteur OU Sakra).
- *  Cahier §5 (Bloc 4.4) : le message peut viser UN destinataire précis
+ *  Cahier §5 (Bloc 4.4) : le message peut viser un destinataire précis
  *  (`an`), porter des PIÈCES (`dateien`) et se rattacher à UNE Schicht
- *  (`schichtRef` — typ 'bericht'). Archivé avec date, heure, expéditeur,
- *  destinataire et Schicht : tous les champs sont là. */
+ *  (`schichtRef` — typ 'bericht'). Bloc 8 (mission 48) : `an` accepte
+ *  aussi une LISTE (« choisir plusieurs destinataires ») — `an` reste le
+ *  premier pour les anciens lecteurs, `anListe` porte tout le monde — et
+ *  `baustelleRef` rattache le message à une BAUSTELLE sans Schicht précise.
+ *  Archivé avec date+heure complètes, expéditeur, destinataires, Schicht/Baustelle. */
 export function baueNachricht({ id, text, vonName, vonRolle, vonId, ts, gepinnt,
-  an = null, dateien = [], schichtRef = null, typ = null }) {
+  an = null, dateien = [], schichtRef = null, baustelleRef = null, typ = null }) {
+  const liste = Array.isArray(an)
+    ? an.filter((x) => x && (x.id || x.name)).map((x) => ({ id: x.id || null, name: x.name || "" }))
+    : null;
+  const einzeln = liste ? (liste[0] || null)
+    : (an && (an.id || an.name) ? { id: an.id || null, name: an.name || "" } : null);
+  const sRef = schichtRef && schichtRef.weekTag != null
+    ? { weekTag: schichtRef.weekTag, bi: +schichtRef.bi, tag: +schichtRef.tag,
+        baustelle: schichtRef.baustelle || "" } : null;
+  const bName = baustelleRef && (typeof baustelleRef === "string" ? baustelleRef : baustelleRef.baustelle);
   return {
     id: id || ("k-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8)),
     text: String(text || "").trim(),
@@ -89,24 +101,29 @@ export function baueNachricht({ id, text, vonName, vonRolle, vonId, ts, gepinnt,
     vonId: vonId || null,
     ts: ts || new Date().toISOString(),
     gepinnt: !!gepinnt, // annonce épinglée de la direction (Wortlaut §14)
-    an: an && (an.id || an.name) ? { id: an.id || null, name: an.name || "" } : null, // null = tout le canal
+    an: einzeln, // null = tout le canal
+    ...(liste && liste.length > 1 ? { anListe: liste } : {}),
     dateien: Array.isArray(dateien) ? dateien.filter(Boolean) : [],
-    schichtRef: schichtRef && schichtRef.weekTag != null
-      ? { weekTag: schichtRef.weekTag, bi: +schichtRef.bi, tag: +schichtRef.tag,
-          baustelle: schichtRef.baustelle || "" } : null,
-    typ: typ || (schichtRef ? "bericht" : "nachricht"),
+    schichtRef: sRef,
+    baustelleRef: !sRef && bName ? { baustelle: String(bName) } : null,
+    typ: typ || (sRef || bName ? "bericht" : "nachricht"),
     gelesenVon: [],
   };
 }
 
+/** Tous les destinataires d'un message — [] = tout le canal. */
+export const nachrichtZiele = (m) =>
+  (m && m.anListe && m.anListe.length ? m.anListe : (m && m.an ? [m.an] : []));
+
 /** Ce que CE lecteur voit : les messages du groupe + ceux qui LE visent +
- *  ceux qu'il a envoyés. Un message adressé à un autre ne le regarde pas. */
+ *  ceux qu'il a envoyés. Un message adressé à d'autres ne le regarde pas. */
 export function nachrichtenFuerLeser(store, { michId = null, michName = "" } = {}) {
   return kanalNachrichten(store).filter((m) => {
-    if (!m.an) return true;
-    if (michId && (m.vonId === michId || m.an.id === michId)) return true;
-    if (michName && (m.vonName === michName || m.an.name === michName)) return true;
-    return false;
+    const ziele = nachrichtZiele(m);
+    if (!ziele.length) return true;
+    if (michId && m.vonId === michId) return true;
+    if (michName && m.vonName === michName) return true;
+    return ziele.some((z) => (michId && z.id === michId) || (michName && z.name === michName));
   });
 }
 
@@ -116,4 +133,15 @@ export function berichteFuer(store, ref) {
   return kanalNachrichten(store).filter((m) => m.schichtRef
     && m.schichtRef.weekTag === ref.weekTag
     && m.schichtRef.bi === +ref.bi && m.schichtRef.tag === +ref.tag);
+}
+
+/** Bloc 8 : les messages rattachés à une BAUSTELLE — via une Schicht précise
+ *  OU directement (baustelleRef). Comparaison insensible à la casse/espaces. */
+export function berichteFuerBaustelle(store, baustelle) {
+  const b = String(baustelle || "").trim().toLowerCase();
+  if (!b) return [];
+  const gleich = (x) => String(x || "").trim().toLowerCase() === b;
+  return kanalNachrichten(store).filter((m) =>
+    (m.schichtRef && gleich(m.schichtRef.baustelle))
+    || (m.baustelleRef && gleich(m.baustelleRef.baustelle)));
 }

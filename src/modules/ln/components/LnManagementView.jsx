@@ -31,6 +31,7 @@ import { klaerungRepository, klaerungenFuer, KLAERUNG_QK } from "../klaerung.js"
 import { useLnManagement } from "../hooks.js";
 import RechnungAbgleich from "./RechnungAbgleich.jsx";
 import SakraKanal from "./SakraKanal.jsx";
+import PraesenzKontrolle from "../../durchfuehrung/components/PraesenzKontrolle.jsx";
 
 // Mapping statut v2 → classe wchip (couleurs du design system, styles.js).
 const CHIP = { angefordert: "amber", eingereicht: "blue", abgelehnt: "red", akzeptiert: "green" };
@@ -262,10 +263,12 @@ export default function LnManagementView(props) {
         {e.verdachtFalschZugeordnet && e.lnStatus === "eingereicht" &&
           <div className="hint" style={{ color: C.amber }}>↔ {tt("Vom Sakra evtl. falscher Baustelle zugeordnet — ggf. neu zuordnen.")}</div>}
 
-        {/* Fichier reçu */}
+        {/* Fichiers reçus — Wortlaut 57 : un LN peut porter PLUSIEURS PDF. */}
         {e.fileId &&
           <div className="ln-card-z">
-            <button className="linkbtn" onClick={() => oeffnen(e)}>📎 {e.fname || tt("Nachweis ansehen")}</button>
+            {((e.rec && Array.isArray(e.rec.dateien) && e.rec.dateien.length)
+              ? e.rec.dateien : [{ fileId: e.fileId, fname: e.fname }]).map((d, di) =>
+              <button key={d.fileId || di} className="linkbtn" onClick={() => oeffnen(d)}>📎 {d.fname || tt("Nachweis ansehen")}</button>)}
             {mussOeffnen(e) && <span className="fns" style={{ color: C.amber }}>· {tt("zuerst öffnen")}</span>}
           </div>}
 
@@ -584,6 +587,7 @@ export default function LnManagementView(props) {
           <button className={seg === "zeitraum" ? "on" : ""} onClick={() => setSeg("zeitraum")}>{tt("Ohne LN (Zeitraum)")}
             {boxBilanz.ohneLn > 0 && <span className="seg-badge">{boxBilanz.ohneLn}</span>}</button>
           <button className={seg === "offen" ? "on" : ""} onClick={() => setSeg("offen")}>{tt("Nach Tag")}</button>
+          <button className={seg === "praesenz" ? "on" : ""} onClick={() => setSeg("praesenz")}>{tt("Präsenz")}</button>
           <button className={seg === "rechnung" ? "on" : ""} onClick={() => setSeg("rechnung")}>{tt("Rechnungen")}
             {(rgBilanz.vorschlag > 0 || rgBilanz.manuell > 0) &&
               <span className="seg-badge">{(rgBilanz.vorschlag || 0) + (rgBilanz.manuell || 0)}</span>}</button>
@@ -622,6 +626,16 @@ export default function LnManagementView(props) {
           {arbeit.length
             ? arbeit.map((e) => EintragCard(e))
             : <div className="okrow">✓ <span>{tt("Alle Baustellen dieser Woche haben LN und RE.")}</span></div>}
+        </Sec>}
+
+      {/* ---------- Bloc 8 (mission 48) : les LN s'appuient sur les données
+           VALIDÉES — le Manager voit la présence réelle (Bloc 7), pas
+           seulement le planning initial. Lecture seule ; les questions
+           passent par la Klärung (accrochée à la Schicht). ---------- */}
+      {seg === "praesenz" &&
+        <Sec n="⚖" t={`PRÄSENZ — PLAN ⇄ REALITÄT · ${week.tag}`}
+          sub="Die wirklich Anwesenden, Ersatz und echte Zeiten (Block 7) — die Grundlage der LN-Prüfung. Fragen über die Klärung an die Einsatzleitung.">
+          <PraesenzKontrolle week={week} drole={drole} ist={props.ist || {}} anwesen={props.anwesen || {}} toast={toast}/>
         </Sec>}
 
       {/* ---------- Rapprochement Rechnung (Vorschlag 1:1 + file manuelle) ---------- */}

@@ -297,3 +297,30 @@ describe("Wortlaut 55 — seul Storniert sort du circuit LN", () => {
       "le Storniert reste dehors").toBe(false);
   });
 });
+
+// ============================================================
+//  Wortlaut 57 (04.08) : « le sakra doit pouvoir upload plusieus pdf pour
+//  un leistungsnachweise » — le rec porte TOUS les fichiers, fileId reste
+//  le premier (rétrocompat v1).
+// ============================================================
+describe("Wortlaut 57 — un LN, plusieurs PDF", () => {
+  it("einreichen avec 3 fichiers : rec.dateien = 3, fileId = le premier", async () => {
+    setDemo(true);
+    const { rec } = await lnRepository.einreichen({
+      key: "13.07-19.07.26|0|1", wer: "Ben", dateien: [
+        { fileId: "f-a", fname: "LN_Seite1.pdf" },
+        { fileId: "f-b", fname: "LN_Seite2.pdf" },
+        { fileId: "f-c", fname: "Anlage.pdf" }] });
+    expect(rec.dateien).toHaveLength(3);
+    expect(rec.fileId, "rétrocompat v1 : le premier").toBe("f-a");
+    expect(rec.fname).toBe("LN_Seite1.pdf");
+    expect(rec.st).toBe("hochgeladen");
+  });
+  it("einreichen v1 (un seul fichier) : inchangé — pas de champ dateien", async () => {
+    setDemo(true);
+    const { rec } = await lnRepository.einreichen({
+      key: "13.07-19.07.26|0|2", fileId: "f-solo", fname: "LN.jpg", wer: "Ben" });
+    expect(rec.fileId).toBe("f-solo");
+    expect(rec.dateien, "un seul fichier → pas de liste (format v1 strict)").toBeUndefined();
+  });
+});

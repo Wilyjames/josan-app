@@ -242,6 +242,10 @@ export function lnEintraege(data, name, lnState = {}) {
       note: (rec && rec.note) || "",
       fileId: (rec && rec.fileId) || null,
       fname: (rec && rec.fname) || "",
+      // Wortlaut 57 : TOUS les fichiers du LN (fileId/fname = le premier).
+      dateien: (rec && Array.isArray(rec.dateien) && rec.dateien.length)
+        ? rec.dateien
+        : (rec && rec.fileId ? [{ fileId: rec.fileId, fname: rec.fname || "" }] : []),
       lnId: (rec && rec.lnId) || null, // pont éventuel vers l'id table (backend tables)
     };
   });

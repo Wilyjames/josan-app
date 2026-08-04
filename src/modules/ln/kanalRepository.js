@@ -26,23 +26,27 @@ function invalidate() {
 const _kanalRepositoryRoh = {
   async list() { return sGet(SAKRA_KANAL_KEY, { messages: [] }); },
 
-  /** Poster un message (LN-Manager, rôle Dispo ou Sakra). Cahier §5 :
-   *  destinataire individuel (`an`), pièces (`dateien`), rapport lié à une
-   *  Schicht (`schichtRef`) — tout est archivé et tracé. */
-  async senden({ text, vonName, vonRolle, vonId, an = null, dateien = [], schichtRef = null }) {
+  /** Poster un message (LN-Manager, rôle Dispo ou Sakra). Cahier §5 + Bloc 8 :
+   *  destinataire(s) — `an` accepte une personne OU une liste —, pièces
+   *  (`dateien`, plusieurs), rattachement Schicht (`schichtRef`) ou Baustelle
+   *  (`baustelleRef`) — tout est archivé et tracé, avec date+heure. */
+  async senden({ text, vonName, vonRolle, vonId, an = null, dateien = [], schichtRef = null, baustelleRef = null }) {
     const t = String(text || "").trim();
     if (!t && !(dateien || []).length)
       return { store: await sGet(SAKRA_KANAL_KEY, { messages: [] }), leer: true };
     const store = await sGet(SAKRA_KANAL_KEY, { messages: [] });
-    const msg = baueNachricht({ text: t, vonName, vonRolle, vonId, an, dateien, schichtRef });
+    const msg = baueNachricht({ text: t, vonName, vonRolle, vonId, an, dateien, schichtRef, baustelleRef });
     const messages = [...((store && store.messages) || []), msg].slice(-KANAL_MAX);
     const neu = { ...store, messages };
     await sSet(SAKRA_KANAL_KEY, neu);
     await logEreignis({ domaene: "ln", aktion: msg.typ === "bericht" ? "sakra_bericht" : "sakra_nachricht",
       akteur: vonName || vonRolle || "Kanal",
       ref: msg.schichtRef ? `${msg.schichtRef.weekTag}|${msg.schichtRef.bi}|${msg.schichtRef.tag}` : null,
-      details: { an: msg.an ? (msg.an.name || msg.an.id) : "alle",
-        dateien: msg.dateien.length, baustelle: msg.schichtRef && msg.schichtRef.baustelle } });
+      details: { an: msg.anListe ? msg.anListe.map((z) => z.name || z.id).join(", ")
+          : (msg.an ? (msg.an.name || msg.an.id) : "alle"),
+        dateien: msg.dateien.length,
+        baustelle: (msg.schichtRef && msg.schichtRef.baustelle)
+          || (msg.baustelleRef && msg.baustelleRef.baustelle) || null } });
     invalidate();
     return { store: neu, msg };
   },

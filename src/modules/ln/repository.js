@@ -48,14 +48,21 @@ const kv = {
 
   /** Dépôt (ou correction après rejet) : écrit le rec v1 'hochgeladen'. Écrase
    *  un éventuel rec 'abgelehnt' → « Korrigieren & neu hochladen » (Wortlaut).
-   *  `quelle` marque la source (a='sakra' par défaut, b='mitarbeiter'). */
-  async einreichen({ key, fileId, fname, wer, quelle }) {
+   *  `quelle` marque la source (a='sakra' par défaut, b='mitarbeiter').
+   *  Wortlaut 57 (04.08) : « le sakra doit pouvoir upload plusieus pdf pour un
+   *  leistungsnachweise » — `dateien` porte TOUS les fichiers ; fileId/fname
+   *  restent le premier (rétrocompat v1 : tous les anciens lecteurs vivent). */
+  async einreichen({ key, fileId, fname, wer, quelle, dateien = null }) {
     const ln = await sGet(LN_KEY, {});
+    const alle = Array.isArray(dateien) && dateien.length
+      ? dateien.filter((d) => d && d.fileId).map((d) => ({ fileId: d.fileId, fname: d.fname || "" }))
+      : (fileId ? [{ fileId, fname: fname || "" }] : []);
     const rec = {
       st: "hochgeladen",
       quelle: quelle || "sakra",
-      fileId: fileId || null,
-      fname: fname || "",
+      fileId: (alle[0] && alle[0].fileId) || null,
+      fname: (alle[0] && alle[0].fname) || "",
+      ...(alle.length > 1 ? { dateien: alle } : {}),
       wer: wer || "",
       ts: new Date().toISOString(),
     };

@@ -32,14 +32,18 @@ export default function SakraLnBereich({ data, name, me, toast, onSync, onZuruec
       toast(`📄 ${bilanz.angefordert} ${tt("Leistungsnachweis(e) angefordert — bitte hochladen")}`);
   }, [laedt]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // Wortlaut 57 (04.08) : « le sakra doit pouvoir upload plusieus pdf pour un
+  // leistungsnachweise » — tous les fichiers choisis partent sur le MÊME rec.
   const dateiWaehlen = async (ev) => {
-    const f = ev.target.files && ev.target.files[0];
+    const fs = Array.from(ev.target.files || []);
     ev.target.value = "";
-    if (!f || !ziel) { setZiel(null); return; }
+    if (!fs.length || !ziel) { setZiel(null); return; }
     setBusy(ziel.key);
     try {
-      await einreichen(ziel, f);
-      toast && toast(tt("Leistungsnachweis hochgeladen — danke!"));
+      await einreichen(ziel, fs);
+      toast && toast(fs.length > 1
+        ? `${fs.length} ${tt("Dateien hochgeladen — ein Leistungsnachweis")}`
+        : tt("Leistungsnachweis hochgeladen — danke!"));
     } catch (err) { toast && toast(err.message, "err"); }
     setBusy(""); setZiel(null);
   };
@@ -107,10 +111,12 @@ export default function SakraLnBereich({ data, name, me, toast, onSync, onZuruec
                   {e.note && <div style={{ fontWeight: 600, marginTop: 3 }}>„{e.note}“</div>}
                 </div>}
 
-              {/* Fichier déposé (consultable) */}
-              {e.fileId &&
+              {/* Fichiers déposés (Wortlaut 57 : un LN peut porter PLUSIEURS PDF) */}
+              {(e.dateien || []).length > 0 &&
                 <div className="kf-item-z">
-                  <button className="linkbtn" onClick={() => oeffnen(e)}>📎 {e.fname || tt("Nachweis ansehen")}</button>
+                  {(e.dateien || []).map((d, i) =>
+                    <button key={d.fileId || i} className="linkbtn"
+                      onClick={() => oeffnen(d)}>📎 {d.fname || `${tt("Nachweis")} ${i + 1}`}</button>)}
                 </div>}
 
               {/* Actions selon statut */}
@@ -139,7 +145,10 @@ export default function SakraLnBereich({ data, name, me, toast, onSync, onZuruec
         })}
       </div>
 
-      <input ref={fileRef} type="file" accept="image/*,application/pdf" capture="environment"
+      {/* Wortlaut 57 : `multiple` — plusieurs PDF/photos pour UN Leistungsnachweis.
+          (`capture` retiré : il forçait l'appareil photo à UNE prise ; la
+          galerie/le sélecteur proposent toujours la caméra sur mobile.) */}
+      <input ref={fileRef} type="file" accept="image/*,application/pdf" multiple
         style={{ display: "none" }} onChange={dateiWaehlen} />
 
       <div className="hint">

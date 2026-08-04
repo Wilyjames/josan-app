@@ -728,3 +728,21 @@ docs/MISSION-BLOECKE.md, BLOC 3.)
    Ensuite seulement : dire ce que je fais, puis travailler. La clôture
    (49) répète les exigences de la même façon. Vaut aussi quand Wilfrid
    relance un bloc en cours de route.]
+
+« le sakra doit pouvoir upload plusieus pdf pour un leistungsnachweise » (04.08.2026)
+
+[→ (57) UN LEISTUNGSNACHWEIS = PLUSIEURS PDF POSSIBLES.
+   Le Sakra peut déposer PLUSIEURS fichiers (PDF/photos) pour UN MÊME
+   Leistungsnachweis — upload multiple, tous archivés sur le même rec,
+   tous visibles au LN-Management et dans le Baustellen-Postfach.
+   Rétrocompatible : l'ancien champ fileId reste le premier fichier.
+   Intégré au BLOC 8 en cours.]
+
+« et ajoute comme block sivant  l optimisation de chaque module. en frontend comme backend » (04.08.2026)
+
+[→ (58) NOUVEAU BLOC — JUSTE APRÈS LE BLOC 8 : OPTIMISATION DE CHAQUE MODULE.
+   Ajouté à la mission comme BLOC 8b (pour ne pas renuméroter 9–29 déjà
+   suivis) : optimiser CHAQUE module de l'application, en frontend comme
+   en backend — exécuté immédiatement après le BLOC 8, avant le BLOC 9.
+   Complète le n°44 (« tout les modules doivent etre optimiser,
+   restructurer ») en l'inscrivant dans l'ordre des blocs.]

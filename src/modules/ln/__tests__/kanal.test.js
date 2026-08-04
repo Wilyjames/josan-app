@@ -6,6 +6,7 @@ import { emptyBlock } from "../../../lib/woche.js";
 import {
   sakraKanalMitglieder, kanalNachrichten, kanalBilanz, baueNachricht,
   istKanalRolle, KANAL_ROLLEN, gepinnteNachrichten,
+  nachrichtZiele, berichteFuerBaustelle,
 } from "../kanal.js";
 
 const mkPers = () => ({ perDay: Array(7).fill(null).map(() => ({ funktion: "", gemeldet: "", abgerechnet: "", auto: "" })) });
@@ -146,5 +147,44 @@ describe("le canal parle aussi à UNE personne — et se souvient de tout", () =
   it("l'Einsatzleitung est membre du canal (cahier §5)", () => {
     expect(KANAL_ROLLEN.some((r) => r.drole === "einsatzleiter")).toBe(true);
     expect(istKanalRolle("einsatzleiter")).toBe(true);
+  });
+});
+
+// ============================================================
+//  Bloc 8 (mission 48) — le canal doit permettre : une personne précise ;
+//  PLUSIEURS destinataires ; plusieurs fichiers ; rattacher à une Schicht ;
+//  rattacher à une BAUSTELLE ; conserver les réponses ; dates et heures.
+// ============================================================
+describe("Bloc 8 — plusieurs destinataires et rattachement Baustelle", () => {
+  it("`an` accepte une LISTE — chaque destinataire voit le message, les autres non", () => {
+    const m = baueNachricht({ text: "Briefing", vonName: "LNB", vonRolle: "lnb",
+      an: [{ id: "a1", name: "Anna" }, { id: "b2", name: "Ben" }] });
+    expect(nachrichtZiele(m).map((z) => z.name)).toEqual(["Anna", "Ben"]);
+    expect(m.an.name, "rétrocompat : `an` = le premier").toBe("Anna");
+    const store = { messages: [m] };
+    expect(nachrichtenFuerLeser(store, { michId: "a1" }), "Anna voit").toHaveLength(1);
+    expect(nachrichtenFuerLeser(store, { michId: "b2" }), "Ben voit").toHaveLength(1);
+    expect(nachrichtenFuerLeser(store, { michId: "c3", michName: "Chris" }), "Chris non").toHaveLength(0);
+  });
+
+  it("plusieurs fichiers + date/heure complètes + réponses conservées dans le fil", () => {
+    const m = baueNachricht({ text: "Anbei 3 Dateien", vonName: "Sakra",
+      dateien: [{ fileId: "f1" }, { fileId: "f2" }, { fileId: "f3" }] });
+    expect(m.dateien).toHaveLength(3);
+    expect(m.ts).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/);
+  });
+
+  it("rattachement à une BAUSTELLE sans Schicht précise — retrouvable", () => {
+    const m1 = baueNachricht({ text: "Zufahrt gesperrt", vonName: "LNB",
+      baustelleRef: { baustelle: "Speyer Bf" } });
+    const m2 = baueNachricht({ text: "Bericht", vonName: "Sakra",
+      schichtRef: { weekTag: "KW1", bi: 0, tag: 2, baustelle: "Speyer Bf" } });
+    const m3 = baueNachricht({ text: "Anderes", vonName: "LNB",
+      baustelleRef: { baustelle: "Mannheim Rbf" } });
+    expect(m1.baustelleRef.baustelle).toBe("Speyer Bf");
+    expect(m1.typ, "un message-Baustelle est un bericht").toBe("bericht");
+    const store = { messages: [m1, m2, m3] };
+    const fund = berichteFuerBaustelle(store, "speyer bf");
+    expect(fund, "via baustelleRef ET via schichtRef").toHaveLength(2);
   });
 });
