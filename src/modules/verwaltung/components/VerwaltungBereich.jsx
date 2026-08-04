@@ -9,17 +9,20 @@
 //    · kosten       — Kfz-/PSA-/Verpflegungs-/Ausbildungs-/Leasing-Kosten
 //    · medizinisch  — medizinische Unterlagen (Art. 9 DSGVO, accès loggé)
 // ============================================================
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { tt, activeLocale } from "../../../i18n.js";
-import { dateLabel } from "../../../lib/dates.js";
+import { dateLabel, berlinZeit } from "../../../lib/dates.js";
 import { clean, euro } from "../../../lib/format.js";
 import { prepFile, saveFile, getFile, downloadDataUrl } from "../../../lib/files.js";
 import { useFuhrpark } from "../../fuhrpark/hooks.js";
 import { useVerwaltung } from "../hooks.js";
+import { verlaufAkteur } from "../../../lib/verlauf.js";
+import { notificationsRepository } from "../../notifications/repository.js";
 import {
   DOKUMENT_KATEGORIEN, KOSTEN_KATEGORIEN, KOSTEN_VERTEILUNG,
   kategorieLabel, kostenKategorieLabel, verteilungLabel, statusInfo,
   dokumenteVon, nichtPlanbar, laeuftAbListe, funktionenVon,
+  dokumentPruefung, PRUEF_LABEL,
   schulungenAngereichert, schulungenKosten,
   urlaubRest, uebertragVerfaelltAm, uebertragGueltig,
   kostenSumme, kostenNachKategorie, kostenLabel, istMedizinisch,
@@ -44,6 +47,23 @@ function StatusChip({ status, tage }) {
 //  1) DOKUMENTE / SCHEINE — registre + blocage planbar
 // ============================================================
 function DokumenteTab({ vw, mitarbeiter, toast, einstellungen }) {
+  // Bloc 9 (mission 48) : les 4 types nommés par la mission existent
+  // toujours au catalogue — idempotent, n'ajoute que les manquants.
+  useEffect(() => { vw.standardTypenSicherstellen && vw.standardTypenSicherstellen().catch(() => {}); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  // Bloc 9 : « Ajoute des alertes avant expiration » — cloche dédupliquée
+  // (id déterministe par document+échéance) vers le canal Verwaltung dès
+  // qu'un document entre dans sa fenêtre d'avertissement (warnungTage).
+  useEffect(() => {
+    laeuftAbListe(vw.maDokumente, vw.dokumentTypen, mitarbeiter, new Date())
+      .filter((d) => d.status === "warnung")
+      .forEach((d) => {
+        notificationsRepository.sende({ an: "dispo:verwaltung", typ: "dokument_ablauf",
+          prioritaet: "wichtig", id: `dok-ablauf:${d.id}:${d.ablaufAm || ""}`,
+          titel: tt("Dokument läuft ab"),
+          text: `${d.maName || ""} · ${d.typName || ""} — ${tt("bis")} ${d.ablaufAm || "?"} (${d.tage} ${tt("Tage")})`,
+          ziel: { view: "dokumente" } }).catch(() => {});
+      });
+  }, [vw.maDokumente, vw.dokumentTypen, mitarbeiter]);
   const now = new Date();
   const [maId, setMaId] = useState((mitarbeiter[0] && mitarbeiter[0].id) || "");
   const gesperrt = nichtPlanbar(mitarbeiter, vw.maDokumente, vw.dokumentTypen, vw.maFunktionen, now, einstellungen);
@@ -63,7 +83,8 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen }) {
                 <div key={m.id} className="kf-item rot">
                   <div className="kf-item-h"><b className="kf-item-t">👤 {m.name}</b>
                     <span className="kf-chip rot">{tt("gesperrt")}</span></div>
-                  <div className="kf-item-g">🔒 {tt("Abgelaufen")}: {m.gruende.map((g) => g.typName).join(" · ")}</div>
+                  <div className="kf-item-g">🔒 {m.gruende.map((g) => g.typName
+                    + (g.fehlt ? ` (${tt("fehlt")})` : g.pruef ? ` (${tt(PRUEF_LABEL[g.pruef] || g.pruef)})` : ` (${tt("abgelaufen")})`)).join(" · ")}</div>
                 </div>
               ))}
             </div>
@@ -214,6 +235,21 @@ function MaDokumente({ vw, maId, mitarbeiter, toast }) {
     toast && toast(tt("Dokument entfernt"));
   };
 
+  // Bloc 9 : le CONTRÔLE — « personne ayant vérifié ; date de vérification ».
+  // unklar/ungültig exigent un motif ; un document non contrôlé BLOQUE la
+  // planification (verrou dans PlanEdit) et la libération du salaire.
+  const pruefen = async (d, status) => {
+    try {
+      const notiz = status !== "geprueft"
+        ? (window.prompt(tt("Motiv (Pflicht) — warum ist das Dokument") + " " + tt(status === "unklar" ? "unklar" : "ungültig") + "?") || "")
+        : "";
+      if (status !== "geprueft" && !clean(notiz)) return;
+      await vw.dokumentPruefen({ id: d.id, status,
+        akteur: (verlaufAkteur() && verlaufAkteur().name) || "Verwaltung", notiz });
+      toast && toast("✓ " + tt("Kontrolle gespeichert — im Verlauf dokumentiert"));
+    } catch (e) { toast && toast(tt(e.message), "err"); }
+  };
+
   return (
     <div>
       <div className="kf-item-z" style={{ marginBottom: 8 }}>
@@ -272,6 +308,22 @@ function MaDokumente({ vw, maId, mitarbeiter, toast }) {
               <span>📅 {tt("ausgestellt")}: {tag(d.ausgestelltAm)}</span>
               <span>⏳ {tt("bis")}: {tag(d.ablaufAm)}</span>
             </div>
+            {/* Bloc 9 (mission 48) : « personne ayant vérifié ; date de
+                vérification » — et le contrôle en un clic. Un document non
+                contrôlé/unklar/ungültig bloque planification ET salaire. */}
+            {(() => { const pr = dokumentPruefung(d);
+              return (<div className="kf-item-z">
+                <span className={"kf-chip " + (pr === "geprueft" ? "gruen" : pr === "ungeprueft" ? "orange" : "rot")}>
+                  {pr === "geprueft" ? "✓ " : "⚠ "}{tt(PRUEF_LABEL[pr] || pr)}
+                  {d.pruefung && d.pruefung.wer ? ` · ${d.pruefung.wer} · ${berlinZeit(d.pruefung.am)}` : ""}</span>
+                <span className="grow" />
+                <span className="no-print">
+                  {pr !== "geprueft" && <button className="linkbtn" onClick={() => pruefen(d, "geprueft")}>✓ {tt("geprüft")}</button>}
+                  {pr !== "unklar" && <button className="linkbtn" onClick={() => pruefen(d, "unklar")}>? {tt("unklar")}</button>}
+                  {pr !== "ungueltig" && <button className="linkbtn warn" onClick={() => pruefen(d, "ungueltig")}>✕ {tt("ungültig")}</button>}
+                </span>
+              </div>); })()}
+            {d.pruefung && d.pruefung.notiz && <div className="kf-item-g">🔎 {d.pruefung.notiz}</div>}
             {istMedizinisch(d.kategorie) && <div className="kf-item-g">🔒 {tt("Medizinisch — Inhalt nur im Menü „Medizinische Unterlagen“ (protokolliert).")}</div>}
             {d.notiz && !istMedizinisch(d.kategorie) && <div className="kf-item-g">📝 {d.notiz}</div>}
           </div>

@@ -198,9 +198,13 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole }) {
           </div>
           {lohnSperren.size > 0 &&
             <div className="hint" style={{ color: "#C0392B", fontWeight: 600 }}>
-              🔒 {tt("Lohn-Freigabe gesperrt (Dokumente fehlen/abgelaufen):")}{" "}
+              🔒 {tt("Lohn-Freigabe gesperrt (Dokumente fehlen/abgelaufen/nicht kontrolliert):")}{" "}
+              {/* Bloc 9 : les motifs disent AUSSI « nicht kontrolliert / unklar /
+                  ungültig » — même règle que le verrou de planification. */}
               {[...lohnSperren.entries()].map(([n, g]) =>
-                `${n} (${(g || []).map((x) => x.typName + (x.fehlt ? " fehlt" : " abgelaufen")).join(", ")})`).join(" · ")}
+                `${n} (${(g || []).map((x) => x.typName + (x.fehlt ? " fehlt"
+                  : x.pruef === "ungeprueft" ? " nicht kontrolliert"
+                  : x.pruef ? " " + x.pruef : " abgelaufen")).join(", ")})`).join(" · ")}
               {" — "}{tt("erst wenn die Verwaltung das Dossier schließt, wird der Lohn freigegeben.")}
             </div>}
           {!res.rows.length && <div className="hint">{tt("Keine Einsätze in diesem Monat.")}</div>}

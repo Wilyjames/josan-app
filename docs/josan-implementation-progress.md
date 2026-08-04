@@ -18,7 +18,7 @@ Statuts : `NON VÉRIFIÉ` · `DÉJÀ OPÉRATIONNEL` · `PARTIELLEMENT OPÉRATION
 | 6 | Team vom Vortag | DÉJÀ OPÉRATIONNEL | bouton-Vorschlag pur : remplit UNIQUEMENT les cellules vides (fonction + nom), jamais d'écrasement, tout reste éditable, aucun automatisme | seul un test dédié manquait → règle extraite en lib/vortag.js (comportement identique) + 6 tests | lib/vortag.js (neuf), legacy/App.jsx (appel), lib/__tests__/vortag.test.js | aucune | `npx vitest run` | 1773/1773 ✓ (+6) | 04.08.2026 | « une modification de l'utilisateur ne doit pas être écrasée » testé mot à mot |
 | 7 | Présence réelle sur le chantier | TERMINÉ | Durchführung (fait/pas fait+motif), ist (horaires réels), anwesen (check-in MA), praesenzVergleich (jamais affiché), Klärung complète LN⇄EL | signalement d'ÉQUIPE par le Sakra ; panneau Plan⇄Réalité à l'écran ; cycle 6 statuts ; décision EL (valider/clôturer) tracée | modules/durchfuehrung/kontrolle.js (neuf), components/PraesenzKontrolle.jsx (neuf), DurchfuehrungBoard.jsx, ln/klaerung.js (id/pi), legacy/App.jsx (Sakra-Team + props), backup.js, demo/global.js, baustelleCascade.js + kontrolle.test.js | aucune | `npx vitest run` | 1782/1782 ✓ (+9) | 04.08.2026 | statuts dérivés des faits ; décision EL seule saisie |
 | 8 | Leistungsnachweise et SAKRA-Kanal | TERMINÉ | LN cycle complet, storniert exclu (n°55), Ausfall documenté jamais prestation ; Kanal : personne précise, pièces, rapport-Schicht, fil archivé | plusieurs destinataires ; rattachement Baustelle sans Schicht ; multi-PDF par LN (n°57) ; vue Praesenz chez le LN-Manager (données validées) | ln/kanal.js, kanalRepository.js, SakraKanal.jsx, repository.js, hooks.js, logic.js, SakraLnBereich.jsx, LnManagementView.jsx + tests | aucune | `npx vitest run` | 1787/1787 OK (+5) | 04.08.2026 | n°57 intégré ; rétrocompat v1 stricte (fileId=1er) |
-| 9 | Verwaltung et validité des documents | EN COURS | dokumentTypen/maDokumente (typ, émission, expiration, fichier, statut dérivé), maPlanbar+régime réglable, alertes warnungTage, Lohn-Sperre, médical DSGVO | FAIT aujourd'hui : pruefung (wer/am/status geprueft-unklar-ungueltig, Bestandsschutz Stichtag 04.08, trace), verrou de planification dans setP/einplanen/Team-vom-Vortag, 4 types nommés (standardTypenSicherstellen), seeds+3 scénarios adaptés, 6 tests. RESTE : UI Prüfen dans VerwaltungBereich + appel standardTypen au montage, aligner la Lohn-Sperre sur les nouveaux états, vérifier alertes notifiées, n°61 (LN Zeitraum) | verwaltung/logic.js, repository.js, hooks.js, index.js, legacy/App.jsx, lib/vortag.js + tests | aucune | vitest | 1793/1793 ✓ | | n°60/62 traités en parallèle (menus restaurés, un seul champ date, Übersicht unbegrenzt) |
+| 9 | Verwaltung et validité des documents | TERMINÉ | types/documents (typ, émission, expiration, fichier, statut), maPlanbar+régime, alertes warnungTage, Lohn-Sperre, médical DSGVO | pruefung wer/am/status (Bestandsschutz 04.08) ; verrou de planification réel (setP/1-Klick/Vortag) ; UI Prüfen + motifs exacts ; 4 types nommés ; cloche avant expiration ; Lohn-Sperre alignée | verwaltung/logic+repository+hooks+index+VerwaltungBereich, legacy/App.jsx, lib/vortag.js, lohn/LohnBereich.jsx + tests | aucune | `npx vitest run` | 1793/1793 ✓ | 04.08.2026 | blocage appliqué dans la LOGIQUE partagée (KV sans serveur) ; trigger serveur prêt dans les migrations dormantes |
 | 10 | Krank, Urlaub et indisponibilité | NON VÉRIFIÉ | | | | | | | | |
 | 11 | Base du module Lohn | NON VÉRIFIÉ | | | | | | | | |
 | 12 | Vertragsart, Lohnsteuerklasse et AZK | NON VÉRIFIÉ | | | | | | | | |
@@ -289,3 +289,41 @@ Preuves : 1787/1787 (+5), eslint propre, build, deploy ee891e7d, console
 propre. (Incident de procédure : la 1ʳᵉ écriture de ce journal a encore
 tronqué le fichier — restauré de c7c5694, règle durcie : commit TOUJOURS
 conditionné au succès du script, plus jamais d'échappement emoji.)
+
+### BLOC 9 — Verwaltung et validité des documents · TERMINÉ le 04.08.2026
+
+**Exigences du bloc, mot à mot** : voir docs/MISSION-BLOECKE.md BLOC 9 —
+récitées intégralement à l'ouverture et à la clôture dans la conversation :
+gérer au minimum Prüfungen/qualifications/psychologische Untersuchung/
+Bahnarzt/Aufenthaltstitel/Arbeitserlaubnis/autres ; chaque document : type,
+émission, expiration, fichier, statut, personne ayant vérifié, date de
+vérification ; manquant/expiré/invalide/non contrôlé/ambigu → pas
+planifiable ; salaire non libéré tant que pas régularisé ; blocage au
+backend pas seulement l'interface ; alertes avant expiration.
+
+**Fait** : EXISTAIT — catalogue de types (kategorie, voraussetzung par
+fonction, warnungTage), documents (typ/émission/expiration/fichier/statut
+dérivé), maPlanbar par type avec régime réglable, listes läuft-ab, Lohn-
+Sperre, médical DSGVO. COMPLÉTÉ :
+1. Prüfung par document (status geprueft/unklar/ungueltig + wer + am +
+   notiz) — Bestandsschutz : les documents d'avant le 04.08 valent geprüft
+   (pas de blocage rétroactif de toute l'entreprise) ; un document NOUVEAU
+   reste « noch nicht kontrolliert » et BLOQUE jusqu'au contrôle. Tracé
+   au Verlauf central (ancien→nouveau, acteur+rôle, date+heure, motif).
+2. Verrou de planification RÉEL : setP (gemeldet ET abgerechnet), 1-Klick
+   einplanen et Team vom Vortag refusent un MA bloqué — motif affiché
+   (fehlt/abgelaufen/nicht kontrolliert/unklar/ungültig). Appliqué dans la
+   LOGIQUE partagée (le « backend » du monde KV) ; le trigger serveur
+   équivalent dort dans les migrations Supabase (décision actée).
+3. UI Verwaltung : chip de contrôle (qui/quand, Berlin) + boutons
+   geprüft/unklar/ungültig (motif obligatoire) sur chaque document ;
+   les 4 types nommés assurés au catalogue à l'ouverture (idempotent,
+   rien de bloquant d'office — la Verwaltung décide par fonction).
+4. Alertes avant expiration : panneau existant + cloche dédupliquée
+   dispo:verwaltung dès l'entrée en fenêtre d'avertissement.
+5. Lohn-Sperre : même règle que le verrou (nichtPlanbar) — motifs exacts.
+Seeds démo + 3 scénarios adaptés (la Verwaltung contrôle en déposant).
+Preuves : 1793/1793, eslint propre, build, deploys 812fdbef + a5a899e1,
+console propre. En parallèle pendant ce bloc : n°60 (menus restaurés),
+n°62 (Übersicht unbegrenzt, un seul champ date), n°61 enregistré (implé-
+mentation juste après ce bloc).
