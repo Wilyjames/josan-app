@@ -746,3 +746,12 @@ docs/MISSION-BLOECKE.md, BLOC 3.)
    en backend — exécuté immédiatement après le BLOC 8, avant le BLOC 9.
    Complète le n°44 (« tout les modules doivent etre optimiser,
    restructurer ») en l'inscrivant dans l'ordre des blocs.]
+
+« non le block 8b c est a la fin..avant le block final » (04.08.2026)
+
+[→ (59) LE BLOC D'OPTIMISATION VA À LA FIN — AVANT LE BLOC FINAL.
+   Corrige le (58) : le bloc « optimisation de chaque module (frontend
+   + backend) » ne suit PAS le bloc 8 — il s'exécute À LA FIN, après
+   le bloc 27 (menus) et AVANT le bloc final 28 (tests globaux et
+   recette finale). Renommé BLOC 27b dans la mission et le suivi.
+   L'état des lieux chiffré pris le 04.08 reste noté pour ce moment.]

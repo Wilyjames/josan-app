@@ -18,7 +18,6 @@ Statuts : `NON VÉRIFIÉ` · `DÉJÀ OPÉRATIONNEL` · `PARTIELLEMENT OPÉRATION
 | 6 | Team vom Vortag | DÉJÀ OPÉRATIONNEL | bouton-Vorschlag pur : remplit UNIQUEMENT les cellules vides (fonction + nom), jamais d'écrasement, tout reste éditable, aucun automatisme | seul un test dédié manquait → règle extraite en lib/vortag.js (comportement identique) + 6 tests | lib/vortag.js (neuf), legacy/App.jsx (appel), lib/__tests__/vortag.test.js | aucune | `npx vitest run` | 1773/1773 ✓ (+6) | 04.08.2026 | « une modification de l'utilisateur ne doit pas être écrasée » testé mot à mot |
 | 7 | Présence réelle sur le chantier | TERMINÉ | Durchführung (fait/pas fait+motif), ist (horaires réels), anwesen (check-in MA), praesenzVergleich (jamais affiché), Klärung complète LN⇄EL | signalement d'ÉQUIPE par le Sakra ; panneau Plan⇄Réalité à l'écran ; cycle 6 statuts ; décision EL (valider/clôturer) tracée | modules/durchfuehrung/kontrolle.js (neuf), components/PraesenzKontrolle.jsx (neuf), DurchfuehrungBoard.jsx, ln/klaerung.js (id/pi), legacy/App.jsx (Sakra-Team + props), backup.js, demo/global.js, baustelleCascade.js + kontrolle.test.js | aucune | `npx vitest run` | 1782/1782 ✓ (+9) | 04.08.2026 | statuts dérivés des faits ; décision EL seule saisie |
 | 8 | Leistungsnachweise et SAKRA-Kanal | TERMINÉ | LN cycle complet, storniert exclu (n°55), Ausfall documenté jamais prestation ; Kanal : personne précise, pièces, rapport-Schicht, fil archivé | plusieurs destinataires ; rattachement Baustelle sans Schicht ; multi-PDF par LN (n°57) ; vue Praesenz chez le LN-Manager (données validées) | ln/kanal.js, kanalRepository.js, SakraKanal.jsx, repository.js, hooks.js, logic.js, SakraLnBereich.jsx, LnManagementView.jsx + tests | aucune | `npx vitest run` | 1787/1787 OK (+5) | 04.08.2026 | n°57 intégré ; rétrocompat v1 stricte (fileId=1er) |
-| 8b | Optimisation de chaque module (front+back) | NON VÉRIFIÉ | | | | | | | | ajouté le 04.08 (Wortlaut 58) |
 | 9 | Verwaltung et validité des documents | NON VÉRIFIÉ | | | | | | | | |
 | 10 | Krank, Urlaub et indisponibilité | NON VÉRIFIÉ | | | | | | | | |
 | 11 | Base du module Lohn | NON VÉRIFIÉ | | | | | | | | |
@@ -38,6 +37,7 @@ Statuts : `NON VÉRIFIÉ` · `DÉJÀ OPÉRATIONNEL` · `PARTIELLEMENT OPÉRATION
 | 25 | Fahrgemeinschaft et Fuhrpark | NON VÉRIFIÉ | | | | | | | | |
 | 26 | Aufgabenverwaltung | NON VÉRIFIÉ | | | | | | | | |
 | 27 | Optimisation des menus | NON VÉRIFIÉ | | | | | | | | |
+| 27b | Optimisation de chaque module (front+back) | NON VÉRIFIÉ | état des lieux 04.08 : chunk principal 3,9 MB (1,25 MB gzip) ; exceljs/jspdf/sharepoint/html2canvas déjà séparés ; modules max ln 7004 / kraftstoff 6434 lignes ; piste : lazy-load des grandes vues + fenêtre useMeineSchichten | | | | | | | repositionné n°59 : à la fin, avant le bloc final |
 | 28 | Tests globaux et recette finale | NON VÉRIFIÉ | | | | | | | | |
 | 29 | PDF du Mitarbeiterverlauf (template) | NON VÉRIFIÉ | | | | | | | | ajouté le 04.08 (Wortlaut 50) |
 

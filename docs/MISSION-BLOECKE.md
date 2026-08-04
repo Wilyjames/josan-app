@@ -519,17 +519,6 @@ Termine et teste ce bloc avant le bloc 9.
 
 ---
 
-# BLOC 8b — OPTIMISATION DE CHAQUE MODULE (ajouté le 04.08.2026, Wortlaut 58)
-
-> Texte de Wilfrid, mot à mot : « et ajoute comme block sivant  l optimisation
-> de chaque module. en frontend comme backend »
-
-Optimiser chaque module de l'application, en frontend comme en backend.
-
-Termine et teste ce bloc avant le bloc 9.
-
----
-
 # BLOC 9 — VERWALTUNG ET VALIDITÉ DES DOCUMENTS
 
 Pour chaque Mitarbeiter, gère au minimum :
@@ -1342,6 +1331,17 @@ Objectifs :
 - conserver toutes les fonctions utiles.
 
 Termine et teste ce bloc avant le bloc 28.
+
+---
+
+# BLOC 27b — OPTIMISATION DE CHAQUE MODULE (Wortlaut 58, repositionné par Wortlaut 59 : à la fin, avant le bloc final)
+
+> Texte de Wilfrid, mot à mot : « et ajoute comme block sivant  l optimisation
+> de chaque module. en frontend comme backend »
+
+Optimiser chaque module de l'application, en frontend comme en backend.
+
+Termine et teste ce bloc avant le bloc 28 (le bloc final).
 
 ---
 
