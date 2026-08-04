@@ -830,3 +830,27 @@ compensatoire, écriture marquée storniert+storniertTs, idempotent, même
 Preuves : 1850/1850 (+2 : échec → retour total documenté, stock corrigé,
 visible, idempotent, motif Pflicht ; candidats 14 jours — répondu/récent/
 direkt/déjà traité exclus), eslint propre, build, deploy.
+
+### BLOC 23 — Matériel et Schichten annulées · TERMINÉ le 04.08.2026
+
+**Exigences du bloc, mot à mot** : voir docs/MISSION-BLOECKE.md BLOC 23 —
+récitées intégralement à l'ouverture et à la clôture dans la conversation :
+Schicht storniert/gelöscht → rien consommé, aucun besoin actif, stock
+corrigé, historique visible ; Ausfall bezahlt/unbezahlt → pas « utilisé
+sur prestation réellement exécutée », mouvements documentés, retour/
+Umbuchung possibles.
+
+**Fait** : EXISTAIT — rien consommé (le plan mosaïque n'impacte jamais le
+stock ; le stock réel ne bouge que par QR-Bewegungen) ; historique
+visible (stornoMaterial + chip rouge au Verlauf, cascade gelöscht
+conserve les mouvements) ; retour/Umbuchung possibles quel que soit le
+statut du jour (Blocs 20–22) ; stock corrigé via Rückgabe-fällig
+(baustelleEnde) et le circuit fehlschlag. COMPLÉTÉ (le trou réel) :
+1. AUCUN BESOIN ACTIF : le radar « Ausgeben geplant » et le
+   pré-remplissage geplanteAusgabe IGNORENT désormais les jours dont le
+   statut ne s'exécute pas réellement — storniert, Ausfall bezahlt ET
+   unbezahlt (statusWirkung : !zaehlt ou label Ausfall) ; plus jamais de
+   proposition de sortie de matériel pour une Schicht annulée.
+Preuves : 1852/1852 (+2 : normal→Vorschlag, storniert/Ausfall bezahlt/
+unbezahlt→rien ; geplanteAusgabe null sur jour annulé, l'historique
+stornoMaterial reste listé), eslint propre, build, deploy.

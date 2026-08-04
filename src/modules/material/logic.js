@@ -451,8 +451,11 @@ export function qrEinheiten(artikel, qrEinzelKategorien = {}) {
  * Baustelle et Menge dans la procédure QR. */
 export function geplanteAusgabe(artikel, weeks = [], bewegungen = [], now = new Date()) {
   if (!artikel) return null;
-  const lignes = materialVerlauf(weeks).filter((v) => (v.artikelId && v.artikelId === artikel.id)
-    || normName(v.name) === normName(artikel.name));
+  const lignes = materialVerlauf(weeks).filter((v) => ((v.artikelId && v.artikelId === artikel.id)
+    || normName(v.name) === normName(artikel.name))
+    // Bloc 23 : un jour storniert/Ausfall ne pré-remplit aucune Ausgabe.
+    && !(v.dayStatus && (() => { const w = statusWirkung(v.dayStatus);
+      return !w.zaehlt || /Ausfall/.test(w.label || ""); })()));
   const ord = lignes.sort((a, b) => String(a.dateIso || "9999").localeCompare(String(b.dateIso || "9999")) || a.bi - b.bi || a.mi - b.mi);
   const heute = isoDay(now);
   const futur = ord.find((v) => !v.dateIso || v.dateIso >= heute) || ord[0];
@@ -742,6 +745,11 @@ export function materialVorschlaege(inventar = [], bewegungen = [], weeks = [], 
   const geplant = {};
   for (const v of materialVerlauf(weeks)) {
     if (!v.name || !v.baustelle || v.status === "im Lager") continue;
+    // Bloc 23 : une Schicht storniert/gelöscht/Ausfall n'a AUCUN besoin
+    // actif — le radar ne propose jamais de sortir du matériel pour une
+    // prestation qui ne s'exécute pas réellement.
+    const w = v.dayStatus ? statusWirkung(v.dayStatus) : null;
+    if (w && (!w.zaehlt || /Ausfall/.test(w.label || ""))) continue;
     const k = `${normName(v.name)}|${normName(v.baustelle)}`;
     if (!geplant[k]) geplant[k] = { name: v.name, baustelle: v.baustelle, menge: 0 };
     geplant[k].menge += mengeZahl(v.menge) || 0;

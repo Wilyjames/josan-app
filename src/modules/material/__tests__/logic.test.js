@@ -444,6 +444,36 @@ describe("QR individuel et préremplissage Einsatzplan", () => {
 });
 
 // ============================================================
+//  Bloc 23 — matériel et Schichten annulées : AUCUN besoin actif pour un
+//  jour storniert/Ausfall ; l'historique reste visible (stornoMaterial).
+// ============================================================
+describe("Bloc 23 — le radar se tait pour les Schichten annulées", () => {
+  const inv = [{ id: "a1", name: "Absperrgitter", bestand: 20 }];
+  const wk = (status) => [{ tag: "10.08-16.08", monday: "2026-08-10",
+    blocks: [{ titles: ["Hamburg", "", "", "", "", "", ""],
+      days: [{ uhrzeit: "07:00-15:00", kunde: "DB", anr: "A-1", status }, {}, {}, {}, {}, {}, {}],
+      mat: [{ tag: 0, name: "Absperrgitter", menge: "5", status: "Ausgabe geplant", standort: "Lager" }],
+    }] }];
+  const vorschlag = (status) => materialVorschlaege(inv, [], wk(status), { now: new Date("2026-08-10") })
+    .some((v) => v.typ === "ausgeben_geplant");
+
+  it("jour normal : le besoin existe ; storniert / Ausfall (bezahlt OU unbezahlt) : plus rien", () => {
+    expect(vorschlag(""), "① normal → Vorschlag").toBe(true);
+    expect(vorschlag("Storniert"), "② storniert → aucun besoin actif").toBe(false);
+    expect(vorschlag("Ausfallschicht bezahlt"), "③ Ausfall bezahlt : pas de prestation réelle").toBe(false);
+    expect(vorschlag("Ausfallschicht unbezahlt"), "④ unbezahlt non plus").toBe(false);
+  });
+
+  it("geplanteAusgabe ne pré-remplit rien pour un jour annulé — l'historique reste listé", () => {
+    expect(geplanteAusgabe(inv[0], wk("Storniert"), [], new Date("2026-08-10")),
+      "pas de pré-remplissage").toBe(null);
+    const hist = stornoMaterial(materialVerlauf(wk("Storniert")));
+    expect(hist, "…mais le Verlauf montre le matériel du jour storniert").toHaveLength(1);
+    expect(hist[0].dayStatus).toBe("Storniert");
+  });
+});
+
+// ============================================================
 //  Bloc 18 — l'aperçu ECHTZEIT : les quatorze statuts minimums existent
 //  au catalogue, et la table dit ses huit colonnes.
 // ============================================================
