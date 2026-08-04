@@ -90,7 +90,8 @@ const KOMPLETT_LEEREN = [
 ];
 const LEER_WERT = (k) => (["state:msgs", "state:dispomsgs", "state:antraege", "state:lohn",
   "state:brett", "state:showroom", "state:notifv2", "state:eventlog",
-  "state:planungsfaelle", "state:warueck", "state:buero", "state:chatindex"].includes(k) ? [] : {});
+  "state:planungsfaelle", "state:warueck", "state:buero", "state:chatindex",
+  "state:lnklaerung", "state:baustelle_delete_audit"].includes(k) ? [] : {});
 
 /** LA SORTIE D'USINE. Sauvegarde complète d'abord (réversible), puis le
  *  grand ménage — la configuration reste. Master seul, en monde RÉEL

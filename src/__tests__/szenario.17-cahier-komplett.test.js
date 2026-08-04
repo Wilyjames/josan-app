@@ -17,7 +17,6 @@ import {
   schnappschuss, fingerprint,
 } from "../lib/woche.js";
 import { normSd, lohnVoll, rateFor } from "../lib/lohn.js";
-import { funktionsCode, normFunktion } from "../lib/funktionen.js";
 import { azkMonat } from "../lib/vertrag.js";
 import { nachweisMonat, kategorienAusDaten } from "../modules/lohn/nachweis.js";
 import { unterkunftRepository } from "../modules/unterkunft/repository.js";
