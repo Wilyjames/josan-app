@@ -67,7 +67,11 @@ function torBestaetigt(weekTag,e,monday){
 export { FUNKTIONEN } from "./funktionen.js";
 import { normFunktion } from "./funktionen.js";
 export const STATUS=["","Erfolgreich","Ausfallschicht bezahlt","Ausfallschicht unbezahlt","Storniert","Problem"];
-export const MAT_STATUS=["","Ausgabe geplant","Ausgabe in Prüfung","Rückgabe in Prüfung","Rückgabe abgelehnt","auf Baustelle","bei Mitarbeiter","im Lager","in Rückgabe","nicht im Bestand","defekt"];
+// Cahier §8 (Bloc 4.1) : « les statuts qui ne disparaissent pas avant
+// clarification » — unterwegs, nicht geliefert, abgelehnt, teilweise,
+// fehlgeschlagen, storniert rejoignent la liste ; un statut posé reste posé
+// jusqu'à ce qu'un humain tranche.
+export const MAT_STATUS=["","Ausgabe geplant","Ausgabe in Prüfung","Rückgabe in Prüfung","Rückgabe abgelehnt","auf Baustelle","bei Mitarbeiter","im Lager","in Rückgabe","nicht im Bestand","defekt","unterwegs","nicht geliefert","abgelehnt","teilweise erhalten","fehlgeschlagen","storniert"];
 // ---------- Wochen-Serialisierung ----------
 export function packWeek(w){return {tag:w.tag,monday:revDate(w.monday)?.toISOString()||null,
   blocks:w.blocks.map(b=>({a:b.addr||"",rn:b.rechnr||"",t:b.titles,

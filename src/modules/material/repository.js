@@ -20,6 +20,7 @@
 // ============================================================
 import { sGet, sSet, DEMO, seriellesRepository } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
+import { logEreignis } from "../../lib/verlauf.js";
 import { clean } from "../../lib/format.js";
 import { inventarArtikelFehler, MATERIAL_STAMMDATEN, meinMaterial, mengeZahl, normName, offeneRueckgabeMenge, artikelStand } from "./logic.js";
 import { notificationsRepository } from "../notifications/repository.js";
@@ -271,26 +272,138 @@ const kv = {
     return { anzahl: S.bewegungen.length };
   },
 
-  async uebergabeBestaetigen(id, maName, { zustand, notiz } = {}) {
+  /** Cahier §8 (Bloc 4.1) : à la remise, TROIS issues — « acceptation totale,
+   *  refus, ou réception partielle documentée ». Le refus et le reliquat d'une
+   *  réception partielle REVIENNENT au Lager par un mouvement compensatoire ;
+   *  l'écriture d'origine reste, marquée — un statut ne disparaît pas. */
+  async uebergabeBestaetigen(id, maName, { zustand, notiz, annahme = "voll", mengeErhalten } = {}) {
+    if (!["voll", "teilweise", "abgelehnt"].includes(annahme)) throw new Error("Unbekannte Annahme");
     const S = norm(await sGet(MATERIAL_KEY, null));
     const alt = S.bewegungen.find((b) => b.id === id);
     if (!alt || alt.typ !== "ausgabe" || alt.uebergabeArt !== "depot") throw new Error("Übergabe nicht gefunden");
-    if (alt.empfangBestaetigt) return alt;
-    const neu = { ...alt, empfangBestaetigt: true, empfangBestaetigtVon: clean(maName) || null,
+    if (alt.empfangBestaetigt || alt.annahme) return alt;
+    const ts = new Date().toISOString();
+    const gesamt = zahl(alt.menge);
+    const erhalten = annahme === "voll" ? gesamt
+      : annahme === "abgelehnt" ? 0
+      : Math.min(gesamt, zahl(mengeErhalten));
+    if (annahme === "teilweise" && !(erhalten > 0 && erhalten < gesamt))
+      throw new Error("Teilannahme: erhaltene Menge zwischen 0 und der Ausgabemenge angeben");
+    if (annahme === "abgelehnt" && !clean(notiz))
+      throw new Error("Ablehnung: der Grund ist Pflicht");
+    const zurueck = gesamt - erhalten;
+    const neu = { ...alt, annahme, mengeErhalten: erhalten,
+      empfangBestaetigt: annahme !== "abgelehnt",
+      empfangBestaetigtVon: clean(maName) || null,
       empfangZustand: clean(zustand) || "einsatzbereit", empfangNotiz: clean(notiz) || null,
-      empfangBestaetigtTs: new Date().toISOString() };
-    const audit = [...S.audit, { id: uid(), aktion: "uebergabe_bestaetigt", zielId: id,
+      empfangBestaetigtTs: ts };
+    const rueck = zurueck > 0 ? {
+      id: uid(), artikelId: alt.artikelId, typ: "rueckgabe", menge: zurueck,
+      baustelle: alt.baustelle, wer: clean(maName) || null, einheitNr: null,
+      zustand: "einsatzbereit",
+      notiz: annahme === "abgelehnt" ? `Annahme abgelehnt — ${clean(notiz)}` : "Teilannahme — Rest zurück ins Lager",
+      quelle: annahme === "abgelehnt" ? "annahme_abgelehnt" : "teilannahme",
+      annahmeVon: id, ts,
+    } : null;
+    const statusNachher = annahme === "voll" ? "bei Mitarbeiter"
+      : annahme === "teilweise" ? "teilweise erhalten" : "abgelehnt";
+    const audit = [...S.audit, { id: uid(),
+      aktion: annahme === "voll" ? "uebergabe_bestaetigt"
+        : annahme === "teilweise" ? "uebergabe_teilweise" : "uebergabe_abgelehnt",
+      zielId: id, bewegungId: rueck && rueck.id,
       artikelId: alt.artikelId, baustelle: alt.baustelle, menge: alt.menge,
-      wer: clean(maName)||null, ts: neu.empfangBestaetigtTs,
+      mengeErhalten: erhalten, wer: clean(maName) || null, ts,
       vorher: { status: "Ausgabe in Prüfung", empfangBestaetigt: false },
-      nachher: { status: "bei Mitarbeiter", empfangBestaetigt: true,
-        zustand: neu.empfangZustand, notiz: neu.empfangNotiz },
-      daten: { ...neu } }];
-    await sSet(MATERIAL_KEY, { ...S, bewegungen: S.bewegungen.map((b)=>b.id===id?neu:b), audit });
+      nachher: { status: statusNachher, empfangBestaetigt: neu.empfangBestaetigt,
+        mengeErhalten: erhalten, zustand: neu.empfangZustand, notiz: neu.empfangNotiz },
+      daten: { ...neu, rueck: rueck ? { ...rueck } : null } }];
+    await sSet(MATERIAL_KEY, { ...S,
+      bewegungen: [...S.bewegungen.map((b) => (b.id === id ? neu : b)), ...(rueck ? [rueck] : [])], audit });
     const artikel = S.inventar.find((a)=>a.id===alt.artikelId);
-    materialMelden(materialUebergabeBestaetigtNotif({ artikel: artikel && artikel.name, menge: alt.menge,
+    materialMelden(materialUebergabeBestaetigtNotif({ artikel: artikel && artikel.name, menge: erhalten || alt.menge,
       baustelle: alt.baustelle, maName: neu.empfangBestaetigtVon, zustand: neu.empfangZustand }));
+    await logEreignis({ domaene: "material",
+      aktion: annahme === "voll" ? "annahme_voll" : annahme === "teilweise" ? "annahme_teilweise" : "annahme_abgelehnt",
+      akteur: clean(maName) || "Mitarbeiter", grund: annahme !== "voll" ? clean(notiz) || null : null,
+      vorher: "Ausgabe in Prüfung", nachher: statusNachher,
+      ref: id, details: { artikel: artikel && artikel.name, menge: gesamt, erhalten } });
     return neu;
+  },
+
+  /** TRANSFERT Baustelle → Baustelle (cahier §8, Bloc 4.1) : « avec les deux
+   *  noms et le motif ». UNE opération, DEUX mouvements liés par transferId —
+   *  le chantier source rend, le chantier cible reçoit, rien ne passe par un
+   *  Lager fantôme et rien ne se perd entre les deux. */
+  async transferBuchen({ artikelId, vonBaustelle, nachBaustelle, menge, wer, grund, gueltigeBaustellen }) {
+    const S = norm(await sGet(MATERIAL_KEY, null));
+    const artikel = S.inventar.find((a) => a.id === artikelId);
+    if (!artikel) throw new Error("Artikel nicht gefunden");
+    const m = zahl(menge);
+    if (!(m > 0)) throw new Error("Menge muss größer 0 sein");
+    if (!clean(vonBaustelle) || !clean(nachBaustelle)) throw new Error("Beide Baustellen angeben");
+    if (normName(vonBaustelle) === normName(nachBaustelle)) throw new Error("Quelle und Ziel sind identisch");
+    if (!clean(grund)) throw new Error("Der Grund des Transfers ist Pflicht");
+    if (Array.isArray(gueltigeBaustellen)
+      && !gueltigeBaustellen.some((b) => normName(b) === normName(nachBaustelle)))
+      throw new Error("Ziel-Baustelle existiert nicht mehr in der Einsatzplanung");
+    const stand = artikelStand(artikel, S.bewegungen);
+    const key = Object.keys(stand.jeBaustelle).find((k) => normName(k) === normName(vonBaustelle));
+    const draussen = key ? stand.jeBaustelle[key] : 0;
+    if (m > draussen) throw new Error("Auf der Quell-Baustelle liegt nicht so viel");
+    const ts = new Date().toISOString();
+    const transferId = uid();
+    const notiz = `Transfer ${clean(vonBaustelle)} → ${clean(nachBaustelle)} — ${clean(grund)}`;
+    const rueck = { id: uid(), artikelId, typ: "rueckgabe", menge: m, baustelle: clean(vonBaustelle),
+      wer: clean(wer) || null, empfaenger: null, empfaengerId: null, einheitNr: null,
+      zustand: "einsatzbereit", notiz, quelle: "transfer", transferId, ts };
+    const aus = { id: uid(), artikelId, typ: "ausgabe", menge: m, baustelle: clean(nachBaustelle),
+      wer: clean(wer) || null, empfaenger: null, empfaengerId: null, einheitNr: null,
+      uebergabeArt: "direkt", zustand: "einsatzbereit", notiz, quelle: "transfer", transferId, ts };
+    const audit = [...S.audit, { id: uid(), aktion: "material_transfer", zielId: transferId,
+      artikelId, artikel: artikel.name, menge: m, wer: clean(wer) || null, grund: clean(grund),
+      vonBaustelle: clean(vonBaustelle), nachBaustelle: clean(nachBaustelle),
+      vorher: { baustelle: clean(vonBaustelle) }, nachher: { baustelle: clean(nachBaustelle) },
+      ts, daten: { rueck: { ...rueck }, aus: { ...aus } } }];
+    await sSet(MATERIAL_KEY, { ...S, bewegungen: [...S.bewegungen, rueck, aus], audit });
+    await logEreignis({ domaene: "material", aktion: "transfer", akteur: clean(wer) || "Material",
+      grund: clean(grund), vorher: clean(vonBaustelle), nachher: clean(nachBaustelle),
+      ref: transferId, details: { artikel: artikel.name, menge: m } });
+    return { transferId, rueck, aus };
+  },
+
+  /** STORNO d'une Ausgabe (cahier §8) : « annulation d'une Ausgabe avec retour
+   *  au stock ». L'écriture d'origine RESTE (marquée storniert — un statut ne
+   *  disparaît pas), un mouvement compensatoire ramène la menge au Lager. */
+  async ausgabeStornieren(id, wer, grund) {
+    const S = norm(await sGet(MATERIAL_KEY, null));
+    const alt = S.bewegungen.find((b) => b.id === id);
+    if (!alt || alt.typ !== "ausgabe") throw new Error("Ausgabe nicht gefunden");
+    if (alt.storniert) return alt; // idempotent
+    if (!clean(grund)) throw new Error("Der Grund des Stornos ist Pflicht");
+    const artikel = S.inventar.find((a) => a.id === alt.artikelId);
+    const stand = artikelStand(artikel, S.bewegungen);
+    const key = Object.keys(stand.jeBaustelle).find((k) => normName(k) === normName(alt.baustelle));
+    const draussen = key ? stand.jeBaustelle[key] : 0;
+    const m = Math.min(zahl(alt.menge), draussen);
+    if (!(m > 0)) throw new Error("Nichts mehr draußen — bereits zurückgebucht");
+    const ts = new Date().toISOString();
+    const storniert = { ...alt, storniert: true, storniertGrund: clean(grund),
+      storniertVon: clean(wer) || null, storniertTs: ts };
+    const rueck = { id: uid(), artikelId: alt.artikelId, typ: "rueckgabe", menge: m,
+      baustelle: alt.baustelle, wer: clean(wer) || null, einheitNr: alt.einheitNr || null,
+      zustand: "einsatzbereit", notiz: `Storno der Ausgabe — ${clean(grund)}`,
+      quelle: "storno", stornoVon: id, ts };
+    const audit = [...S.audit, { id: uid(), aktion: "ausgabe_storniert", zielId: id,
+      bewegungId: rueck.id, artikelId: alt.artikelId, artikel: artikel && artikel.name,
+      baustelle: alt.baustelle, menge: m, wer: clean(wer) || null, grund: clean(grund),
+      vorher: { status: "auf Baustelle" }, nachher: { status: "storniert", imLager: true },
+      ts, daten: { ausgabe: { ...storniert }, rueck: { ...rueck } } }];
+    await sSet(MATERIAL_KEY, { ...S,
+      bewegungen: [...S.bewegungen.map((b) => (b.id === id ? storniert : b)), rueck], audit });
+    await logEreignis({ domaene: "material", aktion: "ausgabe_storniert", akteur: clean(wer) || "Material",
+      grund: clean(grund), vorher: "auf Baustelle", nachher: "storniert",
+      ref: id, details: { artikel: artikel && artikel.name, menge: m, baustelle: alt.baustelle } });
+    return { storniert, rueck };
   },
 
   async qrEinzelKategorieSetzen(kategorie, aktiv, wer) {
@@ -426,6 +539,8 @@ const _materialRepositoryRoh = {
   async bewegungLoeschen(id, wer, grund) { return kv.bewegungLoeschen(id, wer, grund); },
   async bewegungenLeeren(wer, grund) { return kv.bewegungenLeeren(wer, grund); },
   async uebergabeBestaetigen(id, maName, details) { return kv.uebergabeBestaetigen(id, maName, details); },
+  async transferBuchen(a) { return kv.transferBuchen(a); },
+  async ausgabeStornieren(id, wer, grund) { return kv.ausgabeStornieren(id, wer, grund); },
   async qrEinzelKategorieSetzen(kategorie, aktiv, wer) { return kv.qrEinzelKategorieSetzen(kategorie, aktiv, wer); },
   async vorschlagEntscheiden(a) { return kv.vorschlagEntscheiden(a); },
   async rueckgabeEinreichen(a) { return kv.rueckgabeEinreichen(a); },

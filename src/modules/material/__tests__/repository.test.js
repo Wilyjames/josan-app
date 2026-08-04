@@ -146,3 +146,102 @@ describe("seed démo — le banc de recette", () => {
     expect(radar.every((a) => a.fehlt > 0)).toBe(true);
   });
 });
+
+// ============================================================
+//  CAHIER §8 (Bloc 4.1, 04.08) : transfert lié, storno avec retour au
+//  stock, réception partielle / refus documentés.
+// ============================================================
+import { verlaufListe } from "../../../lib/verlauf.js";
+import { artikelStand } from "../logic.js";
+
+describe("Transfert Baustelle → Baustelle — deux noms, un motif, deux mouvements liés", () => {
+  it("le matériel change de chantier en UNE opération, tracée de bout en bout", async () => {
+    const a = await materialRepository.inventarSpeichern({ name: "ATWS", kategorie: "atws", bestand: 4, preis: 3200 });
+    await materialRepository.bewegungBuchen({ artikelId: a.id, typ: "ausgabe", baustelle: "Speyer Bf", menge: 2, wer: "Lager" });
+    const t = await materialRepository.transferBuchen({
+      artikelId: a.id, vonBaustelle: "Speyer Bf", nachBaustelle: "Mannheim Hbf",
+      menge: 1, wer: "Material-Manager", grund: "Baustelle Speyer pausiert" });
+    expect(t.rueck.transferId, "① les deux mouvements portent le même lien").toBe(t.aus.transferId);
+    const S = await materialRepository.uebersicht();
+    const stand = artikelStand(S.inventar[0], S.bewegungen);
+    expect(stand.jeBaustelle["Speyer Bf"], "② Speyer garde 1").toBe(1);
+    expect(stand.jeBaustelle["Mannheim Hbf"], "③ Mannheim reçoit 1").toBe(1);
+    expect(stand.imLager, "④ le Lager n'a pas bougé — rien ne transite par lui").toBe(2);
+    const audit = S.audit.find((x) => x.aktion === "material_transfer");
+    expect(audit.vonBaustelle, "⑤ les DEUX noms").toBe("Speyer Bf");
+    expect(audit.nachBaustelle).toBe("Mannheim Hbf");
+    expect(audit.grund, "⑥ et le motif").toBe("Baustelle Speyer pausiert");
+    const v = await verlaufListe("material");
+    expect(v[0].aktion, "⑦ la trace universelle aussi").toBe("transfer");
+  });
+
+  it("les garde-fous : sans motif, sans stock sur place, même chantier — refusé", async () => {
+    const a = await materialRepository.inventarSpeichern({ name: "Kegel", kategorie: "absperrung", bestand: 10 });
+    await materialRepository.bewegungBuchen({ artikelId: a.id, typ: "ausgabe", baustelle: "A", menge: 2, wer: "L" });
+    await expect(materialRepository.transferBuchen({ artikelId: a.id, vonBaustelle: "A", nachBaustelle: "B", menge: 1, wer: "M" }))
+      .rejects.toThrow(/Grund/);
+    await expect(materialRepository.transferBuchen({ artikelId: a.id, vonBaustelle: "A", nachBaustelle: "B", menge: 5, wer: "M", grund: "x" }))
+      .rejects.toThrow(/nicht so viel/);
+    await expect(materialRepository.transferBuchen({ artikelId: a.id, vonBaustelle: "A", nachBaustelle: "a", menge: 1, wer: "M", grund: "x" }))
+      .rejects.toThrow(/identisch/);
+  });
+});
+
+describe("Storno d'une Ausgabe — retour au stock, l'écriture RESTE", () => {
+  it("annule avec motif : le Lager récupère, l'origine est marquée storniert", async () => {
+    const a = await materialRepository.inventarSpeichern({ name: "Lampe", kategorie: "signalmittel", bestand: 5 });
+    const aus = await materialRepository.bewegungBuchen({ artikelId: a.id, typ: "ausgabe", baustelle: "Speyer Bf", menge: 3, wer: "Lager" });
+    const r = await materialRepository.ausgabeStornieren(aus.id, "Material-Manager", "Falsch gebucht");
+    expect(r.storniert.storniert, "① l'écriture d'origine reste, marquée").toBe(true);
+    expect(r.rueck.menge, "② tout revient").toBe(3);
+    const S = await materialRepository.uebersicht();
+    expect(artikelStand(S.inventar[0], S.bewegungen).imLager, "③ le Lager est rétabli").toBe(5);
+    expect(S.bewegungen.find((b) => b.id === aus.id), "④ rien n'est effacé").toBeTruthy();
+    await expect(materialRepository.ausgabeStornieren(aus.id, "M", "encore")).resolves.toBeTruthy(); // idempotent
+    const v = await verlaufListe("material");
+    expect(v.some((x) => x.aktion === "ausgabe_storniert" && x.grund === "Falsch gebucht")).toBe(true);
+  });
+
+  it("sans motif : refusé — un storno muet ne se défend pas devant un contrôleur", async () => {
+    const a = await materialRepository.inventarSpeichern({ name: "Y", kategorie: "werkzeug", bestand: 2 });
+    const aus = await materialRepository.bewegungBuchen({ artikelId: a.id, typ: "ausgabe", baustelle: "A", menge: 1, wer: "L" });
+    await expect(materialRepository.ausgabeStornieren(aus.id, "M")).rejects.toThrow(/Pflicht/);
+  });
+});
+
+describe("Réception à la remise — totale, PARTIELLE ou refusée, documentée", () => {
+  const depotAusgabe = async () => {
+    const a = await materialRepository.inventarSpeichern({ name: "Klemmen", kategorie: "werkzeug", bestand: 10 });
+    const aus = await materialRepository.bewegungBuchen({ artikelId: a.id, typ: "ausgabe", baustelle: "Speyer Bf",
+      menge: 6, wer: "Lager", empfaenger: "Anna", uebergabeArt: "depot" });
+    return { a, aus };
+  };
+
+  it("PARTIELLE : 4 sur 6 — le reliquat revient au Lager, tout est documenté", async () => {
+    const { a, aus } = await depotAusgabe();
+    const neu = await materialRepository.uebergabeBestaetigen(aus.id, "Anna", { annahme: "teilweise", mengeErhalten: 4, notiz: "2 fehlten auf der Palette" });
+    expect(neu.annahme).toBe("teilweise");
+    expect(neu.mengeErhalten).toBe(4);
+    const S = await materialRepository.uebersicht();
+    expect(artikelStand(S.inventar.find(x=>x.id===a.id), S.bewegungen).imLager, "10 − 6 + 2").toBe(6);
+    expect(S.audit.some((x) => x.aktion === "uebergabe_teilweise" && x.nachher.status === "teilweise erhalten")).toBe(true);
+  });
+
+  it("REFUS : le motif est obligatoire, tout revient au Lager", async () => {
+    const { a, aus } = await depotAusgabe();
+    await expect(materialRepository.uebergabeBestaetigen(aus.id, "Anna", { annahme: "abgelehnt" }))
+      .rejects.toThrow(/Grund/);
+    await materialRepository.uebergabeBestaetigen(aus.id, "Anna", { annahme: "abgelehnt", notiz: "Beschädigt geliefert" });
+    const S = await materialRepository.uebersicht();
+    expect(artikelStand(S.inventar.find(x=>x.id===a.id), S.bewegungen).imLager, "tout est revenu").toBe(10);
+    expect(S.audit.some((x) => x.aktion === "uebergabe_abgelehnt" && x.nachher.status === "abgelehnt")).toBe(true);
+  });
+
+  it("TOTALE : le comportement historique ne bouge pas d'un millimètre", async () => {
+    const { aus } = await depotAusgabe();
+    const neu = await materialRepository.uebergabeBestaetigen(aus.id, "Anna", { zustand: "einsatzbereit" });
+    expect(neu.empfangBestaetigt).toBe(true);
+    expect(neu.annahme).toBe("voll");
+    expect(neu.mengeErhalten).toBe(6);
+  });
+});
