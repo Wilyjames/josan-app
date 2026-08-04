@@ -52,7 +52,7 @@ const kv = {
    *  Wortlaut 57 (04.08) : « le sakra doit pouvoir upload plusieus pdf pour un
    *  leistungsnachweise » — `dateien` porte TOUS les fichiers ; fileId/fname
    *  restent le premier (rétrocompat v1 : tous les anciens lecteurs vivent). */
-  async einreichen({ key, fileId, fname, wer, quelle, dateien = null }) {
+  async einreichen({ key, fileId, fname, wer, quelle, dateien = null, zeitraum = null }) {
     const ln = await sGet(LN_KEY, {});
     const alle = Array.isArray(dateien) && dateien.length
       ? dateien.filter((d) => d && d.fileId).map((d) => ({ fileId: d.fileId, fname: d.fname || "" }))
@@ -63,6 +63,10 @@ const kv = {
       fileId: (alle[0] && alle[0].fileId) || null,
       fname: (alle[0] && alle[0].fname) || "",
       ...(alle.length > 1 ? { dateien: alle } : {}),
+      // n°61 (04.08) : « le sakra upload un LN met le zeitraum » — la période
+      // couverte par CE Nachweis ; à l'acceptation, le haken couvre tout.
+      ...(zeitraum && zeitraum.von && zeitraum.bis
+        ? { zeitraum: { von: String(zeitraum.von), bis: String(zeitraum.bis) } } : {}),
       wer: wer || "",
       ts: new Date().toISOString(),
     };

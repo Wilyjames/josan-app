@@ -324,3 +324,16 @@ describe("Wortlaut 57 — un LN, plusieurs PDF", () => {
     expect(rec.dateien, "un seul fichier → pas de liste (format v1 strict)").toBeUndefined();
   });
 });
+
+describe("n°61 — le Zeitraum du Sakra est stocké sur le rec", () => {
+  it("einreichen({zeitraum}) → rec.zeitraum {von,bis} ; sans zeitraum → absent (v1 strict)", async () => {
+    setDemo(true);
+    const { rec } = await lnRepository.einreichen({
+      key: "03.08-09.08.26|0|1", fileId: "f-z", fname: "LN.pdf", wer: "Ben",
+      zeitraum: { von: "2026-08-03", bis: "2026-08-06" } });
+    expect(rec.zeitraum).toEqual({ von: "2026-08-03", bis: "2026-08-06" });
+    const { rec: ohne } = await lnRepository.einreichen({
+      key: "03.08-09.08.26|0|3", fileId: "f-o", fname: "LN2.pdf", wer: "Ben" });
+    expect(ohne.zeitraum).toBeUndefined();
+  });
+});

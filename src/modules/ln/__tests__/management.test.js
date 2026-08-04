@@ -14,6 +14,7 @@ import {
   sakraZiele,
   anrDerBoxen, boxenNachAnr, kaestenImZeitraum, anrDerKaesten, kaestenNachAnr, tankbelegZiele,
   boxenGleicherBaustelle, boxenNachWoche,
+  tageImZeitraum,
 } from "../management.js";
 import { seedeDemoLnManagement, lnManagementRepository, TANKBELEG_ZUORDNUNG_KEY } from "../managementRepository.js";
 import { rechnungRepository, RECHNUNG_ZUORDNUNG_KEY } from "../rechnungRepository.js";
@@ -631,5 +632,32 @@ describe("boxenGleicherBaustelle — même nom + même A-Nummer sur le Zeitraum"
     const m = boxenNachWoche(r);
     expect([...m.keys()].sort()).toEqual([0, 1]);
     expect(m.get(0)).toHaveLength(1);
+  });
+});
+
+// ============================================================
+//  n°61 (04.08) — « le sakra upload un LN met le zeitraum..s il accepte le
+//  prüfung le leistang nachweis est zugeordnet au chantier dan tout sont
+//  zeitraum » : les jours du Kasten couverts par le Zeitraum ISO.
+// ============================================================
+describe("n°61 — tageImZeitraum (acceptation sur tout le Zeitraum)", () => {
+  const mkW = () => {
+    const b = { titles: ["Speyer Bf","Speyer Bf","Speyer Bf","","","",""],
+      days: Array(7).fill(null).map(() => ({})), pers: [], mat: [] };
+    b.days[0] = { uhrzeit: "07:00-15:00" };                       // Mo 03.08
+    b.days[1] = { uhrzeit: "07:00-15:00" };                       // Di 04.08
+    b.days[2] = { uhrzeit: "07:00-15:00", status: "Storniert" };  // Mi storniert
+    b.days[3] = { uhrzeit: "07:00-15:00" };                       // Do 06.08
+    return { tag: "03.08-09.08.26", monday: new Date(2026, 7, 3).toISOString(), blocks: [b] };
+  };
+  it("couvre les jours zählenden du Zeitraum, saute le Storniert", () => {
+    expect(tageImZeitraum(mkW(), 0, "2026-08-03", "2026-08-06"),
+      "Mo+Di+Do — le Mi storniert n'exige aucun Nachweis").toEqual([0, 1, 3]);
+  });
+  it("bornes inversées tolérées ; hors semaine / bloc absent → []", () => {
+    expect(tageImZeitraum(mkW(), 0, "2026-08-06", "2026-08-03")).toEqual([0, 1, 3]);
+    expect(tageImZeitraum(mkW(), 0, "2026-09-01", "2026-09-05")).toEqual([]);
+    expect(tageImZeitraum(mkW(), 9, "2026-08-03", "2026-08-06")).toEqual([]);
+    expect(tageImZeitraum(null, 0, "2026-08-03", "2026-08-06")).toEqual([]);
   });
 });

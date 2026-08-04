@@ -25,7 +25,7 @@
 import { weekEinsaetze } from "../../lib/woche.js";
 import { statusWirkung, isSakraFn, maByName } from "../../lib/lohn.js";
 import { isX, clean } from "../../lib/format.js";
-import { dayDate } from "../../lib/dates.js";
+import { dayDate, isoDay } from "../../lib/dates.js";
 import { lnKey, mapStatus } from "./logic.js";
 
 // ------------------------------------------------------------
@@ -342,6 +342,26 @@ export function wochenTage(week) {
     }
   });
   return [...set].sort((a, b) => a - b).map((d) => ({ d, dd: dayDate(week.monday, d) }));
+}
+
+/** n°61 (04.08) : les jours zählenden d'un bloc couverts par un Zeitraum ISO
+ *  [von,bis] — la base de « le LN est zugeordnet au chantier dans tout son
+ *  Zeitraum » quand le Sakra a saisi la période à l'upload. */
+export function tageImZeitraum(week, bi, vonIso, bisIso) {
+  if (!week || !week.blocks || !week.blocks[bi] || !vonIso || !bisIso) return [];
+  const lo = vonIso <= bisIso ? vonIso : bisIso;
+  const hi = vonIso <= bisIso ? bisIso : vonIso;
+  const b = week.blocks[bi];
+  const out = [];
+  for (let d = 0; d < 7; d++) {
+    const D = (b.days && b.days[d]) || {};
+    const aktiv = D.uhrzeit || D.kunde || D.anr;
+    if (!aktiv || clean(D.status) === "Storniert") continue;
+    const dd = dayDate(week.monday, d);
+    const iso = dd ? isoDay(dd) : null;
+    if (iso && iso >= lo && iso <= hi) out.push(d);
+  }
+  return out;
 }
 
 /** Baustellenboxen couvertes par un Leistungszeitraum [vonD,bisD] : celles qui

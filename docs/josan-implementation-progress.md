@@ -327,3 +327,16 @@ Preuves : 1793/1793, eslint propre, build, deploys 812fdbef + a5a899e1,
 console propre. En parallèle pendant ce bloc : n°60 (menus restaurés),
 n°62 (Übersicht unbegrenzt, un seul champ date), n°61 enregistré (implé-
 mentation juste après ce bloc).
+
+### COMPLÉMENT n°61 (après BLOC 9) · 04.08.2026 — LN-Zeitraum
+
+Wortlaut 61 livré : (1) une Baustellenbox SANS LN uploadé n'affiche plus
+aucun Vorschlag — elle attend le Sakra (écrire au Sakra / déposer
+soi-même) ; (2) le Sakra saisit le ZEITRAUM de son Nachweis à l'upload
+(von→bis, prérempli avec le jour de la Schicht, stocké sur le rec —
+format v1 strict sinon) ; (3) à l'acceptation de la Prüfung, le haken LN
+couvre TOUS les jours zählenden du Kasten dans ce Zeitraum
+(tageImZeitraum, pur et testé ; Storniert exclu ; mapStatus rend les
+jours couverts « akzeptiert » — modèle v1 intact). Fichiers :
+ln/management.js, repository.js, hooks.js, SakraLnBereich.jsx,
+LnManagementView.jsx (+3 tests). 1796/1796, deploy a34faab0.

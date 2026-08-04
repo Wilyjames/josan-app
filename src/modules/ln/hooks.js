@@ -24,6 +24,7 @@ import {
   lnBaustellenboxen, boxenArbeitsliste, boxenBilanz, boxenImZeitraum, boxenNachAnr,
   boxenGleicherBaustelle, boxenNachWoche, verantwortlicheDerBox,
   kaestenImZeitraum, kaestenNachAnr,
+  tageImZeitraum,
 } from "./management.js";
 import { lnManagementRepository, logEreignis, TANKBELEG_ZUORDNUNG_QK } from "./managementRepository.js";
 import { lnAnfrageRepository, LNANFRAGE_QK } from "./anfrageRepository.js";
@@ -56,7 +57,7 @@ export function useSakraLn(data, name, { onSync } = {}) {
     /** Dépôt/correction d'un LN : compresse, archive, écrit le rec v1
      *  'hochgeladen'. Wortlaut 57 : `file` peut être UN fichier OU une LISTE —
      *  un Leistungsnachweis peut porter plusieurs PDF/photos. */
-    const einreichen = async (eintrag, file) => {
+    const einreichen = async (eintrag, file, zeitraum = null) => {
       const files = Array.isArray(file) ? file.filter(Boolean) : [file];
       const dateien = [];
       for (const f of files) {
@@ -69,6 +70,7 @@ export function useSakraLn(data, name, { onSync } = {}) {
         key: eintrag.key, fileId: dateien[0] && dateien[0].fileId,
         fname: dateien[0] && dateien[0].fname, dateien,
         wer: name, lnId: eintrag.lnId || null,
+        zeitraum: zeitraum || eintrag.zeitraum || null,
       });
       if (onSyncRef.current) await onSyncRef.current();
       refresh();
@@ -207,7 +209,15 @@ export function useLnManagement(data, week, wi, opts = {}) {
     // ============ Actions ============
     const akzeptieren = async (e) => {
       const r = await lnManagementRepository.akzeptieren({ key: e.key, rec: e.rec, akteur: ref.current.akteur, baustelle: e.title, wer: e.sakra || (e.rec && e.rec.wer) });
-      setHaken(e, "ln", true);
+      // n°61 (04.08) : « s il accepte le prüfung le leistang nachweis est
+      // zugeordnet au chantier dan tout sont zeitraum » — si le Sakra a saisi
+      // un Zeitraum à l'upload, le haken couvre TOUS les jours zählenden du
+      // Kasten dans cette période, pas seulement le jour de la clé.
+      const zr = (r.rec && r.rec.zeitraum) || (e.rec && e.rec.zeitraum) || null;
+      const bi = Number(String(e.key).split("|")[1]);
+      const tage = zr ? tageImZeitraum(week, bi, zr.von, zr.bis) : [];
+      if (tage.length) setHakenTage(bi, tage, []);
+      else setHaken(e, "ln", true);
       sync(r.ln);
       await notifySakra(e, true);
       verlaufQ.refetch();

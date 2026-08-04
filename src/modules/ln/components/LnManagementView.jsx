@@ -154,6 +154,9 @@ export default function LnManagementView(props) {
     setZuordZiel(null);
   };
   const schreibenStart = (e) => { setSchreibZiel(e.key); setSchreibTxt(""); };
+  // n°61 : une box n'a un Vorschlag que si un LN a été UPLOADÉ (eingereicht
+  // ou abgelehnt-à-corriger) — sans upload, il n'y a rien à proposer.
+  const boxHatUpload = (box) => (box.tage || []).some((t) => ["eingereicht", "abgelehnt"].includes(t.lnStatus));
   const schreibenSenden = async (e) => {
     await mgmt.sakraAnschreiben(e, schreibTxt.trim() || undefined);
     setSchreibZiel(null); setSchreibTxt("");
@@ -424,8 +427,21 @@ export default function LnManagementView(props) {
           })}
         </div>
 
-        {/* Vorschlag de Leistungszeitraum + actions (Wortlaut §74/§86) */}
-        {box.needsLn &&
+        {/* Vorschlag de Leistungszeitraum + actions (Wortlaut §74/§86).
+            n°61 (04.08) : « les vorschlag ne se font que sur les LN deja
+            upload..comment est ce qe le systeme peut faire un vorschlag alors
+            que le ln n existe pas? » — SANS upload, AUCUN Vorschlag : la box
+            attend le LN du Sakra (avec son Zeitraum). */}
+        {box.needsLn && !boxHatUpload(box) &&
+          <div className="ln-panel">
+            <div className="ln-panel-t">⏳ {tt("Wartet auf den Leistungsnachweis des Sakra")}</div>
+            <div className="fns">{tt("Kein LN hochgeladen — es gibt nichts zuzuordnen. Der Sakra lädt den Nachweis hoch und setzt dabei den Zeitraum; nach der Prüfung wird der LN über seinen GANZEN Zeitraum zugeordnet.")}</div>
+            <div className="rowbtns no-print">
+              <button className="btn-mini" onClick={() => mgmt.sakraAnschreiben(box)}>⭐ {tt("Sakra anschreiben")}</button>
+              <button className="linkbtn" onClick={() => lnUploadStart(box)}>🗂 {tt("LN selbst hochladen")}</button>
+            </div>
+          </div>}
+        {box.needsLn && boxHatUpload(box) &&
           <div className="ln-panel" style={{ borderColor: C.prim }}>
             <div className="ln-panel-t">🗓 {tt("Vorschlag Leistungszeitraum")}: <b>{zr}</b>{!einTag ? ` · ${box.anzahlTage} ${tt("Tage")}` : ""}</div>
             <div className="fns">{tt("Ein LN je Baustellenbox über den ganzen Zeitraum. Vorschlag akzeptieren, Zeitraum manuell anpassen — oder einen Leistungszeitraum auf ALLE Baustellen der Periode anwenden.")}</div>
