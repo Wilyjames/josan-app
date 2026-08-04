@@ -1012,6 +1012,31 @@ Lohn (automatisch)→Konditionen pour ÜZ/NZ/SZ/FZ % ; →Büro pour Fixgehalt/S
 
 « JE N AI PAS TROP DE TOKEN JE PENSE QUE TU PEUX LANCER DES GENTS QUI RAPIDEMENT AUDIT TOUT L APPLICATION RAPIDEMENT ET CORRIGE TOUT C EST KAN MM FABIE » « DES AGENTS QUI TESTE TOUT L APP EN FONCTIONS DES ANFORDERUNG DU DEBUT A LA FIN ET CORRIGE LES PROBLEMS » (05.08.2026)
 
+« OK JE VAIS dormir f..quand tu as fini p14 recherche toi meme encore dans le front end et back end des trous possible et fini...ne t arrete que quand tout fonctionne normalement..Check mm le systeme nde notification..la synchronicite etc etc..ne t arrete que quand tu as tout fini..je vais dormir...donc je voudrais me reveiller que tu as tout terminer » « ne t arrette surtout pas » (05.08.2026, nuit)
+
+« fini tout tout..je ne veux pas voir de trou dans l app..ni des fonctions qui  n existe que dans le code mais non visible sur l app..arrange toi a ceque l app fonctionne 100% par rapport a tout mes anforderung depuis le depard jusqua ce jour..ne t arrette que quand tu as tout terminer..si Fabie fini tu va automatiquement a opus 5 et tu continu..net arette suttt pas ur acun pretexte » (05.08.2026, nuit)
+
+[→ (89) 100 % DES ANFORDERUNGEN, AUCUNE FONCTION INVISIBLE.
+   Pas de trou dans l'app ; pas de fonction qui n'existe que dans le
+   code sans être visible/utilisable à l'écran ; l'app doit fonctionner
+   à 100 % par rapport à TOUTES les Anforderungen depuis le départ.
+   Ne s'arrêter sous aucun prétexte (le changement de modèle est un
+   réglage côté client — le travail, lui, continue).]
+
+« l spp emtre em utilisation des demain..donc tout doit etre ok pendant cette nuit..a mon reveil tout doit fontionner ..sans erreur , lacune , ou plateforme inexistante dans l app etc...corrige toutes les erreurs..meme les erreur qui resulte de l interaction entre profil , module mitarbeiter etc » (05.08.2026, nuit)
+
+[→ (90) L'APP ENTRE EN UTILISATION DEMAIN — TOUT DOIT ÊTRE PRÊT AU RÉVEIL.
+   Mise en service réelle dès demain. Cette nuit : tout doit fonctionner
+   sans erreur, sans lacune, sans plateforme inexistante ; corriger
+   TOUTES les erreurs, y compris celles qui résultent de l'interaction
+   entre profils et Mitarbeiter.]
+
+[→ (88) LA NUIT DE L'AUDIT : TOUT FINIR PENDANT QUE WILFRID DORT.
+   Après P14 : chercher soi-même ENCORE des trous possibles en frontend
+   et backend (notifications, synchronicité, etc.) et les corriger.
+   Ne s'arrêter que quand TOUT fonctionne normalement et que TOUT est
+   fini — Wilfrid veut se réveiller devant le travail terminé.]
+
 [→ (87) BUDGET TOKENS SERRÉ — L'AUDIT CONTINUE EN MODE ÉCONOME.
    Wilfrid a peu de tokens et propose des agents pour aller vite.
    Décision technique expliquée : les agents MULTIPLIENT le coût en
