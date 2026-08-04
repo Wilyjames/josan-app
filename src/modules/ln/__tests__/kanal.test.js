@@ -107,3 +107,44 @@ describe("gepinnteNachrichten — annonces épinglées (P6)", () => {
     expect(gepinnteNachrichten(null)).toEqual([]);
   });
 });
+
+// ============================================================
+//  CAHIER §5 (Bloc 4.4, 04.08) : destinataire individuel, pièces jointes,
+//  rapport lié à une Schicht — archivé avec date, heure, expéditeur,
+//  destinataire et Schicht concernée.
+// ============================================================
+import { baueNachricht as bN, nachrichtenFuerLeser, berichteFuer } from "../kanal.js";
+
+describe("le canal parle aussi à UNE personne — et se souvient de tout", () => {
+  const REF = { weekTag: "10.08-16.08", bi: 0, tag: 2, baustelle: "Speyer Bf" };
+  const store = { messages: [
+    bN({ text: "An alle: Unterlagen bitte bis Freitag.", vonName: "LN-Management", vonRolle: "lnb" }),
+    bN({ text: "Daniel, dein LN von Dienstag fehlt.", vonName: "LN-Management", vonRolle: "lnb",
+      an: { id: "ma-daniel", name: "Daniel Hebinger" } }),
+    bN({ text: "Bericht: 5 Mann vor Ort, Emil krank, Bogdan als Ersatz.", vonName: "Daniel Hebinger",
+      vonRolle: "sakra", vonId: "ma-daniel", schichtRef: REF, dateien: ["f-praesenz-1"] }),
+  ] };
+
+  it("un message adressé n'atteint QUE son destinataire (et son expéditeur)", () => {
+    const daniel = nachrichtenFuerLeser(store, { michId: "ma-daniel" });
+    expect(daniel, "① Daniel voit les trois").toHaveLength(3);
+    const franck = nachrichtenFuerLeser(store, { michId: "ma-franck", michName: "Franck Nami" });
+    expect(franck, "② Franck ne voit pas le message pour Daniel").toHaveLength(2);
+    expect(franck.some((m) => m.an), "③ …aucun message adressé à un autre").toBe(false);
+  });
+
+  it("le rapport d'une Schicht se retrouve par SA référence — avec ses pièces", () => {
+    const b = berichteFuer(store, REF);
+    expect(b).toHaveLength(1);
+    expect(b[0].typ, "① typé rapport").toBe("bericht");
+    expect(b[0].dateien, "② la pièce jointe est là").toEqual(["f-praesenz-1"]);
+    expect(b[0].schichtRef.baustelle).toBe("Speyer Bf");
+    expect(b[0].ts, "③ date+heure : l'archive est complète").toBeTruthy();
+    expect(berichteFuer(store, { ...REF, tag: 3 }), "④ une autre Schicht ne voit rien").toHaveLength(0);
+  });
+
+  it("l'Einsatzleitung est membre du canal (cahier §5)", () => {
+    expect(KANAL_ROLLEN.some((r) => r.drole === "einsatzleiter")).toBe(true);
+    expect(istKanalRolle("einsatzleiter")).toBe(true);
+  });
+});

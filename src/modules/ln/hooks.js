@@ -737,12 +737,14 @@ export function useSakraKanal(data, mich = {}) {
   }, [mich, michId]);
 
   return useMemo(() => {
-    const senden = async (text) => {
+    // Cahier §5 (Bloc 4.4) : `extra` = { an, dateien, schichtRef } — le
+    // destinataire individuel, les pièces et le rattachement à une Schicht.
+    const senden = async (text, extra = {}) => {
       const { mich: m, michId: id } = ref.current;
       const vonRolle = m && m.drole && istKanalRolle(m.drole) ? m.drole
         : (m && m.rolle) || (m && m.istSakra ? "sakra" : null);
       const vonName = (m && m.name) || (m && m.drole && DROLE_LABEL[m.drole]) || "—";
-      const r = await kanalRepository.senden({ text, vonName, vonRolle, vonId: id });
+      const r = await kanalRepository.senden({ text, vonName, vonRolle, vonId: id, ...extra });
       storeQ.refetch();
       return r;
     };

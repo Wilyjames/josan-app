@@ -10,6 +10,7 @@
 // ============================================================
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
+import { logEreignis } from "../../lib/verlauf.js";
 import { baueNachricht, sakraKanalMitglieder } from "./kanal.js";
 
 export const SAKRA_KANAL_KEY = "state:sakrakanal";
@@ -25,15 +26,23 @@ function invalidate() {
 const _kanalRepositoryRoh = {
   async list() { return sGet(SAKRA_KANAL_KEY, { messages: [] }); },
 
-  /** Poster un message (LN-Manager, rôle Dispo ou Sakra). */
-  async senden({ text, vonName, vonRolle, vonId }) {
+  /** Poster un message (LN-Manager, rôle Dispo ou Sakra). Cahier §5 :
+   *  destinataire individuel (`an`), pièces (`dateien`), rapport lié à une
+   *  Schicht (`schichtRef`) — tout est archivé et tracé. */
+  async senden({ text, vonName, vonRolle, vonId, an = null, dateien = [], schichtRef = null }) {
     const t = String(text || "").trim();
-    if (!t) return { store: await sGet(SAKRA_KANAL_KEY, { messages: [] }), leer: true };
+    if (!t && !(dateien || []).length)
+      return { store: await sGet(SAKRA_KANAL_KEY, { messages: [] }), leer: true };
     const store = await sGet(SAKRA_KANAL_KEY, { messages: [] });
-    const msg = baueNachricht({ text: t, vonName, vonRolle, vonId });
+    const msg = baueNachricht({ text: t, vonName, vonRolle, vonId, an, dateien, schichtRef });
     const messages = [...((store && store.messages) || []), msg].slice(-KANAL_MAX);
     const neu = { ...store, messages };
     await sSet(SAKRA_KANAL_KEY, neu);
+    await logEreignis({ domaene: "ln", aktion: msg.typ === "bericht" ? "sakra_bericht" : "sakra_nachricht",
+      akteur: vonName || vonRolle || "Kanal",
+      ref: msg.schichtRef ? `${msg.schichtRef.weekTag}|${msg.schichtRef.bi}|${msg.schichtRef.tag}` : null,
+      details: { an: msg.an ? (msg.an.name || msg.an.id) : "alle",
+        dateien: msg.dateien.length, baustelle: msg.schichtRef && msg.schichtRef.baustelle } });
     invalidate();
     return { store: neu, msg };
   },

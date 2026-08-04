@@ -20,10 +20,13 @@ import { isSakraFn, maByName } from "../../lib/lohn.js";
 // l'Administrator et le Teamleiter en sont membres et peuvent interagir. Le rôle
 // teamleiter existe depuis P5 (décision 18.07) — plus de fallback vers master.
 export const KANAL_ROLLEN = [
-  { drole: "lnb",        label: "LN-Management" },
-  { drole: "chefin",     label: "Geschäftsführung" },
-  { drole: "teamleiter", label: "Teamleiter" },
-  { drole: "master",     label: "Administrator" },
+  { drole: "lnb",           label: "LN-Management" },
+  { drole: "chefin",        label: "Geschäftsführung" },
+  { drole: "teamleiter",    label: "Teamleiter" },
+  // Cahier §5 (Bloc 4.4) : « communiquer avec l'Einsatzleiter et le
+  // Leistungsnachweis Manager » — l'Einsatzleitung est membre du canal.
+  { drole: "einsatzleiter", label: "Einsatzleitung" },
+  { drole: "master",        label: "Administrator" },
 ];
 
 /** true si ce rôle Dispo peut écrire dans le canal (membres non-Sakra). */
@@ -71,16 +74,46 @@ export function kanalBilanz(store, michId = null) {
   return { gesamt: msgs.length, ungelesen };
 }
 
-/** Fabrique un message normalisé (rôle-émetteur OU Sakra). */
-export function baueNachricht({ id, text, vonName, vonRolle, vonId, ts, gepinnt }) {
+/** Fabrique un message normalisé (rôle-émetteur OU Sakra).
+ *  Cahier §5 (Bloc 4.4) : le message peut viser UN destinataire précis
+ *  (`an`), porter des PIÈCES (`dateien`) et se rattacher à UNE Schicht
+ *  (`schichtRef` — typ 'bericht'). Archivé avec date, heure, expéditeur,
+ *  destinataire et Schicht : tous les champs sont là. */
+export function baueNachricht({ id, text, vonName, vonRolle, vonId, ts, gepinnt,
+  an = null, dateien = [], schichtRef = null, typ = null }) {
   return {
     id: id || ("k-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8)),
     text: String(text || "").trim(),
     vonName: vonName || "—",
-    vonRolle: vonRolle || null, // 'lnb' | 'chefin' | 'master' | 'teamleiter' | 'sakra'
+    vonRolle: vonRolle || null, // 'lnb' | 'chefin' | 'master' | 'teamleiter' | 'einsatzleiter' | 'sakra'
     vonId: vonId || null,
     ts: ts || new Date().toISOString(),
     gepinnt: !!gepinnt, // annonce épinglée de la direction (Wortlaut §14)
+    an: an && (an.id || an.name) ? { id: an.id || null, name: an.name || "" } : null, // null = tout le canal
+    dateien: Array.isArray(dateien) ? dateien.filter(Boolean) : [],
+    schichtRef: schichtRef && schichtRef.weekTag != null
+      ? { weekTag: schichtRef.weekTag, bi: +schichtRef.bi, tag: +schichtRef.tag,
+          baustelle: schichtRef.baustelle || "" } : null,
+    typ: typ || (schichtRef ? "bericht" : "nachricht"),
     gelesenVon: [],
   };
+}
+
+/** Ce que CE lecteur voit : les messages du groupe + ceux qui LE visent +
+ *  ceux qu'il a envoyés. Un message adressé à un autre ne le regarde pas. */
+export function nachrichtenFuerLeser(store, { michId = null, michName = "" } = {}) {
+  return kanalNachrichten(store).filter((m) => {
+    if (!m.an) return true;
+    if (michId && (m.vonId === michId || m.an.id === michId)) return true;
+    if (michName && (m.vonName === michName || m.an.name === michName)) return true;
+    return false;
+  });
+}
+
+/** Les RAPPORTS d'une Schicht précise — archivés, retrouvables par sa réf. */
+export function berichteFuer(store, ref) {
+  if (!ref) return [];
+  return kanalNachrichten(store).filter((m) => m.schichtRef
+    && m.schichtRef.weekTag === ref.weekTag
+    && m.schichtRef.bi === +ref.bi && m.schichtRef.tag === +ref.tag);
 }

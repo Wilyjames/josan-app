@@ -27,12 +27,17 @@ export default function SakraKanal({ data, mich, toast }) {
   useEffect(() => { if (endRef.current) endRef.current.scrollIntoView({ block: "end" }); },
     [kanal.nachrichten.length]);
 
+  // Cahier §5 (Bloc 4.4) : destinataire individuel — "" = tout le canal.
+  const [anWen, setAnWen] = useState("");
   const senden = async () => {
     const t = txt.trim();
     if (!t) return;
     setTxt("");
-    await kanal.senden(t);
-    toast && toast(tt("Nachricht an den Sakra-Kanal gesendet"));
+    const ziel = anWen ? (kanal.mitglieder || []).find((m) => (m.id || m.name) === anWen) : null;
+    await kanal.senden(t, ziel ? { an: { id: ziel.id, name: ziel.name } } : {});
+    toast && toast(ziel
+      ? tt("Nachricht an") + " " + ziel.name + " " + tt("gesendet")
+      : tt("Nachricht an den Sakra-Kanal gesendet"));
   };
   const onKey = (e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); senden(); } };
 
@@ -125,6 +130,12 @@ export default function SakraKanal({ data, mich, toast }) {
               <div ref={endRef} />
             </div>
             <div className="kanal-compose no-print">
+              <select className="inp no-print" style={{ maxWidth: 200, marginBottom: 4 }} value={anWen}
+                onChange={(e) => setAnWen(e.target.value)}
+                title={tt("Cahier §5: eine Nachricht kann EINE Person gezielt erreichen — sie bleibt archiviert mit Datum, Absender und Empfänger")}>
+                <option value="">{tt("An alle im Kanal")}</option>
+                {(kanal.mitglieder || []).map((m) => <option key={m.id || m.name} value={m.id || m.name}>@ {m.name}</option>)}
+              </select>
               <textarea className="inp" rows={2} value={txt} onChange={(e) => setTxt(e.target.value)} onKeyDown={onKey}
                 placeholder={tt("Nachricht an alle Sakras … (Strg/⌘ + Enter zum Senden)")} />
               <button className="btn-mini" disabled={!txt.trim()} onClick={senden}>{tt("Senden")}</button>
