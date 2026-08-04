@@ -12,6 +12,7 @@ import { supabase } from "../supabase.js";
 import { DAYS, DAYS_S, isoWeek, dateLabel, isoDay, weekTagFor, weekLabel, dayDate, revDate, today0, monthKey, monthLabel } from "../lib/dates.js";
 import { setVerlaufAkteur, logEreignis } from "../lib/verlauf.js";
 import { schichtStatusSpur } from "../lib/planspur.js";
+import { wochenFenster, inBloecken, ordneNachIndex } from "../lib/ladeplan.js";
 import { emLow, tsLabel, clean, isX, euro, parseHM, fmtH, initials, normTel, waLink, slug, uid, fmtCountdown } from "../lib/format.js";
 import { planNachricht, planNachrichtenAlle } from "../lib/planNachricht.js";
 import { DOKUMENT_REGELN, dokumentRegel, dokumentRegelLabel } from "../modules/verwaltung/logic.js";
@@ -411,8 +412,12 @@ export default function App({account,onSignOut}={}){
       }catch(e){console.error("seed",e);}}
     // On charge TOUJOURS (même sans données) : l'app doit être accessible pour importer ensuite.
     // JAMAIS de repli sur les données de démo — hors démo, l'app ne montre QUE le vrai Excel.
+    // Bloc 4 (mission 48) : « Ne charge pas toutes les années en une seule
+    // fois » — la FENÊTRE récente d'abord (peinture rapide), le reste du
+    // plan s'hydrate en arrière-plan par vagues, dans l'ordre de l'index.
+    const fenster=wochenFenster(idx||[]);
     const weeks=[];
-    if(idx&&idx.length){for(const tag of idx){const w=await planungRepository.readWeek(tag);if(w)weeks.push(w);}}
+    for(const tag of fenster.sofort){const w=await planungRepository.readWeek(tag);if(w)weeks.push(w);}
     const sd=await sGet("app:stammdaten",null);
     setData({weeks,stammdaten:normSd(sd)});
     const t=weekIndexForDate({weeks},today0());if(t>=0)setWi(t);
@@ -447,7 +452,26 @@ export default function App({account,onSignOut}={}){
     setShowroomS(await sGet("state:showroom",[]));
     setDurchfuehrung(await sGet("state:durchfuehrung",{})); // constat post-Schicht → Lohn/Statistik
     const u=await sGet("app:ui",{theme:"hell",fs:"normal"});setUiS(u);applyUi(u);
-    setLoaded(true);})();},[]);
+    setLoaded(true);
+    // Hydratation PROGRESSIVE des semaines hors fenêtre (archives lointaines,
+    // futur lointain) : par vagues, sans bloquer l'écran. La fusion garde la
+    // version DÉJÀ en mémoire quand elle existe (édition/temps réel gagnent),
+    // et la semaine affichée se ré-ancre par TAG — l'écran ne saute pas quand
+    // l'historique arrive devant elle dans l'ordre de l'index.
+    if(fenster.spaeter.length){(async()=>{
+      for(const welle of inBloecken(fenster.spaeter,20)){
+        const geladen=(await Promise.all(welle.map(t=>planungRepository.readWeek(t).catch(()=>null)))).filter(Boolean);
+        if(!geladen.length)continue;
+        let vorher=null,nachher=null;
+        setData(d=>{if(!d)return d;
+          vorher=d.weeks;nachher=ordneNachIndex(idx||[],[...d.weeks,...geladen]);
+          return{...d,weeks:nachher};});
+        if(vorher&&nachher)setWi(i=>{const t=(vorher[i]||{}).tag;
+          const j=nachher.findIndex(w=>w.tag===t);
+          return j>=0?j:Math.max(0,Math.min(i,nachher.length-1));});
+      }
+    })();}
+    })();},[]);
 
   useEffect(()=>{if(!HAS_WS||DEMO)return;   // pas de sync temps réel en mode démo (sinon écrase les données de démonstration)
     let rtTimer=null;
@@ -463,7 +487,20 @@ export default function App({account,onSignOut}={}){
       // semaines. (Le correctif de saisie sera repose autrement, apres
       // diagnostic — voir plus bas : la protection PENDANT la frappe reste,
       // elle, assuree par le champ non controle.)
-      if(tout||key==="plan:index"||key.startsWith("plan:week:")){
+      // Bloc 4 : un changement d'UNE semaine ne recharge plus TOUT le plan —
+      // seule la semaine touchée est relue et remplacée en place (même
+      // comportement de synchro pour elle, réseau divisé par le nombre de
+      // semaines). L'index et le filet 15 s gardent la relecture complète.
+      if(key.startsWith("plan:week:")&&!tout){
+        const tag=key.slice("plan:week:".length);
+        const w=await planungRepository.readWeek(tag);
+        setData(d=>{if(!d)return d;
+          const i=d.weeks.findIndex(x=>x.tag===tag);
+          if(!w)return i<0?d:{...d,weeks:d.weeks.filter(x=>x.tag!==tag)};
+          if(i>=0){const weeks=d.weeks.slice();weeks[i]=w;return{...d,weeks};}
+          const weeks=[...d.weeks,w].sort((a,b)=>String(a.monday).localeCompare(String(b.monday)));
+          return{...d,weeks};});
+      }else if(tout||key==="plan:index"){
         const idx=await planungRepository.listWeeks();const weeks=[];
         for(const tag of idx||[]){const w=await planungRepository.readWeek(tag);if(w)weeks.push(w);}
         setData(d=>d?{...d,weeks}:d);setWi(i=>Math.max(0,Math.min(i,Math.max(0,weeks.length-1))));
@@ -813,7 +850,12 @@ function WeekPicker({data,wi,setWi}){
     <button onClick={()=>setWi(Math.max(0,wi-1))} disabled={wi===0}>‹</button>
     <select value={wi} onChange={e=>setWi(+e.target.value)}>
       {data.weeks.map((w,i)=><option key={w.tag} value={i}>{weekLabel(w)}</option>)}</select>
-    <button onClick={()=>setWi(Math.min(data.weeks.length-1,wi+1))} disabled={wi===data.weeks.length-1}>›</button></div>);
+    <button onClick={()=>setWi(Math.min(data.weeks.length-1,wi+1))} disabled={wi===data.weeks.length-1}>›</button>
+    {/* Bloc 4 (mission 48) : « sélection de période » — sauter directement à
+        la semaine qui contient une date, même à des années de distance. */}
+    <input type="date" className="no-print" style={{width:132}} title={tt("Zu Datum springen")}
+      onChange={e=>{const d=revDate(e.target.value);if(!d)return;
+        const i=weekIndexForDate(data,d);if(i>=0)setWi(i);}}/></div>);
 }
 
 // ================================================================
