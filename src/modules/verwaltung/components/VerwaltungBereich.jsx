@@ -5,13 +5,13 @@
 //  Dispo fournit les entrées ; chaque entrée rend son panneau ici) :
 //    · dokumente    — Dokumente/Scheine, blocage planbar (J-30/J-7)
 //    · schulungen   — Ausbildung/Schulungen (Ablauf + Kosten)
-//    · urlaubverw   — Urlaub-Verwaltung (Übertrag verfällt 31.03)
+//    · urlaubverw   — Urlaub-Verwaltung (Übertrag verfällt 30.03)
 //    · kosten       — Kfz-/PSA-/Verpflegungs-/Ausbildungs-/Leasing-Kosten
 //    · medizinisch  — medizinische Unterlagen (Art. 9 DSGVO, accès loggé)
 // ============================================================
 import { useEffect, useMemo, useRef, useState } from "react";
 import { tt, activeLocale } from "../../../i18n.js";
-import { dateLabel, berlinZeit } from "../../../lib/dates.js";
+import { dateLabel, berlinZeit, isoDay } from "../../../lib/dates.js";
 import { clean, euro } from "../../../lib/format.js";
 import { prepFile, saveFile, getFile, downloadDataUrl } from "../../../lib/files.js";
 import { useFuhrpark } from "../../fuhrpark/hooks.js";
@@ -423,6 +423,46 @@ function UrlaubTab({ vw, mitarbeiter, toast }) {
   const [edit, setEdit] = useState(null); // maId | null
   const [entwurf, setEntwurf] = useState({});
 
+  // Bloc 10 (mission 48) : la VORLAGE officielle de l'Urlaubsantrag —
+  // téléversée ICI par la Verwaltung ; chaque Mitarbeiter la télécharge,
+  // la remplit et la re-téléverse avec sa demande.
+  const vorlageRef = useRef(null);
+  const vorlageWaehlen = async (ev) => {
+    const f = ev.target.files && ev.target.files[0];
+    ev.target.value = "";
+    if (!f) return;
+    try {
+      const pf = await prepFile(f, 1600);
+      const fileId = "urlaubvorlage-" + Date.now();
+      await saveFile(fileId, pf);
+      await vw.urlaubVorlageSetzen({ fileId, fname: pf.name,
+        akteur: (verlaufAkteur() && verlaufAkteur().name) || "Verwaltung" });
+      toast && toast("✓ " + tt("Urlaubsantrag-Vorlage hochgeladen"));
+    } catch (e) { toast && toast(tt(e.message), "err"); }
+  };
+  const vorlageOeffnen = async () => {
+    const v = vw.urlaubVorlage; if (!v) return;
+    const f = await getFile(v.fileId);
+    if (!f) return toast && toast(tt("Datei nicht gefunden"), "err");
+    downloadDataUrl(v.fname || "Urlaubsantrag-Vorlage", f.data);
+  };
+
+  // Bloc 10 : « remis à zéro le 30 mars … tracée et ne doit pas être
+  // exécutée deux fois » — le verfall lui-même est DÉRIVÉ à la lecture
+  // (urlaubRest : idempotent par construction, rien ne s'exécute deux
+  // fois) ; ICI on le DOCUMENTE au Verlauf, UNE seule fois par année
+  // (marque anti-double dans le magasin).
+  useEffect(() => {
+    const jahr = now.getFullYear();
+    if (isoDay(now) <= `${jahr}-03-30`) return;
+    const betroffene = mitarbeiter
+      .filter((m) => { const k = vw.urlaubKonto[m.id]; return k && +k.uebertrag > 0 && !uebertragGueltig(k, now); })
+      .map((m) => `${m.name} (${vw.urlaubKonto[m.id].uebertrag})`);
+    vw.uebertragVerfallBuchen && vw.uebertragVerfallBuchen({ jahr, betroffene,
+      akteur: (verlaufAkteur() && verlaufAkteur().name) || "System" }).catch(() => {});
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [vw.urlaubKonto]);
+
   const start = (m) => {
     const k = vw.urlaubKonto[m.id] || { anspruch: "", genommen: "", uebertrag: "", jahr: now.getFullYear() };
     setEntwurf({ anspruch: k.anspruch ?? "", genommen: k.genommen ?? "", uebertrag: k.uebertrag ?? "", jahr: k.jahr || now.getFullYear() });
@@ -444,7 +484,17 @@ function UrlaubTab({ vw, mitarbeiter, toast }) {
       <div className="sec-h"><span className="sec-n">🏖</span>
         <span className="sec-t">{tt("URLAUB-VERWALTUNG")}</span></div>
       <div className="sec-b">
-        <div className="hint">{tt("Wird beim Mitarbeiter angezeigt. Übertrag aus dem Vorjahr verfällt am 31.03.")}</div>
+        {/* Bloc 10 : la Vorlage officielle — téléverser / consulter. */}
+        <div className="kf-item-z no-print" style={{ marginBottom: 8, flexWrap: "wrap" }}>
+          <b>📄 {tt("Urlaubsantrag-Vorlage")}:</b>
+          {vw.urlaubVorlage
+            ? <><button className="linkbtn" onClick={vorlageOeffnen}>📎 {vw.urlaubVorlage.fname}</button>
+                <span className="fns">· {vw.urlaubVorlage.wer || "—"} · {berlinZeit(vw.urlaubVorlage.ts)}</span></>
+            : <span className="fns">{tt("noch keine — bitte hochladen; die Mitarbeiter laden sie herunter, füllen sie aus und reichen sie mit dem Antrag ein.")}</span>}
+          <button className="btn-ghost sm" onClick={() => vorlageRef.current && vorlageRef.current.click()}>📤 {tt("Vorlage hochladen")}</button>
+          <input ref={vorlageRef} type="file" accept="application/pdf,image/*" style={{ display: "none" }} onChange={vorlageWaehlen}/>
+        </div>
+        <div className="hint">{tt("Wird beim Mitarbeiter angezeigt. Übertrag aus dem Vorjahr verfällt am 30.03 — automatisch, einmal dokumentiert.")}</div>
         <div className="table-scroll" style={{ marginTop: 10 }}>
           <table className="tbl">
             <thead><tr><th>{tt("Mitarbeiter")}</th><th className="r">{tt("Anspruch")}</th><th className="r">{tt("Genommen")}</th>

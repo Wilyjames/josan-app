@@ -311,6 +311,39 @@ const kv = {
     return neu;
   },
 
+  /** Bloc 10 (mission 48) : « La Verwaltung doit pouvoir téléverser une
+   *  Urlaubsantrag-Vorlage » — LE modèle officiel que chaque Mitarbeiter
+   *  télécharge, remplit et re-téléverse avec sa demande. Tracé. */
+  async urlaubVorlageSetzen({ fileId, fname, akteur }) {
+    if (!fileId) throw new Error("Datei fehlt");
+    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const alt = S.urlaubVorlage || null;
+    const neu = { fileId, fname: clean(fname) || "Urlaubsantrag-Vorlage",
+      wer: clean(akteur) || null, ts: new Date().toISOString() };
+    await sSet(VERWALTUNG_KEY, { ...S, urlaubVorlage: neu });
+    await spure({ aktion: "urlaubvorlage_hochgeladen", akteur: akteur || null,
+      vorher: alt ? alt.fname : null, nachher: neu.fname, dateien: [fileId] });
+    try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
+    return neu;
+  },
+
+  /** Bloc 10 : la remise à zéro du reliquat au 30.03 est DERIVÉE à la
+   *  lecture (urlaubRest — idempotente par construction, jamais exécutée
+   *  deux fois). ICI on la DOCUMENTE : une seule trace par année, marque
+   *  anti-double dans le magasin. */
+  async uebertragVerfallBuchen({ jahr, betroffene = [], akteur } = {}) {
+    const j = +jahr || new Date().getFullYear();
+    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const marken = S.uebertragVerfallGebucht || {};
+    if (marken[j]) return { schonGebucht: true, jahr: j };
+    await sSet(VERWALTUNG_KEY, { ...S, uebertragVerfallGebucht: { ...marken, [j]: new Date().toISOString() } });
+    await spure({ aktion: "urlaub_uebertrag_verfallen", akteur: akteur || "System",
+      nachher: "verfallen", grund: "Restanspruch des Vorjahres verfällt am 30.03 (automatisch)",
+      details: { jahr: j, betroffene } });
+    try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
+    return { schonGebucht: false, jahr: j };
+  },
+
   /** Les libérations en attente — la file de l'Einsatzleitung. */
   async einsatzFreigaben() {
     const S = norm(await sGet(VERWALTUNG_KEY, null));
@@ -547,6 +580,8 @@ const _verwaltungRepositoryRoh = {
   async einsatzFreigabeAnfordern(args) { return kv.einsatzFreigabeAnfordern(args); },
   async einsatzFreigabeEntscheiden(args) { return kv.einsatzFreigabeEntscheiden(args); },
   async einsatzFreigaben() { return kv.einsatzFreigaben(); },
+  async urlaubVorlageSetzen(a) { return kv.urlaubVorlageSetzen(a); },
+  async uebertragVerfallBuchen(a) { return kv.uebertragVerfallBuchen(a); },
 
   async kostenSpeichern(k) {
     const neu = await kv.kostenSpeichern(k);

@@ -23,6 +23,7 @@ import { dateLabel, monthKey, monthLabel, dayDate, DAYS_S } from "../../../lib/d
 import { allEinsaetze, FUNKTIONEN } from "../../../lib/woche.js";
 import { setPausenregel } from "../../../lib/lohn.js";
 import { sGet } from "../../../lib/storage.js";
+import { kategorienAusDaten } from "../nachweis.js";
 import { CONF_KEY, CONF2_KEY } from "../../bestaetigung/repository.js";
 // Cahier §12 (Bloc 4.5) : « document manquant, expiré, invalide ou non
 // vérifié → ni planification, NI LIBÉRATION DU SALAIRE ».
@@ -112,6 +113,22 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole }) {
   // Cahier §12 (Bloc 4.5) : un document bloquant gèle AUSSI la libération du
   // salaire — la ligne du MA le dit en rouge, avec le nom du document.
   const vwQ = useQuery({ queryKey: ["verwaltung", "lohnsperre"], queryFn: () => verwaltungRepository.uebersicht() });
+  // n°63 (04.08) : « krank , urlaub..tout doit remonter egalement dans les
+  // lohns » — MÊME source que le Nachweis (kategorienAusDaten : Anträge
+  // genehmigt + Schulungen→UP), jamais un deuxième calcul divergent.
+  const antraegeQ = useQuery({ queryKey: ["antraege", "lohn"], queryFn: () => sGet("state:antraege", []) });
+  const katsJeMa = useMemo(() => {
+    const map = new Map();
+    const antraege = antraegeQ.data || [];
+    const schulungen = (vwQ.data && vwQ.data.schulungen) || [];
+    for (const ma of (sd.mitarbeiter || [])) {
+      const z = { Krank: 0, Urlaub: 0, UP: 0 };
+      for (const k of kategorienAusDaten({ monat: mk, ma, antraege, schulungen }))
+        if (z[k.kuerzel] != null) z[k.kuerzel] += 1;
+      if (z.Krank || z.Urlaub || z.UP) map.set(ma.name, z);
+    }
+    return map;
+  }, [antraegeQ.data, vwQ.data, sd, mk]);
   const lohnSperren = useMemo(() => {
     const vw = vwQ.data;
     if (!vw) return new Map();
@@ -218,7 +235,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole }) {
                 </tr></thead>
                 <tbody>
                   {res.rows.map((A) => (
-                    <FragmentRow key={A.name} A={A} offen={!!open[A.name]}
+                    <FragmentRow key={A.name} A={A} offen={!!open[A.name]} kats={katsJeMa.get(A.name)}
                       onToggle={() => setOpen({ ...open, [A.name]: !open[A.name] })} />
                   ))}
                   <tr className="st-sum">
@@ -242,13 +259,17 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole }) {
   );
 }
 
-function FragmentRow({ A, offen, onToggle }) {
+function FragmentRow({ A, offen, onToggle, kats }) {
   return (
     <>
       <tr className="lm-row" style={{ cursor: "pointer" }} onClick={onToggle}>
         <td className="b">{A.name}
           {A.ohneSatz > 0 && <span className="wchip amber" style={{ marginLeft: 8 }}>{A.ohneSatz}{tt("×")} {tt("ohne Satz")}</span>}
           {A.ausfallMin > 0 && <span className="wchip amber" style={{ marginLeft: 6 }}>{tt("Ausfall bez.")} {fmtH(A.ausfallMin)}</span>}
+          {/* n°63 : les statuts remontent dans le Lohn — jours du mois. */}
+          {kats && kats.Krank > 0 && <span className="wchip red" style={{ marginLeft: 6 }}>🤒 {kats.Krank} {tt("Krank")}</span>}
+          {kats && kats.Urlaub > 0 && <span className="wchip blue" style={{ marginLeft: 6 }}>🏖 {kats.Urlaub} {tt("Urlaub")}</span>}
+          {kats && kats.UP > 0 && <span className="wchip" style={{ marginLeft: 6 }}>🎓 {kats.UP} {tt("UP")}</span>}
         </td>
         <td className="r">{A.count}</td>
         <td className="r tnum">{fmtH(A.netMin)}</td>

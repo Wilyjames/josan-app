@@ -794,3 +794,13 @@ docs/MISSION-BLOECKE.md, BLOC 3.)
    futures en continu comme lignes à créer (un clic crée la semaine et
    l'ouvre), avec « weitere Wochen » pour étendre encore — unbegrenzt,
    sans jamais tout charger d'un coup (Bloc 4).]
+
+« meme dans la planification des salaire il doit avoir les repercutions des differents statut..(krank , urlaub..tout doit remonter egalement dans les lohns » (04.08.2026)
+
+[→ (63) LES STATUTS REMONTENT AUSSI DANS LES LOHNS.
+   Krank, Urlaub (et les autres catégories de temps) ne restent pas
+   cantonnés au Nachweis : leurs répercussions apparaissent AUSSI dans
+   les écrans Lohn (jours/heures par statut par Mitarbeiter dans le
+   mois). Même source de vérité que le Nachweis (Anträge genehmigt,
+   Schulungen→UP) — jamais deux calculs divergents. Intégré au BLOC 10
+   en cours.]

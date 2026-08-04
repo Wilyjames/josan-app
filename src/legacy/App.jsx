@@ -1819,9 +1819,23 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     if(p.planbar)return null;
     return p.gruende.map(g=>g.typName+(g.fehlt?` (${tt("fehlt")})`:g.pruef?` (${tt(PRUEF_LABEL[g.pruef]||g.pruef)})`:` (${tt("abgelaufen")})`)).join(", ");
   };
+  // Bloc 10 (mission 48) : krank / nicht verfügbar / Urlaub genehmigt = PAS
+  // planifiable pendant la période — refus au même point de passage que les
+  // documents (Bloc 9), avec RAISON + DÉBUT + FIN pour l'Einsatzleiter.
+  const absenzGrund=(name,d)=>{
+    const dd=dayDate(week.monday,d);if(!dd)return null;
+    const n=clean(name);
+    const a=(antraege||[]).find(x=>(x.typ==="urlaub"||x.typ==="krank")&&x.status==="genehmigt"
+      &&clean(x.name)===n&&x.von&&isoDay(dd)>=String(x.von).slice(0,10)
+      &&isoDay(dd)<=String(x.bis||x.von).slice(0,10));
+    if(a){const von=dateLabel(new Date(a.von)),bis=dateLabel(new Date(a.bis||a.von));
+      return `${a.typ==="krank"?tt("Krank"):tt("Urlaub genehmigt")} · ${von} – ${bis}`;}
+    if(verfAmTag(n,dd)==="nein")return `${tt("nicht verfügbar")} · ${dateLabel(dd)}`;
+    return null;
+  };
   const setP=(bi,pi,d,f,v)=>{
     if(!nurLesen&&(f==="gemeldet"||f==="abgerechnet")&&clean(v)){
-      const grund=planbarGrund(v,week.blocks[bi]?.pers[pi]?.perDay[d]?.funktion);
+      const grund=planbarGrund(v,week.blocks[bi]?.pers[pi]?.perDay[d]?.funktion)||absenzGrund(v,d);
       if(grund){toast(`⛔ ${clean(v)} ${tt("kann nicht eingeplant werden")} — ${grund}`,"err");return;}}
     if(!nurLesen&&f==="gemeldet"){const id=maByName(data.stammdaten,clean(v))?.id;
       const alt=week.blocks[bi]?.pers[pi]?.perDay[d]?.gemeldet;
@@ -2532,7 +2546,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
   };
   const setStatus=(id,status)=>{const a=antraege.find(x=>x.id===id);
     setAntraege(antraege.map(x=>x.id===id?{...x,status,entschieden:new Date().toISOString()}:x));
-    toast(status==="genehmigt"?"Antrag genehmigt":status==="in_pruefung"?"Antrag in Prüfung":status==="abgelehnt"?"Antrag abgelehnt":"Antrag wieder offen");
+    toast(status==="genehmigt"?"Antrag genehmigt":status==="in_pruefung"?"Antrag in Prüfung":status==="abgelehnt"?"Antrag abgelehnt":status==="storniert"?"Antrag storniert — Tage zurückgebucht":"Antrag wieder offen");
     // Bloc 2 (mission 48) : validation/refus TRACÉS — qui, rôle, ancien→nouveau
     // statut, entité concernée, documents. L'acteur/rôle viennent de la session.
     if(a)logEreignis({domaene:"antraege",aktion:"antrag_"+status,
@@ -2584,7 +2598,10 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
     downloadDataUrl(f.name||("AU_"+a.name+".jpg"),f.data);setSeenAU(v=>new Set(v).add(a.id));};
   // Cahier §12 (Bloc 4.5) : le suivi complet — eingereicht → in Prüfung →
   // genehmigt / abgelehnt. « in Prüfung » dit au Mitarbeiter : on s'en occupe.
-  const groups=[["eingereicht","Offen"],["in_pruefung","In Prüfung"],["genehmigt","Genehmigt"],["abgelehnt","Abgelehnt"]];
+  // Bloc 10 (mission 48) : le cycle complet — eingereicht · in Prüfung ·
+  // genehmigt · abgelehnt · STORNIERT (annulé ; un genehmigt storniert rend
+  // ses jours au compte via urlaubStornieren, déjà branché dans setStatus).
+  const groups=[["eingereicht","Offen"],["in_pruefung","In Prüfung"],["genehmigt","Genehmigt"],["abgelehnt","Abgelehnt"],["storniert","Storniert"]];
   return(<div>
     {limited&&<div className="hint" style={{marginBottom:12}}>{tt("Einsatzleiter-Zugriff: nur Urlaub / Abwesenheit und Krankmeldungen (inkl. AU-Download & Entscheidung). Vorschüsse und Gespräche bearbeitet die Chefin.")}</div>}
     {groups.map(([st,label])=>{const list=antraege.filter(a=>a.status===st&&sees(a));
@@ -2604,8 +2621,10 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
               :<div className="antrag-btns" style={{flexDirection:"column",alignItems:"flex-end",gap:4}}>
                 <span className={"stpill "+(st==="genehmigt"?"g":"r")}>{tt(label)}</span>
                 <span className="no-print" style={{display:"flex",gap:6}}>
-                  {st!=="genehmigt"&&<button className="linkbtn" onClick={()=>setStatus(a.id,"genehmigt")}>{tt("→ genehmigen")}</button>}
-                  {st!=="abgelehnt"&&<button className="linkbtn" style={{color:C.red}} onClick={()=>setStatus(a.id,"abgelehnt")}>{tt("→ ablehnen")}</button>}
+                  {st!=="genehmigt"&&st!=="storniert"&&<button className="linkbtn" onClick={()=>setStatus(a.id,"genehmigt")}>{tt("→ genehmigen")}</button>}
+                  {st!=="abgelehnt"&&st!=="storniert"&&<button className="linkbtn" style={{color:C.red}} onClick={()=>setStatus(a.id,"abgelehnt")}>{tt("→ ablehnen")}</button>}
+                  {/* Bloc 10 : storniert — un genehmigt annulé rend ses jours. */}
+                  {st==="genehmigt"&&<button className="linkbtn" style={{color:C.red}} onClick={()=>setStatus(a.id,"storniert")}>{tt("→ stornieren")}</button>}
                   <button className="linkbtn" onClick={()=>setStatus(a.id,"eingereicht")}>{tt("→ offen")}</button></span></div>}
           </div>);}):<Empty>{tt("Keine Einträge.")}</Empty>}
       </Sec>);})}
@@ -5520,6 +5539,12 @@ function FirstLogin({me,sd,setStammdaten,toast}){
 // ---------- ANTRAG-MODAL (Urlaub · Krankmeldung+AU · Gespräch · Vorschuss) ----------
 function AntragModal({typ,maName="",onClose,onSubmit,shifts}){
   const M=ANTRAG_META[typ];
+  // Bloc 10 : la Vorlage officielle (state:verwaltung.urlaubVorlage) — lue
+  // directement pour rester disponible même hors du profil Verwaltung.
+  const[vorlage,setVorlage]=useState(null);
+  useEffect(()=>{let ok=true;
+    if(typ==="urlaub")sGet("state:verwaltung",{}).then(v=>{if(ok)setVorlage((v&&v.urlaubVorlage)||null);}).catch(()=>{});
+    return()=>{ok=false;};},[typ]);
   const[von,setVon]=useState("");const[bis,setBis]=useState("");
   const[detail,setDetail]=useState("");const[betrag,setBetrag]=useState("");
   const[art,setArt]=useState("Urlaub");
@@ -5545,6 +5570,14 @@ function AntragModal({typ,maName="",onClose,onSubmit,shifts}){
       <div className="modal-h"><span className="antrag-ic" style={{background:M.c}}>{M.ic}</span>
         <b>{tt(M.label)}</b><button className="m-x" onClick={onClose}>{tt("×")}</button></div>
       {typ==="urlaub"&&<>
+        {/* Bloc 10 (mission 48) : la VORLAGE officielle téléversée par la
+            Verwaltung — le MA la télécharge (1), la remplit (2), la
+            re-téléverse ci-dessous (3), envoie (4) et suit le statut (5). */}
+        {vorlage&&<button type="button" className="linkbtn no-print" style={{marginBottom:6}}
+          onClick={async()=>{const f=await getFile(vorlage.fileId);
+            if(!f)return alert(tt("Datei nicht gefunden"));
+            downloadDataUrl(vorlage.fname||"Urlaubsantrag-Vorlage",f.data);}}>
+          📥 {tt("Offizielle Vorlage herunterladen")} ({vorlage.fname})</button>}
         {/* Cahier §12 (Bloc 4.5) : le MODÈLE téléchargeable — rempli des
             champs déjà saisis, imprimable, signable, redéposable en pièce. */}
         <button type="button" className="linkbtn no-print" style={{marginBottom:6}} onClick={()=>{

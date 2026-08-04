@@ -19,7 +19,7 @@ Statuts : `NON VÉRIFIÉ` · `DÉJÀ OPÉRATIONNEL` · `PARTIELLEMENT OPÉRATION
 | 7 | Présence réelle sur le chantier | TERMINÉ | Durchführung (fait/pas fait+motif), ist (horaires réels), anwesen (check-in MA), praesenzVergleich (jamais affiché), Klärung complète LN⇄EL | signalement d'ÉQUIPE par le Sakra ; panneau Plan⇄Réalité à l'écran ; cycle 6 statuts ; décision EL (valider/clôturer) tracée | modules/durchfuehrung/kontrolle.js (neuf), components/PraesenzKontrolle.jsx (neuf), DurchfuehrungBoard.jsx, ln/klaerung.js (id/pi), legacy/App.jsx (Sakra-Team + props), backup.js, demo/global.js, baustelleCascade.js + kontrolle.test.js | aucune | `npx vitest run` | 1782/1782 ✓ (+9) | 04.08.2026 | statuts dérivés des faits ; décision EL seule saisie |
 | 8 | Leistungsnachweise et SAKRA-Kanal | TERMINÉ | LN cycle complet, storniert exclu (n°55), Ausfall documenté jamais prestation ; Kanal : personne précise, pièces, rapport-Schicht, fil archivé | plusieurs destinataires ; rattachement Baustelle sans Schicht ; multi-PDF par LN (n°57) ; vue Praesenz chez le LN-Manager (données validées) | ln/kanal.js, kanalRepository.js, SakraKanal.jsx, repository.js, hooks.js, logic.js, SakraLnBereich.jsx, LnManagementView.jsx + tests | aucune | `npx vitest run` | 1787/1787 OK (+5) | 04.08.2026 | n°57 intégré ; rétrocompat v1 stricte (fileId=1er) |
 | 9 | Verwaltung et validité des documents | TERMINÉ | types/documents (typ, émission, expiration, fichier, statut), maPlanbar+régime, alertes warnungTage, Lohn-Sperre, médical DSGVO | pruefung wer/am/status (Bestandsschutz 04.08) ; verrou de planification réel (setP/1-Klick/Vortag) ; UI Prüfen + motifs exacts ; 4 types nommés ; cloche avant expiration ; Lohn-Sperre alignée | verwaltung/logic+repository+hooks+index+VerwaltungBereich, legacy/App.jsx, lib/vortag.js, lohn/LohnBereich.jsx + tests | aucune | `npx vitest run` | 1793/1793 ✓ | 04.08.2026 | blocage appliqué dans la LOGIQUE partagée (KV sans serveur) ; trigger serveur prêt dans les migrations dormantes |
-| 10 | Krank, Urlaub et indisponibilité | NON VÉRIFIÉ | | | | | | | | |
+| 10 | Krank, Urlaub et indisponibilité | TERMINÉ | absences genehmigt → isAbsent/assistant/réconciliation pendeln ; formulaire généré ; statuts 4/5 ; reset 30.03 dérivé (urlaubRest) | verrou d'affectation (raison+von+bis) aux 3 chemins ; Vorlage TÉLÉVERSÉE par la Verwaltung + cycle MA 1-5 ; statut storniert (+remboursement des jours) ; verfall 30.03 DOCUMENTÉ 1×/an (marque anti-double) ; n°63 : Krank/Urlaub/UP remontent dans le Lohn-Monat | legacy/App.jsx, verwaltung/repository+hooks+VerwaltungBereich, lohn/LohnBereich.jsx + tests | aucune | `npx vitest run` | 1798/1798 ✓ (+2) | 04.08.2026 | même source que le Nachweis (kategorienAusDaten) |
 | 11 | Base du module Lohn | NON VÉRIFIÉ | | | | | | | | |
 | 12 | Vertragsart, Lohnsteuerklasse et AZK | NON VÉRIFIÉ | | | | | | | | |
 | 13 | Règles de calcul du Lohn | NON VÉRIFIÉ | | | | | | | | |
@@ -340,3 +340,31 @@ couvre TOUS les jours zählenden du Kasten dans ce Zeitraum
 jours couverts « akzeptiert » — modèle v1 intact). Fichiers :
 ln/management.js, repository.js, hooks.js, SakraLnBereich.jsx,
 LnManagementView.jsx (+3 tests). 1796/1796, deploy a34faab0.
+
+### BLOC 10 — Krank, Urlaub et indisponibilité · TERMINÉ le 04.08.2026
+
+**Exigences du bloc, mot à mot** : voir docs/MISSION-BLOECKE.md BLOC 10 —
+récitées intégralement à l'ouverture et à la clôture dans la conversation :
+krank / nicht verfügbar / Urlaub genehmigt = pas planifiable pendant la
+période ; l'Einsatzleiter voit raison + début + fin ; Vorlage téléversée par
+la Verwaltung + cycle MA (télécharger/remplir/téléverser/envoyer/suivre) ;
+statuts eingereicht/in Prüfung/genehmigt/abgelehnt/storniert ; Urlaub
+genehmigt bloque automatiquement ; reliquat remis à zéro le 30 mars, tracé,
+jamais deux fois. + n°63 pendant le bloc : les statuts remontent dans les
+Lohns.
+
+**Fait** : EXISTAIT — absences genehmigt → marquage plan/assistant +
+réconciliation automatique (vert→pendeln + conflit documenté) ; formulaire
+imprimable ; 4 statuts ; verf par jour ; reset dérivé 30.03 (urlaubRest).
+COMPLÉTÉ : (1) verrou d'affectation absenzGrund aux MÊMES trois chemins que
+Bloc 9 — refus avec « Krank/Urlaub genehmigt/nicht verfügbar · von – bis » ;
+(2) Vorlage officielle : upload Verwaltung (urlaubVorlageSetzen, tracé, "
+"qui/quand Berlin) + téléchargement dans le modal MA + pièce jointe existante
+= cycle 1-5 complet ; (3) statut storniert (groupe + bouton sur genehmigt,
+jours rendus par urlaubStornieren existant, trace antrag_storniert) ;
+(4) verfall 30.03 : le calcul reste DÉRIVÉ (idempotent par construction —
+rien ne s'exécute deux fois) et il est maintenant DOCUMENTÉ au Verlauf une
+seule fois par année (uebertragVerfallBuchen, marque anti-double testée) ;
+libellé 31.03→30.03 corrigé ; (5) n°63 : chips Krank/Urlaub/UP par MA dans
+le Lohn-Monat — même source que le Nachweis. Preuves : 1798/1798 (+2),
+eslint propre, build, deploy 6829aa31, console propre.

@@ -302,3 +302,32 @@ describe("Bloc 9 — Prüfung des documents", () => {
       "rien n'est bloqué d'office — la Verwaltung décide").toEqual([]);
   });
 });
+
+// ============================================================
+//  Bloc 10 (mission 48) — Vorlage téléversée + verfall 30.03 tracé UNE fois.
+// ============================================================
+describe("Bloc 10 — Urlaubsantrag-Vorlage et verfall du 30.03", () => {
+  it("urlaubVorlageSetzen : stockée avec qui/quand, tracée", async () => {
+    setVerlaufAkteur({ name: "Anna V.", rolle: "verwaltung" });
+    const v = await verwaltungRepository.urlaubVorlageSetzen({
+      fileId: "f-vorlage", fname: "Urlaubsantrag_2026.pdf", akteur: "Anna V." });
+    expect(v.fileId).toBe("f-vorlage");
+    expect(v.wer).toBe("Anna V.");
+    const u = await verwaltungRepository.uebersicht();
+    expect(u.urlaubVorlage.fname).toBe("Urlaubsantrag_2026.pdf");
+    const ev = (await verlaufListe("verwaltung")).find((x) => x.aktion === "urlaubvorlage_hochgeladen");
+    expect(ev && ev.dateien).toEqual(["f-vorlage"]);
+  });
+
+  it("uebertragVerfallBuchen : tracé UNE fois — le 2ᵉ appel ne fait RIEN", async () => {
+    const r1 = await verwaltungRepository.uebertragVerfallBuchen({
+      jahr: 2026, betroffene: ["Daniel (3)"], akteur: "System" });
+    expect(r1.schonGebucht).toBe(false);
+    const r2 = await verwaltungRepository.uebertragVerfallBuchen({ jahr: 2026 });
+    expect(r2.schonGebucht, "jamais exécuté deux fois — marque anti-double").toBe(true);
+    const evs = (await verlaufListe("verwaltung")).filter((x) => x.aktion === "urlaub_uebertrag_verfallen");
+    expect(evs, "une seule trace pour 2026").toHaveLength(1);
+    expect(evs[0].details.jahr).toBe(2026);
+    expect(evs[0].details.betroffene).toEqual(["Daniel (3)"]);
+  });
+});
