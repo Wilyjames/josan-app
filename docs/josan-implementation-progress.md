@@ -12,7 +12,7 @@ Statuts : `NON VÉRIFIÉ` · `DÉJÀ OPÉRATIONNEL` · `PARTIELLEMENT OPÉRATION
 |---|------|--------|---------------|--------------------|-------------------|-----------|-------|----------|-----|-----------|
 | 1 | Audit technique du projet | TERMINÉ | audit jamais formalisé | résumé d'architecture, risques, inventaire | docs/josan-implementation-progress.md, docs/ARCHITEKTUR-AUDIT.md, docs/MISSION-BLOECKE.md | aucune | `npx vitest run` | 1744/1744 ✓ | 04.08.2026 | aucune fonction métier modifiée (consigne du bloc) |
 | 2 | Verlauf, dates et traçabilité | TERMINÉ | système central lib/verlauf.js (ts/akteur/vorher/nachher/grund/dateien), audits par domaine | champ rôle ; acteur de session ; traces Bestätigung/Anträge/Freigabe ; date complète Europe/Berlin au scan matériel ; archives anti-perte | lib/verlauf.js, lib/dates.js, lib/backup.js, legacy/App.jsx, modules/bestaetigung/repository.js, modules/antraege/repository.js, modules/verwaltung/repository.js, modules/demo/global.js, modules/material/components/MaterialVerfolgung.jsx+MaterialMaBereich.jsx (+3 fichiers de test) | aucune (KV ; event_log tables déjà en migration P1, dormant) | `npx vitest run` | 1751/1751 ✓ (+7 neufs) | 04.08.2026 | vrai KV : rolle prouvé en ligne puis sondes nettoyées (4 entrées LN intactes) |
-| 3 | Statuts des Schichten | NON VÉRIFIÉ | | | | | | | | |
+| 3 | Statuts des Schichten | TERMINÉ | les 8 statuts + statusWirkung (autorité), porte de confirmation, Durchführung, cascade Gelöscht, exclusions Lohn/AZK/Wochen/Statistik/Kraftstoff/Nachweis | trace du changement de statut (ancien/nouveau/responsable/date/heure/motif) ; listes LN trop strictes (excluaient l'Ausfall unbezahlt — n°55) | lib/planspur.js (neuf), legacy/App.jsx (setDay), modules/ln/logic.js (lnRelevant) + 2 fichiers de test | aucune | `npx vitest run` | 1755/1755 ✓ (+4) | 04.08.2026 | statuts INTACTS (n°53/54) ; LN : seul Storniert exclu (n°55) |
 | 4 | Einsatzplanung sans limite | NON VÉRIFIÉ | | | | | | | | |
 | 5 | Confirmation des Schichten | NON VÉRIFIÉ | | | | | | | | |
 | 6 | Team vom Vortag | NON VÉRIFIÉ | | | | | | | | |
@@ -85,3 +85,31 @@ débordement de la fenêtre vive (500) part en archives (`state:eventlog_archiv`
 lisible par `verlaufArchiv`), intégré backup/démo globale/Werksreset. Preuves :
 1751/1751 tests ; rolle constaté dans le vrai KV puis sondes retirées une à une
 (les 4 entrées LN du 27.07 intactes) ; console navigateur propre.
+
+### BLOC 3 — Statuts des Schichten · TERMINÉ le 04.08.2026
+
+**Ordres directs reçus pendant le bloc** : n°53 « ne touche pas au statut des
+schichten c est deja bon comme c est.. » ; n°54 « commence le block 3 ici sans
+modifier les statut de schicht deja existant. » ; n°55 « non a ausfallschicht
+bezahl ou unbezalht le ln ne doit pasetre exclu..l exclusion est juste pour les
+schicht storniert..dans les ausfallschicht l entreprise recoit les sous..si le
+ausfallschicht est unbezahlt..l entreprise recoit les sous..c est le mitarbeiter
+qui ne recevra rien » (texte complet du bloc : docs/MISSION-BLOECKE.md, BLOC 3).
+
+**Fait** : les statuts eux-mêmes n'ont PAS été touchés (statusWirkung, porte,
+Durchführung, cascade — intacts). Vérification module par module des
+exclusions storniert/gelöscht : Lohn (lohnVoll w.lohn), AZK/Nachweis
+(nachweis.js « storniert / gelöscht / non confirmé : dehors »), Wochenübersicht/
+Wochenbilanz/totaux (computeWeek filtre wirk.zaehlt), statistiques/rapports
+(geld.js/abschluss), Tank-Anfragen (wirk.fuel, prognose kraftstoff), matériel
+(stock = mouvements réels ; stornoMaterial rapatrie le matériel des Schichten
+mortes), Unterkünfte (aucune occupation automatique par Schicht), historique
+visible (plan + Lösch-Protokoll Datencenter), Baustelle annulée = cascade
+testée. Ausfall bezahlt : payé sans Zuschläge, marqué « Ausfall » (jamais
+prestation exécutée), pas de matériel ni Tank. Ausfall unbezahlt : jamais payé.
+COMPLÉTÉ (autour des statuts) : trace du changement de statut —
+lib/planspur.js `schichtStatusSpur` appelé par setDay (PlanEdit) : ancien→
+nouveau, responsable+rôle de session, date du jour, motif demandé au passage en
+storno ; et n°55 : `lnRelevant` dans ln/logic.js — les listes LN du Sakra/MA
+gardent les Ausfallschichten (bezahlt ET unbezahlt), seul Storniert sort
+(management.js le faisait déjà). Preuves : 1755/1755 tests (+4), build, deploy.

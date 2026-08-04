@@ -11,6 +11,7 @@ import { LANG, tt, ttFor, LANGS, setActiveLang, activeLocale } from "../i18n.js"
 import { supabase } from "../supabase.js";
 import { DAYS, DAYS_S, isoWeek, dateLabel, isoDay, weekTagFor, weekLabel, dayDate, revDate, today0, monthKey, monthLabel } from "../lib/dates.js";
 import { setVerlaufAkteur, logEreignis } from "../lib/verlauf.js";
+import { schichtStatusSpur } from "../lib/planspur.js";
 import { emLow, tsLabel, clean, isX, euro, parseHM, fmtH, initials, normTel, waLink, slug, uid, fmtCountdown } from "../lib/format.js";
 import { planNachricht, planNachrichtenAlle } from "../lib/planNachricht.js";
 import { DOKUMENT_REGELN, dokumentRegel, dokumentRegelLabel } from "../modules/verwaltung/logic.js";
@@ -1734,6 +1735,16 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       if(id&&!seen.has(id)){seen.add(id);melde(schichtAenderungNotif(id,baustelle,{wi,weekTag:week.tag,block:bi,tag:d}));}});};
   const setDay=(bi,d,f,v)=>{
     if(!nurLesen&&f==="status"){const D=week.blocks[bi]&&week.blocks[bi].days[d];
+      // Bloc 3 (mission 48) : CHAQUE changement de statut entre au Verlauf —
+      // ancien statut, nouveau statut, personne responsable (session, Bloc 2),
+      // date+heure, motif. Les statuts eux-mêmes restent intacts (n°53/54).
+      const alt=clean(D&&D.status)||"geplant";const neu=clean(v)||"geplant";
+      if(alt!==neu){
+        const grund=(!istStornoStatus(D&&D.status)&&istStornoStatus(v))
+          ?(window.prompt(tt("Grund für diesen Status? (kommt in den Verlauf)"))||null):null;
+        schichtStatusSpur({week,bi,d,alt,neu,grund})
+          .catch(err=>console.warn("[plan] Verlauf",err));
+      }
       if(!istStornoStatus(D&&D.status)&&istStornoStatus(v))meldeStorno(bi,d,v);}
     if(!nurLesen&&(f==="uhrzeit"||f==="tp")&&clean(v))meldeAenderung(bi,d);
     mut(w=>{w.blocks[bi].days[d][f]=v;});};

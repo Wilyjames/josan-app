@@ -5,7 +5,7 @@ import { describe, it, expect } from "vitest";
 import { emptyBlock } from "../../../lib/woche.js";
 import {
   lnKey, mapStatus, istSakra, istLnPflichtig, istLnZustaendig, sakraSchichten, maSchichten, lnEintraege, lnBilanz,
-  LN_STATUS_META, LN_QUELLE, LN_QUELLE_META, quelleVon,
+  LN_STATUS_META, LN_QUELLE, LN_QUELLE_META, quelleVon, lnRelevant,
 } from "../logic.js";
 import { seedeDemoLn, lnRepository } from "../repository.js";
 import { setDemo } from "../../../lib/storage.js";
@@ -262,5 +262,38 @@ describe("responsabilité LN (Wortlaut 24.07)", () => {
     const sas = [{ name: "Emil", funktion: "300 SAS" }, { name: "Anna", funktion: "100 SI" }];
     expect(istLnZustaendig(sas, "Emil")).toBe(true);   // aucun Sakra → toute l'équipe
     expect(istLnZustaendig(sas, "Anna")).toBe(true);
+  });
+});
+
+// ============================================================
+//  Wortlaut 55 (04.08) : « a ausfallschicht bezahl ou unbezalht le ln ne
+//  doit pas etre exclu..l exclusion est juste pour les schicht storniert..
+//  dans les ausfallschicht l entreprise recoit les sous »
+// ============================================================
+describe("Wortlaut 55 — seul Storniert sort du circuit LN", () => {
+  it("lnRelevant : Ausfall bezahlt/unbezahlt/offen dedans, Storniert dehors", () => {
+    const w = (st, zaehlt) => ({ status: st, wirk: { zaehlt } });
+    expect(lnRelevant(w("", true)), "Schicht normale").toBe(true);
+    expect(lnRelevant(w("Erfolgreich", true))).toBe(true);
+    expect(lnRelevant(w("Ausfallschicht bezahlt", true))).toBe(true);
+    expect(lnRelevant(w("Ausfallschicht unbezahlt", false)),
+      "unbezahlt : le MA ne reçoit rien, mais l'ENTREPRISE facture — LN dû").toBe(true);
+    expect(lnRelevant(w("Ausfallschicht", false)), "décision offen — LN dû").toBe(true);
+    expect(lnRelevant(w("Storniert", false)), "storniert — seul exclu").toBe(false);
+    expect(lnRelevant(null)).toBe(false);
+  });
+
+  it("sakraSchichten liste la journée Ausfall unbezahlt du Sakra (LN à fournir)", () => {
+    const data = mkData();
+    // Homburg (b2) reçoit un 2ᵉ jour : Ausfall unbezahlt, Sakra Ben.
+    const b2 = data.weeks[0].blocks[1];
+    b2.titles[3] = "Homburg";
+    b2.days[3] = { ...b2.days[3], uhrzeit: "08:00-16:00", kunde: "Fwd", status: "Ausfallschicht unbezahlt" };
+    b2.pers[0].perDay[3] = { funktion: "150 SA", gemeldet: "Ben", abgerechnet: "", auto: "" };
+    const liste = sakraSchichten(data, "Ben");
+    expect(liste.some((s) => s.status === "Ausfallschicht unbezahlt"),
+      "l'Ausfall unbezahlt apparaît chez le Sakra").toBe(true);
+    expect(liste.some((s) => s.status === "Storniert"),
+      "le Storniert reste dehors").toBe(false);
   });
 });

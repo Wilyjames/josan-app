@@ -23,10 +23,18 @@
 import { weekEinsaetze } from "../../lib/woche.js";
 import { isSakraFn } from "../../lib/lohn.js";
 import { dayDate } from "../../lib/dates.js";
-import { isX } from "../../lib/format.js";
+import { isX, clean } from "../../lib/format.js";
 
 /** Clé stable d'un LN dans state:ln (identique au legacy lnKey). */
 export const lnKey = (tag, bi, d) => `${tag}|${bi}|${d}`;
+
+/** Wortlaut 55 (04.08) : SEUL « Storniert » sort du circuit LN. Une
+ *  Ausfallschicht — bezahlt OU unbezahlt — reste LN-pflichtig : l'entreprise
+ *  reçoit les sous dans les deux cas ; « unbezahlt » ne parle que de la paie
+ *  du Mitarbeiter. statusWirkung reste intact (53/54) — ce filtre est LN-only,
+ *  aligné sur management.js (§08/§09 : « ≠ zaehlt, qui exempte à tort »). */
+export const lnRelevant = (e) =>
+  !!(e && ((e.wirk && e.wirk.zaehlt) || /^Ausfallschicht/i.test(clean(e.status))));
 
 // ------------------------------------------------------------
 //  Cycle v2 & mapping depuis le rec v1
@@ -124,15 +132,15 @@ export function istLnPflichtig(data, name) {
     for (const [, team] of byBt) {
       if (!istLnZustaendig(team, name)) continue;
       const mein = team.find((e) => e.name === name);
-      if (mein && mein.wirk && mein.wirk.zaehlt) return true;
+      if (lnRelevant(mein)) return true;
     }
     return false;
   });
 }
 
 /** Toutes les Schichten où CE Mitarbeiter est le Sakra désigné (le LN lui est
- *  demandé). Seules les Schichten zählenden comptent : pas de LN sans prestation
- *  (storniert / Ausfallschicht non payée exclus). Trié par date. */
+ *  demandé). Wortlaut 55 : seul Storniert est exclu du circuit LN — les
+ *  Ausfallschichten (bezahlt/unbezahlt) restent dedans. Trié par date. */
 export function sakraSchichten(data, name) {
   const out = [];
   (data && data.weeks || []).forEach((week, wi) => {
@@ -149,7 +157,7 @@ export function sakraSchichten(data, name) {
       // (le LN n'apparaissait alors chez personne).
       if (!istLnZustaendig(team, name)) continue;
       const sak = team.find((e) => e.name === name);
-      if (!(sak && sak.wirk && sak.wirk.zaehlt)) continue;
+      if (!lnRelevant(sak)) continue;
       const [bi, d] = k.split(":").map(Number);
       const dayCell = (week.blocks && week.blocks[bi] && week.blocks[bi].days[d]) || {};
       out.push({
@@ -173,7 +181,7 @@ export function sakraSchichten(data, name) {
 /** Source (b) — Schichten où CE Mitarbeiter participe SANS être le Sakra désigné
  *  de la Schicht : un MA non-Sakra peut lui aussi fournir le LN de son Schicht
  *  (les Schichten dont il EST le Sakra sont déjà couvertes par sakraSchichten).
- *  Mêmes règles : seules les Schichten zählenden, triées par date. */
+ *  Mêmes règles LN (Wortlaut 55 : seul Storniert exclu), triées par date. */
 export function maSchichten(data, name) {
   if (!data || !name) return [];
   const out = [];
@@ -193,7 +201,7 @@ export function maSchichten(data, name) {
       // 2ᵉ Sakra et les équipes SANS Sakra apparaîtraient DEUX fois (déjà
       // listés par sakraSchichten, qui couvre désormais tous les responsables).
       if (istLnZustaendig(team, name)) continue;
-      if (!(mine.wirk && mine.wirk.zaehlt)) continue;
+      if (!lnRelevant(mine)) continue;
       const [bi, d] = k.split(":").map(Number);
       const dayCell = (week.blocks && week.blocks[bi] && week.blocks[bi].days[d]) || {};
       out.push({

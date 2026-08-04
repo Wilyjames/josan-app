@@ -679,3 +679,42 @@ Respecte au minimum les rôles suivants :
    verwaltung, material, lnb/LN-Management) plus Mitarbeiter et le canal
    SAKRA. La section Permissions de docs/MISSION-BLOECKE.md est amendée
    en conséquence (l'original reste cité ici, mot à mot).]
+
+« ne touche pas au statut des schichten c est deja bon comme c est.. » (04.08.2026)
+
+[→ (53) LES STATUTS DES SCHICHTEN NE SONT PAS TOUCHÉS.
+   Le système actuel (statusWirkung dans lib/lohn.js + porte de
+   confirmation + Durchführung + cascade Gelöscht) est validé par
+   Wilfrid TEL QUEL. Le BLOC 3 de la mission se traite donc en pure
+   vérification : ne rien reprogrammer, exécuter les tests, noter les
+   preuves, marquer le bloc, passer au suivant. Aucun ajout — même pas
+   « d'amélioration » — sur ce système sans nouvel ordre.]
+
+« commence le block 3 ici sans modifier les statut de schicht deja existant. »
+(04.08.2026 — suivi du texte complet du BLOC 3 : exclusions storniert/gelöscht
+de Lohn/AZK/Wochenübersicht/Wochenbilanz/statistiques/LN/Tank-Anfragen/matériel/
+Unterkünfte actives/rapports/calculs/totaux/autres modules ; historique visible
+aux personnes autorisées ; Baustelle annulée = toutes ses Schichten suivent ;
+règles Ausfallschicht bezahlt/unbezahlt ; changement de statut → modules
+dépendants actualisés + Verlauf avec ancien statut/nouveau statut/personne
+responsable/date/heure/motif — le texte intégral est déjà dans
+docs/MISSION-BLOECKE.md, BLOC 3.)
+
+[→ (54) BLOC 3 = EXÉCUTER, MAIS SANS TOUCHER AUX STATUTS EUX-MÊMES.
+   Précise le (53) : le catalogue et la sémantique des statuts existants
+   (statusWirkung, porte de confirmation, Durchführung, cascade) restent
+   INTACTS — pas de nouveau statut, pas de changement de sens. Le bloc 3
+   se fait quand même en entier : vérifier chaque exclusion citée, module
+   par module, et compléter ce qui manque AUTOUR des statuts (p. ex. la
+   trace du changement de statut dans le Verlauf).]
+
+« non a ausfallschicht  bezahl  ou unbezalht le ln ne doit pasetre exclu..l exclusion est juste pour les schicht storniert..dans les ausfallschi9cht l entreprise recoit les sous..si le ausfallschicht est unbezahlt..l entreprise recoit les sous..c est le mitarbeiter qui ne recevra rien » (04.08.2026)
+
+[→ (55) LN ET AUSFALLSCHICHTEN — SEUL STORNIERT EST EXCLU DU LN.
+   Une Ausfallschicht (bezahlt OU unbezahlt) reste dans le circuit
+   Leistungsnachweis : l'ENTREPRISE reçoit les sous dans les deux cas.
+   « bezahlt/unbezahlt » ne parle que de la paie du MITARBEITER —
+   unbezahlt = le MA ne reçoit rien (lohn:false, déjà correct), mais le
+   LN part quand même et l'entreprise facture. Corriger tout filtre LN
+   qui écarte les Ausfallschichten ; l'exclusion LN ne vise que
+   Storniert (et gelöscht). statusWirkung reste INTACT (53/54).]
