@@ -12,7 +12,23 @@ const SPIEGEL_AUS=(k)=>k.startsWith("file:")||k.startsWith("foto:")||k.startsWit
 const spiegel=(k,json)=>{if(SPIEGEL_AUS(k))return;try{localStorage.setItem("spiegel:"+k,json);}catch{/* quota plein → tant pis */}};
 const spiegelLesen=(k,fb)=>{if(SPIEGEL_AUS(k))return fb;
   try{const v=localStorage.getItem("spiegel:"+k);return v!=null?withFallback(JSON.parse(v),fb):fb;}catch{return fb;}};
-export async function sGet(key,fb){
+// ============================================================
+//  DÉMO GLOBALE (Wortlaut 42, Bloc 6.2) : « quand le master la branche,
+//  tout ceux qui se connectent sont automatiquement dans une version démo
+//  et tout ce qu'ils font ne compte pas ». Mécanique : un préfixe demo:
+//  devant chaque clé d'exploitation — les écritures partent dans un monde
+//  parallèle EN LIGNE (partagé entre tous), le réel reste intact.
+//  Les comptes, invitations et préférences d'interface restent réels.
+// ============================================================
+let GLOBAL_DEMO=false;
+export function setGlobalDemo(v){GLOBAL_DEMO=!!v;}
+export function istGlobalDemo(){return GLOBAL_DEMO;}
+const GLOBAL_DEMO_PREFIX="demo:";
+const inDemoWelt=(key)=>GLOBAL_DEMO&&/^(state:|plan:|app:stammdaten$|chat:|file:|backup:)/.test(key)
+  &&!key.startsWith(GLOBAL_DEMO_PREFIX);
+const echteKey=(key)=>inDemoWelt(key)?GLOBAL_DEMO_PREFIX+key:key;
+
+export async function sGet(rohKey,fb){const key=echteKey(rohKey);
   if(DEMO)return withFallback(MEM[key],fb);
   if(HAS_WS){
     try{const r=await window.storage.get(key,true);
@@ -58,7 +74,7 @@ function meldeSchreiben(key){
   }
 }
 
-export async function sSet(key,val){MEM[key]=val;
+export async function sSet(rohKey,val){const key=echteKey(rohKey);MEM[key]=val;
   if(DEMO){meldeSchreiben(key);return;}
   if(HAS_WS){
     const json=JSON.stringify(val);

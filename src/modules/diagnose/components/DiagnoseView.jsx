@@ -14,6 +14,9 @@ import { tt, activeLocale } from "../../../i18n.js";
 import { C } from "../../../styles.js";
 import { MEM, DEMO, MODE, dualSchreiben } from "../../../lib/storage.js";
 import { useLeitstand } from "../../kraftstoff/hooks.js";
+// Bloc 6 (Wortlaut 41/42) : les deux interrupteurs du master.
+import { istGlobalDemo } from "../../../lib/storage.js";
+import { globalDemoAktivieren, globalDemoDeaktivieren, werksReset, WERKSRESET_BACKUP_KEY } from "../../demo/global.js";
 import { useVerwaltung } from "../../verwaltung/hooks.js";
 import { useUnbestaetigt } from "../../bestaetigung/hooks.js";
 import { belegFehlt } from "../../kraftstoff/logic.js";
@@ -314,8 +317,54 @@ export default function DiagnoseView(props) {
     finally { setBkBusy(false); }
   };
 
+  const [busy6, setBusy6] = useState(false);
+  const demoAn = istGlobalDemo();
+  const demoSchalten = async () => {
+    setBusy6(true);
+    try {
+      if (demoAn) { await globalDemoDeaktivieren("Administrator", "master"); toast && toast(tt("Globale Demo AUS — alle sind zurück im echten Betrieb.")); }
+      else {
+        if (!window.confirm(tt("Globale Demo EINSCHALTEN? Alle Benutzer arbeiten dann in einer Kopie — nichts zählt im echten Betrieb."))) { setBusy6(false); return; }
+        const r = await globalDemoAktivieren("Administrator", "master");
+        toast && toast(tt("Globale Demo AN — Momentaufnahme erstellt") + ` (${r.kopiert})`);
+      }
+      setBump((b) => b + 1);
+    } catch (e) { toast && toast(e.message, "err"); }
+    setBusy6(false);
+  };
+  const resetStarten = async () => {
+    if (!window.confirm(tt("SORTIE D'USINE: Alle Test-Eingaben werden gelöscht (Plan, Bestätigungen, LN, Belege, Chats, Protokolle). Stammdaten, Fuhrpark, Lager, Unterkünfte und Konten BLEIBEN. Vorher wird ein vollständiges Backup angelegt. Fortfahren?"))) return;
+    if (!window.confirm(tt("Wirklich sicher? Der Werksreset ist über das Backup umkehrbar, aber die App startet danach leer."))) return;
+    setBusy6(true);
+    try {
+      const r = await werksReset("Administrator", "master");
+      toast && toast(tt("Werksreset ausgeführt ✓ — Backup:") + " " + r.backup);
+      setBump((b) => b + 1);
+    } catch (e) { toast && toast(e.message, "err"); }
+    setBusy6(false);
+  };
+
   return (
     <div className="diagnose">
+      {/* Bloc 6 (Wortlaut 41/42) : les interrupteurs du master. */}
+      <section className="sec">
+        <div className="sec-h"><span className="sec-n">🎛</span>
+          <span className="sec-t">{tt("MASTER-SCHALTER")}</span></div>
+        <div className="sec-b">
+          <div className="drow">
+            <span className="b w150">🧪 {tt("Globale Demo")}</span>
+            <span className="grow fns">{tt("Eingeschaltet arbeiten ALLE Benutzer in einer Online-Kopie (Momentaufnahme des echten Bestands) — nichts davon zählt. Ausgeschaltet ist der echte Betrieb unberührt zurück.")}</span>
+            <button className={"btn-mini" + (demoAn ? " red" : "")} disabled={busy6} onClick={demoSchalten}>
+              {demoAn ? tt("Demo AUSSCHALTEN") : tt("Demo einschalten")}</button>
+          </div>
+          <div className="drow">
+            <span className="b w150">🏭 {tt("Sortie d'usine")}</span>
+            <span className="grow fns">{tt("Werksreset: Test-Eingaben weg, Referenz-Daten (Mitarbeiter, Funktionen, Fuhrpark, Lager, Unterkünfte, Konten, Einstellungen) bleiben. Vollbackup vorher:")} {WERKSRESET_BACKUP_KEY}</span>
+            <button className="btn-mini red" disabled={busy6 || demoAn} title={demoAn ? tt("Erst die Demo ausschalten") : ""}
+              onClick={resetStarten}>{tt("Werksreset ausführen")}</button>
+          </div>
+        </div>
+      </section>
       {/* En-tête : santé globale */}
       <section className="sec">
         <div className="sec-h">

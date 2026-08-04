@@ -63,6 +63,9 @@ import { parseWorkbook, exportWorkbook, parseRegister, exportBaukastenExcel } fr
 import { AUSGABE_TYPEN, FIN_DEF, normFin, KM_EINHEIT, KM_KAT, isRegStorno, buildGeld, calcFuelWeek, kostenmodellRechnen } from "../lib/geld.js";
 import { baustellenLoeschplan, baustelleSidecarsLoeschen } from "../lib/baustelleCascade.js";
 import { VERTRAGSARTEN, STEUERKLASSEN } from "../lib/vertrag.js";
+// Bloc 6 (Wortlaut 41/42) : les deux interrupteurs du master.
+import { setGlobalDemo } from "../lib/storage.js";
+import { globalDemoStatus } from "../modules/demo/global.js";
 
 
 const {useState,useMemo,useRef,useEffect,useCallback}=React;
@@ -378,7 +381,11 @@ export default function App({account,onSignOut}={}){
     seedeDemoDiagnose(); // CORRECTION 3 : journal System-Health non vide (1 warning mémoire + 2 anomalies/Fehler)
   },[account,data]);
 
+  const[demoGlobal,setDemoGlobalS]=useState(false);
   useEffect(()=>{if(DEMO){setLoaded(true);return;}(async()=>{
+    // Wortlaut 42 : le drapeau de la démo globale se lit AVANT tout —
+    // s'il est levé, chaque clé lue ensuite vient du monde parallèle.
+    try{const gf=await globalDemoStatus();setGlobalDemo(!!gf.aktiv);setDemoGlobalS(!!gf.aktiv);}catch{/* boot */}
     let idx=await planungRepository.listWeeks();
     if((!idx||!idx.length)&&typeof window!=="undefined"&&window.__SEED__){
       try{const S=window.__SEED__;
@@ -452,6 +459,9 @@ export default function App({account,onSignOut}={}){
       await Promise.all([
         lade("app:stammdaten",sd=>setData(d=>d?{...d,stammdaten:normSd(sd)}:d),null,normSd),
         lade("state:antraege",setAntraegeS,[]),lade("state:hinweise",setHinweiseS,{}),
+        (async()=>{if(tout||key==="app:demoglobal"){
+          try{const gf=await globalDemoStatus();
+            setGlobalDemo(!!gf.aktiv);setDemoGlobalS(!!gf.aktiv);}catch{/* réseau */}}})(),
         lade("state:conf",setConfS,{}),lade("state:wa",setWaStateS,{}),
         // La porte de confirmation relit ses deux cartes à chaque cycle —
         // une confirmation donnée sur un autre appareil doit compter ICI.
@@ -627,6 +637,11 @@ export default function App({account,onSignOut}={}){
       <div className="boot-sub">{tt("wird geladen")}</div>
     </div></div>;
 
+  // Wortlaut 42 : quand la démo globale est branchée, TOUT LE MONDE le voit.
+  const demoBanner=demoGlobal?<div style={{position:"fixed",top:0,left:0,right:0,zIndex:9999,
+    background:"#B45A1B",color:"#fff",textAlign:"center",fontWeight:700,fontSize:13,
+    padding:"4px 8px",letterSpacing:.5}}>🧪 {tt("GLOBALE DEMO — nichts hier zählt im echten Betrieb. Der Master schaltet sie im System-Health-Cockpit ab.")}</div>:null;
+
   const shared={data,wi,setWi,antraege,setAntraege,hinweise,setHinweise,conf,setConf,waState,setWaState,
     msgs,setMsgs,lohn,setLohn,fin,setFin,fuelwk,setFuelwk,lohnAb,setLohnAb,abschluss,setAbschluss,
     qualis,setQualis,rechnreg,setRechnreg,lnState,setLnState,ist,setIst,verf,setVerf,
@@ -638,7 +653,7 @@ export default function App({account,onSignOut}={}){
 
   // Connecté via un compte, mais AUCUNE donnée en base → import (Disposition) ou patienter (Mitarbeiter)
   if(account&&!data)
-    return(<div className="app-bg"><style>{css}</style>
+    return(<div className="app-bg"><style>{css}</style>{demoBanner}
       <div style={{minHeight:"100svh",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:14,padding:24,textAlign:"center",fontFamily:"Inter, sans-serif"}}>
         <div style={{fontWeight:900,fontSize:20}}>{tt("Noch keine Daten")}</div>
         {account.role==="disposition"?<>
@@ -652,10 +667,10 @@ export default function App({account,onSignOut}={}){
   // Auto-connexion en cours (données présentes, session en attribution).
   // Exception : la page de CHOIX DU PROFIL (multi-profils) s'affiche sans session.
   if(account&&!session&&screen!=="profilwahl")
-    return(<div className="app-bg"><style>{css}</style>
+    return(<div className="app-bg"><style>{css}</style>{demoBanner}
       <div style={{minHeight:"100svh",display:"flex",alignItems:"center",justifyContent:"center",color:"#8894A2",fontFamily:"Inter, sans-serif"}}>{tt("Lädt …")}</div></div>);
 
-  return(<div className={"app-bg"+(demoOn?" demoact":"")}><style>{css}</style>
+  return(<div className={"app-bg"+(demoOn?" demoact":"")}><style>{css}</style>{demoBanner}
     {/* P8 : le bandeau hors ligne, au-dessus de tout — une file d'attente
         invisible est presque aussi mauvaise qu'une perte. */}
     <OfflineLeiste/>
