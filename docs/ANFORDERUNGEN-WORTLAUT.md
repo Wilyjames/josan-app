@@ -1220,6 +1220,20 @@ Lohn (automatisch)→Konditionen pour ÜZ/NZ/SZ/FZ % ; →Büro pour Fixgehalt/S
    DOCUMENTÉE (lignes, damier, AZK-Ist) — seul l'argent ne suit pas,
    même mécanique que le Krank Teilzeit d'aujourd'hui.]
 
+« et ce nest plus neccessaire d importer le einsatzplann la disposition se fait directemnt de l application » (06.08.2026)
+
+[→ (105) L'EXCEL N'EST PLUS LA PORTE D'ENTRÉE — L'APP EST LA SOURCE.
+   La Disposition se fait DIRECTEMENT dans l'application : les trois
+   écrans qui exigeaient un import Excel pour commencer proposent
+   désormais la création directe — (a) l'écran « Noch keine Daten »
+   (compte Disposition, base vierge) : bouton « Direkt in der App
+   starten » qui crée la semaine courante et reprend/initialise les
+   Stammdaten ; (b) la bannière globale « Noch keine Woche angelegt »
+   (Admin/GF) : « Woche anlegen » mène à la planification ; (c) l'état
+   vide de la Planung garde son « Woche anlegen » (date = lundi).
+   L'import Excel RESTE disponible partout comme option (« optional »),
+   plus jamais comme condition.]
+
 [→ (69) MITARBEITERVERLAUF-PDF — REPROCHE PUIS RÉTRACTATION.
    Wilfrid a d'abord reproché que le PDF du Mitarbeiterverlaufs sorte
    encore sur l'ancien gabarit, puis a RETIRÉ sa remarque : « c'était

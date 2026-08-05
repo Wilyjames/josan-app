@@ -637,6 +637,18 @@ export default function App({account,onSignOut}={}){
       const nd={weeks,stammdaten:d?.stammdaten||demoData().stammdaten};persistAll(nd);
       setWi(weeks.findIndex(x=>x.tag===w.tag));return nd;});
     return created;};
+  // n°105 : « ce n'est plus nécessaire d'importer le Einsatzplan — la
+  // Disposition se fait directement dans l'application. » Le démarrage à
+  // vide : la semaine COURANTE est créée, les Stammdaten existants (ou
+  // vierges) sont repris — l'Excel reste une option, plus une condition.
+  const leerStarten=async()=>{
+    const m=new Date();m.setDate(m.getDate()-((m.getDay()+6)%7));m.setHours(0,0,0,0);
+    const w={tag:weekTagFor(m),monday:m.toISOString(),blocks:[]};
+    const sdRoh=await sGet("app:stammdaten",null);
+    const nd={weeks:[w],stammdaten:normSd(sdRoh||{mitarbeiter:[]})};
+    await persistAll(nd);setData(nd);setWi(0);
+    toast(tt("Woche angelegt — die Planung kann direkt in der App beginnen."));
+  };
   const copyWeek=(srcI)=>{setData(d=>{const src=d.weeks[srcI];const m=revDate(src.monday);if(!m)return d;
     const nmon=new Date(m);nmon.setDate(m.getDate()+7);
     const tag=weekTagFor(nmon);
@@ -760,8 +772,10 @@ export default function App({account,onSignOut}={}){
       <div style={{minHeight:"100svh",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:14,padding:24,textAlign:"center",fontFamily:"Inter, sans-serif"}}>
         <div style={{fontWeight:900,fontSize:20}}>{tt("Noch keine Daten")}</div>
         {account.role==="disposition"?<>
-          <div style={{color:"#7E8B9C",maxWidth:340,fontSize:14,lineHeight:1.5}}>{tt("Bitte einen Einsatzplan importieren, um zu starten.")}</div>
-          <button className="btn-prim" style={{maxWidth:240}} onClick={()=>fileRef.current.click()}>{tt("Excel importieren")}</button>
+          {/* n°105 : la Disposition commence DANS l'app — l'Excel est une option. */}
+          <div style={{color:"#7E8B9C",maxWidth:340,fontSize:14,lineHeight:1.5}}>{tt("Die Disposition beginnt direkt in der App: Woche anlegen, Mitarbeiter erfassen, planen. Ein Excel-Import bleibt optional.")}</div>
+          <button className="btn-prim" style={{maxWidth:240}} onClick={leerStarten}>➕ {tt("Direkt in der App starten")}</button>
+          <button className="btn-ghost" style={{maxWidth:240}} onClick={()=>fileRef.current.click()}>{tt("Excel importieren (optional)")}</button>
         </>:<div style={{color:"#7E8B9C",maxWidth:340,fontSize:14,lineHeight:1.5}}>{tt("Dein Plan ist noch nicht verfügbar. Bitte später erneut versuchen.")}</div>}
         {onSignOut&&<button className="linkbtn" onClick={onSignOut}>{tt("Abmelden")}</button>}
       </div>
@@ -1182,9 +1196,12 @@ function Dispo(props){
           go(v);
           if(v==="plan"&&z&&z.bi!=null)setPlanZiel({bi:z.bi,weekTag:z.weekTag||null,t:Date.now()});}}/>}
       <div className="content">
+        {/* n°105 : la Disposition se fait DIRECTEMENT dans l'app — créer une
+            semaine est le chemin premier, l'Excel une simple option. */}
         {!data.weeks.length&&(drole==="master"||drole==="chefin")&&<div className="import-banner no-print">
-          <span>📥 {tt("Noch kein Einsatzplan geladen — importiere deine Excel-Datei, um zu starten.")}</span>
-          <button className="btn-prim" style={{width:"auto"}} onClick={props.onImport}>{tt("Excel importieren")}</button></div>}
+          <span>🗓 {tt("Noch keine Woche angelegt — die Disposition beginnt direkt in der App.")}</span>
+          <button className="btn-prim" style={{width:"auto"}} onClick={()=>go("plan")}>➕ {tt("Woche anlegen")}</button>
+          <button className="btn-ghost" onClick={props.onImport}>{tt("Excel importieren (optional)")}</button></div>}
         {view==="cockpit"&&<Cockpit {...props} goto={(v,i)=>{if(i!=null)setWi(i);go(v);}}/>}
         {view==="monat"&&<MonatView {...props}/>}
         {view==="plan"&&<PlanEdit {...props} week={week} planZiel={planZiel}/>}
@@ -1634,7 +1651,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     <div className="row2" style={{maxWidth:380,margin:"0 auto"}}>
       <input type="date" className="inp" value={newMon} onChange={e=>setNewMon(e.target.value)}/>
       <button className="btn-prim" disabled={!newMon} onClick={()=>addWeek(newMon)&&toast(tt("Woche angelegt"))}>{tt("Woche anlegen")}</button></div>
-    <div className="hint" style={{marginTop:12}}>{tt("Datum = Montag. Oder Excel importieren.")}</div></Empty>);
+    <div className="hint" style={{marginTop:12}}>{tt("Datum = Montag. Die Planung geschieht direkt in der App — ein Excel-Import bleibt optional.")}</div></Empty>);
 
   const E=weekEinsaetze(week);
   const withE=[...new Set(E.map(e=>e.name))];
