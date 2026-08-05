@@ -53,9 +53,12 @@ Deno.serve(async (req) => {
 
     // Rôles Disposition valides (multi-profils inclus). Doit rester aligné avec
     // DISPO_ALLOW côté client (roles.js).
+    // 06.08 (n°108) : + "projektmanager" — son absence faisait échouer
+    // l'attribution du rôle avec « Anfrage fehlgeschlagen » côté Konten.
     const ALLOWED = [
       "master", "chefin", "teamleiter", "einsatzleiter", "statistiker",
       "lohn", "kraftstoff", "fuhrpark", "verwaltung", "material", "lnb",
+      "projektmanager",
     ];
 
     // --- LISTE ---
