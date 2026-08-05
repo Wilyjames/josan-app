@@ -134,6 +134,25 @@ function demoListe() {
   if (!demoStore) demoStore = demoSeed(new Date());
   return demoStore;
 }
+
+/** n°94 (06.08) : « même dans la démo les notifications ne fonctionnent pas ».
+ *  LA CAUSE : le banc de démo se charge de DEUX façons.
+ *   · interrupteur Master/Chefin → DEMO=true → backend 'demo' (mémoire,
+ *     seedé) : la cloche vivait.
+ *   · bouton « Demo laden » depuis un compte réel → DEMO reste FALSE →
+ *     backend 'kv' → la cloche lisait state:notifv2 (vide) et
+ *     state:hinweise (vide) : CLOCHE VIDE, alors que tout le reste de la
+ *     démo était rempli.
+ *  Ce seed écrit les MÊMES notifications dans le sidecar v2 — la cloche de
+ *  chaque profil et de chaque Mitarbeiter est donc pleine dans les deux
+ *  mondes. Le statut lu/accusé repart à zéro (sinon d'anciens « lu »
+ *  masqueraient le seed neuf). */
+export async function seedeDemoNotifications(jetztD = new Date()) {
+  await sSet(KV_NOTIF_V2_KEY, demoSeed(jetztD));
+  await sSet(KV_STATUS_KEY, {});
+  demoStore = demoSeed(jetztD); // le backend mémoire repart sur le même contenu
+  try { queryClient.invalidateQueries({ queryKey: ["notifications"] }); } catch { /* hors React */ }
+}
 // Push démo : endpoints "abonnés" en mémoire (le banc de recette montre le
 // flux opt-in complet sans navigateur push ni serveur).
 let demoPush = new Map();

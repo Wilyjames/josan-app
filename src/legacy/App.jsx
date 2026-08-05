@@ -37,7 +37,7 @@ import { planungRepository } from "../data/repositories/planung.js";
 import { queryClient } from "../data/queryClient.js";
 import { useQuery } from "@tanstack/react-query";
 import { NotificationBell, PushOptIn } from "../modules/notifications/index.js";
-import { notificationsRepository } from "../modules/notifications/repository.js";
+import { notificationsRepository, seedeDemoNotifications } from "../modules/notifications/repository.js";
 import { stornoNotifikationen, materialGeplantNotif, istStornoStatus, schichtZuweisungNotif, schichtAenderungNotif, baustelleGeloeschtNotif } from "../modules/notifications/ereignisse.js";
 import { sicheresZiel } from "../modules/notifications/logic.js";
 import { useBestaetigung, useUnbestaetigt, SchichtBestaetigung, GanzeWocheLeiste, UnbestaetigtBoard, seedeDemoBestaetigung, bestaetigungRepository, sKey as bstKey, schnappschuss as bstSchnappschuss, alleSchichtenVon as bstAlleSchichten } from "../modules/bestaetigung/index.js";
@@ -433,6 +433,7 @@ export default function App({account,onSignOut}={}){
     seedeDemoFahrgemeinschaft(); // n°92 : 2 Fahrten (Fahrer, Plätze, Mitfahrer, Ziel — Bloc 25)
     seedeDemoBuero(); // n°92 : Büro-Tage (2 geprüft → Nachweis n°71, 1 offen)
     seedeDemoLnKlaerung(d.weeks[0]&&d.weeks[0].tag); // n°92 : Klärung LN offen + close (Durchführung-Board)
+    seedeDemoNotifications(); // n°94 : LA CLOCHE — 12 notifs Dispo (routées) + notifs MA
   },[account,data]);
 
   const[demoGlobal,setDemoGlobalS]=useState(false);
@@ -724,6 +725,9 @@ export default function App({account,onSignOut}={}){
     seedeDemoFahrgemeinschaft(); // n°92 : 2 Fahrten (Fahrer, Plätze, Mitfahrer, Ziel — Bloc 25)
     seedeDemoBuero(); // n°92 : Büro-Tage (2 geprüft → Nachweis n°71, 1 offen)
     seedeDemoLnKlaerung(d.weeks[0]&&d.weeks[0].tag); // n°92 : Klärung LN offen + close (Durchführung-Board)
+    // n°94 : sans ce seed, la cloche restait VIDE quand la démo est chargée
+    // depuis un compte réel (backend kv) — le trou signalé par Wilfrid.
+    seedeDemoNotifications();
     toast("Demo geladen — alle Rollen & Szenarien aktiv (Rollen-PINs 1111–7777, Master 2026)");};
 
   if(!loaded)return<div className="boot"><style>{css}</style>
