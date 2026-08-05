@@ -1,6 +1,14 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Grund angeben": "Indiquer un motif",
+    "EINSATZ FREIGEBEN — GENEHMIGTER URLAUB TRIFFT GEPLANTE SCHICHT": "LIBÉRER L'AFFECTATION — UN CONGÉ ACCORDÉ TOUCHE UNE SCHICHT PLANIFIÉE",
+    "Der Urlaub ist genehmigt (Verwaltung, Tage abgezogen). Ob der Mitarbeiter WIRKLICH aus seinen geplanten Schichten geht, entscheidet die Einsatzleitung — sie weiß, ob die Baustelle ohne ihn hält. Bis dahin bleibt die Schicht unverändert stehen.": "Le congé est accordé (Verwaltung, jours décomptés). Que le collaborateur quitte VRAIMENT ses Schichten planifiées, c'est l'Einsatzleitung qui en décide — elle seule sait si le chantier tient sans lui. D'ici là, la Schicht reste en l'état.",
+    "Nichts offen — alle Konflikte sind entschieden.": "Rien en attente — tous les conflits sont tranchés.",
+    "Grund (bei Ablehnung Pflicht) …": "Motif (obligatoire en cas de refus) …",
+    "✓ Freigeben — er geht aus der Schicht": "✓ Libérer — il quitte la Schicht",
+    "✕ Ablehnen — Schicht bleibt": "✕ Refuser — la Schicht reste",
+    "Entscheidung: Einsatzleitung": "Décision : Einsatzleitung",
     "aus Vertrag": "du contrat",
     "Ein anderes Gerät hat gerade gespeichert — deine Ansicht wird aktualisiert.": "Un autre appareil vient d'enregistrer — ton écran est mis à jour.",
     "Wirklich löschen?": "Vraiment supprimer ?",
@@ -3078,6 +3086,14 @@ export default {
     "#2F6B33": "#2F6B33"
   },
   "en": {
+    "Grund angeben": "State a reason",
+    "EINSATZ FREIGEBEN — GENEHMIGTER URLAUB TRIFFT GEPLANTE SCHICHT": "RELEASE THE ASSIGNMENT — APPROVED LEAVE HITS A PLANNED SHIFT",
+    "Der Urlaub ist genehmigt (Verwaltung, Tage abgezogen). Ob der Mitarbeiter WIRKLICH aus seinen geplanten Schichten geht, entscheidet die Einsatzleitung — sie weiß, ob die Baustelle ohne ihn hält. Bis dahin bleibt die Schicht unverändert stehen.": "The leave is approved (Verwaltung, days deducted). Whether the employee ACTUALLY leaves the planned shifts is the Einsatzleitung's call — only they know if the site holds without him. Until then the shift stands unchanged.",
+    "Nichts offen — alle Konflikte sind entschieden.": "Nothing pending — every conflict has been decided.",
+    "Grund (bei Ablehnung Pflicht) …": "Reason (required if refused) …",
+    "✓ Freigeben — er geht aus der Schicht": "✓ Release — he leaves the shift",
+    "✕ Ablehnen — Schicht bleibt": "✕ Refuse — the shift stands",
+    "Entscheidung: Einsatzleitung": "Decision: Einsatzleitung",
     "aus Vertrag": "from contract",
     "Ein anderes Gerät hat gerade gespeichert — deine Ansicht wird aktualisiert.": "Another device just saved — your view is being refreshed.",
     "Wirklich löschen?": "Really delete?",
@@ -6155,6 +6171,14 @@ export default {
     "problem": "problem"
   },
   "tr": {
+    "Grund angeben": "Bir gerekçe belirtin",
+    "EINSATZ FREIGEBEN — GENEHMIGTER URLAUB TRIFFT GEPLANTE SCHICHT": "GÖREVİ SERBEST BIRAK — ONAYLI İZİN PLANLI VARDİYAYA DENK GELİYOR",
+    "Der Urlaub ist genehmigt (Verwaltung, Tage abgezogen). Ob der Mitarbeiter WIRKLICH aus seinen geplanten Schichten geht, entscheidet die Einsatzleitung — sie weiß, ob die Baustelle ohne ihn hält. Bis dahin bleibt die Schicht unverändert stehen.": "İzin onaylandı (Verwaltung, günler düşüldü). Çalışanın planlı vardiyalarından GERÇEKTEN çıkıp çıkmayacağına Einsatzleitung karar verir — şantiyenin onsuz idare edip etmeyeceğini yalnızca o bilir. O ana kadar vardiya olduğu gibi kalır.",
+    "Nichts offen — alle Konflikte sind entschieden.": "Bekleyen yok — tüm çakışmalar karara bağlandı.",
+    "Grund (bei Ablehnung Pflicht) …": "Gerekçe (reddedilirse zorunlu) …",
+    "✓ Freigeben — er geht aus der Schicht": "✓ Serbest bırak — vardiyadan çıkıyor",
+    "✕ Ablehnen — Schicht bleibt": "✕ Reddet — vardiya kalıyor",
+    "Entscheidung: Einsatzleitung": "Karar: Einsatzleitung",
     "aus Vertrag": "sözleşmeden",
     "Ein anderes Gerät hat gerade gespeichert — deine Ansicht wird aktualisiert.": "Başka bir cihaz az önce kaydetti — görünümün yenileniyor.",
     "Wirklich löschen?": "Gerçekten silinsin mi?",
@@ -9232,6 +9256,14 @@ export default {
     "#2F6B33": "#2F6B33"
   },
   "pl": {
+    "Grund angeben": "Podaj powód",
+    "EINSATZ FREIGEBEN — GENEHMIGTER URLAUB TRIFFT GEPLANTE SCHICHT": "ZWOLNIJ PRZYDZIAŁ — ZATWIERDZONY URLOP KOLIDUJE Z PLANOWANĄ ZMIANĄ",
+    "Der Urlaub ist genehmigt (Verwaltung, Tage abgezogen). Ob der Mitarbeiter WIRKLICH aus seinen geplanten Schichten geht, entscheidet die Einsatzleitung — sie weiß, ob die Baustelle ohne ihn hält. Bis dahin bleibt die Schicht unverändert stehen.": "Urlop jest zatwierdzony (Verwaltung, dni odliczone). O tym, czy pracownik NAPRAWDĘ opuści zaplanowane zmiany, decyduje Einsatzleitung — tylko ona wie, czy budowa poradzi sobie bez niego. Do tego czasu zmiana pozostaje bez zmian.",
+    "Nichts offen — alle Konflikte sind entschieden.": "Nic w toku — wszystkie konflikty rozstrzygnięte.",
+    "Grund (bei Ablehnung Pflicht) …": "Powód (wymagany przy odmowie) …",
+    "✓ Freigeben — er geht aus der Schicht": "✓ Zwolnij — opuszcza zmianę",
+    "✕ Ablehnen — Schicht bleibt": "✕ Odmów — zmiana zostaje",
+    "Entscheidung: Einsatzleitung": "Decyzja: Einsatzleitung",
     "aus Vertrag": "z umowy",
     "Ein anderes Gerät hat gerade gespeichert — deine Ansicht wird aktualisiert.": "Inne urządzenie właśnie zapisało — Twój widok zostanie odświeżony.",
     "Wirklich löschen?": "Naprawdę usunąć?",
@@ -12309,6 +12341,14 @@ export default {
     "#2F6B33": "#2F6B33"
   },
   "ro": {
+    "Grund angeben": "Indicați un motiv",
+    "EINSATZ FREIGEBEN — GENEHMIGTER URLAUB TRIFFT GEPLANTE SCHICHT": "ELIBEREAZĂ REPARTIZAREA — CONCEDIU APROBAT PESTE O TURĂ PLANIFICATĂ",
+    "Der Urlaub ist genehmigt (Verwaltung, Tage abgezogen). Ob der Mitarbeiter WIRKLICH aus seinen geplanten Schichten geht, entscheidet die Einsatzleitung — sie weiß, ob die Baustelle ohne ihn hält. Bis dahin bleibt die Schicht unverändert stehen.": "Concediul este aprobat (Verwaltung, zilele scăzute). Dacă angajatul chiar iese din turele planificate decide Einsatzleitung — doar ea știe dacă șantierul rezistă fără el. Până atunci tura rămâne neschimbată.",
+    "Nichts offen — alle Konflikte sind entschieden.": "Nimic în așteptare — toate conflictele au fost decise.",
+    "Grund (bei Ablehnung Pflicht) …": "Motiv (obligatoriu la refuz) …",
+    "✓ Freigeben — er geht aus der Schicht": "✓ Eliberează — iese din tură",
+    "✕ Ablehnen — Schicht bleibt": "✕ Refuză — tura rămâne",
+    "Entscheidung: Einsatzleitung": "Decizie: Einsatzleitung",
     "aus Vertrag": "din contract",
     "Ein anderes Gerät hat gerade gespeichert — deine Ansicht wird aktualisiert.": "Alt dispozitiv tocmai a salvat — vizualizarea ta se actualizează.",
     "Wirklich löschen?": "Ștergeți cu adevărat?",

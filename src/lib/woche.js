@@ -184,6 +184,29 @@ export function computeWeek(week,nameOf){const E0=weekEinsaetze(week),BD=blockDa
     oLN:BD.filter(b=>!b.ln&&clean(b.status)!=="Storniert").length,
     oRE:BD.filter(b=>!b.re&&clean(b.status)!=="Storniert").length,doppel,pend};}
 export function allEinsaetze(data){return data.weeks.flatMap((w,wi)=>weekEinsaetze(w).map(e=>({...e,wi,monday:w.monday})));}
+// ------------------------------------------------------------
+//  ATTENTION : allEinsaetze ne porte PAS de champ `date` — seulement `monday`
+//  et `tag`. La date se construit : dayDate(monday, tag). Cinq appelants le
+//  font correctement ; un sixième filtrait sur `x.date` sans le construire
+//  (n°33, libération du congé) et obtenait donc TOUJOURS une liste vide. Le
+//  mécanisme entier n'a jamais fonctionné une seule fois — pas parce qu'il
+//  était mal écrit, mais parce qu'il lisait un champ qui n'existe pas.
+//
+//  La règle vit désormais ici, une seule fois, testée à part (n°44).
+// ------------------------------------------------------------
+/** Les Einsätze d'UNE personne dont la date tombe dans [von, bis] (ISO).
+ *  Rendu : [{ weekTag, baustelle, datum }] — la forme attendue par la
+ *  demande de libération à l'Einsatzleitung. */
+export function einsaetzeImZeitraum(data,name,von,bis){
+  const n=clean(name); if(!data||!Array.isArray(data.weeks)||!n)return [];
+  const a=String(von||"").slice(0,10);
+  const b=String(bis||von||"").slice(0,10);
+  if(!a)return [];
+  return allEinsaetze(data)
+    .map(x=>({...x,_d:dayDate(x.monday,x.tag)}))
+    .filter(x=>clean(x.name)===n&&x._d&&isoDay(x._d)>=a&&isoDay(x._d)<=b)
+    .map(x=>({weekTag:x.weekTag||x.tagLabel||"",baustelle:x.baustelle,datum:isoDay(x._d)}));
+}
 export function weekIndexForDate(data,date){const t=date.getTime();
   return data.weeks.findIndex(w=>{const m=revDate(w.monday);if(!m)return false;
     return t>=m.getTime()&&t<m.getTime()+7*86400000;});}

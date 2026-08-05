@@ -8,9 +8,12 @@
 //  bascule « pendeln », règles n°64/n°104).
 // ============================================================
 import { useMemo, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { dateLabel } from "../../../lib/dates.js";
 import { abwesenheitsListe, heuteAbwesend } from "../logic.js";
+import { verwaltungRepository } from "../../verwaltung/repository.js";
+import { queryClient } from "../../../data/queryClient.js";
 
 // dateLabel attend un OBJET Date — nos périodes sont des chaînes ISO.
 // (Bug vu en direct le 06.08 : colonnes von/bis vides dans l'Übersicht.)
@@ -55,8 +58,101 @@ function Familie({ icon, titel, zeilen, mitQuelle, nurAktuelle }) {
   );
 }
 
-export default function AbwesenheitenView({ antraege, verf, data }) {
+// ============================================================
+//  n°33 — LE CONGÉ NE TOUCHE PAS AU PLAN SANS L'ACCORD DE L'EINSATZLEITUNG.
+//
+//  « Quand un congé recouvre une Schicht DÉJÀ PLANIFIÉE, son influence sur
+//    l'Einsatz doit être FREIGEGEBEN AU PRÉALABLE par l'EINSATZLEITER. […]
+//    Tant qu'elle n'a pas tranché, le congé est approuvé mais la Schicht reste
+//    en l'état, signalée comme conflit à arbitrer. »
+//
+//  Défaut trouvé le 06.08 (JOSAN-P1-006) : la demande de libération PARTAIT
+//  bien (App.jsx, à l'approbation du congé) et l'Einsatzleitung recevait même
+//  sa notification — mais AUCUN écran ne montrait la demande et aucun ne
+//  permettait de trancher. `einsatzFreigabeEntscheiden` n'était appelée que
+//  par les tests. La notification menait au Wochenplan, où rien n'apparaissait.
+//  Le conflit restait « offen » indéfiniment : une décision réclamée à
+//  quelqu'un qui n'avait nulle part où la prendre.
+//
+//  L'arbitrage vit ici, là où l'Einsatzleitung regarde déjà qui manque.
+// ============================================================
+function EinsatzFreigaben({ darfEntscheiden, akteur }) {
+  const q = useQuery({
+    queryKey: ["verwaltung", "einsatzfreigaben"],
+    queryFn: () => verwaltungRepository.einsatzFreigaben(),
+  });
+  const [busy, setBusy] = useState(null);
+  const [grund, setGrund] = useState({});
+  const offen = (q.data || []).filter((f) => f.status === "offen");
+  const entschieden = (q.data || []).filter((f) => f.status !== "offen");
+
+  const entscheiden = async (f, status) => {
+    setBusy(f.antragId);
+    try {
+      await verwaltungRepository.einsatzFreigabeEntscheiden({
+        antragId: f.antragId, status, grund: grund[f.antragId] || null, akteur,
+      });
+      queryClient.invalidateQueries({ queryKey: ["verwaltung"] });
+    } catch (e) { console.warn("[freigabe]", e); }
+    setBusy(null);
+  };
+
+  if (!offen.length && !entschieden.length) return null;
+  return (
+    <section className="sec">
+      <div className="sec-h"><span className="sec-n">⚖</span>
+        <span className="sec-t">{tt("EINSATZ FREIGEBEN — GENEHMIGTER URLAUB TRIFFT GEPLANTE SCHICHT")} ({offen.length})</span>
+      </div>
+      <div className="sec-b">
+        <div className="hint">{tt("Der Urlaub ist genehmigt (Verwaltung, Tage abgezogen). Ob der Mitarbeiter WIRKLICH aus seinen geplanten Schichten geht, entscheidet die Einsatzleitung — sie weiß, ob die Baustelle ohne ihn hält. Bis dahin bleibt die Schicht unverändert stehen.")}</div>
+        {!offen.length && <div className="hint">{tt("Nichts offen — alle Konflikte sind entschieden.")}</div>}
+        {offen.map((f) => (
+          <div key={f.antragId} className="kf-item orange" style={{ marginTop: 8 }}>
+            <div><b>🏖 {f.maName || "—"}</b> · {tagLabel(f.von)} – {tagLabel(f.bis || f.von)}
+              {" · "}<b>{(f.schichten || []).length}</b> {tt("geplante Schicht(en) betroffen")}</div>
+            {!!(f.schichten || []).length && (
+              <div className="hint" style={{ marginTop: 2 }}>
+                {f.schichten.map((s, i) => (
+                  <span key={i} className="abw-chip">{s.baustelle || "—"} · {tagLabel(s.datum)}</span>))}
+              </div>)}
+            {darfEntscheiden ? (
+              <div className="fgrid no-print" style={{ marginTop: 6 }}>
+                <input className="inp" placeholder={tt("Grund (bei Ablehnung Pflicht) …")}
+                  value={grund[f.antragId] || ""}
+                  onChange={(e) => setGrund((g) => ({ ...g, [f.antragId]: e.target.value }))} />
+                <button className="bst-ok" disabled={busy === f.antragId}
+                  onClick={() => entscheiden(f, "freigegeben")}>
+                  {tt("✓ Freigeben — er geht aus der Schicht")}</button>
+                <button className="bst-nein" disabled={busy === f.antragId || !(grund[f.antragId] || "").trim()}
+                  title={!(grund[f.antragId] || "").trim() ? tt("Grund angeben") : undefined}
+                  onClick={() => entscheiden(f, "abgelehnt")}>
+                  {tt("✕ Ablehnen — Schicht bleibt")}</button>
+              </div>
+            ) : (
+              <div className="hint" style={{ marginTop: 4 }}>
+                ⏳ {tt("Entscheidung: Einsatzleitung")}</div>
+            )}
+          </div>))}
+        {!!entschieden.length && (
+          <div className="hint" style={{ marginTop: 10 }}>
+            {entschieden.map((f) => (
+              <div key={f.antragId}>
+                {f.status === "freigegeben" ? "✓" : "✕"} <b>{f.maName}</b> · {tagLabel(f.von)} —
+                {" "}{tt(f.status === "freigegeben" ? "freigegeben" : "abgelehnt")}
+                {f.entschiedenVon ? ` · ${f.entschiedenVon}` : ""}
+                {f.grund ? ` · „${f.grund}“` : ""}
+              </div>))}
+          </div>)}
+      </div>
+    </section>
+  );
+}
+
+export default function AbwesenheitenView({ antraege, verf, data, drole, akteur }) {
   const [nurAktuelle, setNurAktuelle] = useState(true);
+  // Wortlaut n°33 : c'est l'EINSATZLEITUNG qui libère. Admin et GF gardent leur
+  // droit de regard total ; les autres profils voient le conflit sans trancher.
+  const darfEntscheiden = ["einsatzleiter", "master", "chefin"].includes(drole);
   const liste = useMemo(() => abwesenheitsListe({
     antraege: antraege || [], verf: verf || {},
     mitarbeiter: (data && data.stammdaten && data.stammdaten.mitarbeiter) || [],
@@ -85,6 +181,7 @@ export default function AbwesenheitenView({ antraege, verf, data }) {
           </div>
         </div>
       </section>
+      <EinsatzFreigaben darfEntscheiden={darfEntscheiden} akteur={akteur} />
       <Familie icon="🏖" titel={tt("URLAUB (GENEHMIGT)")} zeilen={liste.urlaub} mitQuelle nurAktuelle={nurAktuelle} />
       <Familie icon="🤒" titel={tt("KRANK (BESTÄTIGT)")} zeilen={liste.krank} mitQuelle nurAktuelle={nurAktuelle} />
       <Familie icon="⛔" titel={tt("NICHT VERFÜGBAR (SELBST GEMELDET)")} zeilen={liste.nichtVerfuegbar} nurAktuelle={nurAktuelle} />

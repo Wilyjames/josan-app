@@ -32,7 +32,7 @@ import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataU
 import { DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, vornameVon, DISPO_ALLOW, darfSchreiben, DARF_RECHTE_AENDERN, BILANZ_SECS, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER, droleListe } from "../lib/roles.js";
 import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setPausenregel, normSd, isSakraFn, netMinutes, maByName, rateFor } from "../lib/lohn.js";
 import { PSA_BASE, PSA, SAFE_BASE, SAFE, psaFor, safeFor } from "../lib/psa.js";
-import { FUNKTIONEN, STATUS, statusLabel, MAT_STATUS, packWeek, unpackWeek, emptyBlock, weekEinsaetze, blockDays, computeWeek, allEinsaetze, weekIndexForDate, sakraOf, buildAbsences, isAbsent, nextShifts, buildICS, weekAuslastung, auslastungStufe, AUSLASTUNG_SEUIL_H, noteStufe, aktiveBaustellenNamen, setDurchfuehrung, setBestaetigungsTor } from "../lib/woche.js";
+import { FUNKTIONEN, STATUS, statusLabel, einsaetzeImZeitraum, MAT_STATUS, packWeek, unpackWeek, emptyBlock, weekEinsaetze, blockDays, computeWeek, allEinsaetze, weekIndexForDate, sakraOf, buildAbsences, isAbsent, nextShifts, buildICS, weekAuslastung, auslastungStufe, AUSLASTUNG_SEUIL_H, noteStufe, aktiveBaustellenNamen, setDurchfuehrung, setBestaetigungsTor } from "../lib/woche.js";
 import { planungRepository } from "../data/repositories/planung.js";
 import { queryClient } from "../data/queryClient.js";
 import { useQuery } from "@tanstack/react-query";
@@ -1285,7 +1285,8 @@ function Dispo(props){
         </>}
         {/* n°103 : l'Übersicht des absences — qui manque quand (Urlaub, Krank,
             nicht verfügbar), périodes von–bis, « heute abwesend » en tête. */}
-        {view==="abwesenheiten"&&<AbwesenheitenView antraege={props.antraege} verf={props.verf} data={data}/>}
+        {view==="abwesenheiten"&&<AbwesenheitenView antraege={props.antraege} verf={props.verf} data={data}
+          drole={drole} akteur={DROLE_LABEL[drole]||"Einsatzleitung"}/>}
         {view==="lohn"&&<LohnView {...props}/>}
         {view==="lohnmonat"&&<LohnMonatView {...props}/>}
         {view==="loehne"&&<LohnSaetzeView {...props}/>}
@@ -2779,10 +2780,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
     // Wortlaut (33) : le congé ne retire personne du plan tout seul. Si des
     // Schichten sont touchées, l'EINSATZLEITUNG doit libérer d'abord —
     // c'est elle qui sait si le chantier tient sans lui.
-    const betroffen=allEinsaetze(data).filter(x=>x.name===a.name&&x.date
-      &&isoDay(x.date)>=String(a.von||"").slice(0,10)
-      &&isoDay(x.date)<=String(a.bis||a.von||"").slice(0,10))
-      .map(x=>({weekTag:x.weekTag||x.tagLabel||"",baustelle:x.baustelle,datum:isoDay(x.date)}));
+    const betroffen=einsaetzeImZeitraum(data,a.name,a.von,a.bis);
     if(betroffen.length){
       verwaltungRepository.einsatzFreigabeAnfordern({antragId:a.id,maId:m.id,maName:a.name,
         von:a.von,bis:a.bis,schichten:betroffen}).catch(e=>console.warn("[urlaub] Freigabe",e));
@@ -2790,7 +2788,10 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
         prioritaet:"wichtig",id:"urlaub-frei:"+a.id,
         titel:tt("Urlaub genehmigt — Einsatz freigeben?"),
         text:`${a.name}: ${betroffen.length} ${tt("geplante Schicht(en) betroffen")} (${a.von} – ${a.bis||a.von}).`,
-        ziel:{view:"plan"}}).catch(()=>{});
+        // La cible menait au Wochenplan, où RIEN ne montrait la demande : on
+        // réclamait une décision à quelqu'un qui n'avait nulle part où la
+        // prendre. Elle mène désormais à l'écran qui porte l'arbitrage (n°33).
+        ziel:{view:"abwesenheiten"}}).catch(()=>{});
       toast(`⚠ ${betroffen.length} ${tt("geplante Schicht(en) — Einsatzleitung muss freigeben")}`,"warn");
     }
   };
