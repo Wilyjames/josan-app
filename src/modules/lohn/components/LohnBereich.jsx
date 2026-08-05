@@ -542,7 +542,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast }) {
         <div className="sec-b">
           <div className="hint">{tt("Standard = die vereinbarte Regel: Krank wird NUR bei Vollzeit bezahlt; Urlaub, Feiertag, UP und Büro immer. Jede Zelle bleibt flexibel einstellbar — Nachweis und Lohn folgen sofort. Unbezahlt bleibt trotzdem dokumentiert (Zeilen, Damier, AZK-Ist).")}</div>
           <div className="table-scroll" style={{ marginTop: 8 }}>
-            <table className="tbl">
+            <table className="tbl absenz-tbl">
               <thead><tr><th>{tt("Vertragsart")}</th>
                 {ABSENZ_KATEGORIEN.map((z) => <th key={z.id} className="c" title={tt(z.name)}>{tt(z.kuerzel)}</th>)}
                 <th className="no-print" /></tr></thead>

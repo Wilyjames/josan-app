@@ -2757,22 +2757,28 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
     <Sec n="☎" t={tt("TELEFONISCH GEMELDET — ABSENZ ERFASSEN")}
       sub={tt("Jemand ruft an (krank, verhindert)? Hier erfasst das Büro die Abwesenheit von–bis. Krankmeldungen gelten sofort (auch Einsatzleitung); Urlaub gilt sofort bei GF/Teamleiter — sonst wartet er als offener Antrag. Der Mitarbeiter wird in seinen Mitteilungen informiert.")}>
       {!teOffen?<button className="btn-ghost" onClick={()=>setTeOffen(true)}>☎ {tt("Abwesenheit erfassen")}</button>
-      :<div style={{display:"flex",flexWrap:"wrap",gap:8,alignItems:"center"}}>
-        <select className="inp" style={{maxWidth:220}} value={teName} onChange={e=>setTeName(e.target.value)}>
-          <option value="">{tt("— Mitarbeiter —")}</option>
-          {(((data||{}).stammdaten||{}).mitarbeiter||[]).map(m=><option key={m.id} value={m.name}>{m.name}</option>)}
-        </select>
-        <select className="inp" style={{maxWidth:200}} value={teTyp} onChange={e=>setTeTyp(e.target.value)}>
-          <option value="krank">🤒 {tt("Krankmeldung (AU)")}</option>
-          <option value="urlaub">🏖 {tt("Urlaub / Abwesenheit")}</option>
-        </select>
-        <input className="inp" type="date" value={teVon} onChange={e=>setTeVon(e.target.value)}/>
-        <span>→</span>
-        <input className="inp" type="date" value={teBis} min={teVon} onChange={e=>setTeBis(e.target.value)}/>
-        <input className="inp" style={{minWidth:180,flex:"1 1 200px"}} placeholder={tt("Notiz (z. B. AU folgt per Foto)")}
-          value={teNotiz} onChange={e=>setTeNotiz(e.target.value)}/>
-        <button className="btn-ghost sm" onClick={()=>setTeOffen(false)}>{tt("Abbrechen")}</button>
-        <button className="btn-dark" onClick={telErfassen}>☎ {tt("Erfassen")}</button>
+      :<div className="tel-form">
+        <label>{tt("Mitarbeiter")}
+          <select className="inp" value={teName} onChange={e=>setTeName(e.target.value)}>
+            <option value="">{tt("— Mitarbeiter —")}</option>
+            {(((data||{}).stammdaten||{}).mitarbeiter||[]).map(m=><option key={m.id} value={m.name}>{m.name}</option>)}
+          </select></label>
+        <label>{tt("Art")}
+          <select className="inp" value={teTyp} onChange={e=>setTeTyp(e.target.value)}>
+            <option value="krank">🤒 {tt("Krankmeldung (AU)")}</option>
+            <option value="urlaub">🏖 {tt("Urlaub / Abwesenheit")}</option>
+          </select></label>
+        <label>{tt("von")}
+          <input className="inp" type="date" value={teVon} onChange={e=>setTeVon(e.target.value)}/></label>
+        <label>{tt("bis")}
+          <input className="inp" type="date" value={teBis} min={teVon} onChange={e=>setTeBis(e.target.value)}/></label>
+        <label className="tel-notiz">{tt("Notiz")}
+          <input className="inp" placeholder={tt("z. B. AU folgt per Foto")}
+            value={teNotiz} onChange={e=>setTeNotiz(e.target.value)}/></label>
+        <div className="tel-akt">
+          <button className="btn-ghost sm" onClick={()=>setTeOffen(false)}>{tt("Abbrechen")}</button>
+          <button className="btn-dark" onClick={telErfassen}>☎ {tt("Erfassen")}</button>
+        </div>
       </div>}
     </Sec>
     {groups.map(([st,label])=>{const list=antraege.filter(a=>a.status===st&&sees(a));
@@ -3054,8 +3060,10 @@ function LohnSaetze({data,setStammdaten}){
               onChange={e=>setMa(m.id,{vertrag:e.target.value||undefined})}>
               <option value="">{tt("— kein Vertrag —")}</option>
               {VERTRAGSARTEN.map(v=><option key={v.id} value={v.id}>{v.label}{volumenVon(v)?` → ${volumenVon(v)} h`:""}</option>)}</select></td>
-            {/* n°102 : les six classes portent leur libellé légal (§38b EStG). */}
-            <td className="r"><select className="inp cell" title={steuerklasseLabel(m.steuerklasse)||tt("Lohnsteuerklasse 1–6 (§38b EStG)")} value={m.steuerklasse||""}
+            {/* n°102 : les six classes portent leur libellé légal (§38b EStG) —
+                la largeur est BORNÉE (classe stkl), le libellé complet vit
+                dans le title et le menu déroulant. */}
+            <td className="r"><select className="inp cell stkl" title={steuerklasseLabel(m.steuerklasse)||tt("Lohnsteuerklasse 1–6 (§38b EStG)")} value={m.steuerklasse||""}
               onChange={e=>setMa(m.id,{steuerklasse:e.target.value?+e.target.value:undefined})}>
               <option value="">{tt("—")}</option>
               {STEUERKLASSEN.map(k=><option key={k} value={k}>{steuerklasseLabel(k)}</option>)}</select></td>

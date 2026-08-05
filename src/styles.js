@@ -1002,6 +1002,14 @@ html{scroll-behavior:smooth}
 [data-theme=dark] .vlf-dom{background:#1B222D;border-color:#303C4C;color:#96A2B2}
 [data-theme=dark] .vlf-akt{color:#E7EDF5}
 [data-theme=dark] .vlf-grund{color:#B6C0CC}
+/* n°93 (2e vague) : le Verlauf en téléphone — les filtres pleine largeur,
+   deux par ligne ; l'horodatage passe sous le titre sans casser la ligne. */
+@media(max-width:640px){
+  .vlf-filter .inp{max-width:none;flex:1 1 45%}
+  .vlf-filter .vlf-such{flex:1 1 100%}
+  .vlf-e{padding:10px 12px}
+  .vlf-zeit{flex-basis:100%;order:9}
+}
 
 /* ---- Präsenz-Kontrolle « Plan ⇄ Realität » (n°93 : enfin habillée) ---- */
 .pkx{display:grid;gap:14px}
@@ -3120,5 +3128,65 @@ img,svg,canvas,video{max-width:100%;height:auto}
   .btn,.btn-ghost,.btn-dark,.stk .btn{min-height:44px}
   .linkbtn{min-height:32px;padding:4px 2px}
   .sec-b{padding:13px 12px}
+}
+
+/* ===================================================================
+   n°93 (2e vague) · LES ÉCRANS DES DERNIERS JOURS — Abwesenheiten,
+   saisie ☎, panneau Absenzen & Lohn, Steuerklasse, bannière n°105.
+   Chic, sombre ET mobile — chaque écran neuf naît fini.
+   =================================================================== */
+/* -- ABWESENHEITEN (n°103) : pilules de statut — teintes de la maison. -- */
+.abw-pille{display:inline-block;font-weight:800;font-size:11px;padding:3px 10px;border-radius:999px;letter-spacing:.3px}
+.abw-pille.aktiv{background:${C.redSoft};color:${C.red}}
+.abw-pille.kommend{background:${C.amberSoft};color:${C.amber}}
+.abw-pille.vorbei{background:${C.lineSoft};color:${C.slate}}
+[data-theme=dark] .abw-pille.aktiv{background:rgba(162,51,47,.22);color:#F0A9A5}
+[data-theme=dark] .abw-pille.kommend{background:rgba(176,106,34,.2);color:#EFC08A}
+[data-theme=dark] .abw-pille.vorbei{background:#1B222D;color:#93A0AF}
+/* -- le bandeau « Heute abwesend » : chips nominatives qui se replient. -- */
+.abw-heute{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center;font-size:13px}
+.abw-chip{display:inline-flex;align-items:center;gap:5px;background:${C.redSoft};color:${C.red};
+  font-weight:800;font-size:12px;padding:5px 11px;border-radius:999px;border:1px solid rgba(162,51,47,.18)}
+.abw-alle-da{background:${C.greenSoft};color:${C.green};font-weight:800;font-size:12px;padding:5px 11px;border-radius:999px}
+[data-theme=dark] .abw-chip{background:rgba(162,51,47,.18);color:#F0A9A5;border-color:rgba(162,51,47,.35)}
+[data-theme=dark] .abw-alle-da{background:rgba(62,122,76,.2);color:#9ED0AA}
+.abw-quelle{font-size:12px;color:${C.slate}}
+/* -- l'interrupteur du header (blanc sur navy) : cible tactile digne. -- */
+.abw-tgl{display:inline-flex;align-items:center;gap:7px;color:#fff;font-size:12px;font-weight:700;
+  padding:6px 14px;cursor:pointer;white-space:nowrap}
+.abw-tgl input{width:16px;height:16px;accent-color:${C.prim}}
+
+/* -- SAISIE ☎ (n°103) : une grille de champs étiquetés — pas un serpent. -- */
+.tel-form{display:grid;grid-template-columns:repeat(4,minmax(150px,1fr));gap:10px 12px;align-items:end}
+.tel-form label{display:flex;flex-direction:column;gap:5px;font-size:11.5px;font-weight:800;
+  color:${C.slate};text-transform:uppercase;letter-spacing:.4px}
+.tel-form .inp{width:100%;box-sizing:border-box}
+.tel-form .tel-notiz{grid-column:1/-1}
+.tel-form .tel-akt{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+[data-theme=dark] .tel-form label{color:#93A0AF}
+
+/* -- PANNEAU ABSENZEN & LOHN (n°104) : cases cochables au doigt. -- */
+.absenz-tbl input[type=checkbox]{width:19px;height:19px;accent-color:${C.prim};cursor:pointer}
+.absenz-tbl td.c,.absenz-tbl th.c{min-width:52px}
+
+/* -- STEUERKLASSE (n°102) : libellés légaux longs — la colonne reste sage,
+      le menu déroulant montre tout. -- */
+.inp.cell.stkl{max-width:150px;text-overflow:ellipsis}
+
+/* -- BANNIÈRE n°105 : deux actions — elles se groupent, jamais ne débordent. -- */
+.import-banner .btn-ghost{white-space:nowrap}
+
+/* -- MOBILE : tout ce qui précède s'empile proprement. -- */
+@media(max-width:640px){
+  .tel-form{grid-template-columns:1fr 1fr}
+  .tel-form .tel-akt button{flex:1 1 auto;min-height:44px}
+  .abw-tgl{padding:6px 12px 10px;width:100%;justify-content:flex-end}
+  .abw-md{display:none}                    /* la colonne Quelle cède la place aux dates */
+  .import-banner{flex-direction:column;align-items:stretch;text-align:center}
+  .import-banner .btn-prim,.import-banner .btn-ghost{width:100%;justify-content:center}
+  .inp.cell.stkl{max-width:120px}
+}
+@media(max-width:390px){
+  .tel-form{grid-template-columns:1fr}
 }
 `;
