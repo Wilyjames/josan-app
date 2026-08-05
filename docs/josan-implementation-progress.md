@@ -1,4 +1,4 @@
-# Suivi d'implémentation — mission en 29 blocs (Wortlaut 48/50)
+﻿# Suivi d'implémentation — mission en 29 blocs (Wortlaut 48/50)
 
 > Fichier de suivi OBLIGATOIRE. Mis à jour après CHAQUE bloc, avant de continuer.
 > Reprise après interruption : toujours au premier bloc qui n'a pas le statut
@@ -38,7 +38,7 @@ Statuts : `NON VÉRIFIÉ` · `DÉJÀ OPÉRATIONNEL` · `PARTIELLEMENT OPÉRATION
 | 25 | Fahrgemeinschaft et Fuhrpark | TERMINÉ | voir journal | | | | | | 04.08.2026 | |
 | 26 | Aufgabenverwaltung | TERMINÉ | commentaires (nachrichten), pièces jointes (dateien/file:), organisation, calendrier | 7 statuts + historique + geprüft ; responsable (personne) ; collaborateurs ; sous-tâches ; 6 filtres ; UI commentaires/anhang côté Teamleiter | koordination/logic.js, repository.js, TeamleiterBereich.jsx + 2 fichiers de test | aucune | `npm test` | 1865/1865 ✓ (+14) | 05.08.2026 | rien retiré des menus (n°60) ; verworfen conservé (historique) |
 | 27 | Optimisation des menus | SAUTÉ | | | | | | | 05.08.2026 | sauté sur ordre de Wilfrid (« non saute le block 27 », 05.08.2026) — ne PAS y revenir sans son signal |
-| 27b | Optimisation de chaque module (front+back) = AUDIT GLOBAL (n°79-82) | EN COURS | code-split livré 05.08 : chunk principal 4 084→1 984 kB (gzip 1 300→560), 24 écrans lazy, xlsx à la demande | campagne 50 scénarios/module : 01 koordination TERMINÉ (50/50) ; suite = docs/BLOC27B-AUDIT.md | App.jsx, lib/excel.js, szenario.27b-01 + docs | aucune | `npm test` | 1915/1915 ✓ | | méthode et tableau : docs/BLOC27B-AUDIT.md ; n°82 : toute erreur vue est corrigée avant de continuer |
+| 27b | Optimisation de chaque module (front+back) = AUDIT GLOBAL (n°79-91) | TERMINÉ | code-split livré 05.08 : chunk principal 4 084→1 984 kB (gzip 1 300→560), 24 écrans lazy, xlsx à la demande | campagne 50 scénarios/module : 01 koordination TERMINÉ (50/50) ; suite = docs/BLOC27B-AUDIT.md | App.jsx, lib/excel.js, szenario.27b-01 + docs | aucune | `npm test` | 1915/1915 ✓ | | méthode et tableau : docs/BLOC27B-AUDIT.md ; n°82 : toute erreur vue est corrigée avant de continuer |
 | 28 | Tests globaux et recette finale | NON VÉRIFIÉ | | | | | | | | |
 | 29 | PDF du Mitarbeiterverlauf (template) | NON VÉRIFIÉ | | | | | | | | ajouté le 04.08 (Wortlaut 50) |
 
