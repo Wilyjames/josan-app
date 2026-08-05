@@ -1,10 +1,21 @@
 // ============================================================
-//  LE PDF DU NACHWEIS — Bloc 15b (Wortlaut 65/66).
-//  « le nouveau template de lohn doit completement remplacer l ancien »
-//  — ce rendu reproduit la Vorlage_Nachweis_leer.pdf : en-tête, damier,
-//  tableau journalier, panneau Lohnkosten, chaîne AZK. Les cellules
-//  viennent de nachweisVorlageDaten (pur) — jamais un deuxième calcul.
-//  jsPDF + autotable en import DYNAMIQUE (même règle que lib/export/pdf).
+//  LE PDF DU NACHWEIS — Bloc 15b (Wortlaut 65/66) + n°98 (06.08) :
+//  « je veux que tu utilise strictement ce que je t ai donner comme
+//  vorlage » — ce rendu reproduit docs/vorlagen/Vorlage_Nachweis_leer.pdf
+//  À L'IDENTIQUE :
+//   · en-tête sur deux lignes (Josan GmbH · Stundenzettel -
+//     Zusammenstellung · Monat/Jahr · Stand - Arbeitsvertrag),
+//   · mini-tableau Stunden en haut à DROITE (Grundlohn/Zus. Lohnk./
+//     Ges. Lohn),
+//   · le DAMIER en grille 4 lignes (codes 100…425 | Krank/Urlaub/
+//     Feiertag/UP colorés | bloc AZK vert),
+//   · le tableau journalier À GAUCHE (Tag Datum | Funktion: als von bis
+//     Pause | Arbeitstunden: Std. ÜZ NZ SZ FZ | Baustelle | VMA, pied
+//     Gesamt) et le panneau LOHNKOSTEN À DROITE, côte à côte,
+//   · grille noire sur fond blanc — les couleurs UNIQUEMENT sur les
+//     lignes du template (jamais d'en-têtes navy).
+//  Les cellules viennent de nachweisVorlageDaten (pur) — jamais un
+//  deuxième calcul. jsPDF + autotable en import dynamique.
 // ============================================================
 import { nachweisVorlageDaten } from "./nachweisVorlage.js";
 
@@ -12,11 +23,11 @@ const hex = (h) => {
   const m = String(h || "").replace("#", "");
   return [parseInt(m.slice(0, 2), 16) || 0, parseInt(m.slice(2, 4), 16) || 0, parseInt(m.slice(4, 6), 16) || 0];
 };
-const NAVY = [24, 44, 74], INK = [26, 26, 26], GRAU = [217, 217, 217];
+const INK = [0, 0, 0], LINIE = [0, 0, 0];
 const fh = (x) => (x == null || x === "" ? "" : (Math.round((+x || 0) * 100) / 100).toLocaleString("de-DE"));
-const eu = (x) => (x == null ? "" : (Math.round((+x || 0) * 100) / 100).toLocaleString("de-DE", { minimumFractionDigits: 2 }) + " €");
+const eu = (x) => (x == null ? "" : (Math.round((+x || 0) * 100) / 100).toLocaleString("de-DE", { minimumFractionDigits: 2 }));
 
-/** Génère et télécharge le Nachweis d'un mois sur LE template. */
+/** Génère et télécharge le Nachweis d'un mois sur LE template (strict). */
 export async function nachweisPdfErzeugen(n, { dateiname } = {}) {
   const d = nachweisVorlageDaten(n);
   if (!d) throw new Error("Kein Nachweis berechnet");
@@ -26,110 +37,133 @@ export async function nachweisPdfErzeugen(n, { dateiname } = {}) {
 
   const doc = new jsPDF({ orientation: "portrait", unit: "pt", format: "a4" });
   const W = doc.internal.pageSize.getWidth();
-  const M = 28, contentW = W - 2 * M;
+  const M = 24, contentW = W - 2 * M;
+  const S = { font: "helvetica", textColor: INK, lineColor: LINIE, lineWidth: 0.6 };
 
-  // ---------- 1. En-tête du template ----------
-  doc.setFont("helvetica", "bold"); doc.setFontSize(13); doc.setTextColor(...NAVY);
-  doc.text(d.kopf.firma, M, 34);
-  doc.setFontSize(10); doc.setTextColor(...INK);
-  doc.text(d.kopf.titel, M, 48);
-  doc.setFont("helvetica", "normal"); doc.setFontSize(8.5);
-  doc.text(`Mitarbeiter: ${d.kopf.mitarbeiter}`, M, 64);
-  doc.text(`Monat: ${d.kopf.monat}    Jahr: ${d.kopf.jahr}`, M, 76);
-  doc.text(`Stand - Arbeitsvertrag: ${d.kopf.standArbeitsvertrag}`, M, 88);
-  // À droite : les trois compteurs d'heures du gabarit.
-  let ry = 60;
-  doc.setFontSize(8.5);
-  for (const z of d.kopf.zaehlerRechts) {
-    doc.setFont("helvetica", "bold");
-    doc.text(z.label, W - M - 150, ry);
-    doc.setFont("helvetica", "normal");
-    doc.text(`${fh(z.wert)} ${z.einheit}`, W - M, ry, { align: "right" });
-    ry += 12;
-  }
+  // ---------- 1. En-tête — deux lignes, comme sur le gabarit ----------
+  doc.setFont("helvetica", "bold"); doc.setFontSize(9); doc.setTextColor(...INK);
+  doc.text(d.kopf.firma, M, 32);
+  doc.text(d.kopf.titel, M + contentW * 0.24, 32);
+  doc.text(`Monat: ${d.kopf.monat}`, M + contentW * 0.55, 32);
+  doc.text("Stand - Arbeitsvertrag", W - M, 32, { align: "right" });
+  doc.text(`Mitarbeiter: ${d.kopf.mitarbeiter}`, M, 50);
+  doc.text(`Jahr: ${d.kopf.jahr}`, M + contentW * 0.55, 50);
+  doc.setFont("helvetica", "normal"); doc.setFontSize(7.5);
+  doc.text(String(d.kopf.standArbeitsvertrag || ""), W - M, 44, { align: "right" });
 
-  // ---------- 2. Le damier des compteurs ----------
+  // ---------- 2a. Mini-tableau Stunden — en haut à DROITE ----------
+  const miniW = 150;
   autoTable(doc, {
-    startY: 98,
-    head: [d.damier.map((c) => c.label)],
-    body: [d.damier.map((c) => fh(c.wert))],
-    margin: { left: M, right: M },
-    tableWidth: contentW,
-    styles: { font: "helvetica", fontSize: 5.6, halign: "center",
-      cellPadding: { top: 2, right: 1, bottom: 2, left: 1 },
-      textColor: INK, lineColor: GRAU, lineWidth: 0.5 },
-    headStyles: { fillColor: NAVY, textColor: [255, 255, 255], fontSize: 5.2 },
+    startY: 60,
+    body: d.kopf.zaehlerRechts.map((z) => [z.label, `${fh(z.wert)} ${z.einheit}`]),
+    margin: { left: W - M - miniW, right: M },
+    tableWidth: miniW,
+    styles: { ...S, fontSize: 7.5, cellPadding: { top: 2.5, right: 4, bottom: 2.5, left: 4 } },
+    columnStyles: { 0: { fontStyle: "bold", cellWidth: miniW * 0.5 }, 1: { halign: "right" } },
+    theme: "grid",
+  });
+
+  // ---------- 2b. Le DAMIER — la grille 4 lignes du gabarit ----------
+  //  colonnes : 4 paires de codes | Krank/Urlaub/Feiertag/UP (couleurs) |
+  //  bloc AZK (vert). n°98 : STRICTEMENT les cellules du template —
+  //  le compteur Büro ne s'imprime pas (ses heures vivent dans les lignes
+  //  journalières et le Grundlohn, n°71).
+  const von = (label) => d.damier.find((c) => c.label === label) || { wert: "" };
+  const GRID = [
+    ["100", "225", "325", "425", "Krank", "AZK Aufbau (-)"],
+    ["150", "250", "350", "", "Urlaub", "AZK Abbau (+)"],
+    ["175", "275", "375", "", "Feiertag", "AZK Vormonat"],
+    ["200", "300", "400", "", "UP", "AZK NEU"],
+  ];
+  const damierBody = GRID.map((row) => row.flatMap((label) =>
+    label ? [label, fh(von(label).wert)] : ["", ""]));
+  const damierW = contentW - miniW - 14;
+  autoTable(doc, {
+    startY: 60,
+    body: damierBody,
+    margin: { left: M, right: M + miniW + 14 },
+    tableWidth: damierW,
+    styles: { ...S, fontSize: 6.6, cellPadding: { top: 2.2, right: 2, bottom: 2.2, left: 2 } },
+    theme: "grid",
     didParseCell: (h) => {
-      // Les couleurs du template : Krank jaune, Urlaub bleu, Feiertag
-      // rouge, UP orange, AZK vert — sur la ligne des valeurs.
-      const c = d.damier[h.column.index];
-      if (h.section === "body" && c && c.farbe) h.cell.styles.fillColor = hex(c.farbe);
+      const label = GRID[h.row.index][Math.floor(h.column.index / 2)];
+      const c = label ? d.damier.find((x) => x.label === label) : null;
+      if (c && c.farbe) h.cell.styles.fillColor = hex(c.farbe);
+      if (h.column.index % 2 === 0) h.cell.styles.fontStyle = "bold";
+      else h.cell.styles.halign = "right";
     },
   });
 
-  // ---------- 3. Le tableau journalier ----------
+  // ---------- 3. Corps : journalier à GAUCHE, Lohnkosten à DROITE ----------
+  const yStart = Math.max(doc.lastAutoTable.finalY, 60 + 3 * 16) + 10;
+  const panelW = contentW * 0.34;
+  const tagW = contentW - panelW - 10;
+
+  //  3a. Le tableau journalier — en-têtes groupés Funktion / Arbeitstunden.
   autoTable(doc, {
-    startY: doc.lastAutoTable.finalY + 8,
-    head: [d.tabelle.spalten],
+    startY: yStart,
+    head: [[
+      { content: "Tag", rowSpan: 2 }, { content: "Datum", rowSpan: 2 },
+      { content: "Funktion", colSpan: 4 }, { content: "Arbeitstunden", colSpan: 5 },
+      { content: "Baustelle", rowSpan: 2 }, { content: "VMA", rowSpan: 2 },
+    ], ["als", "von", "bis", "Pause", "Std.", "ÜZ", "NZ", "SZ", "FZ"]],
     body: d.tabelle.zeilen.length
       ? d.tabelle.zeilen.map((z) => z.map((x, i) => (i >= 5 && i <= 10 ? fh(x) : i === 12 ? (x ? eu(x) : "") : String(x ?? ""))))
-      : [d.tabelle.spalten.map(() => "—")],
+      : [d.tabelle.spalten.map(() => "")],
     foot: [d.tabelle.gesamt.map((x, i) => (i >= 5 && i <= 10 ? fh(x) : i === 12 ? (x ? eu(x) : "") : String(x ?? "")))],
-    margin: { left: M, right: M },
-    tableWidth: contentW,
-    styles: { font: "helvetica", fontSize: 6.8, cellPadding: { top: 2.5, right: 3, bottom: 2.5, left: 3 },
-      textColor: INK, lineColor: GRAU, lineWidth: 0.5 },
-    headStyles: { fillColor: NAVY, textColor: [255, 255, 255], fontSize: 6.6 },
-    footStyles: { fillColor: GRAU, textColor: INK, fontStyle: "bold" },
+    margin: { left: M, right: M + panelW + 10 },
+    tableWidth: tagW,
+    styles: { ...S, fontSize: 6.4, cellPadding: { top: 2.2, right: 2.5, bottom: 2.2, left: 2.5 } },
+    headStyles: { fillColor: [255, 255, 255], textColor: INK, fontStyle: "bold", halign: "center", fontSize: 6.4, lineColor: LINIE, lineWidth: 0.6 },
+    footStyles: { fillColor: [255, 255, 255], textColor: INK, fontStyle: "bold", lineColor: LINIE, lineWidth: 0.6 },
+    theme: "grid",
     columnStyles: { 5: { halign: "right" }, 6: { halign: "right" }, 7: { halign: "right" },
       8: { halign: "right" }, 9: { halign: "right" }, 10: { halign: "right" }, 12: { halign: "right" } },
   });
+  const tagEndY = doc.lastAutoTable.finalY;
 
-  // ---------- 4. Lohnkosten (gauche) + AZK (droite) ----------
-  const yStart = doc.lastAutoTable.finalY + 10;
-  const lkW = contentW * 0.62;
+  //  3b. Le panneau Lohnkosten — l'ordre EXACT du gabarit, Büro exclu (n°98),
+  //  ligne vide avant le bloc AZK, totaux en pied.
+  const lz = d.lohnkosten.zeilen.filter((z) => z.label !== "Büro");
+  const azkStart = lz.findIndex((z) => z.label === "AZK Auf");
+  const panelBody = [
+    ...lz.slice(0, azkStart).map((z) => [z.label, fh(z.total),
+      z.menge == null ? "" : eu(z.menge), z.summe == null ? "" : eu(z.summe)]),
+    ["", "", "", ""], // la ligne vide du gabarit avant le bloc AZK
+    ...lz.slice(azkStart).map((z) => [z.label, fh(z.total),
+      z.menge == null ? "" : eu(z.menge), z.summe == null ? "" : eu(z.summe)]),
+    ["Lohnkosten-Std. + Zulagen", "", "", eu(d.lohnkosten.stdUndZulagen)],
+    ["Lohnkosten-VMA", "", "", eu(d.lohnkosten.vma)],
+    ["Lohnkosten-Gesamt", "", "", eu(d.lohnkosten.gesamt)],
+  ];
+  const farbeVon = (label) => {
+    const z = lz.find((x) => x.label === label);
+    return z && z.farbe ? hex(z.farbe) : null;
+  };
   autoTable(doc, {
     startY: yStart,
-    head: [d.lohnkosten.spalten],
-    body: [
-      ...d.lohnkosten.zeilen.map((z) => [z.label, fh(z.total),
-        z.menge == null ? "" : eu(z.menge), z.summe == null ? "" : eu(z.summe)]),
-      ["Lohnkosten-Std. + Zulagen", "", "", eu(d.lohnkosten.stdUndZulagen)],
-      ["Lohnkosten-VMA", "", "", eu(d.lohnkosten.vma)],
-      ["Lohnkosten-Gesamt", "", "", eu(d.lohnkosten.gesamt)],
-    ],
-    margin: { left: M, right: M + contentW - lkW },
-    tableWidth: lkW,
-    styles: { font: "helvetica", fontSize: 6.8, cellPadding: { top: 2.5, right: 4, bottom: 2.5, left: 4 },
-      textColor: INK, lineColor: GRAU, lineWidth: 0.5 },
-    headStyles: { fillColor: NAVY, textColor: [255, 255, 255], fontSize: 6.8 },
-    columnStyles: { 1: { halign: "right" }, 2: { halign: "right" }, 3: { halign: "right" } },
+    head: [[{ content: "Lohnkosten", colSpan: 4 }], ["Funktion", "Total", "Menge", "Summe"]],
+    body: panelBody,
+    margin: { left: M + tagW + 10, right: M },
+    tableWidth: panelW,
+    styles: { ...S, fontSize: 6.4, cellPadding: { top: 2.2, right: 3, bottom: 2.2, left: 3 } },
+    headStyles: { fillColor: [255, 255, 255], textColor: INK, fontStyle: "bold", halign: "center", fontSize: 6.4, lineColor: LINIE, lineWidth: 0.6 },
+    theme: "grid",
+    columnStyles: { 0: { cellWidth: panelW * 0.46 }, 1: { halign: "right" }, 2: { halign: "right" }, 3: { halign: "right" } },
     didParseCell: (h) => {
-      const z = d.lohnkosten.zeilen[h.row.index];
-      if (h.section === "body" && z && z.farbe) h.cell.styles.fillColor = hex(z.farbe);
-      if (h.section === "body" && h.row.index >= d.lohnkosten.zeilen.length) h.cell.styles.fontStyle = "bold";
+      if (h.section !== "body") return;
+      const label = panelBody[h.row.index][0];
+      const f = farbeVon(label);
+      if (f) h.cell.styles.fillColor = f;
+      if (String(label).startsWith("Lohnkosten-")) h.cell.styles.fontStyle = "bold";
     },
   });
-  const azkRows = [
-    ["Sollstunden (Vertrag)", fh(d.azk.soll)], ["Iststunden", fh(d.azk.ist)],
-    ["Überschreitung", fh(d.azk.ueberschreitung)],
-    ["AZK Vormonat", fh(d.azk.vormonat)], ["AZK Aufbau (-)", fh(d.azk.aufbau)],
-    ["AZK Abbau (+)", fh(d.azk.abbau)], ["AZK NEU", fh(d.azk.neu)],
-  ];
-  autoTable(doc, {
-    startY: yStart,
-    head: [["AZK", "Std."]],
-    body: azkRows,
-    margin: { left: M + lkW + 10, right: M },
-    tableWidth: contentW - lkW - 10,
-    styles: { font: "helvetica", fontSize: 6.8, cellPadding: { top: 2.5, right: 4, bottom: 2.5, left: 4 },
-      textColor: INK, lineColor: GRAU, lineWidth: 0.5 },
-    headStyles: { fillColor: hex("#93C47D"), textColor: INK, fontSize: 6.8 },
-    columnStyles: { 1: { halign: "right" } },
-  });
+  const panelEndY = doc.lastAutoTable.finalY;
+
+  // La note Unterdeckung (le compte AZK est dans le minus) — sous le corps.
   if (d.azk.unterdeckung) {
     doc.setFont("helvetica", "italic"); doc.setFontSize(7); doc.setTextColor(180, 57, 43);
-    doc.text("Unterdeckung: das Konto ist im Minus.", M + lkW + 10, doc.lastAutoTable.finalY + 10);
+    doc.text("AZK-Unterdeckung: das Konto ist im Minus.", M, Math.max(tagEndY, panelEndY) + 12);
   }
 
   const name = dateiname || `Nachweis_${String(d.kopf.mitarbeiter).replace(/\s+/g, "_")}_${d.kopf.monat}.pdf`;

@@ -996,6 +996,28 @@ Lohn (automatisch)→Konditionen pour ÜZ/NZ/SZ/FZ % ; →Büro pour Fixgehalt/S
    NORMALE. Après les corrections en cours : nouvelle passe d'audit
    complète sur toute l'app, dans les deux mondes (démo et réel).]
 
+« les demande de urlaub doivent egalement etre recu par le verwaltung » « vewaltung et lohn... » « cest la geschafuhrerin ou le teamleiter qui tranche ou decide pour les urlaub ou vorschuss » « mais tt doit etre visible par ces abteilung (verwaltung einsatzplannung , lohn) » (06.08.2026)
+
+[→ (96) URLAUB & VORSCHUSS : VISIBLES DE VERWALTUNG/EINSATZPLANUNG/LOHN —
+   LA DÉCISION APPARTIENT À LA GF OU AU TEAMLEITER.
+   Les Urlaubsanträge sont notifiés à la Verwaltung ET au Lohn (+ GF/TL
+   qui tranchent) ; le Lohn voit désormais aussi les Urlaub/Krank
+   (l'exclusion du 18.07 est levée). Décision Urlaub & Vorschuss :
+   chefin/teamleiter (master en secours) — la Krankmeldung reste
+   décidable par l'Einsatzleitung (urgence du remplacement). Le module
+   Vorschuss sépare visibilité (Abteilungen) et décision (GF/TL).]
+
+« le pdf vorlage que tu utilise ce n es tpas ce que je t ai demander...je veux que tu utilise strictement ce que je t ai donner comme vorlage c est exactement ceci que je veux » (06.08.2026 — fichier : docs/vorlagen/Vorlage_Nachweis_leer.pdf)
+
+[→ (98) LE PDF DU NACHWEIS SUIT STRICTEMENT LA VORLAGE FOURNIE.
+   Rendu refait à l'identique du gabarit : en-tête deux lignes, mini-
+   tableau Stunden en haut à droite, damier en grille 4 lignes (codes |
+   Krank/Urlaub/Feiertag/UP colorés | bloc AZK vert), tableau journalier
+   à gauche (en-têtes groupés Funktion/Arbeitstunden, pied Gesamt) et
+   panneau Lohnkosten à droite CÔTE À CÔTE, grille noire sur blanc.
+   Le compteur Büro (n°71) ne s'imprime pas — le gabarit fait foi ;
+   ses heures vivent dans les lignes journalières et le Grundlohn.]
+
 « et a chaque fois que tu vois une erreur tu corrige avant de continuer » (05.08.2026, en cours de Bloc 27b)
 
 [→ (82) TOUTE ERREUR VUE EST CORRIGÉE AVANT DE CONTINUER.
