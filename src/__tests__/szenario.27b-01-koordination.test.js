@@ -447,9 +447,10 @@ describe("H · regroupements & escalades", () => {
   });
   it("H3 · eskalationen : les rouges passent devant les oranges, rien ne disparaît", () => {
     const E = eskalationen({ lnAbgelehnt2x: [{ id: 1 }], bestaetigungOffen: 3, belegeFehlen: 2 });
-    expect(E.length).toBeGreaterThan(0);
-    const letzterRot = E.map((e) => e.stufe).lastIndexOf("rot");
-    const ersterOrange = E.map((e) => e.stufe).indexOf("orange");
-    if (letzterRot >= 0 && ersterOrange >= 0) expect(letzterRot).toBeLessThan(ersterOrange);
+    expect(E).toHaveLength(3);
+    const letzterRot = E.map((e) => e.schwere).lastIndexOf("rot");
+    const ersterOrange = E.map((e) => e.schwere).indexOf("orange");
+    expect(letzterRot).toBeGreaterThanOrEqual(0);
+    expect(ersterOrange).toBeGreaterThan(letzterRot);
   });
 });
