@@ -3088,4 +3088,37 @@ img,svg,canvas,video{max-width:100%;height:auto}
 @media(min-width:1400px){
   .tabbar button{min-width:124px;padding:10px 22px}
 }
+
+/* ===================================================================
+   n°93 · FINITION GLOBALE — « tous les menus ultra beaux, très chics
+   et surtout mobile responsive ». En toute fin de feuille, sur les
+   PRIMITIVES partagées : chaque écran en profite d'un seul coup.
+   =================================================================== */
+/* -- .btn vaut PARTOUT. Avant : stylé seulement sous .stk — dans la
+      Verwaltung il s'affichait en bouton de navigateur BRUT. Même robe
+      que .stk .btn (qui garde la main là où il s'applique). -- */
+.btn{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1.5px solid ${C.line};color:${C.ink};padding:9px 13px;border-radius:11px;font-weight:800;font-size:12.5px;cursor:pointer;transition:border-color .13s,transform .13s,background .13s}
+.btn:hover{border-color:${C.slate2};transform:translateY(-1px)}
+.btn:disabled{opacity:.45;transform:none;cursor:default}
+[data-theme=dark] .btn{background:#151B24;border-color:#28323F;color:#E6ECF3}
+
+/* -- Tableaux : zébrage discret + la ligne s'éclaire sous le curseur —
+      la lecture d'une longue liste devient traçable à l'œil. -- */
+.tbl tbody tr:nth-child(even) td{background:rgba(26,39,56,.024)}
+.tbl tbody tr:hover td{background:rgba(176,137,60,.07)}
+[data-theme=dark] .tbl tbody tr:nth-child(even) td{background:rgba(255,255,255,.024)}
+[data-theme=dark] .tbl tbody tr:hover td{background:rgba(212,188,133,.08)}
+
+/* -- Clavier : un anneau de focus net et doré, jamais l'outline brute. -- */
+.btn:focus-visible,.btn-ghost:focus-visible,.btn-dark:focus-visible,.btn-prim:focus-visible,
+.linkbtn:focus-visible,.iconbtn:focus-visible{outline:2px solid ${C.prim};outline-offset:2px}
+
+/* -- Téléphone : iOS ZOOME tout champ sous 16px au focus — on l'en
+      empêche ; et chaque bouton offre une cible tactile de 44px. -- */
+@media(max-width:640px){
+  .inp{font-size:16px}
+  .btn,.btn-ghost,.btn-dark,.stk .btn{min-height:44px}
+  .linkbtn{min-height:32px;padding:4px 2px}
+  .sec-b{padding:13px 12px}
+}
 `;
