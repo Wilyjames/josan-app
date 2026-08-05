@@ -1305,6 +1305,20 @@ Lohn (automatisch)→Konditionen pour ÜZ/NZ/SZ/FZ % ; →Büro pour Fixgehalt/S
    l'unité voyage avec la semaine (pack/unpack rétro-compatible) et
    s'affiche partout où la Menge se montre.]
 
+« meme dan les leistungsnachweis on  doit avoir l ubersich des leistungs nachweis classé qu on voit le verlauf..il doit avoir un warnung qui warnen  le mitarbeiter (sakra ou büp)  et le leistungsmangaer qui dit que le ln est inexistant..tant que le LN d un chantier n a pas ete bearbeiten ,meme le tankbeleg ca doit avoir un gros Warnung chez le mitarbeiter..et meme chez le tankbeleg manager manager » (05.08.2026)
+
+[→ (110) LE GROS WARNUNG — LN ET TANKBELEG INEXISTANTS, TANT QUE PAS BEARBEITET.
+   (a) Chez le MITARBEITER (le Sakra ou le BÜP de la Schicht) : bannière
+   rouge permanente en tête de SON plan — chaque Schicht passée dont le
+   LN manque, datée et nommée ; elle ne s'éteint que quand le LN est
+   bearbeitet (haken). Pareil pour SES Tankbelege : argent versé sans
+   Beleg = gros Warnung. (b) Chez le LEISTUNGSMANAGER : bannière rouge
+   en tête du LN-Management — « X Schichten ohne LN » (l'Übersicht
+   classée + le Verlauf existent déjà dans ses segments). (c) Chez le
+   TANKBELEG-MANAGER (Kraftstoff) : bannière rouge — chaque avance
+   ausgezahlt sans Beleg, nom + montant. Règle n°55 respectée : seul
+   Storniert est dispensé de LN — les Ausfallschichten warnen aussi.]
+
 [→ (69) MITARBEITERVERLAUF-PDF — REPROCHE PUIS RÉTRACTATION.
    Wilfrid a d'abord reproché que le PDF du Mitarbeiterverlaufs sorte
    encore sur l'ancien gabarit, puis a RETIRÉ sa remarque : « c'était

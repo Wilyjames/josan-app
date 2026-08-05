@@ -20,7 +20,7 @@ import LeitstandBelege from "./LeitstandBelege.jsx";
 import LeitstandRueckzahlungen from "./LeitstandRueckzahlungen.jsx";
 import LeitstandBericht from "./LeitstandBericht.jsx";
 import LeitstandZuordnung from "./LeitstandZuordnung.jsx";
-import { tankbelegeLeitstand, rueckzahlungsFaelle } from "../logic.js";
+import { tankbelegeLeitstand, rueckzahlungsFaelle, belegFehlt } from "../logic.js";
 
 export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordnung, onZuordnen, onAufheben, weeks = [], preisEurL = null }) {
   const lt = useLeitstand({ bearbeiter: wer || "Kraftstoff" });
@@ -49,6 +49,19 @@ export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordn
 
   return (
     <div className="kf-lt">
+      {/* n°110 : LE GROS WARNUNG du Tankbeleg-Managers — argent versé,
+          Beleg inexistant. Il crie aussi chez le Mitarbeiter. */}
+      {(() => {
+        const ohneBeleg = lt.anfragen.filter((a) => belegFehlt(a));
+        if (!ohneBeleg.length) return null;
+        return (
+          <div className="warn-gross" role="alert">
+            🚨 {ohneBeleg.length} {tt("Tankbeleg(e) FEHLEN — Geld ist ausgezahlt:")} {" "}
+            {ohneBeleg.slice(0, 4).map((a) => a.name || a.maName || "?").join(", ")}
+            {ohneBeleg.length > 4 ? " …" : ""}
+            <button className="linkbtn" style={{ marginLeft: 8 }} onClick={() => setSeg("belege")}>→ {tt("Belege & Konten")}</button>
+          </div>);
+      })()}
       <div className="seg2 wide no-print" role="tablist">
         <button className={seg === "anfragen" ? "on" : ""} role="tab" aria-selected={seg === "anfragen"}
           onClick={() => setSeg("anfragen")}>⛽ {tt("Anfragen")}{offen > 0 && <i className="seg-badge">{offen}</i>}</button>

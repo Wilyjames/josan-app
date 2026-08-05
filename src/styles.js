@@ -3240,6 +3240,21 @@ img,svg,canvas,video{max-width:100%;height:auto}
 [data-theme=dark] .pj-bst td{background:#10151D}
 @media(max-width:640px){.pj-tabs{width:100%;justify-content:flex-end;padding:6px 10px}}
 
+/* -- n°110 : LE GROS WARNUNG — LN/Tankbeleg inexistant, il CRIE (rouge,
+      plein cadre, impossible à rater) tant que rien n'est bearbeitet. -- */
+.warn-gross{background:linear-gradient(135deg,rgba(162,51,47,.14),rgba(162,51,47,.05));
+  border:2px solid ${C.red};border-radius:14px;padding:12px 16px;margin:0 0 14px;
+  color:${C.red};font-size:13.5px;line-height:1.6;display:flex;flex-direction:column;gap:6px;
+  box-shadow:0 4px 18px rgba(162,51,47,.15)}
+.warn-gross b{letter-spacing:.4px}
+.warn-gross-sub{display:block;font-size:12px;color:${C.body};font-weight:600}
+[data-theme=dark] .warn-gross{background:linear-gradient(135deg,rgba(162,51,47,.22),rgba(162,51,47,.08));color:#F0A9A5}
+[data-theme=dark] .warn-gross-sub{color:#B6C0CC}
+@media(prefers-reduced-motion:no-preference){
+  .warn-gross{animation:warnPuls 2.4s ease-in-out 3}
+  @keyframes warnPuls{0%,100%{box-shadow:0 4px 18px rgba(162,51,47,.15)}50%{box-shadow:0 4px 26px rgba(162,51,47,.4)}}
+}
+
 /* -- MOBILE : tout ce qui précède s'empile proprement. -- */
 @media(max-width:640px){
   .fgrid{grid-template-columns:1fr 1fr}

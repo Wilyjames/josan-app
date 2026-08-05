@@ -22,11 +22,52 @@
 // ============================================================
 import { weekEinsaetze } from "../../lib/woche.js";
 import { isSakraFn } from "../../lib/lohn.js";
-import { dayDate } from "../../lib/dates.js";
+import { dayDate, isoDay } from "../../lib/dates.js";
 import { isX, clean } from "../../lib/format.js";
 
 /** Clé stable d'un LN dans state:ln (identique au legacy lnKey). */
 export const lnKey = (tag, bi, d) => `${tag}|${bi}|${d}`;
+
+// ============================================================
+//  n°110 — LE GROS WARNUNG : LN inexistant, tant que pas bearbeitet.
+//  Règle n°55 : seul STORNIERT est dispensé de LN — les Ausfallschichten
+//  warnen aussi. « Bearbeitet » = le haken LN du plan (D.ln = X).
+// ============================================================
+/** Le BÜP porte le LN comme le Sakra (codes 325 BÜP / 350 HBÜP). */
+export const traegtLn = (funktion) => {
+  const code = String(funktion || "").trim().split(/\s+/)[0];
+  return isSakraFn(funktion) || code === "325" || code === "350";
+};
+
+/** Les Schichten PASSÉES de CE Mitarbeiter (Sakra/BÜP) sans LN — sa bannière. */
+export function lnFehltFuerMa({ weeks = [], name, heute = new Date() } = {}) {
+  const heuteIso = isoDay(heute);
+  const out = [];
+  for (const w of weeks || []) for (const e of weekEinsaetze(w)) {
+    if (e.name !== name || !traegtLn(e.funktion)) continue;
+    if (clean(e.status) === "Storniert") continue;   // n°55
+    if (e.ln) continue;                              // haken = bearbeitet
+    const d = dayDate(w.monday, e.tag); const iso = d ? isoDay(d) : null;
+    if (!iso || iso >= heuteIso) continue;           // seul le passé warnt
+    out.push({ weekTag: w.tag, tag: e.tag, datum: iso, baustelle: e.baustelle, funktion: e.funktion });
+  }
+  return out.sort((a, b) => a.datum.localeCompare(b.datum));
+}
+
+/** Toutes les Schichten passées sans LN — la bannière du LN-Managers. */
+export function lnFehltGesamt({ weeks = [], heute = new Date() } = {}) {
+  const heuteIso = isoDay(heute);
+  const je = new Map(); // weekTag|bi|d -> {baustelle, datum, sakras[]}
+  for (const w of weeks || []) for (const e of weekEinsaetze(w)) {
+    if (clean(e.status) === "Storniert" || e.ln) continue;
+    const d = dayDate(w.monday, e.tag); const iso = d ? isoDay(d) : null;
+    if (!iso || iso >= heuteIso) continue;
+    const k = `${w.tag}|${e.block}|${e.tag}`;
+    if (!je.has(k)) je.set(k, { key: k, weekTag: w.tag, datum: iso, baustelle: e.baustelle, verantwortlich: [] });
+    if (traegtLn(e.funktion)) je.get(k).verantwortlich.push(e.name);
+  }
+  return [...je.values()].sort((a, b) => a.datum.localeCompare(b.datum));
+}
 
 /** Wortlaut 55 (04.08) : SEUL « Storniert » sort du circuit LN. Une
  *  Ausfallschicht — bezahlt OU unbezahlt — reste LN-pflichtig : l'entreprise

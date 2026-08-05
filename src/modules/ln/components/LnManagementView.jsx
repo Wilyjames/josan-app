@@ -590,6 +590,15 @@ export default function LnManagementView(props) {
       {/* Input caché — upload direct d'un LN par le LN-Manager (source c, §92) */}
       <input ref={fileInput} type="file" accept="image/*,application/pdf" style={{ display: "none" }} onChange={onFilePicked} />
 
+      {/* n°110 : LE GROS WARNUNG — tant que le LN n'est pas bearbeitet,
+          il crie ici, chez le Mitarbeiter (Sakra/BÜP) et chez le
+          Tankbeleg-Manager. */}
+      {bilanz.ohneLn > 0 &&
+        <div className="warn-gross" role="alert">
+          🚨 {bilanz.ohneLn} {tt("Schicht(en) OHNE Leistungsnachweis — solange nicht bearbeitet, warnt es auch beim Mitarbeiter (Sakra/BÜP).")}
+          <button className="linkbtn" style={{ marginLeft: 8 }} onClick={() => setSeg("zeitraum")}>→ {tt("Ohne LN (Zeitraum)")}</button>
+        </div>}
+
       {/* KPI-Bandeau */}
       <div className="kpis">
         <Kpi l="Ohne LN" v={bilanz.ohneLn} c={bilanz.ohneLn ? C.red : C.green} />

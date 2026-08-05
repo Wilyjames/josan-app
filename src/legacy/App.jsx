@@ -42,7 +42,9 @@ import { stornoNotifikationen, materialGeplantNotif, istStornoStatus, schichtZuw
 import { sicheresZiel } from "../modules/notifications/logic.js";
 import { useBestaetigung, useUnbestaetigt, SchichtBestaetigung, GanzeWocheLeiste, UnbestaetigtBoard, seedeDemoBestaetigung, bestaetigungRepository, sKey as bstKey, schnappschuss as bstSchnappschuss, alleSchichtenVon as bstAlleSchichten } from "../modules/bestaetigung/index.js";
 import { rueckRepository } from "../modules/bestaetigung/repository.js";
-import { MitAutoRecap, useLeitstand, useLeitstandBadge, seedeDemoKraftstoff, wocheDynamisch, besondereFahrten, schichtTag, FUELREQ_KEY, kraftstoffProBaustelle, baustellenkaesten, pauschalKraftstoff, fuelPrognose, KraftstoffWaechter } from "../modules/kraftstoff/index.js";
+import { MitAutoRecap, useLeitstand, useLeitstandBadge, seedeDemoKraftstoff, wocheDynamisch, besondereFahrten, schichtTag, FUELREQ_KEY, kraftstoffProBaustelle, baustellenkaesten, pauschalKraftstoff, fuelPrognose, KraftstoffWaechter, belegFehlt } from "../modules/kraftstoff/index.js";
+// n°110 : le gros Warnung du Mitarbeiters — SES LN manquants (Sakra/BÜP).
+import { lnFehltFuerMa } from "../modules/ln/logic.js";
 import { lnAnfrageRepository } from "../modules/ln/anfrageRepository.js";
 import { seedeDemoLn, seedeDemoLnManagement, seedeDemoSakraKanal, istSakra, istLnPflichtig, tankbelegDateien, lnManagementRepository, TANKBELEG_ZUORDNUNG_QK } from "../modules/ln/index.js";
 import { seedeDemoChat, chatRepository } from "../modules/chat/index.js";
@@ -5019,6 +5021,26 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
 // (P3/cahier §23 : « Geld » ersetzt durch « Stunden » — Netto-
 //  Arbeitsstunden + Verlauf Tag/Woche/Monat, KEIN Geld/Brutto)
 // ================================================================
+// ============================================================
+//  n°110 — LE GROS WARNUNG du Mitarbeiters : tant que le LN d'une de SES
+//  Schichten (Sakra/BÜP) n'est pas bearbeitet, et tant qu'un Tankbeleg
+//  reste dû après une Auszahlung, ça CRIE en tête de son plan.
+// ============================================================
+function MaGrosseWarnung({data,name,me}){
+  const fq=useQuery({queryKey:["ma-warnung","fuelreq"],queryFn:()=>sGet(FUELREQ_KEY,{})});
+  const lnFehlt=useMemo(()=>lnFehltFuerMa({weeks:(data&&data.weeks)||[],name}),[data,name]);
+  const belege=useMemo(()=>((fq.data&&fq.data.anfragen)||[])
+    .filter(a=>((a.maId&&me&&a.maId===me.id)||clean(a.name||"")===clean(name||""))&&belegFehlt(a)),
+    [fq.data,me,name]);
+  if(!lnFehlt.length&&!belege.length)return null;
+  return(<div className="warn-gross" role="alert">
+    {lnFehlt.length>0&&<div>🚨 <b>{tt("LEISTUNGSNACHWEIS FEHLT")} ({lnFehlt.length})</b> — {lnFehlt.slice(0,3).map(f=>`${f.baustelle} · ${f.datum}`).join(" · ")}{lnFehlt.length>3?" …":""}
+      <span className="warn-gross-sub">{tt("Bitte den LN in der App hochladen — die Warnung bleibt, bis er bearbeitet ist.")}</span></div>}
+    {belege.length>0&&<div>⛽ <b>{tt("TANKBELEG FEHLT")} ({belege.length})</b> — {tt("Geld wurde ausgezahlt, der Beleg fehlt noch.")}
+      <span className="warn-gross-sub">{tt("Beleg fotografieren und in der Tank-Anfrage einreichen.")}</span></div>}
+  </div>);
+}
+
 function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,setConf,msgs,setMsgs,lohn,setStammdaten,toast,onHome,qualis,setQualis,lnState,setLnState,ist,setIst,psaq,setPsaq,anwesen,setAnwesen,verf,setVerf,ui,setUi,viewAs}){
   const[tab,setTab]=useState("plan");
   const week=data.weeks[wi];
@@ -5149,6 +5171,8 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
           {id==="material"&&maMatOffen>0&&<i className="tab-badge">{maMatOffen}</i>}</button>))}
     </nav>
     <div className="macontent">
+      {/* n°110 : LE GROS WARNUNG du Mitarbeiters — LN et Tankbeleg. */}
+      {tab==="plan"&&<MaGrosseWarnung data={data} name={name} me={me}/>}
       {tab==="plan"&&<MaPlan data={data} name={name} wi={wi} setWi={setWi} week={week} me={me}
         hinweise={hinweise} conf={conf} setConf={setConf} abs={abs} toast={toast} msgs={msgs} setMsgs={setMsgs}
         lnState={lnState} setLnState={setLnState} ist={ist} setIst={setIst} psaq={psaq} setPsaq={setPsaq}
