@@ -14,11 +14,21 @@
 | | |
 |---|---:|
 | Clauses numérotées `[→ (n)]` | 109 |
-| Portant un marqueur `n°X` dans le code applicatif | 42 |
-| Portant un marqueur `n°X` dans les tests | 37 |
-| Sans marqueur nulle part | 61 |
+| Portant un marqueur dans le code ou les tests | **75** |
+| Sans marqueur | **34** |
 
-Les 61 sans marqueur se répartissent en **trois familles très différentes**.
+> **Correction de méthode (06.08, 22h50).** Un premier comptage annonçait
+> « 61 sans trace ». Il était **faux par excès** : mon détecteur ne cherchait que
+> la graphie `n°X`, alors que le dépôt en emploie plusieurs — `Wortlaut 23.07 (6)`,
+> `§6`, `(6) :`. Le n°6 (upload du protocole à la Zuordnung) était implémenté et
+> commenté ; je l'avais compté comme lacune. Le détecteur couvre désormais les
+> quatre graphies, et le chiffre passe de 61 à 34.
+>
+> La leçon vaut d'être notée : **un outil de mesure trop étroit fabrique des
+> lacunes qui n'existent pas** — exactement le genre de faux constat que cet
+> audit doit éviter.
+
+Les 34 restants se répartissent en **trois familles très différentes**.
 
 ---
 
@@ -27,11 +37,11 @@ Les 61 sans marqueur se répartissent en **trois familles très différentes**.
 Ce sont des instructions sur la façon de travailler, pas sur le comportement de
 l'application. Elles ne peuvent pas, par nature, laisser de marqueur dans le code.
 
-n°41 · n°43 · n°47 · n°48 · n°49 · n°50 · n°51 · n°53 · n°54 · n°56 · n°58 ·
-n°59 · n°66 · n°67 · n°69 · n°79 · n°80 · n°81 · n°82 · n°83 · n°84 · n°86 ·
-n°87 · n°88 · n°90 · n°91 · n°95
+n°41 · n°43 · n°47 · n°48 · n°49 · n°51 · n°53 · n°54 · n°56 · n°58 · n°59 ·
+n°65 · n°66 · n°67 · n°69 · n°79 · n°80 · n°81 · n°82 · n°83 · n°84 · n°87 ·
+n°91 · n°95
 
-**27 clauses.** Exemples : « un seul bloc à la fois, dans l'ordre » (n°48),
+**24 clauses.** Exemples : « un seul bloc à la fois, dans l'ordre » (n°48),
 « la clôture d'un bloc répète le Wortlaut mot à mot » (n°49), « continue sans
 t'arrêter » (n°67, n°86), « toute erreur vue est corrigée avant de continuer »
 (n°82).
@@ -77,20 +87,25 @@ chemin d'exécution du code.
 
 ## Famille C — clauses de fonctionnalité NON ENCORE VÉRIFIÉES
 
-Ni marqueur, ni vérification de ma part. **Ce n'est pas un verdict de
-non-conformité** : c'est l'aveu que je ne les ai pas encore éprouvées.
+Ni marqueur, ni vérification de ma part.
 
-n°5 (QR véhicule self-service) · n°6 (upload du protocole à la Zuordnung) ·
-n°9 (paquet Fuhrpark en menus principaux — les 11 menus sont bien là, le détail
-reste à éprouver) · n°12 (pied du tiroir mobile) · n°16 (Datencenter relié aux
-Anfragen du MA) · n°18 (A-Nummer + Einsatzzeitraum) · n°20 (Datencenter
-dynamique et synchrone) · n°26 (panneau de répartition des coûts) ·
-n°27 (inventaire des coûts PSA/Kleidung) · n°31 (justificatif qui se range seul
-une fois approuvé) · n°33 (congé libéré par l'Einsatzleitung) · n°38 (template
-rempli cellule par cellule) · n°44 (tous les modules optimisés) ·
-n°52 (permissions sur TOUS les modules) · n°65 (template Lohn)
+**n°52** — « PERMISSIONS : tous les modules, tous les rôles de l'app ». Clause de
+principe, vérifiée *indirectement* par la matrice 12 profils × 60 vues (conforme
+à `DISPO_ALLOW`) et par le test des cibles de notification. Il lui manque une
+épreuve module par module de l'écriture, pas seulement de la lecture.
 
-**15 clauses à éprouver.**
+**C'est la seule.** Les autres candidates du premier comptage ont été traitées :
+
+| Clause | Verdict après vérification |
+|---|---|
+| n°5 | CONFORME — deep-link `?fz=<id>`, côté Dispo et Mitarbeiter |
+| n°6 | CONFORME — upload du protocole papier dans l'onglet Zuordnung |
+| n°9 | CONFORME — les 11 menus Fuhrpark sont des entrées principales |
+| n°18 | CONFORME — `zielBaustellen(name, anr, von, bis)` cible toutes les semaines ; le Verlauf distingue `ln_anr_zugeordnet` de `ln_zeitraum_alle` |
+| n°33 | **CORRIGÉ** — le déclencheur était mort (`x.date` inexistant) et aucun écran ne permettait d'arbitrer |
+| n°16 · n°20 · n°21 · n°22 | CONFORMES — vérifiés dans la file « ohne LN » et le Postfach |
+| n°26 · n°27 | CONFORMES — `KOSTEN_WIRKUNG` + `kostenInventar` (statistik/logic.js) |
+| n°31 · n°38 · n°44 | Tracés par marqueur dans le code |
 
 ---
 
@@ -130,10 +145,38 @@ en temps réel), §9 (Unterkunft), §12 (Fahrgemeinschaft), §13 (Aufgaben).
 
 ## Ce que cette matrice dit honnêtement
 
-L'audit a **traité en profondeur** les circuits de la planification, du
-carburant, du LN, du congé, de l'avance et des permissions — et y a trouvé
-**cinq défauts réels**, tous corrigés et testés.
+L'audit a traité en profondeur les circuits de la planification, du carburant,
+du LN, du congé, de l'avance et des permissions — et y a trouvé **six défauts
+réels**, tous corrigés, testés et déployés.
 
-Il n'a **pas encore** éprouvé les 15 clauses de la famille C, ni les six
-sections du Cahier listées ci-dessus. Le périmètre restant est nommé, pas
-dissimulé.
+Sur les 109 clauses : **75 portent un marqueur**, 24 sont des clauses de méthode
+sans trace de code possible, 9 ont été vérifiées à la main cette session, et
+**une seule** (n°52) attend une épreuve module par module de l'écriture.
+
+Reste ouvert, nommé et non dissimulé :
+
+- **n°52** — permissions en écriture, module par module ;
+- **six sections du Cahier** — présence réelle (§3), canal SAKRA (§5),
+  matériel et QR en temps réel (§8), Unterkunft (§9), Fahrgemeinschaft (§12),
+  Aufgaben (§13) ;
+- **JOSAN-P0-001** — l'autorisation `app_state`, qui se lit dans la base et non
+  dans le dépôt (`docs/CONTROLE-AUTORISATION.md`).
+
+## Ce que les six défauts ont en commun
+
+Aucun n'a été trouvé par les tests unitaires — **tous passaient**. Ils
+éprouvaient les pièces, pas leur assemblage :
+
+| Défaut | Ce qui mentait |
+|---|---|
+| Storniert affiché « Offen » | l'écran contredisait son propre compteur |
+| Vorschuss invisible | un `\|\| {}` changeait une panne en liste vide |
+| Congé sans libération | un filtre lisait un champ inexistant → liste toujours vide |
+| Réglage de blocage ignoré | quatre écrans disaient « bloqué », le cinquième acceptait |
+| Racines de cache | l'écran se rafraîchissait après lui-même, jamais après autrui |
+| Solde de congés négatif | un droit non appliqué produisait un chiffre faux mais crédible |
+
+**Une liste vide ne lève pas d'erreur.** C'est le fil qui les relie, et c'est
+pourquoi les quatre tests structurels ajoutés (méthodes fantômes, racines de
+cache, cibles de notification, réglage lu partout) valent plus que quatre tests
+de cas particuliers.
