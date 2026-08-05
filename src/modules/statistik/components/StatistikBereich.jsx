@@ -10,8 +10,11 @@
 //    · defizit     — Defizit-Analyse : mesures + chiffres (Wortlaut §20)
 // ============================================================
 import { useMemo, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { tt, activeLocale } from "../../../i18n.js";
 import { buildGeld } from "../../../lib/geld.js";
+// n°108 : les Nachträge GENEHMIGT remontent chez le Statistiker — le pont.
+import { projekteRepository, PROJEKTE_QK } from "../../projekte/repository.js";
 import { clean, euro } from "../../../lib/format.js";
 import { isoDay, dateLabel } from "../../../lib/dates.js";
 import { allEinsaetze } from "../../../lib/woche.js";
@@ -305,6 +308,38 @@ function RechnungZeitraumVorschlag({ fin, setFin, rechnreg, toast }) {
 }
 
 // ============================================================
+//  n°108 — le pont Projekte → Statistik : les Nachträge GENEHMIGT (et
+//  abgerechnet) sont de l'Erlös SUPPLÉMENTAIRE des Maßnahmen. Ils sont
+//  ausgewiesen ICI, à part — les colonnes des Baustellen restent le
+//  miroir exact des Rechnungen (l'invariant n°97 ne bouge pas).
+// ============================================================
+function NachtragErloesStreifen() {
+  const q = useQuery({ queryKey: [...PROJEKTE_QK, "erloes"], queryFn: async () => ({
+    projekte: await projekteRepository.liste(),
+    nachtraege: await projekteRepository.nachtraege(),
+  }) });
+  const zeilen = useMemo(() => {
+    const projekte = (q.data && q.data.projekte) || [];
+    const genehmigt = ((q.data && q.data.nachtraege) || [])
+      .filter((n) => n.status === "genehmigt" || n.status === "abgerechnet");
+    return projekte.map((p) => {
+      const eigene = genehmigt.filter((n) => n.projektId === p.id);
+      const summe = eigene.reduce((s, n) => s + (n.betrag || 0), 0);
+      return summe > 0 ? { id: p.id, label: p.titel || p.pnr || "—", kunde: p.kunde, summe, anzahl: eigene.length } : null;
+    }).filter(Boolean);
+  }, [q.data]);
+  if (!zeilen.length) return null;
+  const gesamt = zeilen.reduce((s, z) => s + z.summe, 0);
+  return (
+    <div className="st-pausch" style={{ borderColor: "#3E7A4C" }}>
+      ⚖ <b>{tt("Nachträge (genehmigt)")}:</b> {euro(gesamt)} —{" "}
+      {zeilen.map((z) => `${z.label}${z.kunde ? " (" + z.kunde + ")" : ""}: ${euro(z.summe)} · ${z.anzahl}×`).join(" | ")}
+      {" — "}{tt("zusätzlicher Erlös der Maßnahmen (Modul Projekte)")}
+    </div>
+  );
+}
+
+// ============================================================
 //  2) RENTABILITÄT JE BAUSTELLE — automatique (Wortlaut §20/§64)
 // ============================================================
 function RentabilitaetTab({ ctx, goto }) {
@@ -485,6 +520,12 @@ function RentabilitaetTab({ ctx, goto }) {
               {" ("}{tt("Schlüssel: pro Kopf & Tag")}{")"}
             </div>
           )}
+
+          {/* n°108 : les NACHTRÄGE genehmigt/abgerechnet — l'Erlös supplémentaire
+              des Maßnahmen, ausgewiesen à part (les colonnes Baustellen restent
+              le miroir exact des Rechnungen, n°97). */}
+          <NachtragErloesStreifen />
+
 
           {!res.zeilen.length && <div className="hint">{tt("Keine Baustellen mit Aktivität in diesem Zeitraum.")}</div>}
           {!!res.zeilen.length && (

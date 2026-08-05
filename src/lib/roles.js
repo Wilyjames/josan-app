@@ -101,7 +101,8 @@ export const DISPO_ALLOW={
  material:["datencenter",...STATS_BASE,"material","matverfolgung","msgs","todos","konto","showroom"],
  lnb:["datencenter",...STATS_BASE,"ln","speicher","msgs","todos","konto","showroom"],
  // n°108 : le Projektmanager — Projekte & Nachträge + le socle commun.
- projektmanager:["datencenter",...STATS_BASE,"projekte","rentab","msgs","todos","konto","showroom"]};
+ // « projekte » en TÊTE : c'est sa vue d'atterrissage (allow[0]).
+ projektmanager:["projekte","datencenter",...STATS_BASE,"rentab","msgs","todos","konto","showroom"]};
 // ---------- Multi-profils par compte (un e-mail → plusieurs rôles) ----------
 // Wortlaut 18.07 : « le multiple profil pour un email ». Un compte peut porter
 // plusieurs droles (profiles.droles = tableau). On renvoie la liste dédupliquée
