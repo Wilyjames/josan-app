@@ -12,6 +12,14 @@ import { tt } from "../../../i18n.js";
 import { dateLabel } from "../../../lib/dates.js";
 import { abwesenheitsListe, heuteAbwesend } from "../logic.js";
 
+// dateLabel attend un OBJET Date — nos périodes sont des chaînes ISO.
+// (Bug vu en direct le 06.08 : colonnes von/bis vides dans l'Übersicht.)
+const tagLabel = (iso) => {
+  if (!iso) return "—";
+  const d = new Date(String(iso).slice(0, 10) + "T12:00:00");
+  return isNaN(d) ? "—" : dateLabel(d);
+};
+
 const ART_IC = { Urlaub: "🏖", Krank: "🤒", "Nicht verfügbar": "⛔" };
 
 function StatusPille({ status }) {
@@ -34,8 +42,8 @@ function Familie({ icon, titel, zeilen, mitQuelle, nurAktuelle }) {
             <tbody>{sichtbar.map((z, i) => (
               <tr key={z.antragId || z.name + z.von + i}>
                 <td className="b">{z.name}</td>
-                <td className="tnum">{dateLabel(z.von)}</td>
-                <td className="tnum">{dateLabel(z.bis)}</td>
+                <td className="tnum">{tagLabel(z.von)}</td>
+                <td className="tnum">{tagLabel(z.bis)}</td>
                 {mitQuelle ? <td className="abw-quelle abw-md">{tt(z.quelle)}</td>
                   : <td className="r tnum">{z.tage}</td>}
                 <td className="c"><StatusPille status={z.status} /></td>
