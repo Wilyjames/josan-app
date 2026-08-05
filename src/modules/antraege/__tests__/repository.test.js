@@ -62,11 +62,12 @@ describe("seed démo", () => {
     { id: "franck-nami", name: "Franck" }, { id: "mesut-akbas", name: "Mesut" }, { id: "bertan-bogazkaya", name: "Bertan" },
   ];
   beforeEach(() => seedeDemoSonstigeAntraege(MA));
-  it("contient 1 Tausch (Einsatzleiter) + 1 Vorschuss (Lohn), tous beantragt", async () => {
+  it("contient 1 Tausch + 1 Vorschuss, tous beantragt — visibles des Abteilungen (n°96)", async () => {
     const { antraege } = await sonstigeAntraegeRepository.uebersicht();
     expect(antraege).toHaveLength(2);
-    expect(antraegeFuer(antraege, "einsatzleiter").filter((a) => a.status === "beantragt")).toHaveLength(1);
-    expect(antraegeFuer(antraege, "lohn").filter((a) => a.status === "beantragt")).toHaveLength(1);
+    // n°96 : Verwaltung/EL/Lohn VOIENT tout ; la décision (GF/TL) est à part.
+    expect(antraegeFuer(antraege, "einsatzleiter").filter((a) => a.status === "beantragt")).toHaveLength(2);
+    expect(antraegeFuer(antraege, "lohn").filter((a) => a.status === "beantragt")).toHaveLength(2);
   });
   it("contient des check-ins (pünktlich + verspätet)", async () => {
     const { checkins } = await sonstigeAntraegeRepository.uebersicht();

@@ -1193,11 +1193,12 @@ function Dispo(props){
           ist={props.ist} anwesen={props.anwesen} setIst={props.setIst} setAnwesen={props.setAnwesen}/>:<Empty>{tt("Keine Woche vorhanden.")}</Empty>)}
         {view==="msgs"&&<MsgsView {...props} topics={topics}/>}
         {view==="antr"&&<>
-          {/* Wortlaut 18.07 : Tausch & Vorschuss ne sont PLUS une navigation à part —
-              ce sont des Anfragen des Mitarbeiter comme les autres, traités ICI
-              (Tausch→Einsatzleiter, Vorschuss→Lohn/GF). La Lohnbuchhaltung ne voit
-              que la partie Tausch/Vorschuss (pas Urlaub/Krank). */}
-          {drole!=="lohn"&&<Antraege {...props}/>}
+          {/* n°96 (06.08) : « tout doit être visible par ces Abteilungen
+              (Verwaltung, Einsatzplanung, Lohn) » — le Lohn voit désormais
+              AUSSI les Urlaub/Krank (l'exclusion du 18.07 est levée). La
+              DÉCISION Urlaub/Vorschuss appartient à la GF ou au Teamleiter
+              (verrouillée dans le composant). */}
+          <Antraege {...props}/>
           <SonstigeAntraegeBereich drole={drole} toast={props.toast}
             mitarbeiter={data.stammdaten.mitarbeiter}/>
         </>}
@@ -2606,6 +2607,12 @@ const ANTRAG_META={urlaub:{label:"Urlaub / Abwesenheit",ic:"🏖",c:C.blue},
   tausch:{label:"Schicht-Tausch",ic:"🔄",c:C.green}};
 function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
   const limited=drole==="einsatzleiter";
+  // n°96 : la DÉCISION appartient à la GF (chefin) ou au Teamleiter (master
+  // en secours). Exception : la KRANKMELDUNG reste décidable par
+  // l'Einsatzleitung — il faut remplacer quelqu'un le matin même.
+  const darfEntscheiden=(t)=>t==="krank"
+    ?["einsatzleiter","chefin","teamleiter","master"].includes(drole)
+    :["chefin","teamleiter","master"].includes(drole);
   const[seenAU,setSeenAU]=useState(new Set());
   // Tausch & Vorschuss sont désormais traités dans la section dédiée (module P5,
   // rendue juste en-dessous) — on les exclut de la liste legacy pour éviter le doublon.
@@ -2682,19 +2689,22 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
               <div className="antrag-d">{a.detail}</div>
               <div className="antrag-m">{new Date(a.erstellt).toLocaleDateString(activeLocale())}{a.betrag?` · ${euro(a.betrag)}`:""}{a.von?` · ${a.von} → ${a.bis||a.von}`:""}</div>
               {a.fileId&&<button className="linkbtn" style={{marginTop:6}} onClick={()=>openAU(a)}>{tt("📎 AU-Bescheinigung herunterladen")}{a.fname?` (${a.fname})`:""}</button>}</div>
-            {(st==="eingereicht"||st==="in_pruefung")?<div className="antrag-btns">
+            {(st==="eingereicht"||st==="in_pruefung")?(darfEntscheiden(a.typ)?<div className="antrag-btns">
               {locked&&<span className="fns" style={{fontSize:11,color:C.amber,alignSelf:"center"}}>{tt("📎 zuerst öffnen")}</span>}
               {st==="eingereicht"&&<button className="btn-ghost sm" onClick={()=>setStatus(a.id,"in_pruefung")}>{tt("→ in Prüfung")}</button>}
               <button className="ok" disabled={locked} onClick={()=>setStatus(a.id,"genehmigt")}>{a.typ==="krank"?tt("Bestätigen"):tt("Genehmigen")}</button>
               <button className="no" disabled={locked} onClick={()=>setStatus(a.id,"abgelehnt")}>{tt("Ablehnen")}</button></div>
+              // n°96 : les autres Abteilungen VOIENT tout — la décision, elle,
+              // attend la GF ou le Teamleiter.
+              :<span className="fns" style={{alignSelf:"center"}}>⏳ {tt("Entscheidung: Geschäftsführung / Teamleiter")}</span>)
               :<div className="antrag-btns" style={{flexDirection:"column",alignItems:"flex-end",gap:4}}>
                 <span className={"stpill "+(st==="genehmigt"?"g":"r")}>{tt(label)}</span>
-                <span className="no-print" style={{display:"flex",gap:6}}>
+                {darfEntscheiden(a.typ)&&<span className="no-print" style={{display:"flex",gap:6}}>
                   {st!=="genehmigt"&&st!=="storniert"&&<button className="linkbtn" onClick={()=>setStatus(a.id,"genehmigt")}>{tt("→ genehmigen")}</button>}
                   {st!=="abgelehnt"&&st!=="storniert"&&<button className="linkbtn" style={{color:C.red}} onClick={()=>setStatus(a.id,"abgelehnt")}>{tt("→ ablehnen")}</button>}
                   {/* Bloc 10 : storniert — un genehmigt annulé rend ses jours. */}
                   {st==="genehmigt"&&<button className="linkbtn" style={{color:C.red}} onClick={()=>setStatus(a.id,"storniert")}>{tt("→ stornieren")}</button>}
-                  <button className="linkbtn" onClick={()=>setStatus(a.id,"eingereicht")}>{tt("→ offen")}</button></span></div>}
+                  <button className="linkbtn" onClick={()=>setStatus(a.id,"eingereicht")}>{tt("→ offen")}</button></span>}</div>}
           </div>);}):<Empty>{tt("Keine Einträge.")}</Empty>}
       </Sec>);})}
     <div className="hint">{tt("Bestätigte Krankmeldungen und genehmigte Urlaube fließen automatisch in die Planung ein: Abwesende werden bei der Zuweisung markiert und im Cockpit gewarnt.")}</div>
@@ -4901,18 +4911,24 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
       // profil ouvre l'ecran. Pour une KRANKMELDUNG c'est le cas le plus grave :
       // il faut remplacer quelqu'un le matin meme. La demande part donc chez
       // celui qui decide, avec une priorite a la hauteur de l'urgence.
-      const ANTRAG_ZIEL={krank:"dispo:einsatzleiter",urlaub:"dispo:verwaltung",
-        vorschuss:"dispo:verwaltung",tausch:"dispo:einsatzleiter"};
+      // n°96 (06.08) : « les demandes de urlaub doivent également être reçues
+      // par la verwaltung … verwaltung et lohn » — l'Urlaubsantrag part vers
+      // les DEUX profils (la Verwaltung tient le Konto, le Lohn paie — n°63).
+      const ANTRAG_ZIELE={krank:["dispo:einsatzleiter"],
+        urlaub:["dispo:verwaltung","dispo:lohn","dispo:teamleiter","dispo:chefin"],
+        vorschuss:["dispo:verwaltung","dispo:teamleiter","dispo:chefin"],
+        tausch:["dispo:einsatzleiter"]};
       const ANTRAG_WORT={krank:"Krankmeldung",urlaub:"Urlaubsantrag",
         vorschuss:"Vorschuss-Antrag",tausch:"Schichttausch-Antrag"};
-      notificationsRepository.sende({
-        an:ANTRAG_ZIEL[typ]||"dispo:verwaltung",
-        typ:"antrag_neu",prioritaet:typ==="krank"?"kritisch":"wichtig",
-        id:"antrag:"+antragId,
-        titel:"Neu: "+(ANTRAG_WORT[typ]||"Antrag"),
-        text:name+(payload.von?` · ab ${payload.von}`:"")+(payload.bis?` bis ${payload.bis}`:"")
-          +(payload.grund?` — ${payload.grund}`:""),
-        ziel:{view:"antr"}}).catch(e=>console.warn("[antrag] notification",e));
+      for(const[i,an]of(ANTRAG_ZIELE[typ]||["dispo:verwaltung"]).entries())
+        notificationsRepository.sende({
+          an,
+          typ:"antrag_neu",prioritaet:typ==="krank"?"kritisch":"wichtig",
+          id:"antrag:"+antragId+(i?":"+an.split(":")[1]:""),
+          titel:"Neu: "+(ANTRAG_WORT[typ]||"Antrag"),
+          text:name+(payload.von?` · ab ${payload.von}`:"")+(payload.bis?` bis ${payload.bis}`:"")
+            +(payload.grund?` — ${payload.grund}`:""),
+          ziel:{view:"antr"}}).catch(e=>console.warn("[antrag] notification",e));
       toast(typ==="krank"?"Krankmeldung gesendet — gute Besserung!":"Antrag gesendet");
     }catch(err){toast(err.message,"err");}};
   const bd=(()=>{const g=me?.geburtstag;if(!g)return null;

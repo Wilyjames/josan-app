@@ -18,23 +18,24 @@ describe("enums & infos", () => {
   });
 });
 
-describe("routage & compétence", () => {
-  it("Tausch → Einsatzleiter, Vorschuss → Lohn/GF", () => {
+describe("routage & compétence (n°96 : GF/Teamleiter tranchent, les Abteilungen voient)", () => {
+  it("Tausch → Einsatzleiter ; Vorschuss → GF/Teamleiter (n°96 mot à mot)", () => {
     expect(zustaendigFuer("tausch")).toEqual(["einsatzleiter"]);
-    expect(zustaendigFuer("vorschuss")).toEqual(["lohn", "chefin"]);
+    expect(zustaendigFuer("vorschuss")).toEqual(["chefin", "teamleiter"]);
   });
-  it("kannBearbeiten selon le type", () => {
+  it("kannBearbeiten : le Lohn ne DÉCIDE plus le Vorschuss — GF/TL/Master oui", () => {
     expect(kannBearbeiten("einsatzleiter", "tausch")).toBe(true);
     expect(kannBearbeiten("einsatzleiter", "vorschuss")).toBe(false);
-    expect(kannBearbeiten("lohn", "vorschuss")).toBe(true);
-    expect(kannBearbeiten("teamleiter", "tausch")).toBe(true); // voit tout
+    expect(kannBearbeiten("lohn", "vorschuss")).toBe(false);
+    expect(kannBearbeiten("chefin", "vorschuss")).toBe(true);
+    expect(kannBearbeiten("teamleiter", "tausch")).toBe(true);
     expect(kannBearbeiten("master", "vorschuss")).toBe(true);
   });
-  it("antraegeFuer filtre par compétence", () => {
+  it("la VISIBILITÉ est plus large que la décision : Verwaltung/EL/Lohn voient TOUT", () => {
     const A = [{ typ: "tausch" }, { typ: "vorschuss" }];
-    expect(antraegeFuer(A, "einsatzleiter")).toHaveLength(1);
-    expect(antraegeFuer(A, "lohn")).toHaveLength(1);
-    expect(antraegeFuer(A, "teamleiter")).toHaveLength(2);
+    for (const drole of ["verwaltung", "einsatzleiter", "lohn", "chefin", "teamleiter", "master"])
+      expect(antraegeFuer(A, drole), drole).toHaveLength(2);
+    expect(antraegeFuer(A, "kraftstoff"), "hors Abteilungen n°96 : rien").toHaveLength(0);
   });
 });
 
@@ -63,9 +64,10 @@ describe("listes & compteurs", () => {
   it("antraegeVon d'un MA, récent d'abord", () => {
     expect(antraegeVon(A, "m1").map((x) => x.id)).toEqual(["b", "a"]);
   });
-  it("offeneAnzahl par profil", () => {
-    expect(offeneAnzahl(A, "einsatzleiter")).toBe(1); // le Tausch beantragt
-    expect(offeneAnzahl(A, "lohn")).toBe(1);          // le Vorschuss beantragt (c)
+  it("offeneAnzahl par profil — n°96 : le badge suit la VISIBILITÉ (tout ouvert se voit)", () => {
+    expect(offeneAnzahl(A, "einsatzleiter")).toBe(2); // Tausch + Vorschuss beantragt
+    expect(offeneAnzahl(A, "lohn")).toBe(2);
+    expect(offeneAnzahl(A, "kraftstoff")).toBe(0);    // hors Abteilungen n°96
   });
 });
 

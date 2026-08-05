@@ -31,9 +31,12 @@ export function statusInfo(status) {
 }
 
 /** Abteilung(en) compétente(s) pour un type (Wortlaut : Tausch→Einsatzleiter,
- *  Vorschuss→Lohn/GF). master/teamleiter voient tout en plus. */
+ *  Vorschuss→GF/Teamleiter). master/teamleiter voient tout en plus. */
+// n°96 (06.08) : « c'est la Geschäftsführerin ou le Teamleiter qui tranche
+// pour les Urlaub ou Vorschuss » — le Lohn ne DÉCIDE plus le Vorschuss,
+// il le VOIT (comme la Verwaltung et l'Einsatzplanung).
 export function zustaendigFuer(typ) {
-  return typ === "vorschuss" ? ["lohn", "chefin"] : ["einsatzleiter"];
+  return typ === "vorschuss" ? ["chefin", "teamleiter"] : ["einsatzleiter"];
 }
 
 /** Ce profil traite-t-il ce type d'Antrag ? */
@@ -42,9 +45,16 @@ export function kannBearbeiten(drole, typ) {
   return zustaendigFuer(typ).includes(drole);
 }
 
-/** Anträge visibles/à traiter pour un profil (filtrage par compétence). */
+// n°96 : « tout doit être visible par ces Abteilungen (Verwaltung,
+// Einsatzplanung, Lohn) » — la VISIBILITÉ est plus large que la décision.
+const SICHTBAR_ALLE = ["verwaltung", "einsatzleiter", "lohn", "chefin", "teamleiter", "master"];
+export function sichtbarTyp(drole, typ) {
+  return SICHTBAR_ALLE.includes(drole) || kannBearbeiten(drole, typ);
+}
+
+/** Anträge visibles pour un profil (visibilité n°96 ; décision à part). */
 export function antraegeFuer(antraege, drole) {
-  return (antraege || []).filter((a) => kannBearbeiten(drole, a.typ));
+  return (antraege || []).filter((a) => sichtbarTyp(drole, a.typ));
 }
 
 /** null = valide, sinon message d'erreur. */

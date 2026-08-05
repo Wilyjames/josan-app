@@ -13,7 +13,7 @@ import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { useSonstigeAntraege } from "../hooks.js";
 import {
-  ANTRAG_TYP, typInfo, statusInfo, zustaendigFuer, antraegeFuer, kannBearbeiten, puenktlichkeitInfo,
+  ANTRAG_TYP, typInfo, statusInfo, zustaendigFuer, antraegeFuer, kannBearbeiten, sichtbarTyp, puenktlichkeitInfo,
 } from "../logic.js";
 
 const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
@@ -56,13 +56,16 @@ function AntragKarte({ a, sa, drole, toast, mitarbeiter }) {
         {datei && <DateiVorschau file={datei} onClose={() => setDatei(null)} />}
       </div>}
       {a.bearbeitungNotiz && <div className="kf-item-g">📝 {a.bearbeitungNotiz}{a.bearbeitetVon ? " — " + rolleLabel(a.bearbeitetVon) : ""}</div>}
-      {a.status === "beantragt" &&
-        <div className="kf-lt-akt no-print" style={{ flexWrap: "wrap" }}>
-          <input className="inp" style={{ flex: 1, minWidth: 160 }} placeholder={tt("Notiz (Dokumentation) …")}
-            value={notiz} onChange={(e) => setNotiz(e.target.value)} />
-          <button className="btn-ghost sm" disabled={!dateiGeprueft} onClick={() => wrap("genehmigt")}>✓ {tt("Genehmigen")}</button>
-          <button className="btn-ghost sm" disabled={!dateiGeprueft} onClick={() => wrap("abgelehnt")}>✕ {tt("Ablehnen")}</button>
-        </div>}
+      {a.status === "beantragt" && (kannBearbeiten(drole, a.typ)
+        ? <div className="kf-lt-akt no-print" style={{ flexWrap: "wrap" }}>
+            <input className="inp" style={{ flex: 1, minWidth: 160 }} placeholder={tt("Notiz (Dokumentation) …")}
+              value={notiz} onChange={(e) => setNotiz(e.target.value)} />
+            <button className="btn-ghost sm" disabled={!dateiGeprueft} onClick={() => wrap("genehmigt")}>✓ {tt("Genehmigen")}</button>
+            <button className="btn-ghost sm" disabled={!dateiGeprueft} onClick={() => wrap("abgelehnt")}>✕ {tt("Ablehnen")}</button>
+          </div>
+        // n°96 : visible pour Verwaltung/Einsatzplanung/Lohn — la décision
+        // attend la GF ou le Teamleiter.
+        : <div className="fns">⏳ {tt("Entscheidung: Geschäftsführung / Teamleiter")}</div>)}
     </div>
   );
 }
@@ -70,7 +73,7 @@ function AntragKarte({ a, sa, drole, toast, mitarbeiter }) {
 export default function SonstigeAntraegeBereich({ drole = "einsatzleiter", toast, mitarbeiter = [] }) {
   const sa = useSonstigeAntraege();
   const meine = useMemo(() => antraegeFuer(sa.antraege, drole), [sa.antraege, drole]);
-  const typen = ANTRAG_TYP.filter((typ) => kannBearbeiten(drole, typ));
+  const typen = ANTRAG_TYP.filter((typ) => sichtbarTyp(drole, typ)); // n°96 : voir ≠ décider
   const checkins = useMemo(() => [...(sa.checkins || [])].sort((a, b) => String(b.am).localeCompare(String(a.am))), [sa.checkins]);
   if (sa.laedt) return <div className="hint">{tt("Wird geladen …")}</div>;
 
@@ -86,7 +89,7 @@ export default function SonstigeAntraegeBereich({ drole = "einsatzleiter", toast
           <div className="sec-b">
             <div className="hint antrag-einzeln-hint">{tt(typ === "tausch"
               ? "Eigener Tausch-Bereich — zuständig ist die Einsatzleitung."
-              : "Eigener Vorschuss-Bereich — zuständig sind Lohnbuchhaltung und Geschäftsführung.")}</div>
+              : "Eigener Vorschuss-Bereich — die Entscheidung treffen Geschäftsführung oder Teamleiter.")}</div>
             {!offen.length && <div className="hint" style={{ marginTop: 8 }}>{tt(typ === "tausch" ? "Keine offenen Tauschanträge." : "Keine offenen Vorschüsse.")}</div>}
             <div className="kf-liste" style={{ marginTop: 10 }}>
               {offen.map((a) => <AntragKarte key={a.id} a={a} sa={sa} drole={drole} toast={toast} mitarbeiter={mitarbeiter} />)}
