@@ -1983,7 +1983,11 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     const m=maByName(data.stammdaten,clean(name));if(!m)return null;
     const docs=(vw.maDokumente||[]).filter(x=>x.mitarbeiterId===m.id);
     const fn=clean(funktion)?[clean(funktion)]:funktionenVon(m,vw.maFunktionen);
-    const p=maPlanbar(docs,vw.dokumentTypen||[],fn);
+    // Le RÉGLAGE (décision 24.07) doit être lu ICI aussi. Sans lui, ce point de
+    // passage jugeait toujours au régime permissif pendant que la Verwaltung, la
+    // GF, le Teamleiter et le Lohn appliquaient le régime strict : quatre écrans
+    // annonçaient « bloqué » et la planification acceptait quand même.
+    const p=maPlanbar(docs,vw.dokumentTypen||[],fn,new Date(),data.stammdaten);
     if(p.planbar)return null;
     return p.gruende.map(g=>g.typName+(g.fehlt?` (${tt("fehlt")})`:g.pruef?` (${tt(PRUEF_LABEL[g.pruef]||g.pruef)})`:` (${tt("abgelaufen")})`)).join(", ");
   };
