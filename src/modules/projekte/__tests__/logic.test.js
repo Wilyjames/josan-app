@@ -4,7 +4,7 @@ import { MEM, setDemo } from "../../../lib/storage.js";
 import {
   projektIst, budgetStand, nachtragKandidaten, gehoertZuProjekt,
   preisVon, naechsteNachtragNr, unbekannteNummern, fnCode, mitIstKorrektur,
-  baustellenRegister,
+  baustellenRegister, baustellenVorschlaegeFuerProjekt,
 } from "../logic.js";
 import { projekteRepository } from "../repository.js";
 
@@ -128,8 +128,8 @@ describe("n°109 — le Ist se corrige à la main, l'unité voyage avec le maté
   });
 });
 
-describe("le Baustellen-Register — classé Kunde → Nummern", () => {
-  it("groupe par Kunde, porte pnr/anr/SAP/Share et compte Schichten + Wochen", () => {
+describe("le Baustellen-Register — classement STRICT (n°111)", () => {
+  it("groupe par Kunde, porte tous les numéros et compte Schichten + Wochen", () => {
     const w = woche();
     w.blocks[0].days[0].shareId = "SH-1"; w.blocks[0].days[0].sap = "SAP-9";
     const reg = baustellenRegister({ weeks: [w] });
@@ -137,18 +137,103 @@ describe("le Baustellen-Register — classé Kunde → Nummern", () => {
     expect(reg[0].kunde).toBe("DB InfraGO");
     const e = reg[0].eintraege[0];
     expect(e.baustelle).toBe("Hbf Speyer");
-    expect(e.pnr).toBe("P-1");
-    expect(e.anr).toBe("A-1");
-    expect(e.shareId).toBe("SH-1");
-    expect(e.sap).toBe("SAP-9");
+    expect(e.pnrs).toEqual(["P-1"]);
+    expect(e.anrs).toEqual(["A-1"]);
+    expect(e.shareIds).toEqual(["SH-1"]);
+    expect(e.saps).toEqual(["SAP-9"]);
     expect(e.schichten).toBe(1);
     expect(e.wochen).toEqual(["10.08-16.08.26"]);
   });
+
+  it("MÊME NOM, un jour avec Projekt-Nr et un sans → UNE seule ligne (le doublon vu en live)", () => {
+    const w1 = woche();                                  // Hbf Speyer · P-1 · A-1
+    const w2 = woche();
+    w2.tag = "17.08-23.08.26";
+    w2.blocks[0].days[0].pnr = "";                       // même nom, SANS pnr
+    w2.blocks[0].days[0].anr = "A-2";
+    const reg = baustellenRegister({ weeks: [w1, w2] });
+    expect(reg[0].eintraege).toHaveLength(1);
+    const e = reg[0].eintraege[0];
+    expect(e.anrs).toEqual(["A-1", "A-2"]);
+    expect(e.pnrs).toEqual(["P-1"]);
+    expect(e.schichten).toBe(2);
+    expect(e.wochen).toEqual(["10.08-16.08.26", "17.08-23.08.26"]);
+  });
+
+  it("NOMS différents mais MÊME A-Nummer → fusion ; la casse ne sépare jamais", () => {
+    const w1 = woche();
+    const w2 = woche();
+    w2.tag = "17.08-23.08.26";
+    w2.blocks[0].titles[0] = "HBF SPEYER Gleis 4";       // autre nom
+    w2.blocks[0].days[0].anr = "a-1";                    // même A-Nr, autre casse
+    w2.blocks[0].days[0].pnr = "";
+    const reg = baustellenRegister({ weeks: [w1, w2] });
+    expect(reg[0].eintraege).toHaveLength(1);
+    expect(reg[0].eintraege[0].namen).toHaveLength(2);
+  });
+
+  it("fusion TRANSITIVE : A~B par le nom, B~C par l'A-Nummer → une seule ligne", () => {
+    const w1 = woche();                                  // "Hbf Speyer" · A-1
+    const w2 = woche(); w2.tag = "17.08-23.08.26";
+    w2.blocks[0].days[0].anr = "A-99"; w2.blocks[0].days[0].pnr = ""; // "Hbf Speyer" · A-99
+    const w3 = woche(); w3.tag = "24.08-30.08.26";
+    w3.blocks[0].titles[0] = "Anderer Ort";
+    w3.blocks[0].days[0].anr = "A-99"; w3.blocks[0].days[0].pnr = ""; // "Anderer Ort" · A-99
+    const reg = baustellenRegister({ weeks: [w1, w2, w3] });
+    expect(reg[0].eintraege).toHaveLength(1);
+    expect(reg[0].eintraege[0].schichten).toBe(3);
+  });
+
+  it("des chantiers SANS lien restent des lignes séparées", () => {
+    const w1 = woche();
+    const w2 = woche(); w2.tag = "17.08-23.08.26";
+    w2.blocks[0].titles[0] = "Ganz woanders";
+    w2.blocks[0].days[0].anr = "A-777"; w2.blocks[0].days[0].pnr = "";
+    const reg = baustellenRegister({ weeks: [w1, w2] });
+    expect(reg[0].eintraege).toHaveLength(2);
+  });
+
   it("un jour sans Kunde tombe dans « — ohne Kunde — », jamais perdu", () => {
     const w = woche();
     w.blocks[0].days[0].kunde = "";
     const reg = baustellenRegister({ weeks: [w] });
     expect(reg[0].kunde).toBe("— ohne Kunde —");
+  });
+});
+
+describe("n°112 — le projet propose ses Baustellen, et accepte la main", () => {
+  it("l'appartenance par NOM rattaché : un chantier SANS numéro entre dans le projet", () => {
+    const p = { ...projekt, pnr: "", anrs: [], baustellen: ["Hbf Speyer"] };
+    expect(gehoertZuProjekt(p, { pnr: "", anr: "", baustelle: "hbf speyer" })).toBe(true);
+    expect(gehoertZuProjekt(p, { pnr: "", anr: "", baustelle: "Anderer Ort" })).toBe(false);
+  });
+
+  it("les Vorschläge : les chantiers du MÊME Kunde qui n'appartiennent pas encore", () => {
+    const w1 = woche();                                   // Hbf Speyer · A-1 · P-1 (appartient)
+    const w2 = woche(); w2.tag = "17.08-23.08.26";
+    w2.blocks[0].titles[0] = "Gleisbau Nord";
+    w2.blocks[0].days[0].anr = "A-500"; w2.blocks[0].days[0].pnr = "";
+    const v = baustellenVorschlaegeFuerProjekt({ weeks: [w1, w2], projekt });
+    expect(v).toHaveLength(1);
+    expect(v[0].baustelle).toBe("Gleisbau Nord");
+    // un AUTRE Kunde ne se propose jamais
+    const w3 = woche(); w3.tag = "24.08-30.08.26";
+    w3.blocks[0].titles[0] = "Fremder Ort"; w3.blocks[0].days[0].kunde = "Leonhard Weiss";
+    w3.blocks[0].days[0].anr = "A-900"; w3.blocks[0].days[0].pnr = "";
+    const v2 = baustellenVorschlaegeFuerProjekt({ weeks: [w1, w2, w3], projekt });
+    expect(v2.some((x) => x.baustelle === "Fremder Ort")).toBe(false);
+  });
+
+  it("une Baustelle übernommen (nom au projet) cesse d'être proposée", () => {
+    const w1 = woche();
+    const w2 = woche(); w2.tag = "17.08-23.08.26";
+    w2.blocks[0].titles[0] = "Gleisbau Nord";
+    w2.blocks[0].days[0].anr = "A-500"; w2.blocks[0].days[0].pnr = "";
+    const p = { ...projekt, baustellen: ["Gleisbau Nord"] };
+    expect(baustellenVorschlaegeFuerProjekt({ weeks: [w1, w2], projekt: p })).toHaveLength(0);
+    // et son Ist compte désormais dans le projet
+    const ist = projektIst({ weeks: [w1, w2], projekt: p, katalogKunde: {} });
+    expect(ist.schichten).toBe(2);
   });
 });
 

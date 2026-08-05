@@ -18,7 +18,7 @@ import { FUNKTIONEN } from "../../../lib/woche.js";
 import { projekteRepository, PROJEKTE_QK } from "../repository.js";
 import {
   projektIst, budgetStand, nachtragKandidaten, unbekannteNummern, fnCode, mitIstKorrektur,
-  baustellenRegister,
+  baustellenRegister, baustellenVorschlaegeFuerProjekt,
 } from "../logic.js";
 
 const CODES = FUNKTIONEN.map(fnCode);
@@ -63,6 +63,8 @@ export default function ProjekteBereich({ data, drole, toast }) {
   // n°108 : un Nachtrag que la machine ne voit pas — saisie LIBRE.
   const [freiOffen, setFreiOffen] = useState(false);
   const [frei, setFrei] = useState({ betreff: "", menge: "", einheit: "h", betrag: "", begruendung: "" });
+  // n°112 : rattacher une Baustelle à la main.
+  const [bstNeu, setBstNeu] = useState("");
 
   const projekt = projekte.find((p) => p.id === offenId) || null;
   const katalog = useMemo(() => projekt ? (kataloge[projekt.kunde] || {}) : {}, [projekt, kataloge]);
@@ -86,10 +88,25 @@ export default function ProjekteBereich({ data, drole, toast }) {
     if (!s) return register;
     return register.map((g) => ({ ...g,
       eintraege: g.eintraege.filter((e) =>
-        [g.kunde, e.baustelle, e.pnr, e.anr, e.sap, e.shareId].some((x) => String(x || "").toLowerCase().includes(s))) }))
+        [g.kunde, ...(e.namen || []), ...(e.pnrs || []), ...(e.anrs || []), ...(e.saps || []), ...(e.shareIds || [])]
+          .some((x) => String(x || "").toLowerCase().includes(s))) }))
       .filter((g) => g.eintraege.length);
   }, [register, registerSuche]);
   const kunden = useMemo(() => [...new Set([...Object.keys(kataloge), ...projekte.map((p) => p.kunde)].filter(Boolean))].sort(), [kataloge, projekte]);
+  // n°112 : les Vorschläge du projet + toutes les Baustellen du plan (saisie manuelle).
+  const bstVorschlaege = useMemo(() => projekt
+    ? baustellenVorschlaegeFuerProjekt({ weeks, projekt }) : [], [weeks, projekt]);
+  const alleBaustellen = useMemo(() =>
+    [...new Set(register.flatMap((g) => g.eintraege.flatMap((e) => e.namen || [])))].sort(), [register]);
+  const uebernehmen = async (c) => {
+    try {
+      await projekteRepository.aendern(projekt.id, {
+        anrs: [...new Set([...(projekt.anrs || []), ...(c.anrs || [])])],
+        baustellen: [...new Set([...(projekt.baustellen || []), ...(c.namen || [])])],
+      }, akteur);
+      toast && toast(tt("Baustelle übernommen ✓"));
+    } catch (e) { toast && toast(e.message, "err"); }
+  };
 
   const anlegen = async (vor) => {
     try {
@@ -230,11 +247,14 @@ export default function ProjekteBereich({ data, drole, toast }) {
                     </tr></thead><tbody>
                       {g.eintraege.map((e, i) => (
                         <tr key={i}>
-                          <td className="b">{e.baustelle}</td>
-                          <td>{e.pnr ? <span className="wchip blue">📋 {e.pnr}</span> : "—"}</td>
-                          <td className="tnum">{e.anr || "—"}</td>
-                          <td className="abw-md">{e.shareId || "—"}</td>
-                          <td className="abw-md">{e.sap || "—"}</td>
+                          {/* n°111 : UNE ligne par chantier réel — le nom le plus
+                              fréquent porte la ligne, les variantes en infobulle. */}
+                          <td className="b" title={(e.namen || []).length > 1 ? (e.namen || []).join(" · ") : undefined}>
+                            {e.baustelle}{(e.namen || []).length > 1 ? <span className="fns"> +{e.namen.length - 1}</span> : null}</td>
+                          <td>{(e.pnrs || []).length ? e.pnrs.map((p) => <span key={p} className="wchip blue" style={{ marginRight: 3 }}>📋 {p}</span>) : "—"}</td>
+                          <td className="tnum">{(e.anrs || []).join(", ") || "—"}</td>
+                          <td className="abw-md">{(e.shareIds || []).join(", ") || "—"}</td>
+                          <td className="abw-md">{(e.saps || []).join(", ") || "—"}</td>
                           <td className="r tnum">{e.schichten}</td>
                           <td className="fns">{e.wochen.length <= 2 ? e.wochen.join(", ") : `${e.wochen[0]} → ${e.wochen[e.wochen.length - 1]} (${e.wochen.length})`}</td>
                         </tr>))}
@@ -287,6 +307,50 @@ export default function ProjekteBereich({ data, drole, toast }) {
               <span>📆 {projekt.zeitraum.von || "…"} → {projekt.zeitraum.bis || "…"}</span>}
           </div>
           <div style={{ marginTop: 8 }}><BudgetBalken stand={stand} /></div>
+        </div>
+      </section>
+
+      {/* ---- n°112 : LES BAUSTELLEN DU PROJET — Vorschläge + main ---- */}
+      <section className="sec">
+        <div className="sec-h"><span className="sec-n">🛠</span>
+          <span className="sec-t">{tt("BAUSTELLEN DES PROJEKTS")}</span></div>
+        <div className="sec-b">
+          {/* Ce qui est rattaché : les numéros et les noms — retirables. */}
+          <div className="uk-fakten">
+            {projekt.pnr && <span>📋 {projekt.pnr}</span>}
+            {(projekt.anrs || []).map((a) => <span key={"a" + a}>{tt("A-Nr")} {a}
+              {darfSchreiben && <button className="edp-del no-print" style={{ marginLeft: 4 }}
+                onClick={() => sollSetzen({ anrs: (projekt.anrs || []).filter((x) => x !== a) })}>{tt("×")}</button>}</span>)}
+            {(projekt.baustellen || []).map((n) => <span key={"b" + n}>🛠 {n}
+              {darfSchreiben && <button className="edp-del no-print" style={{ marginLeft: 4 }}
+                onClick={() => sollSetzen({ baustellen: (projekt.baustellen || []).filter((x) => x !== n) })}>{tt("×")}</button>}</span>)}
+            {!(projekt.pnr || (projekt.anrs || []).length || (projekt.baustellen || []).length) &&
+              <span className="fns">{tt("Noch nichts zugeordnet — unten übernehmen oder von Hand eintragen.")}</span>}
+          </div>
+          {/* Les VORSCHLÄGE : les grappes du même Kunde qui n'appartiennent pas encore. */}
+          {darfSchreiben && bstVorschlaege.length > 0 && <>
+            <div className="hint" style={{ marginTop: 8 }}>💡 {tt("Passende Baustellen dieses Kunden — übernehmen ordnet ihre Nummern und Namen dem Projekt zu (nichts geschieht automatisch):")}</div>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+              {bstVorschlaege.slice(0, 8).map((c, i) => (
+                <button key={i} className="btn-ghost sm" onClick={() => uebernehmen(c)}
+                  title={[...(c.anrs || []), ...(c.pnrs || [])].join(", ")}>
+                  ➕ {c.baustelle}{(c.anrs || []).length ? ` · A-Nr ${c.anrs.join(", ")}` : ""} · {c.schichten} {tt("Schichten")}</button>))}
+            </div>
+          </>}
+          {/* La MAIN : n'importe quelle Baustelle du plan, ou un nom libre. */}
+          {darfSchreiben && <div className="fgrid no-print" style={{ marginTop: 8 }}>
+            <label className="f2">{tt("Baustelle von Hand zuordnen (Name)")}
+              <input className="inp" list="pj-alle-baustellen" value={bstNeu}
+                onChange={(e) => setBstNeu(e.target.value)} /></label>
+            <datalist id="pj-alle-baustellen">{alleBaustellen.map((n) => <option key={n} value={n} />)}</datalist>
+            <div className="fakt">
+              <button className="btn-ghost sm" disabled={!bstNeu.trim()}
+                onClick={async () => {
+                  await sollSetzen({ baustellen: [...new Set([...(projekt.baustellen || []), bstNeu.trim()])] });
+                  setBstNeu(""); toast && toast(tt("Baustelle zugeordnet ✓"));
+                }}>➕ {tt("zuordnen")}</button>
+            </div>
+          </div>}
         </div>
       </section>
 

@@ -45,13 +45,31 @@ export function preisVon(projekt, katalogKunde, code) {
 }
 
 /** Un Einsatz appartient-il au projet ? Par Projekt-Nr d'abord (n°107),
- *  sinon par A-Nummer (la liste du projet). Jamais par Kunde seul. */
+ *  sinon par A-Nummer, sinon par NOM rattaché à la main (n°112 :
+ *  projekt.baustellen). Jamais par Kunde seul. */
 export function gehoertZuProjekt(projekt, e) {
   if (!projekt || !e) return false;
   const pnr = clean(projekt.pnr).toLowerCase();
   if (pnr && clean(e.pnr).toLowerCase() === pnr) return true;
   const anrs = (projekt.anrs || []).map((a) => clean(a).toLowerCase()).filter(Boolean);
-  return !!(anrs.length && anrs.includes(clean(e.anr).toLowerCase()));
+  if (anrs.length && anrs.includes(clean(e.anr).toLowerCase())) return true;
+  const namen = (projekt.baustellen || []).map((n) => clean(n).toLowerCase()).filter(Boolean);
+  return !!(namen.length && namen.includes(clean(e.baustelle).toLowerCase()));
+}
+
+/** n°112 : les VORSCHLÄGE — les grappes du registre (même Kunde) qui
+ *  n'appartiennent PAS encore au projet. « übernehmen » versera leurs
+ *  numéros et leur nom dans le projet — jamais automatique (n°34). */
+export function baustellenVorschlaegeFuerProjekt({ weeks = [], projekt } = {}) {
+  if (!projekt) return [];
+  const kKey = clean(projekt.kunde).toLowerCase();
+  const gruppe = baustellenRegister({ weeks }).find((g) => clean(g.kunde).toLowerCase() === kKey);
+  if (!gruppe) return [];
+  const drin = (c) =>
+    (c.pnrs || []).some((p) => clean(projekt.pnr).toLowerCase() === clean(p).toLowerCase() && clean(p)) ||
+    (c.anrs || []).some((a) => (projekt.anrs || []).map((x) => clean(x).toLowerCase()).includes(clean(a).toLowerCase())) ||
+    (c.namen || []).some((n) => (projekt.baustellen || []).map((x) => clean(x).toLowerCase()).includes(clean(n).toLowerCase()));
+  return gruppe.eintraege.filter((c) => !drin(c));
 }
 
 const imZeitraum = (iso, zeitraum) => {
@@ -228,32 +246,61 @@ export function naechsteNachtragNr(nachtraege, projektId) {
   return "N-" + String(n).padStart(3, "0");
 }
 
-/** n°108 : LE BAUSTELLEN-REGISTER — toutes les Baustellen du plan,
- *  classées Kunde → Projekt-Nr → A-Nummer (avec Share-ID/SAP quand le
- *  jour les porte). Chaque entrée compte ses Schichten et ses semaines.
- *  Zéro double saisie : le plan est la seule source. */
+/** n°108 + n°111 : LE BAUSTELLEN-REGISTER — classement STRICT.
+ *  Deux entrées FUSIONNENT dès qu'elles partagent le même NOM, la même
+ *  A-NUMMER ou la même PROJEKT-NR (transitif : A~B par le nom, B~C par
+ *  l'A-Nummer → une seule ligne A+B+C). La ligne fusionnée rassemble
+ *  TOUS ses numéros, additionne les Schichten, unit les semaines.
+ *  Comparaisons insensibles à la casse/espaces. Le plan est la source. */
 export function baustellenRegister({ weeks = [] } = {}) {
-  const je = new Map(); // kunde -> Map(schluessel -> eintrag)
+  const norm = (x) => clean(x).toLowerCase();
+  const je = new Map(); // kundeKey -> { label, index: Map(schluessel->cluster), cluster: [] }
   for (const w of weeks || []) for (const e of weekEinsaetze(w)) {
-    const kunde = clean(e.kunde) || "— ohne Kunde —";
-    const schluessel = [clean(e.baustelle), clean(e.pnr), clean(e.anr)].join("|").toLowerCase();
-    if (!je.has(kunde)) je.set(kunde, new Map());
-    const gruppe = je.get(kunde);
-    if (!gruppe.has(schluessel))
-      gruppe.set(schluessel, { baustelle: clean(e.baustelle) || "—", pnr: clean(e.pnr),
-        anr: clean(e.anr), shareId: clean(e.shareId), sap: clean(e.sap),
-        schichten: 0, wochen: new Set() });
-    const g = gruppe.get(schluessel);
-    g.schichten++; g.wochen.add(w.tag);
-    if (!g.shareId && e.shareId) g.shareId = clean(e.shareId);
-    if (!g.sap && e.sap) g.sap = clean(e.sap);
-    if (!g.pnr && e.pnr) g.pnr = clean(e.pnr);
+    const kKey = norm(e.kunde) || "—";
+    if (!je.has(kKey)) je.set(kKey, { label: clean(e.kunde) || "— ohne Kunde —", index: new Map(), cluster: new Set() });
+    const g = je.get(kKey);
+    // les clés d'appartenance : nom / A-Nummer / Projekt-Nr
+    const keys = [];
+    if (norm(e.baustelle)) keys.push("n:" + norm(e.baustelle));
+    if (norm(e.anr)) keys.push("a:" + norm(e.anr));
+    if (norm(e.pnr)) keys.push("p:" + norm(e.pnr));
+    if (!keys.length) keys.push("x:ohne");
+    // trouver les clusters existants touchés par CES clés, et les fusionner
+    const beruehrt = [...new Set(keys.map((k) => g.index.get(k)).filter(Boolean))];
+    let c = beruehrt[0];
+    if (!c) {
+      c = { namen: new Map(), anrs: new Set(), pnrs: new Set(), shareIds: new Set(),
+        saps: new Set(), schichten: 0, wochen: new Set(), schluessel: new Set() };
+      g.cluster.add(c);
+    }
+    for (const alt of beruehrt.slice(1)) {           // fusion transitive
+      for (const [n, z] of alt.namen) c.namen.set(n, (c.namen.get(n) || 0) + z);
+      for (const s of ["anrs", "pnrs", "shareIds", "saps", "wochen", "schluessel"])
+        for (const v of alt[s]) c[s].add(v);
+      c.schichten += alt.schichten;
+      g.cluster.delete(alt);
+      for (const k of alt.schluessel) g.index.set(k, c);
+    }
+    // absorber l'entrée courante
+    const name = clean(e.baustelle) || "—";
+    c.namen.set(name, (c.namen.get(name) || 0) + 1);
+    if (clean(e.anr)) c.anrs.add(clean(e.anr));
+    if (clean(e.pnr)) c.pnrs.add(clean(e.pnr));
+    if (clean(e.shareId)) c.shareIds.add(clean(e.shareId));
+    if (clean(e.sap)) c.saps.add(clean(e.sap));
+    c.schichten++; c.wochen.add(w.tag);
+    for (const k of keys) { c.schluessel.add(k); g.index.set(k, c); }
   }
-  return [...je.entries()].map(([kunde, gruppe]) => ({
-    kunde,
-    eintraege: [...gruppe.values()]
-      .map((g) => ({ ...g, wochen: [...g.wochen].sort() }))
-      .sort((a, b) => (b.schichten - a.schichten) || a.baustelle.localeCompare(b.baustelle)),
+  return [...je.values()].map((g) => ({
+    kunde: g.label,
+    eintraege: [...g.cluster].map((c) => ({
+      // le nom le plus fréquent porte la ligne ; les variantes restent visibles
+      baustelle: [...c.namen.entries()].sort((a, b) => b[1] - a[1])[0][0],
+      namen: [...c.namen.keys()],
+      anrs: [...c.anrs].sort(), pnrs: [...c.pnrs].sort(),
+      shareIds: [...c.shareIds].sort(), saps: [...c.saps].sort(),
+      schichten: c.schichten, wochen: [...c.wochen].sort(),
+    })).sort((a, b) => (b.schichten - a.schichten) || a.baustelle.localeCompare(b.baustelle)),
   })).sort((a, b) => a.kunde.localeCompare(b.kunde));
 }
 

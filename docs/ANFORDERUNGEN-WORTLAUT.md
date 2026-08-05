@@ -1319,6 +1319,31 @@ Lohn (automatisch)→Konditionen pour ÜZ/NZ/SZ/FZ % ; →Büro pour Fixgehalt/S
    ausgezahlt sans Beleg, nom + montant. Règle n°55 respectée : seul
    Storniert est dispensé de LN — les Ausfallschichten warnen aussi.]
 
+« le classement des baustelles doit etre stricte et optimisé je veux dans le classement les baustellement qui ont le meme nom le meme Anummer ,  ou bref les meme numero ou qui vont dans le meme sens » (06.08.2026)
+
+[→ (111) LE REGISTRE FUSIONNE CE QUI VA ENSEMBLE — CLASSEMENT STRICT.
+   Dans le Baustellen-Register, deux entrées se FUSIONNENT en UNE ligne
+   dès qu'elles partagent le même NOM de Baustelle, la même A-NUMMER ou
+   la même PROJEKT-NR (regroupement transitif : A partage le nom avec B,
+   B partage l'A-Nummer avec C → A, B et C ne font qu'un). La ligne
+   fusionnée rassemble TOUS ses numéros (A-Nummern, Projekt-Nrn,
+   Share-IDs, SAP), additionne les Schichten et unit les semaines.
+   Comparaisons insensibles à la casse et aux espaces — fini la même
+   Baustelle en double parce qu'un jour porte le numéro et l'autre pas.]
+
+« donc dans leclassement le systeme devrait classifier tou les chantier qui ont un lien entre eux par entre autre » / « et quand on cree un projet le systeme surla bases des info de ce projet pourrait proposer les baustelle adapté qui entredans ce projet ou on devrait pouvoir entrer egalement manuellement les baustelles dans ce projet » (06.08.2026)
+
+[→ (112) LE PROJET PROPOSE SES BAUSTELLEN — ET ACCEPTE LA MAIN.
+   Dans le projet ouvert, une carte « Baustellen des Projekts » montre :
+   (a) ce qui APPARTIENT déjà (par Projekt-Nr, A-Nummer OU nom rattaché) ;
+   (b) les VORSCHLÄGE — les chantiers du même Kunde (grappes du registre
+   n°111) qui n'appartiennent pas encore : un clic « übernehmen » verse
+   leurs numéros ET leur nom dans le projet (jamais automatique — n°34) ;
+   (c) la SAISIE MANUELLE — un champ avec toutes les Baustellen du plan
+   en propositions, pour rattacher n'importe laquelle à la main.
+   Nouveau : l'appartenance par NOM (projekt.baustellen) — un chantier
+   sans numéro peut désormais entrer dans un projet.]
+
 [→ (69) MITARBEITERVERLAUF-PDF — REPROCHE PUIS RÉTRACTATION.
    Wilfrid a d'abord reproché que le PDF du Mitarbeiterverlaufs sorte
    encore sur l'ancien gabarit, puis a RETIRÉ sa remarque : « c'était
