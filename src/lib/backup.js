@@ -135,6 +135,10 @@ export async function dashboardsZuruecksetzen({ wer, grund } = {}) {
   // précédent, même si aucun fichier n'a été téléchargé manuellement.
   const backup = await sammleBackup();
   await sSet(AUTO_RESET_BACKUP_KEY, backup);
+  // Bloc 27b (audit P12) : l'HISTORIQUE des resets précédents doit survivre —
+  // on le lit AVANT le vidage, sinon chaque reset effaçait la trace du
+  // précédent et l'audit ne montrait jamais que le dernier acte.
+  const auditVorher = await dashboardResetAudit();
   const behalten = new Set(["state:dispoprofiles", "state:lohnkonfig"]);
   let anzahl = 0;
   for (const k of STATE_KEYS) {
@@ -167,7 +171,7 @@ export async function dashboardsZuruecksetzen({ wer, grund } = {}) {
   // reste vide et plus personne ne peut dire qui a effacé quoi, ni pourquoi.
   // (AUDIT 24.07, scénario Administrator : l'entrée était construite puis
   // jetée par le vidage qui la suivait.)
-  await sSet(ADMIN_RESET_AUDIT_KEY, [eintrag]);
+  await sSet(ADMIN_RESET_AUDIT_KEY, [...auditVorher, eintrag]);
   return eintrag;
 }
 
