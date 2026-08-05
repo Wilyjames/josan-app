@@ -134,7 +134,8 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [], b
 
                 {/* ---- Occupations : périodes RÉGLABLES, noms libres ---- */}
                 {(u.belegungen || []).length > 0 &&
-                  <table className="tbl" style={{ marginTop: 6 }}><thead><tr>
+                  <div className="table-scroll" style={{ marginTop: 6 }}>
+                  <table className="tbl"><thead><tr>
                     <th>{tt("Wer")}</th><th>{tt("von")}</th><th>{tt("bis")}</th><th className="no-print" />
                   </tr></thead><tbody>
                     {u.belegungen.map((b) => (
@@ -151,7 +152,7 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [], b
                             toast && toast(tt("Freigegeben ✓"));
                           }}>↩ {tt("auszieht heute")}</button>}</td>
                       </tr>))}
-                  </tbody></table>}
+                  </tbody></table></div>}
 
                 {/* ---- Zahlungsstand : attendu / payé, mois par mois ---- */}
                 {stand.zeilen.length > 0 &&

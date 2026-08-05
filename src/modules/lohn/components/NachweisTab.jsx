@@ -198,6 +198,7 @@ export default function NachweisTab({ einsaetze, sd, toast, suche }) {
             <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 12 }}>
               <div className="ln-panel" style={{ flex: "1 1 340px" }}>
                 <div className="ln-panel-t">{tt("Lohnkosten")}</div>
+                <div className="table-scroll">
                 <table className="tbl"><thead><tr>
                   <th>{tt("Funktion")}</th><th className="r">{tt("Total (h)")}</th>
                   <th className="r">{tt("Menge (€)")}</th><th className="r">{tt("Summe")}</th>
@@ -229,9 +230,11 @@ export default function NachweisTab({ einsaetze, sd, toast, suche }) {
                   <tr><td className="b">{tt("Lohnkosten-Gesamt")}</td><td /><td />
                     <td className="r b">{euro(n.lohnkosten.gesamt)}</td></tr>
                 </tbody></table>
+                </div>
               </div>
               <div className="ln-panel" style={{ flex: "0 1 260px" }}>
                 <div className="ln-panel-t">{tt("AZK")}</div>
+                <div className="table-scroll">
                 <table className="tbl"><tbody>
                   {/* Bloc 12 : Soll, Ist et Überschreitung stehen ausdrücklich da. */}
                   <tr><td>{tt("Sollstunden (Vertrag)")}</td><td className="r">{fs(n.azk.soll)}</td></tr>
@@ -242,6 +245,7 @@ export default function NachweisTab({ einsaetze, sd, toast, suche }) {
                   <tr><td>{tt("AZK Abbau (+)")}</td><td className="r">{fh(n.azk.abbau)}</td></tr>
                   <tr><td className="b">{tt("AZK NEU")}</td><td className={"r b" + (n.azk.unterdeckung ? " red" : "")}>{fh(n.azk.neu)}</td></tr>
                 </tbody></table>
+                </div>
                 {n.azk.ohneVertrag &&
                   <div className="hint">{tt("Kein Vertrag hinterlegt — das AZK rechnet erst, wenn die Vertragsart (Konditionen/Stundenlöhne) gesetzt ist.")}</div>}
                 {n.azk.unterdeckung &&
