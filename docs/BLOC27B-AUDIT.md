@@ -1,4 +1,4 @@
-# BLOC 27b — TEST GLOBAL & AUDIT EN DÉTAIL DE TOUTE L'APPLICATION
+﻿# BLOC 27b — TEST GLOBAL & AUDIT EN DÉTAIL DE TOUTE L'APPLICATION
 
 > Autorité : Wortlaut 58/79/80/81 (docs/ANFORDERUNGEN-WORTLAUT.md).
 > « pour optimiser chaque menu … tu dois optimiser et te rassurer que tout
@@ -40,9 +40,9 @@ Statuts : `À FAIRE` · `EN COURS` · `TERMINÉ (n tests)`
 | P01 | Teamleiter (+ GF Aufgaben/Ziele/Überwachung — koordination) | Aufgaben 13 champs/7 statuts, cycle Organisation, Ziele, Berichte, Zahlen-Cockpit, escalades | szenario.27b-01-koordination.test.js | TERMINÉ (50, 05.08) | aucun trou code : cycle complet, notifs routées strictement, 13 champs préservés, 200 tâches + simultanéité OK |
 | P02 | Einsatzleitung / Einsatzplaner | planification (semaine/Schichten/statuts + trace), porte de Bestätigung + rouge/heures, Team vom Vortag, WhatsApp-Rücklauf validé, présence/Durchführung, cascade Baustelle, matériel du Baustellenkasten, assistant (docs/ArbZG/absences/charge), Stellungnahme, notifications ciblées, horizon illimité | szenario.27b-P02-einsatzleitung.test.js | TERMINÉ (50, 05.08) | aucun trou code — 6 erreurs de scénario corrigées en route (porte TOR = état de module à réinitialiser entre tests ; motif dans conf2 ; pruefung objet) |
 | P03 | Mitarbeiter (toutes ses fonctions, y c. Sakra) | bestätigen/ablehnen/pendeln (einzel + semaine), Netto-Stunden sans argent, présence/check-in + disponibilité, Krank/Urlaub/Tausch/Vorschuss + sonstige Anträge, Tank-Anfrage (adresses genau, véhicule, Umwege), Tankbeleg, chat par Schicht + privé/groupe, LN du Sakra (upload/correction/Kanal), Mein Material, Anschläge, mes documents | szenario.27b-P03-mitarbeiter.test.js | TERMINÉ (50, 05.08) | aucun trou code — 4 erreurs de scénario corrigées (betragFreigegeben sur l'Anfrage, tx.betrag ; bearbeitungNotiz) |
-| P04 | Kraftstoff | Anfragen accepter/refuser, tableau dynamique (Schicht + Besonderheiten), Belege, Rückzahlungen, chat transaction, adresses, scan-protection, berichte Tag/Woche/Monat | szenario.27b-P04-kraftstoff.test.js | À FAIRE | |
-| P05 | Fuhrpark | Fahrzeugliste, Zuordnung Auto↔MA, TÜV/Wartung, Ereignisse, Fahrten je Fahrzeug, Kfz-Kosten, Führerscheine, lecture Plan | szenario.27b-P05-fuhrpark.test.js | À FAIRE | |
-| P06 | Verwaltung | Dokumente/Pflicht → planbar-Verrou, types löschbar/ajoutables, Schulungen + Ablauf, Urlaub (suivi + verfall 30.03), Kosten (PSA/Verpflegung/Leasing…), medizinisch DSGVO, Unterkunft | szenario.27b-P06-verwaltung.test.js | À FAIRE | |
+| P04 | Kraftstoff | Anfragen accepter/refuser, tableau dynamique (Schicht + Besonderheiten), Belege, Rückzahlungen, chat transaction, adresses, scan-protection, berichte Tag/Woche/Monat | szenario.27b-P04-kraftstoff.test.js | TERMINÉ (50, 06.08) | aucun trou code — champs betragFreigegeben/beleg via leitstand corrigés dans les scénarios |
+| P05 | Fuhrpark | Fahrzeugliste, Zuordnung Auto↔MA, TÜV/Wartung, Ereignisse, Fahrten je Fahrzeug, Kfz-Kosten, Führerscheine, lecture Plan | szenario.27b-P05-fuhrpark.test.js | TERMINÉ (50, 06.08) | aucun trou code — verbrauch normalisé nombre ; id de période via historieVon |
+| P06 | Verwaltung | Dokumente/Pflicht → planbar-Verrou, types löschbar/ajoutables, Schulungen + Ablauf, Urlaub (suivi + verfall 30.03), Kosten (PSA/Verpflegung/Leasing…), medizinisch DSGVO, Unterkunft | szenario.27b-P06-verwaltung.test.js | TERMINÉ (50, 06.08) | aucun trou code — 3 gardes CONFIRMÉES (type non supprimable avec documents ; unklar exige motif ; n°75 Pflicht bloque tout) |
 | P07 | LN-Management (lnb) | LN prüfen/rejeter/re-zuordnen, chaque Baustelle a LN+RE, Rechnung-Abgleich auto + approbation, Sakra-Kanal (groupe + Chefin/TL), multi-PDF, Tankbelege reçus, Ansprechpartner ohne-LN | szenario.27b-P07-lnmanagement.test.js | À FAIRE | |
 | P08 | Lohn | calcul auto (Grundlohn+Zusatz individuel, Zuschläge, règles Ausfall/Krank Vollzeit/Urlaub dérivé), AZK-Journal, Nachweis (+ Büro jour par jour), Vertragsart/Steuerklasse, DATEV/exports, recherche globale MA, Lohn-Sperre docs | szenario.27b-P08-lohn.test.js | À FAIRE | |
 | P09 | Material | Bestand/Inventar/Radar, planification par l'EL → statuts par le Material, scan QR + Einsatztabelle, Transfer/Annahme/Fehlschlag/Storno, 14 statuts temps réel, Verlauf Tag/Woche/Monat | szenario.27b-P09-material.test.js | À FAIRE | |
@@ -62,3 +62,8 @@ aretter quand u as tout terminer.. », 05.08.2026).
 
 - 05.08.2026 : campagne ouverte (Wortlaut 79/80/81). Code-split livré,
   1865 tests verts avant campagne.
+- 05.08 soir : P01 Koordination 50/50 (1915 tests) ; P02 Einsatzleitung
+  50/50 (1965) ; P03 Mitarbeiter 50/50 (2015).
+- Nuit 05→06.08 (n°86/88/90 : sans s'arrêter) : P04 Kraftstoff 50/50 ;
+  P05 Fuhrpark 50/50 ; P06 Verwaltung 50/50 — suite entière 2165 tests
+  verts / 128 fichiers. Prochain : P07 LN-Management.
