@@ -1025,6 +1025,14 @@ Lohn (automatisch)→Konditionen pour ÜZ/NZ/SZ/FZ % ; →Büro pour Fixgehalt/S
 
 « l spp emtre em utilisation des demain..donc tout doit etre ok pendant cette nuit..a mon reveil tout doit fontionner ..sans erreur , lacune , ou plateforme inexistante dans l app etc...corrige toutes les erreurs..meme les erreur qui resulte de l interaction entre profil , module mitarbeiter etc » (05.08.2026, nuit)
 
+« quand u fini tout tu t invente encore 100 autre scenario cette fois ci par module, dans toute situation possible pour tester lapp..les scenario qui pousse l app dans ses retranchements....et tu corriges toutes sorte d erreurs.. » (05.08.2026, nuit)
+
+[→ (91) APRÈS TOUT LE RESTE : 100 SCÉNARIOS « RETRANCHEMENTS » DE PLUS.
+   Encore 100 autres scénarios, cette fois par module, dans TOUTE
+   situation possible — des scénarios qui poussent l'app dans ses
+   retranchements (cas limites, données sales, volumes, enchaînements
+   improbables) — et corriger toutes sortes d'erreurs trouvées.]
+
 [→ (90) L'APP ENTRE EN UTILISATION DEMAIN — TOUT DOIT ÊTRE PRÊT AU RÉVEIL.
    Mise en service réelle dès demain. Cette nuit : tout doit fonctionner
    sans erreur, sans lacune, sans plateforme inexistante ; corriger

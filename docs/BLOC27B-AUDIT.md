@@ -51,6 +51,12 @@ Statuts : `À FAIRE` · `EN COURS` · `TERMINÉ (n tests)`
 | P12 | Administrator / Master | droits d'écriture par profil (règle standard + modifiable), Verlauf global qui-a-fait-quoi, Diagnose/System-Health, interrupteurs (globale Demo), Datencenter/Speicher | szenario.27b-P12-admin.test.js | À FAIRE | |
 | P13 | Transversal — NOTIFICATIONS, SYNCHRONISATION, CHATS (n°85) | notifications routage strict + actions dynamiques + priorités ; synchronisation (écritures simultanées sans écrasement, cohérence temps réel entre profils) ; chats (par Schicht, privé/groupe, transaction carburant, Sakra-Kanal, pièces jointes) ; coin todo, Datencenter, Postfach, fichiers, recherche | szenario.27b-P13-transversal.test.js | À FAIRE | |
 | P14 | VIE QUOTIDIENNE (n°84 — après tous les profils) | 100 scénarios DIFFÉRENTS : journées réelles de l'entreprise, interaction de TOUS les modules, plusieurs profils + Mitarbeiter en même temps, circuits de bout en bout | szenario.27b-P14-alltag.test.js (100) | À FAIRE | |
+| P15 | RETRANCHEMENTS (n°91 — après P14) | 100 scénarios de plus, par module, toute situation possible : cas limites, données sales, volumes, enchaînements improbables — corriger toutes les erreurs | szenario.27b-P15-grenzen.test.js (100) | À FAIRE | |
+
+Fin de campagne (n°88/90) : après P15, chasse finale aux trous front+back
+(notifications, synchronicité, fonctions invisibles à l'écran n°89) —
+s'arrêter seulement quand TOUT est terminé (« et ensuie tu pourra t
+aretter quand u as tout terminer.. », 05.08.2026).
 
 ## Journal
 
