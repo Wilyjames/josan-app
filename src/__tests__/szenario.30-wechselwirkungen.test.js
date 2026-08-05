@@ -190,6 +190,46 @@ describe("8 · le panneau n°104 — quand l'absence est-elle payée, par Vertra
   });
 });
 
+describe("9 · l'absence atteint AUSSI le carburant (remboursement, Wortlaut 23.07/8)", () => {
+  // Lili est tombée malade APRÈS avoir reçu l'argent du carburant. Chaque
+  // débouché concret de l'absence déclenche le cas de remboursement :
+  // remplacée sur le plan → « nicht erschienen » ; Schicht annulée →
+  // « storniert » ; non exécutée → « nicht durchgeführt ».
+  const TAG = "10.08-16.08";
+  const woche = (patch) => ({ tag: TAG, monday: NW_MONTAG, blocks: [{
+    titles: ["Speyer Bf", "", "", "", "", "", ""],
+    days: [{ uhrzeit: "07:00-15:00", kunde: "DB", anr: "A-1", status: patch.status || "" },
+      ...Array(6).fill({ uhrzeit: "", kunde: "", anr: "", status: "" })],
+    pers: [{ perDay: [{ gemeldet: patch.wer, funktion: "100 SI" },
+      ...Array(6).fill({ gemeldet: "", funktion: "" })] }],
+  }] });
+  const anfrage = { id: "kf-1", name: "Lili", schichtId: `${TAG}_0_0_0`,
+    status: "ausgezahlt", betragFreigegeben: 50 };
+
+  it("9.1 · remplacée sur le plan (car malade) → remboursement « nicht erschienen »", async () => {
+    const { rueckzahlungsFaelle } = await import("../modules/kraftstoff/logic.js");
+    const faelle = rueckzahlungsFaelle({ anfragen: [anfrage],
+      weeks: [woche({ wer: "Ersatzmann" })], rueckzahlungen: [] });
+    expect(faelle).toHaveLength(1);
+    expect(faelle[0].grund).toBe("nicht_erschienen");
+    expect(faelle[0].betrag).toBe(50);
+  });
+
+  it("9.2 · la Schicht annulée à cause des absences → remboursement « storniert »", async () => {
+    const { rueckzahlungsFaelle } = await import("../modules/kraftstoff/logic.js");
+    const faelle = rueckzahlungsFaelle({ anfragen: [anfrage],
+      weeks: [woche({ wer: "Lili", status: "Storniert" })], rueckzahlungen: [] });
+    expect(faelle[0].grund).toBe("storniert");
+  });
+
+  it("9.3 · mais s'il y est ALLÉ, rien à rembourser — l'argent était dû", async () => {
+    const { rueckzahlungsFaelle } = await import("../modules/kraftstoff/logic.js");
+    const faelle = rueckzahlungsFaelle({ anfragen: [anfrage],
+      weeks: [woche({ wer: "Lili" })], rueckzahlungen: [] });
+    expect(faelle).toHaveLength(0);
+  });
+});
+
 describe("5 · la partie Mitarbeiter — SA confirmation ouvre le calcul (rouge/vert)", () => {
   it("5.1 · non confirmé (rouge) : zéro compté ; confirmé (vert) : tout compte", () => {
     const E = [einsatz()];
