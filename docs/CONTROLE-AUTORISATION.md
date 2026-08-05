@@ -1,0 +1,128 @@
+# Contrôle de l'autorisation — la seule question de l'audit restée ouverte
+
+> **Pourquoi ce document.** C'est le seul constat P0 de l'audit que je n'ai pas
+> pu trancher moi-même : il se lit dans la base, pas dans le code. Trois
+> requêtes à coller dans le **SQL Editor** de Supabase répondent définitivement.
+> Aucune n'écrit quoi que ce soit.
+
+---
+
+## Ce qu'on cherche, en une phrase
+
+Toute l'app lit et écrit **une seule table**, `app_state`, avec la **clé
+publiable** — celle qui vit en clair dans le navigateur de chacun. Les cloisons
+entre profils (un Mitarbeiter ne voit pas les salaires, le Material ne voit pas
+les arrêts maladie) sont posées **dans l'écran**, par `DISPO_ALLOW`
+(`src/lib/roles.js`). Vérifié au navigateur le 06.08 : elles tiennent
+parfaitement **à l'écran**.
+
+La question est ailleurs : **quelqu'un qui n'ouvre pas l'écran, mais parle
+directement à la base avec cette même clé, obtient-il quand même les données ?**
+
+C'est la RLS (Row Level Security) de Postgres qui répond — pas le code de l'app.
+
+---
+
+## Requête 1 — La RLS est-elle seulement allumée ?
+
+```sql
+select relname            as table,
+       relrowsecurity     as rls_aktiv,
+       relforcerowsecurity as rls_erzwungen
+from pg_class
+where relname = 'app_state';
+```
+
+**Comment lire.** `rls_aktiv = false` → **tout compte porteur de la clé
+publiable lit et écrit la totalité de la table**, salaires et documents
+médicaux compris. C'est le pire cas, et il se corrige en une ligne (voir plus
+bas). `rls_aktiv = true` → passer à la requête 2.
+
+---
+
+## Requête 2 — Que disent les policies ?
+
+```sql
+select policyname, cmd, roles,
+       qual        as lese_bedingung,
+       with_check  as schreib_bedingung
+from pg_policies
+where tablename = 'app_state'
+order by cmd, policyname;
+```
+
+**Comment lire.**
+
+| Ce que tu vois | Ce que ça veut dire |
+|---|---|
+| Aucune ligne, RLS active | Personne ne peut rien lire — l'app serait cassée, donc improbable |
+| `qual = true` pour `{anon}` | **Un visiteur non connecté lit toute la base** |
+| `qual = true` pour `{authenticated}` | Tout compte connecté lit tout — un Mitarbeiter accède aux salaires |
+| Une condition qui teste le rôle ou la clé | Le cloisonnement est réel côté serveur |
+
+Le cas le plus probable, vu l'histoire du projet : une policy permissive pour
+`authenticated`. L'app marcherait exactement pareil, et un Mitarbeiter curieux
+lirait `state:lohn` depuis la console de son navigateur.
+
+---
+
+## Requête 3 — Qui a le droit d'entrer sur la table ?
+
+```sql
+select grantee, privilege_type
+from information_schema.role_table_grants
+where table_name = 'app_state'
+order by grantee, privilege_type;
+```
+
+`anon` avec `SELECT` **et** RLS inactive = la base est publique en lecture.
+
+---
+
+## Si le verdict est mauvais
+
+Deux remèdes, du plus rapide au plus juste.
+
+**Immédiat — fermer à `anon`.** Si l'app exige une connexion (c'est le cas :
+`AuthGate` bloque l'entrée), le rôle `anon` n'a besoin de rien :
+
+```sql
+alter table public.app_state enable row level security;
+revoke all on public.app_state from anon;
+```
+
+Cela ferme la porte au visiteur non connecté sans toucher au fonctionnement de
+l'app. **À faire d'abord sur staging**, puis vérifier qu'une session normale
+fonctionne toujours.
+
+**De fond — cloisonner par clé.** Le vrai cloisonnement demande que la base
+sache quelles clés chaque rôle peut lire. Les clés portent déjà leur domaine
+(`state:lohn`, `state:verwaltung`, `state:material`…), donc une policy peut
+s'appuyer dessus — à condition que le rôle du compte soit lisible dans le
+jeton. C'est précisément ce que fait `custom_access_token_hook`
+(migration `20260718991000_auth_hook_user_role.sql`), **jamais activé** :
+voir `docs/STAGING-BASCULE.md`.
+
+C'est un chantier à part entière, à faire sur staging avec une recette par
+profil. Il ne se décide pas dans l'urgence.
+
+---
+
+## Ce que l'audit a déjà établi, pour situer
+
+- Les cloisons **à l'écran** sont exactes : les 12 profils rendent des menus
+  strictement conformes à `DISPO_ALLOW`, `Diagnose` n'apparaît que chez
+  l'Administrator, et le Kraftstoff voit le Fuhrpark sans pouvoir y écrire
+  (12 des 18 contrôles désactivés par `fieldset[disabled]`).
+- Il n'existe **aucune escalade par l'URL** : le routeur est un catch-all
+  unique, la vue est toujours ramenée dans `allow`.
+- Les repositories ne contrôlent **pas** le rôle : deux exceptions seulement
+  (`kraftstoff/repository.js` pour le Belegverlust, `demo/global.js` pour le
+  mode démo).
+
+Autrement dit : la porte d'entrée est bien gardée. Ce document sert à savoir
+s'il existe une fenêtre à l'arrière.
+
+---
+*Établi le 06.08.2026. Les trois requêtes sont en lecture seule — les exécuter
+ne modifie rien.*

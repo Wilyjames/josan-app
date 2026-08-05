@@ -17,23 +17,83 @@ const key = envKey || "sb_publishable_rNpfDvgme61xLb1KDhi6UQ_dastRMte";
 
 export const supabase = createClient(url, key);
 
+// ============================================================
+//  COLLISIONS ENTRE NAVIGATEURS — compare-and-swap sur la table unique.
+//
+//  Tout passe par app_state (clé → valeur), et chaque écriture est un cycle
+//  LIRE → MODIFIER → ÉCRIRE. Dans un seul onglet, la file sSeriell (storage.js)
+//  empêche deux cycles de se chevaucher. Entre DEUX NAVIGATEURS, elle ne peut
+//  rien : les deux lisent le même état, les deux le réécrivent, et le premier
+//  disparaît sans bruit — un `upsert` ne demande jamais si quelqu'un est passé
+//  entre-temps.
+//
+//  Remède, sans quitter la table unique : chaque ligne porte une VERSION.
+//  L'écriture ne passe que si la version est restée celle qu'on a lue. Sinon
+//  c'est une collision : storage.js relit et REJOUE la mutation entière.
+//
+//  Compatibilité : tant que la colonne `version` n'existe pas en base, on
+//  retombe sur l'ancien upsert. L'app marche donc avant ET après la migration,
+//  dans n'importe quel ordre de déploiement.
+// ============================================================
+let versionSpalteDa = null;   // null = pas encore su, true/false = constaté
+
+const OHNE_SPALTE = (e) =>
+  !!e && /column .*version.* does not exist|42703/i.test(e.message || e.code || "");
+
 window.storage = {
-  // Lire une clé -> { value } (chaîne) ou null
+  // Lire une clé -> { value, version, da } ou null
   async get(key) {
+    if (versionSpalteDa !== false) {
+      const { data, error } = await supabase
+        .from("app_state").select("value,version").eq("key", key).maybeSingle();
+      if (!error) {
+        versionSpalteDa = true;
+        return data ? { value: data.value, version: data.version, da: true } : null;
+      }
+      if (!OHNE_SPALTE(error)) throw error;
+      versionSpalteDa = false;      // base pas encore migrée : on continue sans
+    }
     const { data, error } = await supabase
-      .from("app_state")
-      .select("value")
-      .eq("key", key)
-      .maybeSingle();
+      .from("app_state").select("value").eq("key", key).maybeSingle();
     if (error) throw error;
-    return data ? { value: data.value } : null;
+    return data ? { value: data.value, version: null, da: true } : null;
   },
-  // Écrire/mettre à jour une clé
-  async set(key, value) {
+
+  /** Écrit la clé. `erwartung` = { da, v } tel que lu ; absent ou version
+   *  inconnue → écriture inconditionnelle (comportement d'avant).
+   *  Lève { kollision: true } quand quelqu'un a écrit entre-temps. */
+  async set(key, value, erwartung) {
+    const jetzt = new Date().toISOString();
+    const kannCas = versionSpalteDa === true && erwartung && erwartung.v != null && erwartung.da;
+
+    if (kannCas) {
+      const { data, error } = await supabase
+        .from("app_state")
+        .update({ value, version: erwartung.v + 1, updated_at: jetzt })
+        .eq("key", key).eq("version", erwartung.v)
+        .select("version");
+      if (error) { if (!OHNE_SPALTE(error)) throw error; versionSpalteDa = false; }
+      else if (data && data.length) return { version: data[0].version };
+      else { const k = new Error("Kollision: " + key); k.kollision = true; throw k; }
+    }
+
+    // Clé neuve (jamais lue en base) : l'insert échoue si un autre l'a créée
+    // entre-temps — c'est exactement la collision qu'on veut voir.
+    if (versionSpalteDa === true && erwartung && erwartung.da === false) {
+      const { data, error } = await supabase
+        .from("app_state").insert({ key, value, version: 1, updated_at: jetzt }).select("version");
+      if (!error && data && data.length) return { version: data[0].version };
+      if (error && /duplicate key|23505/i.test(error.message || error.code || "")) {
+        const k = new Error("Kollision: " + key); k.kollision = true; throw k;
+      }
+      if (error && !OHNE_SPALTE(error)) throw error;
+      if (error) versionSpalteDa = false;
+    }
+
     const { error } = await supabase
-      .from("app_state")
-      .upsert({ key, value, updated_at: new Date().toISOString() });
+      .from("app_state").upsert({ key, value, updated_at: jetzt });
     if (error) throw error;
+    return { version: null };
   },
   // Temps réel : appelle onChange() à chaque modification faite par un autre utilisateur
   subscribe(onChange) {

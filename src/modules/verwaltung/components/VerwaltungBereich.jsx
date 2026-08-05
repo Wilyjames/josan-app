@@ -26,7 +26,7 @@ import {
   dokumenteVon, nichtPlanbar, laeuftAbListe, funktionenVon,
   dokumentPruefung, PRUEF_LABEL, istVoraussetzung,
   schulungenAngereichert, schulungenKosten,
-  urlaubRest, uebertragVerfaelltAm, uebertragGueltig,
+  urlaubRest, urlaubAnspruchAnzeige, uebertragVerfaelltAm, uebertragGueltig,
   kostenSumme, kostenNachKategorie, kostenLabel, istMedizinisch,
   psaStatusInfo, psaUnterMindest, psaBestellungenSumme,
 } from "../logic.js";
@@ -626,17 +626,23 @@ function UrlaubTab({ vw, mitarbeiter, toast }) {
             const m = mitarbeiter.find((x) => x.id === dossierMa);
             if (!m) return <div className="hint">{tt("Bitte einen Mitarbeiter wählen.")}</div>;
             const k = vw.urlaubKonto[m.id] || {};
+            const std = urlaubsAnspruchStandard(m);          // n°64 : Vollzeit 24 · Teilzeit 12
+            const anz = urlaubAnspruchAnzeige(k, std);
             const meine = antraege
               .filter((a) => a.typ === "urlaub" && clean(a.name) === clean(m.name))
               .sort((a, b) => String(b.erstellt || "").localeCompare(String(a.erstellt || "")));
             const chip = (st) => st === "genehmigt" ? "gruen" : st === "abgelehnt" ? "rot"
               : st === "storniert" ? "grau" : "orange";
             return (<>
+              {/* n°64 : le droit vient du CONTRAT tant que personne n'a saisi
+                  d'Anspruch à la main — et il compte dans le solde, pas
+                  seulement dans le formulaire d'édition. */}
               <div className="fns" style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 6 }}>
-                <span>{tt("Anspruch")}: <b>{k.anspruch ?? "—"}</b></span>
+                <span>{tt("Anspruch")}: <b>{anz.wert == null ? "—" : anz.wert}</b>
+                  {anz.ausVertrag && <i className="hint" style={{ marginLeft: 4 }}>({tt("aus Vertrag")})</i>}</span>
                 <span>{tt("Genommen")}: <b>{k.genommen ?? "—"}</b></span>
                 <span>{tt("Übertrag")}: <b>{k.uebertrag ?? "—"}</b></span>
-                <span>{tt("Rest")}: <b>{urlaubRest(k)}</b></span>
+                <span>{tt("Rest")}: <b>{urlaubRest(k, now, std)}</b></span>
               </div>
               {!meine.length && <div className="hint" style={{ marginTop: 6 }}>{tt("Noch kein Urlaubsantrag dieses Mitarbeiters.")}</div>}
               {meine.map((a) => (

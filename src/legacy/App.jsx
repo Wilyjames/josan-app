@@ -16,7 +16,7 @@ import { letzterTagMitTeam, teamVomVortagAnwenden } from "../lib/vortag.js";
 import { emLow, tsLabel, clean, isX, euro, parseHM, fmtH, initials, normTel, waLink, slug, uid, fmtCountdown } from "../lib/format.js";
 import { planNachricht, planNachrichtenAlle } from "../lib/planNachricht.js";
 import { DOKUMENT_REGELN, dokumentRegel, dokumentRegelLabel } from "../modules/verwaltung/logic.js";
-import { HAS_WS, DEMO, setDemo, sGet, sSet, MODE } from "../lib/storage.js";
+import { HAS_WS, DEMO, setDemo, sGet, sSet, istKollision, MODE } from "../lib/storage.js";
 import { distanceKm, naehe } from "../lib/geo.js";
 import { demoData } from "../lib/demoData.js";
 import { verwaltungRepository } from "../modules/verwaltung/repository.js";
@@ -32,7 +32,7 @@ import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataU
 import { DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, vornameVon, DISPO_ALLOW, darfSchreiben, DARF_RECHTE_AENDERN, BILANZ_SECS, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER, droleListe } from "../lib/roles.js";
 import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setPausenregel, normSd, isSakraFn, netMinutes, maByName, rateFor } from "../lib/lohn.js";
 import { PSA_BASE, PSA, SAFE_BASE, SAFE, psaFor, safeFor } from "../lib/psa.js";
-import { FUNKTIONEN, STATUS, MAT_STATUS, packWeek, unpackWeek, emptyBlock, weekEinsaetze, blockDays, computeWeek, allEinsaetze, weekIndexForDate, sakraOf, buildAbsences, isAbsent, nextShifts, buildICS, weekAuslastung, auslastungStufe, AUSLASTUNG_SEUIL_H, noteStufe, aktiveBaustellenNamen, setDurchfuehrung, setBestaetigungsTor } from "../lib/woche.js";
+import { FUNKTIONEN, STATUS, statusLabel, MAT_STATUS, packWeek, unpackWeek, emptyBlock, weekEinsaetze, blockDays, computeWeek, allEinsaetze, weekIndexForDate, sakraOf, buildAbsences, isAbsent, nextShifts, buildICS, weekAuslastung, auslastungStufe, AUSLASTUNG_SEUIL_H, noteStufe, aktiveBaustellenNamen, setDurchfuehrung, setBestaetigungsTor } from "../lib/woche.js";
 import { planungRepository } from "../data/repositories/planung.js";
 import { queryClient } from "../data/queryClient.js";
 import { useQuery } from "@tanstack/react-query";
@@ -609,31 +609,51 @@ export default function App({account,onSignOut}={}){
     const unsub=(window.storage&&window.storage.subscribe)?window.storage.subscribe(planifie):null; // temps réel instantané
     return()=>{clearInterval(t);clearTimeout(rtTimer);if(unsub)unsub();};},[]);
 
-  const setAntraege=(v)=>{setAntraegeS(v);sSet("state:antraege",v);};
-  const setHinweise=(v)=>{setHinweiseS(v);sSet("state:hinweise",v);};
-  const setConf=(v)=>{setConfS(v);sSet("state:conf",v);
+  // ------------------------------------------------------------
+  //  MIROIR d'un état React vers le magasin partagé.
+  //
+  //  Depuis le compare-and-swap (06.08), une écriture peut être REFUSÉE parce
+  //  qu'un autre navigateur a écrit entre-temps. Ces setters-ci ne se rejouent
+  //  PAS comme une méthode de repository : leur valeur est déjà calculée à
+  //  partir de l'état React — c'est-à-dire précisément l'état qui a vieilli.
+  //  La réécrire par-dessus l'autre, ce serait refaire l'écrasement silencieux
+  //  qu'on vient de supprimer, juste dans l'autre sens.
+  //
+  //  Alors on ne tranche pas à la place des gens : on le DIT, et on rapatrie la
+  //  version fraîche. L'utilisateur refait son geste sur des données à jour.
+  //  Une seconde de gêne vaut mieux qu'une modification disparue sans un mot.
+  const spiegelSchreiben=useCallback((key,v)=>{
+    Promise.resolve(sSet(key,v)).catch(e=>{
+      if(!istKollision(e)){console.warn("[storage]",key,e);return;}
+      toast(tt("Ein anderes Gerät hat gerade gespeichert — deine Ansicht wird aktualisiert."),"warn");
+      queryClient.invalidateQueries();
+    });
+  },[toast]);
+  const setAntraege=(v)=>{setAntraegeS(v);spiegelSchreiben("state:antraege",v);};
+  const setHinweise=(v)=>{setHinweiseS(v);spiegelSchreiben("state:hinweise",v);};
+  const setConf=(v)=>{setConfS(v);spiegelSchreiben("state:conf",v);
     setBestaetigungsTor({conf:v}); // la porte voit la projection v1 fraîche
     queryClient.invalidateQueries({queryKey:["bestaetigung"]});}; // P2 : tri-état à jour (Wochenboard/MA)
-  const setWaState=(v)=>{setWaStateS(v);sSet("state:wa",v);};
-  const setMsgs=(v)=>{setMsgsS(v);sSet("state:msgs",v);};
-  const setLohn=(v)=>{setLohnS(v);sSet("state:lohn",v);};
-  const setFin=(v)=>{setFinS(v);sSet("state:finanzen",v);};
-  const setFuelwk=(v)=>{setFuelwkS(v);sSet("state:fuelwk",v);};
-  const setLohnAb=(v)=>{setLohnAbS(v);sSet("state:lohnabschluss",v);};
-  const setAbschluss=(v)=>{setAbschlussS(v);sSet("state:abschluss",v);};
-  const setQualis=(v)=>{setQualisS(v);sSet("state:qualis",v);};
-  const setRechnreg=(v)=>{setRechnregS(v);sSet("state:rechnreg",v);};
-  const setLnState=(v)=>{setLnStateS(v);sSet("state:ln",v);};
-  const setIst=(v)=>{setIstS(v);sSet("state:ist",v);};
-  const setVerf=(v)=>{setVerfS(v);sSet("state:verf",v);};
-  const setBrett=(v)=>{setBrettS(v);sSet("state:brett",v);};
-  const setBrettAck=(v)=>{setBrettAckS(v);sSet("state:brettack",v);};
-  const setPsaq=(v)=>{setPsaqS(v);sSet("state:psaq",v);};
-  const setAnwesen=(v)=>{setAnwesenS(v);sSet("state:anwesen",v);};
-  const setDispoProfiles=(v)=>{setDispoProfilesS(v);sSet("state:dispoprofiles",v);};
-  const setDispoMsgs=(v)=>{setDispoMsgsS(v);sSet("state:dispomsgs",v);};
-  const setShowroom=(v)=>{setShowroomS(v);sSet("state:showroom",v);};
-  const setUi=(v)=>{setUiS(v);applyUi(v);sSet("app:ui",v);};
+  const setWaState=(v)=>{setWaStateS(v);spiegelSchreiben("state:wa",v);};
+  const setMsgs=(v)=>{setMsgsS(v);spiegelSchreiben("state:msgs",v);};
+  const setLohn=(v)=>{setLohnS(v);spiegelSchreiben("state:lohn",v);};
+  const setFin=(v)=>{setFinS(v);spiegelSchreiben("state:finanzen",v);};
+  const setFuelwk=(v)=>{setFuelwkS(v);spiegelSchreiben("state:fuelwk",v);};
+  const setLohnAb=(v)=>{setLohnAbS(v);spiegelSchreiben("state:lohnabschluss",v);};
+  const setAbschluss=(v)=>{setAbschlussS(v);spiegelSchreiben("state:abschluss",v);};
+  const setQualis=(v)=>{setQualisS(v);spiegelSchreiben("state:qualis",v);};
+  const setRechnreg=(v)=>{setRechnregS(v);spiegelSchreiben("state:rechnreg",v);};
+  const setLnState=(v)=>{setLnStateS(v);spiegelSchreiben("state:ln",v);};
+  const setIst=(v)=>{setIstS(v);spiegelSchreiben("state:ist",v);};
+  const setVerf=(v)=>{setVerfS(v);spiegelSchreiben("state:verf",v);};
+  const setBrett=(v)=>{setBrettS(v);spiegelSchreiben("state:brett",v);};
+  const setBrettAck=(v)=>{setBrettAckS(v);spiegelSchreiben("state:brettack",v);};
+  const setPsaq=(v)=>{setPsaqS(v);spiegelSchreiben("state:psaq",v);};
+  const setAnwesen=(v)=>{setAnwesenS(v);spiegelSchreiben("state:anwesen",v);};
+  const setDispoProfiles=(v)=>{setDispoProfilesS(v);spiegelSchreiben("state:dispoprofiles",v);};
+  const setDispoMsgs=(v)=>{setDispoMsgsS(v);spiegelSchreiben("state:dispomsgs",v);};
+  const setShowroom=(v)=>{setShowroomS(v);spiegelSchreiben("state:showroom",v);};
+  const setUi=(v)=>{setUiS(v);applyUi(v);spiegelSchreiben("app:ui",v);};
   // Persistance des semaines : UN SEUL point de passage — le repository planung
   // (PLAN-V2 §4.1 palier 2). Flag 'kv' (défaut) = délégation pure vers sSet
   // ("plan:week:"+tag, packWeek) : comportement strictement identique.
@@ -650,7 +670,7 @@ export default function App({account,onSignOut}={}){
   const updateWeek=useCallback((i,mut)=>{setData(d=>{const weeks=d.weeks.slice();
     const w=JSON.parse(JSON.stringify(weeks[i]));mut(w);weeks[i]=w;saveWeekDebounced(w);
     return{...d,weeks};});},[]);
-  const setStammdaten=(sd)=>{setData(d=>({...d,stammdaten:sd}));sSet("app:stammdaten",sd);};
+  const setStammdaten=(sd)=>{setData(d=>({...d,stammdaten:sd}));spiegelSchreiben("app:stammdaten",sd);};
   const addWeek=(mondayStr)=>{const m=new Date(mondayStr);m.setHours(0,0,0,0);
     const w={tag:weekTagFor(m),monday:m.toISOString(),blocks:[]};
     let created=false;
@@ -1488,7 +1508,10 @@ function wbStatus(D){
 const WM_AVA=["linear-gradient(135deg,#3C6598,#294B72)","linear-gradient(135deg,#3E7A4C,#255233)","linear-gradient(135deg,#7A5CA8,#4A3670)","linear-gradient(135deg,#B06A22,#7C4713)","linear-gradient(135deg,#B0893C,#7A5B20)","linear-gradient(135deg,#46616E,#2C3E46)"];
 function wmInitials(n){if(!n)return"–";const p=String(n).trim().split(/\s+/).filter(Boolean);if(!p.length)return"–";return((p[0][0]||"")+(p.length>1?(p[p.length-1][0]||""):(p[0][1]||""))).toUpperCase();}
 function wmAva(n){let h=0;const s=String(n||"");for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return WM_AVA[h%WM_AVA.length];}
-const WM_LABEL={g:"Erfolg",b:"Geplant",a:"Problem",r:"Kritisch",x:"Offen"};
+// Le libellé de la pastille vient du STATUT RÉEL (lib/woche.js — même endroit
+// que le catalogue STATUS, pour qu'ils ne puissent plus diverger), jamais de la
+// classe de couleur. Le drapeau `kritisch` garde sa couleur et son ⚠ : ce n'est
+// pas un statut, il ne s'affiche donc pas comme tel.
 function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onOpen,onAddDay,onDelSchicht}){
   if(!week)return null;
   const dayActive=(b,d)=>{const D=b.days[d];return !!(clean(D.uhrzeit)||clean(D.kunde)||clean(D.anr)||clean(b.titles[d]));};
@@ -1515,7 +1538,7 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
         farbe:bestVon?bestVon(bi,d,pi):null}));
     const names=team.map(t=>t.nm).filter(Boolean);const dd=dayDate(week.monday,d);
     const warn=team.some(t=>t.nm&&((qualis?expiredCerts(qualis,t.nm,dd).length:0)||((arbzg&&arbzg[t.nm+"|"+d])||[]).length));
-    return{bi,cls:wbStatus(D),title:clean(b.titles[d])||b.titles.find(Boolean)||"—",kunde:clean(D.kunde),anr:clean(D.anr),uhrzeit:clean(D.uhrzeit),warn,
+    return{bi,cls:wbStatus(D),status:clean(D.status),title:clean(b.titles[d])||b.titles.find(Boolean)||"—",kunde:clean(D.kunde),anr:clean(D.anr),uhrzeit:clean(D.uhrzeit),warn,
       team,multi:sp.length>=2,from:sp[0],to:sp[sp.length-1],names:names.length,
       confd:bestVon?team.filter(t=>t.nm&&t.farbe==="gruen").length
         :names.filter(n=>conf&&conf[`${week.tag}_${n}`]).length,
@@ -1539,7 +1562,7 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
               {c.multi&&<span className="wm-span">⇥ {tt(DAYS_S[c.from])}–{tt(DAYS_S[c.to])} · {tt("durchgehend")}</span>}
               <div className="wm-top">
                 <span className="wm-name">{c.title}</span>
-                <span className={"wm-state st-"+c.cls}><span className="wm-sd"/>{tt(WM_LABEL[c.cls]||"Offen")}</span>
+                {statusLabel(c.status)&&<span className={"wm-state st-"+c.cls}><span className="wm-sd"/>{tt(statusLabel(c.status))}</span>}
                 {c.warn&&<span className="wm-warn" title={tt("Hinweis: Zertifikat / Arbeitszeit prüfen")}>⚠</span>}
                 {onDelSchicht&&<button className="wm-del" title={tt("Schicht löschen")} onClick={e=>{e.stopPropagation();onDelSchicht(c.bi,d);}}>{tt("×")}</button>}
               </div>

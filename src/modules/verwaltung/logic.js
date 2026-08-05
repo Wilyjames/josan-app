@@ -326,10 +326,32 @@ export function schulungenAngereichert(schulungen, mitarbeiter, now = new Date()
 //  et la remise à zéro est AUTOMATIQUE : le solde l'applique lui-même,
 //  personne n'a besoin d'aller corriger un compteur à la main.
 // ============================================================
-export function urlaubRest(konto, now = new Date()) {
+/** Solde de congés. `standard` = le droit DÉRIVÉ DU CONTRAT (n°64 : Vollzeit 24,
+ *  Teilzeit 12) — il s'applique tant que personne n'a saisi d'Anspruch à la main.
+ *
+ *  Défaut mesuré au navigateur le 06.08 : ce défaut dérivé n'existait qu'en
+ *  PRÉ-REMPLISSAGE du formulaire d'édition. Le solde AFFICHÉ, lui, comptait
+ *  l'Anspruch pour 0 tant que personne n'avait ouvert puis enregistré la fiche.
+ *  Un Vollzeit dont on venait d'approuver 5 jours affichait « Rest : −5 » au
+ *  lieu de 19 — alors que l'app connaissait son droit. Un solde négatif inventé
+ *  est pire qu'un solde absent : on le croit. */
+export function urlaubRest(konto, now = new Date(), standard = null) {
   const k = konto || {};
   const uebertrag = uebertragGueltig(k, now) ? (+k.uebertrag || 0) : 0;
-  return (+k.anspruch || 0) + uebertrag - (+k.genommen || 0);
+  const roh = k.anspruch;
+  const anspruch = (roh == null || String(roh).trim() === "")
+    ? (standard == null ? 0 : +standard)
+    : (+roh || 0);
+  return anspruch + uebertrag - (+k.genommen || 0);
+}
+
+/** Ce qu'il faut AFFICHER comme Anspruch : la saisie si elle existe, sinon le
+ *  droit du contrat, sinon rien. Retourne { wert, ausVertrag }. */
+export function urlaubAnspruchAnzeige(konto, standard = null) {
+  const roh = konto && konto.anspruch;
+  if (roh != null && String(roh).trim() !== "") return { wert: +roh || 0, ausVertrag: false };
+  if (standard != null) return { wert: +standard, ausVertrag: true };
+  return { wert: null, ausVertrag: false };
 }
 
 /** Jours de congé À DÉCOMPTER pour une demande : les jours OUVRÉS de la

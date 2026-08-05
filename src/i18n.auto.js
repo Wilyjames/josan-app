@@ -1,6 +1,8 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "aus Vertrag": "du contrat",
+    "Ein anderes Gerät hat gerade gespeichert — deine Ansicht wird aktualisiert.": "Un autre appareil vient d'enregistrer — ton écran est mis à jour.",
     "Wirklich löschen?": "Vraiment supprimer ?",
     "Abbrechen": "Annuler",
     "OK, löschen": "OK, supprime",
@@ -3076,6 +3078,8 @@ export default {
     "#2F6B33": "#2F6B33"
   },
   "en": {
+    "aus Vertrag": "from contract",
+    "Ein anderes Gerät hat gerade gespeichert — deine Ansicht wird aktualisiert.": "Another device just saved — your view is being refreshed.",
     "Wirklich löschen?": "Really delete?",
     "Abbrechen": "Cancel",
     "OK, löschen": "OK, delete",
@@ -6151,6 +6155,8 @@ export default {
     "problem": "problem"
   },
   "tr": {
+    "aus Vertrag": "sözleşmeden",
+    "Ein anderes Gerät hat gerade gespeichert — deine Ansicht wird aktualisiert.": "Başka bir cihaz az önce kaydetti — görünümün yenileniyor.",
     "Wirklich löschen?": "Gerçekten silinsin mi?",
     "Abbrechen": "İptal",
     "OK, löschen": "Tamam, sil",
@@ -9226,6 +9232,8 @@ export default {
     "#2F6B33": "#2F6B33"
   },
   "pl": {
+    "aus Vertrag": "z umowy",
+    "Ein anderes Gerät hat gerade gespeichert — deine Ansicht wird aktualisiert.": "Inne urządzenie właśnie zapisało — Twój widok zostanie odświeżony.",
     "Wirklich löschen?": "Naprawdę usunąć?",
     "Abbrechen": "Anuluj",
     "OK, löschen": "OK, usuń",
@@ -12301,6 +12309,8 @@ export default {
     "#2F6B33": "#2F6B33"
   },
   "ro": {
+    "aus Vertrag": "din contract",
+    "Ein anderes Gerät hat gerade gespeichert — deine Ansicht wird aktualisiert.": "Alt dispozitiv tocmai a salvat — vizualizarea ta se actualizează.",
     "Wirklich löschen?": "Ștergeți cu adevărat?",
     "Abbrechen": "Anulează",
     "OK, löschen": "OK, șterge",

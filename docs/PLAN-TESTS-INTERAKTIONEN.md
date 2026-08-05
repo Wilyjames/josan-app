@@ -1,5 +1,62 @@
 # Campagne de tests des interactions — plan d'exécution
 
+---
+
+## PASSE NAVIGATEUR DU 06.08.2026 (soir) — EXÉCUTÉE
+
+Test sur l'app en marche, pas sur le code. **Isolation prouvée avant toute
+écriture** : le `.env` local pointe sur la base de PRODUCTION, donc le harnais
+`?dev=dispo` (stockage en mémoire vive) a été utilisé — **zéro requête
+`rest/v1` / `app_state`** vers Supabase pendant toute la session.
+
+### Ce qui a été prouvé, avec des chiffres
+
+| Circuit | Mesure |
+|---|---|
+| Routage de la cloche | Nom saisi dans le plan → cloche du master **5 → 5**, notification chez le seul MA (« Neue Schicht zugewiesen — Speyer Bf », 2 min) |
+| Heures non confirmées | Ajout d'un Schicht : confirmées **73:15 → 73:15**, planifiées **92:30 → 100:00** |
+| Confirmation | Depuis la cloche → confirmées **73:15 → 80:45** (+7:30, la durée exacte) · rouge → vert |
+| Couleur | `bst-nm-rot` = `rgb(162,51,47)` gras, variante dark mode présente |
+| Propagation LN | Vorschlag accepté → haken sur **Mo + Di + Mi** (tout le Zeitraum) · box hors file · Postfach « OHNE LN: 0 » · badge 10 → 9 |
+| n°116 storno | Homburg (Saar), storniert, **absent de toute la Wochenbilanz** |
+| Chaîne carburant | Acceptation → note **obligatoire** (bloque sans elle) → Anfragen 3 → 2, Belege 3 → 4, Zuordnung 2 → 3 · Vorschlag/Freigegeben/Gesendet conservés · relance sans blocage · chat de transaction |
+| 12 profils | Menus **exactement** conformes à `DISPO_ALLOW` (16/22/22/20/12/12) · `Diagnose` chez le seul Administrator |
+| Kraftstoff ↔ Fuhrpark | `fieldset[disabled]` + bandeau « Nur-Lese-Zugriff » · **12 des 18 contrôles désactivés**, les 6 restants sont la barre d'en-tête |
+| Console | 0 erreur sur sonde fraîche à travers 4 vues |
+
+### Le défaut trouvé et corrigé
+
+**La mosaïque affichait des statuts qui n'existent pas.** Sa table de libellés
+était indexée sur la CLASSE CSS de la carte, pas sur le statut :
+`{g:"Erfolg", b:"Geplant", a:"Problem", r:"Kritisch", x:"Offen"}`. Trois de ces
+mots — Geplant, Offen, Kritisch — ne figurent dans aucun catalogue. Et
+`Storniert` tombait sur la classe `x`, libellée **« Offen »** : un chantier
+ANNULÉ s'affichait « Offen ».
+
+Constaté sur **Homburg (Saar)**, annulé dans les données de démo depuis
+toujours. Les compteurs, eux, l'excluaient correctement — l'affichage
+contredisait son propre compteur, ce qui est pire qu'un compteur faux : on ne
+le soupçonne pas. C'est le trou du n°116 du côté que personne ne regardait.
+
+**Correction** : la table des libellés vit désormais dans `lib/woche.js`, collée
+au catalogue `STATUS` — les deux ne peuvent plus diverger. Un Kasten sans statut
+n'affiche plus aucune pastille. Garde : `src/__tests__/interaktion.status-pastille.test.js`
+(7 tests). Décisions de Wilfrid appliquées : **Storniert reste** (pivot des
+n°116/40/55/8), le libellé **« Problem » garde son nom**.
+
+Suite : 2904 tests verts (151 fichiers), lint propre, build OK.
+
+### Deux fausses alertes, corrigées dans la foulée
+
+Signalées honnêtement parce qu'elles disent comment mesurer :
+1. **« Lohn +3,75 € résiduel après storno »** — faux. J'avais annulé un Kasten
+   de démo du mardi en croyant annuler le mien du lundi. L'app était juste.
+2. **« Le Kraftstoff peut écrire dans le Fuhrpark »** — faux. La propriété
+   `.disabled` d'un champ ne reflète pas l'héritage d'un `<fieldset disabled>` ;
+   il faut interroger `:disabled`. Le verrou fonctionne.
+
+---
+
 > **État : CONÇU, NON EXÉCUTÉ.** Ce document est le plan. Rien n'est écrit ni
 > corrigé tant que Wilfrid n'a pas donné le signal.
 >

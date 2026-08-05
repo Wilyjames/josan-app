@@ -67,6 +67,32 @@ function torBestaetigt(weekTag,e,monday){
 export { FUNKTIONEN } from "./funktionen.js";
 import { normFunktion } from "./funktionen.js";
 export const STATUS=["","Erfolgreich","Ausfallschicht bezahlt","Ausfallschicht unbezahlt","Storniert","Problem"];
+// ------------------------------------------------------------
+//  Libellé court d'un statut, pour les pastilles du Wochenplan.
+//  La clé est LE STATUT LUI-MÊME, jamais une classe de couleur.
+//
+//  Défaut mesuré au navigateur le 06.08 : le Wochenplan tenait sa propre table
+//  indexée sur la CLASSE CSS ({g,b,a,r,x}) et affichait donc des mots qui ne
+//  sont pas des statuts — « Geplant », « Offen », « Kritisch ». Pire, Storniert
+//  tombait sur la classe "x", libellée « Offen » : un chantier ANNULÉ
+//  s'affichait « Offen », impossible à distinguer d'un chantier sans statut.
+//  Constaté sur Homburg (Saar), annulé dans les données de démo depuis
+//  toujours. C'est le trou exact du n°116 (« storniert = storniert partout »),
+//  et la question de Wilfrid : « je ne sais pas d'où sort le statut geplant ? ».
+//
+//  La table vit désormais À CÔTÉ du catalogue : les deux ne peuvent plus
+//  diverger. Un statut vide n'a PAS de libellé — on n'affiche alors aucune
+//  pastille, parce qu'il n'y a rien à dire.
+// ------------------------------------------------------------
+export const STATUS_LABEL={
+  "Erfolgreich":"Erfolg",
+  "Problem":"Problem",
+  "Storniert":"Storniert",
+  "Ausfallschicht bezahlt":"Ausfall · bezahlt",
+  "Ausfallschicht unbezahlt":"Ausfall · unbezahlt",
+  "Ausfallschicht":"Ausfall · offen",   // legacy : décision encore ouverte
+};
+export const statusLabel=(s)=>STATUS_LABEL[String(s==null?"":s).trim()]||"";
 // Cahier §8 (Bloc 4.1) : « les statuts qui ne disparaissent pas avant
 // clarification » — unterwegs, nicht geliefert, abgelehnt, teilweise,
 // fehlgeschlagen, storniert rejoignent la liste ; un statut posé reste posé

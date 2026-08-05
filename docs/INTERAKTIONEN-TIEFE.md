@@ -14,6 +14,86 @@
 
 ---
 
+# MISE À JOUR DU 06.08.2026 (soir) — CE QUI A CHANGÉ DEPUIS LA PREMIÈRE CARTE
+
+La carte ci-dessous a été établie le matin du 06.08. Le code a bougé depuis
+(clauses n°107 à n°116). **Relevé refait entièrement sur le code actuel.**
+
+| Grandeur | Première carte | **État actuel** |
+|---|---|---|
+| Modules (`src/modules/`) | 23 | **26** — + `projekte`, `abwesenheit`, `verlauf` |
+| Profils Disposition | 11 | **12** — + `projektmanager` (n°108) |
+| Points d'émission de notifications | 62 | **69** |
+| Vues dans la matrice | 59 | **60** — + `projekte` |
+| Clés `state:` du magasin | — | **+3** : `state:projekte`, `state:nachtraege`, `state:kundenkataloge` |
+
+## Le douzième profil — Projektmanager (n°108)
+
+`roles.js:105` — `projektmanager:["projekte","datencenter",...STATS_BASE,"rentab","msgs","todos","konto","showroom"]`.
+Sa vue d'atterrissage est `projekte` (`allow[0]`). C'est le seul profil dont le
+module porte **deux** magasins métier (`state:projekte`, `state:nachtraege`) plus
+un catalogue de prix (`state:kundenkataloge`).
+
+Ses arêtes, toutes neuves :
+
+| Sens | Arête | Preuve |
+|---|---|---|
+| ← plan | Le **Ist** vient de `weekEinsaetze` — zéro double saisie | `projekte/logic.js:15` |
+| ← Baustellenkasten | Se rattache par **Projekt-Nr / A-Nummer / Share-ID / SAP** (n°107) | `projekte/logic.js` |
+| → Geschäftsführung | `nachtrag_eingereicht` — un Nachtrag part en validation | `projekte/repository.js:138` |
+| ← Geschäftsführung | `nachtrag_entschieden` — genehmigt ou abgelehnt | `projekte/repository.js:142` |
+| → Statistiker | Les Nachträge **genehmigt** entrent dans l'Erlös | n°108 (6) |
+
+C'est une **boucle fermée à deux acteurs** : le Projektmanager soumet, la GF
+tranche, la réponse revient. Aucun autre profil n'est dans le circuit.
+
+## Les sept émissions nouvelles
+
+| Émetteur | `typ` | Vers | Ce qu'elle porte | Preuve |
+|---|---|---|---|---|
+| Anträge | `antrag_neu` | `dispo:lohn` | **n°114** : un Vorschuss sonne AUSSI chez le Lohn | `antraege/repository.js:90` |
+| Anträge | `vorschuss_genehmigt` | `dispo:lohn` | « à déduire du Lohn » | `antraege/repository.js:126` |
+| Anträge | `vorschuss_abgezogen` | `ma:` | **n°115** : coupé au salaire du 15 | `antraege/repository.js:156` |
+| Projekte | `nachtrag_eingereicht` | `dispo:chefin` | Nachtrag soumis | `projekte/repository.js:138` |
+| Projekte | `nachtrag_entschieden` | `dispo:projektmanager` | Décision de la GF | `projekte/repository.js:142` |
+| Kraftstoff | `tankbeleg_mahnung` | `ma:` | Relance étagée 3/7/14 jours | `KraftstoffWaechter.jsx:50` |
+| Kraftstoff | `tankbeleg_mahnung` | `dispo:kraftstoff` | Le double, côté bureau | `KraftstoffWaechter.jsx:60` |
+
+Le circuit du **Vorschuss** est celui qui a le plus changé : il est passé d'un
+aller-retour simple (MA → Verwaltung → MA) à une chaîne à trois bureaux, où le
+Lohn est prévenu au dépôt, à l'accord, et acte lui-même la coupure du 15.
+
+## Les deux règles transversales ajoutées
+
+**n°116 — storniert = storniert partout.** La règle existait (n°40) ; trois
+trous ont été comblés le 06.08 : la Wochenbilanz lisait les données **brutes**
+(un Schicht storniert restait visible alors que le compteur l'excluait — la
+liste contredisait le chiffre) ; `stornoMaterial()` existait mais n'était
+appelée **nulle part** ; et le matériel déjà sorti par QR n'était pas réclamé.
+C'est une arête de plus sur le canal 4 : le statut d'un Schicht propage
+désormais jusqu'aux **listes**, pas seulement aux totaux.
+
+**n°110 — le gros Warnung.** Une bannière rouge permanente, à trois endroits
+distincts, tant que la pièce n'est pas bearbeitet : chez le **Mitarbeiter**
+(Sakra ou BÜP) pour ses Schichten sans LN et ses Tankbelege manquants ; chez le
+**LN-Manager** ; chez le **Kraftstoff-Manager**. Nouveau type d'arête : ni
+notification ni invalidation, mais un **état dérivé affiché en permanence** —
+il ne se lit pas dans la cloche, il occupe l'écran jusqu'à résolution.
+
+## Ce que n°113 ajoute au graphe
+
+**Fahrgemeinschaft** cesse d'être un registre pour devenir un **détecteur** :
+l'app lit le plan, croise zone d'habitation (PLZ/Ort), proximité des chantiers
+et horaires (±60 min), et **propose** les covoiturages possibles — les voitures
+privées comprises (drapeau `privatAuto` du Führerschein). Conforme au n°34 :
+la machine propose, l'homme crée.
+
+**Unterkunft** gagne son **impakt chiffré** : loyer total, coût des logements
+vides, coût par tête, contrats qui expirent. Une nouvelle arête vers le
+Statistiker, où ces coûts remontent déjà.
+
+---
+
 # PREMIÈRE PARTIE — LES SIX CANAUX
 
 Rien ne circule « tout seul ». Toute interaction de cette application passe par

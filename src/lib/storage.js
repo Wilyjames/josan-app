@@ -33,13 +33,23 @@ const inDemoWelt=(key)=>GLOBAL_DEMO&&/^(state:|plan:|app:stammdaten$|chat:|file:
   &&!key.startsWith(GLOBAL_DEMO_PREFIX);
 const echteKey=(key)=>inDemoWelt(key)?GLOBAL_DEMO_PREFIX+key:key;
 
+// ---------- Versions lues, pour le compare-and-swap (06.08) ----------
+// Ce que CETTE page a lu pour chaque clé : { da, v }. L'écriture le renvoie au
+// serveur, qui refuse si la version a bougé — c'est ainsi qu'on détecte qu'un
+// AUTRE navigateur est passé entre notre lecture et notre écriture.
+const versionen=new Map();
+export function versionVergessen(key){versionen.delete(key);}
+export const istKollision=(e)=>!!(e&&e.kollision);
+
 export async function sGet(rohKey,fb){const key=echteKey(rohKey);
   if(DEMO)return withFallback(MEM[key],fb);
   if(HAS_WS){
     try{const r=await window.storage.get(key,true);
+      versionen.set(key,{da:!!r,v:r&&r.version!=null?r.version:null});
       if(r&&r.value!=null){spiegel(key,r.value);return withFallback(JSON.parse(r.value),fb);}
       return fb;
     }catch{ // hors ligne / réseau : dernier état connu
+      versionen.delete(key);   // version inconnue → pas de CAS au prochain write
       if(MEM[key]!=null)return MEM[key];
       return spiegelLesen(key,fb);}}
   try{const v=localStorage.getItem(key);return v!=null?withFallback(JSON.parse(v),fb):fb;}catch{return MEM[key]??fb;}}
@@ -98,8 +108,17 @@ export async function sSet(rohKey,val){const key=echteKey(rohKey);MEM[key]=val;
   if(DEMO){meldeSchreiben(key);return;}
   if(HAS_WS){
     const json=JSON.stringify(val);
-    try{await window.storage.set(key,json,true);spiegel(key,json);ausstandErledigt(key);}
-    catch{
+    try{const r=await window.storage.set(key,json,versionen.get(key));
+      // Notre écriture devient la nouvelle référence : deux écritures de suite
+      // dans le même onglet passent sans relire.
+      versionen.set(key,{da:true,v:r&&r.version!=null?r.version:null});
+      spiegel(key,json);ausstandErledigt(key);}
+    catch(e){
+      // COLLISION ≠ hors ligne. Quelqu'un a écrit entre notre lecture et notre
+      // écriture : surtout ne pas mettre en file (on réécrirait l'état périmé).
+      // On oublie la version et on remonte — sSeriell rejoue la mutation
+      // entière sur l'état frais.
+      if(istKollision(e)){versionen.delete(key);throw e;}
       // HORS LIGNE (P8) : la saisie n'est PAS perdue. Elle est mise en attente
       // et repartira dès le retour du réseau. Sans cette file, un Mitarbeiter
       // qui note son Tankbeleg dans un tunnel voyait son écran dire « ok » et
@@ -202,10 +221,38 @@ if(typeof window!=="undefined"&&window.addEventListener){
 // Le corps des repositories n'a pas changé d'une ligne — c'est l'ENTRÉE qui
 // est sérialisée. Les appels internes (`this.autreMethode()`) passent par
 // l'objet brut, jamais par la file : aucune ré-entrance, donc aucun blocage.
+//
+// CE QUE LA FILE NE POUVAIT PAS FAIRE (06.08). Elle ne connaît qu'UN onglet.
+// À deux écrans, les deux lisent le même état et le réécrivent : le premier
+// disparaît, exactement comme avant, et aucune file locale n'y peut rien.
+// D'où le compare-and-swap : l'écriture porte la version lue, le serveur la
+// refuse si elle a bougé, et ON REJOUE ICI la mutation entière. La reprise
+// vit dans la file — et non dans sSet — parce qu'il faut refaire la LECTURE
+// aussi : rejouer la seule écriture réappliquerait l'état périmé, c'est-à-dire
+// le bug qu'on prétend corriger.
+// Combien de reprises ? Avec N navigateurs sur la MÊME clé au même instant, le
+// dernier servi peut se faire refuser N−1 fois avant de passer. À 4 essais, le
+// banc à cinq navigateurs échouait — mesuré, pas supposé. On monte à 10 : c'est
+// gratuit quand personne ne se percute, et ça couvre largement le pire cas réel
+// (deux planificateurs et une tablette de chantier sur la même semaine).
+const KOLLISION_VERSUCHE=10;
+async function mitWiederholung(key,fn){
+  for(let i=0;i<KOLLISION_VERSUCHE;i++){
+    try{return await fn();}
+    catch(e){
+      if(!istKollision(e)||i===KOLLISION_VERSUCHE-1)throw e;
+      versionen.delete(key);
+      // Petit décalage croissant : deux clients qui se percutent ne repartent
+      // pas au même instant pour se percuter encore.
+      await new Promise(r=>setTimeout(r,25*(i+1)+Math.floor(Math.random()*25)));
+    }
+  }
+}
 const schlangen=new Map();
 export function sSeriell(key,fn){
+  const lauf1=()=>mitWiederholung(key,fn);
   const vorher=schlangen.get(key)||Promise.resolve();
-  const lauf=vorher.then(fn,fn); // un échec précédent ne bloque jamais la file
+  const lauf=vorher.then(lauf1,lauf1); // un échec précédent ne bloque jamais la file
   // La file ne retient que l'ACHÈVEMENT, jamais l'erreur : sinon un rejet
   // non capturé remonterait à chaque maillon suivant.
   schlangen.set(key,lauf.then(()=>{},()=>{}));
