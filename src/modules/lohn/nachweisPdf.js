@@ -16,6 +16,9 @@
 //     lignes du template (jamais d'en-têtes navy).
 //  Les cellules viennent de nachweisVorlageDaten (pur) — jamais un
 //  deuxième calcul. jsPDF + autotable en import dynamique.
+//
+//  Bloc 29 (Wortlaut 50) : le Mitarbeiter-Verlauf télécharge le MÊME
+//  gabarit — nachweisVerlaufPdfErzeugen rend UNE page de Vorlage par mois.
 // ============================================================
 import { nachweisVorlageDaten } from "./nachweisVorlage.js";
 
@@ -27,15 +30,8 @@ const INK = [0, 0, 0], LINIE = [0, 0, 0];
 const fh = (x) => (x == null || x === "" ? "" : (Math.round((+x || 0) * 100) / 100).toLocaleString("de-DE"));
 const eu = (x) => (x == null ? "" : (Math.round((+x || 0) * 100) / 100).toLocaleString("de-DE", { minimumFractionDigits: 2 }));
 
-/** Génère et télécharge le Nachweis d'un mois sur LE template (strict). */
-export async function nachweisPdfErzeugen(n, { dateiname } = {}) {
-  const d = nachweisVorlageDaten(n);
-  if (!d) throw new Error("Kein Nachweis berechnet");
-  const { jsPDF } = await import("jspdf");
-  const atm = await import("jspdf-autotable");
-  const autoTable = atm.default || atm.autoTable;
-
-  const doc = new jsPDF({ orientation: "portrait", unit: "pt", format: "a4" });
+/** Dessine UN mois sur le gabarit — la page courante du document. */
+function zeichneSeite(doc, autoTable, d) {
   const W = doc.internal.pageSize.getWidth();
   const M = 24, contentW = W - 2 * M;
   const S = { font: "helvetica", textColor: INK, lineColor: LINIE, lineWidth: 0.6 };
@@ -165,8 +161,37 @@ export async function nachweisPdfErzeugen(n, { dateiname } = {}) {
     doc.setFont("helvetica", "italic"); doc.setFontSize(7); doc.setTextColor(180, 57, 43);
     doc.text("AZK-Unterdeckung: das Konto ist im Minus.", M, Math.max(tagEndY, panelEndY) + 12);
   }
+}
 
+async function neuesDok() {
+  const { jsPDF } = await import("jspdf");
+  const atm = await import("jspdf-autotable");
+  return { doc: new jsPDF({ orientation: "portrait", unit: "pt", format: "a4" }),
+    autoTable: atm.default || atm.autoTable };
+}
+
+/** Génère et télécharge le Nachweis d'un mois sur LE template (strict). */
+export async function nachweisPdfErzeugen(n, { dateiname } = {}) {
+  const d = nachweisVorlageDaten(n);
+  if (!d) throw new Error("Kein Nachweis berechnet");
+  const { doc, autoTable } = await neuesDok();
+  zeichneSeite(doc, autoTable, d);
   const name = dateiname || `Nachweis_${String(d.kopf.mitarbeiter).replace(/\s+/g, "_")}_${d.kopf.monat}.pdf`;
+  doc.save(name);
+  return name;
+}
+
+/** Bloc 29 (Wortlaut 50) : le PDF du Mitarbeiter-Verlaufs — UNE page de
+ *  Vorlage PAR MOIS, dans l'ordre chronologique, même gabarit strict. */
+export async function nachweisVerlaufPdfErzeugen(ns, { dateiname } = {}) {
+  const daten = (Array.isArray(ns) ? ns : []).map(nachweisVorlageDaten).filter(Boolean);
+  if (!daten.length) throw new Error("Kein Nachweis berechnet");
+  const { doc, autoTable } = await neuesDok();
+  daten.forEach((d, i) => { if (i) doc.addPage(); zeichneSeite(doc, autoTable, d); });
+  const erster = daten[0].kopf, letzter = daten[daten.length - 1].kopf;
+  const spanne = daten.length === 1 ? erster.monat : `${erster.monat}_bis_${letzter.monat}`;
+  const name = dateiname
+    || `Nachweis_${String(erster.mitarbeiter).replace(/\s+/g, "_")}_${spanne}.pdf`;
   doc.save(name);
   return name;
 }

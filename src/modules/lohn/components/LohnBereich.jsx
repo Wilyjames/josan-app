@@ -21,9 +21,11 @@ import { tt } from "../../../i18n.js";
 import { euro, fmtH } from "../../../lib/format.js";
 import { dateLabel, monthKey, monthLabel, dayDate, DAYS_S } from "../../../lib/dates.js";
 import { allEinsaetze, FUNKTIONEN } from "../../../lib/woche.js";
-import { setPausenregel } from "../../../lib/lohn.js";
+import { setPausenregel, maByName } from "../../../lib/lohn.js";
 import { sGet } from "../../../lib/storage.js";
-import { kategorienAusDaten } from "../nachweis.js";
+import { kategorienAusDaten, nachweisReihe } from "../nachweis.js";
+// n°71 : les jours Büro validés nourrissent aussi le PDF du Verlaufs (Bloc 29).
+import { bueroRepository } from "../buero.js";
 import { CONF_KEY, CONF2_KEY } from "../../bestaetigung/repository.js";
 // Cahier §12 (Bloc 4.5) : « document manquant, expiré, invalide ou non
 // vérifié → ni planification, NI LIBÉRATION DU SALAIRE ».
@@ -332,7 +334,28 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche }) {
   );
 
   const csv = () => { ladeCsv(`Josan_Verlauf_${name}_${periode}.csv`, csvVerlauf(verlauf)); toast && toast(tt("Verlauf-CSV exportiert")); };
+  // Bloc 29 (Wortlaut 50) : « ce PDF doit utiliser CE template » — le
+  // téléchargement du Lohn d'un Mitarbeiter rend la Vorlage stricte
+  // (Vorlage_Nachweis_leer.pdf), UNE page par mois tenu, chaîne AZK incluse.
   const pdf = async () => {
+    try {
+      const ma = maByName(sd, name);
+      const monate = [...new Set(alleDetails.map((e) => monthKey(e.date)))].sort();
+      if (!ma || !monate.length) { toast && toast(tt("Keine Einsätze für diesen Mitarbeiter.")); return; }
+      const [antraege, verwaltung, merk, buero] = await Promise.all([
+        sGet("state:antraege", []), sGet("state:verwaltung", {}),
+        sGet("state:nachweis", {}), bueroRepository.liste(),
+      ]);
+      const kategorienVon = (m) => kategorienAusDaten({ monat: m, ma, antraege,
+        schulungen: (verwaltung && verwaltung.schulungen) || [], buero });
+      const ns = nachweisReihe({ name, sd, einsaetze, kategorienVon, merk, maId: ma.id, monate });
+      const { nachweisVerlaufPdfErzeugen } = await import("../nachweisPdf.js");
+      await nachweisVerlaufPdfErzeugen(ns);
+      toast && toast(tt("PDF (Vorlage) exportiert"));
+    } catch (e) { toast && toast(tt((e && e.message) || "Export fehlgeschlagen"), "err"); }
+  };
+  // L'ancien rendu premium reste disponible comme Übersicht (KPI + tableaux).
+  const pdfUebersicht = async () => {
     try {
       const dok = mitarbeiterVerlaufDokument({ name, periode, verlauf, detail: alleDetails, konfig });
       await erzeugePremiumPdf(dok);
@@ -351,7 +374,8 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche }) {
             <select className="inp" value={name} onChange={(e) => setName(e.target.value)} style={{ maxWidth: 220 }}>
               {namen.map((n) => <option key={n} value={n}>{n}</option>)}
             </select>
-            <button className="btn" onClick={pdf} title={tt("Premium-PDF (Navy/Gold, Kopf & Logo)")}>{tt("PDF")}</button>
+            <button className="btn" onClick={pdf} title={tt("Bloc 29: das Lohn-PDF auf DER Vorlage — eine Seite je Monat")}>{tt("PDF (Vorlage)")}</button>
+            <button className="btn-ghost" onClick={pdfUebersicht} title={tt("Premium-PDF (Navy/Gold, Kopf & Logo)")}>{tt("Übersicht")}</button>
             <button className="btn" onClick={csv}>{tt("CSV")}</button>
           </div>
         </div>

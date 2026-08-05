@@ -301,6 +301,25 @@ export function azkJournalFuer({ name, sd, einsaetze = [], kategorienVon = () =>
 }
 
 // ============================================================
+//  BLOC 29 (Wortlaut 50) : « quand on télécharge le PDF du Lohn d'un
+//  Mitarbeiter, ce PDF doit utiliser CE template ». La série — un
+//  nachweisMonat PAR MOIS tenu, la chaîne AZK courant de l'un à l'autre
+//  (mêmes règles que la chaîne automatique : la main garde la priorité,
+//  un mois vide laisse passer le solde et ne produit PAS de page).
+// ============================================================
+export function nachweisReihe({ name, sd, einsaetze = [], kategorienVon = () => [],
+  merk = {}, maId = null, monate = [] } = {}) {
+  const out = [];
+  for (const monat of [...monate].sort()) {
+    const azkVormonat = azkVormonatAuto({ monat, name, sd, einsaetze, kategorienVon, merk, maId });
+    const n = nachweisMonat({ monat, name, sd, einsaetze,
+      kategorien: kategorienVon(monat), azkVormonat });
+    if (n.zeilen.length) out.push(n);
+  }
+  return out;
+}
+
+// ============================================================
 //  LE PONT DE DONNÉES : d'où viennent les catégories sans code.
 //  Urlaub/Krank — des Anträge GENEHMIGT (Verwaltung) ; UP — des Schulungen
 //  (« quand un mitarbeiter va au schulung on doit pouvoir faire ce suivi »).
