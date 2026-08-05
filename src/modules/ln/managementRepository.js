@@ -420,7 +420,12 @@ const _lnManagementRepositoryRoh = {
 // ne se chevauchent plus — la seconde relit ce que la première a écrit.
 // Sans cette file, cinq enregistrements lancés ensemble n'en laissaient
 // qu'un. Les lectures pures restent hors file (elles ne perdent rien).
-export const lnManagementRepository = seriellesRepository("ln:management", _lnManagementRepositoryRoh);
+// Bloc 27b (P14-J4, n°85 SYNCHRONISATION) : ce repository ÉCRIT le magasin
+// state:ln (akzeptieren/ablehnen/neuZuordnen/…) — il doit donc partager la
+// MÊME file sérielle que lnRepository. Sous une clé à part ("ln:management"),
+// un dépôt de LN et une acceptation simultanés s'écrasaient mutuellement
+// (lost update : le read-modify-write de l'un repassait par-dessus l'autre).
+export const lnManagementRepository = seriellesRepository(LN_KEY, _lnManagementRepositoryRoh);
 
 // ============================================================
 //  Seed DÉMO — enrichit la recette du LN-Management (après seedeDemoLn) :
