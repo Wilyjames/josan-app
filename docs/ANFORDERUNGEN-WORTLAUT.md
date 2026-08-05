@@ -1007,6 +1007,37 @@ Lohn (automatisch)→Konditionen pour ÜZ/NZ/SZ/FZ % ; →Büro pour Fixgehalt/S
    décidable par l'Einsatzleitung (urgence du remplacement). Le module
    Vorschuss sépare visibilité (Abteilungen) et décision (GF/TL).]
 
+« est ce que sur le Globale demo je peux faire des test en temps reell avec plusieurs utilisateurs? » (06.08.2026)
+
+[→ (101) OUI — LA GLOBALE DEMO EST MULTI-UTILISATEURS ET EN TEMPS RÉEL.
+   Vérifié dans le code le 06.08 : l'espace demo: vit dans le stockage
+   PARTAGÉ (Supabase app_state), donc tous les testeurs sont dans le même
+   monde parallèle et se voient ; le drapeau app:demoglobal est relu par
+   le cycle temps réel (App.jsx) — les sessions ouvertes basculent sans
+   recharger ; le broadcast (invalidations 500 ms par topic) reste actif
+   (il n'est coupé qu'en démo LOCALE). Chacun garde son vrai compte et
+   son vrai rôle. Seul l'Administrator allume/éteint. À l'extinction,
+   le réel est intact (bloc 27c, 22 tests).]
+
+[→ (99) LE VERLAUF A ENFIN SON ÉCRAN.
+   Trou trouvé à l'audit du 06.08 : chaque module écrivait sa trace mais
+   AUCUN écran ne les montrait (seul le domaine « ln » était lisible, et
+   les archives nulle part) — « on doit avoir un verlauf dans
+   l'application pour savoir qui a fait quoi … accessible pr
+   l'administrateur, le geschaffuhrung et le chef d'equipe » restait donc
+   sans réponse. Écran VERLAUF livré : compteurs, filtres (bereich,
+   personne, période, recherche), archives dépliables, export CSV,
+   lecture seule. Menu PROTOKOLL, réservé master/chefin/teamleiter.]
+
+[→ (100) DEUX DÉFAUTS GRAVES DE NOTIFICATIONS, TROUVÉS ET CORRIGÉS (06.08).
+   (a) Le sidecar plafonnait à 200 notifications POUR TOUTE L'ENTREPRISE :
+   avec 200 Mitarbeiter (GE-05), assigner une Schicht à chacun effaçait
+   celle du premier — jamais lue, personne prévenu. Le plafond ne rogne
+   plus que ce qui a DÉJÀ été traité (lu/accusé). (b) L'état lu/accusé se
+   perdait quand deux clics arrivaient ensemble (badge faux, notification
+   traitée qui revient) : _setStatus/markAlleGelesen/erinnern passent
+   désormais par une file sérielle.]
+
 « verifie egalement que le profil statistik avec toutes ses fonctions mrchent bien..verifie que tout les kosten remontent..schulung , unterkunft etc..que tout les kosten remonte et que ce qui doit etre paushaliser l est.. » (06.08.2026)
 
 [→ (97) STATISTIK VÉRIFIÉ : TOUS LES KOSTEN REMONTENT, LE FORFAIT JOUE.
