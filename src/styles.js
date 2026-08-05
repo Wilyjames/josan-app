@@ -982,6 +982,27 @@ html{scroll-behavior:smooth}
 /* print-only : visible SEULEMENT à l'impression (pendant de .no-print). */
 .print-only{display:none}
 
+/* ---- VERLAUF — le journal global (n°99) : lisible, dense, mobile ---- */
+.vlf-filter{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.vlf-filter .inp{max-width:190px}
+.vlf-filter .vlf-such{flex:1 1 220px;max-width:none}
+.vlf-liste{display:grid;gap:8px;margin-top:8px}
+.vlf-e{background:#fff;border:1px solid ${C.line};border-left:3px solid ${C.prim};
+  border-radius:12px;padding:9px 12px}
+.vlf-e-h{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px}
+.vlf-dom{font-size:11px;font-weight:800;color:${C.slate};background:${C.paper};
+  border:1px solid ${C.line};border-radius:999px;padding:2px 9px;white-space:nowrap}
+.vlf-akt{font-size:13px;color:${C.ink};letter-spacing:.1px}
+.vlf-zeit{font-size:11px;font-weight:700;color:${C.slate2};font-variant-numeric:tabular-nums;white-space:nowrap}
+.vlf-e-m{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:4px}
+.vlf-wandel em{font-style:normal;color:${C.prim};padding:0 3px}
+.vlf-grund{margin-top:4px;font-size:12px;color:${C.body}}
+.vlf-ref{margin-top:2px;word-break:break-word}
+[data-theme=dark] .vlf-e{background:#151B24;border-color:#2A3442;border-left-color:${C.prim}}
+[data-theme=dark] .vlf-dom{background:#1B222D;border-color:#303C4C;color:#96A2B2}
+[data-theme=dark] .vlf-akt{color:#E7EDF5}
+[data-theme=dark] .vlf-grund{color:#B6C0CC}
+
 /* ---- Präsenz-Kontrolle « Plan ⇄ Realität » (n°93 : enfin habillée) ---- */
 .pkx{display:grid;gap:14px}
 .pkx-card{background:#fff;border:1px solid ${C.line};border-radius:16px;padding:14px 16px;
@@ -2558,6 +2579,15 @@ img,svg,canvas,video{max-width:100%;height:auto}
 @media(max-width:900px){
  .anw{min-height:40px;display:inline-flex;align-items:center;justify-content:center;padding:8px 12px}
  .mc-actions .linkbtn,.mc-ln .linkbtn{min-height:40px;display:inline-flex;align-items:center;padding:8px 6px}
+}
+
+/* 7a. Verlauf : filtres pleine largeur, entrées lisibles au pouce */
+@media(max-width:760px){
+ .vlf-filter{gap:6px}
+ .vlf-filter .inp,.vlf-filter .vlf-such{max-width:none;flex:1 1 100%;min-height:42px}
+ .vlf-filter .btn-ghost{flex:1 1 100%;min-height:42px}
+ .vlf-e-h{gap:4px 8px}
+ .vlf-zeit{width:100%;order:9}
 }
 
 /* 7b. Präsenz-Kontrolle : sur téléphone, chaque personne devient une CARTE

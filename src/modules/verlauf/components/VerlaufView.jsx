@@ -1,0 +1,210 @@
+// ============================================================
+//  VERLAUF — LE JOURNAL DE TOUTE L'APPLICATION (n°99, 06.08.2026).
+//
+//  Wortlaut principal, mot à mot : « on doit avoir un verlauf dans
+//  l'application pour savoir qui a fait quoi et ce verlauf est accessible
+//  pr l'administrateur , le geschaffuhrung et le chef d'equipe. »
+//
+//  LE TROU (audit n°89/94) : chaque module ÉCRIVAIT sa trace — planning,
+//  matériel, Lohn, Anträge, carburant, Unterkunft, système… — mais AUCUN
+//  écran ne les montrait. Seul le domaine « ln » était lisible, depuis le
+//  LN-Management. Les archives (au-delà de 500 entrées) n'étaient visibles
+//  nulle part. Tout était donc écrit pour personne.
+//
+//  Cet écran rend le journal LISIBLE : compteurs, filtres (domaine,
+//  personne, période, recherche), archives dépliables, export CSV.
+//  Lecture SEULE — un journal ne se corrige pas.
+// ============================================================
+import { useEffect, useMemo, useState } from "react";
+import { tt } from "../../../i18n.js";
+import { verlaufListe, verlaufArchiv } from "../../../lib/verlauf.js";
+import { berlinZeit } from "../../../lib/dates.js";
+import { DROLE_LABEL } from "../../../lib/roles.js";
+import { downloadText } from "../../../lib/files.js";
+
+// Le nom lisible d'un domaine — le reste s'affiche tel quel (aucun
+// domaine ne peut donc « disparaître » faute d'étiquette).
+const DOMAENE_LABEL = {
+  planung: "Einsatzplanung", material: "Material", lohn: "Lohn", ln: "Leistungsnachweise",
+  antraege: "Anträge", system: "System", verwaltung: "Verwaltung", kraftstoff: "Kraftstoff",
+  fuhrpark: "Fuhrpark", statistik: "Statistik", koordination: "Koordination",
+  unterkunft: "Unterkunft", fahrgemeinschaft: "Fahrgemeinschaft", chat: "Chat",
+  notation: "Bewertung", bestaetigung: "Bestätigung", durchfuehrung: "Durchführung",
+  dateien: "Dateien", anschlaege: "Schwarzes Brett", app: "App",
+};
+const DOMAENE_IC = {
+  planung: "🗓", material: "📦", lohn: "💶", ln: "✅", antraege: "📨", system: "⚙",
+  verwaltung: "🗂️", kraftstoff: "⛽", fuhrpark: "🚐", statistik: "📊", koordination: "🎯",
+  unterkunft: "🏠", fahrgemeinschaft: "🚗", chat: "💬", notation: "⭐",
+  bestaetigung: "🟢", durchfuehrung: "✓", dateien: "📎", anschlaege: "📌", app: "•",
+};
+const dLabel = (d) => tt(DOMAENE_LABEL[d] || d || "—");
+const dIc = (d) => DOMAENE_IC[d] || "•";
+// « schicht_status_geaendert » → « schicht status geaendert » : lisible sans
+// dictionnaire, et aucune action ne peut manquer à l'appel.
+const aktionLabel = (a) => String(a || "").replace(/_/g, " ");
+const refText = (ref) => {
+  if (!ref) return "";
+  if (typeof ref === "string") return ref;
+  return Object.entries(ref)
+    .filter(([, v]) => v != null && v !== "")
+    .map(([k, v]) => `${k}: ${typeof v === "object" ? JSON.stringify(v) : v}`)
+    .join(" · ");
+};
+
+export default function VerlaufView({ toast }) {
+  const [alle, setAlle] = useState([]);
+  const [archiv, setArchiv] = useState([]);
+  const [mitArchiv, setMitArchiv] = useState(false);
+  const [laedt, setLaedt] = useState(true);
+  const [fDomaene, setFDomaene] = useState("");
+  const [fAkteur, setFAkteur] = useState("");
+  const [fPeriode, setFPeriode] = useState("alle"); // tag | woche | monat | alle
+  const [q, setQ] = useState("");
+  const [limit, setLimit] = useState(150);
+  // L'instant de référence est ANCRÉ à l'ouverture de l'écran : les fenêtres
+  // « heute / 7 Tage / 31 Tage » ne glissent donc pas d'un rendu à l'autre
+  // (et le rendu reste pur — règle react-hooks/purity).
+  const [jetzt, setJetzt] = useState(() => 0);
+
+  useEffect(() => {
+    let ok = true;
+    (async () => {
+      const [live, arch] = await Promise.all([verlaufListe(), verlaufArchiv()]);
+      if (!ok) return;
+      setJetzt(Date.now());
+      setAlle(live || []); setArchiv(arch || []); setLaedt(false);
+    })().catch(() => setLaedt(false));
+    return () => { ok = false; };
+  }, []);
+
+  const quelle = useMemo(() => (mitArchiv ? [...alle, ...archiv] : alle), [alle, archiv, mitArchiv]);
+
+  // Les domaines viennent des DONNÉES — un nouveau module apparaît tout seul.
+  const domaenen = useMemo(
+    () => [...new Set(quelle.map((e) => e.domaene).filter(Boolean))].sort(),
+    [quelle]);
+
+  const gefiltert = useMemo(() => {
+    const fenster = fPeriode === "tag" ? 86400000
+      : fPeriode === "woche" ? 7 * 86400000
+        : fPeriode === "monat" ? 31 * 86400000 : null;
+    const such = q.trim().toLowerCase();
+    const person = fAkteur.trim().toLowerCase();
+    return quelle.filter((e) => {
+      if (fDomaene && e.domaene !== fDomaene) return false;
+      if (person && !String(e.akteur || "").toLowerCase().includes(person)) return false;
+      if (fenster) {
+        const t = new Date(e.ts).getTime();
+        if (!Number.isNaN(t) && jetzt - t > fenster) return false;
+      }
+      if (such) {
+        const heu = [e.aktion, e.akteur, e.rolle, e.grund, e.vorher, e.nachher,
+          refText(e.ref), JSON.stringify(e.details || "")].join(" ").toLowerCase();
+        if (!heu.includes(such)) return false;
+      }
+      return true;
+    });
+  }, [quelle, fDomaene, fAkteur, fPeriode, q, jetzt]);
+
+  const heute = useMemo(() => {
+    if (!jetzt) return 0;
+    const t = new Date(jetzt).toDateString();
+    return alle.filter((e) => new Date(e.ts).toDateString() === t).length;
+  }, [alle, jetzt]);
+
+  const csvExport = () => {
+    const esc = (x) => '"' + String(x == null ? "" : x).replace(/"/g, '""') + '"';
+    const kopf = ["Zeitpunkt", "Bereich", "Aktion", "Person", "Rolle", "Vorher", "Nachher", "Grund", "Bezug"];
+    const zeilen = gefiltert.map((e) => [berlinZeit(e.ts), dLabel(e.domaene), aktionLabel(e.aktion),
+      e.akteur, e.rolle ? tt(DROLE_LABEL[e.rolle] || e.rolle) : "", e.vorher, e.nachher, e.grund, refText(e.ref)]);
+    downloadText(`Verlauf_${new Date().toISOString().slice(0, 10)}.csv`,
+      [kopf, ...zeilen].map((r) => r.map(esc).join(";")).join("\n"));
+    toast && toast("✓ " + tt("Verlauf exportiert"));
+  };
+
+  if (laedt) return <div className="hint">{tt("Wird geladen …")}</div>;
+
+  return (
+    <div className="kf-lt vlf">
+      <section className="sec">
+        <div className="sec-h">
+          <span className="sec-n">🧾</span>
+          <span className="sec-t">{tt("VERLAUF — WER HAT WAS GETAN")}</span>
+          <span className="grow" />
+          <span className="sec-act no-print">
+            <button className="btn-ghost sm" onClick={csvExport}>⬇ {tt("CSV")}</button>
+          </span>
+        </div>
+        <div className="sec-sub">{tt("Jede Entscheidung der App steht hier: wer, wann, was — vorher und nachher, mit Grund. Nur Lesen: ein Verlauf wird nie korrigiert.")}</div>
+        <div className="sec-b">
+          <div className="kpis">
+            <div className="kpi"><div className="ka" /><div className="kpi-row"><div className="kv">{alle.length}</div></div><div className="kl">{tt("Einträge (aktuell)")}</div></div>
+            <div className="kpi"><div className="ka" /><div className="kpi-row"><div className="kv">{heute}</div></div><div className="kl">{tt("heute")}</div></div>
+            <div className="kpi"><div className="ka" /><div className="kpi-row"><div className="kv">{domaenen.length}</div></div><div className="kl">{tt("Bereiche")}</div></div>
+            <div className="kpi"><div className="ka" /><div className="kpi-row"><div className="kv">{archiv.length}</div></div><div className="kl">{tt("im Archiv")}</div></div>
+          </div>
+
+          {/* Les filtres — domaine, personne, période, recherche libre */}
+          <div className="vlf-filter no-print">
+            <select className="inp" value={fDomaene} onChange={(e) => setFDomaene(e.target.value)}>
+              <option value="">{tt("alle Bereiche")}</option>
+              {domaenen.map((d) => <option key={d} value={d}>{dIc(d)} {dLabel(d)}</option>)}
+            </select>
+            <input className="inp" placeholder={tt("Person …")} value={fAkteur}
+              onChange={(e) => setFAkteur(e.target.value)} />
+            <select className="inp" value={fPeriode} onChange={(e) => setFPeriode(e.target.value)}>
+              <option value="tag">{tt("heute")}</option>
+              <option value="woche">{tt("7 Tage")}</option>
+              <option value="monat">{tt("31 Tage")}</option>
+              <option value="alle">{tt("alles")}</option>
+            </select>
+            <input className="inp vlf-such" placeholder={tt("Suchen (Aktion, Grund, Bezug) …")}
+              value={q} onChange={(e) => setQ(e.target.value)} />
+            {archiv.length > 0 &&
+              <button className={"btn-ghost sm" + (mitArchiv ? " on" : "")}
+                onClick={() => setMitArchiv((v) => !v)}>
+                🗄 {mitArchiv ? tt("Archiv ausblenden") : `${tt("Archiv einblenden")} (${archiv.length})`}
+              </button>}
+          </div>
+
+          <div className="fns" style={{ margin: "8px 0 4px" }}>
+            {gefiltert.length} {tt("Einträge")}
+            {gefiltert.length > limit ? ` · ${tt("angezeigt")}: ${limit}` : ""}
+          </div>
+
+          {!gefiltert.length && <div className="hint">{tt("Keine Einträge für diese Auswahl.")}</div>}
+
+          <div className="vlf-liste">
+            {gefiltert.slice(0, limit).map((e) => (
+              <div key={e.id} className="vlf-e">
+                <div className="vlf-e-h">
+                  <span className="vlf-dom">{dIc(e.domaene)} {dLabel(e.domaene)}</span>
+                  <b className="vlf-akt">{aktionLabel(e.aktion)}</b>
+                  <span className="grow" />
+                  <span className="vlf-zeit">{berlinZeit(e.ts)}</span>
+                </div>
+                <div className="vlf-e-m fns">
+                  <span>👤 <b>{e.akteur || tt("System")}</b>{e.rolle ? ` · ${tt(DROLE_LABEL[e.rolle] || e.rolle)}` : ""}</span>
+                  {(e.vorher != null || e.nachher != null) &&
+                    <span className="vlf-wandel">{String(e.vorher ?? "—")} <em>→</em> <b>{String(e.nachher ?? "—")}</b></span>}
+                  {Array.isArray(e.dateien) && e.dateien.length > 0 && <span>📎 {e.dateien.length}</span>}
+                  {e.demo && <span className="wchip amber">{tt("Demo")}</span>}
+                </div>
+                {e.grund && <div className="vlf-grund">💬 {e.grund}</div>}
+                {refText(e.ref) && <div className="fns vlf-ref">{refText(e.ref)}</div>}
+              </div>
+            ))}
+          </div>
+
+          {gefiltert.length > limit &&
+            <div className="no-print" style={{ marginTop: 10, textAlign: "center" }}>
+              <button className="btn-ghost sm" onClick={() => setLimit((l) => l + 150)}>
+                {tt("Mehr anzeigen")} (+150)
+              </button>
+            </div>}
+        </div>
+      </section>
+    </div>
+  );
+}

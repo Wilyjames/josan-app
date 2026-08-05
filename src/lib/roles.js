@@ -1,4 +1,4 @@
-import { emLow } from "./format.js";
+﻿import { emLow } from "./format.js";
 
 // ---------- Rollen & Zugriff Disposition (V10) ----------
 // P5 (décision 18.07) : ROLLEN_DEF porte le code démo (PIN) de chaque profil
@@ -56,15 +56,15 @@ export const DISPO_ALLOW={
  // CORRECTION 3 : « diagnose » (Cockpit System-Health) = EXCLUSIF Administrator
  // (Wortlaut : « Accessible uniquement à l'Administrator »). Absent de chefin
  // & de tous les autres profils → n'apparaît que dans le menu du master.
- master:["datencenter","unterkunft","fahrgemeinschaft","cockpit","gfcockpit","berichte","koord","todosall","ziele","ueberwachung","monat","finanzen","rentab","statzuord","statkosten","defizit","plan","quartal","bilanz","postfach","fuel","fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","fzversicherung","fzkosten","material","matverfolgung","ln","wa","unbest","durchfuehrung","msgs","antr","lohnauto","lohn","lohnmonat","loehne","speicher","diagnose","stamm","dokumente","schulungen","urlaubverw","kosten","psakleidung","medizinisch","notation","todos","konto","showroom"],
- chefin:["datencenter","unterkunft","fahrgemeinschaft","gfcockpit","berichte","cockpit","koord","todosall","ziele","ueberwachung","monat","finanzen","rentab","statzuord","statkosten","defizit","plan","quartal","bilanz","postfach","fuel","fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","fzversicherung","fzkosten","material","matverfolgung","ln","wa","unbest","durchfuehrung","msgs","antr","lohnauto","lohn","lohnmonat","loehne","speicher","stamm","dokumente","schulungen","urlaubverw","kosten","psakleidung","medizinisch","notation","todos","konto","showroom"],
+ master:["datencenter","unterkunft","fahrgemeinschaft","cockpit","gfcockpit","berichte","koord","todosall","ziele","ueberwachung","monat","finanzen","rentab","statzuord","statkosten","defizit","plan","quartal","bilanz","postfach","fuel","fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","fzversicherung","fzkosten","material","matverfolgung","ln","wa","unbest","durchfuehrung","msgs","antr","lohnauto","lohn","lohnmonat","loehne","speicher","verlauf","diagnose","stamm","dokumente","schulungen","urlaubverw","kosten","psakleidung","medizinisch","notation","todos","konto","showroom"],
+ chefin:["datencenter","unterkunft","fahrgemeinschaft","gfcockpit","berichte","cockpit","koord","todosall","ziele","ueberwachung","monat","finanzen","rentab","statzuord","statkosten","defizit","plan","quartal","bilanz","postfach","fuel","fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","fzversicherung","fzkosten","material","matverfolgung","ln","wa","unbest","durchfuehrung","msgs","antr","lohnauto","lohn","lohnmonat","loehne","speicher","verlauf","stamm","dokumente","schulungen","urlaubverw","kosten","psakleidung","medizinisch","notation","todos","konto","showroom"],
  // Décision 18.07 : le Teamleiter coordonne et überwacht TOUT (objectifs
  // jour/semaine, s'assure que tous les Anfragen sont répondus, tâches
  // bidirectionnelles avec la GF, escalades LN/Bestätigungen, canal Sakras,
  // Verlauf global). Niveau stats_voll (§3.4). Ses vues propres = koord
  // (Koordinations-Cockpit), todosall (Aufgaben aller Abteilungen + zuweisen),
  // ziele (Tages-/Wochenziele), ueberwachung (Fortschritt zugewiesener Aufgaben).
- teamleiter:["datencenter","unterkunft","fahrgemeinschaft","koord","todosall","ziele","ueberwachung","cockpit",...STATS_BASE,"finanzen","fuel","material","matverfolgung","ln","wa","unbest","durchfuehrung","msgs","antr","notation","todos","konto","showroom"],
+ teamleiter:["datencenter","unterkunft","fahrgemeinschaft","koord","todosall","ziele","ueberwachung","cockpit",...STATS_BASE,"finanzen","fuel","material","matverfolgung","ln","wa","unbest","durchfuehrung","msgs","antr","notation","verlauf","todos","konto","showroom"],
  // Wortlaut 23.07 (11) : l'Einsatzleitung a accès au FUHRPARK (Übersicht
  // voitures, Führerscheine, protocoles) pour planifier entsprechend.
  // Cahier §9 (Bloc 3, 04.08) : Unterkunft (🏠) + Fahrgemeinschaft — la planification

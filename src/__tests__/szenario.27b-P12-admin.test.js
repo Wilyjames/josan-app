@@ -255,6 +255,24 @@ describe("D · le Verlauf global — qui a fait quoi", () => {
     expect(liste.length).toBeGreaterThanOrEqual(15);
     expect(liste.every((e) => e.ts)).toBe(true);
   });
+  // n°99 : le journal ÉTAIT écrit pour personne — aucun écran ne le montrait.
+  it("D7 · le VERLAUF a enfin son écran — réservé à Admin, GF et Teamleiter", () => {
+    for (const drole of ["master", "chefin", "teamleiter"])
+      expect(DISPO_ALLOW[drole], drole).toContain("verlauf");
+    for (const drole of ["einsatzleiter", "lohn", "kraftstoff", "material", "lnb", "verwaltung", "statistiker", "fuhrpark"])
+      expect(DISPO_ALLOW[drole], drole + " ne doit PAS voir le journal global").not.toContain("verlauf");
+  });
+  it("D8 · l'ARCHIVE est lisible : ce qui sort de la fenêtre vive reste consultable", async () => {
+    const { verlaufArchiv, EVENTLOG_ARCHIV_KEY } = await import("../lib/verlauf.js");
+    await sSet(EVENTLOG_ARCHIV_KEY, [
+      { id: "a1", ts: "2026-01-05T08:00:00.000Z", domaene: "planung", aktion: "alt_1", akteur: "Wilfrid" },
+      { id: "a2", ts: "2026-01-06T08:00:00.000Z", domaene: "material", aktion: "alt_2", akteur: "Material" },
+    ]);
+    const arch = await verlaufArchiv();
+    expect(arch).toHaveLength(2);
+    expect(arch[0].id, "plus récent d'abord").toBe("a2");
+    expect(await verlaufArchiv("planung")).toHaveLength(1);
+  });
 });
 
 // ============================================================
