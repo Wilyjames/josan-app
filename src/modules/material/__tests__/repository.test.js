@@ -96,9 +96,9 @@ describe("QR individuel, audit et Übergabe", () => {
 
   it("empêche la double sortie d'une unité et journalise une suppression admin", async () => {
     MEM[MATERIAL_KEY]={inventar:[{id:"g",name:"GMSR",bestand:2,kategorie:"signalmittel"}],bewegungen:[],rueckgaben:[],audit:[]};
-    const b=await materialRepository.bewegungBuchen({artikelId:"g",typ:"ausgabe",baustelle:"Hamburg",menge:9,einheitNr:1,wer:"Admin"});
+    const b=await materialRepository.bewegungBuchen({artikelId:"g",typ:"ausgabe",baustelle:"Hamburg",menge:9,einheitNr:1,wer:"Admin",empfaenger:"Anna"});
     expect(b.menge).toBe(1);
-    await expect(materialRepository.bewegungBuchen({artikelId:"g",typ:"ausgabe",baustelle:"Hamburg",menge:1,einheitNr:1,wer:"Admin"})).rejects.toThrow(/bereits ausgegeben/);
+    await expect(materialRepository.bewegungBuchen({artikelId:"g",typ:"ausgabe",baustelle:"Hamburg",menge:1,einheitNr:1,wer:"Admin",empfaenger:"Anna"})).rejects.toThrow(/bereits ausgegeben/);
     await materialRepository.bewegungLoeschen(b.id,"Romuald Nya","Fehlscan");
     const u=await materialRepository.uebersicht();
     expect(u.bewegungen).toHaveLength(0);
@@ -157,7 +157,7 @@ import { artikelStand } from "../logic.js";
 describe("Transfert Baustelle → Baustelle — deux noms, un motif, deux mouvements liés", () => {
   it("le matériel change de chantier en UNE opération, tracée de bout en bout", async () => {
     const a = await materialRepository.inventarSpeichern({ name: "ATWS", kategorie: "atws", bestand: 4, preis: 3200 });
-    await materialRepository.bewegungBuchen({ artikelId: a.id, typ: "ausgabe", baustelle: "Speyer Bf", menge: 2, wer: "Lager" });
+    await materialRepository.bewegungBuchen({ artikelId: a.id, typ: "ausgabe", baustelle: "Speyer Bf", menge: 2, wer: "Lager", empfaenger: "Bogdan" });
     const t = await materialRepository.transferBuchen({
       artikelId: a.id, vonBaustelle: "Speyer Bf", nachBaustelle: "Mannheim Hbf",
       menge: 1, wer: "Material-Manager", grund: "Baustelle Speyer pausiert",
@@ -182,7 +182,7 @@ describe("Transfert Baustelle → Baustelle — deux noms, un motif, deux mouvem
 
   it("les garde-fous : sans motif, sans stock sur place, même chantier — refusé", async () => {
     const a = await materialRepository.inventarSpeichern({ name: "Kegel", kategorie: "absperrung", bestand: 10 });
-    await materialRepository.bewegungBuchen({ artikelId: a.id, typ: "ausgabe", baustelle: "A", menge: 2, wer: "L" });
+    await materialRepository.bewegungBuchen({ artikelId: a.id, typ: "ausgabe", baustelle: "A", menge: 2, wer: "L", empfaenger: "Tom" });
     await expect(materialRepository.transferBuchen({ artikelId: a.id, vonBaustelle: "A", nachBaustelle: "B", menge: 1, wer: "M" }))
       .rejects.toThrow(/Grund/);
     await expect(materialRepository.transferBuchen({ artikelId: a.id, vonBaustelle: "A", nachBaustelle: "B", menge: 5, wer: "M", grund: "x", empfaenger: "Tom", empfaengerGeplant: true }))
@@ -193,7 +193,7 @@ describe("Transfert Baustelle → Baustelle — deux noms, un motif, deux mouvem
 
   it("Bloc 20 : Empfänger Pflicht — nicht Eingeplanter nur mit Grund", async () => {
     const a = await materialRepository.inventarSpeichern({ name: "Funkgerät X", kategorie: "atws", bestand: 4 });
-    await materialRepository.bewegungBuchen({ artikelId: a.id, typ: "ausgabe", baustelle: "A", menge: 2, wer: "L" });
+    await materialRepository.bewegungBuchen({ artikelId: a.id, typ: "ausgabe", baustelle: "A", menge: 2, wer: "L", empfaenger: "Tom" });
     await expect(materialRepository.transferBuchen({ artikelId: a.id, vonBaustelle: "A", nachBaustelle: "B",
       menge: 1, wer: "M", grund: "Bedarf B" }),
       "① sans destinataire : refusé").rejects.toThrow(/Empfänger ist Pflicht/);
@@ -215,7 +215,7 @@ describe("Transfert Baustelle → Baustelle — deux noms, un motif, deux mouvem
 describe("Storno d'une Ausgabe — retour au stock, l'écriture RESTE", () => {
   it("annule avec motif : le Lager récupère, l'origine est marquée storniert", async () => {
     const a = await materialRepository.inventarSpeichern({ name: "Lampe", kategorie: "signalmittel", bestand: 5 });
-    const aus = await materialRepository.bewegungBuchen({ artikelId: a.id, typ: "ausgabe", baustelle: "Speyer Bf", menge: 3, wer: "Lager" });
+    const aus = await materialRepository.bewegungBuchen({ artikelId: a.id, typ: "ausgabe", baustelle: "Speyer Bf", menge: 3, wer: "Lager", empfaenger: "Anna" });
     const r = await materialRepository.ausgabeStornieren(aus.id, "Material-Manager", "Falsch gebucht");
     expect(r.storniert.storniert, "① l'écriture d'origine reste, marquée").toBe(true);
     expect(r.rueck.menge, "② tout revient").toBe(3);
@@ -229,7 +229,7 @@ describe("Storno d'une Ausgabe — retour au stock, l'écriture RESTE", () => {
 
   it("sans motif : refusé — un storno muet ne se défend pas devant un contrôleur", async () => {
     const a = await materialRepository.inventarSpeichern({ name: "Y", kategorie: "werkzeug", bestand: 2 });
-    const aus = await materialRepository.bewegungBuchen({ artikelId: a.id, typ: "ausgabe", baustelle: "A", menge: 1, wer: "L" });
+    const aus = await materialRepository.bewegungBuchen({ artikelId: a.id, typ: "ausgabe", baustelle: "A", menge: 1, wer: "L", empfaenger: "Anna" });
     await expect(materialRepository.ausgabeStornieren(aus.id, "M")).rejects.toThrow(/Pflicht/);
   });
 });

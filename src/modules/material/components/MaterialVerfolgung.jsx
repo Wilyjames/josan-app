@@ -559,7 +559,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
         <MaterialAktionSheet artikel={aktiv} bewegungen={bewegungen} baustellen={baustellen} mitarbeiter={mitarbeiter}
           wer={wer} mat={mat} toast={toast} einheitNr={aktivEinheit}
           vorgabe={vorschlagAktion ? {...vorschlagAktion.aktion,baustelle:vorschlagAktion.baustelle,menge:vorschlagAktion.menge} : geplanteAusgabe(aktiv,weeks,bewegungen)}
-          startModus={vorschlagAktion?.aktion?.typ || null} onPlanMengeAendern={onPlanMengeAendern}
+          startModus={vorschlagAktion?.aktion?.typ || null} onPlanMengeAendern={onPlanMengeAendern} geplanteAuf={geplanteAuf}
           onGebucht={vorschlagAktion ? async()=>{await mat.vorschlagEntscheiden({vorschlag:vorschlagAktion,status:"akzeptiert",wer,notiz:"QR-Prozedur vollständig durchgeführt",empfaenger:vorschlagAktion.empfaenger,bereitsGebucht:true});setVorschlagAktion(null);} : null}
           onClose={() => {setAktiv(null);setAktivEinheit(null);setVorschlagAktion(null);}} />
       )}

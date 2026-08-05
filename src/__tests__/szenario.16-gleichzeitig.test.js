@@ -253,8 +253,8 @@ describe("16B — le même objet touché par deux personnes en même temps", () 
 
     // Deux magasiniers sortent 3 pièces chacun, au même instant.
     await Promise.all([
-      materialRepository.bewegungBuchen({ artikelId: art.id, typ: "ausgabe", baustelle: "Speyer Bf", menge: 3, wer: "Lager 1" }),
-      materialRepository.bewegungBuchen({ artikelId: art.id, typ: "ausgabe", baustelle: "Homburg", menge: 3, wer: "Lager 2" }),
+      materialRepository.bewegungBuchen({ artikelId: art.id, typ: "ausgabe", baustelle: "Speyer Bf", menge: 3, wer: "Lager 1", empfaenger: "Anna" }),
+      materialRepository.bewegungBuchen({ artikelId: art.id, typ: "ausgabe", baustelle: "Homburg", menge: 3, wer: "Lager 2", empfaenger: "Ben" }),
     ]);
     const u = await materialRepository.uebersicht();
     const meine = u.bewegungen.filter((b) => b.artikelId === art.id);

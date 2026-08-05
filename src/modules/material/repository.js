@@ -150,7 +150,7 @@ const kv = {
   /** Enregistre une BEWEGUNG de suivi : ausgabe (Lager → Baustelle) ou
    *  rueckgabe (Baustelle → Lager). menge > 0 ; baustelle obligatoire pour une
    *  ausgabe. Retourne la bewegung créée. */
-  async bewegungBuchen({ artikelId, typ, baustelle, menge, wer, empfaenger, empfaengerId, einheitNr, fotoId, fotoName, uebergabeArt, zustand, notiz, gueltigeBaustellen }) {
+  async bewegungBuchen({ artikelId, typ, baustelle, menge, wer, empfaenger, empfaengerId, einheitNr, fotoId, fotoName, uebergabeArt, zustand, notiz, gueltigeBaustellen, empfaengerGeplant = null, abweichungGrund }) {
     const S = norm(await sGet(MATERIAL_KEY, null));
     const artikel = S.inventar.find((a) => a.id === artikelId);
     if (!artikel) throw new Error("Artikel nicht gefunden");
@@ -162,6 +162,18 @@ const kv = {
     if (typ === "ausgabe" && Array.isArray(gueltigeBaustellen)
       && !gueltigeBaustellen.some((b)=>normName(b)===normName(baustelle)))
       throw new Error("Diese Baustelle existiert nicht mehr in der Einsatzplanung");
+    // Cahier §8 « Wahl des Empfängers » : la personne à qui le matériel est remis
+    // doit NORMALEMENT être planifiée sur la Baustelle de destination ; un autre
+    // nom reste possible mais exige un Grund. La règle vivait dans `transferBuchen`
+    // seul — donc sur le chemin RARE. Le chemin fréquent (scan QR → remise) ne
+    // demandait rien, et son destinataire était même « optional » à l'écran.
+    // Sans destinataire, `rueckgabeFaelligNotifikationen` n'a personne à relancer :
+    // le matériel sortait sans responsable et le rappel de retour tombait dans le vide.
+    if (typ === "ausgabe") {
+      if (!clean(empfaenger)) throw new Error("Empfänger ist Pflicht — wer nimmt das Material entgegen?");
+      if (empfaengerGeplant === false && !clean(abweichungGrund))
+        throw new Error("Empfänger ist auf dieser Baustelle nicht eingeplant — ein Grund ist Pflicht");
+    }
     const stand = artikelStand(artikel, S.bewegungen);
     if (typ === "ausgabe" && m > stand.imLager) throw new Error("Diese Menge ist nicht im Lager verfügbar");
     if (typ === "rueckgabe") {
@@ -198,6 +210,10 @@ const kv = {
       // empfaenger : à QUI le matériel est remis (pour le relancer en cas de non-retour).
       empfaenger: typ === "ausgabe" ? (clean(empfaenger) || null) : null,
       empfaengerId: typ === "ausgabe" ? (clean(empfaengerId) || null) : null,
+      // Tracé comme pour le transfert : on saura plus tard POURQUOI le matériel
+      // est parti avec quelqu'un qui n'était pas prévu sur ce chantier.
+      empfaengerGeplant: typ === "ausgabe" ? empfaengerGeplant : null,
+      abweichungGrund: typ === "ausgabe" ? (clean(abweichungGrund) || null) : null,
       einheitNr: unit, fotoId: fotoId || null, fotoName: clean(fotoName) || null,
       uebergabeArt: clean(uebergabeArt) || "direkt",
       zustand: clean(zustand) || "einsatzbereit", notiz: clean(notiz) || null,

@@ -138,16 +138,24 @@ Funktionszusatz, catégories au Grundlohn nu, Verfall au 30.03), §7 (multi-PDF,
 Belegverlust, confirmation obligatoire, adresses réelles), §11 (Vorlage
 Urlaubsantrag), §2 (planification sans limite).
 
-Restent à éprouver : §3 (présence réelle), §5 (canal SAKRA), §8 (matériel et QR
-en temps réel), §9 (Unterkunft), §12 (Fahrgemeinschaft), §13 (Aufgaben).
+**§8 (matériel et QR en temps réel)** — éprouvé le 06.08. Conforme sur
+l'essentiel : 27 statuts couvrant toute la liste de la clause, `transferBuchen`
+· `ausgabeStornieren` · `fehlschlagVerbuchen` présents, mouvements richement
+tracés (artikel, typ, menge, baustelle, qui, destinataire, unité, photo, mode de
+remise, état, note, horodatage) plus une entrée d'audit, et un garde-fou
+anti-double-scan de 10 secondes. **Un défaut trouvé et corrigé** : la règle du
+destinataire (JOSAN-P1-008) ne vivait que sur le transfert.
+
+Restent à éprouver : §3 (présence réelle), §5 (canal SAKRA), §9 (Unterkunft),
+§12 (Fahrgemeinschaft), §13 (Aufgaben).
 
 ---
 
 ## Ce que cette matrice dit honnêtement
 
 L'audit a traité en profondeur les circuits de la planification, du carburant,
-du LN, du congé, de l'avance et des permissions — et y a trouvé **six défauts
-réels**, tous corrigés, testés et déployés.
+du LN, du congé, de l'avance, du matériel et des permissions — et y a trouvé
+**huit défauts réels**, tous corrigés, testés et déployés.
 
 Sur les 109 clauses : **75 portent un marqueur**, 24 sont des clauses de méthode
 sans trace de code possible, 9 ont été vérifiées à la main cette session, et
@@ -156,9 +164,8 @@ sans trace de code possible, 9 ont été vérifiées à la main cette session, e
 Reste ouvert, nommé et non dissimulé :
 
 - **n°52** — permissions en écriture, module par module ;
-- **six sections du Cahier** — présence réelle (§3), canal SAKRA (§5),
-  matériel et QR en temps réel (§8), Unterkunft (§9), Fahrgemeinschaft (§12),
-  Aufgaben (§13) ;
+- **cinq sections du Cahier** — présence réelle (§3), canal SAKRA (§5),
+  Unterkunft (§9), Fahrgemeinschaft (§12), Aufgaben (§13) ;
 - **JOSAN-P0-001** — l'autorisation `app_state`, qui se lit dans la base et non
   dans le dépôt (`docs/CONTROLE-AUTORISATION.md`).
 
@@ -175,6 +182,7 @@ Aucun n'a été trouvé par les tests unitaires — **tous passaient**. Ils
 | Réglage de blocage ignoré | quatre écrans disaient « bloqué », le cinquième acceptait |
 | Racines de cache | l'écran se rafraîchissait après lui-même, jamais après autrui |
 | Solde de congés négatif | un droit non appliqué produisait un chiffre faux mais crédible |
+| Matériel sans destinataire | une règle posée sur la branche rare, jamais sur le tronc |
 
 **Une liste vide ne lève pas d'erreur.** C'est le fil qui les relie, et c'est
 pourquoi les quatre tests structurels ajoutés (méthodes fantômes, racines de

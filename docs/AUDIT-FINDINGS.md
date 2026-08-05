@@ -179,6 +179,68 @@ résultat, et les deux remèdes selon le verdict.
 
 ---
 
+## JOSAN-P1-008 — le matériel sortait sans personne responsable · CORRIGÉ
+
+**Priorité** P1 · **Clause** Cahier §8, « Wahl des Empfängers » · **Preuve**
+`src/modules/material/repository.js:153` (avant correctif) et
+`src/modules/material/components/MaterialAktionSheet.jsx:140`.
+
+**Le Wortlaut** — « la personne à qui le matériel doit être remis doit
+normalement être planifiée sur la Baustelle de destination. Si aucune personne
+planifiée n'est disponible, le Material Manager peut choisir une autre personne,
+mais il doit obligatoirement indiquer un **Grund**. »
+
+**Ce qui a été trouvé.** La règle existait — mais dans `transferBuchen` **seul**,
+c'est-à-dire sur le chemin **rare** : déplacer du matériel d'un chantier à un
+autre. Le chemin **fréquent** — scanner le QR et remettre le matériel, via
+`bewegungBuchen({typ:"ausgabe"})` — n'exigeait rien : ni destinataire, ni
+contrôle du planning, ni motif. L'écran l'écrivait noir sur blanc :
+`placeholder="Mitarbeiter (optional)"`.
+
+L'inversion était complète : **déposer** du matériel dans un dépôt exigeait un
+destinataire nommé (`if (!empfaengerProfil) throw`), le **remettre en main
+propre** n'exigeait personne.
+
+**Racine.** Le contrôle avait été écrit là où la question s'était posée — le
+transfert, où deux chantiers sont en jeu — et non là où la règle s'applique :
+partout où du matériel change de mains. Un garde-fou posé sur une branche, pas
+sur le tronc.
+
+**Conséquence mesurable, et c'est elle qui fait mal.**
+`rueckgabeFaelligNotifikationen` (`ereignisse.js:193-200`) résout le dernier
+détenteur par `empfaengerIdVon(o)`, et son propre commentaire dit « null → pas
+de notif MA ». Du matériel sorti sans destinataire n'avait donc **aucun
+responsable à relancer** : le rappel de retour tombait dans le vide. Sans erreur,
+sans trace, sans que personne s'en aperçoive.
+
+**Correctif.**
+1. `bewegungBuchen` refuse une Ausgabe sans destinataire, et refuse un
+   destinataire non planifié sans motif — **au repository**, pas seulement à
+   l'écran ;
+2. `empfaengerGeplant` et `abweichungGrund` sont **écrits sur le mouvement**,
+   comme le transfert le fait déjà : on saura plus tard pourquoi ;
+3. l'écran de sortie sépare « Auf dieser Baustelle eingeplant » de « Andere
+   (Grund Pflicht) », fait apparaître le motif quand il le faut, et **bloque le
+   bouton** tant qu'il manque ;
+4. `empfaengerGeplant: null` (planning inconnu) n'invente **pas** d'infraction —
+   le motif n'est pas exigé, mais le destinataire l'est toujours.
+
+**Vérifié au navigateur** (Bf Bruchsal, ATWS-Signalgeber) : 2 planifiés / 62
+autres dans deux `optgroup` ; sans destinataire → bouton bloqué ; Franck Nami
+(non planifié) → champ motif affiché, bouton bloqué ; motif saisi → bouton
+libéré ; Daniel Hebinger (planifié) → champ motif retiré, bouton libéré.
+
+**Test** — `interaktion.material-empfaenger.test.js` (9 tests), dont la
+non-régression du transfert.
+
+**Ce que les fixtures ont dit au passage.** Douze tests existants sont tombés au
+premier passage. Aucun n'affirmait qu'une sortie anonyme était légitime : tous
+omettaient le destinataire par commodité d'installation. Le seul cas de
+production, lui, le nommait déjà partout. La règle ne contrariait donc aucun
+usage réel — elle formalisait ce que tout le monde faisait déjà, sauf le code.
+
+---
+
 ## Sujet transversal ouvert — le motif `|| {}` qui masque les pannes
 
 Découvert par JOSAN-P0-002 : `(((vq.data || {}).antraege) || [])` a transformé

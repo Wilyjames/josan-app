@@ -15,11 +15,12 @@ import { matDeepLink } from "../../../lib/qr.js";
 import { artikelStand, matArtikelCode, matKategorieLabel, matKategorieIcon } from "../logic.js";
 
 export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = [], mitarbeiter = [], wer, mat, onClose, toast,
-  vorgabe = null, einheitNr = null, startModus = null, onPlanMengeAendern, onGebucht }) {
+  vorgabe = null, einheitNr = null, startModus = null, onPlanMengeAendern, onGebucht, geplanteAuf = null }) {
   const [modus, setModus] = useState(startModus); // null | 'ausgabe' | 'rueckgabe'
   const [baustelle, setBaustelle] = useState(vorgabe?.baustelle || "");
   const [menge, setMenge] = useState(einheitNr ? "1" : (vorgabe?.menge ? String(vorgabe.menge) : ""));
   const [empfaenger, setEmpfaenger] = useState("");
+  const [abwGrund, setAbwGrund] = useState("");
   const [uebergabeArt, setUebergabeArt] = useState("direkt");
   const [foto, setFoto] = useState(null);
   const [zustand, setZustand] = useState("einsatzbereit");
@@ -34,6 +35,16 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
     : (mengeNum > stand.imLager
       ? `${tt("Nicht genügend Bestand")}: ${tt("benötigt")} ${mengeNum}, ${tt("im Lager")} ${stand.imLager}, ${tt("fehlt")} ${mengeNum-stand.imLager}.`
       : (clean(baustelle) && !baustelleGueltig ? tt("Diese Baustelle existiert nicht mehr in der Einsatzplanung.") : null));
+  // Cahier §8 : le destinataire normal est quelqu'un d'EMPLOYÉ sur cette
+  // Baustelle. Le parent sait qui y est planifié ; sans lui, on ne prétend pas
+  // savoir (`null`) et la règle du Grund ne se déclenche pas à tort.
+  const geplant = useMemo(() => (geplanteAuf ? geplanteAuf(baustelle) : []), [geplanteAuf, baustelle]);
+  const andere = useMemo(() => (mitarbeiter || []).map((m) => clean(m.name)).filter(Boolean)
+    .filter((n) => !geplant.some((g) => clean(g).toLowerCase() === n.toLowerCase()))
+    .sort((a, b) => a.localeCompare(b, "de")), [mitarbeiter, geplant]);
+  const istGeplant = !geplanteAuf || !clean(baustelle) ? null
+    : geplant.some((g) => clean(g).toLowerCase() === clean(empfaenger).toLowerCase());
+  const grundFehlt = istGeplant === false && !!clean(empfaenger) && !clean(abwGrund);
   const code = matArtikelCode(artikel) + (einheitNr ? `-${String(einheitNr).padStart(3, "0")}` : "");
   const link = matDeepLink(artikel.id, undefined, einheitNr);
   const draussenListe = Object.entries(stand.jeBaustelle);
@@ -54,6 +65,7 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
       }
       await mat.bewegungBuchen({ artikelId: artikel.id, typ, baustelle, menge, wer, einheitNr, gueltigeBaustellen: baustellen,
         empfaenger: typ === "ausgabe" ? empfaenger : "", empfaengerId: empfaengerProfil?.id || null,
+        empfaengerGeplant: typ === "ausgabe" ? istGeplant : null, abweichungGrund: abwGrund,
         uebergabeArt, fotoId, fotoName, zustand, notiz });
       // wi/bi/mi n'existent que si la vorgabe vient du PLAN (geplanteAusgabe) —
       // celle d'un Vorschlag n'a pas de ligne de plan : ne rien réécrire (sinon
@@ -136,11 +148,26 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
                   <option value="direkt">{tt("Direkt an Mitarbeiter / Baustelle")}</option>
                   <option value="depot">{tt("Am Ausgabeort ablegen — spätere Bestätigung")}</option>
                 </select></label>
-              <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Wer nimmt es mit? (für die Rückverfolgung)")}
-                <input className="inp" list="mat-empfaenger" value={empfaenger} placeholder={tt("Mitarbeiter (optional)")}
-                  onChange={(e) => setEmpfaenger(e.target.value)} />
-                <datalist id="mat-empfaenger">{(mitarbeiter || []).map((m) => <option key={m.id} value={m.name} />)}</datalist>
+              <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Wer nimmt es mit? (für die Rückverfolgung)")} *
+                {geplanteAuf ? (
+                  <select className="inp" value={empfaenger} onChange={(e) => setEmpfaenger(e.target.value)}>
+                    <option value="">{tt("Empfänger wählen")}…</option>
+                    {geplant.length > 0 && <optgroup label={tt("Auf dieser Baustelle eingeplant")}>
+                      {geplant.map((n) => <option key={"g" + n} value={n}>{n}</option>)}</optgroup>}
+                    {andere.length > 0 && <optgroup label={tt("Andere (Grund Pflicht)")}>
+                      {andere.map((n) => <option key={"a" + n} value={n}>{n}</option>)}</optgroup>}
+                  </select>
+                ) : (<>
+                  <input className="inp" list="mat-empfaenger" value={empfaenger} placeholder={tt("Mitarbeiter")}
+                    onChange={(e) => setEmpfaenger(e.target.value)} />
+                  <datalist id="mat-empfaenger">{(mitarbeiter || []).map((m) => <option key={m.id} value={m.name} />)}</datalist>
+                </>)}
               </label>
+              {istGeplant === false && !!clean(empfaenger) && (
+                <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Warum NICHT ein Eingeplanter? (Pflicht)")}
+                  <input className="inp" value={abwGrund} onChange={(e) => setAbwGrund(e.target.value)}
+                    placeholder={tt("z. B. kurzfristig eingesprungen, holt für das Team ab")} />
+                </label>)}
               <label className="lbl">{tt("Zustand bei Ausgabe")} *
                 <select className="inp" value={zustand} onChange={(e)=>setZustand(e.target.value)}>
                   <option value="einsatzbereit">{tt("Einsatzbereit")}</option><option value="gebraucht">{tt("Gebraucht")}</option>
@@ -154,7 +181,7 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
               {uebergabeArt === "depot" && <div className="hint" style={{gridColumn:"1 / -1"}}>{tt("Das Material verlässt das Lager sofort. Der ausgewählte Mitarbeiter bestätigt den Empfang am Einsatzort.")}</div>}
               {ausgabeWarnung && <div className="warnrow" style={{gridColumn:"1 / -1"}}>⚠️ <b>{ausgabeWarnung}</b></div>}
               <div className="kf-lt-akt" style={{ gridColumn: "1 / -1" }}>
-                <button className="btn-prim" disabled={busy || !baustelleGueltig || !(mengeNum > 0) || !!ausgabeWarnung || (uebergabeArt==="depot"&&(!clean(empfaenger)||!foto))} onClick={() => buchen("ausgabe")}>✓ {tt("Ausgabe verbindlich buchen")}</button>
+                <button className="btn-prim" disabled={busy || !baustelleGueltig || !(mengeNum > 0) || !!ausgabeWarnung || !clean(empfaenger) || grundFehlt || (uebergabeArt==="depot"&&!foto)} onClick={() => buchen("ausgabe")}>✓ {tt("Ausgabe verbindlich buchen")}</button>
                 <button className="btn-ghost sm" disabled={busy} onClick={() => setModus(null)}>{tt("Abbrechen")}</button>
               </div>
             </div>
