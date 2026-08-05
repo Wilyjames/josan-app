@@ -186,6 +186,15 @@ quand). Conforme.
 
 **Les 35 sections du Cahier sont désormais éprouvées.**
 
+**§6 — AZK, Büro, ventilation** (repris en profondeur le 06.08). `azkMonat`
+rend les **sept** grandeurs exigées : `soll` · `ist` · `vormonat` · `aufbau` ·
+`abbau` · `neu` · `unterdeckung`. Le câblage suit la fonction —
+`azkVormonatAuto` remonte jusqu'à **douze mois**, en donnant priorité aux
+corrections manuelles du Lohnbüro, et un mois non tenu laisse le solde
+traverser sans le toucher. Büro vit dans ses propres magasins avec sa
+validation (`geprueft`, `buero_monat_geprueft`) et sa clôture ; la ventilation
+« Baustelle · Büro · Gesamt » est affichée en trois colonnes jamais fusionnées.
+
 ---
 
 ## Ce que cette matrice dit honnêtement

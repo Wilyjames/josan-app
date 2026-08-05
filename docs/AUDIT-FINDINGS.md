@@ -285,6 +285,13 @@ parcourir la portée de sauvegarde.
 **Vérifié par contre-épreuve** : confronté à l'ancienne liste, le premier test
 échoue en nommant les six magasins détruits sans filet.
 
+**Ce que cela coûtait vraiment.** `state:nachweis` n'est pas un magasin
+d'affichage : il porte les **corrections manuelles du solde AZK** saisies par le
+Lohnbüro (`{ azkVormonat, autor, datum, grund }`), et `azkVormonatAuto` les lit
+en priorité sur douze mois de recul. Un Werksreset effaçait donc des heures
+arbitrées à la main — donc de l'argent — sans que la sauvegarde puisse les
+rendre. C'est le genre de perte qu'on ne découvre qu'au moment de payer.
+
 ---
 
 ## Sujet transversal ouvert — le motif `|| {}` qui masque les pannes
