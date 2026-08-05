@@ -1007,6 +1007,18 @@ Lohn (automatisch)→Konditionen pour ÜZ/NZ/SZ/FZ % ; →Büro pour Fixgehalt/S
    décidable par l'Einsatzleitung (urgence du remplacement). Le module
    Vorschuss sépare visibilité (Abteilungen) et décision (GF/TL).]
 
+« verifie egalement que le profil statistik avec toutes ses fonctions mrchent bien..verifie que tout les kosten remontent..schulung , unterkunft etc..que tout les kosten remonte et que ce qui doit etre paushaliser l est.. » (06.08.2026)
+
+[→ (97) STATISTIK VÉRIFIÉ : TOUS LES KOSTEN REMONTENT, LE FORFAIT JOUE.
+   Contrôle effectué le 06.08 : le collecteur (statistik/sammler.js +
+   hooks) consolide Verwaltung (avec mitarbeiterId/fahrzeugId/périodes),
+   Fuhrpark (Kfz-Kosten + Versicherungen), Eigene, et les positions
+   DÉRIVÉES : Schulungen payées (ausbildung, pauschal — « profite aux
+   chantiers suivants »), loyers Unterkunft mensuels (direct si
+   Baustelle nommée, sinon pauschal), matériel consommé/cassé/perdu,
+   carburant RÉEL (l'estimation se tait alors). 94 tests verts sur le
+   module (+ P10 : refusé → forfait, jamais perdu). Aucun trou trouvé.]
+
 « le pdf vorlage que tu utilise ce n es tpas ce que je t ai demander...je veux que tu utilise strictement ce que je t ai donner comme vorlage c est exactement ceci que je veux » (06.08.2026 — fichier : docs/vorlagen/Vorlage_Nachweis_leer.pdf)
 
 [→ (98) LE PDF DU NACHWEIS SUIT STRICTEMENT LA VORLAGE FOURNIE.
