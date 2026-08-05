@@ -1,4 +1,4 @@
-# Anforderungen — Wortlaut original de Wilfrid (16–17.07.2026)
+﻿# Anforderungen — Wortlaut original de Wilfrid (16–17.07.2026)
 
 > **Document d'autorité.** Texte brut, non reformulé, dicté par Wilfrid. En cas de doute sur une exigence, c'est CE texte qui fait foi — pas les résumés, pas le plan directeur. Chaque clause de ce texte doit être tracée jusqu'à l'implémentation (voir docs/TRACABILITE-ANFORDERUNGEN.md).
 > Orthographe et ponctuation conservées telles quelles (dictée vocale).
@@ -1233,6 +1233,24 @@ Lohn (automatisch)→Konditionen pour ÜZ/NZ/SZ/FZ % ; →Büro pour Fixgehalt/S
    vide de la Planung garde son « Woche anlegen » (date = lundi).
    L'import Excel RESTE disponible partout comme option (« optional »),
    plus jamais comme condition.]
+
+
+« il yavait aussi un probleme..quand on saisit dans l app la saisie est compromise et et s efface seul..pare exemple lorsquon ecrit les mails etc etc..mm en redigeant le nom des baustelle etc.. » (06.08.2026)
+
+[→ (106) LA SAISIE QUI S'EFFACE TOUTE SEULE — BUG RÉEL, CORRIGÉ À LA RACINE.
+   Reproduit en direct pendant le test navigateur : chaque frappe est
+   sauvegardée (débounce), le serveur renvoie l'ÉCHO de l'écriture, et le
+   cycle temps réel rechargeait la clé PAR-DESSUS la frappe en cours —
+   les caractères suivants disparaissaient (noms de Baustellen, mails,
+   partout). Correctif : garde anti-écho dans lib/storage.js
+   (kuerzlichGeschrieben — chaque écriture locale est horodatée) + le
+   cycle d'App ne recharge JAMAIS une clé que CE client vient d'écrire
+   (<1,6 s) ni une semaine dont la frappe est encore en file (saveT).
+   Un vrai changement distant est rattrapé au tick suivant (filet 15 s).
+   Vérifié en direct : 36 caractères tapés, 4 s d'attente, saisie intacte.
+   BONUS trouvé au même test : « + Mitarbeiter » PRÉ-REMPLISSAIT la ligne
+   avec le premier employé de la liste (Alain, alphabétique) — affectation
+   accidentelle avec vraie notification. La ligne naît désormais VIDE.]
 
 [→ (69) MITARBEITERVERLAUF-PDF — REPROCHE PUIS RÉTRACTATION.
    Wilfrid a d'abord reproché que le PDF du Mitarbeiterverlaufs sorte

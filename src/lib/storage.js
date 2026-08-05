@@ -79,7 +79,22 @@ function meldeSchreiben(key){
   }
 }
 
+// ============================================================
+//  GARDE ANTI-ÉCHO (06.08, bug réel signalé par Wilfrid : « la saisie est
+//  compromise et s'efface seule »). Chaque écriture LOCALE est horodatée ;
+//  le cycle temps réel d'App consulte kuerzlichGeschrieben() et NE recharge
+//  PAS une clé que CE client vient d'écrire — l'écho du serveur arrivait
+//  pendant la frappe et écrasait les caractères suivants. Une écriture
+//  distante réelle est rattrapée au tick suivant (broadcast ou filet 15 s).
+// ============================================================
+const LETZTE_LOKALE_SCHREIBUNG={};
+export function kuerzlichGeschrieben(rohKey,fensterMs=1600){
+  const t=LETZTE_LOKALE_SCHREIBUNG[echteKey(rohKey)];
+  return !!t&&(Date.now()-t)<fensterMs;
+}
+
 export async function sSet(rohKey,val){const key=echteKey(rohKey);MEM[key]=val;
+  LETZTE_LOKALE_SCHREIBUNG[key]=Date.now();
   if(DEMO){meldeSchreiben(key);return;}
   if(HAS_WS){
     const json=JSON.stringify(val);

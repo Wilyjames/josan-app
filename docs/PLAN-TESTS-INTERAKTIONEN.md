@@ -179,8 +179,21 @@ la correction.
 | L1 | Verrou Tank-Anfrage côté écran seulement | Le repository accepte une demande sur Schicht non confirmé |
 | L2 | Deux propriétaires de `state:tankbelegzuordnung` | Écritures croisées → une Zuordnung disparaît |
 | L3 | `state:antraege` sans propriétaire | Une décision écrite par un module n'est pas vue par un autre |
-| L4 | PDF Lohnabrechnung sur l'ancien gabarit | Le PDF ne suit pas la Vorlage |
+| L4 | *(retiré — voir ci-dessous)* | — |
 | L5 | **Autorisation côté serveur** | *Non testable en vitest* → voir §4 |
+
+**L4 n'est pas un trou — c'est une décision déjà prise.** Vérifié le 06.08 :
+le générateur strict de la Vorlage existe et fonctionne
+(`nachweisPdfErzeugen`, `nachweisPdf.js:174`, alimenté par
+`nachweisVorlageDaten`), branché au bouton « ⬇ PDF (Vorlage) » de l'onglet
+Nachweis — c'est le BLOC 15b, TERMINÉ le 04.08. Ce qui n'a pas été fait, c'est
+la bascule du téléchargement du Mitarbeiterverlauf
+(`mitarbeiterVerlaufDokument`, `lohn/export.js:22`) et de « Lohnabrechnung als
+PDF » (`App.jsx:3855`) sur ce générateur. Or Wilfrid a **retiré** cette
+demande (n°69) : « non c'était bien programmé, ne considère pas ce que j'ai dit
+par rapport au Mitarbeiterverlauf » puis « tout était bon, ne change plus rien,
+c'était mon erreur ». Aucune sonde n'est donc écrite là-dessus, et rien n'est
+modifié — sauf ordre explicite.
 
 ---
 

@@ -69,7 +69,7 @@ import { AUSGABE_TYPEN, FIN_DEF, normFin, KM_EINHEIT, KM_KAT, isRegStorno, build
 import { baustellenLoeschplan, baustelleSidecarsLoeschen } from "../lib/baustelleCascade.js";
 import { VERTRAGSARTEN, STEUERKLASSEN, steuerklasseLabel, UEBERZEIT_REGELN, ueberzeitRegelLabel } from "../lib/vertrag.js";
 // Bloc 6 (Wortlaut 41/42) : les deux interrupteurs du master.
-import { setGlobalDemo } from "../lib/storage.js";
+import { setGlobalDemo, kuerzlichGeschrieben } from "../lib/storage.js";
 import { globalDemoStatus } from "../modules/demo/global.js";
 
 
@@ -541,21 +541,34 @@ export default function App({account,onSignOut}={}){
       // seule la semaine touchée est relue et remplacée en place (même
       // comportement de synchro pour elle, réseau divisé par le nombre de
       // semaines). L'index et le filet 15 s gardent la relecture complète.
+      // GARDE ANTI-ÉCHO (06.08, bug réel : « la saisie s'efface seule ») —
+      // une clé que CE client vient d'écrire, ou une semaine dont la frappe
+      // est encore dans la file (saveT), ne se recharge PAS : l'écho du
+      // serveur arrivait PENDANT la frappe et écrasait les caractères
+      // suivants. Un vrai changement distant est rattrapé au tick suivant.
+      const inTipparbeit=(tag)=>saveT.current[tag]!=null||kuerzlichGeschrieben("plan:week:"+tag);
       if(key.startsWith("plan:week:")&&!tout){
         const tag=key.slice("plan:week:".length);
-        const w=await planungRepository.readWeek(tag);
-        setData(d=>{if(!d)return d;
-          const i=d.weeks.findIndex(x=>x.tag===tag);
-          if(!w)return i<0?d:{...d,weeks:d.weeks.filter(x=>x.tag!==tag)};
-          if(i>=0){const weeks=d.weeks.slice();weeks[i]=w;return{...d,weeks};}
-          const weeks=[...d.weeks,w].sort((a,b)=>String(a.monday).localeCompare(String(b.monday)));
-          return{...d,weeks};});
+        if(!inTipparbeit(tag)){
+          const w=await planungRepository.readWeek(tag);
+          setData(d=>{if(!d)return d;
+            const i=d.weeks.findIndex(x=>x.tag===tag);
+            if(!w)return i<0?d:{...d,weeks:d.weeks.filter(x=>x.tag!==tag)};
+            if(i>=0){const weeks=d.weeks.slice();weeks[i]=w;return{...d,weeks};}
+            const weeks=[...d.weeks,w].sort((a,b)=>String(a.monday).localeCompare(String(b.monday)));
+            return{...d,weeks};});
+        }
       }else if(tout||key==="plan:index"){
         const idx=await planungRepository.listWeeks();const weeks=[];
         for(const tag of idx||[]){const w=await planungRepository.readWeek(tag);if(w)weeks.push(w);}
-        setData(d=>d?{...d,weeks}:d);setWi(i=>Math.max(0,Math.min(i,Math.max(0,weeks.length-1))));
+        setData(d=>{if(!d)return d;
+          // les semaines en cours de frappe gardent leur version LOCALE
+          const misch=weeks.map(w=>inTipparbeit(w.tag)?(d.weeks.find(x=>x.tag===w.tag)||w):w);
+          for(const lokal of d.weeks)if(inTipparbeit(lokal.tag)&&!misch.some(x=>x.tag===lokal.tag))misch.push(lokal);
+          return{...d,weeks:misch};});
+        setWi(i=>Math.max(0,Math.min(i,Math.max(0,weeks.length-1))));
       }
-      const lade=async(k,setter,fb,transform=x=>x)=>{if(tout||key===k)setter(transform(await sGet(k,fb)));};
+      const lade=async(k,setter,fb,transform=x=>x)=>{if((tout||key===k)&&!kuerzlichGeschrieben(k))setter(transform(await sGet(k,fb)));};
       await Promise.all([
         lade("app:stammdaten",sd=>setData(d=>d?{...d,stammdaten:normSd(sd)}:d),null,normSd),
         lade("state:antraege",setAntraegeS,[]),lade("state:hinweise",setHinweiseS,{}),
@@ -1882,8 +1895,12 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       if(!istStornoStatus(D&&D.status)&&istStornoStatus(v))meldeStorno(bi,d,v);}
     if(!nurLesen&&(f==="uhrzeit"||f==="tp")&&clean(v))meldeAenderung(bi,d);
     mut(w=>{w.blocks[bi].days[d][f]=v;});};
+  // Audit LIVE 06.08 : la ligne neuve arrivait PRÉ-REMPLIE avec le premier
+  // Mitarbeiter de la liste (alphabétique) — en production, ça affectait
+  // « Alain » par accident, notification réelle comprise. La ligne naît VIDE ;
+  // seule la fonction est pré-choisie (inerte tant qu'aucun nom n'est saisi).
   const addP=(bi,d)=>mut(w=>{const row={perDay:Array(7).fill(null).map(()=>({funktion:"",gemeldet:"",abgerechnet:"",auto:""}))};
-    row.perDay[d]={funktion:FUNKTIONEN[0],gemeldet:maNames[0]||"",abgerechnet:"",auto:""};w.blocks[bi].pers.push(row);});
+    row.perDay[d]={funktion:FUNKTIONEN[0],gemeldet:"",abgerechnet:"",auto:""};w.blocks[bi].pers.push(row);});
   // Un MA CONFIRMÉ retiré/remplacé doit être PRÉVENU — sinon il se présente au
   // chantier (trou synchro plan↔Bestätigung). Dédup par semaine/jour/ligne/MA.
   const meldeEntfernt=(bi,pi,d,altName)=>{
