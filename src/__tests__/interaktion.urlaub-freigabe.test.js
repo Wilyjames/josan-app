@@ -29,7 +29,7 @@ import { einsaetzeImZeitraum } from "../lib/woche.js";
 
 /** Une semaine minimale : lundi 03.08.2026, un chantier Mo–Mi avec Daniel. */
 function semaine() {
-  const jour = (uhrzeit, gemeldet) => ({ uhrzeit, kunde: "InfraGo", anr: "A-2291", status: "" });
+  const jour = (uhrzeit) => ({ uhrzeit, kunde: "InfraGo", anr: "A-2291", status: "" });
   const days = Array.from({ length: 7 }, () => ({ uhrzeit: "", kunde: "", anr: "", status: "" }));
   for (const d of [0, 1, 2]) days[d] = jour("07:00-15:00");
   const perDay = Array.from({ length: 7 }, () => ({ gemeldet: "", abgerechnet: "", funktion: "" }));
