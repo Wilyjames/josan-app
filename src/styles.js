@@ -542,6 +542,7 @@ td.r,th.r{white-space:nowrap}
 /* ---------- Print ---------- */
 @media print{
  .no-print,.side,.mainbar,.toasts{display:none!important}
+ .print-only{display:inline!important}
  .shell{display:block}.content{padding:0;max-width:none}
  .table-scroll{max-height:none!important;overflow:visible!important}
  .table-scroll thead th{position:static!important}
@@ -972,6 +973,15 @@ html{scroll-behavior:smooth}
 
 /* ===== V12 ===== */
 .mc-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:9px}
+/* ---- Utilitaires typographiques des tableaux (n°93 — audit : .r/.b/.c
+   étaient utilisés 570× sans être définis : chiffres non alignés, noms non
+   gras). r = droite (chiffres tabulaires), b = gras, c = centré. ---- */
+.r{text-align:right;font-variant-numeric:tabular-nums}
+.b{font-weight:800}
+.c{text-align:center}
+/* print-only : visible SEULEMENT à l'impression (pendant de .no-print). */
+.print-only{display:none}
+
 /* ---- Präsenz-Kontrolle « Plan ⇄ Realität » (n°93 : enfin habillée) ---- */
 .pkx{display:grid;gap:14px}
 .pkx-card{background:#fff;border:1px solid ${C.line};border-radius:16px;padding:14px 16px;
@@ -1671,6 +1681,10 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .nbell-ov{position:fixed;inset:0;z-index:40}
 .nbell-panel{position:absolute;top:calc(100% + 9px);right:0;width:384px;max-width:calc(100vw - 24px);background:${C.card};border:1px solid ${C.line};border-radius:16px;box-shadow:var(--sh2);z-index:45;overflow:hidden;animation:ncIn .18s cubic-bezier(.2,.9,.3,1.1)}
 @keyframes ncIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+/* n°93/94 : le CONTENEUR du centre de notifications + l'horodatage — ils
+   n'avaient AUCUN style (audit classes orphelines). */
+.ncenter{display:flex;flex-direction:column;min-width:0}
+.nc-zeit{color:${C.slate2};font-size:11px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .nc-head{display:flex;align-items:center;gap:10px;padding:13px 15px 10px;border-bottom:1px solid ${C.lineSoft}}
 .nc-head b{font-size:14px;font-weight:900;letter-spacing:-.2px;color:${C.ink}}
 .nc-alle{margin-left:auto;background:none;border:none;color:${C.prim};font-weight:800;font-size:11px;padding:0;white-space:nowrap;transition:color .13s}
