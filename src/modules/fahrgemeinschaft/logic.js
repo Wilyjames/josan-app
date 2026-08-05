@@ -155,7 +155,7 @@ export function fahrzeugEinsatzFehler(fahrzeug, { sperre = null } = {}) {
 // ============================================================
 import { weekEinsaetze } from "../../lib/woche.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
-import { naehe } from "../../lib/geo.js";
+import { naehe, plzVon, ortVon } from "../../lib/geo.js";
 
 const minutenVon = (hhmm) => {
   const m = String(hhmm || "").match(/^(\d{1,2})[:.](\d{2})/);
@@ -239,4 +239,223 @@ export function planVorschlaege({ weeks = [], datumIso, mitarbeiter = [],
     abschliessen();
   }
   return out.sort((a, b) => b.mitglieder.length - a.mitglieder.length);
+}
+
+
+// ============================================================
+//  LA RECOMMANDATION PAR BAUSTELLE (06.08.2026) — le cœur du module.
+//
+//  Le concept, mot pour mot : « le but c'est de localiser les Mitarbeiter qui
+//  peuvent emprunter la même voiture pour se rendre au boulot, sur la base du
+//  trajet, de l'heure, l'adresse du chantier. Tu dois pouvoir localiser et
+//  recommander une Fahrgemeinschaft entre Mitarbeiter PAR RAPPORT À UNE
+//  BAUSTELLE DONNÉE. »
+//
+//  Ce que `planVorschlaege` faisait — et pourquoi cela ne répondait pas :
+//   ① il partait du JOUR, jamais d'une Baustelle : on ne pouvait pas demander
+//      « pour CE chantier, qui peut covoiturer ? » ;
+//   ② il groupait par chantier + heure, puis se contentait d'ANNOTER chacun
+//      d'une zone calculée contre `personen[0]` — une ancre arbitraire. Il ne
+//      groupait donc JAMAIS par lieu d'habitation, qui est pourtant toute la
+//      question : monter dans la même voiture suppose d'habiter près les uns
+//      des autres, pas de travailler au même endroit ;
+//   ③ son fenêtrage horaire s'enchaînait de proche en proche
+//      (`x.min - letzte.min <= 60`) : 05:00, 06:00, 07:00, 08:00 tombaient
+//      dans une seule grappe de trois heures d'amplitude ;
+//   ④ une seule Fahrt déjà créée vers ce chantier faisait disparaître TOUTE
+//      la proposition — les personnes restantes n'étaient plus recommandées.
+//
+//  Ici le problème est pris dans le bon sens : UNE Baustelle, UN jour → qui y
+//  est planifié, OÙ ILS HABITENT, qui part à la même heure, qui a une voiture,
+//  et combien de voitures cela économise.
+//
+//  Personne n'est escamoté : celui qui n'a pas d'adresse et celui qui roule
+//  déjà sont rendus À PART, avec leur motif. Une recommandation qui fait
+//  disparaître des gens sans le dire ne se vérifie pas.
+// ============================================================
+
+/** Places PASSAGERS d'un véhicule (conducteur non compris). `sitze` sur la
+ *  fiche prime si on la renseigne un jour ; sinon un ordre de grandeur par
+ *  type. Ce sont des VALEURS PAR DÉFAUT, pas une vérité constructeur. */
+export const SITZE_STANDARD = { auto: 4, bus: 8 };
+export function sitzplaetze(fahrzeug) {
+  const s = +(fahrzeug && fahrzeug.sitze);
+  if (s > 0) return Math.floor(s);
+  return SITZE_STANDARD[clean(fahrzeug && fahrzeug.typ)] || SITZE_STANDARD.auto;
+}
+
+/** La clé de zone d'habitation : la PLZ si on l'a, sinon le nom de la ville. */
+export function wohnzone(adresse) {
+  const plz = plzVon(adresse);
+  if (plz) return { schluessel: "plz:" + plz, label: plz, region: plz.slice(0, 2) };
+  const ort = ortVon(adresse);
+  if (ort) return { schluessel: "ort:" + ort, label: ort, region: null };
+  return null;
+}
+
+/** Les personnes déjà dans une Fahrt ce jour-là (conducteur ou passager). */
+function schonUnterwegs(fahrten, datumIso) {
+  const s = new Set();
+  for (const f of fahrten || []) {
+    if (f.datum !== datumIso) continue;
+    if (f.fahrerId) s.add(f.fahrerId);
+    if (f.fahrerName) s.add(norm(f.fahrerName));
+    for (const m of f.mitfahrer || []) {
+      if (m.maId) s.add(m.maId);
+      if (m.name) s.add(norm(m.name));
+    }
+  }
+  return s;
+}
+
+/** Découpe une liste triée par heure en grappes d'au plus `fenster` minutes
+ *  d'AMPLITUDE — mesurée depuis le premier de la grappe, jamais de proche en
+ *  proche. C'est le correctif du défaut ③ : sans cela, une chaîne de petits
+ *  écarts fabriquait une grappe de plusieurs heures. */
+export function zeitGrappen(sortiert, fenster = 60) {
+  const out = [];
+  let grappe = null;
+  for (const x of sortiert) {
+    if (!grappe || x.min == null || grappe.start == null || x.min - grappe.start > fenster) {
+      grappe = { start: x.min, leute: [x] };
+      out.push(grappe);
+    } else grappe.leute.push(x);
+  }
+  return out.map((g) => g.leute);
+}
+
+export function fahrgemeinschaftEmpfehlung({
+  weeks = [], datumIso, baustelle, mitarbeiter = [], fuehrerscheine = {},
+  zuordnungen = [], fahrten = [], fahrzeuge = [], zeitfenster = 60,
+} = {}) {
+  const leer = { baustelle: clean(baustelle), datum: datumIso || "", vorschlaege: [],
+    ohneAdresse: [], bereitsUnterwegs: [], alleine: [] };
+  if (!datumIso || !clean(baustelle)) return leer;
+
+  // ---- 1. Qui est planifié sur CE chantier, CE jour ----
+  const maVon = new Map((mitarbeiter || []).map((m) => [norm(m.name), m]));
+  const jePerson = new Map();
+  for (const w of weeks || []) for (const e of weekEinsaetze(w)) {
+    if (clean(e.status) === "Storniert") continue;
+    if (norm(e.baustelle) !== norm(baustelle)) continue;
+    const d = dayDate(w.monday, e.tag);
+    if (!d || isoDay(d) !== datumIso) continue;
+    const n = norm(e.name);
+    if (!n) continue;
+    const min = minutenVon(e.von);
+    const alt = jePerson.get(n);
+    // Deux lignes pour la même personne : on garde le DÉBUT le plus tôt —
+    // c'est lui qui décide de l'heure du départ.
+    if (!alt || (min != null && (alt.min == null || min < alt.min))) jePerson.set(n, { e, min });
+  }
+  if (jePerson.size === 0) return leer;
+
+  const unterwegs = schonUnterwegs(fahrten, datumIso);
+  const kandidaten = [], ohneAdresse = [], bereitsUnterwegs = [];
+  for (const { e, min } of jePerson.values()) {
+    const m = maVon.get(norm(e.name)) || null;
+    const maId = (m && m.id) || null;
+    const person = { maId, name: e.name, start: (m && m.start) || "",
+      von: e.von || "", bis: e.bis || "", min };
+    if ((maId && unterwegs.has(maId)) || unterwegs.has(norm(e.name))) {
+      bereitsUnterwegs.push({ ...person, grund: "fährt an diesem Tag schon mit" });
+      continue;
+    }
+    const zone = wohnzone(person.start);
+    if (!zone) {
+      ohneAdresse.push({ ...person, grund: "keine Wohnadresse hinterlegt — Zuordnung unmöglich" });
+      continue;
+    }
+    kandidaten.push({ ...person, zone });
+  }
+
+  // ---- 2. Grouper par LIEU D'HABITATION — c'est cela, covoiturer ----
+  const jeZone = new Map();
+  for (const k of kandidaten) {
+    if (!jeZone.has(k.zone.schluessel)) jeZone.set(k.zone.schluessel, { zone: k.zone, leute: [], stufe: "nah" });
+    jeZone.get(k.zone.schluessel).leute.push(k);
+  }
+  // Les isolés d'une même RÉGION (PLZ à deux chiffres) se rejoignent : mieux
+  // vaut une voiture pour deux voisins de région que deux voitures seules.
+  const zonen = [...jeZone.values()];
+  for (let i = 0; i < zonen.length; i++) {
+    if (zonen[i].leute.length > 1 || !zonen[i].zone.region) continue;
+    for (let j = zonen.length - 1; j > i; j--) {
+      if (zonen[j].leute.length > 1 || zonen[j].zone.region !== zonen[i].zone.region) continue;
+      zonen[i].leute.push(...zonen[j].leute);
+      zonen[i].stufe = "mittel";
+      zonen[i].zone = { ...zonen[i].zone, label: zonen[i].zone.region + "… (Region)" };
+      zonen.splice(j, 1);
+    }
+  }
+
+  // ---- 3. Dans chaque zone : ceux qui partent à la même heure ----
+  const vorschlaege = [], alleine = [];
+  for (const z of zonen) {
+    const sortiert = [...z.leute].sort((a, b) => (a.min ?? 9e9) - (b.min ?? 9e9));
+    for (const gruppe of zeitGrappen(sortiert, zeitfenster)) {
+      if (gruppe.length < 2) {
+        if (gruppe.length === 1)
+          alleine.push({ ...gruppe[0], grund: "niemand aus derselben Wohngegend zur selben Zeit" });
+        continue;
+      }
+      // ---- 4. Qui peut conduire, et avec quelle voiture ----
+      const fahrerKandidaten = [];
+      for (const p of gruppe) {
+        if (!p.maId) continue;
+        const dienst = (zuordnungen || []).find((zz) => zz.maId === p.maId && !zz.ende);
+        const fz = dienst ? (fahrzeuge || []).find((x) => x.id === dienst.fahrzeugId) : null;
+        if (dienst) {
+          const gesperrt = fz ? fahrzeugEinsatzFehler(fz) : null;   // même règle qu'à la sélection
+          fahrerKandidaten.push({ maId: p.maId, name: p.name, art: "dienst",
+            fahrzeugId: dienst.fahrzeugId, kennzeichen: fz ? fz.kennzeichen : null,
+            plaetze: fz ? sitzplaetze(fz) : SITZE_STANDARD.auto, gesperrt });
+        } else if (((fuehrerscheine || {})[p.maId] || {}).privatAuto) {
+          fahrerKandidaten.push({ maId: p.maId, name: p.name, art: "privat",
+            fahrzeugId: "privat", kennzeichen: null, plaetze: SITZE_STANDARD.auto, gesperrt: null });
+        }
+      }
+      const nutzbar = fahrerKandidaten.filter((f) => !f.gesperrt);
+      const platzBester = nutzbar.reduce((s, f) => Math.max(s, f.plaetze), 0);
+      // Sans covoiturage : chacun sa voiture. Avec : le conducteur + ses places.
+      const autosOhne = gruppe.length;
+      const passt = Math.min(gruppe.length - 1, platzBester);
+      const autosMit = nutzbar.length ? 1 + Math.max(0, (gruppe.length - 1) - passt) : gruppe.length;
+      vorschlaege.push({
+        datum: datumIso, baustelle: clean(baustelle),
+        uhrzeit: gruppe[0].von || "",
+        zone: { label: z.zone.label, stufe: z.stufe },
+        mitglieder: gruppe.map(({ maId, name, start, von, bis }) => ({ maId, name, start, von, bis })),
+        fahrerKandidaten,
+        autosOhne, autosMit, einsparung: Math.max(0, autosOhne - autosMit),
+        reichtPlatz: !!nutzbar.length && passt >= gruppe.length - 1,
+        hinweis: !fahrerKandidaten.length
+          ? "niemand in dieser Gruppe hat ein Auto — Fahrzeug von Hand zuweisen"
+          : (!nutzbar.length ? "das einzige Auto der Gruppe ist gesperrt (TÜV/Werkstatt)"
+            : (passt < gruppe.length - 1 ? "ein zweites Auto nötig — nicht alle passen hinein" : null)),
+      });
+    }
+  }
+  vorschlaege.sort((a, b) => (b.einsparung - a.einsparung) || (b.mitglieder.length - a.mitglieder.length));
+  return { baustelle: clean(baustelle), datum: datumIso, vorschlaege,
+    ohneAdresse, bereitsUnterwegs, alleine };
+}
+
+/** Les Baustellen qui ont au moins deux personnes planifiées ce jour-là — la
+ *  liste de départ de l'écran : on choisit un chantier, on voit qui peut
+ *  monter ensemble. */
+export function baustellenMitBedarf({ weeks = [], datumIso } = {}) {
+  if (!datumIso) return [];
+  const je = new Map();
+  for (const w of weeks || []) for (const e of weekEinsaetze(w)) {
+    if (clean(e.status) === "Storniert") continue;
+    const d = dayDate(w.monday, e.tag);
+    if (!d || isoDay(d) !== datumIso || !clean(e.name) || !clean(e.baustelle)) continue;
+    const k = norm(e.baustelle);
+    if (!je.has(k)) je.set(k, { baustelle: clean(e.baustelle), personen: new Set() });
+    je.get(k).personen.add(norm(e.name));
+  }
+  return [...je.values()].map((x) => ({ baustelle: x.baustelle, anzahl: x.personen.size }))
+    .filter((x) => x.anzahl >= 2)
+    .sort((a, b) => b.anzahl - a.anzahl || a.baustelle.localeCompare(b.baustelle, "de"));
 }
