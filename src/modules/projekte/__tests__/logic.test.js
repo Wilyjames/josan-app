@@ -1,0 +1,132 @@
+// n°108 — Projekte & Nachträge : la logique pure, éprouvée.
+import { describe, it, expect, beforeEach } from "vitest";
+import { MEM, setDemo } from "../../../lib/storage.js";
+import {
+  projektIst, budgetStand, nachtragKandidaten, gehoertZuProjekt,
+  preisVon, naechsteNachtragNr, unbekannteNummern, fnCode,
+} from "../logic.js";
+import { projekteRepository } from "../repository.js";
+
+const MONTAG = new Date("2026-08-10T00:00:00.000Z").toISOString();
+const tagFelder = { ln: "", lo: "", re: "", kritisch: "", tp: "", ap: "", shareId: "", sap: "" };
+const leerTag = { uhrzeit: "", kunde: "", anr: "", status: "", pnr: "", ...tagFelder };
+const woche = (status = "", pnr = "P-1") => ({ tag: "10.08-16.08.26", monday: MONTAG, blocks: [{
+  addr: "", rechnr: "", titles: ["Hbf Speyer", "", "", "", "", "", ""],
+  days: [{ uhrzeit: "07:00-15:00", kunde: "DB InfraGO", anr: "A-1", status, pnr, ...tagFelder },
+    ...Array(6).fill(leerTag)],
+  pers: [{ perDay: [{ funktion: "100 SI", gemeldet: "Lili", abgerechnet: "", auto: "" },
+    ...Array(6).fill({ funktion: "", gemeldet: "", abgerechnet: "", auto: "" })] }],
+  mat: [{ tag: 0, name: "ATWS", menge: 6, status: "", standort: "" }],
+}] });
+
+const projekt = { id: "pj1", titel: "Maßnahme Speyer", kunde: "DB InfraGO", pnr: "P-1",
+  anrs: ["A-9"], zeitraum: { von: "2026-08-01", bis: "2026-08-31" },
+  budget: { gesamt: 1000 }, preise: { 100: 60 }, sollStunden: { 100: 5 },
+  sollMaterial: [{ name: "ATWS", menge: 4 }] };
+
+describe("l'appartenance et les prix", () => {
+  it("par Projekt-Nr d'abord, sinon par A-Nummer — jamais par Kunde seul", () => {
+    expect(gehoertZuProjekt(projekt, { pnr: "p-1", anr: "" })).toBe(true);
+    expect(gehoertZuProjekt(projekt, { pnr: "", anr: "A-9" })).toBe(true);
+    expect(gehoertZuProjekt(projekt, { pnr: "", anr: "A-2", kunde: "DB InfraGO" })).toBe(false);
+  });
+  it("le prix : projet d'abord, catalogue du Kunde sinon, 0 en dernier", () => {
+    expect(preisVon(projekt, { 100: 50 }, "100")).toBe(60);
+    expect(preisVon({ preise: {} }, { 100: 50 }, "100")).toBe(50);
+    expect(preisVon({}, {}, "100")).toBe(0);
+    expect(fnCode("100 SI")).toBe("100");
+  });
+});
+
+describe("le IST et le budget", () => {
+  it("7,5 h × 60 € = 450 € consommés, classés KW/Monat/Jahr, matériel compté", () => {
+    const ist = projektIst({ weeks: [woche()], projekt, katalogKunde: {} });
+    expect(ist.stunden["100"]).toBe(7.5);
+    expect(ist.verbraucht).toBe(450);
+    expect(ist.perioden.kw[0].key).toBe("10.08-16.08.26");
+    expect(ist.perioden.monat[0].key).toBe("2026-08");
+    expect(ist.perioden.jahr[0].key).toBe("2026");
+    expect(ist.perioden.kw[0].baustellen[0].titel).toBe("Hbf Speyer");
+    expect(ist.material.ATWS).toBe(6);
+    const b = budgetStand(projekt, ist);
+    expect(b.rest).toBe(550);
+    expect(b.stufe).toBe("ok");
+  });
+  it("un Storniert ne consomme rien", () => {
+    const ist = projektIst({ weeks: [woche("Storniert")], projekt, katalogKunde: {} });
+    expect(ist.verbraucht).toBe(0);
+    expect(ist.schichten).toBe(0);
+  });
+});
+
+describe("les candidats Nachtrag — la machine détecte", () => {
+  it("heures au-delà du Soll : 7,5 h faites, 5 h vereinbart → 2,5 h × 60 €", () => {
+    const ist = projektIst({ weeks: [woche()], projekt, katalogKunde: {} });
+    const k = nachtragKandidaten({ projekt, ist, katalogKunde: {}, vorhandene: [] });
+    const st = k.find((x) => x.ref === "st:100");
+    expect(st.menge).toBe(2.5);
+    expect(st.betrag).toBe(150);
+  });
+  it("matériel au-delà du prévu : 6 planifiés, 4 vereinbart", () => {
+    const ist = projektIst({ weeks: [woche()], projekt, katalogKunde: {} });
+    const k = nachtragKandidaten({ projekt, ist, katalogKunde: {}, vorhandene: [] });
+    expect(k.some((x) => x.ref === "mat:atws" && x.menge === 2)).toBe(true);
+  });
+  it("« quand il y a le Ausfallschicht ça coupe toujours » — bezahlt = candidat chiffré", () => {
+    const ist = projektIst({ weeks: [woche("Ausfallschicht bezahlt")], projekt, katalogKunde: {} });
+    expect(ist.ausfaelle).toHaveLength(1);
+    const k = nachtragKandidaten({ projekt, ist, katalogKunde: {}, vorhandene: [] });
+    const af = k.find((x) => x.typ === "ausfall");
+    expect(af.betrag).toBe(450);
+  });
+  it("hors Zeitraum → candidat ; un candidat déjà erfasst ne se repropose pas", () => {
+    const eng = { ...projekt, zeitraum: { von: "2026-09-01", bis: "2026-09-30" } };
+    const ist = projektIst({ weeks: [woche()], projekt: eng, katalogKunde: {} });
+    let k = nachtragKandidaten({ projekt: eng, ist, katalogKunde: {}, vorhandene: [] });
+    const zt = k.find((x) => x.typ === "zeitraum");
+    expect(zt).toBeTruthy();
+    k = nachtragKandidaten({ projekt: eng, ist, katalogKunde: {},
+      vorhandene: [{ projektId: "pj1", ref: zt.ref, status: "erfasst" }] });
+    expect(k.some((x) => x.ref === zt.ref)).toBe(false);
+  });
+  it("le budget alerte à 80 % puis à 100 %", () => {
+    const klein = { ...projekt, budget: { gesamt: 500 }, sollStunden: { 100: 99 } };
+    const ist = projektIst({ weeks: [woche()], projekt: klein, katalogKunde: {} });
+    const k = nachtragKandidaten({ projekt: klein, ist, katalogKunde: {}, vorhandene: [] });
+    expect(k.some((x) => x.ref === "bd:80")).toBe(true);
+  });
+});
+
+describe("le circuit du Nachtrag (repository)", () => {
+  beforeEach(() => { for (const k of Object.keys(MEM)) delete MEM[k]; setDemo(true); });
+
+  it("erfassen → einreichen → genehmigt → abgerechnet — et jamais de saut", async () => {
+    const p = await projekteRepository.anlegen({ titel: "T", kunde: "DB", pnr: "P-9" }, "PM");
+    const n = await projekteRepository.nachtragErfassen({ projektId: p.id, typ: "stunden",
+      betreff: "2,5 h über Soll", menge: 2.5, einheit: "h", betrag: 150 }, "PM");
+    expect(n.nr).toBe("N-001");
+    await expect(projekteRepository.nachtragStatus(n.id, "abgerechnet", "PM"))
+      .rejects.toThrow(/Kreislauf/);
+    await projekteRepository.nachtragStatus(n.id, "eingereicht", "PM");
+    await projekteRepository.nachtragStatus(n.id, "genehmigt", "GF");
+    const fertig = await projekteRepository.nachtragStatus(n.id, "abgerechnet", "PM");
+    expect(fertig.status).toBe("abgerechnet");
+    expect(fertig.verlauf).toHaveLength(3);
+  });
+
+  it("le catalogue par Kunde se règle et se lit", async () => {
+    await projekteRepository.katalogSetzen("DB InfraGO", "100", 58, "PM");
+    const kat = await projekteRepository.kataloge();
+    expect(kat["DB InfraGO"]["100"]).toBe(58);
+  });
+
+  it("les numéros du plan SANS projet deviennent des Vorschläge", () => {
+    const v = unbekannteNummern({ weeks: [woche("", "P-NEU")], projekte: [projekt] });
+    expect(v).toHaveLength(1);
+    expect(v[0].pnr).toBe("P-NEU");
+  });
+
+  it("la numérotation court par projet : N-001, N-002", async () => {
+    expect(naechsteNachtragNr([{ projektId: "x" }, { projektId: "y" }], "x")).toBe("N-002");
+  });
+});

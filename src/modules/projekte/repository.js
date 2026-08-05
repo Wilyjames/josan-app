@@ -1,0 +1,149 @@
+// ============================================================
+//  PROJEKTE & NACHTRÄGE — le repository (n°108).
+//  Trois magasins : state:projekte (les Maßnahmen et leur Soll),
+//  state:kundenkataloge (prix de vente par Kunde — le défaut de chaque
+//  nouveau projet), state:nachtraege (le circuit erfasst → eingereicht →
+//  genehmigt/abgelehnt → abgerechnet). Chaque acte entre au Verlauf ;
+//  eingereicht/entschieden sonnent la cloche.
+// ============================================================
+import { sGet, sSet, sSeriell } from "../../lib/storage.js";
+import { uid, clean } from "../../lib/format.js";
+import { logEreignis } from "../../lib/verlauf.js";
+import { queryClient } from "../../data/queryClient.js";
+import { notificationsRepository } from "../notifications/repository.js";
+import { PROJEKTE_KEY, NACHTRAG_KEY, KATALOG_KEY, NACHTRAG_STATUS, NACHTRAG_TYP, naechsteNachtragNr } from "./logic.js";
+
+export const PROJEKTE_QK = ["projekte"];
+
+const invalidiere = () => { try { queryClient.invalidateQueries({ queryKey: PROJEKTE_QK }); } catch { /* hors app */ } };
+const melde = (n) => notificationsRepository.sende(n).catch(() => {});
+
+export const projekteRepository = {
+  // ---------- Projekte ----------
+  async liste() { return await sGet(PROJEKTE_KEY, []); },
+
+  async anlegen(felder, akteur) {
+    if (!clean(felder && felder.titel) && !clean(felder && felder.pnr))
+      throw new Error("Titel oder Projekt-Nr angeben");
+    let neu = null;
+    await sSeriell(PROJEKTE_KEY, async () => {
+      const alle = await sGet(PROJEKTE_KEY, []);
+      neu = { id: uid(), titel: clean(felder.titel), kunde: clean(felder.kunde),
+        pnr: clean(felder.pnr), shareId: clean(felder.shareId), sap: clean(felder.sap),
+        anrs: (felder.anrs || []).map(clean).filter(Boolean),
+        zeitraum: { von: felder.von || "", bis: felder.bis || "" },
+        budget: { gesamt: +felder.budget || 0 },
+        // Le SOLL en détail — tout einstellbar (n°108) : heures par code,
+        // prix par code (défaut = catalogue du Kunde), matériel, personnel.
+        preise: felder.preise || {}, sollStunden: felder.sollStunden || {},
+        sollMaterial: felder.sollMaterial || [], sollPersonal: felder.sollPersonal || "",
+        anforderungen: clean(felder.anforderungen), angelegt: new Date().toISOString(), von_wem: akteur };
+      await sSet(PROJEKTE_KEY, [...alle, neu]);
+    });
+    await logEreignis({ domaene: "projekte", aktion: "projekt_angelegt", akteur,
+      ref: { projektId: neu.id, kunde: neu.kunde, pnr: neu.pnr }, nachher: neu.titel || neu.pnr });
+    invalidiere();
+    return neu;
+  },
+
+  async aendern(id, patch, akteur) {
+    await sSeriell(PROJEKTE_KEY, async () => {
+      const alle = await sGet(PROJEKTE_KEY, []);
+      const i = alle.findIndex((p) => p.id === id);
+      if (i < 0) throw new Error("Projekt nicht gefunden");
+      alle[i] = { ...alle[i], ...patch, geaendert: new Date().toISOString() };
+      await sSet(PROJEKTE_KEY, alle);
+    });
+    await logEreignis({ domaene: "projekte", aktion: "projekt_geaendert", akteur,
+      ref: { projektId: id, felder: Object.keys(patch || {}) } });
+    invalidiere();
+  },
+
+  async loeschen(id, akteur, grund) {
+    if (!clean(grund)) throw new Error("Grund angeben — die Löschung wird protokolliert");
+    let titel = "";
+    await sSeriell(PROJEKTE_KEY, async () => {
+      const alle = await sGet(PROJEKTE_KEY, []);
+      const p = alle.find((x) => x.id === id);
+      titel = (p && (p.titel || p.pnr)) || id;
+      await sSet(PROJEKTE_KEY, alle.filter((x) => x.id !== id));
+    });
+    await logEreignis({ domaene: "projekte", aktion: "projekt_geloescht", akteur,
+      grund: clean(grund), ref: { projektId: id }, vorher: titel });
+    invalidiere();
+  },
+
+  // ---------- Le catalogue de prix PAR KUNDE ----------
+  async kataloge() { return await sGet(KATALOG_KEY, {}); },
+  async katalogSetzen(kunde, code, preis, akteur) {
+    const k = clean(kunde); if (!k) throw new Error("Kunde angeben");
+    await sSeriell(KATALOG_KEY, async () => {
+      const alle = await sGet(KATALOG_KEY, {});
+      const eintrag = { ...(alle[k] || {}) };
+      if (preis === "" || preis == null) delete eintrag[code]; else eintrag[code] = +preis;
+      await sSet(KATALOG_KEY, { ...alle, [k]: eintrag });
+    });
+    await logEreignis({ domaene: "projekte", aktion: "katalog_preis", akteur,
+      ref: { kunde: k, funktion: code }, nachher: String(preis) });
+    invalidiere();
+  },
+
+  // ---------- Nachträge : le circuit ----------
+  async nachtraege() { return await sGet(NACHTRAG_KEY, []); },
+
+  /** Erfassen — depuis un candidat de la machine OU librement. */
+  async nachtragErfassen({ projektId, ref = null, typ = "frei", betreff, menge = 0, einheit = "",
+    betrag = 0, begruendung = "", dateien = [] }, akteur) {
+    if (!projektId) throw new Error("Projekt fehlt");
+    if (!clean(betreff)) throw new Error("Betreff angeben");
+    let neu = null;
+    await sSeriell(NACHTRAG_KEY, async () => {
+      const alle = await sGet(NACHTRAG_KEY, []);
+      neu = { id: uid(), projektId, nr: naechsteNachtragNr(alle, projektId),
+        ref, typ, typLabel: NACHTRAG_TYP[typ] || typ, betreff: clean(betreff),
+        menge: +menge || 0, einheit, betrag: Math.round((+betrag || 0) * 100) / 100,
+        begruendung: clean(begruendung), dateien: dateien || [],
+        status: "erfasst", erfasstVon: akteur, ts: new Date().toISOString(), verlauf: [] };
+      await sSet(NACHTRAG_KEY, [...alle, neu]);
+    });
+    await logEreignis({ domaene: "projekte", aktion: "nachtrag_erfasst", akteur,
+      ref: { projektId, nachtragId: neu.id, nr: neu.nr, typ }, nachher: neu.betreff });
+    invalidiere();
+    return neu;
+  },
+
+  /** Le circuit : erfasst → eingereicht → genehmigt/abgelehnt → abgerechnet. */
+  async nachtragStatus(id, status, akteur, notiz = "") {
+    if (!NACHTRAG_STATUS.includes(status)) throw new Error("Unbekannter Status");
+    let n = null;
+    await sSeriell(NACHTRAG_KEY, async () => {
+      const alle = await sGet(NACHTRAG_KEY, []);
+      const i = alle.findIndex((x) => x.id === id);
+      if (i < 0) throw new Error("Nachtrag nicht gefunden");
+      const alt = alle[i].status;
+      const erlaubt = { erfasst: ["eingereicht"], eingereicht: ["genehmigt", "abgelehnt", "erfasst"],
+        genehmigt: ["abgerechnet"], abgelehnt: ["erfasst"], abgerechnet: [] };
+      if (!(erlaubt[alt] || []).includes(status))
+        throw new Error(`Von „${alt}“ nicht nach „${status}“ — der Kreislauf gilt`);
+      n = { ...alle[i], status, [status + "Ts"]: new Date().toISOString(),
+        verlauf: [...(alle[i].verlauf || []), { von: alt, nach: status, akteur, notiz: clean(notiz), ts: new Date().toISOString() }] };
+      alle[i] = n;
+      await sSet(NACHTRAG_KEY, alle);
+    });
+    await logEreignis({ domaene: "projekte", aktion: "nachtrag_" + status, akteur,
+      vorher: undefined, nachher: status, grund: clean(notiz) || undefined,
+      ref: { nachtragId: id, nr: n.nr, projektId: n.projektId, betrag: n.betrag } });
+    // La cloche : eingereicht → la GF sait ; la décision → le Projektmanager sait.
+    if (status === "eingereicht")
+      melde({ an: "dispo:chefin", typ: "nachtrag_eingereicht", prioritaet: "wichtig",
+        id: "nt-ein:" + id, titel: "Nachtrag eingereicht: " + n.nr,
+        text: `${n.betreff} · ${n.betrag} €`, ziel: { view: "projekte" } });
+    if (status === "genehmigt" || status === "abgelehnt")
+      melde({ an: "dispo:projektmanager", typ: "nachtrag_entschieden",
+        prioritaet: status === "genehmigt" ? "wichtig" : "info",
+        id: "nt-ent:" + id, titel: `Nachtrag ${n.nr} ${status}`,
+        text: `${n.betreff} · ${n.betrag} €`, ziel: { view: "projekte" } });
+    invalidiere();
+    return n;
+  },
+};

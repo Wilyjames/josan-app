@@ -1265,6 +1265,33 @@ Lohn (automatisch)→Konditionen pour ÜZ/NZ/SZ/FZ % ; →Büro pour Fixgehalt/S
    (weekEinsaetze) et s'affichent dans le BAUSTELLEN-POSTFACH — la
    Rechnung s'écrit sans chercher les numéros.]
 
+## 05.08.2026 — Le module Projekte & Nachträge, le profil Projektmanager
+
+« reflechissons ensemble sur le concept..je veux implementer un systeme de Nachtrag. dans le nouveau module a implementer lesbaustelle doivent se classer par kunde , par projetnr , par Anummer etc. le classement sefera de kw a kw. par mois , par ans.  au debut de chaque projet on doit pouvoir einstellen le budget prevue pour le projet mis par le kunde. on doit pouvoir einstellen tout ces anforderung en terme de materiel , de prix par fonction , de nombre d heures bref tout les exigences du maßnahme. Le but c est de pouvoir suivre le projets etape par etape et de calculer les nachtrag..aide moi stp a bien huiler le concept..et je n aimerais pas que l übersicht des  baustelle dans le projetkt soit tres enorme comme ca que le übersicht soit optimiser » (05.08.2026)
+
+« quand il ya leausfallschicht ca coupe tjrs...oui il faut un document exportable de l app..c estun nouveau Profil que tu appelera Projetkmanager. lesmontant sont global et ensuite detailler par fonction , mteriel , personnel , nombre d heure par fonction bref ect..on doit pouvoir tout einstellen en detail. oui  Je recommande le catalogue par Kunde + ajustable par projet. » (05.08.2026)
+
+[→ (108) PROJEKTE & NACHTRÄGE — LE MODULE, LE PROFIL, LE CONCEPT ACTÉ.
+   (1) NOUVEAU PROFIL « PROJEKTMANAGER » — il porte le module.
+   (2) LE PROJEKT (Maßnahme) : Kunde + Projekt-Nr (+ Share-ID/SAP pour
+   FWD) + A-Nummern — les Baustellen s'y rattachent par leurs numéros
+   (n°107), classement KW par KW, par mois, par an.
+   (3) LE SOLL, tout einstellbar EN DÉTAIL : budget GLOBAL posé par le
+   Kunde PUIS détaillé — prix par fonction, heures par fonction,
+   matériel, personnel, exigences libres du Maßnahme. Prix : CATALOGUE
+   PAR KUNDE, ajustable par projet.
+   (4) LE IST vient du plan (zéro double saisie), valorisé au tableau
+   de prix → budget consommé, Soll/Ist par période.
+   (5) NACHTRÄGE : candidats détectés par la machine (heures dépassées,
+   fonction hors devis, matériel au-delà, hors Zeitraum, budget 80/100 %),
+   AUSFALLSCHICHT BEZAHLT = TOUJOURS candidate ; circuit humain
+   erfasst → eingereicht → genehmigt/abgelehnt → abgerechnet ;
+   DOCUMENT EXPORTABLE de l'app (PDF avec tous les numéros) ;
+   genehmigt remonte dans l'Erlös du Statistikers.
+   (6) ÜBERSICHT OPTIMISÉE, jamais énorme : cartes projets → tableau
+   par PÉRIODE (pas de liste de Baustellen) → une KW dépliée montre ses
+   Baustellen avec lien vers le Postfach existant.]
+
 [→ (69) MITARBEITERVERLAUF-PDF — REPROCHE PUIS RÉTRACTATION.
    Wilfrid a d'abord reproché que le PDF du Mitarbeiterverlaufs sorte
    encore sur l'ancien gabarit, puis a RETIRÉ sa remarque : « c'était

@@ -104,6 +104,7 @@ const StellungnahmeBereich=faul(()=>import("../modules/notation/components/Stell
 const DiagnoseView=faul(()=>import("../modules/diagnose/components/DiagnoseView.jsx"));
 const VerlaufView=faul(()=>import("../modules/verlauf/components/VerlaufView.jsx")); // n°99
 const AbwesenheitenView=faul(()=>import("../modules/abwesenheit/components/AbwesenheitenView.jsx")); // n°103
+const ProjekteBereich=faul(()=>import("../modules/projekte/components/ProjekteBereich.jsx")); // n°108
 const SonstigeAntraegeBereich=faul(()=>import("../modules/antraege/components/SonstigeAntraegeBereich.jsx"));
 const MaSonstigeAntraege=faul(()=>import("../modules/antraege/components/MaSonstigeAntraege.jsx"));
 const SchwarzesBrett=faul(()=>import("../modules/anschlaege/components/SchwarzesBrett.jsx"));
@@ -992,6 +993,8 @@ const NAVG=[
  // l'Administrator, la Geschäftsführung et le chef d'équipe (Wortlaut
  // principal). Les traces existaient depuis le Bloc 2 ; il leur manquait
  // un écran. Le groupe n'apparaît que pour ces trois profils (allow).
+ // n°108 : le Projektmanagement — Projekte je Kunde/Nummern, Soll/Ist, Nachträge.
+ ["PROJEKTMANAGEMENT",[["projekte","Projekte & Nachträge",I.chart]]],
  ["PROTOKOLL",[["verlauf","Verlauf (wer hat was getan)",I.doc]]],
  ["SYSTEM",[["diagnose","System-Health",I.alert]]],
  ["TEAM",[["konto","Mein Konto",I.user],["showroom","Showroom",I.chat]]]];
@@ -1295,6 +1298,8 @@ function Dispo(props){
         {/* n°99 : le journal global — lecture seule, filtres, archives, CSV.
             La garde `allow` (roles.js) le réserve à Admin/GF/Teamleiter. */}
         {view==="verlauf"&&<VerlaufView toast={props.toast}/>}
+        {/* n°108 : Projekte & Nachträge — le Projektmanager (et la direction). */}
+        {view==="projekte"&&<ProjekteBereich data={data} drole={drole} toast={props.toast}/>}
         {view==="stamm"&&<Stammdaten {...props} onExport={props.onExport} onImport={props.onImport}/>}
         {/* P5 : profil Fuhrpark — SÉPARÉ de Kraftstoff (Wortlaut 17.07/18.07),
             six menus détaillés dans un seul composant routé par `view` :

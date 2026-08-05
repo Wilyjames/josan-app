@@ -3221,6 +3221,25 @@ img,svg,canvas,video{max-width:100%;height:auto}
 [data-theme=dark] .klr-dialog.antwort{background:rgba(60,101,152,.16)}
 [data-theme=dark] .klr-dialog.fertig{background:rgba(62,122,76,.16)}
 
+/* -- PROJEKTE & NACHTRÄGE (n°108) : cartes cliquables, barre de budget
+      à trois humeurs, onglets KW/Monat/Jahr, lignes Baustellen dépliées. -- */
+.pj-karte{cursor:pointer;transition:transform .15s,box-shadow .15s}
+.pj-karte:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(13,18,28,.10)}
+.pj-balken{position:relative;height:22px;border-radius:999px;background:${C.lineSoft};overflow:hidden;margin-top:8px;min-width:180px}
+.pj-fuell{position:absolute;top:0;bottom:0;left:0;border-radius:999px;transition:width .3s}
+.pj-fuell.ok{background:linear-gradient(90deg,${C.greenSoft},${C.green})}
+.pj-fuell.warnung{background:linear-gradient(90deg,${C.amberSoft},${C.amber})}
+.pj-fuell.ueber{background:linear-gradient(90deg,${C.redSoft},${C.red})}
+.pj-balken-t{position:relative;z-index:1;font-size:11px;font-weight:800;line-height:22px;padding-left:10px;color:${C.ink}}
+[data-theme=dark] .pj-balken{background:#1B222D}
+[data-theme=dark] .pj-balken-t{color:#E7EDF5}
+.pj-tabs{display:flex;gap:4px;padding:0 10px}
+.pj-tabs button{background:transparent;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:8px;padding:5px 12px;font-weight:800;font-size:11.5px;cursor:pointer}
+.pj-tabs button.on{background:${C.prim};border-color:${C.prim};color:#221A08}
+.pj-bst td{background:${C.paper};font-size:12px}
+[data-theme=dark] .pj-bst td{background:#10151D}
+@media(max-width:640px){.pj-tabs{width:100%;justify-content:flex-end;padding:6px 10px}}
+
 /* -- MOBILE : tout ce qui précède s'empile proprement. -- */
 @media(max-width:640px){
   .fgrid{grid-template-columns:1fr 1fr}

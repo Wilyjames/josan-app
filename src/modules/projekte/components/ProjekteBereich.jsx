@@ -1,0 +1,371 @@
+// ============================================================
+//  PROJEKTE & NACHTRÄGE — l'écran du Projektmanagers (n°108).
+//  TROIS ÉTAGES, jamais énorme (exigence explicite) :
+//   1 · cartes projets (Kunde · Projekt-Nr · barre de budget · Ampel) ;
+//   2 · dans un projet : tableau par PÉRIODE (KW / Monat / Jahr) —
+//       pas de liste de Baustellen ;
+//   3 · une période DÉPLIÉE montre ses Baustellen (lien Postfach).
+//  Le SOLL est einstellbar en détail (budget global, prix par fonction —
+//  catalogue par Kunde en défaut —, heures par fonction, matériel,
+//  personnel, exigences). Les candidats Nachtrag sortent pré-chiffrés ;
+//  l'homme erfasst, reicht ein, la décision du Kunde s'enregistre.
+// ============================================================
+import { Fragment, useMemo, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { tt } from "../../../i18n.js";
+import { euro } from "../../../lib/format.js";
+import { FUNKTIONEN } from "../../../lib/woche.js";
+import { projekteRepository, PROJEKTE_QK } from "../repository.js";
+import {
+  projektIst, budgetStand, nachtragKandidaten, unbekannteNummern, fnCode,
+} from "../logic.js";
+
+const CODES = FUNKTIONEN.map(fnCode);
+const STATUS_FARBE = { erfasst: "slate", eingereicht: "amber", genehmigt: "green", abgelehnt: "red", abgerechnet: "blue" };
+const AKTION_LABEL = { eingereicht: "einreichen", genehmigt: "genehmigt (Kunde)", abgelehnt: "abgelehnt (Kunde)", abgerechnet: "abgerechnet", erfasst: "zurück zu erfasst" };
+
+/** La barre de budget — verte, ambre à 80 %, rouge au-delà de 100 %. */
+function BudgetBalken({ stand }) {
+  if (!stand.gesamt) return <span className="fns">{tt("Kein Budget gesetzt")}</span>;
+  const pct = Math.min(100, Math.round((stand.quote || 0) * 100));
+  return (
+    <div className="pj-balken" title={`${euro(stand.verbraucht)} / ${euro(stand.gesamt)}`}>
+      <div className={"pj-fuell " + stand.stufe} style={{ width: pct + "%" }} />
+      <span className="pj-balken-t">{pct} % · {tt("Rest")}: {euro(stand.rest)}</span>
+    </div>
+  );
+}
+
+export default function ProjekteBereich({ data, drole, toast }) {
+  const weeks = useMemo(() => (data && data.weeks) || [], [data]);
+  const akteur = drole === "master" ? "Administrator" : drole === "chefin" ? "Geschäftsführung" : "Projektmanager";
+  const darfSchreiben = ["master", "chefin", "teamleiter", "projektmanager"].includes(drole);
+
+  const q = useQuery({ queryKey: PROJEKTE_QK, queryFn: async () => ({
+    projekte: await projekteRepository.liste(),
+    nachtraege: await projekteRepository.nachtraege(),
+    kataloge: await projekteRepository.kataloge(),
+  }) });
+  const projekte = useMemo(() => (q.data && q.data.projekte) || [], [q.data]);
+  const nachtraege = useMemo(() => (q.data && q.data.nachtraege) || [], [q.data]);
+  const kataloge = useMemo(() => (q.data && q.data.kataloge) || {}, [q.data]);
+
+  const [offenId, setOffenId] = useState(null);
+  const [ansicht, setAnsicht] = useState("kw");
+  const [aufgeklappt, setAufgeklappt] = useState(null); // clé de période dépliée
+  const [neuOffen, setNeuOffen] = useState(false);
+  const [form, setForm] = useState({ titel: "", kunde: "", pnr: "", shareId: "", sap: "", anrs: "", von: "", bis: "", budget: "" });
+  const [katalogKunde, setKatalogKunde] = useState("");
+  const [begruendung, setBegruendung] = useState({}); // ref -> texte
+
+  const projekt = projekte.find((p) => p.id === offenId) || null;
+  const katalog = useMemo(() => projekt ? (kataloge[projekt.kunde] || {}) : {}, [projekt, kataloge]);
+  const ist = useMemo(() => projekt ? projektIst({ weeks, projekt, katalogKunde: katalog }) : null,
+    [weeks, projekt, katalog]);
+  const stand = useMemo(() => projekt ? budgetStand(projekt, ist) : null, [projekt, ist]);
+  const kandidaten = useMemo(() => projekt
+    ? nachtragKandidaten({ projekt, ist, katalogKunde: katalog, vorhandene: nachtraege }) : [],
+    [projekt, ist, katalog, nachtraege]);
+  const projektNachtraege = useMemo(() => nachtraege.filter((n) => projekt && n.projektId === projekt.id)
+    .sort((a, b) => String(b.ts).localeCompare(String(a.ts))), [nachtraege, projekt]);
+  const vorschlaege = useMemo(() => unbekannteNummern({ weeks, projekte }), [weeks, projekte]);
+  const kunden = useMemo(() => [...new Set([...Object.keys(kataloge), ...projekte.map((p) => p.kunde)].filter(Boolean))].sort(), [kataloge, projekte]);
+
+  const anlegen = async (vor) => {
+    try {
+      const f = vor ? { titel: vor.baustelle || "", kunde: vor.kunde || "", pnr: vor.pnr || "",
+        anrs: vor.anr ? [vor.anr] : [] } : { ...form, anrs: form.anrs.split(",").map((x) => x.trim()).filter(Boolean) };
+      const neu = await projekteRepository.anlegen(f, akteur);
+      setNeuOffen(false); setForm({ titel: "", kunde: "", pnr: "", shareId: "", sap: "", anrs: "", von: "", bis: "", budget: "" });
+      setOffenId(neu.id);
+      toast && toast(tt("Projekt angelegt ✓"));
+    } catch (e) { toast && toast(e.message, "err"); }
+  };
+  const sollSetzen = async (patch) => {
+    try { await projekteRepository.aendern(projekt.id, patch, akteur); }
+    catch (e) { toast && toast(e.message, "err"); }
+  };
+  const erfassen = async (k) => {
+    try {
+      await projekteRepository.nachtragErfassen({ projektId: projekt.id, ref: k.ref, typ: k.typ,
+        betreff: k.betreff, menge: k.menge, einheit: k.einheit, betrag: k.betrag,
+        begruendung: begruendung[k.ref] || "" }, akteur);
+      toast && toast(tt("Nachtrag erfasst ✓"));
+    } catch (e) { toast && toast(e.message, "err"); }
+  };
+  const statusSetzen = async (n, status) => {
+    try { await projekteRepository.nachtragStatus(n.id, status, akteur); toast && toast(tt("Gespeichert ✓")); }
+    catch (e) { toast && toast(e.message, "err"); }
+  };
+  const pdf = async (n) => {
+    try {
+      const { nachtragDokument } = await import("../export.js");
+      const { erzeugePremiumPdf } = await import("../../../lib/export/pdf.js");
+      await erzeugePremiumPdf(nachtragDokument({ projekt, nachtrag: n }));
+      toast && toast(tt("PDF exportiert"));
+    } catch (e) { toast && toast(e.message || tt("Export fehlgeschlagen"), "err"); }
+  };
+  const projektPdf = async () => {
+    try {
+      const { projektDokument } = await import("../export.js");
+      const { erzeugePremiumPdf } = await import("../../../lib/export/pdf.js");
+      await erzeugePremiumPdf(projektDokument({ projekt, ist, budget: stand, ansicht }));
+      toast && toast(tt("PDF exportiert"));
+    } catch (e) { toast && toast(e.message || tt("Export fehlgeschlagen"), "err"); }
+  };
+
+  // ============ ÉTAGE 1 — les cartes projets ============
+  if (!projekt) return (
+    <div className="kf-lt stk">
+      <section className="sec">
+        <div className="sec-h"><span className="sec-n">📁</span>
+          <span className="sec-t">{tt("PROJEKTE & NACHTRÄGE")} ({projekte.length})</span>
+          <span className="grow" />
+          {darfSchreiben && <button className="btn-ghost sm no-print" style={{ margin: "0 10px" }}
+            onClick={() => setNeuOffen(!neuOffen)}>➕ {tt("Neues Projekt")}</button>}
+        </div>
+        <div className="sec-b">
+          <div className="hint">{tt("Jedes Projekt (Maßnahme) sammelt seine Baustellen über die Nummern des Kastens — Projekt-Nr. zuerst, sonst A-Nummer. Budget & Soll werden am Anfang eingestellt; das Ist kommt aus dem Plan, KW für KW. Abweichungen werden zu Nachtrags-Kandidaten — erfasst, eingereicht, entschieden, abgerechnet.")}</div>
+          {neuOffen && <div className="fgrid no-print" style={{ marginTop: 10 }}>
+            <label>{tt("Titel (Maßnahme)")}
+              <input className="inp" value={form.titel} onChange={(e) => setForm({ ...form, titel: e.target.value })} /></label>
+            <label>{tt("Kunde")}
+              <input className="inp" list="pj-kunden" value={form.kunde} onChange={(e) => setForm({ ...form, kunde: e.target.value })} /></label>
+            <datalist id="pj-kunden">{kunden.map((k) => <option key={k} value={k} />)}</datalist>
+            <label>{tt("Projekt-Nr.")}
+              <input className="inp" value={form.pnr} onChange={(e) => setForm({ ...form, pnr: e.target.value })} /></label>
+            <label>{tt("A-Nummern (Komma)")}
+              <input className="inp" value={form.anrs} onChange={(e) => setForm({ ...form, anrs: e.target.value })} /></label>
+            <label>{tt("Share-ID (FWD)")}
+              <input className="inp" value={form.shareId} onChange={(e) => setForm({ ...form, shareId: e.target.value })} /></label>
+            <label>{tt("SAP-Nr. (FWD)")}
+              <input className="inp" value={form.sap} onChange={(e) => setForm({ ...form, sap: e.target.value })} /></label>
+            <label>{tt("von")}
+              <input className="inp" type="date" value={form.von} onChange={(e) => setForm({ ...form, von: e.target.value })} /></label>
+            <label>{tt("bis")}
+              <input className="inp" type="date" value={form.bis} onChange={(e) => setForm({ ...form, bis: e.target.value })} /></label>
+            <label>{tt("Budget (€, vom Kunden)")}
+              <input className="inp" type="number" value={form.budget} onChange={(e) => setForm({ ...form, budget: e.target.value })} /></label>
+            <div className="fakt">
+              <button className="btn-ghost sm" onClick={() => setNeuOffen(false)}>{tt("Abbrechen")}</button>
+              <button className="btn-prim" style={{ width: "auto" }} onClick={() => anlegen(null)}>{tt("Anlegen")}</button>
+            </div>
+          </div>}
+          {!projekte.length && !neuOffen &&
+            <div className="hint" style={{ marginTop: 8 }}>{tt("Noch kein Projekt — oben anlegen, oder unten aus den Nummern des Plans übernehmen.")}</div>}
+          {projekte.map((p) => {
+            const pIst = projektIst({ weeks, projekt: p, katalogKunde: kataloge[p.kunde] || {} });
+            const pStand = budgetStand(p, pIst);
+            const offenN = nachtraege.filter((n) => n.projektId === p.id && ["erfasst", "eingereicht"].includes(n.status)).length;
+            const genehmigtEur = nachtraege.filter((n) => n.projektId === p.id && ["genehmigt", "abgerechnet"].includes(n.status))
+              .reduce((s, n) => s + (n.betrag || 0), 0);
+            return (
+              <div key={p.id} className="uk-karte pj-karte" onClick={() => setOffenId(p.id)} role="button" tabIndex={0}
+                onKeyDown={(e) => e.key === "Enter" && setOffenId(p.id)}>
+                <div className="uk-kopf">
+                  <b className="uk-name">📁 {p.titel || p.pnr || "—"}</b>
+                  {p.kunde && <span className="wchip blue">{p.kunde}</span>}
+                  {p.pnr && <span className="wchip slate">📋 {p.pnr}</span>}
+                  {offenN > 0 && <span className="wchip amber">⚖ {offenN} {tt("Nachtrag offen")}</span>}
+                  {genehmigtEur > 0 && <span className="wchip green">✓ {euro(genehmigtEur)} {tt("genehmigt")}</span>}
+                  <span className="grow" />
+                  <span className="fns tnum">{pIst.schichten} {tt("Schichten")} · {pIst.gesamtStunden.toFixed(1)} h</span>
+                </div>
+                <BudgetBalken stand={pStand} />
+              </div>);
+          })}
+          {vorschlaege.length > 0 && <>
+            <div className="hint" style={{ marginTop: 12 }}>💡 {tt("Nummern im Plan OHNE Projekt — übernehmen legt das Projekt an (nichts geschieht automatisch):")}</div>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+              {vorschlaege.slice(0, 8).map((v, i) => (
+                <button key={i} className="btn-ghost sm" onClick={() => darfSchreiben && anlegen(v)}>
+                  ➕ {v.pnr ? "📋 " + v.pnr : "A-Nr " + v.anr}{v.kunde ? ` · ${v.kunde}` : ""}</button>))}
+            </div>
+          </>}
+          {/* Le catalogue de prix PAR KUNDE — le défaut de chaque projet. */}
+          <div className="uk-karte no-print" style={{ marginTop: 14 }}>
+            <div className="uk-kopf"><b className="uk-name">💶 {tt("Preiskatalog je Kunde (€/h Verkauf)")}</b>
+              <input className="inp" list="pj-kunden" style={{ maxWidth: 220 }} placeholder={tt("Kunde wählen/tippen …")}
+                value={katalogKunde} onChange={(e) => setKatalogKunde(e.target.value)} />
+            </div>
+            {katalogKunde && <div className="table-scroll" style={{ marginTop: 8 }}>
+              <table className="tbl"><thead><tr>{CODES.map((c) => <th key={c} className="r">{c}</th>)}</tr></thead>
+                <tbody><tr>{CODES.map((c) => (
+                  <td key={c} className="r"><input className="inp cell" type="number" step="0.5" style={{ width: 74 }}
+                    value={(kataloge[katalogKunde.trim()] || {})[c] ?? ""} placeholder="—" disabled={!darfSchreiben}
+                    onChange={(e) => projekteRepository.katalogSetzen(katalogKunde.trim(), c, e.target.value, akteur)
+                      .catch((err) => toast && toast(err.message, "err"))} /></td>))}
+                </tr></tbody></table>
+            </div>}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+
+  // ============ ÉTAGE 2 — UN projet ============
+  const perioden = (ist.perioden[ansicht] || []);
+  return (
+    <div className="kf-lt stk">
+      <section className="sec">
+        <div className="sec-h"><span className="sec-n">📁</span>
+          <span className="sec-t">{projekt.titel || projekt.pnr}</span>
+          <span className="grow" />
+          <button className="btn-ghost sm no-print" style={{ margin: "0 6px" }} onClick={projektPdf}>📄 {tt("PDF")}</button>
+          <button className="btn-ghost sm no-print" style={{ marginRight: 10 }} onClick={() => { setOffenId(null); setAufgeklappt(null); }}>← {tt("Alle Projekte")}</button>
+        </div>
+        <div className="sec-b">
+          <div className="uk-fakten">
+            {projekt.kunde && <span>💼 {projekt.kunde}</span>}
+            {projekt.pnr && <span>📋 {tt("Projekt")}: {projekt.pnr}</span>}
+            {projekt.shareId && <span>{tt("🔗 Share-ID:")} {projekt.shareId}</span>}
+            {projekt.sap && <span>{tt("🗂 SAP:")} {projekt.sap}</span>}
+            {(projekt.anrs || []).length > 0 && <span>{tt("A-Nr:")} {projekt.anrs.join(", ")}</span>}
+            {(projekt.zeitraum && (projekt.zeitraum.von || projekt.zeitraum.bis)) &&
+              <span>📆 {projekt.zeitraum.von || "…"} → {projekt.zeitraum.bis || "…"}</span>}
+          </div>
+          <div style={{ marginTop: 8 }}><BudgetBalken stand={stand} /></div>
+        </div>
+      </section>
+
+      {/* ---- LE SOLL, einstellbar en détail ---- */}
+      <section className="sec">
+        <div className="sec-h"><span className="sec-n">🎯</span><span className="sec-t">{tt("SOLL — WAS DER KUNDE BESTELLT HAT")}</span></div>
+        <div className="sec-b">
+          <div className="fgrid no-print">
+            <label>{tt("Budget (€, vom Kunden)")}
+              <input className="inp" type="number" defaultValue={(projekt.budget || {}).gesamt || ""} disabled={!darfSchreiben}
+                onBlur={(e) => sollSetzen({ budget: { ...(projekt.budget || {}), gesamt: +e.target.value || 0 } })} /></label>
+            <label>{tt("Personal (Soll, frei)")}
+              <input className="inp" defaultValue={projekt.sollPersonal || ""} disabled={!darfSchreiben}
+                onBlur={(e) => sollSetzen({ sollPersonal: e.target.value })} /></label>
+            <label className="f2">{tt("Anforderungen der Maßnahme (frei)")}
+              <input className="inp" defaultValue={projekt.anforderungen || ""} disabled={!darfSchreiben}
+                onBlur={(e) => sollSetzen({ anforderungen: e.target.value })} /></label>
+          </div>
+          <div className="hint" style={{ marginTop: 8 }}>{tt("Je Funktion: Soll-Stunden und Verkaufspreis. Leerer Preis = Katalog des Kunden.")}</div>
+          <div className="table-scroll">
+            <table className="tbl"><thead><tr><th /> {CODES.map((c) => <th key={c} className="r">{c}</th>)}</tr></thead>
+              <tbody>
+                <tr><td className="b">{tt("Soll (h)")}</td>{CODES.map((c) => (
+                  <td key={c} className="r"><input className="inp cell" type="number" style={{ width: 68 }} disabled={!darfSchreiben}
+                    defaultValue={(projekt.sollStunden || {})[c] ?? ""} placeholder="—"
+                    onBlur={(e) => sollSetzen({ sollStunden: { ...(projekt.sollStunden || {}), [c]: e.target.value === "" ? undefined : +e.target.value } })} /></td>))}</tr>
+                <tr><td className="b">{tt("Preis €/h")}</td>{CODES.map((c) => (
+                  <td key={c} className="r"><input className="inp cell" type="number" step="0.5" style={{ width: 68 }} disabled={!darfSchreiben}
+                    defaultValue={(projekt.preise || {})[c] ?? ""} placeholder={katalog[c] != null ? String(katalog[c]) : "—"}
+                    onBlur={(e) => sollSetzen({ preise: { ...(projekt.preise || {}), [c]: e.target.value === "" ? undefined : +e.target.value } })} /></td>))}</tr>
+                <tr><td className="b">{tt("Ist (h)")}</td>{CODES.map((c) => (
+                  <td key={c} className={"r tnum" + (((projekt.sollStunden || {})[c] != null && (ist.stunden[c] || 0) > +(projekt.sollStunden || {})[c]) ? " b" : "")}
+                    style={((projekt.sollStunden || {})[c] != null && (ist.stunden[c] || 0) > +(projekt.sollStunden || {})[c]) ? { color: "#A2332F" } : undefined}>
+                    {ist.stunden[c] ? ist.stunden[c].toFixed(1) : "·"}</td>))}</tr>
+              </tbody></table>
+          </div>
+          <div className="fgrid no-print" style={{ marginTop: 8 }}>
+            <label className="f2">{tt("Material (Soll) — Name: Menge, Komma-getrennt (z. B. ATWS: 4, Funkgerät: 8)")}
+              <input className="inp" disabled={!darfSchreiben}
+                defaultValue={(projekt.sollMaterial || []).map((m) => `${m.name}: ${m.menge}`).join(", ")}
+                onBlur={(e) => sollSetzen({ sollMaterial: e.target.value.split(",").map((x) => {
+                  const [name, menge] = x.split(":"); return { name: (name || "").trim(), menge: +(menge || 0) };
+                }).filter((m) => m.name) })} /></label>
+          </div>
+        </div>
+      </section>
+
+      {/* ---- ÉTAGE 2/3 : le tableau par période, dépliable ---- */}
+      <section className="sec">
+        <div className="sec-h"><span className="sec-n">📈</span>
+          <span className="sec-t">{tt("VERLAUF")} — {ist.schichten} {tt("Schichten")} · {ist.gesamtStunden.toFixed(1)} {tt("h ·")} {euro(ist.verbraucht)}</span>
+          <span className="grow" />
+          <div className="pj-tabs no-print">
+            {[["kw", "KW"], ["monat", tt("Monat")], ["jahr", tt("Jahr")]].map(([k, l]) => (
+              <button key={k} className={ansicht === k ? "on" : ""} onClick={() => { setAnsicht(k); setAufgeklappt(null); }}>{l}</button>))}
+          </div>
+        </div>
+        <div className="sec-b">
+          {!perioden.length && <div className="hint">{tt("Noch kein Einsatz trägt die Nummern dieses Projekts.")}</div>}
+          {!!perioden.length && <div className="table-scroll">
+            <table className="tbl"><thead><tr>
+              <th>{tt("Zeitraum")}</th><th className="r">{tt("Schichten")}</th>
+              <th className="r">{tt("Stunden")}</th><th className="r">{tt("Verbraucht")}</th><th className="c no-print" /></tr></thead>
+              <tbody>{perioden.map((z) => (<Fragment key={z.key}>
+                <tr>
+                  <td className="b">{z.label}</td>
+                  <td className="r tnum">{z.schichten}</td>
+                  <td className="r tnum">{z.stunden.toFixed(1)}</td>
+                  <td className="r tnum">{euro(z.verbraucht)}</td>
+                  <td className="c no-print"><button className="linkbtn"
+                    onClick={() => setAufgeklappt(aufgeklappt === z.key ? null : z.key)}>
+                    {aufgeklappt === z.key ? "▾ " + tt("zu") : "▸ " + z.baustellen.length + " " + tt("Baustellen")}</button></td>
+                </tr>
+                {aufgeklappt === z.key && z.baustellen.map((bst) => (
+                  <tr key={bst.key} className="pj-bst">
+                    <td colSpan={5}>
+                      <span className="fns">🛠 {bst.titel}{bst.anr ? ` · A-Nr ${bst.anr}` : ""}{bst.pnr ? ` · 📋 ${bst.pnr}` : ""} · {bst.weekTag}</span>
+                    </td>
+                  </tr>))}
+              </Fragment>))}</tbody></table>
+          </div>}
+        </div>
+      </section>
+
+      {/* ---- Les CANDIDATS de la machine ---- */}
+      <section className="sec">
+        <div className="sec-h"><span className="sec-n">💡</span>
+          <span className="sec-t">{tt("NACHTRAG-KANDIDATEN — DIE MASCHINE ERKENNT, DER MENSCH ENTSCHEIDET")} ({kandidaten.length})</span></div>
+        <div className="sec-b">
+          {!kandidaten.length && <div className="hint">{tt("Nichts über dem Soll — alles im Rahmen.")}</div>}
+          {kandidaten.map((k) => (
+            <div key={k.ref} className="uk-karte">
+              <div className="uk-kopf">
+                <span className="wchip amber">{tt(k.typLabel)}</span>
+                <b className="uk-name" style={{ fontSize: 13 }}>{k.betreff}</b>
+                <span className="grow" />
+                {k.betrag > 0 && <b className="tnum">{euro(k.betrag)}</b>}
+              </div>
+              {darfSchreiben && <div className="fgrid no-print" style={{ marginTop: 6 }}>
+                <label className="f2">{tt("Begründung (kommt ins Dokument)")}
+                  <input className="inp" value={begruendung[k.ref] || ""}
+                    onChange={(e) => setBegruendung({ ...begruendung, [k.ref]: e.target.value })} /></label>
+                <div className="fakt"><button className="btn-dark" onClick={() => erfassen(k)}>⚖ {tt("Als Nachtrag erfassen")}</button></div>
+              </div>}
+            </div>))}
+        </div>
+      </section>
+
+      {/* ---- Les Nachträge erfasst : le circuit + le PDF ---- */}
+      <section className="sec">
+        <div className="sec-h"><span className="sec-n">⚖</span>
+          <span className="sec-t">{tt("NACHTRÄGE")} ({projektNachtraege.length})</span></div>
+        <div className="sec-b">
+          {!projektNachtraege.length && <div className="hint">{tt("Noch keiner erfasst.")}</div>}
+          {projektNachtraege.map((n) => {
+            const naechste = { erfasst: ["eingereicht"], eingereicht: ["genehmigt", "abgelehnt"],
+              genehmigt: ["abgerechnet"], abgelehnt: ["erfasst"], abgerechnet: [] }[n.status] || [];
+            return (
+              <div key={n.id} className="uk-karte">
+                <div className="uk-kopf">
+                  <b className="uk-name">{n.nr}</b>
+                  <span className={"wchip " + (STATUS_FARBE[n.status] || "slate")}>{tt(n.status)}</span>
+                  <span className="fns">{tt(n.typLabel || n.typ)}</span>
+                  <span className="grow" />
+                  <b className="tnum">{euro(n.betrag)}</b>
+                </div>
+                <div className="uk-fakten">
+                  <span>{n.betreff}</span>
+                  {n.begruendung && <span>💬 {n.begruendung}</span>}
+                  {n.menge > 0 && <span>{n.menge} {n.einheit}</span>}
+                </div>
+                <div className="uk-akt no-print">
+                  <button className="btn-ghost sm" onClick={() => pdf(n)}>📄 {tt("PDF (für den Kunden)")}</button>
+                  {darfSchreiben && naechste.map((s) => (
+                    <button key={s} className="btn-ghost sm" onClick={() => statusSetzen(n, s)}>→ {tt(AKTION_LABEL[s] || s)}</button>))}
+                </div>
+              </div>);
+          })}
+          <div className="hint" style={{ marginTop: 8 }}>{tt("Genehmigte Nachträge zählen zum Erlös des Projekts — die Rentabilität des Statistikers wird wahr.")}</div>
+        </div>
+      </section>
+    </div>
+  );
+}
