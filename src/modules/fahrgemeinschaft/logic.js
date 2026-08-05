@@ -116,3 +116,101 @@ export function fahrtFehler(f) {
   if (f.plaetze != null && String(f.plaetze) !== "" && !(+f.plaetze >= 0)) return "Plätze: Zahl ≥ 0";
   return null;
 }
+
+
+// ============================================================
+//  n°113 — LA RECONNAISSANCE : l'app propose QUI peut covoiturer.
+//  Depuis le PLAN d'un jour donné : même Baustelle (ou Baustellen aux
+//  adresses PROCHES), heures compatibles (±60 min), et l'app montre qui
+//  habite la même zone (naehe PLZ/Ort sur l'adresse de départ). Les
+//  conducteurs candidats : voiture de SERVICE zugeordnet ou VOITURE
+//  PRIVÉE (privatAuto du Führerscheins). La machine propose — l'homme
+//  crée la Fahrt (n°34).
+// ============================================================
+import { weekEinsaetze } from "../../lib/woche.js";
+import { dayDate, isoDay } from "../../lib/dates.js";
+import { naehe } from "../../lib/geo.js";
+
+const minutenVon = (hhmm) => {
+  const m = String(hhmm || "").match(/^(\d{1,2})[:.](\d{2})/);
+  return m ? (+m[1] * 60 + +m[2]) : null;
+};
+
+export function planVorschlaege({ weeks = [], datumIso, mitarbeiter = [],
+  fuehrerscheine = {}, zuordnungen = [], baustellenAdr = {}, fahrten = [] } = {}) {
+  if (!datumIso) return [];
+  const maVon = new Map((mitarbeiter || []).map((m) => [norm(m.name), m]));
+  // 1 · les Einsätze du jour (non stornierts)
+  const tagesEinsaetze = [];
+  for (const w of weeks || []) for (const e of weekEinsaetze(w)) {
+    if (clean(e.status) === "Storniert") continue;
+    const d = dayDate(w.monday, e.tag);
+    if (!d || isoDay(d) !== datumIso) continue;
+    if (!clean(e.name)) continue;
+    tagesEinsaetze.push(e);
+  }
+  if (tagesEinsaetze.length < 2) return [];
+  // 2 · groupes par Baustelle, puis FUSION des Baustellen proches (adresses)
+  const je = new Map();
+  for (const e of tagesEinsaetze) {
+    const k = norm(e.baustelle) || "?";
+    if (!je.has(k)) je.set(k, { baustellen: new Set([clean(e.baustelle)]), eintraege: [] });
+    je.get(k).eintraege.push(e);
+  }
+  const gruppen = [...je.values()];
+  for (let i = 0; i < gruppen.length; i++) for (let j = gruppen.length - 1; j > i; j--) {
+    const a = [...gruppen[i].baustellen][0], b = [...gruppen[j].baustellen][0];
+    const adrA = baustellenAdr[a], adrB = baustellenAdr[b];
+    if (!adrA || !adrB) continue;
+    const n = naehe(adrA, adrB);
+    if (n.stufe === "nah" || n.stufe === "mittel") {
+      for (const bs of gruppen[j].baustellen) gruppen[i].baustellen.add(bs);
+      gruppen[i].eintraege.push(...gruppen[j].eintraege);
+      gruppen.splice(j, 1);
+    }
+  }
+  // 3 · dans chaque groupe : grappes d'heures compatibles (ecart <= 60 min)
+  const out = [];
+  for (const g of gruppen) {
+    const sortiert = g.eintraege
+      .map((e) => ({ e, min: minutenVon(e.von) }))
+      .sort((a, b) => (a.min ?? 9e9) - (b.min ?? 9e9));
+    let grappe = [];
+    const abschliessen = () => {
+      const personen = [...new Map(grappe.map((x) => [norm(x.e.name), x])).values()];
+      if (personen.length < 2) { grappe = []; return; }
+      const baustellen = [...g.baustellen];
+      // deja une Fahrt ce jour vers une de ces Baustellen ? -> pas de doublon
+      const schon = (fahrten || []).some((f) => f.datum === datumIso &&
+        baustellen.some((bs) => norm(f.baustelle) === norm(bs)));
+      if (schon) { grappe = []; return; }
+      const erster = maVon.get(norm(personen[0].e.name));
+      const mitglieder = personen.map(({ e }) => {
+        const m = maVon.get(norm(e.name));
+        const z = (m && m.start && erster && erster.start) ? naehe(m.start, erster.start) : { stufe: null };
+        return { name: e.name, maId: (m && m.id) || null, start: (m && m.start) || "",
+          zone: z.stufe, von: e.von || "", bis: e.bis || "", baustelle: e.baustelle };
+      });
+      const fahrer = mitglieder.map((p) => {
+        if (!p.maId) return null;
+        const dienst = (zuordnungen || []).find((z) => z.maId === p.maId && !z.ende);
+        const privat = !!((fuehrerscheine || {})[p.maId] || {}).privatAuto;
+        if (dienst) return { ...p, art: "dienst", fahrzeugId: dienst.fahrzeugId };
+        if (privat) return { ...p, art: "privat", fahrzeugId: "privat" };
+        return null;
+      }).filter(Boolean);
+      out.push({ datum: datumIso, baustellen, uhrzeit: personen[0].e.von || "",
+        mitglieder, fahrerKandidaten: fahrer,
+        gleicheZone: mitglieder.length > 1 && mitglieder.slice(1).every((p) => p.zone === "nah") });
+      grappe = [];
+    };
+    for (const x of sortiert) {
+      if (!grappe.length) { grappe.push(x); continue; }
+      const letzte = grappe[grappe.length - 1];
+      if (x.min != null && letzte.min != null && x.min - letzte.min <= 60) grappe.push(x);
+      else { abschliessen(); grappe.push(x); }
+    }
+    abschliessen();
+  }
+  return out.sort((a, b) => b.mitglieder.length - a.mitglieder.length);
+}

@@ -13,10 +13,13 @@
 //  Refuser est un choix légitime, pas un oubli : la dette reste alors entière
 //  et le Kraftstoff en est averti, avec le motif.
 // ============================================================
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { euro, tsLabel, clean } from "../../../lib/format.js";
 import { useLohnabzuege } from "../../kraftstoff/hooks.js";
+// n°114 : les VORSCHÜSSE retombent chez le Lohn — l'Übersicht à considérer.
+import { sonstigeAntraegeRepository } from "../../antraege/repository.js";
 
 const STATUS_CHIP = {
   vorgeschlagen: { klasse: "amber", ic: "⏳", label: "Wartet auf Entscheidung" },
@@ -91,8 +94,42 @@ function AbzugZeile({ l, bestaetigen, ablehnen, toast }) {
 export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche }) {
   const az = useLohnabzuege({ monat, bearbeiter });
   const summeOffen = az.offen.reduce((s, l) => s + (+l.betrag || 0), 0);
+  // n°114 : les Vorschüsse — le Lohn doit les considérer, les voici.
+  const vq = useQuery({ queryKey: ["sonstige", "lohn"], queryFn: () => sonstigeAntraegeRepository.liste() });
+  const vorschuesse = useMemo(() => (((vq.data || {}).antraege) || [])
+    .filter((a) => a.typ === "vorschuss")
+    .filter((a) => !suche || String(a.name || "").toLowerCase().includes(String(suche).toLowerCase()))
+    .sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || ""))), [vq.data, suche]);
+  const vGenehmigt = vorschuesse.filter((a) => a.status === "genehmigt");
+  const vSummeGenehmigt = vGenehmigt.reduce((s, a) => s + (+a.betrag || 0), 0);
 
   return (
+    <>
+    {/* n°114 : L'ÜBERSICHT DES VORSCHÜSSE — au-dessus des coupures. */}
+    <section className="sec">
+      <div className="sec-h"><span className="sec-n">💸</span>
+        <span className="sec-t">{tt("VORSCHÜSSE — VOM LOHN ZU BERÜCKSICHTIGEN")} ({vorschuesse.length})</span>
+        <span className="grow" />
+        {vGenehmigt.length > 0 &&
+          <span className="kf-chip gruen">{vGenehmigt.length} {tt("genehmigt")} · {euro(vSummeGenehmigt)}</span>}
+      </div>
+      <div className="sec-b">
+        <div className="hint">{tt("Jeder Vorschuss-Antrag landet auch hier (n°114). GENEHMIGT = vom Lohn des Mitarbeiters abzuziehen; beantragt = wartet auf die Entscheidung (GF/Teamleiter). Entschieden wird im Bereich Anträge.")}</div>
+        {!vorschuesse.length && <div className="hint">{tt("Keine Vorschuss-Anträge.")}</div>}
+        {vorschuesse.map((a) => (
+          <div key={a.id} className="kf-saldozeile">
+            <b className="kf-saldozeile-n">{a.name || "—"}</b>
+            <b className={"kf-bew-b" + (a.status === "genehmigt" ? " neg" : "")}>{a.betrag != null ? euro(a.betrag) : "—"}</b>
+            <span className="fns">{tsLabel(a.createdAt)}</span>
+            {a.grund && <span className="fns">{a.grund}</span>}
+            <span className={"kf-chip " + (a.status === "genehmigt" ? "gruen" : a.status === "abgelehnt" ? "rot" : "amber")}>
+              {a.status === "genehmigt" ? "✓ " + tt("vom Lohn abziehen")
+                : a.status === "abgelehnt" ? "✕ " + tt("abgelehnt")
+                : "⏳ " + tt("wartet auf Entscheidung")}</span>
+            {a.bearbeitetVon && <span className="fns">{a.bearbeitetVon}</span>}
+          </div>))}
+      </div>
+    </section>
     <section className="sec">
       <div className="sec-h"><span className="sec-n">💶</span>
         <span className="sec-t">{tt("KRAFTSTOFF-ABZÜGE")} ({az.liste.length})</span>
@@ -113,5 +150,6 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche 
         ))}
       </div>
     </section>
+    </>
   );
 }

@@ -8,13 +8,13 @@ import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { fahrgemeinschaftRepository, FAHRG_QK } from "../repository.js";
-import { freiePlaetze, zusammenlegungsVorschlaege, leerfahrten, doppelFahrer } from "../logic.js";
+import { freiePlaetze, zusammenlegungsVorschlaege, leerfahrten, doppelFahrer, planVorschlaege } from "../logic.js";
 // Géré à DEUX MAINS avec le Fuhrpark (cahier §9) : les véhicules viennent de lui.
 import { useFuhrpark } from "../../fuhrpark/index.js";
 
 const heute = () => new Date().toISOString().slice(0, 10);
 
-export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen = [], toast, akteur = "Einsatzplanung" }) {
+export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen = [], weeks = [], baustellenAdr = {}, toast, akteur = "Einsatzplanung" }) {
   const fpk = useFuhrpark();
   const fahrzeuge = fpk.fahrzeuge || [];
   const [datum, setDatum] = useState(heute());
@@ -25,6 +25,27 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
   const alle = useMemo(() => q.data || [], [q.data]);
   const fahrten = useMemo(() => alle.filter((f) => f.datum === datum), [alle, datum]);
   const vorschlaege = useMemo(() => zusammenlegungsVorschlaege(alle, datum), [alle, datum]);
+  // n°113 : la RECONNAISSANCE — même zone, même/proche chantier, mêmes heures.
+  const erkannt = useMemo(() => planVorschlaege({ weeks, datumIso: datum, mitarbeiter,
+    fuehrerscheine: fpk.fuehrerscheine || {}, zuordnungen: fpk.zuordnungen || [],
+    baustellenAdr, fahrten: alle }),
+    [weeks, datum, mitarbeiter, fpk.fuehrerscheine, fpk.zuordnungen, baustellenAdr, alle]);
+  const fahrtAusVorschlag = async (v) => {
+    try {
+      const fahrer = v.fahrerKandidaten[0];
+      if (!fahrer) { toast && toast(tt("Kein Fahrer mit Auto — Fahrzeug unten von Hand wählen."), "warn"); return; }
+      const neu = await fahrgemeinschaftRepository.anlegen({ datum: v.datum,
+        baustelle: v.baustellen[0], abfahrtZeit: v.uhrzeit,
+        fahrerId: fahrer.maId, fahrerName: fahrer.name,
+        fahrzeugId: fahrer.fahrzeugId, privatAuto: fahrer.art === "privat",
+        plaetze: Math.max(1, v.mitglieder.length - 1) }, akteur);
+      for (const p of v.mitglieder) {
+        if (p.maId === fahrer.maId) continue;
+        await fahrgemeinschaftRepository.einsteigen(neu.id, { maId: p.maId, name: p.name }, akteur);
+      }
+      toast && toast(tt("Fahrgemeinschaft angelegt ✓") + ` — ${v.mitglieder.length} 👥`);
+    } catch (e) { toast && toast(e.message, "err"); }
+  };
   const leer = useMemo(() => leerfahrten(alle, datum), [alle, datum]);
   const doppel = useMemo(() => doppelFahrer(alle, datum), [alle, datum]);
 
@@ -60,6 +81,40 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
           </div>
         </section>}
 
+      {/* n°113 : LA RECONNAISSANCE — l'app propose QUI peut covoiturer :
+          même Zone (PLZ/Ort), même/proche Baustelle, Zeiten ±60 min.
+          Voiture de service OU voiture PRIVÉE. Un clic crée la Fahrt. */}
+      {erkannt.length > 0 &&
+        <section className="sec">
+          <div className="sec-h"><span className="sec-n">🧠</span>
+            <span className="sec-t">{tt("ERKANNT AUS DEM PLAN — WER ZUSAMMEN FAHREN KANN")} ({erkannt.length})</span></div>
+          <div className="sec-b">
+            {erkannt.map((v, i) => (
+              <div key={i} className="uk-karte">
+                <div className="uk-kopf">
+                  <b className="uk-name">🚗 {v.baustellen.join(" + ")}</b>
+                  <span className="wchip slate">{v.uhrzeit || "—"}</span>
+                  {v.gleicheZone && <span className="wchip green">🏠 {tt("gleiche Zone")}</span>}
+                  {v.baustellen.length > 1 && <span className="wchip blue">{tt("nahe Baustellen")}</span>}
+                </div>
+                <div className="uk-fakten">
+                  {v.mitglieder.map((p) => (
+                    <span key={p.name}>👷 {p.name}{p.zone === "nah" ? " 🏠" : p.zone === "mittel" ? " 📍" : ""} · {p.von || "?"}</span>))}
+                </div>
+                <div className="uk-fakten">
+                  {v.fahrerKandidaten.length
+                    ? v.fahrerKandidaten.map((f) => (
+                      <span key={f.maId}>{f.art === "privat" ? "🚙" : "🚐"} {f.name} ({f.art === "privat" ? tt("Privatauto") : tt("Dienstwagen")})</span>))
+                    : <span className="fns">⚠ {tt("niemand mit Auto — Fahrzeug unten von Hand wählen")}</span>}
+                </div>
+                <div className="uk-akt no-print">
+                  <button className="btn-dark" onClick={() => fahrtAusVorschlag(v)}>➕ {tt("Fahrt anlegen")} ({v.mitglieder.length} 👥)</button>
+                </div>
+              </div>))}
+            <div className="hint">{tt("Erkannt aus Wohn-Zone (PLZ/Ort der Start-Adresse), Baustellen-Nähe und Uhrzeiten (±60 min). Nichts fährt von allein — DU legst die Fahrt an.")}</div>
+          </div>
+        </section>}
+
       <section className="sec">
         <div className="sec-h"><span className="sec-n">🚗</span>
           <span className="sec-t">{tt("FAHRGEMEINSCHAFTEN")} ({fahrten.length})</span>
@@ -81,7 +136,10 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
               {/* Bloc 25 + n°93 : les faits en puces — plus de ligne-serpent. */}
               <div className="uk-fakten">
                 <span>👤 {tt("Fahrer")}: <b>{f.fahrerName || "—"}</b></span>
-                {f.fahrzeugId ? <span>🚙 {((fahrzeuge.find((x) => x.id === f.fahrzeugId) || {}).kennzeichen) || f.fahrzeugId}</span> : null}
+                {/* n°113 : voitures personnelles utilisables. */}
+                {f.privatAuto || f.fahrzeugId === "privat"
+                  ? <span>🚙 {tt("Privatauto")}</span>
+                  : f.fahrzeugId ? <span>🚙 {((fahrzeuge.find((x) => x.id === f.fahrzeugId) || {}).kennzeichen) || f.fahrzeugId}</span> : null}
                 <span>🧑‍🤝‍🧑 {(f.mitfahrer || []).map((m) => m.name || m.maId).join(", ") || tt("noch niemand")}</span>
                 {f.zielOrt && f.zielOrt !== f.baustelle ? <span>🎯 {tt("Ziel")}: {f.zielOrt}</span> : null}
               </div>

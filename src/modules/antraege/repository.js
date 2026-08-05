@@ -76,13 +76,18 @@ const kv = {
     // AUDIT 24.07 : un Antrag déposé n'alertait PERSONNE — il attendait qu'un
     // profil ouvre l'écran par hasard. Un Vorschuss ou un Tausch non traité
     // bloque le Mitarbeiter sans que personne ne le sache.
-    await melde({ an: "dispo:verwaltung", typ: "antrag_neu", prioritaet: "wichtig",
-      id: "antrag:" + neu.id,
+    const meldung = {
+      typ: "antrag_neu", prioritaet: "wichtig",
       titel: neu.typ === "vorschuss" ? "Neuer Vorschuss-Antrag" : "Neuer Schichttausch-Antrag",
       text: `${neu.name || "Mitarbeiter"}`
         + (neu.typ === "vorschuss" && neu.betrag != null ? ` — ${neu.betrag} €` : "")
         + (neu.grund ? ` · ${neu.grund}` : ""),
-      ziel: { view: "antr" } });
+      ziel: { view: "antr" },
+    };
+    await melde({ ...meldung, an: "dispo:verwaltung", id: "antrag:" + neu.id });
+    // n°114 : le Vorschuss retombe AUSSI chez le Lohn — il doit le considérer.
+    if (neu.typ === "vorschuss")
+      await melde({ ...meldung, an: "dispo:lohn", id: "antrag:" + neu.id + ":lohn" });
     return neu;
   },
 
@@ -109,6 +114,13 @@ const kv = {
           + (neu.bearbeitetVon ? ` (${neu.bearbeitetVon})` : ""),
         ziel: { tab: "antr" } });
     }
+    // n°114 : un Vorschuss GENEHMIGT re-sonne chez le Lohn — à déduire.
+    if (neu.typ === "vorschuss" && status === "genehmigt")
+      await melde({ an: "dispo:lohn", typ: "vorschuss_genehmigt", prioritaet: "wichtig",
+        id: "antrag-lohn:" + neu.id,
+        titel: "Vorschuss genehmigt — vom Lohn abziehen",
+        text: `${neu.name || "Mitarbeiter"}${neu.betrag != null ? ` — ${neu.betrag} €` : ""}`,
+        ziel: { view: "lohnauto" } });
     return neu;
   },
 

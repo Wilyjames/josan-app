@@ -1314,7 +1314,8 @@ function Dispo(props){
           baustellen={aktiveBaustellenNamen(data.weeks)} baustellenAdr={data.stammdaten.baustellenAdr||{}}
           toast={props.toast} akteur={DROLE_LABEL[drole]||"Verwaltung"}/>}
         {view==="fahrgemeinschaft"&&<FahrgemeinschaftBereich mitarbeiter={data.stammdaten.mitarbeiter}
-          baustellen={aktiveBaustellenNamen(data.weeks)} toast={props.toast}
+          baustellen={aktiveBaustellenNamen(data.weeks)} weeks={data.weeks}
+          baustellenAdr={data.stammdaten.baustellenAdr||{}} toast={props.toast}
           akteur={DROLE_LABEL[drole]||"Einsatzplanung"}/>}
         {/* P5 : profil Verwaltung — cinq menus détaillés (un seul composant routé
             par `view` : Dokumente/planbar, Schulungen, Urlaub, Kosten, medizinisch DSGVO). */}
@@ -5093,7 +5094,8 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
       // les DEUX profils (la Verwaltung tient le Konto, le Lohn paie — n°63).
       const ANTRAG_ZIELE={krank:["dispo:einsatzleiter"],
         urlaub:["dispo:verwaltung","dispo:lohn","dispo:teamleiter","dispo:chefin"],
-        vorschuss:["dispo:verwaltung","dispo:teamleiter","dispo:chefin"],
+        // n°114 : le Vorschuss retombe AUSSI chez le Lohn — il doit le considérer.
+        vorschuss:["dispo:verwaltung","dispo:lohn","dispo:teamleiter","dispo:chefin"],
         tausch:["dispo:einsatzleiter"]};
       const ANTRAG_WORT={krank:"Krankmeldung",urlaub:"Urlaubsantrag",
         vorschuss:"Vorschuss-Antrag",tausch:"Schichttausch-Antrag"};

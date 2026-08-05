@@ -197,3 +197,36 @@ export function unterkunftFehler(u) {
   if (u.kostenMonat != null && String(u.kostenMonat) !== "" && !(+u.kostenMonat >= 0)) return "Kosten dürfen nicht negativ sein";
   return null;
 }
+
+
+// ============================================================
+//  n°113 — L'IMPAKT des Unterkünfte : l'optimisation chiffrée.
+//  Loyer total/mois, coût des logements VIDES (Leer-Kosten), coût moyen
+//  par tête logée, et les contrats qui expirent (auslaufend/abgelaufen).
+// ============================================================
+export function unterkunftImpakt(unterkuenfte = [], datumIso) {
+  const heute = datumIso || new Date().toISOString().slice(0, 10);
+  let gesamtMiete = 0, leerKosten = 0, koepfe = 0;
+  const auslaufend = [], abgelaufen = [];
+  for (const u of unterkuenfte || []) {
+    const miete = +u.kostenMonat || 0;
+    const abg = u.vertragsEnde && String(u.vertragsEnde).slice(0, 10) < heute;
+    if (abg) {
+      abgelaufen.push({ id: u.id, name: u.name, ende: u.vertragsEnde, miete });
+      continue; // un contrat fini ne coûte plus — mais il se signale
+    }
+    gesamtMiete += miete;
+    const belegt = belegungAm(u, heute).length;
+    koepfe += belegt;
+    if (miete > 0 && belegt === 0) leerKosten += miete;
+    if (u.vertragsEnde) {
+      const rest = Math.round((new Date(String(u.vertragsEnde).slice(0, 10) + "T00:00:00")
+        - new Date(heute + "T00:00:00")) / 86400000);
+      if (rest >= 0 && rest <= 60) auslaufend.push({ id: u.id, name: u.name, tage: rest, miete });
+    }
+  }
+  const r2 = (x) => Math.round(x * 100) / 100;
+  return { gesamtMiete: r2(gesamtMiete), leerKosten: r2(leerKosten),
+    jeKopf: koepfe > 0 ? r2(gesamtMiete / koepfe) : null, koepfe,
+    auslaufend: auslaufend.sort((a, b) => a.tage - b.tage), abgelaufen };
+}

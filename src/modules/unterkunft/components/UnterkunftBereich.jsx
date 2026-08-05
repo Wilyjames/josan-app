@@ -15,7 +15,7 @@ import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
 import { monthKey } from "../../../lib/dates.js";
 import { unterkunftRepository, UNTERKUNFT_QK } from "../repository.js";
-import { belegungAm, auslastungAm, kostenJeKopf, verschwendung, doppelBelegungen, zahlungsStand } from "../logic.js";
+import { belegungAm, auslastungAm, kostenJeKopf, verschwendung, doppelBelegungen, zahlungsStand, unterkunftImpakt } from "../logic.js";
 
 const heute = () => new Date().toISOString().slice(0, 10);
 
@@ -36,6 +36,8 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [], b
   const [beleg, setBeleg] = useState(null);     // { unterkunftId, wer, von, bis }
   const [zahlung, setZahlung] = useState(null); // { unterkunftId, monat, betrag }
 
+  // n°113 : l'IMPAKT chiffré — le suivi d'optimisation des logements pris.
+  const impakt = useMemo(() => unterkunftImpakt(unterkuenfte, heute()), [unterkuenfte]);
   const funde = useMemo(() => verschwendung(unterkuenfte, { datum: heute(), baustellenAktiv: baustellen }), [unterkuenfte, baustellen]);
   const doppel = useMemo(() => doppelBelegungen(unterkuenfte, heute()), [unterkuenfte]);
   const rueckstaende = useMemo(() => unterkuenfte
@@ -77,6 +79,22 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [], b
 
   return (
     <div className="kf-lt stk">
+      {/* n°113 : L'IMPAKT — l'optimisation chiffrée, en tête d'écran. */}
+      {(unterkuenfte.length > 0) &&
+        <div className="kpis" style={{ marginBottom: 14 }}>
+          <div className="kpi"><div className="ka" style={{ background: "#3C6598" }} />
+            <div className="kpi-row"><span className="lbl">{tt("Miete gesamt / Monat")}</span></div>
+            <b style={{ fontSize: 20 }}>{euro(impakt.gesamtMiete)}</b></div>
+          <div className="kpi"><div className="ka" style={{ background: impakt.leerKosten > 0 ? "#A2332F" : "#3E7A4C" }} />
+            <div className="kpi-row"><span className="lbl">{tt("Leer-Kosten (niemand drin)")}</span></div>
+            <b style={{ fontSize: 20, color: impakt.leerKosten > 0 ? "#A2332F" : undefined }}>{euro(impakt.leerKosten)}</b></div>
+          <div className="kpi"><div className="ka" style={{ background: "#B0893C" }} />
+            <div className="kpi-row"><span className="lbl">{tt("Ø je Kopf")} ({impakt.koepfe} 👥)</span></div>
+            <b style={{ fontSize: 20 }}>{impakt.jeKopf == null ? "—" : euro(impakt.jeKopf)}</b></div>
+          <div className="kpi"><div className="ka" style={{ background: (impakt.auslaufend.length + impakt.abgelaufen.length) ? "#B06A22" : "#3E7A4C" }} />
+            <div className="kpi-row"><span className="lbl">{tt("Verträge laufen aus")}</span></div>
+            <b style={{ fontSize: 20 }}>{impakt.auslaufend.length}{impakt.abgelaufen.length ? <span style={{ color: "#A2332F" }}> · {impakt.abgelaufen.length} {tt("abgelaufen")}</span> : null}</b></div>
+        </div>}
       {/* ---------- GASPILLAGE + ARRIÉRÉS d'abord : c'est ça qui coûte ---------- */}
       {(funde.length > 0 || doppel.length > 0 || rueckstaende.length > 0) &&
         <section className="sec">

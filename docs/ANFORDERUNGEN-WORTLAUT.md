@@ -1344,6 +1344,35 @@ Lohn (automatisch)→Konditionen pour ÜZ/NZ/SZ/FZ % ; →Büro pour Fixgehalt/S
    Nouveau : l'appartenance par NOM (projekt.baustellen) — un chantier
    sans numéro peut désormais entrer dans un projet.]
 
+« la fonction du fahrgemeinschaft c est genre l application reconnait les mitarbeiter qui habite dans la meme zone et qui vont soit dans les meme chantier soit dans les chantier proche e qui ont le meme schicht ou plus ou moins les meme heures de travail..l application suggere donc qui peutfaire le fahrgemeinschaft. les unterkunft c est egalememnt pour l optimisation , le suivie des unterkunft qu on a prie..on doit savoir l impact des unterkunft pris , si c est abgelaufen bref devellope un tres bon concept pour les unterkunft le fahrgemmeinschat ..et dans lefahrgemmeinschaft on peut utiliser egalement les voitures personnels. » (06.08.2026)
+
+[→ (113) FAHRGEMEINSCHAFT INTELLIGENTE + UNTERKUNFT-IMPAKT.
+   (a) FAHRGEMEINSCHAFT : l'app RECONNAÎT — depuis le PLAN — les
+   Mitarbeiter qui habitent la même zone (PLZ/Ort, heuristique naehe
+   existante sur l'adresse de départ), vont au MÊME chantier ou à des
+   chantiers PROCHES (adresses des Baustellen), avec les mêmes heures
+   (±60 min) — et SUGGÈRE qui peut covoiturer. Un clic crée la Fahrt
+   pré-remplie (conducteur candidat = qui a une voiture de service
+   zugeordnet OU une VOITURE PRIVÉE — le drapeau privatAuto du
+   Führerschein) ; les voitures personnelles sont utilisables (véhicule
+   « 🚙 Privatauto »). Rien d'automatique : la machine propose, l'homme
+   crée (n°34).
+   (b) UNTERKUNFT : l'IMPAKT chiffré en tête d'écran — loyer total/mois,
+   coût des logements VIDES (Leer-Kosten), coût moyen par tête, contrats
+   qui expirent (auslaufend/ABGELAUFEN) — le suivi d'optimisation des
+   logements pris.]
+
+« il faudrais que les demande du vorschuss retombe egalement au niveau des lohn..le lohn manager a il egalement un übersicht des vorschuss et abzüge qu il doit considerer? » (06.08.2026)
+
+[→ (114) LES VORSCHÜSSE RETOMBENT CHEZ LE LOHN — AVEC ÜBERSICHT.
+   (a) NOTIFICATIONS : chaque Vorschuss-Antrag déposé sonne AUSSI chez
+   le Lohn (dispo:lohn) — les deux chemins (Anträge MA et Sonstige
+   Anträge) ; un Vorschuss GENEHMIGT re-sonne chez le Lohn (« vom Lohn
+   abziehen »). (b) ÜBERSICHT : l'onglet Abzüge du Lohn-Managers montre
+   désormais, au-dessus des coupures carburant, la liste des VORSCHÜSSE
+   (nom, montant, date, statut) — les genehmigt en évidence comme
+   « à déduire du Lohn », les beantragt comme « en attente ».]
+
 [→ (69) MITARBEITERVERLAUF-PDF — REPROCHE PUIS RÉTRACTATION.
    Wilfrid a d'abord reproché que le PDF du Mitarbeiterverlaufs sorte
    encore sur l'ancien gabarit, puis a RETIRÉ sa remarque : « c'était
