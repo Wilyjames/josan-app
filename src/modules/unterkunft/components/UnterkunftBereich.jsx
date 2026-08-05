@@ -1,5 +1,7 @@
 // ============================================================
-//  UNTERKUNFT-BEREICH — cahier §9 (Bloc 3.1) + Wortlaut 45/45bis.
+//  UNTERKUNFT-BEREICH — cahier §9 (Bloc 3.1) + Wortlaut 45/45bis,
+//  habillé n°93 (2e vague) : cartes, faits en puces, formulaires en
+//  grille étiquetée (.fgrid), mobile & sombre.
 //  · périodes d'occupation RÉGLABLES (von/bis modifiables après coup)
 //  · noms LIBRES (un occupant n'est pas forcément un Mitarbeiter listé)
 //  · suivi des PAIEMENTS mois par mois (attendu / payé / offen)
@@ -74,7 +76,7 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [], b
   };
 
   return (
-    <div className="kf-lt">
+    <div className="kf-lt stk">
       {/* ---------- GASPILLAGE + ARRIÉRÉS d'abord : c'est ça qui coûte ---------- */}
       {(funde.length > 0 || doppel.length > 0 || rueckstaende.length > 0) &&
         <section className="sec">
@@ -113,28 +115,31 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [], b
             const quote = auslastungAm(u, heute());
             const stand = zahlungsStand(u, monthKey(new Date()));
             return (
-              <div key={u.id} className="ln-panel" style={{ marginTop: 10 }}>
-                <div className="ln-panel-t">🏠 {u.name}
-                  {quote != null && <span className={"wchip " + (quote >= 0.5 ? "green" : "amber")} style={{ marginLeft: 8 }}>
+              <div key={u.id} className="uk-karte">
+                <div className="uk-kopf">
+                  <b className="uk-name">🏠 {u.name}</b>
+                  {quote != null && <span className={"wchip " + (quote >= 0.5 ? "green" : "amber")}>
                     {belegt.length}/{u.plaetze} {tt("belegt")}</span>}
-                  {u.kostenMonat > 0 && <span className="wchip blue" style={{ marginLeft: 4 }}>
+                  {u.kostenMonat > 0 && <span className="wchip blue">
                     {euro(u.kostenMonat)}/{tt("Monat")} · {euro(kostenJeKopf(u, heute()))} {tt("je Kopf")}</span>}
-                  {stand.summeOffen > 0 && <span className="wchip red" style={{ marginLeft: 4 }}>
+                  {stand.summeOffen > 0 && <span className="wchip red">
                     {euro(stand.summeOffen)} {tt("Miete offen")}</span>}
                 </div>
-                <div className="fns">{u.adresse || "—"}
-                  {u.baustelle ? ` · ${tt("Baustelle")}: ${u.baustelle}` : ""}
-                  {u.entfernungKm ? ` · ${u.entfernungKm} km` : ""}
-                  {(u.vertragsBeginn || u.vertragsEnde) ? ` · ${tt("Vertrag")} ${u.vertragsBeginn || "…"} → ${u.vertragsEnde || tt("offen")}` : ""}
-                  {/* Bloc 24 : places libres, contact, propriétaire, remarques. */}
-                  {u.plaetze > 0 ? ` · ${Math.max(0, u.plaetze - belegt.length)} ${tt("Plätze frei")}` : ""}
-                  {u.kontakt ? ` · ☎ ${u.kontakt}` : ""}
-                  {u.eigentuemer ? ` · ${tt("Eigentümer")}: ${u.eigentuemer}` : ""}
-                  {u.notiz ? ` · 📝 ${u.notiz}` : ""}</div>
+                {/* Les faits — chacun sa puce, plus jamais une ligne-serpent. */}
+                <div className="uk-fakten">
+                  {u.adresse && <span>📍 {u.adresse}</span>}
+                  {u.baustelle && <span>🏗 {u.baustelle}</span>}
+                  {u.entfernungKm ? <span>🌍 {u.entfernungKm} km</span> : null}
+                  {(u.vertragsBeginn || u.vertragsEnde) && <span>📄 {tt("Vertrag")} {u.vertragsBeginn || "…"} → {u.vertragsEnde || tt("offen")}</span>}
+                  {u.plaetze > 0 ? <span>🛏 {Math.max(0, u.plaetze - belegt.length)} {tt("Plätze frei")}</span> : null}
+                  {u.kontakt && <span>☎ {u.kontakt}</span>}
+                  {u.eigentuemer && <span>👤 {u.eigentuemer}</span>}
+                  {u.notiz && <span>📝 {u.notiz}</span>}
+                </div>
 
                 {/* ---- Occupations : périodes RÉGLABLES, noms libres ---- */}
                 {(u.belegungen || []).length > 0 &&
-                  <div className="table-scroll" style={{ marginTop: 6 }}>
+                  <div className="table-scroll" style={{ marginTop: 8 }}>
                   <table className="tbl"><thead><tr>
                     <th>{tt("Wer")}</th><th>{tt("von")}</th><th>{tt("bis")}</th><th className="no-print" />
                   </tr></thead><tbody>
@@ -156,23 +161,23 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [], b
 
                 {/* ---- Zahlungsstand : attendu / payé, mois par mois ---- */}
                 {stand.zeilen.length > 0 &&
-                  <div className="table-scroll" style={{ marginTop: 6 }}>
+                  <div className="table-scroll" style={{ marginTop: 8 }}>
                     <table className="tbl"><thead><tr>
                       <th>{tt("Monat")}</th><th className="r">{tt("Soll")}</th><th className="r">{tt("Bezahlt")}</th><th>{tt("Stand")}</th>
                     </tr></thead><tbody>
                       {stand.zeilen.map((z) => (
                         <tr key={z.monat}>
-                          <td>{z.monat}</td><td className="r">{euro(z.soll)}</td>
-                          <td className="r">{z.ist ? euro(z.ist) : "—"}</td>
+                          <td className="tnum">{z.monat}</td><td className="r tnum">{euro(z.soll)}</td>
+                          <td className="r tnum">{z.ist ? euro(z.ist) : "—"}</td>
                           <td><span className={"wchip " + (z.status === "bezahlt" ? "green" : z.status === "teilweise" ? "amber" : "red")}>
                             {tt(z.status)}</span></td>
                         </tr>))}
                     </tbody></table>
                   </div>}
                 {(u.zahlungen || []).length > 0 &&
-                  <div className="fns" style={{ marginTop: 4 }}>
+                  <div className="uk-zahlungen">
                     {u.zahlungen.map((z) => (
-                      <span key={z.id} className="wchip slate" style={{ marginRight: 4 }}>
+                      <span key={z.id} className="wchip slate">
                         {z.monat}: {euro(z.betrag)} ({z.bezahltAm})
                         <button className="edp-del no-print" style={{ marginLeft: 4 }} onClick={async () => {
                           await unterkunftRepository.zahlungLoeschen(u.id, z.id, akteur);
@@ -181,7 +186,7 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [], b
                   </div>}
 
                 {/* ---- Actions ---- */}
-                <div className="kf-lt-akt no-print" style={{ marginTop: 6, gap: 6, flexWrap: "wrap" }}>
+                <div className="uk-akt no-print">
                   <button className="btn-ghost sm" onClick={() => setBeleg({ unterkunftId: u.id, wer: "", von: heute(), bis: "" })}>
                     + {tt("einquartieren")}</button>
                   <button className="btn-ghost sm" onClick={() => setZahlung({ unterkunftId: u.id, monat: monthKey(new Date()), betrag: u.kostenMonat || "" })}>
@@ -201,54 +206,72 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [], b
                   }}>🗑 {tt("Löschen")}</button>
                 </div>
                 {beleg && beleg.unterkunftId === u.id &&
-                  <div className="kf-lt-akt no-print" style={{ marginTop: 6, gap: 6, flexWrap: "wrap" }}>
-                    <input className="inp" list="uk-manames" style={{ minWidth: 180 }}
-                      placeholder={tt("Name (frei oder aus der Liste)")} value={beleg.wer}
-                      onChange={(e) => setBeleg({ ...beleg, wer: e.target.value })} />
-                    <input className="inp" type="date" value={beleg.von} onChange={(e) => setBeleg({ ...beleg, von: e.target.value })} />
-                    <input className="inp" type="date" value={beleg.bis} onChange={(e) => setBeleg({ ...beleg, bis: e.target.value })} />
-                    <button className="btn-prim" style={{ width: "auto" }} onClick={belegen}>{tt("Einquartieren")}</button>
-                    <button className="btn-ghost sm" onClick={() => setBeleg(null)}>{tt("Abbrechen")}</button>
+                  <div className="fgrid no-print" style={{ marginTop: 8 }}>
+                    <label className="f2">{tt("Name (frei oder aus der Liste)")}
+                      <input className="inp" list="uk-manames" value={beleg.wer}
+                        onChange={(e) => setBeleg({ ...beleg, wer: e.target.value })} /></label>
+                    <label>{tt("von")}
+                      <input className="inp" type="date" value={beleg.von} onChange={(e) => setBeleg({ ...beleg, von: e.target.value })} /></label>
+                    <label>{tt("bis")}
+                      <input className="inp" type="date" value={beleg.bis} onChange={(e) => setBeleg({ ...beleg, bis: e.target.value })} /></label>
+                    <div className="fakt">
+                      <button className="btn-ghost sm" onClick={() => setBeleg(null)}>{tt("Abbrechen")}</button>
+                      <button className="btn-prim" style={{ width: "auto" }} onClick={belegen}>{tt("Einquartieren")}</button>
+                    </div>
                   </div>}
                 {zahlung && zahlung.unterkunftId === u.id &&
-                  <div className="kf-lt-akt no-print" style={{ marginTop: 6, gap: 6, flexWrap: "wrap" }}>
-                    <input className="inp" type="month" value={zahlung.monat} onChange={(e) => setZahlung({ ...zahlung, monat: e.target.value })} />
-                    <input className="inp" style={{ width: 110 }} type="number" step="0.01" placeholder={tt("Betrag €")}
-                      value={zahlung.betrag} onChange={(e) => setZahlung({ ...zahlung, betrag: e.target.value })} />
-                    <button className="btn-prim" style={{ width: "auto" }} onClick={zahlungSpeichern}>{tt("Erfassen")}</button>
-                    <button className="btn-ghost sm" onClick={() => setZahlung(null)}>{tt("Abbrechen")}</button>
+                  <div className="fgrid no-print" style={{ marginTop: 8 }}>
+                    <label>{tt("Monat")}
+                      <input className="inp" type="month" value={zahlung.monat} onChange={(e) => setZahlung({ ...zahlung, monat: e.target.value })} /></label>
+                    <label>{tt("Betrag €")}
+                      <input className="inp" type="number" step="0.01" value={zahlung.betrag}
+                        onChange={(e) => setZahlung({ ...zahlung, betrag: e.target.value })} /></label>
+                    <div className="fakt">
+                      <button className="btn-ghost sm" onClick={() => setZahlung(null)}>{tt("Abbrechen")}</button>
+                      <button className="btn-prim" style={{ width: "auto" }} onClick={zahlungSpeichern}>{tt("Erfassen")}</button>
+                    </div>
                   </div>}
               </div>);
           })}
           {!unterkuenfte.length && <div className="hint" style={{ marginTop: 8 }}>{tt("Noch keine Unterkunft angelegt.")}</div>}
 
-          {/* ---------- Neue Unterkunft ---------- */}
-          <div className="ln-panel no-print" style={{ marginTop: 12 }}>
-            <div className="ln-panel-t">+ {tt("Neue Unterkunft")}</div>
-            <div className="kf-lt-akt" style={{ gap: 6, flexWrap: "wrap" }}>
-              <input className="inp" placeholder={tt("Name")} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
-              <input className="inp" style={{ minWidth: 220 }} placeholder={tt("Adresse")} value={form.adresse} onChange={(e) => setForm({ ...form, adresse: e.target.value })} />
-              <input className="inp" list="uk-baustellen" placeholder={tt("Baustelle")} value={form.baustelle} onChange={(e) => setForm({ ...form, baustelle: e.target.value })} />
+          {/* ---------- Neue Unterkunft : la grille étiquetée ---------- */}
+          <div className="uk-karte no-print" style={{ marginTop: 14 }}>
+            <div className="uk-kopf"><b className="uk-name">+ {tt("Neue Unterkunft")}</b></div>
+            <div className="fgrid" style={{ marginTop: 8 }}>
+              <label>{tt("Name")}
+                <input className="inp" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></label>
+              <label className="f2">{tt("Adresse")}
+                <input className="inp" value={form.adresse} onChange={(e) => setForm({ ...form, adresse: e.target.value })} /></label>
+              <label>{tt("Baustelle")}
+                <input className="inp" list="uk-baustellen" value={form.baustelle} onChange={(e) => setForm({ ...form, baustelle: e.target.value })} /></label>
               <datalist id="uk-baustellen">{baustellen.map((b) => <option key={b} value={b} />)}</datalist>
-              <input className="inp" style={{ width: 90 }} type="number" placeholder={tt("km")} value={form.entfernungKm} onChange={(e) => setForm({ ...form, entfernungKm: e.target.value })} />
-              <button className="btn-ghost sm" title={tt("Entfernung Unterkunft → Baustelle automatisch berechnen (OpenStreetMap-Route)")}
-                onClick={async () => {
-                  try { const km = await kmBerechnen(form.adresse, form.baustelle);
-                    setForm((f) => ({ ...f, entfernungKm: km }));
-                    toast && toast(tt("Entfernung berechnet:") + " " + km + " km"); }
-                  catch (e) { toast && toast(e.message, "err"); }
-                }}>🌍 {tt("km berechnen")}</button>
-              <input className="inp" style={{ width: 90 }} type="number" placeholder={tt("Plätze")} value={form.plaetze} onChange={(e) => setForm({ ...form, plaetze: e.target.value })} />
-              <input className="inp" style={{ width: 110 }} type="number" placeholder={tt("€/Monat")} value={form.kostenMonat} onChange={(e) => setForm({ ...form, kostenMonat: e.target.value })} />
-              <label className="fns">{tt("Vertrag von")}{" "}
+              <label>{tt("km")}
+                <input className="inp" type="number" value={form.entfernungKm} onChange={(e) => setForm({ ...form, entfernungKm: e.target.value })} /></label>
+              <label>{tt("Plätze")}
+                <input className="inp" type="number" value={form.plaetze} onChange={(e) => setForm({ ...form, plaetze: e.target.value })} /></label>
+              <label>{tt("€/Monat")}
+                <input className="inp" type="number" value={form.kostenMonat} onChange={(e) => setForm({ ...form, kostenMonat: e.target.value })} /></label>
+              <label>{tt("Vertrag von")}
                 <input className="inp" type="date" value={form.vertragsBeginn} onChange={(e) => setForm({ ...form, vertragsBeginn: e.target.value })} /></label>
-              <label className="fns">{tt("bis")}{" "}
+              <label>{tt("bis")}
                 <input className="inp" type="date" value={form.vertragsEnde} onChange={(e) => setForm({ ...form, vertragsEnde: e.target.value })} /></label>
-              {/* Bloc 24 : coordonnées, propriétaire, remarques. */}
-              <input className="inp" style={{ minWidth: 180 }} placeholder={tt("Kontakt (Tel./E-Mail)")} value={form.kontakt} onChange={(e) => setForm({ ...form, kontakt: e.target.value })} />
-              <input className="inp" style={{ minWidth: 160 }} placeholder={tt("Eigentümer")} value={form.eigentuemer} onChange={(e) => setForm({ ...form, eigentuemer: e.target.value })} />
-              <input className="inp" style={{ minWidth: 200 }} placeholder={tt("Bemerkungen")} value={form.notiz} onChange={(e) => setForm({ ...form, notiz: e.target.value })} />
-              <button className="btn-prim" style={{ width: "auto" }} onClick={anlegen}>{tt("Anlegen")}</button>
+              <label>{tt("Kontakt (Tel./E-Mail)")}
+                <input className="inp" value={form.kontakt} onChange={(e) => setForm({ ...form, kontakt: e.target.value })} /></label>
+              <label>{tt("Eigentümer")}
+                <input className="inp" value={form.eigentuemer} onChange={(e) => setForm({ ...form, eigentuemer: e.target.value })} /></label>
+              <label className="f2">{tt("Bemerkungen")}
+                <input className="inp" value={form.notiz} onChange={(e) => setForm({ ...form, notiz: e.target.value })} /></label>
+              <div className="fakt">
+                <button className="btn-ghost sm" title={tt("Entfernung Unterkunft → Baustelle automatisch berechnen (OpenStreetMap-Route)")}
+                  onClick={async () => {
+                    try { const km = await kmBerechnen(form.adresse, form.baustelle);
+                      setForm((f) => ({ ...f, entfernungKm: km }));
+                      toast && toast(tt("Entfernung berechnet:") + " " + km + " km"); }
+                    catch (e) { toast && toast(e.message, "err"); }
+                  }}>🌍 {tt("km berechnen")}</button>
+                <button className="btn-prim" style={{ width: "auto" }} onClick={anlegen}>{tt("Anlegen")}</button>
+              </div>
             </div>
           </div>
         </div>

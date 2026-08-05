@@ -107,53 +107,71 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
 
           {/* ---------- Bloc 15 : Konditionen je Büro-Mitarbeiter ---------- */}
           {darfBuchen &&
-            <div className="ln-panel no-print" style={{ marginTop: 10 }}>
-              <div className="ln-panel-t">{tt("Büro-Konditionen — Fixgehalt & Soll-Stunden")}</div>
-              <div className="rowbtns" style={{ flexWrap: "wrap", gap: 6, marginTop: 4 }}>
-                <select className="inp" style={{ maxWidth: 200 }} value={kForm.maId} onChange={(e) => kWahl(e.target.value)}>
-                  <option value="">{tt("— Mitarbeiter —")}</option>
-                  {(sd.mitarbeiter || []).map((m) => <option key={m.id} value={m.id}>{m.name}{bkonfig[m.id] ? " ⚙" : ""}</option>)}
-                </select>
-                <select className="inp" value={kForm.modus} onChange={(e) => setKForm({ ...kForm, modus: e.target.value })}>
-                  <option value="stunden">{tt("Stundenlohn (Grundlohn)")}</option>
-                  <option value="fix">{tt("Fixgehalt / Monat")}</option>
-                </select>
-                <input className="inp" style={{ width: 110 }} type="number" step="50" placeholder={tt("Fix €/Monat")}
-                  value={kForm.fixgehalt} onChange={(e) => setKForm({ ...kForm, fixgehalt: e.target.value })} />
-                <input className="inp" style={{ width: 90 }} type="number" step="0.5" placeholder={tt("Soll/Tag")}
-                  value={kForm.stundenTag} onChange={(e) => setKForm({ ...kForm, stundenTag: e.target.value })} />
-                <input className="inp" style={{ width: 96 }} type="number" step="0.5" placeholder={tt("Soll/Woche")}
-                  value={kForm.stundenWoche} onChange={(e) => setKForm({ ...kForm, stundenWoche: e.target.value })} />
-                <input className="inp" style={{ width: 96 }} type="number" step="1" placeholder={tt("Soll/Monat")}
-                  value={kForm.stundenMonat} onChange={(e) => setKForm({ ...kForm, stundenMonat: e.target.value })} />
-                <input className="inp" style={{ minWidth: 140 }} placeholder={tt("Zahlungskonditionen / Notiz")}
-                  value={kForm.notiz} onChange={(e) => setKForm({ ...kForm, notiz: e.target.value })} />
-                <button className="btn-mini" onClick={konditionSpeichern}>{tt("Speichern")}</button>
+            <div className="uk-karte no-print" style={{ marginTop: 10 }}>
+              <div className="uk-kopf"><b className="uk-name">⚙ {tt("Büro-Konditionen — Fixgehalt & Soll-Stunden")}</b></div>
+              <div className="fgrid" style={{ marginTop: 8 }}>
+                <label>{tt("Mitarbeiter")}
+                  <select className="inp" value={kForm.maId} onChange={(e) => kWahl(e.target.value)}>
+                    <option value="">{tt("— Mitarbeiter —")}</option>
+                    {(sd.mitarbeiter || []).map((m) => <option key={m.id} value={m.id}>{m.name}{bkonfig[m.id] ? " ⚙" : ""}</option>)}
+                  </select></label>
+                <label>{tt("Modus")}
+                  <select className="inp" value={kForm.modus} onChange={(e) => setKForm({ ...kForm, modus: e.target.value })}>
+                    <option value="stunden">{tt("Stundenlohn (Grundlohn)")}</option>
+                    <option value="fix">{tt("Fixgehalt / Monat")}</option>
+                  </select></label>
+                <label>{tt("Fix €/Monat")}
+                  <input className="inp" type="number" step="50"
+                    value={kForm.fixgehalt} onChange={(e) => setKForm({ ...kForm, fixgehalt: e.target.value })} /></label>
+                <label>{tt("Soll/Tag")}
+                  <input className="inp" type="number" step="0.5"
+                    value={kForm.stundenTag} onChange={(e) => setKForm({ ...kForm, stundenTag: e.target.value })} /></label>
+                <label>{tt("Soll/Woche")}
+                  <input className="inp" type="number" step="0.5"
+                    value={kForm.stundenWoche} onChange={(e) => setKForm({ ...kForm, stundenWoche: e.target.value })} /></label>
+                <label>{tt("Soll/Monat")}
+                  <input className="inp" type="number" step="1"
+                    value={kForm.stundenMonat} onChange={(e) => setKForm({ ...kForm, stundenMonat: e.target.value })} /></label>
+                <label className="f2">{tt("Zahlungskonditionen / Notiz")}
+                  <input className="inp" value={kForm.notiz} onChange={(e) => setKForm({ ...kForm, notiz: e.target.value })} /></label>
+                <div className="fakt">
+                  <button className="btn-mini" onClick={konditionSpeichern}>{tt("Speichern")}</button>
+                </div>
               </div>
               {kForm.maId && bkonfig[kForm.maId] &&
                 <div className="fns" style={{ marginTop: 4 }}>
                   {tt("Zuletzt gesetzt")}: {bkonfig[kForm.maId].von} · {berlinZeit(bkonfig[kForm.maId].ts)}</div>}
             </div>}
 
-          {/* ---------- Saisie (Lohnmanager) ---------- */}
+          {/* ---------- Saisie (Lohnmanager) — jour après jour (n°71) ---------- */}
           {darfBuchen && !geschlossen &&
-            <div className="kf-lt-akt no-print" style={{ marginTop: 10, flexWrap: "wrap", gap: 6 }}>
-              <select className="inp" style={{ maxWidth: 220 }} value={form.maId}
-                onChange={(e) => setForm({ ...form, maId: e.target.value })}>
-                <option value="">{tt("— Mitarbeiter —")}</option>
-                {(sd.mitarbeiter || []).map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
-              </select>
-              <input className="inp" type="date" value={form.datum} onChange={(e) => setForm({ ...form, datum: e.target.value })} />
-              <input className="inp" style={{ width: 84 }} placeholder={tt("von")} value={form.von}
-                onChange={(e) => setForm({ ...form, von: e.target.value })} />
-              <input className="inp" style={{ width: 84 }} placeholder={tt("bis")} value={form.bis}
-                onChange={(e) => setForm({ ...form, bis: e.target.value })} />
-              <span className="fns">{tt("oder")}</span>
-              <input className="inp" style={{ width: 90 }} type="number" step="0.25" placeholder={tt("Std.")}
-                value={form.stunden} onChange={(e) => setForm({ ...form, stunden: e.target.value })} />
-              <input className="inp" style={{ minWidth: 160 }} placeholder={tt("Notiz")} value={form.notiz}
-                onChange={(e) => setForm({ ...form, notiz: e.target.value })} />
-              <button className="btn-prim" style={{ width: "auto" }} onClick={speichern}>{tt("Erfassen")}</button>
+            <div className="uk-karte no-print" style={{ marginTop: 10 }}>
+              <div className="uk-kopf"><b className="uk-name">🕐 {tt("Büro-Tag erfassen")}</b></div>
+              <div className="fgrid" style={{ marginTop: 8 }}>
+                <label>{tt("Mitarbeiter")}
+                  <select className="inp" value={form.maId}
+                    onChange={(e) => setForm({ ...form, maId: e.target.value })}>
+                    <option value="">{tt("— Mitarbeiter —")}</option>
+                    {(sd.mitarbeiter || []).map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
+                  </select></label>
+                <label>{tt("Datum")}
+                  <input className="inp" type="date" value={form.datum} onChange={(e) => setForm({ ...form, datum: e.target.value })} /></label>
+                <label>{tt("von")}
+                  <input className="inp" placeholder="09:00" value={form.von}
+                    onChange={(e) => setForm({ ...form, von: e.target.value })} /></label>
+                <label>{tt("bis")}
+                  <input className="inp" placeholder="17:00" value={form.bis}
+                    onChange={(e) => setForm({ ...form, bis: e.target.value })} /></label>
+                <label>{tt("oder Std.")}
+                  <input className="inp" type="number" step="0.25"
+                    value={form.stunden} onChange={(e) => setForm({ ...form, stunden: e.target.value })} /></label>
+                <label className="f2">{tt("Notiz")}
+                  <input className="inp" value={form.notiz}
+                    onChange={(e) => setForm({ ...form, notiz: e.target.value })} /></label>
+                <div className="fakt">
+                  <button className="btn-prim" style={{ width: "auto" }} onClick={speichern}>{tt("Erfassen")}</button>
+                </div>
+              </div>
             </div>}
 
           {/* ---------- Écritures du mois — valider fait foi ---------- */}

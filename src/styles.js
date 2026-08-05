@@ -3176,8 +3176,50 @@ img,svg,canvas,video{max-width:100%;height:auto}
 /* -- BANNIÈRE n°105 : deux actions — elles se groupent, jamais ne débordent. -- */
 .import-banner .btn-ghost{white-space:nowrap}
 
+/* -- .fgrid : LA grille de formulaire de la maison (n°93, 2e vague) —
+      champs étiquetés, jamais une soupe de placeholders. .f2 = double
+      largeur, .fakt = rangée d'actions alignée à droite. Réutilisable
+      par TOUS les modules. -- */
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px 12px;align-items:end}
+.fgrid label{display:flex;flex-direction:column;gap:5px;font-size:11.5px;font-weight:800;
+  color:${C.slate};text-transform:uppercase;letter-spacing:.4px;min-width:0}
+.fgrid .inp{width:100%;box-sizing:border-box}
+.fgrid .f2{grid-column:span 2}
+.fgrid .fakt{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+[data-theme=dark] .fgrid label{color:#93A0AF}
+
+/* -- UNTERKUNFT (Bloc 24) : cartes de logement — faits en puces. -- */
+.uk-karte{background:#fff;border:1px solid ${C.line};border-left:3px solid ${C.prim};
+  border-radius:14px;padding:13px 15px;margin-top:12px;
+  box-shadow:0 1px 2px rgba(15,23,42,.04),0 8px 22px -18px rgba(15,23,42,.22)}
+.uk-kopf{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px}
+.uk-name{font-size:14.5px;letter-spacing:.2px;color:${C.ink}}
+.uk-fakten{display:flex;flex-wrap:wrap;gap:5px 8px;margin-top:7px}
+.uk-fakten>span{font-size:12px;color:${C.body};background:${C.paper};border:1px solid ${C.lineSoft};
+  border-radius:999px;padding:3px 10px;max-width:100%;overflow-wrap:anywhere}
+.uk-zahlungen{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.uk-akt{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+[data-theme=dark] .uk-karte{background:#151B24;border-color:#2A3442;border-left-color:${C.prim}}
+[data-theme=dark] .uk-name{color:#E7EDF5}
+[data-theme=dark] .uk-fakten>span{background:#1B222D;border-color:#303C4C;color:#B6C0CC}
+
+/* -- LOHN-KLÄRUNG (Bloc 13) : le dialogue vit AU cas — trois voix. -- */
+.klr-zeit{font-size:11px;font-weight:700;color:${C.slate2};font-variant-numeric:tabular-nums}
+.klr-dialog{margin-top:7px;font-size:13px;line-height:1.5;padding:8px 12px;border-radius:10px;overflow-wrap:anywhere}
+.klr-dialog i{color:${C.slate};font-size:11.5px}
+.klr-dialog.frage{background:${C.amberSoft};border-left:3px solid ${C.amber}}
+.klr-dialog.antwort{background:${C.skyPale};border-left:3px solid ${C.blue}}
+.klr-dialog.fertig{background:${C.greenSoft};border-left:3px solid ${C.green}}
+[data-theme=dark] .klr-dialog.frage{background:rgba(176,106,34,.14)}
+[data-theme=dark] .klr-dialog.antwort{background:rgba(60,101,152,.16)}
+[data-theme=dark] .klr-dialog.fertig{background:rgba(62,122,76,.16)}
+
 /* -- MOBILE : tout ce qui précède s'empile proprement. -- */
 @media(max-width:640px){
+  .fgrid{grid-template-columns:1fr 1fr}
+  .fgrid .f2{grid-column:1/-1}
+  .fgrid .fakt button{flex:1 1 auto;min-height:44px}
+  .uk-akt button{flex:1 1 45%;min-height:42px}
   .tel-form{grid-template-columns:1fr 1fr}
   .tel-form .tel-akt button{flex:1 1 auto;min-height:44px}
   .abw-tgl{padding:6px 12px 10px;width:100%;justify-content:flex-end}

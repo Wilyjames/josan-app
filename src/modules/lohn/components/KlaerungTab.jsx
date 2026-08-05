@@ -104,39 +104,45 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
                 </div>))}
             </div>}
 
-          {/* ---------- Fall von Hand anlegen ---------- */}
-          <div className="ln-panel no-print" style={{ marginTop: 10 }}>
-            <div className="ln-panel-t">{tt("Fall anlegen")}</div>
-            <div className="rowbtns" style={{ flexWrap: "wrap", gap: 6, marginTop: 4 }}>
-              <select className="inp" style={{ maxWidth: 220 }} value={fName} onChange={(e) => setFName(e.target.value)}>
-                <option value="">{tt("— Mitarbeiter wählen —")}</option>
-                {(sd.mitarbeiter || []).map((m) => <option key={m.id} value={m.name}>{m.name}</option>)}
-              </select>
-              <input className="inp" style={{ maxWidth: 240 }} value={fSchicht} placeholder={tt("Schicht/Baustelle (optional)")}
-                onChange={(e) => setFSchicht(e.target.value)} />
-              <input className="inp" style={{ flex: 1, minWidth: 220 }} value={fGrund} placeholder={tt("Grund — warum ist der Fall unklar?")}
-                onChange={(e) => setFGrund(e.target.value)} />
-              <button className="btn-mini" onClick={() => anlegen({ name: fName, schicht: fSchicht, grund: fGrund })}>
-                ⚖ {tt("Fall anlegen")}</button>
+          {/* ---------- Fall von Hand anlegen (n°93 : grille étiquetée) ---------- */}
+          <div className="uk-karte no-print" style={{ marginTop: 10 }}>
+            <div className="uk-kopf"><b className="uk-name">⚖ {tt("Fall anlegen")}</b></div>
+            <div className="fgrid" style={{ marginTop: 8 }}>
+              <label>{tt("Mitarbeiter")}
+                <select className="inp" value={fName} onChange={(e) => setFName(e.target.value)}>
+                  <option value="">{tt("— Mitarbeiter wählen —")}</option>
+                  {(sd.mitarbeiter || []).map((m) => <option key={m.id} value={m.name}>{m.name}</option>)}
+                </select></label>
+              <label>{tt("Schicht/Baustelle (optional)")}
+                <input className="inp" value={fSchicht} onChange={(e) => setFSchicht(e.target.value)} /></label>
+              <label className="f2">{tt("Grund — warum ist der Fall unklar?")}
+                <input className="inp" value={fGrund} onChange={(e) => setFGrund(e.target.value)} /></label>
+              <div className="fakt">
+                <button className="btn-mini" onClick={() => anlegen({ name: fName, schicht: fSchicht, grund: fGrund })}>
+                  ⚖ {tt("Fall anlegen")}</button>
+              </div>
             </div>
           </div>
 
           {/* ---------- La liste des cas ---------- */}
           {!faelle.length && <div className="hint" style={{ marginTop: 10 }}>{tt("Keine offenen Fälle — nichts zu klären.")}</div>}
           {faelle.map((f) => (
-            <div key={f.id} className="ln-panel" style={{ marginTop: 10 }}>
-              <div className="fns" style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center" }}>
-                <b>{f.name}</b>
-                {f.monat && <span>{monthLabel(f.monat)}</span>}
-                {f.schicht && <span>🚧 {f.schicht}</span>}
+            <div key={f.id} className="uk-karte">
+              <div className="uk-kopf">
+                <b className="uk-name">{f.name}</b>
                 <span className={"wchip " + (STATUS_FARBE[f.status] || "")}>{tt(f.status)}</span>
                 <span className="grow" />
-                <span>{berlinZeit(f.createdAt)} · {f.von}</span>
+                <span className="klr-zeit">{berlinZeit(f.createdAt)} · {f.von}</span>
               </div>
-              <div style={{ marginTop: 4 }}>⚖ {f.grund}</div>
-              {f.frage && <div className="fns" style={{ marginTop: 4 }}>❓ {f.frage}</div>}
-              {f.antwort && <div className="fns" style={{ marginTop: 4 }}>💬 {f.antwort} <i>— {f.antwortVon}, {berlinZeit(f.antwortTs)}</i></div>}
-              {f.entscheidung && <div className="fns" style={{ marginTop: 4 }}>✔ {f.entscheidung} <i>— {f.geklaertVon}, {berlinZeit(f.geklaertTs)}</i></div>}
+              <div className="uk-fakten">
+                {f.monat && <span>📆 {monthLabel(f.monat)}</span>}
+                {f.schicht && <span>🚧 {f.schicht}</span>}
+                <span>⚖ {f.grund}</span>
+              </div>
+              {/* Le dialogue vit AU cas — question, réponse, décision (Bloc 13). */}
+              {f.frage && <div className="klr-dialog frage">❓ {f.frage}</div>}
+              {f.antwort && <div className="klr-dialog antwort">💬 {f.antwort} <i>— {f.antwortVon}, {berlinZeit(f.antwortTs)}</i></div>}
+              {f.entscheidung && <div className="klr-dialog fertig">✔ {f.entscheidung} <i>— {f.geklaertVon}, {berlinZeit(f.geklaertTs)}</i></div>}
 
               {/* Actions selon le statut du circuit */}
               {f.status !== "für Lohn freigegeben" &&

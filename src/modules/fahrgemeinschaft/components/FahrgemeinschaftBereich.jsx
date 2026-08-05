@@ -1,4 +1,4 @@
-// ============================================================
+﻿// ============================================================
 //  FAHRGEMEINSCHAFT-BEREICH — cahier §9 (Bloc 3.2), l'écran.
 //  Jour par jour : les voitures, leurs places, qui monte où — et les
 //  PROPOSITIONS de regroupement (la machine propose, l'homme regroupe,
@@ -70,23 +70,22 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
           <div className="hint">{tt("Fahrer, Mitfahrer, Fahrzeug, Plätze, Abfahrt, Ziel — geführt von Einsatzplanung UND Fuhrpark, gegen Doppelfahrten und leere Autos.")}</div>
 
           {fahrten.map((f) => (
-            <div key={f.id} className="ln-panel" style={{ marginTop: 10 }}>
-              <div className="ln-panel-t">🚗 {f.baustelle}
-                <span className="wchip slate" style={{ marginLeft: 8 }}>
-                  {f.abfahrtZeit || "—"} {f.abfahrtOrt ? `· ${f.abfahrtOrt}` : ""}</span>
-                <span className={"wchip " + (freiePlaetze(f) ? "green" : "amber")} style={{ marginLeft: 4 }}>
+            <div key={f.id} className="uk-karte">
+              <div className="uk-kopf"><b className="uk-name">🚗 {f.baustelle}</b>
+                <span className="wchip slate">{f.abfahrtZeit || "—"} {f.abfahrtOrt ? `· ${f.abfahrtOrt}` : ""}</span>
+                <span className={"wchip " + (freiePlaetze(f) ? "green" : "amber")}>
                   {freiePlaetze(f)} {tt("Platz/Plätze frei")}</span>
-              </div>
-              <div className="fns">
-                {tt("Fahrer")}: <b>{f.fahrerName || "—"}</b>
-                {f.fahrzeugId ? ` · ${((fahrzeuge.find((x) => x.id === f.fahrzeugId) || {}).kennzeichen) || f.fahrzeugId}` : ""}
-                {" · "}{tt("Mitfahrer")}: {(f.mitfahrer || []).map((m) => m.name || m.maId).join(", ") || "—"}
-                {/* Bloc 25 : destination propre + justification multi-véhicules. */}
-                {f.zielOrt && f.zielOrt !== f.baustelle ? ` · ${tt("Ziel")}: ${f.zielOrt}` : ""}
-                {f.mehrfahrzeugGrund ? <span className="wchip amber" style={{ marginLeft: 6 }}
+                {f.mehrfahrzeugGrund ? <span className="wchip amber"
                   title={tt("Weiteres Fahrzeug — begründet")}>🚗+ {f.mehrfahrzeugGrund}</span> : null}
               </div>
-              <div className="kf-lt-akt no-print" style={{ marginTop: 6, gap: 6, flexWrap: "wrap" }}>
+              {/* Bloc 25 + n°93 : les faits en puces — plus de ligne-serpent. */}
+              <div className="uk-fakten">
+                <span>👤 {tt("Fahrer")}: <b>{f.fahrerName || "—"}</b></span>
+                {f.fahrzeugId ? <span>🚙 {((fahrzeuge.find((x) => x.id === f.fahrzeugId) || {}).kennzeichen) || f.fahrzeugId}</span> : null}
+                <span>🧑‍🤝‍🧑 {(f.mitfahrer || []).map((m) => m.name || m.maId).join(", ") || tt("noch niemand")}</span>
+                {f.zielOrt && f.zielOrt !== f.baustelle ? <span>🎯 {tt("Ziel")}: {f.zielOrt}</span> : null}
+              </div>
+              <div className="uk-akt no-print">
                 {zustieg && zustieg.fahrtId === f.id
                   ? <>
                     <select className="inp" value={zustieg.maId} onChange={(e) => setZustieg({ ...zustieg, maId: e.target.value })}>
@@ -117,36 +116,46 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
           {!fahrten.length && <div className="hint" style={{ marginTop: 8 }}>{tt("Keine Fahrt an diesem Tag.")}</div>}
 
           {/* ---------- Neue Fahrt ---------- */}
-          <div className="ln-panel no-print" style={{ marginTop: 12 }}>
-            <div className="ln-panel-t">+ {tt("Neue Fahrt")} · {datum}</div>
-            <div className="kf-lt-akt" style={{ gap: 6, flexWrap: "wrap" }}>
-              <input className="inp" list="fg-baustellen" placeholder={tt("Ziel (Baustelle)")} value={form.baustelle}
-                onChange={(e) => setForm({ ...form, baustelle: e.target.value })} />
+          <div className="uk-karte no-print" style={{ marginTop: 14 }}>
+            <div className="uk-kopf"><b className="uk-name">+ {tt("Neue Fahrt")} · {datum}</b></div>
+            <div className="fgrid" style={{ marginTop: 8 }}>
+              <label className="f2">{tt("Ziel (Baustelle)")}
+                <input className="inp" list="fg-baustellen" value={form.baustelle}
+                  onChange={(e) => setForm({ ...form, baustelle: e.target.value })} /></label>
               <datalist id="fg-baustellen">{baustellen.map((b) => <option key={b} value={b} />)}</datalist>
-              <select className="inp" value={form.fahrerId} onChange={(e) => setForm({ ...form, fahrerId: e.target.value })}>
-                <option value="">{tt("— Fahrer —")}</option>
-                {mitarbeiter.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
-              </select>
-              <select className="inp" value={form.fahrzeugId} onChange={(e) => setForm({ ...form, fahrzeugId: e.target.value })}>
-                <option value="">{tt("— Fahrzeug —")}</option>
-                {fahrzeuge.map((z) => <option key={z.id} value={z.id}>{z.kennzeichen || z.id}</option>)}
-              </select>
-              <input className="inp" style={{ width: 90 }} type="number" placeholder={tt("Plätze")} value={form.plaetze}
-                onChange={(e) => setForm({ ...form, plaetze: e.target.value })} />
-              <input className="inp" style={{ width: 90 }} placeholder={tt("Abfahrt")} value={form.abfahrtZeit}
-                onChange={(e) => setForm({ ...form, abfahrtZeit: e.target.value })} />
-              <input className="inp" style={{ minWidth: 150 }} placeholder={tt("Abfahrtsort")} value={form.abfahrtOrt}
-                onChange={(e) => setForm({ ...form, abfahrtOrt: e.target.value })} />
+              <label>{tt("Fahrer")}
+                <select className="inp" value={form.fahrerId} onChange={(e) => setForm({ ...form, fahrerId: e.target.value })}>
+                  <option value="">{tt("— Fahrer —")}</option>
+                  {mitarbeiter.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
+                </select></label>
+              <label>{tt("Fahrzeug")}
+                <select className="inp" value={form.fahrzeugId} onChange={(e) => setForm({ ...form, fahrzeugId: e.target.value })}>
+                  <option value="">{tt("— Fahrzeug —")}</option>
+                  {fahrzeuge.map((z) => <option key={z.id} value={z.id}>{z.kennzeichen || z.id}</option>)}
+                </select></label>
+              <label>{tt("Plätze")}
+                <input className="inp" type="number" value={form.plaetze}
+                  onChange={(e) => setForm({ ...form, plaetze: e.target.value })} /></label>
+              <label>{tt("Abfahrt")}
+                <input className="inp" value={form.abfahrtZeit}
+                  onChange={(e) => setForm({ ...form, abfahrtZeit: e.target.value })} /></label>
+              <label>{tt("Abfahrtsort")}
+                <input className="inp" value={form.abfahrtOrt}
+                  onChange={(e) => setForm({ ...form, abfahrtOrt: e.target.value })} /></label>
               {/* Bloc 25 : la DESTINATION est un champ propre (défaut Baustelle). */}
-              <input className="inp" style={{ minWidth: 150 }} placeholder={tt("Ziel-Adresse (Standard: Baustelle)")} value={form.zielOrt}
-                onChange={(e) => setForm({ ...form, zielOrt: e.target.value })} />
+              <label>{tt("Ziel-Adresse (Standard: Baustelle)")}
+                <input className="inp" value={form.zielOrt}
+                  onChange={(e) => setForm({ ...form, zielOrt: e.target.value })} /></label>
               {/* Bloc 25 : un DEUXIÈME véhicule vers la même Baustelle exige un Grund. */}
               {alle.some((x) => x.datum === datum
                 && String(x.baustelle || "").trim().toLowerCase() === String(form.baustelle || "").trim().toLowerCase()
                 && String(form.baustelle || "").trim()) &&
-                <input className="inp" style={{ minWidth: 220 }} placeholder={tt("Warum ein weiteres Fahrzeug? (Pflicht)")}
-                  value={form.mehrfahrzeugGrund} onChange={(e) => setForm({ ...form, mehrfahrzeugGrund: e.target.value })} />}
-              <button className="btn-prim" style={{ width: "auto" }} onClick={anlegen}>{tt("Anlegen")}</button>
+                <label className="f2">{tt("Warum ein weiteres Fahrzeug? (Pflicht)")}
+                  <input className="inp" value={form.mehrfahrzeugGrund}
+                    onChange={(e) => setForm({ ...form, mehrfahrzeugGrund: e.target.value })} /></label>}
+              <div className="fakt">
+                <button className="btn-prim" style={{ width: "auto" }} onClick={anlegen}>{tt("Anlegen")}</button>
+              </div>
             </div>
           </div>
         </div>
