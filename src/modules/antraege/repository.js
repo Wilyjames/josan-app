@@ -9,7 +9,7 @@ import { sGet, sSet, DEMO, seriellesRepository } from "../../lib/storage.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { queryClient } from "../../data/queryClient.js";
 import { clean } from "../../lib/format.js";
-import { antragFehler, puenktlichkeit } from "./logic.js";
+import { antragFehler, puenktlichkeit, abzugFaelligkeit } from "./logic.js";
 import { notationRepository } from "../notation/repository.js";
 import { logEreignis } from "../../lib/verlauf.js";
 
@@ -96,8 +96,15 @@ const kv = {
     const S = norm(await sGet(SONSTIGE_KEY, null));
     const a = S.antraege.find((x) => x.id === id);
     if (!a) throw new Error("Antrag nicht gefunden");
+    const jetztIso = jetzt();
     const neu = { ...a, status, bearbeitungNotiz: clean(notiz) || null,
-      bearbeitetVon: bearbeitetVon || null, updatedAt: jetzt() };
+      bearbeitetVon: bearbeitetVon || null, updatedAt: jetztIso };
+    // n°115 : un Vorschuss accordé porte AUSSITÔT sa date de coupe — le 15
+    // de ce mois s'il est accordé jusqu'au 15, sinon le 15 du mois suivant.
+    if (a.typ === "vorschuss" && status === "genehmigt") {
+      neu.entschiedenAm = jetztIso;
+      neu.abzugFaellig = abzugFaelligkeit(jetztIso);
+    }
     await sSet(SONSTIGE_KEY, { ...S, antraege: S.antraege.map((x) => x.id === id ? neu : x) });
     await spure({ aktion: "antrag_" + status, akteur: bearbeitetVon || null,
       vorher: a.status, nachher: status, grund: neu.bearbeitungNotiz,
@@ -119,8 +126,38 @@ const kv = {
       await melde({ an: "dispo:lohn", typ: "vorschuss_genehmigt", prioritaet: "wichtig",
         id: "antrag-lohn:" + neu.id,
         titel: "Vorschuss genehmigt — vom Lohn abziehen",
-        text: `${neu.name || "Mitarbeiter"}${neu.betrag != null ? ` — ${neu.betrag} €` : ""}`,
+        text: `${neu.name || "Mitarbeiter"}${neu.betrag != null ? ` — ${neu.betrag} €` : ""}`
+          + (neu.abzugFaellig ? ` · fällig ${neu.abzugFaellig}` : ""),
         ziel: { view: "lohnauto" } });
+    return neu;
+  },
+
+  /** n°115 : LA COUPE AU SALAIRE DU 15 — le geste du Lohn-Managers.
+   *  Seul un Vorschuss GENEHMIGT peut être coupé ; l'acte est tracé et
+   *  le Mitarbeiter en est informé (il verra le montant en moins). */
+  async vorschussAbziehen({ id, abgezogenVon, monat = null }) {
+    const S = norm(await sGet(SONSTIGE_KEY, null));
+    const a = S.antraege.find((x) => x.id === id);
+    if (!a) throw new Error("Antrag nicht gefunden");
+    if (a.typ !== "vorschuss") throw new Error("Nur ein Vorschuss wird vom Lohn abgezogen.");
+    if (a.status !== "genehmigt")
+      throw new Error(`Nur ein genehmigter Vorschuss kann abgezogen werden (Status: ${a.status}).`);
+    const jetztIso = jetzt();
+    const faellig = a.abzugFaellig || abzugFaelligkeit(a.entschiedenAm || a.updatedAt || a.createdAt);
+    const neu = { ...a, status: "abgezogen", abgezogenAm: jetztIso,
+      abgezogenVon: abgezogenVon || null, abzugMonat: monat || (faellig || jetztIso).slice(0, 7),
+      abzugFaellig: faellig, updatedAt: jetztIso };
+    await sSet(SONSTIGE_KEY, { ...S, antraege: S.antraege.map((x) => x.id === id ? neu : x) });
+    await spure({ aktion: "vorschuss_abgezogen", akteur: abgezogenVon || null,
+      vorher: "genehmigt", nachher: "abgezogen",
+      grund: `Vom Lohn abgezogen (Gehalt ${neu.abzugMonat}-15)`,
+      ref: { antragId: id, typ: "vorschuss", name: a.name, betrag: a.betrag } });
+    if (neu.mitarbeiterId)
+      await melde({ an: "ma:" + neu.mitarbeiterId, typ: "vorschuss_abgezogen", prioritaet: "info",
+        id: "vorschuss-abzug:" + neu.id,
+        titel: "Vorschuss vom Lohn abgezogen",
+        text: `${neu.betrag != null ? neu.betrag + " € " : ""}wurde mit dem Gehalt am 15. verrechnet.`,
+        ziel: { tab: "antr" } });
     return neu;
   },
 

@@ -11,7 +11,32 @@ import { clean } from "../../lib/format.js";
 
 export const ANTRAG_TYP = ["tausch", "vorschuss"];
 // Réutilise presence_status (comme la table) : beantragt → genehmigt/abgelehnt.
-export const ANTRAG_STATUS = ["beantragt", "genehmigt", "abgelehnt"];
+// n°115 : le Vorschuss accordé se COUPE au salaire du 15 — le circuit
+// gagne une étape finale, « abgezogen ».
+export const ANTRAG_STATUS = ["beantragt", "genehmigt", "abgelehnt", "abgezogen"];
+
+/** n°115 : LE 15 QUI COUPE. Un Vorschuss accordé jusqu'au 15 inclus part
+ *  au salaire du 15 de CE mois ; accordé après, au 15 du mois SUIVANT. */
+export function abzugFaelligkeit(datumIso) {
+  const s = String(datumIso || "").slice(0, 10);
+  const m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m) return null;
+  let jahr = +m[1], monat = +m[2];
+  if (+m[3] > 15) { monat++; if (monat > 12) { monat = 1; jahr++; } }
+  return `${jahr}-${String(monat).padStart(2, "0")}-15`;
+}
+
+/** L'état de la coupe d'un Vorschuss : à couper, en retard, déjà coupé. */
+export function abzugStand(antrag, heute = new Date()) {
+  if (!antrag || antrag.typ !== "vorschuss") return null;
+  if (antrag.status === "abgezogen")
+    return { stufe: "abgezogen", faellig: antrag.abzugFaellig || null, am: antrag.abgezogenAm || null };
+  if (antrag.status !== "genehmigt") return null;
+  const faellig = antrag.abzugFaellig || abzugFaelligkeit(antrag.entschiedenAm || antrag.updatedAt || antrag.createdAt);
+  const heuteIso = heute instanceof Date ? heute.toISOString().slice(0, 10) : String(heute).slice(0, 10);
+  if (!faellig) return { stufe: "offen", faellig: null };
+  return { stufe: heuteIso > faellig ? "ueberfaellig" : "offen", faellig };
+}
 
 export function typInfo(typ) {
   switch (typ) {
@@ -25,6 +50,8 @@ export function statusInfo(status) {
   switch (status) {
     case "genehmigt": return { label: "genehmigt", farbe: "gruen" };
     case "abgelehnt": return { label: "abgelehnt", farbe: "rot" };
+    // n°115 : la coupe au salaire du 15 clôt le circuit du Vorschuss.
+    case "abgezogen": return { label: "vom Lohn abgezogen", farbe: "blau" };
     case "beantragt":
     default:          return { label: "beantragt", farbe: "orange" };
   }

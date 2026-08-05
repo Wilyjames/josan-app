@@ -1888,21 +1888,43 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     const seen=new Set();
     betroffen.forEach(e=>{const id=maByName(data.stammdaten,e.name)?.id;
       if(id&&!seen.has(id)){seen.add(id);melde(schichtAenderungNotif(id,baustelle,{wi,weekTag:week.tag,block:bi,tag:d}));}});};
+  // CORRECTION 06.08 (bug signalé : « on n'arrive pas à changer le statut
+  // d'une Baustelle, ça bugue ») : l'ÉCRITURE PASSE D'ABORD. Auparavant
+  // mut() était la dernière ligne — la moindre erreur dans une notification
+  // (destinataire inconnu, Mitarbeiter absent des Stammdaten…) ou un
+  // window.prompt annulé empêchait le statut d'être enregistré, sans le
+  // moindre message. Désormais : on écrit, PUIS on notifie ; chaque effet
+  // de bord est isolé, un échec ne peut plus manger la saisie.
   const setDay=(bi,d,f,v)=>{
-    if(!nurLesen&&f==="status"){const D=week.blocks[bi]&&week.blocks[bi].days[d];
+    const D=week.blocks[bi]&&week.blocks[bi].days[d];
+    const altStatus=clean(D&&D.status)||"geplant";
+    const neuStatus=clean(v)||"geplant";
+    const istStatus=f==="status";
+    const wirdStorniert=istStatus&&!istStornoStatus(D&&D.status)&&istStornoStatus(v);
+    // Le motif se demande AVANT l'écriture (il appartient à la même décision),
+    // mais un prompt annulé n'annule PAS le changement de statut.
+    let grund=null;
+    if(!nurLesen&&istStatus&&altStatus!==neuStatus&&wirdStorniert){
+      try{grund=window.prompt(tt("Grund für diesen Status? (kommt in den Verlauf)"))||null;}
+      catch{grund=null;}
+    }
+    // 1) LA SAISIE, toujours et d'abord.
+    mut(w=>{w.blocks[bi].days[d][f]=v;});
+    if(nurLesen)return;
+    // 2) Les effets de bord — chacun isolé.
+    if(istStatus&&altStatus!==neuStatus){
       // Bloc 3 (mission 48) : CHAQUE changement de statut entre au Verlauf —
-      // ancien statut, nouveau statut, personne responsable (session, Bloc 2),
-      // date+heure, motif. Les statuts eux-mêmes restent intacts (n°53/54).
-      const alt=clean(D&&D.status)||"geplant";const neu=clean(v)||"geplant";
-      if(alt!==neu){
-        const grund=(!istStornoStatus(D&&D.status)&&istStornoStatus(v))
-          ?(window.prompt(tt("Grund für diesen Status? (kommt in den Verlauf)"))||null):null;
-        schichtStatusSpur({week,bi,d,alt,neu,grund})
-          .catch(err=>console.warn("[plan] Verlauf",err));
-      }
-      if(!istStornoStatus(D&&D.status)&&istStornoStatus(v))meldeStorno(bi,d,v);}
-    if(!nurLesen&&(f==="uhrzeit"||f==="tp")&&clean(v))meldeAenderung(bi,d);
-    mut(w=>{w.blocks[bi].days[d][f]=v;});};
+      // ancien statut, nouveau statut, personne responsable, date+heure, motif.
+      try{schichtStatusSpur({week,bi,d,alt:altStatus,neu:neuStatus,grund})
+        .catch(err=>console.warn("[plan] Verlauf",err));}
+      catch(err){console.warn("[plan] Verlauf",err);}
+    }
+    if(wirdStorniert){
+      try{meldeStorno(bi,d,v);}catch(err){console.warn("[plan] Storno-Notif",err);}
+    }
+    if((f==="uhrzeit"||f==="tp")&&clean(v)){
+      try{meldeAenderung(bi,d);}catch(err){console.warn("[plan] Änderungs-Notif",err);}
+    }};
   // Audit LIVE 06.08 : la ligne neuve arrivait PRÉ-REMPLIE avec le premier
   // Mitarbeiter de la liste (alphabétique) — en production, ça affectait
   // « Alain » par accident, notification réelle comprise. La ligne naît VIDE ;

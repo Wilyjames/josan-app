@@ -1373,6 +1373,19 @@ Lohn (automatisch)→Konditionen pour ÜZ/NZ/SZ/FZ % ; →Büro pour Fixgehalt/S
    (nom, montant, date, statut) — les genehmigt en évidence comme
    « à déduire du Lohn », les beantragt comme « en attente ».]
 
+« le lohn manager doit avoir un übersicht de tout les vorschuss accorder il doit voir le nom , prenom , date montant etc..le vorschuss accorder  doit etre coupé au payement du salaire le 15 du moi » (06.08.2026)
+
+[→ (115) LE VORSCHUSS SE COUPE AU SALAIRE DU 15.
+   L'Übersicht du Lohn-Managers (onglet Abzüge, n°114) montre chaque
+   Vorschuss accordé : nom complet, date, montant, motif, décideur — ET
+   sa FÄLLIGKEIT : accordé jusqu'au 15 inclus → coupé au salaire du 15
+   de CE mois ; accordé après le 15 → au 15 du mois SUIVANT. Le circuit
+   gagne l'étape « abgezogen » : le Lohn-Manager clique « ✂ am 15.
+   abgezogen » (seul un genehmigt peut l'être), l'acte entre au Verlauf,
+   le Mitarbeiter est notifié. Un genehmigt dont le 15 est passé sans
+   coupe s'affiche ÜBERFÄLLIG en rouge ; l'en-tête totalise ce qui est
+   à couper à la prochaine paie.]
+
 [→ (69) MITARBEITERVERLAUF-PDF — REPROCHE PUIS RÉTRACTATION.
    Wilfrid a d'abord reproché que le PDF du Mitarbeiterverlaufs sorte
    encore sur l'ancien gabarit, puis a RETIRÉ sa remarque : « c'était

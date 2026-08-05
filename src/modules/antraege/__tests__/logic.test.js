@@ -3,7 +3,7 @@
 // check-in → Pünktlichkeit (schichtStartIso, écart, palier).
 import { describe, it, expect } from "vitest";
 import {
-  ANTRAG_TYP, ANTRAG_STATUS, typInfo, statusInfo,
+  ANTRAG_TYP, ANTRAG_STATUS, typInfo, statusInfo, abzugFaelligkeit, abzugStand,
   zustaendigFuer, kannBearbeiten, antraegeFuer, antragFehler, antraegeVon, offeneAnzahl,
   schichtStartIso, puenktlichkeit, puenktlichkeitInfo, schonEingecheckt,
 } from "../logic.js";
@@ -11,10 +11,40 @@ import {
 describe("enums & infos", () => {
   it("types & statuts", () => {
     expect(ANTRAG_TYP).toEqual(["tausch", "vorschuss"]);
-    expect(ANTRAG_STATUS).toEqual(["beantragt", "genehmigt", "abgelehnt"]);
+    // n°115 : le Vorschuss se coupe au salaire du 15 — « abgezogen » clôt le circuit.
+    expect(ANTRAG_STATUS).toEqual(["beantragt", "genehmigt", "abgelehnt", "abgezogen"]);
+    expect(statusInfo("abgezogen").farbe).toBe("blau");
     expect(typInfo("vorschuss").ic).toBe("💶");
     expect(statusInfo("genehmigt").farbe).toBe("gruen");
     expect(statusInfo("x").farbe).toBe("orange");
+  });
+});
+
+describe("n°115 — le Vorschuss se coupe au salaire du 15", () => {
+  it("accordé JUSQU'AU 15 inclus → le 15 de CE mois ; après → le 15 du SUIVANT", () => {
+    expect(abzugFaelligkeit("2026-08-03")).toBe("2026-08-15");
+    expect(abzugFaelligkeit("2026-08-15")).toBe("2026-08-15");   // le 15 compte encore
+    expect(abzugFaelligkeit("2026-08-16")).toBe("2026-09-15");
+    expect(abzugFaelligkeit("2026-12-20")).toBe("2027-01-15");   // passage d'année
+    expect(abzugFaelligkeit("2026-08-20T22:10:00.000Z")).toBe("2026-09-15");
+    expect(abzugFaelligkeit("")).toBe(null);
+  });
+
+  it("l'état de la coupe : à couper, EN RETARD, déjà coupé", () => {
+    const basis = { typ: "vorschuss", status: "genehmigt", entschiedenAm: "2026-08-03", abzugFaellig: "2026-08-15" };
+    expect(abzugStand(basis, new Date("2026-08-10")).stufe).toBe("offen");
+    expect(abzugStand(basis, new Date("2026-08-16")).stufe).toBe("ueberfaellig");
+    expect(abzugStand({ ...basis, status: "abgezogen", abgezogenAm: "2026-08-15" }).stufe).toBe("abgezogen");
+    // un Vorschuss non tranché, ou un autre type, n'a pas d'échéance de coupe
+    expect(abzugStand({ ...basis, status: "beantragt" })).toBe(null);
+    expect(abzugStand({ typ: "tausch", status: "genehmigt" })).toBe(null);
+  });
+
+  it("sans date mémorisée, l'échéance se DÉDUIT de la décision", () => {
+    const s = abzugStand({ typ: "vorschuss", status: "genehmigt", updatedAt: "2026-08-20T09:00:00.000Z" },
+      new Date("2026-08-25"));
+    expect(s.faellig).toBe("2026-09-15");
+    expect(s.stufe).toBe("offen");
   });
 });
 

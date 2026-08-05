@@ -19,7 +19,10 @@ import { tt } from "../../../i18n.js";
 import { euro, tsLabel, clean } from "../../../lib/format.js";
 import { useLohnabzuege } from "../../kraftstoff/hooks.js";
 // n°114 : les VORSCHÜSSE retombent chez le Lohn — l'Übersicht à considérer.
+// n°115 : et la COUPE au salaire du 15.
 import { sonstigeAntraegeRepository } from "../../antraege/repository.js";
+import { abzugStand } from "../../antraege/logic.js";
+import { queryClient } from "../../../data/queryClient.js";
 
 const STATUS_CHIP = {
   vorgeschlagen: { klasse: "amber", ic: "⏳", label: "Wartet auf Entscheidung" },
@@ -94,40 +97,88 @@ function AbzugZeile({ l, bestaetigen, ablehnen, toast }) {
 export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche }) {
   const az = useLohnabzuege({ monat, bearbeiter });
   const summeOffen = az.offen.reduce((s, l) => s + (+l.betrag || 0), 0);
-  // n°114 : les Vorschüsse — le Lohn doit les considérer, les voici.
+  // n°114/115 : les Vorschüsse — l'Übersicht ET la coupe au 15.
   const vq = useQuery({ queryKey: ["sonstige", "lohn"], queryFn: () => sonstigeAntraegeRepository.liste() });
   const vorschuesse = useMemo(() => (((vq.data || {}).antraege) || [])
     .filter((a) => a.typ === "vorschuss")
     .filter((a) => !suche || String(a.name || "").toLowerCase().includes(String(suche).toLowerCase()))
-    .sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || ""))), [vq.data, suche]);
+    .map((a) => ({ ...a, stand: abzugStand(a) }))
+    // à couper d'abord (les retards en tête), le passé ensuite
+    .sort((a, b) => {
+      const rang = (x) => x.stand?.stufe === "ueberfaellig" ? 0 : x.stand?.stufe === "offen" ? 1 : 2;
+      return rang(a) - rang(b) || String(b.createdAt || "").localeCompare(String(a.createdAt || ""));
+    }), [vq.data, suche]);
   const vGenehmigt = vorschuesse.filter((a) => a.status === "genehmigt");
   const vSummeGenehmigt = vGenehmigt.reduce((s, a) => s + (+a.betrag || 0), 0);
+  const vUeberfaellig = vorschuesse.filter((a) => a.stand?.stufe === "ueberfaellig");
+  const [busyId, setBusyId] = useState(null);
+  const abziehen = async (a) => {
+    setBusyId(a.id);
+    try {
+      await sonstigeAntraegeRepository.vorschussAbziehen({ id: a.id, abgezogenVon: bearbeiter });
+      queryClient.invalidateQueries({ queryKey: ["sonstige"] });
+      toast && toast(`✂ ${tt("Vom Lohn abgezogen")} — ${euro(a.betrag)}`);
+    } catch (e) { toast && toast(e.message, "err"); }
+    setBusyId(null);
+  };
 
   return (
     <>
-    {/* n°114 : L'ÜBERSICHT DES VORSCHÜSSE — au-dessus des coupures. */}
+    {/* n°114/115 : L'ÜBERSICHT DES VORSCHÜSSE + LA COUPE AU 15. */}
     <section className="sec">
       <div className="sec-h"><span className="sec-n">💸</span>
-        <span className="sec-t">{tt("VORSCHÜSSE — VOM LOHN ZU BERÜCKSICHTIGEN")} ({vorschuesse.length})</span>
+        <span className="sec-t">{tt("VORSCHÜSSE — ÜBERSICHT & ABZUG AM 15.")} ({vorschuesse.length})</span>
         <span className="grow" />
+        {vUeberfaellig.length > 0 &&
+          <span className="kf-chip rot">{vUeberfaellig.length} {tt("überfällig")}</span>}
         {vGenehmigt.length > 0 &&
-          <span className="kf-chip gruen">{vGenehmigt.length} {tt("genehmigt")} · {euro(vSummeGenehmigt)}</span>}
+          <span className="kf-chip gruen" style={{ marginLeft: 6 }}>{tt("abzuziehen")}: {euro(vSummeGenehmigt)}</span>}
       </div>
       <div className="sec-b">
-        <div className="hint">{tt("Jeder Vorschuss-Antrag landet auch hier (n°114). GENEHMIGT = vom Lohn des Mitarbeiters abzuziehen; beantragt = wartet auf die Entscheidung (GF/Teamleiter). Entschieden wird im Bereich Anträge.")}</div>
+        <div className="hint">{tt("Jeder gewährte Vorschuss steht hier mit Name, Datum und Betrag. Er wird beim GEHALT AM 15. abgezogen: bis zum 15. gewährt → 15. dieses Monats; danach → 15. des Folgemonats. Der Klick „am 15. abgezogen“ schließt den Vorgang, hält ihn im Verlauf fest und informiert den Mitarbeiter.")}</div>
         {!vorschuesse.length && <div className="hint">{tt("Keine Vorschuss-Anträge.")}</div>}
-        {vorschuesse.map((a) => (
-          <div key={a.id} className="kf-saldozeile">
-            <b className="kf-saldozeile-n">{a.name || "—"}</b>
-            <b className={"kf-bew-b" + (a.status === "genehmigt" ? " neg" : "")}>{a.betrag != null ? euro(a.betrag) : "—"}</b>
-            <span className="fns">{tsLabel(a.createdAt)}</span>
-            {a.grund && <span className="fns">{a.grund}</span>}
-            <span className={"kf-chip " + (a.status === "genehmigt" ? "gruen" : a.status === "abgelehnt" ? "rot" : "amber")}>
-              {a.status === "genehmigt" ? "✓ " + tt("vom Lohn abziehen")
-                : a.status === "abgelehnt" ? "✕ " + tt("abgelehnt")
-                : "⏳ " + tt("wartet auf Entscheidung")}</span>
-            {a.bearbeitetVon && <span className="fns">{a.bearbeitetVon}</span>}
-          </div>))}
+        {!!vorschuesse.length &&
+          <div className="table-scroll" style={{ marginTop: 8 }}>
+            <table className="tbl"><thead><tr>
+              <th>{tt("Mitarbeiter")}</th><th className="r">{tt("Betrag")}</th>
+              <th>{tt("Beantragt am")}</th><th>{tt("Genehmigt am")}</th>
+              <th>{tt("Abzug fällig (15.)")}</th><th>{tt("Grund")}</th>
+              <th>{tt("Entschieden von")}</th><th>{tt("Status")}</th><th className="no-print" />
+            </tr></thead><tbody>
+              {vorschuesse.map((a) => {
+                const st = a.stand || {};
+                return (
+                  <tr key={a.id}>
+                    <td className="b">{a.name || "—"}</td>
+                    <td className={"r tnum b" + (a.status === "genehmigt" ? " red" : "")}>{a.betrag != null ? euro(a.betrag) : "—"}</td>
+                    <td className="tnum fns">{tsLabel(a.createdAt)}</td>
+                    <td className="tnum fns">{a.entschiedenAm ? tsLabel(a.entschiedenAm) : a.status === "genehmigt" ? tsLabel(a.updatedAt) : "—"}</td>
+                    <td className="tnum">{st.faellig
+                      ? <b style={st.stufe === "ueberfaellig" ? { color: "#A2332F" } : undefined}>{st.faellig}</b>
+                      : "—"}</td>
+                    <td className="fns">{a.grund || "—"}</td>
+                    <td className="fns">{a.bearbeitetVon || "—"}</td>
+                    <td>
+                      {a.status === "abgezogen"
+                        ? <span className="kf-chip blau">✂ {tt("abgezogen")}{a.abzugMonat ? " · " + a.abzugMonat : ""}</span>
+                        : a.status === "abgelehnt" ? <span className="kf-chip rot">✕ {tt("abgelehnt")}</span>
+                        : a.status === "genehmigt"
+                          ? <span className={"kf-chip " + (st.stufe === "ueberfaellig" ? "rot" : "gruen")}>
+                            {st.stufe === "ueberfaellig" ? "⚠ " + tt("überfällig") : "✓ " + tt("abzuziehen")}</span>
+                          : <span className="kf-chip amber">⏳ {tt("wartet auf Entscheidung")}</span>}
+                    </td>
+                    <td className="no-print">
+                      {a.status === "genehmigt" &&
+                        <button className="btn-prim sm" disabled={busyId === a.id}
+                          title={tt("Beim Gehalt am 15. abgezogen — schließt den Vorgang")}
+                          onClick={() => abziehen(a)}>✂ {tt("am 15. abgezogen")}</button>}
+                      {a.status === "abgezogen" && a.abgezogenVon &&
+                        <span className="fns">{a.abgezogenVon}</span>}
+                    </td>
+                  </tr>);
+              })}
+            </tbody></table>
+          </div>}
       </div>
     </section>
     <section className="sec">
