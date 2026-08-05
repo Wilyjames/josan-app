@@ -1,4 +1,4 @@
-// Theme (couleurs) + CSS de l'app — extrait tel quel de la v15_1.
+﻿// Theme (couleurs) + CSS de l'app — extrait tel quel de la v15_1.
 
 // Palette « Atelier » : ivoire chaud + or profond + neutres tièdes + statuts raffinés.
 // (Recolore toute l'app d'un coup — toutes les règles CSS passent par cet objet.)
@@ -972,6 +972,33 @@ html{scroll-behavior:smooth}
 
 /* ===== V12 ===== */
 .mc-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:9px}
+/* ---- Präsenz-Kontrolle « Plan ⇄ Realität » (n°93 : enfin habillée) ---- */
+.pkx{display:grid;gap:14px}
+.pkx-card{background:#fff;border:1px solid ${C.line};border-radius:16px;padding:14px 16px;
+  box-shadow:0 1px 2px rgba(15,23,42,.05),0 8px 24px -18px rgba(15,23,42,.25)}
+.pkx-h{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin-bottom:6px}
+.pkx-h>b{font-size:15px;letter-spacing:.2px;color:${C.ink}}
+.pkx-tag{font-size:11.5px;font-weight:800;color:${C.slate};background:${C.paper};
+  border:1px solid ${C.line};border-radius:999px;padding:3px 10px}
+.pkx-bilanz{display:flex;flex-wrap:wrap;gap:4px 14px;padding:8px 12px;margin:2px 0 8px;
+  background:${C.paper};border:1px solid ${C.line};border-radius:12px}
+.pkx-bilanz b{color:${C.primDeep}}
+.pkx-row{display:grid;grid-template-columns:minmax(180px,1.4fr) auto auto auto;
+  align-items:center;gap:8px 16px;padding:9px 4px;border-top:1px dashed ${C.line}}
+.pkx-row:first-of-type{border-top:0}
+.pkx-name{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;min-width:0}
+.pkx-zeit{white-space:nowrap}
+.pkx-ist{display:inline-flex;align-items:center;gap:6px}
+.pkx-ist .inp.mini{width:74px;text-align:center}
+.pkx-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;
+  margin-top:10px;padding-top:10px;border-top:1px solid ${C.line}}
+[data-theme=dark] .pkx-card{background:#151B24;border-color:#2A3442;box-shadow:none}
+[data-theme=dark] .pkx-h>b{color:#E7EDF5}
+[data-theme=dark] .pkx-tag{background:#1B222D;border-color:#303C4C;color:#96A2B2}
+[data-theme=dark] .pkx-bilanz{background:#1B222D;border-color:#2A3442}
+[data-theme=dark] .pkx-bilanz b{color:#9CC3F5}
+[data-theme=dark] .pkx-row{border-top-color:#2A3442}
+[data-theme=dark] .pkx-actions{border-top-color:#2A3442}
 .anw-btns{display:inline-flex;gap:5px;flex-wrap:wrap}
 .anw{border:1.5px solid ${C.line};background:#fff;border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:800;color:${C.slate};transition:all .12s}
 .anw:hover{border-color:${C.prim};color:${C.primDeep}}
@@ -2517,6 +2544,18 @@ img,svg,canvas,video{max-width:100%;height:auto}
 @media(max-width:900px){
  .anw{min-height:40px;display:inline-flex;align-items:center;justify-content:center;padding:8px 12px}
  .mc-actions .linkbtn,.mc-ln .linkbtn{min-height:40px;display:inline-flex;align-items:center;padding:8px 6px}
+}
+
+/* 7b. Präsenz-Kontrolle : sur téléphone, chaque personne devient une CARTE
+   empilée — nom en tête, temps/Ist/présence en lignes pleines, doigts ≥40px */
+@media(max-width:820px){
+ .pkx-row{grid-template-columns:1fr;gap:8px;padding:12px 2px}
+ .pkx-zeit{white-space:normal}
+ .pkx-ist{width:100%;justify-content:flex-start}
+ .pkx-ist .inp.mini{flex:1 1 0;max-width:110px;min-height:40px}
+ .pkx-actions{justify-content:stretch}
+ .pkx-actions .btn-ghost{flex:1 1 auto;min-height:42px}
+ .pkx-bilanz{gap:4px 10px;font-size:12px}
 }
 
 /* 8. Boutons-glyphes de tableau (✎ 🗑 ⬇ öffnen) : hauteur de frappe + écart ; flèches mois/semaine */
