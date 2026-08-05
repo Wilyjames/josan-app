@@ -22,7 +22,7 @@
 import { dayDate, isoDay } from "../../lib/dates.js";
 import { rateFor, zuschlaegeFuer, maByName } from "../../lib/lohn.js";
 import { funktionsCode, funktionsLabel, FUNKTIONS_KATALOG, ZEIT_KATEGORIEN, zeitKategorie, funktionsZusatz } from "../../lib/funktionen.js";
-import { vertragMitVolumen, zuschlaegeErlaubt, azkMonat, ueberzeitRegel , krankBezahlt } from "../../lib/vertrag.js";
+import { vertragMitVolumen, zuschlaegeErlaubt, azkMonat, ueberzeitRegel, absenzBezahlt } from "../../lib/vertrag.js";
 
 export const NACHWEIS_SAETZE_STANDARD = { uez: 25, nz: 25, sz: 50, fz: 100 };
 export const nachweisSaetze = (sd) => ({ ...NACHWEIS_SAETZE_STANDARD, ...((sd && sd.nachweisSaetze) || {}) });
@@ -123,9 +123,11 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
   const grundsatz = Number(((sd.loehne || {})[ma.id] || {}).std || 0);
   const zusaetze = sd.funktionsZusaetze || {};
   const einsatzStd = R2(zeilen.filter((z) => z.art === "einsatz").reduce((s, z) => s + z.std, 0));
-  // n°64 (04.08, TRÈS IMPORTANT) : le Krank n'est PAYÉ qu'en Vollzeit —
-  // pour toutes les autres Vertragsarten il reste DOCUMENTÉ, jamais compté.
-  const katBezahlt = (zk) => !!(zk && zk.bezahlt && (zk.id !== "krank" || krankBezahlt(ma)));
+  // n°64 (standard) + n°104 (réglable) : le Krank n'est PAYÉ qu'en Vollzeit,
+  // sauf réglage contraire dans le panneau Vertragsart × catégorie
+  // (sd.absenzRegeln). zk.bezahlt reste le verrou dur : AZK Auf/Ab ne se
+  // paient JAMAIS, quel que soit le réglage.
+  const katBezahlt = (zk) => !!(zk && zk.bezahlt && absenzBezahlt(sd, ma, zk.id));
   const kategorieBezahlt = R2(zeilen.filter((z) => z.art === "kategorie" && katBezahlt(zeitKategorie(z.als)))
     .reduce((s, z) => s + z.std, 0));
 

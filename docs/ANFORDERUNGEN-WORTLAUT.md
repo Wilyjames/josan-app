@@ -1185,6 +1185,41 @@ Lohn (automatisch)→Konditionen pour ÜZ/NZ/SZ/FZ % ; →Büro pour Fixgehalt/S
    retenue reste chez le Steuerberater (l'app livre Brutto + classe —
    elle n'applique pas le Programmablaufplan du BMF).]
 
+## 06.08.2026 — Abwesenheiten : Übersicht, saisie bureau, règles de paie par Vertragsart
+
+« mais comment est ce qu on sait que tel mitarbeiter a urlaub de tel periode a tel periode pour quil ne soit pas eingeplannt? as tu vraiment fait mes anforderung de tout les blocks? » / « c est la meme chose avec les krankheit ou est ce que dans le code on peut ecrireque tel personne est abscente ou malade de tel date a tel date? » / « meme quand un mitarbeiter plannifie ses abwesenheiten ou est ce que ca se voit ? » (06.08.2026)
+
+« oui mais on a aucun übersicht dans lequel on peut voir la liste des mitarbeiter qui ont urlaub avec la date de leu abscence..les mitarbeiter malade avec la date (periode d abscence) , les mitarbeiter qui sont indisponible ..bref on doit avoir tout ces übersicht..et ca doit agir dans le plannung et les lohn selon les regles que je t ai donné » (06.08.2026)
+
+[→ (103) ABWESENHEITS-ÜBERSICHT — NOUVEL ÉCRAN + SAISIE BUREAU.
+   Constat exact : le mécanisme AGIT déjà partout (Urlaub/Krank genehmigt
+   → exclusion du Vorschlag de candidats, marquage à la Zuweisung,
+   alerte rouge au Cockpit si planifié quand même, bascule « pendeln »
+   rétroactive + notification Einsatzleitung ; Verfügbarkeit « kann
+   nicht » pareil ; la paie suit n°64) — mais AUCUN écran ne montrait la
+   LISTE : qui a Urlaub et quand, qui est malade et sur quelle période,
+   qui s'est déclaré indisponible. Livré : écran ABWESENHEITEN
+   (Urlaub · Krank · Nicht verfügbar, périodes von–bis, jours, actif/
+   à venir/passé, « heute abwesend » en tête) pour Einsatzleitung /
+   Verwaltung / Lohn / GF / Teamleiter / Admin. ET la saisie BUREAU
+   (« telefonisch gemeldet ») : quelqu'un appelle malade → le bureau
+   erfasst von–bis à sa place ; si le rôle a le droit de décider
+   (Krank : aussi l'Einsatzleitung ; sinon GF/Teamleiter), ça vaut TOUT
+   DE SUITE et coule dans la planification/paie ; sinon ça attend en
+   Offen. Le Mitarbeiter est prévenu dans ses messages.]
+
+« on doit avoir un pannel ou on einstellen l interaction des abscence sur le payement  des lohn en fonction des vertragart ..on doit pouvoir einstellen flexiblement quand le urlaub est payer , quand le krankheit est payer , etc etc » (06.08.2026)
+
+[→ (104) RÈGLES DE PAIE DES ABSENCES — PANNEAU PAR VERTRAGSART.
+   Nouveau panneau dans Lohn → Konditionen : une grille Vertragsart ×
+   catégorie (Krank, Urlaub, Feiertag, UP, Büro) avec cases « bezahlt ».
+   Défauts = les règles actées jusqu'ici (n°64 : Krank payé UNIQUEMENT
+   en Vollzeit ; Urlaub/Feiertag/UP/Büro payés pour tous) — mais chaque
+   case est réglable et le Nachweis/Lohn suit IMMÉDIATEMENT le réglage
+   (sd.absenzRegeln, app = source unique). Une catégorie non payée reste
+   DOCUMENTÉE (lignes, damier, AZK-Ist) — seul l'argent ne suit pas,
+   même mécanique que le Krank Teilzeit d'aujourd'hui.]
+
 [→ (69) MITARBEITERVERLAUF-PDF — REPROCHE PUIS RÉTRACTATION.
    Wilfrid a d'abord reproché que le PDF du Mitarbeiterverlaufs sorte
    encore sur l'ancien gabarit, puis a RETIRÉ sa remarque : « c'était

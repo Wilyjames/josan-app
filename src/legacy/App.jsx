@@ -103,6 +103,7 @@ const TodoEcke=faul(()=>import("../modules/todo/components/TodoEcke.jsx"));
 const StellungnahmeBereich=faul(()=>import("../modules/notation/components/StellungnahmeBereich.jsx"));
 const DiagnoseView=faul(()=>import("../modules/diagnose/components/DiagnoseView.jsx"));
 const VerlaufView=faul(()=>import("../modules/verlauf/components/VerlaufView.jsx")); // n°99
+const AbwesenheitenView=faul(()=>import("../modules/abwesenheit/components/AbwesenheitenView.jsx")); // n°103
 const SonstigeAntraegeBereich=faul(()=>import("../modules/antraege/components/SonstigeAntraegeBereich.jsx"));
 const MaSonstigeAntraege=faul(()=>import("../modules/antraege/components/MaSonstigeAntraege.jsx"));
 const SchwarzesBrett=faul(()=>import("../modules/anschlaege/components/SchwarzesBrett.jsx"));
@@ -930,7 +931,7 @@ const NAVG=[
  // n°60 (04.08) : « restaure les menu d avant..Material /material qr..remets la
  // version comme c etait » — les DEUX entrées reviennent, à l'identique.
  ["PLANUNG",[["plan","Wochenplan",I.plan],["quartal","Wochen-Übersicht",I.grid],["bilanz","Wochenbilanz",I.rows],["postfach","Baustellen-Postfach",I.box],["datencenter","Datencenter",I.box],["fuel","Kraftstoff",I.fuel],["material","Material",I.box],["matverfolgung","Material-QR",I.qr],["ln","Leistungsnachweise",I.check],["notation","Notation & Stellungnahme",I.alert]]],
- ["KOMMUNIKATION",[["wa","WhatsApp",I.send],["unbest","Bestätigungen",I.clock],["durchfuehrung","Durchführung",I.check],["msgs","Mitteilungen",I.mail],["antr","Anträge",I.inbox]]],
+ ["KOMMUNIKATION",[["wa","WhatsApp",I.send],["unbest","Bestätigungen",I.clock],["durchfuehrung","Durchführung",I.check],["msgs","Mitteilungen",I.mail],["antr","Anträge",I.inbox],["abwesenheiten","Abwesenheiten",I.users]]],
  // P6 (Wortlaut §25) : réception des fichiers classés — chaque profil Dispo voit
  // les fichiers de SON domaine (klassifikation). Présent pour tous (STATS_BASE).
  // P5 (Wortlaut 18.07 §2.7) : le coin todo de CHAQUE profil — vue calendrier,
@@ -1212,6 +1213,9 @@ function Dispo(props){
           <SonstigeAntraegeBereich drole={drole} toast={props.toast}
             mitarbeiter={data.stammdaten.mitarbeiter}/>
         </>}
+        {/* n°103 : l'Übersicht des absences — qui manque quand (Urlaub, Krank,
+            nicht verfügbar), périodes von–bis, « heute abwesend » en tête. */}
+        {view==="abwesenheiten"&&<AbwesenheitenView antraege={props.antraege} verf={props.verf} data={data}/>}
         {view==="lohn"&&<LohnView {...props}/>}
         {view==="lohnmonat"&&<LohnMonatView {...props}/>}
         {view==="loehne"&&<LohnSaetzeView {...props}/>}
@@ -2627,6 +2631,69 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
     ?["einsatzleiter","chefin","teamleiter","master"].includes(drole)
     :["chefin","teamleiter","master"].includes(drole);
   const[seenAU,setSeenAU]=useState(new Set());
+  // Effets d'un Urlaub GENEHMIGT — décompte du solde (CORRECTION 25.07) +
+  // libération Einsatzleitung si des Schichten sont touchées (Wortlaut 33).
+  // Partagés entre la décision normale et la saisie téléphonique (n°103).
+  const urlaubGenehmigtWirkung=(a)=>{
+    const m=maByName(data&&data.stammdaten,a.name);
+    if(!m)return;
+    verwaltungRepository.urlaubVerbuchen({maId:m.id,antragId:a.id,von:a.von,bis:a.bis,
+      akteur:DROLE_LABEL[drole]||"Verwaltung"})
+      .then(r=>{if(r.tage>0)toast(`🏖 ${r.tage} ${tt("Urlaubstag(e) vom Konto abgezogen")}`);})
+      .catch(e=>console.warn("[urlaub] Verbuchung",e));
+    // Wortlaut (33) : le congé ne retire personne du plan tout seul. Si des
+    // Schichten sont touchées, l'EINSATZLEITUNG doit libérer d'abord —
+    // c'est elle qui sait si le chantier tient sans lui.
+    const betroffen=allEinsaetze(data).filter(x=>x.name===a.name&&x.date
+      &&isoDay(x.date)>=String(a.von||"").slice(0,10)
+      &&isoDay(x.date)<=String(a.bis||a.von||"").slice(0,10))
+      .map(x=>({weekTag:x.weekTag||x.tagLabel||"",baustelle:x.baustelle,datum:isoDay(x.date)}));
+    if(betroffen.length){
+      verwaltungRepository.einsatzFreigabeAnfordern({antragId:a.id,maId:m.id,maName:a.name,
+        von:a.von,bis:a.bis,schichten:betroffen}).catch(e=>console.warn("[urlaub] Freigabe",e));
+      notificationsRepository.sende({an:"dispo:einsatzleiter",typ:"urlaub_freigabe",
+        prioritaet:"wichtig",id:"urlaub-frei:"+a.id,
+        titel:tt("Urlaub genehmigt — Einsatz freigeben?"),
+        text:`${a.name}: ${betroffen.length} ${tt("geplante Schicht(en) betroffen")} (${a.von} – ${a.bis||a.von}).`,
+        ziel:{view:"plan"}}).catch(()=>{});
+      toast(`⚠ ${betroffen.length} ${tt("geplante Schicht(en) — Einsatzleitung muss freigeben")}`,"warn");
+    }
+  };
+  // n°103 : « où est-ce qu'on écrit que X est malade de telle date à telle
+  // date ? » — la saisie BUREAU d'une absence signalée par téléphone. Si le
+  // rôle a le droit de décider ce type (Krank : aussi l'Einsatzleitung),
+  // elle vaut TOUT DE SUITE (genehmigt → planification, solde, paie) ;
+  // sinon elle attend en « Offen » comme un Antrag normal.
+  const[teOffen,setTeOffen]=useState(false);
+  const[teName,setTeName]=useState("");
+  const[teTyp,setTeTyp]=useState("krank");
+  const[teVon,setTeVon]=useState("");
+  const[teBis,setTeBis]=useState("");
+  const[teNotiz,setTeNotiz]=useState("");
+  const telErfassen=()=>{
+    if(!teName||!teVon){toast(tt("Mitarbeiter und Datum wählen"),"err");return;}
+    const sofort=darfEntscheiden(teTyp);
+    const jetzt=new Date().toISOString();
+    const basis=tt("telefonisch gemeldet")+" — "+tt("erfasst von")+" "+(DROLE_LABEL[drole]||drole);
+    const neu={id:uid(),typ:teTyp,name:teName,status:sofort?"genehmigt":"eingereicht",
+      erstellt:jetzt,von:teVon,bis:teBis||teVon,
+      detail:teNotiz?basis+" · "+teNotiz:basis,quelle:"buero",
+      ...(sofort?{entschieden:jetzt}:{})};
+    setAntraege([...antraege,neu]);
+    logEreignis({domaene:"antraege",aktion:"antrag_telefonisch",nachher:neu.status,
+      ref:{antragId:neu.id,typ:neu.typ,name:neu.name,von:neu.von,bis:neu.bis},
+      grund:basis}).catch(e=>console.warn("[antraege] Verlauf",e));
+    if(sofort&&teTyp==="urlaub")urlaubGenehmigtWirkung(neu);
+    // le Mitarbeiter retrouve la saisie dans SES messages, dans SA langue
+    if(setMsgs&&data){const m=maByName(data.stammdaten,teName);const L=(m&&m.sprache)||"de";
+      const lbl=(ANTRAG_META[teTyp]&&ANTRAG_META[teTyp].label)||"Antrag";
+      setMsgs([...(msgs||[]),{id:uid(),maId:m?m.id:teName,name:teName,from:"dispo",
+        von:DROLE_LABEL[drole]||"Disposition",topic:"allgemein",
+        text:(sofort?"✅ ":"⏳ ")+ttFor(L,lbl)+" — "+ttFor(L,sofort?"telefonisch erfasst":"erfasst, wartet auf Entscheidung"),
+        ts:jetzt,rd:false,rm:false}]);}
+    setTeName("");setTeVon("");setTeBis("");setTeNotiz("");setTeOffen(false);
+    toast(sofort?tt("Erfasst — gilt sofort und fließt in die Planung ein"):tt("Erfasst — wartet auf Entscheidung (GF / Teamleiter)"));
+  };
   // Tausch & Vorschuss sont désormais traités dans la section dédiée (module P5,
   // rendue juste en-dessous) — on les exclut de la liste legacy pour éviter le doublon.
   const sees=(a)=>{
@@ -2652,32 +2719,8 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
       if(m0)verwaltungRepository.urlaubStornieren({maId:m0.id,antragId:a.id,
         akteur:DROLE_LABEL[drole]||"Verwaltung"}).catch(e=>console.warn("[urlaub] Storno",e));
     }
-    if(a&&a.typ==="urlaub"&&status==="genehmigt"&&a.status!=="genehmigt"){
-      const m=maByName(data&&data.stammdaten,a.name);
-      if(m){
-        verwaltungRepository.urlaubVerbuchen({maId:m.id,antragId:a.id,von:a.von,bis:a.bis,
-          akteur:DROLE_LABEL[drole]||"Verwaltung"})
-          .then(r=>{if(r.tage>0)toast(`🏖 ${r.tage} ${tt("Urlaubstag(e) vom Konto abgezogen")}`);})
-          .catch(e=>console.warn("[urlaub] Verbuchung",e));
-        // Wortlaut (33) : le congé ne retire personne du plan tout seul. Si des
-        // Schichten sont touchées, l'EINSATZLEITUNG doit libérer d'abord —
-        // c'est elle qui sait si le chantier tient sans lui.
-        const betroffen=allEinsaetze(data).filter(x=>x.name===a.name&&x.date
-          &&isoDay(x.date)>=String(a.von||"").slice(0,10)
-          &&isoDay(x.date)<=String(a.bis||a.von||"").slice(0,10))
-          .map(x=>({weekTag:x.weekTag||x.tagLabel||"",baustelle:x.baustelle,datum:isoDay(x.date)}));
-        if(betroffen.length){
-          verwaltungRepository.einsatzFreigabeAnfordern({antragId:a.id,maId:m.id,maName:a.name,
-            von:a.von,bis:a.bis,schichten:betroffen}).catch(e=>console.warn("[urlaub] Freigabe",e));
-          notificationsRepository.sende({an:"dispo:einsatzleiter",typ:"urlaub_freigabe",
-            prioritaet:"wichtig",id:"urlaub-frei:"+a.id,
-            titel:tt("Urlaub genehmigt — Einsatz freigeben?"),
-            text:`${a.name}: ${betroffen.length} ${tt("geplante Schicht(en) betroffen")} (${a.von} – ${a.bis||a.von}).`,
-            ziel:{view:"plan"}}).catch(()=>{});
-          toast(`⚠ ${betroffen.length} ${tt("geplante Schicht(en) — Einsatzleitung muss freigeben")}`,"warn");
-        }
-      }
-    }
+    if(a&&a.typ==="urlaub"&&status==="genehmigt"&&a.status!=="genehmigt")
+      urlaubGenehmigtWirkung(a);
     if(a&&setMsgs&&data){const m=maByName(data.stammdaten,a.name);const L=(m&&m.sprache)||"de";
       const lbl=(ANTRAG_META[a.typ]&&ANTRAG_META[a.typ].label)||"Antrag";
       const txt=(status==="genehmigt"?"✅ ":"❌ ")+ttFor(L,lbl)+" \u2014 "+ttFor(L,status==="genehmigt"?"genehmigt":"abgelehnt");
@@ -2693,6 +2736,28 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
   const groups=[["eingereicht","Offen"],["in_pruefung","In Prüfung"],["genehmigt","Genehmigt"],["abgelehnt","Abgelehnt"],["storniert","Storniert"]];
   return(<div>
     {limited&&<div className="hint" style={{marginBottom:12}}>{tt("Einsatzleiter-Zugriff: nur Urlaub / Abwesenheit und Krankmeldungen (inkl. AU-Download & Entscheidung). Vorschüsse und Gespräche bearbeitet die Chefin.")}</div>}
+    {/* n°103 : la saisie BUREAU — quelqu'un appelle malade / empêché. */}
+    <Sec n="☎" t={tt("TELEFONISCH GEMELDET — ABSENZ ERFASSEN")}
+      sub={tt("Jemand ruft an (krank, verhindert)? Hier erfasst das Büro die Abwesenheit von–bis. Krankmeldungen gelten sofort (auch Einsatzleitung); Urlaub gilt sofort bei GF/Teamleiter — sonst wartet er als offener Antrag. Der Mitarbeiter wird in seinen Mitteilungen informiert.")}>
+      {!teOffen?<button className="btn-ghost" onClick={()=>setTeOffen(true)}>☎ {tt("Abwesenheit erfassen")}</button>
+      :<div style={{display:"flex",flexWrap:"wrap",gap:8,alignItems:"center"}}>
+        <select className="inp" style={{maxWidth:220}} value={teName} onChange={e=>setTeName(e.target.value)}>
+          <option value="">{tt("— Mitarbeiter —")}</option>
+          {(((data||{}).stammdaten||{}).mitarbeiter||[]).map(m=><option key={m.id} value={m.name}>{m.name}</option>)}
+        </select>
+        <select className="inp" style={{maxWidth:200}} value={teTyp} onChange={e=>setTeTyp(e.target.value)}>
+          <option value="krank">🤒 {tt("Krankmeldung (AU)")}</option>
+          <option value="urlaub">🏖 {tt("Urlaub / Abwesenheit")}</option>
+        </select>
+        <input className="inp" type="date" value={teVon} onChange={e=>setTeVon(e.target.value)}/>
+        <span>→</span>
+        <input className="inp" type="date" value={teBis} min={teVon} onChange={e=>setTeBis(e.target.value)}/>
+        <input className="inp" style={{minWidth:180,flex:"1 1 200px"}} placeholder={tt("Notiz (z. B. AU folgt per Foto)")}
+          value={teNotiz} onChange={e=>setTeNotiz(e.target.value)}/>
+        <button className="btn-ghost sm" onClick={()=>setTeOffen(false)}>{tt("Abbrechen")}</button>
+        <button className="btn-dark" onClick={telErfassen}>☎ {tt("Erfassen")}</button>
+      </div>}
+    </Sec>
     {groups.map(([st,label])=>{const list=antraege.filter(a=>a.status===st&&sees(a));
       return(<Sec key={st} n={st==="eingereicht"?"!":"·"} t={`${label.toUpperCase()} (${list.length})`}>
         {list.length?list.map(a=>{const M=ANTRAG_META[a.typ]||ANTRAG_META.urlaub;const locked=a.fileId&&!seenAU.has(a.id);

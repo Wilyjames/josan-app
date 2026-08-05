@@ -72,6 +72,21 @@ export const ueberzeitRegel = (ma) =>
 export const ueberzeitRegelLabel = (r) =>
   r === "zuschlag" ? "ÜZ ausbezahlt (+%)" : "Überstunden → AZK";
 
+// ---------- Règles de paie des absences (n°104) ----------
+//  « on doit pouvoir einstellen flexiblement quand le urlaub est payer,
+//  quand le krankheit est payer » — une grille Vertragsart × catégorie.
+//  Le STANDARD reste le Wortlaut n°64 : Krank payé UNIQUEMENT en Vollzeit ;
+//  Urlaub/Feiertag/UP/Büro payés pour tous. sd.absenzRegeln =
+//  { [vertragsartId]: { [kategorieId]: true|false } } — une case réglée
+//  dévie du standard pour CE contrat ; case absente = standard.
+export function absenzBezahlt(sd, ma, kategorieId) {
+  const vertrag = String((ma && ma.vertrag) || "");
+  const regel = sd && sd.absenzRegeln && sd.absenzRegeln[vertrag];
+  if (regel && regel[kategorieId] != null) return !!regel[kategorieId];
+  if (kategorieId === "krank") return krankBezahlt(ma);
+  return true;
+}
+
 // ---------- Lohnsteuerklasse 1–6 (Bloc 2.5 + n°102) ----------
 //  §38b EStG — les six classes selon la loi allemande. L'app PORTE la
 //  classe (réglage par Mitarbeiter, export au Steuerberater) ; le calcul

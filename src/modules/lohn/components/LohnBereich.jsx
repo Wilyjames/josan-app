@@ -39,6 +39,10 @@ import LohnabzuegeTab from "./LohnabzuegeTab.jsx";
 import NachweisTab from "./NachweisTab.jsx";
 // Bloc 13 : les défauts ÜZ/NZ/SZ/FZ — placeholders de l'éditeur Konditionen.
 import { NACHWEIS_SAETZE_STANDARD } from "../nachweis.js";
+// n°104 : la grille Absenz × Vertragsart — quand l'absence est-elle payée ?
+import { VERTRAGSARTEN as VERTRAGS_KATALOG, absenzBezahlt } from "../../../lib/vertrag.js";
+import { ZEIT_KATEGORIEN } from "../../../lib/funktionen.js";
+const ABSENZ_KATEGORIEN = ZEIT_KATEGORIEN.filter((z) => z.bezahlt);
 // Bloc 2.3 : Baustelle et Büro — deux calculs jamais mélangés.
 import BueroTab from "./BueroTab.jsx";
 // Bloc 13 : la liste des cas à clarifier — le circuit à cinq statuts.
@@ -491,6 +495,19 @@ function KonditionenTab({ sd, setStammdaten, kf, toast }) {
 
   const setKonfig = async (patch) => { await kf.konfigSetzen(patch); toast && toast(tt("Konditionen gespeichert")); };
 
+  // n°104 : une case réglée = déviation CONSCIENTE du standard (n°64) ;
+  // « Standard » efface la ligne et rend la règle de la maison.
+  const setAbsenzRegel = (vertragId, katId, bezahlt) => {
+    const A = { ...(sd.absenzRegeln || {}) };
+    A[vertragId] = { ...(A[vertragId] || {}), [katId]: bezahlt };
+    setStammdaten({ ...sd, absenzRegeln: A });
+  };
+  const absenzStandard = (vertragId) => {
+    const A = { ...(sd.absenzRegeln || {}) };
+    delete A[vertragId];
+    setStammdaten({ ...sd, absenzRegeln: A });
+  };
+
   // Bloc 13 : « ÜZ 25 % · NZ 25 % · SZ 50 % · FZ 100 % — ces pourcentages
   // doivent rester configurables. » Champ vide = valeur initiale.
   const setNachweisSatz = (k, v) => {
@@ -514,6 +531,38 @@ function KonditionenTab({ sd, setStammdaten, kf, toast }) {
                   value={(sd.nachweisSaetze || {})[k] ?? ""} placeholder={String(NACHWEIS_SAETZE_STANDARD[k])}
                   onChange={(e) => setNachweisSatz(k, e.target.value)} /> %
               </label>))}
+          </div>
+        </div>
+      </section>
+
+      {/* n°104 : l'interaction Absenz × Lohn, réglable par Vertragsart */}
+      <section className="sec">
+        <div className="sec-h"><span className="sec-n">🏖</span>
+          <span className="sec-t">{tt("ABSENZEN & LOHN — WANN WIRD BEZAHLT? (JE VERTRAGSART)")}</span></div>
+        <div className="sec-b">
+          <div className="hint">{tt("Standard = die vereinbarte Regel: Krank wird NUR bei Vollzeit bezahlt; Urlaub, Feiertag, UP und Büro immer. Jede Zelle bleibt flexibel einstellbar — Nachweis und Lohn folgen sofort. Unbezahlt bleibt trotzdem dokumentiert (Zeilen, Damier, AZK-Ist).")}</div>
+          <div className="table-scroll" style={{ marginTop: 8 }}>
+            <table className="tbl">
+              <thead><tr><th>{tt("Vertragsart")}</th>
+                {ABSENZ_KATEGORIEN.map((z) => <th key={z.id} className="c" title={tt(z.name)}>{tt(z.kuerzel)}</th>)}
+                <th className="no-print" /></tr></thead>
+              <tbody>{VERTRAGS_KATALOG.map((v) => {
+                const regel = (sd.absenzRegeln || {})[v.id] || {};
+                const abweichend = Object.keys(regel).length > 0;
+                return (<tr key={v.id}>
+                  <td className="b">{v.label}
+                    {abweichend && <span className="wchip amber" style={{ marginLeft: 6 }}>{tt("abweichend")}</span>}</td>
+                  {ABSENZ_KATEGORIEN.map((z) => (
+                    <td key={z.id} className="c">
+                      <input type="checkbox" checked={absenzBezahlt(sd, { vertrag: v.id }, z.id)}
+                        title={`${v.label} · ${tt(z.name)}`}
+                        onChange={(e) => setAbsenzRegel(v.id, z.id, e.target.checked)} />
+                    </td>))}
+                  <td className="no-print">{abweichend &&
+                    <button className="linkbtn" onClick={() => absenzStandard(v.id)}>{tt("Standard")}</button>}</td>
+                </tr>);
+              })}</tbody>
+            </table>
           </div>
         </div>
       </section>

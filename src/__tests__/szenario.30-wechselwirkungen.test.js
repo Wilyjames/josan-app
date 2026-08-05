@@ -12,7 +12,7 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { normSd, statusWirkung } from "../lib/lohn.js";
-import { steuerklasseLabel, STEUERKLASSEN } from "../lib/vertrag.js";
+import { steuerklasseLabel, STEUERKLASSEN, absenzBezahlt } from "../lib/vertrag.js";
 import { berechneLohnMonat, csvMonat, csvDatev } from "../modules/lohn/logic.js";
 import { nachweisMonat, kategorienAusDaten } from "../modules/lohn/nachweis.js";
 import { urlaubRest, urlaubstage } from "../modules/verwaltung/logic.js";
@@ -147,6 +147,46 @@ describe("6 · Abwesenheit & Vertragsart — chacun pèse comme il se doit", () 
       loehne: { m1: { std: 15 } }, vertragStunden: { vollzeit_168: 160 } });
     const n160 = nachweisMonat({ monat: "2026-08", name: "Lili", sd: sdAngepasst, einsaetze: [einsatz()] });
     expect(n160.azk.soll).toBe(160);
+  });
+});
+
+describe("8 · le panneau n°104 — quand l'absence est-elle payée, par Vertragsart", () => {
+  it("8.1 · le STANDARD reste la règle de la maison (n°64) sans le moindre réglage", () => {
+    expect(absenzBezahlt(sd, { vertrag: "vollzeit_168" }, "krank")).toBe(true);
+    expect(absenzBezahlt(sd, { vertrag: "teilzeit_80" }, "krank")).toBe(false);
+    expect(absenzBezahlt(sd, { vertrag: "teilzeit_80" }, "urlaub")).toBe(true);
+    expect(absenzBezahlt(sd, { vertrag: "geringfuegig_36" }, "up")).toBe(true);
+  });
+
+  it("8.2 · une case réglée dévie : le Krank Teilzeit devient payable — et le Nachweis suit", () => {
+    const sdRegel = normSd({
+      mitarbeiter: [{ id: "m1", name: "Lili", vertrag: "teilzeit_80" }],
+      loehne: { m1: { std: 15 } },
+      absenzRegeln: { teilzeit_80: { krank: true } } });
+    expect(absenzBezahlt(sdRegel, { vertrag: "teilzeit_80" }, "krank")).toBe(true);
+    const n = nachweisMonat({ monat: "2026-08", name: "Lili", sd: sdRegel, einsaetze: [],
+      kategorien: [{ datum: "2026-08-13", kuerzel: "Krank", stunden: 8 }] });
+    expect(n.lohnkosten.grundlohn.summe, "8 h Krank × 15 € payées").toBe(120);
+  });
+
+  it("8.3 · l'inverse aussi : Urlaub Vollzeit non payé — documenté, jamais compté", () => {
+    const sdRegel = normSd({
+      mitarbeiter: [{ id: "m1", name: "Lili", vertrag: "vollzeit_168" }],
+      loehne: { m1: { std: 15 } },
+      absenzRegeln: { vollzeit_168: { urlaub: false } } });
+    const n = nachweisMonat({ monat: "2026-08", name: "Lili", sd: sdRegel, einsaetze: [],
+      kategorien: [{ datum: "2026-08-13", kuerzel: "Urlaub", stunden: 8 }] });
+    expect(n.zaehler.kategorien.urlaub, "les heures restent au damier").toBe(8);
+    expect(n.lohnkosten.grundlohn.summe, "l'argent ne suit pas").toBe(0);
+  });
+
+  it("8.4 · le verrou dur tient : AZK Auf/Ab ne se paient JAMAIS, réglage ou pas", () => {
+    const sdBoese = normSd({
+      mitarbeiter: [{ id: "m1", name: "Lili", vertrag: "vollzeit_168" }],
+      loehne: { m1: { std: 15 } },
+      absenzRegeln: { vollzeit_168: { azk_auf: true, azk_ab: true } } });
+    const n = nachweisMonat({ monat: "2026-08", name: "Lili", sd: sdBoese, einsaetze: [] });
+    expect(n.lohnkosten.gesamt).toBe(0);
   });
 });
 
