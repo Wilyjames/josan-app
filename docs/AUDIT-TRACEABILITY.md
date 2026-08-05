@@ -89,12 +89,24 @@ chemin d'exécution du code.
 
 Ni marqueur, ni vérification de ma part.
 
-**n°52** — « PERMISSIONS : tous les modules, tous les rôles de l'app ». Clause de
-principe, vérifiée *indirectement* par la matrice 12 profils × 60 vues (conforme
-à `DISPO_ALLOW`) et par le test des cibles de notification. Il lui manque une
-épreuve module par module de l'écriture, pas seulement de la lecture.
+**n°52 — CLOS le 06.08.** « PERMISSIONS : tous les modules, tous les rôles ».
 
-**C'est la seule.** Les autres candidates du premier comptage ont été traitées :
+La **lecture** est gardée deux fois, et c'est la seconde qui compte : le menu
+est filtré par `allow`, mais surtout `App.jsx:1142` remet d'office toute vue
+hors droits sur la vue par défaut. Un lien profond — cloche, `?mat=`, `?fz=` —
+ne peut donc pas déposer un rôle sur un écran interdit ; le filtrage du menu
+seul ne l'aurait pas empêché.
+
+L'**écriture** est gardée module par module : `nurLesen` (material, fuhrpark,
+lohn, verwaltung, unterkunft, fahrgemeinschaft, projekte, kraftstoff, ln,
+notation, koordination) ou `drole` (`darfEntscheiden` dans abwesenheit). `todo`
+n'a pas de garde et c'est **correct** : `todosall` est réservé aux chefs par
+`DISPO_ALLOW`, `todos` ne montre que les siennes.
+
+Il reste une faiblesse, mais ce n'est pas celle-ci : **aucune autorisation côté
+serveur** — JOSAN-P0-001, qui se lit dans la base et non dans le dépôt.
+
+**Aucune clause de fonctionnalité n'attend plus de vérification.** Les autres candidates du premier comptage ont été traitées :
 
 | Clause | Verdict après vérification |
 |---|---|
@@ -188,7 +200,6 @@ sans trace de code possible, 9 ont été vérifiées à la main cette session, e
 
 Reste ouvert, nommé et non dissimulé :
 
-- **n°52** — permissions en écriture, module par module ;
 - **§3, la fonction réellement exercée** — le panneau de contrôle saisit les
   horaires réels (`Ist von` / `Ist bis`) et la présence, mais affiche la
   **fonction en lecture seule** (`PraesenzKontrolle.jsx:89`). La clause liste

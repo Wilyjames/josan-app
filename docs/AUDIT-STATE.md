@@ -8,23 +8,37 @@
 
 | | |
 |---|---|
-| Date / heure | 06.08.2026, 19h15 |
+| Date / heure | 06.08.2026, 23h55 |
 | Branche | `v2-socle` |
 | Commit de départ | `a4298ff` |
-| Commit courant | `dc1d875` — 3 défauts corrigés avant l'audit (arbre propre) |
-| Phase active | **Phase 2 — boucle clause par clause** |
-| Baseline | 2922 tests verts (153 fichiers) · lint vert · build vert |
+| Commit courant | `01de68e` — 9 défauts corrigés, testés, déployés |
+| Phase active | **Phase 2 close — les 35 sections du Cahier éprouvées** |
+| Baseline | 2960 tests verts (160 fichiers) · lint vert (exit 0) · build vert |
 
 ## Dernière étape terminée
 
-Inventaire du dépôt (Phase 0) + commit de contrôle des corrections de la
-session précédente. Baseline technique établie et **verte au départ** — aucun
-échec à réparer avant de commencer.
+**Cahier §3 · §5 · §8 · §9 · §12 · §13** éprouvés — les 35 sections le sont
+désormais toutes. Deux défauts trouvés et corrigés dans ce lot :
+
+- **JOSAN-P1-008** — le matériel sortait sans personne responsable (§8) ;
+- **JOSAN-P1-009** — le Werksreset détruisait 7 magasins que sa propre
+  sauvegarde ne portait pas (§1).
+
+**n°52 (permissions, tous modules, tous rôles) — CLOS.** La lecture est gardée
+**deux fois** : le menu est filtré par `allow`, et `App.jsx:1142` renvoie toute
+vue hors droits vers la vue par défaut — un lien profond (cloche, `?mat=`,
+`?fz=`) ne peut donc pas déposer un rôle sur un écran interdit. L'écriture est
+gardée module par module (`nurLesen`, `darfSchreiben`, `drole`). `todo` n'a pas
+de garde d'écriture, et c'est correct : `todosall` est réservé aux chefs par
+`DISPO_ALLOW`, `todos` est le sien propre.
+
+Reste la seule faiblesse réelle, déjà nommée : **aucune autorisation côté
+serveur** — c'est JOSAN-P0-001, bloqué hors dépôt.
 
 ## Prochaine étape
 
-Reprendre la boucle d'audit par **le circuit Vorschuss** : constat déjà ouvert
-(JOSAN-P1-004), non encore reproduit formellement.
+Les circuits par module restant à parcourir de bout en bout : Lohn (Nachweis,
+AZK, Büro, export), Fuhrpark (Zuordnung, TÜV, panne), Statistik + Projekte.
 
 ## Périmètre chiffré (recompté dans le code, pas repris d'un document)
 
