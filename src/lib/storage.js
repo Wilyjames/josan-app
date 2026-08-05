@@ -24,7 +24,12 @@ let GLOBAL_DEMO=false;
 export function setGlobalDemo(v){GLOBAL_DEMO=!!v;}
 export function istGlobalDemo(){return GLOBAL_DEMO;}
 const GLOBAL_DEMO_PREFIX="demo:";
-const inDemoWelt=(key)=>GLOBAL_DEMO&&/^(state:|plan:|app:stammdaten$|chat:|file:|backup:)/.test(key)
+// Bloc 27c (audit 06.08) : `foto:` MANQUAIT — une photo de profil changée
+// pendant la démo écrasait la vraie et SURVIVAIT à la sortie du mode démo.
+// Or « quand on va enlever le mode démo, toutes les données des tests ne
+// doivent pas être considérées » (Wortlaut 68). Même nature que `file:`,
+// même isolement.
+const inDemoWelt=(key)=>GLOBAL_DEMO&&/^(state:|plan:|app:stammdaten$|chat:|file:|foto:|backup:)/.test(key)
   &&!key.startsWith(GLOBAL_DEMO_PREFIX);
 const echteKey=(key)=>inDemoWelt(key)?GLOBAL_DEMO_PREFIX+key:key;
 

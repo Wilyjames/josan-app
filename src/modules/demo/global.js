@@ -50,8 +50,26 @@ export async function globalDemoAktivieren(akteur, rolle) {
     for (const tag of Array.isArray(idx) ? idx : [])
       await sSet("demo:plan:week:" + tag, await sGet("plan:week:" + tag, null));
   }
+  // Bloc 27c (audit 06.08) : « le site doit fonctionner comme si c'était
+  // normal ». Sans ces trois familles, la démo globale s'ouvrait AMPUTÉE —
+  // conversations vides, pièces jointes (LN, Tankbelege, photos de chantier)
+  // impossibles à ouvrir, avatars disparus. Mêmes index incrémentaux que le
+  // backup (il n'existe pas d'API de listage de clés).
+  let kopierteDateien = 0;
+  for (const konvId of (await sGet("state:chatindex", [])) || []) {
+    const v = await sGet("chat:konv:" + konvId, null);
+    if (v != null) { await sSet("demo:chat:konv:" + konvId, v); kopierteDateien++; }
+  }
+  for (const fileId of (await sGet("state:fileindex", [])) || []) {
+    const v = await sGet("file:" + fileId, null);
+    if (v != null) { await sSet("demo:file:" + fileId, v); kopierteDateien++; }
+  }
+  for (const m of ((sd && sd.mitarbeiter) || [])) {
+    const v = await sGet("foto:" + m.id, null);
+    if (v != null) { await sSet("demo:foto:" + m.id, v); kopierteDateien++; }
+  }
   await logEreignis({ domaene: "system", aktion: "demo_global_an", akteur,
-    details: { kopiert: kopien.length } });
+    details: { kopiert: kopien.length, dateien: kopierteDateien } });
   await sSet(GLOBAL_DEMO_KEY, { aktiv: true, von: akteur, ts: new Date().toISOString() });
   setGlobalDemo(true);
   try { queryClient.invalidateQueries(); } catch { /* hors app */ }
