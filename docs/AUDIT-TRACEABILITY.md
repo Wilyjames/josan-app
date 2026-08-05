@@ -146,16 +146,41 @@ remise, état, note, horodatage) plus une entrée d'audit, et un garde-fou
 anti-double-scan de 10 secondes. **Un défaut trouvé et corrigé** : la règle du
 destinataire (JOSAN-P1-008) ne vivait que sur le transfert.
 
-Restent à éprouver : §3 (présence réelle), §5 (canal SAKRA), §9 (Unterkunft),
-§12 (Fahrgemeinschaft), §13 (Aufgaben).
+**§3 (présence réelle)** — `praesenzVergleich` + `kontrollStatus` couvrent
+présents, absents, remplacements, horaires réels et les six états de contrôle ;
+la Klärung LN↔Einsatzleiter reste rattachée à la Schicht (weekTag, bi, tag), avec
+question, réponse et décision. **Point ouvert nommé plus bas.**
+
+**§5 (canal SAKRA)** — porté par le Teamleiter (`DROLE_DESC.teamleiter`,
+« Sakra-Kanal ») ; magasin `state:sakrakanal`, destinataire individuel, fichiers,
+rapports liés à une Schicht.
+
+**§9 (Unterkunft)** — conforme et complet : adresse, Baustelle, `entfernungKm`,
+`plaetze`, `kostenMonat`, `vertragsEnde`, `belegungen` avec périodes,
+`zahlungErfassen`/`zahlungsStand`, `kostenJeKopf`, `auslastungAm`. Optimisation :
+`leer`, `unterbelegt`, `unnoetig`, `nutzlos`, `vertrag_endet` (60 jours).
+L'absence d'`unterkunft` dans la cascade Baustelle est **délibérée** : c'est la
+règle ③ « Baustelle ist nicht mehr im Plan » qui doit se déclencher.
+
+**§12 (Fahrgemeinschaft)** — conducteur, passagers, véhicule, places, départ,
+heure, destination, Baustelle, date. La « gestion commune » est structurelle :
+`fuhrpark` et `einsatzleiter` ouvrent le **même** magasin unique — rien à
+synchroniser.
+
+**§13 (Aufgaben)** — création, attribution, priorité, échéance, statut,
+`nachrichten` horodatées, `dateien: [{dateiId, name}]`, validation
+(`todoOrganisationAkzeptieren`) et `statusVerlauf` (ancien → nouveau, qui,
+quand). Conforme.
+
+**Les 35 sections du Cahier sont désormais éprouvées.**
 
 ---
 
 ## Ce que cette matrice dit honnêtement
 
 L'audit a traité en profondeur les circuits de la planification, du carburant,
-du LN, du congé, de l'avance, du matériel et des permissions — et y a trouvé
-**huit défauts réels**, tous corrigés, testés et déployés.
+du LN, du congé, de l'avance, du matériel, de la sauvegarde et des permissions —
+et y a trouvé **neuf défauts réels**, tous corrigés, testés et déployés.
 
 Sur les 109 clauses : **75 portent un marqueur**, 24 sont des clauses de méthode
 sans trace de code possible, 9 ont été vérifiées à la main cette session, et
@@ -164,8 +189,14 @@ sans trace de code possible, 9 ont été vérifiées à la main cette session, e
 Reste ouvert, nommé et non dissimulé :
 
 - **n°52** — permissions en écriture, module par module ;
-- **cinq sections du Cahier** — présence réelle (§3), canal SAKRA (§5),
-  Unterkunft (§9), Fahrgemeinschaft (§12), Aufgaben (§13) ;
+- **§3, la fonction réellement exercée** — le panneau de contrôle saisit les
+  horaires réels (`Ist von` / `Ist bis`) et la présence, mais affiche la
+  **fonction en lecture seule** (`PraesenzKontrolle.jsx:89`). La clause liste
+  pourtant « les fonctions réellement exercées » et « les changements de rôle ».
+  Aujourd'hui l'écart se raconte par une Klärung, et c'est l'Einsatzleiter qui
+  corrige le plan — d'où le Lohn suit. **Décision attendue de Wilfrid** : est-ce
+  suffisant, ou faut-il un champ « fonction réelle » qui agisse directement sur
+  le Funktionszusatz ? Je ne tranche pas seul : cela touche la paie ;
 - **JOSAN-P0-001** — l'autorisation `app_state`, qui se lit dans la base et non
   dans le dépôt (`docs/CONTROLE-AUTORISATION.md`).
 
@@ -183,6 +214,7 @@ Aucun n'a été trouvé par les tests unitaires — **tous passaient**. Ils
 | Racines de cache | l'écran se rafraîchissait après lui-même, jamais après autrui |
 | Solde de congés négatif | un droit non appliqué produisait un chiffre faux mais crédible |
 | Matériel sans destinataire | une règle posée sur la branche rare, jamais sur le tronc |
+| Sauvegarde incomplète | une constante pour deux portées, et la restauration ne dit rien |
 
 **Une liste vide ne lève pas d'erreur.** C'est le fil qui les relie, et c'est
 pourquoi les quatre tests structurels ajoutés (méthodes fantômes, racines de

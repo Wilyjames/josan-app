@@ -241,6 +241,52 @@ usage réel — elle formalisait ce que tout le monde faisait déjà, sauf le co
 
 ---
 
+## JOSAN-P1-009 — « l'acte est réversible » ne l'était pas · CORRIGÉ
+
+**Priorité** P1 · **Clause** Cahier §1, historique et traçabilité · **Preuve**
+`src/modules/demo/global.js:123-129` face à `src/lib/backup.js:14-28` (avant
+correctif).
+
+**Ce qui a été trouvé.** Le Werksreset écrit, en commentaire de son propre code :
+
+    // 1) La sauvegarde COMPLÈTE — l'acte est réversible.
+    const backup = await sammleBackup();
+
+Puis il vide 42 magasins. **Six d'entre eux n'étaient pas dans la sauvegarde**
+qui venait d'être prise : `state:durchfuehrung` (§3, la présence réelle),
+`state:datencenter`, `state:lnklaerung` (les clarifications LN),
+`state:buero`, `state:nachweis`, `state:fahrgemeinschaft` (§12). L'étape
+suivante vide en outre les occupations et les paiements de `state:unterkunft`
+(§9) — septième magasin absent de la sauvegarde.
+
+**Racine.** `STATE_KEYS` servait à **deux choses qui ne se recouvrent pas** :
+décider ce qu'un reset détruit, et décider ce qu'une sauvegarde emporte. Une
+seule constante pour deux portées. Les modules nés après elle — Projekte,
+Unterkunft, Fahrgemeinschaft, Büro, Durchführung, Monatsabschluss — ont été
+ajoutés au reset et oubliés à la sauvegarde. Quinze magasins au total.
+
+**Ce qui rendait la panne invisible.** `backupWiederherstellen` n'écrase pas ce
+qu'il ne contient pas (`if (v == null) continue`). Une restauration ne
+produisait donc pas une erreur, ni même un vide : elle rendait **les semaines
+d'hier en gardant les projets d'aujourd'hui**. Un état mixte, cohérent en
+apparence, indétectable. C'est pire qu'une perte franche.
+
+**Correctif.** Les deux portées sont séparées : `ZUSATZ_BACKUP_KEYS` (15 clés)
+et `BACKUP_KEYS = [...STATE_KEYS, ...ZUSATZ_BACKUP_KEYS]`. `sammleBackup`
+parcourt `BACKUP_KEYS` ; `dashboardsZuruecksetzen` continue de parcourir
+`STATE_KEYS` — **ce qu'un reset détruit ne change pas**.
+
+**Test** — `interaktion.backup-portee.test.js` (7 tests), tous **structurels** :
+chaque magasin vidé par `KOMPLETT_LEEREN` doit être dans `BACKUP_KEYS` ; chaque
+clé `state:` écrite par un module aussi ; aucune clé fantôme ; les deux portées
+restent distinctes — dont un test qui **refuse** qu'un reset se mette un jour à
+parcourir la portée de sauvegarde.
+
+**Vérifié par contre-épreuve** : confronté à l'ancienne liste, le premier test
+échoue en nommant les six magasins détruits sans filet.
+
+---
+
 ## Sujet transversal ouvert — le motif `|| {}` qui masque les pannes
 
 Découvert par JOSAN-P0-002 : `(((vq.data || {}).antraege) || [])` a transformé

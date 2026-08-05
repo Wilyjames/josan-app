@@ -27,6 +27,40 @@ export const STATE_KEYS = [
   "state:chatindex", "state:fileindex",
 ];
 
+// ============================================================
+//  AUDIT 06.08 (JOSAN-P1-009) — CE QUE LA SAUVEGARDE DOIT PORTER.
+//
+//  `STATE_KEYS` a deux emplois qui ne se recouvrent PAS :
+//   · la PORTÉE DU RESET — ce que `dashboardsZuruecksetzen` vide ;
+//   · la PORTÉE DE LA SAUVEGARDE — ce que `sammleBackup` emporte.
+//
+//  Les confondre a produit un mensonge : le Werksreset écrit
+//  « La sauvegarde COMPLÈTE — l'acte est réversible » (demo/global.js),
+//  puis vide `state:durchfuehrung`, `state:datencenter`, `state:lnklaerung`,
+//  `state:buero`, `state:nachweis`, `state:fahrgemeinschaft` et les
+//  occupations/paiements de `state:unterkunft` — SEPT magasins que la
+//  sauvegarde ne contenait pas. L'acte n'était pas réversible.
+//
+//  Huit autres modules n'étaient pas sauvegardés non plus, sans être
+//  détruits : Projekte, Nachträge, Kundenkataloge, Monatsabschluss,
+//  Büro-Konfig/Abschluss, Lohn-Klärungen, LN-Anfragen. Un export puis une
+//  restauration produisait un état MIXTE — les semaines d'hier, les projets
+//  d'aujourd'hui — ce qui est pire qu'une perte franche : indétectable.
+//
+//  Ces clés rejoignent donc la SAUVEGARDE, et elle seule. Ce qu'un reset
+//  détruit reste décidé par `STATE_KEYS` : le comportement ne change pas.
+// ============================================================
+export const ZUSATZ_BACKUP_KEYS = [
+  "state:monatsabschluss", "state:datencenter", "state:durchfuehrung",
+  "state:lnklaerung", "state:lnanfragen", "state:buero", "state:nachweis",
+  "state:buerokonfig", "state:bueroabschluss", "state:lohnklaerung",
+  "state:fahrgemeinschaft", "state:unterkunft",
+  "state:projekte", "state:nachtraege", "state:kundenkataloge",
+];
+
+/** Tout ce qu'une photo du KV doit emporter. */
+export const BACKUP_KEYS = [...STATE_KEYS, ...ZUSATZ_BACKUP_KEYS];
+
 export const BACKUP_VERSION = 2;
 export const ADMIN_RESET_AUDIT_KEY = "state:admin_reset_audit";
 export const AUTO_RESET_BACKUP_KEY = "backup:admin_reset:latest";
@@ -72,8 +106,9 @@ export async function sammleBackup() {
   for (const tag of (index || [])) {
     keys["plan:week:" + tag] = await sGet("plan:week:" + tag, null);
   }
-  // Tous les sidecars.
-  for (const k of STATE_KEYS) keys[k] = await sGet(k, null);
+  // Tous les sidecars — BACKUP_KEYS, pas STATE_KEYS : la portée d'une
+  // sauvegarde est plus large que celle d'un reset (voir ZUSATZ_BACKUP_KEYS).
+  for (const k of BACKUP_KEYS) keys[k] = await sGet(k, null);
 
   // Audit 23.07 — un backup « complet » perdait chats, pièces jointes et
   // avatars : on les emporte via les index incrémentaux + les ids Stammdaten.
