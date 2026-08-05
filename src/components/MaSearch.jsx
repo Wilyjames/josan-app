@@ -39,7 +39,8 @@ export default function MaSearch({ data, name, antraege = [], onNavigate, onClos
     // Mes Schichten (toutes les semaines) — Baustelle / Kunde / A-Nr / jour.
     for (const [wi, w] of weeks.entries()) {
       for (const e of weekEinsaetze(w)) {
-        if (e.name !== name) continue;
+        // n°116 : storniert = invisible, y compris chez le Mitarbeiter.
+        if (e.name !== name || !e.wirk.zaehlt) continue;
         const hay = norm([e.baustelle, e.kunde, e.anr, e.funktion, e.tp].filter(Boolean).join(" "));
         if (!hay.includes(query)) continue;
         const dd = w.monday ? new Date(new Date(w.monday).getTime() + e.tag * 86400000) : null;

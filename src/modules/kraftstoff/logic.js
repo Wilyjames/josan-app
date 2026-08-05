@@ -841,9 +841,12 @@ export function baustellenkaesten(weeks) {
   for (const week of weeks || []) {
     if (!week || !week.blocks) continue;
     week.blocks.forEach((b, bi) => {
+      // n°116 : un Kasten dont TOUS les jours sont stornierts n'est plus une
+      // cible de Zuordnung — storniert = storniert dans toute l'app.
       let hat = false;
       for (let d = 0; d < 7; d++) {
         const D = (b.days && b.days[d]) || {};
+        if (clean(D.status) === "Storniert") continue;
         if (D.uhrzeit || D.kunde || D.anr) { hat = true; break; }
       }
       if (!hat) return;

@@ -66,7 +66,7 @@ import { StellungnahmeBanner, seedeDemoNotation } from "../modules/notation/inde
 import { installFehlerCapture, seedeDemoDiagnose, ladeDiagnose } from "../modules/diagnose/index.js";
 import { seedeDemoSonstigeAntraege } from "../modules/antraege/index.js";
 import { seedeDemoAnschlaege, anschlaegeRepository } from "../modules/anschlaege/index.js";
-import { materialVerlauf, materialDokumentVerlauf, verlaufFiltern, stornoMaterial, periodenLabel as matPeriodenLabel, periodenKey as matPeriodenKey, useMaterial, seedeDemoMaterial, lagerInventar, inventarRadar, inventarKennzahlen, MAT_KATEGORIEN, MAT_LAGER, artikelLager, matLagerIcon, matKategorieLabel, MaterialWaechter, materialEngpass, meinMaterial, materialPlanStatus, artikelStand, offeneRueckgaben } from "../modules/material/index.js";
+import { materialVerlauf, materialDokumentVerlauf, verlaufFiltern, stornoMaterial, keinMaterialAusgang, periodenLabel as matPeriodenLabel, periodenKey as matPeriodenKey, useMaterial, seedeDemoMaterial, lagerInventar, inventarRadar, inventarKennzahlen, MAT_KATEGORIEN, MAT_LAGER, artikelLager, matLagerIcon, matKategorieLabel, MaterialWaechter, materialEngpass, meinMaterial, materialPlanStatus, artikelStand, offeneRueckgaben } from "../modules/material/index.js";
 import { AUSGABE_TYPEN, FIN_DEF, normFin, KM_EINHEIT, KM_KAT, isRegStorno, buildGeld, calcFuelWeek, kostenmodellRechnen } from "../lib/geld.js";
 import { baustellenLoeschplan, baustelleSidecarsLoeschen } from "../lib/baustelleCascade.js";
 import { VERTRAGSARTEN, STEUERKLASSEN, steuerklasseLabel, UEBERZEIT_REGELN, ueberzeitRegelLabel } from "../lib/vertrag.js";
@@ -2342,9 +2342,14 @@ function Bilanz({week,sd,drole}){
   const showSec=(id)=>(BILANZ_SECS[drole]||BILANZ_SECS.master).includes(id);
   // Wochenbilanz-Konvention: Name = "Abgerechnet als" (leer = wie gemeldet) · Ausnahme Doppelschicht = "Gemeldet als"
   const S=useMemo(()=>computeWeek(week,(e)=>e.ab||e.gm),[week]);
-  const E=useMemo(()=>weekEinsaetze(week),[week]);
+  // n°116 : STORNIERT = STORNIERT PARTOUT. Les listes lisaient les données
+  // BRUTES : un Schicht storniert restait visible et CONTREDISAIT le compteur
+  // (qui, lui, l'excluait déjà). Ici, listes et compteurs voient la même chose.
+  const E=useMemo(()=>weekEinsaetze(week).filter(e=>e.wirk.zaehlt),[week]);
   const EB=useMemo(()=>E.map(e=>({...e,name:e.ab||e.gm})),[E]);
-  const BD=useMemo(()=>blockDays(week),[week]);
+  // Les jours : un Schicht STORNIERT sort des listes (n°55 : l'Ausfall reste
+  // dû — il doit son LN et sa Rechnung, il reste donc listé).
+  const BD=useMemo(()=>blockDays(week).filter(x=>clean(x.status)!=="Storniert"),[week]);
   const maxFn=Math.max(1,...Object.values(S.perFn).map(x=>x.net));
   return(<div>
     {showSec("01")&&<Sec n="01" t="WOCHENÜBERSICHT"><div className="kpis big">
@@ -2367,10 +2372,14 @@ function Bilanz({week,sd,drole}){
     {showSec("05")&&<Sec n="05" t="ALLE EINSÄTZE PRO TAG (ABGERECHNET ALS)"><ByDay items={EB} render={(e,i)=>(
       <div key={i} className="drow"><span className="b w150">{e.name}</span><span className="tagfn">{e.funktion}</span>
         <span className="grow fns">{e.baustelle}</span><span className="mono">{e.uhrzeit}</span><span className="pet mono">{fmtH(e.net)}</span></div>)}/></Sec>}
-    {showSec("06")&&<Sec n="06" t="MATERIAL IM EINSATZ">{week.blocks.some(b=>b.mat.length)?<ByDay items={week.blocks.flatMap(b=>b.mat)} render={(m,i)=>(
+    {/* n°116 : le matériel d'un jour STORNIERT ou AUSFALL n'est plus « im
+        Einsatz » — la sortie est annulée (le Material-Bereich le réclame). */}
+    {showSec("06")&&(()=>{const matAktiv=week.blocks.flatMap(b=>b.mat.filter(m=>{
+      const D=b.days&&b.days[m.tag??0];return !keinMaterialAusgang(D&&D.status);}));
+      return<Sec n="06" t="MATERIAL IM EINSATZ">{matAktiv.length?<ByDay items={matAktiv} render={(m,i)=>(
       <div key={i} className="drow"><span className="b w150">{m.name}</span><span className="mono">{tt("Mg.")} {m.menge||"–"}{m.einheit?" "+m.einheit:""}</span>
         <span className="grow fns">{m.standort}</span><span>{m.status}</span></div>)}/>
-      :<Empty>{tt("Kein Material erfasst.")}</Empty>}</Sec>}
+      :<Empty>{tt("Kein Material erfasst.")}</Empty>}</Sec>;})()}
     {showSec("07")&&<Sec n="07" t="OHNE LEISTUNGSNACHWEIS (LN)"><Missing items={BD.filter(x=>!x.ln)}/></Sec>}
     {showSec("08")&&<Sec n="08" t="OHNE RECHNUNGSFREIGABE (RE)"><Missing items={BD.filter(x=>!x.re)}/></Sec>}
     {showSec("09")&&<Sec n="09" t="DOPPELSCHICHTEN (GEMELDET ALS)">{S.doppel.length?S.doppel.map((d,i)=>(
@@ -3828,7 +3837,20 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
       {radar.length?radar.map(v=>(<div key={v.artikelId+"|"+v.baustelle} className="warnrow" style={{borderLeftColor:C.red}}>
         {v.name} · {v.menge} {tt("draußen")} ({v.baustelle}{v.seit?` · ${tt("seit")} ${dateLabel(new Date(v.seit))}`:""})</div>))
         :<div className="okrow">{I.check}<span>{tt("Alles zurück oder aktuell im Einsatz.")}</span></div>}
-      {stornoMat.length>0&&<div className="hint" style={{marginTop:10}}>⚠ {stornoMat.length} {tt("Material-Position(en) liegen auf stornierten/ausgefallenen Tagen — prüfen, ob das Material abgeholt bzw. umgeplant werden muss.")}</div>}
+      {/* n°116 : « lorsqu'un Schicht est storniert ou Ausfallschicht, la
+          planification de la sortie du matériel doit être ANNULÉE ». La
+          liste était un simple texte gris — elle devient une vraie
+          réclamation, position par position. */}
+      {stornoMat.length>0&&<div className="warn-gross" style={{marginTop:12}} role="alert">
+        <div>🚨 <b>{tt("MATERIAL-AUSGANG ANNULLIERT")} ({stornoMat.length})</b> — {tt("diese Positionen liegen auf stornierten oder ausgefallenen Schichten: nichts geht raus, Bereits ausgegebenes gehört zurück ins Lager.")}</div>
+        {stornoMat.slice(0,12).map((v,i)=>(
+          <div key={i} className="drow" style={{background:"transparent",padding:"2px 0"}}>
+            <span className="b w150">{v.name}</span>
+            <span className="mono">{tt("Mg.")} {v.menge||"–"}</span>
+            <span className="grow fns">{v.baustelle} · {tt(DAYS[v.dtag]||"")}{v.dateIso?" "+v.dateIso:""}</span>
+            <span className="wchip red">{v.dayStatus}</span></div>))}
+        {stornoMat.length>12&&<span className="warn-gross-sub">… {stornoMat.length-12} {tt("weitere")}</span>}
+      </div>}
     </Sec></>}
     {matVorschau&&<DateiVorschau file={matVorschau} name={matVorschau.name} onClose={()=>setMatVorschau(null)}/>}
   </div>);

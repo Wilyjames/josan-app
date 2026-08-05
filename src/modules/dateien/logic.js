@@ -105,8 +105,13 @@ export function postfachBaustellen(weeks) {
       // clients), Share-ID + SAP-Nr (Projekte Fahrwegdienst/FWD).
       const pnrs = new Set(), shareIds = new Set(), saps = new Set();
       let kunde = "";
+      // n°116 : « lorsqu'un Schicht est storniert … tout ce qui le concerne
+      // est storniert dans TOUTE l'application ». Un jour storniert ne compte
+      // plus dans le dossier du chantier — et un Kasten dont TOUS les jours
+      // sont stornierts disparaît de la liste.
       for (let d = 0; d < 7; d++) {
         const D = (b.days && b.days[d]) || {};
+        if (clean(D.status) === "Storniert") continue;
         if (D.uhrzeit || D.kunde || D.anr) tage.push(d);
         if (D.anr) anrs.add(clean(D.anr));
         if (D.pnr) pnrs.add(clean(D.pnr));

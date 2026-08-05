@@ -883,8 +883,18 @@ export function materialWochenBericht(inventar, bewegungen, { vonIso = null, bis
 }
 
 // ---------- Material sur jours stornierten/ausgefallenen ----------
+/** n°116 : « lorsqu'un Schicht est Ausfallschicht, la planification de la
+ *  sortie du matériel doit être ANNULÉE » — et storniert de même. Le critère
+ *  vaut pour TOUS les Ausfall, y compris BEZAHLT : la Schicht est payée, mais
+ *  personne n'est allé sur le chantier, donc aucun matériel n'en sort. */
+export const keinMaterialAusgang = (dayStatus) => {
+  const s = clean(dayStatus);
+  if (!s) return false;
+  return s === "Storniert" || /^Ausfallschicht/i.test(s);
+};
+
 export function stornoMaterial(verlauf) {
-  return (verlauf || []).filter((v) => v.dayStatus && statusWirkung(v.dayStatus).zaehlt === false);
+  return (verlauf || []).filter((v) => keinMaterialAusgang(v.dayStatus));
 }
 
 // ---------- Kachel de synthèse (cockpit GF & badge Material) ----------

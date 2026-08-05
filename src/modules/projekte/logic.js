@@ -256,6 +256,8 @@ export function baustellenRegister({ weeks = [] } = {}) {
   const norm = (x) => clean(x).toLowerCase();
   const je = new Map(); // kundeKey -> { label, index: Map(schluessel->cluster), cluster: [] }
   for (const w of weeks || []) for (const e of weekEinsaetze(w)) {
+    // n°116 : un Schicht storniert n'existe plus — nulle part, registre compris.
+    if (clean(e.status) === "Storniert") continue;
     const kKey = norm(e.kunde) || "—";
     if (!je.has(kKey)) je.set(kKey, { label: clean(e.kunde) || "— ohne Kunde —", index: new Map(), cluster: new Set() });
     const g = je.get(kKey);

@@ -1386,6 +1386,29 @@ Lohn (automatisch)→Konditionen pour ÜZ/NZ/SZ/FZ % ; →Büro pour Fixgehalt/S
    coupe s'affiche ÜBERFÄLLIG en rouge ; l'en-tête totalise ce qui est
    à couper à la prochaine paie.]
 
+« pourquoi voit on encore leseinsatz dans le wocheübersicht alors que le schicht est stoniert? est ce que le materiel ou les anfrages de sortie de materiel est storniert? je t ai donner une regle..lorsque un schicht est storniert ou manuellement gelöscht..tout ce qui concerne le schicht doit etre storniert ou geloscht dans toute l application..meme chez les mitarbeiter » (06.08.2026)
+
+[→ (116) STORNIERT = STORNIERT PARTOUT — LES TROUS COMBLÉS.
+   Rappel de la règle (déjà n°40) : un Schicht storniert ou supprimé
+   emporte TOUT ce qui le concerne, dans TOUTE l'app, y compris chez le
+   Mitarbeiter. Trois trous trouvés le 06.08 et corrigés :
+   (a) WOCHENBILANZ — les sections « Einsätze », « ohne LN », « ohne RE »
+   et « Material im Einsatz » lisaient les données BRUTES : un Schicht
+   storniert y restait visible, et le compteur (qui, lui, excluait le
+   storno) contredisait la liste. Toutes les sections filtrent désormais
+   comme les compteurs ; le matériel d'un jour storniert n'apparaît plus
+   dans « Material im Einsatz ».
+   (b) MATERIAL — `stornoMaterial()` existait mais n'était appelée NULLE
+   PART : le matériel planifié sur un jour storniert restait invisible.
+   Il a maintenant sa section rouge dans le Material-Bereich (« zurück
+   ins Lager »), et le matériel déjà SORTI par QR y est signalé comme
+   à rentrer.
+   (c) Rappels vérifiés et intacts : la Tank-Anfrage d'un Schicht
+   storniert/ausgefallen déclenche un cas de REMBOURSEMENT automatique
+   (l'argent versé revient) ; le Vorschlag de sortie de matériel ignore
+   déjà les jours stornierts ; le Mitarbeiter reçoit la notification
+   « Baustelle storniert ».]
+
 [→ (69) MITARBEITERVERLAUF-PDF — REPROCHE PUIS RÉTRACTATION.
    Wilfrid a d'abord reproché que le PDF du Mitarbeiterverlaufs sorte
    encore sur l'ancien gabarit, puis a RETIRÉ sa remarque : « c'était
