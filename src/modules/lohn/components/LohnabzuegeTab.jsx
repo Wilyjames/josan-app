@@ -98,7 +98,17 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche 
   const az = useLohnabzuege({ monat, bearbeiter });
   const summeOffen = az.offen.reduce((s, l) => s + (+l.betrag || 0), 0);
   // n°114/115 : les Vorschüsse — l'Übersicht ET la coupe au 15.
-  const vq = useQuery({ queryKey: ["sonstige", "lohn"], queryFn: () => sonstigeAntraegeRepository.liste() });
+  // La racine de clé est celle du DOMAINE (« sonstige_antraege »), pas un mot
+  // choisi ici : TanStack invalide par PRÉFIXE. Avec « sonstige », l'écriture
+  // du Mitarbeiter (repository.js:249 invalide « sonstige_antraege ») ne
+  // correspondait à rien — le Lohn-Manager ne voyait le Vorschuss qu'au
+  // balayage global des 15 s, alors que le n°114 le veut sur son écran.
+  // `uebersicht()` — et non `liste()`, qui n'a jamais existé sur ce repository.
+  // L'appel levait, useQuery avalait l'erreur, et le `|| {}` plus bas la
+  // transformait en liste vide : l'écran annonçait « Keine Vorschuss-Anträge »
+  // au lieu de « je n'ai pas pu lire ». Aucun Vorschuss n'était donc jamais
+  // visible, et la coupe du 15 (n°115) ne pouvait pas s'appliquer.
+  const vq = useQuery({ queryKey: ["sonstige_antraege", "lohn"], queryFn: () => sonstigeAntraegeRepository.uebersicht() });
   const vorschuesse = useMemo(() => (((vq.data || {}).antraege) || [])
     .filter((a) => a.typ === "vorschuss")
     .filter((a) => !suche || String(a.name || "").toLowerCase().includes(String(suche).toLowerCase()))
@@ -116,7 +126,9 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche 
     setBusyId(a.id);
     try {
       await sonstigeAntraegeRepository.vorschussAbziehen({ id: a.id, abgezogenVon: bearbeiter });
-      queryClient.invalidateQueries({ queryKey: ["sonstige"] });
+      // Même racine que le domaine : la coupe se voit aussi chez le Mitarbeiter
+      // et la Verwaltung, pas seulement dans cet onglet.
+      queryClient.invalidateQueries({ queryKey: ["sonstige_antraege"] });
       toast && toast(`✂ ${tt("Vom Lohn abgezogen")} — ${euro(a.betrag)}`);
     } catch (e) { toast && toast(e.message, "err"); }
     setBusyId(null);

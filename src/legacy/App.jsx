@@ -629,7 +629,13 @@ export default function App({account,onSignOut}={}){
       queryClient.invalidateQueries();
     });
   },[toast]);
-  const setAntraege=(v)=>{setAntraegeS(v);spiegelSchreiben("state:antraege",v);};
+  // Urlaub/Krank vivent dans state:antraege, qui n'a pas de repository : ce
+  // setter est leur SEUL écrivain. Sans invalidation ciblée ici, les écrans qui
+  // les lisent (Lohn → « antraege », Verwaltung) attendaient le balayage global
+  // des 15 s. Le n°39 veut l'effet immédiat, et le n°96 veut que Verwaltung et
+  // Lohn voient la décision — pas quinze secondes plus tard.
+  const setAntraege=(v)=>{setAntraegeS(v);spiegelSchreiben("state:antraege",v);
+    queryClient.invalidateQueries({queryKey:["antraege"]});};
   const setHinweise=(v)=>{setHinweiseS(v);spiegelSchreiben("state:hinweise",v);};
   const setConf=(v)=>{setConfS(v);spiegelSchreiben("state:conf",v);
     setBestaetigungsTor({conf:v}); // la porte voit la projection v1 fraîche
@@ -5095,7 +5101,12 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
 //  reste dû après une Auszahlung, ça CRIE en tête de son plan.
 // ============================================================
 function MaGrosseWarnung({data,name,me}){
-  const fq=useQuery({queryKey:["ma-warnung","fuelreq"],queryFn:()=>sGet(FUELREQ_KEY,{})});
+  // Racine « kraftstoff » : ce warnung LIT state:fuelreq, donc il doit se
+  // rafraîchir quand le Kraftstoff écrit. Sous sa propre racine « ma-warnung »,
+  // aucune invalidation ne l'atteignait : le gros Warnung du n°110 (« elle ne
+  // s'éteint que quand le LN est bearbeitet ») restait allumé jusqu'au
+  // balayage des 15 s après le dépôt du Tankbeleg.
+  const fq=useQuery({queryKey:["kraftstoff","ma-warnung"],queryFn:()=>sGet(FUELREQ_KEY,{})});
   const lnFehlt=useMemo(()=>lnFehltFuerMa({weeks:(data&&data.weeks)||[],name}),[data,name]);
   const belege=useMemo(()=>((fq.data&&fq.data.anfragen)||[])
     .filter(a=>((a.maId&&me&&a.maId===me.id)||clean(a.name||"")===clean(name||""))&&belegFehlt(a)),
