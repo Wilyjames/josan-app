@@ -89,3 +89,17 @@ anneau de focus clavier, anti-zoom iOS (16px), cibles tactiles 44px,
 3 tableaux nus mis sous conteneur scrollable (Unterkunft-Belegungen,
 Nachweis Lohnkosten/AZK). Vérifié au navigateur : l'app charge sans la
 moindre erreur console (login) — l'intérieur reste à tester à la main.
+
+## Revue finale des blocs (06.08 soir) — « ce que tu n''as pas implémenté »
+
+Méthode : registre n°11-105 extrait, puis vérification par ancre de code des
+exigences « visibles » (la classe de trous du jour : mécanisme sans écran).
+
+| Vague | Résultat |
+|---|---|
+| Questions de Wilfrid (06.08) | 5 vrais manques trouvés → TOUS comblés : Übersicht Abwesenheiten (n°103), saisie ☎ bureau (n°103), panneau Absenz×Lohn (n°104), Steuerklasse → DATEV/CSV + libellés légaux (n°102), démarrage sans Excel (n°105) |
+| Sondage d''ancres n°12-76 (13 exigences UI) | 13/13 présentes — n°16 (réclamation LN côté MA), n°22 (aperçu DateiVorschau), n°57 (LN multi-PDF `dateien[]`) confirmées après recherche élargie |
+| Formulaires-soupe / lignes-serpents | 0 restant (modules + App.jsx) après la 3e vague design |
+| Suite de tests | 2838 verts / 146 fichiers — chaînes inter-modules (szenario.30), recette 28, Nachweis charge maximale |
+
+Blocs 1-29 : tous clos. Registre n°1-105 : chaque directive tracée, mot à mot.
