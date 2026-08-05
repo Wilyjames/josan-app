@@ -69,3 +69,23 @@ aretter quand u as tout terminer.. », 05.08.2026).
   verts / 128 fichiers. Prochain : P07 LN-Management.
 
 - Nuit 06.08 : P07-P13 50/50 chacun ; P14 100/100 ; P15 100/100. CAMPAGNE COMPLETE : 850 scénarios, 2715 tests / 137 fichiers. 3 vrais trous corrigés dans le code (audit des resets ; 2× lost update de synchronisation). Chasse finale n°89 : les fonctions récentes sont toutes branchées à l'écran (NotificationCenter, NachweisTab, VerwaltungBereich, DiagnoseView, Leitstand, TransaktionsChat).
+## Audit n°95 (06.08, 2e passe profonde — après clôture des 29 blocs)
+
+Six sondes mécaniques sur tout le code (demo + normal), en complément des
+campagnes 27b/27c/28 :
+
+| # | Sonde | Résultat |
+|---|-------|----------|
+| 1 | Chaque vue au menu est rendue, chaque vue rendue est au menu (n°89) | ✅ aucun trou (feed/privat = sous-vues locales, stunden/chat/profil = onglets MA) |
+| 2 | Chaque notification `dispo:<rôle>` vise un profil existant | ✅ 9 rôles cibles, tous valides |
+| 3 | Pas de `catch` muet sur une action utilisateur | ✅ les catch muets sont des chargements de fond / journal |
+| 4 | Chaque magasin écrit est relu en temps réel ailleurs | ✅ le cycle App invalide TOUTES les requêtes à chaque changement + filet 15 s |
+| 5 | Pas de bouton mort (onClick vide, href="#", disabled en dur) | ✅ le seul `disabled` en dur = mode Nur-Lesen voulu du Fuhrpark |
+| 6 | Replis sGet cohérents par clé (tableau vs objet) | ✅ aucune divergence |
+
+Corrections design n°93 de la même passe : `.btn` stylé PARTOUT (était brut
+hors `.stk` — visible dans la Verwaltung), zébrage+hover des tableaux,
+anneau de focus clavier, anti-zoom iOS (16px), cibles tactiles 44px,
+3 tableaux nus mis sous conteneur scrollable (Unterkunft-Belegungen,
+Nachweis Lohnkosten/AZK). Vérifié au navigateur : l'app charge sans la
+moindre erreur console (login) — l'intérieur reste à tester à la main.
