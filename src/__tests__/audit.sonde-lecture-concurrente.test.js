@@ -1,9 +1,13 @@
-// SONDE D'AUDIT (05.08) — état « lu » des notifications sous concurrence.
-// Écrite pour ÉCHOUER tant que le trou existe. Elle ne corrige rien.
+// L'ÉTAT « LU » DES NOTIFICATIONS SOUS CONCURRENCE.
 //
-// _setStatus() / markGelesen() font lire-modifier-écrire sur state:notifstatus
-// SANS file sérielle (contrairement à sende() qui a kvSendeKette). Deux clics
-// rapprochés — ou deux onglets — et l'un des deux « lu » disparaît.
+// Née comme sonde le 05.08 (écrite pour échouer tant que le trou existait),
+// elle a prouvé un vrai défaut, corrigé le 06.08 : _setStatus(),
+// markGelesen(), markAlleGelesen() et erinnern() faisaient lire-modifier-
+// écrire sur state:notifstatus SANS file sérielle. Deux clics rapprochés —
+// ou deux onglets — et l'un des deux « lu » disparaissait : le badge de la
+// cloche restait faux et une notification déjà traitée revenait hanter la
+// liste. Elles passent désormais toutes par sSeriell(KV_STATUS_KEY).
+// Test permanent : la garantie ne doit plus jamais se perdre.
 import { describe, it, expect, beforeEach, afterAll } from "vitest";
 import { setDemo, sGet, sSet } from "../lib/storage.js";
 import { notificationsRepository, KV_NOTIF_V2_KEY, KV_STATUS_KEY } from "../modules/notifications/repository.js";
@@ -11,7 +15,7 @@ import { notificationsRepository, KV_NOTIF_V2_KEY, KV_STATUS_KEY } from "../modu
 setDemo(false);
 afterAll(() => setDemo(true));
 
-describe("SONDE D — l'état « lu » ne doit pas se perdre sous concurrence", () => {
+describe("l'état « lu » ne se perd pas sous concurrence (n°85)", () => {
   beforeEach(async () => {
     await sSet(KV_NOTIF_V2_KEY, []);
     await sSet(KV_STATUS_KEY, {});

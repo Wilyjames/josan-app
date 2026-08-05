@@ -17,7 +17,7 @@
 //  Sélection : DEMO → 'demo' ; sinon flag localStorage 'v2:read_from'
 //  ('tables' → tables, tout le reste → kv, comme le repository planung).
 // ============================================================
-import { sGet, sSet, DEMO, dualSchreiben } from "../../lib/storage.js";
+import { sGet, sSet, sSeriell, DEMO, dualSchreiben } from "../../lib/storage.js";
 import { backendFuer } from "../../data/backendFlag.js";
 import { DISPO_ALLOW } from "../../lib/roles.js";
 import { queryClient } from "../../data/queryClient.js";
@@ -256,21 +256,31 @@ const kv = {
     const hinweise = await sGet("state:hinweise", {});
     return [...eigene, ...wendeStatusAn(hinweiseZuNotifications(hinweise, null), status)];
   },
+  // n°85 / audit 06.08 : lire-modifier-écrire SANS file = deux clics
+  // rapprochés (ou deux onglets) et l'un des deux « lu » disparaissait — le
+  // badge de la cloche restait faux, une notification déjà lue revenait.
+  // sSeriell sérialise sur LA clé du statut : chaque écriture relit ce que la
+  // précédente a posé.
   async _setStatus(who, id, patch) {
-    const raw = await sGet(KV_STATUS_KEY, {});
-    const ns = nsVon(who);
-    const eigen = { ...((raw || {})[ns] || {}) };
-    eigen[id] = { ...(eigen[id] || {}), ...patch };
-    await sSet(KV_STATUS_KEY, { ...raw, [ns]: eigen });
+    return sSeriell(KV_STATUS_KEY, async () => {
+      const raw = await sGet(KV_STATUS_KEY, {});
+      const ns = nsVon(who);
+      const eigen = { ...((raw || {})[ns] || {}) };
+      eigen[id] = { ...(eigen[id] || {}), ...patch };
+      await sSet(KV_STATUS_KEY, { ...raw, [ns]: eigen });
+    });
   },
   async markGelesen(who, id) { await this._setStatus(who, id, { g: new Date().toISOString() }); },
   async markAlleGelesen(who) {
-    const [liste, raw] = await Promise.all([this.list(who), sGet(KV_STATUS_KEY, {})]);
+    const liste = await this.list(who);
     const jetzt = new Date().toISOString();
-    const ns = nsVon(who);
-    const eigen = { ...((raw || {})[ns] || {}) };
-    for (const n of liste) if (!n.gelesen_am) eigen[n.id] = { ...(eigen[n.id] || {}), g: jetzt };
-    await sSet(KV_STATUS_KEY, { ...raw, [ns]: eigen });
+    return sSeriell(KV_STATUS_KEY, async () => {
+      const raw = await sGet(KV_STATUS_KEY, {});
+      const ns = nsVon(who);
+      const eigen = { ...((raw || {})[ns] || {}) };
+      for (const n of liste) if (!n.gelesen_am) eigen[n.id] = { ...(eigen[n.id] || {}), g: jetzt };
+      await sSet(KV_STATUS_KEY, { ...raw, [ns]: eigen });
+    });
   },
   async bestaetigen(who, id) {
     const jetzt = new Date().toISOString();
@@ -293,14 +303,17 @@ const kv = {
       await sSet(KV_NOTIF_V2_KEY, (alt || []).map((n) => (n.id === id ? { ...n, deadline: bis } : n)));
     }, () => {});
     await kvSendeKette;
-    const raw = await sGet(KV_STATUS_KEY, {});
-    const ns = nsVon(who);
-    const eigen = { ...((raw || {})[ns] || {}) };
-    eigen[id] = { ...(eigen[id] || {}), g: null }; // b (accusé kritisch) reste
-    const neu = { ...raw, [ns]: eigen };
-    // Ancien format global : retirer aussi le flag hérité, sinon il re-marquerait lu.
-    if (neu[id] && !istNsKey(id)) { const kopie = { ...neu[id] }; delete kopie.g; neu[id] = kopie; }
-    await sSet(KV_STATUS_KEY, neu);
+    // Le statut passe par SA file — même garantie que _setStatus.
+    return sSeriell(KV_STATUS_KEY, async () => {
+      const raw = await sGet(KV_STATUS_KEY, {});
+      const ns = nsVon(who);
+      const eigen = { ...((raw || {})[ns] || {}) };
+      eigen[id] = { ...(eigen[id] || {}), g: null }; // b (accusé kritisch) reste
+      const neu = { ...raw, [ns]: eigen };
+      // Ancien format global : retirer aussi le flag hérité, sinon il re-marquerait lu.
+      if (neu[id] && !istNsKey(id)) { const kopie = { ...neu[id] }; delete kopie.g; neu[id] = kopie; }
+      await sSet(KV_STATUS_KEY, neu);
+    });
   },
   // KV v1 : pas de table push_subscriptions — le serveur ne pousse pas encore.
   // No-op propre : la subscription navigateur existe, elle sera enregistrée
