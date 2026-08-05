@@ -420,7 +420,12 @@ const _rueckRepositoryRoh = {
 // ne se chevauchent plus — la seconde relit ce que la première a écrit.
 // Sans cette file, cinq enregistrements lancés ensemble n'en laissaient
 // qu'un. Les lectures pures restent hors file (elles ne perdent rien).
-export const rueckRepository = seriellesRepository(RUECK_KEY, _rueckRepositoryRoh, { nurLesen: ["list"] });
+// Bloc 27b (n°85 SYNCHRONISATION) : validieren/abwesenheitAbgleichen écrivent
+// AUSSI le magasin des confirmations (CONF2_KEY). Sous une file à part
+// (RUECK_KEY), une réponse in-app simultanée à une validation WhatsApp se
+// perdait (lost update). Une seule file — celle des confirmations — protège
+// les deux magasins ; le débit ne compte pas ici, l'exactitude oui.
+export const rueckRepository = seriellesRepository(CONF2_KEY, _rueckRepositoryRoh, { nurLesen: ["list"] });
 
 // ============================================================
 //  Seed DÉMO — la semaine courante montre les 4 états (recette) :
