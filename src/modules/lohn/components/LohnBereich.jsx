@@ -146,7 +146,8 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche }
       vw.maFunktionen, new Date(), sd).map((x) => [x.name, x.gruende]));
   }, [vwQ.data, sd]);
 
-  const csv = () => { ladeCsv(`Josan_Lohn_${mk}.csv`, csvMonat(res)); toast && toast(tt("Lohn-CSV exportiert")); };
+  // n°102 : sd voyage avec — la Steuerklasse sort dans le CSV du mois.
+  const csv = () => { ladeCsv(`Josan_Lohn_${mk}.csv`, csvMonat(res, sd)); toast && toast(tt("Lohn-CSV exportiert")); };
   const datev = () => { ladeCsv(`Josan_DATEV_Lohn_${mk}.csv`, csvDatev(res, sd)); toast && toast(tt("DATEV-Export erstellt")); };
 
   // --- Modèle commun PDF + Excel premium (gabarit navy/or, §11/§24) ---

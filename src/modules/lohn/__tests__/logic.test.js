@@ -221,7 +221,7 @@ describe("Exports — CSV / DATEV / Verlauf", () => {
   });
   it("csvMonat : en-tête + ligne + Summe", () => {
     const csv = csvMonat(res);
-    expect(csv).toMatch(/Mitarbeiter;Einsaetze;NettoStunden/);
+    expect(csv).toMatch(/Mitarbeiter;Steuerklasse;Einsaetze;NettoStunden/); // n°102
     expect(csv).toMatch(/"Bea"/);
     expect(csv).toMatch(/"Summe"/);
   });
@@ -232,7 +232,7 @@ describe("Exports — CSV / DATEV / Verlauf", () => {
     expect(z[0].personalnr).toBeDefined();
   });
   it("csvDatev : format Steuerberater", () => {
-    expect(csvDatev(res, SD)).toMatch(/Personalnummer;Name;Monat;Lohnart/);
+    expect(csvDatev(res, SD)).toMatch(/Personalnummer;Name;Steuerklasse;Monat;Lohnart/); // n°102
   });
   it("csvVerlauf : en-tête Zeitraum + Summe", () => {
     const v = maVerlauf({ einsaetze: [einsatz({ id: "cv", name: "Anton" })], sd: SD, konfig: LOHN_KONFIG_DEF, name: "Anton", periode: "monat" });

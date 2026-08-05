@@ -267,15 +267,21 @@ export function zuschlagNamen(sd) {
 // ============================================================
 const h2 = (min) => (min / 60).toFixed(2); // heures décimales
 
-/** CSV récapitulatif du mois — une ligne par Mitarbeiter. */
-export function csvMonat(res) {
+/** CSV récapitulatif du mois — une ligne par Mitarbeiter.
+ *  n°102 : la Lohnsteuerklasse (§38b EStG) voyage avec — le Steuerberater
+ *  en a besoin pour la retenue. */
+export function csvMonat(res, sd) {
   const esc = (x) => '"' + String(x == null ? "" : x).replace(/"/g, '""') + '"';
-  let out = "Mitarbeiter;Einsaetze;NettoStunden;Grundlohn;Zuschlaege;Brutto\n";
+  const stkl = (name) => {
+    const ma = sd && Array.isArray(sd.mitarbeiter) ? maByName(sd, name) : null;
+    return (ma && ma.steuerklasse) || "";
+  };
+  let out = "Mitarbeiter;Steuerklasse;Einsaetze;NettoStunden;Grundlohn;Zuschlaege;Brutto\n";
   for (const A of res.rows) {
-    out += [esc(A.name), A.count, h2(A.netMin), rund2(A.grund).toFixed(2),
+    out += [esc(A.name), stkl(A.name), A.count, h2(A.netMin), rund2(A.grund).toFixed(2),
       rund2(A.zuschlagSum).toFixed(2), rund2(A.brutto).toFixed(2)].join(";") + "\n";
   }
-  out += [esc("Summe"), res.summe.count, h2(res.summe.netMin), rund2(res.summe.grund).toFixed(2),
+  out += [esc("Summe"), "", res.summe.count, h2(res.summe.netMin), rund2(res.summe.grund).toFixed(2),
     rund2(res.summe.zuschlagSum).toFixed(2), rund2(res.summe.brutto).toFixed(2)].join(";") + "\n";
   return out;
 }
@@ -289,10 +295,12 @@ export function datevZeilen(res, sd) {
   for (const A of res.rows) {
     const ma = maByName(sd || {}, A.name) || {};
     const pnr = ma.personalnr || ma.id || A.name;
-    zeilen.push({ personalnr: pnr, name: A.name, monat: res.monat, lohnart: 1000,
+    // n°102 : la Steuerklasse accompagne chaque ligne du Mitarbeiter.
+    const stkl = ma.steuerklasse || "";
+    zeilen.push({ personalnr: pnr, name: A.name, steuerklasse: stkl, monat: res.monat, lohnart: 1000,
       bezeichnung: "Grundlohn", stunden: +h2(A.netMin), betrag: rund2(A.grund) });
     for (const z of Object.values(A.zuschlaege)) {
-      zeilen.push({ personalnr: pnr, name: A.name, monat: res.monat, lohnart: laFor(z.name),
+      zeilen.push({ personalnr: pnr, name: A.name, steuerklasse: stkl, monat: res.monat, lohnart: laFor(z.name),
         bezeichnung: z.name, stunden: rund2(z.h), betrag: rund2(z.eur) });
     }
   }
@@ -301,9 +309,9 @@ export function datevZeilen(res, sd) {
 
 export function csvDatev(res, sd) {
   const esc = (x) => String(x == null ? "" : x).replace(/[;\n"]/g, " ").trim();
-  let out = "Personalnummer;Name;Monat;Lohnart;Bezeichnung;Stunden;Betrag\n";
+  let out = "Personalnummer;Name;Steuerklasse;Monat;Lohnart;Bezeichnung;Stunden;Betrag\n";
   for (const z of datevZeilen(res, sd)) {
-    out += [esc(z.personalnr), esc(z.name), z.monat, z.lohnart, esc(z.bezeichnung),
+    out += [esc(z.personalnr), esc(z.name), z.steuerklasse || "", z.monat, z.lohnart, esc(z.bezeichnung),
       z.stunden.toFixed(2), z.betrag.toFixed(2)].join(";") + "\n";
   }
   return out;

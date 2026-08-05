@@ -247,22 +247,33 @@ describe("8 · les calculs de Lohn", () => {
   const NW_MONTAG = new Date("2026-08-10T00:00:00.000Z").toISOString();
   const sdVoll = normSd({
     mitarbeiter: [{ id: "m1", name: "Lili", vertrag: "vollzeit_168" }], loehne: { m1: { std: 15 } } });
-  const einsatz = (over = {}) => ({
-    name: "Lili", monday: NW_MONTAG, tag: 0, funktion: "100 SI", von: "07:00", bis: "15:00",
-    net: 450, baustelle: "Speyer Bf", anr: "A-1", wirk: statusWirkung(""), uhrzeit: "07:00-15:00", ...over });
+  // Audit 06.08 : berechneLohnMonat filtre sur e.date — sans elle, les tests
+  // tournaient sur ZÉRO ligne et ne prouvaient rien. La date est fournie et
+  // la non-vacuité ASSERTÉE.
+  const einsatz = (over = {}) => {
+    const tag = over.tag ?? 0;
+    const d = new Date(NW_MONTAG); d.setUTCDate(d.getUTCDate() + tag);
+    return {
+      name: "Lili", monday: NW_MONTAG, tag, date: d, funktion: "100 SI", von: "07:00", bis: "15:00",
+      net: 450, baustelle: "Speyer Bf", anr: "A-1", wirk: statusWirkung(""), uhrzeit: "07:00-15:00", ...over };
+  };
 
   it("8.1 · aucun brut NÉGATIF, jamais", async () => {
     const E = [einsatz(), einsatz({ tag: 1 }), einsatz({ tag: 6 })];
     const res = berechneLohnMonat({ einsaetze: E, sd: sdVoll, konfig: {}, ist: {},
       monat: "2026-08", statusMap: new Map(E.map((e) => [e.id, { st: "bestaetigt" }])) });
+    expect(res.rows.length, "le mois a bien des lignes").toBeGreaterThan(0);
     expect(res.rows.every((r) => r.brutto >= 0)).toBe(true);
+    expect(res.summe.brutto).toBeGreaterThan(0);
   });
 
   it("8.2 · la somme du mois ÉGALE la somme de ses lignes (aucune fuite)", async () => {
     const E = [einsatz(), einsatz({ tag: 1 })];
     const res = berechneLohnMonat({ einsaetze: E, sd: sdVoll, konfig: {}, ist: {},
       monat: "2026-08", statusMap: new Map(E.map((e) => [e.id, { st: "bestaetigt" }])) });
+    expect(res.rows.length).toBeGreaterThan(0);
     const summe = res.rows.reduce((s, r) => s + r.brutto, 0);
+    expect(summe).toBeGreaterThan(0);
     expect(Math.abs(summe - res.summe.brutto)).toBeLessThan(0.01);
   });
 

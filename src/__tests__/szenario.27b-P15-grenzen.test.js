@@ -651,7 +651,7 @@ describe("I · Lohn aux limites", () => {
       statusMap: new Map([[einsatz({ name: "Lili;Boese" }).id, { st: "bestaetigt" }]]) });
     const { csvDatev } = await import("../modules/lohn/logic.js");
     const csv = csvDatev(res, sdBoese);
-    expect(csv.split("\n")[0].split(";")).toHaveLength(7); // l'en-tête reste à 7 colonnes
+    expect(csv.split("\n")[0].split(";")).toHaveLength(8); // n°102 : 8 colonnes (+ Steuerklasse)
   });
   it("I8 · des heures IST à 0 minute : payé 0, jamais négatif", async () => {
     const e = einsatz();

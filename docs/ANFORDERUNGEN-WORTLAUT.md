@@ -1166,6 +1166,25 @@ Lohn (automatisch)→Konditionen pour ÜZ/NZ/SZ/FZ % ; →Büro pour Fixgehalt/S
    documente et verrouille sans payer (pas de ligne) ; la
    Lohnsteuerklasse vit dans Stundenlöhne et sort vers DATEV.]
 
+## 06.08.2026 — Lohnsteuerklassen 1–6 nach deutschem Recht
+
+« je t avais demander d ajouter egalement les lohnsteur 1 bis 6..selon la loi allemande dans l app » (06.08.2026)
+
+[→ (102) LOHNSTEUERKLASSEN 1–6 SELON LA LOI ALLEMANDE — COMPLÉTÉES.
+   Le champ existait depuis le Bloc 12/2.5 (select 1–6 par Mitarbeiter
+   dans Stundenlöhne), mais l'audit du 06.08 a montré deux manques :
+   (a) la promesse « sort vers DATEV » (n°66) n'était PAS tenue — aucun
+   export Lohn ne portait la classe ; (b) la signification légale des
+   classes (§38b EStG) n'était affichée nulle part. Corrigé : les six
+   classes portent leur libellé légal (I ledig/geschieden/verwitwet ·
+   II alleinerziehend mit Entlastungsbetrag · III verheiratet, höheres
+   Einkommen (mit V) · IV verheiratet, beide ähnlich · V verheiratet,
+   geringeres Einkommen (mit III) · VI zweites Arbeitsverhältnis),
+   visibles dans le sélecteur ; la colonne « Steuerklasse » sort dans
+   l'export DATEV du Lohn-Monat ET dans le CSV mensuel. Le CALCUL de la
+   retenue reste chez le Steuerberater (l'app livre Brutto + classe —
+   elle n'applique pas le Programmablaufplan du BMF).]
+
 [→ (69) MITARBEITERVERLAUF-PDF — REPROCHE PUIS RÉTRACTATION.
    Wilfrid a d'abord reproché que le PDF du Mitarbeiterverlaufs sorte
    encore sur l'ancien gabarit, puis a RETIRÉ sa remarque : « c'était

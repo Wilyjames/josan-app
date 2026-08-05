@@ -67,7 +67,7 @@ import { seedeDemoAnschlaege, anschlaegeRepository } from "../modules/anschlaege
 import { materialVerlauf, materialDokumentVerlauf, verlaufFiltern, stornoMaterial, periodenLabel as matPeriodenLabel, periodenKey as matPeriodenKey, useMaterial, seedeDemoMaterial, lagerInventar, inventarRadar, inventarKennzahlen, MAT_KATEGORIEN, MAT_LAGER, artikelLager, matLagerIcon, matKategorieLabel, MaterialWaechter, materialEngpass, meinMaterial, materialPlanStatus, artikelStand, offeneRueckgaben } from "../modules/material/index.js";
 import { AUSGABE_TYPEN, FIN_DEF, normFin, KM_EINHEIT, KM_KAT, isRegStorno, buildGeld, calcFuelWeek, kostenmodellRechnen } from "../lib/geld.js";
 import { baustellenLoeschplan, baustelleSidecarsLoeschen } from "../lib/baustelleCascade.js";
-import { VERTRAGSARTEN, STEUERKLASSEN, UEBERZEIT_REGELN, ueberzeitRegelLabel } from "../lib/vertrag.js";
+import { VERTRAGSARTEN, STEUERKLASSEN, steuerklasseLabel, UEBERZEIT_REGELN, ueberzeitRegelLabel } from "../lib/vertrag.js";
 // Bloc 6 (Wortlaut 41/42) : les deux interrupteurs du master.
 import { setGlobalDemo } from "../lib/storage.js";
 import { globalDemoStatus } from "../modules/demo/global.js";
@@ -2972,10 +2972,11 @@ function LohnSaetze({data,setStammdaten}){
               onChange={e=>setMa(m.id,{vertrag:e.target.value||undefined})}>
               <option value="">{tt("— kein Vertrag —")}</option>
               {VERTRAGSARTEN.map(v=><option key={v.id} value={v.id}>{v.label}{volumenVon(v)?` → ${volumenVon(v)} h`:""}</option>)}</select></td>
-            <td className="r"><select className="inp cell" value={m.steuerklasse||""}
+            {/* n°102 : les six classes portent leur libellé légal (§38b EStG). */}
+            <td className="r"><select className="inp cell" title={steuerklasseLabel(m.steuerklasse)||tt("Lohnsteuerklasse 1–6 (§38b EStG)")} value={m.steuerklasse||""}
               onChange={e=>setMa(m.id,{steuerklasse:e.target.value?+e.target.value:undefined})}>
               <option value="">{tt("—")}</option>
-              {STEUERKLASSEN.map(k=><option key={k} value={k}>{k}</option>)}</select></td>
+              {STEUERKLASSEN.map(k=><option key={k} value={k}>{steuerklasseLabel(k)}</option>)}</select></td>
             <td><select className="inp cell" style={{minWidth:120}} value={m.ueberzeit||"azk"}
               onChange={e=>setMa(m.id,{ueberzeit:e.target.value==="azk"?undefined:e.target.value})}>
               {UEBERZEIT_REGELN.map(r=><option key={r} value={r}>{tt(ueberzeitRegelLabel(r))}</option>)}</select></td>

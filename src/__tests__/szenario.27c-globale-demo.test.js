@@ -264,3 +264,43 @@ describe("C · les gardes du mode démo global", () => {
     }
   });
 });
+
+// ============================================================
+//  D · LE CIRCUIT DES NOTIFICATIONS DANS LA DÉMO GLOBALE (06.08 —
+//  « verifie que tout fonctionne bien dans le globale demo »).
+//  En démo globale le backend NOTIFICATIONS est le vrai chemin KV
+//  (DEMO local = false) : les clés state:notifv2/notifstatus passent
+//  par le préfixe demo: comme tout le reste. La cloche doit MARCHER
+//  dans la démo — et ne jamais salir la vraie.
+// ============================================================
+describe("D · les notifications marchent EN démo — sans salir le réel", () => {
+  it("D1 · envoyée en démo : la cloche démo la voit, le vrai magasin reste vierge", async () => {
+    const { notificationsRepository, KV_NOTIF_V2_KEY } = await import("../modules/notifications/repository.js");
+    setDemo(false); // chemin KV — celui de l'exploitation
+    try {
+      await echteWeltAufbauen();
+      await sSet(KV_NOTIF_V2_KEY, [{ id: "echt-1", an: "ma:ma-anna", titel: "echte Notif" }]);
+      await globalDemoAktivieren(ADMIN, "master");
+      await notificationsRepository.sende({ id: "demo-1", an: "ma:ma-anna", typ: "schicht_zuweisung", titel: "Demo-Schicht" });
+      const inDemo = await notificationsRepository.list({ art: "ma", id: "ma-anna" });
+      expect(inDemo.some((n) => n.id === "demo-1"), "la cloche démo sonne").toBe(true);
+      await globalDemoDeaktivieren(ADMIN, "master");
+      const echt = await sGet(KV_NOTIF_V2_KEY, []);
+      expect(echt.map((n) => n.id), "le réel n'a QUE la sienne").toEqual(["echt-1"]);
+    } finally { setDemo(true); setGlobalDemo(false); }
+  });
+
+  it("D2 · lue en démo : le vrai statut de lecture ne bouge pas", async () => {
+    const { notificationsRepository, KV_NOTIF_V2_KEY, KV_STATUS_KEY } = await import("../modules/notifications/repository.js");
+    setDemo(false);
+    try {
+      await echteWeltAufbauen();
+      await sSet(KV_NOTIF_V2_KEY, [{ id: "echt-1", an: "ma:ma-anna", titel: "echte Notif" }]);
+      await sSet(KV_STATUS_KEY, {});
+      await globalDemoAktivieren(ADMIN, "master");
+      await notificationsRepository.markGelesen({ art: "ma", id: "ma-anna" }, "echt-1");
+      await globalDemoDeaktivieren(ADMIN, "master");
+      expect(await sGet(KV_STATUS_KEY, {}), "au réveil, rien n'est marqué lu").toEqual({});
+    } finally { setDemo(true); setGlobalDemo(false); }
+  });
+});

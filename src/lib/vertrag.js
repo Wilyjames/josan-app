@@ -72,8 +72,21 @@ export const ueberzeitRegel = (ma) =>
 export const ueberzeitRegelLabel = (r) =>
   r === "zuschlag" ? "ÜZ ausbezahlt (+%)" : "Überstunden → AZK";
 
-// ---------- Lohnsteuerklasse 1–6 (Bloc 2.5) ----------
+// ---------- Lohnsteuerklasse 1–6 (Bloc 2.5 + n°102) ----------
+//  §38b EStG — les six classes selon la loi allemande. L'app PORTE la
+//  classe (réglage par Mitarbeiter, export au Steuerberater) ; le calcul
+//  de la retenue reste chez lui (Programmablaufplan du BMF).
 export const STEUERKLASSEN = [1, 2, 3, 4, 5, 6];
+export const STEUERKLASSE_INFO = {
+  1: "ledig / geschieden / verwitwet",
+  2: "alleinerziehend (Entlastungsbetrag)",
+  3: "verheiratet — höheres Einkommen (mit V)",
+  4: "verheiratet — beide ähnlich",
+  5: "verheiratet — geringeres Einkommen (mit III)",
+  6: "zweites Arbeitsverhältnis",
+};
+export const steuerklasseLabel = (k) =>
+  STEUERKLASSEN.includes(Number(k)) ? `${k} — ${STEUERKLASSE_INFO[Number(k)]}` : "";
 export function steuerklasseVon(ma) {
   const k = Number(ma && ma.steuerklasse);
   return STEUERKLASSEN.includes(k) ? k : null;

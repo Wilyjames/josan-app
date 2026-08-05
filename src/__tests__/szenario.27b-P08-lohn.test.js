@@ -199,7 +199,8 @@ describe("B · le mois automatique & les conditions", () => {
     const res = berechneLohnMonat({ einsaetze: E, sd: macheSd(), konfig: await lohnRepository.konfig(),
       ist: {}, monat: MONAT, statusMap: alleBestaetigt(E) });
     const csv = csvDatev(res, macheSd());
-    expect(csv).toContain("Personalnummer;Name;Monat;Lohnart");
+    // n°102 : la Steuerklasse voyage vers le Steuerberater.
+    expect(csv).toContain("Personalnummer;Name;Steuerklasse;Monat;Lohnart");
     expect(csv).toContain(ANNA.name);
   });
   it("B8 · l'export du Verlauf existe (jour/semaine/mois au choix)", async () => {
