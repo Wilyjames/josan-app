@@ -230,6 +230,49 @@ describe("9 · l'absence atteint AUSSI le carburant (remboursement, Wortlaut 23.
   });
 });
 
+describe("10 · n°107 — les numéros de facturation du Baustellenkastens", () => {
+  const woche107 = { tag: "10.08-16.08.26", monday: NW_MONTAG, blocks: [{
+    addr: "Bahnhofplatz 1", rechnr: "", titles: ["FWD Speyer", "", "", "", "", "", ""],
+    days: [{ uhrzeit: "07:00-15:00", kunde: "DB InfraGO", anr: "A-77", ln: "", lo: "", re: "",
+      status: "", kritisch: "", tp: "", ap: "", pnr: "P-2026-0815", shareId: "SH-4711", sap: "SAP-0042" },
+      ...Array(6).fill({ uhrzeit: "", kunde: "", anr: "", ln: "", lo: "", re: "", status: "", kritisch: "", tp: "", ap: "", pnr: "", shareId: "", sap: "" })],
+    pers: [{ perDay: [{ funktion: "100 SI", gemeldet: "Lili", abgerechnet: "", auto: "" },
+      ...Array(6).fill({ funktion: "", gemeldet: "", abgerechnet: "", auto: "" })] }],
+    mat: [],
+  }] };
+
+  it("10.1 · pack/unpack : les trois numéros font l'aller-retour — et le VIEUX format lit des champs vides", async () => {
+    const { packWeek, unpackWeek } = await import("../lib/woche.js");
+    const rund = unpackWeek(packWeek(woche107));
+    expect(rund.blocks[0].days[0].pnr).toBe("P-2026-0815");
+    expect(rund.blocks[0].days[0].shareId).toBe("SH-4711");
+    expect(rund.blocks[0].days[0].sap).toBe("SAP-0042");
+    // rétro-compat : une semaine emballée AVANT n°107 (10 entrées par jour)
+    const alt = packWeek(woche107);
+    alt.blocks[0].d = alt.blocks[0].d.map((a) => a.slice(0, 10));
+    const altRund = unpackWeek(alt);
+    expect(altRund.blocks[0].days[0].pnr).toBe("");
+    expect(altRund.blocks[0].days[0].uhrzeit).toBe("07:00-15:00");
+  });
+
+  it("10.2 · chaque Einsatz porte ses numéros (weekEinsaetze)", async () => {
+    const { weekEinsaetze } = await import("../lib/woche.js");
+    const e = weekEinsaetze(woche107)[0];
+    expect(e.pnr).toBe("P-2026-0815");
+    expect(e.shareId).toBe("SH-4711");
+    expect(e.sap).toBe("SAP-0042");
+  });
+
+  it("10.3 · le Baustellen-Postfach les agrège — la Rechnung s'écrit sans chercher", async () => {
+    const { postfachBaustellen } = await import("../modules/dateien/logic.js");
+    const k = postfachBaustellen([woche107])[0];
+    expect(k.pnrs).toEqual(["P-2026-0815"]);
+    expect(k.shareIds).toEqual(["SH-4711"]);
+    expect(k.saps).toEqual(["SAP-0042"]);
+    expect(k.anrs).toEqual(["A-77"]);
+  });
+});
+
 describe("5 · la partie Mitarbeiter — SA confirmation ouvre le calcul (rouge/vert)", () => {
   it("5.1 · non confirmé (rouge) : zéro compté ; confirmé (vert) : tout compte", () => {
     const E = [einsatz()];

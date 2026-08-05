@@ -1252,6 +1252,19 @@ Lohn (automatisch)→Konditionen pour ÜZ/NZ/SZ/FZ % ; →Büro pour Fixgehalt/S
    avec le premier employé de la liste (Alain, alphabétique) — affectation
    accidentelle avec vraie notification. La ligne naît désormais VIDE.]
 
+« on va update un peu  la structure du baustellekasten quand le kunde est DB Infrago il faut relever le A nummer et le ProjectNummer afin qu'on puisse facilement etablir le Rechnung. Dans un Project Fahrwehrdienst FWD il faut le Share ID Nummer et SAP Nummer et le Anummer pour faciliter l'ecriture du Rechnung..donc il doit avoir une place pour cela. donc tu dois creer un champ pour ces nummer..kan le client c est leonard weiß c est comme pour  infago il doit avor le Anummer et le projeckt nummr..meme quand c est un autre kunde » (05.08.2026)
+
+[→ (107) LES NUMÉROS DE FACTURATION DANS LE BAUSTELLENKASTEN.
+   Chaque jour du Kasten porte désormais, sous la ligne Kunde/A-Nr., une
+   rangée RECHNUNGSNUMMERN : (a) PROJEKT-NR. — pour TOUS les clients
+   (DB InfraGO, Leonhard Weiss, n'importe quel autre), aux côtés de
+   l'A-Nummer existante ; (b) SHARE-ID et SAP-NR. — pour les projets
+   FAHRWEGDIENST (FWD), en plus de l'A-Nummer. Les champs voyagent avec
+   la semaine (pack/unpack, indices 10-12, rétro-compatible : les vieilles
+   semaines lisent des champs vides), remontent dans chaque Einsatz
+   (weekEinsaetze) et s'affichent dans le BAUSTELLEN-POSTFACH — la
+   Rechnung s'écrit sans chercher les numéros.]
+
 [→ (69) MITARBEITERVERLAUF-PDF — REPROCHE PUIS RÉTRACTATION.
    Wilfrid a d'abord reproché que le PDF du Mitarbeiterverlaufs sorte
    encore sur l'ancien gabarit, puis a RETIRÉ sa remarque : « c'était

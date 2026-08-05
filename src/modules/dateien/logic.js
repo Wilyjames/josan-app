@@ -101,18 +101,24 @@ export function postfachBaustellen(weeks) {
     week.blocks.forEach((b, bi) => {
       const tage = [];
       const anrs = new Set();
+      // n°107 : les numéros de FACTURATION du Kasten — Projekt-Nr (tous les
+      // clients), Share-ID + SAP-Nr (Projekte Fahrwegdienst/FWD).
+      const pnrs = new Set(), shareIds = new Set(), saps = new Set();
       let kunde = "";
       for (let d = 0; d < 7; d++) {
         const D = (b.days && b.days[d]) || {};
         if (D.uhrzeit || D.kunde || D.anr) tage.push(d);
         if (D.anr) anrs.add(clean(D.anr));
+        if (D.pnr) pnrs.add(clean(D.pnr));
+        if (D.shareId) shareIds.add(clean(D.shareId));
+        if (D.sap) saps.add(clean(D.sap));
         if (!kunde && D.kunde) kunde = D.kunde;
       }
       if (!tage.length) return;
       out.push({
         key: `${week.tag}|${bi}`, weekTag: week.tag, wi: weeks.indexOf(week), bi,
         title: blockTitel(week, bi), addr: b.addr || "", kunde, rechnr: b.rechnr || "",
-        anrs: [...anrs], tage,
+        anrs: [...anrs], pnrs: [...pnrs], shareIds: [...shareIds], saps: [...saps], tage,
         von: dayDate(week.monday, tage[0]), bis: dayDate(week.monday, tage[tage.length - 1]),
       });
     });

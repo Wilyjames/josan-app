@@ -167,6 +167,8 @@ export function weekToRows(week) {
           ln: D.ln || "", lo: D.lo || "", re: D.re || "",
           status: D.status || "", kritisch: D.kritisch || "",
           tp: D.tp || "", ap: D.ap || "",
+          // n°107 : les numéros de facturation traversent le sidecar tables.
+          pnr: D.pnr || "", shareId: D.shareId || "", sap: D.sap || "",
           p: (b.pers || []).map((p) => {
             const x = (p.perDay || [])[d] || {};
             return [x.funktion || "", x.gemeldet || "", x.abgerechnet || "", x.auto || ""];
@@ -220,7 +222,8 @@ export function rowsToWeek(tag, schichtRows) {
     b.addr = b.addr || x.addr; b.rechnr = b.rechnr || x.rechnr;
     b.titles[x.t] = x.titel || "";
     b.days[x.t] = { uhrzeit: x.uhrzeit, kunde: x.kunde, anr: x.anr, ln: x.ln, lo: x.lo,
-      re: x.re, status: x.status, kritisch: x.kritisch, tp: x.tp, ap: x.ap };
+      re: x.re, status: x.status, kritisch: x.kritisch, tp: x.tp, ap: x.ap,
+      pnr: x.pnr || "", shareId: x.shareId || "", sap: x.sap || "" };
     (x.p || []).forEach((row, pi) => {
       while (b.pers.length <= pi) b.pers.push({ perDay: Array(7).fill(null)
         .map(() => ({ funktion: "", gemeldet: "", abgerechnet: "", auto: "" })) });

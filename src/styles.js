@@ -3176,6 +3176,13 @@ img,svg,canvas,video{max-width:100%;height:auto}
 /* -- BANNIÈRE n°105 : deux actions — elles se groupent, jamais ne débordent. -- */
 .import-banner .btn-ghost{white-space:nowrap}
 
+/* -- n°107 : la rangée RECHNUNGSNUMMERN du Kasten (Projekt-Nr · Share-ID ·
+      SAP-Nr) — discrète sous la ligne Kunde/A-Nr., s'empile en téléphone. -- */
+.k2-rech{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:4px 0 2px;padding-left:2px}
+.k2-rech .k2-in{flex:1 1 140px;min-width:0;max-width:220px}
+.k2-rech-t{font-size:13px;opacity:.75;cursor:help}
+@media(max-width:640px){.k2-rech .k2-in{max-width:none;flex:1 1 45%}}
+
 /* -- .fgrid : LA grille de formulaire de la maison (n°93, 2e vague) —
       champs étiquetés, jamais une soupe de placeholders. .f2 = double
       largeur, .fakt = rangée d'actions alignée à droite. Réutilisable

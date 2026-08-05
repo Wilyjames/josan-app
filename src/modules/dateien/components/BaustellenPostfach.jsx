@@ -536,6 +536,15 @@ export default function BaustellenPostfach(props) {
           <div className="ln-card-g">
             {[kasten.kunde, kasten.addr, (kasten.anrs || []).join(", "), zeitraum].filter(Boolean).join(" · ")}
           </div>
+          {/* n°107 : les numéros de FACTURATION — la Rechnung s'écrit sans
+              chercher : A-Nr + Projekt-Nr (tous les clients), Share-ID +
+              SAP-Nr (Projekte Fahrwegdienst/FWD). */}
+          {((kasten.pnrs || []).length > 0 || (kasten.shareIds || []).length > 0 || (kasten.saps || []).length > 0) &&
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 6 }}>
+              {(kasten.pnrs || []).map((n) => <span key={"p" + n} className="wchip blue" title={tt("Projektnummer")}>📋 {tt("Projekt")}: {n}</span>)}
+              {(kasten.shareIds || []).map((n) => <span key={"s" + n} className="wchip amber" title={tt("Share-ID-Nummer (Fahrwegdienst)")}>{tt("🔗 Share-ID:")} {n}</span>)}
+              {(kasten.saps || []).map((n) => <span key={"a" + n} className="wchip amber" title={tt("SAP-Nummer (Fahrwegdienst)")}>{tt("🗂 SAP:")} {n}</span>)}
+            </div>}
           {team.length > 0 &&
             <div className="ln-card-z" style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 6 }}>
               {team.map((m) => {

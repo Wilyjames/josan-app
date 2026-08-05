@@ -83,18 +83,19 @@ export const MAT_STATUS=["","Ausgabe geplant","Ausgabe in Prüfung","Rückgabe i
 // ---------- Wochen-Serialisierung ----------
 export function packWeek(w){return {tag:w.tag,monday:revDate(w.monday)?.toISOString()||null,
   blocks:w.blocks.map(b=>({a:b.addr||"",rn:b.rechnr||"",t:b.titles,
-    d:b.days.map(D=>[D.uhrzeit,D.kunde,D.anr,D.ln,D.lo,D.re,D.status,D.kritisch,D.tp||"",D.ap||""]),
+    // n°107 : indices 10-12 = Projekt-Nr · Share-ID (FWD) · SAP-Nr (FWD).
+    d:b.days.map(D=>[D.uhrzeit,D.kunde,D.anr,D.ln,D.lo,D.re,D.status,D.kritisch,D.tp||"",D.ap||"",D.pnr||"",D.shareId||"",D.sap||""]),
     p:b.pers.map(p=>p.perDay.map(x=>[x.funktion,x.gemeldet,x.abgerechnet,x.auto])),
     m:b.mat.map(m=>{const a=[m.tag,m.name,m.menge,m.status,m.standort];
       if(m.artikelId||m.empfaengerId||m.empfaenger)a.push(m.artikelId||"",m.empfaengerId||"",m.empfaenger||"");return a;})}))};}
 export function unpackWeek(x){return {tag:x.tag,monday:x.monday,
   blocks:(x.blocks||[]).map(b=>({addr:b.a||"",rechnr:b.rn||"",titles:b.t||Array(7).fill(""),
-    days:(b.d||[]).map(a=>({uhrzeit:a[0]||"",kunde:a[1]||"",anr:a[2]||"",ln:a[3]||"",lo:a[4]||"",re:a[5]||"",status:a[6]||"",kritisch:a[7]||"",tp:a[8]||"",ap:a[9]||""})),
+    days:(b.d||[]).map(a=>({uhrzeit:a[0]||"",kunde:a[1]||"",anr:a[2]||"",ln:a[3]||"",lo:a[4]||"",re:a[5]||"",status:a[6]||"",kritisch:a[7]||"",tp:a[8]||"",ap:a[9]||"",pnr:a[10]||"",shareId:a[11]||"",sap:a[12]||""})),
     pers:(b.p||[]).map(r=>({perDay:r.map(x=>({funktion:normFunktion(x[0]||""),gemeldet:x[1]||"",abgerechnet:x[2]||"",auto:x[3]||""}))})),
     mat:(b.m||[]).map(a=>{const m={tag:a[0],name:a[1],menge:a[2],status:a[3],standort:a[4]};
       if(a.length>5){m.artikelId=a[5]||"";m.empfaengerId=a[6]||"";m.empfaenger=a[7]||"";}return m;})}))};}
 export function emptyBlock(){return {addr:"",rechnr:"",titles:Array(7).fill(""),
-  days:Array(7).fill(null).map(()=>({uhrzeit:"",kunde:"",anr:"",ln:"",lo:"",re:"",status:"",kritisch:"",tp:"",ap:""})),pers:[],mat:[]};}
+  days:Array(7).fill(null).map(()=>({uhrzeit:"",kunde:"",anr:"",ln:"",lo:"",re:"",status:"",kritisch:"",tp:"",ap:"",pnr:"",shareId:"",sap:""})),pers:[],mat:[]};}
 export function blockHatEinsatz(block){
   const b=block||{};
   const hatTag=(b.days||[]).some(D=>clean(D?.uhrzeit)||clean(D?.kunde)||clean(D?.anr));
@@ -115,7 +116,10 @@ export function weekEinsaetze(week){const out=[];if(!week)return out;
       const name=ab||gm;if(!name)return;
       const e={id:`${week.tag}_${bi}_${d}_${pi}`,tag:d,name,gm,ab,funktion:normFunktion(pd.funktion),von,bis,
         net:(von&&bis)?netMinutes(von,bis):0,baustelle:(b.titles[d]||b.titles.find(Boolean)||"—"),
-        kunde:D.kunde,anr:clean(D.anr),tp:D.tp||"",ap:D.ap||"",auto:isX(pd.auto),ln:isX(D.ln),lo:isX(D.lo),re:isX(D.re),
+        kunde:D.kunde,anr:clean(D.anr),tp:D.tp||"",ap:D.ap||"",
+        // n°107 : les numéros de facturation voyagent avec l'Einsatz.
+        pnr:clean(D.pnr),shareId:clean(D.shareId),sap:clean(D.sap),
+        auto:isX(pd.auto),ln:isX(D.ln),lo:isX(D.lo),re:isX(D.re),
         status:D.status,kritisch:clean(D.kritisch).toUpperCase()==="JA",block:bi,pi,uhrzeit:D.uhrzeit,wirk:null};
       const nd=durchfuehrungStatus(week.tag,name,bi,d,pi)==="nicht_durchgefuehrt";
       const basis=nd?NICHT_DURCHGEFUEHRT:statusWirkung(D.status);

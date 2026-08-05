@@ -2037,6 +2037,23 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
               onClick={()=>teamVomVortag(bi,d)}>👥 {tt("Team vom Vortag")}</button>}
             <button className="linkbtn" style={{marginLeft:nurLesen?"auto":undefined}} title={tt("Planungs-Assistent: beste Vorschläge — Nähe zur Baustelle · verfügbar · frisch · Note · günstigster Satz + Warnungen (Sakra, ArbZG, Zertifikate)")}
               onClick={()=>setFreiOpen({...freiOpen,[d]:!freiOpen[d]})}>🧠 {tt("Assistent")}: {befundFor(bi,d,b.addr).kandidaten.length}</button></div>
+          {/* n°107 : les NUMÉROS DE FACTURATION — Projekt-Nr. pour TOUS les
+              clients (InfraGO, Leonhard Weiss, les autres) aux côtés de
+              l'A-Nr. ; Share-ID + SAP-Nr. pour les Projekte Fahrwegdienst
+              (FWD). Ils voyagent jusqu'au Postfach — la Rechnung s'écrit
+              sans chercher. */}
+          <div className="k2-rech">
+            <span className="k2-rech-t" title={tt("Rechnungsnummern — damit die Rechnung ohne Suchen geschrieben wird")}>🧾</span>
+            <StabilesFeld className="k2-in s" value={D.pnr} placeholder={tt("Projekt-Nr.")}
+              title={tt("Projektnummer — für die Rechnung (InfraGO, Leonhard Weiss, alle Kunden)")}
+              onChange={e=>setDay(bi,d,"pnr",e.target.value)}/>
+            <StabilesFeld className="k2-in s" value={D.shareId} placeholder={tt("Share-ID (FWD)")}
+              title={tt("Share-ID-Nummer — Fahrwegdienst-Projekte (FWD)")}
+              onChange={e=>setDay(bi,d,"shareId",e.target.value)}/>
+            <StabilesFeld className="k2-in s" value={D.sap} placeholder={tt("SAP-Nr. (FWD)")}
+              title={tt("SAP-Nummer — Fahrwegdienst-Projekte (FWD)")}
+              onChange={e=>setDay(bi,d,"sap",e.target.value)}/>
+          </div>
           {freiOpen[d]&&(()=>{
             const bAddr=b.addr;const dd=dayDate(week.monday,d);
             const zielFn=offeneFunktion(bi,d);
