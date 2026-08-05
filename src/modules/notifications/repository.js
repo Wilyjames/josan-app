@@ -284,9 +284,15 @@ const kv = {
   // REFINEMENT #11 — snooze : repousse la Frist ET remet la notif en NON-LUE
   // (sinon elle resterait dans « Infos » et ne réémergerait jamais).
   async erinnern(who, id, stunden = 3) {
-    const alt = await sGet(KV_NOTIF_V2_KEY, []);
+    // n°85 (synchronisation) : cette méthode ÉCRIT state:notifv2 comme sende().
+    // Hors de la file sérielle, un snooze et une émission simultanés se
+    // marchaient dessus (lost update). Même file, donc même garantie.
     const bis = new Date(Date.now() + stunden * 3600000).toISOString();
-    await sSet(KV_NOTIF_V2_KEY, (alt || []).map((n) => (n.id === id ? { ...n, deadline: bis } : n)));
+    kvSendeKette = kvSendeKette.then(async () => {
+      const alt = await sGet(KV_NOTIF_V2_KEY, []);
+      await sSet(KV_NOTIF_V2_KEY, (alt || []).map((n) => (n.id === id ? { ...n, deadline: bis } : n)));
+    }, () => {});
+    await kvSendeKette;
     const raw = await sGet(KV_STATUS_KEY, {});
     const ns = nsVon(who);
     const eigen = { ...((raw || {})[ns] || {}) };
@@ -317,13 +323,46 @@ const kv = {
       };
       const alt = await sGet(KV_NOTIF_V2_KEY, []);
       const basis = n && n.id ? (alt || []).filter((x) => x.id !== n.id) : (alt || []);
-      await sSet(KV_NOTIF_V2_KEY, [...basis, neu].slice(-200)); // borné
+      await sSet(KV_NOTIF_V2_KEY, await kuerzen([...basis, neu]));
       return neu;
     };
     kvSendeKette = kvSendeKette.then(schreiben, schreiben); // survit à un échec
     return kvSendeKette;
   },
 };
+
+// ------------------------------------------------------------
+//  LE PLAFOND, VERSION PROTECTRICE (audit 06.08, sonde A).
+//  Avant : `.slice(-200)` — un plafond GLOBAL pour toute l'entreprise. Avec
+//  200 Mitarbeiter (GE-05 : « le systeme doit s optimiser pour recevoir au
+//  moins 200 mitarbeiter »), assigner une Schicht à chacun effaçait la
+//  notification du PREMIER — jamais lue. Quelqu'un n'était donc jamais
+//  prévenu de son Schicht, sans le moindre signe.
+//  Maintenant : on ne rogne QUE ce que son destinataire a déjà traité (lu ou
+//  accusé). Une notification non traitée ne disparaît jamais — sauf butée
+//  dure très haute, garde-fou mémoire.
+// ------------------------------------------------------------
+const NOTIF_WEICH = 2000;   // au-delà : on rogne, mais seulement le traité
+const NOTIF_HART = 8000;    // butée absolue (mémoire) — rogne le plus ancien
+async function kuerzen(liste) {
+  if (liste.length <= NOTIF_WEICH) return liste;
+  const statusRaw = await sGet(KV_STATUS_KEY, {});
+  const behandelt = new Set();
+  const merke = (id, s) => { if (s && (s.g || s.b)) behandelt.add(id); };
+  for (const [k, v] of Object.entries(statusRaw || {})) {
+    if (istNsKey(k)) { for (const [id, s] of Object.entries(v || {})) merke(id, s); }
+    else merke(k, v); // ancien format global (id → {g,b})
+  }
+  const zuViel = liste.length - NOTIF_WEICH;
+  const weg = new Set();
+  for (const x of liste) {                    // du plus ancien au plus récent
+    if (weg.size >= zuViel) break;
+    if (behandelt.has(x.id)) weg.add(x.id);
+  }
+  const gekuerzt = liste.filter((x) => !weg.has(x.id));
+  // Tout non traité et déjà au-delà de la butée dure : là seulement, on cède.
+  return gekuerzt.length > NOTIF_HART ? gekuerzt.slice(-NOTIF_HART) : gekuerzt;
+}
 // File sérielle des émissions KV (même client) — les écritures croisées entre
 // NAVIGATEURS restent best-effort tant que le backend tables n'est pas actif.
 let kvSendeKette = Promise.resolve();
