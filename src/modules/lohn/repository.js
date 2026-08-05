@@ -19,6 +19,7 @@
 import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
 import { LOHN_KONFIG_DEF, normLohnKonfig } from "./logic.js";
+import { LOHN_KLAERUNG_KEY, LOHN_KLAERUNG_QK } from "./klaerung.js";
 
 export const LOHN_KONFIG_KEY = "state:lohnkonfig";
 
@@ -82,7 +83,48 @@ export const lohnRepository = seriellesRepository(LOHN_KONFIG_KEY, _lohnReposito
 //  heures zählenden). On matérialise la clé pour que l'écran Konditionen
 //  montre des valeurs explicites en démo.
 // ============================================================
-export function seedeDemoLohn() {
+export function seedeDemoLohn(jetztD = new Date()) {
   sSet(LOHN_KONFIG_KEY, { ...LOHN_KONFIG_DEF });
-  try { queryClient.invalidateQueries({ queryKey: ["lohn"] }); } catch { /* hors React */ }
+  // Bloc 27b (audit démo) : la LOHN-KLÄRUNG doit se VOIR dans la démo —
+  // sans cas seedés, la section « Klärungen des Lohnbüros » (Durchführung)
+  // et l'onglet Klärung restaient invisibles au banc de recette (n°89).
+  // Trois cas = trois moments du circuit : question en route (visible chez
+  // l'Einsatzleitung), réponse revenue, cas libéré (l'historique).
+  const vor = (h) => new Date(jetztD.getTime() - h * 3600000).toISOString();
+  const monat = new Date(jetztD).toISOString().slice(0, 7);
+  sSet(LOHN_KLAERUNG_KEY, [
+    { id: "lk-frage", name: "Mesut Akbas", monat, schicht: "Speyer Bf · Di",
+      grund: "Ausfallschicht — Entscheidung bezahlt/unbezahlt offen",
+      status: "Frage gesendet",
+      frage: "Ausfall am Dienstag: bezahlt oder unbezahlt? Kunde hat erst vor Ort abgesagt.",
+      frageTs: vor(3), antwort: null, antwortVon: null, antwortTs: null,
+      entscheidung: null, geklaertVon: null, geklaertTs: null,
+      freigegebenVon: null, freigabeTs: null,
+      von: "Lohnbüro (Demo)", createdAt: vor(4) },
+    { id: "lk-antwort", name: "Franck Nami", monat, schicht: "Karlsruhe Gbf · Mo",
+      grund: "Schicht nicht bestätigt — zählt noch nicht",
+      status: "Antwort erhalten",
+      frage: "Franck war laut Sakra vor Ort — Bestätigung nachtragen?",
+      frageTs: vor(30),
+      antwort: "Ja, war da — WhatsApp-Rückmeldung liegt vor, wird validiert.",
+      antwortVon: "Einsatzleitung (Demo)", antwortTs: vor(26),
+      entscheidung: null, geklaertVon: null, geklaertTs: null,
+      freigegebenVon: null, freigabeTs: null,
+      von: "Lohnbüro (Demo)", createdAt: vor(31) },
+    { id: "lk-frei", name: "Teddy Noumsi", monat, schicht: "Homburg · Fr",
+      grund: "Nachtzuschlag strittig (Schichtende 06:10)",
+      status: "für Lohn freigegeben",
+      frage: "Zählt der Freitag als Nachtschicht?",
+      frageTs: vor(80),
+      antwort: "Ja — Schicht lief bis 06:10, Nachtanteil gilt.",
+      antwortVon: "Einsatzleitung (Demo)", antwortTs: vor(78),
+      entscheidung: "Nachtzuschlag wird gezahlt (Schichtende nach 06:00).",
+      geklaertVon: "Lohnbüro (Demo)", geklaertTs: vor(50),
+      freigegebenVon: "Lohnbüro (Demo)", freigabeTs: vor(49),
+      von: "Lohnbüro (Demo)", createdAt: vor(81) },
+  ]);
+  try {
+    queryClient.invalidateQueries({ queryKey: ["lohn"] });
+    queryClient.invalidateQueries({ queryKey: LOHN_KLAERUNG_QK });
+  } catch { /* hors React */ }
 }

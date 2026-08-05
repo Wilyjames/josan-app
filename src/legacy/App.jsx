@@ -51,6 +51,12 @@ import { FuhrparkWaechter, FahrzeugProtokollSheet, useFuhrpark, fuehrerscheinSta
 import { seedeDemoVerwaltung, useVerwaltung, maPlanbar, funktionenVon, PRUEF_LABEL } from "../modules/verwaltung/index.js";
 // Cahier §9 (Bloc 3) : les deux modules qui n'existaient pas.
 import { unterkunftRepository, UNTERKUNFT_QK, maUnterkunftAm } from "../modules/unterkunft/index.js";
+// n°92 : la démo respecte TOUTES les fonctionnalités — seeds des modules
+// qui restaient vides au banc (Unterkunft, Fahrgemeinschaft, Büro, LN-Klärung).
+import { seedeDemoUnterkunft } from "../modules/unterkunft/repository.js";
+import { seedeDemoFahrgemeinschaft } from "../modules/fahrgemeinschaft/repository.js";
+import { seedeDemoBuero } from "../modules/lohn/buero.js";
+import { seedeDemoLnKlaerung } from "../modules/ln/klaerung.js";
 import { seedeDemoStatistik } from "../modules/statistik/index.js";
 import { seedeDemoLohn } from "../modules/lohn/index.js";
 import { seedeDemoKoordination } from "../modules/koordination/index.js";
@@ -423,6 +429,10 @@ export default function App({account,onSignOut}={}){
     seedeDemoNotation(d.stammdaten.mitarbeiter); // P5 : 1 Stellungnahme + Verursacher, notes objectives (bestätigt-Quote/Pünktlichkeit)
     seedeDemoSonstigeAntraege(d.stammdaten.mitarbeiter, d.weeks[d.weeks.length>1?1:0]); // P5 : 1 Tausch + 1 Vorschuss + Check-ins
     seedeDemoDiagnose(); // CORRECTION 3 : journal System-Health non vide (1 warning mémoire + 2 anomalies/Fehler)
+    seedeDemoUnterkunft(); // n°92 : 2 Unterkünfte (Belegungen offen/zu, Zahlung, Vertrag)
+    seedeDemoFahrgemeinschaft(); // n°92 : 2 Fahrten (Fahrer, Plätze, Mitfahrer, Ziel — Bloc 25)
+    seedeDemoBuero(); // n°92 : Büro-Tage (2 geprüft → Nachweis n°71, 1 offen)
+    seedeDemoLnKlaerung(d.weeks[0]&&d.weeks[0].tag); // n°92 : Klärung LN offen + close (Durchführung-Board)
   },[account,data]);
 
   const[demoGlobal,setDemoGlobalS]=useState(false);
@@ -710,6 +720,10 @@ export default function App({account,onSignOut}={}){
     seedeDemoNotation(d.stammdaten.mitarbeiter); // P5 : 1 Stellungnahme + Verursacher, notes objectives (bestätigt-Quote/Pünktlichkeit)
     seedeDemoSonstigeAntraege(d.stammdaten.mitarbeiter, d.weeks[d.weeks.length>1?1:0]); // P5 : 1 Tausch + 1 Vorschuss + Check-ins
     seedeDemoDiagnose(); // CORRECTION 3 : journal System-Health non vide (1 warning mémoire + 2 anomalies/Fehler)
+    seedeDemoUnterkunft(); // n°92 : 2 Unterkünfte (Belegungen offen/zu, Zahlung, Vertrag)
+    seedeDemoFahrgemeinschaft(); // n°92 : 2 Fahrten (Fahrer, Plätze, Mitfahrer, Ziel — Bloc 25)
+    seedeDemoBuero(); // n°92 : Büro-Tage (2 geprüft → Nachweis n°71, 1 offen)
+    seedeDemoLnKlaerung(d.weeks[0]&&d.weeks[0].tag); // n°92 : Klärung LN offen + close (Durchführung-Board)
     toast("Demo geladen — alle Rollen & Szenarien aktiv (Rollen-PINs 1111–7777, Master 2026)");};
 
   if(!loaded)return<div className="boot"><style>{css}</style>

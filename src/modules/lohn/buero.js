@@ -146,6 +146,26 @@ const _roh = {
   },
 };
 
+// ============================================================
+//  Seed DÉMO (n°92) — trois jours Büro : deux VALIDÉS (ils remontent au
+//  Nachweis, n°71) + un à valider. Sans ça, l'onglet Büro était VIDE.
+// ============================================================
+export async function seedeDemoBuero(jetztD = new Date()) {
+  const iso = (t) => new Date(jetztD.getTime() + t * 86400000).toISOString().slice(0, 10);
+  const ts = new Date(jetztD).toISOString();
+  await sSet(BUERO_KEY, [
+    { id: "bo-1", maId: "daniel-hebinger", datum: iso(-2), von: "08:00", bis: "16:30",
+      stunden: 8, notiz: "Angebote & Dispo-Telefon", akteur: "Lohnbüro (Demo)", ts,
+      geprueft: { von: "Lohnbüro (Demo)", ts } },
+    { id: "bo-2", maId: "daniel-hebinger", datum: iso(-1), von: "08:00", bis: "14:00",
+      stunden: 5.5, notiz: "Wochenplanung", akteur: "Lohnbüro (Demo)", ts,
+      geprueft: { von: "Lohnbüro (Demo)", ts } },
+    { id: "bo-3", maId: "daniel-hebinger", datum: iso(0), von: "08:00", bis: "12:00",
+      stunden: 4, notiz: "Rechnungen erfassen", akteur: "Lohnbüro (Demo)", ts },
+  ]);
+  try { queryClient.invalidateQueries({ queryKey: BUERO_QK }); } catch { /* hors React */ }
+}
+
 export const bueroRepository = seriellesRepository(BUERO_KEY, _roh,
   { nurLesen: ["liste", "konfigListe", "abschluesse"] });
 

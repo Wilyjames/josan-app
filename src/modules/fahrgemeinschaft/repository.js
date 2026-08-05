@@ -112,3 +112,27 @@ const _roh = {
 };
 
 export const fahrgemeinschaftRepository = seriellesRepository(FAHRG_KEY, _roh, { nurLesen: ["liste"] });
+
+// ============================================================
+//  Seed DÉMO (n°92 : la démo respecte TOUTES les fonctionnalités) —
+//  deux Fahrten du jour : conducteur, places, Mitfahrer, départ/Ziel
+//  (Bloc 25). Sans ça, le menu Fahrgemeinschaft était VIDE au banc.
+// ============================================================
+export async function seedeDemoFahrgemeinschaft(jetztD = new Date()) {
+  const iso = (t) => new Date(jetztD.getTime() + t * 86400000).toISOString().slice(0, 10);
+  await sSet(FAHRG_KEY, { fahrten: [
+    { id: "fg-speyer", datum: iso(0), baustelle: "Speyer Bf",
+      abfahrtOrt: "Lager Groß-Gerau", abfahrtZeit: "05:45", zielOrt: "Speyer Bf, Bahnhofstr. 1",
+      fahrzeugId: null, fahrerId: "daniel-hebinger", fahrerName: "Daniel Hebinger",
+      plaetze: 3, mehrfahrzeugGrund: null,
+      mitfahrer: [{ maId: "mesut-akbas", name: "Mesut Akbas" }],
+      ts: new Date(jetztD).toISOString() },
+    { id: "fg-karlsruhe", datum: iso(1), baustelle: "Karlsruhe Gbf",
+      abfahrtOrt: "Lager Groß-Gerau", abfahrtZeit: "06:10", zielOrt: "Karlsruhe Gbf, Rheinhafenstr. 9",
+      fahrzeugId: null, fahrerId: "franck-nami", fahrerName: "Franck Nami",
+      plaetze: 8, mehrfahrzeugGrund: null,
+      mitfahrer: [{ maId: "teddy-noumsi", name: "Teddy Noumsi" }, { maId: "bertan-bogazkaya", name: "Bertan Bogazkaya" }],
+      ts: new Date(jetztD).toISOString() },
+  ] });
+  invalidiere();
+}

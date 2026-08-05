@@ -110,6 +110,29 @@ const _roh = {
 export const klaerungRepository = seriellesRepository(KLAERUNG_KEY, _roh, { nurLesen: ["liste"] });
 
 // ============================================================
+//  Seed DÉMO (n°92) — une Klärung OUVERTE (l'Einsatzleitung la voit sur
+//  son Durchführung-Board et peut répondre) + une close (l'historique).
+// ============================================================
+export async function seedeDemoLnKlaerung(weekTag = "", jetztD = new Date()) {
+  const vor = (h) => new Date(jetztD.getTime() - h * 3600000).toISOString();
+  await sSet(KLAERUNG_KEY, [
+    { id: "lk-offen", ref: { weekTag: weekTag || "?", bi: 0, tag: 1 },
+      baustelle: "Speyer Bf", frage: "Der LN vom Dienstag nennt 6 Mann — geplant waren 5. Wer war zusätzlich da?",
+      dateien: [], von: "LN-Management (Demo)", status: "offen",
+      antwort: null, antwortVon: null, antwortTs: null,
+      entscheidung: null, entschiedenVon: null, abschlussTs: null,
+      createdAt: vor(5) },
+    { id: "lk-zu", ref: { weekTag: weekTag || "?", bi: 1, tag: 0 },
+      baustelle: "Karlsruhe Gbf", frage: "LN ohne Unterschrift des Kunden — nachreichen?",
+      dateien: [], von: "LN-Management (Demo)", status: "abgeschlossen",
+      antwort: "Kunde unterschreibt Montag nach — Foto folgt.", antwortVon: "Einsatzleitung (Demo)", antwortTs: vor(50),
+      entscheidung: "Akzeptiert mit Nachreichung.", entschiedenVon: "LN-Management (Demo)", abschlussTs: vor(48),
+      createdAt: vor(55) },
+  ]);
+  invalidiere();
+}
+
+// ============================================================
 //  PRÉSENCE RÉELLE — cahier §3 : « comparer ce qui était planifié et ce
 //  qui s'est réellement passé ». Consolidé par jour de Kasten.
 //  `ist`      : { einsatzId: { von, bis, st } }         — horaires réels

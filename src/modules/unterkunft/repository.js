@@ -196,3 +196,35 @@ const _roh = {
 };
 
 export const unterkunftRepository = seriellesRepository(UNTERKUNFT_KEY, _roh, { nurLesen: ["liste"] });
+
+// ============================================================
+//  Seed DÉMO (n°92 : la démo respecte TOUTES les fonctionnalités) —
+//  deux logements réels : Belegungen (une ouverte, une close), Zahlungen,
+//  contrat, contact. Sans ça, le module Unterkunft était VIDE au banc.
+// ============================================================
+export async function seedeDemoUnterkunft(jetztD = new Date()) {
+  const iso = (t) => new Date(jetztD.getTime() + t * 86400000).toISOString().slice(0, 10);
+  const monat = new Date(jetztD).toISOString().slice(0, 7);
+  await sSet(UNTERKUNFT_KEY, { unterkuenfte: [
+    { id: "uk-pension", name: "Pension Bahnblick", adresse: "Bahnhofstr. 12, 67346 Speyer",
+      baustelle: "Speyer Bf", entfernungKm: 2, plaetze: 3, kostenMonat: 1350,
+      vertragsBeginn: iso(-90), vertragsEnde: "",
+      kontakt: "Frau Berger · 06232 99881", eigentuemer: "H. Berger", notiz: "Frühstück ab 05:30 möglich.",
+      dateien: [],
+      belegungen: [
+        { id: "ub-1", maId: "mesut-akbas", name: "Mesut Akbas", von: iso(-14), bis: "" },
+        { id: "ub-2", maId: "teddy-noumsi", name: "Teddy Noumsi", von: iso(-60), bis: iso(-30) },
+      ],
+      zahlungen: [
+        { id: "uz-1", monat, betrag: 1350, bezahltAm: iso(-3), notiz: "Überweisung" },
+      ],
+      ts: new Date(jetztD).toISOString() },
+    { id: "uk-wohnung", name: "Monteurwohnung Rheinhafen", adresse: "Rheinhafenstr. 4, 76189 Karlsruhe",
+      baustelle: "Karlsruhe Gbf", entfernungKm: 5, plaetze: 2, kostenMonat: 980,
+      vertragsBeginn: iso(-30), vertragsEnde: iso(150),
+      kontakt: "WEG Rheinhafen · 0721 445566", eigentuemer: "WEG Rheinhafen", notiz: "",
+      dateien: [], belegungen: [], zahlungen: [],
+      ts: new Date(jetztD).toISOString() },
+  ] });
+  invalidiere();
+}

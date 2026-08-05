@@ -964,6 +964,38 @@ Lohn (automatisch)→Konditionen pour ÜZ/NZ/SZ/FZ % ; →Büro pour Fixgehalt/S
    conditions réelles, interconnexions entre profils, front + back,
    corriger jusqu'à ce que tout marche. Suivi : docs/BLOC27B-AUDIT.md.]
 
+« je veux une version demo qui respecte toutes les fontionalité de l app » (06.08.2026)
+
+[→ (92) LA DÉMO RESPECTE TOUTES LES FONCTIONNALITÉS DE L'APP.
+   Chaque module, chaque circuit doit être VISIBLE et jouable au banc de
+   démo — aucun écran vide faute de seed. Trous trouvés et comblés :
+   Lohn-Klärung (3 cas), LN-Klärung (offen + close), Unterkunft (2
+   logements, Belegungen, Zahlung), Fahrgemeinschaft (2 Fahrten,
+   Mitfahrer), Büro (2 geprüft + 1 offen). seedeDemoFuhrpark était déjà
+   appelé via seedeDemoKraftstoff.]
+
+« et tu dois reformater ltout les menus que ca soit ultra beau et surtout egalemet mobile response..regarde presanz kontrolle plan -realitat par exemple..c es ttres tres moche...donc tu dois rendre tout les menus et fonctions beau et tres propres..tres chic et surtout mobile responsive » (06.08.2026)
+
+[→ (93) TOUS LES MENUS : ULTRA BEAUX, TRÈS PROPRES, CHICS — ET MOBILE
+   RESPONSIVE. Exemple nommé du moche : Präsenz-Kontrolle « Plan ⇄
+   Realität ». Refonte visuelle systématique de tous les menus et
+   fonctions, avec le mobile comme exigence de premier rang.]
+
+« et fait egalement un controlle strick dans lapp qu il yai pas une fonctionalite qui tombe dans le vide..c est a dire qu on declenche une action qui ne donne aucune suite dans l app...fouille et corrige tout..check egalement le systemem de notification..parceque meme dans la demo les notification ne fonctionne pas...bref check vraiment tout ce qui est incomplet et ne marche pas » (06.08.2026)
+
+[→ (94) AUCUNE ACTION SANS SUITE — ET LES NOTIFICATIONS DOIVENT MARCHER,
+   DÉMO COMPRISE. Contrôle strict : toute action déclenchée doit avoir
+   une suite visible dans l'app (notification, changement d'écran,
+   trace). Signalement concret : les notifications ne fonctionnent pas
+   en démo — à diagnostiquer AU NAVIGATEUR sur le site déployé et à
+   corriger. Vérifier tout ce qui est incomplet.]
+
+« quand tu finis lance un audit en profondeur ensuite sur tt l app pour detecter les potentiel trou et erreur..mm dans la demo et la version normal..bref dans tt l app » (06.08.2026)
+
+[→ (95) ENSUITE : ENCORE UN AUDIT EN PROFONDEUR — DÉMO ET VERSION
+   NORMALE. Après les corrections en cours : nouvelle passe d'audit
+   complète sur toute l'app, dans les deux mondes (démo et réel).]
+
 « et a chaque fois que tu vois une erreur tu corrige avant de continuer » (05.08.2026, en cours de Bloc 27b)
 
 [→ (82) TOUTE ERREUR VUE EST CORRIGÉE AVANT DE CONTINUER.
