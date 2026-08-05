@@ -173,7 +173,7 @@ export function weekToRows(week) {
             const x = (p.perDay || [])[d] || {};
             return [x.funktion || "", x.gemeldet || "", x.abgerechnet || "", x.auto || ""];
           }),
-          m: matTag.map((m) => [m.name, m.menge, m.status, m.standort]),
+          m: matTag.map((m) => [m.name, m.menge, m.status, m.standort, m.einheit || ""]),
         } }),
         // Dérivés pour zuweisungen / material (pas des colonnes de schichten) :
         _zuweisungen: persTag.map((pd, pi) => {
@@ -231,7 +231,7 @@ export function rowsToWeek(tag, schichtRows) {
         abgerechnet: row[2] || "", auto: row[3] || "" };
     });
     (x.m || []).forEach((m) => b.mat.push({ tag: x.t, name: m[0], menge: m[1],
-      status: m[2], standort: m[3] }));
+      status: m[2], standort: m[3], einheit: m[4] || "" }));
   }
   // Les trous d'index de blocks (blocs sans aucun jour occupé) sont retirés.
   return { tag, monday, blocks: blocks.filter(Boolean) };

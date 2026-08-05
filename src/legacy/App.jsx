@@ -2180,12 +2180,14 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
           <div className="k2-subh">🧰 <span>{tt("Material")}</span></div>
           {(()=>{const rows=b.mat.map((m,mi)=>({m,mi})).filter(({m})=>(+(m.tag??0))===d);
             return rows.length?(<div className="k2-teamwrap"><table className="k2-team k2-mat"><thead><tr>
-              <th>{tt("Material")}</th><th>{tt("Menge")}</th><th>{tt("Status")}</th><th>{tt("Standort")}</th><th className="c"/></tr></thead>
+              <th>{tt("Material")}</th><th>{tt("Menge")}</th><th>{tt("Einheit")}</th><th>{tt("Status")}</th><th>{tt("Standort")}</th><th className="c"/></tr></thead>
               <tbody>{rows.map(({m,mi})=>{const auto=materialPlanStatus(m,title,planMat.inventar,planMat.bewegungen,planMat.rueckgaben);
                 const art=(planMat.inventar||[]).find(a=>a.id===(m.artikelId||auto.artikelId));const st=art&&artikelStand(art,planMat.bewegungen);const mg=+(String(m.menge||"").replace(",","."));
                 return(<tr key={mi}>
                 <td><input list="k2-matnames" className="k2-in cell" readOnly={!kannMaterial} value={m.name||""} placeholder={tt("Material")} onChange={e=>setMat(bi,mi,"name",e.target.value)}/></td>
                 <td><input className="k2-in cell mat-mg" readOnly={!kannMaterial} value={m.menge??""} placeholder={tt("Mg.")} onChange={e=>setMat(bi,mi,"menge",e.target.value)}/></td>
+                {/* n°109 : l'UNITÉ à côté de la Menge — Meter, Kilo, Stück… */}
+                <td><input list="k2-einheiten" className="k2-in cell mat-mg" readOnly={!kannMaterial} value={m.einheit||""} placeholder={tt("Stück")} onChange={e=>setMat(bi,mi,"einheit",e.target.value)}/></td>
                 <td><select className="k2-in cell" disabled={!kannMaterial} value={m.status||""} onChange={e=>setMat(bi,mi,"status",e.target.value)}>
                   <option value="">{tt("Automatisch")}: {tt(auto.status)}</option>{[...new Set(MAT_STATUS.filter(Boolean))].map(s=><option key={s} value={s}>{tt(s)}</option>)}</select>
                   {!m.status&&<span className="fns">{tt("QR ·")} {tt(auto.status)}</span>}</td>
@@ -2195,6 +2197,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                   {art&&mg>0&&st&&mg>st.imLager&&<span className="wchip red">{tt("fehlt")} {Math.round((mg-st.imLager)*100)/100}</span>}</td></tr>);})}
               </tbody></table></div>):null;})()}
           {kannMaterial&&<button className="btn-addp" onClick={()=>addMat(bi,d)}>+ {tt("Material")}</button>}
+          <datalist id="k2-einheiten">{["Stück","Meter","Kilo","Liter","Paar","Rolle","Satz","Karton"].map(u=><option key={u} value={u}/>)}</datalist>
           <div className="k2-foot">
             <select className="k2-in st-sel" value={D.status} onChange={e=>setDay(bi,d,"status",e.target.value)}>
               {[...new Set([D.status||"",...STATUS])].map(s=><option key={s} value={s}>{s?tt(s):tt("— Status —")}</option>)}</select>
@@ -2340,7 +2343,7 @@ function Bilanz({week,sd,drole}){
       <div key={i} className="drow"><span className="b w150">{e.name}</span><span className="tagfn">{e.funktion}</span>
         <span className="grow fns">{e.baustelle}</span><span className="mono">{e.uhrzeit}</span><span className="pet mono">{fmtH(e.net)}</span></div>)}/></Sec>}
     {showSec("06")&&<Sec n="06" t="MATERIAL IM EINSATZ">{week.blocks.some(b=>b.mat.length)?<ByDay items={week.blocks.flatMap(b=>b.mat)} render={(m,i)=>(
-      <div key={i} className="drow"><span className="b w150">{m.name}</span><span className="mono">{tt("Mg.")} {m.menge||"–"}</span>
+      <div key={i} className="drow"><span className="b w150">{m.name}</span><span className="mono">{tt("Mg.")} {m.menge||"–"}{m.einheit?" "+m.einheit:""}</span>
         <span className="grow fns">{m.standort}</span><span>{m.status}</span></div>)}/>
       :<Empty>{tt("Kein Material erfasst.")}</Empty>}</Sec>}
     {showSec("07")&&<Sec n="07" t="OHNE LEISTUNGSNACHWEIS (LN)"><Missing items={BD.filter(x=>!x.ln)}/></Sec>}

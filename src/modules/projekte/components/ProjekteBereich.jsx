@@ -17,7 +17,7 @@ import { euro } from "../../../lib/format.js";
 import { FUNKTIONEN } from "../../../lib/woche.js";
 import { projekteRepository, PROJEKTE_QK } from "../repository.js";
 import {
-  projektIst, budgetStand, nachtragKandidaten, unbekannteNummern, fnCode,
+  projektIst, budgetStand, nachtragKandidaten, unbekannteNummern, fnCode, mitIstKorrektur,
 } from "../logic.js";
 
 const CODES = FUNKTIONEN.map(fnCode);
@@ -60,8 +60,12 @@ export default function ProjekteBereich({ data, drole, toast }) {
 
   const projekt = projekte.find((p) => p.id === offenId) || null;
   const katalog = useMemo(() => projekt ? (kataloge[projekt.kunde] || {}) : {}, [projekt, kataloge]);
-  const ist = useMemo(() => projekt ? projektIst({ weeks, projekt, katalogKunde: katalog }) : null,
+  const planIst = useMemo(() => projekt ? projektIst({ weeks, projekt, katalogKunde: katalog }) : null,
     [weeks, projekt, katalog]);
+  // n°109 : le plan propose, la réalité corrige — tout ce qui chiffre
+  // (budget, candidats, en-têtes) suit la valeur CORRIGÉE.
+  const ist = useMemo(() => planIst ? mitIstKorrektur(planIst, projekt, katalog) : null,
+    [planIst, projekt, katalog]);
   const stand = useMemo(() => projekt ? budgetStand(projekt, ist) : null, [projekt, ist]);
   const kandidaten = useMemo(() => projekt
     ? nachtragKandidaten({ projekt, ist, katalogKunde: katalog, vorhandene: nachtraege }) : [],
@@ -255,10 +259,20 @@ export default function ProjekteBereich({ data, drole, toast }) {
                   <td key={c} className="r"><input className="inp cell" type="number" step="0.5" style={{ width: 68 }} disabled={!darfSchreiben}
                     defaultValue={(projekt.preise || {})[c] ?? ""} placeholder={katalog[c] != null ? String(katalog[c]) : "—"}
                     onBlur={(e) => sollSetzen({ preise: { ...(projekt.preise || {}), [c]: e.target.value === "" ? undefined : +e.target.value } })} /></td>))}</tr>
-                <tr><td className="b">{tt("Ist (h)")}</td>{CODES.map((c) => (
-                  <td key={c} className={"r tnum" + (((projekt.sollStunden || {})[c] != null && (ist.stunden[c] || 0) > +(projekt.sollStunden || {})[c]) ? " b" : "")}
-                    style={((projekt.sollStunden || {})[c] != null && (ist.stunden[c] || 0) > +(projekt.sollStunden || {})[c]) ? { color: "#A2332F" } : undefined}>
-                    {ist.stunden[c] ? ist.stunden[c].toFixed(1) : "·"}</td>))}</tr>
+                {/* n°109 : le IST est ÉDITABLE — le plan propose (filigrane),
+                    la réalité corrige ; champ vidé = retour à l'automatique. */}
+                <tr><td className="b" title={tt("Editierbar — das Plan-Ist steht als Vorschlag im Feld; leer = automatisch")}>{tt("Ist (h)")} ✎</td>{CODES.map((c) => {
+                  const ueber = (projekt.sollStunden || {})[c] != null && (ist.stunden[c] || 0) > +(projekt.sollStunden || {})[c];
+                  const korr = (projekt.istKorrektur || {})[c];
+                  return (
+                  <td key={c} className="r"><input className="inp cell" type="number" step="0.5" style={{ width: 68,
+                      ...(ueber ? { borderColor: "#A2332F", color: "#A2332F", fontWeight: 800 } : {}),
+                      ...(korr != null && korr !== "" ? { background: "rgba(176,137,60,.10)" } : {}) }}
+                    disabled={!darfSchreiben}
+                    defaultValue={korr ?? ""} placeholder={planIst.stunden[c] ? planIst.stunden[c].toFixed(1) : "·"}
+                    title={korr != null && korr !== "" ? tt("von Hand korrigiert — leeren = zurück zum Plan") : tt("Plan-Wert — tippen zum Korrigieren")}
+                    onBlur={(e) => sollSetzen({ istKorrektur: { ...(projekt.istKorrektur || {}), [c]: e.target.value === "" ? undefined : +e.target.value } })} /></td>);
+                })}</tr>
               </tbody></table>
           </div>
           <div className="fgrid no-print" style={{ marginTop: 8 }}>
@@ -283,6 +297,7 @@ export default function ProjekteBereich({ data, drole, toast }) {
           </div>
         </div>
         <div className="sec-b">
+          {ist.korrigiert && <div className="hint">✎ {tt("Das Ist wurde von Hand korrigiert — Budget und Kandidaten folgen der Korrektur; die Perioden unten zeigen den Plan.")}</div>}
           {!perioden.length && <div className="hint">{tt("Noch kein Einsatz trägt die Nummern dieses Projekts.")}</div>}
           {!!perioden.length && <div className="table-scroll">
             <table className="tbl"><thead><tr>

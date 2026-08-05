@@ -1292,6 +1292,19 @@ Lohn (automatisch)→Konditionen pour ÜZ/NZ/SZ/FZ % ; →Büro pour Fixgehalt/S
    par PÉRIODE (pas de liste de Baustellen) → une KW dépliée montre ses
    Baustellen avec lien vers le Postfach existant.]
 
+« la ligne ist  doit etre editable..parceque ce qui est au dans le plannung n est pas tjrs ce qui est reelement passé dans le baustelle.. et dans le material a cote de menge tu dois ajouter  l unité ( metre , kilo ,stuck etc) tjrs dans le baustellekasten » (05.08.2026)
+
+[→ (109) L'IST SE CORRIGE À LA MAIN — ET LE MATÉRIEL A SON UNITÉ.
+   (a) Dans le projet, la ligne IST (h) par fonction est ÉDITABLE : le
+   plan propose (valeur automatique en filigrane), la réalité corrige —
+   une valeur saisie remplace celle du plan pour CE code (budget
+   consommé et candidats Nachtrag suivent la valeur corrigée) ; champ
+   vidé = retour à l'automatique. (b) Dans le BAUSTELLENKASTEN, chaque
+   ligne de matériel porte son UNITÉ à côté de la Menge (Stück, Meter,
+   Kilo, Liter, Paar, Rolle, Satz — champ libre avec propositions) ;
+   l'unité voyage avec la semaine (pack/unpack rétro-compatible) et
+   s'affiche partout où la Menge se montre.]
+
 [→ (69) MITARBEITERVERLAUF-PDF — REPROCHE PUIS RÉTRACTATION.
    Wilfrid a d'abord reproché que le PDF du Mitarbeiterverlaufs sorte
    encore sur l'ancien gabarit, puis a RETIRÉ sa remarque : « c'était

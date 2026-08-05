@@ -138,6 +138,25 @@ export function projektIst({ weeks = [], projekt, katalogKunde = {} } = {}) {
     perioden: { kw: fertig(kw), monat: fertig(monat), jahr: fertig(jahr) } };
 }
 
+/** n°109 : LE IST SE CORRIGE À LA MAIN — « ce qui est dans le Planung
+ *  n'est pas toujours ce qui s'est réellement passé sur la Baustelle ».
+ *  projekt.istKorrektur = { code: h } : une valeur saisie REMPLACE celle
+ *  du plan pour CE code ; champ vidé = retour à l'automatique. Le budget
+ *  consommé et les candidats suivent la valeur corrigée. */
+export function mitIstKorrektur(ist, projekt, katalogKunde = {}) {
+  const korr = (projekt && projekt.istKorrektur) || {};
+  const stunden = { ...((ist && ist.stunden) || {}) };
+  let korrigiert = false;
+  for (const [code, v] of Object.entries(korr))
+    if (v !== "" && v != null) { stunden[code] = R2(+v || 0); korrigiert = true; }
+  let gesamtStunden = 0, verbraucht = 0;
+  for (const [code, h] of Object.entries(stunden)) {
+    gesamtStunden = R2(gesamtStunden + h);
+    verbraucht = R2(verbraucht + h * preisVon(projekt, katalogKunde, code));
+  }
+  return { ...ist, stunden, gesamtStunden, verbraucht, korrigiert };
+}
+
 /** L'état du budget — global d'abord, le détail vit dans le Soll. */
 export function budgetStand(projekt, ist) {
   const gesamt = +((projekt && projekt.budget && projekt.budget.gesamt) || 0);

@@ -3,7 +3,7 @@ import { describe, it, expect, beforeEach } from "vitest";
 import { MEM, setDemo } from "../../../lib/storage.js";
 import {
   projektIst, budgetStand, nachtragKandidaten, gehoertZuProjekt,
-  preisVon, naechsteNachtragNr, unbekannteNummern, fnCode,
+  preisVon, naechsteNachtragNr, unbekannteNummern, fnCode, mitIstKorrektur,
 } from "../logic.js";
 import { projekteRepository } from "../repository.js";
 
@@ -94,6 +94,36 @@ describe("les candidats Nachtrag — la machine détecte", () => {
     const ist = projektIst({ weeks: [woche()], projekt: klein, katalogKunde: {} });
     const k = nachtragKandidaten({ projekt: klein, ist, katalogKunde: {}, vorhandene: [] });
     expect(k.some((x) => x.ref === "bd:80")).toBe(true);
+  });
+});
+
+describe("n°109 — le Ist se corrige à la main, l'unité voyage avec le matériel", () => {
+  it("la correction REMPLACE le plan pour ce code — budget et candidats suivent", () => {
+    const planIst = projektIst({ weeks: [woche()], projekt, katalogKunde: {} });
+    expect(planIst.stunden["100"]).toBe(7.5);
+    const eff = mitIstKorrektur(planIst, { ...projekt, istKorrektur: { 100: 10 } }, {});
+    expect(eff.stunden["100"]).toBe(10);
+    expect(eff.verbraucht).toBe(600);       // 10 h × 60 €
+    expect(eff.korrigiert).toBe(true);
+    const k = nachtragKandidaten({ projekt: { ...projekt, istKorrektur: { 100: 10 } },
+      ist: eff, katalogKunde: {}, vorhandene: [] });
+    expect(k.find((x) => x.ref === "st:100").menge).toBe(5); // 10 réels − 5 vereinbart
+    // champ vidé (undefined) = retour à l'automatique
+    const zurueck = mitIstKorrektur(planIst, { ...projekt, istKorrektur: { 100: undefined } }, {});
+    expect(zurueck.stunden["100"]).toBe(7.5);
+    expect(zurueck.korrigiert).toBe(false);
+  });
+
+  it("l'unité du matériel fait l'aller-retour pack/unpack — et le vieux format lit vide", async () => {
+    const { packWeek, unpackWeek } = await import("../../../lib/woche.js");
+    const w = woche();
+    w.blocks[0].mat[0].einheit = "Meter";
+    const rund = unpackWeek(packWeek(w));
+    expect(rund.blocks[0].mat[0].einheit).toBe("Meter");
+    expect(rund.blocks[0].mat[0].menge).toBe(6);
+    const alt = packWeek(w);
+    alt.blocks[0].m = alt.blocks[0].m.map((a) => a.slice(0, 5)); // format d'avant n°109
+    expect(unpackWeek(alt).blocks[0].mat[0].einheit).toBe("");
   });
 });
 
