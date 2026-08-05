@@ -4,6 +4,7 @@ import { MEM, setDemo } from "../../../lib/storage.js";
 import {
   projektIst, budgetStand, nachtragKandidaten, gehoertZuProjekt,
   preisVon, naechsteNachtragNr, unbekannteNummern, fnCode, mitIstKorrektur,
+  baustellenRegister,
 } from "../logic.js";
 import { projekteRepository } from "../repository.js";
 
@@ -124,6 +125,30 @@ describe("n°109 — le Ist se corrige à la main, l'unité voyage avec le maté
     const alt = packWeek(w);
     alt.blocks[0].m = alt.blocks[0].m.map((a) => a.slice(0, 5)); // format d'avant n°109
     expect(unpackWeek(alt).blocks[0].mat[0].einheit).toBe("");
+  });
+});
+
+describe("le Baustellen-Register — classé Kunde → Nummern", () => {
+  it("groupe par Kunde, porte pnr/anr/SAP/Share et compte Schichten + Wochen", () => {
+    const w = woche();
+    w.blocks[0].days[0].shareId = "SH-1"; w.blocks[0].days[0].sap = "SAP-9";
+    const reg = baustellenRegister({ weeks: [w] });
+    expect(reg).toHaveLength(1);
+    expect(reg[0].kunde).toBe("DB InfraGO");
+    const e = reg[0].eintraege[0];
+    expect(e.baustelle).toBe("Hbf Speyer");
+    expect(e.pnr).toBe("P-1");
+    expect(e.anr).toBe("A-1");
+    expect(e.shareId).toBe("SH-1");
+    expect(e.sap).toBe("SAP-9");
+    expect(e.schichten).toBe(1);
+    expect(e.wochen).toEqual(["10.08-16.08.26"]);
+  });
+  it("un jour sans Kunde tombe dans « — ohne Kunde — », jamais perdu", () => {
+    const w = woche();
+    w.blocks[0].days[0].kunde = "";
+    const reg = baustellenRegister({ weeks: [w] });
+    expect(reg[0].kunde).toBe("— ohne Kunde —");
   });
 });
 

@@ -228,6 +228,35 @@ export function naechsteNachtragNr(nachtraege, projektId) {
   return "N-" + String(n).padStart(3, "0");
 }
 
+/** n°108 : LE BAUSTELLEN-REGISTER — toutes les Baustellen du plan,
+ *  classées Kunde → Projekt-Nr → A-Nummer (avec Share-ID/SAP quand le
+ *  jour les porte). Chaque entrée compte ses Schichten et ses semaines.
+ *  Zéro double saisie : le plan est la seule source. */
+export function baustellenRegister({ weeks = [] } = {}) {
+  const je = new Map(); // kunde -> Map(schluessel -> eintrag)
+  for (const w of weeks || []) for (const e of weekEinsaetze(w)) {
+    const kunde = clean(e.kunde) || "— ohne Kunde —";
+    const schluessel = [clean(e.baustelle), clean(e.pnr), clean(e.anr)].join("|").toLowerCase();
+    if (!je.has(kunde)) je.set(kunde, new Map());
+    const gruppe = je.get(kunde);
+    if (!gruppe.has(schluessel))
+      gruppe.set(schluessel, { baustelle: clean(e.baustelle) || "—", pnr: clean(e.pnr),
+        anr: clean(e.anr), shareId: clean(e.shareId), sap: clean(e.sap),
+        schichten: 0, wochen: new Set() });
+    const g = gruppe.get(schluessel);
+    g.schichten++; g.wochen.add(w.tag);
+    if (!g.shareId && e.shareId) g.shareId = clean(e.shareId);
+    if (!g.sap && e.sap) g.sap = clean(e.sap);
+    if (!g.pnr && e.pnr) g.pnr = clean(e.pnr);
+  }
+  return [...je.entries()].map(([kunde, gruppe]) => ({
+    kunde,
+    eintraege: [...gruppe.values()]
+      .map((g) => ({ ...g, wochen: [...g.wochen].sort() }))
+      .sort((a, b) => (b.schichten - a.schichten) || a.baustelle.localeCompare(b.baustelle)),
+  })).sort((a, b) => a.kunde.localeCompare(b.kunde));
+}
+
 /** Les numéros (pnr/anr) vus dans le plan SANS projet — l'écran propose
  *  d'en créer un (Vorschlag, jamais automatique — n°34). */
 export function unbekannteNummern({ weeks = [], projekte = [] } = {}) {

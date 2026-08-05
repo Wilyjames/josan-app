@@ -18,6 +18,7 @@ import { FUNKTIONEN } from "../../../lib/woche.js";
 import { projekteRepository, PROJEKTE_QK } from "../repository.js";
 import {
   projektIst, budgetStand, nachtragKandidaten, unbekannteNummern, fnCode, mitIstKorrektur,
+  baustellenRegister,
 } from "../logic.js";
 
 const CODES = FUNKTIONEN.map(fnCode);
@@ -57,6 +58,8 @@ export default function ProjekteBereich({ data, drole, toast }) {
   const [form, setForm] = useState({ titel: "", kunde: "", pnr: "", shareId: "", sap: "", anrs: "", von: "", bis: "", budget: "" });
   const [katalogKunde, setKatalogKunde] = useState("");
   const [begruendung, setBegruendung] = useState({}); // ref -> texte
+  const [registerSuche, setRegisterSuche] = useState("");
+  const [registerKunde, setRegisterKunde] = useState(null); // Kunde déplié
 
   const projekt = projekte.find((p) => p.id === offenId) || null;
   const katalog = useMemo(() => projekt ? (kataloge[projekt.kunde] || {}) : {}, [projekt, kataloge]);
@@ -73,6 +76,16 @@ export default function ProjekteBereich({ data, drole, toast }) {
   const projektNachtraege = useMemo(() => nachtraege.filter((n) => projekt && n.projektId === projekt.id)
     .sort((a, b) => String(b.ts).localeCompare(String(a.ts))), [nachtraege, projekt]);
   const vorschlaege = useMemo(() => unbekannteNummern({ weeks, projekte }), [weeks, projekte]);
+  // n°108 : le REGISTRE — toutes les Baustellen classées Kunde → Nummern.
+  const register = useMemo(() => baustellenRegister({ weeks }), [weeks]);
+  const registerGefiltert = useMemo(() => {
+    const s = registerSuche.trim().toLowerCase();
+    if (!s) return register;
+    return register.map((g) => ({ ...g,
+      eintraege: g.eintraege.filter((e) =>
+        [g.kunde, e.baustelle, e.pnr, e.anr, e.sap, e.shareId].some((x) => String(x || "").toLowerCase().includes(s))) }))
+      .filter((g) => g.eintraege.length);
+  }, [register, registerSuche]);
   const kunden = useMemo(() => [...new Set([...Object.keys(kataloge), ...projekte.map((p) => p.kunde)].filter(Boolean))].sort(), [kataloge, projekte]);
 
   const anlegen = async (vor) => {
@@ -186,6 +199,48 @@ export default function ProjekteBereich({ data, drole, toast }) {
                   ➕ {v.pnr ? "📋 " + v.pnr : "A-Nr " + v.anr}{v.kunde ? ` · ${v.kunde}` : ""}</button>))}
             </div>
           </>}
+          {/* n°108 : LE BAUSTELLEN-REGISTER — toutes les Baustellen du plan,
+              classées Kunde → Projekt-Nr → A-Nummer (+ Share-ID/SAP).
+              Compact : un Kunde se déplie, la recherche traverse tout. */}
+          <div className="uk-karte" style={{ marginTop: 14 }}>
+            <div className="uk-kopf">
+              <b className="uk-name">🗂 {tt("Baustellen-Register — nach Kunde, Projekt-Nr, A-Nummer, SAP")}</b>
+              <span className="grow" />
+              <input className="inp no-print" style={{ maxWidth: 240 }} value={registerSuche}
+                placeholder={tt("Suchen: Kunde, Baustelle, Nummer …")}
+                onChange={(e) => setRegisterSuche(e.target.value)} />
+            </div>
+            {!registerGefiltert.length &&
+              <div className="hint" style={{ marginTop: 8 }}>{tt("Nichts gefunden — das Register füllt sich aus dem Wochenplan (Kunde + Nummern im Kasten).")}</div>}
+            {registerGefiltert.map((g) => {
+              const offen = registerKunde === g.kunde || !!registerSuche.trim();
+              return (
+                <div key={g.kunde} style={{ marginTop: 8 }}>
+                  <button className="linkbtn" onClick={() => setRegisterKunde(offen ? null : g.kunde)}>
+                    {offen ? "▾" : "▸"} <b>{g.kunde}</b> · {g.eintraege.length} {tt("Baustelle(n)")} · {g.eintraege.reduce((s, e) => s + e.schichten, 0)} {tt("Schichten")}
+                  </button>
+                  {offen && <div className="table-scroll" style={{ marginTop: 6 }}>
+                    <table className="tbl"><thead><tr>
+                      <th>{tt("Baustelle")}</th><th>{tt("Projekt-Nr.")}</th><th>{tt("A-Nr.")}</th>
+                      <th className="abw-md">{tt("Share-ID")}</th><th className="abw-md">{tt("SAP")}</th>
+                      <th className="r">{tt("Schichten")}</th><th>{tt("Wochen")}</th>
+                    </tr></thead><tbody>
+                      {g.eintraege.map((e, i) => (
+                        <tr key={i}>
+                          <td className="b">{e.baustelle}</td>
+                          <td>{e.pnr ? <span className="wchip blue">📋 {e.pnr}</span> : "—"}</td>
+                          <td className="tnum">{e.anr || "—"}</td>
+                          <td className="abw-md">{e.shareId || "—"}</td>
+                          <td className="abw-md">{e.sap || "—"}</td>
+                          <td className="r tnum">{e.schichten}</td>
+                          <td className="fns">{e.wochen.length <= 2 ? e.wochen.join(", ") : `${e.wochen[0]} → ${e.wochen[e.wochen.length - 1]} (${e.wochen.length})`}</td>
+                        </tr>))}
+                    </tbody></table>
+                  </div>}
+                </div>);
+            })}
+          </div>
+
           {/* Le catalogue de prix PAR KUNDE — le défaut de chaque projet. */}
           <div className="uk-karte no-print" style={{ marginTop: 14 }}>
             <div className="uk-kopf"><b className="uk-name">💶 {tt("Preiskatalog je Kunde (€/h Verkauf)")}</b>
