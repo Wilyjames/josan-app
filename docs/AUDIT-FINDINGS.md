@@ -294,6 +294,53 @@ rendre. C'est le genre de perte qu'on ne découvre qu'au moment de payer.
 
 ---
 
+## JOSAN-P1-010 — la Fahrt partait avec la voiture du garage · CORRIGÉ
+
+**Priorité** P1 · **Clause** Cahier §12 + Wortlaut 289 · **Preuve**
+`src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:192`
+(avant correctif) et `src/modules/fahrgemeinschaft/repository.js:28-40`.
+
+**Le Wortlaut.** §12 : « L'objectif est de limiter … les **incohérences entre
+planning et Fuhrpark**. » Et 289, chez le Fuhrpark : « le système bloque-t-il
+l'utilisation d'un Fahrzeug dont le TÜV est expiré ? » — un TÜV dépassé est une
+**interdiction légale de rouler**.
+
+**Ce qui a été trouvé.** `fahrzeugNutzungssperre` était lue à trois endroits :
+la liste du Fuhrpark, l'affectation d'un conducteur, la prise en charge
+(Protokoll). L'écran de la Fahrgemeinschaft, lui, faisait `fahrzeuge.map(...)`
+**sans aucun filtre**, et son repository ne validait que le trajet, les places
+et le motif du second véhicule — **rien sur l'état du véhicule**.
+
+On pouvait donc planifier un trajet vers un chantier avec une voiture au TÜV
+expiré, **en atelier**, ou stillgelegt. Sans un mot : le trajet s'enregistrait.
+
+**Racine — la même que le n°75.** Une règle lue par quatre écrans et ignorée
+par le cinquième. Ici avec une circonstance aggravante : la Fahrgemeinschaft est
+justement le module que le Cahier décrit comme « géré à deux mains, Einsatz-
+planung ET Fuhrpark ». C'est celui qui avait le plus de raisons de connaître
+l'état de la flotte.
+
+**Correctif.** `fahrzeugEinsatzFehler` dans la logique pure de la
+Fahrgemeinschaft, qui **réutilise** `fahrzeugNutzungssperre` du Fuhrpark au lieu
+de la recopier — deux copies d'une même règle finissent toujours par diverger.
+Appliquée à la création **et** à la modification (sinon il suffisait de changer
+le véhicule après coup). La flotte est transmise par l'appelant, comme
+`gueltigeBaustellen` côté Material : cohérence de la maison, pas exception
+locale. À l'écran, le véhicule bloqué reste **visible mais désactivé, avec son
+motif** — on doit pouvoir comprendre pourquoi il n'est pas disponible.
+
+**Vérifié au navigateur, sur les données de l'app** : dans la liste,
+**GG-JS 152** — le Sprinter que le rapport Fuhrpark annonce lui-même « noch in
+der Werkstatt (Getriebe) » — apparaît désactivé avec son motif ; les trois
+autres restent choisissables. L'incohérence que le §12 nomme, prise sur le fait.
+
+**Test** — `interaktion.fahrgemeinschaft-fahrzeug.test.js` (14 tests) : la règle
+pure, le refus au repository pour les trois états, le véhicule disparu, la
+voiture privée qui n'est pas du Fuhrpark, et la modification qui ne peut pas
+glisser la voiture du garage.
+
+---
+
 ## Sujet transversal ouvert — le motif `|| {}` qui masque les pannes
 
 Découvert par JOSAN-P0-002 : `(((vq.data || {}).antraege) || [])` a transformé

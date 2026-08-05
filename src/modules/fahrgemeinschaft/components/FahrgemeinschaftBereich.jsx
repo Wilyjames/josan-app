@@ -8,9 +8,9 @@ import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { fahrgemeinschaftRepository, FAHRG_QK } from "../repository.js";
-import { freiePlaetze, zusammenlegungsVorschlaege, leerfahrten, doppelFahrer, planVorschlaege } from "../logic.js";
+import { freiePlaetze, zusammenlegungsVorschlaege, leerfahrten, doppelFahrer, planVorschlaege, fahrzeugEinsatzFehler } from "../logic.js";
 // Géré à DEUX MAINS avec le Fuhrpark (cahier §9) : les véhicules viennent de lui.
-import { useFuhrpark } from "../../fuhrpark/index.js";
+import { useFuhrpark, fahrzeugNutzungssperre } from "../../fuhrpark/index.js";
 
 const heute = () => new Date().toISOString().slice(0, 10);
 
@@ -38,7 +38,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
         baustelle: v.baustellen[0], abfahrtZeit: v.uhrzeit,
         fahrerId: fahrer.maId, fahrerName: fahrer.name,
         fahrzeugId: fahrer.fahrzeugId, privatAuto: fahrer.art === "privat",
-        plaetze: Math.max(1, v.mitglieder.length - 1) }, akteur);
+        plaetze: Math.max(1, v.mitglieder.length - 1), fahrzeuge }, akteur);
       for (const p of v.mitglieder) {
         if (p.maId === fahrer.maId) continue;
         await fahrgemeinschaftRepository.einsteigen(neu.id, { maId: p.maId, name: p.name }, akteur);
@@ -54,7 +54,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
   const anlegen = async () => {
     try {
       await fahrgemeinschaftRepository.anlegen({ ...form, datum,
-        fahrerName: maName(form.fahrerId) || form.fahrerId }, akteur);
+        fahrerName: maName(form.fahrerId) || form.fahrerId, fahrzeuge }, akteur);
       setForm({ baustelle: "", abfahrtOrt: "", abfahrtZeit: "", zielOrt: "", fahrerId: "", fahrzeugId: "", plaetze: "", mehrfahrzeugGrund: "" });
       toast && toast(tt("Fahrt angelegt ✓"));
     } catch (e) { toast && toast(e.message, "err"); }
@@ -189,7 +189,17 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
               <label>{tt("Fahrzeug")}
                 <select className="inp" value={form.fahrzeugId} onChange={(e) => setForm({ ...form, fahrzeugId: e.target.value })}>
                   <option value="">{tt("— Fahrzeug —")}</option>
-                  {fahrzeuge.map((z) => <option key={z.id} value={z.id}>{z.kennzeichen || z.id}</option>)}
+                  {/* §12 : ne pas proposer une voiture qui ne peut pas rouler.
+                      Elle reste VISIBLE — désactivée et motivée — pour que
+                      l'on sache pourquoi elle n'est pas là. */}
+                  {fahrzeuge.map((z) => {
+                    const sperrgrund = fahrzeugEinsatzFehler(z, { sperre: fahrzeugNutzungssperre(z) });
+                    return (
+                      <option key={z.id} value={z.id} disabled={!!sperrgrund}>
+                        {(z.kennzeichen || z.id) + (sperrgrund ? " — " + tt(sperrgrund) : "")}
+                      </option>
+                    );
+                  })}
                 </select></label>
               <label>{tt("Plätze")}
                 <input className="inp" type="number" value={form.plaetze}

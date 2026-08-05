@@ -117,6 +117,32 @@ export function fahrtFehler(f) {
   return null;
 }
 
+// ============================================================
+//  AUDIT 06.08 (JOSAN-P1-010) — UNE FAHRT NE PART PAS AVEC N'IMPORTE
+//  QUELLE VOITURE.
+//
+//  Cahier §12 : « L'objectif est de limiter … les incohérences entre
+//  planning et Fuhrpark. » Planifier un trajet avec un véhicule QUI EST AU
+//  GARAGE est exactement cette incohérence — et l'app connaît son état.
+//
+//  Le TÜV expiré est d'une autre nature : c'est une interdiction LÉGALE de
+//  rouler. La règle vit chez le Fuhrpark (`fahrzeugNutzungssperre`) et on la
+//  RÉUTILISE — on ne la recopie pas, sinon les deux divergent un jour.
+//
+//  `null` = rien à redire. Un véhicule inconnu, absent, ou la voiture
+//  privée (`"privat"`) ne sont pas jugés ici : ils ne sont pas du Fuhrpark.
+// ============================================================
+export const FAHRT_GESPERRTE_STATUS = {
+  werkstatt: "Fahrzeug ist in der Werkstatt — für diese Fahrt nicht einsetzbar",
+  stillgelegt: "Fahrzeug ist stillgelegt — für diese Fahrt nicht einsetzbar",
+};
+
+export function fahrzeugEinsatzFehler(fahrzeug, { sperre = null } = {}) {
+  if (!fahrzeug) return null;
+  if (sperre) return sperre;                       // TÜV : la règle du Fuhrpark
+  return FAHRT_GESPERRTE_STATUS[clean(fahrzeug.status)] || null;
+}
+
 
 // ============================================================
 //  n°113 — LA RECONNAISSANCE : l'app propose QUI peut covoiturer.

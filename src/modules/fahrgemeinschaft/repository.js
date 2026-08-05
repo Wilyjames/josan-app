@@ -7,7 +7,9 @@
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis } from "../../lib/verlauf.js";
-import { fahrtFehler, freiePlaetze } from "./logic.js";
+import { fahrtFehler, freiePlaetze, fahrzeugEinsatzFehler } from "./logic.js";
+// La règle du TÜV vit chez le Fuhrpark : on l'importe, on ne la recopie pas.
+import { fahrzeugNutzungssperre } from "../fuhrpark/logic.js";
 
 export const FAHRG_KEY = "state:fahrgemeinschaft";
 export const FAHRG_QK = ["fahrgemeinschaft"];
@@ -19,6 +21,17 @@ const rid = () =>
 
 const invalidiere = () => { try { queryClient.invalidateQueries({ queryKey: FAHRG_QK }); } catch { /* hors React */ } };
 
+/** JOSAN-P1-010 — le véhicule choisi doit pouvoir rouler. `fahrzeuge` vient de
+ *  l'appelant (comme `gueltigeBaustellen` côté Material) ; sans lui, on ne juge
+ *  pas — mais on n'invente pas non plus d'autorisation. */
+function fahrzeugPruefen(fahrzeugId, fahrzeuge) {
+  if (!Array.isArray(fahrzeuge) || !fahrzeugId || fahrzeugId === "privat") return;
+  const fz = fahrzeuge.find((x) => x && x.id === fahrzeugId);
+  if (!fz) throw new Error("Fahrzeug nicht gefunden — es existiert nicht mehr im Fuhrpark");
+  const fehler = fahrzeugEinsatzFehler(fz, { sperre: fahrzeugNutzungssperre(fz) });
+  if (fehler) throw new Error(fehler);
+}
+
 const _roh = {
   async liste() {
     const s = await sGet(FAHRG_KEY, {});
@@ -28,6 +41,7 @@ const _roh = {
   async anlegen(daten, akteur) {
     const fehler = fahrtFehler(daten);
     if (fehler) throw new Error(fehler);
+    fahrzeugPruefen(daten.fahrzeugId, daten.fahrzeuge);
     const alt = await _roh.liste();
     // Bloc 25 : « justification si plusieurs véhicules sont utilisés » —
     // un DEUXIÈME véhicule vers la même Baustelle le même jour exige un
@@ -60,6 +74,11 @@ const _roh = {
     const neu = { ...f, ...patch, id: f.id, mitfahrer: f.mitfahrer };
     const fehler = fahrtFehler(neu);
     if (fehler) throw new Error(fehler);
+    // Changer le véhicule d'une Fahrt existante passe par le même contrôle :
+    // sinon la règle ne tiendrait qu'à la création, et une modification
+    // suffirait à y mettre la voiture qui est au garage.
+    if (patch && "fahrzeugId" in patch) fahrzeugPruefen(neu.fahrzeugId, patch.fahrzeuge);
+    delete neu.fahrzeuge;
     await sSet(FAHRG_KEY, { fahrten: alt.map((x) => (x.id === id ? neu : x)) });
     await logEreignis({ domaene: "fahrgemeinschaft", aktion: "fahrt_geaendert", akteur,
       ref: id, details: { felder: Object.keys(patch || {}) } });
