@@ -60,6 +60,9 @@ export default function ProjekteBereich({ data, drole, toast }) {
   const [begruendung, setBegruendung] = useState({}); // ref -> texte
   const [registerSuche, setRegisterSuche] = useState("");
   const [registerKunde, setRegisterKunde] = useState(null); // Kunde déplié
+  // n°108 : un Nachtrag que la machine ne voit pas — saisie LIBRE.
+  const [freiOffen, setFreiOffen] = useState(false);
+  const [frei, setFrei] = useState({ betreff: "", menge: "", einheit: "h", betrag: "", begruendung: "" });
 
   const projekt = projekte.find((p) => p.id === offenId) || null;
   const katalog = useMemo(() => projekt ? (kataloge[projekt.kunde] || {}) : {}, [projekt, kataloge]);
@@ -408,6 +411,35 @@ export default function ProjekteBereich({ data, drole, toast }) {
         <div className="sec-h"><span className="sec-n">⚖</span>
           <span className="sec-t">{tt("NACHTRÄGE")} ({projektNachtraege.length})</span></div>
         <div className="sec-b">
+          {/* n°108 : la saisie LIBRE — pour ce que la machine ne détecte pas. */}
+          {darfSchreiben && <div className="no-print" style={{ marginBottom: 10 }}>
+            {!freiOffen
+              ? <button className="btn-ghost sm" onClick={() => setFreiOffen(true)}>➕ {tt("Nachtrag frei erfassen")}</button>
+              : <div className="fgrid">
+                <label className="f2">{tt("Betreff")}
+                  <input className="inp" value={frei.betreff} onChange={(e) => setFrei({ ...frei, betreff: e.target.value })} /></label>
+                <label>{tt("Menge")}
+                  <input className="inp" type="number" step="0.5" value={frei.menge} onChange={(e) => setFrei({ ...frei, menge: e.target.value })} /></label>
+                <label>{tt("Einheit")}
+                  <input className="inp" value={frei.einheit} onChange={(e) => setFrei({ ...frei, einheit: e.target.value })} /></label>
+                <label>{tt("Betrag €")}
+                  <input className="inp" type="number" step="0.01" value={frei.betrag} onChange={(e) => setFrei({ ...frei, betrag: e.target.value })} /></label>
+                <label className="f2">{tt("Begründung (kommt ins Dokument)")}
+                  <input className="inp" value={frei.begruendung} onChange={(e) => setFrei({ ...frei, begruendung: e.target.value })} /></label>
+                <div className="fakt">
+                  <button className="btn-ghost sm" onClick={() => setFreiOffen(false)}>{tt("Abbrechen")}</button>
+                  <button className="btn-dark" onClick={async () => {
+                    try {
+                      await projekteRepository.nachtragErfassen({ projektId: projekt.id, typ: "frei",
+                        betreff: frei.betreff, menge: +frei.menge || 0, einheit: frei.einheit,
+                        betrag: +frei.betrag || 0, begruendung: frei.begruendung }, akteur);
+                      setFreiOffen(false); setFrei({ betreff: "", menge: "", einheit: "h", betrag: "", begruendung: "" });
+                      toast && toast(tt("Nachtrag erfasst ✓"));
+                    } catch (e) { toast && toast(e.message, "err"); }
+                  }}>⚖ {tt("Erfassen")}</button>
+                </div>
+              </div>}
+          </div>}
           {!projektNachtraege.length && <div className="hint">{tt("Noch keiner erfasst.")}</div>}
           {projektNachtraege.map((n) => {
             const naechste = { erfasst: ["eingereicht"], eingereicht: ["genehmigt", "abgelehnt"],
