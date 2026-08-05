@@ -203,6 +203,12 @@ const _sonstigeAntraegeRepositoryRoh = {
   async antragBearbeiten(a) { return kv.antragBearbeiten(a); },
   async antragLoeschen(id) { return kv.antragLoeschen(id); },
   async checkinBuchen(a) { return kv.checkinBuchen(a); },
+  // AUDIT 06.08 (JOSAN-P0-003) — cette ligne MANQUAIT. `kv.vorschussAbziehen`
+  // existait, mais la délégation ne la reprenait pas : `seriellesRepository`
+  // ne réexpose que les clés de CET objet, donc le bouton « am 15. abgezogen »
+  // levait `is not a function` à chaque clic. La coupe du n°115 était
+  // inapplicable — le Vorschuss restait « à déduire » tous les mois.
+  async vorschussAbziehen(a) { return kv.vorschussAbziehen(a); },
 };
 // Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin
 // ne se chevauchent plus — la seconde relit ce que la première a écrit.

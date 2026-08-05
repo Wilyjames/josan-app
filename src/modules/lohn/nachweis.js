@@ -20,8 +20,8 @@
 //  majoration ÜZ et ne va PAS au compte — jamais les deux à la fois.
 // ============================================================
 import { dayDate, isoDay } from "../../lib/dates.js";
-import { rateFor, zuschlaegeFuer, maByName } from "../../lib/lohn.js";
-import { funktionsCode, funktionsLabel, FUNKTIONS_KATALOG, ZEIT_KATEGORIEN, zeitKategorie, funktionsZusatz } from "../../lib/funktionen.js";
+import { rateFor, zuschlaegeFuer, maByName, zusatzFuer } from "../../lib/lohn.js";
+import { funktionsCode, funktionsLabel, FUNKTIONS_KATALOG, ZEIT_KATEGORIEN, zeitKategorie } from "../../lib/funktionen.js";
 import { vertragMitVolumen, zuschlaegeErlaubt, azkMonat, ueberzeitRegel, absenzBezahlt } from "../../lib/vertrag.js";
 
 export const NACHWEIS_SAETZE_STANDARD = { uez: 25, nz: 25, sz: 50, fz: 100 };
@@ -120,8 +120,11 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
   }
 
   // ---------- 3. Le panneau Lohnkosten ----------
-  const grundsatz = Number(((sd.loehne || {})[ma.id] || {}).std || 0);
-  const zusaetze = sd.funktionsZusaetze || {};
+  // JOSAN-P0-004 : le barème du Zusatz se résout comme dans la PAIE — individuel
+  // d'abord (`lohnRec.zusaetze[code]`), global ensuite. Auparavant le Nachweis
+  // ne lisait que le global, et le Stundenzettel contredisait la fiche de paie.
+  const lohnRec = (sd.loehne || {})[ma.id] || {};
+  const grundsatz = Number(lohnRec.std || 0);
   const einsatzStd = R2(zeilen.filter((z) => z.art === "einsatz").reduce((s, z) => s + z.std, 0));
   // n°64 (standard) + n°104 (réglable) : le Krank n'est PAYÉ qu'en Vollzeit,
   // sauf réglage contraire dans le panneau Vertragsart × catégorie
@@ -142,7 +145,7 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
   };
   for (const f of FUNKTIONS_KATALOG) {
     const std = zaehler.funktionen[f.code];
-    const zusatz = funktionsZusatz(f.code, zusaetze);
+    const zusatz = zusatzFuer(f.code, lohnRec, sd);
     if (std || zusatz) lohnkosten.funktionen[f.code] = { stunden: std, zusatz, summe: R2(std * zusatz) };
   }
   for (const z of ZEIT_KATEGORIEN) {

@@ -35,6 +35,13 @@ const MITARBEITER = [
   { id: "ma-ohne", name: "Ohne Adresse", start: "" },
 ];
 
+// La forme EXACTE que le Fuhrpark ecrit : mitarbeiterId + von, bis nullable.
+// Les fixtures disaient `{maId, fahrzeugId}` — une forme que l'app ne produit
+// JAMAIS. Elles passaient donc au vert sur une fiction, et c'est ce qui a laisse
+// passer JOSAN-P1-012.
+const ZUORDNUNG = (mitarbeiterId, fahrzeugId, von = "2026-01-01", bis = null) =>
+  ({ id: "z-" + mitarbeiterId + "-" + fahrzeugId, mitarbeiterId, fahrzeugId, von, bis });
+
 const FAHRZEUGE = [
   { id: "fz-caddy", kennzeichen: "GG-JS 214", typ: "auto", status: "verfuegbar", tuevBis: "2027-06-01" },
   { id: "fz-bus", kennzeichen: "GG-JS 88", typ: "bus", status: "verfuegbar", tuevBis: "2027-06-01" },
@@ -206,7 +213,7 @@ describe("qui conduit, avec quelle voiture, et ce que ça économise", () => {
 
   it("une voiture de service attribuée fait de son détenteur un conducteur", () => {
     const r = fahrgemeinschaftEmpfehlung({ ...BASE, weeks: data.weeks,
-      zuordnungen: [{ maId: "ma-dan", fahrzeugId: "fz-caddy" }] });
+      zuordnungen: [ZUORDNUNG("ma-dan", "fz-caddy")] });
     const v = r.vorschlaege[0];
     expect(v.fahrerKandidaten).toHaveLength(1);
     expect(v.fahrerKandidaten[0]).toMatchObject({ name: "Daniel Hebinger", art: "dienst", kennzeichen: "GG-JS 214" });
@@ -222,7 +229,7 @@ describe("qui conduit, avec quelle voiture, et ce que ça économise", () => {
 
   it("une voiture au garage ne compte pas comme conducteur utilisable", () => {
     const r = fahrgemeinschaftEmpfehlung({ ...BASE, weeks: data.weeks,
-      zuordnungen: [{ maId: "ma-dan", fahrzeugId: "fz-kaputt" }] });
+      zuordnungen: [ZUORDNUNG("ma-dan", "fz-kaputt")] });
     const v = r.vorschlaege[0];
     expect(v.fahrerKandidaten[0].gesperrt).toMatch(/Werkstatt/);
     expect(v.einsparung, "aucune voiture utilisable : rien d'économisé").toBe(0);
@@ -244,7 +251,7 @@ describe("qui conduit, avec quelle voiture, et ce que ça économise", () => {
     const ma = [...MITARBEITER, ...["P3", "P4", "P5", "P6"].map((n) => (
       { id: "id-" + n, name: n, start: "Weg 1, 67655 Kaiserslautern" }))];
     const r = fahrgemeinschaftEmpfehlung({ ...BASE, weeks: gros.weeks, mitarbeiter: ma,
-      zuordnungen: [{ maId: "ma-dan", fahrzeugId: "fz-caddy" }] });   // 4 places passagers
+      zuordnungen: [ZUORDNUNG("ma-dan", "fz-caddy")] });   // 4 places passagers
     const v = r.vorschlaege[0];
     expect(v.mitglieder).toHaveLength(6);
     expect(v.reichtPlatz).toBe(false);

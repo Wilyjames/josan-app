@@ -28,7 +28,7 @@ s'affiche côté Mitarbeiter.
 **Preuve** — `src/modules/lohn/components/LohnabzuegeTab.jsx:101` appelait
 `sonstigeAntraegeRepository.liste()`. Le repository
 (`src/modules/antraege/repository.js:50-211`) expose : `uebersicht`,
-`antragStellen`, `antragBearbeiten`, `vorschussAbziehen`, `antragLoeschen`,
+`antragStellen`, `antragBearbeiten`, `antragLoeschen`,
 `checkinBuchen`. **`liste` n'existe pas.**
 
 **Reproduction** — profil Mitarbeiter (Daniel Hebinger) → Anträge → Vorschuss →
@@ -338,6 +338,108 @@ autres restent choisissables. L'incohérence que le §12 nomme, prise sur le fai
 pure, le refus au repository pour les trois états, le véhicule disparu, la
 voiture privée qui n'est pas du Fuhrpark, et la modification qui ne peut pas
 glisser la voiture du garage.
+
+---
+
+## JOSAN-P0-003 — le bouton de la coupe du 15 levait a chaque clic · CORRIGE
+
+**Priorite** P0 · **Clause** n°115 · **Preuve** `src/modules/antraege/repository.js:200-206`
+(avant correctif) face a `src/modules/lohn/components/LohnabzuegeTab.jsx:128`.
+
+**Ce qui a ete trouve.** `kv.vorschussAbziehen` existait. La delegation exportee,
+elle, ne le reprenait pas — et `seriellesRepository` ne reexpose que les cles de
+l'objet qu'on lui passe. `sonstigeAntraegeRepository.vorschussAbziehen` valait
+donc `undefined`, et le bouton « am 15. abgezogen » levait `is not a function` a
+chaque clic, attrape par le `catch` en toast rouge.
+
+Le Vorschuss restait `genehmigt` pour toujours : ni `abgezogenAm`, ni trace
+Verlauf, ni notification au Mitarbeiter. Le meme montant ressortait « a deduire »
+tous les mois. **La coupe au salaire du 15 exigee par le n°115 etait
+inapplicable.**
+
+**C'est le pendant ECRITURE de JOSAN-P0-002.** Le matin meme j'avais corrige la
+LECTURE des Vorschusse — sans jamais actionner le bouton. Une moitie de circuit
+reparee, l'autre laissee morte.
+
+**Ce qui a laisse passer le defaut : mon propre banc d'essai.**
+`interaktion.repository-methodes.test.js:44` cherche `async nom(` sur le **texte
+entier** du fichier. Il trouvait donc le `async vorschussAbziehen(` de l'objet
+**interne** `kv` et concluait que la methode etait exposee. Son commentaire
+enoncait meme l'hypothese fausse : « seriellesRepository reexpose les cles de
+l'objet brut, toutes couvertes par les passes ci-dessus ».
+
+C'est la lecon de la session, retournee contre moi : **un outil de mesure qui
+regarde a cote fabrique une certitude, pas une preuve.**
+
+**Correctif.** (1) la delegation manquante, en ecriture serialisee ; (2) un
+nouveau banc, `interaktion.repository-surface.test.js`, qui n'analyse plus le
+texte mais **importe** les modules et interroge `typeof` sur les objets
+reellement exportes, pour chaque `<x>Repository.methode(` appele dans `src/`.
+Aucune reecriture interne ne peut le tromper.
+
+**Test** — `interaktion.repository-surface.test.js` (5 tests).
+
+---
+
+## JOSAN-P0-004 — deux chiffres officiels pour les memes heures · CORRIGE
+
+**Priorite** P0 · **Clause** Wortlaut Bloc 11 (mission 48) · **Preuve**
+`src/modules/lohn/nachweis.js:145` (avant correctif) face a `src/lib/lohn.js:132-135`.
+
+**Le Wortlaut** : « le Zusatz peut etre INDIVIDUEL — le bareme de Lili (par MA,
+par code : SI +0, SA +1, ATWS B +2 …). Sans bareme propre, le Zusatz GLOBAL du
+code s'applique. **Ne les impose pas a tous les Mitarbeiter.** »
+
+**Ce qui a ete trouve.** La PAIE respectait la regle : `rateFor` lisait
+`l.zusaetze[code]` d'abord, la table globale ensuite. Le NACHWEIS resolvait le
+Zusatz de son cote — `funktionsZusatz(f.code, sd.funktionsZusaetze)`, la table
+**globale**, et elle seule.
+
+Pour tout Mitarbeiter ayant son bareme propre, le **Stundenzettel qu'il recoit
+annoncait un montant different de sa fiche de paie**. Deux documents de
+l'entreprise, deux chiffres, les memes heures. Invisible tant que les deux
+baremes coincident — et le jour ou le Lohn-Manager en regle un individuel, il
+fabrique la divergence sans le savoir.
+
+**Correctif.** La regle sort dans `zusatzFuer(fn, lohnRec, sd)`, dans
+`src/lib/lohn.js`. La paie et le Nachweis la lisent tous les deux. Un test
+verifie **mecaniquement** que le Zusatz ajoute par `rateFor` est exactement celui
+de `zusatzFuer` — si quelqu'un recopie la regle ailleurs, c'est lui qui tombe.
+
+**Test** — `interaktion.nachweis-zusatz.test.js` (10 tests), dont le cas du
+bareme individuel a **zero** : `0` est falsy, et s'il retombait sur le global un
+Mitarbeiter explicitement mis a 0 serait paye +3 €.
+
+---
+
+## JOSAN-P1-012 — la Fahrgemeinschaft ne voyait aucune voiture de service · CORRIGE
+
+**Priorite** P1 · **Clause** n°113 · **Preuve**
+`src/modules/fahrgemeinschaft/logic.js:222 et 406` (avant correctif) face a
+`src/modules/fuhrpark/repository.js:167-169`.
+
+**Ce qui a ete trouve.** Les deux fonctions de reconnaissance cherchaient
+l'affectation ainsi : `zuordnungen.find((z) => z.maId === p.maId && !z.ende)`.
+Or le Fuhrpark ecrit `mitarbeiterId` et `bis` — **jamais** `maId` ni `ende`.
+`dienst` etait donc toujours `null` : **aucune voiture de service n'etait jamais
+reconnue**, et l'ecran affirmait « niemand in dieser Gruppe hat ein Auto »
+pendant que trois personnes en avaient une.
+
+**Ce defaut est le mien**, introduit le soir meme : la nouvelle recommandation a
+recopie le motif de `planVorschlaege` sans verifier la forme reellement produite
+par le Fuhrpark. Et mes propres tests fabriquaient `{maId, fahrzeugId}` — une
+forme que l'application ne produit **jamais**. Ils passaient donc au vert sur une
+fiction, y compris celui qui s'intitule « une voiture de service attribuee fait
+de son detenteur un conducteur ».
+
+**Correctif.** On lit desormais par `fahrzeugFuerMitarbeiterAm(zuordnungen, maId,
+datumIso)` — la fonction du Fuhrpark, qui respecte en outre les **periodes
+von/bis** au lieu de la seule periode ouverte. Les fixtures des trois tests
+concernes fabriquent maintenant la forme exacte du Fuhrpark.
+
+**La lecon.** Une fixture inventee ne teste rien : elle valide le code contre
+lui-meme. Quand un test fabrique une donnee, il doit la fabriquer comme
+l'application la produit — sinon il est un miroir, pas une epreuve.
 
 ---
 

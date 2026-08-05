@@ -129,7 +129,20 @@ export function rateFor(sd,maId,fn){const l=sd.loehne?.[maId];if(!l)return 0;
   // Lili (par MA, par code : SI +0, SA +1, ATWS B +2 …) vit dans
   // l.zusaetze{code→€}. Sans barème propre, le Zusatz GLOBAL du code
   // s'applique (« Ne les impose pas à tous les Mitarbeiter »).
+  return std+zusatzFuer(fn,l,sd);}
+
+// AUDIT 06.08 (JOSAN-P0-004) — LE BARÈME VIT ICI, ET NULLE PART AILLEURS.
+// Le Nachweis résolvait le Zusatz de son côté, avec la seule table GLOBALE
+// (`funktionsZusatz(code, sd.funktionsZusaetze)`). Résultat : pour tout
+// Mitarbeiter ayant son barème propre, le Stundenzettel qu'il reçoit
+// annonçait un autre montant que sa fiche de paie — deux chiffres officiels
+// pour les mêmes heures. La règle est donc sortie ici : un seul endroit la
+// dit, les deux la lisent.
+/** Le Zusatz d'une fonction pour CE Mitarbeiter : son barème individuel
+ *  (`l.zusaetze[code]`) s'il en a un, sinon le barème global du code.
+ *  « Ne les impose pas à tous les Mitarbeiter » (Bloc 11, mission 48). */
+export function zusatzFuer(fn,l={},sd={}){
   const code=funktionsCode(fn);
-  const eigen=l.zusaetze&&code&&l.zusaetze[code]!=null&&l.zusaetze[code]!==""
+  const eigen=l&&l.zusaetze&&code&&l.zusaetze[code]!=null&&l.zusaetze[code]!==""
     ?Number(l.zusaetze[code]):null;
-  return std+(eigen!=null?eigen:funktionsZusatz(fn,sd.funktionsZusaetze));}
+  return eigen!=null?eigen:funktionsZusatz(fn,sd.funktionsZusaetze);}

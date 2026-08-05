@@ -43,7 +43,7 @@ describe("planVorschlaege — la machine reconnaît", () => {
   it("Baustellen PROCHES (adresses même région) fusionnent en une suggestion", () => {
     const w = woche([block("Hbf Speyer", "07:00", ["Anna"]), block("Gleis Nord", "07:30", ["Bilal"])]);
     const v = planVorschlaege({ weeks: [w], datumIso: DATUM, mitarbeiter,
-      fuehrerscheine: {}, zuordnungen: [{ maId: "m1", fahrzeugId: "fz-7" }],
+      fuehrerscheine: {}, zuordnungen: [{ id: "z1", mitarbeiterId: "m1", fahrzeugId: "fz-7", von: "2026-01-01", bis: null }],
       baustellenAdr: { "Hbf Speyer": "Bahnhofplatz 1, 67346 Speyer", "Gleis Nord": "Nordweg 3, 67346 Speyer" },
       fahrten: [] });
     expect(v).toHaveLength(1);

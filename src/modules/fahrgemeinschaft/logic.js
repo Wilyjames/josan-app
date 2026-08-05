@@ -156,6 +156,13 @@ export function fahrzeugEinsatzFehler(fahrzeug, { sperre = null } = {}) {
 import { weekEinsaetze } from "../../lib/woche.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
 import { naehe, plzVon, ortVon } from "../../lib/geo.js";
+// AUDIT 06.08 (JOSAN-P1-012) — la forme des Zuordnungen appartient au Fuhrpark.
+// Les deux fonctions d'ici cherchaient `z.maId` et `!z.ende` ; le Fuhrpark écrit
+// `mitarbeiterId` et `bis`. Aucune voiture de service n'était donc JAMAIS
+// reconnue : l'écran affirmait « niemand hat ein Auto » pendant que trois
+// personnes en avaient une. On lit desormais par la fonction du Fuhrpark, qui
+// respecte en outre les PERIODES von/bis au lieu de la seule periode ouverte.
+import { fahrzeugFuerMitarbeiterAm } from "../fuhrpark/logic.js";
 
 const minutenVon = (hhmm) => {
   const m = String(hhmm || "").match(/^(\d{1,2})[:.](\d{2})/);
@@ -219,9 +226,9 @@ export function planVorschlaege({ weeks = [], datumIso, mitarbeiter = [],
       });
       const fahrer = mitglieder.map((p) => {
         if (!p.maId) return null;
-        const dienst = (zuordnungen || []).find((z) => z.maId === p.maId && !z.ende);
+        const dienstFzId = fahrzeugFuerMitarbeiterAm(zuordnungen, p.maId, datumIso);
         const privat = !!((fuehrerscheine || {})[p.maId] || {}).privatAuto;
-        if (dienst) return { ...p, art: "dienst", fahrzeugId: dienst.fahrzeugId };
+        if (dienstFzId) return { ...p, art: "dienst", fahrzeugId: dienstFzId };
         if (privat) return { ...p, art: "privat", fahrzeugId: "privat" };
         return null;
       }).filter(Boolean);
@@ -403,12 +410,12 @@ export function fahrgemeinschaftEmpfehlung({
       const fahrerKandidaten = [];
       for (const p of gruppe) {
         if (!p.maId) continue;
-        const dienst = (zuordnungen || []).find((zz) => zz.maId === p.maId && !zz.ende);
-        const fz = dienst ? (fahrzeuge || []).find((x) => x.id === dienst.fahrzeugId) : null;
-        if (dienst) {
+        const dienstFzId = fahrzeugFuerMitarbeiterAm(zuordnungen, p.maId, datumIso);
+        const fz = dienstFzId ? (fahrzeuge || []).find((x) => x.id === dienstFzId) : null;
+        if (dienstFzId) {
           const gesperrt = fz ? fahrzeugEinsatzFehler(fz) : null;   // même règle qu'à la sélection
           fahrerKandidaten.push({ maId: p.maId, name: p.name, art: "dienst",
-            fahrzeugId: dienst.fahrzeugId, kennzeichen: fz ? fz.kennzeichen : null,
+            fahrzeugId: dienstFzId, kennzeichen: fz ? fz.kennzeichen : null,
             plaetze: fz ? sitzplaetze(fz) : SITZE_STANDARD.auto, gesperrt });
         } else if (((fuehrerscheine || {})[p.maId] || {}).privatAuto) {
           fahrerKandidaten.push({ maId: p.maId, name: p.name, art: "privat",
