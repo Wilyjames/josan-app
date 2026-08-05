@@ -1,4 +1,4 @@
-/* eslint-disable react-hooks/immutability, react-hooks/static-components, react-hooks/purity, react-hooks/exhaustive-deps -- legacy monolith uses controlled mutations, inline render helpers and stable compatibility effects */
+﻿/* eslint-disable react-hooks/immutability, react-hooks/static-components, react-hooks/purity, react-hooks/exhaustive-deps -- legacy monolith uses controlled mutations, inline render helpers and stable compatibility effects */
 // ============================================================
 //  JOSAN v15_1 — App principale (Vite)
 //  Couleurs+CSS -> ./styles.js   ·   Traductions -> ./i18n.js
@@ -251,6 +251,13 @@ function Kpi({l,v,c,ic}){return(<div className="kpi"><div className="ka" style={
   <div className="kpi-row"><div className={"kv"+(String(v??"").length>10?" long":"")} style={{color:c||C.ink}}>{v}</div>{ic&&<span className="kic" style={{color:c||C.slate}}>{ic}</span>}</div>
   <div className="kl">{tt(l)}</div></div>);}
 function Empty({children}){return<div className="empty">{typeof children==="string"?tt(children):children}</div>;}
+// n°105 : un état vide n'est jamais un cul-de-sac — il mène à la Planung,
+// où la semaine se crée DIRECTEMENT dans l'app.
+function KeineWoche({go}){return(<Empty>
+  <p style={{marginTop:0,fontWeight:700}}>{tt("Keine Woche vorhanden.")}</p>
+  {go&&<button className="btn-prim" style={{width:"auto"}} onClick={()=>go("plan")}>➕ {tt("Woche anlegen")}</button>}
+  <div className="hint" style={{marginTop:10}}>{tt("Die Disposition beginnt direkt in der App — ein Excel-Import bleibt optional.")}</div>
+</Empty>);}
 function applyUi(u){const r=document.documentElement;
   r.dataset.theme=(u&&u.theme==="dunkel")?"dark":"light";
   r.dataset.fs=(u&&u.fs==="gross")?"big":"norm";}
@@ -634,7 +641,9 @@ export default function App({account,onSignOut}={}){
     setData(d=>{if((d?.weeks||[]).some(x=>x.tag===w.tag))return d;
       created=true;
       const weeks=[...(d?.weeks||[]),w].sort((a,b)=>String(a.monday).localeCompare(String(b.monday)));
-      const nd={weeks,stammdaten:d?.stammdaten||demoData().stammdaten};persistAll(nd);
+      // n°105 : JAMAIS de Stammdaten de démo dans un monde réel — un monde
+      // vierge démarre vide (les Mitarbeiter s'ajoutent dans Stammdaten).
+      const nd={weeks,stammdaten:d?.stammdaten||normSd({mitarbeiter:[]})};persistAll(nd);
       setWi(weeks.findIndex(x=>x.tag===w.tag));return nd;});
     return created;};
   // n°105 : « ce n'est plus nécessaire d'importer le Einsatzplan — la
@@ -1207,18 +1216,18 @@ function Dispo(props){
         {view==="plan"&&<PlanEdit {...props} week={week} planZiel={planZiel}/>}
         {view==="quartal"&&<QuartalView data={data} openWeek={(i)=>{setWi(i);go("plan");}}
           anlegen={props.addWeek?(mon)=>{props.addWeek(mon);go("plan");}:null}/>}
-        {view==="bilanz"&&(week?<Bilanz week={week} sd={data.stammdaten} drole={drole}/>:<Empty>{tt("Keine Woche vorhanden.")}</Empty>)}
+        {view==="bilanz"&&(week?<Bilanz week={week} sd={data.stammdaten} drole={drole}/>:<KeineWoche go={go}/>)}
         {view==="fuel"&&<KraftstoffFuelView {...props} week={week} drole={drole}/>}
         {view==="material"&&<MaterialView {...props} week={week} drole={drole}
           matDeepId={view==="material"?matDeepId:null} matDeepUnit={matDeepUnit} onMatDeepConsumed={()=>{setMatDeepId(null);setMatDeepUnit(null);}}/>}
         {view==="matverfolgung"&&<MatVerfolgungStandalone {...props} drole={drole}
           matDeepId={matDeepId} matDeepUnit={matDeepUnit} onMatDeepConsumed={()=>{setMatDeepId(null);setMatDeepUnit(null);}}/>}
-        {view==="wa"&&(week?<WhatsAppExport {...props} week={week} drole={drole}/>:<Empty>{tt("Keine Woche vorhanden.")}</Empty>)}
-        {view==="unbest"&&(week?<UnbestaetigtBoard {...props} week={week} drole={drole}/>:<Empty>{tt("Keine Woche vorhanden.")}</Empty>)}
+        {view==="wa"&&(week?<WhatsAppExport {...props} week={week} drole={drole}/>:<KeineWoche go={go}/>)}
+        {view==="unbest"&&(week?<UnbestaetigtBoard {...props} week={week} drole={drole}/>:<KeineWoche go={go}/>)}
         {/* Wortlaut 24.07 : le constat APRÈS coup — le pendant du volet
             Bestätigung (promesse AVANT). */}
         {view==="durchfuehrung"&&(week?<DurchfuehrungBoard week={week} data={data} drole={drole} toast={props.toast}
-          ist={props.ist} anwesen={props.anwesen} setIst={props.setIst} setAnwesen={props.setAnwesen}/>:<Empty>{tt("Keine Woche vorhanden.")}</Empty>)}
+          ist={props.ist} anwesen={props.anwesen} setIst={props.setIst} setAnwesen={props.setAnwesen}/>:<KeineWoche go={go}/>)}
         {view==="msgs"&&<MsgsView {...props} topics={topics}/>}
         {view==="antr"&&<>
           {/* n°96 (06.08) : « tout doit être visible par ces Abteilungen
