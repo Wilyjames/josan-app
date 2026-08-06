@@ -143,17 +143,23 @@ describe("Zuschläge — les taux imprimés du template", () => {
 });
 
 describe("la chaîne AZK sur le Nachweis", () => {
-  it("Teilzeit 80 h : le Krank NE compte plus (n°64) — 15 h, Abbau 65, NEU −55", () => {
-    // n°64 : en Teilzeit le Krank n'est pas payé — ses 8 h ne remplissent
-    // donc PAS le Soll. Seules les 15 h d'Einsätze comptent.
+  it("Teilzeit 80 h : le Krank n'est pas PAYÉ (n°64) mais reste dans l'AZK-Ist (n°104)", () => {
+    // CORRIGÉ le 06.08 (JOSAN-P1-014). Ce test attendait ist=15 : les 8 h de
+    // Krank sortaient de l'AZK-Ist parce qu'elles ne sont pas payées.
+    // Le n°104 dit le contraire, et il nomme l'AZK-Ist :
+    //   « Une catégorie non payée reste DOCUMENTÉE (lignes, damier, AZK-Ist)
+    //     — seul l'argent ne suit pas. »
+    // Sans cela un salarié malade est puni DEUX FOIS : ni payé, ni crédité de
+    // ses heures — son compte temps s'enfonce parce qu'il a été malade.
+    // 15 h d'Einsätze + 8 h de Krank documentées = 23 h face au Soll 80.
     const n = nachweisMonat({ monat: "2026-08", name: "Lili Muster", sd,
       einsaetze: [einsatz(), einsatz({ tag: 1, funktion: "250 BE" })],
       kategorien: [{ datum: "2026-08-13", kuerzel: "Krank", stunden: 8 }],
       azkVormonat: 10 });
     expect(n.azk.soll).toBe(80);
-    expect(n.azk.ist).toBe(15);
-    expect(n.azk.abbau).toBe(65);
-    expect(n.azk.neu).toBe(-55);
+    expect(n.azk.ist, "les heures documentées, payées ou non").toBe(23);
+    expect(n.azk.abbau).toBe(57);
+    expect(n.azk.neu).toBe(-47);
     expect(n.azk.unterdeckung).toBe(true);
     expect(n.kontrollen.azkKette, "NEU = Vormonat + Aufbau − Abbau").toBe(true);
   });
@@ -419,8 +425,14 @@ describe("Bloc 14 — le Nachweis contient chacun des contenus exigés", () => {
   it("⑤ la chaîne AZK : Vormonat, Aufbau, Abbau, NEU", () => {
     expect(n.azk.vormonat).toBe(10);
     expect(n.azk.aufbau).toBe(0);
-    expect(n.azk.abbau, "39,5 h payées sous le Soll 80").toBe(40.5);
-    expect(n.azk.neu).toBe(-30.5);
+    // CORRIGÉ le 06.08 (JOSAN-P1-014). Attendait 40,5 — l'Ist ne comptait que
+    // les heures PAYÉES (39,5 : le Krank en Teilzeit en était exclu).
+    // n°104 : « Une catégorie non payée reste DOCUMENTÉE (lignes, damier,
+    // AZK-Ist) — seul l'argent ne suit pas. »
+    // Ist = 15,5 d'Einsätze + 4 catégories de 8 h = 47,5 face au Soll 80.
+    expect(n.azk.ist, "les heures documentées, payées ou non").toBe(47.5);
+    expect(n.azk.abbau, "47,5 h documentées sous le Soll 80").toBe(32.5);
+    expect(n.azk.neu).toBe(-22.5);
     expect(n.kontrollen.azkKette).toBe(true);
   });
 

@@ -1,6 +1,9 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "nicht mehr planbar": "n'est plus planifiable",
+    "Dokument ABGELAUFEN": "Document EXPIRE",
+    "Ausgangswerte der Vorlage: ÜZ 25 % · NZ 25 % · SZ 50 % · FZ 100 %. Leeres Feld = Ausgangswert. Gilt NUR für den Nachweis (Stundenzettel) — die Lohnkosten folgen den Zuschlag-Regeln unten. Nichts steht fest im Code.": "Valeurs de reference du gabarit : UZ 25 % · NZ 25 % · SZ 50 % · FZ 100 %. Champ vide = valeur de reference. Ne vaut QUE pour le Nachweis (Stundenzettel) — les couts de paie suivent les regles de Zuschlag ci-dessous. Rien n'est fige dans le code.",
     "Grund angeben": "Indiquer un motif",
     "EINSATZ FREIGEBEN — GENEHMIGTER URLAUB TRIFFT GEPLANTE SCHICHT": "LIBÉRER L'AFFECTATION — UN CONGÉ ACCORDÉ TOUCHE UNE SCHICHT PLANIFIÉE",
     "Der Urlaub ist genehmigt (Verwaltung, Tage abgezogen). Ob der Mitarbeiter WIRKLICH aus seinen geplanten Schichten geht, entscheidet die Einsatzleitung — sie weiß, ob die Baustelle ohne ihn hält. Bis dahin bleibt die Schicht unverändert stehen.": "Le congé est accordé (Verwaltung, jours décomptés). Que le collaborateur quitte VRAIMENT ses Schichten planifiées, c'est l'Einsatzleitung qui en décide — elle seule sait si le chantier tient sans lui. D'ici là, la Schicht reste en l'état.",
@@ -3110,6 +3113,9 @@ export default {
     "#2F6B33": "#2F6B33"
   },
   "en": {
+    "nicht mehr planbar": "no longer schedulable",
+    "Dokument ABGELAUFEN": "Document EXPIRED",
+    "Ausgangswerte der Vorlage: ÜZ 25 % · NZ 25 % · SZ 50 % · FZ 100 %. Leeres Feld = Ausgangswert. Gilt NUR für den Nachweis (Stundenzettel) — die Lohnkosten folgen den Zuschlag-Regeln unten. Nichts steht fest im Code.": "Template defaults: UZ 25 % · NZ 25 % · SZ 50 % · FZ 100 %. Empty field = default. Applies ONLY to the Nachweis (timesheet) — payroll costs follow the surcharge rules below. Nothing is hard-coded.",
     "niemand aus derselben Wohngegend zur selben Zeit": "nobody from the same area at the same time",
     "keine Wohnadresse hinterlegt — Zuordnung unmöglich": "no home address on file — grouping impossible",
     "fährt an diesem Tag schon mit": "already riding that day",
@@ -6219,6 +6225,9 @@ export default {
     "problem": "problem"
   },
   "tr": {
+    "nicht mehr planbar": "artik planlanamaz",
+    "Dokument ABGELAUFEN": "Belge SURESI DOLDU",
+    "Ausgangswerte der Vorlage: ÜZ 25 % · NZ 25 % · SZ 50 % · FZ 100 %. Leeres Feld = Ausgangswert. Gilt NUR für den Nachweis (Stundenzettel) — die Lohnkosten folgen den Zuschlag-Regeln unten. Nichts steht fest im Code.": "Sablon varsayilanlari: UZ %25 · NZ %25 · SZ %50 · FZ %100. Bos alan = varsayilan. SADECE Nachweis (puantaj) icin gecerlidir — bordro maliyetleri asagidaki zam kurallarini izler. Kodda sabit hicbir sey yok.",
     "Grund angeben": "Bir gerekçe belirtin",
     "EINSATZ FREIGEBEN — GENEHMIGTER URLAUB TRIFFT GEPLANTE SCHICHT": "GÖREVİ SERBEST BIRAK — ONAYLI İZİN PLANLI VARDİYAYA DENK GELİYOR",
     "Der Urlaub ist genehmigt (Verwaltung, Tage abgezogen). Ob der Mitarbeiter WIRKLICH aus seinen geplanten Schichten geht, entscheidet die Einsatzleitung — sie weiß, ob die Baustelle ohne ihn hält. Bis dahin bleibt die Schicht unverändert stehen.": "İzin onaylandı (Verwaltung, günler düşüldü). Çalışanın planlı vardiyalarından GERÇEKTEN çıkıp çıkmayacağına Einsatzleitung karar verir — şantiyenin onsuz idare edip etmeyeceğini yalnızca o bilir. O ana kadar vardiya olduğu gibi kalır.",
@@ -9328,6 +9337,9 @@ export default {
     "#2F6B33": "#2F6B33"
   },
   "pl": {
+    "nicht mehr planbar": "nie mozna juz planowac",
+    "Dokument ABGELAUFEN": "Dokument WYGASL",
+    "Ausgangswerte der Vorlage: ÜZ 25 % · NZ 25 % · SZ 50 % · FZ 100 %. Leeres Feld = Ausgangswert. Gilt NUR für den Nachweis (Stundenzettel) — die Lohnkosten folgen den Zuschlag-Regeln unten. Nichts steht fest im Code.": "Wartosci domyslne szablonu: UZ 25 % · NZ 25 % · SZ 50 % · FZ 100 %. Puste pole = wartosc domyslna. Dotyczy TYLKO Nachweis (karty pracy) — koszty plac ida za regulami dodatkow ponizej. Nic nie jest zapisane na stale w kodzie.",
     "niemand aus derselben Wohngegend zur selben Zeit": "nikt z tej samej okolicy o tej samej porze",
     "keine Wohnadresse hinterlegt — Zuordnung unmöglich": "brak zapisanego adresu zamieszkania — grupowanie niemożliwe",
     "fährt an diesem Tag schon mit": "już jedzie tego dnia",
@@ -12437,6 +12449,9 @@ export default {
     "#2F6B33": "#2F6B33"
   },
   "ro": {
+    "nicht mehr planbar": "nu mai poate fi planificat",
+    "Dokument ABGELAUFEN": "Document EXPIRAT",
+    "Ausgangswerte der Vorlage: ÜZ 25 % · NZ 25 % · SZ 50 % · FZ 100 %. Leeres Feld = Ausgangswert. Gilt NUR für den Nachweis (Stundenzettel) — die Lohnkosten folgen den Zuschlag-Regeln unten. Nichts steht fest im Code.": "Valori implicite ale sablonului: UZ 25 % · NZ 25 % · SZ 50 % · FZ 100 %. Camp gol = valoare implicita. Se aplica DOAR pentru Nachweis (fisa de pontaj) — costurile salariale urmeaza regulile de spor de mai jos. Nimic nu este fixat in cod.",
     "Grund angeben": "Indicați un motiv",
     "EINSATZ FREIGEBEN — GENEHMIGTER URLAUB TRIFFT GEPLANTE SCHICHT": "ELIBEREAZĂ REPARTIZAREA — CONCEDIU APROBAT PESTE O TURĂ PLANIFICATĂ",
     "Der Urlaub ist genehmigt (Verwaltung, Tage abgezogen). Ob der Mitarbeiter WIRKLICH aus seinen geplanten Schichten geht, entscheidet die Einsatzleitung — sie weiß, ob die Baustelle ohne ihn hält. Bis dahin bleibt die Schicht unverändert stehen.": "Concediul este aprobat (Verwaltung, zilele scăzute). Dacă angajatul chiar iese din turele planificate decide Einsatzleitung — doar ea știe dacă șantierul rezistă fără el. Până atunci tura rămâne neschimbată.",

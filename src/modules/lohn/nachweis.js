@@ -25,6 +25,26 @@ import { funktionsCode, funktionsLabel, FUNKTIONS_KATALOG, ZEIT_KATEGORIEN, zeit
 import { vertragMitVolumen, zuschlaegeErlaubt, azkMonat, ueberzeitRegel, absenzBezahlt } from "../../lib/vertrag.js";
 
 export const NACHWEIS_SAETZE_STANDARD = { uez: 25, nz: 25, sz: 50, fz: 100 };
+
+// ============================================================
+//  AUDIT 06.08 — ÉCART CONNU ET NON TRANCHÉ : FZ 100 % ICI, 125 % À LA PAIE.
+//
+//  Le gabarit officiel de la maison (docs/VORLAGE-NACHWEIS.md, décodé cellule
+//  par cellule) imprime **FZ 100 %**. La paie, elle, applique la règle
+//  `z-fei` de `ZUSCHLAG_DEF` — **125 %**. Sur une journée de 8 h à 18 €/h un
+//  jour férié : la paie verse 180 €, le Stundenzettel du même mois en imprime
+//  144. **36 € d'écart**, et deux documents de l'entreprise qui ne disent pas
+//  la même chose.
+//
+//  JE NE TRANCHE PAS. Aligner le Nachweis sur 125 % changerait un document de
+//  référence ; aligner la paie sur 100 % changerait ce que les gens touchent.
+//  C'est une décision de Wilfrid, pas une correction technique. Le constat est
+//  porté dans docs/AUDIT-FINDINGS.md avec les deux options.
+//
+//  Ce qui EST corrigé : le panneau Konditionen annonçait « Gilt für Nachweis
+//  UND Lohnkosten » alors que `sd.nachweisSaetze` n'est lu QUE par ce fichier.
+//  L'écran disait faux sur son propre effet ; son texte a été rectifié.
+// ============================================================
 export const nachweisSaetze = (sd) => ({ ...NACHWEIS_SAETZE_STANDARD, ...((sd && sd.nachweisSaetze) || {}) });
 
 /** VMA (Verpflegungsmehraufwand) : dû à partir de `vmaAbStunden` nettes par
@@ -136,6 +156,21 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
 
   // Grundlohn : TOUTES les heures payées (Einsätze + catégories payées) au taux nu.
   const grundStunden = R2(einsatzStd + kategorieBezahlt);
+  // AUDIT 06.08 (JOSAN-P1-014) — L'AZK-IST COMPTE LES HEURES, PAS LES EUROS.
+  // n°104, mot pour mot : « Une catégorie non payée reste DOCUMENTÉE (lignes,
+  // damier, AZK-Ist) — seul l'argent ne suit pas. » L'écran le répète
+  // (LohnBereich : « Unbezahlt bleibt trotzdem dokumentiert »).
+  // Or l'AZK-Ist valait `grundStunden`, qui n'additionne que les catégories
+  // PAYÉES. Conséquence : Lili en Teilzeit 80 h travaille 72 h et est malade
+  // 8 h ; le Krank n'étant pas payé en Teilzeit (n°64), l'Ist tombait à 72 et
+  // `azkMonat` prélevait **8 h de son compte temps parce qu'elle a été
+  // malade**. Un jour d'arrêt lui coûtait des heures.
+  // AZK Auf/Ab sont exclus : ce sont les MOUVEMENTS du compte, les compter
+  // dans l'Ist serait circulaire.
+  const azkKategorien = R2(zeilen
+    .filter((z) => z.art === "kategorie" && !["azk_auf", "azk_ab"].includes(z.kategorie))
+    .reduce((s, z) => s + z.std, 0));
+  const azkIstStunden = R2(einsatzStd + azkKategorien);
   const lohnkosten = {
     grundlohn: { stunden: grundStunden, satz: grundsatz, summe: R2(grundStunden * grundsatz) },
     funktionen: {},   // par code : la ligne ne porte que le ZUSATZ (le Grundlohn est déjà compté)
@@ -189,9 +224,9 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
   }
   const azk = vertrag
     ? azkMonat({ soll: vertrag.stunden,
-        ist: regel === "zuschlag" ? Math.min(grundStunden, vertrag.stunden) : grundStunden,
+        ist: regel === "zuschlag" ? Math.min(azkIstStunden, vertrag.stunden) : azkIstStunden,
         vormonat: azkVormonat })
-    : { soll: 0, ist: grundStunden, vormonat: +azkVormonat || 0, aufbau: 0, abbau: 0, neu: +azkVormonat || 0, unterdeckung: false, ohneVertrag: true };
+    : { soll: 0, ist: azkIstStunden, vormonat: +azkVormonat || 0, aufbau: 0, abbau: 0, neu: +azkVormonat || 0, unterdeckung: false, ohneVertrag: true };
 
   // ---------- 5. L'en-tête + les contrôles du template ----------
   const zusatzStunden = R2(Object.values(lohnkosten.funktionen).filter((x) => x.zusatz).reduce((s, x) => s + x.stunden, 0));

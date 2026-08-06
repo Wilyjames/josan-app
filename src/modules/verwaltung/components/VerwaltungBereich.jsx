@@ -58,13 +58,24 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen }) {
   // (id déterministe par document+échéance) vers le canal Verwaltung dès
   // qu'un document entre dans sa fenêtre d'avertissement (warnungTage).
   useEffect(() => {
+    // AUDIT 06.08 (JOSAN-P1-013) — il y avait ici `.filter(d => d.status === "warnung")`.
+    // `dokumentStatus` ne rend JAMAIS "warnung" : ses quatre valeurs sont
+    // gueltig · laeuft_ab · abgelaufen · unbefristet. Le forEach ne s'exécutait
+    // donc jamais et AUCUNE notification n'est jamais partie — ni à J-30, ni à
+    // J-7, ni le jour de l'expiration. La Verwaltung n'était prévenue que si
+    // elle ouvrait l'onglet d'elle-même, et le Mitarbeiter devenait « nicht
+    // planbar » sans avertissement. Une liste vide ne lève pas d'erreur.
+    // `laeuftAbListe` ne rend DÉJÀ que laeuft_ab + abgelaufen : le filtre était
+    // non seulement faux, il était superflu.
     laeuftAbListe(vw.maDokumente, vw.dokumentTypen, mitarbeiter, new Date())
-      .filter((d) => d.status === "warnung")
       .forEach((d) => {
+        const weg = d.status === "abgelaufen";
         notificationsRepository.sende({ an: "dispo:verwaltung", typ: "dokument_ablauf",
-          prioritaet: "wichtig", id: `dok-ablauf:${d.id}:${d.ablaufAm || ""}`,
-          titel: tt("Dokument läuft ab"),
-          text: `${d.maName || ""} · ${d.typName || ""} — ${tt("bis")} ${d.ablaufAm || "?"} (${d.tage} ${tt("Tage")})`,
+          prioritaet: weg ? "hoch" : "wichtig", id: `dok-ablauf:${d.id}:${d.ablaufAm || ""}`,
+          titel: weg ? tt("Dokument ABGELAUFEN") : tt("Dokument läuft ab"),
+          text: weg
+            ? `${d.maName || ""} · ${d.typName || ""} — ${tt("seit")} ${d.ablaufAm || "?"} ${tt("abgelaufen")} — ${tt("nicht mehr planbar")}`
+            : `${d.maName || ""} · ${d.typName || ""} — ${tt("bis")} ${d.ablaufAm || "?"} (${d.tage} ${tt("Tage")})`,
           ziel: { view: "dokumente" } }).catch(() => {});
       });
   }, [vw.maDokumente, vw.dokumentTypen, mitarbeiter]);

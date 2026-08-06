@@ -523,7 +523,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast }) {
         <div className="sec-h"><span className="sec-n">%</span>
           <span className="sec-t">{tt("ZUSCHLÄGE ÜZ · NZ · SZ · FZ (% DES GRUNDLOHNS)")}</span></div>
         <div className="sec-b">
-          <div className="hint">{tt("Ausgangswerte des Beispiels: ÜZ 25 % · NZ 25 % · SZ 50 % · FZ 100 %. Leeres Feld = Ausgangswert. Gilt für Nachweis und Lohnkosten — nichts steht fest im Code.")}</div>
+          <div className="hint">{tt("Ausgangswerte der Vorlage: ÜZ 25 % · NZ 25 % · SZ 50 % · FZ 100 %. Leeres Feld = Ausgangswert. Gilt NUR für den Nachweis (Stundenzettel) — die Lohnkosten folgen den Zuschlag-Regeln unten. Nichts steht fest im Code.")}</div>
           <div className="st-form" style={{ marginTop: 6 }}>
             {[["uez", "ÜZ (Überzeit)"], ["nz", "NZ (Nacht)"], ["sz", "SZ (Sonntag)"], ["fz", "FZ (Feiertag)"]].map(([k, l]) => (
               <label key={k}>{tt(l)}

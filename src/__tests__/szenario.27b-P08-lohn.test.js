@@ -322,13 +322,18 @@ describe("D · la chaîne AZK — NEU = Vormonat + Aufbau − Abbau", () => {
     expect(kette.map((m) => m.neu)).toEqual([12, 2, 3]);
     expect(kette[1].vormonat).toBe(12);
   });
-  it("D6 · le Nachweis Teilzeit 80 avec Krank (n°64) : 15 h comptées, NEU −55", () => {
+  it("D6 · Teilzeit 80 avec Krank : non PAYÉ (n°64) mais DOCUMENTÉ dans l'AZK-Ist (n°104)", () => {
+    // CORRIGÉ le 06.08 (JOSAN-P1-014). Attendait ist=15 : les 8 h de Krank
+    // sortaient du compte temps parce qu'elles ne sont pas payées en Teilzeit.
+    // Le n°104 le refuse et nomme l'AZK-Ist : « une catégorie non payée reste
+    // DOCUMENTÉE (lignes, damier, AZK-Ist) — seul l'argent ne suit pas ».
+    // Autrement le salarié est puni deux fois : ni payé, ni crédité.
     const n = nachweisMonat({ monat: "2026-08", name: "Lili Muster", sd: sdLili,
       einsaetze: [nwEinsatz(), nwEinsatz({ tag: 1, funktion: "250 BE" })],
       kategorien: [{ datum: "2026-08-13", kuerzel: "Krank", stunden: 8 }], azkVormonat: 10 });
     expect(n.azk.soll).toBe(80);
-    expect(n.azk.ist).toBe(15);
-    expect(n.azk.neu).toBe(-55);
+    expect(n.azk.ist, "15 h d'Einsätze + 8 h de Krank documentées").toBe(23);
+    expect(n.azk.neu, "10 − (80 − 23)").toBe(-47);
     expect(n.kontrollen.azkKette).toBe(true);
   });
   it("D7 · sans contrat réglé : PAS d'AZK inventé, le solde traverse", () => {
