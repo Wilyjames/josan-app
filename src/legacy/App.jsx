@@ -56,6 +56,7 @@ import { seedeDemoVerwaltung, useVerwaltung, maPlanbar, nichtPlanbar, funktionen
 import { unterkunftRepository, UNTERKUNFT_QK, maUnterkunftAm, maBedarfStufe,
   unterkunftRegelnRepository, unterkunftProblemMelden, REGELN_STANDARD } from "../modules/unterkunft/index.js";
 import { fahrgemeinschaftenRepository, fgProblemRepository, fgVorschlagRepository, maFgStatusAm, kraftstoffKonflikte } from "../modules/fahrgemeinschaft/index.js";
+import { schichtBereitschaft, BEREITSCHAFT_FARBE, BEREITSCHAFT_WORT } from "../lib/bereitschaft.js";
 // n°92 : la démo respecte TOUTES les fonctionnalités — seeds des modules
 // qui restaient vides au banc (Unterkunft, Fahrgemeinschaft, Büro, LN-Klärung).
 import { seedeDemoUnterkunft } from "../modules/unterkunft/repository.js";
@@ -2141,6 +2142,50 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         const dd=dayDate(week.monday,d);
         return(<div key={d} className="k2-day" style={{borderLeft:`4px solid ${stC}`}}>
           <div className="k2-dayh"><b className="k2-dn">{tt(DAYS[d])}</b>
+            {/* Konzept Optimierung 08.08 §3.1 — SCHICHT-BEREITSCHAFT : la
+                Schicht est-elle PRÊTE ? Score + niveau + ce qui est ouvert,
+                solutions comprises, dans le title. */}
+            {(()=>{
+              const leute=b.pers.map((pp,pi)=>({pd:pp.perDay[d],pi}))
+                .filter(x=>x.pd&&clean(x.pd.gemeldet||x.pd.abgerechnet));
+              if(!leute.length)return null;
+              const zeitOk=!clean(D.uhrzeit)||/^\s*\d{1,2}[:.]\d{2}\s*-\s*\d{1,2}[:.]\d{2}\s*$/.test(D.uhrzeit);
+              const personen=leute.map(({pd,pi})=>{const nmw=pd.gemeldet||pd.abgerechnet;
+                return{name:nmw,funktion:pd.funktion,
+                  bestaetigt:best.farbeVonId(`${week.tag}_${bi}_${d}_${pi}`)==="gruen",
+                  nichtPlanbar:planbarGrund(nmw,pd.funktion),
+                  abwesend:dd?isAbsent(abs,nmw,dd):null,
+                  warnung:dd&&expiredCerts(qualis,nmw,dd).length?tt("Zert. abgelaufen"):null,
+                  doppelt:!!(pd.gemeldet&&dayCount[pd.gemeldet+"|"+d]>1)};});
+              const mitAuto=leute.some(({pd})=>isX(pd.auto));
+              const fgStatus=(()=>{
+                if(!dd||(!fgListe.length&&!fgVorschlaegeListe.length))return "unnoetig";
+                const st_=personen.map(pp=>maFgStatusAm({fahrgemeinschaften:fgListe,
+                  vorschlaege:fgVorschlaegeListe,maIdOderName:pp.name,datum:isoDay(dd)}).stufe);
+                if(st_.some(x=>x==="fahrer"||x==="mitfahrer"))return "bestaetigt";
+                if(st_.some(x=>x==="vorschlag"))return "vorschlag";
+                return "unnoetig";})();
+              const ukZahlen=(()=>{let fehlt=0,pruefen=0;
+                if(dd)for(const pp of personen){
+                  const st_=hausStufeVon(pp.name,maUnterkunftAm(unterkuenfte,pp.name,dd),b.addr);
+                  if(st_==="fehlt")fehlt++;else if(st_==="pruefung")pruefen++;}
+                return{fehlt,pruefen};})();
+              const stunden=(()=>{if(!dd||!zeitOk||!clean(D.uhrzeit))return null;
+                const m=String(D.uhrzeit).match(/^\s*(\d{1,2})[:.](\d{2})/);if(!m)return null;
+                const start=new Date(dd);start.setHours(+m[1],+m[2],0,0);
+                return Math.round((start-new Date())/3600000);})();
+              const br=schichtBereitschaft({personen,zeitOk,
+                fahrer:{noetig:personen.length>0,vorhanden:mitAuto||fgStatus==="bestaetigt"},
+                fahrgemeinschaft:fgStatus,unterkunft:ukZahlen,
+                material:{geplant:b.mat.filter(m=>(+(m.tag??0))===d).length,problem:0},
+                stundenBisStart:stunden!=null&&stunden>=0?stunden:null});
+              const titel=br.offen.length
+                ?br.offen.map(c=>"• "+c.text+(c.loesung?" → "+c.loesung:"")).join(String.fromCharCode(10))
+                :tt("Schicht ist bereit");
+              return <span className="wchip" title={titel}
+                style={{background:BEREITSCHAFT_FARBE[br.stufe],color:"#fff",marginLeft:4,cursor:"help"}}>
+                ⚙ {br.prozent}{"% · "}{tt(BEREITSCHAFT_WORT[br.stufe])}</span>;
+            })()}
             {(()=>{const ok=!clean(D.uhrzeit)||/^\s*\d{1,2}[:.]\d{2}\s*-\s*\d{1,2}[:.]\d{2}\s*$/.test(D.uhrzeit);
               return<StabilesFeld className="k2-in t" value={D.uhrzeit} placeholder={tt("07:00-15:00")}
                 style={ok?undefined:{borderColor:C.red,boxShadow:`0 0 0 2px ${C.red}33`}}
