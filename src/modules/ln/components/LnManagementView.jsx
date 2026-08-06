@@ -98,6 +98,15 @@ export default function LnManagementView(props) {
   // Klärung (Bloc 4.3) : question du LN-Managers à l'Einsatzleitung, sur LA Schicht.
   const [klaerZiel, setKlaerZiel] = useState(null);
   const [klaerTxt, setKlaerTxt] = useState("");
+  // AUDIT 06.08 (JOSAN-P1-028) — le Cahier §4 enumere ce que le LN-Manager doit
+  // pouvoir faire : « verifier les personnes reellement presentes ; signaler un
+  // ecart ; poser une question a l'Einsatzleiter ; JOINDRE DES FICHIERS ; suivre
+  // la reponse ; documenter la validation finale ». Le repository l'avait prevu
+  // (`fragen({ ..., dateien = [] })`) — l'ecran ne le lui passait jamais. Du
+  // cablage mort : la question partait toujours sans piece jointe, alors que
+  // c'est justement la photo du LN qui rend l'ecart discutable.
+  const [klaerDateien, setKlaerDateien] = useState([]);
+  const [klaerDcOffen, setKlaerDcOffen] = useState(false);
   const [entschTxt, setEntschTxt] = useState("");
   const klaerQ = useQuery({ queryKey: KLAERUNG_QK, queryFn: () => klaerungRepository.liste() });
   const alleKlaerungen = klaerQ.data || [];
@@ -360,11 +369,14 @@ export default function LnManagementView(props) {
                 <textarea className="inp" rows={2} style={{ flex: 1 }}
                   placeholder={tt("Frage an die Einsatzleitung — z. B. „Laut LN 5 Mann, geplant 4 — wer war der Fünfte?“")}
                   value={klaerTxt} onChange={(ev) => setKlaerTxt(ev.target.value)} />
+                <button className="btn-mini" onClick={() => setKlaerDcOffen(true)}>
+                  📎 {tt("Datei anhängen")}{klaerDateien.length ? ` (${klaerDateien.length})` : ""}</button>
                 <button className="btn-mini" onClick={async () => {
                   try {
                     await klaerungRepository.fragen({ ref: { weekTag: week.tag, bi: e.bi, tag: e.d },
-                      baustelle: e.title, frage: klaerTxt }, tt("LN-Management"));
-                    setKlaerZiel(null); toast(tt("Frage gestellt — die Einsatzleitung ist benachrichtigt."));
+                      baustelle: e.title, frage: klaerTxt, dateien: klaerDateien }, tt("LN-Management"));
+                    setKlaerZiel(null); setKlaerDateien([]);
+                    toast(tt("Frage gestellt — die Einsatzleitung ist benachrichtigt."));
                   } catch (err) { toast(err.message, "err"); }
                 }}>{tt("Fragen")}</button>
                 <button className="linkbtn" onClick={() => setKlaerZiel(null)}>{tt("Abbrechen")}</button>
@@ -783,6 +795,18 @@ export default function LnManagementView(props) {
 
       {/* Wortlaut 24.07 (14b) : rattacher un LN DÉJÀ présent dans le Datencenter
           — le document reste à son origine, on ne fait que le VERROUILLER ici. */}
+      {/* JOSAN-P1-028 : le choix des pieces jointes de la Klaerung. */}
+      {klaerDcOffen &&
+        <DokumentWaehler
+          weeks={(props.data && props.data.weeks) || []}
+          titel={tt("Datei an die Rückfrage anhängen")}
+          onWaehlen={(dok) => {
+            setKlaerDateien((v) => (v.some((x) => x.fileId === dok.fileId) ? v
+              : [...v, { fileId: dok.fileId, fname: dok.fname || dok.name || "" }]));
+            setKlaerDcOffen(false);
+          }}
+          onSchliessen={() => setKlaerDcOffen(false)} />}
+
       {dcBox &&
         <DokumentWaehler
           weeks={(props.data && props.data.weeks) || []}

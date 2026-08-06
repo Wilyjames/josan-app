@@ -191,7 +191,16 @@ export default function ProjekteBereich({ data, drole, toast }) {
           {!projekte.length && !neuOffen &&
             <div className="hint" style={{ marginTop: 8 }}>{tt("Noch kein Projekt — oben anlegen, oder unten aus den Nummern des Plans übernehmen.")}</div>}
           {projekte.map((p) => {
-            const pIst = projektIst({ weeks, projekt: p, katalogKunde: kataloge[p.kunde] || {} });
+            // AUDIT 06.08 (JOSAN-P1-031) — la carte calculait le budget sur l'Ist
+            // BRUT du plan, alors que la vue du projet ouvert applique
+            // `mitIstKorrektur`. Le n°109(a) dit pourtant : « une valeur saisie
+            // REMPLACE celle du plan pour CE code (budget consommé et candidats
+            // Nachtrag suivent la valeur corrigée) ». Le Projektmanager corrigeait
+            // l'Ist à la main, ouvrait le projet — 100 % — puis revenait à la
+            // liste et lisait 83 %. Deux chiffres pour le même projet, selon
+            // l'écran. La correction s'applique désormais aux deux endroits.
+            const pIstRoh = projektIst({ weeks, projekt: p, katalogKunde: kataloge[p.kunde] || {} });
+            const pIst = mitIstKorrektur(pIstRoh, p, kataloge[p.kunde] || {});
             const pStand = budgetStand(p, pIst);
             const offenN = nachtraege.filter((n) => n.projektId === p.id && ["erfasst", "eingereicht"].includes(n.status)).length;
             const genehmigtEur = nachtraege.filter((n) => n.projektId === p.id && ["genehmigt", "abgerechnet"].includes(n.status))

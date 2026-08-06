@@ -144,7 +144,21 @@ export function projektIst({ weeks = [], projekt, katalogKunde = {} } = {}) {
       const b = w.blocks[bi];
       for (const m of (b && b.mat) || []) {
         const name = clean(m.name); if (!name) continue;
-        material[name] = R2((material[name] || 0) + (+m.menge || 1));
+        // AUDIT 06.08 (JOSAN-P1-029) — n°116 « STORNIERT = STORNIERT PARTOUT ».
+        // Les Einsätze d'un jour annulé sont bien écartés plus haut
+        // (`e.wirk.zaehlt`), mais le MATÉRIEL de ce même jour entrait dans l'Ist
+        // du projet — et en ressortait en candidat Nachtrag FACTURABLE. On
+        // proposait de facturer au client le matériel d'un chantier qui n'a pas
+        // eu lieu.
+        const tagStatus = clean((b.days && b.days[m.tag ?? 0] && b.days[m.tag ?? 0].status) || "");
+        if (tagStatus === "Storniert") continue;
+        // JOSAN-P1-030 — l'unité était ignorée : 400 Meter + 2 Rolle donnaient
+        // « 402 » sous une étiquette « Stück » codée en dur, dans un PDF envoyé
+        // au client. On agrège désormais par nom ET unité — additionner des
+        // mètres et des rouleaux ne donne rien qui existe.
+        const einheit = clean(m.einheit) || "";
+        const k = einheit ? `${name} ${einheit}` : name;
+        material[k] = R2((material[k] || 0) + (+m.menge || 1));
       }
     }
   }
@@ -214,12 +228,18 @@ export function nachtragKandidaten({ projekt, ist, katalogKunde = {}, vorhandene
   }
   // 2 · Matériel au-delà du prévu.
   const sollMat = new Map((projekt.sollMaterial || []).map((m) => [clean(m.name).toLowerCase(), +m.menge || 0]));
-  for (const [name, menge] of Object.entries(ist.material || {})) {
+  for (const [k, menge] of Object.entries(ist.material || {})) {
+    // JOSAN-P1-030 : la clé porte « nom unité » quand une unité est saisie.
+    // Le Soll, lui, reste sans unité (`[{name, menge}]`) — on compare donc par
+    // NOM, mais on affiche l'unité RÉELLE au lieu du « Stück » qui était en dur.
+    const [name, einheit = ""] = String(k).split(" ");
+    const eh = einheit || "Stück";
+    const cle = name.toLowerCase() + (einheit ? ":" + einheit.toLowerCase() : "");
     const s = sollMat.get(name.toLowerCase());
     if (s != null && menge > s)
-      mach("mat:" + name.toLowerCase(), "material", `${name}: ${menge} geplant, ${s} vereinbart`, menge - s, "Stück", 0);
+      mach("mat:" + cle, "material", `${name}: ${menge} ${eh} geplant, ${s} vereinbart`, menge - s, eh, 0);
     else if (sollMat.size && s == null)
-      mach("matf:" + name.toLowerCase(), "material", `${name} ist nicht im Soll vereinbart`, menge, "Stück", 0);
+      mach("matf:" + cle, "material", `${name} ist nicht im Soll vereinbart`, menge, eh, 0);
   }
   // 3 · Hors Zeitraum.
   for (const a of ist.ausserhalb || [])
