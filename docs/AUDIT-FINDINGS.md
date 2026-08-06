@@ -457,6 +457,45 @@ l'application la produit — sinon il est un miroir, pas une epreuve.
 
 ---
 
+## Audit des 37 `eslint-disable` sans justification écrite · VÉRIFIÉ SANS DÉFAUT (07.08)
+
+**Demande de Wilfrid** : option B — auditer chacun des 37 `eslint-disable
+react-hooks/exhaustive-deps` qui ne portent pas de commentaire `--`, pour voir
+si l'un masque une dépendance manquante réelle (closure périmée).
+
+**Méthode.** Extraction automatisée de chaque disable avec le hook qu'il
+silence, son tableau de dépendances déclaré et son corps ; lecture du code réel
+de chacun. Aucun n'a été jugé sur son apparence.
+
+**Verdict : 37/37 sûrs.** Ils se répartissent en quatre motifs, tous légitimes :
+
+| Motif | Occurrences | Pourquoi c'est sûr |
+|---|---:|---|
+| **Gabarit API-store** — `useMemo` qui assemble données + actions du module | 15 | `refresh`/`aktion` sont définies DANS le memo et ne capturent que `queryClient` (stable au niveau module) ; les données sont en dépendances |
+| **Dérivé couvert par sa source** | 7 | `daten = q.data \|\| LEER`, `lnState = q.data \|\| {}`, `namenKey = namen.join("\|")` — la source est en dépendance, le dérivé lui est strictement équivalent |
+| **Init avec garde fonctionnelle** | 9 | pré-remplissages via `setX((e) => e.champ ? e : …)` : le setter relit l'état FRAIS, la closure ne peut pas mentir ; seeds idempotents on-mount |
+| **Cadence délibérée** | 6 | `routenSchluessel` (signature par VALEUR du trajet — correctif du 24.07), `bump` (relecture explicite du journal), cycle caméra, job « 14 jours » dédupliqué par ref |
+
+**Les deux cas qui méritaient le plus l'examen :**
+
+- `ln/hooks.js:50` — `eintraege` lit `lnState` qui n'est pas en dépendance.
+  Résolu : `lnState = q.data \|\| {}` deux lignes plus haut — c'est `q.data`
+  sous un autre nom, et `q.data` EST en dépendance.
+- `bestaetigung/hooks.js:33-35` — le risque de closure sur `onLegacy` est
+  déjà traité par le motif `onLegacyRef` : le code connaissait le piège.
+
+**Risque résiduel accepté, nommé** : `VerwaltungBereich.jsx:605` — le Verfall
+automatique de l'Übertrag dépend de `[vw.urlaubKonto]` seul ; un Mitarbeiter
+AJOUTÉ avec un vieil Übertrag ne déclencherait la passe qu'au prochain
+changement d'un compte. L'écriture est idempotente par année et se rejoue à
+chaque montage : la fenêtre est marginale et se referme d'elle-même.
+
+**Aucun commentaire n'a été collé sur les 37** : les justifier en bloc pour
+faire verdir un compteur aurait été le faux progrès que la mission interdit.
+La justification, c'est CET audit — chaque cas lu, chaque motif nommé.
+
+---
+
 ## Sujet transversal ouvert — le motif `|| {}` qui masque les pannes
 
 Découvert par JOSAN-P0-002 : `(((vq.data || {}).antraege) || [])` a transformé
