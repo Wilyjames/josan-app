@@ -157,7 +157,7 @@ y compris un `0` explicite.
 
 ---
 
-## JOSAN-P0-001 — l'autorisation `app_state` · BLOQUÉ EXTERNE
+## JOSAN-P0-001 — l'autorisation `app_state` · RÉPONDU 07.08 : DÉJÀ PROTÉGÉ
 
 **Priorité** P0 · **Preuve** `src/supabase.js:20-60` · aucune policy `app_state`
 dans `supabase/migrations/`.
@@ -176,6 +176,20 @@ refusée, à juste titre.
 **Ce qui est fourni** — `docs/CONTROLE-AUTORISATION.md` : trois requêtes en
 lecture seule à coller dans le SQL Editor, la grille de lecture de chaque
 résultat, et les deux remèdes selon le verdict.
+
+**RÉPONSE DU 07.08 — le diagnostic a été lancé.** `rls_aktiv = true`,
+`anzahl_policies = 1`, `user_darf_lesen = true` ; et une sonde anonyme depuis
+l'extérieur (clé publiable, sans session) rend `Content-Range: */0` — **zéro
+ligne visible**. Deux signaux indépendants concordent : **la porte anonyme est
+fermée**. Ce constat n'était pas un défaut, c'était une inconnue que le dépôt
+ne pouvait pas lever — et la réponse est bonne.
+
+**Reste, mineur et non urgent** : `anon_darf_lesen` et `anon_darf_schreiben`
+valent encore `true`. Ce sont des DROITS DE TABLE, neutralisés par la RLS tant
+qu'elle tourne — ils ne donnent rien aujourd'hui. Mais ils rendraient la table
+immédiatement ouverte si la RLS était un jour désactivée. La ligne `revoke` de
+`supabase/migrations/20260807000000_app_state_rls.sql` les retire. Wilfrid
+applique plus tard, avec la migration CAS.
 
 ---
 

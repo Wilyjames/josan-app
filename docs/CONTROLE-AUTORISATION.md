@@ -1,3 +1,24 @@
+# Contrôle de l'autorisation — RÉPONDU LE 07.08 : la base était déjà protégée
+
+> **VERDICT.** Wilfrid a lancé le diagnostic dans son SQL Editor le 07.08.
+> Résultat : `rls_aktiv = true`, `anzahl_policies = 1`, et une sonde anonyme
+> depuis l'extérieur (clé publiable, sans session) ne récupère **aucune ligne**
+> (`Content-Range: */0`). **La porte anonyme est fermée.** JOSAN-P0-001 n'était
+> donc pas un trou : c'était une inconnue, et la réponse est bonne.
+>
+> **Le seul reste, mineur et non urgent.** `anon_darf_lesen` et
+> `anon_darf_schreiben` valent encore `true` : ce sont des DROITS DE TABLE
+> hérités, neutralisés par la RLS tant qu'elle tourne. Ils ne donnent rien
+> aujourd'hui. Mais si la RLS était un jour désactivée, la table s'ouvrirait
+> instantanément en lecture ET en écriture. C'est précisément ce que retire la
+> ligne `revoke` de `supabase/migrations/20260807000000_app_state_rls.sql` —
+> une ceinture en plus de la bretelle. Wilfrid a choisi de l'appliquer plus
+> tard, en même temps que la migration CAS. Rien ne presse.
+
+---
+
+## (Ci-dessous : le document d'origine, conservé pour l'historique du raisonnement)
+
 # Contrôle de l'autorisation — la seule question de l'audit restée ouverte
 
 > **Pourquoi ce document.** C'est le seul constat P0 de l'audit que je n'ai pas
