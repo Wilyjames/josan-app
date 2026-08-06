@@ -31,16 +31,16 @@ export default function FgStatistik({ fahrgemeinschaften = [], vorschlaege = [],
       <div className="kpis" style={{ marginBottom: 14 }}>
         <div className="kpi"><div className="ka" style={{ background: "#3C6598" }} />
           <div className="kpi-row"><span className="lbl">{tt("Vorgeschlagen · Bestätigt")}</span></div>
-          <b style={{ fontSize: 20 }}>{st.vorgeschlagen} · {st.bestaetigt}</b></div>
+          <b style={{ fontSize: "var(--fs-3xl)" }}>{st.vorgeschlagen} · {st.bestaetigt}</b></div>
         <div className="kpi"><div className="ka" style={{ background: "#3E7A4C" }} />
           <div className="kpi-row"><span className="lbl">{tt("Fahrzeuge vermieden")}</span></div>
-          <b style={{ fontSize: 20 }}>{st.fahrzeugeVermieden}</b></div>
+          <b style={{ fontSize: "var(--fs-3xl)" }}>{st.fahrzeugeVermieden}</b></div>
         <div className="kpi"><div className="ka" style={{ background: "#3E7A4C" }} />
           <div className="kpi-row"><span className="lbl">{tt("Ersparnis geschätzt")}</span></div>
-          <b style={{ fontSize: 20 }}>{`${st.geschaetzt.km} km · ${st.geschaetzt.liter} L · `}{euro(st.geschaetzt.betrag)}</b></div>
+          <b style={{ fontSize: "var(--fs-3xl)" }}>{`${st.geschaetzt.km} km · ${st.geschaetzt.liter} L · `}{euro(st.geschaetzt.betrag)}</b></div>
         <div className="kpi"><div className="ka" style={{ background: "#B0893C" }} />
           <div className="kpi-row"><span className="lbl">{tt("davon BESTÄTIGT real (durchgeführt)")}</span></div>
-          <b style={{ fontSize: 20 }}>{`${st.bestaetigtReal.km} km · `}{euro(st.bestaetigtReal.betrag)}</b></div>
+          <b style={{ fontSize: "var(--fs-3xl)" }}>{`${st.bestaetigtReal.km} km · `}{euro(st.bestaetigtReal.betrag)}</b></div>
       </div>
 
       <section className="sec">

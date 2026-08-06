@@ -48,7 +48,7 @@ export default function Bestaetigen({
           <button className="m-x" onClick={onAbbrechen}>{tt("×")}</button>
         </div>
         <div style={{ padding: "4px 22px 0" }}>
-          {text && <p style={{ margin: "6px 0 0", fontSize: 14.5, lineHeight: 1.5 }}>{text}</p>}
+          {text && <p style={{ margin: "6px 0 0", fontSize: "var(--fs-lg)", lineHeight: 1.5 }}>{text}</p>}
           {details && (
             <div className="hint" style={{ marginTop: 10, whiteSpace: "pre-line" }}>{details}</div>
           )}

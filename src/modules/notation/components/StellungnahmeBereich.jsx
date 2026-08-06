@@ -316,7 +316,7 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
                 {gruende.length > 0 && (
                   <div className="kf-item-z" style={{ flexWrap: "wrap", gap: 4 }}>
                     {gruende.map(([q, d]) => (
-                      <span key={q} className="kf-chip grau" style={{ fontSize: 11 }}>{tt(quelleLabel(q))}: {d}</span>
+                      <span key={q} className="kf-chip grau" style={{ fontSize: "var(--fs-xs)" }}>{tt(quelleLabel(q))}: {d}</span>
                     ))}
                   </div>
                 )}

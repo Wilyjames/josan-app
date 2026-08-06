@@ -528,7 +528,7 @@ export default function BaustellenPostfach(props) {
         {/* ---------- Kopf ---------- */}
         <div className="ln-card" style={{ borderColor: C.prim }}>
           <div className="ln-card-h">
-            <b className="ln-card-t" style={{ fontSize: 17 }}>🛠 {kasten.title}</b>
+            <b className="ln-card-t" style={{ fontSize: "var(--fs-xl)" }}>🛠 {kasten.title}</b>
             {ln && <span className={"wchip " + (ln.komplett ? "green" : "amber")}>{ln.komplett ? "✓ " + tt("LN & RE komplett") : tt("offen")}</span>}
             <span className="grow" />
             {kasten.rechnr && <span className="wchip blue">🧾 {kasten.rechnr}</span>}

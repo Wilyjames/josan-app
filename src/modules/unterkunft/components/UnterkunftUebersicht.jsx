@@ -138,17 +138,17 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
       <div className="kpis" style={{ marginBottom: 14 }}>
         <div className="kpi"><div className="ka" style={{ background: "#3C6598" }} />
           <div className="kpi-row"><span className="lbl">{tt("Kapazität gesamt")}</span></div>
-          <b style={{ fontSize: 20 }}>{kap.tatsaechlich}/{kap.kapazitaet}
-            <span className="dim" style={{ fontSize: 13 }}> · {kap.frei} {tt("frei")}</span></b></div>
+          <b style={{ fontSize: "var(--fs-3xl)" }}>{kap.tatsaechlich}/{kap.kapazitaet}
+            <span className="dim" style={{ fontSize: "var(--fs-md)" }}> · {kap.frei} {tt("frei")}</span></b></div>
         <div className="kpi"><div className="ka" style={{ background: "#3C6598" }} />
           <div className="kpi-row"><span className="lbl">{tt("Miete gesamt / Monat")}</span></div>
-          <b style={{ fontSize: 20 }}>{euro(kosten.soll)}</b></div>
+          <b style={{ fontSize: "var(--fs-3xl)" }}>{euro(kosten.soll)}</b></div>
         <div className="kpi"><div className="ka" style={{ background: kosten.leerstand > 0 ? "#A2332F" : "#3E7A4C" }} />
           <div className="kpi-row"><span className="lbl">{tt("Leerstand (bezahlt, unbewohnt)")}</span></div>
-          <b style={{ fontSize: 20, color: kosten.leerstand > 0 ? "#A2332F" : undefined }}>{euro(kosten.leerstand)}</b></div>
+          <b style={{ fontSize: "var(--fs-3xl)", color: kosten.leerstand > 0 ? "#A2332F" : undefined }}>{euro(kosten.leerstand)}</b></div>
         <div className="kpi"><div className="ka" style={{ background: (vertragsAlarm.length + impakt.abgelaufen.length) ? "#B06A22" : "#3E7A4C" }} />
           <div className="kpi-row"><span className="lbl">{tt("Verträge: Frist im Blick")}</span></div>
-          <b style={{ fontSize: 20 }}>{vertragsAlarm.length}
+          <b style={{ fontSize: "var(--fs-3xl)" }}>{vertragsAlarm.length}
             {impakt.abgelaufen.length ? <span style={{ color: "#A2332F" }}> · {impakt.abgelaufen.length} {tt("abgelaufen")}</span> : null}</b></div>
       </div>
 

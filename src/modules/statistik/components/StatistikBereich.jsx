@@ -799,9 +799,9 @@ function DefizitTab({ ctx }) {
           <span className="sec-t">{tt("DEFIZIT — GESAMTÜBERSICHT")}</span></div>
         <div className="sec-b">
           <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 10 }}>
-            <span className={"kf-chip " + (summe.gewinn < 0 ? "rot" : "gruen")} style={{ fontSize: 13 }}>
+            <span className={"kf-chip " + (summe.gewinn < 0 ? "rot" : "gruen")} style={{ fontSize: "var(--fs-md)" }}>
               {tt("Netto-Ergebnis")}: <b>{eur(summe.gewinn)}</b></span>
-            <span className="kf-chip rot" style={{ fontSize: 13 }}>{tt("Gesamt-Fehlbetrag")}: <b>{eur(-totalFehl)}</b></span>
+            <span className="kf-chip rot" style={{ fontSize: "var(--fs-md)" }}>{tt("Gesamt-Fehlbetrag")}: <b>{eur(-totalFehl)}</b></span>
             <span className="kf-chip orange">{tt("defizitär")}: <b>{defizite.length}</b></span>
             <span className="kf-chip gruen">{tt("profitabel")}: <b>{summe.anzahlBaustellen - defizite.length}</b></span>
             {summe.marge != null && <span className="kf-chip grau">{tt("Ø Marge")}: <b>{summe.marge} %</b></span>}

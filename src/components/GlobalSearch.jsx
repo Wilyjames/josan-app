@@ -67,7 +67,7 @@ export default function GlobalSearch({ data, antraege = [], rechnreg = null, all
                 outline: i === aktiv ? `2px solid ${C.prim}` : "none", outlineOffset: 1 }}
               onMouseEnter={() => setAktiv(i)}
               onClick={() => waehle(r)}>
-              <span style={{ fontSize: 18, marginRight: 8 }}>{r.ic}</span>
+              <span style={{ fontSize: "var(--fs-2xl)", marginRight: 8 }}>{r.ic}</span>
               <span style={{ flex: 1, minWidth: 0 }}>
                 <b style={{ display: "block", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{r.titel}</b>
                 <em className="fns" style={{ fontStyle: "normal", color: C.slate, display: "block", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{r.art}{r.sub ? " · " + r.sub : ""}</em>

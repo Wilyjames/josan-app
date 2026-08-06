@@ -24,9 +24,9 @@ const CSS = `
 .jg-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
 /* Onglets Disposition / Mitarbeiter (choix cosmetique — les droits viennent du compte) */
 .jg-tabs{display:flex;gap:6px;margin-bottom:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:4px}
-.jg-tab{flex:1;padding:10px 8px;border:none;border-radius:9px;background:transparent;color:#B9C4D2;font-weight:800;font-size:13.5px;cursor:pointer;font-family:inherit;transition:all .15s}
+.jg-tab{flex:1;padding:10px 8px;border:none;border-radius:9px;background:transparent;color:#B9C4D2;font-weight:800;font-size:var(--fs-md);cursor:pointer;font-family:inherit;transition:all .15s}
 .jg-tab.on{background:linear-gradient(135deg,#D4BC85,#B99A56);color:#12253D;box-shadow:0 6px 16px rgba(185,154,86,.3)}
-.jg-link{display:block;width:100%;background:none;border:none;color:#AEB9C6;font-size:12px;font-weight:700;text-decoration:underline;cursor:pointer;font-family:inherit;margin-top:12px}
+.jg-link{display:block;width:100%;background:none;border:none;color:#AEB9C6;font-size:var(--fs-sm);font-weight:700;text-decoration:underline;cursor:pointer;font-family:inherit;margin-top:12px}
 .jg-link:hover{color:#fff}
 .jg-mobile-credit{display:none}
 @media(max-width:560px){
@@ -39,14 +39,14 @@ const CSS = `
   .jg-wrap>form{box-sizing:border-box;width:100%!important;max-width:380px!important;padding:18px!important}
   .jg-tabs{margin-bottom:10px}
   .jg-inp{box-sizing:border-box;width:100%}
-  .jg-mobile-credit{display:block;margin-top:2px;padding:0;color:rgba(255,255,255,.55);font-size:11.5px;line-height:1.5;text-align:center}
+  .jg-mobile-credit{display:block;margin-top:2px;padding:0;color:rgba(255,255,255,.55);font-size:var(--fs-xs);line-height:1.5;text-align:center}
   .jg-mobile-credit b{color:#D4BC85;font-weight:800}
   .jg-desktop-credit{display:none}
 }
 @media(max-width:350px){
   .jg-wrap{padding-left:9px!important;padding-right:9px!important}
   .jg-wrap>form{padding:15px!important;border-radius:16px!important}
-  .jg-tab{padding-left:5px;padding-right:5px;font-size:12.5px}
+  .jg-tab{padding-left:5px;padding-right:5px;font-size:var(--fs-sm)}
 }
 `;
 
@@ -154,7 +154,7 @@ export default function AuthGate() {
       <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(8,16,28,.8) 0%, rgba(8,16,28,.72) 50%, rgba(8,16,28,.9) 100%)" }} />
       <div className="jg-wrap" style={{ position: "relative", zIndex: 2, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "clamp(20px,4vh,40px) 20px", textAlign: "center" }}>
         <form onSubmit={setNewPassword} className="jg-in3" style={formStyle}>
-          <div style={{ color: "#fff", fontWeight: 900, fontSize: 19, marginBottom: 10 }}>Neues Passwort</div>
+          <div style={{ color: "#fff", fontWeight: 900, fontSize: "var(--fs-2xl)", marginBottom: 10 }}>Neues Passwort</div>
           <div style={{ position: "relative" }}>
             <input className="jg-inp" type={showPw ? "text" : "password"} placeholder="Neues Passwort" value={np} onChange={(e) => setNp(e.target.value)} required autoComplete="new-password" style={{ ...inp, paddingRight: 46 }} />
             <button type="button" onClick={() => setShowPw((s) => !s)} title={showPw ? "Passwort verbergen" : "Passwort anzeigen"} style={eyeBtn}>{showPw ? "🙈" : "👁"}</button>
@@ -173,8 +173,8 @@ export default function AuthGate() {
     if (!profile || profile.aktiv === false) return (
       <div style={{ minHeight: "100vh", background: "#0A1523", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 16, padding: 24, textAlign: "center", color: "#D8DFE9", fontFamily: "var(--jf)" }}>
         <div style={{ fontSize: 44 }}>🔒</div>
-        <div style={{ fontWeight: 800, fontSize: 18 }}>Konto noch nicht freigeschaltet</div>
-        <div style={{ color: "#8A97A6", maxWidth: 340, fontSize: 14, lineHeight: 1.5 }}>Dieses Konto ist noch keiner Rolle zugeordnet. Bitte wende dich an die Disposition.</div>
+        <div style={{ fontWeight: 800, fontSize: "var(--fs-2xl)" }}>Konto noch nicht freigeschaltet</div>
+        <div style={{ color: "#8A97A6", maxWidth: 340, fontSize: "var(--fs-lg)", lineHeight: 1.5 }}>Dieses Konto ist noch keiner Rolle zugeordnet. Bitte wende dich an die Disposition.</div>
         <button onClick={signOut} style={{ marginTop: 8, padding: "11px 22px", border: "1px solid rgba(255,255,255,.2)", borderRadius: 12, background: "rgba(255,255,255,.08)", color: "#fff", fontWeight: 800, cursor: "pointer", fontFamily: "inherit" }}>Abmelden</button>
       </div>
     );
@@ -226,12 +226,12 @@ export default function AuthGate() {
             {busy ? "…" : "Anmelden"}
           </button>
           <button type="button" className="jg-link" onClick={forgot}>Passwort vergessen?</button>
-          <div style={{ color: "#7E8B9C", fontSize: 12, marginTop: 12, lineHeight: 1.5 }}>
+          <div style={{ color: "#7E8B9C", fontSize: "var(--fs-sm)", marginTop: 12, lineHeight: 1.5 }}>
             Anmeldung mit E-Mail und Passwort.
           </div>
           <div className="jg-mobile-credit">© 2026 · Entwickelt von <b>Romuald Wilfrid Nya</b></div>
         </form>
-        <div className="jg-desktop-credit" style={{ color: "rgba(255,255,255,.55)", fontSize: 11.5, marginTop: 18, textAlign: "center", letterSpacing: ".02em", textShadow: "0 1px 8px rgba(0,0,0,.6)" }}>
+        <div className="jg-desktop-credit" style={{ color: "rgba(255,255,255,.55)", fontSize: "var(--fs-xs)", marginTop: 18, textAlign: "center", letterSpacing: ".02em", textShadow: "0 1px 8px rgba(0,0,0,.6)" }}>
           © {new Date().getFullYear()} · Entwickelt von <span style={{ color: "#D4BC85", fontWeight: 700 }}>Romuald Wilfrid Nya</span>
         </div>
       </div>
@@ -241,17 +241,17 @@ export default function AuthGate() {
 
 const inp = {
   width: "100%", boxSizing: "border-box", padding: "13px 15px", margin: "6px 0",
-  border: "1.5px solid rgba(255,255,255,.18)", borderRadius: 12, fontSize: 15,
+  border: "1.5px solid rgba(255,255,255,.18)", borderRadius: 12, fontSize: "var(--fs-lg)",
   fontFamily: "inherit", background: "rgba(255,255,255,.09)", color: "#fff",
 };
 
-const eyeBtn = { position: "absolute", right: 8, top: "50%", transform: "translateY(-50%)", background: "none", border: "none", cursor: "pointer", fontSize: 17, opacity: .75, padding: 4, lineHeight: 1 };
+const eyeBtn = { position: "absolute", right: 8, top: "50%", transform: "translateY(-50%)", background: "none", border: "none", cursor: "pointer", fontSize: "var(--fs-xl)", opacity: .75, padding: 4, lineHeight: 1 };
 const formStyle = {
   width: "100%", maxWidth: 380, boxSizing: "border-box", background: "rgba(255,255,255,.07)",
   backdropFilter: "blur(16px)", WebkitBackdropFilter: "blur(16px)",
   border: "1px solid rgba(255,255,255,.16)", borderRadius: 20, padding: 24,
   boxShadow: "0 30px 80px rgba(0,0,0,.5)",
 };
-const errStyle = { color: "#F1B0AB", background: "rgba(139,30,30,.35)", fontSize: 12.5, fontWeight: 600, padding: "9px 12px", borderRadius: 10, margin: "4px 0 10px" };
-const infoStyle = { color: "#B9E6C8", background: "rgba(30,110,60,.30)", fontSize: 12.5, fontWeight: 600, padding: "9px 12px", borderRadius: 10, margin: "4px 0 10px" };
-const btnStyle = (busy) => ({ width: "100%", padding: 14, marginTop: 8, border: "none", borderRadius: 12, background: "linear-gradient(135deg,#D4BC85,#B99A56)", color: "#12253D", fontSize: 15.5, fontWeight: 900, cursor: "pointer", opacity: busy ? .6 : 1, boxShadow: "0 8px 24px rgba(185,154,86,.35)" });
+const errStyle = { color: "#F1B0AB", background: "rgba(139,30,30,.35)", fontSize: "var(--fs-sm)", fontWeight: 600, padding: "9px 12px", borderRadius: 10, margin: "4px 0 10px" };
+const infoStyle = { color: "#B9E6C8", background: "rgba(30,110,60,.30)", fontSize: "var(--fs-sm)", fontWeight: 600, padding: "9px 12px", borderRadius: 10, margin: "4px 0 10px" };
+const btnStyle = (busy) => ({ width: "100%", padding: 14, marginTop: 8, border: "none", borderRadius: 12, background: "linear-gradient(135deg,#D4BC85,#B99A56)", color: "#12253D", fontSize: "var(--fs-lg)", fontWeight: 900, cursor: "pointer", opacity: busy ? .6 : 1, boxShadow: "0 8px 24px rgba(185,154,86,.35)" });

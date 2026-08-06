@@ -376,7 +376,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                       </div>
                       <div className="kf-item-z" style={{ flexWrap: "wrap", gap: 4 }}>
                         {g.posten.filter((p) => p.offen > 0).map((p) => (
-                          <span key={p.artikelId || p.name} className="kf-chip grau" style={{ fontSize: 11 }}>{p.name}: {p.offen}
+                          <span key={p.artikelId || p.name} className="kf-chip grau" style={{ fontSize: "var(--fs-xs)" }}>{p.name}: {p.offen}
                             {/* Cahier §8 : transfert d'une Baustelle à l'autre — deux noms + motif. */}
                             <button className="linkbtn no-print" style={{ marginLeft: 4 }}
                               title={tt("Auf eine andere Baustelle transferieren")}

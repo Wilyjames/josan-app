@@ -465,7 +465,7 @@ export default function ProjekteBereich({ data, drole, toast }) {
             <div key={k.ref} className="uk-karte">
               <div className="uk-kopf">
                 <span className="wchip amber">{tt(k.typLabel)}</span>
-                <b className="uk-name" style={{ fontSize: 13 }}>{k.betreff}</b>
+                <b className="uk-name" style={{ fontSize: "var(--fs-md)" }}>{k.betreff}</b>
                 <span className="grow" />
                 {k.betrag > 0 && <b className="tnum">{euro(k.betrag)}</b>}
               </div>
