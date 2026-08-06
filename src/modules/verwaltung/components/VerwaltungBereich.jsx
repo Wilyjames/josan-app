@@ -165,8 +165,26 @@ function MaDokUebersicht({ vw, mitarbeiter, gesperrt, maId, setMaId }) {
   const zeilen = useMemo(() => mitarbeiter.map((m) => {
     const docs = dokumenteVon(vw.maDokumente, vw.dokumentTypen, m.id, now);
     const jeTyp = new Map();
-    // Le document le plus récent d'un type parle pour le type.
-    for (const d of docs) if (!jeTyp.has(d.typId)) jeTyp.set(d.typId, d);
+    // AUDIT 06.08 (JOSAN-P1-039) — le commentaire disait « le plus récent »,
+    // le code prenait le PREMIER de `docs`… qui est trié par GRAVITÉ
+    // (abgelaufen d'abord). La matrice montrait donc le PIRE exemplaire d'un
+    // type, jamais le plus récent.
+    // C'est exactement le défaut que l'audit du 24.07 avait corrigé dans
+    // `maPlanbar` : « un renouvellement ne débloquait pas — l'ancien exemplaire
+    // périmé restait au dossier et continuait de bloquer ». Corrigé là-bas,
+    // laissé ici : la Verwaltung renouvelait le BÜP de Bertan, l'app le
+    // considérait planifiable, et sa vue d'ensemble continuait d'afficher
+    // « ✗ abgelaufen ». L'écran alarmait sur un problème résolu.
+    // On choisit donc comme `maPlanbar` : un exemplaire ENCORE VALABLE
+    // l'emporte, et parmi eux celui qui expire le plus tard.
+    const rang = (d) => (d.status === "abgelaufen" ? 0 : 1);
+    for (const d of docs) {
+      const alt = jeTyp.get(d.typId);
+      if (!alt) { jeTyp.set(d.typId, d); continue; }
+      if (rang(d) > rang(alt)
+        || (rang(d) === rang(alt) && String(d.ablaufAm || "9999") > String(alt.ablaufAm || "9999")))
+        jeTyp.set(d.typId, d);
+    }
     return { ma: m, jeTyp };
   }), [mitarbeiter, vw.maDokumente, vw.dokumentTypen]); // eslint-disable-line react-hooks/exhaustive-deps
 

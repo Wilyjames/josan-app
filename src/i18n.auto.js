@@ -1,6 +1,7 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Resturlaub aus dem Vorjahr verfällt am 30.03. — Stand aus der Urlaubs-Verwaltung, nicht neu berechnet.": "Le reliquat de l'annee precedente expire le 30.03 — chiffre repris de la gestion des conges, non recalcule.",
     "Rechnung ansehen": "Voir la facture",
     "Datei an die Rückfrage anhängen": "Joindre un fichier a la question",
     "Die Schicht ist vorbei — nachtraeglich bestaetigt nur die Einsatzleitung.": "La Schicht est terminee — seule la direction des operations peut confirmer apres coup.",
@@ -3117,6 +3118,7 @@ export default {
     "#2F6B33": "#2F6B33"
   },
   "en": {
+    "Resturlaub aus dem Vorjahr verfällt am 30.03. — Stand aus der Urlaubs-Verwaltung, nicht neu berechnet.": "Carry-over from last year expires on 30.03 — taken from the holiday administration, not recomputed.",
     "Rechnung ansehen": "View invoice",
     "Datei an die Rückfrage anhängen": "Attach a file to the query",
     "Die Schicht ist vorbei — nachtraeglich bestaetigt nur die Einsatzleitung.": "The shift is over — only the operations management can confirm retroactively.",
@@ -6233,6 +6235,7 @@ export default {
     "problem": "problem"
   },
   "tr": {
+    "Resturlaub aus dem Vorjahr verfällt am 30.03. — Stand aus der Urlaubs-Verwaltung, nicht neu berechnet.": "Gecen yildan devir 30.03'te sona erer — izin yonetiminden alinir, yeniden hesaplanmaz.",
     "Rechnung ansehen": "Faturayi goruntule",
     "Datei an die Rückfrage anhängen": "Soruya dosya ekle",
     "Die Schicht ist vorbei — nachtraeglich bestaetigt nur die Einsatzleitung.": "Vardiya sona erdi — geriye donuk onayi yalnizca operasyon yonetimi verebilir.",
@@ -9349,6 +9352,7 @@ export default {
     "#2F6B33": "#2F6B33"
   },
   "pl": {
+    "Resturlaub aus dem Vorjahr verfällt am 30.03. — Stand aus der Urlaubs-Verwaltung, nicht neu berechnet.": "Przeniesienie z zeszlego roku wygasa 30.03 — wartosc z administracji urlopow, nie przeliczana.",
     "Rechnung ansehen": "Zobacz fakture",
     "Datei an die Rückfrage anhängen": "Zalacz plik do zapytania",
     "Die Schicht ist vorbei — nachtraeglich bestaetigt nur die Einsatzleitung.": "Zmiana sie zakonczyla — potwierdzenie wsteczne nalezy wylacznie do kierownictwa.",
@@ -12465,6 +12469,7 @@ export default {
     "#2F6B33": "#2F6B33"
   },
   "ro": {
+    "Resturlaub aus dem Vorjahr verfällt am 30.03. — Stand aus der Urlaubs-Verwaltung, nicht neu berechnet.": "Reportul din anul trecut expira pe 30.03 — preluat din administrarea concediilor, nu recalculat.",
     "Rechnung ansehen": "Vezi factura",
     "Datei an die Rückfrage anhängen": "Atasati un fisier la intrebare",
     "Die Schicht ist vorbei — nachtraeglich bestaetigt nur die Einsatzleitung.": "Tura s-a incheiat — doar conducerea operationala poate confirma retroactiv.",

@@ -15,7 +15,8 @@ import { wochenFenster, inBloecken, ordneNachIndex } from "../lib/ladeplan.js";
 import { letzterTagMitTeam, teamVomVortagAnwenden } from "../lib/vortag.js";
 import { emLow, tsLabel, clean, isX, euro, parseHM, fmtH, initials, normTel, waLink, slug, uid, fmtCountdown } from "../lib/format.js";
 import { planNachricht, planNachrichtenAlle } from "../lib/planNachricht.js";
-import { DOKUMENT_REGELN, dokumentRegel, dokumentRegelLabel, schulungsSperren } from "../modules/verwaltung/logic.js";
+import { urlaubsAnspruchStandard } from "../lib/vertrag.js";
+import { DOKUMENT_REGELN, dokumentRegel, dokumentRegelLabel, schulungsSperren, urlaubRest, urlaubAnspruchAnzeige, uebertragGueltig } from "../modules/verwaltung/logic.js";
 import { HAS_WS, DEMO, setDemo, sGet, sSet, istKollision, MODE } from "../lib/storage.js";
 import { distanceKm, naehe } from "../lib/geo.js";
 import { demoData } from "../lib/demoData.js";
@@ -5308,7 +5309,7 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
         hinweise={hinweise} conf={conf} setConf={setConf} abs={abs} toast={toast} msgs={msgs} setMsgs={setMsgs}
         lnState={lnState} setLnState={setLnState} ist={ist} setIst={setIst} psaq={psaq} setPsaq={setPsaq}
         anwesen={anwesen} setAnwesen={setAnwesen} schichtZiel={schichtZiel}/>}
-      {tab==="stunden"&&<MaStunden data={data} name={name} antraege={antraege}/>}
+      {tab==="stunden"&&<MaStunden data={data} name={name}/>}
       {tab==="chat"&&<MaChat data={data} name={name} me={me} msgs={msgs} setMsgs={setMsgs} toast={toast}/>}
       {tab==="antr"&&<MaAntraege antraege={antraege} name={name} setModal={setModal} me={me} data={data} toast={toast} setLnState={setLnState} oeffne={antrOeffne}/>}
       {tab==="material"&&<MaterialMaBereich maName={name} maId={me?.id} weeks={data.weeks} toast={toast}
@@ -5632,8 +5633,11 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
 }
 
 // ---------- MA · STUNDEN (Netto-Arbeitsstunden · Verlauf Tag/Woche/Monat — KEIN Geld, cahier §23) ----------
-function MaStunden({data,name,antraege}){
+function MaStunden({data,name}){
   const sd=data.stammdaten;
+  // n°73 : le suivi des congés est tenu par la Verwaltung — on le LIT, on ne
+  // le recalcule pas (voir JOSAN-P1-040 plus bas).
+  const vwMa=useVerwaltung();
   const[seg,setSeg]=useState("woche");
   const all=useMemo(()=>allEinsaetze(data).filter(e=>e.name===name)
     .map(e=>({...e,date:dayDate(e.monday,e.tag)})).filter(e=>e.date&&e.wirk.zaehlt),[data,name]);
@@ -5679,15 +5683,32 @@ function MaStunden({data,name,antraege}){
       <Spark values={proWoche.map(r=>r.net)} color={C.prim} h={56}/>
       <div className="spark-legend"><span>{data.weeks[0]?.tag||""}</span><span>{data.weeks[data.weeks.length-1]?.tag||""}</span></div></Sec>
     <Sec n="U" t="URLAUB & STUNDENKONTO">
-      {(()=>{const ma=maByName(sd,name);const total=+(ma&&ma.urlaubTage)||+sd.urlaubTage||25;
-        const now=new Date();const yr=now.getFullYear();
-        const cntYear=(y)=>{let n=0;(antraege||[]).filter(a=>a.typ==="urlaub"&&a.status==="genehmigt"&&a.name===name&&a.von).forEach(a=>{
-          const s0=new Date(a.von),e0=new Date(a.bis||a.von);
-          for(let d=new Date(s0);d<=e0;d.setDate(d.getDate()+1))if(d.getFullYear()===y)n++;});return n;};
-        const usedThis=cntYear(yr),usedLast=cntYear(yr-1);
-        const vorMaerz=now<=new Date(yr,2,31,23,59,59);
-        const uebertrag=vorMaerz?Math.max(0,total-usedLast):0;
-        const rest=total-usedThis+uebertrag;
+      {(()=>{const ma=maByName(sd,name);
+        // AUDIT 06.08 (JOSAN-P1-040) — ce bloc REFAISAIT tout le calcul des
+        // congés, et se trompait sur les quatre paramètres :
+        //  · le droit venait de `ma.urlaubTage || sd.urlaubTage || 25`, un
+        //    champ hérité — pas du contrat (Vollzeit 24 · Teilzeit 12, n°64.2)
+        //    ni du compte tenu par la Verwaltung ;
+        //  · les jours pris étaient comptés en jours CALENDAIRES (la boucle
+        //    incrémentait aussi samedi et dimanche), là où l'app décompte des
+        //    jours OUVRÉS (`urlaubstage`) ;
+        //  · le report était inventé (`total − usedLast`) au lieu de lire
+        //    `urlaubKonto.uebertrag` ;
+        //  · le Verfall tombait au 31.03, le Cahier dit le 30.03.
+        // Résultat : Anna lisait « 25 · 7 · 18 » là où sa Verwaltung disait
+        // « 12 · 5 · 7 ». Deux écrans de la même app, deux droits — et c'est le
+        // chiffre FAUX que voyait l'intéressée, sur ses propres congés.
+        // Le n°73 tranche : « chaque mitarbeiter a un suivi de urlaub qui est
+        // géré depuis le PROFIL ADMINISTRATIF, et C'EST CELA qui se met dans le
+        // profil du Mitarbeiter. » On lit donc le compte de la Verwaltung.
+        const konto=(vwMa.urlaubKonto||{})[ma&&ma.id]||{};
+        const std=urlaubsAnspruchStandard(ma||{});
+        const anz=urlaubAnspruchAnzeige(konto,std);
+        const now=new Date();const yr=konto.jahr||now.getFullYear();
+        const total=anz.wert==null?0:anz.wert;
+        const usedThis=+konto.genommen||0;
+        const uebertrag=uebertragGueltig(konto,now)?(+konto.uebertrag||0):0;
+        const rest=urlaubRest(konto,now,std);
         const ziel=+sd.zielStunden||40;
         const soll=data.weeks.length*ziel*60;const saldo=qNet-soll;
         return(<>
@@ -5698,7 +5719,7 @@ function MaStunden({data,name,antraege}){
           <div className="drow" style={{marginTop:6,borderTop:"1px solid "+C.lineSoft,paddingTop:8}}>
             <span className="grow b">{tt("Stundenkonto —")} {data.weeks.length} {tt("Wochen ×")} {ziel} {tt("h Ziel")}</span>
             <span className="b" style={{color:saldo>=0?C.green:C.red}}>{saldo>=0?"+":"−"}{fmtH(Math.abs(saldo))} h</span></div>
-          <div className="hint">{tt("Resturlaub aus dem Vorjahr verfällt am 31.03. — zählt genehmigte Urlaubsanträge aus der App.")}</div>
+          <div className="hint">{tt("Resturlaub aus dem Vorjahr verfällt am 30.03. — Stand aus der Urlaubs-Verwaltung, nicht neu berechnet.")}</div>
         </>);})()}</Sec>
   </div>);
 }
