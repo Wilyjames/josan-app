@@ -177,12 +177,26 @@ const startVon = (sd, n) => { const m = maByName(sd, n); return (m && m.start) |
 const maIdVon = (sd, n) => { const m = maByName(sd, n); return (m && m.id) || null; };
 
 /** Les candidats LIBRES ce jour-là, du meilleur au moins bon.
- *  Trois exclusions dures, jamais négociables : déjà planifié ce jour ·
- *  absent (congé / maladie) · s'est déclaré indisponible (« nein »). Tout le
- *  reste n'est qu'un classement — un avertissement ne retire personne. */
+ *  Exclusions dures, jamais négociables : déjà planifié ce jour · absent
+ *  (congé / maladie) · en formation · indisponible (« nein ») · DOCUMENTS
+ *  invalides. Tout le reste n'est qu'un classement — un avertissement ne
+ *  retire personne.
+ *
+ *  AUDIT 06.08 (JOSAN-P1-022) — la dernière exclusion MANQUAIT. `maPlanbar`
+ *  est lue par la Verwaltung, le GF-Cockpit, le Teamleiter, le Lohn et le
+ *  point d'écriture `setP` : cinq endroits déclarent le Mitarbeiter
+ *  « gesperrt ». L'Assistent, lui, ne la consultait pas — il classait donc
+ *  n° 1 quelqu'un que `setP` refuse aussitôt. L'Einsatzleiter cliquait sur la
+ *  meilleure proposition de l'app et recevait « ⛔ kann nicht eingeplant
+ *  werden ». La machine se contredisait elle-même à un clic d'intervalle.
+ *
+ *  Le prédicat vient de l'APPELANT (`gesperrt`), comme `darfName` pour le
+ *  Team vom Vortag et `gueltigeBaustellen` côté Material : la règle vit à un
+ *  seul endroit, les écrans la passent. Sans lui, rien n'est exclu — on
+ *  n'invente pas un blocage qu'on ne sait pas juger. */
 export function freieKandidaten(week, tag, ctx = {}, { funktion = null, adresse = null, alleZeigen = false } = {}) {
   const { sd = {}, namen = null, abwesenheiten = null, verfuegbar = () => "", qualis = [],
-    schulungen = null } = ctx;
+    schulungen = null, gesperrt = null } = ctx;
   const E = weekEinsaetze(week);
   const busy = new Set(E.filter((x) => x.tag === tag).map((x) => x.name));
   const datum = week && week.monday ? dayDate(week.monday, tag) : null;
@@ -193,6 +207,9 @@ export function freieKandidaten(week, tag, ctx = {}, { funktion = null, adresse 
       // Wortlaut 25.07 : en formation, il n'est PAS programmable. C'est une
       // exclusion dure, au même titre qu'un congé — l'homme est ailleurs.
       && !(schulungen && datum && inSchulung(schulungen, maIdVon(sd, n), datum))
+      // Documents : le même verrou que `setP`. Proposer quelqu'un que
+      // l'écriture refuse n'est pas une suggestion, c'est un piège.
+      && !(gesperrt && gesperrt(n, funktion))
       && verfuegbar(n) !== "nein");
 
   // Wortlaut (30) : « les noms proposés doivent être CEUX QUI MATCHENT avec la

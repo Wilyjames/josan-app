@@ -373,6 +373,15 @@ const kv = {
         + " Bitte Tankbeleg einreichen.",
       ziel: { tab: "antr" } });
     await meldeUeberwachung(a, betrag);
+    // JOSAN-P1-021 — l'ACCEPTATION non plus n'entrait pas au Verlauf. C'est
+    // pourtant elle qui libère l'argent : montant accordé, versement,
+    // compensation d'un solde négatif. Le §1 la nomme parmi « les validations,
+    // confirmations, annulations, refus et changements de statut ».
+    await logEreignis({ domaene: "kraftstoff", aktion: "anfrage_angenommen",
+      akteur: bearbeiter || "Kraftstoff", ref: anfrageId,
+      details: { vorher: "eingereicht", nachher: "angenommen", maId: a.maId,
+        betragBeantragt: a.betrag ?? null, betragFreigegeben: betrag,
+        auszahlung, aufrechnung, notiz: clean(notiz) } });
     return { anfrageId, transaktionId: tx.id, tankbelegId: beleg.id,
       betragFreigegeben: betrag, auszahlung, aufrechnung };
   },
@@ -462,6 +471,17 @@ const kv = {
     });
     await melde({ an: "ma:" + a.maId, typ: "kraftstoff_anfrage_abgelehnt", prioritaet: "wichtig",
       titel: "Kraftstoff-Anfrage abgelehnt", text: `Grund: ${clean(grund)}`, ziel: { tab: "antr" } });
+    // AUDIT 06.08 (JOSAN-P1-021) — le REFUS n'était daté nulle part. Le §1
+    // exige, dans TOUS les modules, un Verlauf portant « date complète, heure,
+    // utilisateur, ancien et nouveau statut, motif » pour « les validations,
+    // confirmations, annulations, REFUS et changements de statut ».
+    // Le Mitarbeiter recevait la cloche ; l'entreprise, elle, n'avait aucune
+    // trace de qui avait refusé, ni quand. Un refus qu'on ne peut pas dater
+    // ne se défend pas.
+    await logEreignis({ domaene: "kraftstoff", aktion: "anfrage_abgelehnt",
+      akteur: bearbeiter || "Kraftstoff", ref: anfrageId,
+      details: { vorher: "eingereicht", nachher: "abgelehnt", grund: clean(grund),
+        maId: a.maId, betragBeantragt: a.betrag ?? null } });
     return { anfrageId, status: "abgelehnt" };
   },
 

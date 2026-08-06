@@ -1745,7 +1745,11 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     return dd&&m?(((verf||{})[m.id]||{})[isoDay(dd)]||""):"";};
   const assistCtx=(dd)=>({stammdaten:data.stammdaten,sd:data.stammdaten,noten,
     monatsMinuten:monthH,wochenMinuten:weekH,qualis,arbzg,namen:maNames,abwesenheiten:abs,
-    verfuegbar:(n)=>verfAmTag(n,dd)});
+    verfuegbar:(n)=>verfAmTag(n,dd),
+    // JOSAN-P1-022 : le MÊME verrou que `setP`. Sans lui, l'Assistent classait
+    // n° 1 un Mitarbeiter bloqué par ses documents, et le clic suivant se
+    // faisait refuser. La machine se contredisait à un clic d'intervalle.
+    gesperrt:(n,fn)=>!!planbarGrund(n,fn)});
   // Wortlaut (30) : l'assistant doit proposer ceux qui MATCHENT avec la
   // fonction voulue. Encore faut-il savoir laquelle : c'est celle du premier
   // poste ouvert du jour — exactement celui que « 1-Klick einplanen » remplira.
