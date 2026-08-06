@@ -212,7 +212,15 @@ export function dokumenteVon(maDokumente, dokumentTypen, mitarbeiterId, now = ne
         ...d,
         typName: (t && t.name) || "?",
         kategorie: t && t.kategorie,
-        istVoraussetzung: !!(t && (t.voraussetzungFuerFunktionen || []).length),
+        // AUDIT 06.08 (JOSAN-P1-035) — ce champ RECALCULAIT la règle à la main
+        // et ratait donc `pflicht`, introduit par le n°75 : « les document type
+        // ne doivent pas etre je funktion .. si les voraussetzung ne sont pas
+        // respecter c est tout les fonctions qui sont bloque ». Un type coché
+        // Pflicht mais sans liste de fonctions s'affichait comme un document
+        // ordinaire dans le dossier du Mitarbeiter — alors que `maPlanbar` le
+        // bloquait bel et bien. L'écran disait « facultatif », l'app disait non.
+        // On lit désormais la règle canonique, celle que la planification lit.
+        istVoraussetzung: istVoraussetzung(t),
         status: dokumentStatus(d.ablaufAm, t && t.warnungTage, now),
         tage: tageBis(d.ablaufAm, now),
       };

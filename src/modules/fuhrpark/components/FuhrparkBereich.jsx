@@ -849,6 +849,17 @@ function EreignisseTab({ fp, toast }) {
   };
   // ---- Wortlaut 23.07 : cycle Panne (schätzen → Rechnung an Leitung) ----
   const [schaetzung, setSchaetzung] = useState({});
+  // AUDIT 06.08 (JOSAN-P1-038) — la facture de reparation etait ATTACHEE et son
+  // nom s'affichait sur le bouton, mais rien ne permettait de L'OUVRIR. Le
+  // Wortlaut 23.07 (4) dit que le Fuhrpark « soumet la facture au leitung » :
+  // une facture qu'on soumet doit pouvoir etre LUE par celui a qui on la
+  // soumet. Le bouton ne servait qu'a la remplacer.
+  const [rgVorschau, setRgVorschau] = useState(null);
+  const rechnungOeffnen = async (e) => {
+    const f = await getFile(e.rechnungDateiId);
+    if (f && f.data) setRgVorschau({ ...f, name: e.rechnungDateiName || "Rechnung" });
+    else toast && toast(tt("Datei nicht gefunden"), "err");
+  };
   const panneAktion = async (id, patch) => {
     try { await fp.panneStatusSetzen({ id, ...patch });
       toast && toast("✓ " + (patch.panneStatus === "an_leitung" ? tt("Rechnung an die Leitung gesendet — sie wurde benachrichtigt") : tt("Gespeichert")));
@@ -949,9 +960,14 @@ function EreignisseTab({ fp, toast }) {
                         💶 {tt("Kosten schätzen")}</button></>}
                     {e.panneStatus === "geschaetzt" && <>
                       <button className="btn-ghost sm" disabled={busy} onClick={() => rechnungAnhaengen(e)}>📎 {e.rechnungDateiName || tt("Rechnung anhängen")}</button>
+                      {e.rechnungDateiId &&
+                        <button className="linkbtn no-print" onClick={() => rechnungOeffnen(e)}>👁 {tt("Öffnen")}</button>}
                       <button className="btn-prim fp-einst-btn" onClick={() => panneAktion(e.id, { panneStatus: "an_leitung" })}>
                         ➡ {tt("Rechnung an die Leitung senden")}</button></>}
-                    {e.panneStatus === "an_leitung" && <button className="btn-ghost sm" onClick={() => panneAktion(e.id, { panneStatus: "erledigt" })}>✓ {tt("Erledigt")}</button>}
+                    {e.panneStatus === "an_leitung" && <>
+                      {e.rechnungDateiId &&
+                        <button className="linkbtn no-print" onClick={() => rechnungOeffnen(e)}>👁 {tt("Rechnung ansehen")}</button>}
+                      <button className="btn-ghost sm" onClick={() => panneAktion(e.id, { panneStatus: "erledigt" })}>✓ {tt("Erledigt")}</button></>}
                   </div>);
                 })()}
               </div>
@@ -959,6 +975,7 @@ function EreignisseTab({ fp, toast }) {
           })}
         </div>
       </div>
+      {rgVorschau && <DateiVorschau file={rgVorschau} onClose={() => setRgVorschau(null)} />}
     </section>
   );
 }

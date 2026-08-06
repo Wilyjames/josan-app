@@ -201,7 +201,20 @@ const kv = {
     const zuordnungen = zuordnungMitPeriode(S.zuordnungen,
       { id: uid(), fahrzeugId, mitarbeiterId, mitarbeiterName: mitarbeiterName || null,
         von: vonIso, bis: bisIso, ...herkunftFelder(akteur) });
-    await meldeZuordnung({ fahrzeug: f, mitarbeiterId, alterMaId: null, akteur, von: vonIso, bis: bisIso });
+    // AUDIT 06.08 (JOSAN-P1-037) — `alterMaId` était passé à `null` EN DUR.
+    // `zuordnen` (l. 173), lui, passe bien `f.mitarbeiterId`. Le conducteur
+    // précédent n'était donc jamais prévenu quand l'affectation se faisait PAR
+    // PÉRIODE — c'est-à-dire par le mécanisme que le §126 réclame justement
+    // (« le zuordnung des voiture doit etre fait ds une perode precise
+    // parceque les conducteurs de voitures changent rapidement »).
+    // Le commentaire de `meldeZuordnung` dit pourquoi cela compte : « sinon il
+    // reste comptable d'un véhicule qu'il a rendu ».
+    // Seule une période OUVERTE déplace le conducteur courant (voir plus bas) :
+    // une période bornée est de l'historique, elle ne retire la voiture à
+    // personne — on ne prévient donc que dans le premier cas.
+    await meldeZuordnung({ fahrzeug: f, mitarbeiterId,
+      alterMaId: bisIso ? null : (f.mitarbeiterId || null),
+      akteur, von: vonIso, bis: bisIso });
     // Nur eine OFFENE Periode (bis leer) verschiebt den aktuellen Fahrer.
     const fahrzeuge = bisIso ? S.fahrzeuge
       : S.fahrzeuge.map((x) => x.id === fahrzeugId ? { ...x, mitarbeiterId: mitarbeiterId || null } : x);

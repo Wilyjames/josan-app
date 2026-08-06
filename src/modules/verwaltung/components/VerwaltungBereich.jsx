@@ -684,7 +684,16 @@ function UrlaubTab({ vw, mitarbeiter, toast }) {
             <tbody>
               {mitarbeiter.map((m) => {
                 const k = vw.urlaubKonto[m.id] || {};
-                const rest = urlaubRest(k);
+                // AUDIT 06.08 (JOSAN-P1-036) — `urlaubRest` sans son 3e argument
+                // suppose un Anspruch de ZÉRO. Or le n°64.2 dit que le droit se
+                // DÉRIVE du contrat (Vollzeit 24 · Teilzeit 12) tant que personne
+                // n'a saisi de valeur à la main. Résultat : pour un salarié dont
+                // le compte n'a jamais été ouvert, le tableau général affichait un
+                // reste NÉGATIF — « −5 » pour cinq jours approuvés — pendant que
+                // la fiche individuelle, elle, passait bien le standard et disait
+                // « 19 ». Deux écrans, deux vérités, sur un droit du salarié.
+                // Résidu du n°64 : un site d'appel avait été corrigé, pas l'autre.
+                const rest = urlaubRest(k, now, urlaubsAnspruchStandard(m));
                 const uebGueltig = uebertragGueltig(k, now);
                 const inEdit = edit === m.id;
                 return (
