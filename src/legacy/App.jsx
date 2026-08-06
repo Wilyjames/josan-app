@@ -3806,7 +3806,7 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
           <td className="mono">{v.tag||tt(v.quelle||"Planung")}</td>
           <td>{v.dtag!=null?tt(DAYS_S[v.dtag]):tt(v.quelle==="audit"?"Audit":"QR")}{v.date?" "+dateLabel(v.date):""}{v.ts&&v.dtag==null?<div className="fns">{new Date(v.ts).toLocaleTimeString(activeLocale(),{hour:"2-digit",minute:"2-digit"})}</div>:null}{statusWirkung(v.dayStatus).zaehlt===false&&v.dayStatus?<span className="wchip red" style={{marginLeft:6}}>{tt(v.dayStatus)}</span>:null}</td>
           <td><b>{tt(v.aktion||"Planung")}</b>{v.wer?<div className="fns">{v.wer}</div>:null}</td>
-          <td className="b">{v.baustelle}</td><td>{v.name}</td><td className="r">{v.menge||"–"}</td>
+          <td className="b">{v.baustelle}</td><td>{v.name}</td><td className="r">{v.menge?(v.menge+(v.einheit?" "+v.einheit:"")):"–"}</td>
           <td>{tt(v.status||"–")}</td><td className="fns">{v.standort||"–"}</td>
           <td className="fns">{v.zustand?<b>{tt(v.zustand)}</b>:null}{v.notiz?` · ${v.notiz}`:""}{v.pruefer?<div>{tt("Prüfer")}: <b>{v.pruefer}</b></div>:null}{v.pruefNotiz?<div>{v.pruefNotiz}</div>:null}{v.dokumentation?<div>{tt(v.dokumentation)}</div>:null}{v.fotoId?<button className="linkbtn no-print" onClick={()=>openMaterialDokument(v)}>📎 {tt("Foto öffnen")}</button>:null}</td></tr>))}
         </tbody></table></div>:<Empty>{tt("Nichts gefunden.")}</Empty>}

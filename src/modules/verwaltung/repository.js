@@ -130,11 +130,24 @@ const kv = {
     // Bloc 9 : la Verwaltung peut contrôler EN sauvegardant (checkbox
     // « geprüft ») — sinon le document reste « noch nicht kontrolliert »
     // et BLOQUE la planification jusqu'au contrôle.
-    const pruefung = dok.pruefung && ["geprueft", "unklar", "ungueltig"].includes(dok.pruefung.status)
-      ? { status: dok.pruefung.status, wer: clean(dok.pruefung.wer) || null,
-          am: new Date().toISOString(), notiz: clean(dok.pruefung.notiz) || null }
-      : undefined;
     const alt = dok.id && S.maDokumente.find((d) => d.id === dok.id);
+    // AUDIT 06.08 (JOSAN-P1-025) — `am` était horodaté à MAINTENANT à chaque
+    // enregistrement. Renouveler l'échéance d'un document (le geste courant :
+    // le BÜP a été refait, on saisit la nouvelle date) réécrivait donc sa date
+    // de contrôle à aujourd'hui, sous le nom de celui qui l'avait contrôlé
+    // des semaines plus tôt. Le Bloc 9 exige « personne ayant vérifié ; DATE DE
+    // VÉRIFICATION » — une date qui bouge sans vérification ne documente rien,
+    // elle maquille. On ne réhorodate donc que si le CONTRÔLE change vraiment.
+    const pruefung = dok.pruefung && ["geprueft", "unklar", "ungueltig"].includes(dok.pruefung.status)
+      ? (() => {
+        const a = (alt && alt.pruefung) || null;
+        const wer = clean(dok.pruefung.wer) || null;
+        const unveraendert = a && a.status === dok.pruefung.status && (a.wer || null) === wer && a.am;
+        return { status: dok.pruefung.status, wer,
+          am: unveraendert ? a.am : new Date().toISOString(),
+          notiz: clean(dok.pruefung.notiz) || null };
+      })()
+      : undefined;
     const neu = alt
       ? { ...alt, ...felder, ...(pruefung ? { pruefung } : {}) }
       : { id: dok.id || uid(), ...felder, ...(pruefung ? { pruefung } : {}),
@@ -268,7 +281,19 @@ const kv = {
     const fehler = urlaubFehler(konto);
     if (fehler) throw new Error(fehler);
     const S = norm(await sGet(VERWALTUNG_KEY, null));
+    // AUDIT 06.08 (JOSAN-P1-026) — ce bloc reconstruisait le compte À NEUF avec
+    // quatre champs, et EFFAÇAIT donc `gebuchteAntraege` : le registre de quels
+    // Anträge ont déjà été décomptés, et de combien de jours chacun.
+    // Le n°64.2 invite pourtant explicitement la Verwaltung à ajuster
+    // l'Anspruch à la main. Après cet ajustement, le storno d'un congé approuvé
+    // ne retrouvait plus son entrée et rendait **0 jour** : le salarié perdait
+    // des congés qu'il n'avait pas pris. Silencieusement, comme toujours —
+    // « pas d'entrée » est indiscernable de « rien à rendre ».
+    // On PART donc de l'existant : la saisie corrige les chiffres, elle
+    // n'efface pas l'histoire.
+    const bisher = (S.urlaubKonto || {})[maId] || {};
     const k = {
+      ...bisher,
       anspruch: konto.anspruch == null || konto.anspruch === "" ? 0 : +konto.anspruch,
       genommen: konto.genommen == null || konto.genommen === "" ? 0 : +konto.genommen,
       uebertrag: konto.uebertrag == null || konto.uebertrag === "" ? 0 : +konto.uebertrag,

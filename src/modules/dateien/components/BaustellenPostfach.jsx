@@ -636,7 +636,7 @@ export default function BaustellenPostfach(props) {
                 <thead><tr><th>{tt("Tag")}</th><th>{tt("Material")}</th><th className="r">{tt("Menge")}</th><th>{tt("Status")}</th><th>{tt("Standort")}</th></tr></thead>
                 <tbody>{material.map((m, i) => (
                   <tr key={i}><td className="b">{tt(DAYS_S[m.d])} {m.dd ? dateLabel(m.dd) : ""}</td>
-                    <td>{m.name || "—"}</td><td className="r mono">{m.menge || "—"}</td>
+                    <td>{m.name || "—"}</td><td className="r mono">{m.menge ? (m.menge + (m.einheit ? " " + m.einheit : "")) : "—"}</td>
                     <td className="fns">{m.status || "—"}</td><td className="fns">{m.standort || "—"}</td></tr>))}</tbody></table></div>
             : <div className="fns">{tt("Kein Material geplant.")}</div>}
         </Sec>

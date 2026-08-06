@@ -136,7 +136,11 @@ export function materialVerlauf(weeks, { inventar = [], bewegungen = [], rueckga
           wi, bi, mi, tag: w.tag, monday: revDate(w.monday), baustelle: title,
           dtag, date, dateIso: date ? isoDay(date) : null,
           artikelId: m.artikelId || ableitung.artikelId || null,
-          name: m.name || "", menge: m.menge,
+          // AUDIT 06.08 (JOSAN-P1-027) — n°109(b) : « chaque ligne de materiel
+          // porte son UNITE a cote de la Menge et s'affiche PARTOUT ou la Menge
+          // se montre ». L'unite est saisie et serialisee, mais elle s'arretait
+          // au Kasten : le Materialwirt lisait « 250 » sans savoir 250 quoi.
+          name: m.name || "", menge: m.menge, einheit: clean(m.einheit) || "",
           status: m.status || ableitung.status,
           statusAutomatisch: ableitung.status,
           standort: m.standort || ableitung.standort,

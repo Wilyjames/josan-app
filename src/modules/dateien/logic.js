@@ -203,7 +203,9 @@ export function postfachMaterial(week, bi) {
     .filter((m) => m && (clean(m.name) || clean(m.menge) || clean(m.status)))
     .map((m) => ({
       d: +m.tag || 0, dd: dayDate(week.monday, +m.tag || 0),
-      name: m.name || "", menge: m.menge || "", status: m.status || "", standort: m.standort || "",
+      // JOSAN-P1-027 : l'unite accompagne la Menge partout — ici aussi.
+      name: m.name || "", menge: m.menge || "", einheit: clean(m.einheit) || "",
+      status: m.status || "", standort: m.standort || "",
     }))
     .sort((a, b2) => (a.d - b2.d) || String(a.name).localeCompare(String(b2.name)));
 }
