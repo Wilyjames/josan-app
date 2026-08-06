@@ -88,7 +88,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
         baustellenAdr: baustellenAdr[gewaehlt] || gewaehlt,
         eintraege: eintraegeBs, mitarbeiter, unterkuenfte, fuehrerscheine,
         zuordnungen, fahrzeuge, fahrten, regeln, dist,
-        sperreFn: fahrzeugNutzungssperre });
+        sperreFn: fahrzeugNutzungssperre, fruehereFahrgemeinschaften: fahrgemeinschaften });
       // §5/§19.3 : une adresse ENREGISTRÉE mais non géocodable est aussi un
       // « Adresse prüfen » — nominatif, persistant, notifié à la Verwaltung.
       const ungeo = [];

@@ -320,7 +320,13 @@ const _fahrgemeinschaften = {
     const alt = await _fahrgemeinschaften.liste();
     // Règles 9/10 : personne dans deux FG confirmées de la même journée.
     pruefeKollision(alt, fg, null);
+    // §12 : le dossier VALIDÉ ne transporte AUCUNE adresse privée — le
+    // Treffpunkt suffit à tous. Seule la source du départ (wohnort/
+    // unterkunft) et le détour restent, pour la Statistik.
+    const ohneAdresse = (p) => { const { start, ...rest } = p || {}; void start; return rest; };
     const neu = { ...fg, id: rid(), status: "Bestätigt",
+      fahrer: ohneAdresse(fg.fahrer),
+      mitfahrer: (fg.mitfahrer || []).map(ohneAdresse),
       quelleVorschlagId: fg.id || null, bestaetigtVon: akteur || null,
       durchgefuehrt: false, ts: new Date().toISOString() };
     delete neu.hinweis;

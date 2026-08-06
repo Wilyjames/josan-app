@@ -210,6 +210,13 @@ describe("revue 07.08 — repository", () => {
     expect(p2.id).toBe(p1.id);
     expect(await fgProblemRepository.liste()).toHaveLength(1);
   });
+  it("§12 : le dossier VALIDÉ ne transporte aucune adresse privée", async () => {
+    const fg = await fahrgemeinschaftenRepository.bestaetigen(VORSCHLAG(), "EL");
+    expect(fg.fahrer.start).toBeUndefined();
+    expect(fg.mitfahrer.every((m) => m.start === undefined)).toBe(true);
+    expect(fg.fahrer.startQuelle, "la source du départ reste, pour la Statistik").toBe("wohnort");
+  });
+
   it("§22 : le Mitarbeiter confirme la réception — horodaté", async () => {
     const fg = await fahrgemeinschaftenRepository.bestaetigen(VORSCHLAG(), "EL");
     await fahrgemeinschaftenRepository.empfangBestaetigen(fg.id, { maId: "ma-b", name: "Bruno" }, "Bruno");

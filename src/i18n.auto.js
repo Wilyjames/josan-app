@@ -3325,6 +3325,8 @@ export default {
   "Bestätigt — gute Fahrt!": "Confirmé — bonne route !",
   "Gemeldet — die Einsatzleitung organisiert neu": "Signalé — la direction des opérations réorganise",
   "Adresse nicht auffindbar — Adresse prüfen": "Adresse introuvable — vérifier l adresse",
+  "FAHRGEMEINSCHAFT WIDERSPRICHT ANFRAGEN": "COVOITURAGE CONTREDIT LES DEMANDES",
+ "häufiger Fahrerwechsel": "changement fréquent de conducteur",
  },
   "en": {
     "EINE Quelle: NZ, SZ und FZ sind die Zuschlag-Regeln selbst — sie gelten für den LOHN und den NACHWEIS zugleich. ÜZ gilt nur für den Nachweis (Überzeit folgt dem AZK-Regime). Leeres Feld = Standard der Regel.": "ONE source: NZ, SZ and FZ are the surcharge rules themselves — they apply to PAYROLL and the NACHWEIS alike. UZ applies only to the Nachweis (overtime follows the AZK regime). Empty field = rule default.",
@@ -6651,6 +6653,8 @@ export default {
   "Bestätigt — gute Fahrt!": "Confirmed — safe travels!",
   "Gemeldet — die Einsatzleitung organisiert neu": "Reported — operations management reorganizes",
   "Adresse nicht auffindbar — Adresse prüfen": "Address not found — check address",
+  "FAHRGEMEINSCHAFT WIDERSPRICHT ANFRAGEN": "CARPOOL CONTRADICTS REQUESTS",
+ "häufiger Fahrerwechsel": "frequent driver change",
  },
   "tr": {
     "EINE Quelle: NZ, SZ und FZ sind die Zuschlag-Regeln selbst — sie gelten für den LOHN und den NACHWEIS zugleich. ÜZ gilt nur für den Nachweis (Überzeit folgt dem AZK-Regime). Leeres Feld = Standard der Regel.": "TEK kaynak: NZ, SZ ve FZ zam kurallarinin kendisidir — hem BORDRO hem NACHWEIS icin gecerlidir. UZ yalnizca Nachweis icindir (fazla mesai AZK rejimini izler). Bos alan = kural varsayilani.",
@@ -9977,6 +9981,8 @@ export default {
   "Bestätigt — gute Fahrt!": "Onaylandı — iyi yolculuklar!",
   "Gemeldet — die Einsatzleitung organisiert neu": "Bildirildi — operasyon yönetimi yeniden düzenler",
   "Adresse nicht auffindbar — Adresse prüfen": "Adres bulunamadı — adresi kontrol et",
+  "FAHRGEMEINSCHAFT WIDERSPRICHT ANFRAGEN": "ARAÇ PAYLAŞIMI TALEPLERLE ÇELİŞİYOR",
+ "häufiger Fahrerwechsel": "sık sürücü değişimi",
  },
   "pl": {
     "EINE Quelle: NZ, SZ und FZ sind die Zuschlag-Regeln selbst — sie gelten für den LOHN und den NACHWEIS zugleich. ÜZ gilt nur für den Nachweis (Überzeit folgt dem AZK-Regime). Leeres Feld = Standard der Regel.": "JEDNO zrodlo: NZ, SZ i FZ to same reguly dodatkow — obowiazuja dla PLAC i NACHWEIS jednoczesnie. UZ dotyczy tylko Nachweis (nadgodziny ida za rezimem AZK). Puste pole = standard reguly.",
@@ -13303,6 +13309,8 @@ export default {
   "Bestätigt — gute Fahrt!": "Potwierdzono — szerokiej drogi!",
   "Gemeldet — die Einsatzleitung organisiert neu": "Zgłoszono — kierownictwo organizuje na nowo",
   "Adresse nicht auffindbar — Adresse prüfen": "Adres nie znaleziony — sprawdź adres",
+  "FAHRGEMEINSCHAFT WIDERSPRICHT ANFRAGEN": "WSPÓLNY PRZEJAZD SPRZECZNY Z WNIOSKAMI",
+ "häufiger Fahrerwechsel": "częsta zmiana kierowcy",
  },
   "ro": {
     "EINE Quelle: NZ, SZ und FZ sind die Zuschlag-Regeln selbst — sie gelten für den LOHN und den NACHWEIS zugleich. ÜZ gilt nur für den Nachweis (Überzeit folgt dem AZK-Regime). Leeres Feld = Standard der Regel.": "O SINGURA sursa: NZ, SZ si FZ sunt chiar regulile de spor — valabile pentru SALARIU si NACHWEIS deopotriva. UZ e doar pentru Nachweis (orele suplimentare urmeaza regimul AZK). Camp gol = standardul regulii.",
@@ -16629,5 +16637,7 @@ export default {
   "Bestätigt — gute Fahrt!": "Confirmat — drum bun!",
   "Gemeldet — die Einsatzleitung organisiert neu": "Raportat — conducerea reorganizează",
   "Adresse nicht auffindbar — Adresse prüfen": "Adresă negăsită — verificați adresa",
+  "FAHRGEMEINSCHAFT WIDERSPRICHT ANFRAGEN": "CARPOOL CONTRAZICE CERERILE",
+ "häufiger Fahrerwechsel": "schimbare frecventă de șofer",
  }
 };

@@ -560,7 +560,7 @@ export function ersparnisRechnen({ kmReferenz, kmFahrgemeinschaft, regeln } = {}
 // ------------------------------------------------------------
 export function scoreRechnen({ gleicheUnterkunft = false, gleicheZeit = false,
   gleicheZone = false, umweg = null, regeln = null, dienstFahrzeug = false,
-  privatFahrzeug = false, auslastung = null } = {}) {
+  privatFahrzeug = false, auslastung = null, fahrerWechsel = false } = {}) {
   const R = fgRegelnMitStandard(regeln);
   const punkte = [];
   if (gleicheUnterkunft) punkte.push({ p: 40, grund: "gleiche Unterkunft" });
@@ -577,6 +577,8 @@ export function scoreRechnen({ gleicheUnterkunft = false, gleicheZeit = false,
     if (auslastung >= 0.75) punkte.push({ p: 10, grund: "Kapazität gut genutzt" });
     else if (auslastung < 0.4) punkte.push({ p: -5, grund: "Kapazität kaum genutzt" });
   }
+  // §8 : un conducteur qui change sans cesse fatigue l'organisation.
+  if (fahrerWechsel) punkte.push({ p: -8, grund: "häufiger Fahrerwechsel" });
   const summe = punkte.reduce((s, x) => s + x.p, 0);
   const stufe = summe >= 60 ? "Sehr gut geeignet" : summe >= 35 ? "Gut geeignet"
     : summe >= 15 ? "Möglich" : "Zu prüfen";
@@ -598,8 +600,13 @@ export function fgAnalyse({
   datum, baustelle, baustellenAdr = "", eintraege = [], mitarbeiter = [],
   unterkuenfte = [], fuehrerscheine = {}, zuordnungen = [], fahrzeuge = [],
   fahrten = [], startManuell = {}, regeln = null, dist = () => null,
-  sperreFn = null,
+  sperreFn = null, fruehereFahrgemeinschaften = [],
 } = {}) {
+  // §8 « changement fréquent de conducteur » : qui a déjà conduit vers ce
+  // chantier ? Un NOUVEAU conducteur pour une équipe déjà rodée pèse contre.
+  const fruehereFahrer = new Set((fruehereFahrgemeinschaften || [])
+    .filter((f) => f && f.status === "Bestätigt" && norm(f.baustelle) === norm(baustelle) && f.fahrer)
+    .flatMap((f) => [f.fahrer.maId, norm(f.fahrer.name)]).filter(Boolean));
   const R = fgRegelnMitStandard(regeln);
   const leer = { datum, baustelle: clean(baustelle), vorschlaege: [],
     adressePruefen: [], bereitsUnterwegs: [], alleine: [], ohneFahrer: [] };
@@ -783,6 +790,8 @@ export function fgAnalyse({
             ? R1(Math.max(...mitfahrer.map((m) => m.umweg))) : null,
           regeln: R, dienstFahrzeug: kand.art === "dienst", privatFahrzeug: kand.art === "privat",
           auslastung: kand.plaetze > 0 ? mitfahrer.length / kand.plaetze : null,
+          fahrerWechsel: fruehereFahrer.size > 0
+            && !fruehereFahrer.has(fahrer.maId) && !fruehereFahrer.has(norm(fahrer.name)),
         });
         restliste = restliste.filter((p) => !genommen.has(p));
         vorschlaege.push({

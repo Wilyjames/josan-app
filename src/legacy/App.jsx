@@ -55,7 +55,7 @@ import { seedeDemoVerwaltung, useVerwaltung, maPlanbar, nichtPlanbar, funktionen
 // Cahier §9 (Bloc 3) : les deux modules qui n'existaient pas.
 import { unterkunftRepository, UNTERKUNFT_QK, maUnterkunftAm, maBedarfStufe,
   unterkunftRegelnRepository, unterkunftProblemMelden, REGELN_STANDARD } from "../modules/unterkunft/index.js";
-import { fahrgemeinschaftenRepository, fgProblemRepository, fgVorschlagRepository, maFgStatusAm } from "../modules/fahrgemeinschaft/index.js";
+import { fahrgemeinschaftenRepository, fgProblemRepository, fgVorschlagRepository, maFgStatusAm, kraftstoffKonflikte } from "../modules/fahrgemeinschaft/index.js";
 // n°92 : la démo respecte TOUTES les fonctionnalités — seeds des modules
 // qui restaient vides au banc (Unterkunft, Fahrgemeinschaft, Büro, LN-Klärung).
 import { seedeDemoUnterkunft } from "../modules/unterkunft/repository.js";
@@ -3554,6 +3554,21 @@ function KraftstoffFuelView(props){
   const tbZuordnungQ=useQuery({queryKey:TANKBELEG_ZUORDNUNG_QK,queryFn:()=>lnManagementRepository.tankbelegZuordnungList(),enabled:kann});
   const weeksAlle=props.data&&props.data.weeks;
   const kaesten=useMemo(()=>baustellenkaesten(weeksAlle),[weeksAlle]);
+  // Konzept FG §16 : le Kraftstoff-Manager VOIT lui-même les équipes
+  // validées à N véhicules qui déposent plus de N demandes — sans attendre
+  // que l'Einsatzleitung ouvre son propre écran.
+  const fgKfQ=useQuery({queryKey:["fahrgemeinschaft","bestaetigt"],queryFn:()=>fahrgemeinschaftenRepository.liste(),enabled:kann});
+  const fgKonflikte=useMemo(()=>{
+    const anfragen=(lt.anfragen||[])
+      .filter(a=>!["abgelehnt","storniert"].includes(String(a&&a.status||"").toLowerCase()))
+      .map(a=>{const si=a.schichtInfo||{};let tag=null;
+        if(a.schichtId){const[wTag,,tIdx]=String(a.schichtId).split("_");
+          const w=(weeksAlle||[]).find(x=>x.tag===wTag);
+          const d=w?dayDate(w.monday,+tIdx):null;tag=d?isoDay(d):null;}
+        return{maId:a.maId,name:a.name,datum:tag,baustelle:si.baustelle||""};})
+      .filter(a=>a.datum&&a.baustelle);
+    return kraftstoffKonflikte(fgKfQ.data||[],anfragen);
+  },[lt.anfragen,weeksAlle,fgKfQ.data]);
   if(!kann)return<KraftstoffView {...props}/>;
   const wer=(dispoProfiles&&account&&(dispoProfiles[emLow(account.email)]||{}).name)||tt(DROLE_LABEL[drole]||"Kraftstoff");
   const tbZuordnen=async(belegId,baustelleKey,baustelle,note)=>{
@@ -3576,6 +3591,13 @@ function KraftstoffFuelView(props){
           Fuhrpark n'est PLUS ici — il vit dans le profil Fuhrpark (drole fuhrpark). */}
       <button className={seg==="v1"?"on":""} onClick={()=>setSeg("v1")}>📊 {tt("Auswertung (Wochen-Tabelle)")}</button>
     </div>
+    {seg==="leitstand"&&fgKonflikte.length>0&&<section className="sec">
+      <div className="sec-h"><span className="sec-n">🚗</span>
+        <span className="sec-t">{tt("FAHRGEMEINSCHAFT WIDERSPRICHT ANFRAGEN")} ({fgKonflikte.length})</span></div>
+      <div className="sec-b">{fgKonflikte.map((k,i)=>(
+        <div key={i} className="drow"><span className="wchip red">⛽</span>
+          <span className="grow">{k.text}</span></div>))}</div>
+    </section>}
     {seg==="leitstand"&&<KraftstoffLeitstand wer={wer} drole={drole} toast={props.toast} weeks={props.data.weeks}
       preisEurL={+((props.data.stammdaten||{}).preis)||null}
       kaesten={kaesten} zuordnung={tbZuordnungQ.data||{}} onZuordnen={tbZuordnen} onAufheben={tbAufheben}/>}
