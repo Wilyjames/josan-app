@@ -8,12 +8,12 @@
 
 | | |
 |---|---|
-| Date / heure | 06.08.2026, 23h55 |
+| Date / heure | 07.08.2026, 08h50 |
 | Branche | `v2-socle` |
 | Commit de départ | `a4298ff` |
-| Commit courant | `01de68e` — 9 défauts corrigés, testés, déployés |
-| Phase active | **Phase 2 close — les 35 sections du Cahier éprouvées** |
-| Baseline | 2960 tests verts (160 fichiers) · lint vert (exit 0) · build vert |
+| Commit courant | `773f485` — 47 constats traites (audit multi-agents inclus) |
+| Phase active | **AUDIT CLOS — les 41 constats des agents traites, 0 en attente** |
+| Baseline | 3038 tests verts (172 fichiers) · lint 0 · build 0 · deploye |
 
 ## Dernière étape terminée
 
