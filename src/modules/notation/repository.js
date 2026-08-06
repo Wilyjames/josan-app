@@ -10,7 +10,7 @@ import { queryClient } from "../../data/queryClient.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { clean } from "../../lib/format.js";
 import {
-  stellungnahmeFehler, verursacherEreignis, puenktlichkeitDelta,
+  stellungnahmeFehler, verursacherEreignis, puenktlichkeitDelta, SCHULD_STATUS,
 } from "./logic.js";
 
 export const NOTATION_KEY = "state:notation";
@@ -103,17 +103,22 @@ const kv = {
       erstelltVon: s.erstelltVon || null,
     };
     const alt = s.id && S.stellungnahmen.find((x) => x.id === s.id);
+    // DÉCISION 08.08.2026 : nommer quelqu'un n'abaisse plus sa note. On ne
+    // garde que les décisions DÉJÀ prises, pour les gens encore nommés ;
+    // retirer quelqu'un de la liste efface sa décision — et son malus.
+    const alteSchuld = (alt && alt.schuldfrage) || {};
+    const schuldfrage = {};
+    for (const maId of felder.verursacher)
+      if (alteSchuld[maId]) schuldfrage[maId] = alteSchuld[maId];
     const neu = alt
-      ? { ...alt, ...felder, updatedAt: jetzt() }
-      : { id: s.id || uid(), ...felder, createdAt: jetzt(), updatedAt: jetzt() };
+      ? { ...alt, ...felder, schuldfrage, updatedAt: jetzt() }
+      : { id: s.id || uid(), ...felder, schuldfrage, createdAt: jetzt(), updatedAt: jetzt() };
     let S2 = { ...S, stellungnahmen: alt ? S.stellungnahmen.map((x) => x.id === neu.id ? neu : x) : [...S.stellungnahmen, neu] };
-    // Nouveaux Verursacher (par rapport à l'ancien) → événements négatifs.
-    const alteV = new Set((alt && alt.verursacher) || []);
-    for (const maId of neu.verursacher) {
-      if (alteV.has(maId)) continue;
-      const ev = verursacherEreignis(maId, neu.id);
-      S2 = { ...S2, bewertungEreignisse: [...S2.bewertungEreignisse, { id: uid(), ...ev, erstelltVon: neu.erstelltVon || null, createdAt: jetzt() }] };
-    }
+    // Les malus des Mitarbeiter retirés de la liste tombent avec eux : la
+    // note ne doit pas rester punie pour une mise en cause abandonnée.
+    const nochGenannt = new Set(neu.verursacher);
+    S2 = { ...S2, bewertungEreignisse: S2.bewertungEreignisse.filter((e) =>
+      !(e.quelle === "stellungnahme" && e.refId === neu.id && !nochGenannt.has(e.mitarbeiterId))) };
     await sSet(NOTATION_KEY, S2);
     // AUDIT 24.07 : une Stellungnahme demandée à un Mitarbeiter ne lui était
     // signalée par RIEN — donc jamais répondue, et sa note en pâtissait sans
@@ -145,9 +150,64 @@ const kv = {
     return neu;
   },
 
+  /**
+   * LA SCHULDFRAGE se tranche à la main (décision 08.08.2026). Seule cette
+   * action fait bouger la note, et elle est réversible : revenir sur
+   * « verschuldet » retire le malus. Rien de tout cela n'est montré au
+   * Mitarbeiter (Wortlaut 32 : la note reste interne).
+   */
+  async schuldEntscheiden({ id, mitarbeiterId, entscheidung, begruendung, entschiedenVon }) {
+    if (!mitarbeiterId) throw new Error("Mitarbeiter fehlt");
+    if (!SCHULD_STATUS.includes(entscheidung)) throw new Error("Unbekannte Entscheidung");
+    const S = norm(await sGet(NOTATION_KEY, null));
+    const s = S.stellungnahmen.find((x) => x.id === id);
+    if (!s) throw new Error("Stellungnahme nicht gefunden");
+    if (!(s.verursacher || []).includes(mitarbeiterId))
+      throw new Error("Mitarbeiter ist in dieser Stellungnahme nicht genannt");
+
+    const neu = { ...s, updatedAt: jetzt(), schuldfrage: { ...(s.schuldfrage || {}),
+      [mitarbeiterId]: { status: entscheidung, begruendung: clean(begruendung) || null,
+        entschiedenVon: entschiedenVon || null, entschiedenAm: jetzt() } } };
+
+    // La note suit la décision — une seule fois, et jamais en double.
+    const ohneMalus = S.bewertungEreignisse.filter((e) =>
+      !(e.quelle === "stellungnahme" && e.refId === id && e.mitarbeiterId === mitarbeiterId));
+    const bewertungEreignisse = entscheidung === "verschuldet"
+      ? [...ohneMalus, { id: uid(), ...verursacherEreignis(mitarbeiterId, id),
+        erstelltVon: entschiedenVon || null, createdAt: jetzt() }]
+      : ohneMalus;
+
+    await sSet(NOTATION_KEY, { ...S,
+      stellungnahmen: S.stellungnahmen.map((x) => x.id === id ? neu : x),
+      bewertungEreignisse });
+
+    // Le Mitarbeiter apprend l'issue — jamais le chiffre.
+    if (entscheidung !== "offen") {
+      try {
+        await notificationsRepository.sende({
+          an: "ma:" + mitarbeiterId, typ: "stellungnahme_entschieden",
+          prioritaet: entscheidung === "verschuldet" ? "wichtig" : "info",
+          id: "stellungnahme-entschieden:" + id + ":" + mitarbeiterId,
+          titel: "Stellungnahme abgeschlossen",
+          text: `${neu.betreff}${neu.baustelle ? " · " + neu.baustelle : ""} — `
+            + (entscheidung === "kein_verschulden"
+              ? "es wurde kein Verschulden festgestellt."
+              : "die Sache wurde abschließend bewertet."),
+          ziel: { tab: "antr" },
+        });
+      } catch (e) { console.warn("[notation] notification", e); }
+    }
+    return neu;
+  },
+
   async stellungnahmeLoeschen(id) {
     const S = norm(await sGet(NOTATION_KEY, null));
-    await sSet(NOTATION_KEY, { ...S, stellungnahmen: S.stellungnahmen.filter((x) => x.id !== id) });
+    // Supprimer l'affaire efface le malus qu'elle avait posé : sans cela, la
+    // note restait punie pour une Stellungnahme qui n'existe plus.
+    await sSet(NOTATION_KEY, { ...S,
+      stellungnahmen: S.stellungnahmen.filter((x) => x.id !== id),
+      bewertungEreignisse: S.bewertungEreignisse.filter((e) =>
+        !(e.quelle === "stellungnahme" && e.refId === id)) });
     return { id };
   },
 };
@@ -160,6 +220,7 @@ const _notationRepositoryRoh = {
   async puenktlichkeitBuchen(a) { return kv.puenktlichkeitBuchen(a); },
   async stellungnahmeSpeichern(a) { return kv.stellungnahmeSpeichern(a); },
   async stellungnahmeStatus(a) { return kv.stellungnahmeStatus(a); },
+  async schuldEntscheiden(a) { return kv.schuldEntscheiden(a); },
   async stellungnahmeLoeschen(id) { return kv.stellungnahmeLoeschen(id); },
 };
 // Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin
@@ -199,10 +260,12 @@ export function seedeDemoNotation(mitarbeiter = []) {
     ...komp(daniel, 98, 96),      // ~ gut
     ...komp(teddy, 74, 68),       // ~ mittel
     ...komp(mesut, 60, 55),       // ~ schwach
-    // Verursacher de la Stellungnahme ci-dessous (miroir du trigger).
+    // Mesut : la faute a été TRANCHÉE (verschuldet) — d'où le malus.
+    // Teddy est nommé dans la même affaire, mais rien n'a été décidé : sa
+    // note ne bouge pas, et la question apparaît dans la file de la Dispo.
     { id: "bw-st-mesut", mitarbeiterId: mesut, quelle: "stellungnahme", delta: -5,
       refTabelle: "stellungnahmen", refId: stellungnahmeId,
-      notiz: "Verursacher einer Stellungnahme", erstelltVon: null, createdAt: jetztIso },
+      notiz: "Verschulden festgestellt (Stellungnahme)", erstelltVon: null, createdAt: jetztIso },
   ];
 
   const stellungnahmen = [
@@ -211,7 +274,11 @@ export function seedeDemoNotation(mitarbeiter = []) {
     { id: stellungnahmeId, baustelle: "Kaiserslautern Hbf", schichtRef: null,
       betreff: "Sicherheitsverstoß — Warnkleidung nicht getragen",
       text: "Beim Kontrollgang ohne Warnweste angetroffen; Kunde hat sich beschwert.",
-      status: "offen", verursacher: [mesut], erstelltVon: "einsatzleiter",
+      status: "offen", verursacher: [mesut, teddy].filter(Boolean),
+      schuldfrage: { [mesut]: { status: "verschuldet",
+        begruendung: "Verstoß eingeräumt; Warnweste lag im Fahrzeug.",
+        entschiedenVon: "einsatzleiter", entschiedenAm: jetztIso } },
+      erstelltVon: "einsatzleiter",
       createdAt: jetztIso, updatedAt: jetztIso },
   ];
 

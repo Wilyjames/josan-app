@@ -1426,3 +1426,52 @@ Lohn (automatisch)→Konditionen pour ÜZ/NZ/SZ/FZ % ; →Büro pour Fixgehalt/S
    BLOC 27c (avant le bloc final 28), exécuté à son tour dans la chaîne
    du n°67. Le socle existe déjà (préfixe demo:, modules/demo/global.js)
    — le bloc devra le vérifier module par module et combler les trous.]
+
+« quel est l impact des mitarbeiter surlesquell on a du ecrire les
+stellungsnahme sur le einsatzplannung et les autres module? » — puis, après
+constat que l'impact était quasi nul : « niveau 1..ondoit manuellement
+trancher si c est notre mitarbeiter qui a eu tord et ds ce cas sa note
+diminue »
+
+[→ (117) LA SCHULDFRAGE SE TRANCHE À LA MAIN — ÊTRE NOMMÉ N'EST PAS ÊTRE
+   FAUTIF. Constat du 08.08.2026 : nommer un Verursacher dans une
+   Stellungnahme abaissait AUTOMATIQUEMENT sa note de 5 points, et cette
+   note ne changeait rien nulle part (l'Einsatzplanung ne lit que les
+   documents Verwaltung ; ni la Bereitschaft, ni la Fahrgemeinschaft, ni
+   le Lohn, ni le Material ne la consultent). Deux corrections, décidées
+   par Wilfrid :
+
+   1. LA FAUTE SE DÉCIDE, ELLE NE SE DÉDUIT PAS. Créer une Stellungnahme
+      ne coûte plus un seul point. Pour chaque Mitarbeiter nommé, la
+      Schuldfrage reste OUVERTE jusqu'à ce qu'un humain tranche :
+      « Verschulden festgestellt » (−5, avec motif, auteur et date) ou
+      « kein Verschulden » (rien). La décision est RÉVERSIBLE : la
+      retirer rend les points. Retirer quelqu'un de la liste, ou
+      supprimer l'affaire, efface aussi son malus. Le Mitarbeiter est
+      informé de l'issue — jamais du chiffre (n°32 : la note est
+      interne).
+
+   2. NIVEAU 1 — LE SIGNAL SUIT L'HOMME, PAS LE CHANTIER. Une
+      Stellungnahme ouverte se voit partout où la Disposition planifie
+      ce Mitarbeiter, y compris sur une autre Baustelle, et compte comme
+      un point NON BLOQUANT de la Schicht-Bereitschaft (§3.1). Wilfrid a
+      écarté les niveaux 2 (confirmation exigée pour les fonctions de
+      confiance) et 3 (verrou) — un score ne verrouille rien tout seul.]
+
+« tu dois egalement redesigner tout les modules..juste la police d ecriture
+tu l uniforme dans tout les modules..il ya bcp de tordu et de disharmonieux »
+
+[→ (118) UNE SEULE POLICE DANS TOUTE L'APP. Quatre piles Inter
+   légèrement différentes cohabitaient (index.html, .app-bg, .boot,
+   styles inline) et surtout un SERIF — « Iowan Old Style / Palatino
+   Linotype / Georgia » — appliqué à 16 titres de certains modules
+   seulement (Kasten, Material, sections) et absent des autres. Cette
+   pile serif ne tombe pas sur la même police d'une machine à l'autre :
+   le même écran ne se ressemblait pas deux fois. Désormais UNE source :
+   `--jf` (Inter + polices système) pour l'écran, `--jf-mono` pour les
+   codes, et la constante FONT_STACK pour les documents générés
+   (impressions, PDF, étiquettes QR) qui n'héritent d'aucun style. Les
+   graisses, tailles et interlettrages n'ont PAS été touchés — Wilfrid a
+   demandé « juste la police ». Le banc
+   `design.schrift-einheitlich.test.js` échoue si un module en
+   redéclare une.]

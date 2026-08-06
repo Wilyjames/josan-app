@@ -7,9 +7,14 @@
 //    · Note OBJECTIVE (composantes auto : taux bestätigt à temps +
 //      ponctualité via check-in) montrée À CÔTÉ de la note manuelle (★ 0–5
 //      des Stammdaten) — jamais visible du Mitarbeiter (§3.4, gate serveur).
-//    · Stellungnahme : chantier + Mitarbeiter fautif (Verursacher) → un
-//      ma_bewertung_ereignis négatif ABAISSE la note ; tant qu'elle est
-//      « offen », un bandeau rappelle la faute à la planification du chantier.
+//    · Stellungnahme : chantier + Mitarbeiter CONCERNÉ. Décision 08.08.2026
+//      (Wilfrid) : « on doit manuellement trancher si c'est notre
+//      Mitarbeiter qui a eu tort et dans ce cas sa note diminue. » Être
+//      nommé dans une Stellungnahme n'est donc PAS une faute — c'est une
+//      question ouverte. Tant que personne n'a tranché, la note ne bouge
+//      pas d'un point. La décision est réversible : la retirer efface le
+//      malus, parce qu'une note punie pour une faute non établie est pire
+//      qu'une note trop douce.
 // ============================================================
 import { clean } from "../../lib/format.js";
 
@@ -142,7 +147,9 @@ export function hatOffeneStellungnahme(stellungnahmen, baustelle) {
   return stellungnahmenFuerBaustelle(stellungnahmen, baustelle).length > 0;
 }
 
-/** Verursacher (ids MA) cumulés des Stellungnahmen ouvertes d'un chantier. */
+/** Mitarbeiter NOMMÉS dans les Stellungnahmen ouvertes d'un chantier.
+ *  Nommé ≠ fautif : voir schuldStand(). Le champ stocké garde son nom
+ *  historique `verursacher` (table stellungnahme_verursacher). */
 export function verursacherFuerBaustelle(stellungnahmen, baustelle) {
   const ids = new Set();
   for (const s of stellungnahmenFuerBaustelle(stellungnahmen, baustelle))
@@ -150,14 +157,103 @@ export function verursacherFuerBaustelle(stellungnahmen, baustelle) {
   return [...ids];
 }
 
-/** Draft d'événement de notation posé quand on ajoute un Verursacher. */
+/** Draft d'événement de notation — posé UNIQUEMENT par une décision
+ *  humaine « verschuldet » (plus jamais par le seul fait d'être nommé). */
 export function verursacherEreignis(mitarbeiterId, stellungnahmeId) {
   return {
     mitarbeiterId, quelle: "stellungnahme",
     delta: DELTA_STANDARD.stellungnahme,
     refTabelle: "stellungnahmen", refId: stellungnahmeId,
-    notiz: "Verursacher einer Stellungnahme",
+    notiz: "Verschulden festgestellt (Stellungnahme)",
   };
+}
+
+// ============================================================
+//  LA SCHULDFRAGE — décision 08.08.2026 : elle se tranche à la main.
+// ============================================================
+export const SCHULD_STATUS = ["offen", "verschuldet", "kein_verschulden"];
+export const SCHULD_WORT = {
+  offen: "Schuldfrage offen",
+  verschuldet: "Verschulden festgestellt",
+  kein_verschulden: "kein Verschulden",
+};
+
+/** Le malus existe-t-il vraiment pour ce MA sur cette Stellungnahme ? */
+function istBestraft(ereignisse, stellungnahmeId, mitarbeiterId) {
+  return (ereignisse || []).some((e) => e && e.quelle === "stellungnahme"
+    && e.refId === stellungnahmeId && e.mitarbeiterId === mitarbeiterId);
+}
+
+/**
+ * État de la question pour UN Mitarbeiter d'UNE Stellungnahme.
+ *  · `status` : la décision prise, ou "offen" tant que personne n'a tranché.
+ *  · `bestraft` : la note est-elle effectivement abaissée (les événements
+ *    font foi, pas l'étiquette). Les données d'avant cette décision n'ont
+ *    pas de schuldfrage : un malus déjà posé y vaut « verschuldet », sinon
+ *    la question s'ouvre — on ne condamne personne rétroactivement.
+ *  · `widerspruch` : l'étiquette et la note se contredisent.
+ */
+export function schuldStand(stellungnahme, mitarbeiterId, ereignisse) {
+  const s = stellungnahme || {};
+  const e = (s.schuldfrage || {})[mitarbeiterId] || null;
+  const bestraft = istBestraft(ereignisse, s.id, mitarbeiterId);
+  const status = e && SCHULD_STATUS.includes(e.status) ? e.status
+    : (bestraft ? "verschuldet" : "offen");
+  return {
+    stellungnahmeId: s.id, mitarbeiterId, status, bestraft,
+    entschiedenVon: (e && e.entschiedenVon) || null,
+    entschiedenAm: (e && e.entschiedenAm) || null,
+    begruendung: (e && e.begruendung) || null,
+    widerspruch: (status === "verschuldet") !== bestraft,
+    wort: SCHULD_WORT[status],
+  };
+}
+
+/** Les questions que PERSONNE n'a encore tranchées — la file de travail de
+ *  la Disposition. Seules les Stellungnahmen ouvertes comptent : une
+ *  affaire close sans décision reste sans malus, et c'est voulu. */
+export function offeneSchuldfragen(stellungnahmen, ereignisse) {
+  const out = [];
+  for (const s of offeneStellungnahmen(stellungnahmen))
+    for (const maId of s.verursacher || []) {
+      const stand = schuldStand(s, maId, ereignisse);
+      if (stand.status === "offen")
+        out.push({ ...stand, baustelle: s.baustelle, betreff: s.betreff, createdAt: s.createdAt });
+    }
+  return out.sort((a, b) => String(a.createdAt || "").localeCompare(String(b.createdAt || "")));
+}
+
+/**
+ * NIVEAU 1 — le signalement suit L'HOMME, pas le chantier. Ce que la
+ * Disposition doit voir partout où elle le planifie, y compris ailleurs.
+ * Ne remonte JAMAIS au Mitarbeiter (Wortlaut 32 : la note est interne).
+ */
+export function maStellungnahmeHinweise(stellungnahmen, ereignisse, mitarbeiterId) {
+  if (!mitarbeiterId) return [];
+  return offeneStellungnahmen(stellungnahmen)
+    .filter((s) => (s.verursacher || []).includes(mitarbeiterId))
+    .map((s) => {
+      const stand = schuldStand(s, mitarbeiterId, ereignisse);
+      return { stellungnahmeId: s.id, baustelle: s.baustelle, betreff: s.betreff,
+        status: stand.status, wort: stand.wort,
+        text: `${SCHULD_WORT[stand.status]}: ${clean(s.betreff)}`
+          + (clean(s.baustelle) ? ` (${clean(s.baustelle)})` : "") };
+    });
+}
+
+/** Le même signalement pour une liste de noms — forme attendue par la
+ *  Schicht-Bereitschaft §3.1 (`hinweise: [{ name, text }]`). */
+export function hinweiseFuerPersonen(stellungnahmen, ereignisse, personen = [], mitarbeiter = []) {
+  const out = [];
+  for (const p of personen) {
+    const name = clean(p && (p.name || p));
+    if (!name) continue;
+    const m = mitarbeiter.find((x) => x && clean(x.name).toLowerCase() === name.toLowerCase());
+    if (!m) continue;
+    for (const h of maStellungnahmeHinweise(stellungnahmen, ereignisse, m.id))
+      out.push({ name, text: h.text, status: h.status });
+  }
+  return out;
 }
 
 // ---------- Note d'un MA (helper d'affichage) ----------

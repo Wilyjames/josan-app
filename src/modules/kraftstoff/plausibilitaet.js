@@ -1,0 +1,215 @@
+// ============================================================
+//  PLAUSIBILITÄTS-SCORE — Konzept Optimierung 08.08 §4.3, logique PURE.
+//
+//  « Traiter les demandes selon le besoin réel. » Chaque demande reçoit
+//  un niveau — Plausibel · Prüfung empfohlen · Ungewöhnlich · Kritisch —
+//  et chaque point porte son MOTIF. Le score ne refuse rien : il dit au
+//  Tank-Manager où regarder d'abord.
+//
+//  Le fichier couvre les quatre volets du §4.3 : le score, le traitement
+//  groupé, le Belegverlust (jamais une dette automatique) et la
+//  prévision du mois.
+// ============================================================
+import { clean } from "../../lib/format.js";
+
+const R2 = (x) => Math.round((+x || 0) * 100) / 100;
+const norm = (s) => clean(s).toLowerCase();
+const tag = (d) => String(d || "").slice(0, 10);
+
+export const PLAUSI_REGELN_STANDARD = {
+  betragProKmHoch: 0.35,   // €/km au-delà desquels le montant interroge
+  kleineDistanz: 20,       // km : en dessous, un gros montant saute aux yeux
+  grossBetrag: 80,         // € : au-delà, on regarde
+  toleranzBeleg: 0.1,      // 10 % d'écart versé/prouvé encore normal
+  belegTageMax: 2,         // jours d'écart ticket/Schicht encore normaux
+  belegverlustProMonat: 1, // §4.3 : max 1 par mois et par Mitarbeiter
+};
+export const plausiRegelnMitStandard = (r) => ({ ...PLAUSI_REGELN_STANDARD, ...(r || {}) });
+
+/**
+ * §4.3 — le score d'UNE demande.
+ *  anfrage : { id, maId, name, betragVorschlag, betragFreigegeben, kmBerechnet,
+ *              fahrzeugTyp, kraftstoffArt?, schichtInfo, createdAt }
+ *  umfeld  : { belegBetrag?, belegDatum?, schichtDatum?, fahrzeugKraftstoff?,
+ *              schichtBestaetigt?, fgFahrzeuge?, fgAnfragen?, schonBezahltKm?,
+ *              belegSchonVerwendet? }
+ *  Chaque donnée absente ne produit aucun soupçon.
+ */
+export function plausibilitaet(anfrage, umfeld = {}, regeln = null) {
+  const R = plausiRegelnMitStandard(regeln);
+  const a = anfrage || {};
+  const u = umfeld || {};
+  const punkte = [];
+  const add = (schwere, grund) => punkte.push({ schwere, grund });
+
+  const betrag = +a.betragFreigegeben || +a.betragVorschlag || 0;
+  const km = +a.kmBerechnet || 0;
+
+  // ① le montant contre la distance
+  if (betrag > 0 && km > 0) {
+    const proKm = R2(betrag / km);
+    if (proKm > R.betragProKmHoch)
+      add("hoch", `${proKm} € je km — über dem Richtwert (${R.betragProKmHoch})`);
+    else if (betrag >= R.grossBetrag && km < R.kleineDistanz)
+      add("hoch", `${R2(betrag)} € für nur ${km} km`);
+  } else if (betrag >= R.grossBetrag) {
+    // sans distance calculée, un gros montant reste un gros montant
+    add("mittel", `${R2(betrag)} € ohne berechnete Strecke`);
+  }
+
+  // ② le justificatif : versé contre prouvé
+  if (+u.belegBetrag > 0 && betrag > 0) {
+    const diff = R2(betrag - +u.belegBetrag);
+    if (Math.abs(diff) > betrag * R.toleranzBeleg)
+      add(diff > 0 ? "hoch" : "mittel",
+        `ausgezahlt ${R2(betrag)} €, belegt ${R2(u.belegBetrag)} € — Differenz ${R2(Math.abs(diff))} €`);
+  }
+
+  // ③ la date du ticket contre celle de la Schicht
+  if (u.belegDatum && u.schichtDatum) {
+    const d1 = tag(u.belegDatum), d2 = tag(u.schichtDatum);
+    const tage = Math.abs(Math.round((new Date(d1 + "T12:00:00") - new Date(d2 + "T12:00:00")) / 86400000));
+    if (isFinite(tage) && tage > R.belegTageMax)
+      add("mittel", `Beleg vom ${d1}, Schicht am ${d2} — ${tage} Tage auseinander`);
+  }
+
+  // ④ le carburant du ticket contre celui du véhicule
+  if (clean(a.kraftstoffArt) && clean(u.fahrzeugKraftstoff)
+    && norm(a.kraftstoffArt) !== norm(u.fahrzeugKraftstoff))
+    add("hoch", `${clean(a.kraftstoffArt)} getankt, Fahrzeug fährt ${clean(u.fahrzeugKraftstoff)}`);
+
+  // ⑤ la Schicht n'est pas confirmée
+  if (u.schichtBestaetigt === false)
+    add("mittel", "Schicht nicht bestätigt — Fahrt noch nicht gesichert");
+
+  // ⑥ plusieurs demandes pour UNE Fahrgemeinschaft (§16 du concept FG)
+  if (+u.fgFahrzeuge > 0 && +u.fgAnfragen > +u.fgFahrzeuge)
+    add("hoch", `${u.fgAnfragen} Anfragen für eine Fahrgemeinschaft mit ${u.fgFahrzeuge} Fahrzeug(en)`);
+
+  // ⑦ le trajet est déjà financé
+  if (u.schonBezahltKm)
+    add("hoch", "diese Strecke wurde für den Tag bereits vergütet");
+
+  // ⑧ le MÊME ticket déjà utilisé ailleurs
+  if (u.belegSchonVerwendet)
+    add("hoch", "dieser Beleg wurde bereits für eine andere Anfrage verwendet");
+
+  const hoch = punkte.filter((p) => p.schwere === "hoch").length;
+  const mittel = punkte.filter((p) => p.schwere === "mittel").length;
+  const stufe = hoch >= 2 ? "kritisch" : hoch === 1 ? "ungewoehnlich"
+    : mittel >= 1 ? "pruefung" : "plausibel";
+  return { anfrageId: a.id, stufe, punkte, hoch, mittel };
+}
+
+export const PLAUSI_WORT = {
+  plausibel: "Plausibel", pruefung: "Prüfung empfohlen",
+  ungewoehnlich: "Ungewöhnlich", kritisch: "Kritisch",
+};
+
+/**
+ * §4.3 — le TRAITEMENT GROUPÉ : « même Baustelle / équipe / FG / véhicule
+ * / journée ». La Fahrgemeinschaft prime sur le véhicule, qui prime sur
+ * la Baustelle : c'est l'ordre du plus précis au plus large.
+ */
+export function gruppierbar(anfragen = [], { nach = "auto" } = {}) {
+  const je = new Map();
+  for (const a of anfragen || []) {
+    if (!a) continue;
+    const si = a.schichtInfo || {};
+    const datum = tag(a.datum || si.datum);
+    if (!datum) continue;
+    const fg = clean(a.fgId || si.fgId);
+    const fz = clean(a.fahrzeugId || si.fahrzeugId);
+    const bs = clean(si.baustelle || a.baustelle);
+    // « auto » = le point commun le plus précis, pour traiter d'un bloc.
+    // « baustelle » = qui roule au même endroit le même jour, pour juger
+    // ce qu'une Fahrgemeinschaft aurait pu éviter.
+    const anker = nach === "baustelle" ? (bs ? { art: "baustelle", wert: bs } : null)
+      : fg ? { art: "fahrgemeinschaft", wert: fg }
+        : fz ? { art: "fahrzeug", wert: fz }
+          : bs ? { art: "baustelle", wert: bs } : null;
+    if (!anker) continue;               // sans point commun, aucun groupe
+    const k = `${datum}|${anker.art}|${norm(anker.wert)}`;
+    if (!je.has(k)) je.set(k, { datum, art: anker.art, baustelle: bs,
+      schluessel: anker.wert, anfragen: [] });
+    je.get(k).anfragen.push(a);
+  }
+  const wort = { fahrgemeinschaft: "Fahrgemeinschaft", fahrzeug: "Fahrzeug", baustelle: "Baustelle" };
+  return [...je.values()].filter((g) => g.anfragen.length > 1)
+    .map((g) => ({ ...g, anzahl: g.anfragen.length,
+      summe: R2(g.anfragen.reduce((s, a) => s + (+a.betragFreigegeben || +a.betragVorschlag || 0), 0)),
+      text: `${wort[g.art]} ${g.schluessel || "—"} · ${g.datum}: ${g.anfragen.length} Anfragen` }))
+    .sort((a, b) => b.anzahl - a.anzahl);
+}
+
+/**
+ * §4.3 BELEGVERLUST — « max 1 par mois et par Mitarbeiter, saisie par le
+ * Tank-Manager seul, Verlauf, PAS une dette automatique, PAS dans les
+ * remboursements justifiés ». La fonction dit si c'est encore permis ;
+ * elle ne crée jamais de créance.
+ *  verlauf : [{ maId, monat }] — les pertes déjà déclarées.
+ */
+export function belegverlustPruefung({ maId, monat, verlauf = [], istTankManager = true } = {},
+  regeln = null) {
+  const R = plausiRegelnMitStandard(regeln);
+  const m = String(monat || "").slice(0, 7);
+  const schonImMonat = (verlauf || []).filter((v) => v
+    && norm(v.maId) === norm(maId) && String(v.monat || "").slice(0, 7) === m).length;
+  const ueberGrenze = schonImMonat >= R.belegverlustProMonat;
+  return {
+    erlaubt: istTankManager && !ueberGrenze,
+    schonImMonat,
+    grenze: R.belegverlustProMonat,
+    grund: !istTankManager ? "nur der Tank-Manager darf einen Belegverlust erfassen"
+      : ueberGrenze ? `bereits ${schonImMonat}× in ${m} — Grenze ${R.belegverlustProMonat}/Monat`
+        : "",
+    // deux garanties que le concept écrit noir sur blanc :
+    erzeugtSchuld: false,          // jamais une dette automatique
+    inErstattungStatistik: false,  // hors des remboursements justifiés
+  };
+}
+
+/**
+ * §4.3 PRÉVISION — coût probable du mois, dépassement, véhicules et
+ * Baustellen les plus chers, potentiel Fahrgemeinschaft. Tout est
+ * ESTIMÉ : une extrapolation n'est pas une facture.
+ *  anfragen : [{ datum, betragFreigegeben|betragVorschlag, fahrzeugId?, schichtInfo? }]
+ */
+export function kraftstoffPrognose(anfragen = [], { budget = 0, tagImMonat = 0,
+  tageImMonat = 30 } = {}) {
+  const wert = (a) => +a.betragFreigegeben || +a.betragVorschlag || 0;
+  const liste = (anfragen || []).filter(Boolean);
+  const bisher = R2(liste.reduce((s, a) => s + wert(a), 0));
+  const anteil = tagImMonat > 0 && tageImMonat > 0 ? Math.min(1, tagImMonat / tageImMonat) : 0;
+  const hochrechnung = anteil > 0 ? R2(bisher / anteil) : null;
+
+  const summeJe = (schluessel) => {
+    const m = new Map();
+    for (const a of liste) {
+      const k = clean(schluessel(a));
+      if (!k) continue;
+      m.set(k, R2((m.get(k) || 0) + wert(a)));
+    }
+    return [...m.entries()].map(([name, betrag]) => ({ name, betrag }))
+      .sort((x, y) => y.betrag - x.betrag).slice(0, 5);
+  };
+
+  // ce qu'une Fahrgemeinschaft aurait pu éviter : plusieurs pleins pour la
+  // même Baustelle le même jour — un seul aurait suffi. C'est un potentiel,
+  // pas un gain acquis.
+  const gruppen = gruppierbar(liste, { nach: "baustelle" });
+  const fgPotenzial = R2(gruppen.reduce((s, g) => {
+    const betraege = g.anfragen.map(wert).sort((x, y) => y - x);
+    return s + betraege.slice(1).reduce((t, b) => t + b, 0);
+  }, 0));
+
+  return {
+    bisher, hochrechnung, budget: R2(budget),
+    ueberschreitung: budget > 0 && hochrechnung != null ? R2(hochrechnung - budget) : null,
+    ueberBudget: budget > 0 && hochrechnung != null && hochrechnung > budget,
+    teuersteFahrzeuge: summeJe((a) => a.fahrzeugId || (a.schichtInfo || {}).fahrzeugId),
+    teuersteBaustellen: summeJe((a) => (a.schichtInfo || {}).baustelle || a.baustelle),
+    fgPotenzial, fgGruppen: gruppen.length,
+    art: "geschaetzt",
+  };
+}

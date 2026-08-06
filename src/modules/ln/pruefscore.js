@@ -1,0 +1,170 @@
+// ============================================================
+//  LN-PRÜFSCORE — Konzept Optimierung 08.08 §8.1, logique PURE.
+//
+//  « Traiter les écarts, pas tout relire. » Le système compare le LN au
+//  planning, à la Durchführung et à l'Abschluss, et n'affiche QUE les
+//  différences. Puis il priorise : ce qui bloque le plus d'argent
+//  d'abord. Enfin il repère le Mehrerlöspotenzial — les heures faites
+//  qui ne sont dans aucun LN.
+//
+//  Règle de prudence : un contrôle qu'on ne PEUT pas faire (la donnée de
+//  comparaison manque) ne compte pas comme réussi. Un LN que personne n'a
+//  pu comparer est « ungeprüft », jamais « sauber ».
+// ============================================================
+import { clean } from "../../lib/format.js";
+
+const norm = (s) => clean(s).toLowerCase();
+const R2 = (x) => Math.round((+x || 0) * 100) / 100;
+const tag = (d) => String(d || "").slice(0, 10);
+
+/**
+ * §8.1 — les DIFFÉRENCES d'un LN contre ce que l'app sait.
+ *  ln    : { id, zeitraumVon, zeitraumBis, baustelle, anr, personen: [names],
+ *            stunden?, funktionen?, unterschrift?, dateiId? }
+ *  ist   : { baustelle, anr, personen: [names], stunden?, funktionen?,
+ *            dokumentPflicht? }
+ *  Rend { unterschiede, score (0–100), stufe, geprueft, vergleichbar }.
+ */
+export function lnPruefscore(ln, ist = {}) {
+  const L = ln || {}, I = ist || {};
+  const unterschiede = [];
+  let geprueft = 0, bestanden = 0, vergleiche = 0;
+
+  // moeglich === false → le contrôle est écarté, ni réussi ni raté.
+  const pruef = (moeglich, ok, feld, text, vergleich = false) => {
+    if (!moeglich) return;
+    geprueft += 1;
+    if (vergleich) vergleiche += 1;
+    if (ok) bestanden += 1;
+    else unterschiede.push({ feld, text });
+  };
+
+  // ce que le LN doit porter lui-même
+  pruef(true, !!tag(L.zeitraumVon), "zeitraum",
+    "Zeitraum fehlt auf dem Leistungsnachweis");
+  pruef(true, !!L.unterschrift, "unterschrift", "keine Unterschrift hinterlegt");
+  pruef(!!I.dokumentPflicht, !!L.dateiId, "dokument", "kein Dokument hinterlegt");
+
+  // ce qui se compare au planning / à la Durchführung
+  pruef(!!clean(I.baustelle), norm(L.baustelle) === norm(I.baustelle), "baustelle",
+    `Baustelle: LN „${clean(L.baustelle) || "—"}“ ≠ Plan „${clean(I.baustelle)}“`, true);
+  pruef(!!clean(I.anr), norm(L.anr) === norm(I.anr), "anr",
+    `A-Nummer: LN „${clean(L.anr) || "—"}“ ≠ Plan „${clean(I.anr)}“`, true);
+
+  // l'équipe : qui manque, qui est en trop
+  const lnP = new Set((L.personen || []).map(norm).filter(Boolean));
+  const istP = new Set((I.personen || []).map(norm).filter(Boolean));
+  const fehlen = [...istP].filter((p) => !lnP.has(p));
+  const zuviel = [...lnP].filter((p) => !istP.has(p));
+  pruef(istP.size > 0, !fehlen.length && !zuviel.length, "team",
+    [fehlen.length ? `${fehlen.length} im Einsatz, nicht im LN` : "",
+      zuviel.length ? `${zuviel.length} im LN, nicht im Einsatz` : ""].filter(Boolean).join(" · "),
+    true);
+
+  // les fonctions facturées (SIPO, ATWS, BÜP …)
+  const lnF = new Set((L.funktionen || []).map(norm).filter(Boolean));
+  const istF = new Set((I.funktionen || []).map(norm).filter(Boolean));
+  const fFehlen = [...istF].filter((f) => !lnF.has(f));
+  const fZuviel = [...lnF].filter((f) => !istF.has(f));
+  pruef(istF.size > 0, !fFehlen.length && !fZuviel.length, "funktionen",
+    [fFehlen.length ? `${fFehlen.length} Funktion(en) eingesetzt, nicht im LN` : "",
+      fZuviel.length ? `${fZuviel.length} Funktion(en) im LN, nicht eingesetzt` : ""]
+      .filter(Boolean).join(" · "), true);
+
+  // les heures
+  const lnH = +L.stunden || 0, istH = +I.stunden || 0;
+  pruef(lnH > 0 && istH > 0, Math.abs(lnH - istH) <= Math.max(1, istH * 0.05), "stunden",
+    `Stunden: LN ${R2(lnH)} h ≠ erfasst ${R2(istH)} h`, true);
+
+  const score = geprueft ? Math.round((bestanden / geprueft) * 100) : 0;
+  const stufe = vergleiche === 0 ? "ungeprueft"
+    : score === 100 ? "sauber" : score >= 80 ? "kleine_abweichung"
+      : score >= 50 ? "pruefen" : "kritisch";
+  return { lnId: L.id, score, stufe, unterschiede, geprueft, vergleichbar: vergleiche > 0 };
+}
+
+export const LN_STUFE_WORT = {
+  sauber: "Sauber", kleine_abweichung: "Kleine Abweichung",
+  pruefen: "Prüfen", kritisch: "Kritisch", ungeprueft: "Ungeprüft",
+};
+
+/**
+ * §8.1 — LA PRIORISATION : « LN bloquant une grosse Rechnung, périodes
+ * anciennes, 2e refus, recettes élevées, Schichten réussies sans LN,
+ * partiellement facturé ».
+ *  faelle : [{ lnId, baustelle, betragOffen?, erloes?, zeitraumBis?,
+ *              abgelehntZaehler?, schichtenOhneLn?, teilFakturiert? }]
+ */
+export function lnPriorisieren(faelle = [], { heute = new Date() } = {}) {
+  const h = tag(heute);
+  return (faelle || []).filter(Boolean).map((f) => {
+    const gruende = [];
+    let punkte = 0;
+    const betrag = +f.betragOffen || 0;
+    if (betrag > 0) { punkte += Math.min(50, betrag / 200); gruende.push(`${R2(betrag)} € blockiert`); }
+    if (+f.erloes > 0) { punkte += Math.min(20, +f.erloes / 1000); gruende.push(`${R2(f.erloes)} € Erlös`); }
+    if (tag(f.zeitraumBis)) {
+      const tage = Math.round((new Date(h + "T12:00:00") - new Date(tag(f.zeitraumBis) + "T12:00:00")) / 86400000);
+      if (tage > 60) { punkte += 30; gruende.push(`${tage} Tage alt`); }
+      else if (tage > 30) { punkte += 15; gruende.push(`${tage} Tage alt`); }
+    }
+    if (+f.abgelehntZaehler >= 2) { punkte += 25; gruende.push(`${f.abgelehntZaehler}× abgelehnt`); }
+    if (+f.schichtenOhneLn > 0) {
+      punkte += Math.min(30, +f.schichtenOhneLn * 5);
+      gruende.push(`${f.schichtenOhneLn} erfolgreiche Schicht(en) ohne LN`);
+    }
+    if (f.teilFakturiert) { punkte += 20; gruende.push("nur teilweise fakturiert"); }
+    return { ...f, punkte: R2(punkte), gruende,
+      text: `${clean(f.baustelle) || "—"}: ${gruende.join(" · ") || "nichts Auffälliges"}` };
+  }).sort((a, b) => b.punkte - a.punkte);
+}
+
+/**
+ * §8.1 — LE MEHRERLÖSPOTENZIAL : ce qui a été fait et qu'aucun LN ne
+ * couvre — Schichten réussies hors LN, et travail au-delà du plan. Le
+ * montant est une ESTIMATION (taux horaire moyen fourni) : jamais une
+ * recette acquise.
+ *  schichten : [{ baustelle, datum, stunden, stundenPlan?, status }]
+ *  lns       : [{ baustelle, zeitraumVon, zeitraumBis }]
+ */
+export function mehrerloesPotenzial(schichten = [], lns = [], { stundensatz = 0 } = {}) {
+  const gedeckt = (s) => (lns || []).some((l) => l
+    && norm(l.baustelle) === norm(s.baustelle)
+    && tag(l.zeitraumVon) && tag(s.datum) >= tag(l.zeitraumVon)
+    && (!tag(l.zeitraumBis) || tag(s.datum) <= tag(l.zeitraumBis)));
+
+  const erfolgreich = (schichten || []).filter((s) => s
+    && clean(s.status) === "Erfolgreich" && tag(s.datum));
+  const je = new Map();
+  const holen = (s) => {
+    const k = norm(s.baustelle) || "—";
+    if (!je.has(k)) je.set(k, { baustelle: clean(s.baustelle) || "—",
+      anzahl: 0, stunden: 0, mehrleistungStunden: 0, gruende: [] });
+    return je.get(k);
+  };
+
+  for (const s of erfolgreich) {
+    if (!gedeckt(s)) {
+      const g = holen(s);
+      g.anzahl += 1;
+      g.stunden = R2(g.stunden + (+s.stunden || 0));
+    } else if (+s.stundenPlan > 0 && +s.stunden > +s.stundenPlan) {
+      // couvert par un LN, mais on a travaillé plus que prévu
+      const g = holen(s);
+      g.mehrleistungStunden = R2(g.mehrleistungStunden + (+s.stunden - +s.stundenPlan));
+    }
+  }
+
+  return [...je.values()].map((g) => {
+    const stunden = R2(g.stunden + g.mehrleistungStunden);
+    const gruende = [
+      g.anzahl ? `${g.anzahl} erfolgreiche Schicht(en), ${g.stunden} h ohne LN` : "",
+      g.mehrleistungStunden ? `${g.mehrleistungStunden} h über Plan gearbeitet` : "",
+    ].filter(Boolean);
+    return { ...g, stunden,
+      betrag: stundensatz > 0 ? R2(stunden * stundensatz) : null,
+      art: "geschaetzt", gruende,
+      text: `${g.baustelle}: ${gruende.join(" · ")}`
+        + (stundensatz > 0 ? ` — ca. ${R2(stunden * stundensatz)} € nicht fakturiert` : "") };
+  }).sort((a, b) => (b.betrag || b.stunden) - (a.betrag || a.stunden));
+}

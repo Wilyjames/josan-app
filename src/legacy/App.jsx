@@ -4,7 +4,7 @@
 //  Couleurs+CSS -> ./styles.js   ·   Traductions -> ./i18n.js
 // ============================================================
 import React from "react";
-import { C, css } from "../styles.js";
+import { C, css, FONT_STACK } from "../styles.js";
 import { LOGO } from "../lib/logo.js";
 import { LANG, tt, ttFor, LANGS, setActiveLang, activeLocale } from "../i18n.js";
 import { supabase } from "../supabase.js";
@@ -67,7 +67,7 @@ import { seedeDemoLnKlaerung } from "../modules/ln/klaerung.js";
 import { seedeDemoStatistik } from "../modules/statistik/index.js";
 import { seedeDemoLohn } from "../modules/lohn/index.js";
 import { seedeDemoKoordination } from "../modules/koordination/index.js";
-import { StellungnahmeBanner, seedeDemoNotation } from "../modules/notation/index.js";
+import { StellungnahmeBanner, seedeDemoNotation, useNotation, hinweiseFuerPersonen } from "../modules/notation/index.js";
 import { installFehlerCapture, seedeDemoDiagnose, ladeDiagnose } from "../modules/diagnose/index.js";
 import { seedeDemoSonstigeAntraege } from "../modules/antraege/index.js";
 import { seedeDemoAnschlaege, anschlaegeRepository } from "../modules/anschlaege/index.js";
@@ -825,7 +825,7 @@ export default function App({account,onSignOut}={}){
   // Connecté via un compte, mais AUCUNE donnée en base → import (Disposition) ou patienter (Mitarbeiter)
   if(account&&!data)
     return(<div className="app-bg"><style>{css}</style>{demoBanner}
-      <div style={{minHeight:"100svh",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:14,padding:24,textAlign:"center",fontFamily:"Inter, sans-serif"}}>
+      <div style={{minHeight:"100svh",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:14,padding:24,textAlign:"center",fontFamily: "var(--jf)"}}>
         <div style={{fontWeight:900,fontSize:20}}>{tt("Noch keine Daten")}</div>
         {account.role==="disposition"?<>
           {/* n°105 : la Disposition commence DANS l'app — l'Excel est une option. */}
@@ -841,7 +841,7 @@ export default function App({account,onSignOut}={}){
   // Exception : la page de CHOIX DU PROFIL (multi-profils) s'affiche sans session.
   if(account&&!session&&screen!=="profilwahl")
     return(<div className="app-bg"><style>{css}</style>{demoBanner}
-      <div style={{minHeight:"100svh",display:"flex",alignItems:"center",justifyContent:"center",color:"#8894A2",fontFamily:"Inter, sans-serif"}}>{tt("Lädt …")}</div></div>);
+      <div style={{minHeight:"100svh",display:"flex",alignItems:"center",justifyContent:"center",color:"#8894A2",fontFamily: "var(--jf)"}}>{tt("Lädt …")}</div></div>);
 
   return(<div className={"app-bg"+(demoOn?" demoact":"")}><style>{css}</style>{demoBanner}
     {/* P8 : le bandeau hors ligne, au-dessus de tout — une file d'attente
@@ -1609,6 +1609,10 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   // (Wortlaut 25.07, 28) — null tant que personne ne demande rien.
   const[loeschFrage,setLoeschFrage]=useState(null);
   const[mosaicH,setMosaicH]=useState(300);
+  // NIVEAU 1 (décision 08.08.2026) : une Stellungnahme ouverte suit L'HOMME,
+  // pas le chantier. La Disposition la voit partout où elle le planifie, y
+  // compris sur une autre Baustelle. Jamais bloquant, jamais montré au MA.
+  const notation=useNotation();
   // P6 : Baustellen-Postfach ouvert depuis le Kasten (modal, LECTURE) — dossier
   // complet du chantier (LN, RE, Tankbelege, conso, matériel, photos, Ereignisse).
   const[postfachBi,setPostfachBi]=useState(null);
@@ -2179,7 +2183,9 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                 fahrer:{noetig:personen.length>0,vorhanden:mitAuto||fgStatus==="bestaetigt"},
                 fahrgemeinschaft:fgStatus,unterkunft:ukZahlen,
                 material:{geplant:b.mat.filter(m=>(+(m.tag??0))===d).length,problem:0},
-                stundenBisStart:stunden!=null&&stunden>=0?stunden:null});
+                stundenBisStart:stunden!=null&&stunden>=0?stunden:null,
+                hinweise:hinweiseFuerPersonen(notation.stellungnahmen,notation.bewertungEreignisse,
+                  personen,data.stammdaten.mitarbeiter)});
               const titel=br.offen.length
                 ?br.offen.map(c=>"• "+c.text+(c.loesung?" → "+c.loesung:"")).join(String.fromCharCode(10))
                 :tt("Schicht ist bereit");
@@ -4122,7 +4128,7 @@ function printEinsatzplan(week){
   }).join("");
   const now=new Date().toLocaleDateString(activeLocale());
   const html="<!doctype html><html lang=de><head><meta charset=utf-8><title>Einsatzplan KW "+kw+"</title><style>"
-    +"*{box-sizing:border-box;margin:0;padding:0}body{font-family:Inter,-apple-system,Segoe UI,Roboto,sans-serif;color:#12253D;padding:30px 34px;font-size:12px}"
+    +"*{box-sizing:border-box;margin:0;padding:0}body{font-family:"+FONT_STACK+";color:#12253D;padding:30px 34px;font-size:12px}"
     +".head{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(120deg,#0C1826,#13233A);color:#fff;padding:18px 24px;border-radius:12px;margin-bottom:18px}"
     +".bl{display:flex;align-items:center;gap:12px}.logo{height:40px}.brand{font-size:19px;font-weight:900;letter-spacing:2px;color:#D4BC85}.brand small{display:block;font-size:9px;letter-spacing:3px;color:#9DB0C4;font-weight:700;margin-top:2px}"
     +".doc{text-align:right}.doc h1{font-size:16px;font-weight:900;color:#D4BC85}.doc div{font-size:11px;color:#CFE0F0;margin-top:3px}"
@@ -4158,7 +4164,7 @@ function printLohnabrechnung(data,sd,name,mk,ist){
   const zuBreak=Object.entries(zuAgg).map(([n,v])=>"<div class=srow><span>"+n+"</span><span>"+eF(v)+"</span></div>").join("");
   const now=new Date().toLocaleDateString(activeLocale());
   const html="<!doctype html><html lang=de><head><meta charset=utf-8><title>Lohnabrechnung "+name+" "+mk+"</title><style>"
-    +"*{box-sizing:border-box;margin:0;padding:0}body{font-family:Inter,-apple-system,Segoe UI,Roboto,sans-serif;color:#12253D;padding:32px 36px;font-size:12px}"
+    +"*{box-sizing:border-box;margin:0;padding:0}body{font-family:"+FONT_STACK+";color:#12253D;padding:32px 36px;font-size:12px}"
     +".head{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(120deg,#0C1826,#13233A);color:#fff;padding:20px 26px;border-radius:12px}"
     +".bl{display:flex;align-items:center;gap:13px}.logo{height:44px}.brand{font-size:20px;font-weight:900;letter-spacing:2px;color:#D4BC85}.brand small{display:block;font-size:10px;letter-spacing:3px;color:#9DB0C4;font-weight:700;margin-top:2px}"
     +".doc{text-align:right}.doc h1{font-size:17px;font-weight:900;color:#D4BC85}.doc div{font-size:11px;color:#CFE0F0;margin-top:3px}"
@@ -6319,7 +6325,7 @@ function AntragModal({typ,maName="",onClose,onSubmit,shifts}){
         <button type="button" className="linkbtn no-print" style={{marginBottom:6}} onClick={()=>{
           const z=(x)=>String(x||"").replace(/</g,"&lt;");
           const html="<!doctype html><html><head><meta charset=\"utf-8\"><title>Urlaubsantrag</title>"
-            +"<style>body{font-family:Arial,sans-serif;max-width:640px;margin:40px auto;color:#1a2b4a}"
+            +"<style>body{font-family:"+FONT_STACK+";max-width:640px;margin:40px auto;color:#1a2b4a}"
             +"h1{font-size:20px;border-bottom:2px solid #1a2b4a;padding-bottom:8px}"
             +"table{width:100%;border-collapse:collapse;margin-top:16px}td{border:1px solid #999;padding:10px;font-size:14px}"
             +".sig{margin-top:60px;display:flex;justify-content:space-between}.sig div{border-top:1px solid #333;width:40%;padding-top:6px;font-size:12px}</style>"

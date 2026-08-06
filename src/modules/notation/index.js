@@ -16,4 +16,6 @@ export {
   STELLUNGNAHME_STATUS, stellungnahmeFehler, offeneStellungnahmen,
   stellungnahmenFuerBaustelle, hatOffeneStellungnahme, verursacherFuerBaustelle,
   verursacherEreignis, notationFuerMa,
+  SCHULD_STATUS, SCHULD_WORT, schuldStand, offeneSchuldfragen,
+  maStellungnahmeHinweise, hinweiseFuerPersonen,
 } from "./logic.js";

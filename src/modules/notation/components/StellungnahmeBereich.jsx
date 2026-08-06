@@ -1,8 +1,10 @@
 // ============================================================
 //  StellungnahmeBereich — écran « Notation & Stellungnahme » (P5 §2.6).
-//    · Stellungnahme erfassen : Baustelle + Mitarbeiter fautif(s) (Verursacher)
-//      → abaisse la note (événement automatique côté repository).
-//    · Offene / erledigte Stellungnahmen (mit Verursacher, erledigen).
+//    · Stellungnahme erfassen : Baustelle + Mitarbeiter CONCERNÉ(s).
+//    · LA SCHULDFRAGE se tranche à la main (décision 08.08.2026) : être
+//      nommé ne coûte rien ; seule la décision « Verschulden festgestellt »
+//      abaisse la note, et la retirer la rend.
+//    · Offene / erledigte Stellungnahmen.
 //    · Noten-Übersicht : note MANUELLE (★ 0–5 Stammdaten) + note OBJECTIVE
 //      (0–100 : bestätigt-Quote + Pünktlichkeit) + Gesamt-Zuverlässigkeit.
 //      Sichtbar nur für Disposition/Leitung — NIE für den Mitarbeiter (§3.4).
@@ -14,7 +16,8 @@ import { clean } from "../../../lib/format.js";
 import { useNotation } from "../hooks.js";
 import {
   noteStufe100, NOTE_FARBE, notationFuerMa, offeneStellungnahmen,
-  OBJEKTIV_AKTIONEN, quelleLabel,
+  OBJEKTIV_AKTIONEN, quelleLabel, schuldStand, offeneSchuldfragen,
+  DELTA_STANDARD,
 } from "../logic.js";
 
 const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
@@ -56,7 +59,7 @@ function Formular({ week, mitarbeiter, akteur, onSave, onClose }) {
           <textarea className="inp ta" rows={2} value={f.text} onChange={(e) => patch({ text: e.target.value })} /></label>
       </div>
       <div className="st-verursacher">
-        <span className="lbl" style={{ margin: 0 }}>{tt("Verursacher (Mitarbeiter) — senkt die Note")}</span>
+        <span className="lbl" style={{ margin: 0 }}>{tt("Betroffene Mitarbeiter — die Schuldfrage wird danach einzeln entschieden")}</span>
         <div className="st-chips no-print">
           {(mitarbeiter || []).map((m) => (
             <button key={m.id} className={"team-pill" + (f.verursacher.includes(m.id) ? " on" : "")}
@@ -72,11 +75,50 @@ function Formular({ week, mitarbeiter, akteur, onSave, onClose }) {
   );
 }
 
+// ---------- La Schuldfrage d'UN Mitarbeiter ----------
+// Trois issues, et la troisième compte autant que les autres : rouvrir la
+// question rend les points. Une note punie pour une faute non établie est
+// pire qu'une note trop douce.
+function SchuldZeile({ stand, name, onEntscheiden }) {
+  const [grund, setGrund] = useState("");
+  const [offenForm, setOffenForm] = useState(false);
+  const farbe = stand.status === "verschuldet" ? "rot"
+    : stand.status === "kein_verschulden" ? "gruen" : "orange";
+  return (
+    <div className="kf-item-z" style={{ flexWrap: "wrap", gap: 6, alignItems: "center" }}>
+      <span>👤 <b>{name}</b></span>
+      <span className={"kf-chip " + farbe}>{tt(stand.wort)}</span>
+      {stand.status === "verschuldet" && <span className="kf-chip rot">{DELTA_STANDARD.stellungnahme}</span>}
+      {stand.widerspruch && <span className="kf-chip orange" title={tt("Entscheidung und Note stimmen nicht überein")}>⚠</span>}
+      {stand.begruendung && <span className="fns">— {stand.begruendung}</span>}
+      {stand.entschiedenVon && <span className="fns">({stand.entschiedenVon}, {tagLbl(stand.entschiedenAm)})</span>}
+      <span className="grow" />
+      <span className="no-print" style={{ display: "flex", gap: 4, flexWrap: "wrap" }}>
+        {!offenForm && stand.status === "offen" &&
+          <button className="btn-ghost sm" onClick={() => setOffenForm(true)}>⚖ {tt("Schuldfrage entscheiden")}</button>}
+        {!offenForm && stand.status !== "offen" &&
+          <button className="linkbtn" onClick={() => onEntscheiden("offen", "")}>↺ {tt("Entscheidung zurücknehmen")}</button>}
+        {offenForm && <>
+          <input className="inp sm" placeholder={tt("Begründung")} value={grund}
+            onChange={(e) => setGrund(e.target.value)} style={{ minWidth: 160 }} />
+          <button className="btn-ghost sm" onClick={() => { onEntscheiden("verschuldet", grund); setOffenForm(false); }}>
+            ⚠ {tt("Verschulden festgestellt")}</button>
+          <button className="btn-ghost sm" onClick={() => { onEntscheiden("kein_verschulden", grund); setOffenForm(false); }}>
+            ✓ {tt("kein Verschulden")}</button>
+          <button className="linkbtn" onClick={() => setOffenForm(false)}>{tt("Abbrechen")}</button>
+        </>}
+      </span>
+    </div>
+  );
+}
+
 export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", mitarbeiter = [], week }) {
   const no = useNotation();
   const [form, setForm] = useState(false);
   const offen = useMemo(() => offeneStellungnahmen(no.stellungnahmen), [no.stellungnahmen]);
   const erledigt = useMemo(() => (no.stellungnahmen || []).filter((s) => s.status === "erledigt"), [no.stellungnahmen]);
+  const offeneFragen = useMemo(() => offeneSchuldfragen(no.stellungnahmen, no.bewertungEreignisse),
+    [no.stellungnahmen, no.bewertungEreignisse]);
   const noten = useMemo(() => (mitarbeiter || [])
     .map((m) => ({ m, n: notationFuerMa(no.bewertungEreignisse, m.id) }))
     .filter((x) => x.n.gesamt != null || x.n.objektiv != null)
@@ -89,6 +131,13 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
   const erledigen = async (id) => {
     try { await no.stellungnahmeStatus({ id, status: "erledigt" }); toast && toast("✓ " + tt("Stellungnahme erledigt")); }
     catch (e) { toast && toast(tt(e.message), "err"); }
+  };
+  const entscheiden = async (id, mitarbeiterId, entscheidung, begruendung) => {
+    try {
+      await no.schuldEntscheiden({ id, mitarbeiterId, entscheidung, begruendung, entschiedenVon: akteur });
+      toast && toast("✓ " + tt(entscheidung === "verschuldet" ? "Verschulden festgestellt"
+        : entscheidung === "kein_verschulden" ? "kein Verschulden" : "Entscheidung zurückgenommen"));
+    } catch (e) { toast && toast(tt(e.message), "err"); }
   };
   // Composante objective (LN verspätet / Tankbeleg fehlt / Dokument spät) — baisse
   // la note de fiabilité de façon transparente (Wortlaut §2.6, note de fiabilité).
@@ -106,11 +155,14 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
       <section className="sec">
         <div className="sec-h"><span className="sec-n">📝</span>
           <span className="sec-t">{tt("STELLUNGNAHMEN")} ({offen.length} {tt("offen")})</span>
+          {offeneFragen.length > 0 &&
+            <span className="kf-chip orange" style={{ marginLeft: 8 }}>
+              ⚖ {offeneFragen.length} {tt("Schuldfrage(n) zu entscheiden")}</span>}
           <span className="grow" />
           {!form && <button className="btn-ghost sm no-print" style={{ margin: "0 12px" }} onClick={() => setForm(true)}>＋ {tt("Erfassen")}</button>}
         </div>
         <div className="sec-b">
-          <div className="hint">{tt("Ein Fehlverhalten auf einer Baustelle festhalten und dem/den Verursacher(n) zuordnen — das senkt die Note und mahnt bei der Planung dieser Baustelle.")}</div>
+          <div className="hint">{tt("Einen Vorfall festhalten und die betroffenen Mitarbeiter nennen. Genannt zu sein senkt KEINE Note: die Schuldfrage wird für jeden einzeln von Hand entschieden — und eine Entscheidung lässt sich zurücknehmen.")}</div>
           {form && <Formular week={week} mitarbeiter={mitarbeiter} akteur={akteur} onSave={save} onClose={() => setForm(false)} />}
           {!offen.length && !form && <div className="hint" style={{ marginTop: 8 }}>{tt("Keine offenen Stellungnahmen.")}</div>}
           <div className="kf-liste" style={{ marginTop: 10 }}>
@@ -120,10 +172,14 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
                   <span className="grow" /><span className="kf-chip grau">{s.baustelle}</span>
                   <span className="kf-chip orange">{tt("offen")}</span></div>
                 {s.text && <div className="kf-item-g">{s.text}</div>}
-                <div className="kf-item-z">
-                  <span>👤 {tt("Verursacher")}: {(s.verursacher || []).map((id) => maName(mitarbeiter, id)).join(", ") || "—"}</span>
-                  <span>📅 {tagLbl(s.createdAt)}</span>
-                </div>
+                {!(s.verursacher || []).length &&
+                  <div className="kf-item-z"><span>👤 {tt("kein Mitarbeiter genannt")}</span></div>}
+                {(s.verursacher || []).map((maId) => (
+                  <SchuldZeile key={maId} name={maName(mitarbeiter, maId)}
+                    stand={schuldStand(s, maId, no.bewertungEreignisse)}
+                    onEntscheiden={(e, g) => entscheiden(s.id, maId, e, g)} />
+                ))}
+                <div className="kf-item-z"><span>📅 {tagLbl(s.createdAt)}</span></div>
                 <div className="kf-lt-akt no-print">
                   <button className="btn-ghost sm" onClick={() => erledigen(s.id)}>✓ {tt("Erledigt")}</button>
                   <button className="linkbtn" onClick={() => no.stellungnahmeLoeschen(s.id)}>🗑</button>

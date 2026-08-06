@@ -369,7 +369,7 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast }) {
         {zugeordnet.length ? zugeordnet.map((e) => (
           <div key={e.key} className="drow">
             <span className="b w150">{e.title}</span>
-            <span className="wchip green" style={{ fontFamily: "ui-monospace" }}>{tt("Nr.")} {e.rechnr}</span>
+            <span className="wchip green" style={{ fontFamily: "var(--jf-mono)" }}>{tt("Nr.")} {e.rechnr}</span>
             <span className="grow fns">{e.imRegister ? `${eur(e.betrag)} · ${tt("im Register")}` : tt("nicht im Register")}
               {e.bestaetigt && e.zrec ? ` · ${e.zrec.manuell ? tt("manuell") : tt("bestätigt")} · ${e.zrec.von}` : ""}</span>
             {e.reGesetzt ? <span className="wchip green">{tt("RE ✓")}</span>

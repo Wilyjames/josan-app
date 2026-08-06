@@ -36,28 +36,33 @@ describe("bewertung", () => {
   });
 });
 
-describe("stellungnahme + verursacher = événement automatique", () => {
-  it("crée la Stellungnahme et baisse la note du Verursacher", async () => {
+// DÉCISION 08.08.2026 (Wilfrid) : « on doit manuellement trancher si c'est
+// notre Mitarbeiter qui a eu tort et dans ce cas sa note diminue. » Ces
+// trois cas encodaient l'ancienne règle — nommer quelqu'un le punissait.
+// Le détail de la nouvelle règle est prouvé dans schuldfrage.test.js.
+describe("stellungnahme : nommer quelqu'un ne le punit plus", () => {
+  it("crée la Stellungnahme SANS toucher à la note", async () => {
     const s = await notationRepository.stellungnahmeSpeichern({
       baustelle: "325 BÜP KL", betreff: "Verstoß", verursacher: ["m1"],
     });
     expect(s.status).toBe("offen");
     const { bewertungEreignisse } = await notationRepository.uebersicht();
     const n = notationFuerMa(bewertungEreignisse, "m1");
-    expect(n.stellungnahmen).toBe(1);
-    expect(n.gesamt).toBe(95); // -5
+    expect(n.stellungnahmen).toBe(0);
+    expect(n.gesamt).toBe(null);
   });
-  it("ne recrée pas d'événement pour un Verursacher déjà présent (édition)", async () => {
+  it("la décision humaine — et elle seule — baisse la note", async () => {
     const s = await notationRepository.stellungnahmeSpeichern({ baustelle: "B", betreff: "X", verursacher: ["m1"] });
-    await notationRepository.stellungnahmeSpeichern({ id: s.id, baustelle: "B", betreff: "X2", verursacher: ["m1"] });
+    await notationRepository.schuldEntscheiden({ id: s.id, mitarbeiterId: "m1",
+      entscheidung: "verschuldet", entschiedenVon: "gf" });
     const { bewertungEreignisse } = await notationRepository.uebersicht();
-    expect(bewertungEreignisse.filter((e) => e.quelle === "stellungnahme")).toHaveLength(1);
+    expect(notationFuerMa(bewertungEreignisse, "m1").gesamt).toBe(95); // -5
   });
-  it("un nouveau Verursacher à l'édition ajoute un événement", async () => {
+  it("éditer la Stellungnahme n'ajoute aucun malus", async () => {
     const s = await notationRepository.stellungnahmeSpeichern({ baustelle: "B", betreff: "X", verursacher: ["m1"] });
     await notationRepository.stellungnahmeSpeichern({ id: s.id, baustelle: "B", betreff: "X", verursacher: ["m1", "m2"] });
     const { bewertungEreignisse } = await notationRepository.uebersicht();
-    expect(bewertungEreignisse.filter((e) => e.quelle === "stellungnahme")).toHaveLength(2);
+    expect(bewertungEreignisse.filter((e) => e.quelle === "stellungnahme")).toHaveLength(0);
   });
   it("erledigen change le statut", async () => {
     const s = await notationRepository.stellungnahmeSpeichern({ baustelle: "B", betreff: "X" });

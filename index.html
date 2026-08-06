@@ -15,7 +15,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-html,body{margin:0;font-family:'Inter',system-ui,sans-serif}
+/* UNE SEULE POLICE POUR TOUTE L'APP (08.08.2026). Avant, quatre piles
+   Inter légèrement différentes cohabitaient (index.html, .app-bg, .boot,
+   styles inline) : selon l'écran, le rendu basculait d'une substitution à
+   l'autre. Tout part désormais d'ici et s'hérite. */
+:root{
+  --jf:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --jf-mono:ui-monospace,'SFMono-Regular',Consolas,'Liberation Mono',monospace;
+}
+html,body{margin:0;font-family:var(--jf)}
 #boot0{display:flex;min-height:100vh;min-height:100dvh;align-items:center;justify-content:center;
   background:radial-gradient(1100px 560px at 50% -12%,#17253C 0%,#0C1826 56%,#070E17 100%);color:#8894A2}
 #boot0 .b0c{display:flex;flex-direction:column;align-items:center;gap:18px;animation:b0in .6s ease}

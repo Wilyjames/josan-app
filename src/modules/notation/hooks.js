@@ -34,6 +34,7 @@ export function useNotation() {
       puenktlichkeitBuchen: aktion((a) => notationRepository.puenktlichkeitBuchen(a)),
       stellungnahmeSpeichern: aktion((a) => notationRepository.stellungnahmeSpeichern(a)),
       stellungnahmeStatus: aktion((a) => notationRepository.stellungnahmeStatus(a)),
+      schuldEntscheiden: aktion((a) => notationRepository.schuldEntscheiden(a)),
       stellungnahmeLoeschen: aktion((a) => notationRepository.stellungnahmeLoeschen(a)),
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps

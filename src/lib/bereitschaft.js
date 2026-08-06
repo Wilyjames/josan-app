@@ -30,11 +30,14 @@ const check = (ok, bereich, text, { blockierend = false, loesung = null } = {}) 
  *  ersatzKandidaten: [names]                           — §3.1 « solutions »
  *  fahrerKandidaten: [names]
  *  unterkunftFrei: n                                   — places libres connues
+ *  hinweise: [{ name, text }]                          — ce qui suit l'homme
+ *            (Stellungnahme ouverte) : signalé, jamais bloquant
  */
 export function schichtBereitschaft({
   personen = [], zeitOk = true, fahrer = null, fahrgemeinschaft = "unnoetig",
   unterkunft = null, material = null, stundenBisStart = null,
   ersatzKandidaten = [], fahrerKandidaten = [], unterkunftFrei = 0,
+  hinweise = [],
 } = {}) {
   const checks = [];
   const echte = personen.filter((p) => p && String(p.name || "").trim());
@@ -86,6 +89,14 @@ export function schichtBereitschaft({
     warnungen.length
       ? warnungen.map((p) => `${p.name}: ${p.warnung}`).join(" · ")
       : "Dokumente in Ordnung"));
+
+  // ---- ce qui suit l'homme : Stellungnahme ouverte (niveau 1, 08.08.2026).
+  //      JAMAIS bloquant : la Schicht part, mais l'Einsatzleiter le sait —
+  //      y compris sur un tout autre chantier que celui de l'affaire.
+  if (hinweise.length)
+    checks.push(check(false, "hinweis",
+      hinweise.map((h) => `${h.name}: ${h.text}`).join(" · "),
+      { loesung: "Schuldfrage in Notation & Stellungnahme entscheiden" }));
 
   // ---- le trajet : conducteur + véhicule, Fahrgemeinschaft ----
   if (fahrer && fahrer.noetig)
