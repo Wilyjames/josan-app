@@ -1,6 +1,7 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Lohn gesperrt, bis die Verwaltung das Dossier schließt": "Salaire bloque jusqu'a ce que la Verwaltung cloture le dossier",
     "ohne Platz — zweites Auto nötig": "sans place — deuxieme voiture necessaire",
     "weitere Wohngegend": "autre quartier",
     "Empfehlung": "Recommandation",
@@ -3121,6 +3122,7 @@ export default {
     "#2F6B33": "#2F6B33"
   },
   "en": {
+    "Lohn gesperrt, bis die Verwaltung das Dossier schließt": "Wage locked until the administration closes the file",
     "ohne Platz — zweites Auto nötig": "without a seat — second car needed",
     "weitere Wohngegend": "additional home area",
     "Empfehlung": "Recommendation",
@@ -6241,6 +6243,7 @@ export default {
     "problem": "problem"
   },
   "tr": {
+    "Lohn gesperrt, bis die Verwaltung das Dossier schließt": "Yonetim dosyayi kapatana kadar maas kilitli",
     "ohne Platz — zweites Auto nötig": "yersiz — ikinci arac gerekli",
     "weitere Wohngegend": "baska oturma bolgesi",
     "Empfehlung": "Oneri",
@@ -9361,6 +9364,7 @@ export default {
     "#2F6B33": "#2F6B33"
   },
   "pl": {
+    "Lohn gesperrt, bis die Verwaltung das Dossier schließt": "Wynagrodzenie zablokowane, dopoki administracja nie zamknie akt",
     "ohne Platz — zweites Auto nötig": "bez miejsca — potrzebny drugi samochod",
     "weitere Wohngegend": "kolejna okolica",
     "Empfehlung": "Rekomendacja",
@@ -12481,6 +12485,7 @@ export default {
     "#2F6B33": "#2F6B33"
   },
   "ro": {
+    "Lohn gesperrt, bis die Verwaltung das Dossier schließt": "Salariul este blocat pana cand administratia inchide dosarul",
     "ohne Platz — zweites Auto nötig": "fara loc — e nevoie de a doua masina",
     "weitere Wohngegend": "alta zona de locuit",
     "Empfehlung": "Recomandare",

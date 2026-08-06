@@ -51,7 +51,7 @@ import { seedeDemoLn, seedeDemoLnManagement, seedeDemoSakraKanal, istSakra, istL
 import { seedeDemoChat, chatRepository } from "../modules/chat/index.js";
 import { seedeDemoDateien } from "../modules/dateien/index.js";
 import { FuhrparkWaechter, FahrzeugProtokollSheet, useFuhrpark, fuehrerscheinStatus } from "../modules/fuhrpark/index.js";
-import { seedeDemoVerwaltung, useVerwaltung, maPlanbar, funktionenVon, PRUEF_LABEL } from "../modules/verwaltung/index.js";
+import { seedeDemoVerwaltung, useVerwaltung, maPlanbar, nichtPlanbar, funktionenVon, PRUEF_LABEL } from "../modules/verwaltung/index.js";
 // Cahier §9 (Bloc 3) : les deux modules qui n'existaient pas.
 import { unterkunftRepository, UNTERKUNFT_QK, maUnterkunftAm } from "../modules/unterkunft/index.js";
 // n°92 : la démo respecte TOUTES les fonctionnalités — seeds des modules
@@ -4040,6 +4040,9 @@ function printLohnabrechnung(data,sd,name,mk,ist){
   w.document.write(html);w.document.close();setTimeout(()=>{try{w.focus();w.print();}catch{}},400);
 }
 function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist}){
+  // §10 : « Son salaire ne doit pas non plus pouvoir être libéré ou payé tant
+  // que la Verwaltung n'a pas validé la situation. » (voir JOSAN-P1-047)
+  const vwLohn=useVerwaltung();
   const sd=data.stammdaten;
   const[seg,setSeg]=useState("alle");
   const[nurOk,setNurOk]=useState(false);
@@ -4065,6 +4068,21 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
   const tot=Object.values(rows).reduce((s,v)=>({net:s.net+v.net,grund:s.grund+v.grund,zu:s.zu+v.zu,brutto:s.brutto+v.brutto,count:s.count+v.count}),{net:0,grund:0,zu:0,brutto:0,count:0});
   const abM=lohnAb[mk]||{};
   const toggleAb=(name)=>{const id=maByName(sd,name)?.id||name;
+    // AUDIT 06.08 (JOSAN-P1-047) — la case « abgerechnet » EST la libération du
+    // salaire, par Mitarbeiter et par mois. Le §10 exige : « Son salaire ne
+    // doit pas non plus pouvoir être libéré ou payé tant que la Verwaltung n'a
+    // pas validé la situation. » Côté Lohn, `nichtPlanbar` ne servait qu'à un
+    // BANDEAU — qui promettait même « erst wenn die Verwaltung das Dossier
+    // schließt, wird der Lohn freigegeben » — pendant que cette case cochait
+    // sans rien vérifier. Un texte rouge n'est pas un verrou.
+    // DÉCOCHER reste permis : retirer une libération n'est pas en accorder une.
+    if(!abM[id]){
+      const m=maByName(sd,name);
+      const gesperrt=m&&nichtPlanbar([m],vwLohn.maDokumente||[],vwLohn.dokumentTypen||[],vwLohn.maFunktionen||{},new Date(),sd)
+        .find(x=>!x.planbar);
+      if(gesperrt){
+        toast(`⛔ ${name} — ${tt("Lohn gesperrt, bis die Verwaltung das Dossier schließt")}: ${gesperrt.gruende.map(g=>g.typName).join(", ")}`,"err");
+        return;}}
     setLohnAb({...lohnAb,[mk]:{...abM,[id]:abM[id]?null:new Date().toISOString()}});};
   const csv=()=>{const esc=(x)=>'"'+String(x??"").replace(/"/g,'""')+'"';
     // AUDIT 06.08 (JOSAN-P1-018) — la Steuerklasse MANQUAIT ici. Le n°102 exige
