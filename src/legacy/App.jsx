@@ -57,6 +57,7 @@ import { unterkunftRepository, UNTERKUNFT_QK, maUnterkunftAm, maBedarfStufe,
   unterkunftRegelnRepository, unterkunftProblemMelden, REGELN_STANDARD } from "../modules/unterkunft/index.js";
 import { fahrgemeinschaftenRepository, fgProblemRepository, fgVorschlagRepository, maFgStatusAm, kraftstoffKonflikte } from "../modules/fahrgemeinschaft/index.js";
 import { schichtBereitschaft, BEREITSCHAFT_FARBE, BEREITSCHAFT_WORT } from "../lib/bereitschaft.js";
+import { abwesenheitsImpakt } from "../lib/impakt.js";
 // n°92 : la démo respecte TOUTES les fonctionnalités — seeds des modules
 // qui restaient vides au banc (Unterkunft, Fahrgemeinschaft, Büro, LN-Klärung).
 import { seedeDemoUnterkunft } from "../modules/unterkunft/repository.js";
@@ -3037,6 +3038,22 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
             <div className="antrag-body"><div className="antrag-t"><b>{a.name}</b> · {tt(M.label)}</div>
               <div className="antrag-d">{a.detail}</div>
               <div className="antrag-m">{new Date(a.erstellt).toLocaleDateString(activeLocale())}{a.betrag?` · ${euro(a.betrag)}`:""}{a.von?` · ${a.von} → ${a.bis||a.von}`:""}</div>
+              {/* Konzept Optimierung 08.08 §2.4/§3.3 — AVANT de décider, ce
+                  que cette absence va toucher, et ce qu'on peut y faire.
+                  Le motif médical ne quitte JAMAIS cet écran. */}
+              {(a.typ==="urlaub"||a.typ==="krank")&&(st==="eingereicht"||st==="in_pruefung")&&(()=>{
+                const imp=abwesenheitsImpakt({
+                  abwesenheit:{name:a.name,von:a.von,bis:a.bis||a.von},
+                  maId:(maByName(data&&data.stammdaten,a.name)||{}).id||null,
+                  einsaetze:allEinsaetze(data).map(e=>({name:e.name,baustelle:e.baustelle,
+                    datum:e.date?isoDay(e.date):null,status:e.status})),
+                });
+                if(!imp.anzahl)return null;
+                return(<div className="ln-panel" style={{marginTop:6}}>
+                  <div className="fns"><b>⚠ {tt("Auswirkungen")}:</b> {imp.betroffen.map(b=>tt(b.text)).join(" · ")}</div>
+                  {imp.vorschlaege.map((v,vi)=>(
+                    <div key={vi} className="fns" style={{opacity:.85}}>→ {tt(v.text)}</div>))}
+                </div>);})()}
               {a.fileId&&<button className="linkbtn" style={{marginTop:6}} onClick={()=>openAU(a)}>{tt("📎 AU-Bescheinigung herunterladen")}{a.fname?` (${a.fname})`:""}</button>}</div>
             {(st==="eingereicht"||st==="in_pruefung")?(darfEntscheiden(a.typ)?<div className="antrag-btns">
               {locked&&<span className="fns" style={{fontSize:11,color:C.amber,alignSelf:"center"}}>{tt("📎 zuerst öffnen")}</span>}
