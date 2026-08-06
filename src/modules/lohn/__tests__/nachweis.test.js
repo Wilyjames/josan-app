@@ -415,11 +415,16 @@ describe("Bloc 14 — le Nachweis contient chacun des contenus exigés", () => {
     expect(n.kontrollen.keinZusatzAufKategorien).toBe(true);
   });
 
-  it("④ les taux ÜZ/NZ/SZ/FZ du modèle : 25/25/50/100, réglables (Bloc 13)", () => {
+  it("④ les taux suivent LES RÈGLES DE LA PAIE — décision Wilfrid 07.08", () => {
+    // « je dois pouvoir einstellen cela dans l'app » : une seule source.
+    // NZ/SZ/FZ dérivent des règles de Zuschlag actives (z-nacht 25, z-so 50,
+    // z-fei 125) — celles que la paie applique et que le panneau édite.
+    // Le FZ à 100 du gabarit n'était qu'un second défaut qui contredisait la
+    // paie de 36 €/jour ; il ne reste que comme filet si la règle disparaît.
     expect(n.lohnkosten.zuschlaege.uez.prozent).toBe(25);
     expect(n.lohnkosten.zuschlaege.nz.prozent).toBe(25);
     expect(n.lohnkosten.zuschlaege.sz.prozent).toBe(50);
-    expect(n.lohnkosten.zuschlaege.fz.prozent).toBe(100);
+    expect(n.lohnkosten.zuschlaege.fz.prozent, "le taux que la paie VERSE").toBe(125);
   });
 
   it("⑤ la chaîne AZK : Vormonat, Aufbau, Abbau, NEU", () => {

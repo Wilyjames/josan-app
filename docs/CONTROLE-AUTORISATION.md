@@ -126,3 +126,44 @@ s'il existe une fenêtre à l'arrière.
 ---
 *Établi le 06.08.2026. Les trois requêtes sont en lecture seule — les exécuter
 ne modifie rien.*
+
+---
+
+## DÉCISION DU 07.08 — Wilfrid a dit « oui, faisons ça »
+
+La migration est écrite et prête :
+**`supabase/migrations/20260807000000_app_state_rls.sql`**.
+
+### Ce qu'elle fait
+- **Ferme la porte anonyme** : sans session (e-mail + mot de passe de
+  l'AuthGate), plus aucune lecture ni écriture d'`app_state`. La clé publiable
+  seule ne donne plus rien.
+- **Ne casse rien** : l'app entière vit derrière l'AuthGate, chaque requête
+  porte le JWT `authenticated` ; le temps réel (`postgres_changes`) continue
+  de fonctionner pour les connectés ; aucun `delete` client n'existe.
+- **Limite dite honnêtement** : elle ne sépare PAS les rôles par ligne — le
+  KV n'a pas cette granularité (une clé porte les données de tous). Ce
+  cloisonnement reste celui de l'écran, comme aujourd'hui.
+
+### Mode d'emploi (5 minutes, dans TON dashboard Supabase)
+1. **Diagnostic** — colle les 3 requêtes ci-dessus dans le SQL Editor et note
+   les résultats (surtout la requête 1 : `rls_aktiv`).
+2. **Application** — colle le contenu du fichier de migration tel quel dans le
+   SQL Editor et exécute. (Ou `supabase db push` si le CLI est relié.)
+3. **Vérification côté app** — ouvre www.josan-cockpit.de, connecte-toi,
+   change une case du plan, ouvre un second onglet : la modification doit s'y
+   refléter (temps réel intact).
+4. **Contre-épreuve anonyme** — dans un terminal, SANS être connecté :
+
+   ```bash
+   curl -s "https://<ton-projet>.supabase.co/rest/v1/app_state?select=key&limit=3" -H "apikey: <clé publiable>"
+   ```
+
+   Attendu : `[]` (liste vide). Avant la migration, cette même commande
+   renvoyait des clés — c'était tout le problème.
+
+### Retour arrière (si un appareil se retrouvait bloqué)
+```sql
+alter table public.app_state disable row level security;
+grant select, insert, update on public.app_state to anon;
+```

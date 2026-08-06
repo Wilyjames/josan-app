@@ -240,6 +240,9 @@ describe("Szenario 1A — Mitarbeiter : sa semaine entière, seule", () => {
 
     // ㉑㉒ panne signalée · véhicule demandé
     const fz = await fuhrparkRepository.speichern({ kennzeichen: "GG-JS 42", typ: "auto", verbrauch: "7.5" });
+    // P1-033 (décision Wilfrid 07.08) : la Zuordnung exige un permis
+    // valable — les fixtures le posent, comme la vraie Verwaltung le ferait.
+    await fuhrparkRepository.fuehrerscheinSetzen(ANNA.id, { nummer: "B-" + String(ANNA.id), klassen: "B", gueltigBis: "2030-12-31" });
     await fuhrparkRepository.zuordnen({
       fahrzeugId: fz.id, mitarbeiterId: ANNA.id, mitarbeiterName: ANNA.name, akteur: "Fuhrpark",
     });

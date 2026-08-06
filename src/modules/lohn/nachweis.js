@@ -20,32 +20,49 @@
 //  majoration ÜZ et ne va PAS au compte — jamais les deux à la fois.
 // ============================================================
 import { dayDate, isoDay } from "../../lib/dates.js";
-import { rateFor, zuschlaegeFuer, maByName, zusatzFuer } from "../../lib/lohn.js";
+import { rateFor, zuschlaegeFuer, maByName, zusatzFuer, ZUSCHLAG_DEF } from "../../lib/lohn.js";
 import { funktionsCode, funktionsLabel, FUNKTIONS_KATALOG, ZEIT_KATEGORIEN, zeitKategorie } from "../../lib/funktionen.js";
 import { vertragMitVolumen, zuschlaegeErlaubt, azkMonat, ueberzeitRegel, absenzBezahlt } from "../../lib/vertrag.js";
 
 export const NACHWEIS_SAETZE_STANDARD = { uez: 25, nz: 25, sz: 50, fz: 100 };
 
 // ============================================================
-//  AUDIT 06.08 — ÉCART CONNU ET NON TRANCHÉ : FZ 100 % ICI, 125 % À LA PAIE.
+//  DÉCISION WILFRID 07.08 (JOSAN-P0-005) — « je dois pouvoir einstellen cela
+//  dans l'app » : UNE SEULE SOURCE pour les pourcentages, réglable.
 //
-//  Le gabarit officiel de la maison (docs/VORLAGE-NACHWEIS.md, décodé cellule
-//  par cellule) imprime **FZ 100 %**. La paie, elle, applique la règle
-//  `z-fei` de `ZUSCHLAG_DEF` — **125 %**. Sur une journée de 8 h à 18 €/h un
-//  jour férié : la paie verse 180 €, le Stundenzettel du même mois en imprime
-//  144. **36 € d'écart**, et deux documents de l'entreprise qui ne disent pas
-//  la même chose.
+//  L'écart historique : le gabarit imprimait FZ 100 %, la paie appliquait la
+//  règle `z-fei` à 125 % — 36 € d'écart sur une journée de 8 h à 18 €/h, deux
+//  documents officiels en désaccord. Wilfrid a tranché : le taux se règle dans
+//  l'app, et il gouverne LES DEUX documents.
 //
-//  JE NE TRANCHE PAS. Aligner le Nachweis sur 125 % changerait un document de
-//  référence ; aligner la paie sur 100 % changerait ce que les gens touchent.
-//  C'est une décision de Wilfrid, pas une correction technique. Le constat est
-//  porté dans docs/AUDIT-FINDINGS.md avec les deux options.
-//
-//  Ce qui EST corrigé : le panneau Konditionen annonçait « Gilt für Nachweis
-//  UND Lohnkosten » alors que `sd.nachweisSaetze` n'est lu QUE par ce fichier.
-//  L'écran disait faux sur son propre effet ; son texte a été rectifié.
+//  Concrètement : NZ, SZ et FZ du Nachweis sont DÉRIVÉS des règles de
+//  Zuschlag actives (`sd.zuschlaege.regeln`) — celles que la paie applique et
+//  que le panneau Konditionen édite. Le champ du panneau écrit la règle ; la
+//  règle nourrit la paie ET le Nachweis. Plus deux tables, plus d'écart
+//  possible. `NACHWEIS_SAETZE_STANDARD` ne sert plus que de filet quand une
+//  règle est absente ou désactivée. ÜZ n'est pas une règle horaire (c'est le
+//  régime AZK/zuschlag) : il reste réglé par `sd.nachweisSaetze.uez`.
 // ============================================================
-export const nachweisSaetze = (sd) => ({ ...NACHWEIS_SAETZE_STANDARD, ...((sd && sd.nachweisSaetze) || {}) });
+/** Le pourcentage que la PAIE applique pour un type de règle, ou `null`. */
+function prozAusRegeln(sd, typ, tag = null) {
+  const Z = (sd && sd.zuschlaege) || ZUSCHLAG_DEF;
+  const r = (Z.regeln || []).find((x) => x && x.aktiv !== false && x.typ === typ
+    && (tag == null || (Array.isArray(x.tage) && x.tage.includes(tag))));
+  return r && r.proz != null && r.proz !== "" ? Number(r.proz) : null;
+}
+
+export const nachweisSaetze = (sd) => {
+  const nz = prozAusRegeln(sd, "nacht");
+  const sz = prozAusRegeln(sd, "tag", 6);       // 6 = dimanche dans ce catalogue
+  const fz = prozAusRegeln(sd, "feiertag");
+  return {
+    uez: (sd && sd.nachweisSaetze && sd.nachweisSaetze.uez != null && sd.nachweisSaetze.uez !== "")
+      ? +sd.nachweisSaetze.uez : NACHWEIS_SAETZE_STANDARD.uez,
+    nz: nz != null ? nz : NACHWEIS_SAETZE_STANDARD.nz,
+    sz: sz != null ? sz : NACHWEIS_SAETZE_STANDARD.sz,
+    fz: fz != null ? fz : NACHWEIS_SAETZE_STANDARD.fz,
+  };
+};
 
 /** VMA (Verpflegungsmehraufwand) : dû à partir de `vmaAbStunden` nettes par
  *  jour (règle allemande des 8 h), au taux réglé — rien en dur. */

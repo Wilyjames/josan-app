@@ -21,7 +21,7 @@ import { tt } from "../../../i18n.js";
 import { euro, fmtH } from "../../../lib/format.js";
 import { dateLabel, monthKey, monthLabel, dayDate, DAYS_S } from "../../../lib/dates.js";
 import { allEinsaetze, FUNKTIONEN } from "../../../lib/woche.js";
-import { setPausenregel, maByName } from "../../../lib/lohn.js";
+import { setPausenregel, maByName, ZUSCHLAG_DEF } from "../../../lib/lohn.js";
 import { sGet } from "../../../lib/storage.js";
 import { kategorienAusDaten, nachweisReihe } from "../nachweis.js";
 // n°71 : les jours Büro validés nourrissent aussi le PDF du Verlaufs (Bloc 29).
@@ -508,12 +508,34 @@ function KonditionenTab({ sd, setStammdaten, kf, toast }) {
     setStammdaten({ ...sd, absenzRegeln: A });
   };
 
-  // Bloc 13 : « ÜZ 25 % · NZ 25 % · SZ 50 % · FZ 100 % — ces pourcentages
-  // doivent rester configurables. » Champ vide = valeur initiale.
+  // DÉCISION WILFRID 07.08 (JOSAN-P0-005) : « je dois pouvoir einstellen cela
+  // dans l'app » — UNE source. NZ/SZ/FZ écrivent directement la RÈGLE de
+  // Zuschlag correspondante (celle que la paie applique) ; le Nachweis en
+  // dérive ses taux. ÜZ n'est pas une règle horaire : il reste à part.
+  const REGEL_JE_SATZ = { nz: { typ: "nacht" }, sz: { typ: "tag", tag: 6 }, fz: { typ: "feiertag" } };
+  const regelFuer = (k) => {
+    const ziel = REGEL_JE_SATZ[k]; if (!ziel) return null;
+    return (((sd.zuschlaege || ZUSCHLAG_DEF).regeln) || []).find((r) => r && r.aktiv !== false
+      && r.typ === ziel.typ && (ziel.tag == null || (Array.isArray(r.tage) && r.tage.includes(ziel.tag)))) || null;
+  };
   const setNachweisSatz = (k, v) => {
-    const S = { ...(sd.nachweisSaetze || {}) };
-    if (v === "") delete S[k]; else S[k] = +v;
-    setStammdaten({ ...sd, nachweisSaetze: S });
+    if (k === "uez") {
+      const S = { ...(sd.nachweisSaetze || {}) };
+      if (v === "") delete S.uez; else S.uez = +v;
+      setStammdaten({ ...sd, nachweisSaetze: S });
+      return;
+    }
+    const Z = sd.zuschlaege || JSON.parse(JSON.stringify(ZUSCHLAG_DEF));
+    const ziel = regelFuer(k);
+    const standard = { nz: 25, sz: 50, fz: 125 }[k];
+    const regeln = (Z.regeln || []).map((r) => (ziel && r.id === ziel.id
+      ? { ...r, proz: v === "" ? standard : +v } : r));
+    setStammdaten({ ...sd, zuschlaege: { ...Z, regeln } });
+  };
+  const satzWert = (k) => {
+    if (k === "uez") return (sd.nachweisSaetze || {}).uez ?? "";
+    const r = regelFuer(k);
+    return r && r.proz != null ? r.proz : "";
   };
 
   return (
@@ -523,12 +545,12 @@ function KonditionenTab({ sd, setStammdaten, kf, toast }) {
         <div className="sec-h"><span className="sec-n">%</span>
           <span className="sec-t">{tt("ZUSCHLÄGE ÜZ · NZ · SZ · FZ (% DES GRUNDLOHNS)")}</span></div>
         <div className="sec-b">
-          <div className="hint">{tt("Ausgangswerte der Vorlage: ÜZ 25 % · NZ 25 % · SZ 50 % · FZ 100 %. Leeres Feld = Ausgangswert. Gilt NUR für den Nachweis (Stundenzettel) — die Lohnkosten folgen den Zuschlag-Regeln unten. Nichts steht fest im Code.")}</div>
+          <div className="hint">{tt("EINE Quelle: NZ, SZ und FZ sind die Zuschlag-Regeln selbst — sie gelten für den LOHN und den NACHWEIS zugleich. ÜZ gilt nur für den Nachweis (Überzeit folgt dem AZK-Regime). Leeres Feld = Standard der Regel.")}</div>
           <div className="st-form" style={{ marginTop: 6 }}>
             {[["uez", "ÜZ (Überzeit)"], ["nz", "NZ (Nacht)"], ["sz", "SZ (Sonntag)"], ["fz", "FZ (Feiertag)"]].map(([k, l]) => (
               <label key={k}>{tt(l)}
                 <input className="inp" type="number" step="5" min="0"
-                  value={(sd.nachweisSaetze || {})[k] ?? ""} placeholder={String(NACHWEIS_SAETZE_STANDARD[k])}
+                  value={satzWert(k)} placeholder={String(k === "fz" ? 125 : NACHWEIS_SAETZE_STANDARD[k])}
                   onChange={(e) => setNachweisSatz(k, e.target.value)} /> %
               </label>))}
           </div>

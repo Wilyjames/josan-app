@@ -433,6 +433,9 @@ describe("D · les papiers — documents, verrous, DSGVO", () => {
 describe("E · véhicules en mouvement", () => {
   it("E1 · le matin : GG-JS 1 passe à Anna — période ouverte, auteur connu", async () => {
     const fz = await fuhrparkRepository.speichern({ kennzeichen: "GG-JS 1", typ: "auto", verbrauch: "7.5", tuevBis: "2027-06-01" });
+    // P1-033 (décision Wilfrid 07.08) : la Zuordnung exige un permis
+    // valable — les fixtures le posent, comme la vraie Verwaltung le ferait.
+    await fuhrparkRepository.fuehrerscheinSetzen(ANNA.id, { nummer: "B-" + String(ANNA.id), klassen: "B", gueltigBis: "2030-12-31" });
     await fuhrparkRepository.zuordnungPeriodeSpeichern({
       fahrzeugId: fz.id, mitarbeiterId: ANNA.id, mitarbeiterName: ANNA.name, von: "2026-08-03", bis: null, akteur: "Fuhrpark" });
     const fp = await fuhrparkRepository.uebersicht();

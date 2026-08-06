@@ -1,6 +1,7 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "EINE Quelle: NZ, SZ und FZ sind die Zuschlag-Regeln selbst — sie gelten für den LOHN und den NACHWEIS zugleich. ÜZ gilt nur für den Nachweis (Überzeit folgt dem AZK-Regime). Leeres Feld = Standard der Regel.": "UNE seule source : NZ, SZ et FZ sont les regles de Zuschlag elles-memes — elles valent pour la PAIE et le NACHWEIS a la fois. UZ ne vaut que pour le Nachweis (l'Uberzeit suit le regime AZK). Champ vide = standard de la regle.",
     "Lohn gesperrt, bis die Verwaltung das Dossier schließt": "Salaire bloque jusqu'a ce que la Verwaltung cloture le dossier",
     "ohne Platz — zweites Auto nötig": "sans place — deuxieme voiture necessaire",
     "weitere Wohngegend": "autre quartier",
@@ -3122,6 +3123,7 @@ export default {
     "#2F6B33": "#2F6B33"
   },
   "en": {
+    "EINE Quelle: NZ, SZ und FZ sind die Zuschlag-Regeln selbst — sie gelten für den LOHN und den NACHWEIS zugleich. ÜZ gilt nur für den Nachweis (Überzeit folgt dem AZK-Regime). Leeres Feld = Standard der Regel.": "ONE source: NZ, SZ and FZ are the surcharge rules themselves — they apply to PAYROLL and the NACHWEIS alike. UZ applies only to the Nachweis (overtime follows the AZK regime). Empty field = rule default.",
     "Lohn gesperrt, bis die Verwaltung das Dossier schließt": "Wage locked until the administration closes the file",
     "ohne Platz — zweites Auto nötig": "without a seat — second car needed",
     "weitere Wohngegend": "additional home area",
@@ -6243,6 +6245,7 @@ export default {
     "problem": "problem"
   },
   "tr": {
+    "EINE Quelle: NZ, SZ und FZ sind die Zuschlag-Regeln selbst — sie gelten für den LOHN und den NACHWEIS zugleich. ÜZ gilt nur für den Nachweis (Überzeit folgt dem AZK-Regime). Leeres Feld = Standard der Regel.": "TEK kaynak: NZ, SZ ve FZ zam kurallarinin kendisidir — hem BORDRO hem NACHWEIS icin gecerlidir. UZ yalnizca Nachweis icindir (fazla mesai AZK rejimini izler). Bos alan = kural varsayilani.",
     "Lohn gesperrt, bis die Verwaltung das Dossier schließt": "Yonetim dosyayi kapatana kadar maas kilitli",
     "ohne Platz — zweites Auto nötig": "yersiz — ikinci arac gerekli",
     "weitere Wohngegend": "baska oturma bolgesi",
@@ -9364,6 +9367,7 @@ export default {
     "#2F6B33": "#2F6B33"
   },
   "pl": {
+    "EINE Quelle: NZ, SZ und FZ sind die Zuschlag-Regeln selbst — sie gelten für den LOHN und den NACHWEIS zugleich. ÜZ gilt nur für den Nachweis (Überzeit folgt dem AZK-Regime). Leeres Feld = Standard der Regel.": "JEDNO zrodlo: NZ, SZ i FZ to same reguly dodatkow — obowiazuja dla PLAC i NACHWEIS jednoczesnie. UZ dotyczy tylko Nachweis (nadgodziny ida za rezimem AZK). Puste pole = standard reguly.",
     "Lohn gesperrt, bis die Verwaltung das Dossier schließt": "Wynagrodzenie zablokowane, dopoki administracja nie zamknie akt",
     "ohne Platz — zweites Auto nötig": "bez miejsca — potrzebny drugi samochod",
     "weitere Wohngegend": "kolejna okolica",
@@ -12485,6 +12489,7 @@ export default {
     "#2F6B33": "#2F6B33"
   },
   "ro": {
+    "EINE Quelle: NZ, SZ und FZ sind die Zuschlag-Regeln selbst — sie gelten für den LOHN und den NACHWEIS zugleich. ÜZ gilt nur für den Nachweis (Überzeit folgt dem AZK-Regime). Leeres Feld = Standard der Regel.": "O SINGURA sursa: NZ, SZ si FZ sunt chiar regulile de spor — valabile pentru SALARIU si NACHWEIS deopotriva. UZ e doar pentru Nachweis (orele suplimentare urmeaza regimul AZK). Camp gol = standardul regulii.",
     "Lohn gesperrt, bis die Verwaltung das Dossier schließt": "Salariul este blocat pana cand administratia inchide dosarul",
     "ohne Platz — zweites Auto nötig": "fara loc — e nevoie de a doua masina",
     "weitere Wohngegend": "alta zona de locuit",

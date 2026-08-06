@@ -160,6 +160,15 @@ const kv = {
     const neuId = mitarbeiterId || null;
     if ((f.mitarbeiterId || null) === neuId)
       return { fahrzeugId, mitarbeiterId: neuId }; // rien à faire (comme le trigger)
+    // DÉCISION WILFRID 07.08 (JOSAN-P1-033) : pas de Zuordnung sans permis
+    // valable — même verrou que la Zuordnung par période et que la remise
+    // des clés. Retirer (neuId null) reste toujours permis.
+    if (neuId) {
+      const fs = fuehrerscheinStatus((S.fuehrerscheine || {})[neuId]);
+      if (!fs.fahrbereit)
+        throw new Error("Zuordnung gesperrt: " + fs.label
+          + " — Führerschein zuerst im Fuhrpark erfassen/prüfen.");
+    }
     const jetzt = new Date().toISOString();
     await sSet(FUHRPARK_KEY, {
       ...S,
@@ -184,18 +193,17 @@ const kv = {
     const S = norm(await sGet(FUHRPARK_KEY, null));
     const f = S.fahrzeuge.find((x) => x.id === fahrzeugId);
     if (!f) throw new Error("Fahrzeug nicht gefunden");
-    // AUDIT 06.08 — POINT OUVERT, NON TRANCHÉ : faut-il BLOQUER la Zuordnung
-    // quand le permis manque ou a expiré ?
-    // Les mots de Wilfrid : « pour le fuhrpark il doit avoir une base de donnée
-    // qui VERIFIE le permie de chaque mitabeiter ». Il dit vérifier, pas
-    // interdire. Le blocage dur existe déjà là où les clés changent de main —
-    // `protokollSpeichern` refuse une `uebernahme` sans permis valable (l. 413),
-    // et c'est le moment qui engage vraiment la responsabilité.
-    // J'avais posé ici un blocage supplémentaire ; il faisait tomber dix
-    // scénarios et, surtout, il empêchait le Fuhrpark d'enregistrer une
-    // affectation prévue avant d'avoir reçu la copie du permis. Interdire un
-    // acte d'organisation n'est pas ce qui a été demandé. Décision de Wilfrid,
-    // portée dans docs/AUDIT-FINDINGS.md.
+    // DÉCISION WILFRID 07.08 (JOSAN-P1-033) — le point avait été posé puis
+    // retiré, et lui soumis : il a tranché « oui ». La Zuordnung est donc
+    // BLOQUÉE quand le permis manque, a expiré ou n'est pas fahrbereit —
+    // même verrou que la remise des clés (`protokollSpeichern`, uebernahme).
+    // Retirer une affectation (mitarbeiterId vide) reste toujours permis.
+    if (mitarbeiterId) {
+      const fs = fuehrerscheinStatus((S.fuehrerscheine || {})[mitarbeiterId]);
+      if (!fs.fahrbereit)
+        throw new Error("Zuordnung gesperrt: " + fs.label
+          + " — Führerschein zuerst im Fuhrpark erfassen/prüfen.");
+    }
     const vonIso = new Date(von).toISOString();
     const bisIso = bis ? new Date(bis).toISOString() : null;
     const zuordnungen = zuordnungMitPeriode(S.zuordnungen,

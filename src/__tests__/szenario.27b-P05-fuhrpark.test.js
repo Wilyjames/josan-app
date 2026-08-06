@@ -87,9 +87,13 @@ describe("A · le parc et le TÜV", () => {
 describe("B · la Zuordnung Auto ↔ Mitarbeiter", () => {
   it("B1 · des périodes précises — une seule ouverte à la fois par véhicule", async () => {
     const fz = await auto();
+    // P1-033 (décision Wilfrid 07.08) : la Zuordnung exige un permis
+    // valable — les fixtures le posent, comme la vraie Verwaltung le ferait.
+    await fuhrparkRepository.fuehrerscheinSetzen(ANNA.id, { nummer: "B-" + String(ANNA.id), klassen: "B", gueltigBis: "2030-12-31" });
     await fuhrparkRepository.zuordnungPeriodeSpeichern({
       fahrzeugId: fz.id, mitarbeiterId: ANNA.id, mitarbeiterName: ANNA.name,
       von: "2026-07-01", bis: "2026-07-15", akteur: AKTEUR });
+    await fuhrparkRepository.fuehrerscheinSetzen(BERND.id, { nummer: "B-" + String(BERND.id), klassen: "B", gueltigBis: "2030-12-31" });
     await fuhrparkRepository.zuordnungPeriodeSpeichern({
       fahrzeugId: fz.id, mitarbeiterId: BERND.id, mitarbeiterName: BERND.name,
       von: "2026-07-16", bis: null, akteur: AKTEUR });
@@ -99,6 +103,7 @@ describe("B · la Zuordnung Auto ↔ Mitarbeiter", () => {
   });
   it("B2 · chaque Zuordnung porte son AUTEUR et sa date", async () => {
     const fz = await auto();
+    await fuhrparkRepository.fuehrerscheinSetzen(ANNA.id, { nummer: "B-" + String(ANNA.id), klassen: "B", gueltigBis: "2030-12-31" });
     await fuhrparkRepository.zuordnungPeriodeSpeichern({
       fahrzeugId: fz.id, mitarbeiterId: ANNA.id, mitarbeiterName: ANNA.name, von: "2026-07-01", bis: null, akteur: AKTEUR });
     const hist = historieVon((await fuhrparkRepository.uebersicht()).zuordnungen, fz.id);
@@ -106,6 +111,7 @@ describe("B · la Zuordnung Auto ↔ Mitarbeiter", () => {
   });
   it("B3 · une période se corrige (le conducteur part plus tôt)", async () => {
     const fz = await auto();
+    await fuhrparkRepository.fuehrerscheinSetzen(ANNA.id, { nummer: "B-" + String(ANNA.id), klassen: "B", gueltigBis: "2030-12-31" });
     await fuhrparkRepository.zuordnungPeriodeSpeichern({
       fahrzeugId: fz.id, mitarbeiterId: ANNA.id, mitarbeiterName: ANNA.name, von: "2026-07-01", bis: "2026-07-15", akteur: AKTEUR });
     let hist = historieVon((await fuhrparkRepository.uebersicht()).zuordnungen, fz.id);
@@ -116,8 +122,10 @@ describe("B · la Zuordnung Auto ↔ Mitarbeiter", () => {
   });
   it("B4 · deux conducteurs ne se chevauchent JAMAIS sur le même véhicule", async () => {
     const fz = await auto();
+    await fuhrparkRepository.fuehrerscheinSetzen(ANNA.id, { nummer: "B-" + String(ANNA.id), klassen: "B", gueltigBis: "2030-12-31" });
     await fuhrparkRepository.zuordnungPeriodeSpeichern({
       fahrzeugId: fz.id, mitarbeiterId: ANNA.id, mitarbeiterName: ANNA.name, von: "2026-07-01", bis: "2026-07-10", akteur: AKTEUR });
+    await fuhrparkRepository.fuehrerscheinSetzen(BERND.id, { nummer: "B-" + String(BERND.id), klassen: "B", gueltigBis: "2030-12-31" });
     await fuhrparkRepository.zuordnungPeriodeSpeichern({
       fahrzeugId: fz.id, mitarbeiterId: BERND.id, mitarbeiterName: BERND.name, von: "2026-07-16", bis: null, akteur: AKTEUR });
     const hist = historieVon((await fuhrparkRepository.uebersicht()).zuordnungen, fz.id);
@@ -127,6 +135,7 @@ describe("B · la Zuordnung Auto ↔ Mitarbeiter", () => {
   });
   it("B5 · une période saisie par erreur se supprime", async () => {
     const fz = await auto();
+    await fuhrparkRepository.fuehrerscheinSetzen(BERND.id, { nummer: "B-" + String(BERND.id), klassen: "B", gueltigBis: "2030-12-31" });
     await fuhrparkRepository.zuordnungPeriodeSpeichern({
       fahrzeugId: fz.id, mitarbeiterId: BERND.id, mitarbeiterName: BERND.name, von: "2026-06-01", bis: "2026-06-05", akteur: AKTEUR });
     const hist = historieVon((await fuhrparkRepository.uebersicht()).zuordnungen, fz.id);
@@ -136,6 +145,7 @@ describe("B · la Zuordnung Auto ↔ Mitarbeiter", () => {
   it("B6 · l'historique se lit PAR véhicule — pas de mélange", async () => {
     const f1 = await auto({ kennzeichen: "GG-A 1" });
     const f2 = await auto({ kennzeichen: "GG-A 2" });
+    await fuhrparkRepository.fuehrerscheinSetzen(ANNA.id, { nummer: "B-" + String(ANNA.id), klassen: "B", gueltigBis: "2030-12-31" });
     await fuhrparkRepository.zuordnungPeriodeSpeichern({
       fahrzeugId: f1.id, mitarbeiterId: ANNA.id, mitarbeiterName: ANNA.name, von: "2026-07-01", bis: null, akteur: AKTEUR });
     const fp = await fuhrparkRepository.uebersicht();
@@ -144,6 +154,7 @@ describe("B · la Zuordnung Auto ↔ Mitarbeiter", () => {
   });
   it("B7 · la Zuordnung simple (zuordnen) ouvre une période au conducteur", async () => {
     const fz = await auto();
+    await fuhrparkRepository.fuehrerscheinSetzen(ANNA.id, { nummer: "B-" + String(ANNA.id), klassen: "B", gueltigBis: "2030-12-31" });
     await fuhrparkRepository.zuordnen({ fahrzeugId: fz.id, mitarbeiterId: ANNA.id, mitarbeiterName: ANNA.name, akteur: AKTEUR });
     const hist = historieVon((await fuhrparkRepository.uebersicht()).zuordnungen, fz.id);
     expect(hist.length).toBeGreaterThan(0);
@@ -152,6 +163,9 @@ describe("B · la Zuordnung Auto ↔ Mitarbeiter", () => {
   it("B8 · SYNCHRO : deux Zuordnungen au même instant (2 véhicules) — les deux restent", async () => {
     const f1 = await auto({ kennzeichen: "GG-B 1" });
     const f2 = await auto({ kennzeichen: "GG-B 2" });
+    // P1-033 : les deux conducteurs ont un permis valable avant l'affectation.
+    await fuhrparkRepository.fuehrerscheinSetzen(ANNA.id, { nummer: "B-" + ANNA.id, klassen: "B", gueltigBis: "2030-12-31" });
+    await fuhrparkRepository.fuehrerscheinSetzen(BERND.id, { nummer: "B-" + BERND.id, klassen: "B", gueltigBis: "2030-12-31" });
     await Promise.all([
       fuhrparkRepository.zuordnungPeriodeSpeichern({
         fahrzeugId: f1.id, mitarbeiterId: ANNA.id, mitarbeiterName: ANNA.name, von: "2026-07-01", bis: null, akteur: AKTEUR }),
@@ -437,6 +451,7 @@ describe("F · notifications & interconnexion (n°85)", () => {
   });
   it("F8 · après toute la journée : rien ne s'est perdu nulle part", async () => {
     const fz = await auto();
+    await fuhrparkRepository.fuehrerscheinSetzen(ANNA.id, { nummer: "B-" + String(ANNA.id), klassen: "B", gueltigBis: "2030-12-31" });
     await fuhrparkRepository.zuordnungPeriodeSpeichern({
       fahrzeugId: fz.id, mitarbeiterId: ANNA.id, mitarbeiterName: ANNA.name, von: "2026-07-01", bis: null, akteur: AKTEUR });
     await fuhrparkRepository.kfzKostenSpeichern({ fahrzeugId: fz.id, art: "kfz_steuer", betrag: 320, datum: "2026-01-15" });

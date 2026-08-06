@@ -69,7 +69,8 @@ describe("Bloc 15b — la structure du template, section par section", () => {
     expect(labels.slice(1, 14)).toEqual(FUNKTIONS_KATALOG.map((f) => `${f.code} - ${f.kuerzel}`));
     expect(labels.slice(14, 19)).toEqual(["Unproduktiv", "Krank", "Urlaub", "Feiertag", "Büro"]);
     expect(labels.slice(19, 21)).toEqual(["AZK Auf", "AZK Ab"]);
-    expect(labels.slice(21)).toEqual(["ÜZ - 25%", "NZ - 25%", "SZ - 50%", "FZ - 100%"]);
+    // Décision Wilfrid 07.08 : FZ = la règle de la paie (125 %), une seule source.
+    expect(labels.slice(21)).toEqual(["ÜZ - 25%", "NZ - 25%", "SZ - 50%", "FZ - 125%"]);
     const be = d.lohnkosten.zeilen.find((z) => z.label === "250 - BE");
     expect(be.total, "la ligne de code ne porte que le ZUSATZ").toBe(8);
     expect(be.menge).toBe(1);

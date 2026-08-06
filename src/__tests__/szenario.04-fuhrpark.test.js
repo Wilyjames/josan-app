@@ -73,14 +73,19 @@ describe("Szenario 4A — Fuhrpark : l'inventaire du parc, seul", () => {
       "⑤ après le contrôle, plus de blocage").toBeFalsy();
 
     // ⑥ trois affectations sur PÉRIODES précises
+    // P1-033 (décision Wilfrid 07.08) : la Zuordnung exige un permis
+    // valable — les fixtures le posent, comme la vraie Verwaltung le ferait.
+    await fuhrparkRepository.fuehrerscheinSetzen(ANNA.id, { nummer: "B-" + String(ANNA.id), klassen: "B", gueltigBis: "2030-12-31" });
     await fuhrparkRepository.zuordnungPeriodeSpeichern({
       fahrzeugId: auto1.id, mitarbeiterId: ANNA.id, mitarbeiterName: ANNA.name,
       von: "2026-07-01", bis: "2026-07-15", akteur: AKTEUR,
     });
+    await fuhrparkRepository.fuehrerscheinSetzen(BERND.id, { nummer: "B-" + String(BERND.id), klassen: "B", gueltigBis: "2030-12-31" });
     await fuhrparkRepository.zuordnungPeriodeSpeichern({
       fahrzeugId: auto1.id, mitarbeiterId: BERND.id, mitarbeiterName: BERND.name,
       von: "2026-07-16", bis: null, akteur: AKTEUR,
     });
+    await fuhrparkRepository.fuehrerscheinSetzen(ANNA.id, { nummer: "B-" + String(ANNA.id), klassen: "B", gueltigBis: "2030-12-31" });
     await fuhrparkRepository.zuordnungPeriodeSpeichern({
       fahrzeugId: bus.id, mitarbeiterId: ANNA.id, mitarbeiterName: ANNA.name,
       von: "2026-07-20", bis: null, akteur: AKTEUR,
@@ -107,6 +112,7 @@ describe("Szenario 4A — Fuhrpark : l'inventaire du parc, seul", () => {
     expect(annaBis <= berndVon, "deux conducteurs ne se chevauchent JAMAIS").toBe(true);
 
     // ⑧ supprimer une période saisie par erreur
+    await fuhrparkRepository.fuehrerscheinSetzen(BERND.id, { nummer: "B-" + String(BERND.id), klassen: "B", gueltigBis: "2030-12-31" });
     const zuLoeschen = await fuhrparkRepository.zuordnungPeriodeSpeichern({
       fahrzeugId: bus.id, mitarbeiterId: BERND.id, mitarbeiterName: BERND.name,
       von: "2026-06-01", bis: "2026-06-05", akteur: AKTEUR,
@@ -257,6 +263,7 @@ describe("Szenario 4B — Fuhrpark × Mitarbeiter : la passation", () => {
       kennzeichen: "GG-JS 43", typ: "bus", verbrauch: "12", tuevBis: inTagen(300),
     });
     _resetDemo();
+    await fuhrparkRepository.fuehrerscheinSetzen(ANNA.id, { nummer: "B-" + String(ANNA.id), klassen: "B", gueltigBis: "2030-12-31" });
     await fuhrparkRepository.zuordnen({
       fahrzeugId: fz42.id, mitarbeiterId: ANNA.id, mitarbeiterName: ANNA.name, akteur: AKTEUR,
     });
@@ -285,6 +292,7 @@ describe("Szenario 4B — Fuhrpark × Mitarbeiter : la passation", () => {
 
     // ⑥ un autre véhicule lui est affecté
     _resetDemo();
+    await fuhrparkRepository.fuehrerscheinSetzen(ANNA.id, { nummer: "B-" + String(ANNA.id), klassen: "B", gueltigBis: "2030-12-31" });
     await fuhrparkRepository.zuordnen({
       fahrzeugId: fz43.id, mitarbeiterId: ANNA.id, mitarbeiterName: ANNA.name, akteur: AKTEUR,
     });
@@ -317,6 +325,7 @@ describe("Szenario 4B — Fuhrpark × Mitarbeiter : la passation", () => {
 
     // ⑩⑪ GG-JS 42 va à Bernd → il est notifié, et fait son protocole
     _resetDemo();
+    await fuhrparkRepository.fuehrerscheinSetzen(BERND.id, { nummer: "B-" + String(BERND.id), klassen: "B", gueltigBis: "2030-12-31" });
     await fuhrparkRepository.zuordnen({
       fahrzeugId: fz42.id, mitarbeiterId: BERND.id, mitarbeiterName: BERND.name, akteur: AKTEUR,
     });

@@ -35,6 +35,9 @@ describe("speichern — ajout & édition", () => {
     await expect(fuhrparkRepository.speichern({ kennzeichen: "gg-js  42", typ: "bus" }))
       .rejects.toThrow(/bereits vergeben/);
     // édition de soi-même : ok, et la Zuordnung existante est conservée
+    // P1-033 (décision Wilfrid 07.08) : la Zuordnung exige un permis
+    // valable — les fixtures le posent, comme la vraie Verwaltung le ferait.
+    await fuhrparkRepository.fuehrerscheinSetzen("m1", { nummer: "B-" + String("m1"), klassen: "B", gueltigBis: "2030-12-31" });
     await fuhrparkRepository.zuordnen({ fahrzeugId: f.id, mitarbeiterId: "m1", mitarbeiterName: "M1" });
     const f2 = await fuhrparkRepository.speichern({ id: f.id, kennzeichen: "GG-JS 42", typ: "auto", name: "Caddy" });
     expect(f2.name).toBe("Caddy");
@@ -51,12 +54,14 @@ describe("speichern — ajout & édition", () => {
 describe("zuordnen — Zuordnung HISTORISÉE (miroir du trigger serveur)", () => {
   it("assigne, réassigne (période close + nouvelle ouverte), libère", async () => {
     const f = await fuhrparkRepository.speichern({ kennzeichen: "GG-JS 7", typ: "auto" });
+    await fuhrparkRepository.fuehrerscheinSetzen("m1", { nummer: "B-" + String("m1"), klassen: "B", gueltigBis: "2030-12-31" });
     await fuhrparkRepository.zuordnen({ fahrzeugId: f.id, mitarbeiterId: "m1", mitarbeiterName: "Daniel" });
     let u = await fuhrparkRepository.uebersicht();
     expect(u.fahrzeuge[0].mitarbeiterId).toBe("m1");
     expect(u.zuordnungen).toHaveLength(1);
     expect(u.zuordnungen[0].bis).toBe(null);
 
+    await fuhrparkRepository.fuehrerscheinSetzen("m2", { nummer: "B-" + String("m2"), klassen: "B", gueltigBis: "2030-12-31" });
     await fuhrparkRepository.zuordnen({ fahrzeugId: f.id, mitarbeiterId: "m2", mitarbeiterName: "Teddy" });
     u = await fuhrparkRepository.uebersicht();
     expect(u.zuordnungen).toHaveLength(2);
@@ -71,7 +76,9 @@ describe("zuordnen — Zuordnung HISTORISÉE (miroir du trigger serveur)", () =>
 
   it("même MA → no-op (comme le trigger) ; véhicule inconnu → erreur", async () => {
     const f = await fuhrparkRepository.speichern({ kennzeichen: "GG-JS 8", typ: "auto" });
+    await fuhrparkRepository.fuehrerscheinSetzen("m1", { nummer: "B-" + String("m1"), klassen: "B", gueltigBis: "2030-12-31" });
     await fuhrparkRepository.zuordnen({ fahrzeugId: f.id, mitarbeiterId: "m1" });
+    await fuhrparkRepository.fuehrerscheinSetzen("m1", { nummer: "B-" + String("m1"), klassen: "B", gueltigBis: "2030-12-31" });
     await fuhrparkRepository.zuordnen({ fahrzeugId: f.id, mitarbeiterId: "m1" });
     const u = await fuhrparkRepository.uebersicht();
     expect(u.zuordnungen).toHaveLength(1);
@@ -93,7 +100,9 @@ describe("zuordnungPeriode — Zuordnung par période précise (Wortlaut §126)"
   it("période OUVERTE : ferme la courante, devient le conducteur courant", async () => {
     await mitSchein("m1", "m2");
     const f = await fuhrparkRepository.speichern({ kennzeichen: "GG-JS 20", typ: "auto" });
+    await fuhrparkRepository.fuehrerscheinSetzen("m1", { nummer: "B-" + String("m1"), klassen: "B", gueltigBis: "2030-12-31" });
     await fuhrparkRepository.zuordnen({ fahrzeugId: f.id, mitarbeiterId: "m1", mitarbeiterName: "M1" });
+    await fuhrparkRepository.fuehrerscheinSetzen("m2", { nummer: "B-" + String("m2"), klassen: "B", gueltigBis: "2030-12-31" });
     await fuhrparkRepository.zuordnungPeriodeSpeichern({ fahrzeugId: f.id, mitarbeiterId: "m2", mitarbeiterName: "M2", von: "2026-08-01", bis: null });
     const u = await fuhrparkRepository.uebersicht();
     expect(u.fahrzeuge[0].mitarbeiterId).toBe("m2");        // nouveau courant
@@ -103,7 +112,9 @@ describe("zuordnungPeriode — Zuordnung par période précise (Wortlaut §126)"
   it("période BORNÉE : ajoutée à l'historique, ne change pas le courant", async () => {
     await mitSchein("m1", "m9");
     const f = await fuhrparkRepository.speichern({ kennzeichen: "GG-JS 21", typ: "auto" });
+    await fuhrparkRepository.fuehrerscheinSetzen("m1", { nummer: "B-" + String("m1"), klassen: "B", gueltigBis: "2030-12-31" });
     await fuhrparkRepository.zuordnen({ fahrzeugId: f.id, mitarbeiterId: "m1", mitarbeiterName: "M1" });
+    await fuhrparkRepository.fuehrerscheinSetzen("m9", { nummer: "B-" + String("m9"), klassen: "B", gueltigBis: "2030-12-31" });
     await fuhrparkRepository.zuordnungPeriodeSpeichern({ fahrzeugId: f.id, mitarbeiterId: "m9", mitarbeiterName: "M9", von: "2025-01-01", bis: "2025-06-01" });
     const u = await fuhrparkRepository.uebersicht();
     expect(u.fahrzeuge[0].mitarbeiterId).toBe("m1");        // courant intact
@@ -117,6 +128,7 @@ describe("zuordnungPeriode — Zuordnung par période précise (Wortlaut §126)"
   });
   it("bearbeiten : ajouter un bis à la période ouverte libère le conducteur courant", async () => {
     const f = await fuhrparkRepository.speichern({ kennzeichen: "GG-JS 23", typ: "auto" });
+    await fuhrparkRepository.fuehrerscheinSetzen("m1", { nummer: "B-" + String("m1"), klassen: "B", gueltigBis: "2030-12-31" });
     await fuhrparkRepository.zuordnen({ fahrzeugId: f.id, mitarbeiterId: "m1", mitarbeiterName: "M1" });
     let u = await fuhrparkRepository.uebersicht();
     const offen = u.zuordnungen.find((z) => !z.bis);
@@ -127,6 +139,7 @@ describe("zuordnungPeriode — Zuordnung par période précise (Wortlaut §126)"
   });
   it("löschen d'une période ouverte libère le conducteur courant", async () => {
     const f = await fuhrparkRepository.speichern({ kennzeichen: "GG-JS 24", typ: "auto" });
+    await fuhrparkRepository.fuehrerscheinSetzen("m1", { nummer: "B-" + String("m1"), klassen: "B", gueltigBis: "2030-12-31" });
     await fuhrparkRepository.zuordnen({ fahrzeugId: f.id, mitarbeiterId: "m1", mitarbeiterName: "M1" });
     let u = await fuhrparkRepository.uebersicht();
     const offen = u.zuordnungen.find((z) => !z.bis);
