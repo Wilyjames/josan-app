@@ -18,4 +18,6 @@ export {
   verursacherEreignis, notationFuerMa,
   SCHULD_STATUS, SCHULD_WORT, schuldStand, offeneSchuldfragen,
   maStellungnahmeHinweise, hinweiseFuerPersonen,
+  NOTATION_REGELN_STANDARD, notationRegelnMitStandard, regelnFehler,
+  deltaFuer, objektivAktionen,
 } from "./logic.js";

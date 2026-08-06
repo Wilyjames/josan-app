@@ -8,7 +8,7 @@ import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
 import { notationRepository } from "./repository.js";
 
-const LEER = { bewertungEreignisse: [], stellungnahmen: [] };
+const LEER = { bewertungEreignisse: [], stellungnahmen: [], regeln: null, regelnEigen: false };
 
 export function useNotation() {
   const q = useQuery({
@@ -28,7 +28,12 @@ export function useNotation() {
       laedt: q.isLoading,
       bewertungEreignisse: daten.bewertungEreignisse || [],
       stellungnahmen: daten.stellungnahmen || [],
+      // le barème réglé par l'entreprise (toujours complété par le standard)
+      regeln: daten.regeln || null,
+      regelnEigen: !!daten.regelnEigen,
       refresh,
+      regelnSpeichern: aktion((a) => notationRepository.regelnSpeichern(a)),
+      regelnZuruecksetzen: aktion(() => notationRepository.regelnZuruecksetzen()),
       bewertungHinzufuegen: aktion((a) => notationRepository.bewertungHinzufuegen(a)),
       bewertungEinmalig: aktion((a) => notationRepository.bewertungEinmalig(a)),
       puenktlichkeitBuchen: aktion((a) => notationRepository.puenktlichkeitBuchen(a)),

@@ -1475,3 +1475,32 @@ tu l uniforme dans tout les modules..il ya bcp de tordu et de disharmonieux »
    demandé « juste la police ». Le banc
    `design.schrift-einheitlich.test.js` échoue si un module en
    redéclare une.]
+
+« il doit avoir un systeme de notation qu on pouvoir doit configurer » —
+puis « le betroffene mitarbeiter on pouvoir le choisir dans une liste »
+
+[→ (119) LE BARÈME DE NOTATION SE RÈGLE DANS L'APP. Ce qu'un manquement
+   coûte est une décision d'entreprise, pas une constante de programme.
+   Écran « Notation & Stellungnahme » → ⚙ Bewertungsregeln : valeur de
+   départ, paliers de couleur (gut/mittel), coût de chacune des cinq
+   sources (Stellungnahme, LN abgelehnt, LN verspätet, Tankbeleg fehlt,
+   Dokument verspätet) avec une case pour DÉSACTIVER une source sans la
+   supprimer, et les seuils de ponctualité (bonus, tolérance, retard
+   léger/fort). Trois garde-fous :
+
+   · UN BARÈME MODIFIÉ NE VAUT QUE POUR LA SUITE. Chaque événement déjà
+     enregistré porte son propre delta et le garde. Vérifié à l'écran :
+     barème passé de −5 à −12, le Mitarbeiter jugé après écope de −12,
+     celui jugé avant reste à −5. Sinon changer un chiffre réécrirait le
+     passé de chaque Mitarbeiter et plus personne ne saurait expliquer
+     une note.
+   · UN BARÈME INCOHÉRENT EST REFUSÉ : un manquement qui ferait monter
+     la note, un gros retard moins cher qu'un petit, « gut » sous
+     « mittel », plus de 100 points pour une faute — l'enregistrement
+     échoue avec le motif.
+   · Une source désactivée disparaît aussi des boutons rapides : pas de
+     geste qui ne compte pas.
+
+   Le choix des Mitarbeiter concernés passe d'un mur de pastilles (64
+   dans la démo) à une LISTE déroulante ; les choisis deviennent des
+   pastilles retirables et sortent de la liste.]

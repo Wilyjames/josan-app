@@ -16,8 +16,8 @@ import { clean } from "../../../lib/format.js";
 import { useNotation } from "../hooks.js";
 import {
   noteStufe100, NOTE_FARBE, notationFuerMa, offeneStellungnahmen,
-  OBJEKTIV_AKTIONEN, quelleLabel, schuldStand, offeneSchuldfragen,
-  DELTA_STANDARD,
+  objektivAktionen, quelleLabel, schuldStand, offeneSchuldfragen,
+  notationRegelnMitStandard,
 } from "../logic.js";
 
 const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
@@ -31,9 +31,9 @@ function baustellenDerWoche(week) {
   return [...set];
 }
 
-function NoteChip({ wert, label }) {
+function NoteChip({ wert, label, regeln }) {
   if (wert == null) return <span className="kf-chip grau">{label}: —</span>;
-  const st = noteStufe100(wert);
+  const st = noteStufe100(wert, regeln);
   return <span className={"kf-chip " + (NOTE_FARBE[st] || "grau")}>{label}: {wert}</span>;
 }
 
@@ -58,18 +58,118 @@ function Formular({ week, mitarbeiter, akteur, onSave, onClose }) {
         <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Beschreibung")}
           <textarea className="inp ta" rows={2} value={f.text} onChange={(e) => patch({ text: e.target.value })} /></label>
       </div>
+      {/* Choisir dans une LISTE (08.08.2026) : avec un vrai effectif, un mur
+          de pastilles ne se lit plus. On pioche un nom, il devient une
+          pastille retirable ; la liste ne propose que ceux qui restent. */}
       <div className="st-verursacher">
         <span className="lbl" style={{ margin: 0 }}>{tt("Betroffene Mitarbeiter — die Schuldfrage wird danach einzeln entschieden")}</span>
+        <select className="inp no-print" value="" style={{ maxWidth: 320 }}
+          onChange={(e) => { if (e.target.value) toggleV(e.target.value); }}>
+          <option value="">{tt("Mitarbeiter auswählen …")}</option>
+          {(mitarbeiter || []).filter((m) => !f.verursacher.includes(m.id))
+            .map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
+        </select>
         <div className="st-chips no-print">
-          {(mitarbeiter || []).map((m) => (
-            <button key={m.id} className={"team-pill" + (f.verursacher.includes(m.id) ? " on" : "")}
-              onClick={() => toggleV(m.id)}>{f.verursacher.includes(m.id) ? "✓ " : ""}{m.name}</button>
+          {f.verursacher.map((id) => (
+            <button key={id} className="team-pill on" onClick={() => toggleV(id)}
+              title={tt("Entfernen")}>✓ {maName(mitarbeiter, id)} ✕</button>
           ))}
+          {!f.verursacher.length && <span className="fns">{tt("kein Mitarbeiter genannt")}</span>}
         </div>
       </div>
       <div className="kf-lt-akt" style={{ marginTop: 8 }}>
         <button className="btn-prim fp-einst-btn" onClick={() => onSave({ ...f, erstelltVon: akteur })}>{tt("Speichern")}</button>
         <button className="btn-ghost sm" onClick={onClose}>{tt("Abbrechen")}</button>
+      </div>
+    </div>
+  );
+}
+
+// ---------- Le BARÈME, réglé par l'entreprise ----------
+// « il doit avoir un systeme de notation qu on doit pouvoir configurer »
+// (08.08.2026). Ce qu'un manquement coûte est une décision d'entreprise,
+// pas une constante de programme. Un barème modifié ne vaut que pour la
+// suite : les événements déjà écrits gardent leur valeur, sinon changer un
+// chiffre réécrirait le passé de chaque Mitarbeiter.
+const QUELLEN_REGELBAR = ["stellungnahme", "ln_ablehnung", "ln_verspaetung",
+  "tankbeleg_fehlt", "dokument_verspaetung"];
+
+function RegelnPanel({ regeln, eigen, onSave, onReset, toast }) {
+  const [r, setR] = useState(regeln);
+  const [offen, setOffen] = useState(false);
+  const setzeDelta = (q, v) => setR((x) => ({ ...x, deltas: { ...x.deltas, [q]: +v || 0 } }));
+  const setzeAktiv = (q, v) => setR((x) => ({ ...x, aktiv: { ...x.aktiv, [q]: v } }));
+  const setzeP = (k, v) => setR((x) => ({ ...x, puenktlichkeit: { ...x.puenktlichkeit, [k]: +v || 0 } }));
+  const setzeStufe = (k, v) => setR((x) => ({ ...x, stufen: { ...x.stufen, [k]: +v || 0 } }));
+
+  if (!offen) return (
+    <div className="kf-lt-akt no-print" style={{ marginTop: 8 }}>
+      <button className="btn-ghost sm" onClick={() => { setR(regeln); setOffen(true); }}>
+        ⚙ {tt("Bewertungsregeln")}{eigen ? " ✓" : ""}</button>
+    </div>
+  );
+  return (
+    <div className="kf-item blau" style={{ marginTop: 10 }}>
+      <div className="kf-item-h"><b className="kf-item-t">⚙ {tt("Bewertungsregeln")}</b></div>
+      <div className="hint">{tt("Gilt ab sofort für NEUE Ereignisse — bereits erfasste Bewertungen behalten ihren Wert. Sonst würde jede Änderung die Vergangenheit jedes Mitarbeiters umschreiben.")}</div>
+
+      <div className="fp-form" style={{ marginTop: 8 }}>
+        <label className="lbl">{tt("Startwert")}
+          <input className="inp" type="number" min={1} max={100} value={r.startwert}
+            onChange={(e) => setR((x) => ({ ...x, startwert: +e.target.value || 0 }))} /></label>
+        <label className="lbl">{tt("Stufe „gut“ ab")}
+          <input className="inp" type="number" value={r.stufen.gut}
+            onChange={(e) => setzeStufe("gut", e.target.value)} /></label>
+        <label className="lbl">{tt("Stufe „mittel“ ab")}
+          <input className="inp" type="number" value={r.stufen.mittel}
+            onChange={(e) => setzeStufe("mittel", e.target.value)} /></label>
+      </div>
+
+      <div className="lbl" style={{ marginTop: 6 }}>{tt("Was ein Verstoß kostet")}</div>
+      <div className="fp-form">
+        {QUELLEN_REGELBAR.map((q) => (
+          <label key={q} className="lbl">{tt(quelleLabel(q))}
+            <span style={{ display: "flex", gap: 6, alignItems: "center" }}>
+              <input className="inp" type="number" max={0} value={r.deltas[q]}
+                disabled={r.aktiv[q] === false}
+                onChange={(e) => setzeDelta(q, e.target.value)} />
+              <input type="checkbox" checked={r.aktiv[q] !== false} title={tt("Aktiv")}
+                onChange={(e) => setzeAktiv(q, e.target.checked)} />
+            </span>
+          </label>
+        ))}
+      </div>
+
+      <div className="lbl" style={{ marginTop: 6 }}>{tt("Pünktlichkeit (Check-in)")}
+        <input type="checkbox" checked={r.aktiv.puenktlichkeit !== false} style={{ marginLeft: 8 }}
+          onChange={(e) => setzeAktiv("puenktlichkeit", e.target.checked)} /></div>
+      <div className="fp-form">
+        <label className="lbl">{tt("pünktlich = Bonus")}
+          <input className="inp" type="number" min={0} value={r.puenktlichkeit.bonus}
+            onChange={(e) => setzeP("bonus", e.target.value)} /></label>
+        <label className="lbl">{tt("Toleranz (Min.)")}
+          <input className="inp" type="number" min={0} value={r.puenktlichkeit.toleranzMinuten}
+            onChange={(e) => setzeP("toleranzMinuten", e.target.value)} /></label>
+        <label className="lbl">{tt("leichte Verspätung bis (Min.)")}
+          <input className="inp" type="number" min={0} value={r.puenktlichkeit.leichtMinuten}
+            onChange={(e) => setzeP("leichtMinuten", e.target.value)} /></label>
+        <label className="lbl">{tt("leichte Verspätung kostet")}
+          <input className="inp" type="number" max={0} value={r.puenktlichkeit.leichtDelta}
+            onChange={(e) => setzeP("leichtDelta", e.target.value)} /></label>
+        <label className="lbl">{tt("starke Verspätung kostet")}
+          <input className="inp" type="number" max={0} value={r.puenktlichkeit.starkDelta}
+            onChange={(e) => setzeP("starkDelta", e.target.value)} /></label>
+      </div>
+
+      <div className="kf-lt-akt no-print" style={{ marginTop: 8 }}>
+        <button className="btn-prim fp-einst-btn" onClick={async () => {
+          try { await onSave(r); toast && toast("✓ " + tt("Bewertungsregeln gespeichert")); setOffen(false); }
+          catch (e) { toast && toast(tt(e.message), "err"); }
+        }}>{tt("Speichern")}</button>
+        {eigen && <button className="btn-ghost sm" onClick={async () => {
+          await onReset(); toast && toast("✓ " + tt("Standard wiederhergestellt")); setOffen(false);
+        }}>↺ {tt("Standard")}</button>}
+        <button className="linkbtn" onClick={() => setOffen(false)}>{tt("Abbrechen")}</button>
       </div>
     </div>
   );
@@ -88,7 +188,7 @@ function SchuldZeile({ stand, name, onEntscheiden }) {
     <div className="kf-item-z" style={{ flexWrap: "wrap", gap: 6, alignItems: "center" }}>
       <span>👤 <b>{name}</b></span>
       <span className={"kf-chip " + farbe}>{tt(stand.wort)}</span>
-      {stand.status === "verschuldet" && <span className="kf-chip rot">{DELTA_STANDARD.stellungnahme}</span>}
+      {stand.delta != null && <span className="kf-chip rot">{stand.delta}</span>}
       {stand.widerspruch && <span className="kf-chip orange" title={tt("Entscheidung und Note stimmen nicht überein")}>⚠</span>}
       {stand.begruendung && <span className="fns">— {stand.begruendung}</span>}
       {stand.entschiedenVon && <span className="fns">({stand.entschiedenVon}, {tagLbl(stand.entschiedenAm)})</span>}
@@ -119,10 +219,14 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
   const erledigt = useMemo(() => (no.stellungnahmen || []).filter((s) => s.status === "erledigt"), [no.stellungnahmen]);
   const offeneFragen = useMemo(() => offeneSchuldfragen(no.stellungnahmen, no.bewertungEreignisse),
     [no.stellungnahmen, no.bewertungEreignisse]);
+  // Le barème réglé par l'entreprise — toujours complété par le standard.
+  const regeln = useMemo(() => notationRegelnMitStandard(no.regeln), [no.regeln]);
+  const aktionen = useMemo(() => objektivAktionen(regeln), [regeln]);
   const noten = useMemo(() => (mitarbeiter || [])
-    .map((m) => ({ m, n: notationFuerMa(no.bewertungEreignisse, m.id) }))
+    .map((m) => ({ m, n: notationFuerMa(no.bewertungEreignisse, m.id, regeln.startwert) }))
     .filter((x) => x.n.gesamt != null || x.n.objektiv != null)
-    .sort((a, b) => (a.n.gesamt ?? 999) - (b.n.gesamt ?? 999)), [mitarbeiter, no.bewertungEreignisse]);
+    .sort((a, b) => (a.n.gesamt ?? 999) - (b.n.gesamt ?? 999)),
+  [mitarbeiter, no.bewertungEreignisse, regeln.startwert]);
 
   const save = async (s) => {
     try { await no.stellungnahmeSpeichern(s); toast && toast("✓ " + tt("Stellungnahme gespeichert")); setForm(false); }
@@ -163,6 +267,8 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
         </div>
         <div className="sec-b">
           <div className="hint">{tt("Einen Vorfall festhalten und die betroffenen Mitarbeiter nennen. Genannt zu sein senkt KEINE Note: die Schuldfrage wird für jeden einzeln von Hand entschieden — und eine Entscheidung lässt sich zurücknehmen.")}</div>
+          <RegelnPanel regeln={regeln} eigen={no.regelnEigen} toast={toast}
+            onSave={no.regelnSpeichern} onReset={no.regelnZuruecksetzen} />
           {form && <Formular week={week} mitarbeiter={mitarbeiter} akteur={akteur} onSave={save} onClose={() => setForm(false)} />}
           {!offen.length && !form && <div className="hint" style={{ marginTop: 8 }}>{tt("Keine offenen Stellungnahmen.")}</div>}
           <div className="kf-liste" style={{ marginTop: 10 }}>
@@ -200,11 +306,11 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
             {noten.map(({ m, n }) => {
               const gruende = Object.entries(n.abzuege || {}).filter(([, d]) => d < 0);
               return (
-              <div key={m.id} className={"kf-item " + (NOTE_FARBE[noteStufe100(n.gesamt)] || "grau")}>
+              <div key={m.id} className={"kf-item " + (NOTE_FARBE[noteStufe100(n.gesamt, regeln)] || "grau")}>
                 <div className="kf-item-h"><b className="kf-item-t">{m.name}</b>
                   <span className="grow" />
-                  <NoteChip wert={n.objektiv} label={tt("objektiv")} />
-                  <NoteChip wert={n.gesamt} label={tt("gesamt")} />
+                  <NoteChip wert={n.objektiv} label={tt("objektiv")} regeln={regeln} />
+                  <NoteChip wert={n.gesamt} label={tt("gesamt")} regeln={regeln} />
                   {n.stellungnahmen > 0 && <span className="kf-chip rot">📝 {n.stellungnahmen}</span>}
                 </div>
                 {gruende.length > 0 && (
@@ -215,7 +321,7 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
                   </div>
                 )}
                 <div className="kf-lt-akt no-print" style={{ flexWrap: "wrap", gap: 4 }}>
-                  {OBJEKTIV_AKTIONEN.map((a) => (
+                  {aktionen.map((a) => (
                     <button key={a.quelle} className="btn-ghost sm" title={tt(quelleLabel(a.quelle)) + " (" + a.delta + ")"}
                       onClick={() => objektivBuchen(m.id, a)}>{a.ic} {tt(a.label)} {a.delta}</button>
                   ))}

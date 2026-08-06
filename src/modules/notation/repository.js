@@ -11,6 +11,7 @@ import { notificationsRepository } from "../notifications/repository.js";
 import { clean } from "../../lib/format.js";
 import {
   stellungnahmeFehler, verursacherEreignis, puenktlichkeitDelta, SCHULD_STATUS,
+  regelnFehler, notationRegelnMitStandard,
 } from "./logic.js";
 
 export const NOTATION_KEY = "state:notation";
@@ -29,14 +30,39 @@ const uid = () =>
     ? crypto.randomUUID()
     : "no-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
 
-const LEER = { bewertungEreignisse: [], stellungnahmen: [] };
+const LEER = { bewertungEreignisse: [], stellungnahmen: [], regeln: null };
 const norm = (s) => ({ ...LEER, ...(s || {}) });
 const jetzt = () => new Date().toISOString();
 
 const kv = {
   async uebersicht() {
     const S = norm(await sGet(NOTATION_KEY, null));
-    return { bewertungEreignisse: S.bewertungEreignisse, stellungnahmen: S.stellungnahmen };
+    return { bewertungEreignisse: S.bewertungEreignisse, stellungnahmen: S.stellungnahmen,
+      regeln: notationRegelnMitStandard(S.regeln), regelnEigen: !!S.regeln };
+  },
+
+  /**
+   * LES RÈGLES DE NOTATION (décision 08.08.2026 : « il doit y avoir un
+   * système de notation qu'on doit pouvoir configurer »). Enregistrées
+   * dans la même clé que les événements — donc sauvegardées avec eux.
+   * Elles ne valent QUE POUR LA SUITE : chaque événement déjà écrit
+   * garde son delta, sinon un changement de barème réécrirait le passé
+   * de chaque Mitarbeiter.
+   */
+  async regelnSpeichern(r) {
+    const fehler = regelnFehler(r);
+    if (fehler) throw new Error(fehler);
+    const S = norm(await sGet(NOTATION_KEY, null));
+    const regeln = notationRegelnMitStandard(r);
+    await sSet(NOTATION_KEY, { ...S, regeln });
+    return regeln;
+  },
+
+  /** Revenir au barème d'origine. */
+  async regelnZuruecksetzen() {
+    const S = norm(await sGet(NOTATION_KEY, null));
+    await sSet(NOTATION_KEY, { ...S, regeln: null });
+    return notationRegelnMitStandard(null);
   },
 
   // ---------- Bewertung ----------
@@ -81,11 +107,13 @@ const kv = {
     return { entfernt };
   },
 
-  /** Événement de ponctualité déduit d'un check-in (retard en minutes). */
+  /** Événement de ponctualité déduit d'un check-in (retard en minutes),
+   *  au barème réglé par l'entreprise. */
   async puenktlichkeitBuchen({ mitarbeiterId, minutenVerspaetung, refId }) {
+    const S = norm(await sGet(NOTATION_KEY, null));
     return kv.bewertungHinzufuegen({
       mitarbeiterId, quelle: "puenktlichkeit",
-      delta: puenktlichkeitDelta(minutenVerspaetung),
+      delta: puenktlichkeitDelta(minutenVerspaetung, S.regeln),
       refTabelle: "checkins", refId: refId || null,
       notiz: `Check-in: ${(+minutenVerspaetung || 0) <= 0 ? "pünktlich" : (+minutenVerspaetung) + " Min. später"}`,
     });
@@ -173,7 +201,7 @@ const kv = {
     const ohneMalus = S.bewertungEreignisse.filter((e) =>
       !(e.quelle === "stellungnahme" && e.refId === id && e.mitarbeiterId === mitarbeiterId));
     const bewertungEreignisse = entscheidung === "verschuldet"
-      ? [...ohneMalus, { id: uid(), ...verursacherEreignis(mitarbeiterId, id),
+      ? [...ohneMalus, { id: uid(), ...verursacherEreignis(mitarbeiterId, id, S.regeln),
         erstelltVon: entschiedenVon || null, createdAt: jetzt() }]
       : ohneMalus;
 
@@ -214,6 +242,8 @@ const kv = {
 
 const _notationRepositoryRoh = {
   async uebersicht() { return kv.uebersicht(); },
+  async regelnSpeichern(a) { return kv.regelnSpeichern(a); },
+  async regelnZuruecksetzen() { return kv.regelnZuruecksetzen(); },
   async bewertungHinzufuegen(a) { return kv.bewertungHinzufuegen(a); },
   async bewertungEinmalig(a) { return kv.bewertungEinmalig(a); },
   async bewertungZuruecknehmen(a) { return kv.bewertungZuruecknehmen(a); },

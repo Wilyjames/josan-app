@@ -40,6 +40,75 @@ export const DELTA_STANDARD = {
   ln_verspaetung: -3, tankbeleg_fehlt: -2, dokument_verspaetung: -2,
 };
 
+// ============================================================
+//  LES RÈGLES DE NOTATION SE CONFIGURENT (décision 08.08.2026).
+//  Ce qu'un manquement coûte n'est pas une constante de programme :
+//  c'est une décision d'entreprise. Elle se règle dans l'app.
+//
+//  Une règle modifiée ne vaut QUE POUR LA SUITE : chaque événement
+//  déjà enregistré porte son propre delta et garde sa valeur. Sans
+//  cela, changer un barème réécrirait le passé de chaque Mitarbeiter.
+// ============================================================
+export const NOTATION_REGELN_STANDARD = {
+  startwert: NOTE_START,
+  deltas: { ...DELTA_STANDARD },
+  // ce qu'un check-in dit de la ponctualité
+  puenktlichkeit: {
+    bonus: 1,               // à l'heure ou en avance
+    toleranzMinuten: 5,     // en dessous : ni bonus ni malus
+    leichtMinuten: 15,      // jusque-là : retard léger
+    leichtDelta: -2,
+    starkDelta: -5,
+  },
+  // les paliers de couleur de la note 0–100
+  stufen: { gut: 80, mittel: 60 },
+  // une source peut être désactivée sans être supprimée
+  aktiv: { stellungnahme: true, ln_ablehnung: true, ln_verspaetung: true,
+    tankbeleg_fehlt: true, dokument_verspaetung: true, puenktlichkeit: true,
+    bestaetigungs_quote: true },
+};
+
+/** Les règles de l'entreprise par-dessus le standard — jamais l'inverse. */
+export function notationRegelnMitStandard(r) {
+  const R = r || {};
+  return {
+    ...NOTATION_REGELN_STANDARD, ...R,
+    deltas: { ...NOTATION_REGELN_STANDARD.deltas, ...(R.deltas || {}) },
+    puenktlichkeit: { ...NOTATION_REGELN_STANDARD.puenktlichkeit, ...(R.puenktlichkeit || {}) },
+    stufen: { ...NOTATION_REGELN_STANDARD.stufen, ...(R.stufen || {}) },
+    aktiv: { ...NOTATION_REGELN_STANDARD.aktiv, ...(R.aktiv || {}) },
+  };
+}
+
+/** null = valide, sinon le motif du refus. Un barème incohérent ferait des
+ *  notes que personne ne saurait expliquer — on refuse de l'enregistrer. */
+export function regelnFehler(r) {
+  const R = notationRegelnMitStandard(r);
+  if (!(R.startwert >= 1 && R.startwert <= 100)) return "Startwert muss zwischen 1 und 100 liegen";
+  for (const [q, d] of Object.entries(R.deltas)) {
+    if (typeof d !== "number" || !isFinite(d)) return `Wert für „${quelleLabel(q)}“ ist keine Zahl`;
+    if (d > 0) return `„${quelleLabel(q)}“ ist ein Verstoß — der Wert muss 0 oder negativ sein`;
+    if (d < -100) return `„${quelleLabel(q)}“: mehr als 100 Punkte gibt es nicht`;
+  }
+  const P = R.puenktlichkeit;
+  if (P.toleranzMinuten < 0 || P.leichtMinuten < 0) return "Minuten dürfen nicht negativ sein";
+  if (P.leichtMinuten <= P.toleranzMinuten)
+    return "die Grenze für starke Verspätung muss über der Toleranz liegen";
+  if (P.leichtDelta > 0 || P.starkDelta > 0) return "Verspätung darf die Note nicht anheben";
+  if (P.starkDelta > P.leichtDelta) return "starke Verspätung darf nicht milder zählen als leichte";
+  if (P.bonus < 0) return "Pünktlichkeit darf die Note nicht senken";
+  if (!(R.stufen.gut > R.stufen.mittel)) return "„gut“ muss über „mittel“ liegen";
+  if (R.stufen.mittel < 0 || R.stufen.gut > 100) return "die Stufen liegen zwischen 0 und 100";
+  return null;
+}
+
+/** Ce qu'une source coûte aujourd'hui — 0 si elle est désactivée. */
+export function deltaFuer(quelle, regeln) {
+  const R = notationRegelnMitStandard(regeln);
+  if (R.aktiv[quelle] === false) return 0;
+  return R.deltas[quelle] != null ? R.deltas[quelle] : 0;
+}
+
 // Libellés lisibles des sources (Übersicht + détail « pourquoi »).
 export const QUELLE_LABEL = {
   stellungnahme: "Stellungnahme", ln_ablehnung: "LN abgelehnt",
@@ -56,9 +125,20 @@ export const OBJEKTIV_AKTIONEN = [
   { quelle: "dokument_verspaetung", ic: "🗂", label: "Dokument spät", delta: DELTA_STANDARD.dokument_verspaetung },
 ];
 
+/** Les mêmes actions, au barème RÉGLÉ par l'entreprise. Une source
+ *  désactivée disparaît des boutons — pas de geste qui ne compte pas. */
+export function objektivAktionen(regeln) {
+  const R = notationRegelnMitStandard(regeln);
+  return OBJEKTIV_AKTIONEN
+    .filter((a) => R.aktiv[a.quelle] !== false)
+    .map((a) => ({ ...a, delta: deltaFuer(a.quelle, R) }));
+}
+
 const clamp = (x) => Math.max(0, Math.min(100, x));
 
-/** Somme pondérée bornée. `quellen` (optionnel) restreint aux sources voulues. */
+/** Somme pondérée bornée. `quellen` (optionnel) restreint aux sources voulues.
+ *  Chaque événement garde le delta qu'il portait le jour où il a été
+ *  enregistré : changer le barème ne réécrit pas le passé. */
 export function noteSumme(ereignisse, { quellen } = {}, start = NOTE_START) {
   const liste = (ereignisse || []).filter((e) => !quellen || quellen.includes(e.quelle));
   const somme = liste.reduce((s, e) => s + (+e.delta || 0), 0);
@@ -89,11 +169,12 @@ export function objektiveNoteAusQuoten({ bestaetigtQuote, puenktlichkeitQuote } 
 
 // Palier + couleur d'une note 0–100 (chip Ampel, comme la note Kasten).
 export const NOTE_FARBE = { gut: "gruen", mittel: "orange", schwach: "rot" };
-export function noteStufe100(wert) {
+export function noteStufe100(wert, regeln) {
   if (wert == null || wert === "") return null;
   const n = +wert;
   if (Number.isNaN(n)) return null;
-  return n >= 80 ? "gut" : n >= 60 ? "mittel" : "schwach";
+  const { gut, mittel } = notationRegelnMitStandard(regeln).stufen;
+  return n >= gut ? "gut" : n >= mittel ? "mittel" : "schwach";
 }
 
 /** La note est visible en Disposition/direction, JAMAIS pour le Mitarbeiter
@@ -104,14 +185,17 @@ export function noteSichtbar(drole) {
 }
 
 // ---------- Pünktlichkeit → delta (alimenté par les check-ins) ----------
-/** Retard en minutes → delta de note (à l'heure/en avance = +1 ; tolérance
- *  5 min = 0 ; sinon pénalité progressive, plancher −5). */
-export function puenktlichkeitDelta(minutenVerspaetung) {
+/** Retard en minutes → delta de note. Bonus, tolérance et paliers sont
+ *  RÉGLÉS par l'entreprise (voir NOTATION_REGELN_STANDARD). */
+export function puenktlichkeitDelta(minutenVerspaetung, regeln) {
+  const R = notationRegelnMitStandard(regeln);
+  if (R.aktiv.puenktlichkeit === false) return 0;
+  const P = R.puenktlichkeit;
   const m = +minutenVerspaetung || 0;
-  if (m <= 0) return 1;
-  if (m <= 5) return 0;
-  if (m <= 15) return -2;
-  return -5;
+  if (m <= 0) return P.bonus;
+  if (m <= P.toleranzMinuten) return 0;
+  if (m <= P.leichtMinuten) return P.leichtDelta;
+  return P.starkDelta;
 }
 
 // ============================================================
@@ -158,11 +242,12 @@ export function verursacherFuerBaustelle(stellungnahmen, baustelle) {
 }
 
 /** Draft d'événement de notation — posé UNIQUEMENT par une décision
- *  humaine « verschuldet » (plus jamais par le seul fait d'être nommé). */
-export function verursacherEreignis(mitarbeiterId, stellungnahmeId) {
+ *  humaine « verschuldet » (plus jamais par le seul fait d'être nommé).
+ *  Le poids vient des règles réglées par l'entreprise. */
+export function verursacherEreignis(mitarbeiterId, stellungnahmeId, regeln) {
   return {
     mitarbeiterId, quelle: "stellungnahme",
-    delta: DELTA_STANDARD.stellungnahme,
+    delta: deltaFuer("stellungnahme", regeln),
     refTabelle: "stellungnahmen", refId: stellungnahmeId,
     notiz: "Verschulden festgestellt (Stellungnahme)",
   };
@@ -178,10 +263,12 @@ export const SCHULD_WORT = {
   kein_verschulden: "kein Verschulden",
 };
 
-/** Le malus existe-t-il vraiment pour ce MA sur cette Stellungnahme ? */
-function istBestraft(ereignisse, stellungnahmeId, mitarbeiterId) {
-  return (ereignisse || []).some((e) => e && e.quelle === "stellungnahme"
-    && e.refId === stellungnahmeId && e.mitarbeiterId === mitarbeiterId);
+/** Le malus posé pour ce MA sur cette Stellungnahme, ou null. C'est
+ *  l'événement qui fait foi — pas le barème du jour : si le barème a changé
+ *  depuis, l'affichage doit montrer ce qui a RÉELLEMENT été retiré. */
+function malusVon(ereignisse, stellungnahmeId, mitarbeiterId) {
+  return (ereignisse || []).find((e) => e && e.quelle === "stellungnahme"
+    && e.refId === stellungnahmeId && e.mitarbeiterId === mitarbeiterId) || null;
 }
 
 /**
@@ -196,11 +283,13 @@ function istBestraft(ereignisse, stellungnahmeId, mitarbeiterId) {
 export function schuldStand(stellungnahme, mitarbeiterId, ereignisse) {
   const s = stellungnahme || {};
   const e = (s.schuldfrage || {})[mitarbeiterId] || null;
-  const bestraft = istBestraft(ereignisse, s.id, mitarbeiterId);
+  const malus = malusVon(ereignisse, s.id, mitarbeiterId);
+  const bestraft = !!malus;
   const status = e && SCHULD_STATUS.includes(e.status) ? e.status
     : (bestraft ? "verschuldet" : "offen");
   return {
     stellungnahmeId: s.id, mitarbeiterId, status, bestraft,
+    delta: malus ? (+malus.delta || 0) : null,
     entschiedenVon: (e && e.entschiedenVon) || null,
     entschiedenAm: (e && e.entschiedenAm) || null,
     begruendung: (e && e.begruendung) || null,
@@ -257,8 +346,9 @@ export function hinweiseFuerPersonen(stellungnahmen, ereignisse, personen = [], 
 }
 
 // ---------- Note d'un MA (helper d'affichage) ----------
-/** Récap notation d'un MA : note globale, objective, nb d'événements. */
-export function notationFuerMa(ereignisse, mitarbeiterId) {
+/** Récap notation d'un MA : note globale, objective, nb d'événements.
+ *  `startwert` vient des règles réglées par l'entreprise. */
+export function notationFuerMa(ereignisse, mitarbeiterId, startwert = NOTE_START) {
   const eigene = (ereignisse || []).filter((e) => e.mitarbeiterId === mitarbeiterId);
   const hatObjektiv = eigene.some((e) => AUTO_QUELLEN.includes(e.quelle));
   // Détail « pourquoi » : Σ des deltas objectifs par source (mahnungen négatives).
@@ -270,8 +360,8 @@ export function notationFuerMa(ereignisse, mitarbeiterId) {
   }
   return {
     mitarbeiterId,
-    gesamt: eigene.length ? zuverlaessigkeitWert(eigene) : null,
-    objektiv: hatObjektiv ? objektiveNote(eigene) : null,
+    gesamt: eigene.length ? zuverlaessigkeitWert(eigene, startwert) : null,
+    objektiv: hatObjektiv ? objektiveNote(eigene, startwert) : null,
     abzuege, // { quelle → somme des deltas négatifs } pour l'affichage détaillé
     ereignisse: eigene,
     stellungnahmen: eigene.filter((e) => e.quelle === "stellungnahme").length,
