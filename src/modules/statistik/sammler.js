@@ -32,7 +32,7 @@
 import { clean } from "../../lib/format.js";
 import { artikelStand } from "../material/logic.js";
 import { istGenehmigt, betragDerAnfrage, zuordnungZieleFreigegeben } from "../kraftstoff/logic.js";
-import { monateVon as unterkunftMonate } from "../unterkunft/logic.js";
+import { monateVon as unterkunftMonate, aufteilungJeBaustelle, sollKostenMonat } from "../unterkunft/logic.js";
 
 const zahl = (x) => (x == null || x === "" || isNaN(+x) ? 0 : +x);
 const r2 = (x) => Math.round((+x || 0) * 100) / 100;
@@ -264,18 +264,76 @@ export function kostenAusEreignissen(fuhrpark = {}) {
 //  deuxième position. Un logement qui NOMME sa Baustelle part en direct
 //  (règle du plus précis) ; sans chantier, le modèle décide.
 // ------------------------------------------------------------
-export function kostenAusUnterkunft(unterkunft = {}, { bisMonat = null } = {}) {
+/** Les mois "YYYY-MM" d'une période, bornés à `bisMonat`. */
+function monateImBereich(von, bis, bisMonat) {
+  const ab = von ? String(von).slice(0, 7) : null;
+  if (!ab || !bisMonat) return [];
+  const ende = bis ? String(bis).slice(0, 7) : null;
+  const stop = ende && ende < bisMonat ? ende : bisMonat;
+  const out = [];
+  let [j, m] = ab.split("-").map(Number);
+  for (let i = 0; i < 240; i++) {
+    const mm = `${j}-${String(m).padStart(2, "0")}`;
+    if (mm > stop) break;
+    out.push(mm);
+    m++; if (m > 12) { m = 1; j++; }
+  }
+  return out;
+}
+
+export function kostenAusUnterkunft(unterkunft = {}, { bisMonat = null,
+  unterkunftZuordnungen = [], unterkunftVertraege = [] } = {}) {
   if (!bisMonat) return [];
   const out = [];
   for (const u of unterkunft.unterkuenfte || []) {
-    const miete = zahl(u.kostenMonat);
-    if (!(miete > 0)) continue;
-    for (const monat of unterkunftMonate(u, bisMonat)) {
+    const vertraege = (unterkunftVertraege || []).filter((v) => v && v.unterkunftId === u.id);
+    // Les mois de vie : le regard legacy (vertragsBeginn/Belegungen/Zahlungen)
+    // UNION les mois couverts par un Vertrag de la clé sœur (Konzept 07.08).
+    const monate = new Set(unterkunftMonate(u, bisMonat));
+    for (const v of vertraege)
+      for (const mm of monateImBereich(v.von, v.bis, bisMonat)) monate.add(mm);
+    for (const monat of [...monate].sort()) {
+      const soll = sollKostenMonat(u, vertraege, monat);
+      if (!(soll > 0)) continue;
+      // Konzept 07.08 §14 : des Zuordnungen actives ce mois-ci ? Le coût
+      // s'éclate PAR BAUSTELLE (part stable par zuordnungId), et le
+      // Leerstand reste une position VISIBLE, jamais répartie en douce.
+      const teilung = aufteilungJeBaustelle({ unterkunft: u,
+        zuordnungen: unterkunftZuordnungen, monat, vertraege });
+      if (teilung.teile.length) {
+        for (const t of teilung.teile) {
+          if (!(t.betrag > 0)) continue;
+          out.push({
+            id: `unterkunft:zuordnung:${t.zuordnungId}:${monat}`,
+            kategorie: "unterkunft",
+            bezeichnung: `Unterkunft ${clean(u.name) || "—"} · ${monat} (${clean(t.baustelle)})`,
+            betrag: t.betrag,
+            datum: monat + "-01",
+            baustelle: clean(t.baustelle) || null,
+            quelle: "unterkunft", quelleId: u.id,
+            erstelltRolle: "verwaltung", eigen: false, abgeleitet: true,
+          });
+        }
+        if (teilung.leerstand.betrag > 0)
+          out.push({
+            id: `unterkunft:leerstand:${u.id}:${monat}`,
+            kategorie: "unterkunft",
+            bezeichnung: `Leerstand ${clean(u.name) || "—"} · ${monat}`,
+            betrag: teilung.leerstand.betrag,
+            datum: monat + "-01",
+            baustelle: null, leerstand: true,
+            quelle: "unterkunft", quelleId: u.id,
+            erstelltRolle: "verwaltung", eigen: false, abgeleitet: true,
+          });
+        continue;
+      }
+      // Sans Zuordnung : le regard historique — une position par mois,
+      // rattachée au chantier NOMMÉ par le logement (règle du plus précis).
       out.push({
         id: `unterkunft:${u.id}:${monat}`,
         kategorie: "unterkunft",
         bezeichnung: `Unterkunft ${clean(u.name) || "—"} · ${monat}`,
-        betrag: r2(miete),
+        betrag: r2(soll),
         datum: monat + "-01",
         baustelle: clean(u.baustelle) || null,
         quelle: "unterkunft", quelleId: u.id,
@@ -292,14 +350,14 @@ export function kostenAusUnterkunft(unterkunft = {}, { bisMonat = null } = {}) {
 /** Les positions dérivées de tous les domaines. `quellen` = les états bruts
  *  déjà chargés par le hook — aucune I/O ici. */
 export function abgeleiteteKosten({ material, fuelreq, verwaltung, fuhrpark,
-  unterkunft, bisMonat = null,
+  unterkunft, bisMonat = null, unterkunftZuordnungen = [], unterkunftVertraege = [],
   tankbelegZuordnung = {}, mitarbeiter = [] } = {}) {
   return [
     ...kostenAusMaterial(material || {}),
     ...kostenAusKraftstoff(fuelreq || {}, { tankbelegZuordnung }),
     ...kostenAusSchulungen(verwaltung || {}, { mitarbeiter }),
     ...kostenAusEreignissen(fuhrpark || {}),
-    ...kostenAusUnterkunft(unterkunft || {}, { bisMonat }),
+    ...kostenAusUnterkunft(unterkunft || {}, { bisMonat, unterkunftZuordnungen, unterkunftVertraege }),
   ];
 }
 

@@ -1,0 +1,181 @@
+// ============================================================
+//  VUE ① — ÜBERSICHT (Konzept 07.08 §9.1) : l'état du parc en un regard.
+//  · Kapazität gesamt / untergebracht / frei (§8)
+//  · Miete du mois : Soll · genutzt · LEERSTAND visible (§13)
+//  · ce qui coûte pour rien (Verschwendung, doubles, arriérés)
+//  · Verträge : échéance ET deadline de résiliation (§11.4)
+//  · Zahlungen : Fällig / Überfällig (§5D)
+//  Les rappels d'écran partent en notifications à id DÉTERMINISTE :
+//  ils se remplacent, ne s'empilent jamais (règle 19).
+// ============================================================
+import { useEffect, useMemo } from "react";
+import { tt } from "../../../i18n.js";
+import { euro } from "../../../lib/format.js";
+import { monthKey } from "../../../lib/dates.js";
+import { notificationsRepository } from "../../notifications/repository.js";
+import { verschwendung, doppelBelegungen, zahlungsStand, unterkunftImpakt,
+  kapazitaetsBilanz, aufteilungJeBaustelle, zahlungStatus, zahlungDifferenz,
+  kuendigungsDeadline, unterkunftStatus } from "../logic.js";
+
+const heute = () => new Date().toISOString().slice(0, 10);
+
+export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = [],
+  vertraege = [], zahlungen = [], regeln = {}, baustellen = [] }) {
+  const monat = monthKey(new Date());
+  const tag = heute();
+
+  // §8 — la capacité GLOBALE : Kapazität − untergebracht = frei.
+  const kap = useMemo(() => {
+    let kapazitaet = 0, geplant = 0, tatsaechlich = 0, frei = 0;
+    for (const u of unterkuenfte) {
+      const s = unterkunftStatus(u, zuordnungen, tag);
+      if (s === "Beendet" || s === "Nicht verfügbar") continue;
+      const b = kapazitaetsBilanz(u, zuordnungen, tag);
+      kapazitaet += b.kapazitaet; geplant += b.geplant;
+      tatsaechlich += b.tatsaechlich; frei += b.frei;
+    }
+    return { kapazitaet, geplant, tatsaechlich, frei };
+  }, [unterkuenfte, zuordnungen, tag]);
+
+  // §13 — le mois en cours : Soll total et Leerstand VISIBLE.
+  const kosten = useMemo(() => {
+    let soll = 0, leerstand = 0;
+    for (const u of unterkuenfte) {
+      const s = unterkunftStatus(u, zuordnungen, tag);
+      if (s === "Beendet") continue;
+      const t = aufteilungJeBaustelle({ unterkunft: u, zuordnungen, monat, vertraege });
+      soll += t.betragMonat; leerstand += t.leerstand.betrag;
+    }
+    const r2 = (x) => Math.round(x * 100) / 100;
+    return { soll: r2(soll), leerstand: r2(leerstand) };
+  }, [unterkuenfte, zuordnungen, vertraege, monat, tag]);
+
+  // n°113 + le repérage : ce qui coûte pour rien.
+  const impakt = useMemo(() => unterkunftImpakt(unterkuenfte, tag), [unterkuenfte, tag]);
+  const funde = useMemo(() => verschwendung(unterkuenfte,
+    { datum: tag, baustellenAktiv: baustellen, warnTage: regeln.vertragWarnTage }),
+  [unterkuenfte, baustellen, tag, regeln.vertragWarnTage]);
+  const doppel = useMemo(() => doppelBelegungen(unterkuenfte, tag), [unterkuenfte, tag]);
+  const rueckstaende = useMemo(() => unterkuenfte
+    .map((u) => ({ u, stand: zahlungsStand(u, monat) }))
+    .filter((x) => x.stand.summeOffen > 0), [unterkuenfte, monat]);
+
+  // §5D — les échéances de la clé sœur : Fällig aujourd'hui, Überfällig.
+  const faelligkeiten = useMemo(() => (zahlungen || [])
+    .map((z) => ({ z, status: zahlungStatus(z, tag) }))
+    .filter((x) => ["Fällig", "Überfällig", "Teilbezahlt", "In Klärung"].includes(x.status)),
+  [zahlungen, tag]);
+
+  // §11.4 — contrats : fin ET deadline de résiliation dans la fenêtre réglée.
+  const vertragsAlarm = useMemo(() => {
+    const warnTage = +regeln.vertragWarnTage || 60;
+    const out = [];
+    for (const v of vertraege || []) {
+      if ((v.status || "Aktiv") === "Beendet") continue;
+      const haus = unterkuenfte.find((u) => u.id === v.unterkunftId);
+      const rest = v.bis ? Math.round((new Date(v.bis + "T00:00:00") - new Date(tag + "T00:00:00")) / 86400000) : null;
+      if (rest != null && rest >= 0 && rest <= warnTage)
+        out.push({ v, haus, art: "ablauf", tage: rest });
+      const kd = kuendigungsDeadline(v);
+      if (kd) {
+        const kr = Math.round((new Date(kd + "T00:00:00") - new Date(tag + "T00:00:00")) / 86400000);
+        if (kr >= 0 && kr <= warnTage) out.push({ v, haus, art: "kuendigung", tage: kr, deadline: kd });
+      }
+    }
+    return out.sort((a, b) => a.tage - b.tage);
+  }, [vertraege, unterkuenfte, tag, regeln.vertragWarnTage]);
+
+  // Les rappels d'écran → notifications à id déterministe (elles se
+  // REMPLACENT). Best-effort : la vue ne casse pas si la cloche échoue.
+  useEffect(() => {
+    const melde = (n) => notificationsRepository.sende(n).catch(() => {});
+    for (const { z, status } of faelligkeiten) {
+      if (status !== "Überfällig" && status !== "Fällig") continue;
+      const haus = unterkuenfte.find((u) => u.id === z.unterkunftId);
+      melde({ id: `uk-zahlung:${z.id}`, an: "dispo:verwaltung",
+        typ: status === "Überfällig" ? "unterkunft_zahlung_ueberfaellig" : "unterkunft_zahlung_faellig",
+        prioritaet: status === "Überfällig" ? "wichtig" : "info",
+        titel: `${tt("Miete")} ${tt(status)}: ${haus ? haus.name : z.monat}`,
+        text: `${z.monat || z.faelligAm} · ${euro(zahlungDifferenz(z))} ${tt("offen")}`,
+        ziel: { view: "unterkunft" } });
+    }
+    for (const a of vertragsAlarm) {
+      melde({ id: `uk-vertrag:${a.art}:${a.v.id}`, an: "dispo:verwaltung",
+        typ: a.art === "ablauf" ? "unterkunft_vertrag_ablauf" : "unterkunft_kuendigungsfrist",
+        prioritaet: a.tage <= 14 ? "wichtig" : "info",
+        titel: a.art === "ablauf"
+          ? `${tt("Vertrag endet in")} ${a.tage} ${tt("Tagen")}: ${a.haus ? a.haus.name : ""}`
+          : `${tt("Kündigungsfrist")}: ${a.tage} ${tt("Tage")} (${a.deadline})`,
+        text: `${a.haus ? a.haus.name : a.v.unterkunftId} · ${a.v.partner || ""} · ${tt("bis")} ${a.v.bis || "—"}`,
+        ziel: { view: "unterkunft" } });
+    }
+  }, [faelligkeiten, vertragsAlarm, unterkuenfte]);
+
+  return (
+    <>
+      {/* §8 + §13 : les chiffres qui commandent, en tête d'écran. */}
+      <div className="kpis" style={{ marginBottom: 14 }}>
+        <div className="kpi"><div className="ka" style={{ background: "#3C6598" }} />
+          <div className="kpi-row"><span className="lbl">{tt("Kapazität gesamt")}</span></div>
+          <b style={{ fontSize: 20 }}>{kap.tatsaechlich}/{kap.kapazitaet}
+            <span className="dim" style={{ fontSize: 13 }}> · {kap.frei} {tt("frei")}</span></b></div>
+        <div className="kpi"><div className="ka" style={{ background: "#3C6598" }} />
+          <div className="kpi-row"><span className="lbl">{tt("Miete gesamt / Monat")}</span></div>
+          <b style={{ fontSize: 20 }}>{euro(kosten.soll)}</b></div>
+        <div className="kpi"><div className="ka" style={{ background: kosten.leerstand > 0 ? "#A2332F" : "#3E7A4C" }} />
+          <div className="kpi-row"><span className="lbl">{tt("Leerstand (bezahlt, unbewohnt)")}</span></div>
+          <b style={{ fontSize: 20, color: kosten.leerstand > 0 ? "#A2332F" : undefined }}>{euro(kosten.leerstand)}</b></div>
+        <div className="kpi"><div className="ka" style={{ background: (vertragsAlarm.length + impakt.abgelaufen.length) ? "#B06A22" : "#3E7A4C" }} />
+          <div className="kpi-row"><span className="lbl">{tt("Verträge: Frist im Blick")}</span></div>
+          <b style={{ fontSize: 20 }}>{vertragsAlarm.length}
+            {impakt.abgelaufen.length ? <span style={{ color: "#A2332F" }}> · {impakt.abgelaufen.length} {tt("abgelaufen")}</span> : null}</b></div>
+      </div>
+
+      {/* ---------- Ce qui coûte pour rien + les échéances ---------- */}
+      {(funde.length > 0 || doppel.length > 0 || rueckstaende.length > 0 || faelligkeiten.length > 0 || vertragsAlarm.length > 0) &&
+        <section className="sec">
+          <div className="sec-h"><span className="sec-n">⚠</span>
+            <span className="sec-t">{tt("KOSTET FÜR NICHTS · OFFENE MIETEN · FRISTEN")} ({funde.length + doppel.length + rueckstaende.length + faelligkeiten.length + vertragsAlarm.length})</span></div>
+          <div className="sec-b">
+            {faelligkeiten.map(({ z, status }) => {
+              const haus = unterkuenfte.find((u) => u.id === z.unterkunftId);
+              return (
+                <div key={"z" + z.id} className="drow">
+                  <span className={"wchip " + (status === "Überfällig" ? "red" : status === "In Klärung" ? "amber" : "blue")}>{tt(status)}</span>
+                  <span className="grow">{haus ? haus.name : "—"} · {z.monat || z.faelligAm}: {euro(zahlungDifferenz(z))} {tt("offen")}</span>
+                </div>);
+            })}
+            {vertragsAlarm.map((a, i) => (
+              <div key={"v" + i} className="drow">
+                <span className={"wchip " + (a.tage <= 14 ? "red" : "amber")}>
+                  {a.art === "ablauf" ? tt("Vertrag endet") : tt("Kündigungsfrist")}</span>
+                <span className="grow">{a.haus ? a.haus.name : a.v.unterkunftId}
+                  {a.art === "ablauf"
+                    ? ` — ${tt("endet in")} ${a.tage} ${tt("Tagen")} (${a.v.bis})`
+                    : ` — ${tt("kündbar bis")} ${a.deadline} (${a.tage} ${tt("Tage")})`}</span>
+              </div>))}
+            {rueckstaende.map(({ u, stand }) => (
+              <div key={"r" + u.id} className="drow">
+                <span className="wchip red">{tt("Miete offen")}</span>
+                <span className="grow">{u.name}: {euro(stand.summeOffen)} {tt("offen")} — {stand.zeilen.filter((z) => z.status !== "bezahlt").map((z) => z.monat).join(", ")}</span>
+              </div>))}
+            {funde.map((f, i) => (
+              <div key={i} className="drow">
+                <span className={"wchip " + (f.typ === "leer" || f.typ === "vertrag_abgelaufen" || f.typ === "nutzlos" ? "red" : "amber")}>
+                  {f.typ === "leer" ? tt("leer") : f.typ === "unterbelegt" ? tt("unterbelegt")
+                    : f.typ === "unnoetig" ? tt("unnötig") : f.typ === "nutzlos" ? tt("nutzlos")
+                      : f.typ === "vertrag_endet" ? tt("Vertrag endet") : tt("Vertrag abgelaufen")}</span>
+                <span className="grow">{f.text}</span>
+              </div>))}
+            {doppel.map((d, i) => (
+              <div key={"d" + i} className="drow">
+                <span className="wchip red">{tt("doppelt")}</span>
+                <span className="grow">{d.ma}: {d.orte.join(" + ")} — {tt("zweimal Miete für denselben Kopf")}</span>
+              </div>))}
+          </div>
+        </section>}
+      {!unterkuenfte.length &&
+        <div className="hint">{tt("Noch keine Unterkunft angelegt — im Reiter Unterkünfte beginnen.")}</div>}
+    </>
+  );
+}

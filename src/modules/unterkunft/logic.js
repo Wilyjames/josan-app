@@ -14,6 +14,7 @@
 // ============================================================
 import { clean } from "../../lib/format.js";
 import { isoDay } from "../../lib/dates.js";
+import { naehe } from "../../lib/geo.js";
 
 const tag = (d) => (d instanceof Date ? isoDay(d) : String(d || "").slice(0, 10));
 
@@ -229,4 +230,289 @@ export function unterkunftImpakt(unterkuenfte = [], datumIso) {
   return { gesamtMiete: r2(gesamtMiete), leerKosten: r2(leerKosten),
     jeKopf: koepfe > 0 ? r2(gesamtMiete / koepfe) : null, koepfe,
     auslaufend: auslaufend.sort((a, b) => a.tage - b.tage), abgelaufen };
+}
+
+
+// ════════════════════════════════════════════════════════════
+//  KONZEPT 07.08 (docs/KONZEPT-UNTERKUNFT-2026-08-07.md) — LE MODÈLE GLOBAL.
+//
+//  « Une Unterkunft → une capacité maximale → un nombre de Mitarbeiter
+//    hébergés → une ou plusieurs Baustellen → une période → un coût. »
+//  Pas de chambres, pas de lits — règle 20 : « pas un système hôtelier ».
+//  Tout ce qui suit raisonne en NOMBRES et en PÉRIODES.
+//
+//  Quatre objets (§5) : Unterkunft · Zuordnung · Vertrag · Zahlung.
+//  Les trois derniers vivent dans leurs PROPRES clés (§18) — ce fichier ne
+//  connaît que leurs formes et leurs règles, jamais le stockage.
+// ════════════════════════════════════════════════════════════
+
+export const UNTERKUNFT_STATUS = ["Aktiv", "Voll", "Nicht verfügbar", "Beendet"];
+export const UNTERKUNFT_TYPEN = ["Wohnung", "Haus", "Pension", "Hotel"];
+export const ZAHLUNG_STATUS = ["Geplant", "Fällig", "Bezahlt", "Teilbezahlt", "Überfällig", "In Klärung"];
+export const VERTRAG_ZYKLEN = ["monatlich", "woechentlich", "pauschal", "pro_person", "pro_nacht"];
+
+/** Règles configurables (rien de codé en dur qui devrait se régler) :
+ *  `bedarfAbStufe`  — dès quel éloignement domicile↔Baustelle le besoin est
+ *                     probable : "fern" (défaut) ou "mittel".
+ *  `warnAuslastung` — sous ce taux, une maison occupée est sous-utilisée.
+ *  `vertragWarnTage`— fenêtre d'alerte avant l'échéance du contrat. */
+export const REGELN_STANDARD = { bedarfAbStufe: "fern", warnAuslastung: 0.5, vertragWarnTage: 60 };
+export const regelnMitStandard = (r) => ({ ...REGELN_STANDARD, ...(r || {}) });
+
+const R2 = (x) => Math.round(x * 100) / 100;
+
+/** Deux périodes ISO se chevauchent-elles ? Bornes incluses, bis vide = ouvert. */
+export function zeitraumUeberlappt(aVon, aBis, bVon, bBis) {
+  const av = tag(aVon), ab = tag(aBis), bv = tag(bVon), bb = tag(bBis);
+  if (!av || !bv) return false;
+  return (!ab || ab >= bv) && (!bb || bb >= av);
+}
+
+/** Nuits d'une période DANS un mois "YYYY-MM" (bornes incluses, en jours). */
+export function naechteImMonat(von, bis, monat) {
+  const v = tag(von); if (!v || !monat) return 0;
+  const tageImMonat = new Date(+monat.slice(0, 4), +monat.slice(5, 7), 0).getDate();
+  const mStart = `${monat}-01`;
+  const mEnde = `${monat}-${String(tageImMonat).padStart(2, "0")}`;
+  const b = tag(bis) || mEnde;
+  const von2 = v > mStart ? v : mStart;
+  const bis2 = b < mEnde ? b : mEnde;
+  if (von2 > bis2) return 0;
+  return Math.round((new Date(bis2 + "T12:00:00") - new Date(von2 + "T12:00:00")) / 86400000) + 1;
+}
+
+// ------------------------------------------------------------
+//  §8 — L'OCCUPATION GLOBALE : Kapazität − untergebracht = frei.
+// ------------------------------------------------------------
+/** Le bilan de capacité d'UNE Unterkunft à une date, à partir des
+ *  Zuordnungen. `geplant` et `tatsaechlich` s'additionnent sur toutes les
+ *  Zuordnungen couvrant le jour — plusieurs Baustellen peuvent partager le
+ *  même toit. Sans Zuordnung, les Belegungen legacy par personne font foi. */
+export function kapazitaetsBilanz(u, zuordnungen = [], datum = new Date()) {
+  const heute = tag(datum);
+  const kapazitaet = +(u && u.plaetze) || 0;
+  const aktive = (zuordnungen || []).filter((z) =>
+    z && z.unterkunftId === (u && u.id) && !z.beendet && zeitraumUeberlappt(z.von, z.bis, heute, heute));
+  let geplant = 0, tatsaechlich = 0;
+  for (const z of aktive) {
+    geplant += +z.geplant || 0;
+    tatsaechlich += +z.tatsaechlich || 0;
+  }
+  if (!aktive.length) tatsaechlich = belegungAm(u, heute).length;
+  const frei = Math.max(0, kapazitaet - Math.max(geplant, tatsaechlich));
+  return { kapazitaet, geplant, tatsaechlich, frei,
+    ueberplant: kapazitaet > 0 && geplant > kapazitaet,
+    ueberbelegt: kapazitaet > 0 && tatsaechlich > kapazitaet,
+    nichtGenutzt: Math.max(0, geplant - tatsaechlich),
+    zuordnungen: aktive };
+}
+
+/** Le statut affiché d'une Unterkunft — le champ `status` saisi prime
+ *  (« Nicht verfügbar » et « Beendet » se DÉCIDENT) ; sinon dérivé :
+ *  Voll quand plus une place, Beendet après `verfuegbarBis`. */
+export function unterkunftStatus(u, zuordnungen = [], datum = new Date()) {
+  const gesetzt = clean(u && u.status);
+  if (gesetzt && gesetzt !== "Aktiv" && gesetzt !== "Voll") return gesetzt;
+  const heute = tag(datum);
+  if (u && u.verfuegbarBis && tag(u.verfuegbarBis) < heute) return "Beendet";
+  const b = kapazitaetsBilanz(u, zuordnungen, datum);
+  if (b.kapazitaet > 0 && b.frei === 0) return "Voll";
+  return "Aktiv";
+}
+
+// ------------------------------------------------------------
+//  §6 — LA DÉTECTION DU BESOIN. Le système AIDE, il ne décide pas.
+// ------------------------------------------------------------
+/** Le besoin probable d'UN Mitarbeiter pour une Baustelle, fondé sur
+ *  l'éloignement domicile↔chantier (naehe : nah/mittel/fern) contre la
+ *  règle configurable. Sans adresse connue → "pruefen" : on ne devine pas. */
+export function maBedarfStufe(maStart, baustellenAdr, regeln) {
+  const R = regelnMitStandard(regeln);
+  if (!clean(maStart) || !clean(baustellenAdr)) return "pruefen";
+  const n = naehe(maStart, baustellenAdr);
+  if (!n.stufe) return "pruefen";
+  if (n.stufe === "fern") return "bedarf";
+  if (n.stufe === "mittel") return R.bedarfAbStufe === "mittel" ? "bedarf" : "kein";
+  return "kein";
+}
+
+/** Par Baustelle et période : planifiés · confirmés · besoin probable ·
+ *  capacité couverte · non couvert. `eintraege` : [{name, maId?, start?}]
+ *  les personnes planifiées (l'appelant les tire du plan) ; `bestaetigt` :
+ *  prédicat optionnel — seuls les confirmés fondent le besoin ferme. */
+export function bedarfJeBaustelle({ baustelle, von, bis, eintraege = [], baustellenAdr = "",
+  zuordnungen = [], unterkuenfte = [], regeln = null, bestaetigt = null } = {}) {
+  const personen = eintraege.filter((e) => clean(e && e.name));
+  const bestaetigte = bestaetigt ? personen.filter((p) => bestaetigt(p)) : personen;
+  const mitBedarf = [], pruefen = [], ohneBedarf = [];
+  for (const p of bestaetigte) {
+    const stufe = maBedarfStufe(p.start, baustellenAdr, regeln);
+    (stufe === "bedarf" ? mitBedarf : stufe === "pruefen" ? pruefen : ohneBedarf).push(p);
+  }
+  // Capacité DÉJÀ prévue pour cette Baustelle sur la période (Zuordnungen).
+  const gedeckt = (zuordnungen || [])
+    .filter((z) => z && !z.beendet && clean(z.baustelle).toLowerCase() === clean(baustelle).toLowerCase()
+      && zeitraumUeberlappt(z.von, z.bis, von, bis))
+    .reduce((s, z) => s + (+z.geplant || 0), 0);
+  // Capacité encore LIBRE toutes maisons non terminées confondues.
+  const frei = (unterkuenfte || [])
+    .filter((u) => {
+      const s = unterkunftStatus(u, zuordnungen, von || new Date());
+      return s === "Aktiv" || s === "Voll";
+    })
+    .reduce((s, u) => s + kapazitaetsBilanz(u, zuordnungen, von || new Date()).frei, 0);
+  const fehlt = Math.max(0, mitBedarf.length - gedeckt);
+  return { baustelle, von: tag(von), bis: tag(bis),
+    geplant: personen.length, bestaetigt: bestaetigte.length,
+    mitBedarf, pruefen, ohneBedarf, gedeckt, freieKapazitaet: frei, fehlt };
+}
+
+/** §7 — l'état 🏠 d'un Mitarbeiter pour l'Einsatztabelle. Quatre valeurs
+ *  qui ne sont PAS des statuts de Schicht : information Unterkunft.
+ *  vorhanden · fehlt · pruefung · nicht_notwendig. */
+export function maHausStatus({ maStart, baustellenAdr, unterkuenfte = [], maIdOderName,
+  datum, regeln = null } = {}) {
+  const hat = maUnterkunftAm(unterkuenfte, maIdOderName, datum);
+  if (hat) return { stufe: "vorhanden", unterkunft: hat.unterkunft, belegung: hat.belegung };
+  const bedarf = maBedarfStufe(maStart, baustellenAdr, regeln);
+  if (bedarf === "kein") return { stufe: "nicht_notwendig" };
+  if (bedarf === "pruefen") return { stufe: "pruefung" };
+  return { stufe: "fehlt" };
+}
+
+// ------------------------------------------------------------
+//  §13 — LES QUATRE VALEURS : Soll · Ist · Genutzt · Leerstand.
+// ------------------------------------------------------------
+/** Le contrat ACTIF d'une Unterkunft à une date (le plus récent qui couvre). */
+export function vertragAktivAm(vertraege = [], unterkunftId, datum = new Date()) {
+  const heute = tag(datum);
+  const passend = (vertraege || []).filter((v) => v && v.unterkunftId === unterkunftId
+    && zeitraumUeberlappt(v.von, v.bis, heute, heute) && clean(v.status) !== "Beendet");
+  return passend.sort((a, b) => String(b.von || "").localeCompare(String(a.von || "")))[0] || null;
+}
+
+/** Le Soll d'un MOIS : le contrat actif fait foi ; sans contrat, le champ
+ *  legacy `kostenMonat` reste lu — compat sans perte. */
+export function sollKostenMonat(u, vertraege = [], monat) {
+  const v = vertragAktivAm(vertraege, u && u.id, monat ? `${monat}-15` : new Date());
+  if (v) return R2((+v.betrag || 0) + (+v.nebenkosten || 0));
+  return R2(+(u && u.kostenMonat) || 0);
+}
+
+/** §13, l'exemple du concept : genutzt/Leerstand par la CAPACITÉ.
+ *  Monatskosten 3000 · Kapazität 10 · untergebracht 6 → 60 % / 40 %. */
+export function sollIstLeerstand({ soll = 0, ist = null, kapazitaet = 0, tatsaechlich = 0 } = {}) {
+  const kosten = ist != null ? +ist : +soll;
+  if (!(kapazitaet > 0) || !(kosten > 0))
+    return { soll: R2(+soll), ist: ist != null ? R2(+ist) : null,
+      genutzt: null, leerstand: null, genutztKosten: null, leerstandKosten: null };
+  const quote = Math.min(1, Math.max(0, tatsaechlich / kapazitaet));
+  return { soll: R2(+soll), ist: ist != null ? R2(+ist) : null,
+    genutzt: R2(quote * 100), leerstand: R2((1 - quote) * 100),
+    genutztKosten: R2(kosten * quote), leerstandKosten: R2(kosten * (1 - quote)) };
+}
+
+/** « Kosten pro Mitarbeiter und Nacht » — coûts ÷ nuits réelles. */
+export function kostenProNacht(kosten, naechte) {
+  return naechte > 0 ? R2((+kosten || 0) / naechte) : null;
+}
+
+// ------------------------------------------------------------
+//  §14 — L'AFFECTATION : une maison, plusieurs Baustellen.
+// ------------------------------------------------------------
+/** Répartit les coûts d'UN mois entre les Baustellen d'une Unterkunft.
+ *  `methode` : "personen" (défaut) · "naechte" · "manuell" (z.anteilProzent).
+ *  Rend { betragMonat, teile:[{baustelle, zuordnungId, anteil, betrag}],
+ *  leerstand:{anteil, betrag} }. La part suit `zuordnungId` — ids STABLES
+ *  en aval, le Leerstand reste VISIBLE et jamais réparti en douce. */
+export function aufteilungJeBaustelle({ unterkunft, zuordnungen = [], monat, kosten = null,
+  vertraege = [], methode = "personen" } = {}) {
+  const uid_ = unterkunft && unterkunft.id;
+  const betragMonat = kosten != null ? +kosten : sollKostenMonat(unterkunft, vertraege, monat);
+  const aktive = (zuordnungen || []).filter((z) => z && z.unterkunftId === uid_ && !z.beendet
+    && naechteImMonat(z.von, z.bis, monat) > 0);
+  if (!aktive.length)
+    return { betragMonat: R2(betragMonat), teile: [],
+      leerstand: { anteil: 1, betrag: R2(betragMonat) } };
+  const koepfeVon = (z) => Math.max(+z.tatsaechlich || 0, 0) || Math.max(+z.geplant || 0, 0);
+  const gewicht = (z) => {
+    if (methode === "manuell") return +z.anteilProzent || 0;
+    if (methode === "naechte") return koepfeVon(z) * naechteImMonat(z.von, z.bis, monat);
+    return koepfeVon(z);                                   // "personen"
+  };
+  const gewichte = aktive.map(gewicht);
+  const summe = gewichte.reduce((s, g) => s + g, 0);
+  // Part réellement UTILISÉE du mois : têtes contre capacité (comme §13).
+  const kapazitaet = +(unterkunft && unterkunft.plaetze) || 0;
+  const koepfeGesamt = aktive.reduce((s, z) => s + koepfeVon(z), 0);
+  const quote = kapazitaet > 0 ? Math.min(1, koepfeGesamt / kapazitaet) : 1;
+  const nutzbar = R2(betragMonat * quote);
+  const teile = aktive.map((z, i) => ({
+    baustelle: z.baustelle, zuordnungId: z.id,
+    anteil: summe > 0 ? R2(gewichte[i] / summe * 100) / 100 : 0,
+    betrag: summe > 0 ? R2(nutzbar * gewichte[i] / summe) : 0,
+  }));
+  // Le reste d'arrondi va à la plus grosse part — comparé en CENTIMES
+  // entiers : 1000 − 999.99 vaut 0.00999… en flottant, pas 0.01.
+  const restCent = Math.round(nutzbar * 100) - Math.round(teile.reduce((s, t) => s + t.betrag, 0) * 100);
+  if (teile.length && restCent !== 0) {
+    const gross = teile.reduce((a, b) => (b.betrag > a.betrag ? b : a));
+    gross.betrag = R2(gross.betrag + restCent / 100);
+  }
+  return { betragMonat: R2(betragMonat), teile,
+    leerstand: { anteil: R2((1 - quote) * 100) / 100, betrag: R2(betragMonat - nutzbar) } };
+}
+
+// ------------------------------------------------------------
+//  §5D — LES PAIEMENTS : statuts riches, différence explicite.
+// ------------------------------------------------------------
+/** Le statut d'une Zahlung — le champ saisi prime quand c'est une DÉCISION
+ *  (« In Klärung ») ; sinon dérivé de l'échéance et des montants. */
+export function zahlungStatus(z, datum = new Date()) {
+  if (clean(z && z.status) === "In Klärung") return "In Klärung";
+  const soll = +(z && z.betragSoll) || 0;
+  const ist = +(z && z.betragIst) || 0;
+  if (ist >= soll && soll > 0) return "Bezahlt";
+  if (ist > 0) return "Teilbezahlt";
+  const heute = tag(datum), faellig = tag(z && z.faelligAm);
+  if (faellig && faellig < heute) return "Überfällig";
+  if (faellig && faellig === heute) return "Fällig";
+  return "Geplant";
+}
+
+export const zahlungDifferenz = (z) => R2((+(z && z.betragSoll) || 0) - (+(z && z.betragIst) || 0));
+
+/** La date limite pour résilier : Vertragsende − Kündigungsfrist. */
+export function kuendigungsDeadline(v) {
+  const ende = tag(v && v.bis);
+  const frist = +(v && v.kuendigungsfristTage) || 0;
+  if (!ende || !frist) return null;
+  const d = new Date(ende + "T12:00:00");
+  d.setDate(d.getDate() - frist);
+  return isoDay(d);
+}
+
+// ------------------------------------------------------------
+//  Les gardes de saisie — une liste vide ou une date à l'envers se
+//  refuse à l'entrée, elle ne se découvre pas dans la Statistik.
+// ------------------------------------------------------------
+export function zuordnungFehler(z) {
+  if (!clean(z && z.baustelle)) return "Baustelle ist Pflicht";
+  if (!tag(z && z.von)) return "Beginn (von) ist Pflicht";
+  if (tag(z && z.bis) && tag(z.bis) < tag(z.von)) return "Ende liegt vor dem Beginn";
+  if (!(+z.geplant >= 0)) return "Geplante Mitarbeiter: Zahl ≥ 0";
+  return null;
+}
+
+export function vertragFehler(v) {
+  if (!tag(v && v.von)) return "Vertragsbeginn ist Pflicht";
+  if (tag(v && v.bis) && tag(v.bis) < tag(v.von)) return "Vertragsende liegt vor dem Beginn";
+  if (!(+v.betrag >= 0)) return "Betrag darf nicht negativ sein";
+  return null;
+}
+
+export function zahlungFehler(z) {
+  if (!(+z.betragSoll > 0)) return "Betrag (Soll) muss positiv sein";
+  if (!tag(z && z.faelligAm)) return "Fälligkeitsdatum ist Pflicht";
+  return null;
 }

@@ -1,0 +1,160 @@
+// ============================================================
+//  VUE ③ — BAUSTELLEN (Konzept 07.08 §9.3) : le besoin et la couverture.
+//  · par Baustelle : planifiés · besoin probable (naehe × règle réglable)
+//    · capacité couverte · NON COUVERT (§6)
+//  · les Zuordnungen : quelle Baustelle occupe combien de places, où,
+//    quand — geplant ET tatsaechlich réglables, clôture bornée (§5B)
+//  Dépasser la capacité ALERTE, ne bloque pas (règle 15) — le repository
+//  s'en charge.
+// ============================================================
+import { useMemo, useState } from "react";
+import { tt } from "../../../i18n.js";
+import { unterkunftZuordnungRepository } from "../repository.js";
+import { bedarfJeBaustelle, kapazitaetsBilanz, zeitraumUeberlappt } from "../logic.js";
+
+const heute = () => new Date().toISOString().slice(0, 10);
+const FORM_LEER = { unterkunftId: "", baustelle: "", von: "", bis: "", geplant: "", tatsaechlich: "" };
+
+export default function UnterkunftZuordnungen({ unterkuenfte = [], zuordnungen = [],
+  baustellen = [], baustellenAdr = {}, planEintraege = {}, regeln = {}, toast, akteur = "Verwaltung" }) {
+  const [form, setForm] = useState({ ...FORM_LEER, von: heute() });
+
+  // §6 — le besoin par Baustelle active : qui vient de loin, qui est couvert.
+  const bedarf = useMemo(() => baustellen.map((b) => bedarfJeBaustelle({
+    baustelle: b, von: heute(), bis: "",
+    eintraege: planEintraege[b] || [],
+    baustellenAdr: baustellenAdr[b] || b,
+    zuordnungen, unterkuenfte, regeln,
+  })).filter((r) => r.geplant > 0 || r.gedeckt > 0), [baustellen, planEintraege, baustellenAdr, zuordnungen, unterkuenfte, regeln]);
+
+  const anlegen = async () => {
+    try {
+      await unterkunftZuordnungRepository.anlegen(form, akteur);
+      setForm({ ...FORM_LEER, von: heute() });
+      toast && toast(tt("Zuordnung angelegt ✓"));
+    } catch (e) { toast && toast(e.message, "err"); }
+  };
+  const zahlSetzen = async (z, feld, wert) => {
+    try {
+      await unterkunftZuordnungRepository.aendern(z.id, { [feld]: +wert || 0 }, akteur);
+      toast && toast(tt("Zuordnung angepasst ✓"));
+    } catch (e) { toast && toast(e.message, "err"); }
+  };
+  const beenden = async (z) => {
+    const grund = prompt(tt("Grund der Beendigung? (optional)"));
+    if (grund === null) return;
+    try {
+      await unterkunftZuordnungRepository.beenden(z.id, heute(), akteur, grund || null);
+      toast && toast(tt("Zuordnung beendet ✓"));
+    } catch (e) { toast && toast(e.message, "err"); }
+  };
+
+  return (
+    <>
+      {/* ---------- §6 : le besoin, chantier par chantier ---------- */}
+      <section className="sec">
+        <div className="sec-h"><span className="sec-n">🏗</span>
+          <span className="sec-t">{tt("BEDARF JE BAUSTELLE")} ({bedarf.length})</span></div>
+        <div className="sec-b">
+          <div className="hint">{tt("Wer weit von der Baustelle wohnt, braucht wahrscheinlich ein Bett — die Schwelle ist einstellbar (Regeln, Reiter Verträge). Das System zeigt, es entscheidet nicht: kein Mitarbeiter wird still ausgeschlossen, unklare Adressen stehen als Prüfen da.")}</div>
+          {!bedarf.length && <div className="hint" style={{ marginTop: 6 }}>{tt("Keine aktive Baustelle mit geplanten Mitarbeitern.")}</div>}
+          {bedarf.length > 0 &&
+            <div className="table-scroll" style={{ marginTop: 8 }}>
+              <table className="tbl"><thead><tr>
+                <th>{tt("Baustelle")}</th><th className="r">{tt("geplant")}</th>
+                <th className="r">{tt("Bedarf wahrscheinlich")}</th><th className="r">{tt("prüfen")}</th>
+                <th className="r">{tt("gedeckt")}</th><th className="r">{tt("frei gesamt")}</th><th>{tt("Stand")}</th>
+              </tr></thead><tbody>
+                {bedarf.map((r) => (
+                  <tr key={r.baustelle}>
+                    <td className="b">{r.baustelle}</td>
+                    <td className="r tnum">{r.geplant}</td>
+                    <td className="r tnum" title={r.mitBedarf.map((p) => p.name).join(", ")}>{r.mitBedarf.length}</td>
+                    <td className="r tnum" title={r.pruefen.map((p) => p.name).join(", ")}>{r.pruefen.length}</td>
+                    <td className="r tnum">{r.gedeckt}</td>
+                    <td className="r tnum">{r.freieKapazitaet}</td>
+                    <td>{r.fehlt > 0
+                      ? <span className="wchip red">{r.fehlt} {tt("nicht gedeckt")}</span>
+                      : r.pruefen.length > 0
+                        ? <span className="wchip amber">{tt("Adressen prüfen")}</span>
+                        : <span className="wchip green">{tt("gedeckt")}</span>}</td>
+                  </tr>))}
+              </tbody></table>
+            </div>}
+        </div>
+      </section>
+
+      {/* ---------- §5B : les Zuordnungen ---------- */}
+      <section className="sec">
+        <div className="sec-h"><span className="sec-n">🔗</span>
+          <span className="sec-t">{tt("ZUORDNUNGEN BAUSTELLE ↔ UNTERKUNFT")} ({zuordnungen.filter((z) => !z.beendet).length})</span></div>
+        <div className="sec-b">
+          {unterkuenfte.map((u) => {
+            const eigene = zuordnungen.filter((z) => z.unterkunftId === u.id
+              && !z.beendet && zeitraumUeberlappt(z.von, z.bis, heute(), heute()));
+            const b = kapazitaetsBilanz(u, zuordnungen, heute());
+            if (!eigene.length && !b.geplant) return null;
+            return (
+              <div key={u.id} className="uk-karte">
+                <div className="uk-kopf">
+                  <b className="uk-name">🏠 {u.name}</b>
+                  <span className={"wchip " + (b.ueberplant || b.ueberbelegt ? "red" : "green")}>
+                    {b.geplant} {tt("geplant")} · {b.tatsaechlich} {tt("untergebracht")} · {b.frei}/{b.kapazitaet} {tt("frei")}</span>
+                  {b.nichtGenutzt > 0 && <span className="wchip amber">{b.nichtGenutzt} {tt("reserviert, ungenutzt")}</span>}
+                </div>
+                <div className="table-scroll" style={{ marginTop: 8 }}>
+                  <table className="tbl"><thead><tr>
+                    <th>{tt("Baustelle")}</th><th>{tt("von")}</th><th>{tt("bis")}</th>
+                    <th className="r">{tt("geplant")}</th><th className="r">{tt("tatsächlich")}</th><th className="no-print" />
+                  </tr></thead><tbody>
+                    {eigene.map((z) => (
+                      <tr key={z.id}>
+                        <td className="b">{z.baustelle}</td>
+                        <td className="tnum">{z.von}</td><td className="tnum">{z.bis || tt("offen")}</td>
+                        <td className="r"><input className="inp cell r" type="number" min="0" style={{ width: 64 }}
+                          defaultValue={z.geplant}
+                          onBlur={(e) => +e.target.value !== +z.geplant && zahlSetzen(z, "geplant", e.target.value)} /></td>
+                        <td className="r"><input className="inp cell r" type="number" min="0" style={{ width: 64 }}
+                          defaultValue={z.tatsaechlich}
+                          onBlur={(e) => +e.target.value !== +z.tatsaechlich && zahlSetzen(z, "tatsaechlich", e.target.value)} /></td>
+                        <td className="no-print"><button className="linkbtn" onClick={() => beenden(z)}>⏹ {tt("beenden")}</button></td>
+                      </tr>))}
+                  </tbody></table>
+                </div>
+              </div>);
+          })}
+
+          {/* ---- Neue Zuordnung ---- */}
+          <div className="uk-karte no-print" style={{ marginTop: 14 }}>
+            <div className="uk-kopf"><b className="uk-name">+ {tt("Neue Zuordnung")}</b></div>
+            <div className="fgrid" style={{ marginTop: 8 }}>
+              <label>{tt("Unterkunft")}
+                <select className="inp" value={form.unterkunftId}
+                  onChange={(e) => setForm({ ...form, unterkunftId: e.target.value })}>
+                  <option value="">{tt("— wählen —")}</option>
+                  {unterkuenfte.map((u) => <option key={u.id} value={u.id}>🏠 {u.name}</option>)}
+                </select></label>
+              <label>{tt("Baustelle")}
+                <input className="inp" list="ukz-baustellen" value={form.baustelle}
+                  onChange={(e) => setForm({ ...form, baustelle: e.target.value })} /></label>
+              <datalist id="ukz-baustellen">{baustellen.map((b) => <option key={b} value={b} />)}</datalist>
+              <label>{tt("von")}
+                <input className="inp" type="date" value={form.von} onChange={(e) => setForm({ ...form, von: e.target.value })} /></label>
+              <label>{tt("bis (leer = offen)")}
+                <input className="inp" type="date" value={form.bis} onChange={(e) => setForm({ ...form, bis: e.target.value })} /></label>
+              <label>{tt("geplante Mitarbeiter")}
+                <input className="inp" type="number" min="0" value={form.geplant}
+                  onChange={(e) => setForm({ ...form, geplant: e.target.value })} /></label>
+              <label>{tt("tatsächlich untergebracht")}
+                <input className="inp" type="number" min="0" value={form.tatsaechlich}
+                  onChange={(e) => setForm({ ...form, tatsaechlich: e.target.value })} /></label>
+              <div className="fakt">
+                <button className="btn-prim" style={{ width: "auto" }} onClick={anlegen}>{tt("Anlegen")}</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

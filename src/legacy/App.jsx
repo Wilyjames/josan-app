@@ -53,7 +53,8 @@ import { seedeDemoDateien } from "../modules/dateien/index.js";
 import { FuhrparkWaechter, FahrzeugProtokollSheet, useFuhrpark, fuehrerscheinStatus } from "../modules/fuhrpark/index.js";
 import { seedeDemoVerwaltung, useVerwaltung, maPlanbar, nichtPlanbar, funktionenVon, PRUEF_LABEL } from "../modules/verwaltung/index.js";
 // Cahier §9 (Bloc 3) : les deux modules qui n'existaient pas.
-import { unterkunftRepository, UNTERKUNFT_QK, maUnterkunftAm } from "../modules/unterkunft/index.js";
+import { unterkunftRepository, UNTERKUNFT_QK, maUnterkunftAm, maBedarfStufe,
+  unterkunftRegelnRepository, unterkunftProblemMelden, REGELN_STANDARD } from "../modules/unterkunft/index.js";
 // n°92 : la démo respecte TOUTES les fonctionnalités — seeds des modules
 // qui restaient vides au banc (Unterkunft, Fahrgemeinschaft, Büro, LN-Klärung).
 import { seedeDemoUnterkunft } from "../modules/unterkunft/repository.js";
@@ -1340,7 +1341,7 @@ function Dispo(props){
         {/* Cahier §9 (Bloc 3) : Unterkunft + Fahrgemeinschaft. */}
         {view==="unterkunft"&&<UnterkunftBereich mitarbeiter={data.stammdaten.mitarbeiter}
           baustellen={aktiveBaustellenNamen(data.weeks)} baustellenAdr={data.stammdaten.baustellenAdr||{}}
-          toast={props.toast} akteur={DROLE_LABEL[drole]||"Verwaltung"}/>}
+          weeks={data.weeks} toast={props.toast} akteur={DROLE_LABEL[drole]||"Verwaltung"}/>}
         {view==="fahrgemeinschaft"&&<FahrgemeinschaftBereich mitarbeiter={data.stammdaten.mitarbeiter}
           baustellen={aktiveBaustellenNamen(data.weeks)} weeks={data.weeks}
           baustellenAdr={data.stammdaten.baustellenAdr||{}} toast={props.toast}
@@ -1645,6 +1646,17 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   // où dort-il ce jour-là, d'après le module Unterkunft.
   const ukQ=useQuery({queryKey:UNTERKUNFT_QK,queryFn:()=>unterkunftRepository.liste()});
   const unterkuenfte=ukQ.data||[];
+  // Konzept 07.08 §7 : la 🏠 a QUATRE états — vorhanden · fehlt · Prüfung ·
+  // nicht notwendig. Le seuil de « loin » vient des Regeln réglables.
+  const ukRegelnQ=useQuery({queryKey:["unterkunft","regeln"],queryFn:()=>unterkunftRegelnRepository.lesen()});
+  const ukRegeln=ukRegelnQ.data||REGELN_STANDARD;
+  const HAUS_FARBE={vorhanden:"#3E7A4C",fehlt:"#A2332F",pruefung:"#B0893C",nicht_notwendig:"#6b7280"};
+  const hausStufeVon=(nmw,uh,bAdr)=>{
+    if(uh)return "vorhanden";
+    if(!bAdr)return "pruefung";
+    const st=maBedarfStufe(startVon(nmw),bAdr,ukRegeln);
+    return st==="bedarf"?"fehlt":st==="pruefen"?"pruefung":"nicht_notwendig";
+  };
   const freieAutos=useMemo(()=>(fpk.fahrzeuge||[]).filter(f=>!f.mitarbeiterId&&f.status==="verfuegbar"),[fpk.fahrzeuge]);
   const autoInfoVon=(maId)=>{
     if(!maId)return null;
@@ -2213,7 +2225,13 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
             <StabilesFeld className="k2-in grow" value={D.tp} placeholder={tt("📍 Treffpunkt")} onChange={e=>setDay(bi,d,"tp",e.target.value)}/>
             <StabilesFeld className="k2-in grow" value={D.ap} placeholder={tt("👤 Ansprechpartner (Name · Tel · Mail)")} onChange={e=>setDay(bi,d,"ap",e.target.value)}/></div>
           <div className="k2-teamwrap"><table className="k2-team"><thead><tr>
-            <th>{tt("Funktion")}</th><th>{tt("Gemeldet als")}</th><th>{tt("Abgerechnet als")}</th><th className="c" title={tt("Unterkunft — wo schläft er an diesem Tag (Wortlaut 45bis)")}>🏠</th><th className="c">🚗</th><th className="c"/></tr></thead>
+            <th>{tt("Funktion")}</th><th>{tt("Gemeldet als")}</th><th>{tt("Abgerechnet als")}</th><th className="c" title={tt("Unterkunft — wo schläft er an diesem Tag (Wortlaut 45bis)")}>🏠{(()=>{
+              // Konzept 07.08 §7 : le compteur du jour — combien de planifiés
+              // viennent de loin SANS logement ce jour-là.
+              const fehlt=b.pers.filter(p=>{const pd=p.perDay[d];const nmw=pd&&(pd.gemeldet||pd.abgerechnet);
+                if(!clean(nmw))return false;
+                return hausStufeVon(nmw,dd?maUnterkunftAm(unterkuenfte,nmw,dd):null,b.addr)==="fehlt";}).length;
+              return fehlt?<span className="wchip red" title={tt("ohne Unterkunft, wohnen weit")} style={{marginLeft:3}}>{fehlt}</span>:null;})()}</th><th className="c">🚗</th><th className="c"/></tr></thead>
             <tbody>{b.pers.map((p,pi)=>{const pd=p.perDay[d];const has=clean(pd.gemeldet)||clean(pd.abgerechnet)||clean(pd.funktion);if(!has)return null;
               const nmw=pd.gemeldet||pd.abgerechnet;const a=isAbsent(abs,nmw,dd);const dbl=pd.gemeldet&&dayCount[pd.gemeldet+"|"+d]>1;const dblWo=dbl?[...(dayWo[pd.gemeldet+"|"+d]||[])].join(", "):"";
               const exp=expiredCerts(qualis,nmw,dd);const az=(arbzg[nmw+"|"+d])||[];
@@ -2230,9 +2248,16 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                     du module, setzen manuel par jour et par homme. Choisir un
                     logement ferme proprement la période d'un autre (déménagé). */}
                 <td className="c">{(()=>{const uh=nmw&&dd?maUnterkunftAm(unterkuenfte,nmw,dd):null;
+                  // Konzept 07.08 §7 : QUATRE états, pas deux — vorhanden ·
+                  // fehlt (loin, sans lit) · Prüfung (adresse inconnue) ·
+                  // nicht notwendig (habite à côté).
+                  const stufe=nmw?hausStufeVon(nmw,uh,b.addr):null;
+                  const stufeText={fehlt:tt("Wohnt weit — Unterkunft fehlt"),
+                    pruefung:tt("Adresse prüfen — Bedarf unklar"),
+                    nicht_notwendig:tt("Wohnt nah — keine Unterkunft notwendig")}[stufe]||"";
                   // Bloc 24 : la colonne 🏠 dit TOUT — Unterkunft, période,
                   // Baustelle, date de fin, problèmes éventuels.
-                  const uhTitel=(()=>{if(!uh)return tt("Keine Unterkunft an diesem Tag");
+                  const uhTitel=(()=>{if(!uh)return stufeText||tt("Keine Unterkunft an diesem Tag");
                     const u=uh.unterkunft,b=uh.belegung||{};
                     const heute=isoDay(new Date());let problem="";
                     if(u.vertragsEnde&&u.vertragsEnde<heute)problem=tt("Vertrag abgelaufen");
@@ -2243,7 +2268,10 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                       +` · ${tt("Baustelle")}: ${u.baustelle||"—"}`
                       +` · ${tt("Vertragsende")}: ${u.vertragsEnde||"—"}`
                       +(problem?` · ⚠ ${problem}`:"");})();
-                  return(<select className="k2-in cell" style={{minWidth:78}} disabled={nurLesen||!nmw||!dd}
+                  return(<select className="k2-in cell"
+                    style={{minWidth:78,...(stufe&&stufe!=="nicht_notwendig"
+                      ?{borderColor:HAUS_FARBE[stufe],boxShadow:stufe==="fehlt"?`0 0 0 1px ${HAUS_FARBE.fehlt}55`:undefined}
+                      :{})}} disabled={nurLesen||!nmw||!dd}
                     value={(uh&&uh.unterkunft.id)||""}
                     title={uhTitel}
                     onChange={async e=>{try{
@@ -5337,6 +5365,9 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
           Rendu hors condition de tab pour que le SCAN ouvre le protocole partout. */}
       <MaFahrzeugPanel me={me} toast={toast} sichtbar={tab==="profil"}
         fzDeepId={fzDeepId} onFzConsumed={()=>setFzDeepId(null)}/>
+      {/* Konzept 07.08 §10 : le Mitarbeiter voit SA Unterkunft — adresse,
+          période, contact. JAMAIS les finances (loyers, contrats, Zahlungen). */}
+      {tab==="profil"&&<MaUnterkunftPanel me={me} name={name} toast={toast}/>}
     </div>
     {maSuche&&<MaSearch data={data} name={name} antraege={antraege} onClose={()=>setMaSuche(false)}
       onNavigate={(zielTab,z)=>{if(zielTab)setTab(zielTab);
@@ -5353,6 +5384,46 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
 //  Section Profil + protocole self-service par QR (?fz=<id>) : Übernahme/
 //  Rückgabe signés sur le téléphone quand le Manager n'est pas là, et
 //  « Panne melden » (le Fuhrpark-Manager estime ensuite les frais).
+// Konzept 07.08 §10 — MEINE UNTERKUNFT : où je dors, depuis quand, qui
+// appeler, et un bouton « Problem melden » (chauffage, clés, place…) qui
+// prévient Verwaltung + Einsatzleitung. AUCUN chiffre d'argent ici.
+function MaUnterkunftPanel({me,name,toast}){
+  const ukQ=useQuery({queryKey:UNTERKUNFT_QK,queryFn:()=>unterkunftRepository.liste()});
+  const heute=isoDay(new Date());
+  const uh=maUnterkunftAm(ukQ.data||[],me?.id||name,heute)
+    ||maUnterkunftAm(ukQ.data||[],name,heute);
+  const problemMelden=async()=>{
+    const text=window.prompt(tt("Was ist das Problem? (Heizung, Schlüssel, Platz, Sauberkeit …)"));
+    if(text==null||!clean(text))return;
+    try{await unterkunftProblemMelden({unterkunftId:uh?uh.unterkunft.id:null,
+      text:`${name}: ${text}`},name);
+      toast&&toast("✓ "+tt("Gemeldet — Verwaltung und Einsatzleitung wurden informiert"));}
+    catch(e){toast&&toast(tt(e.message),"err");}};
+  return(<Sec n="🏠" t={tt("MEINE UNTERKUNFT")}
+    sub={tt("Wo du untergebracht bist — Zeitraum und Kontakt. Fragen zur Unterkunft: an die Verwaltung.")}>
+    {uh?(()=>{const u=uh.unterkunft,b=uh.belegung||{};
+      return(<div className="kf-item blau">
+        <div className="kf-item-h"><b className="kf-item-t">🏠 {u.name}</b>
+          <span className="grow"/><span className="kf-chip blau">{tt("aktuell")}</span></div>
+        <div className="uk-fakten" style={{marginTop:6}}>
+          {u.adresse&&<span>📍 {u.adresse}</span>}
+          <span>📆 {b.von||"?"} → {b.bis||tt("offen")}</span>
+          {u.baustelle&&<span>🏗 {u.baustelle}</span>}
+          {u.kontakt&&<span>☎ {u.kontakt}</span>}
+        </div>
+        <div className="kf-lt-akt" style={{marginTop:8}}>
+          <button className="btn-ghost sm" onClick={problemMelden}>⚠ {tt("Problem melden")}</button>
+        </div>
+      </div>);})()
+      :<div>
+        <div className="hint">{tt("Aktuell ist dir keine Unterkunft zugeordnet.")}</div>
+        <div className="kf-lt-akt" style={{marginTop:8}}>
+          <button className="btn-ghost sm" onClick={problemMelden}>⚠ {tt("Problem melden")}</button>
+        </div>
+      </div>}
+  </Sec>);
+}
+
 function MaFahrzeugPanel({me,toast,sichtbar,fzDeepId,onFzConsumed}){
   const fp=useFuhrpark();
   const[sheetFz,setSheetFz]=useState(null);

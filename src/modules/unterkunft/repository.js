@@ -8,7 +8,9 @@ import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { clean } from "../../lib/format.js";
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis } from "../../lib/verlauf.js";
-import { unterkunftFehler, deckt, tagVorher } from "./logic.js";
+import { unterkunftFehler, deckt, tagVorher, kapazitaetsBilanz,
+  zuordnungFehler, vertragFehler, zahlungFehler, regelnMitStandard, monateVon } from "./logic.js";
+import { notificationsRepository } from "../notifications/repository.js";
 
 export const UNTERKUNFT_KEY = "state:unterkunft";
 export const UNTERKUNFT_QK = ["unterkunft"];
@@ -18,7 +20,16 @@ const rid = () =>
     ? crypto.randomUUID()
     : "rid-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
 
-const invalidiere = () => { try { queryClient.invalidateQueries({ queryKey: UNTERKUNFT_QK } ); } catch { /* hors React */ } };
+const invalidiere = () => {
+  try {
+    // La racine LITTÉRALE — le banc interaktion.invalidation-clefs vérifie le
+    // contrat lecture↔invalidation sur les littéraux (n°39 : « immédiatement »).
+    queryClient.invalidateQueries({ queryKey: ["unterkunft"] });
+    // Konzept 07.08, pas ⑥ : la Statistik lit les loyers, Zuordnungen et
+    // Verträge — une écriture ici doit s'y refléter sans attendre.
+    queryClient.invalidateQueries({ queryKey: ["statistik"] });
+  } catch { /* hors React */ }
+};
 
 const _roh = {
   async liste() {
@@ -36,6 +47,11 @@ const _roh = {
       // Bloc 24 : coordonnées (contact), propriétaire, remarques, documents.
       kontakt: daten.kontakt || "", eigentuemer: daten.eigentuemer || "",
       notiz: daten.notiz || "", dateien: Array.isArray(daten.dateien) ? daten.dateien : [],
+      // Konzept 07.08 §5A : type, joignabilité, fenêtre de disponibilité,
+      // statut décidé (« Nicht verfügbar » / « Beendet » se choisissent).
+      typ: daten.typ || "", telefon: daten.telefon || "", email: daten.email || "",
+      verfuegbarVon: daten.verfuegbarVon || "", verfuegbarBis: daten.verfuegbarBis || "",
+      status: daten.status || "Aktiv",
       belegungen: [], zahlungen: [], ts: new Date().toISOString() };
     const alt = await _roh.liste();
     await sSet(UNTERKUNFT_KEY, { unterkuenfte: [...alt, u] });
@@ -227,4 +243,318 @@ export async function seedeDemoUnterkunft(jetztD = new Date()) {
       ts: new Date(jetztD).toISOString() },
   ] });
   invalidiere();
+}
+
+
+// ════════════════════════════════════════════════════════════
+//  KONZEPT 07.08 (§18) — LES QUATRE CLÉS SŒURS.
+//
+//  state:unterkunft_zuordnungen — Baustelle ↔ Unterkunft, période, effectifs
+//  state:unterkunft_vertraege   — les contrats, JAMAIS supprimés (règle 13)
+//  state:unterkunft_zahlungen   — échéances Soll/Ist, six statuts
+//  state:unterkunft_regeln      — les seuils réglables, rien codé en dur
+//
+//  Chaque écriture suit les sept pas du concept : ① le rôle (contrôlé par
+//  l'écran appelant, darfSchreiben) → ② la garde de saisie → ③ la capacité
+//  (ALERTE, jamais un blocage — règle 15) → ④ écrire → ⑤ Verlauf →
+//  ⑥ invalider → ⑦ notifier les seuls concernés.
+// ════════════════════════════════════════════════════════════
+export const UNTERKUNFT_ZUORDNUNG_KEY = "state:unterkunft_zuordnungen";
+export const UNTERKUNFT_VERTRAG_KEY = "state:unterkunft_vertraege";
+export const UNTERKUNFT_ZAHLUNG_KEY = "state:unterkunft_zahlungen";
+export const UNTERKUNFT_REGELN_KEY = "state:unterkunft_regeln";
+
+/** Notification best-effort (miroir des benachrichtige_* serveur) — un échec
+ *  de cloche ne doit jamais faire échouer l'action métier. */
+async function melde(n) {
+  try { await notificationsRepository.sende(n); }
+  catch (e) { console.warn("[unterkunft] notification", e); }
+}
+
+/** ③ La capacité au moment d'écrire : dépassée → l'Einsatzleitung est
+ *  alertée, l'écriture PASSE (règle 15 : « une alerte, pas un blocage »).
+ *  Id déterministe par maison : l'alerte se remplace, ne s'empile pas. */
+async function pruefeKapazitaet(unterkunftId, zuordnungen) {
+  const u = (await _roh.liste()).find((x) => x.id === unterkunftId);
+  if (!u) return;
+  const b = kapazitaetsBilanz(u, zuordnungen, new Date());
+  if (b.ueberplant || b.ueberbelegt)
+    await melde({ id: "uk-kap:" + unterkunftId, an: "dispo:einsatzleiter",
+      typ: "unterkunft_kapazitaet_unzureichend", prioritaet: "warnung",
+      titel: `Kapazität überschritten: ${u.name}`,
+      text: `${u.name}: ${b.geplant} geplant, ${b.tatsaechlich} untergebracht — ${b.kapazitaet} Plätze.`,
+      ziel: { view: "unterkunft" } });
+}
+
+// ------------------------------------------------------------
+//  §5B — LES ZUORDNUNGEN : quelle Baustelle loge combien, où, quand.
+//  { id, unterkunftId, baustelle, von, bis, geplant, tatsaechlich,
+//    anteilProzent?, quelle: "einsatzplanung"|"manuell", notiz, beendet }
+// ------------------------------------------------------------
+const _zuordnungen = {
+  async liste() {
+    const s = await sGet(UNTERKUNFT_ZUORDNUNG_KEY, {});
+    return Array.isArray(s.zuordnungen) ? s.zuordnungen : [];
+  },
+
+  async anlegen(daten, akteur) {
+    const fehler = zuordnungFehler(daten);
+    if (fehler) throw new Error(fehler);
+    if (!(await _roh.liste()).some((u) => u.id === daten.unterkunftId))
+      throw new Error("Unterkunft nicht gefunden.");
+    const z = { id: rid(), unterkunftId: daten.unterkunftId, baustelle: clean(daten.baustelle),
+      von: daten.von, bis: daten.bis || "", geplant: +daten.geplant || 0,
+      tatsaechlich: +daten.tatsaechlich || 0,
+      anteilProzent: daten.anteilProzent != null ? +daten.anteilProzent : null,
+      quelle: daten.quelle === "einsatzplanung" ? "einsatzplanung" : "manuell",
+      notiz: daten.notiz || "", beendet: false, ts: new Date().toISOString() };
+    const alt = await _zuordnungen.liste();
+    const neu = [...alt, z];
+    await sSet(UNTERKUNFT_ZUORDNUNG_KEY, { zuordnungen: neu });
+    await logEreignis({ domaene: "unterkunft", aktion: "zuordnung_angelegt", akteur, ref: z.id,
+      details: { baustelle: z.baustelle, geplant: z.geplant, von: z.von, bis: z.bis || "offen" } });
+    invalidiere();
+    await pruefeKapazitaet(z.unterkunftId, neu);
+    await melde({ an: "dispo:einsatzleiter", typ: "unterkunft_zuordnung_geaendert", prioritaet: "info",
+      titel: `Unterkunft zugeordnet: ${z.baustelle}`,
+      text: `${z.geplant} Mitarbeiter geplant, ${z.von} → ${z.bis || "offen"}.`,
+      ziel: { view: "unterkunft" } });
+    return z;
+  },
+
+  async aendern(id, patch, akteur) {
+    const alt = await _zuordnungen.liste();
+    const z = alt.find((x) => x.id === id);
+    if (!z) throw new Error("Zuordnung nicht gefunden.");
+    const nz = { ...z, ...patch, id: z.id, unterkunftId: z.unterkunftId };
+    const fehler = zuordnungFehler(nz);
+    if (fehler) throw new Error(fehler);
+    const neu = alt.map((x) => (x.id === id ? nz : x));
+    await sSet(UNTERKUNFT_ZUORDNUNG_KEY, { zuordnungen: neu });
+    await logEreignis({ domaene: "unterkunft", aktion: "zuordnung_geaendert", akteur, ref: id,
+      vorher: `${z.geplant}/${z.tatsaechlich} · ${z.von}→${z.bis || "offen"}`,
+      nachher: `${nz.geplant}/${nz.tatsaechlich} · ${nz.von}→${nz.bis || "offen"}`,
+      details: { baustelle: nz.baustelle, felder: Object.keys(patch || {}) } });
+    invalidiere();
+    await pruefeKapazitaet(nz.unterkunftId, neu);
+    return nz;
+  },
+
+  /** Clore : la Zuordnung reste, bornée — l'histoire des coûts en a besoin. */
+  async beenden(id, bis, akteur, grund) {
+    const alt = await _zuordnungen.liste();
+    const z = alt.find((x) => x.id === id);
+    if (!z) throw new Error("Zuordnung nicht gefunden.");
+    const ende = bis || new Date().toISOString().slice(0, 10);
+    const nz = { ...z, beendet: true, bis: ende };
+    await sSet(UNTERKUNFT_ZUORDNUNG_KEY, { zuordnungen: alt.map((x) => (x.id === id ? nz : x)) });
+    await logEreignis({ domaene: "unterkunft", aktion: "zuordnung_beendet", akteur,
+      grund: grund || null, ref: id, vorher: z.bis || "offen", nachher: ende,
+      details: { baustelle: z.baustelle } });
+    invalidiere();
+    return nz;
+  },
+};
+export const unterkunftZuordnungRepository =
+  seriellesRepository(UNTERKUNFT_ZUORDNUNG_KEY, _zuordnungen, { nurLesen: ["liste"] });
+
+// ------------------------------------------------------------
+//  §5C — LES VERTRÄGE. Règle 13 : un contrat ne se SUPPRIME pas —
+//  il se termine (Beendet) et reste lisible. Pas de `loeschen` ici, exprès.
+// ------------------------------------------------------------
+const _vertraege = {
+  async liste() {
+    const s = await sGet(UNTERKUNFT_VERTRAG_KEY, {});
+    return Array.isArray(s.vertraege) ? s.vertraege : [];
+  },
+
+  async anlegen(daten, akteur) {
+    const fehler = vertragFehler(daten);
+    if (fehler) throw new Error(fehler);
+    if (!(await _roh.liste()).some((u) => u.id === daten.unterkunftId))
+      throw new Error("Unterkunft nicht gefunden.");
+    const v = { id: rid(), unterkunftId: daten.unterkunftId,
+      partner: daten.partner || "", von: daten.von, bis: daten.bis || "",
+      betrag: +daten.betrag || 0, nebenkosten: +daten.nebenkosten || 0,
+      kaution: +daten.kaution || 0,
+      zyklus: daten.zyklus || "monatlich",
+      kuendigungsfristTage: +daten.kuendigungsfristTage || 0,
+      status: "Aktiv", notiz: daten.notiz || "",
+      dateien: Array.isArray(daten.dateien) ? daten.dateien : [],
+      ts: new Date().toISOString() };
+    await sSet(UNTERKUNFT_VERTRAG_KEY, { vertraege: [...(await _vertraege.liste()), v] });
+    await logEreignis({ domaene: "unterkunft", aktion: "vertrag_angelegt", akteur, ref: v.id,
+      details: { partner: v.partner, betrag: v.betrag, von: v.von, bis: v.bis || "offen" } });
+    invalidiere();
+    return v;
+  },
+
+  async aendern(id, patch, akteur) {
+    const alt = await _vertraege.liste();
+    const v = alt.find((x) => x.id === id);
+    if (!v) throw new Error("Vertrag nicht gefunden.");
+    const nv = { ...v, ...patch, id: v.id, unterkunftId: v.unterkunftId };
+    const fehler = vertragFehler(nv);
+    if (fehler) throw new Error(fehler);
+    await sSet(UNTERKUNFT_VERTRAG_KEY, { vertraege: alt.map((x) => (x.id === id ? nv : x)) });
+    await logEreignis({ domaene: "unterkunft", aktion: "vertrag_geaendert", akteur, ref: id,
+      vorher: `${v.betrag} € · ${v.von}→${v.bis || "offen"}`,
+      nachher: `${nv.betrag} € · ${nv.von}→${nv.bis || "offen"}`,
+      details: { felder: Object.keys(patch || {}) } });
+    invalidiere();
+    return nv;
+  },
+
+  async beenden(id, bis, akteur, grund) {
+    const alt = await _vertraege.liste();
+    const v = alt.find((x) => x.id === id);
+    if (!v) throw new Error("Vertrag nicht gefunden.");
+    const ende = bis || new Date().toISOString().slice(0, 10);
+    const nv = { ...v, status: "Beendet", bis: ende };
+    await sSet(UNTERKUNFT_VERTRAG_KEY, { vertraege: alt.map((x) => (x.id === id ? nv : x)) });
+    await logEreignis({ domaene: "unterkunft", aktion: "vertrag_beendet", akteur,
+      grund: grund || null, ref: id, vorher: v.bis || "offen", nachher: ende });
+    invalidiere();
+    await melde({ an: "dispo:verwaltung", typ: "unterkunft_vertrag_beendet", prioritaet: "info",
+      titel: "Unterkunft-Vertrag beendet",
+      text: `${v.partner || v.id}: beendet zum ${ende}.`, ziel: { view: "unterkunft" } });
+    return nv;
+  },
+};
+export const unterkunftVertragRepository =
+  seriellesRepository(UNTERKUNFT_VERTRAG_KEY, _vertraege, { nurLesen: ["liste"] });
+
+// ------------------------------------------------------------
+//  §5D — LES ZAHLUNGEN : Soll contre Ist, échéance par échéance.
+//  { id, unterkunftId, vertragId?, monat, faelligAm, betragSoll, betragIst,
+//    bezahltAm, status?, notiz }
+//  L'id d'une échéance de contrat est DÉTERMINISTE (uz:<vertragId>:<monat>) :
+//  regénérer un plan ne crée jamais de doublon (règle 19).
+// ------------------------------------------------------------
+const _zahlungenNeu = {
+  async liste() {
+    const s = await sGet(UNTERKUNFT_ZAHLUNG_KEY, {});
+    return Array.isArray(s.zahlungen) ? s.zahlungen : [];
+  },
+
+  async planen(daten, akteur) {
+    const fehler = zahlungFehler(daten);
+    if (fehler) throw new Error(fehler);
+    const id = daten.vertragId && daten.monat ? `uz:${daten.vertragId}:${daten.monat}` : rid();
+    const alt = await _zahlungenNeu.liste();
+    const schon = alt.find((x) => x.id === id);
+    if (schon) return schon;                     // anti-doublon : l'existante fait foi
+    const z = { id, unterkunftId: daten.unterkunftId || "", vertragId: daten.vertragId || "",
+      monat: daten.monat || "", faelligAm: daten.faelligAm,
+      betragSoll: +daten.betragSoll, betragIst: 0, bezahltAm: "",
+      status: "", notiz: daten.notiz || "", ts: new Date().toISOString() };
+    await sSet(UNTERKUNFT_ZAHLUNG_KEY, { zahlungen: [...alt, z] });
+    await logEreignis({ domaene: "unterkunft", aktion: "zahlung_geplant", akteur, ref: z.id,
+      details: { monat: z.monat, betragSoll: z.betragSoll, faelligAm: z.faelligAm } });
+    invalidiere();
+    return z;
+  },
+
+  /** Le plan d'échéances d'un contrat, mois par mois jusqu'à `bisMonat` —
+   *  idempotent grâce aux ids déterministes : les mois déjà plantés restent. */
+  async planErzeugen(vertragId, bisMonat, akteur) {
+    const v = (await _vertraege.liste()).find((x) => x.id === vertragId);
+    if (!v) throw new Error("Vertrag nicht gefunden.");
+    const proxy = { vertragsBeginn: v.von, vertragsEnde: v.bis, belegungen: [], zahlungen: [] };
+    const erzeugt = [];
+    for (const monat of monateVon(proxy, bisMonat)) {
+      const z = await _zahlungenNeu.planen({ unterkunftId: v.unterkunftId, vertragId: v.id,
+        monat, faelligAm: `${monat}-01`, betragSoll: (+v.betrag || 0) + (+v.nebenkosten || 0) }, akteur);
+      erzeugt.push(z);
+    }
+    return erzeugt;
+  },
+
+  /** Encaisser : les paiements S'AJOUTENT — un acompte fait un Teilbezahlt,
+   *  le solde fait un Bezahlt. La différence reste lisible, jamais gommée. */
+  async erfassen(id, { betrag, bezahltAm = "", notiz = "" }, akteur) {
+    if (!(+betrag > 0)) throw new Error("Betrag muss positiv sein.");
+    const alt = await _zahlungenNeu.liste();
+    const z = alt.find((x) => x.id === id);
+    if (!z) throw new Error("Zahlung nicht gefunden.");
+    const nz = { ...z, betragIst: Math.round(((+z.betragIst || 0) + +betrag) * 100) / 100,
+      bezahltAm: bezahltAm || new Date().toISOString().slice(0, 10),
+      notiz: notiz || z.notiz };
+    await sSet(UNTERKUNFT_ZAHLUNG_KEY, { zahlungen: alt.map((x) => (x.id === id ? nz : x)) });
+    await logEreignis({ domaene: "unterkunft", aktion: "zahlung_erfasst", akteur, ref: id,
+      vorher: String(z.betragIst || 0), nachher: String(nz.betragIst),
+      details: { monat: z.monat, betrag: +betrag, bezahltAm: nz.bezahltAm } });
+    invalidiere();
+    return nz;
+  },
+
+  /** « In Klärung » est une DÉCISION — posée et levée explicitement, tracée. */
+  async klaerung(id, an, akteur, grund) {
+    const alt = await _zahlungenNeu.liste();
+    const z = alt.find((x) => x.id === id);
+    if (!z) throw new Error("Zahlung nicht gefunden.");
+    const nz = { ...z, status: an ? "In Klärung" : "" };
+    await sSet(UNTERKUNFT_ZAHLUNG_KEY, { zahlungen: alt.map((x) => (x.id === id ? nz : x)) });
+    await logEreignis({ domaene: "unterkunft", aktion: an ? "zahlung_in_klaerung" : "zahlung_klaerung_aufgehoben",
+      akteur, grund: grund || null, ref: id, details: { monat: z.monat } });
+    invalidiere();
+    return nz;
+  },
+
+  /** Une échéance saisie par erreur peut partir — motivée, tracée. */
+  async loeschen(id, akteur, grund) {
+    const alt = await _zahlungenNeu.liste();
+    const z = alt.find((x) => x.id === id);
+    if (!z) return false;
+    await sSet(UNTERKUNFT_ZAHLUNG_KEY, { zahlungen: alt.filter((x) => x.id !== id) });
+    await logEreignis({ domaene: "unterkunft", aktion: "zahlung_geloescht", akteur,
+      grund: grund || null, ref: id, details: { monat: z.monat, betragSoll: z.betragSoll } });
+    invalidiere();
+    return true;
+  },
+};
+export const unterkunftZahlungRepository =
+  seriellesRepository(UNTERKUNFT_ZAHLUNG_KEY, _zahlungenNeu, { nurLesen: ["liste"] });
+
+// ------------------------------------------------------------
+//  §17 — LES REGELN : les seuils du module se règlent DANS l'app.
+// ------------------------------------------------------------
+const _regeln = {
+  async lesen() { return regelnMitStandard(await sGet(UNTERKUNFT_REGELN_KEY, null)); },
+
+  async setzen(patch, akteur) {
+    const p = patch || {};
+    if (p.bedarfAbStufe != null && !["fern", "mittel"].includes(p.bedarfAbStufe))
+      throw new Error(`bedarfAbStufe: „fern" oder „mittel".`);
+    if (p.warnAuslastung != null && !(+p.warnAuslastung > 0 && +p.warnAuslastung <= 1))
+      throw new Error("warnAuslastung: Wert zwischen 0 und 1.");
+    if (p.vertragWarnTage != null && !(+p.vertragWarnTage > 0))
+      throw new Error("vertragWarnTage: positive Zahl.");
+    const alt = await _regeln.lesen();
+    const neu = regelnMitStandard({ ...alt, ...p });
+    await sSet(UNTERKUNFT_REGELN_KEY, neu);
+    await logEreignis({ domaene: "unterkunft", aktion: "regeln_geaendert", akteur,
+      vorher: JSON.stringify(alt), nachher: JSON.stringify(neu),
+      details: { felder: Object.keys(p) } });
+    invalidiere();
+    return neu;
+  },
+};
+export const unterkunftRegelnRepository =
+  seriellesRepository(UNTERKUNFT_REGELN_KEY, _regeln, { nurLesen: ["lesen"] });
+
+// ------------------------------------------------------------
+//  §16 — SIGNALER UN PROBLÈME : l'acte est tracé, la Verwaltung et
+//  l'Einsatzleitung sont prévenues — personne d'autre.
+// ------------------------------------------------------------
+export async function unterkunftProblemMelden({ unterkunftId, text }, akteur) {
+  if (!clean(text)) throw new Error("Beschreibung ist Pflicht.");
+  const u = (await _roh.liste()).find((x) => x.id === unterkunftId);
+  await logEreignis({ domaene: "unterkunft", aktion: "problem_gemeldet", akteur,
+    ref: unterkunftId || null, details: { text: clean(text), haus: u ? u.name : null } });
+  for (const drole of ["verwaltung", "einsatzleiter"])
+    await melde({ an: "dispo:" + drole, typ: "unterkunft_problem", prioritaet: "warnung",
+      titel: `Unterkunft-Problem${u ? ": " + u.name : ""}`,
+      text: clean(text), ziel: { view: "unterkunft" } });
+  return true;
 }
