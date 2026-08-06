@@ -42,6 +42,11 @@ import {
   fahrtenJeFahrzeug, periodenLabel, periodenKey, zuordnungPeriodeFehler,
   panneStatusInfo, fuehrerscheinStatus, FS_KLASSEN,
 } from "../logic.js";
+// Konzept Optimierung 08.08 §4.1 — le repérage de ce qui coûte pour rien.
+import { unnoetigeFahrzeuge } from "../effizienz.js";
+// La capacité en places vit chez la Fahrgemeinschaft (sitze ou standard
+// par type) — on la LIT, on ne la recopie pas.
+import { sitzplaetze } from "../../fahrgemeinschaft/logic.js";
 import { useFuhrpark } from "../hooks.js";
 import { darfFuhrparkSchreiben } from "../../../lib/roles.js";
 import { useLeitstand } from "../../kraftstoff/hooks.js";
@@ -205,8 +210,48 @@ function FahrzeugFormular({ start, speichern, schliessen, toast }) {
 function FahrzeuglisteTab({ fp, mitarbeiter, toast }) {
   const [form, setForm] = useState(null);
   const loeschen=async(f)=>{if(!confirm(`${tt("Fahrzeug wirklich löschen?")} ${f.kennzeichen} · ${tt("Zuordnungen, Ereignisse, Kosten und Versicherungen werden ebenfalls gelöscht.")}`))return;await fp.loeschen(f.id);toast&&toast(tt("Fahrzeug gelöscht"));};
+
+  // Konzept Optimierung 08.08 §4.1 — ce qui coûte pour rien dans le parc.
+  // Les chiffres viennent des sources OFFICIELLES du Fuhrpark : Ereignisse
+  // (pannes, coûts) et Kfz-Kosten. Ce qui n'est pas connu se tait.
+  const unnoetig = useMemo(() => {
+    const heute = new Date();
+    const monat = heute.toISOString().slice(0, 7);
+    const daten = {};
+    for (const f of fp.fahrzeuge || []) {
+      const eig = (fp.ereignisse || []).filter((e) => e.fahrzeugId === f.id
+        && String(e.datum || "").slice(0, 7) === monat);
+      const kfz = (fp.kfzKosten || []).filter((k) => k.fahrzeugId === f.id
+        && String(k.datum || "").slice(0, 7) === monat);
+      const kostenMonat = eig.reduce((s, e) => s + (+e.kosten || 0), 0)
+        + kfz.reduce((s, k) => s + (+k.betrag || 0), 0);
+      // Jours d'affectation du mois — la seule « utilisation » que le
+      // Fuhrpark connaît de source sûre.
+      const tage = (fp.zuordnungen || []).filter((z) => z.fahrzeugId === f.id
+        && String(z.von || "").slice(0, 7) <= monat
+        && (!z.bis || String(z.bis).slice(0, 7) >= monat)).length > 0 ? 30 : 0;
+      daten[f.id] = { periodeTage: 30, einsatzTage: tage, km: 0,
+        kostenMonat, pannen: eig.filter((e) => e.typ === "panne").length };
+    }
+    return unnoetigeFahrzeuge(fp.fahrzeuge || [], daten, null, { sitzeFn: sitzplaetze });
+  }, [fp.fahrzeuge, fp.ereignisse, fp.kfzKosten, fp.zuordnungen]);
+
   return (
     <div className="kf-lt">
+      {unnoetig.length > 0 &&
+        <section className="sec">
+          <div className="sec-h"><span className="sec-n">💡</span>
+            <span className="sec-t">{tt("WAS DER FUHRPARK UNNÖTIG KOSTET")} ({unnoetig.length})</span></div>
+          <div className="sec-b">
+            <div className="hint">{tt("Vorschläge aus den eigenen Zahlen des Fuhrparks — entschieden wird hier, nicht automatisch.")}</div>
+            {unnoetig.map((u, i) => (
+              <div key={i} className="drow">
+                <span className="wchip amber">{u.kennzeichen || u.baustelle}</span>
+                <span className="grow">{u.text} <span className="fns">→ {tt(u.empfehlung)}</span></span>
+                {u.ersparnisMonat > 0 && <span className="wchip green">{euro(u.ersparnisMonat)}/{tt("Monat")}</span>}
+              </div>))}
+          </div>
+        </section>}
       <VerbrauchEinstellungen einstellungen={fp.einstellungen}
         speichern={fp.einstellungenSpeichern} toast={toast} />
       <section className="sec">
