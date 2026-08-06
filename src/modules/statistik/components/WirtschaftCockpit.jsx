@@ -102,6 +102,20 @@ export default function WirtschaftCockpit({ ctx }) {
      
   }, [geld.all]);
 
+  // §G — les heures NETTES par Baustelle (zählende Schichten) : la base
+  // des indicateurs « pro Mitarbeiterstunde ».
+  const stundenBy = useMemo(() => {
+    const by = Object.create(null);
+    for (const e of geld.all || []) {
+      if (!e || !(e.wirk && e.wirk.zaehlt) || !(+e.net > 0)) continue;
+      const k = schluessel(e.baustelle);
+      if (!k) continue;
+      by[k] = (by[k] || 0) + e.net / 60;
+    }
+    return by;
+     
+  }, [geld.all]);
+
   const fehlendBy = useMemo(() => {
     const by = Object.create(null);
     const echt = ctx.st.echterKraftstoff instanceof Set ? ctx.st.echterKraftstoff : new Set();
@@ -233,7 +247,8 @@ export default function WirtschaftCockpit({ ctx }) {
         if (!r) return null;
         return <BaustellenDetail key={r.baustelle} row={r} alle={pilot.rows}
           entscheidungen={entscheidungen} regeln={regeln} toast={toast} akteur={akteur}
-          unbestaetigt={unbestBy[schluessel(r.baustelle)] || 0} />;
+          unbestaetigt={unbestBy[schluessel(r.baustelle)] || 0}
+          stunden={stundenBy[schluessel(r.baustelle)] || 0} />;
       })()}
 
       {/* ---------- §H/§B.9 : les Regeln ---------- */}
@@ -288,7 +303,7 @@ export default function WirtschaftCockpit({ ctx }) {
 //  Le détail d'UNE Baustelle : §I Ursachen · §J/§K Entscheidungen ·
 //  §L Simulation. Tout part de la ligne déjà calculée — règle 19.
 // ============================================================
-function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, unbestaetigt = 0 }) {
+function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, unbestaetigt = 0, stunden = 0 }) {
   const [neuForm, setNeuForm] = useState(null);
   const [massnahmen, setMassnahmen] = useState([]);
   const [simForm, setSimForm] = useState({ label: "", betrag: "", art: "kosten" });
@@ -311,6 +326,8 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, un
     { l: tt("Kosten je Schicht"), w: row.anzahl > 0 ? euro(R2(row.kosten / row.anzahl)) : "—" },
     { l: tt("Kosten je Einsatztag"), w: row.tage > 0 ? euro(R2(row.kosten / row.tage)) : "—" },
     { l: tt("Erlös je Schicht"), w: row.anzahl > 0 ? euro(R2(row.erloes / row.anzahl)) : "—" },
+    { l: tt("Kosten je Mitarbeiterstunde"), w: stunden > 0 ? euro(R2(row.kosten / stunden)) : "—" },
+    { l: tt("Erlös je Mitarbeiterstunde"), w: stunden > 0 ? euro(R2(row.erloes / stunden)) : "—" },
   ];
   // §N — la structure des coûts : Ist par poste, médiane comparable en Soll.
   const struktur = useMemo(() => {
@@ -448,6 +465,13 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, un
                 {+e.kostenAktuell > 0 && <span>💸 {tt("kostet aktuell")}: {euro(+e.kostenAktuell)}</span>}
                 {e.vertrauen && <span>🎯 {tt("Vertrauen")}: {tt(e.vertrauen)}</span>}
               </div>
+              {/* §K/§M Verlauf : le chemin de la décision, pas seulement son état. */}
+              {(e.verlauf || []).length > 1 &&
+                <div className="uk-fakten" style={{ marginTop: 4 }}>
+                  {(e.verlauf || []).map((v, vi) => (
+                    <span key={vi} className="fns">{vi > 0 ? "→ " : ""}{tt(v.status)}
+                      {" "}{String(v.ts || "").slice(0, 10)}{v.von ? " · " + v.von : ""}</span>))}
+                </div>}
               <div className="uk-akt no-print">
                 {["In Prüfung", "Entschieden", "In Umsetzung", "Umgesetzt"].includes(nextStatus(e.status)) &&
                   <button className="btn-ghost sm" onClick={() => statusWechsel(e, nextStatus(e.status))}>

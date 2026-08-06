@@ -45,6 +45,7 @@ describe("avec Zuordnungen — §14, l'éclatement par Baustelle", () => {
     expect(worms.betrag).toBe(600);
     expect(leer.betrag, "8 têtes sur 10 places : 20 % du loyer à vide").toBe(600);
     expect(leer.baustelle, "le Leerstand ne se répartit sur AUCUN chantier").toBe(null);
+    expect(leer.wirkung, "§B.4 : classé Gemeinkosten — visible, jamais réparti").toBe("nicht_umlegen");
     // Le total redonne exactement le loyer du mois — rien ne se perd.
     const somme = out.reduce((s, p) => s + p.betrag, 0);
     expect(Math.round(somme * 100) / 100).toBe(3000);

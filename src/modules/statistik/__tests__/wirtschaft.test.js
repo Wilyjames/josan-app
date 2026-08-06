@@ -248,3 +248,18 @@ describe("§B.9 — la Verwaltungspauschale par règle, à id stable", () => {
     expect(verwaltungsPauschale({ zeilen: Z, regeln: { verwaltungMethode: "keine", verwaltungWert: 99 } })).toEqual([]);
   });
 });
+
+describe("finitions revue — §E identité, §B.4 Leerstand", () => {
+  it("la MÊME identité économique portée deux fois = double CERTAIN", () => {
+    const v = doppelVerdacht([
+      { id: "a", kategorie: "kraftstoff", quelle: "fuel", quelleId: "kfa-1", betrag: 80, datum: "2026-08-03", baustelle: "Speyer" },
+      { id: "b", kategorie: "kraftstoff", quelle: "fuel", quelleId: "kfa-1", betrag: 80, datum: "2026-08-12", baustelle: "Speyer" },
+    ]);
+    expect(v.some((x) => x.typ === "gleiche_identitaet" && x.positionen.includes("a") && x.positionen.includes("b"))).toBe(true);
+  });
+  it("une identité unique ne bruit pas", () => {
+    const v = doppelVerdacht([
+      { id: "a", kategorie: "lohn", quelle: "lohn", quelleId: "l1", betrag: 100, datum: "2026-08-01", baustelle: "A" }]);
+    expect(v.filter((x) => x.typ === "gleiche_identitaet")).toEqual([]);
+  });
+});

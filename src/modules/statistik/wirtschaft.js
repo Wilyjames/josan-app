@@ -28,6 +28,24 @@ export function kostenId({ kostenart, quellmodul, quellobjektId, zeitraum, baust
  *  même montant depuis deux modules. Alerte, jamais suppression muette. */
 export function doppelVerdacht(positionen = []) {
   const out = [];
+  // §E — l'identité économique composite : la MÊME identité portée par deux
+  // positions différentes est un double certain, pas un soupçon.
+  const jeIdent = new Map();
+  for (const p of positionen || []) {
+    if (!p || !p.id) continue;
+    const ident = kostenId({ kostenart: p.kategorie, quellmodul: p.quelle,
+      quellobjektId: p.quelleId || p.quellobjektId,
+      zeitraum: String(p.datum || "").slice(0, 7), baustelleId: p.baustelle });
+    if (ident.includes("|?|")) continue;            // identité incomplète : rien à jurer
+    if (!jeIdent.has(ident)) jeIdent.set(ident, []);
+    jeIdent.get(ident).push(p);
+  }
+  for (const [ident, liste] of jeIdent) {
+    const ids = [...new Set(liste.map((p) => p.id))];
+    if (ids.length > 1)
+      out.push({ typ: "gleiche_identitaet", quelle: ident, positionen: ids,
+        text: `${liste[0].kategorie} · ${R2(liste[0].betrag)} € — zwei Positionen mit IDENTISCHER Kosten-Identität (${ident}) — sicher doppelt.` });
+  }
   const jeQuelle = new Map();
   for (const p of positionen || []) {
     if (!p) continue;

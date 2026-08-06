@@ -321,7 +321,11 @@ export function kostenAusUnterkunft(unterkunft = {}, { bisMonat = null,
             bezeichnung: `Leerstand ${clean(u.name) || "—"} · ${monat}`,
             betrag: teilung.leerstand.betrag,
             datum: monat + "-01",
-            baustelle: null, leerstand: true,
+            // Konzept Statistik §B.4 : le Leerstand se CLASSE (Gemeinkosten),
+            // il ne se répartit pas en douce sur les chantiers — et depuis la
+            // revue 07.08, « nicht umgelegt » reste un chiffre VISIBLE du
+            // résultat, jamais évaporé.
+            baustelle: null, leerstand: true, wirkung: "nicht_umlegen",
             quelle: "unterkunft", quelleId: u.id,
             erstelltRolle: "verwaltung", eigen: false, abgeleitet: true,
           });

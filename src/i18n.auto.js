@@ -3421,6 +3421,8 @@ export default {
   "kostet aktuell": "coûte actuellement",
   "niedrig": "faible",
   "operative Risiken vor der Umsetzung mit den Verantwortlichen prüfen": "vérifier les risques opérationnels avec les responsables avant la mise en œuvre",
+   "Erlös je Mitarbeiterstunde": "Recette par heure de travail",
+   "Kosten je Mitarbeiterstunde": "Coûts par heure de travail",
  },
   "en": {
     "EINE Quelle: NZ, SZ und FZ sind die Zuschlag-Regeln selbst — sie gelten für den LOHN und den NACHWEIS zugleich. ÜZ gilt nur für den Nachweis (Überzeit folgt dem AZK-Regime). Leeres Feld = Standard der Regel.": "ONE source: NZ, SZ and FZ are the surcharge rules themselves — they apply to PAYROLL and the NACHWEIS alike. UZ applies only to the Nachweis (overtime follows the AZK regime). Empty field = rule default.",
@@ -6843,6 +6845,8 @@ export default {
   "kostet aktuell": "currently costs",
   "niedrig": "low",
   "operative Risiken vor der Umsetzung mit den Verantwortlichen prüfen": "check operational risks with those responsible before implementing",
+   "Erlös je Mitarbeiterstunde": "Revenue per employee hour",
+   "Kosten je Mitarbeiterstunde": "Costs per employee hour",
  },
   "tr": {
     "EINE Quelle: NZ, SZ und FZ sind die Zuschlag-Regeln selbst — sie gelten für den LOHN und den NACHWEIS zugleich. ÜZ gilt nur für den Nachweis (Überzeit folgt dem AZK-Regime). Leeres Feld = Standard der Regel.": "TEK kaynak: NZ, SZ ve FZ zam kurallarinin kendisidir — hem BORDRO hem NACHWEIS icin gecerlidir. UZ yalnizca Nachweis icindir (fazla mesai AZK rejimini izler). Bos alan = kural varsayilani.",
@@ -10265,6 +10269,8 @@ export default {
   "kostet aktuell": "şu an maliyeti",
   "niedrig": "düşük",
   "operative Risiken vor der Umsetzung mit den Verantwortlichen prüfen": "uygulamadan önce operasyonel riskleri sorumlularla kontrol et",
+   "Erlös je Mitarbeiterstunde": "Çalışan saati başına gelir",
+   "Kosten je Mitarbeiterstunde": "Çalışan saati başına maliyet",
  },
   "pl": {
     "EINE Quelle: NZ, SZ und FZ sind die Zuschlag-Regeln selbst — sie gelten für den LOHN und den NACHWEIS zugleich. ÜZ gilt nur für den Nachweis (Überzeit folgt dem AZK-Regime). Leeres Feld = Standard der Regel.": "JEDNO zrodlo: NZ, SZ i FZ to same reguly dodatkow — obowiazuja dla PLAC i NACHWEIS jednoczesnie. UZ dotyczy tylko Nachweis (nadgodziny ida za rezimem AZK). Puste pole = standard reguly.",
@@ -13687,6 +13693,8 @@ export default {
   "kostet aktuell": "obecnie kosztuje",
   "niedrig": "niskie",
   "operative Risiken vor der Umsetzung mit den Verantwortlichen prüfen": "przed wdrożeniem sprawdź ryzyka operacyjne z odpowiedzialnymi",
+   "Erlös je Mitarbeiterstunde": "Przychód na roboczogodzinę",
+   "Kosten je Mitarbeiterstunde": "Koszty na roboczogodzinę",
  },
   "ro": {
     "EINE Quelle: NZ, SZ und FZ sind die Zuschlag-Regeln selbst — sie gelten für den LOHN und den NACHWEIS zugleich. ÜZ gilt nur für den Nachweis (Überzeit folgt dem AZK-Regime). Leeres Feld = Standard der Regel.": "O SINGURA sursa: NZ, SZ si FZ sunt chiar regulile de spor — valabile pentru SALARIU si NACHWEIS deopotriva. UZ e doar pentru Nachweis (orele suplimentare urmeaza regimul AZK). Camp gol = standardul regulii.",
@@ -17109,5 +17117,7 @@ export default {
   "kostet aktuell": "costă în prezent",
   "niedrig": "scăzut",
   "operative Risiken vor der Umsetzung mit den Verantwortlichen prüfen": "verificați riscurile operaționale cu responsabilii înainte de implementare",
+   "Erlös je Mitarbeiterstunde": "Venit pe oră de lucru",
+   "Kosten je Mitarbeiterstunde": "Costuri pe oră de lucru",
  }
 };
