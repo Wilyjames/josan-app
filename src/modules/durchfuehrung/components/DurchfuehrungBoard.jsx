@@ -27,6 +27,7 @@ import { klaerungRepository, offeneKlaerungen, KLAERUNG_QK } from "../../ln/klae
 // Bloc 13 : les Lohn-Klärungen — la question du Lohnbüros se répond ICI.
 import { lohnKlaerungRepository, LOHN_KLAERUNG_QK } from "../../lohn/klaerung.js";
 import { durchMeta, AUSFALL_GRUENDE, grundLabel } from "../logic.js";
+import { widersprueche } from "../differenz.js";
 import PraesenzKontrolle from "./PraesenzKontrolle.jsx";
 
 function Kpi({ l, v, c }) {
@@ -59,6 +60,31 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
   if (!week) return <div className="empty">{tt("Keine Woche geladen.")}</div>;
 
   const sichtbar = df.liste.filter((z) => filter === "alle" || z.status === "offen");
+
+  // Konzept Optimierung 08.08 §5.1 — LES CONTRADICTIONS : un état du
+  // monde qui ne peut pas être vrai en même temps se MONTRE (l'homme
+  // tranche), il ne se corrige jamais tout seul. Calculées par Schicht,
+  // uniquement sur les lignes déjà constatées — juger un constat qui n'a
+  // pas eu lieu n'aurait aucun sens.
+  const konflikte = (() => {
+    const je = new Map();
+    for (const z of df.liste) {
+      if (z.status === "offen") continue;
+      const k = z.block + ":" + z.tag;
+      if (!je.has(k)) je.set(k, { z0: z, personen: [] });
+      je.get(k).personen.push({ name: z.name, anwesend: z.status === "durchgefuehrt" });
+    }
+    const out = [];
+    for (const { z0, personen } of je.values()) {
+      const blk = (week.blocks || [])[z0.block];
+      const tagStatus = (blk && blk.days && blk.days[z0.tag] && blk.days[z0.tag].status) || "";
+      for (const w of widersprueche({ plan: { personen },
+        ist: { von: z0.von, bis: z0.bis, nachtschicht: true, personen },
+        status: tagStatus }))
+        out.push({ ...w, baustelle: z0.baustelle, tag: z0.tag, datum: z0.datum });
+    }
+    return out;
+  })();
   const zeilenId = (z) => `${z.name}|${z.schichtKey}`;
 
   const setze = async (z, status, extra = {}) => {
@@ -92,6 +118,24 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
 
   return (
     <div className="kf-lt">
+      {/* Konzept Optimierung 08.08 §5.1 — LES CONTRADICTIONS, en tête :
+          elles ne bloquent rien, elles disent ce qui ne peut pas être
+          vrai en même temps. L'Einsatzleitung tranche. */}
+      {konflikte.length > 0 &&
+        <section className="sec">
+          <div className="sec-h"><span className="sec-n">⚠</span>
+            <span className="sec-t">{tt("WIDERSPRÜCHE")} ({konflikte.length})</span></div>
+          <div className="sec-b">
+            <div className="hint">{tt("Diese Angaben können nicht gleichzeitig stimmen — bitte prüfen. Nichts wird automatisch korrigiert.")}</div>
+            {konflikte.map((k, i) => (
+              <div key={i} className="drow">
+                <span className="wchip red">{k.baustelle || tt("Schicht")}</span>
+                <span className="grow">{k.text}
+                  {k.datum ? <span className="fns"> · {dateLabel(k.datum)}</span> : null}</span>
+              </div>))}
+          </div>
+        </section>}
+
       {/* Bloc 4.3 : les Klärungen du LN-Managements — répondre ICI, la
           réponse reste rattachée à la Schicht. */}
       {darf && offeneFragen.length > 0 &&

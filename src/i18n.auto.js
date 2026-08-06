@@ -3427,6 +3427,8 @@ export default {
    "Beobachten": "À surveiller",
    "Heute bearbeiten": "À traiter aujourd hui",
    "Schicht ist bereit": "La Schicht est prête",
+   "Diese Angaben können nicht gleichzeitig stimmen — bitte prüfen. Nichts wird automatisch korrigiert.": "Ces données ne peuvent pas être vraies en même temps — à vérifier. Rien n est corrigé automatiquement.",
+   "WIDERSPRÜCHE": "CONTRADICTIONS",
  },
   "en": {
     "EINE Quelle: NZ, SZ und FZ sind die Zuschlag-Regeln selbst — sie gelten für den LOHN und den NACHWEIS zugleich. ÜZ gilt nur für den Nachweis (Überzeit folgt dem AZK-Regime). Leeres Feld = Standard der Regel.": "ONE source: NZ, SZ and FZ are the surcharge rules themselves — they apply to PAYROLL and the NACHWEIS alike. UZ applies only to the Nachweis (overtime follows the AZK regime). Empty field = rule default.",
@@ -6855,6 +6857,8 @@ export default {
    "Beobachten": "Watch",
    "Heute bearbeiten": "Handle today",
    "Schicht ist bereit": "Shift is ready",
+   "Diese Angaben können nicht gleichzeitig stimmen — bitte prüfen. Nichts wird automatisch korrigiert.": "These entries cannot all be true at once — please check. Nothing is corrected automatically.",
+   "WIDERSPRÜCHE": "CONTRADICTIONS",
  },
   "tr": {
     "EINE Quelle: NZ, SZ und FZ sind die Zuschlag-Regeln selbst — sie gelten für den LOHN und den NACHWEIS zugleich. ÜZ gilt nur für den Nachweis (Überzeit folgt dem AZK-Regime). Leeres Feld = Standard der Regel.": "TEK kaynak: NZ, SZ ve FZ zam kurallarinin kendisidir — hem BORDRO hem NACHWEIS icin gecerlidir. UZ yalnizca Nachweis icindir (fazla mesai AZK rejimini izler). Bos alan = kural varsayilani.",
@@ -10283,6 +10287,8 @@ export default {
    "Beobachten": "İzle",
    "Heute bearbeiten": "Bugün işle",
    "Schicht ist bereit": "Vardiya hazır",
+   "Diese Angaben können nicht gleichzeitig stimmen — bitte prüfen. Nichts wird automatisch korrigiert.": "Bu bilgiler aynı anda doğru olamaz — lütfen kontrol edin. Hiçbir şey otomatik düzeltilmez.",
+   "WIDERSPRÜCHE": "ÇELİŞKİLER",
  },
   "pl": {
     "EINE Quelle: NZ, SZ und FZ sind die Zuschlag-Regeln selbst — sie gelten für den LOHN und den NACHWEIS zugleich. ÜZ gilt nur für den Nachweis (Überzeit folgt dem AZK-Regime). Leeres Feld = Standard der Regel.": "JEDNO zrodlo: NZ, SZ i FZ to same reguly dodatkow — obowiazuja dla PLAC i NACHWEIS jednoczesnie. UZ dotyczy tylko Nachweis (nadgodziny ida za rezimem AZK). Puste pole = standard reguly.",
@@ -13711,6 +13717,8 @@ export default {
    "Beobachten": "Obserwuj",
    "Heute bearbeiten": "Załatw dzisiaj",
    "Schicht ist bereit": "Zmiana jest gotowa",
+   "Diese Angaben können nicht gleichzeitig stimmen — bitte prüfen. Nichts wird automatisch korrigiert.": "Te dane nie mogą być prawdziwe jednocześnie — sprawdź. Nic nie jest poprawiane automatycznie.",
+   "WIDERSPRÜCHE": "SPRZECZNOŚCI",
  },
   "ro": {
     "EINE Quelle: NZ, SZ und FZ sind die Zuschlag-Regeln selbst — sie gelten für den LOHN und den NACHWEIS zugleich. ÜZ gilt nur für den Nachweis (Überzeit folgt dem AZK-Regime). Leeres Feld = Standard der Regel.": "O SINGURA sursa: NZ, SZ si FZ sunt chiar regulile de spor — valabile pentru SALARIU si NACHWEIS deopotriva. UZ e doar pentru Nachweis (orele suplimentare urmeaza regimul AZK). Camp gol = standardul regulii.",
@@ -17139,5 +17147,7 @@ export default {
    "Beobachten": "De urmărit",
    "Heute bearbeiten": "De rezolvat azi",
    "Schicht ist bereit": "Tura este pregătită",
+   "Diese Angaben können nicht gleichzeitig stimmen — bitte prüfen. Nichts wird automatisch korrigiert.": "Aceste date nu pot fi adevărate simultan — verificați. Nimic nu se corectează automat.",
+   "WIDERSPRÜCHE": "CONTRADICȚII",
  }
 };
