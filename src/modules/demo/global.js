@@ -15,7 +15,7 @@
 //     la CONFIGURATION reste, les SAISIES d'exploitation partent.
 // ============================================================
 import { sGet, sSet, setGlobalDemo } from "../../lib/storage.js";
-import { STATE_KEYS, sammleBackup } from "../../lib/backup.js";
+import { BACKUP_KEYS, sammleBackup } from "../../lib/backup.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { queryClient } from "../../data/queryClient.js";
 
@@ -37,8 +37,18 @@ export async function globalDemoStatus() {
 export async function globalDemoAktivieren(akteur, rolle) {
   nurMaster(rolle);
   // Photographier AVANT de lever le drapeau (les clés sont encore réelles).
+  // AUDIT 06.08 (JOSAN-P1-019) — c'était `STATE_KEYS`, la portée du RESET, pas
+  // celle d'une photographie complète. Quinze magasins n'étaient donc jamais
+  // copiés : Projekte, Nachträge, Kundenkataloge, Unterkunft, Fahrgemeinschaft,
+  // Monatsabschluss, Datencenter, Büro, Nachweis, LN-Anfragen/Klärungen…
+  // Le master allumait la Démo globale et ces modules s'ouvraient VIDES —
+  // aucun projet, aucun logement, aucun trajet, les mois clos redevenus
+  // ouverts. Or le n°68 exige que la démo tourne « comme en conditions
+  // NORMALES, tous les modules, tous les circuits ».
+  // Même défaut que JOSAN-P1-009, de l'autre côté : deux listes qui devaient
+  // s'accorder. `BACKUP_KEYS` est celle qui dit « tout ».
   const kopien = [];
-  for (const k of STATE_KEYS) {
+  for (const k of BACKUP_KEYS) {
     const v = await sGet(k, null);
     if (v != null) { await sSet("demo:" + k, v); kopien.push(k); }
   }
@@ -99,6 +109,14 @@ const KOMPLETT_LEEREN = [
   "state:msgs", "state:dispomsgs", "state:antraege", "state:lohn",
   "state:lohnabschluss", "state:abschluss", "state:finanzen", "state:fuelwk",
   "state:rechnreg", "state:brett", "state:brettack", "state:showroom",
+  // AUDIT 06.08 (JOSAN-P1-020) — `state:brett` est le magasin LEGACY des
+  // annonces ; App.jsx:500 le migre vers `state:anschlaege` à CHAQUE boot.
+  // La sortie d'usine vidait donc un magasin déjà vide et laissait le magasin
+  // VIVANT intact : au premier vrai jour d'exploitation, chaque Mitarbeiter
+  // retrouvait les annonces de test au tableau d'affichage. Le n°41 demande
+  // « tout est neuf, aucune entrée… tout ce que j'ai mis fictivement pour
+  // tester doit être geloscht ».
+  "state:anschlaege", "state:anschlag_lesungen",
   "state:notifv2", "state:notifstatus", "state:eventlog", "state:eventlog_archiv", "state:planungsfaelle",
   "state:durchfuehrung", "state:elkontrolle", "state:sakrakanal", "state:chatindex",
   "state:baustellenfotos", "state:rechnungzuordnung", "state:tankbelegzuordnung",
@@ -110,7 +128,11 @@ const LEER_WERT = (k) => (["state:msgs", "state:dispomsgs", "state:antraege", "s
   "state:brett", "state:showroom", "state:notifv2", "state:eventlog",
   "state:eventlog_archiv",
   "state:planungsfaelle", "state:warueck", "state:buero", "state:chatindex",
-  "state:lnklaerung", "state:baustelle_delete_audit"].includes(k) ? [] : {});
+  "state:lnklaerung", "state:baustelle_delete_audit"].includes(k) ? []
+  // `state:anschlaege` n'est ni un tableau ni un objet nu : le repository le
+  // lit avec le défaut `{ items: [] }`. Le vider en `{}` lui rendrait un
+  // `items` undefined — une forme que personne n'attend.
+  : (k === "state:anschlaege" ? { items: [] } : {}));
 
 /** LA SORTIE D'USINE. Sauvegarde complète d'abord (réversible), puis le
  *  grand ménage — la configuration reste. Master seul, en monde RÉEL

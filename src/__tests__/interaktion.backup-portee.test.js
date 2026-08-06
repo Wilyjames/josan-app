@@ -67,6 +67,31 @@ describe("ce que le Werksreset détruit, la sauvegarde doit le porter", () => {
   });
 });
 
+describe("la Démo globale photographie AUTANT que la sauvegarde", () => {
+  // JOSAN-P1-019 — `globalDemoAktivieren` copiait `STATE_KEYS`, la portée du
+  // RESET. Quinze magasins n'étaient donc jamais copiés, et la Démo globale
+  // les ouvrait VIDES : ni projet, ni logement, ni trajet, les mois clos
+  // redevenus ouverts. Le n°68 exige pourtant qu'elle tourne « comme en
+  // conditions NORMALES, tous les modules ». Troisième liste du même trio.
+  const global = lire("modules/demo/global.js");
+
+  it("elle parcourt BACKUP_KEYS, pas la portée du reset", () => {
+    expect(global).toContain("for (const k of BACKUP_KEYS)");
+    expect(global, "STATE_KEYS ici, c'est le défaut d'origine")
+      .not.toContain("for (const k of STATE_KEYS)");
+  });
+
+  it("et le Werksreset vide bien le magasin VIVANT des annonces", () => {
+    // JOSAN-P1-020 : `state:brett` est le magasin LEGACY, migré vers
+    // `state:anschlaege` à chaque boot. Vider le premier seulement laissait
+    // les annonces de test au tableau d'affichage le jour de la mise en
+    // service réelle.
+    const bloc = global.match(/const KOMPLETT_LEEREN\s*=\s*\[([\s\S]*?)\]/)[1];
+    expect(clefsDe(bloc)).toContain("state:anschlaege");
+    expect(clefsDe(bloc)).toContain("state:anschlag_lesungen");
+  });
+});
+
 describe("aucun magasin de module n'échappe à la sauvegarde", () => {
   const sources = [...fichiers("modules"), ...fichiers("lib"), ...fichiers("data")];
 
