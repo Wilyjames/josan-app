@@ -516,3 +516,116 @@ export function zahlungFehler(z) {
   if (!tag(z && z.faelligAm)) return "Fälligkeitsdatum ist Pflicht";
   return null;
 }
+
+// ════════════════════════════════════════════════════════════
+//  KONZEPT OPTIMIERUNG 08.08 §4.4 — RÉDUIRE LE LEERSTAND ET LES COÛTS
+//  INUTILES. Trois services purs : le score d'occupation, le
+//  regroupement possible, et la résiliation à ne pas rater.
+// ════════════════════════════════════════════════════════════
+
+/** §4.4 — l'Auslastungs-Score : quatre états, calculés sur la capacité,
+ *  les têtes prévues et les têtes RÉELLES. Sans capacité renseignée, on
+ *  ne juge pas (« unbekannt ») — un score inventé ferait décider faux. */
+export function auslastungsScore(u, zuordnungen = [], datum = new Date(), regeln = null) {
+  const R = regelnMitStandard(regeln);
+  const b = kapazitaetsBilanz(u, zuordnungen, datum);
+  if (!(b.kapazitaet > 0))
+    return { stufe: "unbekannt", quote: null, ...b, text: "keine Kapazität hinterlegt" };
+  const koepfe = Math.max(b.tatsaechlich, 0);
+  const quote = Math.round((koepfe / b.kapazitaet) * 100) / 100;
+  const stufe = b.ueberbelegt ? "ueberbelegt"
+    : koepfe === 0 ? "kritisch_leer"
+      : quote < (+R.warnAuslastung || 0.5) ? "unterbelegt" : "optimal";
+  const text = stufe === "ueberbelegt" ? `${koepfe} Personen auf ${b.kapazitaet} Plätzen`
+    : stufe === "kritisch_leer" ? `${b.kapazitaet} Plätze, niemand untergebracht`
+      : `${koepfe}/${b.kapazitaet} belegt (${Math.round(quote * 100)} %)`;
+  return { stufe, quote, ...b, text };
+}
+
+export const AUSLASTUNG_WORT = {
+  optimal: "Optimal", unterbelegt: "Unterbelegt",
+  kritisch_leer: "Kritisch leer", ueberbelegt: "Überbelegt", unbekannt: "Unbekannt",
+};
+
+/** §4.4 — LE REGROUPEMENT : deux maisons proches dont les occupants
+ *  tiendraient sous un seul toit. L'exemple du concept : A 3/10 et B 4/8
+ *  à 6 km → regrouper les 7 dans B. La distance vient de l'appelant
+ *  (`dist(a,b)` → km|null) ; sans elle, la proximité se juge par les
+ *  adresses (règle de lib/geo, jamais recopiée), et si rien ne se sait,
+ *  on ne propose RIEN — un déménagement ne se devine pas.
+ *  `maxKm` : au-delà, ce n'est plus « proche » (réglable). */
+export function unterkunftZusammenlegung(unterkuenfte = [], zuordnungen = [],
+  { datum = new Date(), dist = () => null, maxKm = 25, vertraege = [], monat = null, regeln = null } = {}) {
+  const aktive = (unterkuenfte || [])
+    .filter((u) => {
+      const s = unterkunftStatus(u, zuordnungen, datum);
+      return s === "Aktiv" || s === "Voll";
+    })
+    .map((u) => ({ u, score: auslastungsScore(u, zuordnungen, datum, regeln) }))
+    .filter((x) => x.score.kapazitaet > 0);
+  const out = [];
+  for (let i = 0; i < aktive.length; i++) {
+    for (let j = 0; j < aktive.length; j++) {
+      if (i === j) continue;
+      const a = aktive[i], z = aktive[j];       // a = à vider, z = à garder
+      const koepfe = a.score.tatsaechlich + z.score.tatsaechlich;
+      // Il faut que TOUT le monde tienne chez z, et que a ne soit pas déjà
+      // vide (une maison vide relève de la RÉSILIATION, pas du regroupement).
+      if (!(a.score.tatsaechlich > 0) || koepfe > z.score.kapazitaet) continue;
+      const km = dist(a.u.adresse, z.u.adresse);
+      if (km != null && km > maxKm) continue;
+      if (km == null) {
+        const n = naehe(a.u.adresse, z.u.adresse);
+        if (n.stufe !== "nah" && n.stufe !== "mittel") continue;
+      }
+      const ersparnis = sollKostenMonat(a.u, (vertraege || []).filter((v) => v.unterkunftId === a.u.id), monat);
+      out.push({ vonId: a.u.id, vonName: a.u.name, nachId: z.u.id, nachName: z.u.name,
+        koepfe, kapazitaetNach: z.score.kapazitaet, entfernungKm: km,
+        ersparnisMonat: ersparnis,
+        text: `${a.u.name}: ${a.score.tatsaechlich}/${a.score.kapazitaet} · ${z.u.name}: ${z.score.tatsaechlich}/${z.score.kapazitaet}`
+          + (km != null ? ` · ${km} km` : "")
+          + ` — ${koepfe} Mitarbeiter passen in ${z.u.name}`
+          + (ersparnis > 0 ? ` (spart ${ersparnis} €/Monat)` : "") });
+    }
+  }
+  // le plus gros gain d'abord ; à gain égal, le trajet le plus court
+  return out.sort((a, b) => (b.ersparnisMonat - a.ersparnisMonat)
+    || ((a.entfernungKm ?? 9e9) - (b.entfernungKm ?? 9e9)));
+}
+
+/** §4.4 — LA RÉSILIATION à ne pas rater : le besoin s'arrête (dernière
+ *  Zuordnung), le contrat court encore, et la Kündigungsfrist tombe
+ *  AVANT. Rend une recommandation seulement quand il y a vraiment une
+ *  décision à prendre — jamais un rappel pour rien. */
+export function kuendigungsEmpfehlung(u, zuordnungen = [], vertraege = [],
+  { datum = new Date(), monat = null } = {}) {
+  const heute = tag(datum);
+  const eigene = (zuordnungen || []).filter((z) => z && z.unterkunftId === (u && u.id) && !z.beendet);
+  // Le besoin finit quand la dernière Zuordnung finit — une seule période
+  // OUVERTE suffit à dire « on ne sait pas encore ».
+  if (!eigene.length) return null;
+  if (eigene.some((z) => !tag(z.bis))) return null;
+  const bedarfsEnde = eigene.map((z) => tag(z.bis)).sort().pop();
+  if (!bedarfsEnde || bedarfsEnde < heute) return null;   // déjà fini : c'est du Leerstand, pas une résiliation
+  const v = vertragAktivAm(vertraege, u && u.id, datum);
+  if (!v) return null;
+  const vertragsEnde = tag(v.bis);
+  // Un contrat qui finit AVANT le besoin n'appelle aucune résiliation.
+  if (vertragsEnde && vertragsEnde <= bedarfsEnde) return null;
+  const deadline = kuendigungsDeadline(v);
+  const monatsKosten = sollKostenMonat(u, [v], monat);
+  const restTage = vertragsEnde
+    ? Math.round((new Date(vertragsEnde + "T12:00:00") - new Date(bedarfsEnde + "T12:00:00")) / 86400000)
+    : null;
+  const unnoetigKosten = restTage != null && monatsKosten > 0
+    ? Math.round((monatsKosten * restTage / 30) * 100) / 100 : null;
+  const dringend = !!(deadline && deadline >= heute
+    && Math.round((new Date(deadline + "T12:00:00") - new Date(heute + "T12:00:00")) / 86400000) <= 30);
+  const verpasst = !!(deadline && deadline < heute);
+  return { unterkunftId: u.id, name: u.name, bedarfsEnde, vertragsEnde, deadline,
+    monatsKosten, unnoetigKosten, dringend, verpasst,
+    text: `${u.name}: wird nach dem ${bedarfsEnde} voraussichtlich nicht mehr gebraucht`
+      + (deadline ? ` · kündbar bis ${deadline}` : "")
+      + (unnoetigKosten > 0 ? ` · sonst ${unnoetigKosten} € unnötig` : "")
+      + (verpasst ? " — Frist bereits verstrichen" : "") };
+}

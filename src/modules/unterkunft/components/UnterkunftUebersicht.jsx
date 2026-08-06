@@ -15,7 +15,10 @@ import { monthKey } from "../../../lib/dates.js";
 import { notificationsRepository } from "../../notifications/repository.js";
 import { verschwendung, doppelBelegungen, zahlungsStand, unterkunftImpakt,
   kapazitaetsBilanz, aufteilungJeBaustelle, zahlungStatus, zahlungDifferenz,
-  kuendigungsDeadline, unterkunftStatus } from "../logic.js";
+  kuendigungsDeadline, unterkunftStatus,
+  // Konzept Optimierung 08.08 §4.4 — les trois services d'optimisation.
+  auslastungsScore, AUSLASTUNG_WORT, unterkunftZusammenlegung,
+  kuendigungsEmpfehlung } from "../logic.js";
 
 const heute = () => new Date().toISOString().slice(0, 10);
 
@@ -85,6 +88,24 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
     return out.sort((a, b) => a.tage - b.tage);
   }, [vertraege, unterkuenfte, tag, regeln.vertragWarnTage]);
 
+  // §4.4 — l'OPTIMISATION : score par maison, regroupements possibles,
+  // résiliations à ne pas rater. Tout est proposé, rien n'est décidé.
+  const scores = useMemo(() => unterkuenfte
+    .map((u) => ({ u, s: auslastungsScore(u, zuordnungen, tag, regeln) }))
+    .filter((x) => x.s.stufe === "unterbelegt" || x.s.stufe === "kritisch_leer" || x.s.stufe === "ueberbelegt"),
+  [unterkuenfte, zuordnungen, tag, regeln]);
+
+  const zusammen = useMemo(() => unterkunftZusammenlegung(unterkuenfte, zuordnungen,
+    { datum: tag, vertraege, monat, regeln }),
+  [unterkuenfte, zuordnungen, tag, vertraege, monat, regeln]);
+
+  const kuendigungen = useMemo(() => unterkuenfte
+    .map((u) => kuendigungsEmpfehlung(u, zuordnungen, vertraege.filter((v) => v.unterkunftId === u.id),
+      { datum: tag, monat }))
+    .filter(Boolean)
+    .sort((a, b) => (b.dringend - a.dringend) || String(a.deadline || "").localeCompare(String(b.deadline || ""))),
+  [unterkuenfte, zuordnungen, vertraege, tag, monat]);
+
   // Les rappels d'écran → notifications à id déterministe (elles se
   // REMPLACENT). Best-effort : la vue ne casse pas si la cloche échoue.
   useEffect(() => {
@@ -130,6 +151,38 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
           <b style={{ fontSize: 20 }}>{vertragsAlarm.length}
             {impakt.abgelaufen.length ? <span style={{ color: "#A2332F" }}> · {impakt.abgelaufen.length} {tt("abgelaufen")}</span> : null}</b></div>
       </div>
+
+      {/* ---------- §4.4 : ce qu'on peut RÉELLEMENT optimiser ---------- */}
+      {(zusammen.length > 0 || kuendigungen.length > 0 || scores.length > 0) &&
+        <section className="sec">
+          <div className="sec-h"><span className="sec-n">💡</span>
+            <span className="sec-t">{tt("OPTIMIERUNG")} ({zusammen.length + kuendigungen.length})</span>
+            <span className="grow" />
+            {zusammen.length > 0 && zusammen[0].ersparnisMonat > 0 &&
+              <span className="wchip green">{tt("bis zu")} {euro(zusammen[0].ersparnisMonat)}/{tt("Monat")}</span>}
+          </div>
+          <div className="sec-b">
+            <div className="hint">{tt("Vorschläge, keine Entscheidungen: zusammenlegen, kündigen oder so lassen — die Verwaltung entscheidet.")}</div>
+            {kuendigungen.map((k) => (
+              <div key={"k" + k.unterkunftId} className="drow">
+                <span className={"wchip " + (k.verpasst ? "red" : k.dringend ? "amber" : "blue")}>
+                  {k.verpasst ? tt("Frist verpasst") : tt("kündigen?")}</span>
+                <span className="grow">{k.text}</span>
+              </div>))}
+            {zusammen.slice(0, 5).map((z, i) => (
+              <div key={"z" + i} className="drow">
+                <span className="wchip green">{tt("zusammenlegen?")}</span>
+                <span className="grow">{z.text}</span>
+              </div>))}
+            {scores.map(({ u, s }) => (
+              <div key={"s" + u.id} className="drow">
+                <span className={"wchip " + (s.stufe === "ueberbelegt" ? "red"
+                  : s.stufe === "kritisch_leer" ? "red" : "amber")}>
+                  {tt(AUSLASTUNG_WORT[s.stufe])}</span>
+                <span className="grow">{u.name}: {s.text}</span>
+              </div>))}
+          </div>
+        </section>}
 
       {/* ---------- Ce qui coûte pour rien + les échéances ---------- */}
       {(funde.length > 0 || doppel.length > 0 || rueckstaende.length > 0 || faelligkeiten.length > 0 || vertragsAlarm.length > 0) &&
