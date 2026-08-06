@@ -19,7 +19,7 @@ import DokumentWaehler from "../../datencenter/components/DokumentWaehler.jsx";
 import { C } from "../../../styles.js";
 import { DAYS_S, dateLabel } from "../../../lib/dates.js";
 import { getFile, downloadDataUrl } from "../../../lib/files.js";
-import { LN_STATUS_META, quelleMeta } from "../logic.js";
+import { LN_STATUS_META, quelleMeta, lnFehltGesamt } from "../logic.js";
 import {
   ABLEHNUNG_GRUENDE, reZuordnungZiele, telHref, mailHref, verlaufMeta, grundLabel,
   wochenTage, boxenImZeitraum, boxenNachAnr, anrDerBoxen,
@@ -72,6 +72,15 @@ export default function LnManagementView(props) {
   const { data, week, wi, updateWeek, lnState = {}, setLnState, msgs, setMsgs, toast,
     akteur = "LN-Management", klassisch, rechnreg = null, drole } = props;
   const [seg, setSeg] = useState("zeitraum");
+  // AUDIT 06.08 (JOSAN-P1-016) — n°110(b) promet « X Schichten ohne LN » AU
+  // LN-MANAGER. `lnFehltGesamt` avait été écrite pour cela… et n'était appelée
+  // NULLE PART (seul son test la connaissait). La bannière ne lisait que
+  // `bilanz.ohneLn`, c'est-à-dire la SEULE semaine affichée : une Schicht du
+  // 24.07 restée sans LN faisait crier le Sakra en permanence, pendant que le
+  // LN-Manager, ouvert sur la semaine courante où tout est complet, ne voyait
+  // rien. Celui qui doit agir était le dernier informé.
+  const fehltGesamt = lnFehltGesamt({ weeks: (data && data.weeks) || [] });
+  const fehltAndereWochen = fehltGesamt.filter((x) => x.weekTag !== (week && week.tag));
 
   const mgmt = useLnManagement(data, week, wi, { lnState, setLnState, updateWeek, msgs, setMsgs, akteur, toast, rechnreg });
   const { bilanz, arbeit, qualitaet, tankbelege, verlauf, boxen = [], boxArbeit = [], boxBilanz = {} } = mgmt;
@@ -597,6 +606,15 @@ export default function LnManagementView(props) {
         <div className="warn-gross" role="alert">
           🚨 {bilanz.ohneLn} {tt("Schicht(en) OHNE Leistungsnachweis — solange nicht bearbeitet, warnt es auch beim Mitarbeiter (Sakra/BÜP).")}
           <button className="linkbtn" style={{ marginLeft: 8 }} onClick={() => setSeg("zeitraum")}>→ {tt("Ohne LN (Zeitraum)")}</button>
+        </div>}
+
+      {/* n°110(b) — TOUTES les semaines, pas seulement celle qu'on regarde. */}
+      {fehltAndereWochen.length > 0 &&
+        <div className="warn-gross" role="alert">
+          🚨 {fehltAndereWochen.length} {tt("Schicht(en) ohne LN in ANDEREN Wochen — sie warnen weiter beim Mitarbeiter, auch wenn diese Woche vollständig ist.")}
+          <div className="hint" style={{ marginTop: 4 }}>
+            {[...new Set(fehltAndereWochen.map((x) => x.weekTag))].slice(0, 6).join(" · ")}
+          </div>
         </div>}
 
       {/* KPI-Bandeau */}

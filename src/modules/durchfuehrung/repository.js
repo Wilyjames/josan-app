@@ -95,7 +95,13 @@ const _durchfuehrungRepositoryRoh = {
         text: `Deine Schicht${wann}${wo} wurde von der Einsatzplanung als nicht durchgeführt erfasst.`
           + (warum ? ` Grund: ${warum}.` : "")
           + " Sie wird nicht vergütet — melde dich bitte, wenn das nicht stimmt.",
-        ziel: { tab: "unbest" },
+        // AUDIT 06.08 (JOSAN-P1-015) — c'était `{ tab: "unbest" }`. « unbest »
+        // est un identifiant de vue DISPOSITION ; l'app Mitarbeiter n'a que
+        // plan · stunden · chat · antr · material · profil. Le bouton
+        // « Öffnen » de la cloche menait donc à un ÉCRAN BLANC, sans onglet
+        // actif. Seule cible fautive sur 56 dans le dépôt.
+        // La notification parle de SA Schicht : on l'envoie sur son plan.
+        ziel: { tab: "plan" },
       });
       // Note de fiabilité : une seule fois par Schicht (refId = la clé).
       if (maId) {

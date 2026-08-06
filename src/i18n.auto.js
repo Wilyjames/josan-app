@@ -1,6 +1,7 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Schicht(en) ohne LN in ANDEREN Wochen — sie warnen weiter beim Mitarbeiter, auch wenn diese Woche vollständig ist.": "Schicht(en) sans LN dans D'AUTRES semaines — elles continuent d'alerter le Mitarbeiter, meme si cette semaine est complete.",
     "nicht mehr planbar": "n'est plus planifiable",
     "Dokument ABGELAUFEN": "Document EXPIRE",
     "Ausgangswerte der Vorlage: ÜZ 25 % · NZ 25 % · SZ 50 % · FZ 100 %. Leeres Feld = Ausgangswert. Gilt NUR für den Nachweis (Stundenzettel) — die Lohnkosten folgen den Zuschlag-Regeln unten. Nichts steht fest im Code.": "Valeurs de reference du gabarit : UZ 25 % · NZ 25 % · SZ 50 % · FZ 100 %. Champ vide = valeur de reference. Ne vaut QUE pour le Nachweis (Stundenzettel) — les couts de paie suivent les regles de Zuschlag ci-dessous. Rien n'est fige dans le code.",
@@ -3113,6 +3114,7 @@ export default {
     "#2F6B33": "#2F6B33"
   },
   "en": {
+    "Schicht(en) ohne LN in ANDEREN Wochen — sie warnen weiter beim Mitarbeiter, auch wenn diese Woche vollständig ist.": "shift(s) without a performance record in OTHER weeks — they keep warning the employee even if this week is complete.",
     "nicht mehr planbar": "no longer schedulable",
     "Dokument ABGELAUFEN": "Document EXPIRED",
     "Ausgangswerte der Vorlage: ÜZ 25 % · NZ 25 % · SZ 50 % · FZ 100 %. Leeres Feld = Ausgangswert. Gilt NUR für den Nachweis (Stundenzettel) — die Lohnkosten folgen den Zuschlag-Regeln unten. Nichts steht fest im Code.": "Template defaults: UZ 25 % · NZ 25 % · SZ 50 % · FZ 100 %. Empty field = default. Applies ONLY to the Nachweis (timesheet) — payroll costs follow the surcharge rules below. Nothing is hard-coded.",
@@ -6225,6 +6227,7 @@ export default {
     "problem": "problem"
   },
   "tr": {
+    "Schicht(en) ohne LN in ANDEREN Wochen — sie warnen weiter beim Mitarbeiter, auch wenn diese Woche vollständig ist.": "BASKA haftalarda LN'siz vardiya(lar) — bu hafta tamam olsa bile calisani uyarmaya devam ederler.",
     "nicht mehr planbar": "artik planlanamaz",
     "Dokument ABGELAUFEN": "Belge SURESI DOLDU",
     "Ausgangswerte der Vorlage: ÜZ 25 % · NZ 25 % · SZ 50 % · FZ 100 %. Leeres Feld = Ausgangswert. Gilt NUR für den Nachweis (Stundenzettel) — die Lohnkosten folgen den Zuschlag-Regeln unten. Nichts steht fest im Code.": "Sablon varsayilanlari: UZ %25 · NZ %25 · SZ %50 · FZ %100. Bos alan = varsayilan. SADECE Nachweis (puantaj) icin gecerlidir — bordro maliyetleri asagidaki zam kurallarini izler. Kodda sabit hicbir sey yok.",
@@ -9337,6 +9340,7 @@ export default {
     "#2F6B33": "#2F6B33"
   },
   "pl": {
+    "Schicht(en) ohne LN in ANDEREN Wochen — sie warnen weiter beim Mitarbeiter, auch wenn diese Woche vollständig ist.": "Zmiany bez LN w INNYCH tygodniach — nadal ostrzegaja pracownika, nawet jesli ten tydzien jest kompletny.",
     "nicht mehr planbar": "nie mozna juz planowac",
     "Dokument ABGELAUFEN": "Dokument WYGASL",
     "Ausgangswerte der Vorlage: ÜZ 25 % · NZ 25 % · SZ 50 % · FZ 100 %. Leeres Feld = Ausgangswert. Gilt NUR für den Nachweis (Stundenzettel) — die Lohnkosten folgen den Zuschlag-Regeln unten. Nichts steht fest im Code.": "Wartosci domyslne szablonu: UZ 25 % · NZ 25 % · SZ 50 % · FZ 100 %. Puste pole = wartosc domyslna. Dotyczy TYLKO Nachweis (karty pracy) — koszty plac ida za regulami dodatkow ponizej. Nic nie jest zapisane na stale w kodzie.",
@@ -12449,6 +12453,7 @@ export default {
     "#2F6B33": "#2F6B33"
   },
   "ro": {
+    "Schicht(en) ohne LN in ANDEREN Wochen — sie warnen weiter beim Mitarbeiter, auch wenn diese Woche vollständig ist.": "Ture fara LN in ALTE saptamani — continua sa avertizeze angajatul, chiar daca aceasta saptamana e completa.",
     "nicht mehr planbar": "nu mai poate fi planificat",
     "Dokument ABGELAUFEN": "Document EXPIRAT",
     "Ausgangswerte der Vorlage: ÜZ 25 % · NZ 25 % · SZ 50 % · FZ 100 %. Leeres Feld = Ausgangswert. Gilt NUR für den Nachweis (Stundenzettel) — die Lohnkosten folgen den Zuschlag-Regeln unten. Nichts steht fest im Code.": "Valori implicite ale sablonului: UZ 25 % · NZ 25 % · SZ 50 % · FZ 100 %. Camp gol = valoare implicita. Se aplica DOAR pentru Nachweis (fisa de pontaj) — costurile salariale urmeaza regulile de spor de mai jos. Nimic nu este fixat in cod.",
