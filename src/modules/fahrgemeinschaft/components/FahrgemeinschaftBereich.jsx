@@ -9,7 +9,7 @@ import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { fahrgemeinschaftRepository, FAHRG_QK } from "../repository.js";
 import { freiePlaetze, zusammenlegungsVorschlaege, leerfahrten, doppelFahrer, planVorschlaege, fahrzeugEinsatzFehler,
-  fahrgemeinschaftEmpfehlung, baustellenMitBedarf } from "../logic.js";
+  fahrgemeinschaftEmpfehlung, baustellenMitBedarf, sitzplaetze } from "../logic.js";
 // Géré à DEUX MAINS avec le Fuhrpark (cahier §9) : les véhicules viennent de lui.
 import { useFuhrpark, fahrzeugNutzungssperre } from "../../fuhrpark/index.js";
 
@@ -41,7 +41,14 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
         baustelle: v.baustellen[0], abfahrtZeit: v.uhrzeit,
         fahrerId: fahrer.maId, fahrerName: fahrer.name,
         fahrzeugId: fahrer.fahrzeugId, privatAuto: fahrer.art === "privat",
-        plaetze: Math.max(1, v.mitglieder.length - 1), fahrzeuge }, akteur);
+        // JOSAN-P1-043 — les places étaient FABRIQUÉES sur mesure
+        // (`mitglieder.length - 1`) : un groupe de 9 donnait une voiture à
+        // 8 places passagers. Le Cahier §12 nomme « la CAPACITÉ des véhicules »
+        // parmi ce que les deux services gèrent — on lit donc la capacité
+        // réelle du véhicule affecté (fiche `sitze`, sinon standard par type).
+        plaetze: fahrer.art === "privat" ? sitzplaetze({ typ: "auto" })
+          : sitzplaetze(fahrzeuge.find((z) => z.id === fahrer.fahrzeugId) || { typ: "auto" }),
+        fahrzeuge }, akteur);
       for (const p of v.mitglieder) {
         if (p.maId === fahrer.maId) continue;
         await fahrgemeinschaftRepository.einsteigen(neu.id, { maId: p.maId, name: p.name }, akteur);
@@ -66,16 +73,34 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
     try {
       const fahrer = (v.fahrerKandidaten || []).find((f) => !f.gesperrt);
       if (!fahrer) { toast && toast(tt("Kein einsetzbares Auto in dieser Gruppe — Fahrzeug unten von Hand wählen."), "warn"); return; }
+      // AUDIT 06.08 (JOSAN-P1-041) — le correctif ④ de P1-011 garde les groupes
+      // restants recommandés quand une Fahrt existe déjà… mais `anlegen` exige
+      // alors un `mehrfahrzeugGrund` que ce bouton ne passait JAMAIS. La
+      // recommandation affichée ne pouvait donc jamais être créée : clic →
+      // toast d'erreur, à chaque fois. On fournit le motif — c'est la
+      // recommandation elle-même : une autre zone d'habitation.
+      const schonDa = alle.some((f) => f.datum === v.datum
+        && String(f.baustelle || "").trim().toLowerCase() === String(v.baustelle || "").trim().toLowerCase());
       const neu = await fahrgemeinschaftRepository.anlegen({
         datum: v.datum, baustelle: v.baustelle, zielOrt: v.baustelle,
         abfahrtZeit: v.uhrzeit, fahrerId: fahrer.maId, fahrerName: fahrer.name,
         fahrzeugId: fahrer.fahrzeugId, plaetze: fahrer.plaetze, fahrzeuge,
+        mehrfahrzeugGrund: schonDa
+          ? `${tt("Empfehlung")}: ${tt("weitere Wohngegend")} ${v.zone && v.zone.label ? v.zone.label : ""}`.trim()
+          : "",
       }, akteur);
-      for (const p of v.mitglieder) {
-        if (p.maId === fahrer.maId) continue;
+      // JOSAN-P1-042 — l'embarquement s'arrêtait sur la première erreur
+      // (« Auto ist voll ») : la Fahrt restait créée avec une PARTIE des
+      // passagers, et le catch annonçait un échec total. On n'embarque que
+      // dans la limite des places, et le bilan dit ce qui s'est VRAIMENT passé.
+      const passagiere = v.mitglieder.filter((p) => p.maId !== fahrer.maId);
+      const passen = passagiere.slice(0, Math.max(0, +fahrer.plaetze || 0));
+      const draussen = passagiere.slice(passen.length);
+      for (const p of passen)
         await fahrgemeinschaftRepository.einsteigen(neu.id, { maId: p.maId, name: p.name }, akteur);
-      }
-      toast && toast(tt("Fahrgemeinschaft angelegt ✓") + ` — ${v.mitglieder.length} 👥`);
+      toast && toast(tt("Fahrgemeinschaft angelegt ✓") + ` — ${1 + passen.length} 👥`
+        + (draussen.length ? ` · ${draussen.length} ${tt("ohne Platz — zweites Auto nötig")}` : ""),
+      draussen.length ? "warn" : undefined);
     } catch (e) { toast && toast(e.message, "err"); }
   };
 

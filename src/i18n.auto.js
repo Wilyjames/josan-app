@@ -1,6 +1,9 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "ohne Platz — zweites Auto nötig": "sans place — deuxieme voiture necessaire",
+    "weitere Wohngegend": "autre quartier",
+    "Empfehlung": "Recommandation",
     "Resturlaub aus dem Vorjahr verfällt am 30.03. — Stand aus der Urlaubs-Verwaltung, nicht neu berechnet.": "Le reliquat de l'annee precedente expire le 30.03 — chiffre repris de la gestion des conges, non recalcule.",
     "Rechnung ansehen": "Voir la facture",
     "Datei an die Rückfrage anhängen": "Joindre un fichier a la question",
@@ -3118,6 +3121,9 @@ export default {
     "#2F6B33": "#2F6B33"
   },
   "en": {
+    "ohne Platz — zweites Auto nötig": "without a seat — second car needed",
+    "weitere Wohngegend": "additional home area",
+    "Empfehlung": "Recommendation",
     "Resturlaub aus dem Vorjahr verfällt am 30.03. — Stand aus der Urlaubs-Verwaltung, nicht neu berechnet.": "Carry-over from last year expires on 30.03 — taken from the holiday administration, not recomputed.",
     "Rechnung ansehen": "View invoice",
     "Datei an die Rückfrage anhängen": "Attach a file to the query",
@@ -6235,6 +6241,9 @@ export default {
     "problem": "problem"
   },
   "tr": {
+    "ohne Platz — zweites Auto nötig": "yersiz — ikinci arac gerekli",
+    "weitere Wohngegend": "baska oturma bolgesi",
+    "Empfehlung": "Oneri",
     "Resturlaub aus dem Vorjahr verfällt am 30.03. — Stand aus der Urlaubs-Verwaltung, nicht neu berechnet.": "Gecen yildan devir 30.03'te sona erer — izin yonetiminden alinir, yeniden hesaplanmaz.",
     "Rechnung ansehen": "Faturayi goruntule",
     "Datei an die Rückfrage anhängen": "Soruya dosya ekle",
@@ -9352,6 +9361,9 @@ export default {
     "#2F6B33": "#2F6B33"
   },
   "pl": {
+    "ohne Platz — zweites Auto nötig": "bez miejsca — potrzebny drugi samochod",
+    "weitere Wohngegend": "kolejna okolica",
+    "Empfehlung": "Rekomendacja",
     "Resturlaub aus dem Vorjahr verfällt am 30.03. — Stand aus der Urlaubs-Verwaltung, nicht neu berechnet.": "Przeniesienie z zeszlego roku wygasa 30.03 — wartosc z administracji urlopow, nie przeliczana.",
     "Rechnung ansehen": "Zobacz fakture",
     "Datei an die Rückfrage anhängen": "Zalacz plik do zapytania",
@@ -12469,6 +12481,9 @@ export default {
     "#2F6B33": "#2F6B33"
   },
   "ro": {
+    "ohne Platz — zweites Auto nötig": "fara loc — e nevoie de a doua masina",
+    "weitere Wohngegend": "alta zona de locuit",
+    "Empfehlung": "Recomandare",
     "Resturlaub aus dem Vorjahr verfällt am 30.03. — Stand aus der Urlaubs-Verwaltung, nicht neu berechnet.": "Reportul din anul trecut expira pe 30.03 — preluat din administrarea concediilor, nu recalculat.",
     "Rechnung ansehen": "Vezi factura",
     "Datei an die Rückfrage anhängen": "Atasati un fisier la intrebare",

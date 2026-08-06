@@ -89,9 +89,17 @@ export function projektIst({ weeks = [], projekt, katalogKunde = {} } = {}) {
   const kw = new Map(), monat = new Map(), jahr = new Map();
   let schichten = 0, gesamtStunden = 0, verbraucht = 0;
 
-  const periode = (map, key, label) => {
-    if (!map.has(key)) map.set(key, { key, label, schichten: 0, stunden: 0, verbraucht: 0, baustellen: new Map() });
-    return map.get(key);
+  // AUDIT 06.08 (JOSAN-P1-044) — `ordnung` : la clé de TRI chronologique.
+  // La clé d'une période KW est son LIBELLÉ (« 03.08-09.08.26ˇ»), et le tri
+  // se faisait dessus en localeCompare : « 03.08 » passait avant « 23.02 » —
+  // août avant février dès qu'un projet traverse les mois. Le n°108 exige un
+  // « classement KW par KW, par mois, par an » : on mémorise donc le premier
+  // JOUR ISO rencontré de la période et on trie dessus.
+  const periode = (map, key, label, ordnung = null) => {
+    if (!map.has(key)) map.set(key, { key, label, ordnung: ordnung || String(key), schichten: 0, stunden: 0, verbraucht: 0, baustellen: new Map() });
+    const p = map.get(key);
+    if (ordnung && ordnung < p.ordnung) p.ordnung = ordnung;
+    return p;
   };
 
   for (const w of weeks || []) {
@@ -126,12 +134,12 @@ export function projektIst({ weeks = [], projekt, katalogKunde = {} } = {}) {
         ausserhalb.push({ id: e.id, datum: iso, baustelle: e.baustelle, name: e.name, stunden: h,
           betrag: eur });
 
-      for (const [map, key, label] of [
-        [kw, w.tag, "KW " + w.tag],
+      for (const [map, key, label, ordnung] of [
+        [kw, w.tag, "KW " + w.tag, iso],
         [monat, iso ? iso.slice(0, 7) : "?", iso ? iso.slice(0, 7) : "?"],
         [jahr, iso ? iso.slice(0, 4) : "?", iso ? iso.slice(0, 4) : "?"],
       ]) {
-        const p = periode(map, key, label);
+        const p = periode(map, key, label, ordnung);
         p.schichten++; p.stunden = R2(p.stunden + h); p.verbraucht = R2(p.verbraucht + eur);
         const bKey = `${w.tag}|${e.block}`;
         if (!p.baustellen.has(bKey))
@@ -157,7 +165,7 @@ export function projektIst({ weeks = [], projekt, katalogKunde = {} } = {}) {
         // au client. On agrège désormais par nom ET unité — additionner des
         // mètres et des rouleaux ne donne rien qui existe.
         const einheit = clean(m.einheit) || "";
-        const k = einheit ? `${name} ${einheit}` : name;
+        const k = einheit ? `${name}\u0000${einheit}` : name;
         material[k] = R2((material[k] || 0) + (+m.menge || 1));
       }
     }
@@ -165,7 +173,7 @@ export function projektIst({ weeks = [], projekt, katalogKunde = {} } = {}) {
 
   const fertig = (map) => [...map.values()]
     .map((p) => ({ ...p, baustellen: [...p.baustellen.values()] }))
-    .sort((a, b) => String(a.key).localeCompare(String(b.key)));
+    .sort((a, b) => String(a.ordnung || a.key).localeCompare(String(b.ordnung || b.key)));
   return { stunden, material, ausfaelle, ausserhalb, schichten, gesamtStunden, verbraucht,
     perioden: { kw: fertig(kw), monat: fertig(monat), jahr: fertig(jahr) } };
 }
@@ -181,7 +189,23 @@ export function mitIstKorrektur(ist, projekt, katalogKunde = {}) {
   let korrigiert = false;
   for (const [code, v] of Object.entries(korr))
     if (v !== "" && v != null) { stunden[code] = R2(+v || 0); korrigiert = true; }
-  let gesamtStunden = 0, verbraucht = 0;
+  // AUDIT 06.08 (JOSAN-P1-045) — le total était recalculé à partir du SEUL
+  // dictionnaire par code. Or `projektIst` compte AUSSI dans `gesamtStunden`
+  // et `verbraucht` les Einsätze SANS code Funktion (la fonction du plan est
+  // vide). Cette fonction étant appliquée systématiquement, ces heures
+  // disparaissaient de l'en-tête et de la somme du PDF — même quand AUCUNE
+  // correction n'était saisie. Le n°109(a) dit qu'une valeur saisie remplace
+  // celle du plan « pour CE code » : les heures sans code ne sont pas ce code,
+  // elles restent. On calcule donc la PART SANS CODE de l'original et on la
+  // préserve — correction vide = résultat identique à l'automatique.
+  let basisStunden = 0, basisVerbraucht = 0;
+  for (const [code, h] of Object.entries((ist && ist.stunden) || {})) {
+    basisStunden = R2(basisStunden + h);
+    basisVerbraucht = R2(basisVerbraucht + h * preisVon(projekt, katalogKunde, code));
+  }
+  const ohneCodeStunden = R2(((ist && ist.gesamtStunden) || 0) - basisStunden);
+  const ohneCodeVerbraucht = R2(((ist && ist.verbraucht) || 0) - basisVerbraucht);
+  let gesamtStunden = ohneCodeStunden, verbraucht = ohneCodeVerbraucht;
   for (const [code, h] of Object.entries(stunden)) {
     gesamtStunden = R2(gesamtStunden + h);
     verbraucht = R2(verbraucht + h * preisVon(projekt, katalogKunde, code));
@@ -229,10 +253,10 @@ export function nachtragKandidaten({ projekt, ist, katalogKunde = {}, vorhandene
   // 2 · Matériel au-delà du prévu.
   const sollMat = new Map((projekt.sollMaterial || []).map((m) => [clean(m.name).toLowerCase(), +m.menge || 0]));
   for (const [k, menge] of Object.entries(ist.material || {})) {
-    // JOSAN-P1-030 : la clé porte « nom unité » quand une unité est saisie.
+    // JOSAN-P1-030 : la clé porte « nom\u0000unité » quand une unité est saisie.
     // Le Soll, lui, reste sans unité (`[{name, menge}]`) — on compare donc par
     // NOM, mais on affiche l'unité RÉELLE au lieu du « Stück » qui était en dur.
-    const [name, einheit = ""] = String(k).split(" ");
+    const [name, einheit = ""] = String(k).split("\u0000");
     const eh = einheit || "Stück";
     const cle = name.toLowerCase() + (einheit ? ":" + einheit.toLowerCase() : "");
     const s = sollMat.get(name.toLowerCase());
@@ -274,13 +298,18 @@ export function naechsteNachtragNr(nachtraege, projektId) {
  *  Comparaisons insensibles à la casse/espaces. Le plan est la source. */
 export function baustellenRegister({ weeks = [] } = {}) {
   const norm = (x) => clean(x).toLowerCase();
-  const je = new Map(); // kundeKey -> { label, index: Map(schluessel->cluster), cluster: [] }
+  // AUDIT 06.08 (JOSAN-P1-046) — la fusion etait PARTITIONNEE PAR KUNDE avant
+  // meme de commencer : le meme chantier saisi une fois avec le client et une
+  // fois sans (ou avec une autre graphie du client) tombait dans deux
+  // partitions et ne fusionnait JAMAIS, meme avec le meme nom et la meme
+  // A-Nummer. C'est precisement le doublon que le n°111 veut eliminer
+  // (« la meme Baustelle en double parce qu'un jour porte le numero et
+  // l'autre pas »). La fusion est donc GLOBALE ; le Kunde se resout PAR
+  // CLUSTER a la fin — le plus frequent non vide l'emporte.
+  const g = { index: new Map(), cluster: new Set() };
   for (const w of weeks || []) for (const e of weekEinsaetze(w)) {
     // n°116 : un Schicht storniert n'existe plus — nulle part, registre compris.
     if (clean(e.status) === "Storniert") continue;
-    const kKey = norm(e.kunde) || "—";
-    if (!je.has(kKey)) je.set(kKey, { label: clean(e.kunde) || "— ohne Kunde —", index: new Map(), cluster: new Set() });
-    const g = je.get(kKey);
     // les clés d'appartenance : nom / A-Nummer / Projekt-Nr
     const keys = [];
     if (norm(e.baustelle)) keys.push("n:" + norm(e.baustelle));
@@ -291,12 +320,13 @@ export function baustellenRegister({ weeks = [] } = {}) {
     const beruehrt = [...new Set(keys.map((k) => g.index.get(k)).filter(Boolean))];
     let c = beruehrt[0];
     if (!c) {
-      c = { namen: new Map(), anrs: new Set(), pnrs: new Set(), shareIds: new Set(),
+      c = { namen: new Map(), kunden: new Map(), anrs: new Set(), pnrs: new Set(), shareIds: new Set(),
         saps: new Set(), schichten: 0, wochen: new Set(), schluessel: new Set() };
       g.cluster.add(c);
     }
     for (const alt of beruehrt.slice(1)) {           // fusion transitive
       for (const [n, z] of alt.namen) c.namen.set(n, (c.namen.get(n) || 0) + z);
+      for (const [n, z] of alt.kunden) c.kunden.set(n, (c.kunden.get(n) || 0) + z);
       for (const s of ["anrs", "pnrs", "shareIds", "saps", "wochen", "schluessel"])
         for (const v of alt[s]) c[s].add(v);
       c.schichten += alt.schichten;
@@ -306,6 +336,7 @@ export function baustellenRegister({ weeks = [] } = {}) {
     // absorber l'entrée courante
     const name = clean(e.baustelle) || "—";
     c.namen.set(name, (c.namen.get(name) || 0) + 1);
+    if (clean(e.kunde)) c.kunden.set(clean(e.kunde), (c.kunden.get(clean(e.kunde)) || 0) + 1);
     if (clean(e.anr)) c.anrs.add(clean(e.anr));
     if (clean(e.pnr)) c.pnrs.add(clean(e.pnr));
     if (clean(e.shareId)) c.shareIds.add(clean(e.shareId));
@@ -313,16 +344,23 @@ export function baustellenRegister({ weeks = [] } = {}) {
     c.schichten++; c.wochen.add(w.tag);
     for (const k of keys) { c.schluessel.add(k); g.index.set(k, c); }
   }
-  return [...je.values()].map((g) => ({
-    kunde: g.label,
-    eintraege: [...g.cluster].map((c) => ({
+  const jeKunde = new Map();
+  for (const c of g.cluster) {
+    // le Kunde le plus frequent NON VIDE parle pour le cluster
+    const kunde = [...c.kunden.entries()].sort((a, b) => b[1] - a[1]).map((x) => x[0])[0] || "— ohne Kunde —";
+    if (!jeKunde.has(kunde)) jeKunde.set(kunde, []);
+    jeKunde.get(kunde).push({
       // le nom le plus fréquent porte la ligne ; les variantes restent visibles
       baustelle: [...c.namen.entries()].sort((a, b) => b[1] - a[1])[0][0],
       namen: [...c.namen.keys()],
       anrs: [...c.anrs].sort(), pnrs: [...c.pnrs].sort(),
       shareIds: [...c.shareIds].sort(), saps: [...c.saps].sort(),
       schichten: c.schichten, wochen: [...c.wochen].sort(),
-    })).sort((a, b) => (b.schichten - a.schichten) || a.baustelle.localeCompare(b.baustelle)),
+    });
+  }
+  return [...jeKunde.entries()].map(([kunde, eintraege]) => ({
+    kunde,
+    eintraege: eintraege.sort((a, b) => (b.schichten - a.schichten) || a.baustelle.localeCompare(b.baustelle)),
   })).sort((a, b) => a.kunde.localeCompare(b.kunde));
 }
 
