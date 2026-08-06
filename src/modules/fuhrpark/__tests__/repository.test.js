@@ -81,7 +81,17 @@ describe("zuordnen — Zuordnung HISTORISÉE (miroir du trigger serveur)", () =>
 });
 
 describe("zuordnungPeriode — Zuordnung par période précise (Wortlaut §126)", () => {
+  // JOSAN-P1-033 : la Zuordnung contrôle désormais le permis (Wortlaut 23.07 :
+  // « contrôle AVANT Zuordnung d'un véhicule »). Ces tests portent sur la
+  // mécanique des PÉRIODES ; leurs conducteurs ont donc un permis valable —
+  // sans quoi ils éprouveraient le mauvais garde-fou.
+  const mitSchein = async (...ids) => {
+    for (const id of ids)
+      await fuhrparkRepository.fuehrerscheinSetzen(id,
+        { nummer: "B-" + id, klassen: "B", gueltigBis: "2030-12-31" });
+  };
   it("période OUVERTE : ferme la courante, devient le conducteur courant", async () => {
+    await mitSchein("m1", "m2");
     const f = await fuhrparkRepository.speichern({ kennzeichen: "GG-JS 20", typ: "auto" });
     await fuhrparkRepository.zuordnen({ fahrzeugId: f.id, mitarbeiterId: "m1", mitarbeiterName: "M1" });
     await fuhrparkRepository.zuordnungPeriodeSpeichern({ fahrzeugId: f.id, mitarbeiterId: "m2", mitarbeiterName: "M2", von: "2026-08-01", bis: null });
@@ -91,6 +101,7 @@ describe("zuordnungPeriode — Zuordnung par période précise (Wortlaut §126)"
     expect(u.zuordnungen.find((z) => !z.bis).mitarbeiterId).toBe("m2");
   });
   it("période BORNÉE : ajoutée à l'historique, ne change pas le courant", async () => {
+    await mitSchein("m1", "m9");
     const f = await fuhrparkRepository.speichern({ kennzeichen: "GG-JS 21", typ: "auto" });
     await fuhrparkRepository.zuordnen({ fahrzeugId: f.id, mitarbeiterId: "m1", mitarbeiterName: "M1" });
     await fuhrparkRepository.zuordnungPeriodeSpeichern({ fahrzeugId: f.id, mitarbeiterId: "m9", mitarbeiterName: "M9", von: "2025-01-01", bis: "2025-06-01" });

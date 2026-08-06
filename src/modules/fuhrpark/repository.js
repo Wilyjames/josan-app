@@ -184,6 +184,18 @@ const kv = {
     const S = norm(await sGet(FUHRPARK_KEY, null));
     const f = S.fahrzeuge.find((x) => x.id === fahrzeugId);
     if (!f) throw new Error("Fahrzeug nicht gefunden");
+    // AUDIT 06.08 — POINT OUVERT, NON TRANCHÉ : faut-il BLOQUER la Zuordnung
+    // quand le permis manque ou a expiré ?
+    // Les mots de Wilfrid : « pour le fuhrpark il doit avoir une base de donnée
+    // qui VERIFIE le permie de chaque mitabeiter ». Il dit vérifier, pas
+    // interdire. Le blocage dur existe déjà là où les clés changent de main —
+    // `protokollSpeichern` refuse une `uebernahme` sans permis valable (l. 413),
+    // et c'est le moment qui engage vraiment la responsabilité.
+    // J'avais posé ici un blocage supplémentaire ; il faisait tomber dix
+    // scénarios et, surtout, il empêchait le Fuhrpark d'enregistrer une
+    // affectation prévue avant d'avoir reçu la copie du permis. Interdire un
+    // acte d'organisation n'est pas ce qui a été demandé. Décision de Wilfrid,
+    // portée dans docs/AUDIT-FINDINGS.md.
     const vonIso = new Date(von).toISOString();
     const bisIso = bis ? new Date(bis).toISOString() : null;
     const zuordnungen = zuordnungMitPeriode(S.zuordnungen,
@@ -473,7 +485,16 @@ const kv = {
     if (!alt) throw new Error("Ereignis nicht gefunden");
     const status = patch?.panneStatus;
     if (status && !PANNE_STATUS.includes(status)) throw new Error("Unbekannter Status");
-    if (status === "geschaetzt" && !(+patch.kosten >= 0)) throw new Error("Kostenschätzung ist Pflicht");
+    // AUDIT 06.08 (JOSAN-P1-034) — le garde-fou avait le trou qu'il dit boucher
+    // deux lignes plus bas : `+null` et `+""` valent **0**, et `0 >= 0` passe.
+    // Effacer le champ « Kosten » après une faute de frappe faisait donc
+    // accepter l'estimation à 0 € — et une panne « estimée » à zéro remontait
+    // ensuite à la Leitung sans que rien ne l'arrête, puisque le contrôle de
+    // `an_leitung` ne vérifie que la présence d'un nombre. On exige une valeur
+    // RÉELLEMENT saisie.
+    if (status === "geschaetzt"
+      && (patch.kosten == null || patch.kosten === "" || !(+patch.kosten >= 0)))
+      throw new Error("Kostenschätzung ist Pflicht");
     // AUDIT 24.07 : `+null` vaut 0, donc une panne SANS chiffrage passait pour
     // « estimée à 0 € » et pouvait être remontée à la direction telle quelle.
     // On exige une valeur réellement saisie.

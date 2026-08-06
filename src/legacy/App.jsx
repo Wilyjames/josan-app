@@ -15,7 +15,7 @@ import { wochenFenster, inBloecken, ordneNachIndex } from "../lib/ladeplan.js";
 import { letzterTagMitTeam, teamVomVortagAnwenden } from "../lib/vortag.js";
 import { emLow, tsLabel, clean, isX, euro, parseHM, fmtH, initials, normTel, waLink, slug, uid, fmtCountdown } from "../lib/format.js";
 import { planNachricht, planNachrichtenAlle } from "../lib/planNachricht.js";
-import { DOKUMENT_REGELN, dokumentRegel, dokumentRegelLabel } from "../modules/verwaltung/logic.js";
+import { DOKUMENT_REGELN, dokumentRegel, dokumentRegelLabel, schulungsSperren } from "../modules/verwaltung/logic.js";
 import { HAS_WS, DEMO, setDemo, sGet, sSet, istKollision, MODE } from "../lib/storage.js";
 import { distanceKm, naehe } from "../lib/geo.js";
 import { demoData } from "../lib/demoData.js";
@@ -1746,6 +1746,14 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   const assistCtx=(dd)=>({stammdaten:data.stammdaten,sd:data.stammdaten,noten,
     monatsMinuten:monthH,wochenMinuten:weekH,qualis,arbzg,namen:maNames,abwesenheiten:abs,
     verfuegbar:(n)=>verfAmTag(n,dd),
+    // AUDIT 06.08 (JOSAN-P1-032) — `schulungen` n'était JAMAIS transmis :
+    // `freieKandidaten` teste `schulungen && inSchulung(...)`, donc le verrou
+    // des formations restait inerte. Le n°72 dit pourtant : « pendant ce temps
+    // où il est en formation, il ne doit pas être programmable ». Le
+    // commentaire du filtre annonçait « une exclusion dure, au même titre
+    // qu'un congé » — elle ne s'appliquait pas une seule fois.
+    // `abs` ne contient que les Anträge (Urlaub/Krank), jamais les Schulungen.
+    schulungen:schulungsSperren(vw.schulungen||[]),
     // JOSAN-P1-022 : le MÊME verrou que `setP`. Sans lui, l'Assistent classait
     // n° 1 un Mitarbeiter bloqué par ses documents, et le clic suivant se
     // faisait refuser. La machine se contredisait à un clic d'intervalle.

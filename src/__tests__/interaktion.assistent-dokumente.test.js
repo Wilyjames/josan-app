@@ -94,7 +94,11 @@ describe("l'écran passe bien le verrou à l'Assistent", () => {
     // C'est le CÂBLAGE qui était fautif : la fonction pure ne pouvait pas
     // deviner une règle qu'on ne lui donnait pas.
     const src = fs.readFileSync(path.resolve(process.cwd(), "src/legacy/App.jsx"), "utf8");
-    const bloc = src.slice(src.indexOf("const assistCtx="), src.indexOf("const assistCtx=") + 700);
+    // La fenêtre doit couvrir tout le littéral `assistCtx`, commentaires compris —
+    // sinon le test tombe pour une raison qui n'est pas la sienne. On coupe à
+    // l'accolade fermante, pas à un nombre de caractères.
+    const debut = src.indexOf("const assistCtx=");
+    const bloc = src.slice(debut, src.indexOf("});", debut) + 3);
     expect(bloc).toContain("gesperrt:");
     expect(bloc, "le verrou doit être celui des documents, pas un autre")
       .toContain("planbarGrund");
