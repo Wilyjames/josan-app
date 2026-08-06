@@ -763,7 +763,10 @@ function eurStr(x) {
 //     modèle kosten_positionen, Wortlaut : « il peut aussi les
 //     einstellen manuelement … flexible »).
 // ============================================================
-export const EIGEN_KATEGORIEN = ["steuern", "psa_kleidung", "verpflegung", "ausbildung", "leasing", "material", "frei"];
+// Konzept 07.08 §B.10 : les Fremdleistungen (sous-traitants, hôtels, taxis,
+// péages, prestations techniques…) et la Verwaltung saisissable entrent au
+// catalogue — le Statistiker les erfasst, la règle du modèle les répartit.
+export const EIGEN_KATEGORIEN = ["steuern", "psa_kleidung", "verpflegung", "ausbildung", "leasing", "material", "fremdleistung", "verwaltung", "frei"];
 
 // Coûts récurrents (Wortlaut 19.07) : un loyer/leasing/assurance ne se re-saisit
 // plus chaque période. On développe la ligne en occurrences datées à partir de

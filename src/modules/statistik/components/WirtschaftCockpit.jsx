@@ -1,0 +1,415 @@
+// ============================================================
+//  WIRTSCHAFT-COCKPIT — Konzept 07.08 §M : le tableau de pilotage.
+//  Rouges d'abord, puis orange, puis données incomplètes, puis vertes.
+//  Chaque ligne s'ouvre : Ursachen (§I) · Entscheidungscenter (§J/§K) ·
+//  Simulation (§L, ne touche jamais le réel). Les alertes §P partent en
+//  cloches à id déterministe (elles se remplacent). Les seuils §H et la
+//  Verwaltungsregel §B.9 se règlent ici, jamais dans le code.
+// ============================================================
+import { useEffect, useMemo, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { tt } from "../../../i18n.js";
+import { euro } from "../../../lib/format.js";
+import { entscheidungRepository, wirtschaftRegelnRepository } from "../entscheidungen.js";
+import { pilotUebersicht, wirtschaftsAlarme, ursachenAusVergleich, simulation,
+  verwaltungsPauschale, doppelVerdacht, WIRTSCHAFT_REGELN_STANDARD } from "../wirtschaft.js";
+import { defizitAnalyse } from "../logic.js";
+import { notificationsRepository } from "../../notifications/repository.js";
+
+const STATUS_FARBE = { rot: "#A2332F", orange: "#B06A22", unvollstaendig: "#6b7280", gruen: "#3E7A4C" };
+const STATUS_WORT = { rot: "Rot", orange: "Orange", unvollstaendig: "Unvollständig", gruen: "Grün" };
+const R2 = (x) => Math.round((+x || 0) * 100) / 100;
+
+export default function WirtschaftCockpit({ ctx }) {
+  const { rentab, toast, drole } = ctx;
+  const { geld, res } = rentab;
+  const akteur = drole || "Statistiker";
+  const [offenRow, setOffenRow] = useState(null);     // baustelle dépliée
+  const [regelForm, setRegelForm] = useState(null);
+
+  const qE = useQuery({ queryKey: ["statistik", "entscheidungen"], queryFn: () => entscheidungRepository.liste() });
+  const qR = useQuery({ queryKey: ["statistik", "wirtschaftregeln"], queryFn: () => wirtschaftRegelnRepository.lesen() });
+  const entscheidungen = useMemo(() => qE.data || [], [qE.data]);
+  const regeln = qR.data || WIRTSCHAFT_REGELN_STANDARD;
+
+  // §F — les Erlöse encore OUVERTS : les Forderungen (fakturiert, nicht
+  // bezahlt) par Baustelle — jamais présentées comme liquidité.
+  const erloesOffenBy = useMemo(() => {
+    const by = {};
+    for (const f of geld.forderungen || []) {
+      const k = String(f.baustelle || "").trim().toLowerCase();
+      if (!k) continue;
+      by[k] = R2((by[k] || 0) + (+f.offen || 0));
+    }
+    return by;
+  }, [geld.forderungen]);
+
+  // §B.9 — la Verwaltungspauschale par règle s'AJOUTE aux lignes (marquée),
+  // puis §O : ce qui manque, nommé par Baustelle.
+  const zeilenMitVerwaltung = useMemo(() => {
+    const pauschale = verwaltungsPauschale({ zeilen: res.zeilen, regeln, monat: res.ankerKey });
+    const je = new Map(pauschale.map((p) => [String(p.baustelle).trim().toLowerCase(), p.betrag]));
+    return res.zeilen.map((z) => {
+      const v = je.get(String(z.baustelle).trim().toLowerCase()) || 0;
+      if (!v) return { ...z, verwaltung: 0 };
+      const kosten = R2(z.kosten + v), gewinn = R2(z.erloes - kosten);
+      return { ...z, verwaltung: v, kosten, gewinn,
+        marge: z.erloes > 0 ? R2(gewinn / z.erloes * 100) : null };
+    });
+  }, [res.zeilen, regeln, res.ankerKey]);
+
+  const fehlendBy = useMemo(() => {
+    const by = {};
+    for (const z of zeilenMitVerwaltung) {
+      const k = String(z.baustelle).trim().toLowerCase();
+      const f = [];
+      if (z.anzahl > 0 && !(z.erloes > 0))
+        f.push({ text: tt("keine Erlöse erfasst — LN/Rechnung fehlt"), gewicht: 6 });
+      if ((erloesOffenBy[k] || 0) > 0)
+        f.push({ text: tt("offene Forderungen") + `: ${euro(erloesOffenBy[k])}`, gewicht: 2 });
+      if (f.length) by[k] = f;
+    }
+    return by;
+  }, [zeilenMitVerwaltung, erloesOffenBy]);
+
+  const pilot = useMemo(() => pilotUebersicht({ zeilen: zeilenMitVerwaltung,
+    entscheidungen, regeln, erloesOffenBy, fehlendBy }),
+  [zeilenMitVerwaltung, entscheidungen, regeln, erloesOffenBy, fehlendBy]);
+
+  const alarme = useMemo(() => wirtschaftsAlarme({ rows: pilot.rows, regeln }), [pilot.rows, regeln]);
+  // §E — deux positions qui semblent être le MÊME coût : alerte, jamais
+  // une absorption silencieuse.
+  const doppel = useMemo(() => doppelVerdacht(ctx.st.alleKosten || []), [ctx.st.alleKosten]);
+
+  // §P — chaque alerte part en cloche à id DÉTERMINISTE : elle se
+  // remplace au fil des recalculs, elle ne s'empile jamais.
+  useEffect(() => {
+    for (const a of alarme.slice(0, 12))
+      notificationsRepository.sende({
+        id: `stat-alarm:${a.typ}:${String(a.baustelle || "-").toLowerCase().replace(/[^a-z0-9äöüß]+/g, "-")}`,
+        an: "dispo:chefin", typ: "statistik_" + a.typ,
+        prioritaet: a.prio === "wichtig" ? "wichtig" : "info",
+        titel: tt("Wirtschaftlichkeit") + (a.baustelle ? `: ${a.baustelle}` : ""),
+        text: a.text, ziel: { view: "rentab" },
+      }).catch(() => {});
+  }, [alarme]);
+
+  const regelnSpeichern = async () => {
+    try {
+      await wirtschaftRegelnRepository.setzen(regelForm, akteur);
+      setRegelForm(null);
+      toast && toast(tt("Regeln gespeichert ✓"));
+    } catch (e) { toast && toast(e.message, "err"); }
+  };
+
+  return (
+    <div className="kf-lt stk">
+      {/* ---------- §P : les alertes, d'abord ---------- */}
+      {(alarme.length > 0 || doppel.length > 0) &&
+        <section className="sec">
+          <div className="sec-h"><span className="sec-n">🚨</span>
+            <span className="sec-t">{tt("WIRTSCHAFTS-ALARME")} ({alarme.length + doppel.length})</span></div>
+          <div className="sec-b">
+            {alarme.map((a, i) => (
+              <div key={i} className="drow">
+                <span className={"wchip " + (a.prio === "wichtig" ? "red" : "amber")}>
+                  {a.baustelle || tt("gesamt")}</span>
+                <span className="grow">{a.text}</span>
+              </div>))}
+            {doppel.map((d, i) => (
+              <div key={"dp" + i} className="drow">
+                <span className="wchip red">{tt("doppelt?")}</span>
+                <span className="grow">{d.text}</span>
+              </div>))}
+          </div>
+        </section>}
+
+      {/* ---------- §M : le tableau de pilotage ---------- */}
+      <section className="sec">
+        <div className="sec-h"><span className="sec-n">🎛</span>
+          <span className="sec-t">{tt("BAUSTELLEN-PILOTAGE")} — 🔴 {pilot.kennzahlen.rot} · 🟠 {pilot.kennzahlen.orange} · ⚪ {pilot.kennzahlen.unvollstaendig} · 🟢 {pilot.kennzahlen.gruen}</span>
+          <span className="grow" />
+          {pilot.kennzahlen.potenzialGesamt > 0 &&
+            <span className="wchip green">{tt("Potenzial offen")}: {euro(pilot.kennzahlen.potenzialGesamt)}</span>}
+        </div>
+        <div className="sec-b">
+          <div className="hint">{tt("Rot zuerst, dann Orange, dann unvollständige Daten, dann Grün. Jede Zeile öffnet Ursachen, Entscheidungen und Simulation. Die Prognose kann eine heute noch rentable Baustelle rot färben — besser jetzt als bei Projektende.")}</div>
+          <div className="table-scroll" style={{ marginTop: 8 }}>
+            <table className="tbl"><thead><tr>
+              <th>{tt("Baustelle")}</th><th className="r">{tt("Erlöse")}</th>
+              <th className="r">{tt("Kosten")}</th><th className="r">{tt("Ergebnis")}</th>
+              <th className="r">{tt("Marge")}</th><th className="r">{tt("Prognose")}</th>
+              <th>{tt("Status")}</th><th className="r">{tt("Potenzial")}</th><th>{tt("Entscheidung")}</th>
+            </tr></thead><tbody>
+              {pilot.rows.map((r) => (
+                <tr key={r.baustelle} style={{ cursor: "pointer" }}
+                  onClick={() => setOffenRow(offenRow === r.baustelle ? null : r.baustelle)}>
+                  <td className="b">{offenRow === r.baustelle ? "▾ " : "▸ "}{r.baustelle}</td>
+                  <td className="r tnum">{euro(r.erloes)}{r.erloesOffen > 0 &&
+                    <span className="fns" title={tt("davon offene Forderungen — kein verfügbares Geld")}> +{euro(r.erloesOffen)}</span>}</td>
+                  <td className="r tnum">{euro(r.kosten)}</td>
+                  <td className="r tnum" style={{ color: r.gewinn < 0 ? STATUS_FARBE.rot : undefined }}>{euro(r.gewinn)}</td>
+                  <td className="r tnum">{r.marge == null ? "—" : r.marge + " %"}</td>
+                  <td className="r tnum" title={r.prognose ? tt("geschätzt — Lauf der Kosten + offene Posten") : ""}>
+                    {r.prognose ? euro(r.prognose.ergebnis) : "—"}</td>
+                  <td><span className="wchip" style={{ background: STATUS_FARBE[r.status.stufe], color: "#fff" }}
+                    title={r.status.gruende.join(" · ")}>
+                    {tt(STATUS_WORT[r.status.stufe])}{r.status.provisorisch ? " · " + tt("vorläufig") : ""}</span></td>
+                  <td className="r tnum">{r.potenzial > 0 ? euro(r.potenzial) : "—"}</td>
+                  <td>{r.entscheidungenOffen
+                    ? <span className="wchip blue">{r.entscheidungenOffen} {tt("offen")}</span>
+                    : r.status.stufe === "rot" ? <span className="wchip red">{tt("fehlt")}</span> : "—"}</td>
+                </tr>))}
+            </tbody></table>
+          </div>
+          {!pilot.rows.length && <div className="hint" style={{ marginTop: 8 }}>{tt("Keine Baustelle im Zeitraum.")}</div>}
+        </div>
+      </section>
+
+      {offenRow && (() => {
+        const r = pilot.rows.find((x) => x.baustelle === offenRow);
+        if (!r) return null;
+        return <BaustellenDetail row={r} alle={pilot.rows} entscheidungen={entscheidungen}
+          regeln={regeln} toast={toast} akteur={akteur} />;
+      })()}
+
+      {/* ---------- §H/§B.9 : les Regeln ---------- */}
+      <section className="sec">
+        <div className="sec-h"><span className="sec-n">⚙</span>
+          <span className="sec-t">{tt("WIRTSCHAFTS-REGELN")}</span></div>
+        <div className="sec-b">
+          {!regelForm
+            ? <div className="uk-fakten" style={{ marginTop: 6 }}>
+                <span>🟢 {tt("Grün ab Marge")}: <b>{regeln.margeGruen + " %"}</b></span>
+                <span>🟠 {tt("Orange ab Marge")}: <b>{regeln.margeOrange + " %"}</b></span>
+                <span>📊 {tt("Qualitäts-Schwelle")}: <b>{regeln.qualitaetMin + " %"}</b></span>
+                <span>🗂 {tt("Verwaltungskosten")}: <b>{regeln.verwaltungMethode === "keine" ? tt("keine")
+                  : regeln.verwaltungMethode === "prozent_erloes" ? regeln.verwaltungWert + " % " + tt("vom Erlös")
+                    : regeln.verwaltungMethode === "je_schicht" ? euro(regeln.verwaltungWert) + " " + tt("je Schicht")
+                      : euro(regeln.verwaltungWert) + " " + tt("im Monat")}</b></span>
+                <button className="btn-ghost sm no-print" onClick={() => setRegelForm({ ...regeln })}>✏ {tt("Regeln ändern")}</button>
+              </div>
+            : <div className="fgrid no-print" style={{ marginTop: 8 }}>
+                <label>{tt("Grün ab Marge (%)")}
+                  <input className="inp" type="number" step="0.5" value={regelForm.margeGruen}
+                    onChange={(e) => setRegelForm({ ...regelForm, margeGruen: +e.target.value })} /></label>
+                <label>{tt("Orange ab Marge (%)")}
+                  <input className="inp" type="number" step="0.5" value={regelForm.margeOrange}
+                    onChange={(e) => setRegelForm({ ...regelForm, margeOrange: +e.target.value })} /></label>
+                <label>{tt("Qualitäts-Schwelle (%)")}
+                  <input className="inp" type="number" min="0" max="100" value={regelForm.qualitaetMin}
+                    onChange={(e) => setRegelForm({ ...regelForm, qualitaetMin: +e.target.value })} /></label>
+                <label>{tt("Verwaltungs-Methode")}
+                  <select className="inp" value={regelForm.verwaltungMethode}
+                    onChange={(e) => setRegelForm({ ...regelForm, verwaltungMethode: e.target.value })}>
+                    <option value="keine">{tt("keine")}</option>
+                    <option value="prozent_erloes">{tt("% vom Erlös")}</option>
+                    <option value="je_schicht">{tt("Betrag je Schicht")}</option>
+                    <option value="je_monat">{tt("Betrag im Monat")}</option>
+                  </select></label>
+                <label>{tt("Verwaltungs-Wert")}
+                  <input className="inp" type="number" step="0.5" min="0" value={regelForm.verwaltungWert}
+                    onChange={(e) => setRegelForm({ ...regelForm, verwaltungWert: +e.target.value })} /></label>
+                <div className="fakt">
+                  <button className="btn-ghost sm" onClick={() => setRegelForm(null)}>{tt("Abbrechen")}</button>
+                  <button className="btn-prim" style={{ width: "auto" }} onClick={regelnSpeichern}>{tt("Speichern")}</button>
+                </div>
+              </div>}
+        </div>
+      </section>
+    </div>
+  );
+}
+
+// ============================================================
+//  Le détail d'UNE Baustelle : §I Ursachen · §J/§K Entscheidungen ·
+//  §L Simulation. Tout part de la ligne déjà calculée — règle 19.
+// ============================================================
+function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur }) {
+  const [neuForm, setNeuForm] = useState(null);
+  const [massnahmen, setMassnahmen] = useState([]);
+  const [simForm, setSimForm] = useState({ label: "", betrag: "", art: "kosten" });
+
+  // §I — les causes : l'écart aux médianes des Baustellen comparables.
+  const ursachen = useMemo(() => {
+    const d = defizitAnalyse(row, alle);
+    return ursachenAusVergleich({ posten: (d && d.posten) || [],
+      erloesOffen: row.erloesOffen || 0,
+      erloesGruende: row.erloesOffen > 0 ? [tt("offene Forderungen")] : [] });
+  }, [row, alle]);
+
+  const meine = entscheidungen.filter((e) =>
+    String(e.baustelle).trim().toLowerCase() === String(row.baustelle).trim().toLowerCase());
+
+  // §L — la simulation, jamais le réel.
+  const sim = useMemo(() => massnahmen.length
+    ? simulation({ erloes: row.erloes, kosten: row.kosten, massnahmen,
+      datenQualitaet: row.qualitaet && row.qualitaet.prozent, regeln })
+    : null, [row, massnahmen, regeln]);
+
+  const vorschlagen = async () => {
+    try {
+      await entscheidungRepository.vorschlagen({ ...neuForm, baustelle: row.baustelle }, akteur);
+      setNeuForm(null);
+      toast && toast(tt("Entscheidung vorgeschlagen ✓ — der Verantwortliche ist informiert"));
+    } catch (e) { toast && toast(e.message, "err"); }
+  };
+  const statusWechsel = async (e, status) => {
+    try {
+      const notiz = status === "Abgelehnt" ? prompt(tt("Grund der Ablehnung? (Pflicht)")) : null;
+      if (status === "Abgelehnt" && notiz == null) return;
+      await entscheidungRepository.statusSetzen(e.id, status, akteur, notiz);
+      toast && toast(tt("Status gesetzt ✓"));
+    } catch (err) { toast && toast(err.message, "err"); }
+  };
+  const wirkung = async (e) => {
+    const w = prompt(tt("Erreichte Ersparnis/Mehrerlös in € (nach Messzeitraum)?"));
+    if (w == null || !(+w >= 0)) return;
+    try {
+      const fertig = await entscheidungRepository.wirkungErfassen(e.id, +w, akteur, null);
+      toast && toast(tt(fertig.status) + (fertig.wirkung.quote != null ? ` — ${fertig.wirkung.quote} % ${tt("vom Plan")}` : ""));
+    } catch (err) { toast && toast(err.message, "err"); }
+  };
+
+  return (
+    <>
+      {/* ---------- §I : Ursachen ---------- */}
+      <section className="sec">
+        <div className="sec-h"><span className="sec-n">🔍</span>
+          <span className="sec-t">{tt("URSACHEN")} — {row.baustelle}</span>
+          <span className="grow" />
+          <span className="wchip slate" title={(row.qualitaet.fehlend || []).join(" · ") || tt("nichts fehlt")}>
+            {tt("Datenqualität")}: {row.qualitaet.prozent} %</span>
+        </div>
+        <div className="sec-b">
+          {ursachen.map((u, i) => (
+            <div key={i} className="drow">
+              <span className={"wchip " + (u.rang === "hauptursache" ? "red" : "amber")}>
+                {u.rang === "hauptursache" ? tt("Hauptursache") : tt("Nebenursache")}</span>
+              <span className="grow">{u.text}
+                {u.art === "strukturell" && <span className="fns"> · {tt("strukturell")}</span>}
+                {u.unsicher && <span className="fns"> · {tt("Daten unsicher")}</span>}</span>
+            </div>))}
+          {!ursachen.length && <div className="hint">{tt("Keine Auffälligkeit gegen vergleichbare Baustellen.")}</div>}
+        </div>
+      </section>
+
+      {/* ---------- §J/§K : Entscheidungscenter ---------- */}
+      <section className="sec">
+        <div className="sec-h"><span className="sec-n">✅</span>
+          <span className="sec-t">{tt("ENTSCHEIDUNGSCENTER")} ({meine.length})</span>
+          <span className="grow" />
+          <button className="btn-ghost sm no-print" onClick={() => setNeuForm({ problem: "", massnahme: "",
+            verantwortlich: "", bereich: "lohn", potenzialKosten: "", potenzialErloes: "", frist: "" })}>
+            + {tt("Entscheidung vorschlagen")}</button>
+        </div>
+        <div className="sec-b">
+          {meine.map((e) => (
+            <div key={e.id} className="uk-karte">
+              <div className="uk-kopf">
+                <b className="uk-name">{e.massnahme}</b>
+                <span className={"wchip " + (e.status === "Wirkung bestätigt" ? "green"
+                  : e.status === "Ohne Wirkung" || e.status === "Abgelehnt" ? "red" : "blue")}>{tt(e.status)}</span>
+                {(+e.potenzialKosten > 0 || +e.potenzialErloes > 0) &&
+                  <span className="wchip green">{tt("Potenzial")}: {euro((+e.potenzialKosten || 0) + (+e.potenzialErloes || 0))}</span>}
+                {e.erreicht != null && <span className="wchip slate">{tt("erreicht")}: {euro(e.erreicht)}</span>}
+              </div>
+              <div className="uk-fakten">
+                <span>❗ {e.problem}</span>
+                <span>👤 {e.verantwortlich}</span>
+                {e.frist && <span>📅 {e.frist}</span>}
+                <span>🧩 {e.bereich}</span>
+              </div>
+              <div className="uk-akt no-print">
+                {["In Prüfung", "Entschieden", "In Umsetzung", "Umgesetzt"].includes(nextStatus(e.status)) &&
+                  <button className="btn-ghost sm" onClick={() => statusWechsel(e, nextStatus(e.status))}>
+                    → {tt(nextStatus(e.status))}</button>}
+                {!["Abgelehnt", "Wirkung bestätigt", "Ohne Wirkung"].includes(e.status) && <>
+                  {["In Umsetzung", "Umgesetzt"].includes(e.status) &&
+                    <button className="btn-ghost sm" onClick={() => wirkung(e)}>📏 {tt("Wirkung erfassen")}</button>}
+                  <button className="btn-ghost sm" onClick={() => statusWechsel(e, "Abgelehnt")}>✗ {tt("Ablehnen (mit Grund)")}</button>
+                </>}
+              </div>
+            </div>))}
+          {!meine.length && <div className="hint">{tt("Noch keine Entscheidung — bei Rot ist eine Pflicht (Regel 13).")}</div>}
+
+          {neuForm &&
+            <div className="fgrid no-print" style={{ marginTop: 8 }}>
+              <label className="f2">{tt("Problem")}
+                <input className="inp" value={neuForm.problem} onChange={(e) => setNeuForm({ ...neuForm, problem: e.target.value })} /></label>
+              <label className="f2">{tt("Entscheidung / Maßnahme")}
+                <input className="inp" value={neuForm.massnahme} onChange={(e) => setNeuForm({ ...neuForm, massnahme: e.target.value })} /></label>
+              <label>{tt("Verantwortlich (Pflicht)")}
+                <input className="inp" value={neuForm.verantwortlich} onChange={(e) => setNeuForm({ ...neuForm, verantwortlich: e.target.value })} /></label>
+              <label>{tt("Bereich")}
+                <select className="inp" value={neuForm.bereich} onChange={(e) => setNeuForm({ ...neuForm, bereich: e.target.value })}>
+                  {["lohn", "kraftstoff", "fuhrpark", "unterkunft", "material", "erloes", "sonstiges"].map((b) =>
+                    <option key={b} value={b}>{b}</option>)}
+                </select></label>
+              <label>{tt("Ersparnis-Potenzial €/Monat")}
+                <input className="inp" type="number" value={neuForm.potenzialKosten}
+                  onChange={(e) => setNeuForm({ ...neuForm, potenzialKosten: e.target.value })} /></label>
+              <label>{tt("Mehrerlös-Potenzial €")}
+                <input className="inp" type="number" value={neuForm.potenzialErloes}
+                  onChange={(e) => setNeuForm({ ...neuForm, potenzialErloes: e.target.value })} /></label>
+              <label>{tt("Frist")}
+                <input className="inp" type="date" value={neuForm.frist}
+                  onChange={(e) => setNeuForm({ ...neuForm, frist: e.target.value })} /></label>
+              <div className="fakt">
+                <button className="btn-ghost sm" onClick={() => setNeuForm(null)}>{tt("Abbrechen")}</button>
+                <button className="btn-prim" style={{ width: "auto" }} onClick={vorschlagen}>{tt("Vorschlagen")}</button>
+              </div>
+            </div>}
+        </div>
+      </section>
+
+      {/* ---------- §L : Simulation ---------- */}
+      <section className="sec">
+        <div className="sec-h"><span className="sec-n">🧪</span>
+          <span className="sec-t">{tt("SIMULATION")} — {tt("ändert NIE die echten Daten")}</span></div>
+        <div className="sec-b">
+          <div className="uk-akt no-print" style={{ flexWrap: "wrap" }}>
+            <input className="inp" style={{ width: 220 }} placeholder={tt("Maßnahme (z. B. ein Fahrzeug weniger)")}
+              value={simForm.label} onChange={(e) => setSimForm({ ...simForm, label: e.target.value })} />
+            <input className="inp" style={{ width: 110 }} type="number" placeholder="€"
+              value={simForm.betrag} onChange={(e) => setSimForm({ ...simForm, betrag: e.target.value })} />
+            <select className="inp" style={{ width: "auto" }} value={simForm.art}
+              onChange={(e) => setSimForm({ ...simForm, art: e.target.value })}>
+              <option value="kosten">{tt("Ersparnis (Kosten −)")}</option>
+              <option value="erloes">{tt("Mehrerlös (+)")}</option>
+            </select>
+            <button className="btn-ghost sm" onClick={() => {
+              if (!simForm.label.trim() || !(+simForm.betrag > 0)) return;
+              setMassnahmen([...massnahmen, simForm.art === "kosten"
+                ? { label: simForm.label, kostenDelta: -Math.abs(+simForm.betrag) }
+                : { label: simForm.label, erloesDelta: Math.abs(+simForm.betrag) }]);
+              setSimForm({ label: "", betrag: "", art: simForm.art });
+            }}>+ {tt("hinzufügen")}</button>
+            {massnahmen.length > 0 &&
+              <button className="btn-ghost sm" onClick={() => setMassnahmen([])}>{tt("zurücksetzen")}</button>}
+          </div>
+          {sim && <>
+            <div className="uk-fakten" style={{ marginTop: 8 }}>
+              <span>{tt("vorher")}: <b>{euro(sim.vorher.ergebnis)}</b> ({sim.vorher.marge == null ? "—" : sim.vorher.marge + " %"})</span>
+              <span>→ {tt("nachher")}: <b>{euro(sim.nachher.ergebnis)}</b> ({sim.nachher.marge == null ? "—" : sim.nachher.marge + " %"})</span>
+              <span className="wchip" style={{ background: STATUS_FARBE[sim.nachher.status], color: "#fff" }}>{tt(STATUS_WORT[sim.nachher.status])}</span>
+            </div>
+            {sim.schritte.map((s, i) => (
+              <div key={i} className="drow">
+                <span className="wchip slate">{i + 1}</span>
+                <span className="grow">{s.label} → {euro(s.ergebnis)} · {s.marge == null ? "—" : s.marge + " %"} · {tt(STATUS_WORT[s.status])}</span>
+              </div>))}
+          </>}
+          {!sim && <div className="hint" style={{ marginTop: 6 }}>{tt("Maßnahmen hinzufügen — die Simulation rechnet sofort, gespeichert wird nichts.")}</div>}
+        </div>
+      </section>
+    </>
+  );
+}
+
+/** Le pas suivant du cycle §K — l'écran ne propose que l'ordre naturel. */
+function nextStatus(status) {
+  const folge = { "Vorgeschlagen": "In Prüfung", "In Prüfung": "Entschieden",
+    "Entschieden": "In Umsetzung", "In Umsetzung": "Umgesetzt" };
+  return folge[status] || "";
+}

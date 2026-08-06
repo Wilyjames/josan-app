@@ -61,6 +61,8 @@ export const ZUSATZ_BACKUP_KEYS = [
   // …et celles du module Fahrgemeinschaft.
   "state:fahrgemeinschaft_vorschlaege", "state:fahrgemeinschaften",
   "state:fahrgemeinschaft_regeln", "state:fahrgemeinschaft_probleme",
+  // Konzept Statistik 07.08 : décisions suivies (§K) et seuils réglables (§H).
+  "state:statistik_entscheidungen", "state:statistik_wirtschaftregeln",
   "state:projekte", "state:nachtraege", "state:kundenkataloge",
 ];
 

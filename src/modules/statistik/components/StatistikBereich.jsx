@@ -32,6 +32,7 @@ import {
 import { ausgangNummern } from "../../ln/rechnung.js";
 // Le panneau où l'on règle comment chaque coût agit (Wortlaut 25.07, 26-27).
 import KostenInventar from "./KostenInventar.jsx";
+import WirtschaftCockpit from "./WirtschaftCockpit.jsx";
 // Export premium (gabarit unique navy/or — PLAN-V2 §11)
 import { neuesDokument, kpiBlock, tabelleBlock, textBlock } from "../../../lib/export/dokument.js";
 import { erzeugePremiumPdf } from "../../../lib/export/pdf.js";
@@ -920,7 +921,12 @@ export default function StatistikBereich({ view, data, fin, setFin, fuelwk, rech
     <KostenInventar st={st} toast={toast} />
     <ZuordnungTab st={st} data={data} toast={toast} drole={drole} />
   </>);
-  if (view === "rentab")    return <RentabilitaetTab ctx={ctx} goto={goto} />;
+  // Konzept 07.08 §M : le tableau de pilotage COIFFE la rentabilité —
+  // rouges d'abord, Ursachen/Entscheidungen/Simulation par Baustelle.
+  if (view === "rentab")    return (<>
+    <WirtschaftCockpit ctx={ctx} />
+    <RentabilitaetTab ctx={ctx} goto={goto} />
+  </>);
   if (view === "statkosten") return <KostenTab st={st} data={data} toast={toast} />;
   if (view === "defizit")   return <DefizitTab ctx={ctx} />;
   return <RentabilitaetTab ctx={ctx} goto={goto} />;
