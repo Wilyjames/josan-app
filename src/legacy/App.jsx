@@ -4054,19 +4054,27 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
   const toggleAb=(name)=>{const id=maByName(sd,name)?.id||name;
     setLohnAb({...lohnAb,[mk]:{...abM,[id]:abM[id]?null:new Date().toISOString()}});};
   const csv=()=>{const esc=(x)=>'"'+String(x??"").replace(/"/g,'""')+'"';
-    let out="Mitarbeiter;Einsaetze;NettoStunden;Grundlohn;Zuschlaege;Brutto;Abgerechnet\n";
+    // AUDIT 06.08 (JOSAN-P1-018) — la Steuerklasse MANQUAIT ici. Le n°102 exige
+    // qu'elle sorte dans l'export DATEV ET dans le CSV mensuel ; la correction
+    // n'avait été portée que dans src/modules/lohn/logic.js. Ce menu-ci garde
+    // ses exports d'origine et produit le MÊME nom de fichier : le
+    // Steuerberater pouvait recevoir deux fichiers homonymes, l'un avec la
+    // classe d'imposition, l'autre sans — sans moyen de les distinguer.
+    let out="Mitarbeiter;Steuerklasse;Einsaetze;NettoStunden;Grundlohn;Zuschlaege;Brutto;Abgerechnet\n";
     Object.entries(rows).sort((a,b)=>a[0].localeCompare(b[0])).forEach(([n,v])=>{
-      const id=maByName(sd,n)?.id||n;
-      out+=[esc(n),v.count,(v.net/60).toFixed(2),v.grund.toFixed(2),v.zu.toFixed(2),v.brutto.toFixed(2),abM[id]?"ja":"nein"].join(";")+"\n";});
+      const ma=maByName(sd,n);const id=(ma&&ma.id)||n;
+      out+=[esc(n),esc((ma&&ma.steuerklasse)||""),v.count,(v.net/60).toFixed(2),v.grund.toFixed(2),v.zu.toFixed(2),v.brutto.toFixed(2),abM[id]?"ja":"nein"].join(";")+"\n";});
     downloadText(`Josan_Lohn_${mk}.csv`,out,"text/csv");toast(tt("Lohn-CSV exportiert"));};
   const datev=()=>{const esc=(x)=>String(x??"").replace(/[;\n"]/g," ").trim();
     const laMap={};let laNext=8100;const laFor=(nm)=>{if(!laMap[nm])laMap[nm]=laNext++;return laMap[nm];};
-    let out="Personalnummer;Name;Monat;Lohnart;Bezeichnung;Stunden;Betrag\n";
+    // JOSAN-P1-018 : même colonne, même place que `csvDatev` du module.
+    let out="Personalnummer;Name;Steuerklasse;Monat;Lohnart;Bezeichnung;Stunden;Betrag\n";
     Object.entries(rows).sort((a,b)=>a[0].localeCompare(b[0])).forEach(([n,v])=>{
-      const ma=maByName(sd,n);const pnr=(ma&&(ma.personalnr||ma.id))||n;let hSum=0;const zAgg={};
+      const ma=maByName(sd,n);const pnr=(ma&&(ma.personalnr||ma.id))||n;
+      const stkl=esc((ma&&ma.steuerklasse)||"");let hSum=0;const zAgg={};
       v.rows.forEach(r=>{hSum+=r.net;(r.L.zu.list||[]).forEach(z=>{zAgg[z.name]=zAgg[z.name]||{h:0,eur:0};zAgg[z.name].h+=z.h;zAgg[z.name].eur+=z.eur;});});
-      out+=[esc(pnr),esc(n),mk,1000,"Grundlohn",(hSum/60).toFixed(2),v.grund.toFixed(2)].join(";")+"\n";
-      Object.entries(zAgg).forEach(([zn,zv])=>{out+=[esc(pnr),esc(n),mk,laFor(zn),esc(zn),zv.h.toFixed(2),zv.eur.toFixed(2)].join(";")+"\n";});});
+      out+=[esc(pnr),esc(n),stkl,mk,1000,"Grundlohn",(hSum/60).toFixed(2),v.grund.toFixed(2)].join(";")+"\n";
+      Object.entries(zAgg).forEach(([zn,zv])=>{out+=[esc(pnr),esc(n),stkl,mk,laFor(zn),esc(zn),zv.h.toFixed(2),zv.eur.toFixed(2)].join(";")+"\n";});});
     downloadText("Josan_DATEV_Lohn_"+mk+".csv",out,"text/csv");toast(tt("DATEV-Export erstellt"));};
   // MA-Verlauf: Wochen + Monat des gewählten MA
   const maAll=all.filter(e=>e.name===selMa);
