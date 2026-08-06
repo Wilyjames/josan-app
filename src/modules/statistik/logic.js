@@ -464,7 +464,17 @@ export function verteileKostenPositionen({ bs, kostenPositionen = [], decisions 
         }
       }
       // Clé de répartition : umsatzanteil si demandé, sinon pro_kopf_tag (global).
-      const umsatz = kp.verteilungsregel === "umsatzanteil";
+      // AUDIT 06.08 (JOSAN-P1-024) — on lisait `kp.verteilungsregel`, le champ
+      // BRUT de la position. Or la règle effective se calcule par `wirkungFuer`
+      // et suit une priorité : ce qui est écrit sur la position > LE MODÈLE DE
+      // LA CATÉGORIE > le standard. Les positions dérivées (Fuhrpark, Material,
+      // Kraftstoff…) ne portent aucun `verteilungsregel` propre, ou portent
+      // « pro_kopf_tag » en dur — le réglage « Pauschal auf alle Baustellen
+      // (nach Umsatz) » du Kosten-Inventar ne les atteignait donc JAMAIS.
+      // Le panneau du Wortlaut (n°26/27) affichait un choix qui ne changeait
+      // rien : un chantier de 20 jours à 10 000 € et un de 5 jours à 40 000 €
+      // se partageaient une panne au prorata des JOURS, jamais du chiffre.
+      const umsatz = wirkungFuer(kp, modell) === "pauschal_umsatz";
       if (umsatz) pauschalUmsatzCt += betragCt; else pauschalTageCt += betragCt;
       pauschalItems.push({ id: kp.id, betrag: eur2(betragCt), label: kostenPositionLabel(kp), schluessel: umsatz ? "umsatzanteil" : "pro_kopf_tag" });
       continue;

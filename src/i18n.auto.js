@@ -1,6 +1,7 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Die Schicht ist vorbei — nachtraeglich bestaetigt nur die Einsatzleitung.": "La Schicht est terminee — seule la direction des operations peut confirmer apres coup.",
     "Schicht(en) ohne LN in ANDEREN Wochen — sie warnen weiter beim Mitarbeiter, auch wenn diese Woche vollständig ist.": "Schicht(en) sans LN dans D'AUTRES semaines — elles continuent d'alerter le Mitarbeiter, meme si cette semaine est complete.",
     "nicht mehr planbar": "n'est plus planifiable",
     "Dokument ABGELAUFEN": "Document EXPIRE",
@@ -3114,6 +3115,7 @@ export default {
     "#2F6B33": "#2F6B33"
   },
   "en": {
+    "Die Schicht ist vorbei — nachtraeglich bestaetigt nur die Einsatzleitung.": "The shift is over — only the operations management can confirm retroactively.",
     "Schicht(en) ohne LN in ANDEREN Wochen — sie warnen weiter beim Mitarbeiter, auch wenn diese Woche vollständig ist.": "shift(s) without a performance record in OTHER weeks — they keep warning the employee even if this week is complete.",
     "nicht mehr planbar": "no longer schedulable",
     "Dokument ABGELAUFEN": "Document EXPIRED",
@@ -6227,6 +6229,7 @@ export default {
     "problem": "problem"
   },
   "tr": {
+    "Die Schicht ist vorbei — nachtraeglich bestaetigt nur die Einsatzleitung.": "Vardiya sona erdi — geriye donuk onayi yalnizca operasyon yonetimi verebilir.",
     "Schicht(en) ohne LN in ANDEREN Wochen — sie warnen weiter beim Mitarbeiter, auch wenn diese Woche vollständig ist.": "BASKA haftalarda LN'siz vardiya(lar) — bu hafta tamam olsa bile calisani uyarmaya devam ederler.",
     "nicht mehr planbar": "artik planlanamaz",
     "Dokument ABGELAUFEN": "Belge SURESI DOLDU",
@@ -9340,6 +9343,7 @@ export default {
     "#2F6B33": "#2F6B33"
   },
   "pl": {
+    "Die Schicht ist vorbei — nachtraeglich bestaetigt nur die Einsatzleitung.": "Zmiana sie zakonczyla — potwierdzenie wsteczne nalezy wylacznie do kierownictwa.",
     "Schicht(en) ohne LN in ANDEREN Wochen — sie warnen weiter beim Mitarbeiter, auch wenn diese Woche vollständig ist.": "Zmiany bez LN w INNYCH tygodniach — nadal ostrzegaja pracownika, nawet jesli ten tydzien jest kompletny.",
     "nicht mehr planbar": "nie mozna juz planowac",
     "Dokument ABGELAUFEN": "Dokument WYGASL",
@@ -12453,6 +12457,7 @@ export default {
     "#2F6B33": "#2F6B33"
   },
   "ro": {
+    "Die Schicht ist vorbei — nachtraeglich bestaetigt nur die Einsatzleitung.": "Tura s-a incheiat — doar conducerea operationala poate confirma retroactiv.",
     "Schicht(en) ohne LN in ANDEREN Wochen — sie warnen weiter beim Mitarbeiter, auch wenn diese Woche vollständig ist.": "Ture fara LN in ALTE saptamani — continua sa avertizeze angajatul, chiar daca aceasta saptamana e completa.",
     "nicht mehr planbar": "nu mai poate fi planificat",
     "Dokument ABGELAUFEN": "Document EXPIRAT",

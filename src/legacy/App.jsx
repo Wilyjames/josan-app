@@ -40,7 +40,7 @@ import { NotificationBell, PushOptIn } from "../modules/notifications/index.js";
 import { notificationsRepository, seedeDemoNotifications } from "../modules/notifications/repository.js";
 import { stornoNotifikationen, materialGeplantNotif, istStornoStatus, schichtZuweisungNotif, schichtAenderungNotif, baustelleGeloeschtNotif } from "../modules/notifications/ereignisse.js";
 import { sicheresZiel } from "../modules/notifications/logic.js";
-import { useBestaetigung, useUnbestaetigt, SchichtBestaetigung, GanzeWocheLeiste, UnbestaetigtBoard, seedeDemoBestaetigung, bestaetigungRepository, sKey as bstKey, schnappschuss as bstSchnappschuss, alleSchichtenVon as bstAlleSchichten } from "../modules/bestaetigung/index.js";
+import { useBestaetigung, useUnbestaetigt, SchichtBestaetigung, GanzeWocheLeiste, UnbestaetigtBoard, seedeDemoBestaetigung, bestaetigungRepository, sKey as bstKey, schnappschuss as bstSchnappschuss, alleSchichtenVon as bstAlleSchichten, selbstAntwortErlaubt } from "../modules/bestaetigung/index.js";
 import { rueckRepository } from "../modules/bestaetigung/repository.js";
 import { MitAutoRecap, useLeitstand, useLeitstandBadge, seedeDemoKraftstoff, wocheDynamisch, besondereFahrten, schichtTag, FUELREQ_KEY, kraftstoffProBaustelle, baustellenkaesten, pauschalKraftstoff, fuelPrognose, KraftstoffWaechter, belegFehlt } from "../modules/kraftstoff/index.js";
 // n°110 : le gros Warnung du Mitarbeiters — SES LN manquants (Sakra/BÜP).
@@ -5257,6 +5257,17 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
               const w=idx>=0?data.weeks[idx]:null;
               const e=w?weekEinsaetze(w).find(x=>x.block===z.block&&x.tag===z.tag&&x.name===name):null;
               if(!e){toast(tt("Diese Schicht steht nicht mehr im Plan."),"err");return false;}
+              // AUDIT 06.08 (JOSAN-P1-023) — le Cahier §2 : « apres la fin de la
+              // Schicht, le Mitarbeiter ne peut plus la confirmer lui-meme ;
+              // seule l'Einsatzleitung peut faire une confirmation retroactive ».
+              // La regle vit dans `selbstAntwortErlaubt` et n'etait appliquee QUE
+              // dans le hook (bestaetigung/hooks.js:58). Cette cloche-ci appelle
+              // le repository DIRECTEMENT : elle court-circuitait le verrou, et le
+              // salarie pouvait confirmer trois jours apres coup une Schicht qu'il
+              // n'avait peut-etre pas faite. Meme famille que le n°75.
+              if(!selbstAntwortErlaubt(e,w.monday)){
+                toast(tt("Die Schicht ist vorbei — nachtraeglich bestaetigt nur die Einsatzleitung."),"err");
+                return false;}
               const grund=kind==="ablehnen"?(window.prompt(tt("Grund der Ablehnung (optional)"))||null):null;
               await bestaetigungRepository.antwort({tag:w.tag,name:e.name,monday:w.monday,
                 schichtKey:bstKey(e),status:kind==="ablehnen"?"abgelehnt":"bestaetigt",grund,
