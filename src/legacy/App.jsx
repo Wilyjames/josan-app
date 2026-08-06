@@ -1764,7 +1764,16 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     if(p<0){toast(tt("Kein vorheriger Tag mit Team in dieser Baustelle."),"warn");return;}
     let namen=[];
     // Bloc 9 : le Vorschlag ne propose pas un MA bloqué par ses documents.
-    mut(w=>{namen=teamVomVortagAnwenden(w.blocks[bi],p,d,{darfName:(n,fn)=>!planbarGrund(n,fn)});});
+    // AUDIT 06.08 (JOSAN-P1-017) — il ne lisait QUE cette règle-là. La saisie
+    // manuelle (`setP`, l. 2019) vérifie DEUX verrous : `planbarGrund` pour les
+    // documents ET `absenzGrund` pour les absences approuvées (Urlaub, Krank,
+    // Schulung, « nicht verfügbar »). « Team vom Vortag » écrit directement
+    // par `mut`, en contournant `setP` — il replanifiait donc un Mitarbeiter
+    // EN CONGÉ APPROUVÉ et lui envoyait « Neue Schicht zugewiesen » par-dessus.
+    // Une règle appliquée à un endroit, ignorée à l'autre : même famille que
+    // le n°75. Les deux verrous, maintenant, aux deux endroits.
+    mut(w=>{namen=teamVomVortagAnwenden(w.blocks[bi],p,d,
+      {darfName:(n,fn)=>!planbarGrund(n,fn)&&!absenzGrund(n,d)});});
     namen.forEach(nm=>{const id=maByName(data.stammdaten,nm)?.id;if(!id)return;
       const key=`${week.tag}:${bi}:${d}:${id}`;
       if(zuweisNotifiziert.current.has(key))return;
