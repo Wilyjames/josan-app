@@ -55,9 +55,12 @@ export const ZUSATZ_BACKUP_KEYS = [
   "state:lnklaerung", "state:lnanfragen", "state:buero", "state:nachweis",
   "state:buerokonfig", "state:bueroabschluss", "state:lohnklaerung",
   "state:fahrgemeinschaft", "state:unterkunft",
-  // Konzept 07.08 : les quatre clés sœurs du module Unterkunft.
+  // Konzept 07.08 : les quatre clés sœurs du module Unterkunft…
   "state:unterkunft_zuordnungen", "state:unterkunft_vertraege",
   "state:unterkunft_zahlungen", "state:unterkunft_regeln",
+  // …et celles du module Fahrgemeinschaft.
+  "state:fahrgemeinschaft_vorschlaege", "state:fahrgemeinschaften",
+  "state:fahrgemeinschaft_regeln", "state:fahrgemeinschaft_probleme",
   "state:projekte", "state:nachtraege", "state:kundenkataloge",
 ];
 

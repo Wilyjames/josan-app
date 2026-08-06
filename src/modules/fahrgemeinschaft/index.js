@@ -1,7 +1,17 @@
-// Fahrgemeinschaft (cahier §9, Bloc 3.2) — façade du module.
-export { fahrgemeinschaftRepository, FAHRG_KEY, FAHRG_QK } from "./repository.js";
+// Fahrgemeinschaft (cahier §9, Bloc 3.2 + Konzept 07.08) — façade du module.
+export {
+  fahrgemeinschaftRepository, FAHRG_KEY, FAHRG_QK,
+  fgVorschlagRepository, FAHRG_VORSCHLAG_KEY,
+  fahrgemeinschaftenRepository, FAHRGN_KEY,
+  fgRegelnRepository, FAHRG_REGELN_KEY,
+  fgProblemRepository, FAHRG_PROBLEM_KEY,
+} from "./repository.js";
 export {
   freiePlaetze, ueberbelegt, fahrtenNach, maFahrtAm, doppelFahrer,
   zusammenlegungsVorschlaege, leerfahrten, fahrtFehler,
+  FG_STATUS, FG_REGELN_STANDARD, fgRegelnMitStandard,
+  startpunktVon, umwegKm, ersparnisRechnen, scoreRechnen, fgAnalyse,
+  fgAktualitaet, fgWirksam, kraftstoffKonflikte, maFgStatusAm,
+  fgStatistik, fgFehler,
 } from "./logic.js";
 export { default as FahrgemeinschaftBereich } from "./components/FahrgemeinschaftBereich.jsx";

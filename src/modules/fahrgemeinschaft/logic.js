@@ -162,7 +162,7 @@ import { naehe, plzVon, ortVon } from "../../lib/geo.js";
 // reconnue : l'écran affirmait « niemand hat ein Auto » pendant que trois
 // personnes en avaient une. On lit desormais par la fonction du Fuhrpark, qui
 // respecte en outre les PERIODES von/bis au lieu de la seule periode ouverte.
-import { fahrzeugFuerMitarbeiterAm } from "../fuhrpark/logic.js";
+import { fahrzeugFuerMitarbeiterAm, fuehrerscheinStatus } from "../fuhrpark/logic.js";
 
 const minutenVon = (hhmm) => {
   const m = String(hhmm || "").match(/^(\d{1,2})[:.](\d{2})/);
@@ -170,7 +170,10 @@ const minutenVon = (hhmm) => {
 };
 
 export function planVorschlaege({ weeks = [], datumIso, mitarbeiter = [],
-  fuehrerscheine = {}, zuordnungen = [], baustellenAdr = {}, fahrten = [] } = {}) {
+  fuehrerscheine = {}, zuordnungen = [], baustellenAdr = {}, fahrten = [],
+  unterkuenfte = [], zeitfenster = 60 } = {}) {
+  // §5C aussi ici : l'Unterkunft active remplace le domicile comme départ.
+  const startVonEff = (m, name) => startpunktVon({ ma: m, name, datum: datumIso, unterkuenfte }).adresse;
   if (!datumIso) return [];
   const maVon = new Map((mitarbeiter || []).map((m) => [norm(m.name), m]));
   // 1 · les Einsätze du jour (non stornierts)
@@ -218,10 +221,12 @@ export function planVorschlaege({ weeks = [], datumIso, mitarbeiter = [],
         baustellen.some((bs) => norm(f.baustelle) === norm(bs)));
       if (schon) { grappe = []; return; }
       const erster = maVon.get(norm(personen[0].e.name));
+      const ersterStart = erster ? startVonEff(erster, personen[0].e.name) : "";
       const mitglieder = personen.map(({ e }) => {
         const m = maVon.get(norm(e.name));
-        const z = (m && m.start && erster && erster.start) ? naehe(m.start, erster.start) : { stufe: null };
-        return { name: e.name, maId: (m && m.id) || null, start: (m && m.start) || "",
+        const eigenStart = m ? startVonEff(m, e.name) : "";
+        const z = (eigenStart && ersterStart) ? naehe(eigenStart, ersterStart) : { stufe: null };
+        return { name: e.name, maId: (m && m.id) || null, start: eigenStart,
           zone: z.stufe, von: e.von || "", bis: e.bis || "", baustelle: e.baustelle };
       });
       const fahrer = mitglieder.map((p) => {
@@ -240,7 +245,7 @@ export function planVorschlaege({ weeks = [], datumIso, mitarbeiter = [],
     for (const x of sortiert) {
       if (!grappe.length) { grappe.push(x); continue; }
       const letzte = grappe[grappe.length - 1];
-      if (x.min != null && letzte.min != null && x.min - letzte.min <= 60) grappe.push(x);
+      if (x.min != null && letzte.min != null && x.min - letzte.min <= (+zeitfenster || 60)) grappe.push(x);
       else { abschliessen(); grappe.push(x); }
     }
     abschliessen();
@@ -465,4 +470,514 @@ export function baustellenMitBedarf({ weeks = [], datumIso } = {}) {
   return [...je.values()].map((x) => ({ baustelle: x.baustelle, anzahl: x.personen.size }))
     .filter((x) => x.anzahl >= 2)
     .sort((a, b) => b.anzahl - a.anzahl || a.baustelle.localeCompare(b.baustelle, "de"));
+}
+
+
+// ════════════════════════════════════════════════════════════
+//  KONZEPT 07.08 (docs/KONZEPT-FAHRGEMEINSCHAFT-2026-08-07.md).
+//
+//  « L'application analyse les données disponibles, propose les
+//    Fahrgemeinschaften les plus économiques, puis l'Einsatzleitung ou le
+//    Fuhrpark valide la proposition. » — jamais de création automatique
+//    définitive (règle 2), et l'algorithme EXPLIQUE pourquoi (règle 24).
+//
+//  Tout ici est PUR : les distances arrivent par une fonction `dist(a,b)`
+//  fournie par l'appelant (matrice géocodée en amont, hors de ce fichier).
+//  Sans distance connue, rien n'est inventé : l'économie reste null et la
+//  personne passe en « Adresse prüfen » (§5) — jamais une estimation
+//  trompeuse, jamais une exclusion silencieuse.
+// ════════════════════════════════════════════════════════════
+import { maUnterkunftAm } from "../unterkunft/logic.js";
+
+export const FG_STATUS = ["Vorschlag", "Bestätigt", "Abgelehnt", "Änderung erforderlich", "Problem", "Beendet"];
+
+/** §23 — les Regeln du module : réglées dans l'app, jamais codées en dur.
+ *  `zeitToleranzMin`   — écart d'heures de début encore compatible (§6.1)
+ *  `umwegMaxKm/Min`    — le détour au-delà duquel on ne propose plus (§6.6)
+ *  `startDistanzMaxKm` — distance max entre deux points de départ (§6.3)
+ *  `dienstZuerst`      — priorité aux véhicules de société (§23)
+ *  `verbrauchL100`     — consommation moyenne de repli (Kraftstoff affine)
+ *  `kraftstoffPreis`   — €/L de repli pour le montant estimé (§7)
+ *  `privatAutosErlaubt`— voitures privées déclarées utilisables (règle 11)
+ *  `minMitfahrer`      — en-dessous, un regroupement ne vaut pas la peine */
+export const FG_REGELN_STANDARD = {
+  zeitToleranzMin: 60, umwegMaxKm: 15, umwegMaxMin: 20, startDistanzMaxKm: 30,
+  dienstZuerst: true, verbrauchL100: 8.5, kraftstoffPreis: 1.8,
+  privatAutosErlaubt: true, minMitfahrer: 1,
+};
+export const fgRegelnMitStandard = (r) => ({ ...FG_REGELN_STANDARD, ...(r || {}) });
+
+const R1 = (x) => Math.round(x * 10) / 10;
+const R2 = (x) => Math.round(x * 100) / 100;
+
+// ------------------------------------------------------------
+//  §5C — LE POINT DE DÉPART RÉEL : l'Unterkunft active prime sur le
+//  domicile ; un départ MANUEL (Büro, Lager, point de rassemblement)
+//  prime sur tout, borné au jour concerné.
+// ------------------------------------------------------------
+export function startpunktVon({ ma, name, datum, unterkuenfte = [], manuell = null } = {}) {
+  if (manuell && String(manuell).trim())
+    return { adresse: String(manuell).trim(), quelle: "manuell" };
+  const uh = maUnterkunftAm(unterkuenfte, (ma && ma.id) || name, datum)
+    || (name ? maUnterkunftAm(unterkuenfte, name, datum) : null);
+  if (uh && uh.unterkunft && String(uh.unterkunft.adresse || "").trim())
+    return { adresse: uh.unterkunft.adresse, quelle: "unterkunft",
+      unterkunftId: uh.unterkunft.id, unterkunftName: uh.unterkunft.name };
+  const wohnort = (ma && ma.start) || "";
+  if (String(wohnort).trim()) return { adresse: wohnort, quelle: "wohnort" };
+  return { adresse: "", quelle: "unbekannt" };
+}
+
+// ------------------------------------------------------------
+//  §6.6 — LE DÉTOUR : ramasser B sur la route de A vers la Baustelle.
+//  umweg = dist(A→B) + dist(B→Ziel) − dist(A→Ziel). C'est aussi le test
+//  de DIRECTION (§6.3) : Bensheim n'est pas « sur la route » de
+//  Darmstadt→Frankfurt précisément parce que ce calcul le chiffre.
+// ------------------------------------------------------------
+export function umwegKm(dist, vonA, ueberB, nachZiel) {
+  const ab = dist(vonA, ueberB), bz = dist(ueberB, nachZiel), az = dist(vonA, nachZiel);
+  if (ab == null || bz == null || az == null) return null;
+  return R1(Math.max(0, ab + bz - az));
+}
+
+// ------------------------------------------------------------
+//  §7 — LES ÉCONOMIES : d'abord des ESTIMATIONS (règle 13), réelles
+//  seulement après confirmation du trajet (règle 14).
+// ------------------------------------------------------------
+export function ersparnisRechnen({ kmReferenz, kmFahrgemeinschaft, regeln } = {}) {
+  const R = fgRegelnMitStandard(regeln);
+  if (kmReferenz == null || kmFahrgemeinschaft == null)
+    return { kmReferenz: null, kmFahrgemeinschaft: null, kmErsparnis: null, liter: null, betrag: null };
+  const km = Math.max(0, kmReferenz - kmFahrgemeinschaft);
+  const liter = km * (+R.verbrauchL100 || 0) / 100;
+  return { kmReferenz: R1(kmReferenz), kmFahrgemeinschaft: R1(kmFahrgemeinschaft),
+    kmErsparnis: R1(km), liter: R1(liter), betrag: R2(liter * (+R.kraftstoffPreis || 0)) };
+}
+
+// ------------------------------------------------------------
+//  §8 — LE SCORE : chaque point porte son MOTIF (règle 24 : l'algorithme
+//  explique POURQUOI). Le score aide, il ne décide pas.
+// ------------------------------------------------------------
+export function scoreRechnen({ gleicheUnterkunft = false, gleicheZeit = false,
+  gleicheZone = false, umweg = null, regeln = null, dienstFahrzeug = false,
+  privatFahrzeug = false, auslastung = null } = {}) {
+  const R = fgRegelnMitStandard(regeln);
+  const punkte = [];
+  if (gleicheUnterkunft) punkte.push({ p: 40, grund: "gleiche Unterkunft" });
+  if (gleicheZeit) punkte.push({ p: 20, grund: "gleiche Anfangszeit" });
+  if (gleicheZone && !gleicheUnterkunft) punkte.push({ p: 15, grund: "gleiche Wohngegend" });
+  if (umweg != null) {
+    if (umweg <= R.umwegMaxKm / 3) punkte.push({ p: 20, grund: `kleiner Umweg (${umweg} km) — gleiche Richtung` });
+    else if (umweg <= R.umwegMaxKm) punkte.push({ p: 8, grund: `vertretbarer Umweg (${umweg} km)` });
+    else punkte.push({ p: -25, grund: `großer Umweg (${umweg} km)` });
+  }
+  if (dienstFahrzeug) punkte.push({ p: 12, grund: "Dienstfahrzeug schon verfügbar" });
+  else if (privatFahrzeug) punkte.push({ p: 6, grund: "Privatauto gemeldet" });
+  if (auslastung != null) {
+    if (auslastung >= 0.75) punkte.push({ p: 10, grund: "Kapazität gut genutzt" });
+    else if (auslastung < 0.4) punkte.push({ p: -5, grund: "Kapazität kaum genutzt" });
+  }
+  const summe = punkte.reduce((s, x) => s + x.p, 0);
+  const stufe = summe >= 60 ? "Sehr gut geeignet" : summe >= 35 ? "Gut geeignet"
+    : summe >= 15 ? "Möglich" : "Zu prüfen";
+  return { punkte, summe, stufe };
+}
+
+// ------------------------------------------------------------
+//  §6 — L'ANALYSE COMPLÈTE, une Baustelle + un jour à la fois.
+//
+//  Entrées : les personnes planifiées (l'appelant les tire du plan,
+//  Schichten stornierten déjà écartées — règle 15), les Mitarbeiter, les
+//  Unterkünfte (point de départ §5C), Führerscheine + Zuordnungen +
+//  fahrzeuge (Fuhrpark, §6.4), les Regeln, et `dist(a,b)` → km|null.
+//
+//  Sorties : des Vorschläge chiffrés et EXPLIQUÉS, plus TROIS listes qui
+//  ne cachent personne : adressePruefen (§5), bereitsUnterwegs, alleine.
+// ------------------------------------------------------------
+export function fgAnalyse({
+  datum, baustelle, baustellenAdr = "", eintraege = [], mitarbeiter = [],
+  unterkuenfte = [], fuehrerscheine = {}, zuordnungen = [], fahrzeuge = [],
+  fahrten = [], startManuell = {}, regeln = null, dist = () => null,
+  sperreFn = null,
+} = {}) {
+  const R = fgRegelnMitStandard(regeln);
+  const leer = { datum, baustelle: clean(baustelle), vorschlaege: [],
+    adressePruefen: [], bereitsUnterwegs: [], alleine: [], ohneFahrer: [] };
+  if (!datum || !clean(baustelle)) return leer;
+
+  const maVon = new Map((mitarbeiter || []).map((m) => [norm(m.name), m]));
+  const unterwegs = schonUnterwegs(fahrten, datum);
+
+  // ---- §6.2 : le point de départ RÉEL de chacun ----
+  const personen = [], adressePruefen = [], bereitsUnterwegs = [];
+  // Règle 15 : une Schicht STORNIERT ne produit rien — ni proposition, ni
+  // conducteur fantôme. Deux lignes pour la même personne : le début le plus
+  // TÔT fait foi (il décide de l'heure du départ, comme fahrgemeinschaftEmpfehlung).
+  const jePerson = new Map();
+  for (const e of eintraege) {
+    const n = norm(e && e.name);
+    if (!n || clean(e.status) === "Storniert") continue;
+    const alt_ = jePerson.get(n);
+    const min_ = minutenVon(e.von);
+    if (!alt_ || (min_ != null && (alt_.min == null || min_ < alt_.min)))
+      jePerson.set(n, { e, min: min_, unbestaetigt: alt_ ? (alt_.unbestaetigt || !!e.unbestaetigt) : !!e.unbestaetigt });
+    else if (e.unbestaetigt) alt_.unbestaetigt = true;
+  }
+  for (const { e, min, unbestaetigt } of jePerson.values()) {
+    const n = norm(e.name);
+    const m = maVon.get(n) || null;
+    const maId = (m && m.id) || null;
+    const start = startpunktVon({ ma: m, name: e.name, datum, unterkuenfte,
+      manuell: startManuell[maId || n] || null });
+    const person = { maId, name: e.name, von: e.von || "", bis: e.bis || "",
+      min, unbestaetigt: !!unbestaetigt, start: start.adresse, startQuelle: start.quelle,
+      unterkunftId: start.unterkunftId || null, unterkunftName: start.unterkunftName || null };
+    if ((maId && unterwegs.has(maId)) || unterwegs.has(n)) {
+      bereitsUnterwegs.push({ ...person, grund: "fährt an diesem Tag schon mit" });
+      continue;
+    }
+    if (start.quelle === "unbekannt") {
+      // §5 : PAS d'exclusion silencieuse — « Adresse prüfen », à décider.
+      adressePruefen.push({ ...person, grund: "keine Adresse hinterlegt — Adresse prüfen" });
+      continue;
+    }
+    personen.push(person);
+  }
+
+  // ---- §6.1 : grappes d'heures compatibles (tolérance réglable) ----
+  const sortiert = [...personen].sort((a, b) => (a.min ?? 9e9) - (b.min ?? 9e9));
+  const vorschlaege = [], alleine = [], ohneFahrer = [];
+  for (const gruppe of zeitGrappen(sortiert, +R.zeitToleranzMin || 60)) {
+    if (gruppe.length < 1 + (+R.minMitfahrer || 1)) {
+      for (const p of gruppe) alleine.push({ ...p, grund: "niemand fährt zur selben Zeit dorthin" });
+      continue;
+    }
+    // ---- §9 : priorité 1 — la MÊME UNTERKUNFT (§18), puis les zones ----
+    const toepfe = new Map();
+    for (const p of gruppe) {
+      const k = p.unterkunftId ? "uk:" + p.unterkunftId
+        : (wohnzone(p.start) || { schluessel: "?" }).schluessel;
+      if (!toepfe.has(k)) toepfe.set(k, []);
+      toepfe.get(k).push(p);
+    }
+    // §6.3 : rapprocher les pots compatibles — même région, OU départs à
+    // moins de `startDistanzMaxKm` l'un de l'autre quand la distance se sait.
+    const topfListe = [...toepfe.values()];
+    for (let i = 0; i < topfListe.length; i++) for (let j = topfListe.length - 1; j > i; j--) {
+      const a = topfListe[i][0], b = topfListe[j][0];
+      const za = wohnzone(a.start), zb = wohnzone(b.start);
+      const d = dist(a.start, b.start);
+      const nahGenug = d != null ? d <= (+R.startDistanzMaxKm || 30)
+        : !!(za && zb && za.region && za.region === zb.region);
+      if (nahGenug) { topfListe[i].push(...topfListe[j]); topfListe.splice(j, 1); }
+    }
+
+    for (const topf of topfListe) {
+      if (topf.length < 1 + (+R.minMitfahrer || 1)) {
+        for (const p of topf) alleine.push({ ...p, grund: "niemand aus derselben Gegend zur selben Zeit" });
+        continue;
+      }
+      // ---- §6.4 : les conducteurs possibles — permis VALIDE (règle 7),
+      //      véhicule roulant (TÜV/Werkstatt via la règle du Fuhrpark). ----
+      const kandidaten = [];
+      for (const p of topf) {
+        if (!p.maId) continue;
+        const fs = (fuehrerscheine || {})[p.maId] || null;
+        if (!fuehrerscheinStatus(fs).fahrbereit) continue;   // règle 7 — jamais sans permis valide
+        const dienstFzId = fahrzeugFuerMitarbeiterAm(zuordnungen, p.maId, datum);
+        const fz = dienstFzId ? (fahrzeuge || []).find((x) => x.id === dienstFzId) : null;
+        if (dienstFzId) {
+          const gesperrt = fz ? fahrzeugEinsatzFehler(fz, { sperre: sperreFn ? sperreFn(fz) : null }) : null;
+          if (!gesperrt) kandidaten.push({ person: p, art: "dienst", fahrzeugId: dienstFzId,
+            kennzeichen: fz ? fz.kennzeichen : null, plaetze: fz ? sitzplaetze(fz) : SITZE_STANDARD.auto,
+            verbrauch: fz && +fz.verbrauch > 0 ? +fz.verbrauch : null });
+        } else if (R.privatAutosErlaubt && fs && fs.privatAuto) {
+          kandidaten.push({ person: p, art: "privat", fahrzeugId: "privat", kennzeichen: null,
+            plaetze: +fs.privatAutoSitze > 0 ? Math.floor(+fs.privatAutoSitze) : SITZE_STANDARD.auto,
+            verbrauch: null });
+        }
+      }
+      if (!kandidaten.length) {
+        ohneFahrer.push({ datum, baustelle: clean(baustelle),
+          mitglieder: topf.map(({ maId, name, start, startQuelle, von }) => ({ maId, name, start, startQuelle, von })),
+          grund: "niemand in dieser Gruppe hat ein nutzbares Fahrzeug" });
+        continue;
+      }
+      // §23 : priorité de véhicule réglable ; à art égale, la plus grande capacité.
+      kandidaten.sort((a, b) => {
+        if (R.dienstZuerst && a.art !== b.art) return a.art === "dienst" ? -1 : 1;
+        return b.plaetze - a.plaetze;
+      });
+
+      // ---- §6.5 : répartir — autant de voitures que la capacité l'exige.
+      //  Un passager « trop loin » pour CE conducteur reste candidat pour la
+      //  voiture SUIVANTE (peut-être conduite depuis sa propre zone) — il ne
+      //  tombe en « alleine » que quand plus aucun conducteur ne reste.
+      //  Terminaison : chaque tour retire au moins son conducteur.
+      let restliste = [...topf];
+      let fahrzeugNr = 0;
+      while (restliste.length) {
+        const kand = kandidaten.find((k) => restliste.includes(k.person));
+        if (!kand) {
+          if (restliste.length === 1)
+            alleine.push({ ...restliste[0], grund: "niemand mehr, der fahren kann" });
+          else ohneFahrer.push({ datum, baustelle: clean(baustelle),
+            mitglieder: restliste.map(({ maId, name, start, startQuelle, von }) => ({ maId, name, start, startQuelle, von })),
+            grund: "kein weiterer Fahrer für den Rest der Gruppe" });
+          break;
+        }
+        fahrzeugNr++;
+        const fahrer = kand.person;
+        const uebrige = restliste.filter((p) => p !== fahrer);
+        // §6.6 : chaque passager potentiel porte son détour — trié du plus
+        // petit ; au-delà du seuil réglé, il attend la voiture suivante.
+        const bewertet = uebrige.map((p) => {
+          const gleicheTuer = p.unterkunftId && p.unterkunftId === fahrer.unterkunftId;
+          const u = gleicheTuer ? 0 : umwegKm(dist, fahrer.start, p.start, baustellenAdr || baustelle);
+          return { p, umweg: u };
+        }).sort((a, b) => (a.umweg ?? 9e9) - (b.umweg ?? 9e9));
+        const genommen = new Set([fahrer]);
+        const mitfahrer = [];
+        // §6.6 : la limite vaut en km OU en minutes — les minutes sont
+        // estimées à 50 km/h de moyenne (une estimation, comme les économies).
+        const umwegMin = (km) => Math.round(km / 50 * 60);
+        for (const { p, umweg } of bewertet) {
+          if (mitfahrer.length >= kand.plaetze) break;
+          if (umweg != null && (umweg > (+R.umwegMaxKm || 15)
+            || umwegMin(umweg) > (+R.umwegMaxMin || 20))) continue;
+          mitfahrer.push({ ...p, umweg });
+          genommen.add(p);
+        }
+        if (mitfahrer.length < (+R.minMitfahrer || 1)) {
+          alleine.push({ ...fahrer, grund: "keine Mitfahrer im vertretbaren Umweg" });
+          restliste = restliste.filter((p) => p !== fahrer);
+          continue;
+        }
+        // ---- §7 : les économies, à partir des distances connues ----
+        const alle = [fahrer, ...mitfahrer];
+        const einzeln = alle.map((p) => dist(p.start, baustellenAdr || baustelle));
+        const gesamtUmweg = mitfahrer.reduce((s, m) => s + (m.umweg ?? 0), 0);
+        const kmReferenz = einzeln.every((k) => k != null)
+          ? einzeln.reduce((s, k) => s + 2 * k, 0) : null;
+        const fahrerKm = dist(fahrer.start, baustellenAdr || baustelle);
+        const kmFahrgemeinschaft = fahrerKm != null && mitfahrer.every((m) => m.umweg != null)
+          ? 2 * (fahrerKm + gesamtUmweg) : null;
+        const ersparnis = ersparnisRechnen({ kmReferenz, kmFahrgemeinschaft,
+          regeln: kand.verbrauch ? { ...R, verbrauchL100: kand.verbrauch } : R });
+        // §12 : l'heure de départ RECOMMANDÉE — Schichtbeginn moins le trajet
+        // estimé (50 km/h) moins 15 min de marge. Une recommandation, pas un ordre.
+        const abfahrtEmpfohlen = (() => {
+          if (fahrer.min == null || fahrerKm == null) return "";
+          const fahrminuten = Math.round((fahrerKm + gesamtUmweg) / 50 * 60) + 15;
+          const t = Math.max(0, fahrer.min - fahrminuten);
+          return String(Math.floor(t / 60)).padStart(2, "0") + ":" + String(t % 60).padStart(2, "0");
+        })();
+        // ---- §8 : le score, motifs à l'appui ----
+        const gleicheUnterkunft = alle.every((p) => p.unterkunftId && p.unterkunftId === fahrer.unterkunftId);
+        const zoneF = wohnzone(fahrer.start);
+        const score = scoreRechnen({
+          gleicheUnterkunft,
+          gleicheZeit: alle.every((p) => p.min != null && fahrer.min != null && Math.abs(p.min - fahrer.min) <= 15),
+          gleicheZone: !!zoneF && mitfahrer.every((m) => (wohnzone(m.start) || {}).schluessel === zoneF.schluessel),
+          umweg: mitfahrer.length && mitfahrer.every((m) => m.umweg != null)
+            ? R1(Math.max(...mitfahrer.map((m) => m.umweg))) : null,
+          regeln: R, dienstFahrzeug: kand.art === "dienst", privatFahrzeug: kand.art === "privat",
+          auslastung: kand.plaetze > 0 ? mitfahrer.length / kand.plaetze : null,
+        });
+        restliste = restliste.filter((p) => !genommen.has(p));
+        vorschlaege.push({
+          datum, baustelle: clean(baustelle), uhrzeit: fahrer.von || (alle[0] && alle[0].von) || "",
+          fahrer: { maId: fahrer.maId, name: fahrer.name, start: fahrer.start, startQuelle: fahrer.startQuelle },
+          fahrzeugId: kand.fahrzeugId, fahrzeugArt: kand.art, kennzeichen: kand.kennzeichen,
+          plaetze: kand.plaetze,
+          mitfahrer: mitfahrer.map(({ maId, name, start, startQuelle, von, umweg, unterkunftName }) =>
+            ({ maId, name, start, startQuelle, von, umweg, unterkunftName })),
+          treffpunkt: gleicheUnterkunft ? (fahrer.unterkunftName || "") : "",
+          unterkunftName: fahrer.unterkunftName || null,
+          abfahrtEmpfohlen,
+          // §4 : une Schicht non confirmée reste une SIMULATION — jamais
+          // intégrée définitivement (le repository refuse de la valider).
+          simulation: alle.some((p) => p.unbestaetigt),
+          fahrzeugNr, ...ersparnis, score,
+          hinweis: restliste.length ? "weiteres Fahrzeug nötig — nicht alle passen hinein" : null,
+        });
+      }
+    }
+  }
+  vorschlaege.sort((a, b) => (b.score.summe - a.score.summe)
+    || ((b.kmErsparnis ?? -1) - (a.kmErsparnis ?? -1)));
+  return { datum, baustelle: clean(baustelle), vorschlaege,
+    adressePruefen, bereitsUnterwegs, alleine, ohneFahrer };
+}
+
+// ------------------------------------------------------------
+//  §14 — LA RÉACTION AUX CHANGEMENTS : une FG validée reste-t-elle
+//  valable ? Confrontée au plan et au Fuhrpark d'AUJOURD'HUI.
+// ------------------------------------------------------------
+export function fgAktualitaet(fg, { eintraege = [], fahrzeuge = [], sperreFn = null,
+  fuehrerscheine = null } = {}) {
+  const probleme = [];
+  if (!fg || fg.status === "Beendet" || fg.status === "Abgelehnt") return probleme;
+  // Compter « présent » = planifié SUR CETTE Baustelle, Schicht non stornierte.
+  // Déplacé sur un autre chantier vaut retiré : il ne peut pas conduire ici.
+  const daNamen = new Set((eintraege || [])
+    .filter((e) => clean(e && e.status) !== "Storniert"
+      && (!e.baustelle || norm(e.baustelle) === norm(fg.baustelle)))
+    .map((e) => norm(e.name)));
+  const fahrerDa = fg.fahrer && daNamen.has(norm(fg.fahrer.name));
+  if (fg.fahrer && !fahrerDa)
+    probleme.push({ typ: "fahrer_ausgefallen",
+      text: `Fahrer ${fg.fahrer.name} ist nicht mehr für ${fg.baustelle} am ${fg.datum} eingeplant` });
+  for (const m of fg.mitfahrer || [])
+    if (!daNamen.has(norm(m.name)))
+      probleme.push({ typ: "passagier_offen",
+        text: `${m.name} ist nicht mehr eingeplant — Platz prüfen` });
+  // Le véhicule ne se juge QUE si la liste du Fuhrpark est LÀ — une liste
+  // encore vide (chargement) ne doit pas fabriquer de faux « disparu ».
+  if (fg.fahrzeugId && fg.fahrzeugId !== "privat" && Array.isArray(fahrzeuge) && fahrzeuge.length) {
+    const fz = fahrzeuge.find((x) => x.id === fg.fahrzeugId);
+    const sperre = fz ? fahrzeugEinsatzFehler(fz, { sperre: sperreFn ? sperreFn(fz) : null }) : "Fahrzeug existiert nicht mehr im Fuhrpark";
+    if (sperre) probleme.push({ typ: "fahrzeug_problem", text: sperre });
+  }
+  // §14 « permis expiré » — quand les Führerscheine sont fournis, le
+  // conducteur confirmé doit toujours pouvoir conduire (règle 7).
+  if (fuehrerscheine && fg.fahrer && fg.fahrer.maId) {
+    const st = fuehrerscheinStatus(fuehrerscheine[fg.fahrer.maId] || null);
+    if (!st.fahrbereit) probleme.push({ typ: "fahrer_ausgefallen",
+      text: `Fahrer ${fg.fahrer.name}: ${st.label} — darf nicht fahren` });
+  }
+  // Règle 8 : la capacité ne se dépasse jamais — même après une modification.
+  if (fg.plaetze != null && (fg.mitfahrer || []).length > (+fg.plaetze || 0))
+    probleme.push({ typ: "passagier_offen",
+      text: `${(fg.mitfahrer || []).length} Mitfahrer für ${fg.plaetze} Plätze — Kapazität prüfen` });
+  // §15 : une Schicht « Problem » met la Fahrgemeinschaft « à vérifier ».
+  const problemSchicht = (eintraege || []).some((e) => clean(e && e.status) === "Problem"
+    && (!e.baustelle || norm(e.baustelle) === norm(fg.baustelle))
+    && [fg.fahrer, ...(fg.mitfahrer || [])].some((p) => p && norm(p.name) === norm(e.name)));
+  if (problemSchicht) probleme.push({ typ: "sonstiges",
+    text: `Schicht auf ${fg.baustelle} steht auf „Problem" — Fahrgemeinschaft prüfen` });
+  return probleme;
+}
+
+// ------------------------------------------------------------
+//  §15 — LES STATUTS DE SCHICHT : une économie n'est RÉELLE que si le
+//  trajet a eu lieu (Erfolgreich/Problem-exécuté) — jamais sur un Ausfall.
+// ------------------------------------------------------------
+export function fgWirksam(fg, schichtStatus) {
+  if (!fg || fg.status !== "Bestätigt") return false;
+  const s = clean(schichtStatus);
+  if (s === "Storniert" || s.startsWith("Ausfallschicht")) return false;
+  return true;
+}
+
+// ------------------------------------------------------------
+//  §16 — KRAFTSTOFF : une équipe validée à N véhicules qui dépose PLUS de
+//  N demandes de carburant pour le même jour/chantier — une alerte, pas un
+//  refus automatique (le trajet réel a pu changer).
+// ------------------------------------------------------------
+export function kraftstoffKonflikte(fahrgemeinschaften = [], anfragen = []) {
+  const out = [];
+  const bestaetigte = (fahrgemeinschaften || []).filter((f) => f.status === "Bestätigt");
+  const jeTag = new Map();
+  for (const fg of bestaetigte) {
+    const k = fg.datum + "|" + norm(fg.baustelle);
+    if (!jeTag.has(k)) jeTag.set(k, { datum: fg.datum, baustelle: fg.baustelle, fgs: [], leute: new Set() });
+    const g = jeTag.get(k);
+    g.fgs.push(fg);
+    if (fg.fahrer) { if (fg.fahrer.maId) g.leute.add(fg.fahrer.maId); if (norm(fg.fahrer.name)) g.leute.add(norm(fg.fahrer.name)); }
+    for (const m of fg.mitfahrer || []) { if (m.maId) g.leute.add(m.maId); if (norm(m.name)) g.leute.add(norm(m.name)); }
+  }
+  for (const g of jeTag.values()) {
+    const passend = (anfragen || []).filter((a) => a && a.datum === g.datum
+      && norm(a.baustelle) === norm(g.baustelle)
+      && ((a.maId && g.leute.has(a.maId)) || (norm(a.name || a.maName) && g.leute.has(norm(a.name || a.maName)))));
+    if (passend.length > g.fgs.length)
+      out.push({ datum: g.datum, baustelle: g.baustelle,
+        fahrzeuge: g.fgs.length, anfragen: passend.length,
+        maIds: passend.map((a) => a.maId).filter(Boolean),
+        text: `${g.baustelle} am ${g.datum}: Fahrgemeinschaft mit ${g.fgs.length} Fahrzeug(en) bestätigt — aber ${passend.length} getrennte Kraftstoff-Anfragen` });
+  }
+  return out;
+}
+
+// ------------------------------------------------------------
+//  §20 — L'INDICATEUR PAR MITARBEITER pour l'Einsatzplanung : six états,
+//  qui n'affectent JAMAIS les statuts de la Schicht.
+// ------------------------------------------------------------
+export function maFgStatusAm({ fahrgemeinschaften = [], vorschlaege = [],
+  maIdOderName, datum, baustelle = null } = {}) {
+  const ich = (x) => x && ((x.maId && x.maId === maIdOderName) || norm(x.name) === norm(maIdOderName));
+  const passt = (f) => f.datum === datum && (!baustelle || norm(f.baustelle) === norm(baustelle));
+  for (const fg of fahrgemeinschaften || []) {
+    if (!passt(fg)) continue;
+    if (fg.status === "Problem" && (ich(fg.fahrer) || (fg.mitfahrer || []).some(ich)))
+      return { stufe: "problem", fg };
+    if (fg.status !== "Bestätigt") continue;
+    if (ich(fg.fahrer)) return { stufe: "fahrer", fg };
+    if ((fg.mitfahrer || []).some(ich)) return { stufe: "mitfahrer", fg };
+  }
+  for (const v of vorschlaege || []) {
+    if (!passt(v)) continue;
+    if (ich(v.fahrer) || (v.mitfahrer || []).some(ich)) return { stufe: "vorschlag", vorschlag: v };
+  }
+  return { stufe: "nicht_organisiert" };
+}
+
+// ------------------------------------------------------------
+//  §19.4 — LA STATISTIK du module : proposées, validées, véhicules évités,
+//  km/L/€ estimés ET confirmés, occupation moyenne, refus par motif.
+// ------------------------------------------------------------
+export function fgStatistik(fahrgemeinschaften = [], vorschlaege = []) {
+  const R2_ = (x) => Math.round((x || 0) * 100) / 100;
+  const st = { vorgeschlagen: (vorschlaege || []).length
+      + (fahrgemeinschaften || []).filter((f) => f && f.quelleVorschlagId).length,
+    bestaetigt: 0, abgelehnt: 0,
+    beendet: 0, problem: 0, fahrzeugeVermieden: 0,
+    geschaetzt: { km: 0, liter: 0, betrag: 0 }, bestaetigtReal: { km: 0, liter: 0, betrag: 0 },
+    auslastung: null, ablehnGruende: {}, jeBaustelle: {} };
+  let sitze = 0, besetzt = 0;
+  for (const fg of fahrgemeinschaften || []) {
+    if (fg.status === "Bestätigt") {
+      st.bestaetigt++;
+      st.fahrzeugeVermieden += (fg.mitfahrer || []).length ? (fg.mitfahrer || []).length : 0;
+      if (fg.kmErsparnis != null) {
+        st.geschaetzt.km = R2_(st.geschaetzt.km + fg.kmErsparnis);
+        st.geschaetzt.liter = R2_(st.geschaetzt.liter + (fg.liter || 0));
+        st.geschaetzt.betrag = R2_(st.geschaetzt.betrag + (fg.betrag || 0));
+        if (fg.durchgefuehrt) {
+          st.bestaetigtReal.km = R2_(st.bestaetigtReal.km + fg.kmErsparnis);
+          st.bestaetigtReal.liter = R2_(st.bestaetigtReal.liter + (fg.liter || 0));
+          st.bestaetigtReal.betrag = R2_(st.bestaetigtReal.betrag + (fg.betrag || 0));
+        }
+      }
+      sitze += +fg.plaetze || 0;
+      besetzt += (fg.mitfahrer || []).length;
+      const b = clean(fg.baustelle);
+      st.jeBaustelle[b] = st.jeBaustelle[b] || { bestaetigt: 0, kmErsparnis: 0 };
+      st.jeBaustelle[b].bestaetigt++;
+      st.jeBaustelle[b].kmErsparnis = R2_(st.jeBaustelle[b].kmErsparnis + (fg.kmErsparnis || 0));
+    }
+    if (fg.status === "Abgelehnt") {
+      st.abgelehnt++;
+      const g = clean(fg.ablehnGrund) || "ohne Grund";
+      st.ablehnGruende[g] = (st.ablehnGruende[g] || 0) + 1;
+    }
+    if (fg.status === "Beendet") st.beendet++;
+    if (fg.status === "Problem") st.problem++;
+  }
+  st.auslastung = sitze > 0 ? Math.round(besetzt / sitze * 100) / 100 : null;
+  return st;
+}
+
+// ------------------------------------------------------------
+//  Les gardes de saisie du nouveau modèle.
+// ------------------------------------------------------------
+export function fgFehler(fg) {
+  if (!clean(fg && fg.datum)) return "Datum ist Pflicht";
+  if (!clean(fg && fg.baustelle)) return "Baustelle ist Pflicht";
+  if (!fg.fahrer || (!clean(fg.fahrer.name) && !fg.fahrer.maId)) return "Fahrer ist Pflicht";
+  if (!Array.isArray(fg.mitfahrer) || !fg.mitfahrer.length) return "Mindestens ein Mitfahrer";
+  if (fg.plaetze != null && (+fg.plaetze || 0) < fg.mitfahrer.length)
+    return "Mehr Mitfahrer als Plätze — Kapazität prüfen (Regel 8)";
+  return null;
 }

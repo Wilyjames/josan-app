@@ -55,6 +55,7 @@ import { seedeDemoVerwaltung, useVerwaltung, maPlanbar, nichtPlanbar, funktionen
 // Cahier §9 (Bloc 3) : les deux modules qui n'existaient pas.
 import { unterkunftRepository, UNTERKUNFT_QK, maUnterkunftAm, maBedarfStufe,
   unterkunftRegelnRepository, unterkunftProblemMelden, REGELN_STANDARD } from "../modules/unterkunft/index.js";
+import { fahrgemeinschaftenRepository, fgProblemRepository, fgVorschlagRepository, maFgStatusAm } from "../modules/fahrgemeinschaft/index.js";
 // n°92 : la démo respecte TOUTES les fonctionnalités — seeds des modules
 // qui restaient vides au banc (Unterkunft, Fahrgemeinschaft, Büro, LN-Klärung).
 import { seedeDemoUnterkunft } from "../modules/unterkunft/repository.js";
@@ -1657,6 +1658,22 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     const st=maBedarfStufe(startVon(nmw),bAdr,ukRegeln);
     return st==="bedarf"?"fehlt":st==="pruefen"?"pruefung":"nicht_notwendig";
   };
+  // Konzept FG 07.08 §20 : l'indicateur Fahrgemeinschaft par Mitarbeiter —
+  // Fahrer / Mitfahrer / Problem — depuis les FG VALIDÉES, jamais un statut
+  // de Schicht.
+  const fgQ=useQuery({queryKey:["fahrgemeinschaft","bestaetigt"],queryFn:()=>fahrgemeinschaftenRepository.liste()});
+  const fgListe=fgQ.data||[];
+  const fgVorQ=useQuery({queryKey:["fahrgemeinschaft","vorschlaege"],queryFn:()=>fgVorschlagRepository.liste()});
+  const fgVorschlaegeListe=fgVorQ.data||[];
+  const fgChipVon=(nmw,dd)=>{
+    if(!nmw||!dd||(!fgListe.length&&!fgVorschlaegeListe.length))return null;
+    const s=maFgStatusAm({fahrgemeinschaften:fgListe,vorschlaege:fgVorschlaegeListe,maIdOderName:nmw,datum:isoDay(dd)});
+    if(s.stufe==="fahrer")return{txt:"F",farbe:"#3E7A4C",titel:tt("Fahrer der Fahrgemeinschaft")+(s.fg&&s.fg.treffpunkt?" · "+s.fg.treffpunkt:"")};
+    if(s.stufe==="mitfahrer")return{txt:"M",farbe:"#3C6598",titel:tt("Mitfahrer")+(s.fg?" · "+tt("Fahrer")+": "+((s.fg.fahrer||{}).name||"?"):"")};
+    if(s.stufe==="problem")return{txt:"!",farbe:"#A2332F",titel:tt("Fahrgemeinschaft hat ein Problem — prüfen")};
+    if(s.stufe==="vorschlag")return{txt:"V",farbe:"#B0893C",titel:tt("Fahrgemeinschaft vorgeschlagen — noch nicht bestätigt")};
+    return null;
+  };
   const freieAutos=useMemo(()=>(fpk.fahrzeuge||[]).filter(f=>!f.mitarbeiterId&&f.status==="verfuegbar"),[fpk.fahrzeuge]);
   const autoInfoVon=(maId)=>{
     if(!maId)return null;
@@ -2231,7 +2248,15 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
               const fehlt=b.pers.filter(p=>{const pd=p.perDay[d];const nmw=pd&&(pd.gemeldet||pd.abgerechnet);
                 if(!clean(nmw))return false;
                 return hausStufeVon(nmw,dd?maUnterkunftAm(unterkuenfte,nmw,dd):null,b.addr)==="fehlt";}).length;
-              return fehlt?<span className="wchip red" title={tt("ohne Unterkunft, wohnen weit")} style={{marginLeft:3}}>{fehlt}</span>:null;})()}</th><th className="c">🚗</th><th className="c"/></tr></thead>
+              return fehlt?<span className="wchip red" title={tt("ohne Unterkunft, wohnen weit")} style={{marginLeft:3}}>{fehlt}</span>:null;})()}</th><th className="c">🚗{(()=>{
+              // Konzept FG §20 : le compteur par Schicht — combien de planifiés
+              // ne sont encore DANS aucune Fahrgemeinschaft (ni Vorschlag).
+              if(!fgListe.length&&!fgVorschlaegeListe.length)return null;
+              const offen=b.pers.filter(p=>{const pd=p.perDay[d];const nmw=pd&&(pd.gemeldet||pd.abgerechnet);
+                if(!clean(nmw)||!dd)return false;
+                return maFgStatusAm({fahrgemeinschaften:fgListe,vorschlaege:fgVorschlaegeListe,
+                  maIdOderName:nmw,datum:isoDay(dd)}).stufe==="nicht_organisiert";}).length;
+              return offen?<span className="wchip amber" title={tt("noch nicht organisiert — keine Fahrgemeinschaft, kein Vorschlag")} style={{marginLeft:3}}>{offen}</span>:null;})()}</th><th className="c"/></tr></thead>
             <tbody>{b.pers.map((p,pi)=>{const pd=p.perDay[d];const has=clean(pd.gemeldet)||clean(pd.abgerechnet)||clean(pd.funktion);if(!has)return null;
               const nmw=pd.gemeldet||pd.abgerechnet;const a=isAbsent(abs,nmw,dd);const dbl=pd.gemeldet&&dayCount[pd.gemeldet+"|"+d]>1;const dblWo=dbl?[...(dayWo[pd.gemeldet+"|"+d]||[])].join(", "):"";
               const exp=expiredCerts(qualis,nmw,dd);const az=(arbzg[nmw+"|"+d])||[];
@@ -2282,7 +2307,10 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                     <option value="">{tt("—")}</option>
                     {unterkuenfte.map(u=><option key={u.id} value={u.id}>🏠 {u.name}</option>)}
                   </select>);})()}</td>
-                <td className="c"><input type="checkbox" checked={isX(pd.auto)} disabled={nurLesen&&!kannAuto} onChange={e=>setP(bi,pi,d,"auto",e.target.checked?"X":"")}/></td>
+                <td className="c"><input type="checkbox" checked={isX(pd.auto)} disabled={nurLesen&&!kannAuto} onChange={e=>setP(bi,pi,d,"auto",e.target.checked?"X":"")}/>{(()=>{
+                  // Konzept FG §20 : Fahrer / Mitfahrer / Problem, à côté du Auto-Häkchen.
+                  const c=fgChipVon(nmw,dd);
+                  return c?<span className="wchip" title={c.titel} style={{background:c.farbe,color:"#fff",marginLeft:2}}>🚗{c.txt}</span>:null;})()}</td>
                 <td className="c">{!nurLesen&&<button className="edp-del" onClick={()=>delP(bi,pi,d)}>{tt("×")}</button>}</td></tr>);})}
             </tbody></table>
             {!nurLesen&&<button className="btn-addp" onClick={()=>addP(bi,d)}>+ {tt("Mitarbeiter")}</button>}</div>
@@ -5368,6 +5396,10 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
       {/* Konzept 07.08 §10 : le Mitarbeiter voit SA Unterkunft — adresse,
           période, contact. JAMAIS les finances (loyers, contrats, Zahlungen). */}
       {tab==="profil"&&<MaUnterkunftPanel me={me} name={name} toast={toast}/>}
+      {/* Konzept FG 07.08 §12 : le Mitarbeiter voit SA Fahrgemeinschaft —
+          Treffpunkt, heure, conducteur/passagers. Jamais les coûts internes
+          ni les adresses privées des autres. */}
+      {tab==="profil"&&<MaFahrgemeinschaftPanel me={me} name={name} toast={toast}/>}
     </div>
     {maSuche&&<MaSearch data={data} name={name} antraege={antraege} onClose={()=>setMaSuche(false)}
       onNavigate={(zielTab,z)=>{if(zielTab)setTab(zielTab);
@@ -5421,6 +5453,69 @@ function MaUnterkunftPanel({me,name,toast}){
           <button className="btn-ghost sm" onClick={problemMelden}>⚠ {tt("Problem melden")}</button>
         </div>
       </div>}
+  </Sec>);
+}
+
+// Konzept FG 07.08 §12 — MEINE FAHRGEMEINSCHAFT : avec qui, dans quel
+// véhicule, à quelle heure, où (Treffpunkt — jamais les adresses privées
+// des autres). Signaler ou refuser AVEC MOTIF (§13) ; le refus n'annule
+// jamais la Schicht, seulement la Fahrgemeinschaft.
+function MaFahrgemeinschaftPanel({me,name,toast}){
+  const fgQ=useQuery({queryKey:["fahrgemeinschaft","bestaetigt"],queryFn:()=>fahrgemeinschaftenRepository.liste()});
+  const heuteIso=isoDay(new Date());
+  const ich=(x)=>x&&((me?.id&&x.maId===me.id)||clean(x.name)===clean(name));
+  const meine=(fgQ.data||[])
+    .filter(f=>(f.status==="Bestätigt"||f.status==="Problem")&&f.datum>=heuteIso
+      &&(ich(f.fahrer)||(f.mitfahrer||[]).some(ich)))
+    .sort((a,b)=>String(a.datum).localeCompare(String(b.datum)))
+    .slice(0,4);
+  const melden=async(f,typ,frage)=>{
+    const text=window.prompt(frage);
+    if(text==null||!clean(text))return;
+    try{
+      await fgProblemRepository.melden({fgId:f.id,typ,
+        text:`${name} (${f.baustelle} ${f.datum}): ${text}`},name);
+      toast&&toast("✓ "+tt("Gemeldet — die Einsatzleitung entscheidet"));
+    }catch(e){toast&&toast(tt(e.message),"err");}};
+  return(<Sec n="🚗" t={tt("MEINE FAHRGEMEINSCHAFT")}
+    sub={tt("Mit wem du fährst, wann und wo ihr euch trefft. Absagen bitte MIT Grund — deine Schicht bleibt davon unberührt.")}>
+    {meine.length?meine.map(f=>{const binFahrer=ich(f.fahrer);
+      return(<div key={f.id} className="kf-item blau">
+        <div className="kf-item-h"><b className="kf-item-t">🚗 {f.baustelle} · {f.datum}</b>
+          <span className="grow"/>
+          <span className={"kf-chip "+(f.status==="Problem"?"rot":"blau")}>
+            {f.status==="Problem"?tt("Problem"):binFahrer?tt("du fährst"):tt("du fährst mit")}</span></div>
+        <div className="uk-fakten" style={{marginTop:6}}>
+          {(f.abfahrtZeit||f.uhrzeit)&&<span>🕓 {tt("Abfahrt")}: {f.abfahrtZeit||f.uhrzeit}</span>}
+          {f.treffpunkt&&<span>📍 {tt("Treffpunkt")}: {f.treffpunkt}</span>}
+          {f.kennzeichen&&<span>🚙 {f.kennzeichen}</span>}
+          {binFahrer
+            ?<span>🧑‍🤝‍🧑 {tt("Mitfahrer")}: {(f.mitfahrer||[]).map(m=>m.name).join(", ")||"—"}</span>
+            :<span>👤 {tt("Fahrer")}: {(f.fahrer||{}).name||"—"}</span>}
+        </div>
+        <div className="kf-lt-akt" style={{marginTop:8,flexWrap:"wrap",gap:6}}>
+          {/* §22 : confirmer la réception — « je sais, je viens ». */}
+          {!(f.empfangen||{})[me?.id||clean(name)]&&f.status==="Bestätigt"&&
+            <button className="btn-ghost sm" onClick={async()=>{
+              try{await fahrgemeinschaftenRepository.empfangBestaetigen(f.id,{maId:me?.id,name},name);
+                toast&&toast("✓ "+tt("Bestätigt — gute Fahrt!"));}
+              catch(e){toast&&toast(tt(e.message),"err");}}}>✓ {tt("Ich komme")}</button>}
+          <button className="btn-ghost sm" onClick={()=>melden(f,"sonstiges",
+            tt("Was ist das Problem? (Verspätung, Treffpunkt, Fahrzeug …)"))}>⚠ {tt("Problem melden")}</button>
+          {!binFahrer&&<button className="btn-ghost sm" onClick={async()=>{
+            const text=window.prompt(tt("Warum kannst du nicht mitfahren? (Pflicht — die Planung organisiert neu)"));
+            if(text==null||!clean(text))return;
+            try{
+              await fgProblemRepository.melden({fgId:f.id,typ:"passagier_offen",
+                text:`${name} (${f.baustelle} ${f.datum}): ${text}`},name);
+              // §13 : le refus met la FG « à revoir » — la Schicht, elle, ne bouge pas.
+              await fahrgemeinschaftenRepository.statusSetzen(f.id,"Problem",name,text);
+              toast&&toast("✓ "+tt("Gemeldet — die Einsatzleitung organisiert neu"));
+            }catch(e){toast&&toast(tt(e.message),"err");}}}>
+            ✗ {tt("Kann nicht mitfahren")}</button>}
+        </div>
+      </div>);})
+      :<div className="hint">{tt("Aktuell bist du in keiner bestätigten Fahrgemeinschaft.")}</div>}
   </Sec>);
 }
 

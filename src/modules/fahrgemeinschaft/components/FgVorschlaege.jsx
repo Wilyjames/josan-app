@@ -1,0 +1,294 @@
+// ============================================================
+//  VUE ① — VORSCHLÄGE (Konzept 07.08 §19.1).
+//  Baustelle · Datum · Fahrer · Mitfahrer · Fahrzeug · Umweg · Ersparnis
+//  · Status. L'analyse calcule (§6), la machine EXPLIQUE (règle 24),
+//  l'HOMME valide ou refuse — motif obligatoire (§11/§13).
+//  À l'ouverture, les FG confirmées du jour sont confrontées au plan
+//  actuel (§14) : un conducteur tombé passe en Problem, cloches ciblées.
+// ============================================================
+import { useEffect, useMemo, useState } from "react";
+import { tt } from "../../../i18n.js";
+import { euro } from "../../../lib/format.js";
+import { geocode, hav } from "../../../lib/geo.js";
+import { fgVorschlagRepository, fahrgemeinschaftenRepository, fgProblemRepository } from "../repository.js";
+import { fgAnalyse, baustellenMitBedarf } from "../logic.js";
+import { notificationsRepository } from "../../notifications/repository.js";
+import { fahrzeugNutzungssperre } from "../../fuhrpark/logic.js";
+
+const STATUS_FARBE = { Vorschlag: "blue", "Bestätigt": "green", Abgelehnt: "red",
+  "Änderung erforderlich": "amber", Problem: "red", Beendet: "slate" };
+
+export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unterkuenfte = [],
+  fuehrerscheine = {}, zuordnungen = [], fahrzeuge = [], fahrten = [],
+  vorschlaege = [], fahrgemeinschaften = [], regeln = {}, baustellenAdr = {},
+  tagEintraege = [], toast, akteur = "Einsatzleitung" }) {
+  const [zielBs, setZielBs] = useState("");
+  const [bestForm, setBestForm] = useState(null); // { vorschlagId, treffpunkt, abfahrtZeit }
+  const [laeuft, setLaeuft] = useState(false);
+  // Adresse → {lat,lon}|null : rempli en tâche de fond, jamais bloquant.
+  const [koords, setKoords] = useState({});
+
+  const bedarf = useMemo(() => baustellenMitBedarf({ weeks, datumIso: datum }), [weeks, datum]);
+  const gewaehlt = zielBs || (bedarf[0] && bedarf[0].baustelle) || "";
+
+  // §14 — à l'ouverture (et au changement de jour) : les FG confirmées du
+  // jour sont confrontées au plan. Best-effort, jamais bloquant.
+  // [P0 revue 07.08] Les listes encore VIDES (chargement) fabriquaient de
+  // faux « Fahrzeug existiert nicht mehr » : on ne contrôle qu'avec un plan
+  // ET un Fuhrpark chargés. La signature du plan relance quand il change.
+  const planSignatur = useMemo(() => JSON.stringify(tagEintraege), [tagEintraege]);
+  useEffect(() => {
+    if (!datum || !weeks.length || !fahrzeuge.length) return;
+    fahrgemeinschaftenRepository.aktualitaetPruefen({ datum,
+      eintraege: tagEintraege, fahrzeuge, sperreFn: fahrzeugNutzungssperre,
+      fuehrerscheine }, "System")
+      .catch((e) => console.warn("[fahrgemeinschaft] Aktualität", e));
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- relancé par jour et par changement de plan/Fuhrpark
+  }, [datum, planSignatur, fahrzeuge.length]);
+
+  // Géocodage de fond des adresses en jeu — le cache KV (lib/geo) absorbe.
+  const eintraegeBs = useMemo(() => tagEintraege.filter((e) =>
+    String(e.baustelle || "").trim().toLowerCase() === gewaehlt.trim().toLowerCase()),
+  [tagEintraege, gewaehlt]);
+  useEffect(() => {
+    let aktiv = true;
+    (async () => {
+      const adressen = new Set([baustellenAdr[gewaehlt] || gewaehlt]);
+      for (const e of eintraegeBs) {
+        const m = mitarbeiter.find((x) => x.name === e.name);
+        if (m && m.start) adressen.add(m.start);
+      }
+      for (const u of unterkuenfte) if (u.adresse) adressen.add(u.adresse);
+      for (const a of adressen) {
+        if (!a || koords[a] !== undefined) continue;
+        const g = await geocode(a).catch(() => null);
+        if (!aktiv) return;
+        setKoords((k) => ({ ...k, [a]: g }));
+      }
+    })();
+    return () => { aktiv = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- relancé quand la sélection change ; koords s'accumule
+  }, [gewaehlt, eintraegeBs, mitarbeiter, unterkuenfte]);
+
+  // §6 — la distance : coordonnées connues → route approchée (haversine
+  // ×1,3, le repli officiel de lib/geo) ; sinon null, jamais inventée.
+  const dist = useMemo(() => (a, b) => {
+    if (!a || !b) return null;
+    if (a === b) return 0;
+    const A = koords[a], B = koords[b];
+    if (!A || !B) return null;
+    return Math.round(hav(A, B) * 1.3 * 10) / 10;
+  }, [koords]);
+
+  const analysieren = async () => {
+    if (!gewaehlt) return;
+    setLaeuft(true);
+    try {
+      const r = fgAnalyse({ datum, baustelle: gewaehlt,
+        baustellenAdr: baustellenAdr[gewaehlt] || gewaehlt,
+        eintraege: eintraegeBs, mitarbeiter, unterkuenfte, fuehrerscheine,
+        zuordnungen, fahrzeuge, fahrten, regeln, dist,
+        sperreFn: fahrzeugNutzungssperre });
+      // §5/§19.3 : une adresse ENREGISTRÉE mais non géocodable est aussi un
+      // « Adresse prüfen » — nominatif, persistant, notifié à la Verwaltung.
+      const ungeo = [];
+      for (const p of [...r.vorschlaege.flatMap((v) => [v.fahrer, ...v.mitfahrer]), ...r.alleine])
+        if (p && p.start && koords[p.start] === null && !ungeo.some((x) => x.name === p.name))
+          ungeo.push({ ...p, grund: "Adresse nicht auffindbar — Adresse prüfen" });
+      r.adressePruefen = [...r.adressePruefen, ...ungeo];
+      for (const p of r.adressePruefen) {
+        fgProblemRepository.melden({ typ: "adresse_pruefen",
+          text: `${p.name}: ${p.grund}` }, akteur, { still: true }).catch(() => {});
+        notificationsRepository.sende({ id: `fg-adr:${p.maId || p.name}`,
+          an: "dispo:verwaltung", typ: "fahrgemeinschaft_adresse_pruefen",
+          prioritaet: "info", titel: tt("Adresse prüfen") + `: ${p.name}`,
+          text: p.grund, ziel: { view: "stamm" } }).catch(() => {});
+      }
+      await fgVorschlagRepository.speichern({ datum, baustelle: gewaehlt,
+        vorschlaege: r.vorschlaege }, akteur);
+      setLetzteAnalyse(r);
+      toast && toast(tt("Analyse aktualisiert ✓") + ` — ${r.vorschlaege.length} ${tt("Vorschlag/Vorschläge")}`);
+    } catch (e) { toast && toast(e.message, "err"); }
+    setLaeuft(false);
+  };
+  const [letzteAnalyse, setLetzteAnalyse] = useState(null);
+
+  const bestaetigen = async (v) => {
+    try {
+      await fahrgemeinschaftenRepository.bestaetigen({ ...v,
+        treffpunkt: bestForm.treffpunkt, abfahrtZeit: bestForm.abfahrtZeit,
+        fahrzeuge,
+        pruefung: { eintraege: tagEintraege, fahrzeuge,
+          sperreFn: fahrzeugNutzungssperre, fuehrerscheine } }, akteur);
+      setBestForm(null);
+      toast && toast(tt("Fahrgemeinschaft bestätigt ✓ — alle Beteiligten sind informiert"));
+    } catch (e) { toast && toast(e.message, "err"); }
+  };
+  const ablehnen = async (v) => {
+    const grund = prompt(tt("Grund der Ablehnung? (Pflicht — bleibt dokumentiert)"));
+    if (grund == null) return;
+    try {
+      await fahrgemeinschaftenRepository.ablehnen(v, grund, akteur);
+      toast && toast(tt("Abgelehnt — dokumentiert, neue Analyse möglich"));
+    } catch (e) { toast && toast(e.message, "err"); }
+  };
+
+  const tagesVorschlaege = vorschlaege.filter((v) => v.datum === datum);
+  const tagesFgs = fahrgemeinschaften.filter((f) => f.datum === datum && f.status !== "Abgelehnt");
+
+  return (
+    <>
+      <section className="sec">
+        <div className="sec-h"><span className="sec-n">🎯</span>
+          <span className="sec-t">{tt("VORSCHLÄGE")} ({tagesVorschlaege.length})</span>
+          <span className="grow" />
+          <select className="inp no-print" value={gewaehlt} onChange={(e) => setZielBs(e.target.value)}>
+            {!bedarf.length && <option value="">{tt("— an diesem Tag niemand zu zweit —")}</option>}
+            {bedarf.map((b) => (
+              <option key={b.baustelle} value={b.baustelle}>{b.baustelle} ({b.anzahl} 👷)</option>))}
+          </select>
+          <button className="btn-ghost sm no-print" disabled={!gewaehlt || laeuft} onClick={analysieren}>
+            {laeuft ? "…" : "🔄 " + tt("Analyse aktualisieren")}</button>
+        </div>
+        <div className="sec-b">
+          <div className="hint">{tt("Die Analyse gruppiert nach Startpunkt (aktive Unterkunft vor Wohnadresse), Abfahrtszeit und RICHTUNG (Umweg-Rechnung). Sie schlägt vor und erklärt warum — bestätigt oder abgelehnt wird von Hand, mit Grund.")}</div>
+
+          {tagesVorschlaege.map((v) => (
+            <div key={v.id} className="uk-karte">
+              <div className="uk-kopf">
+                <b className="uk-name">🚗 {v.baustelle}</b>
+                <span className={"wchip " + (v.score && v.score.summe >= 60 ? "green" : v.score && v.score.summe >= 35 ? "blue" : "amber")}
+                  title={(v.score && v.score.punkte || []).map((p) => `${p.p > 0 ? "+" : ""}${p.p} ${p.grund}`).join(" · ")}>
+                  {(v.score && v.score.stufe) || tt("Vorschlag")}</span>
+                <span className="wchip slate">🕓 {v.uhrzeit || "—"}</span>
+                {v.abfahrtEmpfohlen && <span className="wchip slate" title={tt("empfohlene Abfahrt (Fahrzeit + 15 min Puffer)")}>🚪 {v.abfahrtEmpfohlen}</span>}
+                {v.simulation && <span className="wchip amber" title={tt("enthält unbestätigte Schichten — Simulation, nicht bestätigbar (§4)")}>{tt("Simulation")}</span>}
+                {v.kmErsparnis != null && <span className="wchip green">{`−${v.kmErsparnis} km · ${v.liter} L · `}{euro(v.betrag)}</span>}
+                {v.kmErsparnis == null && <span className="wchip amber">{tt("Ersparnis unbekannt — Adressen prüfen")}</span>}
+              </div>
+              <div className="uk-fakten">
+                <span>👤 {tt("Fahrer")}: <b>{v.fahrer.name}</b>
+                  {v.fahrzeugArt === "privat" ? " 🚙 " + tt("Privatauto") : v.kennzeichen ? ` 🚐 ${v.kennzeichen}` : ""}
+                  {" · "}{v.plaetze} {tt("Plätze")}</span>
+                {v.unterkunftName && <span>🏠 {tt("Start")}: {v.unterkunftName}</span>}
+                {(v.mitfahrer || []).map((m) => (
+                  <span key={m.name}>👷 {m.name}{m.umweg != null ? ` (+${m.umweg} km)` : ""}
+                    {m.startQuelle === "unterkunft" ? " 🏠" : ""}</span>))}
+              </div>
+              {/* règle 24 : les motifs du score, lisibles. */}
+              {v.score && v.score.punkte && v.score.punkte.length > 0 &&
+                <div className="uk-fakten">
+                  {v.score.punkte.map((p, i) => (
+                    <span key={i} className="fns">{p.p > 0 ? "＋" : "−"} {tt(p.grund)}</span>))}
+                </div>}
+              {v.hinweis && <div className="warnrow">⚠️ {tt(v.hinweis)}</div>}
+              <div className="uk-akt no-print">
+                {bestForm && bestForm.vorschlagId === v.id
+                  ? <>
+                    <input className="inp" style={{ width: 220 }} placeholder={tt("Treffpunkt (statt Privatadressen)")}
+                      value={bestForm.treffpunkt} onChange={(e) => setBestForm({ ...bestForm, treffpunkt: e.target.value })} />
+                    <input className="inp" style={{ width: 90 }} placeholder={tt("Abfahrt")}
+                      value={bestForm.abfahrtZeit} onChange={(e) => setBestForm({ ...bestForm, abfahrtZeit: e.target.value })} />
+                    <button className="btn-prim" style={{ width: "auto" }} onClick={() => bestaetigen(v)}>✓ {tt("Bestätigen")}</button>
+                    <button className="btn-ghost sm" onClick={() => setBestForm(null)}>{tt("Abbrechen")}</button>
+                  </>
+                  : <>
+                    <button className="btn-dark" disabled={!!v.simulation}
+                      title={v.simulation ? tt("enthält unbestätigte Schichten — Simulation, nicht bestätigbar (§4)") : ""}
+                      onClick={() => setBestForm({ vorschlagId: v.id,
+                      treffpunkt: v.treffpunkt || v.unterkunftName || "", abfahrtZeit: v.abfahrtEmpfohlen || v.uhrzeit || "" })}>
+                      ✓ {tt("Bestätigen")} ({1 + (v.mitfahrer || []).length} 👥)</button>
+                    <button className="btn-ghost sm" onClick={() => ablehnen(v)}>✗ {tt("Ablehnen (mit Grund)")}</button>
+                  </>}
+              </div>
+            </div>))}
+          {!tagesVorschlaege.length &&
+            <div className="hint" style={{ marginTop: 8 }}>{tt("Keine offenen Vorschläge — Analyse aktualisieren, oder alles ist schon entschieden.")}</div>}
+
+          {/* §5 : personne n'est escamoté — la dernière analyse dit pourquoi. */}
+          {letzteAnalyse && (letzteAnalyse.adressePruefen.length > 0 || letzteAnalyse.alleine.length > 0
+            || letzteAnalyse.bereitsUnterwegs.length > 0 || letzteAnalyse.ohneFahrer.length > 0) &&
+            <div className="ln-panel">
+              <div className="ln-panel-t">{tt("Nicht vorgeschlagen — und warum")}</div>
+              {letzteAnalyse.adressePruefen.map((p, i) => (
+                <div key={"a" + i} className="drow"><span className="wchip amber">{tt("Adresse prüfen")}</span>
+                  <span className="grow">{p.name} — {tt(p.grund)}</span></div>))}
+              {letzteAnalyse.bereitsUnterwegs.map((p, i) => (
+                <div key={"u" + i} className="drow"><span className="wchip slate">{p.name}</span>
+                  <span className="grow">{tt(p.grund)}</span></div>))}
+              {letzteAnalyse.alleine.map((p, i) => (
+                <div key={"s" + i} className="drow"><span className="wchip slate">{p.name}</span>
+                  <span className="grow">{tt(p.grund)}{p.umweg != null ? ` (+${p.umweg} km)` : ""}</span></div>))}
+              {letzteAnalyse.ohneFahrer.map((g, i) => (
+                <div key={"f" + i} className="drow"><span className="wchip red">{tt("ohne Fahrer")}</span>
+                  <span className="grow">{g.mitglieder.map((m) => m.name).join(", ")} — {tt(g.grund)}</span></div>))}
+            </div>}
+        </div>
+      </section>
+
+      {/* ---------- Les FG TRAITÉES du jour : le cycle §11 visible ---------- */}
+      {tagesFgs.length > 0 &&
+        <section className="sec">
+          <div className="sec-h"><span className="sec-n">✓</span>
+            <span className="sec-t">{tt("ENTSCHIEDEN AN DIESEM TAG")} ({tagesFgs.length})</span></div>
+          <div className="sec-b">
+            {tagesFgs.map((f) => (
+              <div key={f.id} className="uk-karte">
+                <div className="uk-kopf">
+                  <b className="uk-name">🚗 {f.baustelle}</b>
+                  <span className={"wchip " + (STATUS_FARBE[f.status] || "slate")}>{tt(f.status)}</span>
+                  <span className="wchip slate">🕓 {f.abfahrtZeit || f.uhrzeit || "—"}</span>
+                  {f.kmErsparnis != null && <span className="wchip green">{`−${f.kmErsparnis} km`}</span>}
+                  {f.durchgefuehrt && <span className="wchip green">✓ {tt("durchgeführt — Ersparnis real")}</span>}
+                </div>
+                <div className="uk-fakten">
+                  <span>👤 {f.fahrer.name}{f.kennzeichen ? ` · ${f.kennzeichen}` : ""}</span>
+                  {f.treffpunkt && <span>📍 {tt("Treffpunkt")}: {f.treffpunkt}</span>}
+                  <span>🧑‍🤝‍🧑 {(f.mitfahrer || []).map((m) => m.name).join(", ")}</span>
+                </div>
+                <div className="uk-akt no-print">
+                  {f.status === "Bestätigt" && !f.durchgefuehrt &&
+                    <button className="btn-ghost sm" onClick={async () => {
+                      try {
+                        // §15 : le statut de la Schicht borne la réalité de l'économie.
+                        const e = tagEintraege.find((x) => String(x.baustelle || "").trim().toLowerCase()
+                          === String(f.baustelle || "").trim().toLowerCase() && x.status);
+                        await fahrgemeinschaftenRepository.durchgefuehrtSetzen(f.id, true, akteur,
+                          { schichtStatus: e ? e.status : null });
+                        toast && toast(tt("Als durchgeführt markiert — Ersparnis zählt real"));
+                      } catch (e) { toast && toast(e.message, "err"); }
+                    }}>✓ {tt("durchgeführt")}</button>}
+                  {f.status === "Bestätigt" &&
+                    <button className="btn-ghost sm" title={tt("Treffpunkt / Abfahrt ändern — Beteiligte werden informiert")}
+                      onClick={async () => {
+                        const treff = prompt(tt("Neuer Treffpunkt?"), f.treffpunkt || "");
+                        if (treff == null) return;
+                        const zeit = prompt(tt("Neue Abfahrtszeit?"), f.abfahrtZeit || f.uhrzeit || "");
+                        if (zeit == null) return;
+                        try { await fahrgemeinschaftenRepository.aendern(f.id, { treffpunkt: treff, abfahrtZeit: zeit }, akteur);
+                          toast && toast(tt("Geändert — Beteiligte informiert")); }
+                        catch (e) { toast && toast(e.message, "err"); }
+                      }}>✏ {tt("ändern")}</button>}
+                  {f.status === "Bestätigt" &&
+                    <button className="btn-ghost sm" onClick={async () => {
+                      const text = prompt(tt("Was ist das Problem? (Pflicht)"));
+                      if (text == null || !text.trim()) return;
+                      try {
+                        await fgProblemRepository.melden({ fgId: f.id, typ: "sonstiges", text }, akteur);
+                        await fahrgemeinschaftenRepository.statusSetzen(f.id, "Problem", akteur, text);
+                        toast && toast(tt("Problem gemeldet"));
+                      } catch (e) { toast && toast(e.message, "err"); }
+                    }}>⚠ {tt("Problem melden")}</button>}
+                  {(f.status === "Bestätigt" || f.status === "Problem") &&
+                    <button className="btn-ghost sm" onClick={async () => {
+                      try { await fahrgemeinschaftenRepository.statusSetzen(f.id, "Beendet", akteur, null);
+                        toast && toast(tt("Beendet — bleibt dokumentiert")); }
+                      catch (e) { toast && toast(e.message, "err"); }
+                    }}>⏹ {tt("beenden")}</button>}
+                </div>
+              </div>))}
+          </div>
+        </section>}
+    </>
+  );
+}
