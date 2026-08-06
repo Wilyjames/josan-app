@@ -135,11 +135,15 @@ export function zuordnungStatusInfo(status) {
 // ============================================================
 
 /** Comment un coût agit. L'ordre est celui du panneau. */
-export const KOSTEN_WIRKUNG = ["pauschal_tage", "pauschal_umsatz", "direkt", "aufteilen", "nicht_umlegen"];
+export const KOSTEN_WIRKUNG = ["pauschal_tage", "pauschal_umsatz", "pauschal_schichten", "pauschal_gleich", "direkt", "aufteilen", "nicht_umlegen"];
 
 export const WIRKUNG_META = {
   pauschal_tage:  { label: "Pauschal auf alle Baustellen (nach Einsatztagen)", regel: "pro_kopf_tag",  ic: "⚖" },
   pauschal_umsatz:{ label: "Pauschal auf alle Baustellen (nach Umsatz)",       regel: "umsatzanteil", ic: "📊" },
+  // Konzept 07.08 §D : le moteur porte aussi « nach Anzahl der Schichten »
+  // et « nach gleichmäßiger Verteilung » — deux clés que le concept nomme.
+  pauschal_schichten:{ label: "Pauschal auf alle Baustellen (nach Schichten)", regel: "schichtenanteil", ic: "🔢" },
+  pauschal_gleich:{ label: "Pauschal auf alle Baustellen (gleichmäßig)",       regel: "gleichverteilung", ic: "🟰" },
   direkt:         { label: "Direkt auf EINE Baustelle (A-Nr. oder Name)",      regel: "direkt",       ic: "🎯" },
   aufteilen:      { label: "Auf mehrere Baustellen verteilen (%)",             regel: "aufteilen",    ic: "✂" },
   nicht_umlegen:  { label: "Nicht umlegen (Gemeinkosten, keine Baustelle)",    regel: "nicht_umlegen", ic: "∅" },
@@ -290,7 +294,9 @@ export function effektiveZuordnung(kp, decision, modell = null, baustellen = [])
   if (v.nichtUmlegen && (!d || d.status !== "manuell" || !clean(d.baustelle)))
     return { baustelle: null, pauschal: false, nichtUmlegen: true, status: d && d.status ? d.status : "vorschlag" };
   if (!d || !d.status || d.status === "vorschlag") {
-    return { baustelle: v.baustelle, pauschal: v.pauschal, status: "vorschlag" };
+    // §C.4 : « direkt » sans cible résoluble n'est PAS une pauschalisation —
+    // c'est une question ouverte. Le flag `offen` survit jusqu'au calcul.
+    return { baustelle: v.baustelle, pauschal: v.pauschal, offen: !!v.offen, status: "vorschlag" };
   }
   if (d.status === "abgelehnt") {
     // Refus du Vorschlag SANS réaffectation → coût pauschalisé sur tous.
@@ -301,7 +307,7 @@ export function effektiveZuordnung(kp, decision, modell = null, baustellen = [])
     return { baustelle: bs, pauschal: !bs, status: "manuell" };
   }
   // bestaetigt : on garde le Vorschlag tel quel.
-  return { baustelle: v.baustelle, pauschal: v.pauschal, status: "bestaetigt" };
+  return { baustelle: v.baustelle, pauschal: v.pauschal, offen: !!v.offen, status: "bestaetigt" };
 }
 
 /** File de Zuordnung présentée au Statistiker (Vorschläge à prüfen d'abord).
@@ -409,6 +415,9 @@ export function verteileKostenPositionen({ bs, kostenPositionen = [], decisions 
   einstellungen = null } = {}) {
   let pauschalTageCt = 0;   // Umlage pro_kopf_tag
   let pauschalUmsatzCt = 0; // Umlage umsatzanteil
+  let pauschalSchichtenCt = 0; // §D : nach Anzahl der Schichten
+  let pauschalGleichCt = 0;    // §D : gleichmäßige Verteilung
+  let offenCt = 0;             // §C.4 : nicht zugeordnet — ATTEND une décision
   const pauschalItems = [];
   const modell = kostenmodell(einstellungen);
   // Les Baustellen connues, pour résoudre une A-Nummer en nom de chantier.
@@ -421,6 +430,13 @@ export function verteileKostenPositionen({ bs, kostenPositionen = [], decisions 
     // part — un montant écarté doit rester visible, jamais s'évaporer.
     if (eff.nichtUmlegen) { nichtUmgelegtCt += positionBetragCt(kp, satzBasis); continue; }
     const betragCt = positionBetragCt(kp, satzBasis);
+    // §C.4 / Regel 8 : une affectation directe SANS cible fiable ne se
+    // répartit pas en douce — elle attend, visible, dans la file de contrôle.
+    if (eff.offen && !eff.baustelle) {
+      offenCt += betragCt;
+      pauschalItems.push({ id: kp.id, betrag: eur2(betragCt), label: kostenPositionLabel(kp), schluessel: "nicht_zugeordnet" });
+      continue;
+    }
     // Répartition d'un coût sur PLUSIEURS Baustellen (Wortlaut 19.07, sehr wichtig) :
     // kp.aufteilung = [{ baustelle, prozent }] → le betrag est ventilé par % (direct).
     if (kp.verteilungsregel === "aufteilen" && Array.isArray(kp.aufteilung) && kp.aufteilung.some((a) => clean(a && a.baustelle))) {
@@ -474,9 +490,15 @@ export function verteileKostenPositionen({ bs, kostenPositionen = [], decisions 
       // Le panneau du Wortlaut (n°26/27) affichait un choix qui ne changeait
       // rien : un chantier de 20 jours à 10 000 € et un de 5 jours à 40 000 €
       // se partageaient une panne au prorata des JOURS, jamais du chiffre.
-      const umsatz = wirkungFuer(kp, modell) === "pauschal_umsatz";
-      if (umsatz) pauschalUmsatzCt += betragCt; else pauschalTageCt += betragCt;
-      pauschalItems.push({ id: kp.id, betrag: eur2(betragCt), label: kostenPositionLabel(kp), schluessel: umsatz ? "umsatzanteil" : "pro_kopf_tag" });
+      const w = wirkungFuer(kp, modell);
+      if (w === "pauschal_umsatz") pauschalUmsatzCt += betragCt;
+      else if (w === "pauschal_schichten") pauschalSchichtenCt += betragCt;
+      else if (w === "pauschal_gleich") pauschalGleichCt += betragCt;
+      else pauschalTageCt += betragCt;
+      pauschalItems.push({ id: kp.id, betrag: eur2(betragCt), label: kostenPositionLabel(kp),
+        schluessel: w === "pauschal_umsatz" ? "umsatzanteil"
+          : w === "pauschal_schichten" ? "schichtenanteil"
+            : w === "pauschal_gleich" ? "gleichverteilung" : "pro_kopf_tag" });
       continue;
     }
     const key = clean(eff.baustelle) || "—";
@@ -492,16 +514,20 @@ export function verteileKostenPositionen({ bs, kostenPositionen = [], decisions 
     if (kp.kategorie === "material") bs.get(key).materialCt += betragCt;
     else bs.get(key).sonstigeCt += betragCt;
   }
-  // pauschalCt : total (compat) ; détail par clé pour la double répartition.
-  return { pauschalCt: pauschalTageCt + pauschalUmsatzCt, pauschalTageCt, pauschalUmsatzCt,
-    pauschalItems, nichtUmgelegtCt };
+  // pauschalCt : total (compat) ; détail par clé pour la répartition.
+  return { pauschalCt: pauschalTageCt + pauschalUmsatzCt + pauschalSchichtenCt + pauschalGleichCt,
+    pauschalTageCt, pauschalUmsatzCt, pauschalSchichtenCt, pauschalGleichCt,
+    pauschalItems, nichtUmgelegtCt, offenCt };
 }
 
 export function kostenPositionLabel(kp) {
   if (!kp) return "—";
-  if (kp.bezeichnung) return clean(kp.bezeichnung);
-  if (kp.kategorie === "frei") return clean(kp.kategorieFrei) || "Freie Kategorie";
-  return kp.kategorie || "Kosten";
+  // Regel 4 : une position DÉRIVÉE dit d'où elle vient — sa source fait
+  // partie de son nom dans la file de validation.
+  const quelle = kp.abgeleitet && clean(kp.quelle) ? ` [${clean(kp.quelle)}]` : "";
+  if (kp.bezeichnung) return clean(kp.bezeichnung) + quelle;
+  if (kp.kategorie === "frei") return (clean(kp.kategorieFrei) || "Freie Kategorie") + quelle;
+  return (kp.kategorie || "Kosten") + quelle;
 }
 
 // ============================================================
@@ -554,19 +580,23 @@ export function rentabilitaetJeBaustelle({
   const basisEinsatz = basisRows.reduce((s, r) => s + (r.anzahl || 0), 0);
 
   // Kosten-Positionen directes → sonstige ; pauschal → 2 pools (pro_kopf_tag / umsatzanteil).
-  const { pauschalTageCt, pauschalUmsatzCt, pauschalItems } =
+  const { pauschalTageCt, pauschalUmsatzCt, pauschalSchichtenCt, pauschalGleichCt,
+    pauschalItems, nichtUmgelegtCt, offenCt } =
     verteileKostenPositionen({ bs, kostenPositionen, decisions, periode, ankerIso,
       satzBasis: { einsatztag: basisTage, einsatz: basisEinsatz }, einsaetze, einstellungen });
 
   const carburantPauschalCt = ct(besondereKosten);
-  const kostenPauschalCt = pauschalTageCt + pauschalUmsatzCt;
+  const kostenPauschalCt = pauschalTageCt + pauschalUmsatzCt + pauschalSchichtenCt + pauschalGleichCt;
   const tagePoolCt = pauschalTageCt + carburantPauschalCt; // pro_kopf_tag + carburant Besondere
   const umsatzPoolCt = pauschalUmsatzCt;                   // umsatzanteil
-  const pauschalGesamtCt = tagePoolCt + umsatzPoolCt;
+  const schichtenPoolCt = pauschalSchichtenCt;             // §D : nach Schichten
+  const gleichPoolCt = pauschalGleichCt;                   // §D : gleichmäßig
+  const pauschalGesamtCt = tagePoolCt + umsatzPoolCt + schichtenPoolCt + gleichPoolCt;
 
   let rows = [...bs.values()];
   const schluesselTage = pauschalSchluessel(rows);
   const gesamtErloesCt = rows.reduce((s, r) => s + (r.erloesCt || 0), 0);
+  const gesamtSchichten = rows.reduce((s, r) => s + (r.anzahl || 0), 0);
 
   // Répartition traçable : pool pro_kopf_tag par Einsatz-Tage, pool umsatzanteil
   // par part d'Erlös (repli parts égales). Dernière ligne absorbe l'arrondi.
@@ -578,7 +608,11 @@ export function rentabilitaetJeBaustelle({
       const umsatzPart = gesamtErloesCt > 0
         ? Math.round(umsatzPoolCt * ((r.erloesCt || 0) / gesamtErloesCt))
         : (rows.length ? Math.round(umsatzPoolCt / rows.length) : 0);
-      r.pauschalCt = tagePart + umsatzPart;
+      const schichtenPart = gesamtSchichten > 0
+        ? Math.round(schichtenPoolCt * ((r.anzahl || 0) / gesamtSchichten))
+        : (rows.length ? Math.round(schichtenPoolCt / rows.length) : 0);
+      const gleichPart = rows.length ? Math.round(gleichPoolCt / rows.length) : 0;
+      r.pauschalCt = tagePart + umsatzPart + schichtenPart + gleichPart;
     }
     verteiltCt += r.pauschalCt;
   });
@@ -628,8 +662,14 @@ export function rentabilitaetJeBaustelle({
       kosten: eur2(kostenPauschalCt),
       proKopfTag: eur2(pauschalTageCt),
       umsatzanteil: eur2(pauschalUmsatzCt),
+      schichtenanteil: eur2(pauschalSchichtenCt),
+      gleichverteilung: eur2(pauschalGleichCt),
       gesamt: eur2(pauschalGesamtCt),
       verteilt: eur2(verteiltCt),
+      // Regeln 2/8 : ce qui n'est PAS réparti reste un chiffre VISIBLE du
+      // résultat — écarté (Gemeinkosten) ou en attente (nicht zugeordnet).
+      nichtUmgelegt: eur2(nichtUmgelegtCt),
+      nichtZugeordnet: eur2(offenCt),
       items: pauschalItems,
       anzahlBaustellen: zeilen.length,
     },

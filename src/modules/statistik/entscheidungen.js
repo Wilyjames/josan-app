@@ -56,6 +56,7 @@ const _entscheidungen = {
       problem: clean(daten.problem), massnahme: clean(daten.massnahme),
       verantwortlich: clean(daten.verantwortlich),
       bereich: clean(daten.bereich) || "sonstiges",
+      kostenAktuell: +daten.kostenAktuell || 0,
       potenzialKosten: +daten.potenzialKosten || 0,
       potenzialErloes: +daten.potenzialErloes || 0,
       frist: daten.frist || "", vertrauen: clean(daten.vertrauen) || "mittel",
@@ -67,7 +68,11 @@ const _entscheidungen = {
       ref: e.id, details: { baustelle: e.baustelle, massnahme: e.massnahme,
         potenzial: e.potenzialKosten + e.potenzialErloes } });
     invalidiere();
-    await melde({ an: "dispo:" + (daten.verantwortlichDrole || "einsatzleiter"),
+    // §Q — la cloche va au domaine que la décision concerne.
+    const BEREICH_DROLE = { kraftstoff: "kraftstoff", fuhrpark: "fuhrpark",
+      unterkunft: "verwaltung", lohn: "chefin" };
+    await melde({ an: "dispo:" + (daten.verantwortlichDrole
+        || BEREICH_DROLE[clean(daten.bereich)] || "einsatzleiter"),
       typ: "statistik_entscheidung", prioritaet: "wichtig",
       titel: `Entscheidung nötig: ${e.baustelle}`,
       text: `${e.problem} — Vorschlag: ${e.massnahme}`
@@ -80,6 +85,10 @@ const _entscheidungen = {
   /** §K — chaque pas du cycle est tracé : qui, quand, pourquoi. */
   async statusSetzen(id, status, akteur, notiz) {
     if (!ENTSCHEIDUNG_STATUS.includes(status)) throw new Error("Unbekannter Status.");
+    // §K : « Wirkung bestätigt » / « Ohne Wirkung » sont le résultat d'une
+    // MESURE (wirkungErfassen), jamais d'un clic de statut.
+    if (status === "Wirkung bestätigt" || status === "Ohne Wirkung")
+      throw new Error("Die Wirkung wird GEMESSEN (erreichter Betrag erfassen) — nicht per Status gesetzt.");
     if (status === "Abgelehnt" && !clean(notiz))
       throw new Error("Ablehnung braucht einen Grund — er bleibt dokumentiert.");
     const alt = await _entscheidungen.liste();
@@ -97,14 +106,21 @@ const _entscheidungen = {
 
   /** §K — la mesure du résultat : obtenu contre prévu, jugé par la règle
    *  (≥60 % du prévu = Wirkung bestätigt). Le chiffre ne se maquille pas. */
-  async wirkungErfassen(id, erreicht, akteur, notiz) {
-    if (!(+erreicht >= 0)) throw new Error("Erreichter Betrag: Zahl ≥ 0.");
+  async wirkungErfassen(id, erreicht, akteur, notiz, { erreichtKosten = null, erreichtErloes = null } = {}) {
+    // Un OK sur un champ vide n'est pas un zéro mesuré — il ne clôt rien.
+    if (erreicht == null || String(erreicht).trim() === "" || !isFinite(+erreicht) || +erreicht < 0)
+      throw new Error("Erreichter Betrag: Zahl ≥ 0 — leer ist keine Messung.");
     const alt = await _entscheidungen.liste();
     const e = alt.find((x) => x.id === id);
     if (!e) throw new Error("Entscheidung nicht gefunden.");
     const w = wirkungBewerten({ geplant: (+e.potenzialKosten || 0) + (+e.potenzialErloes || 0),
       erreicht: +erreicht });
-    const neu = { ...e, erreicht: +erreicht, wirkung: w, status: w.urteil,
+    const neu = { ...e, erreicht: +erreicht,
+      // §K : économie et recette obtenues restent DEUX chiffres quand
+      // l'écran les fournit — comme le prévu.
+      erreichtKosten: erreichtKosten != null ? +erreichtKosten : null,
+      erreichtErloes: erreichtErloes != null ? +erreichtErloes : null,
+      wirkung: w, status: w.urteil,
       verlauf: [...(e.verlauf || []), { status: w.urteil, ts: new Date().toISOString(),
         von: akteur || null, notiz: clean(notiz) || null }] };
     await sSet(ENTSCHEIDUNG_KEY, { entscheidungen: alt.map((x) => (x.id === id ? neu : x)) });
@@ -128,8 +144,6 @@ const _regeln = {
     const p = patch || {};
     if (p.margeGruen != null && !(+p.margeGruen > 0)) throw new Error("Marge Grün: positive Zahl.");
     if (p.margeOrange != null && !(+p.margeOrange >= 0)) throw new Error("Marge Orange: Zahl ≥ 0.");
-    if (p.margeGruen != null && p.margeOrange != null && +p.margeOrange >= +p.margeGruen)
-      throw new Error("Orange-Schwelle muss unter der Grün-Schwelle liegen.");
     if (p.qualitaetMin != null && !(+p.qualitaetMin >= 0 && +p.qualitaetMin <= 100))
       throw new Error("Qualitäts-Schwelle: 0–100 %.");
     if (p.verwaltungMethode != null
@@ -137,6 +151,10 @@ const _regeln = {
       throw new Error("Unbekannte Verwaltungs-Methode.");
     const alt = await _regeln.lesen();
     const neu = wirtschaftRegelnMitStandard({ ...alt, ...p });
+    // L'échelle se juge sur le RÉSULTAT fusionné — patcher un seul seuil
+    // ne doit pas pouvoir inverser l'échelle en douce.
+    if (+neu.margeOrange >= +neu.margeGruen)
+      throw new Error("Orange-Schwelle muss unter der Grün-Schwelle liegen.");
     await sSet(WIRTSCHAFT_REGELN_KEY, neu);
     await logEreignis({ domaene: "statistik", aktion: "wirtschaftregeln_geaendert", akteur,
       vorher: JSON.stringify(alt), nachher: JSON.stringify(neu),

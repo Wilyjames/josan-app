@@ -9,7 +9,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
-import { euro } from "../../../lib/format.js";
+import { euro, clean } from "../../../lib/format.js";
+import { sGet } from "../../../lib/storage.js";
 import { entscheidungRepository, wirtschaftRegelnRepository } from "../entscheidungen.js";
 import { pilotUebersicht, wirtschaftsAlarme, ursachenAusVergleich, simulation,
   verwaltungsPauschale, doppelVerdacht, WIRTSCHAFT_REGELN_STANDARD } from "../wirtschaft.js";
@@ -34,49 +35,109 @@ export default function WirtschaftCockpit({ ctx }) {
 
   // §F — les Erlöse encore OUVERTS : les Forderungen (fakturiert, nicht
   // bezahlt) par Baustelle — jamais présentées comme liquidité.
+  const schluessel = (b) => clean(b).toLowerCase();
   const erloesOffenBy = useMemo(() => {
-    const by = {};
+    const by = Object.create(null);
     for (const f of geld.forderungen || []) {
-      const k = String(f.baustelle || "").trim().toLowerCase();
+      const k = schluessel(f.baustelle);
       if (!k) continue;
       by[k] = R2((by[k] || 0) + (+f.offen || 0));
     }
     return by;
+     
   }, [geld.forderungen]);
+
+  // §G — la Prognose vit sur les PROJEKTE réels : leur période donne le
+  // couru et le restant. Sans projet daté, la Prognose se tait (honnête).
+  const qPj = useQuery({ queryKey: ["statistik", "projekte"],
+    queryFn: async () => (await sGet("state:projekte", [])) || [] });
+  const zeitraumBy = useMemo(() => {
+    const by = Object.create(null);
+    const heute = new Date();
+    for (const p of qPj.data || []) {
+      const k = schluessel(p && p.baustelle);
+      if (!k || !p.von || !p.bis) continue;
+      const von = new Date(p.von + "T00:00:00"), bis = new Date(p.bis + "T23:59:59");
+      if (isNaN(von) || isNaN(bis)) continue;
+      const gelaufen = Math.max(0, Math.round((heute - von) / 86400000));
+      const rest = Math.max(0, Math.round((bis - heute) / 86400000));
+      if (gelaufen > 0 && rest > 0) by[k] = { tageGelaufen: gelaufen, tageRest: rest };
+    }
+    return by;
+     
+  }, [qPj.data]);
 
   // §B.9 — la Verwaltungspauschale par règle s'AJOUTE aux lignes (marquée),
   // puis §O : ce qui manque, nommé par Baustelle.
   const zeilenMitVerwaltung = useMemo(() => {
-    const pauschale = verwaltungsPauschale({ zeilen: res.zeilen, regeln, monat: res.ankerKey });
-    const je = new Map(pauschale.map((p) => [String(p.baustelle).trim().toLowerCase(), p.betrag]));
+    // longueur de la période affichée, en mois — pour la méthode je_monat.
+    const monate = ctx.periode === "jahr" ? 12 : ctx.periode === "monat" ? 1
+      : ctx.periode === "woche" ? R2(12 / 52) : R2(1 / 30);
+    // Regel 3 : des Verwaltungskosten RÉELS déjà saisis font taire la Pauschale.
+    const echte = (ctx.st.alleKosten || []).some((k) => k && k.kategorie === "verwaltung" && !k.pauschalisiert);
+    const pauschale = verwaltungsPauschale({ zeilen: res.zeilen, regeln, monat: res.ankerKey,
+      monate, hatEchteVerwaltung: echte });
+    const je = new Map(pauschale.map((p) => [schluessel(p.baustelle), p.betrag]));
     return res.zeilen.map((z) => {
-      const v = je.get(String(z.baustelle).trim().toLowerCase()) || 0;
+      const v = je.get(schluessel(z.baustelle)) || 0;
       if (!v) return { ...z, verwaltung: 0 };
       const kosten = R2(z.kosten + v), gewinn = R2(z.erloes - kosten);
       return { ...z, verwaltung: v, kosten, gewinn,
         marge: z.erloes > 0 ? R2(gewinn / z.erloes * 100) : null };
     });
-  }, [res.zeilen, regeln, res.ankerKey]);
+     
+  }, [res.zeilen, regeln, res.ankerKey, ctx.periode, ctx.st.alleKosten]);
+
+  // §B.1 — la part des Schichten NON CONFIRMÉES, par Baustelle (comptée
+  // depuis les Einsätze de la période — geld.all porte le flag).
+  const unbestBy = useMemo(() => {
+    const by = Object.create(null);
+    for (const e of geld.all || []) {
+      if (!e || !e.unbestaetigt) continue;
+      const k = schluessel(e.baustelle);
+      if (!k) continue;
+      by[k] = (by[k] || 0) + 1;
+    }
+    return by;
+     
+  }, [geld.all]);
 
   const fehlendBy = useMemo(() => {
-    const by = {};
+    const by = Object.create(null);
+    const echt = ctx.st.echterKraftstoff instanceof Set ? ctx.st.echterKraftstoff : new Set();
     for (const z of zeilenMitVerwaltung) {
-      const k = String(z.baustelle).trim().toLowerCase();
+      const k = schluessel(z.baustelle);
       const f = [];
       if (z.anzahl > 0 && !(z.erloes > 0))
         f.push({ text: tt("keine Erlöse erfasst — LN/Rechnung fehlt"), gewicht: 6 });
       if ((erloesOffenBy[k] || 0) > 0)
         f.push({ text: tt("offene Forderungen") + `: ${euro(erloesOffenBy[k])}`, gewicht: 2 });
+      // §B.1 : des heures pas encore bestätigt = un Lohn encore PROVISOIRE.
+      if (unbestBy[k] > 0)
+        f.push({ text: `${unbestBy[k]} ${tt("Schichten nicht bestätigt — Lohn vorläufig")}`,
+          gewicht: Math.min(6, unbestBy[k]) });
+      // §B.2 : le carburant estimé n'est pas un coût prouvé.
+      if (z.kraftstoff > 0 && !echt.has(z.baustelle))
+        f.push({ text: tt("Kraftstoff geschätzt — keine echten Belege"), gewicht: 1 });
       if (f.length) by[k] = f;
     }
     return by;
-  }, [zeilenMitVerwaltung, erloesOffenBy]);
+     
+  }, [zeilenMitVerwaltung, erloesOffenBy, unbestBy, ctx.st.echterKraftstoff]);
 
   const pilot = useMemo(() => pilotUebersicht({ zeilen: zeilenMitVerwaltung,
-    entscheidungen, regeln, erloesOffenBy, fehlendBy }),
-  [zeilenMitVerwaltung, entscheidungen, regeln, erloesOffenBy, fehlendBy]);
+    entscheidungen, regeln, erloesOffenBy, fehlendBy, zeitraumBy }),
+  [zeilenMitVerwaltung, entscheidungen, regeln, erloesOffenBy, fehlendBy, zeitraumBy]);
 
-  const alarme = useMemo(() => wirtschaftsAlarme({ rows: pilot.rows, regeln }), [pilot.rows, regeln]);
+  const alarme = useMemo(() => {
+    const nichtZugeordnet = R2((res.pauschal.nichtUmgelegt || 0) + (res.pauschal.nichtZugeordnet || 0));
+    const ohneErloes = pilot.rows.filter((r) => r.anzahl > 0 && !(r.erloes > 0))
+      .reduce((sum, r) => sum + r.anzahl, 0);
+    return wirtschaftsAlarme({ rows: pilot.rows, regeln, nichtZugeordnet,
+      offeneStundenText: ohneErloes > 0
+        ? `${ohneErloes} ${tt("Schichten geleistet, aber ohne LN/Rechnung nicht fakturierbar")} (${res.ankerKey}).`
+        : "" });
+  }, [pilot.rows, regeln, res.pauschal, res.ankerKey]);
   // §E — deux positions qui semblent être le MÊME coût : alerte, jamais
   // une absorption silencieuse.
   const doppel = useMemo(() => doppelVerdacht(ctx.st.alleKosten || []), [ctx.st.alleKosten]);
@@ -90,8 +151,9 @@ export default function WirtschaftCockpit({ ctx }) {
         an: "dispo:chefin", typ: "statistik_" + a.typ,
         prioritaet: a.prio === "wichtig" ? "wichtig" : "info",
         titel: tt("Wirtschaftlichkeit") + (a.baustelle ? `: ${a.baustelle}` : ""),
-        text: a.text, ziel: { view: "rentab" },
+        text: `[${res.ankerKey}] ` + a.text, ziel: { view: "rentab" },
       }).catch(() => {});
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- res.ankerKey suit alarme
   }, [alarme]);
 
   const regelnSpeichern = async () => {
@@ -169,8 +231,9 @@ export default function WirtschaftCockpit({ ctx }) {
       {offenRow && (() => {
         const r = pilot.rows.find((x) => x.baustelle === offenRow);
         if (!r) return null;
-        return <BaustellenDetail row={r} alle={pilot.rows} entscheidungen={entscheidungen}
-          regeln={regeln} toast={toast} akteur={akteur} />;
+        return <BaustellenDetail key={r.baustelle} row={r} alle={pilot.rows}
+          entscheidungen={entscheidungen} regeln={regeln} toast={toast} akteur={akteur}
+          unbestaetigt={unbestBy[schluessel(r.baustelle)] || 0} />;
       })()}
 
       {/* ---------- §H/§B.9 : les Regeln ---------- */}
@@ -225,7 +288,7 @@ export default function WirtschaftCockpit({ ctx }) {
 //  Le détail d'UNE Baustelle : §I Ursachen · §J/§K Entscheidungen ·
 //  §L Simulation. Tout part de la ligne déjà calculée — règle 19.
 // ============================================================
-function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur }) {
+function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, unbestaetigt = 0 }) {
   const [neuForm, setNeuForm] = useState(null);
   const [massnahmen, setMassnahmen] = useState([]);
   const [simForm, setSimForm] = useState({ label: "", betrag: "", art: "kosten" });
@@ -239,7 +302,21 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur }) 
   }, [row, alle]);
 
   const meine = entscheidungen.filter((e) =>
-    String(e.baustelle).trim().toLowerCase() === String(row.baustelle).trim().toLowerCase());
+    clean(e.baustelle).toLowerCase() === clean(row.baustelle).toLowerCase());
+
+  // §G — les indicateurs par unité : la Baustelle en chiffres tenables.
+  const direkteKosten = R2(row.kosten - (row.pauschalUmlage || 0) - (row.verwaltung || 0));
+  const kennzahlen = [
+    { l: tt("Deckungsbeitrag"), w: euro(R2(row.erloes - direkteKosten)) },
+    { l: tt("Kosten je Schicht"), w: row.anzahl > 0 ? euro(R2(row.kosten / row.anzahl)) : "—" },
+    { l: tt("Kosten je Einsatztag"), w: row.tage > 0 ? euro(R2(row.kosten / row.tage)) : "—" },
+    { l: tt("Erlös je Schicht"), w: row.anzahl > 0 ? euro(R2(row.erloes / row.anzahl)) : "—" },
+  ];
+  // §N — la structure des coûts : Ist par poste, médiane comparable en Soll.
+  const struktur = useMemo(() => {
+    const d = defizitAnalyse(row, alle);
+    return ((d && d.posten) || []).filter((p) => p.wert > 0 || p.median > 0);
+  }, [row, alle]);
 
   // §L — la simulation, jamais le réel.
   const sim = useMemo(() => massnahmen.length
@@ -262,17 +339,65 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur }) 
       toast && toast(tt("Status gesetzt ✓"));
     } catch (err) { toast && toast(err.message, "err"); }
   };
+  // Une saisie « 1.150,50 » vaut 1150.50 — la virgule n'est pas une erreur.
+  const zahlAus = (s) => {
+    const t = String(s == null ? "" : s).trim().replace(/\./g, "").replace(",", ".");
+    return t === "" || isNaN(+t) ? null : +t;
+  };
   const wirkung = async (e) => {
-    const w = prompt(tt("Erreichte Ersparnis/Mehrerlös in € (nach Messzeitraum)?"));
-    if (w == null || !(+w >= 0)) return;
+    const k = zahlAus(prompt(tt("Erreichte ERSPARNIS in € (nach Messzeitraum)?"), "0"));
+    if (k == null) return;
+    const er = zahlAus(prompt(tt("Erreichter MEHRERLÖS in €?"), "0"));
+    if (er == null) return;
     try {
-      const fertig = await entscheidungRepository.wirkungErfassen(e.id, +w, akteur, null);
+      const fertig = await entscheidungRepository.wirkungErfassen(e.id, k + er, akteur, null,
+        { erreichtKosten: k, erreichtErloes: er });
       toast && toast(tt(fertig.status) + (fertig.wirkung.quote != null ? ` — ${fertig.wirkung.quote} % ${tt("vom Plan")}` : ""));
     } catch (err) { toast && toast(err.message, "err"); }
   };
 
   return (
     <>
+      {/* ---------- §N : Kostenstruktur + §F : Erlösstruktur ---------- */}
+      <section className="sec">
+        <div className="sec-h"><span className="sec-n">🧮</span>
+          <span className="sec-t">{tt("KOSTENSTRUKTUR & ERLÖSE")} — {row.baustelle}</span></div>
+        <div className="sec-b">
+          <div className="uk-fakten">
+            {kennzahlen.map((k) => <span key={k.l}>{k.l}: <b>{k.w}</b></span>)}
+          </div>
+          {struktur.length > 0 &&
+            <div className="table-scroll" style={{ marginTop: 8 }}>
+              <table className="tbl"><thead><tr>
+                <th>{tt("Kostenart")}</th><th className="r">{tt("Ist")}</th>
+                <th className="r">{tt("Vergleich (Median)")}</th><th className="r">{tt("Abweichung")}</th>
+              </tr></thead><tbody>
+                {struktur.map((p) => (
+                  <tr key={p.key}>
+                    <td className="b">{p.label}
+                      {p.key === "lohn" && unbestaetigt > 0 &&
+                        <span className="fns" title={tt("Schichten nicht bestätigt — Lohn vorläufig")}> · {tt("vorläufig")}</span>}
+                    </td>
+                    <td className="r tnum">{euro(p.wert)}</td>
+                    <td className="r tnum">{p.median > 0 ? euro(p.median) : "—"}</td>
+                    <td className="r tnum" style={{ color: p.ueberMedian > 0 ? "#A2332F" : undefined }}>
+                      {p.median > 0 ? (p.ueberMedian > 0 ? "+" : "") + euro(p.ueberMedian) : "—"}</td>
+                  </tr>))}
+                {(row.verwaltung || 0) > 0 &&
+                  <tr><td className="b">{tt("Verwaltung (Pauschale)")}</td>
+                    <td className="r tnum">{euro(row.verwaltung)}</td><td className="r">—</td><td className="r">—</td></tr>}
+              </tbody></table>
+            </div>}
+          {/* §F : les niveaux d'Erlös — le payé n'est jamais confondu avec l'ouvert. */}
+          <div className="uk-fakten" style={{ marginTop: 8 }}>
+            <span>💰 {tt("Erlöse fakturiert")}: <b>{euro(row.erloes)}</b></span>
+            <span>✅ {tt("davon eingegangen")}: <b>{euro(R2(row.erloes - (row.erloesOffen || 0)))}</b></span>
+            <span>⏳ {tt("offene Forderungen")}: <b>{euro(row.erloesOffen || 0)}</b></span>
+            {row.prognose && <span>🔮 {tt("Prognose")}: <b>{euro(row.prognose.ergebnis)}</b> <span className="fns">({tt("geschätzt")})</span></span>}
+          </div>
+        </div>
+      </section>
+
       {/* ---------- §I : Ursachen ---------- */}
       <section className="sec">
         <div className="sec-h"><span className="sec-n">🔍</span>
@@ -300,7 +425,8 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur }) 
           <span className="sec-t">{tt("ENTSCHEIDUNGSCENTER")} ({meine.length})</span>
           <span className="grow" />
           <button className="btn-ghost sm no-print" onClick={() => setNeuForm({ problem: "", massnahme: "",
-            verantwortlich: "", bereich: "lohn", potenzialKosten: "", potenzialErloes: "", frist: "" })}>
+            verantwortlich: "", bereich: "lohn", kostenAktuell: "", potenzialKosten: "",
+            potenzialErloes: "", frist: "", vertrauen: "mittel" })}>
             + {tt("Entscheidung vorschlagen")}</button>
         </div>
         <div className="sec-b">
@@ -319,6 +445,8 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur }) 
                 <span>👤 {e.verantwortlich}</span>
                 {e.frist && <span>📅 {e.frist}</span>}
                 <span>🧩 {e.bereich}</span>
+                {+e.kostenAktuell > 0 && <span>💸 {tt("kostet aktuell")}: {euro(+e.kostenAktuell)}</span>}
+                {e.vertrauen && <span>🎯 {tt("Vertrauen")}: {tt(e.vertrauen)}</span>}
               </div>
               <div className="uk-akt no-print">
                 {["In Prüfung", "Entschieden", "In Umsetzung", "Umgesetzt"].includes(nextStatus(e.status)) &&
@@ -352,6 +480,16 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur }) 
               <label>{tt("Mehrerlös-Potenzial €")}
                 <input className="inp" type="number" value={neuForm.potenzialErloes}
                   onChange={(e) => setNeuForm({ ...neuForm, potenzialErloes: e.target.value })} /></label>
+              <label>{tt("Aktuelle Kosten des Problems €")}
+                <input className="inp" type="number" value={neuForm.kostenAktuell}
+                  onChange={(e) => setNeuForm({ ...neuForm, kostenAktuell: e.target.value })} /></label>
+              <label>{tt("Vertrauen")}
+                <select className="inp" value={neuForm.vertrauen}
+                  onChange={(e) => setNeuForm({ ...neuForm, vertrauen: e.target.value })}>
+                  <option value="hoch">{tt("hoch")}</option>
+                  <option value="mittel">{tt("mittel")}</option>
+                  <option value="niedrig">{tt("niedrig")}</option>
+                </select></label>
               <label>{tt("Frist")}
                 <input className="inp" type="date" value={neuForm.frist}
                   onChange={(e) => setNeuForm({ ...neuForm, frist: e.target.value })} /></label>
@@ -378,11 +516,16 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur }) 
               <option value="kosten">{tt("Ersparnis (Kosten −)")}</option>
               <option value="erloes">{tt("Mehrerlös (+)")}</option>
             </select>
+            <select className="inp" style={{ width: "auto" }} value={simForm.bereich || "sonstiges"}
+              onChange={(e) => setSimForm({ ...simForm, bereich: e.target.value })}>
+              {["lohn", "kraftstoff", "fuhrpark", "unterkunft", "material", "erloes", "sonstiges"].map((b) =>
+                <option key={b} value={b}>{b}</option>)}
+            </select>
             <button className="btn-ghost sm" onClick={() => {
               if (!simForm.label.trim() || !(+simForm.betrag > 0)) return;
               setMassnahmen([...massnahmen, simForm.art === "kosten"
-                ? { label: simForm.label, kostenDelta: -Math.abs(+simForm.betrag) }
-                : { label: simForm.label, erloesDelta: Math.abs(+simForm.betrag) }]);
+                ? { label: simForm.label, bereich: simForm.bereich || "sonstiges", kostenDelta: -Math.abs(+simForm.betrag) }
+                : { label: simForm.label, bereich: simForm.bereich || "sonstiges", erloesDelta: Math.abs(+simForm.betrag) }]);
               setSimForm({ label: "", betrag: "", art: simForm.art });
             }}>+ {tt("hinzufügen")}</button>
             {massnahmen.length > 0 &&
@@ -399,6 +542,10 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur }) 
                 <span className="wchip slate">{i + 1}</span>
                 <span className="grow">{s.label} → {euro(s.ergebnis)} · {s.marge == null ? "—" : s.marge + " %"} · {tt(STATUS_WORT[s.status])}</span>
               </div>))}
+            <div className="uk-fakten" style={{ marginTop: 6 }}>
+              <span>🧩 {tt("betroffene Module")}: <b>{[...new Set(massnahmen.map((m) => m.bereich || "sonstiges"))].join(", ")}</b></span>
+              <span className="fns">⚠ {tt("operative Risiken vor der Umsetzung mit den Verantwortlichen prüfen")}</span>
+            </div>
           </>}
           {!sim && <div className="hint" style={{ marginTop: 6 }}>{tt("Maßnahmen hinzufügen — die Simulation rechnet sofort, gespeichert wird nichts.")}</div>}
         </div>

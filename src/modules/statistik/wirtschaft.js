@@ -43,20 +43,24 @@ export function doppelVerdacht(positionen = []) {
         positionen: liste.map((p) => p.id),
         text: `Gleiche Quelle in ${arten.size} Kategorien (${[...arten].join(", ")}) — doppelt?` });
   }
-  // même art + même mois + même Baustelle + même montant, sources différentes
+  // même mois + même Baustelle NOMMÉE + même montant, sources différentes —
+  // même à travers DEUX catégories (§E : « Tankbeleg dans Kraftstoff ET dans
+  // une Rechnung »). Sans Baustelle, pas de rapprochement : trop de bruit.
   const jeForm = new Map();
   for (const p of positionen || []) {
-    if (!p || !(+p.betrag > 0)) continue;
-    const k = [clean(p.kategorie), String(p.datum || "").slice(0, 7),
+    if (!p || !(+p.betrag > 0) || !clean(p.baustelle)) continue;
+    const k = [String(p.datum || "").slice(0, 7),
       clean(p.baustelle).toLowerCase(), R2(p.betrag)].join("|");
     if (!jeForm.has(k)) jeForm.set(k, []);
     jeForm.get(k).push(p);
   }
   for (const liste of jeForm.values()) {
     const quellen = new Set(liste.map((p) => clean(p.quelle)));
-    if (liste.length > 1 && quellen.size > 1)
+    if (liste.length > 1 && quellen.size > 1) {
+      const arten = [...new Set(liste.map((p) => clean(p.kategorie)))];
       out.push({ typ: "gleicher_betrag", positionen: liste.map((p) => p.id),
-        text: `${liste[0].kategorie} · ${R2(liste[0].betrag)} € zweimal im selben Monat auf ${liste[0].baustelle || "—"} (${[...quellen].join(" + ")}) — doppelt?` });
+        text: `${arten.join("/")} · ${R2(liste[0].betrag)} € zweimal im selben Monat auf ${liste[0].baustelle} (${[...quellen].join(" + ")}) — doppelt?` });
+    }
   }
   return out;
 }
@@ -122,8 +126,13 @@ export function ursachenAnalyse({ zeilen = [], erloesOffen = 0, erloesGruende = 
   for (const z of zeilen || []) {
     const abw = R2((+z.ist || 0) - (+z.soll || 0));
     if (abw <= 0) continue;
+    // Sans Soll/médiane, « über Plan » serait un mensonge — on dit ce qu'on
+    // sait : le montant existe, la base de comparaison manque.
+    const ohneBasis = !!z.unsicher && !(+z.soll > 0);
     ursachen.push({ bereich: z.kostenart, abweichung: abw,
-      text: `${z.kostenart}: +${abw} € über Plan${z.hinweis ? " — " + z.hinweis : ""}`,
+      text: ohneBasis
+        ? `${z.kostenart}: ${abw} € — ohne Vergleichsbasis`
+        : `${z.kostenart}: +${abw} € über Plan${z.hinweis ? " — " + z.hinweis : ""}`,
       art: z.strukturell ? "strukturell" : "punktuell",
       unsicher: !!z.unsicher });
   }
@@ -193,7 +202,10 @@ export function wirkungBewerten({ geplant = 0, erreicht = null } = {}) {
   if (erreicht == null) return { urteil: "offen", quote: null };
   const g = +geplant || 0;
   const quote = g > 0 ? R2(erreicht / g * 100) : null;
-  return { urteil: g > 0 && erreicht >= g * 0.6 ? "Wirkung bestätigt" : "Ohne Wirkung", quote };
+  // Sans potentiel chiffré au départ, un effet mesuré POSITIF reste un
+  // effet — on ne le condamne pas faute de plan.
+  if (!(g > 0)) return { urteil: +erreicht > 0 ? "Wirkung bestätigt" : "Ohne Wirkung", quote };
+  return { urteil: erreicht >= g * 0.6 ? "Wirkung bestätigt" : "Ohne Wirkung", quote };
 }
 
 
@@ -209,6 +221,13 @@ export function pilotUebersicht({ zeilen = [], entscheidungen = [], regeln = nul
   erloesOffenBy = {}, restKostenBy = {}, zeitraumBy = {}, fehlendBy = {} } = {}) {
   const R = wirtschaftRegelnMitStandard(regeln);
   const key = (b) => clean(b).toLowerCase();
+  // Lookup sûr : une Baustelle nommée « constructor » ne doit pas lire le
+  // prototype ; la clé se cherche normalisée PUIS telle quelle.
+  const hol = (obj, k, roh) => {
+    if (obj && Object.prototype.hasOwnProperty.call(obj, k)) return obj[k];
+    if (obj && Object.prototype.hasOwnProperty.call(obj, roh)) return obj[roh];
+    return undefined;
+  };
   const offeneJeBaustelle = new Map();
   for (const e of entscheidungen || []) {
     if (["Abgelehnt", "Wirkung bestätigt", "Ohne Wirkung"].includes(e.status)) continue;
@@ -220,14 +239,14 @@ export function pilotUebersicht({ zeilen = [], entscheidungen = [], regeln = nul
   }
   const rows = (zeilen || []).map((z) => {
     const k = key(z.baustelle);
-    const erloesOffen = +erloesOffenBy[k] || +erloesOffenBy[z.baustelle] || 0;
-    const restKosten = +restKostenBy[k] || +restKostenBy[z.baustelle] || 0;
-    const zeit = zeitraumBy[k] || zeitraumBy[z.baustelle] || null;
+    const erloesOffen = +hol(erloesOffenBy, k, z.baustelle) || 0;
+    const restKosten = +hol(restKostenBy, k, z.baustelle) || 0;
+    const zeit = hol(zeitraumBy, k, z.baustelle) || null;
     const prognose = prognoseRechnen({ erloesIst: z.erloes, erloesOffen,
       kostenIst: z.kosten, restKosten,
       tageGelaufen: zeit ? +zeit.tageGelaufen || 0 : 0,
       tageRest: zeit ? +zeit.tageRest || 0 : 0 });
-    const qualitaet = datenQualitaet({ fehlend: fehlendBy[k] || fehlendBy[z.baustelle] || [] });
+    const qualitaet = datenQualitaet({ fehlend: hol(fehlendBy, k, z.baustelle) || [] });
     // La Prognose ne compte comme signal que si elle a une vraie base
     // (temps restant connu ou Erlöse/Restkosten ouverts renseignés).
     const prognoseAktiv = !!zeit || erloesOffen > 0 || restKosten > 0;
@@ -276,14 +295,14 @@ export function wirtschaftsAlarme({ rows = [], nichtZugeordnet = 0,
   const R = wirtschaftRegelnMitStandard(regeln);
   const alarme = [];
   for (const r of rows || []) {
-    if (r.status && r.status.stufe === "gruen" && r.prognose
-      && r.prognose.marge != null && r.prognose.marge < R.margeOrange)
+    if (r.prognose && r.prognose.marge != null && r.prognose.marge < R.margeOrange
+      && r.marge != null && r.marge >= R.margeOrange)
       alarme.push({ typ: "prognose_rot", baustelle: r.baustelle, prio: "wichtig",
-        text: `${r.baustelle}: aktuell grün, aber die Prognose fällt auf ${r.prognose.marge} % — Gegensteuern jetzt.` });
+        text: `${r.baustelle}: aktuell ${r.marge} % Marge, aber die Prognose fällt auf ${r.prognose.marge} % — Gegensteuern jetzt.` });
     if (r.status && r.status.stufe === "rot" && !r.entscheidungenOffen)
       alarme.push({ typ: "rot_ohne_entscheidung", baustelle: r.baustelle, prio: "wichtig",
         text: `${r.baustelle} ist rot — und ohne offene Entscheidung (Regel 13).` });
-    if (r.erloesOffen > 0 && r.erloes > 0 && r.erloesOffen >= r.erloes * 0.1)
+    if (r.erloesOffen > 0 && (!(r.erloes > 0) || r.erloesOffen >= r.erloes * 0.1))
       alarme.push({ typ: "erloes_offen", baustelle: r.baustelle, prio: "info",
         text: `${r.baustelle}: ${R2(r.erloesOffen)} € Erlöse noch nicht gesichert.` });
     if (r.qualitaet && r.qualitaet.prozent < R.qualitaetMin)
@@ -304,16 +323,20 @@ export function wirtschaftsAlarme({ rows = [], nichtZugeordnet = 0,
 //  DÉRIVÉE par Baustelle selon la méthode réglée (§H regeln). Id stable —
 //  recalculée à chaque lecture, jamais dédoublée (règle 3).
 // ------------------------------------------------------------
-export function verwaltungsPauschale({ zeilen = [], regeln = null, monat = "" } = {}) {
+export function verwaltungsPauschale({ zeilen = [], regeln = null, monat = "",
+  monate = 1, hatEchteVerwaltung = false } = {}) {
   const R = wirtschaftRegelnMitStandard(regeln);
   const wert = +R.verwaltungWert || 0;
   if (R.verwaltungMethode === "keine" || !(wert > 0)) return [];
+  // Regel 3 : des Verwaltungskosten RÉELS déjà saisis dans la période
+  // rendent la Pauschale muette — jamais les deux à la fois.
+  if (hatEchteVerwaltung) return [];
   const out = [];
   for (const z of zeilen || []) {
     let betrag = 0;
     if (R.verwaltungMethode === "prozent_erloes") betrag = (+z.erloes || 0) * wert / 100;
     else if (R.verwaltungMethode === "je_schicht") betrag = (+z.anzahl || 0) * wert;
-    else if (R.verwaltungMethode === "je_monat") betrag = wert;
+    else if (R.verwaltungMethode === "je_monat") betrag = wert * Math.max(+monate || 1, 0);
     if (!(betrag > 0)) continue;
     out.push({ id: `verwaltung:pauschale:${clean(z.baustelle).toLowerCase()}:${monat || "gesamt"}`,
       kategorie: "verwaltung", baustelle: z.baustelle, betrag: R2(betrag),

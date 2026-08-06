@@ -107,7 +107,7 @@ describe("kostenVorschlag / effektiveZuordnung — Wortlaut §20", () => {
   });
   it("sans décision → statut vorschlag (garde le Vorschlag)", () => {
     const kp = { baustelle: "BS Nord", verteilungsregel: "direkt" };
-    expect(effektiveZuordnung(kp, null)).toEqual({ baustelle: "BS Nord", pauschal: false, status: "vorschlag" });
+    expect(effektiveZuordnung(kp, null)).toEqual({ baustelle: "BS Nord", pauschal: false, offen: false, status: "vorschlag" });
   });
   it("bestätigt → garde le Vorschlag ; manuell → réaffecte ; abgelehnt → pauschal", () => {
     const kp = { baustelle: "BS Nord", verteilungsregel: "direkt" };

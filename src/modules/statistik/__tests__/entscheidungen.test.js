@@ -31,7 +31,8 @@ describe("§J — proposer une décision", () => {
     expect(e.verlauf).toHaveLength(1);
     const s = await sGet(ENTSCHEIDUNG_KEY, {});
     expect(s.entscheidungen).toHaveLength(1);
-    const notifs = await notificationsRepository.list({ art: "dispo", drole: "einsatzleiter" });
+    // §Q : bereich kraftstoff → la cloche part chez le Kraftstoff-Manager.
+    const notifs = await notificationsRepository.list({ art: "dispo", drole: "kraftstoff" });
     const n = notifs.find((x) => x.typ === "statistik_entscheidung");
     expect(n.text).toContain("2 Fahrgemeinschaften");
     expect(n.text).toContain("1150");
@@ -97,5 +98,35 @@ describe("la portée de sauvegarde", () => {
   it("les deux clés neuves sont DANS la sauvegarde", () => {
     expect(BACKUP_KEYS).toContain(ENTSCHEIDUNG_KEY);
     expect(BACKUP_KEYS).toContain(WIRTSCHAFT_REGELN_KEY);
+  });
+});
+
+describe("revue 07.08 — les gardes resserrées", () => {
+  it("la Wirkung ne se décrète pas par statut — elle se mesure", async () => {
+    const e = await entscheidungRepository.vorschlagen(VORSCHLAG(), "St");
+    await expect(entscheidungRepository.statusSetzen(e.id, "Wirkung bestätigt", "GF"))
+      .rejects.toThrow(/GEMESSEN/);
+  });
+  it("un OK sur champ vide n'est pas une mesure", async () => {
+    const e = await entscheidungRepository.vorschlagen(VORSCHLAG(), "St");
+    await expect(entscheidungRepository.wirkungErfassen(e.id, "", "St")).rejects.toThrow(/keine Messung/);
+    await expect(entscheidungRepository.wirkungErfassen(e.id, null, "St")).rejects.toThrow(/keine Messung/);
+  });
+  it("sans potentiel chiffré, un effet mesuré positif reste un effet", async () => {
+    const e = await entscheidungRepository.vorschlagen(VORSCHLAG({ potenzialKosten: 0 }), "St");
+    const f = await entscheidungRepository.wirkungErfassen(e.id, 500, "St");
+    expect(f.status).toBe("Wirkung bestätigt");
+  });
+  it("économie et recette obtenues restent deux chiffres", async () => {
+    const e = await entscheidungRepository.vorschlagen(VORSCHLAG(), "St");
+    const f = await entscheidungRepository.wirkungErfassen(e.id, 900, "St", null,
+      { erreichtKosten: 700, erreichtErloes: 200 });
+    expect(f.erreichtKosten).toBe(700);
+    expect(f.erreichtErloes).toBe(200);
+  });
+  it("patcher UN seul seuil ne peut pas inverser l'échelle", async () => {
+    await wirtschaftRegelnRepository.setzen({ margeGruen: 20 }, "C");
+    await expect(wirtschaftRegelnRepository.setzen({ margeOrange: 25 }, "C"))
+      .rejects.toThrow(/unter der Grün-Schwelle/);
   });
 });

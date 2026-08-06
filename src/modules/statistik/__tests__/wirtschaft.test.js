@@ -209,7 +209,7 @@ describe("§I bis — les causes depuis la comparaison aux médianes", () => {
 describe("§P — les alertes mènent quelque part", () => {
   it("vert-aujourd'hui-rouge-demain, rot sans décision, Erlöse ouverts, données", () => {
     const rows = [
-      { baustelle: "A", status: { stufe: "gruen" }, prognose: { marge: 2 },
+      { baustelle: "A", status: { stufe: "gruen" }, prognose: { marge: 2 }, marge: 15,
         erloes: 100000, erloesOffen: 0, qualitaet: { prozent: 90, fehlend: [] }, entscheidungenOffen: 0 },
       { baustelle: "B", status: { stufe: "rot" }, prognose: null,
         erloes: 50000, erloesOffen: 11800, qualitaet: { prozent: 60, fehlend: ["2 Tankbelege"] }, entscheidungenOffen: 0 },
