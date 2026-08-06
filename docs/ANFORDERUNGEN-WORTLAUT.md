@@ -1504,3 +1504,55 @@ puis « le betroffene mitarbeiter on pouvoir le choisir dans une liste »
    Le choix des Mitarbeiter concernés passe d'un mur de pastilles (64
    dans la démo) à une LISTE déroulante ; les choisis deviennent des
    pastilles retirables et sortent de la liste.]
+
+« fait les 2 » (l'échelle typographique ET les points restants du concept
+d'optimisation du 08.08)
+
+[→ (120) ÉCHELLE TYPOGRAPHIQUE + FIN DU CONCEPT D'OPTIMISATION.
+
+   A. UNE ÉCHELLE DE TAILLES. L'app portait 34 tailles éparses (12, 12.5,
+      13, 13.5, 11, 11.5, 10, 10.5 …) posées au coup par coup : deux blocs
+      voisins ne s'alignaient jamais tout à fait. Onze paliers désormais
+      (--fs-3xs 9px … --fs-5xl 30px), serrés là où vit le texte et plus
+      larges pour les titres ; le corps de texte n'a bougé que d'un demi-
+      pixel. Les documents IMPRIMÉS et les générateurs PDF gardent leurs
+      valeurs en dur : pages autonomes, sans style hérité, et les PDF
+      comptent en points. Vérifié : 11 tailles distinctes à l'écran.
+
+   B. LES SIX POINTS RESTANTS, en logique pure + bancs :
+      · §3.4 Bestätigung versionnée — la fonction entre enfin dans ce qui
+        exige une nouvelle confirmation, et une correction cosmétique
+        (« 7.00 – 15.00 » pour « 07:00-15:00 ») n'invalide plus rien. La
+        comparaison normalise des DEUX côtés : aucune confirmation déjà
+        enregistrée n'est perdue au déploiement. Relances progressives
+        simple → prioritaire → alerte EL → remplacement, pilotées par le
+        temps restant et non par le nombre de rappels. Une confirmation
+        groupée ne couvre QUE ce qui existait au moment du clic.
+      · §5.2 Abschluss-Ampel — Grün/Gelb/Rot, chaque point nommé AVEC son
+        écran. Rouge = ce sans quoi la paie ou la facture serait fausse.
+        Câblée dans le Kasten, à côté de la Bereitschaft : ce qui est prêt
+        avant, ce qui est complet après. La vue d'ensemble nomme le motif
+        QUI REVIENT — trente Schichten bloquées sur le même point ne sont
+        pas trente oublis mais un défaut de processus.
+      · §6 Material — les neuf états du concept sont une couche de LECTURE
+        par-dessus la trentaine de statuts existants : rien n'est migré,
+        rien n'est perdu. Prévision traçable (chaque ligne dit d'où elle
+        vient), réutilisation avant sortie (5 sources, la plus sûre
+        d'abord), retour par exception, cascade Storniert où chaque
+        position reçoit une suite, analyse des pertes/immobilisé/surstock.
+      · §9.3 Nachtrag — les huit détections, et la règle qui tient tout :
+        L'ERLÖS N'EXISTE QUE SI C'EST GENEHMIGT.
+      · §11 — dix cloches deviennent « 10× Tankbeleg fehlt — 4 Baustellen,
+        500 € ». Priorité dynamique explicable critère par critère. Une
+        tâche qui ATTEND une dépendance n'est pas en retard : elle perd sa
+        priorité. La notification disparaît quand le problème est RÉSOLU,
+        pas quand elle est lue.
+      · §13.2 Diagnose — onze contrôles, et la ligne qui compte : le
+        technique se répare seul (réindexer, rejouer, migrer), le MÉTIER
+        attend un responsable. Des données Demo en Prod ne s'effacent
+        JAMAIS toutes seules. Ce qui n'a pas pu être contrôlé se DIT au
+        lieu de passer pour vert.
+
+   RÉSERVE : §6, §9.3, §11 et §13.2 sont livrés en logique + bancs, sans
+   écran dédié. §3.4 et §5.2 sont câblés. Les écrans des quatre autres
+   restent à faire.]

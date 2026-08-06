@@ -57,6 +57,8 @@ import { unterkunftRepository, UNTERKUNFT_QK, maUnterkunftAm, maBedarfStufe,
   unterkunftRegelnRepository, unterkunftProblemMelden, REGELN_STANDARD } from "../modules/unterkunft/index.js";
 import { fahrgemeinschaftenRepository, fgProblemRepository, fgVorschlagRepository, maFgStatusAm, kraftstoffKonflikte } from "../modules/fahrgemeinschaft/index.js";
 import { schichtBereitschaft, BEREITSCHAFT_FARBE, BEREITSCHAFT_WORT } from "../lib/bereitschaft.js";
+// §5.2 : ce qui est PRÊT avant la Schicht, ce qui est COMPLET après.
+import { abschlussAmpel, AMPEL_FARBE, AMPEL_WORT } from "../modules/durchfuehrung/abschluss.js";
 import { abwesenheitsImpakt } from "../lib/impakt.js";
 // n°92 : la démo respecte TOUTES les fonctionnalités — seeds des modules
 // qui restaient vides au banc (Unterkunft, Fahrgemeinschaft, Büro, LN-Klärung).
@@ -71,7 +73,7 @@ import { StellungnahmeBanner, seedeDemoNotation, useNotation, hinweiseFuerPerson
 import { installFehlerCapture, seedeDemoDiagnose, ladeDiagnose } from "../modules/diagnose/index.js";
 import { seedeDemoSonstigeAntraege } from "../modules/antraege/index.js";
 import { seedeDemoAnschlaege, anschlaegeRepository } from "../modules/anschlaege/index.js";
-import { materialVerlauf, materialDokumentVerlauf, verlaufFiltern, stornoMaterial, keinMaterialAusgang, periodenLabel as matPeriodenLabel, periodenKey as matPeriodenKey, useMaterial, seedeDemoMaterial, lagerInventar, inventarRadar, inventarKennzahlen, MAT_KATEGORIEN, MAT_LAGER, artikelLager, matLagerIcon, matKategorieLabel, MaterialWaechter, materialEngpass, meinMaterial, materialPlanStatus, artikelStand, offeneRueckgaben } from "../modules/material/index.js";
+import { materialVerlauf, materialDokumentVerlauf, verlaufFiltern, stornoMaterial, keinMaterialAusgang, periodenLabel as matPeriodenLabel, periodenKey as matPeriodenKey, useMaterial, seedeDemoMaterial, lagerInventar, inventarRadar, inventarKennzahlen, MAT_KATEGORIEN, MAT_LAGER, artikelLager, matLagerIcon, matKategorieLabel, MaterialWaechter, materialEngpass, meinMaterial, materialPlanStatus, artikelStand, offeneRueckgaben, DRAUSSEN_STATUS } from "../modules/material/index.js";
 import { AUSGABE_TYPEN, FIN_DEF, normFin, KM_EINHEIT, KM_KAT, isRegStorno, buildGeld, calcFuelWeek, kostenmodellRechnen } from "../lib/geld.js";
 import { baustellenLoeschplan, baustelleSidecarsLoeschen } from "../lib/baustelleCascade.js";
 import { VERTRAGSARTEN, STEUERKLASSEN, steuerklasseLabel, UEBERZEIT_REGELN, ueberzeitRegelLabel } from "../lib/vertrag.js";
@@ -2192,6 +2194,30 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
               return <span className="wchip" title={titel}
                 style={{background:BEREITSCHAFT_FARBE[br.stufe],color:"#fff",marginLeft:4,cursor:"help"}}>
                 ⚙ {br.prozent}{"% · "}{tt(BEREITSCHAFT_WORT[br.stufe])}</span>;
+            })()}
+            {/* Konzept Optimierung 08.08 §5.2 — ABSCHLUSS-AMPEL. La
+                Bereitschaft dit si la Schicht peut PARTIR ; l'Ampel dit si
+                elle peut être CLOSE. Elle n'apparaît qu'une fois le jour
+                passé : avant, « incomplet » ne veut rien dire. */}
+            {(()=>{
+              if(!dd||dd>new Date())return null;
+              const leute=b.pers.map(pp=>pp.perDay[d])
+                .filter(pd=>pd&&clean(pd.gemeldet||pd.abgerechnet));
+              if(!leute.length)return null;
+              const zeitOk=/^\s*\d{1,2}[:.]\d{2}\s*-\s*\d{1,2}[:.]\d{2}\s*$/.test(D.uhrzeit||"");
+              const am=abschlussAmpel({
+                durchgefuehrt:!!clean(D.status),
+                statusGesetzt:!!clean(D.status),
+                teamErfasst:leute.some(pd=>clean(pd.abgerechnet)),
+                zeitenErfasst:zeitOk,
+                materialOffen:b.mat.filter(m=>(+(m.tag??0))===d
+                  &&DRAUSSEN_STATUS.includes(clean(m.status))).length});
+              const t=am.punkte.length
+                ?am.punkte.map(p=>"• "+p.was+" → "+p.wo).join(String.fromCharCode(10))
+                :tt("Schicht ist vollständig");
+              return <span className="wchip" title={t}
+                style={{background:AMPEL_FARBE[am.ampel],color:"#fff",marginLeft:4,cursor:"help"}}>
+                ✔ {tt(AMPEL_WORT[am.ampel])}</span>;
             })()}
             {(()=>{const ok=!clean(D.uhrzeit)||/^\s*\d{1,2}[:.]\d{2}\s*-\s*\d{1,2}[:.]\d{2}\s*$/.test(D.uhrzeit);
               return<StabilesFeld className="k2-in t" value={D.uhrzeit} placeholder={tt("07:00-15:00")}

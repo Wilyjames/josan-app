@@ -1,0 +1,133 @@
+// ============================================================
+//  ABSCHLUSS-AMPEL — Konzept Optimierung 08.08 §5.2, logique PURE.
+//
+//  « Clôture seulement si complet. » Grün / Gelb / Rot — et surtout : ce
+//  qui manque, nommé, avec l'endroit où aller le chercher. Une Ampel qui
+//  dit « rouge » sans dire pourquoi ne fait que déplacer la question.
+//
+//  Un point ROUGE empêche la clôture ; un point JAUNE la laisse passer
+//  mais reste inscrit. La différence n'est pas cosmétique : ce qui est
+//  rouge est ce sans quoi l'argent ou la paie serait faux.
+// ============================================================
+import { clean } from "../../lib/format.js";
+
+const R2 = (x) => Math.round((+x || 0) * 100) / 100;
+
+export const AMPEL_WORT = { gruen: "Vollständig", gelb: "Punkte offen", rot: "Nicht abschließbar" };
+export const AMPEL_FARBE = { gruen: "#3E7A4C", gelb: "#B06A22", rot: "#A2332F" };
+
+/**
+ * §5.2 — l'état d'une Schicht au moment de clore.
+ *  daten : { durchgefuehrt, statusGesetzt, teamErfasst, zeitenErfasst,
+ *            lnNoetig, lnVorhanden, tankbelegeOffen, materialOffen,
+ *            vorfaelleOffen, aufgabenOffen, kostenOhneZuordnung }
+ *  Ce qui n'est pas fourni ne se réclame pas : un chantier sans matériel
+ *  n'a pas de matériel manquant.
+ */
+export function abschlussAmpel(daten = {}) {
+  const d = daten || {};
+  const punkte = [];
+  const P = (schwer, was, wo) => punkte.push({ schwer, was, wo });
+
+  // ---- ce sans quoi la paie ou la facture serait fausse (ROUGE) ----
+  if (d.durchgefuehrt === false)
+    P(true, "Durchführung nicht bestätigt", "Durchführung");
+  if (d.statusGesetzt === false)
+    P(true, "kein Status gesetzt (Erfolgreich / Problem / Ausfall …)", "Durchführung");
+  if (d.teamErfasst === false)
+    P(true, "das tatsächlich eingesetzte Team fehlt", "Durchführung");
+  if (d.zeitenErfasst === false)
+    P(true, "Ist-Zeiten fehlen — die Schicht zählt sonst 0 Stunden", "Durchführung");
+  if (+d.kostenOhneZuordnung > 0)
+    P(true, `${d.kostenOhneZuordnung} Kostenposition(en) ohne Zuordnung`, "Statistik");
+
+  // ---- ce qui doit suivre, mais ne fausse pas le calcul (JAUNE) ----
+  if (d.lnNoetig && !d.lnVorhanden)
+    P(false, "kein Leistungsnachweis hinterlegt", "Leistungsnachweise");
+  if (+d.tankbelegeOffen > 0)
+    P(false, `${d.tankbelegeOffen} Tankbeleg(e) fehlen`, "Kraftstoff");
+  if (+d.materialOffen > 0)
+    P(false, `${d.materialOffen} Material-Position(en) nicht zurückgemeldet`, "Material");
+  if (+d.vorfaelleOffen > 0)
+    P(false, `${d.vorfaelleOffen} Vorfall/Vorfälle ohne Abschluss`, "Ereignisse");
+  if (+d.aufgabenOffen > 0)
+    P(false, `${d.aufgabenOffen} offene Aufgabe(n) zur Schicht`, "Aufgaben");
+
+  const blocker = punkte.filter((p) => p.schwer);
+  const ampel = blocker.length ? "rot" : punkte.length ? "gelb" : "gruen";
+  return { ampel, wort: AMPEL_WORT[ampel], punkte, blocker,
+    abschliessbar: blocker.length === 0,
+    text: punkte.length ? punkte.map((p) => p.was).join(" · ") : "alles vollständig" };
+}
+
+// ============================================================
+//  §5.2 CORRIGER APRÈS CLÔTURE
+// ============================================================
+export const KORREKTUR_ARTEN = ["normal", "spaet", "nachtrag"];
+export const KORREKTUR_WORT = { normal: "Korrektur", spaet: "Späte Korrektur",
+  nachtrag: "Nachtrag nötig" };
+
+/**
+ * « Correction après clôture : profils autorisés, motif, nouvelle entrée
+ * Verlauf, recalcul Lohn + Statistik ; après Monatsabschluss = correction
+ * tardive ou Nachtrag identifiée. »
+ *
+ * La fonction ne corrige rien : elle dit si c'est recevable, ce que ça
+ * va toucher, et sous quel nom la correction entre dans l'histoire.
+ *  { rolle, grund, schichtDatum, monatsabschlussBis?, betrifftGeld?,
+ *    erlaubteRollen? }
+ */
+export function korrekturPruefen({ rolle = "", grund = "", schichtDatum = "",
+  monatsabschlussBis = "", betrifftGeld = true,
+  erlaubteRollen = ["einsatzleiter", "master", "gf", "teamleiter"] } = {}) {
+  const fehler = [];
+  if (!erlaubteRollen.includes(clean(rolle).toLowerCase()))
+    fehler.push("dieses Profil darf eine abgeschlossene Schicht nicht ändern");
+  if (!clean(grund))
+    fehler.push("Grund ist Pflicht — ohne ihn ist die Änderung später nicht erklärbar");
+
+  const tag = String(schichtDatum || "").slice(0, 10);
+  const grenze = String(monatsabschlussBis || "").slice(0, 10);
+  // après la clôture du mois, une correction n'est plus une correction :
+  // c'est soit un rattrapage tardif, soit un Nachtrag à facturer (§9.3).
+  const nachAbschluss = !!(tag && grenze && tag <= grenze);
+  const art = !nachAbschluss ? "normal" : betrifftGeld ? "nachtrag" : "spaet";
+
+  return {
+    erlaubt: fehler.length === 0,
+    fehler,
+    art, wort: KORREKTUR_WORT[art],
+    nachMonatsabschluss: nachAbschluss,
+    // ce que la correction va faire bouger — à afficher AVANT de valider
+    wirktAuf: [betrifftGeld ? "Lohn" : null, "Statistik", "Verlauf"].filter(Boolean),
+    hinweis: art === "nachtrag"
+      ? "Der Monat ist abgeschlossen und es geht um Geld — als Nachtrag einreichen, nicht still korrigieren."
+      : art === "spaet"
+        ? "Der Monat ist abgeschlossen — die Änderung wird als späte Korrektur geführt."
+        : "",
+  };
+}
+
+/**
+ * §5.2 — la vue d'ensemble d'une semaine : combien de Schichten sont
+ * réellement clôturables, et ce qui bloque le plus souvent. Ce dernier
+ * point est le seul qui fasse changer quelque chose : si trente Schichten
+ * bloquent sur le même motif, ce n'est pas trente oublis, c'est un défaut
+ * de processus.
+ */
+export function abschlussUebersicht(schichten = []) {
+  const zaehler = { gruen: 0, gelb: 0, rot: 0 };
+  const gruende = new Map();
+  for (const s of schichten || []) {
+    if (!s) continue;
+    const a = s.ampel ? s : abschlussAmpel(s);
+    zaehler[a.ampel] += 1;
+    for (const p of a.punkte) gruende.set(p.was, (gruende.get(p.was) || 0) + 1);
+  }
+  const gesamt = zaehler.gruen + zaehler.gelb + zaehler.rot;
+  return { ...zaehler, gesamt,
+    quote: gesamt ? R2((zaehler.gruen / gesamt) * 100) : 100,
+    haeufigsteGruende: [...gruende.entries()]
+      .map(([was, anzahl]) => ({ was, anzahl }))
+      .sort((a, b) => b.anzahl - a.anzahl).slice(0, 5) };
+}

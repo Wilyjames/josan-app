@@ -1,0 +1,191 @@
+// ============================================================
+//  NACHTRAG-ERKENNUNG — Konzept Optimierung 08.08 §9.3, logique PURE.
+//
+//  « Heures supp., équipe en plus, prolongation, changement client,
+//    matériel exceptionnel, véhicule en plus, Unterkunft en plus,
+//    prestation non prévue. »
+//
+//  Le module ne facture rien : il REPÈRE ce qui a été fait au-delà du
+//  convenu et le pose sur la table. Un Nachtrag non repéré est une
+//  prestation offerte au client — c'est la fuite la plus discrète du
+//  métier, parce qu'aucun chiffre rouge ne l'annonce.
+//
+//  Le circuit est strict : Entwurf → Prüfung → Eingereicht → décision GF
+//  → Genehmigt/Abgelehnt. Et le point qui ne se négocie pas :
+//  L'ERLÖS N'EXISTE QUE SI C'EST GENEHMIGT.
+// ============================================================
+import { clean } from "../../lib/format.js";
+
+const R2 = (x) => Math.round((+x || 0) * 100) / 100;
+const norm = (s) => clean(s).toLowerCase();
+
+export const NACHTRAG_ARTEN = ["mehrstunden", "mehr_personal", "verlaengerung",
+  "kundenaenderung", "sondermaterial", "zusatzfahrzeug", "zusatzunterkunft",
+  "nicht_geplante_leistung"];
+export const NACHTRAG_WORT = {
+  mehrstunden: "Mehrstunden", mehr_personal: "zusätzliches Personal",
+  verlaengerung: "Verlängerung", kundenaenderung: "Kundenänderung",
+  sondermaterial: "Sondermaterial", zusatzfahrzeug: "zusätzliches Fahrzeug",
+  zusatzunterkunft: "zusätzliche Unterkunft",
+  nicht_geplante_leistung: "nicht geplante Leistung",
+};
+
+export const NACHTRAG_REGELN_STANDARD = {
+  stundenToleranz: 0.05,   // 5 % d'écart au plan : du bruit, pas un Nachtrag
+  mindestBetragCt: 5000,   // 50 € : en dessous, le suivi coûte plus que le gain
+};
+export const nachtragRegelnMitStandard = (r) => ({ ...NACHTRAG_REGELN_STANDARD, ...(r || {}) });
+
+/**
+ * §9.3 — les huit détections. Chacune compare le RÉALISÉ au CONVENU ;
+ * ce qui n'a pas de plan ne produit aucun soupçon.
+ *  plan : { stunden, personen, bisDatum, fahrzeuge, unterkunftPlaetze,
+ *           leistungen: [], material: [] }
+ *  ist  : { stunden, personen, bisDatum, fahrzeuge, unterkunftPlaetze,
+ *           leistungen: [], material: [{name, sonder?, kostenCt?}],
+ *           kundenaenderungen: [{ text, datum, von }] }
+ *  saetze : { stundeCt, personTagCt, fahrzeugTagCt, unterkunftNachtCt }
+ */
+export function nachtragErkennen({ plan = {}, ist = {}, saetze = {} } = {}, regeln = null) {
+  const R = nachtragRegelnMitStandard(regeln);
+  const funde = [];
+  const F = (art, text, mengeText, betragCt, sicher) => funde.push({
+    art, wort: NACHTRAG_WORT[art], text, menge: mengeText,
+    betragCt: betragCt != null ? Math.round(betragCt) : null,
+    // « sicher » = mesurable ; sinon c'est une piste à faire confirmer
+    sicherheit: sicher ? "gemessen" : "hinweis" });
+
+  // ① les heures au-delà du plan
+  const pS = +plan.stunden || 0, iS = +ist.stunden || 0;
+  if (pS > 0 && iS > pS * (1 + R.stundenToleranz)) {
+    const mehr = R2(iS - pS);
+    F("mehrstunden", `${iS} h geleistet, ${pS} h vereinbart`, `${mehr} h`,
+      saetze.stundeCt ? mehr * saetze.stundeCt : null, true);
+  }
+
+  // ② plus de monde que prévu
+  const pP = +plan.personen || 0, iP = +ist.personen || 0;
+  if (pP > 0 && iP > pP)
+    F("mehr_personal", `${iP} Personen im Einsatz, ${pP} vereinbart`, `${iP - pP} Person(en)`,
+      saetze.personTagCt ? (iP - pP) * saetze.personTagCt : null, true);
+
+  // ③ le chantier a duré plus longtemps
+  const pB = String(plan.bisDatum || "").slice(0, 10);
+  const iB = String(ist.bisDatum || "").slice(0, 10);
+  if (pB && iB && iB > pB) {
+    const tage = Math.round((new Date(iB + "T12:00:00") - new Date(pB + "T12:00:00")) / 86400000);
+    F("verlaengerung", `bis ${iB} statt ${pB}`, `${tage} Tag(e)`, null, true);
+  }
+
+  // ④ le client a changé quelque chose en cours de route
+  for (const k of ist.kundenaenderungen || [])
+    if (k && clean(k.text))
+      F("kundenaenderung", clean(k.text)
+        + (clean(k.von) ? ` (${clean(k.von)})` : ""), null, null, false);
+
+  // ⑤ du matériel exceptionnel
+  const sonder = (ist.material || []).filter((m) => m && m.sonder);
+  if (sonder.length)
+    F("sondermaterial", sonder.map((m) => clean(m.name)).join(", "),
+      `${sonder.length} Position(en)`,
+      sonder.reduce((s, m) => s + (+m.kostenCt || 0), 0) || null, true);
+
+  // ⑥ un véhicule de plus
+  const pF = +plan.fahrzeuge || 0, iF = +ist.fahrzeuge || 0;
+  if (pF > 0 && iF > pF)
+    F("zusatzfahrzeug", `${iF} Fahrzeuge eingesetzt, ${pF} geplant`, `${iF - pF} Fahrzeug(e)`,
+      saetze.fahrzeugTagCt ? (iF - pF) * saetze.fahrzeugTagCt : null, true);
+
+  // ⑦ des places d'hébergement en plus
+  const pU = +plan.unterkunftPlaetze || 0, iU = +ist.unterkunftPlaetze || 0;
+  if (pU > 0 && iU > pU)
+    F("zusatzunterkunft", `${iU} Plätze belegt, ${pU} geplant`, `${iU - pU} Platz/Plätze`,
+      saetze.unterkunftNachtCt ? (iU - pU) * saetze.unterkunftNachtCt : null, true);
+
+  // ⑧ une prestation qui n'était pas au contrat
+  const geplant = new Set((plan.leistungen || []).map(norm).filter(Boolean));
+  const extra = (ist.leistungen || []).filter((l) => clean(l) && !geplant.has(norm(l)));
+  if (extra.length && geplant.size > 0)
+    F("nicht_geplante_leistung", extra.join(", "), `${extra.length} Leistung(en)`, null, false);
+
+  const summeCt = funde.reduce((s, f) => s + (f.betragCt || 0), 0);
+  return {
+    funde: funde.sort((a, b) => (b.betragCt || 0) - (a.betragCt || 0)),
+    summeCt,
+    lohntSich: summeCt >= R.mindestBetragCt,
+    // ce qui n'a pas de montant n'est pas pour autant sans valeur : il
+    // faut juste que quelqu'un le chiffre.
+    ohneBetrag: funde.filter((f) => f.betragCt == null).map((f) => f.wort),
+    text: funde.length
+      ? `${funde.length} Hinweis(e) auf einen Nachtrag`
+        + (summeCt ? `, mindestens ${R2(summeCt / 100)} €` : "")
+      : "kein Nachtrag erkennbar",
+  };
+}
+
+// ============================================================
+//  §9.3 LE CIRCUIT — et l'Erlös qui n'existe qu'après le OUI
+// ============================================================
+export const NACHTRAG_STATUS = ["entwurf", "pruefung", "eingereicht", "genehmigt", "abgelehnt"];
+export const NACHTRAG_STATUS_WORT = {
+  entwurf: "Entwurf", pruefung: "In Prüfung", eingereicht: "Eingereicht",
+  genehmigt: "Genehmigt", abgelehnt: "Abgelehnt",
+};
+// Le chemin autorisé. Un Nachtrag ne saute pas d'étape : on ne soumet pas
+// au client ce que personne n'a relu.
+const UEBERGANG = {
+  entwurf: ["pruefung"],
+  pruefung: ["eingereicht", "entwurf"],
+  eingereicht: ["genehmigt", "abgelehnt", "pruefung"],
+  genehmigt: [],
+  abgelehnt: ["pruefung"],   // un refus peut être retravaillé, pas effacé
+};
+
+/** null = le pas est permis, sinon le refus. */
+export function nachtragUebergangFehler(von, nach, { istGf = false } = {}) {
+  if (!NACHTRAG_STATUS.includes(von)) return "unbekannter Ausgangsstatus";
+  if (!NACHTRAG_STATUS.includes(nach)) return "unbekannter Zielstatus";
+  if (von === nach) return null;
+  if (!(UEBERGANG[von] || []).includes(nach))
+    return `von „${NACHTRAG_STATUS_WORT[von]}“ direkt nach „${NACHTRAG_STATUS_WORT[nach]}“ ist nicht vorgesehen`;
+  if ((nach === "genehmigt" || nach === "abgelehnt") && !istGf)
+    return "nur die Geschäftsführung entscheidet über einen Nachtrag";
+  return null;
+}
+
+/**
+ * §9.3 — « Erlös seulement si genehmigt ». La règle qui empêche une
+ * prévision de se nourrir d'espoirs : tant que le client n'a pas dit oui,
+ * le montant est une DEMANDE, pas une recette.
+ */
+export function nachtragErloesCt(nachtrag) {
+  const n = nachtrag || {};
+  return n.status === "genehmigt" ? Math.round(+n.betragCt || 0) : 0;
+}
+
+/** La vue d'ensemble d'une Baustelle : ce qui est acquis, ce qui est
+ *  encore en jeu, et ce qui dort en Entwurf depuis trop longtemps. */
+export function nachtragUebersicht(nachtraege = [], { heute = new Date(), altAbTagen = 14 } = {}) {
+  const h = String(heute instanceof Date ? heute.toISOString() : heute).slice(0, 10);
+  const zaehler = Object.fromEntries(NACHTRAG_STATUS.map((s) => [s, 0]));
+  let genehmigtCt = 0, offenCt = 0;
+  const liegenGeblieben = [];
+  for (const n of nachtraege || []) {
+    if (!n || !NACHTRAG_STATUS.includes(n.status)) continue;
+    zaehler[n.status] += 1;
+    if (n.status === "genehmigt") genehmigtCt += Math.round(+n.betragCt || 0);
+    else if (n.status !== "abgelehnt") offenCt += Math.round(+n.betragCt || 0);
+    const seit = String(n.updatedAt || n.createdAt || "").slice(0, 10);
+    if (seit && (n.status === "entwurf" || n.status === "pruefung")) {
+      const tage = Math.round((new Date(h + "T12:00:00") - new Date(seit + "T12:00:00")) / 86400000);
+      if (tage >= altAbTagen)
+        liegenGeblieben.push({ id: n.id, betragCt: Math.round(+n.betragCt || 0), tage,
+          text: `${NACHTRAG_STATUS_WORT[n.status]} seit ${tage} Tagen` });
+    }
+  }
+  return { ...zaehler, genehmigtCt, offenCt,
+    liegenGeblieben: liegenGeblieben.sort((a, b) => b.tage - a.tage),
+    text: `${R2(genehmigtCt / 100)} € genehmigt`
+      + (offenCt ? `, ${R2(offenCt / 100)} € noch offen` : "")
+      + (liegenGeblieben.length ? ` — ${liegenGeblieben.length} liegen seit über ${altAbTagen} Tagen` : "") };
+}

@@ -3483,6 +3483,10 @@ export default {
     "starke Verspätung kostet": "Un gros retard coute",
     "Bewertungsregeln gespeichert": "Regles de notation enregistrees",
     "Standard wiederhergestellt": "Standard retabli",
+    "Schicht ist vollständig": "La Schicht est complete",
+    "Vollständig": "Complet",
+    "Punkte offen": "Points ouverts",
+    "Nicht abschließbar": "Non cloturable",
   },
   "en": {
     "EINE Quelle: NZ, SZ und FZ sind die Zuschlag-Regeln selbst — sie gelten für den LOHN und den NACHWEIS zugleich. ÜZ gilt nur für den Nachweis (Überzeit folgt dem AZK-Regime). Leeres Feld = Standard der Regel.": "ONE source: NZ, SZ and FZ are the surcharge rules themselves — they apply to PAYROLL and the NACHWEIS alike. UZ applies only to the Nachweis (overtime follows the AZK regime). Empty field = rule default.",
@@ -6967,6 +6971,10 @@ export default {
     "starke Verspätung kostet": "A large delay costs",
     "Bewertungsregeln gespeichert": "Rating rules saved",
     "Standard wiederhergestellt": "Default restored",
+    "Schicht ist vollständig": "Shift is complete",
+    "Vollständig": "Complete",
+    "Punkte offen": "Points open",
+    "Nicht abschließbar": "Cannot be closed",
   },
   "tr": {
     "EINE Quelle: NZ, SZ und FZ sind die Zuschlag-Regeln selbst — sie gelten für den LOHN und den NACHWEIS zugleich. ÜZ gilt nur für den Nachweis (Überzeit folgt dem AZK-Regime). Leeres Feld = Standard der Regel.": "TEK kaynak: NZ, SZ ve FZ zam kurallarinin kendisidir — hem BORDRO hem NACHWEIS icin gecerlidir. UZ yalnizca Nachweis icindir (fazla mesai AZK rejimini izler). Bos alan = kural varsayilani.",
@@ -10451,6 +10459,10 @@ export default {
     "starke Verspätung kostet": "Buyuk gecikmenin bedeli",
     "Bewertungsregeln gespeichert": "Degerlendirme kurallari kaydedildi",
     "Standard wiederhergestellt": "Varsayilan geri yuklendi",
+    "Schicht ist vollständig": "Vardiya eksiksiz",
+    "Vollständig": "Eksiksiz",
+    "Punkte offen": "Acik noktalar",
+    "Nicht abschließbar": "Kapatilamaz",
   },
   "pl": {
     "EINE Quelle: NZ, SZ und FZ sind die Zuschlag-Regeln selbst — sie gelten für den LOHN und den NACHWEIS zugleich. ÜZ gilt nur für den Nachweis (Überzeit folgt dem AZK-Regime). Leeres Feld = Standard der Regel.": "JEDNO zrodlo: NZ, SZ i FZ to same reguly dodatkow — obowiazuja dla PLAC i NACHWEIS jednoczesnie. UZ dotyczy tylko Nachweis (nadgodziny ida za rezimem AZK). Puste pole = standard reguly.",
@@ -13935,6 +13947,10 @@ export default {
     "starke Verspätung kostet": "Duze spoznienie kosztuje",
     "Bewertungsregeln gespeichert": "Zasady oceniania zapisane",
     "Standard wiederhergestellt": "Przywrocono domyslne",
+    "Schicht ist vollständig": "Zmiana jest kompletna",
+    "Vollständig": "Kompletne",
+    "Punkte offen": "Otwarte punkty",
+    "Nicht abschließbar": "Nie mozna zamknac",
   },
   "ro": {
     "EINE Quelle: NZ, SZ und FZ sind die Zuschlag-Regeln selbst — sie gelten für den LOHN und den NACHWEIS zugleich. ÜZ gilt nur für den Nachweis (Überzeit folgt dem AZK-Regime). Leeres Feld = Standard der Regel.": "O SINGURA sursa: NZ, SZ si FZ sunt chiar regulile de spor — valabile pentru SALARIU si NACHWEIS deopotriva. UZ e doar pentru Nachweis (orele suplimentare urmeaza regimul AZK). Camp gol = standardul regulii.",
@@ -17419,5 +17435,9 @@ export default {
     "starke Verspätung kostet": "O intarziere mare costa",
     "Bewertungsregeln gespeichert": "Reguli de notare salvate",
     "Standard wiederhergestellt": "Standard restabilit",
+    "Schicht ist vollständig": "Tura este completa",
+    "Vollständig": "Complet",
+    "Punkte offen": "Puncte deschise",
+    "Nicht abschließbar": "Nu se poate inchide",
   }
 };

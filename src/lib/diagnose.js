@@ -1,0 +1,236 @@
+// ============================================================
+//  DIAGNOSE — Konzept Optimierung 08.08 §13.2, logique PURE.
+//
+//  « Contrôles automatiques : références orphelines, doublons, coûts sans
+//    Zuordnung, notifications sans destinataire, Schichten
+//    contradictoires, actions sans Verlauf, données Demo dans Prod,
+//    erreurs de synchro, clés invalides, legacy non migré, incohérences
+//    de rôles. »
+//
+//  Et la ligne de partage qui compte : la réparation TECHNIQUE peut se
+//  faire toute seule (recalculer, réindexer, reconstruire) ; toute
+//  correction MÉTIER attend un responsable. Un outil qui « répare » une
+//  heure de travail ou un euro tout seul ne répare rien : il efface la
+//  trace d'un problème que quelqu'un devait voir.
+// ============================================================
+import { clean } from "../lib/format.js";
+
+const norm = (s) => clean(s).toLowerCase();
+
+export const BEFUND_SCHWERE = ["hinweis", "warnung", "fehler"];
+export const REPARATUR_ART = ["technisch", "fachlich", "keine"];
+
+const befund = (pruefung, schwere, text, { art = "keine", betroffen = [], aktion = "" } = {}) =>
+  ({ pruefung, schwere, text, reparatur: art, aktion, betroffen,
+    anzahl: betroffen.length || undefined });
+
+/**
+ * §13.2 — les onze contrôles. Chacun reçoit ce qu'il lui faut ; ce qui
+ * n'est pas fourni n'est pas contrôlé, et se DIT (« nicht geprüft »)
+ * plutôt que de passer pour vert.
+ *
+ *  daten : {
+ *    referenzen: [{ von, feld, zielTyp, zielId }], vorhandeneIds: { typ: [id] },
+ *    schluesselListe: [string], erlaubtePrefixe: [string],
+ *    kosten: [{ id, betragCt, baustelle }],
+ *    meldungen: [{ id, an }], gueltigeZiele: [string],
+ *    schichten: [{ maName, datum, von, bis, baustelle }],
+ *    aktionen: [{ id, typ, hatVerlauf }],
+ *    demoSpuren: [{ schluessel }], istProd: bool,
+ *    legacySchluessel: [string],
+ *    rollen: [{ konto, rollen: [], erlaubteRollen: [] }],
+ *    syncFehler: [{ schluessel, grund }],
+ *  }
+ */
+export function diagnose(daten = {}) {
+  const d = daten || {};
+  const out = [];
+  const nichtGeprueft = [];
+  const wenn = (name, wert, fn) => {
+    if (wert == null) { nichtGeprueft.push(name); return; }
+    fn();
+  };
+
+  // ① références orphelines — technique : on peut réindexer
+  wenn("Referenzen", d.referenzen, () => {
+    const vorhanden = d.vorhandeneIds || {};
+    const kaputt = d.referenzen.filter((r) => r && r.zielId
+      && !(vorhanden[r.zielTyp] || []).includes(r.zielId));
+    out.push(kaputt.length
+      ? befund("referenzen", "fehler", `${kaputt.length} Verweis(e) zeigen ins Leere`,
+        { art: "technisch", betroffen: kaputt.map((r) => `${r.von}.${r.feld} → ${r.zielTyp}:${r.zielId}`),
+          aktion: "Index neu aufbauen" })
+      : befund("referenzen", "hinweis", "alle Verweise gültig"));
+  });
+
+  // ② doublons — MÉTIER : deux Schichten identiques peuvent être voulues
+  wenn("Schichten", d.schichten, () => {
+    const gesehen = new Map();
+    const doppelt = [];
+    for (const s of d.schichten) {
+      if (!s) continue;
+      const k = `${norm(s.maName)}|${String(s.datum || "").slice(0, 10)}|${norm(s.baustelle)}|${clean(s.von)}`;
+      if (gesehen.has(k)) doppelt.push(k); else gesehen.set(k, s);
+    }
+    // ③ contradictions : le même homme, deux endroits, la même heure
+    const jeTag = new Map();
+    const kollision = [];
+    for (const s of d.schichten) {
+      if (!s || !clean(s.maName) || !s.datum) continue;
+      const k = `${norm(s.maName)}|${String(s.datum).slice(0, 10)}`;
+      const liste = jeTag.get(k) || [];
+      for (const a of liste)
+        if (norm(a.baustelle) !== norm(s.baustelle) && ueberschneidet(a, s))
+          kollision.push(`${clean(s.maName)} ${String(s.datum).slice(0, 10)}: ${clean(a.baustelle)} / ${clean(s.baustelle)}`);
+      liste.push(s); jeTag.set(k, liste);
+    }
+    out.push(doppelt.length
+      ? befund("doppelte_schichten", "warnung", `${doppelt.length} identische Schicht-Einträge`,
+        { art: "fachlich", betroffen: doppelt, aktion: "prüfen und einen davon entfernen" })
+      : befund("doppelte_schichten", "hinweis", "keine Doppelerfassung"));
+    out.push(kollision.length
+      ? befund("widerspruechliche_schichten", "fehler",
+        `${kollision.length} Person(en) gleichzeitig an zwei Orten`,
+        { art: "fachlich", betroffen: kollision, aktion: "Einsatzleiter entscheiden lassen" })
+      : befund("widerspruechliche_schichten", "hinweis", "keine Zeitkonflikte"));
+  });
+
+  // ④ coûts sans Zuordnung — MÉTIER : personne ne devine à qui c'est
+  wenn("Kosten", d.kosten, () => {
+    const ohne = d.kosten.filter((k) => k && !clean(k.baustelle));
+    const summeCt = ohne.reduce((s, k) => s + (+k.betragCt || 0), 0);
+    out.push(ohne.length
+      ? befund("kosten_ohne_zuordnung", "fehler",
+        `${ohne.length} Kostenposition(en) ohne Baustelle (${Math.round(summeCt / 100)} €)`,
+        { art: "fachlich", betroffen: ohne.map((k) => k.id),
+          aktion: "Zuordnung nachtragen — die Statistik ist sonst falsch" })
+      : befund("kosten_ohne_zuordnung", "hinweis", "alle Kosten zugeordnet"));
+  });
+
+  // ⑤ notifications sans destinataire — technique : elles ne servent à rien
+  wenn("Meldungen", d.meldungen, () => {
+    const ziele = new Set(d.gueltigeZiele || []);
+    const tot = d.meldungen.filter((m) => m
+      && (!clean(m.an) || (ziele.size > 0 && !ziele.has(clean(m.an)))));
+    out.push(tot.length
+      ? befund("meldungen_ohne_empfaenger", "warnung",
+        `${tot.length} Benachrichtigung(en) erreichen niemanden`,
+        { art: "technisch", betroffen: tot.map((m) => m.id), aktion: "entfernen" })
+      : befund("meldungen_ohne_empfaenger", "hinweis", "alle Benachrichtigungen haben einen Empfänger"));
+  });
+
+  // ⑥ actions sans Verlauf — technique : on reconstruit l'entrée manquante
+  wenn("Aktionen", d.aktionen, () => {
+    const ohne = d.aktionen.filter((a) => a && a.hatVerlauf === false);
+    out.push(ohne.length
+      ? befund("aktionen_ohne_verlauf", "warnung",
+        `${ohne.length} Vorgang/Vorgänge ohne Verlaufseintrag`,
+        { art: "technisch", betroffen: ohne.map((a) => `${a.typ}:${a.id}`),
+          aktion: "Verlauf nachtragen" })
+      : befund("aktionen_ohne_verlauf", "hinweis", "jede Aktion steht im Verlauf"));
+  });
+
+  // ⑦ données Demo en Prod — jamais réparé tout seul : on ne SUPPRIME pas
+  wenn("Demo-Spuren", d.demoSpuren, () => {
+    const spuren = d.istProd ? d.demoSpuren : [];
+    out.push(spuren.length
+      ? befund("demo_in_prod", "fehler",
+        `${spuren.length} Demo-Datensatz/-sätze in den Echtdaten`,
+        { art: "fachlich", betroffen: spuren.map((s) => s.schluessel),
+          aktion: "prüfen und bewusst entfernen — nie automatisch löschen" })
+      : befund("demo_in_prod", "hinweis", "keine Demo-Spuren in den Echtdaten"));
+  });
+
+  // ⑧ erreurs de synchro — technique : on rejoue
+  wenn("Sync", d.syncFehler, () => {
+    out.push(d.syncFehler.length
+      ? befund("sync", "warnung", `${d.syncFehler.length} Synchronisationsfehler`,
+        { art: "technisch", betroffen: d.syncFehler.map((s) => `${s.schluessel}: ${s.grund}`),
+          aktion: "erneut synchronisieren" })
+      : befund("sync", "hinweis", "Synchronisation sauber"));
+  });
+
+  // ⑨ clés invalides — technique
+  wenn("Schlüssel", d.schluesselListe, () => {
+    const prefixe = d.erlaubtePrefixe || [];
+    const falsch = prefixe.length
+      ? d.schluesselListe.filter((k) => !prefixe.some((p) => String(k).startsWith(p)))
+      : [];
+    out.push(falsch.length
+      ? befund("schluessel", "warnung", `${falsch.length} Schlüssel außerhalb des Schemas`,
+        { art: "technisch", betroffen: falsch, aktion: "prüfen und umbenennen" })
+      : befund("schluessel", "hinweis", "alle Schlüssel folgen dem Schema"));
+  });
+
+  // ⑩ legacy non migré — technique, mais lourd : on signale
+  wenn("Legacy", d.legacySchluessel, () => {
+    out.push(d.legacySchluessel.length
+      ? befund("legacy", "warnung", `${d.legacySchluessel.length} Datensatz/-sätze im Altformat`,
+        { art: "technisch", betroffen: d.legacySchluessel, aktion: "migrieren" })
+      : befund("legacy", "hinweis", "kein Altformat mehr im Bestand"));
+  });
+
+  // ⑪ incohérences de rôles — MÉTIER : un droit ne se donne pas tout seul
+  wenn("Rollen", d.rollen, () => {
+    const falsch = [];
+    for (const r of d.rollen) {
+      if (!r) continue;
+      const erlaubt = new Set(r.erlaubteRollen || []);
+      const zuviel = (r.rollen || []).filter((x) => erlaubt.size > 0 && !erlaubt.has(x));
+      if (zuviel.length) falsch.push(`${r.konto}: ${zuviel.join(", ")}`);
+      if (!(r.rollen || []).length) falsch.push(`${r.konto}: keine Rolle`);
+    }
+    out.push(falsch.length
+      ? befund("rollen", "fehler", `${falsch.length} Konto/Konten mit unstimmigen Rollen`,
+        { art: "fachlich", betroffen: falsch, aktion: "von der Leitung prüfen lassen" })
+      : befund("rollen", "hinweis", "Rollen stimmig"));
+  });
+
+  const probleme = out.filter((b) => b.schwere !== "hinweis");
+  return {
+    befunde: out,
+    probleme,
+    nichtGeprueft,
+    // ce qu'on peut lancer sans demander la permission à personne
+    technischReparierbar: probleme.filter((b) => b.reparatur === "technisch"),
+    brauchtEntscheidung: probleme.filter((b) => b.reparatur === "fachlich"),
+    sauber: probleme.length === 0,
+    text: probleme.length
+      ? `${probleme.length} Befund(e)` + (nichtGeprueft.length
+        ? ` — ${nichtGeprueft.length} Prüfung(en) mangels Daten nicht durchgeführt` : "")
+      : nichtGeprueft.length
+        ? `nichts gefunden — aber ${nichtGeprueft.length} Prüfung(en) konnten nicht laufen`
+        : "alles sauber",
+  };
+}
+
+/** Deux Schichten du même jour se chevauchent-elles ? Sans horaire des
+ *  deux côtés, on ne conclut pas : deux Schichten sans heure ne prouvent
+ *  aucune contradiction. */
+function ueberschneidet(a, b) {
+  const min = (t) => {
+    const m = String(t || "").match(/(\d{1,2})[:.](\d{2})/);
+    return m ? +m[1] * 60 + +m[2] : null;
+  };
+  const a1 = min(a.von), a2 = min(a.bis), b1 = min(b.von), b2 = min(b.bis);
+  if (a1 == null || a2 == null || b1 == null || b2 == null) return false;
+  return a1 < b2 && b1 < a2;
+}
+
+/**
+ * §13.2 — « Réparation sûre pour le technique ; les corrections MÉTIER
+ * exigent toujours une validation responsable. » La fonction ne répare
+ * rien : elle dit ce qui est lançable maintenant, et ce qui ne l'est pas.
+ */
+export function reparaturPlan(ergebnis) {
+  const e = ergebnis || {};
+  return {
+    sofort: (e.technischReparierbar || []).map((b) => ({
+      pruefung: b.pruefung, aktion: b.aktion, anzahl: b.anzahl || 0 })),
+    nurMitFreigabe: (e.brauchtEntscheidung || []).map((b) => ({
+      pruefung: b.pruefung, aktion: b.aktion, anzahl: b.anzahl || 0,
+      grund: "fachliche Korrektur — braucht eine verantwortliche Freigabe" })),
+    text: `${(e.technischReparierbar || []).length} technisch reparierbar, `
+      + `${(e.brauchtEntscheidung || []).length} brauchen eine Entscheidung`,
+  };
+}
