@@ -216,7 +216,10 @@ export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisE
     {/* ---------- Consommation RÉELLE (le km-Stand enfin lu, 25.07) ---------- */}
     {(() => {
       const zeilen = echterVerbrauch(lt, { preisEurL: preisEurL || null, fahrzeuge: fahrzeuge || [] });
-      const gemessen = zeilen.filter((z) => z.messungen > 0);
+      // AUDIT G04 : un véhicule dont TOUS les intervalles ont été écartés
+      // disparaissait de l'écran — le compteur saisi à l'envers devenait un
+      // silence. Il reste affiché, avec le nombre d'intervalles écartés.
+      const gemessen = zeilen.filter((z) => z.messungen > 0 || z.verworfen > 0);
       if (!gemessen.length) return null;
       return (
         <section className="sec">
@@ -239,6 +242,9 @@ export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisE
                   {ab && ab.auffaellig &&
                     <span className="kf-chip rot" title={tt("Bitte prüfen: Leck, Einspritzung, oder Fahrten, die nicht der Firma gehören.")}>
                       ⚠ {ab.prozent > 0 ? "+" : ""}{String(ab.prozent).replace(".", ",")} %</span>}
+                  {z.verworfen > 0 &&
+                    <span className="kf-chip rot" title={tt("km-Stand kleiner als beim vorigen Tanken, oder Sprung über 2 500 km. Der Abschnitt wird NICHT gerechnet — bitte den km-Stand auf dem Beleg prüfen.")}>
+                      ⚠ {z.verworfen} {tt("Abschnitt(e) verworfen — km-Stand prüfen")}</span>}
                   <span className="fns">{z.km} {tt("km")} · {euro(z.eur)}
                     {z.eurJe100 != null ? ` · ${euro(z.eurJe100)}/100 km` : ""}</span>
                   <span className="kf-bew-d">{z.messungen} {tt("Messung(en)")}</span>

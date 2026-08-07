@@ -51,10 +51,28 @@ describe("Mesurer d'un plein à l'autre", () => {
 
 describe("Ce qu'on refuse de mesurer", () => {
   it("un compteur qui RECULE est écarté — pas retenu à l'envers", () => {
+    // AUDIT G04 — ce test portait le bon titre et l'assertion inverse : il
+    // gelait le tri par kilométrage, qui rendait la garde inatteignable. Un
+    // compteur ne recule pas ; c'est une faute de saisie (41 000 tapé 39 000),
+    // et la remettre « dans l'ordre » publie un intervalle qui n'a jamais eu
+    // lieu. Le 10 juillet le camion affichait 10 500, le 11 il affiche
+    // 10 000 : il n'y a rien à mesurer là-dedans.
     const r = echterVerbrauch(bauen([{ km: 10500, eur: 90 }, { km: 10000, eur: 80 }]),
       { preisEurL: 2, fahrzeuge: FZ });
-    // Le tri remet dans l'ordre : 10000 puis 10500 — l'intervalle reste valable.
-    expect(r[0].km, "les pleins sont remis dans l'ordre du compteur").toBe(500);
+    expect(r[0].km, "aucun kilomètre retenu").toBe(0);
+    expect(r[0].messungen, "aucune mesure exploitable").toBe(0);
+    expect(r[0].istVerbrauch, "et pas de consommation inventée").toBeNull();
+    expect(r[0].verworfen, "l'intervalle écarté est COMPTÉ, pas tu").toBe(1);
+  });
+
+  it("sans aucune date, l'ordre du compteur reste le seul repère", () => {
+    // Les vieux Belege n'ont pas de createdAt : on ne peut pas dater, donc on
+    // classe par kilométrage — le comportement d'avant, pour ces cas-là seuls.
+    const sansDatum = bauen([{ km: 10500, eur: 90 }, { km: 10000, eur: 80 }]);
+    sansDatum.belege = sansDatum.belege.map((b) => ({ ...b, createdAt: null }));
+    const r = echterVerbrauch(sansDatum, { preisEurL: 2, fahrzeuge: FZ });
+    expect(r[0].km, "faute de date, 10 000 puis 10 500").toBe(500);
+    expect(r[0].verworfen, "rien à écarter").toBe(0);
   });
 
   it("deux pleins au MÊME kilométrage ne mesurent rien", () => {

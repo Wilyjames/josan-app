@@ -96,12 +96,27 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
       if (z.status === "offen") continue;
       const k = z.block + ":" + z.tag;
       if (!je.has(k)) je.set(k, { z0: z, personen: [] });
-      je.get(k).personen.push({ name: z.name, anwesend: z.status === "durchgefuehrt" });
+      // CORRECTION 08.08 (500 scénarios, famille 08) : on ne passait que
+      // { name, anwesend }. La PREMIÈRE contradiction du concept — « absent,
+      // mais des heures saisies » — n'avait donc aucune heure à regarder et
+      // ne pouvait jamais se déclencher. Les vraies heures sont dans
+      // `state:ist` (prop `ist`, clé = id de l'Einsatz) : une Ist-Zeit
+      // CONFIRMÉE (`st:"ok"`) est exactement ce que le Lohn paiera. Constater
+      // « nicht durchgeführt » pendant que des heures partent en paie est le
+      // cas que le contrôle de la famille nomme mot pour mot : « pas d'heures
+      // de Lohn basées sur des données contradictoires ».
+      const iz = (ist || {})[z.id];
+      const echt = iz && iz.st === "ok" && iz.von && iz.bis ? iz : null;
+      je.get(k).personen.push({ name: z.name, anwesend: z.status === "durchgefuehrt",
+        von: echt ? echt.von : "", bis: echt ? echt.bis : "" });
     }
     const out = [];
     for (const { z0, personen } of je.values()) {
       const blk = (week.blocks || [])[z0.block];
       const tagStatus = (blk && blk.days && blk.days[z0.tag] && blk.days[z0.tag].status) || "";
+      // `nachtschicht: true` reste volontaire ICI : les heures de la Schicht
+      // viennent du Kasten, où « 22:00-06:00 » est un service de nuit normal.
+      // La faute de saisie se juge sur les Ist-Zeiten, pas sur le plan.
       for (const w of widersprueche({ plan: { personen },
         ist: { von: z0.von, bis: z0.bis, nachtschicht: true, personen },
         status: tagStatus }))

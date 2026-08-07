@@ -91,7 +91,7 @@ export function lnManagementListe(week, lnState = {}, sd = null) {
   if (!week || !week.blocks) return [];
   const eins = weekEinsaetze(week);
   const out = [];
-  week.blocks.forEach((b, bi) => {
+  (week.blocks || []).forEach((b, bi) => { if (!b) return;
     const fallback = (b.titles || []).find(Boolean) || "Baustelle " + (bi + 1);
     // Ansprechpartner appartient au Baustellenbox : hérite sur les jours sans
     // valeur (1er jour renseigné du bloc — nom · tél · mail).
@@ -244,7 +244,7 @@ export function lnBaustellenboxen(week, lnState = {}, sd = null) {
   if (!week || !week.blocks) return [];
   const eins = weekEinsaetze(week);
   const out = [];
-  week.blocks.forEach((b, bi) => {
+  (week.blocks || []).forEach((b, bi) => { if (!b) return;
     const fallback = (b.titles || []).find(Boolean) || "Baustelle " + (bi + 1);
     const aktiveTage = [];
     for (let d = 0; d < 7; d++) {
@@ -335,7 +335,7 @@ export const boxenArbeitsliste = (boxen) =>
 export function wochenTage(week) {
   if (!week || !week.blocks) return [];
   const set = new Set();
-  week.blocks.forEach((b) => {
+  (week.blocks || []).forEach((b) => { if (!b) return;
     for (let d = 0; d < 7; d++) {
       const D = (b.days && b.days[d]) || {};
       if (D.uhrzeit || D.kunde || D.anr) set.add(d);
@@ -433,7 +433,7 @@ export function boxenNachAnr(boxen, anr, vonD = null, bisD = null) {
 export function kaestenDerWoche(week) {
   if (!week || !week.blocks) return [];
   const out = [];
-  week.blocks.forEach((b, bi) => {
+  (week.blocks || []).forEach((b, bi) => { if (!b) return;
     const tage = [];
     const anrs = new Set();
     for (let d = 0; d < 7; d++) {

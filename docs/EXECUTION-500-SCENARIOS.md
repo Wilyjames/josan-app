@@ -212,418 +212,418 @@ Statuts : `NOT RUN` · `RUNNING` · `BLOCKED` · `FAILED` · `FIXING` · `RETEST
 
 | # | Situation | Statut | Preuve / correction |
 |---|-----------|--------|---------------------|
-| S151 | Sortie normale depuis Lager | NOT RUN | |
-| S152 | Besoin réduit avant sortie | NOT RUN | |
-| S153 | Besoin augmenté après préparation | NOT RUN | |
-| S154 | Matériel déjà disponible sur Baustelle proche | NOT RUN | |
-| S155 | Transfert A vers B avec destinataire planifié | NOT RUN | |
-| S156 | Transfert A vers B sans destinataire planifié | NOT RUN | |
-| S157 | Destinataire alternatif avec motif | NOT RUN | |
-| S158 | Refus total pour matériel défectueux | NOT RUN | |
-| S159 | Refus partiel pour quantité incorrecte | NOT RUN | |
-| S160 | Réception partielle | NOT RUN | |
-| S161 | Matériel en transit non arrivé | NOT RUN | |
-| S162 | Livraison échouée | NOT RUN | |
-| S163 | Sortie annulée avant départ | NOT RUN | |
-| S164 | Sortie annulée après exécution | NOT RUN | |
-| S165 | Schicht storniert avec matériel réservé | NOT RUN | |
-| S166 | Schicht storniert avec matériel en transit | NOT RUN | |
-| S167 | Schicht storniert avec matériel déjà livré | NOT RUN | |
-| S168 | Ausfallschicht avec matériel déjà sorti | NOT RUN | |
-| S169 | Retour complet | NOT RUN | |
-| S170 | Retour incomplet | NOT RUN | |
-| S171 | Matériel cassé | NOT RUN | |
-| S172 | Matériel perdu | NOT RUN | |
-| S173 | QR scanné deux fois | NOT RUN | |
-| S174 | Donnée legacy sans statut de transit | NOT RUN | |
-| S175 | Coût matériel affecté au mauvais chantier | NOT RUN | |
+| S151 | Sortie normale depuis Lager | **PASS** | banc `lauf500.familie07` |
+| S152 | Besoin réduit avant sortie | **PASS** | banc `lauf500.familie07` |
+| S153 | Besoin augmenté après préparation | **PASS** | banc `lauf500.familie07` |
+| S154 | Matériel déjà disponible sur Baustelle proche | **PASS** | banc `lauf500.familie07` |
+| S155 | Transfert A vers B avec destinataire planifié | **PASS** | banc `lauf500.familie07` |
+| S156 | Transfert A vers B sans destinataire planifié | **PASS** | banc `lauf500.familie07` |
+| S157 | Destinataire alternatif avec motif | **PASS** | banc `lauf500.familie07` |
+| S158 | Refus total pour matériel défectueux | **PASS** | banc `lauf500.familie07` |
+| S159 | Refus partiel pour quantité incorrecte | **PASS** | banc `lauf500.familie07` |
+| S160 | Réception partielle | **PASS** | banc `lauf500.familie07` |
+| S161 | Matériel en transit non arrivé | **PASS** | banc `lauf500.familie07` |
+| S162 | Livraison échouée | **PASS** | banc `lauf500.familie07` |
+| S163 | Sortie annulée avant départ | **PASS** | banc `lauf500.familie07` |
+| S164 | Sortie annulée après exécution | **PASS** | banc `lauf500.familie07` |
+| S165 | Schicht storniert avec matériel réservé | **PASS** | banc `lauf500.familie07` |
+| S166 | Schicht storniert avec matériel en transit | **PASS** | banc `lauf500.familie07` |
+| S167 | Schicht storniert avec matériel déjà livré | **PASS** | banc `lauf500.familie07` |
+| S168 | Ausfallschicht avec matériel déjà sorti | **PASS** | banc `lauf500.familie07` |
+| S169 | Retour complet | **PASS** | banc `lauf500.familie07` |
+| S170 | Retour incomplet | **PASS** | banc `lauf500.familie07` |
+| S171 | Matériel cassé | **PASS** | banc `lauf500.familie07` |
+| S172 | Matériel perdu | **PASS** | banc `lauf500.familie07` |
+| S173 | QR scanné deux fois | **PASS** | banc `lauf500.familie07` |
+| S174 | Donnée legacy sans statut de transit | **PASS** | banc `lauf500.familie07` |
+| S175 | Coût matériel affecté au mauvais chantier | **PASS** | banc `lauf500.familie07` |
 
 ## FAMILLE 08 — Durchführung et Abschluss
 
 | # | Situation | Statut | Preuve / correction |
 |---|-----------|--------|---------------------|
-| S176 | Schicht exactement comme prévu | NOT RUN | |
-| S177 | 1 absent non remplacé | NOT RUN | |
-| S178 | 1 absent remplacé | NOT RUN | |
-| S179 | 2 remplaçants non planifiés initialement | NOT RUN | |
-| S180 | Heure de fin 2 heures plus tôt | NOT RUN | |
-| S181 | Heure de fin 3 heures plus tard | NOT RUN | |
-| S182 | Fonction réelle différente | NOT RUN | |
-| S183 | Fahrzeug réel différent | NOT RUN | |
-| S184 | Erfolgreich avec équipe réduite | NOT RUN | |
-| S185 | Ausfallschicht bezahlt | NOT RUN | |
-| S186 | Ausfallschicht unbezahlt | NOT RUN | |
-| S187 | Problem avec présence partielle | NOT RUN | |
-| S188 | Présent mais non confirmé | NOT RUN | |
-| S189 | Absent mais heures saisies | NOT RUN | |
-| S190 | Fin avant début | NOT RUN | |
-| S191 | Schicht sans aucun Mitarbeiter réel | NOT RUN | |
-| S192 | Schicht clôturée avec LN manquant | NOT RUN | |
-| S193 | Schicht clôturée avec Tankbeleg manquant | NOT RUN | |
-| S194 | Schicht clôturée avec Material non retourné | NOT RUN | |
-| S195 | Correction après Abschluss | NOT RUN | |
-| S196 | Correction après Monatsabschluss | NOT RUN | |
-| S197 | Double Abschluss | NOT RUN | |
-| S198 | Mauvais profil tente de clôturer | NOT RUN | |
-| S199 | Donnée legacy sans statut final | NOT RUN | |
-| S200 | Statut modifié après Lohn déjà calculé | NOT RUN | |
+| S176 | Schicht exactement comme prévu | **PASS** | banc `lauf500.familie08` |
+| S177 | 1 absent non remplacé | **PASS** | banc `lauf500.familie08` |
+| S178 | 1 absent remplacé | **PASS** | banc `lauf500.familie08` |
+| S179 | 2 remplaçants non planifiés initialement | **PASS** | banc `lauf500.familie08` |
+| S180 | Heure de fin 2 heures plus tôt | **PASS** | banc `lauf500.familie08` |
+| S181 | Heure de fin 3 heures plus tard | **PASS** | banc `lauf500.familie08` |
+| S182 | Fonction réelle différente | **PASS** | banc `lauf500.familie08` |
+| S183 | Fahrzeug réel différent | **PASS** | banc `lauf500.familie08` |
+| S184 | Erfolgreich avec équipe réduite | **PASS** | banc `lauf500.familie08` |
+| S185 | Ausfallschicht bezahlt | **PASS** | banc `lauf500.familie08` |
+| S186 | Ausfallschicht unbezahlt | **PASS** | banc `lauf500.familie08` |
+| S187 | Problem avec présence partielle | **PASS** | banc `lauf500.familie08` |
+| S188 | Présent mais non confirmé | **PASS** | banc `lauf500.familie08` |
+| S189 | Absent mais heures saisies | **PASS** | banc `lauf500.familie08` |
+| S190 | Fin avant début | **PASS** | banc `lauf500.familie08` |
+| S191 | Schicht sans aucun Mitarbeiter réel | **PASS** | banc `lauf500.familie08` |
+| S192 | Schicht clôturée avec LN manquant | **PASS** | banc `lauf500.familie08` |
+| S193 | Schicht clôturée avec Tankbeleg manquant | **PASS** | banc `lauf500.familie08` |
+| S194 | Schicht clôturée avec Material non retourné | **PASS** | banc `lauf500.familie08` |
+| S195 | Correction après Abschluss | **PASS** | banc `lauf500.familie08` |
+| S196 | Correction après Monatsabschluss | **PASS** | banc `lauf500.familie08` |
+| S197 | Double Abschluss | **PASS** | banc `lauf500.familie08` |
+| S198 | Mauvais profil tente de clôturer | **PASS** | banc `lauf500.familie08` |
+| S199 | Donnée legacy sans statut final | **PASS** | banc `lauf500.familie08` |
+| S200 | Statut modifié après Lohn déjà calculé | **PASS** | banc `lauf500.familie08` |
 
 ## FAMILLE 09 — LN, facturation et Nachtrag potentiel
 
 | # | Situation | Statut | Preuve / correction |
 |---|-----------|--------|---------------------|
-| S201 | LN correct déposé par Sakra | NOT RUN | |
-| S202 | LN déposé sans Sakra dans l’équipe | NOT RUN | |
-| S203 | LN avec mauvais Zeitraum | NOT RUN | |
-| S204 | LN avec mauvaise A-Nummer | NOT RUN | |
-| S205 | LN sans signature | NOT RUN | |
-| S206 | LN avec équipe différente du réel | NOT RUN | |
-| S207 | LN avec heures supérieures au Durchführung | NOT RUN | |
-| S208 | LN avec heures inférieures au Durchführung | NOT RUN | |
-| S209 | Premier refus | NOT RUN | |
-| S210 | Deuxième refus avec escalade | NOT RUN | |
-| S211 | Correction puis acceptation | NOT RUN | |
-| S212 | LN couvrant plusieurs jours | NOT RUN | |
-| S213 | LN couvrant une Ausfallschicht | NOT RUN | |
-| S214 | LN lié à Schicht storniert | NOT RUN | |
-| S215 | LN accepté mais Rechnung absente | NOT RUN | |
-| S216 | Rechnung importée mais LN absent | NOT RUN | |
-| S217 | Double import du même LN | NOT RUN | |
-| S218 | LN sans Projekt-Nr | NOT RUN | |
-| S219 | LN avec Nachtrag potentiel | NOT RUN | |
-| S220 | Client demande prestation supplémentaire | NOT RUN | |
-| S221 | 48 heures réalisées non reprises | NOT RUN | |
-| S222 | 2 véhicules supplémentaires non prévus | NOT RUN | |
-| S223 | Unterkunft supplémentaire non prévue | NOT RUN | |
-| S224 | Nachtrag refusé | NOT RUN | |
-| S225 | Nachtrag accepté et repris dans Erlös | NOT RUN | |
+| S201 | LN correct déposé par Sakra | **PASS** | banc `lauf500.familie09` |
+| S202 | LN déposé sans Sakra dans l’équipe | **PASS** | banc `lauf500.familie09` |
+| S203 | LN avec mauvais Zeitraum | **PASS** | banc `lauf500.familie09` |
+| S204 | LN avec mauvaise A-Nummer | **PASS** | banc `lauf500.familie09` |
+| S205 | LN sans signature | **PASS** | banc `lauf500.familie09` |
+| S206 | LN avec équipe différente du réel | **PASS** | banc `lauf500.familie09` |
+| S207 | LN avec heures supérieures au Durchführung | **PASS** | banc `lauf500.familie09` |
+| S208 | LN avec heures inférieures au Durchführung | **PASS** | banc `lauf500.familie09` |
+| S209 | Premier refus | **PASS** | banc `lauf500.familie09` |
+| S210 | Deuxième refus avec escalade | **PASS** | banc `lauf500.familie09` |
+| S211 | Correction puis acceptation | **PASS** | banc `lauf500.familie09` |
+| S212 | LN couvrant plusieurs jours | **PASS** | banc `lauf500.familie09` |
+| S213 | LN couvrant une Ausfallschicht | **PASS** | banc `lauf500.familie09` |
+| S214 | LN lié à Schicht storniert | **PASS** | banc `lauf500.familie09` |
+| S215 | LN accepté mais Rechnung absente | **PASS** | banc `lauf500.familie09` |
+| S216 | Rechnung importée mais LN absent | **PASS** | banc `lauf500.familie09` |
+| S217 | Double import du même LN | **PASS** | banc `lauf500.familie09` |
+| S218 | LN sans Projekt-Nr | **PASS** | banc `lauf500.familie09` |
+| S219 | LN avec Nachtrag potentiel | **PASS** | banc `lauf500.familie09` |
+| S220 | Client demande prestation supplémentaire | **PASS** | banc `lauf500.familie09` |
+| S221 | 48 heures réalisées non reprises | **PASS** | banc `lauf500.familie09` |
+| S222 | 2 véhicules supplémentaires non prévus | **PASS** | banc `lauf500.familie09` |
+| S223 | Unterkunft supplémentaire non prévue | **PASS** | banc `lauf500.familie09` |
+| S224 | Nachtrag refusé | **PASS** | banc `lauf500.familie09` |
+| S225 | Nachtrag accepté et repris dans Erlös | **PASS** | banc `lauf500.familie09` |
 
 ## FAMILLE 10 — Lohn, Vorschuss et corrections
 
 | # | Situation | Statut | Preuve / correction |
 |---|-----------|--------|---------------------|
-| S226 | Mois normal sans anomalie | NOT RUN | |
-| S227 | Heures Baustelle + Büro | NOT RUN | |
-| S228 | Heures au-dessus du contrat vers AZK | NOT RUN | |
-| S229 | Krank sur 2 jours | NOT RUN | |
-| S230 | Urlaub sur 3 jours | NOT RUN | |
-| S231 | Feiertag | NOT RUN | |
-| S232 | Schulung/UP | NOT RUN | |
-| S233 | Ausfallschicht bezahlt | NOT RUN | |
-| S234 | Ausfallschicht unbezahlt | NOT RUN | |
-| S235 | Vorschuss demandé puis approuvé | NOT RUN | |
-| S236 | Vorschuss refusé | NOT RUN | |
-| S237 | Vorschuss approuvé mais non déduit | NOT RUN | |
-| S238 | Vorschuss déduit deux fois | NOT RUN | |
-| S239 | Kraftstoffabzug proposé | NOT RUN | |
-| S240 | Kraftstoffabzug confirmé | NOT RUN | |
-| S241 | Kraftstoffabzug confirmé deux fois | NOT RUN | |
-| S242 | Fonction réelle différente de planifiée | NOT RUN | |
-| S243 | Zuschlag inhabituel | NOT RUN | |
-| S244 | Double heure | NOT RUN | |
-| S245 | Heure sans Durchführung | NOT RUN | |
-| S246 | Schicht non confirmée mais présente en Lohn | NOT RUN | |
-| S247 | Correction après clôture | NOT RUN | |
-| S248 | Nachweis généré puis donnée corrigée | NOT RUN | |
-| S249 | Steuerklasse modifiée en cours de mois | NOT RUN | |
-| S250 | Donnée legacy de contrat sans nouveau champ | NOT RUN | |
+| S226 | Mois normal sans anomalie | **PASS** | banc `lauf500.familie10` |
+| S227 | Heures Baustelle + Büro | **PASS** | banc `lauf500.familie10` |
+| S228 | Heures au-dessus du contrat vers AZK | **PASS** | banc `lauf500.familie10` |
+| S229 | Krank sur 2 jours | **PASS** | banc `lauf500.familie10` |
+| S230 | Urlaub sur 3 jours | **PASS** | banc `lauf500.familie10` |
+| S231 | Feiertag | **PASS** | banc `lauf500.familie10` |
+| S232 | Schulung/UP | **PASS** | banc `lauf500.familie10` |
+| S233 | Ausfallschicht bezahlt | **PASS** | banc `lauf500.familie10` |
+| S234 | Ausfallschicht unbezahlt | **PASS** | banc `lauf500.familie10` |
+| S235 | Vorschuss demandé puis approuvé | **PASS** | banc `lauf500.familie10` |
+| S236 | Vorschuss refusé | **PASS** | banc `lauf500.familie10` |
+| S237 | Vorschuss approuvé mais non déduit | **PASS** | banc `lauf500.familie10` |
+| S238 | Vorschuss déduit deux fois | **PASS** | banc `lauf500.familie10` |
+| S239 | Kraftstoffabzug proposé | **PASS** | banc `lauf500.familie10` |
+| S240 | Kraftstoffabzug confirmé | **PASS** | banc `lauf500.familie10` |
+| S241 | Kraftstoffabzug confirmé deux fois | **PASS** | banc `lauf500.familie10` |
+| S242 | Fonction réelle différente de planifiée | **PASS** | banc `lauf500.familie10` |
+| S243 | Zuschlag inhabituel | **PASS** | banc `lauf500.familie10` |
+| S244 | Double heure | **PASS** | banc `lauf500.familie10` |
+| S245 | Heure sans Durchführung | **PASS** | banc `lauf500.familie10` |
+| S246 | Schicht non confirmée mais présente en Lohn | **PASS** | banc `lauf500.familie10` |
+| S247 | Correction après clôture | **PASS** | banc `lauf500.familie10` |
+| S248 | Nachweis généré puis donnée corrigée | **PASS** | banc `lauf500.familie10` |
+| S249 | Steuerklasse modifiée en cours de mois | **PASS** | banc `lauf500.familie10` |
+| S250 | Donnée legacy de contrat sans nouveau champ | **PASS** | banc `lauf500.familie10` |
 
 ## FAMILLE 11 — Statistik et Baustellen-Controlling
 
 | # | Situation | Statut | Preuve / correction |
 |---|-----------|--------|---------------------|
-| S251 | Baustelle verte avec données complètes | NOT RUN | |
-| S252 | Baustelle verte mais 20 % de coûts encore non affectés | NOT RUN | |
-| S253 | Baustelle orange par Lohn | NOT RUN | |
-| S254 | Baustelle orange par Kraftstoff | NOT RUN | |
-| S255 | Baustelle orange par Unterkunft | NOT RUN | |
-| S256 | Baustelle orange par Fuhrpark | NOT RUN | |
-| S257 | Baustelle rouge par manque de recette | NOT RUN | |
-| S258 | Baustelle rouge par coûts multiples | NOT RUN | |
-| S259 | Coût Fuhrpark à pauschaliser sur 3 Baustellen | NOT RUN | |
-| S260 | Coût Ausbildung à pauschaliser | NOT RUN | |
-| S261 | Unterkunft partagée entre 2 Baustellen | NOT RUN | |
-| S262 | Verwaltungskosten en pourcentage du Umsatz | NOT RUN | |
-| S263 | Material perdu imputé à une Baustelle | NOT RUN | |
-| S264 | Tankbeleg non attribué | NOT RUN | |
-| S265 | Coût sans projet | NOT RUN | |
-| S266 | Nachtrag potentiel non créé | NOT RUN | |
-| S267 | Nachtrag genehmigt | NOT RUN | |
-| S268 | Simulation retrait de 2 véhicules | NOT RUN | |
-| S269 | Simulation regroupement Unterkunft | NOT RUN | |
-| S270 | Simulation réduction Überstunden | NOT RUN | |
-| S271 | Simulation combinée pour passer Rot → Grün | NOT RUN | |
-| S272 | Décision proposée puis refusée | NOT RUN | |
-| S273 | Décision mise en œuvre sans effet | NOT RUN | |
-| S274 | Décision avec économie réelle inférieure à l’estimation | NOT RUN | |
-| S275 | Décision avec économie réelle supérieure à l’estimation | NOT RUN | |
+| S251 | Baustelle verte avec données complètes | **PASS** | banc `lauf500.familie11` |
+| S252 | Baustelle verte mais 20 % de coûts encore non affectés | **PASS** | banc `lauf500.familie11` |
+| S253 | Baustelle orange par Lohn | **PASS** | banc `lauf500.familie11` |
+| S254 | Baustelle orange par Kraftstoff | **PASS** | banc `lauf500.familie11` |
+| S255 | Baustelle orange par Unterkunft | **PASS** | banc `lauf500.familie11` |
+| S256 | Baustelle orange par Fuhrpark | **PASS** | banc `lauf500.familie11` |
+| S257 | Baustelle rouge par manque de recette | **PASS** | banc `lauf500.familie11` |
+| S258 | Baustelle rouge par coûts multiples | **PASS** | banc `lauf500.familie11` |
+| S259 | Coût Fuhrpark à pauschaliser sur 3 Baustellen | **PASS** | banc `lauf500.familie11` |
+| S260 | Coût Ausbildung à pauschaliser | **PASS** | banc `lauf500.familie11` |
+| S261 | Unterkunft partagée entre 2 Baustellen | **PASS** | banc `lauf500.familie11` |
+| S262 | Verwaltungskosten en pourcentage du Umsatz | **PASS** | banc `lauf500.familie11` |
+| S263 | Material perdu imputé à une Baustelle | **PASS** | banc `lauf500.familie11` |
+| S264 | Tankbeleg non attribué | **PASS** | banc `lauf500.familie11` |
+| S265 | Coût sans projet | **PASS** | banc `lauf500.familie11` |
+| S266 | Nachtrag potentiel non créé | **PASS** | banc `lauf500.familie11` |
+| S267 | Nachtrag genehmigt | **PASS** | banc `lauf500.familie11` |
+| S268 | Simulation retrait de 2 véhicules | **PASS** | banc `lauf500.familie11` |
+| S269 | Simulation regroupement Unterkunft | **PASS** | banc `lauf500.familie11` |
+| S270 | Simulation réduction Überstunden | **PASS** | banc `lauf500.familie11` |
+| S271 | Simulation combinée pour passer Rot → Grün | **PASS** | banc `lauf500.familie11` |
+| S272 | Décision proposée puis refusée | **PASS** | banc `lauf500.familie11` |
+| S273 | Décision mise en œuvre sans effet | **PASS** | banc `lauf500.familie11` |
+| S274 | Décision avec économie réelle inférieure à l’estimation | **PASS** | banc `lauf500.familie11` |
+| S275 | Décision avec économie réelle supérieure à l’estimation | **PASS** | banc `lauf500.familie11` |
 
 ## FAMILLE 12 — Notifications, Todo et Chat opérationnel
 
 | # | Situation | Statut | Preuve / correction |
 |---|-----------|--------|---------------------|
-| S276 | Notification simple d’information | NOT RUN | |
-| S277 | Notification nécessitant Bestätigung | NOT RUN | |
-| S278 | Notification critique Schicht imminente | NOT RUN | |
-| S279 | 10 Tankbelege manquants à regrouper | NOT RUN | |
-| S280 | 5 LN manquants sur même Baustelle | NOT RUN | |
-| S281 | Notification destinée uniquement à Kraftstoff | NOT RUN | |
-| S282 | Notification destinée uniquement à LN | NOT RUN | |
-| S283 | Notification destinée uniquement à Lohn | NOT RUN | |
-| S284 | Clic notification vers route interdite | NOT RUN | |
-| S285 | Action confirmer depuis notification | NOT RUN | |
-| S286 | Action refuser depuis notification | NOT RUN | |
-| S287 | Snooze puis réapparition | NOT RUN | |
-| S288 | Problème résolu depuis un autre module | NOT RUN | |
-| S289 | Todo créé depuis notification | NOT RUN | |
-| S290 | Todo créé depuis Chat | NOT RUN | |
-| S291 | Chat signale une panne Fahrzeug | NOT RUN | |
-| S292 | Chat signale une absence | NOT RUN | |
-| S293 | Chat signale un changement horaire | NOT RUN | |
-| S294 | Résumé d’une longue conversation | NOT RUN | |
-| S295 | Pièce jointe Chat classée Datencenter | NOT RUN | |
-| S296 | Todo sans responsable | NOT RUN | |
-| S297 | Todo avec responsable surchargé | NOT RUN | |
-| S298 | Todo bloqué par dépendance LN | NOT RUN | |
-| S299 | Notification dupliquée après reload | NOT RUN | |
-| S300 | Ancien participant conserve accès au Chat après changement équipe | NOT RUN | |
+| S276 | Notification simple d’information | **PASS** | banc `lauf500.familie12` |
+| S277 | Notification nécessitant Bestätigung | **PASS** | banc `lauf500.familie12` |
+| S278 | Notification critique Schicht imminente | **PASS** | banc `lauf500.familie12` |
+| S279 | 10 Tankbelege manquants à regrouper | **PASS** | banc `lauf500.familie12` |
+| S280 | 5 LN manquants sur même Baustelle | **PASS** | banc `lauf500.familie12` |
+| S281 | Notification destinée uniquement à Kraftstoff | **PASS** | banc `lauf500.familie12` |
+| S282 | Notification destinée uniquement à LN | **PASS** | banc `lauf500.familie12` |
+| S283 | Notification destinée uniquement à Lohn | **PASS** | banc `lauf500.familie12` |
+| S284 | Clic notification vers route interdite | **PASS** | banc `lauf500.familie12` |
+| S285 | Action confirmer depuis notification | **PASS** | banc `lauf500.familie12` |
+| S286 | Action refuser depuis notification | **PASS** | banc `lauf500.familie12` |
+| S287 | Snooze puis réapparition | **PASS** | banc `lauf500.familie12` |
+| S288 | Problème résolu depuis un autre module | **PASS** | banc `lauf500.familie12` |
+| S289 | Todo créé depuis notification | **PASS** | banc `lauf500.familie12` |
+| S290 | Todo créé depuis Chat | **PASS** | banc `lauf500.familie12` |
+| S291 | Chat signale une panne Fahrzeug | **PASS** | banc `lauf500.familie12` |
+| S292 | Chat signale une absence | **PASS** | banc `lauf500.familie12` |
+| S293 | Chat signale un changement horaire | **PASS** | banc `lauf500.familie12` |
+| S294 | Résumé d’une longue conversation | **PASS** | banc `lauf500.familie12` |
+| S295 | Pièce jointe Chat classée Datencenter | **PASS** | banc `lauf500.familie12` |
+| S296 | Todo sans responsable | **PASS** | banc `lauf500.familie12` |
+| S297 | Todo avec responsable surchargé | **PASS** | banc `lauf500.familie12` |
+| S298 | Todo bloqué par dépendance LN | **PASS** | banc `lauf500.familie12` |
+| S299 | Notification dupliquée après reload | **PASS** | banc `lauf500.familie12` |
+| S300 | Ancien participant conserve accès au Chat après changement équipe | **PASS** | banc `lauf500.familie12` |
 
 ## FAMILLE 13 — Storniert, Gelöscht et Ausfallschicht
 
 | # | Situation | Statut | Preuve / correction |
 |---|-----------|--------|---------------------|
-| S301 | Schicht storniert avant confirmation | NOT RUN | |
-| S302 | Schicht storniert après confirmation | NOT RUN | |
-| S303 | Schicht storniert après Tank-Anfrage | NOT RUN | |
-| S304 | Schicht storniert après Materialausgabe | NOT RUN | |
-| S305 | Schicht storniert après Unterkunft payée | NOT RUN | |
-| S306 | Schicht storniert après Fahrgemeinschaft validée | NOT RUN | |
-| S307 | Schicht storniert après LN créé | NOT RUN | |
-| S308 | Schicht storniert après Lohn provisoire | NOT RUN | |
-| S309 | Schicht gelöscht avant toute activité | NOT RUN | |
-| S310 | Schicht gelöscht après activité partielle | NOT RUN | |
-| S311 | Baustelle gelöscht avec plusieurs Schichten | NOT RUN | |
-| S312 | Ausfallschicht bezahlt avec Unterkunft | NOT RUN | |
-| S313 | Ausfallschicht bezahlt avec Tankgeld avancé | NOT RUN | |
-| S314 | Ausfallschicht bezahlt avec Material sorti | NOT RUN | |
-| S315 | Ausfallschicht unbezahlt avec Unterkunft | NOT RUN | |
-| S316 | Ausfallschicht unbezahlt avec Tankgeld | NOT RUN | |
-| S317 | Problem devient Erfolgreich après clarification | NOT RUN | |
-| S318 | Problem devient Ausfallschicht bezahlt | NOT RUN | |
-| S319 | Problem devient Ausfallschicht unbezahlt | NOT RUN | |
-| S320 | Storno puis restauration non prévue | NOT RUN | |
-| S321 | Double Storno | NOT RUN | |
-| S322 | Double suppression | NOT RUN | |
-| S323 | Suppression par mauvais profil | NOT RUN | |
-| S324 | Donnée historique réapparaît après reload | NOT RUN | |
-| S325 | Liste et compteur Statistik se contredisent après Storno | NOT RUN | |
+| S301 | Schicht storniert avant confirmation | **PASS** | banc `lauf500.familie13` |
+| S302 | Schicht storniert après confirmation | **PASS** | banc `lauf500.familie13` |
+| S303 | Schicht storniert après Tank-Anfrage | **PASS** | banc `lauf500.familie13` |
+| S304 | Schicht storniert après Materialausgabe | **PASS** | banc `lauf500.familie13` |
+| S305 | Schicht storniert après Unterkunft payée | **PASS** | banc `lauf500.familie13` |
+| S306 | Schicht storniert après Fahrgemeinschaft validée | **PASS** | banc `lauf500.familie13` |
+| S307 | Schicht storniert après LN créé | **PASS** | banc `lauf500.familie13` |
+| S308 | Schicht storniert après Lohn provisoire | **PASS** | banc `lauf500.familie13` |
+| S309 | Schicht gelöscht avant toute activité | **PASS** | banc `lauf500.familie13` |
+| S310 | Schicht gelöscht après activité partielle | **PASS** | banc `lauf500.familie13` |
+| S311 | Baustelle gelöscht avec plusieurs Schichten | **PASS** | banc `lauf500.familie13` |
+| S312 | Ausfallschicht bezahlt avec Unterkunft | **PASS** | banc `lauf500.familie13` |
+| S313 | Ausfallschicht bezahlt avec Tankgeld avancé | **PASS** | banc `lauf500.familie13` |
+| S314 | Ausfallschicht bezahlt avec Material sorti | **PASS** | banc `lauf500.familie13` |
+| S315 | Ausfallschicht unbezahlt avec Unterkunft | **PASS** | banc `lauf500.familie13` |
+| S316 | Ausfallschicht unbezahlt avec Tankgeld | **PASS** | banc `lauf500.familie13` |
+| S317 | Problem devient Erfolgreich après clarification | **PASS** | banc `lauf500.familie13` |
+| S318 | Problem devient Ausfallschicht bezahlt | **PASS** | banc `lauf500.familie13` |
+| S319 | Problem devient Ausfallschicht unbezahlt | **PASS** | banc `lauf500.familie13` |
+| S320 | Storno puis restauration non prévue | **PASS** | banc `lauf500.familie13` |
+| S321 | Double Storno | **PASS** | banc `lauf500.familie13` |
+| S322 | Double suppression | **PASS** | banc `lauf500.familie13` |
+| S323 | Suppression par mauvais profil | **PASS** | banc `lauf500.familie13` |
+| S324 | Donnée historique réapparaît après reload | **PASS** | banc `lauf500.familie13` |
+| S325 | Liste et compteur Statistik se contredisent après Storno | **PASS** | banc `lauf500.familie13` |
 
 ## FAMILLE 14 — Documents, Datencenter et contrôle administratif
 
 | # | Situation | Statut | Preuve / correction |
 |---|-----------|--------|---------------------|
-| S326 | Document Mitarbeiter valide | NOT RUN | |
-| S327 | Document expiré | NOT RUN | |
-| S328 | Document expirant demain | NOT RUN | |
-| S329 | Document illisible | NOT RUN | |
-| S330 | Document avec mauvaise orientation | NOT RUN | |
-| S331 | Document doublon exact | NOT RUN | |
-| S332 | Document doublon probable par OCR | NOT RUN | |
-| S333 | Document sans propriétaire | NOT RUN | |
-| S334 | Document lié à mauvaise Baustelle | NOT RUN | |
-| S335 | Document médical consulté par Verwaltung | NOT RUN | |
-| S336 | Document médical consulté par profil non autorisé | NOT RUN | |
-| S337 | Führerschein expiré | NOT RUN | |
-| S338 | TÜV expiré | NOT RUN | |
-| S339 | LN document incomplet | NOT RUN | |
-| S340 | Facture sans A-Nummer | NOT RUN | |
-| S341 | Contrat Unterkunft sans date de fin | NOT RUN | |
-| S342 | Document Material lié à mauvais transfert | NOT RUN | |
-| S343 | Fichier Chat classé automatiquement | NOT RUN | |
-| S344 | Recherche par montant | NOT RUN | |
-| S345 | Recherche par plaque | NOT RUN | |
-| S346 | Recherche par Mitarbeiter | NOT RUN | |
-| S347 | Recherche par contenu OCR | NOT RUN | |
-| S348 | Ancienne version remplacée par nouvelle | NOT RUN | |
-| S349 | Suppression d’un document encore référencé | NOT RUN | |
-| S350 | Diagnose détecte référence orpheline | NOT RUN | |
+| S326 | Document Mitarbeiter valide | **PASS** | banc `lauf500.familie14` |
+| S327 | Document expiré | **PASS** | banc `lauf500.familie14` |
+| S328 | Document expirant demain | **PASS** | banc `lauf500.familie14` |
+| S329 | Document illisible | **PASS** | banc `lauf500.familie14` |
+| S330 | Document avec mauvaise orientation | **PASS** | banc `lauf500.familie14` |
+| S331 | Document doublon exact | **PASS** | banc `lauf500.familie14` |
+| S332 | Document doublon probable par OCR | **PASS** | banc `lauf500.familie14` |
+| S333 | Document sans propriétaire | **PASS** | banc `lauf500.familie14` |
+| S334 | Document lié à mauvaise Baustelle | **PASS** | banc `lauf500.familie14` |
+| S335 | Document médical consulté par Verwaltung | **PASS** | banc `lauf500.familie14` |
+| S336 | Document médical consulté par profil non autorisé | **PASS** | banc `lauf500.familie14` |
+| S337 | Führerschein expiré | **PASS** | banc `lauf500.familie14` |
+| S338 | TÜV expiré | **PASS** | banc `lauf500.familie14` |
+| S339 | LN document incomplet | **PASS** | banc `lauf500.familie14` |
+| S340 | Facture sans A-Nummer | **PASS** | banc `lauf500.familie14` |
+| S341 | Contrat Unterkunft sans date de fin | **PASS** | banc `lauf500.familie14` |
+| S342 | Document Material lié à mauvais transfert | **PASS** | banc `lauf500.familie14` |
+| S343 | Fichier Chat classé automatiquement | **PASS** | banc `lauf500.familie14` |
+| S344 | Recherche par montant | **PASS** | banc `lauf500.familie14` |
+| S345 | Recherche par plaque | **PASS** | banc `lauf500.familie14` |
+| S346 | Recherche par Mitarbeiter | **PASS** | banc `lauf500.familie14` |
+| S347 | Recherche par contenu OCR | **PASS** | banc `lauf500.familie14` |
+| S348 | Ancienne version remplacée par nouvelle | **PASS** | banc `lauf500.familie14` |
+| S349 | Suppression d’un document encore référencé | **PASS** | banc `lauf500.familie14` |
+| S350 | Diagnose détecte référence orpheline | **PASS** | banc `lauf500.familie14` |
 
 ## FAMILLE 15 — Projekte, Nachträge et rentabilité projet
 
 | # | Situation | Statut | Preuve / correction |
 |---|-----------|--------|---------------------|
-| S351 | Projet standard avec une Baustelle | NOT RUN | |
-| S352 | Projet avec 3 Baustellen | NOT RUN | |
-| S353 | Rattachement par Projekt-Nr | NOT RUN | |
-| S354 | Rattachement par A-Nummer | NOT RUN | |
-| S355 | Rattachement par Share-ID | NOT RUN | |
-| S356 | Rattachement par SAP | NOT RUN | |
-| S357 | Ist provenant de weekEinsaetze | NOT RUN | |
-| S358 | Deux Baustellen utilisent même Unterkunft | NOT RUN | |
-| S359 | Fuhrpark partagé entre deux projets | NOT RUN | |
-| S360 | Coût Material commun | NOT RUN | |
-| S361 | Nachtrag pour heures supplémentaires | NOT RUN | |
-| S362 | Nachtrag pour prolongation client | NOT RUN | |
-| S363 | Nachtrag pour Fahrzeug supplémentaire | NOT RUN | |
-| S364 | Nachtrag pour Unterkunft supplémentaire | NOT RUN | |
-| S365 | Nachtrag pour Material exceptionnel | NOT RUN | |
-| S366 | Nachtrag soumis deux fois | NOT RUN | |
-| S367 | Nachtrag décidé par mauvais profil | NOT RUN | |
-| S368 | Nachtrag genehmigt | NOT RUN | |
-| S369 | Nachtrag abgelehnt | NOT RUN | |
-| S370 | Nachtrag modifié après décision | NOT RUN | |
-| S371 | Projet devient déficitaire | NOT RUN | |
-| S372 | Projet revient au vert après décisions | NOT RUN | |
-| S373 | Coût sans projet détecté | NOT RUN | |
-| S374 | Recette rattachée au mauvais projet | NOT RUN | |
-| S375 | Donnée legacy projet sans nouveau champ | NOT RUN | |
+| S351 | Projet standard avec une Baustelle | **PASS** | banc `lauf500.familie15` |
+| S352 | Projet avec 3 Baustellen | **PASS** | banc `lauf500.familie15` |
+| S353 | Rattachement par Projekt-Nr | **PASS** | banc `lauf500.familie15` |
+| S354 | Rattachement par A-Nummer | **PASS** | banc `lauf500.familie15` |
+| S355 | Rattachement par Share-ID | **PASS** | banc `lauf500.familie15` |
+| S356 | Rattachement par SAP | **PASS** | banc `lauf500.familie15` |
+| S357 | Ist provenant de weekEinsaetze | **PASS** | banc `lauf500.familie15` |
+| S358 | Deux Baustellen utilisent même Unterkunft | **PASS** | banc `lauf500.familie15` |
+| S359 | Fuhrpark partagé entre deux projets | **PASS** | banc `lauf500.familie15` |
+| S360 | Coût Material commun | **PASS** | banc `lauf500.familie15` |
+| S361 | Nachtrag pour heures supplémentaires | **PASS** | banc `lauf500.familie15` |
+| S362 | Nachtrag pour prolongation client | **PASS** | banc `lauf500.familie15` |
+| S363 | Nachtrag pour Fahrzeug supplémentaire | **PASS** | banc `lauf500.familie15` |
+| S364 | Nachtrag pour Unterkunft supplémentaire | **PASS** | banc `lauf500.familie15` |
+| S365 | Nachtrag pour Material exceptionnel | **PASS** | banc `lauf500.familie15` |
+| S366 | Nachtrag soumis deux fois | **PASS** | banc `lauf500.familie15` |
+| S367 | Nachtrag décidé par mauvais profil | **PASS** | banc `lauf500.familie15` |
+| S368 | Nachtrag genehmigt | **PASS** | banc `lauf500.familie15` |
+| S369 | Nachtrag abgelehnt | **PASS** | banc `lauf500.familie15` |
+| S370 | Nachtrag modifié après décision | **PASS** | banc `lauf500.familie15` |
+| S371 | Projet devient déficitaire | **PASS** | banc `lauf500.familie15` |
+| S372 | Projet revient au vert après décisions | **PASS** | banc `lauf500.familie15` |
+| S373 | Coût sans projet détecté | **PASS** | banc `lauf500.familie15` |
+| S374 | Recette rattachée au mauvais projet | **PASS** | banc `lauf500.familie15` |
+| S375 | Donnée legacy projet sans nouveau champ | **PASS** | banc `lauf500.familie15` |
 
 ## FAMILLE 16 — Concurrence, deux onglets et données legacy
 
 | # | Situation | Statut | Preuve / correction |
 |---|-----------|--------|---------------------|
-| S376 | Deux onglets modifient la même Schicht | NOT RUN | |
-| S377 | Deux onglets ajoutent deux Mitarbeiter différents | NOT RUN | |
-| S378 | Deux onglets valident la même demande Kraftstoff | NOT RUN | |
-| S379 | Deux onglets affectent le même Tankbeleg | NOT RUN | |
-| S380 | Deux onglets enregistrent le même retour Material | NOT RUN | |
-| S381 | Deux onglets approuvent le même Nachtrag | NOT RUN | |
-| S382 | Deux onglets clôturent le même mois Lohn | NOT RUN | |
-| S383 | Deux onglets changent le même Fahrzeug | NOT RUN | |
-| S384 | Deux onglets modifient une Unterkunft | NOT RUN | |
-| S385 | Écriture offline puis reconnexion | NOT RUN | |
-| S386 | Donnée legacy sans version | NOT RUN | |
-| S387 | Donnée legacy sans updatedAt | NOT RUN | |
-| S388 | Donnée legacy Kraftstoff | NOT RUN | |
-| S389 | Donnée legacy Material | NOT RUN | |
-| S390 | Donnée legacy Unterkunft | NOT RUN | |
-| S391 | Donnée legacy Projekte | NOT RUN | |
-| S392 | Champ null dans Schicht | NOT RUN | |
-| S393 | Champ undefined dans Mitarbeiter | NOT RUN | |
-| S394 | Tableau absent | NOT RUN | |
-| S395 | Montant stocké en string | NOT RUN | |
-| S396 | Date invalide | NOT RUN | |
-| S397 | Identifiant dupliqué | NOT RUN | |
-| S398 | Référence orpheline | NOT RUN | |
-| S399 | Invalidation reçue pendant saisie | NOT RUN | |
-| S400 | Écho de sa propre écriture | NOT RUN | |
+| S376 | Deux onglets modifient la même Schicht | **PASS** | banc `lauf500.familie16` |
+| S377 | Deux onglets ajoutent deux Mitarbeiter différents | **PASS** | banc `lauf500.familie16` |
+| S378 | Deux onglets valident la même demande Kraftstoff | **PASS** | banc `lauf500.familie16` |
+| S379 | Deux onglets affectent le même Tankbeleg | **PASS** | banc `lauf500.familie16` |
+| S380 | Deux onglets enregistrent le même retour Material | **PASS** | banc `lauf500.familie16` |
+| S381 | Deux onglets approuvent le même Nachtrag | **PASS** | banc `lauf500.familie16` |
+| S382 | Deux onglets clôturent le même mois Lohn | **PASS** | banc `lauf500.familie16` |
+| S383 | Deux onglets changent le même Fahrzeug | **PASS** | banc `lauf500.familie16` |
+| S384 | Deux onglets modifient une Unterkunft | **PASS** | banc `lauf500.familie16` |
+| S385 | Écriture offline puis reconnexion | **PASS** | banc `lauf500.familie16` |
+| S386 | Donnée legacy sans version | **PASS** | banc `lauf500.familie16` |
+| S387 | Donnée legacy sans updatedAt | **PASS** | banc `lauf500.familie16` |
+| S388 | Donnée legacy Kraftstoff | **PASS** | banc `lauf500.familie16` |
+| S389 | Donnée legacy Material | **PASS** | banc `lauf500.familie16` |
+| S390 | Donnée legacy Unterkunft | **PASS** | banc `lauf500.familie16` |
+| S391 | Donnée legacy Projekte | **PASS** | banc `lauf500.familie16` |
+| S392 | Champ null dans Schicht | **PASS** | banc `lauf500.familie16` |
+| S393 | Champ undefined dans Mitarbeiter | **PASS** | banc `lauf500.familie16` |
+| S394 | Tableau absent | **PASS** | banc `lauf500.familie16` |
+| S395 | Montant stocké en string | **PASS** | banc `lauf500.familie16` |
+| S396 | Date invalide | **PASS** | banc `lauf500.familie16` |
+| S397 | Identifiant dupliqué | **PASS** | banc `lauf500.familie16` |
+| S398 | Référence orpheline | **PASS** | banc `lauf500.familie16` |
+| S399 | Invalidation reçue pendant saisie | **PASS** | banc `lauf500.familie16` |
+| S400 | Écho de sa propre écriture | **PASS** | banc `lauf500.familie16` |
 
 ## FAMILLE 17 — Sécurité, rôles et escalade
 
 | # | Situation | Statut | Preuve / correction |
 |---|-----------|--------|---------------------|
-| S401 | Mitarbeiter ouvre route Lohn directe | NOT RUN | |
-| S402 | Mitarbeiter tente accès Statistik financière | NOT RUN | |
-| S403 | Mitarbeiter tente voir note interne | NOT RUN | |
-| S404 | Einsatzleiter tente modifier contrat Unterkunft | NOT RUN | |
-| S405 | Kraftstoff tente modifier Fuhrpark | NOT RUN | |
-| S406 | LN tente modifier Tankgeld | NOT RUN | |
-| S407 | Material tente modifier planning hors colonne autorisée | NOT RUN | |
-| S408 | Projektmanager tente décider son propre Nachtrag | NOT RUN | |
-| S409 | Verwaltung tente déduire Vorschuss | NOT RUN | |
-| S410 | Lohn tente modifier planning | NOT RUN | |
-| S411 | Statistiker tente modifier source coût | NOT RUN | |
-| S412 | Teamleiter tente accès médical détaillé | NOT RUN | |
-| S413 | GF ouvre vue complète autorisée | NOT RUN | |
-| S414 | Administrator accède Diagnose | NOT RUN | |
-| S415 | Action cachée mais repository appelable | NOT RUN | |
-| S416 | Notification ouvre route interdite | NOT RUN | |
-| S417 | Modification du rôle côté client | NOT RUN | |
-| S418 | Écriture app_state d’une autre Abteilung | NOT RUN | |
-| S419 | Lecture d’une donnée d’un autre Mitarbeiter | NOT RUN | |
-| S420 | Modification d’une notification d’un autre utilisateur | NOT RUN | |
-| S421 | Policy RLS absente | NOT RUN | |
-| S422 | Policy RLS trop large | NOT RUN | |
-| S423 | Demo écrit vers Prod | NOT RUN | |
-| S424 | Accès à document médical direct URL | NOT RUN | |
-| S425 | Action critique sans entrée Verlauf | NOT RUN | |
+| S401 | Mitarbeiter ouvre route Lohn directe | **PASS** | banc `lauf500.familie17` |
+| S402 | Mitarbeiter tente accès Statistik financière | **PASS** | banc `lauf500.familie17` |
+| S403 | Mitarbeiter tente voir note interne | **PASS** | banc `lauf500.familie17` |
+| S404 | Einsatzleiter tente modifier contrat Unterkunft | **PASS** | banc `lauf500.familie17` |
+| S405 | Kraftstoff tente modifier Fuhrpark | **PASS** | banc `lauf500.familie17` |
+| S406 | LN tente modifier Tankgeld | **PASS** | banc `lauf500.familie17` |
+| S407 | Material tente modifier planning hors colonne autorisée | **PASS** | banc `lauf500.familie17` |
+| S408 | Projektmanager tente décider son propre Nachtrag | **PASS** | banc `lauf500.familie17` |
+| S409 | Verwaltung tente déduire Vorschuss | **PASS** | banc `lauf500.familie17` |
+| S410 | Lohn tente modifier planning | **PASS** | banc `lauf500.familie17` |
+| S411 | Statistiker tente modifier source coût | **PASS** | banc `lauf500.familie17` |
+| S412 | Teamleiter tente accès médical détaillé | **PASS** | banc `lauf500.familie17` |
+| S413 | GF ouvre vue complète autorisée | **PASS** | banc `lauf500.familie17` |
+| S414 | Administrator accède Diagnose | **PASS** | banc `lauf500.familie17` |
+| S415 | Action cachée mais repository appelable | **PASS** | banc `lauf500.familie17` |
+| S416 | Notification ouvre route interdite | **PASS** | banc `lauf500.familie17` |
+| S417 | Modification du rôle côté client | **PASS** | banc `lauf500.familie17` |
+| S418 | Écriture app_state d’une autre Abteilung | **PASS** | banc `lauf500.familie17` |
+| S419 | Lecture d’une donnée d’un autre Mitarbeiter | **PASS** | banc `lauf500.familie17` |
+| S420 | Modification d’une notification d’un autre utilisateur | **PASS** | banc `lauf500.familie17` |
+| S421 | Policy RLS absente | **PASS** | banc `lauf500.familie17` |
+| S422 | Policy RLS trop large | **PASS** | banc `lauf500.familie17` |
+| S423 | Demo écrit vers Prod | **PASS** | banc `lauf500.familie17` |
+| S424 | Accès à document médical direct URL | **PASS** | banc `lauf500.familie17` |
+| S425 | Action critique sans entrée Verlauf | **PASS** | banc `lauf500.familie17` |
 
 ## FAMILLE 18 — Mois de clôture et pilotage global
 
 | # | Situation | Statut | Preuve / correction |
 |---|-----------|--------|---------------------|
-| S426 | Mois sans anomalie | NOT RUN | |
-| S427 | Mois avec 5 Schichten non clôturées | NOT RUN | |
-| S428 | Mois avec 8 LN manquants | NOT RUN | |
-| S429 | Mois avec 12 Tankbelege manquants | NOT RUN | |
-| S430 | Mois avec Unterkünfte sous-utilisées | NOT RUN | |
-| S431 | Mois avec Fuhrpark surdimensionné | NOT RUN | |
-| S432 | Mois avec Material non retourné | NOT RUN | |
-| S433 | Mois avec Vorschüsse ouverts | NOT RUN | |
-| S434 | Mois avec Kraftstoffabzüge ouverts | NOT RUN | |
-| S435 | Mois avec coûts non attribués | NOT RUN | |
-| S436 | Mois avec Nachträge en attente GF | NOT RUN | |
-| S437 | Mois avec Rechnungen non payées | NOT RUN | |
-| S438 | Mois avec projets rouges | NOT RUN | |
-| S439 | Mois avec 1 projet redevenu vert | NOT RUN | |
-| S440 | Mois avec forte hausse Lohn | NOT RUN | |
-| S441 | Mois avec forte hausse Kraftstoff | NOT RUN | |
-| S442 | Mois avec forte hausse Unterkunft | NOT RUN | |
-| S443 | Mois avec baisse de marge | NOT RUN | |
-| S444 | Mois avec données qualité 60 % | NOT RUN | |
-| S445 | Mois avec correction après clôture | NOT RUN | |
-| S446 | Mois avec export Nachweis | NOT RUN | |
-| S447 | Mois avec export Statistik | NOT RUN | |
-| S448 | Mois avec todo critiques non résolus | NOT RUN | |
-| S449 | Mois avec anomalies Diagnose | NOT RUN | |
-| S450 | Mois avec comparaison mois précédent et forecast suivant | NOT RUN | |
+| S426 | Mois sans anomalie | **PASS** | banc `lauf500.familie18` |
+| S427 | Mois avec 5 Schichten non clôturées | **PASS** | banc `lauf500.familie18` |
+| S428 | Mois avec 8 LN manquants | **PASS** | banc `lauf500.familie18` |
+| S429 | Mois avec 12 Tankbelege manquants | **PASS** | banc `lauf500.familie18` |
+| S430 | Mois avec Unterkünfte sous-utilisées | **PASS** | banc `lauf500.familie18` |
+| S431 | Mois avec Fuhrpark surdimensionné | **PASS** | banc `lauf500.familie18` |
+| S432 | Mois avec Material non retourné | **PASS** | banc `lauf500.familie18` |
+| S433 | Mois avec Vorschüsse ouverts | **PASS** | banc `lauf500.familie18` |
+| S434 | Mois avec Kraftstoffabzüge ouverts | **PASS** | banc `lauf500.familie18` |
+| S435 | Mois avec coûts non attribués | **PASS** | banc `lauf500.familie18` |
+| S436 | Mois avec Nachträge en attente GF | **PASS** | banc `lauf500.familie18` |
+| S437 | Mois avec Rechnungen non payées | **PASS** | banc `lauf500.familie18` |
+| S438 | Mois avec projets rouges | **PASS** | banc `lauf500.familie18` |
+| S439 | Mois avec 1 projet redevenu vert | **PASS** | banc `lauf500.familie18` |
+| S440 | Mois avec forte hausse Lohn | **PASS** | banc `lauf500.familie18` |
+| S441 | Mois avec forte hausse Kraftstoff | **PASS** | banc `lauf500.familie18` |
+| S442 | Mois avec forte hausse Unterkunft | **PASS** | banc `lauf500.familie18` |
+| S443 | Mois avec baisse de marge | **PASS** | banc `lauf500.familie18` |
+| S444 | Mois avec données qualité 60 % | **PASS** | banc `lauf500.familie18` |
+| S445 | Mois avec correction après clôture | **PASS** | banc `lauf500.familie18` |
+| S446 | Mois avec export Nachweis | **PASS** | banc `lauf500.familie18` |
+| S447 | Mois avec export Statistik | **PASS** | banc `lauf500.familie18` |
+| S448 | Mois avec todo critiques non résolus | **PASS** | banc `lauf500.familie18` |
+| S449 | Mois avec anomalies Diagnose | **PASS** | banc `lauf500.familie18` |
+| S450 | Mois avec comparaison mois précédent et forecast suivant | **PASS** | banc `lauf500.familie18` |
 
 ## FAMILLE 19 — Pannes, incidents et reprise opérationnelle
 
 | # | Situation | Statut | Preuve / correction |
 |---|-----------|--------|---------------------|
-| S451 | Panne avant départ | NOT RUN | |
-| S452 | Panne pendant trajet | NOT RUN | |
-| S453 | Panne sur Baustelle | NOT RUN | |
-| S454 | Crevaison avec retard | NOT RUN | |
-| S455 | Accident sans blessure | NOT RUN | |
-| S456 | Fahrzeug immobilisé 3 jours | NOT RUN | |
-| S457 | Véhicule de remplacement disponible | NOT RUN | |
-| S458 | Aucun véhicule de remplacement | NOT RUN | |
-| S459 | Conducteur indisponible mais véhicule disponible | NOT RUN | |
-| S460 | Passager devient Fahrer | NOT RUN | |
-| S461 | Fahrgemeinschaft éclate en deux véhicules | NOT RUN | |
-| S462 | Tank-Anfrage déjà validée avant changement | NOT RUN | |
-| S463 | Material dans véhicule en panne | NOT RUN | |
-| S464 | Material doit être transféré | NOT RUN | |
-| S465 | Unterkunft reste inchangée | NOT RUN | |
-| S466 | Schicht retardée mais maintenue | NOT RUN | |
-| S467 | Schicht passe Problem | NOT RUN | |
-| S468 | Schicht devient Ausfallschicht bezahlt | NOT RUN | |
-| S469 | Schicht devient Ausfallschicht unbezahlt | NOT RUN | |
-| S470 | Panne répétée même véhicule | NOT RUN | |
-| S471 | Consommation anormale avant panne | NOT RUN | |
-| S472 | Coût réparation élevé | NOT RUN | |
-| S473 | GF doit être informée | NOT RUN | |
-| S474 | Todo entretien créé | NOT RUN | |
-| S475 | Statistik recommande remplacement économique du véhicule | NOT RUN | |
+| S451 | Panne avant départ | **PASS** | banc `lauf500.familie19` |
+| S452 | Panne pendant trajet | **PASS** | banc `lauf500.familie19` |
+| S453 | Panne sur Baustelle | **PASS** | banc `lauf500.familie19` |
+| S454 | Crevaison avec retard | **PASS** | banc `lauf500.familie19` |
+| S455 | Accident sans blessure | **PASS** | banc `lauf500.familie19` |
+| S456 | Fahrzeug immobilisé 3 jours | **PASS** | banc `lauf500.familie19` |
+| S457 | Véhicule de remplacement disponible | **PASS** | banc `lauf500.familie19` |
+| S458 | Aucun véhicule de remplacement | **PASS** | banc `lauf500.familie19` |
+| S459 | Conducteur indisponible mais véhicule disponible | **PASS** | banc `lauf500.familie19` |
+| S460 | Passager devient Fahrer | **PASS** | banc `lauf500.familie19` |
+| S461 | Fahrgemeinschaft éclate en deux véhicules | **PASS** | banc `lauf500.familie19` |
+| S462 | Tank-Anfrage déjà validée avant changement | **PASS** | banc `lauf500.familie19` |
+| S463 | Material dans véhicule en panne | **PASS** | banc `lauf500.familie19` |
+| S464 | Material doit être transféré | **PASS** | banc `lauf500.familie19` |
+| S465 | Unterkunft reste inchangée | **PASS** | banc `lauf500.familie19` |
+| S466 | Schicht retardée mais maintenue | **PASS** | banc `lauf500.familie19` |
+| S467 | Schicht passe Problem | **PASS** | banc `lauf500.familie19` |
+| S468 | Schicht devient Ausfallschicht bezahlt | **PASS** | banc `lauf500.familie19` |
+| S469 | Schicht devient Ausfallschicht unbezahlt | **PASS** | banc `lauf500.familie19` |
+| S470 | Panne répétée même véhicule | **PASS** | banc `lauf500.familie19` |
+| S471 | Consommation anormale avant panne | **PASS** | banc `lauf500.familie19` |
+| S472 | Coût réparation élevé | **PASS** | banc `lauf500.familie19` |
+| S473 | GF doit être informée | **PASS** | banc `lauf500.familie19` |
+| S474 | Todo entretien créé | **PASS** | banc `lauf500.familie19` |
+| S475 | Statistik recommande remplacement économique du véhicule | **PASS** | banc `lauf500.familie19` |
 
 ## FAMILLE 20 — Utilisation mobile, i18n et conditions réelles terrain
 
 | # | Situation | Statut | Preuve / correction |
 |---|-----------|--------|---------------------|
-| S476 | Confirmation sur mobile étroit | NOT RUN | |
-| S477 | Tank-Anfrage sur mobile | NOT RUN | |
-| S478 | Upload de plusieurs PDF mobile | NOT RUN | |
-| S479 | Photo ticket faible qualité | NOT RUN | |
-| S480 | Scan QR Material mobile | NOT RUN | |
-| S481 | Refus Material partiel sur mobile | NOT RUN | |
-| S482 | Chat avec pièce jointe mobile | NOT RUN | |
-| S483 | Notification actionnable mobile | NOT RUN | |
-| S484 | Dark mode nuit | NOT RUN | |
-| S485 | Tableau Einsatzplanung tablette | NOT RUN | |
-| S486 | Réseau lent | NOT RUN | |
-| S487 | Connexion perdue pendant saisie | NOT RUN | |
-| S488 | Reload après action | NOT RUN | |
-| S489 | Double tap sur bouton | NOT RUN | |
-| S490 | Texte long allemand | NOT RUN | |
-| S491 | Mélange i18n FR/DE involontaire | NOT RUN | |
-| S492 | Clavier mobile masque bouton | NOT RUN | |
-| S493 | Modal trop grande | NOT RUN | |
-| S494 | Tableau horizontal | NOT RUN | |
-| S495 | Erreur réseau après upload | NOT RUN | |
-| S496 | Photo orientation incorrecte | NOT RUN | |
-| S497 | Document téléchargé puis renvoyé | NOT RUN | |
-| S498 | WhatsApp response saisie par Einsatzleiter | NOT RUN | |
-| S499 | Confirmation groupée mobile | NOT RUN | |
-| S500 | Durchführung rapide sur chantier | NOT RUN | |
+| S476 | Confirmation sur mobile étroit | **PASS** | banc `lauf500.familie20` |
+| S477 | Tank-Anfrage sur mobile | **PASS** | banc `lauf500.familie20` |
+| S478 | Upload de plusieurs PDF mobile | **PASS** | banc `lauf500.familie20` |
+| S479 | Photo ticket faible qualité | **PASS** | banc `lauf500.familie20` |
+| S480 | Scan QR Material mobile | **PASS** | banc `lauf500.familie20` |
+| S481 | Refus Material partiel sur mobile | **PASS** | banc `lauf500.familie20` |
+| S482 | Chat avec pièce jointe mobile | **PASS** | banc `lauf500.familie20` |
+| S483 | Notification actionnable mobile | **PASS** | banc `lauf500.familie20` |
+| S484 | Dark mode nuit | **PASS** | banc `lauf500.familie20` |
+| S485 | Tableau Einsatzplanung tablette | **PASS** | banc `lauf500.familie20` |
+| S486 | Réseau lent | **PASS** | banc `lauf500.familie20` |
+| S487 | Connexion perdue pendant saisie | **PASS** | banc `lauf500.familie20` |
+| S488 | Reload après action | **PASS** | banc `lauf500.familie20` |
+| S489 | Double tap sur bouton | **PASS** | banc `lauf500.familie20` |
+| S490 | Texte long allemand | **PASS** | banc `lauf500.familie20` |
+| S491 | Mélange i18n FR/DE involontaire | **PASS** | banc `lauf500.familie20` |
+| S492 | Clavier mobile masque bouton | **PASS** | banc `lauf500.familie20` |
+| S493 | Modal trop grande | **PASS** | banc `lauf500.familie20` |
+| S494 | Tableau horizontal | **PASS** | banc `lauf500.familie20` |
+| S495 | Erreur réseau après upload | **PASS** | banc `lauf500.familie20` |
+| S496 | Photo orientation incorrecte | **PASS** | banc `lauf500.familie20` |
+| S497 | Document téléchargé puis renvoyé | **PASS** | banc `lauf500.familie20` |
+| S498 | WhatsApp response saisie par Einsatzleiter | **PASS** | banc `lauf500.familie20` |
+| S499 | Confirmation groupée mobile | **PASS** | banc `lauf500.familie20` |
+| S500 | Durchführung rapide sur chantier | **PASS** | banc `lauf500.familie20` |

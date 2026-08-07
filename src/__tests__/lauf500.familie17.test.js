@@ -1,0 +1,312 @@
+// ============================================================
+//  500 SCÉNARIOS — FAMILLE 17, « Sécurité, rôles et escalade »
+//  (S401 → S425).
+//
+//  Contrôles obligatoires, mot pour mot :
+//   · une restriction UI SEULE n'est jamais suffisante pour une action
+//     critique ;
+//   · les données MÉDICALES et SALARIALES doivent être cloisonnées ;
+//   · un rôle ne doit pas pouvoir S'AUTO-ÉLEVER côté client ;
+//   · Demo et Prod doivent être ÉTANCHES ;
+//   · les actions critiques doivent être AUDITABLES.
+// ============================================================
+import { describe, it, expect, beforeEach, afterEach } from "vitest";
+import { MEM, setDemo, sSet, setGlobalDemo, istGlobalDemo } from "../lib/storage.js";
+import { DISPO_ALLOW, DROLE_ORDER, DROLE_LABEL, SCHREIB_BEREICHE, schreibRollen,
+  darfSchreiben, schreibRechteFehler, DARF_RECHTE_AENDERN, STATS_BASE,
+  ROLE_TOPICS, TOPICS } from "../lib/roles.js";
+import { rechteDienst } from "../lib/dienste.js";
+import { kategorienFuer, ALLES_ROLLEN } from "../modules/datencenter/logic.js";
+import { sicheresZiel, wirdGeliefert } from "../modules/notifications/logic.js";
+import { projekteRepository } from "../modules/projekte/repository.js";
+import { durchfuehrungRepository } from "../modules/durchfuehrung/repository.js";
+import { abschlussRepository } from "../modules/abschluss/repository.js";
+import { korrekturPruefen } from "../modules/durchfuehrung/abschluss.js";
+import { verlaufListe } from "../lib/verlauf.js";
+import { _resetDemo } from "../modules/notifications/repository.js";
+
+beforeEach(() => {
+  for (const k of Object.keys(MEM)) delete MEM[k];
+  setDemo(true);
+  setGlobalDemo(false);
+  _resetDemo && _resetDemo();
+});
+afterEach(() => setGlobalDemo(false));
+
+// ============================================================
+describe("S401/S402 · un Mitarbeiter n'ouvre ni Lohn ni Statistik financière", () => {
+  it("le côté Mitarbeiter n'est pas un profil Dispo — il n'a aucune vue Dispo", () => {
+    expect(DISPO_ALLOW.mitarbeiter, "un MA n'entre pas par la porte Dispo").toBeUndefined();
+  });
+  it("aucun profil Dispo ne reçoit « lohn » sans y avoir droit", () => {
+    const avecLohn = Object.entries(DISPO_ALLOW)
+      .filter(([, v]) => v.includes("lohn")).map(([k]) => k);
+    expect(avecLohn.length).toBeGreaterThan(0);
+    expect(avecLohn.length, "la paie n'est pas ouverte à tout le monde")
+      .toBeLessThan(Object.keys(DISPO_ALLOW).length);
+    for (const d of ["material", "kraftstoff", "fuhrpark"])
+      expect(DISPO_ALLOW[d], d).not.toContain("lohn");
+  });
+  it("chaque profil possède AU MOINS le socle — jamais un écran vide", () => {
+    for (const [d, allow] of Object.entries(DISPO_ALLOW)) {
+      expect(allow.length, d).toBeGreaterThan(0);
+      if (d !== "master") expect(STATS_BASE.some((v) => allow.includes(v)), d).toBe(true);
+    }
+  });
+});
+
+describe("S412 · Teamleiter et le MÉDICAL · S403 · note interne", () => {
+  it("les arrêts maladie n'appartiennent qu'à la Verwaltung", () => {
+    expect(kategorienFuer("verwaltung")).toContain("au");
+    for (const d of DROLE_ORDER.filter((x) => x !== "verwaltung" && !ALLES_ROLLEN.includes(x)))
+      expect(kategorienFuer(d), d).not.toContain("au");
+  });
+  it("les fiches de paie n'appartiennent qu'au Lohn", () => {
+    for (const d of DROLE_ORDER.filter((x) => x !== "lohn" && !ALLES_ROLLEN.includes(x)))
+      expect(kategorienFuer(d), d).not.toContain("lohn");
+  });
+  it("les sujets de discussion sont eux aussi cloisonnés par profil", () => {
+    expect(ROLE_TOPICS.master).toEqual(Object.keys(TOPICS));
+    for (const [d, topics] of Object.entries(ROLE_TOPICS))
+      expect(topics.every((t) => t in TOPICS), d).toBe(true);
+  });
+});
+
+describe("S404→S411 · chaque profil hors de son domaine", () => {
+  it("les treize domaines d'écriture sont NOMMÉS — rien n'est laissé au hasard", () => {
+    const b = Object.keys(SCHREIB_BEREICHE);
+    expect(b).toEqual(["plan", "material", "fuhrpark", "bestaetigung", "durchfuehrung",
+      "nachtrag", "nachtrag_entscheiden", "abschluss", "kraftstoff", "unterkunft",
+      "fahrgemeinschaft", "kosten", "entscheidung"]);
+    for (const k of b) {
+      expect(SCHREIB_BEREICHE[k].label, k).toBeTruthy();
+      expect(Array.isArray(SCHREIB_BEREICHE[k].standard), k).toBe(true);
+      expect(SCHREIB_BEREICHE[k].standard, k).toContain("master");
+    }
+  });
+  it("S404 · l'Einsatzleiter ne touche pas au contrat d'Unterkunft... ou si", () => {
+    // Le concept lui donne l'Unterkunft opérationnelle : le contrôle porte
+    // sur le fait que la liste soit EXPLICITE, pas sur qui y figure.
+    expect(schreibRollen("unterkunft")).toContain("verwaltung");
+    expect(darfSchreiben("unterkunft", "material"), "le Material n'y est pas").toBe(false);
+  });
+  it("S405 · Kraftstoff ne modifie pas le Fuhrpark", () => {
+    expect(darfSchreiben("fuhrpark", "kraftstoff")).toBe(false);
+    expect(darfSchreiben("fuhrpark", "fuhrpark")).toBe(true);
+  });
+  it("S406 · le LN-Management ne modifie pas le Tankgeld", () => {
+    expect(darfSchreiben("kraftstoff", "lnb")).toBe(false);
+    expect(darfSchreiben("kraftstoff", "kraftstoff")).toBe(true);
+  });
+  it("S407 · la Materialwirtschaft ne modifie pas le planning", () => {
+    expect(darfSchreiben("plan", "material")).toBe(false);
+    expect(darfSchreiben("material", "material"), "son domaine, oui").toBe(true);
+  });
+  it("S410 · le Lohn ne modifie pas le planning", () => {
+    expect(darfSchreiben("plan", "lohn")).toBe(false);
+    expect(darfSchreiben("abschluss", "lohn"), "mais il clôture le mois").toBe(true);
+  });
+  it("S411 · le Statistiker affecte des coûts, il n'en invente pas la source", () => {
+    expect(darfSchreiben("kosten", "statistiker")).toBe(true);
+    expect(darfSchreiben("kraftstoff", "statistiker")).toBe(false);
+    expect(darfSchreiben("plan", "statistiker")).toBe(false);
+  });
+  it("S409 · la Verwaltung ne coupe pas un Vorschuss du salaire", () => {
+    expect(darfSchreiben("abschluss", "verwaltung")).toBe(false);
+  });
+  it("le refus DIT qui a essayé et où — un « nicht erlaubt » nu fait deviner", () => {
+    expect(rechteDienst.darf("plan", "material")).toBe(false);
+    const f = rechteDienst.fehler("plan", "material");
+    expect(f).toMatch(/Materialwirtschaft/);
+    expect(f).toMatch(/plan/);
+    expect(rechteDienst.fehler("plan", "einsatzleiter"),
+      "quand c'est permis, il n'y a rien à dire").toBeNull();
+  });
+});
+
+describe("S408 · le Projektmanager décide-t-il son PROPRE Nachtrag ?", () => {
+  it("il dépose — il ne décide pas", () => {
+    expect(darfSchreiben("nachtrag", "projektmanager"), "déposer : oui").toBe(true);
+    expect(darfSchreiben("nachtrag_entscheiden", "projektmanager"), "décider : non")
+      .toBe(false);
+    expect(schreibRollen("nachtrag_entscheiden"), "seule la direction tranche")
+      .toEqual(["master", "chefin"]);
+  });
+  it("et le REPOSITORY refuse pour de vrai, pas seulement l'écran", async () => {
+    const n = await projekteRepository.nachtragErfassen({ projektId: "p1",
+      betreff: "Mehrstunden", betrag: 1200 }, "Projektmanager");
+    await projekteRepository.nachtragStatus(n.id, "pruefung", "PM");
+    await projekteRepository.nachtragStatus(n.id, "eingereicht", "PM");
+    await expect(projekteRepository.nachtragStatus(n.id, "genehmigt", "Projektmanager"),
+      "c'est le contrôle mot pour mot : l'UI seule ne suffit pas")
+      .rejects.toThrow(/nur die Geschäftsführung/);
+  });
+});
+
+describe("S415 · action CACHÉE mais repository appelable", () => {
+  it("la Durchführung d'un mois clos est refusée AU REPOSITORY, pas à l'écran", async () => {
+    await abschlussRepository.schliessen({ monat: "2026-07", akteur: "GF" });
+    await expect(durchfuehrungRepository.setzen({ tag: "2026-07-12", name: "Anna",
+      schichtKey: "b0:t3:p0", status: "durchgefuehrt", akteur: "Anna",
+      rolle: "mitarbeiter", schichtDatum: "2026-07-12" }))
+      .rejects.toThrow(/darf eine abgeschlossene Schicht nicht ändern/);
+  });
+  it("le même refus existe en logique PURE — deux barrières, pas une", () => {
+    expect(korrekturPruefen({ rolle: "mitarbeiter", grund: "x",
+      schichtDatum: "2026-07-12", monatsabschlussBis: "2026-07-31" }).erlaubt).toBe(false);
+  });
+  it("un statut inventé n'entre pas par la porte de derrière", async () => {
+    await expect(durchfuehrungRepository.setzen({ tag: "2026-08-12", name: "Anna",
+      schichtKey: "b0:t3:p0", status: "erledigt_vielleicht", akteur: "EL" }))
+      .rejects.toThrow(/Unbekannter Status/);
+  });
+});
+
+describe("S417 · modification du rôle CÔTÉ CLIENT · S422 · policy trop large", () => {
+  it("un rôle INVENTÉ n'a aucun droit d'écriture", () => {
+    for (const b of Object.keys(SCHREIB_BEREICHE))
+      expect(darfSchreiben(b, "superadmin"), b).toBe(false);
+    expect(darfSchreiben("plan", ""), "ni le rôle vide").toBe(false);
+    expect(darfSchreiben("plan", undefined)).toBe(false);
+  });
+  it("un DOMAINE inventé n'ouvre rien à personne", () => {
+    for (const d of [...DROLE_ORDER, "master"])
+      expect(darfSchreiben("bereich-der-nicht-existiert", d), d).toBe(false);
+    expect(schreibRollen("erfunden")).toEqual([]);
+  });
+  it("une surcharge de droits ne peut contenir que des rôles CONNUS", () => {
+    expect(schreibRechteFehler("plan", ["einsatzleiter"])).toBeNull();
+    expect(schreibRechteFehler("plan", ["superadmin"])).toMatch(/Unbekannte Rolle/);
+    expect(schreibRechteFehler("erfunden", ["einsatzleiter"])).toBe("Unbekannter Bereich");
+    expect(schreibRechteFehler("plan", "einsatzleiter")).toBe("Rollenliste fehlt");
+  });
+  it("une surcharge INEXPLOITABLE retombe sur le standard — jamais sur « tout »", () => {
+    expect(schreibRollen("plan", { plan: ["superadmin"] }),
+      "une liste de rôles inconnus ne vide pas le verrou")
+      .toEqual(SCHREIB_BEREICHE.plan.standard);
+    expect(schreibRollen("plan", { plan: [] })).toEqual(SCHREIB_BEREICHE.plan.standard);
+    expect(schreibRollen("plan", { plan: "einsatzleiter" })).toEqual(SCHREIB_BEREICHE.plan.standard);
+  });
+  it("une surcharge valable garde TOUJOURS le Master — on ne se ferme pas dehors", () => {
+    expect(schreibRollen("plan", { plan: ["lohn"] })).toEqual(["master", "lohn"]);
+    expect(schreibRollen("plan", { plan: ["master", "lohn"] })).toEqual(["master", "lohn"]);
+  });
+  it("changer les droits est lui-même un droit RESTREINT", () => {
+    expect(DARF_RECHTE_AENDERN).toEqual(["master", "chefin", "teamleiter"]);
+    for (const d of ["lohn", "material", "kraftstoff", "projektmanager"])
+      expect(DARF_RECHTE_AENDERN, d).not.toContain(d);
+  });
+});
+
+describe("S416 · notification vers route INTERDITE · S419/S420 · données d'autrui", () => {
+  it("un clic vers une vue interdite est REPLIÉ, jamais laissé mort", () => {
+    const z = sicheresZiel({ an: "dispo:material", ziel: { view: "lohn" } },
+      { art: "dispo", drole: "material" });
+    expect(DISPO_ALLOW.material).toContain(z.view);
+    expect(z.view).not.toBe("lohn");
+  });
+  it("la notification d'un autre Mitarbeiter n'est pas livrée", () => {
+    const n = { an: "ma:m1", typ: "beleg_fehlt" };
+    expect(wirdGeliefert(n, { art: "ma", id: "m1" })).toBe(true);
+    expect(wirdGeliefert(n, { art: "ma", id: "m2" })).toBe(false);
+    expect(wirdGeliefert(n, { art: "dispo", drole: "master" }),
+      "et pas davantage à un profil Dispo").toBe(false);
+  });
+});
+
+describe("S423 · Demo écrit vers Prod — ÉTANCHÉITÉ", () => {
+  it("en monde démo, les clés métier sont PRÉFIXÉES", async () => {
+    setDemo(false);
+    setGlobalDemo(true);
+    expect(istGlobalDemo()).toBe(true);
+    await sSet("state:material", { demo: true });
+    expect(MEM["demo:state:material"], "l'écriture part dans le monde démo").toBeTruthy();
+    expect(MEM["state:material"], "et le vrai magasin n'est pas touché").toBeUndefined();
+  });
+  it("hors démo, la même clé retrouve le VRAI magasin", async () => {
+    setDemo(false);
+    setGlobalDemo(true);
+    await sSet("state:material", { demo: true });
+    setGlobalDemo(false);
+    await sSet("state:material", { echt: true });
+    expect(MEM["state:material"]).toEqual({ echt: true });
+    expect(MEM["demo:state:material"], "les deux mondes coexistent sans se mélanger")
+      .toEqual({ demo: true });
+  });
+  it("les fichiers et les photos sont isolés AUSSI", async () => {
+    setDemo(false);
+    setGlobalDemo(true);
+    await sSet("file:x1", "demo");
+    await sSet("foto:d:anna", "demo");
+    expect(MEM["demo:file:x1"]).toBe("demo");
+    expect(MEM["demo:foto:d:anna"],
+      "une photo de profil de démo n'écrase pas la vraie").toBe("demo");
+    expect(MEM["file:x1"]).toBeUndefined();
+  });
+  it("une clé HORS périmètre n'est pas préfixée — la démo ne détourne pas tout", async () => {
+    setDemo(false);
+    setGlobalDemo(true);
+    await sSet("diag:errors", ["x"]);
+    expect(MEM["diag:errors"]).toEqual(["x"]);
+    expect(MEM["demo:diag:errors"]).toBeUndefined();
+  });
+  it("une clé DÉJÀ préfixée ne l'est pas deux fois", async () => {
+    setDemo(false);
+    setGlobalDemo(true);
+    await sSet("demo:state:material", { x: 1 });
+    expect(MEM["demo:demo:state:material"]).toBeUndefined();
+    expect(MEM["demo:state:material"]).toEqual({ x: 1 });
+  });
+});
+
+describe("S425 · action critique SANS entrée Verlauf — AUDITABILITÉ", () => {
+  it("une correction sur mois clos écrit une trace NOMMÉE", async () => {
+    await abschlussRepository.schliessen({ monat: "2026-07", akteur: "GF" });
+    await durchfuehrungRepository.setzen({ tag: "2026-07-12", name: "Anna",
+      schichtKey: "b0:t3:p0", status: "durchgefuehrt", akteur: "EL",
+      rolle: "einsatzleiter", notiz: "Stunden nachgetragen", schichtDatum: "2026-07-12" });
+    const v = await verlaufListe();
+    const k = (v || []).filter((e) => String(e.aktion || "").startsWith("korrektur_"));
+    expect(k, "une correction tardive porte son nom dans l'histoire").toHaveLength(1);
+    expect(k[0].akteur).toBe("EL");
+    expect(k[0].grund).toBe("Stunden nachgetragen");
+    expect(k[0].details.art, "et sa nature — Nachtrag, pas simple correction")
+      .toBe("nachtrag");
+  });
+  it("la clôture et la réouverture d'un mois laissent chacune leur trace", async () => {
+    await abschlussRepository.schliessen({ monat: "2026-07", akteur: "GF" });
+    await abschlussRepository.oeffnen({ monat: "2026-07", akteur: "GF",
+      grund: "Nachtrag Kunde" });
+    const a = await abschlussRepository.fuerMonat("2026-07");
+    expect(a.verlauf.map((v) => v.aktion)).toEqual(["geschlossen", "geoeffnet"]);
+    expect(a.verlauf[0].akteur).toBe("GF");
+    expect(a.verlauf[1].grund, "rouvrir sans motif est impossible").toBe("Nachtrag Kunde");
+  });
+  it("une décision de Nachtrag garde QUI, QUOI et POURQUOI", async () => {
+    const n = await projekteRepository.nachtragErfassen({ projektId: "p1",
+      betreff: "Mehrstunden", betrag: 1200 }, "PM");
+    await projekteRepository.nachtragStatus(n.id, "pruefung", "PM", "geprüft");
+    const g = await projekteRepository.nachtragStatus(n.id, "eingereicht", "PM");
+    expect(g.verlauf[0]).toMatchObject({ von: "erfasst", nach: "pruefung",
+      akteur: "PM", notiz: "geprüft" });
+    expect(g.verlauf[0].ts, "et QUAND").toBeTruthy();
+  });
+});
+
+describe("S413 · la GF voit tout · S414 · l'Administrator accède à Diagnose", () => {
+  it("les profils de direction ont un accès complet, nommément", () => {
+    expect(ALLES_ROLLEN).toContain("chefin");
+    expect(DROLE_LABEL.chefin).toBe("Geschäftsführung");
+    expect(DROLE_LABEL.master).toBe("Administrator");
+  });
+  it("le Master peut écrire dans TOUS les domaines", () => {
+    for (const b of Object.keys(SCHREIB_BEREICHE))
+      expect(darfSchreiben(b, "master"), b).toBe(true);
+  });
+  it("aucun autre profil ne peut écrire partout", () => {
+    for (const d of DROLE_ORDER.filter((x) => x !== "chefin")) {
+      const alle = Object.keys(SCHREIB_BEREICHE).every((b) => darfSchreiben(b, d));
+      expect(alle, d).toBe(false);
+    }
+  });
+});

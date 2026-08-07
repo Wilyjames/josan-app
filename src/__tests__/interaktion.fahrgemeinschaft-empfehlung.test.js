@@ -74,9 +74,15 @@ function woche(leute, baustelle = "Kaiserslautern Hbf") {
   return { weeks: [{ tag: "KW32", monday: new Date(LUNDI + "T00:00:00").toISOString(), blocks }] };
 }
 
+// AUDIT G04 — règle 7 : personne ne conduit sans permis VALIDE le jour du
+// trajet. Ces essais parlent de voitures, pas de permis : tout le monde a
+// donc le sien, sauf là où le test s'intéresse justement au permis.
+const SCHEINE = Object.fromEntries(MITARBEITER.map((m, i) =>
+  [m.id, { nummer: "FS-" + i, gueltigBis: "2033-12-31" }]));
+
 const BASE = {
   mitarbeiter: MITARBEITER, fahrzeuge: FAHRZEUGE, datumIso: LUNDI,
-  baustelle: "Kaiserslautern Hbf",
+  baustelle: "Kaiserslautern Hbf", fuehrerscheine: SCHEINE,
 };
 
 describe("① on interroge une BAUSTELLE, pas un jour entier", () => {
@@ -223,8 +229,21 @@ describe("qui conduit, avec quelle voiture, et ce que ça économise", () => {
 
   it("la voiture privée compte aussi — le Führerschein le dit", () => {
     const r = fahrgemeinschaftEmpfehlung({ ...BASE, weeks: data.weeks,
-      fuehrerscheine: { "ma-ted": { privatAuto: true } } });
+      fuehrerscheine: { ...SCHEINE, "ma-ted": { ...SCHEINE["ma-ted"], privatAuto: true } } });
     expect(r.vorschlaege[0].fahrerKandidaten[0]).toMatchObject({ art: "privat", fahrzeugId: "privat" });
+  });
+
+  it("permis PÉRIMÉ le jour du trajet : la voiture privée ne suffit pas (règle 7)", () => {
+    // AUDIT G04 — le permis expire l'AVANT-VEILLE du trajet. L'app jugeait
+    // au jour d'aujourd'hui : elle laissait donc partir. Elle juge désormais
+    // au jour où la voiture roule.
+    const veille = new Date(new Date(LUNDI + "T00:00:00").getTime() - 2 * 86400000)
+      .toISOString().slice(0, 10);
+    const r = fahrgemeinschaftEmpfehlung({ ...BASE, weeks: data.weeks,
+      fuehrerscheine: { ...SCHEINE,
+        "ma-ted": { nummer: "FS-1", gueltigBis: veille, privatAuto: true } } });
+    const k = r.vorschlaege[0].fahrerKandidaten.find((f) => f.name === "Teddy Noumsi");
+    expect(k.gesperrt, "le motif est nommé, le candidat reste visible").toMatch(/abgelaufen/);
   });
 
   it("une voiture au garage ne compte pas comme conducteur utilisable", () => {

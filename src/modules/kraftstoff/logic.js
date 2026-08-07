@@ -89,14 +89,24 @@ export function echterVerbrauch(fuelreq = {}, { preisEurL = null, fahrzeuge = []
 
   const out = [];
   for (const [fahrzeugId, liste] of jeFahrzeug) {
-    liste.sort((x, y) => x.km - y.km);
-    let kmSumme = 0, literSumme = 0, eurSumme = 0;
+    // AUDIT G04 — L'ORDRE EST CELUI DU TEMPS, PAS CELUI DU COMPTEUR.
+    //
+    // Trier par kilométrage rendait la garde du dessous INATTEIGNABLE : après
+    // un tri croissant, aucun écart ne peut plus être négatif. Un compteur
+    // saisi à l'envers (41 000 tapé 39 000) ne reculait donc jamais — il
+    // fabriquait un intervalle de 1 000 km et une consommation de 4,4 L/100
+    // publiée comme un fait. On classe par DATE quand toutes les dates sont
+    // là ; alors seulement « le compteur recule » veut dire quelque chose.
+    const alleDatiert = liste.every((x) => x.datum && !isNaN(new Date(x.datum)));
+    if (alleDatiert) liste.sort((x, y) => new Date(x.datum) - new Date(y.datum));
+    else liste.sort((x, y) => x.km - y.km);
+    let kmSumme = 0, literSumme = 0, eurSumme = 0, verworfen = 0;
     const strecken = [];
     for (let i = 1; i < liste.length; i++) {
       const km = liste[i].km - liste[i - 1].km;
       // Un compteur qui recule, ou un saut absurde : on écarte l'intervalle
       // au lieu de publier un chiffre faux.
-      if (!(km > 0) || km > VERBRAUCH_MAX_KM) continue;
+      if (!(km > 0) || km > VERBRAUCH_MAX_KM) { verworfen++; continue; }
       const liter = preisEurL > 0 ? liste[i].betrag / preisEurL : null;
       kmSumme += km;
       eurSumme += liste[i].betrag;
@@ -114,6 +124,9 @@ export function echterVerbrauch(fuelreq = {}, { preisEurL = null, fahrzeuge = []
       // La consommation configurée sur la fiche — celle qui sert aux devis.
       sollVerbrauch: f && f.verbrauch != null ? +f.verbrauch : null,
       messungen: strecken.length,
+      // Combien d'intervalles ont été ÉCARTÉS — un chiffre muet est un
+      // chiffre qui ment par omission : l'écran doit pouvoir le dire.
+      verworfen,
       km: kmSumme,
       liter: literSumme > 0 ? rund1(literSumme) : null,
       eur: rund2(eurSumme),

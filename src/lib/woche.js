@@ -143,12 +143,18 @@ export const MAT_STATUS=["","Ausgabe geplant","Ausgabe in Prüfung","Rückgabe i
   // Bloc 22 : les statuts du cycle d'échec/annulation.
   "ausstehend","teilweise geliefert"];
 // ---------- Wochen-Serialisierung ----------
-export function packWeek(w){return {tag:w.tag,monday:revDate(w.monday)?.toISOString()||null,
-  blocks:w.blocks.map(b=>({a:b.addr||"",rn:b.rechnr||"",t:b.titles,
+// CORRECTION 08.08 (500 scenarios, famille 20 — suite) : le chemin de LECTURE
+// a ete durci ; celui-ci est le chemin d'ENREGISTREMENT, et il ne l'etait pas.
+// `w.blocks.map`, `b.days.map`, `b.pers.map`, `p.perDay.map` : un seul de ces
+// champs manquant faisait echouer la sauvegarde de TOUTE la semaine — pas un
+// ecran vide, du travail perdu. Le reste du fichier ecrit deja `(b.days||[])`
+// partout (blockHatEinsatz, aktiveBaustellenNamen) : on aligne.
+export function packWeek(w){return {tag:w&&w.tag,monday:revDate(w&&w.monday)?.toISOString()||null,
+  blocks:((w&&w.blocks)||[]).filter(Boolean).map(b=>({a:b.addr||"",rn:b.rechnr||"",t:b.titles||Array(7).fill(""),
     // n°107 : indices 10-12 = Projekt-Nr · Share-ID (FWD) · SAP-Nr (FWD).
-    d:b.days.map(D=>[D.uhrzeit,D.kunde,D.anr,D.ln,D.lo,D.re,D.status,D.kritisch,D.tp||"",D.ap||"",D.pnr||"",D.shareId||"",D.sap||""]),
-    p:b.pers.map(p=>p.perDay.map(x=>[x.funktion,x.gemeldet,x.abgerechnet,x.auto])),
-    m:b.mat.map(m=>{const a=[m.tag,m.name,m.menge,m.status,m.standort];
+    d:(b.days||[]).map(D=>[D?.uhrzeit,D?.kunde,D?.anr,D?.ln,D?.lo,D?.re,D?.status,D?.kritisch,D?.tp||"",D?.ap||"",D?.pnr||"",D?.shareId||"",D?.sap||""]),
+    p:(b.pers||[]).map(p=>((p&&p.perDay)||[]).map(x=>[x?.funktion,x?.gemeldet,x?.abgerechnet,x?.auto])),
+    m:(b.mat||[]).filter(Boolean).map(m=>{const a=[m.tag,m.name,m.menge,m.status,m.standort];
       // n°109 : l'UNITÉ (index 8) — les index 5-7 sont posés dès qu'un
       // champ au-delà existe, pour que la position reste stable.
       if(m.artikelId||m.empfaengerId||m.empfaenger||m.einheit)a.push(m.artikelId||"",m.empfaengerId||"",m.empfaenger||"");
@@ -173,15 +179,28 @@ export function aktiveBaustellenNamen(weeks){
     .filter(blockHatEinsatz).map(b=>clean((b.titles||[]).find(Boolean)))).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
 }
 // ---------- Flatten & Compute (Name = ABGERECHNET ALS ueberall - Ausnahme: Doppelschicht = GEMELDET ALS) ----------
+// CORRECTION 08.08 (500 scenarios, famille 20) : la garde s'arretait a
+// `if(!week)`. Une semaine SANS blocs — donnee legacy, semaine a peine creee,
+// objet reconstruit a la main — faisait tomber ici, et avec elle tout ecran
+// qui lit le planning. Un champ manquant n'est pas une raison de tout eteindre :
+// une semaine sans bloc n'a simplement aucun Einsatz.
 export function weekEinsaetze(week){const out=[];if(!week)return out;
-  week.blocks.forEach((b,bi)=>{for(let d=0;d<7;d++){const D=b.days[d];
-    if(!(D.uhrzeit||D.kunde||D.anr||b.titles[d]))continue;
+  (week.blocks||[]).forEach((b,bi)=>{if(!b)return;for(let d=0;d<7;d++){const D=(b.days&&b.days[d])||{};
+    if(!(D.uhrzeit||D.kunde||D.anr||(b.titles&&b.titles[d])))continue;
     const[von,bis]=splitUhrzeit(D.uhrzeit);
-    b.pers.forEach((p,pi)=>{const pd=p.perDay[d];
+    (b.pers||[]).forEach((p,pi)=>{const pd=(p&&p.perDay&&p.perDay[d])||{};
       const gm=clean(pd.gemeldet),ab=clean(pd.abgerechnet);
       const name=ab||gm;if(!name)return;
-      const e={id:`${week.tag}_${bi}_${d}_${pi}`,tag:d,name,gm,ab,funktion:normFunktion(pd.funktion),von,bis,
-        net:(von&&bis)?netMinutes(von,bis):0,baustelle:(b.titles[d]||b.titles.find(Boolean)||"—"),
+      // CORRECTION 08.08 (S001) : `weekTag` MANQUAIT sur l'Einsatz. La clé d'un
+      // Leistungsnachweis est `tag|bloc|jour` — sans le tag de semaine, tout
+      // consommateur devait le deviner. abschlussPruefung se rabattait sur
+      // `e.tag`, un INDEX DE JOUR : la clé valait « 0|0|0 » au lieu de
+      // « KW33|0|0 », et aucun LN déposé n'était jamais retrouvé.
+      const e={id:`${week.tag}_${bi}_${d}_${pi}`,weekTag:week.tag,tag:d,name,gm,ab,funktion:normFunktion(pd.funktion),von,bis,
+        net:(von&&bis)?netMinutes(von,bis):0,
+        // même garde qu'au-dessus : un bloc peut porter des jours SANS titres
+        // (le titre se saisit après l'horaire) — le chantier s'appelle alors « — ».
+        baustelle:((b.titles&&(b.titles[d]||b.titles.find(Boolean)))||"—"),
         kunde:D.kunde,anr:clean(D.anr),tp:D.tp||"",ap:D.ap||"",
         // n°107 : les numéros de facturation voyagent avec l'Einsatz.
         pnr:clean(D.pnr),shareId:clean(D.shareId),sap:clean(D.sap),

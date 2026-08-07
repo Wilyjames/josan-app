@@ -110,7 +110,7 @@ function PeriodSwitch({ periode, setPeriode, anker, setAnker }) {
 // ============================================================
 //  1) LOHN-MONAT AUTOMATISCH
 // ============================================================
-function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, goto }) {
+function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, goto, lnState = {} }) {
   const monate = useMemo(() => monateVerfuegbar(einsaetze), [einsaetze]);
   const [mk, setMk] = useState(() => {
     const c = monthKey(new Date());
@@ -135,9 +135,14 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
     return Object.entries(ist || {})
       .filter(([id, r]) => r && r.st === "offen" && imMonat.has(id)).length;
   }, [ist, einsaetze, mk]);
+  // CORRECTION 08.08 (S001) : `lnState` n'était PAS transmis. Il valait donc
+  // `{}` et aucun Leistungsnachweis n'était jamais retrouvé : le point
+  // « Leistungsnachweise vollständig » restait rouge quoi qu'il arrive, même
+  // tous les LN déposés et acceptés. Un contrôle toujours rouge ne se lit
+  // plus — il est pire qu'absent, parce qu'on croit qu'il regarde.
   const pruefung = useMemo(() => abschlussPruefung({ einsaetze, statusMap, monat: mk,
-    offeneIstZeiten }),
-  [einsaetze, statusMap, mk, offeneIstZeiten]);
+    offeneIstZeiten, lnState }),
+  [einsaetze, statusMap, mk, offeneIstZeiten, lnState]);
 
   // §8.2 — ce que le Prüfassistent doit savoir en plus du calcul : les
   // Vorschüsse approuvés et pas encore coupés, les retenues carburant
@@ -724,7 +729,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast }) {
 // ============================================================
 //  Écran — onglets internes
 // ============================================================
-export default function LohnBereich({ data, ist = {}, setStammdaten, toast, drole, goto }) {
+export default function LohnBereich({ data, ist = {}, setStammdaten, toast, drole, goto, lnState = {} }) {
   const sd = data.stammdaten;
   const kf = useLohnKonfig();
   // Bloc 15 : l'Einsatzleitung accède au SUIVI Büro/Baustelle — et à rien
@@ -754,7 +759,8 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, toast, drol
 
   if (kf.laedt) return <div className="kf-lt stk"><section className="sec"><div className="sec-b"><div className="hint">{tt("Lädt …")}</div></div></section></div>;
 
-  const gemein = { einsaetze, sd, konfig: kf.konfig, ist, statusMap, toast, drole, suche, goto };
+  const gemein = { einsaetze, sd, konfig: kf.konfig, ist, statusMap, toast, drole, suche,
+    goto, lnState };
   return (
     <div>
       <div className="plan-toolbar no-print">

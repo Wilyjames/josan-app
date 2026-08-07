@@ -126,7 +126,14 @@ export function projektIst({ weeks = [], projekt, katalogKunde = {} } = {}) {
           betrag: bezahlt ? R2(h * preisVon(projekt, katalogKunde, code)) : 0 });
         continue;
       }
-      if (!e.wirk || !e.wirk.zaehlt) continue; // storniert/gelöscht : dehors
+      // CORRECTION 08.08 (banc transversal) : storniert/gelöscht restent dehors,
+      // mais une Schicht simplement PAS ENCORE CONFIRMÉE entre. Le Ist d'un
+      // projet, c'est ce qui a été LIVRÉ au client, au prix client — la porte de
+      // confirmation ne concerne que la paie. Sans ce drapeau, un oubli de clic
+      // faisait tomber les heures ET le budget consommé à zéro, et la détection
+      // de Nachtrag (plan contre ist) ratait les Mehrstunden : la prestation
+      // partait en cadeau, sans qu'aucun chiffre rouge ne l'annonce.
+      if (!e.wirk || !(e.wirk.zaehlt || e.unbestaetigt)) continue;
 
       schichten++;
       gesamtStunden = R2(gesamtStunden + h);

@@ -36,6 +36,14 @@ const kv = {
     if (alt && alt.status === "geschlossen") throw new Error("Monat ist bereits geschlossen");
     const jetzt = new Date().toISOString();
     const neu = {
+      // CORRECTION 08.08 (500 scénarios, famille 08) : l'enregistrement était
+      // reconstruit À NEUF, seul le `verlauf` était repris. Un mois rouvert
+      // puis refermé perdait donc EN SILENCE qui l'avait rouvert et pourquoi —
+      // et l'écran, qui lit `wiedergeoeffnetGrund`, n'avait plus rien à
+      // montrer. Ce qui a eu lieu ne cesse pas d'avoir eu lieu parce qu'on
+      // referme : on part de l'ancien, et on n'écrase que ce que CETTE
+      // clôture redéfinit vraiment.
+      ...(alt || {}),
       monat, status: "geschlossen",
       schnappschuss: schnappschuss || null,
       erzwungen: !!erzwungen,

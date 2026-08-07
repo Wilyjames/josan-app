@@ -74,8 +74,14 @@ export function lnFehltGesamt({ weeks = [], heute = new Date() } = {}) {
  *  reçoit les sous dans les deux cas ; « unbezahlt » ne parle que de la paie
  *  du Mitarbeiter. statusWirkung reste intact (53/54) — ce filtre est LN-only,
  *  aligné sur management.js (§08/§09 : « ≠ zaehlt, qui exempte à tort »). */
+//  CORRECTION 08.08 (banc transversal) : `unbestaetigt` manquait. La porte de
+//  confirmation commande la PAIE du Mitarbeiter, pas la FACTURE au client :
+//  le travail a été fait. Sans ce drapeau, un simple oubli de clic sortait la
+//  Schicht du périmètre LN — plus personne ne réclamait son justificatif, et le
+//  chantier devenait non facturable sans que rien ne l'annonce.
 export const lnRelevant = (e) =>
-  !!(e && ((e.wirk && e.wirk.zaehlt) || /^Ausfallschicht/i.test(clean(e.status))));
+  !!(e && ((e.wirk && (e.wirk.zaehlt || e.unbestaetigt))
+    || /^Ausfallschicht/i.test(clean(e.status))));
 
 // ------------------------------------------------------------
 //  Cycle v2 & mapping depuis le rec v1

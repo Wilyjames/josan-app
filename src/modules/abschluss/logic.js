@@ -14,6 +14,7 @@
 //  rien : les chiffres continuent de bouger sous le drapeau.
 // ============================================================
 import { clean } from "../../lib/format.js";
+import { lnKey } from "../ln/logic.js";
 
 export const ABSCHLUSS_STATUS = ["offen", "geprueft", "geschlossen"];
 
@@ -25,7 +26,13 @@ export function abschlussPruefung({
 } = {}) {
   const imMonat = (einsaetze || []).filter((e) =>
     e && e.date && monatVon(e.date) === monat);
-  const zaehlende = imMonat.filter((e) => e.wirk && e.wirk.zaehlt);
+  // CORRECTION 08.08 (banc transversal) : `wirk.zaehlt` seul RETIRAIT d'ici
+  // les Schichten non confirmées — c'est-à-dire exactement celles que le point
+  // « Alle Stunden bestätigt » existe pour compter. Le mois s'affichait donc
+  // « bereit » alors que PERSONNE n'avait confirmé : la clôture silencieuse que
+  // le concept interdit. Un Storniert reste dehors ; un « pas encore confirmé »
+  // entre, puisque c'est LUI la question posée.
+  const zaehlende = imMonat.filter((e) => e.wirk && (e.wirk.zaehlt || e.unbestaetigt));
 
   // Confirmations : une heure non confirmée est une heure qu'on paie sans
   // que personne n'ait dit qu'elle a été faite.
@@ -37,8 +44,16 @@ export function abschlussPruefung({
     : 0;
 
   // LN manquants : les chantiers du mois sans justificatif accepté.
-  const ohneLn = zaehlende.filter((e) => {
-    const rec = lnState[`${e.weekTag || e.tag}|${e.block}|${e.tag}`];
+  //
+  // CORRECTION 08.08 (S001) : ce point comptait les EINSÄTZE, or un
+  // Leistungsnachweis appartient à la SCHICHT (sa clé est `tag|bloc|jour`,
+  // sans la personne). Une équipe de trois faisait donc afficher « 3 LN
+  // fehlen » pour UN seul manquant, et une équipe de huit en annonçait huit :
+  // le chiffre ne voulait plus rien dire. On dédoublonne par clé de Schicht.
+  const schichtSchluessel = new Set(zaehlende
+    .map((e) => lnKey(e.weekTag || "", e.block, e.tag)));
+  const ohneLn = [...schichtSchluessel].filter((k) => {
+    const rec = lnState[k];
     return !rec || (rec.st !== "geprueft" && rec.st !== "excel" && rec.st !== "whatsapp");
   }).length;
 

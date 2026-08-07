@@ -1314,7 +1314,7 @@ function Dispo(props){
             Tag/Woche/Monat (base d'export CSV/DATEV), Konditionen einstellbar
             (Stundensätze, Zuschläge, Pausenregeln + réglages v2). Réutilise
             lib/lohn.js — mêmes chiffres que Lohn-Monat v1 & buildGeld. */}
-        {view==="lohnauto"&&<LohnBereich data={data} ist={props.ist} drole={drole}
+        {view==="lohnauto"&&<LohnBereich data={data} ist={props.ist} drole={drole} lnState={props.lnState}
           setStammdaten={props.setStammdaten} toast={props.toast} goto={go}/>}
         {view==="finanzen"&&<FinanzenView {...props}/>}
         {/* P7 (Wortlaut §20/§64) : profil STATISTIKER — quatre menus détaillés
@@ -2585,8 +2585,23 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         </div>}
       </div>);})()}
     {["master","chefin","einsatzleiter"].includes(drole||"")&&(()=>{
-      const EV=E.filter(x=>x.wirk.zaehlt);
-      const lohnS=EV.reduce((s,x)=>s+lohnVoll(data.stammdaten,x,dayDate(week.monday,x.tag),ist&&ist[x.id]).total,0);
+      // CORRECTION 08.08 (S001, navigateur) : ce bandeau annonce des heures
+      // « GEPLANT » et un Lohn ESTIME — deux chiffres de PLANIFICATION. Le
+      // filtre `wirk.zaehlt` y faisait entrer la porte de confirmation : un
+      // chantier entierement staffe affichait « 0:00 h geplant · Lohn 0,00 € »
+      // tant qu'aucun Mitarbeiter n'avait clique. C'est l'indicateur principal
+      // de l'Einsatzleiter, et il mentait sur ce qu'il venait de planifier.
+      // Un Storniert / Ausfall unbezahlt reste dehors (il n'est plus prevu) ;
+      // un « pas encore confirme » entre, puisqu'il EST prevu.
+      const EV=E.filter(x=>x.wirk.zaehlt||x.unbestaetigt);
+      // Meme correction, un cran plus bas : `lohnVoll` rend 0 des que
+      // `wirk.lohn` est faux — c'est JUSTE pour la paie, et on n'y touche pas.
+      // Ici on veut une ESTIMATION de ce que la semaine va couter : on rejoue
+      // donc le meme moteur avec l'effet du seul STATUT (statusWirkung), sans
+      // la porte de confirmation. Un Storniert reste a 0, un Ausfall bezahlt
+      // garde ses heures sans majoration — exactement comme au calcul reel.
+      const lohnS=EV.reduce((s,x)=>s+lohnVoll(data.stammdaten,
+        {...x,wirk:statusWirkung(x.status)},dayDate(week.monday,x.tag),ist&&ist[x.id]).total,0);
       const anrs=new Set(EV.map(x=>x.anr).filter(Boolean));
       const rech=(normFin(fin).rechnungen||[]).filter(r=>r.anr&&anrs.has(clean(r.anr))).reduce((s,r)=>s+(+r.betrag||0),0);
       const fu=(fuelwk&&fuelwk[week.tag])?fuelwk[week.tag].eur:0;

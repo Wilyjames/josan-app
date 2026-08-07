@@ -66,7 +66,7 @@ export const manuellGrundLabel = (id) => MANUELL_GRUND[id] || id || "";
 export function baustellenDerWoche(week) {
   if (!week || !week.blocks) return [];
   const out = [];
-  week.blocks.forEach((b, bi) => {
+  (week.blocks || []).forEach((b, bi) => { if (!b) return;
     const anrs = new Set(), kunden = new Set();
     const tage = []; // indices des jours zählenden (support du haken RE)
     let hatContent = false;

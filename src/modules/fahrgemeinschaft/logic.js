@@ -229,16 +229,25 @@ export function planVorschlaege({ weeks = [], datumIso, mitarbeiter = [],
         return { name: e.name, maId: (m && m.id) || null, start: eigenStart,
           zone: z.stufe, von: e.von || "", bis: e.bis || "", baustelle: e.baustelle };
       });
+      // AUDIT G04 — règle 7 manquait ICI : cet écran-ci met le premier
+      // candidat au volant en un clic (« Fahrt anlegen »). Sans contrôle,
+      // un permis périmé — ou jamais saisi — prenait la route. On écarte,
+      // et on DIT qui a été écarté, sinon l'Einsatzleitung lit « kein Fahrer »
+      // sans jamais savoir pourquoi.
+      const ohneSchein = [];
       const fahrer = mitglieder.map((p) => {
         if (!p.maId) return null;
+        const fs = (fuehrerscheine || {})[p.maId] || null;
+        const st = fahrbereitAm(fs, datumIso);
         const dienstFzId = fahrzeugFuerMitarbeiterAm(zuordnungen, p.maId, datumIso);
-        const privat = !!((fuehrerscheine || {})[p.maId] || {}).privatAuto;
+        const privat = !!(fs && fs.privatAuto);
+        if (!dienstFzId && !privat) return null;
+        if (!st.fahrbereit) { ohneSchein.push({ ...p, grund: st.label }); return null; }
         if (dienstFzId) return { ...p, art: "dienst", fahrzeugId: dienstFzId };
-        if (privat) return { ...p, art: "privat", fahrzeugId: "privat" };
-        return null;
+        return { ...p, art: "privat", fahrzeugId: "privat" };
       }).filter(Boolean);
       out.push({ datum: datumIso, baustellen, uhrzeit: personen[0].e.von || "",
-        mitglieder, fahrerKandidaten: fahrer,
+        mitglieder, fahrerKandidaten: fahrer, fahrerOhneSchein: ohneSchein,
         gleicheZone: mitglieder.length > 1 && mitglieder.slice(1).every((p) => p.zone === "nah") });
       grappe = [];
     };
@@ -417,14 +426,21 @@ export function fahrgemeinschaftEmpfehlung({
         if (!p.maId) continue;
         const dienstFzId = fahrzeugFuerMitarbeiterAm(zuordnungen, p.maId, datumIso);
         const fz = dienstFzId ? (fahrzeuge || []).find((x) => x.id === dienstFzId) : null;
+        // AUDIT G04 — règle 7, au jour du trajet. Ici le blocage passe par
+        // `gesperrt` : le candidat reste VISIBLE avec son motif, il n'est
+        // simplement pas utilisable (`nutzbar` le filtre déjà).
+        const scheinSperre = fahrbereitAm((fuehrerscheine || {})[p.maId] || null, datumIso);
+        const ohneSchein = scheinSperre.fahrbereit ? null : scheinSperre.label;
         if (dienstFzId) {
-          const gesperrt = fz ? fahrzeugEinsatzFehler(fz) : null;   // même règle qu'à la sélection
+          const gesperrt = ohneSchein
+            || (fz ? fahrzeugEinsatzFehler(fz) : null);   // même règle qu'à la sélection
           fahrerKandidaten.push({ maId: p.maId, name: p.name, art: "dienst",
             fahrzeugId: dienstFzId, kennzeichen: fz ? fz.kennzeichen : null,
             plaetze: fz ? sitzplaetze(fz) : SITZE_STANDARD.auto, gesperrt });
         } else if (((fuehrerscheine || {})[p.maId] || {}).privatAuto) {
           fahrerKandidaten.push({ maId: p.maId, name: p.name, art: "privat",
-            fahrzeugId: "privat", kennzeichen: null, plaetze: SITZE_STANDARD.auto, gesperrt: null });
+            fahrzeugId: "privat", kennzeichen: null, plaetze: SITZE_STANDARD.auto,
+            gesperrt: ohneSchein });
         }
       }
       const nutzbar = fahrerKandidaten.filter((f) => !f.gesperrt);
@@ -534,6 +550,27 @@ export function startpunktVon({ ma, name, datum, unterkuenfte = [], manuell = nu
 //  de DIRECTION (§6.3) : Bensheim n'est pas « sur la route » de
 //  Darmstadt→Frankfurt précisément parce que ce calcul le chiffre.
 // ------------------------------------------------------------
+// ------------------------------------------------------------
+//  AUDIT G04 — LE PERMIS SE JUGE AU JOUR DU TRAJET.
+//
+//  Règle 7 : « jamais sans permis valide ». Trois endroits demandaient
+//  `fuehrerscheinStatus(fs)` SANS date : la fonction retombe alors sur
+//  AUJOURD'HUI. Conséquence exacte : un permis qui expire le 09.08 laissait
+//  proposer son porteur comme conducteur d'un trajet du 11.08 — la garde ne
+//  se réveillait qu'une fois le permis déjà périmé, c'est-à-dire trop tard
+//  pour organiser autre chose. Un covoiturage se PLANIFIE : la seule date
+//  qui compte est celle où la voiture roule.
+// ------------------------------------------------------------
+export function amTagDatum(datumIso) {
+  if (!datumIso) return undefined;               // pas de date → règle d'aujourd'hui
+  const d = new Date(String(datumIso).slice(0, 10) + "T06:00:00");
+  return isNaN(d) ? undefined : d;
+}
+/** Le statut du permis TEL QU'IL SERA ce jour-là. */
+export function fahrbereitAm(fs, datumIso) {
+  return fuehrerscheinStatus(fs || null, amTagDatum(datumIso) || new Date());
+}
+
 export function umwegKm(dist, vonA, ueberB, nachZiel) {
   const ab = dist(vonA, ueberB), bz = dist(ueberB, nachZiel), az = dist(vonA, nachZiel);
   if (ab == null || bz == null || az == null) return null;
@@ -690,7 +727,8 @@ export function fgAnalyse({
       for (const p of topf) {
         if (!p.maId) continue;
         const fs = (fuehrerscheine || {})[p.maId] || null;
-        if (!fuehrerscheinStatus(fs).fahrbereit) continue;   // règle 7 — jamais sans permis valide
+        // règle 7 — jamais sans permis valide, et valide LE JOUR DU TRAJET.
+        if (!fahrbereitAm(fs, datum).fahrbereit) continue;
         const dienstFzId = fahrzeugFuerMitarbeiterAm(zuordnungen, p.maId, datum);
         const fz = dienstFzId ? (fahrzeuge || []).find((x) => x.id === dienstFzId) : null;
         if (dienstFzId) {
@@ -851,9 +889,11 @@ export function fgAktualitaet(fg, { eintraege = [], fahrzeuge = [], sperreFn = n
   // §14 « permis expiré » — quand les Führerscheine sont fournis, le
   // conducteur confirmé doit toujours pouvoir conduire (règle 7).
   if (fuehrerscheine && fg.fahrer && fg.fahrer.maId) {
-    const st = fuehrerscheinStatus(fuehrerscheine[fg.fahrer.maId] || null);
+    // AUDIT G04 : au jour du trajet — un permis périmé le 09 interdit de
+    // conduire le 11, et l'app doit le dire dès aujourd'hui.
+    const st = fahrbereitAm(fuehrerscheine[fg.fahrer.maId] || null, fg.datum);
     if (!st.fahrbereit) probleme.push({ typ: "fahrer_ausgefallen",
-      text: `Fahrer ${fg.fahrer.name}: ${st.label} — darf nicht fahren` });
+      text: `Fahrer ${fg.fahrer.name}: ${st.label} (Stand ${fg.datum}) — darf nicht fahren` });
   }
   // Règle 8 : la capacité ne se dépasse jamais — même après une modification.
   if (fg.plaetze != null && (fg.mitfahrer || []).length > (+fg.plaetze || 0))

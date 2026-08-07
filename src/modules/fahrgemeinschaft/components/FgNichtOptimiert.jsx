@@ -64,6 +64,12 @@ export default function FgNichtOptimiert({ zusammen = [], leer = [], doppel = []
                 ? v.fahrerKandidaten.map((f) => (
                   <span key={f.maId}>{f.art === "privat" ? "🚙" : "🚐"} {f.name} ({f.art === "privat" ? tt("Privatauto") : tt("Dienstwagen")})</span>))
                 : <span className="fns">⚠ {tt("niemand mit Auto — Fahrzeug unten von Hand wählen")}</span>}
+              {/* AUDIT G04 : dire QUI a été écarté, et pourquoi. Un « niemand
+                  mit Auto » silencieux sur un permis périmé se lit comme une
+                  panne de l'app, et l'Einsatzleitung cherche au mauvais endroit. */}
+              {(v.fahrerOhneSchein || []).map((f) => (
+                <span key={"os" + f.maId} className="wchip red">
+                  🚫 {f.name} — {f.grund}</span>))}
             </div>
             <div className="uk-akt no-print">
               <button className="btn-dark" onClick={() => onFahrtAusVorschlag(v)}>➕ {tt("Fahrt anlegen")} ({v.mitglieder.length} 👥)</button>

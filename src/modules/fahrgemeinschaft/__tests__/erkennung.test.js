@@ -21,11 +21,18 @@ const mitarbeiter = [
   { id: "m3", name: "Carlo", start: "Fernstr. 2, 10115 Berlin" },
 ];
 
+// AUDIT G04 — règle 7 : conducteur = permis valide LE JOUR du trajet. Ces
+// essais parlent de grappes et de zones, pas de permis : chacun a le sien.
+const SCHEINE = { m1: { nummer: "FS-1", gueltigBis: "2033-12-31" },
+  m2: { nummer: "FS-2", gueltigBis: "2033-12-31" },
+  m3: { nummer: "FS-3", gueltigBis: "2033-12-31" } };
+
 describe("planVorschlaege — la machine reconnaît", () => {
   it("même Baustelle + mêmes heures + même PLZ → UNE suggestion, zone verte, Privatauto proposé", () => {
     const v = planVorschlaege({ weeks: [woche([block("Hbf Speyer", "07:00", ["Anna", "Bilal"])])],
       datumIso: DATUM, mitarbeiter,
-      fuehrerscheine: { m2: { privatAuto: true } }, zuordnungen: [], baustellenAdr: {}, fahrten: [] });
+      fuehrerscheine: { ...SCHEINE, m2: { ...SCHEINE.m2, privatAuto: true } },
+      zuordnungen: [], baustellenAdr: {}, fahrten: [] });
     expect(v).toHaveLength(1);
     expect(v[0].mitglieder.map((p) => p.name)).toEqual(["Anna", "Bilal"]);
     expect(v[0].gleicheZone).toBe(true);
@@ -36,14 +43,14 @@ describe("planVorschlaege — la machine reconnaît", () => {
   it("heures trop éloignées (> 60 min) → pas de grappe commune", () => {
     const w = woche([block("Hbf Speyer", "07:00", ["Anna"]), block("Hbf Speyer", "10:30", ["Bilal"])]);
     const v = planVorschlaege({ weeks: [w], datumIso: DATUM, mitarbeiter,
-      fuehrerscheine: {}, zuordnungen: [], baustellenAdr: {}, fahrten: [] });
+      fuehrerscheine: SCHEINE, zuordnungen: [], baustellenAdr: {}, fahrten: [] });
     expect(v).toHaveLength(0); // deux grappes d'UNE personne = rien à suggérer
   });
 
   it("Baustellen PROCHES (adresses même région) fusionnent en une suggestion", () => {
     const w = woche([block("Hbf Speyer", "07:00", ["Anna"]), block("Gleis Nord", "07:30", ["Bilal"])]);
     const v = planVorschlaege({ weeks: [w], datumIso: DATUM, mitarbeiter,
-      fuehrerscheine: {}, zuordnungen: [{ id: "z1", mitarbeiterId: "m1", fahrzeugId: "fz-7", von: "2026-01-01", bis: null }],
+      fuehrerscheine: SCHEINE, zuordnungen: [{ id: "z1", mitarbeiterId: "m1", fahrzeugId: "fz-7", von: "2026-01-01", bis: null }],
       baustellenAdr: { "Hbf Speyer": "Bahnhofplatz 1, 67346 Speyer", "Gleis Nord": "Nordweg 3, 67346 Speyer" },
       fahrten: [] });
     expect(v).toHaveLength(1);
@@ -53,14 +60,14 @@ describe("planVorschlaege — la machine reconnaît", () => {
 
   it("une Fahrt déjà créée ce jour vers la Baustelle → plus de suggestion (pas de doublon)", () => {
     const v = planVorschlaege({ weeks: [woche([block("Hbf Speyer", "07:00", ["Anna", "Bilal"])])],
-      datumIso: DATUM, mitarbeiter, fuehrerscheine: {}, zuordnungen: [], baustellenAdr: {},
+      datumIso: DATUM, mitarbeiter, fuehrerscheine: SCHEINE, zuordnungen: [], baustellenAdr: {},
       fahrten: [{ datum: DATUM, baustelle: "hbf speyer" }] });
     expect(v).toHaveLength(0);
   });
 
   it("celui qui habite LOIN reste listé — sans le badge zone", () => {
     const v = planVorschlaege({ weeks: [woche([block("Hbf Speyer", "07:00", ["Anna", "Carlo"])])],
-      datumIso: DATUM, mitarbeiter, fuehrerscheine: {}, zuordnungen: [], baustellenAdr: {}, fahrten: [] });
+      datumIso: DATUM, mitarbeiter, fuehrerscheine: SCHEINE, zuordnungen: [], baustellenAdr: {}, fahrten: [] });
     expect(v).toHaveLength(1);
     expect(v[0].gleicheZone).toBe(false);
     expect(v[0].mitglieder.find((p) => p.name === "Carlo").zone).toBe("fern");
