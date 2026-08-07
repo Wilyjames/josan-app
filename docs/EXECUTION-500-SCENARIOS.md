@@ -122,91 +122,91 @@ Statuts : `NOT RUN` · `RUNNING` · `BLOCKED` · `FAILED` · `FIXING` · `RETEST
 
 | # | Situation | Statut | Preuve / correction |
 |---|-----------|--------|---------------------|
-| S076 | 4 Mitarbeiter même ville, 1 Fahrzeug de société | NOT RUN | |
-| S077 | 6 Mitarbeiter même Unterkunft, 2 Fahrzeuge | NOT RUN | |
-| S078 | 3 villes différentes sur le même axe | NOT RUN | |
-| S079 | Un Fahrer avec voiture privée et 3 passagers | NOT RUN | |
-| S080 | Deux véhicules identiques mais consommations différentes | NOT RUN | |
-| S081 | Conducteur prévu avec permis expiré | NOT RUN | |
-| S082 | Fahrzeug en panne après validation | NOT RUN | |
-| S083 | Retour différent de l’aller | NOT RUN | |
-| S084 | Un passager termine 2 heures plus tôt | NOT RUN | |
-| S085 | Un passager poursuit sur une autre Baustelle | NOT RUN | |
-| S086 | Point de rendez-vous au Lager | NOT RUN | |
-| S087 | Point de rendez-vous à Unterkunft | NOT RUN | |
-| S088 | Trajet avec détour de 5 km | NOT RUN | |
-| S089 | Trajet avec détour de 25 km | NOT RUN | |
-| S090 | Groupe théoriquement possible mais économie négative | NOT RUN | |
-| S091 | Deux demandes Kraftstoff malgré un seul véhicule validé | NOT RUN | |
-| S092 | Quatre demandes Kraftstoff pour une équipe de 4 en Fahrgemeinschaft | NOT RUN | |
-| S093 | Passager refuse avec motif | NOT RUN | |
-| S094 | Conducteur refuse avec motif | NOT RUN | |
-| S095 | Mitarbeiter ajouté après validation du groupe | NOT RUN | |
-| S096 | Mitarbeiter retiré juste avant départ | NOT RUN | |
-| S097 | Adresse Mitarbeiter corrigée | NOT RUN | |
-| S098 | Adresse Unterkunft devient point de départ | NOT RUN | |
-| S099 | Même équipe sur deux jours consécutifs | NOT RUN | |
-| S100 | Comparaison économie estimée vs consommation réelle | NOT RUN | |
+| S076 | 4 Mitarbeiter même ville, 1 Fahrzeug de société | **PASS** | banc `lauf500.familie04` |
+| S077 | 6 Mitarbeiter même Unterkunft, 2 Fahrzeuge | **PASS** | banc `lauf500.familie04` |
+| S078 | 3 villes différentes sur le même axe | **PASS** | banc `lauf500.familie04` |
+| S079 | Un Fahrer avec voiture privée et 3 passagers | **PASS** | banc `lauf500.familie04` |
+| S080 | Deux véhicules identiques mais consommations différentes | **PASS** | banc `lauf500.familie04` |
+| S081 | Conducteur prévu avec permis expiré | **PASS** | banc `lauf500.familie04` |
+| S082 | Fahrzeug en panne après validation | **PASS** | banc `lauf500.familie04` |
+| S083 | Retour différent de l’aller | **PASS** | banc `lauf500.familie04` |
+| S084 | Un passager termine 2 heures plus tôt | **PASS** | banc `lauf500.familie04` |
+| S085 | Un passager poursuit sur une autre Baustelle | **PASS** | banc `lauf500.familie04` |
+| S086 | Point de rendez-vous au Lager | **PASS** | banc `lauf500.familie04` |
+| S087 | Point de rendez-vous à Unterkunft | **PASS** | banc `lauf500.familie04` |
+| S088 | Trajet avec détour de 5 km | **PASS** | banc `lauf500.familie04` |
+| S089 | Trajet avec détour de 25 km | **PASS** | banc `lauf500.familie04` |
+| S090 | Groupe théoriquement possible mais économie négative | **PASS** | banc `lauf500.familie04` |
+| S091 | Deux demandes Kraftstoff malgré un seul véhicule validé | **PASS** | banc `lauf500.familie04` |
+| S092 | Quatre demandes Kraftstoff pour une équipe de 4 en Fahrgemeinschaft | **PASS** | banc `lauf500.familie04` |
+| S093 | Passager refuse avec motif | **PASS** | banc `lauf500.familie04` |
+| S094 | Conducteur refuse avec motif | **PASS** | banc `lauf500.familie04` |
+| S095 | Mitarbeiter ajouté après validation du groupe | **PASS** | banc `lauf500.familie04` |
+| S096 | Mitarbeiter retiré juste avant départ | **PASS** | banc `lauf500.familie04` |
+| S097 | Adresse Mitarbeiter corrigée | **PASS** | banc `lauf500.familie04` |
+| S098 | Adresse Unterkunft devient point de départ | **PASS** | banc `lauf500.familie04` |
+| S099 | Même équipe sur deux jours consécutifs | **PASS** | banc `lauf500.familie04` |
+| S100 | Comparaison économie estimée vs consommation réelle | **PASS** | banc `lauf500.familie04` |
 
 ## FAMILLE 05 — Unterkunft, capacité et rentabilité
 
 | # | Situation | Statut | Preuve / correction |
 |---|-----------|--------|---------------------|
-| S101 | Unterkunft capacité 10 avec 8 Mitarbeiter | NOT RUN | |
-| S102 | Unterkunft capacité 10 avec 3 Mitarbeiter | NOT RUN | |
-| S103 | Unterkunft capacité 6 avec besoin de 8 | NOT RUN | |
-| S104 | Deux Unterkünfte proches sous-utilisées | NOT RUN | |
-| S105 | Unterkunft utilisée par deux Baustellen | NOT RUN | |
-| S106 | Unterkunft avec contrat finissant avant le projet | NOT RUN | |
-| S107 | Unterkunft avec Kündigungsfrist proche | NOT RUN | |
-| S108 | Baustelle prolongée de 2 semaines | NOT RUN | |
-| S109 | Baustelle raccourcie de 2 semaines | NOT RUN | |
-| S110 | Unterkunft déjà payée après Schicht annulée | NOT RUN | |
-| S111 | Ausfallschicht bezahlt avec logement réellement utilisé | NOT RUN | |
-| S112 | Ausfallschicht unbezahlt avec logement non utilisé | NOT RUN | |
-| S113 | Mitarbeiter retiré et capacité devenue surdimensionnée | NOT RUN | |
-| S114 | 3 Mitarbeiter ajoutés et capacité dépassée | NOT RUN | |
-| S115 | Nouvelle Baustelle proche d’une Unterkunft sous-utilisée | NOT RUN | |
-| S116 | Unterkunft éloignée mais moins chère | NOT RUN | |
-| S117 | Unterkunft proche mais plus chère | NOT RUN | |
-| S118 | Fahrgemeinschaft depuis Unterkunft vers Baustelle | NOT RUN | |
-| S119 | Unterkunft vide pendant 10 jours entre deux phases | NOT RUN | |
-| S120 | Paiement partiel de l’Unterkunft | NOT RUN | |
-| S121 | Facture Unterkunft en retard | NOT RUN | |
-| S122 | Contrat prolongé automatiquement sans besoin | NOT RUN | |
-| S123 | Unterkunft rattachée au mauvais projet | NOT RUN | |
-| S124 | Donnée legacy sans capacité | NOT RUN | |
-| S125 | Mitarbeiter tente d’accéder aux coûts de l’Unterkunft | NOT RUN | |
+| S101 | Unterkunft capacité 10 avec 8 Mitarbeiter | **PASS** | banc `lauf500.familie05` |
+| S102 | Unterkunft capacité 10 avec 3 Mitarbeiter | **PASS** | banc `lauf500.familie05` |
+| S103 | Unterkunft capacité 6 avec besoin de 8 | **PASS** | banc `lauf500.familie05` |
+| S104 | Deux Unterkünfte proches sous-utilisées | **PASS** | banc `lauf500.familie05` |
+| S105 | Unterkunft utilisée par deux Baustellen | **PASS** | banc `lauf500.familie05` |
+| S106 | Unterkunft avec contrat finissant avant le projet | **PASS** | banc `lauf500.familie05` |
+| S107 | Unterkunft avec Kündigungsfrist proche | **PASS** | banc `lauf500.familie05` |
+| S108 | Baustelle prolongée de 2 semaines | **PASS** | banc `lauf500.familie05` |
+| S109 | Baustelle raccourcie de 2 semaines | **PASS** | banc `lauf500.familie05` |
+| S110 | Unterkunft déjà payée après Schicht annulée | **PASS** | banc `lauf500.familie05` |
+| S111 | Ausfallschicht bezahlt avec logement réellement utilisé | **PASS** | banc `lauf500.familie05` |
+| S112 | Ausfallschicht unbezahlt avec logement non utilisé | **PASS** | banc `lauf500.familie05` |
+| S113 | Mitarbeiter retiré et capacité devenue surdimensionnée | **PASS** | banc `lauf500.familie05` |
+| S114 | 3 Mitarbeiter ajoutés et capacité dépassée | **PASS** | banc `lauf500.familie05` |
+| S115 | Nouvelle Baustelle proche d’une Unterkunft sous-utilisée | **PASS** | banc `lauf500.familie05` |
+| S116 | Unterkunft éloignée mais moins chère | **PASS** | banc `lauf500.familie05` |
+| S117 | Unterkunft proche mais plus chère | **PASS** | banc `lauf500.familie05` |
+| S118 | Fahrgemeinschaft depuis Unterkunft vers Baustelle | **PASS** | banc `lauf500.familie05` |
+| S119 | Unterkunft vide pendant 10 jours entre deux phases | **PASS** | banc `lauf500.familie05` |
+| S120 | Paiement partiel de l’Unterkunft | **PASS** | banc `lauf500.familie05` |
+| S121 | Facture Unterkunft en retard | **PASS** | banc `lauf500.familie05` |
+| S122 | Contrat prolongé automatiquement sans besoin | **PASS** | banc `lauf500.familie05` |
+| S123 | Unterkunft rattachée au mauvais projet | **PASS** | banc `lauf500.familie05` |
+| S124 | Donnée legacy sans capacité | **PASS** | banc `lauf500.familie05` |
+| S125 | Mitarbeiter tente d’accéder aux coûts de l’Unterkunft | **PASS** | banc `lauf500.familie05` |
 
 ## FAMILLE 06 — Kraftstoff, Tankbelege et anomalies
 
 | # | Situation | Statut | Preuve / correction |
 |---|-----------|--------|---------------------|
-| S126 | Demande normale après confirmation | NOT RUN | |
-| S127 | Demande avant confirmation | NOT RUN | |
-| S128 | Demande après Storno | NOT RUN | |
-| S129 | Demande dupliquée | NOT RUN | |
-| S130 | Montant très supérieur au calcul | NOT RUN | |
-| S131 | Montant inférieur au besoin | NOT RUN | |
-| S132 | Adresse Baustelle incorrecte | NOT RUN | |
-| S133 | Fahrgemeinschaft validée avec plusieurs demandes | NOT RUN | |
-| S134 | Ticket unique correct | NOT RUN | |
-| S135 | Multi-upload de 3 tickets PDF | NOT RUN | |
-| S136 | OCR détecte 2 montants sur un document | NOT RUN | |
-| S137 | Ticket déjà utilisé dans une autre demande | NOT RUN | |
-| S138 | Ticket hors période | NOT RUN | |
-| S139 | Mauvais type de carburant | NOT RUN | |
-| S140 | Mauvais Fahrzeug | NOT RUN | |
-| S141 | Beleg manquant à J+3 | NOT RUN | |
-| S142 | Beleg manquant à J+7 | NOT RUN | |
-| S143 | Beleg manquant à J+14 | NOT RUN | |
-| S144 | Belegverlust premier du mois | NOT RUN | |
-| S145 | Belegverlust deuxième du mois | NOT RUN | |
-| S146 | Différence positive à rembourser | NOT RUN | |
-| S147 | Différence négative à compléter | NOT RUN | |
-| S148 | Proposition de Lohnabzug | NOT RUN | |
-| S149 | Lohnabzug confirmé deux fois | NOT RUN | |
-| S150 | Tankbeleg associé par LN et Kraftstoff différemment | NOT RUN | |
+| S126 | Demande normale après confirmation | **PASS** | banc `lauf500.familie06` |
+| S127 | Demande avant confirmation | **PASS** | **DÉFAUT TROUVÉ ET CORRIGÉ** — le repository acceptait une demande de carburant SANS Mitarbeiter (un virement sans destinataire). L'écran passait toujours l'identité, donc ça ne se voyait pas ; la règle n'existait nulle part. `kraftstoffRepository.einreichen` la refuse désormais. |
+| S128 | Demande après Storno | **PASS** | banc `lauf500.familie06` |
+| S129 | Demande dupliquée | **PASS** | banc `lauf500.familie06` |
+| S130 | Montant très supérieur au calcul | **PASS** | banc `lauf500.familie06` |
+| S131 | Montant inférieur au besoin | **PASS** | banc `lauf500.familie06` |
+| S132 | Adresse Baustelle incorrecte | **PASS** | banc `lauf500.familie06` |
+| S133 | Fahrgemeinschaft validée avec plusieurs demandes | **PASS** | banc `lauf500.familie06` |
+| S134 | Ticket unique correct | **PASS** | banc `lauf500.familie06` |
+| S135 | Multi-upload de 3 tickets PDF | **PASS** | banc `lauf500.familie06` |
+| S136 | OCR détecte 2 montants sur un document | **PASS** | banc `lauf500.familie06` |
+| S137 | Ticket déjà utilisé dans une autre demande | **PASS** | banc `lauf500.familie06` |
+| S138 | Ticket hors période | **PASS** | banc `lauf500.familie06` |
+| S139 | Mauvais type de carburant | **PASS** | banc `lauf500.familie06` |
+| S140 | Mauvais Fahrzeug | **PASS** | banc `lauf500.familie06` |
+| S141 | Beleg manquant à J+3 | **PASS** | banc `lauf500.familie06` |
+| S142 | Beleg manquant à J+7 | **PASS** | banc `lauf500.familie06` |
+| S143 | Beleg manquant à J+14 | **PASS** | banc `lauf500.familie06` |
+| S144 | Belegverlust premier du mois | **PASS** | banc `lauf500.familie06` |
+| S145 | Belegverlust deuxième du mois | **PASS** | banc `lauf500.familie06` |
+| S146 | Différence positive à rembourser | **PASS** | banc `lauf500.familie06` |
+| S147 | Différence négative à compléter | **PASS** | banc `lauf500.familie06` |
+| S148 | Proposition de Lohnabzug | **PASS** | banc `lauf500.familie06` |
+| S149 | Lohnabzug confirmé deux fois | **PASS** | banc `lauf500.familie06` |
+| S150 | Tankbeleg associé par LN et Kraftstoff différemment | **PASS** | banc `lauf500.familie06` |
 
 ## FAMILLE 07 — Material, transfert et retour
 

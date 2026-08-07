@@ -188,6 +188,13 @@ const kv = {
 
   /** Le MA soumet — statut 'eingereicht', les montants restent des Vorschläge. */
   async einreichen(anfrage) {
+    // §6 (500 scenarios, famille 06) : « le repository doit bloquer une
+    // demande invalide MEME SI L UI EST CONTOURNEE ». Une demande de
+    // carburant sans Mitarbeiter est un virement sans destinataire : le
+    // Kraftstoff-Manager voit un montant a liberer et ne sait pas a qui.
+    // L ecran passait toujours l identite ; la regle, elle, n existait pas.
+    if (!clean(anfrage && (anfrage.maId || anfrage.maName || anfrage.name)))
+      throw new Error("Kraftstoff-Anfrage ohne Mitarbeiter — es gibt niemanden, an den ausgezahlt wird");
     const S = norm(await sGet(FUELREQ_KEY, null));
     // Idempotence (rejeu outbox/offline) : même clientRequestId → rien de ré-appliqué.
     if (anfrage.clientRequestId &&
