@@ -251,7 +251,11 @@ export function rueckgabeAusnahme(positionen = [], ausnahmen = []) {
  */
 export function stornoKaskade(positionen = []) {
   const out = [];
-  let kostenFreiCt = 0;
+  // La VALEUR en jeu — pas une déduction. Le coût du matériel n'arrive à la
+  // Statistik que par une Kostenposition saisie par la Verwaltung ; aucune
+  // annulation ne doit l'effacer en douce. On chiffre ce qui n'a plus de
+  // raison d'être imputé, et un humain va voir.
+  let wertBetroffenCt = 0;
   for (const p of positionen || []) {
     if (!p) continue;
     const lage = p.lage && MAT_LAGE.includes(p.lage) ? p.lage : lageVon(p.status);
@@ -272,10 +276,11 @@ export function stornoKaskade(positionen = []) {
       default:
         folge = "unverändert"; neueLage = lage;
     }
-    // le coût ne suit la Schicht annulée que s'il n'a pas été consommé
+    // ce qui a été consommé reste dû : on ne « libère » que ce qui n'a
+    // jamais servi.
     const kosten = +p.kostenCt || 0;
     const kostenBleibt = lage === "benutzt" || lage === "verloren" || lage === "defekt";
-    if (!kostenBleibt) kostenFreiCt += kosten;
+    if (!kostenBleibt) wertBetroffenCt += kosten;
     out.push({ ...p, lage, neueLage, folge, handeln,
       kostenEntfaellt: !kostenBleibt && kosten > 0,
       text: `${clean(p.name) || "Position"}: ${folge}` });
@@ -283,7 +288,11 @@ export function stornoKaskade(positionen = []) {
   return {
     positionen: out,
     zuErledigen: out.filter((p) => p.handeln),
-    kostenFreiCt,
+    wertBetroffenCt,
+    // et la phrase qui empêche de croire à une déduction automatique
+    kostenHinweis: wertBetroffenCt > 0
+      ? "Wert des betroffenen Materials — falls dafür schon eine Kostenposition erfasst wurde, muss sie geprüft werden. Nichts wird automatisch abgezogen."
+      : "",
     // l'histoire ne s'efface pas — c'est la règle du module
     verlaufBleibt: true,
     text: out.length

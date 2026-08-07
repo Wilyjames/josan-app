@@ -1626,3 +1626,38 @@ mitarbeiter »
    Un défaut trouvé à la vérification : quand tout l'ouvert d'une
    Baustelle est déjà en Prüfung, le retour groupé s'affichait vide avec
    un bouton actif. Il dit désormais qu'il n'y a rien à enregistrer.]
+
+« continu corrige transfere » — puis « corigge egalement la cascade
+storniert »
+
+[→ (124) LE TRANSFERT DANS LE RETOUR GROUPÉ, ET LA CASCADE QUI AGIT.
+
+   A. TRANSFERT. Il était absent du retour groupé parce qu'un transfert
+      n'est pas un retour : le matériel ne rentre pas, il continue. La
+      seule écriture honnête existait déjà — `transferBuchen`, qui pose
+      DEUX mouvements (retour de A puis sortie vers B) et exige un
+      destinataire nommé. Il est maintenant proposé comme les autres
+      exceptions, mais la ligne réclame d'abord OÙ et À QUI : sans
+      chantier cible ni destinataire, le bouton reste désactivé et un
+      avertissement l'explique. Le destinataire se choisit parmi ceux qui
+      sont EINGEPLANT sur le chantier cible ; un autre nom reste possible
+      mais exige un motif. Vérifié : un Leitkegel transféré de BÜ
+      Wiesloch vers Karlsruhe Gbf change de chantier dans la liste des
+      retours ouverts — il reste suivi, il n'a pas disparu.
+
+   B. LA CASCADE DISAIT UNE CHOSE FAUSSE. Elle annonçait « X € quittent
+      la Schicht ». Or le coût du matériel n'atteint la Statistik que par
+      une Kostenposition saisie par la Verwaltung : aucune annulation ne
+      l'enlève, et le paramètre `materialJeBaustelle` du collecteur n'est
+      alimenté par personne. Le chiffre devient donc « valeur du matériel
+      concerné », suivi de la phrase qui empêche de s'y tromper : « falls
+      dafür schon eine Kostenposition erfasst wurde, muss sie geprüft
+      werden. Nichts wird automatisch abgezogen. »
+
+   C. LA CASCADE NOMMAIT SANS PERMETTRE D'AGIR. Chaque position porte
+      maintenant son geste : ce qui n'est jamais sorti se retire du plan
+      (« Position entfernen », avec confirmation), ce qui est dehors
+      renvoie là où les mouvements se bookent (« Rückgabe erfassen »).
+      Vérifié sur un cas réel provoqué dans la démo : Kaiserslautern Hbf
+      passé en Storniert → 4 positions, chacune avec sa suite et son
+      bouton.]

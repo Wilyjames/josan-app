@@ -185,13 +185,19 @@ describe("§6.5 — Storniert : chaque position reçoit une suite", () => {
       .toEqual(["Vorbereitet", "Transit", "Geliefert"]);
     expect(k.positionen[4].folge).toContain("zurückholen");
   });
-  it("le coût quitte la Schicht — sauf ce qui a été consommé", () => {
+  it("la valeur en jeu est CHIFFRÉE — mais rien n'est déduit tout seul", () => {
     const k = stornoKaskade([
       { id: "1", name: "Reserviert", menge: 1, status: "reserviert", kostenCt: 5000 },
       { id: "2", name: "Benutzt", menge: 1, status: "benutzt", kostenCt: 3000 }]);
-    expect(k.kostenFreiCt, "seul le réservé se libère").toBe(5000);
+    expect(k.wertBetroffenCt, "ce qui a servi reste dû ; seul le réservé se libère").toBe(5000);
     expect(k.positionen[0].kostenEntfaellt).toBe(true);
     expect(k.positionen[1].kostenEntfaellt).toBe(false);
+    // le coût du matériel n'arrive à la Statistik que par une Kostenposition
+    // saisie à la main : une annulation ne doit pas l'effacer en douce.
+    expect(k.kostenHinweis).toContain("Nichts wird automatisch abgezogen");
+  });
+  it("sans valeur en jeu, aucune phrase sur les coûts", () => {
+    expect(stornoKaskade([{ id: "1", menge: 1, status: "reserviert" }]).kostenHinweis).toBe("");
   });
   it("l'histoire ne s'efface pas", () => {
     expect(stornoKaskade([{ id: "1", menge: 1 }]).verlaufBleibt).toBe(true);

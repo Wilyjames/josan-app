@@ -4176,14 +4176,26 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
           kostenCt:Math.round((+((mat.inventar||[]).find(a=>normName(a.name)===normName(v.name))||{}).preis||0)
             *(mengeZahl(v.menge)||0)*100)})));
         return(<div className="warn-gross" style={{marginTop:12}} role="alert">
-        <div>🚨 <b>{tt("MATERIAL-AUSGANG ANNULLIERT")} ({stornoMat.length})</b> — {tt(k.text)}
-          {k.kostenFreiCt>0&&<> · {euro(k.kostenFreiCt/100)} {tt("verlassen die Schicht")}</>}</div>
+        <div>🚨 <b>{tt("MATERIAL-AUSGANG ANNULLIERT")} ({stornoMat.length})</b> — {tt(k.text)}</div>
+        {k.kostenHinweis&&<div className="warn-gross-sub">
+          {euro(k.wertBetroffenCt/100)} — {tt(k.kostenHinweis)}</div>}
         {k.positionen.slice(0,12).map((v,i)=>(
           <div key={i} className="drow" style={{background:"transparent",padding:"2px 0"}}>
             <span className="b w150">{v.name}</span>
             <span className="mono">{tt("Mg.")} {v.menge||"–"}</span>
             <span className="grow fns">{v.baustelle} · {tt(DAYS[v.dtag]||"")}{v.dateIso?" "+v.dateIso:""}</span>
-            <span className={"wchip "+(v.handeln?"red":"slate")}>{tt(v.folge)}</span></div>))}
+            <span className={"wchip "+(v.handeln?"red":"slate")}>{tt(v.folge)}</span>
+            {/* §6.5 — nommer la conséquence ne suffit pas : le geste est ici.
+                Ce qui n'est jamais sorti se retire du plan ; ce qui est
+                dehors se reprend là où les mouvements se bookent. */}
+            {v.neueLage==="verfuegbar"
+              ?<button className="linkbtn no-print" title={tt("Diese Planposition entfernen — der Bedarf besteht nicht mehr")}
+                 onClick={()=>{if(!window.confirm(`${tt("Position entfernen?")}\n\n${v.name} · ${v.baustelle}`))return;
+                   updateWeek(v.wi,w=>{w.blocks[v.bi].mat.splice(v.mi,1);});}}>
+                 {tt("Position entfernen")}</button>
+              :<button className="linkbtn no-print" title={tt("Rückgabe dort erfassen, wo die Bewegungen gebucht werden")}
+                 onClick={()=>setSeg("verfolgung")}>{tt("Rückgabe erfassen")}</button>}
+          </div>))}
         {k.positionen.length>12&&<span className="warn-gross-sub">… {k.positionen.length-12} {tt("weitere")}</span>}
       </div>);})()}
     </Sec></>}

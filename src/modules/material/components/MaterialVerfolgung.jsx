@@ -220,13 +220,44 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
       .map(([id, a]) => ({ id, art: a.art, menge: a.menge === "" ? null : +a.menge }))),
   [sammelPositionen, sammelAus]);
 
+  // §6.4 « transfer » — le matériel ne rentre pas : il part ailleurs. La
+  // seule écriture honnête est celle de `transferBuchen` (retour de A PUIS
+  // sortie vers B), et elle exige un destinataire nommé. On ne peut donc
+  // pas le cocher comme les autres : la case demande d'abord OÙ et À QUI.
+  const transferUnvollstaendig = sammelErgebnis.zeilen.filter((z) =>
+    z.ausnahmen.some((a) => a.art === "transfer")
+    && !(((sammelAus[z.id] || {}).ziel || "").trim() && ((sammelAus[z.id] || {}).empfaenger || "").trim()));
+
   const sammelBuchen = async () => {
     if (!sammelPositionen.length) return;
+    if (transferUnvollstaendig.length) {
+      toast && toast(tt("Für einen Transfer fehlen Ziel-Baustelle und Empfänger — das Material geht nicht zurück, es geht weiter."), "warn");
+      return;
+    }
     setSammelBusy(true);
     let gebucht = 0, offenGeblieben = 0;
     try {
       for (const z of sammelErgebnis.zeilen) {
         const gruende = z.ausnahmen.map((a) => `${a.menge} ${a.wort}`).join(", ");
+        // ce qui part sur une autre Baustelle : deux écritures, un destinataire
+        const transfer = z.ausnahmen.find((a) => a.art === "transfer");
+        if (transfer) {
+          const cfg = sammelAus[z.id] || {};
+          const ziel = clean(cfg.ziel);
+          const empf = clean(cfg.empfaenger);
+          const ma = mitarbeiter.find((m) => normName(m.name) === normName(empf));
+          const geplantDort = geplanteAuf(ziel);
+          const istDortGeplant = geplantDort.some((n) => normName(n) === normName(empf));
+          await mat.transferBuchen({ artikelId: z.artikelId, vonBaustelle: z.baustelle,
+            nachBaustelle: ziel, menge: transfer.menge, wer,
+            grund: clean(cfg.grund) || tt("Sammel-Rückgabe: Material bleibt im Einsatz"),
+            empfaenger: empf, empfaengerId: (ma && ma.id) || null, zustand: "einsatzbereit",
+            empfaengerGeplant: istDortGeplant,
+            abweichungGrund: istDortGeplant ? "" : (clean(cfg.abwGrund)
+              || tt("Sammel-Rückgabe: Material direkt vor Ort übergeben")),
+            gueltigeBaustellen: baustellen });
+          gebucht += 1;
+        }
         // ce qui est intact
         if (z.zurueck > 0) {
           await mat.bewegungBuchen({ artikelId: z.artikelId, typ: "rueckgabe",
@@ -242,8 +273,10 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
             notiz: tt("Sammel-Rückgabe — defekt") + (defekt.notiz ? " · " + defekt.notiz : "") });
           gebucht += 1;
         }
-        // ce qui n'est pas revenu N'EST PAS revenu : la position reste ouverte
-        if (z.ausnahmen.some((a) => a.art !== "defekt")) offenGeblieben += 1;
+        // ce qui n'est pas revenu N'EST PAS revenu : la position reste
+        // ouverte. Un transfert, lui, est bel et bien tranché — il ne compte
+        // pas comme « resté ouvert ».
+        if (z.ausnahmen.some((a) => a.art !== "defekt" && a.art !== "transfer")) offenGeblieben += 1;
       }
       toast && toast("✓ " + gebucht + " " + tt("Rückgabe(n) gebucht")
         + (offenGeblieben ? " — " + offenGeblieben + " " + tt("Position(en) bleiben offen") : ""));
@@ -372,7 +405,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                         onChange={(e) => setSammelAus((x) => ({ ...x,
                           [z.id]: { art: e.target.value, menge: e.target.value ? (a.menge ?? "") : "" } }))}>
                         <option value="">{tt("alles zurück")}</option>
-                        {AUSNAHME_ARTEN.filter((k) => k !== "transfer").map((k) => (
+                        {AUSNAHME_ARTEN.map((k) => (
                           <option key={k} value={k}>{tt(AUSNAHME_WORT[k])}</option>))}
                       </select>
                       {a.art && (
@@ -380,12 +413,52 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                           placeholder={tt("alle")} value={a.menge ?? ""}
                           onChange={(e) => setSammelAus((x) => ({ ...x, [z.id]: { ...a, menge: e.target.value } }))} />
                       )}
+                      {/* §6.4 — un transfert n'est pas un retour : il faut dire
+                          OÙ et À QUI, sinon le matériel disparaîtrait des radars. */}
+                      {a.art === "transfer" && (() => {
+                        const geplantDort = geplanteAuf(a.ziel || "");
+                        const istDortGeplant = geplantDort.some((n) => normName(n) === normName(a.empfaenger || ""));
+                        return (
+                          <span style={{ display: "flex", gap: 6, flexWrap: "wrap", width: "100%", marginTop: 4 }}>
+                            <input className="inp sm" list="mat-sammel-ziele" style={{ minWidth: 150 }}
+                              placeholder={tt("Ziel-Baustelle (Pflicht)")} value={a.ziel || ""}
+                              onChange={(e) => setSammelAus((x) => ({ ...x, [z.id]: { ...a, ziel: e.target.value, empfaenger: "" } }))} />
+                            <datalist id="mat-sammel-ziele">
+                              {baustellen.filter((b) => normName(b) !== normName(z.baustelle))
+                                .map((b) => <option key={b} value={b} />)}</datalist>
+                            <select className="inp sm" style={{ minWidth: 170 }} value={a.empfaenger || ""}
+                              onChange={(e) => setSammelAus((x) => ({ ...x, [z.id]: { ...a, empfaenger: e.target.value } }))}>
+                              <option value="">{tt("— Empfänger (Pflicht) —")}</option>
+                              {geplantDort.length > 0 && <optgroup label={tt("Auf der Ziel-Baustelle eingeplant")}>
+                                {geplantDort.map((n) => <option key={n} value={n}>✓ {n}</option>)}</optgroup>}
+                              <optgroup label={tt("Andere (Grund Pflicht)")}>
+                                {mitarbeiter.filter((m) => !geplantDort.some((n) => normName(n) === normName(m.name)))
+                                  .map((m) => <option key={m.id} value={m.name}>{m.name}</option>)}</optgroup>
+                            </select>
+                            {a.empfaenger && !istDortGeplant && (
+                              <input className="inp sm" style={{ minWidth: 180 }}
+                                placeholder={tt("Warum NICHT ein Eingeplanter? (Pflicht)")}
+                                value={a.abwGrund || ""}
+                                onChange={(e) => setSammelAus((x) => ({ ...x, [z.id]: { ...a, abwGrund: e.target.value } }))} />
+                            )}
+                            <input className="inp sm" style={{ minWidth: 160 }} placeholder={tt("Grund des Transfers")}
+                              value={a.grund || ""}
+                              onChange={(e) => setSammelAus((x) => ({ ...x, [z.id]: { ...a, grund: e.target.value } }))} />
+                          </span>
+                        );
+                      })()}
                     </div>
                   );
                 })}
+                {transferUnvollstaendig.length > 0 && (
+                  <div className="hint" style={{ color: C.red }}>
+                    ⚠ {tt("Für einen Transfer fehlen Ziel-Baustelle und Empfänger — das Material geht nicht zurück, es geht weiter.")}
+                  </div>
+                )}
                 <div className="kf-lt-akt no-print" style={{ marginTop: 8 }}>
                   {sammelPositionen.length > 0 && (
-                    <button className="btn-prim fp-einst-btn" disabled={sammelBusy} onClick={sammelBuchen}>
+                    <button className="btn-prim fp-einst-btn"
+                      disabled={sammelBusy || transferUnvollstaendig.length > 0} onClick={sammelBuchen}>
                       {sammelErgebnis.allesZurueck ? tt("Alles zurückbuchen")
                         : tt("Zurückbuchen — mit den Ausnahmen")}</button>
                   )}
