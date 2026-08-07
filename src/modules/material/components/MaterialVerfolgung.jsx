@@ -18,6 +18,8 @@ import { getFile, prepFile, saveFile } from "../../../lib/files.js";
 import ContactActions from "../../../components/ContactActions.jsx";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { QrCode, druckeQrEtiketten } from "../../../components/QrCode.jsx";
+// §6.4 — le retour par exception : la logique est pure et testée.
+import { rueckgabeAusnahme, AUSNAHME_ARTEN, AUSNAHME_WORT } from "../bestandslage.js";
 import { matDeepLink } from "../../../lib/qr.js";
 import {
   offeneRueckgaben, verfolgungKennzahlen, artikelStand, matArtikelCode, matKategorieLabel,
@@ -196,6 +198,60 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
     await mat.bewegungenLeeren(wer, grund); toast && toast(tt("Material-Dashboard zurückgesetzt und protokolliert"));
   };
 
+  // ============================================================
+  //  §6.4 — LE RETOUR PAR EXCEPTION. « Tout est revenu », puis seulement
+  //  ce qui cloche. Un magasinier qui doit cocher quarante lignes n'en
+  //  coche aucune ; il en coche deux quand ce sont les deux qui posent
+  //  problème.
+  //
+  //  Ne se BOOKE que ce qui est réellement rentré. Ce qui manque reste
+  //  ouvert — c'est la vérité — et le motif part avec le mouvement.
+  // ============================================================
+  const [sammelOrt, setSammelOrt] = useState(null);
+  const [sammelAus, setSammelAus] = useState({});   // artikelId → { art, menge }
+  const [sammelBusy, setSammelBusy] = useState(false);
+  const sammelPositionen = useMemo(() => offen
+    .filter((o) => !sammelOrt || o.baustelle === sammelOrt)
+    .map((o) => ({ id: o.artikelId, artikelId: o.artikelId, name: o.name,
+      menge: Math.max(0, (o.menge || 0) - (o.inPruefung || 0)), baustelle: o.baustelle }))
+    .filter((p) => p.menge > 0), [offen, sammelOrt]);
+  const sammelErgebnis = useMemo(() => rueckgabeAusnahme(sammelPositionen,
+    Object.entries(sammelAus).filter(([, a]) => a && a.art)
+      .map(([id, a]) => ({ id, art: a.art, menge: a.menge === "" ? null : +a.menge }))),
+  [sammelPositionen, sammelAus]);
+
+  const sammelBuchen = async () => {
+    if (!sammelPositionen.length) return;
+    setSammelBusy(true);
+    let gebucht = 0, offenGeblieben = 0;
+    try {
+      for (const z of sammelErgebnis.zeilen) {
+        const gruende = z.ausnahmen.map((a) => `${a.menge} ${a.wort}`).join(", ");
+        // ce qui est intact
+        if (z.zurueck > 0) {
+          await mat.bewegungBuchen({ artikelId: z.artikelId, typ: "rueckgabe",
+            baustelle: z.baustelle, menge: z.zurueck, wer, zustand: "einsatzbereit",
+            notiz: tt("Sammel-Rückgabe") + (gruende ? " — " + gruende : "") });
+          gebucht += 1;
+        }
+        // ce qui revient cassé revient quand même
+        const defekt = z.ausnahmen.find((a) => a.art === "defekt");
+        if (defekt) {
+          await mat.bewegungBuchen({ artikelId: z.artikelId, typ: "rueckgabe",
+            baustelle: z.baustelle, menge: defekt.menge, wer, zustand: "defekt",
+            notiz: tt("Sammel-Rückgabe — defekt") + (defekt.notiz ? " · " + defekt.notiz : "") });
+          gebucht += 1;
+        }
+        // ce qui n'est pas revenu N'EST PAS revenu : la position reste ouverte
+        if (z.ausnahmen.some((a) => a.art !== "defekt")) offenGeblieben += 1;
+      }
+      toast && toast("✓ " + gebucht + " " + tt("Rückgabe(n) gebucht")
+        + (offenGeblieben ? " — " + offenGeblieben + " " + tt("Position(en) bleiben offen") : ""));
+      setSammelOrt(null); setSammelAus({});
+    } catch (e) { toast && toast(tt(e.message), "err"); }
+    setSammelBusy(false);
+  };
+
   const pruefen = async (r, status) => {
     const notiz = status === "abgelehnt" ? (window.prompt(tt("Grund der Ablehnung (optional)")) || "") : "";
     setBusyId(r.id);
@@ -284,6 +340,59 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
             <span className="sec-t">{tt("RÜCKGABEN OFFEN")} ({offen.length})</span></div>
           <div className="sec-b">
             <div className="hint">{tt("Aus dem Lager auf eine Baustelle ausgegeben und noch nicht zurück. „Überfällig“ = Einsatz laut Plan vorbei. Bei Nichtrückgabe direkt den letzten Träger anschreiben.")}</div>
+            {/* §6.4 — le retour groupé : tout est rentré, sauf … */}
+            {offen.length > 1 && (
+              <div className="kf-lt-akt no-print" style={{ marginTop: 8, flexWrap: "wrap" }}>
+                <select className="inp sm" style={{ maxWidth: 260 }} value={sammelOrt || ""}
+                  onChange={(e) => { setSammelOrt(e.target.value || null); setSammelAus({}); }}>
+                  <option value="">{tt("Sammel-Rückgabe: Baustelle wählen …")}</option>
+                  {[...new Set(offen.map((o) => o.baustelle).filter(Boolean))].map((b) => (
+                    <option key={b} value={b}>{b}</option>))}
+                </select>
+              </div>
+            )}
+            {sammelOrt && (
+              <div className="kf-item blau" style={{ marginTop: 8 }}>
+                <div className="kf-item-h">
+                  <b className="kf-item-t">↩ {tt("Alles zurück von")} {sammelOrt}</b>
+                  <span className="grow" />
+                  <span className="kf-chip grau">{tt(sammelErgebnis.text)}</span>
+                </div>
+                {!sammelPositionen.length
+                  ? <div className="hint">{tt("Hier ist nichts mehr zurückzubuchen — alles Offene liegt bereits in Prüfung.")}</div>
+                  : <div className="hint">{tt("Alles gilt als zurück. Tragen Sie nur die Ausnahmen ein — was fehlt, defekt ist oder verweigert wurde. Was nicht zurück ist, bleibt offen: nur echte Rückgaben werden gebucht.")}</div>}
+                {sammelErgebnis.zeilen.map((z) => {
+                  const a = sammelAus[z.id] || {};
+                  return (
+                    <div key={z.id} className="kf-item-z" style={{ flexWrap: "wrap", gap: 6, alignItems: "center" }}>
+                      <span><b>{z.gesamt}</b> {z.name}</span>
+                      <span className={"kf-chip " + (z.ausnahmen.length ? "orange" : "gruen")}>{tt(z.text)}</span>
+                      <span className="grow" />
+                      <select className="inp sm" value={a.art || ""}
+                        onChange={(e) => setSammelAus((x) => ({ ...x,
+                          [z.id]: { art: e.target.value, menge: e.target.value ? (a.menge ?? "") : "" } }))}>
+                        <option value="">{tt("alles zurück")}</option>
+                        {AUSNAHME_ARTEN.filter((k) => k !== "transfer").map((k) => (
+                          <option key={k} value={k}>{tt(AUSNAHME_WORT[k])}</option>))}
+                      </select>
+                      {a.art && (
+                        <input className="inp sm" type="number" min="1" max={z.gesamt} style={{ maxWidth: 80 }}
+                          placeholder={tt("alle")} value={a.menge ?? ""}
+                          onChange={(e) => setSammelAus((x) => ({ ...x, [z.id]: { ...a, menge: e.target.value } }))} />
+                      )}
+                    </div>
+                  );
+                })}
+                <div className="kf-lt-akt no-print" style={{ marginTop: 8 }}>
+                  {sammelPositionen.length > 0 && (
+                    <button className="btn-prim fp-einst-btn" disabled={sammelBusy} onClick={sammelBuchen}>
+                      {sammelErgebnis.allesZurueck ? tt("Alles zurückbuchen")
+                        : tt("Zurückbuchen — mit den Ausnahmen")}</button>
+                  )}
+                  <button className="linkbtn" onClick={() => { setSammelOrt(null); setSammelAus({}); }}>{tt("Abbrechen")}</button>
+                </div>
+              </div>
+            )}
             {!offen.length
               ? <div className="okrow" style={{ marginTop: 8 }}>✓ <span>{tt("Alles zurück im Lager — nichts offen.")}</span></div>
               : <div className="kf-liste" style={{ marginTop: 10 }}>

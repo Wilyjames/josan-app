@@ -73,7 +73,7 @@ import { StellungnahmeBanner, seedeDemoNotation, useNotation, hinweiseFuerPerson
 import { installFehlerCapture, seedeDemoDiagnose, ladeDiagnose } from "../modules/diagnose/index.js";
 import { seedeDemoSonstigeAntraege } from "../modules/antraege/index.js";
 import { seedeDemoAnschlaege, anschlaegeRepository } from "../modules/anschlaege/index.js";
-import { materialVerlauf, materialDokumentVerlauf, verlaufFiltern, stornoMaterial, keinMaterialAusgang, periodenLabel as matPeriodenLabel, periodenKey as matPeriodenKey, useMaterial, seedeDemoMaterial, lagerInventar, inventarRadar, inventarKennzahlen, MAT_KATEGORIEN, MAT_LAGER, artikelLager, matLagerIcon, matKategorieLabel, MaterialWaechter, materialEngpass, meinMaterial, materialPlanStatus, artikelStand, offeneRueckgaben, DRAUSSEN_STATUS, normName } from "../modules/material/index.js";
+import { materialVerlauf, materialDokumentVerlauf, verlaufFiltern, stornoMaterial, keinMaterialAusgang, periodenLabel as matPeriodenLabel, periodenKey as matPeriodenKey, useMaterial, seedeDemoMaterial, lagerInventar, inventarRadar, inventarKennzahlen, MAT_KATEGORIEN, MAT_LAGER, artikelLager, matLagerIcon, matKategorieLabel, MaterialWaechter, materialEngpass, meinMaterial, materialPlanStatus, artikelStand, offeneRueckgaben, DRAUSSEN_STATUS, normName, mengeZahl } from "../modules/material/index.js";
 import { AUSGABE_TYPEN, FIN_DEF, normFin, KM_EINHEIT, KM_KAT, isRegStorno, buildGeld, calcFuelWeek, kostenmodellRechnen } from "../lib/geld.js";
 import { baustellenLoeschplan, baustelleSidecarsLoeschen } from "../lib/baustelleCascade.js";
 import { VERTRAGSARTEN, STEUERKLASSEN, steuerklasseLabel, UEBERZEIT_REGELN, ueberzeitRegelLabel } from "../lib/vertrag.js";
@@ -120,6 +120,9 @@ const SchwarzesBrett=faul(()=>import("../modules/anschlaege/components/Schwarzes
 const MaAnschlaege=faul(()=>import("../modules/anschlaege/components/MaAnschlaege.jsx"));
 const MaterialVerfolgung=faul(()=>import("../modules/material/components/MaterialVerfolgung.jsx"));
 const MaterialLage=faul(()=>import("../modules/material/components/MaterialLage.jsx"));
+// §6.1/§6.5 : la prévision du besoin et la cascade d'une annulation — la
+// logique est pure et testée, elle s'appelle là où le geste a lieu.
+import { bedarfPrognose, stornoKaskade } from "../modules/material/bestandslage.js";
 const MaterialMaBereich=faul(()=>import("../modules/material/components/MaterialMaBereich.jsx"));
 
 // ---------- V13: Sprachen (DE Standard · FR · EN · TR · PL · RO) ----------
@@ -3930,6 +3933,33 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
   const invNach=useMemo(()=>inventarRadar(inventar),[inventar]);
   const invK=useMemo(()=>inventarKennzahlen(inventar),[inventar]);
   const stornoMat=useMemo(()=>stornoMaterial(planVerlauf),[planVerlauf]);
+  // §6.1 — LA PRÉVISION DU BESOIN. Elle ne s'appuie que sur ce qui s'est
+  // VRAIMENT passé sur cette même Baustelle : les fois précédentes, combien
+  // de matériel pour combien de gens et combien de jours. Ramené à
+  // l'équipe et à la durée d'aujourd'hui. C'est une proposition — chaque
+  // ligne dit d'où elle sort, et l'Einsatzleiter décide.
+  const[bedarfBi,setBedarfBi]=useState(null);
+  const teamUndTage=(b)=>{
+    const tage=b.days.filter((D,i)=>D.uhrzeit||D.kunde||D.anr||b.titles[i]).length||1;
+    const leute=new Set();
+    (b.pers||[]).forEach(p=>(p.perDay||[]).forEach(pd=>{
+      const n=clean(pd&&(pd.gemeldet||pd.abgerechnet));if(n)leute.add(n);}));
+    return{tage,team:leute.size};};
+  const bedarfVorschlag=(b,titel)=>{
+    const{tage,team}=teamUndTage(b);
+    const historie=[];
+    for(const w of data.weeks||[]){
+      if(!w||(week&&w.tag===week.tag))continue;   // la semaine en cours ne se prédit pas elle-même
+      for(const hb of w.blocks||[]){
+        const ht=(hb.titles||[]).find(Boolean)||"";
+        if(!ht||normName(ht)!==normName(titel))continue;
+        const h=teamUndTage(hb);
+        for(const m of hb.mat||[]) if(clean(m.name))
+          historie.push({baustelleTyp:titel,name:m.name,menge:mengeZahl(m.menge)||0,
+            teamGroesse:h.team||1,tage:h.tage});
+      }
+    }
+    return bedarfPrognose({baustelleTyp:titel,teamGroesse:team,tage},historie,{});};
   const[invForm,setInvForm]=useState(null); // null | {id?,name,kategorie,gruppe,einheit,bestand,mindest,preis,standort,notiz,lager,qrAnzahl}
   const[invLager,setInvLager]=useState("alle"); // filtre 2-Lager : alle | baustelle | buero
   const invSpeichern=async()=>{try{await mat.inventarSpeichern(invForm);toast("✓ "+tt("Artikel gespeichert"));setInvForm(null);}catch(e){toast(tt(e.message),"err");}};
@@ -3987,7 +4017,36 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
             <td><StabilesFeld className="inp cell" value={m.standort||""} placeholder={auto.standort||tt("Standort")} onChange={e=>setPlanMaterial(bi,mi,"standort",e.target.value)}/></td>
             <td><button className="edp-del" title={tt("Position löschen")} onClick={()=>mut(w=>{w.blocks[bi].mat.splice(mi,1);})}>{tt("×")}</button></td>
           </tr>);})}</tbody></table><datalist id={`material-stammdaten-${bi}`}>{mat.inventar.map(a=><option key={a.id} value={a.name}>{a.gruppe||matKategorieLabel(a.kategorie)}</option>)}</datalist></div>:<Empty>{tt("Kein Material erfasst.")}</Empty>}
-        <button className="btn-addp" style={{marginTop:10}} onClick={()=>mut(w=>{w.blocks[bi].mat.push({tag:0,artikelId:"",name:"",menge:"",status:"",standort:""});})}>{tt("+ Material")}</button>
+        <div className="kf-lt-akt no-print" style={{marginTop:10}}>
+          <button className="btn-addp" onClick={()=>mut(w=>{w.blocks[bi].mat.push({tag:0,artikelId:"",name:"",menge:"",status:"",standort:""});})}>{tt("+ Material")}</button>
+          {/* §6.1 — ce que les fois précédentes sur CETTE Baustelle disent
+              du besoin d'aujourd'hui. Proposition, jamais imposition. */}
+          <button className="btn-ghost sm" onClick={()=>setBedarfBi(bedarfBi===bi?null:bi)}>
+            📋 {tt("Bedarf aus der Historie")}</button>
+        </div>
+        {bedarfBi===bi&&(()=>{const vs=bedarfVorschlag(b,title);
+          const schon=new Set((b.mat||[]).map(m=>normName(m.name)).filter(Boolean));
+          const neu=vs.filter(v=>!schon.has(normName(v.name)));
+          return(<div className="kf-item blau" style={{marginTop:8}}>
+            <div className="kf-item-h"><b className="kf-item-t">📋 {tt("Vorschlag aus ähnlichen Einsätzen")}</b>
+              <span className="grow" />
+              {neu.length>0&&<button className="btn-ghost sm" onClick={()=>{
+                mut(w=>{neu.forEach(v=>w.blocks[bi].mat.push({tag:0,artikelId:v.artikelId||"",
+                  name:v.name,menge:String(v.menge),status:"",standort:""}));});
+                setBedarfBi(null);}}>{tt("alle übernehmen")}</button>}
+            </div>
+            {!vs.length&&<div className="hint">{tt("Diese Baustelle wurde noch nie mit Material geplant — es gibt nichts, woraus sich etwas ableiten ließe.")}</div>}
+            {vs.length>0&&!neu.length&&<div className="hint">{tt("Alles Vorgeschlagene steht schon in der Liste.")}</div>}
+            {neu.map((v,i)=>(
+              <div key={i} className="kf-item-z">
+                <span><b>{`${v.menge}×`}</b> {v.name}</span>
+                <span className="fns">{tt(v.quelle)}</span>
+                <span className="grow" />
+                <button className="linkbtn no-print" onClick={()=>mut(w=>{
+                  w.blocks[bi].mat.push({tag:0,artikelId:v.artikelId||"",name:v.name,
+                    menge:String(v.menge),status:"",standort:""});})}>+ {tt("übernehmen")}</button>
+              </div>))}
+          </div>);})()}
         <MatTeamMsg week={week} bi={bi} title={title} data={data} msgs={msgs} setMsgs={setMsgs} toast={toast}/>
       </Sec>);})}
     {!planBloecke.length&&<Empty>{tt("Diese Woche hat keine Baustellen.")}</Empty>}
@@ -4109,16 +4168,24 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
           planification de la sortie du matériel doit être ANNULÉE ». La
           liste était un simple texte gris — elle devient une vraie
           réclamation, position par position. */}
-      {stornoMat.length>0&&<div className="warn-gross" style={{marginTop:12}} role="alert">
-        <div>🚨 <b>{tt("MATERIAL-AUSGANG ANNULLIERT")} ({stornoMat.length})</b> — {tt("diese Positionen liegen auf stornierten oder ausgefallenen Schichten: nichts geht raus, Bereits ausgegebenes gehört zurück ins Lager.")}</div>
-        {stornoMat.slice(0,12).map((v,i)=>(
+      {/* Konzept Optimierung 08.08 §6.5 — LA CASCADE. Savoir qu'une Schicht
+          est annulée ne suffit pas : chaque position reçoit une SUITE, et
+          celles qui demandent un geste humain se distinguent des autres.
+          Rien n'est effacé — le Verlauf reste. */}
+      {stornoMat.length>0&&(()=>{const k=stornoKaskade(stornoMat.map(v=>({...v,
+          kostenCt:Math.round((+((mat.inventar||[]).find(a=>normName(a.name)===normName(v.name))||{}).preis||0)
+            *(mengeZahl(v.menge)||0)*100)})));
+        return(<div className="warn-gross" style={{marginTop:12}} role="alert">
+        <div>🚨 <b>{tt("MATERIAL-AUSGANG ANNULLIERT")} ({stornoMat.length})</b> — {tt(k.text)}
+          {k.kostenFreiCt>0&&<> · {euro(k.kostenFreiCt/100)} {tt("verlassen die Schicht")}</>}</div>
+        {k.positionen.slice(0,12).map((v,i)=>(
           <div key={i} className="drow" style={{background:"transparent",padding:"2px 0"}}>
             <span className="b w150">{v.name}</span>
             <span className="mono">{tt("Mg.")} {v.menge||"–"}</span>
             <span className="grow fns">{v.baustelle} · {tt(DAYS[v.dtag]||"")}{v.dateIso?" "+v.dateIso:""}</span>
-            <span className="wchip red">{v.dayStatus}</span></div>))}
-        {stornoMat.length>12&&<span className="warn-gross-sub">… {stornoMat.length-12} {tt("weitere")}</span>}
-      </div>}
+            <span className={"wchip "+(v.handeln?"red":"slate")}>{tt(v.folge)}</span></div>))}
+        {k.positionen.length>12&&<span className="warn-gross-sub">… {k.positionen.length-12} {tt("weitere")}</span>}
+      </div>);})()}
     </Sec></>}
     {matVorschau&&<DateiVorschau file={matVorschau} name={matVorschau.name} onClose={()=>setMatVorschau(null)}/>}
   </div>);

@@ -1600,3 +1600,29 @@ mitarbeiter »
      enfin son nom.
    Vérifié à l'écran : 3,50 € posé pour un homme → « 1× eigen » sous le
    code, « ±1 » sur sa ligne.]
+
+[→ (123) §6 EST COMPLET — LES TROIS DERNIERS VOLETS SONT AU GESTE.
+   · 6.1 PRÉVISION, dans « Material → Woche (bearbeiten) », un bouton par
+     Baustelle : « Bedarf aus der Historie ». Elle ne s'appuie que sur ce
+     qui s'est VRAIMENT passé sur cette même Baustelle — combien de
+     matériel, pour combien de gens, sur combien de jours — ramené à
+     l'équipe et à la durée d'aujourd'hui. Chaque ligne dit d'où elle
+     sort (« Ø aus 3 ähnlichen Baustelle(n) »), rien n'est ajouté sans un
+     clic, et ce qui figure déjà dans la liste n'est pas reproposé. Sans
+     historique, elle le DIT au lieu d'inventer un chiffre.
+   · 6.4 RETOUR PAR EXCEPTION, dans « QR-Verfolgung » : on choisit une
+     Baustelle, tout compte comme rentré, et on ne saisit que ce qui
+     cloche. Seul ce qui est RÉELLEMENT revenu est booké — l'intact en
+     « einsatzbereit », le cassé en « defekt » ; ce qui manque reste
+     ouvert, parce que c'est la vérité. Vérifié à l'écran : 12 Leitkegel
+     dont 3 défectueux → « 9/12 zurück · 3 defekt », deux mouvements
+     enregistrés, position fermée.
+   · 6.5 CASCADE STORNIERT : la bannière rouge existait déjà mais ne
+     disait pas ce que devient chaque position. Elle porte maintenant la
+     SUITE de chacune (réservation levée, à ranger, transport à prévenir,
+     à rapatrier ou réaffecter), distingue celles qui demandent un geste
+     humain, et affiche le coût qui quitte la Schicht. Une seule
+     bannière, enrichie — pas une seconde à côté.
+   Un défaut trouvé à la vérification : quand tout l'ouvert d'une
+   Baustelle est déjà en Prüfung, le retour groupé s'affichait vide avec
+   un bouton actif. Il dit désormais qu'il n'y a rien à enregistrer.]
