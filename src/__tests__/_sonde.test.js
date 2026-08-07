@@ -1,240 +1,327 @@
 // ============================================================
-//  G05 — UNTERKUNFT. Août 2026, projet PR-100, quatre maisons.
+//  G06 — KRAFTSTOFF : demandes, tickets, OCR, relances, retenues.
+//  Mardi 11.08.2026, Fulda Hbf (220 km), 1,80 EUR/L.
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { bauWoche, radiographie, rechte } from "./_radiographie.js";
 import {
-  kostenJeKopf, verschwendung, doppelBelegungen, unterkunftFuerBaustelle,
-  zahlungsStand, unterkunftFehler, unterkunftImpakt, kapazitaetsBilanz, unterkunftStatus,
-  bedarfJeBaustelle, maHausStatus, vertragAktivAm, sollKostenMonat,
-  sollIstLeerstand, kostenProNacht, aufteilungJeBaustelle, zahlungStatus,
-  zahlungDifferenz, kuendigungsDeadline, zuordnungFehler, vertragFehler, zahlungFehler,
-  auslastungsScore, AUSLASTUNG_WORT, unterkunftZusammenlegung, kuendigungsEmpfehlung,
-  naechteImMonat, zeitraumUeberlappt, REGELN_STANDARD,
-} from "../modules/unterkunft/logic.js";
-import { fgAnalyse } from "../modules/fahrgemeinschaft/logic.js";
+  verbrauchFuer, betragVorschlag, umwegMehrKm, umwegKmSumme, gesamtKm,
+  adresseGenau, schrittFehler, ersteOffeneStufe, umwegGueltig,
+  saldoAus, belegDifferenz, ocrBetragAusText, ocrFelderAusText, ocrSummeAusTexten,
+  ocrAbweichung, belegFehlt, belegFehltSeitTagen, MAHN_STUFEN, belegverlustErlaubt,
+  stornoKandidaten, rueckzahlungsFaelle, RUECKZAHLUNG_GRUND, saldenListe,
+  transaktionsPhase, PHASEN, nachPhasen, statusInfo, KRAFTSTOFF_STATUS,
+  istGenehmigt, genehmigteJeSchicht, freigabeAbweichung, freigabeAbweichungen,
+  kmDerAnfrage, betragDerAnfrage, offeneZuordnungen, istZuordnungFreigegeben,
+  zuordnungZiele, berichtAggregat, periodenKey, periodenLabel, fuelPrognose,
+} from "../modules/kraftstoff/logic.js";
+import {
+  plausibilitaet, PLAUSI_WORT, PLAUSI_REGELN_STANDARD, gruppierbar,
+  belegverlustPruefung, kraftstoffPrognose, plausiUmfeldAus,
+} from "../modules/kraftstoff/plausibilitaet.js";
+import { kraftstoffKonflikte } from "../modules/fahrgemeinschaft/logic.js";
+import { MEM, setDemo, sGet, sSet } from "../lib/storage.js";
+import { kraftstoffRepository, FUELREQ_KEY } from "../modules/kraftstoff/repository.js";
+import { _resetDemo } from "../modules/notifications/repository.js";
 
-const HEUTE = new Date("2026-08-11T12:00:00");
-const MONAT = "2026-08";
-const A_PN = "Bahnhofstr. 2, 66424 Homburg";
-const A_HS = "Talweg 9, 66424 Homburg";
-const A_HF = "Hotelstr. 1, 67655 Kaiserslautern";
-const B1 = "Homburg Saar, Gleis 3";
-const B2 = "Landstuhl, Gleis 2";
-
-const U = [
-  { id: "u1", name: "Pension Nord", typ: "Pension", adresse: A_PN, plaetze: 10,
-    kostenMonat: 3000, vertragsEnde: "2026-08-31", status: "Aktiv" },
-  { id: "u2", name: "Haus Sued", typ: "Haus", adresse: A_HS, plaetze: 8,
-    kostenMonat: 1800, status: "Aktiv" },
-  { id: "u3", name: "Hotel Fern", typ: "Hotel", adresse: A_HF, plaetze: 12,
-    kostenMonat: 2400, status: "Aktiv" },
-  { id: "u4", name: "Altbau (legacy)", adresse: "Alte Gasse 4, 66424 Homburg",
-    kostenMonat: 900, status: "Aktiv" },        // AUCUNE capacité saisie
-];
-
-// 8 chez Pension Nord (5 pour Homburg, 3 pour Landstuhl) · 3 chez Haus Sued
-const Z = [
-  { id: "z1", unterkunftId: "u1", baustelle: B1, von: "2026-08-01", bis: "2026-08-31",
-    geplant: 5, tatsaechlich: 5 },
-  { id: "z2", unterkunftId: "u1", baustelle: B2, von: "2026-08-01", bis: "2026-08-31",
-    geplant: 3, tatsaechlich: 3 },
-  { id: "z3", unterkunftId: "u2", baustelle: B2, von: "2026-08-01", bis: "2026-08-31",
-    geplant: 3, tatsaechlich: 3 },
-];
-const V = [
-  { id: "v1", unterkunftId: "u1", von: "2026-05-01", bis: "2026-08-31", betrag: 2800,
-    nebenkosten: 200, kuendigungsfristTage: 30, zyklus: "monatlich" },
-  { id: "v2", unterkunftId: "u2", von: "2026-06-01", bis: "2026-10-31", betrag: 1800,
-    nebenkosten: 0, kuendigungsfristTage: 30, zyklus: "monatlich" },
-];
-const KM = { [A_PN + "|" + A_HS]: 6, [A_PN + "|" + A_HF]: 40, [A_HS + "|" + A_HF]: 38 };
-const dist = (a, b) => (a === b ? 0 : (KM[a + "|" + b] ?? KM[b + "|" + a] ?? null));
-
+const D = "2026-08-11";
+const ZIEL = "Bahnhofstr. 1, 36037 Fulda";
+const START = "Kaiserstr. 5, 67655 Kaiserslautern";
+const PREIS = 1.8;
+const FZ = { id: "f1", kennzeichen: "KL-JS 100", typ: "bus", verbrauch: 8.2, kraftstoff: "Diesel" };
 const P = (x) => JSON.stringify(x);
 
-describe("G05", () => {
+describe("G06", () => {
   it("mesure", async () => {
     const L = [];
     const say = (k, v) => L.push(k + " = " + (typeof v === "string" ? v : P(v)));
 
-    // ---------- 1. CAPACITÉ & OCCUPATION ----------
-    for (const u of U) {
-      const b = kapazitaetsBilanz(u, Z, HEUTE);
-      const s = auslastungsScore(u, Z, HEUTE);
-      say("kap." + u.name, `${b.tatsaechlich}/${b.kapazitaet} · frei ${b.frei} · ${s.stufe} (${AUSLASTUNG_WORT[s.stufe]}) · ${s.text} · Status ${unterkunftStatus(u, Z, HEUTE)}`);
-    }
-    const u6 = { id: "u6", name: "Klein", adresse: A_HS, plaetze: 6, kostenMonat: 1200, status: "Aktiv" };
-    const z6 = [{ id: "zz", unterkunftId: "u6", baustelle: B1, von: "2026-08-01",
-      bis: "2026-08-31", geplant: 8, tatsaechlich: 8 }];
-    const b6 = kapazitaetsBilanz(u6, z6, HEUTE);
-    say("kap.zuKlein", `${b6.tatsaechlich}/${b6.kapazitaet} · ueberplant ${b6.ueberplant} · ueberbelegt ${b6.ueberbelegt} · frei ${b6.frei} · ${auslastungsScore(u6, z6, HEUTE).stufe}`);
-    say("kap.legacyOhnePlaetze", P(auslastungsScore(U[3], Z, HEUTE)).slice(0, 130));
+    // ---------- 1. LE MONTANT PROPOSÉ ----------
+    say("verbrauch.ausFahrzeug", verbrauchFuer("bus", FZ, {}));
+    say("verbrauch.ohneFahrzeug", `bus ${verbrauchFuer("bus", null, {})} · auto ${verbrauchFuer("auto", null, {})} · konfiguriert ${verbrauchFuer("auto", null, { auto: 6.5 })}`);
+    const umwege = [{ adresse: "Hauptstr. 12, 66849 Landstuhl", grund: "Bertan abholen", km: 30 }];
+    say("umweg.summe", umwegKmSumme(umwege));
+    say("umweg.mehrKm", umwegMehrKm(19, 231, 220));
+    say("gesamtKm.hinRueck", gesamtKm({ kmEinfach: 220, hinRueck: true, umwege }));
+    say("gesamtKm.nurHin", gesamtKm({ kmEinfach: 220, hinRueck: false, umwege }));
+    say("gesamtKm.offline", gesamtKm({ kmEinfach: null, hinRueck: true, umwege }));
+    const km = gesamtKm({ kmEinfach: 220, hinRueck: true, umwege });
+    const vor = betragVorschlag(km, 8.2, PREIS);
+    say("vorschlag", `${km} km x 8,2 L/100 x ${PREIS} EUR/L = ${vor} EUR`);
+    say("vorschlag.ohnePreis", betragVorschlag(km, 8.2, 0));
+    say("vorschlag.ohneKm", betragVorschlag(null, 8.2, PREIS));
 
-    const zWeniger = Z.map((z) => (z.id === "z1" ? { ...z, geplant: 2, tatsaechlich: 2 } : z));
-    const sW = auslastungsScore(U[0], zWeniger, HEUTE);
-    say("kap.nachAbzug", `${sW.text} · ${sW.stufe}`);
-    const zMehr = Z.map((z) => (z.id === "z1" ? { ...z, geplant: 8, tatsaechlich: 8 } : z));
-    const sMehr = auslastungsScore(U[0], zMehr, HEUTE);
-    say("kap.nachZugang", `${sMehr.text} · ${sMehr.stufe} · ueberbelegt ${sMehr.ueberbelegt}`);
+    // ---------- 2. LES CINQ ÉTAPES DE LA DEMANDE ----------
+    say("adresse.genau", `mitKomma ${adresseGenau("Bahnhofstr. 5, 67346 Speyer")} · ohneKomma ${adresseGenau("Bahnhofstr. 5 67346 Speyer")} · nurOrt ${adresseGenau("Speyer")} · leer ${adresseGenau("")}`);
+    say("schritt1.ohneSchicht", schrittFehler(1, {}));
+    say("schritt1.besonderheitOhneGrund", schrittFehler(1, { besonderheit: true }));
+    say("schritt1.besonderheitMitGrund", schrittFehler(1, { besonderheit: true, besonderheitGrund: "Werkstattfahrt" }));
+    say("schritt2.ungenau", schrittFehler(2, { startAdresse: "Kaiserslautern", zielAdresse: ZIEL }));
+    say("schritt2.ok", schrittFehler(2, { startAdresse: START, zielAdresse: ZIEL }));
+    say("schritt3.umwegOhneGrund", schrittFehler(3, { umwege: [{ adresse: "Landstuhl" }] }));
+    say("schritt3.ok", schrittFehler(3, { umwege }));
+    say("schritt4.ohneTyp", schrittFehler(4, {}));
+    say("umwegGueltig", `${umwegGueltig(umwege[0])} / ${umwegGueltig({ adresse: "x" })}`);
+    say("ersteOffeneStufe.leer", ersteOffeneStufe({}));
+    say("ersteOffeneStufe.voll", ersteOffeneStufe({ schichtId: "s1", startAdresse: START,
+      zielAdresse: ZIEL, umwege, fahrzeugTyp: "bus" }));
 
-    // ---------- 2. LES QUATRE VALEURS ----------
-    say("soll.PensionNord", `${sollKostenMonat(U[0], V, MONAT)} EUR (Vertrag 2800+200)`);
-    say("soll.ohneVertrag", `${sollKostenMonat(U[2], V, MONAT)} EUR (legacy kostenMonat)`);
-    const sl = sollIstLeerstand({ soll: 3000, ist: null, kapazitaet: 10, tatsaechlich: 8 });
-    say("leerstand.8von10", `genutzt ${sl.genutzt} % = ${sl.genutztKosten} EUR · Leerstand ${sl.leerstand} % = ${sl.leerstandKosten} EUR`);
-    const sl3 = sollIstLeerstand({ soll: 3000, ist: null, kapazitaet: 10, tatsaechlich: 3 });
-    say("leerstand.3von10", `genutzt ${sl3.genutzt} % = ${sl3.genutztKosten} EUR · Leerstand ${sl3.leerstand} % = ${sl3.leerstandKosten} EUR`);
-    say("leerstand.ohneKapazitaet", P(sollIstLeerstand({ soll: 900, kapazitaet: 0, tatsaechlich: 2 })));
-    say("kostenProNacht", `${kostenProNacht(3000, 8 * 31)} EUR/Nacht/Kopf`);
-    say("kostenJeKopf", kostenJeKopf(U[0], "2026-08-11"));
-    say("naechte.ganzerMonat", naechteImMonat("2026-08-01", "2026-08-31", MONAT));
-    say("naechte.halberMonat", naechteImMonat("2026-08-01", "2026-08-15", MONAT));
-    say("naechte.ausserhalb", naechteImMonat("2026-09-01", "2026-09-30", MONAT));
+    // ---------- 3. LES STATUTS ET LES PHASES ----------
+    say("status.liste", KRAFTSTOFF_STATUS);
+    for (const s of ["eingereicht", "angenommen", "ausgezahlt", "beleg_erhalten", "abgeschlossen", "abgelehnt"])
+      say("status." + s, `${P(statusInfo(s))} · genehmigt ${istGenehmigt(s)}`);
+    say("phasen", PHASEN);
+    say("phase.eingereicht", transaktionsPhase({ status: "eingereicht" }));
+    say("phase.ausgezahlt", transaktionsPhase({ status: "ausgezahlt" }));
+    say("phase.mitBeleg", transaktionsPhase({ status: "beleg_erhalten" }));
 
-    // ---------- 3. UNE MAISON, DEUX BAUSTELLEN ----------
-    const auf = aufteilungJeBaustelle({ unterkunft: U[0], zuordnungen: Z, monat: MONAT, vertraege: V });
-    say("aufteilung.personen", `Monat ${auf.betragMonat} EUR -> ` + auf.teile.map((t) => `${t.baustelle} ${Math.round(t.anteil * 100)} % = ${t.betrag} EUR`).join(" · ") + ` · Leerstand ${Math.round(auf.leerstand.anteil * 100)} % = ${auf.leerstand.betrag} EUR`);
-    const aufN = aufteilungJeBaustelle({ unterkunft: U[0], zuordnungen: Z, monat: MONAT, vertraege: V, methode: "naechte" });
-    say("aufteilung.naechte", aufN.teile.map((t) => `${t.baustelle} ${t.betrag} EUR`).join(" · "));
-    const aufM = aufteilungJeBaustelle({ unterkunft: U[0], monat: MONAT, vertraege: V, methode: "manuell",
-      zuordnungen: Z.map((z) => ({ ...z, anteilProzent: z.baustelle === B1 ? 70 : 30 })) });
-    say("aufteilung.manuell", aufM.teile.map((t) => `${t.baustelle} ${t.betrag} EUR`).join(" · "));
-    say("aufteilung.leer", P(aufteilungJeBaustelle({ unterkunft: U[2], zuordnungen: Z, monat: MONAT, vertraege: V })));
-    say("aufteilung.summe", auf.teile.reduce((s, t) => s + t.betrag, 0) + auf.leerstand.betrag);
-
-    // ---------- 4. BESOIN PAR BAUSTELLE ----------
-    const leute = [
-      { name: "Anna", maId: "m1", start: "Kaiserstr. 5, 67655 Kaiserslautern" },
-      { name: "Bertan", maId: "m2", start: "Fernstr. 2, 10115 Berlin" },
-      { name: "Carlos", maId: "m3", start: A_PN },
-      { name: "Dora", maId: "m4", start: "" },
+    // ---------- 4. LA PLAUSIBILITÉ, CAS PAR CAS ----------
+    const basis = { id: "a1", maId: "m1", name: "Anna", betragVorschlag: vor,
+      kmBerechnet: km, fahrzeugTyp: "bus", kraftstoffArt: "Diesel",
+      schichtInfo: { baustelle: "Fulda Hbf", datum: D } };
+    const cas = [
+      ["normal", basis, { belegBetrag: 72.4, belegDatum: D, schichtDatum: D,
+        fahrzeugKraftstoff: "Diesel", schichtBestaetigt: true }],
+      ["ausgezahlt90_belegt60", { ...basis, betragFreigegeben: 90 },
+        { belegBetrag: 60, belegDatum: D, schichtDatum: D }],
+      ["95EUR_fuer_12km", { ...basis, betragFreigegeben: 95, kmBerechnet: 12 }, {}],
+      ["grossOhneStrecke", { ...basis, betragFreigegeben: 120, kmBerechnet: 0 }, {}],
+      ["falscherKraftstoff", basis, { fahrzeugKraftstoff: "Benzin" }],
+      ["belegAchtTageFrueher", basis, { belegDatum: "2026-08-03", schichtDatum: D }],
+      ["schichtNichtBestaetigt", basis, { schichtBestaetigt: false }],
+      ["vierAnfragenEinAuto", basis, { fgFahrzeuge: 1, fgAnfragen: 4 }],
+      ["streckeSchonBezahlt", basis, { schonBezahltKm: true }],
+      ["belegSchonBenutzt", basis, { belegSchonVerwendet: true }],
+      ["kritisch", { ...basis, betragFreigegeben: 95, kmBerechnet: 12 },
+        { belegSchonVerwendet: true, fahrzeugKraftstoff: "Benzin" }],
     ];
-    const bed = bedarfJeBaustelle({ baustelle: B1, von: "2026-08-01", bis: "2026-08-31",
-      eintraege: leute, baustellenAdr: A_PN, zuordnungen: Z, unterkuenfte: U });
-    say("bedarf", `geplant ${bed.geplant} · Bedarf ${bed.mitBedarf.map((x) => x.name)} · pruefen ${bed.pruefen.map((x) => x.name)} · kein ${bed.ohneBedarf.map((x) => x.name)} · gedeckt ${bed.gedeckt} · frei ${bed.freieKapazitaet} · fehlt ${bed.fehlt}`);
-    const bedK = bedarfJeBaustelle({ baustelle: "Neu", von: "2026-08-01", bis: "2026-08-31",
-      eintraege: [...leute, { name: "E", start: "Fernstr. 9, 10115 Berlin" },
-        { name: "F", start: "Fernstr. 8, 10115 Berlin" }],
-      baustellenAdr: A_PN, zuordnungen: [], unterkuenfte: [u6] });
-    say("bedarf.zuWenig", `Bedarf ${bedK.mitBedarf.length} · gedeckt ${bedK.gedeckt} · frei ${bedK.freieKapazitaet} · fehlt ${bedK.fehlt}`);
-    for (const p of leute) say("hausStatus." + p.name,
-      maHausStatus({ maStart: p.start, baustellenAdr: A_PN, unterkuenfte: [], maIdOderName: p.maId, datum: "2026-08-11" }).stufe);
-    say("regel.bedarfAb", `${REGELN_STANDARD.bedarfAbStufe} · warn ${REGELN_STANDARD.warnAuslastung} · Vertrag ${REGELN_STANDARD.vertragWarnTage} Tage`);
-
-    // ---------- 5. LE CONTRAT ----------
-    say("vertrag.aktiv", P(vertragAktivAm(V, "u1", HEUTE) || null).slice(0, 100));
-    say("vertrag.nachEnde", vertragAktivAm(V, "u1", new Date("2026-09-15")) ? "noch aktiv" : "keiner");
-    say("kuendigung.deadline", kuendigungsDeadline(V[1]) + " (Ende 2026-10-31 minus 30 Tage)");
-    const zKurz = [{ id: "zk", unterkunftId: "u2", baustelle: B2, von: "2026-08-01",
-      bis: "2026-08-15", geplant: 3, tatsaechlich: 3 }];
-    const ke = kuendigungsEmpfehlung(U[1], zKurz, V, { datum: HEUTE, monat: MONAT });
-    say("kuendigung.empfehlung", ke ? `${ke.text} | dringend ${ke.dringend} · verpasst ${ke.verpasst} · unnoetig ${ke.unnoetigKosten} EUR` : "keine");
-    const vSpaet = [{ ...V[1], bis: "2026-08-20", kuendigungsfristTage: 30 }];
-    const keS = kuendigungsEmpfehlung(U[1], zKurz, vSpaet, { datum: HEUTE, monat: MONAT });
-    say("kuendigung.verpasst", keS ? `${keS.deadline} · verpasst ${keS.verpasst}` : "keine");
-    say("kuendigung.offenerBedarf", kuendigungsEmpfehlung(U[1], [{ id: "zo", unterkunftId: "u2", baustelle: B2, von: "2026-08-01", bis: "" }], V, { datum: HEUTE }) ? "empfohlen" : "keine — Bedarf noch offen");
-    say("kuendigung.vertragZuKurz", kuendigungsEmpfehlung(U[0], Z, V, { datum: HEUTE, monat: MONAT }) ? "empfohlen" : "keine — Vertrag endet vor dem Bedarf");
-    say("impakt", P(unterkunftImpakt(U, "2026-08-11", Z)));
-    const zPlus = Z.map((z) => (z.id === "z1" ? { ...z, bis: "2026-09-14" } : z));
-    say("verlaengert.september", aufteilungJeBaustelle({ unterkunft: U[0], zuordnungen: zPlus, monat: "2026-09", vertraege: V }).teile.map((t) => `${t.baustelle} ${t.betrag} EUR`));
-    const zMinus = Z.map((z) => (z.id === "z1" ? { ...z, bis: "2026-08-17" } : z));
-    say("verkuerzt.august", aufteilungJeBaustelle({ unterkunft: U[0], zuordnungen: zMinus, monat: MONAT, vertraege: V, methode: "naechte" }).teile.map((t) => `${t.baustelle} ${t.betrag} EUR`));
-
-    // ---------- 6. LES PAIEMENTS ----------
-    const zahl = [
-      { id: "p1", unterkunftId: "u1", monat: "2026-08", betragSoll: 3000, betragIst: 3000, faelligAm: "2026-08-05" },
-      { id: "p2", unterkunftId: "u1", monat: "2026-07", betragSoll: 3000, betragIst: 1500, faelligAm: "2026-07-05" },
-      { id: "p3", unterkunftId: "u2", monat: "2026-08", betragSoll: 1800, betragIst: 0, faelligAm: "2026-08-05" },
-      { id: "p4", unterkunftId: "u2", monat: "2026-09", betragSoll: 1800, betragIst: 0, faelligAm: "2026-09-05" },
-      { id: "p5", unterkunftId: "u3", monat: "2026-08", betragSoll: 2400, betragIst: 0, faelligAm: "2026-08-11", status: "In Klärung" },
-    ];
-    for (const z of zahl) say("zahlung." + z.id,
-      `${z.monat} ${z.betragSoll} / ${z.betragIst} EUR -> ${zahlungStatus(z, HEUTE)} · Differenz ${zahlungDifferenz(z)} EUR`);
-    say("zahlungsStand", P(zahlungsStand({ ...U[0], zahlungen: zahl.filter((z) => z.unterkunftId === "u1") }, MONAT)).slice(0, 180));
-
-    // ---------- 7. REGROUPEMENT ----------
-    const zg = unterkunftZusammenlegung(U, Z, { datum: HEUTE, dist, maxKm: 25, vertraege: V, monat: MONAT });
-    say("zusammenlegung", zg.map((x) => x.text));
-    say("zusammenlegung.zuWeit", unterkunftZusammenlegung(U, Z, { datum: HEUTE, dist, maxKm: 3, vertraege: V, monat: MONAT }).length);
-    const uA = { id: "a", name: "Haus A", adresse: A_PN, plaetze: 10, kostenMonat: 2000, status: "Aktiv" };
-    const uB = { id: "b", name: "Haus B", adresse: A_HS, plaetze: 8, kostenMonat: 1500, status: "Aktiv" };
-    const zAB = [{ id: "za", unterkunftId: "a", baustelle: B1, von: "2026-08-01", bis: "2026-08-31", geplant: 3, tatsaechlich: 3 },
-      { id: "zb", unterkunftId: "b", baustelle: B1, von: "2026-08-01", bis: "2026-08-31", geplant: 4, tatsaechlich: 4 }];
-    say("zusammenlegung.AB", unterkunftZusammenlegung([uA, uB], zAB, { datum: HEUTE, dist, maxKm: 25 }).map((x) => x.text));
-
-    // ---------- 8. MOINS CHÈRE MAIS LOIN / PROCHE MAIS CHÈRE ----------
-    for (const u of U.slice(0, 3)) {
-      const b = kapazitaetsBilanz(u, Z, HEUTE);
-      say("wahl." + u.name, `${u.kostenMonat} EUR/Monat · ${u.plaetze} Plaetze = ${Math.round(u.kostenMonat / u.plaetze)} EUR/Platz · ${dist(A_PN, u.adresse)} km · frei ${b.frei}`);
+    for (const [nom, a, u] of cas) {
+      const pl = plausibilitaet(a, u);
+      say("plausi." + nom, `${pl.stufe} (${PLAUSI_WORT[pl.stufe]}) · hoch ${pl.hoch} mittel ${pl.mittel} :: ${pl.punkte.map((x) => x.grund).join(" | ") || "nichts"}`);
     }
+    say("plausi.regeln", P(PLAUSI_REGELN_STANDARD));
 
-    // ---------- 9. FG DEPUIS L'UNTERKUNFT ----------
-    const fg = fgAnalyse({ datum: "2026-08-11", baustelle: B1, baustellenAdr: B1,
-      eintraege: [{ maId: "m5", name: "Emre", von: "07:00", bis: "16:00", baustelle: B1 },
-        { maId: "m6", name: "Fatima", von: "07:00", bis: "16:00", baustelle: B1 }],
-      mitarbeiter: [{ id: "m5", name: "Emre", start: "" }, { id: "m6", name: "Fatima", start: "" }],
-      unterkuenfte: [{ ...U[0], belegungen: [{ maId: "m5", von: "2026-08-01", bis: "2026-08-31" },
-        { maId: "m6", von: "2026-08-01", bis: "2026-08-31" }] }],
-      fuehrerscheine: { m6: { nummer: "F-6", gueltigBis: "2032-01-31", privatAuto: true, privatAutoSitze: 5 } },
-      zuordnungen: [], fahrzeuge: [], dist: (a, b) => (a === b ? 0 : a && b ? 3 : null) });
-    say("fg.vonUnterkunft", fg.vorschlaege.map((v) => `${v.fahrer.name} (${v.fahrer.startQuelle}) treff ${v.treffpunkt} · ${v.mitfahrer.map((m) => m.name)}`));
+    // ---------- 4bis. LE CONTEXTE QUE LE MODULE SAIT LIRE ----------
+    const leitstand = [
+      { id: "L1", maId: "m1", name: "Anna", schichtId: "KW33_0_1_0", status: "ausgezahlt",
+        betragFreigegeben: 69.37, beleg: { dateiId: "d-77", belegBetrag: 72.4 },
+        schichtInfo: { baustelle: "Fulda Hbf", datum: D, fgId: "fg1" } },
+      { id: "L2", maId: "m1", name: "Anna", schichtId: "KW33_0_1_0", status: "eingereicht",
+        betragVorschlag: 69.37, kmBerechnet: 470,
+        schichtInfo: { baustelle: "Fulda Hbf", datum: D, fgId: "fg1" } },
+      { id: "L3", maId: "m2", name: "Bertan", schichtId: "KW33_0_1_1", status: "eingereicht",
+        betragVorschlag: 69.37, kmBerechnet: 470, beleg: { dateiId: "d-77" },
+        schichtInfo: { baustelle: "Fulda Hbf", datum: D, fgId: "fg1" } },
+      { id: "L4", maId: "m3", name: "Carlos", schichtId: "KW33_0_1_2", status: "abgelehnt",
+        betragVorschlag: 69.37, schichtInfo: { baustelle: "Fulda Hbf", datum: D, fgId: "fg1" } },
+    ];
+    for (const a of leitstand) {
+      const u = plausiUmfeldAus(a, leitstand);
+      const pl = plausibilitaet(a, { ...u, schichtDatum: D });
+      say("umfeld." + a.id + "_" + a.name, `schonBezahlt ${u.schonBezahltKm} · belegRecycelt ${u.belegSchonVerwendet} · fgAnfragen ${u.fgAnfragen} -> ${pl.stufe} :: ${pl.punkte.map((x) => x.grund).join(" | ") || "nichts"}`);
+    }
+    say("umfeld.alleine", P(plausiUmfeldAus(leitstand[1], [leitstand[1]])));
+    say("umfeld.ohneSchichtId", P(plausiUmfeldAus({ id: "x", maId: "m1" }, leitstand)));
 
-    // ---------- 10. VIDE ENTRE DEUX PHASES ----------
-    const zLuecke = [{ id: "l1", unterkunftId: "u1", baustelle: B1, von: "2026-08-01", bis: "2026-08-10", geplant: 8, tatsaechlich: 8 },
-      { id: "l2", unterkunftId: "u1", baustelle: B1, von: "2026-08-21", bis: "2026-08-31", geplant: 8, tatsaechlich: 8 }];
-    const sL = auslastungsScore(U[0], zLuecke, new Date("2026-08-15T12:00:00"));
-    say("luecke.am15", `${sL.text} · ${sL.stufe}`);
-    say("luecke.kosten", P(aufteilungJeBaustelle({ unterkunft: U[0], zuordnungen: zLuecke, monat: MONAT, vertraege: V }).leerstand));
-    say("verschwendung", verschwendung(U, { datum: HEUTE, baustellenAktiv: [B1, B2], zuordnungen: Z }).map((x) => x.text).slice(0, 8));
+    // ---------- 5. LES DEMANDES EN DOUBLE ----------
+    const vier = ["m1", "m2", "m3", "m4"].map((id, i) => ({ id: "a" + i, maId: id,
+      name: "MA" + i, datum: D, betragVorschlag: 69.37, fgId: "fg1",
+      schichtInfo: { baustelle: "Fulda Hbf", datum: D, fgId: "fg1", fahrzeugId: "f1" } }));
+    say("gruppierbar.fg", gruppierbar(vier).map((g) => `${g.art} · ${g.anzahl} Anfragen · ${g.summe} EUR — ${g.text}`));
+    say("gruppierbar.baustelle", gruppierbar(vier, { nach: "baustelle" }).map((g) => g.text));
+    say("gruppierbar.einzeln", gruppierbar([vier[0]]).length);
+    const fgOk = { id: "fg1", datum: D, baustelle: "Fulda Hbf", status: "Bestätigt",
+      fahrer: { maId: "m1", name: "MA0" }, plaetze: 8,
+      mitfahrer: [{ maId: "m2", name: "MA1" }, { maId: "m3", name: "MA2" }, { maId: "m4", name: "MA3" }] };
+    say("fgKonflikt", kraftstoffKonflikte([fgOk], vier.map((a) => ({ ...a, baustelle: "Fulda Hbf" }))).map((k) => k.text));
 
-    // ---------- 10bis. LES QUATRE SUSPECTS ----------
-    // D1 : l'indicateur du cockpit voit-il les Zuordnungen ?
-    const im = unterkunftImpakt(U, "2026-08-11", Z);
-    say("D1.impakt", `koepfe ${im.koepfe} · gesamtMiete ${im.gesamtMiete} EUR · leerKosten ${im.leerKosten} EUR · jeKopf ${im.jeKopf} EUR`);
-    say("D1.wahrheit", `kapazitaetsBilanz sagt: Pension ${kapazitaetsBilanz(U[0], Z, HEUTE).tatsaechlich} · Sued ${kapazitaetsBilanz(U[1], Z, HEUTE).tatsaechlich} · Fern ${kapazitaetsBilanz(U[2], Z, HEUTE).tatsaechlich}`);
-    // D2 : la chasse au gaspillage, sur les MÊMES maisons pleines
-    say("D2.verschwendung", verschwendung(U, { datum: HEUTE, baustellenAktiv: [B1, B2], zuordnungen: Z }).map((x) => x.text));
-    // D3 : paiements dans la clé sœur, u.zahlungen vide
-    const uNeu = { ...U[0], zahlungen: [], vertragsBeginn: "2026-07-01" };
-    say("D3.rueckstand", P(zahlungsStand(uNeu, MONAT, zahl)));
-    say("D3.legacyBleibt", P(zahlungsStand({ ...U[0], vertragsBeginn: "2026-07-01",
-      zahlungen: [{ monat: "2026-07", betrag: 3000 }, { monat: "2026-08", betrag: 1000 }] }, MONAT)));
-    say("D3.wahrheit", `bezahlt laut neuem Modell: ${zahl.filter((z) => z.unterkunftId === "u1").map((z) => z.monat + " " + z.betragIst + " EUR")}`);
-    // D4 : deux phases, trou de 10 nuits
-    const aufL = aufteilungJeBaustelle({ unterkunft: U[0], zuordnungen: zLuecke, monat: MONAT, vertraege: V });
-    say("D4.zweiPhasen", `Kopfe ${8 + 8} auf 10 Plaetzen -> genutzt ${Math.round((1 - aufL.leerstand.anteil) * 100)} % · Leerstand ${aufL.leerstand.betrag} EUR · Teile ${aufL.teile.map((t) => t.betrag)}`);
-    say("D4.wahrheit", `belegt 21 von 31 Naechten (1-10 und 21-31) = ${Math.round(8 * 21 / (10 * 31) * 100)} % der Kapazitaet`);
-    const aufVoll = aufteilungJeBaustelle({ unterkunft: U[0], zuordnungen: Z, monat: MONAT, vertraege: V });
-    say("D4.normalfall", `8/10 ganzer Monat -> genutzt ${Math.round((1 - aufVoll.leerstand.anteil) * 100)} % · Leerstand ${aufVoll.leerstand.betrag} EUR`);
-    const aufEinTag = aufteilungJeBaustelle({ unterkunft: U[0], monat: MONAT, vertraege: V,
-      zuordnungen: [{ id: "e1", unterkunftId: "u1", baustelle: B1, von: "2026-08-05", bis: "2026-08-05", geplant: 8, tatsaechlich: 8 }] });
-    say("D4.eineNacht", `8 Koepfe, 1 Nacht -> genutzt ${Math.round((1 - aufEinTag.leerstand.anteil) * 100)} % · Leerstand ${aufEinTag.leerstand.betrag} EUR`);
+    // ---------- 6. OCR ----------
+    const ticket = ["ARAL Tankstelle Fulda", "Diesel 40,22 L", "1,799 EUR/L",
+      "Zwischensumme 60,00", "Summe 72,40 EUR", "Danke"].join("\n");
+    say("ocr.summe", ocrBetragAusText(ticket));
+    say("ocr.felder", P(ocrFelderAusText(ticket)));
+    say("ocr.zweiBetraege", ocrBetragAusText("Netto 60,84\nBrutto 72,40"));
+    say("ocr.ohneSchluessel", ocrBetragAusText("12,50\n45,90\n7,20"));
+    say("ocr.unplausibel", ocrBetragAusText("Kassenbon 9999,99"));
+    say("ocr.dreiTickets", ocrSummeAusTexten(["Summe 30,00", "Summe 25,50", "Summe 16,90"]));
+    say("ocr.leer", ocrSummeAusTexten([]));
+    say("ocr.abweichung", P(ocrAbweichung({ ocrBetrag: 72.4, belegBetrag: 70 })));
+    say("ocr.gleich", P(ocrAbweichung({ ocrBetrag: 72.4, belegBetrag: 72.4 })));
+    say("ocr.ohneOcr", ocrAbweichung({ belegBetrag: 70 }));
 
-    // ---------- 11. GARDES DE SAISIE ----------
-    say("fehler.ohneName", unterkunftFehler({ adresse: "x", plaetze: 3 }));
-    say("fehler.zuordnungOhneBaustelle", zuordnungFehler({ unterkunftId: "u1", von: "2026-08-01" }));
-    say("fehler.datumVerkehrt", zuordnungFehler({ baustelle: B1, unterkunftId: "u1", von: "2026-08-31", bis: "2026-08-01", geplant: 2 }));
-    say("fehler.vertrag", vertragFehler({ unterkunftId: "u1" }));
-    say("fehler.zahlung", zahlungFehler({ unterkunftId: "u1" }));
-    say("fehler.ok", unterkunftFehler(U[0]));
-    say("ueberlappt", `${zeitraumUeberlappt("2026-08-01", "2026-08-15", "2026-08-10", "2026-08-20")} / ${zeitraumUeberlappt("2026-08-01", "2026-08-05", "2026-08-10", "2026-08-20")}`);
+    // ---------- 7. LE BELEG QUI MANQUE ET LES RELANCES ----------
+    say("mahnStufen", MAHN_STUFEN.map((m) => `J+${m.tage} ${m.prioritaet}: ${m.titel}`));
+    const ohneBeleg = { transaktion: { id: "t1", gesendetAm: "2026-08-01T08:00:00Z" }, beleg: null };
+    for (const [tage, jour] of [[3, "2026-08-04"], [7, "2026-08-08"], [14, "2026-08-15"]])
+      say("mahn.J" + tage, `${belegFehltSeitTagen(ohneBeleg, new Date(jour + "T08:00:00Z"))} Tage -> `
+        + (MAHN_STUFEN.filter((m) => m.tage <= belegFehltSeitTagen(ohneBeleg, new Date(jour + "T08:00:00Z"))).pop() || {}).prioritaet);
+    say("beleg.vorhanden", belegFehlt({ transaktion: { id: "t" }, beleg: { status: "ok" } }));
+    say("beleg.status_fehlt", belegFehlt({ transaktion: { id: "t" }, beleg: { status: "fehlt" } }));
+    say("beleg.ohneTransaktion", belegFehlt({ beleg: null }));
+    say("belegDifferenz.plus", belegDifferenz(75, 69.37));
+    say("belegDifferenz.minus", belegDifferenz(60, 69.37));
 
-    // ---------- 12. DOUBLE LOGEMENT / MAUVAIS PROJET ----------
-    const uDoppel = [{ ...U[0], belegungen: [{ maId: "m1", von: "2026-08-01", bis: "2026-08-31" }] },
-      { ...U[1], belegungen: [{ maId: "m1", von: "2026-08-05", bis: "2026-08-20" }] }];
-    say("doppelBelegung", doppelBelegungen(uDoppel, HEUTE).map((d) => P(d)).slice(0, 3));
-    say("fuerBaustelle", P(unterkunftFuerBaustelle(uDoppel, B1, "2026-08-11") || null).slice(0, 90));
+    // ---------- 8. BELEGVERLUST ----------
+    say("verlust.erster", P(belegverlustPruefung({ maId: "m1", monat: "2026-08", verlauf: [] })));
+    say("verlust.zweiter", P(belegverlustPruefung({ maId: "m1", monat: "2026-08",
+      verlauf: [{ maId: "m1", monat: "2026-08" }] })));
+    say("verlust.anderesMonat", belegverlustPruefung({ maId: "m1", monat: "2026-09",
+      verlauf: [{ maId: "m1", monat: "2026-08" }] }).erlaubt);
+    say("verlust.andererMA", belegverlustPruefung({ maId: "m2", monat: "2026-08",
+      verlauf: [{ maId: "m1", monat: "2026-08" }] }).erlaubt);
+    say("verlust.nichtManager", belegverlustPruefung({ maId: "m1", monat: "2026-08",
+      verlauf: [], istTankManager: false }).grund);
+    say("verlust.mitLeerzeichen", belegverlustPruefung({ maId: " m1 ", monat: "2026-08",
+      verlauf: [{ maId: "m1", monat: "2026-08" }] }).erlaubt);
+    say("verlust.altAPI", `${belegverlustErlaubt([], "m1", "2026-08")} / ${belegverlustErlaubt([{ maId: "m1", monat: "2026-08" }], "m1", "2026-08")}`);
+
+    // ---------- 9. FREIGABE : MONTANT DEMANDÉ vs ACCORDÉ ----------
+    const anfr = [
+      { id: "b1", maId: "m1", name: "Anna", status: "angenommen", betragVorschlag: 69.37,
+        betragFreigegeben: 69.37, kmBerechnet: km, schichtId: "KW33_0_1_0", datum: D },
+      { id: "b2", maId: "m2", name: "Bertan", status: "angenommen", betragVorschlag: 69.37,
+        betragFreigegeben: 40, kmBerechnet: km, schichtId: "KW33_0_1_1", datum: D },
+      { id: "b3", maId: "m3", name: "Carlos", status: "angenommen", betragVorschlag: 69.37,
+        betragFreigegeben: 120, kmBerechnet: km, schichtId: "KW33_0_1_2", datum: D },
+    ];
+    for (const a of anfr) say("freigabe." + a.name,
+      `Vorschlag ${a.betragVorschlag} -> freigegeben ${a.betragFreigegeben} EUR · ${P(freigabeAbweichung(a))}`);
+    say("freigabe.alle", freigabeAbweichungen(anfr).length + " auffaellig");
+    say("kmDerAnfrage", `${kmDerAnfrage(anfr[0])} km · ohne kmBerechnet: ${kmDerAnfrage({ kmEinfach: 220, hinRueck: true, umwege })} km`);
+    say("betragDerAnfrage", betragDerAnfrage(anfr[0]));
+    say("genehmigteJeSchicht", [...genehmigteJeSchicht(anfr).keys()]);
+    say("genehmigteJeSchicht.andereWoche", [...genehmigteJeSchicht(anfr, "KW34").keys()]);
+    say("genehmigteJeSchicht.abgelehnt", [...genehmigteJeSchicht(anfr.map((a) => ({ ...a, status: "abgelehnt" }))).keys()]);
+
+    // ---------- 10. LE SOLDE ET LA RETENUE SUR SALAIRE ----------
+    const bew = [
+      { id: "w1", maId: "m1", betrag: -69.37, grund: "vorschuss", createdAt: "2026-08-11T08:00:00Z" },
+      { id: "w2", maId: "m1", betrag: 72.4, grund: "beleg", createdAt: "2026-08-12T08:00:00Z" },
+      { id: "w3", maId: "m2", betrag: -40, grund: "vorschuss", createdAt: "2026-08-11T08:00:00Z" },
+    ];
+    say("saldo.Anna", saldoAus(bew.filter((b) => b.maId === "m1")));
+    say("saldo.Bertan", saldoAus(bew.filter((b) => b.maId === "m2")));
+    say("saldenListe", saldenListe({ anfragen: anfr, bewegungen: bew,
+      konten: { m2: { aufrechnungFreigeschaltet: true } } })
+      .map((s) => `${s.name} ${s.saldo} EUR · Aufrechnung ${s.aufrechnung}`));
+    // le même Lohnabzug deux fois
+    const zweimal = [...bew, { id: "w4", maId: "m2", betrag: 40, grund: "lohnabzug", refId: "b2", createdAt: "2026-08-20T08:00:00Z" }];
+    say("abzug.einmal", saldoAus(zweimal.filter((b) => b.maId === "m2")));
+    const doppelt = [...zweimal, { id: "w5", maId: "m2", betrag: 40, grund: "lohnabzug", refId: "b2", createdAt: "2026-08-21T08:00:00Z" }];
+    say("abzug.zweimal", saldoAus(doppelt.filter((b) => b.maId === "m2")));
+    const gebucht = new Set(doppelt.filter((b) => b.grund === "lohnabzug").map((b) => b.refId));
+    say("abzug.refIdSchutz", `refIds gebucht: ${[...gebucht]} · Buchungen: ${doppelt.filter((b) => b.grund === "lohnabzug").length}`);
+
+    // ---------- 11. ARGENT PARTI, SCHICHT DISPARUE ----------
+    const week = { tag: "KW33", monday: "2026-08-10", blocks: [{
+      titles: ["Fulda Hbf", "Fulda Hbf", "", "", "", "", ""],
+      days: [{}, { uhrzeit: "07:00-16:00", status: "Storniert" }, {}, {}, {}, {}, {}],
+      pers: [{ perDay: [{}, { gemeldet: "Anna" }, {}, {}, {}, {}, {}] },
+        { perDay: [{}, { gemeldet: "Bertan" }, {}, {}, {}, {}, {}] },
+        { perDay: [{}, { gemeldet: "" }, {}, {}, {}, {}, {}] }],
+      mat: [] }] };
+    const bez = anfr.map((a) => ({ ...a, status: "ausgezahlt" }));
+    say("rueckzahlung.storniert", rueckzahlungsFaelle({ anfragen: bez, weeks: [week] })
+      .map((r) => `${r.anfrage.name} ${r.betrag} EUR — ${r.grundLabel}`));
+    const weekAusfall = JSON.parse(JSON.stringify(week));
+    weekAusfall.blocks[0].days[1].status = "Ausfallschicht unbezahlt";
+    say("rueckzahlung.ausfall", rueckzahlungsFaelle({ anfragen: bez, weeks: [weekAusfall] })
+      .map((r) => `${r.anfrage.name} — ${r.grundLabel}`));
+    const weekOk = JSON.parse(JSON.stringify(week));
+    weekOk.blocks[0].days[1].status = "";
+    say("rueckzahlung.normal", rueckzahlungsFaelle({ anfragen: bez, weeks: [weekOk] })
+      .map((r) => `${r.anfrage.name} — ${r.grundLabel}`));
+    const weekLeer = JSON.parse(JSON.stringify(weekOk));
+    weekLeer.blocks = [];
+    say("rueckzahlung.geloescht", rueckzahlungsFaelle({ anfragen: bez, weeks: [weekLeer] })
+      .map((r) => `${r.anfrage.name} — ${r.grundLabel}`));
+    say("rueckzahlung.nichtDurchgefuehrt", rueckzahlungsFaelle({ anfragen: bez, weeks: [weekOk],
+      durchfuehrungNicht: ({ name }) => name === "Anna" }).map((r) => `${r.anfrage.name} — ${r.grundLabel}`));
+    say("rueckzahlung.nochNichtBezahlt", rueckzahlungsFaelle({ anfragen: anfr, weeks: [week] }).length);
+    say("rueckzahlung.schonGebucht", rueckzahlungsFaelle({ anfragen: bez, weeks: [week],
+      rueckzahlungen: [{ anfrageId: "b1", status: "offen" }] }).map((r) => r.anfrage.name));
+    say("rueckzahlung.gruende", P(RUECKZAHLUNG_GRUND));
+    say("storno.kandidaten", stornoKandidaten({
+      anfragen: [{ id: "a1", maId: "m1" }], transaktionen: [{ id: "t1", anfrageId: "a1", maId: "m1", betrag: 69.37 }],
+      belege: [], bewegungen: [] }, () => false).map((s) => `${s.maId} ${s.betrag} EUR`));
+
+    // ---------- 12. LE RAPPORT ----------
+    say("perioden.key", `${periodenKey(D, "tag")} / ${periodenKey(D, "woche")} / ${periodenKey(D, "monat")} / ${periodenKey(D, "jahr")}`);
+    say("perioden.label", periodenLabel("2026-08", "monat"));
+    const agg = berichtAggregat(bez.map((a) => ({ ...a, createdAt: D + "T08:00:00Z" })), "monat");
+    say("bericht", P(agg).slice(0, 260));
+    say("zuordnung.freigegeben", `${istZuordnungFreigegeben({ status: "freigegeben" })} / ${istZuordnungFreigegeben({ automatisch: true, status: "vorschlag" })}`);
+    say("zuordnung.offene", offeneZuordnungen({ b1: { automatisch: true, status: "vorschlag" },
+      b2: { automatisch: true, status: "freigegeben" } }).map((z) => z.belegId));
+    say("prognose", P(kraftstoffPrognose(bez, { budget: 2000, tagImMonat: 11, tageImMonat: 31 })).slice(0, 240));
+
+    // ---------- 12bis. LES ÉCRITURES RÉELLES (repository, mémoire seule) ----------
+    setDemo(true); for (const k of Object.keys(MEM)) delete MEM[k]; _resetDemo();
+    const essai = async (nom, fn) => {
+      try { const v = await fn(); say("repo." + nom, typeof v === "string" ? v : (v === undefined ? "ok" : P(v)).slice(0, 150)); }
+      catch (e) { say("repo." + nom, "REFUS: " + e.message); }
+    };
+    const neueAnfrage = () => ({ maId: "m1", name: "Anna", schichtId: "KW33_0_1_0",
+      startAdresse: START, zielAdresse: ZIEL, kmEinfach: 220, hinRueck: true, umwege,
+      kmBerechnet: 470, fahrzeugTyp: "bus", fahrzeugId: "f1", betragVorschlag: 69.37,
+      schichtInfo: { baustelle: "Fulda Hbf", datum: D } });
+    await essai("anfrage1", async () => (await kraftstoffRepository.einreichen(neueAnfrage())).status);
+    await essai("anfrage2_gleicheSchicht", async () => (await kraftstoffRepository.einreichen(neueAnfrage())).status);
+    const st1 = await sGet(FUELREQ_KEY, {});
+    say("repo.anfragenImKV", (st1.anfragen || []).length);
+    const a1 = (st1.anfragen || [])[0];
+    await essai("annehmen", async () => (await kraftstoffRepository.annehmen({ anfrageId: a1.id,
+      betragFreigegeben: 69.37, notiz: "ok", bearbeiter: "Kraftstoff" })).status);
+    await essai("annehmen_zweimal", async () => (await kraftstoffRepository.annehmen({ anfrageId: a1.id,
+      betragFreigegeben: 69.37, notiz: "nochmal", bearbeiter: "Kraftstoff" })).status);
+    await essai("ablehnen_nachAnnahme", () => kraftstoffRepository.ablehnen({ anfrageId: a1.id,
+      grund: "doch nicht", bearbeiter: "Kraftstoff" }));
+    const st2 = await sGet(FUELREQ_KEY, {});
+    const tx = (st2.transaktionen || [])[0];
+    say("repo.transaktion", tx ? `${tx.betrag} EUR · Status ${(st2.anfragen || [])[0].status}` : "keine");
+    // le ticket revient PLUS BAS que l'avance : c'est la dette
+    await essai("belegEinreichen", async () => (await kraftstoffRepository.belegEinreichen({
+      maId: "m1", transaktionId: tx && tx.id, dateiId: "d-77", belegBetrag: 45,
+      ocrBetrag: 45, kmStand: 40560 })).status);
+    const st2b = await sGet(FUELREQ_KEY, {});
+    const bl = (st2b.belege || [])[0];
+    say("repo.beleg", bl ? `belegt ${bl.belegBetrag} EUR gegen ${bl.betragGesendet} EUR gesendet · ${bl.status}` : "keiner");
+    await essai("belegPruefen", async () => {
+      await kraftstoffRepository.belegPruefen({ belegId: bl.id, betragFinal: 45, bearbeiter: "Kraftstoff" });
+      const st = await sGet(FUELREQ_KEY, {});
+      return `Saldo ${saldoAus((st.bewegungen || []).filter((b) => b.maId === "m1"))} EUR`; });
+    await essai("belegPruefen_zweimal", () => kraftstoffRepository.belegPruefen(
+      { belegId: bl.id, betragFinal: 30, bearbeiter: "Kraftstoff" }));
+    await essai("belegverlust_ohneRecht", () => kraftstoffRepository.belegverlustErfassen(
+      { transaktionId: tx && tx.id, grund: "verloren" }, "Anna", "mitarbeiter"));
+    await essai("belegverlust_1", () => kraftstoffRepository.belegverlustErfassen(
+      { transaktionId: tx && tx.id, grund: "im Auto verloren" }, "Kraftstoff-Manager", "kraftstoff"));
+    await essai("lohnabzug_vorschlagen", async () => (await kraftstoffRepository.lohnabzugVorschlagen(
+      { maId: "m1", maName: "Anna", monat: "2026-08", bearbeiter: "Kraftstoff", grund: "Beleg fehlt" })).status);
+    await essai("lohnabzug_zweiterVorschlag", () => kraftstoffRepository.lohnabzugVorschlagen(
+      { maId: "m1", maName: "Anna", monat: "2026-08", bearbeiter: "Kraftstoff", grund: "nochmal" }));
+    const abz = (await kraftstoffRepository.lohnabzuege("2026-08"))[0];
+    say("repo.lohnabzug", abz ? `${abz.betrag} EUR · ${abz.status}` : "keiner");
+    await essai("lohnabzug_bestaetigen", async () => {
+      const r = await kraftstoffRepository.lohnabzugBestaetigen({ id: abz.id, bearbeiter: "Lohn", monat: "2026-08" });
+      return `Saldo ${r.saldo} EUR`; });
+    await essai("lohnabzug_ZWEIMAL_bestaetigen", () => kraftstoffRepository.lohnabzugBestaetigen(
+      { id: abz.id, bearbeiter: "Lohn", monat: "2026-08" }));
+    await essai("lohnabzug_danach_ablehnen", () => kraftstoffRepository.lohnabzugAblehnen(
+      { id: abz.id, grund: "Irrtum", bearbeiter: "Lohn" }));
+    const st3 = await sGet(FUELREQ_KEY, {});
+    say("repo.bewegungen", (st3.bewegungen || []).map((b) => `${b.grund} ${b.betrag} EUR`));
+    say("repo.saldoEnde", saldoAus((st3.bewegungen || []).filter((b) => b.maId === "m1")));
 
     // ---------- 13. L'APP AUTOUR ----------
-    const week = bauWoche({ baustelle: "Kaiserslautern Hbf", tage: [1],
+    const wk = bauWoche({ baustelle: "Kaiserslautern Hbf", tage: [1],
       leute: [{ funktion: "150 SA", gemeldet: "Anna" }, { funktion: "150 SA", gemeldet: "Bertan" },
         { funktion: "100 SI", gemeldet: "Carlos" }] });
     const TS = "2026-08-09T10:00:00.000Z";
     const conf2 = { KW33_Anna: { schichten: { "b0:t1:p0": { st: "bestaetigt", ts: TS } } },
       KW33_Bertan: { schichten: { "b0:t1:p1": { st: "bestaetigt", ts: TS } } },
       KW33_Carlos: { schichten: { "b0:t1:p2": { st: "bestaetigt", ts: TS } } } };
-    const r = await radiographie(week, { conf2, unterkuenfte: U });
+    const r = await radiographie(wk, { conf2, fahrzeuge: [{ ...FZ, status: "aktiv", tuevBis: "2027-05-31" }] });
     for (const k of ["einsatzplanung", "lohn", "bestaetigung", "durchfuehrung", "ln", "rechnung",
       "projekte", "statistik", "statistikDetail", "material", "materialQr", "fahrgemeinschaft",
       "fuhrpark", "abschluss", "chat", "sync", "ruhig"]) say("app." + k, r[k]);
@@ -242,11 +329,12 @@ describe("G05", () => {
     say("dispo", r.dispo);
 
     // ---------- 14. LES DROITS ----------
-    say("recht.unterkunft", rechte("unterkunft"));
-    say("recht.statistik", rechte("statistik"));
-    say("recht.kosten", rechte("kosten"));
+    say("recht.kraftstoff", rechte("kraftstoff"));
+    say("recht.lohn", rechte("lohn"));
+    say("recht.plan", rechte("plan"));
 
-    console.log("###G05###\n" + L.join("\n") + "\n###END###");
-    expect(auf.teile.length).toBe(2);
+    console.log("###G06###\n" + L.join("\n") + "\n###END###");
+    expect(vor).toBeGreaterThan(0);
+    expect(km).toBe(470);
   });
 });

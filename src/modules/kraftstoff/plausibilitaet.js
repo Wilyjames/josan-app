@@ -101,6 +101,54 @@ export function plausibilitaet(anfrage, umfeld = {}, regeln = null) {
   return { anfrageId: a.id, stufe, punkte, hoch, mittel };
 }
 
+// ------------------------------------------------------------
+//  AUDIT G06 — LES RÈGLES ÉTAIENT ÉCRITES, PERSONNE NE LES NOURRISSAIT.
+//
+//  `plausibilitaet` juge sur huit points. Cinq d'entre eux lisaient des
+//  champs — `schonBezahltKm`, `belegSchonVerwendet`, `fgAnfragen`,
+//  `fgFahrzeuge`, `schichtBestaetigt` — que l'écran allait chercher SUR
+//  L'ANFRAGE elle-même, et qu'aucun repository n'écrit jamais. Trois
+//  règles vivaient donc dans les tests et jamais dans l'app : deux
+//  demandes pour la même Schicht ne déclenchaient rien, un ticket
+//  recyclé non plus.
+//
+//  Cette fonction répond à ce que le module SAIT vraiment, à partir de la
+//  liste complète des Anfragen du Leitstand. Ce qu'il ne sait pas — la
+//  confirmation de la Schicht, le nombre de véhicules d'une
+//  Fahrgemeinschaft — reste absent : une donnée manquante ne doit
+//  produire aucun soupçon, c'est la règle du module.
+// ------------------------------------------------------------
+export function plausiUmfeldAus(anfrage, alleAnfragen = [], extra = {}) {
+  const a = anfrage || {};
+  const andere = (alleAnfragen || []).filter((x) => x && x.id !== a.id
+    && x.status !== "abgelehnt");
+
+  // ⑦ la MÊME Schicht déjà financée pour quelqu'un qui l'a déjà touchée.
+  const schonBezahltKm = !!(clean(a.schichtId) && andere.some((x) =>
+    clean(x.schichtId) === clean(a.schichtId) && norm(x.maId || x.name) === norm(a.maId || a.name)
+    && ["angenommen", "ausgezahlt", "beleg_erhalten", "abgeschlossen"].includes(x.status)));
+
+  // ⑧ le MÊME fichier de ticket rattaché à une autre demande.
+  const meineDateien = new Set([
+    ...(a.beleg && a.beleg.dateiId ? [a.beleg.dateiId] : []),
+    ...((a.beleg && a.beleg.dateiIds) || []),
+  ].filter(Boolean));
+  const belegSchonVerwendet = meineDateien.size > 0 && andere.some((x) => {
+    const b = x.beleg || {};
+    const ids = [b.dateiId, ...(b.dateiIds || [])].filter(Boolean);
+    return ids.some((id) => meineDateien.has(id));
+  });
+
+  // ⑥ plusieurs demandes rattachées à la MÊME Fahrgemeinschaft.
+  const fgId = clean(a.fgId || (a.schichtInfo && a.schichtInfo.fgId));
+  const fgAnfragen = fgId
+    ? 1 + andere.filter((x) => clean(x.fgId || (x.schichtInfo && x.schichtInfo.fgId)) === fgId).length
+    : 0;
+
+  return { schonBezahltKm, belegSchonVerwendet,
+    ...(fgAnfragen > 0 ? { fgAnfragen } : {}), ...extra };
+}
+
 export const PLAUSI_WORT = {
   plausibel: "Plausibel", pruefung: "Prüfung empfohlen",
   ungewoehnlich: "Ungewöhnlich", kritisch: "Kritisch",

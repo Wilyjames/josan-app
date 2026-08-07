@@ -11,7 +11,7 @@ import { tt } from "../../../i18n.js";
 import { euro, clean, tsLabel } from "../../../lib/format.js";
 import { statusInfo, leitstandSortiert, routenPunkte } from "../logic.js";
 // §4.3 — le score de plausibilité, le traitement groupé et la prévision.
-import { plausibilitaet, PLAUSI_WORT, gruppierbar, kraftstoffPrognose } from "../plausibilitaet.js";
+import { plausibilitaet, plausiUmfeldAus, PLAUSI_WORT, gruppierbar, kraftstoffPrognose } from "../plausibilitaet.js";
 import DateiLink from "./DateiLink.jsx";
 
 function fahrzeugLabel(a, fahrzeuge) {
@@ -20,7 +20,7 @@ function fahrzeugLabel(a, fahrzeuge) {
   return f ? `${typ} · ${f.kennzeichen}${f.name ? " · " + f.name : ""}` : typ;
 }
 
-function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast }) {
+function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = [] }) {
   const st = statusInfo(a.status);
   const offen = a.status === "eingereicht";
   const [modus, setModus] = useState(null); // null | 'annehmen' | 'ablehnen'
@@ -64,13 +64,16 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast }) {
   // §4.3 — LE PLAUSIBILITÄTS-SCORE, sur la carte où la décision se prend.
   // Il ne refuse rien : il dit où regarder d'abord, et chaque point porte
   // son motif. Ce qui n'est pas fourni ne produit aucun soupçon.
+  // AUDIT G06 : les cinq derniers points lisaient des champs que rien
+  // n'ecrit — les regles ne se declenchaient jamais. Ce que le module
+  // SAIT se calcule desormais depuis la liste complete des Anfragen.
   const plausi = plausibilitaet(a, {
-    belegBetrag: a.belegBetrag, belegDatum: a.belegDatum,
+    belegBetrag: a.belegBetrag ?? (a.beleg && a.beleg.belegBetrag),
+    belegDatum: a.belegDatum ?? (a.beleg && a.beleg.createdAt),
     schichtDatum: (a.schichtInfo && a.schichtInfo.datum) || "",
     fahrzeugKraftstoff: ((fahrzeuge || []).find((f) => f.id === a.fahrzeugId) || {}).kraftstoff,
-    schichtBestaetigt: a.schichtBestaetigt,
-    fgFahrzeuge: a.fgFahrzeuge, fgAnfragen: a.fgAnfragen,
-    schonBezahltKm: a.schonBezahltKm, belegSchonVerwendet: a.belegSchonVerwendet });
+    ...plausiUmfeldAus(a, alleAnfragen, {
+      schichtBestaetigt: a.schichtBestaetigt, fgFahrzeuge: a.fgFahrzeuge }) });
 
   return (
     <div className={"kf-item " + st.farbe}>
@@ -248,7 +251,7 @@ export default function LeitstandAnfragen({ lt, fahrzeuge, toast }) {
       {!lt.laedt && !sortiert.length && <div className="hint">{tt("Keine Kraftstoff-Anfragen.")}</div>}
       <div className="kf-liste">
         {sortiert.map((a) => (
-          <AnfrageKarte key={a.id} a={a} fahrzeuge={fahrzeuge}
+          <AnfrageKarte key={a.id} a={a} fahrzeuge={fahrzeuge} alleAnfragen={sortiert}
             annehmen={lt.annehmen} ablehnen={lt.ablehnen} toast={toast} />
         ))}
       </div>
