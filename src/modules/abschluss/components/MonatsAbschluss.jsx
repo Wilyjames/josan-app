@@ -13,6 +13,7 @@ import { queryClient } from "../../../data/queryClient.js";
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
 import { C } from "../../../styles.js";
+import { rechteDienst } from "../../../lib/dienste.js";
 import { abschlussRepository } from "../repository.js";
 import { schnappschuss, abweichungZumSchnappschuss } from "../logic.js";
 
@@ -36,7 +37,9 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
   const [grund, setGrund] = useState("");
   const [oeffnenOffen, setOeffnenOffen] = useState(false);
 
-  const darfSchliessen = ["master", "chefin", "lohn"].includes(drole || "");
+  // §14.2 — fermer un mois est un droit comme un autre : il se lit et se
+  // regle dans la matrice, il ne se recopie pas dans un composant.
+  const darfSchliessen = rechteDienst.darf("abschluss", drole || "");
 
   // TanStack Query plutôt qu'un useEffect + setState : c'est le mécanisme de
   // la maison pour lire, et il ne déclenche pas de rendu en cascade.

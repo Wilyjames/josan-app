@@ -170,10 +170,34 @@ export const FUHRPARK_SCHREIBT = ["master", "chefin", "fuhrpark"];
 //   · une surcharge vide ou illisible retombe sur la règle standard, jamais
 //     sur « personne ne peut écrire ».
 // ============================================================
+// §14.2 (permissionService) — LE MODELE DE DROITS TENAIT EN TROIS DOMAINES,
+// et tout le reste vivait en listes ecrites en dur AU MILIEU DES ECRANS :
+// ["master","chefin","einsatzleiter"] dans le board Unbestaetigt,
+// ["master","chefin","einsatzleiter","teamleiter"] dans la Durchfuehrung,
+// ["master","chefin"] dans les Projekte, ["master","chefin","lohn"] dans le
+// Monatsabschluss, un `rolle !== "kraftstoff"` dans un repository. Personne
+// ne pouvait lire la matrice des droits a un seul endroit, et personne ne
+// pouvait la regler — alors que le Wortlaut le demande pour le plan.
+// Les domaines rejoignent donc la meme table : lisible, et reglable pareil.
 export const SCHREIB_BEREICHE = {
   plan:     { label: "Einsatztabelle", standard: DISPO_PLAN_SCHREIBT },
   material: { label: "Material", standard: MATERIAL_SCHREIBT },
   fuhrpark: { label: "Fuhrpark", standard: FUHRPARK_SCHREIBT },
+  // qui inscrit une reponse A LA PLACE du Mitarbeiter (board Unbestaetigt,
+  // retours WhatsApp) — le Mitarbeiter, lui, repond toujours pour lui-meme
+  bestaetigung: { label: "Bestätigungen (stellvertretend)", standard: ["master", "chefin", "einsatzleiter"] },
+  // le constat d apres la Schicht : il commande la paie
+  durchfuehrung: { label: "Durchführung", standard: ["master", "chefin", "einsatzleiter", "teamleiter"] },
+  // §9.3 : « nur die Geschaeftsfuehrung entscheidet ueber einen Nachtrag »
+  nachtrag: { label: "Nachträge einreichen", standard: ["master", "chefin", "teamleiter", "projektmanager"] },
+  nachtrag_entscheiden: { label: "Nachträge entscheiden", standard: ["master", "chefin"] },
+  // fermer / rouvrir un mois — la photo qui arrete les chiffres
+  abschluss: { label: "Monatsabschluss", standard: ["master", "chefin", "lohn"] },
+  kraftstoff: { label: "Kraftstoff", standard: ["master", "kraftstoff"] },
+  unterkunft: { label: "Unterkunft", standard: ["master", "chefin", "einsatzleiter", "verwaltung"] },
+  fahrgemeinschaft: { label: "Fahrgemeinschaften", standard: ["master", "chefin", "einsatzleiter", "fuhrpark"] },
+  kosten: { label: "Kosten-Zuordnung", standard: ["master", "chefin", "statistiker"] },
+  entscheidung: { label: "Entscheidungen umsetzen", standard: ["master", "chefin", "teamleiter"] },
 };
 /** Profils autorisés à MODIFIER les droits d'écriture (Wortlaut). */
 export const DARF_RECHTE_AENDERN = ["master", "chefin", "teamleiter"];

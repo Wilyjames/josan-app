@@ -1,0 +1,291 @@
+// ============================================================
+//  §14.1 — LES DIX ACTES NOMMÉS PAR LE CONCEPT.
+//
+//  « schichtAendern · schichtBestaetigen · durchfuehrungAbschliessen ·
+//    fahrgemeinschaftBestaetigen · tankAnfrageEinreichen · materialAusgeben ·
+//    unterkunftZuordnen · nachtragEinreichen · kostenZuordnen ·
+//    entscheidungUmsetzen »
+//
+//  `schichtBestaetigen` et ses voisines vivent dans le module pilote
+//  (modules/bestaetigung/befehle.js). Les neuf autres sont ici, au même
+//  endroit, parce que c'est ce qu'apporte le §14.1 : l'inventaire des
+//  actes du métier se lit d'un seul coup d'œil, avec pour chacun QUI a le
+//  droit, ce que le métier interdit, ce que l'acte entraîne, et ce qu'il
+//  faut rafraîchir.
+//
+//  CE QUE CES NEUF COMMANDES CHANGENT CONCRÈTEMENT : le droit d'agir
+//  n'est plus une liste de profils recopiée au milieu d'un JSX — il vient
+//  de la matrice (roles.js), donc il se lit et se règle. Et les clés à
+//  rafraîchir sont ciblées (§14.4), déclarées à côté de l'acte plutôt
+//  qu'oubliées dans un composant.
+//
+//  Ce que les commandes NE refont PAS : la trace et les cloches. Elles
+//  sont écrites par les repositories, au point de passage unique de chaque
+//  magasin, à l'instant exact de l'écriture. Les dupliquer ici donnerait
+//  deux lignes de Verlauf et deux cloches pour un seul fait. Chaque étape
+//  le dit, avec sa raison — c'est la règle du §14.1 : « rien à faire » se
+//  déclare, il ne se devine pas.
+// ============================================================
+import { befehlDefinieren, OHNE } from "./befehle.js";
+import { clean } from "./format.js";
+import { durchfuehrungRepository, korrekturKontext } from "../modules/durchfuehrung/repository.js";
+import { fahrgemeinschaftenRepository } from "../modules/fahrgemeinschaft/repository.js";
+import { kraftstoffRepository } from "../modules/kraftstoff/repository.js";
+import { materialRepository } from "../modules/material/repository.js";
+import { unterkunftRepository } from "../modules/unterkunft/repository.js";
+import { projekteRepository } from "../modules/projekte/repository.js";
+import { nachtragUebergangFehler } from "../modules/projekte/nachtrag.js";
+import { statistikRepository } from "../modules/statistik/repository.js";
+import { entscheidungRepository } from "../modules/statistik/entscheidungen.js";
+
+// ------------------------------------------------------------
+//  ① schichtAendern — le plan lui-même
+// ------------------------------------------------------------
+/** L'écriture d'une semaine reste celle de l'hôte legacy (`writeWeek`) :
+ *  c'est un seul objet KV, écrit d'un bloc. La commande apporte ce qui
+ *  manquait autour — le droit, et le fait qu'une modification RÉVEILLE les
+ *  confirmations : §3.4, une Schicht qui bouge se re-confirme. */
+export const schichtAendern = befehlDefinieren("schichtAendern", {
+  bereich: "plan",
+  titel: "Einsatztabelle ändern",
+  rechte: ({ drole, overrides }, rechte) => rechte.fehler("plan", drole, overrides),
+  pruefen: ({ week, schreiben }) => {
+    if (!week || !week.tag) return "Woche fehlt";
+    if (typeof schreiben !== "function") return "kein Schreibvorgang übergeben";
+    return null;
+  },
+  schreiben: ({ schreiben, week }) => schreiben(week),
+  // §3.4 : le vrai effet d'un changement de plan, celui qu'on oublie.
+  auswirkungen: ({ week }) => [
+    { was: "bestaetigung_neu_zu_pruefen", tag: week.tag,
+      text: "Geänderte Schichten müssen neu bestätigt werden (Datum, Uhrzeit, Ort, Funktion)" },
+  ],
+  verlauf: OHNE("la semaine est tracée par l'hôte legacy, qui connaît l'avant et l'après du bloc"),
+  meldungen: OHNE("l'envoi du plan est un geste à part, décidé par la Disposition"),
+  invalidieren: ({ week }) => [["bestaetigung", week.tag], ["unbestaetigt", week.tag]],
+});
+
+// ------------------------------------------------------------
+//  ② durchfuehrungAbschliessen — le constat d'après la Schicht
+// ------------------------------------------------------------
+export const durchfuehrungAbschliessen = befehlDefinieren("durchfuehrungAbschliessen", {
+  bereich: "durchfuehrung",
+  titel: "Durchführung feststellen",
+  rechte: ({ drole }, rechte) => rechte.fehler("durchfuehrung", drole),
+  // §5.2 — le mois clos exige un motif ; la règle vit dans le repository
+  // (elle doit tenir quel que soit l'appelant), on la consulte ici pour
+  // refuser AVANT d'écrire plutôt qu'après.
+  pruefen: async ({ schichtDatum, drole, notiz, grundId }) => {
+    const k = await korrekturKontext({ schichtDatum, rolle: drole, notiz, grundId });
+    return k && !k.erlaubt ? k.fehler.join(" · ") : null;
+  },
+  schreiben: (ctx) => durchfuehrungRepository.setzen({ ...ctx, rolle: ctx.drole }),
+  auswirkungen: async ({ status, schichtDatum, drole, notiz, grundId }) => {
+    const k = await korrekturKontext({ schichtDatum, rolle: drole, notiz, grundId });
+    return [
+      { was: "lohn", text: status === "nicht_durchgefuehrt"
+        ? "Die Schicht wird nicht vergütet" : "Die Schicht zählt für den Lohn" },
+      ...(k ? [{ was: "korrektur", art: k.art, text: k.hinweis || k.wort }] : []),
+    ];
+  },
+  verlauf: OHNE("écrit par le repository — y compris la correction d'un mois clos, sous son nom"),
+  meldungen: OHNE("le repository prévient le Mitarbeiter : ça touche sa paie"),
+  invalidieren: ({ tag }) => [["durchfuehrung"], ["notation"], ["bestaetigung", tag || "?"]],
+});
+
+// ------------------------------------------------------------
+//  ③ fahrgemeinschaftBestaetigen
+// ------------------------------------------------------------
+export const fahrgemeinschaftBestaetigen = befehlDefinieren("fahrgemeinschaftBestaetigen", {
+  bereich: "fahrgemeinschaft",
+  titel: "Fahrgemeinschaft bestätigen",
+  rechte: ({ drole }, rechte) => rechte.fehler("fahrgemeinschaft", drole),
+  pruefen: ({ vorschlag }) => (!vorschlag ? "Vorschlag fehlt" : null),
+  schreiben: ({ vorschlag, akteur }) => fahrgemeinschaftenRepository.bestaetigen(vorschlag, akteur),
+  auswirkungen: ({ vorschlag }) => [
+    { was: "kraftstoff", text: "Weniger Einzelfahrten — die Tank-Anfragen des Tages ändern sich" },
+    ...(vorschlag && vorschlag.baustelle
+      ? [{ was: "baustelle", wert: vorschlag.baustelle }] : []),
+  ],
+  verlauf: OHNE("écrit par le repository, avec le groupe et son conducteur"),
+  meldungen: OHNE("le repository prévient les passagers et le conducteur"),
+  invalidieren: () => [["fahrgemeinschaft"], ["kraftstoff"]],
+});
+
+// ------------------------------------------------------------
+//  ④ tankAnfrageEinreichen
+// ------------------------------------------------------------
+export const tankAnfrageEinreichen = befehlDefinieren("tankAnfrageEinreichen", {
+  bereich: "kraftstoff",
+  titel: "Kraftstoff-Anfrage einreichen",
+  // Ici le demandeur est le MITARBEITER : il demande pour lui-même. Le
+  // domaine « kraftstoff » gouverne qui TRAITE, pas qui demande.
+  rechte: OHNE("le Mitarbeiter demande pour lui-même ; c'est le traitement qui est réservé"),
+  pruefen: ({ anfrage }) => {
+    if (!anfrage) return "Anfrage fehlt";
+    if (!clean(anfrage.maId) && !clean(anfrage.maName)) return "Mitarbeiter fehlt";
+    return null;
+  },
+  schreiben: ({ anfrage }) => kraftstoffRepository.einreichen(anfrage),
+  auswirkungen: () => [
+    { was: "warteschlange", text: "Die Anfrage wartet auf den Kraftstoff-Manager" },
+  ],
+  verlauf: OHNE("écrit par le repository, avec le montant proposé et le trajet"),
+  meldungen: OHNE("le repository alerte le Kraftstoff-Manager"),
+  invalidieren: () => [["kraftstoff"]],
+});
+
+// ------------------------------------------------------------
+//  ⑤ materialAusgeben
+// ------------------------------------------------------------
+export const materialAusgeben = befehlDefinieren("materialAusgeben", {
+  bereich: "material",
+  titel: "Material ausgeben",
+  rechte: ({ drole, overrides }, rechte) => rechte.fehler("material", drole, overrides),
+  pruefen: ({ buchung }) => {
+    if (!buchung) return "Buchung fehlt";
+    if (!clean(buchung.artikelId)) return "Artikel fehlt";
+    if (!(+buchung.menge > 0)) return "Menge muss größer als 0 sein";
+    return null;
+  },
+  schreiben: ({ buchung }) => materialRepository.bewegungBuchen(buchung),
+  auswirkungen: ({ buchung }) => [
+    { was: "bestand", artikelId: buchung.artikelId, menge: +buchung.menge || 0,
+      text: "Der Bestand des Artikels ändert sich" },
+    { was: "quittung", text: "Der Mitarbeiter muss den Empfang bestätigen" },
+  ],
+  verlauf: OHNE("écrit par le repository, avec la provenance et le destinataire"),
+  meldungen: OHNE("le repository demande l'accusé de réception au Mitarbeiter"),
+  invalidieren: () => [["material"]],
+});
+
+// ------------------------------------------------------------
+//  ⑥ unterkunftZuordnen
+// ------------------------------------------------------------
+export const unterkunftZuordnen = befehlDefinieren("unterkunftZuordnen", {
+  bereich: "unterkunft",
+  titel: "Unterkunft zuordnen",
+  rechte: ({ drole }, rechte) => rechte.fehler("unterkunft", drole),
+  pruefen: ({ unterkunftId, belegung }) => {
+    if (!unterkunftId) return "Unterkunft fehlt";
+    if (!belegung || (!clean(belegung.maId) && !clean(belegung.name))) return "Mitarbeiter fehlt";
+    if (!clean(belegung.von)) return "Startdatum fehlt";
+    return null;
+  },
+  schreiben: ({ unterkunftId, belegung, akteur }) =>
+    unterkunftRepository.belegen(unterkunftId, belegung, akteur),
+  auswirkungen: () => [
+    { was: "kosten", text: "Die Übernachtungskosten laufen ab dem Startdatum" },
+    { was: "kapazitaet", text: "Ein Platz weniger in dieser Unterkunft" },
+  ],
+  verlauf: OHNE("écrit par le repository, avec la période et l'occupant"),
+  meldungen: OHNE("le repository prévient le Mitarbeiter de son logement"),
+  invalidieren: () => [["unterkunft"]],
+});
+
+// ------------------------------------------------------------
+//  ⑦ nachtragEinreichen
+// ------------------------------------------------------------
+export const nachtragEinreichen = befehlDefinieren("nachtragEinreichen", {
+  bereich: "nachtrag",
+  titel: "Nachtrag durch den Kreislauf bewegen",
+  rechte: ({ drole, status }, rechte) => {
+    // §9.3 : décider (genehmigt/abgelehnt) est réservé à la Geschäftsführung ;
+    // faire avancer le dossier ne l'est pas.
+    if (status === "genehmigt" || status === "abgelehnt")
+      return rechte.fehler("nachtrag_entscheiden", drole);
+    return rechte.fehler("nachtrag", drole);
+  },
+  pruefen: ({ nachtrag, status, drole }, ) => {
+    if (!nachtrag || !nachtrag.id) return "Nachtrag fehlt";
+    return nachtragUebergangFehler(nachtrag.status, status,
+      { istGf: ["master", "chefin"].includes(drole) });
+  },
+  schreiben: ({ nachtrag, status, akteur, notiz, drole }) =>
+    projekteRepository.nachtragStatus(nachtrag.id, status, akteur, notiz || "",
+      { istGf: ["master", "chefin"].includes(drole) }),
+  // §9.3 : « Erlös seulement si genehmigt » — l'impact le dit à voix haute.
+  auswirkungen: ({ status, nachtrag }) => [
+    { was: "erloes",
+      betrag: status === "genehmigt" || status === "abgerechnet" ? (+nachtrag.betrag || 0) : 0,
+      text: status === "genehmigt" || status === "abgerechnet"
+        ? "Der Betrag zählt jetzt als Erlös"
+        : "Solange der Kunde nicht zugestimmt hat, ist das eine Forderung — kein Erlös" },
+  ],
+  verlauf: OHNE("écrit par le repository, avec l'ancien et le nouveau statut"),
+  meldungen: OHNE("le repository sonne : eingereicht → la GF ; décidé → le Projektmanager"),
+  invalidieren: () => [["projekte"], ["statistik"]],
+});
+
+// ------------------------------------------------------------
+//  ⑧ kostenZuordnen
+// ------------------------------------------------------------
+export const kostenZuordnen = befehlDefinieren("kostenZuordnen", {
+  bereich: "kosten",
+  titel: "Kosten einer Baustelle zuordnen",
+  rechte: ({ drole }, rechte) => rechte.fehler("kosten", drole),
+  pruefen: ({ kostenId, status }) => {
+    if (!kostenId) return "Kostenposition fehlt";
+    if (!clean(status)) return "Status fehlt";
+    return null;
+  },
+  schreiben: ({ kostenId, status, baustelle, akteur }) =>
+    statistikRepository.zuordnungSetzen({ kostenId, status, baustelle, akteur }),
+  auswirkungen: ({ baustelle }) => [
+    { was: "rentabilitaet", baustelle: baustelle || null,
+      text: baustelle ? `Die Rentabilität von ${baustelle} ändert sich`
+        : "Die Position verlässt die Rentabilität dieser Baustelle" },
+  ],
+  verlauf: OHNE("écrit par le repository, avec l'affectation avant/après"),
+  meldungen: OHNE("aucune : une affectation de coût n'attend personne"),
+  invalidieren: () => [["statistik"]],
+});
+
+// ------------------------------------------------------------
+//  ⑨ entscheidungUmsetzen
+// ------------------------------------------------------------
+export const entscheidungUmsetzen = befehlDefinieren("entscheidungUmsetzen", {
+  bereich: "entscheidung",
+  titel: "Entscheidung im Zyklus bewegen",
+  rechte: ({ drole }, rechte) => rechte.fehler("entscheidung", drole),
+  pruefen: ({ id, status }) => {
+    if (!id) return "Entscheidung fehlt";
+    if (!clean(status)) return "Status fehlt";
+    // §K : la mesure du résultat n'est pas un statut qu'on pose.
+    if (status === "Wirkung bestätigt" || status === "Ohne Wirkung")
+      return "Die Wirkung wird GEMESSEN (erreichter Betrag erfassen) — nicht per Status gesetzt.";
+    return null;
+  },
+  schreiben: ({ id, status, akteur, notiz }) =>
+    entscheidungRepository.statusSetzen(id, status, akteur, notiz),
+  auswirkungen: ({ status }) => [
+    { was: "zyklus", status,
+      text: status === "Umgesetzt"
+        ? "Jetzt zählt nur noch, was gemessen wird — der erreichte Betrag"
+        : "Der Vorschlag bleibt offen, solange niemand ihn misst" },
+  ],
+  verlauf: OHNE("écrit par le repository, avec chaque pas du cycle"),
+  meldungen: OHNE("la cloche part à la proposition, pas à chaque changement de statut"),
+  invalidieren: () => [["statistik"]],
+});
+
+// ------------------------------------------------------------
+//  Un Vorschlag de Fahrgemeinschaft rejeté reste une décision : on le
+//  garde à portée du même inventaire.
+// ------------------------------------------------------------
+export const fahrgemeinschaftAblehnen = befehlDefinieren("fahrgemeinschaftAblehnen", {
+  bereich: "fahrgemeinschaft",
+  titel: "Fahrgemeinschafts-Vorschlag ablehnen",
+  rechte: ({ drole }, rechte) => rechte.fehler("fahrgemeinschaft", drole),
+  pruefen: ({ vorschlag, grund }) => {
+    if (!vorschlag) return "Vorschlag fehlt";
+    if (!clean(grund)) return "Ablehnungsgrund ist Pflicht — sonst wird derselbe Vorschlag morgen wieder gemacht";
+    return null;
+  },
+  schreiben: ({ vorschlag, grund, akteur }) =>
+    fahrgemeinschaftenRepository.ablehnen(vorschlag, grund, akteur),
+  auswirkungen: OHNE("un refus ne change rien au monde — c'est justement son objet"),
+  verlauf: OHNE("écrit par le repository, avec le motif"),
+  meldungen: OHNE("aucune : personne n'attendait ce covoiturage"),
+  invalidieren: () => [["fahrgemeinschaft"]],
+});

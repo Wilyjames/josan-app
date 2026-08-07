@@ -10,6 +10,7 @@ import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
 import { monthKey } from "../../../lib/dates.js";
 import { unterkunftRepository } from "../repository.js";
+import { unterkunftZuordnen } from "../../../lib/befehle.metier.js";
 import { belegungAm, auslastungAm, kostenJeKopf, zahlungsStand,
   unterkunftStatus, UNTERKUNFT_STATUS, UNTERKUNFT_TYPEN, kapazitaetsBilanz } from "../logic.js";
 
@@ -20,7 +21,8 @@ const FORM_LEER = { name: "", typ: "", adresse: "", baustelle: "", entfernungKm:
 const STATUS_FARBE = { Aktiv: "green", Voll: "blue", "Nicht verfügbar": "amber", Beendet: "red" };
 
 export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
-  mitarbeiter = [], baustellen = [], baustellenAdr = {}, toast, akteur = "Verwaltung" }) {
+  mitarbeiter = [], baustellen = [], baustellenAdr = {}, toast, akteur = "Verwaltung",
+  drole = "verwaltung" }) {
   // Wortlaut 47.6 : la distance se CALCULE (géocodage + route) — le champ
   // reste éditable, le calcul est une offre, pas une vérité imposée.
   const kmBerechnen = async (adresse, baustelle) => {
@@ -47,10 +49,12 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
       // Wortlaut 45 : le nom s'écrit LIBREMENT — s'il correspond à un
       // Mitarbeiter connu, on garde aussi son id (la 🏠 du plan matche par id OU nom).
       const ma = mitarbeiter.find((m) => m.name === beleg.wer);
-      await unterkunftRepository.belegen(beleg.unterkunftId,
-        { maId: (ma && ma.id) || null, name: beleg.wer, von: beleg.von, bis: beleg.bis || "" }, akteur);
+      const { auswirkungen } = await unterkunftZuordnen({
+        unterkunftId: beleg.unterkunftId, akteur, drole,
+        belegung: { maId: (ma && ma.id) || null, name: beleg.wer, von: beleg.von, bis: beleg.bis || "" } });
       setBeleg(null);
-      toast && toast(tt("Belegt ✓"));
+      const k = auswirkungen.find((a) => a.was === "kosten");
+      toast && toast(tt("Belegt ✓") + (k ? " · " + tt(k.text) : ""));
     } catch (e) { toast && toast(e.message, "err"); }
   };
   const periodeSetzen = async (u, b, feld, wert) => {

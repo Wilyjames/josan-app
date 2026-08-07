@@ -24,6 +24,8 @@ import {
 // §9.3 : le chemin des statuts et la vue d'ensemble vivent ici — une seule
 // source pour l'écran et le repository.
 import { NACHTRAG_UEBERGANG, nachtragUebersicht, forecast, nachtragErkennen } from "../nachtrag.js";
+import { rechteDienst } from "../../../lib/dienste.js";
+import { nachtragEinreichen } from "../../../lib/befehle.metier.js";
 
 const CODES = FUNKTIONEN.map(fnCode);
 const STATUS_FARBE = { erfasst: "slate", pruefung: "amber", eingereicht: "amber", genehmigt: "green", abgelehnt: "red", abgerechnet: "blue" };
@@ -44,10 +46,12 @@ function BudgetBalken({ stand }) {
 export default function ProjekteBereich({ data, drole, toast }) {
   const weeks = useMemo(() => (data && data.weeks) || [], [data]);
   const akteur = drole === "master" ? "Administrator" : drole === "chefin" ? "Geschäftsführung" : "Projektmanager";
-  const darfSchreiben = ["master", "chefin", "teamleiter", "projektmanager"].includes(drole);
+  // §14.2 — deux droits distincts, tous deux dans la matrice : faire
+  // avancer un dossier, et TRANCHER (§9.3 : seule la Geschaeftsfuehrung).
+  const darfSchreiben = rechteDienst.darf("nachtrag", drole);
   // §9.3 : « nur die Geschäftsführung entscheidet über einen Nachtrag ».
   // Le Projektmanager prépare et soumet ; il n'accepte pas à la place du client.
-  const darfEntscheiden = ["master", "chefin"].includes(drole);
+  const darfEntscheiden = rechteDienst.darf("nachtrag_entscheiden", drole);
 
   const q = useQuery({ queryKey: PROJEKTE_QK, queryFn: async () => ({
     projekte: await projekteRepository.liste(),
@@ -157,11 +161,13 @@ export default function ProjekteBereich({ data, drole, toast }) {
     } catch (e) { toast && toast(e.message, "err"); }
   };
   const statusSetzen = async (n, status) => {
-    // §9.3 : le repository re-vérifie le circuit ET le profil — l'écran ne
-    // fait que proposer les pas possibles, il ne fait pas foi.
-    try { await projekteRepository.nachtragStatus(n.id, status, akteur, "", { istGf: darfEntscheiden });
-      toast && toast(tt("Gespeichert ✓")); }
-    catch (e) { toast && toast(e.message, "err"); }
+    // §14.1 : l'écran ne fait que proposer les pas possibles — la commande
+    // vérifie le droit, le circuit, et dit ce que le pas entraîne.
+    try {
+      const { auswirkungen } = await nachtragEinreichen({ nachtrag: n, status, akteur, drole });
+      const erloes = auswirkungen.find((a) => a.was === "erloes");
+      toast && toast(tt("Gespeichert ✓") + (erloes ? " · " + tt(erloes.text) : ""));
+    } catch (e) { toast && toast(e.message, "err"); }
   };
   const pdf = async (n) => {
     try {

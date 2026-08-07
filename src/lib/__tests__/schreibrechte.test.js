@@ -92,11 +92,25 @@ describe("qui a le droit de changer ces règles", () => {
       expect(DARF_RECHTE_AENDERN).not.toContain(d);
   });
 
+  // §14.2 (permissionService) : la matrice ne tenait qu'en TROIS domaines, et
+  // tout le reste vivait en listes de profils écrites en dur au milieu des
+  // écrans. Les domaines des commandes du §14.1 l'ont rejointe — donc ce banc
+  // vérifie la forme de CHAQUE domaine, pas une liste figée qui interdirait
+  // d'en ajouter un.
   it("les domaines réglables sont nommés et étiquetés", () => {
-    expect(Object.keys(SCHREIB_BEREICHE).sort()).toEqual(["fuhrpark", "material", "plan"]);
-    for (const b of Object.values(SCHREIB_BEREICHE)) {
-      expect(b.label).toBeTruthy();
-      expect(Array.isArray(b.standard)).toBe(true);
+    const namen = Object.keys(SCHREIB_BEREICHE);
+    // les trois d'origine restent, quoi qu'il arrive
+    for (const b of ["plan", "material", "fuhrpark"]) expect(namen).toContain(b);
+    // et les actes du §14.1 ont chacun leur domaine
+    for (const b of ["bestaetigung", "durchfuehrung", "nachtrag", "nachtrag_entscheiden",
+      "abschluss", "kraftstoff", "unterkunft", "fahrgemeinschaft", "kosten", "entscheidung"])
+      expect(namen, b).toContain(b);
+    for (const [name, b] of Object.entries(SCHREIB_BEREICHE)) {
+      expect(b.label, name).toBeTruthy();
+      expect(Array.isArray(b.standard), name).toBe(true);
+      // l'Administrator n'est jamais retirable — sinon un réglage malheureux
+      // verrouille l'app sans personne pour la déverrouiller.
+      expect(b.standard, name).toContain("master");
     }
   });
 });

@@ -17,6 +17,7 @@ import { DAYS_S, dayDate, dateLabel, berlinZeit } from "../../../lib/dates.js";
 import { praesenzVergleich, klaerungRepository } from "../../ln/klaerung.js";
 import { kontrolleRepository, kontrollKey, kontrollStatus } from "../kontrolle.js";
 import { verlaufAkteur } from "../../../lib/verlauf.js";
+import { rechteDienst } from "../../../lib/dienste.js";
 
 const STATUS_FARBE = {
   "noch nicht gemeldet": "red", "vom SAKRA gemeldet": "blue",
@@ -25,7 +26,8 @@ const STATUS_FARBE = {
 };
 
 export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {}, setAnwesen, setIst, toast }) {
-  const darf = ["master", "chefin", "einsatzleiter", "teamleiter"].includes(drole);
+  // §14.2 — meme matrice que la Durchfuehrung : une seule liste de profils.
+  const darf = rechteDienst.darf("durchfuehrung", drole);
   // Qui décide : l'acteur de session (Bloc 2) — nom + rôle vont dans la trace.
   const akteur = (verlaufAkteur() && verlaufAkteur().name) || null;
   const [klaerungen, setKlaerungen] = useState([]);

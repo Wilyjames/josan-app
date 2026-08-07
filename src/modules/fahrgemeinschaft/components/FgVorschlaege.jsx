@@ -8,6 +8,7 @@
 // ============================================================
 import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
+import { fahrgemeinschaftBestaetigen, fahrgemeinschaftAblehnen } from "../../../lib/befehle.metier.js";
 import { euro } from "../../../lib/format.js";
 import { geocode, hav } from "../../../lib/geo.js";
 import { fgVorschlagRepository, fahrgemeinschaftenRepository, fgProblemRepository } from "../repository.js";
@@ -21,7 +22,7 @@ const STATUS_FARBE = { Vorschlag: "blue", "Bestätigt": "green", Abgelehnt: "red
 export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unterkuenfte = [],
   fuehrerscheine = {}, zuordnungen = [], fahrzeuge = [], fahrten = [],
   vorschlaege = [], fahrgemeinschaften = [], regeln = {}, baustellenAdr = {},
-  tagEintraege = [], toast, akteur = "Einsatzleitung" }) {
+  tagEintraege = [], toast, akteur = "Einsatzleitung", drole = "einsatzleiter" }) {
   const [zielBs, setZielBs] = useState("");
   const [bestForm, setBestForm] = useState(null); // { vorschlagId, treffpunkt, abfahrtZeit }
   const [laeuft, setLaeuft] = useState(false);
@@ -115,11 +116,11 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
 
   const bestaetigen = async (v) => {
     try {
-      await fahrgemeinschaftenRepository.bestaetigen({ ...v,
+      await fahrgemeinschaftBestaetigen({ akteur, drole, vorschlag: { ...v,
         treffpunkt: bestForm.treffpunkt, abfahrtZeit: bestForm.abfahrtZeit,
         fahrzeuge,
         pruefung: { eintraege: tagEintraege, fahrzeuge,
-          sperreFn: fahrzeugNutzungssperre, fuehrerscheine } }, akteur);
+          sperreFn: fahrzeugNutzungssperre, fuehrerscheine } } });
       setBestForm(null);
       toast && toast(tt("Fahrgemeinschaft bestätigt ✓ — alle Beteiligten sind informiert"));
     } catch (e) { toast && toast(e.message, "err"); }
@@ -128,7 +129,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
     const grund = prompt(tt("Grund der Ablehnung? (Pflicht — bleibt dokumentiert)"));
     if (grund == null) return;
     try {
-      await fahrgemeinschaftenRepository.ablehnen(v, grund, akteur);
+      await fahrgemeinschaftAblehnen({ vorschlag: v, grund, akteur, drole });
       toast && toast(tt("Abgelehnt — dokumentiert, neue Analyse möglich"));
     } catch (e) { toast && toast(e.message, "err"); }
   };

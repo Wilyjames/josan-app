@@ -16,6 +16,7 @@ import { buildGeld } from "../../../lib/geld.js";
 // n°108 : les Nachträge GENEHMIGT remontent chez le Statistiker — le pont.
 import { projekteRepository, PROJEKTE_QK } from "../../projekte/repository.js";
 import { clean, euro } from "../../../lib/format.js";
+import { kostenZuordnen } from "../../../lib/befehle.metier.js";
 import { isoDay, dateLabel } from "../../../lib/dates.js";
 import { allEinsaetze } from "../../../lib/woche.js";
 import { useLeitstand } from "../../kraftstoff/hooks.js";
@@ -140,8 +141,11 @@ function ZuordnungTab({ st, data, toast, drole }) {
   const [busy, setBusy] = useState(false);
   const entscheide = async (kp, status, baustelle) => {
     try {
-      await st.zuordnungSetzen({ kostenId: kp.id, status, baustelle, akteur: akteurName(drole) });
-      toast && toast(tt("Zuordnung gespeichert"));
+      // §14.1 : la commande dit AUSSI ce que l'affectation fait bouger.
+      const { auswirkungen } = await kostenZuordnen({
+        kostenId: kp.id, status, baustelle, akteur: akteurName(drole), drole });
+      const r = auswirkungen.find((a) => a.was === "rentabilitaet");
+      toast && toast(tt("Zuordnung gespeichert") + (r ? " · " + tt(r.text) : ""));
     } catch (e) { toast && toast(String(e.message || e)); }
   };
   // Affectation EN MASSE (Wortlaut 19.07) : accepter tous les Vorschläge d'un coup.
@@ -150,7 +154,8 @@ function ZuordnungTab({ st, data, toast, drole }) {
     if (typeof window !== "undefined" && !window.confirm(tt("Alle offenen Vorschläge übernehmen?"))) return;
     setBusy(true);
     try {
-      for (const kp of offen) await st.zuordnungSetzen({ kostenId: kp.id, status: "bestaetigt", akteur: akteurName(drole) });
+      for (const kp of offen) await kostenZuordnen({ kostenId: kp.id, status: "bestaetigt",
+        akteur: akteurName(drole), drole });
       toast && toast(tt("Alle Vorschläge übernommen") + ` (${offen.length})`);
     } catch (e) { toast && toast(String(e.message || e)); }
     setBusy(false);

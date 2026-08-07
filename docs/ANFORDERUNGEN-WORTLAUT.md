@@ -1990,3 +1990,65 @@ verlaufSuchen, gemischteStunden. »
      n'existe pas. Une seule reste.
    · §8.2 — le Prüfassistent recomptait Büro/Baustelle à la main pendant
      que `gemischteStunden` les comptait ailleurs. Il l'appelle.]
+
+« c est quoi le : §14.1/§14.2, couche de commandes et services
+transversaux ? » … « va y fait le »
+
+[→ (138) §14.1 — UN ACTE DU MÉTIER FAIT SEPT CHOSES, OU IL N'EXISTE PAS.
+   Le concept : « les écrans n'écrivent pas directement », et chaque
+   commande fait ① droits ② validations ③ écriture ④ impacts ⑤ Verlauf
+   ⑥ notifications ⑦ invalidations.
+
+   L'application faisait déjà ces sept choses — répétées à la main dans
+   chaque repository et chaque écran. C'est exactement là que se logent
+   les oublis : un garde-fou écrit mais jamais appelé, une trace non
+   écrite, une cloche qui reste après que le fait est réglé. Toute cette
+   session a consisté à les trouver UN PAR UN, en cliquant.
+
+   Le runner (`lib/befehle.js`) rend l'oubli impossible : une définition
+   à laquelle il manque une étape REFUSE de s'enregistrer, au chargement
+   du module, pas au premier clic en production. Une étape peut être
+   vide — mais elle se déclare vide, AVEC SA RAISON : `OHNE("écrit par le
+   repository, au point de passage unique du magasin")`. « Rien à faire »
+   est une décision ; « j'ai oublié » n'en est pas une, et de l'extérieur
+   les deux se ressemblent. C'est tout l'objet du §14.1.
+
+   L'ordre n'est pas décoratif : ① et ② passent AVANT l'écriture (un refus
+   ne laisse aucune trace d'un fait qui n'a pas eu lieu) ; ⑤⑥⑦ passent
+   après et sont best-effort — une cloche muette n'annule pas une Schicht
+   enregistrée, et ce qui rate est RENDU à l'appelant au lieu d'être avalé.
+
+   Les dix actes que le concept nomme existent, sous leur nom exact. Un
+   banc le vérifie : « c'est fait » doit vouloir dire quelque chose de
+   vérifiable.]
+
+[→ (139) §14.2 — LA MATRICE DES DROITS TENAIT EN TROIS DOMAINES ; LE RESTE
+   VIVAIT AU MILIEU DES ÉCRANS.
+   `["master","chefin","einsatzleiter"]` dans le board Unbestätigt,
+   `["master","chefin","einsatzleiter","teamleiter"]` dans la Durchführung,
+   `["master","chefin"]` dans les Projekte, `["master","chefin","lohn"]`
+   dans le Monatsabschluss, un `rolle !== "kraftstoff"` au fond d'un
+   repository. Personne ne pouvait LIRE la matrice des droits à un seul
+   endroit, et personne ne pouvait la RÉGLER — alors que le Wortlaut le
+   demande explicitement pour le plan.
+   Onze domaines ont rejoint `SCHREIB_BEREICHE` : lisibles, réglables
+   comme les trois d'origine, et l'Administrator y reste non retirable.
+
+   Les dix moteurs du concept sont nommés dans un registre qui dit, pour
+   chacun, LE FICHIER où la règle vit réellement — y compris quand c'est
+   un module. Un moteur qui pointerait vers un fichier disparu fait
+   échouer la suite. Ce n'est pas dix coquilles vides : c'est la garantie
+   qu'une SECONDE implémentation ne naîtra pas par ignorance de la
+   première — le défaut que j'ai passé la journée à corriger.]
+
+[→ (140) LE DÉFAUT DE CE TRAVAIL-CI, TROUVÉ AU NAVIGATEUR.
+   Le registre refusait deux commandes du même nom — la bonne règle. Mais
+   il refusait aussi le MÊME acte ré-enregistré, ce qui arrive dès qu'un
+   module est réévalué : rechargement à chaud, ou module importé à la fois
+   statiquement et dynamiquement (le bundler nous prévient déjà que ça
+   arrive dans ce dépôt). Le fichier entier plantait, et avec lui tous les
+   écrans qui l'importent.
+   Aucun banc ne pouvait le voir : un banc n'évalue chaque module qu'une
+   fois. Le garde-fou ne juge plus le nom seul mais le COUPLE domaine +
+   titre : deux actes différents sous un même nom sont toujours refusés,
+   le même acte rechargé reprend simplement sa place.]

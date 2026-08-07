@@ -31,7 +31,7 @@ import FgStatistik from "./FgStatistik.jsx";
 
 const heute = () => new Date().toISOString().slice(0, 10);
 
-export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen = [], weeks = [], baustellenAdr = {}, toast, akteur = "Einsatzplanung" }) {
+export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen = [], weeks = [], baustellenAdr = {}, toast, akteur = "Einsatzplanung", drole = "einsatzleiter" }) {
   const fpk = useFuhrpark();
   // Stabilisé : sans cela le `|| []` fabrique un tableau neuf à chaque rendu et
   // relance les useMemo qui en dépendent.
@@ -165,7 +165,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
           fahrten={unterwegsFahrten} vorschlaege={vorschlaege}
           fahrgemeinschaften={fahrgemeinschaften} regeln={regeln}
           baustellenAdr={baustellenAdr} tagEintraege={tagEintraege}
-          toast={toast} akteur={akteur} />}
+          toast={toast} akteur={akteur} drole={drole} />}
 
       {seg === "nichtoptimiert" &&
         <FgNichtOptimiert zusammen={zusammen} leer={leer} doppel={doppel}

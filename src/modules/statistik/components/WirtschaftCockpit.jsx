@@ -11,6 +11,7 @@ import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { euro, clean } from "../../../lib/format.js";
 import { sGet } from "../../../lib/storage.js";
+import { entscheidungUmsetzen } from "../../../lib/befehle.metier.js";
 import { entscheidungRepository, wirtschaftRegelnRepository } from "../entscheidungen.js";
 import { pilotUebersicht, wirtschaftsAlarme, ursachenAusVergleich, simulation,
   verwaltungsPauschale, doppelVerdacht, WIRTSCHAFT_REGELN_STANDARD } from "../wirtschaft.js";
@@ -22,7 +23,7 @@ const STATUS_WORT = { rot: "Rot", orange: "Orange", unvollstaendig: "Unvollstän
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 
 export default function WirtschaftCockpit({ ctx }) {
-  const { rentab, toast, drole } = ctx;
+  const { rentab, toast, drole } = ctx;   // drole : le profil, pour les droits (§14.2)
   const { geld, res } = rentab;
   const akteur = drole || "Statistiker";
   const [offenRow, setOffenRow] = useState(null);     // baustelle dépliée
@@ -246,7 +247,7 @@ export default function WirtschaftCockpit({ ctx }) {
         const r = pilot.rows.find((x) => x.baustelle === offenRow);
         if (!r) return null;
         return <BaustellenDetail key={r.baustelle} row={r} alle={pilot.rows}
-          entscheidungen={entscheidungen} regeln={regeln} toast={toast} akteur={akteur}
+          entscheidungen={entscheidungen} regeln={regeln} toast={toast} akteur={akteur} drole={drole}
           unbestaetigt={unbestBy[schluessel(r.baustelle)] || 0}
           stunden={stundenBy[schluessel(r.baustelle)] || 0} />;
       })()}
@@ -303,7 +304,10 @@ export default function WirtschaftCockpit({ ctx }) {
 //  Le détail d'UNE Baustelle : §I Ursachen · §J/§K Entscheidungen ·
 //  §L Simulation. Tout part de la ligne déjà calculée — règle 19.
 // ============================================================
-function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, unbestaetigt = 0, stunden = 0 }) {
+// §14.2 — `drole` descend jusqu ici : le droit de faire avancer une
+// decision se lit dans la matrice, il ne se devine pas du libelle d acteur.
+function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, drole,
+  unbestaetigt = 0, stunden = 0 }) {
   const [neuForm, setNeuForm] = useState(null);
   const [massnahmen, setMassnahmen] = useState([]);
   const [simForm, setSimForm] = useState({ label: "", betrag: "", art: "kosten" });
@@ -352,8 +356,9 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, un
     try {
       const notiz = status === "Abgelehnt" ? prompt(tt("Grund der Ablehnung? (Pflicht)")) : null;
       if (status === "Abgelehnt" && notiz == null) return;
-      await entscheidungRepository.statusSetzen(e.id, status, akteur, notiz);
-      toast && toast(tt("Status gesetzt ✓"));
+      const { auswirkungen } = await entscheidungUmsetzen({ id: e.id, status, akteur, notiz, drole });
+      const z = auswirkungen.find((a) => a.was === "zyklus");
+      toast && toast(tt("Status gesetzt ✓") + (z ? " · " + tt(z.text) : ""));
     } catch (err) { toast && toast(err.message, "err"); }
   };
   // Une saisie « 1.150,50 » vaut 1150.50 — la virgule n'est pas une erreur.

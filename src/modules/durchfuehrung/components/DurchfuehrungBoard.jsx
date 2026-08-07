@@ -32,6 +32,10 @@ import { widersprueche, schichtDifferenz } from "../differenz.js";
 // §5.2 — l'Ampel de clôture et le motif qui revient.
 import { abschlussAmpel, abschlussUebersicht } from "../abschluss.js";
 import { abschlussRepository } from "../../abschluss/repository.js";
+// §14.1/§14.2 — le droit vient de la matrice des profils, et l acte passe
+// par la commande qui porte ses sept etapes.
+import { rechteDienst } from "../../../lib/dienste.js";
+import { durchfuehrungAbschliessen } from "../../../lib/befehle.metier.js";
 import PraesenzKontrolle from "./PraesenzKontrolle.jsx";
 
 function Kpi({ l, v, c }) {
@@ -62,7 +66,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
   const lohnFragen = (lohnKlaerQ.data || []).filter((f) => f.status === "Frage gesendet");
   const [lohnAntwortFuer, setLohnAntwortFuer] = useState(null);
   const [lohnAntwortTxt, setLohnAntwortTxt] = useState("");
-  const darf = ["master", "chefin", "einsatzleiter", "teamleiter"].includes(drole);
+  const darf = rechteDienst.darf("durchfuehrung", drole);
   const sd = data && data.stammdaten;
   const maIdVon = (name) => { const m = maByName(sd, name); return (m && m.id) || null; };
   // §5.2 — les clôtures de mois : lues AVANT le retour anticipé, sinon le
@@ -176,13 +180,13 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
 
   const setze = async (z, status, extra = {}) => {
     try {
-      await df.setzen({
+      await durchfuehrungAbschliessen({
         tag: week.tag, name: z.name, maId: maIdVon(z.name), schichtKey: z.schichtKey,
-        status, akteur, baustelle: z.baustelle,
+        status, akteur, drole, baustelle: z.baustelle,
         datumLabel: z.datum ? dateLabel(z.datum) : "",
-        // §5.2 : le repository doit pouvoir juger — sans la DATE il ne sait
-        // pas si le mois est clos, sans le PROFIL il ne sait pas qui écrit.
-        schichtDatum: z.datum ? isoDay(z.datum) : "", rolle: drole,
+        // §5.2 : la commande doit pouvoir juger — sans la DATE elle ne sait
+        // pas si le mois est clos, sans le PROFIL elle ne sait pas qui écrit.
+        schichtDatum: z.datum ? isoDay(z.datum) : "",
         ...extra,
       });
       toast && toast("✓ " + tt(durchMeta(status).label));

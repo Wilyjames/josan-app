@@ -13,10 +13,14 @@ import { useEffect, useMemo, useRef } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
 import { bestaetigungRepository, rueckRepository } from "./repository.js";
+// §14.1 — l'écran n'écrit plus : il COMMANDE. Les règles (qui a le droit,
+// ce que le métier interdit, ce que l'acte entraîne, ce qu'il faut
+// rafraîchir) vivent dans la commande, une fois, pour tous ses appelants.
+import { schichtBestaetigen, wocheBestaetigen as wocheBefehl, projektionAus } from "./befehle.js";
 import { unbestaetigteZeilen } from "./rueck.js";
 import {
   wochenStatus, legacyProjektion, offeneVon, geaenderteVon, abgelehnteVon,
-  alleSchichtenVon, wochenBilanz, farbeFuer, sKey, schnappschuss,
+  wochenBilanz, farbeFuer, sKey, schnappschuss,
   selbstAntwortErlaubt, neueSeitBestaetigung,
 } from "./logic.js";
 
@@ -44,30 +48,16 @@ export function useBestaetigung(week, name, { onLegacy } = {}) {
     const refresh = () =>
       queryClient.invalidateQueries({ queryKey: ["bestaetigung", tag || "?"] });
 
-    // Projection v1 recalculée sur données FRAÎCHES (pas le cache).
-    const projiziere = async () => {
-      if (!onLegacyRef.current || !name || !tag) return;
-      const d2 = await bestaetigungRepository.list(tag);
-      onLegacyRef.current(legacyProjektion(week, name, wochenStatus(week, d2.conf, d2.conf2)));
-    };
-
     const antworten = async (e, status, grund) => {
-      // Cahier §2 : après la fin de la Schicht, le MA ne se confirme plus
-      // lui-même — seule l'Einsatzleitung (board Unbestätigt / retours
-      // WhatsApp) tranche rétroactivement, en connaissance de cause.
-      if (!selbstAntwortErlaubt(e, week.monday))
-        throw new Error("Die Schicht ist vorbei — nachträglich bestätigt nur die Einsatzleitung.");
-      await bestaetigungRepository.antwort({
-        tag, name: e.name, monday: week.monday,
-        schichtKey: sKey(e), status, grund: grund || null,
-        snap: schnappschuss(e, week.monday),
-        alleSchichten: alleSchichtenVon(week, e.name),
-        zuweisungId: e.zuweisungId || null,
-        // routage prioritaire + ciblage (Wortlaut 18.07) : la réponse remonte
-        // à l'Einsatzplanung, et le ziel ouvre le Kasten concerné.
-        baustelle: e.baustelle, ziel: { weekTag: tag, bi: e.block, tag: e.tag },
-      });
-      await projiziere();
+      // La règle « après la fin de la Schicht, le MA ne se confirme plus
+      // lui-même » n'est plus ici : elle est dans la commande, où elle vaut
+      // aussi pour tout autre appelant.
+      const { auswirkungen } = await schichtBestaetigen({
+        week, einsatz: e, name: e.name, status, grund: grund || null });
+      // La projection v1 vient des IMPACTS de la commande — plus de seconde
+      // lecture du magasin pour recalculer ce qu'elle vient de calculer.
+      const gruen = projektionAus(auswirkungen);
+      if (onLegacyRef.current && gruen != null) onLegacyRef.current(gruen);
       refresh();
     };
 
@@ -77,11 +67,9 @@ export function useBestaetigung(week, name, { onLegacy } = {}) {
         .filter((e) => selbstAntwortErlaubt(e, week.monday)) // les finies : Einsatzleitung
         .map((e) => ({ schichtKey: sKey(e), snap: schnappschuss(e, week.monday) }));
       if (!faellige.length) return 0;
-      await bestaetigungRepository.wocheBestaetigen({
-        tag, name, monday: week.monday, faellige,
-        alleSchichten: alleSchichtenVon(week, name),
-      });
-      await projiziere();
+      const { auswirkungen } = await wocheBefehl({ week, name, faellige });
+      const gruen = projektionAus(auswirkungen);
+      if (onLegacyRef.current && gruen != null) onLegacyRef.current(gruen);
       refresh();
       return faellige.length;
     };

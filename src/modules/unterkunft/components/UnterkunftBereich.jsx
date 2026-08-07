@@ -22,7 +22,7 @@ import UnterkunftZuordnungen from "./UnterkunftZuordnungen.jsx";
 import UnterkunftVertraege from "./UnterkunftVertraege.jsx";
 
 export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
-  baustellenAdr = {}, weeks = [], toast, akteur = "Verwaltung" }) {
+  baustellenAdr = {}, weeks = [], toast, akteur = "Verwaltung", drole = "verwaltung" }) {
   const [seg, setSeg] = useState("uebersicht");
 
   // Les cinq clés du module — invalidées ensemble par le préfixe "unterkunft".
@@ -75,7 +75,7 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
       {seg === "haeuser" &&
         <UnterkunftHaeuser unterkuenfte={unterkuenfte} zuordnungen={zuordnungen}
           mitarbeiter={mitarbeiter} baustellen={baustellen} baustellenAdr={baustellenAdr}
-          toast={toast} akteur={akteur} />}
+          toast={toast} akteur={akteur} drole={drole} />}
       {seg === "zuordnungen" &&
         <UnterkunftZuordnungen unterkuenfte={unterkuenfte} zuordnungen={zuordnungen}
           baustellen={baustellen} baustellenAdr={baustellenAdr} planEintraege={planEintraege}

@@ -22,9 +22,13 @@ import { dayDate } from "../../../lib/dates.js";
 // §3.4 — l'escalade des relances, pilotée par le temps qui reste ;
 // et les quatre canaux par lesquels une réponse peut arriver.
 import { relanceStufe, BESTAETIGUNG_QUELLEN, QUELLE_WORT } from "../versionierung.js";
-import { sKey, wKey, wochenStatus, legacyProjektion, schichtEnde } from "../logic.js";
+import { rechteDienst } from "../../../lib/dienste.js";
+import { sKey, wKey, schichtEnde } from "../logic.js";
 import { neueRueckmeldung, vorZeit } from "../rueck.js";
-import { bestaetigungRepository, rueckRepository } from "../repository.js";
+import { rueckRepository } from "../repository.js";
+// §14.1 — l'écran ne décide plus qui a le droit ni ce qu'il faut rafraîchir :
+// il commande, et la commande porte les sept étapes.
+import { rueckmeldungErfassen, rueckmeldungValidieren, projektionAus } from "../befehle.js";
 import { useUnbestaetigt } from "../hooks.js";
 
 const TAGE = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
@@ -58,8 +62,11 @@ export default function UnbestaetigtBoard({ week, data, drole, waState, conf, se
   const [grund, setGrund] = useState("");
   const [quelle, setQuelle] = useState("whatsapp"); // §3.4 — le canal, enregistré
   const [busy, setBusy] = useState(false);
+  // §14.2 — le droit d'inscrire À LA PLACE de quelqu'un vient de la matrice
+  // des profils (roles.js), pas d'une liste écrite ici. Il était copié dans
+  // cinq écrans, chacun avec sa version.
+  const darf = rechteDienst.darf("bestaetigung", drole || "");
   // §3.4 — quand il faut REMPLACER, proposer des noms. Un remplaçant est
-  const darf = ["master", "chefin", "einsatzleiter"].includes(drole || "");
   const wer = DROLE_LABEL[drole] || "Disposition";
   const sd = data.stammdaten;
   // quelqu'un qui n'est pas déjà attendu ailleurs ce jour-là ; sans cette
@@ -80,11 +87,13 @@ export default function UnbestaetigtBoard({ week, data, drole, waState, conf, se
   // ce qu'on inscrit alors, on l'inscrit À SA PLACE. Motif obligatoire.
   const vergangen = (e) => { const en = schichtEnde(e, week.monday); return !!en && new Date() > en; };
 
-  // ---- Projection v1 (state:conf) après validation — même contrat que le
-  //      hook MA : la clé v1 garde son écrivain historique (setConf legacy).
-  const projiziere = async (name) => {
-    const d2 = await bestaetigungRepository.list(week.tag);
-    const gruen = legacyProjektion(week, name, wochenStatus(week, d2.conf, d2.conf2));
+  // ---- Projection v1 (state:conf) : la clé v1 garde son écrivain historique
+  //      (setConf legacy). Le VERT vient des impacts de la commande — cet
+  //      écran relisait le magasin pour recalculer ce qu'elle venait de
+  //      calculer, avec sa propre copie de la règle.
+  const projiziere = (name, auswirkungen) => {
+    const gruen = projektionAus(auswirkungen);
+    if (gruen == null) return;
     const key = wKey(week.tag, name);
     if (gruen && !conf[key]) setConf({ ...conf, [key]: new Date().toISOString() + "|whatsapp" });
     else if (!gruen && conf[key]) { const n = { ...conf }; delete n[key]; setConf(n); }
@@ -122,12 +131,11 @@ export default function UnbestaetigtBoard({ week, data, drole, waState, conf, se
     if (busy) return;
     setBusy(true);
     try {
-      await rueckRepository.erfassen(neueRueckmeldung({
+      await rueckmeldungErfassen({ week, drole, rueckmeldung: neueRueckmeldung({
         tag: week.tag, name, umfang, schichtKey: schichtKey || null, antwort,
         // §3.4 : sur une Schicht passée le motif vaut pour un accord comme
         // pour un refus — il dit pourquoi c'est inscrit après coup.
-        grund: grund.trim() || null, quelle, erfasstVon: wer }),
-      { week, istEinsatzleiter: darf });
+        grund: grund.trim() || null, quelle, erfasstVon: wer }) });
       setErfassenFuer(null); setGrund("");
       toast(tt("Rückmeldung erfasst — wartet auf Validierung durch die Einsatzleitung"));
       ub.refresh();
@@ -139,15 +147,16 @@ export default function UnbestaetigtBoard({ week, data, drole, waState, conf, se
     if (busy) return;
     setBusy(true);
     try {
-      const res = await rueckRepository.validieren({ id: r.id, week, entschiedenVon: wer });
+      const { ergebnis: res, auswirkungen } = await rueckmeldungValidieren({
+        week, drole, id: r.id, entschiedenVon: wer });
       if (res) {
-        await projiziere(r.name);
+        projiziere(r.name, auswirkungen);
         const ueber = (res.uebersprungen || []).length;
         toast(`${res.angewendet.length} ${tt("Schichten übernommen")}` +
           (ueber ? ` · ${ueber} ${tt("übersprungen (neuere Entscheidung gilt)")}` : ""));
       }
       ub.refresh();
-    } finally { setBusy(false); }
+    } catch (e) { toast(e.message, "err"); } finally { setBusy(false); }
   };
   const verwerfe = async (r) => {
     if (busy) return;
