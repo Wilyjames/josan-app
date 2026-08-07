@@ -1,0 +1,129 @@
+// ============================================================
+//  §8.1 — LE LN-PRÜFSCORE À L'ÉCRAN.
+//  « Traiter les écarts, pas tout relire. » Deux choses seulement :
+//    · la PRIORITÉ — ce qui bloque le plus d'argent, le plus longtemps
+//    · le MEHRERLÖSPOTENZIAL — ce qui a été fait et qu'aucun LN ne couvre
+//
+//  Le score par LN vit sur la carte du LN concerné (là où on le regarde) ;
+//  ce panneau répond à la question d'avant : par lequel commencer ?
+// ============================================================
+import { useMemo } from "react";
+import { tt } from "../../../i18n.js";
+import { euro, clean } from "../../../lib/format.js";
+import { lnPriorisieren, mehrerloesPotenzial, lnPruefscore, LN_STUFE_WORT } from "../pruefscore.js";
+
+const STUFE_FARBE = { sauber: "gruen", kleine_abweichung: "grau",
+  pruefen: "orange", kritisch: "rot", ungeprueft: "grau" };
+
+/**
+ * `liste`      : lnManagementListe de la semaine
+ * `alleWochen` : toutes les Schichten connues (pour le Mehrerlös)
+ * `stundensatz`: taux horaire moyen — sans lui, on donne les heures, pas un
+ *                montant inventé.
+ */
+export default function LnPruefPanel({ liste = [], alleWochen = [], stundensatz = 0, onOeffnen }) {
+  // ---- la priorité : par quoi commencer ----
+  const prioritaet = useMemo(() => {
+    const faelle = (liste || [])
+      .filter((e) => e.nachweisPflichtig && e.needsLn)
+      .map((e) => ({
+        lnId: e.key, baustelle: e.title,
+        zeitraumBis: e.dd ? new Date(e.dd).toISOString().slice(0, 10) : "",
+        abgelehntZaehler: e.anzahlAblehnungen || 0,
+        // « partiellement facturé » : le LN manque mais la RE est posée.
+        teilFakturiert: !!e.reFlag,
+        e,
+      }));
+    return lnPriorisieren(faelle).filter((f) => f.punkte > 0).slice(0, 8);
+  }, [liste]);
+
+  // ---- le Mehrerlöspotenzial : fait, non couvert ----
+  const potenzial = useMemo(() => {
+    const schichten = (alleWochen || [])
+      .filter((e) => e.statusLabel === "Erfolgreich" || e.zaehlt)
+      .map((e) => ({ baustelle: e.title, status: "Erfolgreich",
+        datum: e.dd ? new Date(e.dd).toISOString().slice(0, 10) : "",
+        stunden: e.stunden || 0 }));
+    const lns = (alleWochen || []).filter((e) => e.lnStatus === "akzeptiert")
+      .map((e) => ({ baustelle: e.title,
+        zeitraumVon: e.dd ? new Date(e.dd).toISOString().slice(0, 10) : "",
+        zeitraumBis: e.dd ? new Date(e.dd).toISOString().slice(0, 10) : "" }));
+    return mehrerloesPotenzial(schichten, lns, { stundensatz }).slice(0, 6);
+  }, [alleWochen, stundensatz]);
+
+  // ---- le score des LN reçus : les différences, pas la relecture ----
+  const scores = useMemo(() => (liste || [])
+    .filter((e) => e.lnStatus === "eingereicht" && e.rec)
+    .map((e) => ({ e, s: lnPruefscore(
+      { id: e.key, zeitraumVon: e.dd ? new Date(e.dd).toISOString().slice(0, 10) : "",
+        baustelle: (e.rec && e.rec.baustelle) || e.title,
+        anr: (e.rec && e.rec.anr) || e.anr,
+        personen: (e.rec && e.rec.personen) || [],
+        stunden: (e.rec && e.rec.stunden) || 0,
+        unterschrift: (e.rec && e.rec.unterschrift) || "", dateiId: e.fileId },
+      { baustelle: e.title, anr: e.anr, personen: e.team, stunden: e.stunden || 0 }) }))
+    .filter((x) => x.s.unterschiede.length), [liste]);
+
+  if (!prioritaet.length && !potenzial.length && !scores.length) return null;
+
+  return (
+    <section className="sec">
+      <div className="sec-h"><span className="sec-n">🎯</span>
+        <span className="sec-t">{tt("WOMIT ANFANGEN")}</span></div>
+      <div className="sec-b">
+        <div className="hint">{tt("Nicht alles gleich dringend: was am meisten Geld blockiert, am längsten liegt oder schon abgelehnt wurde, steht oben. Die Reihenfolge nennt ihre Gründe.")}</div>
+
+        {prioritaet.length > 0 &&
+          <div className="kf-liste" style={{ marginTop: 10 }}>
+            {prioritaet.map((f, i) => (
+              <div key={f.lnId} className={"kf-item " + (i === 0 ? "rot" : "orange")}>
+                <div className="kf-item-h">
+                  <b className="kf-item-t">{i === 0 ? "① " : `${i + 1}. `}{clean(f.baustelle)}</b>
+                  <span className="grow" />
+                  {onOeffnen && <button className="linkbtn no-print"
+                    onClick={() => onOeffnen(f.e)}>{tt("öffnen")}</button>}
+                </div>
+                <div className="kf-item-z"><span className="fns">{f.gruende.join(" · ")}</span></div>
+              </div>))}
+          </div>}
+
+        {/* §8.1 — le score des LN REÇUS : uniquement les différences. */}
+        {scores.length > 0 && <>
+          <div className="lbl" style={{ marginTop: 12 }}>{tt("Eingereichte LN — nur die Unterschiede")}</div>
+          <div className="kf-liste">
+            {scores.map(({ e, s }) => (
+              <div key={e.key} className={"kf-item " + (STUFE_FARBE[s.stufe] || "grau")}>
+                <div className="kf-item-h">
+                  <b className="kf-item-t">{clean(e.title)}</b>
+                  <span className="grow" />
+                  <span className={"kf-chip " + (STUFE_FARBE[s.stufe] || "grau")}>
+                    {tt(LN_STUFE_WORT[s.stufe])}{s.vergleichbar ? ` · ${s.score}` : ""}</span>
+                </div>
+                {s.unterschiede.map((u, k) => (
+                  <div key={k} className="kf-item-z"><span>• {tt(u.text)}</span></div>))}
+              </div>))}
+          </div>
+        </>}
+
+        {/* §8.1 — MEHRERLÖSPOTENZIAL : fait, jamais facturé. Une ESTIMATION. */}
+        {potenzial.length > 0 && <>
+          <div className="lbl" style={{ marginTop: 12 }}>{tt("Gearbeitet, aber von keinem LN gedeckt")}</div>
+          <div className="hint">{tt("Eine Schätzung aus den geleisteten Stunden — nie ein gesicherter Erlös. Sie sagt, wo nachzuhaken sich lohnt.")}</div>
+          <div className="kf-liste">
+            {potenzial.map((p) => (
+              <div key={p.baustelle} className="kf-item orange">
+                <div className="kf-item-h">
+                  <b className="kf-item-t">🚧 {p.baustelle}</b>
+                  <span className="grow" />
+                  {p.betrag != null
+                    ? <span className="kf-chip orange">≈ {euro(p.betrag)}</span>
+                    : <span className="kf-chip grau">{p.stunden} h</span>}
+                </div>
+                <div className="kf-item-z"><span className="fns">{tt(p.text)}</span></div>
+              </div>))}
+          </div>
+        </>}
+      </div>
+    </section>
+  );
+}

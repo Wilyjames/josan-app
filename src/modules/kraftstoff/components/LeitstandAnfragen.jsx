@@ -10,6 +10,8 @@ import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { euro, clean, tsLabel } from "../../../lib/format.js";
 import { statusInfo, leitstandSortiert, routenPunkte } from "../logic.js";
+// §4.3 — le score de plausibilité, le traitement groupé et la prévision.
+import { plausibilitaet, PLAUSI_WORT, gruppierbar, kraftstoffPrognose } from "../plausibilitaet.js";
 import DateiLink from "./DateiLink.jsx";
 
 function fahrzeugLabel(a, fahrzeuge) {
@@ -59,13 +61,35 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast }) {
     setBusy(false);
   };
 
+  // §4.3 — LE PLAUSIBILITÄTS-SCORE, sur la carte où la décision se prend.
+  // Il ne refuse rien : il dit où regarder d'abord, et chaque point porte
+  // son motif. Ce qui n'est pas fourni ne produit aucun soupçon.
+  const plausi = plausibilitaet(a, {
+    belegBetrag: a.belegBetrag, belegDatum: a.belegDatum,
+    schichtDatum: (a.schichtInfo && a.schichtInfo.datum) || "",
+    fahrzeugKraftstoff: ((fahrzeuge || []).find((f) => f.id === a.fahrzeugId) || {}).kraftstoff,
+    schichtBestaetigt: a.schichtBestaetigt,
+    fgFahrzeuge: a.fgFahrzeuge, fgAnfragen: a.fgAnfragen,
+    schonBezahltKm: a.schonBezahltKm, belegSchonVerwendet: a.belegSchonVerwendet });
+
   return (
     <div className={"kf-item " + st.farbe}>
       <div className="kf-item-h">
         <b className="kf-item-t">{a.name || a.maId}</b>
         <span className={"kf-chip " + st.farbe}>{tt(st.label)}</span>
+        {offen && plausi.stufe !== "plausibel" &&
+          <span className={"kf-chip " + (plausi.stufe === "kritisch" ? "rot"
+            : plausi.stufe === "ungewoehnlich" ? "orange" : "grau")}
+          title={plausi.punkte.map((p) => "• " + tt(p.grund)).join(String.fromCharCode(10))}>
+            {tt(PLAUSI_WORT[plausi.stufe])}</span>}
         <span className="kf-item-d">{tsLabel(a.createdAt)}</span>
       </div>
+      {offen && plausi.punkte.length > 0 &&
+        <div className="kf-item-z" style={{ flexWrap: "wrap", gap: 4 }}>
+          {plausi.punkte.map((p, i) => (
+            <span key={i} className={"kf-chip " + (p.schwere === "hoch" ? "rot" : "orange")}>
+              {tt(p.grund)}</span>))}
+        </div>}
       <div className="kf-item-g">
         {a.besonderheit
           ? <>⭐ {tt("Besonderheit")}: „{a.besonderheitGrund}“</>
@@ -171,10 +195,55 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast }) {
 export default function LeitstandAnfragen({ lt, fahrzeuge, toast }) {
   const sortiert = leitstandSortiert(lt.anfragen);
   const offen = sortiert.filter((a) => a.status === "eingereicht").length;
+  const offeneListe = sortiert.filter((a) => a.status === "eingereicht");
+  // §4.3 — LE TRAITEMENT GROUPÉ : ce qui va ensemble se traite d'un bloc.
+  const gruppen = gruppierbar(offeneListe);
+  // §4.3 — LA PRÉVISION du mois : coût probable, dépassement, véhicules et
+  // Baustellen les plus chers, et ce qu'une Fahrgemeinschaft aurait évité.
+  const heute = new Date();
+  const monatAnfragen = sortiert.filter((a) => a.status === "angenommen"
+    && String(a.createdAt || "").slice(0, 7) === heute.toISOString().slice(0, 7));
+  const prognose = kraftstoffPrognose(monatAnfragen, {
+    tagImMonat: heute.getDate(),
+    tageImMonat: new Date(heute.getFullYear(), heute.getMonth() + 1, 0).getDate() });
   return (
     <section className="sec">
       <div className="sec-h"><span className="sec-n">⛽</span>
         <span className="sec-t">{tt("ANFRAGEN — FREIGABE")} ({offen} {tt("offen")})</span></div>
+      {/* §4.3 — la prévision du mois. Une extrapolation, jamais une facture. */}
+      {prognose.hochrechnung != null && prognose.bisher > 0 &&
+        <div className="sec-b">
+          <div className="kf-zahlen">
+            <div className="kf-zahl"><b className="tnum">{euro(prognose.bisher)}</b>
+              <span>{tt("bisher diesen Monat")}</span></div>
+            <div className="kf-zahl"><b className="tnum">{euro(prognose.hochrechnung)}</b>
+              <span>{tt("hochgerechnet auf den Monat")}</span></div>
+            {prognose.fgPotenzial > 0 &&
+              <div className="kf-zahl"><b className="tnum green">{euro(prognose.fgPotenzial)}</b>
+                <span>{tt("mit Fahrgemeinschaft vermeidbar")}</span></div>}
+            {prognose.teuersteFahrzeuge[0] &&
+              <div className="kf-zahl"><b className="tnum">{prognose.teuersteFahrzeuge[0].name}</b>
+                <span>{tt("teuerstes Fahrzeug")} · {euro(prognose.teuersteFahrzeuge[0].betrag)}</span></div>}
+          </div>
+          <div className="hint">{tt("Hochrechnung aus dem bisherigen Verlauf des Monats — eine Schätzung, keine Rechnung.")}</div>
+        </div>}
+      {/* §4.3 — le traitement groupé : plusieurs demandes qui vont ensemble. */}
+      {gruppen.length > 0 &&
+        <div className="sec-b">
+          <div className="lbl">{tt("Zusammen bearbeiten")}</div>
+          <div className="kf-liste">
+            {gruppen.map((g, i) => (
+              <div key={i} className="kf-item blau">
+                <div className="kf-item-h">
+                  <b className="kf-item-t">{tt(g.text)}</b>
+                  <span className="grow" />
+                  <span className="kf-chip grau">{euro(g.summe)}</span>
+                </div>
+                <div className="kf-item-z"><span className="fns">
+                  {g.anfragen.map((a) => a.name || a.maId).join(" · ")}</span></div>
+              </div>))}
+          </div>
+        </div>}
       {lt.laedt && <div className="hint">{tt("Wird geladen …")}</div>}
       {!lt.laedt && !sortiert.length && <div className="hint">{tt("Keine Kraftstoff-Anfragen.")}</div>}
       <div className="kf-liste">

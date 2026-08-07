@@ -32,6 +32,8 @@ import { useLnManagement } from "../hooks.js";
 import RechnungAbgleich from "./RechnungAbgleich.jsx";
 import SakraKanal from "./SakraKanal.jsx";
 import PraesenzKontrolle from "../../durchfuehrung/components/PraesenzKontrolle.jsx";
+// §8.1 — par quoi commencer : priorité, différences, Mehrerlöspotenzial.
+import LnPruefPanel from "./LnPruefPanel.jsx";
 
 // Mapping statut v2 → classe wchip (couleurs du design system, styles.js).
 const CHIP = { angefordert: "amber", eingereicht: "blue", abgelehnt: "red", akzeptiert: "green" };
@@ -628,6 +630,11 @@ export default function LnManagementView(props) {
             {[...new Set(fehltAndereWochen.map((x) => x.weekTag))].slice(0, 6).join(" · ")}
           </div>
         </div>}
+
+      {/* §8.1 — PAR QUOI COMMENCER : la priorité (argent bloqué, ancienneté,
+          refus), les différences des LN reçus, et ce qui a été fait sans
+          être couvert. Ne s'affiche que s'il y a quelque chose à dire. */}
+      <LnPruefPanel liste={mgmt.liste || []} alleWochen={mgmt.liste || []} />
 
       {/* KPI-Bandeau */}
       <div className="kpis">
