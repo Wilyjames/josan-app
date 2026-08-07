@@ -529,18 +529,33 @@ export function echtzeitUebersicht({ inventar = [], bewegungen = [], weeks = [] 
     });
     // ---- unterwegs : Depot-Ausgaben pas encore bestätigt (Bloc 22 : les
     //      répondues/storniert/fehlgeschlagen ne sont plus « en route ») ----
+    //
+    // AUDIT G07 — UNE PIÈCE NE PEUT PAS ÊTRE EN ROUTE **ET** ARRIVÉE.
+    // Ces mêmes Ausgaben comptent aussi dans `artikelStand`, qui alimente la
+    // boucle « draußen » juste en dessous. Les deux Handlampen déposées et
+    // jamais réceptionnées apparaissaient donc DEUX FOIS : une ligne
+    // « unterwegs » et une ligne « zugewiesen ». La table s'appelle
+    // « Echtzeit-Übersicht » et affichait 4 + 2 + 2 = 8 lampes pour un
+    // article qui en compte 6. On retient ce qui est en route, et on le
+    // retranche de ce qui est déjà là-bas.
+    const unterwegsJeBaustelle = {};
     for (const b of meine.filter((x) => x.typ === "ausgabe" && x.uebergabeArt === "depot"
       && !x.empfangBestaetigt && !x.annahme && !x.storniert && !x.fehlgeschlagen)) {
-      rows.push({ material: a.name, menge: mengeZahl(b.menge) || 0,
-        standort: clean(b.empfaenger) || clean(b.baustelle) || "—",
-        baustelle: clean(b.baustelle) || "—", empfaenger: clean(b.empfaenger) || "—",
+      const menge = mengeZahl(b.menge) || 0;
+      const bs = clean(b.baustelle) || "—";
+      unterwegsJeBaustelle[bs] = (unterwegsJeBaustelle[bs] || 0) + menge;
+      rows.push({ material: a.name, menge,
+        standort: clean(b.empfaenger) || bs,
+        baustelle: bs, empfaenger: clean(b.empfaenger) || "—",
         letzteBewegung: bewegungLabel(b), datum: b.ts || null, status: "unterwegs" });
     }
     // ---- draußen : une ligne par Baustelle qui porte encore du matériel ----
     for (const [bs, menge] of Object.entries(st.jeBaustelle)) {
+      const angekommen = Math.round((menge - (unterwegsJeBaustelle[bs] || 0)) * 100) / 100;
+      if (angekommen <= 0) continue;      // tout est encore en route
       const letzte = meine.find((x) => x.typ === "ausgabe" && normName(x.baustelle) === normName(bs)) || null;
       const bei = clean(letzte && letzte.empfaenger);
-      rows.push({ material: a.name, menge, standort: bei || bs,
+      rows.push({ material: a.name, menge: angekommen, standort: bei || bs,
         baustelle: bs, empfaenger: bei || "—",
         letzteBewegung: bewegungLabel(letzte), datum: (letzte && letzte.ts) || null,
         // Mission Bloc 18 : chez un Mitarbeiter = ZUGEWIESEN ;
