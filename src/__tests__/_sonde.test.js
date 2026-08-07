@@ -1,176 +1,194 @@
 // ============================================================
-//  G14 — DOCUMENTS & DATENCENTER.
-//  Août 2026 : SAKRA-Schein d'Anna expire demain, celui de Bertan
-//  a expiré hier, Carlos n'en a jamais déposé. Un arrêt maladie,
-//  un TÜV, un permis, un LN, une facture, un ticket, une photo.
+//  G15 — PROJEKTE & NACHTRÄGE.
+//  PR-100 « Sanierung Fulda », client DB Netz, budget 50 000 €.
+//  Trois chantiers : Fulda Hbf (A-4711), Kassel Gbf (A-4712),
+//  Erfurt Nord — rattaché par le NOM seul. Plus un chantier
+//  d'un autre client, et un chantier saisi deux fois.
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { bauWoche, radiographie, rechte, MONTAG } from "./_radiographie.js";
 import {
-  tageBis, DOKUMENT_KATEGORIEN, WARNUNG_STANDARD, kategorieLabel, istMedizinisch,
-  DOKUMENT_STATUS, dokumentStatus, statusInfo, PRUEF_STICHTAG, PRUEF_STATUS,
-  PRUEF_LABEL, dokumentPruefung, istVoraussetzung, DOKUMENT_REGELN,
-  DOKUMENT_REGEL_STANDARD, dokumentRegelLabel, dokumentRegel, maPlanbar,
-  funktionenVon, nichtPlanbar, laeuftAbListe, dokumenteVon,
-} from "../modules/verwaltung/logic.js";
+  NACHTRAG_STATUS, NACHTRAG_TYP, fnCode, preisVon, gehoertZuProjekt,
+  baustellenVorschlaegeFuerProjekt, projektIst, mitIstKorrektur, budgetStand,
+  nachtragKandidaten, naechsteNachtragNr, baustellenRegister, unbekannteNummern,
+} from "../modules/projekte/logic.js";
 import {
-  KATEGORIEN, ALLES_ROLLEN, kategorienFuer, BEARB_STATUS, BEARB_META,
-  bearbStatusVon, bearbBilanz, katMeta, sammleDokumente, SORT_FELDER,
-  sortiereDokumente, filtereDokumente, zaehleNachKategorie, wendeOverlayAn,
-  nurMeineKategorien, datencenterBadge,
-} from "../modules/datencenter/logic.js";
-import { fuehrerscheinStatus, tuevWartungInfo } from "../modules/fuhrpark/logic.js";
+  NACHTRAG_UEBERGANG, nachtragUebergangFehler, nachtragErloesCt, forecast,
+  nachtragUebersicht, nachtragErkennen,
+} from "../modules/projekte/nachtrag.js";
 import { setBestaetigungsTor } from "../lib/woche.js";
 
 const P = (x) => JSON.stringify(x);
-const HEUTE = new Date("2026-08-11T12:00:00");
 
-const TYPEN = [
-  { id: "t1", name: "SAKRA-Schein", kategorie: "schein", pflicht: true,
-    voraussetzungFuerFunktionen: ["150 SA", "175 SA W"], warnungTage: [30, 7] },
-  { id: "t2", name: "ATWS-Berechtigung", kategorie: "schein", pflicht: true,
-    voraussetzungFuerFunktionen: ["400 ATWS B"], warnungTage: [30, 7] },
-  { id: "t3", name: "Arbeitsunfähigkeit", kategorie: "medizinisch", pflicht: false },
-  { id: "t4", name: "Arbeitsvertrag", kategorie: "vertrag", pflicht: false },
-  { id: "t5", name: "PSA-Quittung", kategorie: "psa_quittung", pflicht: false },
-];
-const DOKS = [
-  { id: "d1", mitarbeiterId: "m1", typId: "t1", ablaufAm: "2026-08-12", dateiId: "f1",
-    createdAt: "2026-08-06T08:00:00Z", pruefung: { status: "geprueft", von: "Verwaltung", am: "2026-07-01" } },
-  { id: "d2", mitarbeiterId: "m2", typId: "t1", ablaufAm: "2026-08-10", dateiId: "f2",
-    createdAt: "2026-08-06T08:00:00Z", pruefung: { status: "geprueft", von: "Verwaltung", am: "2026-07-01" } },
-  { id: "d3", mitarbeiterId: "m1", typId: "t3", ablaufAm: "", dateiId: "f3", createdAt: "2026-08-06T08:00:00Z" },
-  { id: "d4", mitarbeiterId: "m1", typId: "t4", ablaufAm: "", dateiId: "f4", createdAt: "2026-07-01T08:00:00Z" },
-  { id: "d5", mitarbeiterId: "m2", typId: "t1", ablaufAm: "2027-06-30", dateiId: "f5",
-    createdAt: "2026-08-06T08:00:00Z", pruefung: { status: "geprueft", von: "Verwaltung", am: "2026-08-05" } },
-  { id: "d6", mitarbeiterId: "m1", typId: "t2", ablaufAm: "2026-09-30", dateiId: "f6",
-    createdAt: "2026-08-06T08:00:00Z", pruefung: { status: "unklar", von: "Verwaltung", am: "2026-08-06" } },
-  { id: "d7", mitarbeiterId: "m3", typId: "t5", ablaufAm: "", dateiId: "f7", deletedAt: "2026-08-01" },
-];
-const MA = [{ id: "m1", name: "Anna" }, { id: "m2", name: "Bertan" }, { id: "m3", name: "Carlos" }];
+const PROJEKT = {
+  id: "p1", pnr: "PR-100", name: "Sanierung Fulda", kunde: "DB Netz",
+  anrs: ["A-4711", "A-4712"], baustellen: ["Erfurt Nord"],
+  zeitraum: { von: "2026-08-01", bis: "2026-08-31" },
+  budget: { gesamt: 50000 },
+  preise: { 150: 55, 100: 48, 400: 62 },
+  sollStunden: { 150: 200, 100: 150, 400: 40 },
+};
+const KATALOG = { 150: 52, 100: 45, 400: 60, 275: 70 };
 
-describe("G14", () => {
+const tagObj = (anr, pnr, status = "") =>
+  ({ uhrzeit: "07:00-16:00", kunde: "DB Netz", anr, pnr, status });
+const W = {
+  tag: "KW33", monday: MONTAG,
+  blocks: [
+    // ① par Projekt-Nr ET A-Nummer
+    { addr: "a", titles: ["Fulda Hbf", "Fulda Hbf", "", "", "", "", ""],
+      days: [tagObj("A-4711", "PR-100"), tagObj("A-4711", "PR-100"), {}, {}, {}, {}, {}],
+      pers: [{ perDay: [{ funktion: "150 SA", gemeldet: "Anna" }, { funktion: "150 SA", gemeldet: "Anna" }, {}, {}, {}, {}, {}] },
+        { perDay: [{ funktion: "100 SI", gemeldet: "Bertan" }, { funktion: "100 SI", gemeldet: "Bertan" }, {}, {}, {}, {}, {}] }],
+      mat: [{ name: "ATWS-Signalgeber", menge: 4 }] },
+    // ② par A-Nummer SEULE (pas de Projekt-Nr saisie)
+    { addr: "b", titles: ["Kassel Gbf", "", "", "", "", "", ""],
+      days: [tagObj("A-4712", ""), {}, {}, {}, {}, {}, {}],
+      pers: [{ perDay: [{ funktion: "400 ATWS B", gemeldet: "Carlos" }, {}, {}, {}, {}, {}, {}] }], mat: [] },
+    // ③ par NOM seul, sans aucun numéro
+    { addr: "c", titles: ["Erfurt Nord", "", "", "", "", "", ""],
+      days: [tagObj("", ""), {}, {}, {}, {}, {}, {}],
+      pers: [{ perDay: [{ funktion: "150 SA", gemeldet: "Dora" }, {}, {}, {}, {}, {}, {}] }], mat: [] },
+    // ④ un AUTRE client — ne doit jamais entrer
+    { addr: "d", titles: ["Hamburg Süd", "", "", "", "", "", ""],
+      days: [{ uhrzeit: "07:00-16:00", kunde: "Strabag", anr: "A-9999", pnr: "PR-999" }, {}, {}, {}, {}, {}, {}],
+      pers: [{ perDay: [{ funktion: "150 SA", gemeldet: "Emre" }, {}, {}, {}, {}, {}, {}] }], mat: [] },
+    // ⑤ le MÊME chantier ressaisi, une fois avec le numéro, une fois sans
+    { addr: "e", titles: ["fulda hbf", "", "", "", "", "", ""],
+      days: [{ uhrzeit: "07:00-16:00", kunde: "", anr: "", pnr: "" }, {}, {}, {}, {}, {}, {}],
+      pers: [{ perDay: [{ funktion: "275 MO LF", gemeldet: "Anna" }, {}, {}, {}, {}, {}, {}] }], mat: [] },
+    // ⑥ hors période du projet (septembre)
+    { addr: "f", titles: ["Fulda Hbf", "", "", "", "", "", ""],
+      days: [{}, {}, {}, {}, {}, {}, {}],
+      pers: [{ perDay: [{}, {}, {}, {}, {}, {}, {}] }], mat: [] },
+  ],
+};
+// ⑦ un Ausfall sur le projet
+const WA = JSON.parse(JSON.stringify(W));
+WA.blocks[0].days[1].status = "Ausfallschicht unbezahlt";
+
+describe("G15", () => {
   it("mesure", async () => {
     const L = [];
     const say = (k, v) => L.push(k + " = " + (typeof v === "string" ? v : P(v)));
     setBestaetigungsTor(null);
 
-    // ---------- 1. LE STATUT D'UN DOCUMENT ----------
-    say("kategorien", DOKUMENT_KATEGORIEN.map((k) => `${k}=${kategorieLabel(k)}`));
-    say("warnung", WARNUNG_STANDARD);
-    say("tageBis", ["2026-08-12", "2026-08-10", "2026-09-30", "2027-06-30", ""]
-      .map((d) => `${d || "leer"}: ${tageBis(d, HEUTE)}`));
-    say("statusListe", DOKUMENT_STATUS);
-    for (const [nom, abl] of [["morgen", "2026-08-12"], ["gestern", "2026-08-10"],
-      ["heute", "2026-08-11"], ["in7Wochen", "2026-09-30"], ["naechstesJahr", "2027-06-30"],
-      ["unbefristet", ""]]) {
-      const st = dokumentStatus(abl, [30, 7], HEUTE);
-      say("status." + nom, `${st} · ${P(statusInfo(st))}`);
-    }
-    say("medizinisch", DOKUMENT_KATEGORIEN.map((k) => `${k}:${istMedizinisch(k)}`));
+    // ---------- 1. LE RATTACHEMENT ----------
+    say("fnCode", ["150 SA", "100 SI", "400 ATWS B", "275 MO LF", ""].map((f) => `"${f}"->${fnCode(f)}`));
+    const cas = [
+      ["parProjektNr", { pnr: "PR-100", anr: "", baustelle: "X" }],
+      ["parANummer", { pnr: "", anr: "A-4712", baustelle: "X" }],
+      ["parName", { pnr: "", anr: "", baustelle: "Erfurt Nord" }],
+      ["parNameAndereSchreibweise", { pnr: "", anr: "", baustelle: "  ERFURT NORD " }],
+      ["andererKunde", { pnr: "PR-999", anr: "A-9999", baustelle: "Hamburg Süd" }],
+      ["nurKunde", { pnr: "", anr: "", baustelle: "Unbekannt", kunde: "DB Netz" }],
+      ["leer", {}],
+    ];
+    for (const [nom, e] of cas) say("gehoert." + nom, gehoertZuProjekt(PROJEKT, e));
 
-    // ---------- 2. LA VÉRIFICATION HUMAINE ----------
-    say("pruefStichtag", PRUEF_STICHTAG);
-    say("pruefStatus", PRUEF_STATUS.map((s) => `${s}=${PRUEF_LABEL[s]}`));
-    for (const d of DOKS.slice(0, 6)) {
-      const p = dokumentPruefung(d, HEUTE);
-      say("pruefung." + d.id, P(p));
-    }
-    say("voraussetzung", TYPEN.map((t) => `${t.name}: ${istVoraussetzung(t)}`));
-    say("voraussetzung.ohnePflicht", istVoraussetzung({ voraussetzungFuerFunktionen: ["150 SA"] }));
-    say("voraussetzung.leer", istVoraussetzung({}));
+    // ---------- 2. LE PRIX DE VENTE ----------
+    say("preis.ausProjekt", [150, 100, 400].map((c) => `${c}: ${preisVon(PROJEKT, KATALOG, c)} EUR`));
+    say("preis.ausKatalog", `275: ${preisVon(PROJEKT, KATALOG, 275)} EUR (nicht im Projekt)`);
+    say("preis.unbekannt", `999: ${preisVon(PROJEKT, KATALOG, 999)} EUR — kein erfundener Preis`);
+    say("preis.ohneKatalog", `275: ${preisVon(PROJEKT, {}, 275)} EUR`);
 
-    // ---------- 3. QUI PEUT ÊTRE PLANIFIÉ ----------
-    say("regeln", DOKUMENT_REGELN.map((r) => `${r}: ${dokumentRegelLabel(r)}`));
-    say("regelStandard", DOKUMENT_REGEL_STANDARD);
-    say("regel.gesetzt", `${dokumentRegel({ dokumentRegel: "auch_fehlend" })} · unbekannt -> ${dokumentRegel({ dokumentRegel: "quatsch" })}`);
-    for (const m of MA) {
-      const meine = DOKS.filter((d) => d.mitarbeiterId === m.id);
-      const p1 = maPlanbar(meine, TYPEN, ["150 SA"], HEUTE);
-      const p2 = maPlanbar(meine, TYPEN, ["150 SA"], HEUTE, { dokumentRegel: "auch_fehlend" });
-      say("planbar." + m.name, `nur_abgelaufen ${p1.planbar} (${(p1.gruende || []).map((g) => g.typName + (g.fehlt ? " FEHLT" : g.pruef ? " " + g.pruef : " abgelaufen")).join("; ") || "—"}) · auch_fehlend ${p2.planbar} (${(p2.gruende || []).map((g) => g.typName + (g.fehlt ? " FEHLT" : g.pruef ? " " + g.pruef : " abgelaufen")).join("; ") || "—"})`);
-    }
-    say("planbar.Anna_ATWS", (() => {
-      const p = maPlanbar(DOKS.filter((d) => d.mitarbeiterId === "m1"), TYPEN, ["400 ATWS B"], HEUTE);
-      return `${p.planbar} (${(p.gruende || []).map((g) => g.typName + (g.fehlt ? " FEHLT" : g.pruef ? " " + g.pruef : " abgelaufen")).join("; ") || "—"})`;
-    })());
-    say("planbar.Bertan_erneuert", "d2 abgelaufen ABER d5 gueltig -> "
-      + maPlanbar(DOKS.filter((d) => d.mitarbeiterId === "m2"), TYPEN, ["150 SA"], HEUTE).planbar);
-    say("nichtPlanbar", nichtPlanbar(MA, DOKS, TYPEN, {}, HEUTE).map((x) => x.name + ": " + x.gruende.map((g) => g.typName + (g.fehlt ? " FEHLT" : g.pruef ? " " + g.pruef : " abgelaufen")).join("; ")));
-    say("nichtPlanbar.streng", nichtPlanbar(MA, DOKS, TYPEN, {}, HEUTE, { dokumentRegel: "auch_fehlend" }).map((x) => x.name + ": " + x.gruende.map((g) => g.typName + (g.fehlt ? " FEHLT" : g.pruef ? " " + g.pruef : " abgelaufen")).join("; ")));
-    say("funktionenVon", "aus MA: " + P(funktionenVon({ id: "m1", funktionen: ["150 SA"] }, {})) + " · aus Mapping: " + P(funktionenVon({ id: "m2" }, { m2: ["400 ATWS B"] })));
+    // ---------- 3. LE IST DU PROJET ----------
+    const ist = projektIst({ weeks: [W], projekt: PROJEKT, katalogKunde: KATALOG });
+    say("ist", `${ist.schichten} Schichten · ${ist.gesamtStunden} h · verbraucht ${ist.verbraucht} EUR`);
+    say("ist.jeCode", P(ist.stunden));
+    say("ist.material", P(ist.material));
+    say("ist.ausserhalb", ist.ausserhalb.length + " Einsätze ausserhalb des Zeitraums");
+    say("ist.ausfaelle", ist.ausfaelle.length);
+    const istA = projektIst({ weeks: [WA], projekt: PROJEKT, katalogKunde: KATALOG });
+    say("istMitAusfall", `${istA.schichten} Schichten · ${istA.gesamtStunden} h · Ausfälle ${istA.ausfaelle.length}`);
+    say("istMitAusfall.detail", istA.ausfaelle.map((a) => `${a.baustelle || a.name} ${a.status || ""}`).slice(0, 3));
 
-    // ---------- 4. CE QUI EXPIRE ----------
-    const ab = laeuftAbListe(DOKS, TYPEN, MA, HEUTE);
-    say("laeuftAb", ab.map((d) => `${d.maName} · ${d.typName} · ${d.status} · ${d.tage} Tage`));
-    say("laeuftAb.geloeschte", ab.filter((d) => d.id === "d7").length + " (geloeschte zaehlen nicht)");
-    say("dokumenteVon.Anna", dokumenteVon(DOKS, TYPEN, "m1", HEUTE)
-      .map((d) => `${d.typName} (${d.kategorie}) ${d.status}`));
-    say("dokumenteVon.Carlos", dokumenteVon(DOKS, TYPEN, "m3", HEUTE).length + " (das geloeschte ist raus)");
+    // ---------- 4. LA CORRECTION MANUELLE ----------
+    say("korrektur.leer", P(mitIstKorrektur(ist, PROJEKT, KATALOG)).slice(0, 160));
+    const pKorr = { ...PROJEKT, istKorrektur: { 150: 100 } };
+    const k = mitIstKorrektur(ist, pKorr, KATALOG);
+    say("korrektur.gesetzt", `${k.gesamtStunden} h · ${k.verbraucht} EUR · korrigiert ${k.korrigiert}`);
+    say("korrektur.ohneCodeBleibt", `Original ${ist.gesamtStunden} h davon mit Code ${Object.values(ist.stunden).reduce((s, x) => s + x, 0)} h`);
 
-    // ---------- 5. LE PERMIS ET LE TÜV ----------
-    say("fs.gueltig", P(fuehrerscheinStatus({ nummer: "A1", gueltigBis: "2031-01-01" }, HEUTE)));
-    say("fs.laeuftAb", P(fuehrerscheinStatus({ nummer: "A1", gueltigBis: "2026-09-15" }, HEUTE)));
-    say("fs.abgelaufen", P(fuehrerscheinStatus({ nummer: "A1", gueltigBis: "2026-08-10" }, HEUTE)));
-    say("fs.fehlt", P(fuehrerscheinStatus(null, HEUTE)));
-    say("tuev.gueltig", P(tuevWartungInfo("2027-05-31", HEUTE)));
-    say("tuev.abgelaufen", P(tuevWartungInfo("2026-07-31", HEUTE)));
-    say("tuev.ohne", P(tuevWartungInfo("", HEUTE)));
+    // ---------- 5. LE BUDGET ----------
+    for (const [nom, verbr] of [["klein", 5000], ["warnung", 41000], ["voll", 50000], ["ueber", 62000]])
+      say("budget." + nom, P(budgetStand(PROJEKT, { verbraucht: verbr })));
+    say("budget.ohneBudget", P(budgetStand({ ...PROJEKT, budget: {} }, { verbraucht: 5000 })));
+    say("budget.echt", P(budgetStand(PROJEKT, ist)));
 
-    // ---------- 6. LE DATENCENTER ----------
-    say("katListe", KATEGORIEN.map((k) => `${k.id} ${k.ic} ${k.label} (${(k.rollen || []).join("/") || "—"})`));
-    say("allesRollen", ALLES_ROLLEN);
-    const profile = ["master", "chefin", "teamleiter", "einsatzleiter", "lohn", "lnb",
-      "kraftstoff", "material", "fuhrpark", "verwaltung", "statistiker", "projektmanager"];
-    for (const d of profile) say("kategorien." + d, kategorienFuer(d).join(","));
-    say("vertraulich.material", `sieht au? ${kategorienFuer("material").includes("au")} · ma_dokument? ${kategorienFuer("material").includes("ma_dokument")} · lohn? ${kategorienFuer("material").includes("lohn")}`);
-    say("vertraulich.verwaltung", `sieht au? ${kategorienFuer("verwaltung").includes("au")} · ma_dokument? ${kategorienFuer("verwaltung").includes("ma_dokument")}`);
-    say("vertraulich.lohn", `sieht lohn? ${kategorienFuer("lohn").includes("lohn")} · au? ${kategorienFuer("lohn").includes("au")}`);
+    // ---------- 6. LES CANDIDATS NACHTRAG ----------
+    const istGross = { ...ist, stunden: { 150: 260, 100: 150, 400: 55, 275: 12 },
+      gesamtStunden: 477, verbraucht: 26000 };
+    const kand = nachtragKandidaten({ projekt: PROJEKT, ist: istGross, katalogKunde: KATALOG });
+    say("kandidaten", kand.map((c) => `${c.typLabel}: ${c.betreff} — ${c.menge} ${c.einheit} = ${c.betrag} EUR`));
+    say("kandidaten.refs", kand.map((c) => c.ref));
+    const schon = kand.slice(0, 1).map((c) => ({ projektId: "p1", ref: c.ref, status: "erfasst" }));
+    say("kandidaten.ohneDoppel", nachtragKandidaten({ projekt: PROJEKT, ist: istGross,
+      katalogKunde: KATALOG, vorhandene: schon }).length + " (einer ist schon erfasst)");
+    say("kandidaten.abgelehntZaehltNicht", nachtragKandidaten({ projekt: PROJEKT, ist: istGross,
+      katalogKunde: KATALOG, vorhandene: kand.map((c) => ({ projektId: "p1", ref: c.ref, status: "abgelehnt" })) }).length
+      + " (ein abgelehnter Nachtrag blockiert den Kandidaten nicht)");
+    say("kandidaten.imSoll", nachtragKandidaten({ projekt: PROJEKT, ist, katalogKunde: KATALOG }).length);
+    say("nummer", `${naechsteNachtragNr([], "p1")} · nach 2 -> ${naechsteNachtragNr([{ projektId: "p1" }, { projektId: "p1" }], "p1")} · anderes Projekt zaehlt nicht -> ${naechsteNachtragNr([{ projektId: "p9" }], "p1")}`);
+    say("typen", P(NACHTRAG_TYP));
+    say("statusListe", NACHTRAG_STATUS);
 
-    // ---------- 7. LES PIÈCES RASSEMBLÉES ----------
-    const week = { tag: "KW33", monday: MONTAG, blocks: [{ addr: "x",
-      titles: ["Fulda Hbf", "", "", "", "", "", ""],
-      days: [{ uhrzeit: "07:00-16:00", anr: "A-4711", kunde: "DB" }, {}, {}, {}, {}, {}, {}],
-      pers: [{ perDay: [{ funktion: "150 SA", gemeldet: "Anna" }, {}, {}, {}, {}, {}, {}] }],
-      mat: [] }] };
-    const alles = sammleDokumente({
-      weeks: [week],
-      lnState: { "KW33|0|0": { st: "geprueft", fileId: "ln1", fname: "LN_Fulda.pdf" } },
-      fuelreq: { belege: [{ id: "b1", dateiId: "tb1", transaktionId: "t1", belegBetrag: 72.4, createdAt: "2026-08-11" }],
-        anfragen: [{ id: "a1", maId: "m1", name: "Anna", dateiId: "an1" }], transaktionen: [{ id: "t1", anfrageId: "a1" }] },
-      fuhrpark: { fahrzeuge: [{ id: "f1", kennzeichen: "KL-JS 100" }], dokumente: [{ id: "fd1", dateiId: "fz1", titel: "Zulassung.pdf", fahrzeugId: "f1" }],
-        protokolle: [{ id: "pr1", dateiId: "pr1", art: "uebernahme", fahrzeugId: "f1" }] },
-      verwaltung: { maDokumente: DOKS, dokumentTypen: TYPEN, mitarbeiter: MA },
-      antraege: [{ id: "an9", art: "krank", typ: "krank", maId: "m1", fileId: "au1", fname: "AU_Anna.pdf", von: "2026-08-10", bis: "2026-08-12" }],
-      lohn: [{ id: "l1", maId: "m1", monat: "2026-07", fileId: "lo1", fname: "Lohn_Anna_07.pdf" }],
-      fotos: { "KW33|0|0": [{ fileId: "fo1", fname: "Gleis.jpg" }] },
-      rechnungZuordnung: { "KW33|0": { nr: "RE-1001", dateiId: "re1", fname: "RE-1001.pdf" } },
-    });
-    say("sammler.anzahl", alles.length);
-    say("sammler.jeKategorie", P(zaehleNachKategorie(alles)));
-    say("sammler.beispiele", alles.slice(0, 8).map((d) => `${d.kategorie}: ${d.titel || d.name || d.id}`));
-    say("sortFelder", SORT_FELDER.map((f) => (typeof f === "string" ? f : f.id || P(f))));
-    say("sortiert.datum", sortiereDokumente(alles, "datum").slice(0, 3).map((d) => d.kategorie));
-    say("filter.kategorie", filtereDokumente(alles, { kategorie: "ln" }).length);
-    say("filter.suche", filtereDokumente(alles, { suche: "Fulda" }).length);
-    say("filter.leer", filtereDokumente(alles, {}).length);
-    say("nurMeine.material", nurMeineKategorien(alles, "material").length + " von " + alles.length);
-    say("nurMeine.verwaltung", nurMeineKategorien(alles, "verwaltung").length);
-    say("nurMeine.master", nurMeineKategorien(alles, "master").length);
-    for (const d of ["material", "kraftstoff", "lohn", "verwaltung", "einsatzleiter", "fuhrpark"])
-      say("geheim." + d, nurMeineKategorien(alles, d).map((x) => x.kategorie).filter((v, i, a) => a.indexOf(v) === i).join(","));
+    // ---------- 7. LE REGISTRE DES CHANTIERS ----------
+    const reg = baustellenRegister({ weeks: [W] });
+    say("register", reg.map((g) => `${g.kunde || "(ohne Kunde)"}: ${g.eintraege.map((c) => `${c.namen.join("/")} [${(c.anrs || []).join(",") || "—"}|${(c.pnrs || []).join(",") || "—"}] ${c.schichten}x`).join(" · ")}`));
+    say("register.fusion", "« Fulda Hbf » mit Nummer und « fulda hbf » ohne Nummer -> "
+      + (reg.flatMap((g) => g.eintraege).find((c) => c.namen.some((n) => /fulda/i.test(n))) || {}).schichten + " Schichten in EINER Zeile");
+    say("vorschlaege", baustellenVorschlaegeFuerProjekt({ weeks: [W], projekt: PROJEKT })
+      .map((c) => `${c.namen.join("/")} [${(c.anrs || []).join(",") || "—"}]`));
+    say("unbekannteNummern", P(unbekannteNummern({ weeks: [W], projekte: [PROJEKT] })).slice(0, 220));
 
-    // ---------- 8. LE CYCLE DE VIE D'UNE PIÈCE ----------
-    say("bearbStatus", BEARB_STATUS.map((s) => `${s}=${(BEARB_META[s] || {}).label || "?"}`));
-    const overlay = { "ln:KW33|0|0": { st: "bearbeitet", von: "LN-Manager", ts: "2026-08-11" } };
-    const mitStatus = wendeOverlayAn(alles, overlay);
-    say("overlay", mitStatus.filter((d) => d.bearbStatus && d.bearbStatus !== "neu")
-      .map((d) => `${d.kategorie}: ${d.bearbStatus}`));
-    say("bearbBilanz", P(bearbBilanz(mitStatus)));
-    say("badge", datencenterBadge(mitStatus, "lnb"));
-    say("badge.master", datencenterBadge(mitStatus, "master"));
+    // ---------- 8. LE CHEMIN D'UN NACHTRAG ----------
+    say("uebergaenge", Object.entries(NACHTRAG_UEBERGANG).map(([k2, v]) => `${k2}->${P(v)}`));
+    const wege = [["erfasst", "pruefung", false], ["erfasst", "eingereicht", false],
+      ["pruefung", "eingereicht", false], ["eingereicht", "genehmigt", false],
+      ["eingereicht", "genehmigt", true], ["eingereicht", "abgelehnt", false],
+      ["eingereicht", "abgelehnt", true], ["abgelehnt", "pruefung", false],
+      ["genehmigt", "abgerechnet", false], ["genehmigt", "abgelehnt", true],
+      ["abgerechnet", "genehmigt", true], ["abgerechnet", "abgerechnet", true]];
+    for (const [von, nach, gf] of wege)
+      say(`weg.${von}->${nach}${gf ? "_GF" : ""}`, nachtragUebergangFehler(von, nach, { istGf: gf }) || "erlaubt");
+    say("weg.unbekannt", nachtragUebergangFehler("quatsch", "genehmigt", { istGf: true }));
 
-    // ---------- 9. L'APP AUTOUR ----------
+    // ---------- 9. L'ARGENT ----------
+    for (const st of NACHTRAG_STATUS)
+      say("erloes." + st, `${nachtragErloesCt({ status: st, betragCt: 330000 }) / 100} EUR`);
+    const nl = [
+      { id: "n1", status: "genehmigt", betragCt: 330000, createdAt: "2026-08-01" },
+      { id: "n2", status: "eingereicht", betragCt: 93000, createdAt: "2026-08-18" },
+      { id: "n3", status: "pruefung", betragCt: 62000, createdAt: "2026-07-25" },
+      { id: "n4", status: "abgelehnt", betragCt: 40000, createdAt: "2026-08-02" },
+    ];
+    say("uebersicht", P(nachtragUebersicht(nl, { heute: new Date("2026-08-11") })).slice(0, 300));
+    const fc = forecast({ budgetCt: 5000000, istKostenCt: 2600000, restKostenCt: 900000,
+      erloesGesichertCt: 4000000, erloesOffenCt: 500000, nachtraege: nl });
+    say("forecast", P(fc).slice(0, 340));
+    say("forecast.ohneNachtrag", P(forecast({ budgetCt: 5000000, istKostenCt: 2600000,
+      restKostenCt: 900000, erloesGesichertCt: 4000000, erloesOffenCt: 500000 })).slice(0, 300));
+    // le projet devient déficitaire, puis revient au vert
+    say("forecast.defizit", P(forecast({ budgetCt: 5000000, istKostenCt: 4600000,
+      restKostenCt: 900000, erloesGesichertCt: 4000000, erloesOffenCt: 0 })).slice(0, 260));
+    say("forecast.wiederGruen", P(forecast({ budgetCt: 5000000, istKostenCt: 4600000,
+      restKostenCt: 200000, erloesGesichertCt: 4000000, erloesOffenCt: 0,
+      nachtraege: [{ status: "genehmigt", betragCt: 1200000 }] })).slice(0, 260));
+
+    // ---------- 10. LA DÉTECTION AUTOMATIQUE ----------
+    const det = nachtragErkennen({
+      plan: { stunden: 390, personen: 4, bisDatum: "2026-08-31", fahrzeuge: 2,
+        unterkunftPlaetze: 4, leistungen: ["Sicherung"], material: [] },
+      ist: { stunden: 477, personen: 6, bisDatum: "2026-09-14", fahrzeuge: 3,
+        unterkunftPlaetze: 6, leistungen: ["Sicherung", "Kabelmontage"],
+        material: [{ name: "Spezialkran", sonder: true, kostenCt: 250000 }] },
+      saetze: { stundeCt: 5500, personTagCt: 44000, fahrzeugTagCt: 12000, unterkunftNachtCt: 4500 } });
+    say("erkennung", `${det.text} · lohnt sich ${det.lohntSich}`);
+    say("erkennung.funde", det.funde.map((f) => `${f.wort} (${f.sicherheit}) ${f.menge} = ${f.betragCt != null ? f.betragCt / 100 + " EUR" : "ohne Betrag"}`));
+    say("erkennung.ohneBetrag", det.ohneBetrag);
+
+    // ---------- 11. L'APP AUTOUR ----------
     const wk = bauWoche({ baustelle: "Kaiserslautern Hbf", tage: [1],
       leute: [{ funktion: "150 SA", gemeldet: "Anna" }, { funktion: "150 SA", gemeldet: "Bertan" },
         { funktion: "100 SI", gemeldet: "Carlos" }] });
@@ -178,20 +196,19 @@ describe("G14", () => {
     const conf2 = { KW33_Anna: { schichten: { "b0:t1:p0": { st: "bestaetigt", ts: TS } } },
       KW33_Bertan: { schichten: { "b0:t1:p1": { st: "bestaetigt", ts: TS } } },
       KW33_Carlos: { schichten: { "b0:t1:p2": { st: "bestaetigt", ts: TS } } } };
-    const r = await radiographie(wk, { conf2, dokumente: DOKS, dokumentTypen: TYPEN });
-    say("app.verwaltung", r.verwaltung);
-    for (const k of ["einsatzplanung", "lohn", "bestaetigung", "durchfuehrung", "ln", "rechnung",
+    const r = await radiographie(wk, { conf2 });
+    for (const key of ["einsatzplanung", "lohn", "bestaetigung", "durchfuehrung", "ln", "rechnung",
       "projekte", "statistik", "statistikDetail", "material", "materialQr", "fahrgemeinschaft",
-      "fuhrpark", "abschluss", "chat", "sync", "ruhig"]) say("app." + k, r[k]);
-    for (const k of Object.keys(r.profil)) say("profil." + k, r.profil[k]);
+      "fuhrpark", "abschluss", "chat", "sync", "ruhig"]) say("app." + key, r[key]);
+    for (const key of Object.keys(r.profil)) say("profil." + key, r.profil[key]);
     say("dispo", r.dispo);
 
-    // ---------- 10. LES DROITS ----------
-    say("recht.verwaltung", rechte("verwaltung"));
-    say("recht.datencenter", rechte("datencenter"));
-    say("recht.medizin", rechte("medizin"));
+    // ---------- 12. LES DROITS ----------
+    say("recht.projekte", rechte("projekte"));
+    say("recht.nachtrag", rechte("nachtrag"));
+    say("recht.kosten", rechte("kosten"));
 
-    console.log("###G14###\n" + L.join("\n") + "\n###END###");
-    expect(DOKS.length).toBe(7);
+    console.log("###G15###\n" + L.join("\n") + "\n###END###");
+    expect(PROJEKT.anrs.length).toBe(2);
   });
 });
