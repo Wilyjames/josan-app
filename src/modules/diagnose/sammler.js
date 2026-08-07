@@ -1,0 +1,71 @@
+// ============================================================
+//  SAMMLER §13.2 — rassemble ce que les onze contrôles peuvent examiner.
+//
+//  Règle du module : ce qu'on ne peut pas lire n'est PAS transmis. La
+//  diagnose répond alors « nicht geprüft » au lieu de « en ordre » — un
+//  contrôle qu'on n'a pas fait ne se raconte pas comme un contrôle
+//  réussi. C'est tout l'intérêt : on sait ce qu'on ne sait pas.
+// ============================================================
+import { BACKUP_KEYS } from "../../lib/backup.js";
+import { weekEinsaetze } from "../../lib/woche.js";
+import { dayDate, isoDay } from "../../lib/dates.js";
+import { clean } from "../../lib/format.js";
+
+/** Les préfixes qu'une clé a le droit de porter. */
+export const ERLAUBTE_PREFIXE = ["state:", "chat:", "file:", "demo:"];
+/** Anciennes clés d'avant la bascule KV — leur présence appelle une migration. */
+export const LEGACY_PREFIXE = ["josan_", "jw_", "v15_", "plan_"];
+
+/**
+ * @param {object} q les sources déjà chargées par l'écran
+ *   { schluessel: [string], istProd, weeks, meldungen, gueltigeZiele,
+ *     kosten, syncFehler }
+ * Chaque champ absent laisse son contrôle non exécuté.
+ */
+export function diagnoseDaten(q = {}) {
+  const daten = {};
+  const schluessel = q.schluessel || null;
+
+  if (schluessel) {
+    daten.schluesselListe = schluessel;
+    daten.erlaubtePrefixe = ERLAUBTE_PREFIXE;
+    // les traces de démo ne comptent que dans les données réelles
+    daten.demoSpuren = schluessel.filter((k) => String(k).startsWith("demo:"))
+      .map((k) => ({ schluessel: k }));
+    daten.istProd = !!q.istProd;
+    daten.legacySchluessel = schluessel.filter((k) =>
+      LEGACY_PREFIXE.some((p) => String(k).startsWith(p)));
+  }
+
+  // les Schichten de toutes les semaines chargées : doublons et
+  // contradictions se voient dans le temps, pas dans une seule semaine.
+  if (q.weeks) {
+    const schichten = [];
+    for (const w of q.weeks || []) {
+      if (!w || !w.monday) continue;
+      for (const e of weekEinsaetze(w) || []) {
+        if (!e || !clean(e.name)) continue;
+        // weekEinsaetze rend l'INDICE du jour ; la date se calcule depuis
+        // le lundi de la semaine — sans elle, deux semaines différentes
+        // se ressembleraient et produiraient de faux doublons.
+        const d = dayDate(w.monday, e.tag);
+        schichten.push({ maName: e.name, datum: d ? isoDay(d) : "",
+          von: e.von || "", bis: e.bis || "", baustelle: e.baustelle || "" });
+      }
+    }
+    daten.schichten = schichten;
+  }
+
+  if (q.meldungen) {
+    daten.meldungen = q.meldungen.map((m) => ({ id: m.id, an: m.an }));
+    if (q.gueltigeZiele) daten.gueltigeZiele = q.gueltigeZiele;
+  }
+  if (q.kosten) daten.kosten = q.kosten;
+  if (q.syncFehler) daten.syncFehler = q.syncFehler;
+
+  return daten;
+}
+
+/** Toutes les clés attendues par le schéma — sert à repérer ce qui manque
+ *  autant que ce qui est en trop. */
+export const BEKANNTE_SCHLUESSEL = BACKUP_KEYS;

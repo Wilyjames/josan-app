@@ -126,27 +126,32 @@ export function nachtragErkennen({ plan = {}, ist = {}, saetze = {} } = {}, rege
 // ============================================================
 //  §9.3 LE CIRCUIT — et l'Erlös qui n'existe qu'après le OUI
 // ============================================================
-export const NACHTRAG_STATUS = ["entwurf", "pruefung", "eingereicht", "genehmigt", "abgelehnt"];
+// Le vocabulaire de statut est celui du module Projekte — il vit déjà dans
+// les données et dans l'écran. Le concept n'en réclame pas un second : il
+// réclame l'étape « Prüfung » qui manquait entre erfasst et eingereicht.
+// Deux listes de statuts pour le même objet finissent toujours par diverger.
 export const NACHTRAG_STATUS_WORT = {
-  entwurf: "Entwurf", pruefung: "In Prüfung", eingereicht: "Eingereicht",
-  genehmigt: "Genehmigt", abgelehnt: "Abgelehnt",
+  erfasst: "Erfasst", pruefung: "In Prüfung", eingereicht: "Eingereicht",
+  genehmigt: "Genehmigt", abgelehnt: "Abgelehnt", abgerechnet: "Abgerechnet",
 };
-// Le chemin autorisé. Un Nachtrag ne saute pas d'étape : on ne soumet pas
-// au client ce que personne n'a relu.
-const UEBERGANG = {
-  entwurf: ["pruefung"],
-  pruefung: ["eingereicht", "entwurf"],
+/** Le chemin autorisé : on ne soumet pas au client ce que personne n'a relu,
+ *  et on ne facture pas ce que le client n'a pas accepté. */
+export const NACHTRAG_UEBERGANG = {
+  erfasst: ["pruefung"],
+  pruefung: ["eingereicht", "erfasst"],
   eingereicht: ["genehmigt", "abgelehnt", "pruefung"],
-  genehmigt: [],
-  abgelehnt: ["pruefung"],   // un refus peut être retravaillé, pas effacé
+  genehmigt: ["abgerechnet"],
+  abgelehnt: ["pruefung"],   // un refus se retravaille, il ne s'efface pas
+  abgerechnet: [],
 };
 
 /** null = le pas est permis, sinon le refus. */
 export function nachtragUebergangFehler(von, nach, { istGf = false } = {}) {
-  if (!NACHTRAG_STATUS.includes(von)) return "unbekannter Ausgangsstatus";
-  if (!NACHTRAG_STATUS.includes(nach)) return "unbekannter Zielstatus";
+  const bekannt = Object.keys(NACHTRAG_UEBERGANG);
+  if (!bekannt.includes(von)) return "unbekannter Ausgangsstatus";
+  if (!bekannt.includes(nach)) return "unbekannter Zielstatus";
   if (von === nach) return null;
-  if (!(UEBERGANG[von] || []).includes(nach))
+  if (!(NACHTRAG_UEBERGANG[von] || []).includes(nach))
     return `von „${NACHTRAG_STATUS_WORT[von]}“ direkt nach „${NACHTRAG_STATUS_WORT[nach]}“ ist nicht vorgesehen`;
   if ((nach === "genehmigt" || nach === "abgelehnt") && !istGf)
     return "nur die Geschäftsführung entscheidet über einen Nachtrag";
@@ -160,23 +165,27 @@ export function nachtragUebergangFehler(von, nach, { istGf = false } = {}) {
  */
 export function nachtragErloesCt(nachtrag) {
   const n = nachtrag || {};
-  return n.status === "genehmigt" ? Math.round(+n.betragCt || 0) : 0;
+  // « abgerechnet » est un genehmigt qui a été facturé : il compte aussi.
+  return (n.status === "genehmigt" || n.status === "abgerechnet")
+    ? Math.round(+n.betragCt || 0) : 0;
 }
 
 /** La vue d'ensemble d'une Baustelle : ce qui est acquis, ce qui est
  *  encore en jeu, et ce qui dort en Entwurf depuis trop longtemps. */
 export function nachtragUebersicht(nachtraege = [], { heute = new Date(), altAbTagen = 14 } = {}) {
   const h = String(heute instanceof Date ? heute.toISOString() : heute).slice(0, 10);
-  const zaehler = Object.fromEntries(NACHTRAG_STATUS.map((s) => [s, 0]));
+  const bekannt = Object.keys(NACHTRAG_UEBERGANG);
+  const zaehler = Object.fromEntries(bekannt.map((s) => [s, 0]));
   let genehmigtCt = 0, offenCt = 0;
   const liegenGeblieben = [];
   for (const n of nachtraege || []) {
-    if (!n || !NACHTRAG_STATUS.includes(n.status)) continue;
+    if (!n || !bekannt.includes(n.status)) continue;
     zaehler[n.status] += 1;
-    if (n.status === "genehmigt") genehmigtCt += Math.round(+n.betragCt || 0);
+    const erloes = nachtragErloesCt(n);
+    if (erloes) genehmigtCt += erloes;
     else if (n.status !== "abgelehnt") offenCt += Math.round(+n.betragCt || 0);
     const seit = String(n.updatedAt || n.createdAt || "").slice(0, 10);
-    if (seit && (n.status === "entwurf" || n.status === "pruefung")) {
+    if (seit && (n.status === "erfasst" || n.status === "pruefung")) {
       const tage = Math.round((new Date(h + "T12:00:00") - new Date(seit + "T12:00:00")) / 86400000);
       if (tage >= altAbTagen)
         liegenGeblieben.push({ id: n.id, betragCt: Math.round(+n.betragCt || 0), tage,

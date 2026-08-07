@@ -30,6 +30,10 @@ import {
   STUFE, schlimmsteStufe, speicherStatistik, fmtBytes,
   anomalienKarten, anomalienGesamt, fehlerZusammenfassung, hatSpeicherWarnung, synchroStatus,
 } from "../logic.js";
+// Konzept Optimierung 08.08 §13.2 — les onze contrôles + le partage
+// technique / métier.
+import { diagnose, reparaturPlan } from "../../../lib/diagnose.js";
+import { diagnoseDaten } from "../sammler.js";
 
 const AMPEL = {
   ok: { farbe: C.green, soft: C.greenSoft, ic: "🟢", label: "OK" },
@@ -79,6 +83,73 @@ function StatusKarte({ stufe, ic, titel, wert, hint, children }) {
         {children}
       </div>
     </div>
+  );
+}
+
+// ============================================================
+//  §13.2 — LES ONZE AUTO-CONTRÔLES.
+//  Deux colonnes, et c'est tout le propos : ce qui se répare seul
+//  (réindexer, rejouer, migrer) et ce qui attend un responsable. Un outil
+//  qui « répare » une heure de travail ou un euro tout seul n'a rien
+//  réparé : il a effacé la trace d'un problème que quelqu'un devait voir.
+// ============================================================
+const SCHWERE_ICON = { fehler: "🔴", warnung: "🟠", hinweis: "🟢" };
+
+function AutoPruefung({ befunde }) {
+  const [detail, setDetail] = useState(null);
+  if (!befunde) return null;
+  const plan = reparaturPlan(befunde);
+  const gA = ampel(befunde.probleme.some((b) => b.schwere === "fehler") ? "kritisch"
+    : befunde.probleme.length ? "warn" : "ok");
+  return (
+    <section className="sec">
+      <div className="sec-h"><span className="sec-n">🔎</span>
+        <span className="sec-t">{tt("AUTOMATISCHE PRÜFUNGEN")}</span>
+        <span className="sec-act"><span className="kf-chip" style={{ background: gA.soft, color: gA.farbe }}>
+          {gA.ic} {tt(befunde.text)}</span></span>
+      </div>
+      <div className="sec-b">
+        <div className="hint">{tt("Technische Befunde lassen sich gefahrlos reparieren. Fachliche NIE automatisch — dahinter steht immer eine Entscheidung, die jemand verantworten muss.")}</div>
+        <div className="kf-liste" style={{ marginTop: 10 }}>
+          {befunde.befunde.map((b) => (
+            <div key={b.pruefung}
+              className={"kf-item " + (b.schwere === "fehler" ? "rot"
+                : b.schwere === "warnung" ? "orange" : "gruen")}>
+              <div className="kf-item-h">
+                <b className="kf-item-t">{SCHWERE_ICON[b.schwere]} {tt(b.text)}</b>
+                <span className="grow" />
+                {b.reparatur !== "keine" && (
+                  <span className={"kf-chip " + (b.reparatur === "technisch" ? "blau" : "orange")}>
+                    {b.reparatur === "technisch" ? tt("technisch reparierbar") : tt("braucht eine Freigabe")}
+                  </span>
+                )}
+                {b.betroffen.length > 0 && (
+                  <button className="linkbtn no-print"
+                    onClick={() => setDetail(detail === b.pruefung ? null : b.pruefung)}>
+                    {detail === b.pruefung ? tt("weniger") : tt("Details")} ({b.betroffen.length})
+                  </button>
+                )}
+              </div>
+              {b.aktion && <div className="kf-item-z"><span>→ {tt(b.aktion)}</span></div>}
+              {detail === b.pruefung && (
+                <div className="kf-item-g" style={{ maxHeight: 180, overflow: "auto" }}>
+                  {b.betroffen.slice(0, 50).map((x, i) => <div key={i} className="fns">{x}</div>)}
+                  {b.betroffen.length > 50 && (
+                    <div className="fns">… {b.betroffen.length - 50} {tt("weitere")}</div>
+                  )}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+        {befunde.nichtGeprueft.length > 0 && (
+          <div className="hint" style={{ marginTop: 8 }}>
+            ⓘ {tt("Nicht geprüft (keine Daten geladen)")}: {befunde.nichtGeprueft.join(", ")}
+          </div>
+        )}
+        <div className="kf-item-z" style={{ marginTop: 8 }}><span className="fns">{tt(plan.text)}</span></div>
+      </div>
+    </section>
   );
 }
 
@@ -135,6 +206,25 @@ export default function DiagnoseView(props) {
 
   const anzahlAnomalien = anomalienGesamt(anomalien);
   const warnStufe = schlimmsteStufe(anomalien.map((k) => k.stufe));
+
+  // ---- §13.2 : les onze auto-contrôles, sur ce qui est réellement chargé.
+  //      Ce qui n'est pas lisible n'est PAS transmis : la diagnose répond
+  //      alors « nicht geprüft » au lieu de « en ordre ».
+  const autoPruefung = useMemo(() => {
+    const snap = speicherSnapshot();
+    const daten = diagnoseDaten({
+      schluessel: Object.keys(snap),
+      istProd: !DEMO && !istGlobalDemo(),
+      weeks: props.data && props.data.weeks,
+      meldungen: null,      // la cloche est par profil : pas de vue globale ici
+      kosten: null,
+      syncFehler: fehler.filter((e) => /sync|409|conflict/i.test(e.text || "")).length
+        ? fehler.filter((e) => /sync|409|conflict/i.test(e.text || ""))
+          .map((e) => ({ schluessel: e.quelle || "—", grund: e.text })) : null,
+    });
+    return diagnose(daten);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [bump, fehler, props.data]);
 
   // ---- Gesamt-Gesundheit (agrégat worst-wins) ----
   const gesamt = schlimmsteStufe([zus.stufe, warnStufe, speicher.stufe, sync.stufe]);
@@ -346,6 +436,8 @@ export default function DiagnoseView(props) {
 
   return (
     <div className="diagnose">
+      {/* Konzept Optimierung 08.08 §13.2 — les onze auto-contrôles. */}
+      <AutoPruefung befunde={autoPruefung} bump={bump} />
       {/* Bloc 6 (Wortlaut 41/42) : les interrupteurs du master. */}
       <section className="sec">
         <div className="sec-h"><span className="sec-n">🎛</span>

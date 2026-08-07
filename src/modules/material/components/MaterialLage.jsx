@@ -1,0 +1,186 @@
+// ============================================================
+//  MaterialLage — Konzept Optimierung 08.08 §6, l'écran.
+//    6.3 l'état RÉEL du stock, lu à travers les neuf états du concept
+//    6.2 ce qui est réutilisable avant de sortir du neuf
+//    6.6 ce que le matériel coûte pour rien
+//
+//  Les trois volets qui font gagner de l'argent tout de suite. La
+//  prévision (6.1), le retour par exception (6.4) et la cascade Storniert
+//  (6.5) se jouent dans les écrans où le geste a lieu — pas ici.
+// ============================================================
+import { useMemo, useState } from "react";
+import { tt } from "../../../i18n.js";
+import { clean, euro } from "../../../lib/format.js";
+import {
+  MAT_LAGE, LAGE_WORT, lageVon, bestandsLage, wiederverwendung, materialAnalyse,
+} from "../bestandslage.js";
+
+const LAGE_FARBE = {
+  verfuegbar: "green", reserviert: "amber", vorbereitet: "amber", unterwegs: "blue",
+  geliefert: "blue", benutzt: "slate", zurueck: "green", defekt: "red", verloren: "red",
+};
+
+/**
+ * `positionen` : ce qui est actuellement dehors ou promis, une ligne par
+ * article et par endroit — [{ artikelId, name, menge, status, baustelle,
+ * preisCt?, seitTagen?, benutzt? }].
+ * `bestand` : le stock du Lager — [{ artikelId, name, menge, minMenge?,
+ * verbrauch30? }].
+ */
+export default function MaterialLage({ positionen = [], bestand = [] }) {
+  const [suche, setSuche] = useState("");
+
+  const lage = useMemo(() => bestandsLage([
+    ...bestand.map((a) => ({ menge: a.menge, status: "im Lager" })),
+    ...positionen,
+  ]), [positionen, bestand]);
+
+  const analyse = useMemo(() => materialAnalyse(positionen, bestand), [positionen, bestand]);
+
+  // 6.2 — pour l'article cherché : qu'est-ce qui traîne déjà dehors ?
+  const wieder = useMemo(() => {
+    const n = clean(suche);
+    if (!n) return null;
+    const treffer = [...bestand, ...positionen]
+      .find((a) => clean(a.name).toLowerCase().includes(n.toLowerCase()));
+    if (!treffer) return null;
+    return { name: treffer.name, ...wiederverwendung(
+      { artikelId: treffer.artikelId, name: treffer.name, menge: 9999 },
+      { vorhanden: positionen.map((p) => ({ ...p, lage: p.lage || lageVon(p.status) })) }) };
+  }, [suche, positionen, bestand]);
+
+  return (
+    <div className="kf-lt">
+      {/* ---------- 6.3 ---------- */}
+      <section className="sec">
+        <div className="sec-h"><span className="sec-n">📦</span>
+          <span className="sec-t">{tt("BESTANDSLAGE")}</span>
+          <span className="sec-act fns">{lage.gesamt} {tt("Einheiten")}</span>
+        </div>
+        <div className="sec-b">
+          <div className="hint">{tt("Neun echte Zustände statt einer Liste von Statustexten. « Frei » ist, was niemandem versprochen ist — alles andere ist gebunden, auch wenn es im Lager steht.")}</div>
+          <div className="kf-zahlen" style={{ marginTop: 10 }}>
+            {MAT_LAGE.filter((l) => lage[l] > 0).map((l) => (
+              <div key={l} className="kf-zahl">
+                <b className={"tnum " + (LAGE_FARBE[l] || "")}>{lage[l]}</b>
+                <span>{tt(LAGE_WORT[l])}</span>
+              </div>
+            ))}
+            <div className="kf-zahl"><b className="tnum green">{lage.frei}</b>
+              <span>{tt("frei verfügbar")}</span></div>
+            <div className="kf-zahl"><b className="tnum amber">{lage.gebunden}</b>
+              <span>{tt("gebunden")}</span></div>
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- 6.2 ---------- */}
+      <section className="sec">
+        <div className="sec-h"><span className="sec-n">♻</span>
+          <span className="sec-t">{tt("VOR DEM NEU-AUSGEBEN")}</span></div>
+        <div className="sec-b">
+          <div className="hint">{tt("Bevor etwas Neues rausgeht: was liegt schon draußen? Beim Team, durch eine Stornierung frei geworden, in Rückgabe, ausgegeben und nachweislich unbenutzt, oder auf einer Baustelle nebenan — in dieser Reihenfolge.")}</div>
+          <input className="inp" style={{ marginTop: 8, maxWidth: 320 }} value={suche}
+            placeholder={tt("Artikel suchen …")} onChange={(e) => setSuche(e.target.value)} />
+          {wieder && (
+            <div className="kf-liste" style={{ marginTop: 10 }}>
+              {!wieder.quellen.length && (
+                <div className="hint">{clean(wieder.name)}: {tt("nichts wiederverwendbar — neu ausgeben")}</div>
+              )}
+              {wieder.quellen.map((q, i) => (
+                <div key={i} className="kf-item gruen">
+                  <div className="kf-item-h">
+                    <b className="kf-item-t">{`${q.nutzbar}× ${clean(wieder.name)}`}</b>
+                    <span className="grow" />
+                    <span className="kf-chip gruen">{tt(q.grund)}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* ---------- 6.6 ---------- */}
+      <section className="sec">
+        <div className="sec-h"><span className="sec-n">📉</span>
+          <span className="sec-t">{tt("WAS DAS MATERIAL UMSONST KOSTET")}</span>
+          <span className="sec-act fns">{tt(analyse.text)}</span>
+        </div>
+        <div className="sec-b">
+          {analyse.verlusteJeBaustelle.length > 0 && (
+            <>
+              <div className="lbl">{tt("Verluste & Schäden je Baustelle")}</div>
+              <div className="kf-liste">
+                {analyse.verlusteJeBaustelle.map((v) => (
+                  <div key={v.baustelle} className="kf-item rot">
+                    <div className="kf-item-h"><b className="kf-item-t">{v.baustelle}</b>
+                      <span className="grow" />
+                      {v.verloren > 0 && <span className="kf-chip rot">{v.verloren} {tt("verloren")}</span>}
+                      {v.defekt > 0 && <span className="kf-chip orange">{v.defekt} {tt("defekt")}</span>}
+                      <b className="tnum">{euro(v.wertCt / 100)}</b>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
+          {analyse.immobil.length > 0 && (
+            <>
+              <div className="lbl" style={{ marginTop: 10 }}>{tt("Liegt draußen und wird nicht gebraucht")}</div>
+              <div className="kf-liste">
+                {analyse.immobil.slice(0, 8).map((x, i) => (
+                  <div key={i} className="kf-item orange">
+                    <div className="kf-item-h"><b className="kf-item-t">{`${x.menge}× ${x.name}`}</b>
+                      <span className="grow" />
+                      <span className="kf-chip grau">{x.baustelle}</span>
+                      <span className="kf-chip orange">{x.tage} {tt("Tage")}</span>
+                      <b className="tnum">{euro(x.wertCt / 100)}</b>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
+          {analyse.knapp.length > 0 && (
+            <>
+              <div className="lbl" style={{ marginTop: 10 }}>{tt("Unter Mindestbestand")}</div>
+              <div className="kf-liste">
+                {analyse.knapp.map((k) => (
+                  <div key={k.name} className="kf-item rot">
+                    <div className="kf-item-h"><b className="kf-item-t">{k.name}</b>
+                      <span className="grow" />
+                      <span className="fns">{k.menge} / {k.minMenge}</span>
+                      <span className="kf-chip rot">−{k.fehlt}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
+          {analyse.ueberbestand.length > 0 && (
+            <>
+              <div className="lbl" style={{ marginTop: 10 }}>{tt("Überbestand — Geld, das im Regal liegt")}</div>
+              <div className="kf-liste">
+                {analyse.ueberbestand.slice(0, 8).map((u) => (
+                  <div key={u.name} className="kf-item">
+                    <div className="kf-item-h"><b className="kf-item-t">{u.name}</b>
+                      <span className="grow" />
+                      <span className="fns">{u.menge} {tt("auf Lager")}</span>
+                      <span className="kf-chip grau">
+                        {u.monate == null ? tt("nie verbraucht") : `${u.monate} ${tt("Monate Vorrat")}`}
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
+          {analyse.text === "nichts Auffälliges" && (
+            <div className="hint">{tt("Nichts Auffälliges — kein Verlust, nichts Liegengebliebenes.")}</div>
+          )}
+        </div>
+      </section>
+    </div>
+  );
+}

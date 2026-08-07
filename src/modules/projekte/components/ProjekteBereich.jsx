@@ -20,10 +20,13 @@ import {
   projektIst, budgetStand, nachtragKandidaten, unbekannteNummern, fnCode, mitIstKorrektur,
   baustellenRegister, baustellenVorschlaegeFuerProjekt,
 } from "../logic.js";
+// §9.3 : le chemin des statuts et la vue d'ensemble vivent ici — une seule
+// source pour l'écran et le repository.
+import { NACHTRAG_UEBERGANG, nachtragUebersicht } from "../nachtrag.js";
 
 const CODES = FUNKTIONEN.map(fnCode);
-const STATUS_FARBE = { erfasst: "slate", eingereicht: "amber", genehmigt: "green", abgelehnt: "red", abgerechnet: "blue" };
-const AKTION_LABEL = { eingereicht: "einreichen", genehmigt: "genehmigt (Kunde)", abgelehnt: "abgelehnt (Kunde)", abgerechnet: "abgerechnet", erfasst: "zurück zu erfasst" };
+const STATUS_FARBE = { erfasst: "slate", pruefung: "amber", eingereicht: "amber", genehmigt: "green", abgelehnt: "red", abgerechnet: "blue" };
+const AKTION_LABEL = { eingereicht: "einreichen", genehmigt: "genehmigt (Kunde)", abgelehnt: "abgelehnt (Kunde)", abgerechnet: "abgerechnet", erfasst: "zurück zu erfasst", pruefung: "zur Prüfung geben" };
 
 /** La barre de budget — verte, ambre à 80 %, rouge au-delà de 100 %. */
 function BudgetBalken({ stand }) {
@@ -41,6 +44,9 @@ export default function ProjekteBereich({ data, drole, toast }) {
   const weeks = useMemo(() => (data && data.weeks) || [], [data]);
   const akteur = drole === "master" ? "Administrator" : drole === "chefin" ? "Geschäftsführung" : "Projektmanager";
   const darfSchreiben = ["master", "chefin", "teamleiter", "projektmanager"].includes(drole);
+  // §9.3 : « nur die Geschäftsführung entscheidet über einen Nachtrag ».
+  // Le Projektmanager prépare et soumet ; il n'accepte pas à la place du client.
+  const darfEntscheiden = ["master", "chefin"].includes(drole);
 
   const q = useQuery({ queryKey: PROJEKTE_QK, queryFn: async () => ({
     projekte: await projekteRepository.liste(),
@@ -482,7 +488,13 @@ export default function ProjekteBereich({ data, drole, toast }) {
       {/* ---- Les Nachträge erfasst : le circuit + le PDF ---- */}
       <section className="sec">
         <div className="sec-h"><span className="sec-n">⚖</span>
-          <span className="sec-t">{tt("NACHTRÄGE")} ({projektNachtraege.length})</span></div>
+          <span className="sec-t">{tt("NACHTRÄGE")} ({projektNachtraege.length})</span>
+          {/* §9.3 — ce qui est acquis, ce qui est encore en jeu, et ce qui
+              dort depuis trop longtemps. Un Nachtrag oublié en « erfasst »
+              est une prestation offerte au client. */}
+          <span className="sec-act fns">{tt(nachtragUebersicht(
+            projektNachtraege.map((n) => ({ ...n, betragCt: Math.round((+n.betrag || 0) * 100) }))).text)}</span>
+        </div>
         <div className="sec-b">
           {/* n°108 : la saisie LIBRE — pour ce que la machine ne détecte pas. */}
           {darfSchreiben && <div className="no-print" style={{ marginBottom: 10 }}>
@@ -515,8 +527,10 @@ export default function ProjekteBereich({ data, drole, toast }) {
           </div>}
           {!projektNachtraege.length && <div className="hint">{tt("Noch keiner erfasst.")}</div>}
           {projektNachtraege.map((n) => {
-            const naechste = { erfasst: ["eingereicht"], eingereicht: ["genehmigt", "abgelehnt"],
-              genehmigt: ["abgerechnet"], abgelehnt: ["erfasst"], abgerechnet: [] }[n.status] || [];
+            // §9.3 : le chemin autorisé vit dans nachtrag.js — une seule
+            // source, pour que l'écran et le repository ne divergent pas.
+            const naechste = (NACHTRAG_UEBERGANG[n.status] || [])
+              .filter((s) => darfEntscheiden || (s !== "genehmigt" && s !== "abgelehnt"));
             return (
               <div key={n.id} className="uk-karte">
                 <div className="uk-kopf">

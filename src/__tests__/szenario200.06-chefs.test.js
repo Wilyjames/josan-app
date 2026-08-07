@@ -169,8 +169,11 @@ describe("⑥ le Projektmanager — budget, Ist, avenants", () => {
     expect([...ordre].sort()).toEqual(ordre);
   });
 
-  it("190 · le circuit d'un avenant a cinq états nommés", () => {
-    expect(NACHTRAG_STATUS).toEqual(["erfasst", "eingereicht", "genehmigt", "abgelehnt", "abgerechnet"]);
+  it("190 · le circuit d'un avenant a six états nommés", () => {
+    // §9.3 (08.08.2026) : « Prüfung » s'insère entre erfasst et eingereicht —
+    // on ne soumet pas au client ce que personne n'a relu.
+    expect(NACHTRAG_STATUS).toEqual(["erfasst", "pruefung", "eingereicht",
+      "genehmigt", "abgelehnt", "abgerechnet"]);
   });
 
   it("191 · le registre fusionne un chantier saisi AVEC et SANS client (n°111)", () => {

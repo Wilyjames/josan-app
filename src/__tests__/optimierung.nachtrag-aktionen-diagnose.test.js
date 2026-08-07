@@ -71,31 +71,39 @@ describe("§9.3 — repérer ce qui a été fait au-delà du convenu", () => {
     expect(n.lohntSich).toBe(false);
   });
 
+  // Le vocabulaire de statut est celui du module Projekte — le concept
+  // n'en réclamait pas un second, il réclamait l'étape « Prüfung ».
   it("le circuit ne saute pas d'étape", () => {
-    expect(nachtragUebergangFehler("entwurf", "pruefung")).toBe(null);
-    expect(nachtragUebergangFehler("entwurf", "eingereicht")).toMatch(/nicht vorgesehen/);
+    expect(nachtragUebergangFehler("erfasst", "pruefung")).toBe(null);
+    expect(nachtragUebergangFehler("erfasst", "eingereicht"),
+      "on ne soumet pas au client ce que personne n'a relu").toMatch(/nicht vorgesehen/);
     expect(nachtragUebergangFehler("eingereicht", "genehmigt", { istGf: true })).toBe(null);
     expect(nachtragUebergangFehler("eingereicht", "genehmigt")).toMatch(/Geschäftsführung/);
-    expect(nachtragUebergangFehler("genehmigt", "entwurf")).toMatch(/nicht vorgesehen/);
+    expect(nachtragUebergangFehler("genehmigt", "erfasst")).toMatch(/nicht vorgesehen/);
+    expect(nachtragUebergangFehler("genehmigt", "abgerechnet"),
+      "on facture ce qui a été accepté").toBe(null);
     expect(nachtragUebergangFehler("abgelehnt", "pruefung"),
       "un refus se retravaille, il ne s'efface pas").toBe(null);
   });
   it("L'ERLÖS N'EXISTE QUE SI C'EST GENEHMIGT", () => {
     expect(nachtragErloesCt({ status: "eingereicht", betragCt: 500000 }),
       "espérer n'est pas encaisser").toBe(0);
+    expect(nachtragErloesCt({ status: "erfasst", betragCt: 500000 })).toBe(0);
     expect(nachtragErloesCt({ status: "genehmigt", betragCt: 500000 })).toBe(500000);
+    expect(nachtragErloesCt({ status: "abgerechnet", betragCt: 500000 }),
+      "facturé = accepté puis encaissé").toBe(500000);
     expect(nachtragErloesCt({ status: "abgelehnt", betragCt: 500000 })).toBe(0);
   });
   it("la vue d'ensemble sépare l'acquis de ce qui dort", () => {
     const u = nachtragUebersicht([
       { id: "a", status: "genehmigt", betragCt: 300000 },
       { id: "b", status: "eingereicht", betragCt: 200000 },
-      { id: "c", status: "entwurf", betragCt: 100000, updatedAt: "2026-07-01" },
+      { id: "c", status: "erfasst", betragCt: 100000, updatedAt: "2026-07-01" },
       { id: "d", status: "abgelehnt", betragCt: 900000 },
     ], { heute: "2026-08-08" });
     expect(u.genehmigtCt).toBe(300000);
     expect(u.offenCt, "le refusé ne compte nulle part").toBe(300000);
-    expect(u.liegenGeblieben[0].id).toBe("c");
+    expect(u.liegenGeblieben[0].id, "erfasst depuis 38 jours").toBe("c");
     expect(u.text).toContain("3000 € genehmigt");
   });
 });

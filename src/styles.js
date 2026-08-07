@@ -1748,6 +1748,22 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .nc-filter button.on{background:${C.shell};border-color:${C.shell};color:#fff}
 .nc-body{max-height:min(58vh,480px);overflow-y:auto;padding:5px 8px 10px}
 .nc-sec{font-size:var(--fs-3xs);font-weight:900;letter-spacing:.7px;text-transform:uppercase;color:${C.slate};padding:10px 8px 5px;display:flex;align-items:center;gap:7px}
+/* §11.1 — la prochaine chose à faire, et les groupes « un fait = un problème ». */
+.nc-naechste{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:left;
+  margin:8px 0 4px;padding:10px 12px;border:1px solid ${C.prim}44;border-radius:12px;cursor:pointer;
+  background:linear-gradient(180deg,${C.primPale},#fff)}
+.nc-naechste b{font-size:var(--fs-3xs);letter-spacing:.7px;text-transform:uppercase;color:${C.primDeep}}
+.nc-naechste span{font-size:var(--fs-md);font-weight:800;color:${C.ink}}
+.nc-naechste i{font-style:normal;font-size:var(--fs-xs);color:${C.slate}}
+.nc-modus{margin-left:auto;border:none;background:none;color:${C.blue};font-size:var(--fs-3xs);
+  font-weight:800;text-transform:none;letter-spacing:0;cursor:pointer;text-decoration:underline}
+.nc-gruppe{border-bottom:1px solid ${C.lineSoft}}
+.nc-gruppe-h{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:none;background:none;
+  padding:11px 10px;cursor:pointer;font-family:inherit;font-size:var(--fs-sm);color:${C.ink}}
+.nc-gruppe-h b{font-weight:800}
+.nc-gruppe-h .fns{font-size:var(--fs-xs);color:${C.slate}}
+.nc-gruppe-pf{color:${C.slate2}}
+.nc-gruppe .nc-item{padding-left:26px;background:${C.paper}}
 .nc-sec i{font-style:normal;background:${C.redSoft};color:${C.red};min-width:16px;height:16px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;padding:0 4px;font-size:var(--fs-3xs)}
 .nc-item{display:flex;gap:9px;padding:10px 11px 10px 9px;border-radius:11px;border-left:3px solid transparent;cursor:pointer;transition:background .13s}
 .nc-item:hover,.nc-item:focus-visible{background:${C.skyPale}}

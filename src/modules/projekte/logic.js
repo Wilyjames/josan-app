@@ -20,7 +20,10 @@ export const PROJEKTE_KEY = "state:projekte";
 export const NACHTRAG_KEY = "state:nachtraege";
 export const KATALOG_KEY = "state:kundenkataloge";
 
-export const NACHTRAG_STATUS = ["erfasst", "eingereicht", "genehmigt", "abgelehnt", "abgerechnet"];
+// §9.3 (08.08.2026) : « Entwurf → Prüfung → Eingereicht → décision GF ».
+// L'étape « pruefung » manquait — on soumettait au client ce que personne
+// n'avait relu. Elle s'insère ici, dans la SEULE liste de statuts du module.
+export const NACHTRAG_STATUS = ["erfasst", "pruefung", "eingereicht", "genehmigt", "abgelehnt", "abgerechnet"];
 export const NACHTRAG_TYP = {
   stunden: "Stunden über Soll",
   funktion_fremd: "Funktion außerhalb des Solls",

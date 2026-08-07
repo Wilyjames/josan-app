@@ -145,7 +145,9 @@ describe("Schuldfrage — nommer n'est pas condamner", () => {
     const n = await notificationsRepository.list({ art: "ma", id: "m1" });
     const entschieden = n.find((x) => x.typ === "stellungnahme_entschieden");
     expect(entschieden).toBeTruthy();
-    expect(JSON.stringify(entschieden)).not.toMatch(/-5|Note|Punkt/);
+    // ce que le Mitarbeiter LIT : ni chiffre, ni mot de notation.
+    // (on ne teste pas l'objet entier — un id aléatoire peut contenir « -5 ».)
+    expect(`${entschieden.titel} ${entschieden.text}`).not.toMatch(/\d+\s*Punkt|Note|Bewertung|[-−]\s?\d/);
   });
 });
 

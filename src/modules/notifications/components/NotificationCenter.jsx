@@ -10,8 +10,23 @@
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { gruppiere, filterePeriode, relZeit, relFrist, istOffen, aktionenFuer } from "../logic.js";
+// Konzept Optimierung 08.08 §11.1 : regrouper, prioriser, dire quoi faire.
+import { meldungenGruppieren, naechsteAktion } from "../../../lib/aktionen.js";
 
 const PERIODEN = [["tag", "Heute"], ["woche", "Woche"], ["monat", "Monat"], ["alle", "Alle"]];
+// À partir d'ici, une liste ne se lit plus ligne à ligne : on regroupe.
+const GRUPPE_AB = 6;
+
+/** Une notification vue comme un « fait » du §11 — on ne devine rien qui
+ *  n'y soit pas : sans montant, il n'y a pas de montant. */
+const alsMeldung = (n) => ({
+  id: n.id, typ: n.typ || n.titel, titel: n.titel,
+  baustelle: (n.ziel && n.ziel.baustelle) || "",
+  maName: (n.ziel && n.ziel.maName) || "",
+  faelligAm: n.deadline, createdAt: n.created_at,
+  blockiert: n.prioritaet === "kritisch",
+  ziel: n.ziel,
+});
 // Petit glyphe par nature d'action (nav volontairement sobre : le libellé porte le sens).
 const AKT_ICON = { bestaetigen: "✓ ", ablehnen: "✕ ", snooze: "⏰ ", nav: "" };
 
@@ -53,6 +68,30 @@ function Eintrag({ n, now, onOeffnen, onAktion }) {
 }
 
 /**
+ * §11.1 — UN GROUPE = UN PROBLÈME. « 10× Tankbeleg fehlt — 4 Baustellen »
+ * au lieu de dix cloches. Le détail reste à un clic : on résume, on ne
+ * cache pas.
+ */
+function Gruppe({ g, now, onOeffnen, onAktion }) {
+  const [offen, setOffen] = useState(false);
+  return (
+    <div className={"nc-gruppe p-" + (g.stufe === "kritisch" ? "kritisch"
+      : g.stufe === "hoch" ? "wichtig" : "info")}>
+      <button className="nc-gruppe-h" onClick={() => setOffen((x) => !x)}>
+        <span className="nc-dot" aria-hidden="true" />
+        <b>{tt(g.titel)}</b>
+        {g.gruende.length > 0 && <span className="fns">{g.gruende.join(" · ")}</span>}
+        <span className="grow" />
+        <span className="nc-gruppe-pf">{offen ? "▾" : "▸"}</span>
+      </button>
+      {offen && g.meldungen.map((n) => (
+        <Eintrag key={n.__n.id} n={n.__n} now={now} onOeffnen={onOeffnen} onAktion={onAktion} />
+      ))}
+    </div>
+  );
+}
+
+/**
  * Centre de notifications (contenu du panneau de la cloche).
  * `onOeffnen(n)`   : marquer lue + naviguer (clic sur le corps de la notif).
  * `onAktion(n, a)` : exécuter une Handlung du registre (bestaetigen/ablehnen/
@@ -64,6 +103,21 @@ export default function NotificationCenter({ list, laedt, onOeffnen, onAktion, o
   const gefiltert = filterePeriode(list || [], periode, now);
   const { zuErledigen, infos } = gruppiere(gefiltert);
   const ungelesen = (list || []).some((n) => !n.gelesen_am);
+
+  // §11.1 — au-delà de six lignes, la liste ne se lit plus : on regroupe
+  // par problème. En dessous, regrouper n'apporterait rien.
+  const [modus, setModus] = useState("auto");
+  const gruppiert = modus === "einzeln" ? false
+    : modus === "gruppen" ? true : zuErledigen.length >= GRUPPE_AB;
+  // (pas de useMemo ici : la liste tient dans une cloche, et le compilateur
+  // React mémoïse mieux que nous ce qui ne dépend que du rendu.)
+  const gruppen = meldungenGruppieren(zuErledigen.map((n) => ({ ...alsMeldung(n), __n: n })))
+    .map((g) => ({ ...g,
+      meldungen: g.meldungen.slice().sort((a, b) =>
+        String(a.__n.created_at || "").localeCompare(String(b.__n.created_at || ""))) }));
+  // §11.1 — LA PROCHAINE CHOSE À FAIRE : une seule, celle qui change le
+  // plus. Une liste triée reste une liste ; une phrase se lit.
+  const naechste = naechsteAktion(zuErledigen.map(alsMeldung), [], { heute: now });
 
   return (
     <div className="ncenter">
@@ -87,12 +141,32 @@ export default function NotificationCenter({ list, laedt, onOeffnen, onAktion, o
         {!laedt && !gefiltert.length && (
           <div className="nc-leer"><b>🔔</b>{tt("Keine Benachrichtigungen")}</div>
         )}
-        {zuErledigen.length > 0 && (
-          <div className="nc-sec">{tt("Zu erledigen")}<i>{zuErledigen.length}</i></div>
+        {naechste && (
+          <button className="nc-naechste" onClick={() => {
+            const erste = zuErledigen.find((n) => n.titel === naechste.titel) || zuErledigen[0];
+            if (erste) onOeffnen(erste);
+          }}>
+            <b>➜ {tt("Als Nächstes")}</b>
+            <span>{tt(naechste.titel)}</span>
+            {naechste.gruende.length > 0 && <i className="fns">{naechste.gruende.join(" · ")}</i>}
+          </button>
         )}
-        {zuErledigen.map((n) => (
-          <Eintrag key={n.id} n={n} now={now} onOeffnen={onOeffnen} onAktion={onAktion} />
-        ))}
+        {zuErledigen.length > 0 && (
+          <div className="nc-sec">{tt("Zu erledigen")}<i>{zuErledigen.length}</i>
+            {zuErledigen.length >= GRUPPE_AB && (
+              <button className="nc-modus" onClick={() => setModus(gruppiert ? "einzeln" : "gruppen")}>
+                {gruppiert ? tt("einzeln zeigen") : tt("gruppieren")}
+              </button>
+            )}
+          </div>
+        )}
+        {gruppiert
+          ? gruppen.map((g) => (
+            <Gruppe key={g.typ} g={g} now={now} onOeffnen={onOeffnen} onAktion={onAktion} />
+          ))
+          : zuErledigen.map((n) => (
+            <Eintrag key={n.id} n={n} now={now} onOeffnen={onOeffnen} onAktion={onAktion} />
+          ))}
         {infos.length > 0 && <div className="nc-sec">{tt("Infos")}</div>}
         {infos.map((n) => (
           <Eintrag key={n.id} n={n} now={now} onOeffnen={onOeffnen} onAktion={onAktion} />

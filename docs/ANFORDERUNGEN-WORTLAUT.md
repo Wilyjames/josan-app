@@ -1556,3 +1556,47 @@ d'optimisation du 08.08)
    RÉSERVE : §6, §9.3, §11 et §13.2 sont livrés en logique + bancs, sans
    écran dédié. §3.4 et §5.2 sont câblés. Les écrans des quatre autres
    restent à faire.]
+
+« termine les 6 points » — puis, pendant le travail : « FUNKTIONSZUSATZ (€/H)
+— JE FUNKTIONSCODE ceci est dependant du mitarbeiter..il ya pas de cas
+general..corrige ca..on doit pouvoir einstellen cela pour chaque
+mitarbeiter »
+
+[→ (121) LES SIX POINTS SONT CÂBLÉS À DES ÉCRANS.
+   · §11 dans la cloche : « Als Nächstes » en tête (une action, celle qui
+     change le plus), et au-delà de six lignes les notifications se
+     regroupent par problème — « 10× Tankbeleg fehlt — 4 Baustellen,
+     500 € » — dépliables d'un clic. On résume, on ne cache pas.
+   · §13.2 dans System-Health : les onze contrôles, deux colonnes —
+     technique réparable seul, métier qui attend une décision. Dès le
+     premier passage il a trouvé « 3 personnes au même moment à deux
+     endroits » et « 1 saisie en double », et il annonce les 6 contrôles
+     qu'il n'a PAS pu faire au lieu de les afficher en vert.
+   · §6 dans Material, onglet « Lage & Analyse » : l'état réel (les neuf
+     états lus par-dessus la trentaine de statuts existants), ce qui est
+     réutilisable avant de sortir du neuf, et ce que le matériel coûte
+     pour rien (pertes, immobilisé, sous le minimum, surstock).
+   · §9.3 dans Projekte : l'étape « Prüfung » a été insérée dans LA liste
+     de statuts existante — pas dans une seconde. Deux vocabulaires pour
+     le même objet finissent toujours par diverger. Le chemin autorisé
+     vit désormais dans un seul fichier, lu par l'écran ET le
+     repository ; seule la GF peut mettre « genehmigt »/« abgelehnt ».
+   · §3.4 et §5.2 étaient déjà câblés.
+
+[→ (122) LE FUNKTIONSZUSATZ DÉPEND DE L'HOMME, PAS DE LA FONCTION SEULE.
+   Le réglage par Mitarbeiter EXISTAIT déjà dans les données
+   (`loehne[maId].zusaetze[code]`, lu par `zusatzFuer`) — mais il vivait
+   derrière un « ± » muet, sous un tableau global dont le sous-titre
+   disait « Gilt überall ». Personne ne pouvait le trouver, et l'écran
+   affirmait le contraire de la règle. Trois corrections :
+   · le tableau global s'appelle maintenant « AUSGANGSWERT, KEIN
+     ALLGEMEINER FALL » et dit qu'il ne vaut que pour ceux chez qui rien
+     n'est saisi ;
+   · sous chaque code il affiche « N× eigen » — combien de Mitarbeiter
+     ont leur propre valeur. Le chiffre dit tout de suite si cette ligne
+     décide encore de quelque chose ;
+   · un bouton « ± Zusätze aller Mitarbeiter einstellen » ouvre le barème
+     individuel de TOUS d'un geste, et le « ± » de chaque ligne porte
+     enfin son nom.
+   Vérifié à l'écran : 3,50 € posé pour un homme → « 1× eigen » sous le
+   code, « ±1 » sur sa ligne.]

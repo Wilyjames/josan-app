@@ -73,7 +73,7 @@ import { StellungnahmeBanner, seedeDemoNotation, useNotation, hinweiseFuerPerson
 import { installFehlerCapture, seedeDemoDiagnose, ladeDiagnose } from "../modules/diagnose/index.js";
 import { seedeDemoSonstigeAntraege } from "../modules/antraege/index.js";
 import { seedeDemoAnschlaege, anschlaegeRepository } from "../modules/anschlaege/index.js";
-import { materialVerlauf, materialDokumentVerlauf, verlaufFiltern, stornoMaterial, keinMaterialAusgang, periodenLabel as matPeriodenLabel, periodenKey as matPeriodenKey, useMaterial, seedeDemoMaterial, lagerInventar, inventarRadar, inventarKennzahlen, MAT_KATEGORIEN, MAT_LAGER, artikelLager, matLagerIcon, matKategorieLabel, MaterialWaechter, materialEngpass, meinMaterial, materialPlanStatus, artikelStand, offeneRueckgaben, DRAUSSEN_STATUS } from "../modules/material/index.js";
+import { materialVerlauf, materialDokumentVerlauf, verlaufFiltern, stornoMaterial, keinMaterialAusgang, periodenLabel as matPeriodenLabel, periodenKey as matPeriodenKey, useMaterial, seedeDemoMaterial, lagerInventar, inventarRadar, inventarKennzahlen, MAT_KATEGORIEN, MAT_LAGER, artikelLager, matLagerIcon, matKategorieLabel, MaterialWaechter, materialEngpass, meinMaterial, materialPlanStatus, artikelStand, offeneRueckgaben, DRAUSSEN_STATUS, normName } from "../modules/material/index.js";
 import { AUSGABE_TYPEN, FIN_DEF, normFin, KM_EINHEIT, KM_KAT, isRegStorno, buildGeld, calcFuelWeek, kostenmodellRechnen } from "../lib/geld.js";
 import { baustellenLoeschplan, baustelleSidecarsLoeschen } from "../lib/baustelleCascade.js";
 import { VERTRAGSARTEN, STEUERKLASSEN, steuerklasseLabel, UEBERZEIT_REGELN, ueberzeitRegelLabel } from "../lib/vertrag.js";
@@ -119,6 +119,7 @@ const MaSonstigeAntraege=faul(()=>import("../modules/antraege/components/MaSonst
 const SchwarzesBrett=faul(()=>import("../modules/anschlaege/components/SchwarzesBrett.jsx"));
 const MaAnschlaege=faul(()=>import("../modules/anschlaege/components/MaAnschlaege.jsx"));
 const MaterialVerfolgung=faul(()=>import("../modules/material/components/MaterialVerfolgung.jsx"));
+const MaterialLage=faul(()=>import("../modules/material/components/MaterialLage.jsx"));
 const MaterialMaBereich=faul(()=>import("../modules/material/components/MaterialMaBereich.jsx"));
 
 // ---------- V13: Sprachen (DE Standard · FR · EN · TR · PL · RO) ----------
@@ -3294,6 +3295,12 @@ function LohnSaetze({data,setStammdaten}){
   // ATWS B +2 … PAR Mitarbeiter — jamais imposé à tous).
   const[q,setQ]=useState("");
   const[zOffen,setZOffen]=useState(null); // maId de l'éditeur ouvert
+  // DÉCISION 08.08.2026 (Wilfrid) : « ceci est dependant du mitarbeiter..il
+  // ya pas de cas general ». Le Zusatz par Mitarbeiter existait, mais il
+  // vivait derrière un « ± » que personne ne trouvait, sous un tableau
+  // global présenté comme LA règle. Il s'ouvre désormais pour tout le monde
+  // d'un geste, et le tableau global n'est plus qu'un point de départ.
+  const[alleZ,setAlleZ]=useState(false);
   const setLohnSatz=(id,key,v)=>{const L={...(sd.loehne||{})};
     L[id]={...(L[id]||{}),[key]:v===""?"":+v};
     setStammdaten({...sd,loehne:L});};
@@ -3317,14 +3324,21 @@ function LohnSaetze({data,setStammdaten}){
   const volumenVon=(v)=>{const e=+((sd.vertragStunden||{})[v.id]);
     return Number.isFinite(e)&&e>0?e:null;};
   return(<>
-    <Sec n="+€" t="FUNKTIONSZUSATZ (€/H) — JE FUNKTIONSCODE"
-      sub="Cahier §6: Stundenlohn = individueller Grundlohn (Std.) + Zusatz der Funktion (z. B. Bahnerder +1 €, ATWS +2 €). Gilt überall, wo unten KEIN expliziter Satz je Mitarbeiter & Funktion steht. UP, Krank, Urlaub und Feiertag erhalten NIE einen Zusatz — nackter Grundlohn.">
+    <Sec n="+€" t="FUNKTIONSZUSATZ (€/H) — AUSGANGSWERT, KEIN ALLGEMEINER FALL"
+      sub="Der Zusatz hängt am MITARBEITER, nicht an der Funktion allein: er wird für jeden einzeln eingestellt (unten, Spalte ± je Mitarbeiter). Was hier steht, ist nur der AUSGANGSWERT für die, bei denen nichts Eigenes hinterlegt ist. UP, Krank, Urlaub und Feiertag erhalten NIE einen Zusatz — nackter Grundlohn.">
       <div className="table-scroll"><table className="tbl loehne">
         <thead><tr>{FUNKTIONEN.map(f=><th key={f} className="r" title={f}>{f.split(" ")[0]}<small>{f.split(" ").slice(1).join(" ")}</small></th>)}</tr></thead>
         <tbody><tr>{FUNKTIONEN.map(f=>{const code=f.split(" ")[0];
           return(<td key={f} className="r"><input className="inp cell lohn" type="number" step="0.5"
             value={(sd.funktionsZusaetze||{})[code]??""} placeholder="0"
-            onChange={e=>setZusatz(code,e.target.value)}/></td>);})}</tr></tbody>
+            onChange={e=>setZusatz(code,e.target.value)}/></td>);})}</tr>
+        {/* Combien de Mitarbeiter ont leur PROPRE valeur pour ce code : le
+            chiffre dit tout de suite si la ligne du dessus décide encore de
+            quelque chose, ou si elle n'est plus qu'un vestige. */}
+        <tr className="lm-det">{FUNKTIONEN.map(f=>{const code=f.split(" ")[0];
+          const n=Object.values(sd.loehne||{}).filter(l=>l&&l.zusaetze
+            &&l.zusaetze[code]!=null&&l.zusaetze[code]!=="").length;
+          return(<td key={f} className="r fns">{n?`${n}× eigen`:"—"}</td>);})}</tr></tbody>
       </table></div></Sec>
     <Sec n="h/M" t="VERTRAGSVOLUMEN (STD./MONAT) — JE VERTRAGSART"
       sub="Bloc 12: Geringfügig 36 h (SAKRA) / 40 h · Teilzeit 80/100 h (mit oder ohne Zuschläge) · Werkstudent 80 h · Vollzeit 168 h sind die Ausgangswerte — alle Volumen bleiben einstellbar. Leeres Feld = Katalogwert; das AZK-Soll aller Nachweise folgt sofort.">
@@ -3335,9 +3349,15 @@ function LohnSaetze({data,setStammdaten}){
           onChange={e=>setVolumen(v.id,e.target.value)}/></td>))}</tr></tbody>
       </table></div></Sec>
     <Sec n="€/h" t="STUNDENLÖHNE (BRUTTO €/H) — JE MITARBEITER & FUNKTION"
-      sub="Std. = individueller GRUNDLOHN. Leere Funktions-Felder: Grundlohn + INDIVIDUELLER Zusatz (±, je Mitarbeiter) — sonst Funktionszusatz oben. Ein ausgefülltes Feld übersteuert alles — es IST der Endsatz.">
-      <input className="inp search no-print" style={{maxWidth:240,marginBottom:8}} value={q}
-        placeholder={tt("Mitarbeiter suchen …")} onChange={e=>setQ(e.target.value)}/>
+      sub="Std. = individueller GRUNDLOHN. Leere Funktions-Felder: Grundlohn + Zusatz DIESES Mitarbeiters (± je Zeile) — nur wenn dort nichts steht, greift der Ausgangswert oben. Ein ausgefülltes Feld übersteuert alles — es IST der Endsatz.">
+      <div className="kf-lt-akt no-print" style={{marginBottom:8}}>
+        <input className="inp search" style={{maxWidth:240}} value={q}
+          placeholder={tt("Mitarbeiter suchen …")} onChange={e=>setQ(e.target.value)}/>
+        {/* Le réglage par Mitarbeiter s'ouvre pour TOUT LE MONDE d'un geste :
+            « il ya pas de cas general » (08.08.2026). */}
+        <button className="btn-ghost sm" onClick={()=>{setAlleZ(x=>!x);setZOffen(null);}}>
+          ± {alleZ?tt("Zusätze einklappen"):tt("Zusätze aller Mitarbeiter einstellen")}</button>
+      </div>
       <div className="table-scroll"><table className="tbl loehne">
         <thead><tr><th>{tt("Mitarbeiter")}</th>
           <th title={tt("Vertragsart — Monatsstunden; Überschuss/Fehl geht in das AZK")}>{tt("Vertrag")}</th>
@@ -3348,10 +3368,10 @@ function LohnSaetze({data,setStammdaten}){
         </tr></thead>
         <tbody>{sd.mitarbeiter.filter(m=>!q||m.name.toLowerCase().includes(q.toLowerCase())).map(m=>{const L=(sd.loehne||{})[m.id]||{};
           return(<React.Fragment key={m.id}><tr><td className="b">{m.name}
-            {/* Bloc 11 : ± ouvre le barème INDIVIDUEL des Zusätze de CE MA. */}
-            <button className="linkbtn no-print" title={tt("Individuelle Funktions-Zusätze dieses Mitarbeiters (Beispiel Lili)")}
-              onClick={()=>setZOffen(zOffen===m.id?null:m.id)}>±</button>
-            {L.zusaetze&&Object.keys(L.zusaetze).length>0&&<span className="wchip blue" title={tt("hat individuelle Zusätze")}>±{Object.keys(L.zusaetze).length}</span>}
+            {/* Le barème de CE Mitarbeiter — nommé, plus caché derrière un signe. */}
+            <button className="linkbtn no-print" title={tt("Funktions-Zusätze dieses Mitarbeiters einstellen")}
+              onClick={()=>setZOffen(zOffen===m.id?null:m.id)}>± {tt("Zusätze")}</button>
+            {L.zusaetze&&Object.keys(L.zusaetze).length>0&&<span className="wchip blue" title={tt("hat eigene Zusätze")}>±{Object.keys(L.zusaetze).length}</span>}
           </td>
             <td><select className="inp cell" style={{minWidth:150}} value={m.vertrag||""}
               onChange={e=>setMa(m.id,{vertrag:e.target.value||undefined})}>
@@ -3372,8 +3392,8 @@ function LohnSaetze({data,setStammdaten}){
             {FUNKTIONEN.map(f=><td key={f} className="r"><input className="inp cell lohn" type="number" step="0.5"
               value={L[f]??""} placeholder="·" onChange={e=>setLohnSatz(m.id,f,e.target.value)}/></td>)}
           </tr>
-          {zOffen===m.id&&<tr className="lm-det"><td colSpan={5} className="fns" style={{textAlign:"right"}}>
-              ± {tt("Individuelle Zusätze (€/h) — leer = globaler Zusatz oben")}:</td>
+          {(alleZ||zOffen===m.id)&&<tr className="lm-det"><td colSpan={5} className="fns" style={{textAlign:"right"}}>
+              ± {tt("Zusätze dieses Mitarbeiters (€/h) — leer = Ausgangswert oben")}:</td>
             {FUNKTIONEN.map(f=>{const code=f.split(" ")[0];
               return(<td key={f} className="r"><input className="inp cell lohn" type="number" step="0.5"
                 value={(L.zusaetze||{})[code]??""} placeholder={String((sd.funktionsZusaetze||{})[code]??"·")}
@@ -3941,7 +3961,10 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
         <button className={seg==="woche"?"on":""} onClick={()=>setSeg("woche")}>{tt("Woche (bearbeiten)")}</button>
         <button className={seg==="verlauf"?"on":""} onClick={()=>setSeg("verlauf")}>{tt("Verlauf")}</button>
         <button className={seg==="bestand"?"on":""} onClick={()=>setSeg("bestand")}>{tt("Bestand & Radar")}</button>
-        <button className={seg==="verfolgung"?"on":""} onClick={()=>setSeg("verfolgung")}>📷 {tt("QR-Verfolgung")}</button></div>
+        <button className={seg==="verfolgung"?"on":""} onClick={()=>setSeg("verfolgung")}>📷 {tt("QR-Verfolgung")}</button>
+        {/* Konzept Optimierung 08.08 §6 : l'état RÉEL, la réutilisation et
+            ce que le matériel coûte pour rien. */}
+        <button className={seg==="lage"?"on":""} onClick={()=>setSeg("lage")}>📉 {tt("Lage & Analyse")}</button></div>
       {seg==="woche"&&week&&<div className="conf-pill">📦 {total} {tt("Positionen ·")} {weekLabel(week)}</div>}
     </div>
     {seg==="woche"&&engpass.length>0&&<section className="mat-engpass"><div className="mat-engpass-h"><span className="mat-engpass-ic">!</span><div>
@@ -3996,6 +4019,17 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
     {seg==="verfolgung"&&<MaterialVerfolgung mat={mat} weeks={data.weeks} mitarbeiter={data.stammdaten.mitarbeiter} wer={werName} toast={toast}
       openId={matDeepId} openEinheit={matDeepUnit} onOpenConsumed={onMatDeepConsumed} admin={drole==="master"}
       onPlanMengeAendern={(v,menge)=>{if(v?.wi==null)return;updateWeek(v.wi,w=>{const m=w.blocks?.[v.bi]?.mat?.[v.mi];if(m)m.menge=menge;});}}/>}
+    {/* §6 — les positions qui sont DEHORS (Verlauf) + le stock du Lager.
+        Le prix et l'ancienneté viennent de l'inventaire : sans eux,
+        l'analyse rendrait des quantités sans valeur. */}
+    {seg==="lage"&&<MaterialLage
+      positionen={planVerlauf.filter(v=>DRAUSSEN_STATUS.includes(clean(v.status))||clean(v.status)==="defekt")
+        .map(v=>{const a=(mat.inventar||[]).find(x=>normName(x.name)===normName(v.artikel||v.name));
+          return{artikelId:a&&a.id,name:v.artikel||v.name,menge:v.menge,status:v.status,
+            baustelle:v.baustelle,preisCt:a?Math.round((+a.preis||0)*100):0,
+            seitTagen:v.monday?Math.round((Date.now()-new Date(v.monday).getTime())/86400000):null};})}
+      bestand={(inventar||[]).map(a=>({artikelId:a.id,name:a.name,menge:a.verfuegbar??a.bestand,
+        minMenge:+a.mindest||0,verbrauch30:a.verbrauch30}))}/>}
     {seg==="bestand"&&<>
     {/* Correction 18.07 : VRAI inventaire du Lager — tous les articles avec
         quantité en stock (saisie/édition dans l'app) ; le disponible se
