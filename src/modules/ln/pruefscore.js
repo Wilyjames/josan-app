@@ -25,18 +25,43 @@ const tag = (d) => String(d || "").slice(0, 10);
  *            dokumentPflicht? }
  *  Rend { unterschiede, score (0–100), stufe, geprueft, vergleichbar }.
  */
+// ------------------------------------------------------------
+//  AUDIT G09 — TOUS LES DÉFAUTS NE COÛTENT PAS LE MÊME PRIX.
+//
+//  Le score comptait les contrôles à l'unité : huit contrôles, un raté,
+//  87,5 % — quel que soit le raté. Une signature manquante et un LN qui
+//  facture 40 h pour 24,75 h faites sortaient tous deux à « 88 % · Kleine
+//  Abweichung », même pastille orange sur la même carte. Le §8.1 demande
+//  à ce score de dire OÙ REGARDER D'ABORD : à réponse identique, il ne
+//  dit plus rien. Et le niveau « kritisch » exigeait cinq ratés sur huit,
+//  c'est-à-dire un LN qui n'existe pas.
+//
+//  Chaque contrôle porte donc ce qu'il coûte. Ce qui part chez le client
+//  — la Baustelle, l'A-Nummer, les heures — pèse cinq ; l'équipe et les
+//  fonctions facturées pèsent trois ; la forme (période, signature,
+//  document) pèse un. Un LN parfait fait toujours 100 %.
+// ------------------------------------------------------------
+export const PRUEF_GEWICHT = {
+  baustelle: 5, anr: 5, stunden: 5,   // ce qui fait la facture
+  team: 3, funktionen: 3,             // ce qui fait le montant
+  zeitraum: 1, unterschrift: 1, dokument: 1, // la forme
+};
+
 export function lnPruefscore(ln, ist = {}) {
   const L = ln || {}, I = ist || {};
   const unterschiede = [];
   let geprueft = 0, bestanden = 0, vergleiche = 0;
+  let gewichtGesamt = 0, gewichtOk = 0;
 
   // moeglich === false → le contrôle est écarté, ni réussi ni raté.
   const pruef = (moeglich, ok, feld, text, vergleich = false) => {
     if (!moeglich) return;
+    const g = PRUEF_GEWICHT[feld] || 1;
     geprueft += 1;
+    gewichtGesamt += g;
     if (vergleich) vergleiche += 1;
-    if (ok) bestanden += 1;
-    else unterschiede.push({ feld, text });
+    if (ok) { bestanden += 1; gewichtOk += g; }
+    else unterschiede.push({ feld, text, gewicht: g });
   };
 
   // ce que le LN doit porter lui-même
@@ -76,11 +101,14 @@ export function lnPruefscore(ln, ist = {}) {
   pruef(lnH > 0 && istH > 0, Math.abs(lnH - istH) <= Math.max(1, istH * 0.05), "stunden",
     `Stunden: LN ${R2(lnH)} h ≠ erfasst ${R2(istH)} h`, true);
 
-  const score = geprueft ? Math.round((bestanden / geprueft) * 100) : 0;
+  const score = gewichtGesamt ? Math.round((gewichtOk / gewichtGesamt) * 100) : 0;
   const stufe = vergleiche === 0 ? "ungeprueft"
     : score === 100 ? "sauber" : score >= 80 ? "kleine_abweichung"
       : score >= 50 ? "pruefen" : "kritisch";
-  return { lnId: L.id, score, stufe, unterschiede, geprueft, vergleichbar: vergleiche > 0 };
+  // Les différences les plus chères en tête : la liste se lit de haut en bas.
+  unterschiede.sort((a, b) => b.gewicht - a.gewicht);
+  return { lnId: L.id, score, stufe, unterschiede, geprueft, bestanden,
+    vergleichbar: vergleiche > 0 };
 }
 
 export const LN_STUFE_WORT = {
