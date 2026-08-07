@@ -84,6 +84,10 @@ function VerbrauchEinstellungen({ einstellungen, speichern, toast }) {
     <section className="sec">
       <div className="sec-h"><span className="sec-n">⚙️</span>
         <span className="sec-t">{tt("EINSTELLUNGEN — VERBRAUCH (AUTO & BUS)")}</span></div>
+      {/* `sec-b` porte la respiration de TOUTES les sections de l app. Sans
+          lui, ce corps se collait au bord de la carte pendant que ses
+          voisines s en ecartaient de 20 px — c est ca, le « disharmonieux ». */}
+      <div className="sec-b">
       <div className="fp-einst">
         <label className="lbl">🚗 {tt("Auto l/100 km")}
           <input className="inp" type="number" step="0.1" min="0" inputMode="decimal"
@@ -94,6 +98,7 @@ function VerbrauchEinstellungen({ einstellungen, speichern, toast }) {
         <button className="btn-prim fp-einst-btn" disabled={busy} onClick={tuSpeichern}>{tt("Speichern")}</button>
       </div>
       <div className="hint">{tt("Leer = Standard (Auto 8 · Bus 12). Ein eigener Wert am Fahrzeug hat immer Vorrang.")}</div>
+      </div>
     </section>
   );
 }
@@ -261,6 +266,7 @@ function FahrzeuglisteTab({ fp, mitarbeiter, toast }) {
           {!form && <button className="btn-ghost sm no-print"
             onClick={() => setForm({ ...LEERES_FORMULAR })}>＋ {tt("Fahrzeug hinzufügen")}</button>}
         </div>
+        <div className="sec-b">
         {fp.laedt && <div className="hint">{tt("Wird geladen …")}</div>}
         {!fp.laedt && !fp.fahrzeuge.length && !form &&
           <div className="hint">{tt("Noch keine Fahrzeuge — lege das erste an.")}</div>}
@@ -280,6 +286,7 @@ function FahrzeuglisteTab({ fp, mitarbeiter, toast }) {
           ))}
         </div>
         <div className="hint">{tt("TÜV-Ampel: grün > 30 Tage · orange ≤ 30 · rot ≤ 7 oder abgelaufen. Frühere Erinnerung (J-60/J-30) im Menü „TÜV & Wartung“.")}</div>
+        </div>
       </section>
     </div>
   );

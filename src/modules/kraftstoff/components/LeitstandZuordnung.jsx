@@ -165,8 +165,11 @@ export default function LeitstandZuordnung({ lt, kaesten = [], zuordnung = {}, o
       <section className="sec">
         <div className="sec-h"><span className="sec-n">{ic}</span>
           <span className="sec-t">{tt(titel)} ({items.length})</span></div>
-        {hinweis && <div className="hint">{tt(hinweis)}</div>}
-        <div className="kf-liste">{items.map((t) => Karte(t))}</div>
+        {/* `sec-b` : la respiration commune a toutes les sections. */}
+        <div className="sec-b">
+          {hinweis && <div className="hint">{tt(hinweis)}</div>}
+          <div className="kf-liste">{items.map((t) => Karte(t))}</div>
+        </div>
       </section>
     );
   };

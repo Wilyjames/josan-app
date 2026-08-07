@@ -495,8 +495,11 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
         <div className="sec-h"><span className="sec-n">⚖</span>
           <div><div className="sec-t">{tt("PRÄSENZ-KONTROLLE — PLAN ⇄ REALITÄT")}</div>
             <div className="sec-sub">{tt("Wer war wirklich da · Ersatz · echte Zeiten · Abweichungen — bestätigen und abschließen.")}</div></div></div>
-        <PraesenzKontrolle week={week} drole={drole} ist={ist} anwesen={anwesen}
-          setIst={setIst} setAnwesen={setAnwesen} toast={toast}/>
+        {/* `sec-b` : la respiration commune a toutes les sections. */}
+        <div className="sec-b">
+          <PraesenzKontrolle week={week} drole={drole} ist={ist} anwesen={anwesen}
+            setIst={setIst} setAnwesen={setAnwesen} toast={toast}/>
+        </div>
       </section>
     </div>
   );

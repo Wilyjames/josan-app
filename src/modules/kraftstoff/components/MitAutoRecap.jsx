@@ -59,6 +59,8 @@ export default function MitAutoRecap({ weeks, anfragen, startIso }) {
     <section className="sec">
       <div className="sec-h"><span className="sec-n">🗓</span>
         <span className="sec-t">{tt("PLAN DER WOCHE (LESEN) — NUR MITARBEITER MIT AUTO")}</span></div>
+      {/* `sec-b` : la respiration commune a toutes les sections. */}
+      <div className="sec-b">
       <div className="kf-per no-print">
         <div className="seg2" role="tablist">
           {PERIODEN_UI.map(([id, l]) => (
@@ -95,6 +97,7 @@ export default function MitAutoRecap({ weeks, anfragen, startIso }) {
         </div>
       ) : <div className="hint">{tt("Keine Auto-Einsätze in diesem Zeitraum.")}</div>}
       <div className="hint">{tt("Nur die Mitarbeiter mit Auto — nicht der ganze Plan. Jede freigegebene Anfrage braucht ihren Tankbeleg; fehlende Belege stehen rot markiert.")}</div>
+      </div>
     </section>
   );
 }

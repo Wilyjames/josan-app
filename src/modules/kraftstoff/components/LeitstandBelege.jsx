@@ -201,11 +201,14 @@ export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisE
         <section key={phase} className="sec">
           <div className="sec-h"><span className="sec-n">{ic}</span>
             <span className="sec-t">{tt(titel)} ({liste.length})</span></div>
-          {liste.length
-            ? <div className="kf-liste">{liste.map((a) => (
-                <TransaktionsKarte key={a.id} a={a} phase={phase} lt={lt} wer={wer} toast={toast} />
-              ))}</div>
-            : <div className="hint">{tt("Nichts in dieser Stufe.")}</div>}
+          {/* `sec-b` : la respiration commune a toutes les sections. */}
+          <div className="sec-b">
+            {liste.length
+              ? <div className="kf-liste">{liste.map((a) => (
+                  <TransaktionsKarte key={a.id} a={a} phase={phase} lt={lt} wer={wer} toast={toast} />
+                ))}</div>
+              : <div className="hint">{tt("Nichts in dieser Stufe.")}</div>}
+          </div>
         </section>
       );
     })}
@@ -251,6 +254,7 @@ export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisE
     <section className="sec">
       <div className="sec-h"><span className="sec-n">€</span>
         <span className="sec-t">{tt("MITARBEITER-KONTEN — SALDEN & AUFRECHNUNG")} ({salden.length})</span></div>
+      <div className="sec-b">
       {salden.length ? salden.map((s) => (
         <div key={s.maId} className="kf-saldozeile">
           <b className="kf-saldozeile-n">{s.name}</b>
@@ -299,6 +303,7 @@ export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisE
         </div>
       )) : <div className="hint">{tt("Noch keine Konten oder Bewegungen.")}</div>}
       <div className="hint">{tt("Negativer Saldo = offene Tankbeleg-Differenzen. Zwei Wege zurück auf 0: die freigeschaltete Aufrechnung zieht den Saldo automatisch von der NÄCHSTEN Freigabe ab — oder der Betrag wird der Lohnbuchhaltung als Abzug gemeldet. Erst deren Bestätigung setzt das Konto auf 0.")}</div>
+      </div>
     </section>
   </>);
 }

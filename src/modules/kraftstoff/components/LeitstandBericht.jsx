@@ -78,6 +78,8 @@ export default function LeitstandBericht({ lt }) {
     <section className="sec">
       <div className="sec-h"><span className="sec-n">Σ</span>
         <span className="sec-t">{tt("BERICHT — BAUSTELLEN vs BESONDERHEITEN")}</span></div>
+      {/* `sec-b` : la respiration commune a toutes les sections. */}
+      <div className="sec-b">
       <div className="seg2 no-print" role="tablist">
         {PERIODEN_UI.map(([id, l]) => (
           <button key={id} className={periode === id ? "on" : ""} role="tab"
@@ -136,6 +138,7 @@ export default function LeitstandBericht({ lt }) {
       )}
       <div className="hint">{tt("Abgelehnte Anfragen kosten nichts und fließen nicht ein. „Vorschlag“ = Summe der berechneten Schätzungen, „Freigegeben“ = Summe der von dir fixierten Beträge — auf den Cent.")}</div>
       <div className="hint">{tt("Die Zahlen sind DYNAMISCH: jede genehmigte Anfrage — mit ihren Umwegen, ihrem Start- und Endpunkt — verändert den jeweiligen Volet (Baustellen oder Besonderheiten). Zeile anklicken zeigt die echten Routen.")}</div>
+      </div>
     </section>
     <KraftstoffAbweichungen />
     </>

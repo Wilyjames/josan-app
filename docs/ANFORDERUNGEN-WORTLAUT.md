@@ -2082,3 +2082,30 @@ abwesentheit »
 
    Vérifié des deux côtés : en réintroduisant le défaut, le banc le nomme ;
    remis, il passe.]
+
+« EINSTELLUNGEN — VERBRAUCH (AUTO & BUS) … et FUHRPARK — FAHRZEUGE (4)
+doivent etre harmoniser police »
+
+[→ (142) UNE SECTION SANS CORPS COLLE SON CONTENU AU BORD.
+   CE N'ÉTAIT PAS LA POLICE. Mesuré au navigateur : toutes les tailles de
+   ces deux sections sont déjà sur l'échelle de la maison, aucune valeur
+   hors barème. Ce qui manquait, c'est `sec-b` — le corps qui porte la
+   respiration de TOUTES les sections de l'app. Dans une section correcte,
+   le contenu commence à 35 px du bord de la carte ; dans ces deux-là, à
+   15 px. Collé. C'est ça que l'œil lit comme « disharmonieux », et c'est
+   structurel, pas typographique.
+
+   HUIT SECTIONS AVAIENT LE MÊME OUBLI, dans quatre modules : les deux du
+   Fuhrpark, la Präsenz-Kontrolle de la Durchführung, les trois étages du
+   Leitstand Kraftstoff (Belege · Zuordnung · Bericht), le récap « Plan der
+   Woche », et les trois volets du board Unbestätigt — dont les lignes
+   touchaient le bord pendant que les listes des autres écrans s'en
+   écartaient. Toutes corrigées, toutes vérifiées à 35 px.
+
+   UNE LIGNE DE CSS AURAIT MASQUÉ LE SYMPTÔME (`.sec>*{padding}`) — et
+   cassé les sections dont le contenu doit toucher les bords. C'est la
+   STRUCTURE qui doit être la même partout, pas un rattrapage.
+
+   LE BANC QUI EMPÊCHE LE RETOUR : `design.sektionen-koerper` lit chaque
+   `<section className="sec">` et exige son `sec-b`. Il laisse passer les
+   bandeaux qui n'ont qu'un en-tête — il n'y a rien à y faire respirer.]

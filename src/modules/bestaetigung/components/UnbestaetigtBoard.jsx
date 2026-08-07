@@ -182,6 +182,10 @@ export default function UnbestaetigtBoard({ week, data, drole, waState, conf, se
           <button className="btn-dark" disabled={busy} onClick={alleErinnern}>
             ⏰ <span>{tt("Alle erinnern")} ({ub.zeilen.length})</span></button></span>}
       </div>
+      {/* `sec-b` : la respiration commune a toutes les sections. Sans lui,
+          les lignes touchaient le bord de la carte pendant que les listes
+          des autres ecrans s en ecartaient de 20 px. */}
+      <div className="sec-b">
       {ub.zeilen.length ? ub.zeilen.map((z) => {
         const offenPanel = erfassenFuer === z.name;
         const tel = telOf(z.name);
@@ -290,12 +294,14 @@ export default function UnbestaetigtBoard({ week, data, drole, waState, conf, se
           })()}
         </div>);
       }) : <div className="hint">✓ {tt("Alle eingeplanten Mitarbeiter haben ihre Woche bestätigt.")}</div>}
+      </div>
     </section>
 
     {/* ---------- 2) File de validation Einsatzleiter ---------- */}
     <section className="sec">
       <div className="sec-h"><span className="sec-n">✓</span>
         <span className="sec-t">{tt("WHATSAPP-RÜCKMELDUNGEN — VALIDIERUNG EINSATZLEITUNG")} ({ub.offeneRueck.length})</span></div>
+      <div className="sec-b">
       {ub.offeneRueck.length ? ub.offeneRueck.map((r) => {
         const einsatz = r.umfang === "schicht"
           ? weekEinsaetze(week).find((e) => e.name === r.name && sKey(e) === r.schichtKey)
@@ -324,12 +330,14 @@ export default function UnbestaetigtBoard({ week, data, drole, waState, conf, se
           {new Date(r.entschieden_am).toLocaleString(activeLocale(), { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}
           {(r.uebersprungen || []).length > 0 && ` · ${(r.uebersprungen).length} ${tt("übersprungen")}`}</span>))}
       </div>}
+      </div>
     </section>
 
     {/* ---------- 3) Planungs-Fälle documentés ---------- */}
     <section className="sec">
       <div className="sec-h"><span className="sec-n">⚠</span>
         <span className="sec-t">{tt("PLANUNGS-FÄLLE")} ({ub.offeneFaelle.length})</span></div>
+      <div className="sec-b">
       {ub.offeneFaelle.length ? ub.offeneFaelle.map((f) => (<div key={f.id} className="ub-fall">
         <div className="ub-fall-t"><b>{f.name}</b> · {new Date(f.created_at).toLocaleString(activeLocale(), { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}</div>
         <div className="ub-fall-b">{f.beschreibung}</div>
@@ -337,6 +345,7 @@ export default function UnbestaetigtBoard({ week, data, drole, waState, conf, se
           onClick={async () => { await rueckRepository.fallErledigt(f.id, wer); toast(tt("Fall als entschieden markiert")); ub.refresh(); }}>
           ✓ {tt("Als entschieden markieren")}</button>}
       </div>)) : <div className="hint">{tt("Keine offenen Planungs-Fälle.")}{erledigteFaelle > 0 && ` (${erledigteFaelle} ${tt("entschieden")})`}</div>}
+      </div>
     </section>
 
     <div className="hint">{tt("Ablauf: Der Einsatzplaner erfasst die WhatsApp-Antwort und validiert sie — sie zählt dann wie eine App-Bestätigung. Es gilt immer die ZULETZT getroffene Entscheidung (WhatsApp oder App); der Mitarbeiter kann jederzeit erneut ändern.")}</div>
