@@ -10,6 +10,18 @@ import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { herkunftFelder } from "../../lib/herkunft.js";
 import { queryClient } from "../../data/queryClient.js";
 import { abschlussFehler } from "./logic.js";
+import { darfSchreiben } from "../../lib/roles.js";
+
+// AUDIT G17 — L ECRAN CACHE LE BOUTON, LE DEPOT NE VERIFIAIT RIEN.
+// Fermer un mois fige la photo de la paie : trois profils seulement en ont
+// le droit (master, chefin, lohn), et l ecran masque correctement le bouton
+// pour les autres. Mais schliessen() acceptait n importe quel akteur : la
+// garde vivait dans le composant, pas dans le geste. Le module Kraftstoff
+// avait deja tranche autrement pour un acte moins lourd (le Belegverlust
+// prend une rolle et refuse). On aligne, sans casser personne : la rolle est
+// FACULTATIVE, et seul un appelant qui la fournit se fait juger.
+const rolleFehler = (rolle) => (rolle && !darfSchreiben("abschluss", rolle)
+  ? "Nur Geschaeftsfuehrung, Lohnbuchhaltung und Administrator schliessen einen Monat" : null);
 
 export const ABSCHLUSS_KEY = "state:monatsabschluss";
 
@@ -28,7 +40,9 @@ const kv = {
 
   /** FERMER le mois. `erzwungen` : on ferme malgré des points ouverts — c'est
    *  permis (la vie ne s'arrête pas), mais c'est ÉCRIT. */
-  async schliessen({ monat, schnappschuss, akteur, erzwungen = false, notiz }) {
+  async schliessen({ monat, schnappschuss, akteur, erzwungen = false, notiz, rolle = null }) {
+    const rf = rolleFehler(rolle);
+    if (rf) throw new Error(rf);
     const fehler = abschlussFehler({ monat });
     if (fehler) throw new Error(fehler);
     const S = await sGet(ABSCHLUSS_KEY, {});
@@ -62,7 +76,9 @@ const kv = {
   /** ROUVRIR — jamais en silence : un motif est exigé. Rouvrir un mois
    *  clôturé, c'est toucher à des chiffres sur lesquels quelqu'un s'est déjà
    *  appuyé (une paie versée, une facture partie). */
-  async oeffnen({ monat, grund, akteur }) {
+  async oeffnen({ monat, grund, akteur, rolle = null }) {
+    const rf = rolleFehler(rolle);
+    if (rf) throw new Error(rf);
     const S = await sGet(ABSCHLUSS_KEY, {});
     const alt = (S || {})[monat];
     if (!alt || alt.status !== "geschlossen") throw new Error("Monat ist nicht geschlossen");

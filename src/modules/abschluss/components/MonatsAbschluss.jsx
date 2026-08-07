@@ -59,7 +59,7 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
     setBusy(true);
     try {
       await abschlussRepository.schliessen({
-        monat, akteur: tt(drole === "lohn" ? "Lohnbuchhaltung" : "Geschäftsführung"),
+        monat, akteur: tt(drole === "lohn" ? "Lohnbuchhaltung" : "Geschäftsführung"), rolle: drole,
         erzwungen, schnappschuss: schnappschuss({ monat, lohnRes, pruefung }),
       });
       toast && toast(`🔒 ${monatLabel} ${tt("geschlossen")}`);
@@ -71,7 +71,7 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
   const oeffnen = async () => {
     setBusy(true);
     try {
-      await abschlussRepository.oeffnen({ monat, grund,
+      await abschlussRepository.oeffnen({ monat, grund, rolle: drole,
         akteur: tt(drole === "lohn" ? "Lohnbuchhaltung" : "Geschäftsführung") });
       toast && toast(tt("Monat wieder geöffnet"));
       setOeffnenOffen(false); setGrund("");
