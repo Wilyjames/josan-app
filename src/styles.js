@@ -1019,6 +1019,11 @@ html{scroll-behavior:smooth}
 .vlf-e-m{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:4px}
 .vlf-wandel em{font-style:normal;color:${C.prim};padding:0 3px}
 .vlf-grund{margin-top:4px;font-size:var(--fs-sm);color:${C.body}}
+/* §12.3 — ce qu'un changement a ENTRAÎNÉ, et le renvoi d'une correction. */
+.vlf-folgen{margin-top:4px;font-size:var(--fs-sm);font-weight:700;color:${C.primDeep}}
+.vlf-korrigiert,.vlf-korrektur{margin-top:4px;font-size:var(--fs-xs);font-weight:800;
+  color:${C.amber};letter-spacing:.2px}
+.vlf-korrigiert{opacity:.9}
 .vlf-ref{margin-top:2px;word-break:break-word}
 [data-theme=dark] .vlf-e{background:#151B24;border-color:#2A3442;border-left-color:${C.prim}}
 [data-theme=dark] .vlf-dom{background:#1B222D;border-color:#303C4C;color:#96A2B2}

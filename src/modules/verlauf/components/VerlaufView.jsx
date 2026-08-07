@@ -21,6 +21,9 @@ import { verlaufListe, verlaufArchiv } from "../../../lib/verlauf.js";
 import { berlinZeit } from "../../../lib/dates.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { downloadText } from "../../../lib/files.js";
+// §12.3 — les conséquences d'un changement, et la règle « un événement ne
+// se modifie pas : une correction est une entrée de plus ».
+import { konsequenzen, mitKorrekturen } from "../../../lib/konsequenzen.js";
 
 // Le nom lisible d'un domaine — le reste s'affiche tel quel (aucun
 // domaine ne peut donc « disparaître » faute d'étiquette).
@@ -78,7 +81,10 @@ export default function VerlaufView({ toast }) {
     return () => { ok = false; };
   }, []);
 
-  const quelle = useMemo(() => (mitArchiv ? [...alle, ...archiv] : alle), [alle, archiv, mitArchiv]);
+  // §12.3 — une entrée corrigée reste lisible telle qu'elle a été écrite,
+  // mais elle porte le renvoi vers sa correction. On ne réécrit rien.
+  const quelle = useMemo(() => mitKorrekturen(mitArchiv ? [...alle, ...archiv] : alle),
+    [alle, archiv, mitArchiv]);
 
   // Les domaines viennent des DONNÉES — un nouveau module apparaît tout seul.
   const domaenen = useMemo(
@@ -192,6 +198,27 @@ export default function VerlaufView({ toast }) {
                   {e.demo && <span className="wchip amber">{tt("Demo")}</span>}
                 </div>
                 {e.grund && <div className="vlf-grund">💬 {e.grund}</div>}
+                {/* §12.3 — CE QUE ÇA A ENTRAÎNÉ. « Uhrzeit geändert » ne
+                    sert qu'à prouver qu'on a changé quelque chose ; la
+                    suite sert à comprendre pourquoi six personnes n'ont
+                    plus confirmé. */}
+                {(() => {
+                  const k = konsequenzen((e.details && e.details.wirkung) || e.wirkung || {});
+                  return k.punkte.length || k.betroffene.length
+                    ? <div className="vlf-folgen">➜ {tt(k.langtext)}</div> : null;
+                })()}
+                {/* §12.3 — un événement ne se modifie pas : une correction
+                    est une entrée de plus, et l'ancienne le dit. */}
+                {e.korrigiertDurch && (
+                  <div className="vlf-korrigiert">
+                    ✎ {tt("später korrigiert")}
+                    {e.korrigiertDurch[0].grund ? ` — ${e.korrigiertDurch[0].grund}` : ""}
+                    {e.korrigiertDurch[0].akteur ? ` (${e.korrigiertDurch[0].akteur})` : ""}
+                  </div>
+                )}
+                {e.art === "korrektur" && e.korrigiert && (
+                  <div className="vlf-korrektur">✎ {tt("Korrektur einer früheren Eintragung")}</div>
+                )}
                 {refText(e.ref) && <div className="fns vlf-ref">{refText(e.ref)}</div>}
               </div>
             ))}

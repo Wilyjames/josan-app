@@ -47,6 +47,11 @@ export function dubletten(dateien = []) {
     else if (clean(d.lieferant) && +d.betragCt > 0 && tag(d.datum))
       merken(`${norm(d.lieferant)}#${d.betragCt}#${tag(d.datum)}`, DUBLETTE_WAHRSCHEINLICH,
         "gleicher Lieferant, gleicher Betrag, gleicher Tag", d);
+    // ④ un document sans fournisseur ni montant — le cas ordinaire du
+    //   Datencenter : le même nom, sur le même dossier, le même jour.
+    else if (clean(d.name) && clean(d.referenz) && tag(d.datum))
+      merken(`${norm(d.name)}#${norm(d.referenz)}#${tag(d.datum)}`, DUBLETTE_WAHRSCHEINLICH,
+        "gleicher Name, gleiche Zuordnung, gleicher Tag", d);
   }
 
   return [...gruppen.values()]

@@ -1980,7 +1980,25 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     const b=week.blocks[bi];const baustelle=(b&&(b.titles[d]||b.titles.find(Boolean)))||"—";
     const seen=new Set();
     betroffen.forEach(e=>{const id=maByName(data.stammdaten,e.name)?.id;
-      if(id&&!seen.has(id)){seen.add(id);melde(schichtAenderungNotif(id,baustelle,{wi,weekTag:week.tag,block:bi,tag:d}));}});};
+      if(id&&!seen.has(id)){seen.add(id);melde(schichtAenderungNotif(id,baustelle,{wi,weekTag:week.tag,block:bi,tag:d}));}});
+    // §12.3 — LE VERLAUF DIT CE QUE ÇA A ENTRAÎNÉ. C'est l'exemple même du
+    // concept : « 6 Bestätigungen zurückgesetzt, Fahrgemeinschaft muss neu
+    // geprüft werden ». Sans ces conséquences, le journal prouve qu'on a
+    // changé une heure ; il n'explique pas pourquoi six personnes ne se
+    // sont plus présentées.
+    try{
+      const dd=dayDate(week.monday,d);
+      const fgBetroffen=!!(dd&&betroffen.some(e=>{
+        const st=maFgStatusAm({fahrgemeinschaften:fgListe,vorschlaege:fgVorschlaegeListe,
+          maIdOderName:e.name,datum:isoDay(dd)}).stufe;
+        return st==="fahrer"||st==="mitfahrer"||st==="vorschlag";}));
+      logEreignis({domaene:"planung",aktion:"schicht_geaendert",
+        ref:{weekTag:week.tag,block:bi,tag:d,baustelle},
+        details:{wirkung:{bestaetigungenZurueck:betroffen.length,
+          betroffene:[...new Set(betroffen.map(e=>e.name))],
+          fahrgemeinschaft:fgBetroffen,notifikationen:seen.size}}})
+        .catch(err=>console.warn("[plan] Verlauf",err));
+    }catch(err){console.warn("[plan] Verlauf",err);}};
   // CORRECTION 06.08 (bug signalé : « on n'arrive pas à changer le statut
   // d'une Baustelle, ça bugue ») : l'ÉCRITURE PASSE D'ABORD. Auparavant
   // mut() était la dernière ligne — la moindre erreur dans une notification

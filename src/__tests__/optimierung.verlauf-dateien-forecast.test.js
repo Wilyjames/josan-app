@@ -97,6 +97,14 @@ describe("§12.1 — les doublons, et la qualité", () => {
       { id: "3", name: "c", lieferant: "Aral", betragCt: 5000, datum: "2026-08-04" }]);
     expect(d[0].anzahl, "le troisième est un autre jour").toBe(2);
   });
+  it("le cas ordinaire du Datencenter : même nom, même dossier, même jour", () => {
+    const d = dubletten([
+      { id: "1", name: "LN_Speyer.pdf", referenz: "Speyer Bf", datum: "2026-08-03" },
+      { id: "2", name: "ln_speyer.pdf", referenz: "Speyer Bf", datum: "2026-08-03" },
+      { id: "3", name: "LN_Speyer.pdf", referenz: "Speyer Bf", datum: "2026-08-10" }]);
+    expect(d).toHaveLength(1);
+    expect(d[0].anzahl, "le troisième est un autre jour").toBe(2);
+  });
   it("deux documents sans rien de commun ne sont pas rapprochés", () => {
     expect(dubletten([{ id: "1", name: "a" }, { id: "2", name: "b" }])).toEqual([]);
   });

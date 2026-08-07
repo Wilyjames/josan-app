@@ -13,8 +13,11 @@ import { tt, activeLocale } from "../../../i18n.js";
 import { getFile, downloadDataUrl } from "../../../lib/files.js";
 import { sGet } from "../../../lib/storage.js";
 import { BAUSTELLE_DELETE_AUDIT_KEY } from "../../../lib/baustelleCascade.js";
+import { aktiveBaustellenNamen } from "../../../lib/woche.js";
 import { useDatencenter } from "../hooks.js";
 import { KATEGORIEN, SORT_FELDER, katMeta, kategorieReihenfolge, BEARB_STATUS, bearbMeta } from "../logic.js";
+// §12.1/§12.2 — doublons et complétude par Baustelle.
+import DokumentPruefung from "./DokumentPruefung.jsx";
 
 const datumLabel = (iso) => {
   if (!iso) return "—";
@@ -220,6 +223,15 @@ export default function DatencenterView({ data, toast, drole = "" }) {
             </div>}
         </div>
       </section>
+
+      {/* §12.1/§12.2 — les doublons et ce qui manque, chantier par
+          chantier. Ne s'affiche que s'il y a quelque chose à dire. */}
+      <DokumentPruefung dokumente={dz.meine}
+        baustellen={aktiveBaustellenNamen((data && data.weeks) || [])}
+        onOeffnen={(id) => {
+        const d = dz.meine.find((x) => x.id === id);
+        if (d) ansehen(d);
+      }} />
 
       {/* LÖSCH-PROTOKOLL (Wortlaut 40) : ce qui reste d'une suppression. */}
       {protokoll.length > 0 &&

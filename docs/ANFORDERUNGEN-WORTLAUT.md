@@ -1703,3 +1703,37 @@ storniert »
 
    RÉSERVE : §12.1/§12.2 et §12.3 sont livrés en logique + bancs, sans
    écran. §7 et §9.4 sont câblés.]
+
+[→ (126) §12 EST À L'ÉCRAN — ET LE VERLAUF DIT ENFIN LES CONSÉQUENCES.
+
+   §12.1/§12.2 dans le DATENCENTER, section « Prüfung » qui n'apparaît
+   que s'il y a quelque chose à dire :
+   · les DOUBLONS, à deux niveaux — le même fichier (dateiId : certain) et
+     le même nom sur le même dossier le même jour (très probable). Rien
+     n'est supprimé : deux entrées sur le même fichier peuvent être deux
+     rattachements voulus, et c'est à celui qui connaît le dossier de
+     trancher.
+   · la COMPLÉTUDE par Baustelle — LN, Rechnung, Tankbeleg, Foto, avec la
+     phrase qui l'accompagne : « un point de départ raisonnable, pas une
+     loi ».
+
+   DÉFAUT TROUVÉ À LA VÉRIFICATION, pas par les tests : le champ `bezug`
+   d'un document ne porte PAS que des Baustellen — il porte aussi des noms
+   de Mitarbeiter et de dépôt. L'écran inventait sept chantiers
+   (« franck-nami », « Lager Rodgau ») et reprochait un Tankbeleg à un
+   dossier salarié. Il ne juge désormais que les noms présents dans la
+   planification, et seulement les catégories qui appartiennent à un
+   chantier. Sept faux sont redevenus quatre vrais.
+
+   §12.3 dans le VERLAUF. Chaque entrée peut porter ce qu'elle a
+   ENTRAÎNÉ, les gens nommés en premier. Une entrée corrigée reste
+   lisible telle qu'elle a été écrite et porte le renvoi vers sa
+   correction — on ne réécrit rien.
+
+   ET SURTOUT : un PRODUCTEUR est branché, sinon l'affichage serait
+   décoratif. Changer l'horaire d'une Schicht déjà confirmée écrit
+   maintenant l'exemple même du concept. Vérifié en direct :
+   « 2 Mitarbeiter betroffen (Daniel Hebinger, Franck Nami) —
+   2 Bestätigung(en) zurückgesetzt, 2 Benachrichtigung(en) verschickt ».
+   La Fahrgemeinschaft s'y ajoute quand un des concernés y est
+   réellement engagé.]
