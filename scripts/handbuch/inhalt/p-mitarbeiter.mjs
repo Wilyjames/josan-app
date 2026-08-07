@@ -114,7 +114,7 @@ export default {
       status: [
         ["**Netto-Stunden**", "heures réellement travaillées, pauses déduites."],
         ["**Stundenkonto**", "l'écart entre vos heures et l'objectif hebdomadaire."],
-        ["**Resturlaub**", "les jours qu'il vous reste. Le reliquat de l'année précédente **expire le 31 mars**."],
+        ["**Resturlaub**", "les jours qu'il vous reste. Le reliquat de l'année précédente **expire le 30 mars**."],
       ],
       danach: [
         "Les Schichten **storniert** et les Ausfälle non payés ne comptent pas dans le total — c'est normal.",
@@ -503,7 +503,7 @@ export default {
     ["Mon téléphone n'a pas de réseau sur le chantier. Je perds ma saisie ?", "Non. Un bandeau hors ligne s'affiche, votre saisie est mise en file d'attente et part toute seule au retour du réseau. **Ne ressaisissez pas** : vous créeriez un doublon."],
     ["Qui voit mon contact d'urgence ?", "Uniquement la Geschäftsführung, l'Einsatzleitung et l'Administrator, et seulement en cas de besoin réel."],
     ["Qu'est-ce qu'un Sakra ?", "Le Mitarbeiter désigné sur une Schicht pour rapporter le Leistungsnachweis (fonction **150 SA**). Une ⭐ le signale sur la carte du jour. S'il n'y a pas de Sakra dans l'équipe, la responsabilité revient à toute l'équipe."],
-    ["Mon reliquat de congés a baissé sans que je pose de congé.", "Le reliquat de l'année précédente **expire le 31 mars**. Le Verlauf de la Verwaltung porte la trace exacte de l'opération, avec la date."],
+    ["Mon reliquat de congés a baissé sans que je pose de congé.", "Le reliquat de l'année précédente **expire le 30 mars**. Le Verlauf de la Verwaltung porte la trace exacte de l'opération, avec la date."],
   ],
 
   glossar: [

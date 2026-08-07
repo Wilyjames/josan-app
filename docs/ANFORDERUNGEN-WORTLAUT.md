@@ -1842,3 +1842,28 @@ storniert »
    · la relance ne disait plus rien pour une Schicht passée — or c'est
      justement là qu'il y a quelque chose à dire (« seul l'Einsatzleiter
      peut encore inscrire »).]
+
+« dans le monatabschluss ce qui est offen doit etre ouvrable.. quand on
+clik dessus ca doit nous enmener au fall ou tout est regroupé. et ou on
+peut directement faire le traitement de l info »
+
+[→ (130) CE QUI EST OUVERT DOIT S'OUVRIR.
+   Chaque point du Monatsabschluss porte désormais le chemin vers
+   l'endroit où ses cas sont REGROUPÉS et se traitent :
+   · Alle Stunden bestätigt → Bestätigungen (le board, avec les relances)
+   · Ist-Zeiten entschieden → Cockpit, section « Ist-Zeiten bestätigen »
+   · Tankbelege eingereicht → Kraftstoff
+   · Leistungsnachweise vollständig → Leistungsnachweise (et le panneau
+     « Par quoi commencer » y attend déjà)
+   · Kosten-Vorschläge entschieden → Kosten-Zuordnung
+   Un chiffre « 6 offen » qu'on ne peut pas ouvrir oblige à chercher
+   soi-même où sont ces six — et on ne cherche pas : on ferme le mois
+   quand même.
+
+   DÉFAUT TROUVÉ EN CHEMIN : le point « Ist-Zeiten entschieden » n'était
+   alimenté PAR PERSONNE — `offeneIstZeiten` gardait sa valeur par défaut
+   0, donc la ligne affichait toujours ✓. Un feu vert qui ne regardait
+   rien, et le mois se fermait sur des écarts d'heures non tranchés. Il
+   compte maintenant les Ist-Zeiten `st:"offen"` du mois affiché ;
+   vérifié à l'écran : « Ist-Zeiten entschieden — 1 offen » là où il
+   annonçait « in Ordnung ».]

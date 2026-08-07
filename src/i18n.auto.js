@@ -3634,6 +3634,8 @@ export default {
     "Was war falsch? (Pflicht)": "Qu est-ce qui etait faux ? (obligatoire)",
     "Korrektur eintragen": "Enregistrer la rectification",
     "Diese Eintragung richtigstellen": "Rectifier cette entree",
+    "Öffnen in": "Ouvrir dans",
+    "Cockpit — Ist-Zeiten bestätigen": "Cockpit — confirmer les heures reelles",
   },
   "en": {
     "EINE Quelle: NZ, SZ und FZ sind die Zuschlag-Regeln selbst — sie gelten für den LOHN und den NACHWEIS zugleich. ÜZ gilt nur für den Nachweis (Überzeit folgt dem AZK-Regime). Leeres Feld = Standard der Regel.": "ONE source: NZ, SZ and FZ are the surcharge rules themselves — they apply to PAYROLL and the NACHWEIS alike. UZ applies only to the Nachweis (overtime follows the AZK regime). Empty field = rule default.",
@@ -7269,6 +7271,8 @@ export default {
     "Was war falsch? (Pflicht)": "What was wrong? (required)",
     "Korrektur eintragen": "Record the correction",
     "Diese Eintragung richtigstellen": "Correct this entry",
+    "Öffnen in": "Open in",
+    "Cockpit — Ist-Zeiten bestätigen": "Cockpit — confirm actual times",
   },
   "tr": {
     "EINE Quelle: NZ, SZ und FZ sind die Zuschlag-Regeln selbst — sie gelten für den LOHN und den NACHWEIS zugleich. ÜZ gilt nur für den Nachweis (Überzeit folgt dem AZK-Regime). Leeres Feld = Standard der Regel.": "TEK kaynak: NZ, SZ ve FZ zam kurallarinin kendisidir — hem BORDRO hem NACHWEIS icin gecerlidir. UZ yalnizca Nachweis icindir (fazla mesai AZK rejimini izler). Bos alan = kural varsayilani.",
@@ -10904,6 +10908,8 @@ export default {
     "Was war falsch? (Pflicht)": "Ne yanlisti? (zorunlu)",
     "Korrektur eintragen": "Duzeltmeyi kaydet",
     "Diese Eintragung richtigstellen": "Bu kaydi duzelt",
+    "Öffnen in": "Su ekranda ac",
+    "Cockpit — Ist-Zeiten bestätigen": "Cockpit — gercek saatleri onayla",
   },
   "pl": {
     "EINE Quelle: NZ, SZ und FZ sind die Zuschlag-Regeln selbst — sie gelten für den LOHN und den NACHWEIS zugleich. ÜZ gilt nur für den Nachweis (Überzeit folgt dem AZK-Regime). Leeres Feld = Standard der Regel.": "JEDNO zrodlo: NZ, SZ i FZ to same reguly dodatkow — obowiazuja dla PLAC i NACHWEIS jednoczesnie. UZ dotyczy tylko Nachweis (nadgodziny ida za rezimem AZK). Puste pole = standard reguly.",
@@ -14539,6 +14545,8 @@ export default {
     "Was war falsch? (Pflicht)": "Co bylo bledne? (wymagane)",
     "Korrektur eintragen": "Zapisz sprostowanie",
     "Diese Eintragung richtigstellen": "Sprostuj ten wpis",
+    "Öffnen in": "Otworz w",
+    "Cockpit — Ist-Zeiten bestätigen": "Cockpit — potwierdz czasy rzeczywiste",
   },
   "ro": {
     "EINE Quelle: NZ, SZ und FZ sind die Zuschlag-Regeln selbst — sie gelten für den LOHN und den NACHWEIS zugleich. ÜZ gilt nur für den Nachweis (Überzeit folgt dem AZK-Regime). Leeres Feld = Standard der Regel.": "O SINGURA sursa: NZ, SZ si FZ sunt chiar regulile de spor — valabile pentru SALARIU si NACHWEIS deopotriva. UZ e doar pentru Nachweis (orele suplimentare urmeaza regimul AZK). Camp gol = standardul regulii.",
@@ -18174,5 +18182,7 @@ export default {
     "Was war falsch? (Pflicht)": "Ce a fost gresit? (obligatoriu)",
     "Korrektur eintragen": "Inregistreaza rectificarea",
     "Diese Eintragung richtigstellen": "Rectifica aceasta inregistrare",
+    "Öffnen in": "Deschide in",
+    "Cockpit — Ist-Zeiten bestätigen": "Cockpit — confirma orele reale",
   }
 };

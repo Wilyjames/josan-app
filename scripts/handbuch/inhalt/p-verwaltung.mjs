@@ -11,7 +11,7 @@ export default {
     "Tenir le dossier administratif de chaque Mitarbeiter : Scheine, examens, contrats.",
     "Suivre les **Ablaufdaten** et lever ou poser le blocage de planification.",
     "Organiser les **Schulungen** et leurs coûts — pendant une formation, la personne n'est pas planifiable.",
-    "Gérer les **congés** : droits, décisions, compteurs, report au 31.03.",
+    "Gérer les **congés** : droits, décisions, compteurs, report au 30.03.",
     "Saisir les **coûts** : formations, PSA, Verpflegung par chantier, leasing, Kfz-Steuer, assurances, catégories libres.",
     "Tenir le **stock de PSA & vêtements** et passer les commandes.",
     "Consulter les **documents médicaux** — accès **tracé**, article 9 RGPD.",
@@ -48,7 +48,7 @@ export default {
       grp: "Personnel", vues: [
         { label: "Dokumente & Scheine", txt: "les qualifications de chacun, leurs échéances, et le blocage de planification." },
         { label: "Schulungen", txt: "les formations : thème, personnes, période, statut, coût, paiement. Pendant la formation, la personne n'est pas planifiable." },
-        { label: "Urlaub", txt: "le dossier congés de chaque Mitarbeiter : droit, demande, formulaire, décision, report au 31.03." },
+        { label: "Urlaub", txt: "le dossier congés de chaque Mitarbeiter : droit, demande, formulaire, décision, report au 30.03." },
         { label: "Medizin. Unterlagen", txt: "les documents médicaux, article 9 RGPD. Chaque ouverture est enregistrée dans un protocole d'accès." },
         { label: "Stammdaten", txt: "les données de référence des Mitarbeiter." },
       ],

@@ -18,7 +18,20 @@ import { schnappschuss, abweichungZumSchnappschuss } from "../logic.js";
 
 const std = (min) => `${Math.floor((min || 0) / 60)}:${String(Math.abs(min || 0) % 60).padStart(2, "0")}`;
 
-export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, drole, toast }) {
+// Chaque point de contrôle sait OÙ ses cas sont regroupés et traitables.
+// Un chiffre « 6 offen » qu'on ne peut pas ouvrir oblige à chercher soi-même
+// où sont ces six — et on ne cherche pas, on ferme le mois quand même.
+const ZIEL = {
+  bestaetigt: { view: "unbest", wo: "Bestätigungen" },
+  // Les Ist-Zeiten à trancher sont regroupées dans le Cockpit
+  // (« IST-ZEITEN BESTÄTIGEN »), pas dans la Durchführung.
+  ist: { view: "cockpit", wo: "Cockpit — Ist-Zeiten bestätigen" },
+  belege: { view: "fuel", wo: "Kraftstoff" },
+  ln: { view: "ln", wo: "Leistungsnachweise" },
+  kosten: { view: "statzuord", wo: "Kosten-Zuordnung" },
+};
+
+export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, drole, toast, goto }) {
   const [busy, setBusy] = useState(false);
   const [grund, setGrund] = useState("");
   const [oeffnenOffen, setOeffnenOffen] = useState(false);
@@ -86,17 +99,31 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
             <div className="hint">
               {tt("Ein Monat, der nicht geschlossen wird, hört nie auf: jemand korrigiert später eine Schicht, und der bereits gezahlte Lohn stimmt nicht mehr mit dem überein, was die App zeigt. Beim Schließen wird ein Stand festgehalten — danach ist jede Abweichung sichtbar statt unbemerkt.")}
             </div>
-            {pruefung && pruefung.punkte.map((p) => (
-              <div key={p.id} className="drow">
-                <span style={{ color: p.offen ? C.amber : C.green, fontWeight: 900, width: 20 }}>
-                  {p.offen ? "•" : "✓"}</span>
-                <span className="b w150">{tt(p.label)}</span>
-                {p.offen
-                  ? <><b style={{ color: C.amber }}>{p.offen} {tt("offen")}</b>
-                    <span className="fns">{tt(p.hinweis)}</span></>
-                  : <span className="fns">{tt("in Ordnung")}</span>}
-              </div>
-            ))}
+            {pruefung && pruefung.punkte.map((p) => {
+              const ziel = ZIEL[p.id];
+              const oeffenbar = !!(p.offen && ziel && goto);
+              return (
+                <div key={p.id} className="drow">
+                  <span style={{ color: p.offen ? C.amber : C.green, fontWeight: 900, width: 20 }}>
+                    {p.offen ? "•" : "✓"}</span>
+                  <span className="b w150">{tt(p.label)}</span>
+                  {p.offen
+                    ? <>
+                      {/* Ce qui est ouvert doit s'OUVRIR : le chiffre mène là où
+                          ces cas sont regroupés et se traitent. */}
+                      {oeffenbar
+                        ? <button className="linkbtn" style={{ color: C.amber, fontWeight: 800 }}
+                          title={`${tt("Öffnen in")} ${tt(ziel.wo)}`}
+                          onClick={() => goto(ziel.view)}>
+                          {p.offen} {tt("offen")} →</button>
+                        : <b style={{ color: C.amber }}>{p.offen} {tt("offen")}</b>}
+                      <span className="fns">{tt(p.hinweis)}</span>
+                      {oeffenbar && <span className="fns">· {tt(ziel.wo)}</span>}
+                    </>
+                    : <span className="fns">{tt("in Ordnung")}</span>}
+                </div>
+              );
+            })}
             {darfSchliessen && (
               <div className="kf-beleg-row" style={{ marginTop: 10 }}>
                 {pruefung && pruefung.bereit

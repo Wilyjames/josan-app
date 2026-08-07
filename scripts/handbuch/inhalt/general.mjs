@@ -105,7 +105,7 @@ export function GUIDE_GENERAL(G) {
     tableau(["Ce que vous y trouvez", "À quoi ça sert au quotidien"], [
       ["Un LN accepté ou refusé, avec le motif", "retrouver pourquoi une facture a été retardée"],
       ["Une Zuordnung de coût, avec nom et date", "savoir qui a rattaché une dépense à quel chantier"],
-      ["Un congé reporté ou périmé au 31.03", "expliquer un compteur qui a bougé"],
+      ["Un congé reporté ou périmé au 30.03", "expliquer un compteur qui a bougé"],
       ["Une Bestätigung remise à zéro", "prouver qu'un changement d'horaire est à l'origine du re-questionnement"],
     ]) +
     info("Filtres", p("Par domaine, et par période : aujourd'hui · 7 jours · 31 jours · tout. Export CSV en un clic pour une réunion ou un contrôle."))));

@@ -9,7 +9,7 @@ export const META = {
   handbuch: "1.0",
   app: "2.0",
   branche: "v2-socle",
-  commit: "a30ee46",
+  commit: "99a652a",
   stand: "août 2026",
   standLang: "7 août 2026",
 };
@@ -20,6 +20,12 @@ import { fileURLToPath } from "node:url";
 
 const esc = (s) => String(s == null ? "" : s)
   .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+/** Texte nu, sans balisage : pour les attributs alt et title. */
+const nu = (s) => esc(String(s == null ? "" : s)
+  .replace(/\[chip:[a-z]+\]([^[]+)\[\/chip\]/g, "$1")
+  .replace(/\*\*([^*]+)\*\*/g, "$1")
+  .replace(/`([^`]+)`/g, "$1"));
 
 /** Texte enrichi : **gras**, `code`, [chip:vert]texte[/chip], §renvoi§. */
 export function t(s) {
@@ -70,7 +76,7 @@ export function shot(bild, legende, reperes = [], opt = {}) {
     ? `<ul class="legende">${reperes.map((r, i) => `<li><span class="p">${i + 1}</span><span><b>${esc(r.titre)}</b> — ${t(r.txt)}</span></li>`).join("")}</ul>`
     : "";
   return `<figure class="shot${opt.sombre ? " cadre-sombre" : ""}">
-  <img src="bilder/${bild}.webp" alt="${esc(legende || bild)}" loading="lazy">${marques}
+  <img src="bilder/${bild}.webp" alt="${nu(legende || bild)}" loading="lazy">${marques}
   ${legende ? `<figcaption>${t(legende)}</figcaption>` : ""}
 </figure>${list}`;
 }
@@ -78,7 +84,7 @@ export function shot(bild, legende, reperes = [], opt = {}) {
 /** Trois captures alignées : état de départ → geste → résultat. */
 export function suite(a, b, c) {
   const un = (x, cls) => `<figure><div class="etiq ${cls}">${esc(x.etiq)}</div>
-    <div class="shot"><img src="bilder/${bildDatei(x.bild)}.webp" alt="${esc(x.txt)}" loading="lazy"></div>
+    <div class="shot"><img src="bilder/${bildDatei(x.bild)}.webp" alt="${nu(x.txt)}" loading="lazy"></div>
     <p class="muted" style="margin-top:6px">${t(x.txt)}</p></figure>`;
   return `<div class="suite">${un(a, "a")}${un(b, "b")}${un(c, "c")}</div>`;
 }
@@ -161,7 +167,7 @@ export function cover(x) {
     <div><span>Mise à jour</span><b>${META.standLang}</b></div>
     <div><span>Référence</span><b>${META.branche} · ${META.commit}</b></div>
   </div>
-  ${x.bild ? `<div class="cover-shot"><img src="bilder/${bildDatei(x.bild)}.webp" alt="${esc(x.sous)}"></div>` : ""}
+  ${x.bild ? `<div class="cover-shot"><img src="bilder/${bildDatei(x.bild)}.webp" alt="${nu(x.sous)}"></div>` : ""}
 </div></header>`;
 }
 

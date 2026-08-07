@@ -30,7 +30,12 @@ const pied = `<div style="width:100%;font-family:Inter,sans-serif;font-size:7pt;
   padding:0 12mm;display:flex;justify-content:space-between;">
   <span>JOSAN Cockpit Academy</span><span class="pageNumber"></span></div>`;
 
-const browser = await puppeteer.launch({ executablePath: CHROME, headless: "new" });
+// --allow-file-access-from-files : sans ce drapeau, une image chargee en
+// file:// « teinte » le canvas et le re-encodage JPEG echoue silencieusement.
+const browser = await puppeteer.launch({
+  executablePath: CHROME, headless: "new",
+  args: ["--allow-file-access-from-files"],
+});
 for (const f of pages) {
   const p = await browser.newPage();
   await p.goto(pathToFileURL(resolve(HTML, f)).href, { waitUntil: "networkidle0", timeout: 120000 });
@@ -40,7 +45,25 @@ for (const f of pages) {
     await Promise.all([...document.images].filter((i) => !i.complete)
       .map((i) => new Promise((r) => { i.onload = i.onerror = r; })));
     if (document.fonts) await document.fonts.ready;
-  });
+  }, { timeout: 180000 });
+
+  // Les captures sont prises en 1,5× pour l'écran ; à l'impression, 1100 px de
+  // large suffisent largement sur une page A4. Sans ce ré-encodage, un guide
+  // pesait 18 Mo — impossible à envoyer par courriel.
+  await p.evaluate(async (LARGE, Q) => {
+    const cv = document.createElement("canvas");
+    const cx = cv.getContext("2d");
+    for (const img of [...document.images]) {
+      if (!img.naturalWidth || img.naturalWidth <= LARGE) continue;
+      const r = LARGE / img.naturalWidth;
+      cv.width = LARGE; cv.height = Math.round(img.naturalHeight * r);
+      cx.fillStyle = "#fff"; cx.fillRect(0, 0, cv.width, cv.height);
+      cx.drawImage(img, 0, 0, cv.width, cv.height);
+      img.src = cv.toDataURL("image/jpeg", Q);
+    }
+    await Promise.all([...document.images].filter((i) => !i.complete)
+      .map((i) => new Promise((r2) => { i.onload = i.onerror = r2; })));
+  }, 1100, 0.74, { timeout: 300000 });
   const nom = f.replace(/\.html$/, ".pdf");
   await p.pdf({
     path: resolve(OUT, nom), format: "A4", printBackground: true,

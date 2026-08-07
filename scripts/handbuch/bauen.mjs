@@ -149,18 +149,18 @@ function quickstart(x) {
     pts(q.regeln)));
   B.push(sec(5, "Si ça coince", "",
     tableau(["Symptôme", "Réflexe"], q.wenn)));
-  B.push(`<p class="muted">Guide complet : <a href="${x.id}.html">${x.titel} — Benutzerhandbuch</a> · Guide général : <a href="guide-general.html">navigation, cloche, recherche, Verlauf</a>.</p>`);
+  B.push(`<p class="muted">Guide complet : <a href="${x.id}.html">Manuel ${x.titel}</a> · Guide général : <a href="guide-general.html">navigation, cloche, recherche, Verlauf</a>.</p>`);
   return page({
-    titre: `Quick Start — ${x.titel}`,
+    titre: `Prise en main — ${x.titel}`,
     description: `Une page pour commencer : ${x.titel}.`,
     cover: cover({
       h1: `Prise en <em>main</em>`,
       claim: `${x.titel} — ${x.claim}`,
       sous: q.sous || "Une page pour commencer aujourd'hui, sans formation orale.",
-      kicker: "Josan Cockpit Academy · Quick Start",
+      kicker: "Josan Cockpit Academy · Prise en main",
     }),
     corps: B.join("\n"),
-    pied: `Quick Start ${x.titel}`,
+    pied: `Prise en main — ${x.titel}`,
   });
 }
 
@@ -190,11 +190,11 @@ function portail() {
   </div>`).join("");
 
   const corps = [
-    sec(1, "La collection", `${PROFILE.length} profils · ${PROFILE.length * 2 + 2} documents`,
+    sec(1, "La collection", `${PROFILE.length} profils · ${PROFILE.length * 2 + 3} documents`,
       lead("Chaque personne qui ouvre Josan Cockpit a son guide. Il montre ses écrans, ses gestes, et surtout ce qui se passe ailleurs dans l'entreprise après chacune de ses actions. Aucun guide n'oblige à en lire un autre.") +
       tuiles([
         { v: PROFILE.length, l: "profils couverts", c: "" },
-        { v: PROFILE.length * 2 + 2, l: "documents", c: "bleu" },
+        { v: PROFILE.length * 2 + 3, l: "documents", c: "bleu" },
         { v: "460+", l: "captures réelles", c: "vert" },
         { v: META.app, l: "version de l'app", c: "ambre" },
       ])),
@@ -202,7 +202,7 @@ function portail() {
       grille(3, [
         carte("📘", "Guide général", p("La philosophie de l'app, la navigation, la cloche, la recherche, les tâches, le Verlauf et la sécurité. Valable pour tout le monde.") + `<p><a href="guide-general.html">Ouvrir le guide général →</a></p>`),
         carte("🔗", "Workflows transversaux", p("Ce qui relie les profils : une Schicht planifiée, confirmée, exécutée, prouvée, facturée, payée, analysée.") + `<p><a href="workflows.html">Voir les chaînes →</a></p>`),
-        carte("⚡", "Quick Start", p("Une page par profil, pour commencer le matin même. Le guide complet peut attendre l'après-midi.") + `<p class="muted">Lien depuis chaque guide.</p>`),
+        carte("⚡", "Prise en main", p("Une page par profil, pour commencer le matin même. Le guide complet peut attendre l'après-midi.") + `<p class="muted">Lien depuis chaque guide.</p>`),
       ])),
     sec(3, "Les guides par profil", "",
       `<div class="portail">${cartes}</div>`),
@@ -225,7 +225,7 @@ function portail() {
     titre: "JOSAN Cockpit Academy",
     cover: cover({
       h1: `Cockpit <em>Academy</em>`,
-      claim: "Benutzerhandbücher & Prozessguides",
+      claim: "Manuels d'utilisation & guides de processus",
       sous: "La collection complète des guides d'utilisation de Josan Cockpit — un par profil, avec les écrans réels de l'application.",
       kicker: "Josan-Bahnbetrieb",
     }),

@@ -110,7 +110,7 @@ function PeriodSwitch({ periode, setPeriode, anker, setAnker }) {
 // ============================================================
 //  1) LOHN-MONAT AUTOMATISCH
 // ============================================================
-function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche }) {
+function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, goto }) {
   const monate = useMemo(() => monateVerfuegbar(einsaetze), [einsaetze]);
   const [mk, setMk] = useState(() => {
     const c = monthKey(new Date());
@@ -125,8 +125,19 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche }
   );
 
   // P8 : l'état du mois — ce qui reste ouvert avant de pouvoir le fermer.
-  const pruefung = useMemo(() => abschlussPruefung({ einsaetze, statusMap, monat: mk }),
-    [einsaetze, statusMap, mk]);
+  // CORRECTION 08.08 : `offeneIstZeiten` n'était alimenté PAR PERSONNE. Le
+  // point « Ist-Zeiten entschieden » affichait donc toujours ✓ — un feu
+  // vert qui ne regardait rien. Une Ist-Zeit non tranchée porte `st:"offen"` ;
+  // on ne compte que celles du mois affiché.
+  const offeneIstZeiten = useMemo(() => {
+    const imMonat = new Set(einsaetze
+      .filter((e) => e.date && monthKey(e.date) === mk).map((e) => e.id));
+    return Object.entries(ist || {})
+      .filter(([id, r]) => r && r.st === "offen" && imMonat.has(id)).length;
+  }, [ist, einsaetze, mk]);
+  const pruefung = useMemo(() => abschlussPruefung({ einsaetze, statusMap, monat: mk,
+    offeneIstZeiten }),
+  [einsaetze, statusMap, mk, offeneIstZeiten]);
 
   // §8.2 — ce que le Prüfassistent doit savoir en plus du calcul : les
   // Vorschüsse approuvés et pas encore coupés, les retenues carburant
@@ -294,7 +305,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche }
       </section>
       {/* P8 : fermer le mois — et garder la photo de ce qu'on a arrêté. */}
       <MonatsAbschluss monat={mk} monatLabel={monthLabel(mk)} pruefung={pruefung}
-        lohnRes={res} drole={drole} toast={toast} />
+        lohnRes={res} drole={drole} toast={toast} goto={goto} />
     </div>
   );
 }
@@ -713,7 +724,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast }) {
 // ============================================================
 //  Écran — onglets internes
 // ============================================================
-export default function LohnBereich({ data, ist = {}, setStammdaten, toast, drole }) {
+export default function LohnBereich({ data, ist = {}, setStammdaten, toast, drole, goto }) {
   const sd = data.stammdaten;
   const kf = useLohnKonfig();
   // Bloc 15 : l'Einsatzleitung accède au SUIVI Büro/Baustelle — et à rien
@@ -743,7 +754,7 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, toast, drol
 
   if (kf.laedt) return <div className="kf-lt stk"><section className="sec"><div className="sec-b"><div className="hint">{tt("Lädt …")}</div></div></section></div>;
 
-  const gemein = { einsaetze, sd, konfig: kf.konfig, ist, statusMap, toast, drole, suche };
+  const gemein = { einsaetze, sd, konfig: kf.konfig, ist, statusMap, toast, drole, suche, goto };
   return (
     <div>
       <div className="plan-toolbar no-print">

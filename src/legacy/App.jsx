@@ -1315,7 +1315,7 @@ function Dispo(props){
             (Stundensätze, Zuschläge, Pausenregeln + réglages v2). Réutilise
             lib/lohn.js — mêmes chiffres que Lohn-Monat v1 & buildGeld. */}
         {view==="lohnauto"&&<LohnBereich data={data} ist={props.ist} drole={drole}
-          setStammdaten={props.setStammdaten} toast={props.toast}/>}
+          setStammdaten={props.setStammdaten} toast={props.toast} goto={go}/>}
         {view==="finanzen"&&<FinanzenView {...props}/>}
         {/* P7 (Wortlaut §20/§64) : profil STATISTIKER — quatre menus détaillés
             (un seul composant routé par `view`) : Rentabilität je Baustelle
