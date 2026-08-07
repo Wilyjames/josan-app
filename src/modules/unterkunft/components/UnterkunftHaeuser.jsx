@@ -21,8 +21,8 @@ const FORM_LEER = { name: "", typ: "", adresse: "", baustelle: "", entfernungKm:
 const STATUS_FARBE = { Aktiv: "green", Voll: "blue", "Nicht verfügbar": "amber", Beendet: "red" };
 
 export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
-  mitarbeiter = [], baustellen = [], baustellenAdr = {}, toast, akteur = "Verwaltung",
-  drole = "verwaltung" }) {
+  zahlungen = [], mitarbeiter = [], baustellen = [], baustellenAdr = {}, toast,
+  akteur = "Verwaltung", drole = "verwaltung" }) {
   // Wortlaut 47.6 : la distance se CALCULE (géocodage + route) — le champ
   // reste éditable, le calcul est une offre, pas une vérité imposée.
   const kmBerechnen = async (adresse, baustelle) => {
@@ -81,8 +81,9 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
         <datalist id="uk-manames">{mitarbeiter.map((m) => <option key={m.id} value={m.name} />)}</datalist>
         {unterkuenfte.map((u) => {
           const belegt = belegungAm(u, heute());
-          const quote = auslastungAm(u, heute());
-          const stand = zahlungsStand(u, monthKey(new Date()));
+          // AUDIT G05 : meme source de verite que la carte du dessous.
+          const quote = auslastungAm(u, heute(), zuordnungen);
+          const stand = zahlungsStand(u, monthKey(new Date()), zahlungen);
           const status = unterkunftStatus(u, zuordnungen, heute());
           const bilanz = kapazitaetsBilanz(u, zuordnungen, heute());
           return (
@@ -94,7 +95,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                 {quote != null && <span className={"wchip " + (quote >= 0.5 ? "green" : "amber")}>
                   {Math.max(belegt.length, bilanz.tatsaechlich)}/{u.plaetze} {tt("belegt")}</span>}
                 {u.kostenMonat > 0 && <span className="wchip blue">
-                  {euro(u.kostenMonat)}/{tt("Monat")} · {euro(kostenJeKopf(u, heute()))} {tt("je Kopf")}</span>}
+                  {euro(u.kostenMonat)}/{tt("Monat")} · {euro(kostenJeKopf(u, heute(), zuordnungen))} {tt("je Kopf")}</span>}
                 {stand.summeOffen > 0 && <span className="wchip red">
                   {euro(stand.summeOffen)} {tt("Miete offen")}</span>}
               </div>

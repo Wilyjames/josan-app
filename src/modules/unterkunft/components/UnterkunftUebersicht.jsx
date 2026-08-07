@@ -54,14 +54,18 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
   }, [unterkuenfte, zuordnungen, vertraege, monat, tag]);
 
   // n°113 + le repérage : ce qui coûte pour rien.
-  const impakt = useMemo(() => unterkunftImpakt(unterkuenfte, tag), [unterkuenfte, tag]);
+  // AUDIT G05 : ces trois-la lisaient l'ANCIEN modele pendant que le bloc
+  // ci-dessus lisait le nouveau. Le meme ecran affichait « 11/30 belegt »
+  // puis « leer — 3 000 EUR/Monat fuer niemanden ». Meme source pour tous.
+  const impakt = useMemo(() => unterkunftImpakt(unterkuenfte, tag, zuordnungen),
+    [unterkuenfte, tag, zuordnungen]);
   const funde = useMemo(() => verschwendung(unterkuenfte,
-    { datum: tag, baustellenAktiv: baustellen, warnTage: regeln.vertragWarnTage }),
-  [unterkuenfte, baustellen, tag, regeln.vertragWarnTage]);
+    { datum: tag, baustellenAktiv: baustellen, warnTage: regeln.vertragWarnTage, zuordnungen }),
+  [unterkuenfte, baustellen, tag, regeln.vertragWarnTage, zuordnungen]);
   const doppel = useMemo(() => doppelBelegungen(unterkuenfte, tag), [unterkuenfte, tag]);
   const rueckstaende = useMemo(() => unterkuenfte
-    .map((u) => ({ u, stand: zahlungsStand(u, monat) }))
-    .filter((x) => x.stand.summeOffen > 0), [unterkuenfte, monat]);
+    .map((u) => ({ u, stand: zahlungsStand(u, monat, zahlungen) }))
+    .filter((x) => x.stand.summeOffen > 0), [unterkuenfte, monat, zahlungen]);
 
   // §5D — les échéances de la clé sœur : Fällig aujourd'hui, Überfällig.
   const faelligkeiten = useMemo(() => (zahlungen || [])

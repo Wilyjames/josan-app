@@ -74,6 +74,7 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
           vertraege={vertraege} zahlungen={zahlungen} regeln={regeln} baustellen={baustellen} />}
       {seg === "haeuser" &&
         <UnterkunftHaeuser unterkuenfte={unterkuenfte} zuordnungen={zuordnungen}
+          zahlungen={zahlungen}
           mitarbeiter={mitarbeiter} baustellen={baustellen} baustellenAdr={baustellenAdr}
           toast={toast} akteur={akteur} drole={drole} />}
       {seg === "zuordnungen" &&

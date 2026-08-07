@@ -29,11 +29,41 @@ export function belegungAm(u, datum) {
   return ((u && u.belegungen) || []).filter((b) => deckt(b, datum));
 }
 
+// ------------------------------------------------------------
+//  AUDIT G05 — COMBIEN DE TÊTES DORMENT ICI CE SOIR : UNE SEULE RÉPONSE.
+//
+//  Deux modèles cohabitent : l'ancien (`u.belegungen`, une ligne par
+//  personne) et celui du concept du 07.08 (`zuordnungen`, des NOMBRES et
+//  des périodes — règle 20, « pas un système hôtelier »). Les écrans
+//  récents lisent les Zuordnungen ; `unterkunftImpakt`, `verschwendung`
+//  et `auslastungAm` ne lisaient que les Belegungen. Sur UN MÊME écran on
+//  lisait donc « 11/30 belegt » en haut et « Pension Nord : leer —
+//  3 000 €/Monat für niemanden » en dessous. Un chiffre qui se contredit
+//  à dix lignes d'intervalle ne se corrige pas : il se déracine.
+//
+//  Cette fonction est désormais la SEULE réponse à la question. Les
+//  Zuordnungen priment quand il y en a ; sinon les Belegungen — aucune
+//  donnée ancienne n'est perdue.
+// ------------------------------------------------------------
+export function koepfeAm(u, datum, zuordnungen = null) {
+  const heute = tag(datum);
+  if (Array.isArray(zuordnungen) && zuordnungen.length) {
+    const eigene = zuordnungen.filter((z) => z && z.unterkunftId === (u && u.id)
+      && !z.beendet && zeitraumUeberlappt(z.von, z.bis, heute, heute));
+    if (eigene.length) {
+      const geplant = eigene.reduce((s, z) => s + (+z.geplant || 0), 0);
+      const echt = eigene.reduce((s, z) => s + (+z.tatsaechlich || 0), 0);
+      return Math.max(geplant, echt);
+    }
+  }
+  return belegungAm(u, heute).length;
+}
+
 /** Taux d'occupation (0–1) à une date — null sans capacité renseignée. */
-export function auslastungAm(u, datum) {
+export function auslastungAm(u, datum, zuordnungen = null) {
   const plaetze = +(u && u.plaetze) || 0;
   if (!plaetze) return null;
-  return Math.min(1, belegungAm(u, datum).length / plaetze);
+  return Math.min(1, koepfeAm(u, datum, zuordnungen) / plaetze);
 }
 
 /** La 🏠 d'un Mitarbeiter à une date — pour la colonne du plan. */
@@ -47,8 +77,8 @@ export function maUnterkunftAm(unterkuenfte, maIdOderName, datum) {
 }
 
 /** Coût par occupant et par mois — l'argument massue du repérage. */
-export function kostenJeKopf(u, datum) {
-  const n = belegungAm(u, datum).length;
+export function kostenJeKopf(u, datum, zuordnungen = null) {
+  const n = koepfeAm(u, datum, zuordnungen);
   const k = +(u && u.kostenMonat) || 0;
   return n ? Math.round((k / n) * 100) / 100 : k;
 }
@@ -61,14 +91,16 @@ export function kostenJeKopf(u, datum) {
 // ============================================================
 export const VERTRAG_WARNUNG_TAGE = 60;
 
-export function verschwendung(unterkuenfte, { datum = new Date(), baustellenAktiv = null, warnTage = VERTRAG_WARNUNG_TAGE } = {}) {
+export function verschwendung(unterkuenfte, { datum = new Date(), baustellenAktiv = null,
+  warnTage = VERTRAG_WARNUNG_TAGE, zuordnungen = null } = {}) {
   const heute = tag(datum);
   const aktiv = baustellenAktiv ? new Set([...baustellenAktiv].map((x) => clean(x).toLowerCase())) : null;
   const funde = [];
   for (const u of unterkuenfte || []) {
     const kosten = +u.kostenMonat || 0;
-    const belegt = belegungAm(u, heute).length;
-    const quote = auslastungAm(u, heute);
+    // AUDIT G05 : les têtes viennent de koepfeAm — Zuordnungen d'abord.
+    const belegt = koepfeAm(u, heute, zuordnungen);
+    const quote = auslastungAm(u, heute, zuordnungen);
     // ① VIDE : ça coûte, personne n'y dort.
     if (kosten > 0 && belegt === 0)
       funde.push({ typ: "leer", unterkunftId: u.id, name: u.name, kostenMonat: kosten,
@@ -76,8 +108,8 @@ export function verschwendung(unterkuenfte, { datum = new Date(), baustellenAkti
     // ② SOUS-OCCUPÉE : moins de la moitié des places.
     else if (quote != null && quote < 0.5 && belegt > 0)
       funde.push({ typ: "unterbelegt", unterkunftId: u.id, name: u.name,
-        belegt, plaetze: +u.plaetze, kostenJeKopf: kostenJeKopf(u, heute),
-        text: `${u.name}: ${belegt}/${u.plaetze} belegt — ${kostenJeKopf(u, heute)} € je Kopf` });
+        belegt, plaetze: +u.plaetze, kostenJeKopf: kostenJeKopf(u, heute, zuordnungen),
+        text: `${u.name}: ${belegt}/${u.plaetze} belegt — ${kostenJeKopf(u, heute, zuordnungen)} € je Kopf` });
     // ③ SANS BAUSTELLE ACTIVE : son chantier n'existe plus au plan.
     if (aktiv && clean(u.baustelle) && !aktiv.has(clean(u.baustelle).toLowerCase()))
       funde.push({ typ: "unnoetig", unterkunftId: u.id, name: u.name, baustelle: u.baustelle,
@@ -175,12 +207,28 @@ export function monateVon(u, bisMonat) {
 
 /** L'état des paiements : par mois, l'attendu (kostenMonat) contre le payé.
  *  `status` : bezahlt · teilweise · offen. */
-export function zahlungsStand(u, bisMonat) {
+export function zahlungsStand(u, bisMonat, zahlungen = null) {
   const soll = +(u && u.kostenMonat) || 0;
   if (!soll) return { zeilen: [], summeOffen: 0 };
   const je = new Map();
-  for (const z of (u && u.zahlungen) || []) {
+  // AUDIT G05 — LES PAIEMENTS ONT DÉMÉNAGÉ, PAS LE COMPTEUR D'IMPAYÉS.
+  // Le §5D range les Zahlungen dans leur PROPRE clé, avec betragSoll /
+  // betragIst ; cette fonction ne lisait que l'ancien `u.zahlungen[].betrag`.
+  // Résultat : une maison payée rubis sur l'ongle affichait « 6 000 €
+  // offen ». Une relance pour une dette qui n'existe pas coûte plus cher
+  // qu'un silence. Les deux sources sont lues, la nouvelle d'abord.
+  const neue = Array.isArray(zahlungen)
+    ? zahlungen.filter((z) => z && z.unterkunftId === (u && u.id)) : [];
+  // Les mois que la NOUVELLE source couvre : eux seuls échappent au legacy.
+  // (Un versement legacy sur un mois déjà tenu par la clé sœur serait un
+  //  doublon ; deux versements legacy du MÊME mois, eux, s'additionnent.)
+  const neueMonate = new Set(neue.map((z) => z.monat).filter(Boolean));
+  for (const z of neue) {
     if (!z.monat) continue;
+    je.set(z.monat, Math.round(((je.get(z.monat) || 0) + (+z.betragIst || 0)) * 100) / 100);
+  }
+  for (const z of (u && u.zahlungen) || []) {
+    if (!z.monat || neueMonate.has(z.monat)) continue;
     je.set(z.monat, Math.round(((je.get(z.monat) || 0) + (+z.betrag || 0)) * 100) / 100);
   }
   const zeilen = monateVon(u, bisMonat).map((monat) => {
@@ -205,7 +253,7 @@ export function unterkunftFehler(u) {
 //  Loyer total/mois, coût des logements VIDES (Leer-Kosten), coût moyen
 //  par tête logée, et les contrats qui expirent (auslaufend/abgelaufen).
 // ============================================================
-export function unterkunftImpakt(unterkuenfte = [], datumIso) {
+export function unterkunftImpakt(unterkuenfte = [], datumIso, zuordnungen = null) {
   const heute = datumIso || new Date().toISOString().slice(0, 10);
   let gesamtMiete = 0, leerKosten = 0, koepfe = 0;
   const auslaufend = [], abgelaufen = [];
@@ -217,7 +265,9 @@ export function unterkunftImpakt(unterkuenfte = [], datumIso) {
       continue; // un contrat fini ne coûte plus — mais il se signale
     }
     gesamtMiete += miete;
-    const belegt = belegungAm(u, heute).length;
+    // AUDIT G05 : idem — sinon le cockpit annonce « tout vide » pendant
+    // que la ligne du dessus compte onze personnes.
+    const belegt = koepfeAm(u, heute, zuordnungen);
     koepfe += belegt;
     if (miete > 0 && belegt === 0) leerKosten += miete;
     if (u.vertragsEnde) {
@@ -442,10 +492,22 @@ export function aufteilungJeBaustelle({ unterkunft, zuordnungen = [], monat, kos
   };
   const gewichte = aktive.map(gewicht);
   const summe = gewichte.reduce((s, g) => s + g, 0);
-  // Part réellement UTILISÉE du mois : têtes contre capacité (comme §13).
+  // Part réellement UTILISÉE du mois : têtes contre capacité (§13).
+  //
+  // AUDIT G05 — LE TEMPS COMPTE AUTANT QUE LES TÊTES.
+  // On additionnait les têtes de TOUTES les périodes du mois sans regarder
+  // QUAND. Un chantier en deux phases — 8 personnes du 1 au 10, puis les
+  // mêmes 8 du 21 au 31 — donnait 16 têtes sur 10 places, plafonné à 100 %
+  // « tout utilisé » : les dix nuits vides du milieu disparaissaient, et
+  // avec elles les 1 374 € payés pour une maison fermée. On mesure
+  // désormais en NUITS-PLACES : Σ(têtes × nuits) ÷ (capacité × nuits du
+  // mois). Le cas plein ne bouge pas (8 × 31 ÷ 10 × 31 = 80 %, l'exemple
+  // du concept) ; le trou, lui, se voit enfin.
   const kapazitaet = +(unterkunft && unterkunft.plaetze) || 0;
-  const koepfeGesamt = aktive.reduce((s, z) => s + koepfeVon(z), 0);
-  const quote = kapazitaet > 0 ? Math.min(1, koepfeGesamt / kapazitaet) : 1;
+  const naechteMonat = naechteImMonat(`${monat}-01`, `${monat}-31`, monat) || 0;
+  const naechtePlaetze = aktive.reduce((s, z) => s + koepfeVon(z) * naechteImMonat(z.von, z.bis, monat), 0);
+  const quote = kapazitaet > 0 && naechteMonat > 0
+    ? Math.min(1, naechtePlaetze / (kapazitaet * naechteMonat)) : 1;
   const nutzbar = R2(betragMonat * quote);
   const teile = aktive.map((z, i) => ({
     baustelle: z.baustelle, zuordnungId: z.id,
