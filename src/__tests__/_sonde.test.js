@@ -1,250 +1,209 @@
 // ============================================================
-//  G09 — LEISTUNGSNACHWEISE, RECHNUNGEN, NACHTRÄGE.
-//  KW33, Fulda Hbf (A-4712) et Landstuhl (A-4713), équipe de 3.
+//  G10 — LOHN. Août 2026 : chantier, bureau, AZK, absences,
+//  avance, retenue carburant, arrondis, corrections après clôture.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { bauWoche, radiographie, rechte, MONTAG, SD } from "./_radiographie.js";
+import { bauWoche, radiographie, rechte, MONTAG } from "./_radiographie.js";
 import {
-  lnKey, traegtLn, lnFehltFuerMa, lnFehltGesamt, lnRelevant, LN_STATUS,
-  LN_STATUS_META, lnFarbe, LN_QUELLE, quelleVon, mapStatus, istSakra,
-  sakrasDesTeams, istLnZustaendig, istLnPflichtig, sakraSchichten, maSchichten,
-  lnEintraege, lnBilanz,
-} from "../modules/ln/logic.js";
+  LOHN_KONFIG_DEF, normLohnKonfig, PERIODEN, periodeLabel, periodenKey,
+  periodenTitel, monateVerfuegbar, statusMapAlle, istAusfallBezahlt, zaehltMit,
+  lohnEinsatz, berechneLohnMonat, maVerlauf, maMonatDetail, zuschlagNamen,
+  csvMonat, datevZeilen, csvDatev, rund2,
+} from "../modules/lohn/logic.js";
 import {
-  ABLEHNUNG_GRUENDE, grundLabel, parseAnsprechpartner, lnManagementListe,
-  arbeitsliste, pruefliste, mgmtBilanz, lnBaustellenboxen, wochenTage,
-  tageImZeitraum, boxenImZeitraum, anrDerBoxen, boxenNachAnr, boxenBilanz,
-  sakraQualitaet, VERLAUF_LABEL, verlaufMeta,
-} from "../modules/ln/management.js";
+  statusWirkung, ZUSCHLAG_DEF, zuschlaegeFuer, lohnVoll, PAUSENREGEL,
+  pauseMinFor, netMinutes, rateFor, zusatzFuer, isSakraFn, maByName,
+} from "../lib/lohn.js";
 import {
-  istStorno, istGutschrift, rowAnrs, istSammelZeile, MANUELL_GRUND,
-  manuellGrundLabel, baustellenDerWoche, rechnungAbgleich, baustellenImZeitraum,
-  anrDerWoche, baustellenNachAnr, ausgangNummern, rechnungZeitraum,
-} from "../modules/ln/rechnung.js";
-import { lnPruefscore, LN_STUFE_WORT, lnPriorisieren, mehrerloesPotenzial } from "../modules/ln/pruefscore.js";
-import {
-  NACHTRAG_ARTEN, NACHTRAG_WORT, NACHTRAG_REGELN_STANDARD, nachtragErkennen,
-  NACHTRAG_STATUS_WORT, NACHTRAG_UEBERGANG, nachtragUebergangFehler,
-  nachtragErloesCt, forecast, nachtragUebersicht,
-} from "../modules/projekte/nachtrag.js";
-import { setBestaetigungsTor } from "../lib/woche.js";
+  LOHN_PRUEF_REGELN_STANDARD, lohnAnomalien, gemischteStunden,
+  lohnSimulation, lohnErklaerung,
+} from "../modules/lohn/pruefassistent.js";
+import { NACHWEIS_SAETZE_STANDARD, nachweisSaetze, VMA_STANDARD, vmaRegel } from "../modules/lohn/nachweis.js";
+import { bueroMonat, bueroLohnMonat, bueroSoll, ventilation } from "../modules/lohn/buero.js";
+import { weekEinsaetze, setBestaetigungsTor } from "../lib/woche.js";
 
+const MONAT = "2026-08";
 const P = (x) => JSON.stringify(x);
-const HEUTE = new Date("2026-08-20T12:00:00");
 
-const W = {
-  tag: "KW33", monday: MONTAG,
-  blocks: [
-    { addr: "Bahnhofstr. 1", titles: ["Fulda Hbf", "Fulda Hbf", "Fulda Hbf", "", "", "", ""], rechnr: "",
-      days: [
-        { uhrzeit: "07:00-16:00", kunde: "DB Netz", anr: "A-4712", pnr: "PR-100", ln: "", re: "", ap: "Herr Klein · 0631 12345 · klein@db.de" },
-        { uhrzeit: "07:00-16:00", kunde: "DB Netz", anr: "A-4712", pnr: "PR-100", ln: "", re: "" },
-        { uhrzeit: "07:00-16:00", kunde: "DB Netz", anr: "A-4712", pnr: "PR-100", ln: "", re: "", status: "Ausfallschicht bezahlt" },
-        {}, {}, {}, {}],
-      pers: [
-        { perDay: [{ funktion: "150 SA", gemeldet: "Anna" }, { funktion: "150 SA", gemeldet: "Anna" }, { funktion: "150 SA", gemeldet: "Anna" }, {}, {}, {}, {}] },
-        { perDay: [{ funktion: "100 SI", gemeldet: "Bertan" }, { funktion: "100 SI", gemeldet: "Bertan" }, { funktion: "100 SI", gemeldet: "Bertan" }, {}, {}, {}, {}] },
-        { perDay: [{ funktion: "400 ATWS B", gemeldet: "Carlos" }, { funktion: "400 ATWS B", gemeldet: "Carlos" }, {}, {}, {}, {}, {}] },
-      ], mat: [] },
-    { addr: "Talstr. 2", titles: ["Landstuhl Gl. 2", "", "", "", "", "", ""], rechnr: "",
-      days: [{ uhrzeit: "07:00-16:00", kunde: "DB Netz", anr: "A-4713", pnr: "PR-100", ln: "", re: "" }, {}, {}, {}, {}, {}, {}],
-      pers: [{ perDay: [{ funktion: "150 SA", gemeldet: "Dora" }, {}, {}, {}, {}, {}, {}] }], mat: [] },
-    { addr: "Weg 9", titles: ["Storniert Bf", "", "", "", "", "", ""], rechnr: "",
-      days: [{ uhrzeit: "07:00-16:00", kunde: "DB Netz", anr: "A-4714", pnr: "PR-100", status: "Storniert" }, {}, {}, {}, {}, {}, {}],
-      pers: [{ perDay: [{ funktion: "150 SA", gemeldet: "Emre" }, {}, {}, {}, {}, {}, {}] }], mat: [] },
-  ],
+// Anna 20 €/h de base · Bertan 22 €/h · Carlos taux explicite 24 € en 100 SI
+const SD = {
+  mitarbeiter: [{ id: "m1", name: "Anna" }, { id: "m2", name: "Bertan" }, { id: "m3", name: "Carlos" }],
+  loehne: {
+    m1: { std: 20 },
+    m2: { std: 22, zusaetze: { 400: 3 } },   // barème INDIVIDUEL ATWS +3
+    m3: { "100 SI": 24 },                     // taux explicite, il dit le total
+  },
+  funktionsZusaetze: { 400: 2, 150: 1 },      // barème global
+  zuschlaege: ZUSCHLAG_DEF,
 };
 
-describe("G09", () => {
+const woche = (uhrzeit, status = "", tage = [1], fn = "150 SA", name = "Anna") => ({
+  tag: "KW33", monday: MONTAG,
+  blocks: [{ addr: "x", titles: ["Fulda Hbf", "Fulda Hbf", "Fulda Hbf", "Fulda Hbf", "Fulda Hbf", "Fulda Hbf", "Fulda Hbf"],
+    days: [0, 1, 2, 3, 4, 5, 6].map((d) => (tage.includes(d)
+      ? { uhrzeit, kunde: "DB", anr: "A-4712", pnr: "PR-100", status } : {})),
+    pers: [{ perDay: [0, 1, 2, 3, 4, 5, 6].map((d) => (tage.includes(d) ? { funktion: fn, gemeldet: name } : {})) }],
+    mat: [] }],
+});
+const dat = (w) => weekEinsaetze(w).map((e) => ({ ...e,
+  date: new Date(new Date(MONTAG + "T08:00:00").getTime() + e.tag * 86400000), weekTag: "KW33" }));
+
+describe("G10", () => {
   it("mesure", async () => {
     const L = [];
     const say = (k, v) => L.push(k + " = " + (typeof v === "string" ? v : P(v)));
     setBestaetigungsTor(null);
 
-    // ---------- 1. QUI DOIT DÉPOSER ----------
-    say("lnKey", `${lnKey("KW33", 0, 1)} — Schicht, jamais Person`);
-    say("status.liste", LN_STATUS);
-    say("status.meta", Object.entries(LN_STATUS_META).map(([k, v]) => `${k}: ${v.label || P(v)}`));
-    say("quellen", LN_QUELLE);
-    say("istSakra", ["150 SA", "175 SA W", "100 SI", "400 ATWS B", "300 SAS"].map((f) => `${f}: ${istSakra(f)}`));
-    const teamFulda = [{ name: "Anna", funktion: "150 SA" }, { name: "Bertan", funktion: "100 SI" },
-      { name: "Carlos", funktion: "400 ATWS B" }];
-    const teamOhneSakra = [{ name: "Bertan", funktion: "100 SI" }, { name: "Carlos", funktion: "400 ATWS B" }];
-    const teamZweiSakras = [...teamFulda, { name: "Dora", funktion: "175 SA W" }];
-    say("sakrasDesTeams.mitSakra", sakrasDesTeams(teamFulda).map((x) => x.name));
-    say("sakrasDesTeams.ohneSakra", sakrasDesTeams(teamOhneSakra).map((x) => x.name));
-    say("sakrasDesTeams.zweiSakras", sakrasDesTeams(teamZweiSakras).map((x) => x.name));
-    say("zustaendig.mitSakra", teamFulda.map((p) => `${p.name}: ${istLnZustaendig(teamFulda, p.name)}`));
-    say("zustaendig.ohneSakra", teamOhneSakra.map((p) => `${p.name}: ${istLnZustaendig(teamOhneSakra, p.name)}`));
-    say("zustaendig.zweiSakras", teamZweiSakras.map((p) => `${p.name}: ${istLnZustaendig(teamZweiSakras, p.name)}`));
-    const data = { weeks: [W] };
-    say("istSakra.Anna", istSakra(data, "Anna"));
-    say("istSakra.Bertan", istSakra(data, "Bertan"));
-    say("lnPflichtig", ["Anna", "Bertan", "Carlos", "Dora", "Emre"].map((n) => `${n}: ${istLnPflichtig(data, n)}`));
-    const sakS = sakraSchichten(data, "Anna");
-    say("sakraSchichten.Anna", sakS.map((x) => `${x.baustelle || x.key} ${x.key}`));
-    say("sakraSchichten.Emre_storniert", sakraSchichten(data, "Emre").length + " (Storniert ist raus)");
-    say("maSchichten.Bertan", maSchichten(data, "Bertan").length);
-    const eint = lnEintraege(data, "Anna", {});
-    say("lnEintraege.Anna", eint.map((e) => `${e.key}: ${e.status}`));
-    say("lnBilanz.Anna", P(lnBilanz(eint)));
-    say("traegtLn", `SA ${traegtLn("150 SA")} · SI ${traegtLn("100 SI")}`);
+    // ---------- 1. LES RÈGLES DE BASE ----------
+    say("konfig.standard", P(LOHN_KONFIG_DEF));
+    say("konfig.norm", P(normLohnKonfig({ rundung: "quatsch", zielStundenWoche: -3 })));
+    say("konfig.nurBestaetigt", `defaut ${normLohnKonfig({}).nurBestaetigt} · explizit false ${normLohnKonfig({ nurBestaetigt: false }).nurBestaetigt}`);
+    say("pausenleiter", P(PAUSENREGEL));
+    say("pause", [300, 480, 540, 600, 660, 780].map((m) => `${m / 60} h -> ${pauseMinFor(m)} min Pause`));
+    say("netMinutes", ["07:00-16:00", "07:00-12:00", "22:00-06:00", "07:00-07:00", "07:00-20:00"]
+      .map((u) => { const [a, b] = u.split("-"); return `${u} = ${netMinutes(a, b)} min`; }));
+    say("perioden", PERIODEN);
+    say("periodenKey", PERIODEN.map((p) => `${p}: ${periodenKey(new Date("2026-08-11T08:00:00"), p)}`));
 
-    // ---------- 2. LA LISTE DU LN-MANAGEMENT ----------
-    const lnState = {};
-    const liste = lnManagementListe(W, lnState, SD);
-    say("mgmt.zeilen", liste.length);
-    say("mgmt", liste.map((z) => `${z.baustelle} d${z.tag} · ${z.anr} · Sakra ${z.sakra || "—"} · LN ${z.lnStatus} · pflichtig ${z.nachweisPflichtig} · zaehlt ${z.zaehlt}`));
-    say("mgmt.ansprechpartner", P(liste[0] && liste[0].ap));
-    say("mgmt.bilanz", P(mgmtBilanz(liste)));
-    say("mgmt.arbeitsliste", arbeitsliste(liste).length + " zu holen");
-    say("mgmt.pruefliste", pruefliste(liste).length + " zu pruefen");
-    const lnTeil = { [lnKey("KW33", 0, 0)]: { st: "eingereicht", quelle: "sakra", von: "Anna" },
-      [lnKey("KW33", 0, 1)]: { st: "geprueft", quelle: "sakra", von: "Anna" } };
-    const liste2 = lnManagementListe(W, lnTeil, SD);
-    say("mgmt.nachDeponierung", liste2.map((z) => `${z.baustelle} d${z.tag}: ${z.lnStatus}`));
-    say("mgmt.bilanz2", P(mgmtBilanz(liste2)));
+    // ---------- 2. LE TAUX ----------
+    say("rate.Anna_150SA", `${rateFor(SD, "m1", "150 SA")} EUR (20 Grund + 1 global)`);
+    say("rate.Anna_400ATWS", `${rateFor(SD, "m1", "400 ATWS B")} EUR (20 + 2 global)`);
+    say("rate.Bertan_400ATWS", `${rateFor(SD, "m2", "400 ATWS B")} EUR (22 + 3 INDIVIDUEL, nicht 2)`);
+    say("rate.Carlos_100SI", `${rateFor(SD, "m3", "100 SI")} EUR (expliziter Satz)`);
+    say("rate.Carlos_150SA", `${rateFor(SD, "m3", "150 SA")} EUR (kein Grundlohn -> keine Schaetzung)`);
+    say("rate.unbekannt", rateFor(SD, "m9", "150 SA"));
+    say("zusatzFuer", `individuell ${zusatzFuer("400 ATWS B", SD.loehne.m2, SD)} · global ${zusatzFuer("400 ATWS B", SD.loehne.m1, SD)}`);
+    say("isSakraFn", ["150 SA", "175 SA W", "100 SI", "300 SAS"].map((f) => `${f}:${isSakraFn(f)}`));
 
-    // ---------- 3. LES BOÎTES PAR CHANTIER ----------
-    const boxen = lnBaustellenboxen(W, lnState, SD);
-    say("boxen", boxen.map((b) => `${b.baustelle} · ${b.anr} · Tage ${(b.tage || []).length} · Status ${b.status || b.lnStatus || "?"}`));
-    say("boxen.bilanz", P(boxenBilanz(boxen)));
-    say("wochenTage", wochenTage(W).map((t) => `d${t.d}`));
-    say("tageImZeitraum", P(tageImZeitraum(W, 0, 1)).slice(0, 120));
-    say("boxenImZeitraum", boxenImZeitraum(boxen, 0, 1).map((b) => `${b.baustelle} (${(b.gedeckteTage || []).length} Tage)`));
-    say("anrDerBoxen", anrDerBoxen(boxen));
-    say("boxenNachAnr", boxenNachAnr(boxen, "A-4712").map((b) => b.baustelle));
-    say("boxenNachAnr.unbekannt", boxenNachAnr(boxen, "A-9999").length);
+    // ---------- 3. LE MOIS SANS ANOMALIE ----------
+    const wNormal = woche("07:00-16:00", "", [1, 2, 3]);
+    const eNormal = dat(wNormal);
+    const r1 = berechneLohnMonat({ einsaetze: eNormal, sd: SD, konfig: {}, monat: MONAT });
+    say("normal", `${r1.summe.count} Schichten · ${r1.summe.netMin} min · Grund ${rund2(r1.summe.grund)} · Zuschlaege ${rund2(r1.summe.zuschlagSum)} · Brutto ${rund2(r1.summe.brutto)} EUR`);
+    say("normal.zeile", `Anna ${r1.rows[0].count}x · ${r1.rows[0].netMin} min · ${rund2(r1.rows[0].brutto)} EUR · ohne Satz ${r1.rows[0].ohneSatz}`);
 
-    // ---------- 4. LE SCORE D'UN LN ----------
-    const istSchicht = { baustelle: "Fulda Hbf", anr: "A-4712", stunden: 24.75,
-      personen: ["Anna", "Bertan", "Carlos"], funktionen: ["150 SA", "100 SI", "400 ATWS B"],
-      dokumentPflicht: true };
-    const lnFaelle = [
-      ["korrekt", { id: "L1", zeitraumVon: "2026-08-10", zeitraumBis: "2026-08-10", unterschrift: "Klein",
-        dateiId: "d1", baustelle: "Fulda Hbf", anr: "A-4712", stunden: 24.75,
-        personen: ["Anna", "Bertan", "Carlos"], funktionen: ["150 SA", "100 SI", "400 ATWS B"] }],
-      ["ohneZeitraum", { id: "L2", unterschrift: "Klein", dateiId: "d1", baustelle: "Fulda Hbf",
-        anr: "A-4712", stunden: 24.75, personen: ["Anna", "Bertan", "Carlos"], funktionen: ["150 SA", "100 SI", "400 ATWS B"] }],
-      ["ohneUnterschrift", { id: "L3", zeitraumVon: "2026-08-10", dateiId: "d1", baustelle: "Fulda Hbf",
-        anr: "A-4712", stunden: 24.75, personen: ["Anna", "Bertan", "Carlos"], funktionen: ["150 SA", "100 SI", "400 ATWS B"] }],
-      ["ohneDokument", { id: "L4", zeitraumVon: "2026-08-10", unterschrift: "Klein", baustelle: "Fulda Hbf",
-        anr: "A-4712", stunden: 24.75, personen: ["Anna", "Bertan", "Carlos"], funktionen: ["150 SA", "100 SI", "400 ATWS B"] }],
-      ["falscheAnr", { id: "L5", zeitraumVon: "2026-08-10", unterschrift: "Klein", dateiId: "d1",
-        baustelle: "Fulda Hbf", anr: "A-9999", stunden: 24.75, personen: ["Anna", "Bertan", "Carlos"], funktionen: ["150 SA", "100 SI", "400 ATWS B"] }],
-      ["andereBaustelle", { id: "L6", zeitraumVon: "2026-08-10", unterschrift: "Klein", dateiId: "d1",
-        baustelle: "Kassel Hbf", anr: "A-4712", stunden: 24.75, personen: ["Anna", "Bertan", "Carlos"], funktionen: ["150 SA", "100 SI", "400 ATWS B"] }],
-      ["teamFehlt", { id: "L7", zeitraumVon: "2026-08-10", unterschrift: "Klein", dateiId: "d1",
-        baustelle: "Fulda Hbf", anr: "A-4712", stunden: 24.75, personen: ["Anna"], funktionen: ["150 SA", "100 SI", "400 ATWS B"] }],
-      ["stundenZuHoch", { id: "L8", zeitraumVon: "2026-08-10", unterschrift: "Klein", dateiId: "d1",
-        baustelle: "Fulda Hbf", anr: "A-4712", stunden: 40, personen: ["Anna", "Bertan", "Carlos"], funktionen: ["150 SA", "100 SI", "400 ATWS B"] }],
-      ["stundenZuNiedrig", { id: "L9", zeitraumVon: "2026-08-10", unterschrift: "Klein", dateiId: "d1",
-        baustelle: "Fulda Hbf", anr: "A-4712", stunden: 12, personen: ["Anna", "Bertan", "Carlos"], funktionen: ["150 SA", "100 SI", "400 ATWS B"] }],
-      ["funktionFehlt", { id: "L10", zeitraumVon: "2026-08-10", unterschrift: "Klein", dateiId: "d1",
-        baustelle: "Fulda Hbf", anr: "A-4712", stunden: 24.75, personen: ["Anna", "Bertan", "Carlos"], funktionen: ["150 SA"] }],
-    ];
-    const scores = [];
-    for (const [nom, ln] of lnFaelle) {
-      const s = lnPruefscore(ln, istSchicht);
-      scores.push({ ...s, nom });
-      say("score." + nom, `${s.score} % ${s.stufe} (${LN_STUFE_WORT[s.stufe]}) · geprueft ${s.geprueft} :: ${s.unterschiede.map((u) => u.text).join(" | ") || "nichts"}`);
+    // ---------- 4. LES MAJORATIONS ----------
+    say("zuschlagRegeln", ZUSCHLAG_DEF.regeln.map((r) => `${r.name} ${r.proz} % (${r.typ}${r.von ? " " + r.von + "-" + r.bis : ""}) aktiv ${r.aktiv}`));
+    const wNacht = woche("22:00-06:00", "", [1]);
+    const rNacht = berechneLohnMonat({ einsaetze: dat(wNacht), sd: SD, konfig: {}, monat: MONAT });
+    say("nacht", `${rNacht.summe.netMin} min · Grund ${rund2(rNacht.summe.grund)} · Zuschlag ${rund2(rNacht.summe.zuschlagSum)} · Brutto ${rund2(rNacht.summe.brutto)} EUR`);
+    say("nacht.detail", P(rNacht.rows[0].zuschlaege));
+    const wSonntag = woche("07:00-16:00", "", [6]);
+    const rSo = berechneLohnMonat({ einsaetze: dat(wSonntag), sd: SD, konfig: {}, monat: MONAT });
+    say("sonntag", `Zuschlag ${rund2(rSo.summe.zuschlagSum)} EUR · ${P(rSo.rows[0].zuschlaege)}`);
+    const wSamstag = woche("07:00-16:00", "", [5]);
+    say("samstag.regelInaktiv", `Zuschlag ${rund2(berechneLohnMonat({ einsaetze: dat(wSamstag), sd: SD, konfig: {}, monat: MONAT }).summe.zuschlagSum)} EUR`);
+    const sdSa = { ...SD, zuschlaege: { ...ZUSCHLAG_DEF, regeln: ZUSCHLAG_DEF.regeln.map((r) => (r.id === "z-sa" ? { ...r, aktiv: true } : r)) } };
+    say("samstag.regelAktiv", `Zuschlag ${rund2(berechneLohnMonat({ einsaetze: dat(wSamstag), sd: sdSa, konfig: {}, monat: MONAT }).summe.zuschlagSum)} EUR`);
+    // Feiertag : 03.10 tombe hors KW33 — on teste la table
+    say("feiertage", ZUSCHLAG_DEF.feiertage);
+    say("zuschlagNamen", zuschlagNamen(SD));
+
+    // ---------- 5. LES STATUTS ----------
+    for (const st of ["", "Erfolgreich", "Problem", "Ausfallschicht", "Ausfallschicht bezahlt",
+      "Ausfallschicht unbezahlt", "Storniert"]) {
+      const w2 = woche("07:00-16:00", st, [1]);
+      const rr = berechneLohnMonat({ einsaetze: dat(w2), sd: SD, konfig: {}, monat: MONAT });
+      say("status." + (st || "leer"), `${rr.summe.count} Schichten · ${rund2(rr.summe.brutto)} EUR · Ausfallmin ${rr.summe.ausfallMin} · wirkung ${statusWirkung(st).label || "normal"}`);
     }
-    say("score.ohneVergleich", P(lnPruefscore(lnFaelle[0][1], {})).slice(0, 130));
-    say("score.prioritaet", lnPriorisieren(scores).slice(0, 4).map((s) => `${s.nom} (${s.stufe})`));
-    say("mehrerloes", P(mehrerloesPotenzial([{ stunden: 30 }], { stunden: 24.75 }, 55)).slice(0, 160));
+    const wAusfall = woche("22:00-06:00", "Ausfallschicht bezahlt", [1]);
+    say("ausfall.ohneZuschlag", `${rund2(berechneLohnMonat({ einsaetze: dat(wAusfall), sd: SD, konfig: {}, monat: MONAT }).summe.brutto)} EUR`);
+    say("ausfall.mitZuschlagOption", `${rund2(berechneLohnMonat({ einsaetze: dat(wAusfall), sd: SD, konfig: { ausfallBezahltZuschlaege: true }, monat: MONAT }).summe.brutto)} EUR`);
+    say("istAusfallBezahlt", ["Ausfallschicht bezahlt", "Ausfallschicht unbezahlt", ""]
+      .map((s) => `${s || "normal"}: ${istAusfallBezahlt({ status: s })}`));
 
-    // ---------- 5. LES REFUS ----------
-    say("ablehnungsGruende", ABLEHNUNG_GRUENDE.map((g) => `${g.id} = ${g.label}`));
-    say("grundLabel.unbekannt", `"${grundLabel("xyz")}"`);
-    say("verlaufLabel", Object.entries(VERLAUF_LABEL).slice(0, 8).map(([k, v]) => `${k}=${v}`));
-    say("mapStatus.leer", mapStatus(null, false));
-    say("mapStatus.planX", mapStatus(null, true));
-    say("mapStatus.abgelehnt", mapStatus({ st: "abgelehnt", grund: "unterschrift" }, false));
-    say("mapStatus.geprueft", mapStatus({ st: "geprueft" }, false));
+    // ---------- 6. LA CONFIRMATION COMMANDE LA PAIE ----------
+    const eB = dat(woche("07:00-16:00", "", [1, 2]));
+    const alleOffen = new Map(eB.map((e) => [e.id, { st: "offen" }]));
+    const eineBest = new Map(eB.map((e, i) => [e.id, { st: i === 0 ? "bestaetigt" : "offen" }]));
+    say("bestaetigt.ohne", `${berechneLohnMonat({ einsaetze: eB, sd: SD, konfig: {}, statusMap: alleOffen, monat: MONAT }).summe.count} Schichten`);
+    say("bestaetigt.eine", `${berechneLohnMonat({ einsaetze: eB, sd: SD, konfig: {}, statusMap: eineBest, monat: MONAT }).summe.count} Schichten`);
+    say("bestaetigt.optionAus", `${berechneLohnMonat({ einsaetze: eB, sd: SD, konfig: { nurBestaetigt: false }, statusMap: alleOffen, monat: MONAT }).summe.count} Schichten`);
+    const eAusfall = dat(woche("07:00-16:00", "Ausfallschicht bezahlt", [1]));
+    say("bestaetigt.ausfallTrotzdem", `${berechneLohnMonat({ einsaetze: eAusfall, sd: SD, konfig: {}, statusMap: new Map(eAusfall.map((e) => [e.id, { st: "offen" }])), monat: MONAT }).summe.count} Schicht — Storno nicht mehr bestaetigbar`);
+    say("zaehltMit", `normal+offen ${zaehltMit(eB[0], {}, alleOffen)} · normal+bestaetigt ${zaehltMit(eB[0], {}, new Map([[eB[0].id, { st: "bestaetigt" }]]))}`);
 
-    // ---------- 6. LA FACTURE ----------
-    say("baustellenDerWoche", baustellenDerWoche(W).map((b) => `${b.title} · ${P(b.anrs)} · rechnr ${b.rechnr || "—"}`));
-    say("anrDerWoche", anrDerWoche(W));
-    const reg = { rows: [
-      { nr: "RE-1001", anr: "A-4712", kunde: "DB Netz", eingNetto: 12500, brutto: 14875, status: "offen", datum: "2026-08-20" },
-      { nr: "RE-1002", anr: "A-4713", kunde: "DB Netz", eingNetto: 4100, brutto: 4879, status: "bezahlt", datum: "2026-08-21" },
-    ] };
-    const ab = rechnungAbgleich(W, reg);
-    say("abgleich", ab.eintraege.map((e) => `${e.title}: ${e.klasse}${e.vorschlag ? ` -> ${e.vorschlag.nr} ${e.vorschlag.betrag} EUR (${e.vorschlag.konfidenz})` : ""}${e.manuellGrund ? ` (${manuellGrundLabel(e.manuellGrund)})` : ""}`));
-    say("abgleich.bilanz", P(ab.bilanz));
-    const regDoppelt = { rows: [...reg.rows,
-      { nr: "RE-1003", anr: "A-4712", kunde: "DB Netz", eingNetto: 900, status: "offen" }] };
-    say("abgleich.zweiKandidaten", rechnungAbgleich(W, regDoppelt).eintraege.map((e) => `${e.title}: ${e.klasse}${e.manuellGrund ? " (" + manuellGrundLabel(e.manuellGrund) + ")" : ""}`));
-    const regStorno = { rows: [{ nr: "RE-1001", anr: "A-4712", eingNetto: -12500, storno: true, status: "storniert" }] };
-    say("abgleich.storno", rechnungAbgleich(W, regStorno).eintraege.map((e) => `${e.title}: ${e.klasse}${e.manuellGrund ? " (" + e.manuellGrund + ")" : ""}`));
-    const regGut = { rows: [{ nr: "GS-9", anr: "A-4712", eingNetto: -500, gutschrift: true }] };
-    say("abgleich.gutschrift", rechnungAbgleich(W, regGut).eintraege.map((e) => `${e.title}: ${e.klasse}${e.manuellGrund ? " (" + e.manuellGrund + ")" : ""}`));
-    const WzugeteiIt = JSON.parse(JSON.stringify(W)); WzugeteiIt.blocks[0].rechnr = "RE-1001";
-    say("abgleich.schonZugeordnet", rechnungAbgleich(WzugeteiIt, reg).eintraege.map((e) => `${e.title}: ${e.klasse} ${e.betrag != null ? e.betrag + " EUR" : ""}`));
-    say("abgleich.abgelehnt", rechnungAbgleich(W, reg, { [baustellenDerWoche(W)[0].key]: { abgelehnt: true, abgelehnt_von: "LN-Manager" } })
-      .eintraege.map((e) => `${e.title}: ${e.klasse}${e.abgelehntVon ? " von " + e.abgelehntVon : ""}`));
-    say("istStorno", `${istStorno({ storno: true })} / ${istStorno({ nr: "RE-1" })}`);
-    say("istGutschrift", `${istGutschrift({ eingNetto: -5 })} / ${istGutschrift({ eingNetto: 5 })}`);
-    say("rowAnrs", rowAnrs({ anr: "A-4712, A-4713" }));
-    say("manuellGruende", Object.entries(MANUELL_GRUND).map(([k, v]) => `${k}=${v}`));
-    say("zeitraum", P(rechnungZeitraum(W, "2026-08-10", "2026-08-11")).slice(0, 160));
-    say("baustellenImZeitraum", baustellenImZeitraum(W, 0, 1).map((b) => b.title));
-    say("ausgangNummern", P(ausgangNummern(reg)).slice(0, 120));
+    // ---------- 7. LES HEURES RÉELLES (IST) ----------
+    const eIst = dat(woche("07:00-16:00", "", [1]));
+    const istOk = { [eIst[0].id]: { st: "ok", von: "07:00", bis: "19:00" } };
+    const rIst = berechneLohnMonat({ einsaetze: eIst, sd: SD, konfig: {}, ist: istOk, monat: MONAT });
+    say("ist.laenger", `${rIst.summe.netMin} min · ${rund2(rIst.summe.brutto)} EUR (Plan waere ${berechneLohnMonat({ einsaetze: eIst, sd: SD, konfig: {}, monat: MONAT }).summe.netMin} min)`);
+    say("ist.offen", `${berechneLohnMonat({ einsaetze: eIst, sd: SD, konfig: {}, ist: { [eIst[0].id]: { st: "offen", von: "07:00", bis: "19:00" } }, monat: MONAT }).summe.netMin} min — nicht entschieden, Plan gilt`);
+    say("ist.istCount", rIst.rows[0].istCount);
+    say("lohnEinsatz", P(lohnEinsatz(SD, {}, eIst[0], null)).slice(0, 200));
 
-    // ---------- 7. LES NACHTRÄGE ----------
-    say("arten", NACHTRAG_ARTEN.map((a) => `${a}=${NACHTRAG_WORT[a]}`));
-    say("regeln", P(NACHTRAG_REGELN_STANDARD));
-    const plan = { stunden: 100, personen: 3, bisDatum: "2026-08-14", fahrzeuge: 1,
-      unterkunftPlaetze: 3, leistungen: ["Sicherung"], material: [] };
-    const nfaelle = [
-      ["mehrstunden48", { ...plan, stunden: 148 }],
-      ["knappUeberToleranz", { ...plan, stunden: 106 }],
-      ["innerhalbToleranz", { ...plan, stunden: 103 }],
-      ["zweiPersonenMehr", { ...plan, personen: 5 }],
-      ["verlaengerung", { ...plan, bisDatum: "2026-08-28" }],
-      ["zweiFahrzeugeMehr", { ...plan, fahrzeuge: 3 }],
-      ["unterkunftMehr", { ...plan, unterkunftPlaetze: 6 }],
-      ["neueLeistung", { ...plan, leistungen: ["Sicherung", "Kabelmontage"] }],
-      ["sondermaterial", { ...plan, material: [{ name: "Spezialkran", sonder: true, kostenCt: 250000 }] }],
-      ["allesWieGeplant", { ...plan }],
-    ];
-    for (const [nom, ist] of nfaelle) {
-      const f = nachtragErkennen({ plan, ist, saetze: { stundeCt: 5500, personTagCt: 44000, fahrzeugTagCt: 12000, unterkunftNachtCt: 4500 } });
-      say("nachtrag." + nom, `${f.text} :: ${(f.funde || []).map((x) => `${x.wort} (${x.sicherheit}) ${x.menge || ""} ${x.betragCt != null ? (x.betragCt / 100) + " EUR" : "ohne Betrag"}`).join(" | ") || "keiner"}${(f.ohneBetrag || []).length ? " · ohne Betrag: " + f.ohneBetrag : ""}`);
+    // ---------- 8. L'ARRONDI ----------
+    const wKrumm = woche("07:07-16:23", "", [1, 2]);
+    for (const mod of ["none", "cent", "euro"]) {
+      const rr = berechneLohnMonat({ einsaetze: dat(wKrumm), sd: SD, konfig: { rundung: mod }, monat: MONAT });
+      say("rundung." + mod, `${rr.summe.brutto} -> ${rr.summe.bruttoGerundet} EUR`);
     }
 
-    // ---------- 8. LE CHEMIN D'UN NACHTRAG ----------
-    say("statusWorte", Object.entries(NACHTRAG_STATUS_WORT).map(([k, v]) => `${k}=${v}`));
-    say("uebergaenge", Object.entries(NACHTRAG_UEBERGANG).map(([k, v]) => `${k} -> ${P(v)}`));
-    const wege = [["erfasst", "pruefung", false], ["erfasst", "eingereicht", false],
-      ["erfasst", "genehmigt", true], ["pruefung", "eingereicht", false],
-      ["eingereicht", "genehmigt", false], ["eingereicht", "genehmigt", true],
-      ["eingereicht", "abgelehnt", true], ["abgelehnt", "pruefung", false],
-      ["genehmigt", "abgerechnet", false], ["abgerechnet", "pruefung", false],
-      ["genehmigt", "genehmigt", true]];
-    for (const [von, nach, gf] of wege)
-      say(`weg.${von}->${nach}${gf ? "_GF" : ""}`, nachtragUebergangFehler(von, nach, { istGf: gf }) || "erlaubt");
-
-    // ---------- 9. L'ARGENT D'UN NACHTRAG ----------
-    for (const st of ["erfasst", "pruefung", "eingereicht", "genehmigt", "abgelehnt", "abgerechnet"])
-      say("erloes." + st, `${nachtragErloesCt({ status: st, betragCt: 264000 }) / 100} EUR`);
-    const nl = [
-      { id: "n1", status: "genehmigt", betragCt: 264000, createdAt: "2026-08-01" },
-      { id: "n2", status: "eingereicht", betragCt: 88000, createdAt: "2026-08-18" },
-      { id: "n3", status: "erfasst", betragCt: 50000, createdAt: "2026-08-01" },
-      { id: "n4", status: "abgelehnt", betragCt: 30000, createdAt: "2026-08-05" },
-      { id: "n5", status: "abgerechnet", betragCt: 120000, createdAt: "2026-07-20" },
+    // ---------- 9. LE BUREAU ET L'AZK ----------
+    const bueroRows = [
+      { id: "b1", maId: "m1", datum: "2026-08-05", von: "09:00", bis: "17:00", stunden: 7.5, notiz: "Buero" },
+      { id: "b2", maId: "m1", datum: "2026-08-06", von: "09:00", bis: "13:00", stunden: 4, notiz: "Schulung" },
     ];
-    const ue = nachtragUebersicht(nl, { heute: HEUTE });
-    say("uebersicht", P(ue).slice(0, 320));
-    const fc = forecast({ budgetCt: 5000000, istKostenCt: 3200000, restKostenCt: 800000,
-      erloesGesichertCt: 4200000, erloesOffenCt: 300000, nachtraege: nl });
-    say("forecast", P(fc).slice(0, 340));
-    const fcOhne = forecast({ budgetCt: 5000000, istKostenCt: 3200000, restKostenCt: 800000,
-      erloesGesichertCt: 4200000, erloesOffenCt: 300000, nachtraege: [] });
-    say("forecast.ohneNachtraege", P(fcOhne).slice(0, 340));
+    say("bueroMonat", P(bueroMonat(bueroRows, SD, MONAT)));
+    say("bueroLohn.ungeprueft", P(bueroLohnMonat(bueroRows, SD, MONAT)));
+    say("bueroLohn.geprueft", P(bueroLohnMonat(bueroRows.map((b) => ({ ...b, geprueft: true })), SD, MONAT)));
+    say("bueroLohn.fixgehalt", P(bueroLohnMonat(bueroRows.map((b) => ({ ...b, geprueft: true })), SD, MONAT,
+      { m1: { modus: "fix", fixgehalt: 2400 } })));
+    say("bueroSoll", P(bueroSoll({ stundenTag: 8, stundenWoche: 40, stundenMonat: 173 })));
+    say("bueroSoll.ohneRegel", P(bueroSoll({})));
+    say("ventilation", P(ventilation({ stunden: 24.75, betrag: 519.75 }, { stunden: 11.5, betrag: 230 })));
+    say("nachweisSaetze", P(nachweisSaetze({})));
+    say("nachweisSaetze.eigen", P(nachweisSaetze({ nachweisSaetze: { uez: 30 } })));
+    say("vma", `${P(vmaRegel({}))} — ab ${VMA_STANDARD.abStunden} h ${VMA_STANDARD.satz} EUR`);
+    // D1 : la regle du Feiertag DESACTIVEE — que dit le Nachweis, que paie le Lohn ?
+    const sdOhneFei = { ...SD, zuschlaege: { ...ZUSCHLAG_DEF,
+      regeln: ZUSCHLAG_DEF.regeln.map((r) => (r.id === "z-fei" ? { ...r, aktiv: false } : r)) } };
+    const wFeiertag = { tag: "KW40", monday: "2026-09-28",
+      blocks: [{ addr: "x", titles: ["Fulda Hbf", "", "", "", "", "", ""],
+        days: [{}, {}, {}, {}, {}, {}, {}], pers: [{ perDay: [{}, {}, {}, {}, {}, {}, {}] }], mat: [] }] };
+    wFeiertag.blocks[0].titles[5] = "Fulda Hbf";
+    wFeiertag.blocks[0].days[5] = { uhrzeit: "07:00-16:00", kunde: "DB", anr: "A-1", pnr: "PR-100" };
+    wFeiertag.blocks[0].pers[0].perDay[5] = { funktion: "150 SA", gemeldet: "Anna" };
+    const eFei = weekEinsaetze(wFeiertag).map((e) => ({ ...e,
+      date: new Date("2026-10-03T08:00:00"), weekTag: "KW40" }));
+    say("D1.lohn_regelAktiv", `${rund2(berechneLohnMonat({ einsaetze: eFei, sd: SD, konfig: {}, monat: "2026-10" }).summe.zuschlagSum)} EUR Zuschlag`);
+    say("D1.lohn_regelAus", `${rund2(berechneLohnMonat({ einsaetze: eFei, sd: sdOhneFei, konfig: {}, monat: "2026-10" }).summe.zuschlagSum)} EUR Zuschlag`);
+    say("D1.nachweis_regelAktiv", `FZ ${nachweisSaetze(SD).fz} %`);
+    say("D1.nachweis_regelAus", `FZ ${nachweisSaetze(sdOhneFei).fz} %`);
+    say("D1.nachweis_regelFehltGanz", `FZ ${nachweisSaetze({ zuschlaege: { regeln: [], feiertage: [] } }).fz} %`);
+    say("D1.konstante", P(NACHWEIS_SAETZE_STANDARD));
 
-    // ---------- 10. L'APP AUTOUR ----------
+    // ---------- 10. L'ASSISTANT DE CONTRÔLE ----------
+    say("pruefRegeln", P(LOHN_PRUEF_REGELN_STANDARD));
+    const zeilen = [
+      { maId: "m1", name: "Anna", stunden: 24.75, brutto: 528, zuschlaege: 0, schichten: [
+        { datum: "2026-08-11", baustelle: "Fulda Hbf", stunden: 8.25, durchgefuehrt: false, bestaetigt: true },
+        { datum: "2026-08-12", baustelle: "Fulda Hbf", stunden: 8.25, bestaetigt: false },
+        { datum: "2026-08-13", baustelle: "Fulda Hbf", stunden: 8.25 }] },
+      { maId: "m2", name: "Bertan", stunden: 30, brutto: 660, zuschlaege: 0, schichten: [
+        { datum: "2026-08-11", baustelle: "Fulda Hbf", stunden: 8.25 },
+        { datum: "2026-08-11", baustelle: "Fulda Hbf", stunden: 8.25 }] },
+      { maId: "m3", name: "Carlos", stunden: 20, brutto: 480, zuschlaege: 0, schichten: [
+        { datum: "2026-08-11", baustelle: "Fulda Hbf", stunden: 20 }] },
+    ];
+    say("anomalien", lohnAnomalien(zeilen).map((a) => `${a.name}: ${a.typ} (${a.schwere}) — ${a.text}`));
+    say("anomalien.sauber", lohnAnomalien([{ maId: "m1", name: "Anna", stunden: 8, brutto: 168,
+      schichten: [{ datum: "2026-08-11", baustelle: "Fulda", stunden: 8, durchgefuehrt: true, bestaetigt: true }] }]).length);
+    say("gemischteStunden", P(gemischteStunden({ satzBuero: 18, satzBaustelle: 21, schichten: [{ art: "buero", stunden: 7.5 }, { art: "baustelle", stunden: 8.25 }, { art: "baustelle", stunden: 8.25 }] })));
+    say("simulation", P(lohnSimulation({ zeilen, anomalien: lohnAnomalien(zeilen), vormonatBrutto: 1500 })).slice(0, 300));
+    say("erklaerung", P(lohnErklaerung({ grundlohn: 20, zulagen: [{ label: "ATWS-Zusatz", betrag: 2 }], zuschlagProzent: 25, stunden: 24.75 })));
+
+    // ---------- 11. LES EXPORTS ----------
+    say("csvMonat", csvMonat(r1, SD).split("\n").slice(0, 3));
+    say("datevZeilen", P(datevZeilen(r1, SD)).slice(0, 300));
+    say("csvDatev", csvDatev(r1, SD).split("\n").slice(0, 3));
+    say("monateVerfuegbar", monateVerfuegbar(eNormal));
+    say("periodeLabel", PERIODEN.map((x) => periodeLabel(x)));
+    say("datev.ohneStammdaten", P(datevZeilen(r1)).slice(0, 130));
+    say("maMonatDetail", P(maMonatDetail({ einsaetze: eNormal, sd: SD, konfig: {}, name: "Anna", monat: MONAT })).slice(0, 220));
+    say("maVerlauf", P(maVerlauf({ einsaetze: eNormal, sd: SD, konfig: {}, name: "Anna", periode: "woche" })).slice(0, 220));
+
+    // ---------- 12. L'APP AUTOUR ----------
     const wk = bauWoche({ baustelle: "Kaiserslautern Hbf", tage: [1],
       leute: [{ funktion: "150 SA", gemeldet: "Anna" }, { funktion: "150 SA", gemeldet: "Bertan" },
         { funktion: "100 SI", gemeldet: "Carlos" }] });
@@ -252,19 +211,19 @@ describe("G09", () => {
     const conf2 = { KW33_Anna: { schichten: { "b0:t1:p0": { st: "bestaetigt", ts: TS } } },
       KW33_Bertan: { schichten: { "b0:t1:p1": { st: "bestaetigt", ts: TS } } },
       KW33_Carlos: { schichten: { "b0:t1:p2": { st: "bestaetigt", ts: TS } } } };
-    const r = await radiographie(wk, { conf2, rechnreg: reg });
+    const r = await radiographie(wk, { conf2 });
     for (const k of ["einsatzplanung", "lohn", "bestaetigung", "durchfuehrung", "ln", "rechnung",
       "projekte", "statistik", "statistikDetail", "material", "materialQr", "fahrgemeinschaft",
       "fuhrpark", "abschluss", "chat", "sync", "ruhig"]) say("app." + k, r[k]);
     for (const k of Object.keys(r.profil)) say("profil." + k, r.profil[k]);
     say("dispo", r.dispo);
 
-    // ---------- 11. LES DROITS ----------
-    say("recht.ln", rechte("ln"));
-    say("recht.rechnung", rechte("rechnung"));
-    say("recht.projekte", rechte("projekte"));
+    // ---------- 13. LES DROITS ----------
+    say("recht.lohn", rechte("lohn"));
+    say("recht.stundenloehne", rechte("stundenloehne"));
+    say("recht.abschluss", rechte("abschluss"));
 
-    console.log("###G09###\n" + L.join("\n") + "\n###END###");
-    expect(liste.length).toBeGreaterThan(0);
+    console.log("###G10###\n" + L.join("\n") + "\n###END###");
+    expect(r1.summe.count).toBe(3);
   });
 });

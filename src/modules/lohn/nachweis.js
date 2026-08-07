@@ -43,7 +43,18 @@ export const NACHWEIS_SAETZE_STANDARD = { uez: 25, nz: 25, sz: 50, fz: 100 };
 //  règle est absente ou désactivée. ÜZ n'est pas une règle horaire (c'est le
 //  régime AZK/zuschlag) : il reste réglé par `sd.nachweisSaetze.uez`.
 // ============================================================
-/** Le pourcentage que la PAIE applique pour un type de règle, ou `null`. */
+/** Le pourcentage que la PAIE applique pour un type de règle, ou `null`.
+ *
+ *  CONSTAT G10, LAISSÉ EN L'ÉTAT — À TRANCHER PAR WILFRID.
+ *  Une règle DÉSACTIVÉE (et non pas absente) rend `null` : le repli
+ *  réinstalle alors le taux du gabarit — FZ 100 % — sur le Nachweis,
+ *  pendant que la paie, elle, ne verse rien du tout. Le Stundenzettel
+ *  annonce donc une majoration de 100 % que la fiche de paie ignore.
+ *  C'est l'écart des deux documents que ce bloc dit avoir refermé, dans
+ *  l'autre sens. Corriger reviendrait à faire dire 0 % au Nachweis quand
+ *  la règle est éteinte — ce que le commentaire ci-dessus exclut
+ *  explicitement (« absente OU désactivée »). La décision appartient à
+ *  Wilfrid : mesuré, signalé, pas changé. */
 function prozAusRegeln(sd, typ, tag = null) {
   const Z = (sd && sd.zuschlaege) || ZUSCHLAG_DEF;
   const r = (Z.regeln || []).find((x) => x && x.aktiv !== false && x.typ === typ

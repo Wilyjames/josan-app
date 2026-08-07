@@ -111,7 +111,13 @@ export const isSakraFn=(fn)=>{const c=funktionsCode(fn);return c==="150"||c==="1
 export function netMinutes(von,bis){const a=parseHM(von),b=parseHM(bis);if(a==null||b==null)return 0;
   let d=b-a;if(d===0)return 0;if(d<0)d+=1440;
   return Math.max(0,d-pauseMinFor(d));}
-export const maByName=(sd,name)=>sd.mitarbeiter.find(m=>m.name===name);
+// AUDIT G10 — `maByName(sd || {}, …)` est écrit à DEUX endroits (l'export
+// DATEV et le calcul du mois) : les auteurs attendaient de cette fonction
+// qu'elle survive à des Stammdaten absentes. Elle ne le faisait pas, et
+// l'export DATEV mourait sur « cannot read properties of undefined » au
+// lieu de rendre une ligne sans numéro de personnel. Un export qui plante
+// ne dit rien ; un export sans matricule dit ce qui manque.
+export const maByName=(sd,name)=>((sd&&sd.mitarbeiter)||[]).find(m=>m&&m.name===name);
 export function rateFor(sd,maId,fn){const l=sd.loehne?.[maId];if(!l)return 0;
   // Cahier §6 + Wortlaut 37 : le taux se compose — GRUNDLOHN INDIVIDUEL du
   // Mitarbeiter + FUNKTIONSZUSATZ du code (Bahnerder +1 €, ATWS +2 €…), les
