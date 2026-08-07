@@ -125,7 +125,17 @@ export function matKategorieIcon(k) {
 export function materialVerlauf(weeks, { inventar = [], bewegungen = [], rueckgaben = [] } = {}) {
   const out = [];
   (weeks || []).forEach((w, wi) => {
+    // AUDIT G16 — UN BLOC NULL NE DOIT PAS ÉTEINDRE TOUT LE MATÉRIEL.
+    // Le reste de la chaîne (weekEinsaetze, packWeek, les boucles LN, le
+    // registre, la facture, le projet) a déjà été blindé contre les vieux
+    // KV : celui-ci était le dernier à lire `b.titles` sans regarder si `b`
+    // existe. Un seul bloc null dans une semaine — et tout ce qui appelle
+    // materialVerlauf tombe : la mosaïque, la tuile du cockpit, la sortie
+    // prévue, la liste des jours annulés, l'alerte de pénurie. L'écran du
+    // matériel devenait blanc pour une donnée qui ne le concernait même pas.
+    if (!w) return;
     (w.blocks || []).forEach((b, bi) => {
+      if (!b) return;
       const title = (b.titles || []).find(Boolean) || ("Baustelle " + (bi + 1));
       (b.mat || []).forEach((m, mi) => {
         if (!clean(m && m.name)) return; // keine leeren Platzhalter im Verlauf

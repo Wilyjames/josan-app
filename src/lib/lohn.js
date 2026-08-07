@@ -108,7 +108,18 @@ export const isSakraFn=(fn)=>{const c=funktionsCode(fn);return c==="150"||c==="1
 // « 07:00-07:00 » ne peut donc être qu'une erreur : elle vaut zéro, ce qui la
 // rend visible au lieu de la payer. Le franchissement de minuit (22:00-06:00,
 // d strictement négatif) reste traité comme avant.
-export function netMinutes(von,bis){const a=parseHM(von),b=parseHM(bis);if(a==null||b==null)return 0;
+// AUDIT G16 — « 25:99 » N'EST PAS UNE HEURE.
+// `parseHM` accepte n'importe quel nombre à deux chiffres : « 25:99-99:99 »
+// (une faute de frappe pour 05:59-09:59, ou un vieil import) devenait 4 380
+// minutes nettes — 73 heures, 1 588,24 € pour UNE Schicht au taux de base.
+// Le même raisonnement que pour « 07:00-07:00 » quelques lignes plus haut :
+// une saisie impossible ne se paie pas, elle vaut zéro — et zéro se voit.
+// 24:00 reste valable : c'est minuit écrit à la fin d'un poste (22:00-24:00
+// = 120 min, vérifié).
+const echteUhrzeit=(min)=>min!=null&&min>=0&&min<=1440&&(min%60)<=59;
+
+export function netMinutes(von,bis){const a=parseHM(von),b=parseHM(bis);
+  if(!echteUhrzeit(a)||!echteUhrzeit(b))return 0;
   let d=b-a;if(d===0)return 0;if(d<0)d+=1440;
   return Math.max(0,d-pauseMinFor(d));}
 // AUDIT G10 — `maByName(sd || {}, …)` est écrit à DEUX endroits (l'export

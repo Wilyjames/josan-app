@@ -1,214 +1,201 @@
 // ============================================================
-//  G15 — PROJEKTE & NACHTRÄGE.
-//  PR-100 « Sanierung Fulda », client DB Netz, budget 50 000 €.
-//  Trois chantiers : Fulda Hbf (A-4711), Kassel Gbf (A-4712),
-//  Erfurt Nord — rattaché par le NOM seul. Plus un chantier
-//  d'un autre client, et un chantier saisi deux fois.
+//  G16 — CONCURRENCE, HORS-LIGNE, DONNÉES DÉGRADÉES.
+//  Deux onglets ouverts sur la même semaine ; un KV rempli de
+//  legacy sans version, de null, de tableaux absents, de montants
+//  en texte, de dates impossibles, d'ids en double et d'orphelins.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { bauWoche, radiographie, rechte, MONTAG } from "./_radiographie.js";
-import {
-  NACHTRAG_STATUS, NACHTRAG_TYP, fnCode, preisVon, gehoertZuProjekt,
-  baustellenVorschlaegeFuerProjekt, projektIst, mitIstKorrektur, budgetStand,
-  nachtragKandidaten, naechsteNachtragNr, baustellenRegister, unbekannteNummern,
-} from "../modules/projekte/logic.js";
-import {
-  NACHTRAG_UEBERGANG, nachtragUebergangFehler, nachtragErloesCt, forecast,
-  nachtragUebersicht, nachtragErkennen,
-} from "../modules/projekte/nachtrag.js";
-import { setBestaetigungsTor } from "../lib/woche.js";
+import { bauWoche, radiographie, rechte, MONTAG, SD } from "./_radiographie.js";
+import { MEM, setDemo, sGet, sSet, kuerzlichGeschrieben, seriellesRepository } from "../lib/storage.js";
+import { weekEinsaetze, packWeek, aktiveBaustellenNamen, setBestaetigungsTor } from "../lib/woche.js";
+import { statusWirkung, netMinutes, maByName, rateFor } from "../lib/lohn.js";
+import { berechneLohnMonat } from "../modules/lohn/logic.js";
+import { wochenStatus, statusFuer, wKey, sKey } from "../modules/bestaetigung/logic.js";
+import { lnManagementListe, lnBaustellenboxen } from "../modules/ln/management.js";
+import { baustellenDerWoche, rechnungAbgleich } from "../modules/ln/rechnung.js";
+import { projektIst, baustellenRegister } from "../modules/projekte/logic.js";
+import { artikelStand, materialVerlauf, echtzeitUebersicht } from "../modules/material/logic.js";
+import { kapazitaetsBilanz, aufteilungJeBaustelle } from "../modules/unterkunft/logic.js";
+import { echterVerbrauch } from "../modules/kraftstoff/logic.js";
+import { fgAnalyse } from "../modules/fahrgemeinschaft/logic.js";
+import { abschlussRepository, ABSCHLUSS_KEY } from "../modules/abschluss/repository.js";
+import { durchfuehrungRepository } from "../modules/durchfuehrung/repository.js";
+import { statusVon } from "../modules/durchfuehrung/logic.js";
+import { _resetDemo } from "../modules/notifications/repository.js";
 
 const P = (x) => JSON.stringify(x);
+const MONAT = "2026-08";
 
-const PROJEKT = {
-  id: "p1", pnr: "PR-100", name: "Sanierung Fulda", kunde: "DB Netz",
-  anrs: ["A-4711", "A-4712"], baustellen: ["Erfurt Nord"],
-  zeitraum: { von: "2026-08-01", bis: "2026-08-31" },
-  budget: { gesamt: 50000 },
-  preise: { 150: 55, 100: 48, 400: 62 },
-  sollStunden: { 150: 200, 100: 150, 400: 40 },
-};
-const KATALOG = { 150: 52, 100: 45, 400: 60, 275: 70 };
-
-const tagObj = (anr, pnr, status = "") =>
-  ({ uhrzeit: "07:00-16:00", kunde: "DB Netz", anr, pnr, status });
-const W = {
+// La semaine DÉGRADÉE : tout ce qu'un vieux KV peut contenir
+const KAPUTT = {
   tag: "KW33", monday: MONTAG,
   blocks: [
-    // ① par Projekt-Nr ET A-Nummer
-    { addr: "a", titles: ["Fulda Hbf", "Fulda Hbf", "", "", "", "", ""],
-      days: [tagObj("A-4711", "PR-100"), tagObj("A-4711", "PR-100"), {}, {}, {}, {}, {}],
-      pers: [{ perDay: [{ funktion: "150 SA", gemeldet: "Anna" }, { funktion: "150 SA", gemeldet: "Anna" }, {}, {}, {}, {}, {}] },
-        { perDay: [{ funktion: "100 SI", gemeldet: "Bertan" }, { funktion: "100 SI", gemeldet: "Bertan" }, {}, {}, {}, {}, {}] }],
-      mat: [{ name: "ATWS-Signalgeber", menge: 4 }] },
-    // ② par A-Nummer SEULE (pas de Projekt-Nr saisie)
-    { addr: "b", titles: ["Kassel Gbf", "", "", "", "", "", ""],
-      days: [tagObj("A-4712", ""), {}, {}, {}, {}, {}, {}],
-      pers: [{ perDay: [{ funktion: "400 ATWS B", gemeldet: "Carlos" }, {}, {}, {}, {}, {}, {}] }], mat: [] },
-    // ③ par NOM seul, sans aucun numéro
-    { addr: "c", titles: ["Erfurt Nord", "", "", "", "", "", ""],
-      days: [tagObj("", ""), {}, {}, {}, {}, {}, {}],
-      pers: [{ perDay: [{ funktion: "150 SA", gemeldet: "Dora" }, {}, {}, {}, {}, {}, {}] }], mat: [] },
-    // ④ un AUTRE client — ne doit jamais entrer
-    { addr: "d", titles: ["Hamburg Süd", "", "", "", "", "", ""],
-      days: [{ uhrzeit: "07:00-16:00", kunde: "Strabag", anr: "A-9999", pnr: "PR-999" }, {}, {}, {}, {}, {}, {}],
-      pers: [{ perDay: [{ funktion: "150 SA", gemeldet: "Emre" }, {}, {}, {}, {}, {}, {}] }], mat: [] },
-    // ⑤ le MÊME chantier ressaisi, une fois avec le numéro, une fois sans
-    { addr: "e", titles: ["fulda hbf", "", "", "", "", "", ""],
-      days: [{ uhrzeit: "07:00-16:00", kunde: "", anr: "", pnr: "" }, {}, {}, {}, {}, {}, {}],
-      pers: [{ perDay: [{ funktion: "275 MO LF", gemeldet: "Anna" }, {}, {}, {}, {}, {}, {}] }], mat: [] },
-    // ⑥ hors période du projet (septembre)
-    { addr: "f", titles: ["Fulda Hbf", "", "", "", "", "", ""],
-      days: [{}, {}, {}, {}, {}, {}, {}],
-      pers: [{ perDay: [{}, {}, {}, {}, {}, {}, {}] }], mat: [] },
+    null,                                          // bloc null
+    { titles: null, days: null, pers: null, mat: null },   // tout absent
+    { titles: ["Fulda Hbf"], days: [{ uhrzeit: "07:00-16:00", anr: "A-4711", pnr: "PR-100" }],
+      pers: [null, { perDay: null }, { perDay: [{ funktion: "150 SA", gemeldet: "Anna" }] }], mat: null },
+    { titles: ["Kassel Gbf", "", "", "", "", "", ""],
+      days: [{ uhrzeit: "25:99-99:99", anr: "A-4712" }, {}, {}, {}, {}, {}, {}],
+      pers: [{ perDay: [{ funktion: "100 SI", gemeldet: "Bertan" }, {}, {}, {}, {}, {}, {}] }], mat: [] },
+    { titles: ["Erfurt Nord", "", "", "", "", "", ""],
+      days: [{ uhrzeit: "07:00-16:00", anr: "A-4713", status: undefined }, {}, {}, {}, {}, {}, {}],
+      pers: [{ perDay: [{ funktion: undefined, gemeldet: "Carlos" }, {}, {}, {}, {}, {}, {}] }],
+      mat: [null, { name: "", menge: "viele" }, { name: "ATWS", menge: "4" }] },
   ],
 };
-// ⑦ un Ausfall sur le projet
-const WA = JSON.parse(JSON.stringify(W));
-WA.blocks[0].days[1].status = "Ausfallschicht unbezahlt";
 
-describe("G15", () => {
+describe("G16", () => {
   it("mesure", async () => {
     const L = [];
     const say = (k, v) => L.push(k + " = " + (typeof v === "string" ? v : P(v)));
+    const essai = (nom, fn) => {
+      try { const v = fn(); say(nom, typeof v === "string" ? v : P(v).slice(0, 200)); }
+      catch (e) { say(nom, "EXCEPTION: " + e.message); }
+    };
+    setDemo(true); for (const k of Object.keys(MEM)) delete MEM[k]; _resetDemo();
     setBestaetigungsTor(null);
 
-    // ---------- 1. LE RATTACHEMENT ----------
-    say("fnCode", ["150 SA", "100 SI", "400 ATWS B", "275 MO LF", ""].map((f) => `"${f}"->${fnCode(f)}`));
-    const cas = [
-      ["parProjektNr", { pnr: "PR-100", anr: "", baustelle: "X" }],
-      ["parANummer", { pnr: "", anr: "A-4712", baustelle: "X" }],
-      ["parName", { pnr: "", anr: "", baustelle: "Erfurt Nord" }],
-      ["parNameAndereSchreibweise", { pnr: "", anr: "", baustelle: "  ERFURT NORD " }],
-      ["andererKunde", { pnr: "PR-999", anr: "A-9999", baustelle: "Hamburg Süd" }],
-      ["nurKunde", { pnr: "", anr: "", baustelle: "Unbekannt", kunde: "DB Netz" }],
-      ["leer", {}],
-    ];
-    for (const [nom, e] of cas) say("gehoert." + nom, gehoertZuProjekt(PROJEKT, e));
+    // ---------- 1. LA SEMAINE DÉGRADÉE TRAVERSE TOUT ----------
+    essai("weekEinsaetze", () => weekEinsaetze(KAPUTT).map((e) => `${e.name}/${e.funktion || "—"}/${e.net}min`));
+    essai("packWeek", () => `${(packWeek(KAPUTT).blocks || []).length} Blöcke überlebt`);
+    essai("aktiveBaustellen", () => aktiveBaustellenNamen([KAPUTT]));
+    const E = weekEinsaetze(KAPUTT).map((e) => ({ ...e, weekTag: "KW33",
+      date: new Date(new Date(MONTAG + "T08:00:00").getTime() + (e.tag || 0) * 86400000) }));
+    essai("lohn", () => { const r = berechneLohnMonat({ einsaetze: E, sd: SD, konfig: {}, monat: MONAT });
+      return `${r.summe.count} Schichten · ${Math.round(r.summe.brutto * 100) / 100} EUR · ohne Satz ${r.rows.reduce((s, x) => s + x.ohneSatz, 0)}`; });
+    essai("bestaetigung", () => `${wochenStatus(KAPUTT, {}, {}).size} Einträge`);
+    essai("lnListe", () => `${lnManagementListe(KAPUTT, {}, SD).length} Zeilen`);
+    essai("lnBoxen", () => `${lnBaustellenboxen(KAPUTT, {}, SD).length} Boxen`);
+    essai("rechnung", () => `${baustellenDerWoche(KAPUTT).length} Baustellen · ${P(rechnungAbgleich(KAPUTT, { rows: [] }).bilanz)}`);
+    essai("projekt", () => { const i = projektIst({ weeks: [KAPUTT],
+      projekt: { id: "p", pnr: "PR-100", anrs: ["A-4711"], baustellen: [] } });
+      return `${i.schichten} Schichten · ${i.gesamtStunden} h`; });
+    essai("register", () => baustellenRegister({ weeks: [KAPUTT] }).flatMap((g) => g.eintraege).map((c) => c.namen.join("/")));
+    essai("materialVerlauf", () => materialVerlauf([KAPUTT]).map((v) => `${v.name || "(ohne Name)"} x${v.menge}`));
+    essai("fgAnalyse", () => fgAnalyse({ datum: "2026-08-10", baustelle: "Fulda Hbf",
+      eintraege: weekEinsaetze(KAPUTT), mitarbeiter: null, unterkuenfte: null,
+      fuehrerscheine: null, zuordnungen: null, fahrzeuge: null }).vorschlaege.length + " Vorschläge");
 
-    // ---------- 2. LE PRIX DE VENTE ----------
-    say("preis.ausProjekt", [150, 100, 400].map((c) => `${c}: ${preisVon(PROJEKT, KATALOG, c)} EUR`));
-    say("preis.ausKatalog", `275: ${preisVon(PROJEKT, KATALOG, 275)} EUR (nicht im Projekt)`);
-    say("preis.unbekannt", `999: ${preisVon(PROJEKT, KATALOG, 999)} EUR — kein erfundener Preis`);
-    say("preis.ohneKatalog", `275: ${preisVon(PROJEKT, {}, 275)} EUR`);
+    // ---------- 2. LES VALEURS IMPOSSIBLES ----------
+    say("uhrzeit.kaputt", `"25:99-99:99" -> ${netMinutes("25:99", "99:99")} min`);
+    say("uhrzeit.leer", `"" -> ${netMinutes("", "")} min`);
+    say("uhrzeit.null", `null -> ${netMinutes(null, undefined)} min`);
+    say("uhrzeit.gleich", `07:00-07:00 -> ${netMinutes("07:00", "07:00")} min`);
+    say("uhrzeit.mitternacht", `22:00-24:00 -> ${netMinutes("22:00", "24:00")} min · 22:00-06:00 -> ${netMinutes("22:00", "06:00")} min`);
+    say("uhrzeit.wasKostetDas", (() => {
+      const w = { tag: "KW33", monday: MONTAG, blocks: [{ titles: ["X", "", "", "", "", "", ""],
+        days: [{ uhrzeit: "25:99-99:99", anr: "A-1" }, {}, {}, {}, {}, {}, {}],
+        pers: [{ perDay: [{ funktion: "150 SA", gemeldet: "Anna" }, {}, {}, {}, {}, {}, {}] }], mat: [] }] };
+      const e = weekEinsaetze(w).map((x) => ({ ...x, weekTag: "KW33", date: new Date(MONTAG + "T08:00:00") }));
+      const r = berechneLohnMonat({ einsaetze: e, sd: SD, konfig: {}, monat: MONAT });
+      return r.summe.netMin + " min = " + Math.round(r.summe.netMin / 60 * 10) / 10 + " h -> " + Math.round(r.summe.brutto * 100) / 100 + " EUR fuer EINE Schicht";
+    })());
+    essai("statusWirkung.undefined", () => statusWirkung(undefined).label || "normal");
+    essai("statusWirkung.zahl", () => statusWirkung(42).label || "normal");
+    essai("maByName.ohneSd", () => P(maByName({}, "Anna") || null));
+    essai("maByName.null", () => P(maByName(null, "Anna") || null));
+    essai("rateFor.ohneLoehne", () => rateFor({ mitarbeiter: [] }, "m1", "150 SA"));
+    essai("rateFor.stringSatz", () => rateFor({ mitarbeiter: [{ id: "m1" }], loehne: { m1: { std: "20" } } }, "m1", "100 SI"));
+    essai("artikelStand.stringMenge", () => P(artikelStand({ id: "i1", bestand: "12" },
+      [{ artikelId: "i1", typ: "ausgabe", menge: "4", baustelle: "X" }])));
+    essai("artikelStand.mengeText", () => P(artikelStand({ id: "i1", bestand: 12 },
+      [{ artikelId: "i1", typ: "ausgabe", menge: "viele", baustelle: "X" }])));
+    essai("kapazitaet.stringPlaetze", () => P(kapazitaetsBilanz({ id: "u1", plaetze: "10" },
+      [{ unterkunftId: "u1", von: "2026-08-01", bis: "2026-08-31", geplant: "3", tatsaechlich: "3" }],
+      new Date("2026-08-11"))));
+    essai("aufteilung.datumKaputt", () => P(aufteilungJeBaustelle({ unterkunft: { id: "u1", plaetze: 10, kostenMonat: 3000 },
+      zuordnungen: [{ id: "z", unterkunftId: "u1", baustelle: "X", von: "nicht-ein-datum", bis: "auch-nicht", geplant: 3 }],
+      monat: MONAT })));
+    essai("verbrauch.kmText", () => P(echterVerbrauch({
+      anfragen: [{ id: "a1", fahrzeugId: "f1" }, { id: "a2", fahrzeugId: "f1" }],
+      transaktionen: [{ id: "t1", anfrageId: "a1" }, { id: "t2", anfrageId: "a2" }],
+      belege: [{ transaktionId: "t1", kmStand: "40000", belegBetrag: "80" },
+        { transaktionId: "t2", kmStand: "abc", belegBetrag: "80" }] },
+    { preisEurL: 1.8, fahrzeuge: [{ id: "f1", kennzeichen: "X" }] })));
 
-    // ---------- 3. LE IST DU PROJET ----------
-    const ist = projektIst({ weeks: [W], projekt: PROJEKT, katalogKunde: KATALOG });
-    say("ist", `${ist.schichten} Schichten · ${ist.gesamtStunden} h · verbraucht ${ist.verbraucht} EUR`);
-    say("ist.jeCode", P(ist.stunden));
-    say("ist.material", P(ist.material));
-    say("ist.ausserhalb", ist.ausserhalb.length + " Einsätze ausserhalb des Zeitraums");
-    say("ist.ausfaelle", ist.ausfaelle.length);
-    const istA = projektIst({ weeks: [WA], projekt: PROJEKT, katalogKunde: KATALOG });
-    say("istMitAusfall", `${istA.schichten} Schichten · ${istA.gesamtStunden} h · Ausfälle ${istA.ausfaelle.length}`);
-    say("istMitAusfall.detail", istA.ausfaelle.map((a) => `${a.baustelle || a.name} ${a.status || ""}`).slice(0, 3));
+    // ---------- 3. LES DOUBLONS ET LES ORPHELINS ----------
+    const doppelt = { ...KAPUTT, blocks: [KAPUTT.blocks[3], KAPUTT.blocks[3]] };
+    essai("doppelteIds", () => { const ids = weekEinsaetze(doppelt).map((e) => e.id);
+      return `${ids.length} Einsätze · ${new Set(ids).size} verschiedene Ids`; });
+    essai("orphanMaterial", () => P(echtzeitUebersicht({ inventar: [{ id: "i1", name: "ATWS", bestand: 5 }],
+      bewegungen: [{ artikelId: "i9", typ: "ausgabe", menge: 2, baustelle: "X", ts: "2026-08-10" }] }).length
+      + " Zeilen (Bewegung ohne Artikel wird nicht erfunden)"));
+    essai("orphanRechnung", () => P(rechnungAbgleich(KAPUTT,
+      { rows: [{ nr: "RE-1", anr: "A-9999", eingNetto: 500 }] }).bilanz));
 
-    // ---------- 4. LA CORRECTION MANUELLE ----------
-    say("korrektur.leer", P(mitIstKorrektur(ist, PROJEKT, KATALOG)).slice(0, 160));
-    const pKorr = { ...PROJEKT, istKorrektur: { 150: 100 } };
-    const k = mitIstKorrektur(ist, pKorr, KATALOG);
-    say("korrektur.gesetzt", `${k.gesamtStunden} h · ${k.verbraucht} EUR · korrigiert ${k.korrigiert}`);
-    say("korrektur.ohneCodeBleibt", `Original ${ist.gesamtStunden} h davon mit Code ${Object.values(ist.stunden).reduce((s, x) => s + x, 0)} h`);
+    // ---------- 4. DEUX ONGLETS SUR LA MÊME SCHICHT ----------
+    const W = bauWoche({ tage: [1], leute: [{ funktion: "150 SA", gemeldet: "Anna" }] });
+    const e0 = weekEinsaetze(W)[0];
+    const tab1 = { st: "bestaetigt", ts: "2026-08-09T10:00:00.000Z" };
+    const tab2 = { st: "abgelehnt", grund: "krank", ts: "2026-08-09T10:00:05.000Z" };
+    say("zweiTabs.spaetereGewinnt", P(statusFuer(e0, W.monday, null, tab2 && String(tab2.ts) > String(tab1.ts) ? tab2 : tab1)));
+    say("zweiTabs.legacyVsNeu", P(statusFuer(e0, W.monday, "2026-08-09T11:00:00.000Z|whatsapp", tab1)));
+    say("zweiTabs.neuGewinnt", P(statusFuer(e0, W.monday, "2026-08-09T09:00:00.000Z|whatsapp",
+      { st: "abgelehnt", ts: "2026-08-09T12:00:00.000Z" })));
+    say("zweiTabs.symmetrisch", "die JÜNGSTE Entscheidung gilt, aus welcher Quelle auch immer");
 
-    // ---------- 5. LE BUDGET ----------
-    for (const [nom, verbr] of [["klein", 5000], ["warnung", 41000], ["voll", 50000], ["ueber", 62000]])
-      say("budget." + nom, P(budgetStand(PROJEKT, { verbraucht: verbr })));
-    say("budget.ohneBudget", P(budgetStand({ ...PROJEKT, budget: {} }, { verbraucht: 5000 })));
-    say("budget.echt", P(budgetStand(PROJEKT, ist)));
+    // ---------- 5. L'ÉCRITURE SÉRIALISÉE ----------
+    let gleichzeitig = 0, maximum = 0;
+    const langsam = seriellesRepository("state:test_seriell", {
+      async schreiben(n) {
+        gleichzeitig++; maximum = Math.max(maximum, gleichzeitig);
+        const s = await sGet("state:test_seriell", { liste: [] });
+        await new Promise((r) => setTimeout(r, 5));
+        await sSet("state:test_seriell", { liste: [...s.liste, n] });
+        gleichzeitig--;
+        return n;
+      },
+    });
+    await Promise.all([1, 2, 3, 4, 5].map((n) => langsam.schreiben(n)));
+    const st = await sGet("state:test_seriell", { liste: [] });
+    say("seriell.gleichzeitig", `max ${maximum} gleichzeitige Schreibung(en)`);
+    say("seriell.nichtsVerloren", `${st.liste.length} von 5 geschrieben · ${P(st.liste)}`);
 
-    // ---------- 6. LES CANDIDATS NACHTRAG ----------
-    const istGross = { ...ist, stunden: { 150: 260, 100: 150, 400: 55, 275: 12 },
-      gesamtStunden: 477, verbraucht: 26000 };
-    const kand = nachtragKandidaten({ projekt: PROJEKT, ist: istGross, katalogKunde: KATALOG });
-    say("kandidaten", kand.map((c) => `${c.typLabel}: ${c.betreff} — ${c.menge} ${c.einheit} = ${c.betrag} EUR`));
-    say("kandidaten.refs", kand.map((c) => c.ref));
-    const schon = kand.slice(0, 1).map((c) => ({ projektId: "p1", ref: c.ref, status: "erfasst" }));
-    say("kandidaten.ohneDoppel", nachtragKandidaten({ projekt: PROJEKT, ist: istGross,
-      katalogKunde: KATALOG, vorhandene: schon }).length + " (einer ist schon erfasst)");
-    say("kandidaten.abgelehntZaehltNicht", nachtragKandidaten({ projekt: PROJEKT, ist: istGross,
-      katalogKunde: KATALOG, vorhandene: kand.map((c) => ({ projektId: "p1", ref: c.ref, status: "abgelehnt" })) }).length
-      + " (ein abgelehnter Nachtrag blockiert den Kandidaten nicht)");
-    say("kandidaten.imSoll", nachtragKandidaten({ projekt: PROJEKT, ist, katalogKunde: KATALOG }).length);
-    say("nummer", `${naechsteNachtragNr([], "p1")} · nach 2 -> ${naechsteNachtragNr([{ projektId: "p1" }, { projektId: "p1" }], "p1")} · anderes Projekt zaehlt nicht -> ${naechsteNachtragNr([{ projektId: "p9" }], "p1")}`);
-    say("typen", P(NACHTRAG_TYP));
-    say("statusListe", NACHTRAG_STATUS);
+    // ---------- 6. L'ÉCHO DE SA PROPRE ÉCRITURE ----------
+    await sSet("state:echo_test", { a: 1 });
+    say("echo.direkt", kuerzlichGeschrieben("state:echo_test"));
+    say("echo.andereKey", kuerzlichGeschrieben("state:nie_geschrieben"));
+    say("echo.fensterVorbei", kuerzlichGeschrieben("state:echo_test", 0));
 
-    // ---------- 7. LE REGISTRE DES CHANTIERS ----------
-    const reg = baustellenRegister({ weeks: [W] });
-    say("register", reg.map((g) => `${g.kunde || "(ohne Kunde)"}: ${g.eintraege.map((c) => `${c.namen.join("/")} [${(c.anrs || []).join(",") || "—"}|${(c.pnrs || []).join(",") || "—"}] ${c.schichten}x`).join(" · ")}`));
-    say("register.fusion", "« Fulda Hbf » mit Nummer und « fulda hbf » ohne Nummer -> "
-      + (reg.flatMap((g) => g.eintraege).find((c) => c.namen.some((n) => /fulda/i.test(n))) || {}).schichten + " Schichten in EINER Zeile");
-    say("vorschlaege", baustellenVorschlaegeFuerProjekt({ weeks: [W], projekt: PROJEKT })
-      .map((c) => `${c.namen.join("/")} [${(c.anrs || []).join(",") || "—"}]`));
-    say("unbekannteNummern", P(unbekannteNummern({ weeks: [W], projekte: [PROJEKT] })).slice(0, 220));
+    // ---------- 7. DEUX ONGLETS SUR LE MÊME MOIS / LE MÊME CONSTAT ----------
+    const snap = { monat: MONAT, lohn: { brutto: 528, netMin: 1485, einsaetze: 3, mitarbeiter: 3 } };
+    const r1 = await abschlussRepository.schliessen({ monat: MONAT, schnappschuss: snap, akteur: "Tab 1" });
+    let r2;
+    try { r2 = await abschlussRepository.schliessen({ monat: MONAT, schnappschuss: snap, akteur: "Tab 2" }); }
+    catch (e) { r2 = "REFUS: " + e.message; }
+    say("zweiTabs.monat", `Tab1 ${r1.status} · Tab2 ${typeof r2 === "string" ? r2 : r2.status}`);
+    await durchfuehrungRepository.setzen({ tag: "KW33", name: "Anna", schichtKey: "b0:t1:p0",
+      status: "durchgefuehrt", akteur: "Tab 1" });
+    await durchfuehrungRepository.setzen({ tag: "KW33", name: "Anna", schichtKey: "b0:t1:p0",
+      status: "nicht_durchgefuehrt", grundId: "krank", akteur: "Tab 2" });
+    const dS = await sGet("state:durchfuehrung", {});
+    say("zweiTabs.konstat", `letzter gewinnt: ${statusVon(dS, "KW33", "Anna", "b0:t1:p0")} · Akteur ${((dS.KW33_Anna || {}).schichten || {})["b0:t1:p0"].akteur}`);
+    say("zweiTabs.keinDoppel", `${Object.keys((dS.KW33_Anna || {}).schichten || {}).length} Eintrag/Einträge fuer diese Schicht`);
 
-    // ---------- 8. LE CHEMIN D'UN NACHTRAG ----------
-    say("uebergaenge", Object.entries(NACHTRAG_UEBERGANG).map(([k2, v]) => `${k2}->${P(v)}`));
-    const wege = [["erfasst", "pruefung", false], ["erfasst", "eingereicht", false],
-      ["pruefung", "eingereicht", false], ["eingereicht", "genehmigt", false],
-      ["eingereicht", "genehmigt", true], ["eingereicht", "abgelehnt", false],
-      ["eingereicht", "abgelehnt", true], ["abgelehnt", "pruefung", false],
-      ["genehmigt", "abgerechnet", false], ["genehmigt", "abgelehnt", true],
-      ["abgerechnet", "genehmigt", true], ["abgerechnet", "abgerechnet", true]];
-    for (const [von, nach, gf] of wege)
-      say(`weg.${von}->${nach}${gf ? "_GF" : ""}`, nachtragUebergangFehler(von, nach, { istGf: gf }) || "erlaubt");
-    say("weg.unbekannt", nachtragUebergangFehler("quatsch", "genehmigt", { istGf: true }));
+    // ---------- 8. HORS-LIGNE PUIS RECONNEXION ----------
+    const vorher = await sGet(ABSCHLUSS_KEY, {});
+    say("offline.vorhanden", `${Object.keys(vorher).length} Monat(e) im Speicher`);
+    say("offline.relektureIdentisch", P(await sGet(ABSCHLUSS_KEY, {})) === P(vorher));
+    say("offline.unbekannteKey", P(await sGet("state:gibt_es_nicht", { fallback: true })));
 
-    // ---------- 9. L'ARGENT ----------
-    for (const st of NACHTRAG_STATUS)
-      say("erloes." + st, `${nachtragErloesCt({ status: st, betragCt: 330000 }) / 100} EUR`);
-    const nl = [
-      { id: "n1", status: "genehmigt", betragCt: 330000, createdAt: "2026-08-01" },
-      { id: "n2", status: "eingereicht", betragCt: 93000, createdAt: "2026-08-18" },
-      { id: "n3", status: "pruefung", betragCt: 62000, createdAt: "2026-07-25" },
-      { id: "n4", status: "abgelehnt", betragCt: 40000, createdAt: "2026-08-02" },
-    ];
-    say("uebersicht", P(nachtragUebersicht(nl, { heute: new Date("2026-08-11") })).slice(0, 300));
-    const fc = forecast({ budgetCt: 5000000, istKostenCt: 2600000, restKostenCt: 900000,
-      erloesGesichertCt: 4000000, erloesOffenCt: 500000, nachtraege: nl });
-    say("forecast", P(fc).slice(0, 340));
-    say("forecast.ohneNachtrag", P(forecast({ budgetCt: 5000000, istKostenCt: 2600000,
-      restKostenCt: 900000, erloesGesichertCt: 4000000, erloesOffenCt: 500000 })).slice(0, 300));
-    // le projet devient déficitaire, puis revient au vert
-    say("forecast.defizit", P(forecast({ budgetCt: 5000000, istKostenCt: 4600000,
-      restKostenCt: 900000, erloesGesichertCt: 4000000, erloesOffenCt: 0 })).slice(0, 260));
-    say("forecast.wiederGruen", P(forecast({ budgetCt: 5000000, istKostenCt: 4600000,
-      restKostenCt: 200000, erloesGesichertCt: 4000000, erloesOffenCt: 0,
-      nachtraege: [{ status: "genehmigt", betragCt: 1200000 }] })).slice(0, 260));
+    // ---------- 9. L'APP AUTOUR, SUR LA SEMAINE DÉGRADÉE ----------
+    let r;
+    try { r = await radiographie(KAPUTT, { conf2: {} }); }
+    catch (e) { say("radiographie", "EXCEPTION: " + e.message); r = null; }
+    if (r) {
+      for (const k of ["einsatzplanung", "lohn", "bestaetigung", "durchfuehrung", "ln", "rechnung",
+        "projekte", "statistik", "statistikDetail", "material", "materialQr", "fahrgemeinschaft",
+        "fuhrpark", "abschluss", "chat", "sync", "ruhig"]) say("kaputt." + k, r[k]);
+      for (const k of Object.keys(r.profil)) say("kaputtProfil." + k, r.profil[k]);
+      say("kaputtDispo", r.dispo);
+    }
 
-    // ---------- 10. LA DÉTECTION AUTOMATIQUE ----------
-    const det = nachtragErkennen({
-      plan: { stunden: 390, personen: 4, bisDatum: "2026-08-31", fahrzeuge: 2,
-        unterkunftPlaetze: 4, leistungen: ["Sicherung"], material: [] },
-      ist: { stunden: 477, personen: 6, bisDatum: "2026-09-14", fahrzeuge: 3,
-        unterkunftPlaetze: 6, leistungen: ["Sicherung", "Kabelmontage"],
-        material: [{ name: "Spezialkran", sonder: true, kostenCt: 250000 }] },
-      saetze: { stundeCt: 5500, personTagCt: 44000, fahrzeugTagCt: 12000, unterkunftNachtCt: 4500 } });
-    say("erkennung", `${det.text} · lohnt sich ${det.lohntSich}`);
-    say("erkennung.funde", det.funde.map((f) => `${f.wort} (${f.sicherheit}) ${f.menge} = ${f.betragCt != null ? f.betragCt / 100 + " EUR" : "ohne Betrag"}`));
-    say("erkennung.ohneBetrag", det.ohneBetrag);
+    // ---------- 10. LES DROITS ----------
+    say("recht.plan", rechte("plan"));
+    say("recht.speicher", rechte("speicher"));
+    say("recht.diagnose", rechte("diagnose"));
 
-    // ---------- 11. L'APP AUTOUR ----------
-    const wk = bauWoche({ baustelle: "Kaiserslautern Hbf", tage: [1],
-      leute: [{ funktion: "150 SA", gemeldet: "Anna" }, { funktion: "150 SA", gemeldet: "Bertan" },
-        { funktion: "100 SI", gemeldet: "Carlos" }] });
-    const TS = "2026-08-09T10:00:00.000Z";
-    const conf2 = { KW33_Anna: { schichten: { "b0:t1:p0": { st: "bestaetigt", ts: TS } } },
-      KW33_Bertan: { schichten: { "b0:t1:p1": { st: "bestaetigt", ts: TS } } },
-      KW33_Carlos: { schichten: { "b0:t1:p2": { st: "bestaetigt", ts: TS } } } };
-    const r = await radiographie(wk, { conf2 });
-    for (const key of ["einsatzplanung", "lohn", "bestaetigung", "durchfuehrung", "ln", "rechnung",
-      "projekte", "statistik", "statistikDetail", "material", "materialQr", "fahrgemeinschaft",
-      "fuhrpark", "abschluss", "chat", "sync", "ruhig"]) say("app." + key, r[key]);
-    for (const key of Object.keys(r.profil)) say("profil." + key, r.profil[key]);
-    say("dispo", r.dispo);
-
-    // ---------- 12. LES DROITS ----------
-    say("recht.projekte", rechte("projekte"));
-    say("recht.nachtrag", rechte("nachtrag"));
-    say("recht.kosten", rechte("kosten"));
-
-    console.log("###G15###\n" + L.join("\n") + "\n###END###");
-    expect(PROJEKT.anrs.length).toBe(2);
+    console.log("###G16###\n" + L.join("\n") + "\n###END###");
+    expect(KAPUTT.blocks.length).toBe(5);
   });
 });
