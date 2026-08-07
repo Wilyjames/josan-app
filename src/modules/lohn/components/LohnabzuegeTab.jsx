@@ -122,10 +122,17 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche 
   const vSummeGenehmigt = vGenehmigt.reduce((s, a) => s + (+a.betrag || 0), 0);
   const vUeberfaellig = vorschuesse.filter((a) => a.stand?.stufe === "ueberfaellig");
   const [busyId, setBusyId] = useState(null);
-  const abziehen = async (a) => {
+  // §7 — la coupe partielle : montant + motif, jamais l'un sans l'autre.
+  const [teilFuer, setTeilFuer] = useState(null);
+  const [teilBetrag, setTeilBetrag] = useState("");
+  const [teilGrund, setTeilGrund] = useState("");
+  const abziehen = async (a, extra = {}) => {
     setBusyId(a.id);
     try {
-      await sonstigeAntraegeRepository.vorschussAbziehen({ id: a.id, abgezogenVon: bearbeiter });
+      await sonstigeAntraegeRepository.vorschussAbziehen({ id: a.id, abgezogenVon: bearbeiter,
+        betrag: extra.betrag === "" || extra.betrag == null ? null : +extra.betrag,
+        aenderungsGrund: extra.aenderungsGrund || "" });
+      setTeilFuer(null);
       // Même racine que le domaine : la coupe se voit aussi chez le Mitarbeiter
       // et la Verwaltung, pas seulement dans cet onglet.
       queryClient.invalidateQueries({ queryKey: ["sonstige_antraege"] });
@@ -180,10 +187,30 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche 
                           : <span className="kf-chip amber">⏳ {tt("wartet auf Entscheidung")}</span>}
                     </td>
                     <td className="no-print">
-                      {a.status === "genehmigt" &&
-                        <button className="btn-prim sm" disabled={busyId === a.id}
-                          title={tt("Beim Gehalt am 15. abgezogen — schließt den Vorgang")}
-                          onClick={() => abziehen(a)}>✂ {tt("am 15. abgezogen")}</button>}
+                      {a.status === "genehmigt" && teilFuer !== a.id &&
+                        <span style={{ display: "flex", gap: 4, flexWrap: "wrap" }}>
+                          <button className="btn-prim sm" disabled={busyId === a.id}
+                            title={tt("Beim Gehalt am 15. abgezogen — schließt den Vorgang")}
+                            onClick={() => abziehen(a)}>✂ {tt("am 15. abgezogen")}</button>
+                          {/* §7 : une coupe partielle est légitime — mais jamais
+                              silencieuse. Elle réclame un montant ET un motif. */}
+                          <button className="linkbtn" onClick={() => {
+                            setTeilFuer(a.id); setTeilBetrag(""); setTeilGrund("");
+                          }}>{tt("Teilbetrag")}</button>
+                        </span>}
+                      {a.status === "genehmigt" && teilFuer === a.id &&
+                        <span style={{ display: "flex", gap: 4, flexWrap: "wrap", alignItems: "center" }}>
+                          <input className="inp sm" type="number" min="0" max={a.betrag}
+                            style={{ maxWidth: 90 }} placeholder={tt("Betrag")}
+                            value={teilBetrag} onChange={(e) => setTeilBetrag(e.target.value)} />
+                          <input className="inp sm" style={{ minWidth: 150 }}
+                            placeholder={tt("Grund der Abweichung (Pflicht)")}
+                            value={teilGrund} onChange={(e) => setTeilGrund(e.target.value)} />
+                          <button className="btn-prim sm" disabled={busyId === a.id}
+                            onClick={() => abziehen(a, { betrag: teilBetrag, aenderungsGrund: teilGrund })}>
+                            ✂ {tt("abziehen")}</button>
+                          <button className="linkbtn" onClick={() => setTeilFuer(null)}>{tt("Abbrechen")}</button>
+                        </span>}
                       {a.status === "abgezogen" && a.abgezogenVon &&
                         <span className="fns">{a.abgezogenVon}</span>}
                     </td>

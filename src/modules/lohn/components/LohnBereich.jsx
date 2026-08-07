@@ -47,6 +47,10 @@ const ABSENZ_KATEGORIEN = ZEIT_KATEGORIEN.filter((z) => z.bezahlt);
 import BueroTab from "./BueroTab.jsx";
 // Bloc 13 : la liste des cas à clarifier — le circuit à cinq statuts.
 import KlaerungTab from "./KlaerungTab.jsx";
+// §8.2 — le Prüfassistent : les dix anomalies, la simulation avant clôture.
+import PruefassistentPanel from "./PruefassistentPanel.jsx";
+import { sonstigeAntraegeRepository } from "../../antraege/repository.js";
+import { useLohnabzuege } from "../../kraftstoff/hooks.js";
 // P8 : la clôture vit là où les chiffres du mois se forment.
 import { MonatsAbschluss, abschlussPruefung } from "../../abschluss/index.js";
 import {
@@ -123,6 +127,22 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche }
   // P8 : l'état du mois — ce qui reste ouvert avant de pouvoir le fermer.
   const pruefung = useMemo(() => abschlussPruefung({ einsaetze, statusMap, monat: mk }),
     [einsaetze, statusMap, mk]);
+
+  // §8.2 — ce que le Prüfassistent doit savoir en plus du calcul : les
+  // Vorschüsse approuvés et pas encore coupés, les retenues carburant
+  // encore ouvertes, et le brut du mois PRÉCÉDENT pour l'écart.
+  const vorQ = useQuery({ queryKey: ["sonstige_antraege", "pruef"],
+    queryFn: () => sonstigeAntraegeRepository.uebersicht() });
+  const vorschuesseOffen = useMemo(() => (((vorQ.data || {}).antraege) || [])
+    .filter((a) => a.typ === "vorschuss" && a.status === "genehmigt"), [vorQ.data]);
+  // Les retenues carburant passent par leur propre hook — même source que
+  // l'onglet Abzüge, jamais un second calcul.
+  const az = useLohnabzuege({ monat: mk, bearbeiter: tt("Lohnbuchhaltung") });
+  const kraftstoffOffen = useMemo(() => (az.offen || []), [az.offen]);
+  const vormonat = useMemo(() => (mi > 0 ? monate[mi - 1] : null), [monate, mi]);
+  const vormonatBrutto = useMemo(() => (vormonat
+    ? berechneLohnMonat({ einsaetze, sd, konfig, ist, monat: vormonat, statusMap }).summe.brutto
+    : null), [vormonat, einsaetze, sd, konfig, ist, statusMap]);
 
   // Cahier §12 (Bloc 4.5) : un document bloquant gèle AUSSI la libération du
   // salaire — la ligne du MA le dit en rouge, avec le nom du document.
@@ -206,6 +226,11 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche }
 
   return (
     <div className="kf-lt stk">
+      {/* §8.2 — LE PRÜFASSISTENT, EN TÊTE. On regarde d'abord ce qui cloche,
+          on déroule le tableau ensuite. C'est l'ordre du travail réel. */}
+      <PruefassistentPanel res={res} monat={mk} sd={sd} statusMap={statusMap}
+        vorschuesse={vorschuesseOffen} kraftstoff={kraftstoffOffen}
+        vormonatBrutto={vormonatBrutto} />
       <section className="sec">
         <div className="sec-h"><span className="sec-n">€</span>
           <span className="sec-t">{tt("LOHN-MONAT — AUTOMATISCH")}</span>

@@ -4,7 +4,6 @@
   "gruppe": "GESCHÄFTSFÜHRUNG",
   "id": "gfcockpit",
   "label": "Zahlen-Cockpit",
-  "titre": "Zahlen-Cockpit",
   "bild": "master__gfcockpit.webp",
   "voll": "master__gfcockpit__voll.webp",
   "hoehe": 2399
@@ -14,7 +13,6 @@
   "gruppe": "GESCHÄFTSFÜHRUNG",
   "id": "berichte",
   "label": "Berichte",
-  "titre": "Berichte",
   "bild": "master__berichte.webp",
   "voll": null,
   "hoehe": 1053
@@ -24,7 +22,6 @@
   "gruppe": "KOORDINATION",
   "id": "koord",
   "label": "Koordination",
-  "titre": "Koordination",
   "bild": "master__koord.webp",
   "voll": null,
   "hoehe": 1053
@@ -34,7 +31,6 @@
   "gruppe": "KOORDINATION",
   "id": "todosall",
   "label": "Alle Aufgaben",
-  "titre": "Alle Aufgaben",
   "bild": "master__todosall.webp",
   "voll": "master__todosall__voll.webp",
   "hoehe": 2530
@@ -44,7 +40,6 @@
   "gruppe": "KOORDINATION",
   "id": "ziele",
   "label": "Ziele",
-  "titre": "Ziele",
   "bild": "master__ziele.webp",
   "voll": null,
   "hoehe": 1053
@@ -54,7 +49,6 @@
   "gruppe": "KOORDINATION",
   "id": "ueberwachung",
   "label": "Überwachung",
-  "titre": "Überwachung",
   "bild": "master__ueberwachung.webp",
   "voll": "master__ueberwachung__voll.webp",
   "hoehe": 1861
@@ -64,7 +58,6 @@
   "gruppe": "STEUERUNG",
   "id": "cockpit",
   "label": "Cockpit",
-  "titre": "Cockpit",
   "bild": "master__cockpit.webp",
   "voll": "master__cockpit__voll.webp",
   "hoehe": 1443
@@ -74,7 +67,6 @@
   "gruppe": "STEUERUNG",
   "id": "monat",
   "label": "Monat & Statistik",
-  "titre": "Monat & Statistik",
   "bild": "master__monat.webp",
   "voll": null,
   "hoehe": 1070
@@ -84,7 +76,6 @@
   "gruppe": "STEUERUNG",
   "id": "finanzen",
   "label": "Kosten & Erlöse",
-  "titre": "Kosten & Erlöse",
   "bild": "master__finanzen.webp",
   "voll": "master__finanzen__voll.webp",
   "hoehe": 2588
@@ -94,7 +85,6 @@
   "gruppe": "STATISTIK",
   "id": "rentab",
   "label": "Rentabilität je Baustelle",
-  "titre": "Rentabilität je Baustelle",
   "bild": "master__rentab.webp",
   "voll": "master__rentab__voll.webp",
   "hoehe": 2407
@@ -104,7 +94,6 @@
   "gruppe": "STATISTIK",
   "id": "statzuord",
   "label": "Kosten-Zuordnung",
-  "titre": "Kosten-Zuordnung",
   "bild": "master__statzuord.webp",
   "voll": "master__statzuord__voll.webp",
   "hoehe": 2235
@@ -114,7 +103,6 @@
   "gruppe": "STATISTIK",
   "id": "statkosten",
   "label": "Kostenmodell",
-  "titre": "Kostenmodell",
   "bild": "master__statkosten.webp",
   "voll": "master__statkosten__voll.webp",
   "hoehe": 1447
@@ -124,7 +112,6 @@
   "gruppe": "STATISTIK",
   "id": "defizit",
   "label": "Defizit-Analyse",
-  "titre": "Defizit-Analyse",
   "bild": "master__defizit.webp",
   "voll": "master__defizit__voll.webp",
   "hoehe": 1446
@@ -134,7 +121,6 @@
   "gruppe": "PLANUNG",
   "id": "plan",
   "label": "Wochenplan",
-  "titre": "Wochenplan",
   "bild": "master__plan.webp",
   "voll": "master__plan__voll.webp",
   "hoehe": 1336
@@ -144,7 +130,6 @@
   "gruppe": "PLANUNG",
   "id": "quartal",
   "label": "Wochen-Übersicht",
-  "titre": "Wochen-Übersicht",
   "bild": "master__quartal.webp",
   "voll": null,
   "hoehe": 1053
@@ -154,7 +139,6 @@
   "gruppe": "PLANUNG",
   "id": "bilanz",
   "label": "Wochenbilanz",
-  "titre": "Wochenbilanz",
   "bild": "master__bilanz.webp",
   "voll": "master__bilanz__voll.webp",
   "hoehe": 4223
@@ -164,7 +148,6 @@
   "gruppe": "PLANUNG",
   "id": "postfach",
   "label": "Baustellen-Postfach",
-  "titre": "Baustellen-Postfach",
   "bild": "master__postfach.webp",
   "voll": "master__postfach__voll.webp",
   "hoehe": 3213
@@ -174,7 +157,6 @@
   "gruppe": "PLANUNG",
   "id": "datencenter",
   "label": "Datencenter",
-  "titre": "Datencenter",
   "bild": "master__datencenter.webp",
   "voll": "master__datencenter__voll.webp",
   "hoehe": 1335
@@ -184,7 +166,6 @@
   "gruppe": "PLANUNG",
   "id": "fuel",
   "label": "Kraftstoff",
-  "titre": "Kraftstoff",
   "bild": "master__fuel.webp",
   "voll": null,
   "hoehe": 1107
@@ -194,7 +175,6 @@
   "gruppe": "PLANUNG",
   "id": "material",
   "label": "Material",
-  "titre": "Material",
   "bild": "master__material.webp",
   "voll": "master__material__voll.webp",
   "hoehe": 3591
@@ -204,7 +184,6 @@
   "gruppe": "PLANUNG",
   "id": "matverfolgung",
   "label": "Material-QR",
-  "titre": "Material-QR",
   "bild": "master__matverfolgung.webp",
   "voll": "master__matverfolgung__voll.webp",
   "hoehe": 1759
@@ -214,7 +193,6 @@
   "gruppe": "PLANUNG",
   "id": "ln",
   "label": "Leistungsnachweise",
-  "titre": "Leistungsnachweise",
   "bild": "master__ln.webp",
   "voll": "master__ln__voll.webp",
   "hoehe": 3369
@@ -224,7 +202,6 @@
   "gruppe": "PLANUNG",
   "id": "notation",
   "label": "Notation & Stellungnahme",
-  "titre": "Notation & Stellungnahme",
   "bild": "master__notation.webp",
   "voll": null,
   "hoehe": 1137
@@ -234,7 +211,6 @@
   "gruppe": "KOMMUNIKATION",
   "id": "wa",
   "label": "WhatsApp",
-  "titre": "WhatsApp",
   "bild": "master__wa.webp",
   "voll": null,
   "hoehe": 1053
@@ -244,7 +220,6 @@
   "gruppe": "KOMMUNIKATION",
   "id": "unbest",
   "label": "Bestätigungen",
-  "titre": "Bestätigungen",
   "bild": "master__unbest.webp",
   "voll": null,
   "hoehe": 1053
@@ -254,7 +229,6 @@
   "gruppe": "KOMMUNIKATION",
   "id": "durchfuehrung",
   "label": "Durchführung",
-  "titre": "Durchführung",
   "bild": "master__durchfuehrung.webp",
   "voll": "master__durchfuehrung__voll.webp",
   "hoehe": 6793
@@ -264,7 +238,6 @@
   "gruppe": "KOMMUNIKATION",
   "id": "msgs",
   "label": "Mitteilungen",
-  "titre": "Mitteilungen",
   "bild": "master__msgs.webp",
   "voll": "master__msgs__voll.webp",
   "hoehe": 4760
@@ -274,7 +247,6 @@
   "gruppe": "KOMMUNIKATION",
   "id": "antr",
   "label": "Anträge",
-  "titre": "Anträge",
   "bild": "master__antr.webp",
   "voll": "master__antr__voll.webp",
   "hoehe": 1953
@@ -284,7 +256,6 @@
   "gruppe": "KOMMUNIKATION",
   "id": "abwesenheiten",
   "label": "Abwesenheiten",
-  "titre": "Abwesenheiten",
   "bild": "master__abwesenheiten.webp",
   "voll": null,
   "hoehe": 1053
@@ -294,7 +265,6 @@
   "gruppe": "MEINE AUFGABEN",
   "id": "todos",
   "label": "Meine Aufgaben",
-  "titre": "Meine Aufgaben",
   "bild": "master__todos.webp",
   "voll": "master__todos__voll.webp",
   "hoehe": 2087
@@ -304,7 +274,6 @@
   "gruppe": "UNTERKUNFT & FAHRTEN",
   "id": "unterkunft",
   "label": "Unterkunft",
-  "titre": "Unterkunft",
   "bild": "master__unterkunft.webp",
   "voll": null,
   "hoehe": 1053
@@ -314,7 +283,6 @@
   "gruppe": "UNTERKUNFT & FAHRTEN",
   "id": "fahrgemeinschaft",
   "label": "Fahrgemeinschaft",
-  "titre": "Fahrgemeinschaft",
   "bild": "master__fahrgemeinschaft.webp",
   "voll": null,
   "hoehe": 1053
@@ -324,7 +292,6 @@
   "gruppe": "FUHRPARK",
   "id": "fzliste",
   "label": "Fahrzeugliste",
-  "titre": "Fahrzeugliste",
   "bild": "master__fzliste.webp",
   "voll": "master__fzliste__voll.webp",
   "hoehe": 1214
@@ -334,17 +301,15 @@
   "gruppe": "FUHRPARK",
   "id": "fzzuord",
   "label": "Auto ↔ Mitarbeiter",
-  "titre": "Auto ↔ Mitarbeiter",
   "bild": "master__fzzuord.webp",
   "voll": "master__fzzuord__voll.webp",
-  "hoehe": 1477
+  "hoehe": 1523
  },
  {
   "role": "master",
   "gruppe": "FUHRPARK",
   "id": "fzprotokoll",
   "label": "Übergabe-Protokolle",
-  "titre": "Übergabe-Protokolle",
   "bild": "master__fzprotokoll.webp",
   "voll": null,
   "hoehe": 1053
@@ -354,7 +319,6 @@
   "gruppe": "FUHRPARK",
   "id": "fzpostfach",
   "label": "Fahrzeugpostfach",
-  "titre": "Fahrzeugpostfach",
   "bild": "master__fzpostfach.webp",
   "voll": null,
   "hoehe": 1053
@@ -364,7 +328,6 @@
   "gruppe": "FUHRPARK",
   "id": "fzfuehrerschein",
   "label": "Führerscheine",
-  "titre": "Führerscheine",
   "bild": "master__fzfuehrerschein.webp",
   "voll": null,
   "hoehe": 1053
@@ -374,7 +337,6 @@
   "gruppe": "FUHRPARK",
   "id": "fzadac",
   "label": "ADAC",
-  "titre": "ADAC",
   "bild": "master__fzadac.webp",
   "voll": null,
   "hoehe": 1053
@@ -384,7 +346,6 @@
   "gruppe": "FUHRPARK",
   "id": "fzwartung",
   "label": "TÜV & Wartung",
-  "titre": "TÜV & Wartung",
   "bild": "master__fzwartung.webp",
   "voll": null,
   "hoehe": 1053
@@ -394,7 +355,6 @@
   "gruppe": "FUHRPARK",
   "id": "fzereignis",
   "label": "Ereignisse",
-  "titre": "Ereignisse",
   "bild": "master__fzereignis.webp",
   "voll": null,
   "hoehe": 1053
@@ -404,7 +364,6 @@
   "gruppe": "FUHRPARK",
   "id": "fzfahrten",
   "label": "Fahrten je Fahrzeug",
-  "titre": "Fahrten je Fahrzeug",
   "bild": "master__fzfahrten.webp",
   "voll": "master__fzfahrten__voll.webp",
   "hoehe": 1692
@@ -414,7 +373,6 @@
   "gruppe": "FUHRPARK",
   "id": "fzversicherung",
   "label": "Versicherung",
-  "titre": "Versicherung",
   "bild": "master__fzversicherung.webp",
   "voll": null,
   "hoehe": 1053
@@ -424,7 +382,6 @@
   "gruppe": "FUHRPARK",
   "id": "fzkosten",
   "label": "Kfz-Kosten",
-  "titre": "Kfz-Kosten",
   "bild": "master__fzkosten.webp",
   "voll": null,
   "hoehe": 1053
@@ -434,7 +391,6 @@
   "gruppe": "PERSONAL & KOSTEN",
   "id": "dokumente",
   "label": "Dokumente & Scheine",
-  "titre": "Dokumente & Scheine",
   "bild": "master__dokumente.webp",
   "voll": "master__dokumente__voll.webp",
   "hoehe": 2323
@@ -444,7 +400,6 @@
   "gruppe": "PERSONAL & KOSTEN",
   "id": "schulungen",
   "label": "Schulungen",
-  "titre": "Schulungen",
   "bild": "master__schulungen.webp",
   "voll": null,
   "hoehe": 1053
@@ -454,7 +409,6 @@
   "gruppe": "PERSONAL & KOSTEN",
   "id": "urlaubverw",
   "label": "Urlaub",
-  "titre": "Urlaub",
   "bild": "master__urlaubverw.webp",
   "voll": "master__urlaubverw__voll.webp",
   "hoehe": 1196
@@ -464,7 +418,6 @@
   "gruppe": "PERSONAL & KOSTEN",
   "id": "kosten",
   "label": "Kosten",
-  "titre": "Kosten",
   "bild": "master__kosten.webp",
   "voll": "master__kosten__voll.webp",
   "hoehe": 1441
@@ -474,7 +427,6 @@
   "gruppe": "PERSONAL & KOSTEN",
   "id": "psakleidung",
   "label": "PSA & Kleidung",
-  "titre": "PSA & Kleidung",
   "bild": "master__psakleidung.webp",
   "voll": null,
   "hoehe": 1078
@@ -484,7 +436,6 @@
   "gruppe": "PERSONAL & KOSTEN",
   "id": "medizinisch",
   "label": "Medizin. Unterlagen",
-  "titre": "Medizin. Unterlagen",
   "bild": "master__medizinisch.webp",
   "voll": null,
   "hoehe": 1053
@@ -494,7 +445,6 @@
   "gruppe": "VERWALTUNG",
   "id": "lohnauto",
   "label": "Lohn (automatisch)",
-  "titre": "Lohn (automatisch)",
   "bild": "master__lohnauto.webp",
   "voll": null,
   "hoehe": 1065
@@ -504,7 +454,6 @@
   "gruppe": "VERWALTUNG",
   "id": "lohn",
   "label": "Lohnabrechnungen",
-  "titre": "Lohnabrechnungen",
   "bild": "master__lohn.webp",
   "voll": null,
   "hoehe": 1053
@@ -514,7 +463,6 @@
   "gruppe": "VERWALTUNG",
   "id": "lohnmonat",
   "label": "Lohn-Monat",
-  "titre": "Lohn-Monat",
   "bild": "master__lohnmonat.webp",
   "voll": "master__lohnmonat__voll.webp",
   "hoehe": 1491
@@ -524,7 +472,6 @@
   "gruppe": "VERWALTUNG",
   "id": "loehne",
   "label": "Stundenlöhne",
-  "titre": "Stundenlöhne",
   "bild": "master__loehne.webp",
   "voll": "master__loehne__voll.webp",
   "hoehe": 1571
@@ -534,7 +481,6 @@
   "gruppe": "VERWALTUNG",
   "id": "speicher",
   "label": "Speicher",
-  "titre": "Speicher",
   "bild": "master__speicher.webp",
   "voll": null,
   "hoehe": 1053
@@ -544,7 +490,6 @@
   "gruppe": "VERWALTUNG",
   "id": "stamm",
   "label": "Stammdaten",
-  "titre": "Stammdaten",
   "bild": "master__stamm.webp",
   "voll": "master__stamm__voll.webp",
   "hoehe": 5647
@@ -554,7 +499,6 @@
   "gruppe": "PROJEKTMANAGEMENT",
   "id": "projekte",
   "label": "Projekte & Nachträge",
-  "titre": "Projekte & Nachträge",
   "bild": "master__projekte.webp",
   "voll": null,
   "hoehe": 1053
@@ -564,7 +508,6 @@
   "gruppe": "PROTOKOLL",
   "id": "verlauf",
   "label": "Verlauf (wer hat was getan)",
-  "titre": "Verlauf (wer hat was getan)",
   "bild": "master__verlauf.webp",
   "voll": null,
   "hoehe": 1079
@@ -574,7 +517,6 @@
   "gruppe": "SYSTEM",
   "id": "diagnose",
   "label": "System-Health",
-  "titre": "System-Health",
   "bild": "master__diagnose.webp",
   "voll": "master__diagnose__voll.webp",
   "hoehe": 2650
@@ -584,7 +526,6 @@
   "gruppe": "TEAM",
   "id": "konto",
   "label": "Mein Konto",
-  "titre": "Mein Konto",
   "bild": "master__konto.webp",
   "voll": null,
   "hoehe": 1053
@@ -594,7 +535,6 @@
   "gruppe": "TEAM",
   "id": "showroom",
   "label": "Showroom",
-  "titre": "Showroom",
   "bild": "master__showroom.webp",
   "voll": null,
   "hoehe": 1117
@@ -604,7 +544,6 @@
   "gruppe": "GESCHÄFTSFÜHRUNG",
   "id": "gfcockpit",
   "label": "Zahlen-Cockpit",
-  "titre": "Zahlen-Cockpit",
   "bild": "chefin__gfcockpit.webp",
   "voll": "chefin__gfcockpit__voll.webp",
   "hoehe": 2399
@@ -614,7 +553,6 @@
   "gruppe": "GESCHÄFTSFÜHRUNG",
   "id": "berichte",
   "label": "Berichte",
-  "titre": "Berichte",
   "bild": "chefin__berichte.webp",
   "voll": null,
   "hoehe": 1053
@@ -624,7 +562,6 @@
   "gruppe": "KOORDINATION",
   "id": "koord",
   "label": "Koordination",
-  "titre": "Koordination",
   "bild": "chefin__koord.webp",
   "voll": null,
   "hoehe": 1053
@@ -634,7 +571,6 @@
   "gruppe": "KOORDINATION",
   "id": "todosall",
   "label": "Alle Aufgaben",
-  "titre": "Alle Aufgaben",
   "bild": "chefin__todosall.webp",
   "voll": "chefin__todosall__voll.webp",
   "hoehe": 2530
@@ -644,7 +580,6 @@
   "gruppe": "KOORDINATION",
   "id": "ziele",
   "label": "Ziele",
-  "titre": "Ziele",
   "bild": "chefin__ziele.webp",
   "voll": null,
   "hoehe": 1053
@@ -654,7 +589,6 @@
   "gruppe": "KOORDINATION",
   "id": "ueberwachung",
   "label": "Überwachung",
-  "titre": "Überwachung",
   "bild": "chefin__ueberwachung.webp",
   "voll": "chefin__ueberwachung__voll.webp",
   "hoehe": 1861
@@ -664,7 +598,6 @@
   "gruppe": "STEUERUNG",
   "id": "cockpit",
   "label": "Cockpit",
-  "titre": "Cockpit",
   "bild": "chefin__cockpit.webp",
   "voll": "chefin__cockpit__voll.webp",
   "hoehe": 1443
@@ -674,7 +607,6 @@
   "gruppe": "STEUERUNG",
   "id": "monat",
   "label": "Monat & Statistik",
-  "titre": "Monat & Statistik",
   "bild": "chefin__monat.webp",
   "voll": null,
   "hoehe": 1070
@@ -684,7 +616,6 @@
   "gruppe": "STEUERUNG",
   "id": "finanzen",
   "label": "Kosten & Erlöse",
-  "titre": "Kosten & Erlöse",
   "bild": "chefin__finanzen.webp",
   "voll": "chefin__finanzen__voll.webp",
   "hoehe": 2588
@@ -694,7 +625,6 @@
   "gruppe": "STATISTIK",
   "id": "rentab",
   "label": "Rentabilität je Baustelle",
-  "titre": "Rentabilität je Baustelle",
   "bild": "chefin__rentab.webp",
   "voll": "chefin__rentab__voll.webp",
   "hoehe": 2407
@@ -704,7 +634,6 @@
   "gruppe": "STATISTIK",
   "id": "statzuord",
   "label": "Kosten-Zuordnung",
-  "titre": "Kosten-Zuordnung",
   "bild": "chefin__statzuord.webp",
   "voll": "chefin__statzuord__voll.webp",
   "hoehe": 2235
@@ -714,7 +643,6 @@
   "gruppe": "STATISTIK",
   "id": "statkosten",
   "label": "Kostenmodell",
-  "titre": "Kostenmodell",
   "bild": "chefin__statkosten.webp",
   "voll": "chefin__statkosten__voll.webp",
   "hoehe": 1447
@@ -724,7 +652,6 @@
   "gruppe": "STATISTIK",
   "id": "defizit",
   "label": "Defizit-Analyse",
-  "titre": "Defizit-Analyse",
   "bild": "chefin__defizit.webp",
   "voll": "chefin__defizit__voll.webp",
   "hoehe": 1446
@@ -734,7 +661,6 @@
   "gruppe": "PLANUNG",
   "id": "plan",
   "label": "Wochenplan",
-  "titre": "Wochenplan",
   "bild": "chefin__plan.webp",
   "voll": "chefin__plan__voll.webp",
   "hoehe": 1336
@@ -744,7 +670,6 @@
   "gruppe": "PLANUNG",
   "id": "quartal",
   "label": "Wochen-Übersicht",
-  "titre": "Wochen-Übersicht",
   "bild": "chefin__quartal.webp",
   "voll": null,
   "hoehe": 1053
@@ -754,7 +679,6 @@
   "gruppe": "PLANUNG",
   "id": "bilanz",
   "label": "Wochenbilanz",
-  "titre": "Wochenbilanz",
   "bild": "chefin__bilanz.webp",
   "voll": "chefin__bilanz__voll.webp",
   "hoehe": 4223
@@ -764,7 +688,6 @@
   "gruppe": "PLANUNG",
   "id": "postfach",
   "label": "Baustellen-Postfach",
-  "titre": "Baustellen-Postfach",
   "bild": "chefin__postfach.webp",
   "voll": "chefin__postfach__voll.webp",
   "hoehe": 3213
@@ -774,7 +697,6 @@
   "gruppe": "PLANUNG",
   "id": "datencenter",
   "label": "Datencenter",
-  "titre": "Datencenter",
   "bild": "chefin__datencenter.webp",
   "voll": "chefin__datencenter__voll.webp",
   "hoehe": 1335
@@ -784,7 +706,6 @@
   "gruppe": "PLANUNG",
   "id": "fuel",
   "label": "Kraftstoff",
-  "titre": "Kraftstoff",
   "bild": "chefin__fuel.webp",
   "voll": null,
   "hoehe": 1107
@@ -794,7 +715,6 @@
   "gruppe": "PLANUNG",
   "id": "material",
   "label": "Material",
-  "titre": "Material",
   "bild": "chefin__material.webp",
   "voll": "chefin__material__voll.webp",
   "hoehe": 3591
@@ -804,7 +724,6 @@
   "gruppe": "PLANUNG",
   "id": "matverfolgung",
   "label": "Material-QR",
-  "titre": "Material-QR",
   "bild": "chefin__matverfolgung.webp",
   "voll": "chefin__matverfolgung__voll.webp",
   "hoehe": 1759
@@ -814,7 +733,6 @@
   "gruppe": "PLANUNG",
   "id": "ln",
   "label": "Leistungsnachweise",
-  "titre": "Leistungsnachweise",
   "bild": "chefin__ln.webp",
   "voll": "chefin__ln__voll.webp",
   "hoehe": 3369
@@ -824,7 +742,6 @@
   "gruppe": "PLANUNG",
   "id": "notation",
   "label": "Notation & Stellungnahme",
-  "titre": "Notation & Stellungnahme",
   "bild": "chefin__notation.webp",
   "voll": null,
   "hoehe": 1137
@@ -834,7 +751,6 @@
   "gruppe": "KOMMUNIKATION",
   "id": "wa",
   "label": "WhatsApp",
-  "titre": "WhatsApp",
   "bild": "chefin__wa.webp",
   "voll": null,
   "hoehe": 1053
@@ -844,7 +760,6 @@
   "gruppe": "KOMMUNIKATION",
   "id": "unbest",
   "label": "Bestätigungen",
-  "titre": "Bestätigungen",
   "bild": "chefin__unbest.webp",
   "voll": null,
   "hoehe": 1053
@@ -854,7 +769,6 @@
   "gruppe": "KOMMUNIKATION",
   "id": "durchfuehrung",
   "label": "Durchführung",
-  "titre": "Durchführung",
   "bild": "chefin__durchfuehrung.webp",
   "voll": "chefin__durchfuehrung__voll.webp",
   "hoehe": 6793
@@ -864,7 +778,6 @@
   "gruppe": "KOMMUNIKATION",
   "id": "msgs",
   "label": "Mitteilungen",
-  "titre": "Mitteilungen",
   "bild": "chefin__msgs.webp",
   "voll": "chefin__msgs__voll.webp",
   "hoehe": 4760
@@ -874,7 +787,6 @@
   "gruppe": "KOMMUNIKATION",
   "id": "antr",
   "label": "Anträge",
-  "titre": "Anträge",
   "bild": "chefin__antr.webp",
   "voll": "chefin__antr__voll.webp",
   "hoehe": 1953
@@ -884,7 +796,6 @@
   "gruppe": "KOMMUNIKATION",
   "id": "abwesenheiten",
   "label": "Abwesenheiten",
-  "titre": "Abwesenheiten",
   "bild": "chefin__abwesenheiten.webp",
   "voll": null,
   "hoehe": 1053
@@ -894,7 +805,6 @@
   "gruppe": "MEINE AUFGABEN",
   "id": "todos",
   "label": "Meine Aufgaben",
-  "titre": "Meine Aufgaben",
   "bild": "chefin__todos.webp",
   "voll": "chefin__todos__voll.webp",
   "hoehe": 2087
@@ -904,7 +814,6 @@
   "gruppe": "UNTERKUNFT & FAHRTEN",
   "id": "unterkunft",
   "label": "Unterkunft",
-  "titre": "Unterkunft",
   "bild": "chefin__unterkunft.webp",
   "voll": null,
   "hoehe": 1053
@@ -914,7 +823,6 @@
   "gruppe": "UNTERKUNFT & FAHRTEN",
   "id": "fahrgemeinschaft",
   "label": "Fahrgemeinschaft",
-  "titre": "Fahrgemeinschaft",
   "bild": "chefin__fahrgemeinschaft.webp",
   "voll": null,
   "hoehe": 1053
@@ -924,7 +832,6 @@
   "gruppe": "FUHRPARK",
   "id": "fzliste",
   "label": "Fahrzeugliste",
-  "titre": "Fahrzeugliste",
   "bild": "chefin__fzliste.webp",
   "voll": "chefin__fzliste__voll.webp",
   "hoehe": 1214
@@ -934,17 +841,15 @@
   "gruppe": "FUHRPARK",
   "id": "fzzuord",
   "label": "Auto ↔ Mitarbeiter",
-  "titre": "Auto ↔ Mitarbeiter",
   "bild": "chefin__fzzuord.webp",
   "voll": "chefin__fzzuord__voll.webp",
-  "hoehe": 1477
+  "hoehe": 1523
  },
  {
   "role": "chefin",
   "gruppe": "FUHRPARK",
   "id": "fzprotokoll",
   "label": "Übergabe-Protokolle",
-  "titre": "Übergabe-Protokolle",
   "bild": "chefin__fzprotokoll.webp",
   "voll": null,
   "hoehe": 1053
@@ -954,7 +859,6 @@
   "gruppe": "FUHRPARK",
   "id": "fzpostfach",
   "label": "Fahrzeugpostfach",
-  "titre": "Fahrzeugpostfach",
   "bild": "chefin__fzpostfach.webp",
   "voll": null,
   "hoehe": 1053
@@ -964,7 +868,6 @@
   "gruppe": "FUHRPARK",
   "id": "fzfuehrerschein",
   "label": "Führerscheine",
-  "titre": "Führerscheine",
   "bild": "chefin__fzfuehrerschein.webp",
   "voll": null,
   "hoehe": 1053
@@ -974,7 +877,6 @@
   "gruppe": "FUHRPARK",
   "id": "fzadac",
   "label": "ADAC",
-  "titre": "ADAC",
   "bild": "chefin__fzadac.webp",
   "voll": null,
   "hoehe": 1053
@@ -984,7 +886,6 @@
   "gruppe": "FUHRPARK",
   "id": "fzwartung",
   "label": "TÜV & Wartung",
-  "titre": "TÜV & Wartung",
   "bild": "chefin__fzwartung.webp",
   "voll": null,
   "hoehe": 1053
@@ -994,7 +895,6 @@
   "gruppe": "FUHRPARK",
   "id": "fzereignis",
   "label": "Ereignisse",
-  "titre": "Ereignisse",
   "bild": "chefin__fzereignis.webp",
   "voll": null,
   "hoehe": 1053
@@ -1004,7 +904,6 @@
   "gruppe": "FUHRPARK",
   "id": "fzfahrten",
   "label": "Fahrten je Fahrzeug",
-  "titre": "Fahrten je Fahrzeug",
   "bild": "chefin__fzfahrten.webp",
   "voll": "chefin__fzfahrten__voll.webp",
   "hoehe": 1692
@@ -1014,7 +913,6 @@
   "gruppe": "FUHRPARK",
   "id": "fzversicherung",
   "label": "Versicherung",
-  "titre": "Versicherung",
   "bild": "chefin__fzversicherung.webp",
   "voll": null,
   "hoehe": 1053
@@ -1024,7 +922,6 @@
   "gruppe": "FUHRPARK",
   "id": "fzkosten",
   "label": "Kfz-Kosten",
-  "titre": "Kfz-Kosten",
   "bild": "chefin__fzkosten.webp",
   "voll": null,
   "hoehe": 1053
@@ -1034,7 +931,6 @@
   "gruppe": "PERSONAL & KOSTEN",
   "id": "dokumente",
   "label": "Dokumente & Scheine",
-  "titre": "Dokumente & Scheine",
   "bild": "chefin__dokumente.webp",
   "voll": "chefin__dokumente__voll.webp",
   "hoehe": 2323
@@ -1044,7 +940,6 @@
   "gruppe": "PERSONAL & KOSTEN",
   "id": "schulungen",
   "label": "Schulungen",
-  "titre": "Schulungen",
   "bild": "chefin__schulungen.webp",
   "voll": null,
   "hoehe": 1053
@@ -1054,7 +949,6 @@
   "gruppe": "PERSONAL & KOSTEN",
   "id": "urlaubverw",
   "label": "Urlaub",
-  "titre": "Urlaub",
   "bild": "chefin__urlaubverw.webp",
   "voll": "chefin__urlaubverw__voll.webp",
   "hoehe": 1196
@@ -1064,7 +958,6 @@
   "gruppe": "PERSONAL & KOSTEN",
   "id": "kosten",
   "label": "Kosten",
-  "titre": "Kosten",
   "bild": "chefin__kosten.webp",
   "voll": "chefin__kosten__voll.webp",
   "hoehe": 1441
@@ -1074,7 +967,6 @@
   "gruppe": "PERSONAL & KOSTEN",
   "id": "psakleidung",
   "label": "PSA & Kleidung",
-  "titre": "PSA & Kleidung",
   "bild": "chefin__psakleidung.webp",
   "voll": null,
   "hoehe": 1078
@@ -1084,7 +976,6 @@
   "gruppe": "PERSONAL & KOSTEN",
   "id": "medizinisch",
   "label": "Medizin. Unterlagen",
-  "titre": "Medizin. Unterlagen",
   "bild": "chefin__medizinisch.webp",
   "voll": null,
   "hoehe": 1053
@@ -1094,7 +985,6 @@
   "gruppe": "VERWALTUNG",
   "id": "lohnauto",
   "label": "Lohn (automatisch)",
-  "titre": "Lohn (automatisch)",
   "bild": "chefin__lohnauto.webp",
   "voll": null,
   "hoehe": 1065
@@ -1104,7 +994,6 @@
   "gruppe": "VERWALTUNG",
   "id": "lohn",
   "label": "Lohnabrechnungen",
-  "titre": "Lohnabrechnungen",
   "bild": "chefin__lohn.webp",
   "voll": null,
   "hoehe": 1053
@@ -1114,7 +1003,6 @@
   "gruppe": "VERWALTUNG",
   "id": "lohnmonat",
   "label": "Lohn-Monat",
-  "titre": "Lohn-Monat",
   "bild": "chefin__lohnmonat.webp",
   "voll": "chefin__lohnmonat__voll.webp",
   "hoehe": 1491
@@ -1124,7 +1012,6 @@
   "gruppe": "VERWALTUNG",
   "id": "loehne",
   "label": "Stundenlöhne",
-  "titre": "Stundenlöhne",
   "bild": "chefin__loehne.webp",
   "voll": "chefin__loehne__voll.webp",
   "hoehe": 1571
@@ -1134,7 +1021,6 @@
   "gruppe": "VERWALTUNG",
   "id": "speicher",
   "label": "Speicher",
-  "titre": "Speicher",
   "bild": "chefin__speicher.webp",
   "voll": null,
   "hoehe": 1053
@@ -1144,7 +1030,6 @@
   "gruppe": "VERWALTUNG",
   "id": "stamm",
   "label": "Stammdaten",
-  "titre": "Stammdaten",
   "bild": "chefin__stamm.webp",
   "voll": "chefin__stamm__voll.webp",
   "hoehe": 5647
@@ -1154,7 +1039,6 @@
   "gruppe": "PROJEKTMANAGEMENT",
   "id": "projekte",
   "label": "Projekte & Nachträge",
-  "titre": "Projekte & Nachträge",
   "bild": "chefin__projekte.webp",
   "voll": null,
   "hoehe": 1053
@@ -1164,7 +1048,6 @@
   "gruppe": "PROTOKOLL",
   "id": "verlauf",
   "label": "Verlauf (wer hat was getan)",
-  "titre": "Verlauf (wer hat was getan)",
   "bild": "chefin__verlauf.webp",
   "voll": null,
   "hoehe": 1079
@@ -1174,7 +1057,6 @@
   "gruppe": "TEAM",
   "id": "konto",
   "label": "Mein Konto",
-  "titre": "Mein Konto",
   "bild": "chefin__konto.webp",
   "voll": null,
   "hoehe": 1053
@@ -1184,7 +1066,6 @@
   "gruppe": "TEAM",
   "id": "showroom",
   "label": "Showroom",
-  "titre": "Showroom",
   "bild": "chefin__showroom.webp",
   "voll": null,
   "hoehe": 1117
@@ -1194,7 +1075,6 @@
   "gruppe": "KOORDINATION",
   "id": "koord",
   "label": "Koordination",
-  "titre": "Koordination",
   "bild": "teamleiter__koord.webp",
   "voll": null,
   "hoehe": 1053
@@ -1204,7 +1084,6 @@
   "gruppe": "KOORDINATION",
   "id": "todosall",
   "label": "Alle Aufgaben",
-  "titre": "Alle Aufgaben",
   "bild": "teamleiter__todosall.webp",
   "voll": "teamleiter__todosall__voll.webp",
   "hoehe": 2530
@@ -1214,7 +1093,6 @@
   "gruppe": "KOORDINATION",
   "id": "ziele",
   "label": "Ziele",
-  "titre": "Ziele",
   "bild": "teamleiter__ziele.webp",
   "voll": null,
   "hoehe": 1053
@@ -1224,7 +1102,6 @@
   "gruppe": "KOORDINATION",
   "id": "ueberwachung",
   "label": "Überwachung",
-  "titre": "Überwachung",
   "bild": "teamleiter__ueberwachung.webp",
   "voll": "teamleiter__ueberwachung__voll.webp",
   "hoehe": 1861
@@ -1234,7 +1111,6 @@
   "gruppe": "STEUERUNG",
   "id": "cockpit",
   "label": "Cockpit",
-  "titre": "Cockpit",
   "bild": "teamleiter__cockpit.webp",
   "voll": null,
   "hoehe": 1062
@@ -1244,7 +1120,6 @@
   "gruppe": "STEUERUNG",
   "id": "monat",
   "label": "Monat & Statistik",
-  "titre": "Monat & Statistik",
   "bild": "teamleiter__monat.webp",
   "voll": null,
   "hoehe": 1070
@@ -1254,7 +1129,6 @@
   "gruppe": "STEUERUNG",
   "id": "finanzen",
   "label": "Kosten & Erlöse",
-  "titre": "Kosten & Erlöse",
   "bild": "teamleiter__finanzen.webp",
   "voll": "teamleiter__finanzen__voll.webp",
   "hoehe": 2588
@@ -1264,7 +1138,6 @@
   "gruppe": "PLANUNG",
   "id": "plan",
   "label": "Wochenplan",
-  "titre": "Wochenplan",
   "bild": "teamleiter__plan.webp",
   "voll": "teamleiter__plan__voll.webp",
   "hoehe": 1284
@@ -1274,7 +1147,6 @@
   "gruppe": "PLANUNG",
   "id": "quartal",
   "label": "Wochen-Übersicht",
-  "titre": "Wochen-Übersicht",
   "bild": "teamleiter__quartal.webp",
   "voll": null,
   "hoehe": 1053
@@ -1284,7 +1156,6 @@
   "gruppe": "PLANUNG",
   "id": "bilanz",
   "label": "Wochenbilanz",
-  "titre": "Wochenbilanz",
   "bild": "teamleiter__bilanz.webp",
   "voll": "teamleiter__bilanz__voll.webp",
   "hoehe": 4223
@@ -1294,7 +1165,6 @@
   "gruppe": "PLANUNG",
   "id": "postfach",
   "label": "Baustellen-Postfach",
-  "titre": "Baustellen-Postfach",
   "bild": "teamleiter__postfach.webp",
   "voll": "teamleiter__postfach__voll.webp",
   "hoehe": 3213
@@ -1304,7 +1174,6 @@
   "gruppe": "PLANUNG",
   "id": "datencenter",
   "label": "Datencenter",
-  "titre": "Datencenter",
   "bild": "teamleiter__datencenter.webp",
   "voll": "teamleiter__datencenter__voll.webp",
   "hoehe": 1335
@@ -1314,7 +1183,6 @@
   "gruppe": "PLANUNG",
   "id": "fuel",
   "label": "Kraftstoff",
-  "titre": "Kraftstoff",
   "bild": "teamleiter__fuel.webp",
   "voll": null,
   "hoehe": 1053
@@ -1324,7 +1192,6 @@
   "gruppe": "PLANUNG",
   "id": "material",
   "label": "Material",
-  "titre": "Material",
   "bild": "teamleiter__material.webp",
   "voll": "teamleiter__material__voll.webp",
   "hoehe": 3591
@@ -1334,7 +1201,6 @@
   "gruppe": "PLANUNG",
   "id": "matverfolgung",
   "label": "Material-QR",
-  "titre": "Material-QR",
   "bild": "teamleiter__matverfolgung.webp",
   "voll": "teamleiter__matverfolgung__voll.webp",
   "hoehe": 1759
@@ -1344,7 +1210,6 @@
   "gruppe": "PLANUNG",
   "id": "ln",
   "label": "Leistungsnachweise",
-  "titre": "Leistungsnachweise",
   "bild": "teamleiter__ln.webp",
   "voll": "teamleiter__ln__voll.webp",
   "hoehe": 3369
@@ -1354,7 +1219,6 @@
   "gruppe": "PLANUNG",
   "id": "notation",
   "label": "Notation & Stellungnahme",
-  "titre": "Notation & Stellungnahme",
   "bild": "teamleiter__notation.webp",
   "voll": null,
   "hoehe": 1137
@@ -1364,7 +1228,6 @@
   "gruppe": "KOMMUNIKATION",
   "id": "wa",
   "label": "WhatsApp",
-  "titre": "WhatsApp",
   "bild": "teamleiter__wa.webp",
   "voll": null,
   "hoehe": 1053
@@ -1374,7 +1237,6 @@
   "gruppe": "KOMMUNIKATION",
   "id": "unbest",
   "label": "Bestätigungen",
-  "titre": "Bestätigungen",
   "bild": "teamleiter__unbest.webp",
   "voll": null,
   "hoehe": 1053
@@ -1384,7 +1246,6 @@
   "gruppe": "KOMMUNIKATION",
   "id": "durchfuehrung",
   "label": "Durchführung",
-  "titre": "Durchführung",
   "bild": "teamleiter__durchfuehrung.webp",
   "voll": "teamleiter__durchfuehrung__voll.webp",
   "hoehe": 6793
@@ -1394,7 +1255,6 @@
   "gruppe": "KOMMUNIKATION",
   "id": "msgs",
   "label": "Mitteilungen",
-  "titre": "Mitteilungen",
   "bild": "teamleiter__msgs.webp",
   "voll": "teamleiter__msgs__voll.webp",
   "hoehe": 4760
@@ -1404,7 +1264,6 @@
   "gruppe": "KOMMUNIKATION",
   "id": "antr",
   "label": "Anträge",
-  "titre": "Anträge",
   "bild": "teamleiter__antr.webp",
   "voll": "teamleiter__antr__voll.webp",
   "hoehe": 1953
@@ -1414,7 +1273,6 @@
   "gruppe": "KOMMUNIKATION",
   "id": "abwesenheiten",
   "label": "Abwesenheiten",
-  "titre": "Abwesenheiten",
   "bild": "teamleiter__abwesenheiten.webp",
   "voll": null,
   "hoehe": 1053
@@ -1424,7 +1282,6 @@
   "gruppe": "MEINE AUFGABEN",
   "id": "todos",
   "label": "Meine Aufgaben",
-  "titre": "Meine Aufgaben",
   "bild": "teamleiter__todos.webp",
   "voll": "teamleiter__todos__voll.webp",
   "hoehe": 2087
@@ -1434,7 +1291,6 @@
   "gruppe": "UNTERKUNFT & FAHRTEN",
   "id": "unterkunft",
   "label": "Unterkunft",
-  "titre": "Unterkunft",
   "bild": "teamleiter__unterkunft.webp",
   "voll": null,
   "hoehe": 1053
@@ -1444,7 +1300,6 @@
   "gruppe": "UNTERKUNFT & FAHRTEN",
   "id": "fahrgemeinschaft",
   "label": "Fahrgemeinschaft",
-  "titre": "Fahrgemeinschaft",
   "bild": "teamleiter__fahrgemeinschaft.webp",
   "voll": null,
   "hoehe": 1053
@@ -1454,7 +1309,6 @@
   "gruppe": "PROJEKTMANAGEMENT",
   "id": "projekte",
   "label": "Projekte & Nachträge",
-  "titre": "Projekte & Nachträge",
   "bild": "teamleiter__projekte.webp",
   "voll": null,
   "hoehe": 1053
@@ -1464,7 +1318,6 @@
   "gruppe": "PROTOKOLL",
   "id": "verlauf",
   "label": "Verlauf (wer hat was getan)",
-  "titre": "Verlauf (wer hat was getan)",
   "bild": "teamleiter__verlauf.webp",
   "voll": null,
   "hoehe": 1079
@@ -1474,7 +1327,6 @@
   "gruppe": "TEAM",
   "id": "konto",
   "label": "Mein Konto",
-  "titre": "Mein Konto",
   "bild": "teamleiter__konto.webp",
   "voll": null,
   "hoehe": 1053
@@ -1484,7 +1336,6 @@
   "gruppe": "TEAM",
   "id": "showroom",
   "label": "Showroom",
-  "titre": "Showroom",
   "bild": "teamleiter__showroom.webp",
   "voll": null,
   "hoehe": 1117
@@ -1494,7 +1345,6 @@
   "gruppe": "STEUERUNG",
   "id": "cockpit",
   "label": "Cockpit",
-  "titre": "Cockpit",
   "bild": "einsatzleiter__cockpit.webp",
   "voll": "einsatzleiter__cockpit__voll.webp",
   "hoehe": 1377
@@ -1504,8 +1354,7 @@
   "gruppe": "STEUERUNG",
   "id": "monat",
   "label": "Monat & Statistik",
-  "titre": "Monat & Statistik",
-  "bild": "einsatzleiter__monat.webp",
+  "bild": "teamleiter__monat.webp",
   "voll": null,
   "hoehe": 1070
  },
@@ -1514,7 +1363,6 @@
   "gruppe": "PLANUNG",
   "id": "plan",
   "label": "Wochenplan",
-  "titre": "Wochenplan",
   "bild": "einsatzleiter__plan.webp",
   "voll": "einsatzleiter__plan__voll.webp",
   "hoehe": 1336
@@ -1524,8 +1372,7 @@
   "gruppe": "PLANUNG",
   "id": "quartal",
   "label": "Wochen-Übersicht",
-  "titre": "Wochen-Übersicht",
-  "bild": "einsatzleiter__quartal.webp",
+  "bild": "teamleiter__quartal.webp",
   "voll": null,
   "hoehe": 1053
  },
@@ -1534,7 +1381,6 @@
   "gruppe": "PLANUNG",
   "id": "bilanz",
   "label": "Wochenbilanz",
-  "titre": "Wochenbilanz",
   "bild": "einsatzleiter__bilanz.webp",
   "voll": "einsatzleiter__bilanz__voll.webp",
   "hoehe": 3625
@@ -1544,7 +1390,6 @@
   "gruppe": "PLANUNG",
   "id": "postfach",
   "label": "Baustellen-Postfach",
-  "titre": "Baustellen-Postfach",
   "bild": "einsatzleiter__postfach.webp",
   "voll": "einsatzleiter__postfach__voll.webp",
   "hoehe": 2760
@@ -1554,7 +1399,6 @@
   "gruppe": "PLANUNG",
   "id": "datencenter",
   "label": "Datencenter",
-  "titre": "Datencenter",
   "bild": "einsatzleiter__datencenter.webp",
   "voll": null,
   "hoehe": 1053
@@ -1564,9 +1408,8 @@
   "gruppe": "PLANUNG",
   "id": "matverfolgung",
   "label": "Material-QR",
-  "titre": "Material-QR",
-  "bild": "einsatzleiter__matverfolgung.webp",
-  "voll": "einsatzleiter__matverfolgung__voll.webp",
+  "bild": "teamleiter__matverfolgung.webp",
+  "voll": "teamleiter__matverfolgung__voll.webp",
   "hoehe": 1759
  },
  {
@@ -1574,8 +1417,7 @@
   "gruppe": "PLANUNG",
   "id": "notation",
   "label": "Notation & Stellungnahme",
-  "titre": "Notation & Stellungnahme",
-  "bild": "einsatzleiter__notation.webp",
+  "bild": "teamleiter__notation.webp",
   "voll": null,
   "hoehe": 1137
  },
@@ -1584,7 +1426,6 @@
   "gruppe": "KOMMUNIKATION",
   "id": "wa",
   "label": "WhatsApp",
-  "titre": "WhatsApp",
   "bild": "einsatzleiter__wa.webp",
   "voll": null,
   "hoehe": 1053
@@ -1594,7 +1435,6 @@
   "gruppe": "KOMMUNIKATION",
   "id": "unbest",
   "label": "Bestätigungen",
-  "titre": "Bestätigungen",
   "bild": "einsatzleiter__unbest.webp",
   "voll": null,
   "hoehe": 1053
@@ -1604,9 +1444,8 @@
   "gruppe": "KOMMUNIKATION",
   "id": "durchfuehrung",
   "label": "Durchführung",
-  "titre": "Durchführung",
   "bild": "einsatzleiter__durchfuehrung.webp",
-  "voll": "einsatzleiter__durchfuehrung__voll.webp",
+  "voll": "teamleiter__durchfuehrung__voll.webp",
   "hoehe": 6793
  },
  {
@@ -1614,7 +1453,6 @@
   "gruppe": "KOMMUNIKATION",
   "id": "msgs",
   "label": "Mitteilungen",
-  "titre": "Mitteilungen",
   "bild": "einsatzleiter__msgs.webp",
   "voll": "einsatzleiter__msgs__voll.webp",
   "hoehe": 4383
@@ -1624,7 +1462,6 @@
   "gruppe": "KOMMUNIKATION",
   "id": "antr",
   "label": "Anträge",
-  "titre": "Anträge",
   "bild": "einsatzleiter__antr.webp",
   "voll": "einsatzleiter__antr__voll.webp",
   "hoehe": 2012
@@ -1634,8 +1471,7 @@
   "gruppe": "KOMMUNIKATION",
   "id": "abwesenheiten",
   "label": "Abwesenheiten",
-  "titre": "Abwesenheiten",
-  "bild": "einsatzleiter__abwesenheiten.webp",
+  "bild": "teamleiter__abwesenheiten.webp",
   "voll": null,
   "hoehe": 1053
  },
@@ -1644,7 +1480,6 @@
   "gruppe": "MEINE AUFGABEN",
   "id": "todos",
   "label": "Meine Aufgaben",
-  "titre": "Meine Aufgaben",
   "bild": "einsatzleiter__todos.webp",
   "voll": "einsatzleiter__todos__voll.webp",
   "hoehe": 1610
@@ -1654,8 +1489,7 @@
   "gruppe": "UNTERKUNFT & FAHRTEN",
   "id": "unterkunft",
   "label": "Unterkunft",
-  "titre": "Unterkunft",
-  "bild": "einsatzleiter__unterkunft.webp",
+  "bild": "teamleiter__unterkunft.webp",
   "voll": null,
   "hoehe": 1053
  },
@@ -1664,8 +1498,7 @@
   "gruppe": "UNTERKUNFT & FAHRTEN",
   "id": "fahrgemeinschaft",
   "label": "Fahrgemeinschaft",
-  "titre": "Fahrgemeinschaft",
-  "bild": "einsatzleiter__fahrgemeinschaft.webp",
+  "bild": "teamleiter__fahrgemeinschaft.webp",
   "voll": null,
   "hoehe": 1053
  },
@@ -1674,7 +1507,6 @@
   "gruppe": "FUHRPARK",
   "id": "fzliste",
   "label": "Fahrzeugliste",
-  "titre": "Fahrzeugliste",
   "bild": "einsatzleiter__fzliste.webp",
   "voll": "einsatzleiter__fzliste__voll.webp",
   "hoehe": 1269
@@ -1684,17 +1516,15 @@
   "gruppe": "FUHRPARK",
   "id": "fzzuord",
   "label": "Auto ↔ Mitarbeiter",
-  "titre": "Auto ↔ Mitarbeiter",
   "bild": "einsatzleiter__fzzuord.webp",
   "voll": "einsatzleiter__fzzuord__voll.webp",
-  "hoehe": 1532
+  "hoehe": 1578
  },
  {
   "role": "einsatzleiter",
   "gruppe": "FUHRPARK",
   "id": "fzprotokoll",
   "label": "Übergabe-Protokolle",
-  "titre": "Übergabe-Protokolle",
   "bild": "einsatzleiter__fzprotokoll.webp",
   "voll": null,
   "hoehe": 1053
@@ -1704,7 +1534,6 @@
   "gruppe": "FUHRPARK",
   "id": "fzpostfach",
   "label": "Fahrzeugpostfach",
-  "titre": "Fahrzeugpostfach",
   "bild": "einsatzleiter__fzpostfach.webp",
   "voll": null,
   "hoehe": 1053
@@ -1714,7 +1543,6 @@
   "gruppe": "FUHRPARK",
   "id": "fzfuehrerschein",
   "label": "Führerscheine",
-  "titre": "Führerscheine",
   "bild": "einsatzleiter__fzfuehrerschein.webp",
   "voll": null,
   "hoehe": 1053
@@ -1724,7 +1552,6 @@
   "gruppe": "FUHRPARK",
   "id": "fzadac",
   "label": "ADAC",
-  "titre": "ADAC",
   "bild": "einsatzleiter__fzadac.webp",
   "voll": null,
   "hoehe": 1053
@@ -1734,7 +1561,6 @@
   "gruppe": "FUHRPARK",
   "id": "fzwartung",
   "label": "TÜV & Wartung",
-  "titre": "TÜV & Wartung",
   "bild": "einsatzleiter__fzwartung.webp",
   "voll": null,
   "hoehe": 1083
@@ -1744,7 +1570,6 @@
   "gruppe": "FUHRPARK",
   "id": "fzereignis",
   "label": "Ereignisse",
-  "titre": "Ereignisse",
   "bild": "einsatzleiter__fzereignis.webp",
   "voll": null,
   "hoehe": 1053
@@ -1754,7 +1579,6 @@
   "gruppe": "FUHRPARK",
   "id": "fzfahrten",
   "label": "Fahrten je Fahrzeug",
-  "titre": "Fahrten je Fahrzeug",
   "bild": "einsatzleiter__fzfahrten.webp",
   "voll": "einsatzleiter__fzfahrten__voll.webp",
   "hoehe": 1747
@@ -1764,7 +1588,6 @@
   "gruppe": "VERWALTUNG",
   "id": "lohnauto",
   "label": "Lohn (automatisch)",
-  "titre": "Lohn (automatisch)",
   "bild": "einsatzleiter__lohnauto.webp",
   "voll": null,
   "hoehe": 1053
@@ -1774,7 +1597,6 @@
   "gruppe": "TEAM",
   "id": "konto",
   "label": "Mein Konto",
-  "titre": "Mein Konto",
   "bild": "einsatzleiter__konto.webp",
   "voll": null,
   "hoehe": 1053
@@ -1784,7 +1606,6 @@
   "gruppe": "TEAM",
   "id": "showroom",
   "label": "Showroom",
-  "titre": "Showroom",
   "bild": "einsatzleiter__showroom.webp",
   "voll": null,
   "hoehe": 1117
@@ -1794,7 +1615,6 @@
   "gruppe": "STEUERUNG",
   "id": "monat",
   "label": "Monat & Statistik",
-  "titre": "Monat & Statistik",
   "bild": "statistiker__monat.webp",
   "voll": null,
   "hoehe": 1070
@@ -1804,7 +1624,6 @@
   "gruppe": "STEUERUNG",
   "id": "finanzen",
   "label": "Kosten & Erlöse",
-  "titre": "Kosten & Erlöse",
   "bild": "statistiker__finanzen.webp",
   "voll": "statistiker__finanzen__voll.webp",
   "hoehe": 2588
@@ -1814,7 +1633,6 @@
   "gruppe": "STATISTIK",
   "id": "rentab",
   "label": "Rentabilität je Baustelle",
-  "titre": "Rentabilität je Baustelle",
   "bild": "statistiker__rentab.webp",
   "voll": "statistiker__rentab__voll.webp",
   "hoehe": 2407
@@ -1824,7 +1642,6 @@
   "gruppe": "STATISTIK",
   "id": "statzuord",
   "label": "Kosten-Zuordnung",
-  "titre": "Kosten-Zuordnung",
   "bild": "statistiker__statzuord.webp",
   "voll": "statistiker__statzuord__voll.webp",
   "hoehe": 2235
@@ -1834,7 +1651,6 @@
   "gruppe": "STATISTIK",
   "id": "statkosten",
   "label": "Kostenmodell",
-  "titre": "Kostenmodell",
   "bild": "statistiker__statkosten.webp",
   "voll": "statistiker__statkosten__voll.webp",
   "hoehe": 1447
@@ -1844,7 +1660,6 @@
   "gruppe": "STATISTIK",
   "id": "defizit",
   "label": "Defizit-Analyse",
-  "titre": "Defizit-Analyse",
   "bild": "statistiker__defizit.webp",
   "voll": "statistiker__defizit__voll.webp",
   "hoehe": 1446
@@ -1854,7 +1669,6 @@
   "gruppe": "PLANUNG",
   "id": "plan",
   "label": "Wochenplan",
-  "titre": "Wochenplan",
   "bild": "statistiker__plan.webp",
   "voll": "statistiker__plan__voll.webp",
   "hoehe": 1282
@@ -1864,7 +1678,6 @@
   "gruppe": "PLANUNG",
   "id": "quartal",
   "label": "Wochen-Übersicht",
-  "titre": "Wochen-Übersicht",
   "bild": "statistiker__quartal.webp",
   "voll": null,
   "hoehe": 1053
@@ -1874,7 +1687,6 @@
   "gruppe": "PLANUNG",
   "id": "bilanz",
   "label": "Wochenbilanz",
-  "titre": "Wochenbilanz",
   "bild": "statistiker__bilanz.webp",
   "voll": "statistiker__bilanz__voll.webp",
   "hoehe": 4223
@@ -1884,7 +1696,6 @@
   "gruppe": "PLANUNG",
   "id": "postfach",
   "label": "Baustellen-Postfach",
-  "titre": "Baustellen-Postfach",
   "bild": "statistiker__postfach.webp",
   "voll": "statistiker__postfach__voll.webp",
   "hoehe": 2760
@@ -1894,7 +1705,6 @@
   "gruppe": "PLANUNG",
   "id": "datencenter",
   "label": "Datencenter",
-  "titre": "Datencenter",
   "bild": "statistiker__datencenter.webp",
   "voll": "statistiker__datencenter__voll.webp",
   "hoehe": 1335
@@ -1904,7 +1714,6 @@
   "gruppe": "MEINE AUFGABEN",
   "id": "todos",
   "label": "Meine Aufgaben",
-  "titre": "Meine Aufgaben",
   "bild": "statistiker__todos.webp",
   "voll": "statistiker__todos__voll.webp",
   "hoehe": 1572
@@ -1914,7 +1723,6 @@
   "gruppe": "PROJEKTMANAGEMENT",
   "id": "projekte",
   "label": "Projekte & Nachträge",
-  "titre": "Projekte & Nachträge",
   "bild": "statistiker__projekte.webp",
   "voll": null,
   "hoehe": 1053
@@ -1924,7 +1732,6 @@
   "gruppe": "TEAM",
   "id": "konto",
   "label": "Mein Konto",
-  "titre": "Mein Konto",
   "bild": "statistiker__konto.webp",
   "voll": null,
   "hoehe": 1053
@@ -1934,7 +1741,6 @@
   "gruppe": "TEAM",
   "id": "showroom",
   "label": "Showroom",
-  "titre": "Showroom",
   "bild": "statistiker__showroom.webp",
   "voll": null,
   "hoehe": 1117
@@ -1944,8 +1750,7 @@
   "gruppe": "STEUERUNG",
   "id": "monat",
   "label": "Monat & Statistik",
-  "titre": "Monat & Statistik",
-  "bild": "projektmanager__monat.webp",
+  "bild": "statistiker__monat.webp",
   "voll": null,
   "hoehe": 1070
  },
@@ -1954,8 +1759,7 @@
   "gruppe": "STATISTIK",
   "id": "rentab",
   "label": "Rentabilität je Baustelle",
-  "titre": "Rentabilität je Baustelle",
-  "bild": "projektmanager__rentab.webp",
+  "bild": "statistiker__rentab.webp",
   "voll": "projektmanager__rentab__voll.webp",
   "hoehe": 2407
  },
@@ -1964,9 +1768,8 @@
   "gruppe": "PLANUNG",
   "id": "plan",
   "label": "Wochenplan",
-  "titre": "Wochenplan",
-  "bild": "projektmanager__plan.webp",
-  "voll": "projektmanager__plan__voll.webp",
+  "bild": "statistiker__plan.webp",
+  "voll": "statistiker__plan__voll.webp",
   "hoehe": 1282
  },
  {
@@ -1974,8 +1777,7 @@
   "gruppe": "PLANUNG",
   "id": "quartal",
   "label": "Wochen-Übersicht",
-  "titre": "Wochen-Übersicht",
-  "bild": "projektmanager__quartal.webp",
+  "bild": "statistiker__quartal.webp",
   "voll": null,
   "hoehe": 1053
  },
@@ -1984,9 +1786,8 @@
   "gruppe": "PLANUNG",
   "id": "bilanz",
   "label": "Wochenbilanz",
-  "titre": "Wochenbilanz",
   "bild": "projektmanager__bilanz.webp",
-  "voll": "projektmanager__bilanz__voll.webp",
+  "voll": "statistiker__bilanz__voll.webp",
   "hoehe": 4223
  },
  {
@@ -1994,7 +1795,6 @@
   "gruppe": "PLANUNG",
   "id": "postfach",
   "label": "Baustellen-Postfach",
-  "titre": "Baustellen-Postfach",
   "bild": "projektmanager__postfach.webp",
   "voll": "projektmanager__postfach__voll.webp",
   "hoehe": 2760
@@ -2004,9 +1804,8 @@
   "gruppe": "PLANUNG",
   "id": "datencenter",
   "label": "Datencenter",
-  "titre": "Datencenter",
-  "bild": "projektmanager__datencenter.webp",
-  "voll": "projektmanager__datencenter__voll.webp",
+  "bild": "statistiker__datencenter.webp",
+  "voll": "statistiker__datencenter__voll.webp",
   "hoehe": 1335
  },
  {
@@ -2014,7 +1813,6 @@
   "gruppe": "KOMMUNIKATION",
   "id": "msgs",
   "label": "Mitteilungen",
-  "titre": "Mitteilungen",
   "bild": "projektmanager__msgs.webp",
   "voll": "projektmanager__msgs__voll.webp",
   "hoehe": 4383
@@ -2024,7 +1822,6 @@
   "gruppe": "MEINE AUFGABEN",
   "id": "todos",
   "label": "Meine Aufgaben",
-  "titre": "Meine Aufgaben",
   "bild": "projektmanager__todos.webp",
   "voll": "projektmanager__todos__voll.webp",
   "hoehe": 1364
@@ -2034,7 +1831,6 @@
   "gruppe": "PROJEKTMANAGEMENT",
   "id": "projekte",
   "label": "Projekte & Nachträge",
-  "titre": "Projekte & Nachträge",
   "bild": "projektmanager__projekte.webp",
   "voll": null,
   "hoehe": 1053
@@ -2044,7 +1840,6 @@
   "gruppe": "TEAM",
   "id": "konto",
   "label": "Mein Konto",
-  "titre": "Mein Konto",
   "bild": "projektmanager__konto.webp",
   "voll": null,
   "hoehe": 1053
@@ -2054,8 +1849,7 @@
   "gruppe": "TEAM",
   "id": "showroom",
   "label": "Showroom",
-  "titre": "Showroom",
-  "bild": "projektmanager__showroom.webp",
+  "bild": "statistiker__showroom.webp",
   "voll": null,
   "hoehe": 1117
  },
@@ -2064,7 +1858,6 @@
   "gruppe": "STEUERUNG",
   "id": "monat",
   "label": "Monat & Statistik",
-  "titre": "Monat & Statistik",
   "bild": "lohn__monat.webp",
   "voll": null,
   "hoehe": 1070
@@ -2074,7 +1867,6 @@
   "gruppe": "PLANUNG",
   "id": "plan",
   "label": "Wochenplan",
-  "titre": "Wochenplan",
   "bild": "lohn__plan.webp",
   "voll": "lohn__plan__voll.webp",
   "hoehe": 1282
@@ -2084,7 +1876,6 @@
   "gruppe": "PLANUNG",
   "id": "quartal",
   "label": "Wochen-Übersicht",
-  "titre": "Wochen-Übersicht",
   "bild": "lohn__quartal.webp",
   "voll": null,
   "hoehe": 1053
@@ -2094,7 +1885,6 @@
   "gruppe": "PLANUNG",
   "id": "bilanz",
   "label": "Wochenbilanz",
-  "titre": "Wochenbilanz",
   "bild": "lohn__bilanz.webp",
   "voll": "lohn__bilanz__voll.webp",
   "hoehe": 1867
@@ -2104,7 +1894,6 @@
   "gruppe": "PLANUNG",
   "id": "postfach",
   "label": "Baustellen-Postfach",
-  "titre": "Baustellen-Postfach",
   "bild": "lohn__postfach.webp",
   "voll": "lohn__postfach__voll.webp",
   "hoehe": 2760
@@ -2114,7 +1903,6 @@
   "gruppe": "PLANUNG",
   "id": "datencenter",
   "label": "Datencenter",
-  "titre": "Datencenter",
   "bild": "lohn__datencenter.webp",
   "voll": null,
   "hoehe": 1053
@@ -2124,7 +1912,6 @@
   "gruppe": "KOMMUNIKATION",
   "id": "msgs",
   "label": "Mitteilungen",
-  "titre": "Mitteilungen",
   "bild": "lohn__msgs.webp",
   "voll": "lohn__msgs__voll.webp",
   "hoehe": 4383
@@ -2134,7 +1921,6 @@
   "gruppe": "KOMMUNIKATION",
   "id": "antr",
   "label": "Anträge",
-  "titre": "Anträge",
   "bild": "lohn__antr.webp",
   "voll": "lohn__antr__voll.webp",
   "hoehe": 1931
@@ -2144,7 +1930,6 @@
   "gruppe": "KOMMUNIKATION",
   "id": "abwesenheiten",
   "label": "Abwesenheiten",
-  "titre": "Abwesenheiten",
   "bild": "lohn__abwesenheiten.webp",
   "voll": null,
   "hoehe": 1053
@@ -2154,7 +1939,6 @@
   "gruppe": "MEINE AUFGABEN",
   "id": "todos",
   "label": "Meine Aufgaben",
-  "titre": "Meine Aufgaben",
   "bild": "lohn__todos.webp",
   "voll": "lohn__todos__voll.webp",
   "hoehe": 1601
@@ -2164,7 +1948,6 @@
   "gruppe": "VERWALTUNG",
   "id": "lohnauto",
   "label": "Lohn (automatisch)",
-  "titre": "Lohn (automatisch)",
   "bild": "lohn__lohnauto.webp",
   "voll": null,
   "hoehe": 1065
@@ -2174,7 +1957,6 @@
   "gruppe": "VERWALTUNG",
   "id": "lohn",
   "label": "Lohnabrechnungen",
-  "titre": "Lohnabrechnungen",
   "bild": "lohn__lohn.webp",
   "voll": null,
   "hoehe": 1053
@@ -2184,7 +1966,6 @@
   "gruppe": "VERWALTUNG",
   "id": "lohnmonat",
   "label": "Lohn-Monat",
-  "titre": "Lohn-Monat",
   "bild": "lohn__lohnmonat.webp",
   "voll": "lohn__lohnmonat__voll.webp",
   "hoehe": 1491
@@ -2194,7 +1975,6 @@
   "gruppe": "VERWALTUNG",
   "id": "loehne",
   "label": "Stundenlöhne",
-  "titre": "Stundenlöhne",
   "bild": "lohn__loehne.webp",
   "voll": "lohn__loehne__voll.webp",
   "hoehe": 1571
@@ -2204,7 +1984,6 @@
   "gruppe": "TEAM",
   "id": "konto",
   "label": "Mein Konto",
-  "titre": "Mein Konto",
   "bild": "lohn__konto.webp",
   "voll": null,
   "hoehe": 1053
@@ -2214,7 +1993,6 @@
   "gruppe": "TEAM",
   "id": "showroom",
   "label": "Showroom",
-  "titre": "Showroom",
   "bild": "lohn__showroom.webp",
   "voll": null,
   "hoehe": 1117
@@ -2224,7 +2002,6 @@
   "gruppe": "STEUERUNG",
   "id": "monat",
   "label": "Monat & Statistik",
-  "titre": "Monat & Statistik",
   "bild": "kraftstoff__monat.webp",
   "voll": null,
   "hoehe": 1070
@@ -2234,7 +2011,6 @@
   "gruppe": "PLANUNG",
   "id": "plan",
   "label": "Wochenplan",
-  "titre": "Wochenplan",
   "bild": "kraftstoff__plan.webp",
   "voll": "kraftstoff__plan__voll.webp",
   "hoehe": 1282
@@ -2244,7 +2020,6 @@
   "gruppe": "PLANUNG",
   "id": "quartal",
   "label": "Wochen-Übersicht",
-  "titre": "Wochen-Übersicht",
   "bild": "kraftstoff__quartal.webp",
   "voll": null,
   "hoehe": 1053
@@ -2254,7 +2029,6 @@
   "gruppe": "PLANUNG",
   "id": "bilanz",
   "label": "Wochenbilanz",
-  "titre": "Wochenbilanz",
   "bild": "kraftstoff__bilanz.webp",
   "voll": "kraftstoff__bilanz__voll.webp",
   "hoehe": 4223
@@ -2264,7 +2038,6 @@
   "gruppe": "PLANUNG",
   "id": "postfach",
   "label": "Baustellen-Postfach",
-  "titre": "Baustellen-Postfach",
   "bild": "kraftstoff__postfach.webp",
   "voll": "kraftstoff__postfach__voll.webp",
   "hoehe": 3176
@@ -2274,7 +2047,6 @@
   "gruppe": "PLANUNG",
   "id": "datencenter",
   "label": "Datencenter",
-  "titre": "Datencenter",
   "bild": "kraftstoff__datencenter.webp",
   "voll": null,
   "hoehe": 1113
@@ -2284,7 +2056,6 @@
   "gruppe": "PLANUNG",
   "id": "fuel",
   "label": "Kraftstoff",
-  "titre": "Kraftstoff",
   "bild": "kraftstoff__fuel.webp",
   "voll": null,
   "hoehe": 1107
@@ -2294,7 +2065,6 @@
   "gruppe": "KOMMUNIKATION",
   "id": "msgs",
   "label": "Mitteilungen",
-  "titre": "Mitteilungen",
   "bild": "kraftstoff__msgs.webp",
   "voll": "kraftstoff__msgs__voll.webp",
   "hoehe": 4383
@@ -2304,7 +2074,6 @@
   "gruppe": "MEINE AUFGABEN",
   "id": "todos",
   "label": "Meine Aufgaben",
-  "titre": "Meine Aufgaben",
   "bild": "kraftstoff__todos.webp",
   "voll": "kraftstoff__todos__voll.webp",
   "hoehe": 1968
@@ -2314,7 +2083,6 @@
   "gruppe": "FUHRPARK",
   "id": "fzliste",
   "label": "Fahrzeugliste",
-  "titre": "Fahrzeugliste",
   "bild": "kraftstoff__fzliste.webp",
   "voll": "kraftstoff__fzliste__voll.webp",
   "hoehe": 1269
@@ -2324,7 +2092,6 @@
   "gruppe": "FUHRPARK",
   "id": "fzzuord",
   "label": "Auto ↔ Mitarbeiter",
-  "titre": "Auto ↔ Mitarbeiter",
   "bild": "kraftstoff__fzzuord.webp",
   "voll": "kraftstoff__fzzuord__voll.webp",
   "hoehe": 1578
@@ -2334,7 +2101,6 @@
   "gruppe": "FUHRPARK",
   "id": "fzprotokoll",
   "label": "Übergabe-Protokolle",
-  "titre": "Übergabe-Protokolle",
   "bild": "kraftstoff__fzprotokoll.webp",
   "voll": null,
   "hoehe": 1053
@@ -2344,7 +2110,6 @@
   "gruppe": "FUHRPARK",
   "id": "fzpostfach",
   "label": "Fahrzeugpostfach",
-  "titre": "Fahrzeugpostfach",
   "bild": "kraftstoff__fzpostfach.webp",
   "voll": null,
   "hoehe": 1053
@@ -2354,7 +2119,6 @@
   "gruppe": "FUHRPARK",
   "id": "fzfuehrerschein",
   "label": "Führerscheine",
-  "titre": "Führerscheine",
   "bild": "kraftstoff__fzfuehrerschein.webp",
   "voll": null,
   "hoehe": 1053
@@ -2364,7 +2128,6 @@
   "gruppe": "FUHRPARK",
   "id": "fzadac",
   "label": "ADAC",
-  "titre": "ADAC",
   "bild": "kraftstoff__fzadac.webp",
   "voll": null,
   "hoehe": 1053
@@ -2374,7 +2137,6 @@
   "gruppe": "FUHRPARK",
   "id": "fzwartung",
   "label": "TÜV & Wartung",
-  "titre": "TÜV & Wartung",
   "bild": "kraftstoff__fzwartung.webp",
   "voll": null,
   "hoehe": 1083
@@ -2384,7 +2146,6 @@
   "gruppe": "FUHRPARK",
   "id": "fzereignis",
   "label": "Ereignisse",
-  "titre": "Ereignisse",
   "bild": "kraftstoff__fzereignis.webp",
   "voll": null,
   "hoehe": 1053
@@ -2394,7 +2155,6 @@
   "gruppe": "FUHRPARK",
   "id": "fzfahrten",
   "label": "Fahrten je Fahrzeug",
-  "titre": "Fahrten je Fahrzeug",
   "bild": "kraftstoff__fzfahrten.webp",
   "voll": "kraftstoff__fzfahrten__voll.webp",
   "hoehe": 1747
@@ -2404,7 +2164,6 @@
   "gruppe": "FUHRPARK",
   "id": "fzversicherung",
   "label": "Versicherung",
-  "titre": "Versicherung",
   "bild": "kraftstoff__fzversicherung.webp",
   "voll": null,
   "hoehe": 1053
@@ -2414,7 +2173,6 @@
   "gruppe": "FUHRPARK",
   "id": "fzkosten",
   "label": "Kfz-Kosten",
-  "titre": "Kfz-Kosten",
   "bild": "kraftstoff__fzkosten.webp",
   "voll": null,
   "hoehe": 1053
@@ -2424,7 +2182,6 @@
   "gruppe": "TEAM",
   "id": "konto",
   "label": "Mein Konto",
-  "titre": "Mein Konto",
   "bild": "kraftstoff__konto.webp",
   "voll": null,
   "hoehe": 1053
@@ -2434,7 +2191,6 @@
   "gruppe": "TEAM",
   "id": "showroom",
   "label": "Showroom",
-  "titre": "Showroom",
   "bild": "kraftstoff__showroom.webp",
   "voll": null,
   "hoehe": 1117
@@ -2444,7 +2200,6 @@
   "gruppe": "STEUERUNG",
   "id": "monat",
   "label": "Monat & Statistik",
-  "titre": "Monat & Statistik",
   "bild": "fuhrpark__monat.webp",
   "voll": null,
   "hoehe": 1070
@@ -2454,9 +2209,8 @@
   "gruppe": "PLANUNG",
   "id": "plan",
   "label": "Wochenplan",
-  "titre": "Wochenplan",
   "bild": "fuhrpark__plan.webp",
-  "voll": "fuhrpark__plan__voll.webp",
+  "voll": "lohn__plan__voll.webp",
   "hoehe": 1282
  },
  {
@@ -2464,8 +2218,7 @@
   "gruppe": "PLANUNG",
   "id": "quartal",
   "label": "Wochen-Übersicht",
-  "titre": "Wochen-Übersicht",
-  "bild": "fuhrpark__quartal.webp",
+  "bild": "lohn__quartal.webp",
   "voll": null,
   "hoehe": 1053
  },
@@ -2474,7 +2227,6 @@
   "gruppe": "PLANUNG",
   "id": "bilanz",
   "label": "Wochenbilanz",
-  "titre": "Wochenbilanz",
   "bild": "fuhrpark__bilanz.webp",
   "voll": "fuhrpark__bilanz__voll.webp",
   "hoehe": 4223
@@ -2484,9 +2236,8 @@
   "gruppe": "PLANUNG",
   "id": "postfach",
   "label": "Baustellen-Postfach",
-  "titre": "Baustellen-Postfach",
-  "bild": "fuhrpark__postfach.webp",
-  "voll": "fuhrpark__postfach__voll.webp",
+  "bild": "lohn__postfach.webp",
+  "voll": "lohn__postfach__voll.webp",
   "hoehe": 2760
  },
  {
@@ -2494,7 +2245,6 @@
   "gruppe": "PLANUNG",
   "id": "datencenter",
   "label": "Datencenter",
-  "titre": "Datencenter",
   "bild": "fuhrpark__datencenter.webp",
   "voll": null,
   "hoehe": 1053
@@ -2504,7 +2254,6 @@
   "gruppe": "KOMMUNIKATION",
   "id": "msgs",
   "label": "Mitteilungen",
-  "titre": "Mitteilungen",
   "bild": "fuhrpark__msgs.webp",
   "voll": "fuhrpark__msgs__voll.webp",
   "hoehe": 4383
@@ -2514,7 +2263,6 @@
   "gruppe": "MEINE AUFGABEN",
   "id": "todos",
   "label": "Meine Aufgaben",
-  "titre": "Meine Aufgaben",
   "bild": "fuhrpark__todos.webp",
   "voll": "fuhrpark__todos__voll.webp",
   "hoehe": 1515
@@ -2524,7 +2272,6 @@
   "gruppe": "UNTERKUNFT & FAHRTEN",
   "id": "fahrgemeinschaft",
   "label": "Fahrgemeinschaft",
-  "titre": "Fahrgemeinschaft",
   "bild": "fuhrpark__fahrgemeinschaft.webp",
   "voll": null,
   "hoehe": 1053
@@ -2534,7 +2281,6 @@
   "gruppe": "FUHRPARK",
   "id": "fzliste",
   "label": "Fahrzeugliste",
-  "titre": "Fahrzeugliste",
   "bild": "fuhrpark__fzliste.webp",
   "voll": "fuhrpark__fzliste__voll.webp",
   "hoehe": 1214
@@ -2544,7 +2290,6 @@
   "gruppe": "FUHRPARK",
   "id": "fzzuord",
   "label": "Auto ↔ Mitarbeiter",
-  "titre": "Auto ↔ Mitarbeiter",
   "bild": "fuhrpark__fzzuord.webp",
   "voll": "fuhrpark__fzzuord__voll.webp",
   "hoehe": 1523
@@ -2554,7 +2299,6 @@
   "gruppe": "FUHRPARK",
   "id": "fzprotokoll",
   "label": "Übergabe-Protokolle",
-  "titre": "Übergabe-Protokolle",
   "bild": "fuhrpark__fzprotokoll.webp",
   "voll": null,
   "hoehe": 1053
@@ -2564,7 +2308,6 @@
   "gruppe": "FUHRPARK",
   "id": "fzpostfach",
   "label": "Fahrzeugpostfach",
-  "titre": "Fahrzeugpostfach",
   "bild": "fuhrpark__fzpostfach.webp",
   "voll": null,
   "hoehe": 1053
@@ -2574,7 +2317,6 @@
   "gruppe": "FUHRPARK",
   "id": "fzfuehrerschein",
   "label": "Führerscheine",
-  "titre": "Führerscheine",
   "bild": "fuhrpark__fzfuehrerschein.webp",
   "voll": null,
   "hoehe": 1053
@@ -2584,7 +2326,6 @@
   "gruppe": "FUHRPARK",
   "id": "fzadac",
   "label": "ADAC",
-  "titre": "ADAC",
   "bild": "fuhrpark__fzadac.webp",
   "voll": null,
   "hoehe": 1053
@@ -2594,7 +2335,6 @@
   "gruppe": "FUHRPARK",
   "id": "fzwartung",
   "label": "TÜV & Wartung",
-  "titre": "TÜV & Wartung",
   "bild": "fuhrpark__fzwartung.webp",
   "voll": null,
   "hoehe": 1053
@@ -2604,7 +2344,6 @@
   "gruppe": "FUHRPARK",
   "id": "fzereignis",
   "label": "Ereignisse",
-  "titre": "Ereignisse",
   "bild": "fuhrpark__fzereignis.webp",
   "voll": null,
   "hoehe": 1053
@@ -2614,7 +2353,6 @@
   "gruppe": "FUHRPARK",
   "id": "fzfahrten",
   "label": "Fahrten je Fahrzeug",
-  "titre": "Fahrten je Fahrzeug",
   "bild": "fuhrpark__fzfahrten.webp",
   "voll": "fuhrpark__fzfahrten__voll.webp",
   "hoehe": 1692
@@ -2624,7 +2362,6 @@
   "gruppe": "FUHRPARK",
   "id": "fzversicherung",
   "label": "Versicherung",
-  "titre": "Versicherung",
   "bild": "fuhrpark__fzversicherung.webp",
   "voll": null,
   "hoehe": 1053
@@ -2634,7 +2371,6 @@
   "gruppe": "FUHRPARK",
   "id": "fzkosten",
   "label": "Kfz-Kosten",
-  "titre": "Kfz-Kosten",
   "bild": "fuhrpark__fzkosten.webp",
   "voll": null,
   "hoehe": 1053
@@ -2644,7 +2380,6 @@
   "gruppe": "TEAM",
   "id": "konto",
   "label": "Mein Konto",
-  "titre": "Mein Konto",
   "bild": "fuhrpark__konto.webp",
   "voll": null,
   "hoehe": 1053
@@ -2654,7 +2389,6 @@
   "gruppe": "TEAM",
   "id": "showroom",
   "label": "Showroom",
-  "titre": "Showroom",
   "bild": "fuhrpark__showroom.webp",
   "voll": null,
   "hoehe": 1117
@@ -2664,7 +2398,6 @@
   "gruppe": "STEUERUNG",
   "id": "monat",
   "label": "Monat & Statistik",
-  "titre": "Monat & Statistik",
   "bild": "verwaltung__monat.webp",
   "voll": null,
   "hoehe": 1070
@@ -2674,7 +2407,6 @@
   "gruppe": "PLANUNG",
   "id": "plan",
   "label": "Wochenplan",
-  "titre": "Wochenplan",
   "bild": "verwaltung__plan.webp",
   "voll": "verwaltung__plan__voll.webp",
   "hoehe": 1282
@@ -2684,8 +2416,7 @@
   "gruppe": "PLANUNG",
   "id": "quartal",
   "label": "Wochen-Übersicht",
-  "titre": "Wochen-Übersicht",
-  "bild": "verwaltung__quartal.webp",
+  "bild": "lohn__quartal.webp",
   "voll": null,
   "hoehe": 1053
  },
@@ -2694,9 +2425,8 @@
   "gruppe": "PLANUNG",
   "id": "bilanz",
   "label": "Wochenbilanz",
-  "titre": "Wochenbilanz",
   "bild": "verwaltung__bilanz.webp",
-  "voll": "verwaltung__bilanz__voll.webp",
+  "voll": "fuhrpark__bilanz__voll.webp",
   "hoehe": 4223
  },
  {
@@ -2704,8 +2434,7 @@
   "gruppe": "PLANUNG",
   "id": "postfach",
   "label": "Baustellen-Postfach",
-  "titre": "Baustellen-Postfach",
-  "bild": "verwaltung__postfach.webp",
+  "bild": "lohn__postfach.webp",
   "voll": "verwaltung__postfach__voll.webp",
   "hoehe": 2760
  },
@@ -2714,7 +2443,6 @@
   "gruppe": "PLANUNG",
   "id": "datencenter",
   "label": "Datencenter",
-  "titre": "Datencenter",
   "bild": "verwaltung__datencenter.webp",
   "voll": null,
   "hoehe": 1053
@@ -2724,9 +2452,8 @@
   "gruppe": "KOMMUNIKATION",
   "id": "msgs",
   "label": "Mitteilungen",
-  "titre": "Mitteilungen",
-  "bild": "verwaltung__msgs.webp",
-  "voll": "verwaltung__msgs__voll.webp",
+  "bild": "fuhrpark__msgs.webp",
+  "voll": "fuhrpark__msgs__voll.webp",
   "hoehe": 4383
  },
  {
@@ -2734,9 +2461,8 @@
   "gruppe": "KOMMUNIKATION",
   "id": "antr",
   "label": "Anträge",
-  "titre": "Anträge",
   "bild": "verwaltung__antr.webp",
-  "voll": "verwaltung__antr__voll.webp",
+  "voll": "lohn__antr__voll.webp",
   "hoehe": 1931
  },
  {
@@ -2744,7 +2470,6 @@
   "gruppe": "KOMMUNIKATION",
   "id": "abwesenheiten",
   "label": "Abwesenheiten",
-  "titre": "Abwesenheiten",
   "bild": "verwaltung__abwesenheiten.webp",
   "voll": null,
   "hoehe": 1053
@@ -2754,7 +2479,6 @@
   "gruppe": "MEINE AUFGABEN",
   "id": "todos",
   "label": "Meine Aufgaben",
-  "titre": "Meine Aufgaben",
   "bild": "verwaltung__todos.webp",
   "voll": "verwaltung__todos__voll.webp",
   "hoehe": 1878
@@ -2764,7 +2488,6 @@
   "gruppe": "UNTERKUNFT & FAHRTEN",
   "id": "unterkunft",
   "label": "Unterkunft",
-  "titre": "Unterkunft",
   "bild": "verwaltung__unterkunft.webp",
   "voll": null,
   "hoehe": 1053
@@ -2774,7 +2497,6 @@
   "gruppe": "PERSONAL & KOSTEN",
   "id": "dokumente",
   "label": "Dokumente & Scheine",
-  "titre": "Dokumente & Scheine",
   "bild": "verwaltung__dokumente.webp",
   "voll": "verwaltung__dokumente__voll.webp",
   "hoehe": 2323
@@ -2784,7 +2506,6 @@
   "gruppe": "PERSONAL & KOSTEN",
   "id": "schulungen",
   "label": "Schulungen",
-  "titre": "Schulungen",
   "bild": "verwaltung__schulungen.webp",
   "voll": null,
   "hoehe": 1053
@@ -2794,7 +2515,6 @@
   "gruppe": "PERSONAL & KOSTEN",
   "id": "urlaubverw",
   "label": "Urlaub",
-  "titre": "Urlaub",
   "bild": "verwaltung__urlaubverw.webp",
   "voll": "verwaltung__urlaubverw__voll.webp",
   "hoehe": 1196
@@ -2804,7 +2524,6 @@
   "gruppe": "PERSONAL & KOSTEN",
   "id": "kosten",
   "label": "Kosten",
-  "titre": "Kosten",
   "bild": "verwaltung__kosten.webp",
   "voll": "verwaltung__kosten__voll.webp",
   "hoehe": 1441
@@ -2814,7 +2533,6 @@
   "gruppe": "PERSONAL & KOSTEN",
   "id": "psakleidung",
   "label": "PSA & Kleidung",
-  "titre": "PSA & Kleidung",
   "bild": "verwaltung__psakleidung.webp",
   "voll": null,
   "hoehe": 1078
@@ -2824,7 +2542,6 @@
   "gruppe": "PERSONAL & KOSTEN",
   "id": "medizinisch",
   "label": "Medizin. Unterlagen",
-  "titre": "Medizin. Unterlagen",
   "bild": "verwaltung__medizinisch.webp",
   "voll": null,
   "hoehe": 1053
@@ -2834,7 +2551,6 @@
   "gruppe": "VERWALTUNG",
   "id": "stamm",
   "label": "Stammdaten",
-  "titre": "Stammdaten",
   "bild": "verwaltung__stamm.webp",
   "voll": "verwaltung__stamm__voll.webp",
   "hoehe": 4975
@@ -2844,7 +2560,6 @@
   "gruppe": "TEAM",
   "id": "konto",
   "label": "Mein Konto",
-  "titre": "Mein Konto",
   "bild": "verwaltung__konto.webp",
   "voll": null,
   "hoehe": 1053
@@ -2854,7 +2569,6 @@
   "gruppe": "TEAM",
   "id": "showroom",
   "label": "Showroom",
-  "titre": "Showroom",
   "bild": "verwaltung__showroom.webp",
   "voll": null,
   "hoehe": 1117
@@ -2864,7 +2578,6 @@
   "gruppe": "STEUERUNG",
   "id": "monat",
   "label": "Monat & Statistik",
-  "titre": "Monat & Statistik",
   "bild": "material__monat.webp",
   "voll": null,
   "hoehe": 1070
@@ -2874,9 +2587,8 @@
   "gruppe": "PLANUNG",
   "id": "plan",
   "label": "Wochenplan",
-  "titre": "Wochenplan",
   "bild": "material__plan.webp",
-  "voll": "material__plan__voll.webp",
+  "voll": "lohn__plan__voll.webp",
   "hoehe": 1282
  },
  {
@@ -2884,8 +2596,7 @@
   "gruppe": "PLANUNG",
   "id": "quartal",
   "label": "Wochen-Übersicht",
-  "titre": "Wochen-Übersicht",
-  "bild": "material__quartal.webp",
+  "bild": "lohn__quartal.webp",
   "voll": null,
   "hoehe": 1053
  },
@@ -2894,9 +2605,8 @@
   "gruppe": "PLANUNG",
   "id": "bilanz",
   "label": "Wochenbilanz",
-  "titre": "Wochenbilanz",
-  "bild": "material__bilanz.webp",
-  "voll": "material__bilanz__voll.webp",
+  "bild": "fuhrpark__bilanz.webp",
+  "voll": "fuhrpark__bilanz__voll.webp",
   "hoehe": 4223
  },
  {
@@ -2904,8 +2614,7 @@
   "gruppe": "PLANUNG",
   "id": "postfach",
   "label": "Baustellen-Postfach",
-  "titre": "Baustellen-Postfach",
-  "bild": "material__postfach.webp",
+  "bild": "lohn__postfach.webp",
   "voll": "material__postfach__voll.webp",
   "hoehe": 2760
  },
@@ -2914,7 +2623,6 @@
   "gruppe": "PLANUNG",
   "id": "datencenter",
   "label": "Datencenter",
-  "titre": "Datencenter",
   "bild": "material__datencenter.webp",
   "voll": "material__datencenter__voll.webp",
   "hoehe": 1335
@@ -2924,7 +2632,6 @@
   "gruppe": "PLANUNG",
   "id": "material",
   "label": "Material",
-  "titre": "Material",
   "bild": "material__material.webp",
   "voll": "material__material__voll.webp",
   "hoehe": 3591
@@ -2934,7 +2641,6 @@
   "gruppe": "PLANUNG",
   "id": "matverfolgung",
   "label": "Material-QR",
-  "titre": "Material-QR",
   "bild": "material__matverfolgung.webp",
   "voll": "material__matverfolgung__voll.webp",
   "hoehe": 1759
@@ -2944,7 +2650,6 @@
   "gruppe": "KOMMUNIKATION",
   "id": "msgs",
   "label": "Mitteilungen",
-  "titre": "Mitteilungen",
   "bild": "material__msgs.webp",
   "voll": "material__msgs__voll.webp",
   "hoehe": 4374
@@ -2954,7 +2659,6 @@
   "gruppe": "MEINE AUFGABEN",
   "id": "todos",
   "label": "Meine Aufgaben",
-  "titre": "Meine Aufgaben",
   "bild": "material__todos.webp",
   "voll": "material__todos__voll.webp",
   "hoehe": 1446
@@ -2964,7 +2668,6 @@
   "gruppe": "TEAM",
   "id": "konto",
   "label": "Mein Konto",
-  "titre": "Mein Konto",
   "bild": "material__konto.webp",
   "voll": null,
   "hoehe": 1053
@@ -2974,8 +2677,7 @@
   "gruppe": "TEAM",
   "id": "showroom",
   "label": "Showroom",
-  "titre": "Showroom",
-  "bild": "material__showroom.webp",
+  "bild": "fuhrpark__showroom.webp",
   "voll": null,
   "hoehe": 1117
  },
@@ -2984,8 +2686,7 @@
   "gruppe": "STEUERUNG",
   "id": "monat",
   "label": "Monat & Statistik",
-  "titre": "Monat & Statistik",
-  "bild": "lnb__monat.webp",
+  "bild": "kraftstoff__monat.webp",
   "voll": null,
   "hoehe": 1070
  },
@@ -2994,7 +2695,6 @@
   "gruppe": "PLANUNG",
   "id": "plan",
   "label": "Wochenplan",
-  "titre": "Wochenplan",
   "bild": "lnb__plan.webp",
   "voll": "lnb__plan__voll.webp",
   "hoehe": 1282
@@ -3004,8 +2704,7 @@
   "gruppe": "PLANUNG",
   "id": "quartal",
   "label": "Wochen-Übersicht",
-  "titre": "Wochen-Übersicht",
-  "bild": "lnb__quartal.webp",
+  "bild": "kraftstoff__quartal.webp",
   "voll": null,
   "hoehe": 1053
  },
@@ -3014,9 +2713,8 @@
   "gruppe": "PLANUNG",
   "id": "bilanz",
   "label": "Wochenbilanz",
-  "titre": "Wochenbilanz",
   "bild": "lnb__bilanz.webp",
-  "voll": "lnb__bilanz__voll.webp",
+  "voll": "kraftstoff__bilanz__voll.webp",
   "hoehe": 4223
  },
  {
@@ -3024,7 +2722,6 @@
   "gruppe": "PLANUNG",
   "id": "postfach",
   "label": "Baustellen-Postfach",
-  "titre": "Baustellen-Postfach",
   "bild": "lnb__postfach.webp",
   "voll": "lnb__postfach__voll.webp",
   "hoehe": 3213
@@ -3034,7 +2731,6 @@
   "gruppe": "PLANUNG",
   "id": "datencenter",
   "label": "Datencenter",
-  "titre": "Datencenter",
   "bild": "lnb__datencenter.webp",
   "voll": "lnb__datencenter__voll.webp",
   "hoehe": 1335
@@ -3044,7 +2740,6 @@
   "gruppe": "PLANUNG",
   "id": "ln",
   "label": "Leistungsnachweise",
-  "titre": "Leistungsnachweise",
   "bild": "lnb__ln.webp",
   "voll": "lnb__ln__voll.webp",
   "hoehe": 3369
@@ -3054,7 +2749,6 @@
   "gruppe": "KOMMUNIKATION",
   "id": "msgs",
   "label": "Mitteilungen",
-  "titre": "Mitteilungen",
   "bild": "lnb__msgs.webp",
   "voll": "lnb__msgs__voll.webp",
   "hoehe": 4374
@@ -3064,7 +2758,6 @@
   "gruppe": "MEINE AUFGABEN",
   "id": "todos",
   "label": "Meine Aufgaben",
-  "titre": "Meine Aufgaben",
   "bild": "lnb__todos.webp",
   "voll": "lnb__todos__voll.webp",
   "hoehe": 2169
@@ -3074,7 +2767,6 @@
   "gruppe": "VERWALTUNG",
   "id": "speicher",
   "label": "Speicher",
-  "titre": "Speicher",
   "bild": "lnb__speicher.webp",
   "voll": null,
   "hoehe": 1053
@@ -3084,7 +2776,6 @@
   "gruppe": "TEAM",
   "id": "konto",
   "label": "Mein Konto",
-  "titre": "Mein Konto",
   "bild": "lnb__konto.webp",
   "voll": null,
   "hoehe": 1053
@@ -3094,7 +2785,6 @@
   "gruppe": "TEAM",
   "id": "showroom",
   "label": "Showroom",
-  "titre": "Showroom",
   "bild": "lnb__showroom.webp",
   "voll": null,
   "hoehe": 1117
@@ -3104,7 +2794,6 @@
   "gruppe": "MITARBEITER",
   "id": "plan",
   "label": "plan",
-  "titre": "Daniel Hebinger",
   "bild": "ma__plan.webp",
   "voll": "ma__plan__voll.webp",
   "hoehe": 2351
@@ -3114,7 +2803,6 @@
   "gruppe": "MITARBEITER",
   "id": "stunden",
   "label": "stunden",
-  "titre": "Daniel Hebinger",
   "bild": "ma__stunden.webp",
   "voll": "ma__stunden__voll.webp",
   "hoehe": 1194
@@ -3124,7 +2812,6 @@
   "gruppe": "MITARBEITER",
   "id": "chat",
   "label": "chat",
-  "titre": "Daniel Hebinger",
   "bild": "ma__chat.webp",
   "voll": "ma__chat__voll.webp",
   "hoehe": 1249
@@ -3134,7 +2821,6 @@
   "gruppe": "MITARBEITER",
   "id": "material",
   "label": "material",
-  "titre": "Daniel Hebinger",
   "bild": "ma__material.webp",
   "voll": "ma__material__voll.webp",
   "hoehe": 1446
@@ -3144,7 +2830,6 @@
   "gruppe": "MITARBEITER",
   "id": "antr",
   "label": "antr",
-  "titre": "Daniel Hebinger",
   "bild": "ma__antr.webp",
   "voll": null,
   "hoehe": 1053
@@ -3154,7 +2839,6 @@
   "gruppe": "MITARBEITER",
   "id": "profil",
   "label": "profil",
-  "titre": "Daniel Hebinger",
   "bild": "ma__profil.webp",
   "voll": "ma__profil__voll.webp",
   "hoehe": 3324

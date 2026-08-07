@@ -10,8 +10,8 @@ export const META = {
   app: "2.0",
   branche: "v2-socle",
   commit: "a30ee46",
-  stand: "August 2026",
-  standLang: "7. August 2026",
+  stand: "août 2026",
+  standLang: "7 août 2026",
 };
 
 const esc = (s) => String(s == null ? "" : s)
@@ -70,8 +70,8 @@ export function tuiles(arr) {
 }
 
 export function tableau(entetes, lignes) {
-  return `<table><thead><tr>${entetes.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead>
-<tbody>${lignes.map((l) => `<tr>${l.map((c) => `<td>${t(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+  return `<div class="tw"><table><thead><tr>${entetes.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead>
+<tbody>${lignes.map((l) => `<tr>${l.map((c) => `<td>${t(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
 }
 
 /** Chaîne de conséquences : Schicht storniert → Bestätigung → Kraftstoff … */
@@ -108,7 +108,7 @@ export function journee(arr) {
 
 export function veux(arr) {
   return `<div class="veux">${arr.map((v) =>
-    `<a href="${esc(v.href || "#")}">${t(v.q)}<span>${esc(v.ou)}</span></a>`).join("")}</div>`;
+    `<a href="${esc(v.href || "#")}"><span class="q">${t(v.q)}</span><span>${esc(v.ou)}</span></a>`).join("")}</div>`;
 }
 
 export function voisins(arr) {
@@ -126,44 +126,60 @@ export function grille(n, elements) {
 
 /** Couverture d'un guide. */
 export function cover(x) {
-  return `<header class="cover">
+  return `<header class="cover"><div class="cover-in">
   <div class="cover-marque">
     <img src="bilder/logo.png" alt="Josan-Bahnbetrieb">
     <span><b>JOSAN</b><i>COCKPIT</i></span>
   </div>
   <span class="cover-academy">${esc(x.kicker || "Josan Cockpit Academy")}</span>
   <h1>${x.h1}</h1>
+  <div class="cover-rule"></div>
   ${x.claim ? `<p class="claim">${esc(x.claim)}</p>` : ""}
   <p class="sous">${esc(x.sous)}</p>
   <div class="cover-meta">
-    <div><span>Handbuch</span><b>Version ${META.handbuch}</b></div>
+    <div><span>Manuel</span><b>Version ${META.handbuch}</b></div>
     <div><span>Application</span><b>Version ${META.app}</b></div>
-    <div><span>Stand</span><b>${META.standLang}</b></div>
+    <div><span>Mise à jour</span><b>${META.standLang}</b></div>
     <div><span>Référence</span><b>${META.branche} · ${META.commit}</b></div>
   </div>
   ${x.bild ? `<div class="cover-shot"><img src="bilder/${x.bild}.webp" alt="${esc(x.sous)}"></div>` : ""}
-</header>`;
+</div></header>`;
 }
 
-export function page({ titre, cover: cov, corps, pied }) {
+/** Barre de navigation commune à toutes les pages. */
+export function topnav(actif) {
+  const l = (href, txt, cle) => `<a href="${href}"${actif === cle ? ' class="on"' : ""}>${txt}</a>`;
+  return `<nav class="topnav"><div class="topnav-in">
+    <a class="marque" href="index.html">JOSAN ACADEMY</a>
+    ${l("index.html", "Tous les guides", "index")}
+    ${l("guide-general.html", "Guide général", "general")}
+    ${l("workflows.html", "Workflows transversaux", "wf")}
+  </div></nav>`;
+}
+
+export function page({ titre, description, cover: cov, corps, pied, actif }) {
   return `<!doctype html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF8F4">
+<meta name="description" content="${esc(description || titre)}">
 <title>${esc(titre)}</title>
+<link rel="icon" href="bilder/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="academy.css">
 </head>
 <body>
+${topnav(actif)}
 ${cov || ""}
 <main class="page">
 ${corps}
 <footer class="pied">
   <span>JOSAN Cockpit Academy · ${esc(pied || titre)}</span>
-  <span>Handbuch ${META.handbuch} · App ${META.app} · ${esc(META.stand)}</span>
+  <span>Manuel ${META.handbuch} · Application ${META.app} · ${esc(META.stand)}</span>
 </footer>
 </main>
 </body>

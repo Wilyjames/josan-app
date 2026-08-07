@@ -4,7 +4,7 @@
 // ============================================================
 
 export function TRANSVERSAL(G) {
-  const { page, cover, sec, shot, tuiles, tableau, chaine, carte, grille, p, lead, pts, bq, att, ok, info, nav } = G;
+  const { page, cover, sec, shot, tuiles, tableau, chaine, carte, grille, p, lead, pts, bq, att, ok, info } = G;
   const B = [];
 
   B.push(sec(1, "Pourquoi ce document existe", "l'app est une chaîne, pas un classeur",
@@ -154,7 +154,7 @@ export function TRANSVERSAL(G) {
 
   return page({
     titre: "JOSAN Cockpit Academy — Workflows transversaux",
-    cover: nav("wf") + cover({
+    cover: cover({
       h1: `Workflows <em>transversaux</em>`,
       claim: "Ce que votre geste déclenche ailleurs.",
       sous: "Les onze chaînes qui relient les douze profils, la carte des notifications et les cinq verrous de l'application.",
@@ -163,5 +163,6 @@ export function TRANSVERSAL(G) {
     }),
     corps: B.join("\n"),
     pied: "Workflows transversaux",
+    actif: "wf",
   });
 }

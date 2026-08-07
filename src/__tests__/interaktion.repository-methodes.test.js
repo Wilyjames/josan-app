@@ -78,7 +78,10 @@ describe("aucune méthode de repository n'est appelée dans le vide", () => {
     }
     expect([...new Set(fantomes)],
       "ces appels lèvent à l'exécution et se transforment en liste vide").toEqual([]);
-  });
+    // Ce banc relit TOUT le code source : sous charge (suite complète, 197
+    // fichiers en parallèle) il dépassait les 5 s par défaut et échouait au
+    // hasard. Un banc qui clignote finit par masquer un vrai défaut.
+  }, 30000);
 
   it("le cas nommé : le Lohn lit bien les Anträge (n°114)", () => {
     const tab = TOUS.find(({ f }) => f.endsWith("LohnabzuegeTab.jsx"));

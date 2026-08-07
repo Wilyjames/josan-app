@@ -10,6 +10,8 @@ import { notificationsRepository } from "../notifications/repository.js";
 import { queryClient } from "../../data/queryClient.js";
 import { clean } from "../../lib/format.js";
 import { antragFehler, puenktlichkeit, abzugFaelligkeit } from "./logic.js";
+// §7 — les quatre interdits du Vorschuss, et le chemin autorisé des statuts.
+import { vorschussAbzugFehler, antragUebergangFehler } from "./timeline.js";
 import { notationRepository } from "../notation/repository.js";
 import { logEreignis } from "../../lib/verlauf.js";
 
@@ -92,10 +94,17 @@ const kv = {
   },
 
   /** Côté Dispo : traiter (genehmigt/abgelehnt + documentation). */
-  async antragBearbeiten({ id, status, notiz, bearbeitetVon }) {
+  async antragBearbeiten({ id, status, notiz, bearbeitetVon, darfEntscheiden = true }) {
     const S = norm(await sGet(SONSTIGE_KEY, null));
     const a = S.antraege.find((x) => x.id === id);
     if (!a) throw new Error("Antrag nicht gefunden");
+    // §7 — le chemin autorisé est tenu ICI aussi : l'écran peut se tromper
+    // de bouton, le magasin ne doit pas suivre. « Rückfrage » exige une
+    // question écrite — sinon le demandeur reçoit une attente sans objet.
+    const wegFehler = antragUebergangFehler(a.status, status, { darfEntscheiden });
+    if (wegFehler) throw new Error(wegFehler);
+    if (status === "rueckfrage" && !clean(notiz))
+      throw new Error("Eine Rückfrage braucht eine Frage — bitte die Notiz ausfüllen");
     const jetztIso = jetzt();
     const neu = { ...a, status, bearbeitungNotiz: clean(notiz) || null,
       bearbeitetVon: bearbeitetVon || null, updatedAt: jetztIso };
@@ -121,6 +130,14 @@ const kv = {
           + (neu.bearbeitetVon ? ` (${neu.bearbeitetVon})` : ""),
         ziel: { tab: "antr" } });
     }
+    // §7 — une RÜCKFRAGE attend le Mitarbeiter : sans notification, il ne
+    // sait pas qu'on lui a posé une question et l'Antrag dort pour rien.
+    if (neu.mitarbeiterId && status === "rueckfrage")
+      await melde({ an: "ma:" + neu.mitarbeiterId, typ: "antrag_rueckfrage", prioritaet: "wichtig",
+        id: "antrag-rueckfrage:" + neu.id,
+        titel: "Rückfrage zu deinem Antrag",
+        text: neu.bearbeitungNotiz || "Bitte melde dich — es fehlt eine Angabe.",
+        ziel: { tab: "antr" } });
     // n°114 : un Vorschuss GENEHMIGT re-sonne chez le Lohn — à déduire.
     if (neu.typ === "vorschuss" && status === "genehmigt")
       await melde({ an: "dispo:lohn", typ: "vorschuss_genehmigt", prioritaet: "wichtig",
@@ -135,28 +152,48 @@ const kv = {
   /** n°115 : LA COUPE AU SALAIRE DU 15 — le geste du Lohn-Managers.
    *  Seul un Vorschuss GENEHMIGT peut être coupé ; l'acte est tracé et
    *  le Mitarbeiter en est informé (il verra le montant en moins). */
-  async vorschussAbziehen({ id, abgezogenVon, monat = null }) {
+  /**
+   * §7 (Konzept Optimierung 08.08) — LES QUATRE INTERDITS DU VORSCHUSS.
+   * « JAMAIS : déduction sans approbation, double, mauvaise période,
+   * modification silencieuse du montant. » Ils vivent ICI et non dans
+   * l'écran : un garde-fou sur l'argent ne doit pas pouvoir être
+   * contourné en appelant le repository autrement.
+   */
+  async vorschussAbziehen({ id, abgezogenVon, monat = null, betrag = null,
+    aenderungsGrund = "" }) {
     const S = norm(await sGet(SONSTIGE_KEY, null));
     const a = S.antraege.find((x) => x.id === id);
     if (!a) throw new Error("Antrag nicht gefunden");
-    if (a.typ !== "vorschuss") throw new Error("Nur ein Vorschuss wird vom Lohn abgezogen.");
-    if (a.status !== "genehmigt")
-      throw new Error(`Nur ein genehmigter Vorschuss kann abgezogen werden (Status: ${a.status}).`);
     const jetztIso = jetzt();
     const faellig = a.abzugFaellig || abzugFaelligkeit(a.entschiedenAm || a.updatedAt || a.createdAt);
+    // Le mois de paie visé : celui demandé, sinon l'échéance de ce Vorschuss.
+    const lohnMonat = String(monat || faellig || jetztIso).slice(0, 7);
+    // L'historique des coupes déjà faites — c'est lui qui interdit la seconde.
+    const schonAbgezogen = S.antraege
+      .filter((x) => x && x.typ === "vorschuss" && x.status === "abgezogen")
+      .map((x) => ({ antragId: x.id, monat: x.abzugMonat || "", betrag: +x.betrag || 0 }));
+    const verboten = vorschussAbzugFehler({ antrag: { ...a, abzugFaellig: faellig },
+      monat: lohnMonat, schonAbgezogen, betragJetzt: betrag, aenderungsGrund });
+    if (verboten) throw new Error(verboten);
+    // Le montant réellement coupé : celui demandé s'il a été justifié,
+    // sinon celui qui a été accordé. Jamais une valeur silencieuse.
+    const abzugBetrag = betrag == null ? (+a.betrag || 0) : (+betrag || 0);
     const neu = { ...a, status: "abgezogen", abgezogenAm: jetztIso,
-      abgezogenVon: abgezogenVon || null, abzugMonat: monat || (faellig || jetztIso).slice(0, 7),
+      abgezogenVon: abgezogenVon || null, abzugMonat: lohnMonat,
+      abzugBetrag, abzugGrund: clean(aenderungsGrund) || null,
       abzugFaellig: faellig, updatedAt: jetztIso };
     await sSet(SONSTIGE_KEY, { ...S, antraege: S.antraege.map((x) => x.id === id ? neu : x) });
     await spure({ aktion: "vorschuss_abgezogen", akteur: abgezogenVon || null,
       vorher: "genehmigt", nachher: "abgezogen",
-      grund: `Vom Lohn abgezogen (Gehalt ${neu.abzugMonat}-15)`,
-      ref: { antragId: id, typ: "vorschuss", name: a.name, betrag: a.betrag } });
+      grund: `Vom Lohn abgezogen (Gehalt ${neu.abzugMonat}-15)`
+        + (clean(aenderungsGrund) ? ` — ${clean(aenderungsGrund)}` : ""),
+      ref: { antragId: id, typ: "vorschuss", name: a.name,
+        betrag: a.betrag, abgezogen: abzugBetrag } });
     if (neu.mitarbeiterId)
       await melde({ an: "ma:" + neu.mitarbeiterId, typ: "vorschuss_abgezogen", prioritaet: "info",
         id: "vorschuss-abzug:" + neu.id,
         titel: "Vorschuss vom Lohn abgezogen",
-        text: `${neu.betrag != null ? neu.betrag + " € " : ""}wurde mit dem Gehalt am 15. verrechnet.`,
+        text: `${abzugBetrag} € wurde mit dem Gehalt am 15. verrechnet.`,
         ziel: { tab: "antr" } });
     return neu;
   },

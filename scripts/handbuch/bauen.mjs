@@ -23,13 +23,6 @@ mkdirSync(OUT, { recursive: true });
 const logoSrc = resolve(ICI, "../../public/logo.png");
 if (existsSync(logoSrc)) copyFileSync(logoSrc, resolve(OUT, "bilder/logo.png"));
 
-const nav = (actif) => `<nav class="no-print" style="background:#0C1826;padding:9px 0;margin-bottom:0">
-  <div style="max-width:186mm;margin:0 auto;display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:9pt">
-    <a href="index.html" style="color:#D4BC85;border:none;font-weight:900;letter-spacing:2px">JOSAN ACADEMY</a>
-    <a href="guide-general.html" style="color:${actif === "general" ? "#fff" : "#8A97A6"};border:none;font-weight:700">Guide général</a>
-    <a href="workflows.html" style="color:${actif === "wf" ? "#fff" : "#8A97A6"};border:none;font-weight:700">Workflows transversaux</a>
-    <a href="index.html" style="color:#8A97A6;border:none;font-weight:700">Tous les guides</a>
-  </div></nav>`;
 
 /* ============================================================
    UN GUIDE COMPLET DE PROFIL
@@ -60,6 +53,7 @@ function guide(x) {
   // — navigation
   B.push(sec(4, "Votre menu", "ce qui s'ouvre et pourquoi",
     p(x.navTxt || "Le menu de gauche ne montre que ce que votre profil a le droit de voir. Un écran absent n'est pas caché par erreur : il appartient à un autre service.") +
+    (x.fenster === false ? "" : shot(`${x.rolle}__fenster`, "La fenêtre entière : le menu à gauche, le contenu à droite.")) +
     x.navigation.map((g) => `<h4>${g.grp}</h4>` + tableau(["Écran", "À quoi il sert"], g.vues.map((v) => [`**${v.label}**`, v.txt]))).join("")));
 
   // — journée type
@@ -75,7 +69,7 @@ function guide(x) {
       (b.status && b.status.length ? `<h4>Ce que veulent dire les statuts</h4>${tableau(["Statut", "Signification"], b.status)}` : "") +
       (b.danach && b.danach.length ? bq("Et après ? ce que l'app enchaîne toute seule", pts(b.danach)) : "") +
       (b.att ? att("Attention", p(b.att)) : "")
-    ).join('<div style="height:9mm"></div>')));
+    ).join("")));
 
   // — procédures
   B.push(sec(7, "Les procédures, pas à pas", `${x.procedures.length} gestes du quotidien`,
@@ -125,8 +119,9 @@ function guide(x) {
 
   return page({
     titre: `JOSAN Cockpit Academy — ${x.titel}`,
-    cover: nav() + cover({
-      h1: x.h1 || `Benutzer-<em>handbuch</em>`,
+    description: x.mission,
+    cover: cover({
+      h1: x.h1 || `Manuel <em>d'utilisation</em>`,
       claim: `${x.titel} — ${x.claim}`,
       sous: x.mission,
       bild: x.cockpit.bild,
@@ -157,8 +152,9 @@ function quickstart(x) {
   B.push(`<p class="muted">Guide complet : <a href="${x.id}.html">${x.titel} — Benutzerhandbuch</a> · Guide général : <a href="guide-general.html">navigation, cloche, recherche, Verlauf</a>.</p>`);
   return page({
     titre: `Quick Start — ${x.titel}`,
-    cover: nav() + cover({
-      h1: `Quick <em>Start</em>`,
+    description: `Une page pour commencer : ${x.titel}.`,
+    cover: cover({
+      h1: `Prise en <em>main</em>`,
       claim: `${x.titel} — ${x.claim}`,
       sous: q.sous || "Une page pour commencer aujourd'hui, sans formation orale.",
       kicker: "Josan Cockpit Academy · Quick Start",
@@ -235,6 +231,7 @@ function portail() {
     }),
     corps,
     pied: "Portail de la collection",
+    actif: "index",
   });
 }
 
@@ -245,8 +242,8 @@ let n = 0;
 const ecrire = (f, html) => { writeFileSync(resolve(OUT, f), html, "utf8"); n++; console.log("  ·", f); };
 
 ecrire("index.html", portail());
-ecrire("guide-general.html", GUIDE_GENERAL({ page, cover, sec, shot, tuiles, tableau, chaine, journee, carte, grille, p, lead, pts, check, bq, att, ok, info, veux, nav, proc, suite }));
-ecrire("workflows.html", TRANSVERSAL({ page, cover, sec, shot, tuiles, tableau, chaine, carte, grille, p, lead, pts, bq, att, ok, info, nav }));
+ecrire("guide-general.html", GUIDE_GENERAL({ page, cover, sec, shot, tuiles, tableau, chaine, journee, carte, grille, p, lead, pts, check, bq, att, ok, info, veux, proc, suite }));
+ecrire("workflows.html", TRANSVERSAL({ page, cover, sec, shot, tuiles, tableau, chaine, carte, grille, p, lead, pts, bq, att, ok, info }));
 for (const x of PROFILE) {
   ecrire(`${x.id}.html`, guide(x));
   ecrire(`${x.id}-quickstart.html`, quickstart(x));

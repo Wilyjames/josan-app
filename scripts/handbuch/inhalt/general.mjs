@@ -3,7 +3,7 @@
 // ============================================================
 
 export function GUIDE_GENERAL(G) {
-  const { page, cover, sec, shot, tuiles, tableau, chaine, carte, grille, p, lead, pts, check, bq, att, ok, info, veux, nav } = G;
+  const { page, cover, sec, shot, tuiles, tableau, chaine, carte, grille, p, lead, pts, check, bq, att, ok, info, veux } = G;
   const B = [];
 
   B.push(sec(1, "Je veux…", "l'index par intention", veux([
@@ -47,7 +47,7 @@ export function GUIDE_GENERAL(G) {
 
   B.push(sec(4, "L'architecture de l'écran", "deux mises en page, une seule logique",
     p("Les profils de la **Disposition** (tous sauf le Mitarbeiter) travaillent sur un écran large : menu à gauche, bandeau en haut, contenu au centre. Le **Mitarbeiter** travaille sur un écran de téléphone : en-tête en haut, six onglets en bas.") +
-    shot("master__cockpit", "L'écran type d'un profil Disposition — ici l'Administrator.", [
+    shot("master__fenster", "L'écran type d'un profil Disposition — ici l'Administrator.", [
       { x: 7, y: 8, titre: "La marque", txt: "un clic ne fait rien : ce n'est pas un bouton, c'est un repère.", sombre: true },
       { x: 7, y: 40, titre: "Le menu", txt: "regroupé par domaines. Un seul groupe reste ouvert à la fois, pour que la liste ne devienne jamais un mur.", sombre: true },
       { x: 30, y: 4, titre: "Le titre de l'écran", txt: "toujours le nom exact de l'entrée de menu que vous avez ouverte." },
@@ -162,7 +162,7 @@ export function GUIDE_GENERAL(G) {
 
   return page({
     titre: "JOSAN Cockpit Academy — Guide général",
-    cover: nav("general") + cover({
+    cover: cover({
       h1: `Guide <em>général</em>`,
       claim: "Comprendre. Naviguer. Ne rien perdre.",
       sous: "La philosophie de l'application, la navigation, la cloche, la recherche, les tâches, le Datencenter, le Verlauf et la sécurité — valable pour tous les profils.",
@@ -171,5 +171,6 @@ export function GUIDE_GENERAL(G) {
     }),
     corps: B.join("\n"),
     pied: "Guide général",
+    actif: "general",
   });
 }
