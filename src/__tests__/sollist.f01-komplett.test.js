@@ -14,17 +14,15 @@ import { MEM, setDemo } from "../lib/storage.js";
 import { setBestaetigungsTor, weekEinsaetze } from "../lib/woche.js";
 import { radiographie, bauWoche, MONTAG, SD } from "./_radiographie.js";
 import { _resetDemo } from "../modules/notifications/repository.js";
-import { qualifikationFuer, SCHEIN_GEWICHT, kandidatScore,
-  freieKandidaten } from "../lib/planungsAssistent.js";
+import { qualifikationFuer, SCHEIN_GEWICHT } from "../lib/planungsAssistent.js";
 import { maPlanbar } from "../modules/verwaltung/logic.js";
 import { fahrzeugEinsatzFehler, freiePlaetze, ueberbelegt, sitzplaetze,
   FG_STATUS } from "../modules/fahrgemeinschaft/logic.js";
 import { fahrzeugNutzungssperre, fahrzeugFuerMitarbeiterAm,
   listeFuerAnfrage } from "../modules/fuhrpark/logic.js";
-import { auslastungAm, kostenJeKopf, unterkunftFuerBaustelle,
-  UNTERKUNFT_STATUS } from "../modules/unterkunft/logic.js";
-import { bestandsLage, wiederverwendung, lageVon } from "../modules/material/bestandslage.js";
-import { budgetStand, gehoertZuProjekt } from "../modules/projekte/logic.js";
+import { auslastungAm, kostenJeKopf } from "../modules/unterkunft/logic.js";
+import { wiederverwendung, lageVon } from "../modules/material/bestandslage.js";
+import { budgetStand } from "../modules/projekte/logic.js";
 import { doppelVerdacht } from "../modules/statistik/wirtschaft.js";
 import { rechnungAbgleich } from "../modules/ln/rechnung.js";
 

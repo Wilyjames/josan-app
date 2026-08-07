@@ -6,8 +6,8 @@
 //  au milieu d'un envoi.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { bauWoche, radiographie, rechte, MONTAG } from "./_radiographie.js";
-import { LANGS, tt, ttFor, setActiveLang, activeLocale } from "../i18n.js";
+import { bauWoche, radiographie, rechte } from "./_radiographie.js";
+import { LANGS, ttFor, setActiveLang, activeLocale } from "../i18n.js";
 import AUTO from "../i18n.auto.js";
 import { scanArtikel, scanArtikelId, qrEinheiten, matArtikelCode,
   artikelStand, offeneRueckgabeMenge } from "../modules/material/logic.js";
