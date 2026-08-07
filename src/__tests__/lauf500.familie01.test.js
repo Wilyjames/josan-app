@@ -21,7 +21,6 @@ import { describe, it, expect, beforeEach } from "vitest";
 import { MEM, setDemo } from "../lib/storage.js";
 import { emptyBlock, weekEinsaetze, setBestaetigungsTor } from "../lib/woche.js";
 import { schichtBereitschaft } from "../lib/bereitschaft.js";
-import { nichtPlanbar } from "../modules/verwaltung/logic.js";
 import { fahrzeugNutzungssperre } from "../modules/fuhrpark/logic.js";
 import { notificationsRepository, _resetDemo } from "../modules/notifications/repository.js";
 import { bestaetigungRepository } from "../modules/bestaetigung/repository.js";

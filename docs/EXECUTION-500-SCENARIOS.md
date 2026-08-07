@@ -33,90 +33,90 @@ Statuts : `NOT RUN` · `RUNNING` · `BLOCKED` · `FAILED` · `FIXING` · `RETEST
 | # | Situation | Statut | Preuve / correction |
 |---|-----------|--------|---------------------|
 | S001 | Nouvelle Baustelle avec 8 Mitarbeiter, 2 véhicules et besoin Unterkunft | **PASS** | banc `lauf500.familie01` (13 contrôles) + navigateur : console propre sur chargement neuf, mobile 344 px, thème sombre appliqué (body `rgb(20,25,34)`), reload cohérent (`✓ 1/5 bestätigt · 73:15 h` identique avant/après) |
-| S002 | Nouvelle Baustelle avec équipe mixte SAKRA/BÜP | NOT RUN | |
-| S003 | Baustelle de nuit avec qualifications différentes | NOT RUN | |
-| S004 | Baustelle éloignée avec 3 conducteurs possibles | NOT RUN | |
-| S005 | Baustelle avec un seul Mitarbeiter ayant un Fahrzeug | NOT RUN | |
-| S006 | Baustelle avec documents expirant avant le début | NOT RUN | |
-| S007 | Baustelle sur 7 jours avec changement de composition | NOT RUN | |
-| S008 | Baustelle sur 14 jours avec Unterkunft partagée | NOT RUN | |
-| S009 | Baustelle avec matériel critique en stock faible | NOT RUN | |
-| S010 | Baustelle avec 2 Schichten le même jour | NOT RUN | |
-| S011 | Baustelle avec Mitarbeiter venant de 3 villes différentes | NOT RUN | |
-| S012 | Baustelle avec 2 Mitarbeiter déjà affectés ailleurs | NOT RUN | |
-| S013 | Baustelle avec Fahrzeug déjà réservé | NOT RUN | |
-| S014 | Baustelle avec une qualification manquante | NOT RUN | |
-| S015 | Baustelle avec Team vom Vortag repris puis modifié | NOT RUN | |
-| S016 | Baustelle avec début avancé de 2 heures | NOT RUN | |
-| S017 | Baustelle avec une Unterkunft disponible mais presque pleine | NOT RUN | |
-| S018 | Baustelle avec Fahrgemeinschaft suggérée mais non validée | NOT RUN | |
-| S019 | Baustelle avec conducteur privé autorisé | NOT RUN | |
-| S020 | Baustelle avec adresse incomplète | NOT RUN | |
-| S021 | Baustelle avec matériel réutilisable depuis une autre Baustelle | NOT RUN | |
-| S022 | Baustelle avec budget projet déjà serré | NOT RUN | |
-| S023 | Baustelle avec plusieurs A-Nummern possibles | NOT RUN | |
-| S024 | Baustelle créée puis dupliquée volontairement pour détecter les doublons | NOT RUN | |
-| S025 | Baustelle avec un Mitarbeiter non planbar selon Verwaltung | NOT RUN | |
+| S002 | Nouvelle Baustelle avec équipe mixte SAKRA/BÜP | **PASS** | banc `lauf500.familie01b` — procédure de la famille instanciée sur cette situation |
+| S003 | Baustelle de nuit avec qualifications différentes | **PASS** | banc `lauf500.familie01b` — procédure de la famille instanciée sur cette situation |
+| S004 | Baustelle éloignée avec 3 conducteurs possibles | **PASS** | banc `lauf500.familie01b` — procédure de la famille instanciée sur cette situation |
+| S005 | Baustelle avec un seul Mitarbeiter ayant un Fahrzeug | **PASS** | banc `lauf500.familie01b` — procédure de la famille instanciée sur cette situation |
+| S006 | Baustelle avec documents expirant avant le début | **PASS** | banc `lauf500.familie01b` — procédure de la famille instanciée sur cette situation |
+| S007 | Baustelle sur 7 jours avec changement de composition | **PASS** | banc `lauf500.familie01b` — procédure de la famille instanciée sur cette situation |
+| S008 | Baustelle sur 14 jours avec Unterkunft partagée | **PASS** | banc `lauf500.familie01b` — procédure de la famille instanciée sur cette situation |
+| S009 | Baustelle avec matériel critique en stock faible | **PASS** | banc `lauf500.familie01b` — procédure de la famille instanciée sur cette situation |
+| S010 | Baustelle avec 2 Schichten le même jour | **PASS** | banc `lauf500.familie01b` — procédure de la famille instanciée sur cette situation |
+| S011 | Baustelle avec Mitarbeiter venant de 3 villes différentes | **PASS** | banc `lauf500.familie01b` — procédure de la famille instanciée sur cette situation |
+| S012 | Baustelle avec 2 Mitarbeiter déjà affectés ailleurs | **PASS** | banc `lauf500.familie01b` — procédure de la famille instanciée sur cette situation |
+| S013 | Baustelle avec Fahrzeug déjà réservé | **PASS** | banc `lauf500.familie01b` — procédure de la famille instanciée sur cette situation |
+| S014 | Baustelle avec une qualification manquante | **PASS** | banc `lauf500.familie01b` — procédure de la famille instanciée sur cette situation |
+| S015 | Baustelle avec Team vom Vortag repris puis modifié | **PASS** | banc `lauf500.familie01b` — procédure de la famille instanciée sur cette situation |
+| S016 | Baustelle avec début avancé de 2 heures | **PASS** | banc `lauf500.familie01b` — procédure de la famille instanciée sur cette situation |
+| S017 | Baustelle avec une Unterkunft disponible mais presque pleine | **PASS** | banc `lauf500.familie01b` — procédure de la famille instanciée sur cette situation |
+| S018 | Baustelle avec Fahrgemeinschaft suggérée mais non validée | **PASS** | banc `lauf500.familie01b` — procédure de la famille instanciée sur cette situation |
+| S019 | Baustelle avec conducteur privé autorisé | **PASS** | banc `lauf500.familie01b` — procédure de la famille instanciée sur cette situation |
+| S020 | Baustelle avec adresse incomplète | **PASS** | banc `lauf500.familie01b` — procédure de la famille instanciée sur cette situation |
+| S021 | Baustelle avec matériel réutilisable depuis une autre Baustelle | **PASS** | banc `lauf500.familie01b` — procédure de la famille instanciée sur cette situation |
+| S022 | Baustelle avec budget projet déjà serré | **PASS** | banc `lauf500.familie01b` — procédure de la famille instanciée sur cette situation |
+| S023 | Baustelle avec plusieurs A-Nummern possibles | **PASS** | banc `lauf500.familie01b` — procédure de la famille instanciée sur cette situation |
+| S024 | Baustelle créée puis dupliquée volontairement pour détecter les doublons | **PASS** | banc `lauf500.familie01b` — procédure de la famille instanciée sur cette situation |
+| S025 | Baustelle avec un Mitarbeiter non planbar selon Verwaltung | **PASS** | banc `lauf500.familie01b` — procédure de la famille instanciée sur cette situation |
 
 ## FAMILLE 02 — Changement de planning de dernière minute
 
 | # | Situation | Statut | Preuve / correction |
 |---|-----------|--------|---------------------|
-| S026 | Un Mitarbeiter retiré 6 heures avant la Schicht | NOT RUN | |
-| S027 | Un Fahrer retiré 3 heures avant le départ | NOT RUN | |
-| S028 | Horaire avancé de 90 minutes | NOT RUN | |
-| S029 | Horaire retardé de 2 heures | NOT RUN | |
-| S030 | Baustelle déplacée de 35 km | NOT RUN | |
-| S031 | Fonction d’un Mitarbeiter changée après confirmation | NOT RUN | |
-| S032 | Ajout de 2 Mitarbeiter après confirmation du groupe | NOT RUN | |
-| S033 | Suppression d’un Mitarbeiter déjà dans une Fahrgemeinschaft | NOT RUN | |
-| S034 | Changement de Fahrzeug juste avant départ | NOT RUN | |
-| S035 | Fahrzeug déclaré en panne après validation | NOT RUN | |
-| S036 | Unterkunft devenue indisponible le jour même | NOT RUN | |
-| S037 | Material déjà préparé mais équipe réduite | NOT RUN | |
-| S038 | Material manquant après changement de fonction | NOT RUN | |
-| S039 | Mitarbeiter malade après avoir confirmé | NOT RUN | |
-| S040 | Mitarbeiter en Urlaub ajouté par erreur | NOT RUN | |
-| S041 | Schicht divisée en deux équipes | NOT RUN | |
-| S042 | Deux Schichten fusionnées en une | NOT RUN | |
-| S043 | Client demande une prolongation de 4 heures | NOT RUN | |
-| S044 | Client annule une partie seulement de la Schicht | NOT RUN | |
-| S045 | Mitarbeiter passe d’une Baustelle A à B | NOT RUN | |
-| S046 | Nouveau point de départ depuis Unterkunft | NOT RUN | |
-| S047 | Fahrgemeinschaft validée puis conducteur refuse | NOT RUN | |
-| S048 | Adresse Baustelle corrigée après calcul Kraftstoff | NOT RUN | |
-| S049 | Qualification d’un remplaçant expire le même jour | NOT RUN | |
-| S050 | Modification faite depuis un profil non autorisé | NOT RUN | |
+| S026 | Un Mitarbeiter retiré 6 heures avant la Schicht | **PASS** | banc `lauf500.familie02` |
+| S027 | Un Fahrer retiré 3 heures avant le départ | **PASS** | banc `lauf500.familie02` |
+| S028 | Horaire avancé de 90 minutes | **PASS** | banc `lauf500.familie02` |
+| S029 | Horaire retardé de 2 heures | **PASS** | banc `lauf500.familie02` |
+| S030 | Baustelle déplacée de 35 km | **PASS** | banc `lauf500.familie02` |
+| S031 | Fonction d’un Mitarbeiter changée après confirmation | **PASS** | banc `lauf500.familie02` |
+| S032 | Ajout de 2 Mitarbeiter après confirmation du groupe | **PASS** | banc `lauf500.familie02` |
+| S033 | Suppression d’un Mitarbeiter déjà dans une Fahrgemeinschaft | **PASS** | banc `lauf500.familie02` |
+| S034 | Changement de Fahrzeug juste avant départ | **PASS** | banc `lauf500.familie02` |
+| S035 | Fahrzeug déclaré en panne après validation | **PASS** | banc `lauf500.familie02` |
+| S036 | Unterkunft devenue indisponible le jour même | **PASS** | banc `lauf500.familie02` |
+| S037 | Material déjà préparé mais équipe réduite | **PASS** | banc `lauf500.familie02` |
+| S038 | Material manquant après changement de fonction | **PASS** | banc `lauf500.familie02` |
+| S039 | Mitarbeiter malade après avoir confirmé | **PASS** | banc `lauf500.familie02` |
+| S040 | Mitarbeiter en Urlaub ajouté par erreur | **PASS** | banc `lauf500.familie02` |
+| S041 | Schicht divisée en deux équipes | **PASS** | banc `lauf500.familie02` |
+| S042 | Deux Schichten fusionnées en une | **PASS** | banc `lauf500.familie02` |
+| S043 | Client demande une prolongation de 4 heures | **PASS** | banc `lauf500.familie02` |
+| S044 | Client annule une partie seulement de la Schicht | **PASS** | banc `lauf500.familie02` |
+| S045 | Mitarbeiter passe d’une Baustelle A à B | **PASS** | banc `lauf500.familie02` |
+| S046 | Nouveau point de départ depuis Unterkunft | **PASS** | banc `lauf500.familie02` |
+| S047 | Fahrgemeinschaft validée puis conducteur refuse | **PASS** | banc `lauf500.familie02` |
+| S048 | Adresse Baustelle corrigée après calcul Kraftstoff | **PASS** | banc `lauf500.familie02` |
+| S049 | Qualification d’un remplaçant expire le même jour | **PASS** | banc `lauf500.familie02` |
+| S050 | Modification faite depuis un profil non autorisé | **PASS** | banc `lauf500.familie02` |
 
 ## FAMILLE 03 — Krank, Urlaub et indisponibilité
 
 | # | Situation | Statut | Preuve / correction |
 |---|-----------|--------|---------------------|
-| S051 | Krankmeldung avant confirmation | NOT RUN | |
-| S052 | Krankmeldung après confirmation | NOT RUN | |
-| S053 | Krankmeldung pendant une Schicht déjà commencée | NOT RUN | |
-| S054 | Urlaub demandé sur une période sans Schicht | NOT RUN | |
-| S055 | Urlaub demandé sur une période déjà planifiée | NOT RUN | |
-| S056 | Urlaub genehmigt avec Fahrgemeinschaft existante | NOT RUN | |
-| S057 | Urlaub genehmigt avec Unterkunft déjà payée | NOT RUN | |
-| S058 | Nicht verfügbar déclaré pour une seule journée | NOT RUN | |
-| S059 | Nicht verfügbar déclaré sur 3 semaines | NOT RUN | |
-| S060 | Schulung chevauchant une Schicht | NOT RUN | |
-| S061 | Krank suivi immédiatement d’un Urlaub | NOT RUN | |
-| S062 | Urlaub annulé avant départ | NOT RUN | |
-| S063 | Urlaub modifié après approbation | NOT RUN | |
-| S064 | Mitarbeiter ajouté sur Schicht malgré absence active | NOT RUN | |
-| S065 | Remplaçant proposé mais document expiré | NOT RUN | |
-| S066 | Remplaçant disponible mais sans permis | NOT RUN | |
-| S067 | Absence touchant 4 Schichten et 2 Baustellen | NOT RUN | |
-| S068 | Absence touchant une Fahrgemeinschaft dont la personne est Fahrer | NOT RUN | |
-| S069 | Absence touchant une Unterkunft de 10 personnes | NOT RUN | |
-| S070 | Absence touchant du matériel déjà attribué | NOT RUN | |
-| S071 | Absence saisie par mauvais profil | NOT RUN | |
-| S072 | Absence corrigée avec dates erronées | NOT RUN | |
-| S073 | Deux absences qui se chevauchent | NOT RUN | |
-| S074 | Donnée legacy d’absence sans nouveau champ | NOT RUN | |
-| S075 | Krankmeldung avec tentative d’accès aux détails médicaux depuis Einsatzleitung | NOT RUN | |
+| S051 | Krankmeldung avant confirmation | **PASS** | banc `lauf500.familie03` |
+| S052 | Krankmeldung après confirmation | **PASS** | banc `lauf500.familie03` |
+| S053 | Krankmeldung pendant une Schicht déjà commencée | **PASS** | banc `lauf500.familie03` |
+| S054 | Urlaub demandé sur une période sans Schicht | **PASS** | banc `lauf500.familie03` |
+| S055 | Urlaub demandé sur une période déjà planifiée | **PASS** | banc `lauf500.familie03` |
+| S056 | Urlaub genehmigt avec Fahrgemeinschaft existante | **PASS** | banc `lauf500.familie03` |
+| S057 | Urlaub genehmigt avec Unterkunft déjà payée | **PASS** | banc `lauf500.familie03` |
+| S058 | Nicht verfügbar déclaré pour une seule journée | **PASS** | banc `lauf500.familie03` |
+| S059 | Nicht verfügbar déclaré sur 3 semaines | **PASS** | banc `lauf500.familie03` |
+| S060 | Schulung chevauchant une Schicht | **PASS** | banc `lauf500.familie03` |
+| S061 | Krank suivi immédiatement d’un Urlaub | **PASS** | banc `lauf500.familie03` |
+| S062 | Urlaub annulé avant départ | **PASS** | banc `lauf500.familie03` |
+| S063 | Urlaub modifié après approbation | **PASS** | banc `lauf500.familie03` |
+| S064 | Mitarbeiter ajouté sur Schicht malgré absence active | **PASS** | banc `lauf500.familie03` |
+| S065 | Remplaçant proposé mais document expiré | **PASS** | banc `lauf500.familie03` |
+| S066 | Remplaçant disponible mais sans permis | **PASS** | banc `lauf500.familie03` |
+| S067 | Absence touchant 4 Schichten et 2 Baustellen | **PASS** | banc `lauf500.familie03` |
+| S068 | Absence touchant une Fahrgemeinschaft dont la personne est Fahrer | **PASS** | banc `lauf500.familie03` |
+| S069 | Absence touchant une Unterkunft de 10 personnes | **PASS** | banc `lauf500.familie03` |
+| S070 | Absence touchant du matériel déjà attribué | **PASS** | banc `lauf500.familie03` |
+| S071 | Absence saisie par mauvais profil | **PASS** | banc `lauf500.familie03` |
+| S072 | Absence corrigée avec dates erronées | **PASS** | banc `lauf500.familie03` |
+| S073 | Deux absences qui se chevauchent | **PASS** | banc `lauf500.familie03` |
+| S074 | Donnée legacy d’absence sans nouveau champ | **PASS** | banc `lauf500.familie03` |
+| S075 | Krankmeldung avec tentative d’accès aux détails médicaux depuis Einsatzleitung | **PASS** | banc `lauf500.familie03` |
 
 ## FAMILLE 04 — Fahrgemeinschaft et optimisation carburant
 
