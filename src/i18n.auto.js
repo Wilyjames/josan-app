@@ -1,6 +1,10 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Diese QR-Einheit ist bereits ausgegeben": "Cette unité QR est déjà sortie",
+    "Diese QR-Einheit ist bereits im Lager": "Cette unité QR est déjà au dépôt",
+    "sie ist bei jemand anderem": "elle est chez quelqu'un d'autre",
+    "abgesagte Schicht(en) — nicht feststellbar": "vacation(s) annulée(s) — non constatable(s)",
     "Datei(en) ohne lesbaren Betrag": "fichier(s) sans montant lisible",
     "Summe bitte selbst prüfen": "merci de vérifier la somme toi-même",
     "Einsatztabelle ändern": "Modifier le tableau des interventions",
@@ -3811,6 +3815,10 @@ export default {
     "Abschnitt(e) verworfen — km-Stand prüfen": "intervalle(s) écarté(s) — vérifier le compteur"
   },
   "en": {
+    "Diese QR-Einheit ist bereits ausgegeben": "This QR unit is already issued",
+    "Diese QR-Einheit ist bereits im Lager": "This QR unit is already back in store",
+    "sie ist bei jemand anderem": "someone else has it",
+    "abgesagte Schicht(en) — nicht feststellbar": "cancelled shift(s) — cannot be recorded",
     "Datei(en) ohne lesbaren Betrag": "file(s) with no readable amount",
     "Summe bitte selbst prüfen": "please check the total yourself",
     "Einsatztabelle ändern": "Change the assignment table",
@@ -7621,6 +7629,10 @@ export default {
     "Abschnitt(e) verworfen — km-Stand prüfen": "interval(s) discarded — check odometer"
   },
   "tr": {
+    "Diese QR-Einheit ist bereits ausgegeben": "Bu QR birimi zaten çıkış yapmış",
+    "Diese QR-Einheit ist bereits im Lager": "Bu QR birimi zaten depoda",
+    "sie ist bei jemand anderem": "başka birinde",
+    "abgesagte Schicht(en) — nicht feststellbar": "iptal edilen vardiya(lar) — tespit edilemez",
     "Datei(en) ohne lesbaren Betrag": "okunabilir tutarı olmayan dosya",
     "Summe bitte selbst prüfen": "toplamı lütfen kendin kontrol et",
     "Einsatztabelle ändern": "Görev tablosunu değiştir",
@@ -11431,6 +11443,10 @@ export default {
     "Abschnitt(e) verworfen — km-Stand prüfen": "aralık iptal edildi — km sayacını kontrol edin"
   },
   "pl": {
+    "Diese QR-Einheit ist bereits ausgegeben": "Ta jednostka QR jest już wydana",
+    "Diese QR-Einheit ist bereits im Lager": "Ta jednostka QR jest już w magazynie",
+    "sie ist bei jemand anderem": "ma ją ktoś inny",
+    "abgesagte Schicht(en) — nicht feststellbar": "odwołana(e) zmiana(y) — nie do stwierdzenia",
     "Datei(en) ohne lesbaren Betrag": "plik(i) bez czytelnej kwoty",
     "Summe bitte selbst prüfen": "sprawdź sumę samodzielnie",
     "Einsatztabelle ändern": "Zmień tabelę wdrożeń",
@@ -15241,6 +15257,10 @@ export default {
     "Abschnitt(e) verworfen — km-Stand prüfen": "odcinek(i) odrzucony(e) — sprawdź licznik"
   },
   "ro": {
+    "Diese QR-Einheit ist bereits ausgegeben": "Această unitate QR este deja eliberată",
+    "Diese QR-Einheit ist bereits im Lager": "Această unitate QR este deja în depozit",
+    "sie ist bei jemand anderem": "o are altcineva",
+    "abgesagte Schicht(en) — nicht feststellbar": "tură(e) anulată(e) — nu se pot constata",
     "Datei(en) ohne lesbaren Betrag": "fișier(e) fără sumă lizibilă",
     "Summe bitte selbst prüfen": "verifică tu însuți suma",
     "Einsatztabelle ändern": "Modifică tabelul misiunilor",

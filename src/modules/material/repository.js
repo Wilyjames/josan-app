@@ -22,7 +22,7 @@ import { sGet, sSet, DEMO, seriellesRepository } from "../../lib/storage.js";
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { clean } from "../../lib/format.js";
-import { inventarArtikelFehler, MATERIAL_STAMMDATEN, meinMaterial, mengeZahl, normName, offeneRueckgabeMenge, artikelStand } from "./logic.js";
+import { inventarArtikelFehler, MATERIAL_STAMMDATEN, meinMaterial, mengeZahl, normName, offeneRueckgabeMenge, artikelStand, einheitFehler } from "./logic.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import {
   materialAusgegebenNotif, materialBestandNiedrigNotif,
@@ -188,12 +188,10 @@ const kv = {
           : "Rückgabemenge ist höher als die ausgegebene Menge");
     }
     if (unit && unit > Math.floor(Number(artikel.bestand) || 0)) throw new Error("QR-Einheit liegt außerhalb des Bestands");
-    if (unit) {
-      const saldo = S.bewegungen.filter((b) => b.artikelId === artikelId && Number(b.einheitNr) === unit)
-        .reduce((s, b) => s + (b.typ === "rueckgabe" ? -1 : 1), 0);
-      if (typ === "ausgabe" && saldo > 0) throw new Error("Diese QR-Einheit ist bereits ausgegeben");
-      if (typ === "rueckgabe" && saldo <= 0) throw new Error("Diese QR-Einheit ist bereits im Lager");
-    }
+    // Le même juge que l'écran (einheitFehler) — sinon les deux divergent le
+    // jour où l'un des deux change.
+    const einheitProblem = einheitFehler({ artikelId, einheitNr: unit, typ }, S.bewegungen);
+    if (einheitProblem) throw new Error(einheitProblem);
     // Bloc 19 : « protégé contre les doubles scans » — la MÊME écriture
     // (artikel, typ, Baustelle, Menge, Empfänger) dans les 10 secondes est
     // un double appui/scan, pas une deuxième sortie : refusée nommément.

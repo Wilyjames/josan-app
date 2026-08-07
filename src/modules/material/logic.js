@@ -501,6 +501,38 @@ export function artikelStand(artikel, bewegungen = []) {
 }
 
 // ============================================================
+//  UNE UNITÉ QR — le sort d'UN objet physique numéroté.
+//
+//  DÉCISION DU 08.08 : un QR scanné deux fois est REFUSÉ. La règle existait
+//  déjà, mais au fond du repository : le porteur du téléphone remplissait
+//  tout le formulaire avant d'apprendre que l'unité n° 7 était déjà sortie.
+//  Elle devient pure, et l'écran la fait valoir AVANT le formulaire.
+//
+//  Elle raisonne par UNITÉ, jamais par article : tenir le cône n° 7 n'a
+//  jamais empêché de prendre le n° 8 — l'écran, lui, le croyait.
+// ============================================================
+/** > 0 : l'unité est dehors · ≤ 0 : elle est au Lager. */
+export function einheitSaldo(artikelId, einheitNr, bewegungen = []) {
+  if (artikelId == null || einheitNr == null) return 0;
+  const unit = Number(einheitNr);
+  if (!(unit > 0)) return 0;
+  return (bewegungen || []).reduce((s, b) => (b && b.artikelId === artikelId
+    && Number(b.einheitNr) === unit) ? s + (b.typ === "rueckgabe" ? -1 : 1) : s, 0);
+}
+export const einheitDraussen = (artikelId, einheitNr, bewegungen = []) =>
+  einheitSaldo(artikelId, einheitNr, bewegungen) > 0;
+
+/** Le refus nommé, ou null si le geste est possible. Le repository refuse
+ *  l'écriture avec, l'écran grise le bouton avec : UNE SEULE FOIS LA RÈGLE. */
+export function einheitFehler({ artikelId, einheitNr, typ }, bewegungen = []) {
+  if (einheitNr == null) return null;
+  const draussen = einheitDraussen(artikelId, einheitNr, bewegungen);
+  if (typ === "ausgabe" && draussen) return "Diese QR-Einheit ist bereits ausgegeben";
+  if (typ === "rueckgabe" && !draussen) return "Diese QR-Einheit ist bereits im Lager";
+  return null;
+}
+
+// ============================================================
 //  Bloc 22 : les Übergaben JAMAIS répondues — candidates au retour
 //  AUTOMATIQUE au Lager (« nicht geliefert / fehlgeschlagen »). Pure.
 // ============================================================

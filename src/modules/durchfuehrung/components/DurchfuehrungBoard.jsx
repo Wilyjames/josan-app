@@ -398,6 +398,14 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
             <Kpi l="Durchgeführt" v={df.bilanz.durchgefuehrt} c={C.green} />
             <Kpi l="Nicht durchgeführt" v={df.bilanz.nichtDurchgefuehrt} c={df.bilanz.nichtDurchgefuehrt ? C.red : C.ink} />
           </div>
+          {/* Décision 08.08 : les annulées quittent la liste — mais elles se
+              disent, sinon la liste passerait pour complète. */}
+          {df.abgesagt.length > 0 && (
+            <div className="fns" style={{ marginTop: 6 }}>
+              🚫 {df.abgesagt.length} {tt("abgesagte Schicht(en) — nicht feststellbar")}
+              {": "}{[...new Set(df.abgesagt.map((z) => z.name))].join(", ")}
+            </div>
+          )}
           {darf && df.bilanz.offen > 0 &&
             <div className="kf-lt-akt no-print" style={{ marginTop: 8 }}>
               <button className="bst-ok" disabled={df.busy} onClick={alleBestaetigen}>

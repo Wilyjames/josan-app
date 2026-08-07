@@ -20,6 +20,7 @@
 // ============================================================
 import { clean } from "../../lib/format.js";
 import { dayDate } from "../../lib/dates.js";
+import { statusWirkung } from "../../lib/lohn.js";
 
 export const DURCH_KEY = "state:durchfuehrung";
 export const DURCH_QK = ["durchfuehrung"];
@@ -83,6 +84,33 @@ export function istFaellig(einsatz, monday, jetzt = new Date()) {
   return jetzt.getTime() >= ende.getTime();
 }
 
+/** Une Schicht ANNULÉE ne se constate pas : elle n'a pas eu lieu, elle ne
+ *  compte nulle part, et aucune décision ne l'attend. DÉCISION DU 08.08 —
+ *  elle quitte la liste de travail de l'Einsatzplaner.
+ *
+ *  Le juge est `statusWirkung`, la source unique du statut de Schicht — et
+ *  surtout PAS `e.wirk` : une Schicht simplement non confirmée porte
+ *  `wirk.zaehlt === false` elle aussi, et elle, doit rester constatable
+ *  (« le terrain ne dépend pas d'un clic »).
+ *
+ *  Restent donc dans la liste :
+ *    · l'Ausfallschicht PAYÉE — le constat commande la paie,
+ *    · l'Ausfallschicht dont la décision est encore ouverte (pending),
+ *    · toute Schicht normale, confirmée ou non.
+ *  Sortent : Storniert, et l'Ausfallschicht non payée. */
+export function istAbgesagt(einsatz) {
+  const w = statusWirkung(einsatz && einsatz.status);
+  return !w.zaehlt && !w.pending;
+}
+
+/** Ce qui a été RETIRÉ de la liste, pour que rien ne disparaisse en silence :
+ *  l'écran peut dire « 2 annulées, non constatables » au lieu de se taire. */
+export function abgesagteEinsaetze(week, jetzt = new Date(), einsaetze = []) {
+  if (!week) return [];
+  return (einsaetze || []).filter((e) => e && e.name
+    && istFaellig(e, week.monday, jetzt) && istAbgesagt(e));
+}
+
 /** Liste de travail de l'Einsatzplaner : toutes les Schichten TERMINÉES de la
  *  semaine, avec leur constat. Triée : à constater d'abord, puis par jour. */
 export function arbeitsliste(week, state, jetzt = new Date(), einsaetze = []) {
@@ -91,6 +119,7 @@ export function arbeitsliste(week, state, jetzt = new Date(), einsaetze = []) {
   for (const e of einsaetze) {
     if (!e || !e.name) continue;
     if (!istFaellig(e, week.monday, jetzt)) continue;
+    if (istAbgesagt(e)) continue;
     const key = dsKey(e);
     const rec = eintragVon(state, week.tag, e.name, key);
     out.push({

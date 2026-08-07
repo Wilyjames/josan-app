@@ -193,7 +193,11 @@ export const SCHREIB_BEREICHE = {
   nachtrag_entscheiden: { label: "Nachträge entscheiden", standard: ["master", "chefin"] },
   // fermer / rouvrir un mois — la photo qui arrete les chiffres
   abschluss: { label: "Monatsabschluss", standard: ["master", "chefin", "lohn"] },
-  kraftstoff: { label: "Kraftstoff", standard: ["master", "kraftstoff"] },
+  // DÉCISION 08.08 : la Geschäftsführung n'était PAS dans ce domaine — seule
+  // porte de la matrice qui l'excluait. Elle décide partout ailleurs (clôture
+  // du mois, Nachträge, coûts) ; elle ne pouvait pas répondre à une demande de
+  // carburant un jour où le Kraftstoff-Manager est absent. Elle y entre.
+  kraftstoff: { label: "Kraftstoff", standard: ["master", "chefin", "kraftstoff"] },
   unterkunft: { label: "Unterkunft", standard: ["master", "chefin", "einsatzleiter", "verwaltung"] },
   fahrgemeinschaft: { label: "Fahrgemeinschaften", standard: ["master", "chefin", "einsatzleiter", "fuhrpark"] },
   kosten: { label: "Kosten-Zuordnung", standard: ["master", "chefin", "statistiker"] },

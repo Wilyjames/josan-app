@@ -31,7 +31,7 @@ import { wochenStatus, sKey, fingerprintVon,
 import { schnappschuss } from "../lib/woche.js";
 import { notificationsRepository, _resetDemo } from "../modules/notifications/repository.js";
 import { durchfuehrungRepository } from "../modules/durchfuehrung/repository.js";
-import { DURCH_KEY, statusVon } from "../modules/durchfuehrung/logic.js";
+import { DURCH_KEY, statusVon, istAbgesagt } from "../modules/durchfuehrung/logic.js";
 import { darfSchreiben } from "../lib/roles.js";
 import { fahrzeugEinsatzFehler } from "../modules/fahrgemeinschaft/logic.js";
 import { stornoKaskade } from "../modules/material/bestandslage.js";
@@ -393,9 +393,21 @@ describe("S026→S050 · ce qui doit rester vrai après n'importe quel changemen
     });
     it(`« ${nom} » : le constat reste possible sur le terrain`, async () => {
       const ist = await radiographie(w, { torAn: false });
-      expect(ist.durchfuehrung.faellig).toBe(ist.einsatzplanung.anzahl);
+      // DÉCISION DE WILFRID, 08.08 : une journée ANNULÉE quitte la liste de
+      // travail — elle n'a pas eu lieu, il n'y a rien à y constater. Tout le
+      // reste doit y rester, y compris une Schicht simplement non confirmée :
+      // le terrain ne dépend pas d'un clic.
+      const abgesagt = weekEinsaetze(w).filter(istAbgesagt).length;
+      expect(ist.durchfuehrung.faellig).toBe(ist.einsatzplanung.anzahl - abgesagt);
     });
   }
+  it("« jour annulé » : c'est BIEN une journée qui sort, et une seule", async () => {
+    const w = APRES["jour annulé"];
+    expect(weekEinsaetze(w).filter(istAbgesagt), "le mardi Storniert").toHaveLength(1);
+    const ist = await radiographie(w, { torAn: false });
+    expect(ist.einsatzplanung.anzahl, "deux jours planifiés").toBe(2);
+    expect(ist.durchfuehrung.faellig, "un seul reste à constater").toBe(1);
+  });
   it("un constat écrit se relit tel quel — la synchronisation ne perd rien", async () => {
     await durchfuehrungRepository.setzen({ tag: "KW33", name: "Anna",
       schichtKey: "b0:t0:p0", status: "durchgefuehrt", akteur: "EL" });

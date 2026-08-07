@@ -14,7 +14,7 @@ import { QrCode } from "../../../components/QrCode.jsx";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { matDeepLink } from "../../../lib/qr.js";
 import { useMaterial } from "../hooks.js";
-import { meinMaterial, artikelStand, matArtikelCode, matKategorieLabel, matKategorieIcon, offeneRueckgabeMenge, geplanteAusgabe } from "../logic.js";
+import { meinMaterial, artikelStand, matArtikelCode, matKategorieLabel, matKategorieIcon, offeneRueckgabeMenge, geplanteAusgabe, einheitDraussen } from "../logic.js";
 import MaterialScan from "./MaterialScan.jsx";
 
 // Bloc 2 (mission 48) : dans le scan du matériel, JAMAIS un nom de Baustelle
@@ -267,6 +267,14 @@ function MaMaterialSheet({ artikel, bewegungen, rueckgaben = [], maName, maId, b
   const [busy, setBusy] = useState(false);
   const stand = useMemo(() => artikelStand(artikel, bewegungen), [artikel, bewegungen]);
   const meineDavon = mein.filter((m) => m.artikelId === artikel.id);
+  // DÉCISION 08.08 — le second scan de la MÊME unité est refusé, et il l'est
+  // ICI, avant le formulaire : le refus vivait au fond du repository, on ne
+  // l'apprenait qu'après avoir tout rempli, debout sur le chantier.
+  // Le raisonnement est par UNITÉ : tenir le cône n° 7 n'a jamais empêché de
+  // prendre le n° 8 — cet écran, lui, le croyait (il jugeait par article).
+  const einheitRaus = einheitNr != null && einheitDraussen(artikel.id, einheitNr, bewegungen);
+  const kannNehmen = einheitNr != null ? !einheitRaus : !meineDavon.length;
+  const kannZurueck = einheitNr != null ? (einheitRaus && !!meineDavon.length) : !!meineDavon.length;
   const mengeNum = +String(menge).replace(",", ".");
   const rueckOffen = (meineDavon.find((m) => m.baustelle === baustelle) || {}).menge || 0;
   const schonPruefung = offeneRueckgabeMenge(rueckgaben, { artikelId: artikel.id, baustelle, maId, maName });
@@ -316,10 +324,16 @@ function MaMaterialSheet({ artikel, bewegungen, rueckgaben = [], maName, maId, b
           </div>
           <div className="fns mat-sheet-kompakt">{matKategorieLabel(artikel.kategorie)} · {tt("Im Lager")}: <b>{stand.imLager}</b>{meineDavon.length>0&&<> · {tt("Du hast draußen")}: <b>{meineDavon.reduce((s,m)=>s+m.menge,0)}</b></>}</div>
 
+          {!modus && einheitRaus && (
+            <div className="fns" style={{ marginTop: 10 }}>
+              🚫 {tt("Diese QR-Einheit ist bereits ausgegeben")}
+              {!meineDavon.length && ` — ${tt("sie ist bei jemand anderem")}`}
+            </div>
+          )}
           {!modus && (
             <div className="kf-lt-akt" style={{ marginTop: 12 }}>
-              {!meineDavon.length&&<button className="btn-prim" onClick={() => { setModus("nehmen"); setBaustelle(vorgabe?.baustelle||baustellen[0] || ""); setMenge(einheitNr?"1":String(vorgabe?.menge||1)); }}>➡ {tt("Mitnehmen (auf die Baustelle)")}</button>}
-              <button className="btn-ghost" disabled={!meineDavon.length}
+              {kannNehmen&&<button className="btn-prim" onClick={() => { setModus("nehmen"); setBaustelle(vorgabe?.baustelle||baustellen[0] || ""); setMenge(einheitNr?"1":String(vorgabe?.menge||1)); }}>➡ {tt("Mitnehmen (auf die Baustelle)")}</button>}
+              <button className="btn-ghost" disabled={!kannZurueck}
                 onClick={() => { const erste=meineDavon[0];const bs=erste?erste.baustelle:"";
                   const pend=offeneRueckgabeMenge(rueckgaben,{artikelId:artikel.id,baustelle:bs,maId,maName});
                   setModus("zurueck");setBaustelle(bs);setMenge(String(Math.max(0,erste?erste.menge-pend:1)));setFoto(null); }}>↩ {tt("Zurückbringen (ins Lager)")}</button>

@@ -7,7 +7,7 @@ import { useCallback, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { weekEinsaetze } from "../../lib/woche.js";
 import { durchfuehrungRepository } from "./repository.js";
-import { DURCH_QK, arbeitsliste, bilanz, badge } from "./logic.js";
+import { DURCH_QK, arbeitsliste, bilanz, badge, abgesagteEinsaetze } from "./logic.js";
 
 export function useDurchfuehrung(week, { jetzt } = {}) {
   const q = useQuery({ queryKey: DURCH_QK, queryFn: () => durchfuehrungRepository.list() });
@@ -19,6 +19,10 @@ export function useDurchfuehrung(week, { jetzt } = {}) {
     [week, q.data, jetzt, einsaetze]
   );
   const zahlen = useMemo(() => bilanz(liste), [liste]);
+  // Les annulées ne sont plus constatables (décision 08.08) — mais elles se
+  // DISENT, sinon la liste passerait pour complète alors qu'elle a filtré.
+  const abgesagt = useMemo(
+    () => abgesagteEinsaetze(week, jetzt || new Date(), einsaetze), [week, jetzt, einsaetze]);
 
   const aktion = useCallback(async (fn) => {
     setBusy(true);
@@ -27,7 +31,7 @@ export function useDurchfuehrung(week, { jetzt } = {}) {
   }, []);
 
   return {
-    laedt: q.isLoading, state: q.data || {}, liste, bilanz: zahlen, badge: badge(liste), busy,
+    laedt: q.isLoading, state: q.data || {}, liste, bilanz: zahlen, badge: badge(liste), busy, abgesagt,
     setzen: (a) => aktion(() => durchfuehrungRepository.setzen(a)),
     alleDurchgefuehrt: (a) => aktion(() => durchfuehrungRepository.alleDurchgefuehrt(a)),
     refresh: q.refetch,
