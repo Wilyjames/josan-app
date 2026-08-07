@@ -12,7 +12,10 @@ describe("enums & infos", () => {
   it("types & statuts", () => {
     expect(ANTRAG_TYP).toEqual(["tausch", "vorschuss"]);
     // n°115 : le Vorschuss se coupe au salaire du 15 — « abgezogen » clôt le circuit.
-    expect(ANTRAG_STATUS).toEqual(["beantragt", "genehmigt", "abgelehnt", "abgezogen"]);
+    // §7 (08.08.2026) : « In Prüfung » et « Rückfrage » s'insèrent dans le
+    // circuit — sans elles, personne ne savait si un Antrag avançait.
+    expect(ANTRAG_STATUS).toEqual(["beantragt", "pruefung", "rueckfrage",
+      "genehmigt", "abgelehnt", "abgezogen"]);
     expect(statusInfo("abgezogen").farbe).toBe("blau");
     expect(typInfo("vorschuss").ic).toBe("💶");
     expect(statusInfo("genehmigt").farbe).toBe("gruen");

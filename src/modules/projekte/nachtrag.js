@@ -170,6 +170,56 @@ export function nachtragErloesCt(nachtrag) {
     ? Math.round(+n.betragCt || 0) : 0;
 }
 
+/**
+ * §9.4 FORECAST — « Budget, Ist, Restkosten, Offene Erlöse, Nachträge,
+ * Prognose, marge finale probable ».
+ *
+ * La règle qui fait la différence entre une prévision et un vœu : les
+ * Nachträge non accordés ne sont PAS de la recette. Ils apparaissent à
+ * part, sous le nom de ce qu'ils sont — un espoir chiffré.
+ *  { budgetCt, istKostenCt, restKostenCt, erloesGesichertCt,
+ *    erloesOffenCt, nachtraege: [] }
+ */
+export function forecast({ budgetCt = 0, istKostenCt = 0, restKostenCt = 0,
+  erloesGesichertCt = 0, erloesOffenCt = 0, nachtraege = [] } = {}) {
+  const B = Math.round(+budgetCt || 0);
+  const ist = Math.round(+istKostenCt || 0);
+  const rest = Math.round(+restKostenCt || 0);
+  const kostenGesamt = ist + rest;
+
+  const nachtragGenehmigtCt = (nachtraege || []).reduce((s, n) => s + nachtragErloesCt(n), 0);
+  const nachtragOffenCt = (nachtraege || [])
+    .filter((n) => n && n.status !== "abgelehnt" && !nachtragErloesCt(n))
+    .reduce((s, n) => s + Math.round(+n.betragCt || 0), 0);
+
+  // ce qui est ACQUIS, et rien d'autre
+  const erloesSicherCt = Math.round(+erloesGesichertCt || 0) + nachtragGenehmigtCt;
+  // ce qui est probable mais pas encore signé
+  const erloesMoeglichCt = Math.round(+erloesOffenCt || 0) + nachtragOffenCt;
+
+  const margeSicherCt = erloesSicherCt - kostenGesamt;
+  const margeMoeglichCt = (erloesSicherCt + erloesMoeglichCt) - kostenGesamt;
+
+  return {
+    budgetCt: B, istKostenCt: ist, restKostenCt: rest, kostenGesamtCt: kostenGesamt,
+    budgetRestCt: B ? B - kostenGesamt : null,
+    budgetQuote: B ? R2((kostenGesamt / B) * 100) : null,
+    ueberBudget: B > 0 && kostenGesamt > B,
+    erloesSicherCt, erloesMoeglichCt,
+    nachtragGenehmigtCt, nachtragOffenCt,
+    margeSicherCt, margeMoeglichCt,
+    // la phrase qui empêche de confondre les deux
+    text: `${R2(margeSicherCt / 100)} € Marge gesichert`
+      + (erloesMoeglichCt
+        ? ` — bis ${R2(margeMoeglichCt / 100)} €, wenn ${R2(erloesMoeglichCt / 100)} € offene Erlöse kommen`
+        : "")
+      + (B > 0 && kostenGesamt > B ? ` · Budget um ${R2((kostenGesamt - B) / 100)} € überschritten` : ""),
+    hinweis: nachtragOffenCt
+      ? `${R2(nachtragOffenCt / 100)} € Nachträge sind noch nicht genehmigt — sie zählen erst mit dem Ja des Kunden.`
+      : "",
+  };
+}
+
 /** La vue d'ensemble d'une Baustelle : ce qui est acquis, ce qui est
  *  encore en jeu, et ce qui dort en Entwurf depuis trop longtemps. */
 export function nachtragUebersicht(nachtraege = [], { heute = new Date(), altAbTagen = 14 } = {}) {

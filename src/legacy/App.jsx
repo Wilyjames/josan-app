@@ -3997,6 +3997,14 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
         <button className={seg==="lage"?"on":""} onClick={()=>setSeg("lage")}>📉 {tt("Lage & Analyse")}</button></div>
       {seg==="woche"&&week&&<div className="conf-pill">📦 {total} {tt("Positionen ·")} {weekLabel(week)}</div>}
     </div>
+    {/* §6.5 — la cascade se voit AUSSI là où l'on planifie : c'est en
+        annulant qu'on doit apprendre ce que ça déclenche, pas en allant
+        chercher l'onglet Bestand. */}
+    {seg==="woche"&&stornoMat.length>0&&<div className="warn-gross" style={{marginBottom:12}} role="alert">
+      🚨 <b>{tt("MATERIAL-AUSGANG ANNULLIERT")} ({stornoMat.length})</b> — {tt(stornoKaskade(stornoMat).text)}
+      <button className="linkbtn no-print" style={{marginLeft:8}}
+        onClick={()=>setSeg("bestand")}>{tt("Was mit jeder Position passiert")}</button>
+    </div>}
     {seg==="woche"&&engpass.length>0&&<section className="mat-engpass"><div className="mat-engpass-h"><span className="mat-engpass-ic">!</span><div>
       <b>{tt("Materialprüfung vor Einsatz erforderlich")}</b><small>{tt("Der aktuelle Lagerbestand reicht für die folgenden Planungen nicht vollständig aus.")}</small></div></div>
       <div className="mat-engpass-grid">{engpass.map((e,i)=><article key={i} className="mat-engpass-card"><b>{e.name}</b><span>🚧 {e.baustelle} · {tt("geplant")} {e.benoetigt} · {e.imBestand?`${tt("verfügbar")} ${e.imLager} · ${tt("fehlt")} ${e.fehlt}`:tt("nicht im Lagerbestand angelegt")}</span></article>)}</div></section>}

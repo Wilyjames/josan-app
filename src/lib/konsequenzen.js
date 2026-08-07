@@ -1,0 +1,120 @@
+// ============================================================
+//  LE VERLAUF QUI EXPLIQUE — Konzept Optimierung 08.08 §12.3, PURE.
+//
+//  « Expliquer ce qui s'est passé : acteur, changement, motif,
+//    CONSÉQUENCES (“6 confirmations réinitialisées, FG à revoir,
+//    Kraftstoff recalculé”). »
+//
+//  Un journal qui dit « Uhrzeit geändert » ne sert qu'à prouver qu'on a
+//  changé quelque chose. Celui qui dit ce que ça a ENTRAÎNÉ sert à
+//  comprendre pourquoi six personnes n'ont plus confirmé. La différence
+//  n'est pas cosmétique : c'est la seule qui permette de répondre à
+//  « qu'est-ce qui s'est passé la semaine dernière ? ».
+//
+//  Et la règle qui protège tout le reste : UN ÉVÉNEMENT NE SE MODIFIE
+//  PAS. Une correction crée un nouvel événement qui pointe l'ancien.
+// ============================================================
+import { clean } from "../lib/format.js";
+
+const R2 = (x) => Math.round((+x || 0) * 100) / 100;
+
+/**
+ * §12.3 — les conséquences d'un changement, en clair. Chaque domaine dit
+ * ce qui a bougé chez lui ; ce qui n'a pas bougé ne dit rien.
+ *  wirkung : { bestaetigungenZurueck, fahrgemeinschaft, kraftstoffCt,
+ *              unterkunft, material, lohnStunden, statistik, notifikationen,
+ *              ln, betroffene: [names] }
+ */
+export function konsequenzen(wirkung = {}) {
+  const w = wirkung || {};
+  const out = [];
+  const P = (bereich, text) => out.push({ bereich, text });
+
+  if (+w.bestaetigungenZurueck > 0)
+    P("bestaetigung", `${w.bestaetigungenZurueck} Bestätigung(en) zurückgesetzt`);
+  if (w.fahrgemeinschaft) P("fahrgemeinschaft", "Fahrgemeinschaft muss neu geprüft werden");
+  if (w.kraftstoffCt != null && +w.kraftstoffCt !== 0)
+    P("kraftstoff", `Kraftstoff neu berechnet (${R2(+w.kraftstoffCt / 100)} €)`);
+  if (w.unterkunft) P("unterkunft", "Unterkunft betroffen");
+  if (+w.material > 0) P("material", `${w.material} Material-Position(en) betroffen`);
+  if (w.lohnStunden != null && +w.lohnStunden !== 0)
+    P("lohn", `${R2(w.lohnStunden) > 0 ? "+" : ""}${R2(w.lohnStunden)} h im Lohn`);
+  if (w.statistik) P("statistik", "Statistik neu gerechnet");
+  if (+w.ln > 0) P("ln", `${w.ln} Leistungsnachweis(e) betroffen`);
+  if (+w.notifikationen > 0) P("meldung", `${w.notifikationen} Benachrichtigung(en) verschickt`);
+
+  const namen = (w.betroffene || []).map(clean).filter(Boolean);
+  return {
+    punkte: out,
+    betroffene: namen,
+    // la phrase que l'on lit dans le journal, à la place de « geändert »
+    text: out.length ? out.map((p) => p.text).join(", ") : "keine weiteren Auswirkungen",
+    // les gens d'abord : ce sont eux qui appellent le lendemain
+    langtext: [namen.length ? `${namen.length} Mitarbeiter betroffen (${namen.slice(0, 5).join(", ")}${namen.length > 5 ? " …" : ""})` : "",
+      out.map((p) => p.text).join(", ")].filter(Boolean).join(" — "),
+  };
+}
+
+/**
+ * §12.3 — UN ÉVÉNEMENT NE SE MODIFIE PAS. Corriger, c'est écrire une
+ * nouvelle entrée qui dit ce qu'elle corrige et pourquoi. L'ancienne
+ * reste — sinon le journal ne prouve plus rien, il raconte la dernière
+ * version de l'histoire.
+ */
+export function korrekturEintrag({ original, akteur, grund, aenderung } = {}) {
+  const o = original || {};
+  if (!o.id) return { fehler: "das zu korrigierende Ereignis fehlt" };
+  if (!clean(grund)) return { fehler: "Grund ist Pflicht — eine Korrektur ohne Grund erklärt nichts" };
+  if (!clean(akteur)) return { fehler: "Akteur fehlt" };
+  return {
+    fehler: null,
+    eintrag: {
+      art: "korrektur",
+      korrigiert: o.id,
+      akteur: clean(akteur),
+      grund: clean(grund),
+      aenderung: aenderung || null,
+      // ce que disait l'entrée d'origine, figé : on ne relit pas l'ancien
+      // enregistrement pour l'afficher — il pourrait avoir changé de sens.
+      vorher: { aktion: o.aktion || null, text: o.text || null, ts: o.ts || null },
+    },
+  };
+}
+
+/** Une entrée corrigée reste lisible telle qu'elle a été écrite — mais
+ *  elle porte le renvoi vers sa correction. */
+export function mitKorrekturen(eintraege = []) {
+  const korrekturen = new Map();
+  for (const e of eintraege || [])
+    if (e && e.art === "korrektur" && e.korrigiert) {
+      if (!korrekturen.has(e.korrigiert)) korrekturen.set(e.korrigiert, []);
+      korrekturen.get(e.korrigiert).push(e);
+    }
+  return (eintraege || []).map((e) => {
+    const k = e && korrekturen.get(e.id);
+    return k ? { ...e, korrigiertDurch: k, ueberholt: true } : e;
+  });
+}
+
+/**
+ * §12.3 — la recherche multi-critères. Rien d'exotique : ce sont les
+ * quatre questions qu'on pose vraiment (« qui », « quoi », « quand »,
+ * « à propos de qui/quoi »).
+ */
+export function verlaufSuchen(eintraege = [], { akteur, bereich, von, bis, text, betrifft } = {}) {
+  const n = (s) => clean(s).toLowerCase();
+  const tag = (d) => String(d || "").slice(0, 10);
+  return (eintraege || []).filter((e) => {
+    if (!e) return false;
+    if (akteur && n(e.akteur) !== n(akteur)) return false;
+    if (bereich && n(e.bereich || e.domaene) !== n(bereich)) return false;
+    if (von && tag(e.ts) < tag(von)) return false;
+    if (bis && tag(e.ts) > tag(bis)) return false;
+    if (betrifft && !(e.betroffene || []).some((x) => n(x).includes(n(betrifft)))) return false;
+    if (text) {
+      const heu = [e.aktion, e.text, e.grund, e.konsequenzen].map(n).join(" ");
+      if (!heu.includes(n(text))) return false;
+    }
+    return true;
+  });
+}

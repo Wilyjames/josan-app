@@ -7,7 +7,7 @@
 import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { dateLabel } from "../../../lib/dates.js";
-import { euro } from "../../../lib/format.js";
+import { euro, clean } from "../../../lib/format.js";
 import { getFile } from "../../../lib/files.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { DROLE_LABEL } from "../../../lib/roles.js";
@@ -15,6 +15,9 @@ import { useSonstigeAntraege } from "../hooks.js";
 import {
   ANTRAG_TYP, typInfo, statusInfo, zustaendigFuer, antraegeFuer, kannBearbeiten, sichtbarTyp, puenktlichkeitInfo,
 } from "../logic.js";
+// §7 — la timeline et le chemin autorisé : une seule source pour l'écran
+// et pour le repository.
+import { antragTimeline, ANTRAG_UEBERGANG, liegengebliebene } from "../timeline.js";
 
 const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
 const maName = (mitarbeiter, id, fb) => (mitarbeiter.find((m) => m.id === id) || {}).name || fb || id || "—";
@@ -56,10 +59,26 @@ function AntragKarte({ a, sa, drole, toast, mitarbeiter }) {
         {datei && <DateiVorschau file={datei} onClose={() => setDatei(null)} />}
       </div>}
       {a.bearbeitungNotiz && <div className="kf-item-g">📝 {a.bearbeitungNotiz}{a.bearbeitetVon ? " — " + rolleLabel(a.bearbeitetVon) : ""}</div>}
-      {a.status === "beantragt" && (kannBearbeiten(drole, a.typ)
+      {/* §7 — LA TIMELINE. Le demandeur doit voir OÙ en est sa demande
+          sans appeler quelqu'un ; le décideur, ce qu'il en a fait. */}
+      <div className="antrag-timeline">
+        {antragTimeline(a).map((s) => (
+          <span key={s.schritt} className={"antrag-tl-schritt tl-" + s.zustand}>{tt(s.wort)}</span>
+        ))}
+      </div>
+      {["beantragt", "pruefung", "rueckfrage"].includes(a.status) && (kannBearbeiten(drole, a.typ)
         ? <div className="kf-lt-akt no-print" style={{ flexWrap: "wrap" }}>
             <input className="inp" style={{ flex: 1, minWidth: 160 }} placeholder={tt("Notiz (Dokumentation) …")}
               value={notiz} onChange={(e) => setNotiz(e.target.value)} />
+            {/* §7 : les deux étapes du milieu. « In Prüfung » dit que
+                quelqu'un s'en occupe ; « Rückfrage » rend la balle au
+                demandeur au lieu de le laisser attendre un refus. */}
+            {ANTRAG_UEBERGANG[a.status].includes("pruefung") &&
+              <button className="btn-ghost sm" onClick={() => wrap("pruefung")}>👁 {tt("In Prüfung nehmen")}</button>}
+            {ANTRAG_UEBERGANG[a.status].includes("rueckfrage") &&
+              <button className="btn-ghost sm" disabled={!clean(notiz)}
+                title={clean(notiz) ? "" : tt("Eine Rückfrage braucht eine Frage — bitte die Notiz ausfüllen")}
+                onClick={() => wrap("rueckfrage")}>❔ {tt("Rückfrage stellen")}</button>}
             <button className="btn-ghost sm" disabled={!dateiGeprueft} onClick={() => wrap("genehmigt")}>✓ {tt("Genehmigen")}</button>
             <button className="btn-ghost sm" disabled={!dateiGeprueft} onClick={() => wrap("abgelehnt")}>✕ {tt("Ablehnen")}</button>
           </div>
@@ -81,11 +100,21 @@ export default function SonstigeAntraegeBereich({ drole = "einsatzleiter", toast
     <div className="kf-lt antrag-dispo-split">
       {typen.map((typ) => {
         const info = typInfo(typ);
-        const offen = meine.filter((a) => a.typ === typ && a.status === "beantragt");
-        const erledigt = meine.filter((a) => a.typ === typ && a.status !== "beantragt");
+        // §7 : « offen » ne veut plus dire « beantragt » seulement — une
+        // demande en Prüfung ou en Rückfrage n'est pas réglée non plus.
+        const laufend = ["beantragt", "pruefung", "rueckfrage"];
+        const offen = meine.filter((a) => a.typ === typ && laufend.includes(a.status));
+        const erledigt = meine.filter((a) => a.typ === typ && !laufend.includes(a.status));
+        // §7 : ce qui dort. « Eingereicht depuis dix jours » n'est pas un
+        // statut, c'est un oubli — et il ne se cherche pas, il se voit.
+        const schlaeft = liegengebliebene(offen);
         return <section className={"sec antrag-einzeln " + typ} key={typ}>
           <div className="sec-h"><span className="sec-n">{info.ic}</span>
-            <span className="sec-t">{tt(typ === "tausch" ? "SCHICHT-TAUSCH" : "VORSCHÜSSE")} ({offen.length} {tt("offen")})</span></div>
+            <span className="sec-t">{tt(typ === "tausch" ? "SCHICHT-TAUSCH" : "VORSCHÜSSE")} ({offen.length} {tt("offen")})</span>
+            {schlaeft.length > 0 &&
+              <span className="kf-chip orange" style={{ marginLeft: 8 }}>
+                ⏳ {schlaeft.length} {tt("liegen zu lange")}</span>}
+          </div>
           <div className="sec-b">
             <div className="hint antrag-einzeln-hint">{tt(typ === "tausch"
               ? "Eigener Tausch-Bereich — zuständig ist die Einsatzleitung."

@@ -13,7 +13,13 @@ export const ANTRAG_TYP = ["tausch", "vorschuss"];
 // Réutilise presence_status (comme la table) : beantragt → genehmigt/abgelehnt.
 // n°115 : le Vorschuss accordé se COUPE au salaire du 15 — le circuit
 // gagne une étape finale, « abgezogen ».
-export const ANTRAG_STATUS = ["beantragt", "genehmigt", "abgelehnt", "abgezogen"];
+// §7 (08.08.2026) : « Timeline Eingereicht / In Prüfung / Rückfrage /
+// Genehmigt / Abgelehnt / Umgesetzt ». Les deux étapes du milieu
+// manquaient — un Antrag restait « beantragt » pendant deux semaines et
+// personne ne savait s'il dormait ou s'il avançait. Elles entrent ICI,
+// dans la seule liste de statuts du module (voir timeline.js).
+export const ANTRAG_STATUS = ["beantragt", "pruefung", "rueckfrage",
+  "genehmigt", "abgelehnt", "abgezogen"];
 
 /** n°115 : LE 15 QUI COUPE. Un Vorschuss accordé jusqu'au 15 inclus part
  *  au salaire du 15 de CE mois ; accordé après, au 15 du mois SUIVANT. */
@@ -50,6 +56,9 @@ export function statusInfo(status) {
   switch (status) {
     case "genehmigt": return { label: "genehmigt", farbe: "gruen" };
     case "abgelehnt": return { label: "abgelehnt", farbe: "rot" };
+    // §7 : les deux étapes qui disent que quelqu'un s'en occupe.
+    case "pruefung": return { label: "in Prüfung", farbe: "blau" };
+    case "rueckfrage": return { label: "Rückfrage — wartet auf den Mitarbeiter", farbe: "orange" };
     // n°115 : la coupe au salaire du 15 clôt le circuit du Vorschuss.
     case "abgezogen": return { label: "vom Lohn abgezogen", farbe: "blau" };
     case "beantragt":

@@ -2967,6 +2967,14 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .mat-pruef-details,.ma-mat-handover-info{display:grid;gap:5px;padding:10px 11px;border:1px solid ${C.line};border-radius:11px;background:${C.lineSoft};font-size:var(--fs-xs);overflow-wrap:anywhere}
 .ma-mat-handover-info>b{color:${C.ink}}.ma-mat-depot-photo{display:grid;gap:5px;color:${C.blue};font-size:var(--fs-xs);font-weight:800;text-decoration:none}.ma-mat-depot-photo .mat-pruef-foto{height:180px}
 .antrag-upload-pruefung{display:grid;gap:7px;margin:8px 0;padding:9px 10px;border:1px solid ${C.line};border-radius:11px;background:${C.lineSoft}}.antrag-upload-pruefung .mat-pruef-foto{max-width:420px}
+/* §7 — la timeline d'un Antrag : où en est la demande, sans appeler personne. */
+.antrag-timeline{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:8px 0 2px}
+.antrag-tl-schritt{position:relative;font-size:var(--fs-3xs);font-weight:800;letter-spacing:.3px;
+  text-transform:uppercase;padding:3px 9px;border-radius:999px;border:1px solid ${C.line};color:${C.slate2}}
+.antrag-tl-schritt+.antrag-tl-schritt::before{content:"›";position:absolute;left:-7px;color:${C.slate2};font-weight:700}
+.antrag-tl-schritt.tl-erledigt{background:${C.greenSoft};border-color:${C.green}44;color:${C.green}}
+.antrag-tl-schritt.tl-aktuell{background:${C.shell};border-color:${C.shell};color:#fff}
+.antrag-tl-schritt.tl-entfaellt{opacity:.42;text-decoration:line-through}
 .mat-print-toolbar .inp{width:auto;min-width:150px}.mat-print-toolbar .search{flex:1 1 220px}
 @media(max-width:600px){.mat-pruef-grid{grid-template-columns:1fr}.mat-pruef-foto{height:210px}.mat-print-toolbar>*{flex:1 1 100%;width:100%!important}}
 

@@ -22,7 +22,7 @@ import {
 } from "../logic.js";
 // §9.3 : le chemin des statuts et la vue d'ensemble vivent ici — une seule
 // source pour l'écran et le repository.
-import { NACHTRAG_UEBERGANG, nachtragUebersicht } from "../nachtrag.js";
+import { NACHTRAG_UEBERGANG, nachtragUebersicht, forecast } from "../nachtrag.js";
 
 const CODES = FUNKTIONEN.map(fnCode);
 const STATUS_FARBE = { erfasst: "slate", pruefung: "amber", eingereicht: "amber", genehmigt: "green", abgelehnt: "red", abgerechnet: "blue" };
@@ -322,6 +322,30 @@ export default function ProjekteBereich({ data, drole, toast }) {
               <span>📆 {projekt.zeitraum.von || "…"} → {projekt.zeitraum.bis || "…"}</span>}
           </div>
           <div style={{ marginTop: 8 }}><BudgetBalken stand={stand} /></div>
+          {/* §9.4 FORECAST — la marge ACQUISE et la marge possible ne se
+              confondent pas. Un Nachtrag non accordé n'est pas de la
+              recette : il attend le oui du client. */}
+          {(() => {
+            const f = forecast({
+              budgetCt: Math.round((stand.gesamt || 0) * 100),
+              istKostenCt: Math.round((stand.verbraucht || 0) * 100),
+              erloesGesichertCt: Math.round((+projekt.erloes || 0) * 100),
+              nachtraege: projektNachtraege.map((n) => ({ status: n.status,
+                betragCt: Math.round((+n.betrag || 0) * 100) })),
+            });
+            return (
+              <div className="kf-item-z" style={{ flexWrap: "wrap", marginTop: 6 }}>
+                <span className={"kf-chip " + (f.margeSicherCt < 0 ? "rot" : "gruen")}>
+                  {tt("Marge gesichert")}: {euro(f.margeSicherCt / 100)}</span>
+                {f.erloesMoeglichCt > 0 &&
+                  <span className="kf-chip orange">
+                    {tt("möglich bis")}: {euro(f.margeMoeglichCt / 100)}</span>}
+                {f.ueberBudget && <span className="kf-chip rot">
+                  {tt("Budget überschritten")}: {euro((f.kostenGesamtCt - f.budgetCt) / 100)}</span>}
+                {f.hinweis && <span className="fns">{tt(f.hinweis)}</span>}
+              </div>
+            );
+          })()}
         </div>
       </section>
 

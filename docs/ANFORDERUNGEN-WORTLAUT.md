@@ -1661,3 +1661,45 @@ storniert »
       Vérifié sur un cas réel provoqué dans la démo : Kaiserslautern Hbf
       passé en Storniert → 4 positions, chacune avec sa suite et son
       bouton.]
+
+[→ (125) LE CONCEPT D'OPTIMISATION EST COUVERT — §7, §9.4, §12.
+
+   §7 ANTRÄGE. Le circuit avait quatre états ; le concept en demande six.
+   « In Prüfung » (quelqu'un s'en occupe) et « Rückfrage » (on a besoin
+   d'une précision) manquaient — un Antrag restait « beantragt » pendant
+   deux semaines et personne ne savait s'il dormait ou s'il avançait. Les
+   deux entrent dans LA liste de statuts du module, pas dans une seconde.
+   L'écran porte la TIMELINE : le demandeur voit où en est sa demande
+   sans appeler personne. Une Rückfrage exige une question écrite (bouton
+   désactivé tant que la note est vide) et compte comme attente du
+   MITARBEITER, pas du décideur. Les demandes qui dorment depuis plus de
+   trois jours se signalent d'elles-mêmes.
+
+   LES QUATRE INTERDITS DU VORSCHUSS sont désormais tenus par du code et
+   prouvés par un banc : jamais de déduction sans approbation, jamais
+   deux fois (même à un autre mois), jamais avant l'échéance, jamais un
+   montant modifié sans motif — et jamais plus que ce qui a été accordé,
+   motif ou pas.
+
+   §9.4 FORECAST. La marge ACQUISE et la marge possible ne se confondent
+   plus : un Nachtrag non accordé n'est pas de la recette, il attend le
+   oui du client. Visible sur la fiche projet, avec le dépassement de
+   budget en euros.
+
+   §12.3 LE VERLAUF EXPLIQUE. Il dit ce qu'un changement a ENTRAÎNÉ —
+   « 6 Bestätigung(en) zurückgesetzt, Fahrgemeinschaft muss neu geprüft
+   werden, Kraftstoff neu berechnet (42.5 €) » — et nomme les gens
+   touchés en premier : ce sont eux qui appellent le lendemain. Un
+   événement NE SE MODIFIE PAS : corriger écrit une entrée de plus qui
+   pointe l'ancienne et fige ce qu'elle disait.
+
+   §12.1/§12.2 DOKUMENTE. Doublons à deux niveaux — le hash (certain) et
+   l'identité économique fournisseur+référence, ou fournisseur+montant+
+   jour (très probable) : la même facture photographiée puis scannée n'a
+   jamais le même octet mais toujours le même argent. Six défauts de
+   qualité, dont deux seulement rendent le document inexploitable. Et la
+   Vollständigkeit par Baustelle, où un document refusé PUIS remplacé
+   n'est plus un document refusé.
+
+   RÉSERVE : §12.1/§12.2 et §12.3 sont livrés en logique + bancs, sans
+   écran. §7 et §9.4 sont câblés.]
