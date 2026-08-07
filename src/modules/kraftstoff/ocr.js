@@ -79,8 +79,23 @@ async function pdfZuBildern(dataUrl) {
  *  (Bloc 16 : montant, date, station, carburant, quantité, n° ticket,
  *  véhicule, devise) + ses incertitudes. La somme des montants lus fait
  *  le Vorschlag global — jamais substituée à la saisie humaine. */
+/** Les fichiers dont AUCUN montant n'a pu être lu — pure, donc mesurable.
+ *  Un fichier compte comme lu dès qu'un de ses tickets porte un montant ;
+ *  un fichier qui a fait échouer l'OCR n'a produit aucun ticket du tout. */
+export function ungeleseneDateien(dateien, tickets) {
+  const mitBetrag = new Set((tickets || []).filter((t) => t && t.betrag != null).map((t) => t.datei));
+  const mitTicket = new Set((tickets || []).map((t) => t && t.datei));
+  return (dateien || [])
+    .filter((f) => !mitBetrag.has(f && f.name))
+    .map((f) => ({ datei: (f && f.name) || "", ticket: mitTicket.has(f && f.name) }));
+}
+
 export async function erkenneDateien(dateien) {
   const tickets = [];
+  // Un fichier illisible sortait d'ici SANS LAISSER DE TRACE : sur trois
+  // photos dont une floue, l'écran annonçait la somme des deux autres comme
+  // si elle était complète — et le Tank-Manager pouvait la reprendre telle
+  // quelle (belegPruefen · ocrUebernommen). Ce qui manque doit se dire.
   for (const f of dateien || []) {
     try {
       const istPdf = /pdf/i.test(f.type || "") || /\.pdf$/i.test(f.name || "");
@@ -93,10 +108,12 @@ export async function erkenneDateien(dateien) {
         if (felder.betrag == null && !felder.betraege.length && seiten.length > 1) continue;
         tickets.push({ datei: f.name, seite: istPdf ? i + 1 : null, ...felder });
       }
-    } catch { /* silencieux : l'OCR aide, il n'arbitre pas */ }
+    } catch { /* l'OCR aide, il n'arbitre pas — mais son échec se compte */ }
   }
   const gelesen = tickets.map((t) => t.betrag).filter((x) => x != null);
   const summe = gelesen.length
     ? Math.round(gelesen.reduce((s, x) => s + x, 0) * 100) / 100 : null;
-  return { tickets, summe };
+  // `summe` reste la somme de ce qui a PU être lu ; `nichtGelesen` dit sur
+  // quoi elle est muette. Les deux voyagent ensemble, jamais l'un sans l'autre.
+  return { tickets, summe, nichtGelesen: ungeleseneDateien(dateien, tickets) };
 }

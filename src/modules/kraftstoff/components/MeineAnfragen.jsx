@@ -29,6 +29,7 @@ function BelegUpload({ anfrage, onEinreichen, toast }) {
   const [betrag, setBetrag] = useState("");
   const [ocr, setOcr] = useState(null);        // montant lu — SEULEMENT affiché
   const [tickets, setTickets] = useState([]);  // Bloc 16 : les champs lus par ticket
+  const [ungelesen, setUngelesen] = useState([]); // fichiers dont AUCUN montant n'a pu être lu
   const [ocrLaeuft, setOcrLaeuft] = useState(false);
   const [busy, setBusy] = useState(false);
   const ref = useRef();
@@ -49,11 +50,12 @@ function BelegUpload({ anfrage, onEinreichen, toast }) {
       const neue = [];
       for (const f of files) neue.push(await prepFile(f, 1600));
       const alle = [...fotos, ...neue];
-      setFotos(alle); setOcr(null); setTickets([]); setOcrLaeuft(true);
+      setFotos(alle); setOcr(null); setTickets([]); setUngelesen([]); setOcrLaeuft(true);
       // OCR en arrière-plan (tesseract.js + pdfjs lazy) — chaque fichier,
       // chaque page, chaque ticket est lu (Bloc 16) ; la SOMME fait le
       // Vorschlag, JAMAIS substituée à la saisie du MA.
-      erkenneDateien(alle).then((r) => { setOcr(r.summe); setTickets(r.tickets); setOcrLaeuft(false); });
+      erkenneDateien(alle).then((r) => {
+        setOcr(r.summe); setTickets(r.tickets); setUngelesen(r.nichtGelesen || []); setOcrLaeuft(false); });
     } catch (err) { toast && toast(err.message, "err"); }
   };
 
@@ -92,9 +94,10 @@ function BelegUpload({ anfrage, onEinreichen, toast }) {
           <span key={i} className="kfs-upok">📷 {f.name}
             <button className="linkbtn del" onClick={() => {
               const rest = fotos.filter((_, j) => j !== i);
-              setFotos(rest); setOcr(null); setTickets([]);
+              setFotos(rest); setOcr(null); setTickets([]); setUngelesen([]);
               if (rest.length) { setOcrLaeuft(true);
-                erkenneDateien(rest).then((r2) => { setOcr(r2.summe); setTickets(r2.tickets); setOcrLaeuft(false); }); }
+                erkenneDateien(rest).then((r2) => {
+                  setOcr(r2.summe); setTickets(r2.tickets); setUngelesen(r2.nichtGelesen || []); setOcrLaeuft(false); }); }
             }}>✕</button></span>))}
         <button className="btn-ghost sm" onClick={() => ref.current && ref.current.click()}>
           📷 {fotos.length ? tt("weiteren Beleg hinzufügen") : tt("Beleg oder PDF hinzufügen")}</button>
@@ -124,6 +127,10 @@ function BelegUpload({ anfrage, onEinreichen, toast }) {
           value={betrag} placeholder={tt("Betrag €")} onChange={(e) => setBetrag(e.target.value)} />
         {ocrLaeuft && <span className="kf-ocr laeuft">🔍 {tt("Beleg wird gelesen …")}</span>}
         {!ocrLaeuft && ocr != null && <span className="kf-ocr">🔍 {tt("Erkannt:")} {euro(ocr)}{tickets.length > 1 ? ` (${tickets.length} ${tt("Tickets")})` : ""}</span>}
+        {/* Le montant lu ne vaut que pour ce qui a PU être lu. Un fichier
+             illisible se dit ici, sinon la somme passe pour complète. */}
+        {!ocrLaeuft && ungelesen.length > 0 && (
+          <span className="kf-ocr warn">⚠️ {ungelesen.length} {tt("Datei(en) ohne lesbaren Betrag")} — {tt("Summe bitte selbst prüfen")}</span>)}
         <button className="btn-prim kf-beleg-send" disabled={busy || !String(betrag).trim()} onClick={senden}>
           {busy ? tt("Wird gesendet …") : tt("Beleg senden")}
         </button>

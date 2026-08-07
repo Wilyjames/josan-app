@@ -1,0 +1,83 @@
+// ============================================================
+//  i18n — les mots qui NAISSENT dans la logique.
+//
+//  i18n.coverage.test.js ne lit que les fichiers .jsx. Or l'écran affiche
+//  très souvent `tt(variable)` : le mot vient alors d'un logic.js et
+//  échappe entièrement au contrôle. Résultat mesuré : un utilisateur
+//  français lisait « Tankbeleg fehlt noch » et « Nicht bestätigte Stunden
+//  werden bezahlt… » en allemand, au milieu d'un écran traduit.
+//
+//  Ce test ferme le trou : tout label / statut / motif écrit dans un
+//  fichier de logique doit exister dans les cinq langues.
+// ============================================================
+import fs from "node:fs";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import auto from "../i18n.auto.js";
+
+const LANGUES = ["fr", "en", "tr", "pl", "ro"];
+
+/** Fichiers qui ÉCRIVENT un enregistrement (notification, message, données
+ *  de démonstration). Leur texte est figé dans le KV au moment de l'écriture :
+ *  le traduire ici ne retraduirait pas l'historique. Cela demande de stocker
+ *  une clé + des paramètres, pas une phrase — chantier à part, hors de ce test. */
+const ECRITURE = /(repository|demodata|ereignisse|management|rechnung|errorlog|brand|klaerung)\.js$/i;
+
+/** Sigles internes, identiques dans toutes les langues. */
+const SIGLES = new Set(["LNM", "LN", "AZK", "TÜV", "PIN", "KW"]);
+
+const champs = /(?:label|titel|text|hinweis|grund|wort|kurz|desc)\s*:\s*"([^"]{3,})"/g;
+const dictionnaire = /^\s*[a-z_]+:\s*"([^"]{3,})",?\s*$/gm;
+
+function fichiersLogique(dir) {
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
+    const f = path.join(dir, e.name);
+    if (e.isDirectory()) return e.name === "__tests__" ? [] : fichiersLogique(f);
+    return e.name.endsWith(".js") && !ECRITURE.test(f) ? [f] : [];
+  });
+}
+
+function vocabulaireDeLaLogique() {
+  const src = path.resolve(process.cwd(), "src");
+  const trouves = new Map(); // texte → fichier
+  for (const f of [...fichiersLogique(path.join(src, "modules")), ...fichiersLogique(path.join(src, "lib"))]) {
+    const code = fs.readFileSync(f, "utf8");
+    for (const re of [champs, dictionnaire]) {
+      re.lastIndex = 0;
+      let m;
+      while ((m = re.exec(code))) {
+        const t = m[1];
+        if (!/^[A-ZÄÖÜ]/.test(t)) continue;      // pas une phrase affichée
+        if (/^\d/.test(t) || SIGLES.has(t)) continue;
+        if (t.includes("${") || t.includes("://")) continue;
+        if (t.endsWith(": ") || t.endsWith("— ")) continue; // préfixe d'enregistrement
+        if (!trouves.has(t)) trouves.set(t, path.relative(src, f));
+      }
+    }
+  }
+  return trouves;
+}
+
+describe("i18n — le vocabulaire né dans la logique", () => {
+  const vocabulaire = vocabulaireDeLaLogique();
+
+  it("le balayage trouve bien du vocabulaire à contrôler", () => {
+    expect(vocabulaire.size).toBeGreaterThan(100);
+  });
+
+  for (const langue of LANGUES) {
+    it(`${langue} : aucun mot de logique ne reste en allemand`, () => {
+      const manquants = [...vocabulaire.entries()]
+        .filter(([t]) => !auto[langue][t])
+        .map(([t, f]) => `${f}: ${t}`);
+      expect(manquants).toEqual([]);
+    });
+  }
+
+  it("les deux textes qui sortaient en allemand à l'écran sont traduits", () => {
+    // MonatsAbschluss.jsx affiche tt(p.hinweis), NotificationCenter.jsx tt(n.titel)
+    expect(auto.fr["Nicht bestätigte Stunden werden bezahlt, ohne dass jemand sie bestätigt hat."])
+      .toBe("Des heures non confirmées seront payées sans que personne ne les ait confirmées.");
+    expect(auto.tr["Tankbeleg fehlt noch"]).toBe("Yakıt fişi hâlâ eksik");
+  });
+});
