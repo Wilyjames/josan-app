@@ -56,9 +56,19 @@ export function schichtDifferenz({ plan = {}, ist = {} } = {}) {
     if (r.funktion && p.funktion && norm(r.funktion) !== norm(p.funktion))
       unterschiede.push({ art: "funktion", wer: p.name,
         text: `${p.name}: Funktion ${p.funktion} → ${r.funktion}` });
-    if ((r.von && p.von && r.von !== p.von) || (r.bis && p.bis && r.bis !== p.bis))
+    // AUDIT G08 — L'HEURE PRÉVUE D'UNE PERSONNE EST CELLE DE SA SCHICHT.
+    //
+    // Dans le plan, l'horaire vit sur la SCHICHT ; les personnes en héritent
+    // et ne le répètent pas. La comparaison exigeait pourtant `p.von` sur la
+    // personne : sans lui, elle ne se déclenchait jamais. Anna arrivée à 09:00
+    // pour une Schicht de 07:00 donnait « wie geplant » — l'Einsatzleitung
+    // cliquait sur le bouton vert et deux heures se payaient sans avoir été
+    // travaillées. À défaut d'heure propre, on prend celle de la Schicht.
+    const sollVon = p.von || clean(plan.von);
+    const sollBis = p.bis || clean(plan.bis);
+    if ((r.von && sollVon && r.von !== sollVon) || (r.bis && sollBis && r.bis !== sollBis))
       unterschiede.push({ art: "zeit_person", wer: p.name,
-        text: `${p.name}: ${p.von || "?"}–${p.bis || "?"} → ${r.von || "?"}–${r.bis || "?"}` });
+        text: `${p.name}: ${sollVon || "?"}–${sollBis || "?"} → ${r.von || "?"}–${r.bis || "?"}` });
   }
   for (const r of istP) {
     if (!r.anwesend) continue;
