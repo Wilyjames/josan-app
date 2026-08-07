@@ -1867,3 +1867,31 @@ peut directement faire le traitement de l info »
    compte maintenant les Ist-Zeiten `st:"offen"` du mois affiché ;
    vérifié à l'écran : « Ist-Zeiten entschieden — 1 offen » là où il
    annonçait « in Ordnung ».]
+
+« je t ai egalement demander de changer la police de de chaque module que tu
+as bearbeitet..comme prüf assistent les ecritures sont collés..les montants
+egalement »
+
+[→ (131) UNE CLASSE INVENTÉE NE CASSE RIEN — ELLE NE FAIT RIEN.
+   Il avait raison, et la cause est pire qu'un réglage de police : les
+   nouveaux écrans (Prüfassistent, Material « Lage & Analyse »,
+   Kraftstoff) utilisaient `.kf-zahlen` / `.kf-zahl` qui n'ont JAMAIS été
+   définies. Le navigateur ne signale pas une classe inconnue — il
+   affiche simplement « 1417,09 €Brutto gesamt », valeur et libellé
+   collés. Aucune erreur en console, aucun test capable de le voir.
+   Les blocs de chiffres suivent désormais le style déjà en place
+   (`.kf-lt-betraege`) : la valeur en grand, son libellé dessous, chiffres
+   à chasse fixe. Aucun troisième style inventé.
+
+   LE BANC QUI EMPÊCHE LE RETOUR : `design.klassen-existieren` lit les
+   classes écrites en clair et vérifie qu'elles existent. Il ne juge que
+   les classes SEULES sur leur élément — un modificateur posé à côté
+   d'une classe définie est légitime, et un élément qui porte un
+   `style={{…}}` est mis en forme sur place.
+
+   IL A TROUVÉ SIX AUTRES ÉLÉMENTS SANS AUCUNE MISE EN FORME, antérieurs
+   à ce travail : `.konto-st` (« ✓ Aktiv » collé à son bouton),
+   `.mc-team-row` (un nom collé à ses boutons de présence),
+   `.fp-periode-form` (formulaire empilé sans respiration), `.ln-done`,
+   et les deux conteneurs d'écran `.wax` / `.diagnose` dont les sections
+   se touchaient contrairement à tous les autres écrans. Tous corrigés.]

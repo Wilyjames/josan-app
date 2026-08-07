@@ -2164,6 +2164,33 @@ img,svg,canvas,video{max-width:100%;height:auto}
 /* ---------- P3 · Kraftstoff-Leitstand (gestionnaire : file, Prüfung, saldi, Bericht) ---------- */
 .kf-lt{display:flex;flex-direction:column;gap:12px}
 .seg2 .seg-badge{display:inline-flex;align-items:center;justify-content:center;min-width:17px;height:17px;margin-left:6px;padding:0 4px;border-radius:999px;background:${C.red};color:#fff;font-size:var(--fs-xxs);font-weight:900;font-style:normal;vertical-align:1px}
+/* Quatre éléments qui n'avaient AUCUNE mise en forme — trouvés par le banc
+   des classes le 08.08.2026. Leur contenu s'affichait collé : « ✓ Aktiv »
+   contre son bouton, un nom contre ses boutons de présence, un formulaire
+   empilé sans respiration. */
+/* Deux conteneurs d'écran qui n'espaçaient rien : leurs sections se
+   touchaient, contrairement à tous les autres écrans (.kf-lt). */
+.wax,.diagnose{display:flex;flex-direction:column;gap:12px}
+.konto-st{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:var(--fs-xs)}
+.mc-team-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:5px 0;
+  border-bottom:1px solid ${C.lineSoft};font-size:var(--fs-sm)}
+.mc-team-row:last-child{border-bottom:none}
+.fp-periode-form{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap}
+.ln-done{margin-top:10px}.ln-done>summary{cursor:pointer;padding:4px 0}
+
+/* Bandeau de chiffres — la valeur d'abord, son libellé dessous. Ces deux
+   classes étaient UTILISÉES par les nouveaux écrans (Prüfassistent,
+   Material, Kraftstoff) sans avoir jamais été définies : le navigateur ne
+   signale rien, il colle simplement « 1417,09 €Brutto gesamt ». Une classe
+   inventée ne casse pas — elle ne fait rien, ce qui est pire à trouver. */
+.kf-zahlen{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.kf-zahl{flex:1;min-width:158px;display:flex;flex-direction:column;gap:3px;
+  border:1px solid ${C.lineSoft};border-radius:12px;padding:10px 13px;background:${C.skyPale}}
+.kf-zahl b{font-size:var(--fs-xl);font-weight:800;color:${C.ink};line-height:1.15;
+  font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.kf-zahl b.green{color:${C.green}}.kf-zahl b.red{color:${C.red}}.kf-zahl b.amber{color:${C.amber}}
+.kf-zahl>span{font-size:var(--fs-xs);font-weight:700;color:${C.slate};
+  letter-spacing:.2px;line-height:1.35}
 .kf-lt-betraege{display:flex;gap:10px;flex-wrap:wrap}
 .kf-lt-b{flex:1;min-width:150px;display:flex;flex-direction:column;gap:3px;border:1px solid ${C.lineSoft};border-radius:12px;padding:9px 12px;background:${C.skyPale}}
 .kf-lt-b b{font-size:var(--fs-xl);color:${C.ink}}
