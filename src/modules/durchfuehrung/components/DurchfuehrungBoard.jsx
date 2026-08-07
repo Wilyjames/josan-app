@@ -27,7 +27,7 @@ import { klaerungRepository, offeneKlaerungen, KLAERUNG_QK } from "../../ln/klae
 // Bloc 13 : les Lohn-Klärungen — la question du Lohnbüros se répond ICI.
 import { lohnKlaerungRepository, LOHN_KLAERUNG_QK } from "../../lohn/klaerung.js";
 import { durchMeta, AUSFALL_GRUENDE, grundLabel } from "../logic.js";
-import { widersprueche } from "../differenz.js";
+import { widersprueche, schichtDifferenz } from "../differenz.js";
 import PraesenzKontrolle from "./PraesenzKontrolle.jsx";
 
 function Kpi({ l, v, c }) {
@@ -85,6 +85,42 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
     }
     return out;
   })();
+  // Konzept Optimierung 08.08 §5.1 — LA DURCHFÜHRUNG PAR DIFFÉRENCE.
+  // C'est le titre même de la section, et c'était la moitié qui manquait :
+  // l'Einsatzleiter ne doit pas RESAISIR une Schicht qui s'est déroulée
+  // comme prévu — il doit voir CE QUI A CHANGÉ. Quand rien n'a bougé, on
+  // le dit en une ligne au lieu de dérouler une liste identique au plan.
+  const differenzen = (() => {
+    const je = new Map();
+    for (const z of df.liste) {
+      if (z.status === "offen") continue;
+      const k = z.block + ":" + z.tag;
+      if (!je.has(k)) je.set(k, { z0: z, ist: [] });
+      je.get(k).ist.push({ name: z.name,
+        anwesend: z.status === "durchgefuehrt",
+        grund: z.grundId || null });
+    }
+    const out = [];
+    for (const { z0, ist } of je.values()) {
+      const blk = (week.blocks || [])[z0.block];
+      // le PLAN de cette Schicht : qui devait y être, d'après le Kasten
+      const geplant = (blk && blk.pers ? blk.pers : [])
+        .map((p) => (p.perDay || [])[z0.tag])
+        .filter((pd) => pd && String(pd.gemeldet || "").trim())
+        .map((pd) => ({ name: String(pd.gemeldet).trim(), anwesend: true }));
+      if (!geplant.length) continue;
+      const D = (blk && blk.days && blk.days[z0.tag]) || {};
+      const [pv, pb] = String(D.uhrzeit || "").split("-").map((x) => (x || "").trim());
+      const diff = schichtDifferenz({
+        plan: { personen: geplant, von: pv, bis: pb },
+        ist: { personen: ist, von: z0.von, bis: z0.bis } });
+      out.push({ ...diff, baustelle: z0.baustelle, tag: z0.tag, datum: z0.datum });
+    }
+    return out;
+  })();
+  const wieGeplant = differenzen.filter((d) => d.wieGeplant);
+  const abweichend = differenzen.filter((d) => !d.wieGeplant);
+
   const zeilenId = (z) => `${z.name}|${z.schichtKey}`;
 
   const setze = async (z, status, extra = {}) => {
@@ -118,6 +154,39 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
 
   return (
     <div className="kf-lt">
+      {/* §5.1 — LA DURCHFÜHRUNG PAR DIFFÉRENCE. Ce qui s'est passé comme
+          prévu tient en une ligne ; ce qui a changé se détaille. C'est le
+          sens même de la section : ne pas faire resaisir ce qui n'a pas
+          bougé. */}
+      {differenzen.length > 0 &&
+        <section className="sec">
+          <div className="sec-h"><span className="sec-n">≠</span>
+            <span className="sec-t">{tt("WAS ANDERS WAR")} ({abweichend.length})</span>
+            {wieGeplant.length > 0 &&
+              <span className="sec-act fns">
+                ✓ {wieGeplant.length} {tt("Schicht(en) genau wie geplant")}</span>}
+          </div>
+          <div className="sec-b">
+            {!abweichend.length
+              ? <div className="okrow">✓ <span>{tt("Alles lief wie geplant — nichts nachzutragen.")}</span></div>
+              : <>
+                <div className="hint">{tt("Nur die Unterschiede zum Plan. Was gleich geblieben ist, steht hier nicht — es muss auch nicht bestätigt werden.")}</div>
+                {abweichend.map((dz, i) => (
+                  <div key={i} className="kf-item orange" style={{ marginTop: 8 }}>
+                    <div className="kf-item-h">
+                      <b className="kf-item-t">🚧 {dz.baustelle || tt("Schicht")}</b>
+                      <span className="grow" />
+                      {dz.datum && <span className="kf-chip grau">{dateLabel(dz.datum)}</span>}
+                      <span className="kf-chip orange">{dz.unterschiede.length} {tt("Abweichung(en)")}</span>
+                    </div>
+                    {dz.unterschiede.map((u, j) => (
+                      <div key={j} className="kf-item-z"><span>• {tt(u.text)}</span></div>
+                    ))}
+                  </div>))}
+              </>}
+          </div>
+        </section>}
+
       {/* Konzept Optimierung 08.08 §5.1 — LES CONTRADICTIONS, en tête :
           elles ne bloquent rien, elles disent ce qui ne peut pas être
           vrai en même temps. L'Einsatzleitung tranche. */}

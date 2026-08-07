@@ -43,7 +43,7 @@ import {
   panneStatusInfo, fuehrerscheinStatus, FS_KLASSEN,
 } from "../logic.js";
 // Konzept Optimierung 08.08 §4.1 — le repérage de ce qui coûte pour rien.
-import { unnoetigeFahrzeuge } from "../effizienz.js";
+import { unnoetigeFahrzeuge, fahrzeugEmpfehlung } from "../effizienz.js";
 // La capacité en places vit chez la Fahrgemeinschaft (sitze ou standard
 // par type) — on la LIT, on ne la recopie pas.
 import { sitzplaetze } from "../../fahrgemeinschaft/logic.js";
@@ -288,6 +288,67 @@ function FahrzeuglisteTab({ fp, mitarbeiter, toast }) {
 // ============================================================
 //  ③ Zuordnung Auto ↔ Mitarbeiter (historisiert)
 // ============================================================
+// ============================================================
+//  §4.1 — QUEL VÉHICULE POUR CE TRAJET ? On dit combien de personnes et
+//  combien de kilomètres ; la liste répond, chaque ligne avec SES raisons.
+//  Un véhicule qui ne peut pas rouler ou dans lequel l'équipe ne rentre
+//  pas ne figure pas dans la liste : ce n'est pas un mauvais choix, c'est
+//  un choix impossible.
+// ============================================================
+function FahrzeugVorschlag({ fahrzeuge = [] }) {
+  const [offen, setOffen] = useState(false);
+  const [personen, setPersonen] = useState("");
+  const [km, setKm] = useState("");
+  if (!fahrzeuge.length) return null;
+  if (!offen) return (
+    <div className="kf-lt-akt no-print" style={{ marginBottom: 10 }}>
+      <button className="btn-ghost sm" onClick={() => setOffen(true)}>
+        🚐 {tt("Welches Fahrzeug für welchen Einsatz?")}</button>
+    </div>
+  );
+  const liste = (+personen > 0 || +km > 0)
+    ? fahrzeugEmpfehlung(fahrzeuge, { personen: +personen || 0, distanzKm: +km || 0 },
+      { sitzeFn: sitzplaetze })
+    : [];
+  return (
+    <section className="sec">
+      <div className="sec-h"><span className="sec-n">🚐</span>
+        <span className="sec-t">{tt("WELCHES FAHRZEUG")}</span>
+        <span className="grow" />
+        <button className="linkbtn no-print" onClick={() => setOffen(false)}>{tt("Schließen")}</button>
+      </div>
+      <div className="sec-b">
+        <div className="hint">{tt("Ein Vorschlag, keine Zuweisung. Fahrzeuge, in die das Team nicht passt oder die nicht fahren dürfen, stehen gar nicht erst in der Liste.")}</div>
+        <div className="kf-lt-akt no-print" style={{ marginTop: 8, gap: 8 }}>
+          <label className="lbl">{tt("Personen")}
+            <input className="inp" type="number" min="1" style={{ maxWidth: 90 }}
+              value={personen} onChange={(e) => setPersonen(e.target.value)} /></label>
+          <label className="lbl">{tt("Strecke (km)")}
+            <input className="inp" type="number" min="0" style={{ maxWidth: 110 }}
+              value={km} onChange={(e) => setKm(e.target.value)} /></label>
+        </div>
+        {!liste.length
+          ? <div className="hint" style={{ marginTop: 8 }}>
+            {(+personen > 0 || +km > 0)
+              ? tt("Kein Fahrzeug passt zu diesem Bedarf.")
+              : tt("Personen und/oder Strecke eintragen.")}</div>
+          : <div className="kf-liste" style={{ marginTop: 10 }}>
+            {liste.slice(0, 6).map((v, i) => (
+              <div key={v.id || i} className={"kf-item " + (i === 0 ? "gruen" : "")}>
+                <div className="kf-item-h">
+                  <b className="kf-item-t">{i === 0 ? "★ " : ""}{v.kennzeichen || v.name || v.id}</b>
+                  <span className="grow" />
+                  <span className="kf-chip grau">{v.punkte} {tt("Punkte")}</span>
+                </div>
+                {v.gruende.length > 0 &&
+                  <div className="kf-item-z"><span className="fns">{v.gruende.join(" · ")}</span></div>}
+              </div>))}
+          </div>}
+      </div>
+    </section>
+  );
+}
+
 function ZuordnungKarte({ f, zuordnungen, mitarbeiter, zuordnen, zuordnenPeriode, periodeBearbeiten, periodeLoeschen, toast, akteur }) {
   const [busy, setBusy] = useState(false);
   const [historie, setHistorie] = useState(false);
@@ -723,6 +784,11 @@ function ZuordnungTab({ fp, mitarbeiter, toast, akteur }) {
   const [postfach, setPostfach] = useState(null); // {f, artStart}
   return (<>
     <FuehrerscheinPanel fp={fp} mitarbeiter={mitarbeiter} toast={toast} />
+    {/* Konzept Optimierung 08.08 §4.1 — QUEL VÉHICULE POUR CE TRAJET.
+        La recommandation existait, testée, et n'était appelée nulle part :
+        personne ne pouvait s'en servir. Elle vit ici, là où l'on attribue
+        un véhicule. Elle propose ; elle n'attribue pas. */}
+    <FahrzeugVorschlag fahrzeuge={fp.fahrzeuge} />
     <section className="sec">
       <div className="sec-h"><span className="sec-n">🔗</span>
         <span className="sec-t">{tt("ZUORDNUNG — AUTO ↔ MITARBEITER")} ({fp.fahrzeuge.length})</span></div>

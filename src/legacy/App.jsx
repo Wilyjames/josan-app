@@ -54,12 +54,13 @@ import { FuhrparkWaechter, FahrzeugProtokollSheet, useFuhrpark, fuehrerscheinSta
 import { seedeDemoVerwaltung, useVerwaltung, maPlanbar, nichtPlanbar, funktionenVon, PRUEF_LABEL } from "../modules/verwaltung/index.js";
 // Cahier §9 (Bloc 3) : les deux modules qui n'existaient pas.
 import { unterkunftRepository, UNTERKUNFT_QK, maUnterkunftAm, maBedarfStufe,
-  unterkunftRegelnRepository, unterkunftProblemMelden, REGELN_STANDARD } from "../modules/unterkunft/index.js";
+  unterkunftRegelnRepository, unterkunftProblemMelden, REGELN_STANDARD,
+  unterkunftZuordnungRepository, kapazitaetsBilanz } from "../modules/unterkunft/index.js";
 import { fahrgemeinschaftenRepository, fgProblemRepository, fgVorschlagRepository, maFgStatusAm, kraftstoffKonflikte } from "../modules/fahrgemeinschaft/index.js";
 import { schichtBereitschaft, BEREITSCHAFT_FARBE, BEREITSCHAFT_WORT } from "../lib/bereitschaft.js";
 // §5.2 : ce qui est PRÊT avant la Schicht, ce qui est COMPLET après.
 import { abschlussAmpel, AMPEL_FARBE, AMPEL_WORT } from "../modules/durchfuehrung/abschluss.js";
-import { abwesenheitsImpakt } from "../lib/impakt.js";
+import { abwesenheitsImpakt, schichtAenderungsImpakt } from "../lib/impakt.js";
 // n°92 : la démo respecte TOUTES les fonctionnalités — seeds des modules
 // qui restaient vides au banc (Unterkunft, Fahrgemeinschaft, Büro, LN-Klärung).
 import { seedeDemoUnterkunft } from "../modules/unterkunft/repository.js";
@@ -1665,6 +1666,12 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   // où dort-il ce jour-là, d'après le module Unterkunft.
   const ukQ=useQuery({queryKey:UNTERKUNFT_QK,queryFn:()=>unterkunftRepository.liste()});
   const unterkuenfte=ukQ.data||[];
+  // REVUE 08.08 (§3.1) : sans les Zuordnungen, « places libres » compterait
+  // les lits promis à une autre Baustelle — on proposerait une solution qui
+  // n'existe pas. Mieux vaut ne rien proposer que proposer du vide.
+  const ukZuordQ=useQuery({queryKey:["unterkunft","zuordnungen"],
+    queryFn:()=>unterkunftZuordnungRepository.liste()});
+  const ukZuordnungen=ukZuordQ.data||[];
   // Konzept 07.08 §7 : la 🏠 a QUATRE états — vorhanden · fehlt · Prüfung ·
   // nicht notwendig. Le seuil de « loin » vient des Regeln réglables.
   const ukRegelnQ=useQuery({queryKey:["unterkunft","regeln"],queryFn:()=>unterkunftRegelnRepository.lesen()});
@@ -2062,7 +2069,36 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     melde({an:"ma:"+id,typ:"schicht_entfernt",prioritaet:"kritisch",
       titel:"Aus Schicht entfernt",
       text:`${baustelle} · ${tt(DAYS[d])} — du bist für diesen Einsatz NICHT mehr eingeplant.`,
-      ziel:{tab:"plan",wi,weekTag:week.tag,block:bi,tag:d}});};
+      ziel:{tab:"plan",wi,weekTag:week.tag,block:bi,tag:d}});
+    // REVUE 08.08 — §3.3 : retirer quelqu'un d'une Schicht confirmée
+    // déclenche une chaîne (Fahrgemeinschaft, Unterkunft, Material,
+    // Kraftstoff, Lohn, LN). L'analyse existait, testée, et n'était
+    // appelée NULLE PART : l'Einsatzleiter retirait un nom et ne voyait
+    // jamais ce qu'il venait de déclencher. Elle part maintenant au
+    // Verlauf, et l'essentiel s'affiche tout de suite.
+    try{
+      const dd=dayDate(week.monday,d);
+      const fgSt=dd?maFgStatusAm({fahrgemeinschaften:fgListe,vorschlaege:fgVorschlaegeListe,
+        maIdOderName:clean(altName),datum:isoDay(dd)}).stufe:"";
+      const imp=schichtAenderungsImpakt({name:clean(altName),baustelle,
+        datum:dd?isoDay(dd):"",
+        zustand:{bestaetigt:true,
+          inFahrgemeinschaft:fgSt==="fahrer"||fgSt==="mitfahrer",
+          istFahrer:fgSt==="fahrer",
+          unterkunft:!!(dd&&maUnterkunftAm(unterkuenfte,clean(altName),dd)),
+          materialGeplant:(b&&b.mat?b.mat:[]).filter(m=>(+(m.tag??0))===d).length,
+          kraftstoffAnfrage:false,
+          lnOffen:!!(b&&b.days&&b.days[d]&&clean(b.days[d].ln))}});
+      logEreignis({domaene:"planung",aktion:"aus_schicht_entfernt",
+        ref:{weekTag:week.tag,block:bi,tag:d,baustelle},nachher:clean(altName),
+        details:{wirkung:{bestaetigungenZurueck:1,betroffene:[clean(altName)],
+          fahrgemeinschaft:fgSt==="fahrer"||fgSt==="mitfahrer",
+          material:(b&&b.mat?b.mat:[]).filter(m=>(+(m.tag??0))===d).length,
+          notifikationen:1},folgen:imp.folgen}})
+        .catch(err=>console.warn("[plan] Verlauf",err));
+      if(imp.folgen.length>1)
+        toast(`${imp.titel} — ${imp.folgen.map(f=>tt(f.text)).join(" · ")}`,"warn");
+    }catch(err){console.warn("[plan] Impakt",err);}};
   // Bloc 9 (mission 48) : « le Mitarbeiter ne doit pas pouvoir être planifié »
   // quand un document obligatoire est manquant/expiré/non contrôlé/unklar/
   // ungültig. Appliqué ICI — le point de passage de TOUTE affectation
@@ -2209,11 +2245,30 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                 const m=String(D.uhrzeit).match(/^\s*(\d{1,2})[:.](\d{2})/);if(!m)return null;
                 const start=new Date(dd);start.setHours(+m[1],+m[2],0,0);
                 return Math.round((start-new Date())/3600000);})();
+              // REVUE 08.08 — §3.1 promet des SOLUTIONS, et personne ne les
+              // lui donnait : ersatzKandidaten, unterkunftFrei et le nombre
+              // de problèmes matériel n'étaient jamais transmis. Résultat,
+              // chaque « loesung » valait null et le détecteur matériel ne
+              // pouvait pas se déclencher. On les calcule ici, pour de vrai.
+              const matDesTages=b.mat.filter(m=>(+(m.tag??0))===d);
+              const matProblem=matDesTages.filter(m=>{
+                const st=materialPlanStatus(m,title,planMat.inventar,planMat.bewegungen,planMat.rueckgaben);
+                return /nicht im Bestand|fehlgeschlagen|defekt|nicht geliefert|abgelehnt/i
+                  .test(clean(m.status)||st.status);}).length;
+              // Qui pourrait remplacer : planifiable, présent, et pas déjà
+              // pris ce jour-là. Trois conditions, aucune supposition.
+              const ersatz=dd?(data.stammdaten.mitarbeiter||[])
+                .map(m=>clean(m.name)).filter(Boolean)
+                .filter(nm=>!planbarGrund(nm,"")&&!isAbsent(abs,nm,dd)&&!(dayCount[nm+"|"+d]>0))
+                :[];
+              const ukFrei=dd?unterkuenfte.filter(u=>u&&u.aktiv!==false)
+                .reduce((s,u)=>s+(kapazitaetsBilanz(u,ukZuordnungen,dd).frei||0),0):0;
               const br=schichtBereitschaft({personen,zeitOk,
                 fahrer:{noetig:personen.length>0,vorhanden:mitAuto||fgStatus==="bestaetigt"},
                 fahrgemeinschaft:fgStatus,unterkunft:ukZahlen,
-                material:{geplant:b.mat.filter(m=>(+(m.tag??0))===d).length,problem:0},
+                material:{geplant:matDesTages.length,problem:matProblem},
                 stundenBisStart:stunden!=null&&stunden>=0?stunden:null,
+                ersatzKandidaten:ersatz,unterkunftFrei:ukFrei,
                 hinweise:hinweiseFuerPersonen(notation.stellungnahmen,notation.bewertungEreignisse,
                   personen,data.stammdaten.mitarbeiter)});
               const titel=br.offen.length

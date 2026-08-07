@@ -1,0 +1,171 @@
+// ============================================================
+//  JOSAN Cockpit Academy — le gabarit.
+//  Un seul jeu de fonctions de rendu pour toute la collection : la
+//  cohérence visuelle des 14 guides ne dépend d'aucune discipline
+//  d'écriture, elle est structurelle.
+// ============================================================
+
+export const META = {
+  handbuch: "1.0",
+  app: "2.0",
+  branche: "v2-socle",
+  commit: "a30ee46",
+  stand: "August 2026",
+  standLang: "7. August 2026",
+};
+
+const esc = (s) => String(s == null ? "" : s)
+  .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+/** Texte enrichi : **gras**, `code`, [chip:vert]texte[/chip], §renvoi§. */
+export function t(s) {
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/\[chip:([a-z]+)\]([^[]+)\[\/chip\]/g, '<span class="chip $1">$2</span>')
+    .replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>")
+    .replace(/`([^`]+)`/g, '<code style="font-family:var(--jf-mono);font-size:.92em;background:var(--line-soft);padding:1px 5px;border-radius:5px">$1</code>');
+}
+
+export const p = (s) => `<p>${t(s)}</p>`;
+export const lead = (s) => `<p class="lead">${t(s)}</p>`;
+export const pts = (arr, cls = "") => `<ul class="pts ${cls}">${arr.map((x) => `<li>${t(x)}</li>`).join("")}</ul>`;
+export const check = (arr) => `<ul class="check">${arr.map((x) => `<li>${t(x)}</li>`).join("")}</ul>`;
+
+export const bq = (titre, corps) => `<div class="bq"><div class="t">${esc(titre)}</div>${corps}</div>`;
+export const att = (titre, corps) => `<div class="att"><div class="t">⚠ ${esc(titre)}</div>${corps}</div>`;
+export const ok = (titre, corps) => `<div class="ok"><div class="t">✓ ${esc(titre)}</div>${corps}</div>`;
+export const info = (titre, corps) => `<div class="info"><div class="t">${esc(titre)}</div>${corps}</div>`;
+
+export function sec(n, titre, sub, inner) {
+  return `<section class="sec">
+  <div class="sec-h"><span class="n">${String(n).padStart(2, "0")}</span><h2>${esc(titre)}</h2>${sub ? `<span class="sub">${esc(sub)}</span>` : ""}</div>
+  ${inner}
+</section>`;
+}
+
+/** Capture avec repères ① ② ③ positionnés en pourcentage de l'image. */
+export function shot(bild, legende, reperes = [], opt = {}) {
+  const marques = reperes.map((r, i) =>
+    `<i class="rep${r.sombre ? " sombre" : ""}" style="left:${r.x}%;top:${r.y}%">${i + 1}</i>`).join("");
+  const list = reperes.length
+    ? `<ul class="legende">${reperes.map((r, i) => `<li><span class="p">${i + 1}</span><span><b>${esc(r.titre)}</b> — ${t(r.txt)}</span></li>`).join("")}</ul>`
+    : "";
+  return `<figure class="shot${opt.sombre ? " cadre-sombre" : ""}">
+  <img src="bilder/${bild}.webp" alt="${esc(legende || bild)}" loading="lazy">${marques}
+  ${legende ? `<figcaption>${t(legende)}</figcaption>` : ""}
+</figure>${list}`;
+}
+
+/** Trois captures alignées : état de départ → geste → résultat. */
+export function suite(a, b, c) {
+  const un = (x, cls) => `<figure><div class="etiq ${cls}">${esc(x.etiq)}</div>
+    <div class="shot"><img src="bilder/${x.bild}.webp" alt="${esc(x.txt)}" loading="lazy"></div>
+    <p class="muted" style="margin-top:6px">${t(x.txt)}</p></figure>`;
+  return `<div class="suite">${un(a, "a")}${un(b, "b")}${un(c, "c")}</div>`;
+}
+
+export function tuiles(arr) {
+  return `<div class="tuiles">${arr.map((x) =>
+    `<div class="tuile ${x.c || ""}"><b>${esc(x.v)}</b><span>${esc(x.l)}</span></div>`).join("")}</div>`;
+}
+
+export function tableau(entetes, lignes) {
+  return `<table><thead><tr>${entetes.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead>
+<tbody>${lignes.map((l) => `<tr>${l.map((c) => `<td>${t(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+}
+
+/** Chaîne de conséquences : Schicht storniert → Bestätigung → Kraftstoff … */
+export function chaine(noeuds) {
+  return `<div class="chaine">${noeuds.map((n, i) =>
+    `${i ? '<div class="fl">→</div>' : ""}<div class="n${i ? "" : " dep"}"><span>${esc(n.t)}${n.s ? `<small>${esc(n.s)}</small>` : ""}</span></div>`
+  ).join("")}</div>`;
+}
+
+/** Procédure complète, au format imposé : Ziel → Voraussetzung → étapes → suites. */
+export function proc(x) {
+  const et = (x.etapes || []).map((e) =>
+    `<li><b>${t(e.t)}</b>${e.d ? `<div>${t(e.d)}</div>` : ""}${e.bild ? shot(e.bild, e.legende || "", e.reperes || []) : ""}</li>`).join("");
+  return `<article class="proc">
+  <header><span class="num">${esc(x.num)}</span><b>${esc(x.titre)}</b></header>
+  <div class="proc-corps">
+    <div class="proc-meta">
+      <div><span>Objectif</span>${t(x.ziel)}</div>
+      <div><span>Pré-requis</span>${t(x.voraussetzung)}</div>
+    </div>
+    <ol class="etapes">${et}</ol>
+    ${x.systemreaktion ? bq("Ce que l'app fait toute seule", pts(x.systemreaktion)) : ""}
+    ${x.betroffen && x.betroffen.length ? `<h4>Modules touchés</h4>${tableau(["Module", "Ce qui bouge"], x.betroffen)}` : ""}
+    ${x.wichtig ? att("Important", p(x.wichtig)) : ""}
+    ${x.ergebnis ? ok("Résultat — comment savoir que c'est fait", p(x.ergebnis)) : ""}
+  </div>
+</article>`;
+}
+
+export function journee(arr) {
+  return `<div class="journee">${arr.map((h) =>
+    `<div class="h"><div class="t">${esc(h.h)}</div><div><b>${esc(h.titre)}</b><p>${t(h.txt)}</p></div></div>`).join("")}</div>`;
+}
+
+export function veux(arr) {
+  return `<div class="veux">${arr.map((v) =>
+    `<a href="${esc(v.href || "#")}">${t(v.q)}<span>${esc(v.ou)}</span></a>`).join("")}</div>`;
+}
+
+export function voisins(arr) {
+  return `<div class="voisins">${arr.map((v) =>
+    `<a href="${esc(v.href)}"><i>${v.ic}</i><span>${esc(v.titre)}<small>${esc(v.txt)}</small></span></a>`).join("")}</div>`;
+}
+
+export function carte(ic, titre, corps) {
+  return `<div class="carte"><div class="carte-h"><span class="ic">${ic}</span><b>${esc(titre)}</b></div>${corps}</div>`;
+}
+
+export function grille(n, elements) {
+  return `<div class="grille g${n}">${elements.join("")}</div>`;
+}
+
+/** Couverture d'un guide. */
+export function cover(x) {
+  return `<header class="cover">
+  <div class="cover-marque">
+    <img src="bilder/logo.png" alt="Josan-Bahnbetrieb">
+    <span><b>JOSAN</b><i>COCKPIT</i></span>
+  </div>
+  <span class="cover-academy">${esc(x.kicker || "Josan Cockpit Academy")}</span>
+  <h1>${x.h1}</h1>
+  ${x.claim ? `<p class="claim">${esc(x.claim)}</p>` : ""}
+  <p class="sous">${esc(x.sous)}</p>
+  <div class="cover-meta">
+    <div><span>Handbuch</span><b>Version ${META.handbuch}</b></div>
+    <div><span>Application</span><b>Version ${META.app}</b></div>
+    <div><span>Stand</span><b>${META.standLang}</b></div>
+    <div><span>Référence</span><b>${META.branche} · ${META.commit}</b></div>
+  </div>
+  ${x.bild ? `<div class="cover-shot"><img src="bilder/${x.bild}.webp" alt="${esc(x.sous)}"></div>` : ""}
+</header>`;
+}
+
+export function page({ titre, cover: cov, corps, pied }) {
+  return `<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(titre)}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="academy.css">
+</head>
+<body>
+${cov || ""}
+<main class="page">
+${corps}
+<footer class="pied">
+  <span>JOSAN Cockpit Academy · ${esc(pied || titre)}</span>
+  <span>Handbuch ${META.handbuch} · App ${META.app} · ${esc(META.stand)}</span>
+</footer>
+</main>
+</body>
+</html>`;
+}

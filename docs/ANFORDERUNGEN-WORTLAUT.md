@@ -1761,3 +1761,44 @@ storniert »
    validations, écriture, impacts, Verlauf, notifications, invalidations
    se retrouvent dans chaque repository, et §14.4 (recalcul ciblé par
    clé) est en place et gardé par son banc.]
+
+« de tt ce que je t ai demander tu n as rien oublier? »
+
+[→ (128) LA REVUE QUE JE DEVAIS ET QUE J'AVAIS OUBLIÉE.
+   Quand Wilfrid a coupé les agents (08.08), cinq points de l'optimisation
+   étaient livrés SANS revue — §3.1, §5.1, §4.4, §4.1, §3.3 — et j'avais
+   dit que je les relirais moi-même. Je ne l'avais pas fait. Fait ici, et
+   elle a trouvé le MÊME défaut cinq fois : du code écrit, testé, et que
+   rien n'atteignait.
+
+   · §3.1 BEREITSCHAFT — le module promet des SOLUTIONS (« Ersatz
+     verfügbar », « X freie Plätze »). Aucune ne lui était transmise :
+     `ersatzKandidaten`, `unterkunftFrei` n'étaient jamais passés et
+     `material.problem` était figé à `0`. Chaque « loesung » valait donc
+     null et le détecteur matériel ne pouvait pas se déclencher. Les
+     trois sont calculés pour de vrai — les remplaçants (planifiable +
+     présent + pas déjà pris), les places libres (via les Zuordnungen,
+     sinon on compterait des lits promis ailleurs), les positions
+     matériel en défaut. Vérifié : « 0 ohne Unterkunft, 2 Adresse prüfen
+     → 4 freie Plätze in aktiven Unterkünften ».
+   · §5.1 `schichtDifferenz` — ZÉRO appel. La moitié qui donne son titre
+     à la section (« Durchführung par DIFFÉRENCE ») était morte. Branchée
+     dans le board : ce qui s'est passé comme prévu tient en une ligne,
+     seules les différences se détaillent. Vérifié après constat de deux
+     Schichten : « Franck Nami war nicht dabei ».
+   · §4.1 `fahrzeugEmpfehlung` — ZÉRO appel. Vit maintenant dans
+     « Auto ↔ Mitarbeiter » : on dit combien de personnes et combien de
+     kilomètres, la liste répond avec ses raisons. Vérifié : 5 personnes,
+     180 km → « ★ GG-JS 88 · Größe passt (5/8) ».
+   · §3.3 `schichtAenderungsImpakt` — ZÉRO appel. Retirer un Mitarbeiter
+     confirmé déclenche une chaîne (FG, Unterkunft, Material, Lohn, LN) ;
+     l'Einsatzleiter ne la voyait jamais. Elle part au Verlauf et
+     s'affiche.
+   · §4.4 — `fahrzeugEffizienz` et `abwesenheitOeffentlich` sont appelés
+     depuis leur propre module : pas de défaut.
+
+   DEUX BUGS D'EXÉCUTION que ni le lint ni les 3745 tests n'ont vus, et
+   que le navigateur a montrés en dix secondes : `mat is not defined`
+   (j'avais utilisé le hook Material d'un AUTRE écran) et un import
+   manquant dans le Datencenter. C'est la leçon de la journée : les bancs
+   prouvent la logique, jamais l'intégration.]

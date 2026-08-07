@@ -1,0 +1,323 @@
+/* ============================================================
+   JOSAN Cockpit Academy — feuille de style de la collection.
+   Reprend à l'identique la palette, les rythmes et les formes de
+   l'application (src/styles.js) : le guide doit se lire comme une
+   extension officielle du logiciel, pas comme un document Word.
+   ============================================================ */
+
+:root{
+  --shell:#0C1826; --shell2:#13233A; --shell3:#1B324E;
+  --ink:#1A2738;  --ink2:#28384B;  --body:#45505F;
+  --gold:#B0893C; --gold-soft:#D4BC85; --gold-pale:#F4EBD6; --gold-deep:#8F7434;
+  --paper:#FAF8F4; --card:#FFFFFF; --line:#EAE5DB; --line-soft:#F1ECE2;
+  --slate:#72767E; --slate2:#9AA0A8;
+  --green:#3E7A4C; --green-soft:#EAF2EB;
+  --red:#A2332F;   --red-soft:#F7E9E7;
+  --amber:#B06A22; --amber-soft:#F8EFE3;
+  --blue:#3C6598;  --blue-soft:#EAF0F8;
+  --lilac:#5B3E7A; --lilac-soft:#F0EBF7;
+  --jf:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --jf-mono:ui-monospace,'SFMono-Regular',Consolas,'Liberation Mono',monospace;
+  --w:186mm;                      /* largeur de composition = A4 - marges */
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--jf); font-size:11.4pt; line-height:1.62;
+  font-feature-settings:"kern","liga","tnum";
+}
+a{color:var(--gold-deep); text-decoration:none; border-bottom:1px solid rgba(176,137,60,.35)}
+a:hover{color:var(--gold); border-bottom-color:var(--gold)}
+img{max-width:100%; height:auto}
+
+/* ---------- gabarit ---------- */
+.page{max-width:var(--w); margin:0 auto; padding:0 0 26mm}
+.bloc{margin:0 0 13mm}
+
+/* ============================================================
+   COUVERTURE
+   ============================================================ */
+.cover{
+  position:relative; overflow:hidden; color:#fff;
+  background:
+    radial-gradient(1200px 620px at 22% -10%, rgba(176,137,60,.24), transparent 58%),
+    radial-gradient(900px 520px at 88% 108%, rgba(60,101,152,.30), transparent 55%),
+    linear-gradient(168deg,#13233A 0%,#0C1826 52%,#070E17 100%);
+  padding:26mm 18mm 20mm; margin-bottom:14mm;
+  border-radius:0 0 4px 4px;
+}
+.cover::before{                       /* motif de rails, très discret */
+  content:""; position:absolute; inset:0; opacity:.5;
+  background:repeating-linear-gradient(100deg, rgba(212,188,133,.055) 0 2px, transparent 2px 46px);
+}
+.cover > *{position:relative}
+.cover-marque{display:flex; align-items:center; gap:14px; margin-bottom:22mm}
+.cover-marque img{height:46px; width:auto; background:#fff; padding:8px 13px; border-radius:12px;
+  box-shadow:0 18px 40px -14px rgba(0,0,0,.7), inset 0 0 0 1px rgba(194,154,75,.3)}
+.cover-marque b{display:block; font-size:15pt; font-weight:900; letter-spacing:6px; color:#EFE6CE; line-height:1}
+.cover-marque i{display:block; font-style:normal; font-size:8pt; font-weight:800; letter-spacing:6px; color:#C29A4B; margin-top:4px}
+.cover-academy{
+  display:inline-block; font-size:8pt; font-weight:900; letter-spacing:3.4px; text-transform:uppercase;
+  color:#12253D; background:linear-gradient(135deg,#D4BC85,#B99A56);
+  padding:6px 14px; border-radius:999px; margin-bottom:16px;
+  box-shadow:0 8px 22px -6px rgba(194,154,75,.55);
+}
+.cover h1{margin:0; font-size:44pt; font-weight:900; letter-spacing:-2.2px; line-height:.94; color:#fff}
+.cover h1 em{font-style:normal; color:var(--gold-soft)}
+.cover .claim{margin:14px 0 0; font-size:15pt; font-weight:600; color:#C7D0DB; letter-spacing:.2px}
+.cover .sous{margin:6px 0 0; font-size:11pt; color:#8A97A6; font-weight:600}
+.cover-meta{
+  display:flex; flex-wrap:wrap; gap:0 30px; margin-top:24mm;
+  border-top:1px solid rgba(212,188,133,.24); padding-top:14px;
+}
+.cover-meta div{min-width:120px}
+.cover-meta span{display:block; font-size:7.6pt; font-weight:800; letter-spacing:1.6px; text-transform:uppercase; color:#7E8B9C}
+.cover-meta b{display:block; font-size:11pt; font-weight:800; color:#EFE6CE; margin-top:2px}
+.cover-shot{margin-top:16mm; border-radius:12px; overflow:hidden;
+  box-shadow:0 40px 90px -30px rgba(0,0,0,.85), 0 0 0 1px rgba(212,188,133,.28)}
+.cover-shot img{display:block; width:100%}
+
+/* ============================================================
+   SECTIONS — même signature que les « Sec » de l'application
+   ============================================================ */
+.sec{margin:0 0 11mm; break-inside:auto}
+.sec-h{display:flex; align-items:baseline; gap:14px; padding-bottom:7px; margin-bottom:14px;
+  border-bottom:1.5px solid var(--line)}
+.sec-h .n{font-size:14pt; font-weight:900; color:var(--gold); letter-spacing:1px; font-variant-numeric:tabular-nums}
+.sec-h h2{margin:0; font-size:12.5pt; font-weight:900; letter-spacing:1.5px; text-transform:uppercase; color:var(--ink)}
+.sec-h .sub{margin-left:auto; font-size:9pt; color:var(--slate2); font-weight:600; letter-spacing:.2px}
+.sec > p:first-of-type{margin-top:0}
+
+h3{font-size:12.5pt; font-weight:800; letter-spacing:-.2px; margin:8mm 0 5px; color:var(--ink)}
+h4{font-size:10.6pt; font-weight:800; margin:6mm 0 4px; color:var(--ink2)}
+p{margin:0 0 9px}
+.lead{font-size:12.4pt; line-height:1.55; color:var(--ink2); font-weight:500}
+.muted{color:var(--slate); font-size:9.6pt}
+
+/* ============================================================
+   CARTES, GRILLES
+   ============================================================ */
+.carte{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px;
+  box-shadow:0 1px 0 rgba(26,39,56,.03); break-inside:avoid}
+.carte + .carte{margin-top:9px}
+.carte-h{display:flex; align-items:center; gap:9px; margin-bottom:8px}
+.carte-h b{font-size:11pt; font-weight:800}
+.carte-h .ic{width:26px; height:26px; flex:0 0 auto; border-radius:8px; display:grid; place-items:center;
+  font-size:12pt; background:var(--gold-pale)}
+.grille{display:grid; gap:9px}
+.g2{grid-template-columns:1fr 1fr}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+
+/* tuiles de chiffres — reprend les « stat tiles » de l'app */
+.tuiles{display:grid; grid-template-columns:repeat(4,1fr); gap:9px}
+.tuile{background:var(--card); border:1px solid var(--line); border-left:4px solid var(--gold);
+  border-radius:12px; padding:12px 14px}
+.tuile b{display:block; font-size:20pt; font-weight:900; line-height:1; letter-spacing:-1px}
+.tuile span{display:block; margin-top:5px; font-size:7.8pt; font-weight:800; letter-spacing:1.3px;
+  text-transform:uppercase; color:var(--slate)}
+.tuile.vert{border-left-color:var(--green)} .tuile.vert b{color:var(--green)}
+.tuile.rouge{border-left-color:var(--red)} .tuile.rouge b{color:var(--red)}
+.tuile.ambre{border-left-color:var(--amber)} .tuile.ambre b{color:var(--amber)}
+.tuile.bleu{border-left-color:var(--blue)} .tuile.bleu b{color:var(--blue)}
+
+/* ============================================================
+   CAPTURES D'ÉCRAN + REPÈRES NUMÉROTÉS
+   ============================================================ */
+.shot{position:relative; margin:12px 0 6px; border-radius:12px; overflow:hidden;
+  border:1px solid var(--line); background:#fff;
+  box-shadow:0 22px 50px -26px rgba(12,24,38,.55); break-inside:avoid}
+.shot img{display:block; width:100%}
+.shot.cadre-sombre{border-color:rgba(12,24,38,.25)}
+.shot figcaption{padding:8px 13px; font-size:8.8pt; color:var(--slate); background:var(--line-soft);
+  border-top:1px solid var(--line); font-weight:600}
+.shot .rep{                                   /* pastille ① placée en % */
+  position:absolute; transform:translate(-50%,-50%);
+  width:23px; height:23px; border-radius:50%; display:grid; place-items:center;
+  font-size:9.5pt; font-weight:900; color:#12253D;
+  background:linear-gradient(135deg,#EAD9AE,#C29A4B);
+  box-shadow:0 0 0 2.5px rgba(255,255,255,.92), 0 6px 16px -4px rgba(0,0,0,.55);
+}
+.shot .rep.sombre{color:#F4EBD6; background:linear-gradient(135deg,#2A3B52,#12253D);
+  box-shadow:0 0 0 2.5px rgba(212,188,133,.85), 0 6px 16px -4px rgba(0,0,0,.55)}
+.legende{list-style:none; margin:10px 0 0; padding:0; display:grid; gap:6px}
+.legende li{display:flex; gap:10px; align-items:baseline; font-size:10pt}
+.legende .p{flex:0 0 auto; width:20px; height:20px; border-radius:50%; display:grid; place-items:center;
+  font-size:8.6pt; font-weight:900; color:#12253D; background:linear-gradient(135deg,#EAD9AE,#C29A4B)}
+.legende b{font-weight:800}
+
+/* suite avant → action → après */
+.suite{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:10px 0}
+.suite figure{margin:0}
+.suite .etiq{font-size:7.8pt; font-weight:900; letter-spacing:1.4px; text-transform:uppercase;
+  color:var(--slate); margin-bottom:5px}
+.suite .etiq.a{color:var(--blue)} .suite .etiq.b{color:var(--amber)} .suite .etiq.c{color:var(--green)}
+
+/* ============================================================
+   BLOCS DE SENS
+   ============================================================ */
+.bq{border-left:3px solid var(--gold); background:var(--gold-pale); border-radius:0 10px 10px 0;
+  padding:11px 15px; margin:10px 0; break-inside:avoid}
+.bq .t{font-size:8pt; font-weight:900; letter-spacing:1.5px; text-transform:uppercase; color:var(--gold-deep);
+  margin-bottom:4px}
+.bq p:last-child{margin-bottom:0}
+
+.att{border-left:3px solid var(--red); background:var(--red-soft); border-radius:0 10px 10px 0;
+  padding:11px 15px; margin:10px 0; break-inside:avoid}
+.att .t{font-size:8pt; font-weight:900; letter-spacing:1.5px; text-transform:uppercase; color:var(--red); margin-bottom:4px}
+.att p:last-child{margin-bottom:0}
+
+.ok{border-left:3px solid var(--green); background:var(--green-soft); border-radius:0 10px 10px 0;
+  padding:11px 15px; margin:10px 0; break-inside:avoid}
+.ok .t{font-size:8pt; font-weight:900; letter-spacing:1.5px; text-transform:uppercase; color:var(--green); margin-bottom:4px}
+.ok p:last-child{margin-bottom:0}
+
+.info{border-left:3px solid var(--blue); background:var(--blue-soft); border-radius:0 10px 10px 0;
+  padding:11px 15px; margin:10px 0; break-inside:avoid}
+.info .t{font-size:8pt; font-weight:900; letter-spacing:1.5px; text-transform:uppercase; color:var(--blue); margin-bottom:4px}
+.info p:last-child{margin-bottom:0}
+
+/* ============================================================
+   PROCÉDURE (Aufgabe)
+   ============================================================ */
+.proc{border:1px solid var(--line); border-radius:16px; overflow:hidden; margin:0 0 10mm;
+  background:var(--card); box-shadow:0 1px 0 rgba(26,39,56,.03)}
+.proc > header{background:linear-gradient(100deg,#13233A,#0C1826); color:#fff; padding:13px 18px;
+  display:flex; align-items:center; gap:12px}
+.proc > header .num{font-size:8pt; font-weight:900; letter-spacing:1.6px; color:#C29A4B;
+  border:1px solid rgba(194,154,75,.45); border-radius:999px; padding:3px 9px; flex:0 0 auto}
+.proc > header b{font-size:12pt; font-weight:800; letter-spacing:-.2px}
+.proc-corps{padding:16px 18px}
+.proc-meta{display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-bottom:12px}
+.proc-meta div{background:var(--line-soft); border-radius:10px; padding:9px 12px}
+.proc-meta span{display:block; font-size:7.6pt; font-weight:900; letter-spacing:1.4px; text-transform:uppercase;
+  color:var(--slate); margin-bottom:2px}
+.etapes{counter-reset:etp; list-style:none; margin:0; padding:0}
+.etapes > li{position:relative; padding:0 0 6px 34px; margin-bottom:10px; break-inside:avoid}
+.etapes > li::before{counter-increment:etp; content:counter(etp);
+  position:absolute; left:0; top:1px; width:23px; height:23px; border-radius:8px; display:grid; place-items:center;
+  font-size:9.6pt; font-weight:900; color:#fff; background:linear-gradient(135deg,#28384B,#13233A)}
+.etapes > li > b{display:block; font-weight:800; margin-bottom:2px}
+.etapes .shot{margin-top:8px}
+
+/* ============================================================
+   CHAÎNE DE CONSÉQUENCES — « Was passiert im Hintergrund? »
+   ============================================================ */
+.chaine{display:flex; flex-wrap:wrap; align-items:stretch; gap:0; margin:12px 0; break-inside:avoid}
+.chaine .n{position:relative; background:var(--card); border:1px solid var(--line); border-radius:11px;
+  padding:9px 13px; font-size:9.4pt; font-weight:800; display:flex; align-items:center; gap:7px}
+.chaine .n small{display:block; font-size:7.6pt; font-weight:700; color:var(--slate); letter-spacing:.3px}
+.chaine .fl{display:grid; place-items:center; padding:0 7px; color:var(--gold); font-size:13pt; font-weight:900}
+.chaine .n.dep{background:linear-gradient(100deg,#13233A,#0C1826); color:#fff; border-color:#0C1826}
+.chaine .n.dep small{color:#C29A4B}
+
+/* ============================================================
+   TABLEAUX
+   ============================================================ */
+table{width:100%; border-collapse:collapse; margin:10px 0; font-size:9.9pt; break-inside:auto}
+thead th{background:var(--shell); color:#EFE6CE; text-align:left; font-size:8pt; font-weight:900;
+  letter-spacing:1.2px; text-transform:uppercase; padding:9px 12px}
+thead th:first-child{border-radius:9px 0 0 0} thead th:last-child{border-radius:0 9px 0 0}
+tbody td{border-bottom:1px solid var(--line); padding:9px 12px; vertical-align:top}
+tbody tr:nth-child(even) td{background:#FCFAF7}
+tbody td b{font-weight:800}
+
+/* ============================================================
+   PASTILLES / STATUTS — mêmes couleurs que l'écran
+   ============================================================ */
+.chip{display:inline-block; padding:2px 9px; border-radius:999px; font-size:8.4pt; font-weight:800;
+  letter-spacing:.3px; border:1px solid; white-space:nowrap}
+.chip.vert{color:var(--green); background:var(--green-soft); border-color:rgba(62,122,76,.3)}
+.chip.rouge{color:var(--red); background:var(--red-soft); border-color:rgba(162,51,47,.3)}
+.chip.ambre{color:var(--amber); background:var(--amber-soft); border-color:rgba(176,106,34,.3)}
+.chip.bleu{color:var(--blue); background:var(--blue-soft); border-color:rgba(60,101,152,.3)}
+.chip.lilas{color:var(--lilac); background:var(--lilac-soft); border-color:rgba(91,62,122,.3)}
+.chip.or{color:var(--gold-deep); background:var(--gold-pale); border-color:rgba(176,137,60,.35)}
+.chip.gris{color:var(--slate); background:var(--line-soft); border-color:var(--line)}
+
+/* ============================================================
+   LISTES
+   ============================================================ */
+ul.pts{list-style:none; margin:0 0 9px; padding:0; display:grid; gap:5px}
+ul.pts li{position:relative; padding-left:17px}
+ul.pts li::before{content:""; position:absolute; left:2px; top:.62em; width:5px; height:5px; border-radius:50%;
+  background:var(--gold)}
+ul.non li::before{background:var(--red)}
+ul.oui li::before{background:var(--green)}
+
+ul.check{list-style:none; margin:0; padding:0; display:grid; gap:6px}
+ul.check li{position:relative; padding-left:26px; font-size:10.2pt}
+ul.check li::before{content:""; position:absolute; left:0; top:.16em; width:15px; height:15px; border-radius:4px;
+  border:1.6px solid var(--gold); background:#fff}
+
+/* journée type */
+.journee{display:grid; gap:0; margin:10px 0}
+.journee .h{display:grid; grid-template-columns:74px 1fr; gap:14px; padding:11px 0;
+  border-top:1px solid var(--line); break-inside:avoid}
+.journee .h:first-child{border-top:none}
+.journee .t{font-family:var(--jf-mono); font-size:11pt; font-weight:800; color:var(--gold-deep);
+  letter-spacing:-.5px; padding-top:1px}
+.journee .h b{display:block; font-weight:800; margin-bottom:1px}
+.journee .h p{margin:0; font-size:10pt; color:var(--body)}
+
+/* index « je veux… » */
+.veux{display:grid; gap:0}
+.veux a{display:grid; grid-template-columns:1fr auto; gap:14px; padding:9px 2px; border-bottom:1px solid var(--line);
+  border-bottom-style:dotted; color:var(--ink); font-weight:600; font-size:10.3pt}
+.veux a:hover{color:var(--gold-deep); background:var(--gold-pale)}
+.veux a span{color:var(--slate); font-weight:700; font-size:9.4pt; white-space:nowrap}
+
+/* liens vers les autres guides */
+.voisins{display:grid; grid-template-columns:repeat(2,1fr); gap:8px}
+.voisins a{display:flex; gap:10px; align-items:center; background:var(--card); border:1px solid var(--line);
+  border-radius:11px; padding:10px 13px; color:var(--ink); font-weight:700; font-size:10pt}
+.voisins a i{font-style:normal; font-size:14pt}
+.voisins a small{display:block; font-weight:600; color:var(--slate); font-size:8.6pt}
+
+/* pied de page */
+.pied{margin-top:14mm; padding-top:9px; border-top:1.5px solid var(--line);
+  display:flex; justify-content:space-between; gap:20px; font-size:8.6pt; color:var(--slate2); font-weight:600}
+
+/* ============================================================
+   PORTAIL (index.html)
+   ============================================================ */
+.portail{display:grid; grid-template-columns:repeat(3,1fr); gap:11px}
+.tuile-g{display:block; background:var(--card); border:1px solid var(--line); border-radius:16px;
+  padding:17px 18px 15px; color:var(--ink); position:relative; overflow:hidden;
+  box-shadow:0 1px 0 rgba(26,39,56,.03)}
+.tuile-g:hover{border-color:var(--gold); box-shadow:0 18px 40px -24px rgba(12,24,38,.5)}
+.tuile-g .ic{font-size:22pt; line-height:1; margin-bottom:9px; display:block}
+.tuile-g b{display:block; font-size:12pt; font-weight:900; letter-spacing:-.3px}
+.tuile-g .cl{display:block; font-size:9pt; font-weight:700; color:var(--gold-deep); margin-top:2px}
+.tuile-g p{margin:7px 0 0; font-size:9.4pt; color:var(--body); line-height:1.5}
+.tuile-g .liens{margin-top:11px; display:flex; gap:7px; font-size:8.4pt; font-weight:800}
+.tuile-g .liens span{border:1px solid var(--line); border-radius:999px; padding:3px 9px; color:var(--slate)}
+
+/* ============================================================
+   IMPRESSION / PDF — A4
+   ============================================================ */
+@page{size:A4; margin:16mm 12mm 15mm}
+@page:first{margin:0}
+
+@media print{
+  body{background:#fff; font-size:10.2pt}
+  .page{max-width:none; padding:0}
+  .cover{margin:0 0 12mm; padding:24mm 16mm 18mm; border-radius:0;
+    break-after:page; -webkit-print-color-adjust:exact; print-color-adjust:exact}
+  .no-print{display:none !important}
+  .sec{break-inside:auto}
+  .sec-h{break-after:avoid}
+  h3,h4{break-after:avoid}
+  .proc,.carte,.shot,.chaine,.tuile,.bq,.att,.ok,.info{break-inside:avoid}
+  .saut{break-before:page}
+  a{color:var(--ink); border-bottom:none}
+  *{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+}
+
+@media screen and (max-width:900px){
+  .page{padding:0 16px 40px}
+  .g2,.g3,.g4,.tuiles,.portail,.suite,.voisins,.proc-meta{grid-template-columns:1fr}
+  .cover h1{font-size:32pt}
+}
