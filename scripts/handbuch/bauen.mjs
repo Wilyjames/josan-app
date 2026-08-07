@@ -182,12 +182,12 @@ const GLOSSAR_COMMUN = [
    PORTAIL
    ============================================================ */
 function portail() {
-  const cartes = PROFILE.map((x) => `<a class="tuile-g" href="${x.id}.html">
+  const cartes = PROFILE.map((x) => `<div class="tuile-g">
     <span class="ic">${x.ic}</span>
-    <b>${x.titel}</b><span class="cl">${x.claim}</span>
+    <a href="${x.id}.html" class="titre"><b>${x.titel}</b></a><span class="cl">${x.claim}</span>
     <p>${t(x.mission)}</p>
-    <span class="liens"><span>Guide complet</span><span>Quick Start</span></span>
-  </a>`).join("");
+    <span class="liens"><a href="${x.id}.html">Guide complet</a><a href="${x.id}-quickstart.html">Prise en main</a></span>
+  </div>`).join("");
 
   const corps = [
     sec(1, "La collection", `${PROFILE.length} profils · ${PROFILE.length * 2 + 2} documents`,

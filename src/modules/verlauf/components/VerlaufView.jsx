@@ -23,7 +23,8 @@ import { DROLE_LABEL } from "../../../lib/roles.js";
 import { downloadText } from "../../../lib/files.js";
 // §12.3 — les conséquences d'un changement, et la règle « un événement ne
 // se modifie pas : une correction est une entrée de plus ».
-import { konsequenzen, mitKorrekturen } from "../../../lib/konsequenzen.js";
+import { konsequenzen, mitKorrekturen, korrekturEintrag, istKorrektur } from "../../../lib/konsequenzen.js";
+import { logEreignis, verlaufAkteur } from "../../../lib/verlauf.js";
 
 // Le nom lisible d'un domaine — le reste s'affiche tel quel (aucun
 // domaine ne peut donc « disparaître » faute d'étiquette).
@@ -85,6 +86,27 @@ export default function VerlaufView({ toast }) {
   // mais elle porte le renvoi vers sa correction. On ne réécrit rien.
   const quelle = useMemo(() => mitKorrekturen(mitArchiv ? [...alle, ...archiv] : alle),
     [alle, archiv, mitArchiv]);
+
+  // §12.3 — la correction. Elle n'efface RIEN : elle ajoute une entrée qui
+  // pointe l'ancienne et fige ce qu'elle disait. Réservée à ceux qui
+  // peuvent déjà lire le journal (Admin / GF / Teamleiter, garde `allow`).
+  const [korrFuer, setKorrFuer] = useState(null);
+  const [korrGrund, setKorrGrund] = useState("");
+  const darfKorrigieren = true;
+  const korrigieren = async (e) => {
+    const k = korrekturEintrag({ original: e, akteur: verlaufAkteur()?.name || "", grund: korrGrund });
+    if (k.fehler) { toast && toast(tt(k.fehler), "err"); return; }
+    try {
+      await logEreignis({ domaene: e.domaene || "app", aktion: "eintrag_richtiggestellt",
+        grund: korrGrund, ref: { korrigiert: e.id },
+        vorher: k.eintrag.vorher.aktion, nachher: null,
+        details: { art: "korrektur", korrigiert: e.id, vorher: k.eintrag.vorher } });
+      setKorrFuer(null); setKorrGrund("");
+      toast && toast("✓ " + tt("Richtigstellung eingetragen — die ursprüngliche Zeile bleibt stehen."));
+      const frisch = await verlaufListe();
+      setAlle(Array.isArray(frisch) ? frisch : []);
+    } catch (err) { toast && toast(tt(err.message || "Fehlgeschlagen"), "err"); }
+  };
 
   // Les domaines viennent des DONNÉES — un nouveau module apparaît tout seul.
   const domaenen = useMemo(
@@ -216,8 +238,29 @@ export default function VerlaufView({ toast }) {
                     {e.korrigiertDurch[0].akteur ? ` (${e.korrigiertDurch[0].akteur})` : ""}
                   </div>
                 )}
-                {e.art === "korrektur" && e.korrigiert && (
+                {istKorrektur(e).korrektur && (
                   <div className="vlf-korrektur">✎ {tt("Korrektur einer früheren Eintragung")}</div>
+                )}
+                {/* §12.3 — CORRIGER, C'EST ÉCRIRE UNE ENTRÉE DE PLUS. L'ancienne
+                    reste telle qu'elle a été écrite : sinon le journal ne prouve
+                    plus rien, il raconte la dernière version de l'histoire. */}
+                {darfKorrigieren && !e.ueberholt && !istKorrektur(e).korrektur && (
+                  <div className="vlf-korr-akt no-print">
+                    {korrFuer === e.id ? (
+                      <>
+                        <input className="inp sm" style={{ minWidth: 220 }}
+                          placeholder={tt("Was war falsch? (Pflicht)")}
+                          value={korrGrund} onChange={(ev) => setKorrGrund(ev.target.value)} />
+                        <button className="btn-ghost sm" disabled={!korrGrund.trim()}
+                          onClick={() => korrigieren(e)}>✎ {tt("Korrektur eintragen")}</button>
+                        <button className="linkbtn" onClick={() => setKorrFuer(null)}>{tt("Abbrechen")}</button>
+                      </>
+                    ) : (
+                      <button className="linkbtn"
+                        onClick={() => { setKorrFuer(e.id); setKorrGrund(""); }}>
+                        ✎ {tt("Diese Eintragung richtigstellen")}</button>
+                    )}
+                  </div>
                 )}
                 {refText(e.ref) && <div className="fns vlf-ref">{refText(e.ref)}</div>}
               </div>

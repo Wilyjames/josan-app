@@ -45,7 +45,9 @@ code{font-family:var(--jf-mono); font-size:.9em; background:var(--line-soft);
 .topnav{position:sticky; top:0; z-index:60; background:rgba(250,248,244,.94);
   backdrop-filter:blur(10px); border-bottom:1px solid var(--line)}
 .topnav-in{max-width:var(--w); margin:0 auto; padding:9px var(--pad);
-  display:flex; gap:6px 16px; align-items:center; flex-wrap:wrap; font-size:13px}
+  display:flex; gap:16px; align-items:center; font-size:13px;
+  overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none}
+.topnav-in::-webkit-scrollbar{display:none}
 .topnav a{border:none; font-weight:700; color:var(--slate); white-space:nowrap}
 .topnav a:hover{color:var(--ink)}
 .topnav a.marque{font-weight:900; letter-spacing:2px; color:var(--gold-deep); font-size:12px}
@@ -258,6 +260,11 @@ ul.check li::before{content:""; position:absolute; left:0; top:.2em; width:17px;
 .journee .h b{display:block; font-weight:800; margin-bottom:1px}
 .journee .h p{margin:0; font-size:14.5px; color:var(--body)}
 
+@media (max-width:520px){
+  .journee .h{grid-template-columns:1fr; gap:3px}
+  .journee .t{font-size:12.5px; letter-spacing:0; text-transform:uppercase; font-weight:900}
+}
+
 /* index « je veux… » */
 .veux{display:grid}
 .veux a{display:flex; justify-content:space-between; gap:14px; padding:11px 2px;
@@ -286,8 +293,11 @@ ul.check li::before{content:""; position:absolute; left:0; top:.2em; width:17px;
 .tuile-g b{display:block; font-size:18px; font-weight:900; letter-spacing:-.3px}
 .tuile-g .cl{display:block; font-size:13.5px; font-weight:700; color:var(--gold-deep); margin-top:2px}
 .tuile-g p{margin:8px 0 0; font-size:14.5px; color:var(--body); line-height:1.5}
-.tuile-g .liens{margin-top:12px; display:flex; gap:8px; font-size:12px; font-weight:800; flex-wrap:wrap}
-.tuile-g .liens span{border:1px solid var(--line); border-radius:999px; padding:3px 10px; color:var(--slate)}
+.tuile-g .titre{border:none; color:inherit}
+.tuile-g .titre:hover b{color:var(--gold-deep)}
+.tuile-g .liens{margin-top:13px; display:flex; gap:8px; font-size:12px; font-weight:800; flex-wrap:wrap}
+.tuile-g .liens a{border:1px solid var(--line); border-radius:999px; padding:4px 11px; color:var(--slate); background:#fff}
+.tuile-g .liens a:hover{border-color:var(--gold); color:var(--gold-deep)}
 
 /* ============================================================
    ÉCRANS LARGES

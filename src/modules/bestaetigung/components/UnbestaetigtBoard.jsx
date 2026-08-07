@@ -18,6 +18,9 @@ import { waLink, uid } from "../../../lib/format.js";
 import { maByName } from "../../../lib/lohn.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { weekEinsaetze } from "../../../lib/woche.js";
+import { dayDate } from "../../../lib/dates.js";
+// §3.4 — l'escalade des relances, pilotée par le temps qui reste.
+import { relanceStufe } from "../versionierung.js";
 import { sKey, wKey, wochenStatus, legacyProjektion } from "../logic.js";
 import { neueRueckmeldung, vorZeit } from "../rueck.js";
 import { bestaetigungRepository, rueckRepository } from "../repository.js";
@@ -26,14 +29,46 @@ import { useUnbestaetigt } from "../hooks.js";
 const TAGE = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
 const schichtLabel = (e) => `${TAGE[e.tag] || "?"} ${e.uhrzeit || ""} · ${e.baustelle || "Einsatz"}`;
 
+// §3.4 (Konzept Optimierung 08.08) — L'ESCALADE SUIT LE TEMPS QUI RESTE,
+// pas le nombre de rappels déjà envoyés. À six heures du départ, un premier
+// silence est plus grave que trois silences à deux semaines. On cherche donc
+// la Schicht non confirmée la PLUS PROCHE, et c'est elle qui commande.
+const stundenBisNaechste = (z, monday) => {
+  if (!monday) return null;
+  const alle = [...(z.offen || []), ...(z.pendeln || []), ...(z.geaendert || [])];
+  let min = null;
+  for (const e of alle) {
+    const d = dayDate(monday, e.tag);
+    if (!d) continue;
+    const m = String(e.uhrzeit || "").match(/^\s*(\d{1,2})[:.](\d{2})/);
+    const start = new Date(d);
+    start.setHours(m ? +m[1] : 0, m ? +m[2] : 0, 0, 0);
+    const h = (start - new Date()) / 3600000;
+    if (min == null || h < min) min = h;
+  }
+  return min == null ? null : Math.round(min * 10) / 10;
+};
+const RELANCE_FARBE = { ersatz: "rot", el_alarm: "rot", prioritaer: "orange",
+  einfach: "grau", keine: "gruen" };
+
 export default function UnbestaetigtBoard({ week, data, drole, waState, conf, setConf, msgs, setMsgs, toast }) {
   const ub = useUnbestaetigt(week, { waState });
   const [erfassenFuer, setErfassenFuer] = useState(null); // nom du MA (panneau inline)
   const [grund, setGrund] = useState("");
   const [busy, setBusy] = useState(false);
+  // §3.4 — quand il faut REMPLACER, proposer des noms. Un remplaçant est
   const darf = ["master", "chefin", "einsatzleiter"].includes(drole || "");
   const wer = DROLE_LABEL[drole] || "Disposition";
   const sd = data.stammdaten;
+  // quelqu'un qui n'est pas déjà attendu ailleurs ce jour-là ; sans cette
+  // condition on proposerait de déshabiller un chantier pour vêtir l'autre.
+  const ersatzFuer = (z) => {
+    const busyNamen = new Set((ub.zeilen || []).map((x) => x.name));
+    return ((sd && sd.mitarbeiter) || [])
+      .map((m) => m.name).filter(Boolean)
+      .filter((n) => n !== z.name && !busyNamen.has(n))
+      .slice(0, 6);
+  };
   const telOf = (n) => { const m = maByName(sd, n); return (m && m.tel) || ""; };
 
   if (!week) return null;
@@ -149,6 +184,25 @@ export default function UnbestaetigtBoard({ week, data, drole, waState, conf, se
               <span className={"ub-stufe s" + z.stufe} title={tt("Eskalationsstufe der Erinnerungen")}>
                 {tt("Stufe")} {z.stufe}{z.erinnerungen.length > 0 && ` · ${z.erinnerungen.length}× ${tt("erinnert")}`}
                 {z.stufe >= 3 && " · " + tt("Eskalation Teamleitung")}</span>
+              {/* §3.4 — ce que le TEMPS RESTANT dicte. Un refus ne se relance
+                  pas : il se remplace, quel que soit le délai. */}
+              {(() => {
+                const rel = relanceStufe({
+                  stundenBisStart: stundenBisNaechste(z, week && week.monday),
+                  bestaetigt: false, abgelehnt: (z.abgelehnt || []).length > 0,
+                  ersatzKandidaten: ersatzFuer(z) });
+                // « keine » a DEUX sens : encore le temps (rien à dire), ou
+                // la Schicht est passée (et là il y a beaucoup à dire — seul
+                // l'Einsatzleiter peut encore inscrire). On ne tait que le
+                // premier.
+                if (rel.stufe === "keine" && !/Vergangenheit/.test(rel.text)) return null;
+                return (
+                  <span className={"kf-chip " + (RELANCE_FARBE[rel.stufe] || "grau")}
+                    title={rel.aktion ? tt(rel.aktion) : ""}>
+                    {rel.stufe === "keine" ? "⌛ " : ""}{tt(rel.text)}
+                    {rel.aktion ? ` · ${tt(rel.aktion)}` : ""}
+                  </span>);
+              })()}
             </div>
           </div>
           <div className="ub-btns no-print">

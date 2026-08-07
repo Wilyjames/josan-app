@@ -264,6 +264,11 @@ const kv = {
       const note = [clean(trajektReal), ziele.length > 1 ? `${ziele.length} Baustellen` : ""].filter(Boolean).join(" · ");
       await sSet(TB_ZUORDNUNG_KEY, { ...Z, [beleg.id]: { ziele, note, modus: "manuell", von: jetzt, ts: jetzt } });
     }
+    // §11.1 — LE BELEG EST LÀ : la relance « Tankbeleg fehlt » n'a plus
+    // d'objet. Elle se retire au lieu d'attendre que le Mitarbeiter la
+    // marque lue — sinon il garde une cloche rouge pour un travail fait.
+    try { await notificationsRepository.zurueckziehen("beleg-fehlt:" + beleg.id); }
+    catch (e) { console.warn("[kraftstoff] Meldung zurückziehen", e); }
     // Miroir des notifications serveur : différence au MA, Prüfung au gestionnaire.
     if (diff < 0)
       await melde({ an: "ma:" + maId, typ: "tankbeleg_differenz", prioritaet: "wichtig",
@@ -680,7 +685,10 @@ const kv = {
       belege: S.belege.map((x) => x.id === belegId
         ? { ...x, erinnerungsStufe: stufe, letzteErinnerungAm: jetzt } : x),
     });
+    // §11.1 — un id DÉTERMINISTE : sans lui, la relance s'empile à chaque
+    // rappel et surtout personne ne peut la retirer quand le beleg arrive.
     await melde({ an: "ma:" + a.maId, typ: "tankbeleg_fehlt", prioritaet: "wichtig",
+      id: "beleg-fehlt:" + belegId,
       titel: "Tankbeleg fehlt — bitte einreichen",
       text: `Für die Zahlung von ${euro(b.betragGesendet)} fehlt noch der Beleg. Bitte Foto + Betrag einreichen.`,
       ziel: { tab: "antr" } });

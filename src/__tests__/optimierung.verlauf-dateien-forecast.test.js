@@ -8,7 +8,7 @@
 //  façons de se raconter une histoire plus jolie que les faits.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { konsequenzen, korrekturEintrag, mitKorrekturen, verlaufSuchen } from "../lib/konsequenzen.js";
+import { konsequenzen, korrekturEintrag, mitKorrekturen, verlaufSuchen, istKorrektur } from "../lib/konsequenzen.js";
 import {
   dubletten, qualitaet, vollstaendigkeit, DUBLETTE_SICHER, DUBLETTE_WAHRSCHEINLICH,
 } from "../modules/dateien/qualitaet.js";
@@ -55,6 +55,17 @@ describe("§12.3 — le Verlauf dit ce que ça a ENTRAÎNÉ", () => {
     expect(liste[0].ueberholt).toBe(true);
     expect(liste[0].korrigiertDurch[0].grund).toBe("Tippfehler");
     expect(liste[0].aktion, "l'original n'a pas été réécrit").toBe("a");
+  });
+  it("la marque se lit AUSSI sous `details` — c'est là que le journal l'écrit", () => {
+    // DÉFAUT TROUVÉ À L'ÉCRAN : `logEreignis` range ce qu'on lui passe sous
+    // `details`. Un lecteur qui ne regarde que la racine ne voit aucune
+    // correction — et le journal ment par omission.
+    const liste = mitKorrekturen([
+      { id: "e1", aktion: "a" },
+      { id: "k1", grund: "Tippfehler", details: { art: "korrektur", korrigiert: "e1" } }]);
+    expect(liste[0].ueberholt).toBe(true);
+    expect(istKorrektur(liste[1]).korrektur).toBe(true);
+    expect(istKorrektur({ id: "x" }).korrektur, "une entrée ordinaire n'est pas une correction").toBe(false);
   });
 
   it("la recherche répond aux quatre vraies questions", () => {

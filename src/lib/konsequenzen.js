@@ -81,15 +81,30 @@ export function korrekturEintrag({ original, akteur, grund, aenderung } = {}) {
   };
 }
 
+/** Une entrée est-elle une correction, et de quoi ? La marque vit soit à la
+ *  racine (usage direct), soit sous `details` (ce que `logEreignis` écrit). */
+export function istKorrektur(e) {
+  const d = (e && e.details) || {};
+  const art = (e && e.art) || d.art || "";
+  const korrigiert = (e && e.korrigiert) || d.korrigiert
+    || ((e && e.ref && e.ref.korrigiert) || null);
+  return { korrektur: art === "korrektur", korrigiert: korrigiert || null };
+}
+
 /** Une entrée corrigée reste lisible telle qu'elle a été écrite — mais
  *  elle porte le renvoi vers sa correction. */
 export function mitKorrekturen(eintraege = []) {
   const korrekturen = new Map();
-  for (const e of eintraege || [])
-    if (e && e.art === "korrektur" && e.korrigiert) {
-      if (!korrekturen.has(e.korrigiert)) korrekturen.set(e.korrigiert, []);
-      korrekturen.get(e.korrigiert).push(e);
+  for (const e of eintraege || []) {
+    // `logEreignis` range ce qu'on lui donne sous `details` : la correction
+    // se lit donc AUX DEUX endroits. Un lecteur qui n'en connaît qu'un ne
+    // voit rien — et le journal ment par omission.
+    const k = istKorrektur(e);
+    if (k.korrektur && k.korrigiert) {
+      if (!korrekturen.has(k.korrigiert)) korrekturen.set(k.korrigiert, []);
+      korrekturen.get(k.korrigiert).push(e);
     }
+  }
   return (eintraege || []).map((e) => {
     const k = e && korrekturen.get(e.id);
     return k ? { ...e, korrigiertDurch: k, ueberholt: true } : e;

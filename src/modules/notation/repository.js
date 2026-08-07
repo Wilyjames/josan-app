@@ -209,6 +209,12 @@ const kv = {
       stellungnahmen: S.stellungnahmen.map((x) => x.id === id ? neu : x),
       bewertungEreignisse });
 
+    // §11.1 — la demande de Stellungnahme est close : sa cloche se retire.
+    // Une notification qui reste après coup fait douter de toutes les autres.
+    if (entscheidung !== "offen") {
+      try { await notificationsRepository.zurueckziehen("stellungnahme:" + id + ":" + mitarbeiterId); }
+      catch (e) { console.warn("[notation] Meldung zurückziehen", e); }
+    }
     // Le Mitarbeiter apprend l'issue — jamais le chiffre.
     if (entscheidung !== "offen") {
       try {

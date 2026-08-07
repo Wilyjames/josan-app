@@ -196,6 +196,13 @@ const demo = {
     demoStore = demoListe().map((n) =>
       n.id === id ? { ...n, deadline: bis, gelesen_am: null, erinnerung_am: new Date().toISOString() } : n);
   },
+  // §11.1 — retirer la cloche quand le fait est réglé (même règle en démo,
+  // sinon le banc de recette ne montrerait pas le vrai comportement).
+  async zurueckziehen(id) {
+    const avant = demoListe().length;
+    demoStore = demoListe().filter((n) => n.id !== id);
+    return { entfernt: avant - demoStore.length };
+  },
   async savePushSubscription(sub, userAgent) {
     demoPush.set(sub.endpoint, { ...sub, user_agent: userAgent || null });
   },
@@ -314,6 +321,25 @@ const kv = {
       if (neu[id] && !istNsKey(id)) { const kopie = { ...neu[id] }; delete kopie.g; neu[id] = kopie; }
       await sSet(KV_STATUS_KEY, neu);
     });
+  },
+  /**
+   * §11.1 (Konzept Optimierung 08.08) — « la notification disparaît quand
+   * le problème est RÉSOLU ». Pas quand elle a été LUE : une cloche qu'on
+   * ferme d'un clic sans rien corriger apprend à fermer sans corriger.
+   * L'émetteur du fait est celui qui la retire, avec l'id déterministe
+   * qu'il avait utilisé pour l'envoyer.
+   */
+  async zurueckziehen(id) {
+    if (!id) return { entfernt: 0 };
+    let entfernt = 0;
+    kvSendeKette = kvSendeKette.then(async () => {
+      const alt = await sGet(KV_NOTIF_V2_KEY, []);
+      const bleibt = (alt || []).filter((n) => n.id !== id);
+      entfernt = (alt || []).length - bleibt.length;
+      if (entfernt) await sSet(KV_NOTIF_V2_KEY, bleibt);
+    }, () => {});
+    await kvSendeKette;
+    return { entfernt };
   },
   // KV v1 : pas de table push_subscriptions — le serveur ne pousse pas encore.
   // No-op propre : la subscription navigateur existe, elle sera enregistrée
@@ -498,6 +524,8 @@ export const notificationsRepository = {
   async bestaetigen(who, id) { return backends[notificationsBackend()].bestaetigen(who, id); },
   async ablehnen(who, id, grund) { return backends[notificationsBackend()].ablehnen(who, id, grund); },
   async erinnern(who, id, stunden) { return backends[notificationsBackend()].erinnern(who, id, stunden); },
+  // §11.1 — l'émetteur retire sa cloche quand le fait est réglé.
+  async zurueckziehen(id) { return backends[notificationsBackend()].zurueckziehen(id); },
   async savePushSubscription(sub, userAgent) { return backends[notificationsBackend()].savePushSubscription(sub, userAgent); },
   async deletePushSubscription(endpoint) { return backends[notificationsBackend()].deletePushSubscription(endpoint); },
   async hatPushSubscription(endpoint) { return backends[notificationsBackend()].hatPushSubscription(endpoint); },

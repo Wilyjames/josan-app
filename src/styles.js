@@ -1024,6 +1024,7 @@ html{scroll-behavior:smooth}
 .vlf-korrigiert,.vlf-korrektur{margin-top:4px;font-size:var(--fs-xs);font-weight:800;
   color:${C.amber};letter-spacing:.2px}
 .vlf-korrigiert{opacity:.9}
+.vlf-korr-akt{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:5px}
 .vlf-ref{margin-top:2px;word-break:break-word}
 [data-theme=dark] .vlf-e{background:#151B24;border-color:#2A3442;border-left-color:${C.prim}}
 [data-theme=dark] .vlf-dom{background:#1B222D;border-color:#303C4C;color:#96A2B2}

@@ -70,12 +70,14 @@ const hashes = new Map();
 const manifest = [];
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+// Chaque vue garde SON fichier : la deduplication par empreinte faisait
+// pointer « einsatzleiter__notation » vers le cliche d'un autre profil, et
+// le nom attendu par le manuel n'existait plus. Le gain de place ne valait
+// pas une image cassee.
 function ecrire(nom, buf) {
-  const h = createHash("sha1").update(buf).digest("hex");
-  if (hashes.has(h)) return hashes.get(h);
   const f = nom + ".webp";
   writeFileSync(resolve(OUT, f), buf);
-  hashes.set(h, f);
+  hashes.set(createHash("sha1").update(buf).digest("hex"), f);
   return f;
 }
 

@@ -14,6 +14,10 @@ export const META = {
   standLang: "7 août 2026",
 };
 
+import { existsSync } from "node:fs";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
 const esc = (s) => String(s == null ? "" : s)
   .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
@@ -43,8 +47,23 @@ export function sec(n, titre, sub, inner) {
 </section>`;
 }
 
+// Une capture « __voll » n'existe que si l'écran dépasse la hauteur d'en-tête ;
+// quand elle est identique au cliché court, la déduplication ne l'écrit pas.
+// On retombe alors sur le cliché court plutôt que d'afficher une image cassée.
+const BILDER = resolve(dirname(fileURLToPath(import.meta.url)), "../../docs/handbuch/bilder");
+const manquantes = new Set();
+function bildDatei(bild) {
+  if (existsSync(resolve(BILDER, bild + ".webp"))) return bild;
+  const kurz = bild.replace(/__voll$/, "");
+  if (kurz !== bild && existsSync(resolve(BILDER, kurz + ".webp"))) return kurz;
+  manquantes.add(bild);
+  return bild;
+}
+export const bilderFehlen = () => [...manquantes];
+
 /** Capture avec repères ① ② ③ positionnés en pourcentage de l'image. */
 export function shot(bild, legende, reperes = [], opt = {}) {
+  bild = bildDatei(bild);
   const marques = reperes.map((r, i) =>
     `<i class="rep${r.sombre ? " sombre" : ""}" style="left:${r.x}%;top:${r.y}%">${i + 1}</i>`).join("");
   const list = reperes.length
@@ -59,7 +78,7 @@ export function shot(bild, legende, reperes = [], opt = {}) {
 /** Trois captures alignées : état de départ → geste → résultat. */
 export function suite(a, b, c) {
   const un = (x, cls) => `<figure><div class="etiq ${cls}">${esc(x.etiq)}</div>
-    <div class="shot"><img src="bilder/${x.bild}.webp" alt="${esc(x.txt)}" loading="lazy"></div>
+    <div class="shot"><img src="bilder/${bildDatei(x.bild)}.webp" alt="${esc(x.txt)}" loading="lazy"></div>
     <p class="muted" style="margin-top:6px">${t(x.txt)}</p></figure>`;
   return `<div class="suite">${un(a, "a")}${un(b, "b")}${un(c, "c")}</div>`;
 }
@@ -142,7 +161,7 @@ export function cover(x) {
     <div><span>Mise à jour</span><b>${META.standLang}</b></div>
     <div><span>Référence</span><b>${META.branche} · ${META.commit}</b></div>
   </div>
-  ${x.bild ? `<div class="cover-shot"><img src="bilder/${x.bild}.webp" alt="${esc(x.sous)}"></div>` : ""}
+  ${x.bild ? `<div class="cover-shot"><img src="bilder/${bildDatei(x.bild)}.webp" alt="${esc(x.sous)}"></div>` : ""}
 </div></header>`;
 }
 

@@ -1802,3 +1802,43 @@ storniert »
    (j'avais utilisé le hook Material d'un AUTRE écran) et un import
    manquant dans le Datencenter. C'est la leçon de la journée : les bancs
    prouvent la logique, jamais l'intégration.]
+
+« ok fait tout... les 12 a faire.....fait le » — puis « non c est plus de
+12...fait tout ce qu il ya a faire...tout ne laisse rien »
+
+[→ (129) LES DOUZE POINTS SANS ÉCRAN SONT BRANCHÉS.
+   Réponse à sa question « qu'est-ce que tu n'as pas encore fait ? » : la
+   vérification mécanique (quelles fonctions livrées n'ont aucun
+   appelant) avait montré quatre modules entiers écrits, testés, et
+   inatteignables. Tous sont désormais au geste.
+
+   §7 VORSCHUSS — les quatre interdits vivent dans le REPOSITORY, pas
+   dans l'écran : un garde-fou sur l'argent ne doit pas pouvoir être
+   contourné en appelant le magasin autrement. Une coupe PARTIELLE
+   devient possible mais jamais silencieuse (montant ET motif). Le
+   chemin des statuts est tenu au repository ; une Rückfrage exige une
+   question écrite et le Mitarbeiter en est notifié — sans quoi il
+   recevait une attente sans objet.
+   §8.2 PRÜFASSISTENT en tête du Lohn-Monat. Il a trouvé une vraie
+   anomalie dans la démo : « 2026-08-04 : 15 h — plus de 14 h ».
+   §4.3 PLAUSIBILITÄT sur la carte de décision + traitement groupé +
+   prévision du mois.
+   §8.1 « PAR QUOI COMMENCER » chez le LN-Manager : priorité, LN réduits
+   à leurs différences, Mehrerlöspotenzial estimé.
+   §3.4 RELANCES pilotées par le temps restant.
+   §9.3 les cinq détections que la comparaison au Soll ne voit pas.
+   §5.2 la vue d'ensemble et le motif QUI REVIENT.
+   §11.1 la cloche se retire quand le FAIT est réglé — nouveau
+   `zurueckziehen()`, appelé par trois émetteurs (Stellungnahme tranchée,
+   Vorschuss coupé, Tankbeleg arrivé). Le « Tankbeleg fehlt » n'avait
+   même pas d'id stable : il s'empilait à chaque rappel.
+   §12.1 les six défauts de qualité d'un document.
+   §12.3 la rectification — qui n'efface rien.
+
+   DEUX DÉFAUTS TROUVÉS À L'ÉCRAN, pas par les 3750 tests :
+   · la rectification s'écrivait mais son renvoi restait invisible :
+     `logEreignis` range sous `details` ce qu'on lui passe, et je lisais
+     à la racine. Le journal mentait par omission.
+   · la relance ne disait plus rien pour une Schicht passée — or c'est
+     justement là qu'il y a quelque chose à dire (« seul l'Einsatzleiter
+     peut encore inscrire »).]

@@ -12,7 +12,7 @@
 import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
-import { dubletten, vollstaendigkeit, DUBLETTE_SICHER } from "../../dateien/qualitaet.js";
+import { dubletten, vollstaendigkeit, qualitaet, DUBLETTE_SICHER } from "../../dateien/qualitaet.js";
 import { katMeta } from "../logic.js";
 
 // Ce qu'on attend normalement d'un chantier terminé. C'est un DÉFAUT
@@ -54,8 +54,21 @@ export default function DokumentPruefung({ dokumente = [], baustellen = [], onOe
       .sort((a, b) => a.quote - b.quote);
   }, [dokumente, baustellen]);
 
+  // §12.1 — LA QUALITÉ. Six défauts, dont deux seulement rendent la pièce
+  // inexploitable. Ce qui n'est pas mesuré n'est pas reproché : un
+  // document sans indice de qualité reste « nicht geprüft », il ne
+  // devient pas suspect.
+  const maengel = useMemo(() => dokumente.map((d) => ({ d, q: qualitaet({
+    lesbar: d.dateiId ? undefined : false,   // un entrée sans fichier ne s'ouvre pas
+    seiten: d.seiten, seitenErwartet: d.seitenErwartet,
+    ocrSicherheit: d.ocrSicherheit,
+    unterschriftNoetig: d.unterschriftNoetig,
+    unterschriftGefunden: d.unterschriftGefunden,
+    drehung: d.drehung,
+  }) })).filter((x) => x.q.maengel.length), [dokumente]);
+
   const unvollstaendig = jeBaustelle.filter((v) => !v.vollstaendig);
-  if (!doppelt.length && !unvollstaendig.length) return null;
+  if (!doppelt.length && !unvollstaendig.length && !maengel.length) return null;
 
   return (
     <section className="sec">
@@ -72,7 +85,33 @@ export default function DokumentPruefung({ dokumente = [], baustellen = [], onOe
             onClick={() => setOffen(offen === "vollstaendig" ? null : "vollstaendig")}>
             ◔ {unvollstaendig.length} {tt("unvollständig")}</button>
         )}
+        {maengel.length > 0 && (
+          <button className={"btn-ghost sm" + (offen === "qualitaet" ? " on" : "")}
+            onClick={() => setOffen(offen === "qualitaet" ? null : "qualitaet")}>
+            ⚠ {maengel.length} {tt("Qualität")}</button>
+        )}
       </div>
+      {offen === "qualitaet" && (
+        <div className="sec-b">
+          <div className="hint">{tt("Was am Dokument selbst nicht stimmt. Ein gedrehtes Blatt oder eine unsichere Texterkennung bleibt brauchbar — eine fehlende Seite nicht.")}</div>
+          <div className="kf-liste" style={{ marginTop: 10 }}>
+            {maengel.map(({ d, q }) => (
+              <div key={d.id} className={"kf-item " + (q.stufe === "schlecht" ? "rot" : "orange")}>
+                <div className="kf-item-h">
+                  <b className="kf-item-t">{clean(d.name)}</b>
+                  <span className="grow" />
+                  <span className={"kf-chip " + (q.stufe === "schlecht" ? "rot" : "orange")}>
+                    {tt(q.stufe === "schlecht" ? "nicht verwendbar" : "brauchbar")}</span>
+                </div>
+                {q.maengel.map((m, i) => (
+                  <div key={i} className="kf-item-z"><span>• {tt(m.text)}</span></div>))}
+                {onOeffnen && <div className="kf-lt-akt no-print">
+                  <button className="linkbtn" onClick={() => onOeffnen(d.id)}>{tt("ansehen")}</button>
+                </div>}
+              </div>))}
+          </div>
+        </div>
+      )}
       {offen === "dubletten" && (
         <div className="sec-b">
           <div className="hint">{tt("Nichts wird automatisch gelöscht. Zwei Einträge auf dieselbe Datei können zwei gewollte Zuordnungen sein — entscheiden muss, wer den Vorgang kennt.")}</div>

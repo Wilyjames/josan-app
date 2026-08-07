@@ -195,6 +195,11 @@ const kv = {
         titel: "Vorschuss vom Lohn abgezogen",
         text: `${abzugBetrag} € wurde mit dem Gehalt am 15. verrechnet.`,
         ziel: { tab: "antr" } });
+    // §11.1 — LE FAIT EST RÉGLÉ : la cloche « Vorschuss genehmigt — vom
+    // Lohn abziehen » n'a plus d'objet. Elle se retire, elle n'attend pas
+    // qu'on la lise.
+    try { await notificationsRepository.zurueckziehen("antrag-lohn:" + neu.id); }
+    catch (e) { console.warn("[antraege] Meldung zurückziehen", e); }
     return neu;
   },
 

@@ -18,6 +18,7 @@ import { C } from "../../../styles.js";
 import { DAYS_S, dateLabel } from "../../../lib/dates.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { maByName } from "../../../lib/lohn.js";
+import { clean } from "../../../lib/format.js";
 import { herkunftText } from "../../../lib/herkunft.js";
 import StabilesFeld from "../../../components/StabilesFeld.jsx";
 import { useDurchfuehrung } from "../hooks.js";
@@ -28,6 +29,8 @@ import { klaerungRepository, offeneKlaerungen, KLAERUNG_QK } from "../../ln/klae
 import { lohnKlaerungRepository, LOHN_KLAERUNG_QK } from "../../lohn/klaerung.js";
 import { durchMeta, AUSFALL_GRUENDE, grundLabel } from "../logic.js";
 import { widersprueche, schichtDifferenz } from "../differenz.js";
+// §5.2 — l'Ampel de clôture et le motif qui revient.
+import { abschlussAmpel, abschlussUebersicht } from "../abschluss.js";
 import PraesenzKontrolle from "./PraesenzKontrolle.jsx";
 
 function Kpi({ l, v, c }) {
@@ -121,6 +124,33 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
   const wieGeplant = differenzen.filter((d) => d.wieGeplant);
   const abweichend = differenzen.filter((d) => !d.wieGeplant);
 
+  // §5.2 — l'état de clôture de chaque Schicht constatée. Ce qui n'est pas
+  // su n'est pas réclamé : sans donnée sur le matériel ou le LN, la ligne
+  // ne se plaint pas de leur absence.
+  const schichtAmpeln = (() => {
+    const je = new Map();
+    for (const z of df.liste) {
+      if (z.status === "offen") continue;
+      const k = z.block + ":" + z.tag;
+      if (!je.has(k)) je.set(k, { z0: z, personen: 0, mitZeit: 0 });
+      const g = je.get(k);
+      g.personen += 1;
+      if (clean(z.von) && clean(z.bis)) g.mitZeit += 1;
+    }
+    return [...je.values()].map(({ z0, personen, mitZeit }) => {
+      const blk = (week.blocks || [])[z0.block];
+      const D = (blk && blk.days && blk.days[z0.tag]) || {};
+      return abschlussAmpel({
+        durchgefuehrt: !!clean(D.status),
+        statusGesetzt: !!clean(D.status),
+        teamErfasst: personen > 0,
+        zeitenErfasst: mitZeit > 0,
+        // LN et matériel ne sont pas connus d'ici : on ne les invente pas.
+        lnNoetig: false,
+      });
+    });
+  })();
+
   const zeilenId = (z) => `${z.name}|${z.schichtKey}`;
 
   const setze = async (z, status, extra = {}) => {
@@ -154,6 +184,36 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
 
   return (
     <div className="kf-lt">
+      {/* §5.2 — LA VUE D'ENSEMBLE. Le chiffre qui compte n'est pas « combien
+          sont vertes » mais QUEL MOTIF revient : trente Schichten bloquées
+          sur le même point ne sont pas trente oublis, c'est un défaut de
+          processus. */}
+      {(() => {
+        const u = abschlussUebersicht(schichtAmpeln);
+        if (!u.gesamt) return null;
+        return (
+          <section className="sec">
+            <div className="sec-h"><span className="sec-n">✔</span>
+              <span className="sec-t">{tt("ABSCHLUSS")} — {u.quote} % {tt("vollständig")}</span>
+              <span className="grow" />
+              {u.rot > 0 && <span className="kf-chip rot">{u.rot} {tt("nicht abschließbar")}</span>}
+              {u.gelb > 0 && <span className="kf-chip orange">{u.gelb} {tt("Punkte offen")}</span>}
+              {u.gruen > 0 && <span className="kf-chip gruen">{u.gruen} {tt("vollständig")}</span>}
+            </div>
+            {u.haeufigsteGruende.length > 0 &&
+              <div className="sec-b">
+                <div className="hint">{tt("Was am häufigsten fehlt — wenn derselbe Punkt immer wiederkehrt, ist es kein Vergessen, sondern eine Lücke im Ablauf.")}</div>
+                <div className="kf-liste" style={{ marginTop: 8 }}>
+                  {u.haeufigsteGruende.map((g, i) => (
+                    <div key={i} className="kf-item-z">
+                      <span className="kf-chip grau">{`${g.anzahl}×`}</span>
+                      <span>{tt(g.was)}</span>
+                    </div>))}
+                </div>
+              </div>}
+          </section>);
+      })()}
+
       {/* §5.1 — LA DURCHFÜHRUNG PAR DIFFÉRENCE. Ce qui s'est passé comme
           prévu tient en une ligne ; ce qui a changé se détaille. C'est le
           sens même de la section : ne pas faire resaisir ce qui n'a pas

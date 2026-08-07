@@ -14,7 +14,8 @@ import { Fragment, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
-import { FUNKTIONEN } from "../../../lib/woche.js";
+import { FUNKTIONEN, weekEinsaetze } from "../../../lib/woche.js";
+import { dayDate, isoDay } from "../../../lib/dates.js";
 import { projekteRepository, PROJEKTE_QK } from "../repository.js";
 import {
   projektIst, budgetStand, nachtragKandidaten, unbekannteNummern, fnCode, mitIstKorrektur,
@@ -22,7 +23,7 @@ import {
 } from "../logic.js";
 // §9.3 : le chemin des statuts et la vue d'ensemble vivent ici — une seule
 // source pour l'écran et le repository.
-import { NACHTRAG_UEBERGANG, nachtragUebersicht, forecast } from "../nachtrag.js";
+import { NACHTRAG_UEBERGANG, nachtragUebersicht, forecast, nachtragErkennen } from "../nachtrag.js";
 
 const CODES = FUNKTIONEN.map(fnCode);
 const STATUS_FARBE = { erfasst: "slate", pruefung: "amber", eingereicht: "amber", genehmigt: "green", abgelehnt: "red", abgerechnet: "blue" };
@@ -89,6 +90,25 @@ export default function ProjekteBereich({ data, drole, toast }) {
   const vorschlaege = useMemo(() => unbekannteNummern({ weeks, projekte }), [weeks, projekte]);
   // n°108 : le REGISTRE — toutes les Baustellen classées Kunde → Nummern.
   const register = useMemo(() => baustellenRegister({ weeks }), [weeks]);
+  // §9.3 — deux faits que `projektIst` ne rend pas : jusqu'à QUAND on a
+  // réellement travaillé, et COMBIEN de personnes distinctes. Sans eux,
+  // « prolongation » et « personnel en plus » resteraient muets.
+  const istRand = useMemo(() => {
+    if (!projekt) return { bisDatum: "", personen: 0 };
+    const orte = new Set((projekt.baustellen || []).map((b) => String(b).toLowerCase()));
+    const leute = new Set();
+    let bis = "";
+    for (const w of weeks) {
+      for (const e of weekEinsaetze(w) || []) {
+        if (!e || (orte.size && !orte.has(String(e.baustelle || "").toLowerCase()))) continue;
+        if (e.name) leute.add(e.name);
+        const d = dayDate(w.monday, e.tag);
+        const iso = d ? isoDay(d) : "";
+        if (iso && iso > bis) bis = iso;
+      }
+    }
+    return { bisDatum: bis, personen: leute.size };
+  }, [weeks, projekt]);
   const registerGefiltert = useMemo(() => {
     const s = registerSuche.trim().toLowerCase();
     if (!s) return register;
@@ -489,6 +509,38 @@ export default function ProjekteBereich({ data, drole, toast }) {
       <section className="sec">
         <div className="sec-h"><span className="sec-n">💡</span>
           <span className="sec-t">{tt("NACHTRAG-KANDIDATEN — DIE MASCHINE ERKENNT, DER MENSCH ENTSCHEIDET")} ({kandidaten.length})</span></div>
+        {/* §9.3 — les détections que la comparaison au Soll ne peut PAS voir :
+            du monde en plus, une prolongation, un changement demandé par le
+            client, un véhicule ou un hébergement de plus. Elles complètent
+            les candidats ci-dessous, elles ne les remplacent pas. */}
+        {(() => {
+          const erk = nachtragErkennen({
+            plan: { stunden: Object.values(projekt.sollStunden || {})
+              .reduce((s, v) => s + (+v || 0), 0),
+            bisDatum: (projekt.zeitraum && projekt.zeitraum.bis) || "" },
+            ist: { stunden: ist.gesamtStunden,
+              bisDatum: istRand.bisDatum,
+              personen: istRand.personen,
+              kundenaenderungen: projekt.kundenaenderungen || [] } });
+          if (!erk.funde.length) return null;
+          return (
+            <div className="sec-b">
+              <div className="hint">{tt("Über das Vereinbarte hinaus gearbeitet — was hier steht, ist noch kein Nachtrag: es ist der Hinweis, dass einer fällig sein könnte.")}</div>
+              <div className="kf-liste" style={{ marginTop: 8 }}>
+                {erk.funde.map((f, i) => (
+                  <div key={i} className="kf-item orange">
+                    <div className="kf-item-h">
+                      <b className="kf-item-t">{tt(f.wort)}</b>
+                      <span className="grow" />
+                      {f.menge && <span className="kf-chip grau">{f.menge}</span>}
+                      <span className={"kf-chip " + (f.sicherheit === "gemessen" ? "blau" : "grau")}>
+                        {tt(f.sicherheit === "gemessen" ? "gemessen" : "Hinweis")}</span>
+                    </div>
+                    <div className="kf-item-z"><span className="fns">{tt(f.text)}</span></div>
+                  </div>))}
+              </div>
+            </div>);
+        })()}
         <div className="sec-b">
           {!kandidaten.length && <div className="hint">{tt("Nichts über dem Soll — alles im Rahmen.")}</div>}
           {kandidaten.map((k) => (
