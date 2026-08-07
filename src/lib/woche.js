@@ -33,9 +33,43 @@ let TOR=null; // null = porte débranchée (le test unitaire choisit son monde)
 /** Branche la porte : {conf, conf2, ab}. Fusionne avec l'état connu (on peut
  *  ne rafraîchir que conf OU conf2) ; `null` débranche. */
 export function setBestaetigungsTor(t){TOR=t?{...(TOR||{}),...t}:null;}
+// §3.4 : l'empreinte porte la FONCTION. Elle est nommée dans la phrase du
+// concept (« date/heure/Baustelle/fonction/durée/départ ») et elle manquait :
+// passer un Mitarbeiter de Sicherungsposten à Bahnübergangsposten changeait
+// son travail, sa PSA et sa responsabilité — sans lui redemander un mot.
 export function schnappschuss(e,monday){const dd=monday?dayDate(monday,e.tag):null;
-  return{d:dd?isoDay(dd):"",u:e.uhrzeit||"",b:e.baustelle||"",t:e.tp||""};}
-export const fingerprint=(snap)=>snap?`${snap.d}|${snap.u}|${snap.b}|${snap.t}`:"";
+  return{d:dd?isoDay(dd):"",u:e.uhrzeit||"",b:e.baustelle||"",t:e.tp||"",f:e.funktion||""};}
+export const fingerprint=(snap)=>snap?`${snap.d}|${snap.u}|${snap.b}|${snap.t}|${snap.f||""}`:"";
+
+// ---------- §3.4 : ce qui change VRAIMENT une Schicht ----------
+// « Une correction administrative sans impact n'annule pas la confirmation. »
+// Les deux moitiés de la phrase comptent autant : redemander une confirmation
+// pour un espace en trop dans « 07:00 - 15:00 » apprend au Mitarbeiter à
+// cliquer sans lire — et le jour où l'horaire change vraiment, il clique
+// sans lire.
+/** Une heure se lit pareil écrite « 7:00-15:00 », « 07:00 - 15:00 » ou
+ *  « 07.00–15.00 ». Ce n'est pas un changement de Schicht. */
+export function normZeit(v){return String(v??"").replace(/\s+/g,"").replace(/[.]/g,":")
+  .replace(/[–—]/g,"-").replace(/\b(\d):/g,"0$1:").toLowerCase();}
+/** Un lieu ne change pas parce qu'on corrige une majuscule ou un double
+ *  espace. Il change quand c'est un AUTRE lieu. */
+export function normOrt(v){return clean(v).replace(/\s+/g," ").toLowerCase();}
+export function normFeld(feld,wert){
+  if(feld==="u")return normZeit(wert);
+  if(feld==="b"||feld==="t"||feld==="f")return normOrt(wert);
+  return clean(wert).toLowerCase();}
+/** Deux empreintes désignent-elles la MÊME Schicht ? La comparaison passe des
+ *  deux côtés par la normalisation — les empreintes déjà enregistrées restent
+ *  valables, on n'invalide pas tout le parc en déployant.
+ *  Les empreintes à QUATRE champs (écrites avant que la fonction n'y entre)
+ *  se comparent sans la fonction : ce qui n'a jamais été enregistré ne peut
+ *  pas avoir changé. */
+export function gleicherFingerprint(a,b){
+  const A=String(a??"").split("|"),B=String(b??"").split("|");
+  const gleich=(i,feld)=>normFeld(feld,A[i])===normFeld(feld,B[i]);
+  if(!(gleich(0,"d")&&gleich(1,"u")&&gleich(2,"b")&&gleich(3,"t")))return false;
+  if(A.length<5||B.length<5)return true; // fonction inconnue d'un côté
+  return gleich(4,"f");}
 const NICHT_BESTAETIGT={zaehlt:false,lohn:false,zuschl:false,fuel:false,pending:false,label:"Nicht bestätigt"};
 function torBestaetigt(weekTag,e,monday){
   if(!TOR)return true;
@@ -55,7 +89,9 @@ function torBestaetigt(weekTag,e,monday){
   else if(E&&legacyTs&&String(legacyTs)>String(E.ts||""))E={st:"bestaetigt",ts:legacyTs,v:null,snap:null};
   if(!E||E.st!=="bestaetigt")return false;
   // Règle verte : bestätigt ne vaut qu'à la VERSION confirmée du Schicht.
-  if(E.v!=null&&E.snap&&fingerprint(schnappschuss(e,monday))!==E.v)return false;
+  // La comparaison passe par gleicherFingerprint : un espace en trop ne
+  // coupe pas la paie d'un Mitarbeiter qui a bel et bien confirmé.
+  if(E.v!=null&&E.snap&&!gleicherFingerprint(fingerprint(schnappschuss(e,monday)),E.v))return false;
   return true;
 }
 

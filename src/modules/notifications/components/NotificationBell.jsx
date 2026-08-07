@@ -21,10 +21,10 @@ const GLOCKE = (
   </svg>
 );
 
-export default function NotificationBell({ who, userId, onOpen, onEntscheidung }) {
+export default function NotificationBell({ who, userId, onOpen, onEntscheidung, toast }) {
   const [open, setOpen] = useState(false);
   const wrapRef = useRef(null);
-  const { list, laedt, markGelesen, markAlleGelesen, bestaetigen, ablehnen, erinnern } =
+  const { list, laedt, markGelesen, markAlleGelesen, bestaetigen, ablehnen, erinnern, refresh } =
     useNotifications(who, { userId });
   const anzahl = zaehleUngelesen(list);
 
@@ -98,6 +98,7 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung }
               onOeffnen={oeffne}
               onAktion={handleAktion}
               onAlleGelesen={markAlleGelesen}
+              onAufgeraeumt={refresh} toast={toast}
               onClose={() => setOpen(false)} />
           </div>
         </>

@@ -10,7 +10,7 @@ import {
   bestaetigungRepository, rueckRepository, seedeDemoBestaetigung,
   CONF_KEY, CONF2_KEY, RUECK_KEY, FAELLE_KEY, ERINNER_KEY,
 } from "../repository.js";
-import { sKey, wKey, schnappschuss, fingerprint, wochenStatus } from "../logic.js";
+import { sKey, wKey, schnappschuss, fingerprint, wochenStatus, neueSeitBestaetigung } from "../logic.js";
 import {
   unbestaetigteZeilen, stufeFuer, neueRueckmeldung, gedeckteEinsaetze,
   wendeRueckAn, vorZeit, BESTAETIGUNG_FRIST_H,
@@ -151,8 +151,11 @@ describe("wendeRueckAn — last-write-wins (ts = empfangen_am), quelle:'whatsapp
 describe("rueckRepository — file de validation Einsatzleiter", () => {
   it("erfassen n'applique RIEN ; validieren applique la semaine entière (quelle whatsapp) et trace la décision", async () => {
     const w = mkDemoWeek();
+    // §3.4 : la semaine de test est passee — inscrire a la place du MA exige
+    // un motif et un canal. Sans eux, `validieren` refuse (test dedie plus bas).
     const r = neueRueckmeldung({ tag: w.tag, name: "Franck Nami", umfang: "woche",
-      antwort: "bestaetigt", erfasstVon: "Einsatzplanung" });
+      antwort: "bestaetigt", erfasstVon: "Einsatzplanung",
+      grund: "hat im Baucontainer zugesagt, kein Netz" });
     await rueckRepository.erfassen(r);
     // rien d'appliqué tant que l'Einsatzleiter n'a pas validé
     expect(MEM[CONF2_KEY]).toBeUndefined();
@@ -179,7 +182,7 @@ describe("rueckRepository — file de validation Einsatzleiter", () => {
     // retour WhatsApp « bestätigt » reçu il y a 4 h …
     const r = neueRueckmeldung({ tag: w.tag, name: "Mesut Akbas", umfang: "schicht",
       schichtKey: sKey(mesut), antwort: "bestaetigt", erfasstVon: "Einsatzplanung",
-      empfangenAm: new Date(Date.now() - 4 * 3600000).toISOString() });
+      grund: "telefonisch zugesagt", empfangenAm: new Date(Date.now() - 4 * 3600000).toISOString() });
     await rueckRepository.erfassen(r);
     // … mais le MA a REFUSÉ dans l'app entre-temps (décision plus récente → gagne)
     await bestaetigungRepository.antwort({ tag: w.tag, name: "Mesut Akbas", schichtKey: sKey(mesut),
@@ -202,7 +205,7 @@ describe("rueckRepository — file de validation Einsatzleiter", () => {
     // … puis a re-confirmé par WhatsApp MAINTENANT (empfangen_am récent)
     const r = neueRueckmeldung({ tag: w.tag, name: "Mesut Akbas", umfang: "schicht",
       schichtKey: sKey(mesut), antwort: "bestaetigt", erfasstVon: "Einsatzplanung",
-      empfangenAm: new Date(Date.now() + 1000).toISOString() });
+      grund: "telefonisch zugesagt", empfangenAm: new Date(Date.now() + 1000).toISOString() });
     await rueckRepository.erfassen(r);
     const res = await rueckRepository.validieren({ id: r.id, week: w, entschiedenVon: "Einsatzleitung" });
     expect(res.angewendet).toHaveLength(1);
@@ -212,7 +215,8 @@ describe("rueckRepository — file de validation Einsatzleiter", () => {
 
   it("verwerfen rejette sans rien appliquer (horodaté)", async () => {
     const w = mkDemoWeek();
-    const r = neueRueckmeldung({ tag: w.tag, name: "Teddy Noumsi", umfang: "woche", antwort: "abgelehnt" });
+    const r = neueRueckmeldung({ tag: w.tag, name: "Teddy Noumsi", umfang: "woche",
+      antwort: "abgelehnt", grund: "per SMS abgesagt" });
     await rueckRepository.erfassen(r);
     await rueckRepository.verwerfen({ id: r.id, entschiedenVon: "Einsatzleitung" });
     const map = await statusVon(w);
@@ -227,7 +231,8 @@ describe("rueckRepository — file de validation Einsatzleiter", () => {
     const w = mkDemoWeek();
     const vorher = {};
     MEM[CONF_KEY] = vorher;
-    const r = neueRueckmeldung({ tag: w.tag, name: "Franck Nami", umfang: "woche", antwort: "bestaetigt" });
+    const r = neueRueckmeldung({ tag: w.tag, name: "Franck Nami", umfang: "woche",
+      antwort: "bestaetigt", grund: "nachtraeglich erfasst" });
     await rueckRepository.erfassen(r);
     await rueckRepository.validieren({ id: r.id, week: w, entschiedenVon: "EL" });
     expect(MEM[CONF_KEY]).toBe(vorher); // même référence : intouché
@@ -285,5 +290,108 @@ describe("seed démo — banc de recette Einsatzleiter", () => {
     seedeDemoBestaetigung(w);
     expect(MEM[ERINNER_KEY]).toEqual({});
     expect(MEM[FAELLE_KEY]).toEqual([]);
+  });
+});
+
+// ------------------------------------------------------------
+//  §3.4 — APRÈS LA SCHICHT, C'EST QUELQU'UN D'AUTRE QUI ÉCRIT
+//  « MA ne confirme plus lui-même ; EL rétroactivement avec motif ;
+//    source enregistrée. »
+// ------------------------------------------------------------
+describe("§3.4 · inscription rétroactive", () => {
+  it("une Schicht PASSÉE ne s'inscrit pas sans motif — la validation refuse", async () => {
+    const w = mkDemoWeek(); // 13.07.26 : entièrement derrière nous
+    const r = neueRueckmeldung({ tag: w.tag, name: "Franck Nami", umfang: "woche",
+      antwort: "bestaetigt", erfasstVon: "Einsatzplanung" }); // AUCUN motif
+    MEM[RUECK_KEY] = [r]; // court-circuite erfassen pour viser la vraie barrière
+    await expect(rueckRepository.validieren({ id: r.id, week: w, entschiedenVon: "EL" }))
+      .rejects.toThrow(/Grund/);
+    // rien n'a été appliqué
+    const map = await statusVon(w);
+    for (const e of weekEinsaetze(w).filter((x) => x.name === "Franck Nami"))
+      expect(map.get(e.id).st).toBe("offen");
+  });
+
+  it("erfassen refuse déjà, plutôt que de laisser saisir ce qui sera rejeté", async () => {
+    const w = mkDemoWeek();
+    const r = neueRueckmeldung({ tag: w.tag, name: "Franck Nami", umfang: "woche",
+      antwort: "bestaetigt", erfasstVon: "Einsatzplanung" });
+    await expect(rueckRepository.erfassen(r, { week: w, istEinsatzleiter: true }))
+      .rejects.toThrow(/Grund/);
+    expect(MEM[RUECK_KEY] || []).toHaveLength(0);
+  });
+
+  it("une Schicht À VENIR n'exige rien — le Mitarbeiter peut encore répondre", async () => {
+    // même semaine, mais déplacée dans le futur : plus rien n'est rétroactif
+    const w = mkDemoWeek();
+    w.monday = new Date(Date.now() + 7 * 86400000).toISOString();
+    const r = neueRueckmeldung({ tag: w.tag, name: "Franck Nami", umfang: "woche",
+      antwort: "bestaetigt", erfasstVon: "Einsatzplanung" });
+    await rueckRepository.erfassen(r, { week: w, istEinsatzleiter: true });
+    const res = await rueckRepository.validieren({ id: r.id, week: w, entschiedenVon: "EL" });
+    expect(res.angewendet.length).toBeGreaterThan(0);
+  });
+
+  it("la SOURCE est enregistrée : un accord au téléphone ne devient pas un WhatsApp", async () => {
+    const w = mkDemoWeek();
+    const r = neueRueckmeldung({ tag: w.tag, name: "Franck Nami", umfang: "woche",
+      antwort: "bestaetigt", grund: "am Telefon zugesagt", quelle: "telefon" });
+    await rueckRepository.erfassen(r, { week: w, istEinsatzleiter: true });
+    await rueckRepository.validieren({ id: r.id, week: w, entschiedenVon: "EL" });
+    const map = await statusVon(w);
+    const e = weekEinsaetze(w).find((x) => x.name === "Franck Nami");
+    expect(map.get(e.id)).toMatchObject({ st: "bestaetigt", quelle: "telefon" });
+  });
+
+  it("une source inventée retombe sur whatsapp — jamais une valeur libre en base", () => {
+    expect(neueRueckmeldung({ tag: "x", name: "n", umfang: "woche",
+      antwort: "bestaetigt", quelle: "brieftaube" }).quelle).toBe("whatsapp");
+  });
+});
+
+// ------------------------------------------------------------
+//  §3.4 — « GANZE WOCHE » NE SIGNE PAS POUR DEMAIN
+// ------------------------------------------------------------
+describe("§3.4 · ce que la confirmation groupée couvre", () => {
+  it("une Schicht ajoutée APRÈS reste offen — et se voit comme nouvelle", async () => {
+    const w = mkDemoWeek();
+    const alle = weekEinsaetze(w).filter((e) => e.name === "Franck Nami");
+    await bestaetigungRepository.wocheBestaetigen({ tag: w.tag, name: "Franck Nami",
+      faellige: alle.map((e) => ({ schichtKey: sKey(e), snap: schnappschuss(e, w.monday) })),
+      alleSchichten: alle.map((e) => ({ schichtKey: sKey(e), snap: schnappschuss(e, w.monday) })) });
+    // la Disposition ajoute un jour de plus au MÊME bloc, après coup
+    w.blocks[0].titles[2] = "Kaiserslautern Hbf";
+    w.blocks[0].days[2] = { ...w.blocks[0].days[2], uhrzeit: "07:00-15:00", kunde: "InfraGo" };
+    w.blocks[0].pers[1].perDay[2] = { funktion: "150 SA", gemeldet: "Franck Nami", abgerechnet: "", auto: "" };
+    const map = await statusVon(w);
+    const neuE = weekEinsaetze(w).find((e) => e.name === "Franck Nami" && e.tag === 2);
+    expect(map.get(neuE.id).st).toBe("offen");
+    const { conf2 } = await bestaetigungRepository.list(w.tag);
+    const ns = neueSeitBestaetigung(w, "Franck Nami", conf2, map);
+    expect(ns.neue.map((e) => e.tag)).toEqual([2]);
+    expect(ns.am).toBeTruthy();
+  });
+
+  it("répondre à cette Schicht la fait sortir de la liste des nouvelles", async () => {
+    const w = mkDemoWeek();
+    const alle = weekEinsaetze(w).filter((e) => e.name === "Franck Nami");
+    await bestaetigungRepository.wocheBestaetigen({ tag: w.tag, name: "Franck Nami",
+      faellige: alle.map((e) => ({ schichtKey: sKey(e), snap: schnappschuss(e, w.monday) })),
+      alleSchichten: alle.map((e) => ({ schichtKey: sKey(e), snap: schnappschuss(e, w.monday) })) });
+    w.blocks[0].titles[2] = "Kaiserslautern Hbf";
+    w.blocks[0].days[2] = { ...w.blocks[0].days[2], uhrzeit: "07:00-15:00", kunde: "InfraGo" };
+    w.blocks[0].pers[1].perDay[2] = { funktion: "150 SA", gemeldet: "Franck Nami", abgerechnet: "", auto: "" };
+    const neuE = weekEinsaetze(w).find((e) => e.name === "Franck Nami" && e.tag === 2);
+    await bestaetigungRepository.antwort({ tag: w.tag, name: "Franck Nami", schichtKey: sKey(neuE),
+      status: "bestaetigt", snap: schnappschuss(neuE, w.monday) });
+    const { conf2 } = await bestaetigungRepository.list(w.tag);
+    expect(neueSeitBestaetigung(w, "Franck Nami", conf2, await statusVon(w)).neue).toHaveLength(0);
+  });
+
+  it("sans confirmation groupée, rien n'est signalé comme « nouveau »", async () => {
+    const w = mkDemoWeek();
+    const map = await statusVon(w);
+    expect(neueSeitBestaetigung(w, "Franck Nami", (await bestaetigungRepository.list(w.tag)).conf2, map))
+      .toEqual({ am: null, neue: [] });
   });
 });

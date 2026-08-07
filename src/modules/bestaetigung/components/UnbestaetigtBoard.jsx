@@ -19,9 +19,10 @@ import { maByName } from "../../../lib/lohn.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { weekEinsaetze } from "../../../lib/woche.js";
 import { dayDate } from "../../../lib/dates.js";
-// §3.4 — l'escalade des relances, pilotée par le temps qui reste.
-import { relanceStufe } from "../versionierung.js";
-import { sKey, wKey, wochenStatus, legacyProjektion } from "../logic.js";
+// §3.4 — l'escalade des relances, pilotée par le temps qui reste ;
+// et les quatre canaux par lesquels une réponse peut arriver.
+import { relanceStufe, BESTAETIGUNG_QUELLEN, QUELLE_WORT } from "../versionierung.js";
+import { sKey, wKey, wochenStatus, legacyProjektion, schichtEnde } from "../logic.js";
 import { neueRueckmeldung, vorZeit } from "../rueck.js";
 import { bestaetigungRepository, rueckRepository } from "../repository.js";
 import { useUnbestaetigt } from "../hooks.js";
@@ -55,6 +56,7 @@ export default function UnbestaetigtBoard({ week, data, drole, waState, conf, se
   const ub = useUnbestaetigt(week, { waState });
   const [erfassenFuer, setErfassenFuer] = useState(null); // nom du MA (panneau inline)
   const [grund, setGrund] = useState("");
+  const [quelle, setQuelle] = useState("whatsapp"); // §3.4 — le canal, enregistré
   const [busy, setBusy] = useState(false);
   // §3.4 — quand il faut REMPLACER, proposer des noms. Un remplaçant est
   const darf = ["master", "chefin", "einsatzleiter"].includes(drole || "");
@@ -72,7 +74,11 @@ export default function UnbestaetigtBoard({ week, data, drole, waState, conf, se
   const telOf = (n) => { const m = maByName(sd, n); return (m && m.tel) || ""; };
 
   if (!week) return null;
-  const alleVon = (name) => weekEinsaetze(week).filter((e) => e.wirk.zaehlt && e.name === name);
+  const alleVon = (name) => weekEinsaetze(week)
+    .filter((e) => (e.wirk.zaehlt || e.unbestaetigt) && e.name === name);
+  // §3.4 — après la fin de la Schicht, le Mitarbeiter ne peut plus répondre :
+  // ce qu'on inscrit alors, on l'inscrit À SA PLACE. Motif obligatoire.
+  const vergangen = (e) => { const en = schichtEnde(e, week.monday); return !!en && new Date() > en; };
 
   // ---- Projection v1 (state:conf) après validation — même contrat que le
   //      hook MA : la clé v1 garde son écrivain historique (setConf legacy).
@@ -118,11 +124,14 @@ export default function UnbestaetigtBoard({ week, data, drole, waState, conf, se
     try {
       await rueckRepository.erfassen(neueRueckmeldung({
         tag: week.tag, name, umfang, schichtKey: schichtKey || null, antwort,
-        grund: antwort === "abgelehnt" ? grund.trim() || null : null, erfasstVon: wer }));
+        // §3.4 : sur une Schicht passée le motif vaut pour un accord comme
+        // pour un refus — il dit pourquoi c'est inscrit après coup.
+        grund: grund.trim() || null, quelle, erfasstVon: wer }),
+      { week, istEinsatzleiter: darf });
       setErfassenFuer(null); setGrund("");
       toast(tt("Rückmeldung erfasst — wartet auf Validierung durch die Einsatzleitung"));
       ub.refresh();
-    } finally { setBusy(false); }
+    } catch (e) { toast(e.message, "err"); } finally { setBusy(false); }
   };
 
   // ---- Validation / refus Einsatzleiter (horodaté, tracé)
@@ -174,6 +183,17 @@ export default function UnbestaetigtBoard({ week, data, drole, waState, conf, se
               {chip(z.pendeln.length, "orange", "unsicher")}
               {chip(z.geaendert.length, "orange", "neu zu bestätigen")}
               {chip(z.abgelehnt.length, "rot2", "abgelehnt")}
+              {/* §3.4 — « il ne répond pas » et « on vient de lui ajouter une
+                  Schicht après qu'il a confirmé sa semaine » ne se relancent
+                  pas pareil. La deuxième n'est pas de son fait. */}
+              {(() => {
+                const ns = ub.neueSeit(z.name);
+                return ns.neue.length
+                  ? <span className="ub-chip blau"
+                    title={tt("Nach der Wochenbestätigung eingeplant — die Bestätigung deckt sie nicht.")}>
+                    {ns.neue.length} {tt("neu seit Bestätigung")}</span>
+                  : null;
+              })()}
             </div>
             <div className="ub-meta">
               {z.gesendetAm
@@ -212,24 +232,53 @@ export default function UnbestaetigtBoard({ week, data, drole, waState, conf, se
               onClick={() => { setErfassenFuer(offenPanel ? null : z.name); setGrund(""); }}>
               💬 {tt("Rückmeldung erfassen")}</button>}
           </div>
-          {offenPanel && <div className="ub-erf">
-            <div className="ub-erf-h">{tt("Antwort aus WhatsApp übernehmen")} — {tt("wartet danach auf Validierung durch die Einsatzleitung")}</div>
-            <div className="ub-erf-row">
-              <button className="bst-ok" disabled={busy} onClick={() => erfasse(z.name, "woche", "bestaetigt")}>
-                ✓ {tt("Ganze Woche bestätigt")}</button>
-              <button className="bst-nein solid" disabled={busy} onClick={() => erfasse(z.name, "woche", "abgelehnt")}>
-                ✕ {tt("Ganze Woche abgelehnt")}</button>
-              <input className="inp" value={grund} maxLength={140} placeholder={tt("Grund (optional)")}
-                onChange={(ev) => setGrund(ev.target.value)} />
-            </div>
-            {alleVon(z.name).map((e) => (<div key={e.id} className="ub-erf-s">
-              <span>{schichtLabel(e)}</span>
-              <button className="bst-ok mini" disabled={busy}
-                onClick={() => erfasse(z.name, "schicht", "bestaetigt", sKey(e))}>✓</button>
-              <button className="bst-nein mini" disabled={busy}
-                onClick={() => erfasse(z.name, "schicht", "abgelehnt", sKey(e))}>✕</button>
-            </div>))}
-          </div>}
+          {offenPanel && (() => {
+            // §3.4 — le motif n'est obligatoire QUE pour ce qui est déjà
+            // passé : sur une Schicht à venir le MA peut encore répondre
+            // lui-même, personne n'écrit à sa place.
+            const wocheRueck = alleVon(z.name).some(vergangen);
+            const fehltGrund = !grund.trim();
+            return (<div className="ub-erf">
+              <div className="ub-erf-h">{tt("Antwort des Mitarbeiters übernehmen")} — {tt("wartet danach auf Validierung durch die Einsatzleitung")}</div>
+              <div className="ub-erf-row">
+                <label className="ub-erf-q">{tt("Quelle")}
+                  <select className="inp" value={quelle} disabled={busy}
+                    onChange={(ev) => setQuelle(ev.target.value)}>
+                    {BESTAETIGUNG_QUELLEN.map((q) => (
+                      <option key={q} value={q}>{tt(QUELLE_WORT[q])}</option>))}
+                  </select>
+                </label>
+                <input className="inp" value={grund} maxLength={140}
+                  placeholder={wocheRueck
+                    ? tt("Grund — Pflicht bei nachträglicher Erfassung")
+                    : tt("Grund (optional)")}
+                  onChange={(ev) => setGrund(ev.target.value)} />
+              </div>
+              {wocheRueck && fehltGrund &&
+                <div className="ub-erf-h">⚠ {tt("Die Schicht ist vorbei — der Mitarbeiter kann nicht mehr selbst antworten. Bitte Grund angeben.")}</div>}
+              <div className="ub-erf-row">
+                <button className="bst-ok" disabled={busy || (wocheRueck && fehltGrund)}
+                  onClick={() => erfasse(z.name, "woche", "bestaetigt")}>
+                  ✓ {tt("Ganze Woche bestätigt")}</button>
+                <button className="bst-nein solid" disabled={busy || (wocheRueck && fehltGrund)}
+                  onClick={() => erfasse(z.name, "woche", "abgelehnt")}>
+                  ✕ {tt("Ganze Woche abgelehnt")}</button>
+              </div>
+              {alleVon(z.name).map((e) => {
+                const nach = vergangen(e);
+                const sperre = busy || (nach && fehltGrund);
+                return (<div key={e.id} className="ub-erf-s">
+                  <span>{schichtLabel(e)}{nach ? ` · ${tt("vorbei")}` : ""}</span>
+                  <button className="bst-ok mini" disabled={sperre}
+                    title={nach && fehltGrund ? tt("Grund angeben") : ""}
+                    onClick={() => erfasse(z.name, "schicht", "bestaetigt", sKey(e))}>✓</button>
+                  <button className="bst-nein mini" disabled={sperre}
+                    title={nach && fehltGrund ? tt("Grund angeben") : ""}
+                    onClick={() => erfasse(z.name, "schicht", "abgelehnt", sKey(e))}>✕</button>
+                </div>);
+              })}
+            </div>);
+          })()}
         </div>);
       }) : <div className="hint">✓ {tt("Alle eingeplanten Mitarbeiter haben ihre Woche bestätigt.")}</div>}
     </section>
@@ -248,7 +297,9 @@ export default function UnbestaetigtBoard({ week, data, drole, waState, conf, se
               <span className={"bst-pill " + (r.antwort === "bestaetigt" ? "gruen" : "rot")} style={{ marginLeft: 8 }}>
                 {r.antwort === "bestaetigt" ? "✓ " + tt("bestätigt") : "✕ " + tt("abgelehnt")}</span>
               {r.grund && <span className="bst-grund"> „{r.grund}“</span>}</div>
-            <div className="ub-meta">📩 {tt("empfangen")} {vorZeit(r.empfangen_am)} · {tt("erfasst von")} {r.erfasst_von || "—"} ({new Date(r.erfasst_am).toLocaleString(activeLocale(), { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })})</div>
+            {/* §3.4 — la SOURCE fait partie du dossier : un accord pris au
+                téléphone ne doit pas se relire comme un message WhatsApp. */}
+            <div className="ub-meta">📩 {tt(QUELLE_WORT[r.quelle] || QUELLE_WORT.whatsapp)} · {tt("empfangen")} {vorZeit(r.empfangen_am)} · {tt("erfasst von")} {r.erfasst_von || "—"} ({new Date(r.erfasst_am).toLocaleString(activeLocale(), { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })})</div>
           </div>
           {darf && <div className="ub-btns no-print">
             <button className="bst-ok" disabled={busy} onClick={() => validiere(r)}>✓ {tt("Validieren & übernehmen")}</button>

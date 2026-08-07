@@ -249,7 +249,7 @@ describe("B · la journée du chantier", () => {
     const n = await durchfuehrungRepository.alleDurchgefuehrt({
       tag: TAG, akteur: "Einsatzleitung",
       eintraege: speyer.map((e) => ({ name: e.name, schichtKey: sKey(e) })) });
-    expect(n).toBe(speyer.length);
+    expect(n.anzahl).toBe(speyer.length);
   });
   it("B10 · 16h05 : le dossier du chantier raconte la journée — LN, photos, matériel", async () => {
     const week = macheWoche();
@@ -635,7 +635,7 @@ describe("G · absences & remplacements — la journée qui change", () => {
     const mo = schichtVon(week, CARLA.name, 1, 0);
     const r = await rueckRepository.erfassen(neueRueckmeldung({
       tag: TAG, name: CARLA.name, umfang: "schicht", schichtKey: sKey(mo),
-      antwort: "bestaetigt", erfasstVon: "Einsatzleitung" }));
+      antwort: "bestaetigt", grund: "Antwort per WhatsApp, Schicht war bereits vorbei", erfasstVon: "Einsatzleitung" }));
     expect((await statusKarte(week)).get(mo.id).st).not.toBe("bestaetigt");
     await rueckRepository.validieren({ id: r.id, week, entschiedenVon: "Einsatzleitung" });
     expect((await statusKarte(week)).get(mo.id).st).toBe("bestaetigt");
@@ -699,7 +699,8 @@ describe("H · fin de semaine & clôture — tout se referme proprement", () => 
     const speyer = weekEinsaetze(week).filter((e) => e.block === 0 && e.wirk.zaehlt);
     expect(await durchfuehrungRepository.alleDurchgefuehrt({
       tag: TAG, akteur: "Einsatzleitung",
-      eintraege: speyer.map((e) => ({ name: e.name, schichtKey: sKey(e) })) })).toBe(speyer.length);
+      eintraege: speyer.map((e) => ({ name: e.name, schichtKey: sKey(e) })) }))
+      .toMatchObject({ anzahl: speyer.length, uebersprungen: [] });
   });
   it("H2 · le no-show de jeudi sort du comptage — motivé, sans toucher les autres", async () => {
     const week = macheWoche();

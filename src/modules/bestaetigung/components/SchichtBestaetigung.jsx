@@ -19,7 +19,10 @@ const LABEL = {
 export default function SchichtBestaetigung({ e, status, onAntwort, busy }) {
   const [ablehnenOffen, setAblehnenOffen] = useState(false);
   const [grund, setGrund] = useState("");
-  if (!e || !e.wirk || !e.wirk.zaehlt) return null; // storniert/ausgefallen : rien à bestätigen
+  // storniert / ausgefallen : rien à bestätigen. MAIS une Schicht simplement
+  // PAS ENCORE confirmée porte aussi zaehlt:false (la porte de confirmation) —
+  // cacher son bloc, c'est retirer le seul bouton qui permet de la confirmer.
+  if (!e || !e.wirk || (!e.wirk.zaehlt && !e.unbestaetigt)) return null;
   const st = (status && status.st) || "offen";
   const farbe = farbeFuer(st);
 

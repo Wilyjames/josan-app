@@ -75,10 +75,23 @@ describe("§7 — les quatre interdits du Vorschuss", () => {
       .toMatch(/nicht genehmigt/);
   });
 
-  it("② JAMAIS deux fois — même à un autre mois", () => {
-    const f = vorschussAbzugFehler({ antrag: V(), monat: "2026-09",
-      schonAbgezogen: [{ antragId: "v1", monat: "2026-08", betrag: 500 }] });
+  it("② JAMAIS deux fois LE MÊME MOIS", () => {
+    const f = vorschussAbzugFehler({ antrag: V(), monat: "2026-08",
+      schonAbgezogen: [{ antragId: "v1", monat: "2026-08", betrag: 200 }] });
     expect(f).toMatch(/bereits im Lohn 2026-08/);
+  });
+  // « Deux fois » ne veut pas dire « une seule fois pour toujours » : une
+  // première tranche ne doit pas effacer le reste dû. Ce qui est interdit,
+  // c'est de reprendre le même mois — et de prendre plus que le reste (④).
+  it("② un SOLDE le mois suivant reste possible — l'engagement n'est pas éteint", () => {
+    expect(vorschussAbzugFehler({ antrag: V(), monat: "2026-09",
+      schonAbgezogen: [{ antragId: "v1", monat: "2026-08", betrag: 200 }],
+      betragJetzt: 300 })).toBe(null);
+  });
+  it("② mais une fois TOUT pris, il n'y a plus rien à prendre", () => {
+    expect(vorschussAbzugFehler({ antrag: V(), monat: "2026-09",
+      schonAbgezogen: [{ antragId: "v1", monat: "2026-08", betrag: 500 }] }))
+      .toMatch(/nichts mehr offen/);
   });
   it("② la coupe d'un AUTRE Vorschuss ne bloque pas celui-ci", () => {
     expect(vorschussAbzugFehler({ antrag: V(), monat: "2026-08",
@@ -103,9 +116,14 @@ describe("§7 — les quatre interdits du Vorschuss", () => {
       aenderungsGrund: "Teilzahlung vereinbart" }),
     "avec un motif, une coupe partielle est légitime").toBe(null);
   });
-  it("④ et jamais PLUS que ce qui a été accordé, motif ou pas", () => {
+  it("④ et jamais PLUS que ce qui reste, motif ou pas", () => {
     expect(vorschussAbzugFehler({ antrag: V(), monat: "2026-08", betragJetzt: 900,
-      aenderungsGrund: "warum auch immer" })).toMatch(/mehr abziehen als genehmigt/);
+      aenderungsGrund: "warum auch immer" })).toMatch(/mehr abziehen als offen/);
+    // le reste, pas le montant accordé : 200 déjà pris → on ne peut plus
+    // en prendre 400, même en le justifiant
+    expect(vorschussAbzugFehler({ antrag: V(), monat: "2026-09", betragJetzt: 400,
+      schonAbgezogen: [{ antragId: "v1", monat: "2026-08", betrag: 200 }],
+      aenderungsGrund: "Rest" })).toMatch(/mehr abziehen als offen \(400 € statt 300 €\)/);
   });
 
   it("un Vorschuss coupé en plusieurs fois reste UN engagement", () => {

@@ -27,7 +27,8 @@ import { queryClient } from "../../data/queryClient.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { zuweisungStatusNotif } from "../notifications/ereignisse.js";
 import { fingerprint, schnappschuss, sKey, wKey, leseLegacyConf, wochenStatus } from "./logic.js";
-import { wendeRueckAn, gedeckteEinsaetze } from "./rueck.js";
+import { wendeRueckAn, gedeckteEinsaetze, istRueckwirkend } from "./rueck.js";
+import { rueckwirkendFehler } from "./versionierung.js";
 import { abwesenheitsKonflikte, abwesenheitFallText, abwesenheitPendelnGrund, abwesenheitNotif } from "./absenz.js";
 import { logEreignis } from "../../lib/verlauf.js";
 
@@ -112,7 +113,13 @@ const kv = {
     if (status === "bestaetigt") { eintrag.v = fingerprint(snap); eintrag.snap = snap; }
     if (status === "abgelehnt" && grund) eintrag.grund = grund;
     schichten[schichtKey] = eintrag;
-    await sSet(CONF2_KEY, { ...conf2, [k]: { ...alt, ts, schichten } });
+    // §3.4 : répondre à UNE Schicht, c'est aussi l'avoir vue. Sans cette
+    // ligne, une Schicht ajoutée après la confirmation groupée resterait
+    // marquée « neue Schicht » même une fois répondu.
+    const gedeckt = alt.gedeckt
+      ? { ...alt.gedeckt, schluessel: [...new Set([...(alt.gedeckt.schluessel || []), schichtKey])] }
+      : alt.gedeckt;
+    await sSet(CONF2_KEY, { ...conf2, [k]: { ...alt, ts, schichten, gedeckt } });
     await spure({ aktion: "schicht_" + status, akteur: name, vorher, nachher: status,
       grund: grund || null, ref: { tag, schichtKey, name },
       details: { quelle: eintrag.quelle, baustelle: (snap && snap.b) || null } });
@@ -128,7 +135,17 @@ const kv = {
     for (const f of faellige || [])
       schichten[f.schichtKey] = { st: "bestaetigt", ts, quelle: "app",
         v: fingerprint(f.snap), snap: f.snap };
-    await sSet(CONF2_KEY, { ...conf2, [k]: { ...alt, ts, schichten } });
+    // §3.4 — CE QUE LE CLIC A COUVERT, écrit noir sur blanc : les Schichten
+    // qui existaient à cet instant. « Toute la semaine » ne signe pas pour ce
+    // que la Disposition ajoutera demain ; l'ajout d'après se voit comme tel.
+    // La liste s'ACCUMULE : une confirmation ne fait jamais oublier la
+    // précédente.
+    const gedeckt = { am: ts, schluessel: [...new Set([
+      ...(((alt.gedeckt || {}).schluessel) || []),
+      ...Object.keys(schichten),
+      ...(alleSchichten || []).map((s) => s.schichtKey),
+    ])] };
+    await sSet(CONF2_KEY, { ...conf2, [k]: { ...alt, ts, schichten, gedeckt } });
     if ((faellige || []).length)
       await spure({ aktion: "woche_bestaetigt", akteur: name, nachher: "bestaetigt",
         ref: { tag, name }, details: { anzahl: faellige.length,
@@ -275,8 +292,16 @@ const _rueckRepositoryRoh = {
     };
   },
 
-  /** Erfassen (Einsatzplaner) : le retour rejoint la file — RIEN n'est appliqué. */
-  async erfassen(rueck) {
+  /** Erfassen (Einsatzplaner) : le retour rejoint la file — RIEN n'est appliqué.
+   *  §3.4 : si le retour couvre une Schicht déjà terminée, on le dit TOUT DE
+   *  SUITE plutôt qu'au moment de valider — la vraie barrière est dans
+   *  `validieren` (rien ne s'applique sans passer par elle), celle-ci évite
+   *  simplement de laisser saisir ce qui sera refusé. */
+  async erfassen(rueck, { week, istEinsatzleiter = true } = {}) {
+    if (week && istRueckwirkend(week, rueck)) {
+      const fehler = rueckwirkendFehler({ istEinsatzleiter, grund: rueck.grund, quelle: rueck.quelle });
+      if (fehler) throw new Error(fehler);
+    }
     const all = await sGet(RUECK_KEY, []);
     await sSet(RUECK_KEY, [...(all || []), rueck]);
     return rueck;
@@ -301,11 +326,21 @@ const _rueckRepositoryRoh = {
     const all = await sGet(RUECK_KEY, []);
     const rueck = (all || []).find((r) => r.id === id && r.st === "offen");
     if (!rueck || !week) return null;
+    // §3.4 — LA BARRIÈRE EST ICI, parce que c'est ici que le retour prend
+    // effet. Valider un retour qui couvre une Schicht déjà travaillée, c'est
+    // écrire une confirmation à la place de quelqu'un qui ne peut plus
+    // répondre : le motif et le canal doivent rester dans le dossier.
+    // Une Schicht à venir n'est pas concernée — le MA peut encore répondre.
+    if (istRueckwirkend(week, rueck)) {
+      const fehler = rueckwirkendFehler({ istEinsatzleiter: true,
+        grund: rueck.grund, quelle: rueck.quelle });
+      if (fehler) throw new Error(fehler);
+    }
     const [conf, conf2] = await Promise.all([sGet(CONF_KEY, {}), sGet(CONF2_KEY, {})]);
     const k = wKey(rueck.tag, rueck.name);
     const alt = conf2[k] || { schichten: {} };
     const alle = weekEinsaetze(week)
-      .filter((e) => e.wirk.zaehlt && e.name === rueck.name)
+      .filter((e) => (e.wirk.zaehlt || e.unbestaetigt) && e.name === rueck.name)
       .map((e) => ({ schichtKey: sKey(e), snap: schnappschuss(e, week.monday) }));
     const anwendungen = gedeckteEinsaetze(week, rueck)
       .map((e) => ({ schichtKey: sKey(e), snap: schnappschuss(e, week.monday) }));
@@ -439,7 +474,7 @@ export const rueckRepository = seriellesRepository(CONF2_KEY, _rueckRepositoryRo
 export function seedeDemoBestaetigung(week, jetzt = new Date()) {
   if (!week || !week.tag) return;
   const vor = (h) => new Date(jetzt.getTime() - h * 3600000).toISOString();
-  const E = weekEinsaetze(week).filter((e) => e.wirk.zaehlt);
+  const E = weekEinsaetze(week).filter((e) => e.wirk.zaehlt || e.unbestaetigt);
   const conf2 = {};
   const setz = (name, st, extra = {}, ts = vor(5)) => {
     const eigene = E.filter((e) => e.name === name);
@@ -476,14 +511,18 @@ export function seedeDemoBestaetigung(week, jetzt = new Date()) {
   //   Mesut — « bestätigt » reçu AVANT son refus app (vor 2 h, plus récent)
   //           → à la validation : conflit → planungs_fall documenté.
   const rueck = [];
+  // §3.4 : motif + source renseignés — la semaine de démo contient des
+  // Schichten déjà passées, et sur celles-là la validation les exige.
   if (E.some((e) => e.name === "Teddy Noumsi"))
     rueck.push({ id: "wr-demo-teddy", tag: week.tag, name: "Teddy Noumsi",
-      umfang: "woche", schichtKey: null, antwort: "bestaetigt", grund: null,
+      umfang: "woche", schichtKey: null, antwort: "bestaetigt",
+      grund: "Antwort kam per Sprachnachricht, App-Zugang gesperrt", quelle: "whatsapp",
       empfangen_am: vor(1), erfasst_von: "Einsatzplanung (Demo)", erfasst_am: vor(1), st: "offen" });
   const mesut = E.find((e) => e.name === "Mesut Akbas");
   if (mesut)
     rueck.push({ id: "wr-demo-mesut", tag: week.tag, name: "Mesut Akbas",
-      umfang: "schicht", schichtKey: sKey(mesut), antwort: "bestaetigt", grund: null,
+      umfang: "schicht", schichtKey: sKey(mesut), antwort: "bestaetigt",
+      grund: "telefonisch zugesagt, danach in der App abgelehnt", quelle: "telefon",
       empfangen_am: vor(4), erfasst_von: "Einsatzplanung (Demo)", erfasst_am: vor(4), st: "offen" });
   sSet(RUECK_KEY, rueck);
   sSet(FAELLE_KEY, []);

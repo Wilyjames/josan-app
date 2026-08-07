@@ -94,25 +94,34 @@ export function vorschussAbzugFehler({ antrag, monat, schonAbgezogen = [],
   if (a.status !== "genehmigt")
     return `nicht genehmigt (${ANTRAG_TIMELINE_WORT[a.status] || a.status}) — ohne Genehmigung wird nichts abgezogen`;
 
-  // ② jamais deux fois
-  const schon = (schonAbgezogen || []).find((x) => x && x.antragId === a.id);
-  if (schon)
-    return `bereits im Lohn ${schon.monat} abgezogen (${R2(schon.betrag)} €)`;
+  const m = String(monat || "").slice(0, 7);
+  if (!m) return "Lohnmonat fehlt";
+
+  // ② jamais deux fois LE MÊME MOIS.
+  //    « Deux fois » ne veut pas dire « jamais qu'une fois » : un Vorschuss
+  //    coupé en plusieurs mensualités reste UN engagement, et la première
+  //    tranche ne doit pas effacer le reste. Ce qui est interdit, c'est de
+  //    reprendre le même mois — et de prendre plus que ce qui est dû (④).
+  const imMonat = (schonAbgezogen || [])
+    .find((x) => x && x.antragId === a.id && String(x.monat || "").slice(0, 7) === m);
+  if (imMonat)
+    return `bereits im Lohn ${imMonat.monat} abgezogen (${R2(imMonat.betrag)} €)`;
 
   // ③ jamais la mauvaise période
   const faellig = String(a.abzugFaellig || "").slice(0, 7);
-  const m = String(monat || "").slice(0, 7);
-  if (!m) return "Lohnmonat fehlt";
   if (faellig && m < faellig)
     return `fällig erst im Lohn ${faellig} — ein früherer Abzug nimmt Geld, das noch nicht fällig ist`;
 
-  // ④ jamais un montant modifié en silence
-  const soll = R2(a.betrag);
-  const jetzt = betragJetzt == null ? soll : R2(betragJetzt);
-  if (jetzt !== soll && !clean(aenderungsGrund))
-    return `Betrag weicht ab (${jetzt} € statt ${soll} €) — ein Grund ist Pflicht`;
-  if (jetzt > soll)
-    return `mehr abziehen als genehmigt (${jetzt} € statt ${soll} €) geht nicht`;
+  // ④ jamais un montant modifié en silence — et jamais plus que le RESTE
+  const { soll, bereits, rest } = vorschussRest(a, schonAbgezogen);
+  if (rest <= 0)
+    return `nichts mehr offen — ${bereits} € von ${soll} € sind bereits abgezogen`;
+  const jetzt = betragJetzt == null ? rest : R2(betragJetzt);
+  if (jetzt <= 0) return "Betrag muss größer als 0 sein";
+  if (jetzt !== rest && !clean(aenderungsGrund))
+    return `Betrag weicht ab (${jetzt} € statt ${rest} €) — ein Grund ist Pflicht`;
+  if (jetzt > rest)
+    return `mehr abziehen als offen (${jetzt} € statt ${rest} €) geht nicht`;
 
   return null;
 }

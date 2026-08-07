@@ -11,9 +11,21 @@ import { queryClient } from "../../data/queryClient.js";
 import { clean } from "../../lib/format.js";
 import { antragFehler, puenktlichkeit, abzugFaelligkeit } from "./logic.js";
 // §7 — les quatre interdits du Vorschuss, et le chemin autorisé des statuts.
-import { vorschussAbzugFehler, antragUebergangFehler } from "./timeline.js";
+import { vorschussAbzugFehler, antragUebergangFehler, vorschussRest } from "./timeline.js";
 import { notationRepository } from "../notation/repository.js";
 import { logEreignis } from "../../lib/verlauf.js";
+
+const R2 = (x) => Math.round((+x || 0) * 100) / 100;
+/** §7 — les coupes d'UN Vorschuss, y compris celles enregistrées avant que
+ *  la liste n'existe (un seul champ `abzugMonat`/`abzugBetrag`). Sans cette
+ *  lecture rétrocompatible, un ancien Vorschuss soldé repasserait pour
+ *  entièrement dû. */
+const abzuegeVon = (x) => {
+  if (x && Array.isArray(x.abzuege) && x.abzuege.length) return x.abzuege;
+  if (!x || x.status !== "abgezogen") return [];
+  return [{ monat: x.abzugMonat || "", betrag: x.abzugBetrag != null ? +x.abzugBetrag : (+x.betrag || 0),
+    am: x.abgezogenAm || null, von: x.abgezogenVon || null, grund: x.abzugGrund || null }];
+};
 
 /** Trace best-effort (Bloc 2, mission 48) : création/validation/refus d'un
  *  Antrag dans le Verlauf central — sans jamais faire échouer l'action. */
@@ -168,17 +180,29 @@ const kv = {
     const faellig = a.abzugFaellig || abzugFaelligkeit(a.entschiedenAm || a.updatedAt || a.createdAt);
     // Le mois de paie visé : celui demandé, sinon l'échéance de ce Vorschuss.
     const lohnMonat = String(monat || faellig || jetztIso).slice(0, 7);
-    // L'historique des coupes déjà faites — c'est lui qui interdit la seconde.
+    // L'historique des coupes déjà faites — c'est lui qui interdit la seconde
+    // DANS LE MÊME MOIS, et qui dit ce qu'il reste à prendre.
     const schonAbgezogen = S.antraege
-      .filter((x) => x && x.typ === "vorschuss" && x.status === "abgezogen")
-      .map((x) => ({ antragId: x.id, monat: x.abzugMonat || "", betrag: +x.betrag || 0 }));
+      .filter((x) => x && x.typ === "vorschuss")
+      .flatMap((x) => abzuegeVon(x)
+        .map((z) => ({ antragId: x.id, monat: z.monat || "", betrag: +z.betrag || 0 })));
     const verboten = vorschussAbzugFehler({ antrag: { ...a, abzugFaellig: faellig },
       monat: lohnMonat, schonAbgezogen, betragJetzt: betrag, aenderungsGrund });
     if (verboten) throw new Error(verboten);
-    // Le montant réellement coupé : celui demandé s'il a été justifié,
-    // sinon celui qui a été accordé. Jamais une valeur silencieuse.
-    const abzugBetrag = betrag == null ? (+a.betrag || 0) : (+betrag || 0);
-    const neu = { ...a, status: "abgezogen", abgezogenAm: jetztIso,
+    // Le montant réellement coupé : celui demandé s'il a été justifié, sinon
+    // TOUT CE QUI RESTE. Jamais une valeur silencieuse.
+    const vorher = vorschussRest(a, schonAbgezogen);
+    const abzugBetrag = betrag == null ? vorher.rest : R2(+betrag || 0);
+    // §7 — UNE COUPE PARTIELLE NE SOLDE PAS L'ENGAGEMENT. Le statut passait
+    // à « abgezogen » dès la première tranche : les 200 € encore dus
+    // disparaissaient de l'écran, et la règle « jamais deux fois » interdisait
+    // ensuite de les reprendre. L'argent restait chez le Mitarbeiter et
+    // personne ne le voyait plus.
+    const abzuege = [...abzuegeVon(a), { monat: lohnMonat, betrag: abzugBetrag,
+      am: jetztIso, von: abgezogenVon || null, grund: clean(aenderungsGrund) || null }];
+    const nachher = vorschussRest(a, abzuege.map((z) => ({ antragId: a.id, betrag: z.betrag })));
+    const neu = { ...a, abzuege, status: nachher.vollstaendig ? "abgezogen" : "genehmigt",
+      abgezogenAm: jetztIso,
       abgezogenVon: abgezogenVon || null, abzugMonat: lohnMonat,
       abzugBetrag, abzugGrund: clean(aenderungsGrund) || null,
       abzugFaellig: faellig, updatedAt: jetztIso };
@@ -193,13 +217,18 @@ const kv = {
       await melde({ an: "ma:" + neu.mitarbeiterId, typ: "vorschuss_abgezogen", prioritaet: "info",
         id: "vorschuss-abzug:" + neu.id,
         titel: "Vorschuss vom Lohn abgezogen",
-        text: `${abzugBetrag} € wurde mit dem Gehalt am 15. verrechnet.`,
+        text: `${abzugBetrag} € wurde mit dem Gehalt am 15. verrechnet.`
+          // ce qu'il RESTE se dit au Mitarbeiter : c'est son argent.
+          + (nachher.vollstaendig ? "" : ` Offen bleiben ${nachher.rest} € von ${nachher.soll} €.`),
         ziel: { tab: "antr" } });
     // §11.1 — LE FAIT EST RÉGLÉ : la cloche « Vorschuss genehmigt — vom
     // Lohn abziehen » n'a plus d'objet. Elle se retire, elle n'attend pas
-    // qu'on la lise.
-    try { await notificationsRepository.zurueckziehen("antrag-lohn:" + neu.id); }
-    catch (e) { console.warn("[antraege] Meldung zurückziehen", e); }
+    // qu'on la lise. Tant qu'il reste quelque chose à couper, elle RESTE :
+    // le fait n'est pas réglé.
+    if (nachher.vollstaendig) {
+      try { await notificationsRepository.zurueckziehen("antrag-lohn:" + neu.id); }
+      catch (e) { console.warn("[antraege] Meldung zurückziehen", e); }
+    }
     return neu;
   },
 

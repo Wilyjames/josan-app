@@ -1895,3 +1895,98 @@ egalement »
    `.fp-periode-form` (formulaire empilé sans respiration), `.ln-done`,
    et les deux conteneurs d'écran `.wax` / `.diagnose` dont les sections
    se touchaient contrairement à tous les autres écrans. Tous corrigés.]
+
+« Le plus important — §3.4, la moitié versionnée : bestaetigungErneutNoetig
++ gleicherFingerprint ; bestaetigungDeckt ; rueckwirkendFehler. Trois
+garde-fous écrits mais inactifs : nachtragUebergangFehler, korrekturPruefen
+(§5.2), belegverlustPruefung (§4.3). Deux compléments : vorschussRest,
+meldungenAufraeumen. Deux doublons que j'ai créés, à trancher :
+verlaufSuchen, gemischteStunden. »
+
+[→ (132) §3.4 — L'EMPREINTE NE CONNAISSAIT NI LA FONCTION NI LA VIRGULE.
+   L'empreinte d'une Schicht valait `date|heure|Baustelle|Treffpunkt`. Deux
+   trous, en sens opposés. Passer un Mitarbeiter de Sicherungsposten à
+   Bahnübergangsposten changeait son travail, sa PSA et sa responsabilité
+   SANS lui redemander un mot ; corriger un espace dans « 07:00 - 15:00 »
+   le faisait repasser à l'orange — et un Mitarbeiter qu'on fait cliquer
+   pour rien clique sans lire le jour où l'horaire change vraiment.
+   La fonction entre dans l'empreinte, et toute comparaison passe
+   désormais par `gleicherFingerprint`, qui normalise des deux côtés. Les
+   empreintes à quatre champs déjà enregistrées restent valables : ce qui
+   n'a jamais été enregistré ne peut pas avoir changé — déployer
+   n'invalide pas le parc.
+   Un seul juge : le bandeau « Geändert » ne dresse plus sa propre liste,
+   il lit celle de `bestaetigungErneutNoetig`.]
+
+[→ (133) LA PORTE DE CONFIRMATION RENDAIT INVISIBLE CE QU'ELLE DEVAIT
+   MONTRER. Trouvé en branchant §3.4, pas par un test.
+   Depuis le 04.08, une Schicht non confirmée porte `zaehlt:false` (elle ne
+   produit ni heure ni euro). Or « WER HAT NICHT BESTÄTIGT » filtrait sur
+   `zaehlt` : le board se vidait exactement quand il devait être plein.
+   Même filtre dans `gedeckteEinsaetze` — l'Einsatzleiter ne pouvait donc
+   PLUS enregistrer une réponse WhatsApp pour une Schicht non confirmée,
+   c'est-à-dire pour toutes celles qui l'intéressent. Et dans
+   `SchichtBestaetigung` : le bloc qui porte le bouton « Bestätigen »
+   disparaissait pour les Schichten à confirmer.
+   Partout : `zaehlt || unbestaetigt`.]
+
+[→ (134) §3.4 — « GANZE WOCHE » NE SIGNE PLUS POUR DEMAIN.
+   Une Schicht ajoutée après le clic repartait bien à « offen », mais SANS
+   RIEN DIRE : le Mitarbeiter qui avait tout confirmé revoyait du rouge
+   sans comprendre, et la Disposition croyait qu'il traînait alors qu'elle
+   venait elle-même d'ajouter la Schicht. La confirmation groupée
+   enregistre maintenant ce qu'elle couvrait ; le bandeau du Mitarbeiter
+   nomme les nouvelles, et le board porte une pastille « neu seit
+   Bestätigung ».]
+
+[→ (135) §3.4 — APRÈS LA SCHICHT, C'EST QUELQU'UN D'AUTRE QUI ÉCRIT.
+   Motif obligatoire et canal enregistré, vérifiés là où le retour prend
+   effet (`validieren`), pas seulement à l'écran. Le canal était écrit en
+   dur (« whatsapp ») : un accord pris au téléphone se relisait, six mois
+   plus tard, comme un message WhatsApp qui n'a jamais existé. Quatre
+   sources désormais : App, WhatsApp, Téléphone, saisie manuelle.
+   Sur une Schicht à VENIR, rien ne change — le Mitarbeiter peut encore
+   répondre lui-même, personne n'écrit à sa place.]
+
+[→ (136) LES TROIS GARDE-FOUS ÉTAIENT ÉCRITS ; DEUX ÉTAIENT CONTREDITS.
+   · §9.3 Nachtrag : le repository tenait sa PROPRE table de transitions,
+     écrite en dur, déjà divergente de celle du concept — elle ignorait
+     l'étape « Prüfung » (on soumettait au client ce que personne n'avait
+     relu) et tout Nachtrag arrivé en Prüfung y restait bloqué à jamais,
+     aucune sortie n'étant prévue. Et personne ne vérifiait que seule la
+     Geschäftsführung tranche.
+   · §5.2 Correction : on pouvait retourner un constat de Durchführung
+     dans un mois FERMÉ ET PAYÉ, sans profil, sans motif, sans trace. La
+     paie versée et ce que l'app montre divergeaient en silence — ce que
+     la clôture existe précisément pour empêcher. Désormais : profil
+     autorisé, motif obligatoire, entrée au Verlauf sous son nom (« späte
+     Korrektur » / « Nachtrag nötig »), et « Alle als durchgeführt » saute
+     ces Schichten EN LE DISANT — son compteur annonce ce qu'il fera
+     vraiment, pas ce qu'il aimerait faire.
+   · §4.3 Belegverlust : la règle existait en DEUX exemplaires — l'un
+     comparait les identifiants au caractère près avec la limite écrite en
+     dur, l'autre normalisait et lisait la limite dans les réglages. Une
+     seule reste ; le refus dit maintenant combien de fois et sur quelle
+     limite.]
+
+[→ (137) LES DEUX COMPLÉMENTS, ET LES DEUX DOUBLONS.
+   · §7 — UNE COUPE PARTIELLE NE SOLDAIT PAS L'ENGAGEMENT, ELLE
+     L'EFFAÇAIT. Le statut passait à « abgezogen » dès la première
+     tranche : les 200 € encore dus disparaissaient de l'écran, et la
+     règle « jamais deux fois » interdisait ensuite de les reprendre.
+     L'argent restait chez le Mitarbeiter et plus personne ne le voyait.
+     « Jamais deux fois » devient « jamais deux fois LE MÊME MOIS » ; le
+     montant se compare au RESTE ; l'écran affiche « 100 € de 300 €
+     retenus · 200 € ouverts » ; la cloche ne se retire qu'une fois soldé.
+   · §11.1 — le balayage groupé des cloches réglées. Il ne juge QUE les
+     familles dont il sait lire la condition de clôture, et il DIT combien
+     il en a laissées. Un nettoyage qui supprime « au cas où » est pire que
+     pas de nettoyage : il efface un rappel qui comptait, sans témoin.
+   · §12.3 — l'écran Verlauf tenait sa propre recherche. Les deux ne
+     cherchaient pas la même chose : `verlaufSuchen` lisait des champs que
+     les entrées réelles ne portent pas, et ignorait la référence et les
+     détails — là où vivent justement les noms de chantier. Une recherche
+     qui ne trouve pas est pire qu'aucune : on en conclut que le fait
+     n'existe pas. Une seule reste.
+   · §8.2 — le Prüfassistent recomptait Büro/Baustelle à la main pendant
+     que `gemischteStunden` les comptait ailleurs. Il l'appelle.]

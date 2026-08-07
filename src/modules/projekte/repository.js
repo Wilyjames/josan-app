@@ -12,6 +12,7 @@ import { logEreignis } from "../../lib/verlauf.js";
 import { queryClient } from "../../data/queryClient.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { PROJEKTE_KEY, NACHTRAG_KEY, KATALOG_KEY, NACHTRAG_STATUS, NACHTRAG_TYP, naechsteNachtragNr } from "./logic.js";
+import { nachtragUebergangFehler } from "./nachtrag.js";
 
 export const PROJEKTE_QK = ["projekte"];
 
@@ -112,8 +113,18 @@ export const projekteRepository = {
     return neu;
   },
 
-  /** Le circuit : erfasst → eingereicht → genehmigt/abgelehnt → abgerechnet. */
-  async nachtragStatus(id, status, akteur, notiz = "") {
+  /** §9.3 — le circuit : erfasst → pruefung → eingereicht → genehmigt/
+   *  abgelehnt → abgerechnet, et SEULE la Geschäftsführung tranche.
+   *
+   *  Le repository tenait sa PROPRE table de transitions, écrite en dur ici,
+   *  pendant que l'écran lisait celle de nachtrag.js. Les deux avaient déjà
+   *  divergé : celle-ci ignorait l'étape « Prüfung » — elle laissait donc
+   *  soumettre au client un Nachtrag que personne n'avait relu, et tout
+   *  Nachtrag arrivé en Prüfung y restait bloqué pour toujours (aucune
+   *  sortie n'était prévue). Une seule table, celle du concept. */
+  //  `istGf` par DEFAUT a false : un garde-fou qui s'ouvre quand l'appelant
+  //  oublie de se nommer ne garde rien.
+  async nachtragStatus(id, status, akteur, notiz = "", { istGf = false } = {}) {
     if (!NACHTRAG_STATUS.includes(status)) throw new Error("Unbekannter Status");
     let n = null;
     await sSeriell(NACHTRAG_KEY, async () => {
@@ -121,10 +132,8 @@ export const projekteRepository = {
       const i = alle.findIndex((x) => x.id === id);
       if (i < 0) throw new Error("Nachtrag nicht gefunden");
       const alt = alle[i].status;
-      const erlaubt = { erfasst: ["eingereicht"], eingereicht: ["genehmigt", "abgelehnt", "erfasst"],
-        genehmigt: ["abgerechnet"], abgelehnt: ["erfasst"], abgerechnet: [] };
-      if (!(erlaubt[alt] || []).includes(status))
-        throw new Error(`Von „${alt}“ nicht nach „${status}“ — der Kreislauf gilt`);
+      const fehler = nachtragUebergangFehler(alt, status, { istGf });
+      if (fehler) throw new Error(fehler);
       n = { ...alle[i], status, [status + "Ts"]: new Date().toISOString(),
         verlauf: [...(alle[i].verlauf || []), { von: alt, nach: status, akteur, notiz: clean(notiz), ts: new Date().toISOString() }] };
       alle[i] = n;

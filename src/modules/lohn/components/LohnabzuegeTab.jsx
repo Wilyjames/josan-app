@@ -182,8 +182,17 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche 
                         ? <span className="kf-chip blau">✂ {tt("abgezogen")}{a.abzugMonat ? " · " + a.abzugMonat : ""}</span>
                         : a.status === "abgelehnt" ? <span className="kf-chip rot">✕ {tt("abgelehnt")}</span>
                         : a.status === "genehmigt"
-                          ? <span className={"kf-chip " + (st.stufe === "ueberfaellig" ? "rot" : "gruen")}>
-                            {st.stufe === "ueberfaellig" ? "⚠ " + tt("überfällig") : "✓ " + tt("abzuziehen")}</span>
+                          ? <>
+                            <span className={"kf-chip " + (st.stufe === "ueberfaellig" ? "rot" : "gruen")}>
+                              {st.stufe === "ueberfaellig" ? "⚠ " + tt("überfällig") : "✓ " + tt("abzuziehen")}</span>
+                            {/* §7 : une coupe partielle laisse un RESTE. Le
+                                cacher, c'est laisser l'argent chez le
+                                Mitarbeiter sans que personne ne le sache. */}
+                            {st.teilweise &&
+                              <span className="fns" style={{ display: "block" }}>
+                                {euro(st.bereits)} {tt("von")} {euro(st.soll)} {tt("abgezogen")} · <b>{euro(st.rest)} {tt("offen")}</b>
+                              </span>}
+                          </>
                           : <span className="kf-chip amber">⏳ {tt("wartet auf Entscheidung")}</span>}
                     </td>
                     <td className="no-print">
@@ -200,7 +209,7 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche 
                         </span>}
                       {a.status === "genehmigt" && teilFuer === a.id &&
                         <span style={{ display: "flex", gap: 4, flexWrap: "wrap", alignItems: "center" }}>
-                          <input className="inp sm" type="number" min="0" max={a.betrag}
+                          <input className="inp sm" type="number" min="0" max={st.rest != null ? st.rest : a.betrag}
                             style={{ maxWidth: 90 }} placeholder={tt("Betrag")}
                             value={teilBetrag} onChange={(e) => setTeilBetrag(e.target.value)} />
                           <input className="inp sm" style={{ minWidth: 150 }}

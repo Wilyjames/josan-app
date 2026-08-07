@@ -111,23 +111,46 @@ export function mitKorrekturen(eintraege = []) {
   });
 }
 
+/** Le texte lisible d'une référence — `{ tag, name, schichtKey }` devient
+ *  « tag: … · name: … ». La recherche libre doit pouvoir l'atteindre :
+ *  c'est là que vivent les noms de chantier et les clés de Schicht. */
+export function refText(ref) {
+  if (!ref) return "";
+  if (typeof ref === "string") return ref;
+  return Object.entries(ref)
+    .filter(([, v]) => v != null && v !== "")
+    .map(([k, v]) => `${k}: ${typeof v === "object" ? JSON.stringify(v) : v}`)
+    .join(" · ");
+}
+
 /**
  * §12.3 — la recherche multi-critères. Rien d'exotique : ce sont les
  * quatre questions qu'on pose vraiment (« qui », « quoi », « quand »,
  * « à propos de qui/quoi »).
+ *
+ * UNE SEULE RECHERCHE. L'écran Verlauf tenait la sienne, écrite à part, et
+ * les deux ne cherchaient pas la même chose : celle-ci lisait `text` et
+ * `konsequenzen` — des champs que les entrées réelles ne portent pas — et
+ * ignorait `rolle`, `vorher/nachher`, la référence et les détails, où se
+ * trouvent justement les noms de chantier. Une recherche qui ne trouve pas
+ * est pire qu'aucune : on en conclut que le fait n'existe pas.
+ * `akteur` filtre par MORCEAU de nom : on tape « anna », pas l'orthographe
+ * exacte de la fiche.
  */
 export function verlaufSuchen(eintraege = [], { akteur, bereich, von, bis, text, betrifft } = {}) {
   const n = (s) => clean(s).toLowerCase();
   const tag = (d) => String(d || "").slice(0, 10);
   return (eintraege || []).filter((e) => {
     if (!e) return false;
-    if (akteur && n(e.akteur) !== n(akteur)) return false;
+    if (akteur && !n(e.akteur).includes(n(akteur))) return false;
     if (bereich && n(e.bereich || e.domaene) !== n(bereich)) return false;
     if (von && tag(e.ts) < tag(von)) return false;
     if (bis && tag(e.ts) > tag(bis)) return false;
     if (betrifft && !(e.betroffene || []).some((x) => n(x).includes(n(betrifft)))) return false;
     if (text) {
-      const heu = [e.aktion, e.text, e.grund, e.konsequenzen].map(n).join(" ");
+      const heu = [e.aktion, e.akteur, e.rolle, e.text, e.grund, e.konsequenzen,
+        e.vorher, e.nachher, refText(e.ref),
+        e.details ? JSON.stringify(e.details) : ""].map(n).join(" ");
       if (!heu.includes(n(text))) return false;
     }
     return true;

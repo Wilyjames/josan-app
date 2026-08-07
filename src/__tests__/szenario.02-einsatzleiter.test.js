@@ -163,14 +163,14 @@ describe("Szenario 2A — Einsatzleiter : la semaine de zéro, seul", () => {
     const aliDi = schichtVon(week, DARIO.name, 1, 1);
     const rOk = await rueckRepository.erfassen(neueRueckmeldung({
       tag: TAG, name: DARIO.name, umfang: "schicht", schichtKey: sKey(aliMo),
-      antwort: "bestaetigt", erfasstVon: "Einsatzleitung",
+      antwort: "bestaetigt", grund: "Antwort per WhatsApp, Schicht war bereits vorbei", erfasstVon: "Einsatzleitung",
     }));
     await rueckRepository.validieren({ id: rOk.id, week, entschiedenVon: "Einsatzleitung" });
 
     // ⑯ un autre retour, douteux → REJETÉ, rien ne s'applique
     const rZweifel = await rueckRepository.erfassen(neueRueckmeldung({
       tag: TAG, name: DARIO.name, umfang: "schicht", schichtKey: sKey(aliDi),
-      antwort: "bestaetigt", erfasstVon: "Einsatzleitung",
+      antwort: "bestaetigt", grund: "Antwort per WhatsApp, Schicht war bereits vorbei", erfasstVon: "Einsatzleitung",
     }));
     await rueckRepository.verwerfen({ id: rZweifel.id, entschiedenVon: "Einsatzleitung" });
     let d2 = await bestaetigungRepository.list(TAG);
@@ -221,7 +221,8 @@ describe("Szenario 2A — Einsatzleiter : la semaine de zéro, seul", () => {
       tag: TAG, akteur: "Einsatzleitung",
       eintraege: speyerAlle.map((e) => ({ name: e.name, schichtKey: sKey(e) })),
     });
-    expect(n, "㉓ toutes les Schichten du chantier d'un coup").toBe(speyerAlle.length);
+    expect(n.anzahl, "㉓ toutes les Schichten du chantier d'un coup").toBe(speyerAlle.length);
+    expect(n.uebersprungen, "aucun mois cloture ici").toEqual([]);
     // un cas isolé reste saisissable à la main
     const karlsruheMo = schichtVon(week, DARIO.name, 1, 0);
     await durchfuehrungRepository.setzen({

@@ -12,36 +12,15 @@
 //  vraiment, il clique sans lire.
 // ============================================================
 import { clean } from "../../lib/format.js";
+// La normalisation et la comparaison d'empreintes vivent DANS lib/woche.js,
+// à côté de `schnappschuss`/`fingerprint` : la porte de confirmation (« sans
+// confirmation, rien ne remonte ») doit juger une empreinte au même endroit
+// que l'écran qui l'affiche, sinon les deux divergent. Ré-exportées ici :
+// l'API de ce module ne bouge pas.
+export { normZeit, normOrt, normFeld, gleicherFingerprint } from "../../lib/woche.js";
+import { normFeld } from "../../lib/woche.js";
 
-// ---------- ce qui compte, et comment on le lit ----------
-/** Une heure se lit pareil écrite « 7:00-15:00 », « 07:00 - 15:00 »
- *  ou « 07.00–15.00 ». Ce n'est pas un changement de Schicht. */
-export function normZeit(v) {
-  return String(v || "").replace(/\s+/g, "").replace(/[.]/g, ":").replace(/[–—]/g, "-")
-    .replace(/\b(\d):/g, "0$1:").toLowerCase();
-}
-/** Un lieu ne change pas parce qu'on corrige une majuscule ou un double
- *  espace. Il change quand c'est un AUTRE lieu. */
-export function normOrt(v) {
-  return clean(v).replace(/\s+/g, " ").toLowerCase();
-}
-export function normFeld(feld, wert) {
-  if (feld === "u") return normZeit(wert);
-  if (feld === "b" || feld === "t" || feld === "f") return normOrt(wert);
-  return clean(wert).toLowerCase();
-}
-
-/** Deux empreintes désignent-elles la MÊME Schicht ? La comparaison passe
- *  des deux côtés par la normalisation : les empreintes déjà enregistrées
- *  restent valables — on n'invalide pas tout le monde en déployant. */
-export function gleicherFingerprint(a, b) {
-  const teile = (fp) => String(fp || "").split("|");
-  const [ad, au, ab, at] = teile(a), [bd, bu, bb, bt] = teile(b);
-  return clean(ad) === clean(bd) && normZeit(au) === normZeit(bu)
-    && normOrt(ab) === normOrt(bb) && normOrt(at) === normOrt(bt);
-}
-
-const FELD_WORT = { d: "Datum", u: "Uhrzeit", b: "Baustelle", t: "Treffpunkt",
+export const FELD_WORT = { d: "Datum", u: "Uhrzeit", b: "Baustelle", t: "Treffpunkt",
   f: "Funktion", bed: "wichtige Bedingung" };
 
 /**
@@ -56,7 +35,11 @@ export function bestaetigungErneutNoetig({ alt, neu } = {}) {
   const gruende = [], unwesentlich = [];
   for (const feld of ["d", "u", "b", "t", "f", "bed"]) {
     const a = alt[feld], n = neu[feld];
-    if (a === undefined && n === undefined) continue;
+    // Ce que la confirmation n'a JAMAIS enregistré ne peut pas avoir changé.
+    // Sans cette ligne, le jour où un champ entre dans l'empreinte (la
+    // fonction, le 08.08), toutes les confirmations du parc passeraient en
+    // « geändert » — pour un champ que personne n'avait jamais confirmé.
+    if (a === undefined) continue;
     if (String(a ?? "") === String(n ?? "")) continue;
     if (normFeld(feld, a) === normFeld(feld, n)) { unwesentlich.push(FELD_WORT[feld]); continue; }
     gruende.push({ feld, wort: FELD_WORT[feld], alt: a ?? "", neu: n ?? "" });

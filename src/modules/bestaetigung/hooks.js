@@ -17,7 +17,7 @@ import { unbestaetigteZeilen } from "./rueck.js";
 import {
   wochenStatus, legacyProjektion, offeneVon, geaenderteVon, abgelehnteVon,
   alleSchichtenVon, wochenBilanz, farbeFuer, sKey, schnappschuss,
-  selbstAntwortErlaubt,
+  selbstAntwortErlaubt, neueSeitBestaetigung,
 } from "./logic.js";
 
 export function useBestaetigung(week, name, { onLegacy } = {}) {
@@ -89,8 +89,11 @@ export function useBestaetigung(week, name, { onLegacy } = {}) {
     return {
       laedt: q.isLoading,
       statusMap,
+      conf2: daten.conf2,
       statusVon: (e) => statusMap.get(e.id) || { st: "offen" },
       farbeVonId: (id) => { const s = statusMap.get(id); return s ? farbeFuer(s.st) : null; },
+      // §3.4 — ce qui est arrivé APRÈS « Ganze Woche bestätigen ».
+      neueSeit: (wen) => neueSeitBestaetigung(week, wen || name, daten.conf2, statusMap),
       offene: name ? offeneVon(week, name, statusMap) : [],
       geaenderte: name ? geaenderteVon(week, name, statusMap) : [],
       abgelehnte: name ? abgelehnteVon(week, name, statusMap) : [],
@@ -137,6 +140,9 @@ export function useUnbestaetigt(week, { waState } = {}) {
       rueck: daten.rueck, offeneRueck,
       faelle: daten.faelle, offeneFaelle,
       statusMap: best.statusMap,
+      // §3.4 — la Disposition doit distinguer « il ne répond pas » de « on
+      // vient de lui ajouter une Schicht après qu'il a confirmé sa semaine ».
+      neueSeit: best.neueSeit,
       badge: zeilen.length + offeneRueck.length + offeneFaelle.length,
       refresh,
     };

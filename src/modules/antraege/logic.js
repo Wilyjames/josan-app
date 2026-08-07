@@ -9,6 +9,8 @@
 // ============================================================
 import { clean } from "../../lib/format.js";
 
+const R2 = (x) => Math.round((+x || 0) * 100) / 100;
+
 export const ANTRAG_TYP = ["tausch", "vorschuss"];
 // Réutilise presence_status (comme la table) : beantragt → genehmigt/abgelehnt.
 // n°115 : le Vorschuss accordé se COUPE au salaire du 15 — le circuit
@@ -35,13 +37,23 @@ export function abzugFaelligkeit(datumIso) {
 /** L'état de la coupe d'un Vorschuss : à couper, en retard, déjà coupé. */
 export function abzugStand(antrag, heute = new Date()) {
   if (!antrag || antrag.typ !== "vorschuss") return null;
+  // §7 — CE QUI RESTE À PRENDRE. Une coupe partielle laissait l'écran dire
+  // « abgezogen » alors qu'il restait de l'argent chez le Mitarbeiter : la
+  // somme encore due doit se lire sur la même ligne que le reste.
+  const abzuege = Array.isArray(antrag.abzuege) ? antrag.abzuege : [];
+  const soll = R2(antrag.betrag);
+  const bereits = R2(abzuege.reduce((s, z) => s + (+((z && z.betrag) || 0)), 0)
+    || (antrag.status === "abgezogen"
+      ? (antrag.abzugBetrag != null ? +antrag.abzugBetrag : soll) : 0));
+  const rest = R2(Math.max(0, soll - bereits));
+  const teil = { soll, bereits, rest, teilweise: bereits > 0 && rest > 0 };
   if (antrag.status === "abgezogen")
-    return { stufe: "abgezogen", faellig: antrag.abzugFaellig || null, am: antrag.abgezogenAm || null };
+    return { ...teil, stufe: "abgezogen", faellig: antrag.abzugFaellig || null, am: antrag.abgezogenAm || null };
   if (antrag.status !== "genehmigt") return null;
   const faellig = antrag.abzugFaellig || abzugFaelligkeit(antrag.entschiedenAm || antrag.updatedAt || antrag.createdAt);
   const heuteIso = heute instanceof Date ? heute.toISOString().slice(0, 10) : String(heute).slice(0, 10);
-  if (!faellig) return { stufe: "offen", faellig: null };
-  return { stufe: heuteIso > faellig ? "ueberfaellig" : "offen", faellig };
+  if (!faellig) return { ...teil, stufe: "offen", faellig: null };
+  return { ...teil, stufe: heuteIso > faellig ? "ueberfaellig" : "offen", faellig };
 }
 
 export function typInfo(typ) {

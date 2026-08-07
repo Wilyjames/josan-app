@@ -11,17 +11,21 @@
 //            st: 'bestaetigt'|'abgelehnt'|'pendeln',
 //            ts: iso, quelle: 'app'|'whatsapp',
 //            grund?: string,                  // motif optionnel du refus
-//            v?: fingerprint, snap?: {d,u,b,t} // version confirmée (règle verte)
+//            v?: fingerprint, snap?: {d,u,b,t,f} // version confirmée (règle verte)
 //        } } } }
 //
 //  Règle verte (P1) : « bestätigt » ne vaut qu'à la VERSION COURANTE du
 //  Schicht. En KV la « version » est un fingerprint (datum|uhrzeit|ort|
-//  treffpunkt) ; côté tables c'est schichten.version (comparée par le
-//  backend). Divergence → statut dérivé 'geaendert' (orange, neu bestätigen).
+//  treffpunkt|funktion) ; côté tables c'est schichten.version (comparée par
+//  le backend). Divergence → statut dérivé 'geaendert' (orange, neu
+//  bestätigen). §3.4 : la divergence se juge par `gleicherFingerprint`, qui
+//  normalise avant de comparer — une virgule corrigée n'est pas un
+//  changement de Schicht, un changement de fonction en est un.
 // ============================================================
 import { dayDate } from "../../lib/dates.js";
 import { parseHM } from "../../lib/format.js";
-import { weekEinsaetze, schnappschuss, fingerprint } from "../../lib/woche.js";
+import { weekEinsaetze, schnappschuss, fingerprint, gleicherFingerprint } from "../../lib/woche.js";
+import { bestaetigungErneutNoetig, bestaetigungDeckt } from "./versionierung.js";
 
 export const wKey = (tag, name) => `${tag}_${name}`;
 /** Clé stable d'un Einsatz dans conf2 (block/tag/pers — même identité que e.id). */
@@ -58,15 +62,18 @@ export function selbstAntwortErlaubt(e, monday, now = new Date()) {
 }
 
 /** Liste ce qui a changé entre la version confirmée et l'actuelle —
- *  alimente le bandeau « Geändert — bitte neu bestätigen ». */
+ *  alimente le bandeau « Geändert — bitte neu bestätigen ».
+ *  §3.4 : la liste vient de `bestaetigungErneutNoetig`, seul juge de ce qui
+ *  compte. Deux calculs pour une même question donneraient un bandeau qui
+ *  liste un changement là où la porte n'en voit aucun. */
 export function vergleicheSchnappschuss(alt, neu) {
-  const out = [];
-  if (!alt || !neu) return out;
-  if (alt.d !== neu.d) out.push({ feld: "Datum", alt: alt.d, neu: neu.d });
-  if (alt.u !== neu.u) out.push({ feld: "Uhrzeit", alt: alt.u, neu: neu.u });
-  if (alt.b !== neu.b) out.push({ feld: "Ort", alt: alt.b, neu: neu.b });
-  else if (alt.t !== neu.t) out.push({ feld: "Treffpunkt", alt: alt.t, neu: neu.t });
-  return out;
+  if (!alt || !neu) return [];
+  const gruende = bestaetigungErneutNoetig({ alt, neu }).gruende;
+  // Quand la Baustelle change, le Treffpunkt change avec elle : le dire deux
+  // fois noie l'information qui compte.
+  const ortNeu = gruende.some((g) => g.feld === "b");
+  return gruende.filter((g) => !(ortNeu && g.feld === "t"))
+    .map((g) => ({ feld: g.wort, alt: g.alt, neu: g.neu }));
 }
 
 // ------------------------------------------------------------
@@ -103,11 +110,11 @@ export function statusFuer(e, monday, legacyVal, eintrag, hatConf2Woche = false)
 
   if (E.st === "bestaetigt") {
     // Règle verte : bestätigt vaut à la version confirmée.
-    if (E.aktuelleVersion != null && E.v != null && String(E.v) !== String(E.aktuelleVersion))
+    if (E.aktuelleVersion != null && E.v != null && !gleicherFingerprint(E.v, E.aktuelleVersion))
       return { ...E, st: "geaendert", aenderungen: E.aenderungen || [] };
     if (E.v != null && E.snap) {
       const neu = schnappschuss(e, monday);
-      if (fingerprint(neu) !== E.v)
+      if (!gleicherFingerprint(fingerprint(neu), E.v))
         return { ...E, st: "geaendert", aenderungen: vergleicheSchnappschuss(E.snap, neu) };
     }
     return { ...E, st: "bestaetigt" };
@@ -162,6 +169,29 @@ export const geaenderteVon = (week, name, statusMap) =>
 
 export const abgelehnteVon = (week, name, statusMap) =>
   zaehlende(week, name).filter((e) => (statusMap.get(e.id) || {}).st === "abgelehnt");
+
+// ------------------------------------------------------------
+//  §3.4 — « Ganze Woche bestätigen » ne signe pas de blanc-seing
+// ------------------------------------------------------------
+/** « La confirmation groupée ne couvre que les Schichten présentes au moment
+ *  du clic. » Ce qui est ajouté après ne l'est pas — et doit SE VOIR des deux
+ *  côtés : sans ça, le Mitarbeiter ne comprend pas pourquoi sa semaine
+ *  redevient rouge après qu'il a tout confirmé, et la Disposition croit
+ *  qu'il traîne alors qu'elle vient elle-même d'ajouter la Schicht.
+ *  Rend { am, neue: [Einsatz] } — `neue` se limite à ce qui attend ENCORE une
+ *  réponse : une fois répondu, il n'y a plus rien à signaler. */
+export function neueSeitBestaetigung(week, name, conf2, statusMap) {
+  const wk = week && conf2 && conf2[wKey(week.tag, name)];
+  const g = wk && wk.gedeckt;
+  if (!g || !g.am) return { am: null, neue: [] };
+  const wartet = new Set(["offen", "pendeln"]);
+  const kandidaten = zaehlende(week, name)
+    .filter((e) => wartet.has((statusMap.get(e.id) || { st: "offen" }).st));
+  const nichtGedeckt = new Set(bestaetigungDeckt(
+    { am: g.am, schluessel: g.schluessel },
+    kandidaten.map((e) => ({ sKey: sKey(e) }))).offen);
+  return { am: g.am, neue: kandidaten.filter((e) => nichtGedeckt.has(sKey(e))) };
+}
 
 /** Tous les Einsätze zählenden du MA, prêts pour le repository
  *  (matérialisation d'une confirmation v1 / « Ganze Woche »). */

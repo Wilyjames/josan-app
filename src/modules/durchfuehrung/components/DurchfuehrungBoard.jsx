@@ -15,7 +15,7 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { C } from "../../../styles.js";
-import { DAYS_S, dateLabel } from "../../../lib/dates.js";
+import { DAYS_S, dateLabel, isoDay, monthLabel } from "../../../lib/dates.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { maByName } from "../../../lib/lohn.js";
 import { clean } from "../../../lib/format.js";
@@ -31,6 +31,7 @@ import { durchMeta, AUSFALL_GRUENDE, grundLabel } from "../logic.js";
 import { widersprueche, schichtDifferenz } from "../differenz.js";
 // §5.2 — l'Ampel de clôture et le motif qui revient.
 import { abschlussAmpel, abschlussUebersicht } from "../abschluss.js";
+import { abschlussRepository } from "../../abschluss/repository.js";
 import PraesenzKontrolle from "./PraesenzKontrolle.jsx";
 
 function Kpi({ l, v, c }) {
@@ -42,6 +43,11 @@ function Kpi({ l, v, c }) {
 export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist = {}, anwesen = {}, setIst, setAnwesen }) {
   const df = useDurchfuehrung(week);
   const [ausfallFuer, setAusfallFuer] = useState(null); // schichtKey+name en cours de saisie
+  // §5.2 — sur un mois CLOS, « Durchgeführt » n'est plus un simple clic :
+  // il faut un motif. Sans ce panneau, le garde-fou serait un mur — la
+  // correction serait interdite au lieu d'être documentée.
+  const [korrFuer, setKorrFuer] = useState(null);
+  const [korrGrund, setKorrGrund] = useState("");
   const [grundId, setGrundId] = useState("nicht_erschienen");
   const [notiz, setNotiz] = useState("");
   const [filter, setFilter] = useState("offen"); // offen | alle
@@ -59,10 +65,21 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
   const darf = ["master", "chefin", "einsatzleiter", "teamleiter"].includes(drole);
   const sd = data && data.stammdaten;
   const maIdVon = (name) => { const m = maByName(sd, name); return (m && m.id) || null; };
+  // §5.2 — les clôtures de mois : lues AVANT le retour anticipé, sinon le
+  // hook ne s'appellerait pas au même rang à chaque rendu.
+  const abschluesse = useQuery({ queryKey: ["abschluss"], queryFn: () => abschlussRepository.list() });
 
   if (!week) return <div className="empty">{tt("Keine Woche geladen.")}</div>;
 
   const sichtbar = df.liste.filter((z) => filter === "alle" || z.status === "offen");
+
+  // §5.2 — les mois CLOS que touche la semaine affichée. Une semaine peut
+  // enjamber deux mois : celui d'avant peut être fermé et celui d'après non.
+  const geschlosseneMonate = (() => {
+    const monate = new Set(df.liste.map((z) => isoDay(z.datum).slice(0, 7)).filter(Boolean));
+    const S = abschluesse.data || {};
+    return [...monate].filter((m) => S[m] && S[m].status === "geschlossen").sort();
+  })();
 
   // Konzept Optimierung 08.08 §5.1 — LES CONTRADICTIONS : un état du
   // monde qui ne peut pas être vrai en même temps se MONTRE (l'homme
@@ -152,6 +169,10 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
   })();
 
   const zeilenId = (z) => `${z.name}|${z.schichtKey}`;
+  const imAbschluss = (z) => geschlosseneMonate.includes(isoDay(z.datum).slice(0, 7));
+  // §5.2 — ce que le geste de masse peut réellement faire : les Schichten
+  // d'un mois clos exigent un motif par ligne, elles n'y entrent pas.
+  const machbareOffene = df.liste.filter((z) => z.status === "offen" && !imAbschluss(z));
 
   const setze = async (z, status, extra = {}) => {
     try {
@@ -159,6 +180,9 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
         tag: week.tag, name: z.name, maId: maIdVon(z.name), schichtKey: z.schichtKey,
         status, akteur, baustelle: z.baustelle,
         datumLabel: z.datum ? dateLabel(z.datum) : "",
+        // §5.2 : le repository doit pouvoir juger — sans la DATE il ne sait
+        // pas si le mois est clos, sans le PROFIL il ne sait pas qui écrit.
+        schichtDatum: z.datum ? isoDay(z.datum) : "", rolle: drole,
         ...extra,
       });
       toast && toast("✓ " + tt(durchMeta(status).label));
@@ -172,18 +196,32 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
   };
 
   const alleBestaetigen = async () => {
-    const offene = df.liste.filter((z) => z.status === "offen");
+    const offene = machbareOffene;
     if (!offene.length) return;
     if (typeof window !== "undefined" &&
       !window.confirm(tt("Alle noch offenen Schichten als durchgeführt bestätigen?") + ` (${offene.length})`)) return;
     try {
-      await df.alleDurchgefuehrt({ tag: week.tag, eintraege: offene, akteur });
-      toast && toast("✓ " + tt("Alle als durchgeführt erfasst") + ` (${offene.length})`);
+      const res = await df.alleDurchgefuehrt({ tag: week.tag, eintraege: offene, akteur });
+      // §5.2 : ce qui a été LAISSÉ de côté se dit. Un total qui compte les
+      // Schichten non traitées ferait croire que tout est fait.
+      const ueber = (res && res.uebersprungen ? res.uebersprungen.length : 0);
+      toast && toast("✓ " + tt("Alle als durchgeführt erfasst") + ` (${(res && res.anzahl) || 0})`
+        + (ueber ? ` · ${ueber} ${tt("aus abgeschlossenen Monaten übersprungen")}` : ""));
     } catch (e) { toast && toast(tt(e.message || "Fehlgeschlagen"), "err"); }
   };
 
   return (
     <div className="kf-lt">
+      {/* §5.2 — LE MOIS EST-IL ENCORE OUVERT ? La règle doit se lire AVANT
+          de buter dessus : sur un mois clos, un constat n'est plus un
+          constat, c'est une correction — profil autorisé, motif obligatoire,
+          et elle entre au Verlauf sous son nom. */}
+      {geschlosseneMonate.length > 0 &&
+        <div className="hint" style={{ borderLeft: `3px solid ${C.amber}` }}>
+          🔒 {tt("Abgeschlossener Monat")}: {geschlosseneMonate.map(monthLabel).join(" · ")}.
+          {" "}{tt("Eine Änderung daran ist eine Korrektur: Grund ist Pflicht, sie wird im Verlauf als späte Korrektur bzw. Nachtrag geführt — und „Alle als durchgeführt“ lässt diese Schichten aus.")}
+        </div>}
+
       {/* §5.2 — LA VUE D'ENSEMBLE. Le chiffre qui compte n'est pas « combien
           sont vertes » mais QUEL MOTIF revient : trente Schichten bloquées
           sur le même point ne sont pas trente oublis, c'est un défaut de
@@ -344,7 +382,10 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
           {darf && df.bilanz.offen > 0 &&
             <div className="kf-lt-akt no-print" style={{ marginTop: 8 }}>
               <button className="bst-ok" disabled={df.busy} onClick={alleBestaetigen}>
-                ✓ {tt("Alle offenen als durchgeführt bestätigen")} ({df.bilanz.offen})
+                {/* §5.2 : le compte annonce ce qui sera VRAIMENT fait — les
+                    Schichten d'un mois clos en sont exclues, promettre 22 et
+                    en faire 0 serait pire que de ne rien proposer. */}
+                ✓ {tt("Alle offenen als durchgeführt bestätigen")} ({machbareOffene.length})
               </button>
               <span className="fns">{tt("Nur die Ausnahmen danach einzeln erfassen.")}</span>
             </div>}
@@ -387,8 +428,12 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
                 {darf &&
                   <div className="kf-lt-akt no-print">
                     {z.status !== "durchgefuehrt" &&
-                      <button className="bst-ok" disabled={df.busy} onClick={() => setze(z, "durchgefuehrt")}>
-                        ✓ {tt("Durchgeführt")}
+                      <button className="bst-ok" disabled={df.busy}
+                        title={imAbschluss(z) ? tt("Abgeschlossener Monat — Grund angeben") : ""}
+                        onClick={() => (imAbschluss(z)
+                          ? (setKorrFuer(korrFuer === zeilenId(z) ? null : zeilenId(z)), setKorrGrund(""))
+                          : setze(z, "durchgefuehrt"))}>
+                        ✓ {tt("Durchgeführt")}{imAbschluss(z) ? " 🔒" : ""}
                       </button>}
                     {z.status !== "nicht_durchgefuehrt" &&
                       <button className="btn-ghost sm" disabled={df.busy}
@@ -399,6 +444,24 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
                       <button className="linkbtn" disabled={df.busy} onClick={() => setze(z, "offen")}>
                         ↩ {tt("Feststellung zurücknehmen")}
                       </button>}
+                  </div>}
+
+                {/* §5.2 — la correction d'un mois clos : un motif, et elle
+                    entre au Verlauf sous son nom (späte Korrektur / Nachtrag). */}
+                {korrFuer === zeilenId(z) &&
+                  <div className="kf-lt-form no-print">
+                    <label className="kf-k">🔒 {tt("Korrektur in einem abgeschlossenen Monat — Grund ist Pflicht")}</label>
+                    <StabilesFeld mehrzeilig className="inp" rows={2} value={korrGrund}
+                      placeholder={tt("Warum wird das nachträglich geändert?")}
+                      onChange={(e) => setKorrGrund(e.target.value)} />
+                    <div className="kf-lt-akt">
+                      <button className="bst-ok" disabled={df.busy || !korrGrund.trim()}
+                        onClick={async () => {
+                          await setze(z, "durchgefuehrt", { notiz: korrGrund.trim() });
+                          setKorrFuer(null); setKorrGrund("");
+                        }}>✓ {tt("Korrektur speichern")}</button>
+                      <button className="linkbtn" onClick={() => setKorrFuer(null)}>{tt("Abbrechen")}</button>
+                    </div>
                   </div>}
 
                 {offenAusfall &&

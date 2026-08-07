@@ -240,18 +240,39 @@ describe("n°112 — le projet propose ses Baustellen, et accepte la main", () =
 describe("le circuit du Nachtrag (repository)", () => {
   beforeEach(() => { for (const k of Object.keys(MEM)) delete MEM[k]; setDemo(true); });
 
-  it("erfassen → einreichen → genehmigt → abgerechnet — et jamais de saut", async () => {
+  // §9.3 : le circuit passe par la PRÜFUNG — on ne soumet pas au client ce
+  // que personne n'a relu — et seule la Geschäftsführung tranche.
+  it("erfasst → pruefung → eingereicht → genehmigt → abgerechnet — et jamais de saut", async () => {
     const p = await projekteRepository.anlegen({ titel: "T", kunde: "DB", pnr: "P-9" }, "PM");
     const n = await projekteRepository.nachtragErfassen({ projektId: p.id, typ: "stunden",
       betreff: "2,5 h über Soll", menge: 2.5, einheit: "h", betrag: 150 }, "PM");
     expect(n.nr).toBe("N-001");
     await expect(projekteRepository.nachtragStatus(n.id, "abgerechnet", "PM"))
-      .rejects.toThrow(/Kreislauf/);
+      .rejects.toThrow(/nicht vorgesehen/);
+    // sauter la relecture n'est pas permis non plus
+    await expect(projekteRepository.nachtragStatus(n.id, "eingereicht", "PM"))
+      .rejects.toThrow(/nicht vorgesehen/);
+    await projekteRepository.nachtragStatus(n.id, "pruefung", "PM");
     await projekteRepository.nachtragStatus(n.id, "eingereicht", "PM");
-    await projekteRepository.nachtragStatus(n.id, "genehmigt", "GF");
+    // un profil qui n'est pas la Geschäftsführung ne décide pas
+    await expect(projekteRepository.nachtragStatus(n.id, "genehmigt", "PM"))
+      .rejects.toThrow(/Geschäftsführung/);
+    await projekteRepository.nachtragStatus(n.id, "genehmigt", "GF", "", { istGf: true });
     const fertig = await projekteRepository.nachtragStatus(n.id, "abgerechnet", "PM");
     expect(fertig.status).toBe("abgerechnet");
-    expect(fertig.verlauf).toHaveLength(3);
+    expect(fertig.verlauf).toHaveLength(4);
+  });
+
+  // Le trou que ce branchement ferme : la table écrite en dur dans le
+  // repository ne connaissait pas « pruefung » — tout Nachtrag qui y arrivait
+  // n'en sortait plus jamais.
+  it("un Nachtrag en Prüfung peut repartir — vers l'avant comme vers l'arrière", async () => {
+    const p = await projekteRepository.anlegen({ titel: "T", kunde: "DB", pnr: "P-9" }, "PM");
+    const n = await projekteRepository.nachtragErfassen({ projektId: p.id, typ: "frei",
+      betreff: "X", betrag: 10 }, "PM");
+    await projekteRepository.nachtragStatus(n.id, "pruefung", "PM");
+    const zurueck = await projekteRepository.nachtragStatus(n.id, "erfasst", "PM");
+    expect(zurueck.status).toBe("erfasst");
   });
 
   it("le catalogue par Kunde se règle et se lit", async () => {

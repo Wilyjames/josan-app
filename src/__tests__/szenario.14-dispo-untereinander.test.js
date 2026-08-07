@@ -97,7 +97,7 @@ describe("Szenario 14A — entre Dispo : les décisions qui se contredisent", ()
     });
     const r = await rueckRepository.erfassen(neueRueckmeldung({
       tag: TAG, name: ANNA.name, umfang: "schicht", schichtKey: sKey(annaMo),
-      antwort: "bestaetigt", erfasstVon: "Einsatzleitung",
+      antwort: "bestaetigt", grund: "Antwort per WhatsApp, Schicht war bereits vorbei", erfasstVon: "Einsatzleitung",
     }));
 
     // ② tant que le retour n'est pas VALIDÉ, la décision de l'app tient
@@ -125,7 +125,7 @@ describe("Szenario 14A — entre Dispo : les décisions qui se contredisent", ()
     // ⑤ un retour WhatsApp REJETÉ ne change jamais rien
     const rNein = await rueckRepository.erfassen(neueRueckmeldung({
       tag: TAG, name: ANNA.name, umfang: "schicht", schichtKey: sKey(annaMo),
-      antwort: "bestaetigt", erfasstVon: "Einsatzleitung",
+      antwort: "bestaetigt", grund: "Antwort per WhatsApp, Schicht war bereits vorbei", erfasstVon: "Einsatzleitung",
     }));
     await rueckRepository.verwerfen({ id: rNein.id, entschiedenVon: "Einsatzleitung" });
     d2 = await bestaetigungRepository.list(TAG);

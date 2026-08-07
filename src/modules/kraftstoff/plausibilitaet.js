@@ -160,7 +160,9 @@ export function belegverlustPruefung({ maId, monat, verlauf = [], istTankManager
     erlaubt: istTankManager && !ueberGrenze,
     schonImMonat,
     grenze: R.belegverlustProMonat,
-    grund: !istTankManager ? "nur der Tank-Manager darf einen Belegverlust erfassen"
+    // Le nom du profil est celui de l'app (« Kraftstoff-Manager ») : deux
+    // appellations pour la meme personne, et l'utilisateur cherche qui c'est.
+    grund: !istTankManager ? "Belegverlust kann NUR der Kraftstoff-Manager erfassen"
       : ueberGrenze ? `bereits ${schonImMonat}× in ${m} — Grenze ${R.belegverlustProMonat}/Monat`
         : "",
     // deux garanties que le concept écrit noir sur blanc :

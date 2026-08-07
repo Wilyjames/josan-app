@@ -11,6 +11,7 @@
 import { clean } from "../../lib/format.js";
 import { herkunftText } from "../../lib/herkunft.js";
 import { weekEinsaetze } from "../../lib/woche.js";
+import { belegverlustPruefung } from "./plausibilitaet.js";
 
 import { activeLocale } from "../../i18n.js";
 
@@ -175,8 +176,15 @@ export function belegFehlt(anfrage) {
 //  BELEGVERLUST — cahier §7 : « une fois par mois et par personne,
 //  enregistrable par le seul Tank-Manager ».
 // ============================================================
+// UNE SEULE FOIS LA RÈGLE. Cette fonction et `belegverlustPruefung` (§4.3)
+// répondaient à la même question par deux calculs différents : celle-ci
+// comparait les identifiants au caractère près et fixait la limite à 1 en
+// dur, l'autre normalisait et lisait la limite dans les réglages. Deux
+// vocabulaires pour un même objet finissent toujours par diverger — ici la
+// divergence aurait laissé passer un second Belegverlust dès qu'un maId
+// arrivait avec une espace en trop.
 export function belegverlustErlaubt(verluste, maId, monat) {
-  return !(verluste || []).some((v) => v.maId === maId && v.monat === monat);
+  return belegverlustPruefung({ maId, monat, verlauf: verluste }).erlaubt;
 }
 
 /** OCR multi-tickets (cahier §7 : « OCR multi-tickets et Multitank ») :

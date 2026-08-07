@@ -12,7 +12,7 @@
 import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { euro, clean } from "../../../lib/format.js";
-import { lohnAnomalien, lohnSimulation, lohnErklaerung } from "../pruefassistent.js";
+import { lohnAnomalien, lohnSimulation, lohnErklaerung, gemischteStunden } from "../pruefassistent.js";
 
 const SCHWERE_FARBE = { hoch: "rot", mittel: "orange", niedrig: "grau" };
 const h2 = (min) => Math.round(((+min || 0) / 60) * 100) / 100;
@@ -142,31 +142,29 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
           </div>}
 
         {/* §8.2 MIXTE — Büro et Baustelle comptés séparément, puis
-            consolidés. Ne s'affiche que pour ceux qui font les deux. */}
+            consolidés. Ne s'affiche que pour ceux qui font les deux.
+            LE PARTAGE VIENT DE `gemischteStunden`, pas d'un second calcul
+            écrit ici : cet écran recomptait les heures à la main pendant
+            que la fonction du §8.2 les comptait ailleurs. Deux calculs pour
+            un même chiffre finissent toujours par ne plus dire pareil. */}
         {(() => {
-          const gemischt = zeilen.filter((z) => {
-            const arten = new Set((z.schichten || []).map((s) => s.art));
-            return arten.has("buero") && arten.has("baustelle");
-          });
-          if (!gemischt.length) return null;
+          const geteilt = zeilen
+            .map((z) => ({ z, g: gemischteStunden(z) }))
+            .filter((x) => x.g.gemischt);
+          if (!geteilt.length) return null;
           return (
             <div style={{ marginTop: 12 }}>
               <div className="lbl">{tt("Gemischte Monate — Büro und Baustelle getrennt gerechnet")}</div>
               <div className="kf-liste">
-                {gemischt.map((z) => {
-                  const b = (z.schichten || []).filter((s) => s.art === "buero")
-                    .reduce((s, x) => s + (+x.stunden || 0), 0);
-                  const bs = (z.schichten || []).filter((s) => s.art === "baustelle")
-                    .reduce((s, x) => s + (+x.stunden || 0), 0);
-                  return (
-                    <div key={z.name} className="kf-item">
-                      <div className="kf-item-h"><b className="kf-item-t">{clean(z.name)}</b>
-                        <span className="grow" />
-                        <span className="kf-chip blau">{Math.round(bs * 100) / 100} h {tt("Baustelle")}</span>
-                        <span className="kf-chip grau">{Math.round(b * 100) / 100} h {tt("Büro")}</span>
-                      </div>
-                    </div>);
-                })}
+                {geteilt.map(({ z, g }) => (
+                  <div key={z.name} className="kf-item">
+                    <div className="kf-item-h"><b className="kf-item-t">{clean(z.name)}</b>
+                      <span className="grow" />
+                      <span className="kf-chip blau">{g.baustelle.stunden} h {tt("Baustelle")}</span>
+                      <span className="kf-chip grau">{g.buero.stunden} h {tt("Büro")}</span>
+                    </div>
+                    <div className="fns">{tt("getrennt gerechnet — der Gesamtbetrag addiert die beiden Rechnungen, er mittelt keinen Satz")}</div>
+                  </div>))}
               </div>
             </div>
           );

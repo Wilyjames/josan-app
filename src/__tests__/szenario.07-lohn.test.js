@@ -238,7 +238,7 @@ describe("Szenario 7B — Lohn × Mitarbeiter : la paie contestée", () => {
     // ④⑤ elle avait répondu par WhatsApp — l'Einsatzleiter saisit et valide
     const r = await rueckRepository.erfassen(neueRueckmeldung({
       tag: TAG, name: ANNA.name, umfang: "schicht", schichtKey: sKey(nachtEinsatz),
-      antwort: "bestaetigt", erfasstVon: "Einsatzleitung",
+      antwort: "bestaetigt", grund: "Antwort per WhatsApp, Schicht war bereits vorbei", erfasstVon: "Einsatzleitung",
     }));
     await rueckRepository.validieren({ id: r.id, week, entschiedenVon: "Einsatzleitung" });
     const d2 = await bestaetigungRepository.list(TAG);

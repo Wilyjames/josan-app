@@ -54,7 +54,8 @@ describe("Belegverlust — 1× par mois et par personne, Tank-Manager seul", () 
     await sSet(FUELREQ_KEY, { ...S, transaktionen: [...S.transaktionen,
       { id: "t2", anfrageId: "a1", maId: "m1", betrag: 40 }] });
     await expect(fuelRepository.belegverlustErfassen({ transaktionId: "t2", grund: "Schon wieder" }, "KM", "kraftstoff"))
-      .rejects.toThrow(/EINMAL pro Monat/);
+      // message precis desormais : combien de fois, et sur quelle limite reglee
+      .rejects.toThrow(/bereits 1× in .* — Grenze 1\/Monat/);
     const monat = new Date().toISOString().slice(0, 7);
     expect(belegverlustErlaubt([{ maId: "m1", monat }], "m1", monat)).toBe(false);
     expect(belegverlustErlaubt([{ maId: "m1", monat }], "m2", monat), "un autre MA garde son droit").toBe(true);

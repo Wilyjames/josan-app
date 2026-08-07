@@ -199,10 +199,12 @@ describe("B · Bestätigung aux limites", () => {
     const mo = weekEinsaetze(week).find((e) => e.tag === 0);
     const { neueRueckmeldung } = await import("../modules/bestaetigung/rueck.js");
     const r1 = await rueckRepository.erfassen(neueRueckmeldung({
-      tag: TAG, name: ANNA.name, umfang: "schicht", schichtKey: sKey(mo), antwort: "bestaetigt", erfasstVon: "EL" }));
+      tag: TAG, name: ANNA.name, umfang: "schicht", schichtKey: sKey(mo), antwort: "bestaetigt",
+      grund: "Antwort per WhatsApp, Schicht war bereits vorbei", erfasstVon: "EL" }));
     await rueckRepository.verwerfen({ id: r1.id, entschiedenVon: "EL" });
     const r2 = await rueckRepository.erfassen(neueRueckmeldung({
-      tag: TAG, name: ANNA.name, umfang: "schicht", schichtKey: sKey(mo), antwort: "bestaetigt", erfasstVon: "EL" }));
+      tag: TAG, name: ANNA.name, umfang: "schicht", schichtKey: sKey(mo), antwort: "bestaetigt",
+      grund: "Antwort per WhatsApp, Schicht war bereits vorbei", erfasstVon: "EL" }));
     await rueckRepository.validieren({ id: r2.id, week, entschiedenVon: "EL" });
     const d = await bestaetigungRepository.list(TAG);
     expect(wochenStatus(week, d.conf, d.conf2).get(mo.id).st).toBe("bestaetigt");

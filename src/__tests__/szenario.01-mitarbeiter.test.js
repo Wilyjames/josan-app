@@ -325,7 +325,8 @@ describe("Szenario 1B — Mitarbeiter × Einsatzleitung, WhatsApp compris", () =
     const di = schichtVon(week, 1);
     const rMo = await rueckRepository.erfassen(neueRueckmeldung({
       tag: TAG, name: ANNA.name, umfang: "schicht", schichtKey: keyVon(mo),
-      antwort: "bestaetigt", erfasstVon: "Einsatzleitung",
+      // §3.4 : la Schicht est passée — inscrire à sa place exige un motif.
+      antwort: "bestaetigt", grund: "Antwort per WhatsApp, Schicht war bereits vorbei", erfasstVon: "Einsatzleitung",
     }));
     const rDi = await rueckRepository.erfassen(neueRueckmeldung({
       tag: TAG, name: ANNA.name, umfang: "schicht", schichtKey: keyVon(di),

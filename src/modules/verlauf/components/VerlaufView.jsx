@@ -23,7 +23,11 @@ import { DROLE_LABEL } from "../../../lib/roles.js";
 import { downloadText } from "../../../lib/files.js";
 // §12.3 — les conséquences d'un changement, et la règle « un événement ne
 // se modifie pas : une correction est une entrée de plus ».
-import { konsequenzen, mitKorrekturen, korrekturEintrag, istKorrektur } from "../../../lib/konsequenzen.js";
+// §12.3 : la recherche ET le texte des références vivent dans
+// konsequenzen.js — l'écran n'en tient pas une seconde version, sinon il
+// afficherait autre chose que ce sur quoi on cherche.
+import { konsequenzen, mitKorrekturen, korrekturEintrag, istKorrektur,
+  verlaufSuchen, refText } from "../../../lib/konsequenzen.js";
 import { logEreignis, verlaufAkteur } from "../../../lib/verlauf.js";
 
 // Le nom lisible d'un domaine — le reste s'affiche tel quel (aucun
@@ -47,15 +51,6 @@ const dIc = (d) => DOMAENE_IC[d] || "•";
 // « schicht_status_geaendert » → « schicht status geaendert » : lisible sans
 // dictionnaire, et aucune action ne peut manquer à l'appel.
 const aktionLabel = (a) => String(a || "").replace(/_/g, " ");
-const refText = (ref) => {
-  if (!ref) return "";
-  if (typeof ref === "string") return ref;
-  return Object.entries(ref)
-    .filter(([, v]) => v != null && v !== "")
-    .map(([k, v]) => `${k}: ${typeof v === "object" ? JSON.stringify(v) : v}`)
-    .join(" · ");
-};
-
 export default function VerlaufView({ toast }) {
   const [alle, setAlle] = useState([]);
   const [archiv, setArchiv] = useState([]);
@@ -113,26 +108,17 @@ export default function VerlaufView({ toast }) {
     () => [...new Set(quelle.map((e) => e.domaene).filter(Boolean))].sort(),
     [quelle]);
 
+  // §12.3 — UNE SEULE RECHERCHE, celle de konsequenzen.js. L'écran tenait la
+  // sienne : les deux ne trouvaient pas la même chose, et une recherche qui
+  // ne trouve pas fait conclure que le fait n'existe pas.
   const gefiltert = useMemo(() => {
     const fenster = fPeriode === "tag" ? 86400000
       : fPeriode === "woche" ? 7 * 86400000
         : fPeriode === "monat" ? 31 * 86400000 : null;
-    const such = q.trim().toLowerCase();
-    const person = fAkteur.trim().toLowerCase();
-    return quelle.filter((e) => {
-      if (fDomaene && e.domaene !== fDomaene) return false;
-      if (person && !String(e.akteur || "").toLowerCase().includes(person)) return false;
-      if (fenster) {
-        const t = new Date(e.ts).getTime();
-        if (!Number.isNaN(t) && jetzt - t > fenster) return false;
-      }
-      if (such) {
-        const heu = [e.aktion, e.akteur, e.rolle, e.grund, e.vorher, e.nachher,
-          refText(e.ref), JSON.stringify(e.details || "")].join(" ").toLowerCase();
-        if (!heu.includes(such)) return false;
-      }
-      return true;
-    });
+    const von = fenster && jetzt
+      ? new Date(jetzt - fenster).toISOString().slice(0, 10) : "";
+    return verlaufSuchen(quelle, { bereich: fDomaene, akteur: fAkteur.trim(),
+      von, text: q.trim() });
   }, [quelle, fDomaene, fAkteur, fPeriode, q, jetzt]);
 
   const heute = useMemo(() => {

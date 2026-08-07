@@ -276,7 +276,7 @@ describe("B · la porte de Bestätigung", () => {
     const mo = schichtVon(week, DARIO.name, 1, 0);
     const r = await rueckRepository.erfassen(neueRueckmeldung({
       tag: TAG, name: DARIO.name, umfang: "schicht", schichtKey: sKey(mo),
-      antwort: "bestaetigt", erfasstVon: "Einsatzleitung",
+      antwort: "bestaetigt", grund: "Antwort per WhatsApp, Schicht war bereits vorbei", erfasstVon: "Einsatzleitung",
     }));
     expect((await statusKarte(week)).get(mo.id).st, "avant validation : RIEN ne s'applique").not.toBe("bestaetigt");
     await rueckRepository.validieren({ id: r.id, week, entschiedenVon: "Einsatzleitung" });
@@ -287,7 +287,7 @@ describe("B · la porte de Bestätigung", () => {
     const di = schichtVon(week, DARIO.name, 1, 1);
     const r = await rueckRepository.erfassen(neueRueckmeldung({
       tag: TAG, name: DARIO.name, umfang: "schicht", schichtKey: sKey(di),
-      antwort: "bestaetigt", erfasstVon: "Einsatzleitung",
+      antwort: "bestaetigt", grund: "Antwort per WhatsApp, Schicht war bereits vorbei", erfasstVon: "Einsatzleitung",
     }));
     await rueckRepository.verwerfen({ id: r.id, entschiedenVon: "Einsatzleitung" });
     expect((await statusKarte(week)).get(di.id).st).not.toBe("bestaetigt");
@@ -401,7 +401,8 @@ describe("D · présence, Durchführung & Stellungnahme", () => {
       tag: TAG, akteur: "Einsatzleitung",
       eintraege: speyer.map((e) => ({ name: e.name, schichtKey: sKey(e) })),
     });
-    expect(n).toBe(speyer.length);
+    expect(n.anzahl).toBe(speyer.length);
+    expect(n.uebersprungen).toEqual([]);
   });
   it("D2 · un cas isolé « nicht durchgeführt » sort du comptage — avec motif", async () => {
     const week = macheWoche();

@@ -93,10 +93,11 @@ describe("§4.3 — le Plausibilitäts-Score des demandes de carburant", () => {
     expect(zweite.erlaubt).toBe(false);
     expect(zweite.grund).toContain("Grenze");
   });
-  it("§4.3 Belegverlust — seul le Tank-Manager saisit", () => {
+  it("§4.3 Belegverlust — seul le Kraftstoff-Manager saisit", () => {
     const r = belegverlustPruefung({ maId: "m1", monat: "2026-08", istTankManager: false });
     expect(r.erlaubt).toBe(false);
-    expect(r.grund).toContain("Tank-Manager");
+    // le nom du profil est celui de l'app, pas un second vocabulaire
+    expect(r.grund).toContain("Kraftstoff-Manager");
   });
 
   it("§4.3 Prognose — extrapolation du mois, dépassement, potentiel FG", () => {

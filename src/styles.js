@@ -1741,12 +1741,15 @@ img,svg,canvas,video{max-width:100%;height:auto}
    n'avaient AUCUN style (audit classes orphelines). */
 .ncenter{display:flex;flex-direction:column;min-width:0}
 .nc-zeit{color:${C.slate2};font-size:var(--fs-xs);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
-.nc-head{display:flex;align-items:center;gap:10px;padding:13px 15px 10px;border-bottom:1px solid ${C.lineSoft}}
-.nc-head b{font-size:var(--fs-lg);font-weight:900;letter-spacing:-.2px;color:${C.ink}}
-.nc-alle{margin-left:auto;background:none;border:none;color:${C.prim};font-weight:800;font-size:var(--fs-xs);padding:0;white-space:nowrap;transition:color .13s}
+/* Deux actions coexistent maintenant dans cet en-tete (« tout marquer lu »
+   et « nettoyer les reglees ») : sans retour a la ligne, la seconde sortait
+   du panneau, coupee au milieu d'un mot. */
+.nc-head{display:flex;align-items:center;gap:7px 10px;flex-wrap:wrap;padding:13px 15px 10px;border-bottom:1px solid ${C.lineSoft}}
+.nc-head b{font-size:var(--fs-lg);font-weight:900;letter-spacing:-.2px;color:${C.ink};margin-right:auto}
+.nc-alle{background:none;border:none;color:${C.prim};font-weight:800;font-size:var(--fs-xs);padding:0;white-space:nowrap;transition:color .13s}
 .nc-alle:hover{color:${C.primDeep}}
 .nc-close{margin-left:auto;flex:0 0 auto;width:26px;height:26px;border-radius:8px;border:1px solid ${C.lineSoft};background:none;color:${C.slate2};font-size:var(--fs-sm);font-weight:800;display:inline-flex;align-items:center;justify-content:center;padding:0;transition:color .13s,border-color .13s}
-.nc-alle+.nc-close{margin-left:0}
+/* le X reste a droite de SA ligne, meme quand l'en-tete passe a la ligne */
 .nc-close:hover{color:${C.ink};border-color:${C.slate2}}
 .nc-filter{display:flex;gap:5px;padding:9px 13px;border-bottom:1px solid ${C.lineSoft}}
 .nc-filter button{border:1.5px solid ${C.line};background:#fff;color:${C.slate};font-weight:800;font-size:var(--fs-xxs);padding:5px 10px;border-radius:999px;transition:all .13s}
@@ -1856,6 +1859,9 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .mcard.bst-abgelehnt{border-left-color:${C.red}}
 .bst-woche{display:flex;align-items:center;gap:10px;background:${C.amberSoft};border:1px solid #EFD8BD;border-radius:14px;padding:11px 13px;margin:0 0 10px;flex-wrap:wrap}
 .bst-woche span{font-size:var(--fs-sm);font-weight:700;color:#7C4713}
+.bst-woche-txt{display:flex;flex-direction:column;gap:5px;flex:1;min-width:190px}
+.bst-neu{line-height:1.45}
+.ub-chip.blau{background:${C.skyPale};color:${C.blue};border:1px solid ${C.lineSoft}}
 .bst-wbtn{margin-left:auto;background:linear-gradient(180deg,#3a7d3f,${C.green});color:#fff;border:none;padding:11px 16px;border-radius:12px;font-weight:900;font-size:var(--fs-md);box-shadow:0 6px 16px rgba(62,122,76,.3)}
 .cbar-hint{width:100%;background:#fff;border:2px solid #EFD8BD;color:${C.amber};padding:12px;border-radius:14px;font-size:var(--fs-md);font-weight:800;text-align:center}
 .cbar-hint.rot{border-color:#E8C9C7;color:${C.red}}
@@ -1898,6 +1904,8 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .ub-erf-h{font-size:var(--fs-xs);font-weight:700;color:${C.slate}}
 .ub-erf-row{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
 .ub-erf-row .inp{flex:1;min-width:160px}
+.ub-erf-q{display:flex;align-items:center;gap:7px;font-size:var(--fs-xs);font-weight:700;color:${C.slate}}
+.ub-erf-q .inp{flex:0 0 auto;min-width:132px}
 .ub-erf-s{display:flex;align-items:center;gap:8px;font-size:var(--fs-sm);padding:4px 0}
 .ub-erf-s span{flex:1;min-width:180px}
 .bst-ok.mini,.bst-nein.mini{padding:5px 11px;font-size:var(--fs-sm)}
@@ -1914,6 +1922,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 [data-theme=dark] .ub-chip.rot{background:#2E1717;color:#D98080}
 [data-theme=dark] .ub-chip.rot2{background:transparent;border-color:#4A2222;color:#D98080}
 [data-theme=dark] .ub-chip.orange{background:#2E2213;color:#D9A05B}
+[data-theme=dark] .ub-chip.blau{background:#1B2432;border-color:#2C3A4E;color:#8FB2DE}
 [data-theme=dark] .ub-stufe{background:#1B222D;color:#93A0AF}
 [data-theme=dark] .ub-stufe.s2{background:#2E2213;color:#D9A05B}
 [data-theme=dark] .ub-stufe.s3{background:#2E1717;color:#D98080}

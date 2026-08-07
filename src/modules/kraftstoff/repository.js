@@ -29,7 +29,8 @@ import { clean, euro } from "../../lib/format.js";
 import { demoPreviewDataUrl } from "../../lib/files.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { fuhrparkRepository, seedeDemoFuhrpark, FUHRPARK_KEY } from "../fuhrpark/repository.js";
-import { rund2, belegDifferenz, saldoAus, baustellenkaesten, belegverlustErlaubt } from "./logic.js";
+import { rund2, belegDifferenz, saldoAus, baustellenkaesten } from "./logic.js";
+import { belegverlustPruefung } from "./plausibilitaet.js";
 
 export const FUELREQ_KEY = "state:fuelreq";    // sidecar v2 (jamais state:fuelwk)
 // Même clé que le LN-Management (state:tankbelegzuordnung). Déclarée ici et
@@ -413,8 +414,6 @@ const kv = {
    *  enregistrable par le SEUL Tank-Manager ». Clôt la chasse au Beleg
    *  (badge + Mahnungen s'arrêtent), tracé avec motif. */
   async belegverlustErfassen({ transaktionId, grund }, akteur, rolle) {
-    if (rolle !== "kraftstoff" && rolle !== "master")
-      throw new Error("Belegverlust kann NUR der Kraftstoff-Manager erfassen");
     if (!clean(grund)) throw new Error("Der Grund ist Pflicht");
     const S = norm(await sGet(FUELREQ_KEY, null));
     const tx = S.transaktionen.find((t) => t.id === transaktionId);
@@ -423,8 +422,12 @@ const kv = {
     const maId = tx.maId || (a && a.maId);
     const monat = new Date().toISOString().slice(0, 7);
     const verluste = S.belegverluste || [];
-    if (!belegverlustErlaubt(verluste, maId, monat))
-      throw new Error("Belegverlust ist nur EINMAL pro Monat und Person möglich");
+    // §4.3 — profil, limite mensuelle et MOTIF DU REFUS viennent d'un seul
+    // endroit. Le message dit désormais combien de fois et sur quelle limite,
+    // au lieu de « nur EINMAL » quelle que soit la règle réglée.
+    const pruefung = belegverlustPruefung({ maId, monat, verlauf: verluste,
+      istTankManager: rolle === "kraftstoff" || rolle === "master" });
+    if (!pruefung.erlaubt) throw new Error(pruefung.grund);
     const eintrag = { id: uid(), maId, maName: (a && a.maName) || null, monat,
       transaktionId, grund: clean(grund), akteur: akteur || "Kraftstoff", ts: new Date().toISOString() };
     await sSet(FUELREQ_KEY, { ...S,

@@ -19,7 +19,8 @@
 //      planungs_fall décisionnel.
 // ============================================================
 import { weekEinsaetze } from "../../lib/woche.js";
-import { sKey, wKey, fingerprint } from "./logic.js";
+import { sKey, wKey, fingerprint, schichtEnde } from "./logic.js";
+import { BESTAETIGUNG_QUELLEN } from "./versionierung.js";
 
 /** Deadline Bestätigung (PLAN-V2 : 24 h, app_config côté serveur). */
 export const BESTAETIGUNG_FRIST_H = 24;
@@ -38,7 +39,11 @@ export function unbestaetigteZeilen(week, statusMap, { waState = {}, erinnerunge
   if (!week || !statusMap) return [];
   const proName = new Map();
   for (const e of weekEinsaetze(week)) {
-    if (!e.wirk.zaehlt) continue;
+    // `unbestaetigt` : la porte de confirmation met une Schicht non confirmee
+    // a zaehlt:false. Filtrer sur zaehlt SEUL videait donc ce board exactement
+    // quand il devait etre plein — le mecanisme rendait invisible la population
+    // pour laquelle il existe.
+    if (!e.wirk.zaehlt && !e.unbestaetigt) continue;
     const st = (statusMap.get(e.id) || { st: "offen" }).st;
     if (!proName.has(e.name))
       proName.set(e.name, { name: e.name, offen: [], pendeln: [], geaendert: [], abgelehnt: [], gesamt: 0 });
@@ -82,7 +87,7 @@ export function vorZeit(iso, jetzt = new Date()) {
 /** Nouveau retour WhatsApp erfasst par l'Einsatzplaner (st:'offen' —
  *  n'applique RIEN tant que l'Einsatzleiter n'a pas validé, cahier §19). */
 export function neueRueckmeldung({ tag, name, umfang, schichtKey = null, antwort, grund = null,
-  erfasstVon = "", empfangenAm = null, jetzt = new Date() }) {
+  quelle = "whatsapp", erfasstVon = "", empfangenAm = null, jetzt = new Date() }) {
   const ts = jetzt.toISOString();
   return {
     id: "wr-" + jetzt.getTime() + "-" + Math.random().toString(36).slice(2, 8),
@@ -91,15 +96,31 @@ export function neueRueckmeldung({ tag, name, umfang, schichtKey = null, antwort
     schichtKey: umfang === "schicht" ? schichtKey : null,
     antwort: antwort === "abgelehnt" ? "abgelehnt" : "bestaetigt",
     grund: grund || null,
+    // §3.4 « Quelle wird erfasst » : le canal était écrit en dur (whatsapp)
+    // au moment d'APPLIQUER — donc un accord pris au téléphone se relisait,
+    // six mois plus tard, comme un message WhatsApp qui n'a jamais existé.
+    quelle: BESTAETIGUNG_QUELLEN.includes(quelle) ? quelle : "whatsapp",
     empfangen_am: empfangenAm || ts, // réception WhatsApp (référence de la règle de priorité)
     erfasst_von: erfasstVon || "", erfasst_am: ts,
     st: "offen", // offen → validiert | verworfen (décision Einsatzleiter, horodatée)
   };
 }
 
+/** §3.4 — le retour couvre-t-il une Schicht DÉJÀ TERMINÉE ? C'est alors une
+ *  inscription rétroactive : le Mitarbeiter ne peut plus répondre lui-même,
+ *  c'est quelqu'un d'autre qui écrit à sa place — motif et source obligatoires.
+ *  Sur une Schicht à venir, rien ne change : personne n'écrit à sa place. */
+export function istRueckwirkend(week, rueck, jetzt = new Date()) {
+  if (!week || !rueck) return false;
+  return gedeckteEinsaetze(week, rueck).some((e) => {
+    const en = schichtEnde(e, week.monday);
+    return !!en && jetzt > en;
+  });
+}
+
 /** Einsätze zählenden couverts par le retour (semaine entière ou UNE Schicht). */
 export const gedeckteEinsaetze = (week, rueck) =>
-  weekEinsaetze(week).filter((e) => e.wirk.zaehlt && e.name === rueck.name &&
+  weekEinsaetze(week).filter((e) => (e.wirk.zaehlt || e.unbestaetigt) && e.name === rueck.name &&
     (rueck.umfang === "woche" || sKey(e) === rueck.schichtKey));
 
 /** Applique le retour validé sur les entrées tri-état — LAST-WRITE-WINS.
@@ -118,7 +139,7 @@ export function wendeRueckAn(schichten, rueck, anwendungen) {
     const alt = neu[a.schichtKey];
     // LWW : ne pas écraser une décision déjà enregistrée STRICTEMENT plus récente.
     if (alt && String(alt.ts || "") > String(ts)) { uebersprungen.push(a.schichtKey); continue; }
-    const eintrag = { st: rueck.antwort, ts, quelle: "whatsapp" };
+    const eintrag = { st: rueck.antwort, ts, quelle: rueck.quelle || "whatsapp" };
     if (rueck.antwort === "bestaetigt") { eintrag.v = fingerprint(a.snap); eintrag.snap = a.snap; }
     if (rueck.antwort === "abgelehnt" && rueck.grund) eintrag.grund = rueck.grund;
     neu[a.schichtKey] = eintrag;

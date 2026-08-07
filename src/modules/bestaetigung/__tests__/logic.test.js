@@ -2,7 +2,7 @@
 // rétrocompatibilité de l'ancien format state:conf, détection de
 // changement de version (règle verte), projections & bilans.
 import { describe, it, expect } from "vitest";
-import { emptyBlock, weekEinsaetze, packWeek, unpackWeek } from "../../../lib/woche.js";
+import { emptyBlock, weekEinsaetze, packWeek, unpackWeek, gleicherFingerprint } from "../../../lib/woche.js";
 import { netMinutes } from "../../../lib/lohn.js";
 import {
   sKey, wKey, schnappschuss, fingerprint, fingerprintVon, vergleicheSchnappschuss,
@@ -39,19 +39,49 @@ describe("clés & fingerprint (version KV)", () => {
     expect(sKey(e)).toBe("b0:t0:p0");
     expect(wKey(w.tag, "Anna")).toBe(`${w.tag}_Anna`);
   });
-  it("le fingerprint couvre date, heure et lieu — stable si rien ne change", () => {
+  it("le fingerprint couvre date, heure, lieu ET fonction — stable si rien ne change", () => {
     const w = mkWeek();
     const e = eVon(w, "Anna", 0);
     const snap = schnappschuss(e, w.monday);
-    expect(snap).toEqual({ d: "2026-07-13", u: "07:00-19:00", b: "Kaiserslautern Hbf", t: "Gleis 1" });
+    expect(snap).toEqual({ d: "2026-07-13", u: "07:00-19:00", b: "Kaiserslautern Hbf",
+      t: "Gleis 1", f: "100 SI" });
     expect(fingerprintVon(e, w.monday)).toBe(fingerprint(snap));
   });
-  it("vergleicheSchnappschuss liste ce qui a changé (Datum/Uhrzeit/Ort)", () => {
+  // §3.4 — changer la fonction change le travail, la PSA et la responsabilité :
+  // ça se re-confirme. C'était le trou : l'empreinte ne portait pas la fonction.
+  it("§3.4 · un changement de FONCTION change l'empreinte", () => {
+    const w = mkWeek();
+    const alt = fingerprintVon(eVon(w, "Anna", 0), w.monday);
+    w.blocks[0].pers[0].perDay[0].funktion = "160 BÜP";
+    expect(fingerprintVon(eVon(w, "Anna", 0), w.monday)).not.toBe(alt);
+  });
+  // §3.4, l'autre moitié : redemander une confirmation pour un espace en trop
+  // apprend au Mitarbeiter à cliquer sans lire.
+  it("§3.4 · une correction cosmétique ne change PAS la Schicht", () => {
+    const w = mkWeek();
+    const alt = fingerprintVon(eVon(w, "Anna", 0), w.monday);
+    w.blocks[0].days[0].uhrzeit = "7:00 - 19:00";     // même horaire, autre écriture
+    w.blocks[0].titles[0] = "  Kaiserslautern   Hbf ";
+    const neu = fingerprintVon(eVon(w, "Anna", 0), w.monday);
+    expect(neu).not.toBe(alt);                        // la chaîne diffère…
+    expect(gleicherFingerprint(neu, alt)).toBe(true); // …la Schicht, non
+  });
+  // Rétrocompat : les empreintes à quatre champs enregistrées avant le
+  // 08.08 restent valables — déployer n'invalide pas le parc.
+  it("§3.4 · une empreinte sans fonction reste valable", () => {
+    const w = mkWeek();
+    const neu = fingerprintVon(eVon(w, "Anna", 0), w.monday);
+    expect(gleicherFingerprint(neu.split("|").slice(0, 4).join("|"), neu)).toBe(true);
+  });
+  it("vergleicheSchnappschuss liste ce qui a changé (Datum/Uhrzeit/Baustelle)", () => {
     const alt = { d: "2026-07-13", u: "06:00-14:00", b: "KL Hbf", t: "" };
     const neu = { d: "2026-07-14", u: "07:00-19:00", b: "KL Hbf", t: "" };
     expect(vergleicheSchnappschuss(alt, neu).map((a) => a.feld)).toEqual(["Datum", "Uhrzeit"]);
     expect(vergleicheSchnappschuss({ ...alt, u: neu.u, d: neu.d, t: "Tor 3" }, neu))
       .toEqual([{ feld: "Treffpunkt", alt: "Tor 3", neu: "" }]);
+    // Ce que la confirmation n'a jamais enregistré ne peut pas avoir changé.
+    expect(vergleicheSchnappschuss(alt, { ...neu, f: "100 SI" }).map((a) => a.feld))
+      .toEqual(["Datum", "Uhrzeit"]);
   });
 });
 

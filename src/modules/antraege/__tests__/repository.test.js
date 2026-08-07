@@ -6,7 +6,7 @@ import { MEM, setDemo } from "../../../lib/storage.js";
 import { verlaufListe } from "../../../lib/verlauf.js";
 import { sonstigeAntraegeRepository, sonstigeBackend, seedeDemoSonstigeAntraege } from "../repository.js";
 import { notationRepository } from "../../notation/repository.js";
-import { antraegeFuer } from "../logic.js";
+import { antraegeFuer, abzugStand } from "../logic.js";
 import { objektiveNote } from "../../notation/logic.js";
 
 beforeEach(() => {
@@ -101,5 +101,87 @@ describe("Bloc 2 — les Anträge écrivent le Verlauf central", () => {
     expect(decide.grund, "avec la Begründung").toBe("OK");
     expect(weg, "③ suppression tracée — l'historique survit à l'Antrag").toBeTruthy();
     expect([weg.vorher, weg.nachher]).toEqual(["genehmigt", "geloescht"]);
+  });
+});
+
+// ------------------------------------------------------------
+//  §7 — UNE COUPE PARTIELLE NE SOLDE PAS L'ENGAGEMENT.
+//  Le statut passait à « abgezogen » dès la première tranche : le reste
+//  disparaissait de l'écran, et la règle « jamais deux fois » interdisait
+//  ensuite de le reprendre. L'argent restait chez le Mitarbeiter et plus
+//  personne ne le voyait.
+// ------------------------------------------------------------
+describe("§7 · Vorschuss coupé en plusieurs fois", () => {
+  const genehmigt = async (betrag = 300) => {
+    const a = await sonstigeAntraegeRepository.antragStellen({
+      mitarbeiterId: "m1", name: "Anna", typ: "vorschuss", betrag });
+    return sonstigeAntraegeRepository.antragBearbeiten({
+      id: a.id, status: "genehmigt", bearbeitetVon: "GF" });
+  };
+
+  it("la première tranche laisse l'Antrag OUVERT avec son reste", async () => {
+    const a = await genehmigt(300);
+    const nach = await sonstigeAntraegeRepository.vorschussAbziehen({
+      id: a.id, abgezogenVon: "Lohn", monat: a.abzugFaellig.slice(0, 7),
+      betrag: 100, aenderungsGrund: "Teilzahlung vereinbart" });
+    expect(nach.status, "pas soldé — il reste 200 €").toBe("genehmigt");
+    expect(nach.abzuege).toHaveLength(1);
+    expect(nach.abzuege[0].betrag).toBe(100);
+  });
+
+  it("le solde se prend le mois SUIVANT, et là seulement l'Antrag se ferme", async () => {
+    const a = await genehmigt(300);
+    const m1 = a.abzugFaellig.slice(0, 7);
+    const m2 = `${+m1.slice(0, 4)}-${String(+m1.slice(5, 7) + 1).padStart(2, "0")}`;
+    await sonstigeAntraegeRepository.vorschussAbziehen({ id: a.id, abgezogenVon: "Lohn",
+      monat: m1, betrag: 100, aenderungsGrund: "Teilzahlung" });
+    const fertig = await sonstigeAntraegeRepository.vorschussAbziehen({
+      id: a.id, abgezogenVon: "Lohn", monat: m2 }); // sans montant = tout le reste
+    expect(fertig.status).toBe("abgezogen");
+    expect(fertig.abzugBetrag, "le reste, pas le montant accordé").toBe(200);
+    expect(fertig.abzuege.map((z) => z.betrag)).toEqual([100, 200]);
+  });
+
+  it("reprendre LE MÊME MOIS reste interdit", async () => {
+    const a = await genehmigt(300);
+    const m1 = a.abzugFaellig.slice(0, 7);
+    await sonstigeAntraegeRepository.vorschussAbziehen({ id: a.id, abgezogenVon: "Lohn",
+      monat: m1, betrag: 100, aenderungsGrund: "Teilzahlung" });
+    await expect(sonstigeAntraegeRepository.vorschussAbziehen({ id: a.id,
+      abgezogenVon: "Lohn", monat: m1, betrag: 50, aenderungsGrund: "nochmal" }))
+      .rejects.toThrow(/bereits im Lohn/);
+  });
+
+  // Une fois soldé, c'est le PREMIER interdit qui parle (« pas approuvé —
+  // Umgesetzt ») : le dossier est clos, il n'y a plus de Vorschuss ouvert.
+  it("une fois tout pris, il n'y a plus rien à prendre", async () => {
+    const a = await genehmigt(300);
+    const m1 = a.abzugFaellig.slice(0, 7);
+    const m2 = `${+m1.slice(0, 4)}-${String(+m1.slice(5, 7) + 1).padStart(2, "0")}`;
+    await sonstigeAntraegeRepository.vorschussAbziehen({ id: a.id, abgezogenVon: "Lohn", monat: m1 });
+    await expect(sonstigeAntraegeRepository.vorschussAbziehen({ id: a.id,
+      abgezogenVon: "Lohn", monat: m2 })).rejects.toThrow(/ohne Genehmigung wird nichts abgezogen/);
+  });
+
+  it("l'écran voit le reste : abzugStand porte soll / bereits / rest", async () => {
+    const a = await genehmigt(300);
+    const nach = await sonstigeAntraegeRepository.vorschussAbziehen({
+      id: a.id, abgezogenVon: "Lohn", monat: a.abzugFaellig.slice(0, 7),
+      betrag: 100, aenderungsGrund: "Teilzahlung" });
+    const st = abzugStand(nach, new Date(a.abzugFaellig + "T12:00:00"));
+    expect(st).toMatchObject({ soll: 300, bereits: 100, rest: 200, teilweise: true });
+  });
+
+  it("un ancien Vorschuss soldé AVANT la liste ne repasse pas pour dû", async () => {
+    const a = await genehmigt(300);
+    // état hérité : status abgezogen, un seul champ, aucune liste
+    const S = MEM["state:sonstige_antraege"];
+    S.antraege = S.antraege.map((x) => x.id === a.id
+      ? { ...x, status: "abgezogen", abzugMonat: "2026-08", abzugBetrag: 300 } : x);
+    const b = await genehmigt(200); // un second, pour avoir quelque chose à couper
+    const nach = await sonstigeAntraegeRepository.vorschussAbziehen({
+      id: b.id, abgezogenVon: "Lohn", monat: b.abzugFaellig.slice(0, 7) });
+    expect(nach.status).toBe("abgezogen");
+    expect(abzugStand(nach).rest).toBe(0);
   });
 });

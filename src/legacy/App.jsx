@@ -1242,7 +1242,7 @@ function Dispo(props){
           <KraftstoffWaechter/>
           {/* P2 : cloche unifiée (PLAN-V2 §5) — le ziel navigue vers la vue legacy concernée.
               A5 : sicheresZiel garantit une cible ouvrable par le rôle courant (jamais de clic mort). */}
-          <NotificationBell who={{art:"dispo",drole}}
+          <NotificationBell who={{art:"dispo",drole}} toast={props.toast}
             onOpen={(n)=>{const z=sicheresZiel(n,{art:"dispo",drole});if(!z)return;
               // résout la semaine par weekTag (clé stable) sinon wi ; ouvre la vue
               const idx=z.weekTag?data.weeks.findIndex(w=>w.tag===z.weekTag):(z.wi!=null?z.wi:-1);
@@ -5642,7 +5642,7 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
         <button className="iconbtn" title={tt("Suchen")} onClick={()=>setMaSuche(true)}>🔎</button>
         <button className="iconbtn" title={tt("Hell / Dunkel")} onClick={()=>setUi({...ui,theme:ui.theme==="dunkel"?"hell":"dunkel"})}>{ui.theme==="dunkel"?"☀️":"🌙"}</button>
         {/* P2 : cloche unifiée du Mitarbeiter — le ziel ouvre l'onglet ET la partie concernée (Wortlaut 17.07) */}
-        {me&&<NotificationBell who={{art:"ma",id:me.id}}
+        {me&&<NotificationBell who={{art:"ma",id:me.id}} toast={toast}
           // Audit 23.07 : Bestätigen/Ablehnen dans la cloche écrit la VRAIE
           // Bestätigung (même chemin que le tri-état du Plan) — fini la notif
           // « répondue » pendant que l'Einsatzplanung voit encore offen.
@@ -5980,7 +5980,10 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
         <span className="fs-l">🌿 {tt("Freie Tage:")}</span>
         {freie.map(x=>(<span key={x.d} className="fs-day">{tt(DAYS_S[x.d])} {x.dd?dateLabel(x.dd):""}</span>))}
       </div>):null;})()}
-    {week&&<GanzeWocheLeiste anzahl={best.offene.length} busy={bstBusy} onAlle={wocheOk}/>}
+    {/* §3.4 : ce qui est arrive APRES « Ganze Woche bestaetigen » se nomme. */}
+    {week&&(()=>{const ns=best.neueSeit();
+      return <GanzeWocheLeiste anzahl={best.offene.length} neue={ns.neue} gedecktAm={ns.am}
+        busy={bstBusy} onAlle={wocheOk}/>;})()}
     <div className="mdays">
       {week?DAYS.map((day,d)=>{const list=eins.filter(e=>e.tag===d);
         const dd=dayDate(week.monday,d);const isToday=dd&&dd.toDateString()===now.toDateString();

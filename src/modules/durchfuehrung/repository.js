@@ -24,6 +24,9 @@ import { clean } from "../../lib/format.js";
 import { herkunftFelder } from "../../lib/herkunft.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { notationRepository } from "../notation/repository.js";
+import { abschlussRepository } from "../abschluss/repository.js";
+import { logEreignis } from "../../lib/verlauf.js";
+import { korrekturPruefen } from "./abschluss.js";
 import { DURCH_KEY, DURCH_QK, dwKey, DURCH_STATUS, grundLabel } from "./logic.js";
 
 /** Best-effort : une cloche muette ne doit jamais annuler le constat. */
@@ -47,14 +50,48 @@ const invalidate = () => {
   } catch { /* hors React */ }
 };
 
+/** §5.2 — le mois de cette Schicht est-il clôturé, et si oui, la correction
+ *  est-elle recevable ? Rend `null` quand la question ne se pose pas : mois
+ *  ouvert, ou date inconnue (on ne bloque pas sur ce qu'on ne sait pas —
+ *  l'absence de donnée n'est pas une preuve de faute). */
+export async function korrekturKontext({ schichtDatum, rolle, notiz, grundId } = {}) {
+  const tag = String(schichtDatum || "").slice(0, 10);
+  const monat = tag.slice(0, 7);
+  if (!/^\d{4}-\d{2}$/.test(monat)) return null;
+  let geschlossen;
+  try { geschlossen = await abschlussRepository.istGeschlossen(monat); }
+  catch { return null; } // magasin illisible : on ne transforme pas ça en refus
+  if (!geschlossen) return null;
+  // dernier jour du mois clos — la borne que lit korrekturPruefen
+  const bis = new Date(Date.UTC(+monat.slice(0, 4), +monat.slice(5, 7), 0))
+    .toISOString().slice(0, 10);
+  return korrekturPruefen({
+    rolle: clean(rolle).toLowerCase(),
+    grund: clean(notiz) || grundLabel(grundId) || "",
+    schichtDatum: tag, monatsabschlussBis: bis,
+    betrifftGeld: true, // un constat de Durchführung commande toujours la paie
+  });
+}
+
 const _durchfuehrungRepositoryRoh = {
   async list() { return sGet(DURCH_KEY, {}); },
 
   /** Constat pour UNE Schicht d'UN Mitarbeiter. `status` vaut 'durchgefuehrt',
-   *  'nicht_durchgefuehrt' ou 'offen' (= retirer le constat). */
-  async setzen({ tag, name, maId, schichtKey, status, grundId, notiz, akteur, baustelle, datumLabel }) {
+   *  'nicht_durchgefuehrt' ou 'offen' (= retirer le constat).
+   *
+   *  §5.2 — TOUCHER UN MOIS CLÔTURÉ N'EST PLUS UNE CORRECTION ORDINAIRE.
+   *  Ce constat commande la paie. Tant que le mois est ouvert, rien ne
+   *  change : on constate, point. Une fois le mois fermé et payé, le
+   *  retourner sans profil ni motif faisait diverger en silence le salaire
+   *  versé et ce que l'app montre — c'est exactement ce que la clôture
+   *  devait empêcher. Profil autorisé, motif, et la correction entre au
+   *  Verlauf sous son nom : « späte Korrektur » ou « Nachtrag nötig ». */
+  async setzen({ tag, name, maId, schichtKey, status, grundId, notiz, akteur, rolle,
+    baustelle, datumLabel, schichtDatum }) {
     if (!tag || !name || !schichtKey) throw new Error("Schicht unvollständig");
     if (!DURCH_STATUS.includes(status)) throw new Error("Unbekannter Status");
+    const korrektur = await korrekturKontext({ schichtDatum, rolle, notiz, grundId });
+    if (korrektur && !korrektur.erlaubt) throw new Error(korrektur.fehler.join(" · "));
 
     const S = await sGet(DURCH_KEY, {});
     const k = dwKey(tag, name);
@@ -81,6 +118,22 @@ const _durchfuehrungRepositoryRoh = {
     const neuState = { ...S, [k]: { ...alt, ts, schichten } };
     await sSet(DURCH_KEY, neuState);
     anwenden(neuState);
+
+    // §5.2 : « nouvelle entrée Verlauf, correction tardive ou Nachtrag
+    // IDENTIFIÉE ». Une correction sur un mois clos ne se noie pas dans les
+    // constats ordinaires — elle porte son nom et ce qu'elle fait bouger.
+    if (korrektur) {
+      try {
+        await logEreignis({ domaene: "durchfuehrung", aktion: "korrektur_" + korrektur.art,
+          akteur: akteur || "Einsatzplanung",
+          vorher: (alt.schichten && alt.schichten[schichtKey] && alt.schichten[schichtKey].st) || "offen",
+          nachher: status, grund: clean(notiz) || grundLabel(grundId) || null,
+          ref: { tag, name, schichtKey, schichtDatum },
+          details: { art: korrektur.art, wort: korrektur.wort,
+            wirktAuf: korrektur.wirktAuf, hinweis: korrektur.hinweis },
+        });
+      } catch (e) { console.warn("[durchfuehrung] Verlauf", e); }
+    }
 
     if (status === "nicht_durchgefuehrt") {
       const wo = baustelle ? ` · ${baustelle}` : "";
@@ -132,11 +185,25 @@ const _durchfuehrungRepositoryRoh = {
   /** Constat en MASSE : « toutes les Schichten encore ouvertes ont bien eu
    *  lieu » — le cas courant, où seules les exceptions se saisissent à la main. */
   async alleDurchgefuehrt({ tag, eintraege = [], akteur }) {
-    if (!tag || !eintraege.length) return 0;
+    if (!tag || !eintraege.length) return { anzahl: 0, uebersprungen: [] };
+    // §5.2 — un geste de masse ne peut pas porter de motif par Schicht : les
+    // Schichten d'un mois CLOS en sortent, et on DIT lesquelles. Les laisser
+    // passer en silence rendrait la clôture décorative ; les compter dans le
+    // total ferait croire qu'elles ont été traitées.
+    const geschlossen = new Set();
+    for (const m of new Set(eintraege.map((e) => String(e.datum || "").slice(0, 7))
+      .filter((m) => /^\d{4}-\d{2}$/.test(m)))) {
+      try { if (await abschlussRepository.istGeschlossen(m)) geschlossen.add(m); }
+      catch { /* magasin illisible : on ne bloque pas */ }
+    }
+    const uebersprungen = eintraege
+      .filter((e) => geschlossen.has(String(e.datum || "").slice(0, 7)));
+    const zuSetzen = eintraege.filter((e) => !uebersprungen.includes(e));
+    if (!zuSetzen.length) return { anzahl: 0, uebersprungen };
     const S = await sGet(DURCH_KEY, {});
     const neu = { ...S };
     const ts = new Date().toISOString();
-    for (const e of eintraege) {
+    for (const e of zuSetzen) {
       const k = dwKey(tag, e.name);
       const alt = neu[k] || { schichten: {} };
       neu[k] = { ...alt, ts, schichten: { ...(alt.schichten || {}),
@@ -146,7 +213,7 @@ const _durchfuehrungRepositoryRoh = {
     await sSet(DURCH_KEY, neu);
     anwenden(neu);
     invalidate();
-    return eintraege.length;
+    return { anzahl: zuSetzen.length, uebersprungen };
   },
 };
 // Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin

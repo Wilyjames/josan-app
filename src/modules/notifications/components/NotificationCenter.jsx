@@ -12,6 +12,9 @@ import { tt } from "../../../i18n.js";
 import { gruppiere, filterePeriode, relZeit, relFrist, istOffen, aktionenFuer } from "../logic.js";
 // Konzept Optimierung 08.08 §11.1 : regrouper, prioriser, dire quoi faire.
 import { meldungenGruppieren, naechsteAktion } from "../../../lib/aktionen.js";
+// §11.1 — le balayage groupé : ce qui est RÉGLÉ s'en va, ce qu'on ne sait
+// pas juger reste (et le nombre de cloches laissées est dit).
+import { aufraeumenAusfuehren, PRUEFBARE } from "../aufraeumen.js";
 
 const PERIODEN = [["tag", "Heute"], ["woche", "Woche"], ["monat", "Monat"], ["alle", "Alle"]];
 // À partir d'ici, une liste ne se lit plus ligne à ligne : on regroupe.
@@ -97,8 +100,9 @@ function Gruppe({ g, now, onOeffnen, onAktion }) {
  * `onAktion(n, a)` : exécuter une Handlung du registre (bestaetigen/ablehnen/
  *                    snooze inline, ou nav vers l'écran pré-positionné).
  */
-export default function NotificationCenter({ list, laedt, onOeffnen, onAktion, onAlleGelesen, onClose }) {
+export default function NotificationCenter({ list, laedt, onOeffnen, onAktion, onAlleGelesen, onClose, onAufgeraeumt, toast }) {
   const [periode, setPeriode] = useState("woche");
+  const [raeumt, setRaeumt] = useState(false);
   const now = new Date();
   const gefiltert = filterePeriode(list || [], periode, now);
   const { zuErledigen, infos } = gruppiere(gefiltert);
@@ -125,6 +129,26 @@ export default function NotificationCenter({ list, laedt, onOeffnen, onAktion, o
         <b>{tt("Benachrichtigungen")}</b>
         {ungelesen && (
           <button className="nc-alle" onClick={onAlleGelesen}>{tt("Alle als gelesen markieren")}</button>
+        )}
+        {/* §11.1 — « la notification disparaît quand le problème est RÉSOLU,
+            pas quand elle a été lue ». Le balayage ne touche QUE les familles
+            dont il sait lire la condition de clôture ; il dit combien il en a
+            laissées, pour qu'on ne croie pas la liste passée en revue. */}
+        {(list || []).length > 0 && (
+          <button className="nc-alle" disabled={raeumt} title={tt("Geprüft werden") + ": "
+            + PRUEFBARE.map((p) => tt(p.wort)).join(" · ")}
+            onClick={async () => {
+              setRaeumt(true);
+              try {
+                const r = await aufraeumenAusfuehren(list || []);
+                toast && toast(r.entfernt.length
+                  ? `🧹 ${r.entfernt.length} ${tt("erledigte Meldungen entfernt")}`
+                    + (r.uebersprungen ? ` · ${r.uebersprungen} ${tt("nicht prüfbar — bleiben")}` : "")
+                  : tt("Nichts zu entfernen — alle geprüften Meldungen haben noch einen offenen Vorgang."));
+                onAufgeraeumt && onAufgeraeumt();
+              } catch (e) { toast && toast(e.message, "err"); }
+              setRaeumt(false);
+            }}>🧹 {tt("Erledigte aufräumen")}</button>
         )}
         {onClose && (
           <button className="nc-close" aria-label={tt("Schließen")} title={tt("Schließen")} onClick={onClose}>✕</button>

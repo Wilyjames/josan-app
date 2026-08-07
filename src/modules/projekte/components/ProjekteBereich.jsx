@@ -157,7 +157,10 @@ export default function ProjekteBereich({ data, drole, toast }) {
     } catch (e) { toast && toast(e.message, "err"); }
   };
   const statusSetzen = async (n, status) => {
-    try { await projekteRepository.nachtragStatus(n.id, status, akteur); toast && toast(tt("Gespeichert ✓")); }
+    // §9.3 : le repository re-vérifie le circuit ET le profil — l'écran ne
+    // fait que proposer les pas possibles, il ne fait pas foi.
+    try { await projekteRepository.nachtragStatus(n.id, status, akteur, "", { istGf: darfEntscheiden });
+      toast && toast(tt("Gespeichert ✓")); }
     catch (e) { toast && toast(e.message, "err"); }
   };
   const pdf = async (n) => {
