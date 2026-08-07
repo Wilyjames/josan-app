@@ -40,6 +40,18 @@ const echteKey=(key)=>inDemoWelt(key)?GLOBAL_DEMO_PREFIX+key:key;
 const versionen=new Map();
 export function versionVergessen(key){versionen.delete(key);}
 export const istKollision=(e)=>!!(e&&e.kollision);
+// §14.3 (Konzept Optimierung 08.08) : « conflit → Daten wurden
+// zwischenzeitlich geändert. Bitte prüfen Sie die neue Version. »
+// Ce message n'arrive QU'APRÈS les dix reprises : dans la vie normale, la
+// mutation est rejouée sur l'état frais et l'utilisateur ne voit rien. Il
+// ne se lit donc que quand la reprise a vraiment renoncé — et alors une
+// erreur technique ne dirait rien à personne.
+export const KOLLISION_MELDUNG =
+  "Daten wurden zwischenzeitlich geändert. Bitte prüfen Sie die neue Version.";
+/** Le message à montrer pour une erreur d'écriture : humain si c'est une
+ *  collision, l'erreur d'origine sinon (on ne masque pas les vrais bugs). */
+export const schreibFehlerText=(e)=>istKollision(e)
+  ? KOLLISION_MELDUNG : (e && e.message) || "Speichern fehlgeschlagen";
 
 export async function sGet(rohKey,fb){const key=echteKey(rohKey);
   if(DEMO)return withFallback(MEM[key],fb);

@@ -1737,3 +1737,27 @@ storniert »
    2 Bestätigung(en) zurückgesetzt, 2 Benachrichtigung(en) verschickt ».
    La Fahrgemeinschaft s'y ajoute quand un des concernés y est
    réellement engagé.]
+
+[→ (127) §14.3 — LE CONFLIT DE VERSION SE DIT EN CLAIR, ET NE SE PERD
+   PLUS EN SILENCE.
+
+   Le compare-and-swap et les dix reprises existaient déjà, et font MIEUX
+   que le concept ne demande : la mutation est rejouée sur l'état frais,
+   donc dans la vie normale l'utilisateur ne voit rien et ne perd rien.
+
+   DÉFAUT TROUVÉ EN RELISANT : l'écriture d'une semaine était en
+   « fire-and-forget » — `planungRepository.writeWeek(...)` SANS `.catch`.
+   Quand la reprise renonçait après dix essais, la promesse était rejetée
+   dans le vide : la modification restait à l'écran, n'était pas
+   enregistrée, et le planificateur repartait avec une semaine qu'il
+   croyait sauvée. Il l'apprend désormais, avec la phrase du concept :
+   « Daten wurden zwischenzeitlich geändert. Bitte prüfen Sie die neue
+   Version. » Un vrai bug, lui, garde son propre message — on ne masque
+   pas ce qu'il faut corriger.
+
+   §14.1 (couche de commandes) et §14.2 (services transversaux) restent
+   une réécriture d'architecture, pas une fonctionnalité : je ne l'ai pas
+   entreprise. Leur INTENTION est tenue là où elle compte — droits,
+   validations, écriture, impacts, Verlauf, notifications, invalidations
+   se retrouvent dans chaque repository, et §14.4 (recalcul ciblé par
+   clé) est en place et gardé par son banc.]

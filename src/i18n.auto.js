@@ -3577,6 +3577,8 @@ export default {
     "gleicher Name, gleiche Zuordnung, gleicher Tag": "meme nom, meme rattachement, meme jour",
     "Fehlt": "Manque",
     "Abgelaufen": "Expire",
+    "Daten wurden zwischenzeitlich geändert. Bitte prüfen Sie die neue Version.": "Les donnees ont ete modifiees entre-temps. Verifiez la nouvelle version.",
+    "Speichern fehlgeschlagen": "Echec de l enregistrement",
   },
   "en": {
     "EINE Quelle: NZ, SZ und FZ sind die Zuschlag-Regeln selbst — sie gelten für den LOHN und den NACHWEIS zugleich. ÜZ gilt nur für den Nachweis (Überzeit folgt dem AZK-Regime). Leeres Feld = Standard der Regel.": "ONE source: NZ, SZ and FZ are the surcharge rules themselves — they apply to PAYROLL and the NACHWEIS alike. UZ applies only to the Nachweis (overtime follows the AZK regime). Empty field = rule default.",
@@ -7155,6 +7157,8 @@ export default {
     "gleicher Name, gleiche Zuordnung, gleicher Tag": "same name, same link, same day",
     "Fehlt": "Missing",
     "Abgelaufen": "Expired",
+    "Daten wurden zwischenzeitlich geändert. Bitte prüfen Sie die neue Version.": "The data was changed in the meantime. Please check the new version.",
+    "Speichern fehlgeschlagen": "Saving failed",
   },
   "tr": {
     "EINE Quelle: NZ, SZ und FZ sind die Zuschlag-Regeln selbst — sie gelten für den LOHN und den NACHWEIS zugleich. ÜZ gilt nur für den Nachweis (Überzeit folgt dem AZK-Regime). Leeres Feld = Standard der Regel.": "TEK kaynak: NZ, SZ ve FZ zam kurallarinin kendisidir — hem BORDRO hem NACHWEIS icin gecerlidir. UZ yalnizca Nachweis icindir (fazla mesai AZK rejimini izler). Bos alan = kural varsayilani.",
@@ -10733,6 +10737,8 @@ export default {
     "gleicher Name, gleiche Zuordnung, gleicher Tag": "ayni ad, ayni baglanti, ayni gun",
     "Fehlt": "Eksik",
     "Abgelaufen": "Suresi doldu",
+    "Daten wurden zwischenzeitlich geändert. Bitte prüfen Sie die neue Version.": "Veriler bu arada degistirildi. Lutfen yeni surumu kontrol edin.",
+    "Speichern fehlgeschlagen": "Kaydetme basarisiz",
   },
   "pl": {
     "EINE Quelle: NZ, SZ und FZ sind die Zuschlag-Regeln selbst — sie gelten für den LOHN und den NACHWEIS zugleich. ÜZ gilt nur für den Nachweis (Überzeit folgt dem AZK-Regime). Leeres Feld = Standard der Regel.": "JEDNO zrodlo: NZ, SZ i FZ to same reguly dodatkow — obowiazuja dla PLAC i NACHWEIS jednoczesnie. UZ dotyczy tylko Nachweis (nadgodziny ida za rezimem AZK). Puste pole = standard reguly.",
@@ -14311,6 +14317,8 @@ export default {
     "gleicher Name, gleiche Zuordnung, gleicher Tag": "ta sama nazwa, to samo przypisanie, ten sam dzien",
     "Fehlt": "Brak",
     "Abgelaufen": "Wygaslo",
+    "Daten wurden zwischenzeitlich geändert. Bitte prüfen Sie die neue Version.": "Dane zostaly w miedzyczasie zmienione. Prosze sprawdzic nowa wersje.",
+    "Speichern fehlgeschlagen": "Zapis nie powiodl sie",
   },
   "ro": {
     "EINE Quelle: NZ, SZ und FZ sind die Zuschlag-Regeln selbst — sie gelten für den LOHN und den NACHWEIS zugleich. ÜZ gilt nur für den Nachweis (Überzeit folgt dem AZK-Regime). Leeres Feld = Standard der Regel.": "O SINGURA sursa: NZ, SZ si FZ sunt chiar regulile de spor — valabile pentru SALARIU si NACHWEIS deopotriva. UZ e doar pentru Nachweis (orele suplimentare urmeaza regimul AZK). Camp gol = standardul regulii.",
@@ -17889,5 +17897,7 @@ export default {
     "gleicher Name, gleiche Zuordnung, gleicher Tag": "acelasi nume, aceeasi atribuire, aceeasi zi",
     "Fehlt": "Lipseste",
     "Abgelaufen": "Expirat",
+    "Daten wurden zwischenzeitlich geändert. Bitte prüfen Sie die neue Version.": "Datele au fost modificate intre timp. Verificati noua versiune.",
+    "Speichern fehlgeschlagen": "Salvarea a esuat",
   }
 };

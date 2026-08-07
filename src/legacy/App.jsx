@@ -17,7 +17,7 @@ import { emLow, tsLabel, clean, isX, euro, parseHM, fmtH, initials, normTel, waL
 import { planNachricht, planNachrichtenAlle } from "../lib/planNachricht.js";
 import { urlaubsAnspruchStandard } from "../lib/vertrag.js";
 import { DOKUMENT_REGELN, dokumentRegel, dokumentRegelLabel, schulungsSperren, urlaubRest, urlaubAnspruchAnzeige, uebertragGueltig } from "../modules/verwaltung/logic.js";
-import { HAS_WS, DEMO, setDemo, sGet, sSet, istKollision, MODE } from "../lib/storage.js";
+import { HAS_WS, DEMO, setDemo, sGet, sSet, istKollision, MODE, schreibFehlerText } from "../lib/storage.js";
 import { distanceKm, naehe } from "../lib/geo.js";
 import { demoData } from "../lib/demoData.js";
 import { verwaltungRepository } from "../modules/verwaltung/repository.js";
@@ -680,9 +680,15 @@ export default function App({account,onSignOut}={}){
   // La saisie est protegee de deux facons (correctif 24.07) : l'entree est
   // RETIREE de la file une fois ecrite, ce qui permet a `refresh` de savoir
   // s'il reste des frappes non sauvegardees.
+  // §14.3 : l'écriture était en « fire-and-forget ». Après les dix reprises
+  // du compare-and-swap, un échec ne disait RIEN : la modification restait
+  // à l'écran et n'était pas enregistrée. Le planificateur repartait avec
+  // une semaine qu'il croyait sauvée. Désormais il l'apprend, en clair.
   const saveWeekDebounced=(w)=>{clearTimeout(saveT.current[w.tag]);
     saveT.current[w.tag]=setTimeout(()=>{delete saveT.current[w.tag];
-      planungRepository.writeWeek(w.tag,w);},400);};
+      planungRepository.writeWeek(w.tag,w)
+        .catch(e=>{console.warn("[plan] Woche nicht gespeichert",e);
+          toast(tt(schreibFehlerText(e)),"err");});},400);};
 
   const updateWeek=useCallback((i,mut)=>{setData(d=>{const weeks=d.weeks.slice();
     const w=JSON.parse(JSON.stringify(weeks[i]));mut(w);weeks[i]=w;saveWeekDebounced(w);
