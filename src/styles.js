@@ -3237,9 +3237,14 @@ img,svg,canvas,video{max-width:100%;height:auto}
 [data-theme=dark] .abw-chip{background:rgba(162,51,47,.18);color:#F0A9A5;border-color:rgba(162,51,47,.35)}
 [data-theme=dark] .abw-alle-da{background:rgba(62,122,76,.2);color:#9ED0AA}
 .abw-quelle{font-size:var(--fs-sm);color:${C.slate}}
-/* -- l'interrupteur du header (blanc sur navy) : cible tactile digne. -- */
-.abw-tgl{display:inline-flex;align-items:center;gap:7px;color:#fff;font-size:var(--fs-sm);font-weight:700;
+/* -- L'interrupteur du header. Il etait ecrit BLANC SUR NAVY — et le
+   commentaire le disait. Le jour ou les en-tetes de section sont passes du
+   bloc navy au blanc editorial, .sec-t et .sec-n ont ete recolores, celui-ci
+   non : blanc sur blanc, invisible, sans la moindre erreur nulle part.
+   Il suit maintenant la couleur du titre a cote duquel il vit. -- */
+.abw-tgl{display:inline-flex;align-items:center;gap:7px;color:${C.slate};font-size:var(--fs-sm);font-weight:700;
   padding:6px 14px;cursor:pointer;white-space:nowrap}
+[data-theme=dark] .abw-tgl{color:#B8C2CF}
 .abw-tgl input{width:16px;height:16px;accent-color:${C.prim}}
 
 /* -- SAISIE ☎ (n°103) : une grille de champs étiquetés — pas un serpent. -- */
@@ -3320,7 +3325,11 @@ img,svg,canvas,video{max-width:100%;height:auto}
 [data-theme=dark] .pj-balken{background:#1B222D}
 [data-theme=dark] .pj-balken-t{color:#E7EDF5}
 .pj-tabs{display:flex;gap:4px;padding:0 10px}
-.pj-tabs button{background:transparent;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:8px;padding:5px 12px;font-weight:800;font-size:var(--fs-xs);cursor:pointer}
+/* Meme oubli que .abw-tgl : ces onglets vivent dans un en-tete de section
+   devenu blanc. Le navigateur ne pouvait pas le montrer — la section ne
+   s affiche qu avec un projet, et la demo n en a aucun. */
+.pj-tabs button{background:transparent;border:1px solid ${C.line};color:${C.slate};border-radius:8px;padding:5px 12px;font-weight:800;font-size:var(--fs-xs);cursor:pointer}
+[data-theme=dark] .pj-tabs button{border-color:#2A3543;color:#B8C2CF}
 .pj-tabs button.on{background:${C.prim};border-color:${C.prim};color:#221A08}
 .pj-bst td{background:${C.paper};font-size:var(--fs-sm)}
 [data-theme=dark] .pj-bst td{background:#10151D}

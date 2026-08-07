@@ -2052,3 +2052,33 @@ transversaux ? » … « va y fait le »
    fois. Le garde-fou ne juge plus le nom seul mais le COUPLE domaine +
    titre : deux actes différents sous un même nom sont toujours refusés,
    le même acte rechargé reprend simplement sa place.]
+
+« nur aktuelle & kommend est en blanc et n est pas visible dans
+abwesentheit »
+
+[→ (141) BLANC SUR BLANC : LE TEXTE EST LÀ, IL NE SE VOIT PLUS.
+   La cause n'est pas dans cet écran. Les en-têtes de section sont passés un
+   jour du bloc NAVY au blanc éditorial : `.sec-t` et `.sec-n` ont été
+   recolorés, et les éléments que d'AUTRES écrans avaient ajoutés DANS ces
+   en-têtes ont gardé `color:#fff`. Le commentaire du fichier de style le
+   disait encore mot pour mot — « l'interrupteur du header (blanc sur
+   navy) » — en décrivant un en-tête qui n'existe plus. Aucune erreur,
+   aucun test rouge, aucune console : le texte est blanc sur blanc.
+
+   UN DEUXIÈME CAS, QUE LE NAVIGATEUR NE POUVAIT PAS MONTRER. Les onglets
+   KW/Monat/Jahr du Verlauf d'un projet (`.pj-tabs`) portent exactement le
+   même défaut. La section ne s'affiche qu'avec un projet, et la démo n'en
+   a aucun — un contrôle à l'écran ne l'aurait jamais rencontré.
+
+   LE BANC QUI EMPÊCHE LE RETOUR : `design.kontrast-kopfzeile` lit le CODE,
+   pas l'écran. Il relève les classes posées dans un `.sec-h` et refuse
+   celle qui s'écrit en blanc sans porter son propre fond. Trois pièges
+   évités, sans lesquels il crierait pour rien : la CASCADE (`.sec-t` est
+   déclaré blanc plus haut PUIS recoloré plus bas — c'est la dernière
+   déclaration qui compte), le CONTEXTE (`.bub.me .linkbtn` ne s'applique
+   que dans une bulle de chat, jamais dans un en-tête) et le THÈME SOMBRE,
+   où le blanc est justement la bonne couleur. Un élément qui porte son
+   propre fond (bouton vert, pastille rouge) reste en blanc à bon droit.
+
+   Vérifié des deux côtés : en réintroduisant le défaut, le banc le nomme ;
+   remis, il passe.]
