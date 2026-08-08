@@ -8,7 +8,6 @@ import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
 import { subscribeBroadcast } from "../../data/broadcast.js";
 import { notificationsRepository, notifKey } from "./repository.js";
-import { zaehleUngelesen } from "./logic.js";
 
 /**
  * Liste de notifications du destinataire `who` ({art:'dispo'} ou
@@ -47,8 +46,8 @@ export function useNotifications(who, { userId } = {}) {
   }, [q.data, q.isLoading, q.error, key]);
 }
 
-/** Compteur du badge de la cloche (non-lues + kritisch sans accusé). */
-export function useUnreadCount(who, opts) {
-  const { list } = useNotifications(who, opts);
-  return zaehleUngelesen(list);
-}
+// `useUnreadCount` a été RETIRÉ le 08.08 (inventaire des fonctions jamais
+// appelées). Il enveloppait `useNotifications` + `zaehleUngelesen` — ce que
+// NotificationBell fait déjà, en une ligne, avec la liste qu'il a déjà en
+// main. Le brancher aurait ajouté une SECONDE requête pour le même chiffre.
+// `zaehleUngelesen` reste la règle, et elle est appelée là où elle sert.

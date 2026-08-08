@@ -2,7 +2,7 @@
 // La règle décisive : `von` porte deux sens selon le domaine (auteur OU début
 // de période). Confondre les deux afficherait « Zugeordnet von 2026-07-20 ».
 import { describe, it, expect } from "vitest";
-import { herkunft, herkunftText, herkunftLabel, herkunftDatum, herkunftFelder } from "../herkunft.js";
+import { herkunft, herkunftText, herkunftDatum, herkunftFelder } from "../herkunft.js";
 
 describe("herkunft — lecture des alias historiques", () => {
   it("rec Tankbeleg/Rechnung : von = auteur, ts = date", () => {
@@ -31,14 +31,13 @@ describe("herkunft — lecture des alias historiques", () => {
   });
 });
 
-describe("herkunftText / herkunftLabel — affichage", () => {
+describe("herkunftText — affichage", () => {
   it("nom + date", () => {
     expect(herkunftText({ akteur: "Anna", ts: "2026-07-24T10:00:00.000Z" })).toBe("Anna · 24.07.26");
   });
 
   it("rien de connu → chaîne VIDE (pas de « — · — » trompeur)", () => {
     expect(herkunftText({})).toBe("");
-    expect(herkunftLabel({})).toBe("");
   });
 
   it("date seule ou nom seul → on affiche ce qu'on a", () => {
@@ -46,11 +45,8 @@ describe("herkunftText / herkunftLabel — affichage", () => {
     expect(herkunftText({ akteur: "Anna" })).toBe("Anna");
   });
 
-  it("préfixe métier", () => {
-    expect(herkunftLabel({ akteur: "Anna", ts: "2026-07-24T10:00:00.000Z" }))
-      .toBe("Zugeordnet von Anna · 24.07.26");
-    expect(herkunftLabel({ akteur: "Anna" }, "Erfasst von")).toBe("Erfasst von Anna");
-  });
+  // `herkunftLabel` (variante préfixée) retirée le 08.08 : jamais appelée,
+  // les écrans écrivent leur propre verbe autour de `herkunftText`.
 
   it("horodatage illisible → pas de « Invalid Date » à l'écran", () => {
     expect(herkunftDatum("bidon")).toBe("");

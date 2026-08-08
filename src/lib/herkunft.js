@@ -62,13 +62,11 @@ export function herkunftText(rec) {
 }
 
 /** Idem, préfixé du verbe métier — « Zugeordnet von Anna Muster · 24.07.2026 ». */
-export function herkunftLabel(rec, praefix = "Zugeordnet von") {
-  const { name, ts } = herkunft(rec);
-  const datum = herkunftDatum(ts);
-  if (!name && !datum) return "";
-  if (!name) return datum;
-  return `${praefix} ${name}${datum ? " · " + datum : ""}`;
-}
+// `herkunftLabel` a été RETIRÉ le 08.08 (inventaire des fonctions jamais
+// appelées). Elle préfixait `herkunftText` d'un verbe métier — « Zugeordnet
+// von Anna · 24.07.26 ». Aucun écran ne l'a jamais demandé : les dix endroits
+// qui affichent une provenance utilisent `herkunftText` et écrivent leur
+// propre verbe autour. Une seule mise en forme, celle qui sert.
 
 /** Champs à ÉCRIRE dans un nouveau rec de Zuordnung — un seul appel pour que
  *  tous les domaines stockent la même paire, quel que soit leur historique. */
