@@ -197,11 +197,17 @@ export async function werksReset(akteur, rolle) {
   //  (backup.js:123-130) — l'acte reste réversible.
   //  Les `foto:` des Mitarbeiter, eux, sont de la donnée de référence : ils
   //  suivent leur fiche et RESTENT.
+  //  On ne compte que ce qui EXISTAIT. Un index peut porter des références
+  //  orphelines — vu en production le 08.08 : 8 entrées, 6 blobs réels. Compter
+  //  les entrées faisait dire au journal « 8 effacés » pour 6 suppressions, et
+  //  un journal qui exagère ne sert plus à rien le jour où il faut le croire.
   let geloeschteBlobs = 0;
   for (const konvId of (await sGet("state:chatindex", [])) || []) {
+    if ((await sGet("chat:konv:" + konvId, null)) == null) continue;
     await sSet("chat:konv:" + konvId, null); geloeschteBlobs++;
   }
   for (const fileId of (await sGet("state:fileindex", [])) || []) {
+    if ((await sGet("file:" + fileId, null)) == null) continue;
     await sSet("file:" + fileId, null); geloeschteBlobs++;
   }
 

@@ -105,7 +105,10 @@ async function remplir() {
   await sSet("state:fahrgemeinschaft_probleme", { probleme: [{ id: "fp1" }] });
   await sSet("state:statistik_entscheidungen", { "Kaiserslautern Hbf": [{ id: "se1" }] });
   // pièces jointes et conversations — atteignables par le SEUL index
-  await sSet("state:fileindex", ["f1", "f2"]);
+  // `f3` est une référence ORPHELINE : l'index la porte, le blob n'existe pas.
+  // Vu en production le 08.08 (8 entrées, 6 blobs) — le compteur du journal
+  // annonçait alors deux suppressions qui n'avaient pas eu lieu.
+  await sSet("state:fileindex", ["f1", "f2", "f3"]);
   await sSet("file:f1", { name: "tankbeleg.jpg", data: "…" });
   await sSet("file:f2", { name: "baustelle.png", data: "…" });
   await sSet("state:chatindex", ["k1"]);
@@ -339,5 +342,12 @@ describe("werksReset — AUCUN écran ne casse le lendemain", () => {
     const log = await sGet("state:eventlog", []);
     expect(log).toHaveLength(1);
     expect(log[0].aktion).toBe("werksreset");
+  });
+
+  it("le journal compte les blobs RÉELLEMENT effacés, pas les entrées d'index", async () => {
+    const log = await sGet("state:eventlog", []);
+    // 3 entrées dans l'index (f1, f2, f3) + 1 conversation, mais `f3` n'a
+    // jamais eu de blob : 2 fichiers + 1 chat = 3 suppressions réelles.
+    expect(log[0].details.blobs, "un journal qui exagère ne se croit plus").toBe(3);
   });
 });
