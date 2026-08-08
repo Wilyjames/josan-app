@@ -11,9 +11,12 @@
 - **Librairies** : jspdf + jspdf-autotable (PDF), exceljs/xlsx (Excel), qrcode (QR),
   tesseract.js (OCR, import dynamique), @supabase/supabase-js (auth + tables dormantes),
   @azure/msal-browser (import SharePoint), @electric-sql/pglite (tests SQL en dev).
-- **Déploiement** : DOUBLE canal — Cloudflare Workers (`npx wrangler deploy` →
-  josan-cockpit.de, canal utilisé en continu) ET Netlify (netlify.toml : production =
-  main, branch-deploys = v2-socle → staging). Build Vite → `dist`.
+- **Déploiement** : canal UNIQUE — Cloudflare Workers.
+  `npm run build && npx wrangler deploy` publie `dist` en static assets sur
+  josan-cockpit.de + www (SPA fallback, `wrangler.jsonc`). Les `VITE_*` sont
+  **cuites dans le build** depuis le `.env` local : il n'y a aucune variable
+  d'environnement au runtime, et donc aucun contexte de déploiement.
+  *Netlify a été abandonné le 08.08.2026 — `netlify.toml` supprimé.*
 
 ## 2. Structure du frontend
 - `src/legacy/App.jsx` (~5 500 lignes) : coquille historique — login, routing par
@@ -42,7 +45,7 @@
 ## 4. Base de données
 - Production actuelle : le KV ci-dessus (46 clés `state:*` + `plan:index`/`plan:week:*`
   + `file:*`/`foto:*` + `backup:*` + `chat:konv:*` + `geo:*`).
-- Supabase (Postgres) : configuré (`src/supabase.js`, env Netlify par contexte),
+- Supabase (Postgres) : configuré (`src/supabase.js`, `VITE_*` cuites au build),
   utilisé pour l'AUTHENTIFICATION ; les tables métier existent en migrations mais
   la lecture est revenue au KV (rollback du 24.07, `backendFlag.js` purge le drapeau).
 
@@ -123,7 +126,6 @@ Les 23 modules listés au point 2 — inventaire fonctionnel au § « Fonctionna
 - Trace : eventlog universel (lib/verlauf) + audits par domaine (material.audit,
   baustelle_delete_audit…) — complémentaires, pas contradictoires ; l'unification
   totale reste un choix (les audits par domaine portent des payloads riches).
-- Deux canaux de déploiement (Cloudflare + Netlify) pour le même dist.
 
 ## Risques
 1. **Backend KV sans RLS par requête** : la sécurité fine repose sur l'app ;

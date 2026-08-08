@@ -2,7 +2,7 @@
 // L'app stocke ses données dans app_state (clé -> valeur), centralisé et partagé.
 import { createClient } from "@supabase/supabase-js";
 
-// Configuration par variables d'environnement (Netlify : par contexte de déploiement).
+// Configuration par variables d'environnement (`.env` local, cuites au `npm run build`).
 // Valeurs par défaut = clé PUBLIABLE Supabase (conçue pour être exposée côté
 // navigateur ; les données sont protégées par les règles RLS). Elles servent
 // de repli quand l'hébergeur ne fournit pas les variables d'environnement,

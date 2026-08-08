@@ -2,14 +2,24 @@
 
 *Pour Wilfrid — aucune compétence technique requise, il suffit de suivre les étapes dans l'ordre.*
 
+> **État au 08.08.2026 : le staging n'existe PAS encore.**
+> Il y a aujourd'hui **un seul projet Supabase** (`josan`) et **un seul Worker
+> Cloudflare** (`josan-app` → josan-cockpit.de). Tout ce que je déploie part
+> donc directement en production. Ce document décrit ce qu'il faudrait faire
+> pour changer cela.
+>
+> *La première version de ce guide passait par un branch-deploy Netlify. Netlify
+> a été abandonné : l'hébergement est Cloudflare Workers, et `netlify.toml` a
+> été supprimé le 08.08.2026.*
+
 ## Pourquoi un staging ?
 
-La refonte v2 (branche `v2-socle`) ne doit **jamais** toucher aux données réelles de l'équipe tant qu'elle n'est pas validée. On crée donc :
+La refonte v2 (branche `v2-socle`) ne doit **jamais** toucher aux données réelles de l'équipe tant qu'elle n'est pas validée. Il faudrait donc :
 
 1. un **second projet Supabase** (la « base de données de test »), vide au départ ;
-2. un **branch deploy Netlify** : chaque mise à jour de la branche `v2-socle` publie automatiquement une version de test de l'app, branchée sur cette base de test.
+2. un **second Worker Cloudflare**, publié à une adresse de test, construit avec les identifiants de cette base de test.
 
-La production (branche `main`, base Supabase actuelle) reste strictement inchangée.
+La production (josan-cockpit.de, base Supabase actuelle) resterait strictement inchangée.
 
 ---
 
@@ -26,64 +36,58 @@ La production (branche `main`, base Supabase actuelle) reste strictement inchang
    - **Project URL** — une adresse du type `https://xxxxxxxx.supabase.co` ;
    - **anon / publishable key** — une clé publique (elle est faite pour être visible dans le navigateur, ce n'est pas un secret).
 
-> ⚠️ Sur cette même page il existe aussi une clé **service_role** : celle-là est **secrète**. Ne la colle **jamais** dans le chat ni dans Netlify côté site — elle ne servira que plus tard, pour les scripts de migration, et sera manipulée autrement.
+> ⚠️ Sur cette même page il existe aussi une clé **service_role** : celle-là est **secrète**. Ne la colle **jamais** dans le chat — elle ne servira que plus tard, pour les scripts de migration, et sera manipulée autrement.
 
-*Note : la base de staging est vide pour l'instant, c'est normal. Un jeu de données de démonstration (seed SQL) sera fourni en phase P1 pour la remplir.*
+*Note : la base de staging est vide pour l'instant, c'est normal. Un jeu de données de démonstration (seed SQL) sera fourni pour la remplir.*
 
-## Étape 2 — Activer le branch deploy de `v2-socle` dans Netlify
+## Étape 2 — Le second Worker Cloudflare (côté technique, je m'en charge)
 
-1. Va sur https://app.netlify.com et ouvre le site Josan.
-2. Menu **Site configuration → Build & deploy → Branches and deploy contexts** (parfois nommé « Continuous deployment → Branches »).
-3. Clique sur **« Edit settings »** et, sous **Branch deploys**, choisis :
-   - soit **« All »** (toutes les branches),
-   - soit **« Let me add individual branches »** et ajoute `v2-socle`.
-4. Enregistre.
+Contrairement à Netlify, **Cloudflare Workers ne connaît pas de « contextes de
+déploiement »** : les variables `VITE_*` sont **cuites dans le build** au moment
+du `npm run build`, à partir du fichier `.env` local. Il n'y a donc rien à
+configurer dans un dashboard — l'environnement se choisit au moment où l'on
+compile.
 
-À partir de là, chaque mise à jour de la branche `v2-socle` sera publiée automatiquement à l'adresse :
+Concrètement, il faudra :
 
+1. un second fichier de configuration (`wrangler.staging.jsonc`) : même contenu que
+   `wrangler.jsonc`, mais avec un **autre `name`** (p. ex. `josan-app-staging`),
+   **sans `routes`** et avec `workers_dev: true` — l'app de test vit alors sur une
+   adresse `…workers.dev`, sans toucher au domaine josan-cockpit.de ;
+2. un second fichier d'environnement (`.env.staging`) contenant l'URL et la clé
+   du projet Supabase créé à l'étape 1 ;
+3. deux commandes distinctes :
+
+```bash
+npm run build && npx wrangler deploy
 ```
-https://v2-socle--NOM-DU-SITE.netlify.app
-```
 
-(remplace `NOM-DU-SITE` par le nom du site tel qu'il apparaît dans Netlify). La production, elle, continue de se mettre à jour uniquement depuis `main`.
+pour la **production** (josan-cockpit.de), et la variante staging qui compile
+avec `.env.staging` et publie avec `wrangler.staging.jsonc`.
 
-## Étape 3 — Renseigner les variables d'environnement dans Netlify
+> **Le piège à connaître** : puisque les identifiants sont cuits dans le build,
+> compiler avec le mauvais `.env` envoie la production sur la base de test — ou
+> l'inverse. C'est la seule chose à vérifier avant chaque déploiement.
 
-C'est ici qu'on dit à chaque version de l'app quelle base de données utiliser.
-
-1. Toujours dans Netlify : **Site configuration → Environment variables**.
-2. Clique sur **« Add a variable »** → **« Add a single variable »**.
-3. Crée la variable **`VITE_SUPABASE_URL`** :
-   - choisis l'option **« Different value for each deploy context »** ;
-   - **Production** : l'URL du projet Supabase **actuel** (celui de production) ;
-   - **Branch deploys** : l'URL du nouveau projet **staging** (étape 1.5) ;
-   - **Deploy previews** : la même URL que Branch deploys (staging).
-4. Recommence avec la variable **`VITE_SUPABASE_KEY`** :
-   - **Production** : la clé anon/publishable du projet de production ;
-   - **Branch deploys** et **Deploy previews** : la clé anon/publishable du projet **staging**.
-5. Enregistre. Au prochain déploiement, chaque contexte utilisera la bonne base.
-
-> Où trouver l'URL et la clé du projet de **production** ? Même endroit que pour le staging : dashboard Supabase → projet actuel → Settings → API.
-
-> Filet de sécurité : si une variable manque, l'app retombe automatiquement sur la base de production actuelle (comportement d'aujourd'hui) et affiche un simple avertissement dans la console du navigateur. Rien ne casse.
-
-## Étape 4 — Ce que tu me transmets ensuite
+## Étape 3 — Ce que tu me transmets
 
 Dans le chat, envoie-moi simplement :
 
 - l'**URL du projet Supabase staging** (`https://xxxxxxxx.supabase.co`) ;
-- la **clé anon / publishable** du staging (clé publique, sans danger) ;
-- l'**adresse du branch deploy** Netlify une fois le premier déploiement passé.
+- la **clé anon / publishable** du staging (clé publique, sans danger).
 
 **Ne m'envoie jamais la clé `service_role` en clair dans le chat.** Si un script en a besoin plus tard, on la mettra directement dans un fichier local ou dans un coffre, jamais dans la conversation.
 
-## Comment ça fonctionne au quotidien
+## Comment ça fonctionnerait au quotidien
 
-- Je pousse du code sur `v2-socle` → Netlify reconstruit et publie automatiquement la version de test sur son adresse `v2-socle--…netlify.app`, branchée sur la base **staging**.
-- Tu testes tranquillement sur cette adresse : aucune action là-bas ne touche les vraies données.
-- Quand une phase est validée, on fusionne dans `main` → la production se met à jour, toujours branchée sur la base de production.
+- Je pousse du code sur `v2-socle`, puis je publie **le Worker de staging** → la version de test se met à jour sur son adresse `…workers.dev`, branchée sur la base **staging**.
+- Tu testes tranquillement là-bas : aucune action ne touche les vraies données.
+- Quand une phase est validée, je publie **le Worker de production** → josan-cockpit.de se met à jour, toujours branché sur la base de production.
 
-## À venir (phase P1)
+> Tant que l'étape 1 n'est pas faite, ce cycle n'existe pas : chaque
+> `npx wrangler deploy` va directement en production.
+
+## À venir
 
 - **Seed de démonstration SQL** : un script remplira la base staging avec des données réalistes et pseudonymisées pour la recette de chaque phase.
-- Migrations SQL versionnées : la structure de la base staging sera créée et mise à jour par des fichiers de migration, jamais à la main.
+- Migrations SQL versionnées : la structure de la base staging sera créée et mise à jour par des fichiers de migration, jamais à la main. Les fichiers existent déjà dans `supabase/migrations/`.

@@ -35,7 +35,7 @@ supabase secrets set \
   PUSH_DISPATCH_SECRET="$(openssl rand -hex 32)"
 ```
 
-Côté Netlify (env par contexte de déploiement) :
+Côté app (`.env` local, cuit au `npm run build`) :
 
 ```
 VITE_VAPID_PUBLIC_KEY = BPz…   (la même clé publique)

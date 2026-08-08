@@ -18,8 +18,9 @@ But : brancher la vraie base Supabase pour que l'app v2 soit « online » avec d
 3. Garde la **service_role key** pour toi (secrète).
 
 ### 2. Variables d'environnement — HÉBERGEMENT = Cloudflare Workers (wrangler)
-⚠️ Pas Netlify (netlify.toml obsolète). Les `VITE_*` sont **cuites au moment du `npm run build`** (pas de dashboard runtime).
-- Le fichier **`.env` local** (déjà rempli avec `VITE_SUPABASE_URL` + `VITE_SUPABASE_KEY` du staging) suffit : `npm run build` les embarque dans `./dist`, puis `npx wrangler deploy` publie.
+⚠️ Canal unique — Netlify a été abandonné et `netlify.toml` supprimé (08.08.2026). Les `VITE_*` sont **cuites au moment du `npm run build`** (pas de dashboard runtime).
+- Le fichier **`.env` local** (`VITE_SUPABASE_URL` + `VITE_SUPABASE_KEY`) suffit : `npm run build` les embarque dans `./dist`, puis `npx wrangler deploy` publie.
+- ⚠️ Il n'existe **qu'un seul projet Supabase** (`josan`) : ce `.env` est donc celui de la **production**. Le staging décrit dans `docs/STAGING.md` n'a jamais été créé.
 - Ajouter au `.env` avant le build de prod : `VITE_VAPID_PUBLIC_KEY` (push), et optionnel SharePoint (`VITE_MS_CLIENT_ID`, `VITE_MS_TENANT_ID`, `VITE_SHAREPOINT_FILE_URL`).
 - Déploiement : `npx wrangler login` (toi, navigateur) puis `npm run build && npx wrangler deploy`.
 
@@ -49,7 +50,7 @@ supabase secrets set VAPID_PUBLIC_KEY=... VAPID_PRIVATE_KEY=... VAPID_SUBJECT=ma
 supabase functions deploy push-dispatch
 supabase functions deploy admin-accounts
 ```
-Mettre la clé **publique** VAPID aussi dans `VITE_VAPID_PUBLIC_KEY` (Netlify).
+Mettre la clé **publique** VAPID aussi dans `VITE_VAPID_PUBLIC_KEY` (`.env` local — cuite au build).
 
 ### 6. Realtime & cron
 - Realtime : activer Broadcast privé (Realtime → Policies). Les topics sont `plan:{jahr}-{kw}`, `chat:{id}`, `user:{id}`, etc.
