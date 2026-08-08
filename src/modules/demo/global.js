@@ -103,7 +103,7 @@ export async function globalDemoDeaktivieren(akteur, rolle) {
 //  · VIDER    : les saisies d'exploitation et protocoles de test
 //  · MIXTE    : garder la config DANS le magasin, vider ses opérations
 // ============================================================
-const KOMPLETT_LEEREN = [
+export const KOMPLETT_LEEREN = [
   "state:conf", "state:conf2", "state:warueck", "state:erinner", "state:wa",
   "state:ln", "state:ist", "state:anwesen", "state:psaq", "state:hinweise",
   "state:msgs", "state:dispomsgs", "state:antraege", "state:lohn",
@@ -123,16 +123,57 @@ const KOMPLETT_LEEREN = [
   "state:dateien_status", "state:datencenter", "state:notation",
   "state:lnklaerung", "state:buero", "state:nachweis",
   "state:fahrgemeinschaft", "state:baustelle_delete_audit",
+  // ============================================================
+  //  EXTENSION 08.08 — « efface tout les données de test dans tous les
+  //  modules ». L'audit de la veille avait confronté la portée du reset aux
+  //  60 clés RÉELLES de la production : neuf magasins y survivaient, dont
+  //  cinq qui ne sont pas de la référence mais de l'ACTIVITÉ. On repartait
+  //  d'usine avec les projets, les avances, les clarifications de paie et
+  //  les disponibilités de la recette encore en place.
+  //
+  //  S'y ajoutent ici les clés SŒURS des modules récents (Unterkunft,
+  //  Fahrgemeinschaft, Statistik, LN, Abschluss) : elles n'existent pas
+  //  encore en production, mais le jour où ces modules serviront, le reset
+  //  les aurait oubliées exactement de la même façon. On ferme le défaut
+  //  avant qu'il ne se produise, pas après.
+  //
+  //  RÈGLE DE PARTAGE, la même partout : ce qui se PARAMÈTRE reste
+  //  (`*_regeln`, `*konfig`, `kundenkataloge`, `dispoprofiles`, `qualis`,
+  //  `lohnkonfig`), ce qui se SAISIT part.
+  // ============================================================
+  "state:projekte", "state:nachtraege",          // les catalogues clients RESTENT
+  "state:sonstige_antraege", "state:lohnklaerung", "state:verf",
+  "state:lnanfragen", "state:monatsabschluss", "state:bueroabschluss",
+  "state:unterkunft_zuordnungen", "state:unterkunft_vertraege",
+  "state:unterkunft_zahlungen",                  // `unterkunft_regeln` RESTE
+  "state:fahrgemeinschaft_vorschlaege", "state:fahrgemeinschaften",
+  "state:fahrgemeinschaft_probleme",             // `fahrgemeinschaft_regeln` RESTE
+  "state:statistik_entscheidungen",              // `statistik_wirtschaftregeln` RESTE
+  "state:fileindex",                             // les blobs file: partent avec (§2bis)
 ];
-const LEER_WERT = (k) => (["state:msgs", "state:dispomsgs", "state:antraege", "state:lohn",
+
+// Les magasins qui sont des TABLEAUX. Rendre `{}` à un lecteur qui fait
+// `.filter` ne donne pas « aucune donnée » mais un écran blanc : la forme
+// vide de chaque magasin est celle que son repository lit par défaut.
+const LEER_LISTE = new Set([
+  "state:msgs", "state:dispomsgs", "state:antraege", "state:lohn",
   "state:brett", "state:showroom", "state:notifv2", "state:eventlog",
   "state:eventlog_archiv",
   "state:planungsfaelle", "state:warueck", "state:buero", "state:chatindex",
-  "state:lnklaerung", "state:baustelle_delete_audit"].includes(k) ? []
+  "state:lnklaerung", "state:baustelle_delete_audit",
+  "state:projekte", "state:nachtraege", "state:lohnklaerung",
+  "state:lnanfragen", "state:fileindex",
+]);
+// Et ceux dont la forme vide n'est ni `[]` ni `{}`.
+const LEER_FORM = {
   // `state:anschlaege` n'est ni un tableau ni un objet nu : le repository le
   // lit avec le défaut `{ items: [] }`. Le vider en `{}` lui rendrait un
   // `items` undefined — une forme que personne n'attend.
-  : (k === "state:anschlaege" ? { items: [] } : {}));
+  "state:anschlaege": { items: [] },
+  "state:sonstige_antraege": { antraege: [], checkins: [] },
+};
+const LEER_WERT = (k) => (LEER_FORM[k] ? JSON.parse(JSON.stringify(LEER_FORM[k]))
+  : LEER_LISTE.has(k) ? [] : {});
 
 /** LA SORTIE D'USINE. Sauvegarde complète d'abord (réversible), puis le
  *  grand ménage — la configuration reste. Master seul, en monde RÉEL
@@ -146,6 +187,24 @@ export async function werksReset(akteur, rolle) {
   const backup = await sammleBackup();
   await sSet(WERKSRESET_BACKUP_KEY, backup);
 
+  // 2bis) LES PIÈCES JOINTES ET LES CONVERSATIONS — avant de vider les index.
+  //  Il n'existe pas d'API de listage de clés : `state:chatindex` et
+  //  `state:fileindex` sont le SEUL chemin vers les blobs `chat:konv:*` et
+  //  `file:*`. Les vider d'abord (comme le faisait `state:chatindex`) rendait
+  //  les blobs inatteignables sans les effacer : les photos de chantier, les
+  //  Tankbelege et les pièces jointes LN de la recette restaient en base,
+  //  invisibles, à jamais. Ils sont dans la sauvegarde faite juste au-dessus
+  //  (backup.js:123-130) — l'acte reste réversible.
+  //  Les `foto:` des Mitarbeiter, eux, sont de la donnée de référence : ils
+  //  suivent leur fiche et RESTENT.
+  let geloeschteBlobs = 0;
+  for (const konvId of (await sGet("state:chatindex", [])) || []) {
+    await sSet("chat:konv:" + konvId, null); geloeschteBlobs++;
+  }
+  for (const fileId of (await sGet("state:fileindex", [])) || []) {
+    await sSet("file:" + fileId, null); geloeschteBlobs++;
+  }
+
   // 2) Les magasins d'exploitation : vidés.
   for (const k of KOMPLETT_LEEREN) await sSet(k, LEER_WERT(k));
 
@@ -157,8 +216,21 @@ export async function werksReset(akteur, rolle) {
   await sSet("state:fuhrpark", { ...fuhrpark, ereignisse: [], kfzKosten: [],
     zuordnungen: [] });                                           // les véhicules RESTENT
   const verwaltung = await sGet("state:verwaltung", {});
+  // Le DROIT à congé se paramètre (anspruch, uebertrag) : il reste. Ce qui a
+  // été CONSOMMÉ pendant la recette part — `state:antraege` vient d'être vidé,
+  // et `gebuchteAntraege` pointe précisément sur ces Anträge disparus. Garder
+  // `genommen` laisserait chaque salarié amputé de jours qu'il n'a pas pris,
+  // sans qu'aucun Antrag ne puisse plus expliquer le chiffre.
+  const urlaubKonto = {};
+  for (const [maId, k] of Object.entries(verwaltung.urlaubKonto || {}))
+    urlaubKonto[maId] = (k && typeof k === "object" && !Array.isArray(k))
+      ? { ...k, genommen: 0, gebuchteAntraege: {} }
+      : k;   // forme inattendue (ancien format) : on n'y touche pas
   await sSet("state:verwaltung", { ...verwaltung, kostenPositionen: [],
-    schulungen: [], medizinischZugriffe: [] });                   // Dokumente/Typen/Urlaubskonten RESTENT
+    schulungen: [], medizinischZugriffe: [],
+    psaBestellungen: [],      // les commandes PSA de test — le CATALOGUE psaArtikel RESTE
+    urlaubFreigaben: {},      // clés = antragId, tous supprimés ci-dessus
+    urlaubKonto });                                               // Dokumente/Typen/Anspruch RESTENT
   const statistik = await sGet("state:statistik", {});
   await sSet("state:statistik", { ...statistik, eigeneKosten: [], zuordnungen: {} }); // le Kostenmodell RESTE
   const fuelreq = await sGet("state:fuelreq", {});
@@ -178,7 +250,8 @@ export async function werksReset(akteur, rolle) {
 
   // 5) L'acte fondateur du nouveau journal — la seule entrée qui reste.
   await logEreignis({ domaene: "system", aktion: "werksreset", akteur,
-    details: { backup: WERKSRESET_BACKUP_KEY, bereiche: KOMPLETT_LEEREN.length + 8 } });
+    details: { backup: WERKSRESET_BACKUP_KEY, bereiche: KOMPLETT_LEEREN.length + 8,
+      blobs: geloeschteBlobs } });
   try { queryClient.invalidateQueries(); } catch { /* hors app */ }
   return { backup: WERKSRESET_BACKUP_KEY };
 }
