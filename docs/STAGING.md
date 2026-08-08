@@ -87,10 +87,24 @@ En production il n'existe pas du tout : la branche est eliminee au build
 créer ce que vous voulez : personne ne s'en sert pour de vrai. Un jeu de
 démonstration réaliste et pseudonymisé pourra la remplir plus tard.
 
-**Les comptes ne sont pas partagés.** Votre e-mail et votre mot de passe de
-production n'ouvrent pas le staging — les deux bases ont leurs propres
-utilisateurs. Il faudra créer un compte de test là-bas quand vous voudrez y
-entrer.
+**Les 13 comptes de production existent aussi ici** (08.08.2026), avec leur
+profil exact : meme role, meme sous-role, memes droles[], meme rattachement
+Mitarbeiter. Ils ont ete recrees avec le MEME identifiant, pour que les deux
+mondes restent comparables.
+
+Les mots de passe sont volontairement simples — `josan001`, `josan002`… — et
+listés dans `.env.staging.users` (ignoré par git). C'est un bac à sable sans
+une seule donnée réelle : un mot de passe qu'on ne peut pas taper de tête ne
+sert à personne pour essayer.
+
+**Ils n'ouvrent QUE le staging.** Vérifié le jour même : `josan001` est
+accepté sur la base de test et REFUSÉ en production (« Invalid login
+credentials »). Les mots de passe de production sont inchangés — ils ne sont
+d'ailleurs pas lisibles, Supabase n'en garde que l'empreinte.
+
+Pour regénérer la liste (nouveaux comptes en production, ou mots de passe à
+remettre) : `node scripts/staging-konten.mjs` — rejouable, il met à jour au
+lieu de dupliquer.
 
 **Le CLI Supabase est relié au STAGING**, volontairement : si une commande de
 base de données part par erreur, elle atterrit sur le test, jamais sur vos
