@@ -20,7 +20,7 @@ import { verschwendung, doppelBelegungen, zahlungsStand, unterkunftImpakt,
   auslastungsScore, AUSLASTUNG_WORT, unterkunftZusammenlegung,
   kuendigungsEmpfehlung,
   // §13 — l occupation en pourcentage (inventaire 08.08 : jamais appelee).
-  sollIstLeerstand } from "../logic.js";
+  sollIstLeerstand, kostenProNacht } from "../logic.js";
 
 const heute = () => new Date().toISOString().slice(0, 10);
 
@@ -44,16 +44,23 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
 
   // §13 — le mois en cours : Soll total et Leerstand VISIBLE.
   const kosten = useMemo(() => {
-    let soll = 0, leerstand = 0;
+    let soll = 0, leerstand = 0, naechte = 0;
     for (const u of unterkuenfte) {
       const s = unterkunftStatus(u, zuordnungen, tag);
       if (s === "Beendet") continue;
       const t = aufteilungJeBaustelle({ unterkunft: u, zuordnungen, monat, vertraege });
-      soll += t.betragMonat; leerstand += t.leerstand.betrag;
+      soll += t.betragMonat; leerstand += t.leerstand.betrag; naechte += t.naechtePlaetze || 0;
     }
     const r2 = (x) => Math.round(x * 100) / 100;
-    return { soll: r2(soll), leerstand: r2(leerstand) };
+    return { soll: r2(soll), leerstand: r2(leerstand), naechte };
   }, [unterkuenfte, zuordnungen, vertraege, monat, tag]);
+
+  // §13 — « Kosten pro Mitarbeiter und Nacht ». `kostenProNacht` existait et
+  // n'était appelée par personne (inventaire 08.08) : elle n'avait aucune
+  // source pour les nuits. Le dénominateur vient maintenant du MÊME calcul
+  // que les montants (`naechtePlaetze`), jamais d'un second comptage.
+  const proNacht = useMemo(() => kostenProNacht(kosten.soll, kosten.naechte),
+    [kosten.soll, kosten.naechte]);
 
   // §13 DU CONCEPT, l'exemple mot pour mot : « Monatskosten 3000 · Kapazität
   // 10 · untergebracht 6 → 60 % / 40 % ». `sollIstLeerstand` calculait cela
@@ -166,7 +173,12 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
           )}</div>
         <div className="kpi"><div className="ka" style={{ background: "#3C6598" }} />
           <div className="kpi-row"><span className="lbl">{tt("Miete gesamt / Monat")}</span></div>
-          <b style={{ fontSize: "var(--fs-3xl)" }}>{euro(kosten.soll)}</b></div>
+          <b style={{ fontSize: "var(--fs-3xl)" }}>{euro(kosten.soll)}</b>
+          {/* §13 — le loyer ramené à la nuit réellement occupée. Le
+              dénominateur vient du MÊME calcul que le montant ci-dessus. */}
+          {proNacht != null && (
+            <span className="fns">{euro(proNacht)} {tt("pro Mitarbeiter und Nacht")}</span>
+          )}</div>
         <div className="kpi"><div className="ka" style={{ background: kosten.leerstand > 0 ? "#A2332F" : "#3E7A4C" }} />
           <div className="kpi-row"><span className="lbl">{tt("Leerstand (bezahlt, unbewohnt)")}</span></div>
           <b style={{ fontSize: "var(--fs-3xl)", color: kosten.leerstand > 0 ? "#A2332F" : undefined }}>{euro(kosten.leerstand)}</b></div>

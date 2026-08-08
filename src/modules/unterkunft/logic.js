@@ -482,7 +482,7 @@ export function aufteilungJeBaustelle({ unterkunft, zuordnungen = [], monat, kos
   const aktive = (zuordnungen || []).filter((z) => z && z.unterkunftId === uid_ && !z.beendet
     && naechteImMonat(z.von, z.bis, monat) > 0);
   if (!aktive.length)
-    return { betragMonat: R2(betragMonat), teile: [],
+    return { betragMonat: R2(betragMonat), teile: [], naechtePlaetze: 0,
       leerstand: { anteil: 1, betrag: R2(betragMonat) } };
   const koepfeVon = (z) => Math.max(+z.tatsaechlich || 0, 0) || Math.max(+z.geplant || 0, 0);
   const gewicht = (z) => {
@@ -521,7 +521,11 @@ export function aufteilungJeBaustelle({ unterkunft, zuordnungen = [], monat, kos
     const gross = teile.reduce((a, b) => (b.betrag > a.betrag ? b : a));
     gross.betrag = R2(gross.betrag + restCent / 100);
   }
-  return { betragMonat: R2(betragMonat), teile,
+  // `naechtePlaetze` sort d'ici (08.08) : les nuits-places du mois étaient
+  // calculées puis jetées, et `kostenProNacht` — « Kosten pro Mitarbeiter und
+  // Nacht », §13 — n'avait aucune source pour le dénominateur. La recalculer
+  // ailleurs aurait fait un second compte des nuits ; on rend celui-ci.
+  return { betragMonat: R2(betragMonat), teile, naechtePlaetze,
     leerstand: { anteil: R2((1 - quote) * 100) / 100, betrag: R2(betragMonat - nutzbar) } };
 }
 

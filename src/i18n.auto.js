@@ -1,6 +1,7 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "pro Mitarbeiter und Nacht": "par collaborateur et par nuit",
     "genutzt": "occupé",
     "leer (heute)": "vide (aujourd'hui)",
     "Ruhezeit unter 11 h zwischen zwei Schichten": "Repos de moins de 11 h entre deux vacations",
@@ -3820,6 +3821,7 @@ export default {
     "Abschnitt(e) verworfen — km-Stand prüfen": "intervalle(s) écarté(s) — vérifier le compteur"
   },
   "en": {
+    "pro Mitarbeiter und Nacht": "per employee and night",
     "genutzt": "in use",
     "leer (heute)": "empty (today)",
     "Ruhezeit unter 11 h zwischen zwei Schichten": "Less than 11 h rest between two shifts",
@@ -7639,6 +7641,7 @@ export default {
     "Abschnitt(e) verworfen — km-Stand prüfen": "interval(s) discarded — check odometer"
   },
   "tr": {
+    "pro Mitarbeiter und Nacht": "çalışan ve gece başına",
     "genutzt": "kullanılıyor",
     "leer (heute)": "boş (bugün)",
     "Ruhezeit unter 11 h zwischen zwei Schichten": "İki vardiya arasında 11 saatten az dinlenme",
@@ -11458,6 +11461,7 @@ export default {
     "Abschnitt(e) verworfen — km-Stand prüfen": "aralık iptal edildi — km sayacını kontrol edin"
   },
   "pl": {
+    "pro Mitarbeiter und Nacht": "na pracownika i noc",
     "genutzt": "wykorzystane",
     "leer (heute)": "puste (dziś)",
     "Ruhezeit unter 11 h zwischen zwei Schichten": "Mniej niż 11 h odpoczynku między zmianami",
@@ -15277,6 +15281,7 @@ export default {
     "Abschnitt(e) verworfen — km-Stand prüfen": "odcinek(i) odrzucony(e) — sprawdź licznik"
   },
   "ro": {
+    "pro Mitarbeiter und Nacht": "pe angajat și noapte",
     "genutzt": "ocupat",
     "leer (heute)": "gol (azi)",
     "Ruhezeit unter 11 h zwischen zwei Schichten": "Sub 11 h de odihnă între două ture",
