@@ -1,0 +1,28 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // ============================================================
+  //  WORKER DE TEST (staging) — 08.08.2026.
+  //
+  //  Même app que la production, publiée ailleurs, pour essayer AVANT que
+  //  l'équipe le voie. Trois différences avec wrangler.jsonc, et trois
+  //  seulement :
+  //    · un autre `name` → un autre Worker, jamais celui en service ;
+  //    · AUCUN `routes` → il ne touche pas josan-cockpit.de ;
+  //    · `workers_dev: true` → il vit sur une adresse *.workers.dev.
+  //
+  //  LA BASE DE DONNÉES NE SE CHOISIT PAS ICI. Chez Cloudflare, les
+  //  identifiants Supabase sont CUITS dans le build : c'est le fichier
+  //  `.env.staging` qui décide, au moment du `npm run build:staging`.
+  //  `npm run deploy:staging` vérifie le résultat avant de publier
+  //  (scripts/deploy-guard.mjs) — il refuse d'envoyer un build de
+  //  production sur le staging, et l'inverse.
+  // ============================================================
+  "name": "josan-app-staging",
+  "compatibility_date": "2026-07-19",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}

@@ -17,6 +17,10 @@
   **cuites dans le build** depuis le `.env` local : il n'y a aucune variable
   d'environnement au runtime, et donc aucun contexte de déploiement.
   *Netlify a été abandonné le 08.08.2026 — `netlify.toml` supprimé.*
+  **STAGING (08.08.2026)** : second Worker `josan-app-staging` +
+  second projet Supabase `josan-staging`. `npm run deploy:staging` /
+  `npm run deploy` ; `scripts/deploy-guard.mjs` inspecte le build COMPILÉ et
+  refuse de publier une version sur le mauvais environnement. Voir docs/STAGING.md.
 
 ## 2. Structure du frontend
 - `src/legacy/App.jsx` (~5 500 lignes) : coquille historique — login, routing par
