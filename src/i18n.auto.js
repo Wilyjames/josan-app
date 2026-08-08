@@ -1,6 +1,8 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Unterkunft dieser Baustelle mit freiem Platz": "Hébergement de ce chantier avec une place libre",
+    "kommend": "à venir",
     "Stellungnahme offen": "Prise de position ouverte",
     "Betroffen": "Concerné",
     "benannt heißt nicht schuldig": "être nommé ne veut pas dire fautif",
@@ -3824,6 +3826,8 @@ export default {
     "Abschnitt(e) verworfen — km-Stand prüfen": "intervalle(s) écarté(s) — vérifier le compteur"
   },
   "en": {
+    "Unterkunft dieser Baustelle mit freiem Platz": "This site's accommodation with a free place",
+    "kommend": "upcoming",
     "Stellungnahme offen": "Statement pending",
     "Betroffen": "Concerned",
     "benannt heißt nicht schuldig": "named does not mean at fault",
@@ -7647,6 +7651,8 @@ export default {
     "Abschnitt(e) verworfen — km-Stand prüfen": "interval(s) discarded — check odometer"
   },
   "tr": {
+    "Unterkunft dieser Baustelle mit freiem Platz": "Bu şantiyenin boş yeri olan konaklaması",
+    "kommend": "yaklaşan",
     "Stellungnahme offen": "Görüş bekliyor",
     "Betroffen": "İlgili",
     "benannt heißt nicht schuldig": "adı geçmek suçlu olmak değildir",
@@ -11470,6 +11476,8 @@ export default {
     "Abschnitt(e) verworfen — km-Stand prüfen": "aralık iptal edildi — km sayacını kontrol edin"
   },
   "pl": {
+    "Unterkunft dieser Baustelle mit freiem Platz": "Zakwaterowanie tej budowy z wolnym miejscem",
+    "kommend": "nadchodzące",
     "Stellungnahme offen": "Stanowisko otwarte",
     "Betroffen": "Dotyczy",
     "benannt heißt nicht schuldig": "wymieniony nie znaczy winny",
@@ -15293,6 +15301,8 @@ export default {
     "Abschnitt(e) verworfen — km-Stand prüfen": "odcinek(i) odrzucony(e) — sprawdź licznik"
   },
   "ro": {
+    "Unterkunft dieser Baustelle mit freiem Platz": "Cazarea acestui șantier cu un loc liber",
+    "kommend": "viitoare",
     "Stellungnahme offen": "Punct de vedere deschis",
     "Betroffen": "Vizat",
     "benannt heißt nicht schuldig": "a fi numit nu înseamnă vinovat",

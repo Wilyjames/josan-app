@@ -152,14 +152,24 @@ export function doppelBelegungen(unterkuenfte, datum = new Date()) {
 }
 
 /** L'Unterkunft du CHANTIER qui a encore une place ce jour-là — pour
- *  suggérer l'einquartierung depuis la table. */
-export function unterkunftFuerBaustelle(unterkuenfte, baustelle, datum) {
+ *  suggérer l'einquartierung depuis la table.
+ *
+ *  CORRECTION 08.08 (avant de la brancher) : elle comptait les têtes avec
+ *  `belegungAm`, c'est-à-dire l'ANCIEN modèle seul. C'est exactement le
+ *  défaut de l'audit G05 — une maison pleine de Zuordnungen paraissait
+ *  libre. `koepfeAm` est la source unique depuis : elle lit les Zuordnungen
+ *  quand il y en a, les belegungen sinon. Le paramètre est optionnel, donc
+ *  les appelants d'hier gardent exactement leur comportement.
+ *
+ *  Le CONTRAT NE CHANGE PAS : elle rend l'Unterkunft elle-même (un test lit
+ *  `.id` dessus). Seul le comptage est corrigé. */
+export function unterkunftFuerBaustelle(unterkuenfte, baustelle, datum, zuordnungen = null) {
   const ziel = clean(baustelle).toLowerCase();
   if (!ziel) return null;
   for (const u of unterkuenfte || []) {
     if (clean(u.baustelle).toLowerCase() !== ziel) continue;
-    const frei = (+u.plaetze || 0) - belegungAm(u, datum).length;
-    if (frei > 0 || !+u.plaetze) return u;
+    const plaetze = +u.plaetze || 0;
+    if (!plaetze || plaetze - koepfeAm(u, datum, zuordnungen) > 0) return u;
   }
   return null;
 }

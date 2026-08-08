@@ -54,6 +54,7 @@ import { FuhrparkWaechter, FahrzeugProtokollSheet, useFuhrpark, fuehrerscheinSta
 import { seedeDemoVerwaltung, useVerwaltung, maPlanbar, nichtPlanbar, funktionenVon, PRUEF_LABEL } from "../modules/verwaltung/index.js";
 // Cahier §9 (Bloc 3) : les deux modules qui n'existaient pas.
 import { unterkunftRepository, UNTERKUNFT_QK, maUnterkunftAm, maHausStatus,
+  unterkunftFuerBaustelle,
   unterkunftRegelnRepository, unterkunftProblemMelden, REGELN_STANDARD,
   unterkunftZuordnungRepository, kapazitaetsBilanz } from "../modules/unterkunft/index.js";
 import { fahrgemeinschaftenRepository, fgProblemRepository, fgVorschlagRepository, maFgStatusAm, kraftstoffKonflikte } from "../modules/fahrgemeinschaft/index.js";
@@ -2211,6 +2212,16 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
           return<span className="wchip" style={{background:C.lineSoft,color:"#B06A22"}}
             title={noms.length?`${tt("Betroffen")}: ${noms.join(", ")} — ${tt("benannt heißt nicht schuldig")}`:tt("Stellungnahme offen")}>
             ✍ {tt("Stellungnahme offen")}{noms.length?` (${noms.length})`:""}</span>;})()}
+        {/* §14 — DANS QUELLE MAISON loger l'équipe de CE chantier. L'écran
+            savait déjà combien de places restent EN TOUT (ukFrei) ; il ne
+            disait pas laquelle. `unterkunftFuerBaustelle` répondait à cette
+            question et n'était appelée par personne (inventaire 08.08). */}
+        {(()=>{const d0=act[0];const dd0=d0!=null?dayDate(week.monday,d0):null;
+          if(!dd0)return null;
+          const u=unterkunftFuerBaustelle(unterkuenfte,title,dd0,ukZuordnungen);
+          if(!u)return null;
+          return<span className="wchip" style={{background:C.lineSoft,color:"#3C6598"}}
+            title={tt("Unterkunft dieser Baustelle mit freiem Platz")}>🏠 {u.name}</span>;})()}
         <div className="k2-hbtns">
           <button className="k2-mini" title={tt("Baustellen-Postfach — komplettes Dossier (LN, Rechnung, Tankbelege, Material, Fotos, Ereignisse)")} onClick={()=>setPostfachBi(bi)}>🗂</button>
           {!nurLesen&&<button className="k2-mini" title={tt("Duplizieren")} onClick={()=>dupB(bi)}>{I.copy}</button>}

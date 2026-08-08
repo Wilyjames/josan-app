@@ -25,7 +25,7 @@ import {
   kategorieLabel, kostenKategorieLabel, verteilungLabel, statusInfo,
   dokumenteVon, nichtPlanbar, laeuftAbListe, funktionenVon,
   dokumentPruefung, PRUEF_LABEL, istVoraussetzung,
-  schulungenAngereichert, schulungenKosten,
+  schulungenAngereichert, schulungenKosten, kommendeSchulungen,
   urlaubRest, urlaubAnspruchAnzeige, uebertragVerfaelltAm, uebertragGueltig,
   kostenSumme, kostenNachKategorie, kostenLabel, istMedizinisch,
   psaStatusInfo, psaUnterMindest, psaBestellungenSumme,
@@ -448,6 +448,12 @@ function SchulungenTab({ vw, mitarbeiter, toast }) {
   const list = useMemo(() => schulungenAngereichert(vw.schulungen, mitarbeiter, new Date()),
     [vw.schulungen, mitarbeiter]);
   const summe = schulungenKosten(vw.schulungen);
+  // §72 — combien de formations restent DEVANT nous. kommendeSchulungen()
+  // existait, testee, et n etait appelee par personne (inventaire 08.08) :
+  // l ecran montrait tout le passe et l avenir melanges, sans jamais dire
+  // ce qui arrive. Elle filtre par Mitarbeiter, on la somme sur l equipe.
+  const kommend = (mitarbeiter || []).reduce(
+    (n, m) => n + kommendeSchulungen(vw.schulungen, m.id).length, 0);
 
   const speichern = async () => {
     try {
@@ -466,6 +472,9 @@ function SchulungenTab({ vw, mitarbeiter, toast }) {
     <section className="sec">
       <div className="sec-h"><span className="sec-n">🎓</span>
         <span className="sec-t">{tt("AUSBILDUNG & SCHULUNGEN")} ({list.length})</span>
+        {/* §72 — ce qui reste DEVANT : la liste mélangeait passé et avenir. */}
+        {kommend > 0 && <span className="kf-chip blau" style={{ marginLeft: 8 }}>
+          {kommend} {tt("kommend")}</span>}
         <span className="grow" />
         {!form && <button className="btn-ghost sm no-print" style={{ margin: "0 12px" }}
           onClick={() => setForm({ mitarbeiterId: "", thema: "", von: "", bis: "", kosten: "", bezahlt: "offen", notiz: "" })}>＋ {tt("Schulung")}</button>}
