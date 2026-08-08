@@ -28,6 +28,9 @@ import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { NOTATION_KEY } from "../../notation/repository.js";
 import { stellungnahmenFuerBaustelle } from "../../notation/logic.js";
 import { ANSCHLAEGE_KEY, ANSCHLAEGE_QK } from "../../anschlaege/repository.js";
+// Bloc 8 — les messages du canal Sakra rattaches a cette Baustelle.
+import { SAKRA_KANAL_KEY, KANAL_QK } from "../../ln/kanalRepository.js";
+import { berichteFuerBaustelle } from "../../ln/kanal.js";
 import { alleAnschlaege, istGueltig } from "../../anschlaege/logic.js";
 import { lnManagementRepository } from "../../ln/managementRepository.js";
 // Wortlaut 36 (Bloc 4.6) : l'OSMOSE — les nouveaux modules rejoignent le
@@ -397,6 +400,14 @@ export default function BaustellenPostfach(props) {
     return (fgQ.data || []).filter((f) => clean(f.baustelle).toLowerCase() === ziel)
       .sort((a, b) => String(b.datum).localeCompare(String(a.datum))).slice(0, 20);
   }, [fgQ.data, kasten]);
+  // Bloc 8 — ce qui s'est DIT sur ce chantier dans le canal Sakra. La fonction
+  // existait et n'était appelée par personne (inventaire 08.08).
+  const kanalQ = useQuery({ queryKey: KANAL_QK, queryFn: () => sGet(SAKRA_KANAL_KEY, { messages: [] }) });
+  const kanalBerichte = useMemo(() => {
+    if (!kasten) return [];
+    return berichteFuerBaustelle(kanalQ.data, kasten.title)
+      .sort((a, b) => String(b.ts || "").localeCompare(String(a.ts || ""))).slice(0, 20);
+  }, [kanalQ.data, kasten]);
   const ln = useMemo(() => (week && kasten ? postfachLn(week, kasten.bi, lnState) : null), [week, kasten, lnState]);
   const kraftstoff = useMemo(() => postfachKraftstoff(fuelreq, kasten, tbZuordnung, sd && +sd.verbrauch), [fuelreq, kasten, tbZuordnung, sd]);
   const material = useMemo(() => (week && kasten ? postfachMaterial(week, kasten.bi) : []), [week, kasten]);
@@ -689,6 +700,23 @@ export default function BaustellenPostfach(props) {
                   <span className="fns">{a.von || ""}{a.ts ? " · " + dateLabel(new Date(a.ts)) : ""}</span>
                 </div>))
             : <div className="fns">{tt("Keine aktuellen Aushänge.")}</div>}
+          {/* Bloc 8 — les messages du canal Sakra RATTACHÉS à ce chantier.
+              `berichteFuerBaustelle` existait, était testée, et n'était
+              appelée par personne (inventaire 08.08) : le dossier réunissait
+              LN, factures, reçus, matériel, photos… et laissait dehors ce qui
+              s'était DIT sur ce chantier. Lecture seule, comme tout le
+              Postfach (§3.3). */}
+          {kanalBerichte.length > 0 && (
+            <div style={{ marginTop: 10 }}>
+              <div className="lbl">{tt("Aus dem Sakra-Kanal zu dieser Baustelle")}</div>
+              {kanalBerichte.map((m) => (
+                <div key={m.id} className="drow">
+                  <span className="b w150">💬 {m.vonName || tt("Kanal")}</span>
+                  <span className="grow fns">{m.text || ""}</span>
+                  <span className="fns">{m.ts ? dateLabel(new Date(m.ts)) : ""}</span>
+                </div>))}
+            </div>
+          )}
           {team.length > 0 &&
             <div style={{ marginTop: 8, display: "flex", flexWrap: "wrap", gap: 8 }}>
               {team.map((m) => {

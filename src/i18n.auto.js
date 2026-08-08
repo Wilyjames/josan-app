@@ -1,6 +1,8 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Aus dem Sakra-Kanal zu dieser Baustelle": "Du canal Sakra, à propos de ce chantier",
+    "Kanal": "Canal",
     "Unterkunft dieser Baustelle mit freiem Platz": "Hébergement de ce chantier avec une place libre",
     "kommend": "à venir",
     "Stellungnahme offen": "Prise de position ouverte",
@@ -3826,6 +3828,8 @@ export default {
     "Abschnitt(e) verworfen — km-Stand prüfen": "intervalle(s) écarté(s) — vérifier le compteur"
   },
   "en": {
+    "Aus dem Sakra-Kanal zu dieser Baustelle": "From the Sakra channel about this site",
+    "Kanal": "Channel",
     "Unterkunft dieser Baustelle mit freiem Platz": "This site's accommodation with a free place",
     "kommend": "upcoming",
     "Stellungnahme offen": "Statement pending",
@@ -7651,6 +7655,8 @@ export default {
     "Abschnitt(e) verworfen — km-Stand prüfen": "interval(s) discarded — check odometer"
   },
   "tr": {
+    "Aus dem Sakra-Kanal zu dieser Baustelle": "Bu şantiye hakkında Sakra kanalından",
+    "Kanal": "Kanal",
     "Unterkunft dieser Baustelle mit freiem Platz": "Bu şantiyenin boş yeri olan konaklaması",
     "kommend": "yaklaşan",
     "Stellungnahme offen": "Görüş bekliyor",
@@ -11476,6 +11482,8 @@ export default {
     "Abschnitt(e) verworfen — km-Stand prüfen": "aralık iptal edildi — km sayacını kontrol edin"
   },
   "pl": {
+    "Aus dem Sakra-Kanal zu dieser Baustelle": "Z kanału Sakra o tej budowie",
+    "Kanal": "Kanał",
     "Unterkunft dieser Baustelle mit freiem Platz": "Zakwaterowanie tej budowy z wolnym miejscem",
     "kommend": "nadchodzące",
     "Stellungnahme offen": "Stanowisko otwarte",
@@ -15301,6 +15309,8 @@ export default {
     "Abschnitt(e) verworfen — km-Stand prüfen": "odcinek(i) odrzucony(e) — sprawdź licznik"
   },
   "ro": {
+    "Aus dem Sakra-Kanal zu dieser Baustelle": "Din canalul Sakra despre acest șantier",
+    "Kanal": "Canal",
     "Unterkunft dieser Baustelle mit freiem Platz": "Cazarea acestui șantier cu un loc liber",
     "kommend": "viitoare",
     "Stellungnahme offen": "Punct de vedere deschis",
