@@ -36,6 +36,8 @@ import { allEinsaetze } from "../../../lib/woche.js";
 import { prepFile, saveFile, getFile, downloadDataUrl } from "../../../lib/files.js";
 import {
   FAHRZEUG_STATUS, statusInfo, tuevInfo, fahrzeugNutzungssperre, effektiverVerbrauch, historieVon,
+  // Inventaire 08.08 : existait, testée, jamais appelée.
+  mitarbeiterFuerFahrzeugAm,
   tuevWartungInfo, wartungFaellig,
   EREIGNIS_TYPEN, ereignisTypLabel, ereignisTypInfo, ereignisseAngereichert, ereignisseKosten,
   KFZ_KOSTEN_ART, kfzKostenArtLabel, kfzKostenSumme, kfzKostenNachArt, kfzKostenAngereichert,
@@ -106,11 +108,16 @@ function VerbrauchEinstellungen({ einstellungen, speichern, toast }) {
 // ============================================================
 //  ② Carte véhicule (Fahrzeugliste) — TÜV-Ampel, Verbrauch, Status
 // ============================================================
-function FahrzeugKarte({ f, einstellungen, mitarbeiter, bearbeiten, loeschen }) {
+function FahrzeugKarte({ f, einstellungen, mitarbeiter, bearbeiten, loeschen, zuordnungen = [] }) {
   const st = statusInfo(f.status);
   const tuev = tuevInfo(f.tuevBis);
   const v = effektiverVerbrauch(f, einstellungen);
   const ma = (mitarbeiter || []).find((m) => m.id === f.mitarbeiterId) || null;
+  // DEPUIS QUAND. `mitarbeiterFuerFahrzeugAm` existait, était testée, et
+  // n'était appelée par personne (inventaire 08.08). La carte disait QUI
+  // conduit — jamais depuis quand, alors que la période est historisée juste
+  // à côté, dans l'onglet Zuordnung.
+  const periode = mitarbeiterFuerFahrzeugAm(zuordnungen, f.id, new Date().toISOString().slice(0, 10));
 
   return (
     <div className={"kf-item " + st.farbe}>
@@ -128,7 +135,8 @@ function FahrzeugKarte({ f, einstellungen, mitarbeiter, bearbeiten, loeschen }) 
       </div>
       <div className="kf-item-z">
         <span>⛽ {lKm(v.wert)}{v.quelle !== "fahrzeug" ? ` (${tt(v.quelle === "einstellung" ? "Einstellung" : "Standard")})` : ""}</span>
-        <span>👤 {f.mitarbeiterId ? ((ma && ma.name) || f.mitarbeiterId) : tt("niemand zugeordnet")}</span>
+        <span>👤 {f.mitarbeiterId ? ((ma && ma.name) || f.mitarbeiterId) : tt("niemand zugeordnet")}
+          {periode && periode.von ? ` · ${tt("seit")} ${tagLbl(periode.von)}` : ""}</span>
         {f.halterName&&<span>🔑 {tt("Halter")}: {f.halterName}</span>}
         {f.versicherungsnummer&&<span>🛡️ {tt("Versicherung")}: {f.versicherungsnummer}</span>}
       </div>
@@ -281,7 +289,7 @@ function FahrzeuglisteTab({ fp, mitarbeiter, toast }) {
               ? <FahrzeugFormular key={f.id} start={form} speichern={fp.speichern}
                   schliessen={() => setForm(null)} toast={toast} />
               : <FahrzeugKarte key={f.id} f={f} einstellungen={fp.einstellungen} mitarbeiter={mitarbeiter}
-                  loeschen={loeschen}
+                  loeschen={loeschen} zuordnungen={fp.zuordnungen}
                   bearbeiten={(x) => setForm({ ...LEERES_FORMULAR, ...x, verbrauch: x.verbrauch == null ? "" : x.verbrauch, notiz: x.notiz || "", tuevBis: x.tuevBis || "" })} />
           ))}
         </div>
