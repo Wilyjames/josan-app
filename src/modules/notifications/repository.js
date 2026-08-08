@@ -217,6 +217,11 @@ const demo = {
       prioritaet: "info",
       ...n,
     };
+    if (n && n.id) {
+      const vorhanden = demoListe().find((x) => x && x.id === n.id);
+      // réémission à l'identique : on garde l'entrée d'origine, et sa date
+      if (meldungUnveraendert(vorhanden, neu)) return vorhanden;
+    }
     demoStore = n && n.id
       ? [...demoListe().filter((x) => x.id !== n.id), neu]
       : [...demoListe(), neu];
@@ -229,6 +234,32 @@ const demo = {
 //  notifications 'info' pour la Disposition. state:hinweise n'est
 //  JAMAIS écrit ici ; l'état lu/accusé vit dans state:notifstatus.
 // ============================================================
+// ------------------------------------------------------------
+//  RÉÉMETTRE À L'IDENTIQUE N'EST PAS ÉMETTRE (mesuré en production 08.08).
+//
+//  Les Wächter (Material, Kraftstoff, Fuhrpark, Fahrgemeinschaft) renvoient
+//  leurs constats À CHAQUE OUVERTURE de l'app, avec un identifiant fixe pour
+//  ne pas spammer. `sende` remplaçait alors l'entrée — donc réécrivait TOUTE
+//  la liste des notifications de l'entreprise, dix fois par chargement.
+//  Mesure sur josan-cockpit.de : `state:notifv2` passait de la version 18 à
+//  la 27 en ouvrant une seule page.
+//
+//  Et ce n'était pas qu'une dépense : `created_at` repartait à zéro à chaque
+//  fois. Un « Tankbeleg fehlt » ouvert depuis trois semaines s'affichait
+//  « à l'instant », indéfiniment — la cloche ne pouvait plus vieillir.
+//
+//  Une réémission strictement identique ne touche donc plus rien : l'entrée
+//  d'origine est rendue telle quelle, avec sa date de naissance.
+// ------------------------------------------------------------
+const NICHT_VERGLEICHEN = new Set(["created_at"]);
+export function meldungUnveraendert(alt, neu) {
+  if (!alt || !neu) return false;
+  const kA = Object.keys(alt).filter((k) => !NICHT_VERGLEICHEN.has(k));
+  const kN = Object.keys(neu).filter((k) => !NICHT_VERGLEICHEN.has(k));
+  if (kA.length !== kN.length) return false;
+  return kA.every((k) => JSON.stringify(alt[k]) === JSON.stringify(neu[k]));
+}
+
 export const KV_STATUS_KEY = "state:notifstatus";
 // Sidecar v2 : notifications émises PAR l'app (relances Tankbeleg, Freigaben …)
 // — jamais dans state:hinweise, qui reste la clé v1 intouchée.
@@ -361,6 +392,12 @@ const kv = {
         ...n,
       };
       const alt = await sGet(KV_NOTIF_V2_KEY, []);
+      if (n && n.id) {
+        const vorhanden = (alt || []).find((x) => x && x.id === n.id);
+        // Réémission à l'identique (le cas normal des Wächter à l'ouverture) :
+        // aucune écriture, et la notification garde son âge réel.
+        if (meldungUnveraendert(vorhanden, neu)) return vorhanden;
+      }
       const basis = n && n.id ? (alt || []).filter((x) => x.id !== n.id) : (alt || []);
       await sSet(KV_NOTIF_V2_KEY, await kuerzen([...basis, neu]));
       return neu;
