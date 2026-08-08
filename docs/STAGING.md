@@ -66,6 +66,21 @@ compilation sale.
 
 ---
 
+## Le bandeau — le garde-fou de l'ŒIL
+
+Le garde-fou ci-dessus empeche la MACHINE de se tromper de base. Les deux apps
+se ressemblent trait pour trait : rien, a l'ecran, ne disait laquelle on avait
+sous les yeux.
+
+Sur le staging, un bandeau orange raye barre le haut de l'ecran —
+« ⚠ STAGING — Testumgebung · keine echten Daten » — et l'onglet du navigateur
+s'appelle **[TEST] JOSAN Cockpit**.
+
+En production il n'existe pas du tout : la branche est eliminee au build
+(verifie — le mot « Testumgebung » est absent du bundle de production).
+
+---
+
 ## Ce qu'il faut savoir
 
 **La base de test est VIDE.** Structure complète, aucune donnée. Vous pouvez y

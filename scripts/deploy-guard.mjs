@@ -77,10 +77,21 @@ if (hote !== attendu.hote) {
 }
 
 // 2) Le marqueur d'environnement dit-il la même chose ?
-const marqueur = code.includes(`"${CIBLE}"`) || code.includes(`'${CIBLE}'`);
-if (!marqueur)
-  console.warn(`⚠  Marqueur VITE_UMGEBUNG=« ${CIBLE} » introuvable dans le bundle `
-    + "(minification ?). L'URL, elle, correspond bien — on continue.");
+//    Le minifieur réécrit les chaînes en ACCENTS GRAVES — les chercher entre
+//    guillemets ne trouvait jamais rien, et l'avertissement se déclenchait à
+//    chaque fois. Un garde-fou qui crie toujours n'est plus lu : on accepte
+//    les trois écritures.
+const entoure = (v) => [`"${v}"`, `'${v}'`, "`" + v + "`"].some((f) => code.includes(f));
+if (!entoure(CIBLE))
+  stop(`Le build parle bien à ${hote}, mais le marqueur VITE_UMGEBUNG=« ${CIBLE} »\n`
+    + "est INTROUVABLE dans le bundle. Soit .env" + (CIBLE === "staging" ? ".staging" : "")
+    + " ne le porte pas,\nsoit le build est plus ancien que ce fichier. Recompiler.");
+
+// Et surtout : l'AUTRE marqueur ne doit pas s'y trouver.
+const autre = Object.keys(ATTENDU).find((k) => k !== CIBLE);
+if (entoure(autre))
+  stop(`Le bundle contient AUSSI le marqueur « ${autre} ».\n`
+    + "Deux environnements dans un même build — recompiler proprement.");
 
 console.log(`✓ Build vérifié : il parle à ${hote} — cohérent avec « ${CIBLE} » `
   + `(${attendu.worker}).`);

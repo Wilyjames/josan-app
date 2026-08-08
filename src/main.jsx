@@ -1,5 +1,33 @@
 // supabase.js d'abord (installe window.storage + le mode Team), puis le verrou d'app.
-import "./supabase.js";
+import { IST_STAGING, UMGEBUNG } from "./supabase.js";
+
+// ------------------------------------------------------------
+//  LE BANDEAU DU MONDE DE TEST (08.08.2026).
+//
+//  Le garde-fou de déploiement empêche la machine de se tromper de base.
+//  Celui-ci empêche l'HOMME de se tromper d'app : les deux se ressemblent
+//  trait pour trait, et rien, dans l'écran, ne disait laquelle on avait
+//  sous les yeux. On saisit alors un vrai planning dans le bac à sable —
+//  ou, bien pire, on essaie une manœuvre sur les vraies données.
+//
+//  Volontairement laid et impossible à manquer. En production, il n'existe
+//  pas du tout : le code est éliminé au build (IST_STAGING est une
+//  constante fausse, la branche disparaît).
+// ------------------------------------------------------------
+if (IST_STAGING && typeof document !== "undefined") {
+  const b = document.createElement("div");
+  b.textContent = `⚠ ${UMGEBUNG.toUpperCase()} — Testumgebung · keine echten Daten`;
+  b.setAttribute("style", [
+    "position:fixed", "top:0", "left:0", "right:0", "z-index:2147483647",
+    "background:repeating-linear-gradient(45deg,#B06A22,#B06A22 12px,#8a5119 12px,#8a5119 24px)",
+    "color:#fff", "font:600 12px/22px system-ui,sans-serif", "text-align:center",
+    "letter-spacing:.04em", "pointer-events:none", "user-select:none",
+  ].join(";"));
+  const poser = () => document.body && document.body.appendChild(b);
+  if (document.body) poser();
+  else document.addEventListener("DOMContentLoaded", poser);
+  document.title = `[TEST] ${document.title}`;
+}
 import { createRoot } from "react-dom/client";
 import { QueryClientProvider } from "@tanstack/react-query";
 import AuthGate from "./AuthGate.jsx";

@@ -15,6 +15,27 @@ if (!envUrl || !envKey) {
 const url = envUrl || "https://uvtruhrykxkvjutbzkup.supabase.co";
 const key = envKey || "sb_publishable_rNpfDvgme61xLb1KDhi6UQ_dastRMte";
 
+// ------------------------------------------------------------
+//  QUEL MONDE ? (08.08.2026, mise en service du staging)
+//
+//  `VITE_UMGEBUNG` vaut "produktion" (.env) ou "staging" (.env.staging).
+//  On la LIT ici — sans quoi Vite ne l'inline pas et elle n'existe nulle
+//  part dans le build. C'est ce qui rend possibles deux choses :
+//    · le bandeau visible ci-dessous (l'œil sait où il est) ;
+//    · la seconde vérification de scripts/deploy-guard.mjs.
+//
+//  LE PIÈGE QUE CELA FERME. Le repli codé en dur ci-dessus pointe sur la
+//  PRODUCTION. Si un build de staging partait sans ses variables, il
+//  parlerait aux vraies données sans que rien ne le dise. Ici, ce cas
+//  n'est plus silencieux : il hurle, et le garde-fou de déploiement voit
+//  alors deux bases dans le bundle et refuse de publier.
+// ------------------------------------------------------------
+export const UMGEBUNG = import.meta.env.VITE_UMGEBUNG || "produktion";
+export const IST_STAGING = UMGEBUNG !== "produktion";
+if (IST_STAGING && !envUrl)
+  console.error(`[${UMGEBUNG}] SANS VARIABLES D'ENVIRONNEMENT — le repli pointe sur la `
+    + "PRODUCTION. Recompiler avec .env.staging avant de publier.");
+
 export const supabase = createClient(url, key);
 
 // ============================================================
