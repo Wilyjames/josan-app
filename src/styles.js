@@ -3367,4 +3367,41 @@ img,svg,canvas,video{max-width:100%;height:auto}
 @media(max-width:390px){
   .tel-form{grid-template-columns:1fr}
 }
+
+/* ============================================================
+   LE TÉLÉPHONE DU CHANTIER — audit 08.08.2026.
+
+   Mesuré sur un vrai gabarit mobile (375x812, tactile, UA Android) : la
+   mise en page tient — aucun débordement horizontal sur onze écrans, y
+   compris la grille 66x6 des documents. Ce qui ne tenait pas, c'est la
+   LISIBILITÉ et le CONFORT DU POUCE, et précisément sur l'écran des
+   ouvriers.
+
+   ① L'ÉCHELLE. Les libellés de la barre d'onglets du Mitarbeiter —
+   Plan · Stunden · Chat · Material · Anträge · Profil — étaient à 9 px.
+   Sur cet écran, 23 blocs de texte sur 43 étaient à 11 px ou moins. On
+   relève le BAS de l'échelle, là où le texte vit ; les titres ne bougent
+   pas. Un seul endroit à corriger plutôt que trente classes.
+
+   ② LE POUCE. Apple recommande 44 px, Material 48. On mesurait 32 px sur
+   « ✕ Ablehnen » — refuser une vacation — et 36 px sur « 112 ». Ce sont
+   deux gestes qu'on ne veut pas rater : avec des gants, en plein soleil,
+   en mouvement. Le plancher vaut pour l'action, pas pour la décoration.
+   ============================================================ */
+@media(max-width:640px){
+  :root{
+    --fs-3xs:11px; --fs-xxs:11.5px; --fs-xs:12px; --fs-sm:13px; --fs-md:14px;
+  }
+  /* Confirmer / refuser une Schicht, signaler un problème, ouvrir une
+     rubrique, appeler les secours : au moins 44 px de haut. */
+  .bst-ok,.bst-nein,.bst-later,.bst-wbtn,
+  .btn-problem,
+  .mc-acc .acc,
+  .notfall .btn-wa,
+  .wp select{
+    min-height:44px;
+  }
+  /* « Später einrichten » faisait 15 px de haut : un lien qu'on rate. */
+  .fl-skip{min-height:44px;padding:12px 10px}
+}
 `;

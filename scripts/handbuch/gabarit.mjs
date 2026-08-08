@@ -1,20 +1,19 @@
 // ============================================================
-//  JOSAN Cockpit Academy — le gabarit.
-//  Un seul jeu de fonctions de rendu pour toute la collection : la
-//  cohérence visuelle des 14 guides ne dépend d'aucune discipline
-//  d'écriture, elle est structurelle.
+//  Notices d'utilisation Josan Cockpit — gabarit de rendu.
+//  Un seul jeu de fonctions pour toutes les notices : la cohérence de
+//  présentation ne dépend d'aucune discipline d'écriture.
 // ============================================================
 
 export const META = {
-  handbuch: "1.0",
+  notice: "1.0",
   app: "2.0",
   branche: "v2-socle",
-  commit: "99a652a",
+  commit: "72236d7",
   stand: "août 2026",
-  standLang: "7 août 2026",
+  standLang: "8 août 2026",
 };
 
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -67,15 +66,43 @@ function bildDatei(bild) {
 }
 export const bilderFehlen = () => [...manquantes];
 
+// Hauteur qu'occupera la capture sur une page A4 : la colonne de texte fait
+// 186 mm (210 moins deux gouttières de 12), la zone de contenu 259 mm. Une
+// capture plein écran peut dépasser deux pages ; il faut le savoir ici, car
+// aucune règle CSS ne sait mesurer une image.
+const PAGE_MM = 259;
+const COLONNE_MM = 186;
+const tailles = new Map();
+function hauteurImprimee(bild) {
+  if (tailles.has(bild)) return tailles.get(bild);
+  let mm = 0;
+  try {
+    // WebP « VP8X » : largeur et hauteur de canevas sur 24 bits, moins un.
+    const b = readFileSync(resolve(BILDER, bild + ".webp"));
+    if (b.subarray(12, 16).toString("latin1") === "VP8X") {
+      const l = b.readUIntLE(24, 3) + 1;
+      const h = b.readUIntLE(27, 3) + 1;
+      if (l > 0) mm = (COLONNE_MM * h) / l;
+    }
+  } catch { /* capture absente : traitée comme courte */ }
+  tailles.set(bild, mm);
+  return mm;
+}
+
 /** Capture avec repères ① ② ③ positionnés en pourcentage de l'image. */
 export function shot(bild, legende, reperes = [], opt = {}) {
   bild = bildDatei(bild);
+  // Plus haute qu'une page : à l'impression elle sera coupée, autant qu'elle
+  // parte d'une page neuve. Sans cela Chrome la repousse deux fois et laisse
+  // une page entièrement blanche derrière elle. Les captures qui portent des
+  // repères ne sont jamais dans ce cas — ils s'ancrent sur le premier fragment.
+  const longue = !reperes.length && hauteurImprimee(bild) > PAGE_MM;
   const marques = reperes.map((r, i) =>
     `<i class="rep${r.sombre ? " sombre" : ""}" style="left:${r.x}%;top:${r.y}%">${i + 1}</i>`).join("");
   const list = reperes.length
     ? `<ul class="legende">${reperes.map((r, i) => `<li><span class="p">${i + 1}</span><span><b>${esc(r.titre)}</b> — ${t(r.txt)}</span></li>`).join("")}</ul>`
     : "";
-  return `<figure class="shot${opt.sombre ? " cadre-sombre" : ""}">
+  return `<figure class="shot${opt.sombre ? " cadre-sombre" : ""}${longue ? " longue" : ""}">
   <img src="bilder/${bild}.webp" alt="${nu(legende || bild)}" loading="lazy">${marques}
   ${legende ? `<figcaption>${t(legende)}</figcaption>` : ""}
 </figure>${list}`;
@@ -156,18 +183,19 @@ export function cover(x) {
     <img src="bilder/logo.png" alt="Josan-Bahnbetrieb">
     <span><b>JOSAN</b><i>COCKPIT</i></span>
   </div>
-  <span class="cover-academy">${esc(x.kicker || "Josan Cockpit Academy")}</span>
+  ${x.kicker ? `<span class="cover-academy">${esc(x.kicker)}</span>` : ""}
   <h1>${x.h1}</h1>
   <div class="cover-rule"></div>
   ${x.claim ? `<p class="claim">${esc(x.claim)}</p>` : ""}
   <p class="sous">${esc(x.sous)}</p>
   <div class="cover-meta">
-    <div><span>Manuel</span><b>Version ${META.handbuch}</b></div>
+    <div><span>Notice</span><b>Version ${META.notice}</b></div>
     <div><span>Application</span><b>Version ${META.app}</b></div>
     <div><span>Mise à jour</span><b>${META.standLang}</b></div>
     <div><span>Référence</span><b>${META.branche} · ${META.commit}</b></div>
   </div>
-  ${x.bild ? `<div class="cover-shot"><img src="bilder/${bildDatei(x.bild)}.webp" alt="${nu(x.sous)}"></div>` : ""}
+  ${x.bild ? `<figure class="cover-shot"><img src="bilder/${bildDatei(x.bild)}.webp" alt="${nu(x.sous)}">${
+    x.legende ? `<figcaption>${esc(x.legende)}</figcaption>` : ""}</figure>` : ""}
 </div></header>`;
 }
 
@@ -175,14 +203,13 @@ export function cover(x) {
 export function topnav(actif) {
   const l = (href, txt, cle) => `<a href="${href}"${actif === cle ? ' class="on"' : ""}>${txt}</a>`;
   return `<nav class="topnav"><div class="topnav-in">
-    <a class="marque" href="index.html">JOSAN ACADEMY</a>
-    ${l("index.html", "Tous les guides", "index")}
-    ${l("guide-general.html", "Guide général", "general")}
-    ${l("workflows.html", "Workflows transversaux", "wf")}
+    <a class="marque" href="index.html">JOSAN COCKPIT</a>
+    ${l("index.html", "Toutes les notices", "index")}
+    ${l("guide-general.html", "Notice générale", "general")}
   </div></nav>`;
 }
 
-export function page({ titre, description, cover: cov, corps, pied, actif }) {
+export function page({ titre, description, cover: cov, corps, pied, actif, accent }) {
   return `<!doctype html>
 <html lang="fr">
 <head>
@@ -197,14 +224,14 @@ export function page({ titre, description, cover: cov, corps, pied, actif }) {
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="academy.css">
 </head>
-<body>
+<body${accent ? ` style="--acc:${accent}"` : ""}>
 ${topnav(actif)}
 ${cov || ""}
 <main class="page">
 ${corps}
 <footer class="pied">
-  <span>JOSAN Cockpit Academy · ${esc(pied || titre)}</span>
-  <span>Manuel ${META.handbuch} · Application ${META.app} · ${esc(META.stand)}</span>
+  <span>Josan Cockpit · ${esc(pied || titre)}</span>
+  <span>Notice ${META.notice} · Application ${META.app} · ${esc(META.stand)}</span>
 </footer>
 </main>
 </body>

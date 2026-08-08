@@ -4,6 +4,23 @@ import { useState, useEffect } from "react";
 import { supabase } from "./supabase.js";
 import App from "./legacy/App.jsx";
 import { LOGO_GOLD } from "./lib/logo.js";
+import { tt, LANGS, setActiveLang } from "./i18n.js";
+
+// La langue de l'application est rangée dans l'état applicatif, qui n'existe
+// pas encore avant la connexion : cet écran garde donc la sienne à part.
+// Ordre : ce que la personne a choisi ici, sinon la langue du navigateur,
+// sinon l'allemand. Le choix survit à la fermeture de l'onglet.
+const LANGUES = LANGS.map(([k]) => k);
+const CLE_LANGUE = "josan_login_lang";
+function langueInitiale() {
+  try {
+    const gardee = localStorage.getItem(CLE_LANGUE);
+    if (gardee && LANGUES.includes(gardee)) return gardee;
+    const nav = (navigator.language || "de").slice(0, 2).toLowerCase();
+    if (LANGUES.includes(nav)) return nav;
+  } catch { /* stockage indisponible : on retombe sur l'allemand */ }
+  return "de";
+}
 
 
 const CSS = `
@@ -29,6 +46,11 @@ const CSS = `
 .jg-link{display:block;width:100%;background:none;border:none;color:#AEB9C6;font-size:var(--fs-sm);font-weight:700;text-decoration:underline;cursor:pointer;font-family:inherit;margin-top:12px}
 .jg-link:hover{color:#fff}
 .jg-mobile-credit{display:none}
+.jg-lang{position:absolute;top:14px;right:14px;z-index:3;padding:6px 10px;border-radius:10px;
+  border:1px solid rgba(255,255,255,.18);background:rgba(10,21,35,.55);color:#D9E1EA;
+  font-family:inherit;font-size:var(--fs-sm);font-weight:700;cursor:pointer;backdrop-filter:blur(6px)}
+.jg-lang:focus{outline:none;border-color:#B99A56}
+.jg-lang option{background:#0A1523;color:#D9E1EA}
 @media(max-width:560px){
   .jg-root{overflow-x:hidden!important;overflow-y:auto!important}
   .jg-wrap{box-sizing:border-box;width:100%;min-height:100svh!important;padding:max(14px,env(safe-area-inset-top)) 12px max(18px,env(safe-area-inset-bottom))!important}
@@ -65,6 +87,8 @@ export default function AuthGate() {
   const [err, setErr] = useState("");
   const [info, setInfo] = useState("");
   const [busy, setBusy] = useState(false);
+  const [langue, setLangue] = useState(langueInitiale);
+  setActiveLang(langue);                                 // avant le rendu, comme dans App
 
   useEffect(() => {
     // Lien d'invitation ou de réinitialisation → écran "définir mon mot de passe"
@@ -101,7 +125,7 @@ export default function AuthGate() {
     setErr(""); setInfo(""); setBusy(true);
     const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password: pw });
     setBusy(false);
-    if (error) setErr("E-Mail oder Passwort falsch.");
+    if (error) setErr(tt("E-Mail oder Passwort falsch."));
   };
   const signOut = async () => {
     setProfile(undefined); setRecovery(false);
@@ -117,16 +141,16 @@ export default function AuthGate() {
     await supabase.auth.signOut();
   };
   const forgot = async () => {
-    if (!email.trim()) { setErr("Bitte zuerst deine E-Mail eingeben."); return; }
+    if (!email.trim()) { setErr(tt("Bitte zuerst deine E-Mail eingeben.")); return; }
     setErr(""); setBusy(true);
     const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo: window.location.origin });
     setBusy(false);
     if (error) setErr(error.message);
-    else setInfo("Falls ein Konto existiert, wurde eine E-Mail zum Zurücksetzen gesendet.");
+    else setInfo(tt("Falls ein Konto existiert, wurde eine E-Mail zum Zurücksetzen gesendet."));
   };
   const setNewPassword = async (e) => {
     e.preventDefault();
-    if (np.length < 6) { setErr("Passwort: mindestens 6 Zeichen."); return; }
+    if (np.length < 6) { setErr(tt("Passwort: mindestens 6 Zeichen.")); return; }
     setErr(""); setBusy(true);
     const { error } = await supabase.auth.updateUser({ password: np });
     if (error) { setBusy(false); setErr(error.message); return; }
@@ -136,7 +160,7 @@ export default function AuthGate() {
     try { window.history.replaceState(null, "", window.location.pathname); } catch {}
     await supabase.auth.signOut();
     setBusy(false);
-    setInfo("Passwort gesetzt. Bitte melde dich jetzt mit deinem neuen Passwort an.");
+    setInfo(tt("Passwort gesetzt. Bitte melde dich jetzt mit deinem neuen Passwort an."));
   };
 
   const loadingScreen = (txt) => (
@@ -144,7 +168,7 @@ export default function AuthGate() {
   );
 
   // 1) Session en cours de chargement
-  if (session === undefined) return loadingScreen("Lädt …");
+  if (session === undefined) return loadingScreen(tt("Lädt …"));
 
   // 2) Retour d'un lien « mot de passe oublié » → définir un nouveau mot de passe
   if (recovery && session) return (
@@ -157,7 +181,7 @@ export default function AuthGate() {
           <div style={{ color: "#fff", fontWeight: 900, fontSize: "var(--fs-2xl)", marginBottom: 10 }}>Neues Passwort</div>
           <div style={{ position: "relative" }}>
             <input className="jg-inp" type={showPw ? "text" : "password"} placeholder="Neues Passwort" value={np} onChange={(e) => setNp(e.target.value)} required autoComplete="new-password" style={{ ...inp, paddingRight: 46 }} />
-            <button type="button" onClick={() => setShowPw((s) => !s)} title={showPw ? "Passwort verbergen" : "Passwort anzeigen"} style={eyeBtn}>{showPw ? "🙈" : "👁"}</button>
+            <button type="button" onClick={() => setShowPw((s) => !s)} title={showPw ? tt("Passwort verbergen") : tt("Passwort anzeigen")} style={eyeBtn}>{showPw ? "🙈" : "👁"}</button>
           </div>
           {err && <div style={errStyle}>{err}</div>}
           <button className="jg-btn" type="submit" disabled={busy} style={btnStyle(busy)}>{busy ? "…" : "Speichern"}</button>
@@ -169,13 +193,13 @@ export default function AuthGate() {
 
   // 3) Connecté → router selon le RÔLE DU COMPTE (profiles), jamais selon le bouton choisi
   if (session) {
-    if (profile === undefined) return loadingScreen("Profil wird geladen …");
+    if (profile === undefined) return loadingScreen(tt("Profil wird geladen …"));
     if (!profile || profile.aktiv === false) return (
       <div style={{ minHeight: "100vh", background: "#0A1523", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 16, padding: 24, textAlign: "center", color: "#D8DFE9", fontFamily: "var(--jf)" }}>
         <div style={{ fontSize: 44 }}>🔒</div>
-        <div style={{ fontWeight: 800, fontSize: "var(--fs-2xl)" }}>Konto noch nicht freigeschaltet</div>
-        <div style={{ color: "#8A97A6", maxWidth: 340, fontSize: "var(--fs-lg)", lineHeight: 1.5 }}>Dieses Konto ist noch keiner Rolle zugeordnet. Bitte wende dich an die Disposition.</div>
-        <button onClick={signOut} style={{ marginTop: 8, padding: "11px 22px", border: "1px solid rgba(255,255,255,.2)", borderRadius: 12, background: "rgba(255,255,255,.08)", color: "#fff", fontWeight: 800, cursor: "pointer", fontFamily: "inherit" }}>Abmelden</button>
+        <div style={{ fontWeight: 800, fontSize: "var(--fs-2xl)" }}>{tt("Konto noch nicht freigeschaltet")}</div>
+        <div style={{ color: "#8A97A6", maxWidth: 340, fontSize: "var(--fs-lg)", lineHeight: 1.5 }}>{tt("Dieses Konto ist noch keiner Rolle zugeordnet. Bitte wende dich an die Disposition.")}</div>
+        <button onClick={signOut} style={{ marginTop: 8, padding: "11px 22px", border: "1px solid rgba(255,255,255,.2)", borderRadius: 12, background: "rgba(255,255,255,.08)", color: "#fff", fontWeight: 800, cursor: "pointer", fontFamily: "inherit" }}>{tt("Abmelden")}</button>
       </div>
     );
     // Le rôle vient UNIQUEMENT du compte (profiles.role). L'onglet Disposition/Mitarbeiter
@@ -197,6 +221,14 @@ export default function AuthGate() {
       <div style={{ position: "absolute", inset: 0, background: "repeating-linear-gradient(100deg, rgba(185,154,86,.06) 0 2px, transparent 2px 46px)", animation: "josanRails 9s linear infinite", opacity: .7 }} />
       <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(8,16,28,.68) 0%, rgba(8,16,28,.5) 42%, rgba(8,16,28,.86) 100%)" }} />
 
+      {/* Langue — avant la connexion, l'état applicatif n'existe pas encore :
+          ce sélecteur est le seul moyen de choisir, et le choix est conservé. */}
+      <select className="jg-lang" value={langue} aria-label="Sprache / Language"
+        onChange={(e) => { setLangue(e.target.value); setActiveLang(e.target.value);
+          try { localStorage.setItem(CLE_LANGUE, e.target.value); } catch { /* stockage indisponible */ } }}>
+        {LANGS.map(([k, l]) => <option key={k} value={k}>{l}</option>)}
+      </select>
+
       {/* Contenu */}
       <div className="jg-wrap" style={{ position: "relative", zIndex: 2, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "clamp(20px, 4vh, 40px) 20px", textAlign: "center" }}>
         <img className="jg-in" src={LOGO_GOLD} alt="Josan-Bahnbetrieb" style={{ width: "min(250px, 62vw)", height: "auto", display: "block", margin: "0 auto 14px", filter: "drop-shadow(0 14px 24px rgba(0,0,0,.62)) drop-shadow(0 3px 6px rgba(0,0,0,.5))" }} />
@@ -204,30 +236,30 @@ export default function AuthGate() {
           <span style={{ color: "#B99A56" }}>Josan</span> Cockpit
         </h1>
         <p className="jg-in2" style={{ color: "#C7D0DB", fontSize: "clamp(15px, 3.5vw, 19px)", fontWeight: 500, margin: "14px 0 3px", maxWidth: 480 }}>
-          Willkommen zurück.
+          {tt("Willkommen zurück.")}
         </p>
         <p className="jg-in2" style={{ color: "#8A97A6", fontSize: "clamp(12.5px, 3vw, 14.5px)", fontWeight: 600, letterSpacing: .3, margin: "0 0 20px" }}>
-          Planung · Sicherheit · Team — alles im Blick.
+          {tt("Planung · Sicherheit · Team — alles im Blick.")}
         </p>
 
         <form onSubmit={login} className="jg-in3" style={formStyle}>
           <div className="jg-tabs">
-            <button type="button" className={"jg-tab" + (mode === "mitarbeiter" ? " on" : "")} onClick={() => { setMode("mitarbeiter"); setErr(""); }}>Mitarbeiter</button>
-            <button type="button" className={"jg-tab" + (mode === "disposition" ? " on" : "")} onClick={() => { setMode("disposition"); setErr(""); }}>Disposition</button>
+            <button type="button" className={"jg-tab" + (mode === "mitarbeiter" ? " on" : "")} onClick={() => { setMode("mitarbeiter"); setErr(""); }}>{tt("Mitarbeiter")}</button>
+            <button type="button" className={"jg-tab" + (mode === "disposition" ? " on" : "")} onClick={() => { setMode("disposition"); setErr(""); }}>{tt("Disposition")}</button>
           </div>
-          <input className="jg-inp" type="email" placeholder="E-Mail" value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="username" style={inp} />
+          <input className="jg-inp" type="email" placeholder={tt("E-Mail")} value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="username" style={inp} />
           <div style={{ position: "relative" }}>
-            <input className="jg-inp" type={showPw ? "text" : "password"} placeholder="Passwort" value={pw} onChange={(e) => setPw(e.target.value)} required autoComplete="current-password" style={{ ...inp, paddingRight: 46 }} />
-            <button type="button" onClick={() => setShowPw((s) => !s)} title={showPw ? "Passwort verbergen" : "Passwort anzeigen"} style={eyeBtn}>{showPw ? "🙈" : "👁"}</button>
+            <input className="jg-inp" type={showPw ? "text" : "password"} placeholder={tt("Passwort")} value={pw} onChange={(e) => setPw(e.target.value)} required autoComplete="current-password" style={{ ...inp, paddingRight: 46 }} />
+            <button type="button" onClick={() => setShowPw((s) => !s)} title={showPw ? tt("Passwort verbergen") : tt("Passwort anzeigen")} style={eyeBtn}>{showPw ? "🙈" : "👁"}</button>
           </div>
           {err && <div style={errStyle}>{err}</div>}
           {info && <div style={infoStyle}>{info}</div>}
           <button className="jg-btn" type="submit" disabled={busy} style={btnStyle(busy)}>
-            {busy ? "…" : "Anmelden"}
+            {busy ? "…" : tt("Anmelden")}
           </button>
-          <button type="button" className="jg-link" onClick={forgot}>Passwort vergessen?</button>
+          <button type="button" className="jg-link" onClick={forgot}>{tt("Passwort vergessen?")}</button>
           <div style={{ color: "#7E8B9C", fontSize: "var(--fs-sm)", marginTop: 12, lineHeight: 1.5 }}>
-            Anmeldung mit E-Mail und Passwort.
+            {tt("Anmeldung mit E-Mail und Passwort.")}
           </div>
           <div className="jg-mobile-credit">© 2026 · Entwickelt von <b>Romuald Wilfrid Nya</b></div>
         </form>

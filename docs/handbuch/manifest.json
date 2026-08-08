@@ -6,7 +6,7 @@
   "label": "Zahlen-Cockpit",
   "bild": "master__gfcockpit.webp",
   "voll": "master__gfcockpit__voll.webp",
-  "hoehe": 2399
+  "hoehe": 1979
  },
  {
   "role": "master",
@@ -51,7 +51,7 @@
   "label": "Überwachung",
   "bild": "master__ueberwachung.webp",
   "voll": "master__ueberwachung__voll.webp",
-  "hoehe": 1861
+  "hoehe": 1843
  },
  {
   "role": "master",
@@ -60,7 +60,7 @@
   "label": "Cockpit",
   "bild": "master__cockpit.webp",
   "voll": "master__cockpit__voll.webp",
-  "hoehe": 1443
+  "hoehe": 1454
  },
  {
   "role": "master",
@@ -78,7 +78,7 @@
   "label": "Kosten & Erlöse",
   "bild": "master__finanzen.webp",
   "voll": "master__finanzen__voll.webp",
-  "hoehe": 2588
+  "hoehe": 2668
  },
  {
   "role": "master",
@@ -87,7 +87,7 @@
   "label": "Rentabilität je Baustelle",
   "bild": "master__rentab.webp",
   "voll": "master__rentab__voll.webp",
-  "hoehe": 2407
+  "hoehe": 2389
  },
  {
   "role": "master",
@@ -96,7 +96,7 @@
   "label": "Kosten-Zuordnung",
   "bild": "master__statzuord.webp",
   "voll": "master__statzuord__voll.webp",
-  "hoehe": 2235
+  "hoehe": 2254
  },
  {
   "role": "master",
@@ -123,7 +123,7 @@
   "label": "Wochenplan",
   "bild": "master__plan.webp",
   "voll": "master__plan__voll.webp",
-  "hoehe": 1336
+  "hoehe": 1386
  },
  {
   "role": "master",
@@ -168,7 +168,7 @@
   "label": "Kraftstoff",
   "bild": "master__fuel.webp",
   "voll": "master__fuel__voll.webp",
-  "hoehe": 1247
+  "hoehe": 1251
  },
  {
   "role": "master",
@@ -195,7 +195,7 @@
   "label": "Leistungsnachweise",
   "bild": "master__ln.webp",
   "voll": "master__ln__voll.webp",
-  "hoehe": 4312
+  "hoehe": 4450
  },
  {
   "role": "master",
@@ -231,7 +231,7 @@
   "label": "Durchführung",
   "bild": "master__durchfuehrung.webp",
   "voll": "master__durchfuehrung__voll.webp",
-  "hoehe": 6793
+  "hoehe": 7206
  },
  {
   "role": "master",
@@ -240,7 +240,7 @@
   "label": "Mitteilungen",
   "bild": "master__msgs.webp",
   "voll": "master__msgs__voll.webp",
-  "hoehe": 4760
+  "hoehe": 1346
  },
  {
   "role": "master",
@@ -294,7 +294,7 @@
   "label": "Fahrzeugliste",
   "bild": "master__fzliste.webp",
   "voll": "master__fzliste__voll.webp",
-  "hoehe": 1214
+  "hoehe": 1282
  },
  {
   "role": "master",
@@ -303,7 +303,7 @@
   "label": "Auto ↔ Mitarbeiter",
   "bild": "master__fzzuord.webp",
   "voll": "master__fzzuord__voll.webp",
-  "hoehe": 1523
+  "hoehe": 1422
  },
  {
   "role": "master",
@@ -366,7 +366,7 @@
   "label": "Fahrten je Fahrzeug",
   "bild": "master__fzfahrten.webp",
   "voll": "master__fzfahrten__voll.webp",
-  "hoehe": 1692
+  "hoehe": 1704
  },
  {
   "role": "master",
@@ -393,7 +393,7 @@
   "label": "Dokumente & Scheine",
   "bild": "master__dokumente.webp",
   "voll": "master__dokumente__voll.webp",
-  "hoehe": 2323
+  "hoehe": 2206
  },
  {
   "role": "master",
@@ -410,8 +410,8 @@
   "id": "urlaubverw",
   "label": "Urlaub",
   "bild": "master__urlaubverw.webp",
-  "voll": "master__urlaubverw__voll.webp",
-  "hoehe": 1196
+  "voll": null,
+  "hoehe": 1053
  },
  {
   "role": "master",
@@ -429,7 +429,7 @@
   "label": "PSA & Kleidung",
   "bild": "master__psakleidung.webp",
   "voll": null,
-  "hoehe": 1078
+  "hoehe": 1097
  },
  {
   "role": "master",
@@ -447,7 +447,7 @@
   "label": "Lohn (automatisch)",
   "bild": "master__lohnauto.webp",
   "voll": "master__lohnauto__voll.webp",
-  "hoehe": 1368
+  "hoehe": 1444
  },
  {
   "role": "master",
@@ -474,7 +474,7 @@
   "label": "Stundenlöhne",
   "bild": "master__loehne.webp",
   "voll": "master__loehne__voll.webp",
-  "hoehe": 1571
+  "hoehe": 1294
  },
  {
   "role": "master",
@@ -492,7 +492,7 @@
   "label": "Stammdaten",
   "bild": "master__stamm.webp",
   "voll": "master__stamm__voll.webp",
-  "hoehe": 5647
+  "hoehe": 5032
  },
  {
   "role": "master",
@@ -519,7 +519,7 @@
   "label": "System-Health",
   "bild": "master__diagnose.webp",
   "voll": "master__diagnose__voll.webp",
-  "hoehe": 2650
+  "hoehe": 2788
  },
  {
   "role": "master",
@@ -546,7 +546,7 @@
   "label": "Zahlen-Cockpit",
   "bild": "chefin__gfcockpit.webp",
   "voll": "chefin__gfcockpit__voll.webp",
-  "hoehe": 2399
+  "hoehe": 1979
  },
  {
   "role": "chefin",
@@ -591,7 +591,7 @@
   "label": "Überwachung",
   "bild": "chefin__ueberwachung.webp",
   "voll": "chefin__ueberwachung__voll.webp",
-  "hoehe": 1861
+  "hoehe": 1843
  },
  {
   "role": "chefin",
@@ -600,7 +600,7 @@
   "label": "Cockpit",
   "bild": "chefin__cockpit.webp",
   "voll": "chefin__cockpit__voll.webp",
-  "hoehe": 1443
+  "hoehe": 1454
  },
  {
   "role": "chefin",
@@ -618,7 +618,7 @@
   "label": "Kosten & Erlöse",
   "bild": "chefin__finanzen.webp",
   "voll": "chefin__finanzen__voll.webp",
-  "hoehe": 2588
+  "hoehe": 2668
  },
  {
   "role": "chefin",
@@ -627,7 +627,7 @@
   "label": "Rentabilität je Baustelle",
   "bild": "chefin__rentab.webp",
   "voll": "chefin__rentab__voll.webp",
-  "hoehe": 2407
+  "hoehe": 2389
  },
  {
   "role": "chefin",
@@ -636,7 +636,7 @@
   "label": "Kosten-Zuordnung",
   "bild": "chefin__statzuord.webp",
   "voll": "chefin__statzuord__voll.webp",
-  "hoehe": 2235
+  "hoehe": 2254
  },
  {
   "role": "chefin",
@@ -663,7 +663,7 @@
   "label": "Wochenplan",
   "bild": "chefin__plan.webp",
   "voll": "chefin__plan__voll.webp",
-  "hoehe": 1336
+  "hoehe": 1386
  },
  {
   "role": "chefin",
@@ -708,7 +708,7 @@
   "label": "Kraftstoff",
   "bild": "chefin__fuel.webp",
   "voll": "chefin__fuel__voll.webp",
-  "hoehe": 1247
+  "hoehe": 1251
  },
  {
   "role": "chefin",
@@ -735,7 +735,7 @@
   "label": "Leistungsnachweise",
   "bild": "chefin__ln.webp",
   "voll": "chefin__ln__voll.webp",
-  "hoehe": 4312
+  "hoehe": 4450
  },
  {
   "role": "chefin",
@@ -771,7 +771,7 @@
   "label": "Durchführung",
   "bild": "chefin__durchfuehrung.webp",
   "voll": "chefin__durchfuehrung__voll.webp",
-  "hoehe": 6793
+  "hoehe": 7206
  },
  {
   "role": "chefin",
@@ -780,7 +780,7 @@
   "label": "Mitteilungen",
   "bild": "chefin__msgs.webp",
   "voll": "chefin__msgs__voll.webp",
-  "hoehe": 4760
+  "hoehe": 1346
  },
  {
   "role": "chefin",
@@ -834,7 +834,7 @@
   "label": "Fahrzeugliste",
   "bild": "chefin__fzliste.webp",
   "voll": "chefin__fzliste__voll.webp",
-  "hoehe": 1214
+  "hoehe": 1282
  },
  {
   "role": "chefin",
@@ -843,7 +843,7 @@
   "label": "Auto ↔ Mitarbeiter",
   "bild": "chefin__fzzuord.webp",
   "voll": "chefin__fzzuord__voll.webp",
-  "hoehe": 1523
+  "hoehe": 1422
  },
  {
   "role": "chefin",
@@ -906,7 +906,7 @@
   "label": "Fahrten je Fahrzeug",
   "bild": "chefin__fzfahrten.webp",
   "voll": "chefin__fzfahrten__voll.webp",
-  "hoehe": 1692
+  "hoehe": 1704
  },
  {
   "role": "chefin",
@@ -933,7 +933,7 @@
   "label": "Dokumente & Scheine",
   "bild": "chefin__dokumente.webp",
   "voll": "chefin__dokumente__voll.webp",
-  "hoehe": 2323
+  "hoehe": 2206
  },
  {
   "role": "chefin",
@@ -950,8 +950,8 @@
   "id": "urlaubverw",
   "label": "Urlaub",
   "bild": "chefin__urlaubverw.webp",
-  "voll": "chefin__urlaubverw__voll.webp",
-  "hoehe": 1196
+  "voll": null,
+  "hoehe": 1053
  },
  {
   "role": "chefin",
@@ -969,7 +969,7 @@
   "label": "PSA & Kleidung",
   "bild": "chefin__psakleidung.webp",
   "voll": null,
-  "hoehe": 1078
+  "hoehe": 1097
  },
  {
   "role": "chefin",
@@ -987,7 +987,7 @@
   "label": "Lohn (automatisch)",
   "bild": "chefin__lohnauto.webp",
   "voll": "chefin__lohnauto__voll.webp",
-  "hoehe": 1368
+  "hoehe": 1444
  },
  {
   "role": "chefin",
@@ -1014,7 +1014,7 @@
   "label": "Stundenlöhne",
   "bild": "chefin__loehne.webp",
   "voll": "chefin__loehne__voll.webp",
-  "hoehe": 1571
+  "hoehe": 1294
  },
  {
   "role": "chefin",
@@ -1032,7 +1032,7 @@
   "label": "Stammdaten",
   "bild": "chefin__stamm.webp",
   "voll": "chefin__stamm__voll.webp",
-  "hoehe": 5647
+  "hoehe": 5032
  },
  {
   "role": "chefin",
@@ -1104,7 +1104,7 @@
   "label": "Überwachung",
   "bild": "teamleiter__ueberwachung.webp",
   "voll": "teamleiter__ueberwachung__voll.webp",
-  "hoehe": 1861
+  "hoehe": 1843
  },
  {
   "role": "teamleiter",
@@ -1113,7 +1113,7 @@
   "label": "Cockpit",
   "bild": "teamleiter__cockpit.webp",
   "voll": null,
-  "hoehe": 1062
+  "hoehe": 1073
  },
  {
   "role": "teamleiter",
@@ -1131,7 +1131,7 @@
   "label": "Kosten & Erlöse",
   "bild": "teamleiter__finanzen.webp",
   "voll": "teamleiter__finanzen__voll.webp",
-  "hoehe": 2588
+  "hoehe": 2668
  },
  {
   "role": "teamleiter",
@@ -1140,7 +1140,7 @@
   "label": "Wochenplan",
   "bild": "teamleiter__plan.webp",
   "voll": "teamleiter__plan__voll.webp",
-  "hoehe": 1284
+  "hoehe": 1334
  },
  {
   "role": "teamleiter",
@@ -1185,7 +1185,7 @@
   "label": "Kraftstoff",
   "bild": "teamleiter__fuel.webp",
   "voll": null,
-  "hoehe": 1053
+  "hoehe": 1116
  },
  {
   "role": "teamleiter",
@@ -1212,7 +1212,7 @@
   "label": "Leistungsnachweise",
   "bild": "teamleiter__ln.webp",
   "voll": "teamleiter__ln__voll.webp",
-  "hoehe": 4312
+  "hoehe": 4450
  },
  {
   "role": "teamleiter",
@@ -1248,7 +1248,7 @@
   "label": "Durchführung",
   "bild": "teamleiter__durchfuehrung.webp",
   "voll": "teamleiter__durchfuehrung__voll.webp",
-  "hoehe": 6793
+  "hoehe": 7206
  },
  {
   "role": "teamleiter",
@@ -1257,7 +1257,7 @@
   "label": "Mitteilungen",
   "bild": "teamleiter__msgs.webp",
   "voll": "teamleiter__msgs__voll.webp",
-  "hoehe": 4760
+  "hoehe": 1346
  },
  {
   "role": "teamleiter",
@@ -1347,7 +1347,7 @@
   "label": "Cockpit",
   "bild": "einsatzleiter__cockpit.webp",
   "voll": "einsatzleiter__cockpit__voll.webp",
-  "hoehe": 1377
+  "hoehe": 1388
  },
  {
   "role": "einsatzleiter",
@@ -1365,7 +1365,7 @@
   "label": "Wochenplan",
   "bild": "einsatzleiter__plan.webp",
   "voll": "einsatzleiter__plan__voll.webp",
-  "hoehe": 1336
+  "hoehe": 1386
  },
  {
   "role": "einsatzleiter",
@@ -1446,7 +1446,7 @@
   "label": "Durchführung",
   "bild": "einsatzleiter__durchfuehrung.webp",
   "voll": "einsatzleiter__durchfuehrung__voll.webp",
-  "hoehe": 6793
+  "hoehe": 7206
  },
  {
   "role": "einsatzleiter",
@@ -1454,8 +1454,8 @@
   "id": "msgs",
   "label": "Mitteilungen",
   "bild": "einsatzleiter__msgs.webp",
-  "voll": "einsatzleiter__msgs__voll.webp",
-  "hoehe": 4383
+  "voll": null,
+  "hoehe": 1053
  },
  {
   "role": "einsatzleiter",
@@ -1509,7 +1509,7 @@
   "label": "Fahrzeugliste",
   "bild": "einsatzleiter__fzliste.webp",
   "voll": "einsatzleiter__fzliste__voll.webp",
-  "hoehe": 1269
+  "hoehe": 1337
  },
  {
   "role": "einsatzleiter",
@@ -1518,7 +1518,7 @@
   "label": "Auto ↔ Mitarbeiter",
   "bild": "einsatzleiter__fzzuord.webp",
   "voll": "einsatzleiter__fzzuord__voll.webp",
-  "hoehe": 1578
+  "hoehe": 1476
  },
  {
   "role": "einsatzleiter",
@@ -1581,7 +1581,7 @@
   "label": "Fahrten je Fahrzeug",
   "bild": "einsatzleiter__fzfahrten.webp",
   "voll": "einsatzleiter__fzfahrten__voll.webp",
-  "hoehe": 1747
+  "hoehe": 1759
  },
  {
   "role": "einsatzleiter",
@@ -1626,7 +1626,7 @@
   "label": "Kosten & Erlöse",
   "bild": "statistiker__finanzen.webp",
   "voll": "statistiker__finanzen__voll.webp",
-  "hoehe": 2588
+  "hoehe": 2668
  },
  {
   "role": "statistiker",
@@ -1635,7 +1635,7 @@
   "label": "Rentabilität je Baustelle",
   "bild": "statistiker__rentab.webp",
   "voll": "statistiker__rentab__voll.webp",
-  "hoehe": 2407
+  "hoehe": 2389
  },
  {
   "role": "statistiker",
@@ -1644,7 +1644,7 @@
   "label": "Kosten-Zuordnung",
   "bild": "statistiker__statzuord.webp",
   "voll": "statistiker__statzuord__voll.webp",
-  "hoehe": 2235
+  "hoehe": 2254
  },
  {
   "role": "statistiker",
@@ -1761,7 +1761,7 @@
   "label": "Rentabilität je Baustelle",
   "bild": "projektmanager__rentab.webp",
   "voll": "projektmanager__rentab__voll.webp",
-  "hoehe": 2407
+  "hoehe": 2389
  },
  {
   "role": "projektmanager",
@@ -1814,8 +1814,8 @@
   "id": "msgs",
   "label": "Mitteilungen",
   "bild": "projektmanager__msgs.webp",
-  "voll": "projektmanager__msgs__voll.webp",
-  "hoehe": 4383
+  "voll": null,
+  "hoehe": 1053
  },
  {
   "role": "projektmanager",
@@ -1913,8 +1913,8 @@
   "id": "msgs",
   "label": "Mitteilungen",
   "bild": "lohn__msgs.webp",
-  "voll": "lohn__msgs__voll.webp",
-  "hoehe": 4383
+  "voll": null,
+  "hoehe": 1053
  },
  {
   "role": "lohn",
@@ -1950,7 +1950,7 @@
   "label": "Lohn (automatisch)",
   "bild": "lohn__lohnauto.webp",
   "voll": "lohn__lohnauto__voll.webp",
-  "hoehe": 1368
+  "hoehe": 1444
  },
  {
   "role": "lohn",
@@ -1977,7 +1977,7 @@
   "label": "Stundenlöhne",
   "bild": "lohn__loehne.webp",
   "voll": "lohn__loehne__voll.webp",
-  "hoehe": 1571
+  "hoehe": 1294
  },
  {
   "role": "lohn",
@@ -2058,7 +2058,7 @@
   "label": "Kraftstoff",
   "bild": "kraftstoff__fuel.webp",
   "voll": "kraftstoff__fuel__voll.webp",
-  "hoehe": 1247
+  "hoehe": 1251
  },
  {
   "role": "kraftstoff",
@@ -2066,8 +2066,8 @@
   "id": "msgs",
   "label": "Mitteilungen",
   "bild": "kraftstoff__msgs.webp",
-  "voll": "kraftstoff__msgs__voll.webp",
-  "hoehe": 4383
+  "voll": null,
+  "hoehe": 1053
  },
  {
   "role": "kraftstoff",
@@ -2085,7 +2085,7 @@
   "label": "Fahrzeugliste",
   "bild": "kraftstoff__fzliste.webp",
   "voll": "kraftstoff__fzliste__voll.webp",
-  "hoehe": 1269
+  "hoehe": 1337
  },
  {
   "role": "kraftstoff",
@@ -2094,7 +2094,7 @@
   "label": "Auto ↔ Mitarbeiter",
   "bild": "kraftstoff__fzzuord.webp",
   "voll": "kraftstoff__fzzuord__voll.webp",
-  "hoehe": 1578
+  "hoehe": 1476
  },
  {
   "role": "kraftstoff",
@@ -2157,7 +2157,7 @@
   "label": "Fahrten je Fahrzeug",
   "bild": "kraftstoff__fzfahrten.webp",
   "voll": "kraftstoff__fzfahrten__voll.webp",
-  "hoehe": 1747
+  "hoehe": 1759
  },
  {
   "role": "kraftstoff",
@@ -2255,8 +2255,8 @@
   "id": "msgs",
   "label": "Mitteilungen",
   "bild": "fuhrpark__msgs.webp",
-  "voll": "fuhrpark__msgs__voll.webp",
-  "hoehe": 4383
+  "voll": null,
+  "hoehe": 1053
  },
  {
   "role": "fuhrpark",
@@ -2283,7 +2283,7 @@
   "label": "Fahrzeugliste",
   "bild": "fuhrpark__fzliste.webp",
   "voll": "fuhrpark__fzliste__voll.webp",
-  "hoehe": 1214
+  "hoehe": 1282
  },
  {
   "role": "fuhrpark",
@@ -2292,7 +2292,7 @@
   "label": "Auto ↔ Mitarbeiter",
   "bild": "fuhrpark__fzzuord.webp",
   "voll": "fuhrpark__fzzuord__voll.webp",
-  "hoehe": 1523
+  "hoehe": 1422
  },
  {
   "role": "fuhrpark",
@@ -2355,7 +2355,7 @@
   "label": "Fahrten je Fahrzeug",
   "bild": "fuhrpark__fzfahrten.webp",
   "voll": "fuhrpark__fzfahrten__voll.webp",
-  "hoehe": 1692
+  "hoehe": 1704
  },
  {
   "role": "fuhrpark",
@@ -2453,8 +2453,8 @@
   "id": "msgs",
   "label": "Mitteilungen",
   "bild": "verwaltung__msgs.webp",
-  "voll": "verwaltung__msgs__voll.webp",
-  "hoehe": 4383
+  "voll": null,
+  "hoehe": 1053
  },
  {
   "role": "verwaltung",
@@ -2499,7 +2499,7 @@
   "label": "Dokumente & Scheine",
   "bild": "verwaltung__dokumente.webp",
   "voll": "verwaltung__dokumente__voll.webp",
-  "hoehe": 2323
+  "hoehe": 2206
  },
  {
   "role": "verwaltung",
@@ -2516,8 +2516,8 @@
   "id": "urlaubverw",
   "label": "Urlaub",
   "bild": "verwaltung__urlaubverw.webp",
-  "voll": "verwaltung__urlaubverw__voll.webp",
-  "hoehe": 1196
+  "voll": null,
+  "hoehe": 1053
  },
  {
   "role": "verwaltung",
@@ -2535,7 +2535,7 @@
   "label": "PSA & Kleidung",
   "bild": "verwaltung__psakleidung.webp",
   "voll": null,
-  "hoehe": 1078
+  "hoehe": 1097
  },
  {
   "role": "verwaltung",
@@ -2553,7 +2553,7 @@
   "label": "Stammdaten",
   "bild": "verwaltung__stamm.webp",
   "voll": "verwaltung__stamm__voll.webp",
-  "hoehe": 4975
+  "hoehe": 4352
  },
  {
   "role": "verwaltung",
@@ -2651,8 +2651,8 @@
   "id": "msgs",
   "label": "Mitteilungen",
   "bild": "material__msgs.webp",
-  "voll": "material__msgs__voll.webp",
-  "hoehe": 4374
+  "voll": null,
+  "hoehe": 1053
  },
  {
   "role": "material",
@@ -2742,7 +2742,7 @@
   "label": "Leistungsnachweise",
   "bild": "lnb__ln.webp",
   "voll": "lnb__ln__voll.webp",
-  "hoehe": 4312
+  "hoehe": 4450
  },
  {
   "role": "lnb",
@@ -2750,8 +2750,8 @@
   "id": "msgs",
   "label": "Mitteilungen",
   "bild": "lnb__msgs.webp",
-  "voll": "lnb__msgs__voll.webp",
-  "hoehe": 4374
+  "voll": null,
+  "hoehe": 1053
  },
  {
   "role": "lnb",
@@ -2796,7 +2796,7 @@
   "label": "plan",
   "bild": "ma__plan.webp",
   "voll": "ma__plan__voll.webp",
-  "hoehe": 2351
+  "hoehe": 2393
  },
  {
   "role": "ma",

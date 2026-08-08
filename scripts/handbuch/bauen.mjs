@@ -1,236 +1,208 @@
 // ============================================================
-//  JOSAN Cockpit Academy — construction de la collection.
+//  Notices d'utilisation Josan Cockpit — construction.
 //    node scripts/handbuch/bauen.mjs
-//  Lit scripts/handbuch/inhalt/*.mjs et écrit docs/handbuch/*.html.
-//  Les captures sont produites séparément par aufnehmen.mjs.
+//
+//  Une notice générale, et une notice séparée par profil. Rien d'autre.
+//  Sortie : docs/handbuch/index.html + guide-general.html + <profil>.html
 // ============================================================
 import { writeFileSync, mkdirSync, existsSync, copyFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   META, page, cover, sec, shot, suite, tuiles, tableau, chaine, proc, journee,
-  veux, voisins, carte, grille, p, t, lead, pts, check, bq, att, ok, info,
+  veux, voisins, carte, grille, p, t, lead, pts, check, bq, att, ok, info, bilderFehlen,
 } from "./gabarit.mjs";
 import { PROFILE } from "./inhalt/profile.mjs";
 import { GUIDE_GENERAL } from "./inhalt/general.mjs";
-import { TRANSVERSAL } from "./inhalt/transversal.mjs";
 
 const ICI = dirname(fileURLToPath(import.meta.url));
 const OUT = resolve(ICI, "../../docs/handbuch");
-mkdirSync(OUT, { recursive: true });
+mkdirSync(resolve(OUT, "bilder"), { recursive: true });
 
-// Le logo de la marque, à côté des captures (couvertures).
 const logoSrc = resolve(ICI, "../../public/logo.png");
 if (existsSync(logoSrc)) copyFileSync(logoSrc, resolve(OUT, "bilder/logo.png"));
 
-
-/* ============================================================
-   UN GUIDE COMPLET DE PROFIL
-   ============================================================ */
-function guide(x) {
-  const B = [];
-
-  // — index « je veux… »
-  B.push(sec(1, "Je veux…", "l'index par intention",
-    p("Cette page remplace la table des matières. Trouvez votre geste, sautez au bon endroit.") +
-    veux(x.veux)));
-
-  // — bienvenue + rôle
-  B.push(sec(2, "Votre rôle dans Josan Cockpit", x.titel,
-    lead(x.intro) +
-    grille(2, [
-      carte("✓", "Ce que vous portez", pts(x.darf, "oui")),
-      carte("⛔", "Ce qui ne vous appartient pas", pts(x.darfNicht, "non")),
-    ]) +
-    (x.rolleNote ? bq("À retenir", p(x.rolleNote)) : "")));
-
-  // — cockpit
-  B.push(sec(3, "Votre cockpit en un coup d'œil", "l'écran d'accueil",
-    p(x.cockpit.txt) +
-    shot(x.cockpit.bild, x.cockpit.legende || "", x.cockpit.reperes) +
-    (x.cockpit.apres ? bq("Ce que vous devez voir en 10 secondes", pts(x.cockpit.apres)) : "")));
-
-  // — navigation
-  B.push(sec(4, "Votre menu", "ce qui s'ouvre et pourquoi",
-    p(x.navTxt || "Le menu de gauche ne montre que ce que votre profil a le droit de voir. Un écran absent n'est pas caché par erreur : il appartient à un autre service.") +
-    (x.fenster === false ? "" : shot(`${x.rolle}__fenster`, "La fenêtre entière : le menu à gauche, le contenu à droite.")) +
-    x.navigation.map((g) => `<h4>${g.grp}</h4>` + tableau(["Écran", "À quoi il sert"], g.vues.map((v) => [`**${v.label}**`, v.txt]))).join("")));
-
-  // — journée type
-  B.push(sec(5, "Une journée type", "le rythme réel du poste",
-    journee(x.arbeitstag)));
-
-  // — écrans un par un
-  B.push(sec(6, "Vos écrans, un par un", `${x.bereiche.length} écrans détaillés`,
-    x.bereiche.map((b, i) => `<h3 id="b-${b.id}">${b.titel}</h3>` +
-      shot(b.bild, b.legende || "", b.reperes || []) +
-      `<h4>Ce que vous voyez ici</h4>${p(b.sehen)}` +
-      `<h4>Ce que vous pouvez y faire</h4>${pts(b.tun)}` +
-      (b.status && b.status.length ? `<h4>Ce que veulent dire les statuts</h4>${tableau(["Statut", "Signification"], b.status)}` : "") +
-      (b.danach && b.danach.length ? bq("Et après ? ce que l'app enchaîne toute seule", pts(b.danach)) : "") +
-      (b.att ? att("Attention", p(b.att)) : "")
-    ).join("")));
-
-  // — procédures
-  B.push(sec(7, "Les procédures, pas à pas", `${x.procedures.length} gestes du quotidien`,
-    p("Chaque procédure suit le même plan : l'objectif, ce qu'il faut avant, les étapes, ce que l'application fait ensuite toute seule, et à quoi on reconnaît que c'est réussi.") +
-    x.procedures.map(proc).join("")));
-
-  // — coulisses
-  B.push(sec(8, "Ce qui se passe en coulisse", "les chaînes de conséquences",
-    p("Josan Cockpit est un système lié. Une action ne s'arrête presque jamais à l'écran où vous l'avez faite. Voici les chaînes que vos gestes déclenchent.") +
-    x.hintergrund.map((h) => `<h3>${h.titre}</h3>${p(h.txt)}${chaine(h.chaine)}${h.geprueft ? bq("Vérifié automatiquement", pts(h.geprueft)) : ""}`).join("")));
-
-  // — coopération
-  B.push(sec(9, "Travailler avec les autres services", "qui reçoit quoi de vous",
-    tableau(["Service", "Ce qui circule entre vous"], x.zusammen) +
-    (x.voisins ? `<h4>Les guides voisins</h4>` + voisins(x.voisins) : "")));
-
-  // — notifications, tâches, Verlauf
-  B.push(sec(10, "Notifications, tâches et traçabilité", "la cloche, le coin todo, le Verlauf",
-    `<h3>Ce que la cloche vous apporte</h3>` + tableau(["Notification", "Ce qu'elle attend de vous"], x.notifs.empfangen) +
-    (x.notifs.ausgeloest && x.notifs.ausgeloest.length ? `<h3>Ce que vos gestes déclenchent chez les autres</h3>` + tableau(["Votre geste", "Qui est prévenu"], x.notifs.ausgeloest) : "") +
-    `<h3>Vos tâches</h3>` + p(x.aufgabenTxt || "L'écran **Meine Aufgaben** rassemble trois sources : ce que vous vous notez, ce qu'un autre profil vous assigne, et ce que l'app détecte toute seule (les **System-Vorschläge**). Un calendrier, une liste, des échéances.") +
-    `<h3>Le Verlauf</h3>` + p(x.verlaufTxt || "Chaque décision laisse une trace : qui, quand, quoi, l'état avant et après, avec le motif. Le Verlauf ne se corrige jamais — c'est ce qui lui donne sa valeur.")));
-
-  // — erreurs fréquentes
-  B.push(sec(11, "Erreurs fréquentes", "les reconnaître et les réparer",
-    x.fehler.map((f) => `<div class="carte"><div class="carte-h"><span class="ic">⚠</span><b>${f.titre}</b></div>
-      <h4>Comment la repérer</h4>${p(f.erkennen)}
-      <h4>Comment la corriger</h4>${p(f.loesen)}
-      ${f.danach ? bq("Ce qui se passe ensuite", p(f.danach)) : ""}</div>`).join("")));
-
-  // — checklist
-  B.push(sec(12, "Votre checklist quotidienne", "à cocher chaque jour",
-    grille(2, [
-      carte("☀", "Le matin", check(x.checkliste.morgens)),
-      carte("🌙", "Avant de partir", check(x.checkliste.abends)),
-    ])));
-
-  // — quick reference + FAQ + glossaire
-  B.push(sec(13, "Quick Reference", "l'essentiel sur une page",
-    tableau(["Vous voulez", "Où", "Bon réflexe"], x.quickref)));
-
-  B.push(sec(14, "Questions fréquentes", "",
-    x.faq.map(([q, r]) => `<div class="carte"><b style="display:block;margin-bottom:5px">${q}</b>${p(r)}</div>`).join("")));
-
-  B.push(sec(15, "Glossaire", "les mots de l'écran",
-    tableau(["Mot allemand", "Ce que c'est"], (x.glossar || []).concat(GLOSSAR_COMMUN))));
-
-  return page({
-    titre: `JOSAN Cockpit Academy — ${x.titel}`,
-    description: x.mission,
-    cover: cover({
-      h1: x.h1 || `Manuel <em>d'utilisation</em>`,
-      claim: `${x.titel} — ${x.claim}`,
-      sous: x.mission,
-      bild: x.cockpit.bild,
-      kicker: "Josan Cockpit Academy · Guide complet",
-    }),
-    corps: B.join("\n"),
-    pied: `Guide ${x.titel}`,
-  });
-}
-
-/* ============================================================
-   QUICK START — une page, recto
-   ============================================================ */
-function quickstart(x) {
-  const q = x.quickstart;
-  const B = [];
-  B.push(`<div class="bloc">${lead(q.intro || x.mission)}</div>`);
-  B.push(sec(1, "Mes zones", "ce que j'ouvre chaque jour",
-    tableau(["Écran", "Pour quoi faire"], q.bereiche)));
-  B.push(sec(2, "Chaque matin", "",
-    check(q.morgens)));
-  B.push(sec(3, q.endeTitel || "En fin de journée", "",
-    check(q.ende)));
-  B.push(sec(4, "Les cinq règles à ne pas oublier", "",
-    pts(q.regeln)));
-  B.push(sec(5, "Si ça coince", "",
-    tableau(["Symptôme", "Réflexe"], q.wenn)));
-  B.push(`<p class="muted">Guide complet : <a href="${x.id}.html">Manuel ${x.titel}</a> · Guide général : <a href="guide-general.html">navigation, cloche, recherche, Verlauf</a>.</p>`);
-  return page({
-    titre: `Prise en main — ${x.titel}`,
-    description: `Une page pour commencer : ${x.titel}.`,
-    cover: cover({
-      h1: `Prise en <em>main</em>`,
-      claim: `${x.titel} — ${x.claim}`,
-      sous: q.sous || "Une page pour commencer aujourd'hui, sans formation orale.",
-      kicker: "Josan Cockpit Academy · Prise en main",
-    }),
-    corps: B.join("\n"),
-    pied: `Prise en main — ${x.titel}`,
-  });
-}
-
-const GLOSSAR_COMMUN = [
+const GLOSSAIRE_COMMUN = [
   ["**Schicht**", "un service : un jour, une plage horaire, un chantier, une fonction."],
-  ["**Baustelle**", "le chantier. Dans le plan, il porte un « Kasten » (bloc) avec ses sept jours."],
+  ["**Baustelle**", "le chantier. Dans le plan, il occupe un « Kasten » (bloc) couvrant sept jours."],
   ["**Einsatzplanung / Wochenplan**", "le tableau de planification de la semaine."],
-  ["**Bestätigung**", "la confirmation d'un Mitarbeiter sur une Schicht : bestätigen / ablehnen / pendeln."],
-  ["**Leistungsnachweis (LN)**", "l'attestation de prestation signée par le client — sans elle, pas de facture."],
-  ["**Sakra**", "le Mitarbeiter désigné sur une Schicht pour rapporter le LN (fonction 150 SA)."],
-  ["**A-Nummer**", "le numéro de commande du client, clé de rattachement des LN et des Rechnungen."],
+  ["**Bestätigung**", "la réponse d'un Mitarbeiter à une Schicht : bestätigen, ablehnen ou pendeln."],
+  ["**Leistungsnachweis (LN)**", "l'attestation de prestation signée par le client. Sans LN accepté, le chantier n'est pas facturable."],
+  ["**Sakra**", "le Mitarbeiter désigné sur une Schicht pour fournir le LN (fonction 150 SA)."],
+  ["**A-Nummer**", "le numéro de commande du client. Il sert de clé de rattachement des LN et des Rechnungen."],
   ["**Tankbeleg**", "le justificatif de carburant déposé par le Mitarbeiter."],
-  ["**Datencenter**", "toutes les pièces de l'app, classées automatiquement par domaine."],
-  ["**Verlauf**", "le journal « qui a fait quoi », en lecture seule."],
+  ["**Datencenter**", "l'ensemble des pièces de l'application, classées par domaine."],
+  ["**Verlauf**", "le journal des décisions : qui a fait quoi, quand."],
   ["**Stammdaten**", "les données de référence : fonctions, taux, majorations, pauses, consommations."],
 ];
 
 /* ============================================================
-   PORTAIL
+   UNE NOTICE DE PROFIL
+   ============================================================ */
+function notice(x) {
+  const q = x.quickstart;
+  const B = [];
+  let n = 0;
+  const S = (titre, sub, inner) => B.push(sec(++n, titre, sub, inner));
+
+  S("Index par tâche", "trouver directement le geste recherché",
+    p("Cette page remplace la table des matières : elle renvoie à la section correspondant à chaque tâche.") +
+    veux(x.veux));
+
+  S("Prise en main", "l'essentiel pour commencer",
+    lead(q.intro) +
+    `<h3>Écrans utilisés</h3>` + tableau(["Écran", "Fonction"], q.bereiche) +
+    grille(2, [
+      carte("1", "Chaque matin", check(q.morgens)),
+      carte("2", q.endeTitel || "En fin de journée", check(q.ende)),
+    ]) +
+    `<h3>Cinq règles</h3>` + pts(q.regeln) +
+    `<h3>En cas de blocage</h3>` + tableau(["Symptôme", "Cause et correction"], q.wenn));
+
+  S("Rôle et périmètre", x.titel,
+    lead(x.intro) +
+    grille(2, [
+      carte("✓", "Attributions", pts(x.darf, "oui")),
+      carte("⛔", "Hors périmètre", pts(x.darfNicht, "non")),
+    ]) +
+    (x.rolleNote ? bq("Point à retenir", p(x.rolleNote)) : ""));
+
+  S("Écran d'accueil", "",
+    p(x.cockpit.txt) +
+    shot(x.cockpit.bild, x.cockpit.legende || "", x.cockpit.reperes) +
+    (x.cockpit.apres ? bq("Points à contrôler à l'ouverture", pts(x.cockpit.apres)) : ""));
+
+  S("Menu", "les écrans accessibles à ce profil",
+    p(x.navTxt || "Le menu latéral n'affiche que les écrans autorisés pour ce profil. Un écran absent relève d'un autre service.") +
+    (x.fenster === false ? "" : shot(`${x.rolle}__fenster`, "Disposition de la fenêtre : menu à gauche, contenu à droite.")) +
+    x.navigation.map((g) => `<h4>${g.grp}</h4>` + tableau(["Écran", "Fonction"], g.vues.map((v) => [`**${v.label}**`, v.txt]))).join(""));
+
+  S("Déroulé d'une journée", "répartition indicative des tâches", journee(x.arbeitstag));
+
+  S("Écrans", `${x.bereiche.length} écrans détaillés`,
+    x.bereiche.map((b) => `<h3 id="b-${b.id}">${b.titel}</h3>` +
+      shot(b.bild, b.legende || "", b.reperes || []) +
+      `<h4>Contenu de l'écran</h4>${p(b.sehen)}` +
+      `<h4>Actions disponibles</h4>${pts(b.tun)}` +
+      (b.status && b.status.length ? `<h4>Statuts</h4>${tableau(["Statut", "Signification"], b.status)}` : "") +
+      (b.danach && b.danach.length ? bq("Effets automatiques", pts(b.danach)) : "") +
+      (b.att ? att("Point de vigilance", p(b.att)) : "")
+    ).join(""));
+
+  S("Procédures", `${x.procedures.length} procédures`,
+    p("Chaque procédure indique l'objectif, les pré-requis, les étapes, la réaction du système, les modules concernés et le résultat attendu.") +
+    x.procedures.map(proc).join(""));
+
+  S("Effets sur les autres modules", "propagation des actions",
+    p("Une action est rarement limitée à l'écran où elle est effectuée. Les enchaînements ci-dessous décrivent ce que déclenche chaque geste.") +
+    x.hintergrund.map((h) => `<h3>${h.titre}</h3>${p(h.txt)}${chaine(h.chaine)}${h.geprueft ? bq("Contrôles effectués par l'application", pts(h.geprueft)) : ""}`).join(""));
+
+  S("Échanges avec les autres services", "",
+    tableau(["Service", "Objet des échanges"], x.zusammen) +
+    (x.voisins ? `<h4>Notices associées</h4>` + voisins(x.voisins) : ""));
+
+  S("Notifications, tâches et journal", "",
+    `<h3>Notifications reçues</h3>` + tableau(["Notification", "Action attendue"], x.notifs.empfangen) +
+    (x.notifs.ausgeloest && x.notifs.ausgeloest.length ? `<h3>Notifications émises</h3>` + tableau(["Action", "Destinataire"], x.notifs.ausgeloest) : "") +
+    `<h3>Tâches</h3>` + p(x.aufgabenTxt || "L'écran **Meine Aufgaben** regroupe trois sources : les tâches saisies par l'utilisateur, celles assignées par un autre profil, et les **System-Vorschläge** détectés automatiquement par l'application. Affichage en calendrier ou en liste, avec échéances.") +
+    `<h3>Journal (Verlauf)</h3>` + p(x.verlaufTxt || "Chaque décision est enregistrée avec son auteur, sa date, l'état avant et après, et le motif. Une ligne erronée n'est pas supprimée : elle est rectifiée par une nouvelle entrée, l'originale restant visible."));
+
+  S("Erreurs fréquentes", "",
+    x.fehler.map((f) => `<div class="carte"><div class="carte-h"><span class="ic">!</span><b>${f.titre}</b></div>
+      <h4>Constat</h4>${p(f.erkennen)}
+      <h4>Correction</h4>${p(f.loesen)}
+      ${f.danach ? bq("Après correction", p(f.danach)) : ""}</div>`).join(""));
+
+  S("Contrôles quotidiens", "",
+    grille(2, [
+      carte("1", "Le matin", check(x.checkliste.morgens)),
+      carte("2", "En fin de journée", check(x.checkliste.abends)),
+    ]));
+
+  S("Aide-mémoire", "",
+    tableau(["Objectif", "Emplacement", "Remarque"], x.quickref));
+
+  S("Questions fréquentes", "",
+    x.faq.map(([qq, r]) => `<div class="carte"><b style="display:block;margin-bottom:5px">${qq}</b>${p(r)}</div>`).join(""));
+
+  S("Glossaire", "",
+    tableau(["Terme", "Définition"], (x.glossar || []).concat(GLOSSAIRE_COMMUN)));
+
+  return page({
+    titre: `Notice d'utilisation — ${x.titel}`,
+    description: x.mission,
+    cover: cover({
+      h1: `Notice <em>d'utilisation</em>`,
+      claim: x.titel,
+      sous: x.mission,
+      // La page de connexion, et non l'écran d'accueil du profil : c'est le
+      // seul écran commun à tous, et surtout le seul cliché complet. Les
+      // captures d'écran d'accueil sont cadrées à la prise de vue, si bien
+      // que la couverture s'ouvrait sur une image visiblement coupée.
+      bild: "login",
+      legende: "L'adresse de l'application ouvre sur cet écran.",
+    }),
+    corps: B.join("\n"),
+    pied: `Notice ${x.titel}`,
+    accent: x.farbe,
+  });
+}
+
+/* ============================================================
+   SOMMAIRE DE LA COLLECTION
    ============================================================ */
 function portail() {
-  const cartes = PROFILE.map((x) => `<div class="tuile-g">
+  const cartes = PROFILE.map((x) => `<div class="tuile-g" style="--acc:${x.farbe}">
     <span class="ic">${x.ic}</span>
-    <a href="${x.id}.html" class="titre"><b>${x.titel}</b></a><span class="cl">${x.claim}</span>
+    <a href="${x.id}.html" class="titre"><b>${x.titel}</b></a>
     <p>${t(x.mission)}</p>
-    <span class="liens"><a href="${x.id}.html">Guide complet</a><a href="${x.id}-quickstart.html">Prise en main</a></span>
+    <span class="liens"><a href="${x.id}.html">Notice</a><a href="pdf/${x.id}.pdf">PDF</a></span>
   </div>`).join("");
 
   const corps = [
-    sec(1, "La collection", `${PROFILE.length} profils · ${PROFILE.length * 2 + 3} documents`,
-      lead("Chaque personne qui ouvre Josan Cockpit a son guide. Il montre ses écrans, ses gestes, et surtout ce qui se passe ailleurs dans l'entreprise après chacune de ses actions. Aucun guide n'oblige à en lire un autre.") +
+    sec(1, "Composition", `1 notice générale · ${PROFILE.length} notices de profil`,
+      lead("Chaque profil dispose de sa propre notice. Elle décrit ses écrans, ses procédures et les effets de ses actions sur les autres modules. Les notices sont indépendantes : aucune ne suppose la lecture d'une autre.") +
       tuiles([
-        { v: PROFILE.length, l: "profils couverts", c: "" },
-        { v: PROFILE.length * 2 + 3, l: "documents", c: "bleu" },
-        { v: "460+", l: "captures réelles", c: "vert" },
-        { v: META.app, l: "version de l'app", c: "ambre" },
+        { v: PROFILE.length + 1, l: "notices" },
+        { v: PROFILE.length, l: "profils", c: "bleu" },
+        { v: "500+", l: "captures d'écran", c: "vert" },
+        { v: META.app, l: "version de l'application", c: "ambre" },
       ])),
-    sec(2, "Commencer", "trois portes d'entrée",
-      grille(3, [
-        carte("📘", "Guide général", p("La philosophie de l'app, la navigation, la cloche, la recherche, les tâches, le Verlauf et la sécurité. Valable pour tout le monde.") + `<p><a href="guide-general.html">Ouvrir le guide général →</a></p>`),
-        carte("🔗", "Workflows transversaux", p("Ce qui relie les profils : une Schicht planifiée, confirmée, exécutée, prouvée, facturée, payée, analysée.") + `<p><a href="workflows.html">Voir les chaînes →</a></p>`),
-        carte("⚡", "Prise en main", p("Une page par profil, pour commencer le matin même. Le guide complet peut attendre l'après-midi.") + `<p class="muted">Lien depuis chaque guide.</p>`),
+    sec(2, "Par où commencer", "",
+      grille(2, [
+        carte("1", "Notice générale", p("Éléments communs à tous les profils : principes de fonctionnement, connexion, navigation, notifications, recherche, tâches, Datencenter, journal, sécurité, et enchaînements entre services.") + `<p><a href="guide-general.html">Ouvrir la notice générale</a></p>`),
+        carte("2", "Notice de profil", p("Une notice par profil. Elle débute par une prise en main : écrans utilisés, contrôles quotidiens, cinq règles principales. Le reste se consulte à la demande.") + `<p class="muted">Voir la liste ci-dessous.</p>`),
       ])),
-    sec(3, "Les guides par profil", "",
+    sec(3, "Notices par profil", "",
       `<div class="portail">${cartes}</div>`),
-    sec(4, "Comment lire un guide", "la même structure partout",
-      tableau(["Section", "Ce qu'elle vous donne"], [
-        ["**Je veux…**", "l'index par intention : votre geste, pas un numéro de chapitre."],
-        ["**Votre rôle**", "ce que vous portez, et ce qui ne vous appartient pas."],
-        ["**Votre cockpit**", "l'écran d'accueil avec des repères numérotés."],
-        ["**Votre menu**", "chaque entrée, à quoi elle sert."],
-        ["**Une journée type**", "le rythme réel du poste, heure par heure."],
-        ["**Vos écrans**", "capture, ce que vous voyez, ce que vous pouvez faire, ce que disent les statuts, ce qui suit."],
-        ["**Les procédures**", "objectif, pré-requis, étapes, réaction du système, modules touchés, résultat."],
-        ["**En coulisse**", "les chaînes de conséquences de vos actions."],
-        ["**Erreurs fréquentes**", "les repérer, les réparer."],
-        ["**Checklist · Quick Reference · FAQ · Glossaire**", "l'outil de travail quotidien."],
+    sec(4, "Structure d'une notice", "identique pour tous les profils",
+      tableau(["Section", "Contenu"], [
+        ["**Index par tâche**", "renvoi direct vers la section correspondant à un geste."],
+        ["**Prise en main**", "écrans utilisés, contrôles quotidiens, cinq règles, blocages courants."],
+        ["**Rôle et périmètre**", "attributions du profil et éléments hors de son périmètre."],
+        ["**Écran d'accueil**", "capture annotée avec repères numérotés."],
+        ["**Menu**", "liste des écrans accessibles et leur fonction."],
+        ["**Déroulé d'une journée**", "répartition indicative des tâches."],
+        ["**Écrans**", "pour chaque écran : contenu, actions, statuts, effets automatiques."],
+        ["**Procédures**", "objectif, pré-requis, étapes, réaction du système, modules concernés, résultat."],
+        ["**Effets sur les autres modules**", "enchaînements déclenchés par les actions du profil."],
+        ["**Erreurs fréquentes**", "constat, correction, état après correction."],
+        ["**Contrôles quotidiens · Aide-mémoire · FAQ · Glossaire**", "références d'usage courant."],
       ])),
   ].join("\n");
 
   return page({
-    titre: "JOSAN Cockpit Academy",
+    titre: "Notices d'utilisation — Josan Cockpit",
+    description: "Notices d'utilisation de Josan Cockpit : une notice générale et une notice par profil.",
     cover: cover({
-      h1: `Cockpit <em>Academy</em>`,
-      claim: "Manuels d'utilisation & guides de processus",
-      sous: "La collection complète des guides d'utilisation de Josan Cockpit — un par profil, avec les écrans réels de l'application.",
-      kicker: "Josan-Bahnbetrieb",
+      h1: `Notices <em>d'utilisation</em>`,
+      claim: "Josan Cockpit",
+      sous: "Une notice générale et une notice par profil, illustrées par les écrans de l'application.",
+      bild: "login",
+      legende: "L'adresse de l'application ouvre sur cet écran.",
     }),
     corps,
-    pied: "Portail de la collection",
+    pied: "Sommaire",
     actif: "index",
   });
 }
@@ -242,10 +214,12 @@ let n = 0;
 const ecrire = (f, html) => { writeFileSync(resolve(OUT, f), html, "utf8"); n++; console.log("  ·", f); };
 
 ecrire("index.html", portail());
-ecrire("guide-general.html", GUIDE_GENERAL({ page, cover, sec, shot, tuiles, tableau, chaine, journee, carte, grille, p, lead, pts, check, bq, att, ok, info, veux, proc, suite }));
-ecrire("workflows.html", TRANSVERSAL({ page, cover, sec, shot, tuiles, tableau, chaine, carte, grille, p, lead, pts, bq, att, ok, info }));
-for (const x of PROFILE) {
-  ecrire(`${x.id}.html`, guide(x));
-  ecrire(`${x.id}-quickstart.html`, quickstart(x));
-}
-console.log(`\n✓ ${n} pages écrites dans docs/handbuch`);
+ecrire("guide-general.html", GUIDE_GENERAL({
+  page, cover, sec, shot, tuiles, tableau, chaine, journee, carte, grille,
+  p, lead, pts, check, bq, att, ok, info, veux, proc, suite,
+}));
+for (const x of PROFILE) ecrire(`${x.id}.html`, notice(x));
+
+const fehlen = bilderFehlen();
+if (fehlen.length) console.log("\n⚠ captures introuvables :", fehlen.join(", "));
+console.log(`\n✓ ${n} pages (sommaire + notice générale + ${PROFILE.length} notices de profil)`);

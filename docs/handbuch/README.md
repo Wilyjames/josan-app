@@ -1,83 +1,125 @@
-# JOSAN Cockpit Academy — la collection des manuels
+# Notices d'utilisation — Josan Cockpit
 
-Une notice d'utilisation par profil, en français, avec les écrans réels de
-l'application. Ouvrir **`index.html`** dans un navigateur : tout part de là.
-Les pages sont responsives — elles se lisent aussi bien sur téléphone que sur
-grand écran — et les mêmes fichiers produisent les PDF A4.
+Une notice générale et une notice par profil, en français, illustrées par les
+écrans de l'application. Point d'entrée : **`index.html`**. Les pages sont
+responsives (téléphone et grand écran) et produisent les PDF A4 sans mise en
+page distincte.
 
-## Ce que contient le dossier
+## Contenu du dossier
 
 | | |
 |---|---|
-| `index.html` | le portail de la collection |
-| `guide-general.html` | le socle commun : philosophie, navigation, cloche, recherche, tâches, Datencenter, Verlauf, sécurité |
-| `workflows.html` | les onze chaînes qui relient les profils, la carte des notifications, les cinq verrous |
-| `<profil>.html` | le manuel complet d'un profil (15 sections) |
-| `<profil>-quickstart.html` | la prise en main d'une page |
-| `academy.css` | la charte : palette, formes et rythmes repris de `src/styles.js` |
-| `bilder/` | 459 captures réelles de l'application (WebP) |
-| `pdf/` | les 31 documents en A4, prêts à imprimer ou à envoyer |
-| `manifest.json` | l'inventaire des captures (rôle, vue, fichier, hauteur) |
+| `index.html` | sommaire de la collection |
+| `guide-general.html` | notice générale : principes de fonctionnement, connexion, navigation, notifications, recherche, tâches, Datencenter, journal, cloisonnement des données, environnements de test, et enchaînements entre services |
+| `<profil>.html` | notice d'un profil, 16 sections |
+| `academy.css` | feuille de style : palette et formes reprises de `src/styles.js` |
+| `bilder/` | captures d'écran de l'application (WebP) |
+| `pdf/` | les 16 documents au format A4 |
+| `manifest.json` | inventaire des captures (rôle, vue, fichier, hauteur) |
 
-Les 14 profils couverts : Mitarbeiter · Sakra · Einsatzleitung · Kraftstoff ·
-Fuhrpark · Materialwirtschaft · LN-Management · Verwaltung · Lohnbuchhaltung ·
-Statistiker · Projektmanager · Teamleiter · Geschäftsführung · Administrator.
+Profils couverts : Mitarbeiter, Sakra, Einsatzleitung, Kraftstoff, Fuhrpark,
+Materialwirtschaft, LN-Management, Verwaltung, Lohnbuchhaltung, Statistiker,
+Projektmanager, Teamleiter, Geschäftsführung, Administrator.
 
-## Régénérer
+## Structure d'une notice
 
-Les trois scripts vivent dans `scripts/handbuch/`. Ils ont besoin de Chrome (ou
-Edge) et d'une seule dépendance, à installer une fois :
+Index par tâche · Prise en main · Rôle et périmètre · Écran d'accueil · Menu ·
+Déroulé d'une journée · Écrans · Procédures · Effets sur les autres modules ·
+Échanges avec les autres services · Notifications, tâches et journal · Erreurs
+fréquentes · Contrôles quotidiens · Aide-mémoire · Questions fréquentes ·
+Glossaire.
+
+## Régénération
+
+Les scripts se trouvent dans `scripts/handbuch/`. Ils requièrent Chrome (ou
+Edge) et une dépendance à installer une fois :
 
 ```bash
 npm i -D puppeteer-core
 ```
 
-### 1. Reprendre les captures
+### 1. Captures
 
-Le serveur de développement doit tourner. Le script ouvre l'application en mode
-démo (`?dev=dispo` + `sessionStorage.josan_demo`), ce qui met `storage.DEMO` à
-`true` : **tout vit en mémoire, aucune écriture ne part vers Supabase.**
+Le serveur de développement doit être démarré. Le script ouvre l'application en
+mode démonstration (`?dev=dispo` avec `sessionStorage.josan_demo`), ce qui place
+`storage.DEMO` à `true` : les données restent en mémoire et aucune écriture
+n'est transmise à Supabase.
 
 ```bash
 JOSAN_URL=http://localhost:5173 node scripts/handbuch/aufnehmen.mjs
 ```
 
-Il parcourt les 12 profils Disposition, tous leurs écrans, les six onglets du
-Mitarbeiter et l'écran de connexion. Un rôle seul : ajouter son nom en second
-argument (`… aufnehmen.mjs docs/handbuch/bilder einsatzleiter`).
+Le script parcourt les 12 profils Disposition et leurs écrans, les six onglets
+du profil Mitarbeiter et l'écran de connexion. Pour un seul profil, indiquer son
+identifiant en second argument.
 
-Deux formats par vue : `<rôle>__<vue>.webp` (le contenu seul, sans le menu
-latéral) et `<rôle>__<vue>__voll.webp` quand l'écran est plus long. Plus une
-fenêtre entière par profil (`<rôle>__fenster.webp`), seule image où le menu est
-le sujet.
+Deux formats sont produits par vue : `<rôle>__<vue>.webp` (contenu seul, sans le
+menu latéral) et `<rôle>__<vue>__voll.webp` pour les écrans plus longs. Une
+capture de fenêtre complète est produite par profil (`<rôle>__fenster.webp`) et
+utilisée dans la section « Menu ».
 
-### 2. Reconstruire les pages
+### 2. Pages
 
 ```bash
 node scripts/handbuch/bauen.mjs
 ```
 
-Le contenu vit dans `scripts/handbuch/inhalt/` — un fichier par profil, plus
-`general.mjs` et `transversal.mjs`. Le gabarit commun (`gabarit.mjs`) garantit
-que les 14 guides ont exactement la même structure.
+Le contenu se trouve dans `scripts/handbuch/inhalt/` : un fichier par profil,
+plus `general.mjs`. Le gabarit commun (`gabarit.mjs`) assure une structure
+identique pour toutes les notices.
 
-### 3. Réexporter les PDF
+### 3. PDF
 
 ```bash
 node scripts/handbuch/pdf.mjs
 ```
 
-Les captures sont ré-encodées à 1100 px de large avant impression : sans cela un
-guide pesait 18 Mo. Un seul document : `node scripts/handbuch/pdf.mjs mitarbeiter`.
+Les captures sont ré-encodées à 1100 px de large avant impression, ce qui ramène
+chaque document sous 5 Mo. Pour un seul document, indiquer son nom en argument.
 
-## Quand faut-il régénérer ?
+Un PDF ouvert dans une visionneuse est verrouillé par Windows : l'export le
+signale, poursuit les autres et rappelle en fin de course les fichiers à
+reprendre une fois refermés.
 
-Chaque manuel porte en couverture la version de l'application et la référence du
-commit. Quand un écran change, reprenez les captures et reconstruisez ; quand une
-règle métier change, corrigez le fichier de contenu du profil concerné.
+La teinte de la notice couvre toute la page, marges comprises. Elle vient de
+trois réglages solidaires : `@page` dans `academy.css` (seul endroit qui fixe les
+marges, il prime sur celles passées à l'export), le fond appliqué à `html, body`
+à l'impression, et les deux bandeaux d'en-tête et de pied de `pdf.mjs` qui
+peignent les marges que Chrome laisse blanches. Leurs hauteurs sont mesurées :
+les modifier au jugé fait réapparaître soit un liseré blanc au bord, soit un
+recouvrement du haut de page.
 
-## Poids
+### Couverture
 
-`bilder/` pèse ~54 Mo et `pdf/` ~43 Mo. Si le dépôt ne doit pas les porter,
-ajoutez `docs/handbuch/pdf/` à `.gitignore` : les PDF se régénèrent en une
-commande à partir des pages HTML.
+Les seize couvertures ouvrent sur la même capture, `login.webp` : c'est le seul
+écran commun à tous les profils, et surtout le seul cliché complet. Les captures
+d'écran d'accueil sont cadrées à la prise de vue, si bien que la couverture
+s'ouvrait sur une image visiblement coupée. La couverture mesure 229 mm de haut
+pour 259 mm utiles — elle tient donc sur la première feuille.
+
+### Captures plus hautes qu'une page
+
+Une capture plein écran peut dépasser deux pages A4. Chrome ne sait pas couper
+une image : il la repoussait à la page suivante, et chacune laissait une page
+presque vide devant elle. `shot()` lit donc la taille du fichier WebP à la
+construction — seul endroit où elle est connue, aucune règle CSS ne mesure une
+image — et pose la classe `longue` au-delà de 259 mm imprimés, la hauteur utile
+d'une page. `academy.css` réduit alors la capture à 210 mm pour qu'elle tienne
+d'un seul tenant, écran entier visible. Trente-six pages ont ainsi disparu de la
+collection sans qu'aucun contenu ne soit retiré.
+
+Les captures qui portent des repères numérotés ne sont jamais concernées : leurs
+repères sont positionnés en pourcentage, et toutes mesurent moins d'une page.
+
+## Mise à jour
+
+Chaque notice indique en couverture la version de l'application et la référence
+du commit. Une modification d'écran appelle une nouvelle campagne de captures et
+une reconstruction ; une modification de règle métier appelle une correction du
+fichier de contenu correspondant.
+
+## Volume
+
+`bilder/` occupe environ 57 Mo et `pdf/` environ 48 Mo. Les PDF étant
+reconstructibles en une commande, `docs/handbuch/pdf/` peut être ajouté à
+`.gitignore` si le dépôt ne doit pas les porter.

@@ -2145,6 +2145,190 @@ Object.assign(I18N.ro,{
   "Ausfallschicht":"Tură anulată","Ausfallschicht bezahlt":"Tură anulată · plătită","Ausfallschicht unbezahlt":"Tură anulată · neplătită","Ausfall · bezahlt":"Anulare · plătită","Ausfall · unbezahlt":"Anulare · neplătită","Ausfall · Entscheidung offen":"Anulare · decizie în așteptare",
   "auf Baustelle":"pe șantier","bei Mitarbeiter":"la angajat","im Lager":"în depozit","in Rückgabe":"în curs de returnare","defekt":"defect"
 });
+// ============================================================
+//  Vocabulaire métier français — dernier mot sur la table générée.
+//  La traduction automatique rendait un même terme par deux mots selon le
+//  nombre (Schicht « Mission » / Schichten « Services »), traduisait des noms
+//  par des verbes (Einsatz « Utiliser », Soll « Devrait », Ist « Est-ce ») et
+//  produisait un contresens (Tankbelege « Recettes » au lieu de « Reçus »).
+//  Une notice d'utilisation recopie l'écran : le terme doit être le même
+//  partout, sans quoi le document hérite du désordre.
+//  Ce bloc vient APRÈS Object.assign(I18N[lang], I18N_AUTO[lang]), qui écrase
+//  sinon toute entrée curée.
+// ============================================================
+Object.assign(I18N.fr,{
+  // une mission reste une mission, au singulier comme au pluriel
+  "Schichten":"Missions","Meine Schichten":"Mes missions",
+  "Einsatz":"Mission","Einsätze":"Missions",
+  // le justificatif de prestation, terme unique du début à la fin de la chaîne
+  "Leistungsnachweis":"Justificatif de prestation",
+  "Leistungsnachweise":"Justificatifs de prestation",
+  "Leistungszeitraum":"Période de prestation",
+  "Nachweis":"Justificatif",
+  // contresens : un Tankbeleg est un reçu, pas une recette
+  "Tankbelege":"Reçus de carburant",
+  // valeur cible et valeur réalisée, pas des verbes
+  "Soll":"Prévu","Ist":"Réalisé","Soll-Ist":"Prévu / réalisé",
+  // un seul mot pour la personne : collaborateur
+  "Mitarbeiter":"Collaborateurs","bei Mitarbeiter":"chez le collaborateur",
+  "Auto ↔ Mitarbeiter":"Véhicule ↔ collaborateur","Mitarbeiter-Ansicht":"Vue collaborateur",
+  // termes qui n'avaient aucune traduction et restaient en allemand à l'écran
+  "Bestätigung":"Confirmation","Kasten":"Case","Abwesenheiten":"Absences",
+  "Fahrgemeinschaft":"Covoiturage","Bereitlegen":"À préparer",
+  "Projektmanagement":"Gestion de projet","Willkommen zurück":"Bienvenue",
+  // divers : mot juste et capitale de début d'intitulé
+  "Fahrten":"Trajets","Fahrt":"Trajet","Bestand":"Stock",
+  "Klärung":"Clarification","Klärungen":"Clarifications",
+  "Ereignis":"Événement",
+
+  // — contresens de la traduction automatique —
+  "Rollen":"Rôles","Rolle":"Rôle",                    // rendait « Rouleaux »
+  "Einsatztabelle":"Tableau des missions",            // rendait « Tableau des paris »
+  "Ausfall":"Annulation","Ausfälle":"Annulations",    // rendait « échec »
+  "Ausfallschichten":"Missions annulées",             // restait à moitié en allemand
+  "Schicht-Tausch":"Échange de mission",
+  "Anspruch":"Droit",                                 // rendait « réclamation »
+  "Ausgabe":"Dépense","Ausgaben":"Dépenses",          // rendait « Édition »
+  "Erfassen":"Saisir",                                // rendait « Capturer »
+  "Freigeben":"Valider","Freigabe":"Validation",      // verbe rendu par un nom
+  "Bewertungsregeln":"Règles de notation",            // accent manquant
+  "Baustellenkasten":"Case de chantier","Kästen":"Cases",
+  "Ziel":"Objectif",                                  // « Cible » face à Ziele « Objectifs »
+  "Erlös":"Recette","Erlöse":"Recettes",              // singulier rendu au pluriel
+  "Simulation":"Simulation",
+
+  // — noms propres et mots identiques en français : ne pas traduire —
+  "Sakra":"Sakra","Sakras":"Sakra","Sakra-Qualität":"Qualité Sakra","Sakra-Kanal":"Canal Sakra",
+  "Chat":"Chat","Excel":"Excel","Code":"Code","Bus":"Bus","Showroom":"Showroom","Note":"Note",
+
+  // — termes qui n'avaient aucune traduction —
+  "Nachträge":"Compléments","Nachtrag":"Complément",
+  "Vorschüsse":"Acomptes","Gespräche":"Entretiens",
+  "Führerscheine":"Permis de conduire","Führerschein-Datenbank":"Base des permis",
+  "System-Vorschläge":"Propositions du système",
+  "Fälle":"Cas","Planungs-Fälle":"Cas de planification",
+  "Noten-Übersicht":"Vue des notes","Urlaubsanträge":"Demandes de congés",
+  "Rückmeldung":"Retour","Rückmeldungen":"Retours",
+  "Unbestätigte":"Non confirmées","Durchführungen":"Réalisations",
+  "Verfügbarkeit":"Disponibilité","Maßnahme":"Mesure",
+  "Läuft":"En cours","Größter":"Le plus élevé",
+
+  // — capitales d'intitulé —
+  "Büro":"Bureau","Baustellen":"Chantiers","Anfrage":"Demande","Aufgabe":"Tâche",
+  "Verbrauch":"Consommation","Dateien":"Fichiers","Automatisch":"Automatique",
+});
+
+// ============================================================
+//  Textes d'écran restés en allemand — relevés sur les 316 vues réellement
+//  affichées, et non sur les seuls littéraux tt("…") du code : une grande
+//  part de l'interface est assemblée dynamiquement et échappait au comptage.
+//  Les noms de gares (BÜ Wiesloch, Wörth Hafen, Güterbahnhof Karlsruhe) et
+//  les codes de fonction (350 HBÜP) restent en l'état : ce sont des noms
+//  propres allemands, ils ne se traduisent dans aucune langue.
+// ============================================================
+Object.assign(I18N.fr,{
+  // postes de coût et catégories
+  "Steuern & Versicherung (Kfz)":"Taxes & assurance (véhicules)",
+  "Steuern & Versicherungen (Kfz)":"Taxes & assurances (véhicules)",
+  "Ausbildung":"Formation","AUSBILDUNG":"FORMATION",
+  "Ausbildung & Schulungen":"Formation & stages",
+  "Verpflegung":"Restauration","VERPFLEGUNG":"RESTAURATION",
+  "fremdleistung":"prestation externe","jährlich":"annuel","in Bearbeitung":"en cours de traitement",
+  "Überstunden → AZK":"Heures supplémentaires → compte-temps",
+  "ÜZ ausbezahlt (+%)":"Heures supplémentaires payées (+%)",
+
+  // boîte de chantier : intitulés et textes d'aide
+  "LEISTUNGSNACHWEISE & RECHNUNG":"JUSTIFICATIFS DE PRESTATION & FACTURE",
+  "Jeder Einsatztag: Leistungsnachweis (LN) und Rechnungsfreigabe (RE). Der zugeordnete Rechnungs-Beleg steht unten.":"Chaque jour de mission : justificatif de prestation (LN) et validation de facture (RE). La pièce de facture rattachée figure en dessous.",
+  "KRAFTSTOFF & TANKBELEGE":"CARBURANT & REÇUS",
+  "Genehmigte Kraftstoff-Anfragen dieser Baustelle (aus den Fahrten „mit Auto“) und die zugeordneten Tankbelege.":"Demandes de carburant validées pour ce chantier (issues des trajets « avec voiture ») et les reçus rattachés.",
+  "Das vom Einsatzleiter je Tag geplante Material — mit Menge, Status und Standort.":"Le matériel planifié par la direction des opérations pour chaque jour — quantité, statut et emplacement.",
+  "Aus dem Lager auf DIESE Baustelle ausgegeben und noch nicht zurück — per QR verfolgt. „⏰“ = Einsatz laut Plan vorbei, dringend zurückholen.":"Sorti du dépôt vers CE chantier et pas encore rendu — suivi par QR. « ⏰ » = mission terminée selon le planning, à récupérer d'urgence.",
+  "Status der Einsatztage und Stellungnahmen — chronologisch.":"Statut des jours de mission et prises de position — par ordre chronologique.",
+  "Aushänge (Schwarzes Brett) und Kontakte des Teams für diese Baustelle.":"Affichages (tableau d'affichage) et contacts de l'équipe pour ce chantier.",
+  "KLÄRUNGEN (LN ↔ EINSATZLEITUNG)":"CLARIFICATIONS (LN ↔ DIRECTION DES OPÉRATIONS)",
+  "Fragen des LN-Managements zu dieser Baustelle — Antwort und Entscheidung bleiben hier.":"Questions de la gestion des LN sur ce chantier — la réponse et la décision restent ici.",
+  "Die Logements dieser Baustelle — Belegung heute und Monatskosten.":"Les logements de ce chantier — occupation du jour et coût mensuel.",
+  "Wer fährt wann zu dieser Baustelle — Fahrer, Mitfahrer, Abfahrt.":"Qui se rend sur ce chantier et quand — conducteur, passagers, départ.",
+  "DOKUMENT HINZUFÜGEN":"AJOUTER UN DOCUMENT",
+  "Leistungsnachweis, Rechnung oder Tankbeleg zu dieser Baustelle hinzufügen — mit Einsatzzeitraum.":"Ajouter à ce chantier un justificatif de prestation, une facture ou un reçu de carburant — avec la période de mission.",
+  "Jede Baustellenbox trägt EINEN Leistungsnachweis über ihren Leistungszeitraum (von→bis) — wie eine Rechnung. Die App schlägt den Zeitraum vor; annehmen oder manuell anpassen. Beim Akzeptieren wird der LN auf allen Schichten des Zeitraums gesetzt.":"Chaque case de chantier porte UN justificatif de prestation couvrant sa période (de→à), comme une facture. L'application propose la période ; l'accepter ou l'ajuster à la main. À l'acceptation, le justificatif est posé sur toutes les missions de la période.",
+
+  // carburant, trajets, matériel
+  "Angezeigte km = HIN- & RÜCKFAHRT (Straßenroute OpenStreetMap × 2) · Liter = km × 8 l/100 (Bus 12 l/100) · Kosten = Liter × 2,00 € · Start je Zeile frei änderbar (nur hier — Stammdaten bleibt unberührt) · km manuell überschreibbar (Eingabe = Hin+Rück) · GENEHMIGTE ANFRAGEN überschreiben ihre Zeile: km inkl. Umwege, echter Start & Ziel, Kosten = freigegebener Betrag":"Km affichés = ALLER-RETOUR (itinéraire routier OpenStreetMap × 2) · Litres = km × 8 l/100 (Bus 12 l/100) · Coût = litres × 2,00 € · Départ modifiable librement sur chaque ligne (ici seulement — les données de base ne bougent pas) · Km remplaçables à la main (saisie = aller + retour) · LES DEMANDES VALIDÉES remplacent leur ligne : km détours compris, départ et destination réels, coût = montant validé",
+  "Genehmigte Anfragen ohne hochgeladenen Tankbeleg.":"Demandes validées sans reçu de carburant déposé.",
+  "🚗 Fahrzeug: Du fährst (Auto) — bitte Fahrgemeinschaft koordinieren":"🚗 Véhicule : c'est vous qui conduisez (voiture) — merci d'organiser le covoiturage",
+
+  // paie et suppléments de fonction
+  "FUNKTIONSZUSATZ (€/H) — AUSGANGSWERT, KEIN ALLGEMEINER FALL":"SUPPLÉMENT DE FONCTION (€/H) — VALEUR DE DÉPART, PAS UNE RÈGLE GÉNÉRALE",
+  "Der Zusatz hängt am MITARBEITER, nicht an der Funktion allein: er wird für jeden einzeln eingestellt (unten, Spalte ± je Mitarbeiter). Was hier steht, ist nur der AUSGANGSWERT für die, bei denen nichts Eigenes hinterlegt ist. UP, Krank, Urlaub und Feiertag erhalten NIE einen Zusatz — nackter Grundlohn.":"Le supplément est attaché au COLLABORATEUR, pas à la seule fonction : il se règle individuellement (plus bas, colonne ± par collaborateur). Ce qui figure ici n'est que la VALEUR DE DÉPART pour ceux qui n'ont rien de propre. Congé sans solde, maladie, congés et jour férié ne reçoivent JAMAIS de supplément — salaire de base seul.",
+  "Std. = individueller GRUNDLOHN. Leere Funktions-Felder: Grundlohn + Zusatz DIESES Mitarbeiters (± je Zeile) — nur wenn dort nichts steht, greift der Ausgangswert oben. Ein ausgefülltes Feld übersteuert alles — es IST der Endsatz.":"H. = SALAIRE DE BASE individuel. Champs de fonction vides : salaire de base + supplément de CE collaborateur (± par ligne) — la valeur de départ ci-dessus ne s'applique que si rien n'y figure. Un champ rempli prime sur tout : il EST le taux final.",
+  "Eigener Vorschuss-Bereich — die Entscheidung treffen Geschäftsführung oder Teamleiter.":"Espace d'acompte dédié — la décision revient à la direction générale ou au chef d'équipe.",
+  "Vorschuss auf den nächsten Lohn":"Acompte sur le prochain salaire",
+  "Eigene Stufen: „ab X Std Arbeit → Y Min Pause\". Wirkt direkt auf die NETTO-Stunden (Brutto − Pause) in allen Bilanzen und der Lohnberechnung. Standard: ab 5h→30, ab 9h→45, ab 10h→60.":"Paliers personnalisés : « à partir de X h de travail → Y min de pause ». Agit directement sur les heures NETTES (brut − pause) dans tous les bilans et dans le calcul de la paie. Par défaut : à partir de 5 h→30, 9 h→45, 10 h→60.",
+  "Name = Spalte \"Abgerechnet als\" — leer bedeutet: wie gemeldet. Nur die Doppelschicht-Tabelle (09) läuft über \"Gemeldet als\".":"Nom = colonne « Facturé comme » — vide signifie : tel que déclaré. Seul le tableau des doubles missions (09) passe par « Déclaré comme ».",
+
+  // planification, projets, radar système
+  "NACHWEISE — SPERRREGEL FÜR DIE PLANUNG":"JUSTIFICATIFS — RÈGLE DE BLOCAGE POUR LA PLANIFICATION",
+  "Wann darf jemand NICHT eingeplant werden? Nur bei abgelaufenem Nachweis (Standard), oder auch, wenn ein geforderter Nachweis gar nicht vorliegt.":"Quand une personne ne peut-elle PAS être planifiée ? Uniquement si un justificatif est expiré (par défaut), ou également si un justificatif exigé est totalement absent.",
+  "Projekte & Nachträge":"Projets & compléments",
+  "Maßnahmen vorschlagen, damit die Baustelle wieder ins Plus kommt.":"Proposer des mesures pour ramener le chantier dans le vert.",
+  "Ein Voraussetzungs-Dokument ist abgelaufen; Verlängerung anfordern.":"Un document exigé est expiré ; en demander le renouvellement.",
+  "System-Radar: Baustellen dieser Woche ohne Leistungsnachweis.":"Radar système : chantiers de la semaine sans justificatif de prestation.",
+  "Schichten nicht bestätigt":"Missions non confirmées","Anträge offen":"Demandes en attente",
+  "Bitte kurz in der App bestätigen. Danke!":"Merci de confirmer rapidement dans l'application.",
+
+  // administration système
+  "WARNUNGEN ALLER BEREICHE":"ALERTES DE TOUS LES DOMAINES",
+  "Aggregiert aus den bereits berechneten Anomalie-Zählern (Belege, Dokumente, LN, Bestätigungen, Anträge).":"Agrégées à partir des compteurs d'anomalies déjà calculés (reçus, documents, LN, confirmations, demandes).",
+  "Nahe an der Grenze — Upload-Dateien im „Speicher“ freigeben.":"Proche de la limite — libérer des fichiers déposés dans « Stockage ».",
+  "Demo-Modus: Änderungen bleiben im Speicher (Bench), keine echte Synchro.":"Mode démonstration : les modifications restent en mémoire, aucune synchronisation réelle.",
+  "ZUSAMMENFASSUNG FEHLER-JOURNAL":"SYNTHÈSE DU JOURNAL D'ERREURS",
+  "Kompakte Übersicht des Ereignis-Journals (max. 50 Einträge).":"Vue compacte du journal d'événements (50 entrées au maximum).",
+  "DATENSICHERUNG & WIEDERHERSTELLUNG":"SAUVEGARDE & RESTAURATION",
+  "Vollständige Momentaufnahme des gesamten Anwendungsstands (Planung, Stammdaten, alle Bereiche) als JSON-Datei — lokal gespeichert, wird nirgendwohin gesendet. Zum Wiederherstellen die Datei einlesen.":"Instantané complet de l'état de l'application (planification, données de base, tous les domaines) dans un fichier JSON — enregistré en local, envoyé nulle part. Pour restaurer, relire ce fichier.",
+  "ADMINISTRATOR — DASHBOARDS ZURÜCKSETZEN":"ADMINISTRATEUR — RÉINITIALISER LES TABLEAUX DE BORD",
+  "Leert alle operativen Tabellen, Protokolle, Verläufe und Benachrichtigungen. Einsatzplanung, Stammdaten, Einstellungen, Dispo-Profile, Fahrzeuge, Material-Inventar und QR-Einstellungen bleiben erhalten. Vorher wird automatisch ein Wiederherstellungs-Backup erstellt.":"Vide toutes les tables opérationnelles, journaux, historiques et notifications. La planification, les données de base, les réglages, les profils d'exploitation, les véhicules, l'inventaire du matériel et les réglages QR sont conservés. Une sauvegarde de restauration est créée automatiquement au préalable.",
+  "window.onerror + unbehandelte Promise-Ablehnungen. Live erfasst, gekappt auf die letzten Einträge.":"window.onerror + rejets de promesse non traités. Relevés en direct, limités aux dernières entrées.",
+  "NetworkError: Excel-Import konnte nicht geladen werden (Timeout).":"NetworkError : l'import Excel n'a pas pu être chargé (délai dépassé).",
+
+  // écran de connexion — premier écran de l'application, longtemps sans traduction
+  "Willkommen zurück.":"Bienvenue.",
+  "Planung · Sicherheit · Team — alles im Blick.":"Planification · Sécurité · Équipe — tout d'un coup d'œil.",
+  "E-Mail":"E-mail","Passwort":"Mot de passe","Anmelden":"Se connecter",
+  "Passwort verbergen":"Masquer le mot de passe","Passwort anzeigen":"Afficher le mot de passe",
+  "Passwort vergessen?":"Mot de passe oublié ?",
+  "Anmeldung mit E-Mail und Passwort.":"Connexion par e-mail et mot de passe.",
+  "E-Mail oder Passwort falsch.":"E-mail ou mot de passe incorrect.",
+  "Bitte zuerst deine E-Mail eingeben.":"Saisissez d'abord votre e-mail.",
+  "Falls ein Konto existiert, wurde eine E-Mail zum Zurücksetzen gesendet.":"Si un compte existe, un e-mail de réinitialisation a été envoyé.",
+  "Passwort: mindestens 6 Zeichen.":"Mot de passe : 6 caractères au minimum.",
+  "Passwort gesetzt. Bitte melde dich jetzt mit deinem neuen Passwort an.":"Mot de passe enregistré. Connectez-vous avec le nouveau mot de passe.",
+  "Lädt …":"Chargement …","Profil wird geladen …":"Chargement du profil …",
+  "Konto noch nicht freigeschaltet":"Compte pas encore activé",
+  "Dieses Konto ist noch keiner Rolle zugeordnet. Bitte wende dich an die Disposition.":"Ce compte n'est rattaché à aucun rôle. Adressez-vous à l'exploitation.",
+
+  // statuts : même mot en capitale et en bas de casse, sans quoi un écran dit
+  // « Réalisé » et le suivant « effectué » pour exactement le même état
+  "durchgeführt":"réalisé","Durchgeführt":"Réalisé",
+  "geprüft":"contrôlé","Geprüft":"Contrôlé",
+  "bestätigt":"confirmé","Bestätigt":"Confirmé","bestätigen":"confirmer",
+  "fällig":"échu","demnächst":"prochainement",
+  "zurück":"retour","zurücknehmen":"reprendre",
+  "grün":"vert","gelöscht":"supprimé","läuft":"en cours",
+
+  // mots composés restés sans traduction
+  "Kleidung":"Vêtements","Entscheidungscenter":"Centre de décision",
+  "Echtdaten":"Données réelles","Auswertung":"Analyse","Bearbeitung":"Traitement",
+  "Sammelrechnung":"Facture groupée","Sammelrechnungen":"Factures groupées",
+  "Krankmeldungen":"Arrêts maladie","Pauschalisierung":"Forfaitisation",
+  "Einstellungen":"Réglages","Wirkung":"Effet","Testumgebung":"Environnement de test",
+  "Eintragung":"Inscription","Ablaufdaten":"Dates d'expiration","Abwesenheit":"Absence",
+  "Sicherheit":"Sécurité","Bescheinigung":"Attestation","Wartung":"Entretien",
+  "Verfolgung":"Suivi","Tauglichkeit":"Aptitude",
+  "Testumgebung · keine echten Daten":"Environnement de test · aucune donnée réelle",
+});
+
 const LOCALES={de:"de-DE",fr:"fr-FR",en:"en-GB",tr:"tr-TR",pl:"pl-PL",ro:"ro-RO"};
 function activeLocale(){return LOCALES[LANG]||LOCALES.de;}
 

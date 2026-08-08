@@ -1,5 +1,5 @@
 // ============================================================
-//  JOSAN Cockpit Academy — prise des captures.
+//  Notices d'utilisation Josan Cockpit — prise des captures.
 //    node scripts/handbuch/aufnehmen.mjs [dossier] [rôles,séparés,par,virgule]
 //  Nécessite Chrome + `npm i -D puppeteer-core`, et le serveur de dev lancé
 //  (JOSAN_URL, par défaut http://localhost:5173).
@@ -74,10 +74,23 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 // pointer « einsatzleiter__notation » vers le cliche d'un autre profil, et
 // le nom attendu par le manuel n'existait plus. Le gain de place ne valait
 // pas une image cassee.
+// Windows verrouille brievement un fichier qui vient d'etre ecrit (indexation,
+// antivirus) et parfois durablement s'il est ouvert ailleurs. Sans ces essais,
+// une seule image inaccessible interrompait toute la campagne.
+export const nonEcrites = [];
 function ecrire(nom, buf) {
   const f = nom + ".webp";
-  writeFileSync(resolve(OUT, f), buf);
-  hashes.set(createHash("sha1").update(buf).digest("hex"), f);
+  for (let essai = 0; essai < 5; essai++) {
+    try {
+      writeFileSync(resolve(OUT, f), buf);
+      hashes.set(createHash("sha1").update(buf).digest("hex"), f);
+      return f;
+    } catch (e) {
+      if (essai === 4) { nonEcrites.push(f); console.log("  !  " + f + " — " + e.code); return f; }
+      const fin = Date.now() + 400 * (essai + 1);
+      while (Date.now() < fin) { /* attente courte, sans dependance */ }
+    }
+  }
   return f;
 }
 
@@ -103,6 +116,23 @@ async function shot(page, nom, { x, w, h }) {
   return ecrire(nom, buf);
 }
 
+// Bascule l'interface dans une langue via le selecteur de l'application.
+// Le choix de profil se fait sur les libelles allemands du selecteur : on
+// revient donc en allemand le temps de choisir, puis on repasse en francais
+// pour la prise de vue.
+async function setLangue(page, code) {
+  await page.evaluate((l) => {
+    for (const s of document.querySelectorAll("select.lang-sel")) {
+      if (s.value === l) continue;
+      const proto = Object.getPrototypeOf(s);
+      const setter = Object.getOwnPropertyDescriptor(proto, "value")?.set;
+      if (setter) setter.call(s, l); else s.value = l;
+      s.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+  }, code);
+  await sleep(700);
+}
+
 async function main() {
   if (!CHROME) { console.error("Chrome introuvable — renseignez CHROME_PATH."); process.exit(1); }
   const browser = await puppeteer.launch({
@@ -123,6 +153,7 @@ async function main() {
 
   for (const role of (NUR || ROLLEN)) {
     const label = DROLE_LABEL[role];
+    await setLangue(page, "de");
     await page.evaluate(() => document.querySelector(".drp-btn")?.click());
     await sleep(300);
     const ok = await page.evaluate((l) => {
@@ -131,6 +162,7 @@ async function main() {
     }, label);
     if (!ok) { console.log("✗ profil introuvable:", role, label); continue; }
     await sleep(1500);
+    await setLangue(page, "fr");
     await page.addStyleTag({ content: SHOT_CSS }).catch(() => {});
 
     const allow = DISPO_ALLOW[role] || [];
@@ -175,6 +207,7 @@ async function main() {
   // ---------- Mitarbeiter (le même compte porte une Schicht Sakra 150 SA) ----------
   if (!NUR || NUR.includes("ma")) {
     const personne = "Daniel Hebinger";
+    await setLangue(page, "de");
     await page.evaluate(() => document.querySelector(".drp-btn")?.click());
     await sleep(300);
     const ok = await page.evaluate((n) => {
@@ -183,6 +216,9 @@ async function main() {
     }, personne);
     if (ok) {
       await sleep(1800);
+      // la vue Mitarbeiter suit la langue du collaborateur, pas celle de ui :
+      // on repasse donc explicitement en francais avant les six onglets.
+      await setLangue(page, "fr");
       await page.addStyleTag({ content: SHOT_CSS }).catch(() => {});
       const onglets = ["plan", "stunden", "chat", "material", "antr", "profil"];
       console.log(`\n=== ma (${personne}) — ${onglets.length} onglets`);
@@ -207,6 +243,10 @@ async function main() {
   if (!NUR || NUR.includes("login")) {
     const p2 = await browser.newPage();
     await p2.setViewport({ width: 1600, height: 1000, deviceScaleFactor: 1.5 });
+    // L'ecran de connexion garde sa propre langue : elle est lue au premier
+    // rendu, il faut donc la poser AVANT de charger la page.
+    await p2.goto(BASE + "/", { waitUntil: "domcontentloaded", timeout: 60000 }).catch(() => {});
+    await p2.evaluate(() => localStorage.setItem("josan_login_lang", "fr")).catch(() => {});
     await p2.goto(BASE + "/", { waitUntil: "networkidle2", timeout: 60000 }).catch(() => {});
     await sleep(3000);
     writeFileSync(resolve(OUT, "login.webp"), await p2.screenshot({ type: "webp", quality: 82 }));
@@ -220,5 +260,8 @@ async function main() {
   writeFileSync(resolve(OUT, "../manifest.json"), JSON.stringify(manifest, null, 1), "utf8");
   await browser.close();
   console.log(`\n✓ ${manifest.length} vues · ${hashes.size} images uniques`);
+  if (nonEcrites.length) {
+    console.log(`  ${nonEcrites.length} image(s) non ecrite(s), fichier verrouille : ${nonEcrites.join(", ")}`);
+  }
 }
 main().catch((e) => { console.error(e); process.exit(1); });
