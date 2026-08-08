@@ -30,7 +30,9 @@ import { lnManagementRepository, logEreignis, TANKBELEG_ZUORDNUNG_QK } from "./m
 import { lnAnfrageRepository, LNANFRAGE_QK } from "./anfrageRepository.js";
 import { rechnungAbgleich, baustellenImZeitraum, baustellenNachAnr } from "./rechnung.js";
 import { rechnungRepository, RECHNUNG_QK } from "./rechnungRepository.js";
-import { kanalNachrichten, kanalBilanz, sakraKanalMitglieder, istKanalRolle, gepinnteNachrichten } from "./kanal.js";
+import { kanalBilanz, sakraKanalMitglieder, istKanalRolle, gepinnteNachrichten,
+  // Inventaire 08.08 : elle existait, testee, jamais appelee.
+  nachrichtenFuerLeser } from "./kanal.js";
 import { kanalRepository, KANAL_QK, KANAL_TOPIC } from "./kanalRepository.js";
 import { subscribeBroadcast } from "../../data/broadcast.js";
 import { DROLE_LABEL } from "../../lib/roles.js";
@@ -742,7 +744,20 @@ export function useSakraKanal(data, mich = {}) {
   useEffect(() => subscribeBroadcast(KANAL_TOPIC, [KANAL_QK]), []);
 
   const michId = mich && (mich.id || (mich.drole ? "drole:" + mich.drole : null));
-  const nachrichten = useMemo(() => kanalNachrichten(storeQ.data), [storeQ.data]);
+  // CE QUE CE LECTEUR VOIT — pas tout le magasin (inventaire 08.08).
+  //
+  // `nachrichtenFuerLeser` existait, était testée, et n'était appelée par
+  // PERSONNE : l'écran affichait `kanalNachrichten(store)`, la liste entière.
+  // Un message adressé nommément à UN Sakra était donc lisible par tous les
+  // membres du canal. Le module savait déjà répondre « ceci ne te regarde
+  // pas » ; personne ne lui posait la question.
+  //
+  // La règle qu'elle applique : aucun destinataire = message de groupe, visible
+  // de tous · destinataires nommés = visible d'eux seuls · et l'auteur voit
+  // toujours ce qu'il a écrit.
+  const nachrichten = useMemo(
+    () => nachrichtenFuerLeser(storeQ.data, { michId, michName: (mich && mich.name) || "" }),
+    [storeQ.data, michId, mich]);
   const gepinnt = useMemo(() => gepinnteNachrichten(storeQ.data), [storeQ.data]);
   const bilanz = useMemo(() => kanalBilanz(storeQ.data, michId), [storeQ.data, michId]);
 
