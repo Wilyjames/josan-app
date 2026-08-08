@@ -1,6 +1,8 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "genutzt": "occupé",
+    "leer (heute)": "vide (aujourd'hui)",
     "Ruhezeit unter 11 h zwischen zwei Schichten": "Repos de moins de 11 h entre deux vacations",
     "Lohn ohne schwere Auffälligkeit": "Paie sans anomalie grave",
     "Null-Euro-Schichten und doppelte Stunden werden sonst so ausgezahlt.": "Sinon les vacations à zéro euro et les heures comptées deux fois sont payées telles quelles.",
@@ -3818,6 +3820,8 @@ export default {
     "Abschnitt(e) verworfen — km-Stand prüfen": "intervalle(s) écarté(s) — vérifier le compteur"
   },
   "en": {
+    "genutzt": "in use",
+    "leer (heute)": "empty (today)",
     "Ruhezeit unter 11 h zwischen zwei Schichten": "Less than 11 h rest between two shifts",
     "Lohn ohne schwere Auffälligkeit": "Payroll without serious anomaly",
     "Null-Euro-Schichten und doppelte Stunden werden sonst so ausgezahlt.": "Otherwise zero-euro shifts and double-counted hours get paid as they are.",
@@ -7635,6 +7639,8 @@ export default {
     "Abschnitt(e) verworfen — km-Stand prüfen": "interval(s) discarded — check odometer"
   },
   "tr": {
+    "genutzt": "kullanılıyor",
+    "leer (heute)": "boş (bugün)",
     "Ruhezeit unter 11 h zwischen zwei Schichten": "İki vardiya arasında 11 saatten az dinlenme",
     "Lohn ohne schwere Auffälligkeit": "Ciddi sapma olmadan bordro",
     "Null-Euro-Schichten und doppelte Stunden werden sonst so ausgezahlt.": "Aksi hâlde sıfır euroluk vardiyalar ve iki kez sayılan saatler olduğu gibi ödenir.",
@@ -11452,6 +11458,8 @@ export default {
     "Abschnitt(e) verworfen — km-Stand prüfen": "aralık iptal edildi — km sayacını kontrol edin"
   },
   "pl": {
+    "genutzt": "wykorzystane",
+    "leer (heute)": "puste (dziś)",
     "Ruhezeit unter 11 h zwischen zwei Schichten": "Mniej niż 11 h odpoczynku między zmianami",
     "Lohn ohne schwere Auffälligkeit": "Płace bez poważnych nieprawidłowości",
     "Null-Euro-Schichten und doppelte Stunden werden sonst so ausgezahlt.": "Inaczej zmiany za zero euro i podwójnie policzone godziny zostaną tak wypłacone.",
@@ -15269,6 +15277,8 @@ export default {
     "Abschnitt(e) verworfen — km-Stand prüfen": "odcinek(i) odrzucony(e) — sprawdź licznik"
   },
   "ro": {
+    "genutzt": "ocupat",
+    "leer (heute)": "gol (azi)",
     "Ruhezeit unter 11 h zwischen zwei Schichten": "Sub 11 h de odihnă între două ture",
     "Lohn ohne schwere Auffälligkeit": "Salarizare fără anomalii grave",
     "Null-Euro-Schichten und doppelte Stunden werden sonst so ausgezahlt.": "Altfel turele de zero euro și orele numărate de două ori se plătesc ca atare.",

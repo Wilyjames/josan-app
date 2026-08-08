@@ -18,7 +18,9 @@ import { verschwendung, doppelBelegungen, zahlungsStand, unterkunftImpakt,
   kuendigungsDeadline, unterkunftStatus,
   // Konzept Optimierung 08.08 §4.4 — les trois services d'optimisation.
   auslastungsScore, AUSLASTUNG_WORT, unterkunftZusammenlegung,
-  kuendigungsEmpfehlung } from "../logic.js";
+  kuendigungsEmpfehlung,
+  // §13 — l occupation en pourcentage (inventaire 08.08 : jamais appelee).
+  sollIstLeerstand } from "../logic.js";
 
 const heute = () => new Date().toISOString().slice(0, 10);
 
@@ -52,6 +54,19 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
     const r2 = (x) => Math.round(x * 100) / 100;
     return { soll: r2(soll), leerstand: r2(leerstand) };
   }, [unterkuenfte, zuordnungen, vertraege, monat, tag]);
+
+  // §13 DU CONCEPT, l'exemple mot pour mot : « Monatskosten 3000 · Kapazität
+  // 10 · untergebracht 6 → 60 % / 40 % ». `sollIstLeerstand` calculait cela
+  // depuis toujours et n'était appelée par PERSONNE (inventaire 08.08).
+  //
+  // ATTENTION — on n'affiche QUE les pourcentages. Le montant de Leerstand
+  // reste celui de `kosten` (nuits × places, qui tient compte des périodes) :
+  // deux chiffres d'argent pour la même vacance finiraient par diverger,
+  // exactement ce que l'avertissement ci-dessous interdit. Ici c'est une
+  // lecture D'AUJOURD'HUI, dite comme telle, à côté du mois.
+  const belegungHeute = useMemo(() => sollIstLeerstand({
+    soll: kosten.soll, kapazitaet: kap.kapazitaet, tatsaechlich: kap.tatsaechlich,
+  }), [kosten.soll, kap.kapazitaet, kap.tatsaechlich]);
 
   // n°113 + le repérage : ce qui coûte pour rien.
   // AUDIT G05 : ces trois-la lisaient l'ANCIEN modele pendant que le bloc
@@ -143,7 +158,12 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
         <div className="kpi"><div className="ka" style={{ background: "#3C6598" }} />
           <div className="kpi-row"><span className="lbl">{tt("Kapazität gesamt")}</span></div>
           <b style={{ fontSize: "var(--fs-3xl)" }}>{kap.tatsaechlich}/{kap.kapazitaet}
-            <span className="dim" style={{ fontSize: "var(--fs-md)" }}> · {kap.frei} {tt("frei")}</span></b></div>
+            <span className="dim" style={{ fontSize: "var(--fs-md)" }}> · {kap.frei} {tt("frei")}</span></b>
+          {/* §13 : la même occupation dite en pourcentage — jamais en euros
+              ici, le montant reste celui du mois (voir belegungHeute). */}
+          {belegungHeute.genutzt != null && (
+            <span className="fns">{belegungHeute.genutzt} % {tt("genutzt")} · {belegungHeute.leerstand} % {tt("leer (heute)")}</span>
+          )}</div>
         <div className="kpi"><div className="ka" style={{ background: "#3C6598" }} />
           <div className="kpi-row"><span className="lbl">{tt("Miete gesamt / Monat")}</span></div>
           <b style={{ fontSize: "var(--fs-3xl)" }}>{euro(kosten.soll)}</b></div>
