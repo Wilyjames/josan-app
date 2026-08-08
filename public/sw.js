@@ -69,11 +69,22 @@ self.addEventListener("fetch", (e) => {
   let url;
   try { url = new URL(req.url); } catch { return; }
   if (url.origin !== self.location.origin) return; // laisse passer Supabase & co.
+  // AUDIT 08.08 — on mettait TOUTE réponse en cache, y compris le repli SPA.
+  // Après un déploiement, un ancien fichier `…-D5j_lkT-.js` n'existe plus et
+  // le serveur répond `index.html` (200, text/html). On enregistrait donc du
+  // HTML sous une URL de script : hors ligne, l'écran restait cassé pour
+  // toujours, bien après la correction. Une réponse dont le TYPE ne
+  // correspond pas à ce qui était demandé n'a rien à faire dans le cache.
+  const istSkript = /\.(js|mjs|css)$/i.test(url.pathname);
   e.respondWith(
     fetch(req)
       .then((res) => {
-        const copy = res.clone();
-        caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
+        const typ = res.headers.get("content-type") || "";
+        const fehlgeleitet = istSkript && /text\/html/i.test(typ);
+        if (!fehlgeleitet) {
+          const copy = res.clone();
+          caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
+        }
         return res;
       })
       .catch(() => caches.match(req).then((r) => r || caches.match("/index.html")))

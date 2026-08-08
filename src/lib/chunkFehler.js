@@ -1,0 +1,60 @@
+// ============================================================
+//  QUAND UN ÉCRAN NE SE CHARGE PLUS — la logique, sans React.
+//
+//  VU EN PRODUCTION le 08.08.2026. Les écrans se chargent à la demande
+//  (`React.lazy`, App.jsx). Chaque build nomme ses fichiers par empreinte :
+//  `ProjekteBereich-D5j_lkT-.js`. Au déploiement suivant, ce fichier
+//  n'existe plus — et le serveur, en bon SPA, répond `index.html` avec un
+//  type `text/html`. Le navigateur refuse ce module.
+//
+//  Personne n'avait de barrière d'erreur au-dessus : l'échec remontait
+//  jusqu'à la racine et React démontait TOUT. Écran blanc, sans un mot.
+//
+//  Qui le voit ? N'IMPORTE QUI ayant l'app ouverte pendant une mise en
+//  ligne — donc, un jour d'exploitation, l'équipe entière. Et seulement
+//  sur un écran pas encore ouvert : celui qu'on n'avait pas visité est
+//  précisément celui qui casse.
+//
+//  Deux règles, ici en clair pour qu'elles soient vérifiables :
+//   ① reconnaître CE défaut-là, et pas une autre panne ;
+//   ② ne recharger que si cela a une chance de servir — jamais en boucle.
+// ============================================================
+
+/** Ce message dit-il « ton fichier a disparu sous tes pieds » ? */
+export function istVeralteterChunk(fehler) {
+  const txt = String(
+    (fehler && (fehler.message || fehler.reason || fehler.text)) || fehler || ""
+  );
+  if (!txt) return false;
+  // Les formulations des moteurs. Chromium, Firefox et WebKit ne disent pas
+  // la même chose — et Chromium en a changé en cours de route. En manquer
+  // une, c'est laisser l'écran blanc SUR CE NAVIGATEUR-LÀ, et personne ne
+  // vérifie avec Safari le jour du déploiement.
+  return (
+    /failed to fetch dynamically imported module/i.test(txt) ||
+    /error loading dynamically imported module/i.test(txt) ||
+    /importing a module script failed/i.test(txt) ||
+    /expected a javascript(-or-wasm)? module script/i.test(txt) ||
+    /non-javascript mime type/i.test(txt) ||
+    /is not a valid javascript mime type/i.test(txt)
+  );
+}
+
+/** Délai minimal entre deux rechargements automatiques. */
+export const NEULADEN_ABSTAND_MS = 60_000;
+
+/**
+ * Peut-on recharger la page pour aller chercher le nouveau build ?
+ *
+ * NON si le poste est hors ligne : recharger jetterait l'utilisateur
+ * dehors sans rien réparer — le fichier manque parce qu'il n'y a pas de
+ * réseau, pas parce qu'il a changé de nom.
+ *
+ * NON si l'on vient déjà de le faire : sans cette borne, un build
+ * réellement cassé ferait tourner la page en boucle, et l'utilisateur ne
+ * verrait jamais le message qui explique.
+ */
+export function darfNeuLaden({ zuletzt = 0, jetzt = 0, online = true } = {}) {
+  if (online === false) return false;
+  return jetzt - (+zuletzt || 0) > NEULADEN_ABSTAND_MS;
+}

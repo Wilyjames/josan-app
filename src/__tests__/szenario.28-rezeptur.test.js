@@ -197,8 +197,24 @@ describe("6 · les performances — chaque magasin est borné", () => {
 
   it("6.5 · les grands écrans se chargent à la demande (code-split)", () => {
     const app = lies("../legacy/App.jsx");
-    expect(app, "React.lazy via faul()").toContain("const faul=");
+    // `faul` a quitté App.jsx le 08.08 pour FaulerBildschirm.jsx — mais il
+    // reste LE point de passage unique, et App.jsx doit s'en servir.
+    expect(app, "faul() vient du module dédié")
+      .toMatch(/import\s*\{\s*faul\s*\}\s*from\s*["'][^"']*FaulerBildschirm\.jsx["']/);
     expect((app.match(/faul\(\(\)=>import\(/g) || []).length).toBeGreaterThanOrEqual(20);
+  });
+
+  it("6.6 · un écran qui ne se charge pas ne doit PAS blanchir l'app", () => {
+    // Vu en production le 08.08 : déploiement pendant qu'un onglet est
+    // ouvert → le fichier de l'écran a disparu → `React.lazy` fait remonter
+    // l'échec jusqu'à la racine → React démonte TOUT. Écran blanc, sans un
+    // mot. Il faut donc une barrière d'erreur AU-DESSUS du Suspense.
+    const src = lies("../components/FaulerBildschirm.jsx");
+    expect(src, "React.lazy est bien là").toContain("React.lazy");
+    expect(src, "…mais sous une barrière d'erreur")
+      .toContain("getDerivedStateFromError");
+    expect(src, "et elle sait reconnaître le fichier disparu")
+      .toContain("istVeralteterChunk");
   });
 });
 

@@ -29,6 +29,7 @@ import DateiVorschau from "../components/DateiVorschau.jsx";
 import StabilesFeld from "../components/StabilesFeld.jsx";
 import DurchfuehrungBoard from "../modules/durchfuehrung/components/DurchfuehrungBoard.jsx";
 import MaSearch from "../components/MaSearch.jsx";
+import { faul } from "../components/FaulerBildschirm.jsx";
 import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataUrl } from "../lib/files.js";
 import { DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, vornameVon, DISPO_ALLOW, darfSchreiben, DARF_RECHTE_AENDERN, BILANZ_SECS, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER, droleListe } from "../lib/roles.js";
 import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setPausenregel, normSd, isSakraFn, netMinutes, maByName, rateFor } from "../lib/lohn.js";
@@ -94,9 +95,11 @@ const {useState,useMemo,useRef,useEffect,useCallback}=React;
 //  chaque profil ne télécharge que ses vues. Aucune fonction retirée
 //  (n°60 : menus sacrés) — seul le MOMENT du chargement change.
 // ============================================================
-const faul=(lade)=>{const L=React.lazy(lade);
-  const F=(props)=><React.Suspense fallback={<div className="hint">{tt("Wird geladen …")}</div>}><L {...props}/></React.Suspense>;
-  return F;};
+//  AUDIT 08.08 — `faul` n'avait AUCUNE barrière d'erreur. Un fichier
+//  d'écran disparu (déploiement pendant que l'onglet est ouvert) faisait
+//  remonter l'échec jusqu'à la racine : React démontait toute l'app, écran
+//  blanc, sans un mot. Il vit maintenant dans FaulerBildschirm.jsx, qui
+//  recharge une fois puis explique. Rien d'autre ne change.
 const KraftstoffBereich=faul(()=>import("../modules/kraftstoff/components/KraftstoffBereich.jsx"));
 const KraftstoffLeitstand=faul(()=>import("../modules/kraftstoff/components/KraftstoffLeitstand.jsx"));
 const DatencenterView=faul(()=>import("../modules/datencenter/components/DatencenterView.jsx"));
