@@ -70,7 +70,9 @@ import { seedeDemoLnKlaerung } from "../modules/ln/klaerung.js";
 import { seedeDemoStatistik } from "../modules/statistik/index.js";
 import { seedeDemoLohn } from "../modules/lohn/index.js";
 import { seedeDemoKoordination } from "../modules/koordination/index.js";
-import { StellungnahmeBanner, seedeDemoNotation, useNotation, hinweiseFuerPersonen } from "../modules/notation/index.js";
+import { StellungnahmeBanner, seedeDemoNotation, useNotation, hinweiseFuerPersonen,
+  // Inventaire 08.08 : ces deux-la existaient sans etre appelees.
+  hatOffeneStellungnahme, verursacherFuerBaustelle } from "../modules/notation/index.js";
 import { installFehlerCapture, seedeDemoDiagnose, ladeDiagnose } from "../modules/diagnose/index.js";
 import { seedeDemoSonstigeAntraege } from "../modules/antraege/index.js";
 import { seedeDemoAnschlaege, anschlaegeRepository } from "../modules/anschlaege/index.js";
@@ -2193,6 +2195,22 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
             readOnly={nurLesen} onFocus={e=>e.currentTarget.select()} onChange={e=>setTitle(bi,e.target.value)}/>
         </label>
         {act.length>=2&&<span className="k2-span">{tt(DAYS_S[act[0]])} → {tt(DAYS_S[act[act.length-1]])}</span>}
+        {/* NOTATION §3.4 — une Stellungnahme OUVERTE sur ce chantier se dit
+            au planificateur, à l'endroit où il replanifie. `hatOffeneStellungnahme`
+            et `verursacherFuerBaustelle` existaient et n'étaient appelées par
+            personne (inventaire 08.08) : la question restait posée dans le
+            module Notation, sans jamais remonter ici.
+            NOMMÉ ≠ FAUTIF : on affiche « concerné », jamais « responsable » —
+            la faute se tranche à la main (schuldStand), et elle seule fait
+            bouger une note. */}
+        {(()=>{const st=notation.stellungnahmen||[];
+          if(!hatOffeneStellungnahme(st,title))return null;
+          const ids=verursacherFuerBaustelle(st,title);
+          const noms=ids.map(id=>{const m=(data.stammdaten.mitarbeiter||[]).find(x=>x.id===id);
+            return m?m.name:id;}).filter(Boolean);
+          return<span className="wchip" style={{background:C.lineSoft,color:"#B06A22"}}
+            title={noms.length?`${tt("Betroffen")}: ${noms.join(", ")} — ${tt("benannt heißt nicht schuldig")}`:tt("Stellungnahme offen")}>
+            ✍ {tt("Stellungnahme offen")}{noms.length?` (${noms.length})`:""}</span>;})()}
         <div className="k2-hbtns">
           <button className="k2-mini" title={tt("Baustellen-Postfach — komplettes Dossier (LN, Rechnung, Tankbelege, Material, Fotos, Ereignisse)")} onClick={()=>setPostfachBi(bi)}>🗂</button>
           {!nurLesen&&<button className="k2-mini" title={tt("Duplizieren")} onClick={()=>dupB(bi)}>{I.copy}</button>}

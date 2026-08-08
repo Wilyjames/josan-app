@@ -1,6 +1,9 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Stellungnahme offen": "Prise de position ouverte",
+    "Betroffen": "Concerné",
+    "benannt heißt nicht schuldig": "être nommé ne veut pas dire fautif",
     "pro Mitarbeiter und Nacht": "par collaborateur et par nuit",
     "genutzt": "occupé",
     "leer (heute)": "vide (aujourd'hui)",
@@ -3821,6 +3824,9 @@ export default {
     "Abschnitt(e) verworfen — km-Stand prüfen": "intervalle(s) écarté(s) — vérifier le compteur"
   },
   "en": {
+    "Stellungnahme offen": "Statement pending",
+    "Betroffen": "Concerned",
+    "benannt heißt nicht schuldig": "named does not mean at fault",
     "pro Mitarbeiter und Nacht": "per employee and night",
     "genutzt": "in use",
     "leer (heute)": "empty (today)",
@@ -7641,6 +7647,9 @@ export default {
     "Abschnitt(e) verworfen — km-Stand prüfen": "interval(s) discarded — check odometer"
   },
   "tr": {
+    "Stellungnahme offen": "Görüş bekliyor",
+    "Betroffen": "İlgili",
+    "benannt heißt nicht schuldig": "adı geçmek suçlu olmak değildir",
     "pro Mitarbeiter und Nacht": "çalışan ve gece başına",
     "genutzt": "kullanılıyor",
     "leer (heute)": "boş (bugün)",
@@ -11461,6 +11470,9 @@ export default {
     "Abschnitt(e) verworfen — km-Stand prüfen": "aralık iptal edildi — km sayacını kontrol edin"
   },
   "pl": {
+    "Stellungnahme offen": "Stanowisko otwarte",
+    "Betroffen": "Dotyczy",
+    "benannt heißt nicht schuldig": "wymieniony nie znaczy winny",
     "pro Mitarbeiter und Nacht": "na pracownika i noc",
     "genutzt": "wykorzystane",
     "leer (heute)": "puste (dziś)",
@@ -15281,6 +15293,9 @@ export default {
     "Abschnitt(e) verworfen — km-Stand prüfen": "odcinek(i) odrzucony(e) — sprawdź licznik"
   },
   "ro": {
+    "Stellungnahme offen": "Punct de vedere deschis",
+    "Betroffen": "Vizat",
+    "benannt heißt nicht schuldig": "a fi numit nu înseamnă vinovat",
     "pro Mitarbeiter und Nacht": "pe angajat și noapte",
     "genutzt": "ocupat",
     "leer (heute)": "gol (azi)",
