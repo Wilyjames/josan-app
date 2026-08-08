@@ -11,8 +11,35 @@ import { weekEinsaetze } from "../../lib/woche.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
 import { clean } from "../../lib/format.js";
 
-/** Les préfixes qu'une clé a le droit de porter. */
-export const ERLAUBTE_PREFIXE = ["state:", "chat:", "file:", "demo:"];
+// ============================================================
+//  LES PRÉFIXES QU'UNE CLÉ A LE DROIT DE PORTER.
+//
+//  AUDIT 08.08 — la liste ne décrivait QUE le KV, alors que son unique
+//  appelant (`speicherSnapshot`, DiagnoseView) lui passe les clés du
+//  **localStorage** hors démo. Le contrôle dénonçait donc l'app à
+//  elle-même : « 74 Schlüssel außerhalb des Schemas », soit le miroir
+//  local (`spiegel:*`), son propre journal d'erreurs (`diag:errors`) et
+//  le jeton de session Supabase. Vu en production le 08.08.
+//
+//  Pire : le compte GROSSIT à chaque écriture, puisque chaque magasin
+//  touché crée son entrée de miroir — 61 avant la sortie d'usine, 74
+//  après. Un orange permanent, qui ne peut pas retomber, et dont on
+//  apprend à ne plus tenir compte. C'est exactement ce qu'un garde-fou
+//  ne doit jamais devenir.
+//
+//  La liste couvre donc les DEUX mondes, puisque la source change selon
+//  le mode : `MEM` (clés du KV) en démo, `localStorage` sinon.
+// ============================================================
+export const ERLAUBTE_PREFIXE = [
+  // — le KV (démo : la diagnose tourne sur MEM) —
+  "state:", "plan:", "app:", "chat:", "file:", "foto:", "backup:", "demo:",
+  // — le poste de travail —
+  "spiegel:",    // miroir local d'une clé KV
+  "ausstand:",   // file des écritures en attente (hors ligne)
+  "diag:",       // journal d'erreurs de l'écran Diagnose
+  "v2:",         // drapeaux et brouillons du palier v2
+  "sb-",         // session Supabase — écrite par la librairie, pas par nous
+];
 /** Anciennes clés d'avant la bascule KV — leur présence appelle une migration. */
 export const LEGACY_PREFIXE = ["josan_", "jw_", "v15_", "plan_"];
 
