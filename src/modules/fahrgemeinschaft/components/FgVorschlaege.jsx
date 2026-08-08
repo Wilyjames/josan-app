@@ -100,11 +100,13 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
       for (const p of r.adressePruefen) {
         fgProblemRepository.melden({ typ: "adresse_pruefen",
           text: `${p.name}: ${p.grund}` }, akteur, { still: true }).catch(() => {});
-        notificationsRepository.sende({ id: `fg-adr:${p.maId || p.name}`,
+      }
+      // Un LOT pour toutes les adresses douteuses — une seule lecture.
+      if (r.adressePruefen.length) notificationsRepository.sendeAlle(
+        r.adressePruefen.map((p) => ({ id: `fg-adr:${p.maId || p.name}`,
           an: "dispo:verwaltung", typ: "fahrgemeinschaft_adresse_pruefen",
           prioritaet: "info", titel: tt("Adresse prüfen") + `: ${p.name}`,
-          text: p.grund, ziel: { view: "stamm" } }).catch(() => {});
-      }
+          text: p.grund, ziel: { view: "stamm" } }))).catch(() => {});
       await fgVorschlagRepository.speichern({ datum, baustelle: gewaehlt,
         vorschlaege: r.vorschlaege }, akteur);
       setLetzteAnalyse(r);

@@ -32,6 +32,8 @@ export default function KraftstoffWaechter({ aktiv = true }) {
   useEffect(() => {
     if (!aktiv || !lt.anfragen || !lt.anfragen.length) return;
     const jetzt = new Date();
+    // Rassembler puis envoyer EN UN LOT — une lecture pour tout le paquet.
+    const lot = [];
     for (const a of lt.anfragen) {
       const tage = belegFehltSeitTagen(a, jetzt);
       if (tage == null) continue;
@@ -46,25 +48,27 @@ export default function KraftstoffWaechter({ aktiv = true }) {
       gesendet.current.add(key);
 
       if (a.maId) {
-        notificationsRepository.sende({
+        lot.push({
           id: key, an: "ma:" + a.maId, typ: "tankbeleg_mahnung",
           prioritaet: stufe.prioritaet,
           titel: stufe.titel,
           text: `${stufe.text} (${tage} ${tage === 1 ? "Tag" : "Tage"} offen)`,
           ziel: { tab: "antr", bereich: "kraftstoff" },
-        }).catch((e) => console.warn("[kraftstoff] Mahnung MA", e));
+        });
       }
       // Passé deux semaines, ce n'est plus au Mitarbeiter seul de s'en occuper.
       if (stufe.tage >= 14) {
-        notificationsRepository.sende({
+        lot.push({
           id: key + ":kf", an: "dispo:kraftstoff", typ: "tankbeleg_mahnung",
           prioritaet: "wichtig",
           titel: "Tankbeleg seit zwei Wochen offen",
           text: `${a.name || a.maId}: ${tage} Tage ohne Beleg — bitte klären.`,
           ziel: { view: "fuel" },
-        }).catch((e) => console.warn("[kraftstoff] Mahnung KF", e));
+        });
       }
     }
+    if (lot.length) notificationsRepository.sendeAlle(lot)
+      .catch((e) => console.warn("[kraftstoff] Mahnungen", e));
   }, [aktiv, lt.anfragen]);
 
   return null;

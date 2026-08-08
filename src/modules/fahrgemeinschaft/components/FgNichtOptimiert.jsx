@@ -15,13 +15,14 @@ export default function FgNichtOptimiert({ zusammen = [], leer = [], doppel = []
   // §16 — l'alerte carburant part chez Kraftstoff, id déterministe :
   // elle se remplace au fil des jours, elle ne s'empile pas.
   useEffect(() => {
-    for (const k of konflikte)
-      notificationsRepository.sende({
-        id: `fg-kstoff:${k.datum}:${String(k.baustelle).toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
-        an: "dispo:kraftstoff", typ: "fahrgemeinschaft_kraftstoff_konflikt",
-        prioritaet: "warnung", titel: tt("Kraftstoff-Anfragen prüfen"),
-        text: k.text, ziel: { view: "fuel" },
-      }).catch(() => {});
+    if (!konflikte.length) return;
+    // Un LOT : une lecture pour tous les conflits, pas une par conflit.
+    notificationsRepository.sendeAlle(konflikte.map((k) => ({
+      id: `fg-kstoff:${k.datum}:${String(k.baustelle).toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
+      an: "dispo:kraftstoff", typ: "fahrgemeinschaft_kraftstoff_konflikt",
+      prioritaet: "warnung", titel: tt("Kraftstoff-Anfragen prüfen"),
+      text: k.text, ziel: { view: "fuel" },
+    }))).catch(() => {});
   }, [konflikte]);
 
   const nichts = !zusammen.length && !leer.length && !doppel.length && !erkannt.length && !konflikte.length;

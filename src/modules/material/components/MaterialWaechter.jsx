@@ -31,11 +31,10 @@ export default function MaterialWaechter({ weeks = [], mitarbeiter = [] }) {
     const signatur = notifs.map((n) => n.id + "|" + n.text).join(";");
     if (!notifs.length || signatur === zuletzt.current) return;
     zuletzt.current = signatur;
-    (async () => {
-      for (const n of notifs) {
-        try { await notificationsRepository.sende(n); } catch (e) { console.warn("[material] waechter", e); }
-      }
-    })();
+    // Un LOT, pas une boucle : une seule lecture de la liste pour tout le
+    // paquet (avant, chaque tour relisait l'état complet des notifications).
+    notificationsRepository.sendeAlle(notifs)
+      .catch((e) => console.warn("[material] waechter", e));
   }, [offen, mat.bewegungen, mitarbeiter]);
 
   return null;

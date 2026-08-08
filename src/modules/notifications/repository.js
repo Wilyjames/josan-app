@@ -227,6 +227,13 @@ const demo = {
       : [...demoListe(), neu];
     return neu;
   },
+  /** Le lot — même contrat que le backend KV (une seule photo de la liste). */
+  async sendeAlle(liste) {
+    if (!Array.isArray(liste) || !liste.length) return [];
+    const out = [];
+    for (const n of liste) out.push(await this.sende(n));
+    return out;
+  },
 };
 
 // ============================================================
@@ -405,6 +412,43 @@ const kv = {
     kvSendeKette = kvSendeKette.then(schreiben, schreiben); // survit à un échec
     return kvSendeKette;
   },
+
+  /** UN LOT, UNE LECTURE, UNE ÉCRITURE AU PLUS (mesuré en production 08.08).
+   *
+   *  Les sentinelles émettent en boucle : `for (const n of notifs) await
+   *  sende(n)`. Chaque tour relisait la liste entière — 26 lectures de
+   *  `state:notifv2` par ouverture de page, pour une seule photo de la
+   *  situation. Le lot lit une fois, compare tout, et n'écrit que si quelque
+   *  chose a réellement bougé. Rien d'autre ne change : mêmes règles de
+   *  remplacement, même respect de l'âge d'une notification inchangée. */
+  async sendeAlle(liste) {
+    if (!Array.isArray(liste) || !liste.length) return [];
+    const schreiben = async () => {
+      let aktuell = (await sGet(KV_NOTIF_V2_KEY, [])) || [];
+      const ergebnis = [];
+      let geaendert = false;
+      for (const n of liste) {
+        const neu = {
+          id: "nx-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8),
+          created_at: new Date().toISOString(),
+          prioritaet: "info",
+          ...n,
+        };
+        if (n && n.id) {
+          const vorhanden = aktuell.find((x) => x && x.id === n.id);
+          if (meldungUnveraendert(vorhanden, neu)) { ergebnis.push(vorhanden); continue; }
+          aktuell = aktuell.filter((x) => x.id !== n.id);
+        }
+        aktuell = [...aktuell, neu];
+        ergebnis.push(neu);
+        geaendert = true;
+      }
+      if (geaendert) await sSet(KV_NOTIF_V2_KEY, await kuerzen(aktuell));
+      return ergebnis;
+    };
+    kvSendeKette = kvSendeKette.then(schreiben, schreiben);
+    return kvSendeKette;
+  },
 };
 
 // ------------------------------------------------------------
@@ -576,6 +620,22 @@ export const notificationsRepository = {
     const be = notificationsBackend();
     const r = await backends[be === "tables" ? "kv" : be].sende(n);
     if (be !== "demo" && dualSchreiben()) spiegleNotifTabelle(n);
+    queryClient.invalidateQueries({ queryKey: ["notifications"] });
+    return r;
+  },
+
+  /** Le LOT — mêmes garde-fous que `sende`, une seule fois pour tout le
+   *  paquet : les sentinelles émettaient en boucle et relisaient la liste
+   *  complète à chaque tour (26 lectures par ouverture de page, mesuré le
+   *  08.08 sur josan-cockpit.de). Et une seule invalidation de la cloche,
+   *  au lieu d'une par notification. */
+  async sendeAlle(liste) {
+    const lot = Array.isArray(liste) ? liste.filter(Boolean) : [];
+    if (!lot.length) return [];
+    for (const n of lot) pruefeEmpfaenger(n);
+    const be = notificationsBackend();
+    const r = await backends[be === "tables" ? "kv" : be].sendeAlle(lot);
+    if (be !== "demo" && dualSchreiben()) for (const n of lot) spiegleNotifTabelle(n);
     queryClient.invalidateQueries({ queryKey: ["notifications"] });
     return r;
   },

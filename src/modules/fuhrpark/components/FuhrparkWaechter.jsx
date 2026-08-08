@@ -19,6 +19,9 @@ export default function FuhrparkWaechter() {
 
   useEffect(() => {
     if (!fp.fahrzeuge || !fp.fahrzeuge.length) return;
+    // On rassemble d'abord, on envoie ensuite EN UN LOT : avec vingt véhicules
+    // à deux destinataires, la boucle relisait quarante fois la même liste.
+    const lot = [];
     for (const f of fp.fahrzeuge) {
       if (f.status === "stillgelegt") continue;
       for (const { stufe, tage } of tuevMeldungStufen(f)) {
@@ -29,15 +32,17 @@ export default function FuhrparkWaechter() {
           ? `${f.kennzeichen}${f.name ? " · " + f.name : ""} — TÜV ist ABGELAUFEN (${f.tuevBis}).`
           : `${f.kennzeichen}${f.name ? " · " + f.name : ""} — TÜV läuft ${STUFE_TEXT[stufe]} ab (${f.tuevBis}).`;
         for (const an of ["dispo:fuhrpark", "dispo:chefin"]) {
-          notificationsRepository.sende({
+          lot.push({
             id: `${key}:${an}`, an, typ: "fz_tuev",
             prioritaet: stufe <= 7 ? "kritisch" : stufe <= 30 ? "hoch" : "normal",
             titel: stufe <= 7 ? "TÜV läuft JETZT ab" : "TÜV-Termin planen",
             text, ziel: { view: "fzwartung" },
-          }).catch((e) => console.warn("[fuhrpark] tuev notification", e));
+          });
         }
       }
     }
+    if (lot.length) notificationsRepository.sendeAlle(lot)
+      .catch((e) => console.warn("[fuhrpark] tuev notification", e));
   }, [fp.fahrzeuge]);
 
   return null;
