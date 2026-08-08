@@ -213,10 +213,25 @@ describe("normSd — valeurs par défaut des Stammdaten", () => {
   it("verbrauch 8, preis 2, urlaubTage 25, istToleranz 15, zielStunden 40", () => {
     const nd = normSd(null);
     expect([nd.verbrauch, nd.preis, nd.urlaubTage, nd.istToleranz, nd.zielStunden]).toEqual([8, 2, 25, 15, 40]);
-    expect(nd.mitarbeiter.length).toBeGreaterThan(50);
-    expect(nd.mitarbeiter.some((m) => m.name === "Daniel Hebinger")).toBe(true);
     expect(nd.kunden).toEqual(expect.arrayContaining(["InfraGo", "DB Bahnbau", "Sonstige"]));
     expect(nd.zuschlaege.regeln).toHaveLength(4);
+  });
+
+  // AUDIT 08.08 — ce test exigeait l'inverse : « plus de 50 Mitarbeiter, dont
+  // Daniel Hebinger », à partir de RIEN. C'était la constante
+  // `MITARBEITER_STANDARD` qui les fabriquait — 64 personnes, 24 numéros de
+  // portable et 22 adresses privées, livrés dans le bundle public. Elle est
+  // partie ; la base est désormais la seule source. Le test encode donc la
+  // décision nouvelle, il ne constate pas une régression.
+  it("ne fabrique AUCUN Mitarbeiter à partir de rien", () => {
+    expect(normSd(null).mitarbeiter).toEqual([]);
+    expect(normSd({}).mitarbeiter).toEqual([]);
+  });
+
+  it("et rend intacts ceux de la base — sans réécrire tél. ni adresse", () => {
+    const nd = normSd({ mitarbeiter: [{ id: "m1", name: "Daniel Hebinger", tel: "0000 111", start: "Neue Adresse 1" }] });
+    expect(nd.mitarbeiter).toHaveLength(1);
+    expect(nd.mitarbeiter[0]).toMatchObject({ tel: "0000 111", start: "Neue Adresse 1" });
   });
 });
 

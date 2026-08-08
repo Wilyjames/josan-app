@@ -154,11 +154,17 @@ export function demoData(){
     // pouvoir etre noté"). Nur Dispo/Leitung sichtbar, NIE für den Mitarbeiter.
     noten:{"daniel-hebinger":4.6,"teddy-noumsi":3.2,"franck-nami":4.9,"mesut-akbas":2.8,"bertan-bogazkaya":4.1},
     mitarbeiter:[
-    {id:"daniel-hebinger",name:"Daniel Hebinger",start:"Alzeyer Str. 113, Flörsheim-Dalsheim",tel:"491603341804",pin:"1804",setupOk:true,sprache:"de",geburtstag:geb(0)},
-    {id:"teddy-noumsi",name:"Teddy Noumsi",start:"Langgasse 27, Messel",tel:"4917645972605",pin:"2605",setupOk:true,sprache:"fr",geburtstag:geb(40)},
-    {id:"franck-nami",name:"Franck Nami",start:"Pfungstädter Str. 23, Griesheim",tel:"",pin:"0000",sprache:"fr"},
-    {id:"mesut-akbas",name:"Mesut Akbas",start:"Heidelberger Str. 15, Rodgau",tel:"",pin:"0000",setupOk:true,sprache:"tr",geburtstag:geb(70)},
-    {id:"bertan-bogazkaya",name:"Bertan Bogazkaya",start:"Jahnstraße 2, Kirrweiler",tel:"",pin:"0000",setupOk:true,sprache:"tr"}]},
+    // AUDIT 08.08 — les ADRESSES PRIVÉES et les NUMÉROS étaient ceux, réels,
+    // de cinq collègues. Ce fichier part dans le bundle public : le site les
+    // livrait à qui l'ouvrait. Ils sont remplacés par des valeurs fictives —
+    // la commune reste, pour que les distances de la démo restent crédibles.
+    // (Les NOMS restent pour l'instant : les changer touche 15 fichiers de
+    // production et 30 bancs de test — chantier à part, à décider.)
+    {id:"daniel-hebinger",name:"Daniel Hebinger",start:"Musterweg 5, Flörsheim-Dalsheim",tel:"49000000001",pin:"0001",setupOk:true,sprache:"de",geburtstag:geb(0)},
+    {id:"teddy-noumsi",name:"Teddy Noumsi",start:"Beispielstraße 3, Messel",tel:"49000000002",pin:"0002",setupOk:true,sprache:"fr",geburtstag:geb(40)},
+    {id:"franck-nami",name:"Franck Nami",start:"Musterallee 12, Griesheim",tel:"",pin:"0000",sprache:"fr"},
+    {id:"mesut-akbas",name:"Mesut Akbas",start:"Beispielweg 7, Rodgau",tel:"",pin:"0000",setupOk:true,sprache:"tr",geburtstag:geb(70)},
+    {id:"bertan-bogazkaya",name:"Bertan Bogazkaya",start:"Musterpfad 9, Kirrweiler",tel:"",pin:"0000",setupOk:true,sprache:"tr"}]},
     demoAntrag:{id:"demo1",typ:"urlaub",art:"Urlaub",name:"Teddy Noumsi",status:"genehmigt",
       erstellt:new Date().toISOString(),von:isoDay(doNext),bis:isoDay(doNext),detail:"Urlaub – Demo"},
     demoMsg:{id:"m-demo",maId:"daniel-hebinger",name:"Daniel Hebinger",from:"dispo",
