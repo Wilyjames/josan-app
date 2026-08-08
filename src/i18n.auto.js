@@ -1,6 +1,8 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Lohn ohne schwere Auffälligkeit": "Paie sans anomalie grave",
+    "Null-Euro-Schichten und doppelte Stunden werden sonst so ausgezahlt.": "Sinon les vacations à zéro euro et les heures comptées deux fois sont payées telles quelles.",
     "Diese QR-Einheit ist bereits ausgegeben": "Cette unité QR est déjà sortie",
     "Diese QR-Einheit ist bereits im Lager": "Cette unité QR est déjà au dépôt",
     "sie ist bei jemand anderem": "elle est chez quelqu'un d'autre",
@@ -3815,6 +3817,8 @@ export default {
     "Abschnitt(e) verworfen — km-Stand prüfen": "intervalle(s) écarté(s) — vérifier le compteur"
   },
   "en": {
+    "Lohn ohne schwere Auffälligkeit": "Payroll without serious anomaly",
+    "Null-Euro-Schichten und doppelte Stunden werden sonst so ausgezahlt.": "Otherwise zero-euro shifts and double-counted hours get paid as they are.",
     "Diese QR-Einheit ist bereits ausgegeben": "This QR unit is already issued",
     "Diese QR-Einheit ist bereits im Lager": "This QR unit is already back in store",
     "sie ist bei jemand anderem": "someone else has it",
@@ -7629,6 +7633,8 @@ export default {
     "Abschnitt(e) verworfen — km-Stand prüfen": "interval(s) discarded — check odometer"
   },
   "tr": {
+    "Lohn ohne schwere Auffälligkeit": "Ciddi sapma olmadan bordro",
+    "Null-Euro-Schichten und doppelte Stunden werden sonst so ausgezahlt.": "Aksi hâlde sıfır euroluk vardiyalar ve iki kez sayılan saatler olduğu gibi ödenir.",
     "Diese QR-Einheit ist bereits ausgegeben": "Bu QR birimi zaten çıkış yapmış",
     "Diese QR-Einheit ist bereits im Lager": "Bu QR birimi zaten depoda",
     "sie ist bei jemand anderem": "başka birinde",
@@ -11443,6 +11449,8 @@ export default {
     "Abschnitt(e) verworfen — km-Stand prüfen": "aralık iptal edildi — km sayacını kontrol edin"
   },
   "pl": {
+    "Lohn ohne schwere Auffälligkeit": "Płace bez poważnych nieprawidłowości",
+    "Null-Euro-Schichten und doppelte Stunden werden sonst so ausgezahlt.": "Inaczej zmiany za zero euro i podwójnie policzone godziny zostaną tak wypłacone.",
     "Diese QR-Einheit ist bereits ausgegeben": "Ta jednostka QR jest już wydana",
     "Diese QR-Einheit ist bereits im Lager": "Ta jednostka QR jest już w magazynie",
     "sie ist bei jemand anderem": "ma ją ktoś inny",
@@ -15257,6 +15265,8 @@ export default {
     "Abschnitt(e) verworfen — km-Stand prüfen": "odcinek(i) odrzucony(e) — sprawdź licznik"
   },
   "ro": {
+    "Lohn ohne schwere Auffälligkeit": "Salarizare fără anomalii grave",
+    "Null-Euro-Schichten und doppelte Stunden werden sonst so ausgezahlt.": "Altfel turele de zero euro și orele numărate de două ori se plătesc ca atare.",
     "Diese QR-Einheit ist bereits ausgegeben": "Această unitate QR este deja eliberată",
     "Diese QR-Einheit ist bereits im Lager": "Această unitate QR este deja în depozit",
     "sie ist bei jemand anderem": "o are altcineva",

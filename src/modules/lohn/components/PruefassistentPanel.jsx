@@ -12,10 +12,9 @@
 import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { euro, clean } from "../../../lib/format.js";
-import { lohnAnomalien, lohnSimulation, lohnErklaerung, gemischteStunden } from "../pruefassistent.js";
+import { lohnAnomalien, lohnSimulation, lohnErklaerung, gemischteStunden, lohnZeilenAus } from "../pruefassistent.js";
 
 const SCHWERE_FARBE = { hoch: "rot", mittel: "orange", niedrig: "grau" };
-const h2 = (min) => Math.round(((+min || 0) / 60) * 100) / 100;
 
 /**
  * `res`        : le retour de berechneLohnMonat (rows + summe)
@@ -27,28 +26,11 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
   kraftstoff = [], vormonatBrutto = null, statusMap = null, sd }) {
   const [erklaertFuer, setErklaertFuer] = useState(null);
 
-  // ---- l'adaptateur : du calcul de paie vers le vocabulaire du §8.2 ----
-  const zeilen = useMemo(() => (res.rows || []).map((r) => {
-    const vor = vorschuesse.filter((v) => v.name === r.name || v.mitarbeiterId === r.maId);
-    const kr = kraftstoff.filter((k) => k.name === r.name || k.mitarbeiterId === r.maId);
-    const ma = ((sd && sd.mitarbeiter) || []).find((m) => m.id === r.maId) || {};
-    return {
-      maId: r.maId, name: r.name,
-      stunden: h2(r.netMin), brutto: r.brutto, zuschlaege: r.zuschlagSum,
-      vertragStunden: ma.vertragStunden || 0,
-      vorschussOffen: vor.reduce((s, v) => s + (+v.betrag || 0), 0),
-      kraftstoffAbzugOffen: kr.reduce((s, k) => s + (+k.betrag || 0), 0),
-      schichten: (r.rows || []).map((e) => ({
-        datum: e.date ? new Date(e.date).toISOString().slice(0, 10) : "",
-        baustelle: e.baustelle || "", stunden: h2(e.L && e.L.netMin),
-        // ce qui n'est pas SU reste undefined : une absence de constat ne
-        // vaut pas un constat négatif (sinon tout le monde serait suspect).
-        bestaetigt: statusMap ? (statusMap.get(e.id) || {}).st === "bestaetigt" : undefined,
-        ausfall: !!(e.L && e.L.ausfallBezahlt),
-        art: e.buero ? "buero" : "baustelle",
-      })),
-    };
-  }), [res.rows, vorschuesse, kraftstoff, statusMap, sd]);
+  // ---- l'adaptateur vit maintenant dans pruefassistent.js : le contrôle de
+  //      clôture lit EXACTEMENT la même chose que ce panneau. ----
+  const zeilen = useMemo(
+    () => lohnZeilenAus({ res, vorschuesse, kraftstoff, statusMap, sd }),
+    [res, vorschuesse, kraftstoff, statusMap, sd]);
 
   const anomalien = useMemo(() => lohnAnomalien(zeilen), [zeilen]);
   const sim = useMemo(() => lohnSimulation({ zeilen, anomalien, vormonatBrutto }),

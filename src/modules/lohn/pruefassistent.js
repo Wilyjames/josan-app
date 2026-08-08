@@ -29,6 +29,51 @@ export const lohnPruefRegelnMitStandard = (r) => ({ ...LOHN_PRUEF_REGELN_STANDAR
  *              funktion?, zulageErwartet?, zulageGezahlt?,
  *              abwesend? }]
  */
+/** L'ADAPTATEUR — du calcul de paie vers le vocabulaire du §8.2.
+ *
+ *  Il vivait dans PruefassistentPanel : les anomalies n'existaient donc que
+ *  si quelqu'un ouvrait ce panneau. Le CONTRÔLE DE CLÔTURE, lui, ne les
+ *  voyait jamais, et un mois se déclarait « prêt » avec quelqu'un payé 0 €
+ *  ou quinze heures facturées pour une journée de douze. Il devient pur et
+ *  partagé : le panneau ET la clôture lisent la même chose. */
+export function lohnZeilenAus({ res = {}, vorschuesse = [], kraftstoff = [],
+  statusMap = null, sd = null } = {}) {
+  const h2 = (min) => Math.round(((+min || 0) / 60) * 100) / 100;
+  return (res.rows || []).map((r) => {
+    const vor = vorschuesse.filter((v) => v.name === r.name || v.mitarbeiterId === r.maId);
+    const kr = kraftstoff.filter((k) => k.name === r.name || k.mitarbeiterId === r.maId);
+    const ma = ((sd && sd.mitarbeiter) || []).find((m) => m.id === r.maId) || {};
+    return {
+      maId: r.maId, name: r.name,
+      stunden: h2(r.netMin), brutto: r.brutto, zuschlaege: r.zuschlagSum,
+      vertragStunden: ma.vertragStunden || 0,
+      vorschussOffen: vor.reduce((s, v) => s + (+v.betrag || 0), 0),
+      kraftstoffAbzugOffen: kr.reduce((s, k) => s + (+k.betrag || 0), 0),
+      schichten: (r.rows || []).map((e) => ({
+        datum: e.date ? new Date(e.date).toISOString().slice(0, 10) : "",
+        baustelle: e.baustelle || "", stunden: h2(e.L && e.L.netMin),
+        // ce qui n'est pas SU reste undefined : une absence de constat ne
+        // vaut pas un constat négatif (sinon tout le monde serait suspect).
+        bestaetigt: statusMap ? (statusMap.get(e.id) || {}).st === "bestaetigt" : undefined,
+        ausfall: !!(e.L && e.L.ausfallBezahlt),
+        art: e.buero ? "buero" : "baustelle",
+      })),
+    };
+  });
+}
+
+/** Ce qui doit EMPÊCHER de fermer un mois : les anomalies graves, plus les
+ *  vacations payées zéro euro (`ohneSatz` — un nom planifié qui ne
+ *  correspond à personne dans les Stammdaten). Le reste informe, celles-ci
+ *  bloquent : chacune veut dire qu'un euro est faux. */
+export function lohnBlocker(res = {}, anomalien = []) {
+  const schwer = (anomalien || []).filter((a) => a && a.schwere === "hoch");
+  const ohneSatz = (res.rows || []).reduce((s, r) => s + (+r.ohneSatz || 0), 0);
+  return { anomalienHoch: schwer.length, ohneSatz, gesamt: schwer.length + ohneSatz,
+    namen: [...new Set([...schwer.map((a) => a.name),
+      ...(res.rows || []).filter((r) => +r.ohneSatz > 0).map((r) => r.name)])] };
+}
+
 export function lohnAnomalien(zeilen = [], regeln = null) {
   const R = lohnPruefRegelnMitStandard(regeln);
   const out = [];

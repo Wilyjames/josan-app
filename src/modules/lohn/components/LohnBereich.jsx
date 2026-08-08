@@ -58,6 +58,8 @@ import {
   berechneLohnMonat, maVerlauf, maMonatDetail, monateVerfuegbar,
   statusMapAlle, csvMonat, csvDatev, csvVerlauf,
 } from "../logic.js";
+// §8.2 — le Prüfassistent alimente AUSSI le contrôle de clôture (08.08).
+import { lohnZeilenAus, lohnAnomalien, lohnBlocker as lohnBlockerVon } from "../pruefassistent.js";
 // Export premium (gabarit unique navy/or — PLAN-V2 §11)
 import { neuesDokument, kpiBlock, tabelleBlock, textBlock } from "../../../lib/export/dokument.js";
 import { erzeugePremiumPdf } from "../../../lib/export/pdf.js";
@@ -140,9 +142,11 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   // « Leistungsnachweise vollständig » restait rouge quoi qu'il arrive, même
   // tous les LN déposés et acceptés. Un contrôle toujours rouge ne se lit
   // plus — il est pire qu'absent, parce qu'on croit qu'il regarde.
-  const pruefung = useMemo(() => abschlussPruefung({ einsaetze, statusMap, monat: mk,
-    offeneIstZeiten, lnState }),
-  [einsaetze, statusMap, mk, offeneIstZeiten, lnState]);
+  // CORRECTION 08.08 : le Prüfassistent voyait déjà les vacations payées ZÉRO
+  // euro et les journées à quinze heures — mais il ne parlait qu'à son propre
+  // panneau. La clôture ne l'entendait pas, et un mois se déclarait « prêt »
+  // avec quelqu'un qui avait travaillé sans être payé. Il entre ici.
+  // (le calcul est plus bas — il a besoin des Vorschüsse et des retenues.)
 
   // §8.2 — ce que le Prüfassistent doit savoir en plus du calcul : les
   // Vorschüsse approuvés et pas encore coupés, les retenues carburant
@@ -155,6 +159,17 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   // l'onglet Abzüge, jamais un second calcul.
   const az = useLohnabzuege({ monat: mk, bearbeiter: tt("Lohnbuchhaltung") });
   const kraftstoffOffen = useMemo(() => (az.offen || []), [az.offen]);
+  // Les anomalies GRAVES + les vacations payées zéro euro : c'est cela qui
+  // doit empêcher de fermer un mois. Mêmes lignes que le panneau §8.2.
+  const lohnBlocker = useMemo(() => lohnBlockerVon(res, lohnAnomalien(
+    lohnZeilenAus({ res, vorschuesse: vorschuesseOffen,
+      kraftstoff: kraftstoffOffen, statusMap, sd }))),
+  [res, vorschuesseOffen, kraftstoffOffen, statusMap, sd]);
+
+  const pruefung = useMemo(() => abschlussPruefung({ einsaetze, statusMap, monat: mk,
+    offeneIstZeiten, lnState, lohnBlocker: lohnBlocker.gesamt }),
+  [einsaetze, statusMap, mk, offeneIstZeiten, lnState, lohnBlocker]);
+
   const vormonat = useMemo(() => (mi > 0 ? monate[mi - 1] : null), [monate, mi]);
   const vormonatBrutto = useMemo(() => (vormonat
     ? berechneLohnMonat({ einsaetze, sd, konfig, ist, monat: vormonat, statusMap }).summe.brutto

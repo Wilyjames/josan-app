@@ -23,6 +23,13 @@ export const ABSCHLUSS_STATUS = ["offen", "geprueft", "geschlossen"];
 export function abschlussPruefung({
   einsaetze = [], statusMap = null, lnState = {}, offeneBelege = 0,
   offeneVorschlaege = 0, offeneIstZeiten = 0, monat = null,
+  // CORRECTION 08.08 : le Prüfassistent repérait déjà les vacations payées
+  // ZÉRO euro (un nom planifié absent des Stammdaten), les journées à quinze
+  // heures payées et les heures posées pendant une absence — mais il ne
+  // parlait qu'à l'écran Lohn. La clôture ne l'a jamais entendu : un mois se
+  // déclarait « prêt » alors que quelqu'un avait travaillé sans être payé.
+  // Un garde-fou qui existe et ne se trouve pas sur le chemin ne garde rien.
+  lohnBlocker = 0,
 } = {}) {
   const imMonat = (einsaetze || []).filter((e) =>
     e && e.date && monatVon(e.date) === monat);
@@ -68,6 +75,8 @@ export function abschlussPruefung({
       hinweis: "Ohne LN kann die Baustelle nicht abgerechnet werden." },
     { id: "kosten", label: "Kosten-Vorschläge entschieden", offen: offeneVorschlaege,
       hinweis: "Unentschiedene Zuordnungen verfälschen die Rentabilität." },
+    { id: "lohnpruefung", label: "Lohn ohne schwere Auffälligkeit", offen: +lohnBlocker || 0,
+      hinweis: "Null-Euro-Schichten und doppelte Stunden werden sonst so ausgezahlt." },
   ];
   const offenGesamt = punkte.reduce((s, p) => s + (+p.offen || 0), 0);
   return {
