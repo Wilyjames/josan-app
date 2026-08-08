@@ -4,6 +4,59 @@
 // + Web Push (PLAN-V2 §4.5/§5) : handlers `push` (affichage) et `notificationclick`
 //   (deep-link data.url) — payload JSON envoyé par l'Edge Function push-dispatch.
 const CACHE = "josan-cockpit-v2";
+
+// ============================================================
+//  L'EMPREINTE DU BUILD — remplacée à la compilation par
+//  `scripts/sw-version.mjs` (l'empreinte du bundle d'entrée).
+//
+//  POURQUOI. Un navigateur ne réinstalle un Service Worker que si le
+//  FICHIER a changé. `sw.js` était identique d'un déploiement à l'autre :
+//  `activate` ne se rejouait donc jamais, et le ménage qu'il contient
+//  n'avait jamais lieu. Vu en production le 08.08 — 248 entrées en cache,
+//  l'accumulation de tous les builds depuis la mise en service.
+//
+//  L'empreinte vient du BUILD, pas de l'horloge : deux compilations
+//  identiques donnent le même fichier, et l'on n'impose pas une
+//  réinstallation pour rien.
+// ============================================================
+const BUILD = "__BUILD__";
+
+// ---------------------------------------------------------------------------
+//  BORNER LE CACHE.
+//
+//  Les fichiers de build portent leur empreinte dans leur nom : chaque
+//  déploiement en crée de NOUVEAUX, et les anciens ne seront plus jamais
+//  demandés. Sans borne, ils s'entassent — sur un téléphone, cela finit
+//  par compter.
+//
+//  On garde les plus RÉCENTS : `keys()` rend les entrées dans leur ordre
+//  d'insertion, donc les premières sont les plus anciennes. Un collègue
+//  dont l'onglet tourne encore sur le build précédent garde ainsi ses
+//  fichiers ; c'est le build d'il y a trois semaines qui part.
+// ---------------------------------------------------------------------------
+const MAX_ASSETS = 120;
+
+/** Décision pure — quelles URL retirer pour repasser sous la borne. */
+function zuVielAssets(urls, max) {
+  const assets = (urls || []).filter((u) => String(u).includes("/assets/"));
+  const ueber = assets.length - max;
+  return ueber > 0 ? assets.slice(0, ueber) : [];
+}
+
+async function beschneideCache() {
+  try {
+    const c = await caches.open(CACHE);
+    const eintraege = await c.keys();
+    const weg = new Set(zuVielAssets(eintraege.map((r) => r.url), MAX_ASSETS));
+    if (!weg.size) return 0;
+    await Promise.all(eintraege.filter((r) => weg.has(r.url)).map((r) => c.delete(r)));
+    return weg.size;
+  } catch { return 0; }
+}
+
+// Le ménage coûte un parcours du cache : on ne le refait pas à chaque
+// fichier téléchargé, seulement de loin en loin (et à chaque activation).
+let seitLetztemSchnitt = 0;
 // Coquille précachée à l'installation (P8 offline) : l'app démarre hors ligne
 // même si la page n'a jamais été revisitée ; les JS/CSS hachés entrent dans le
 // cache au premier chargement en ligne (handler fetch ci-dessous).
@@ -17,8 +70,17 @@ self.addEventListener("activate", (e) => e.waitUntil((async () => {
   // purge des anciennes versions de cache (v1 …)
   const alle = await caches.keys();
   await Promise.all(alle.filter((k) => k.startsWith("josan-cockpit-") && k !== CACHE).map((k) => caches.delete(k)));
+  // …et, DANS le cache courant, les fichiers des builds révolus.
+  await beschneideCache();
+  seitLetztemSchnitt = 0;
   await self.clients.claim();
 })()));
+
+// Savoir de quel build vient le Service Worker actif — utile le jour où un
+// poste se comporte autrement que les autres. `postMessage("build?")`.
+self.addEventListener("message", (e) => {
+  if (e.data === "build?" && e.source) e.source.postMessage({ sw: BUILD, cache: CACHE });
+});
 
 // ---------------------------------------------------------------------------
 // Web Push. Payload attendu (voir supabase/functions/push-dispatch et
@@ -84,6 +146,9 @@ self.addEventListener("fetch", (e) => {
         if (!fehlgeleitet) {
           const copy = res.clone();
           caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
+          // Le cache reste borné même sans nouvelle activation (un onglet
+          // resté ouvert des semaines télécharge, lui aussi, sans fin).
+          if (++seitLetztemSchnitt >= 25) { seitLetztemSchnitt = 0; beschneideCache(); }
         }
         return res;
       })

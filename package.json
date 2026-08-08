@@ -5,12 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/sw-version.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "vitest run",
     "test:db": "node scripts/db-test.mjs",
-    "build:staging": "vite build --mode staging",
+    "build:staging": "vite build --mode staging && node scripts/sw-version.mjs",
     "deploy": "npm run build && node scripts/deploy-guard.mjs produktion && npx wrangler deploy",
     "deploy:staging": "npm run build:staging && node scripts/deploy-guard.mjs staging && npx wrangler deploy --config wrangler.staging.jsonc"
   },
