@@ -53,7 +53,7 @@ import { seedeDemoDateien } from "../modules/dateien/index.js";
 import { FuhrparkWaechter, FahrzeugProtokollSheet, useFuhrpark, fuehrerscheinStatus } from "../modules/fuhrpark/index.js";
 import { seedeDemoVerwaltung, useVerwaltung, maPlanbar, nichtPlanbar, funktionenVon, PRUEF_LABEL } from "../modules/verwaltung/index.js";
 // Cahier §9 (Bloc 3) : les deux modules qui n'existaient pas.
-import { unterkunftRepository, UNTERKUNFT_QK, maUnterkunftAm, maBedarfStufe,
+import { unterkunftRepository, UNTERKUNFT_QK, maUnterkunftAm, maHausStatus,
   unterkunftRegelnRepository, unterkunftProblemMelden, REGELN_STANDARD,
   unterkunftZuordnungRepository, kapazitaetsBilanz } from "../modules/unterkunft/index.js";
 import { fahrgemeinschaftenRepository, fgProblemRepository, fgVorschlagRepository, maFgStatusAm, kraftstoffKonflikte } from "../modules/fahrgemeinschaft/index.js";
@@ -1677,11 +1677,16 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   const ukRegelnQ=useQuery({queryKey:["unterkunft","regeln"],queryFn:()=>unterkunftRegelnRepository.lesen()});
   const ukRegeln=ukRegelnQ.data||REGELN_STANDARD;
   const HAUS_FARBE={vorhanden:"#3E7A4C",fehlt:"#A2332F",pruefung:"#B0893C",nicht_notwendig:"#6b7280"};
+  // UNE SEULE FOIS LA RÈGLE (inventaire 08.08). Cette fonction RÉÉCRIVAIT ici
+  // ce que `maHausStatus` (unterkunft/logic.js) dit déjà — et qui, du coup,
+  // n'était appelée par personne. Deux calculs pour un même objet finissent
+  // toujours par ne plus dire pareil : le jour où le seuil de « bedarf »
+  // change dans le module, cet écran garderait l'ancien.
+  // Les appelants ont déjà résolu « il en a un » (`uh`) ; on ne redemande donc
+  // pas la liste des Unterkünfte, on ne juge ici que le BESOIN.
   const hausStufeVon=(nmw,uh,bAdr)=>{
     if(uh)return "vorhanden";
-    if(!bAdr)return "pruefung";
-    const st=maBedarfStufe(startVon(nmw),bAdr,ukRegeln);
-    return st==="bedarf"?"fehlt":st==="pruefen"?"pruefung":"nicht_notwendig";
+    return maHausStatus({maStart:startVon(nmw),baustellenAdr:bAdr,regeln:ukRegeln}).stufe;
   };
   // Konzept FG 07.08 §20 : l'indicateur Fahrgemeinschaft par Mitarbeiter —
   // Fahrer / Mitfahrer / Problem — depuis les FG VALIDÉES, jamais un statut
