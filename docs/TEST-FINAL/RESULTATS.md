@@ -712,6 +712,36 @@ restants — l'Einsatzleiter est le profil qui en exécute le plus.
 
 ---
 
+## S-140 (suite) — les trois profils débloqués, vérifiés au chiffre près
+
+Une fois la liste blanche du serveur corrigée et les 14 rôles enregistrés, le
+sélecteur affiche bien **les 14 profils**. Trois d'entre eux étaient jusque-là
+inaccessibles ; les voici mesurés contre la matrice.
+
+| Profil | Attendu (`DISPO_ALLOW`, doublons ôtés) | À l'écran | Verdict |
+|---|---|---|---|
+| Materialwirtschaft | 12 | **12** | ✅ |
+| LN-Management | 12 | **12** | ✅ |
+| **Einsatzleitung** | 30 | **30** | ✅ |
+| **Unterkunft** | 13 | **13** | ✅ |
+| **Fahrgemeinschaft** | 15 | **15** | ✅ |
+
+**Ce que l'Einsatzleitung voit** : Cockpit, Wochenplan et ses quatre voisins,
+Material-QR, Notation, WhatsApp, Bestätigungen, Durchführung, Mitteilungen,
+Anträge, Abwesenheiten, Unterkunft, Fahrgemeinschaft, les neuf écrans Fuhrpark
+utiles à la planification, et `Lohn (automatisch)` **en lecture**.
+
+**Ce qu'elle ne voit pas**, et c'est aussi important : ni Zahlen-Cockpit, ni
+Berichte, ni le groupe Koordination, ni la Statistik, ni Kraftstoff, ni le module
+Material complet, ni les Leistungsnachweise, ni Stammdaten, ni Verlauf, ni
+System-Health.
+
+Les badges vivent au bon endroit : `Bestätigungen 4` — MA-01 (nouvelle Schicht du
+matin), MA-02 (à re-confirmer), MA-03 (refusé), MA-04 (ajout après confirmation)
+— et `Mitteilungen 1`.
+
+---
+
 ## Bilan à ce stade
 
 | Scénario | Verdict | Défauts trouvés | Corrigés |
@@ -725,7 +755,7 @@ restants — l'Einsatzleiter est le profil qui en exécute le plus.
 | S-007 | **PASS** | — | — |
 | S-008 | **BLOCKED** — raison nommée | 1 constat de configuration | — (décision Wilfrid) |
 | S-010 | **PASS** | — | — |
-| S-140 (partiel) | **PASS** sur 2 profils | — | — |
+| S-140 | **PASS** sur 5 profils | — | — |
 | Paie · clôture | **corrigé** sur son point indiscutable | 2 — dont un décalage de date | 2, déployés et revérifiés |
 | Rôles serveur | **corrigé** | 3 listes divergentes + 1 mapping | 2 déployés, 2 migrations à appliquer |
 
