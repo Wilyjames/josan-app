@@ -77,9 +77,20 @@ function BelegPruefung({ a, belegPruefen, toast }) {
         <span>{tt("Gesendet")}: <b>{euro(b.betragGesendet)}</b></span>
         {/* Bloc 16 : TOUTES les pièces jointes du Belegs — pas seulement la
              première (plusieurs PDF/photos par demande). */}
-        {(b.dateien && b.dateien.length ? b.dateien : [b.dateiId].filter(Boolean))
-          .map((id, i) => <DateiLink key={id} dateiId={id}
-            name={`${tt("Beleg")} ${i + 1}`} />)}
+        {(() => {
+          const dateien = b.dateien && b.dateien.length ? b.dateien : [b.dateiId].filter(Boolean);
+          // 09.08 : l'ABSENCE de justificatif doit se dire.
+          // Le bouton « Beleg senden » n'exige que le montant — pas de fichier.
+          // C'est défendable sur un chantier (pas de réseau, gants, téléphone
+          // vide). Ce qui ne l'est pas : quand rien n'est joint, cette ligne ne
+          // rendait RIEN. Le gestionnaire voyait « Eingabe 0,30 € = OCR — » et
+          // validait un montant sans savoir qu'aucune preuve ne l'accompagne.
+          // Le « — » de l'OCR dit qu'on n'a rien LU, pas qu'on n'a rien REÇU.
+          if (!dateien.length)
+            return <span className="kf-chip orange">⚠ {tt("Kein Beleg-Foto — nur die Angabe des Mitarbeiters")}</span>;
+          return dateien.map((id, i) => <DateiLink key={id} dateiId={id}
+            name={`${tt("Beleg")} ${i + 1}`} />);
+        })()}
       </div>
       {/* Bloc 16 : les champs lus par l'OCR, ticket par ticket — Vorschläge
            pour la Prüfung, l'incertain est nommé. */}

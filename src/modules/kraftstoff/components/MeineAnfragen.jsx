@@ -116,7 +116,7 @@ function BelegUpload({ anfrage, onEinreichen, toast }) {
             </label>
           ))}
           <input className="inp" value={trajekt} onChange={(e) => setTrajekt(e.target.value)}
-            placeholder={tt("Tatsächlicher Trajet / Bemerkung (optional)")} />
+            placeholder={tt("Tatsächliche Fahrtstrecke / Bemerkung (optional)")} />
         </div>
       )}
       <div className="kf-beleg-row">

@@ -200,7 +200,7 @@ export default function LeitstandZuordnung({ lt, kaesten = [], zuordnung = {}, o
     {Section("offen", "○", "OHNE ZUORDNUNG — BITTE ZUORDNEN",
       "Schicht-Belege ohne erkannte Baustelle. Manuell einem Baustellenkasten zuordnen.")}
     {Section("auto", "🔗", "AUTOMATISCH ZUORDENBAR (SCHICHT · MITARBEITER MIT AUTO)",
-      "Aus dem genehmigten Trajet des Mitarbeiters vorgeschlagen — übernehmen oder andere Baustelle wählen.")}
+      "Aus der genehmigten Fahrtstrecke des Mitarbeiters vorgeschlagen — übernehmen oder andere Baustelle wählen.")}
     {Section("pauschal", "Σ", "BESONDERE FAHRTEN — PAUSCHAL",
       "Nicht zuordenbar → Kosten werden auf alle Baustellen verteilt. Bei Bedarf doch manuell einer Baustelle zuordnen (Override).")}
     {Section("manuell", "🛠", "ZUGEORDNET", null)}
