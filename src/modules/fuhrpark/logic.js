@@ -221,6 +221,14 @@ export function listeFuerAnfrage(fahrzeuge, einstellungen = {}) {
         typ: f.typ || "auto", status: f.status || "verfuegbar",
         mitarbeiterId: f.mitarbeiterId || null,
         verbrauch: v.wert, verbrauchQuelle: v.quelle,
+        // 09.08 (test final) : la date de TÜV VOYAGE avec le véhicule.
+        // Sans elle, l'avertissement « ⛔ TÜV » de l'étape ④ — écrit, traduit,
+        // et annoncé par le commentaire de fahrzeugNutzungssperre ci-dessus
+        // (« on avertit à la sélection dans la Kraftstoff-Anfrage ») — ne
+        // pouvait JAMAIS s'afficher : `f.tuevBis` arrivait toujours vide.
+        // Mesuré en production : DA-ERB 550, expiré depuis février, proposé
+        // sans un mot alors que sa fiche Fuhrpark porte l'interdiction.
+        tuevBis: f.tuevBis || null,
       };
     });
 }

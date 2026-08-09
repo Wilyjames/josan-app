@@ -420,3 +420,50 @@ describe("fahrtenJeFahrzeug — reconstitution depuis Einsatzplan + Anfragen", (
     expect(a.fahrten.map((f) => f.id)).toEqual(["a1"]);
   });
 });
+
+// ============================================================
+//  Test final 09.08 — LA DATE DE TÜV DOIT VOYAGER AVEC LE VÉHICULE.
+//
+//  Mesuré en production : dans la Kraftstoff-Anfrage, étape ④, le véhicule
+//  DA-ERB 550 — TÜV expiré depuis février, fiche Fuhrpark portant « darf nicht
+//  genutzt/zugeordnet werden » — était proposé sans un mot.
+//
+//  L'avertissement existe pourtant, écrit et traduit, à deux endroits de la
+//  même ligne : « · ⛔ TÜV » et « TÜV abgelaufen — bitte melden ». Le
+//  commentaire de fahrzeugNutzungssperre l'annonce même noir sur blanc : « on
+//  avertit à la sélection dans la Kraftstoff-Anfrage ». Il se calcule depuis
+//  `f.tuevBis` — que `listeFuerAnfrage` ne recopiait pas. La condition ne
+//  pouvait donc jamais être vraie : une règle sans son entrée.
+//
+//  Ce banc tient les deux bouts ensemble : la projection porte la date, ET
+//  cette date suffit à déclencher le verdict que l'écran affiche.
+// ============================================================
+describe("la liste de l'étape ④ porte de quoi avertir sur le TÜV", () => {
+  const parc = [
+    { id: "a", kennzeichen: "DA-ERB 550", typ: "auto", status: "verfuegbar", tuevBis: "2020-02-01" },
+    { id: "b", kennzeichen: "DA-AB 1100", typ: "auto", status: "verfuegbar", tuevBis: "2099-01-01" },
+    { id: "c", kennzeichen: "DA-AB 1130", typ: "auto", status: "verfuegbar" },
+  ];
+
+  it("recopie la date de chaque véhicule", () => {
+    const l = listeFuerAnfrage(parc);
+    expect(l.find((f) => f.id === "a").tuevBis).toBe("2020-02-01");
+    expect(l.find((f) => f.id === "b").tuevBis).toBe("2099-01-01");
+  });
+
+  it("null — jamais undefined — quand aucune date n'est saisie", () => {
+    expect(listeFuerAnfrage(parc).find((f) => f.id === "c").tuevBis).toBeNull();
+  });
+
+  it("et cette date suffit à l'écran pour dire « abgelaufen »", () => {
+    // C'est exactement le calcul de KraftstoffAnfrage.jsx à la sélection.
+    const l = listeFuerAnfrage(parc);
+    const stufe = (id) => {
+      const t = tuevInfo(l.find((f) => f.id === id).tuevBis);
+      return t && t.stufe;
+    };
+    expect(stufe("a"), "le véhicule interdit doit être signalé").toBe("abgelaufen");
+    expect(stufe("b")).toBe("ok");
+    expect(stufe("c"), "sans date, on n'invente pas d'alarme").toBeNull();
+  });
+});
