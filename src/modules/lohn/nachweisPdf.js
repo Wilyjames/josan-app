@@ -80,9 +80,17 @@ function zeichneSeite(doc, autoTable, d) {
   //  le compteur Büro ne s'imprime pas (ses heures vivent dans les lignes
   //  journalières et le Grundlohn, n°71).
   const von = (label) => d.damier.find((c) => c.label === label) || { wert: "" };
+  // 09.08 : `Büro` n'était sur AUCUNE case de cette grille.
+  //  La grille est écrite à la main ; la donnée, elle, était bien produite —
+  //  nachweisVorlage.js la calcule et son commentaire l'annonce (« n°71 : les
+  //  heures Büro validées ont leur compteur au damier »), et l'écran l'affiche.
+  //  Seul le PDF la perdait, alors que trois cases restaient VIDES juste à côté.
+  //  Conséquence mesurée : le damier du document officiel totalisait 70 h quand
+  //  le tableau journalier, dix lignes plus bas, affichait « Gesamt 77,5 ».
+  //  Deux chiffres qui se contredisent sur la même page.
   const GRID = [
     ["100", "225", "325", "425", "Krank", "AZK Aufbau (-)"],
-    ["150", "250", "350", "", "Urlaub", "AZK Abbau (+)"],
+    ["150", "250", "350", "Büro", "Urlaub", "AZK Abbau (+)"],
     ["175", "275", "375", "", "Feiertag", "AZK Vormonat"],
     ["200", "300", "400", "", "UP", "AZK NEU"],
   ];

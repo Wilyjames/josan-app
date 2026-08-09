@@ -56,3 +56,62 @@ describe("le PDF du Nachweis écrit le mois en allemand", () => {
     expect(monatLang(null)).toBe("");
   });
 });
+
+// ============================================================
+//  Test final 09.08 — AUCUNE CASE DU DAMIER NE DOIT SE PERDRE.
+//
+//  Mesuré en lisant le PDF produit : `Büro` n'était sur AUCUNE case de la
+//  grille du document officiel. La donnée existait pourtant — nachweisVorlage
+//  la calcule, son commentaire l'annonce (« n°71 : les heures Büro validées ont
+//  leur compteur au damier »), et l'écran l'affichait. Seul le PDF la perdait,
+//  alors que trois cases restaient VIDES juste à côté.
+//
+//  Conséquence : le damier totalisait 70 h quand le tableau journalier, dix
+//  lignes plus bas, affichait « Gesamt 77,5 ». Deux chiffres qui se
+//  contredisent sur la même page d'un document remis à un salarié.
+//
+//  Ce banc ne vérifie pas « Büro est là » — il vérifie que RIEN ne se perd.
+//  La grille du PDF est écrite à la main ; la liste des cases, elle, est
+//  produite par le code. Le jour où l'une gagne une entrée que l'autre ignore,
+//  ce test tombe — ce qui est exactement le service qu'on lui demande.
+// ============================================================
+describe("le damier du PDF place toutes les cases produites", () => {
+  const PDF = readFileSync(
+    join(dirname(fileURLToPath(import.meta.url)), "..", "nachweisPdf.js"), "utf8");
+  const VORLAGE = readFileSync(
+    join(dirname(fileURLToPath(import.meta.url)), "..", "nachweisVorlage.js"), "utf8");
+
+  /** Les libellés que la grille du PDF sait placer. */
+  const casesDeLaGrille = () => {
+    const bloc = PDF.slice(PDF.indexOf("const GRID = ["), PDF.indexOf("];", PDF.indexOf("const GRID = [")));
+    return (bloc.match(/"([^"]*)"/g) || []).map((x) => x.slice(1, -1)).filter(Boolean);
+  };
+
+  /** Les libellés que la Vorlage produit hors codes de fonction. */
+  const casesProduites = () => {
+    const bloc = VORLAGE.slice(VORLAGE.indexOf("const damier = ["), VORLAGE.indexOf("];", VORLAGE.indexOf("const damier = [")));
+    return (bloc.match(/label:\s*"([^"]+)"/g) || []).map((x) => x.replace(/label:\s*"/, "").replace(/"$/, ""));
+  };
+
+  it("Büro a retrouvé sa case", () => {
+    expect(casesDeLaGrille()).toContain("Büro");
+  });
+
+  it("chaque case produite par la Vorlage trouve sa place dans la grille", () => {
+    const grille = new Set(casesDeLaGrille());
+    for (const label of casesProduites())
+      expect(grille.has(label), `« ${label} » est calculé mais n'apparaît sur aucune case du PDF`).toBe(true);
+  });
+
+  it("les quatre absences et le bloc AZK sont tous placés", () => {
+    const grille = new Set(casesDeLaGrille());
+    for (const l of ["Krank", "Urlaub", "Feiertag", "UP", "Büro",
+      "AZK Aufbau (-)", "AZK Abbau (+)", "AZK Vormonat", "AZK NEU"])
+      expect(grille.has(l), `${l} manque à la grille`).toBe(true);
+  });
+
+  it("aucune case n'est placée deux fois — un total compté double serait pire que manquant", () => {
+    const l = casesDeLaGrille();
+    expect(new Set(l).size).toBe(l.length);
+  });
+});
