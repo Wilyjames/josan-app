@@ -4356,7 +4356,7 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
         </tbody></table></div>:<Empty>{tt("Noch kein Artikel im Lager-Inventar — „+ Artikel“ oder Demo laden.")}</Empty>}
     </Sec>
     <Sec n="🛒" t={`NACHBESTELL-RADAR (${invNach.length})`}
-      sub="Artikel, deren verfügbarer Lagerbestand unter den Mindestbestand gefallen ist — nachbestellen oder vom Chantier zurückholen.">
+      sub="Artikel, deren verfügbarer Lagerbestand unter den Mindestbestand gefallen ist — nachbestellen oder von der Baustelle zurückholen.">
       {invNach.length?invNach.map(a=>(<div key={a.id} className="warnrow" style={{borderLeftColor:C.amber}}>
         📦 {a.name} · {tt("Verfügbar")} {a.verfuegbar} &lt; {tt("Mindest")} {a.mindest} — {tt("fehlen")} <b>{a.fehlt}</b> {a.einheit}{a.draussen?` · ${a.draussen} ${tt("draußen")}`:""}</div>))
         :<div className="okrow">{I.check}<span>{tt("Alle Artikel über dem Mindestbestand.")}</span></div>}
@@ -4943,7 +4943,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
       const offenB=rowsB.filter(r=>r.ein<=0.005);
       return(<>
       <Sec n="🏗" t={`ERLÖS JE BAUSTELLE · ${label.toUpperCase()}`}
-        sub="Alles beginnt bei der Baustelle — je Chantier laufen ⬇ Einnahmen und ⬆ Ausgaben (Stundenlohn der Beteiligten inkl. Zuschläge · Kraftstoff des Chantiers · Pauschalen · reale Ausgaben) parallel; Tag für Tag entsteht daraus Gewinn oder Verlust. Erlös zuordnen: AUTOMATISCH — Rechnungs-Nr. am Kasten (aus der Excel gelesen oder hier eingetragen) holt die Beträge aus der stillen Rechnungsausgang-Datenbank. Oder MANUELL — Nr. + Betrag für den Einsatzzeitraum. Verteilung pro-rata der Netto-Stunden je Tag; was ein Chantier verbraucht, wird für die anderen abgezogen.">
+        sub="Alles beginnt bei der Baustelle — je Baustelle laufen ⬇ Einnahmen und ⬆ Ausgaben (Stundenlohn der Beteiligten inkl. Zuschläge · Kraftstoff der Baustelle · Pauschalen · reale Ausgaben) parallel; Tag für Tag entsteht daraus Gewinn oder Verlust. Erlös zuordnen: AUTOMATISCH — Rechnungs-Nr. am Kasten (aus der Excel gelesen oder hier eingetragen) holt die Beträge aus der stillen Rechnungsausgang-Datenbank. Oder MANUELL — Nr. + Betrag für den Einsatzzeitraum. Verteilung pro-rata der Netto-Stunden je Tag; was eine Baustelle verbraucht, wird für die anderen abgezogen.">
         <div className="kpis">
           <Kpi l="Baustellen in der Periode" v={rowsB.length} c={C.prim}/>
           <Kpi l="mit Erlös" v={rowsB.length-offenB.length} c={C.green}/>
@@ -4981,7 +4981,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
             </div>
             {(kastenStorno||manuStorno.length>0)&&<div className="bst-storno">
               ⚠ {kastenStorno
-                ?`Rechnung ${kastenNr} ist im Rechnungsausgang STORNIERT (${kastenStorno.status}) — sie darf diesem Chantier nicht mehr zugeordnet sein. Bitte Rechnungs-Nr. ändern oder entfernen.`
+                ?`Rechnung ${kastenNr} ist im Rechnungsausgang STORNIERT (${kastenStorno.status}) — sie darf dieser Baustelle nicht mehr zugeordnet sein. Bitte Rechnungs-Nr. ändern oder entfernen.`
                 :`${manuStorno.length} manuell erfasste Rechnung(en) sind inzwischen storniert (${manuStorno.map(m=>m.nr).join(", ")}) — bitte prüfen und ändern.`}</div>}
             <div className="table-scroll" style={{margin:"4px 0 2px"}}><table className="tbl bst-days">
               <thead><tr><th>{tt("Tag")}</th><th className="r">⬇ {tt("Einnahmen")}</th><th className="r">{tt("Lohn")}</th><th className="r">{tt("Kraftstoff")}</th><th className="r">{tt("Ausg./Pausch.")}</th><th className="r">+/−</th></tr></thead>
@@ -6247,7 +6247,7 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
           <input type="date" className="inp" value={lnForm.von} onChange={ev=>setLnForm({...lnForm,von:ev.target.value})}/></div>
           <div><label className="lbl">{tt("bis")}</label>
           <input type="date" className="inp" value={lnForm.bis} onChange={ev=>setLnForm({...lnForm,bis:ev.target.value})}/></div></div>
-        <div className="hint" style={{marginTop:8}}>{tt("Der LN gilt für alle deine Einsatztage auf dieser Baustelle im Zeitraum. Nach Prüfung durch das LN-Management wird er automatisch am Chantier und im Baustellen-Postfach eingetragen.")}</div>
+        <div className="hint" style={{marginTop:8}}>{tt("Der LN gilt für alle deine Einsatztage auf dieser Baustelle im Zeitraum. Nach Prüfung durch das LN-Management wird er automatisch an der Baustelle und im Baustellen-Postfach eingetragen.")}</div>
         <div className="m-actions">
           <button className="btn-ghost" onClick={()=>setLnForm(null)}>{tt("Abbrechen")}</button>
           <button className="btn-prim" style={{width:"auto"}} onClick={()=>lnFileRef.current&&lnFileRef.current.click()}>📎 {tt("Datei wählen & hochladen")}</button></div>

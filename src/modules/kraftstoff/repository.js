@@ -1267,7 +1267,7 @@ export function seedeDemoKraftstoff(weeks, jetzt = new Date()) {
     sSet(TB_ZUORDNUNG_KEY, {
       ...(MEM[TB_ZUORDNUNG_KEY] || {}),
       [belZm.id]: { baustelleKey: mannheimKey, baustelle: kastenTitel(mannheimKey) || "Mannheim Rbf",
-        note: "Manuell dem Chantier zugeordnet (Kraftstoff-Manager).", von: "Kraftstoff-Manager", ts: nun },
+        note: "Manuell der Baustelle zugeordnet (Kraftstoff-Manager).", von: "Kraftstoff-Manager", ts: nun },
       [belZb.id]: { baustelleKey: klKey, baustelle: kastenTitel(klKey) || "Kaiserslautern Hbf",
         note: "Besondere Fahrt — Diesel überwiegend für dieses Chantier (manuell).", von: "Kraftstoff-Manager", ts: nun },
     });

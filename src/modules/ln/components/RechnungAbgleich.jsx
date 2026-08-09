@@ -211,7 +211,7 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast }) {
           {/* MODE A-NUMMER — clé universelle, éventuellement ∩ Zeitraum (§139) */}
           {zrModus === "anr" && <>
             <div className="fns" style={{ margin: "2px 0 6px", color: C.slate }}>
-              {tt("Die A-Nummer ist der universelle Schlüssel des Chantiers — alle Baustellen mit dieser Auftragsnummer erhalten die Rechnung.")}
+              {tt("Die A-Nummer ist der universelle Schlüssel der Baustelle — alle Baustellen mit dieser Auftragsnummer erhalten die Rechnung.")}
             </div>
             {anrListe.length
               ? <select className="inp" value={zrAnr} onChange={(ev) => setZrAnr(ev.target.value)}>

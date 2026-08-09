@@ -208,7 +208,7 @@ export default function LeitstandZuordnung({ lt, kaesten = [], zuordnung = {}, o
     {!liste.length &&
       <div className="hint">{tt("Noch keine genehmigten Tankbelege zum Zuordnen.")}</div>}
     <div className="hint">
-      {tt("Zuordnung wirkt sofort auf den Baustellenkasten (Kraftstoff & Tankbelege des Chantiers) — dieselbe Quelle wie im LN-Management.")}
+      {tt("Zuordnung wirkt sofort auf den Baustellenkasten (Kraftstoff & Tankbelege der Baustelle) — dieselbe Quelle wie im LN-Management.")}
     </div>
   </>);
 }

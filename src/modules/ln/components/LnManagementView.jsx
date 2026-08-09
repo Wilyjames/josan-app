@@ -491,7 +491,7 @@ export default function LnManagementView(props) {
             return (
               <div className="ln-panel" style={{ borderColor: C.prim }}>
                 <div className="ln-panel-t">🔑 {tt("LN nach A-Nummer zuordnen")}</div>
-                <div className="fns">{tt("Die A-Nummer ist der universelle Schlüssel des Chantiers — alle Baustellenboxen mit dieser Auftragsnummer erhalten den LN.")}</div>
+                <div className="fns">{tt("Die A-Nummer ist der universelle Schlüssel der Baustelle — alle Baustellenboxen mit dieser Auftragsnummer erhalten den LN.")}</div>
                 {liste.length
                   ? <select className="inp" value={anrVal} onChange={(ev) => setAnrVal(ev.target.value)}>
                       <option value="">{tt("— A-Nummer wählen —")}</option>
