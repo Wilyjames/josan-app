@@ -13,7 +13,7 @@ import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
 import { monthKey, monthLabel, berlinZeit } from "../../../lib/dates.js";
 import { berechneLohnMonat } from "../logic.js";
-import { bueroRepository, bueroMonat, bueroLohnMonat, bueroSoll, ventilation, BUERO_QK } from "../buero.js";
+import { bueroRepository, bueroMonat, bueroLohnMonat, bueroSoll, ventilation, bueroCsvDatev, BUERO_QK } from "../buero.js";
 
 const fh = (h) => (Math.round((+h || 0) * 100) / 100).toLocaleString("de-DE");
 
@@ -100,6 +100,21 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
           <span className="sec-t">{tt("BÜRO-STUNDEN")} · {monthLabel(monat)}</span>
           {geschlossen && <span className="wchip green" style={{ marginLeft: 8 }}>{tt("Monat geschlossen")}</span>}
           <span className="grow" />
+          {/* n°143 : le personnel de bureau n'apparaissait NULLE PART dans le
+              DATEV — `berechneLohnMonat` ne part que des Einsätze. Son export
+              vit ici, séparé, comme son Nachweis. */}
+          <button className="btn-ghost sm no-print"
+            title={tt("Eigener DATEV-Export für die Bürolöhne — getrennt vom Baustellen-Export")}
+            onClick={async () => {
+              const csv = bueroCsvDatev(buero, sd, monat);
+              const zeilen = csv.trim().split("\n").length - 1;
+              if (!zeilen) return toast && toast(tt("Keine validierten Bürostunden in diesem Monat"), "warn");
+              const a = document.createElement("a");
+              a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+              a.download = `DATEV-Buero-${monat}.csv`;
+              a.click(); URL.revokeObjectURL(a.href);
+              toast && toast(tt("DATEV-Export Büro erzeugt") + ` · ${zeilen}`);
+            }}>⬇ {tt("DATEV (Büro)")}</button>
           <input className="inp no-print" type="month" value={monat} onChange={(e) => setMonat(e.target.value)} />
         </div>
         <div className="sec-b">
@@ -223,14 +238,17 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
 
           {/* ---------- LA VENTILATION : Baustelle | Büro | Gesamt ---------- */}
           <div className="ln-panel" style={{ marginTop: 12 }}>
-            <div className="ln-panel-t">{tt("Ventilation — Baustelle · Büro · Gesamt (Büro: nur validierte Stunden)")}</div>
+            {/* n°143 (09.08) : la colonne « Gesamt » est RETIRÉE. Baustelle et
+                Büro sont deux paies indépendantes, avec deux Nachweise et deux
+                exports ; les additionner suggérait un total qui n'existe dans
+                aucun document officiel. */}
+            <div className="ln-panel-t">{tt("Ventilation — Baustelle und Büro getrennt (Büro: nur validierte Stunden)")}</div>
             <div className="table-scroll">
               <table className="tbl"><thead><tr>
                 <th>{tt("Mitarbeiter")}</th>
                 <th className="r">{tt("Baustelle (h)")}</th><th className="r">{tt("Baustelle (€)")}</th>
                 <th className="r">{tt("Büro (h)")}</th><th className="r">{tt("Büro (€)")}</th>
                 <th className="r" title={tt("Soll-Stunden des Monats (Büro-Konditionen)")}>{tt("Büro-Soll")}</th>
-                <th className="r">{tt("Gesamt (h)")}</th><th className="r">{tt("Gesamt (€)")}</th>
               </tr></thead><tbody>
                 {/* Bloc 11 : recherche globale par Mitarbeiter. */}
                 {zeilen.filter((z) => !suche || String(z.name || "").toLowerCase().includes(String(suche).toLowerCase())).map((z) => {
@@ -243,10 +261,9 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                         <span className="wchip red" style={{ marginLeft: 4 }} title={tt("erfasst, aber noch nicht validiert")}>+{fh(z.erfasst - (z.v.buero.stunden || 0))}</span>}</td>
                     <td className="r">{z.v.buero.betrag ? euro(z.v.buero.betrag) : "—"}</td>
                     <td className="r fns">{soll.monat ? fh(soll.monat) : "—"}</td>
-                    <td className="r b">{fh(z.v.gesamt.stunden)}</td><td className="r b">{euro(z.v.gesamt.betrag)}</td>
                   </tr>);
                 })}
-                {!zeilen.length && <tr><td colSpan={8} className="fns">{tt("Kein Eintrag in diesem Monat.")}</td></tr>}
+                {!zeilen.length && <tr><td colSpan={6} className="fns">{tt("Kein Eintrag in diesem Monat.")}</td></tr>}
               </tbody></table>
             </div>
           </div>

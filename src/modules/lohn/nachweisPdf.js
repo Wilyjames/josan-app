@@ -205,13 +205,22 @@ async function neuesDok() {
     autoTable: atm.default || atm.autoTable };
 }
 
-/** Génère et télécharge le Nachweis d'un mois sur LE template (strict). */
-export async function nachweisPdfErzeugen(n, { dateiname } = {}) {
+/** Génère et télécharge le Nachweis d'un mois sur LE template (strict).
+ *
+ *  `bereich` ('baustelle' | 'buero') — n°143 (09.08) : un Mitarbeiter qui fait
+ *  les deux a DEUX Nachweise indépendants. Sans marque, les deux PDF du même
+ *  mois portaient le MÊME nom de fichier et le même titre : le second écrasait
+ *  le premier au téléchargement, et sur le bureau du Lohnbüro rien ne disait
+ *  lequel était lequel. La marque est le minimum que la règle impose — le
+ *  gabarit (n°98) reste intact partout ailleurs. */
+export async function nachweisPdfErzeugen(n, { dateiname, bereich } = {}) {
   const d = nachweisVorlageDaten(n);
   if (!d) throw new Error("Kein Nachweis berechnet");
+  const marke = bereich === "buero" ? "Büro" : bereich === "baustelle" ? "Baustelle" : "";
+  if (marke) d.kopf = { ...d.kopf, titel: `${d.kopf.titel} · ${marke}` };
   const { doc, autoTable } = await neuesDok();
   zeichneSeite(doc, autoTable, d);
-  const name = dateiname || `Nachweis_${String(d.kopf.mitarbeiter).replace(/\s+/g, "_")}_${d.kopf.monat}.pdf`;
+  const name = dateiname || `Nachweis_${marke ? marke.replace("ü", "ue") + "_" : ""}${String(d.kopf.mitarbeiter).replace(/\s+/g, "_")}_${d.kopf.monat}.pdf`;
   doc.save(name);
   return name;
 }

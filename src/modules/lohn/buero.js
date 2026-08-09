@@ -237,3 +237,51 @@ export function ventilation(baustelle, buero) {
     },
   };
 }
+
+// ============================================================
+//  Wortlaut n°143 (09.08) — L'EXPORT DU BÜRO, SÉPARÉ.
+//
+//  « bureau c est le abrechnung des gens qui travaille au bureau … il ne vont
+//  pas au chantier ». Mesuré le 09.08 au test final : `berechneLohnMonat` ne
+//  part que des Einsätze, donc `csvMonat` et `csvDatev` renvoyaient une liste
+//  VIDE pour quelqu'un qui n'a que des heures de bureau. Il était payé par cet
+//  écran, mais il ne sortait JAMAIS par la porte qui va au Steuerberater.
+//
+//  Décision de Wilfrid : **deux exports séparés**, pas un fichier commun —
+//  cohérent avec les deux Nachweise indépendants. Le format de colonnes reste
+//  celui du DATEV chantier, pour que le comptable lise les deux pareil.
+// ============================================================
+
+/** Les lignes DATEV du Büro d'un mois. `lohn` = sortie de bueroLohnMonat(). */
+export function bueroDatevZeilen(lohn, sd, monat) {
+  const zeilen = [];
+  const mas = (sd && sd.mitarbeiter) || [];
+  for (const [maId, k] of Object.entries(lohn || {})) {
+    if (!k || !(+k.betrag > 0)) continue; // rien de validé = rien à déclarer
+    const ma = mas.find((m) => m.id === maId) || {};
+    zeilen.push({
+      personalnr: ma.personalnr || maId,
+      name: ma.name || maId,
+      steuerklasse: ma.steuerklasse || "",
+      monat,
+      // Une Lohnart distincte : le comptable doit voir que ces heures ne
+      // viennent pas d'un chantier. 1000 = Grundlohn Baustelle, 1010 = Büro.
+      lohnart: k.fix ? 1011 : 1010,
+      bezeichnung: k.fix ? "Bürolohn (Fixgehalt)" : "Bürolohn",
+      stunden: k.fix ? 0 : Math.round((+k.stunden || 0) * 100) / 100,
+      betrag: Math.round((+k.betrag || 0) * 100) / 100,
+    });
+  }
+  return zeilen.sort((a, b) => String(a.name).localeCompare(String(b.name), "de"));
+}
+
+/** CSV DATEV du Büro — mêmes colonnes que le DATEV chantier. */
+export function bueroCsvDatev(lohn, sd, monat) {
+  const esc = (x) => String(x == null ? "" : x).replace(/[;\n"]/g, " ").trim();
+  let out = "Personalnummer;Name;Steuerklasse;Monat;Lohnart;Bezeichnung;Stunden;Betrag\n";
+  for (const z of bueroDatevZeilen(lohn, sd, monat)) {
+    out += [esc(z.personalnr), esc(z.name), z.steuerklasse || "", z.monat, z.lohnart,
+      esc(z.bezeichnung), z.stunden.toFixed(2), z.betrag.toFixed(2)].join(";") + "\n";
+  }
+  return out;
+}

@@ -3170,3 +3170,39 @@ le Wortlaut.
    scénario porte donc la chaîne `U-xxx` dont il descend.
 5. **Une question directe, à laquelle je dois répondre** : « ya-t-il encore des
    fonctions dormantes ? »
+
+---
+
+## 09.08.2026 — LE BÜRO EST UNE PAIE À PART ENTIÈRE, PAS UN JOUR DE CHANTIER
+
+Dicté pendant l'exécution du test final (chaîne `U-009`), après que j'aie
+demandé pourquoi le compteur Büro était exclu du panneau Lohnkosten du PDF.
+
+> pk tu dit que bureau doit etre ecarter de lohnkosten?
+
+> st corrige l erreur de nachwies bureau
+
+> le bureau se remplit exactment comme les schicht du baustelle..juste que les
+> heureus ne vienent pas du chantier mais le reste est üareil urlaub azk etc..
+
+> bureau c est le abrechnung des gens qui travaille au burea
+
+> il ne vont pas au chantier
+
+> mais un mitarbeiter qui trabaille au bureau peu aussi aller au baustelle..mais
+> dans ce cas il a deux nachweis independant l un de l autre
+
+[→ (143) LE BÜRO EST UNE PAIE COMPLÈTE, ET ELLE NE SE MÉLANGE PAS À CELLE DU
+   CHANTIER.
+   ① Le Büro n'est pas une catégorie d'absence ni un jour exceptionnel : c'est
+   l'**Abrechnung du personnel de bureau**, des gens qui ne vont **jamais** au
+   chantier. Leur Nachweis se remplit exactement comme celui d'un homme de
+   chantier — Urlaub, Krank, AZK, Feiertag, damier, Grundlohn — la seule
+   différence étant l'**origine des heures** : la saisie Büro validée au lieu
+   du Wochenplan.
+   ② Un Mitarbeiter peut faire les DEUX. Dans ce cas il a **deux Nachweise
+   INDÉPENDANTS l'un de l'autre** — un Büro, un Baustelle. Pas un document
+   fusionné, pas un total commun qui les additionne.
+   ③ Conséquence directe sur le n°98 : la ligne Büro du panneau Lohnkosten
+   n'avait pas à être écartée du PDF — dans le Nachweis Büro, les heures Büro
+   SONT les heures. (Correction faite le 09.08.)]

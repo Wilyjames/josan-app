@@ -28,6 +28,12 @@ const fs = (h) => (Math.round((+h || 0) * 100) / 100).toLocaleString("de-DE");
 export default function NachweisTab({ einsaetze, sd, toast, suche }) {
   const [name, setName] = useState("");
   const [monat, setMonat] = useState(monthKey(new Date()));
+  // Wortlaut n°143 (09.08) : « un mitarbeiter qui travaille au bureau peut
+  // aussi aller au baustelle .. mais dans ce cas il a DEUX nachweis
+  // INDÉPENDANTS l'un de l'autre ». Le Büro n'est pas une catégorie d'absence :
+  // c'est l'Abrechnung du personnel de bureau, et son Nachweis se remplit
+  // comme celui du chantier — seule l'origine des heures change.
+  const [bereich, setBereich] = useState("baustelle");
   const ma = maByName(sd, name) || null;
 
   const q = useQuery({
@@ -77,15 +83,51 @@ export default function NachweisTab({ einsaetze, sd, toast, suche }) {
     queryClient.invalidateQueries({ queryKey: ["nachweis"] });
   };
 
-  const n = useMemo(() => {
-    if (!ma) return null;
-    const kategorien = kategorienAusDaten({
+  // n°143 — DEUX documents, jamais un mélange. Le moteur ne change pas : on
+  // lui donne deux jeux de SOURCES disjoints.
+  //  · Nachweis Baustelle = les Einsätze + les absences (Urlaub/Krank/UP/
+  //    Feiertag), SANS les jours Büro ;
+  //  · Nachweis Büro      = les jours Büro validés SEULS, sans aucun Einsatz.
+  // Les absences restent au Nachweis Baustelle : un jour d'Urlaub est UN fait,
+  // le porter dans les deux documents le compterait deux fois. Pour quelqu'un
+  // qui ne fait QUE du bureau, il n'y a pas de Nachweis Baustelle du tout —
+  // ses absences reviennent alors au document Büro (voir `nurBuero`).
+  const kategorienAlle = useMemo(() => {
+    if (!ma) return [];
+    return kategorienAusDaten({
       monat, ma, antraege: quellen.antraege || [],
       schulungen: (quellen.verwaltung && quellen.verwaltung.schulungen) || [],
       buero: quellen.buero || [],
     });
-    return nachweisMonat({ monat, name: ma.name, sd, einsaetze, kategorien, azkVormonat });
-  }, [ma, monat, sd, einsaetze, quellen, azkVormonat]);
+  }, [ma, monat, quellen]);
+
+  const istBuero = (k) => k && k.kuerzel === "Büro";
+  const einsaetzeVonMa = useMemo(
+    () => (ma ? (einsaetze || []).filter((e) => e.name === ma.name
+      && e.date && monthKey(e.date) === monat) : []),
+    [ma, einsaetze, monat]);
+  const bueroTage = kategorienAlle.filter(istBuero);
+  // Personne SANS aucune Schicht du mois : son unique Nachweis est le Büro,
+  // et il porte tout — heures, Urlaub, Krank, AZK.
+  const nurBuero = bueroTage.length > 0 && einsaetzeVonMa.length === 0;
+  const hatBeides = bueroTage.length > 0 && einsaetzeVonMa.length > 0;
+
+  const nBaustelle = useMemo(() => {
+    if (!ma || nurBuero) return null;
+    return nachweisMonat({ monat, name: ma.name, sd, einsaetze,
+      kategorien: kategorienAlle.filter((k) => !istBuero(k)), azkVormonat });
+  }, [ma, monat, sd, einsaetze, kategorienAlle, azkVormonat, nurBuero]);
+
+  const nBuero = useMemo(() => {
+    if (!ma || !bueroTage.length) return null;
+    // Le document Büro ignore les Einsätze — c'est ce qui le rend indépendant.
+    return nachweisMonat({ monat, name: ma.name, sd, einsaetze: [],
+      kategorien: nurBuero ? kategorienAlle : bueroTage, azkVormonat });
+  }, [ma, monat, sd, kategorienAlle, bueroTage, azkVormonat, nurBuero]);
+
+  // Ce qui s'affiche : le Büro s'impose quand il n'y a que lui.
+  const aktiv = nurBuero ? "buero" : bereich;
+  const n = aktiv === "buero" ? nBuero : nBaustelle;
 
   // Bloc 12 : le journal AZK — chaque mouvement (Datum, Aufbau/Abbau/Korrektur,
   // Stunden, Grund, Schicht, Autor, Saldo davor → danach), jusqu'au mois choisi.
@@ -114,7 +156,10 @@ export default function NachweisTab({ einsaetze, sd, toast, suche }) {
           {n && <button className="btn-ghost sm no-print" title={tt("Bloc 15b: das PDF auf DER Vorlage — der neue Template ersetzt den alten vollständig")}
             onClick={async () => {
               try { const { nachweisPdfErzeugen } = await import("../nachweisPdf.js");
-                await nachweisPdfErzeugen(n); toast && toast(tt("PDF erzeugt ✓")); }
+                // n°143 : le PDF porte la marque du document qu'il est —
+                // sinon les deux Nachweise d'un même mois se confondent.
+                await nachweisPdfErzeugen(n, { bereich: hatBeides || nurBuero ? aktiv : null });
+                toast && toast(tt("PDF erzeugt ✓")); }
               catch (e) { toast && toast(tt(e.message || "PDF fehlgeschlagen"), "err"); }
             }}>⬇ {tt("PDF (Vorlage)")}</button>}
           {n && <button className="btn-ghost sm no-print" onClick={() => window.print()}>🖨 {tt("Drucken")}</button>}
@@ -137,7 +182,21 @@ export default function NachweisTab({ einsaetze, sd, toast, suche }) {
               <input className="inp" style={{ width: 90 }} type="number" step="0.5" value={azkVormonat}
                 onChange={(e) => setVormonat(e.target.value)} disabled={!ma} />
               {handWert == null && ma && <span className="wchip blue" style={{ marginLeft: 4 }}>{tt("automatisch")}</span>}</label>
+            {/* n°143 : deux Nachweise indépendants. Le choix n'apparaît que
+                pour qui fait RÉELLEMENT les deux — sinon il n'y a rien à
+                choisir, et un onglet vide ferait douter d'un document manquant. */}
+            {hatBeides && (
+              <span className="anw-btns">
+                {[["baustelle", "🛠", "Nachweis Baustelle"], ["buero", "🏢", "Nachweis Büro"]].map(([b, ic, lbl]) => (
+                  <button key={b} className={"anw" + (aktiv === b ? " on" : "")}
+                    onClick={() => setBereich(b)}>{ic} {tt(lbl)}</button>))}
+              </span>)}
+            {nurBuero && <span className="wchip blue">🏢 {tt("Nachweis Büro")}</span>}
           </div>
+
+          {hatBeides && <div className="hint no-print" style={{ marginTop: 6 }}>
+            {tt("Zwei getrennte Nachweise: Baustelle und Büro werden nie zusammengerechnet. Abwesenheiten (Urlaub · Krank · UP · Feiertag) stehen im Nachweis Baustelle — ein Urlaubstag ist EIN Tag, er darf nicht in beiden Dokumenten zählen.")}
+          </div>}
 
           {!ma && <div className="hint" style={{ marginTop: 10 }}>{tt("Bitte einen Mitarbeiter wählen.")}</div>}
 

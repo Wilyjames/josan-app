@@ -1,0 +1,130 @@
+// ============================================================
+//  Wortlaut n°143 (09.08) — LE BÜRO EST UNE PAIE À PART ENTIÈRE.
+//
+//  « bureau c est le abrechnung des gens qui travaille au bureau … il ne vont
+//  pas au chantier » — et « un mitarbeiter qui travaille au bureau peut aussi
+//  aller au baustelle .. mais dans ce cas il a DEUX nachweis INDÉPENDANTS ».
+//
+//  Deux dangers que ces tests gardent :
+//   ① l'homme de bureau pur n'existait NULLE PART dans l'export DATEV ;
+//   ② un jour d'Urlaub compté dans les deux documents serait payé deux fois.
+// ============================================================
+import { describe, it, expect } from "vitest";
+import { normSd, statusWirkung } from "../../../lib/lohn.js";
+import { nachweisMonat } from "../nachweis.js";
+import { bueroLohnMonat, bueroDatevZeilen, bueroCsvDatev } from "../buero.js";
+
+const sd = normSd({
+  mitarbeiter: [
+    { id: "b1", name: "Sabine Büro", vertrag: "vollzeit_168", personalnr: "P-100", steuerklasse: 1 },
+    { id: "m1", name: "Malick Beides", vertrag: "vollzeit_168", personalnr: "P-200" },
+  ],
+  loehne: { b1: { std: 20 }, m1: { std: 18 } },
+});
+
+const gepr = { von: "Lohnbüro", ts: "2026-08-31T10:00:00Z" };
+const bueroTage = [
+  { maId: "b1", datum: "2026-08-03", stunden: 8, von: "08:00", bis: "16:30", geprueft: gepr },
+  { maId: "b1", datum: "2026-08-04", stunden: 8, von: "08:00", bis: "16:30", geprueft: gepr },
+  { maId: "m1", datum: "2026-08-05", stunden: 6, von: "09:00", bis: "15:00", geprueft: gepr },
+  { maId: "m1", datum: "2026-08-06", stunden: 4, von: "09:00", bis: "13:00" }, // NON validé
+];
+
+const einsatz = {
+  name: "Malick Beides", monday: new Date("2026-08-03T00:00:00.000Z").toISOString(), tag: 0,
+  funktion: "100 SI", von: "08:00", bis: "16:00", net: 450, baustelle: "Speyer Bf",
+  wirk: statusWirkung(""), uhrzeit: "08:00-16:00",
+};
+
+describe("① l'homme de bureau pur atteint enfin le Steuerberater", () => {
+  const lohn = bueroLohnMonat(bueroTage, sd, "2026-08");
+
+  it("son salaire de bureau est calculé sur les heures VALIDÉES", () => {
+    expect(lohn.b1.stunden).toBe(16);
+    expect(lohn.b1.betrag).toBe(320);           // 16 × 20 €
+    expect(lohn.m1.stunden, "les 4 h non validées ne font pas foi").toBe(6);
+  });
+
+  it("il porte une ligne DATEV, avec sa Lohnart à lui", () => {
+    const z = bueroDatevZeilen(lohn, sd, "2026-08");
+    const sabine = z.find((x) => x.name === "Sabine Büro");
+    expect(sabine, "AVANT : la liste était vide, il n'existait pas").toBeTruthy();
+    expect(sabine.personalnr).toBe("P-100");
+    expect(sabine.betrag).toBe(320);
+    expect(sabine.lohnart, "1010 ≠ 1000 : le comptable voit que ce n'est pas un chantier").toBe(1010);
+  });
+
+  it("le salaire FIXE écrase les heures et se distingue au DATEV", () => {
+    const fix = bueroLohnMonat(bueroTage, sd, "2026-08", { b1: { modus: "fix", fixgehalt: 2400 } });
+    const z = bueroDatevZeilen(fix, sd, "2026-08").find((x) => x.name === "Sabine Büro");
+    expect(z.betrag).toBe(2400);
+    expect(z.stunden, "un fixe ne se paie pas à l'heure").toBe(0);
+    expect(z.lohnart).toBe(1011);
+  });
+
+  it("le CSV porte l'en-tête du DATEV chantier — le comptable lit les deux pareil", () => {
+    const csv = bueroCsvDatev(lohn, sd, "2026-08");
+    expect(csv.split("\n")[0])
+      .toBe("Personalnummer;Name;Steuerklasse;Monat;Lohnart;Bezeichnung;Stunden;Betrag");
+    expect(csv).toMatch(/P-100;Sabine Büro;1;2026-08;1010;Bürolohn;16\.00;320\.00/);
+  });
+});
+
+describe("② deux Nachweise indépendants — rien n'est compté deux fois", () => {
+  // Ce que l'écran construit : sources DISJOINTES.
+  const absences = [{ datum: "2026-08-07", kuerzel: "Urlaub", stunden: 8 }];
+  const bueroKat = [{ datum: "2026-08-05", kuerzel: "Büro", stunden: 6, von: "09:00", bis: "15:00" }];
+
+  const nBaustelle = nachweisMonat({ monat: "2026-08", name: "Malick Beides", sd,
+    einsaetze: [einsatz], kategorien: absences });
+  const nBuero = nachweisMonat({ monat: "2026-08", name: "Malick Beides", sd,
+    einsaetze: [], kategorien: bueroKat });
+
+  it("le Nachweis Baustelle ne porte AUCUNE heure de bureau", () => {
+    expect(nBaustelle.zaehler.kategorien.buero || 0).toBe(0);
+    expect(nBaustelle.zeilen.some((z) => z.als === "Büro")).toBe(false);
+    expect(nBaustelle.lohnkosten.grundlohn.stunden, "7,5 chantier + 8 Urlaub").toBe(15.5);
+  });
+
+  it("le Nachweis Büro ne porte AUCUN chantier — c'est ce qui le rend indépendant", () => {
+    expect(nBuero.zeilen.every((z) => z.art === "kategorie")).toBe(true);
+    expect(nBuero.zaehler.kategorien.buero).toBe(6);
+    expect(nBuero.lohnkosten.grundlohn.stunden).toBe(6);
+    expect(nBuero.lohnkosten.grundlohn.summe, "6 × 18 € au Grundlohn NU").toBe(108);
+  });
+
+  it("l'Urlaub ne figure QUE dans un seul des deux documents", () => {
+    expect(nBaustelle.zaehler.kategorien.urlaub).toBe(8);
+    expect(nBuero.zaehler.kategorien.urlaub || 0,
+      "un jour de congé est UN jour — le payer dans les deux serait le payer deux fois").toBe(0);
+  });
+
+  it("aucun Funktionszusatz ne contamine les heures de bureau", () => {
+    expect(nBuero.kontrollen.keinZusatzAufKategorien).toBe(true);
+    expect(nBuero.lohnkosten.zuschlaege.nz.summe).toBe(0);
+  });
+
+  it("chaque document se boucle sur lui-même (les 3 contrôles du gabarit)", () => {
+    for (const n of [nBaustelle, nBuero]) {
+      expect(n.kontrollen.zeilenGleichZaehler).toBe(true);
+      expect(n.kontrollen.azkKette).toBe(true);
+    }
+  });
+});
+
+describe("③ les deux PDF ne se confondent pas", () => {
+  it("titre et nom de fichier portent la marque du document", async () => {
+    const { nachweisVorlageDaten } = await import("../nachweisVorlage.js");
+    const nB = nachweisMonat({ monat: "2026-08", name: "Malick Beides", sd,
+      einsaetze: [], kategorien: [{ datum: "2026-08-05", kuerzel: "Büro", stunden: 6 }] });
+    const d = nachweisVorlageDaten(nB);
+    // Ce que `nachweisPdfErzeugen` compose (la génération elle-même exige jsPDF).
+    const marke = "Büro";
+    const titel = `${d.kopf.titel} · ${marke}`;
+    const datei = `Nachweis_${marke.replace("ü", "ue")}_${d.kopf.mitarbeiter.replace(/\s+/g, "_")}_${d.kopf.monat}.pdf`;
+    expect(titel).toBe("Stundenzettel – Zusammenstellung · Büro");
+    expect(datei).toBe("Nachweis_Buero_Malick_Beides_2026-08.pdf");
+    // AVANT : les deux s'appelaient `Nachweis_Malick_Beides_2026-08.pdf`.
+    expect(datei).not.toBe(`Nachweis_${d.kopf.mitarbeiter.replace(/\s+/g, "_")}_${d.kopf.monat}.pdf`);
+  });
+});
