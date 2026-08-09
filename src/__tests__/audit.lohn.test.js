@@ -391,3 +391,73 @@ describe("le Stichtag se décide une fois — le Lohn ne le rejuge pas", () => {
     expect(zaehltMit(E[0], {}, alleBestaetigt(E)), "non protégée, confirmée → compte").toBe(true);
   });
 });
+
+// ============================================================
+//  Test final 09.08 · S-073 — L'AUSFALL PAYÉ N'ATTEND PAS DE PROMESSE.
+//
+//  Mesuré en production : `FINALTEST-BAU-004`, mardi 04.08 (après le
+//  Stichtag), statut « Ausfallschicht bezahlt », jamais confirmée. Attendu
+//  7:30 h × 18 € = 135 €. Versé : rien. MA-01 restait à 14:00 h / 252,00 €.
+//
+//  L'exemption existait dans `zaehltMit` (istAusfallBezahlt) mais était MORTE :
+//  la porte de `woche.js` remplaçait `wirk` par NICHT_BESTAETIGT en amont, donc
+//  `zaehltMit` sortait sur son premier `if (!w.lohn)` — et `istAusfallBezahlt`,
+//  qui relit `wirk`, répondait faux pour la même raison.
+//  Troisième fois de la journée : une règle en aval, annulée par une porte en
+//  amont. Les tests ⑦ passaient parce qu'ils jouent porte DÉBRANCHÉE.
+// ============================================================
+describe("S-073 · une Ausfallschicht bezahlt se paie sans confirmation", () => {
+  const torAn = () => setBestaetigungsTor({ conf: {}, conf2: {}, ab: "2026-07-01" });
+  const semaineAusfall = (status) => {
+    const week = macheWoche({ zweiterTag: false });
+    week.blocks[0].days[0].status = status;
+    return week;
+  };
+
+  it("porte BRANCHÉE, personne n'a confirmé : elle compte quand même", () => {
+    torAn();
+    const [e] = alsEinsaetze(semaineAusfall("Ausfallschicht bezahlt"));
+    expect(e.bestandGeschuetzt, "le Stichtag ne la protège pas — c'est autre chose").toBe(false);
+    expect(e.wirk.lohn, "AVANT : NICHT_BESTAETIGT écrasait tout, lohn valait false").toBe(true);
+    expect(e.wirk.zuschl, "payée au Grundlohn NU, sans majoration (§2.7)").toBe(false);
+    expect(zaehltMit(e, {}, new Map()),
+      "…et l'exemption de zaehltMit est enfin atteignable").toBe(true);
+    setBestaetigungsTor(null);
+  });
+
+  it("l'euro y est : 7,5 h × 20 € = 150 €, sans majoration de nuit", () => {
+    torAn();
+    const week = semaineAusfall("Ausfallschicht bezahlt");
+    const [e] = alsEinsaetze(week);
+    const l = lohnEinsatz(macheSd(), {}, e, null);
+    expect(l.grund).toBe(150);
+    expect(l.zuschlaege.sum).toBe(0);
+    setBestaetigungsTor(null);
+  });
+
+  it("elle reste CONFIRMABLE — on ne lui retire rien, on cesse de la punir", () => {
+    torAn();
+    const [e] = alsEinsaetze(semaineAusfall("Ausfallschicht bezahlt"));
+    // `wochenStatus` garde tout Einsatz dont `wirk.zaehlt` est vrai.
+    expect(e.wirk.zaehlt).toBe(true);
+    setBestaetigungsTor(null);
+  });
+
+  it("S-074 — l'Ausfall NON payé ne produit toujours rien, et le Storniert non plus", () => {
+    torAn();
+    for (const st of ["Ausfallschicht unbezahlt", "Storniert"]) {
+      const [e] = alsEinsaetze(semaineAusfall(st));
+      expect(e.wirk.lohn, st).toBe(false);
+      expect(zaehltMit(e, {}, alleBestaetigt([e])), st).toBe(false);
+    }
+    setBestaetigungsTor(null);
+  });
+
+  it("une Schicht NORMALE non confirmée reste refusée — la porte n'a pas cédé", () => {
+    torAn();
+    const [e] = alsEinsaetze(macheWoche({ zweiterTag: false }));
+    expect(e.wirk.lohn, "rien ne se paie sans confirmation").toBe(false);
+    expect(e.unbestaetigt, "…et elle reste visible pour être confirmée").toBe(true);
+    setBestaetigungsTor(null);
+  });
+});

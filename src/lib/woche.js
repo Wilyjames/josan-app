@@ -237,7 +237,22 @@ export function weekEinsaetze(week){const out=[];if(!week)return out;
       // `unbestaetigt` garde la Schicht VISIBLE pour être confirmée — sans ce
       // drapeau, exclue des listes de Bestätigung, elle ne pourrait plus
       // jamais le devenir.
-      if(!nd&&basis.zaehlt&&!torBestaetigt(week.tag,e,week.monday)){e.wirk=NICHT_BESTAETIGT;e.unbestaetigt=true;}
+      //
+      // Test final 09.08 · S-073 — L'AUSFALL PAYÉ N'ATTEND PAS DE PROMESSE.
+      // Une Ausfallschicht BEZAHLT est une Schicht annulée que la maison paie
+      // quand même : ses heures viennent de la DÉCISION d'annuler, pas de
+      // l'engagement du Mitarbeiter. Le cahier le dit (§2.7), l'écran l'écrit
+      // (« Ausfall (bezahlt) = Grundlohn »), et `zaehltMit` portait déjà
+      // l'exemption — mais MORTE : cette porte remplaçait `wirk` par
+      // NICHT_BESTAETIGT (lohn:false) en amont, donc `zaehltMit` sortait sur
+      // son premier `if (!w.lohn)` et `istAusfallBezahlt`, qui relit `wirk`,
+      // répondait faux pour la même raison. Mesuré en production : 7:30 h et
+      // 135,00 € jamais versés, en silence.
+      // L'exemption vit maintenant ICI, à la porte — le seul endroit qui
+      // gouverne. La Schicht reste confirmable (son `zaehlt` la garde dans
+      // `wochenStatus`) : on ne lui retire rien, on cesse de la punir.
+      const ausfallBezahlt=!nd&&basis.lohn&&!basis.zuschl;
+      if(!nd&&!ausfallBezahlt&&basis.zaehlt&&!torBestaetigt(week.tag,e,week.monday)){e.wirk=NICHT_BESTAETIGT;e.unbestaetigt=true;}
       else e.wirk=basis;
       out.push(e);});}});
   return out;}

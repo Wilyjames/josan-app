@@ -2063,6 +2063,75 @@ rouvre dès qu'un motif est nommé. 3 tests ajoutés, suite complète
 
 ---
 
+# S-073 / S-074 — L'AUSFALL PAYÉ ATTENDAIT UNE PROMESSE QU'IL N'A PAS À DONNER
+
+**Univers.** `FINALTEST-BAU-004`, mardi 04.08 — donc **après** le Stichtag, donc
+soumis à confirmation — statut `Ausfallschicht bezahlt`, `FINALTEST-MA-01`,
+08:00-16:00, jamais confirmée. Et `FINALTEST-BAU-005`, mercredi 05.08, même
+personne, `Ausfallschicht unbezahlt`.
+
+**S-074 — PASS d'emblée.** L'Ausfall non payé ne produit rien, le Storniert non
+plus.
+
+**S-073 — FAIL.** Attendu : 7:30 h × 18 € = 135,00 € de Grundlohn, sans
+majoration (§2.7). Mesuré : MA-01 restait à `2 · 14:00 · 252,00 €`. **Rien.**
+
+L'écran des Bestätigungen a donné la preuve, en nommant la Schicht en attente :
+
+```
+FINALTEST-MA-01 · 1 offen
+Di 08:00-16:00 · FINALTEST-BAU-004 · vorbei
+```
+
+Elle attendait une confirmation — et n'était pas payée tant qu'elle ne l'avait
+pas.
+
+**Or le code portait la règle inverse, deux fois.** Le test ⑦ l'écrit dans son
+message d'assertion : *« eine bezahlte Ausfallschicht ist nicht mehr
+bestätigbar — sie muss trotzdem zählen »*. Et la légende de l'écran de paie
+l'affiche : *« Ausfall (bezahlt) = Grundlohn »*.
+
+**L'exemption existait. Elle était morte.** `zaehltMit`
+(`modules/lohn/logic.js`) commence par `if (!w.lohn) return false;` et ne
+rencontre la ligne `!istAusfallBezahlt(e)` qu'après. Or `woche.js` avait déjà
+remplacé `wirk` par `NICHT_BESTAETIGT` (`lohn: false`) : la fonction sortait au
+premier `if`. Et `istAusfallBezahlt`, qui relit `e.wirk`, répondait faux pour
+exactement la même raison — deux preuves indépendantes que la règle ne pouvait
+pas s'appliquer.
+
+**Les tests ⑦ passaient** parce qu'ils jouent porte DÉBRANCHÉE (`TOR = null`) :
+ils ne posaient pas la question que la production pose.
+
+**Troisième fois de la journée** qu'une règle écrite en aval est annulée par une
+porte en amont — après le Stichtag (défaut n°26) et le motif de refus
+(n°27). La leçon du 09.08 se confirme : **compter les portes d'abord.**
+
+**CORRECTION.** L'exemption vit désormais à la porte elle-même
+(`lib/woche.js`), au même endroit que celle du Stichtag : une Schicht dont
+`basis.lohn && !basis.zuschl` — la signature exacte de l'Ausfall payé — n'est
+plus soumise au verrou de confirmation. Ses heures viennent de la **décision
+d'annuler**, pas de l'engagement du Mitarbeiter. Elle reste **confirmable**
+(son `zaehlt` la garde dans `wochenStatus`) : on ne lui retire rien, on cesse
+de la punir.
+
+**REVÉRIFIÉ EN PRODUCTION** (build `4iPDZ_32`), sur les deux écrans :
+
+| MA-01 | avant | après |
+|---|---|---|
+| Einsätze | 2 | **3** |
+| Netto h | 14:00 | **21:30** |
+| Grundlohn | 252,00 € | **387,00 €** |
+| Zuschläge | 25,07 € | **25,07 € — inchangé** |
+| Brutto | 277,07 € | **412,07 €** |
+
+Exactement +7:30 h et +135,00 €, **et pas un centime de majoration**. L'écran
+« Lohn (automatisch) » nomme désormais la ligne : `AUSFALL BEZ. 7:30`. Une
+Schicht normale non confirmée reste refusée — la porte n'a pas cédé.
+
+5 tests ajoutés. Suite complète **5123/5123**.
+
+---
+
 ## Bilan à ce stade
 
 | Scénario | Verdict | Défauts trouvés | Corrigés |
@@ -2098,11 +2167,18 @@ rouvre dès qu'un motif est nommé. 3 tests ajoutés, suite complète
 | Paie · clôture | **corrigé** sur son point indiscutable | 2 — dont un décalage de date | 2, déployés et revérifiés |
 | Rôles serveur | **corrigé** | 3 listes divergentes + 1 mapping | 2 déployés, 2 migrations à appliquer |
 | S-071 / S-072 | **PASS** après correction | 2 — **majeurs** : deux salaires pour le même mois ; l'accusation par défaut | 2, déployés et revérifiés |
+| Büro (n°143) | **corrigé** | 2 — **majeurs** : bureau absent du DATEV ; AZK jugé sur le contrat chantier (−152 h) | 2, déployés |
+| S-073 / S-074 | **PASS** après correction | 1 — **majeur** : l'Ausfall payé jamais versé | 1, déployé et revérifié |
 
-**Vingt-sept défauts en trente-sept scénarios**, dont un dormant et quatre qui
-neutralisaient chacun une règle entière du cahier — deux à l'affichage, un à la
-porte qui gouverne directement l'export DATEV, un à celle qui gouverne la
-réputation d'une personne.
+**Trente défauts en trente-neuf scénarios**, dont un dormant. **Trois d'entre
+eux sont la MÊME faute structurelle** — une règle écrite en aval, annulée par
+une porte en amont : le Stichtag rejugé par le module Lohn (n°26), le motif de
+refus contourné par le repository (n°27), l'exemption de l'Ausfall payé
+inatteignable derrière `NICHT_BESTAETIGT` (n°30). Dans les trois cas les tests
+unitaires passaient, parce qu'ils jouent porte débranchée.
+
+**Compter les portes avant d'écrire une règle métier** n'est plus une leçon :
+c'est le défaut le plus fréquent de ce dépôt.
 
 **Univers à ce stade :** `FINALTEST-MA-01…04`, `FINALTEST-BAU-001` (lundi nuit +
 mardi jour), `FINALTEST-BAU-002` (lundi matin) en KW 33, et `FINALTEST-BAU-003`
