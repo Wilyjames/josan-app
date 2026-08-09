@@ -54,7 +54,15 @@ export function unbestaetigteZeilen(week, statusMap, { waState = {}, erinnerunge
   const zeilen = [];
   for (const z of proName.values()) {
     const wartend = z.offen.length + z.pendeln.length + z.geaendert.length;
-    if (!wartend) continue; // tout répondu (vert/rot définitif) → pas dans la liste
+    // Test final 09.08 · S-002. « rot définitif » n'existe pas : un REFUS est
+    // le cas le plus urgent du board, pas un dossier clos. `relanceStufe` le
+    // place d'emblée au niveau `ersatz` — quelqu'un doit être remplacé. En le
+    // sortant de la liste, ce filtre rendait inatteignables la puce
+    // « n abgelehnt » ET la proposition de remplaçants : du code écrit,
+    // testé, et sans aucun chemin pour l'atteindre. Pire, le vide qu'il
+    // laissait affichait « Alle eingeplanten Mitarbeiter haben ihre Woche
+    // bestätigt » — faux, et l'Einsatzleitung agit là-dessus.
+    if (!wartend && !z.abgelehnt.length) continue; // tout répondu ET rien refusé
     const k = wKey(week.tag, z.name);
     const gesendetAm = waState[k] || null;           // envoi du plan (state:wa, v1)
     const erinnert = erinnerungen[k] || [];

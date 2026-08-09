@@ -106,20 +106,24 @@ export default function UnbestaetigtBoard({ week, data, drole, waState, conf, se
       .map((e) => `• ${schichtLabel(e)}`).join("\n");
     return `⏰ *Erinnerung — Einsatzplan ${week.tag}*\n\nHallo ${z.name}, bitte bestätige deinen Wochenplan (${z.wartend} offen):\n${liste}\n\nBitte kurz in der App bestätigen oder hier antworten. Danke!\nJosan-Bahnbetrieb · Disposition`;
   };
+  // On ne relance QUE ceux dont on attend encore une réponse. Envoyer
+  // « bestätige deinen Wochenplan (0 offen) » à quelqu'un qui vient de refuser
+  // avec un motif, c'est lui répondre qu'on ne l'a pas lu.
+  const zuErinnern = ub.zeilen.filter((z) => z.wartend > 0);
   const alleErinnern = async () => {
-    if (!ub.zeilen.length || busy) return;
-    if (!confirm(`${ub.zeilen.length} Mitarbeiter erinnern (In-App-Mitteilung + WhatsApp)?`)) return;
+    if (!zuErinnern.length || busy) return;
+    if (!confirm(`${zuErinnern.length} Mitarbeiter erinnern (In-App-Mitteilung + WhatsApp)?`)) return;
     setBusy(true);
     try {
       const now = new Date().toISOString(); const add = [];
-      ub.zeilen.forEach((z) => { const m = maByName(sd, z.name); if (!m) return;
+      zuErinnern.forEach((z) => { const m = maByName(sd, z.name); if (!m) return;
         add.push({ id: uid(), maId: m.id, name: z.name, from: "dispo", topic: "allgemein",
           text: "⏰ " + ttFor(m.sprache || "de", "Wochenplan bestätigen") + " · " + week.tag +
             ` · ${z.wartend} ` + ttFor(m.sprache || "de", "offen"), ts: now, rd: true, rm: false }); });
       setMsgs([...(msgs || []), ...add]);
-      await rueckRepository.erinnern(week.tag, ub.zeilen.map((z) => z.name));
+      await rueckRepository.erinnern(week.tag, zuErinnern.map((z) => z.name));
       // liens wa.me pré-remplis — un onglet par MA joignable (comme l'envoi legacy)
-      ub.zeilen.forEach((z) => { const tel = telOf(z.name);
+      zuErinnern.forEach((z) => { const tel = telOf(z.name);
         if (tel) window.open(waLink(tel, erinnerText(z)), "_blank", "noopener"); });
       toast(`${tt("Erinnerung gesendet")} — ${add.length} MA · Stufe +1`);
       ub.refresh();
@@ -178,9 +182,11 @@ export default function UnbestaetigtBoard({ week, data, drole, waState, conf, se
     <section className="sec">
       <div className="sec-h"><span className="sec-n">!</span>
         <span className="sec-t">{tt("WER HAT NICHT BESTÄTIGT")} ({ub.zeilen.length})</span>
-        {darf && ub.zeilen.length > 0 && <span className="sec-act">
+        {/* Un refus ne se relance pas : il se remplace (versionierung.js:80).
+            Le compteur de la relance n'est donc pas celui de la liste. */}
+        {darf && zuErinnern.length > 0 && <span className="sec-act">
           <button className="btn-dark" disabled={busy} onClick={alleErinnern}>
-            ⏰ <span>{tt("Alle erinnern")} ({ub.zeilen.length})</span></button></span>}
+            ⏰ <span>{tt("Alle erinnern")} ({zuErinnern.length})</span></button></span>}
       </div>
       {/* `sec-b` : la respiration commune a toutes les sections. Sans lui,
           les lignes touchaient le bord de la carte pendant que les listes
@@ -239,8 +245,10 @@ export default function UnbestaetigtBoard({ week, data, drole, waState, conf, se
             </div>
           </div>
           <div className="ub-btns no-print">
-            <a className="btn-wa sm" href={waLink(tel, erinnerText(z))} target="_blank" rel="noreferrer"
-              onClick={() => rueckRepository.erinnern(week.tag, [z.name]).then(ub.refresh)}>WhatsApp</a>
+            {/* Relancer quelqu'un qui a refusé, c'est lui dire qu'on ne l'a pas
+                lu — et le message serait vide, sa liste de Schichten l'étant. */}
+            {z.wartend > 0 && <a className="btn-wa sm" href={waLink(tel, erinnerText(z))} target="_blank" rel="noreferrer"
+              onClick={() => rueckRepository.erinnern(week.tag, [z.name]).then(ub.refresh)}>WhatsApp</a>}
             {darf && <button className={"btn-ghost sm" + (offenPanel ? " on" : "")}
               onClick={() => { setErfassenFuer(offenPanel ? null : z.name); setGrund(""); }}>
               💬 {tt("Rückmeldung erfassen")}</button>}

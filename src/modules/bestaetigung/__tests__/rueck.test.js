@@ -53,7 +53,7 @@ beforeEach(() => {
 //  Board « Wer hat nicht bestätigt »
 // ------------------------------------------------------------
 describe("unbestaetigteZeilen — qui doit encore répondre", () => {
-  it("liste offen/pendeln/geändert, PAS les semaines toutes vertes ni les refus purs", async () => {
+  it("liste offen/pendeln/geändert ET les refus — pas les semaines toutes vertes", async () => {
     const w = mkDemoWeek();
     const teddy = weekEinsaetze(w).find((e) => e.name === "Teddy Noumsi");
     const mesut = weekEinsaetze(w).find((e) => e.name === "Mesut Akbas");
@@ -68,8 +68,17 @@ describe("unbestaetigteZeilen — qui doit encore répondre", () => {
     const namen = zeilen.map((z) => z.name);
     expect(namen).toContain("Teddy Noumsi");   // pendeln → en attente
     expect(namen).toContain("Franck Nami");    // offen (non répondu)
-    expect(namen).not.toContain("Daniel Hebinger"); // tout vert
-    expect(namen).not.toContain("Mesut Akbas");     // refus = réponse définitive
+    expect(namen).not.toContain("Daniel Hebinger"); // tout vert → rien à faire
+    // Test final 09.08 · S-002 — CE BANC DISAIT L'INVERSE, ET C'ÉTAIT LE BUG.
+    // Un refus n'est pas un dossier clos : c'est le cas le plus urgent du
+    // board. En l'excluant, l'écran affichait « Alle eingeplanten Mitarbeiter
+    // haben ihre Woche bestätigt » alors que quelqu'un venait de refuser — et
+    // la puce « n abgelehnt » comme la proposition de remplaçants n'avaient
+    // plus aucun chemin pour s'afficher.
+    expect(namen, "un refus reste à traiter — il faut un remplaçant").toContain("Mesut Akbas");
+    const mesutZ = zeilen.find((z) => z.name === "Mesut Akbas");
+    expect(mesutZ.abgelehnt.length, "et le board sait dire combien").toBeGreaterThan(0);
+    expect(mesutZ.wartend, "on n'attend plus sa réponse : il a répondu").toBe(0);
     const franck = zeilen.find((z) => z.name === "Franck Nami");
     expect(franck.offen).toHaveLength(2);
     expect(franck.gesendetAm).toBeNull(); // plan jamais envoyé (state:wa vide)
