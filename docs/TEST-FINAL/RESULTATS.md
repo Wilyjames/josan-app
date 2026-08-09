@@ -1672,6 +1672,74 @@ Une question de droit du travail reste ouverte.
 
 ---
 
+# S-069 / S-070 — LE SEUIL QUI PARLE, ET LE DOUBLE CLIC QUI NE COMPTE QU'UNE FOIS
+
+**S-069 — PASS, et la correction précédente s'y démontre.** État après la casse :
+`Gesamt 5 − Defekt 1 − Draußen 2 = Verfügbar 2`, pour un minimum de 3.
+
+```
+UNTER MINDEST 1
+FINALTEST Funkgerät [NACHBESTELLEN]   5 Stück · 4 draußen · 1 defekt · 2 verfügbar · Mindest 3
+NACHBESTELL-RADAR (1)
+  📦 FINALTEST Funkgerät · Verfügbar 2 < Mindest 3 — fehlen 1 Stück · 2 draußen
+```
+
+L'alerte est chiffrée et propose les deux issues. **Sans la correction de
+S-067, `Verfügbar` valait 3 et le radar restait muet** : le défaut n°20 se
+démontre ici par sa conséquence, pas seulement par son symptôme.
+
+**DÉFAUT n°22 — le mot « Chantier » dans les textes allemands.** Trouvé en
+lisant ce radar, qui disait à un magasinier allemand : *« nachbestellen oder vom
+**Chantier** zurückholen »*.
+
+Ce n'était pas un mot isolé. Les **clés sources** — le texte allemand de
+référence — portaient le mot français à sept endroits visibles :
+
+- le radar de réapprovisionnement ;
+- le cockpit financier de la direction, **trois fois dans le même paragraphe**
+  (*« je Chantier laufen »*, *« Kraftstoff des Chantiers »*, *« was ein Chantier
+  verbraucht »*) ;
+- l'avertissement de facture annulée (*« sie darf diesem Chantier nicht »*) ;
+- la Zuordnung du carburant ;
+- la clé A-Nummer du LN-Management, en deux variantes ;
+- la note d'affectation manuelle, écrite au Verlauf.
+
+Et la contagion allait plus loin : la traduction automatique, prenant le mot pour
+un nom propre, l'a recopié tel quel en anglais, turc, polonais et roumain —
+*« the Chantier's universal key »*. Huit valeurs portent désormais le mot local :
+`site`, `şantiye`, `budowa`, `șantier`.
+
+**CORRECTION.** Le mot allemand est `Baustelle`, et il est **féminin** là où
+`Chantier` était traité comme masculin : *vom* → *von der*, *diesem* → *dieser*,
+*ein Chantier* → *eine Baustelle*. Les clés ont été renommées partout — code,
+`i18n.js`, `i18n.auto.js` — d'un seul geste, sinon les traductions se
+décrochaient de leur source. Le français garde « chantier » : c'est sa
+traduction, elle est juste.
+
+C'est le **troisième mélange de langues** de la journée, après `Trajet` et
+`Erinnerung` traduit par « mémoire d'ordinateur ».
+
+**S-070 — PASS, et c'est du solide.** Deux personnes qui scannent le même
+article en même temps, éprouvé par le cas réel le plus fréquent : le magasinier
+qui appuie **trois fois** sur le bouton. Disponible = 2, demande = 2, trois clics
+dans le même tick :
+
+```
+✓ Ausgegeben an FINALTEST-BAU-002 · 2
+Diese Menge ist nicht im Lager verfügbar
+Diese Menge ist nicht im Lager verfügbar
+```
+
+**Une seule sortie**, deux refus **explicites** — pas un silence. Et le compte
+final tombe juste : `Gesamt 5 = 4 draußen + 1 defekt + 0 verfügbar`.
+
+Le verrou (`seriellesRepository`, écritures sérialisées) fait exactement ce que
+son commentaire promet. C'est rare assez pour être dit.
+
+**VERDICT — PASS sur les deux.** Défaut n°22 (langue), déployé et revérifié.
+
+---
+
 ## Bilan à ce stade
 
 | Scénario | Verdict | Défauts trouvés | Corrigés |
@@ -1700,10 +1768,11 @@ Une question de droit du travail reste ouverte.
 | S-064 / S-065 / S-066 | **PASS** après correction | 2 — deux refus muets, dont un via fenêtre système | 2, déployés et revérifiés |
 | S-067 | **PASS** après correction | 1 — **majeur** : la casse comptait comme disponible | 1, déployé et revérifié |
 | S-068 | **PASS** après correction | 1 — un ordre sans son moyen | 1, déployé ; 1 question juridique ouverte |
+| S-069 / S-070 | **PASS** | 1 — « Chantier » dans 7 textes allemands + 8 traductions | 1, déployé et revérifié |
 | Paie · clôture | **corrigé** sur son point indiscutable | 2 — dont un décalage de date | 2, déployés et revérifiés |
 | Rôles serveur | **corrigé** | 3 listes divergentes + 1 mapping | 2 déployés, 2 migrations à appliquer |
 
-**Vingt et un défauts en trente scénarios**, dont un dormant et deux qui neutralisaient
+**Vingt-deux défauts en trente-deux scénarios**, dont un dormant et deux qui neutralisaient
 ensemble une règle entière du cahier — l'un à l'affichage, l'autre à la porte qui
 gouverne la paie.
 
