@@ -774,10 +774,35 @@ L'analyse groupe **par point de départ** — l'écran l'écrit : *« aktive Unt
 vor Wohnadresse »*. Mes `FINALTEST-MA-…` ont été créés sans adresse. Sans point
 de départ, aucun regroupement n'est calculable : le refus est juste.
 
-**Ce n'est pas un défaut de l'app, c'est un trou de mes données de test.** Il se
-comble en saisissant deux adresses dans les Stammdaten — après quoi `S-031`
-(proposition), `S-032`/`S-033` (refus sans / avec motif) et `S-038` (le logement
-qui devient le point de départ) deviennent exécutables.
+**Ce n'est pas un défaut de l'app, c'est un trou de mes données de test.**
+
+### Le trou comblé — et l'analyse avance d'un cran
+
+J'ai donné à MA-01 et MA-04 deux adresses voisines (`Bahnhofstraße 1` et `20`,
+66111 Saarbrücken), puis relancé. **Le motif a changé** :
+
+```text
+Nicht vorgeschlagen — und warum
+  OHNE FAHRER   FINALTEST-MA-04, FINALTEST-MA-01
+                — niemand in dieser Gruppe hat ein nutzbares Fahrzeug
+```
+
+Deux choses s'y lisent, et les deux sont justes :
+
+1. **Les deux sont maintenant reconnus comme UN GROUPE** — même point de départ,
+   même heure de départ. Le regroupement fonctionne.
+2. **Le blocage est passé à la condition suivante** : personne n'a de véhicule
+   utilisable. Ce qui est vrai — aucun `FINALTEST-FZ-…` n'existe encore, et
+   aucun permis n'est enregistré.
+
+Le module ne dit donc pas « non » : il déroule ses conditions **une par une** et
+nomme celle qui échoue, avec les personnes concernées. C'est la qualité qu'on
+attend d'un moteur de proposition, et elle est vérifiée sur deux motifs
+successifs.
+
+**Reste pour finir `S-031`** : un véhicule et un permis. C'est la chaîne Fuhrpark
+(`S-021`…`S-030`), qui vient ensuite — après quoi `S-032`/`S-033` (refus sans /
+avec motif) et `S-038` (le logement qui devient point de départ) s'enchaînent.
 
 ---
 
