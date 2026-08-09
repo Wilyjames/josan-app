@@ -20,8 +20,8 @@
 //  à arbitrer.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { fgStornoWirkung, stornoBetroffeneFgs, nochGeplantNamen, fgAktualitaet, fgWirksam }
-  from "../modules/fahrgemeinschaft/logic.js";
+import { fgStornoWirkung, stornoBetroffeneFgs, nochGeplantNamen, fgAktualitaet, fgWirksam,
+  fahrtStornoWirkung, fahrtenOhneSchicht } from "../modules/fahrgemeinschaft/logic.js";
 
 const DATUM = "2026-08-10";
 const mkFg = (over = {}) => ({
@@ -113,6 +113,62 @@ describe("S-077 · le ciblage : annuler le lundi ne dissout pas le mardi", () =>
   it("⑩ une FG sans personne dedans ne déclenche rien", () => {
     expect(fgStornoWirkung(mkFg({ fahrer: null, mitfahrer: [] }),
       { eintraege: ALLE_WEG }).wirkung).toBe("unberuehrt");
+  });
+});
+
+// ============================================================
+//  LA FAHRT MANUELLE — l'autre moitié du même écran.
+//
+//  Mesuré EN PRODUCTION après avoir corrigé la Fahrgemeinschaft : la
+//  cascade tenait l'entité à statut, et laissait intacte la Fahrt que
+//  l'Einsatzplanung crée à la main — celle que le Fuhrpark lit. Sur la
+//  Schicht annulée à 01:29, la carte affichait encore, sans un mot :
+//  « 🚗 FINALTEST-BAU-007 · 05:30 · Fahrer Daniel Hebinger · DA-AB 1070 ·
+//  FINALTEST-MA-04 ». Deux hommes et une voiture de société pointés sur
+//  un chantier qui n'existe plus.
+// ============================================================
+const mkFahrt = (over = {}) => ({
+  id: "F1", datum: DATUM, baustelle: "FINALTEST-BAU-007",
+  abfahrtZeit: "05:30", fahrzeugId: "imp-da-ab-1070", plaetze: 3,
+  fahrerId: "daniel-hebinger", fahrerName: "Daniel Hebinger",
+  mitfahrer: [{ maId: "fx12lpp", name: "FINALTEST-MA-04" }],
+  ...over,
+});
+const eintragBau7 = (name, status = "") => eintrag(name, status, "FINALTEST-BAU-007");
+
+describe("S-077 · la Fahrt manuelle suit la même règle", () => {
+  it("⑫ la Schicht annulée → la Fahrt est signalée (elle n'a pas de statut à basculer)", () => {
+    const w = fahrtStornoWirkung(mkFahrt(), { eintraege: [
+      eintragBau7("Daniel Hebinger", "Storniert"), eintragBau7("FINALTEST-MA-04", "Storniert")] });
+    expect(w.wirkung).toBe("aufloesen");
+    expect(w.weg.map((p) => p.name)).toEqual(["Daniel Hebinger", "FINALTEST-MA-04"]);
+  });
+
+  it("⑬ le conducteur d'une Fahrt s'appelle `fahrerName` — il compte comme les autres", () => {
+    const w = fahrtStornoWirkung(mkFahrt(), { eintraege: [
+      eintragBau7("Daniel Hebinger", "Storniert"), eintragBau7("FINALTEST-MA-04")] });
+    expect(w.wirkung).toBe("pruefen");
+    expect(w.weg.map((p) => p.name)).toEqual(["Daniel Hebinger"]);
+    expect(w.bleiben.map((p) => p.name)).toEqual(["FINALTEST-MA-04"]);
+  });
+
+  it("⑭ la Schicht a lieu → aucun signalement", () => {
+    expect(fahrtStornoWirkung(mkFahrt(), { eintraege: [
+      eintragBau7("Daniel Hebinger"), eintragBau7("FINALTEST-MA-04")] }).wirkung).toBe("unberuehrt");
+  });
+
+  it("⑮ l'index de l'écran ne retient que les Fahrten touchées", () => {
+    const m = fahrtenOhneSchicht({ fahrten: [mkFahrt(), mkFahrt({ id: "F2", baustelle: "FINALTEST-BAU-010" })],
+      eintraege: [eintragBau7("Daniel Hebinger", "Storniert"), eintragBau7("FINALTEST-MA-04", "Storniert"),
+        eintrag("Daniel Hebinger", "", "FINALTEST-BAU-010"), eintrag("FINALTEST-MA-04", "", "FINALTEST-BAU-010")] });
+    expect([...m.keys()]).toEqual(["F1"]);
+    expect(m.get("F1").wirkung).toBe("aufloesen");
+  });
+
+  it("⑯ une Fahrt vide, sans id ou absente ne casse rien", () => {
+    expect(fahrtStornoWirkung(null, {}).wirkung).toBe("unberuehrt");
+    expect(fahrtenOhneSchicht({}).size).toBe(0);
+    expect(fahrtenOhneSchicht({ fahrten: [null, { datum: DATUM }], eintraege: [] }).size).toBe(0);
   });
 });
 

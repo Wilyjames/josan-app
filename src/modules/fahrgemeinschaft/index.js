@@ -15,5 +15,6 @@ export {
   fgStatistik, fgFehler,
   // S-077 — la cascade d'une Schicht annulée sur les covoiturages du jour.
   nochGeplantNamen, fgStornoWirkung, stornoBetroffeneFgs, FG_STORNO_WIRKUNG,
+  fahrtStornoWirkung, fahrtenOhneSchicht,
 } from "./logic.js";
 export { default as FahrgemeinschaftBereich } from "./components/FahrgemeinschaftBereich.jsx";

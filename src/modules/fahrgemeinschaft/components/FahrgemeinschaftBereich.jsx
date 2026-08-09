@@ -17,7 +17,7 @@ import { fahrgemeinschaftRepository, FAHRG_QK, fgVorschlagRepository,
   fahrgemeinschaftenRepository, fgRegelnRepository, fgProblemRepository } from "../repository.js";
 import { freiePlaetze, zusammenlegungsVorschlaege, leerfahrten, doppelFahrer,
   planVorschlaege, fahrzeugEinsatzFehler, sitzplaetze, kraftstoffKonflikte,
-  FG_REGELN_STANDARD } from "../logic.js";
+  FG_REGELN_STANDARD, fahrtenOhneSchicht } from "../logic.js";
 // Géré à DEUX MAINS avec le Fuhrpark (cahier §9) : les véhicules viennent de lui.
 import { useFuhrpark, fahrzeugNutzungssperre } from "../../fuhrpark/index.js";
 import { unterkunftRepository, UNTERKUNFT_QK } from "../../unterkunft/repository.js";
@@ -71,6 +71,10 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
     }
     return out;
   }, [weeks, datum]);
+
+  // S-077 : les Fahrten du jour dont plus personne ne va sur le chantier.
+  const ohneSchicht = useMemo(() => fahrtenOhneSchicht({ fahrten, eintraege: tagEintraege }),
+    [fahrten, tagEintraege]);
 
   // §4 — « déjà en route » : les Fahrten manuelles ET les FG confirmées.
   const unterwegsFahrten = useMemo(() => [
@@ -188,6 +192,17 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
 
           {fahrten.map((f) => (
             <div key={f.id} className="uk-karte">
+              {/* S-077 : la Schicht n'a plus lieu — on le dit, on ne supprime
+                  rien. Une Fahrt n'a pas de statut à basculer ; le fait, le
+                  motif, et la décision revient à celui qui la lit. */}
+              {ohneSchicht.get(f.id) &&
+                <div className="warn-gross" style={{ marginBottom: 8 }} role="alert">
+                  🚫 <b>{tt("Schicht findet nicht statt")}</b> —{" "}
+                  {ohneSchicht.get(f.id).wirkung === "aufloesen"
+                    ? tt("niemand aus dieser Fahrt ist noch für diese Baustelle eingeplant. Fahrt prüfen — automatisch entfernt wird nichts.")
+                    : `${ohneSchicht.get(f.id).weg.map((p) => p.name).join(", ")} — `
+                      + tt("nicht mehr eingeplant. Fahrt neu ordnen.")}
+                </div>}
               <div className="uk-kopf"><b className="uk-name">🚗 {f.baustelle}</b>
                 <span className="wchip slate">{f.abfahrtZeit || "—"} {f.abfahrtOrt ? `· ${f.abfahrtOrt}` : ""}</span>
                 <span className={"wchip " + (freiePlaetze(f) ? "green" : "amber")}>

@@ -1,6 +1,8 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "niemand aus dieser Fahrt ist noch für diese Baustelle eingeplant. Fahrt prüfen — automatisch entfernt wird nichts.": "plus personne de ce trajet n'est planifié sur ce chantier. Vérifier le trajet — rien n'est retiré automatiquement.",
+    "nicht mehr eingeplant. Fahrt neu ordnen.": "n'est plus planifié. Réorganiser le trajet.",
     "Schicht findet nicht statt": "La vacation n'a pas lieu",
     "Die Anfrage ist gegenstandslos geworden und braucht eine Entscheidung — sie wird nicht automatisch entfernt.": "La demande est devenue sans objet et appelle une décision — elle n'est pas retirée automatiquement.",
     "ohne Schicht": "sans vacation",
@@ -3869,6 +3871,8 @@ export default {
     "Abschnitt(e) verworfen — km-Stand prüfen": "intervalle(s) écarté(s) — vérifier le compteur"
   },
   "en": {
+    "niemand aus dieser Fahrt ist noch für diese Baustelle eingeplant. Fahrt prüfen — automatisch entfernt wird nichts.": "nobody from this trip is still planned for this site. Check the trip — nothing is removed automatically.",
+    "nicht mehr eingeplant. Fahrt neu ordnen.": "no longer planned. Reorganise the trip.",
     "Schicht findet nicht statt": "Shift does not take place",
     "Die Anfrage ist gegenstandslos geworden und braucht eine Entscheidung — sie wird nicht automatisch entfernt.": "The request has become moot and needs a decision — it is not removed automatically.",
     "ohne Schicht": "without shift",
@@ -7737,6 +7741,8 @@ export default {
     "Abschnitt(e) verworfen — km-Stand prüfen": "interval(s) discarded — check odometer"
   },
   "tr": {
+    "niemand aus dieser Fahrt ist noch für diese Baustelle eingeplant. Fahrt prüfen — automatisch entfernt wird nichts.": "bu yolculuktan kimse artık bu şantiyeye planlanmadı. Yolculuğu kontrol et — hiçbir şey otomatik kaldırılmaz.",
+    "nicht mehr eingeplant. Fahrt neu ordnen.": "artık planlı değil. Yolculuğu yeniden düzenle.",
     "Schicht findet nicht statt": "Vardiya gerçekleşmiyor",
     "Die Anfrage ist gegenstandslos geworden und braucht eine Entscheidung — sie wird nicht automatisch entfernt.": "Talep konusuz kaldı ve bir karar gerektiriyor — otomatik olarak kaldırılmaz.",
     "ohne Schicht": "vardiyasız",
@@ -11605,6 +11611,8 @@ export default {
     "Abschnitt(e) verworfen — km-Stand prüfen": "aralık iptal edildi — km sayacını kontrol edin"
   },
   "pl": {
+    "niemand aus dieser Fahrt ist noch für diese Baustelle eingeplant. Fahrt prüfen — automatisch entfernt wird nichts.": "nikt z tego przejazdu nie jest już zaplanowany na tę budowę. Sprawdź przejazd — nic nie jest usuwane automatycznie.",
+    "nicht mehr eingeplant. Fahrt neu ordnen.": "już nie zaplanowany. Zorganizuj przejazd na nowo.",
     "Schicht findet nicht statt": "Zmiana się nie odbywa",
     "Die Anfrage ist gegenstandslos geworden und braucht eine Entscheidung — sie wird nicht automatisch entfernt.": "Wniosek stał się bezprzedmiotowy i wymaga decyzji — nie jest usuwany automatycznie.",
     "ohne Schicht": "bez zmiany",
@@ -15473,6 +15481,8 @@ export default {
     "Abschnitt(e) verworfen — km-Stand prüfen": "odcinek(i) odrzucony(e) — sprawdź licznik"
   },
   "ro": {
+    "niemand aus dieser Fahrt ist noch für diese Baustelle eingeplant. Fahrt prüfen — automatisch entfernt wird nichts.": "nimeni din această deplasare nu mai este planificat pe acest șantier. Verifică deplasarea — nimic nu se elimină automat.",
+    "nicht mehr eingeplant. Fahrt neu ordnen.": "nu mai este planificat. Reorganizează deplasarea.",
     "Schicht findet nicht statt": "Tura nu are loc",
     "Die Anfrage ist gegenstandslos geworden und braucht eine Entscheidung — sie wird nicht automatisch entfernt.": "Cererea a rămas fără obiect și necesită o decizie — nu este eliminată automat.",
     "ohne Schicht": "fără tură",

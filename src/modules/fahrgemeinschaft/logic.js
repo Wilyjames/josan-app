@@ -979,11 +979,60 @@ export function fgAktualitaet(fg, { eintraege = [], fahrzeuge = [], sperreFn = n
 // ------------------------------------------------------------
 export const FG_STORNO_WIRKUNG = ["unberuehrt", "aufloesen", "pruefen"];
 
+/** Les gens d'un trajet, quelle que soit sa forme : une Fahrgemeinschaft
+ *  porte `fahrer:{name}`, une Fahrt manuelle porte `fahrerName`. Les deux
+ *  emmènent des hommes sur un chantier — la règle est la même. */
+function trajektPersonen(x) {
+  const fahrer = x.fahrer || (clean(x.fahrerName) ? { maId: x.fahrerId || null, name: x.fahrerName } : null);
+  return [fahrer, ...(x.mitfahrer || [])].filter((p) => p && clean(p.name));
+}
+
+function stornoWirkungRoh(x, eintraege) {
+  const leer = { wirkung: "unberuehrt", weg: [], bleiben: [] };
+  const daNamen = nochGeplantNamen(x, eintraege);
+  const leute = trajektPersonen(x);
+  if (!leute.length) return leer;
+  const bleiben = leute.filter((p) => daNamen.has(norm(p.name)));
+  const weg = leute.filter((p) => !daNamen.has(norm(p.name)));
+  if (!weg.length) return { ...leer, bleiben };
+  return { wirkung: bleiben.length ? "pruefen" : "aufloesen", weg, bleiben };
+}
+
+/** Test final 10.08 · S-077 (suite) — LA FAHRT MANUELLE AUSSI.
+ *
+ *  Mesuré en production après avoir corrigé la Fahrgemeinschaft : la
+ *  cascade tenait l'entité À STATUT (`state:fahrgemeinschaften`, issue du
+ *  cycle Vorschlag → Bestätigt) et laissait intacte la **Fahrt** que
+ *  l'Einsatzplanung crée à la main — l'autre moitié du même écran, celle
+ *  que le Fuhrpark lit. Sur une Schicht annulée à 01:29, la carte
+ *  affichait encore, sans un mot : « 🚗 FINALTEST-BAU-007 · 05:30 ·
+ *  Fahrer Daniel Hebinger · DA-AB 1070 · FINALTEST-MA-04 ». Deux hommes
+ *  et une voiture de société pointés sur un chantier qui n'existe plus.
+ *
+ *  Une Fahrt n'a pas de statut : rien à basculer, donc rien à purger. On
+ *  la SIGNALE, comme la demande de carburant — le fait, le motif, et la
+ *  décision à l'humain. */
+export function fahrtStornoWirkung(fahrt, { eintraege = [] } = {}) {
+  if (!fahrt) return { wirkung: "unberuehrt", weg: [], bleiben: [] };
+  return stornoWirkungRoh(fahrt, eintraege);
+}
+
+/** Index `fahrtId → wirkung` pour l'écran des Fahrten du jour. */
+export function fahrtenOhneSchicht({ fahrten = [], eintraege = [] } = {}) {
+  const m = new Map();
+  for (const f of fahrten || []) {
+    if (!f || !f.id) continue;
+    const w = fahrtStornoWirkung(f, { eintraege });
+    if (w.wirkung !== "unberuehrt") m.set(f.id, w);
+  }
+  return m;
+}
+
 export function fgStornoWirkung(fg, { eintraege = [] } = {}) {
   const leer = { wirkung: "unberuehrt", weg: [], bleiben: [] };
   if (!fg || !["Bestätigt", "Änderung erforderlich"].includes(fg.status)) return leer;
   const daNamen = nochGeplantNamen(fg, eintraege);
-  const leute = [fg.fahrer, ...(fg.mitfahrer || [])].filter((p) => p && clean(p.name));
+  const leute = trajektPersonen(fg);
   if (!leute.length) return leer;
   const bleiben = leute.filter((p) => daNamen.has(norm(p.name)));
   const weg = leute.filter((p) => !daNamen.has(norm(p.name)));
