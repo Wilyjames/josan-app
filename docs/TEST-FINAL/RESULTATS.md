@@ -1849,6 +1849,111 @@ après déploiement : `Monat: August 2026`.
 
 ---
 
+# DEMANDE DE WILFRID — TOUTES LES FONCTIONS DU NACHWEIS
+
+**Méthode.** J'ai fabriqué de quoi remplir *chaque* case, par la chaîne réelle :
+contrat `Vollzeit 168 h` + taux 18 €/h ; un congé demandé **par le salarié** puis
+approuvé ; un arrêt maladie idem ; une formation saisie en Verwaltung ; un jour
+de bureau saisi **et validé**. Puis lecture du PDF octet par octet.
+
+## Ce qui se remplit — vérifié case par case
+
+| Case | Attendu | PDF |
+|---|---|---|
+| `100 SI` | 2 Schichten, 6,5 + 7,5 | **14** ✓ |
+| `URLAUB` | 3 jours ouvrés × 8 | **24** ✓ |
+| `KRANK` | 2 jours × 8 | **16** ✓ |
+| `UP` (Schulung) | 2 jours × 8 | **16** ✓ |
+| `BÜRO` | 7,5 h validées | **7,5** ✓ *(après correction)* |
+| `FEIERTAG` | — | **0**, et il ne peut pas en être autrement |
+| `Gesamt` | 14+24+16+16+7,5 | **77,5** ✓ |
+
+Les neuf lignes journalières sont toutes présentes, triées, avec horaires,
+pause, majorations et libellé (`Urlaub`, `Krank`, `Unproduktiv (Schulung)`,
+`Büro`).
+
+**Lohnkosten** — le taux se propage partout : `Grundlohn 77,5 × 18,00 =
+1 395,00 €`, `NZ 5,57 h → 25,07 €` (5,57 × 18 × 25 %), `Lohnkosten-Gesamt
+1 420,07 €`. Vérifié à la main : juste.
+
+**AZK** — la chaîne complète fonctionne :
+
+```
+Sollstunden (Vertrag) 168 · Iststunden 77,5 · Überschreitung 0
+AZK Vormonat 0 · Aufbau (−) 0 · Abbau (+) 90,5 · AZK NEU −90,5
+« Unterdeckung: das Konto ist im Minus. »
+Journal : 2026-08 · AZK Abbau −90,5 · « Ist 77.5 h unter Soll 168 h (Vertrag) »
+          · System (berechnet) · Saldo davor 0 → danach −90,5
+```
+
+168 − 77,5 = 90,5, et `neu = vormonat + aufbau − abbau` tient. Le journal porte
+son motif, son auteur et les deux soldes, comme le Bloc 12 l'exige.
+
+## DÉFAUT n°25 — le damier du PDF perdait les heures de bureau
+
+`Büro` n'était sur **aucune case** de la grille du document officiel. La donnée
+existait : `nachweisVorlage` la calcule, son commentaire l'annonce (*« n°71 : les
+heures Büro validées ont leur compteur au damier »*), et l'écran affichait
+`BÜRO 7,5`. Seul le PDF la perdait — alors que **trois cases restaient vides
+juste à côté**.
+
+Conséquence : le damier totalisait **70 h** quand le tableau journalier, dix
+lignes plus bas, affichait **`Gesamt 77,5`**. Deux chiffres qui se contredisent
+sur la même page d'un document remis à un salarié.
+
+Même famille que le TÜV, la casse du matériel et le contact du porteur : une
+valeur calculée qui n'atteint jamais l'écran chargé de la dire. La grille est
+écrite à la main, la liste des cases est produite par le code, et personne ne
+vérifiait la correspondance.
+
+**Le banc ne vérifie pas « Büro est là »** — il vérifie que **rien ne se perd** :
+chaque case produite doit trouver sa place, et aucune ne doit y figurer deux fois
+(un total compté double serait pire que manquant).
+
+## FAUSSE PISTE — j'ai failli corriger une décision de Wilfrid
+
+`Büro` manque **aussi** au panneau Lohnkosten du PDF, alors que l'écran affiche
+`Büro 7,5 · 18,00 € · 135,00 €`. J'allais le « corriger ». Le code disait :
+
+```js
+// l'ordre EXACT du gabarit, Büro exclu (n°98)
+const lz = d.lohnkosten.zeilen.filter((z) => z.label !== "Büro");
+```
+
+C'est **délibéré et référencé** — la consigne n°98 de suivre strictement le
+gabarit. Les deux décisions ne se contredisent pas : n°71 met Büro au damier,
+n°98 l'exclut du panneau. Et le total reste juste, puisque les 7,5 h sont déjà
+dans les 77,5 h du Grundlohn.
+
+## CONSTAT — la case `Feiertag` ne peut jamais se remplir
+
+Elle existe au catalogue (`funktionen.js`, `bezahlt: true`), le Nachweis sait la
+traiter (un test unitaire l'alimente à la main), et l'écran **Konditionen** offre
+même une colonne `FEIERTAG` réglable par Vertragsart dans la matrice *« ABSENZEN
+& LOHN — WANN WIRD BEZAHLT? »*.
+
+Mais `kategorienAusDaten()` — la seule source de catégories — produit `Büro`,
+`Krank`, `Urlaub` et `UP`. **Jamais `Feiertag`.**
+
+Et pourtant la liste des jours fériés **existe** : `sd.zuschlaege.feiertage`,
+réglable à l'écran `🎌 FEIERTAGE`, avec les dates 2026 déjà saisies. Elle sert au
+**Feiertagszuschlag** (majoration quand on *travaille* un jour férié) — jamais au
+jour férié **chômé** du damier.
+
+Résultat : un jour férié tombant un jour ouvré n'apparaît nulle part sur le
+Stundenzettel, et la colonne `FEIERTAG` de la matrice des contrats ne gouverne
+rien. **Fonction dormante**, au sens exact du cahier : visible dans le code et
+dans les réglages, inexistante à l'usage.
+
+**Je ne la câble pas seul.** Porter automatiquement chaque férié ouvré comme 8 h
+dépend du contrat — la même règle que pour `Krank`, payé au seul Vollzeit. C'est
+une décision de paie, pas une correction de test.
+
+**VERDICT — toutes les fonctions du Nachweis se remplissent.** Défaut n°25
+déployé et revérifié ; une fonction dormante nommée ; une fausse piste écartée.
+
+---
+
 ## Bilan à ce stade
 
 | Scénario | Verdict | Défauts trouvés | Corrigés |
@@ -1880,10 +1985,11 @@ après déploiement : `Monat: August 2026`.
 | S-069 / S-070 | **PASS** | 1 — « Chantier » dans 7 textes allemands + 8 traductions | 1, déployé et revérifié |
 | Umbuchung A→B | **PASS** | 1 — e-mail personnel en colonne « Destinataire » | 1, déployé et revérifié |
 | PDF Nachweis | **PASS** après correction | 1 — date ISO sur un document officiel | 1, déployé ; 2 questions ouvertes |
+| Nachweis — toutes fonctions | **PASS** après correction | 1 — Büro perdu au damier ; **Feiertag dormant** | 1, déployé et revérifié |
 | Paie · clôture | **corrigé** sur son point indiscutable | 2 — dont un décalage de date | 2, déployés et revérifiés |
 | Rôles serveur | **corrigé** | 3 listes divergentes + 1 mapping | 2 déployés, 2 migrations à appliquer |
 
-**Vingt-quatre défauts en trente-quatre scénarios**, dont un dormant et deux qui neutralisaient
+**Vingt-cinq défauts en trente-cinq scénarios**, dont un dormant et deux qui neutralisaient
 ensemble une règle entière du cahier — l'un à l'affichage, l'autre à la porte qui
 gouverne la paie.
 
