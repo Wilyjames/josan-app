@@ -130,6 +130,30 @@ describe("statusFuer — fusion v1 + tri-état, l'horodatage le plus récent fai
       { st: "abgelehnt", ts: "2026-07-16T12:00:00Z", grund: "Termin" });
     expect(st.st).toBe("abgelehnt");
   });
+
+  // Test final 09.08 · S-005. Chaque confirmation écrit l'entrée tri-état,
+  // PUIS sa projection v1 — donc avec un horodatage plus récent. Le v1 ne
+  // porte aucune empreinte. Sans le rattrapage, le LWW choisissait le v1 et
+  // « la Schicht a-t-elle bougé ? » ne s'exécutait jamais : on déplaçait une
+  // Schicht de 20:00 à 22:00 et tout le monde restait vert.
+  it("un marquage v1 plus récent ne DÉSARME pas la version : la Schicht déplacée repasse orange", () => {
+    const eintrag = eintragBest();                       // empreinte de 07:00-15:00
+    const deplace = { ...e, uhrzeit: "22:00-05:00" };    // l'Einsatzleitung déplace
+    // le v1 arrive une demi-seconde après la décision qu'il projette
+    const v1PlusRecent = "2026-07-16T12:00:00.500Z";
+    const st = statusFuer(deplace, w.monday, v1PlusRecent, eintrag);
+    expect(st.st, "déplacée → il faut re-confirmer").toBe("geaendert");
+  });
+  it("et quand rien n'a bougé, ce même rattrapage laisse le vert tranquille", () => {
+    const st = statusFuer(e, w.monday, "2026-07-16T12:00:00.500Z", eintragBest());
+    expect(st.st).toBe("bestaetigt");
+  });
+  it("le LWW garde tout son sens quand les deux sources DIVERGENT", () => {
+    // v1 plus récent qu'un refus : c'est une vraie décision concurrente,
+    // elle doit continuer de l'emporter.
+    expect(statusFuer(e, w.monday, "2026-07-16T15:00:00Z",
+      { st: "abgelehnt", ts: "2026-07-16T12:00:00Z" }).st).toBe("bestaetigt");
+  });
 });
 
 describe("détection de changement de version (règle verte)", () => {

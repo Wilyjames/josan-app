@@ -107,6 +107,25 @@ export function statusFuer(e, monday, legacyVal, eintrag, hatConf2Woche = false)
   // quelle que soit la source) : l'entrée à l'horodatage le plus récent fait foi.
   else if (legacy && String(legacy.ts || "") > String(E.ts || "")) E = legacy;
   if (!E) return { st: "offen", ts: null };
+  // Test final 09.08 · S-005 — LA CONFIRMATION VERSIONNÉE ÉTAIT DÉSARMÉE PAR
+  // LA PROJECTION DE SA PROPRE DÉCISION.
+  //
+  // Un marquage v1 (`state:conf`) est une marque de SEMAINE : il ne porte
+  // aucune empreinte (`leseLegacyConf` rend v:null, snap:null). Or chaque
+  // confirmation écrit d'abord l'entrée tri-état, PUIS sa projection v1 — une
+  // demi-seconde plus tard, donc avec un horodatage plus récent. Le
+  // last-write-wins choisissait donc systématiquement l'entrée sans empreinte,
+  // et le contrôle « la Schicht a-t-elle bougé depuis ? » ne s'exécutait
+  // jamais : on pouvait déplacer une Schicht de 20:00 à 22:00, tout le monde
+  // restait vert et les heures continuaient de compter.
+  //
+  // Le LWW garde tout son sens quand les deux sources disent des choses
+  // DIFFÉRENTES. Quand elles disent la même — bestätigt et bestätigt — il n'y
+  // a pas de conflit de décision : seule l'une des deux sait à quelle version
+  // elle se rapporte. On lui emprunte donc son empreinte.
+  if (E !== eintrag && eintrag && E.st === "bestaetigt" && eintrag.st === "bestaetigt"
+    && E.v == null && eintrag.v != null)
+    E = { ...E, v: eintrag.v, snap: eintrag.snap, aktuelleVersion: eintrag.aktuelleVersion };
 
   if (E.st === "bestaetigt") {
     // Règle verte : bestätigt vaut à la version confirmée.
