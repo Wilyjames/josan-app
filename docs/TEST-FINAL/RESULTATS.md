@@ -920,6 +920,47 @@ jour-là** reste proposable — 0 jour restant n'est pas expiré.
 
 ---
 
+## S-121 — Une vraie notification, cliquée · chaîne `U-020` · **PASS**
+
+### Scénario (§24)
+*« Prendre une vraie notification produite par le test. Cliquer. Attendu : bon
+écran → bon élément déjà sélectionné. Une liste générique constitue un défaut. »*
+
+### Le panneau, avant même le clic
+La cloche de l'Einsatzleitung porte **7**. Le panneau sépare :
+
+- **ERLEDIGEN (1)** — à traiter :
+  **« FINALTEST-MA-03: abgesagt »** · `FINALTEST-BAU-001 · 10.08-16.08.26` —
+  *FINALTEST-MA-03 hat abgesagt **(Privater Termin.)*** · il y a 3 h ·
+  boutons `Öffnen` et `⏰ Erinnerung`
+- **INFOS** — pour information : « Fahrgemeinschaft: FINALTEST-BAU-002 — nichts
+  mehr offen », « FINALTEST-MA-04: bestätigt ».
+
+Deux qualités qui ne se demandaient pas : la séparation **à traiter / pour
+information**, et le **motif du refus porté dans la notification elle-même** —
+l'Einsatzleitung sait *pourquoi* sans rien ouvrir.
+
+### Le clic — IST
+`Öffnen` mène au **Wochenplan**, avec :
+
+| Attendu | Obtenu |
+|---|---|
+| le bon écran | Wochenplan, pas une liste de notifications |
+| le bon objet **déjà ouvert** | `FINALTEST-BAU-001` **déplié dans l'éditeur** |
+| le bon jour | onglet **Montag** actif |
+| la bonne personne | `FINALTEST-MA-03` en **rouge** dans l'équipe |
+
+Bonne Baustelle, bon jour, bonne personne — trois niveaux de précision là où le
+§24 n'en réclamait que deux.
+
+### Observé au passage
+La ligne de MA-03 porte `Σ 14:00 H/W` et **`⏱ 2.0 H`** : entre sa Schicht de nuit
+du lundi (fin 05:00) et celle du mardi matin (début 07:00), il y a deux heures.
+L'app le calcule **même pour une Schicht refusée** — ce qui est juste, puisque
+tant que le refus n'est pas remplacé, la ligne reste au plan.
+
+---
+
 ## Bilan à ce stade
 
 | Scénario | Verdict | Défauts trouvés | Corrigés |
@@ -936,10 +977,11 @@ jour-là** reste proposable — 0 jour restant n'est pas expiré.
 | S-140 | **PASS** sur 5 profils | — | — |
 | S-031 | **PASS** sur l'explication | — | données de test à compléter |
 | S-022 | **PASS** (chemin Fuhrpark) | 1 — **date du verrou** | 1, déployé |
+| S-121 | **PASS** | — | — |
 | Paie · clôture | **corrigé** sur son point indiscutable | 2 — dont un décalage de date | 2, déployés et revérifiés |
 | Rôles serveur | **corrigé** | 3 listes divergentes + 1 mapping | 2 déployés, 2 migrations à appliquer |
 
-**Dix défauts en treize scénarios**, dont un dormant et deux qui neutralisaient
+**Dix défauts en quatorze scénarios**, dont un dormant et deux qui neutralisaient
 ensemble une règle entière du cahier — l'un à l'affichage, l'autre à la porte qui
 gouverne la paie.
 
