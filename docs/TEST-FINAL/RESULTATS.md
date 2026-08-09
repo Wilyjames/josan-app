@@ -348,6 +348,63 @@ au rechargement suivant.** À traiter comme scénario à part (famille F15).
 
 ---
 
+## S-006 — Une correction de forme ne doit **pas** annuler la confirmation · **PASS**
+
+### Scénario
+Le contre-test obligatoire de la correction de S-005 : si l'app était devenue
+trop zélée, elle redemanderait une confirmation pour un espace en trop — et
+c'est ainsi qu'on apprend aux gens à cliquer sans lire.
+
+MA-01 vient de re-confirmer à `22:00-05:00`. L'Einsatzleitung réécrit l'horaire
+`22:00 - 05:00` — mêmes heures, deux espaces de plus.
+
+### SOLL
+La confirmation **survit**. `normZeit` retire les espaces avant de comparer
+(`woche.js:52`).
+
+### IST — mesuré après rechargement
+| Mesure | Résultat |
+|---|---|
+| Horaire affiché | `22:00 - 05:00` — la modification est bien enregistrée |
+| MA-01 | **reste vert** |
+| En-tête | `1/3 bestätigt · 14:00 h` — **inchangé** |
+| MA-02, MA-03 | inchangés eux aussi |
+
+Les deux moitiés de la phrase du §3.4 tiennent donc ensemble : un vrai changement
+annule (S-005), une correction de forme non (S-006). La seconde sans la première
+serait un mensonge ; la première sans la seconde, une nuisance.
+
+---
+
+## S-004 — Planification tardive · chaîne `U-001` · **PASS**
+
+### Scénario
+L'Einsatzleitung crée `FINALTEST-BAU-002` le lundi 10.08 **08:00–16:00** et y met
+`FINALTEST-MA-04`, créé pour l'occasion. Nous sommes le 09.08 après-midi : le
+départ est dans **17 h**.
+
+### SOLL
+Sous 24 h, le barème du §3.4 (`elAlarmAb: 24`) passe au niveau **`el_alarm`** —
+« Einsatzleiter alarmieren ». Ni `einfach`, ni `prioritaer`.
+
+### IST — le board affiche les trois niveaux à la fois
+| Personne | État | Ce que l'écran dit | Niveau |
+|---|---|---|---|
+| `FINALTEST-MA-02` | 1 neu zu bestätigen | **NOCH 31 H BIS ZUM START** | `prioritaer` |
+| `FINALTEST-MA-04` | 1 offen | **NOCH 17 H — EINSATZLEITER MUSS ES WISSEN** | **`el_alarm`** |
+| `FINALTEST-MA-03` | 1 abgelehnt | **ABGELEHNT — ERSATZ NÖTIG · VERFÜGBAR: …** | `ersatz` |
+
+Trois personnes, trois niveaux, **triés par urgence** — et « Alle erinnern **(2)** »
+ne compte pas le refus.
+
+### Un effet de bord vérifié au passage
+`FINALTEST-MA-02` apparaît ici avec **« 1 neu zu bestätigen »**. Avant la
+correction de S-005 il aurait été compté comme confirmé, donc **absent de ce
+board** : l'Einsatzleitung n'aurait jamais su qu'un déplacement d'horaire avait
+laissé quelqu'un derrière.
+
+---
+
 ## Bilan à ce stade
 
 | Scénario | Verdict | Défauts trouvés | Corrigés |
@@ -355,11 +412,16 @@ au rechargement suivant.** À traiter comme scénario à part (famille F15).
 | S-001 | **PASS** | — | — |
 | S-002 | **PASS** | 2 | 2, déployés et revérifiés en production |
 | S-003 | **PASS** | — | — |
+| S-004 | **PASS** | — | — |
 | S-005 | **PASS** après correction | 2 — **majeurs** | 2, déployés et revérifiés |
+| S-006 | **PASS** | — | — |
 
-**Quatre défauts en quatre scénarios**, dont un dormant et deux qui neutralisaient
+**Quatre défauts en six scénarios**, dont un dormant et deux qui neutralisaient
 ensemble une règle entière du cahier — l'un à l'affichage, l'autre à la porte qui
-gouverne la paie. Aucun des trois n'aurait été trouvé par un test de
+gouverne la paie.
+
+**Univers à ce stade :** `FINALTEST-MA-01…04`, `FINALTEST-BAU-001` (lundi nuit +
+mardi jour) et `FINALTEST-BAU-002` (lundi matin), semaine KW 33. Aucun des trois n'aurait été trouvé par un test de
 module : il a fallu qu'une personne refuse pour qu'un autre profil regarde son
 écran, et qu'une Schicht déjà confirmée soit déplacée pour que l'empreinte serve.
 
