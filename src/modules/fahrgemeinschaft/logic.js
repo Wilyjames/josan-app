@@ -888,16 +888,22 @@ export function fgAnalyse({
 //  §14 — LA RÉACTION AUX CHANGEMENTS : une FG validée reste-t-elle
 //  valable ? Confrontée au plan et au Fuhrpark d'AUJOURD'HUI.
 // ------------------------------------------------------------
+/** Qui est ENCORE planifié sur cette Baustelle ce jour-là.
+ *  Une Schicht stornierte ne compte pas ; déplacé sur un autre chantier vaut
+ *  retiré — il ne peut pas conduire ici. Lecture UNIQUE : `fgAktualitaet` et
+ *  la cascade d'annulation doivent voir exactement la même chose. */
+export function nochGeplantNamen(fg, eintraege = []) {
+  return new Set((eintraege || [])
+    .filter((e) => clean(e && e.status) !== "Storniert"
+      && (!e.baustelle || norm(e.baustelle) === norm(fg.baustelle)))
+    .map((e) => norm(e.name)));
+}
+
 export function fgAktualitaet(fg, { eintraege = [], fahrzeuge = [], sperreFn = null,
   fuehrerscheine = null } = {}) {
   const probleme = [];
   if (!fg || fg.status === "Beendet" || fg.status === "Abgelehnt") return probleme;
-  // Compter « présent » = planifié SUR CETTE Baustelle, Schicht non stornierte.
-  // Déplacé sur un autre chantier vaut retiré : il ne peut pas conduire ici.
-  const daNamen = new Set((eintraege || [])
-    .filter((e) => clean(e && e.status) !== "Storniert"
-      && (!e.baustelle || norm(e.baustelle) === norm(fg.baustelle)))
-    .map((e) => norm(e.name)));
+  const daNamen = nochGeplantNamen(fg, eintraege);
   const fahrerDa = fg.fahrer && daNamen.has(norm(fg.fahrer.name));
   if (fg.fahrer && !fahrerDa)
     probleme.push({ typ: "fahrer_ausgefallen",
@@ -937,6 +943,67 @@ export function fgAktualitaet(fg, { eintraege = [], fahrzeuge = [], sperreFn = n
   if (problemSchicht) probleme.push({ typ: "sonstiges",
     text: `Schicht auf ${fg.baustelle} steht auf „Problem" — Fahrgemeinschaft prüfen` });
   return probleme;
+}
+
+// ------------------------------------------------------------
+//  Test final 10.08 · S-077 — LE COVOITURAGE NE SURVIT PAS À SA MISSION.
+//
+//  Wortlaut (grand scénario n°8) : « Fahrgemeinschaft → dissoute /
+//  invalide ». Mesuré avant correction, sur FINALTEST-BAU-009 passée en
+//  Storniert avec une FG confirmée (Daniel Hebinger conducteur, Mesut
+//  Akbas passager) :
+//
+//      maFgStatusAm(Daniel)  →  « fahrer »      (inchangé)
+//      maFgStatusAm(Mesut)   →  « mitfahrer »   (inchangé)
+//
+//  Le même homme lisait, à un écran d'écart, « Dieser Einsatz findet
+//  nicht statt » dans sa cloche et un covoiturage confirmé sur sa carte.
+//  Le contrôle existe bien — `fgAktualitaet` — mais son SEUL déclencheur
+//  est l'ouverture de l'écran Fahrgemeinschaft sur ce jour précis. Tant
+//  que personne ne l'ouvre, le conducteur part.
+//
+//  Et quand il s'exécutait enfin, il nommait mal la cause : deux lignes
+//  « n'est plus planifié », comme si on avait retiré des gens du plan,
+//  suivies d'un statut « Problem » — un arbitrage à rendre là où il n'y a
+//  plus rien à arbitrer.
+//
+//  D'où la distinction que la machine doit faire elle-même :
+//    · plus PERSONNE du groupe ne va sur ce chantier ce jour-là → le
+//      trajet n'a plus de destination, la FG est DISSOUTE (« Beendet —
+//      bleibt dokumentiert ») ;
+//    · il en reste → c'est un vrai « Problem » : quelqu'un doit
+//      réorganiser ce qui subsiste.
+//  Aucune notification de plus au Mitarbeiter : il a déjà « Baustelle
+//  storniert », et deux messages pour un seul événement, c'est le défaut
+//  qu'on venait de corriger dans sa cloche.
+// ------------------------------------------------------------
+export const FG_STORNO_WIRKUNG = ["unberuehrt", "aufloesen", "pruefen"];
+
+export function fgStornoWirkung(fg, { eintraege = [] } = {}) {
+  const leer = { wirkung: "unberuehrt", weg: [], bleiben: [] };
+  if (!fg || !["Bestätigt", "Änderung erforderlich"].includes(fg.status)) return leer;
+  const daNamen = nochGeplantNamen(fg, eintraege);
+  const leute = [fg.fahrer, ...(fg.mitfahrer || [])].filter((p) => p && clean(p.name));
+  if (!leute.length) return leer;
+  const bleiben = leute.filter((p) => daNamen.has(norm(p.name)));
+  const weg = leute.filter((p) => !daNamen.has(norm(p.name)));
+  if (!weg.length) return { ...leer, bleiben };
+  return { wirkung: bleiben.length ? "pruefen" : "aufloesen", weg, bleiben };
+}
+
+/** Les FG de CE jour et de CE chantier, avec l'effet de l'annulation sur
+ *  chacune. Le ciblage est exact : annuler le lundi ne touche pas au mardi,
+ *  ni au chantier voisin. */
+export function stornoBetroffeneFgs({ fahrgemeinschaften = [], datum, baustelle, eintraege = [] } = {}) {
+  const out = [];
+  for (const fg of fahrgemeinschaften || []) {
+    if (!fg || fg.datum !== datum) continue;
+    if (clean(baustelle) && norm(fg.baustelle) !== norm(baustelle)) continue;
+    const w = fgStornoWirkung(fg, { eintraege });
+    if (w.wirkung === "unberuehrt") continue;
+    out.push({ fg, ...w });
+  }
+  return out;
 }
 
 // ------------------------------------------------------------

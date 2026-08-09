@@ -174,7 +174,7 @@ export async function seedeDemoFahrgemeinschaft(jetztD = new Date()) {
 //  ⑦ notifier LES SEULS CONCERNÉS (§21-22).
 // ════════════════════════════════════════════════════════════
 import { notificationsRepository } from "../notifications/repository.js";
-import { fgFehler, fgRegelnMitStandard, fgAktualitaet, fgWirksam } from "./logic.js";
+import { fgFehler, fgRegelnMitStandard, fgAktualitaet, fgWirksam, stornoBetroffeneFgs } from "./logic.js";
 
 export const FAHRG_VORSCHLAG_KEY = "state:fahrgemeinschaft_vorschlaege";
 export const FAHRGN_KEY = "state:fahrgemeinschaften";
@@ -432,6 +432,51 @@ const _fahrgemeinschaften = {
       ref: id, details: { wer: name || maId } });
     invalidiereAlles();
     return neu;
+  },
+
+  /** Test final 10.08 · S-077 — la cascade d'une annulation, côté covoiturage.
+   *
+   *  Appelée À LA PORTE (le changement de statut dans le plan), pas à
+   *  l'ouverture d'un écran : `aktualitaetPruefen` faisait déjà le constat,
+   *  mais seulement si un humain ouvrait l'onglet Fahrgemeinschaft sur ce
+   *  jour-là. Entre-temps le conducteur voyait sa FG confirmée sous le
+   *  message qui annulait sa mission.
+   *
+   *  Best-effort et jamais bloquant : un échec ici ne doit pas manger
+   *  l'annulation elle-même. */
+  async stornoKaskade({ datum, baustelle, eintraege = [] }, akteur) {
+    const alt = await _fahrgemeinschaften.liste();
+    const betroffen = stornoBetroffeneFgs({ fahrgemeinschaften: alt, datum, baustelle, eintraege });
+    if (!betroffen.length) return [];
+    const wirkungVon = new Map(betroffen.map((b) => [b.fg.id, b]));
+    const neu = alt.map((fg) => {
+      const b = wirkungVon.get(fg.id);
+      return b ? { ...fg, status: b.wirkung === "aufloesen" ? "Beendet" : "Problem" } : fg;
+    });
+    await sSet(FAHRGN_KEY, { fahrgemeinschaften: neu });
+    for (const b of betroffen) {
+      const { fg } = b;
+      const grund = b.wirkung === "aufloesen"
+        ? `Schicht storniert — die Fahrt hat kein Ziel mehr (${fg.baustelle}, ${fg.datum})`
+        : `Schicht storniert — ${b.weg.map((p) => p.name).join(", ")} fährt nicht mehr mit; `
+          + `${b.bleiben.map((p) => p.name).join(", ")} muss neu organisiert werden`;
+      await logEreignis({ domaene: "fahrgemeinschaft",
+        aktion: b.wirkung === "aufloesen" ? "storno_aufgeloest" : "storno_zu_pruefen",
+        akteur: akteur || "System", grund, ref: fg.id,
+        vorher: fg.status, nachher: b.wirkung === "aufloesen" ? "Beendet" : "Problem" });
+      // Une FG dissoute n'appelle personne : ses membres ont déjà « Baustelle
+      // storniert ». Celle qui SURVIT en partie, si — quelqu'un doit la reprendre.
+      if (b.wirkung === "pruefen") {
+        await fgProblemRepository.melden({ fgId: fg.id, typ: "sonstiges", text: grund },
+          akteur || "System", { still: true }).catch(() => {});
+        await melde({ id: `fg-storno:${fg.id}`, an: "dispo:einsatzleiter",
+          typ: "fahrgemeinschaft_storno", prioritaet: "wichtig",
+          titel: `Fahrgemeinschaft neu ordnen: ${fg.baustelle} am ${fg.datum}`,
+          text: grund, ziel: { view: "fahrgemeinschaft" } });
+      }
+    }
+    invalidiereAlles();
+    return betroffen.map((b) => ({ id: b.fg.id, wirkung: b.wirkung }));
   },
 
   /** §14 — confronter les FG confirmées d'un jour au plan et au Fuhrpark

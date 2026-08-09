@@ -6,7 +6,7 @@
 //  ÉDITABLE, pièce jointe — actions Annehmen (notiz Pflicht) /
 //  Ablehnen (grund Pflicht).
 // ============================================================
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { euro, clean, tsLabel } from "../../../lib/format.js";
 import { statusInfo, leitstandSortiert, routenPunkte, gegenstandslosIndex } from "../logic.js";
@@ -231,8 +231,7 @@ export default function LeitstandAnfragen({ lt, fahrzeuge, toast, weeks = [] }) 
   const offen = sortiert.filter((a) => a.status === "eingereicht").length;
   const offeneListe = sortiert.filter((a) => a.status === "eingereicht");
   // S-078 : le plan d'AUJOURD'HUI, contre l'instantané figé au dépôt.
-  const entfallen = useMemo(() => gegenstandslosIndex({ anfragen: sortiert, weeks }),
-    [sortiert, weeks]);
+  const entfallen = gegenstandslosIndex({ anfragen: sortiert, weeks });
   // §4.3 — LE TRAITEMENT GROUPÉ : ce qui va ensemble se traite d'un bloc.
   const gruppen = gruppierbar(offeneListe);
   // §4.3 — LA PRÉVISION du mois : coût probable, dépassement, véhicules et

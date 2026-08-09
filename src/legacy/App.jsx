@@ -2058,7 +2058,34 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     Promise.all(maIds.map(id=>notificationsRepository.list({art:"ma",id})
       .then(l=>Promise.all(veralteteSchichtNotifs(l,zielFein).map(nid=>notificationsRepository.zurueckziehen(nid))))))
       .then(()=>queryClient.invalidateQueries({queryKey:["notifications"]}))
-      .catch(e=>console.warn("[plan] veraltete Schicht-Notifs",e));};
+      .catch(e=>console.warn("[plan] veraltete Schicht-Notifs",e));
+    // Test final 10.08 · S-077 — ET LE COVOITURAGE DU JOUR.
+    // Le contrôle `fgAktualitaet` existait, mais son seul déclencheur était
+    // l'ouverture de l'onglet Fahrgemeinschaft sur ce jour précis : entre
+    // l'annulation et cette visite, le conducteur lisait « Baustelle
+    // storniert » dans sa cloche et un covoiturage confirmé sur sa carte.
+    // Le juge est ici, à la porte. Plus personne du groupe sur ce chantier ce
+    // jour-là → la FG est dissoute ; il en reste → « Problem », quelqu'un
+    // doit réorganiser. Best-effort, comme le reste : un échec de cascade ne
+    // mange jamais le changement de statut.
+    try{
+      const dd=dayDate(week.monday,d);
+      if(dd){const datum=isoDay(dd);
+        // `mut()` vient d'écrire, mais la closure tient encore l'ANCIEN plan :
+        // sans cette substitution la journée annulée compterait comme active
+        // et la cascade ne verrait rien. Le nouveau statut est celui qu'on
+        // nous passe — la même valeur qui part aux notifications.
+        const eintraege=[];
+        for(const w2 of (data.weeks||[]))for(const e2 of weekEinsaetze(w2)){
+          const d2=dayDate(w2.monday,e2.tag);
+          if(!d2||isoDay(d2)!==datum||!clean(e2.name))continue;
+          const dieseSchicht=w2.tag===week.tag&&e2.block===bi&&e2.tag===d;
+          eintraege.push({name:e2.name,baustelle:e2.baustelle,
+            status:dieseSchicht?status:(e2.status||"")});}
+        const baustelle=(week.blocks[bi]&&(week.blocks[bi].titles[d]||week.blocks[bi].titles.find(Boolean)))||"";
+        fahrgemeinschaftenRepository.stornoKaskade({datum,baustelle,eintraege},"Einsatzleitung")
+          .catch(e=>console.warn("[plan] FG-Storno-Kaskade",e));}
+    }catch(e){console.warn("[plan] FG-Storno-Kaskade",e);}};
   // A3 : saisie de matériel par l'Einsatzleiter → « Material geplant » au SEUL
   // profil Materialwirtschaft (déclencheur de son travail, Wortlaut 17.07).
   const meldeMaterial=(bi,d)=>{

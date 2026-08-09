@@ -13,5 +13,7 @@ export {
   startpunktVon, umwegKm, ersparnisRechnen, scoreRechnen, fgAnalyse,
   fgAktualitaet, fgWirksam, kraftstoffKonflikte, maFgStatusAm,
   fgStatistik, fgFehler,
+  // S-077 — la cascade d'une Schicht annulée sur les covoiturages du jour.
+  nochGeplantNamen, fgStornoWirkung, stornoBetroffeneFgs, FG_STORNO_WIRKUNG,
 } from "./logic.js";
 export { default as FahrgemeinschaftBereich } from "./components/FahrgemeinschaftBereich.jsx";
