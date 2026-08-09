@@ -1542,6 +1542,76 @@ qui existait déjà dans les cinq langues. Elle est réutilisée.
 
 ---
 
+# S-067 — UNE RADIO CASSÉE REVENAIT AU STOCK COMME SI ELLE MARCHAIT
+
+**Chaîne** — U-008, jusqu'au chiffre. Un article revient hors service : le coût
+doit suivre, et l'objet doit sortir du stock utile.
+
+**SOLL.** Un appareil rendu `defekt` reste physiquement au dépôt — mais il ne
+compte plus comme disponible, le radar de réapprovisionnement en tient compte,
+et on ne peut plus le ressortir sur un chantier.
+
+**IST.** Une radio rendue `defekt`, photographiée, motivée *« Gehäuse gebrochen,
+Antenne ab »* et validée par le gestionnaire remontait dans le stock exactement
+comme un retour intact :
+
+```
+FINALTEST Funkgerät   Gesamt 5   Draußen –   Verfügbar 5   Mindest 3   120,00 €
+LAGERWERT 600,00 €
+```
+
+`Verfügbar 5`, alors qu'il y en avait **4** en état de servir.
+
+**Quatre conséquences, toutes silencieuses.** Le magasin croit avoir cinq
+radios. Le `Nachbestell-Radar` ne se déclenche pas. On peut ressortir l'appareil
+cassé sur le chantier suivant. Et le coût ne suit jamais.
+
+**ERREUR — même famille que le TÜV ce matin.** Le mouvement de retour portait
+son `zustand` depuis toujours ; `artikelStand()` ne le lisait pas. Une règle
+incapable de se déclencher faute de recevoir ce qu'on lui envoyait déjà. C'est
+la sixième fois aujourd'hui.
+
+**DEUXIÈME COUCHE, trouvée en corrigeant la première.** `lagerInventar()`
+recalculait `verfuegbar = bestand − draussen` de son côté, au lieu de lire
+`imLager`. Deux calculs parallèles pour la même notion : ma correction n'aurait
+atteint **ni** le tableau d'inventaire **ni** le radar. Tout passe désormais par
+`artikelStand`, une seule fois. Sans le tour en production, je l'aurais manqué —
+comme le premier `tuev_bis`.
+
+**CE QUE JE TRANCHE**, puisqu'il fallait trancher :
+
+- L'objet **existe encore**. Il est au dépôt, quelqu'un doit décider de le
+  réparer ou de le jeter. Il ne disparaît donc pas de `Gesamt` — il sort du
+  **disponible**, c'est tout.
+- **Strictement `defekt`.** `beschädigt` et `unvollständig` restent disponibles :
+  une caisse éraflée sert encore, et immobiliser du matériel utile sans que
+  personne l'ait demandé serait pire que le mal.
+
+**CORRECTION.** La casse a sa colonne dans l'inventaire — sans elle, `Verfügbar`
+tombe sous `Gesamt` sans que rien ne l'explique, et le magasinier croit à une
+erreur de comptage. Six bancs neufs, dont celui qui compte : le disponible tombe
+sous le minimum, et le radar peut enfin parler.
+
+**MÉTHODE NAVIGATEUR.** Sortie d'une pièce, retour en `defekt` avec photo
+fabriquée dans la page, validation par le gestionnaire, puis lecture aux **trois**
+endroits qui doivent s'accorder. Après correction :
+
+```
+en-têtes : Artikel · Kategorie · Gruppe · Gesamt · Draußen · Defekt · Verfügbar · Mindest …
+ligne    : FINALTEST Funkgerät   5 Stück   –   1   4   3   120,00 €
+scan     : « Sonstiges · 4 im Lager · 0 draußen »       sortie : placeholder « max 4 »
+```
+
+**RESTE À TRANCHER PAR WILFRID.** `LAGERWERT` affiche toujours `600,00 €` —
+c'est `bestand × prix`, et c'est cohérent avec la décision ci-dessus : l'objet
+existe. Mais `wertVerfuegbar` est **déjà calculé** et n'est affiché nulle part.
+Faut-il montrer la valeur *utile* du stock à côté de la valeur *comptable* ?
+C'est une question de gestion, pas un défaut — je ne la tranche pas seul.
+
+**VERDICT — PASS après correction.** Défaut n°20, déployé et revérifié.
+
+---
+
 ## Bilan à ce stade
 
 | Scénario | Verdict | Défauts trouvés | Corrigés |
@@ -1568,10 +1638,11 @@ qui existait déjà dans les cinq langues. Elle est réutilisée.
 | S-058 / S-059 | **PASS** après correction | 2 — absence de preuve muette + placeholder bilingue | 2, déployés et revérifiés |
 | S-061 / S-062 / S-063 | **PASS** | — | 1 constat de vocabulaire à trancher |
 | S-064 / S-065 / S-066 | **PASS** après correction | 2 — deux refus muets, dont un via fenêtre système | 2, déployés et revérifiés |
+| S-067 | **PASS** après correction | 1 — **majeur** : la casse comptait comme disponible | 1, déployé et revérifié |
 | Paie · clôture | **corrigé** sur son point indiscutable | 2 — dont un décalage de date | 2, déployés et revérifiés |
 | Rôles serveur | **corrigé** | 3 listes divergentes + 1 mapping | 2 déployés, 2 migrations à appliquer |
 
-**Dix-neuf défauts en vingt-huit scénarios**, dont un dormant et deux qui neutralisaient
+**Vingt défauts en vingt-neuf scénarios**, dont un dormant et deux qui neutralisaient
 ensemble une règle entière du cahier — l'un à l'affichage, l'autre à la porte qui
 gouverne la paie.
 
