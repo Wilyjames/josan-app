@@ -732,7 +732,15 @@ export function fgAnalyse({
         const dienstFzId = fahrzeugFuerMitarbeiterAm(zuordnungen, p.maId, datum);
         const fz = dienstFzId ? (fahrzeuge || []).find((x) => x.id === dienstFzId) : null;
         if (dienstFzId) {
-          const gesperrt = fz ? fahrzeugEinsatzFehler(fz, { sperre: sperreFn ? sperreFn(fz) : null }) : null;
+          // Test final 09.08 — LE TÜV SE JUGE AU JOUR DU TRAJET, comme le
+          // permis deux lignes plus haut. Sans la date, `sperreFn` demandait
+          // « ce TÜV est-il expiré MAINTENANT ? » : on pouvait donc planifier
+          // demain une voiture dont le TÜV tombe ce soir. Le §9 dit l'inverse
+          // — « avant expiration : possible ; après : impossible » — et
+          // « après » se compte au jour où la voiture roule, pas au jour du clic.
+          const gesperrt = fz
+            ? fahrzeugEinsatzFehler(fz, { sperre: sperreFn ? sperreFn(fz, amTagDatum(datum) || new Date()) : null })
+            : null;
           if (!gesperrt) kandidaten.push({ person: p, art: "dienst", fahrzeugId: dienstFzId,
             kennzeichen: fz ? fz.kennzeichen : null, plaetze: fz ? sitzplaetze(fz) : SITZE_STANDARD.auto,
             verbrauch: fz && +fz.verbrauch > 0 ? +fz.verbrauch : null });
@@ -883,7 +891,11 @@ export function fgAktualitaet(fg, { eintraege = [], fahrzeuge = [], sperreFn = n
   // encore vide (chargement) ne doit pas fabriquer de faux « disparu ».
   if (fg.fahrzeugId && fg.fahrzeugId !== "privat" && Array.isArray(fahrzeuge) && fahrzeuge.length) {
     const fz = fahrzeuge.find((x) => x.id === fg.fahrzeugId);
-    const sperre = fz ? fahrzeugEinsatzFehler(fz, { sperre: sperreFn ? sperreFn(fz) : null }) : "Fahrzeug existiert nicht mehr im Fuhrpark";
+    // Même correction qu'à la règle 7 : le TÜV d'un covoiturage déjà confirmé
+    // se juge au jour où il roule (`fg.datum`), pas au jour où on regarde.
+    const sperre = fz
+      ? fahrzeugEinsatzFehler(fz, { sperre: sperreFn ? sperreFn(fz, amTagDatum(fg.datum) || new Date()) : null })
+      : "Fahrzeug existiert nicht mehr im Fuhrpark";
     if (sperre) probleme.push({ typ: "fahrzeug_problem", text: sperre });
   }
   // §14 « permis expiré » — quand les Führerscheine sont fournis, le

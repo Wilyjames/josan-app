@@ -8,6 +8,7 @@
 //  écarte Bensheim (§6.3/§6.6), et le système EXPLIQUE (règle 24).
 // ============================================================
 import { describe, it, expect } from "vitest";
+import { fahrzeugNutzungssperre } from "../../fuhrpark/logic.js";
 import {
   FG_STATUS, FG_REGELN_STANDARD, fgRegelnMitStandard,
   startpunktVon, umwegKm, ersparnisRechnen, scoreRechnen, fgAnalyse,
@@ -419,5 +420,47 @@ describe("les gardes et les règles réglables", () => {
     expect(fgRegelnMitStandard(null)).toEqual(FG_REGELN_STANDARD);
     expect(fgRegelnMitStandard({ umwegMaxKm: 25 }).umwegMaxKm).toBe(25);
     expect(fgRegelnMitStandard({ umwegMaxKm: 25 }).zeitToleranzMin).toBe(60);
+  });
+});
+
+// ============================================================
+//  Test final 09.08 — LE TÜV SE JUGE AU JOUR DU TRAJET.
+//
+//  Signalé par Wilfrid en essayant d'affecter un véhicule : « il faut
+//  d'abord régler la TÜV ». Le verrou existait, mais il posait la mauvaise
+//  question — `sperreFn(fz)` sans date demande « expiré MAINTENANT ? ».
+//  On pouvait donc planifier pour demain une voiture dont le TÜV tombe ce
+//  soir. Le §9 dit « avant expiration : possible ; après : impossible », et
+//  « après » se compte au jour où la voiture roule, pas au jour du clic.
+//
+//  Le permis, lui, était déjà jugé au bon jour (`fahrbereitAm`) — deux
+//  lignes plus haut dans la même fonction. Le motif existait ; il n'avait
+//  pas été appliqué au véhicule.
+// ============================================================
+describe("le TÜV se juge au jour du trajet, pas au jour où on regarde", () => {
+  const tag = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+
+  it("la règle du Fuhrpark reçoit la DATE DE LA SCHICHT", () => {
+    const recues = [];
+    analyse({ sperreFn: (fz, wann) => { recues.push(wann); return null; } });
+    expect(recues.length, "la règle doit être consultée").toBeGreaterThan(0);
+    for (const w of recues) {
+      expect(w instanceof Date, "une date, pas undefined").toBe(true);
+      expect(tag(w), "celle du trajet — le 10.08 — et pas aujourd'hui").toBe("2026-08-10");
+    }
+  });
+
+  it("une voiture dont le TÜV tombe la VEILLE du trajet est écartée", () => {
+    // La règle réelle du Fuhrpark, pas un mock : expiré au 09.08, trajet le 10.
+    const sperreFn = (fz, wann) => fahrzeugNutzungssperre({ ...fz, tuevBis: "2026-08-09" }, wann);
+    const r = analyse({ sperreFn });
+    expect(r.vorschlaege, "aucune voiture ne peut rouler le 10").toHaveLength(0);
+  });
+
+  it("et celle dont le TÜV court encore le jour du trajet reste proposable", () => {
+    const sperreFn = (fz, wann) => fahrzeugNutzungssperre({ ...fz, tuevBis: "2026-08-10" }, wann);
+    const r = analyse({ sperreFn });
+    expect(r.vorschlaege.length, "le 10 il est encore valable — 0 jour restant, pas expiré")
+      .toBeGreaterThan(0);
   });
 });
