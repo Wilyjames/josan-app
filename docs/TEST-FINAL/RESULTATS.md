@@ -512,6 +512,56 @@ Schichten futures ou non constatées.** Aujourd'hui il l'est.
 
 ---
 
+## S-008 — Planifier quelqu'un dont un document est échu · **BLOCKED**, et la raison est un constat
+
+### Ce que le scénario voulait vérifier
+Un document de prérequis échu rend le Mitarbeiter `planbar = false` ; la
+planification refuse, avec un motif lisible.
+
+### Pourquoi il n'est pas exécutable en l'état — deux mesures
+
+1. **Aucun type de document n'est marqué `PFLICHT`.** Les six types du registre
+   — Psychologische Untersuchung, Prüfung, Bahnarzt-Untersuchung,
+   Aufenthaltstitel, Arbeitserlaubnis, Prüfungsschein — sont tous à « · ».
+   Or l'écran l'écrit lui-même : *« PFLICHT = Voraussetzung : fehlt das Dokument
+   oder ist es abgelaufen/ungeprüft, ist der Mitarbeiter für ALLE Funktionen
+   gesperrt »*. Sans un seul type en PFLICHT, **rien ne peut bloquer personne**.
+2. **Aucun salarié n'a le moindre document enregistré.** La matrice
+   « ALLE MITARBEITER × DOKUMENTTYPEN » est à `—` sur toute sa surface, les 65
+   vrais salariés compris. L'écran affiche donc, en toute logique,
+   « WER IST NICHT PLANBAR (0) ».
+
+### Pourquoi je n'ai pas forcé le passage
+
+Activer un type en `PFLICHT` est le seul moyen de déclencher le mécanisme — et
+c'est un réglage **global** : à la seconde où je le coche, les **65 vrais
+salariés** deviennent « für ALLE Funktionen gesperrt », puisqu'aucun ne possède
+le document. Sur l'application que l'équipe utilise, avec une Einsatzleitung qui
+peut être en train de planifier, ce n'est pas un geste que je pose seul pour les
+besoins d'un test.
+
+### Ce que ce blocage révèle, et qui vaut plus que le scénario
+
+Le mécanisme n'est pas absent du code — il fonctionne, il est testé, l'écran
+« WER IST NICHT PLANBAR » existe et compte juste. Il est **inerte par
+configuration**. Le garde-fou décrit au cahier (document échu → non planifiable,
+alerte J-30/J-7) **ne protège actuellement rien**.
+
+Ce n'est ni `DORMANT` (le chemin utilisateur existe) ni `NOT IMPLEMENTED` (le
+code est là). C'est une troisième espèce, qu'aucun test de module n'aurait vue :
+**implémenté, atteignable, et débranché**.
+
+### Scénario de déblocage — à faire avec Wilfrid, pas sans lui
+
+1. décider quels types sont réellement des prérequis (probablement les deux
+   médicaux) ;
+2. saisir les documents des salariés **avant** de cocher `PFLICHT` — sinon tout
+   le monde bascule d'un coup ;
+3. alors seulement, `S-008` et `S-009` deviennent exécutables, et l'alerte
+   J-30/J-7 prend un sens.
+
+---
+
 ## Bilan à ce stade
 
 | Scénario | Verdict | Défauts trouvés | Corrigés |
@@ -523,6 +573,7 @@ Schichten futures ou non constatées.** Aujourd'hui il l'est.
 | S-005 | **PASS** après correction | 2 — **majeurs** | 2, déployés et revérifiés |
 | S-006 | **PASS** | — | — |
 | S-007 | **PASS** | — | — |
+| S-008 | **BLOCKED** — raison nommée | 1 constat de configuration | — (décision Wilfrid) |
 | S-010 | **PASS** | — | — |
 
 **Quatre défauts en huit scénarios**, dont un dormant et deux qui neutralisaient
