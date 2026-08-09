@@ -2327,6 +2327,17 @@ Object.assign(I18N.fr,{
   "Sicherheit":"Sécurité","Bescheinigung":"Attestation","Wartung":"Entretien",
   "Verfolgung":"Suivi","Tauglichkeit":"Aptitude",
   "Testumgebung · keine echten Daten":"Environnement de test · aucune donnée réelle",
+
+  // jalons de clôture de semaine, restés en allemand sur le tableau de bord
+  "Alle bestätigt":"Tous confirmés","LN komplett":"LN complets","RE komplett":"RE complets",
+  "Abgerechnet":"Facturé","Abschluss":"Clôture","Bilanz":"Bilan",
+  "Plan (Mosaik)":"Planning (mosaïque)","Postfach":"Boîte","Belege":"Reçus",
+  "Nummern im Plan OHNE Projekt":"Numéros du planning SANS projet",
+  "keine Demo-Spuren in den Echtdaten":"aucune trace de démonstration dans les données réelles",
+  "keine Demo-Spuren":"aucune trace de démonstration",
+  "nicht zugeordnet":"non affecté",
+  "Was der Fuhrpark unnötig kostet":"Ce que le parc auto coûte inutilement",
+  "Die Analyse gruppiert nach Startpunkt (aktive Unterkunft vor Wohnadresse), Abfahrtszeit und RICHTUNG (Umweg-Rechnung). Sie schlägt vor und erklärt warum — bestätigt oder abgelehnt wird von Hand, mit Grund.":"L'analyse regroupe par point de départ (le logement actif prime sur l'adresse personnelle), heure de départ et DIRECTION (calcul du détour). Elle propose et explique pourquoi — la validation ou le refus se fait à la main, avec motif.",
 });
 
 const LOCALES={de:"de-DE",fr:"fr-FR",en:"en-GB",tr:"tr-TR",pl:"pl-PL",ro:"ro-RO"};
