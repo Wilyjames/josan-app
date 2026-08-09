@@ -2152,3 +2152,967 @@ profils, générée depuis le code) : aucune entrée de menu n'est inaccessible
 (Administrator) restent volontairement réservés.
 
 **Traçabilité :** `szenario200.06-chefs.test.js` (171, 171b, 171c).
+
+---
+
+## 09.08.2026 — Test final orienté usages réels
+
+**Wortlaut (mot pour mot, non reformulé) :**
+
+> JOSAN COCKPIT — TEST FINAL ORIENTÉ USAGES RÉELS
+>
+> **1. Principe**
+>
+> Le test final doit être exécuté sur l'application normale, avec les véritables interfaces, véritables profils et véritables workflows.
+> Pas de test théorique.
+> Pas de scénario du type :
+> « Vérifier que le module carburant fonctionne. »
+> Chaque scénario doit raconter une situation de travail réelle :
+>
+> ```text
+> Une vraie personne
+> → effectue une vraie action
+> → dans son vrai profil
+> → sur une vraie Baustelle de test
+> → un autre service reçoit le résultat
+> → agit à son tour
+> → le processus continue
+> → jusqu'à sa conséquence finale.
+> ```
+>
+> **2. Priorité du test**
+>
+> Répartition :
+>
+> ```text
+> 80–90 % : usages métier réels
+>
+> 10–20 % :
+> contrôles techniques déclenchés par ces usages
+> ```
+>
+> Exemple :
+> On ne fait pas séparément :
+> « tester la notification LN ».
+> On fait :
+>
+> ```text
+> Sakra termine sa Schicht
+> → dépose son LN
+> → LN-Management reçoit la notification
+> → ouvre précisément le LN
+> → le refuse
+> → Sakra reçoit le motif
+> → corrige
+> → deuxième contrôle
+> → acceptation
+> → Baustellenbox se complète
+> → Rechnung devient possible
+> → Statistik reçoit la recette.
+> ```
+>
+> Et dans ce scénario, on vérifie en même temps :
+>
+> * notification ;
+> * traduction ;
+> * permission ;
+> * deep link ;
+> * stockage ;
+> * historique ;
+> * propagation ;
+> * doublon ;
+> * facturation.
+>
+> **3. Test sur l'application normale**
+>
+> Le test est réalisé dans l'application réellement utilisée.
+> Mais créer des données clairement reconnaissables, par exemple :
+>
+> ```text
+> FINALTEST-BAU-001
+> FINALTEST-PROJEKT-001
+> FINALTEST-MA-01
+> FINALTEST-FZ-01
+> ```
+>
+> Cela permet de tester les vraies interactions sans confondre les objets de test avec l'activité réelle.
+> Après validation, les données de test sont archivées/supprimées selon le comportement normal de l'application.
+> On ne contourne jamais les workflows métier pour préparer le scénario.
+>
+> **4. Format obligatoire de CHAQUE scénario**
+>
+> Chaque scénario doit être extrêmement précis.
+> SCÉNARIO U-001
+> Situation de départ
+>
+> ```text
+> Baustelle:
+> FINALTEST-BAU-001
+>
+> Datum:
+> 10.08.2026
+>
+> Schicht:
+> 20:00–05:00
+>
+> Mitarbeiter:
+> MA-01
+> MA-02
+> MA-03
+>
+> SAKRA:
+> MA-02
+>
+> Fahrzeug:
+> FINALTEST-FZ-01
+> ```
+>
+> Profil 1 — Einsatzleitung
+> Action exacte :
+>
+> 1. ouvrir `Planning semaine`;
+> 2. aller à la semaine du 10.08;
+> 3. ouvrir `FINALTEST-BAU-001`;
+> 4. ajouter MA-01, MA-02 et MA-03;
+> 5. attribuer la fonction SAKRA à MA-02;
+> 6. enregistrer.
+>
+> Résultat immédiatement attendu
+>
+> ```text
+> MA-01 reçoit la mission.
+> MA-02 reçoit la mission avec rôle SAKRA.
+> MA-03 reçoit la mission.
+> Les trois noms sont non confirmés.
+> Le besoin LN existe.
+> ```
+>
+> Vérifications automatiques
+> Sans changer de données :
+>
+> ```text
+> Fahrgemeinschaft analyse l'équipe.
+> Unterkunft vérifie le besoin.
+> Material voit la demande prévue.
+> Lohn ne compte encore aucune heure.
+> ```
+>
+> Profil 2 — Mitarbeiter MA-01
+>
+> 1. ouvrir l'application;
+> 2. ouvrir `Plan`;
+> 3. ouvrir la mission;
+> 4. cliquer `Bestätigen`.
+>
+> Attendu :
+>
+> ```text
+> MA-01 = vert.
+> ```
+>
+> Profil 3 — MA-02
+> Même opération.
+> Profil 4 — MA-03
+> Refuser uniquement cette Schicht.
+> Saisir :
+>
+> ```text
+> Grund:
+> Privater Termin.
+> ```
+>
+> Attendu :
+>
+> ```text
+> MA-03 refusé uniquement le 10.08.
+> Aucune autre mission de MA-03 n'est modifiée.
+> Einsatzleitung est informée.
+> ```
+>
+> Et ainsi de suite jusqu'à la fin complète du workflow.
+>
+> **5. Chaque scénario doit avoir une fin métier**
+>
+> Un scénario ne doit jamais se terminer sur :
+> « la sauvegarde fonctionne ».
+> Il se termine lorsqu'on connaît la conséquence finale.
+> Exemple :
+>
+> ```text
+> Planung
+> → Bestätigung
+> → Fahrzeug
+> → Kraftstoff
+> → Durchführung
+> → LN
+> → Rechnung
+> → Lohn
+> → Statistik
+> ```
+>
+> Un défaut à n'importe quelle étape = scénario échoué.
+>
+> **6. Grand scénario n°1 — Journée normale complète**
+>
+> C'est le scénario de référence.
+> Matin — Einsatzleitung
+> Créer une Baustelle avec :
+>
+> ```text
+> 4 Mitarbeiter
+> 1 Sakra
+> 1 Fahrer
+> 1 Fahrzeug
+> Material
+> Unterkunft pour 2 personnes
+> ```
+>
+> Vérifier tous les besoins générés.
+> Mitarbeiter
+> Les quatre confirment.
+> Unterkunft
+> Deux personnes sont logées.
+> Vérifier que leur point de départ change dans Fahrgemeinschaft. Le concept actuel prévoit bien que le logement actif devienne le point de départ utilisé par le covoiturage.
+> Fahrgemeinschaft
+> Deux personnes viennent de la même Unterkunft.
+> Confirmer la proposition.
+> Attendu :
+>
+> ```text
+> 1 Fahrzeug utilisé
+> passagers informés
+> Kraftstoff individuel réduit
+> économie enregistrée
+> ```
+>
+> Le covoiturage confirmé doit effectivement toucher Parc auto, Collaborateur, Carburant et Statistik.
+> Kraftstoff
+> Le conducteur demande le carburant.
+> Le montant proposé est contrôlé.
+> Le Kraftstoffmanager accorde un montant différent avec motif.
+> Material
+> Sortir le matériel par QR.
+> Schicht
+> Effectuer la mission.
+> Durchführung
+> Marquer :
+>
+> ```text
+> Schicht wie geplant durchgeführt
+> ```
+>
+> Sakra
+> Déposer le LN.
+> LN-Management
+> Accepter.
+> La coche doit être posée uniquement à l'acceptation, jamais au dépôt.
+> Rechnung
+> Rattacher la facture.
+> Lohn
+> Les heures doivent être présentes.
+> Statistik
+> Les coûts et Erlöse doivent être présents sur la bonne Baustelle.
+> PASS
+> Uniquement si toute la chaîne est correcte.
+>
+> **7. Grand scénario n°2 — Modification de dernière minute**
+>
+> Créer une Schicht déjà confirmée.
+> Puis l'Einsatzleiter modifie l'heure :
+>
+> ```text
+> 20:00
+> →
+> 22:00
+> ```
+>
+> Contrôler immédiatement :
+>
+> ```text
+> ancienne confirmation annulée
+> Mitarbeiter repasse rouge
+> nouvelle notification
+> Fahrgemeinschaft recalculée
+> Kraftstoff recalculé
+> Unterkunft toujours cohérente
+> heures non comptées tant que nouvelle confirmation absente
+> ```
+>
+> La confirmation est justement décrite comme versionnée : une modification horaire ou du lieu invalide l'ancienne confirmation.
+> Ensuite faire reconfirmer le Mitarbeiter.
+> Tout doit revenir au vert.
+>
+> **8. Grand scénario n°3 — Krank le matin même**
+>
+> Créer une équipe :
+>
+> ```text
+> 5 Mitarbeiter
+> MA-07 = Fahrer
+> ```
+>
+> Tous confirmés.
+> À 06:00, MA-07 déclare Krank.
+> Attendu immédiatement :
+>
+> ```text
+> Einsatzleitung = kritisch
+> ```
+>
+> Puis contrôler :
+>
+> ```text
+> Schicht incomplète
+> Fahrer manquant
+> Fahrgemeinschaft problématique
+> véhicule sans conducteur
+> Unterkunft éventuellement surdimensionnée
+> Material éventuellement attribué à la mauvaise personne
+> ```
+>
+> Einsatzleitung choisit un remplaçant.
+> Le système doit revenir progressivement à un état cohérent.
+> Le flux Krank → Einsatzleitung → remplacement est déjà un processus explicitement prévu.
+>
+> **9. Grand scénario n°4 — Véhicule bloqué**
+>
+> Planifier une équipe avec un véhicule dont le TÜV expire aujourd'hui.
+> Avant expiration :
+>
+> ```text
+> affectation possible
+> ```
+>
+> Après expiration :
+>
+> ```text
+> affectation impossible
+> ```
+>
+> Tester :
+>
+> * depuis Fuhrpark ;
+> * depuis Planung ;
+> * par QR ;
+> * dans Fahrgemeinschaft.
+>
+> Le contrôle technique expiré est une condition bloquante, et même le QR ne doit pas permettre de contourner le blocage.
+> Ensuite enregistrer le nouveau TÜV.
+> Sans recréer le véhicule :
+>
+> ```text
+> blocage disparaît
+> Fahrgemeinschaft peut le reprendre
+> Einsatzleitung le voit disponible
+> ```
+>
+> **10. Grand scénario n°5 — Covoiturage + carburant**
+>
+> Créer :
+>
+> ```text
+> 4 Mitarbeiter
+> même Baustelle
+> horaires compatibles
+> 2 véhicules
+> ```
+>
+> Fahrgemeinschaft doit proposer un regroupement.
+> Refuser d'abord sans motif.
+> Attendu :
+>
+> ```text
+> impossible
+> ```
+>
+> Puis refuser avec :
+>
+> ```text
+> Grund:
+> un passager doit repartir plus tôt.
+> ```
+>
+> La proposition ne doit plus revenir stupidement dans les mêmes conditions.
+> Ensuite modifier l'horaire du passager.
+> Relancer l'analyse.
+> Une nouvelle proposition cohérente doit apparaître.
+> Le module est explicitement conçu comme un moteur de proposition avec validation manuelle et motif obligatoire.
+>
+> **11. Grand scénario n°6 — Tankbeleg manquant**
+>
+> Accorder :
+>
+> ```text
+> 100 €
+> ```
+>
+> de carburant.
+> Ne déposer aucun justificatif.
+> Faire avancer la date :
+>
+> ```text
+> J+3
+> J+7
+> J+14
+> ```
+>
+> Contrôler précisément :
+>
+> ```text
+> nombre de notifications
+> contenu
+> priorité
+> destinataire
+> pas de transaction dupliquée
+> ```
+>
+> Les relances prévues sont bien 3, 7 et 14 jours.
+> Puis déposer un reçu de :
+>
+> ```text
+> 78 €
+> ```
+>
+> Attendu :
+>
+> ```text
+> 22 € d'écart
+> ```
+>
+> Aucune retenue salariale automatique.
+> Kraftstoffmanager active ensuite la compensation.
+> Seulement à ce moment Lohn doit recevoir la retenue.
+>
+> **12. Grand scénario n°7 — Material réel**
+>
+> Einsatzleitung planifie :
+>
+> ```text
+> 2 Funkgeräte
+> 4 Warnwesten
+> ```
+>
+> Materialmanager prépare.
+> Mitarbeiter scanne la sortie.
+> Contrôler :
+>
+> ```text
+> stock
+> détenteur
+> Baustelle
+> Mitarbeiter
+> Verlauf
+> ```
+>
+> À la fin :
+> le Mitarbeiter déclare un retour sans photo.
+> Attendu :
+>
+> ```text
+> refus
+> ```
+>
+> Ajouter la photo.
+> Le gestionnaire valide.
+> Seulement à la validation :
+>
+> ```text
+> stock remonte
+> compteur Mitarbeiter descend
+> ```
+>
+> C'est exactement la logique décrite pour le stock : la mise à jour intervient à la validation, pas à la simple déclaration.
+>
+> **13. Grand scénario n°8 — Schicht storniert**
+>
+> Créer une Schicht complètement préparée :
+>
+> ```text
+> confirmée
+> Fahrgemeinschaft validée
+> Kraftstoff accepté
+> Material réservé
+> Unterkunft
+> ```
+>
+> Puis la passer en :
+>
+> ```text
+> Storniert
+> ```
+>
+> Contrôler UNE PAR UNE les conséquences :
+> Mitarbeiter
+>
+> ```text
+> mission annulée
+> ```
+>
+> Confirmation
+>
+> ```text
+> sans objet
+> ```
+>
+> Fahrgemeinschaft
+>
+> ```text
+> dissoute / invalide
+> ```
+>
+> Kraftstoff
+>
+> ```text
+> demande ouverte signalée
+> ```
+>
+> La notice Kraftstoff prévoit justement qu'une demande sur mission storniert devient sans objet et nécessite une décision, sans suppression automatique.
+> Material
+>
+> ```text
+> réservation sans objet
+> ```
+>
+> Lohn
+>
+> ```text
+> 0 heures normales
+> ```
+>
+> LN
+>
+> ```text
+> aucun LN attendu
+> ```
+>
+> Projekte
+>
+> ```text
+> aucune Leistung réalisée
+> ```
+>
+> Statistik
+>
+> ```text
+> aucun coût opérationnel fictif
+> ```
+>
+> Mais conserver les coûts réels déjà engagés selon leur véritable nature.
+>
+> **14. Grand scénario n°9 — LN refusé deux fois**
+>
+> SAKRA dépose une photo volontairement illisible.
+> LNmanager refuse :
+>
+> ```text
+> Dokument unleserlich
+> ```
+>
+> Vérifier chez Sakra :
+>
+> ```text
+> motif visible dans sa langue
+> ```
+>
+> Le Sakra redépose volontairement le même fichier.
+> Deuxième refus.
+> Attendu :
+>
+> ```text
+> Teamleiter reçoit UNE escalade.
+> ```
+>
+> La règle du deuxième refus est explicitement prévue.
+> Ensuite déposer une vraie photo.
+> Accepter.
+> Vérifier extinction de toutes les alertes associées.
+>
+> **15. Grand scénario n°10 — LN multi-jours**
+>
+> Créer une Baustelle couvrant :
+>
+> ```text
+> 5 jours travaillés
+> 1 jour storniert
+> 1 Ausfallschicht
+> ```
+>
+> Déposer un LN couvrant la période réelle.
+> Vérifier précisément quelles missions obtiennent la coche.
+> Un LN doit couvrir sa période de prestation, et un jour storniert ne doit pas réclamer de LN.
+>
+> **16. Grand scénario n°11 — Projet / Nachtrag**
+>
+> Créer le projet :
+>
+> ```text
+> FINAL-PROJEKT
+> ```
+>
+> Contrat :
+>
+> ```text
+> SAKRA:
+> 32 Stunden
+>
+> Budget Kunde:
+> 600 €
+> ```
+>
+> Faire réellement exécuter et accepter des LN jusqu'à :
+>
+> ```text
+> 70 Stunden
+> ```
+>
+> Le système doit montrer :
+>
+> ```text
+> 32 h beauftragt
+> 70 h geleistet
+> 38 h Mehrleistung
+> ```
+>
+> Le Projektmanager prépare le Nachtrag.
+> Puis tester :
+>
+> ```text
+> erfasst
+> eingereicht
+> genehmigt
+> abgerechnet
+> ```
+>
+> Avant `genehmigt` :
+>
+> ```text
+> aucune recette acquise
+> ```
+>
+> Après `genehmigt` :
+>
+> ```text
+> cadre contractuel augmenté
+> Statistik reçoit la nouvelle recette
+> LN/Facturation peut la traiter
+> ```
+>
+> **17. Grand scénario n°12 — Faux Nachtrag interdit**
+>
+> Créer une autre Baustelle.
+> Contrat :
+>
+> ```text
+> 100 h
+> ```
+>
+> Réalisé :
+>
+> ```text
+> 80 h
+> ```
+>
+> Donc aucun dépassement contractuel.
+> Mais créer :
+>
+> ```text
+> Unterkunft chère
+> Kraftstoff élevé
+> Fuhrpark trop cher
+> Lohn élevé
+> ```
+>
+> Attendu :
+>
+> ```text
+> Statistik → chantier potentiellement Rot
+>
+> Projekte → KEIN NACHTRAG
+> ```
+>
+> Ce scénario est bloquant.
+>
+> **18. Grand scénario n°13 — Statistik réel**
+>
+> Prendre la Baustelle précédente.
+> Faire réellement venir les coûts depuis :
+>
+> ```text
+> Lohn
+> Kraftstoff
+> Fuhrpark
+> Unterkunft
+> Material
+> Ausbildung
+> ```
+>
+> Ne rien saisir deux fois dans Statistik.
+> Faire afficher :
+>
+> ```text
+> Kostenart
+> Quelle
+> Zuordnung
+> Betrag
+> ```
+>
+> Créer un coût commun Fuhrpark et le pauschaliser.
+> Vérifier mathématiquement :
+>
+> ```text
+> somme des répartitions
+> =
+> coût original
+> ```
+>
+> **19. Grand scénario n°14 — Chantier artificiellement rouge**
+>
+> Créer :
+>
+> ```text
+> coûts = corrects
+> facture = existante
+> ```
+>
+> mais ne pas rattacher la facture.
+> Statistik doit montrer :
+>
+> ```text
+> recette manquante / Zuordnung manquante
+> ```
+>
+> Pas simplement affirmer :
+>
+> ```text
+> chantier réellement déficitaire
+> ```
+>
+> Puis rattacher la facture.
+> Le chantier doit se recalculer sans ressaisie.
+> Ce cas est explicitement décrit dans la notice Statisticien.
+>
+> **20. Grand scénario n°15 — Lohn complet**
+>
+> Créer pour un même Mitarbeiter :
+>
+> ```text
+> Schicht confirmée + réalisée
+> Schicht non confirmée
+> Schicht confirmée non réalisée
+> Ausfallschicht bezahlt
+> Ausfallschicht unbezahlt
+> Bürostunden
+> Nachtstunden
+> Urlaub
+> ```
+>
+> Contrôler une par une les lignes.
+> Puis vérifier le total.
+> Pas seulement le résultat final.
+>
+> **21. Grand scénario n°16 — Correction rétroactive**
+>
+> Après calcul du Lohn :
+> Einsatzleitung corrige la Durchführung d'une Schicht.
+> Attendu :
+>
+> ```text
+> Lohn recalculé
+> Statistik recalculée
+> LN/Projet contrôlés si nécessaire
+> ancienne valeur traçable
+> ```
+>
+> Pas de correction silencieuse.
+>
+> **22. Grand scénario n°17 — Unterkunft inutile**
+>
+> Planifier un chantier long.
+> Loger l'équipe.
+> Puis raccourcir fortement le chantier.
+> Attendu :
+>
+> ```text
+> besoin Unterkunft diminue
+> maison sous-occupée / vide
+> alerte
+> ```
+>
+> Mais :
+>
+> ```text
+> contrat non supprimé
+> coût réel reste visible
+> ```
+>
+> L'Unterkunft suit le planning mais ne libère pas automatiquement une place et la vacance payée doit rester visible.
+>
+> **23. Grand scénario n°18 — Fonction multi-profils**
+>
+> Compte MULTI-01 :
+>
+> ```text
+> Fuhrpark
+> +
+> Kraftstoff
+> ```
+>
+> Passer de l'un à l'autre sans logout.
+> Vérifier :
+>
+> ```text
+> menu
+> droits
+> filtres
+> notifications
+> état de l'écran
+> ```
+>
+> Aucune permission du premier profil ne doit rester artificiellement active dans le second.
+>
+> **24. Grand scénario n°19 — Notification réelle**
+>
+> Prendre une vraie notification produite par le test.
+> Exemple :
+>
+> ```text
+> LN déposé
+> ```
+>
+> Cliquer.
+> Attendu :
+>
+> ```text
+> LN-Management
+> → bon écran
+> → bon LN déjà sélectionné
+> ```
+>
+> Une liste générique constitue un défaut selon le guide général.
+>
+> **25. Grand scénario n°20 — Offline dans la vraie application**
+>
+> Sur le téléphone d'un Mitarbeiter :
+> couper le réseau.
+> Confirmer une Schicht.
+> Vérifier :
+>
+> ```text
+> offline banner
+> action conservée
+> ```
+>
+> Rétablir réseau.
+> Attendu :
+>
+> ```text
+> UNE confirmation synchronisée
+> ```
+>
+> Pas deux.
+> Le fonctionnement offline prévu repose précisément sur une file locale transmise au retour réseau.
+>
+> **26. Principe pour TOUS les autres scénarios**
+>
+> Le test final doit ensuite continuer sur ce même modèle avec des situations quotidiennes très précises :
+>
+> ```text
+> planning normal
+> planning tardif
+> remplacement
+> Krank
+> Urlaub
+> refus
+> Schichttausch
+> Fahrer absent
+> TÜV expiré
+> panne
+> Fahrgemeinschaft
+> Privatfahrzeug
+> Unterkunft
+> Kraftstoff
+> Tankbeleg
+> Belegverlust
+> Material
+> QR
+> retour
+> Ausfallschicht
+> Problem
+> Storniert
+> LN
+> Clarification
+> Facture
+> Nachtrag
+> Lohn
+> Vorschuss
+> Statistik
+> Todo
+> Chat
+> Datencenter
+> Verlauf
+> GF
+> Administration
+> ```
+>
+> Mais toujours comme une histoire métier concrète, jamais comme une checklist technique abstraite.
+>
+> **27. Règle d'erreur pendant chaque usage**
+>
+> À chaque clic poser quatre questions :
+>
+> ```text
+> 1. Est-ce que l'utilisateur peut faire son travail ?
+>
+> 2. Est-ce que le résultat affiché est correct ?
+>
+> 3. Les autres profils voient-ils exactement ce qu'ils doivent voir ?
+>
+> 4. Les modules dépendants ont-ils changé correctement ?
+> ```
+>
+> Puis seulement en cas de problème inspecter :
+>
+> ```text
+> console
+> network
+> backend
+> state
+> permissions
+> ```
+>
+> Le technique sert à expliquer l'erreur d'usage.
+> Il ne remplace pas le test d'usage.
+>
+> **28. Ce que je considère maintenant comme le vrai test final**
+>
+> Le test final doit ressembler à :
+> « Nous allons faire vivre Josan Cockpit pendant plusieurs jours fictifs, avec plusieurs salariés, plusieurs Baustellen, des changements, des erreurs, des annulations, du carburant, des voitures, du matériel, des logements, des LN, des factures, de la paie et des décisions économiques. À chaque étape nous changeons réellement de profil et vérifions ce que l'autre utilisateur reçoit. »
+> C'est ce test-là qui permettra réellement de trouver :
+>
+> ```text
+> une fonction qui ne marche pas
+> une propagation oubliée
+> une règle incomplète
+> une notification fausse
+> un écran qui ne se met pas à jour
+> une action impossible
+> une donnée comptée deux fois
+> un statut mal interprété
+> une permission incorrecte
+> un workflow qui se bloque
+> ```
+>
+> et pas seulement des problèmes techniques artificiels.
+
+**Ce que ce Wortlaut change dans le plan déjà écrit** (`docs/TEST-FINAL/`,
+648 scénarios `TF-xxx` rédigés le 09.08 à 12h) : la matière reste, la **forme
+de l'unité de test change**. Le plan `TF` était découpé **par module** (« Phase H
+— Kraftstoff », « Phase M — Lohn »), c'est-à-dire exactement ce que le §1
+interdit. Le nouveau découpage est **par chaîne de travail** : un scénario `U-xxx`
+part d'une personne et ne se termine qu'à sa conséquence métier, et les contrôles
+techniques `TF-xxx` deviennent les **vérifications embarquées** dans ces chaînes
+— jamais des scénarios autonomes. Le ratio 80–90 / 10–20 du §2 est la règle de
+répartition.
+
+**Nommage :** le préfixe du plan `TF` cède la place à `FINALTEST-…` (§3), qui est
+le Wortlaut.
