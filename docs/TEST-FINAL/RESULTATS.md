@@ -664,6 +664,54 @@ téléphones qu'après plusieurs rechargements.**
 
 ---
 
+## « Unbekannte Rolle » — quatre listes de rôles, écrites à la main, toutes en retard
+
+Signalé par Wilfrid à l'écran pendant que j'ajoutais les profils manquants à son
+compte : *« unbekannte Rolle : Unterkunft, Fahrgemeinschaft »*, et un bouton
+`Speichern` qui ne faisait rien. Son hypothèse — *« le rôle doit être eingestellt
+dans Supabase peut-être »* — était la bonne, et plus large qu'il ne pensait.
+
+### Ce que la console disait
+**Sept HTTP 400.** Le message est écrit mot pour mot dans l'Edge Function :
+`json({ error: "Unbekannte Rolle: " + bad.join(", ") }, 400)`.
+
+### Quatre endroits, tous supposés refléter `DISPO_ALLOW`, tous divergents
+
+| Endroit | Ce qui manquait | État |
+|---|---|---|
+| `KOORD_ROLLEN` (`koordination/logic.js`) | `unterkunft`, `fahrgemeinschaft`, `projektmanager` | **corrigé + déployé** |
+| `ALLOWED` (Edge Function `admin-accounts`) | `unterkunft`, `fahrgemeinschaft` | **corrigé + déployé en production** |
+| Enum `public.rolle` (Postgres) | les trois | **migration écrite** — à appliquer par Wilfrid |
+| Traduction `drole → rolle` | les trois → rendait `null` | **migration écrite** — idem |
+
+Le commentaire au-dessus d'`ALLOWED` raconte **le même oubli** pour
+`projektmanager`, le 06.08. C'est donc la deuxième fois pour cette liste, et la
+quatrième liste trouvée en retard **le même jour**.
+
+### Conséquences, dont une qui ne se voyait pas
+L'écran proposait des rôles que le serveur refusait d'écrire — visible, agaçant.
+Mais aussi : un compte portant l'un de ces profils aurait `rolle = null` côté
+base, donc **aucun droit RLS**. Le refus du serveur était juste ; c'est la base
+qui était en retard sur le métier.
+
+### Résultat
+Le compte de Wilfrid porte désormais les **14 profils**, Einsatzleitung,
+Unterkunft et Fahrgemeinschaft compris. Ce qui débloque la moitié des scénarios
+restants — l'Einsatzleiter est le profil qui en exécute le plus.
+
+### Deux erreurs de ma part, dites plutôt que tues
+1. **J'ai décoché des rôles au lieu d'en cocher.** Mes clics par coordonnées ont
+   dérivé au fil des reflows. **Rien n'a été enregistré** — j'ai annulé avant de
+   sauvegarder, et le compte a retrouvé ses sept rôles intacts. Ensuite : un clic,
+   une vérification, à chaque fois.
+2. **Mon premier déploiement de l'Edge Function est parti sur le STAGING.** Le
+   CLI Supabase y est lié par défaut. Sans dommage — mais la production n'aurait
+   pas été corrigée si je ne l'avais pas vu. Le second est parti explicitement
+   avec `--project-ref`. **À retenir : `supabase functions deploy` sans
+   `--project-ref` ne vise PAS la production.**
+
+---
+
 ## Bilan à ce stade
 
 | Scénario | Verdict | Défauts trouvés | Corrigés |
@@ -679,8 +727,9 @@ téléphones qu'après plusieurs rechargements.**
 | S-010 | **PASS** | — | — |
 | S-140 (partiel) | **PASS** sur 2 profils | — | — |
 | Paie · clôture | **corrigé** sur son point indiscutable | 2 — dont un décalage de date | 2, déployés et revérifiés |
+| Rôles serveur | **corrigé** | 3 listes divergentes + 1 mapping | 2 déployés, 2 migrations à appliquer |
 
-**Six défauts en dix scénarios**, dont un dormant et deux qui neutralisaient
+**Neuf défauts en dix scénarios**, dont un dormant et deux qui neutralisaient
 ensemble une règle entière du cahier — l'un à l'affichage, l'autre à la porte qui
 gouverne la paie.
 
