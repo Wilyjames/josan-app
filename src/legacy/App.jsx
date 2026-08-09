@@ -42,7 +42,7 @@ import { NotificationBell, PushOptIn } from "../modules/notifications/index.js";
 import { notificationsRepository, seedeDemoNotifications } from "../modules/notifications/repository.js";
 import { stornoNotifikationen, materialGeplantNotif, istStornoStatus, schichtZuweisungNotif, schichtAenderungNotif, baustelleGeloeschtNotif } from "../modules/notifications/ereignisse.js";
 import { sicheresZiel } from "../modules/notifications/logic.js";
-import { useBestaetigung, useUnbestaetigt, SchichtBestaetigung, GanzeWocheLeiste, UnbestaetigtBoard, seedeDemoBestaetigung, bestaetigungRepository, sKey as bstKey, schnappschuss as bstSchnappschuss, alleSchichtenVon as bstAlleSchichten, selbstAntwortErlaubt } from "../modules/bestaetigung/index.js";
+import { useBestaetigung, useUnbestaetigt, SchichtBestaetigung, GanzeWocheLeiste, UnbestaetigtBoard, seedeDemoBestaetigung, bestaetigungRepository, sKey as bstKey, schnappschuss as bstSchnappschuss, alleSchichtenVon as bstAlleSchichten, selbstAntwortErlaubt, wochenBilanz } from "../modules/bestaetigung/index.js";
 import { rueckRepository } from "../modules/bestaetigung/repository.js";
 import { MitAutoRecap, useLeitstand, useLeitstandBadge, seedeDemoKraftstoff, wocheDynamisch, besondereFahrten, schichtTag, FUELREQ_KEY, kraftstoffProBaustelle, baustellenkaesten, pauschalKraftstoff, fuelPrognose, KraftstoffWaechter, belegFehlt } from "../modules/kraftstoff/index.js";
 // n°110 : le gros Warnung du Mitarbeiters — SES LN manquants (Sakra/BÜP).
@@ -1410,7 +1410,10 @@ function Dispo(props){
 }
 
 // ---------- COCKPIT ----------
-function Cockpit({data,antraege,conf,msgs,goto,qualis,drole,waState,fin,fuelwk,abschluss,setAbschluss,ist,setIst,anwesen,verf,rechnreg}){
+// `conf` (l'ancien magasin « semaine entière ») a quitté la signature le
+// 08.08 : le Cockpit lit désormais le tri-état par vacation, comme l'écran
+// Bestätigungen. Le prop reste passé par le spread, simplement plus lu.
+function Cockpit({data,antraege,msgs,goto,qualis,drole,waState,fin,fuelwk,abschluss,setAbschluss,ist,setIst,anwesen,verf,rechnreg}){
   const now=today0();
   const twi=weekIndexForDate(data,now);
   const week=twi>=0?data.weeks[twi]:null;
@@ -1432,7 +1435,26 @@ function Cockpit({data,antraege,conf,msgs,goto,qualis,drole,waState,fin,fuelwk,a
         return G.valid.filter(e=>e.wi===i).reduce((s,e)=>s+(G.erloes[e.id]||0)-(G.lohnBy[e.id]||0)-(G.fuelBy[e.id]||0),0);});}
     return{wks,hs,gw};},[data,fin,fuelwk,rechnreg,ist]);
   const withE=[...new Set(E.map(e=>e.name))];
-  const confN=week?withE.filter(n=>conf[`${week.tag}_${n}`]).length:0;
+  // ============================================================
+  //  SCÉNARIO S003/S011 (campagne 150, 08.08) — LE COCKPIT COMPTAIT SUR
+  //  L'ANCIEN MAGASIN.
+  //
+  //  Il lisait `conf[tag_nom]` — `state:conf`, la confirmation « semaine
+  //  entière » d'avant. Les confirmations vivent depuis longtemps dans
+  //  `state:conf2`, par vacation et en trois états. Ce composant n'a jamais
+  //  reçu la nouvelle source : il ne l'a même pas en props.
+  //
+  //  Mesuré sur le staging : six vacations confirmées sur sept, une seule
+  //  ouverte (Carla). L'écran Bestätigungen disait « (1) », le badge du menu
+  //  « 1 », et le Cockpit de la Geschäftsführung « 0/5 bestätigt · 5
+  //  unbestätigt ». Le tableau de bord de la direction annonçait zéro pour
+  //  cent alors que l'équipe avait répondu.
+  //
+  //  On demande désormais à la MÊME source que l'écran qui fait autorité.
+  // ============================================================
+  const bestC=useBestaetigung(week);
+  const bilC=useMemo(()=>wochenBilanz(week,bestC.statusMap),[week,bestC.statusMap]);
+  const confN=bilC.gruen, confGesamt=bilC.gesamt;
   const openA=antraege.filter(a=>a.status==="eingereicht");
   const unread=msgs.filter(m=>m.from==="ma"&&!m.rd).length;
   const warns=[];
@@ -1440,7 +1462,31 @@ function Cockpit({data,antraege,conf,msgs,goto,qualis,drole,waState,fin,fuelwk,a
     E.forEach(e=>{const a=isAbsent(abs,e.name,dayDate(week.monday,e.tag));
       if(a)warns.push({t:`${e.name} ist am ${tt(DAYS[e.tag])} ${a==="Krank"?"krankgemeldet":"abwesend ("+a+")"} — aber eingeplant (${e.baustelle})`,c:C.red});});
     blockDays(week).filter(b=>b.kritisch).forEach(b=>warns.push({t:`Kritisch: ${b.name} (${tt(DAYS[b.tag])})`,c:C.red}));
-    S.pend.forEach(b=>warns.push({t:`Ausfall OHNE Entscheidung (bezahlt/unbezahlt): ${b.name} (${tt(DAYS[b.tag])}) — zählt bis dahin nirgends`,c:C.red}));}
+    S.pend.forEach(b=>warns.push({t:`Ausfall OHNE Entscheidung (bezahlt/unbezahlt): ${b.name} (${tt(DAYS[b.tag])}) — zählt bis dahin nirgends`,c:C.red}));
+    // ============================================================
+    //  SCÉNARIOS S006/S007 (campagne 150, 08.08) — LE TEMPS DE TRAVAIL NE
+    //  REMONTAIT PAS.
+    //
+    //  `arbzgMap` calcule depuis longtemps les deux infractions de l'ArbZG :
+    //  plus de 10 h sur une journée (§3) et moins de 11 h de repos entre
+    //  deux vacations (§5). Trois endroits la lisent — mais AUCUN ne la
+    //  nomme ici : sur le Kasten elle ne produit qu'un ⚠ muet (« Hinweis:
+    //  Zertifikat / Arbeitszeit prüfen »), et le détail n'apparaît qu'une
+    //  fois le Kasten OUVERT.
+    //
+    //  Mesuré sur le staging : Dora finit samedi 22:00 et reprend dimanche
+    //  06:00 — huit heures de repos. Emil enchaîne treize heures. Le Cockpit
+    //  annonçait « 1 Warnung », et c'était la double affectation. Les deux
+    //  infractions au code du travail n'étaient nulle part.
+    //
+    //  Un planificateur qui n'ouvre pas le Kasten ne les voit jamais. Elles
+    //  rejoignent donc la liste des conflits du jour, nommées.
+    // ============================================================
+    {const az=arbzgMap(week);
+     for(const [cle,motifs] of Object.entries(az)){
+       const i=cle.lastIndexOf("|");if(i<0)continue;
+       const nm=cle.slice(0,i),d=+cle.slice(i+1);
+       for(const m of motifs)warns.push({t:`Arbeitszeit: ${nm} am ${tt(DAYS[d])} — ${m===">10h"?tt("mehr als 10 Stunden an einem Tag"):tt("weniger als 11 Stunden Ruhe zur vorherigen Schicht")}`,c:C.red});}}}
   (qualis||[]).forEach(qq=>{if(!qq.ablauf)return;const dl=Math.floor((revDate(qq.ablauf)-today0())/86400000);
     if(dl<30){const nm=data.stammdaten.mitarbeiter.find(m=>m.id===qq.maId)?.name||"?";
       warns.push({t:dl<0?`Nachweis ABGELAUFEN: ${qq.name} — ${nm}`:`Nachweis läuft in ${dl} Tagen ab: ${qq.name} — ${nm}`,c:dl<0?C.red:C.amber});}});
@@ -1461,7 +1507,7 @@ function Cockpit({data,antraege,conf,msgs,goto,qualis,drole,waState,fin,fuelwk,a
     <div className="cock-head">
       <div><div className="cock-date">{now.toLocaleDateString(activeLocale(),{weekday:"long",day:"2-digit",month:"long",year:"numeric"})}</div>
         <div className="cock-sub">{week?weekLabel(week):tt("Keine Woche für heute angelegt")}</div></div>
-      {week&&<Ring pct={withE.length?confN/withE.length:0} label={`${confN}/${withE.length} bestätigt`}/>}
+      {week&&<Ring pct={confGesamt?confN/confGesamt:0} label={`${confN}/${confGesamt} bestätigt`}/>}
     </div>
     <div className="kpis big">
       <Kpi l="Einsätze heute" v={heute.length} c={C.prim} ic={I.clock}/>
@@ -1469,7 +1515,7 @@ function Cockpit({data,antraege,conf,msgs,goto,qualis,drole,waState,fin,fuelwk,a
       <Kpi l="Netto-h Woche" v={S?fmtH(S.net):"0:00"} c={C.prim}/>
       <Kpi l="Offene Anträge" v={openA.length} c={openA.length?C.amber:C.slate} ic={I.inbox}/>
       <Kpi l="Neue Mitteilungen" v={unread} c={unread?C.amber:C.slate} ic={I.mail}/>
-      <Kpi l="Unbestätigt" v={week?withE.length-confN:0} c={(week&&withE.length-confN)?C.amber:C.slate}/>
+      <Kpi l="Unbestätigt" v={week?confGesamt-confN:0} c={(week&&confGesamt-confN)?C.amber:C.slate}/>
       <Kpi l="Kritisch" v={S?S.kritisch:0} c={S&&S.kritisch?C.red:C.slate} ic={I.alert}/>
       <Kpi l="Warnungen" v={uw.length} c={uw.length?C.red:C.green}/>
     </div>
