@@ -806,6 +806,30 @@ avec motif) et `S-038` (le logement qui devient point de départ) s'enchaînent.
 
 ---
 
+## Univers complété — adresses et véhicules
+
+| Objet | Valeur | Sert à |
+|---|---|---|
+| `FINALTEST-MA-01` · adresse | Bahnhofstraße 1, 66111 Saarbrücken | point de départ Fahrgemeinschaft |
+| `FINALTEST-MA-04` · adresse | Bahnhofstraße 20, 66111 Saarbrücken | idem — voisin, donc regroupable |
+| `FINALTEST-FZ-01` | TÜV **31.12.27**, `VERFÜGBAR` | le véhicule sain |
+| `FINALTEST-FZ-02` | TÜV **09.08.26 · 0 TAGE**, `VERFÜGBAR` | `S-021`/`S-022` : affectable aujourd'hui, à refuser demain |
+
+Le parc contient **44** véhicules, dont 42 réels auxquels je n'ai pas touché.
+
+**À noter dès la création** : l'app affiche `TÜV 09.08.26 · 0 TAGE` — elle
+calcule et montre le compte à rebours sans qu'on le demande. La règle est
+écrite sous la liste : *« TÜV-Ampel: grün > 30 Tage · orange ≤ 30 · rot ≤ 7 oder
+abgelaufen »*. `S-021` et `S-022` mesureront ce que ce compteur **empêche**, pas
+seulement ce qu'il affiche.
+
+**Piège d'outillage résolu :** `form_input` fonctionne sur les champs texte,
+nombre, date et `select` — mais **pas** sur les cases à cocher contrôlées par
+React, qui reviennent aussitôt à leur état. Pour celles-là, clic réel uniquement,
+une par une, vérifiée à chaque fois.
+
+---
+
 ## Bilan à ce stade
 
 | Scénario | Verdict | Défauts trouvés | Corrigés |
