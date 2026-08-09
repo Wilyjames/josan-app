@@ -3116,3 +3116,57 @@ répartition.
 
 **Nommage :** le préfixe du plan `TF` cède la place à `FINALTEST-…` (§3), qui est
 le Wortlaut.
+
+---
+
+## 09.08.2026 (suite) — 150 scénarios du quotidien, sur la plateforme de test
+
+**Wortlaut (mot pour mot, non reformulé) — deux messages successifs :**
+
+> mais ajoute un woche
+
+> recommence a zero et ajoute un woche correspondant aux test que tu veux faire
+> ya il encore des fonction dormantes? creer 150 scenario de la vie de tout les
+> jours detailler qui teste l app et fait intervenir le maxi de profil
+> possible..teste les scenario 1 a 1 dans la plateforme de test surtout pour
+> voir  les erreurs, fonction ou plateforme non implementer( visible dans le
+> code mais inexistant sur l app ou completement inexistant dans le code) . je
+> veux voir le scenario .. le soll , le ist , l erreur et la correctuion et
+> comment tu teste sur le browser les scenario doivent etre precis par raport a
+> tout ce que tu veux tester
+
+> et ensuite tu suis le plan de test JOSAN COCKPIT — TEST FINAL ORIENTÉ USAGES
+> RÉELS tu dois connecter les 150 scenario a cela
+
+**Ce que ce Wortlaut décide, et qui change ce qui précède :**
+
+1. **La plateforme ne change PAS.** J'avais lu « dans la plateforme de test »
+   comme le staging (`josan-app-staging.josan-cockpit.workers.dev`) et j'avais
+   tort. Wilfrid a tranché sur-le-champ :
+
+   > le test ne ce fait po sure le stagging
+
+   « La plateforme de test », c'est **l'application normale peuplée de données
+   de test** — exactement le §3 : *« Le test est réalisé dans l'application
+   réellement utilisée. Mais créer des données clairement reconnaissables »*,
+   `FINALTEST-…`. Le staging n'a jamais été dans le cahier ; le 09.08 au matin
+   disait déjà « pas sur le staging », et rien depuis ne l'a renversé.
+   Conséquence à ne pas perdre de vue : **« recommence à zéro » est un geste
+   sur la vraie app** — il se fait par les chemins normaux, pas par un
+   Werksreset décidé de mon côté.
+2. **Le format de restitution est fixé** : pour chaque scénario, **le scénario ·
+   le SOLL · l'IST · l'erreur · la correction · comment je teste au navigateur**.
+   Rien de moins, et pas de verdict sans mesure.
+3. **La cible du test est nommée** — et ce n'est pas « ça marche » : ce sont
+   *les erreurs*, et les **fonctions non implémentées**, en deux espèces qu'il
+   distingue lui-même :
+   - **visible dans le code mais inexistant sur l'app** — c'est le verdict
+     `DORMANT` du plan ;
+   - **complètement inexistant dans le code** — c'est `NOT IMPLEMENTED`.
+4. **150 scénarios du quotidien**, avec le **maximum de profils** possible, et
+   **connectés au plan** `TEST FINAL ORIENTÉ USAGES RÉELS` : ils ne sont pas un
+   exercice à côté, ils sont la suite exigée par le §26 (« continuer sur ce
+   même modèle avec des situations quotidiennes très précises »). Chaque
+   scénario porte donc la chaîne `U-xxx` dont il descend.
+5. **Une question directe, à laquelle je dois répondre** : « ya-t-il encore des
+   fonctions dormantes ? »

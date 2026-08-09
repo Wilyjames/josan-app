@@ -1,0 +1,258 @@
+# RÉSULTATS D'EXÉCUTION — un scénario par entrée
+
+Format imposé (Wortlaut 09.08) : **scénario · SOLL · IST · erreur · correction ·
+méthode navigateur**. Plateforme : **production** `josan-cockpit.de`, objets
+`FINALTEST-…`. Aucun scénario n'est quitté sur un défaut connu.
+
+⚠ **L'app contient environ 65 vrais salariés.** Rien de ce test ne les touche :
+tout objet créé porte le préfixe `FINALTEST-`.
+
+---
+
+## Univers monté (préalable, par les écrans normaux — §3)
+
+| Objet | Créé par | Vérifié |
+|---|---|---|
+| Semaine **KW 33** (10.08–16.08.2026) | `Wochenplan` → *Woche anlegen*, date 10.08.2026 | l'en-tête affiche `KW 33 · 10.08-16.08.26` |
+| `FINALTEST-MA-01/02/03` | `Stammdaten` → *+ Mitarbeiter*, puis renommage | **présents après rechargement** — persistance réelle, pas un champ à l'écran |
+| `FINALTEST-BAU-001` | `Wochenplan` → tuile *+ BAUSTELLE* du lundi 10.08 | idem |
+
+Le 10.08.2026 est bien un **lundi** (vérifié avant saisie) — la semaine
+commence donc le jour de la Schicht de `U-001`.
+
+---
+
+## S-001 — L'Einsatzleitung planifie la nuit du 10.08 · chaîne `U-001` · **PASS**
+
+### Scénario
+
+L'Einsatzleitung ouvre le Wochenplan de la semaine du 10.08, crée
+`FINALTEST-BAU-001` sur le lundi, pose l'horaire **20:00–05:00**, y met
+`FINALTEST-MA-01`, `-MA-02`, `-MA-03`, et attribue la fonction **Sakra** à
+MA-02.
+
+### SOLL
+
+| # | Attendu | Origine |
+|---|---|---|
+| 1 | Les trois reçoivent la mission | §4 du cahier |
+| 2 | MA-02 la reçoit **avec le rôle Sakra** | §4 |
+| 3 | Les trois noms sont **non confirmés** | §4 |
+| 4 | **Le besoin LN existe** | §4 |
+| 5 | Lohn ne compte **aucune** heure | §4, « Vérifications automatiques » |
+| 6 | Heures nettes justes pour 20:00–05:00 | règle de pause paramétrée |
+| 7 | Niveau de relance = `prioritaer` entre 24 h et 48 h du départ | `versionierung.js:95` |
+
+### IST — mesuré
+
+| # | Mesuré | Verdict |
+|---|---|---|
+| 1 | Trois lignes d'équipe portent les trois noms | ✅ |
+| 2 | Le select de MA-02 vaut `150 SA` — `isSakraFn` reconnaît les codes **150** et **175** (`lohn.js:102`) — et la puce **⭐** apparaît | ✅ |
+| 3 | En-tête du Wochenplan : **`0/3 bestätigt`**. Chaque nom porte la classe `bst-nm-rot` et l'infobulle **« nicht bestätigt »** | ✅ |
+| 4 | Badge du menu : **`Leistungsnachweise 1`** | ✅ |
+| 5 | En-tête : **`0:00 h`** confirmées ; `Durchführung` sans compteur | ✅ |
+| 6 | **`Σ 8:15 H/W`** par personne et **`24:45 h geplant`** au total. 20:00→05:00 = 9 h brutes − 45 min de pause (règle « ab 9h→45 ») = **8 h 15**, ×3 = **24 h 45** | ✅ |
+| 7 | Board `Bestätigungen` : **« NOCH 31 H BIS ZUM START »** sur les trois. 31 h ∈ ]24 ; 48] → `prioritaer`, dont le texte est exactement `noch ${h} h bis zum Start` | ✅ |
+
+### Erreur
+
+**Aucune.** Les sept niveaux sont tenus.
+
+### Deux fausses pistes écartées — elles auraient fait deux faux rapports
+
+1. **Le nom en rouge.** Il pouvait signifier « nicht planbar » (salarié neuf,
+   sans permis ni certificat) — ce qui aurait été un tout autre scénario.
+   Vérifié à la source : `class="bst-nm-rot"`, `title="nicht bestätigt"`.
+   C'est le SOLL n° 3, pas un blocage.
+2. **`relanceStufe` semblait dormante.** Le board affiche « Stufe 1 », qui vient
+   d'une **autre** échelle (`stufeFuer`, `rueck.js:33` — le nombre de relances
+   envoyées). J'ai failli conclure que l'échelle du §3.4 n'était pas branchée.
+   Elle l'est : `UnbestaetigtBoard.jsx:223` appelle `relanceStufe` et rend son
+   texte — « NOCH 31 H BIS ZUM START » **est** le libellé du niveau `prioritaer`.
+   Les deux échelles cohabitent volontairement : l'une compte les rappels,
+   l'autre lit le temps restant.
+
+### Correction
+
+Sans objet — rien à corriger.
+
+**Reste ouvert, sans gravité :** `RELANCE_WORT` (« Erinnerung », « dringende
+Erinnerung », « Einsatzleiter alarmieren »…) est calculé et **jamais affiché** :
+l'écran ne montre que `rel.text` et la couleur du niveau. La distinction reste
+lisible — chaque niveau a un texte différent — donc ce n'est pas un défaut
+d'usage, seulement un libellé court inutilisé. Noté, pas corrigé.
+
+### Méthode navigateur
+
+1. `Wochenplan` → *+ Woche* → champ date = `2026-08-10` → *Woche anlegen*.
+2. Tuile *+ BAUSTELLE* du **lundi 10** → champ `Baustellen-Name` = `FINALTEST-BAU-001`.
+3. Champ horaire du lundi : triple-clic pour tout sélectionner, saisie `20:00-05:00`.
+4. *+ Mitarbeiter* ×3, chaque champ `Name …` rempli au clavier.
+5. Fonction de la 2ᵉ ligne portée à `150 SA` par le sélecteur.
+6. *Zuklappen*, puis **rechargement complet de la page** — c'est le rechargement
+   qui distingue « saisi » de « enregistré ».
+7. Lectures : en-tête du Wochenplan (`0/3 bestätigt · 0:00 h`, `24:45 h geplant`),
+   badges du menu (`Bestätigungen 3`, `Leistungsnachweise 1`), board
+   `Bestätigungen` (chip du temps restant), et inspection des classes/infobulles
+   des champs de nom.
+
+**Précaution d'outillage :** les coordonnées de clic sont en espace *capture*
+(800 px), pas en espace navigateur (651 px ici) ; toute position passe par la
+conversion `cap = viewport × 800/innerWidth`. Un clic mal converti est tombé une
+fois dans le champ « nom » d'un vrai salarié — **rien n'y a été saisi**, vérifié
+après coup.
+
+---
+
+## S-003 — Un refus **sans** motif · chaîne `U-001` · **PASS**
+
+### Scénario
+`FINALTEST-MA-03` ouvre sa mission du 10.08 et tente de la refuser sans rien écrire.
+
+### SOLL
+Impossible — règle posée le 09.08 : un refus place aussitôt la relance au niveau
+`ersatz`, l'Einsatzleitung doit remplacer et sans motif elle ne sait pas quoi
+chercher. « Noch unsicher » doit rester ouvert : c'est la sortie de celui qui hésite.
+
+### IST
+Champ **`Grund (Pflicht)`** ; bouton « ✕ Ablehnen » **grisé** ; phrase sous le
+bouton : *« Ohne Grund kann die Einsatzleitung keinen passenden Ersatz suchen.
+Unsicher? → „Noch unsicher". »* ; « ⏳ Noch unsicher » **actif**. Clic sur le
+bouton grisé : **aucun effet**, la Schicht reste `· offen`. Dès la saisie du
+motif, le bouton s'active et la phrase disparaît.
+
+### Erreur / Correction
+Aucune — la correction du matin (`ablehnungGrundFehler`) est en service.
+
+---
+
+## S-002 — Deux confirmations et un refus motivé · chaîne `U-001` · **PASS après deux corrections**
+
+### Scénario
+MA-01 confirme. MA-02 (Sakra) confirme. MA-03 refuse la seule Schicht du 10.08
+avec le motif `Privater Termin.`
+
+### IST côté Mitarbeiter
+| Mesure | Résultat |
+|---|---|
+| MA-01 | `✓ bestätigt` · compteur **`0:00 h` → `8:15 h`** · bandeau « ✓ Plan bestätigt · danke » |
+| MA-02 | voit **« ⭐ Du bist Sakra dieser Schicht (150 SA) »** — le Sakra sait qu'il l'est ; ligne **`LN: fehlt · hochladen`** présente chez lui seul ; puis `✓ bestätigt`, `8:15 h` |
+| MA-03 | `✕ abgelehnt` avec le motif *„Privater Termin."* affiché ; barre : **« ✕ 1 abgelehnt — Einsatzleitung ist informiert »** |
+
+### DÉFAUT 1 — la barre du bas niait la mission affichée au-dessus · **corrigé**
+
+**IST initial :** chez MA-02 non confirmé, la barre du bas affichait
+**« Diese Woche keine Einsätze »** — alors que sa mission était à l'écran,
+juste au-dessus, en attente de sa réponse.
+
+**Cause :** une Schicht pas encore confirmée porte `zaehlt:false` — c'est la
+porte de confirmation (`woche.js:215`), pas une absence. La barre
+(`App.jsx:6207`) ne testait que `zaehlt`. Partout ailleurs dans `woche.js`
+l'idiome est `zaehlt || unbestaetigt` (l. 232, 279, 295, 319), et
+`SchichtBestaetigung.jsx:25` avait **déjà** été corrigé pour ce même piège.
+
+**Ce que ça coûtait, pire que l'affichage :** la branche suivante est le bouton
+**« Wochenplan bestätigen (n) »**. En sortant sur « keine Einsätze » dès que rien
+n'était confirmé, la barre escamotait ce bouton *précisément* dans le seul état
+où il sert. La confirmation groupée était injoignable pour qui n'avait encore
+rien confirmé.
+
+**Correction :** `if(!eins.some(e=>e.wirk.zaehlt||e.unbestaetigt))`.
+**Banc :** « une semaine dont la seule Schicht est non confirmée n'est pas une
+semaine vide » (`tor.test.js`).
+**Vérifié en production :** la barre de MA-03 affiche **« Wochenplan bestätigen (1) »**.
+
+### DÉFAUT 2 — le refus disparaissait du seul écran fait pour le voir · **corrigé**
+
+**IST initial :** après le refus de MA-03, le board de l'Einsatzleitung affichait
+**« WER HAT NICHT BESTÄTIGT (0) — ✓ Alle eingeplanten Mitarbeiter haben ihre
+Woche bestätigt. »** Deux écrans se contredisaient : celui du salarié disait
+« Einsatzleitung ist informiert », celui de l'Einsatzleitung disait que tout le
+monde avait confirmé.
+
+**Cause :** `unbestaetigteZeilen` (`rueck.js:57`) écartait toute personne sans
+`offen/pendeln/geaendert` — commentaire : « refus = réponse définitive ». Or un
+refus est le cas **le plus urgent** du board : `relanceStufe` le place d'emblée
+au niveau `ersatz`.
+
+**Et c'était une fonction DORMANTE**, au sens exact du cahier : la puce
+« n abgelehnt » (`UnbestaetigtBoard:198`) et la proposition de remplaçants
+(branche `abgelehnt` de `relanceStufe`) sont écrites et testées — et **aucun
+chemin utilisateur ne les atteignait**, la ligne qui les porte n'entrant jamais
+dans la liste.
+
+**Correction :** `if (!wartend && !z.abgelehnt.length) continue;` — plus le
+garde-fou qui va avec : la relance ne vise que ceux dont on attend encore une
+réponse (compteur « Alle erinnern », envoi groupé, lien WhatsApp de la ligne).
+Sans lui, MA-03 aurait reçu *« bestätige deinen Wochenplan (0 offen) »* avec une
+liste vide — lui répondre qu'on ne l'a pas lu. Un refus ne se relance pas, il se
+remplace (`versionierung.js:80`).
+
+**Banc :** le test affirmait l'ancien comportement (`not.toContain("Mesut
+Akbas")`) ; il affirme le bon, avec la raison écrite à côté.
+
+**Vérifié en production :**
+> WER HAT NICHT BESTÄTIGT (1) · FINALTEST-MA-03 · **1 abgelehnt** ·
+> **ABGELEHNT — ERSATZ NÖTIG · VERFÜGBAR: …**
+
+et plus de bouton de relance WhatsApp sur cette ligne.
+
+### Méthode navigateur
+Menu → groupe **Mitarbeiter-Ansicht** → le salarié (aucun mot de passe : la
+Disposition entre dans la vue de chacun ; « Abmelden » y fait `setViewAsMa(null)`,
+donc retour à la Disposition, pas déconnexion — vérifié dans le code avant de
+cliquer, la session étant irrécupérable sans mot de passe). Onboarding écarté par
+« Später einrichten ». Chaque état lu à l'écran **et** relu après rechargement.
+
+**Piège d'outillage rencontré deux fois :** une lecture JS juste après un clic
+peut précéder le rendu React et faire croire à un échec. Les deux fois, la
+capture d'écran montrait l'inverse. Toute mesure passe par une capture, pas par
+une lecture immédiate du DOM.
+
+---
+
+## S-002 (suite) — « Aucune autre mission de MA-03 n'est modifiée » · **PASS**
+
+Cette clause du §4 n'était pas **vérifiable** avec une seule mission : il fallait
+une deuxième. `FINALTEST-MA-03` a donc reçu le mardi 11.08 sur la même Baustelle
+(07:00–15:00), par l'onglet `Di` de l'éditeur.
+
+| Mesure | Résultat |
+|---|---|
+| Lundi 10.08, après confirmation du mardi | **`✕ abgelehnt`**, motif *„Privater Termin."* — **intact** |
+| Mardi 11.08 | `✓ bestätigt` |
+| Compteur MA-03 | **`2 Einsätze · 7:30 h`** — seul le mardi confirmé compte (8 h − 30 min de pause) ; le lundi refusé pèse **0** |
+| Total semaine | `32:15 h geplant` = 24:45 (lundi ×3) + 7:30 (mardi) |
+| En-tête | `2/3 bestätigt · 16:30 h` |
+
+L'indépendance vaut **dans les deux sens** : refuser lundi n'a pas touché mardi,
+et confirmer mardi n'a pas ressuscité lundi.
+
+**Le board dans le cas mixte**, qui valide les deux corrections ensemble :
+MA-03 y porte **« 1 offen »** *et* **« 1 abgelehnt »**, l'escalade `ersatz`
+reste affichée, la relance groupée compte **(1)** — le seul en attente — et le
+bouton WhatsApp est revenu sur la ligne, puisqu'on attend bien une réponse pour
+mardi. Une ligne qui n'aurait que des refus n'aurait ni relance ni bouton.
+
+### Une lecture vérifiée avant d'être signalée
+
+L'en-tête affiche `2/3 bestätigt` alors qu'il y a **quatre** affectations. Ce
+n'est pas une erreur : `wochenBilanz` (`logic.js:205`) compte **par personne** —
+« combien de gens ont TOUTE leur semaine en vert ». MA-03 a un refus et un
+ouvert, il n'est donc pas vert. Le dénominateur est le nombre de personnes
+planifiées, pas le nombre de Schichten.
+
+---
+
+## Bilan à ce stade
+
+| Scénario | Verdict | Défauts trouvés | Corrigés |
+|---|---|---|---|
+| S-001 | **PASS** | — | — |
+| S-002 | **PASS** | 2 | 2, déployés et revérifiés en production |
+| S-003 | **PASS** | — | — |
+
+Deux défauts trouvés en trois scénarios, dont un **dormant** au sens exact du
+cahier. Aucun n'aurait été trouvé par un test de module : il fallait qu'une
+personne refuse pour qu'un autre profil regarde son écran.
