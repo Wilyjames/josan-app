@@ -1109,6 +1109,65 @@ choix d'ergonomie, pas un mécanisme cassé.
 
 ---
 
+## S-051 — Le conducteur demande son carburant · **PASS**, et deux preuves en chemin
+
+### L'assistant
+`Anträge` → `⛽ Kraftstoff` → `+ Neue Anfrage` ouvre un parcours en **cinq
+étapes** : `SCHICHT · START · UMWEGE · FAHRZEUG · SENDEN`.
+
+L'écran d'accueil énonce déjà la règle du §6 : *« Der geschätzte Betrag ist ein
+Vorschlag — die Disposition prüft jede Anfrage und gibt den Betrag frei.
+**Beide Beträge bleiben sichtbar.** »* Le montant proposé et le montant accordé
+coexistent, par conception.
+
+Étape 1, trois motifs : `Schicht`, `Material abholen`, et `Besonderheit — Fahrt
+ohne Schicht, **Grund ist Pflicht**`. Un trajet sans mission exige donc sa raison.
+
+### PREUVE 1 — la porte de confirmation gouverne aussi le carburant
+
+Le §2 du cahier dit qu'un salarié non confirmé *« ne peut pas faire une
+Tank-Anfrage »*. Mesuré, avant / après :
+
+| État de `FINALTEST-BAU-002` (lundi, MA-01) | Ce que l'assistant propose |
+|---|---|
+| **non confirmée** | `FINALTEST-BAU-001` **seulement** |
+| **confirmée** | `FINALTEST-BAU-001` **et** `FINALTEST-BAU-002` |
+
+La mission n'entre dans la liste qu'une fois confirmée. Et le compteur de MA-01
+passe à `2 Einsätze · **14:00 h**` (6:30 + 7:30).
+
+### PREUVE 2 — le module Kraftstoff refusait déjà ce que la Fahrgemeinschaft acceptait
+
+Étape 2, « Von wo startest du ? » :
+- **Startadresse** pré-remplie depuis le profil : `Bahnhofstraße 1, 66111 Saarbrücken`
+- **Ziel-Adresse** pré-remplie depuis la Baustelle : **`FINALTEST-BAU-002`** — le *nom*
+- L'écran prévient : *« Straße UND Ort sind Pflicht (n°76), sonst kann die Anfrage
+  nicht gesendet werden. »*
+
+Et **la règle mord** : `Weiter` bloque avec
+**« Ziel-Adresse muss genau sein: Straße + Ort »**.
+
+C'est la validation la plus nette du **défaut 11** corrigé cet après-midi :
+*« un nom de chantier n'est pas une adresse »* était **déjà** la doctrine de
+l'app — le module Kraftstoff l'appliquait, la Fahrgemeinschaft ne l'appliquait
+pas et en tirait 588 € d'économie imaginaire. Ma correction n'a pas inventé une
+règle : elle a aligné un module sur le standard des autres.
+
+### Le conducteur est informé, lui aussi
+La cloche de MA-01 porte **7** et contient **« Fahrgemeinschaft bestätigt — du
+fährst »** ainsi que `2× fahrzeug_zugeordnet`. Les notifications sont
+**regroupées** (`2× schicht_aenderung`) et coiffées d'un bloc **« ALS NÄCHSTES »**
+qui met en avant ce qui **bloque un processus**.
+
+### Univers complété
+`FINALTEST-BAU-002` reçoit son adresse : `Mainzer Straße 100, 66121 Saarbrücken`.
+
+**À noter** : le covoiturage déjà confirmé garde son économie à `0 €`. L'app ne
+réécrit pas rétroactivement une décision prise quand l'adresse manquait — ce qui
+se défend : un enregistrement confirmé garde ce qu'on savait à ce moment-là.
+
+---
+
 ## Bilan à ce stade
 
 | Scénario | Verdict | Défauts trouvés | Corrigés |
@@ -1128,10 +1187,11 @@ choix d'ergonomie, pas un mécanisme cassé.
 | S-121 | **PASS** | — | — |
 | S-031 (fin) | **PASS** | 1 — économie fantôme | 1, déployé et revérifié |
 | S-035 / S-040 | **PASS** | — | 1 question d'ergonomie à trancher |
+| S-051 | **PASS** | — | — |
 | Paie · clôture | **corrigé** sur son point indiscutable | 2 — dont un décalage de date | 2, déployés et revérifiés |
 | Rôles serveur | **corrigé** | 3 listes divergentes + 1 mapping | 2 déployés, 2 migrations à appliquer |
 
-**Onze défauts en dix-sept scénarios**, dont un dormant et deux qui neutralisaient
+**Onze défauts en dix-huit scénarios**, dont un dormant et deux qui neutralisaient
 ensemble une règle entière du cahier — l'un à l'affichage, l'autre à la porte qui
 gouverne la paie.
 
