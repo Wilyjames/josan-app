@@ -2228,6 +2228,220 @@ Mitarbeiter.
 
 ---
 
+# S-076 → S-080 · LA CASCADE D'UNE SCHICHT ANNULÉE
+
+Le grand scénario n°8 du Wortlaut, joué en entier : « Créer une Schicht
+complètement préparée — confirmée, Fahrgemeinschaft validée, Kraftstoff accepté,
+Material réservé — puis la passer en Storniert. Contrôler UNE PAR UNE les
+conséquences. »
+
+**L'univers monté pour ça, en production.** `FINALTEST-BAU-007`, mercredi
+12.08.26, 07:00-15:00, InfraGo. Deux hommes : **Daniel Hebinger** (première
+session Mitarbeiter du test final) et `FINALTEST-MA-04`. Les deux confirment.
+Daniel dépose une demande de carburant de **28,48 €** (178 km, DA-AB 1070) — le
+Kraftstoff l'**accepte**, l'argent part. MA-04 en dépose une de **11,23 €** qui
+reste **eingereicht**. Une **Fahrt** est créée pour 05:30, Daniel au volant,
+MA-04 passager. Puis la Schicht passe en **Storniert**.
+
+## Ce que la première session avait déjà trouvé (défauts n°32 à n°34)
+
+Le premier écran Mitarbeiter jamais ouvert du test final en a livré trois d'un
+coup — tous sur la même carte, tous invisibles depuis un écran de Disposition.
+
+**n°32 — la carte annonçait le mauvais jour.** « IN 2 TAGEN » en titre, « In 3
+Tagen Einsatz » trois lignes plus bas, pour la même Schicht.
+`Math.floor((start-now)/864e5)` mesure une **durée**, pas une distance de jours :
+dimanche 23:55 pour un mercredi 07:00 fait 2 j 7 h, donc « mardi ». Le cas qui
+coûte est le voisin — une Schicht **demain** 06:00 regardée ce soir 23:00 ne
+laisse que 7 h, la durée arrondie tombe à 0, et l'écran annonce **« HEUTE »** la
+veille au soir. `tageBis()` compte de minuit à minuit ; `Math.round` absorbe les
+journées de 23 et 25 heures des changements d'heure (9 tests, dont le 29.03 et
+le 25.10).
+
+**n°33 — la carte faisait faire un calcul à son lecteur.** Le nombre corrigé, il
+en restait deux côte à côte : « IN 3 TAGEN » (jours calendaires) et « in 2 Tagen
+7 Std » (durée restante). Les deux justes, deux règles, et au Mitarbeiter de
+deviner laquelle désigne son jour de travail. Le hasard achevait la confusion :
+mercredi est **aussi** le troisième jour de la semaine. Et le nombre est
+instable par nature — mesuré 3 à 23:57, 2 trois minutes plus tard. Au-delà de
+demain, la carte **nomme** le jour : « Mittwoch 12.08.26 ». Un nom ne se
+recalcule pas à minuit.
+
+**n°34 — la cloche demandait de confirmer une Schicht déjà annulée.** Le plan de
+Daniel était juste (pastille STORNIERT, boutons retirés) ; sa cloche portait
+**deux lignes sur la même Schicht**, toutes deux dans « ZU ERLEDIGEN » :
+
+```
+Baustelle storniert      — « Dieser Einsatz findet nicht statt. »
+Neue Schicht zugewiesen  — « bitte bestätigen. »   [Bestätigen] [Ablehnen]
+```
+
+Boutons **actifs**. Un homme qui répond depuis sa cloche plutôt que depuis son
+plan confirmait une mission qui n'existe plus. C'est la faute habituelle de ce
+dépôt prise par l'autre bout : l'écran principal appliquait bien la règle, un
+**second point de sortie** ne la connaissait pas. Une consigne périmée se
+retire, elle ne se commente pas. Deux manques du message d'annulation lui-même,
+trouvés dans la foulée : il partait **sans ciblage** (le clic ouvrait le plan, à
+l'homme de retrouver sa Schicht) et **sans id**, donc trois bascules empilaient
+trois messages identiques.
+
+## DÉFAUT n°35 — l'avance partait sous un statut que la cascade ne regardait pas
+
+`rueckzahlungsFaelle` — le moteur de l'écran « GELD MUSS ZURÜCK » — exigeait un
+statut de `RZ_AUSGEZAHLT = ausgezahlt / beleg_erhalten / abgeschlossen`.
+
+Or **`annehmen()` n'écrit jamais `"ausgezahlt"`**. Il pose `"angenommen"`, et
+c'est là que l'argent quitte la maison : la transaction est créée, le Beleg naît
+`fehlt`, le Mitarbeiter lit « Gesendet: 28,48 € ». Le statut `ausgezahlt` existe
+dans l'enum du serveur et **personne ne l'écrit**.
+
+Mesuré avant correction, Schicht Storniert, une demande par statut :
+
+| statut de la demande | cas de remboursement détectés |
+|---|---|
+| `eingereicht` | 0 |
+| **`angenommen`** | **0** ← le statut que l'app écrit vraiment |
+| `ausgezahlt` | 1 ← celui qu'elle n'écrit jamais |
+| `beleg_erhalten` | 1 |
+| `abgeschlossen` | 1 |
+
+L'écran affichait donc **« Kein offener Fall — alles sauber »** pendant que
+28,48 € d'avance dormaient chez quelqu'un qui n'irait nulle part. Le cas ne
+remontait qu'au **dépôt du Tankbeleg** — c'est-à-dire au moment choisi par celui
+qui doit l'argent.
+
+Deux autres listes disent déjà « l'argent est engagé » — `GENEHMIGT_STATUS` et
+la règle ⑦ du score de plausibilité — et **toutes les deux contiennent
+`angenommen`**. Une même règle écrite à trois endroits, fausse au seul qui rend
+l'argent. On lit désormais celle qui existe déjà.
+
+Trouvé en chemin, et laissé tel quel : `stornoKandidaten()` — la fonction dont
+le métier exact est « l'avance est partie, la Schicht ne compte plus, aucun
+Beleg » — **n'est appelée par aucun écran**. Écrite, testée, morte. C'est le
+n°31 à l'envers, encore une fois : une valeur sans consommateur.
+
+## DÉFAUT n°36 — la demande encore ouverte arrivait intacte sur l'écran de décision
+
+Le Wortlaut est explicite : « Kraftstoff → demande ouverte **signalée** », et la
+notice du module le promet noir sur blanc — « Le trajet devient sans objet. La
+demande est signalée, sans suppression automatique » → file → décision.
+
+L'app ne le faisait pas. La carte de décision affiche la Schicht telle qu'elle
+était **au dépôt** (`schichtInfo`, un instantané figé) : chantier, jour,
+horaire — jamais son état d'aujourd'hui. Le gestionnaire accordait donc une
+avance pour un trajet annulé, et l'app se rattrapait ensuite en **réclamant
+l'argent** : elle avait le remède, pas l'avertissement.
+
+Le plan était pourtant dans les props du composant **parent**, à un étage de là,
+non transmis.
+
+`gegenstandsloseAnfragen()` vit à côté de `rueckzahlungsFaelle` et lit le même
+plan : l'une regarde l'argent parti, l'autre celui qui va partir. **Quatre
+motifs distincts** — storniert, Ausfall, Kasten supprimé, demandeur retiré du
+plan — parce qu'ils n'appellent pas la même décision. Rien n'est supprimé.
+
+## DÉFAUT n°37 — le covoiturage survivait à l'annulation de sa mission
+
+Mesuré avant correction :
+
+| | avant storno | après storno |
+|---|---|---|
+| `maFgStatusAm(Daniel)` | `fahrer` | **`fahrer`** — inchangé |
+| `maFgStatusAm(MA-04)` | `mitfahrer` | **`mitfahrer`** — inchangé |
+
+Le même homme lisait, à un écran d'écart, « Dieser Einsatz findet nicht statt »
+dans sa cloche et un covoiturage confirmé sur sa carte.
+
+Le contrôle existait — `fgAktualitaet` — mais son **seul déclencheur** est
+l'ouverture de l'onglet Fahrgemeinschaft **sur ce jour précis**. Tant que
+personne ne l'ouvre, le conducteur part. La règle était juste ; rien ne
+l'appelait au moment où le fait se produit.
+
+Et quand il finissait par tourner, il **nommait mal la cause** : deux lignes
+« n'est plus planifié », comme si on avait retiré des gens du plan, puis un
+statut « Problem » — un arbitrage à rendre là où il n'y a plus rien à arbitrer.
+
+La machine fait désormais elle-même la distinction : plus **personne** du groupe
+sur ce chantier ce jour-là → le trajet n'a plus de destination, la FG est
+**dissoute** (« Beendet — bleibt dokumentiert ») ; il en reste → **« Problem »**,
+quelqu'un doit réorganiser ce qui subsiste. Aucune notification de plus au
+Mitarbeiter : il a déjà « Baustelle storniert », et deux messages pour un seul
+événement est exactement le n°34.
+
+Piège trouvé en câblant : à la porte, `mut()` a écrit mais **la closure tient
+encore l'ancien plan** — la journée annulée comptait comme active et la cascade
+ne voyait rien.
+
+## DÉFAUT n°38 — et la voiture partait quand même
+
+Trouvé **en vérifiant la correction précédente**, en production. La cascade
+tenait l'entité **à statut** — la Fahrgemeinschaft issue du cycle Vorschlag →
+Bestätigt — et laissait intacte la **Fahrt** que l'Einsatzplanung crée à la
+main : l'autre moitié du même écran, celle que le Fuhrpark lit.
+
+Sur la Schicht annulée, la carte affichait encore, sans un mot :
+
+```
+🚗 FINALTEST-BAU-007 · 05:30 · Alzeyer Straße 113
+👤 Fahrer: Daniel Hebinger    🚙 DA-AB 1070
+🧑 FINALTEST-MA-04            🎯 Talstraße 40, 66424 Homburg
+```
+
+Deux hommes et une voiture de société pointés sur un chantier qui n'existe plus,
+à 05:30.
+
+Le piège était de croire le module couvert parce que **le mot** l'était : deux
+entités vivent derrière « Fahrgemeinschaft », l'une avec un statut et l'autre
+sans, et je n'avais traité que celle qui se laissait basculer. Une Fahrt n'a pas
+de statut : rien à basculer, donc rien à purger — on la **signale**, comme la
+demande de carburant.
+
+## S-079 / S-080 — mesurés, aucun défaut
+
+Deux journées jumelles, lundi annulé contre mardi témoin :
+
+| | normal | Storniert |
+|---|---|---|
+| `computeWeek.schichten` | 2 | **1** |
+| heures de la semaine | 900 min | **450 min** |
+| `oLN` / `oRE` (Nachweis dus) | 2 / 2 | **1 / 1** |
+| Statistik · jours d'exploitation | 1 | **0** |
+| Statistik · Kraftstoff **estimé** | 50 € | **0 €** |
+| Statistik · Erlös | 0 € | **0 €**, marge `null` |
+| Kraftstoff **réellement versé** au chantier | 28,48 € | **28,48 €** |
+
+Les deux dernières lignes tirent en sens contraire, et c'est tout l'intérêt du
+scénario : l'estimation hebdomadaire **disparaît** (personne n'a roulé),
+l'avance réellement versée **reste** (l'argent est parti). Le Wortlaut demande
+exactement ces deux choses — « aucun coût opérationnel fictif, **mais** conserver
+les coûts réels déjà engagés selon leur véritable nature ». Le retour de
+l'avance, s'il vient, passe par la Rückzahlung — pas par un effacement
+rétroactif du coût. Le chantier voisin, lui, récupère l'estimation **entière**
+de la semaine.
+
+## Vérifié en production — build `DXgT0TTP`
+
+Caches et service worker vidés, hash du build servi contrôlé.
+
+| Écran | avant | après |
+|---|---|---|
+| Kraftstoff · en-tête Anfragen | `(1 offen)` | **`(1 offen)` + `🚫 1 OHNE SCHICHT`** |
+| Kraftstoff · bandeau | — | **« ANFRAGEN OHNE SCHICHT (1) — die Fahrt findet nicht statt. Entscheiden: ablehnen oder trotzdem freigeben »** |
+| Kraftstoff · carte MA-04 | aucune mention | **« 🚫 Schicht findet nicht statt — Schicht storniert »**, niveau **UNGEWÖHNLICH**, les deux boutons intacts |
+| Kraftstoff · GELD MUSS ZURÜCK | `(0)` « alles sauber » | **`(1)` — Daniel Hebinger · 28,48 € · SCHICHT STORNIERT · `↩ Rückzahlung anfordern`** |
+| Fahrgemeinschaft · Fahrt du 12.08 | carte intacte, muette | **« 🚫 Schicht findet nicht statt — niemand aus dieser Fahrt ist noch für diese Baustelle eingeplant »** |
+| Plan de Daniel | — | **STORNIERT**, boutons retirés, « 0:00 h », « Diese Woche keine Einsätze » |
+| Cloche de Daniel | — | « Baustelle storniert » ; **aucune** demande de confirmation |
+
+**Contrôle de non-régression du n°34, refait à la main :** annulée, réactivée,
+ré-annulée — le compteur de « Baustelle storniert » reste à **4** (trois
+héritées d'avant la correction, à id aléatoire donc irremplaçables, et une
+seule pour cette session). L'id déterministe remplace au lieu d'empiler.
+
+**S-076 → S-080 — PASS après correction.**
+
+---
+
 ## Bilan à ce stade
 
 | Scénario | Verdict | Défauts trouvés | Corrigés |
@@ -2266,8 +2480,12 @@ Mitarbeiter.
 | Büro (n°143) | **corrigé** | 2 — **majeurs** : bureau absent du DATEV ; AZK jugé sur le contrat chantier (−152 h) | 2, déployés |
 | S-073 / S-074 | **PASS** après correction | 1 — **majeur** : l'Ausfall payé jamais versé | 1, déployé et revérifié |
 | S-075 | **PASS** après correction · moitié MA **BLOCKED** | 1 — le statut `Problem` sans destinataire | 1, déployé et revérifié |
+| Premier écran Mitarbeiter | **PASS** après correction | 3 — deux nombres faux sur la carte, une consigne périmée dans la cloche | 3, déployés et revérifiés |
+| S-076 / S-077 | **PASS** après correction | 2 — **majeurs** : le covoiturage survit à sa mission ; la voiture part quand même | 2, déployés et revérifiés |
+| S-078 | **PASS** après correction | 2 — **majeurs** : l'avance versée invisible au remboursement ; la demande ouverte non signalée | 2, déployés et revérifiés |
+| S-079 / S-080 | **PASS** | — | — |
 
-**Trente et un défauts en quarante scénarios**, dont un dormant. **Trois d'entre
+**Trente-huit défauts en quarante-cinq scénarios**, dont un dormant. **Trois d'entre
 eux sont la MÊME faute structurelle** — une règle écrite en aval, annulée par
 une porte en amont : le Stichtag rejugé par le module Lohn (n°26), le motif de
 refus contourné par le repository (n°27), l'exemption de l'Ausfall payé
@@ -2282,10 +2500,28 @@ s'écrivait correctement, se sauvegardait, s'affichait en orange — et n'était
 par personne. Une porte de trop annule une règle ; une porte manquante rend la
 règle invisible. Les deux passent les tests unitaires.
 
+La cascade d'annulation (n°35 → n°38) ajoute une **troisième** forme, plus
+sournoise que les deux autres : la règle existe, elle est juste, elle a un
+consommateur — **et personne ne l'appelle au moment où le fait se produit**.
+`fgAktualitaet` attendait qu'un humain ouvre le bon onglet le bon jour ;
+`stornoKandidaten` attendait un écran qui n'a jamais été construit ;
+`rueckzahlungsFaelle` attendait un statut que l'app n'écrit jamais. Trois
+mécanismes complets, trois déclencheurs absents. Un test de module ne peut pas
+voir ça : il **est** le déclencheur.
+
+Et le n°38 dit le reste : j'ai cru le module couvert parce que **le mot**
+l'était. Deux entités vivent derrière « Fahrgemeinschaft » — l'une avec un
+statut, l'autre sans — et je n'avais traité que celle qui se laissait basculer.
+Vérifier une correction n'est pas une formalité : c'est là que celui-ci est
+sorti.
+
 **Univers à ce stade :** `FINALTEST-MA-01…04`, `FINALTEST-BAU-001` (lundi nuit +
-mardi jour), `FINALTEST-BAU-002` (lundi matin) en KW 33, et `FINALTEST-BAU-003`
+mardi jour), `FINALTEST-BAU-002` (lundi matin) en KW 33, `FINALTEST-BAU-003`
 (lundi journée) en KW 32 — semaine ajoutée pour atteindre une Schicht
-**terminée**, condition du constat de Durchführung. Aucun des défauts trouvés
+**terminée**, condition du constat de Durchführung — et `FINALTEST-BAU-007`
+(mercredi 12.08, **Daniel Hebinger** + `FINALTEST-MA-04`), montée entière puis
+annulée pour le grand scénario n°8 : deux confirmations, deux demandes de
+carburant dont une acceptée, une Fahrt à 05:30. Aucun des défauts trouvés
 n'aurait été vu par un test de module : il a fallu qu'une personne refuse pour
 qu'un autre profil regarde son écran, qu'une Schicht déjà confirmée soit
 déplacée pour que l'empreinte serve, et deux écrans de paie ouverts côte à côte
