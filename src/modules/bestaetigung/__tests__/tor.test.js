@@ -105,6 +105,35 @@ describe("La porte : sans confirmation, rien ne remonte", () => {
       "un oui donné pour 07:00 ne vaut pas pour 12:00").toBe(false);
   });
 
+  // Test final 09.08 · S-005. Le banc du dessus passait `conf: {}` — sans la
+  // projection v1. Or dans l'app RÉELLE, chaque confirmation en écrit une, une
+  // demi-seconde plus tard, donc avec un horodatage plus récent et SANS
+  // empreinte. Le last-write-wins la choisissait, la règle verte était sautée,
+  // et une Schicht déplacée continuait de compter pour la paie. Le banc ne
+  // mentait pas : il ne posait pas la question.
+  it("confirmée PUIS déplacée, AVEC la projection v1 que l'app écrit vraiment", () => {
+    const w = mkWeek(MONTAG_NEU, "10.08-16.08");
+    const e0 = ohneTor(w);
+    const conf2 = conf2Fuer(w, e0);
+    // le v1 arrive APRÈS la décision qu'il projette — c'est le cas normal
+    const conf = { [`${w.tag}_${e0.name}`]: "2026-08-05T08:00:00.500Z|app" };
+    w.blocks[0].days[0].uhrzeit = "12:00-20:00";
+    setBestaetigungsTor({ conf, conf2 });
+    const e = weekEinsaetze(w)[0];
+    expect(e.wirk.zaehlt, "la porte ne doit pas laisser passer une Schicht déplacée").toBe(false);
+    expect(e.unbestaetigt, "elle reste confirmable").toBe(true);
+  });
+
+  it("un v1 plus récent qui dit AUTRE CHOSE l'emporte toujours — le LWW n'est pas cassé", () => {
+    const w = mkWeek(MONTAG_NEU, "10.08-16.08");
+    const e0 = ohneTor(w);
+    const conf2 = conf2Fuer(w, e0, "abgelehnt");
+    const conf = { [`${w.tag}_${e0.name}`]: "2026-08-06T09:00:00Z|whatsapp" };
+    setBestaetigungsTor({ conf, conf2 });
+    expect(weekEinsaetze(w)[0].wirk.zaehlt,
+      "refus le 05, confirmation WhatsApp le 06 : c'est la dernière qui vaut").toBe(true);
+  });
+
   it("refusée : ne compte évidemment pas", () => {
     const w = mkWeek(MONTAG_NEU, "10.08-16.08");
     setBestaetigungsTor({ conf: {}, conf2: conf2Fuer(w, ohneTor(w), "abgelehnt") });

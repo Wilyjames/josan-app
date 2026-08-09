@@ -86,7 +86,17 @@ function torBestaetigt(weekTag,e,monday){
   // entière » ne couvre donc JAMAIS une Schicht absente d'une entrée
   // tri-état existante — celle-là a été ajoutée APRÈS, elle repart à zéro.
   if(!E&&legacyTs&&!Object.keys(proSchicht).length)E={st:"bestaetigt",ts:legacyTs,v:null,snap:null};
-  else if(E&&legacyTs&&String(legacyTs)>String(E.ts||""))E={st:"bestaetigt",ts:legacyTs,v:null,snap:null};
+  // Test final 09.08 · S-005 — MÊME CAUSE QUE DANS `statusFuer`, DEUXIÈME
+  // ENDROIT, ET CELUI-CI GOUVERNE L'ARGENT. La projection v1 est écrite APRÈS
+  // l'entrée tri-état qu'elle projette, donc toujours plus récente, et elle ne
+  // porte aucune empreinte. En la laissant gagner, la PORTE laissait passer une
+  // Schicht DÉPLACÉE comme si elle avait été confirmée : heures comptées, paie,
+  // statistique, LN et Tank-Anfrage suivaient. Corriger l'affichage sans
+  // corriger la porte n'aurait fait que rendre le désaccord invisible.
+  // Quand les deux sources disent la MÊME chose, on garde l'empreinte de celle
+  // qui en a une ; quand elles divergent, le v1 l'emporte comme avant.
+  else if(E&&legacyTs&&String(legacyTs)>String(E.ts||""))
+    E=E.st==="bestaetigt"&&E.v!=null?{...E,ts:legacyTs}:{st:"bestaetigt",ts:legacyTs,v:null,snap:null};
   if(!E||E.st!=="bestaetigt")return false;
   // Règle verte : bestätigt ne vaut qu'à la VERSION confirmée du Schicht.
   // La comparaison passe par gleicherFingerprint : un espace en trop ne
