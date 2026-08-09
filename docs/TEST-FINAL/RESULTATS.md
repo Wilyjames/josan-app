@@ -1464,6 +1464,84 @@ et le réduire est une décision de Wilfrid, pas une correction de test.
 
 ---
 
+# S-064 → S-066 — LE RETOUR, ET LES DEUX SILENCES QU'IL CACHAIT
+
+**Chaîne** — U-008, suite. Le salarié rapporte le matériel ; le magasin vérifie ;
+le stock ne bouge qu'à ce moment-là.
+
+**S-064 — PASS, avec une nuance.** Côté salarié, l'onglet `Material` prend un
+badge et l'écran dit tout : `NOCH BEI MIR (1)`, 2 pièces, le chantier, l'heure de
+prise, le code QR, et l'historique. **Aucune quittance n'est demandée** — et
+c'est cohérent : la sortie a été faite en *« Direkt an Mitarbeiter »*. Le mode
+*« Am Ausgabeort ablegen — spätere Bestätigung »* est celui qui la déclenche ;
+il reste à éprouver.
+
+**S-065 — DÉFAUT n°18.** Le retour exige quatre choses : chantier, quantité,
+**photo**, état. La quantité avait déjà ses deux messages d'erreur. La photo —
+la condition qui bloque le plus souvent — n'en avait **aucun**.
+
+Le salarié voyait un bouton gris et une astérisque, sans savoir lequel des
+quatre champs le retenait. Sur un téléphone, le formulaire défile : le champ
+manquant est souvent hors écran quand on appuie.
+
+Le refus était juste ; il était muet. **CORRECTION** : `Noch ein Foto des
+Materials — ohne Foto kann die Rückgabe nicht geprüft werden.` Le message ne
+s'affiche que si la quantité est valide — un seul reproche à la fois.
+
+À noter, et c'est un écart intéressant entre deux modules : le **Tankbeleg**
+carburant part avec le seul montant, sans aucune pièce ; le **retour de
+matériel** exige vraiment la photo. Ici la règle stricte est la bonne — l'objet
+revient physiquement, et quelqu'un doit voir dans quel état.
+
+**S-066 — DÉFAUT n°19.** Côté gestionnaire, le refus appelait
+`window.prompt("Grund der Ablehnung (optional)")` : fenêtre système illisible
+sur un téléphone, annulable d'un geste, et le motif **facultatif**.
+
+Trois modules, trois politiques du même acte :
+
+| Module | Refus |
+|---|---|
+| Kraftstoff | `Ablehnungsgrund ist Pflicht` — obligatoire |
+| Lohnbuchhaltung | bouton inactif tant que *« Warum wird nicht abgezogen? »* est vide |
+| Material | `window.prompt` — **facultatif** |
+
+Or c'est ici que le silence coûte le plus cher : **le salarié garde le matériel
+sur les bras**. Refusé sans motif, il ne sait pas s'il doit le rapporter, le
+nettoyer, ou attendre.
+
+**CORRECTION.** Le motif se saisit dans l'écran, il est obligatoire, et la ligne
+d'aide dit pourquoi : *« Der Mitarbeiter behält das Material — ohne Grund weiß er
+nicht, was zu tun ist. »*
+
+**Ce qui était déjà bien, et que je n'ai pas touché.** Les deux boutons de
+décision restent inactifs tant que la photo n'est pas chargée : *« Foto wird
+geladen — Entscheidung erst nach Sichtprüfung möglich. »* On ne décide pas de ce
+qu'on n'a pas vu.
+
+**Le chemin nominal, jusqu'au bout.** Photo jointe → `✓ Rückgabe zur Prüfung
+eingereicht`. Côté salarié : `⏳ 2 zur Prüfung eingereicht — Bestand noch
+unverändert`, et le matériel **reste** `NOCH BEI MIR`. Après `✓ Freigeben` :
+
+```
+📦 FINALTEST Funkgerät   5   Lager   —   —   Rückgabe   09.08.2026   ZURÜCK IM LAGER
+0 ARTIKEL DRAUSSEN · 0 BAUSTELLEN MIT MATERIAL · 0 MENGE DRAUSSEN
+```
+
+Le stock n'a bougé qu'**à la validation**, jamais à la déclaration. C'est
+exactement le SOLL.
+
+**MÉTHODE NAVIGATEUR.** La photo obligatoire rendait la chaîne intestable sans
+appareil : je l'ai fabriquée dans la page — `canvas` → `toBlob` → `File` →
+`DataTransfer` → `input.files`, puis `change`. 7 780 octets de JPEG réel, traité
+comme n'importe quelle photo de chantier.
+
+**Le lint a rattrapé une de mes erreurs** : j'ajoutais une clé `Ablehnung senden`
+qui existait déjà dans les cinq langues. Elle est réutilisée.
+
+**VERDICT — PASS après correction.** Défauts n°18 et 19, déployés et revérifiés.
+
+---
+
 ## Bilan à ce stade
 
 | Scénario | Verdict | Défauts trouvés | Corrigés |
@@ -1489,10 +1567,11 @@ et le réduire est une décision de Wilfrid, pas une correction de test.
 | S-052 | **PASS** après correction | 2 — compteur de rappel divergent + contresens de traduction | 2, déployés et revérifiés |
 | S-058 / S-059 | **PASS** après correction | 2 — absence de preuve muette + placeholder bilingue | 2, déployés et revérifiés |
 | S-061 / S-062 / S-063 | **PASS** | — | 1 constat de vocabulaire à trancher |
+| S-064 / S-065 / S-066 | **PASS** après correction | 2 — deux refus muets, dont un via fenêtre système | 2, déployés et revérifiés |
 | Paie · clôture | **corrigé** sur son point indiscutable | 2 — dont un décalage de date | 2, déployés et revérifiés |
 | Rôles serveur | **corrigé** | 3 listes divergentes + 1 mapping | 2 déployés, 2 migrations à appliquer |
 
-**Dix-sept défauts en vingt-cinq scénarios**, dont un dormant et deux qui neutralisaient
+**Dix-neuf défauts en vingt-huit scénarios**, dont un dormant et deux qui neutralisaient
 ensemble une règle entière du cahier — l'un à l'affichage, l'autre à la porte qui
 gouverne la paie.
 
