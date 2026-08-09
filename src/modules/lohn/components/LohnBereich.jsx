@@ -56,7 +56,7 @@ import { MonatsAbschluss, abschlussPruefung } from "../../abschluss/index.js";
 import {
   PERIODEN, periodeLabel, periodenKey, periodenTitel,
   berechneLohnMonat, maVerlauf, maMonatDetail, monateVerfuegbar,
-  statusMapAlle, csvMonat, csvDatev, csvVerlauf,
+  statusMapAlle, csvMonat, csvDatev, csvVerlauf, normLohnKonfig,
 } from "../logic.js";
 // §8.2 — le Prüfassistent alimente AUSSI le contrôle de clôture (08.08).
 import { lohnZeilenAus, lohnAnomalien, lohnBlocker as lohnBlockerVon } from "../pruefassistent.js";
@@ -761,20 +761,51 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, toast, drol
     [data]
   );
 
-  // Statut de confirmation (règle verte) — chargé seulement si l'option est active.
+  // ============================================================
+  //  SCÉNARIO S011 (campagne 150, 08.08) — LE VERROU S'OUVRAIT AU LIEU DE
+  //  SE FERMER, ET IL PAYAIT.
+  //
+  //  Deux défauts qui se cachaient l'un l'autre.
+  //
+  //  ① La case affichée et la règle appliquée ne lisaient pas la même
+  //     chose. `normLohnKonfig` pose le défaut à VRAI (`x.nurBestaetigt
+  //     !== false`) ; ces deux lignes lisaient `kf.konfig` BRUT. Sur une
+  //     configuration vide — le cas d'une entreprise qui n'a rien réglé —
+  //     la valeur est `undefined` : la requête n'était jamais activée.
+  //
+  //  ② Et `zaehltMit` (logic.js) écrit `if (K.nurBestaetigt && statusMap
+  //     && …)`. Sans carte, la condition entière tombe : la porte de
+  //     confirmation ne s'applique plus et TOUT est payé. Le garde-fou
+  //     échouait EN S'OUVRANT — sur de l'argent.
+  //
+  //  Mesuré sur le staging : Carla Offen n'avait rien confirmé. Le
+  //  Wochenplan l'excluait (51:45 h sur 60:00), le Cockpit la comptait
+  //  comme non confirmée — et la paie lui versait 115,50 €.
+  //
+  //  On normalise une fois, et la carte existe TOUJOURS quand l'option est
+  //  active : tant que les confirmations ne sont pas chargées, chacun vaut
+  //  « offen » et rien n'est payé. Un verrou sur de l'argent doit échouer
+  //  fermé — mieux vaut un instant à zéro qu'un euro versé sans preuve.
+  // ============================================================
+  const kfg = useMemo(() => normLohnKonfig(kf.konfig), [kf.konfig]);
   const confQ = useQuery({
     queryKey: ["lohn", "confmap"],
     queryFn: async () => ({ conf: await sGet(CONF_KEY, {}), conf2: await sGet(CONF2_KEY, {}) }),
-    enabled: !!kf.konfig.nurBestaetigt,
+    enabled: !!kfg.nurBestaetigt,
   });
   const statusMap = useMemo(
-    () => (kf.konfig.nurBestaetigt && confQ.data ? statusMapAlle(data, confQ.data.conf, confQ.data.conf2) : null),
-    [kf.konfig.nurBestaetigt, confQ.data, data]
+    () => (kfg.nurBestaetigt
+      ? statusMapAlle(data, (confQ.data || {}).conf || {}, (confQ.data || {}).conf2 || {})
+      : null),
+    [kfg.nurBestaetigt, confQ.data, data]
   );
 
   if (kf.laedt) return <div className="kf-lt stk"><section className="sec"><div className="sec-b"><div className="hint">{tt("Lädt …")}</div></div></section></div>;
 
-  const gemein = { einsaetze, sd, konfig: kf.konfig, ist, statusMap, toast, drole, suche,
+  // `kfg` et non `kf.konfig` : la case à cocher des Konditionen et la règle
+  // appliquée au calcul doivent lire LA MÊME valeur. C'est leur divergence
+  // qui a fait payer une vacation non confirmée.
+  const gemein = { einsaetze, sd, konfig: kfg, ist, statusMap, toast, drole, suche,
     goto, lnState };
   return (
     <div>
