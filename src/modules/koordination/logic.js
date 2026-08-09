@@ -27,6 +27,15 @@ export const KOORD_ROLLEN = [
   // Audit 23.07 : GF/Admin peuvent aussi PORTER une tâche (« Meine Aufgaben »
   // du GF, assignation Teamleiter → GF) — pas seulement en créer.
   "chefin", "master",
+  // Test final 09.08 — signalé à l'écran : « Unbekannte Rolle » sur Unterkunft
+  // et Fahrgemeinschaft. Cette liste datait d'avant le 08.08, jour où ces deux
+  // domaines sont devenus des PROFILS à part entière (`ROLLEN_DEF`). Le
+  // Projektmanager, lui, n'y avait jamais figuré. Conséquence : on ne pouvait
+  // assigner aucune tâche à ces trois-là, et une tâche qui leur revenait
+  // quand même se faisait traiter d'inconnue par sa propre validation.
+  // Une liste de rôles écrite à la main à côté de la matrice finit toujours
+  // par diverger d'elle.
+  "unterkunft", "fahrgemeinschaft", "projektmanager",
 ];
 
 // ============================================================

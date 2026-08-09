@@ -11,6 +11,7 @@ import {
   berichtFehler, berichteVon, letzteBerichte,
   gfKennzahlen, abteilungIc, abteilungsKacheln, mitarbeiterDashboard, eskalationen,
 } from "../logic.js";
+import { DISPO_ALLOW } from "../../../lib/roles.js";
 
 const NOW = new Date("2026-07-18T10:00:00");
 const inTagen = (t) => new Date(NOW.getTime() + t * 86400000).toISOString();
@@ -287,5 +288,26 @@ describe("KOORD_ROLLEN", () => {
     expect(KOORD_ROLLEN).toContain("teamleiter");
     expect(KOORD_ROLLEN).toContain("chefin");
     expect(KOORD_ROLLEN).toContain("master");
+  });
+});
+
+// ============================================================
+//  Test final 09.08 — UNE LISTE DE RÔLES ÉCRITE À LA MAIN DIVERGE TOUJOURS.
+//  Signalé à l'écran : « Unbekannte Rolle » sur Unterkunft et
+//  Fahrgemeinschaft. KOORD_ROLLEN datait d'avant le 08.08, jour où ces deux
+//  domaines sont devenus des profils ; le Projektmanager n'y avait jamais
+//  figuré. Ce banc ne teste pas trois noms : il teste que la liste SUIT la
+//  matrice, quoi qu'on y ajoute demain.
+// ============================================================
+describe("les rôles de la coordination suivent la matrice des profils", () => {
+  it("chaque profil de DISPO_ALLOW peut porter une tâche", () => {
+    const manquants = Object.keys(DISPO_ALLOW).filter((r) => !KOORD_ROLLEN.includes(r));
+    expect(manquants, `profils sans droit de porter une tâche : ${manquants.join(", ")}`)
+      .toEqual([]);
+  });
+  it("et l'inverse : aucun rôle fantôme dans la liste", () => {
+    const inconnus = KOORD_ROLLEN.filter((r) => !DISPO_ALLOW[r]);
+    expect(inconnus, `rôles cités par la coordination mais absents de la matrice : ${inconnus.join(", ")}`)
+      .toEqual([]);
   });
 });
