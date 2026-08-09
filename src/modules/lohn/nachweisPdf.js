@@ -141,9 +141,21 @@ function zeichneSeite(doc, autoTable, d) {
   });
   const tagEndY = doc.lastAutoTable.finalY;
 
-  //  3b. Le panneau Lohnkosten — l'ordre EXACT du gabarit, Büro exclu (n°98),
-  //  ligne vide avant le bloc AZK, totaux en pied.
-  const lz = d.lohnkosten.zeilen.filter((z) => z.label !== "Büro");
+  //  3b. Le panneau Lohnkosten — l'ordre du gabarit, ligne vide avant le bloc
+  //  AZK, totaux en pied.
+  //
+  //  BÜRO Y FIGURE — décision de Wilfrid du 09.08, en test final. La Vorlage
+  //  fournie (n°98) n'a pas de ligne Büro : le compteur en était donc exclu, et
+  //  le PDF ne montrait pas ce que l'écran montrait. C'est le document de
+  //  Wilfrid, il tranche. La ligne prend sa place naturelle, juste après
+  //  Feiertag et avant le bloc AZK — l'ordre que `nachweisVorlageDaten`
+  //  produit déjà, et celui de l'écran.
+  //
+  //  Le total ne bouge pas : les heures Büro sont DÉJÀ dans le Grundlohn
+  //  (`nachweis.js` : « mémo des heures, déjà dans grundlohn »), et
+  //  `stdUndZulagen` n'additionne que Grundlohn + fonctions + majorations.
+  //  La ligne informe, elle ne recompte pas.
+  const lz = d.lohnkosten.zeilen;
   const azkStart = lz.findIndex((z) => z.label === "AZK Auf");
   const panelBody = [
     ...lz.slice(0, azkStart).map((z) => [z.label, fh(z.total),

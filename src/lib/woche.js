@@ -71,6 +71,19 @@ export function gleicherFingerprint(a,b){
   if(A.length<5||B.length<5)return true; // fonction inconnue d'un côté
   return gleich(4,"f");}
 const NICHT_BESTAETIGT={zaehlt:false,lohn:false,zuschl:false,fuel:false,pending:false,label:"Nicht bestätigt"};
+// Test final 09.08 · S-071 — LE PASSÉ PROTÉGÉ SE DÉCIDE ICI, UNE SEULE FOIS.
+// Le module Lohn portait une SECONDE porte de confirmation (`zaehltMit`,
+// option « nur bestätigt ») qui exigeait un enregistrement `bestaetigt` SANS
+// connaître le Stichtag. Résultat mesuré en production : le même mois d'août
+// valait 44:00 h / 412,07 € à l'écran « Lohn-Monat » et 29:00 h / 277,07 € à
+// l'écran « Lohn (automatisch) » — et chacun exporte son propre DATEV. Une
+// Schicht d'avant le Stichtag, jamais confirmée parce que la confirmation
+// n'existait pas encore, disparaissait de la paie automatique.
+// La protection se lit désormais SUR l'Einsatz ; personne ne la re-juge.
+export function istBestandGeschuetzt(monday,e){
+  if(!TOR)return false;
+  const dd=monday?dayDate(monday,e.tag):null;
+  return !!dd&&isoDay(dd)<(TOR.ab||BESTAETIGUNG_PFLICHT_AB);}
 function torBestaetigt(weekTag,e,monday){
   if(!TOR)return true;
   const dd=monday?dayDate(monday,e.tag):null;
@@ -218,6 +231,8 @@ export function weekEinsaetze(week){const out=[];if(!week)return out;
         status:D.status,kritisch:clean(D.kritisch).toUpperCase()==="JA",block:bi,pi,uhrzeit:D.uhrzeit,wirk:null};
       const nd=durchfuehrungStatus(week.tag,name,bi,d,pi)==="nicht_durchgefuehrt";
       const basis=nd?NICHT_DURCHGEFUEHRT:statusWirkung(D.status);
+      // …et elle voyage avec l'Einsatz, pour que le Lohn n'ait pas à la refaire.
+      e.bestandGeschuetzt=istBestandGeschuetzt(week.monday,e);
       // La porte ne juge que ce qui compterait : un Storniert reste Storniert.
       // `unbestaetigt` garde la Schicht VISIBLE pour être confirmée — sans ce
       // drapeau, exclue des listes de Bestätigung, elle ne pourrait plus

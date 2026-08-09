@@ -99,3 +99,33 @@ describe("le mois de charge maximale remplit le gabarit sans contradiction", () 
     expect(n.lohnkosten.gesamt).toBe(R2(n.lohnkosten.stdUndZulagen + n.lohnkosten.vma));
   });
 });
+
+// ============================================================
+//  Décision de Wilfrid, 09.08 (test final) — BÜRO FIGURE AU PANNEAU
+//  LOHNKOSTEN DU PDF. La Vorlage n'a pas de ligne Büro (n°98), le PDF
+//  l'excluait donc, et le document officiel ne montrait pas ce que l'écran
+//  montrait. C'est son document : la ligne y entre.
+//  Ce test verrouille les DEUX moitiés de la décision — la ligne existe, à sa
+//  place ; et elle ne recompte pas un euro déjà payé au Grundlohn.
+// ============================================================
+describe("Büro au panneau Lohnkosten — présent, à sa place, sans double compte", () => {
+  it("la ligne existe et porte les heures Büro du mois", () => {
+    const zb = d.lohnkosten.zeilen.find((z) => z.label === "Büro");
+    expect(zb, "le PDF ne filtre plus la ligne Büro").toBeTruthy();
+    expect(zb.total).toBe(6);
+  });
+
+  it("elle se place après Feiertag et avant le bloc AZK — l'ordre du gabarit", () => {
+    const i = (l) => d.lohnkosten.zeilen.findIndex((z) => z.label === l);
+    expect(i("Feiertag")).toBeLessThan(i("Büro"));
+    expect(i("Büro")).toBeLessThan(i("AZK Auf"));
+  });
+
+  it("le total ne bouge pas : les heures Büro sont déjà dans le Grundlohn", () => {
+    const zulagen = Object.values(n.lohnkosten.funktionen).reduce((s, x) => s + x.summe, 0)
+      + Object.values(n.lohnkosten.zuschlaege).reduce((s, x) => s + x.summe, 0);
+    expect(n.lohnkosten.stdUndZulagen).toBe(R2(n.lohnkosten.grundlohn.summe + zulagen));
+    // …et la preuve que Büro n'y est pas ajouté : sa somme est non nulle.
+    expect(n.lohnkosten.kategorien.buero.summe).toBeGreaterThan(0);
+  });
+});

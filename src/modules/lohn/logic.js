@@ -135,7 +135,11 @@ export function zaehltMit(e, konfig, statusMap) {
   const w = (e && e.wirk) || statusWirkung(e && e.status);
   if (!w.lohn) return false;
   const K = normLohnKonfig(konfig);
-  if (K.nurBestaetigt && statusMap && !istAusfallBezahlt(e)) {
+  // `bestandGeschuetzt` : la Schicht est antérieure au Stichtag — la porte de
+  // la source (woche.js) l'a déjà laissée passer, et re-juger ici retirait de
+  // la paie des heures que le Stichtag protège. Mesuré en production le 09.08 :
+  // 44:00 h à un écran, 29:00 h à l'autre, pour le même mois.
+  if (K.nurBestaetigt && statusMap && !istAusfallBezahlt(e) && !e.bestandGeschuetzt) {
     const st = statusMap.get(e.id);
     if (!st || st.st !== "bestaetigt") return false;
   }

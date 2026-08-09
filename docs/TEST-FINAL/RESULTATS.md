@@ -1954,6 +1954,56 @@ déployé et revérifié ; une fonction dormante nommée ; une fausse piste éca
 
 ---
 
+# F08 · DURCHFÜHRUNG — S-071 : DEUX ÉCRANS, DEUX SALAIRES POUR LE MÊME MOIS
+
+**Chaîne `U-009`.** Pour constater une Durchführung il faut une Schicht
+**terminée** — la seule semaine existante (KW 33) était dans le futur. Créé
+`KW 32` (03.08–09.08, avant le Stichtag du 04.08) avec `FINALTEST-BAU-003`,
+lundi 08:00-16:00, `FINALTEST-MA-01` + `FINALTEST-MA-04`.
+
+**Relevé AVANT tout constat, sur `Lohnbuchhaltung`, après rechargement complet
+(le premier relevé était un cache périmé — écarté) :**
+
+| Écran | Einsätze | Netto h | Brutto |
+|---|---|---|---|
+| **Lohn-Monat** (« LOHN-GRUNDLAGE AUGUST 2026 ») | 6 | **44:00** | **412,07 €** |
+| **Lohn (automatisch)** (« LOHN-MONAT — AUTOMATISCH ») | 4 | **29:00** | **277,07 €** |
+
+Même profil, même mois, deux totaux, **chacun avec son propre bouton DATEV**.
+L'écart : exactement les deux Schichten du 03.08 — 15:00 h, 135,00 €.
+
+**Cause — deux portes, une seule connaissait le Stichtag.** La porte source
+(`torBestaetigt`, `lib/woche.js`) protège le passé : une Schicht d'avant le
+04.08.2026 compte même non confirmée, parce que la confirmation n'existait pas
+encore à cette date (décision du Wortlaut, Bestandsschutz). Le module Lohn
+(`zaehltMit`, `modules/lohn/logic.js:138`, option « nur bestätigte Stunden
+zählen ») re-jugeait la même Schicht avec sa propre règle — **sans connaître le
+Stichtag** — et la retirait faute de confirmation enregistrée.
+
+Conséquence hors test : une Schicht planifiée avant le 04.08, jamais confirmée
+parce que la Bestätigung n'existait pas encore, disparaît de la paie
+automatique et de son export DATEV. Le Mitarbeiter n'est pas payé pour une
+Schicht que la règle du Stichtag avait explicitement voulu protéger.
+
+**CORRECTION — la protection se décide une fois, à la source.** Nouvelle
+fonction exportée `istBestandGeschuetzt(monday, e)` dans `lib/woche.js`,
+appelée une seule fois par Einsatz au moment où `allEinsaetze` les construit ;
+le résultat voyage sur l'Einsatz (`e.bestandGeschuetzt`). `zaehltMit` lit ce
+drapeau au lieu de rejuger la date : `!e.bestandGeschuetzt` s'ajoute à la
+condition qui déclenche le re-contrôle de confirmation. Après le Stichtag, rien
+ne change — comportement identique aux tests ④/⑤ déjà en place.
+
+3 tests ajoutés (`audit.lohn.test.js`) : la Schicht protégée compte aux deux
+portes sans confirmation ; `istBestandGeschuetzt` bascule correctement avant/
+après le Stichtag et avec la porte débranchée ; le comportement post-Stichtag
+reste inchangé. Suite complète : 5098/5098 verts (build clean).
+
+**VERDICT — défaut majeur trouvé et corrigé, déploiement EN ATTENTE de
+l'accord de Wilfrid** (action outward-facing sur production, hors autonomie du
+mode test). Commande prête : `npx wrangler deploy`.
+
+---
+
 ## Bilan à ce stade
 
 | Scénario | Verdict | Défauts trouvés | Corrigés |
@@ -1988,16 +2038,21 @@ déployé et revérifié ; une fonction dormante nommée ; une fausse piste éca
 | Nachweis — toutes fonctions | **PASS** après correction | 1 — Büro perdu au damier ; **Feiertag dormant** | 1, déployé et revérifié |
 | Paie · clôture | **corrigé** sur son point indiscutable | 2 — dont un décalage de date | 2, déployés et revérifiés |
 | Rôles serveur | **corrigé** | 3 listes divergentes + 1 mapping | 2 déployés, 2 migrations à appliquer |
+| S-071 (Durchführung) | **corrigé**, code seul | 1 — **majeur** : deux salaires pour le même mois | 1, testé (5098/5098) ; **déploiement en attente** |
 
-**Vingt-cinq défauts en trente-cinq scénarios**, dont un dormant et deux qui neutralisaient
-ensemble une règle entière du cahier — l'un à l'affichage, l'autre à la porte qui
-gouverne la paie.
+**Vingt-six défauts en trente-six scénarios**, dont un dormant et trois qui
+neutralisaient chacun une règle entière du cahier — deux à l'affichage, un à la
+porte qui gouverne directement l'export DATEV.
 
 **Univers à ce stade :** `FINALTEST-MA-01…04`, `FINALTEST-BAU-001` (lundi nuit +
-mardi jour) et `FINALTEST-BAU-002` (lundi matin), semaine KW 33. Aucun des trois n'aurait été trouvé par un test de
-module : il a fallu qu'une personne refuse pour qu'un autre profil regarde son
-écran, et qu'une Schicht déjà confirmée soit déplacée pour que l'empreinte serve.
+mardi jour), `FINALTEST-BAU-002` (lundi matin) en KW 33, et `FINALTEST-BAU-003`
+(lundi journée) en KW 32 — semaine ajoutée pour atteindre une Schicht
+**terminée**, condition du constat de Durchführung. Aucun des défauts trouvés
+n'aurait été vu par un test de module : il a fallu qu'une personne refuse pour
+qu'un autre profil regarde son écran, qu'une Schicht déjà confirmée soit
+déplacée pour que l'empreinte serve, et deux écrans de paie ouverts côte à côte
+pour que le désaccord entre eux devienne visible.
 
-Les 5 082 tests unitaires passaient avant chacune de ces corrections. Ils ne
+Les tests unitaires passaient avant chacune de ces corrections. Ils ne
 mentaient pas — ils ne posaient simplement pas la question. C'est ce que ce
 format de test ajoute.

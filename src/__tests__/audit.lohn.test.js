@@ -17,7 +17,7 @@
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
 import { MEM, setDemo } from "../lib/storage.js";
-import { emptyBlock, allEinsaetze, setDurchfuehrung } from "../lib/woche.js";
+import { emptyBlock, allEinsaetze, setDurchfuehrung, setBestaetigungsTor, istBestandGeschuetzt } from "../lib/woche.js";
 import { dayDate } from "../lib/dates.js";
 import { normSd } from "../lib/lohn.js";
 import {
@@ -343,5 +343,51 @@ describe("F) Aufrechnung : la dette carburant et le salaire", () => {
     const r3 = await kraftstoffRepository.annehmen({ anfrageId: a3.id, betragFreigegeben: 40, notiz: "ok", bearbeiter: "K" });
     expect(r3.aufrechnung, "die offene Schuld muss jetzt verrechnet werden").toBe(12);
     expect(r3.auszahlung).toBe(28);
+  });
+});
+
+// ============================================================
+//  Test final 09.08 · S-071 — LES DEUX PORTES DISAIENT DEUX SALAIRES
+//
+//  Mesuré en production, même profil, même mois d'août :
+//    · écran « Lohn-Monat »        → 6 Einsätze · 44:00 h · 412,07 €
+//    · écran « Lohn (automatisch) » → 4 Einsätze · 29:00 h · 277,07 €
+//  L'écart = deux Schichten d'AVANT le Stichtag, jamais confirmées. La porte
+//  de la source les protège (« Bestand geschützt ») ; `zaehltMit` les
+//  re-jugeait avec sa propre règle, sans connaître le Stichtag — et chaque
+//  écran exporte son DATEV.
+// ============================================================
+describe("le Stichtag se décide une fois — le Lohn ne le rejuge pas", () => {
+  const torAn = () => setBestaetigungsTor({ conf: {}, conf2: {}, ab: "2026-08-04" });
+
+  it("une Schicht d'avant le Stichtag compte SANS confirmation, aux deux portes", () => {
+    torAn();
+    // la semaine de référence commence le 20.07.2026 — avant le 04.08
+    const E = alsEinsaetze(macheWoche({ zweiterTag: false }));
+    expect(E[0].bestandGeschuetzt, "le passé protégé se lit sur l'Einsatz").toBe(true);
+    expect(E[0].wirk.zaehlt, "la porte de la source la laisse passer").toBe(true);
+    expect(zaehltMit(E[0], {}, new Map()),
+      "…et le Lohn ne doit pas la retirer une seconde fois").toBe(true);
+    setBestaetigungsTor(null);
+  });
+
+  it("istBestandGeschuetzt : rien n'est protégé après le Stichtag, ni porte débranchée", () => {
+    const [e] = alsEinsaetze(macheWoche({ zweiterTag: false })); // Woche du 20.07
+    expect(istBestandGeschuetzt(MONTAG, e),
+      "porte débranchée = jamais protégé (le test unitaire choisit son monde)").toBe(false);
+    torAn();
+    expect(istBestandGeschuetzt(MONTAG, e), "même Schicht, porte branchée = protégée").toBe(true);
+    const lundiApres = new Date("2026-08-10T00:00:00.000Z").toISOString();
+    expect(istBestandGeschuetzt(lundiApres, e), "après le Stichtag, la protection s'éteint").toBe(false);
+    setBestaetigungsTor(null);
+  });
+
+  it("après le Stichtag, la confirmation redevient obligatoire — comportement inchangé (④/⑤)", () => {
+    // Sans protection, `zaehltMit` re-juge exactement comme avant le correctif :
+    // c'est la garantie que le fix ne relâche RIEN après le Stichtag.
+    const week = macheWoche({ zweiterTag: false });
+    const E = alsEinsaetze(week);
+    expect(zaehltMit(E[0], {}, new Map()), "non protégée, non confirmée → ne compte pas").toBe(false);
+    expect(zaehltMit(E[0], {}, alleBestaetigt(E)), "non protégée, confirmée → compte").toBe(true);
   });
 });
