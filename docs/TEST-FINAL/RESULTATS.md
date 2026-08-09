@@ -1008,9 +1008,37 @@ rend `null` partout si `kmReferenz` est `null`, et `kmReferenz` n'est calculé q
 si *toutes* les distances sont connues. Le maillon à examiner est donc `dist()` :
 il rend un nombre là où il devrait rendre `null`.
 
-**Non corrigé à ce stade** — une fonction de géodistance se touche en connaissant
-son contrat et ses appelants. Consigné comme prochaine correction, avec le calcul
-qui la prouve.
+### DÉFAUT 11 — corrigé, déployé, revérifié
+
+**La cause n'était pas `dist()`** : `distanceKm` rend bien `null` quand le
+géocodage échoue. Le fautif était l'appelant — `baustellenAdr || baustelle`, qui
+donnait le **nom** du chantier à géocoder faute d'adresse. Un géocodeur rend
+presque toujours « quelque chose », et le repli Photon n'a même pas de filtre
+pays : le nom devenait un lieu.
+
+**Correction minimale, parce que le reste savait déjà se taire.** `umweg != null`
+n'exclut personne, et `kmFahrgemeinschaft` exige que **tous** les détours soient
+connus — donc `ersparnisRechnen` rend `null` partout dès qu'une distance manque.
+Il suffisait de ne plus fournir un faux repère : `const zielAdresse =
+clean(baustellenAdr)`, utilisé aux trois endroits.
+
+**IST après correction — mesuré en production :**
+
+| Avant | Après |
+|---|---|
+| `−3843,4 KM · 326,7 L · 588,04 €` | **⚠ ERSPARNIS UNBEKANNT — ADRESSEN PRÜFEN** |
+| note `SEHR GUT GEEIGNET` | note **`GUT GEEIGNET`** |
+| argument « + kleiner Umweg (0 km) » | disparu — il reposait sur la fausse distance |
+| regroupement proposé | **toujours proposé**, avec ses vrais arguments |
+
+Trois choses s'y lisent. Le chiffre faux a disparu. L'app **avait déjà** l'état
+« économie inconnue » — le faux nombre l'empêchait simplement de l'atteindre. Et
+la note baisse d'elle-même : sans économie connue, elle cesse de se vanter.
+
+**Trois bancs**, avec un `dist` qui ne répond que sur une vraie adresse — comme
+un géocodeur honnête : économie nulle et non fantaisiste quand l'adresse manque,
+regroupement toujours possible, et économie chiffrée qui revient dès que
+l'adresse existe.
 
 ---
 
@@ -1031,11 +1059,11 @@ qui la prouve.
 | S-031 | **PASS** sur l'explication | — | données de test à compléter |
 | S-022 | **PASS** (chemin Fuhrpark) | 1 — **date du verrou** | 1, déployé |
 | S-121 | **PASS** | — | — |
-| S-031 (fin) | **PASS** | 1 — économie fantôme | à corriger (geo) |
+| S-031 (fin) | **PASS** | 1 — économie fantôme | 1, déployé et revérifié |
 | Paie · clôture | **corrigé** sur son point indiscutable | 2 — dont un décalage de date | 2, déployés et revérifiés |
 | Rôles serveur | **corrigé** | 3 listes divergentes + 1 mapping | 2 déployés, 2 migrations à appliquer |
 
-**Dix défauts en quatorze scénarios**, dont un dormant et deux qui neutralisaient
+**Onze défauts en quinze scénarios**, dont un dormant et deux qui neutralisaient
 ensemble une règle entière du cahier — l'un à l'affichage, l'autre à la porte qui
 gouverne la paie.
 
