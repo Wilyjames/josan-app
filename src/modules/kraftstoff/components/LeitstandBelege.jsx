@@ -130,7 +130,14 @@ function TransaktionsKarte({ a, phase, lt, wer, toast }) {
     setBusy(true);
     try {
       const r = await lt.erinnern({ belegId: a.beleg.id });
-      toast && toast(`🔔 ${tt("Erinnerung gesendet")} — ${a.name || a.maId} · ${tt("Stufe")} ${r.stufe}`);
+      // 09.08 : le message compte comme le bouton, pas comme la base.
+      // En interne, `erinnerungsStufe` vaut 1 dès la CRÉATION du Beleg, avant
+      // tout rappel — le nombre de rappels envoyés est donc `stufe - 1`. Le
+      // bouton l'affiche déjà ainsi (« 1× erinnert »). Le toast, lui, montrait
+      // la valeur brute : au tout premier rappel il annonçait « Stufe 2 »
+      // pendant que le bouton, à trois centimètres, disait « 1× erinnert ».
+      // Deux compteurs pour la même chose, deux nombres différents.
+      toast && toast(`🔔 ${tt("Erinnerung gesendet")} — ${a.name || a.maId} · ${Math.max(1, r.stufe - 1)}. ${tt("Erinnerung")}`);
     } catch (e) { toast && toast(e.message, "err"); }
     setBusy(false);
   };
