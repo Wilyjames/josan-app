@@ -1236,6 +1236,54 @@ production.
 
 ---
 
+# S-051 (fin de chaîne) — L'AVERTISSEMENT S'ARRÊTAIT AVANT CEUX QUI DÉCIDENT
+
+**Chaîne** — U-006 · le conducteur envoie, le gestionnaire Kraftstoff paie.
+
+Une fois la date de TÜV enfin transmise (défaut n°12), j'ai poussé la chaîne
+jusqu'à sa conséquence métier — le remboursement. Deux écrans manquaient.
+
+**SOLL.** L'avertissement sert à qui décide. À l'étape ⑤ — intitulée *« Alles
+prüfen & senden »*, le dernier écran avant l'engagement — et sur la carte du
+gestionnaire, qui libère l'argent.
+
+**IST.** Étape ⑤ : `🚗 Fahrzeug — Auto · DA-ERB 550 · 8 l/100 km`. Rien d'autre.
+L'avertissement vu à l'étape précédente avait disparu **au moment de décider**.
+Carte du gestionnaire : `🚗 Auto · DA-ERB 550 · Honda`, puis les boutons
+`✓ Annehmen` / `✕ Ablehnen`. Le Kraftstoff-Manager libérait un remboursement
+sans savoir que le véhicule est aujourd'hui interdit de circulation.
+
+Et l'envoi passe : c'est **voulu**. `fahrzeugNutzungssperre` bloque la
+*Zuordnung* et **avertit** à la sélection. Je n'ai pas touché à cette règle —
+je lui ai donné les yeux qui lui manquaient.
+
+**CORRECTION.** L'avertissement suit jusqu'à ⑤. Sur la carte du gestionnaire,
+une puce rouge portant la **date**, pas un verdict :
+`⛔ TÜV ABGELAUFEN (01.02.2026)`.
+
+Ce choix se justifie : le trajet a pu être parfaitement légal et le contrôle
+expirer depuis. Écrire *« ce trajet était interdit »* serait juger le passé avec
+la montre d'aujourd'hui — **l'erreur exacte corrigée ce matin dans le
+covoiturage** (S-022). Le gestionnaire voit le fait et tranche.
+
+Nouvelle clé `TÜV abgelaufen`, traduite dans les cinq langues : le banc i18n l'a
+exigée avant de laisser passer la suite, et il avait raison.
+
+**MÉTHODE NAVIGATEUR.** Envoyer réellement la demande comme `FINALTEST-MA-01`
+(elle apparaît `EINGEREICHT · 0,42 €`), puis quitter la vue Mitarbeiter, ouvrir
+le module **Kraftstoff → Anfragen** et lire la carte. Après correction :
+
+```
+🚗 Auto · DA-ERB 550 · Honda
+⛔ TÜV ABGELAUFEN (01.02.2026)      ≈ 2,6 km
+Vorschlag 0,42 €   Freigegeben [0,42]   ✓ Annehmen  ✕ Ablehnen
+```
+
+**VERDICT — PASS après correction.** Défaut n°13. Chaîne complète : une
+personne demande, une autre voit ce qu'elle doit voir, et décide.
+
+---
+
 ## Bilan à ce stade
 
 | Scénario | Verdict | Défauts trouvés | Corrigés |
@@ -1257,10 +1305,11 @@ production.
 | S-035 / S-040 | **PASS** | — | 1 question d'ergonomie à trancher |
 | S-051 | **PASS** | — | — |
 | S-051 (④ Fahrzeug) | **PASS** après correction | 1 — véhicule interdit proposé sans avertissement | 1, déployé et revérifié |
+| S-051 (⑤ + Leitstand) | **PASS** après correction | 1 — l'alerte ne suivait pas jusqu'aux écrans de décision | 1, déployé et revérifié |
 | Paie · clôture | **corrigé** sur son point indiscutable | 2 — dont un décalage de date | 2, déployés et revérifiés |
 | Rôles serveur | **corrigé** | 3 listes divergentes + 1 mapping | 2 déployés, 2 migrations à appliquer |
 
-**Douze défauts en dix-neuf scénarios**, dont un dormant et deux qui neutralisaient
+**Treize défauts en dix-neuf scénarios**, dont un dormant et deux qui neutralisaient
 ensemble une règle entière du cahier — l'un à l'affichage, l'autre à la porte qui
 gouverne la paie.
 
