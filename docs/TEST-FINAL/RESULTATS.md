@@ -436,6 +436,33 @@ confirmé ne le voyait jamais. Ce scénario n'aurait pas pu être joué.
 
 ---
 
+## S-010 — Deux Schichten trop rapprochées · **PASS**
+
+### Scénario
+`FINALTEST-MA-01` travaille déjà la nuit du lundi (`22:00-05:00`,
+`FINALTEST-BAU-001`). L'Einsatzleitung l'ajoute **le même lundi** au chantier du
+matin `FINALTEST-BAU-002` (`08:00-16:00`).
+
+### SOLL (§4 du cahier de juillet)
+**Warnung, jamais un blocage.** L'Einsatzleitung doit pouvoir le faire — c'est
+parfois nécessaire — mais en le sachant.
+
+### IST — l'app en dit plus que le scénario n'en demandait
+La ligne de MA-01 porte **cinq** indicateurs :
+
+| Puce | Sens | Exact ? |
+|---|---|---|
+| `Σ 14:00 H/W` | total de sa semaine | 7:30 (matin) + 6:30 (nuit) = **14:00** ✅ |
+| **`⏱ 6.0 H`** | repos entre les deux | 16:00 → 22:00 = **6 h** ✅ |
+| **`DOPPEL: 2×`** | deux fois le même jour | ✅ |
+| **`⚠ >10H`** | plus de 10 h dans la journée | ✅ |
+| **`⚠ <11H RUHE`** | repos sous le minimum légal | ✅ |
+
+Et surtout : **l'affectation est passée**. Rien n'a été refusé. C'est bien un
+avertissement, pas un verrou.
+
+---
+
 ## Bilan à ce stade
 
 | Scénario | Verdict | Défauts trouvés | Corrigés |
@@ -447,8 +474,9 @@ confirmé ne le voyait jamais. Ce scénario n'aurait pas pu être joué.
 | S-005 | **PASS** après correction | 2 — **majeurs** | 2, déployés et revérifiés |
 | S-006 | **PASS** | — | — |
 | S-007 | **PASS** | — | — |
+| S-010 | **PASS** | — | — |
 
-**Quatre défauts en sept scénarios**, dont un dormant et deux qui neutralisaient
+**Quatre défauts en huit scénarios**, dont un dormant et deux qui neutralisaient
 ensemble une règle entière du cahier — l'un à l'affichage, l'autre à la porte qui
 gouverne la paie.
 
