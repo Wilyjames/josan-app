@@ -463,6 +463,55 @@ avertissement, pas un verrou.
 
 ---
 
+## ⚠ QUESTION OUVERTE — la paie compte des Schichten qui n'ont pas eu lieu
+
+Trouvé en vérifiant la ligne « Lohn ne compte encore aucune heure » du §4 —
+vraie à la planification, mais qui devient autre chose après la confirmation.
+
+### Ce que l'écran `Lohn (automatisch)` affiche, aujourd'hui 09.08
+
+| Élément | Valeur |
+|---|---|
+| Total | **21,5 h** |
+| `FINALTEST-MA-01` | 1 Einsatz · **6:30 h** — Schicht du **10.08** |
+| `FINALTEST-MA-03` | 1 Einsatz · **7:30 h** — Schicht du **11.08** |
+| `FINALTEST-MA-04` | 1 Einsatz · **7:30 h** — Schicht du **10.08** |
+| Prüfassistent | **« ✓ ABSCHLUSSBEREIT · Keine Auffälligkeiten — der Monat kann abgeschlossen werden »** |
+
+**Les trois Schichten sont dans le futur.** Aucune Durchführung n'a été
+constatée. Et le mois est déclaré prêt à être clôturé.
+
+### Ce que dit le code
+`Lohn` applique la porte de confirmation — sa propre phrase le dit : *« Es zählen
+nur bestätigte Stunden (grün) »*. Mais `statusWirkung` (`lohn.js:14`) rend
+`{zaehlt:true, lohn:true}` **par défaut**, tant que personne n'a marqué
+« nicht durchgeführt ». Le plan est donc présumé exécuté, et une Schicht à venir
+compte dès qu'elle est confirmée.
+
+### Ce que dit le cahier
+Le §6 place l'entrée en paie **après** la Durchführung : *« Durchführung →
+marquer "Schicht wie geplant durchgeführt" → Lohn : les heures doivent être
+présentes. »* Il dit ce qui doit être vrai **après**, pas ce qui doit être faux
+**avant** — la lettre du cahier n'est donc pas violée.
+
+### Pourquoi je ne corrige pas de moi-même
+Changer cela touche **la paie réelle** de l'entreprise, pas un affichage. Deux
+lectures se défendent :
+
+1. **Présomption d'exécution** (comportement actuel) : le planifié-confirmé
+   compte, et l'Einsatzleitung retire ce qui n'a pas eu lieu. Pratique pour un
+   mois en cours, dangereux à la clôture.
+2. **Constat requis** : rien ne compte avant la Durchführung. Exact, mais
+   impose de constater chaque Schicht avant toute clôture.
+
+Le point qui me paraît indiscutable quelle que soit la lecture retenue : **un
+mois ne devrait pas être déclaré `ABSCHLUSSBEREIT` tant qu'il contient des
+Schichten futures ou non constatées.** Aujourd'hui il l'est.
+
+**→ Décision attendue de Wilfrid.** Verdict provisoire : `SPEC-CONFLICT`.
+
+---
+
 ## Bilan à ce stade
 
 | Scénario | Verdict | Défauts trouvés | Corrigés |
