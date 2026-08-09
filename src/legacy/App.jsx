@@ -6122,7 +6122,17 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
       const dLeft=tageBis(next.start,now);
       const u=dLeft<=0?"today":dLeft<=1?"d1":dLeft<=3?"d3":"far";
       return(<div className={"next-card "+u}>
-        <div className="next-top"><span className="next-kick">{dLeft<=0?tt("HEUTE"):dLeft===1?tt("MORGEN"):`${tt("IN")} ${dLeft} ${tt("TAGEN")}`} {tt("· NÄCHSTE SCHICHT")}</span>
+        {/* Wilfrid, 09.08 : « ab heute c'est pas 3 jours ». Le nombre était juste
+            — dimanche → mercredi FONT trois jours — mais la carte le posait à
+            côté d'un décompte de durée (« in 2 Tagen 7 Std ») : deux nombres,
+            deux règles, et au lecteur de deviner lequel désigne son jour de
+            travail. À 23 h 57 le 3 devient 2 en trois minutes. Le hasard
+            achevait la confusion : Mittwoch est AUSSI le 3ᵉ jour de la semaine,
+            si bien que le compte paraissait partir du lundi.
+            Au-delà de demain, la carte NOMME le jour. Un nom ne se recalcule
+            pas à minuit et ne contredit aucun décompte. HEUTE et MORGEN
+            restent : là, le mot est plus court que la date et tout aussi sûr. */}
+        <div className="next-top"><span className="next-kick">{dLeft<=0?tt("HEUTE"):dLeft===1?tt("MORGEN"):`${tt(DAYS[(next.start.getDay()+6)%7])} ${dateLabel(next.start)}`} {tt("· NÄCHSTE SCHICHT")}</span>
           <span className="next-count">{fmtCountdown(diff)}</span></div>
         <div className="next-main"><b>{next.baustelle}</b><span>{next.uhrzeit} · {next.funktion}</span></div>
         {next.tp&&<div className="next-psa soft">📍 {next.tp}</div>}
