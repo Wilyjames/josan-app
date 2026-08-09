@@ -811,14 +811,28 @@ async function rpcLeitstand(name, params, uuidNoetig) {
 
 async function tablesFahrzeuge() {
   const supabase = await sb();
+  // Test final 09.08 — `tuev_bis` MANQUAIT à cette projection.
+  //
+  // La Kraftstoff-Anfrage écrit pourtant l'avertissement, à deux endroits de
+  // la même ligne : « · ⛔ TÜV » et « TÜV abgelaufen — bitte melden »
+  // (KraftstoffAnfrage.jsx:445-455). Il se calcule depuis `f.tuevBis` — un
+  // champ que cette requête ne demandait pas et ne recopiait pas. Sur le
+  // backend « tables », l'avertissement ne pouvait donc JAMAIS s'afficher.
+  //
+  // Mesuré en production : DA-ERB 550 (tuev_bis = 2026-02-01, expiré depuis
+  // février) apparaissait dans la liste des véhicules, sélectionnable, sans
+  // un mot — alors que sa fiche Fuhrpark porte « TÜV abgelaufen — Fahrzeug
+  // darf nicht genutzt/zugeordnet werden ». Le Fuhrpark savait ; le
+  // Kraftstoff, lui, ne recevait pas de quoi le dire.
   const { data, error } = await supabase.from("fahrzeuge")
-    .select("id,kennzeichen,typ,verbrauch_l_100km,status,aktueller_mitarbeiter_id")
+    .select("id,kennzeichen,typ,verbrauch_l_100km,status,aktueller_mitarbeiter_id,tuev_bis")
     .neq("status", "ausgemustert").order("kennzeichen");
   if (error) throw new Error("fahrzeuge: " + error.message);
   return (data || []).map((f) => ({
     id: f.id, kennzeichen: f.kennzeichen, typ: f.typ,
     verbrauch: f.verbrauch_l_100km, status: f.status,
     mitarbeiterUuid: f.aktueller_mitarbeiter_id,
+    tuevBis: f.tuev_bis || null,
   }));
 }
 
