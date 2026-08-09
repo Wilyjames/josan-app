@@ -645,6 +645,25 @@ export function fgAnalyse({
     .filter((f) => f && f.status === "Bestätigt" && norm(f.baustelle) === norm(baustelle) && f.fahrer)
     .flatMap((f) => [f.fahrer.maId, norm(f.fahrer.name)]).filter(Boolean));
   const R = fgRegelnMitStandard(regeln);
+  // Test final 09.08 — UN NOM DE CHANTIER N'EST PAS UNE ADRESSE.
+  //
+  // Les distances se calculaient contre `baustellenAdr || baustelle` : faute
+  // d'adresse, on géocodait le NOM. Or les géocodeurs rendent presque toujours
+  // « quelque chose » — le repli Photon n'a même pas de filtre pays. Mesuré sur
+  // FINALTEST-BAU-002, sans adresse : l'app annonçait une économie de
+  // « −3 843,4 km · 326,7 L · 588,04 € » pour DEUX personnes sur UNE vacation,
+  // soit un chantier à 1 921 km de Saarbrücken.
+  //
+  // Ce n'était pas qu'un affichage : le §6 fait remonter cette économie à la
+  // Statistik, où elle aurait faussé la rentabilité du chantier sans que
+  // personne puisse dire d'où venait le chiffre.
+  //
+  // Le reste du calcul savait déjà se taire : `umweg != null` n'exclut
+  // personne, et `kmFahrgemeinschaft` exige que TOUS les détours soient connus,
+  // donc `ersparnisRechnen` rend `null` partout. Il suffisait de ne plus lui
+  // fournir un faux repère. Sans adresse de chantier : on groupe encore (même
+  // point de départ, même heure), on n'annonce plus d'économie.
+  const zielAdresse = clean(baustellenAdr);
   const leer = { datum, baustelle: clean(baustelle), vorschlaege: [],
     adressePruefen: [], bereitsUnterwegs: [], alleine: [], ohneFahrer: [] };
   if (!datum || !clean(baustelle)) return leer;
@@ -786,7 +805,7 @@ export function fgAnalyse({
         // petit ; au-delà du seuil réglé, il attend la voiture suivante.
         const bewertet = uebrige.map((p) => {
           const gleicheTuer = p.unterkunftId && p.unterkunftId === fahrer.unterkunftId;
-          const u = gleicheTuer ? 0 : umwegKm(dist, fahrer.start, p.start, baustellenAdr || baustelle);
+          const u = gleicheTuer ? 0 : umwegKm(dist, fahrer.start, p.start, zielAdresse);
           return { p, umweg: u };
         }).sort((a, b) => (a.umweg ?? 9e9) - (b.umweg ?? 9e9));
         const genommen = new Set([fahrer]);
@@ -808,11 +827,11 @@ export function fgAnalyse({
         }
         // ---- §7 : les économies, à partir des distances connues ----
         const alle = [fahrer, ...mitfahrer];
-        const einzeln = alle.map((p) => dist(p.start, baustellenAdr || baustelle));
+        const einzeln = alle.map((p) => dist(p.start, zielAdresse));
         const gesamtUmweg = mitfahrer.reduce((s, m) => s + (m.umweg ?? 0), 0);
         const kmReferenz = einzeln.every((k) => k != null)
           ? einzeln.reduce((s, k) => s + 2 * k, 0) : null;
-        const fahrerKm = dist(fahrer.start, baustellenAdr || baustelle);
+        const fahrerKm = dist(fahrer.start, zielAdresse);
         const kmFahrgemeinschaft = fahrerKm != null && mitfahrer.every((m) => m.umweg != null)
           ? 2 * (fahrerKm + gesamtUmweg) : null;
         const ersparnis = ersparnisRechnen({ kmReferenz, kmFahrgemeinschaft,

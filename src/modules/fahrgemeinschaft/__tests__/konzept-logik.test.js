@@ -464,3 +464,52 @@ describe("le TÜV se juge au jour du trajet, pas au jour où on regarde", () => 
       .toBeGreaterThan(0);
   });
 });
+
+// ============================================================
+//  Test final 09.08 — UN NOM DE CHANTIER N'EST PAS UNE ADRESSE.
+//
+//  Mesuré sur la production : FINALTEST-BAU-002, créé sans adresse,
+//  produisait « −3 843,4 km · 326,7 L · 588,04 € » d'économie pour DEUX
+//  personnes sur UNE vacation — un chantier à 1 921 km de Saarbrücken. Les
+//  distances étaient calculées contre `baustellenAdr || baustelle`, donc
+//  contre le NOM quand l'adresse manquait, et les géocodeurs rendent
+//  presque toujours « quelque chose ».
+//
+//  Le §6 fait remonter cette économie à la Statistik : un chiffre inventé
+//  y aurait faussé la rentabilité du chantier.
+// ============================================================
+describe("sans adresse de chantier, on groupe encore mais on n'invente aucune économie", () => {
+  // `dist` ne répond que si la CIBLE est une vraie adresse — comme un
+  // géocodeur honnête. Si on lui passe un nom de chantier, il ne sait pas.
+  const distStricte = (a, b) => (b === FFM ? 20 : null);
+
+  it("l'économie est NULLE, pas fantaisiste, quand l'adresse manque", () => {
+    const r = fgAnalyse({
+      datum: "2026-08-10", baustelle: "Frankfurt West", baustellenAdr: "",
+      eintraege: ["Anton", "Bruno"].map((n) => EINTRAG(n)),
+      mitarbeiter: MA, zuordnungen: ZUORD, fahrzeuge: FZ, fuehrerscheine: FS,
+      dist: distStricte,
+    });
+    for (const v of r.vorschlaege) {
+      expect(v.kmErsparnis, "aucun kilomètre inventé").toBeNull();
+      expect(v.betrag, "aucun euro inventé").toBeNull();
+    }
+  });
+
+  it("mais le regroupement reste possible — l'économie n'est pas la raison de grouper", () => {
+    const r = fgAnalyse({
+      datum: "2026-08-10", baustelle: "Frankfurt West", baustellenAdr: "",
+      eintraege: ["Anton", "Bruno"].map((n) => EINTRAG(n)),
+      mitarbeiter: MA, zuordnungen: ZUORD, fahrzeuge: FZ, fuehrerscheine: FS,
+      dist: distStricte,
+    });
+    expect(r.vorschlaege.length + r.alleine.length + r.ohneFahrer.length,
+      "l'analyse répond quelque chose plutôt que de disparaître").toBeGreaterThan(0);
+  });
+
+  it("avec une vraie adresse, l'économie revient — la correction ne casse pas le calcul", () => {
+    const r = analyse({});
+    const chiffres = r.vorschlaege.filter((v) => v.kmErsparnis != null);
+    expect(chiffres.length, "adresse connue → économie chiffrée").toBeGreaterThan(0);
+  });
+});
