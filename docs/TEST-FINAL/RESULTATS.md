@@ -562,6 +562,44 @@ code est là). C'est une troisième espèce, qu'aucun test de module n'aurait vu
 
 ---
 
+## S-140 (partiel) — Chaque profil voit son menu, et rien de plus · **PASS sur 2 profils, 7 accessibles sur 14**
+
+### Ce que le compte permet
+Le compte connecté porte **7 profils** : Administrator · Statistiker ·
+Materialwirtschaft · LN-Management · Fuhrpark · Kraftstoff · Lohnbuchhaltung.
+**Manquent** : Geschäftsführung, Teamleiter, **Einsatzleiter**, Unterkunft,
+Fahrgemeinschaft, Projektmanager, Verwaltung.
+
+C'est notable : l'`Einsatzleiter` est le profil qui exécute la plupart des
+scénarios. J'ai agi jusqu'ici en `Administrator`, qui voit tout — les gestes sont
+donc justes, mais **ce que voit un Einsatzleiter n'est pas encore testé**.
+Ajouter des rôles à un compte réel n'est pas un geste que je pose seul.
+
+### Vérification menu par menu, contre la matrice du code
+
+| Profil | Droits déclarés | Entrées à l'écran | Verdict |
+|---|---|---|---|
+| Materialwirtschaft | 13 (dont 1 doublon) | **12** | ✅ exact |
+| LN-Management | 13 (dont 1 doublon) | **12** | ✅ exact |
+
+**Materialwirtschaft** : Monat & Statistik · Wochenplan · Wochen-Übersicht ·
+Wochenbilanz · Baustellen-Postfach · Datencenter · **Material** · **Material-QR**
+· Mitteilungen · Meine Aufgaben · Mein Konto · Showroom.
+Ni Lohn, ni Fuhrpark, ni Statistik, ni LN. Isolation correcte.
+
+**LN-Management** : la même base, plus **Leistungsnachweise** (badge **4**, un
+besoin par Schicht planifiée) et **Speicher**. Pas de Material.
+
+### Un détail vérifié plutôt que signalé
+`DISPO_ALLOW` contient **`datencenter` en double** pour chaque profil (une fois
+en propre, une fois via `STATS_BASE`). À l'écran, **aucun doublon** : le menu se
+construit en filtrant `NAVG`, où chaque Bereich n'existe qu'une fois. C'est une
+redondance de données, sans effet — 13 droits − 1 doublon = 12 entrées, et le
+compte tombe juste. Noté, pas corrigé : toucher la matrice des droits en
+production pour un gain nul serait un risque sans contrepartie.
+
+---
+
 ## Bilan à ce stade
 
 | Scénario | Verdict | Défauts trouvés | Corrigés |
@@ -575,6 +613,7 @@ code est là). C'est une troisième espèce, qu'aucun test de module n'aurait vu
 | S-007 | **PASS** | — | — |
 | S-008 | **BLOCKED** — raison nommée | 1 constat de configuration | — (décision Wilfrid) |
 | S-010 | **PASS** | — | — |
+| S-140 (partiel) | **PASS** sur 2 profils | — | — |
 
 **Quatre défauts en huit scénarios**, dont un dormant et deux qui neutralisaient
 ensemble une règle entière du cahier — l'un à l'affichage, l'autre à la porte qui
