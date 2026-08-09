@@ -600,6 +600,70 @@ production pour un gain nul serait un risque sans contrepartie.
 
 ---
 
+## La question de la paie — **corrigée sur son point indiscutable**, et deux défauts trouvés en chemin
+
+### DÉFAUT 5 — la règle qui devait l'empêcher n'avait aucun moyen de s'exécuter
+
+La règle existait, en `schwere: "hoch"` donc bloquante :
+*« Schicht(en) mit Stunden, aber ohne Durchführungs-Nachweis »*. Elle teste
+`s.durchgefuehrt === false`. Or **`lohnZeilenAus` ne pose jamais ce champ** — il
+n'existe pas dans l'objet construit. Troisième fois de la journée qu'une règle
+écrite et testée n'a aucun chemin pour s'exécuter, et celle-ci gardait l'argent.
+
+**Ce que j'ai corrigé, et ce que je n'ai pas tranché.** La question « le
+planifié-confirmé doit-il compter avant la Durchführung ? » reste à Wilfrid :
+elle engage la paie. J'ai corrigé le seul point qui ne dépend d'aucune des deux
+lectures — **une Schicht qui n'a pas encore eu lieu ne peut pas avoir été
+constatée**, et un mois qui en contient ne se clôt pas. Ce n'est pas un jugement
+sur quelqu'un : c'est une impossibilité de calendrier.
+
+**Une erreur de conception que j'ai faite puis corrigée :** ma première version
+lisait l'horloge *dans* la fonction pure. Huit bancs sont tombés — leurs fixtures
+posent des dates fixes, et le module devenait dépendant du jour où on le lance.
+C'était ma règle qui débordait, pas leurs fixtures. La date est désormais
+**fournie** par les deux composants qui connaissent le calendrier ; sans elle, la
+règle ne s'exécute pas.
+
+### DÉFAUT 6 — la date d'une Schicht reculait d'un jour, en Allemagne toujours
+
+Trouvé **en vérifiant ma propre correction** : la garde signalait la Schicht du
+mardi 11.08 et **pas** celles du lundi 10.08, alors que les trois sont à venir.
+Ce n'était pas la garde qui débordait — c'était la date qui était fausse.
+
+`lohnZeilenAus` la construisait avec `toISOString()`, qui rend la date **UTC**.
+Une Schicht du lundi 10.08 commençant à minuit heure locale (UTC+2 en été)
+devient `2026-08-09`. Le décalage vaut pour tout fuseau à l'est de UTC — donc
+pour l'Allemagne, **tout le temps**.
+
+**Ce que ça coûtait au-delà de ma garde :** cette date est affichée à la
+Lohnbuchhaltung dans le détail de chaque Schicht, et la règle « deux fois le même
+jour » comparait des journées décalées. Une Schicht de nuit pouvait être
+rattachée à la veille sous les yeux de celle qui paie.
+
+`isoDay` (`lib/dates.js`) lit la date locale et était déjà l'outil utilisé
+ailleurs, notamment par l'empreinte de confirmation.
+
+### IST après les deux corrections — mesuré en production
+
+| Avant | Après |
+|---|---|
+| `✓ ABSCHLUSSBEREIT · Keine Auffälligkeiten` | **`⚠ 3 SCHWERE PUNKTE OFFEN`** |
+| — | MA-01, MA-03 **et** MA-04, chacun : *« 1 Schicht(en) liegen noch in der Zukunft und zählen bereits Stunden »* |
+
+Les **trois**, et non plus un seul : c'est la correction de la date qui a fait
+apparaître les deux Schichten du lundi que le décalage UTC masquait. Les deux
+défauts se cachaient l'un l'autre.
+
+### Le piège de déploiement, deuxième fois
+Le Service Worker **et** le HTML mis en cache ont servi l'ancien bundle malgré
+`unregister()`, vidage des `caches` et rechargement. Il a fallu une navigation
+neuve avec paramètre (`/?frisch=…`). La source d'origine, elle, référençait bien
+le nouveau bundle — le déploiement était bon, c'est le poste client qui restait
+en arrière. **Pour l'équipe : une correction déployée peut n'atteindre les
+téléphones qu'après plusieurs rechargements.**
+
+---
+
 ## Bilan à ce stade
 
 | Scénario | Verdict | Défauts trouvés | Corrigés |
@@ -614,8 +678,9 @@ production pour un gain nul serait un risque sans contrepartie.
 | S-008 | **BLOCKED** — raison nommée | 1 constat de configuration | — (décision Wilfrid) |
 | S-010 | **PASS** | — | — |
 | S-140 (partiel) | **PASS** sur 2 profils | — | — |
+| Paie · clôture | **corrigé** sur son point indiscutable | 2 — dont un décalage de date | 2, déployés et revérifiés |
 
-**Quatre défauts en huit scénarios**, dont un dormant et deux qui neutralisaient
+**Six défauts en dix scénarios**, dont un dormant et deux qui neutralisaient
 ensemble une règle entière du cahier — l'un à l'affichage, l'autre à la porte qui
 gouverne la paie.
 
