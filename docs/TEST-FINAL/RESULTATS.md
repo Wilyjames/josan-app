@@ -879,6 +879,47 @@ Gültigkeitszeitraum »*.
 
 ---
 
+## DÉFAUT 10 — le TÜV était jugé au jour du clic, pas au jour où la voiture roule
+
+**Trouvé grâce à Wilfrid.** En essayant d'affecter un véhicule, il écrit : *« il
+faut d'abord régler la TÜV »*.
+
+### Première vérification : ce qu'il voyait n'était pas un blocage
+`FINALTEST-FZ-02` porte le badge rouge **`0 TAGE`**. La règle
+(`fuhrpark/logic.js:35`) distingue pourtant quatre états : `abgelaufen`
+(`tage < 0`), `dringend` (`≤ 7`, **rouge**), `bald` (`≤ 30`, orange), `ok`. Seul
+`abgelaufen` bloque. Sa carte ne portait donc **aucun** bandeau ⛔ — contrairement
+au Honda expiré — et son sélecteur de conducteur était ouvert.
+
+Le rouge à 0 jour **ressemble** à un blocage sans en être un. Ce n'est pas un
+défaut ; c'est la lecture naturelle d'un badge rouge, et elle m'a mené au vrai.
+
+### Le vrai défaut, découvert en cherchant pourquoi
+`fahrzeugNutzungssperre(fahrzeug, now)` **accepte une date**. Partout dans la
+Fahrgemeinschaft, elle était appelée **sans** : `sperreFn(fz)`. Elle demandait
+donc *« ce TÜV est-il expiré MAINTENANT ? »* — et non *« le sera-t-il le jour du
+trajet ? »*.
+
+**Conséquence :** on pouvait planifier pour demain une voiture dont le TÜV tombe
+ce soir. Le §9 dit l'inverse — *« avant expiration : affectation possible ; après
+expiration : impossible »* — et « après » se compte au jour où la voiture roule.
+
+### Ce qui rend ce défaut parlant
+Le **permis**, lui, était déjà jugé au bon jour : `fahrbereitAm(fs, datum)`,
+**deux lignes plus haut dans la même fonction**, avec le commentaire *« valide LE
+JOUR DU TRAJET »*. Le motif existait, il n'avait pas été appliqué au véhicule.
+
+### Correction
+Aux deux endroits qui connaissent la date : la règle 7 de l'analyse
+(`amTagDatum(datum)`) et le contrôle d'actualité d'un covoiturage déjà confirmé
+(`amTagDatum(fg.datum)`).
+
+**Trois bancs** : la règle reçoit bien la date de la Schicht ; une voiture dont le
+TÜV tombe **la veille** du trajet est écartée ; celle dont il court **encore ce
+jour-là** reste proposable — 0 jour restant n'est pas expiré.
+
+---
+
 ## Bilan à ce stade
 
 | Scénario | Verdict | Défauts trouvés | Corrigés |
@@ -894,11 +935,11 @@ Gültigkeitszeitraum »*.
 | S-010 | **PASS** | — | — |
 | S-140 | **PASS** sur 5 profils | — | — |
 | S-031 | **PASS** sur l'explication | — | données de test à compléter |
-| S-022 | **PASS** (chemin Fuhrpark) | — | — |
+| S-022 | **PASS** (chemin Fuhrpark) | 1 — **date du verrou** | 1, déployé |
 | Paie · clôture | **corrigé** sur son point indiscutable | 2 — dont un décalage de date | 2, déployés et revérifiés |
 | Rôles serveur | **corrigé** | 3 listes divergentes + 1 mapping | 2 déployés, 2 migrations à appliquer |
 
-**Neuf défauts en dix scénarios**, dont un dormant et deux qui neutralisaient
+**Dix défauts en treize scénarios**, dont un dormant et deux qui neutralisaient
 ensemble une règle entière du cahier — l'un à l'affichage, l'autre à la porte qui
 gouverne la paie.
 
