@@ -1998,9 +1998,68 @@ portes sans confirmation ; `istBestandGeschuetzt` bascule correctement avant/
 après le Stichtag et avec la porte débranchée ; le comportement post-Stichtag
 reste inchangé. Suite complète : 5098/5098 verts (build clean).
 
-**VERDICT — défaut majeur trouvé et corrigé, déploiement EN ATTENTE de
-l'accord de Wilfrid** (action outward-facing sur production, hors autonomie du
-mode test). Commande prête : `npx wrangler deploy`.
+**VERDICT — défaut majeur corrigé, déployé et revérifié.** Après déploiement,
+les deux écrans affichent `6 · 44:00 · 412,07 €`. Le `MONATSABSCHLUSS` est passé
+de `15 OFFEN` à `16 OFFEN` : une Schicht de plus est visible, donc un point de
+contrôle de plus à trancher — c'est le comportement juste, elle était invisible.
+
+**Wilfrid, à cette occasion : « deploie tjrs toi meme »** — autorisation
+durable, plus de demande d'accord avant `wrangler deploy`.
+
+---
+
+# S-071 / S-072 — LE CONSTAT COMMANDE LA PAIE, ET L'ACCUSATION PARTAIT SEULE
+
+**La mesure, sur la Schicht du 03.08.** `FINALTEST-MA-04` constaté
+**durchgeführt**, `FINALTEST-MA-01` constaté **nicht durchgeführt** :
+
+| | avant constat | après |
+|---|---|---|
+| **MA-01** (✗ non effectué) | 3 · 21:30 · 412,07 € | **2 · 14:00 · 277,07 €** |
+| **MA-04** (✓ effectué) | 2 · 15:00 | **2 · 15:00 — inchangé** |
+| Somme | 6 · 44:00 | **5 · 36:30** |
+
+Exactement les 7:30 h et 135,00 € de MA-01 retirés, rien d'autre touché, **et
+les deux écrans restent d'accord** — le correctif précédent tient sous une
+seconde variable. **S-071 PASS** (constater le normal ne recalcule rien) ·
+**S-072 PASS** (la Schicht non effectuée quitte la paie et les deux DATEV).
+
+## DÉFAUT n°27 — « Grund (Pflicht) » était pré-rempli sur la pire des six
+
+Trouvé en jouant S-072, pas en lisant le code. Le `<select>` du motif partait
+sur `nicht_erschienen` (`useState("nicht_erschienen")`) et n'avait **aucune
+option vide** : le garde-fou `if (!grundId)` était du **code mort**, il ne
+pouvait jamais se déclencher. L'étiquette disait « Pflicht » et ne demandait
+rien.
+
+Cliquer « Speichern & Mitarbeiter informieren » sans avoir rien choisi
+envoyait trois choses :
+
+1. le motif **« Nicht erschienen (ohne Abmeldung) »** sur la Schicht ;
+2. une **notification au Mitarbeiter** portant ce motif ;
+3. une **pénalité de −5 sur sa note**, avec ce texte en note
+   (`repository.js`, `bewertungEinmalig`).
+
+Les six motifs ne se valent pas : *« Krank gemeldet »* — il a prévenu — et
+*« ohne Abmeldung »* — il a disparu sans un mot — sont opposés, et c'est ce
+texte qu'un humain lit avant de décider. La décision du 09.08 sur la notation
+prise à revers : **nommer n'est pas condamner, mais l'app condamnait sans que
+personne n'ait nommé.**
+
+**CORRECTION, aux deux portes.** L'écran : option vide `— Grund wählen —`,
+état initial `""`, bouton **désactivé** qui affiche `Zuerst einen Grund wählen`
+au lieu d'attendre le clic pour le reprocher (+ 2 clés × 5 langues dans
+`i18n.auto.js` — sinon un Mitarbeiter turc lit de l'allemand, comme pour
+« Chantier »). Et surtout la règle en **logique pure** (`ausfallGrundFehler`,
+`modules/durchfuehrung/logic.js`), appelée par le **repository** — point de
+passage unique du magasin. Une règle écrite dans le seul composant aurait fui
+par le premier autre appelant, exactement comme le verrou rétroactif
+(JOSAN-P1-023) et comme le refus de Schicht.
+
+**Revérifié en production** (build `wocVsZeZ`) : `select` vide, première option
+`— Grund wählen —`, bouton `Zuerst einen Grund wählen` désactivé ; il se
+rouvre dès qu'un motif est nommé. 3 tests ajoutés, suite complète
+**5104/5104**.
 
 ---
 
@@ -2038,11 +2097,12 @@ mode test). Commande prête : `npx wrangler deploy`.
 | Nachweis — toutes fonctions | **PASS** après correction | 1 — Büro perdu au damier ; **Feiertag dormant** | 1, déployé et revérifié |
 | Paie · clôture | **corrigé** sur son point indiscutable | 2 — dont un décalage de date | 2, déployés et revérifiés |
 | Rôles serveur | **corrigé** | 3 listes divergentes + 1 mapping | 2 déployés, 2 migrations à appliquer |
-| S-071 (Durchführung) | **corrigé**, code seul | 1 — **majeur** : deux salaires pour le même mois | 1, testé (5098/5098) ; **déploiement en attente** |
+| S-071 / S-072 | **PASS** après correction | 2 — **majeurs** : deux salaires pour le même mois ; l'accusation par défaut | 2, déployés et revérifiés |
 
-**Vingt-six défauts en trente-six scénarios**, dont un dormant et trois qui
+**Vingt-sept défauts en trente-sept scénarios**, dont un dormant et quatre qui
 neutralisaient chacun une règle entière du cahier — deux à l'affichage, un à la
-porte qui gouverne directement l'export DATEV.
+porte qui gouverne directement l'export DATEV, un à celle qui gouverne la
+réputation d'une personne.
 
 **Univers à ce stade :** `FINALTEST-MA-01…04`, `FINALTEST-BAU-001` (lundi nuit +
 mardi jour), `FINALTEST-BAU-002` (lundi matin) en KW 33, et `FINALTEST-BAU-003`

@@ -50,6 +50,31 @@ export const AUSFALL_GRUENDE = [
 export const grundLabel = (id) =>
   (AUSFALL_GRUENDE.find((g) => g.id === id) || {}).label || "";
 
+/** Test final 09.08 · S-072 — UN CONSTAT NÉGATIF EXIGE SON MOTIF.
+ *
+ *  L'écran affichait « Grund (Pflicht) » mais partait pré-rempli sur
+ *  `nicht_erschienen` — le plus lourd des six — sans option vide. Cliquer
+ *  « Speichern » sans rien choisir inscrivait cette accusation sur la Schicht,
+ *  dans la cloche envoyée au Mitarbeiter, et dans sa note (−5). Le motif n'est
+ *  pas décoratif : « Krank gemeldet » et « ohne Abmeldung » sont opposés, et
+ *  c'est ce texte qu'un humain lit avant de décider.
+ *
+ *  La règle vit ICI, en logique pure, parce que l'écran n'est pas la seule
+ *  porte : le repository est le point de passage unique du magasin, et une
+ *  règle écrite dans le seul composant fuirait par tout autre appelant —
+ *  même cause que le verrou rétroactif (JOSAN-P1-023) et que le refus de
+ *  Schicht ([[refus-motif-obligatoire]]).
+ *
+ *  `durchgefuehrt` et `offen` n'en demandent aucun : ils n'accusent personne.
+ *  @returns {string} le message d'erreur, ou "" si le constat est recevable. */
+export function ausfallGrundFehler(status, grundId) {
+  if (status !== "nicht_durchgefuehrt") return "";
+  const id = clean(grundId);
+  if (!id) return "Grund ist Pflicht — die Schicht wird nicht vergütet und der Mitarbeiter wird informiert";
+  if (!AUSFALL_GRUENDE.some((g) => g.id === id)) return "Unbekannter Grund";
+  return "";
+}
+
 /** L'entrée enregistrée pour UNE Schicht d'UN Mitarbeiter (ou null). */
 export function eintragVon(state, tag, name, schichtKey) {
   const w = (state || {})[dwKey(tag, name)];

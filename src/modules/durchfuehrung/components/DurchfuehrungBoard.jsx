@@ -52,7 +52,17 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
   // correction serait interdite au lieu d'être documentée.
   const [korrFuer, setKorrFuer] = useState(null);
   const [korrGrund, setKorrGrund] = useState("");
-  const [grundId, setGrundId] = useState("nicht_erschienen");
+  // Test final 09.08 · S-072 — LE MOTIF PART VIDE, ET C'EST LE POINT.
+  // Il valait `nicht_erschienen` par défaut, et le <select> n'avait pas
+  // d'option vide : le garde-fou `if (!grundId)` ne pouvait jamais se
+  // déclencher, et l'étiquette « Pflicht » ne demandait rien. Cliquer
+  // « Speichern » sans rien choisir inscrivait « Nicht erschienen (ohne
+  // Abmeldung) » — le plus lourd des six — sur la Schicht, dans la cloche
+  // envoyée au Mitarbeiter, ET dans sa note (−5, avec ce texte en motif).
+  // Or « Krank gemeldet » et « ohne Abmeldung » sont moralement opposés.
+  // Décision du 09.08 : nommer n'est pas condamner — encore faut-il que
+  // quelqu'un ait nommé.
+  const [grundId, setGrundId] = useState("");
   const [notiz, setNotiz] = useState("");
   const [filter, setFilter] = useState("offen"); // offen | alle
 
@@ -211,7 +221,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
   const ausfallSpeichern = async (z) => {
     if (!grundId) return toast && toast(tt("Bitte einen Grund wählen"), "warn");
     await setze(z, "nicht_durchgefuehrt", { grundId, notiz });
-    setAusfallFuer(null); setNotiz(""); setGrundId("nicht_erschienen");
+    setAusfallFuer(null); setNotiz(""); setGrundId("");
   };
 
   const alleBestaetigen = async () => {
@@ -495,14 +505,19 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
                   <div className="kf-lt-form no-print">
                     <label className="kf-k">{tt("Grund (Pflicht — die Schicht wird nicht vergütet)")}</label>
                     <select className="inp" value={grundId} onChange={(e) => setGrundId(e.target.value)}>
+                      <option value="">{tt("— Grund wählen —")}</option>
                       {AUSFALL_GRUENDE.map((g) => <option key={g.id} value={g.id}>{tt(g.label)}</option>)}
                     </select>
                     <StabilesFeld mehrzeilig className="inp" rows={2} value={notiz}
                       placeholder={tt("Ergänzung (optional) — z. B. „telefonisch um 06:40 abgemeldet“")}
                       onChange={(e) => setNotiz(e.target.value)} />
                     <div className="kf-lt-akt">
-                      <button className="bst-ok" disabled={df.busy} onClick={() => ausfallSpeichern(z)}>
-                        ✓ {tt("Speichern & Mitarbeiter informieren")}
+                      {/* Le bouton dit CE QUI MANQUE au lieu d'attendre le clic
+                          pour le reprocher — un motif part au Mitarbeiter et
+                          dans sa note, il se choisit les yeux ouverts. */}
+                      <button className="bst-ok" disabled={df.busy || !grundId}
+                        onClick={() => ausfallSpeichern(z)}>
+                        ✓ {grundId ? tt("Speichern & Mitarbeiter informieren") : tt("Zuerst einen Grund wählen")}
                       </button>
                       <button className="linkbtn" onClick={() => setAusfallFuer(null)}>{tt("Abbrechen")}</button>
                     </div>

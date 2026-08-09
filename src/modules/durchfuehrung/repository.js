@@ -27,7 +27,7 @@ import { notationRepository } from "../notation/repository.js";
 import { abschlussRepository } from "../abschluss/repository.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { korrekturPruefen } from "./abschluss.js";
-import { DURCH_KEY, DURCH_QK, dwKey, DURCH_STATUS, grundLabel } from "./logic.js";
+import { DURCH_KEY, DURCH_QK, dwKey, DURCH_STATUS, grundLabel, ausfallGrundFehler } from "./logic.js";
 
 /** Best-effort : une cloche muette ne doit jamais annuler le constat. */
 async function melde(n) {
@@ -90,6 +90,10 @@ const _durchfuehrungRepositoryRoh = {
     baustelle, datumLabel, schichtDatum }) {
     if (!tag || !name || !schichtKey) throw new Error("Schicht unvollständig");
     if (!DURCH_STATUS.includes(status)) throw new Error("Unbekannter Status");
+    // S-072 : le motif se vérifie au point de passage unique, pas seulement à
+    // l'écran — sinon la règle fuit par le premier autre appelant venu.
+    const grundFehler = ausfallGrundFehler(status, grundId);
+    if (grundFehler) throw new Error(grundFehler);
     const korrektur = await korrekturKontext({ schichtDatum, rolle, notiz, grundId });
     if (korrektur && !korrektur.erlaubt) throw new Error(korrektur.fehler.join(" · "));
 

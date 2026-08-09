@@ -4,7 +4,7 @@
 import { describe, it, expect } from "vitest";
 import {
   dsKey, dwKey, statusVon, eintragVon, istFaellig, arbeitsliste, bilanz, badge,
-  wirkungVon, durchMeta, grundLabel,
+  wirkungVon, durchMeta, grundLabel, ausfallGrundFehler, AUSFALL_GRUENDE,
 } from "../logic.js";
 
 const MONTAG = new Date("2026-07-20T00:00:00.000Z").toISOString(); // lundi
@@ -126,5 +126,33 @@ describe("libellés", () => {
   it("motif connu / inconnu", () => {
     expect(grundLabel("krank")).toBe("Krank gemeldet");
     expect(grundLabel("bidon")).toBe("");
+  });
+});
+
+// ============================================================
+//  Test final 09.08 · S-072 — UN CONSTAT NÉGATIF EXIGE SON MOTIF.
+//  L'écran disait « Pflicht » et partait pré-rempli sur `nicht_erschienen`,
+//  sans option vide : le garde-fou ne pouvait pas se déclencher, et
+//  l'accusation la plus lourde des six partait dans la cloche du Mitarbeiter
+//  ET dans sa note (−5) sans que personne ne l'ait choisie.
+// ============================================================
+describe("ausfallGrundFehler — accuser demande de nommer", () => {
+  it("« nicht durchgeführt » sans motif est refusé, et le message dit pourquoi", () => {
+    const f = ausfallGrundFehler("nicht_durchgefuehrt", "");
+    expect(f).toBeTruthy();
+    expect(f, "il nomme les deux conséquences : la paie et le Mitarbeiter")
+      .toMatch(/vergütet.*informiert/);
+    expect(ausfallGrundFehler("nicht_durchgefuehrt", "   "), "un blanc n'est pas un motif").toBeTruthy();
+  });
+
+  it("un motif inventé ne passe pas — seuls les six du catalogue", () => {
+    expect(ausfallGrundFehler("nicht_durchgefuehrt", "weil_ich_es_sage")).toBe("Unbekannter Grund");
+    for (const g of AUSFALL_GRUENDE)
+      expect(ausfallGrundFehler("nicht_durchgefuehrt", g.id), g.id).toBe("");
+  });
+
+  it("constater le NORMAL n'exige rien — on n'accuse personne", () => {
+    expect(ausfallGrundFehler("durchgefuehrt", "")).toBe("");
+    expect(ausfallGrundFehler("offen", "")).toBe("");
   });
 });
