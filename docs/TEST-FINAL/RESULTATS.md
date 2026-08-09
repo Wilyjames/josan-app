@@ -742,6 +742,45 @@ matin), MA-02 (à re-confirmer), MA-03 (refusé), MA-04 (ajout après confirmati
 
 ---
 
+## S-031 — La Fahrgemeinschaft propose-t-elle un regroupement ? · **PASS sur l'explication**, données manquantes pour la proposition
+
+### Scénario
+`FINALTEST-MA-01` et `FINALTEST-MA-04` travaillent le **même lundi**, sur la
+**même Baustelle** (`FINALTEST-BAU-002`), au **même horaire** (08:00–16:00). Le
+profil Fahrgemeinschaft ouvre son écran.
+
+### Ce que l'écran fait, étape par étape
+| Geste | Résultat |
+|---|---|
+| Ouverture | jour = **aujourd'hui** par défaut → « — an diesem Tag niemand zu zweit — ». Correct : le 09.08 n'a aucune Schicht |
+| Date portée au 10.08 | le sélecteur propose **`FINALTEST-BAU-001 (3 👷)`** et **`FINALTEST-BAU-002 (2 👷)`** — les deux chantiers du jour, avec leurs effectifs justes |
+| Analyse lancée sur BAU-002 | **`VORSCHLÄGE (0)`**, et surtout la section ci-dessous |
+
+### Le point qui compte — l'écran ne se tait pas
+```text
+Nicht vorgeschlagen — und warum
+  ADRESSE PRÜFEN   FINALTEST-MA-04 — keine Adresse hinterlegt — Adresse prüfen
+  ADRESSE PRÜFEN   FINALTEST-MA-01 — keine Adresse hinterlegt — Adresse prüfen
+```
+Et l'onglet passe à **`⚠ Probleme (2)`**.
+
+C'est **exactement** le SOLL que j'avais écrit dans `U-001` : *« une proposition
+apparaît **ou** une raison de non-proposition est lisible — FAIL si l'écran reste
+vide sans dire pourquoi »*. Le module nomme chaque personne, dit ce qui manque,
+et propose l'action. Beaucoup d'écrans se seraient contentés d'une liste vide.
+
+### Pourquoi la proposition elle-même n'est pas encore testée
+L'analyse groupe **par point de départ** — l'écran l'écrit : *« aktive Unterkunft
+vor Wohnadresse »*. Mes `FINALTEST-MA-…` ont été créés sans adresse. Sans point
+de départ, aucun regroupement n'est calculable : le refus est juste.
+
+**Ce n'est pas un défaut de l'app, c'est un trou de mes données de test.** Il se
+comble en saisissant deux adresses dans les Stammdaten — après quoi `S-031`
+(proposition), `S-032`/`S-033` (refus sans / avec motif) et `S-038` (le logement
+qui devient le point de départ) deviennent exécutables.
+
+---
+
 ## Bilan à ce stade
 
 | Scénario | Verdict | Défauts trouvés | Corrigés |
@@ -756,6 +795,7 @@ matin), MA-02 (à re-confirmer), MA-03 (refusé), MA-04 (ajout après confirmati
 | S-008 | **BLOCKED** — raison nommée | 1 constat de configuration | — (décision Wilfrid) |
 | S-010 | **PASS** | — | — |
 | S-140 | **PASS** sur 5 profils | — | — |
+| S-031 | **PASS** sur l'explication | — | données de test à compléter |
 | Paie · clôture | **corrigé** sur son point indiscutable | 2 — dont un décalage de date | 2, déployés et revérifiés |
 | Rôles serveur | **corrigé** | 3 listes divergentes + 1 mapping | 2 déployés, 2 migrations à appliquer |
 
