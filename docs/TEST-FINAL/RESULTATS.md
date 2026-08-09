@@ -1342,6 +1342,64 @@ L'observateur l'a montré présent. Vérifié avant de rapporter, pas après.
 
 ---
 
+# S-058 → S-059 — DU PLEIN AU BULLETIN DE PAIE
+
+**Chaîne** — U-006, jusqu'à l'argent. Le MA dépose un justificatif **inférieur**
+au montant versé. Question du cahier : que se passe-t-il *tout seul* ?
+
+**SOLL.** Un écart apparaît au compte du salarié. **Rien** ne part en retenue
+sans qu'un humain le décide. La paie ne reçoit la retenue que si le
+Kraftstoff-Manager la propose, et le compte ne revient à zéro qu'après
+confirmation de la Lohnbuchhaltung.
+
+**IST — la frontière tient.** Mesuré pas à pas :
+
+| Étape | Ce que l'app fait |
+|---|---|
+| Beleg 0,30 € sur 0,42 € versés | `Beleg gesendet — Differenz -0,12 € wird deinem Konto belastet` |
+| Compte du MA | `-0,12 €` · *« wird mit der nächsten Freigabe verrechnet, **sobald freigeschaltet** »* |
+| **Lohn → Abzüge** | `KRAFTSTOFF-ABZÜGE (0)` — **`Kein Abzug vorgeschlagen`** |
+| Manager → `💶 Vom Lohn abziehen` | `⏳ LOHNABZUG VORGESCHLAGEN: 0,12 €`, compte **toujours** à −0,12 € |
+| Lohn → Abzüge | `1 OFFEN · 0,12 €` · `⏳ WARTET AUF ENTSCHEIDUNG` · *vorgeschlagen von Administrator · 18:57* |
+| Lohn → `💶 Abzug bestätigen` | `✓ ABGEZOGEN` · `✓ Lohnbuchhaltung` — compte à `0,00 €` |
+| Côté MA | `✓ 0,12 € wurden mit deinem Lohn verrechnet (2026-08) — bestätigt von Lohnbuchhaltung` |
+
+Le refus, lui aussi, exige son motif : `Ablehnen` reste inactif tant que
+*« Warum wird nicht abgezogen? »* est vide — conforme au principe posé ce matin.
+
+**DÉFAUT n°16 — le gestionnaire validait sans savoir qu'il n'y avait aucune
+preuve.** Le bouton `Beleg senden` n'exige **que le montant** ; aucun fichier
+n'est requis, alors que la consigne juste au-dessus dit *« Foto + Betrag »*.
+C'est défendable sur un chantier — pas de réseau, des gants, un téléphone vide —
+et le chemin `Belegverlust` existe pour le reçu perdu. **Je n'y ai pas touché.**
+
+Ce qui ne l'était pas : quand rien n'est joint, la ligne des pièces jointes ne
+rendait **rien**. Le gestionnaire lisait `Eingabe Mitarbeiter 0,30 € = OCR
+gelesen —` et validait. Le tiret de l'OCR dit qu'on n'a rien **lu** ; il ne dit
+pas qu'on n'a rien **reçu**. J'ai moi-même validé 0,30 € sans justificatif sans
+que rien ne me le signale.
+
+**CORRECTION.** L'absence se dit, juste au-dessus des boutons de décision :
+`⚠ KEIN BELEG-FOTO — NUR DIE ANGABE DES MITARBEITERS`. La décision reste au
+gestionnaire ; elle est informée.
+
+**DÉFAUT n°17 — un placeholder franco-allemand.** `Tatsächlicher Trajet /
+Bemerkung`. Le mot français avait traversé les cinq traductions — *« Actual
+Trajet/Remark »*, *« Gerçek Trajet/Açıklama »*, *« Rzeczywisty trajet »* — et
+contaminait un second écran allemand (`LeitstandZuordnung` : *« aus dem
+genehmigten Trajet »*). Partout : `Fahrtstrecke`, et des traductions qui
+traduisent.
+
+**MÉTHODE NAVIGATEUR.** Cycle complet refait après déploiement : nouvelle
+demande (le garde-fou d'adresse a joué — *« Ziel-Adresse muss genau sein:
+Straße + Ort »*), acceptation avec note, justificatif de 0,25 € **sans fichier**,
+puis lecture de la carte du gestionnaire. Tous les messages relevés par
+`MutationObserver` sur `.toasts`, jamais par capture tardive.
+
+**VERDICT — PASS après correction.** Défauts n°16 et 17, déployés et revérifiés.
+
+---
+
 ## Bilan à ce stade
 
 | Scénario | Verdict | Défauts trouvés | Corrigés |
@@ -1365,10 +1423,11 @@ L'observateur l'a montré présent. Vérifié avant de rapporter, pas après.
 | S-051 (④ Fahrzeug) | **PASS** après correction | 1 — véhicule interdit proposé sans avertissement | 1, déployé et revérifié |
 | S-051 (⑤ + Leitstand) | **PASS** après correction | 1 — l'alerte ne suivait pas jusqu'aux écrans de décision | 1, déployé et revérifié |
 | S-052 | **PASS** après correction | 2 — compteur de rappel divergent + contresens de traduction | 2, déployés et revérifiés |
+| S-058 / S-059 | **PASS** après correction | 2 — absence de preuve muette + placeholder bilingue | 2, déployés et revérifiés |
 | Paie · clôture | **corrigé** sur son point indiscutable | 2 — dont un décalage de date | 2, déployés et revérifiés |
 | Rôles serveur | **corrigé** | 3 listes divergentes + 1 mapping | 2 déployés, 2 migrations à appliquer |
 
-**Quinze défauts en vingt scénarios**, dont un dormant et deux qui neutralisaient
+**Dix-sept défauts en vingt-deux scénarios**, dont un dormant et deux qui neutralisaient
 ensemble une règle entière du cahier — l'un à l'affichage, l'autre à la porte qui
 gouverne la paie.
 
