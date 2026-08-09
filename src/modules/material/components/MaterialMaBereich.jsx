@@ -378,6 +378,14 @@ function MaMaterialSheet({ artikel, bewegungen, rueckgaben = [], maName, maId, b
                 <button className="btn-prim" disabled={busy || rueckUngueltig || !foto} onClick={() => buchen("zurueck")}>✓ {tt("Zur Prüfung senden")}</button>
                 <button className="btn-ghost sm" disabled={busy} onClick={() => setModus(null)}>{tt("Abbrechen")}</button>
               </div>
+              {/* 09.08 : le bouton grisé doit dire CE QUI manque.
+                 La quantité avait déjà ses deux messages ; la photo — la
+                 condition qui bloque le plus souvent — n'en avait aucun. Le
+                 salarié voyait un bouton gris et une astérisque, sans savoir
+                 lequel des quatre champs le retenait. C'est la règle posée le
+                 même jour pour les refus : nommer le motif, toujours. */}
+              {!foto && !rueckUngueltig &&
+                <div className="hint ma-mat-form-error">{tt("Noch ein Foto des Materials — ohne Foto kann die Rückgabe nicht geprüft werden.")}</div>}
               {rueckMax <= 0 && schonPruefung > 0
                 ? <div className="hint ma-mat-form-error">{tt("Diese Rückgabe wird bereits vollständig geprüft.")}</div>
                 : mengeNum > rueckMax && <div className="hint ma-mat-form-error">{tt("Du kannst nicht mehr zurückgeben, als dir zugeordnet ist.")}</div>}
