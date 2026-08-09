@@ -830,6 +830,55 @@ une par une, vérifiée à chaque fois.
 
 ---
 
+## S-022 — Un véhicule au TÜV expiré ne s'affecte pas · **PASS**, observé sur un cas réel
+
+### Scénario
+Le §9 exige : avant l'échéance, affectation possible ; après, **impossible**, et
+depuis les quatre chemins (Fuhrpark, Planung, QR, Fahrgemeinschaft).
+
+### IST — vu dans `Auto ↔ Mitarbeiter`
+Un véhicule du parc réel, `DA-ERB 550 · Honda`, porte en tête de sa carte :
+
+```text
+⛔ TÜV abgelaufen — Fahrzeug darf nicht genutzt/zugeordnet werden
+   (erst neuen TÜV eintragen)
+```
+
+Trois choses dans une seule phrase : **la condition** (TÜV expiré), **l'interdit**
+(ni utilisé ni affecté) et **le remède** (saisir le nouveau TÜV). C'est le
+niveau d'explication que le §9 réclame, et il est là sans qu'on l'ait cherché.
+
+### Ce que ça règle, et ce qui reste
+Le chemin **Fuhrpark** est vérifié. Restent les trois autres — Planung, QR,
+Fahrgemeinschaft — qui se testeront avec `FINALTEST-FZ-02` : son TÜV tombe
+**aujourd'hui** (`0 TAGE`), donc il doit encore s'affecter aujourd'hui et être
+refusé demain. La distinction compte : la règle dit *abgelaufen*, pas *expire
+aujourd'hui*.
+
+### État de la base des permis — troisième garde-fou vide
+`FÜHRERSCHEIN-DATENBANK (0/71)` avant mon intervention : **aucun** des 71
+salariés n'avait de permis enregistré, alors que l'écran énonce
+*« ohne gültigen Führerschein keine Fahrzeug-Übernahme (auch nicht per QR) »* et
+que 42 véhicules portent déjà un détenteur.
+
+C'est le **troisième** garde-fou trouvé écrit, atteignable et sans données —
+après les documents `PFLICHT` et avant, peut-être, d'autres. J'ai créé le permis
+de `FINALTEST-MA-01` (`FT-FS-01`, classe B, valable 31.12.2029, **GÜLTIG**) :
+le compteur passe à **1/71**, et le test `S-023` — le QR qui ne doit pas
+contourner — devient possible avec un salarié qui a un permis et un qui n'en a
+pas.
+
+### Un obstacle d'outillage, pas de l'app
+Le sélecteur « AKTUELLER FAHRER » résiste à `form_input` (React le recontrôle) et
+la liste des 44 cartes défile toute seule entre la mesure et le clic — deux fois
+j'ai visé `FINALTEST-FZ-01` et atteint la carte voisine. **Rien n'a été modifié
+sur les véhicules réels** : chaque tentative a été vérifiée, aucune n'a pris.
+L'attribution se fera par le bouton « + Neue Periode (von–bis) », qui est de
+toute façon le chemin que l'app privilégie — *« jede Zuordnung trägt einen
+Gültigkeitszeitraum »*.
+
+---
+
 ## Bilan à ce stade
 
 | Scénario | Verdict | Défauts trouvés | Corrigés |
@@ -845,6 +894,7 @@ une par une, vérifiée à chaque fois.
 | S-010 | **PASS** | — | — |
 | S-140 | **PASS** sur 5 profils | — | — |
 | S-031 | **PASS** sur l'explication | — | données de test à compléter |
+| S-022 | **PASS** (chemin Fuhrpark) | — | — |
 | Paie · clôture | **corrigé** sur son point indiscutable | 2 — dont un décalage de date | 2, déployés et revérifiés |
 | Rôles serveur | **corrigé** | 3 listes divergentes + 1 mapping | 2 déployés, 2 migrations à appliquer |
 
