@@ -2109,3 +2109,46 @@ doivent etre harmoniser police »
    LE BANC QUI EMPÊCHE LE RETOUR : `design.sektionen-koerper` lit chaque
    `<section className="sec">` et exige son `sec-b`. Il laisse passer les
    bandeaux qui n'ont qu'un en-tête — il n'y a rien à y faire respirer.]
+
+---
+
+## 08.08.2026 — Répartition des profils et des accès
+
+**Wortlaut (mot pour mot, non reformulé) :**
+
+> le unterkunft doit etre unprofil  a part..c est clair que le einsatzleiter
+> doit avoir acces aux unterkunft. le fahrgemeinschat doit egalement etre un
+> profil a part. le module abwesenheit doit etre egalement visible par le
+> profil  verwaltung . le module kfz versicherung et kfz kosten doit etre vue
+> egalement par le profil verwaltung . Abwesenheit doit etre vue dans lohn.
+> regarde egalement tout les menu et fais une repartition d acceslogique
+> selon le profil
+
+**Ce qui était DÉJÀ en place** (vérifié dans `src/lib/roles.js` avant toute
+modification — on ne réécrit pas ce qui existe) :
+
+- `einsatzleiter` portait déjà `unterkunft` ;
+- `verwaltung` portait déjà `abwesenheiten` ;
+- `lohn` portait déjà `abwesenheiten`.
+
+**Ce qui a été fait :**
+
+1. `unterkunft` et `fahrgemeinschaft` deviennent des PROFILS
+   (`ROLLEN_DEF`, `DROLE_ORDER`, `DROLE_LABEL`, `DROLE_IC`, `DROLE_DESC`,
+   `DISPO_ALLOW`), placés après l'Einsatzleitung — ce sont ses deux
+   satellites d'exploitation. Douze profils deviennent quatorze.
+2. Chacun reçoit le DROIT D'ÉCRITURE sur son propre module
+   (`SCHREIB_BEREICHE`). Sans cela il aurait vu son écran sans pouvoir
+   y toucher — le défaut le plus courant de cette campagne. Les anciens
+   détenteurs restent : la planification, la Verwaltung, le Fuhrpark.
+3. `verwaltung` reçoit `fzversicherung` et `fzkosten`.
+4. `statistiker` reçoit `msgs` : il était le SEUL profil sans messagerie —
+   personne ne pouvait lui écrire, lui ne pouvait répondre à personne, alors
+   qu'il consolide les coûts de toutes les Abteilungen.
+
+**Ce que la revue de TOUS les menus a établi** (matrice 58 entrées × 14
+profils, générée depuis le code) : aucune entrée de menu n'est inaccessible
+à tous ; seuls `gfcockpit`, `berichte` (Geschäftsführung) et `diagnose`
+(Administrator) restent volontairement réservés.
+
+**Traçabilité :** `szenario200.06-chefs.test.js` (171, 171b, 171c).

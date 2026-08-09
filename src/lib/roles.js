@@ -4,15 +4,20 @@
 // P5 (décision 18.07) : ROLLEN_DEF porte le code démo (PIN) de chaque profil
 // Dispo — les 3 nouveaux profils = teamleiter / verwaltung / fuhrpark.
 // n°108 : + « projektmanager » — le profil qui porte Projekte & Nachträge.
-export const ROLLEN_DEF={chefin:"",teamleiter:"",einsatzleiter:"",statistiker:"",kraftstoff:"",fuhrpark:"",verwaltung:"",lohn:"",material:"",lnb:"",projektmanager:""};
-export const DROLE_ORDER=["chefin","teamleiter","einsatzleiter","statistiker","projektmanager","lohn","kraftstoff","fuhrpark","verwaltung","material","lnb"];
+export const ROLLEN_DEF={chefin:"",teamleiter:"",einsatzleiter:"",statistiker:"",kraftstoff:"",fuhrpark:"",verwaltung:"",lohn:"",material:"",lnb:"",projektmanager:"",unterkunft:"",fahrgemeinschaft:""};
+// DÉCISION 08.08 (Wilfrid) : « le unterkunft doit etre un profil a part … le
+// fahrgemeinschaft doit egalement etre un profil a part ». Ils étaient des
+// ÉCRANS partagés entre Einsatzleitung, Verwaltung et Fuhrpark ; ils
+// deviennent des MÉTIERS, avec quelqu'un qui en répond. Placés juste après
+// l'Einsatzleitung : ce sont ses deux satellites d'exploitation.
+export const DROLE_ORDER=["chefin","teamleiter","einsatzleiter","unterkunft","fahrgemeinschaft","statistiker","projektmanager","lohn","kraftstoff","fuhrpark","verwaltung","material","lnb"];
 // P3→P5 : « Kraftstoff » et « Fuhrpark » sont deux profils DISTINCTS (Wortlaut
 // 17.07 : « fuhrpark est un profil a lui tt seul il ne doit pas etre melanger a
 // krafstoff »). Décision 18.07 : les 3 nouveaux profils = Teamleiter / Verwaltung
 // / Fuhrpark ; « Controlling » est renommé « Statistiker » (Wortlaut : « tu vas
 // changer u vs mettre statistiker »). Einsatzleiter = Einsatzplaner (un seul profil).
-export const DROLE_LABEL={master:"Administrator",chefin:"Geschäftsführung",teamleiter:"Teamleiter",einsatzleiter:"Einsatzleitung",statistiker:"Statistiker",kraftstoff:"Kraftstoff",fuhrpark:"Fuhrpark",verwaltung:"Verwaltung",lohn:"Lohnbuchhaltung",material:"Materialwirtschaft",lnb:"LN-Management",projektmanager:"Projektmanager"};
-export const DROLE_IC={master:"👑",chefin:"💼",teamleiter:"🎯",einsatzleiter:"🧭",statistiker:"📊",lohn:"💶",kraftstoff:"⛽",fuhrpark:"🚐",verwaltung:"🗂️",material:"📦",lnb:"✅",projektmanager:"📁"};
+export const DROLE_LABEL={master:"Administrator",chefin:"Geschäftsführung",teamleiter:"Teamleiter",einsatzleiter:"Einsatzleitung",statistiker:"Statistiker",kraftstoff:"Kraftstoff",fuhrpark:"Fuhrpark",verwaltung:"Verwaltung",lohn:"Lohnbuchhaltung",material:"Materialwirtschaft",lnb:"LN-Management",projektmanager:"Projektmanager",unterkunft:"Unterkunft",fahrgemeinschaft:"Fahrgemeinschaft"};
+export const DROLE_IC={master:"👑",chefin:"💼",teamleiter:"🎯",einsatzleiter:"🧭",statistiker:"📊",lohn:"💶",kraftstoff:"⛽",fuhrpark:"🚐",verwaltung:"🗂️",material:"📦",lnb:"✅",projektmanager:"📁",unterkunft:"🏠",fahrgemeinschaft:"🚗"};
 export const DROLE_DESC={chefin:"voller Zugriff (wie Master)",teamleiter:"Koordination · Aufgaben zuweisen & überwachen · Eskalationen · Sakra-Kanal · Verlauf global",
   einsatzleiter:"Cockpit · Planung · Bilanz · WhatsApp · Mitteilungen · Anträge (nur Urlaub/Krank/Tausch)",
   statistiker:"Rentabilität je Baustelle · Kosten-Zuordnung (Vorschläge) · Kostenmodell · Defizit-Analyse · Gewinn-Cockpit",kraftstoff:"Kraftstoff-Anfragen · Belege & Konten · Bericht · Wochenplan (nur Lesen, Spalte „mit Auto“)",
@@ -20,7 +25,9 @@ export const DROLE_DESC={chefin:"voller Zugriff (wie Master)",teamleiter:"Koordi
   verwaltung:"Mitarbeiter-Dossiers (inkl. medizinisch) · Schulungen · Urlaub-Verwaltung · Kosten · PSA & Kleidung",
   lohn:"Lohnabrechnungen & Stundenlöhne",material:"nur Material je Woche",
   lnb:"Leistungsnachweise prüfen & verwalten",
-  projektmanager:"Projekte je Kunde/Projekt-Nr · Budget & Soll einstellen · Soll/Ist je KW/Monat/Jahr · Nachträge erkennen, einreichen, exportieren"};
+  projektmanager:"Projekte je Kunde/Projekt-Nr · Budget & Soll einstellen · Soll/Ist je KW/Monat/Jahr · Nachträge erkennen, einreichen, exportieren",
+  unterkunft:"Unterkünfte · Belegung & Kapazität · Verträge & Zahlungen · Leerstand · Wochenplan (Lesen) · Abwesenheiten",
+  fahrgemeinschaft:"Fahrgemeinschaften vorschlagen & bestätigen · Startpunkt Unterkunft · Fahrzeugliste (Lesen) · Wochenplan (Lesen)"};
 // Identité d'un accès Disposition (pour messagerie & Showroom) — clés par e-mail
 export function dpAvatarId(email){return "d:"+emLow(email);}       // clé photo réutilisant le mécanisme foto:
 export function dispoName(email,dispoProfiles,konten){
@@ -80,7 +87,21 @@ export const DISPO_ALLOW={
  // Material/kosten_positionen) avec Vorschlag de Zuordnung, calcule la rentabilité
  // par chantier (auto + Pauschal-Umlage carburant), erfasst ses propres Kosten
  // (flexible) et analyse les chantiers déficitaires (mesures + chiffres).
- statistiker:["datencenter",...STATS_BASE,"rentab","statzuord","statkosten","defizit","projekte","finanzen","todos","konto","showroom"],
+ // DÉCISION 08.08 — UNTERKUNFT, profil à part entière. Son module, plus ce
+ // qu'il faut pour en répondre : le plan (qui dort où dépend de qui travaille
+ // où), les ABSENCES (un absent libère un lit — c'est la donnée qui commande
+ // le taux d'occupation) et la Fahrgemeinschaft en LECTURE, puisque le départ
+ // d'un covoiturage part de l'hébergement actif avant l'adresse privée.
+ unterkunft:["datencenter","unterkunft","fahrgemeinschaft",...STATS_BASE,"abwesenheiten","msgs","todos","konto","showroom"],
+ // DÉCISION 08.08 — FAHRGEMEINSCHAFT, profil à part entière. Son module, plus
+ // les deux sources dont sa logique dépend : l'UNTERKUNFT (point de départ) et
+ // la flotte en lecture (Fahrzeugliste + Auto↔Mitarbeiter : savoir qui a une
+ // voiture est la condition d'un covoiturage).
+ fahrgemeinschaft:["datencenter","fahrgemeinschaft","unterkunft",...STATS_BASE,"fzliste","fzzuord","abwesenheiten","msgs","todos","konto","showroom"],
+ // AUDIT 08.08 — le Statistiker était le SEUL profil sans « msgs ». Personne
+ // ne pouvait lui écrire depuis l'app, et lui ne pouvait répondre à personne :
+ // il devait consolider les coûts de toutes les Abteilungen sans messagerie.
+ statistiker:["datencenter",...STATS_BASE,"rentab","statzuord","statkosten","defizit","projekte","finanzen","msgs","todos","konto","showroom"],
  // A4 : + le pack STATS_BASE (dont "plan" en LECTURE SEULE — PlanEdit gèle
  // toute mutation pour ce rôle, sauf la colonne « mit Auto » §3.2).
  kraftstoff:["datencenter","fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","fzversicherung","fzkosten",...STATS_BASE,"fuel","msgs","todos","konto","showroom"],
@@ -96,7 +117,12 @@ export const DISPO_ALLOW={
  // planbar J-30/J-7), Ausbildung/Schulungen, Urlaub-Verwaltung (Übertrag 31.03),
  // Kosten (remontent au Statistiker P7), medizinische Unterlagen (accès loggé
  // DSGVO). + Stammdaten, Anträge (Urlaub/Krank), stats de base & Wochenplan.
- verwaltung:["datencenter","unterkunft",...STATS_BASE,"dokumente","schulungen","urlaubverw","kosten","psakleidung","medizinisch","stamm","antr","abwesenheiten","msgs","todos","konto","showroom"],
+ // DÉCISION 08.08 (Wilfrid) : « le module kfz versicherung et kfz kosten doit
+ // etre vue egalement par le profil verwaltung ». C'est cohérent avec son
+ // métier — elle tient déjà les Kosten, les assurances et taxes véhicules en
+ // font partie ; elles ne remontaient qu'au Kraftstoff et au Fuhrpark.
+ // (« Abwesenheiten » y était déjà : rien à ajouter de ce côté.)
+ verwaltung:["datencenter","unterkunft",...STATS_BASE,"dokumente","schulungen","urlaubverw","kosten","psakleidung","medizinisch","fzversicherung","fzkosten","stamm","antr","abwesenheiten","msgs","todos","konto","showroom"],
  lohn:["datencenter",...STATS_BASE,"lohnauto","lohnmonat","lohn","loehne","antr","abwesenheiten","msgs","todos","konto","showroom"],
  material:["datencenter",...STATS_BASE,"material","matverfolgung","msgs","todos","konto","showroom"],
  lnb:["datencenter",...STATS_BASE,"ln","speicher","msgs","todos","konto","showroom"],
@@ -198,8 +224,13 @@ export const SCHREIB_BEREICHE = {
   // du mois, Nachträge, coûts) ; elle ne pouvait pas répondre à une demande de
   // carburant un jour où le Kraftstoff-Manager est absent. Elle y entre.
   kraftstoff: { label: "Kraftstoff", standard: ["master", "chefin", "kraftstoff"] },
-  unterkunft: { label: "Unterkunft", standard: ["master", "chefin", "einsatzleiter", "verwaltung"] },
-  fahrgemeinschaft: { label: "Fahrgemeinschaften", standard: ["master", "chefin", "einsatzleiter", "fuhrpark"] },
+  // DÉCISION 08.08 : les deux modules ont désormais un profil qui en répond.
+  // Sans cette ligne, il verrait son propre écran sans pouvoir rien y écrire —
+  // le défaut le plus courant de cette campagne : un menu ouvert, une main liée.
+  // Les anciens détenteurs restent : l'Einsatzleitung planifie, la Verwaltung
+  // tient les contrats, le Fuhrpark connaît les voitures.
+  unterkunft: { label: "Unterkunft", standard: ["master", "chefin", "einsatzleiter", "verwaltung", "unterkunft"] },
+  fahrgemeinschaft: { label: "Fahrgemeinschaften", standard: ["master", "chefin", "einsatzleiter", "fuhrpark", "fahrgemeinschaft"] },
   kosten: { label: "Kosten-Zuordnung", standard: ["master", "chefin", "statistiker"] },
   entscheidung: { label: "Entscheidungen umsetzen", standard: ["master", "chefin", "teamleiter"] },
 };

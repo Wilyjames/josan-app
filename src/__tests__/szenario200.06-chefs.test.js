@@ -8,7 +8,7 @@
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
 import { MEM, setDemo } from "../lib/storage.js";
-import { DISPO_ALLOW, darfSchreiben, DISPO_PLAN_SCHREIBT, MATERIAL_SCHREIBT, FUHRPARK_SCHREIBT, DROLE_LABEL } from "../lib/roles.js";
+import { DISPO_ALLOW, darfSchreiben, DISPO_PLAN_SCHREIBT, MATERIAL_SCHREIBT, FUHRPARK_SCHREIBT, DROLE_LABEL, schreibRollen } from "../lib/roles.js";
 import { projektIst, budgetStand, nachtragKandidaten, mitIstKorrektur, baustellenRegister, NACHTRAG_STATUS } from "../modules/projekte/logic.js";
 import { verschwendung, belegungAm, auslastungAm, kostenJeKopf, unterkunftImpakt } from "../modules/unterkunft/logic.js";
 import { STATE_KEYS, BACKUP_KEYS, ZUSATZ_BACKUP_KEYS } from "../lib/backup.js";
@@ -43,9 +43,41 @@ const PROJEKT = { id: "p1", name: "InfraGo KL", kunde: "InfraGo", projektNr: "P-
 
 // ============================================================
 describe("⑥ les cloisons — qui voit quoi", () => {
-  it("171 · les douze profils existent et portent chacun son nom", () => {
-    expect(Object.keys(DISPO_ALLOW)).toHaveLength(12);
+  // DÉCISION 08.08 (Wilfrid) : « le unterkunft doit etre un profil a part …
+  // le fahrgemeinschat doit egalement etre un profil a part ». Ce test exigeait
+  // DOUZE : il gravait l'état d'avant, pas une règle. Quatorze désormais — et
+  // il continue d'exiger que chacun porte un nom, ce qui est la vraie règle.
+  it("171 · les quatorze profils existent et portent chacun son nom", () => {
+    expect(Object.keys(DISPO_ALLOW)).toHaveLength(14);
     for (const r of Object.keys(DISPO_ALLOW)) expect(DROLE_LABEL[r], r).toBeTruthy();
+    for (const r of ["unterkunft", "fahrgemeinschaft"])
+      expect(DISPO_ALLOW[r], r + " doit être un profil, pas seulement un écran").toBeTruthy();
+  });
+
+  it("171b · un profil qui porte un module doit pouvoir l'ÉCRIRE", () => {
+    // Le défaut le plus courant de cette campagne : un menu ouvert, une main
+    // liée. Qui répond de l'Unterkunft doit pouvoir la tenir.
+    expect(schreibRollen("unterkunft", null)).toContain("unterkunft");
+    expect(schreibRollen("fahrgemeinschaft", null)).toContain("fahrgemeinschaft");
+    // …sans déposséder ceux qui l'avaient : la planification et la Verwaltung.
+    expect(schreibRollen("unterkunft", null)).toEqual(
+      expect.arrayContaining(["einsatzleiter", "verwaltung"]));
+    expect(schreibRollen("fahrgemeinschaft", null)).toEqual(
+      expect.arrayContaining(["einsatzleiter", "fuhrpark"]));
+  });
+
+  it("171c · les accès demandés le 08.08 sont en place", () => {
+    // Kfz-Versicherung + Kfz-Kosten pour la Verwaltung — elle tient déjà les
+    // coûts ; ceux des véhicules ne remontaient qu'au Kraftstoff et au Fuhrpark.
+    expect(DISPO_ALLOW.verwaltung).toEqual(expect.arrayContaining(["fzversicherung", "fzkosten"]));
+    // Abwesenheiten côté Verwaltung ET côté Lohn.
+    expect(DISPO_ALLOW.verwaltung).toContain("abwesenheiten");
+    expect(DISPO_ALLOW.lohn).toContain("abwesenheiten");
+    // L'Einsatzleitung garde l'Unterkunft.
+    expect(DISPO_ALLOW.einsatzleiter).toContain("unterkunft");
+    // Et le Statistiker cesse d'être le seul profil sans messagerie.
+    for (const r of Object.keys(DISPO_ALLOW))
+      expect(DISPO_ALLOW[r], r + " doit pouvoir recevoir un message").toContain("msgs");
   });
 
   it("172 · le Material ne voit QUE son domaine — pas la paie, pas le médical", () => {
