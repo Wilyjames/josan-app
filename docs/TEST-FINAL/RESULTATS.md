@@ -1612,6 +1612,66 @@ C'est une question de gestion, pas un défaut — je ne la tranche pas seul.
 
 ---
 
+# S-068 — L'ÉCRAN ORDONNAIT D'ÉCRIRE AU PORTEUR, SANS DONNER LE MOYEN
+
+**Chaîne** — U-008. Un article n'est jamais rendu : la relance, puis quelle
+conséquence.
+
+**Ce qui existe et fonctionne.** Deux radars distincts, et ils ne mesurent pas la
+même chose :
+
+| Radar | Critère |
+|---|---|
+| `RÜCKGABE-RADAR` (Bestand) | dernier mouvement > 7 jours |
+| `ÜBERFÄLLIG` (QR-Verfolgung) | *« Einsatz laut Plan vorbei »* — le chantier est fini |
+
+La carte `RÜCKGABEN OFFEN` nomme le porteur, la quantité, la date de sortie, et
+offre `↩ Zurücknehmen / Details` et `✕ Ausgabe stornieren` (motif obligatoire,
+tracé au Journal).
+
+**DÉFAUT n°21.** Le texte d'aide donne un ordre : *« Bei Nichtrückgabe direkt den
+letzten Träger anschreiben. »* La carte nommait bien le porteur —
+`👤 zuletzt bei FINALTEST-MA-02` — et **aucun bouton** ne permettait de le faire.
+
+Les actions de contact disparaissent en silence dès que le porteur n'a ni
+téléphone ni e-mail. Le gestionnaire lit un ordre, ne trouve pas le moyen de
+l'exécuter, et ne sait même pas pourquoi — il peut croire à un bug d'affichage.
+
+**CORRECTION.** Deux causes se cachaient derrière le même vide, et elles **ne se
+soignent pas au même endroit** :
+
+- porteur sans coordonnées → `📵 Keine Kontaktdaten hinterlegt`, avec l'endroit
+  où corriger en infobulle (*« im Mitarbeiter-Stammblatt nachtragen »*) ;
+- aucun porteur saisi à la sortie → `Kein Träger erfasst — Ausgabe ohne
+  Empfänger gebucht`, c'est la procédure de sortie qu'il faut reprendre.
+
+Je n'invente aucun contact. Je dis ce qui manque, et où le corriger.
+
+**CONSTAT — la troisième conséquence n'existe pas.** Le scénario prévoyait
+`Material · EL · Lohn`. Il n'y a **aucun** chemin du matériel vers la paie :
+`grep` sur tout le module ne trouve ni `lohnabzug`, ni `vomLohn`, ni rien
+d'équivalent.
+
+Je ne l'implémente pas, et ce n'est pas de la prudence de façade : retenir du
+matériel non rendu sur un salaire est très encadré par le droit du travail
+allemand. Le carburant, lui, a ce chemin — mais il repose sur une **avance
+d'argent** consentie, ce qui n'est pas la même chose juridiquement. **Décision
+pour Wilfrid**, pas pour moi.
+
+**MÉTHODE NAVIGATEUR.** Sortie de 2 pièces vers `FINALTEST-MA-02`, puis lecture
+de la carte, boutons compris. Avant : deux boutons, rien d'autre. Après :
+
+```
+📦 FINALTEST Funkgerät | 🚧 FINALTEST-BAU-001 | 2 draußen · seit 09.08.2026
+👤 zuletzt bei FINALTEST-MA-02 | ↩ Zurücknehmen / Details | ✕ Ausgabe stornieren
+📵 KEINE KONTAKTDATEN HINTERLEGT
+```
+
+**VERDICT — PASS après correction.** Défaut n°21, déployé et revérifié.
+Une question de droit du travail reste ouverte.
+
+---
+
 ## Bilan à ce stade
 
 | Scénario | Verdict | Défauts trouvés | Corrigés |
@@ -1639,10 +1699,11 @@ C'est une question de gestion, pas un défaut — je ne la tranche pas seul.
 | S-061 / S-062 / S-063 | **PASS** | — | 1 constat de vocabulaire à trancher |
 | S-064 / S-065 / S-066 | **PASS** après correction | 2 — deux refus muets, dont un via fenêtre système | 2, déployés et revérifiés |
 | S-067 | **PASS** après correction | 1 — **majeur** : la casse comptait comme disponible | 1, déployé et revérifié |
+| S-068 | **PASS** après correction | 1 — un ordre sans son moyen | 1, déployé ; 1 question juridique ouverte |
 | Paie · clôture | **corrigé** sur son point indiscutable | 2 — dont un décalage de date | 2, déployés et revérifiés |
 | Rôles serveur | **corrigé** | 3 listes divergentes + 1 mapping | 2 déployés, 2 migrations à appliquer |
 
-**Vingt défauts en vingt-neuf scénarios**, dont un dormant et deux qui neutralisaient
+**Vingt et un défauts en trente scénarios**, dont un dormant et deux qui neutralisaient
 ensemble une règle entière du cahier — l'un à l'affichage, l'autre à la porte qui
 gouverne la paie.
 
