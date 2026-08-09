@@ -1740,6 +1740,115 @@ son commentaire promet. C'est rare assez pour être dit.
 
 ---
 
+# DEMANDE DE WILFRID (09.08) — L'UMBUCHUNG A → B, ET LE REMPLISSAGE DU PDF NACHWEIS
+
+## 1. Umbuchung d'un chantier A vers un chantier B — **PASS**
+
+Le matériel passe d'un chantier à l'autre **sans repasser par le dépôt**.
+`transferBuchen()` existe, elle est branchée, et elle fait ce qu'elle promet.
+
+**Où elle vit** : onglet `📋 Bericht` de la QR-Verfolgung, sur un petit `⇄` dans
+la pastille de chaque article encore dehors. Placement à connaître — ce n'est
+pas dans `📊 Übersicht`, où l'on suit pourtant le matériel dehors.
+
+**Les garde-fous, éprouvés un par un :**
+
+| Ce que j'ai tenté | Ce que l'app répond |
+|---|---|
+| Transférer sans motif | `Der Grund des Transfers ist Pflicht` |
+| Transférer sans destinataire | `Empfänger ist Pflicht — wer nimmt das Material auf der Ziel-Baustelle an?` |
+| Transférer **A → A** | `Quelle und Ziel sind identisch` |
+
+Le second message est un modèle du genre : il n'énonce pas une contrainte, il
+explique **pourquoi** elle existe.
+
+**Deux détails bien pensés.** La `Ziel-Baustelle` est un champ libre, mais avec
+un `datalist` des chantiers réels — pas de chantier fantôme par faute de frappe.
+Et changer la cible **remet le destinataire à zéro** : la liste se regroupe alors
+sur `Auf der Ziel-Baustelle eingeplant`, qui proposait exactement `✓ MA-01` et
+`✓ MA-04`, les deux planifiés sur BAU-002.
+
+**Le résultat, avant → après :**
+
+```
+avant :  BAU-001  ➡5 ↩3 OFFEN 2        BAU-002  ➡2 ↩0 OFFEN 2
+après :  BAU-001  ➡5 ↩5 OFFEN 0 ✓      BAU-002  ➡4 ↩0 OFFEN 4
+```
+
+Le Journal écrit **deux lignes liées** — un retour de A, une sortie vers B —
+portant le même motif, la puce `⇄ TRANSFER`, le destinataire et l'état.
+
+**DÉFAUT n°23, trouvé là.** La colonne `EMPFÄNGER` du Journal affichait
+`wilfried_r@yahoo.fr` sur la ligne de retour. Le rendu retombait sur l'auteur :
+`{b.empfaenger || b.wer || "—"}`. Or sur une Rückgabe, `empfaenger` est `null`
+**par construction** — le repository l'écrit ainsi.
+
+Deux erreurs dans un seul repli : c'est **faux** (celui qui saisit n'est pas
+celui qui reçoit), et c'est une **donnée personnelle** exposée dans un tableau
+dont l'en-tête dit *« für Teamleitung & Geschäftsführung »*.
+
+**CORRECTION.** Un retour va au dépôt : la colonne dit `Lager`. L'auteur garde
+sa place, mais dans la colonne Documentation (`erfasst von`) — l'information a
+de la valeur, elle n'avait pas la bonne colonne. Vérifié après déploiement :
+
+```
+↩ Rückgabe  FINALTEST Funkgerät  2  FINALTEST-BAU-001  Lager             …
+➡ Ausgabe   FINALTEST Funkgerät  2  FINALTEST-BAU-002  FINALTEST-MA-04   …
+```
+
+## 2. Remplissage du PDF Nachweis — **PASS après correction**
+
+**Méthode.** Le PDF ne se lit pas à l'œil ici : je l'ai **intercepté** au vol
+(`URL.createObjectURL`), puis décodé octet par octet en extrayant les opérateurs
+de texte `(…) Tj`. 49 Ko, une page, 147 chaînes.
+
+**Ce que le gabarit contient réellement** — et c'est juste :
+
+```
+Josan GmbH · Stundenzettel – Zusammenstellung · Mitarbeiter: FINALTEST-MA-01 · Jahr: 2026
+Grundlohn 14 Stunden · Zus. Lohnk. 0 · Ges. Lohn 14 Stunden
+damier : 100 = 14 · les autres codes vides · Krank/Urlaub/Feiertag/UP · bloc AZK
+Mo 10.08.  100 SI  22:00 05:00  Pause 0,5  Std 6,5  NZ 5,57  FINALTEST-BAU-001
+Mo 10.08.  100 SI  08:00 16:00  Pause 0,5  Std 7,5             FINALTEST-BAU-002
+Gesamt  1 (Pause)  14 (Std)  5,57 (NZ)
+Lohnkosten · AZK : Soll 0 · Ist 14 · Überschreitung 14
+```
+
+Les totaux tombent juste : 6,5 + 7,5 = 14, pauses 0,5 + 0,5 = 1.
+
+**DÉFAUT n°24.** La case `Monat:` portait **`2026-08`**, là où l'écran affiche
+`August 2026`. `kopf.monat` vaut bien `2026-08` — c'est la valeur technique
+juste, celle qui trie les fichiers chronologiquement, et elle **reste** telle
+quelle dans le nom du fichier. Mais le PDF l'imprimait aussi dans le document.
+Un Stundenzettel remis à un salarié, à la comptabilité ou à un contrôleur ne
+porte pas une date ISO.
+
+**CORRECTION + banc.** Le mois passe par un formateur. Le banc éprouve la règle,
+pas une copie : les douze mois, un mois impossible (`2026-13`) qui **ne devient
+pas vide**, et l'entrée vide qui n'invente rien. Vérifié dans les octets du PDF
+après déploiement : `Monat: August 2026`.
+
+**DEUX POINTS QUE JE SIGNALE SANS TRANCHER.**
+
+1. **Le Nachweis compte des heures à venir.** Nous sommes le 09.08 ; le PDF
+   porte les Schichten du **10.08**, non encore exécutées, comme heures faites.
+   Ce n'est pas faux pour un récapitulatif de mois en cours — mais un document
+   officiel produit aujourd'hui et daté d'août affiche du travail futur. La
+   règle ⓪ ajoutée ce matin bloque la **clôture** du mois dans ce cas ; elle ne
+   dit rien de la **génération** du PDF. Faut-il un filigrane « Zwischenstand »
+   tant que le mois n'est pas clos ?
+
+2. **`Lohnkosten-Gesamt 0,00 €`** avec 14 heures travaillées, parce qu'aucun
+   Stundenlohn n'est réglé pour ce compte de test. L'app **dit** l'absence de
+   contrat (*« Kein Vertrag hinterlegt — das AZK rechnet erst… »*) mais **ne dit
+   rien** de l'absence de taux horaire. Un Nachweis à 0,00 € peut donc partir
+   sans un mot. Le même motif que toute la journée — mais ici la correction
+   touche la paie, je ne la pose pas seul.
+
+**VERDICT — les deux fonctionnent.** Défauts n°23 et 24, déployés et revérifiés.
+
+---
+
 ## Bilan à ce stade
 
 | Scénario | Verdict | Défauts trouvés | Corrigés |
@@ -1769,10 +1878,12 @@ son commentaire promet. C'est rare assez pour être dit.
 | S-067 | **PASS** après correction | 1 — **majeur** : la casse comptait comme disponible | 1, déployé et revérifié |
 | S-068 | **PASS** après correction | 1 — un ordre sans son moyen | 1, déployé ; 1 question juridique ouverte |
 | S-069 / S-070 | **PASS** | 1 — « Chantier » dans 7 textes allemands + 8 traductions | 1, déployé et revérifié |
+| Umbuchung A→B | **PASS** | 1 — e-mail personnel en colonne « Destinataire » | 1, déployé et revérifié |
+| PDF Nachweis | **PASS** après correction | 1 — date ISO sur un document officiel | 1, déployé ; 2 questions ouvertes |
 | Paie · clôture | **corrigé** sur son point indiscutable | 2 — dont un décalage de date | 2, déployés et revérifiés |
 | Rôles serveur | **corrigé** | 3 listes divergentes + 1 mapping | 2 déployés, 2 migrations à appliquer |
 
-**Vingt-deux défauts en trente-deux scénarios**, dont un dormant et deux qui neutralisaient
+**Vingt-quatre défauts en trente-quatre scénarios**, dont un dormant et deux qui neutralisaient
 ensemble une règle entière du cahier — l'un à l'affichage, l'autre à la porte qui
 gouverne la paie.
 
