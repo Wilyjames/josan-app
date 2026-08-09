@@ -512,3 +512,64 @@ describe("Bloc 18 — Echtzeit-Übersicht du matériel", () => {
       expect(Object.keys(zu), k).toContain(k);
   });
 });
+
+// ============================================================
+//  Test final 09.08 — CE QUI EST CASSÉ N'EST PAS DISPONIBLE.
+//
+//  Mesuré en production : une radio rendue `defekt` — photographiée, motivée
+//  « Gehäuse gebrochen, Antenne ab », validée par le gestionnaire — remontait
+//  dans le stock comme n'importe quel retour. `Verfügbar 5`, alors qu'il n'y en
+//  avait que 4 en état de servir, et `Lagerwert` inchangé à 600 €.
+//
+//  Le mouvement de retour portait pourtant son `zustand` depuis toujours.
+//  Personne ne le lisait ici : encore une règle incapable de se déclencher
+//  faute de recevoir ce qu'on lui envoyait déjà.
+//
+//  Trois conséquences en chaîne, et c'est pour elles que ce banc existe :
+//  le radar de réapprovisionnement reste muet, on peut ressortir l'appareil
+//  cassé sur un chantier, et le coût ne suit jamais.
+// ============================================================
+describe("le stock disponible exclut ce qui est rendu défectueux", () => {
+  const art = { id: "a1", name: "Funkgerät", bestand: 5 };
+  const sortie = (menge, baustelle = "BAU-1") =>
+    ({ artikelId: "a1", typ: "ausgabe", menge, baustelle });
+  const retour = (menge, zustand, baustelle = "BAU-1") =>
+    ({ artikelId: "a1", typ: "rueckgabe", menge, baustelle, zustand });
+
+  it("un retour intact rend l'article au disponible", () => {
+    const s = artikelStand(art, [sortie(2), retour(2, "einsatzbereit")]);
+    expect(s.draussen).toBe(0);
+    expect(s.defekt).toBe(0);
+    expect(s.imLager).toBe(5);
+  });
+
+  it("un retour défectueux revient au dépôt SANS revenir au disponible", () => {
+    const s = artikelStand(art, [sortie(1), retour(1, "defekt")]);
+    expect(s.bestand, "l'objet existe encore, il est au dépôt").toBe(5);
+    expect(s.draussen, "il n'est plus sur le chantier").toBe(0);
+    expect(s.defekt).toBe(1);
+    expect(s.imLager, "mais on ne peut plus s'en servir").toBe(4);
+  });
+
+  it("abîmé ou incomplet reste disponible — on ne décide pas à la place du magasin", () => {
+    for (const z of ["beschaedigt", "unvollstaendig", "gebraucht"]) {
+      const s = artikelStand(art, [sortie(1), retour(1, z)]);
+      expect(s.defekt, `${z} ne doit pas immobiliser l'article`).toBe(0);
+      expect(s.imLager).toBe(5);
+    }
+  });
+
+  it("plusieurs casses s'additionnent, et le disponible tombe sous le minimum", () => {
+    const s = artikelStand(art, [sortie(2), retour(1, "defekt"), retour(1, "defekt")]);
+    expect(s.defekt).toBe(2);
+    expect(s.imLager).toBe(3);
+    // C'est CE chiffre que lit le radar de réapprovisionnement.
+    expect(s.imLager < 4, "un minimum à 4 doit désormais déclencher l'alerte").toBe(true);
+  });
+
+  it("le défectueux ne peut jamais dépasser le stock ni rendre le disponible négatif", () => {
+    const s = artikelStand(art, [sortie(5), ...Array.from({ length: 9 }, () => retour(1, "defekt"))]);
+    expect(s.defekt).toBeLessThanOrEqual(5);
+    expect(s.imLager).toBeGreaterThanOrEqual(0);
+  });
+});

@@ -355,19 +355,27 @@ export function mengeDraussen(verlauf) {
  *  (dérivée du Verlauf), disponible au Lager (bestand − draußen), passage
  *  sous le seuil et valeur. Trié : sous-seuil d'abord, puis par nom. */
 export function lagerInventar(inventar, verlauf, { bewegungen = null } = {}) {
-  const draussen = Array.isArray(bewegungen)
-    ? Object.fromEntries((inventar || []).map((a) => [normName(a.name), artikelStand(a, bewegungen).draussen]))
-    : mengeDraussen(verlauf);
+  // 09.08 : cette fonction recalculait `verfuegbar` de son cote —
+  // `bestand - draussen` — au lieu de lire `imLager` d'`artikelStand`. Deux
+  // calculs paralleles pour la meme notion : la casse retiree du disponible
+  // dans l'un n'atteignait ni ce tableau ni le Nachbestell-Radar. On prend
+  // desormais le stand complet, une seule fois, et on s'y tient.
+  const stand = Array.isArray(bewegungen)
+    ? Object.fromEntries((inventar || []).map((a) => [normName(a.name), artikelStand(a, bewegungen)]))
+    : null;
+  const draussen = stand ? null : mengeDraussen(verlauf);
   return (inventar || [])
     .map((a) => {
       const bestand = +a.bestand || 0;
-      const d = draussen[normName(a.name)] || 0;
-      const verfuegbar = Math.round((bestand - d) * 100) / 100;
+      const st = stand ? stand[normName(a.name)] : null;
+      const d = st ? st.draussen : (draussen[normName(a.name)] || 0);
+      const defekt = st ? st.defekt || 0 : 0;
+      const verfuegbar = Math.round((bestand - d - defekt) * 100) / 100;
       const mindest = a.mindest == null || a.mindest === "" ? null : +a.mindest;
       const preis = +a.preis || 0;
       const unterMindest = mindest != null && verfuegbar < mindest;
       return {
-        ...a, bestand, mindest, preis, draussen: d, verfuegbar, unterMindest,
+        ...a, bestand, mindest, preis, draussen: d, defekt, verfuegbar, unterMindest,
         wertBestand: Math.round(bestand * preis * 100) / 100,
         wertVerfuegbar: Math.round(Math.max(0, verfuegbar) * preis * 100) / 100,
       };
@@ -497,7 +505,37 @@ export function artikelStand(artikel, bewegungen = []) {
     if (out > 0) { jeBaustelle[k] = out; draussen += out; }
   }
   draussen = Math.round(draussen * 100) / 100;
-  return { bestand, draussen, imLager: Math.round(Math.max(0, bestand - draussen) * 100) / 100, jeBaustelle };
+  // ------------------------------------------------------------------
+  //  09.08 — CE QUI EST CASSÉ N'EST PAS DISPONIBLE.
+  //
+  //  Mesuré en production : une radio rendue `defekt`, photographiée, motivée
+  //  (« Gehäuse gebrochen, Antenne ab ») et validée par le gestionnaire,
+  //  remontait dans le stock comme n'importe quel retour. Verfügbar 5, alors
+  //  qu'il y en avait 4 en état de servir. Conséquences en chaîne : le radar
+  //  de réapprovisionnement ne se déclenche pas, on peut la ressortir sur un
+  //  chantier, et la valeur du stock ne bouge pas d'un centime.
+  //
+  //  Le retour portait pourtant son `zustand` depuis le début — personne ne le
+  //  lisait ici. Encore une règle qui ne pouvait pas se déclencher faute de
+  //  recevoir ce qu'on lui envoyait déjà.
+  //
+  //  L'objet EXISTE encore : on ne le fait pas disparaître de `bestand`, il est
+  //  physiquement au dépôt et quelqu'un doit décider de le réparer ou de le
+  //  jeter. Il sort du DISPONIBLE, c'est tout.
+  //
+  //  Strictement `defekt`. `beschaedigt` et `unvollstaendig` restent
+  //  disponibles : une caisse éraflée sert encore, et trancher l'inverse
+  //  reviendrait à immobiliser du matériel utile sans que personne l'ait
+  //  demandé.
+  // ------------------------------------------------------------------
+  let defekt = 0;
+  for (const b of bewegungen || []) {
+    if (!b || b.artikelId !== id) continue;
+    if (b.typ === "rueckgabe" && b.zustand === "defekt") defekt += mengeZahl(b.menge) || 0;
+  }
+  defekt = Math.round(Math.min(Math.max(0, defekt), bestand) * 100) / 100;
+  return { bestand, draussen, defekt,
+    imLager: Math.round(Math.max(0, bestand - draussen - defekt) * 100) / 100, jeBaustelle };
 }
 
 // ============================================================
