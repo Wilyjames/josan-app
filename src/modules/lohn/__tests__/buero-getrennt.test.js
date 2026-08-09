@@ -11,7 +11,7 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { normSd, statusWirkung } from "../../../lib/lohn.js";
-import { nachweisMonat } from "../nachweis.js";
+import { nachweisMonat, azkMerkKey, azkVormonatAuto, azkJournalFuer } from "../nachweis.js";
 import { bueroLohnMonat, bueroDatevZeilen, bueroCsvDatev } from "../buero.js";
 
 const sd = normSd({
@@ -126,5 +126,66 @@ describe("③ les deux PDF ne se confondent pas", () => {
     expect(datei).toBe("Nachweis_Buero_Malick_Beides_2026-08.pdf");
     // AVANT : les deux s'appelaient `Nachweis_Malick_Beides_2026-08.pdf`.
     expect(datei).not.toBe(`Nachweis_${d.kopf.mitarbeiter.replace(/\s+/g, "_")}_${d.kopf.monat}.pdf`);
+  });
+});
+
+// ============================================================
+//  « l azk doit etre independant .. c est deux procedures differentes »
+//  « azk bureau pour bureau .. azk baustelle pour baustelle » (09.08)
+// ============================================================
+describe("④ deux comptes-temps, deux procédures", () => {
+  const bueroKat = [
+    { datum: "2026-08-03", kuerzel: "Büro", stunden: 8 },
+    { datum: "2026-08-04", kuerzel: "Büro", stunden: 8 },
+  ];
+
+  it("le Nachweis Büro se juge contre SON Soll, pas contre le contrat chantier", () => {
+    // Sans la bascule : 16 h comparées aux 168 h du contrat → Abbau 152.
+    const contrat = nachweisMonat({ monat: "2026-08", name: "Sabine Büro", sd,
+      einsaetze: [], kategorien: bueroKat });
+    expect(contrat.azk.soll, "le contrat de chantier").toBe(168);
+    expect(contrat.azk.abbau, "un compte-temps faux sur un document officiel").toBe(152);
+
+    // Avec son propre Soll (Büro-Konditionen : 20 h/mois) : le compte est juste.
+    const propre = nachweisMonat({ monat: "2026-08", name: "Sabine Büro", sd,
+      einsaetze: [], kategorien: bueroKat, sollStunden: 20 });
+    expect(propre.azk.soll).toBe(20);
+    expect(propre.azk.ist).toBe(16);
+    expect(propre.azk.abbau).toBe(4);
+    expect(propre.azk.neu).toBe(-4);
+  });
+
+  it("les deux mémoires de Vormonat ne se touchent pas", () => {
+    expect(azkMerkKey("m1", "2026-08", "baustelle")).toBe("m1|2026-08");
+    expect(azkMerkKey("m1", "2026-08", "buero")).toBe("m1|buero|2026-08");
+    expect(azkMerkKey("m1", "2026-08", null),
+      "la clé historique reste celle du chantier — aucune valeur déjà saisie ne bouge")
+      .toBe("m1|2026-08");
+  });
+
+  it("un Vormonat saisi pour le chantier ne démarre PAS le compte du bureau", () => {
+    const merk = { "m1|2026-07": { azkVormonat: 40 } }; // corrigé à la main, chantier
+    const kategorienVon = (m) => (m === "2026-07" ? bueroKat : []);
+    const vmBuero = azkVormonatAuto({ monat: "2026-08", name: "Malick Beides", sd,
+      einsaetze: [einsatz], kategorienVon, merk, maId: "m1",
+      bereich: "buero", sollStunden: 16 });
+    expect(vmBuero, "16 h faites pour 16 h dues : le compte du bureau part de 0").toBe(0);
+
+    const vmBst = azkVormonatAuto({ monat: "2026-08", name: "Malick Beides", sd,
+      einsaetze: [einsatz], kategorienVon, merk, maId: "m1", bereich: "baustelle" });
+    expect(vmBst, "…tandis que le chantier reprend bien sa correction manuelle").toBe(40);
+  });
+
+  it("le journal du bureau ne raconte que le bureau", () => {
+    const merk = {
+      "m1|2026-07": { azkVormonat: 40, datum: "2026-07-31", grund: "Baustelle" },
+      "m1|buero|2026-07": { azkVormonat: 5, datum: "2026-07-31", grund: "Büro" },
+    };
+    const jBuero = azkJournalFuer({ name: "Malick Beides", sd, einsaetze: [einsatz],
+      kategorienVon: (m) => (m === "2026-07" ? bueroKat : []), merk, maId: "m1",
+      bisMonat: "2026-08", bereich: "buero", sollStunden: 16 });
+    expect(jBuero.every((z) => z.grund !== "Baustelle"),
+      "aucune correction du chantier ne doit apparaître dans le journal du bureau").toBe(true);
+    expect(jBuero.some((z) => z.grund === "Büro")).toBe(true);
   });
 });

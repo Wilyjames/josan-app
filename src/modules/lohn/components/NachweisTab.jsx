@@ -17,7 +17,7 @@ import { queryClient } from "../../../data/queryClient.js";
 import { logEreignis, verlaufAkteur } from "../../../lib/verlauf.js";
 // n°71 : les jours Büro VALIDÉS remontent dans le Nachweis.
 import { bueroRepository } from "../buero.js";
-import { nachweisMonat, kategorienAusDaten, azkVormonatAuto, azkJournalFuer } from "../nachweis.js";
+import { nachweisMonat, kategorienAusDaten, azkVormonatAuto, azkJournalFuer, azkMerkKey } from "../nachweis.js";
 
 const NACHWEIS_KEY = "state:nachweis"; // { `${maId}|${monat}`: { azkVormonat, autor?, datum?, grund? } }
 const fh = (h) => (h ? (Math.round(h * 100) / 100).toLocaleString("de-DE") : "—");
@@ -43,45 +43,11 @@ export default function NachweisTab({ einsaetze, sd, toast, suche }) {
       verwaltung: await sGet("state:verwaltung", {}),
       merk: await sGet(NACHWEIS_KEY, {}),
       buero: await bueroRepository.liste(),   // n°71 : jour après jour
+      // n°143 : le Soll du bureau vient de SES Konditionen, pas du contrat.
+      bkonfig: await bueroRepository.konfigListe(),
     }),
   });
-  const quellen = useMemo(() => q.data || { antraege: [], verwaltung: {}, merk: {}, buero: [] }, [q.data]);
-  const merkKey = ma ? `${ma.id}|${monat}` : null;
-  // Wortlaut 47.5 : la chaîne est AUTOMATIQUE — le NEU du mois précédent
-  // nourrit le Vormonat de celui-ci. Une saisie manuelle mémorisée garde
-  // la priorité et arrête la remontée.
-  const handWert = merkKey != null && quellen.merk[merkKey] != null
-    ? +quellen.merk[merkKey].azkVormonat || 0 : null;
-  const autoWert = useMemo(() => {
-    if (!ma || handWert != null) return null;
-    const kategorienVon = (m) => kategorienAusDaten({ monat: m, ma,
-      antraege: quellen.antraege || [],
-      schulungen: (quellen.verwaltung && quellen.verwaltung.schulungen) || [],
-      buero: quellen.buero || [] });
-    return azkVormonatAuto({ monat, name: ma.name, sd, einsaetze,
-      kategorienVon, merk: quellen.merk || {}, maId: ma.id });
-  }, [ma, monat, sd, einsaetze, quellen, handWert]);
-  const azkVormonat = handWert != null ? handWert : (autoWert || 0);
-
-  const setVormonat = async (v) => {
-    if (!merkKey) return;
-    const merk = await sGet(NACHWEIS_KEY, {});
-    // Bloc 12 : une correction manuelle est un MOUVEMENT du journal AZK —
-    // elle porte son auteur, sa date et son motif, et se trace au Verlauf.
-    const davor = merk[merkKey] && merk[merkKey].azkVormonat != null
-      ? +merk[merkKey].azkVormonat : (autoWert != null ? autoWert : null);
-    const wert = v === "" ? 0 : +v;
-    const wer = (verlaufAkteur() && verlaufAkteur().name) || "Lohnbüro";
-    await sSet(NACHWEIS_KEY, { ...merk, [merkKey]: {
-      azkVormonat: wert, autor: wer, datum: isoDay(new Date()),
-      grund: "AZK Vormonat von Hand gesetzt" } });
-    logEreignis({ domaene: "lohn", aktion: "azk_korrektur",
-      vorher: davor == null ? "automatisch" : String(davor),
-      nachher: String(wert), ref: { maId: ma.id, monat },
-      grund: `AZK Vormonat ${ma.name} · ${monat} von Hand gesetzt`,
-    }).catch(() => {});
-    queryClient.invalidateQueries({ queryKey: ["nachweis"] });
-  };
+  const quellen = useMemo(() => q.data || { antraege: [], verwaltung: {}, merk: {}, buero: [], bkonfig: {} }, [q.data]);
 
   // n°143 — DEUX documents, jamais un mélange. Le moteur ne change pas : on
   // lui donne deux jeux de SOURCES disjoints.
@@ -107,10 +73,66 @@ export default function NachweisTab({ einsaetze, sd, toast, suche }) {
       && e.date && monthKey(e.date) === monat) : []),
     [ma, einsaetze, monat]);
   const bueroTage = kategorienAlle.filter(istBuero);
-  // Personne SANS aucune Schicht du mois : son unique Nachweis est le Büro,
-  // et il porte tout — heures, Urlaub, Krank, AZK.
   const nurBuero = bueroTage.length > 0 && einsaetzeVonMa.length === 0;
   const hatBeides = bueroTage.length > 0 && einsaetzeVonMa.length > 0;
+  // Ce qui s'affiche : le Büro s'impose quand il n'y a que lui.
+  const aktiv = nurBuero ? "buero" : bereich;
+
+  // « azk bureau pour bureau .. azk baustelle pour baustelle » (09.08) — le
+  // Soll du document Büro vient de SES Konditionen, jamais du contrat de
+  // chantier : 32 h de bureau jugées contre 168 h affichaient un compte-temps
+  // massivement négatif sur un document officiel.
+  const bueroSollMonat = useMemo(() => {
+    const k = ma && (quellen.bkonfig || {})[ma.id];
+    const v = k && +k.stundenMonat;
+    return Number.isFinite(v) && v > 0 ? v : null;
+  }, [ma, quellen]);
+  const sollAktiv = aktiv === "buero" ? bueroSollMonat : null;
+
+  // Deux chaînes AZK, deux mémoires — sinon le Vormonat saisi pour le chantier
+  // servirait de départ au compte du bureau.
+  const merkKey = ma ? azkMerkKey(ma.id, monat, aktiv) : null;
+  // Wortlaut 47.5 : la chaîne est AUTOMATIQUE — le NEU du mois précédent
+  // nourrit le Vormonat de celui-ci. Une saisie manuelle mémorisée garde
+  // la priorité et arrête la remontée.
+  const handWert = merkKey != null && quellen.merk[merkKey] != null
+    ? +quellen.merk[merkKey].azkVormonat || 0 : null;
+  const autoWert = useMemo(() => {
+    if (!ma || handWert != null) return null;
+    const kategorienVon = (m) => {
+      const alle = kategorienAusDaten({ monat: m, ma,
+        antraege: quellen.antraege || [],
+        schulungen: (quellen.verwaltung && quellen.verwaltung.schulungen) || [],
+        buero: quellen.buero || [] });
+      // Chaque chaîne remonte le temps avec SES seules sources.
+      if (aktiv !== "buero") return alle.filter((k) => !istBuero(k));
+      return nurBuero ? alle : alle.filter(istBuero);
+    };
+    return azkVormonatAuto({ monat, name: ma.name, sd, einsaetze,
+      kategorienVon, merk: quellen.merk || {}, maId: ma.id,
+      bereich: aktiv, sollStunden: sollAktiv });
+  }, [ma, monat, sd, einsaetze, quellen, handWert, aktiv, nurBuero, sollAktiv]);
+  const azkVormonat = handWert != null ? handWert : (autoWert || 0);
+
+  const setVormonat = async (v) => {
+    if (!merkKey) return;
+    const merk = await sGet(NACHWEIS_KEY, {});
+    // Bloc 12 : une correction manuelle est un MOUVEMENT du journal AZK —
+    // elle porte son auteur, sa date et son motif, et se trace au Verlauf.
+    const davor = merk[merkKey] && merk[merkKey].azkVormonat != null
+      ? +merk[merkKey].azkVormonat : (autoWert != null ? autoWert : null);
+    const wert = v === "" ? 0 : +v;
+    const wer = (verlaufAkteur() && verlaufAkteur().name) || "Lohnbüro";
+    await sSet(NACHWEIS_KEY, { ...merk, [merkKey]: {
+      azkVormonat: wert, autor: wer, datum: isoDay(new Date()),
+      grund: "AZK Vormonat von Hand gesetzt" } });
+    logEreignis({ domaene: "lohn", aktion: "azk_korrektur",
+      vorher: davor == null ? "automatisch" : String(davor),
+      nachher: String(wert), ref: { maId: ma.id, monat },
+      grund: `AZK Vormonat ${ma.name} · ${monat} von Hand gesetzt`,
+    }).catch(() => {});
+    queryClient.invalidateQueries({ queryKey: ["nachweis"] });
+  };
 
   const nBaustelle = useMemo(() => {
     if (!ma || nurBuero) return null;
@@ -120,26 +142,31 @@ export default function NachweisTab({ einsaetze, sd, toast, suche }) {
 
   const nBuero = useMemo(() => {
     if (!ma || !bueroTage.length) return null;
-    // Le document Büro ignore les Einsätze — c'est ce qui le rend indépendant.
+    // Le document Büro ignore les Einsätze — c'est ce qui le rend indépendant —
+    // et se juge contre son propre Soll.
     return nachweisMonat({ monat, name: ma.name, sd, einsaetze: [],
-      kategorien: nurBuero ? kategorienAlle : bueroTage, azkVormonat });
-  }, [ma, monat, sd, kategorienAlle, bueroTage, azkVormonat, nurBuero]);
+      kategorien: nurBuero ? kategorienAlle : bueroTage, azkVormonat,
+      sollStunden: bueroSollMonat });
+  }, [ma, monat, sd, kategorienAlle, bueroTage, azkVormonat, nurBuero, bueroSollMonat]);
 
-  // Ce qui s'affiche : le Büro s'impose quand il n'y a que lui.
-  const aktiv = nurBuero ? "buero" : bereich;
   const n = aktiv === "buero" ? nBuero : nBaustelle;
 
   // Bloc 12 : le journal AZK — chaque mouvement (Datum, Aufbau/Abbau/Korrektur,
   // Stunden, Grund, Schicht, Autor, Saldo davor → danach), jusqu'au mois choisi.
   const journal = useMemo(() => {
     if (!ma) return [];
-    const kategorienVon = (m) => kategorienAusDaten({ monat: m, ma,
-      antraege: quellen.antraege || [],
-      schulungen: (quellen.verwaltung && quellen.verwaltung.schulungen) || [],
-      buero: quellen.buero || [] });
+    const kategorienVon = (m) => {
+      const alle = kategorienAusDaten({ monat: m, ma,
+        antraege: quellen.antraege || [],
+        schulungen: (quellen.verwaltung && quellen.verwaltung.schulungen) || [],
+        buero: quellen.buero || [] });
+      if (aktiv !== "buero") return alle.filter((k) => !istBuero(k));
+      return nurBuero ? alle : alle.filter(istBuero);
+    };
     return azkJournalFuer({ name: ma.name, sd, einsaetze, kategorienVon,
-      merk: quellen.merk || {}, maId: ma.id, bisMonat: monat });
-  }, [ma, monat, sd, einsaetze, quellen]);
+      merk: quellen.merk || {}, maId: ma.id, bisMonat: monat,
+      bereich: aktiv, sollStunden: sollAktiv });
+  }, [ma, monat, sd, einsaetze, quellen, aktiv, nurBuero, sollAktiv]);
 
   const monate = useMemo(() => {
     const s = new Set([monat]);

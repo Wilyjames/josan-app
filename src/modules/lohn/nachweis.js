@@ -112,11 +112,24 @@ const TAGE_KURZ = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
  *
  *  Sortie : { kopf, zeilen, zaehler, lohnkosten, azk, kontrollen } — chaque
  *  section du template, prête à imprimer. */
-export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = [], azkVormonat = 0 }) {
+/** `sollStunden` — Wortlaut n°143 (09.08) : « l azk doit etre independant .. c
+ *  est deux procedures differentes ». Le Nachweis Büro ne se juge PAS contre le
+ *  volume du contrat de chantier : sans cette bascule, 32 h de bureau comparées
+ *  à 168 h affichaient une sous-couverture de 136 h et un AZK massivement
+ *  négatif — un compte-temps faux sur un document officiel. Le Soll du bureau
+ *  vient de ses propres Konditionen (`bueroSoll().monat`). `null` = le contrat
+ *  décide, comme avant. */
+export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = [],
+  azkVormonat = 0, sollStunden = null }) {
   const ma = maByName(sd, name) || { name };
   // Bloc 12 : le Soll vient du contrat, mais son VOLUME reste réglable
   // (sd.vertragStunden) — le catalogue ne fournit que les défauts.
-  const vertrag = vertragMitVolumen(ma, sd);
+  const vertragRoh = vertragMitVolumen(ma, sd);
+  // n°143 : un Soll imposé remplace le volume du contrat — c'est ainsi que le
+  // document Büro se juge contre SON propre Soll, sans toucher au reste.
+  const vertrag = (+sollStunden > 0)
+    ? { ...(vertragRoh || { label: "Büro" }), stunden: +sollStunden, label: "Büro-Soll" }
+    : vertragRoh;
   const saetze = nachweisSaetze(sd);
   const vma = vmaRegel(sd);
   const mitZuschlag = zuschlaegeErlaubt(ma);
@@ -289,16 +302,27 @@ const monatDavor = (m) => {
   return `${j}-${String(mo).padStart(2, "0")}`;
 };
 
+/** n°143 : deux Nachweise = DEUX chaînes AZK, chacune avec sa mémoire.
+ *  Sans clé distincte, le Vormonat saisi pour le chantier aurait servi de
+ *  départ au compte du bureau — deux procédures différentes partageant un
+ *  seul solde. La clé historique (`maId|monat`) reste celle du chantier, pour
+ *  ne pas déplacer les valeurs déjà saisies. */
+export const azkMerkKey = (maId, monat, bereich) =>
+  bereich === "buero" ? `${maId}|buero|${monat}` : `${maId}|${monat}`;
+
 export function azkVormonatAuto({ monat, name, sd, einsaetze = [], kategorienVon = () => [],
-  merk = {}, maId = null, tiefe = 12 } = {}) {
+  merk = {}, maId = null, tiefe = 12, bereich = null, sollStunden = null } = {}) {
   const vormonatVon = (m, rest) => {
-    const gespeichert = merk[`${maId}|${m}`];
+    const gespeichert = merk[azkMerkKey(maId, m, bereich)];
     if (gespeichert && gespeichert.azkVormonat != null) return +gespeichert.azkVormonat || 0;
     if (rest <= 0) return 0;
     const davor = monatDavor(m);
     const vm = vormonatVon(davor, rest - 1);
-    const n = nachweisMonat({ monat: davor, name, sd, einsaetze,
-      kategorien: kategorienVon(davor), azkVormonat: vm });
+    const n = nachweisMonat({ monat: davor, name, sd,
+      // Le compte du bureau ne connaît aucun Einsatz — c'est ce qui le rend
+      // indépendant, mois après mois et pas seulement sur le mois affiché.
+      einsaetze: bereich === "buero" ? [] : einsaetze,
+      kategorien: kategorienVon(davor), azkVormonat: vm, sollStunden });
     // Mois non tenu : le solde traverse, immobile.
     return n.zeilen.length === 0 ? vm : n.azk.neu;
   };
@@ -319,12 +343,16 @@ export function azkVormonatAuto({ monat, name, sd, einsaetze = [], kategorienVon
 //  laisse passer le solde sans mouvement.
 // ============================================================
 export function azkJournalFuer({ name, sd, einsaetze = [], kategorienVon = () => [],
-  merk = {}, maId = null, bisMonat = null } = {}) {
+  merk = {}, maId = null, bisMonat = null, bereich = null, sollStunden = null } = {}) {
   const R = (x) => Math.round(x * 100) / 100;
+  // n°143 : « azk bureau pour bureau .. azk baustelle pour baustelle ». Le
+  // journal raconte l'histoire d'UN compte — celui de son domaine, avec ses
+  // seules sources et sa seule mémoire.
+  const eig = bereich === "buero" ? [] : einsaetze;
   // Les mois à parcourir : ceux où le Mitarbeiter a des Einsätze + ceux où
   // une correction manuelle a été mémorisée pour lui.
   const set = new Set();
-  for (const e of einsaetze) {
+  for (const e of eig) {
     if (e.name !== name) continue;
     // `date` est un objet Date côté app (LohnBereich), absent côté fixtures —
     // monday+tag reste la source de vérité du générateur.
@@ -334,14 +362,18 @@ export function azkJournalFuer({ name, sd, einsaetze = [], kategorienVon = () =>
     if (iso) set.add(iso.slice(0, 7));
   }
   for (const k of Object.keys(merk)) {
-    const [id, m] = k.split("|");
-    if (id === String(maId) && m) set.add(m);
+    const t = k.split("|");
+    const istBueroKey = t.length === 3 && t[1] === "buero";
+    if (t[0] !== String(maId)) continue;
+    if (istBueroKey !== (bereich === "buero")) continue; // chaque compte sa mémoire
+    const m = istBueroKey ? t[2] : t[1];
+    if (m) set.add(m);
   }
   const monate = [...set].sort().filter((m) => !bisMonat || m <= bisMonat);
   const out = [];
   let saldo = 0;
   for (const monat of monate) {
-    const hand = merk[`${maId}|${monat}`];
+    const hand = merk[azkMerkKey(maId, monat, bereich)];
     if (hand && hand.azkVormonat != null && R(+hand.azkVormonat || 0) !== R(saldo)) {
       const wert = +hand.azkVormonat || 0;
       out.push({ datum: hand.datum || monat, monat, art: "korrektur",
@@ -351,8 +383,8 @@ export function azkJournalFuer({ name, sd, einsaetze = [], kategorienVon = () =>
         davor: R(saldo), danach: R(wert) });
       saldo = wert;
     }
-    const n = nachweisMonat({ monat, name, sd, einsaetze,
-      kategorien: kategorienVon(monat), azkVormonat: saldo });
+    const n = nachweisMonat({ monat, name, sd, einsaetze: eig,
+      kategorien: kategorienVon(monat), azkVormonat: saldo, sollStunden });
     if (n.zeilen.length === 0) continue;            // mois non tenu : le solde traverse
     if (n.azk.aufbau > 0) {
       out.push({ datum: monat, monat, art: "aufbau", stunden: n.azk.aufbau, richtung: "+",
