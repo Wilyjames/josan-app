@@ -7,6 +7,7 @@
 //  et de quoi la vérifier — jamais un chiffre corrigé en douce.
 // ============================================================
 import { clean } from "../../lib/format.js";
+import { isoDay } from "../../lib/dates.js";
 
 const norm = (s) => clean(s).toLowerCase();
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
@@ -50,7 +51,14 @@ export function lohnZeilenAus({ res = {}, vorschuesse = [], kraftstoff = [],
       vorschussOffen: vor.reduce((s, v) => s + (+v.betrag || 0), 0),
       kraftstoffAbzugOffen: kr.reduce((s, k) => s + (+k.betrag || 0), 0),
       schichten: (r.rows || []).map((e) => ({
-        datum: e.date ? new Date(e.date).toISOString().slice(0, 10) : "",
+        // `isoDay` lit la date LOCALE. `toISOString()` recule d'un jour pour
+        // tout fuseau à l'est de UTC — donc toujours en Allemagne : une Schicht
+        // du lundi 10.08, qui commence à minuit heure locale, devenait
+        // « 2026-08-09 ». La date était fausse sous les yeux de la
+        // Lohnbuchhaltung, et la règle « deux fois le même jour » comparait des
+        // journées décalées. Trouvé parce que la règle ⓪ ne signalait que la
+        // Schicht du mardi et pas celles du lundi.
+        datum: e.date ? isoDay(new Date(e.date)) : "",
         baustelle: e.baustelle || "", stunden: h2(e.L && e.L.netMin),
         // ce qui n'est pas SU reste undefined : une absence de constat ne
         // vaut pas un constat négatif (sinon tout le monde serait suspect).

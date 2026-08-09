@@ -189,3 +189,15 @@ describe("une Schicht qui n'a pas encore eu lieu compte déjà des heures", () =
       .toBe(false);
   });
 });
+
+// Test final 09.08 — LA DATE ÉTAIT FAUSSE D'UN JOUR, EN ALLEMAGNE TOUJOURS.
+// `toISOString()` rend la date UTC : une Schicht du 10.08 qui commence à
+// minuit heure locale (UTC+2) devient « 2026-08-09 ». Trouvé parce que la
+// règle ⓪ signalait la Schicht du mardi et pas celles du lundi.
+describe("la date d'une Schicht est celle du calendrier local", () => {
+  it("minuit local un 10.08 reste le 10.08, pas le 09.08", () => {
+    const res = { rows: [{ maId: "m1", name: "Anna", netMin: 480, brutto: 160, zuschlagSum: 0,
+      rows: [{ id: "e1", date: new Date(2026, 7, 10, 0, 0, 0), baustelle: "KL", L: { netMin: 480 } }] }] };
+    expect(lohnZeilenAus({ res }).at(0).schichten.at(0).datum).toBe("2026-08-10");
+  });
+});
