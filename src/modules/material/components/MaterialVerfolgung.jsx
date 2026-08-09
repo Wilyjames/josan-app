@@ -501,9 +501,23 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                               (chantier storniert, matériel jamais récupéré) — retour direct
                               au Lager, motif obligatoire, tracé dans le Journal. */}
                           <button className="btn-ghost sm" onClick={() => ausgabeStornieren(o)}>✕ {tt("Ausgabe stornieren")}</button>
-                          {ma && (ma.tel || ma.email) &&
-                            <ContactActions name={ma.name} tel={ma.tel} mail={ma.email} size="sm" showLabel={false}
-                              waMsg={tt("Hallo") + " " + (ma.name || "").split(" ")[0] + ", bitte bring „" + o.name + "“ von der Baustelle „" + o.baustelle + "“ zurück ins Lager. Danke!"} />}
+                          {ma && (ma.tel || ma.email)
+                            ? <ContactActions name={ma.name} tel={ma.tel} mail={ma.email} size="sm" showLabel={false}
+                              waMsg={tt("Hallo") + " " + (ma.name || "").split(" ")[0] + ", bitte bring „" + o.name + "“ von der Baustelle „" + o.baustelle + "“ zurück ins Lager. Danke!"} />
+                            /* 09.08 : quand on ne PEUT pas écrire, on le dit.
+                               La consigne juste au-dessus ordonne « bei
+                               Nichtrückgabe direkt den letzten Träger
+                               anschreiben » — et les boutons de contact
+                               disparaissaient en silence dès que le porteur
+                               n'avait ni téléphone ni e-mail. Le gestionnaire
+                               lisait un ordre sans le moyen de l'exécuter, et
+                               sans savoir pourquoi. Les deux causes possibles
+                               ne se soignent pas au même endroit : elles se
+                               nomment donc séparément. */
+                            : empf
+                              ? <span className="kf-chip orange" title={tt("Ohne Telefon oder E-Mail kann niemand angeschrieben werden — im Mitarbeiter-Stammblatt nachtragen.")}>
+                                  📵 {tt("Keine Kontaktdaten hinterlegt")}</span>
+                              : <span className="kf-chip grau">{tt("Kein Träger erfasst — Ausgabe ohne Empfänger gebucht")}</span>}
                         </div>
                       </div>
                     );
