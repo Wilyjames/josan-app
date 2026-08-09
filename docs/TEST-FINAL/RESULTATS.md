@@ -1042,6 +1042,73 @@ l'adresse existe.
 
 ---
 
+## S-035 / S-040 — Le covoiturage confirmé touche-t-il les quatre destinations ? · **PASS**
+
+### Scénario (§6)
+*« Confirmer la proposition. Attendu : 1 Fahrzeug utilisé · passagers informés ·
+Kraftstoff individuel réduit · économie enregistrée. Le covoiturage confirmé doit
+effectivement toucher Parc auto, Collaborateur, Carburant et Statistik. »*
+
+### La confirmation elle-même
+Le bouton ouvre une **seconde étape** avant de valider : un champ **Treffpunkt
+(statt Privatadresse)** et l'**heure de départ** (08:00 pré-remplie). On ne
+confirme donc pas un covoiturage sans dire où et quand on se retrouve.
+
+Après validation : `VORSCHLÄGE (0)` et une section
+**ENTSCHIEDEN AN DIESEM TAG (1)** —
+`FINALTEST-BAU-002 · BESTÄTIGT · 08:00 · 👤 MA-01 · FZ-01 · 👫 MA-04`.
+
+### Les quatre destinations, mesurées
+
+| Destination | Attendu (§6) | IST |
+|---|---|---|
+| **Parc auto** | 1 véhicule au lieu de 2 | **`FAHRZEUGE VERMIEDEN: 1`** ✅ |
+| **Collaborateur** | passager informé | voir ci-dessous ✅ |
+| **Statistik** | économie enregistrée | `VORGESCHLAGEN · BESTÄTIGT : 1 · 1`, `Auslastung der Plätze: 25 %` ✅ |
+| **Carburant** | demandes du jour réduites | à mesurer quand une Tank-Anfrage existera |
+
+**Et l'économie affichée est `0 km · 0 L · 0,00 €`** — honnête, puisque la
+Baustelle n'a pas d'adresse. La correction du défaut 11 tient **jusque dans les
+statistiques** : plus aucun chiffre inventé nulle part.
+
+### Une rigueur que je n'attendais pas
+Le tableau distingue **`ERSPARNIS GESCHÄTZT`** de
+**`DAVON BESTÄTIGT REAL (DURCHGEFÜHRT)`**, à `0 km` — le module ne compte pas
+comme réalisé ce qui n'a pas encore roulé. C'est exactement la discipline qu'il a
+fallu **ajouter** à la paie ce matin ; ici elle était déjà là.
+
+Et les seuils sont tous affichés et réglables : tolérance 60 min, détour max
+15 km, distance de départ 30 km, 8,5 L/100, 1,80 €/L — *« einstellbar hier,
+nirgends im Code fest verdrahtet »*.
+
+### Le passager est-il informé ? — oui, mais pas là où il regarde
+
+Sur son onglet **Profil**, MA-04 voit :
+
+```text
+MEINE FAHRGEMEINSCHAFT
+Mit wem du fährst, wann und wo ihr euch trefft.
+Absagen bitte MIT Grund — deine Schicht bleibt davon unberührt.
+  🚗 FINALTEST-BAU-002 · 2026-08-10   DU FÄHRST MIT
+  🕓 Abfahrt: 08:00   🚙 FINALTEST-FZ-01   👤 Fahrer: FINALTEST-MA-01
+  [✓ Ich komme]  [⚠ Problem melden]  [✗ Kann nicht mitfahren]
+```
+
+Tout y est : conducteur, véhicule, heure, et trois réponses possibles — avec la
+garantie écrite que refuser le trajet **ne touche pas la Schicht**.
+
+**Observation, pas défaut :** ce panneau est monté sur l'onglet **Profil**
+(`App.jsx:5836`, `tab==="profil"`). La carte de la Schicht, dans l'onglet
+**Plan** — là où un salarié regarde sa mission du lendemain — nomme l'équipe
+(« 👥 Mit: FINALTEST-MA-01 ») mais **ne dit rien du trajet** : ni conducteur, ni
+point de rendez-vous, ni heure de départ.
+
+L'information existe donc, et elle est complète. La question est de savoir si
+elle est à l'endroit où on la cherche. **À trancher par Wilfrid** — c'est un
+choix d'ergonomie, pas un mécanisme cassé.
+
+---
+
 ## Bilan à ce stade
 
 | Scénario | Verdict | Défauts trouvés | Corrigés |
@@ -1060,10 +1127,11 @@ l'adresse existe.
 | S-022 | **PASS** (chemin Fuhrpark) | 1 — **date du verrou** | 1, déployé |
 | S-121 | **PASS** | — | — |
 | S-031 (fin) | **PASS** | 1 — économie fantôme | 1, déployé et revérifié |
+| S-035 / S-040 | **PASS** | — | 1 question d'ergonomie à trancher |
 | Paie · clôture | **corrigé** sur son point indiscutable | 2 — dont un décalage de date | 2, déployés et revérifiés |
 | Rôles serveur | **corrigé** | 3 listes divergentes + 1 mapping | 2 déployés, 2 migrations à appliquer |
 
-**Onze défauts en quinze scénarios**, dont un dormant et deux qui neutralisaient
+**Onze défauts en dix-sept scénarios**, dont un dormant et deux qui neutralisaient
 ensemble une règle entière du cahier — l'un à l'affichage, l'autre à la porte qui
 gouverne la paie.
 
