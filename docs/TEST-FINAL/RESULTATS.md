@@ -405,6 +405,37 @@ laissé quelqu'un derrière.
 
 ---
 
+## S-007 — Confirmation groupée, puis une Schicht ajoutée après · **PASS**
+
+### Scénario
+`FINALTEST-MA-04` confirme **toute sa semaine** d'un bouton. L'Einsatzleitung lui
+ajoute ensuite une mission le mardi.
+
+### SOLL (§3.4)
+« La confirmation groupée ne couvre QUE les Schichten présentes au moment du
+clic. » Sinon « toute la semaine » signerait un blanc-seing pour ce que la
+Disposition ajoutera demain. Et le Mitarbeiter doit **comprendre** pourquoi du
+rouge revient — sinon il revoit du rouge sans savoir de quoi il s'agit.
+
+### IST
+| Mesure | Résultat |
+|---|---|
+| Confirmation groupée | bouton **« Wochenplan bestätigen (1) »** → `✓ bestätigt`, **7:30 h** (08:00–16:00 moins 30 min), barre « Plan bestätigt · danke » |
+| Après l'ajout, côté Einsatzleitung | MA-04 porte **« 1 offen »** *et* la puce bleue **« 1 neu seit Bestätigung »** |
+| Après l'ajout, côté MA-04 | *« Diese Schicht kam **NACH deiner Bestätigung** dazu: **Di 07:00-15:00 · FINALTEST-BAU-002** (bestätigt am 09.08.) »* |
+| Compteur MA-04 | **`2 Einsätze · 7:30 h`** — seul le lundi confirmé compte |
+| Escalade | `NOCH 40 H BIS ZUM START` → `prioritaer`, calculé sur la **prochaine non répondue** |
+
+L'avertissement nomme le jour, l'heure, la Baustelle **et** la date de la
+confirmation précédente. C'est ce qui sépare « du rouge est revenu » de « voilà
+ce qu'on t'a ajouté depuis ».
+
+**Au passage :** le bouton de confirmation groupée n'était atteignable qu'après
+la première correction de S-002 — avant elle, un Mitarbeiter dont rien n'était
+confirmé ne le voyait jamais. Ce scénario n'aurait pas pu être joué.
+
+---
+
 ## Bilan à ce stade
 
 | Scénario | Verdict | Défauts trouvés | Corrigés |
@@ -415,8 +446,9 @@ laissé quelqu'un derrière.
 | S-004 | **PASS** | — | — |
 | S-005 | **PASS** après correction | 2 — **majeurs** | 2, déployés et revérifiés |
 | S-006 | **PASS** | — | — |
+| S-007 | **PASS** | — | — |
 
-**Quatre défauts en six scénarios**, dont un dormant et deux qui neutralisaient
+**Quatre défauts en sept scénarios**, dont un dormant et deux qui neutralisaient
 ensemble une règle entière du cahier — l'un à l'affichage, l'autre à la porte qui
 gouverne la paie.
 
