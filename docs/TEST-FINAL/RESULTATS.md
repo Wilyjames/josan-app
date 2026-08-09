@@ -1400,6 +1400,70 @@ puis lecture de la carte du gestionnaire. Tous les messages relevés par
 
 ---
 
+# S-061 → S-063 — DU BESOIN PLANIFIÉ AU MATÉRIEL SORTI
+
+**Chaîne** — U-008. L'EL planifie du matériel, le magasin le voit manquer, on
+crée l'article, on le sort par QR, et l'app doit savoir en permanence *qui* a
+*quoi* et *où*.
+
+**S-061 — PASS.** Deux positions ajoutées sur `FINALTEST-BAU-001` (Funkgerät 2,
+Warnweste 4). Une alerte naît immédiatement, sans qu'on la demande :
+
+```
+! Materialprüfung vor Einsatz erforderlich
+  Warnweste  🚧 FINALTEST-BAU-001 · geplant 4 · nicht im Lagerbestand angelegt
+  Funkgerät  🚧 FINALTEST-BAU-001 · geplant 2 · nicht im Lagerbestand angelegt
+```
+
+Elle nomme l'article, le chantier, la quantité prévue **et la cause exacte**.
+
+**S-062 — PASS.** Article créé (`FINALTEST Funkgerät`, 5 pièces, minimum 3,
+120 €/pièce). Les compteurs suivent : 24 articles, `LAGERWERT 600,00 €` — soit
+5 × 120, la multiplication est juste.
+
+**S-063 — PASS.** Code `M-4C3708` saisi à la main. Sortie : 2 pièces →
+`FINALTEST-BAU-001`, destinataire `FINALTEST-MA-01`. Le stock se scinde
+correctement :
+
+```
+📦 FINALTEST Funkgerät  3  Lager             —                  —                IM LAGER
+📦 FINALTEST Funkgerät  2  FINALTEST-MA-01   FINALTEST-BAU-001  FINALTEST-MA-01  ZUGEWIESEN
+```
+
+`1 ARTIKEL DRAUSSEN · 1 BAUSTELLE MIT MATERIAL · 2 MENGE DRAUSSEN · 0 ÜBERFÄLLIG`.
+
+**Ce qui est bien conçu, et mérite d'être noté.**
+
+- Le scan **ne dépend pas d'une caméra** : le modal propose la saisie manuelle
+  du code imprimé sous le QR. Sur le poste fixe du magasinier, ça marche.
+- Code inconnu → `Kein Artikel zu diesem Code gefunden`. Le refus se dit.
+- La liste des destinataires est **groupée** : `Auf dieser Baustelle eingeplant`
+  puis `Andere (Grund Pflicht)`. Sortir du planning est possible — et coûte un
+  motif. La traçabilité ne se dilue pas en silence.
+- `Verfügbar` tombe à 3 pour un minimum de 3 : le radar **ne s'allume pas**,
+  et c'est juste — la règle dit *sous* le minimum, pas *à* hauteur.
+
+**DEUX FAUSSES PISTES ÉCARTÉES avant d'être rapportées.**
+
+1. `Baustellen-Tage: Mo · Di` s'affichait pour `FINALTEST-BAU-002`, que je
+   croyais planifié le seul lundi. Vérification dans le Wochenplan : BAU-002
+   existe bien le mardi (`07:00-15:00`, `FINALTEST-MA-04`). L'en-tête disait vrai.
+2. La liste des destinataires semblait désordonnée — trois `FINALTEST-MA` en
+   tête, deux autres perdus dans l'alphabet. Ce n'était pas du désordre : ce
+   sont les `optgroup`, que `innerText` ne restitue pas. Les trois en tête sont
+   exactement les trois planifiés sur BAU-001.
+
+**CONSTAT SANS CORRECTION — 28 valeurs de statut** dans une seule liste
+déroulante, avec des doublons sémantiques visibles : `im Lager` / `zurück im
+Lager`, et quatre manières de dire « partiellement » (`teilweise erhalten`,
+`teilweise angenommen`, `teilweise geliefert`, plus `Ausgabe fehlgeschlagen`
+à côté de `fehlgeschlagen`). Je n'y touche pas : c'est du **vocabulaire métier**,
+et le réduire est une décision de Wilfrid, pas une correction de test.
+
+**VERDICT — PASS sur les trois, aucun défaut.**
+
+---
+
 ## Bilan à ce stade
 
 | Scénario | Verdict | Défauts trouvés | Corrigés |
@@ -1424,10 +1488,11 @@ puis lecture de la carte du gestionnaire. Tous les messages relevés par
 | S-051 (⑤ + Leitstand) | **PASS** après correction | 1 — l'alerte ne suivait pas jusqu'aux écrans de décision | 1, déployé et revérifié |
 | S-052 | **PASS** après correction | 2 — compteur de rappel divergent + contresens de traduction | 2, déployés et revérifiés |
 | S-058 / S-059 | **PASS** après correction | 2 — absence de preuve muette + placeholder bilingue | 2, déployés et revérifiés |
+| S-061 / S-062 / S-063 | **PASS** | — | 1 constat de vocabulaire à trancher |
 | Paie · clôture | **corrigé** sur son point indiscutable | 2 — dont un décalage de date | 2, déployés et revérifiés |
 | Rôles serveur | **corrigé** | 3 listes divergentes + 1 mapping | 2 déployés, 2 migrations à appliquer |
 
-**Dix-sept défauts en vingt-deux scénarios**, dont un dormant et deux qui neutralisaient
+**Dix-sept défauts en vingt-cinq scénarios**, dont un dormant et deux qui neutralisaient
 ensemble une règle entière du cahier — l'un à l'affichage, l'autre à la porte qui
 gouverne la paie.
 
