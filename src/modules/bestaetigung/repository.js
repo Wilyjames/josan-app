@@ -28,7 +28,7 @@ import { notificationsRepository } from "../notifications/repository.js";
 import { zuweisungStatusNotif } from "../notifications/ereignisse.js";
 import { fingerprint, schnappschuss, sKey, wKey, leseLegacyConf, wochenStatus } from "./logic.js";
 import { wendeRueckAn, gedeckteEinsaetze, istRueckwirkend } from "./rueck.js";
-import { rueckwirkendFehler } from "./versionierung.js";
+import { rueckwirkendFehler, ablehnungGrundFehler } from "./versionierung.js";
 import { abwesenheitsKonflikte, abwesenheitFallText, abwesenheitPendelnGrund, abwesenheitNotif } from "./absenz.js";
 import { logEreignis } from "../../lib/verlauf.js";
 
@@ -103,6 +103,12 @@ const kv = {
   },
 
   async antwort({ tag, name, schichtKey, status, grund, snap, quelle, alleSchichten }) {
+    // Le magasin est le point de passage unique — donc le dernier verrou.
+    // La cloche du Mitarbeiter appelle ce repository DIRECTEMENT, sans
+    // passer par la commande : c'est exactement par là que le verrou
+    // rétroactif avait déjà fui une fois (JOSAN-P1-023).
+    const gFehler = ablehnungGrundFehler({ status, grund });
+    if (gFehler) throw new Error(gFehler);
     const [conf, conf2] = await Promise.all([sGet(CONF_KEY, {}), sGet(CONF2_KEY, {})]);
     const k = wKey(tag, name);
     const alt = conf2[k] || { schichten: {} };

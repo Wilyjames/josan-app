@@ -251,6 +251,10 @@ export default function UnbestaetigtBoard({ week, data, drole, waState, conf, se
             // lui-même, personne n'écrit à sa place.
             const wocheRueck = alleVon(z.name).some(vergangen);
             const fehltGrund = !grund.trim();
+            // Un REFUS, lui, exige toujours le motif — passé ou à venir.
+            // L'Einsatzleitung transcrit ce qu'elle vient d'entendre, et
+            // c'est elle qui devra chercher le remplaçant.
+            const sperrtAblehnen = busy || fehltGrund;
             return (<div className="ub-erf">
               <div className="ub-erf-h">{tt("Antwort des Mitarbeiters übernehmen")} — {tt("wartet danach auf Validierung durch die Einsatzleitung")}</div>
               <div className="ub-erf-row">
@@ -264,7 +268,7 @@ export default function UnbestaetigtBoard({ week, data, drole, waState, conf, se
                 <input className="inp" value={grund} maxLength={140}
                   placeholder={wocheRueck
                     ? tt("Grund — Pflicht bei nachträglicher Erfassung")
-                    : tt("Grund (optional)")}
+                    : tt("Grund — Pflicht bei Ablehnung")}
                   onChange={(ev) => setGrund(ev.target.value)} />
               </div>
               {wocheRueck && fehltGrund &&
@@ -273,7 +277,8 @@ export default function UnbestaetigtBoard({ week, data, drole, waState, conf, se
                 <button className="bst-ok" disabled={busy || (wocheRueck && fehltGrund)}
                   onClick={() => erfasse(z.name, "woche", "bestaetigt")}>
                   ✓ {tt("Ganze Woche bestätigt")}</button>
-                <button className="bst-nein solid" disabled={busy || (wocheRueck && fehltGrund)}
+                <button className="bst-nein solid" disabled={sperrtAblehnen}
+                  title={fehltGrund ? tt("Grund angeben") : ""}
                   onClick={() => erfasse(z.name, "woche", "abgelehnt")}>
                   ✕ {tt("Ganze Woche abgelehnt")}</button>
               </div>
@@ -285,8 +290,8 @@ export default function UnbestaetigtBoard({ week, data, drole, waState, conf, se
                   <button className="bst-ok mini" disabled={sperre}
                     title={nach && fehltGrund ? tt("Grund angeben") : ""}
                     onClick={() => erfasse(z.name, "schicht", "bestaetigt", sKey(e))}>✓</button>
-                  <button className="bst-nein mini" disabled={sperre}
-                    title={nach && fehltGrund ? tt("Grund angeben") : ""}
+                  <button className="bst-nein mini" disabled={sperrtAblehnen}
+                    title={fehltGrund ? tt("Grund angeben") : ""}
                     onClick={() => erfasse(z.name, "schicht", "abgelehnt", sKey(e))}>✕</button>
                 </div>);
               })}

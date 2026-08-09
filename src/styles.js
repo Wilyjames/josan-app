@@ -1850,6 +1850,10 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .bst-later{background:#fff;color:${C.amber};border:1.5px solid #EFD8BD;padding:7px 13px;border-radius:10px;font-weight:800;font-size:var(--fs-sm)}
 .bst-form{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .bst-form .inp{flex:1;min-width:150px}
+/* La phrase qui dit POURQUOI le bouton est inerte : sur une ligne à elle
+   (flex-basis 100%), sinon elle se glisse entre deux boutons et se lit
+   comme une étiquette de bouton. */
+.bst-hint{flex-basis:100%;font-size:var(--fs-xs);color:${C.slate};line-height:1.35}
 .bst-band{background:${C.amberSoft};border:1px solid #EFD8BD;color:#7C4713;border-radius:10px;padding:8px 10px;font-size:var(--fs-sm);display:flex;flex-direction:column;gap:3px}
 .bst-band b{font-size:var(--fs-sm)}
 .bst-diff{font-size:var(--fs-xs)}

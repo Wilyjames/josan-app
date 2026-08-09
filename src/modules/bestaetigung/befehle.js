@@ -21,6 +21,7 @@ import {
   wochenStatus, legacyProjektion, wochenBilanz,
 } from "./logic.js";
 import { istRueckwirkend } from "./rueck.js";
+import { ablehnungGrundFehler } from "./versionierung.js";
 
 const STATI = ["bestaetigt", "abgelehnt", "pendeln"];
 
@@ -63,9 +64,13 @@ export const schichtBestaetigen = befehlDefinieren("schichtBestaetigen", {
   },
 
   // ② Ce que le métier interdit, quel que soit le profil.
-  pruefen: ({ einsatz, week, status, stellvertretend }) => {
+  pruefen: ({ einsatz, week, status, grund, stellvertretend }) => {
     if (!week || !einsatz) return "Schicht oder Woche fehlt";
     if (!STATI.includes(status)) return "Unbekannte Antwort";
+    // Un refus fait passer la relance au niveau `ersatz` : l'Einsatzleitung
+    // doit remplacer quelqu'un, et sans motif elle ne sait pas quoi chercher.
+    const gFehler = ablehnungGrundFehler({ status, grund });
+    if (gFehler) return gFehler;
     // §3.4 : après la fin de la Schicht, le Mitarbeiter ne répond plus
     // lui-même — seule l'Einsatzleitung inscrit, et elle passe par le
     // chemin « stellvertretend », qui exige motif et source.
@@ -140,6 +145,12 @@ export const rueckmeldungErfassen = befehlDefinieren("rueckmeldungErfassen", {
     if (!week || !rueckmeldung) return "Woche oder Rückmeldung fehlt";
     if (istRueckwirkend(week, rueckmeldung) && !clean(rueckmeldung.grund))
       return "Grund ist Pflicht — eine nachträgliche Bestätigung ohne Grund ist nicht nachvollziehbar";
+    // Un refus reste un refus, quelle que soit la porte : celui que
+    // l'Einsatzleitung transcrit d'un appel doit porter le motif qu'elle
+    // vient d'entendre. Sinon cette saisie serait le contournement de la
+    // règle appliquée au Mitarbeiter lui-même.
+    const gFehler = ablehnungGrundFehler({ status: rueckmeldung.antwort, grund: rueckmeldung.grund });
+    if (gFehler) return gFehler;
     return null;
   },
 

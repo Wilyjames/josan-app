@@ -1,7 +1,9 @@
 // ============================================================
 //  SchichtBestaetigung — bloc tri-état d'une carte Schicht (vue MA,
-//  mobile-first). Statut + Bestätigen / Ablehnen (motif optionnel,
-//  « Noch unsicher » = pendeln) ; bandeau « Geändert — bitte neu
+//  mobile-first). Statut + Bestätigen / Ablehnen (motif OBLIGATOIRE —
+//  `ablehnungGrundFehler`, versionierung.js — car un refus déclenche
+//  aussitôt la recherche d'un remplaçant ; « Noch unsicher » = pendeln,
+//  et lui n'a rien à justifier) ; bandeau « Geändert — bitte neu
 //  bestätigen » listant ce qui a changé (Datum / Uhrzeit / Ort).
 // ============================================================
 import { useState } from "react";
@@ -62,12 +64,16 @@ export default function SchichtBestaetigung({ e, status, onAntwort, busy }) {
       {ablehnenOffen && (
         <div className="bst-form">
           <input className="inp" value={grund} maxLength={140}
-            placeholder={tt("Grund (optional)")}
+            placeholder={tt("Grund (Pflicht)")}
             onChange={(ev) => setGrund(ev.target.value)} />
-          <button className="bst-nein solid" disabled={busy}
+          {/* Le bouton reste visible mais inerte : un bouton qui disparaît
+              laisse croire que le refus est impossible. */}
+          <button className="bst-nein solid" disabled={busy || !grund.trim()}
+            title={!grund.trim() ? tt("Bitte kurz sagen, warum — die Einsatzleitung muss Ersatz finden") : ""}
             onClick={() => sende("abgelehnt", grund.trim())}>✕ {tt("Ablehnen")}</button>
           <button className="bst-later" disabled={busy}
             onClick={() => sende("pendeln")}>⏳ {tt("Noch unsicher")}</button>
+          {!grund.trim() && <div className="bst-hint">{tt("Ohne Grund kann die Einsatzleitung keinen passenden Ersatz suchen. Unsicher? → „Noch unsicher“.")}</div>}
         </div>
       )}
     </div>

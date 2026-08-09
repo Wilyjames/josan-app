@@ -5777,7 +5777,15 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
               if(!selbstAntwortErlaubt(e,w.monday)){
                 toast(tt("Die Schicht ist vorbei — nachtraeglich bestaetigt nur die Einsatzleitung."),"err");
                 return false;}
-              const grund=kind==="ablehnen"?(window.prompt(tt("Grund der Ablehnung (optional)"))||null):null;
+              // Test final 09.08 §4 : un refus part DIRECTEMENT au niveau
+              // « ersatz » — le motif est donc obligatoire. Le repository
+              // refuserait de toute façon (ablehnungGrundFehler) ; on le dit
+              // ici pour que le Mitarbeiter ne perde pas son geste.
+              let grund=null;
+              if(kind==="ablehnen"){
+                grund=(window.prompt(tt("Grund der Ablehnung (Pflicht) — die Einsatzleitung muss Ersatz finden"))||"").trim();
+                if(!grund){toast(tt("Ablehnungsgrund ist Pflicht — ohne Grund kann die Einsatzleitung keinen passenden Ersatz suchen"),"err");return false;}
+              }
               await bestaetigungRepository.antwort({tag:w.tag,name:e.name,monday:w.monday,
                 schichtKey:bstKey(e),status:kind==="ablehnen"?"abgelehnt":"bestaetigt",grund,
                 snap:bstSchnappschuss(e,w.monday),alleSchichten:bstAlleSchichten(w,e.name),

@@ -239,6 +239,7 @@ describe("16B — le même objet touché par deux personnes en même temps", () 
         snap: schnappschuss(eins, week.monday), quelle: "app", alleSchichten: [] }),
       bestaetigungRepository.antwort({
         tag: TAG, name: ANNA.name, schichtKey: sKey(E.find((x) => x.tag === 1)), status: "abgelehnt",
+        grund: "Privater Termin",
         snap: schnappschuss(E.find((x) => x.tag === 1), week.monday), quelle: "app", alleSchichten: [] }),
     ]);
     const d2 = await bestaetigungRepository.list(TAG);

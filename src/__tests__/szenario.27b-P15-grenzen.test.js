@@ -149,6 +149,8 @@ describe("B · Bestätigung aux limites", () => {
     for (const st of statusFolge)
       await bestaetigungRepository.antwort({
         tag: TAG, name: ANNA.name, schichtKey: sKey(mo), status: st,
+        // un refus porte son motif — même dans une rafale de dix réponses
+        grund: st === "abgelehnt" ? "Privater Termin" : null,
         snap: schnappschuss(mo, week.monday), quelle: "app", alleSchichten: [] });
     const d = await bestaetigungRepository.list(TAG);
     expect(wochenStatus(week, d.conf, d.conf2).get(mo.id).st).toBe("pendeln");

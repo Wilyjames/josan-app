@@ -232,6 +232,7 @@ describe("B · la porte de Bestätigung", () => {
     });
     await bestaetigungRepository.antwort({
       tag: TAG, name: ANNA.name, schichtKey: sKey(di), status: "abgelehnt",
+      grund: "Privater Termin",
       snap: schnappschuss(di, week.monday), quelle: "app", alleSchichten: [],
     });
     const st = await statusKarte(week);
@@ -573,6 +574,7 @@ describe("H · notifications ciblées & synchronisation (n°85)", () => {
       bestaetigungRepository.antwort({ tag: TAG, name: ANNA.name, schichtKey: sKey(a), status: "bestaetigt",
         snap: schnappschuss(a, week.monday), quelle: "app", alleSchichten: [] }),
       bestaetigungRepository.antwort({ tag: TAG, name: BERND.name, schichtKey: sKey(b), status: "abgelehnt",
+        grund: "Auto kaputt",
         snap: schnappschuss(b, week.monday), quelle: "app", alleSchichten: [] }),
     ]);
     const st = await statusKarte(week);

@@ -48,6 +48,40 @@ export function bestaetigungErneutNoetig({ alt, neu } = {}) {
 }
 
 // ============================================================
+//  UN REFUS SANS MOTIF N'EST PAS UN REFUS EXPLOITABLE
+//
+//  Test final du 09.08, §4 : MA-03 refuse en saisissant « Privater
+//  Termin. ». Le motif était codé « optional » — et pendant ce temps le
+//  refus d'une Fahrgemeinschaft, lui, l'exige déjà, avec sa raison écrite
+//  noir sur blanc : « sonst wird derselbe Vorschlag morgen wieder
+//  gemacht ».
+//
+//  Pour une Schicht l'enjeu est plus lourd qu'un doublon de proposition :
+//  `relanceStufe` fait passer un refus DIRECTEMENT au niveau `ersatz`
+//  (plus haut du barème, ci-dessous l. 81). L'Einsatzleitung doit donc
+//  remplacer quelqu'un immédiatement — et sans motif elle ne sait pas
+//  quoi chercher : un malade se remplace autrement qu'un rendez-vous
+//  privé, et une voiture en panne autrement qu'un refus de nuit.
+//
+//  La règle vit ICI, en logique pure, parce qu'il y a TROIS portes vers
+//  un refus — le tri-état du Plan, la cloche du Mitarbeiter, et la saisie
+//  de l'Einsatzleitung. Une règle écrite dans un seul JSX n'est pas une
+//  règle : c'est une habitude de l'un des trois écrans.
+// ============================================================
+/**
+ * Rend null si le refus est recevable, sinon le refus du refus.
+ *  { status: 'bestaetigt'|'abgelehnt'|'pendeln', grund }
+ * Seul `abgelehnt` est concerné : confirmer et « noch unsicher » n'ont
+ * rien à justifier.
+ */
+export function ablehnungGrundFehler({ status = "", grund = "" } = {}) {
+  if (status !== "abgelehnt") return null;
+  if (!clean(grund))
+    return "Ablehnungsgrund ist Pflicht — ohne Grund kann die Einsatzleitung keinen passenden Ersatz suchen";
+  return null;
+}
+
+// ============================================================
 //  §3.4 LES RELANCES : simple → prioritaire → alerte EL → remplacement
 // ============================================================
 export const RELANCE_STUFEN = ["keine", "einfach", "prioritaer", "el_alarm", "ersatz"];

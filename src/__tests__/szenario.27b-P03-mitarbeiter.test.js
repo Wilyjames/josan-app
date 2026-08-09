@@ -136,7 +136,7 @@ describe("A · mes Schichten & la Bestätigung", () => {
   it("A6 · einzel einzel : accepter lundi ET refuser mercredi — indépendants", async () => {
     const week = macheWoche();
     await antworte(week, schichtVon(week, 0), "bestaetigt");
-    await antworte(week, schichtVon(week, 2), "abgelehnt");
+    await antworte(week, schichtVon(week, 2), "abgelehnt", { grund: "Privater Termin" });
     const st = await statusKarte(week);
     expect(st.get(schichtVon(week, 0).id).st).toBe("bestaetigt");
     expect(st.get(schichtVon(week, 2).id).st).toBe("abgelehnt");

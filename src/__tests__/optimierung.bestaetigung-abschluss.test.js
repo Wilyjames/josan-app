@@ -11,6 +11,7 @@ import { describe, it, expect } from "vitest";
 import {
   bestaetigungErneutNoetig, gleicherFingerprint, normZeit, normOrt,
   relanceStufe, relanceRang, bestaetigungDeckt, rueckwirkendFehler,
+  ablehnungGrundFehler,
 } from "../modules/bestaetigung/versionierung.js";
 import {
   abschlussAmpel, korrekturPruefen, abschlussUebersicht, AMPEL_WORT,
@@ -217,5 +218,34 @@ describe("§5.2 — corriger une Schicht close", () => {
   it("une Schicht du mois EN COURS reste une correction normale", () => {
     expect(korrekturPruefen({ ...BASIS, schichtDatum: "2026-08-05",
       monatsabschlussBis: "2026-07-31" }).art).toBe("normal");
+  });
+});
+
+// ─────────────── Test final 09.08 §4 — le motif de refus ───────────────
+//  Le refus d'une Fahrgemeinschaft exigeait déjà son motif ; celui d'une
+//  Schicht, non — alors qu'il est plus lourd de conséquence : il fait
+//  passer la relance directement au niveau `ersatz`.
+describe("un refus de Schicht sans motif", () => {
+  it("est refusé — et la phrase dit pourquoi, pas seulement que", () => {
+    const f = ablehnungGrundFehler({ status: "abgelehnt", grund: "" });
+    expect(f).toBeTruthy();
+    expect(f).toContain("Pflicht");
+    expect(f).toContain("Ersatz");
+  });
+  it("l'est aussi quand le motif n'est que des espaces", () => {
+    expect(ablehnungGrundFehler({ status: "abgelehnt", grund: "   " })).toBeTruthy();
+  });
+  it("passe dès qu'un motif est donné", () => {
+    expect(ablehnungGrundFehler({ status: "abgelehnt", grund: "Privater Termin." })).toBe(null);
+  });
+  it("ne s'applique NI à la confirmation NI à « noch unsicher »", () => {
+    // « unsicher » est la porte de sortie de celui qui ne sait pas encore :
+    // lui réclamer un motif la refermerait, et il refuserait à la place.
+    expect(ablehnungGrundFehler({ status: "bestaetigt", grund: "" })).toBe(null);
+    expect(ablehnungGrundFehler({ status: "pendeln", grund: "" })).toBe(null);
+  });
+  it("est cohérent avec l'escalade : un refus part au niveau `ersatz`", () => {
+    // C'est la raison d'être de la règle — le motif sert à CHERCHER.
+    expect(relanceStufe({ stundenBisStart: 300, abgelehnt: true }).stufe).toBe("ersatz");
   });
 });
