@@ -2040,6 +2040,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .kf-chip.orange{background:${C.amberSoft};color:${C.amber}}
 .kf-chip.gruen{background:${C.greenSoft};color:${C.green}}
 .kf-chip.rot{background:${C.redSoft};color:${C.red}}
+.kf-tuev-weg{color:${C.red}}
 .kf-chip.blau{background:#E7EEF6;color:${C.blue}}
 .kf-chip.grau{background:${C.lineSoft};color:${C.slate}}
 .kf-abl{background:${C.redSoft};border:1px solid #F0C9C9;border-radius:10px;padding:8px 11px;font-size:var(--fs-sm);color:${C.red};font-weight:700}

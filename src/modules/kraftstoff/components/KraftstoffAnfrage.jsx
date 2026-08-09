@@ -509,6 +509,15 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
                 {tt(entwurf.fahrzeugTyp === "bus" ? "Bus" : "Auto")}
                 {fahrzeug ? ` · ${fahrzeug.kennzeichen}` : ""}
                 {` · ${String(verbrauch).replace(".", ",")} l/100 km`}
+                {/* 09.08 : l'avertissement survit jusqu'à l'écran d'envoi.
+                   Il existait à l'étape ④, il disparaissait ici — sur l'écran
+                   qui s'intitule pourtant « Alles prüfen & senden », le dernier
+                   avant l'engagement. Un avertissement qui ne suit pas la
+                   décision n'avertit que celui qui n'a pas encore décidé. */}
+                {fahrzeug && tuevInfo(fahrzeug.tuevBis)
+                  && tuevInfo(fahrzeug.tuevBis).stufe === "abgelaufen"
+                  ? <b className="kf-tuev-weg"> · ⛔ {tt("TÜV abgelaufen — bitte melden")}</b>
+                  : null}
               </span>
             </div>
             <div className="kf-row">

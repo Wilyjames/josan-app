@@ -10,6 +10,7 @@ import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { euro, clean, tsLabel } from "../../../lib/format.js";
 import { statusInfo, leitstandSortiert, routenPunkte } from "../logic.js";
+import { tuevInfo } from "../../fuhrpark/logic.js";
 // §4.3 — le score de plausibilité, le traitement groupé et la prévision.
 import { plausibilitaet, plausiUmfeldAus, PLAUSI_WORT, gruppierbar, kraftstoffPrognose } from "../plausibilitaet.js";
 import DateiLink from "./DateiLink.jsx";
@@ -18,6 +19,26 @@ function fahrzeugLabel(a, fahrzeuge) {
   const f = (fahrzeuge || []).find((x) => x.id === a.fahrzeugId);
   const typ = a.fahrzeugTyp === "bus" ? "🚐 " + tt("Bus") : "🚗 " + tt("Auto");
   return f ? `${typ} · ${f.kennzeichen}${f.name ? " · " + f.name : ""}` : typ;
+}
+
+/** 09.08 : le TÜV dépassé, porté jusqu'à celui qui paie.
+ *
+ *  Le conducteur est averti à la sélection ; le gestionnaire, lui, ne voyait
+ *  rien — il libérait un remboursement sans savoir que le véhicule est
+ *  aujourd'hui interdit de circulation.
+ *
+ *  On donne la DATE, pas un verdict. Le trajet a pu être parfaitement légal
+ *  et le contrôle expirer depuis : dire « ce trajet était interdit » serait
+ *  juger le passé avec la montre d'aujourd'hui, l'erreur exacte corrigée le
+ *  même jour dans le covoiturage. Le gestionnaire voit le fait et tranche. */
+function tuevHinweis(a, fahrzeuge) {
+  const f = (fahrzeuge || []).find((x) => x.id === a.fahrzeugId);
+  const t = f && tuevInfo(f.tuevBis);
+  if (!t || t.stufe !== "abgelaufen") return null;
+  const d = new Date(f.tuevBis);
+  const datum = isNaN(d) ? String(f.tuevBis)
+    : `${String(d.getDate()).padStart(2, "0")}.${String(d.getMonth() + 1).padStart(2, "0")}.${d.getFullYear()}`;
+  return `⛔ ${tt("TÜV abgelaufen")} (${datum})`;
 }
 
 function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = [] }) {
@@ -109,6 +130,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
       </div>
       <div className="kf-item-z">
         <span>{fahrzeugLabel(a, fahrzeuge)}</span>
+        {tuevHinweis(a, fahrzeuge) && <span className="kf-chip rot">{tuevHinweis(a, fahrzeuge)}</span>}
         {a.kmBerechnet != null
           ? <span>≈ {String(a.kmBerechnet).replace(".", ",")} km</span>
           : <span>{tt("Berechnung folgt (offline eingereicht)")}</span>}

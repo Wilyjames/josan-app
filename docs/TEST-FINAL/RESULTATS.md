@@ -1168,6 +1168,74 @@ se défend : un enregistrement confirmé garde ce qu'on savait à ce moment-là.
 
 ---
 
+# S-051 (suite) — LE VÉHICULE INTERDIT QU'ON PROPOSAIT SANS UN MOT
+
+**Chaîne** — U-006 · Kraftstoff. Le conducteur choisit sa voiture à l'étape ④.
+
+**SOLL.** Le cahier (289) demande : « le système bloque-t-il l'utilisation d'un
+Fahrzeug dont le TÜV est expiré ? ». La réponse retenue dans le code est écrite
+en toutes lettres dans `fahrzeugNutzungssperre` : on **bloque** l'affectation,
+et on **avertit à la sélection dans la Kraftstoff-Anfrage**. À l'étape ④, un
+véhicule dont le contrôle technique est dépassé doit donc porter `⛔ TÜV` et
+`TÜV abgelaufen — bitte melden`.
+
+**IST.** `DA-ERB 550 · Honda` — `tuev_bis` au 01.02.2026, expiré depuis six mois,
+fiche Fuhrpark portant *« TÜV abgelaufen — Fahrzeug darf nicht genutzt/
+zugeordnet werden »* — apparaissait dans la liste, sélectionnable, **muet**. Le
+HTML rendu ne contenait rien d'autre que le nom et la consommation :
+
+```html
+<span class="kfs-sm"><b>DA-ERB 550 · Honda</b><span>8 l/100 km</span></span>
+```
+
+**ERREUR — la douzième, et la cinquième du même genre en une journée.**
+L'avertissement n'est pas absent : il est écrit, traduit, présent à deux endroits
+de la même ligne (`KraftstoffAnfrage.jsx:450` et `:454`), et calculé par
+`tuevInfo(f.tuevBis)`. Ce qui manquait, c'est **l'entrée**.
+
+Deux couches se sont succédé, et la première correction a été instructive :
+
+1. `tablesFahrzeuge()` ne demandait pas `tuev_bis` à Supabase. Corrigé — **sans
+   effet**. Le tour de production l'a montré tout de suite : le véhicule restait
+   muet après déploiement. Le backend « tables » délègue en réalité la liste des
+   véhicules au KV (`fahrzeuge() → fuhrparkRepository.liste()`).
+2. La vraie coupure est `listeFuerAnfrage()` (`fuhrpark/logic.js`) — la
+   projection **unique** qui alimente l'étape ④ *et* le Leitstand. Elle recopiait
+   `id, kennzeichen, name, typ, status, mitarbeiterId, verbrauch`. Pas la date.
+
+Le Fuhrpark savait. L'écran qui devait le dire ne recevait pas de quoi le dire.
+
+**CORRECTION.** `tuevBis: f.tuevBis || null` dans `listeFuerAnfrage`, plus le
+champ dans la requête tables (correct pour le jour où ce backend servira). Deux
+bancs : l'un lit la requête à la source et tombe si un champ nécessaire en
+disparaît ; l'autre tient les deux bouts ensemble — la projection porte la date,
+**et** cette date suffit à produire le verdict `abgelaufen` que l'écran affiche.
+Sans date saisie : `null`, aucune alarme inventée.
+
+**MÉTHODE NAVIGATEUR.** Vider le Service Worker et les caches, recharger avec un
+paramètre neuf, entrer en vue Mitarbeiter comme `FINALTEST-MA-01`, ouvrir
+Anträge → ⛽ Kraftstoff → + Neue Anfrage, aller à l'étape ④, et **lire le texte
+des boutons** plutôt que la capture. Après correction :
+
+```
+DA-ERB 550 · Honda· ⛔ TÜV8 l/100 km · TÜV abgelaufen — bitte melden✓
+```
+
+Vérification décisive au passage : `FINALTEST-FZ-02 · FINALTEST TÜV heute` reste
+**muet**, et c'est juste — un contrôle qui expire aujourd'hui est encore valable.
+L'alarme discrimine, elle ne s'allume pas partout.
+
+**Détour utile.** Avant de conclure, j'ai vérifié que le nouveau code était bien
+servi : aucune requête réseau `fahrzeuge` n'apparaissait, et les 72 chunks
+chargés ont été relus un à un — `repository-*.js` contenait bien `tuev_bis`. Le
+bundle était à jour ; c'est donc que la donnée ne passait pas ailleurs. Sans ce
+contrôle, j'aurais accusé le déploiement.
+
+**VERDICT — PASS après correction.** Défaut n°12, déployé et revérifié en
+production.
+
+---
+
 ## Bilan à ce stade
 
 | Scénario | Verdict | Défauts trouvés | Corrigés |
@@ -1188,10 +1256,11 @@ se défend : un enregistrement confirmé garde ce qu'on savait à ce moment-là.
 | S-031 (fin) | **PASS** | 1 — économie fantôme | 1, déployé et revérifié |
 | S-035 / S-040 | **PASS** | — | 1 question d'ergonomie à trancher |
 | S-051 | **PASS** | — | — |
+| S-051 (④ Fahrzeug) | **PASS** après correction | 1 — véhicule interdit proposé sans avertissement | 1, déployé et revérifié |
 | Paie · clôture | **corrigé** sur son point indiscutable | 2 — dont un décalage de date | 2, déployés et revérifiés |
 | Rôles serveur | **corrigé** | 3 listes divergentes + 1 mapping | 2 déployés, 2 migrations à appliquer |
 
-**Onze défauts en dix-huit scénarios**, dont un dormant et deux qui neutralisaient
+**Douze défauts en dix-neuf scénarios**, dont un dormant et deux qui neutralisaient
 ensemble une règle entière du cahier — l'un à l'affichage, l'autre à la porte qui
 gouverne la paie.
 
@@ -1200,6 +1269,6 @@ mardi jour) et `FINALTEST-BAU-002` (lundi matin), semaine KW 33. Aucun des trois
 module : il a fallu qu'une personne refuse pour qu'un autre profil regarde son
 écran, et qu'une Schicht déjà confirmée soit déplacée pour que l'empreinte serve.
 
-Les 5 059 tests unitaires passaient avant chacune de ces corrections. Ils ne
+Les 5 082 tests unitaires passaient avant chacune de ces corrections. Ils ne
 mentaient pas — ils ne posaient simplement pas la question. C'est ce que ce
 format de test ajoute.
