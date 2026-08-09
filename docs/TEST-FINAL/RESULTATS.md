@@ -1284,6 +1284,64 @@ personne demande, une autre voit ce qu'elle doit voir, et décide.
 
 ---
 
+# S-052 — LE GESTIONNAIRE DÉCIDE, ET L'ARGENT RÉCLAME SON JUSTIFICATIF
+
+**Chaîne** — U-006, suite directe. Le Kraftstoff-Manager ouvre la demande de
+`FINALTEST-MA-01` et tranche. Conséquence attendue : de l'argent versé, et une
+dette de justificatif qui pèse sur quelqu'un.
+
+**Ce qui marche, et mérite d'être dit.** La chaîne va au bout et *engendre sa
+propre suite* — sans que je le demande :
+
+- garde-fou : `✓ Annehmen` sans note de traitement **refuse**, le formulaire
+  reste ouvert (`BEARBEITUNGS-NOTIZ (PFLICHT — DOKUMENTIERT DIE ANNAHME)`) ;
+- après acceptation : statut `ANGENOMMEN`, `Freigegeben 0,42 €`, la note
+  affichée sous la carte — la décision porte son motif ;
+- une alerte **naît toute seule** en haut du module :
+  `🚨 1 Tankbeleg(e) FEHLEN — Geld ist ausgezahlt: FINALTEST-MA-01`. L'argent
+  sorti réclame sa preuve, et l'onglet `🧾 Belege & Konten` prend un badge ;
+- la prévision se met à jour : `0,42 € bisher · 1,45 € hochgerechnet`, avec le
+  véhicule le plus coûteux nommé ;
+- le rappel est **sans blocage**, comme le cahier l'exige : *« Erinnerung ohne
+  Blockade — neue Anfragen bleiben möglich »*.
+
+**DÉFAUT n°14 — deux compteurs, deux nombres.** Premier rappel envoyé : le
+message annonce `Stufe 2`, alors que le bouton juste à côté affichera
+`1× erinnert`.
+
+Aucun des deux n'est faux **dans son référentiel**. En interne,
+`erinnerungsStufe` vaut `1` dès la *création* du Beleg, avant tout rappel : le
+nombre de rappels envoyés est donc `stufe - 1`, et c'est bien ce que le bouton
+calcule. Le toast montrait la valeur brute de la base. Il comptait juste — mais
+pas la même chose que l'écran qui l'entoure.
+
+**CORRECTION.** Le message compte comme le bouton : `1. Erinnerung`.
+
+**DÉFAUT n°15, trouvé en corrigeant le précédent.** La clé `Erinnerung` était
+traduite `Memory` / `Bellek` / `Pamięć` / `Memorie` — la traduction automatique
+avait compris **mémoire d'ordinateur**, pas **rappel**. Le français était juste,
+les quatre autres non. Cette clé sert aussi de **titre de colonne au Fuhrpark**
+(rappels TÜV J-60/J-30) : le contresens était visible dans quatre langues sur
+deux écrans.
+
+**MÉTHODE NAVIGATEUR.** Un `MutationObserver` posé sur le conteneur `.toasts`
+avant le clic, relevé 1,5 s après. Après correction :
+
+```
+boutonAvant : 🔔 Erinnern (1× erinnert)
+toast       : 🔔 Erinnerung gesendet — FINALTEST-MA-01 · 2. Erinnerung
+boutonApres : 🔔 Erinnern (2× erinnert)
+```
+
+**FAUSSE PISTE ÉCARTÉE.** J'avais d'abord conclu que le refus de la note
+obligatoire était *silencieux* — aucun message à l'écran. C'était faux : je
+lisais le DOM plusieurs secondes après le clic, le toast avait déjà disparu.
+L'observateur l'a montré présent. Vérifié avant de rapporter, pas après.
+
+**VERDICT — PASS après correction.** Défauts n°14 et 15, déployés et revérifiés.
+
+---
+
 ## Bilan à ce stade
 
 | Scénario | Verdict | Défauts trouvés | Corrigés |
@@ -1306,10 +1364,11 @@ personne demande, une autre voit ce qu'elle doit voir, et décide.
 | S-051 | **PASS** | — | — |
 | S-051 (④ Fahrzeug) | **PASS** après correction | 1 — véhicule interdit proposé sans avertissement | 1, déployé et revérifié |
 | S-051 (⑤ + Leitstand) | **PASS** après correction | 1 — l'alerte ne suivait pas jusqu'aux écrans de décision | 1, déployé et revérifié |
+| S-052 | **PASS** après correction | 2 — compteur de rappel divergent + contresens de traduction | 2, déployés et revérifiés |
 | Paie · clôture | **corrigé** sur son point indiscutable | 2 — dont un décalage de date | 2, déployés et revérifiés |
 | Rôles serveur | **corrigé** | 3 listes divergentes + 1 mapping | 2 déployés, 2 migrations à appliquer |
 
-**Treize défauts en dix-neuf scénarios**, dont un dormant et deux qui neutralisaient
+**Quinze défauts en vingt scénarios**, dont un dormant et deux qui neutralisaient
 ensemble une règle entière du cahier — l'un à l'affichage, l'autre à la porte qui
 gouverne la paie.
 
