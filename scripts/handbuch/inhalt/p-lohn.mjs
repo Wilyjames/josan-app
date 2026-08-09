@@ -2,7 +2,7 @@ export default {
   id: "lohn",
   rolle: "lohn",
   ic: "💶",
-  titel: "comptabilité paie",
+  titel: "Comptabilité paie",
   farbe: "#2F6B7A",
   mission: "Calcul automatique de la paie à partir des heures confirmées et constatées, paramétrage des règles, traitement des cas ambigus et exports.",
   intro: "Le calcul de la paie est automatique. Il repose sur des règles paramétrées : taux par fonction, majorations, pauses, volumes contractuels. Le profil salaire définit ces règles, contrôle le résultat, arbitre les cas non déterminables automatiquement et produit les exports destinés au cabinet comptable.",
@@ -12,13 +12,13 @@ export default {
     "Contrôler le **Paie mensuelle** calculé automatiquement, ligne par ligne, mission par mission.",
     "Saisir et **valider** les heures de bureau — seules les heures validées comptent.",
     "Gérer les **Déductions** : retenues, avances, compensations carburant débloquées.",
-    "Poser des **Clarifications** à l'direction des opérations sur les cas ambigus.",
+    "Poser des **Clarifications** à la direction des opérations sur les cas ambigus.",
     "Déposer les **fiches de paie** — le collaborateur les voit aussitôt dans son profil.",
     "Exporter : PDF, Excel, CSV, **DATEV**.",
     "Traiter les demandes d'avance et de congés relevant du profil.",
   ],
   darfNicht: [
-    "Planifier ou modifier une mission : une clarification est adressée à l'direction des opérations.",
+    "Planifier ou modifier une mission : une clarification est adressée à la direction des opérations.",
     "Décider si une mission a été réalisée : c'est la **Réalisation**.",
     "Lever une condition bloquante liée à un dossier : la régularisation relève de l'administration, la libération de la comptabilité paie.",
     "Fixer un montant de carburant, ni décider d'une retenue non débloquée par le gestionnaire.",
@@ -49,7 +49,7 @@ export default {
     {
       grp: "Le calcul", vues: [
         { label: "salaire (automatisch)", txt: "l'écran maître : paie mensuelle, historique par personne, justificatif, heures de bureau, retenues, clarifications et conditions." },
-        { label: "paie mensuelle", txt: "la base du mois pour tous les collaborateur, avec majorations et jours fériés, et les exports CSV / DATEV." },
+        { label: "paie mensuelle", txt: "la base du mois pour tous les collaborateurs, avec majorations et jours fériés, et les exports CSV / DATEV." },
         { label: "salaires horaires", txt: "les taux : Funktionszusatz par personne, volumes contractuels par type de contrat." },
         { label: "bulletins de paie", txt: "le dépôt des fiches de paie — le collaborateur les voit dans son profil." },
       ],
@@ -65,13 +65,13 @@ export default {
       grp: "Éléments communs", vues: [
         { label: "planning semaine · vue des semaines · bilan semaine · mois", txt: "le plan en lecture : d'où viennent les heures." },
         { label: "boîte chantiers · centre de données", txt: "les dossiers de chantier et les pièces." },
-        { label: "Meine Aufgaben · Mein Konto · Showroom", txt: "tâches, informations personnelles, fil de l'exploitation." },
+        { label: "Mes tâches · Mon compte · Showroom", txt: "tâches, informations personnelles, fil de l'exploitation." },
       ],
     },
   ],
 
   arbeitstag: [
-    { h: "08:00", titre: "Les clarifications", txt: "**Salaire → Clarification** : les cas que la machine ne tranche pas. Une mission annulée payée ou non payée, un effectif qui ne colle pas. Posez la question à l'direction des opérations — elle répond depuis son écran réalisation." },
+    { h: "08:00", titre: "Les clarifications", txt: "**Salaire → Clarification** : les cas que la machine ne tranche pas. Une mission annulée payée ou non payée, un effectif qui ne colle pas. Posez la question à la direction des opérations — elle répond depuis son écran réalisation." },
     { h: "09:00", titre: "Les heures de bureau", txt: "**Bureau** : saisir et **valider**. Seules les heures validées entrent dans le calcul — c'est le seul endroit où la saisie est manuelle." },
     { h: "10:30", titre: "Les verrous", txt: "Un cadenas 🔒 indique un dossier incomplet chez l'administration. La condition ne peut être levée depuis ce profil ; elle est signalée." },
     { h: "13:00", titre: "Les retenues", txt: "**Déductions** : avances accordées, compensations carburant débloquées par le gestionnaire. Vérifiez que le collaborateur a bien été prévenu avant." },
@@ -100,7 +100,7 @@ export default {
       ],
       danach: [
         "Le total du mois alimente le tableau chiffré de la direction générale et la rentabilité du statisticien.",
-        "Une mission constatée `nicht réalisé` disparaît du calcul, rétroactivement.",
+        "Une mission constatée `non réalisé` disparaît du calcul, rétroactivement.",
       ],
       att: "Un total inférieur aux prévisions s'explique généralement par des heures non confirmées ou des missions sans constat de réalisation.",
     },
@@ -156,7 +156,7 @@ export default {
       ],
       danach: [
         "Les heures de bureau suivent le salaire de base ou un salaire fixe : **pas de Funktionszusatz, pas de majoration**.",
-        "L'direction des opérations voit ce suivi en lecture seule, sans pouvoir saisir ni valider.",
+        "La direction des opérations voit ce suivi en lecture seule, sans pouvoir saisir ni valider.",
       ],
     },
     {
@@ -177,7 +177,7 @@ export default {
       id: "abrechnungen", titel: "bulletins de paie — déposer les fiches",
       bild: "lohn__lohn__voll",
       legende: "La fiche déposée est immédiatement visible dans le profil du collaborateur.",
-      sehen: "La liste complète des collaborateur et la zone de dépôt (PDF ou photo, ~2,5 Mo maximum).",
+      sehen: "La liste complète des collaborateurs et la zone de dépôt (PDF ou photo, ~2,5 Mo maximum).",
       tun: ["Choisir la personne, déposer le fichier."],
       danach: [
         "Le collaborateur la voit dans **Profil → Meine Bulletins de paie**.",
@@ -187,14 +187,14 @@ export default {
     {
       id: "klaerung", titel: "clarification — ce que la machine ne tranche pas",
       bild: "lohn__lohnauto",
-      legende: "Les questions sont adressées à l'direction des opérations, qui répond depuis l'écran réalisation.",
+      legende: "Les questions sont adressées à la direction des opérations, qui répond depuis l'écran réalisation.",
       sehen: "Les cas ouverts, avec le collaborateur, le chantier, le jour et la question.",
       tun: [
         "Poser une question sur un cas précis.",
         "Lire la réponse et appliquer la décision.",
       ],
       danach: [
-        "La réponse de l'direction des opérations modifie directement le calcul (par exemple : annulation payé ou non payé).",
+        "La réponse de la direction des opérations modifie directement le calcul (par exemple : annulation payé ou non payé).",
       ],
     },
   ],
@@ -203,7 +203,7 @@ export default {
     {
       num: "P1", titre: "Clôturer un mois",
       ziel: "Livrer un calcul juste, contrôlable et exportable.",
-      voraussetzung: "Le mois terminé, les réalisations constatées par l'direction des opérations.",
+      voraussetzung: "Le mois terminé, les réalisations constatées par la direction des opérations.",
       etapes: [
         { t: "Videz l'onglet **Clarification**.", d: "Chaque cas ambigu doit avoir une réponse avant le calcul final." },
         { t: "Validez les heures de **Bureau**.", d: "Ce qui reste en `OFFEN` ne comptera pas.", bild: "lohn__lohnauto" },
@@ -249,8 +249,8 @@ export default {
       ziel: "Décider si une mission qui n'a pas eu lieu se paie.",
       voraussetzung: "Une mission en annulation, sans décision.",
       etapes: [
-        { t: "Ouvrez l'onglet **Clarification**.", d: "Posez la question à l'direction des opérations : le client a-t-il annulé sur place, ou la veille ?" },
-        { t: "Attendez la réponse.", d: "La réponse est affichée sur l'écran ; l'direction des opérations la saisit depuis réalisation." },
+        { t: "Ouvrez l'onglet **Clarification**.", d: "Posez la question à la direction des opérations : le client a-t-il annulé sur place, ou la veille ?" },
+        { t: "Attendez la réponse.", d: "La réponse est affichée sur l'écran ; la direction des opérations la saisit depuis réalisation." },
         { t: "Appliquez la décision.", d: "`Annulation bezahlt` = salaire de base **sans** majoration. `Annulation unbezahlt` = rien." },
       ],
       systemreaktion: [
@@ -340,14 +340,14 @@ export default {
 
   notifs: {
     empfangen: [
-      ["**Urlaubsantrag / Acompte**", "une demande relève du profil."],
-      ["**Réponse à une Clarification**", "l'direction des opérations a tranché."],
+      ["**Demande de congés / acompte**", "une demande relève du profil."],
+      ["**Réponse à une Clarification**", "la direction des opérations a tranché."],
       ["**Compensation carburant débloquée**", "à appliquer sur la prochaine paie."],
       ["**Dossier refermé par la Administration**", "un verrou est tombé."],
       ["**Message d'un Collaborateur**", "thème salaire — souvent une question sur une fiche."],
     ],
     ausgeloest: [
-      ["Dépôt d'une clarification", "l'direction des opérations, sur son écran réalisation"],
+      ["Dépôt d'une clarification", "la direction des opérations, sur son écran réalisation"],
       ["Dépôt d'une fiche de paie", "le collaborateur — elle apparaît dans son profil"],
       ["Validation d'heures de bureau", "elles entrent dans le calcul et la ventilation"],
       ["Clôture du mois", "le statisticien et la direction générale"],
@@ -357,9 +357,9 @@ export default {
   fehler: [
     {
       titre: "« Il manque des heures pour un collaborateur »",
-      erkennen: "Le nombre d'missions ou d'heures nettes est inférieur à ce que le plan laissait attendre.",
-      loesen: "Trois causes, dans cet ordre : la mission n'est **pas confirmée** (nom rouge chez l'direction des opérations) ; elle n'est **pas constatée réalisé** ; elle est **Annulé** ou en annulation non payé. Ouvrez le détail (▾) de la ligne : les missions manquants s'y voient.",
-      danach: "Une fois le constat posé par l'direction des opérations, la ligne se recalcule d'elle-même.",
+      erkennen: "Le nombre de missions ou d'heures nettes est inférieur à ce que le plan laissait attendre.",
+      loesen: "Trois causes, dans cet ordre : la mission n'est **pas confirmée** (nom rouge chez la direction des opérations) ; elle n'est **pas constatée réalisé** ; elle est **Annulé** ou en annulation non payé. Ouvrez le détail (▾) de la ligne : les missions manquants s'y voient.",
+      danach: "Une fois le constat posé par la direction des opérations, la ligne se recalcule d'elle-même.",
     },
     {
       titre: "« Une majoration est fausse sur toutes les lignes »",
@@ -407,14 +407,14 @@ export default {
     ["Corriger une majoration", "onglet conditions", "jamais ligne par ligne"],
     ["Régler un taux personnel", "salaires horaires → colonne ±", "la valeur personnelle prime"],
     ["Valider des heures de bureau", "onglet bureau", "sans validation, elles ne comptent pas"],
-    ["Poser une question", "onglet clarification", "l'direction des opérations répond sur réalisation"],
+    ["Poser une question", "onglet clarification", "la direction des opérations répond sur réalisation"],
     ["Appliquer une retenue", "onglet déductions", "seulement si elle a été débloquée"],
     ["Déposer une fiche", "bulletins de paie", "visible aussitôt par le collaborateur"],
     ["Exporter", "PDF · Excel · CSV · DATEV", "pas avant d'avoir levé les cadenas"],
   ],
 
   faq: [
-    ["Pourquoi certaines heures ne sont-elles pas payées ?", "Deux conditions : une mission non confirmée n'est pas comptée, une mission non constatée `réalisé` n'est pas payée. Les deux relèvent de l'direction des opérations."],
+    ["Pourquoi certaines heures ne sont-elles pas payées ?", "Deux conditions : une mission non confirmée n'est pas comptée, une mission non constatée `réalisé` n'est pas payée. Les deux relèvent de la direction des opérations."],
     ["Puis-je corriger un montant directement sur une ligne ?", "Non, et c'est une force : tout montant est calculé. Corrigez la règle (conditions) ou le taux (salaires horaires), et l'ensemble redevient cohérent."],
     ["Le Funktionszusatz dépend-il de la fonction ou de la personne ?", "De la **personne**. Ce qui est réglé par fonction n'est qu'une valeur de départ pour ceux qui n'ont rien de personnel. Et ni UP, ni maladie, ni congé, ni férié n'y donnent droit."],
     ["Que se passe-t-il si j'exporte avec un cadenas ouvert ?", "Le versement porterait sur des heures effectuées sans qualification valide. Le verrou existe pour ça."],

@@ -2,7 +2,7 @@ export default {
   id: "fuhrpark",
   rolle: "fuhrpark",
   ic: "🚐",
-  titel: "parc auto",
+  titel: "Parc auto",
   farbe: "#5B3E7A",
   mission: "Gestion du parc : état des véhicules, documents, échéances de contrôle, affectations, incidents et coûts.",
   intro: "Le profil parc auto est distinct du profil carburant. Il couvre les véhicules : état, documents, échéances de contrôle technique, affectations aux collaborateur, protocoles de remise, incidents et coûts. Deux conditions bloquantes en dépendent : un contrôle technique expiré interdit toute affectation, et un permis absent interdit toute prise en charge de véhicule, y compris par QR.",
@@ -58,13 +58,13 @@ export default {
       grp: "Sécurité et incidents", vues: [
         { label: "Contrôle & entretien", txt: "les échéances, avec rappel à 60 puis 30 jours, et l'historique des entretiens." },
         { label: "événements", txt: "pannes, accidents, entretiens, contrôles — avec leur coût." },
-        { label: "ADAC", txt: "quels véhicules sont couverts, jusqu'à quand, et la carte dans le Postfach." },
+        { label: "ADAC", txt: "quels véhicules sont couverts, jusqu'à quand, et la carte dans le Boîte." },
         { label: "assurance", txt: "numéros de contrat, périodes et cotisations par véhicule." },
       ],
     },
     {
       grp: "Usage et coûts", vues: [
-        { label: "trajets je véhicule", txt: "les trajets reconstitués : plan d'engagement (« mit voiture ») + demandes de carburant acceptées." },
+        { label: "trajets je véhicule", txt: "les trajets reconstitués : plan d'engagement (« en voiture ») + demandes de carburant acceptées." },
         { label: "coûts véhicules", txt: "taxe, assurance, leasing, réparations — ces coûts remontent au statisticien et sont visibles par l'administration." },
       ],
     },
@@ -73,14 +73,14 @@ export default {
         { label: "planning semaine · vue des semaines · bilan semaine · mois", txt: "le plan en lecture : qui roule, où, quel jour." },
         { label: "covoiturage", txt: "les covoiturages — ils réduisent le nombre de véhicules nécessaires." },
         { label: "boîte chantiers · centre de données", txt: "les dossiers de chantier et les pièces classées." },
-        { label: "Meine Aufgaben · Mein Konto · Showroom", txt: "tâches, informations personnelles, fil de l'exploitation." },
+        { label: "Mes tâches · Mon compte · Showroom", txt: "tâches, informations personnelles, fil de l'exploitation." },
       ],
     },
   ],
 
   arbeitstag: [
     { h: "07:30", titre: "Regarder les échéances", txt: "**Contrôle & entretien** : orange à 60 jours, rouge à 30 ou dépassé. Un contrôle technique qui expire pendant la semaine bloque un véhicule au pire moment." },
-    { h: "08:00", titre: "Vérifier la disponibilité", txt: "**Véhicules** : ce qui est en `WERKSTATT` ne roulera pas. L'direction des opérations planifie sur cette information." },
+    { h: "08:00", titre: "Vérifier la disponibilité", txt: "**Véhicules** : ce qui est en `WERKSTATT` ne roulera pas. La direction des opérations planifie sur cette information." },
     { h: "09:00", titre: "Traiter les incidents", txt: "**Événements** : enregistrement d'une panne signalée ou d'un dommage constaté, avec son coût dès qu'il est connu." },
     { h: "10:30", titre: "Les affectations", txt: "**Voiture ↔ Collaborateur** : une nouvelle affectation, un changement de conducteur. Les deux personnes sont prévenues." },
     { h: "13:00", titre: "Les protocoles", txt: "**Übergabe-Protokolle** : signature d'une remise ou dépôt d'un protocole papier numérisé. Le QR du véhicule permet également la prise en charge sans intervention du gestionnaire." },
@@ -102,12 +102,12 @@ export default {
       ],
       status: [
         ["[chip:vert]DISPONIBLE[/chip]", "utilisable, affectable, planifiable."],
-        ["[chip:ambre]WERKSTATT[/chip]", "à l'atelier : l'direction des opérations ne doit pas compter dessus."],
-        ["[chip:rouge]contrôle technique IN 21 TAGEN[/chip]", "orange sous 60 jours, rouge sous 30 ou dépassé."],
+        ["[chip:ambre]WERKSTATT[/chip]", "à l'atelier : la direction des opérations ne doit pas compter dessus."],
+        ["[chip:rouge]contrôle technique DANS 21 JOURS[/chip]", "orange sous 60 jours, rouge sous 30 ou dépassé."],
         ["**⛽ 7,5 l/100 km**", "une valeur propre au véhicule ; sinon, la valeur globale « (réglage) »."],
       ],
       danach: [
-        "La disponibilité et le contrôle technique sont lus par l'direction des opérations et par le gestionnaire carburant.",
+        "La disponibilité et le contrôle technique sont lus par la direction des opérations et par le gestionnaire carburant.",
         "La consommation change le montant proposé de toutes les demandes de carburant suivantes.",
         "Un véhicule non utilisé mais payé apparaît en proposition d'économie, et remonte au statisticien.",
       ],
@@ -136,7 +136,7 @@ export default {
     {
       id: "fzwartung", titel: "Contrôle & entretien — les échéances",
       bild: "fuhrpark__fzwartung__voll",
-      legende: "Rappels à 60 et 30 jours. Un contrôl'expiré interdit l'affectation.",
+      legende: "Rappels à 60 et 30 jours. Un contrôle expiré interdit l'affectation.",
       sehen: "Les échéances proches en tête, puis tous les contrôle technique avec leur statut et le nombre de jours restants, et enfin l'historique des entretiens et contrôles.",
       tun: [
         "Consulter les échéances et planifier les rendez-vous.",
@@ -149,7 +149,7 @@ export default {
       ],
       danach: [
         "Les alertes sont adressées au parc auto et à la direction, à 2 mois, 1 mois et 1 semaine de l'échéance.",
-        "Un contrôle technique expiré verrouille l'affectation : l'direction des opérations le verra au moment de planifier.",
+        "Un contrôle technique expiré verrouille l'affectation : la direction des opérations le verra au moment de planifier.",
       ],
     },
     {
@@ -165,7 +165,7 @@ export default {
       status: [
         ["🛠 **Panne**", "immobilisation : passez aussi le véhicule en `WERKSTATT`."],
         ["💥 **Unfall**", "dommage — pensez à l'assurance."],
-        ["🔧 **Wartung**", "entretien programmé."],
+        ["🔧 **entretien**", "entretien programmé."],
         ["📋 **contrôle technique / HU**", "contrôle technique."],
       ],
       danach: [
@@ -184,7 +184,7 @@ export default {
         "Repérer un véhicule qui ne roule pas.",
       ],
       status: [
-        ["🗓 **EINSATZPLAN**", "le trajet vient du plan : une mission « mit voiture »."],
+        ["🗓 **EINSATZPLAN**", "le trajet vient du plan : une mission « en voiture »."],
         ["⛽ **ANFRAGE**", "le trajet vient d'une demande de carburant acceptée, avec ses kilomètres et son montant."],
       ],
       danach: [
@@ -262,7 +262,7 @@ export default {
       etapes: [
         { t: "Passez le véhicule en `WERKSTATT`.", d: "**Véhicules → ✎ Modifier**, avec une note explicite (« Getriebeschaden — atelier Rodgau, Teil bestellt »).", bild: "fuhrpark__fzliste" },
         { t: "Enregistrez l'**Événement**.", d: "Type Panne, date, description et coût dès qu'il est connu.", bild: "fuhrpark__fzereignis" },
-        { t: "Prévenez l'direction des opérations.", d: "Elle lit l'état du véhicule, mais un message évite qu'elle ne le découvre le matin du chantier." },
+        { t: "Prévenez la direction des opérations.", d: "Elle lit l'état du véhicule, mais un message évite qu'elle ne le découvre le matin du chantier." },
         { t: "Réaffectez si nécessaire.", d: "Le conducteur doit savoir quel véhicule prendre — ou qu'il n'y en a pas." },
       ],
       systemreaktion: [
@@ -284,7 +284,7 @@ export default {
       etapes: [
         { t: "Ouvrez **Contrôle & entretien**.", d: "Les véhicules concernés sont en tête, avec le nombre de jours restants.", bild: "fuhrpark__fzwartung" },
         { t: "Prise de rendez-vous.", d: "Enregistrer le rendez-vous comme **Événement** de type contrôle technique / HU afin d’en conserver la trace." },
-        { t: "Prévenez si le véhicule sera indisponible.", d: "Une journée d'atelier au milieu d'une semaine chargée doit être connue de l'direction des opérations." },
+        { t: "Prévenez si le véhicule sera indisponible.", d: "Une journée d'atelier au milieu d'une semaine chargée doit être connue de la direction des opérations." },
         { t: "Après le contrôle, mettez la date à jour.", d: "**Véhicules → ✎ Modifier** : la nouvelle échéance éteint l'alerte." },
       ],
       systemreaktion: [
@@ -300,7 +300,7 @@ export default {
     {
       num: "F4", titre: "Décider d'un véhicule qui coûte pour rien",
       ziel: "Transformer une proposition automatique en décision assumée.",
-      voraussetzung: "Une ligne dans « Was der parc auto inutile kostet ».",
+      voraussetzung: "Une ligne dans « Ce que le parc auto coûte inutilement ».",
       etapes: [
         { t: "Lisez la proposition.", d: "Par exemple : « 0 % genutzt, 4 900 €/mois → abziehen oder einer anderen chantier zuordnen ».", bild: "fuhrpark__fzliste" },
         { t: "Vérifiez dans **Trajets je Véhicule**.", d: "Le véhicule a-t-il vraiment zéro kilomètre sur la période ? Une immobilisation à l'atelier explique parfois tout." },
@@ -309,7 +309,7 @@ export default {
       ],
       systemreaktion: [
         "Rien n'est décidé automatiquement — la proposition attend un humain.",
-        "La décision et ses effets se suivent ensuite chez le statisticien (Entscheidungscenter).",
+        "La décision et ses effets se suivent ensuite chez le statisticien (Centre de décision).",
       ],
       betroffen: [
         ["statisticien", "coûts véhicule par chantier, rentabilité"],
@@ -374,7 +374,7 @@ export default {
     ],
     ausgeloest: [
       ["Affectation d'un véhicule", "le nouveau **et** l'ancien conducteur"],
-      ["Passage d'un véhicule en WERKSTATT", "l'direction des opérations, via la disponibilité"],
+      ["Passage d'un véhicule en WERKSTATT", "la direction des opérations, via la disponibilité"],
       ["Enregistrement d'une réparation", "le statisticien (coûts véhicules)"],
       ["Mise à jour d'un contrôle technique", "l'alerte s'éteint chez tous"],
     ],
@@ -396,7 +396,7 @@ export default {
     {
       titre: "« Un véhicule affiche zéro kilomètre alors qu'il roule »",
       erkennen: "« trajets je véhicule » est vide pour un véhicule utilisé.",
-      loesen: "Les trajets sont **reconstitués** : ils viennent du plan (missions « mit voiture » avec le véhicule désigné) et des demandes de carburant acceptées. Si l'direction des opérations ne désigne pas le véhicule, ou si le collaborateur ne le mentionne pas dans sa demande, rien n'apparaît.",
+      loesen: "Les trajets sont **reconstitués** : ils viennent du plan (missions « en voiture » avec le véhicule désigné) et des demandes de carburant acceptées. Si la direction des opérations ne désigne pas le véhicule, ou si le collaborateur ne le mentionne pas dans sa demande, rien n'apparaît.",
       danach: "Une fois le véhicule désigné dans le plan, les trajets remontent d'eux-mêmes.",
     },
     {
@@ -498,7 +498,7 @@ export default {
       ["Un coût apparaît deux fois", "événement + coûts véhicules sur la même dépense"],
       ["Un véhicule affiche 0 km", "il n'est pas désigné dans le plan ni dans les demandes"],
       ["Un conducteur ignore son véhicule", "l'affectation n'est pas passée par l'app"],
-      ["Un contrôle technique expire cette semaine", "prévenez l'direction des opérations avant qu'elle ne planifie"],
+      ["Un contrôle technique expire cette semaine", "prévenez la direction des opérations avant qu'elle ne planifie"],
     ],
   },
 };

@@ -6,21 +6,21 @@ export default {
   farbe: "#B0893C",
   fenster: false,
   mission: "Fonction attribuée par mission : fourniture du justificatif de prestation du chantier concerné.",
-  intro: "Sakra n'est pas un profil de connexion mais une fonction attribuée sur une mission. Lorsque l'direction des opérations inscrit un collaborateur avec la fonction **150 SA**, une ⭐ apparaît sur la carte du jour et le justificatif de prestation du chantier lui est demandé. Cette notice complète celle du profil collaborateur : l'application et les autres onglets restent identiques.",
+  intro: "Sakra n'est pas un profil de connexion mais une fonction attribuée sur une mission. Lorsque la direction des opérations inscrit un collaborateur avec la fonction **150 SA**, une ⭐ apparaît sur la carte du jour et le justificatif de prestation du chantier lui est demandé. Cette notice complète celle du profil collaborateur : l'application et les autres onglets restent identiques.",
 
   darf: [
     "Identifier la fonction Sakra sur une mission : ⭐ affichée sur la carte du jour.",
     "Déposer le **Justificatif de prestation** : photographie du document signé, ou saisie dans l'application.",
     "Consulter le motif d'un refus, transmis dans la langue de l'utilisateur, et redéposer une pièce corrigée.",
     "Suivre l'état de chaque LN, chantier par chantier.",
-    "Échanger avec le LN-Management par le canal exploitation.",
+    "Échanger avec le Gestion des LN par le canal exploitation.",
     "Utiliser toutes les fonctions du profil collaborateur : confirmations, demandes, matériel.",
   ],
   darfNicht: [
-    "Accepter son propre justificatif de prestation : le contrôle relève du LN-Management.",
-    "Rattacher un LN à un chantier : le rattachement relève du LN-Management.",
+    "Accepter son propre justificatif de prestation : le contrôle relève du Gestion des LN.",
+    "Rattacher un LN à un chantier : le rattachement relève du Gestion des LN.",
     "Consulter les montants, factures ou données de rentabilité du chantier.",
-    "Refuser la fonction : elle est attachée à la mission et se règle avec l'direction des opérations avant celle-ci.",
+    "Refuser la fonction : elle est attachée à la mission et se règle avec la direction des opérations avant celle-ci.",
   ],
   rolleNote: "En l'absence de Sakra désigné dans l'équipe, la demande de LN est adressée à l'ensemble de l'équipe. Si deux sakra sont désignés, elle est adressée aux deux.",
 
@@ -47,7 +47,7 @@ export default {
       grp: "Éléments propres à la fonction", vues: [
         { label: "Plan → ligne 📄 LN", txt: "sur chaque mission concernée : dépôt du document ou saisie dans l'application." },
         { label: "demandes → ⭐ justificatifs de prestation", txt: "liste des LN déposés, leur statut et les motifs de refus." },
-        { label: "Chat → exploitation", txt: "échanges avec le LN-Management." },
+        { label: "Chat → exploitation", txt: "échanges avec le Gestion des LN." },
       ],
     },
     {
@@ -61,7 +61,7 @@ export default {
     { h: "Avant la mission", titre: "Vérification de la fonction", txt: "La ⭐ sur la carte du jour indique le Sakra désigné. Le document à faire signer doit être prévu." },
     { h: "Sur le chantier", titre: "Signature", txt: "Le justificatif de prestation est signé sur place. Une signature obtenue ultérieurement retarde la facturation." },
     { h: "Fin de mission", titre: "Dépôt", txt: "Ligne **📄 LN** de la carte du jour → **hochladen** (photographie) ou **digital erfasst** (saisie). Photographier le document à plat, en pleine lumière, cadre complet." },
-    { h: "Lendemain", titre: "Contrôle", txt: "Vérifier la disparition de l'avertissement. S'il persiste, le document est en cours de contrôl'ou a été refusé." },
+    { h: "Lendemain", titre: "Contrôle", txt: "Vérifier la disparition de l'avertissement. S'il persiste, le document est en cours de contrôle ou a été refusé." },
     { h: "En cas de refus", titre: "Correction", txt: "Le motif est transmis dans la langue de l'utilisateur. Le document corrigé doit être redéposé le jour même : au deuxième refus, le chef d'équipe est saisi." },
   ],
 
@@ -78,13 +78,13 @@ export default {
       ],
       status: [
         ["[chip:rouge]fehlt[/chip]", "aucune pièce déposée ; l'avertissement reste affiché."],
-        ["[chip:ambre]hochgeladen[/chip]", "pièce déposée, en attente de contrôle par le LN-Management."],
+        ["[chip:ambre]hochgeladen[/chip]", "pièce déposée, en attente de contrôle par le Gestion des LN."],
         ["[chip:vert]contrôlé[/chip]", "piècet acceptée ; le chantier est facturable."],
         ["[chip:rouge]abgelehnt[/chip]", "pièce refusée ; le motif est affiché dans la langue de l'utilisateur."],
       ],
       danach: [
         "La piècet est classée au centre de données et rattachée au chantier et au jour.",
-        "Le LN-Management est notifié.",
+        "Le Gestion des LN est notifié.",
         "La coche est posée à l'acceptation, non au dépôt : l'avertissement peut donc persister après transmission.",
       ],
       att: "L'avertissement cite parfois plusieurs missions, y compris d'autres semaines. Il ne disparaît qu'une fois toutes les pièces déposées et acceptées.",
@@ -107,8 +107,8 @@ export default {
     {
       id: "kanal", titel: "Canal exploitation",
       bild: "ma__chat__voll",
-      legende: "Échanges avec le LN-Management et la direction.",
-      sehen: "Depuis l'onglet **Chat**, le canal **Exploitation** relie au LN-Management. Les consignes générales (délai de dépôt, format attendu) y sont diffusées, ainsi que sur le Schwarzes Brett.",
+      legende: "Échanges avec le Gestion des LN et la direction.",
+      sehen: "Depuis l'onglet **Chat**, le canal **Exploitation** relie au Gestion des LN. Les consignes générales (délai de dépôt, format attendu) y sont diffusées, ainsi que sur le Schwarzes Brett.",
       tun: [
         "Poser une question sur un document.",
         "Signaler un refus de signature du client.",
@@ -129,15 +129,15 @@ export default {
         { t: "Sur la carte du jour, ligne **📄 LN**.", d: "La ligne indique `fehlt` tant qu'aucune pièce n'est déposée.", bild: "ma__plan" },
         { t: "Choisir **hochladen** ou **digital erfasst**.", d: "Photographie du document signé, ou saisie directe lorsqu'aucun document papier n'existe." },
         { t: "Photographier le document.", d: "À plat, en pleine lumière, document entier dans le cadre, sans ombre ni obstacle. Un document illisible est refusé." },
-        { t: "Transmettre.", d: "Le LN-Management reçoit la pièce." },
+        { t: "Transmettre.", d: "Le Gestion des LN reçoit la pièce." },
       ],
       systemreaktion: [
         "Classement au centre de données, rattaché au chantier et au jour.",
-        "Sortie du chantier de la file « ohne LN » du LN-Management.",
-        "Pose de la coche LN à l'acceptation par le LN-Management.",
+        "Sortie du chantier de la file « sans LN » du Gestion des LN.",
+        "Pose de la coche LN à l'acceptation par le Gestion des LN.",
       ],
       betroffen: [
-        ["LN-Management", "contrôl'et décision"],
+        ["Gestion des LN", "contrôle et décision"],
         ["statistique", "les heures deviennent facturables"],
         ["boîte chantiers", "dossier du chantier"],
       ],
@@ -154,11 +154,11 @@ export default {
         { t: "Redéposer le jour même.", d: "Ligne **📄 LN** de la mission concernée." },
       ],
       systemreaktion: [
-        "Le LN-Management est notifié du nouveau dépôt.",
+        "Le Gestion des LN est notifié du nouveau dépôt.",
         "Au deuxième refus du même document, le chef d'équipe est saisi automatiquement.",
       ],
       betroffen: [
-        ["LN-Management", "nouveau contrôle"],
+        ["Gestion des LN", "nouveau contrôle"],
         ["chef d'équipe", "escalade au deuxième refus"],
         ["Note objective", "prise en compte du respect des délais"],
       ],
@@ -167,24 +167,24 @@ export default {
     },
     {
       num: "SA3", titre: "Traiter un refus de signature du client",
-      ziel: "Transmettre le dossier au LN-Management lorsque la signature ne peut être obtenue.",
+      ziel: "Transmettre le dossier au Gestion des LN lorsque la signature ne peut être obtenue.",
       voraussetzung: "Fin de mission sans signature.",
       etapes: [
         { t: "Relever le contact client.", d: "L'**Personne à contacter** figure sur la carte du jour : nom, téléphone, e-mail." },
-        { t: "Signaler la situation.", d: "**⚠ Problem auf dieser Chantier melden** transmet un signalement à l'direction des opérations avec le chantier et le jour renseignés." },
-        { t: "Informer le LN-Management.", d: "Par le canal exploitation. Le LN-Management peut contacter le client directement." },
-        { t: "Déposer les éléments disponibles.", d: "Un document non signé, ou une saisie `digital erfasst`, permet au LN-Management d'apprécier la suite." },
+        { t: "Signaler la situation.", d: "**⚠ Signaler un problème sur ce chantier** transmet un signalement à la direction des opérations avec le chantier et le jour renseignés." },
+        { t: "Informer le Gestion des LN.", d: "Par le canal exploitation. Le Gestion des LN peut contacter le client directement." },
+        { t: "Déposer les éléments disponibles.", d: "Un document non signé, ou une saisie `digital erfasst`, permet au Gestion des LN d'apprécier la suite." },
       ],
       systemreaktion: [
-        "Le LN-Management dispose de l'personne à contacter du chantier et peut effectuer la relance.",
-        "Le chantier reste dans la file « ohne LN » tant qu'aucune pièce n'est acceptée.",
+        "Le Gestion des LN dispose de la personne à contacter du chantier et peut effectuer la relance.",
+        "Le chantier reste dans la file « sans LN » tant qu'aucune pièce n'est acceptée.",
       ],
       betroffen: [
         ["direction des opérations", "enregistrement de l'incident"],
-        ["LN-Management", "prise en charge auprès du client"],
+        ["Gestion des LN", "prise en charge auprès du client"],
       ],
       wichtig: "Le signalement est effectué le jour même. Un refus de signature non signalé retarde la facturation sans qu'aucun service n'en soit informé.",
-      ergebnis: "Le dossier est pris en charge par le LN-Management.",
+      ergebnis: "Le dossier est pris en charge par le Gestion des LN.",
     },
   ],
 
@@ -193,7 +193,7 @@ export default {
       titre: "Effets du dépôt d'un justificatif de prestation",
       txt: "Le LN conditionne la facturation du chantier et la comptabilisation des heures comme facturables.",
       chaine: [
-        { t: "LN déposé" }, { t: "centre de données", s: "classement" }, { t: "LN-Management", s: "contrôle" },
+        { t: "LN déposé" }, { t: "centre de données", s: "classement" }, { t: "Gestion des LN", s: "contrôle" },
         { t: "Coche LN", s: "à l'acceptation" }, { t: "facture", s: "possible" }, { t: "Recettes", s: "du chantier" },
       ],
       geprueft: ["pose de la coche sur toute la période du chantier", "aucun LN attendu sur un jour `Annulé`"],
@@ -202,7 +202,7 @@ export default {
       titre: "Absence de justificatif de prestation",
       txt: "Le manque persiste, déclenche des relances et bloque la facturation.",
       chaine: [
-        { t: "Ohne LN" }, { t: "Avertissement", s: "profil collaborateur" }, { t: "Relance", s: "LN-Management" },
+        { t: "Ohne LN" }, { t: "Avertissement", s: "profil collaborateur" }, { t: "Relance", s: "Gestion des LN" },
         { t: "Facture", s: "impossible" }, { t: "Chantier", s: "statut dégradé" },
       ],
       geprueft: ["absence de doublon en cas de relance", "prise en compte des missions sans LN des autres semaines"],
@@ -210,7 +210,7 @@ export default {
   ],
 
   zusammen: [
-    ["**LN-Management**", "contrôle des documents, acceptation ou refus motivé, relance des pièces manquantes."],
+    ["**Gestion des LN**", "contrôle des documents, acceptation ou refus motivé, relance des pièces manquantes."],
     ["**Direction des opérations**", "attribution de la fonction Sakra (fonction 150 SA) et enregistrement des incidents signalés."],
     ["**Équipe du chantier**", "en l'absence de Sakra désigné, la responsabilité du LN est collective."],
     ["**Chef d'équipe**", "intervention au deuxième refus du même document."],
@@ -218,7 +218,7 @@ export default {
 
   voisins: [
     { ic: "👷", titre: "collaborateur", txt: "notice complète de l'application", href: "mitarbeiter.html" },
-    { ic: "✅", titre: "LN-Management", txt: "contrôle des documents", href: "lnb.html" },
+    { ic: "✅", titre: "Gestion des LN", txt: "contrôle des documents", href: "lnb.html" },
     { ic: "🧭", titre: "direction des opérations", txt: "attribution de la fonction", href: "einsatzleiter.html" },
   ],
 
@@ -226,16 +226,16 @@ export default {
     empfangen: [
       ["justificatif de prestation demandé", "la fonction Sakra a été attribuée sur cette mission."],
       ["justificatif de prestation refusé", "corriger et redéposer ; le motif est transmis dans la langue de l'utilisateur."],
-      ["Relance du LN-Management", "une pièce manque depuis un délai anormal."],
+      ["Relance du Gestion des LN", "une pièce manque depuis un délai anormal."],
       ["Consigne sur le canal exploitation", "règle générale de délai ou de format."],
     ],
     ausgeloest: [
-      ["Dépôt d'un LN", "LN-Management"],
-      ["Signalement d'un refus de signature", "direction des opérations et LN-Management"],
+      ["Dépôt d'un LN", "Gestion des LN"],
+      ["Signalement d'un refus de signature", "direction des opérations et Gestion des LN"],
     ],
   },
 
-  aufgabenTxt: "Le profil ne dispose pas d'écran « Meine Aufgaben ». Les pièces en attente sont signalées par le bandeau d'avertissement de l'onglet Plan.",
+  aufgabenTxt: "Le profil ne dispose pas d'écran « Mes tâches ». Les pièces en attente sont signalées par le bandeau d'avertissement de l'onglet Plan.",
   verlaufTxt: "Les dépôts et les décisions les concernant sont enregistrés au journal, consultable par l'administrateur, la direction générale et le chef d'équipe.",
 
   fehler: [
@@ -285,15 +285,15 @@ export default {
     ["Déposer un LN", "Plan → ligne 📄 LN → hochladen", "photographie nette, à plat, cadre complet"],
     ["Saisir sans document papier", "digital erfasst ✓", "lorsque aucun document signé n'existe"],
     ["Suivre ses LN", "demandes → ⭐ justificatifs de prestation", "statuts et motifs de refus"],
-    ["Refus de signature du client", "⚠ Problem melden + canal exploitation", "signalement le jour même"],
+    ["Refus de signature du client", "⚠ Signaler un problème + canal exploitation", "signalement le jour même"],
     ["Contacter le client", "personne à contacter sur la carte", "nom, téléphone, e-mail"],
   ],
 
   faq: [
-    ["Pourquoi la fonction Sakra est-elle attribuée sur certaines missions seulement ?", "Elle correspond à la fonction **150 SA** saisie par l'direction des opérations lors de la planification. Elle vaut pour la mission concernée, non de façon permanente."],
-    ["La fonction peut-elle être refusée ?", "Elle est attachée à la mission. Une difficulté particulière (langue, relation avec le client) doit être signalée à l'direction des opérations avant la mission."],
+    ["Pourquoi la fonction Sakra est-elle attribuée sur certaines missions seulement ?", "Elle correspond à la fonction **150 SA** saisie par la direction des opérations lors de la planification. Elle vaut pour la mission concernée, non de façon permanente."],
+    ["La fonction peut-elle être refusée ?", "Elle est attachée à la mission. Une difficulté particulière (langue, relation avec le client) doit être signalée à la direction des opérations avant la mission."],
     ["Que faire en l'absence de Sakra désigné ?", "La demande est adressée à l'ensemble de l'équipe. Un dépôt effectué par l'un des membres suffit."],
-    ["Pourquoi la coche n'apparaît-elle pas immédiatement après le dépôt ?", "La coche est posée après contrôle par le LN-Management, qui atteste que le chantier est facturable."],
+    ["Pourquoi la coche n'apparaît-elle pas immédiatement après le dépôt ?", "La coche est posée après contrôle par le Gestion des LN, qui atteste que le chantier est facturable."],
     ["Que se passe-t-il au deuxième refus ?", "Le chef d'équipe est saisi automatiquement et prend en charge la résolution."],
     ["Le respect des délais a-t-il une incidence ?", "Il entre dans la note objective du collaborateur, qui n'est pas accessible à celui-ci."],
   ],
@@ -320,7 +320,7 @@ export default {
     bereiche: [
       ["**Plan → ligne 📄 LN**", "dépôt ou saisie du nachweis"],
       ["**Demandes → ⭐ Justificatifs de prestation**", "état des documents déposés"],
-      ["**Chat → Exploitation**", "échanges avec le LN-Management"],
+      ["**Chat → Exploitation**", "échanges avec le Gestion des LN"],
       ["**Carte du jour**", "⭐ Sakra et contact client"],
     ],
     morgens: [
@@ -346,7 +346,7 @@ export default {
     wenn: [
       ["Avertissement persistant", "document non encore contrôlé, ou autres missions citées"],
       ["Refus pour illisibilité", "reprendre la photographie"],
-      ["Refus de signature du client", "signalement le jour même : Problem melden et canal exploitation"],
+      ["Refus de signature du client", "signalement le jour même : Signaler un problème et canal exploitation"],
       ["Aucun Sakra désigné", "responsabilité collective : désignation convenue sur place"],
       ["Deuxième refus", "le chef d'équipe prend en charge le dossier"],
     ],

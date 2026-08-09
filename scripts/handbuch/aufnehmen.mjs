@@ -31,6 +31,11 @@ const BASE = process.env.JOSAN_URL || "http://localhost:5173";
 const OUT = process.argv[2] || resolve(ICI, "../../docs/handbuch/bilder");
 const TEXTE = process.env.JOSAN_TEXTE || null;      // dépôt facultatif du texte visible
 const NUR = process.argv[3] ? process.argv[3].split(",") : null;
+// Langue de la prise de vue. Le francais est la langue des notices ; une autre
+// langue produit un second jeu de cliches suffixe, pour que les deux editions
+// d'une meme notice coexistent sans s'ecraser.
+const LANG = process.env.JOSAN_LANG || "fr";
+const SUF = LANG === "fr" ? "" : "__" + LANG;
 
 mkdirSync(OUT, { recursive: true });
 if (TEXTE) mkdirSync(TEXTE, { recursive: true });
@@ -79,7 +84,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 // une seule image inaccessible interrompait toute la campagne.
 export const nonEcrites = [];
 function ecrire(nom, buf) {
-  const f = nom + ".webp";
+  const f = nom + SUF + ".webp";
   for (let essai = 0; essai < 5; essai++) {
     try {
       writeFileSync(resolve(OUT, f), buf);
@@ -162,7 +167,7 @@ async function main() {
     }, label);
     if (!ok) { console.log("✗ profil introuvable:", role, label); continue; }
     await sleep(1500);
-    await setLangue(page, "fr");
+    await setLangue(page, LANG);
     await page.addStyleTag({ content: SHOT_CSS }).catch(() => {});
 
     const allow = DISPO_ALLOW[role] || [];
@@ -218,7 +223,7 @@ async function main() {
       await sleep(1800);
       // la vue Mitarbeiter suit la langue du collaborateur, pas celle de ui :
       // on repasse donc explicitement en francais avant les six onglets.
-      await setLangue(page, "fr");
+      await setLangue(page, LANG);
       await page.addStyleTag({ content: SHOT_CSS }).catch(() => {});
       const onglets = ["plan", "stunden", "chat", "material", "antr", "profil"];
       console.log(`\n=== ma (${personne}) — ${onglets.length} onglets`);
@@ -246,13 +251,13 @@ async function main() {
     // L'ecran de connexion garde sa propre langue : elle est lue au premier
     // rendu, il faut donc la poser AVANT de charger la page.
     await p2.goto(BASE + "/", { waitUntil: "domcontentloaded", timeout: 60000 }).catch(() => {});
-    await p2.evaluate(() => localStorage.setItem("josan_login_lang", "fr")).catch(() => {});
+    await p2.evaluate((l) => localStorage.setItem("josan_login_lang", l), LANG).catch(() => {});
     await p2.goto(BASE + "/", { waitUntil: "networkidle2", timeout: 60000 }).catch(() => {});
     await sleep(3000);
-    writeFileSync(resolve(OUT, "login.webp"), await p2.screenshot({ type: "webp", quality: 82 }));
+    writeFileSync(resolve(OUT, "login" + SUF + ".webp"), await p2.screenshot({ type: "webp", quality: 82 }));
     await p2.setViewport({ width: 430, height: 900, deviceScaleFactor: 2.5 });
     await sleep(1500);
-    writeFileSync(resolve(OUT, "login-handy.webp"), await p2.screenshot({ type: "webp", quality: 82 }));
+    writeFileSync(resolve(OUT, "login-handy" + SUF + ".webp"), await p2.screenshot({ type: "webp", quality: 82 }));
     await p2.close();
     console.log("\n=== login · login.webp + login-handy.webp");
   }

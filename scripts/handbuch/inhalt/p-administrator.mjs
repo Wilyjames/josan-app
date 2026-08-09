@@ -2,7 +2,7 @@ export default {
   id: "administrator",
   rolle: "master",
   ic: "👑",
-  titel: "administrateur",
+  titel: "Administrateur",
   farbe: "#3A4A5E",
   mission: "Gestion des comptes et des rôles, droits d'écriture, contrôles techniques, sauvegardes, environnements de démonstration.",
   intro: "Certaines opérations de ce profil sont irréversibles. Trois éléments lui sont réservés : l'écran **État du système**, les **Master-Schalter** et la matrice des **droits d'écriture**. Les autres écrans sont accessibles en consultation, dans les mêmes conditions que pour la direction générale.",
@@ -22,7 +22,7 @@ export default {
     "Lire un mot de passe : seule la réinitialisation est possible.",
     "Ouvrir un dossier médical sans enregistrement : l'accès est tracé pour tous les profils.",
   ],
-  rolleNote: "Les anomalies techniques peuvent être corrigées automatiquement ; les anomalies métier ne le sont jamais. Une double affectation simultanée relève d'une correction de planification par l'direction des opérations.",
+  rolleNote: "Les anomalies techniques peuvent être corrigées automatiquement ; les anomalies métier ne le sont jamais. Une double affectation simultanée relève d'une correction de planification par la direction des opérations.",
 
   cockpit: {
     bild: "master__diagnose",
@@ -31,7 +31,7 @@ export default {
     reperes: [
       { x: 30, y: 12, titre: "Synthèse", txt: "nombre de constats et de contrôles non exécutés faute de données chargées." },
       { x: 30, y: 20, titre: "Règle de séparation", txt: "« Technische Befunde lassen sich gefahrlos reparieren. Fachliche NIE automatisch. »" },
-      { x: 25, y: 34, titre: "Constat métier", txt: "[chip:rouge]BRAUCHT EINE FREIGABE[/chip] : par exemple une double affectation simultanée. La décision relève de l'direction des opérations." },
+      { x: 25, y: 34, titre: "Constat métier", txt: "[chip:rouge]BRAUCHT EINE FREIGABE[/chip] : par exemple une double affectation simultanée. La décision relève de la direction des opérations." },
       { x: 25, y: 52, titre: "Constat technique", txt: "[chip:ambre]TECHNISCH REPARIERBAR[/chip] : clés hors schéma, formats obsolètes. Correction sans risque." },
       { x: 25, y: 75, titre: "Master-Schalter", txt: "commutateurs globaux, dont la démonstration globale : l'ensemble des utilisateurs bascule dans une copie sans effet sur les données réelles." },
     ],
@@ -51,7 +51,7 @@ export default {
     },
     {
       grp: "Comptes et paramétrage", vues: [
-        { label: "Mein Konto", txt: "informations personnelles et gestion des accès : invitation, modification de rôle, attribution de plusieurs rôles, réinitialisation, désactivation, suppression." },
+        { label: "Mon compte", txt: "informations personnelles et gestion des accès : invitation, modification de rôle, attribution de plusieurs rôles, réinitialisation, désactivation, suppression." },
         { label: "données de base", txt: "les données de référence : collaborateur, fonctions, taux, majorations, pauses, consommations, droits d'écriture, mode Démo." },
         { label: "stockage", txt: "les fichiers reçus, la libération d'espace et l'entretien du cache." },
         { label: "historique", txt: "le journal global de toutes les décisions." },
@@ -59,11 +59,11 @@ export default {
     },
     {
       grp: "Tous les écrans métier", vues: [
-        { label: "tableau chiffré · rapports · coordination · objectifs · Überwachung", txt: "la vue de la direction et du chef d'équipe." },
-        { label: "Cockpit · planning semaine · Bilanz · Postfach · réalisation", txt: "la production." },
+        { label: "tableau chiffré · rapports · coordination · objectifs · Suivi", txt: "la vue de la direction et du chef d'équipe." },
+        { label: "Tableau de bord · planning semaine · Bilan · Boîte · réalisation", txt: "la production." },
         { label: "carburant · parc auto (11 écrans) · matériel · justificatifs de prestation", txt: "les files des services." },
         { label: "rentabilité · affectation des coûts · modèle de coûts · analyse des déficits · Projekte", txt: "l'économie." },
-        { label: "salaire · Dokumente · formations · congés · Medizin. Unterlagen", txt: "paie et personnel ; l'accès aux documents médicaux reste enregistré." },
+        { label: "salaire · documents · formations · congés · Documents médicaux", txt: "paie et personnel ; l'accès aux documents médicaux reste enregistré." },
       ],
     },
   ],
@@ -82,7 +82,7 @@ export default {
       id: "diagnose", titel: "état du système — les contrôles automatiques",
       bild: "master__diagnose__voll",
       legende: "Deux catégories de constats, deux modes de traitement.",
-      sehen: "Le nombre de constats et de contrôles non exécutés, puis chaque contrôl'avec son verdict. En bas, les **Master-Schalter**.",
+      sehen: "Le nombre de constats et de contrôles non exécutés, puis chaque contrôle avec son verdict. En bas, les **Master-Schalter**.",
       tun: [
         "Ouvrir le détail d'un constat.",
         "Corriger un constat **technique**.",
@@ -93,17 +93,17 @@ export default {
         ["[chip:vert]🟢 en ordre[/chip]", "le contrôle passe."],
         ["[chip:ambre]🟠 TECHNISCH REPARIERBAR[/chip]", "réparable sans risque : clés hors schéma, format ancien."],
         ["[chip:rouge]🔴 BRAUCHT EINE FREIGABE[/chip]", "il y a une décision derrière : doublons de mission, personne à deux endroits."],
-        ["[chip:gris]ⓘ nicht contrôlé[/chip]", "le contrôle n'a pas pu tourner : les données ne sont pas chargées."],
+        ["[chip:gris]ⓘ non contrôlé[/chip]", "le contrôle n'a pas pu tourner : les données ne sont pas chargées."],
       ],
       danach: [
         "Une correction technique est inscrite au journal.",
         "Un constat métier transmis devient une tâche chez le service concerné.",
-        "Le contrôle « keine Demo-Spuren in den Echtdaten » est vérifié après chaque session de démonstration.",
+        "Le contrôle « aucune trace de démonstration dans les données réelles » est vérifié après chaque session de démonstration.",
       ],
-      att: "Une double affectation simultanée ne doit pas être corrigée depuis ce profil : la mission à conserver relève de l'direction des opérations, et la décision a une incidence sur la paie.",
+      att: "Une double affectation simultanée ne doit pas être corrigée depuis ce profil : la mission à conserver relève de la direction des opérations, et la décision a une incidence sur la paie.",
     },
     {
-      id: "konto", titel: "Mein Konto — les accès de toute la maison",
+      id: "konto", titel: "Mon compte — les accès de toute la maison",
       bild: "master__konto__voll",
       legende: "Invitation, modification de rôle, attribution de plusieurs profils, réinitialisation, désactivation.",
       sehen: "Informations personnelles, puis bloc **Team & Rôles** : formulaire d'invitation (adresse et rôle) et liste des accès existants avec leur rôle, leur statut et les actions disponibles.",
@@ -163,9 +163,9 @@ export default {
       ],
       danach: [
         "Les comptes, les invitations et les préférences d'interface restent **réels** même en démo globale.",
-        "Le contrôle « keine Demo-Spuren in den Echtdaten » du état du système vérifie qu'aucune donnée de test n'a fui.",
+        "Le contrôle « aucune trace de démonstration dans les données réelles » de l'état du système vérifie qu'aucune donnée de test n'a fui.",
       ],
-      att: "La démonstration globale s'applique à tous les utilisateurs, y compris les collaborateur. Une information préalable est nécessaire : une confirmation saisie dans ce mode n'a aucun effet.",
+      att: "La démonstration globale s'applique à tous les utilisateurs, y compris les collaborateurs. Une information préalable est nécessaire : une confirmation saisie dans ce mode n'a aucun effet.",
     },
     {
       id: "stamm", titel: "données de base — la source unique",
@@ -217,7 +217,7 @@ export default {
       ziel: "Attribuer le rôle correspondant aux fonctions de la personne.",
       voraussetzung: "Son adresse e-mail professionnelle, et le rôle décidé avec la direction.",
       etapes: [
-        { t: "Ouvrez **Mein Konto → Team & Rôles**.", d: "Le formulaire d'invitation attend une adresse et un rôle.", bild: "master__konto" },
+        { t: "Ouvrez **Mon compte → Team & Rôles**.", d: "Le formulaire d'invitation attend une adresse et un rôle.", bild: "master__konto" },
         { t: "Choisissez le rôl'avec précision.", d: "Le rôle détermine l'ensemble des données accessibles. Un rôle trop large expose des informations non nécessaires ; un rôle trop restreint empêche l'exercice de la fonction." },
         { t: "**Inviter**.", d: "La personne reçoit un lien et définit son mot de passe, qui n'est lisible par personne." },
         { t: "Si elle a plusieurs fonctions, utilisez **✎ Rôles**.", d: "Une adresse ne doit pas être invitée deux fois : un compte par personne, plusieurs rôles possibles." },
@@ -235,18 +235,18 @@ export default {
       ergebnis: "Le compte apparaît en [chip:vert]✓ actif[/chip] avec le bon rôle, et la personne peut se connecter.",
     },
     {
-      num: "A2", titre: "Traiter les constats du état du système",
+      num: "A2", titre: "Traiter les constats de l'état du système",
       ziel: "Corriger les anomalies techniques et transmettre les anomalies métier.",
       voraussetzung: "Des constats affichés à l'ouverture de l'écran.",
       etapes: [
         { t: "Ouvrez **État du système**.", d: "Les constats sont classés en techniques et métier.", bild: "master__diagnose" },
         { t: "Traitez les **techniques**.", d: "Clés hors schéma, formats anciens : la réparation est sans risque et tracée." },
-        { t: "Transmettez les **métier**.", d: "Doublons de mission, personne à deux endroits : assignez une tâche à l'direction des opérations avec le détail." },
-        { t: "Vérifiez « keine Demo-Spuren ».", d: "Surtout après une session de démonstration ou de formation." },
+        { t: "Transmettez les **métier**.", d: "Doublons de mission, personne à deux endroits : assignez une tâche à la direction des opérations avec le détail." },
+        { t: "Vérifiez « aucune trace de démonstration ».", d: "Surtout après une session de démonstration ou de formation." },
       ],
       systemreaktion: [
         "Chaque réparation est inscrite au historique.",
-        "Les contrôles marqués « nicht contrôlé » n'ont pas pu tourner faute de données chargées — ce n'est pas un échec.",
+        "Les contrôles marqués « non contrôlé » n'ont pas pu tourner faute de données chargées — ce n'est pas un échec.",
       ],
       betroffen: [
         ["direction des opérations", "les incohérences de planification"],
@@ -274,7 +274,7 @@ export default {
         ["Tous les profils du domaine", "leur capacité d'écriture change"],
         ["chef d'équipe · direction générale", "ils partagent ce droit"],
       ],
-      wichtig: "Opération administrative. Le retrait du droit d'écriture sur le plan à l'direction des opérations interrompt la planification. Un test en mode démonstration précède l'application.",
+      wichtig: "Opération administrative. Le retrait du droit d'écriture sur le plan à la direction des opérations interrompt la planification. Un test en mode démonstration précède l'application.",
       ergebnis: "Le domaine porte la nouvelle liste, et un test en Démo confirme le comportement attendu.",
     },
     {
@@ -282,20 +282,20 @@ export default {
       ziel: "Effectuer une démonstration ou une formation sans effet sur les données réelles.",
       voraussetzung: "Une annonce faite à tous les utilisateurs concernés.",
       etapes: [
-        { t: "Information préalable des utilisateurs.", d: "L'ensemble des utilisateurs bascule, y compris les collaborateur. Une confirmation saisie dans ce mode reste sans effet." },
+        { t: "Information préalable des utilisateurs.", d: "L'ensemble des utilisateurs bascule, y compris les collaborateurs. Une confirmation saisie dans ce mode reste sans effet." },
         { t: "**État du système → Master-Schalter → Globale Demo**.", d: "Une copie en ligne de l'état réel est prise ; les écritures partent dans un monde parallèle.", bild: "master__diagnose" },
         { t: "Utilisation sans restriction.", d: "Rien ne compte. Les comptes, les invitations et les préférences d'interface restent réels." },
-        { t: "Désactivation, puis vérification.", d: "Repassez en réel, puis contrôlez « keine Demo-Spuren in den Echtdaten » dans les contrôles automatiques." },
+        { t: "Désactivation, puis vérification.", d: "Repassez en réel, puis contrôlez « aucune trace de démonstration dans les données réelles » dans les contrôles automatiques." },
       ],
       systemreaktion: [
         "Les écritures de démo sont préfixées et isolées ; le réel n'est jamais touché.",
         "À la coupure, l'exploitation reprend exactement là où elle en était.",
       ],
       betroffen: [
-        ["Tous les utilisateurs", "y compris les collaborateur sur le terrain"],
+        ["Tous les utilisateurs", "y compris les collaborateurs sur le terrain"],
       ],
       wichtig: "Opération administrative. L'activation de la démonstration globale pendant une période de planification rend sans effet les confirmations saisies.",
-      ergebnis: "Le bandeau de démo a disparu, et le contrôle « keine Demo-Spuren » est vert.",
+      ergebnis: "Le bandeau de démo a disparu, et le contrôle « aucune trace de démonstration » est vert.",
     },
     {
       num: "A5", titre: "Sauvegarder et restaurer",
@@ -342,7 +342,7 @@ export default {
       txt: "Copie en ligne partagée, sans effet sur les données réelles.",
       chaine: [
         { t: "Démo globale" }, { t: "Tous les utilisateurs", s: "basculés" }, { t: "Écritures", s: "préfixées, isolées" },
-        { t: "Réel", s: "intact" }, { t: "Coupure" }, { t: "Contrôle", s: "keine Demo-Spuren" },
+        { t: "Réel", s: "intact" }, { t: "Coupure" }, { t: "Contrôle", s: "aucune trace de démonstration" },
       ],
       geprueft: ["que les comptes et préférences restent réels", "qu'aucune trace ne subsiste après la coupure"],
     },
@@ -351,7 +351,7 @@ export default {
   zusammen: [
     ["**Direction générale**", "décide des rôles conjointement et partage la matrice des droits."],
     ["**Chef d'équipe**", "partage également ce droit et transmet les blocages structurels."],
-    ["**Direction des opérations**", "elle tranche les constats métier du état du système : c'est sa décision, pas la vôtre."],
+    ["**Direction des opérations**", "elle tranche les constats métier de l'état du système : c'est sa décision, pas la vôtre."],
     ["**Administration**", "seul service accédant aux dossiers médicaux ; l'administrateur y accède dans les mêmes conditions de traçabilité."],
     ["**Tous les services**", "leurs écrans sont accessibles à des fins de vérification."],
   ],
@@ -388,7 +388,7 @@ export default {
       titre: "« J'ai invité deux fois la même personne »",
       erkennen: "Deux comptes pour un seul e-mail, ou une invitation qui échoue.",
       loesen: "Un compte par adresse. Pour donner plusieurs fonctions à quelqu'un, utilisez **✎ Rôles** sur son compte existant : il obtiendra une page de choix du profil à la connexion.",
-      danach: "La personne bascule entre ses profils sans se déconnecter, depuis Mein Konto.",
+      danach: "La personne bascule entre ses profils sans se déconnecter, depuis Mon compte.",
     },
     {
       titre: "« Un profil ne peut plus rien écrire »",
@@ -398,14 +398,14 @@ export default {
     },
     {
       titre: "« Des données de test sont dans les données réelles »",
-      erkennen: "Le contrôle « keine Demo-Spuren in den Echtdaten » n'est plus vert.",
+      erkennen: "Le contrôle « aucune trace de démonstration dans les données réelles » n'est plus vert.",
       loesen: "Cela signifie qu'une écriture a échappé à l'isolement — le plus souvent parce qu'une session travaillait hors du mode démo pendant une démonstration. Identifiez les enregistrements via le détail du constat, et supprimez-les.",
       danach: "Le contrôle repasse au vert et les statistiques redeviennent fiables.",
     },
     {
       titre: "« J'ai réparé une anomalie métier automatiquement »",
       erkennen: "Un doublon de mission a disparu sans que personne n'ait décidé lequel garder.",
-      loesen: "Il n'y a pas de retour arrière propre : consultez le **Historique** pour retrouver l'état d'avant, et faites trancher l'direction des opérations sur la base des faits. À l'avenir, transmettez au lieu de réparer.",
+      loesen: "Il n'y a pas de retour arrière propre : consultez le **Historique** pour retrouver l'état d'avant, et faites trancher la direction des opérations sur la base des faits. À l'avenir, transmettez au lieu de réparer.",
       danach: "La planification est corrigée par celui qui en a la responsabilité — et la paie suit.",
     },
   ],
@@ -413,7 +413,7 @@ export default {
   checkliste: {
     morgens: [
       "**État du système** : combien de constats, et de quelle famille ?",
-      "Le contrôle « keine Demo-Spuren » est-il vert ?",
+      "Le contrôle « aucune trace de démonstration » est-il vert ?",
       "Un compte a-t-il été créé ou modifié hier (historique) ?",
       "Une escalade technique attend-elle ?",
     ],
@@ -426,25 +426,25 @@ export default {
   },
 
   quickref: [
-    ["Inviter quelqu'un", "Mein Konto → Team & rôles", "un compte par e-mail"],
+    ["Inviter quelqu'un", "Mon compte → Team & rôles", "un compte par e-mail"],
     ["Donner plusieurs rôles", "✎ rôles sur le compte", "jamais deux invitations"],
     ["Couper un accès", "désactiver", "préférez-l'à supprimer"],
     ["Réinitialiser un mot de passe", "Reset", "aucun mot de passe n'est lisible"],
     ["Voir la santé de l'app", "état du système", "technique vs métier"],
     ["Changer les droits d'écriture", "données de base", "l'administrateur reste toujours"],
     ["Basculer toute la maison en démo", "Master-Schalter → Globale Demo", "prévenez avant"],
-    ["Vérifier après une démo", "keine Demo-Spuren", "à faire systématiquement"],
+    ["Vérifier après une démo", "aucune trace de démonstration", "à faire systématiquement"],
     ["Retrouver une action", "historique", "filtrable, exportable"],
     ["Libérer de l'espace", "stockage", "les fichiers partent, pas les preuves"],
   ],
 
   faq: [
-    ["Pourquoi ne puis-je pas réparer automatiquement un constat métier ?", "Parce qu'il n'y a pas de bonne réponse technique. « Trois personnes à deux endroits » signifie qu'une planification est fausse : laquelle ? La réponse change les heures payées. Elle appartient à l'direction des opérations."],
+    ["Pourquoi ne puis-je pas réparer automatiquement un constat métier ?", "Parce qu'il n'y a pas de bonne réponse technique. « Trois personnes à deux endroits » signifie qu'une planification est fausse : laquelle ? La réponse change les heures payées. Elle appartient à la direction des opérations."],
     ["Puis-je lire le mot de passe de quelqu'un ?", "Non. Seule la réinitialisation est possible : aucun mot de passe n'est lisible, quel que soit le profil."],
     ["Que se passe-t-il si je me retire de la matrice des droits ?", "L'administrateur est réintégré automatiquement. Cette garantie évite qu'un paramétrage erroné rende l'application inaccessible."],
     ["La Démo globale peut-elle abîmer les données réelles ?", "Non : les écritures sont préfixées et isolées. Le vrai risque est humain — quelqu'un qui confirme une mission en démo croira l'avoir confirmée. Prévenez avant d'activer."],
     ["Dois-je supprimer les anciens comptes ?", "Non — désactivez-les. La suppression rend l'historique plus difficile à lire, et la traçabilité est ce qui protège l'entreprise."],
-    ["Que veut dire « nicht contrôlé (keine données geladen) » ?", "Le contrôle n'a pas pu tourner parce que les données du domaine n'étaient pas chargées dans la session. Ouvrez l'écran concerné puis relancez le diagnostic."],
+    ["Que veut dire « non contrôlé (aucune donnée chargée) » ?", "Le contrôle n'a pas pu tourner parce que les données du domaine n'étaient pas chargées dans la session. Ouvrez l'écran concerné puis relancez le diagnostic."],
   ],
 
   glossar: [
@@ -462,7 +462,7 @@ export default {
     { q: "**modifier les droits d'écriture**", ou: "§ 8 · procédure A3" },
     { q: "**basculer toute la maison en démo**", ou: "§ 8 · procédure A4" },
     { q: "**sauvegarder ou restaurer**", ou: "§ 8 · procédure A5" },
-    { q: "**donner plusieurs rôles** à une personne", ou: "§ 7 · Mein Konto" },
+    { q: "**donner plusieurs rôles** à une personne", ou: "§ 7 · Mon compte" },
     { q: "**retrouver qui a fait quoi**", ou: "§ 7 · historique" },
     { q: "**vérifier après une démonstration**", ou: "§ 7 · Le mode Démo" },
   ],
@@ -472,14 +472,14 @@ export default {
     intro: "Les anomalies techniques sont corrigées, les anomalies métier sont transmises pour décision. Le profil couvre par ailleurs les comptes, les droits et les sauvegardes.",
     bereiche: [
       ["**État du système**", "les contrôles automatiques et les Master-Schalter"],
-      ["**Mein Konto → Team & Rôles**", "inviter, changer un rôle, désactiver"],
+      ["**Mon compte → Team & Rôles**", "inviter, changer un rôle, désactiver"],
       ["**Données de base**", "taux, majorations, droits d'écriture, démo"],
       ["**Historique**", "qui a fait quoi, partout"],
       ["**Stockage**", "l'espace et les fichiers"],
     ],
     morgens: [
       "Ouvrir **État du système** : combien de constats, de quelle famille ?",
-      "Vérifier « keine Demo-Spuren in den Echtdaten ».",
+      "Vérifier « aucune trace de démonstration dans les données réelles ».",
       "Parcourir l'historique sur les comptes et les rôles.",
       "Traiter les demandes d'accès.",
     ],
@@ -502,7 +502,7 @@ export default {
       ["Un profil ne peut plus écrire", "vérifiez la surcharge du domaine, testez en Démo"],
       ["Des données de test dans le réel", "une session travaillait hors démo — supprimez via le détail du constat"],
       ["Un constat métier a été réparé par erreur", "retrouvez l'état d'avant dans l'historique, faites trancher le service"],
-      ["Un contrôle dit « nicht contrôlé »", "ouvrez l'écran concerné, puis relancez le diagnostic"],
+      ["Un contrôle dit « non contrôlé »", "ouvrez l'écran concerné, puis relancez le diagnostic"],
     ],
   },
 };

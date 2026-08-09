@@ -2,14 +2,14 @@ export default {
   id: "verwaltung",
   rolle: "verwaltung",
   ic: "🗂️",
-  titel: "administration",
+  titel: "Administration",
   farbe: "#9A4E6B",
   mission: "Dossiers du personnel, qualifications et échéances, congés, équipements de protection et coûts associés.",
-  intro: "L'administration tient les éléments qui conditionnent le caractère planifiable d'un collaborateur : certificats, formations, examens médicaux, congés. Un document expiré bloque l'affectation par l'direction des opérations et la libération du salaire par la comptabilité paie. Les dossiers médicaux ne sont accessibles qu'à ce profil, et chaque consultation est enregistrée.",
+  intro: "L'administration tient les éléments qui conditionnent le caractère planifiable d'un collaborateur : certificats, formations, examens médicaux, congés. Un document expiré bloque l'affectation par la direction des opérations et la libération du salaire par la comptabilité paie. Les dossiers médicaux ne sont accessibles qu'à ce profil, et chaque consultation est enregistrée.",
 
   darf: [
     "Tenir le dossier administratif de chaque collaborateur : Scheine, examens, contrats.",
-    "Suivre les **Ablaufdaten** et lever ou poser le blocage de planification.",
+    "Suivre les **dates d'expiration** et lever ou poser le blocage de planification.",
     "Organiser les **Formations** et leurs coûts — pendant une formation, la personne n'est pas planifiable.",
     "Gérer les **congés** : droits, décisions, compteurs, report au 30.03.",
     "Saisir les **coûts** : formations, PSA, restauration par chantier, leasing, Kfz-Steuer, assurances, catégories libres.",
@@ -28,17 +28,17 @@ export default {
 
   cockpit: {
     bild: "verwaltung__dokumente",
-    legende: "Écran **Dokumente & Scheine** : blocages en cours et échéances à venir.",
+    legende: "Écran **Documents & attestations** : blocages en cours et échéances à venir.",
     txt: "L'écran présente en premier les personnes bloquées, puis les échéances proches, puis la matrice complète des documents.",
     reperes: [
-      { x: 25, y: 10, titre: "qui ist nicht planbar", txt: "les personnes bloquées, avec le document en cause. Tant que c'est là, l'direction des opérations ne peut pas les affecter." },
+      { x: 25, y: 10, titre: "qui n'est pas planifiable", txt: "les personnes bloquées, avec le document en cause. Tant que c'est là, la direction des opérations ne peut pas les affecter." },
       { x: 25, y: 26, titre: "en cours prochainement ab", txt: "échéances proches : expiré, 15 jours, 25 jours." },
       { x: 25, y: 60, titre: "La matrice", txt: "une ligne par collaborateur, une colonne par type de document. Un clic ouvre son dossier complet." },
     ],
     apres: [
       "Combien de personnes sont bloquées, et depuis quand ?",
       "source échéance tombe dans les 30 jours ?",
-      "Un Urlaubsantrag attend-il une décision ?",
+      "Un demande de congés attend-il une décision ?",
       "Un article de PSA est-il sous le seuil ?",
     ],
   },
@@ -46,24 +46,24 @@ export default {
   navigation: [
     {
       grp: "Personnel", vues: [
-        { label: "Dokumente & Scheine", txt: "les qualifications de chacun, leurs échéances, et le blocage de planification." },
+        { label: "Documents & attestations", txt: "les qualifications de chacun, leurs échéances, et le blocage de planification." },
         { label: "formations", txt: "les formations : thème, personnes, période, statut, coût, paiement. Pendant la formation, la personne n'est pas planifiable." },
         { label: "congés", txt: "le dossier congés de chaque collaborateur : droit, demande, formulaire, décision, report au 30.03." },
-        { label: "Medizin. Unterlagen", txt: "les documents médicaux, article 9 RGPD. Chaque ouverture est enregistrée dans un protocole d'accès." },
-        { label: "données de base", txt: "les données de référence des collaborateur." },
+        { label: "Documents médicaux", txt: "les documents médicaux, article 9 RGPD. Chaque ouverture est enregistrée dans un protocole d'accès." },
+        { label: "données de base", txt: "les données de référence des collaborateurs." },
       ],
     },
     {
       grp: "Coûts et équipement", vues: [
         { label: "coûts", txt: "postes saisis par l'administration : restauration par chantier, PSA, formations, leasing, taxes, assurances." },
-        { label: "PSA & Kleidung", txt: "le stock d'équipement de protection, les seuils, et les commandes." },
+        { label: "EPI & vêtements", txt: "le stock d'équipement de protection, les seuils, et les commandes." },
       ],
     },
     {
       grp: "Demandes et absences", vues: [
         { label: "demandes", txt: "congés et absences à décider." },
         { label: "absences", txt: "qui manque, quand, et pour quelle raison." },
-        { label: "messages", txt: "messages échangés avec les collaborateur." },
+        { label: "messages", txt: "messages échangés avec les collaborateurs." },
       ],
     },
     {
@@ -71,27 +71,27 @@ export default {
         { label: "planning semaine · vue des semaines · bilan semaine · mois", txt: "le plan en lecture — utile pour comprendre l'impact d'un blocage." },
         { label: "logement", txt: "les logements : occupation, loyers, contrats." },
         { label: "boîte chantiers · centre de données", txt: "dossiers de chantier et pièces classées." },
-        { label: "Meine Aufgaben · Mein Konto · Showroom", txt: "tâches, informations personnelles, fil de l'exploitation." },
+        { label: "Mes tâches · Mon compte · Showroom", txt: "tâches, informations personnelles, fil de l'exploitation." },
       ],
     },
   ],
 
   arbeitstag: [
-    { h: "08:00", titre: "Les blocages", txt: "**Dokumente & Scheine** : qui est bloqué, et depuis combien de jours ? Un blocage ancien est un chantier qu'on n'a pas pu servir." },
+    { h: "08:00", titre: "Les blocages", txt: "**Documents & attestations** : qui est bloqué, et depuis combien de jours ? Un blocage ancien est un chantier qu'on n'a pas pu servir." },
     { h: "08:30", titre: "Les échéances à 30 jours", txt: "Relance de la personne, planification de la formation de renouvellement ou prise de rendez-vous médical. Le traitement intervient à ce stade, non à la date d'expiration." },
     { h: "10:00", titre: "Les demandes de congés", txt: "**Demandes** : décidez, en vérifiant le solde dans le dossier de la personne. Un congé accordé la rend indisponible immédiatement." },
     { h: "11:00", titre: "Les formations", txt: "**Formations** : inscrire, suivre le statut, enregistrer le coût, marquer le paiement. Les jours de formation comptent comme UP dans le justificatif." },
     { h: "14:00", titre: "Les coûts", txt: "**Coûts** : restauration par chantier, PSA livrée, leasing, assurance. Ces saisies deviennent la rentabilité chez le statisticien." },
-    { h: "15:00", titre: "L'équipement", txt: "**PSA & Kleidung** : les articles sous le seuil, et les commandes en cours. Une commande livrée entre en statistique." },
-    { h: "16:00", titre: "Les dossiers sensibles", txt: "**Medizin. Unterlagen** : consultation limitée aux besoins d'une décision. Chaque ouverture est inscrite au protocole d'accès avec le nom de l'utilisateur." },
+    { h: "15:00", titre: "L'équipement", txt: "**EPI & vêtements** : les articles sous le seuil, et les commandes en cours. Une commande livrée entre en statistique." },
+    { h: "16:00", titre: "Les dossiers sensibles", txt: "**Documents médicaux** : consultation limitée aux besoins d'une décision. Chaque ouverture est inscrite au protocole d'accès avec le nom de l'utilisateur." },
   ],
 
   bereiche: [
     {
-      id: "dokumente", titel: "Dokumente & Scheine — le cœur de la fonction",
+      id: "dokumente", titel: "Documents & attestations — le cœur de la fonction",
       bild: "verwaltung__dokumente__voll",
       legende: "Matrice complète : collaborateur en lignes, types de documents en colonnes.",
-      sehen: "Trois blocs : **Qui ist nicht planbar** (les blocages en cours et leur cause), **En cours prochainement ab** (les échéances, du plus urgent au plus lointain), et la matrice **tous les Collaborateur × tous les types de documents**.",
+      sehen: "Trois blocs : **Qui n'est pas planifiable** (les blocages en cours et leur cause), **En cours prochainement ab** (les échéances, du plus urgent au plus lointain), et la matrice **tous les Collaborateur × tous les types de documents**.",
       tun: [
         "Ouvrir le dossier d'une personne en cliquant sur sa ligne.",
         "Déposer un document et saisir sa date d'expiration.",
@@ -105,7 +105,7 @@ export default {
         ["🔒", "un document médical : son contenu n'est visible que dans l'écran dédié, avec traçage."],
       ],
       danach: [
-        "Un document expiré rend la personne **non planifiable** : l'direction des opérations reçoit la notification et ne peut plus l'affecter.",
+        "Un document expiré rend la personne **non planifiable** : la direction des opérations reçoit la notification et ne peut plus l'affecter.",
         "La **Lohn-Freigabe est bloquée** tant que le dossier n'est pas refermé : le salaire attend.",
         "L'alerte part à J-30 puis J-7 — c'est là qu'il faut agir, pas le jour J.",
       ],
@@ -136,9 +136,9 @@ export default {
       id: "urlaub", titel: "congés — droits, décisions, report",
       bild: "verwaltung__urlaubverw__voll",
       legende: "Un dossier de congés par collaborateur : demande, formulaire, décision.",
-      sehen: "Le modèle de demande à mettre à disposition, les droits standard par type de contrat, et la liste des collaborateur avec leur dossier.",
+      sehen: "Le modèle de demande à mettre à disposition, les droits standard par type de contrat, et la liste des collaborateurs avec leur dossier.",
       tun: [
-        "**📤 Vorlage hochladen** — déposer le formulaire que les collaborateur téléchargeront.",
+        "**📤 Vorlage hochladen** — déposer le formulaire que les collaborateurs téléchargeront.",
         "Ouvrir le dossier d'une personne : droit, jours pris, reliquat, historique.",
         "Ajuster un droit à la main quand le contrat le justifie.",
         "Décider une demande.",
@@ -149,13 +149,13 @@ export default {
       ],
       danach: [
         "Un congé accordé met à jour le compteur du collaborateur et le rend indisponible à la planification.",
-        "L'direction des opérations voit l'absence dans son écran **Absences**.",
+        "La direction des opérations voit l'absence dans son écran **Absences**.",
         "La comptabilité paie applique les règles de rémunération de l'absence.",
       ],
       att: "L'expiration du report au 30 mars est automatique. L'opération est enregistrée au journal avec sa date et son motif.",
     },
     {
-      id: "medizinisch", titel: "Medizin. Unterlagen — accès tracé",
+      id: "medizinisch", titel: "Documents médicaux — accès tracé",
       bild: "verwaltung__medizinisch",
       legende: "Article 9 RGPD : chaque consultation du contenu est enregistrée.",
       sehen: "Les documents médicaux avec leur type, la personne concernée et la date de validité. En dessous, le **protocole d'accès** : quand, quel document, par qui.",
@@ -167,7 +167,7 @@ export default {
       danach: [
         "Le contenu **n'apparaît nulle part ailleurs** dans l'application.",
         "Le protocole d'accès est consultable et ne s'efface pas.",
-        "La date de validité alimente les échéances de Dokumente & Scheine, sans révéler le contenu.",
+        "La date de validité alimente les échéances de Documents & attestations, sans révéler le contenu.",
       ],
       att: "La consultation d'un document médical est enregistrée avec le nom de l'utilisateur. Elle est réservée aux besoins d'une décision administrative.",
     },
@@ -188,12 +188,12 @@ export default {
       ],
     },
     {
-      id: "psa", titel: "PSA & Kleidung — l'équipement de protection",
+      id: "psa", titel: "EPI & vêtements — l'équipement de protection",
       bild: "verwaltung__psakleidung__voll",
       legende: "Stock, seuils minimum et commandes.",
       sehen: "Les articles sous le seuil minimum en tête, puis le stock complet (article, taille, quantité, minimum), puis les commandes avec leur statut et leur montant.",
       tun: [
-        "**＋ PSA-Artikel** — ajouter un article et son seuil.",
+        "**＋ articles EPI** — ajouter un article et son seuil.",
         "**＋ Commande** — passer une commande.",
         "Marquer une commande comme livrée.",
       ],
@@ -203,7 +203,7 @@ export default {
         ["[chip:vert]GELIEFERT[/chip]", "livré : le coût entre en statistique."],
       ],
       danach: [
-        "Le coût d'une livraison remonte comme **PSA & Kleidung** chez le statisticien.",
+        "Le coût d'une livraison remonte comme **EPI & vêtements** chez le statisticien.",
         "Une rupture de PSA est un arrêt de chantier : la liste de à préparer du collaborateur exige les vêtements haute visibilité et les chaussures S3.",
       ],
     },
@@ -213,15 +213,15 @@ export default {
     {
       num: "V1", titre: "Lever un blocage de planification",
       ziel: "Rendre une personne à nouveau planifiable, et débloquer son salaire.",
-      voraussetzung: "Une ligne dans **Qui ist nicht planbar**.",
+      voraussetzung: "Une ligne dans **Qui n'est pas planifiable**.",
       etapes: [
-        { t: "Ouvrez **Dokumente & Scheine**.", d: "Le bloc du haut nomme la personne et le document en cause.", bild: "verwaltung__dokumente" },
+        { t: "Ouvrez **Documents & attestations**.", d: "Le bloc du haut nomme la personne et le document en cause.", bild: "verwaltung__dokumente" },
         { t: "Contacter la personne ou engager le renouvellement.", d: "Un Schein expiré se renouvelle par une **Formation**, un examen médical par un rendez-vous." },
         { t: "Déposez le nouveau document avec sa date d'expiration.", d: "La date d'expiration conditionne le réarmement de l'alerte." },
         { t: "Vérifiez que le blocage a disparu.", d: "La personne doit sortir de la liste, et la Lohn-Freigabe se rouvrir." },
       ],
       systemreaktion: [
-        "La personne redevient planifiable : l'direction des opérations peut l'affecter.",
+        "La personne redevient planifiable : la direction des opérations peut l'affecter.",
         "La **Lohn-Freigabe** se débloque : la comptabilité paie peut libérer le salaire.",
         "Une nouvelle alerte est armée pour J-30 et J-7 avant la prochaine échéance.",
       ],
@@ -231,12 +231,12 @@ export default {
         ["collaborateur", "il redevient affectable"],
       ],
       wichtig: "Un document saisi sans date d'expiration lève le blocage mais ne réarme aucune alerte : l'échéance suivante ne sera pas signalée.",
-      ergebnis: "La liste « qui ist nicht planbar » perd une ligne, et la matrice affiche le document à jour.",
+      ergebnis: "La liste « qui n'est pas planifiable » perd une ligne, et la matrice affiche le document à jour.",
     },
     {
       num: "V2", titre: "Décider une demande de congés",
       ziel: "Répondre en connaissant le solde réel, et laisser l'app propager la décision.",
-      voraussetzung: "Un Urlaubsantrag en attente.",
+      voraussetzung: "Un demande de congés en attente.",
       etapes: [
         { t: "Ouvrez **Demandes**.", d: "La demande porte les dates et le document joint s'il y en a un." },
         { t: "Vérifiez le solde dans **Congés**.", d: "Droit annuel, jours pris, reliquat — et le report qui expire au 30.03." },
@@ -245,7 +245,7 @@ export default {
       ],
       systemreaktion: [
         "Un congé accordé met à jour le compteur et rend la personne indisponible.",
-        "L'direction des opérations la voit dans **Absences** et l'assistant cesse de la proposer.",
+        "La direction des opérations la voit dans **Absences** et l'assistant cesse de la proposer.",
         "La comptabilité paie applique les règles de rémunération correspondantes.",
       ],
       betroffen: [
@@ -253,7 +253,7 @@ export default {
         ["direction des opérations", "planification, conflits éventuels"],
         ["comptabilité paie", "traitement de l'absence"],
       ],
-      wichtig: "Lorsque la personne est déjà planifiée sur la période, la décision reste fondée sur le droit acquis ; l'direction des opérations doit être informée afin d'organiser un remplacement. L'application signale le conflit.",
+      wichtig: "Lorsque la personne est déjà planifiée sur la période, la décision reste fondée sur le droit acquis ; la direction des opérations doit être informée afin d'organiser un remplacement. L'application signale le conflit.",
       ergebnis: "La demande passe en [chip:vert]GENEHMIGT[/chip], et le compteur du collaborateur est à jour.",
     },
     {
@@ -262,8 +262,8 @@ export default {
       voraussetzung: "Une échéance dans **En cours prochainement ab**.",
       etapes: [
         { t: "Ouvrez **Formations → ＋ Formation**.", d: "Thème, personne(s), période, coût.", bild: "verwaltung__schulungen" },
-        { t: "Prévenez l'direction des opérations.", d: "Pendant la formation, la personne n'est pas planifiable — l'app le refusera, mais mieux vaut qu'elle le sache avant." },
-        { t: "Après la formation, déposez le nouveau Schein.", d: "**Dokumente & Scheine**, avec la nouvelle date d'expiration." },
+        { t: "Prévenez la direction des opérations.", d: "Pendant la formation, la personne n'est pas planifiable — l'app le refusera, mais mieux vaut qu'elle le sache avant." },
+        { t: "Après la formation, déposez le nouveau Schein.", d: "**Documents & attestations**, avec la nouvelle date d'expiration." },
         { t: "Enregistrez le coût et son paiement.", d: "Le coût remonte au statisticien." },
       ],
       systemreaktion: [
@@ -284,7 +284,7 @@ export default {
       voraussetzung: "Une facture, une livraison, une dépense de restauration.",
       etapes: [
         { t: "Ouvrez **Coûts**.", d: "Le bloc **Restauration je Chantier** est en tête, avec un ＋ par chantier.", bild: "verwaltung__kosten" },
-        { t: "Choisissez la bonne nature.", d: "restauration, PSA & Kleidung, formation, Leasing, Steuern & assurance — ou une catégorie libre." },
+        { t: "Choisissez la bonne nature.", d: "restauration, EPI & vêtements, formation, Leasing, Steuern & assurance — ou une catégorie libre." },
         { t: "Rattachez au chantier si c'est direct.", d: "La restauration d'un chantier lui est affectée **directement**, sans partage." },
         { t: "Sinon, laissez global.", d: "Le statisticien décidera de la règle de répartition." },
       ],
@@ -350,17 +350,17 @@ export default {
   notifs: {
     empfangen: [
       ["**Document à J-30 / J-7**", "relancez, ou organisez le renouvellement."],
-      ["**Urlaubsantrag déposé**", "à décider — vérifiez d'abord le solde."],
+      ["**demande de congés déposé**", "à décider — vérifiez d'abord le solde."],
       ["**Vorschuss-Antrag**", "à instruire avec la comptabilité paie."],
       ["**Certificat déposé par un Collaborateur**", "à valider et à dater."],
       ["**PSA sous le seuil**", "une commande s'impose."],
-      ["**Problème d'Logement signalé**", "un logement a un souci : chauffage, clés, place."],
+      ["**Problème de logement signalé**", "un logement a un souci : chauffage, clés, place."],
     ],
     ausgeloest: [
-      ["Un document expire", "l'direction des opérations — la personne devient non planifiable"],
-      ["Renouvellement d'un document", "l'direction des opérations et la comptabilité paie — les verrous tombent"],
-      ["Décision favorable sur un congé", "le collaborateur, l'direction des opérations, la comptabilité paie"],
-      ["Inscription à une formation", "l'direction des opérations — indisponibilité sur la période"],
+      ["Un document expire", "la direction des opérations — la personne devient non planifiable"],
+      ["Renouvellement d'un document", "la direction des opérations et la comptabilité paie — les verrous tombent"],
+      ["Décision favorable sur un congé", "le collaborateur, la direction des opérations, la comptabilité paie"],
+      ["Inscription à une formation", "la direction des opérations — indisponibilité sur la période"],
       ["Saisie d'un coût", "le statisticien"],
     ],
   },
@@ -368,7 +368,7 @@ export default {
   fehler: [
     {
       titre: "« Une personne reste bloquée alors que j'ai déposé le document »",
-      erkennen: "Elle est toujours dans « qui ist nicht planbar ».",
+      erkennen: "Elle est toujours dans « qui n'est pas planifiable ».",
       loesen: "Le document a été déposé **sans date d'expiration**, ou avec une date déjà passée. Ouvrez son dossier et corrigez la date : c'est elle qui pilote le verrou.",
       danach: "Le blocage se lève immédiatement, et une nouvelle alerte est armée pour J-30.",
     },
@@ -400,35 +400,35 @@ export default {
 
   checkliste: {
     morgens: [
-      "**Dokumente & Scheine** : qui est bloqué, depuis quand ?",
+      "**Documents & attestations** : qui est bloqué, depuis quand ?",
       "Les échéances à 30 jours : relancer ou planifier.",
       "**Demandes** : décider les congés en attente.",
-      "**PSA & Kleidung** : un article sous le seuil ?",
+      "**EPI & vêtements** : un article sous le seuil ?",
     ],
     abends: [
       "Saisir les **Coûts** du jour (restauration, PSA livrée, factures).",
       "Mettre à jour les statuts de formation et leur paiement.",
-      "Vérifier les certificats déposés par les collaborateur.",
+      "Vérifier les certificats déposés par les collaborateurs.",
       "Contrôler que chaque document déposé porte bien sa date d'expiration.",
     ],
   },
 
   quickref: [
-    ["Voir qui est bloqué", "Dokumente & Scheine", "en tête de l'écran"],
+    ["Voir qui est bloqué", "Documents & attestations", "en tête de l'écran"],
     ["Lever un blocage", "déposer le document **avec sa date**", "sans date, plus aucune alerte"],
     ["Décider un congé", "demandes + solde dans congés", "vérifiez d'abord le reliquat"],
     ["Inscrire une formation", "formations → ＋", "la personne devient non planifiable"],
     ["Consulter un dossier médical", "🔓 Öffnen (protokolliert)", "l'accès est enregistré"],
     ["Saisir une dépense", "coûts → ＋ élément de coût", "direct sur un chantier si possible"],
-    ["Commander de la PSA", "PSA & Kleidung → ＋ commande", "le coût entre à la livraison"],
-    ["Déposer le formulaire de congés", "congés → 📤 Vorlage hochladen", "les collaborateur le téléchargent"],
+    ["Commander de la PSA", "EPI & vêtements → ＋ commande", "le coût entre à la livraison"],
+    ["Déposer le formulaire de congés", "congés → 📤 Vorlage hochladen", "les collaborateurs le téléchargent"],
   ],
 
   faq: [
     ["Pourquoi un document expiré bloque-t-il vraiment la planification ?", "Parce qu'un Sicherungsposten sans Schein valide sur une voie n'est pas seulement en infraction : il est en danger, et l'entreprise est responsable. Le verrou protège les deux."],
     ["Puis-je débloquer quelqu'un « pour aujourd'hui seulement » ?", "Non. Le seul moyen est de déposer un document valide. Aucune dérogation ponctuelle n'est prévue."],
     ["Le report de congés expire-t-il vraiment tout seul ?", "Oui, au 30 mars, automatiquement et une seule fois. L'opération est inscrite au journal avec sa date."],
-    ["Qui peut voir les documents médicaux ?", "L'administration uniquement, l'accès étant enregistré. Le contenu n'apparaît nulle part ailleurs dans l'application, ni pour la direction, ni pour l'direction des opérations."],
+    ["Qui peut voir les documents médicaux ?", "L'administration uniquement, l'accès étant enregistré. Le contenu n'apparaît nulle part ailleurs dans l'application, ni pour la direction, ni pour la direction des opérations."],
     ["Dois-je saisir les leasings de véhicules ?", "Non. Ils proviennent du parc auto et sont utilisés dans les coûts sans ressaisie."],
     ["Une formation de groupe compte-t-elle pour tout le monde ?", "Oui : saisissez-l'avec « alle ». Chaque participant est indisponible sur la période, et le coût se répartit selon la règle du statisticien."],
   ],
@@ -449,8 +449,8 @@ export default {
     { q: "**organiser une formation** de renouvellement", ou: "§ 8 · procédure V3" },
     { q: "**saisir un coût** qui compte pour un chantier", ou: "§ 8 · procédure V4" },
     { q: "**comprendre un compteur de congés** qui a baissé", ou: "§ 12 · erreurs fréquentes" },
-    { q: "**consulter un dossier médical**", ou: "§ 7 · Medizin. Unterlagen" },
-    { q: "**commander de la PSA**", ou: "§ 7 · PSA & Kleidung" },
+    { q: "**consulter un dossier médical**", ou: "§ 7 · Documents médicaux" },
+    { q: "**commander de la PSA**", ou: "§ 7 · EPI & vêtements" },
     { q: "**débloquer un salaire** en attente", ou: "§ 8 · procédure V1" },
   ],
 
@@ -458,12 +458,12 @@ export default {
     sous: "Un verrou, un compteur, une matrice : l'essentiel de la fonction tient en trois écrans.",
     intro: "L'écran d'accueil présente les blocages en cours et les échéances à venir.",
     bereiche: [
-      ["**Dokumente & Scheine**", "les blocages et les échéances"],
+      ["**Documents & attestations**", "les blocages et les échéances"],
       ["**Formations**", "les formations et leurs coûts"],
       ["**Congés**", "droits, décisions, report au 30.03"],
       ["**Demandes · Absences**", "les demandes et qui manque"],
-      ["**Coûts · PSA & Kleidung**", "les dépenses et l'équipement"],
-      ["**Medizin. Unterlagen**", "accès tracé, article 9 RGPD"],
+      ["**Coûts · EPI & vêtements**", "les dépenses et l'équipement"],
+      ["**Documents médicaux**", "accès tracé, article 9 RGPD"],
     ],
     morgens: [
       "Qui est bloqué, et depuis combien de jours ?",
@@ -475,7 +475,7 @@ export default {
     ende: [
       "Saisir les coûts du jour.",
       "Mettre à jour les formations et leurs paiements.",
-      "Valider les certificats déposés par les collaborateur.",
+      "Valider les certificats déposés par les collaborateurs.",
       "Vérifier que chaque document porte sa date d'expiration.",
     ],
     regeln: [
@@ -490,7 +490,7 @@ export default {
       ["Un compteur de congés a baissé", "report périmé au 30.03 — voir l'historique"],
       ["Un coût compte double", "leasing saisi ici et au parc auto"],
       ["La paie est bloquée", "un dossier est incomplet : refermez-le"],
-      ["Un chantier manque de PSA", "commandez, et prévenez l'direction des opérations"],
+      ["Un chantier manque de PSA", "commandez, et prévenez la direction des opérations"],
     ],
   },
 };

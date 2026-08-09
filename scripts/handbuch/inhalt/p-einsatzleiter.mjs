@@ -2,21 +2,21 @@ export default {
   id: "einsatzleiter",
   rolle: "einsatzleiter",
   ic: "🧭",
-  titel: "direction des opérations",
+  titel: "Direction des opérations",
   farbe: "#2E6B5E",
   mission: "Construction du planning hebdomadaire, suivi des confirmations et constat de réalisation des missions.",
-  intro: "L'direction des opérations constitue le point d'entrée de la chaîne. Chaque nom saisi dans l'tableau des missions déclenche une notification, ouvre un fil de discussion, engage un véhicule, appelle un justificatif de prestation et alimente la base de calcul de la paie. Aucune de ces informations n'est ressaisie ailleurs. Cette notice suit l'ordre des tâches : construction du planning, obtention des confirmations, constat de réalisation, clôture de la semaine.",
+  intro: "La direction des opérations constitue le point d'entrée de la chaîne. Chaque nom saisi dans le tableau des missions déclenche une notification, ouvre un fil de discussion, engage un véhicule, appelle un justificatif de prestation et alimente la base de calcul de la paie. Aucune de ces informations n'est ressaisie ailleurs. Cette notice suit l'ordre des tâches : construction du planning, obtention des confirmations, constat de réalisation, clôture de la semaine.",
 
   darf: [
-    "Construire la semaine : chantiers, jours, horaires, client, A-Nummer, point de rencontre, personne à contacter, adresse.",
-    "Affecter les collaborateur et leurs fonctions, à l'aide de l'assistant indiquant heures déjà effectuées, disponibilité, note et avertissements.",
+    "Construire la semaine : chantiers, jours, horaires, client, numéro A, point de rencontre, personne à contacter, adresse.",
+    "Affecter les collaborateurs et leurs fonctions, à l'aide de l'assistant indiquant heures déjà effectuées, disponibilité, note et avertissements.",
     "Suivre les confirmations manquantes et émettre des relances, individuelles ou groupées.",
     "Valider les retours WhatsApp avant leur prise en compte dans le tableau.",
     "Constater la **Réalisation** après la mission.",
-    "Fixer les statuts : réussi, Problem, critique, mission annulée, annulé.",
+    "Fixer les statuts : réussi, Problème, critique, mission annulée, annulé.",
     "Planifier le matériel par jour de chantier ; la gestion du matériel assure la suite.",
-    "Traiter les Krankmeldungen et les demandes de congés, et enregistrer une absence signalée par téléphone.",
-    "Enregistrer les cas et les prises de position, et statuer sur la Schuldfrage.",
+    "Traiter les arrêts maladie et les demandes de congés, et enregistrer une absence signalée par téléphone.",
+    "Enregistrer les cas et les prises de position, et statuer sur la responsabilité.",
     "Consulter l'ensemble du parc auto en lecture seule.",
     "Suivre les logements et les covoiturages, conjointement avec l'administration et le parc auto.",
   ],
@@ -24,7 +24,7 @@ export default {
     "Traiter les **Acomptes** et les **Entretiens**, qui relèvent de la direction générale.",
     "Modifier le parc auto : l'accès est en lecture seule.",
     "Fixer un montant de carburant, qui relève du gestionnaire carburant.",
-    "Accepter ou refuser un justificatif de prestation, qui relève du LN-Management.",
+    "Accepter ou refuser un justificatif de prestation, qui relève du Gestion des LN.",
     "Valider les heures de bureau ou les fiches de paie, qui relèvent de la comptabilité paie.",
     "Consulter les documents médicaux, accessibles à la seule administration.",
   ],
@@ -32,20 +32,20 @@ export default {
 
   cockpit: {
     bild: "einsatzleiter__cockpit",
-    legende: "Écran **Cockpit** : état de la semaine en cours.",
-    txt: "Le Cockpit présente les éléments nécessitant une décision : taux de confirmation, effectifs du jour, conflits détectés, avancement de la clôture hebdomadaire.",
+    legende: "Écran **Tableau de bord** : état de la semaine en cours.",
+    txt: "Le Tableau de bord présente les éléments nécessitant une décision : taux de confirmation, effectifs du jour, conflits détectés, avancement de la clôture hebdomadaire.",
     reperes: [
-      { x: 20, y: 9, titre: "Date et semaine", txt: "jour courant et KW sur laquelle porte l'écran." },
+      { x: 20, y: 9, titre: "Date et semaine", txt: "jour courant et semaine sur laquelle porte l'écran." },
       { x: 12, y: 20, titre: "Taux de confirmation", txt: "`1/5 confirmé` : proportion de collaborateur ayant répondu." },
       { x: 55, y: 20, titre: "Compteurs", txt: "missions du jour, missions de la semaine, heures nettes, demandes ouverts, messages, non confirmés, chantiers critiques, avertissements." },
-      { x: 30, y: 40, titre: "aujourd'hui im mission", txt: "effectifs du jour : horaire, personne, fonction, chantier, indication de conduite." },
+      { x: 30, y: 40, titre: "aujourd'hui en mission", txt: "effectifs du jour : horaire, personne, fonction, chantier, indication de conduite." },
       { x: 30, y: 60, titre: "alertes & Konflikte", txt: "doubles missions, chantiers critiques, anniversaires." },
-      { x: 30, y: 85, titre: "Wochen-Abschluss", txt: "cinq jalons : plan envoyé, confirmations complètes, LN complets, RE complets, facturé." },
+      { x: 30, y: 85, titre: "Clôture de semaine", txt: "cinq jalons : plan envoyé, confirmations complètes, LN complets, RE complets, facturé." },
     ],
     apres: [
       "Taux de confirmation de la semaine.",
       "Présence d'une ligne [chip:rouge]critique[/chip] dans les avertissements.",
-      "demandes ouverts, en particulier les Krankmeldungen.",
+      "demandes ouverts, en particulier les arrêts maladie.",
       "État des jalons de clôture de la semaine.",
     ],
   },
@@ -53,14 +53,14 @@ export default {
   navigation: [
     {
       grp: "Pilotage", vues: [
-        { label: "Cockpit", txt: "état de la semaine : confirmations, effectifs du jour, conflits, clôture." },
+        { label: "Tableau de bord", txt: "état de la semaine : confirmations, effectifs du jour, conflits, clôture." },
         { label: "mois & statistique", txt: "données mensuelles : missions, heures nettes, masse salariale estimée, fonctions, chantiers, statuts." },
       ],
     },
     {
       grp: "Planification", vues: [
         { label: "planning semaine", txt: "tableau des missions : une case par chantier, sept jours par case." },
-        { label: "vue des semaines", txt: "vue longue : collaborateur × semaines, avec totaux d'heures. Les colonnes ＋ KW ouvrent les semaines suivantes." },
+        { label: "vue des semaines", txt: "vue longue : collaborateur × semaines, avec totaux d'heures. Les colonnes ＋ semaine ouvrent les semaines suivantes." },
         { label: "bilan semaine", txt: "bilan hebdomadaire : heures par fonction, par collaborateur et par jour, chantiers sans LN, doubles missions." },
         { label: "boîte chantiers", txt: "dossier complet d'un chantier : équipe, LN, facture, reçus de carburant, matériel, photos, échanges, événements." },
         { label: "centre de données", txt: "pièces du domaine (photos de chantier, documents) et consultation du reste en lecture." },
@@ -72,9 +72,9 @@ export default {
       grp: "Communication", vues: [
         { label: "WhatsApp", txt: "plan hebdomadaire prêt à l'envoi, par personne, avec adresses, contacts et itinéraires." },
         { label: "confirmations", txt: "confirmations manquantes, relances, validation des retours WhatsApp." },
-        { label: "réalisation", txt: "constat de réalisation, et questions transmises par le LN-Management et la comptabilité paie." },
-        { label: "messages", txt: "messages avec les collaborateur et Schwarzes Brett." },
-        { label: "demandes", txt: "congés et Krankmeldungen (avec certificat), saisie d'absence signalée par téléphone, échange de mission." },
+        { label: "réalisation", txt: "constat de réalisation, et questions transmises par le Gestion des LN et la comptabilité paie." },
+        { label: "messages", txt: "messages avec les collaborateurs et Schwarzes Brett." },
+        { label: "demandes", txt: "congés et arrêts maladie (avec certificat), saisie d'absence signalée par téléphone, échange de mission." },
         { label: "absences", txt: "congés accordés, maladies confirmées, indisponibilités déclarées." },
       ],
     },
@@ -96,23 +96,23 @@ export default {
     {
       grp: "Suivi et compte", vues: [
         { label: "salaire (automatisch)", txt: "consultation du suivi bureau / chantier, sans saisie ni validation." },
-        { label: "Meine Aufgaben", txt: "calendrier de tâches, tâches assignées, propositions du système." },
-        { label: "Mein Konto · Showroom", txt: "informations personnelles et fil d'échange de l'exploitation." },
+        { label: "Mes tâches", txt: "calendrier de tâches, tâches assignées, propositions du système." },
+        { label: "Mon compte · Showroom", txt: "informations personnelles et fil d'échange de l'exploitation." },
       ],
     },
   ],
 
   arbeitstag: [
-    { h: "07:00", titre: "Consultation du Cockpit", txt: "Taux de confirmation, effectifs du jour, avertissements." },
+    { h: "07:00", titre: "Consultation du Tableau de bord", txt: "Taux de confirmation, effectifs du jour, avertissements." },
     { h: "07:15", titre: "Traitement des demandes urgents", txt: "Une arrêt maladie déposée dans la nuit est traitée en premier : consultation du certificat, décision, puis replanification." },
-    { h: "08:00", titre: "Relance des confirmations", txt: "**Confirmations** → « Alle erinnern ». La relance est transmise par notification et prépare le message WhatsApp. Les retours WhatsApp reçus sont validés au même endroit." },
-    { h: "09:00", titre: "Construction de la semaine suivante", txt: "**Planning semaine** sur la KW suivante : cases, horaires, fonctions, affectations. L'assistant affiche pour chaque candidat les heures déjà effectuées, la disponibilité et les avertissements." },
+    { h: "08:00", titre: "Relance des confirmations", txt: "**Confirmations** → « Relancer tous ». La relance est transmise par notification et prépare le message WhatsApp. Les retours WhatsApp reçus sont validés au même endroit." },
+    { h: "09:00", titre: "Construction de la semaine suivante", txt: "**Planning semaine** sur la semaine suivante : cases, horaires, fonctions, affectations. L'assistant affiche pour chaque candidat les heures déjà effectuées, la disponibilité et les avertissements." },
     { h: "10:30", titre: "Vérification des ressources", txt: "**Véhicules** (disponibilité, contrôle technique), **Covoiturage** (propositions), **Logement** (places disponibles et vacance payée)." },
     { h: "11:30", titre: "Planification du matériel", txt: "Saisie du matériel par jour dans la case de chantier. Cette saisie déclenche le traitement par la gestion du matériel." },
-    { h: "14:00", titre: "Envoi du plan", txt: "**WhatsApp** → « Plan an alle senden ». Chaque personne reçoit sa semaine avec adresses, contacts, itinéraires et véhicule." },
+    { h: "14:00", titre: "Envoi du plan", txt: "**WhatsApp** → « Envoyer le plan à tout le monde ». Chaque personne reçoit sa semaine avec adresses, contacts, itinéraires et véhicule." },
     { h: "16:00", titre: "Constat de réalisation", txt: "**Réalisation** : traitement des missions terminées. Un bouton permet de confirmer l'ensemble, les exceptions étant saisies individuellement." },
-    { h: "17:00", titre: "Réponses aux questions", txt: "Les **Clarifications** du LN-Management et de la comptabilité paie figurent sur le même écran, notamment le caractère rémunéré ou non d'une mission annulée." },
-    { h: "Vendredi", titre: "Clôture de la semaine", txt: "**Cockpit → Wochen-Abschluss** : plan envoyé, confirmations complètes, LN complets, RE complets, facturé." },
+    { h: "17:00", titre: "Réponses aux questions", txt: "Les **Clarifications** du Gestion des LN et de la comptabilité paie figurent sur le même écran, notamment le caractère rémunéré ou non d'une mission annulée." },
+    { h: "Vendredi", titre: "Clôture de la semaine", txt: "**Tableau de bord → Clôture de semaine** : plan envoyé, confirmations complètes, LN complets, RE complets, facturé." },
   ],
 
   bereiche: [
@@ -120,15 +120,15 @@ export default {
       id: "plan", titel: "planning semaine",
       bild: "einsatzleiter__plan__voll",
       legende: "tableau des missions : une colonne par jour, une case par chantier.",
-      sehen: "Partie supérieure : sélecteur de semaine, outils (copie de semaine → +7 jours, impression, PDF, Excel), taux de confirmation, et synthèse économique (heures planifiées, coût salarial estimé, factures de la semaine, solde). Partie inférieure : les sept jours ; dans chaque jour, une case par chantier avec horaire, client, A-Nummer, équipe et fonctions, et les trois indicateurs **LN · RE · LO**.",
+      sehen: "Partie supérieure : sélecteur de semaine, outils (copie de semaine → +7 jours, impression, PDF, Excel), taux de confirmation, et synthèse économique (heures planifiées, coût salarial estimé, factures de la semaine, solde). Partie inférieure : les sept jours ; dans chaque jour, une case par chantier avec horaire, client, numéro A, équipe et fonctions, et les trois indicateurs **LN · RE · LO**.",
       tun: [
-        "**+ Mission** : créer un chantier et saisir horaire, client, A-Nummer, point de rencontre, personne à contacter et adresse.",
+        "**+ Mission** : créer un chantier et saisir horaire, client, numéro A, point de rencontre, personne à contacter et adresse.",
         "Saisir un nom dans une case : le collaborateur est notifié.",
         "Choisir la fonction (100 SI, 150 SA, 300 SAS, 325 BÜP…), qui détermine le taux horaire et, pour 150 SA, la responsabilité du LN.",
         "Indiquer le conducteur (🚗) ; cette colonne est exploitée par le gestionnaire carburant.",
-        "Fixer le statut du chantier : réussi, Problem, critique, annulé, mission annulée.",
+        "Fixer le statut du chantier : réussi, Problème, critique, annulé, mission annulée.",
         "Étendre un chantier sur plusieurs jours (`⇥ MO–MI · DURCHGEHEND`).",
-        "Copier la semaine précédente (**Semaine kopieren → +7 jours**).",
+        "Copier la semaine précédente (**Copier la semaine → +7 jours**).",
         "Saisir le matériel du jour dans la case de chantier.",
         "Exporter : PDF de la semaine, Excel, impression.",
       ],
@@ -155,9 +155,9 @@ export default {
       id: "unbest", titel: "confirmations",
       bild: "einsatzleiter__unbest__voll",
       legende: "Trois blocs : confirmations manquantes, retours WhatsApp, cas de planification.",
-      sehen: "**Qui hat nicht confirmé** liste les personnes concernées, le nombre de missions en attente et le niveau de relance atteint. **Retours WhatsApp** contient les réponses saisies depuis WhatsApp, en attente de validation. **Cas de planification** conserve les conflits enregistrés.",
+      sehen: "**Qui n'a pas confirmé** liste les personnes concernées, le nombre de missions en attente et le niveau de relance atteint. **Retours WhatsApp** contient les réponses saisies depuis WhatsApp, en attente de validation. **Cas de planification** conserve les conflits enregistrés.",
       tun: [
-        "**⏰ Alle erinnern** : relancer l'ensemble des personnes concernées.",
+        "**⏰ Relancer tous** : relancer l'ensemble des personnes concernées.",
         "**WhatsApp** : ouvrir la conversation avec le message pré-rempli.",
         "**💬 Retour erfassen** : saisir une réponse reçue par un autre canal.",
         "**✓ Valider & übernehmen** : appliquer la réponse WhatsApp.",
@@ -165,7 +165,7 @@ export default {
       ],
       status: [
         ["**Niveau 1 / 2 / 3**", "niveau de relance atteint. Au niveau 3, le chef d'équipe est saisi."],
-        ["[chip:bleu]Plan noch nicht gesendet[/chip]", "le plan n'a pas encore été transmis à cette personne."],
+        ["[chip:bleu]Plan pas encore envoyé[/chip]", "le plan n'a pas encore été transmis à cette personne."],
         ["[chip:ambre]empfangen vor 1 h[/chip]", "retour WhatsApp en attente de validation."],
       ],
       danach: [
@@ -179,15 +179,15 @@ export default {
       id: "wa", titel: "WhatsApp",
       bild: "einsatzleiter__wa__voll",
       legende: "Message pré-rédigé, par personne, avec toutes les informations de départ.",
-      sehen: "Pour chaque collaborateur, le texte complet de sa semaine : chantiers, horaires, client, A-Nummer, adresse, point de rencontre, lien d'itinéraire, personne à contacter, collègues et véhicule. En haut, les compteurs d'envois et de confirmations.",
+      sehen: "Pour chaque collaborateur, le texte complet de sa semaine : chantiers, horaires, client, numéro A, adresse, point de rencontre, lien d'itinéraire, personne à contacter, collègues et véhicule. En haut, les compteurs d'envois et de confirmations.",
       tun: [
-        "**📨 Plan an alle senden** : envoi à l'ensemble des personnes planifiées.",
-        "**⏰ Non confirmées erinnern** : envoi limité aux confirmations manquantes.",
+        "**📨 Envoyer le plan à tout le monde** : envoi à l'ensemble des personnes planifiées.",
+        "**⏰ Relancer les non confirmées** : envoi limité aux confirmations manquantes.",
         "**Copier** / **WhatsApp** : envoi individuel.",
-        "**Alle Texte kopieren** : copie de l'ensemble des messages.",
+        "**Copier tous les textes** : copie de l'ensemble des messages.",
       ],
       danach: [
-        "Le jalon « Plan gesendet » de la clôture hebdomadaire est validé.",
+        "Le jalon « Plan envoyé » de la clôture hebdomadaire est validé.",
         "Le message se termine par une invitation à confirmer dans l'application : le message informe, la confirmation est enregistrée dans l'application.",
       ],
     },
@@ -195,12 +195,12 @@ export default {
       id: "durchfuehrung", titel: "réalisation",
       bild: "einsatzleiter__durchfuehrung__voll",
       legende: "Constat postérieur à la mission, distinct de la confirmation préalable.",
-      sehen: "Trois blocs : **Clarifications du LN-Management** (questions relatives à un chantier), **Clarifications de la Comptabilité paie** (par exemple caractère rémunéré d'une mission annulée), et liste des **Missions terminées** avec deux boutons de constat.",
+      sehen: "Trois blocs : **Clarifications du Gestion des LN** (questions relatives à un chantier), **Clarifications de la Comptabilité paie** (par exemple caractère rémunéré d'une mission annulée), et liste des **Missions terminées** avec deux boutons de constat.",
       tun: [
-        "**✓ Réalisé** ou **✗ Nicht réalisé** sur chaque mission terminée.",
-        "**✓ Alle offenen als réalisé confirmer**, puis saisie des exceptions.",
-        "**💬 Répondre** aux questions du LN-Management et de la comptabilité paie.",
-        "Filtrer sur **Nur offene** ou **Alle**.",
+        "**✓ Réalisé** ou **✗ Non réalisé** sur chaque mission terminée.",
+        "**✓ Confirmer toutes les missions ouvertes comme réalisées**, puis saisie des exceptions.",
+        "**💬 Répondre** aux questions du Gestion des LN et de la comptabilité paie.",
+        "Filtrer sur **Uniquement les ouvertes** ou **Toutes**.",
       ],
       status: [
         ["[chip:gris]NOCH NICHT CONFIRMÉ[/chip]", "aucun constat : la mission n'entre ni dans les heures ni dans la paie."],
@@ -208,7 +208,7 @@ export default {
         ["[chip:rouge]NICHT RÉALISÉ[/chip]", "la mission est retirée des heures, de la paie, du carburant et des statistiques."],
       ],
       danach: [
-        "Un constat `nicht réalisé` est notifié au collaborateur et pris en compte une seule fois dans sa note de fiabilité.",
+        "Un constat `non réalisé` est notifié au collaborateur et pris en compte une seule fois dans sa note de fiabilité.",
         "L'annulation du constat rétablit l'état antérieur.",
         "Les réponses aux clarifications sont transmises au service demandeur.",
       ],
@@ -217,11 +217,11 @@ export default {
     {
       id: "antr", titel: "demandes",
       bild: "einsatzleiter__antr__voll",
-      legende: "Accès limité aux congés, Krankmeldungen et échange de mission.",
+      legende: "Accès limité aux congés, arrêts maladie et échange de mission.",
       sehen: "En haut, la saisie d'une absence signalée par téléphone. En dessous, les demandes classées par état : offen, in contrôle, genehmigt, abgelehnt, storniert. Chaque arrêt maladie comporte son certificat téléchargeable. En bas, les demandes de **Échange de mission**.",
       tun: [
-        "**☎ Abwesenheit erfassen** : enregistrer une absence signalée par téléphone.",
-        "**📎 AU-Bescheinigung herunterladen** : consulter le certificat avant décision.",
+        "**☎ absence erfassen** : enregistrer une absence signalée par téléphone.",
+        "**📎 Télécharger l’attestation d’arrêt de travail** : consulter le certificat avant décision.",
         "**Confirmer** / **Refuser** : statuer, avec motif.",
         "**→ in Contrôle** : signaler la prise en charge.",
         "Traiter les demandes d'échange de mission.",
@@ -235,7 +235,7 @@ export default {
       danach: [
         "Une arrêt maladie confirmée prend effet immédiatement : la personne est marquée absente à la planification.",
         "Un congé accordé met à jour le compteur du collaborateur et le rend indisponible.",
-        "Les personnes absentes ne figurent plus dans les propositions de l'assistant de planification ; le Cockpit signale toute affectation en conflit.",
+        "Les personnes absentes ne figurent plus dans les propositions de l'assistant de planification ; le Tableau de bord signale toute affectation en conflit.",
       ],
       att: "Les acomptes et les entretiens ne figurent pas dans cet écran : ils relèvent de la direction générale.",
     },
@@ -243,13 +243,13 @@ export default {
       id: "abwesenheiten", titel: "absences",
       bild: "einsatzleiter__abwesenheiten",
       legende: "Congés accordés, maladies confirmées et indisponibilités déclarées.",
-      sehen: "« aujourd'hui abwesend » en tête, puis trois listes : **Congés (genehmigt)**, **Malade (confirmé)**, **Nicht disponible (selbst gemeldet)**. Chaque ligne indique la source de l'information.",
+      sehen: "« aujourd'hui abwesend » en tête, puis trois listes : **Congés (approuvés)**, **Malade (confirmé)**, **Non disponible (déclaré par la personne)**. Chaque ligne indique la source de l'information.",
       tun: [
         "Filtrer sur les absences en cours et à venir.",
         "Consulter avant la construction d'une semaine.",
       ],
       danach: [
-        "Les absences figurant ici sont déjà prises en compte : exclusion des propositions, signalement à l'affectation, avertissement au Cockpit.",
+        "Les absences figurant ici sont déjà prises en compte : exclusion des propositions, signalement à l'affectation, avertissement au Tableau de bord.",
         "La paie applique les règles définies dans les conditions selon le type d'absence.",
       ],
     },
@@ -257,10 +257,10 @@ export default {
       id: "notation", titel: "Notation & Stellungnahme",
       bild: "einsatzleiter__notation__voll",
       legende: "La mention d'une personne dans un incident est distincte de la décision de responsabilité.",
-      sehen: "Les **Prises de position** ouvertes, avec l'incident, le chantier et les personnes citées. Pour chaque personne : l'état de la Schuldfrage et, le cas échéant, le nombre de points. En dessous, la **Vue des notes** : note objective et note globale, avec le détail des composantes.",
+      sehen: "Les **Prises de position** ouvertes, avec l'incident, le chantier et les personnes citées. Pour chaque personne : l'état de la responsabilité et, le cas échéant, le nombre de points. En dessous, la **Vue des notes** : note objective et note globale, avec le détail des composantes.",
       tun: [
         "**＋ Saisir** : enregistrer un incident et désigner les personnes concernées.",
-        "**⚖ Schuldfrage entscheiden** : statuer, personne par personne.",
+        "**⚖ Trancher la responsabilité** : statuer, personne par personne.",
         "**↺ Décision reprendre** : revenir sur une décision.",
         "**⚙ Règles de notation** : paramétrer le barème.",
       ],
@@ -282,13 +282,13 @@ export default {
       legende: "Dossier complet d'un chantier.",
       sehen: "Sélecteur de chantier, équipe avec fonctions, tableau jour par jour avec les indicateurs LN et RE et leur auteur, factures rattachées, reçus de carburant et consommation, matériel, photos, échanges du chantier, événements.",
       tun: [
-        "Consulter l'A-Nummer, la période et le client.",
+        "Consulter le numéro A, la période et le client.",
         "Identifier l'auteur et la date de rattachement de chaque LN.",
         "Ouvrir les pièces jointes.",
         "Contacter un membre de l'équipe.",
       ],
       danach: [
-        "Ce dossier est consulté par le LN-Management, le statisticien et la direction générale. Les éléments absents ici le sont également pour ces services.",
+        "Ce dossier est consulté par le Gestion des LN, le statisticien et la direction générale. Les éléments absents ici le sont également pour ces services.",
         "Les échanges relatifs au chantier y sont rattachés.",
       ],
     },
@@ -303,14 +303,14 @@ export default {
         "Vérifier la répartition des heures entre les personnes.",
       ],
       danach: [
-        "Le bilan alimente la clôture hebdomadaire du Cockpit et les données mensuelles.",
+        "Le bilan alimente la clôture hebdomadaire du Tableau de bord et les données mensuelles.",
       ],
     },
     {
       id: "quartal", titel: "vue des semaines",
       bild: "einsatzleiter__quartal",
       legende: "collaborateur × semaines, avec totaux d'heures.",
-      sehen: "Une ligne par collaborateur, une colonne par semaine, les heures dans les cellules, le total à droite. Les colonnes **＋ KW** ouvrent les semaines suivantes.",
+      sehen: "Une ligne par collaborateur, une colonne par semaine, les heures dans les cellules, le total à droite. Les colonnes **＋ semaine** ouvrent les semaines suivantes.",
       tun: [
         "Consulter la charge sur plusieurs semaines avant de planifier.",
         "Ouvrir une semaine à venir.",
@@ -330,7 +330,7 @@ export default {
         "Consulter le journal des mouvements.",
       ],
       danach: [
-        "Le matériel planifié dans la case de chantier apparaît avec la source `Plan (Mosaik)` et déclenche le traitement par la gestion du matériel.",
+        "Le matériel planifié dans la case de chantier apparaît avec la source `Planning (mosaïque)` et déclenche le traitement par la gestion du matériel.",
       ],
     },
     {
@@ -351,7 +351,7 @@ export default {
       id: "fahrgemeinschaft", titel: "covoiturage",
       bild: "einsatzleiter__fahrgemeinschaft",
       legende: "Propositions calculées, validation manuelle avec motif.",
-      sehen: "Cinq onglets : suggestions, trajets, Nicht optimiert, problèmes, statistique. Les propositions sont regroupées par chantier et accompagnées de leur justification.",
+      sehen: "Cinq onglets : suggestions, trajets, Non optimisé, problèmes, statistique. Les propositions sont regroupées par chantier et accompagnées de leur justification.",
       tun: [
         "**🔄 Analyse aktualisieren** : relancer la détection.",
         "Confirmer ou refuser une proposition, avec motif.",
@@ -375,10 +375,10 @@ export default {
       status: [
         ["[chip:vert]DISPONIBLE[/chip]", "véhicule utilisable."],
         ["[chip:ambre]WERKSTATT[/chip]", "véhicule immobilisé."],
-        ["[chip:rouge]contrôle technique IN 21 TAGEN[/chip]", "orange en deçà de 60 jours, rouge en deçà de 30 jours ou après expiration."],
+        ["[chip:rouge]contrôle technique DANS 21 JOURS[/chip]", "orange en deçà de 60 jours, rouge en deçà de 30 jours ou après expiration."],
       ],
       danach: [
-        "L'indication du véhicule utilisé dans l'tableau des missions constitue la seule écriture possible depuis ce profil.",
+        "L'indication du véhicule utilisé dans le tableau des missions constitue la seule écriture possible depuis ce profil.",
       ],
     },
   ],
@@ -387,11 +387,11 @@ export default {
     {
       num: "E1", titre: "Planifier une mission",
       ziel: "Créer un chantier sur un jour et y affecter l'équipe adaptée.",
-      voraussetzung: "Semaine ouverte dans le planning semaine, A-Nummer du client, adresse du chantier.",
+      voraussetzung: "Semaine ouverte dans le planning semaine, numéro A du client, adresse du chantier.",
       etapes: [
-        { t: "Ouvrir **Planning semaine** sur la semaine concernée.", d: "Sélecteur `KW…` ou flèches ‹ ›." },
-        { t: "Sur le jour concerné, **+ Mission**.", d: "Saisir le nom du chantier, l'horaire, le client, l'A-Nummer, le point de rencontre, l'personne à contacter et l'adresse. L'adresse sert de base au calcul kilométrique.", bild: "einsatzleiter__plan" },
-        { t: "Affecter les collaborateur.", d: "L'assistant présente les candidats avec leurs heures effectuées, leur disponibilité, leur note et les avertissements (Sakra manquant, temps de travail, certificat arrivant à échéance)." },
+        { t: "Ouvrir **Planning semaine** sur la semaine concernée.", d: "Sélecteur `semaine…` ou flèches ‹ ›." },
+        { t: "Sur le jour concerné, **+ Mission**.", d: "Saisir le nom du chantier, l'horaire, le client, le numéro A, le point de rencontre, la personne à contacter et l'adresse. L'adresse sert de base au calcul kilométrique.", bild: "einsatzleiter__plan" },
+        { t: "Affecter les collaborateurs.", d: "L'assistant présente les candidats avec leurs heures effectuées, leur disponibilité, leur note et les avertissements (Sakra manquant, temps de travail, certificat arrivant à échéance)." },
         { t: "Choisir la fonction de chaque personne.", d: "Elle détermine le taux horaire. La fonction **150 SA** désigne le Sakra, responsable du justificatif de prestation." },
         { t: "Indiquer le conducteur (🚗) et le véhicule.", d: "Vérifier au préalable la disponibilité et l'échéance du contrôle technique dans véhicules." },
         { t: "Saisir le matériel du jour dans la case de chantier.", d: "La saisie s'effectue par jour, la gestion du matériel travaillant à cette maille." },
@@ -399,29 +399,29 @@ export default {
       systemreaktion: [
         "Chaque collaborateur affecté reçoit une notification avec le détail de la mission.",
         "Le fil de discussion du chantier est ouvert.",
-        "Les besoins de covoiturage et d'logement sont recherchés.",
+        "Les besoins de covoiturage et de logement sont recherchés.",
         "La gestion du matériel est informée du matériel planifié.",
         "Le LN est marqué `angefordert` lorsqu'un Sakra est désigné.",
       ],
       betroffen: [
         ["collaborateur", "notification, semaine, fil de chantier"],
-        ["carburant", "exploitation de la colonne « mit voiture »"],
+        ["carburant", "exploitation de la colonne « en voiture »"],
         ["parc auto", "reconstitution des trajets, engagement du véhicule"],
         ["matériel", "mosaïque matériel du jour"],
         ["logement, covoiturage", "détection des besoins à partir des adresses"],
-        ["LN-Management", "ajout du chantier à la file des LN attendus"],
+        ["Gestion des LN", "ajout du chantier à la file des LN attendus"],
       ],
       wichtig: "Un refus d'affectation correspond généralement à un document exigence expiré. Le message le précise ; la levée s'effectue auprès de l'administration.",
-      ergebnis: "Le case comporte horaire, client, A-Nummer, équipe avec fonctions et matériel. Les noms sont en rouge tant qu'aucune réponse n'est enregistrée.",
+      ergebnis: "Le case comporte horaire, client, numéro A, équipe avec fonctions et matériel. Les noms sont en rouge tant qu'aucune réponse n'est enregistrée.",
     },
     {
       num: "E2", titre: "Obtenir les confirmations",
       ziel: "Atteindre un taux de confirmation complet avant le début de la semaine.",
       voraussetzung: "Semaine planifiée et transmise.",
       etapes: [
-        { t: "**WhatsApp** → **📨 Plan an alle senden**.", d: "Chaque personne reçoit sa semaine. Le jalon « Plan gesendet » est validé.", bild: "einsatzleiter__wa" },
+        { t: "**WhatsApp** → **📨 Envoyer le plan à tout le monde**.", d: "Chaque personne reçoit sa semaine. Le jalon « Plan envoyé » est validé.", bild: "einsatzleiter__wa" },
         { t: "Le lendemain, ouvrir **Confirmations**.", d: "La liste des confirmations manquantes indique les personnes concernées et le niveau de relance.", bild: "einsatzleiter__unbest" },
-        { t: "**⏰ Alle erinnern**.", d: "Une relance groupée est transmise et le message WhatsApp est préparé." },
+        { t: "**⏰ Relancer tous**.", d: "Une relance groupée est transmise et le message WhatsApp est préparé." },
         { t: "Valider les retours WhatsApp.", d: "Après lecture, **✓ Valider & übernehmen**, ou **✕ Rejeter** en cas de doute ou de contradiction." },
       ],
       systemreaktion: [
@@ -432,10 +432,10 @@ export default {
       betroffen: [
         ["collaborateur", "affichage de la mission comme confirmée"],
         ["salaire", "les heures deviennent une base de calcul"],
-        ["Cockpit", "taux de confirmation et clôture hebdomadaire"],
+        ["Tableau de bord", "taux de confirmation et clôture hebdomadaire"],
       ],
       wichtig: "La dernière décision enregistrée prévaut. Une confirmation transmise par WhatsApp puis un refus saisi dans l'application aboutissent à un refus.",
-      ergebnis: "Le Cockpit affiche un taux de 100 % et le jalon « Alle confirmé » est validé.",
+      ergebnis: "Le Tableau de bord affiche un taux de 100 % et le jalon « Tous confirmés » est validé.",
     },
     {
       num: "E3", titre: "Organiser un remplacement",
@@ -459,7 +459,7 @@ export default {
         ["covoiturage, logement", "recalcul si la personne absente y figurait"],
       ],
       wichtig: "La confirmation de l'arrêt précède la replanification : tant que la demande est en état `offen`, l'assistant continue de proposer la personne.",
-      ergebnis: "Le case du jour porte le nom du remplaçant, la personne en arrêt figure dans absences, et le Cockpit ne signale plus de conflit.",
+      ergebnis: "Le case du jour porte le nom du remplaçant, la personne en arrêt figure dans absences, et le Tableau de bord ne signale plus de conflit.",
     },
     {
       num: "E4", titre: "Constater la réalisation des missions",
@@ -467,13 +467,13 @@ export default {
       voraussetzung: "missions terminées, au plus tard la veille.",
       etapes: [
         { t: "Ouvrir **Réalisation**.", d: "Les missions terminées sont en état `NOCH NICHT CONFIRMÉ`.", bild: "einsatzleiter__durchfuehrung" },
-        { t: "**✓ Alle offenen als réalisé confirmer**.", d: "Traitement du cas courant." },
-        { t: "Saisir les exceptions.", d: "**✗ Nicht réalisé** sur les missions non réalisées." },
-        { t: "Répondre aux clarifications.", d: "Questions du LN-Management ou de la comptabilité paie : caractère rémunéré d'une mission annulée, effectif non concordant." },
+        { t: "**✓ Confirmer toutes les missions ouvertes comme réalisées**.", d: "Traitement du cas courant." },
+        { t: "Saisir les exceptions.", d: "**✗ Non réalisé** sur les missions non réalisées." },
+        { t: "Répondre aux clarifications.", d: "Questions du Gestion des LN ou de la comptabilité paie : caractère rémunéré d'une mission annulée, effectif non concordant." },
       ],
       systemreaktion: [
         "Les missions constatées deviennent payables.",
-        "Un constat `nicht réalisé` retire la mission des heures, de la paie, du carburant et des statistiques.",
+        "Un constat `non réalisé` retire la mission des heures, de la paie, du carburant et des statistiques.",
         "Le collaborateur est notifié ; sa note de fiabilité en tient compte une seule fois.",
       ],
       betroffen: [
@@ -489,10 +489,10 @@ export default {
       ziel: "Enregistrer un incident, recueillir les prises de position et statuer sur la responsabilité.",
       voraussetzung: "Signalement d'un collaborateur, réclamation client ou constat sur place.",
       etapes: [
-        { t: "Fixer le statut de la mission.", d: "**Problem** ou **Critique** dans le planning semaine. Les collaborateur planifiés en sont informés." },
+        { t: "Fixer le statut de la mission.", d: "**Problème** ou **Critique** dans le planning semaine. Les collaborateur planifiés en sont informés." },
         { t: "Ouvrir **Notation & Stellungnahme** → **＋ Saisir**.", d: "Décrire l'incident, le chantier, et désigner les personnes concernées.", bild: "einsatzleiter__notation" },
         { t: "Attendre les prises de position.", d: "Chaque personne citée est notifiée et peut transmettre sa version. La mention n'affecte pas la note." },
-        { t: "**⚖ Schuldfrage entscheiden**, personne par personne.", d: "La décision est prise séparément pour chacune, avec le nombre de points prévu au barème." },
+        { t: "**⚖ Trancher la responsabilité**, personne par personne.", d: "La décision est prise séparément pour chacune, avec le nombre de points prévu au barème." },
       ],
       systemreaktion: [
         "L'incident est rattaché au dossier du chantier et au journal.",
@@ -504,7 +504,7 @@ export default {
         ["chef d'équipe, direction générale", "consultation du dossier"],
         ["Planification", "signalement lors d'une nouvelle planification du chantier"],
       ],
-      wichtig: "Une décision de Schuldfrage est réversible (↺). La décision intervient après réception de la prise de position.",
+      wichtig: "Une décision de responsabilité est réversible (↺). La décision intervient après réception de la prise de position.",
       ergebnis: "La Stellungnahme est marquée **✓ Terminé**, chaque personne citée porte un statut, et la vue des notes est à jour.",
     },
     {
@@ -512,17 +512,17 @@ export default {
       ziel: "Valider les cinq jalons de clôture hebdomadaire.",
       voraussetzung: "Semaine terminée.",
       etapes: [
-        { t: "**Cockpit** → bloc **Wochen-Abschluss**.", d: "Cinq jalons : Plan gesendet, Alle confirmé, LN komplett, RE komplett, Abgerechnet. Les quatre premiers sont vérifiés automatiquement.", bild: "einsatzleiter__cockpit" },
+        { t: "**Tableau de bord** → bloc **Clôture de semaine**.", d: "Cinq jalons : Plan envoyé, Tous confirmés, LN complets, RE complets, Facturé. Les quatre premiers sont vérifiés automatiquement.", bild: "einsatzleiter__cockpit" },
         { t: "**Bilan semaine** : contrôler les éléments manquants.", d: "Chantiers sans LN, doubles missions, répartition des heures." },
-        { t: "Réclamer les éléments manquants.", d: "Un LN manquant est réclamé au Sakra ; le LN-Management dispose de la file complète. Une facture manquante figure dans le boîte chantiers." },
-        { t: "Valider le jalon « Abgerechnet ».", d: "Seul jalon manuel : il atteste que la facturation a été effectuée." },
+        { t: "Réclamer les éléments manquants.", d: "Un LN manquant est réclamé au Sakra ; le Gestion des LN dispose de la file complète. Une facture manquante figure dans le boîte chantiers." },
+        { t: "Valider le jalon « Facturé ».", d: "Seul jalon manuel : il atteste que la facturation a été effectuée." },
       ],
       systemreaktion: [
         "Les quatre premiers jalons sont validés automatiquement dès que la condition est remplie.",
         "Le bilan alimente les données mensuelles et la statistique.",
       ],
       betroffen: [
-        ["LN-Management", "chantiers sans LN de la semaine"],
+        ["Gestion des LN", "chantiers sans LN de la semaine"],
         ["salaire", "base de calcul mensuelle"],
         ["statisticien", "coûts et recettes du chantier"],
       ],
@@ -532,7 +532,7 @@ export default {
 
   hintergrund: [
     {
-      titre: "Saisie d'un nom dans l'tableau des missions",
+      titre: "Saisie d'un nom dans le tableau des missions",
       txt: "Une affectation met en mouvement six modules.",
       chaine: [
         { t: "Nom saisi" }, { t: "collaborateur", s: "notification" }, { t: "Chat", s: "ouverture" },
@@ -570,10 +570,10 @@ export default {
       ],
     },
     {
-      titre: "Constat « nicht réalisé »",
+      titre: "Constat « non réalisé »",
       txt: "Le constat retire la mission du circuit économique.",
       chaine: [
-        { t: "Nicht réalisé" }, { t: "Heures", s: "retirées" }, { t: "salaire", s: "non payé" },
+        { t: "Non réalisé" }, { t: "Heures", s: "retirées" }, { t: "salaire", s: "non payé" },
         { t: "carburant", s: "sans objet" }, { t: "statistique", s: "recalcul" }, { t: "Note", s: "prise en compte unique" },
       ],
       geprueft: ["notification du collaborateur", "prise en compte unique dans la note", "rétablissement complet en cas d'annulation du constat"],
@@ -585,7 +585,7 @@ export default {
     ["**Carburant**", "désignation du conducteur ; le gestionnaire traite les demandes, fixe les montants et rattache les justificatifs."],
     ["**Parc auto**", "consultation du parc avant planification et indication du véhicule utilisé."],
     ["**Gestion du matériel**", "planification du matériel par jour ; la sortie, le suivi et la validation des retours relèvent du service."],
-    ["**LN-Management**", "questions transmises sur l'écran réalisation, réponses de l'direction des opérations."],
+    ["**Gestion des LN**", "questions transmises sur l'écran réalisation, réponses de la direction des opérations."],
     ["**Comptabilité paie**", "arbitrage des cas ambigus ; les constats de réalisation constituent la base de calcul."],
     ["**Administration**", "documents et congés. Un document expiré bloque la planification."],
     ["**Chef d'équipe, Direction générale**", "consultation des cas, des escalades et du journal ; assignation de tâches."],
@@ -594,9 +594,9 @@ export default {
 
   voisins: [
     { ic: "👷", titre: "collaborateur", txt: "vue du profil planifié", href: "mitarbeiter.html" },
-    { ic: "⛽", titre: "carburant", txt: "traitement de la colonne « mit voiture »", href: "kraftstoff.html" },
+    { ic: "⛽", titre: "carburant", txt: "traitement de la colonne « en voiture »", href: "kraftstoff.html" },
     { ic: "🚐", titre: "parc auto", txt: "parc consulté avant planification", href: "fuhrpark.html" },
-    { ic: "✅", titre: "LN-Management", txt: "origine des clarifications", href: "lnb.html" },
+    { ic: "✅", titre: "Gestion des LN", txt: "origine des clarifications", href: "lnb.html" },
     { ic: "📦", titre: "gestion du matériel", txt: "suite du traitement du matériel", href: "material.html" },
     { ic: "🗂️", titre: "administration", txt: "levée des blocages de planification", href: "verwaltung.html" },
   ],
@@ -610,16 +610,16 @@ export default {
       ["Document exigence expiré", "la personne n'est plus planifiable ; l'administration doit intervenir."],
       ["Conflit entre absence et affectation", "une personne est planifiée un jour déclaré indisponible."],
       ["Problème signalé sur un chantier", "signalement d'un collaborateur, avec chantier et jour renseignés."],
-      ["clarification du LN-Management ou de la comptabilité paie", "question en attente sur l'écran réalisation."],
-      ["Stellungnahme reçue", "la Schuldfrage peut être tranchée."],
+      ["clarification du Gestion des LN ou de la comptabilité paie", "question en attente sur l'écran réalisation."],
+      ["Stellungnahme reçue", "la responsabilité peut être tranchée."],
       ["Tâche assignée", "par le chef d'équipe ou la direction générale."],
     ],
     ausgeloest: [
       ["Saisie d'un nom dans le plan", "le collaborateur concerné"],
       ["Modification de l'horaire d'une mission confirmée", "le collaborateur ; la confirmation est annulée"],
-      ["Passage en annulé ou annulation", "les collaborateur planifiés"],
+      ["Passage en annulé ou annulation", "les collaborateurs planifiés"],
       ["Planification de matériel", "la gestion du matériel"],
-      ["Constat « nicht réalisé »", "le collaborateur concerné"],
+      ["Constat « non réalisé »", "le collaborateur concerné"],
       ["Relance des confirmations", "les personnes en attente"],
       ["Enregistrement d'un Fall", "administrateur, direction générale, chef d'équipe"],
     ],
@@ -635,7 +635,7 @@ export default {
     {
       titre: "Confirmations annulées après modification",
       erkennen: "Plusieurs noms repassent en rouge après une modification d'horaire ou de lieu.",
-      loesen: "Comportement attendu : la confirmation porte sur un horaire et un lieu déterminés. Relancer le groupe depuis **Confirmations → Alle erinnern**.",
+      loesen: "Comportement attendu : la confirmation porte sur un horaire et un lieu déterminés. Relancer le groupe depuis **Confirmations → Relancer tous**.",
       danach: "Chaque personne confirme sur le nouvel horaire et les heures sont recalculées.",
     },
     {
@@ -647,7 +647,7 @@ export default {
     {
       titre: "Écart entre heures planifiées et heures comptées",
       erkennen: "La bilan semaine affiche un total inférieur au planning.",
-      loesen: "Trois causes, dans cet ordre : missions non confirmées, missions terminées sans constat de réalisation, missions annulé ou annulation non rémunéré. Le Cockpit et l'écran réalisation permettent d'identifier les deux premières.",
+      loesen: "Trois causes, dans cet ordre : missions non confirmées, missions terminées sans constat de réalisation, missions annulé ou annulation non rémunéré. Le Tableau de bord et l'écran réalisation permettent d'identifier les deux premières.",
       danach: "Après enregistrement des constats, le total correspond aux missions réalisées.",
     },
     {
@@ -658,15 +658,15 @@ export default {
     },
     {
       titre: "Note dégradée sans décision de responsabilité",
-      erkennen: "La note d'une personne citée dans un incident a diminué alors que la Schuldfrage est ouverte.",
-      loesen: "Une Schuldfrage en état [chip:ambre]offen[/chip] n'affecte pas la note. La variation provient d'un autre critère objectif (confirmations, ponctualité, délais LN, reçus de carburant), dont le détail figure sous la note. Une décision prise par erreur s'annule par **↺**.",
+      erkennen: "La note d'une personne citée dans un incident a diminué alors que la responsabilité est ouverte.",
+      loesen: "Une responsabilité en état [chip:ambre]offen[/chip] n'affecte pas la note. La variation provient d'un autre critère objectif (confirmations, ponctualité, délais LN, reçus de carburant), dont le détail figure sous la note. Une décision prise par erreur s'annule par **↺**.",
       danach: "La note est recalculée et le journal conserve les deux opérations.",
     },
   ],
 
   checkliste: {
     morgens: [
-      "**Cockpit** : taux de confirmation, avertissements, chantiers critiques.",
+      "**Tableau de bord** : taux de confirmation, avertissements, chantiers critiques.",
       "**Demandes** : arrêt maladie déposée depuis la veille.",
       "**Confirmations** : relances et validation des retours WhatsApp.",
       "**Absences** : absences du jour.",
@@ -676,7 +676,7 @@ export default {
     ],
     abends: [
       "**Réalisation** : constat des missions terminées.",
-      "Réponses aux **Clarifications** du LN-Management et de la comptabilité paie.",
+      "Réponses aux **Clarifications** du Gestion des LN et de la comptabilité paie.",
       "Enregistrement des incidents du jour.",
       "Vérification des temps réels hors tolérance (±15 min).",
       "Contrôle de la semaine suivante.",
@@ -687,25 +687,25 @@ export default {
     ["Créer une mission", "planning semaine → + mission", "l'adresse conditionne le calcul kilométrique"],
     ["Affecter une personne", "planning semaine → case → nom", "l'assistant affiche heures et avertissements"],
     ["Désigner le Sakra", "fonction **150 SA**", "responsable du justificatif de prestation"],
-    ["Envoyer le plan", "WhatsApp → Plan an alle senden", "message pré-rempli avec itinéraires et contacts"],
-    ["Relancer", "confirmations → ⏰ Alle erinnern", "relances par niveaux"],
+    ["Envoyer le plan", "WhatsApp → Envoyer le plan à tout le monde", "message pré-rempli avec itinéraires et contacts"],
+    ["Relancer", "confirmations → ⏰ Relancer tous", "relances par niveaux"],
     ["Valider un retour WhatsApp", "confirmations → ✓ valider", "après lecture"],
     ["Constater la réalisation", "réalisation", "confirmation globale puis exceptions"],
     ["Annuler une mission", "planning semaine → statut annulé", "effets décrits au § 9"],
     ["Traiter une maladie", "demandes → certificat → confirmer", "puis replanification"],
-    ["Saisir une absence téléphonée", "demandes → ☎ Abwesenheit erfassen", "effet immédiat pour une maladie"],
+    ["Saisir une absence téléphonée", "demandes → ☎ absence erfassen", "effet immédiat pour une maladie"],
     ["Enregistrer un incident", "Notation → ＋ saisir", "la mention n'affecte pas la note"],
-    ["Copier une semaine", "planning semaine → semaine kopieren → +7", "puis ajustement"],
+    ["Copier une semaine", "planning semaine → copier la semaine → +7", "puis ajustement"],
     ["Vérifier un véhicule", "véhicules", "état et contrôle technique, en lecture seule"],
-    ["Clôturer la semaine", "Cockpit → Wochen-Abschluss", "quatre jalons automatiques, un manuel"],
+    ["Clôturer la semaine", "Tableau de bord → Clôture de semaine", "quatre jalons automatiques, un manuel"],
   ],
 
   faq: [
     ["Pourquoi les retours WhatsApp doivent-ils être validés ?", "Un message de messagerie n'est pas une décision vérifiée : il peut être ancien, ambigu, ou contredit par une réponse plus récente saisie dans l'application. La validation permet de vérifier l'absence de conflit entre les deux canaux."],
     ["Pourquoi une confirmation est-elle annulée après un décalage d'horaire ?", "La confirmation enregistre l'horaire et le lieu sur lesquels elle porte. Une modification peut rendre la mission incompatible avec les contraintes du collaborateur."],
     ["source est la différence entre confirmation et réalisation ?", "La confirmation est une réponse préalable ; la réalisation est un constat postérieur. Les deux sont nécessaires au paiement des heures."],
-    ["L'direction des opérations peut-elle fixer un montant de carburant ?", "Non. Elle désigne le conducteur ; le montant relève du gestionnaire carburant."],
-    ["Un constat « nicht réalisé » est-il réversible ?", "Oui. L'annulation rétablit les heures, la paie, le carburant et les statistiques. Le journal conserve les deux opérations."],
+    ["La direction des opérations peut-elle fixer un montant de carburant ?", "Non. Elle désigne le conducteur ; le montant relève du gestionnaire carburant."],
+    ["Un constat « non réalisé » est-il réversible ?", "Oui. L'annulation rétablit les heures, la paie, le carburant et les statistiques. Le journal conserve les deux opérations."],
     ["Qui a accès aux cas enregistrés ?", "L'administrateur, la direction générale et le chef d'équipe. Le collaborateur concerné reçoit uniquement la demande de prise de position."],
     ["Pourquoi le parc auto est-il consultable sans droit de modification ?", "La disponibilité des véhicules, les échéances contrôle technique et la validité des permis conditionnent la planification. La modification relève du service parc auto."],
     ["Une Stellungnahme ouverte bloque-t-elle la planification ?", "Non. Un rappel est affiché lors de la replanification du chantier concerné."],
@@ -718,8 +718,8 @@ export default {
     ["**Planungs-Fall**", "conflit enregistré entre deux sources d'information."],
     ["**Clarification**", "question adressée par un autre service sur un cas précis."],
     ["**Stellungnahme**", "prise de position demandée à un collaborateur après un incident."],
-    ["**Schuldfrage**", "décision de responsabilité, prise individuellement et réversible."],
-    ["**Wochen-Abschluss**", "cinq jalons de clôture hebdomadaire."],
+    ["**responsabilité**", "décision de responsabilité, prise individuellement et réversible."],
+    ["**Clôture de semaine**", "cinq jalons de clôture hebdomadaire."],
     ["**Leerstand**", "logement payé et inoccupé."],
   ],
 
@@ -735,14 +735,14 @@ export default {
     { q: "Localiser du matériel", ou: "§ 7 · matériel QR" },
     { q: "Vérifier un véhicule", ou: "§ 7 · parc auto" },
     { q: "Héberger une équipe", ou: "§ 7 · logement" },
-    { q: "Statuer sur une Schuldfrage", ou: "§ 7 · Notation" },
+    { q: "Statuer sur une responsabilité", ou: "§ 7 · Notation" },
     { q: "Consulter la charge sur plusieurs semaines", ou: "§ 7 · vue des semaines" },
   ],
 
   quickstart: {
     intro: "Trois opérations structurent la fonction : **planifier**, **obtenir les confirmations**, **constater la réalisation**.",
     bereiche: [
-      ["**Cockpit**", "état de la semaine et éléments nécessitant une décision"],
+      ["**Tableau de bord**", "état de la semaine et éléments nécessitant une décision"],
       ["**Planning semaine**", "construction de la semaine, affectations, statuts"],
       ["**Confirmations**", "confirmations manquantes, relances, retours WhatsApp"],
       ["**Réalisation**", "constat de réalisation et réponses aux clarifications"],
@@ -750,7 +750,7 @@ export default {
       ["**Véhicules · Logement**", "ressources à vérifier avant planification"],
     ],
     morgens: [
-      "Cockpit : taux de confirmation et avertissements.",
+      "Tableau de bord : taux de confirmation et avertissements.",
       "Traiter en priorité toute arrêt maladie déposée.",
       "Relancer les confirmations manquantes et valider les retours WhatsApp.",
       "Vérifier les absences du jour.",
@@ -777,7 +777,7 @@ export default {
       ["Divergence plan / WhatsApp", "valider le retour ; la décision la plus récente prévaut"],
       ["Écart d'heures", "non confirmées, non constatées, ou annulé"],
       ["Véhicule indisponible", "véhicules : état et contrôle technique ; sinon covoiturage"],
-      ["LN manquant à la clôture", "la bilan semaine les liste ; le LN-Management effectue la relance"],
+      ["LN manquant à la clôture", "la bilan semaine les liste ; le Gestion des LN effectue la relance"],
     ],
   },
 };

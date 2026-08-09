@@ -2,9 +2,9 @@ export default {
   id: "statistiker",
   rolle: "statistiker",
   ic: "📊",
-  titel: "statisticien",
+  titel: "Statisticien",
   farbe: "#7A4E2E",
-  mission: "Contrôl'économique des chantiers : collecte et affectation des coûts, comparaison aux recettes, analyse des écarts, préparation et suivi des décisions.",
+  mission: "Contrôle économique des chantiers : collecte et affectation des coûts, comparaison aux recettes, analyse des écarts, préparation et suivi des décisions.",
   intro: "Le module répond à quatre questions : quels coûts un chantier génère réellement, lesquels sont affectables directement ou doivent être répartis, quelle est sa rentabilité actuelle, et quelles décisions permettent de la rétablir. La présente notice décrit la méthode appliquée dans l'application.",
 
   darf: [
@@ -18,7 +18,7 @@ export default {
   ],
   darfNicht: [
     "Modifier les données sources : un salaire, un reçu de carburant, un loyer appartiennent à leur service.",
-    "Planifier, affecter, ou décider à la place de l'direction des opérations.",
+    "Planifier, affecter, ou décider à la place de la direction des opérations.",
     "Supprimer un coût : un coût réel n'est pas supprimé, il est reclassé.",
     "Considérer une simulation comme une décision — le simulateur ne touche jamais les données réelles.",
   ],
@@ -57,7 +57,7 @@ export default {
         { label: "Projekte & compléments", txt: "les projets, leur budget, leur prévu/réalisé — et les avenants qui peuvent sauver un chantier." },
         { label: "planning semaine · vue des semaines · bilan semaine · mois", txt: "d'où viennent les heures et les missions." },
         { label: "boîte chantiers · centre de données", txt: "le dossier d'un chantier, et les pièces justificatives." },
-        { label: "Meine Aufgaben · Mein Konto · Showroom", txt: "tâches, informations personnelles, fil de l'exploitation." },
+        { label: "Mes tâches · Mon compte · Showroom", txt: "tâches, informations personnelles, fil de l'exploitation." },
       ],
     },
   ],
@@ -107,13 +107,13 @@ export default {
         "Valider ou refuser une proposition d'affectation.",
       ],
       status: [
-        ["🎯 **Direkt auf EINE Chantier**", "le coût appartient clairement à un chantier (reçu de carburant d'une mission, matériel acheté pour un seul chantier)."],
+        ["🎯 **Directement sur UN chantier**", "le coût appartient clairement à un chantier (reçu de carburant d'une mission, matériel acheté pour un seul chantier)."],
         ["⚖ **Pauschal nach Einsatztagen**", "réparti au prorata des jours de chantier."],
         ["📊 **Pauschal nach Umsatz**", "réparti au prorata du chiffre d'affaires."],
         ["🔢 **Pauschal nach Missions**", "réparti au prorata du nombre de missions."],
         ["🟰 **Pauschal uniformément**", "réparti à parts égales."],
         ["[chip:bleu]automatique vorgeschlagen[/chip]", "proposition automatique ; aucun élément n'entre dans le résultat définitif avant validation."],
-        ["[chip:rouge]Nicht zugeordnet[/chip]", "sans affectation fiable : reste visible en permanence, ne disparaît jamais."],
+        ["[chip:rouge]Non affecté[/chip]", "sans affectation fiable : reste visible en permanence, ne disparaît jamais."],
       ],
       danach: [
         "Les coûts de véhicules et leurs assurances vont sur **tous** les chantiers : le parc roule pour tout le monde.",
@@ -150,8 +150,8 @@ export default {
         "Transformer une cause en décision.",
       ],
       status: [
-        ["💡 **Kein Recette zugeordnet**", "le chantier n'a aucune recette : souvent une facture non rattachée, pas une vraie perte."],
-        ["💡 **Supplément forfaitaire macht X % der Coûts aus**", "la répartition forfaitaire pèse trop : des Besondere trajets devraient être affectées directement."],
+        ["💡 **Aucune recette affectée**", "le chantier n'a aucune recette : souvent une facture non rattachée, pas une vraie perte."],
+        ["💡 **Le supplément forfaitaire représente X % des coûts**", "la répartition forfaitaire pèse trop : des trajets particuliers devraient être affectées directement."],
         ["**Le plus élevé Éléments de coût**", "le poste qui explique le plus gros du déficit."],
       ],
       danach: [
@@ -180,7 +180,7 @@ export default {
     {
       num: "S1", titre: "Vider la file des coûts non affectés",
       ziel: "Qu'aucun euro ne reste sans chantier — ni sans règle de répartition.",
-      voraussetzung: "Des positions en `nicht zugeordnet` dans affectation des coûts.",
+      voraussetzung: "Des positions en `non affecté` dans affectation des coûts.",
       etapes: [
         { t: "Ouvrez **Affectation des coûts**.", d: "L'inventaire montre, par nature, le nombre de positions et le montant total.", bild: "statistiker__statzuord" },
         { t: "Réglez d'abord la **règle générale** de chaque nature.", d: "Les coûts de véhicules vont sur tous les chantiers ; le matériel va sur le chantier où il part. Une bonne règle générale supprime des dizaines de décisions individuelles." },
@@ -198,14 +198,14 @@ export default {
         ["Le service source", "il voit son coût atterrir quelque part"],
       ],
       wichtig: "Une proposition d'affectation erronée est plus difficile à détecter qu'une absence d'affectation. La validation suppose une vérification.",
-      ergebnis: "Le montant « nicht zugeordnet » est proche de zéro, et chaque nature de coût porte une règle explicite.",
+      ergebnis: "Le montant « non affecté » est proche de zéro, et chaque nature de coût porte une règle explicite.",
     },
     {
       num: "S2", titre: "Analyser un chantier rouge",
       ziel: "Passer d'un chiffre négatif à une liste de causes chiffrées.",
       voraussetzung: "Un chantier en [chip:rouge]rouge[/chip].",
       etapes: [
-        { t: "Vérifiez d'abord les **recettes**.", d: "« Kein recette zugeordnet » signifie souvent qu'une facture n'est pas rattachée — pas que le chantier perd. Voyez avec le LN-Management.", bild: "statistiker__defizit" },
+        { t: "Vérifiez d'abord les **recettes**.", d: "« Aucune recette affectée » signifie souvent qu'une facture n'est pas rattachée — pas que le chantier perd. Voyez avec le Gestion des LN.", bild: "statistiker__defizit" },
         { t: "Regardez la **qualité des données**.", d: "Un chantier à 50 % de complétude ne peut pas être analysé sérieusement. Notez ce qui manque et réclamez-le." },
         { t: "Ouvrez la **structure des coûts**.", d: "prévu / réalisé / Pauschalisiert / Noch offen / prévision / écart, par catégorie. L'écart, pas le total, désigne le coupable." },
         { t: "Écrivez les causes, séparées.", d: "Cause principale, cause secondaire, ponctuel, structurel. Chiffrez chacune." },
@@ -215,7 +215,7 @@ export default {
         "La prévision de fin de chantier est recalculée à chaque nouveau coût.",
       ],
       betroffen: [
-        ["LN-Management", "les recettes non sécurisées"],
+        ["Gestion des LN", "les recettes non sécurisées"],
         ["direction des opérations", "les heures supplémentaires et l'organisation"],
         ["parc auto · carburant · logement", "les postes trop lourds"],
       ],
@@ -227,7 +227,7 @@ export default {
       ziel: "Transformer une cause en action, avec un responsable, un délai et une économie attendue.",
       voraussetzung: "Une analyse de causes terminée.",
       etapes: [
-        { t: "Ouvrez le **Entscheidungscenter** du chantier.", d: "Il n'existe que pour les chantiers orange et rouges." },
+        { t: "Ouvrez le **Centre de décision** du chantier.", d: "Il n'existe que pour les chantiers orange et rouges." },
         { t: "Créez une décision par cause.", d: "Problème, coût actuel, économie ou recette attendue, **profil responsable**, action, délai, niveau de confiance, modules touchés." },
         { t: "Simuler avant décision.", d: "Le simulateur calcule les nouveaux coûts, la nouvelle marge, le nouveau statut. **Il ne modifie jamais les données réelles.**" },
         { t: "Soumettez à la direction si l'arbitrage la dépasse.", d: "La restitution d'un véhicule ou le regroupement de logements relèvent d'une proposition chiffrée, non d'une décision du profil." },
@@ -251,7 +251,7 @@ export default {
       etapes: [
         { t: "Ouvrez le suivi des décisions du chantier.", d: "Chaque décision porte son économie prévue et son économie obtenue." },
         { t: "Comparez.", d: "Exemple : réduire de 4 à 2 véhicules, prévu 1 150 €/mois, obtenu 820 € après 30 jours." },
-        { t: "Classez le résultat.", d: "**Wirkung confirmé** ou **ohne Wirkung**. Les deux sont utiles — la seconde encore plus." },
+        { t: "Classez le résultat.", d: "**effet confirmé** ou **sans effet**. Les deux sont utiles — la seconde encore plus." },
         { t: "Recalculez le statut du chantier.", d: "Le vert obtenu est-il durable, ou la prévision replonge-t-elle ?" },
       ],
       systemreaktion: [
@@ -284,7 +284,7 @@ export default {
       ],
     },
     {
-      titre: "Rattachement d'une facture par le LN-Management",
+      titre: "Rattachement d'une facture par le Gestion des LN",
       txt: "La recette est prise en compte automatiquement et peut modifier le statut du chantier.",
       chaine: [
         { t: "LN accepté" }, { t: "facture rattachée" }, { t: "recettes", s: "facturables" },
@@ -296,7 +296,7 @@ export default {
       titre: "Sortie d'une mission du circuit",
       txt: "Une annulation ou un constat de non-réalisation retire les coûts correspondants.",
       chaine: [
-        { t: "annulé / nicht réalisé" }, { t: "Heures", s: "retirées" }, { t: "salaire", s: "0" },
+        { t: "annulé / non réalisé" }, { t: "Heures", s: "retirées" }, { t: "salaire", s: "0" },
         { t: "carburant", s: "sans objet" }, { t: "Rentabilité", s: "recalculée" },
       ],
       geprueft: ["qu'une mission annulée ne porte plus de coût opérationnel actif", "que les coûts déjà engagés restent visibles, reclassés"],
@@ -305,17 +305,17 @@ export default {
 
   zusammen: [
     ["**Comptabilité paie**", "elle sécurise le plus gros poste. Un salaire provisoire rend une rentabilité provisoire."],
-    ["**Carburant**", "ses affectations et ses Besondere trajets décident de la part directe et de la part forfaitaire."],
+    ["**Carburant**", "ses affectations et ses trajets particuliers décident de la part directe et de la part forfaitaire."],
     ["**Parc auto**", "ses coûts véhicules et ses kilomètres alimentent la répartition véhicule."],
     ["**Administration**", "formations, PSA, restauration, leasing, assurances : saisie par l'administration, affectation par le statisticien."],
     ["**Gestion du matériel**", "le matériel consommé ou perdu est un coût ; le matériel déplacé ne l'est pas."],
-    ["**LN-Management**", "sécurise les recettes. Un LN manquant équivaut à une recette inexistante."],
+    ["**Gestion des LN**", "sécurise les recettes. Un LN manquant équivaut à une recette inexistante."],
     ["**Chef de projet**", "budget, prévu/réalisé et avenants — souvent la seule façon de ramener un chantier au vert."],
     ["**Direction générale**", "elle tranche, valide, et surveille le retour au vert."],
   ],
 
   voisins: [
-    { ic: "✅", titre: "LN-Management", txt: "sécurisation des recettes", href: "lnb.html" },
+    { ic: "✅", titre: "Gestion des LN", txt: "sécurisation des recettes", href: "lnb.html" },
     { ic: "💶", titre: "comptabilité paie", txt: "poste de coût le plus important", href: "lohn.html" },
     { ic: "⛽", titre: "carburant", txt: "direct ou forfaitaire, c'est lui qui décide", href: "kraftstoff.html" },
     { ic: "📁", titre: "chef de projet", txt: "les avenants qui changent la marge", href: "projektmanager.html" },
@@ -339,14 +339,14 @@ export default {
   fehler: [
     {
       titre: "« Un chantier est rouge alors qu'il s'est bien passé »",
-      erkennen: "Déficit important, et l'alerte dit « Kein recette zugeordnet ».",
-      loesen: "Ce n'est pas une perte, c'est une **recette non rattachée**. Voyez avec le LN-Management : la facture existe probablement, mais elle n'est affectée à aucun chantier.",
+      erkennen: "Déficit important, et l'alerte dit « Aucune recette affectée ».",
+      loesen: "Ce n'est pas une perte, c'est une **recette non rattachée**. Voyez avec le Gestion des LN : la facture existe probablement, mais elle n'est affectée à aucun chantier.",
       danach: "Une fois la facture rattachée, le chantier retrouve sa vraie couleur — parfois vert d'un coup.",
     },
     {
       titre: "« La répartition forfaitaire écrase tout »",
       erkennen: "Sur un chantier, la supplément forfaitaire représente 40 % ou plus des coûts.",
-      loesen: "Trop de coûts ne sont pas affectés directement — souvent des **Besondere Trajets** côté carburant. Demandez au gestionnaire des rattacher, ou changez la règle de la nature concernée dans **Affectation des coûts**.",
+      loesen: "Trop de coûts ne sont pas affectés directement — souvent des **trajets particuliers** côté carburant. Demandez au gestionnaire des rattacher, ou changez la règle de la nature concernée dans **Affectation des coûts**.",
       danach: "La part directe augmente, et la comparaison entre chantiers redevient honnête.",
     },
     {
@@ -364,7 +364,7 @@ export default {
     {
       titre: "« Mes simulations ne changent rien »",
       erkennen: "Après une simulation, les chiffres réels sont inchangés.",
-      loesen: "Le simulateur ne modifie pas les données réelles. Pour agir, créez une décision dans l'Entscheidungscenter.",
+      loesen: "Le simulateur ne modifie pas les données réelles. Pour agir, créez une décision dans le Centre de décision.",
       danach: "La décision, elle, produit une tâche chez un responsable et un effet mesurable.",
     },
   ],
@@ -390,7 +390,7 @@ export default {
     ["Saisir un coût propre", "modèle de coûts", "catégories libres autorisées"],
     ["Comprendre une perte", "analyse des déficits", "vérifiez d'abord les recettes non rattachées"],
     ["Tester une idée", "Simulation", "ne touche jamais les données réelles"],
-    ["Créer une décision", "Entscheidungscenter", "responsable + délai obligatoires"],
+    ["Créer une décision", "Centre de décision", "responsable + délai obligatoires"],
     ["Mesurer un effet", "suivi des décisions", "prévu vs obtenu"],
     ["Juger la fiabilité", "qualité des données", "vert + 50 % = provisoire"],
   ],
@@ -408,11 +408,11 @@ export default {
   glossar: [
     ["**Marge sur coûts directs**", "la marge sur coûts directs."],
     ["**Prévision**", "la prévision de résultat en fin de chantier."],
-    ["**Pauschalisierung**", "la répartition d'un coût commun sur plusieurs chantiers, selon une règle."],
+    ["**forfaitisation**", "la répartition d'un coût commun sur plusieurs chantiers, selon une règle."],
     ["**Supplément forfaitaire**", "la part de coûts qui arrive par répartition et non en direct."],
     ["**Qualité des données**", "le pourcentage de complétude des données d'un chantier."],
-    ["**Entscheidungscenter**", "le centre de décision d'un chantier orange ou rouge."],
-    ["**Wirkung confirmé**", "la décision a produit l'effet attendu, mesuré."],
+    ["**Centre de décision**", "le centre de décision d'un chantier orange ou rouge."],
+    ["**effet confirmé**", "la décision a produit l'effet attendu, mesuré."],
     ["**Leerstand**", "un logement payé mais inoccupé — un coût sans contrepartie."],
   ],
 
@@ -435,7 +435,7 @@ export default {
       ["**Affectation des coûts**", "comment chaque nature de coût agit"],
       ["**Modèle de coûts**", "coûts propres et catégories libres"],
       ["**Analyse des déficits**", "les pertes, du plus lourd au plus léger"],
-      ["**Entscheidungscenter**", "les décisions, leur responsable, leur effet"],
+      ["**Centre de décision**", "les décisions, leur responsable, leur effet"],
       ["**Simulation**", "tester sans rien écrire"],
     ],
     morgens: [
@@ -459,7 +459,7 @@ export default {
       "**Une décision sans responsable ni délai n'est pas une décision.**",
     ],
     wenn: [
-      ["Un chantier est rouge sans raison", "cherchez une facture non rattachée (LN-Management)"],
+      ["Un chantier est rouge sans raison", "cherchez une facture non rattachée (Gestion des LN)"],
       ["La supplément forfaitaire écrase tout", "trop de coûts non affectés directement — voyez le carburant"],
       ["Un coût apparaît deux fois", "double saisie dans deux modules — corrigez à la source"],
       ["Un vert semble trop beau", "regardez la qualité des données"],

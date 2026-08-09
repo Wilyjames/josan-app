@@ -11,11 +11,44 @@ export const META = {
   commit: "72236d7",
   stand: "août 2026",
   standLang: "8 août 2026",
+  standDe: "August 2026",
+  standLangDe: "8. August 2026",
 };
 
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+
+// ============================================================
+//  Libellés du gabarit. Une notice allemande ne peut pas porter des
+//  intitulés français : ce dictionnaire est la seule chose à compléter
+//  pour ouvrir une édition dans une autre langue.
+// ============================================================
+export const LIB = {
+  fr: {
+    lang: "fr",
+    couvNotice: "Notice", couvApp: "Application", couvMaj: "Mise à jour", couvRef: "Référence",
+    navToutes: "Toutes les notices", navGenerale: "Notice générale",
+    piedNotice: "Notice", piedApp: "Application",
+    procObjectif: "Objectif", procPrerequis: "Pré-requis",
+    procAuto: "Ce que l'app fait toute seule", procModules: "Modules touchés",
+    procModule: "Module", procBouge: "Ce qui bouge",
+    procImportant: "Important", procResultat: "Résultat — comment savoir que c'est fait",
+  },
+  de: {
+    lang: "de",
+    couvNotice: "Handbuch", couvApp: "Anwendung", couvMaj: "Stand", couvRef: "Referenz",
+    navToutes: "Alle Handbücher", navGenerale: "Allgemeines Handbuch",
+    piedNotice: "Handbuch", piedApp: "Anwendung",
+    procObjectif: "Ziel", procPrerequis: "Voraussetzung",
+    procAuto: "Was die App von allein tut", procModules: "Betroffene Bereiche",
+    procModule: "Bereich", procBouge: "Was sich ändert",
+    procImportant: "Wichtig", procResultat: "Ergebnis — woran man erkennt, dass es erledigt ist",
+  },
+};
+let L = LIB.fr;
+/** Choisit la langue des libellés du gabarit, avant de construire une notice. */
+export function setLangue(code) { L = LIB[code] || LIB.fr; }
 
 const esc = (s) => String(s == null ? "" : s)
   .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -126,7 +159,7 @@ export function tableau(entetes, lignes) {
 <tbody>${lignes.map((l) => `<tr>${l.map((c) => `<td>${t(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
 }
 
-/** Chaîne de conséquences : Schicht storniert → Bestätigung → Kraftstoff … */
+/** Chaîne de conséquences : mission annulée → confirmation → carburant … */
 export function chaine(noeuds) {
   return `<div class="chaine">${noeuds.map((n, i) =>
     `${i ? '<div class="fl">→</div>' : ""}<div class="n${i ? "" : " dep"}"><span>${esc(n.t)}${n.s ? `<small>${esc(n.s)}</small>` : ""}</span></div>`
@@ -141,14 +174,14 @@ export function proc(x) {
   <header><span class="num">${esc(x.num)}</span><b>${esc(x.titre)}</b></header>
   <div class="proc-corps">
     <div class="proc-meta">
-      <div><span>Objectif</span>${t(x.ziel)}</div>
-      <div><span>Pré-requis</span>${t(x.voraussetzung)}</div>
+      <div><span>${L.procObjectif}</span>${t(x.ziel)}</div>
+      <div><span>${L.procPrerequis}</span>${t(x.voraussetzung)}</div>
     </div>
     <ol class="etapes">${et}</ol>
-    ${x.systemreaktion ? bq("Ce que l'app fait toute seule", pts(x.systemreaktion)) : ""}
-    ${x.betroffen && x.betroffen.length ? `<h4>Modules touchés</h4>${tableau(["Module", "Ce qui bouge"], x.betroffen)}` : ""}
-    ${x.wichtig ? att("Important", p(x.wichtig)) : ""}
-    ${x.ergebnis ? ok("Résultat — comment savoir que c'est fait", p(x.ergebnis)) : ""}
+    ${x.systemreaktion ? bq(L.procAuto, pts(x.systemreaktion)) : ""}
+    ${x.betroffen && x.betroffen.length ? `<h4>${L.procModules}</h4>${tableau([L.procModule, L.procBouge], x.betroffen)}` : ""}
+    ${x.wichtig ? att(L.procImportant, p(x.wichtig)) : ""}
+    ${x.ergebnis ? ok(L.procResultat, p(x.ergebnis)) : ""}
   </div>
 </article>`;
 }
@@ -189,10 +222,10 @@ export function cover(x) {
   ${x.claim ? `<p class="claim">${esc(x.claim)}</p>` : ""}
   <p class="sous">${esc(x.sous)}</p>
   <div class="cover-meta">
-    <div><span>Notice</span><b>Version ${META.notice}</b></div>
-    <div><span>Application</span><b>Version ${META.app}</b></div>
-    <div><span>Mise à jour</span><b>${META.standLang}</b></div>
-    <div><span>Référence</span><b>${META.branche} · ${META.commit}</b></div>
+    <div><span>${L.couvNotice}</span><b>${L.lang === "de" ? "Version " : "Version "}${META.notice}</b></div>
+    <div><span>${L.couvApp}</span><b>Version ${META.app}</b></div>
+    <div><span>${L.couvMaj}</span><b>${L.lang === "de" ? META.standLangDe : META.standLang}</b></div>
+    <div><span>${L.couvRef}</span><b>${META.branche} · ${META.commit}</b></div>
   </div>
   ${x.bild ? `<figure class="cover-shot"><img src="bilder/${bildDatei(x.bild)}.webp" alt="${nu(x.sous)}">${
     x.legende ? `<figcaption>${esc(x.legende)}</figcaption>` : ""}</figure>` : ""}
@@ -204,14 +237,14 @@ export function topnav(actif) {
   const l = (href, txt, cle) => `<a href="${href}"${actif === cle ? ' class="on"' : ""}>${txt}</a>`;
   return `<nav class="topnav"><div class="topnav-in">
     <a class="marque" href="index.html">JOSAN COCKPIT</a>
-    ${l("index.html", "Toutes les notices", "index")}
-    ${l("guide-general.html", "Notice générale", "general")}
+    ${l("index.html", L.navToutes, "index")}
+    ${l("guide-general.html", L.navGenerale, "general")}
   </div></nav>`;
 }
 
 export function page({ titre, description, cover: cov, corps, pied, actif, accent }) {
   return `<!doctype html>
-<html lang="fr">
+<html lang="${L.lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -231,7 +264,7 @@ ${cov || ""}
 ${corps}
 <footer class="pied">
   <span>Josan Cockpit · ${esc(pied || titre)}</span>
-  <span>Notice ${META.notice} · Application ${META.app} · ${esc(META.stand)}</span>
+  <span>${L.piedNotice} ${META.notice} · ${L.piedApp} ${META.app} · ${esc(L.lang === "de" ? META.standDe : META.stand)}</span>
 </footer>
 </main>
 </body>

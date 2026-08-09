@@ -2,13 +2,13 @@ export default {
   id: "projektmanager",
   rolle: "projektmanager",
   ic: "📁",
-  titel: "chef de projet",
+  titel: "Chef de projet",
   farbe: "#4A5B8C",
   mission: "Suivi des projets par client et par numéro : budget, prévisionnel, réalisé issu du plan, et préparation des avenants.",
   intro: "Un projet regroupe plusieurs chantiers sous un même numéro. Le budget et le prévisionnel sont définis au démarrage ; le réalisé est alimenté automatiquement à partir du plan, semaine après semaine. L'écart entre les deux constitue la base des avenants.",
 
   darf: [
-    "Créer un **projet** par client, numéro de projet ou A-Nummer.",
+    "Créer un **projet** par client, numéro de projet ou numéro A.",
     "Fixer le **budget** et le **Prévu** au démarrage.",
     "Suivre le **Prévu / Réalisé** par semaine, par mois et par année.",
     "Repérer les écarts et en faire des **candidats Complément**.",
@@ -28,10 +28,10 @@ export default {
     legende: "Écran **Projekte & Compléments**.",
     txt: "L'écran présente les projets existants. En l'absence de projet, il liste les numéros présents dans le plan et propose leur reprise.",
     reperes: [
-      { x: 25, y: 12, titre: "Projets", txt: "chaque projet rassemble ses chantiers par numéro : numéro de projet d'abord, sinon A-Nummer." },
-      { x: 25, y: 26, titre: "La règle du rattachement", txt: "budget et prévu se règlent au début ; le réalisé vient du plan, KW par KW." },
+      { x: 25, y: 12, titre: "Projets", txt: "chaque projet rassemble ses chantiers par numéro : numéro de projet d'abord, sinon numéro A." },
+      { x: 25, y: 26, titre: "La règle du rattachement", txt: "budget et prévu se règlent au début ; le réalisé vient du plan, semaine par semaine." },
       { x: 30, y: 52, titre: "Les numéros sans projet", txt: "l'app les repère dans le plan. **Übernehmen** crée le projet — rien ne se fait tout seul." },
-      { x: 30, y: 70, titre: "Le registre des chantiers", txt: "par client, par numéro de projet, par A-Nummer." },
+      { x: 30, y: 70, titre: "Le registre des chantiers", txt: "par client, par numéro de projet, par numéro A." },
     ],
     apres: [
       "Un numéro du plan attend-il d'être repris en projet ?",
@@ -53,13 +53,13 @@ export default {
         { label: "planning semaine · vue des semaines · bilan semaine · mois", txt: "d'où vient le réalisé : les missions réellement planifiés et réalisés." },
         { label: "boîte chantiers", txt: "le dossier d'un chantier : LN, factures, pièces — la matière d'un complément." },
         { label: "centre de données · messages", txt: "pièces classées et messages." },
-        { label: "Meine Aufgaben · Mein Konto · Showroom", txt: "tâches, informations personnelles, fil de l'exploitation." },
+        { label: "Mes tâches · Mon compte · Showroom", txt: "tâches, informations personnelles, fil de l'exploitation." },
       ],
     },
   ],
 
   arbeitstag: [
-    { h: "08:30", titre: "Les nouveaux numéros", txt: "Reprise des A-Nummer apparues dans le plan sans projet associé, lorsqu'elles correspondent à une mesure suivie." },
+    { h: "08:30", titre: "Les nouveaux numéros", txt: "Reprise des numéro A apparues dans le plan sans projet associé, lorsqu'elles correspondent à une mesure suivie." },
     { h: "09:30", titre: "Le prévu/réalisé de la semaine", txt: "Projet par projet : les heures et les missions réalisés contre le prévisionnel. Un dépassement isolé n'est rien ; un dépassement qui se répète est un complément." },
     { h: "11:00", titre: "Formaliser les candidats", txt: "Un écart repéré devient un candidat complément. Rassemblez la preuve : les missions concernées, les LN, les pièces du boîte chantiers." },
     { h: "14:00", titre: "Soumettre", txt: "Un complément préparé se soumet — avec son montant, ses justificatifs et sa référence de chantier." },
@@ -72,11 +72,11 @@ export default {
       id: "projekte", titel: "Projekte & compléments — le registre",
       bild: "projektmanager__projekte__voll",
       legende: "Regroupement des chantiers par numéro ; le réalisé est alimenté par le plan, semaine par semaine.",
-      sehen: "Liste des projets, bloc **numéros du plan sans projet** avec un bouton ＋ par numéro, et **registre des chantiers** classé par client, numéro de projet et A-Nummer.",
+      sehen: "Liste des projets, bloc **numéros du plan sans projet** avec un bouton ＋ par numéro, et **registre des chantiers** classé par client, numéro de projet et numéro A.",
       tun: [
-        "**➕ Neues Projekt** — créer un projet et fixer son budget et son prévu.",
-        "**➕ A-Nr …** — reprendre un numéro repéré dans le plan.",
-        "Ouvrir un projet : prévu/réalisé par KW, mois, année.",
+        "**➕ Neues projet** — créer un projet et fixer son budget et son prévu.",
+        "**➕ n° A …** — reprendre un numéro repéré dans le plan.",
+        "Ouvrir un projet : prévu/réalisé par semaine, mois, année.",
         "Consulter le registre par client ou par numéro.",
       ],
       status: [
@@ -134,15 +134,15 @@ export default {
     {
       num: "N1", titre: "Créer un projet à partir du plan",
       ziel: "Rattacher des chantiers dispersés à une mesure suivie.",
-      voraussetzung: "Une A-Nummer ou un numéro de projet présent dans le plan.",
+      voraussetzung: "Une numéro A ou un numéro de projet présent dans le plan.",
       etapes: [
-        { t: "Ouvrez **Projekte & Compléments**.", d: "Le bloc « Nummern im Plan OHNE Projekt » liste les numéros non rattachés.", bild: "projektmanager__projekte" },
+        { t: "Ouvrez **Projekte & Compléments**.", d: "Le bloc « Numéros du planning SANS projet » liste les numéros non rattachés.", bild: "projektmanager__projekte" },
         { t: "Reprenez le numéro (**➕**).", d: "Le projet est créé, avec le client et le numéro." },
         { t: "Fixez le budget et le prévu.", d: "Un prévisionnel approximatif produit des écarts inexploitables." },
         { t: "Vérifiez le rattachement.", d: "Le registre montre quels chantiers portent ce numéro." },
       ],
       systemreaktion: [
-        "Le réalisé se remplit depuis le plan, KW par KW, sans saisie.",
+        "Le réalisé se remplit depuis le plan, semaine par semaine, sans saisie.",
         "Les écarts deviennent visibles dès la première semaine.",
       ],
       betroffen: [
@@ -167,7 +167,7 @@ export default {
       ],
       betroffen: [
         ["statisticien", "recettes, marge, statut du chantier"],
-        ["LN-Management", "la facturation qui suivra"],
+        ["Gestion des LN", "la facturation qui suivra"],
         ["direction générale", "elle valide les avenants importants"],
       ],
       wichtig: "La préparation d'un avenant intervient au moment de la prestation supplémentaire, lorsque les éléments justificatifs sont disponibles.",
@@ -178,7 +178,7 @@ export default {
       ziel: "Voir un dérapage assez tôt pour agir.",
       voraussetzung: "Un projet créé avec un prévu.",
       etapes: [
-        { t: "Ouvrez le projet.", d: "Le prévu/réalisé s'affiche par KW, par mois et par année." },
+        { t: "Ouvrez le projet.", d: "Le prévu/réalisé s'affiche par semaine, par mois et par année." },
         { t: "Regardez la tendance, pas la semaine.", d: "Une semaine chargée n'est pas un dérapage ; trois semaines au-dessus du prévu, si." },
         { t: "Croisez avec la rentabilité.", d: "Un dépassement d'heures qui reste rentable n'appelle pas la même réaction qu'un dépassement qui creuse la marge." },
         { t: "Décidez : ajuster, ou réclamer.", d: "Ajuster le prévu si le périmètre a changé officiellement ; préparer un complément si c'est du travail en plus." },
@@ -201,31 +201,31 @@ export default {
       txt: "Le réalisé provient directement du plan.",
       chaine: [
         { t: "direction des opérations", s: "planifie" }, { t: "collaborateur", s: "confirmé" }, { t: "réalisation", s: "constatée" },
-        { t: "réalisé du projet", s: "KW par KW" }, { t: "écart", s: "contre le prévu" }, { t: "Candidat complément" },
+        { t: "réalisé du projet", s: "semaine par semaine" }, { t: "écart", s: "contre le prévu" }, { t: "Candidat complément" },
       ],
-      geprueft: ["que le rattachement se fait par numéro de projet, sinon par A-Nummer", "que rien n'est repris automatiquement"],
+      geprueft: ["que le rattachement se fait par numéro de projet, sinon par numéro A", "que rien n'est repris automatiquement"],
     },
     {
       titre: "Acceptation d'un avenant",
       txt: "L'avenant accepté augmente les recettes sans modification des coûts.",
       chaine: [
         { t: "complément genehmigt" }, { t: "recettes", s: "augmentées" }, { t: "Marge", s: "recalculée" },
-        { t: "Statut", s: "peut passer au vert" }, { t: "Facturation", s: "LN-Management" },
+        { t: "Statut", s: "peut passer au vert" }, { t: "Facturation", s: "Gestion des LN" },
       ],
       geprueft: ["qu'un avenant en préparation n'est pas compté comme recette acquise"],
     },
   ],
 
   zusammen: [
-    ["**Direction des opérations**", "son plan constitue le réalisé. Un écart d'organisation se traite auprès de l'direction des opérations."],
+    ["**Direction des opérations**", "son plan constitue le réalisé. Un écart d'organisation se traite auprès de la direction des opérations."],
     ["**Statisticien**", "affecte les coûts ; le gestion de projet apporte les recettes manquantes."],
-    ["**LN-Management**", "il facture. Un complément accepté finit chez lui."],
+    ["**Gestion des LN**", "il facture. Un complément accepté finit chez lui."],
     ["**Direction générale**", "elle valide les avenants importants et suit le budget par mesure."],
   ],
 
   voisins: [
     { ic: "📊", titre: "statisticien", txt: "exploitation des recettes", href: "statistiker.html" },
-    { ic: "✅", titre: "LN-Management", txt: "facturation des avenants", href: "lnb.html" },
+    { ic: "✅", titre: "Gestion des LN", txt: "facturation des avenants", href: "lnb.html" },
     { ic: "🧭", titre: "direction des opérations", txt: "plan à l'origine du réalisé", href: "einsatzleiter.html" },
   ],
 
@@ -238,7 +238,7 @@ export default {
     ],
     ausgeloest: [
       ["Soumission d'un avenant", "la direction générale, pour validation"],
-      ["Un complément est accepté", "le statisticien (recettes) et le LN-Management (facturation)"],
+      ["Un complément est accepté", "le statisticien (recettes) et le Gestion des LN (facturation)"],
     ],
   },
 
@@ -246,7 +246,7 @@ export default {
     {
       titre: "« Le réalisé reste à zéro »",
       erkennen: "Un projet créé, mais aucune heure ne remonte.",
-      loesen: "Le rattachement se fait par **numéro** : numéro de projet d'abord, sinon A-Nummer. Vérifiez que les cases du plan portent bien ce numéro. S'ils ne le portent pas, c'est à l'direction des opérations du renseigner.",
+      loesen: "Le rattachement se fait par **numéro** : numéro de projet d'abord, sinon numéro A. Vérifiez que les cases du plan portent bien ce numéro. S'ils ne le portent pas, c'est à la direction des opérations du renseigner.",
       danach: "Dès que le numéro figure dans le plan, le réalisé se remplit rétroactivement.",
     },
     {
@@ -279,17 +279,17 @@ export default {
   },
 
   quickref: [
-    ["Créer un projet", "Projekte → ➕ Neues Projekt", "ou reprendre un numéro du plan"],
-    ["Reprendre un numéro", "➕ A-Nr …", "rien n'est automatique"],
+    ["Créer un projet", "Projekte → ➕ Neues projet", "ou reprendre un numéro du plan"],
+    ["Reprendre un numéro", "➕ n° A …", "rien n'est automatique"],
     ["Fixer le prévisionnel", "budget + prévu à la création", "un prévu faux = un suivi inutile"],
-    ["Suivre l'écart", "prévu/réalisé par KW / mois / année", "regardez la tendance"],
+    ["Suivre l'écart", "prévu/réalisé par semaine / mois / année", "regardez la tendance"],
     ["Préparer un avenant", "candidat → complément", "avec ses justificatifs"],
     ["Voir la rentabilité", "rentabilité je chantier", "un avenant peut ramener au vert"],
   ],
 
   faq: [
     ["Pourquoi les projets ne se créent-ils pas tout seuls ?", "Une création automatique intégrerait les numéros erronés, les chantiers ponctuels et les doublons. L'application propose ; la reprise est manuelle."],
-    ["Sur quoi se fait le rattachement ?", "Sur le **numéro de projet** en priorité, sinon sur l'**A-Nummer** de la case. Sans numéro dans le plan, rien ne remonte."],
+    ["Sur quoi se fait le rattachement ?", "Sur le **numéro de projet** en priorité, sinon sur l'**numéro A** de la case. Sans numéro dans le plan, rien ne remonte."],
     ["Un avenant en préparation compte-t-il comme recette ?", "Non. L'application distingue le potentiel ouvert de la recette acquise — c'est ce qui évite de croire un chantier sauvé avant qu'il ne le soit."],
     ["Puis-je modifier le prévu en cours de projet ?", "Oui, si le périmètre a réellement changé — et documentez-le. Ajuster le prévu pour faire disparaître un écart, en revanche, revient à effacer l'information qui justifie l'avenant."],
   ],
@@ -299,7 +299,7 @@ export default {
     ["**Prévu**", "le prévisionnel fixé au départ."],
     ["**Réalisé**", "le réalisé, remonté du plan."],
     ["**Écart**", "l'écart entre les deux."],
-    ["**A-Nummer**", "le numéro de commande du client, clé de rattachement."],
+    ["**numéro A**", "le numéro de commande du client, clé de rattachement."],
     ["**Mesure**", "la mesure : l'ensemble d'un projet, au-delà d'un seul chantier."],
   ],
 

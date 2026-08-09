@@ -2,7 +2,7 @@ export default {
   id: "geschaeftsfuehrung",
   rolle: "chefin",
   ic: "💼",
-  titel: "direction générale",
+  titel: "Direction générale",
   farbe: "#7A2F3E",
   mission: "Consolidation des données de tous les services, synthèse quotidienne des points bloquants, assignation de tâches et arbitrages.",
   intro: "Le profil donne accès à l'ensemble des écrans. Le suivi quotidien repose sur trois d'entre eux : tableau chiffré, Morgen-Digest et rapports. Les autres écrans servent à la vérification ponctuelle.",
@@ -47,7 +47,7 @@ export default {
       grp: "Direction", vues: [
         { label: "tableau chiffré", txt: "tous les chiffres de tous les services, le digest du matin et un tableau de bord par service." },
         { label: "rapports", txt: "les rapports que chaque service fait remonter, avec leurs chiffres clés." },
-        { label: "coordination · Alle Aufgaben · objectifs · Überwachung", txt: "outils du chef d'équipe également accessibles : assignation, définition d'objectifs, surveillance des écarts." },
+        { label: "coordination · Toutes les tâches · objectifs · Suivi", txt: "outils du chef d'équipe également accessibles : assignation, définition d'objectifs, surveillance des écarts." },
       ],
     },
     {
@@ -60,7 +60,7 @@ export default {
     },
     {
       grp: "Opérations", vues: [
-        { label: "Cockpit · planning semaine · vue des semaines · bilan semaine", txt: "la planification, en lecture et en écriture." },
+        { label: "Tableau de bord · planning semaine · vue des semaines · bilan semaine", txt: "la planification, en lecture et en écriture." },
         { label: "carburant · parc auto (11 écrans) · matériel · justificatifs de prestation", txt: "les files de chaque service." },
         { label: "logement · covoiturage", txt: "logements et covoiturages." },
         { label: "WhatsApp · confirmations · réalisation · messages · demandes · absences", txt: "communication et demandes, dont les acomptes et entretiens, réservés à la direction." },
@@ -68,7 +68,7 @@ export default {
     },
     {
       grp: "Personnel et traçabilité", vues: [
-        { label: "Dokumente · formations · congés · coûts · PSA · Medizin. Unterlagen", txt: "la vue de l'administration." },
+        { label: "documents · formations · congés · coûts · PSA · Documents médicaux", txt: "la vue de l'administration." },
         { label: "Notation & Stellungnahme", txt: "les incidents et les notes de fiabilité." },
         { label: "historique", txt: "le journal global de toutes les décisions." },
         { label: "données de base · stockage · centre de données", txt: "les données de référence et les pièces." },
@@ -77,13 +77,13 @@ export default {
   ],
 
   arbeitstag: [
-    { h: "07:30", titre: "Le digest", txt: "**Tableau chiffré → Morgen-Digest**. Sept lignes au plus : missions non confirmées, Belege manquants, documents qui expirent, chantiers sans LN, chantiers dans le rouge, matériel en retard. Chaque ligne s'ouvre." },
+    { h: "07:30", titre: "Le digest", txt: "**Tableau chiffré → Morgen-Digest**. Sept lignes au plus : missions non confirmées, reçus manquants, documents qui expirent, chantiers sans LN, chantiers dans le rouge, matériel en retard. Chaque ligne s'ouvre." },
     { h: "08:00", titre: "Les chiffres", txt: "recettes, coûts, bénéfice. Puis les dashboards par service : chacun a deux ou trois chiffres et ses alertes. Un service dont les alertes montent trois jours de suite mérite une conversation." },
     { h: "09:00", titre: "Assigner", txt: "Ce que le digest a montré devient une tâche datée chez quelqu'un. L'assignation transforme le constat en tâche datée." },
     { h: "11:00", titre: "Demandes réservées à la direction", txt: "**Demandes** : les acomptes et les entretiens. Personne d'autre ne les voit." },
     { h: "14:00", titre: "Les chantiers rouges", txt: "**Rentabilité** : les alarmes économiques. Un chantier rouge sans décision ouverte est un problème de pilotage, pas de chantier." },
     { h: "16:00", titre: "Les rapports", txt: "**Rapports** : ce que chaque service fait remonter, avec ses chiffres. Ces rapports constituent le reporting des services." },
-    { h: "Vendredi", titre: "L'avancement", txt: "**Überwachung** et **Alle Aufgaben** : état d'aboutissement des demandes de la semaine et des objectifs du chef d'équipe." },
+    { h: "Vendredi", titre: "L'avancement", txt: "**Suivi** et **Toutes les tâches** : état d'aboutissement des demandes de la semaine et des objectifs du chef d'équipe." },
   ],
 
   bereiche: [
@@ -99,7 +99,7 @@ export default {
       ],
       status: [
         ["**Bénéfice négatif**", "les coûts dépassent les recettes rattachées — vérifiez d'abord si des recettes manquent."],
-        ["**⚠ dans un dashboard**", "une alerte propre au service : demandes ouvertes, Belege manquants, non confirmés."],
+        ["**⚠ dans un dashboard**", "une alerte propre au service : demandes ouvertes, reçus manquants, non confirmés."],
       ],
       danach: [
         "Les chiffres sont calculés en direct : ils suivent chaque décision prise dans les services.",
@@ -125,7 +125,7 @@ export default {
       id: "berichte", titel: "rapports — le reporting sans réunion",
       bild: "chefin__berichte__voll",
       legende: "Rapports transmis par les services, avec leurs indicateurs.",
-      sehen: "Les rapports récents en tête, puis tous les rapports filtrables par service. Chacun porte un texte court et des chiffres clés (demandes traitées, montant, Belege manquants, chantiers ouverts, escalades).",
+      sehen: "Les rapports récents en tête, puis tous les rapports filtrables par service. Chacun porte un texte court et des chiffres clés (demandes traitées, montant, reçus manquants, chantiers ouverts, escalades).",
       tun: [
         "Filtrer par service.",
         "Lire les chiffres clés sans ouvrir le service.",
@@ -152,7 +152,7 @@ export default {
       att: "Le statisticien chiffre et propose ; la décision relève de la direction. Un chantier rouge sans décision en cours signale un arbitrage non rendu.",
     },
     {
-      id: "todosall", titel: "Alle Aufgaben",
+      id: "todosall", titel: "Toutes les tâches",
       bild: "chefin__todosall__voll",
       legende: "Ensemble des tâches, tous services, avec filtres.",
       sehen: "Les compteurs, les filtres par service, statut, priorité et échéance, et les tâches groupées par service.",
@@ -170,7 +170,7 @@ export default {
       id: "antr", titel: "demandes — acomptes et entretiens",
       bild: "chefin__antr__voll",
       legende: "Deux types de demandes relèvent exclusivement de la direction.",
-      sehen: "Toutes les demandes, dont les **Acomptes** (avances) et les **Entretiens** (entretiens) que l'direction des opérations ne voit pas.",
+      sehen: "Toutes les demandes, dont les **Acomptes** (avances) et les **Entretiens** (entretiens) que la direction des opérations ne voit pas.",
       tun: [
         "Décider une avance, avec son montant.",
         "Traiter une demande d'entretien.",
@@ -182,7 +182,7 @@ export default {
       ],
     },
     {
-      id: "ueberwachung", titel: "Überwachung — le droit de regard",
+      id: "ueberwachung", titel: "Suivi — le droit de regard",
       bild: "chefin__ueberwachung__voll",
       legende: "Consultation directe, sans transmission préalable.",
       sehen: "Les écarts entre montant carburant proposé et accordé, avec la note du gestionnaire, et la somme des écarts.",
@@ -232,7 +232,7 @@ export default {
       voraussetzung: "Une alarme « rouge sans décision ouverte ».",
       etapes: [
         { t: "Ouvrez **Rentabilité** et le chantier concerné.", d: "Lisez l'analyse des causes : elle est chiffrée, poste par poste.", bild: "chefin__rentab" },
-        { t: "Vérifiez d'abord les recettes.", d: "« Kein recette zugeordnet » veut souvent dire qu'une facture n'est pas rattachée — pas que le chantier perd." },
+        { t: "Vérifiez d'abord les recettes.", d: "« Aucune recette affectée » veut souvent dire qu'une facture n'est pas rattachée — pas que le chantier perd." },
         { t: "Lisez les décisions proposées.", d: "Chacune porte une économie attendue, un responsable, un délai et un niveau de confiance." },
         { t: "Tranchez, et laissez la trace.", d: "Accepter, refuser, ou demander une simulation complémentaire. Une décision non tranchée reste une alarme." },
       ],
@@ -253,7 +253,7 @@ export default {
       ziel: "Assurer l'aboutissement des tâches assignées.",
       voraussetzung: "Des tâches assignées les jours précédents.",
       etapes: [
-        { t: "Ouvrir **Alle Aufgaben** et filtrer sur les tâches assignées depuis ce profil.", d: "Regardez d'abord les tâches en retard.", bild: "chefin__todosall" },
+        { t: "Ouvrir **Toutes les tâches** et filtrer sur les tâches assignées depuis ce profil.", d: "Regardez d'abord les tâches en retard.", bild: "chefin__todosall" },
         { t: "Lisez les réponses.", d: "Une date proposée, une question, un blocage : la boucle est faite pour ça." },
         { t: "Décidez pour les tâches bloquées.", d: "Une tâche `blockiert` attend une décision de quelqu'un — souvent la vôtre." },
         { t: "Contrôlez avant de clore.", d: "Passage en `contrôlé` après vérification effective, non sur simple déclaration." },
@@ -296,7 +296,7 @@ export default {
       chaine: [
         { t: "direction des opérations", s: "heures planifiées et constatées" }, { t: "salaire", s: "masse salariale" },
         { t: "carburant", s: "montants accordés" }, { t: "parc auto", s: "coûts véhicules" },
-        { t: "administration", s: "coûts RH" }, { t: "LN-Management", s: "recettes" }, { t: "tableau chiffré" },
+        { t: "administration", s: "coûts RH" }, { t: "Gestion des LN", s: "recettes" }, { t: "tableau chiffré" },
       ],
       geprueft: ["que chaque euro n'est compté qu'une fois", "que les recettes non rattachées restent visibles"],
     },
@@ -325,7 +325,7 @@ export default {
     ["**Statisticien**", "chiffre et propose ; la décision relève de la direction. Un chantier rouge sans décision correspond à un arbitrage en attente."],
     ["**Direction des opérations**", "elle tient la production. Son taux de confirmation est l'indicateur de santé le plus rapide."],
     ["**Comptabilité paie**", "fournit la masse salariale et applique les décisions relatives aux avances."],
-    ["**LN-Management**", "il sécurise les recettes. Un chantier sans LN est du travail non facturable."],
+    ["**Gestion des LN**", "il sécurise les recettes. Un chantier sans LN est du travail non facturable."],
     ["**Administration**", "elle tient la conformité. Un blocage chez elle immobilise une personne et un salaire."],
     ["**Administrateur**", "assure le suivi technique de l'application ; son écran de diagnostic n'est pas accessible depuis ce profil."],
   ],
@@ -358,7 +358,7 @@ export default {
     {
       titre: "« Le bénéfice est catastrophique »",
       erkennen: "Un bénéfice très négatif au tableau chiffré.",
-      loesen: "Vérifiez d'abord les **recettes**. Un chiffre d'affaires à zéro alors que des chantiers ont été livrés signifie que les factures ne sont pas rattachées : c'est un sujet pour le LN-Management, pas une perte réelle. Ensuite seulement, regardez les postes de coût.",
+      loesen: "Vérifiez d'abord les **recettes**. Un chiffre d'affaires à zéro alors que des chantiers ont été livrés signifie que les factures ne sont pas rattachées : c'est un sujet pour le Gestion des LN, pas une perte réelle. Ensuite seulement, regardez les postes de coût.",
       danach: "Une fois les factures rattachées, le résultat se corrige souvent d'un coup.",
     },
     {
@@ -369,7 +369,7 @@ export default {
     },
     {
       titre: "« Les mêmes lignes reviennent chaque jour dans le digest »",
-      erkennen: "Chantiers sans LN, Belege manquants, documents expirés : identiques depuis une semaine.",
+      erkennen: "Chantiers sans LN, reçus manquants, documents expirés : identiques depuis une semaine.",
       loesen: "Ce ne sont plus des incidents, ce sont des processus qui ne tournent pas. Assignez une tâche au service concerné **avec une échéance**, et confiez le suivi au chef d'équipe.",
       danach: "Une ligne structurelle traitée disparaît définitivement, au lieu de revenir chaque matin.",
     },
@@ -400,15 +400,15 @@ export default {
     ["La vue d'ensemble", "tableau chiffré", "bénéfice = recettes − salaire − carburant − Kfz − administration"],
     ["Quoi faire en premier", "Morgen-Digest", "chaque ligne s'ouvre sur l'écran d'action"],
     ["Le reporting", "rapports", "chaque service remonte sa situation"],
-    ["Assigner", "Alle Aufgaben → ＋", "échéance et priorité"],
+    ["Assigner", "Toutes les tâches → ＋", "échéance et priorité"],
     ["Arbitrer un chantier", "rentabilité → le chantier", "causes, décisions, simulation"],
     ["Décider une avance", "demandes", "visibles depuis ce profil uniquement"],
-    ["Contrôler les écarts", "Überwachung", "la note du gestionnaire fait foi"],
+    ["Contrôler les écarts", "Suivi", "la note du gestionnaire fait foi"],
     ["Retrouver une décision", "historique", "filtrable, exportable"],
   ],
 
   faq: [
-    ["Pourquoi n'ai-je pas accès au état du système ?", "Cet écran est réservé à l'administrateur : il expose des informations techniques et des opérations de réparation de données. L'ensemble des écrans métier reste accessible."],
+    ["Pourquoi n'ai-je pas accès à l'état du système ?", "Cet écran est réservé à l'administrateur : il expose des informations techniques et des opérations de réparation de données. L'ensemble des écrans métier reste accessible."],
     ["Puis-je voir les dossiers médicaux ?", "Non. Ils n'existent que chez l'administration, et chaque accès y est enregistré. C'est une exigence du RGPD, pas un défaut de droits."],
     ["Le tableau chiffré est-il fiable en début de mois ?", "Les coûts arrivent avant les recettes : un début de mois affiche presque toujours un résultat négatif. Ce qui compte est la tendance et la prévision, pas l'instantané."],
     ["Dois-je passer par le chef d'équipe pour assigner une tâche ?", "Non : l'assignation directe à tout profil est possible. Le suivi quotidien relève toutefois du chef d'équipe."],
@@ -431,7 +431,7 @@ export default {
     { q: "**décider une avance**", ou: "§ 8 · procédure G4" },
     { q: "**comprendre un bénéfice négatif**", ou: "§ 12 · erreurs fréquentes" },
     { q: "**lire les rapports** des services", ou: "§ 7 · rapports" },
-    { q: "**contrôler les écarts** de carburant", ou: "§ 7 · Überwachung" },
+    { q: "**contrôler les écarts** de carburant", ou: "§ 7 · Suivi" },
     { q: "**retrouver qui a décidé quoi**", ou: "§ 7 · historique" },
   ],
 
@@ -442,7 +442,7 @@ export default {
       ["**Tableau chiffré**", "les chiffres de tous les services"],
       ["**Morgen-Digest**", "ce qui bloque aujourd'hui"],
       ["**Rapports**", "ce que chaque service remonte"],
-      ["**Alle Aufgaben**", "assigner et suivre"],
+      ["**Toutes les tâches**", "assigner et suivre"],
       ["**Rentabilité**", "les chantiers à arbitrer"],
       ["**Demandes**", "acomptes et entretiens, réservés à la direction"],
     ],

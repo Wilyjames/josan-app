@@ -44,12 +44,12 @@ export function GUIDE_GENERAL(G) {
     ]) +
     `<h3>Première connexion</h3>` +
     `<ol class="etapes">
-      <li><b>Réception de l'invitation par e-mail.</b><div>La création de compte par l'utilisateur n'est pas possible. Les accès sont créés depuis Mein Konto par l'Administrateur ou la Direction générale.</div></li>
+      <li><b>Réception de l'invitation par e-mail.</b><div>La création de compte par l'utilisateur n'est pas possible. Les accès sont créés depuis Mon compte par l'Administrateur ou la Direction générale.</div></li>
       <li><b>Définition du mot de passe.</b><div>Six caractères minimum. Le mot de passe n'est lisible par personne, y compris l'Administrateur, qui peut uniquement le réinitialiser.</div></li>
-      <li><b>Ouverture de l'application sur le profil du compte.</b><div>Un compte portant plusieurs profils affiche d'abord une page de sélection. Le changement de profil ultérieur se fait depuis Mein Konto, sans déconnexion.</div></li>
+      <li><b>Ouverture de l'application sur le profil du compte.</b><div>Un compte portant plusieurs profils affiche d'abord une page de sélection. Le changement de profil ultérieur se fait depuis Mon compte, sans déconnexion.</div></li>
     </ol>` +
     info("Installation sur téléphone", p("Ouvrir l'adresse dans le navigateur du téléphone, puis « Ajouter à l'écran d'accueil ». L'application s'affiche alors en plein écran et peut recevoir des notifications push.")) +
-    att("Bandeau orange en haut de l'écran", p("Le bandeau **« Testumgebung · keine echten Données »** indique l'environnement de test. Les données saisies dans cet environnement n'ont aucun effet sur l'exploitation. Ce bandeau n'existe pas en production.")) +
+    att("Bandeau orange en haut de l'écran", p("Le bandeau **« Environnement de test · aucune donnée réelle »** indique l'environnement de test. Les données saisies dans cet environnement n'ont aucun effet sur l'exploitation. Ce bandeau n'existe pas en production.")) +
     att("Identifiants personnels", p("Les identifiants ne doivent pas être partagés. Le journal attribue chaque décision au titulaire du compte utilisé.")));
 
   S("Composition de l'écran", "deux mises en page",
@@ -79,12 +79,12 @@ export function GUIDE_GENERAL(G) {
     pts([
       "Nom de chantier : ouverture de la semaine concernée, case déplié.",
       "Nom de personne : missions, demandes et dossier de la personne.",
-      "Numéro (A-Nummer, numéro de facture, plaque) : accès direct à l'objet.",
+      "Numéro (numéro A, numéro de facture, plaque) : accès direct à l'objet.",
     ]) +
     info("Profil collaborateur", p("Sur téléphone, la recherche porte sur les missions, le matériel et les demandes de l'utilisateur, et ouvre la semaine et la mission correspondantes.")));
 
   S("Tâches", "trois sources dans un même écran",
-    shot("master__todos", "L'écran **Meine Aufgaben** est disponible pour tous les profils.", [
+    shot("master__todos", "L'écran **Mes tâches** est disponible pour tous les profils.", [
       { x: 22, y: 12, titre: "Affichage", txt: "calendrier ou liste ; « Mein Arbeitstag » filtre sur la journée en cours." },
       { x: 20, y: 21, titre: "Compteurs", txt: "offen, en retard, kritisch, erledigt." },
       { x: 50, y: 62, titre: "propositions du système", txt: "anomalies détectées par l'application : LN manquant, justificatif non déposé, document arrivant à échéance. **Übernehmen** crée une tâche datée à partir de la détection." },
@@ -98,7 +98,7 @@ export function GUIDE_GENERAL(G) {
 
   S("centre de données", "classement automatique des pièces",
     shot("master__datencenter", "Chaque profil accède d'abord à son domaine (📥 Mein domaine), avec possibilité de basculer sur 🗄 Ganzes maison.", [
-      { x: 20, y: 24, titre: "Cycle de vie", txt: "neu, in Bearbeitung, bearbeitet, archiviert. Le badge du menu compte les pièces non traitées." },
+      { x: 20, y: 24, titre: "Cycle de vie", txt: "neu, in traitement, bearbeitet, archiviert. Le badge du menu compte les pièces non traitées." },
       { x: 22, y: 33, titre: "Périmètre", txt: "domaine du profil, ou ensemble des documents en lecture." },
       { x: 40, y: 45, titre: "Catégories", txt: "justificatifs de prestation, reçus de carburant, demandes de carburant, documents collaborateur, photos de chantier." },
       { x: 85, y: 55, titre: "Actions", txt: "voir, modifier, suppression, sur la ligne du document." },
@@ -109,7 +109,7 @@ export function GUIDE_GENERAL(G) {
   S("Journal des décisions (historique)", "accès administrateur, direction générale, chef d'équipe",
     shot("master__verlauf", "Journal global des décisions, avec filtres par domaine et par période.") +
     p("Chaque décision enregistrée comporte : l'auteur et son rôle, la date et l'heure, l'action, l'état avant et après, le motif, et les pièces jointes éventuelles.") +
-    p("Une entrée erronée n'est pas supprimée. Le bouton **✎ Diese Eintragung richtigstellen** demande un motif et ajoute une nouvelle entrée signalée comme « correction einer antérieur Eintragung ». L'entrée d'origine reste visible.") +
+    p("Une entrée erronée n'est pas supprimée. Le bouton **✎ Diese inscription richtigstellen** demande un motif et ajoute une nouvelle entrée signalée comme « correction einer antérieur inscription ». L'entrée d'origine reste visible.") +
     tableau(["Type d'entrée", "Usage"], [
       ["LN accepté ou refusé, avec motif", "retrouver la cause d'un retard de facturation"],
       ["Affectation d'un coût, avec auteur et date", "identifier qui a rattaché une dépense à quel chantier"],
@@ -159,7 +159,7 @@ export function GUIDE_GENERAL(G) {
       "La sortie du mode démonstration (✕) rétablit l'état réel.",
     ]) +
     `<h3>Environnement de test</h3>` +
-    p("Une seconde adresse de l'application existe, avec une base de données et des comptes distincts. Elle affiche un bandeau orange **« Testumgebung · keine echten Données »** et un titre d'onglet préfixé `[TEST]`.") +
+    p("Une seconde adresse de l'application existe, avec une base de données et des comptes distincts. Elle affiche un bandeau orange **« Environnement de test · aucune donnée réelle »** et un titre d'onglet préfixé `[TEST]`.") +
     att("Séparation des environnements", p("Les données saisies dans l'environnement de test ne parviennent pas à l'exploitation, et inversement. Les deux bases n'ont aucun point de contact.")) +
     bq("Formation d'un utilisateur", p("Activer le mode démonstration, sélectionner le profil concerné, et faire exécuter les procédures de sa notice. Aucune correction n'est nécessaire ensuite.")));
 
@@ -167,7 +167,7 @@ export function GUIDE_GENERAL(G) {
     tableau(["Couleur", "Signification", "Occurrences"], [
       ["[chip:vert]vert[/chip]", "confirmé, accepté, complet, rentable", "confirmation, LN akzeptiert, chantier vert"],
       ["[chip:rouge]rouge[/chip]", "manquant, refusé, critique, déficitaire", "nom non confirmé, LN abgelehnt, chantier rot"],
-      ["[chip:ambre]orange[/chip]", "en cours, à surveiller", "in Bearbeitung, marge faible, échéance proche"],
+      ["[chip:ambre]orange[/chip]", "en cours, à surveiller", "in traitement, marge faible, échéance proche"],
       ["[chip:bleu]bleu[/chip]", "information, proposition, prévision", "proposition de affectation, prévision"],
       ["[chip:lilas]violet[/chip]", "matériel, véhicule", "matériel, véhicule"],
       ["[chip:or]or[/chip]", "élément actif ou sélectionné", "entrée de menu ouverte, action principale"],
@@ -184,7 +184,7 @@ export function GUIDE_GENERAL(G) {
       { t: "collaborateur", s: "exécution, check-in" },
       { t: "direction des opérations", s: "constat de réalisation" },
       { t: "Sakra", s: "dépôt du LN" },
-      { t: "LN-Management", s: "contrôle, rattachement de la facture" },
+      { t: "Gestion des LN", s: "contrôle, rattachement de la facture" },
       { t: "salaire", s: "paiement des heures validées" },
       { t: "statisticien", s: "rentabilité du chantier" },
     ]) +
@@ -192,23 +192,23 @@ export function GUIDE_GENERAL(G) {
 
   S("Origine et destinataires des actions", "matrice des dépendances",
     tableau(["Action", "Auteur", "Destinataire", "Effets"], [
-      ["Saisie d'un nom dans l'tableau des missions", "direction des opérations", "le collaborateur concerné", "semaine du collaborateur, chat de mission, détection covoiturage et logement"],
+      ["Saisie d'un nom dans le tableau des missions", "direction des opérations", "le collaborateur concerné", "semaine du collaborateur, chat de mission, détection covoiturage et logement"],
       ["Confirmation ou refus d'une mission", "collaborateur", "direction des opérations", "couleur du nom, comptage des heures, bilan semaine"],
       ["Modification de l'horaire ou du lieu après confirmation", "direction des opérations", "le collaborateur", "annulation de la confirmation, nouvelle demande, heures retirées du compte"],
-      ["Passage d'une mission en `Annulé`", "direction des opérations", "les collaborateur planifiés", "heures, salaire, carburant, matériel, LN attendu, statistique"],
+      ["Passage d'une mission en `Annulé`", "direction des opérations", "les collaborateurs planifiés", "heures, salaire, carburant, matériel, LN attendu, statistique"],
       ["Dépôt d'une demande carburant", "collaborateur", "carburant", "file des demandes, estimation kilométrique"],
       ["Acceptation d'une demande", "carburant", "le collaborateur", "tableau carburant du chantier, coûts, rentabilité"],
       ["Dépôt d'un reçu de carburant inférieur au montant versé", "collaborateur", "carburant", "solde du compte, retenue possible sur la demande suivante"],
-      ["Dépôt d'un LN", "Sakra ou équipe", "LN-Management", "centre de données, file « ohne LN »"],
-      ["Acceptation d'un LN", "LN-Management", "le Sakra", "coche LN sur le chantier, dossier, recettes facturables"],
-      ["Deuxième refus d'un LN", "LN-Management", "chef d'équipe", "escalade, relance"],
+      ["Dépôt d'un LN", "Sakra ou équipe", "Gestion des LN", "centre de données, file « sans LN »"],
+      ["Acceptation d'un LN", "Gestion des LN", "le Sakra", "coche LN sur le chantier, dossier, recettes facturables"],
+      ["Deuxième refus d'un LN", "Gestion des LN", "chef d'équipe", "escalade, relance"],
       ["Dépôt d'un arrêt maladie", "collaborateur", "direction des opérations [chip:rouge]kritisch[/chip]", "organisation d'un remplacement"],
       ["Expiration d'un document exigence", "administration (échéance)", "direction des opérations", "le collaborateur devient non planifiable ; la libération de son salaire est bloquée"],
       ["Affectation d'un véhicule", "parc auto", "nouveau et ancien conducteur", "protocole de remise, trajets, coûts véhicule"],
       ["Planification de matériel sur un jour de chantier", "direction des opérations", "gestion du matériel", "statuts, sorties, stock, seuils"],
       ["Saisie d'un coût (formation, PSA, restauration, leasing)", "administration / parc auto", "statisticien", "proposition d'affectation, coûts du chantier, marge"],
-      ["Constat `nicht réalisé`", "direction des opérations", "le collaborateur", "retrait des heures, de la paie, du carburant et des statistiques"],
-      ["Hébergement d'une équipe", "administration / direction des opérations", "les collaborateur concernés", "occupation, coût par nuit, Leerstand, rentabilité du chantier"],
+      ["Constat `non réalisé`", "direction des opérations", "le collaborateur", "retrait des heures, de la paie, du carburant et des statistiques"],
+      ["Hébergement d'une équipe", "administration / direction des opérations", "les collaborateurs concernés", "occupation, coût par nuit, Leerstand, rentabilité du chantier"],
     ]));
 
   const ch = (l, titre, txt, noeuds, verifie) =>
@@ -237,12 +237,12 @@ export function GUIDE_GENERAL(G) {
 
     ch("E", "Du justificatif de prestation à la facture",
       "Chaque chantier doit disposer d'un LN et d'une facture. Le LN est demandé au Sakra ; en l'absence de Sakra, à l'ensemble de l'équipe ; s'il y en a deux, aux deux.",
-      [{ t: "LN déposé" }, { t: "centre de données", s: "classement" }, { t: "LN-Management", s: "contrôle" }, { t: "Coche LN", s: "sur le chantier" }, { t: "facture", s: "rattachement" }, { t: "Recettes", s: "facturables" }],
+      [{ t: "LN déposé" }, { t: "centre de données", s: "classement" }, { t: "Gestion des LN", s: "contrôle" }, { t: "Coche LN", s: "sur le chantier" }, { t: "facture", s: "rattachement" }, { t: "Recettes", s: "facturables" }],
       ["la coche est posée à l'acceptation, non au dépôt", "le motif de refus est transmis dans la langue du collaborateur", "escalade au chef d'équipe au deuxième refus"]) +
 
     ch("F", "Rapprochement automatique des factures",
-      "L'import du Rechnungsausgang rapproche les factures correspondant à un seul chantier. Les Sammelrechnungen, annulation et avoirs sont dirigés vers une file de traitement manuel.",
-      [{ t: "Rechnungsausgang" }, { t: "Rapprochement", s: "1 facture / 1 chantier" }, { t: "Approbation", s: "LN-Management" }, { t: "case", s: "coche RE" }, { t: "statistique", s: "recettes" }],
+      "L'import du Rechnungsausgang rapproche les factures correspondant à un seul chantier. Les factures groupées, annulation et avoirs sont dirigés vers une file de traitement manuel.",
+      [{ t: "Rechnungsausgang" }, { t: "Rapprochement", s: "1 facture / 1 chantier" }, { t: "Approbation", s: "Gestion des LN" }, { t: "case", s: "coche RE" }, { t: "statistique", s: "recettes" }],
       ["chaque affectation porte un auteur et une date", "un période de prestation peut couvrir plusieurs chantiers"]) +
 
     ch("G", "Déclaration de maladie",
@@ -261,7 +261,7 @@ export function GUIDE_GENERAL(G) {
       ["affectation refusée si le contrôle technique est expiré", "signature du protocole possible par QR sans intervention du gestionnaire"]) +
 
     ch("J", "Circuit du matériel",
-      "L'direction des opérations planifie le matériel par jour de chantier. La gestion du matériel assure les sorties, le suivi par QR et la validation des retours.",
+      "La direction des opérations planifie le matériel par jour de chantier. La gestion du matériel assure les sorties, le suivi par QR et la validation des retours.",
       [{ t: "matériel geplant" }, { t: "gestion du matériel", s: "notification" }, { t: "Sortie", s: "scan QR" }, { t: "collaborateur", s: "responsable" }, { t: "Retour", s: "photo obligatoire" }, { t: "stock", s: "seuils de stock" }],
       ["refus d'un second retour pour la même unité", "émission d'une relance « retour échu » à la fin du chantier"]) +
 
@@ -288,10 +288,10 @@ export function GUIDE_GENERAL(G) {
     tableau(["Événement", "Destinataire", "Priorité"], [
       ["mission proposée, modifiée ou annulée", "le collaborateur concerné", "[chip:ambre]wichtig[/chip]"],
       ["arrêt maladie déposée", "direction des opérations", "[chip:rouge]kritisch[/chip]"],
-      ["Urlaubsantrag / acompte", "administration, salaire, chef d'équipe, direction générale", "[chip:ambre]wichtig[/chip]"],
+      ["demande de congés / acompte", "administration, salaire, chef d'équipe, direction générale", "[chip:ambre]wichtig[/chip]"],
       ["demande carburant", "carburant", "[chip:ambre]wichtig[/chip]"],
       ["reçu de carburant manquant (3, 7, 14 jours)", "le collaborateur", "[chip:bleu]info[/chip] puis [chip:ambre]wichtig[/chip]"],
-      ["LN déposé", "LN-Management", "[chip:ambre]wichtig[/chip]"],
+      ["LN déposé", "Gestion des LN", "[chip:ambre]wichtig[/chip]"],
       ["LN refusé", "le Sakra, dans sa langue", "[chip:ambre]wichtig[/chip]"],
       ["Deuxième refus d'un LN", "chef d'équipe", "[chip:rouge]kritisch[/chip]"],
       ["Matériel planifié", "gestion du matériel", "[chip:bleu]info[/chip]"],
@@ -300,16 +300,16 @@ export function GUIDE_GENERAL(G) {
       ["Véhicule affecté", "nouveau et ancien conducteur", "[chip:bleu]info[/chip]"],
       ["Document arrivant à échéance (J-30, J-7)", "administration et direction des opérations", "[chip:ambre]wichtig[/chip]"],
       ["Stellungnahme demandée", "le collaborateur concerné", "[chip:ambre]wichtig[/chip]"],
-      ["Problème d'logement signalé", "administration et direction des opérations", "[chip:ambre]wichtig[/chip]"],
+      ["Problème de logement signalé", "administration et direction des opérations", "[chip:ambre]wichtig[/chip]"],
     ]) +
     bq("Cloisonnement", p("Une notification propre à un profil n'est transmise qu'à ce profil. La direction générale, le chef d'équipe et l'administrateur disposent d'un droit de consultation, sans réception automatique.")));
 
   S("Classement des documents", "",
     tableau(["Document", "Origine", "Classement"], [
-      ["justificatif de prestation", "application collaborateur ou LN-Management", "catégorie *justificatifs de prestation*, rattaché au chantier et au jour"],
+      ["justificatif de prestation", "application collaborateur ou Gestion des LN", "catégorie *justificatifs de prestation*, rattaché au chantier et au jour"],
       ["reçu de carburant", "application collaborateur", "catégorie *reçus de carburant*, rattaché à la transaction et au chantier"],
       ["Certificat d'arrêt de travail (AU)", "demande arrêt maladie", "catégorie *documents collaborateur*, dossier de la personne"],
-      ["Schein ou certificat", "profil du collaborateur ou administration", "dossier du collaborateur, échéancier des Ablaufdaten"],
+      ["Schein ou certificat", "profil du collaborateur ou administration", "dossier du collaborateur, échéancier des dates d'expiration"],
       ["Photo de chantier", "application collaborateur ou direction des opérations", "catégorie *photos de chantier*, dossier du chantier"],
       ["Protocole de véhicule", "parc auto ou scan QR", "boîte aux lettres du véhicule, fiche du véhicule"],
       ["facture", "import Rechnungsausgang", "catégorie *factures*, rattachée au chantier après approbation"],

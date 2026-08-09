@@ -2,10 +2,10 @@ export default {
   id: "lnb",
   rolle: "lnb",
   ic: "✅",
-  titel: "LN-Management",
+  titel: "Gestion des LN",
   farbe: "#3E7A4C",
   mission: "Contrôle des justificatifs de prestation, rattachement des factures et suivi des chantiers sans justificatif.",
-  intro: "Le LN-Management conditionne la facturation des chantiers. Une mission planifiée, confirmée, réalisée et payée au salarié n'est facturable qu'après acceptation de son justificatif de prestation. L'écran principal présente en premier les chantiers dépourvus de justificatif.",
+  intro: "Le Gestion des LN conditionne la facturation des chantiers. Une mission planifiée, confirmée, réalisée et payée au salarié n'est facturable qu'après acceptation de son justificatif de prestation. L'écran principal présente en premier les chantiers dépourvus de justificatif.",
 
   darf: [
     "Contrôler chaque LN déposé : **accepter** ou **refuser avec un motif**.",
@@ -19,13 +19,13 @@ export default {
     "Animer le **canal Sakra** avec la direction.",
   ],
   darfNicht: [
-    "Planifier ou modifier une mission : le plan est accessible en lecture ; les questions sont adressées à l'direction des opérations sous forme de clarifications.",
-    "Décider si une mission a été réalisée : c'est la **Réalisation** de l'direction des opérations.",
+    "Planifier ou modifier une mission : le plan est accessible en lecture ; les questions sont adressées à la direction des opérations sous forme de clarifications.",
+    "Décider si une mission a été réalisée : c'est la **Réalisation** de la direction des opérations.",
     "Fixer un montant de facture ou décider d'un prix.",
     "Toucher aux salaires ou aux coûts de personnel.",
     "Escalader manuellement au-delà du deuxième refus : la saisie du chef d'équipe est automatique.",
   ],
-  rolleNote: "La coche LN est posée à l'acceptation, non au dépôt. Un document déposé mais non contrôlé laisse le chantier en état « ohne LN » et maintient l'avertissement affiché au collaborateur.",
+  rolleNote: "La coche LN est posée à l'acceptation, non au dépôt. Un document déposé mais non contrôlé laisse le chantier en état « sans LN » et maintient l'avertissement affiché au collaborateur.",
 
   cockpit: {
     bild: "lnb__ln",
@@ -34,7 +34,7 @@ export default {
     reperes: [
       { x: 45, y: 12, titre: "Ce qui manque cette semaine", txt: "les missions sans justificatif de prestation. Tant que ce n'est pas traité, le collaborateur (Sakra / BÜP) voit l'avertissement." },
       { x: 45, y: 22, titre: "Ce qui manque ailleurs", txt: "les autres semaines : une semaine complète ne veut pas dire que le passé est en ordre." },
-      { x: 25, y: 34, titre: "Les quatre compteurs", txt: "ohne LN, ohne RE, zu vérifier, komplett (LN & RE)." },
+      { x: 25, y: 34, titre: "Les quatre compteurs", txt: "sans LN, sans RE, à vérifier, complet (LN & RE)." },
       { x: 40, y: 42, titre: "Les onglets", txt: "Ohne LN (période) · Nach jour · présence · factures · reçus de carburant · canal Sakra · qualité Sakra · fichiers · historique · classique." },
       { x: 88, y: 42, titre: "Fehlende anmahnen", txt: "réclamer d'un coup tous les LN manquants — la relance est traçable et ne crée pas de doublon." },
       { x: 45, y: 78, titre: "Une Baustellenbox", txt: "un LN par boîte de chantier, couvrant son période de prestation. La période est proposée par l'application, puis acceptée ou ajustée." },
@@ -50,7 +50,7 @@ export default {
   navigation: [
     {
       grp: "Domaine", vues: [
-        { label: "justificatifs de prestation", txt: "écran principal du profil, en dix onglets : chantiers sans justificatif, contrôles, factures, Belege, canal Sakra, journal." },
+        { label: "justificatifs de prestation", txt: "écran principal du profil, en dix onglets : chantiers sans justificatif, contrôles, factures, reçus, canal Sakra, journal." },
         { label: "stockage", txt: "la gestion des fichiers reçus. Libérer les fichiers ne supprime jamais les statuts ni les preuves de contrôle." },
         { label: "messages", txt: "messages du thème **LN**." },
       ],
@@ -61,7 +61,7 @@ export default {
         { label: "boîte chantiers", txt: "dossier complet d'un chantier." },
         { label: "mois & statistique", txt: "données mensuelles." },
         { label: "centre de données", txt: "pièces classées : justificatifs de prestation, factures, reçus de carburant." },
-        { label: "Meine Aufgaben · Mein Konto · Showroom", txt: "tâches, informations personnelles, fil de l'exploitation." },
+        { label: "Mes tâches · Mon compte · Showroom", txt: "tâches, informations personnelles, fil de l'exploitation." },
       ],
     },
   ],
@@ -69,11 +69,11 @@ export default {
   arbeitstag: [
     { h: "08:00", titre: "Contrôler ce qui est arrivé", txt: "Onglet **Zu vérifier** : les LN déposés depuis hier. Acceptez, ou refusez avec un motif précis — il partira dans la langue du Sakra." },
     { h: "09:00", titre: "Attaquer les manques de la semaine", txt: "Onglet **Ohne LN (Période)**. Chaque Baustellenbox propose son période de prestation : acceptez la proposition, ajustez-la, ou rattachez à la main." },
-    { h: "10:30", titre: "Réclamer", txt: "**⏰ Fehlende anmahnen** pour les missions sans LN. Pour les cas anciens, contactez directement le Sakra, ou l'personne à contacter du client si le document est de son côté." },
-    { h: "13:00", titre: "Les factures", txt: "Onglet **Factures** : les factures détectées dans le Rechnungsausgang attendent approbation. Les rapprochements simples sont immédiats ; les Sammelrechnungen et les annulation requièrent une décision." },
+    { h: "10:30", titre: "Réclamer", txt: "**⏰ Fehlende anmahnen** pour les missions sans LN. Pour les cas anciens, contactez directement le Sakra, ou la personne à contacter du client si le document est de son côté." },
+    { h: "13:00", titre: "Les factures", txt: "Onglet **Factures** : les factures détectées dans le Rechnungsausgang attendent approbation. Les rapprochements simples sont immédiats ; les factures groupées et les annulation requièrent une décision." },
     { h: "15:00", titre: "Les reçus de carburant", txt: "Onglet **Reçus de carburant** : justificatifs parvenus par un dossier de chantier. Vérifier qu'ils n'ont pas déjà été traités par le gestionnaire carburant." },
-    { h: "16:00", titre: "Questions à l'direction des opérations", txt: "Une clarification à l'direction des opérations quand un LN ne colle pas au plan — un effectif différent, une date qui ne correspond pas. Elle répond sur son écran réalisation." },
-    { h: "Vendredi", titre: "Le compte à zéro", txt: "L'objectif de la semaine : **0 ohne LN**, **0 ohne RE**. Ce qui reste doit avoir un nom, une raison et une date de relance." },
+    { h: "16:00", titre: "Questions à la direction des opérations", txt: "Une clarification à la direction des opérations quand un LN ne colle pas au plan — un effectif différent, une date qui ne correspond pas. Elle répond sur son écran réalisation." },
+    { h: "Vendredi", titre: "Le compte à zéro", txt: "L'objectif de la semaine : **0 sans LN**, **0 sans RE**. Ce qui reste doit avoir un nom, une raison et une date de relance." },
   ],
 
   bereiche: [
@@ -81,12 +81,12 @@ export default {
       id: "ohne-ln", titel: "Ohne LN (période) — les chantiers sans preuve",
       bild: "lnb__ln__voll",
       legende: "Un LN par boîte de chantier, couvrant sa période de prestation.",
-      sehen: "Chaque **Baustellenbox** sans LN : la période, le chantier, le statut de la demande, la source, l'horaire, le client, l'A-Nummer, le Sakra avec son téléphone, l'**Personne à contacter** du client, et les jours de la période avec leur état.",
+      sehen: "Chaque **Baustellenbox** sans LN : la période, le chantier, le statut de la demande, la source, l'horaire, le client, le numéro A, le Sakra avec son téléphone, l'**Personne à contacter** du client, et les jours de la période avec leur état.",
       tun: [
-        "**✓ Proposition akzeptieren** — accepter la période proposée par l'app.",
+        "**✓ Accepter la proposition** — accepter la période proposée par l'app.",
         "**Manuell zuordnen** — choisir la période à la main.",
-        "**Période auf alle Chantiers** — appliquer un période de prestation à tous les chantiers de la période.",
-        "**Nach A-Nummer** — rattacher par numéro de commande.",
+        "**Période sur tous les chantiers** — appliquer un période de prestation à tous les chantiers de la période.",
+        "**Nach numéro A** — rattacher par numéro de commande.",
         "**LN selbst hochladen** : dépôt du document lorsqu'il parvient par un autre canal.",
         "**LN anfordern** — le réclamer au Sakra.",
         "**Aus Centre de données zuordnen** — retrouver une pièce déjà déposée et la rattacher.",
@@ -96,7 +96,7 @@ export default {
         ["[chip:bleu]ANGEFORDERT[/chip]", "document réclamé, non encore reçu."],
         ["[chip:rouge]OHNE LN[/chip]", "rien n'est arrivé et rien n'a été réclamé."],
         ["[chip:rouge]OHNE RE[/chip]", "aucune facture rattachée à ce chantier."],
-        ["**QUELLE: 👷 Collaborateur**", "document transmis par le Sakra ; la mention **LN-Management** indique un dépôt par le service."],
+        ["**QUELLE: 👷 Collaborateur**", "document transmis par le Sakra ; la mention **Gestion des LN** indique un dépôt par le service."],
       ],
       danach: [
         "**À l'acceptation**, la coche LN se pose sur **toutes les Missions de la période** d'un coup.",
@@ -115,7 +115,7 @@ export default {
         "Ouvrir le document et le comparer au plan (effectif, date, horaire, chantier).",
         "**Accepter** — la coche se pose.",
         "**Refuser avec un motif** — choisissez un motif type (illisible, incomplet, mauvais chantier) et ajoutez une note.",
-        "Poser une **Clarification** à l'direction des opérations quand le doute porte sur le plan, pas sur le document.",
+        "Poser une **Clarification** à la direction des opérations quand le doute porte sur le plan, pas sur le document.",
       ],
       status: [
         ["[chip:vert]geprueft[/chip]", "accepté : le chantier est facturable."],
@@ -134,10 +134,10 @@ export default {
       id: "rechnungen", titel: "factures — le rapprochement",
       bild: "lnb__ln",
       legende: "Les rapprochements simples sont automatiques ; les cas ambigus sont traités manuellement.",
-      sehen: "Les factures détectées, classées par type : rapprochement **1 pour 1** proposé automatiquement, **Sammelrechnungen** multi-chantiers, **Annulation** et avoirs, et les factures portant un **Période de prestation**.",
+      sehen: "Les factures détectées, classées par type : rapprochement **1 pour 1** proposé automatiquement, **factures groupées** multi-chantiers, **Annulation** et avoirs, et les factures portant un **Période de prestation**.",
       tun: [
         "Approuver un rapprochement 1 pour 1.",
-        "Répartir une Sammelrechnung entre plusieurs chantiers.",
+        "Répartir une facture groupée entre plusieurs chantiers.",
         "Traiter un annulation sans que le montant annulé continue de compter comme recette.",
         "Appliquer un période de prestation à tous les chantiers d'une période.",
       ],
@@ -150,10 +150,10 @@ export default {
     {
       id: "tankbelege", titel: "reçus de carburant",
       bild: "lnb__ln",
-      legende: "Des justificatifs de carburant parviennent également au LN-Management.",
+      legende: "Des justificatifs de carburant parviennent également au Gestion des LN.",
       sehen: "Les justificatifs arrivés par le dossier de chantier, avec leur statut (neu → … → supprimé).",
       tun: ["Classer, rattacher au chantier, supprimer un doublon."],
-      att: "Un justificatif traité à la fois par le LN-Management et par le gestionnaire carburant est comptabilisé deux fois. Une vérification dans le centre de données précède la comptabilisation.",
+      att: "Un justificatif traité à la fois par le Gestion des LN et par le gestionnaire carburant est comptabilisé deux fois. Une vérification dans le centre de données précède la comptabilisation.",
     },
     {
       id: "sakra", titel: "canal Sakra & qualité Sakra",
@@ -193,7 +193,7 @@ export default {
       ],
       systemreaktion: [
         "L'acceptation pose la coche LN sur toutes les missions du période de prestation.",
-        "Le chantier sort de la file « ohne LN » et l'avertissement s'éteint chez le collaborateur.",
+        "Le chantier sort de la file « sans LN » et l'avertissement s'éteint chez le collaborateur.",
         "Un refus renvoie le document à son auteur ; au deuxième, le chef d'équipe est saisi.",
       ],
       betroffen: [
@@ -202,7 +202,7 @@ export default {
         ["centre de données", "la pièce passe en `bearbeitet`"],
         ["chef d'équipe", "au 2ᵉ refus"],
       ],
-      wichtig: "Un LN déposé sans décision laisse le chantier en état « ohne LN » et maintient l'avertissement affiché au collaborateur.",
+      wichtig: "Un LN déposé sans décision laisse le chantier en état « sans LN » et maintient l'avertissement affiché au collaborateur.",
       ergebnis: "Le compteur « ZU VÉRIFIER » descend, et « KOMPLETT (LN & RE) » monte.",
     },
     {
@@ -225,7 +225,7 @@ export default {
         ["direction des opérations", "si le doute porte sur le plan, posez une clarification"],
         ["statisticien", "un chantier sans LN a des heures non facturables"],
       ],
-      ergebnis: "La boîte quitte la liste « ohne LN » et la case passe au vert dans le boîte chantiers.",
+      ergebnis: "La boîte quitte la liste « sans LN » et la case passe au vert dans le boîte chantiers.",
     },
     {
       num: "L3", titre: "Réaffecter un LN mal rattaché",
@@ -234,12 +234,12 @@ export default {
       etapes: [
         { t: "Ouvrez le chantier concerné, ou l'onglet **Fichiers**.", d: "Repérez le document et son rattachement actuel." },
         { t: "Choisissez **neu zuordnen**.", d: "Sélectionner le chantier concerné ; l'affectation porte l'auteur et la date." },
-        { t: "Vérifiez les deux chantiers.", d: "L'ancien doit repasser « ohne LN », le nouveau doit être complet." },
+        { t: "Vérifiez les deux chantiers.", d: "L'ancien doit repasser « sans LN », le nouveau doit être complet." },
       ],
       systemreaktion: [
         "La réaffectation **remplace** l'ancienne : jamais de double comptage.",
         "Les deux chantiers voient leur statut recalculé.",
-        "L'historique porte l'opération : `ln neu zugeordnet`.",
+        "L'historique porte l'opération : `LN réaffecté`.",
       ],
       betroffen: [
         ["statisticien", "les recettes changent de chantier"],
@@ -254,8 +254,8 @@ export default {
       voraussetzung: "Un import du Rechnungsausgang effectué.",
       etapes: [
         { t: "Ouvrez l'onglet **Factures**.", d: "Les rapprochements proposés sont en tête." },
-        { t: "Approuvez les cas 1 pour 1.", d: "Une facture, un chantier, une A-Nummer : rien à décider." },
-        { t: "Traitez les cas ambigus.", d: "**Sammelrechnung** (plusieurs chantiers) : répartissez. **Annulation** : le montant annulé ne doit pas rester en recette. **Période de prestation** : appliquez-l'à tous les chantiers de la période." },
+        { t: "Approuvez les cas 1 pour 1.", d: "Une facture, un chantier, une numéro A : rien à décider." },
+        { t: "Traitez les cas ambigus.", d: "**facture groupée** (plusieurs chantiers) : répartissez. **Annulation** : le montant annulé ne doit pas rester en recette. **Période de prestation** : appliquez-l'à tous les chantiers de la période." },
       ],
       systemreaktion: [
         "La coche RE se pose, le boîte chantiers porte la facture.",
@@ -305,7 +305,7 @@ export default {
   ],
 
   zusammen: [
-    ["**Sakra / Collaborateur**", "dépôt par le Sakra, contrôle par le LN-Management. Le motif de refus est transmis dans la langue du collaborateur."],
+    ["**Sakra / Collaborateur**", "dépôt par le Sakra, contrôle par le Gestion des LN. Le motif de refus est transmis dans la langue du collaborateur."],
     ["**Direction des opérations**", "les **Clarifications** lui sont adressées : effectif non concordant, date incohérente. Les réponses sont saisies depuis l'écran réalisation."],
     ["**Carburant**", "les deux profils traitent des reçus de carburant ; une coordination évite le double traitement."],
     ["**Statisticien**", "les acceptations constituent ses recettes ; les chantiers sans LN, des heures non facturables."],
@@ -325,7 +325,7 @@ export default {
       ["**LN déposé**", "un document est en attente de contrôle."],
       ["**Facture détectée**", "un rapprochement est en attente d'approbation."],
       ["**Reçu de carburant reçu**", "un justificatif est arrivé par le dossier de chantier."],
-      ["**Réponse à une Clarification**", "réponse de l'direction des opérations à une clarification."],
+      ["**Réponse à une Clarification**", "réponse de la direction des opérations à une clarification."],
       ["**Message sur le canal Sakra**", "un Sakra ou la direction s'adresse au groupe."],
     ],
     ausgeloest: [
@@ -333,13 +333,13 @@ export default {
       ["Refus d'un LN", "le Sakra, **avec le motif, dans sa langue**"],
       ["Deuxième refus", "le chef d'équipe (escalade automatique)"],
       ["Relance d'un LN manquant", "le Sakra, ou toute l'équipe s'il n'y en a pas"],
-      ["Dépôt d'une clarification", "l'direction des opérations, sur son écran réalisation"],
+      ["Dépôt d'une clarification", "la direction des opérations, sur son écran réalisation"],
     ],
   },
 
   fehler: [
     {
-      titre: "« Le chantier reste ohne LN alors que le document est là »",
+      titre: "« Le chantier reste sans LN alors que le document est là »",
       erkennen: "Le Sakra affirme avoir déposé, et l'avertissement persiste chez lui.",
       loesen: "Le document est déposé mais **non accepté**. La coche ne se pose qu'à l'acceptation. Ouvrez **Zu vérifier** et décidez.",
       danach: "L'acceptation pose la coche sur toute la période et éteint l'avertissement immédiatement.",
@@ -347,7 +347,7 @@ export default {
     {
       titre: "« Un LN couvre plusieurs jours mais un seul est coché »",
       erkennen: "La Baustellenbox reste incomplète alors que le document couvre toute la période.",
-      loesen: "Le LN a été rattaché à un jour au lieu du **Période de prestation**. Utilisez **Proposition akzeptieren** ou **Période auf alle Chantiers** : la coche se pose alors sur toutes les missions de la période.",
+      loesen: "Le LN a été rattaché à un jour au lieu du **Période de prestation**. Utilisez **Accepter la proposition** ou **Période sur tous les chantiers** : la coche se pose alors sur toutes les missions de la période.",
       danach: "La boîte passe complète, et les jours restants sortent de la file.",
     },
     {
@@ -357,9 +357,9 @@ export default {
       danach: "Le coût redevient unique sur le chantier, et la rentabilité se corrige.",
     },
     {
-      titre: "« Un chantier annulé apparaît dans ohne LN »",
+      titre: "« Un chantier annulé apparaît dans sans LN »",
       erkennen: "Une mission `Annulé` réclame un justificatif.",
-      loesen: "Cela ne doit pas arriver : un jour annulé n'exige aucun LN. Vérifiez le statut réel dans le planning semaine — il est peut-être passé en annulé **après** la demande. Posez une clarification à l'direction des opérations.",
+      loesen: "Cela ne doit pas arriver : un jour annulé n'exige aucun LN. Vérifiez le statut réel dans le planning semaine — il est peut-être passé en annulé **après** la demande. Posez une clarification à la direction des opérations.",
       danach: "Une fois le statut correct, la mission sort d'elle-même du décompte.",
     },
     {
@@ -379,7 +379,7 @@ export default {
     ],
     abends: [
       "**⏰ Fehlende anmahnen** pour tout ce qui reste sans LN.",
-      "Poser les **Clarifications** à l'direction des opérations pour les cas douteux.",
+      "Poser les **Clarifications** à la direction des opérations pour les cas douteux.",
       "Traiter les **Reçus de carburant** reçus, sans créer de doublon.",
       "Regarder l'onglet **Qualité Sakra** : qui décroche ?",
     ],
@@ -388,8 +388,8 @@ export default {
   quickref: [
     ["Contrôler un LN", "LN → Zu vérifier", "la coche se pose à l'**acceptation**"],
     ["Refuser un LN", "motif + note", "dites ce qu'il faut refaire"],
-    ["Couvrir une période", "✓ proposition akzeptieren", "un LN sur toutes les missions"],
-    ["Rattacher par numéro", "Nach A-Nummer", "utile pour les Sammelrechnungen"],
+    ["Couvrir une période", "✓ Accepter la proposition", "un LN sur toutes les missions"],
+    ["Rattacher par numéro", "Nach numéro A", "utile pour les factures groupées"],
     ["Réclamer", "⏰ Fehlende anmahnen", "pas de doublon, la 2ᵉ est une relance"],
     ["Contacter le client", "personne à contacter du chantier", "nom, téléphone, e-mail"],
     ["Corriger un rattachement", "neu zuordnen", "ne supprimez jamais pour redéposer"],
@@ -413,7 +413,7 @@ export default {
     ["**Période de prestation**", "la période couverte par un LN ou une facture."],
     ["**Sakra**", "le collaborateur désigné (fonction 150 SA) pour rapporter le LN."],
     ["**Rechnungsausgang**", "le registre des factures émises, importé dans l'app."],
-    ["**Sammelrechnung**", "une facture couvrant plusieurs chantiers."],
+    ["**facture groupée**", "une facture couvrant plusieurs chantiers."],
     ["**Clarification**", "une question posée à un autre service sur un cas précis."],
   ],
 
@@ -449,7 +449,7 @@ export default {
     endeTitel: "Avant de partir",
     ende: [
       "Réclamer tout ce qui reste sans LN.",
-      "Poser les clarifications à l'direction des opérations.",
+      "Poser les clarifications à la direction des opérations.",
       "Traiter les reçus de carburant sans créer de doublon.",
       "Vérifier le compteur « KOMPLETT (LN & RE) ».",
     ],
@@ -461,11 +461,11 @@ export default {
       "**Le 2ᵉ refus escalade tout seul.** N'attendez pas le troisième.",
     ],
     wenn: [
-      ["Le chantier reste « ohne LN »", "le document est déposé mais pas accepté"],
+      ["Le chantier reste « sans LN »", "le document est déposé mais pas accepté"],
       ["Un seul jour est coché", "rattachez le période de prestation, pas le jour"],
       ["Un reçu de carburant compte double", "traité aussi côté carburant — cherchez dans le centre de données"],
       ["Un jour storniert réclame un LN", "vérifiez le statut réel, posez une clarification"],
-      ["Le Sakra ne répond pas", "passez par l'personne à contacter du client"],
+      ["Le Sakra ne répond pas", "passez par la personne à contacter du client"],
     ],
   },
 };
