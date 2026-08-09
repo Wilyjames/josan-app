@@ -30,6 +30,21 @@ const INK = [0, 0, 0], LINIE = [0, 0, 0];
 const fh = (x) => (x == null || x === "" ? "" : (Math.round((+x || 0) * 100) / 100).toLocaleString("de-DE"));
 const eu = (x) => (x == null ? "" : (Math.round((+x || 0) * 100) / 100).toLocaleString("de-DE", { minimumFractionDigits: 2 }));
 
+// 09.08 : le mois EN TOUTES LETTRES sur le document officiel.
+//  `kopf.monat` vaut « 2026-08 » — la bonne valeur technique, celle qui trie
+//  les fichiers dans l'ordre chronologique, et c'est très bien pour le NOM du
+//  fichier. Mais le PDF l'imprimait tel quel dans la case « Monat: » du
+//  gabarit, là où l'écran affiche « August 2026 ». Un Stundenzettel remis à un
+//  salarié ou à un contrôleur ne porte pas une date ISO.
+const MONAT_LANG = ["Januar", "Februar", "März", "April", "Mai", "Juni",
+  "Juli", "August", "September", "Oktober", "November", "Dezember"];
+const monatLang = (m) => {
+  const t = String(m || "").match(/^(\d{4})-(\d{2})$/);
+  if (!t) return String(m || "");
+  const nom = MONAT_LANG[+t[2] - 1];
+  return nom ? `${nom} ${t[1]}` : String(m);
+};
+
 /** Dessine UN mois sur le gabarit — la page courante du document. */
 function zeichneSeite(doc, autoTable, d) {
   const W = doc.internal.pageSize.getWidth();
@@ -40,7 +55,7 @@ function zeichneSeite(doc, autoTable, d) {
   doc.setFont("helvetica", "bold"); doc.setFontSize(9); doc.setTextColor(...INK);
   doc.text(d.kopf.firma, M, 32);
   doc.text(d.kopf.titel, M + contentW * 0.24, 32);
-  doc.text(`Monat: ${d.kopf.monat}`, M + contentW * 0.55, 32);
+  doc.text(`Monat: ${monatLang(d.kopf.monat)}`, M + contentW * 0.55, 32);
   doc.text("Stand - Arbeitsvertrag", W - M, 32, { align: "right" });
   doc.text(`Mitarbeiter: ${d.kopf.mitarbeiter}`, M, 50);
   doc.text(`Jahr: ${d.kopf.jahr}`, M + contentW * 0.55, 50);
