@@ -690,8 +690,21 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                       <td className="b">{(artById.get(b.artikelId) || {}).name || b.artikelId}</td>
                       <td className="r">{b.menge}</td>
                       <td className="fns">{b.baustelle || "—"}</td>
-                      <td className="fns">{b.empfaenger || b.wer || "—"}</td>
+                      {/* 09.08 : l'AUTEUR n'est pas le DESTINATAIRE.
+                          Le repli `b.empfaenger || b.wer` affichait celui qui
+                          avait saisi l'écriture dans la colonne « Empfänger ».
+                          Sur une ligne de Rückgabe, `empfaenger` est null par
+                          construction — le journal montrait donc l'opérateur,
+                          en l'occurrence l'adresse e-mail du compte connecté,
+                          dans un tableau destiné à « Teamleitung &
+                          Geschäftsführung ». Faux, et une donnée personnelle
+                          exposée pour rien. Un retour n'a pas de destinataire :
+                          il va au Lager, et c'est ce qu'on écrit. L'auteur
+                          garde sa place — dans la colonne Documentation, là où
+                          il appartient. */}
+                      <td className="fns">{b.empfaenger || (b.typ === "rueckgabe" ? tt("Lager") : "—")}</td>
                       <td className="fns"><b>{tt(b.zustand || "einsatzbereit")}</b>{b.notiz ? ` · ${b.notiz}` : ""}
+                        {b.wer ? <span className="fns"> · {tt("erfasst von")} {b.wer}</span> : null}
                         {b.quelle === "transfer" && <span className="wchip blue" style={{marginLeft:4}}>⇄ {tt("Transfer")}</span>}
                         {b.quelle === "storno" && <span className="wchip amber" style={{marginLeft:4}}>{tt("Storno-Rückbuchung")}</span>}
                         {b.storniert && <span className="wchip red" style={{marginLeft:4}} title={(b.storniertGrund||"")+(b.storniertVon?` · ${b.storniertVon}`:"")}>{tt("storniert")}</span>}
