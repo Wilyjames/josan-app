@@ -245,6 +245,76 @@ planifiées, pas le nombre de Schichten.
 
 ---
 
+## S-005 — L'Einsatzleitung déplace la Schicht de 20:00 à 22:00 · chaîne `U-003` · **FAIL puis PASS après correction**
+
+### Scénario
+La Schicht du lundi 10.08 est confirmée par MA-01 et MA-02. L'Einsatzleitung
+change son horaire de `20:00-05:00` en `22:00-05:00`.
+
+### SOLL (§7 du cahier)
+```text
+ancienne confirmation annulée
+Mitarbeiter repasse rouge
+heures non comptées tant que nouvelle confirmation absente
+```
+
+### IST initial — **FAIL**
+MA-01 et MA-02 restent **verts**. Et les heures confirmées **augmentent** :
+`16:30 h` → `20:30 h`. L'app comptait comme confirmées des heures que personne
+n'avait acceptées à ce nouvel horaire.
+
+### Erreur — la cause, lue dans le magasin
+
+`state:conf2` portait pourtant la bonne empreinte :
+`"v":"2026-08-10|20:00-05:00|FINALTEST-BAU-001||100 SI"`.
+
+Mais `state:conf` — la projection **v1**, marque de *semaine* — portait un
+horodatage **postérieur de 0,5 s** : chaque confirmation écrit d'abord l'entrée
+tri-état, **puis** sa projection v1. Le last-write-wins de `statusFuer` choisit
+donc systématiquement le v1, et `leseLegacyConf` rend `v:null, snap:null`. Le
+contrôle « la Schicht a-t-elle bougé depuis ? » ne s'exécutait **jamais** — pas
+seulement ici : pour **aucune** confirmation passée par le chemin normal.
+
+Autrement dit, tout le §3.4 — empreinte, comparaison champ par champ, bandeau
+« Geändert — bitte neu bestätigen » — était écrit, testé, et sans effet.
+
+### Correction
+Le LWW garde son sens quand les deux sources disent des choses **différentes**
+(un v1 plus récent qu'un refus reste une décision concurrente — le banc
+l'affirme toujours). Quand elles disent la **même** chose, il n'y a pas de
+conflit : seule l'une sait à quelle version elle se rapporte. On lui emprunte
+son empreinte (`logic.js`, `statusFuer`).
+
+**Bancs :** la Schicht déplacée repasse orange · le vert immobile reste vert ·
+la divergence réelle reste arbitrée par l'horodatage.
+
+### IST après correction — **PASS**, mesuré en production
+| Élément | Avant | Après |
+|---|---|---|
+| MA-01 lundi | vert | **orange** (`bst-nm-orange`) |
+| MA-02 lundi | vert | **orange** |
+| MA-03 lundi | rouge (refusé) | rouge — inchangé |
+| MA-03 **mardi** | vert | **vert** — non touché |
+| En-tête | `2/3 · 20:30 h` | **`0/3 bestätigt · 7:30 h`** |
+
+Le point qui prouve que l'empreinte est bien **par Schicht** : le mardi de MA-03,
+qui n'a pas bougé, garde sa confirmation. Seul le jour modifié la perd.
+
+### Méthode navigateur
+Wochenplan → clic sur la tuile de la Baustelle → champ horaire du lundi,
+triple-clic, saisie `22:00-05:00` → *Zuklappen* → rechargement. Lecture des
+classes `bst-nm-*` des champs de nom **et** de l'en-tête chiffré. La cause a été
+lue dans `localStorage` (`spiegel:state:conf` et `spiegel:state:conf2`) — en
+lecture seule, jamais en écriture.
+
+**Piège de déploiement rencontré :** après `npm run deploy`, le Service Worker a
+continué de servir l'ancien bundle malgré `registration.update()` et un
+rechargement. Il a fallu `unregister()` + vidage des `caches`. **Conséquence
+pour l'équipe : une correction déployée n'atteint pas forcément les téléphones
+au rechargement suivant.** À traiter comme scénario à part (famille F15).
+
+---
+
 ## Bilan à ce stade
 
 | Scénario | Verdict | Défauts trouvés | Corrigés |
@@ -252,7 +322,13 @@ planifiées, pas le nombre de Schichten.
 | S-001 | **PASS** | — | — |
 | S-002 | **PASS** | 2 | 2, déployés et revérifiés en production |
 | S-003 | **PASS** | — | — |
+| S-005 | **PASS** après correction | 1 — **majeur** | 1, déployé et revérifié |
 
-Deux défauts trouvés en trois scénarios, dont un **dormant** au sens exact du
-cahier. Aucun n'aurait été trouvé par un test de module : il fallait qu'une
-personne refuse pour qu'un autre profil regarde son écran.
+**Trois défauts en quatre scénarios**, dont un dormant et un qui neutralisait une
+règle entière du cahier. Aucun des trois n'aurait été trouvé par un test de
+module : il a fallu qu'une personne refuse pour qu'un autre profil regarde son
+écran, et qu'une Schicht déjà confirmée soit déplacée pour que l'empreinte serve.
+
+Les 5 059 tests unitaires passaient avant chacune de ces corrections. Ils ne
+mentaient pas — ils ne posaient simplement pas la question. C'est ce que ce
+format de test ajoute.
