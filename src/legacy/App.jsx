@@ -8,7 +8,7 @@ import { C, css, FONT_STACK } from "../styles.js";
 import { LOGO } from "../lib/logo.js";
 import { LANG, tt, ttFor, LANGS, setActiveLang, activeLocale } from "../i18n.js";
 import { supabase } from "../supabase.js";
-import { DAYS, DAYS_S, isoWeek, dateLabel, isoDay, weekTagFor, weekLabel, dayDate, revDate, today0, monthKey, monthLabel } from "../lib/dates.js";
+import { DAYS, DAYS_S, isoWeek, dateLabel, isoDay, weekTagFor, weekLabel, dayDate, revDate, today0, tageBis, monthKey, monthLabel } from "../lib/dates.js";
 import { setVerlaufAkteur, logEreignis } from "../lib/verlauf.js";
 import { schichtStatusSpur } from "../lib/planspur.js";
 import { wochenFenster, inBloecken, ordneNachIndex } from "../lib/ladeplan.js";
@@ -6102,7 +6102,24 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
   return(<>
     <div className="ma-week"><WeekPicker data={data} wi={wi} setWi={setWi}/>
       <span className="ma-hsum">{eins.length} {tt("Einsätze ·")} {fmtH(total)} h</span></div>
-    {next&&(()=>{const diff=next.start-now;const dLeft=Math.floor(diff/864e5);
+    {next&&(()=>{const diff=next.start-now;
+      // ============================================================
+      //  Test final 09.08 · S-077 (montage) — « IN 2 TAGEN » ET « In 3 Tagen »
+      //  SUR LA MÊME CARTE, ET AUCUN DES DEUX N'ÉTAIT LE BON JOUR.
+      //
+      //  `Math.floor(diff/864e5)` mesure une DURÉE, pas une distance de jours.
+      //  Mesuré sur l'écran de Daniel Hebinger, dimanche 23:55, pour une
+      //  Schicht le mercredi 07:00 : la durée vaut 2 j 7 h, donc la carte
+      //  titrait « IN 2 TAGEN » — c'est-à-dire mardi. Il est attendu mercredi.
+      //
+      //  Le cas dangereux est le voisin : une Schicht DEMAIN 06:00, regardée
+      //  ce soir 23:00, ne laisse que 7 h — `dLeft` tombe à 0 et la carte
+      //  annonce « HEUTE ». L'homme lit « aujourd'hui » la veille au soir.
+      //
+      //  La règle vit dans `lib/dates.js` (`tageBis`) — un seul endroit compte
+      //  les jours, et il est testable sans React.
+      // ============================================================
+      const dLeft=tageBis(next.start,now);
       const u=dLeft<=0?"today":dLeft<=1?"d1":dLeft<=3?"d3":"far";
       return(<div className={"next-card "+u}>
         <div className="next-top"><span className="next-kick">{dLeft<=0?tt("HEUTE"):dLeft===1?tt("MORGEN"):`${tt("IN")} ${dLeft} ${tt("TAGEN")}`} {tt("· NÄCHSTE SCHICHT")}</span>
@@ -6110,7 +6127,11 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
         <div className="next-main"><b>{next.baustelle}</b><span>{next.uhrzeit} · {next.funktion}</span></div>
         {next.tp&&<div className="next-psa soft">📍 {next.tp}</div>}
         {(u==="d1"||u==="today")&&<div className="next-psa">{tt("⚑ Bereitlegen:")} {psaFor(data.stammdaten,next.funktion).slice(0,3).map(tt).join(" · ")} …</div>}
-        {u==="d3"&&<div className="next-psa soft">{tt("In 3 Tagen Einsatz — Anfahrt & Ausrüstung prüfen.")}</div>}</div>);})()}
+        {/* Le seau « d3 » couvre 2 ET 3 jours : la phrase annonçait « In 3 Tagen »
+            dans les deux cas — un nombre codé en dur, contredit par le titre de
+            sa propre carte. Elle ne dit plus le nombre : il est déjà écrit deux
+            fois au-dessus. Elle dit ce qu'il faut FAIRE. */}
+        {u==="d3"&&<div className="next-psa soft">{tt("Einsatz rückt näher — Anfahrt & Ausrüstung prüfen.")}</div>}</div>);})()}
     <div className="wecker-row">
       <button className="btn-ics" onClick={()=>{downloadText(`Josan_Schichten_${slug(name)}.ics`,buildICS(name,data,hinweise),"text/calendar");toast(tt("Kalender geladen"));}}>
         {tt("⏰ Wecker laden (.ics)")}<small>{tt("3 Tage · 1 Tag · 2 Std vorher")}</small></button>

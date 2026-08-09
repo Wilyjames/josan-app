@@ -15,6 +15,28 @@ export function weekLabel(w){const m=revDate(w.monday),e=m?new Date(m.getTime()+
 export function dayDate(mon,tag){const m=revDate(mon);if(!m)return null;const d=new Date(m);d.setDate(d.getDate()+tag);return d;}
 export function revDate(x){if(x instanceof Date)return x;if(typeof x==="string"){const d=new Date(x);return isNaN(d)?null:d;}return null;}
 export const today0=()=>{const t=new Date();t.setHours(0,0,0,0);return t;};
+// ------------------------------------------------------------
+//  Test final 09.08 · DISTANCE EN JOURS ≠ DURÉE RESTANTE.
+//
+//  Mesuré sur l'écran de Daniel Hebinger : la carte « nächste Schicht »
+//  calculait `Math.floor((start-now)/864e5)` et appelait ça un nombre de
+//  jours. Dimanche 23:55 pour une Schicht mercredi 07:00, la durée vaut
+//  2 j 7 h — la carte titrait « IN 2 TAGEN », c'est-à-dire mardi.
+//
+//  Le cas qui coûte est le voisin : une Schicht DEMAIN 06:00, regardée ce
+//  soir 23:00, ne laisse que 7 heures — la durée arrondie tombe à 0 et
+//  l'écran annonce « HEUTE » la veille au soir.
+//
+//  « Dans combien de jours » se compte de minuit à minuit. `Math.round`
+//  absorbe les journées de 23 ou 25 heures des changements d'heure : sans
+//  lui, la nuit du passage à l'heure d'été décalerait tout d'un jour.
+// ------------------------------------------------------------
+export function tageBis(ziel,jetzt=new Date()){
+  const z=revDate(ziel),n=revDate(jetzt);
+  if(!z||!n)return null;
+  const a=new Date(z);a.setHours(0,0,0,0);
+  const b=new Date(n);b.setHours(0,0,0,0);
+  return Math.round((a-b)/864e5);}
 // Bloc 2 (mission 48) : fuseau Europe/Berlin — « Chaque Verlauf doit contenir
 // une date et une heure complètes. » Ces deux formateurs sont LA façon
 // d'afficher un horodatage de trace : jamais un jour/mois sans année, jamais
