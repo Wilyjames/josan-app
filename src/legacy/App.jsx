@@ -6204,7 +6204,15 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
       {week&&!eins.length&&!DAYS.some((_,d)=>isAbsent(abs,name,dayDate(week.monday,d)))&&<Empty>{tt("Diese Woche hast du keine Einsätze — genieß die freie Zeit. 🌿")}</Empty>}
     </div>
     <div className="cbar">{week&&(()=>{  /* P2 : barre récap du tri-état (l'action passe par le repository) */
-      if(!eins.some(e=>e.wirk.zaehlt))return<button className="cbtn" disabled>{tt("Diese Woche keine Einsätze")}</button>;
+      // Test final 09.08 · S-002 : une Schicht PAS ENCORE confirmée porte
+      // `zaehlt:false` — c'est la porte de confirmation (woche.js:215), pas une
+      // absence de Schicht. En ne testant que `zaehlt`, cette barre annonçait
+      // « Diese Woche keine Einsätze » à un Mitarbeiter dont la mission était
+      // affichée juste au-dessus, en attente de SA réponse — et elle escamotait
+      // du même coup le bouton « Wochenplan bestätigen », précisément dans le
+      // seul état où il sert. `SchichtBestaetigung.jsx:25` avait déjà été
+      // corrigé pour ce piège ; la barre était restée en arrière.
+      if(!eins.some(e=>e.wirk.zaehlt||e.unbestaetigt))return<button className="cbtn" disabled>{tt("Diese Woche keine Einsätze")}</button>;
       if(best.alleGruen)return<div className="cok">{tt("✓ Plan bestätigt · danke")}</div>;
       if(best.offene.length)return<button className="cbtn" disabled={bstBusy} onClick={wocheOk}>{tt("Wochenplan bestätigen")} ({best.offene.length})</button>;
       if(best.geaenderte.length)return<div className="cbar-hint">⚠ {tt("Geänderte Schichten bitte neu bestätigen")}</div>;

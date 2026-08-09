@@ -64,6 +64,21 @@ describe("La porte : sans confirmation, rien ne remonte", () => {
     expect(computeWeek(w).net, "⑤ la Wochenbilanz ne voit rien").toBe(0);
   });
 
+  // Test final 09.08 · S-002. La barre du bas de la vue MA annonçait
+  // « Diese Woche keine Einsätze » à quelqu'un dont la mission était affichée
+  // juste au-dessus — et escamotait « Wochenplan bestätigen » dans le seul
+  // état où il sert. Cause : elle testait `zaehlt` seul.
+  it("une semaine dont la seule Schicht est NON confirmée n'est PAS une semaine vide", () => {
+    const w = mkWeek(MONTAG_NEU, "10.08-16.08");
+    setBestaetigungsTor({ conf: {}, conf2: {} });
+    const eins = weekEinsaetze(w);
+    expect(eins.length, "la Schicht existe bel et bien").toBeGreaterThan(0);
+    expect(eins.some((e) => e.wirk.zaehlt),
+      "le piège : `zaehlt` seul dit « rien cette semaine »").toBe(false);
+    expect(eins.some((e) => e.wirk.zaehlt || e.unbestaetigt),
+      "l'idiome juste, celui de woche.js — il y a bien quelque chose à confirmer").toBe(true);
+  });
+
   it("AVANT le Stichtag, le passé reste ce qu'il était — on ne réécrit pas des salaires versés", () => {
     const w = mkWeek(MONTAG_ALT, "13.07-19.07");
     setBestaetigungsTor({ conf: {}, conf2: {} });
