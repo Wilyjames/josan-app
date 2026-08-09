@@ -961,6 +961,59 @@ tant que le refus n'est pas remplacé, la ligne reste au plan.
 
 ---
 
+## S-031 (fin) — la proposition arrive · **PASS**, avec une anomalie de chiffre à instruire
+
+Une fois `FINALTEST-FZ-01` attribué à `FINALTEST-MA-01` (`👤 FINALTEST-MA-01 ·
+seit 09.08.26`, avec sa période — l'app crée une `🕓 Historie (1)`), l'analyse
+du 10.08 sur `FINALTEST-BAU-002` produit enfin :
+
+```text
+VORSCHLÄGE (1)
+FINALTEST-BAU-002   SEHR GUT GEEIGNET   🕐 08:00
+−3843,4 KM · 326,7 L · 588,04 €
+👤 Fahrer: FINALTEST-MA-01   🚐 FINALTEST-FZ-01 · 4 Plätze
+🧍 FINALTEST-MA-04 (+0 km)
++ gleiche Anfangszeit   + gleiche Wohngegend
++ kleiner Umweg (0 km) — gleiche Richtung   + Dienstfahrzeug schon verfügbar
+− Kapazität kaum genutzt
+[✓ Bestätigen (2 👥)]  [✗ Ablehnen (mit Grund)]
+```
+
+**Ce qui est excellent** : le moteur nomme le conducteur, le véhicule, sa
+capacité, le passager et son détour ; il énumère **le pour ET le contre** — y
+compris « capacité à peine utilisée », un argument contre sa propre proposition ;
+et le refus exige un motif, comme le §10 l'impose.
+
+### ⚠ ANOMALIE À INSTRUIRE — une économie de 588 € sortie de nulle part
+
+**3 843,4 km** économisés pour deux personnes sur **une** vacation. L'arithmétique
+du code (`logic.js:809-817`) : avec deux personnes à la même adresse et zéro
+détour, `kmReferenz = 4d` et `kmFahrgemeinschaft = 2d`, donc l'économie vaut
+**2d**. Il faudrait donc **d ≈ 1 921 km** entre Saarbrücken et le chantier.
+
+**La cause est visible dans la ligne elle-même :**
+```js
+const einzeln = alle.map((p) => dist(p.start, baustellenAdr || baustelle));
+```
+`FINALTEST-BAU-002` **n'a pas d'adresse**. Le code retombe alors sur
+`baustelle` — c'est-à-dire le **nom** du chantier — traité comme un lieu.
+
+**Pourquoi ça compte au-delà de l'affichage** : le §6 veut que l'économie du
+covoiturage **remonte à Statistik**. Une économie fabriquée à partir d'une
+adresse non résolue fausserait la rentabilité du chantier — et personne ne
+saurait d'où vient le chiffre.
+
+**Le code sait déjà ne rien dire quand il ne sait pas** : `ersparnisRechnen`
+rend `null` partout si `kmReferenz` est `null`, et `kmReferenz` n'est calculé que
+si *toutes* les distances sont connues. Le maillon à examiner est donc `dist()` :
+il rend un nombre là où il devrait rendre `null`.
+
+**Non corrigé à ce stade** — une fonction de géodistance se touche en connaissant
+son contrat et ses appelants. Consigné comme prochaine correction, avec le calcul
+qui la prouve.
+
+---
+
 ## Bilan à ce stade
 
 | Scénario | Verdict | Défauts trouvés | Corrigés |
@@ -978,6 +1031,7 @@ tant que le refus n'est pas remplacé, la ligne reste au plan.
 | S-031 | **PASS** sur l'explication | — | données de test à compléter |
 | S-022 | **PASS** (chemin Fuhrpark) | 1 — **date du verrou** | 1, déployé |
 | S-121 | **PASS** | — | — |
+| S-031 (fin) | **PASS** | 1 — économie fantôme | à corriger (geo) |
 | Paie · clôture | **corrigé** sur son point indiscutable | 2 — dont un décalage de date | 2, déployés et revérifiés |
 | Rôles serveur | **corrigé** | 3 listes divergentes + 1 mapping | 2 déployés, 2 migrations à appliquer |
 
