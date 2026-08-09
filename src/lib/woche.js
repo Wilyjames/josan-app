@@ -261,6 +261,25 @@ export function blockDays(week){const out=[];if(!week)return out;
     if(D.uhrzeit||D.kunde||D.anr)out.push({tag:d,name:(b.titles[d]||b.titles.find(Boolean)||"—"),
       uhrzeit:D.uhrzeit,kunde:D.kunde,anr:D.anr,ln:isX(D.ln),lo:isX(D.lo),re:isX(D.re),
       status:D.status,kritisch:clean(D.kritisch).toUpperCase()==="JA",block:bi});}});return out;}
+// ------------------------------------------------------------
+//  Test final 09.08 · S-075 — LES SCHICHTEN EN « PROBLEM », NOMMÉES UNE FOIS.
+//
+//  Mesuré en production : une Schicht en cours passée à « Problem » ne
+//  produisait RIEN. Le Cockpit de l'Einsatzleitung affichait « Keine Konflikte
+//  — sauber geplant », le radar du Teamleiter « Keine Eskalation — alles im
+//  grünen Bereich », et la cloche restait à 89 notifications. Le statut n'était
+//  qu'une pastille orange sur le Wochenplan.
+//
+//  Le Cockpit savait pourtant dire « Problem gemeldet » — mais seulement pour
+//  un MESSAGE de Mitarbeiter (msgTopic === "problem"). Le constat de
+//  l'Einsatzleitung, lui, n'avait pas de destinataire.
+//
+//  La liste vit ICI, à côté du catalogue de statuts, pour que les deux écrans
+//  qui la montrent lisent la MÊME chose : une règle écrite dans un composant
+//  serait fausse dans l'autre dès la première divergence.
+// ------------------------------------------------------------
+export function problemSchichten(week){
+  return blockDays(week).filter(b=>clean(b.status)==="Problem");}
 export function computeWeek(week,nameOf){const E0=weekEinsaetze(week),BD=blockDays(week);const perMA={},perFn={},status={};
   const nm=nameOf||((e)=>e.name); // Standard: Gemeldet-first · Wochenbilanz-Tabellen: Abgerechnet-first (Ausnahme Doppelschicht)
   const E=E0.filter(e=>e.wirk.zaehlt); // Storniert / Ausfall unbezahlt / Ausfall offen zählen nirgends

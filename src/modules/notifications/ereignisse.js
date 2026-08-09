@@ -38,6 +38,23 @@ export function baustelleStorniertNotif(maId, baustelle, status, ziel = {}) {
   };
 }
 
+/** Test final 09.08 · S-075 — une Schicht passe sur « Problem ».
+ *  Ce n'est PAS une annulation : la Schicht a lieu, elle est payée, et
+ *  quelque chose a mal tourné. Le destinataire est donc la Teamleitung,
+ *  dont le métier EST l'escalade — pas le Mitarbeiter : nommer un problème
+ *  sur un chantier n'accuse personne, et une notification personnelle le
+ *  ferait lire comme une accusation. */
+export function schichtProblemNotif(baustelle, { tag = "", grund = null, ziel = {} } = {}) {
+  return {
+    an: "dispo:teamleiter",
+    typ: "schicht_problem",
+    prioritaet: "kritisch",
+    titel: "Schicht auf Problem-Status",
+    text: `${baustelle || "—"}${tag ? " · " + tag : ""} — die Einsatzleitung hat ein Problem festgestellt${grund ? `: ${grund}` : ""}. Ursache klären und Folgen prüfen.`,
+    ziel: { view: "plan", ...ziel },
+  };
+}
+
 /** Suppression definitive d'un chantier par la Disposition. Les anciennes
  * notifications du chantier sont purgees par la cascade ; ce message neuf est
  * le seul qui reste afin que chaque Mitarbeiter retire l Einsatz de son plan. */

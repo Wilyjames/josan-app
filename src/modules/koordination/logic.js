@@ -475,9 +475,15 @@ export function mitarbeiterDashboard({ mitarbeiter = [], stundenJeName = new Map
 //     en retard (déjà signalées ailleurs, ici agrégées pour la coordination).
 // ============================================================
 export function eskalationen({ lnAbgelehnt2x = [], bestaetigungOffen = 0, belegeFehlen = 0,
-  dokAbgelaufen = 0, kraftstoffOffen = 0, todosUeberfaellig = 0 } = {}) {
+  dokAbgelaufen = 0, kraftstoffOffen = 0, todosUeberfaellig = 0, problemSchichten = [] } = {}) {
   const E = [];
   const push = (schwere, ic, text, ziel) => E.push({ schwere, ic, text, ziel });
+  // Test final 09.08 · S-075 : une Schicht en « Problem » est une escalade —
+  // c'est le seul écran de la maison dont le métier est de la porter. Sans
+  // cette ligne, le radar annonçait « alles im grünen Bereich » pendant
+  // qu'une Schicht en cours était marquée en défaut.
+  if ((problemSchichten || []).length)
+    push("rot", "🚧", `${problemSchichten.length} Schicht(en) auf Problem-Status — Ursache klären`, "plan");
   if ((lnAbgelehnt2x || []).length)
     push("rot", "✅", `${lnAbgelehnt2x.length} LN abgelehnt — Eskalation (Sakra nachfassen)`, "ln");
   if (num(bestaetigungOffen) > 0)

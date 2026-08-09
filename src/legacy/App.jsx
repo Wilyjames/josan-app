@@ -34,13 +34,13 @@ import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataU
 import { DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, vornameVon, DISPO_ALLOW, darfSchreiben, DARF_RECHTE_AENDERN, BILANZ_SECS, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER, droleListe } from "../lib/roles.js";
 import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setPausenregel, normSd, isSakraFn, netMinutes, maByName, rateFor } from "../lib/lohn.js";
 import { PSA_BASE, PSA, SAFE_BASE, SAFE, psaFor, safeFor } from "../lib/psa.js";
-import { FUNKTIONEN, STATUS, statusLabel, einsaetzeImZeitraum, MAT_STATUS, packWeek, unpackWeek, emptyBlock, weekEinsaetze, blockDays, computeWeek, allEinsaetze, weekIndexForDate, sakraOf, buildAbsences, isAbsent, nextShifts, buildICS, weekAuslastung, auslastungStufe, ruheVerstoesse, AUSLASTUNG_SEUIL_H, noteStufe, aktiveBaustellenNamen, setDurchfuehrung, setBestaetigungsTor } from "../lib/woche.js";
+import { FUNKTIONEN, STATUS, statusLabel, einsaetzeImZeitraum, MAT_STATUS, packWeek, unpackWeek, emptyBlock, weekEinsaetze, blockDays, problemSchichten, computeWeek, allEinsaetze, weekIndexForDate, sakraOf, buildAbsences, isAbsent, nextShifts, buildICS, weekAuslastung, auslastungStufe, ruheVerstoesse, AUSLASTUNG_SEUIL_H, noteStufe, aktiveBaustellenNamen, setDurchfuehrung, setBestaetigungsTor } from "../lib/woche.js";
 import { planungRepository } from "../data/repositories/planung.js";
 import { queryClient } from "../data/queryClient.js";
 import { useQuery } from "@tanstack/react-query";
 import { NotificationBell, PushOptIn } from "../modules/notifications/index.js";
 import { notificationsRepository, seedeDemoNotifications } from "../modules/notifications/repository.js";
-import { stornoNotifikationen, materialGeplantNotif, istStornoStatus, schichtZuweisungNotif, schichtAenderungNotif, baustelleGeloeschtNotif } from "../modules/notifications/ereignisse.js";
+import { stornoNotifikationen, materialGeplantNotif, istStornoStatus, schichtZuweisungNotif, schichtAenderungNotif, baustelleGeloeschtNotif, schichtProblemNotif } from "../modules/notifications/ereignisse.js";
 import { sicheresZiel } from "../modules/notifications/logic.js";
 import { useBestaetigung, useUnbestaetigt, SchichtBestaetigung, GanzeWocheLeiste, UnbestaetigtBoard, seedeDemoBestaetigung, bestaetigungRepository, sKey as bstKey, schnappschuss as bstSchnappschuss, alleSchichtenVon as bstAlleSchichten, selbstAntwortErlaubt, wochenBilanz } from "../modules/bestaetigung/index.js";
 import { rueckRepository } from "../modules/bestaetigung/repository.js";
@@ -1492,6 +1492,12 @@ function Cockpit({data,antraege,msgs,goto,qualis,drole,waState,fin,fuelwk,abschl
       warns.push({t:dl<0?`Nachweis ABGELAUFEN: ${qq.name} — ${nm}`:`Nachweis läuft in ${dl} Tagen ab: ${qq.name} — ${nm}`,c:dl<0?C.red:C.amber});}});
   msgs.filter(m=>m.from==="ma"&&!m.rd&&msgTopic(m)==="problem").forEach(m=>
     warns.push({t:`⚠ Problem gemeldet — ${m.name}: ${m.text.replace(/^⚠?\s*PROBLEM\s*·?\s*/i,"").slice(0,90)}`,c:C.red}));
+  // Test final 09.08 · S-075 : le cockpit savait nommer le problème REMONTÉ par
+  // un Mitarbeiter (ligne au-dessus) et ignorait celui que l'Einsatzleitung
+  // constate elle-même. Une Schicht marquée « Problem » reste sur cet écran
+  // tant que le statut tient — la notification se lit une fois, le radar dure.
+  problemSchichten(week).forEach(b=>
+    warns.push({t:`🚧 ${tt("Schicht auf Problem-Status")}: ${b.name} — ${tt(DAYS[b.tag])}${b.uhrzeit?` · ${b.uhrzeit}`:""} — ${tt("Ursache klären")}`,c:C.red}));
   msgs.filter(m=>m.from==="ma"&&!m.rd&&m.text&&m.text.startsWith("✋ ABSAGE")).forEach(m=>
     warns.push({t:`${m.text.slice(0,110)} — ${m.name}`,c:C.amber}));
   if(week)E.forEach(e=>{const m=maByName(data.stammdaten,e.name);const dd=dayDate(week.monday,e.tag);
@@ -2097,7 +2103,10 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     // Le motif se demande AVANT l'écriture (il appartient à la même décision),
     // mais un prompt annulé n'annule PAS le changement de statut.
     let grund=null;
-    if(!nurLesen&&istStatus&&altStatus!==neuStatus&&wirdStorniert){
+    // S-075 : « Problem » rejoint les statuts qui demandent leur motif. Une
+    // escalade sans cause n'est pas exploitable par celui qui la reçoit, et le
+    // motif voyage jusqu'au Verlauf ET jusqu'à la notification.
+    if(!nurLesen&&istStatus&&altStatus!==neuStatus&&(wirdStorniert||neuStatus==="Problem")){
       try{grund=window.prompt(tt("Grund für diesen Status? (kommt in den Verlauf)"))||null;}
       catch{grund=null;}
     }
@@ -2114,6 +2123,17 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     }
     if(wirdStorniert){
       try{meldeStorno(bi,d,v);}catch(err){console.warn("[plan] Storno-Notif",err);}
+    }
+    // Test final 09.08 · S-075 — LE CONSTAT « PROBLEM » A ENFIN UN DESTINATAIRE.
+    // Mesuré en production : la bascule sur « Problem » n'émettait rien (cloche
+    // inchangée à 89), et les deux écrans qui devraient la porter affichaient
+    // « sauber geplant » et « alles im grünen Bereich ». Le Verlauf, lui,
+    // enregistrait déjà le changement — la trace existait, la remontée non.
+    if(istStatus&&altStatus!==neuStatus&&neuStatus==="Problem"){
+      try{const b=week.blocks[bi];const baustelle=(b&&(b.titles[d]||b.titles.find(Boolean)))||"—";
+        melde(schichtProblemNotif(baustelle,{tag:tt(DAYS[d]),grund,
+          ziel:{wi,weekTag:week.tag,block:bi,tag:d}}));}
+      catch(err){console.warn("[plan] Problem-Notif",err);}
     }
     if((f==="uhrzeit"||f==="tp")&&clean(v)){
       try{meldeAenderung(bi,d);}catch(err){console.warn("[plan] Änderungs-Notif",err);}

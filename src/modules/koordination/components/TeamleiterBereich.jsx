@@ -14,6 +14,7 @@ import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { isoDay, dateLabel } from "../../../lib/dates.js";
 import { clean } from "../../../lib/format.js";
+import { problemSchichten } from "../../../lib/woche.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { useKoordination } from "../hooks.js";
 import { useLeitstand } from "../../kraftstoff/hooks.js";
@@ -57,6 +58,8 @@ function useKennzahlen({ ko, week, lnState, mitarbeiter, einstellungen }) {
       dokAbgelaufen: npl.length,
       lnOffen: lnBil.ohneLn, lnAbgelehnt,
       todosUeberfaellig,
+      // S-075 : les Schichten marquées « Problem » de la semaine affichée.
+      problemSchichten: week ? problemSchichten(week) : [],
     };
   }, [einstellungen, lt.anfragen, vw.maDokumente, vw.dokumentTypen, vw.maFunktionen, week, lnState, mitarbeiter, ko.todos]);
 }
@@ -72,6 +75,7 @@ function KoordCockpit({ ko, kz, istErreichbar, goto }) {
     lnAbgelehnt2x: kz.lnAbgelehnt, bestaetigungOffen: 0,
     belegeFehlen: kz.belegeFehlen, dokAbgelaufen: kz.dokAbgelaufen,
     kraftstoffOffen: kz.kraftstoffOffen, todosUeberfaellig: kz.todosUeberfaellig,
+    problemSchichten: kz.problemSchichten,
   });
   const anfragenAlleBeantwortet = kz.kraftstoffOffen === 0 && kz.lnOffen === 0;
 

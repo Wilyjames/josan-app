@@ -2132,6 +2132,102 @@ Schicht normale non confirmée reste refusée — la porte n'a pas cédé.
 
 ---
 
+# S-075 — UN PROBLÈME QUE PERSONNE NE VOYAIT
+
+**Univers ajouté.** `FINALTEST-BAU-006`, dimanche 09.08, **18:00-02:00** —
+c'est-à-dire une Schicht **en cours au moment du test** (il est 23:05), avec
+`FINALTEST-MA-01` et `FINALTEST-MA-04`. Le scénario demande un problème signalé
+*pendant* la Schicht : il fallait une Schicht qui tourne, pas une qui soit
+finie.
+
+**La jambe qui manque, et pourquoi.** L'onglet Disposition ne propose que
+**14 profils** — ni Mitarbeiter ni Sakra. Le geste « le MA signale un problème
+depuis le chantier » reste donc injouable tant que les comptes
+`FINALTEST-MA-0x` n'existent pas. Le code montre que ce chemin existe : le
+Cockpit lit `msgs` et affiche « ⚠ Problem gemeldet — <nom> : <texte> » pour tout
+message de MA dont le sujet est `problem`. Ce qui a été joué ici, c'est l'autre
+moitié : **le constat que l'Einsatzleitung pose elle-même**, le statut
+`Problem` sur la Schicht.
+
+## DÉFAUT n°31 — le statut `Problem` n'avait aucun destinataire
+
+Schicht passée à `Problem`. Mesuré immédiatement après, sur **trois écrans et
+la cloche** :
+
+| Ce qui devrait porter le problème | Ce qui s'affichait |
+|---|---|
+| Cloche (`notifv2`) | **89 avant, 89 après** — rien d'émis |
+| Cockpit Einsatzleitung | « Keine Konflikte — **sauber geplant** » · 0 KRITISCH · **0 WARNUNGEN** |
+| Koordination Teamleiter | « ESKALATIONEN & RADAR **(0)** — Keine Eskalation, **alles im grünen Bereich** » |
+| Überwachung | rien |
+
+Une Schicht **en cours**, marquée en défaut par la personne qui la pilote, et
+l'écran dont le métier est l'escalade annonçait que tout allait bien.
+
+**Le statut n'était qu'une couleur.** Un seul consommateur dans tout le dépôt :
+la règle §15 de la Fahrgemeinschaft (`Schicht auf „Problem" — Fahrgemeinschaft
+prüfen`), qui ne se déclenche que s'il existe un covoiturage ce jour-là. Le
+Wochenplan lui donnait une pastille orange, et c'était tout.
+
+**L'ironie du Cockpit.** Il savait déjà nommer un problème — mais seulement
+celui **remonté par un Mitarbeiter** (`msgTopic(m) === "problem"`). Le constat
+de l'Einsatzleitung, lui, n'avait pas de ligne. Deux façons d'apprendre la même
+chose, une seule écoutée.
+
+**Ce qui marchait déjà :** la **trace**. `setDay` appelle `schichtStatusSpur`
+sur *tout* changement de statut — ancien, nouveau, auteur, horodatage, motif.
+Le journal savait ; personne n'était prévenu.
+
+**CORRECTION — une liste, deux écrans, une notification.**
+
+1. `problemSchichten(week)` vit dans `lib/woche.js`, **à côté du catalogue de
+   statuts**, et se construit sur `blockDays` — la même source que tout le
+   reste. Une règle écrite dans un composant aurait divergé de l'autre dès la
+   première retouche (c'est exactement ce qui a produit le n°116, « storniert =
+   storniert partout »).
+2. **Cockpit Einsatzleitung** : la Schicht rejoint `warns`, nommée avec son
+   chantier, son jour et son horaire.
+3. **Radar Teamleiter** : `eskalationen()` prend `problemSchichten` et pousse
+   une entrée **rouge** vers le plan. Elle passe **avant** les escalades orange.
+4. **Notification** à la bascule, émise à la porte d'écriture (`setDay`) :
+   `schichtProblemNotif` → `dispo:teamleiter`, priorité `kritisch`. **Pas au
+   Mitarbeiter** : un problème sur un chantier n'accuse personne, et une
+   notification personnelle se lirait comme une accusation — la décision du
+   09.08 sur la notation vaut ici aussi.
+5. `Problem` rejoint les statuts qui **demandent leur motif** : une escalade
+   sans cause n'est pas exploitable par celui qui la reçoit. Le motif voyage
+   jusqu'au Verlauf **et** jusqu'au texte de la notification.
+6. 2 clés × 5 langues (`i18n.auto.js`).
+
+**REVÉRIFIÉ EN PRODUCTION** (build `CW8YYU-c`, caches et service worker vidés) :
+
+| | avant | après |
+|---|---|---|
+| Cockpit — KPI Warnungen | 0 | **1** |
+| Cockpit — texte | « Keine Konflikte — sauber geplant » | **« 🚧 Schicht auf Problem-Status: FINALTEST-BAU-006 — Sonntag · 18:00-02:00 — Ursache klären »** |
+| Radar Teamleiter | (0) « alles im grünen Bereich » | **(1) « 🚧 1 Schicht(en) auf Problem-Status — Ursache klären »** + bouton `Öffnen` |
+| Cloche `notifv2` | 89 · 0 `schicht_problem` | **90 · 1** |
+
+La notification arrive en tête de la cloche du Teamleiter, section **ALS
+NÄCHSTES**, sous-titrée « blockiert einen Vorgang », avec ses trois actions :
+`✓ Zur Kenntnis genommen`, `Öffnen`, `⏰ Erinnerung`. Son `ziel` porte
+`weekTag`, `block` et `tag` — le clic ouvre la Schicht exacte, pas la semaine.
+
+Et le retrait du statut fait disparaître la ligne des deux écrans : le radar est
+**dérivé du plan**, pas un drapeau stocké — il ne peut pas rester allumé après
+coup.
+
+11 tests ajoutés (`audit.problem-schicht.test.js`), dont ③ qui interdit de
+confondre `Problem` avec les trois statuts d'annulation — une Schicht en
+Problem **a lieu et se paie** — et ④ qui vérifie que la liste lit bien la même
+source que `blockDays`. Suite complète **5134/5134**.
+
+**S-075 — PASS après correction**, pour ses deux moitiés jouables ; la moitié
+« le MA signale depuis le chantier » reste **BLOCKED** faute de compte
+Mitarbeiter.
+
+---
+
 ## Bilan à ce stade
 
 | Scénario | Verdict | Défauts trouvés | Corrigés |
@@ -2169,8 +2265,9 @@ Schicht normale non confirmée reste refusée — la porte n'a pas cédé.
 | S-071 / S-072 | **PASS** après correction | 2 — **majeurs** : deux salaires pour le même mois ; l'accusation par défaut | 2, déployés et revérifiés |
 | Büro (n°143) | **corrigé** | 2 — **majeurs** : bureau absent du DATEV ; AZK jugé sur le contrat chantier (−152 h) | 2, déployés |
 | S-073 / S-074 | **PASS** après correction | 1 — **majeur** : l'Ausfall payé jamais versé | 1, déployé et revérifié |
+| S-075 | **PASS** après correction · moitié MA **BLOCKED** | 1 — le statut `Problem` sans destinataire | 1, déployé et revérifié |
 
-**Trente défauts en trente-neuf scénarios**, dont un dormant. **Trois d'entre
+**Trente et un défauts en quarante scénarios**, dont un dormant. **Trois d'entre
 eux sont la MÊME faute structurelle** — une règle écrite en aval, annulée par
 une porte en amont : le Stichtag rejugé par le module Lohn (n°26), le motif de
 refus contourné par le repository (n°27), l'exemption de l'Ausfall payé
@@ -2179,6 +2276,11 @@ unitaires passaient, parce qu'ils jouent porte débranchée.
 
 **Compter les portes avant d'écrire une règle métier** n'est plus une leçon :
 c'est le défaut le plus fréquent de ce dépôt.
+
+Le n°31 en montre le revers : une **valeur sans consommateur**. `Problem`
+s'écrivait correctement, se sauvegardait, s'affichait en orange — et n'était lu
+par personne. Une porte de trop annule une règle ; une porte manquante rend la
+règle invisible. Les deux passent les tests unitaires.
 
 **Univers à ce stade :** `FINALTEST-MA-01…04`, `FINALTEST-BAU-001` (lundi nuit +
 mardi jour), `FINALTEST-BAU-002` (lundi matin) en KW 33, et `FINALTEST-BAU-003`
