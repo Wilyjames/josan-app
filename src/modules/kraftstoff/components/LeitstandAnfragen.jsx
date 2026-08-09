@@ -6,10 +6,10 @@
 //  ÉDITABLE, pièce jointe — actions Annehmen (notiz Pflicht) /
 //  Ablehnen (grund Pflicht).
 // ============================================================
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { euro, clean, tsLabel } from "../../../lib/format.js";
-import { statusInfo, leitstandSortiert, routenPunkte } from "../logic.js";
+import { statusInfo, leitstandSortiert, routenPunkte, gegenstandslosIndex } from "../logic.js";
 import { tuevInfo } from "../../fuhrpark/logic.js";
 // §4.3 — le score de plausibilité, le traitement groupé et la prévision.
 import { plausibilitaet, plausiUmfeldAus, PLAUSI_WORT, gruppierbar, kraftstoffPrognose } from "../plausibilitaet.js";
@@ -41,7 +41,7 @@ function tuevHinweis(a, fahrzeuge) {
   return `⛔ ${tt("TÜV abgelaufen")} (${datum})`;
 }
 
-function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = [] }) {
+function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = [], entfaellt = null }) {
   const st = statusInfo(a.status);
   const offen = a.status === "eingereicht";
   const [modus, setModus] = useState(null); // null | 'annehmen' | 'ablehnen'
@@ -94,10 +94,19 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
     schichtDatum: (a.schichtInfo && a.schichtInfo.datum) || "",
     fahrzeugKraftstoff: ((fahrzeuge || []).find((f) => f.id === a.fahrzeugId) || {}).kraftstoff,
     ...plausiUmfeldAus(a, alleAnfragen, {
-      schichtBestaetigt: a.schichtBestaetigt, fgFahrzeuge: a.fgFahrzeuge }) });
+      schichtBestaetigt: a.schichtBestaetigt, fgFahrzeuge: a.fgFahrzeuge,
+      // S-078 : ce que le PLAN dit AUJOURD'HUI de cette Schicht.
+      schichtEntfaellt: entfaellt ? tt(entfaellt.grundLabel) : "" }) });
 
   return (
-    <div className={"kf-item " + st.farbe}>
+    <div className={"kf-item " + (entfaellt ? "rot" : st.farbe)}>
+      {/* S-078 — la mission n'a plus lieu. On le dit AVANT les deux boutons,
+          on ne retire pas la demande : c'est une décision, pas une purge. */}
+      {entfaellt &&
+        <div className="warn-gross" style={{ marginBottom: 8 }} role="alert">
+          🚫 <b>{tt("Schicht findet nicht statt")}</b> — {tt(entfaellt.grundLabel)}.
+          {" "}{tt("Die Anfrage ist gegenstandslos geworden und braucht eine Entscheidung — sie wird nicht automatisch entfernt.")}
+        </div>}
       <div className="kf-item-h">
         <b className="kf-item-t">{a.name || a.maId}</b>
         <span className={"kf-chip " + st.farbe}>{tt(st.label)}</span>
@@ -217,10 +226,13 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
   );
 }
 
-export default function LeitstandAnfragen({ lt, fahrzeuge, toast }) {
+export default function LeitstandAnfragen({ lt, fahrzeuge, toast, weeks = [] }) {
   const sortiert = leitstandSortiert(lt.anfragen);
   const offen = sortiert.filter((a) => a.status === "eingereicht").length;
   const offeneListe = sortiert.filter((a) => a.status === "eingereicht");
+  // S-078 : le plan d'AUJOURD'HUI, contre l'instantané figé au dépôt.
+  const entfallen = useMemo(() => gegenstandslosIndex({ anfragen: sortiert, weeks }),
+    [sortiert, weeks]);
   // §4.3 — LE TRAITEMENT GROUPÉ : ce qui va ensemble se traite d'un bloc.
   const gruppen = gruppierbar(offeneListe);
   // §4.3 — LA PRÉVISION du mois : coût probable, dépassement, véhicules et
@@ -234,7 +246,15 @@ export default function LeitstandAnfragen({ lt, fahrzeuge, toast }) {
   return (
     <section className="sec">
       <div className="sec-h"><span className="sec-n">⛽</span>
-        <span className="sec-t">{tt("ANFRAGEN — FREIGABE")} ({offen} {tt("offen")})</span></div>
+        <span className="sec-t">{tt("ANFRAGEN — FREIGABE")} ({offen} {tt("offen")})</span>
+        {entfallen.size > 0 &&
+          <span className="kf-chip rot">🚫 {entfallen.size} {tt("ohne Schicht")}</span>}</div>
+      {entfallen.size > 0 &&
+        <div className="sec-b">
+          <div className="warn-gross" role="alert">
+            🚫 <b>{tt("ANFRAGEN OHNE SCHICHT")} ({entfallen.size})</b> — {tt("die Fahrt findet nicht statt. Entscheiden: ablehnen oder trotzdem freigeben — automatisch entfernt wird nichts.")}
+          </div>
+        </div>}
       {/* §4.3 — la prévision du mois. Une extrapolation, jamais une facture. */}
       {prognose.hochrechnung != null && prognose.bisher > 0 &&
         <div className="sec-b">
@@ -274,6 +294,7 @@ export default function LeitstandAnfragen({ lt, fahrzeuge, toast }) {
       <div className="kf-liste">
         {sortiert.map((a) => (
           <AnfrageKarte key={a.id} a={a} fahrzeuge={fahrzeuge} alleAnfragen={sortiert}
+            entfaellt={entfallen.get(a.id) || null}
             annehmen={lt.annehmen} ablehnen={lt.ablehnen} toast={toast} />
         ))}
       </div>

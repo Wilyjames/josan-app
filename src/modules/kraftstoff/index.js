@@ -22,5 +22,8 @@ export { statusInfo, belegFehlt, gesamtKm, betragVorschlag, verbrauchFuer, ocrBe
   besondereFahrten, anfragenImZeitraum, mitAutoRecap,
   kraftstoffProBaustelle, kmDerAnfrage, betragDerAnfrage, freigabeAbweichung, freigabeAbweichungen,
   baustellenkaesten, tankbelegAutoBaustelle, tankbelegeLeitstand, pauschalKraftstoff,
-  fuelPrognose } from "./logic.js";
+  fuelPrognose,
+  // S-078 — la cascade d'une annulation : un seul décodeur de schichtId,
+  // et la liste des demandes devenues sans objet.
+  schichtKoordinaten, gegenstandsloseAnfragen, gegenstandslosIndex } from "./logic.js";
 export { erkenneBetrag } from "./ocr.js";

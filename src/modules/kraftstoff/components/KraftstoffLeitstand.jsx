@@ -75,7 +75,7 @@ export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordn
         <button className={seg === "bericht" ? "on" : ""} role="tab" aria-selected={seg === "bericht"}
           onClick={() => setSeg("bericht")}>Σ {tt("Bericht")}</button>
       </div>
-      {seg === "anfragen" && <LeitstandAnfragen lt={lt} fahrzeuge={fahrzeuge} toast={toast} />}
+      {seg === "anfragen" && <LeitstandAnfragen lt={lt} fahrzeuge={fahrzeuge} toast={toast} weeks={weeks} />}
       {seg === "belege" && <LeitstandBelege lt={lt} wer={wer} toast={toast}
         fahrzeuge={fahrzeuge} preisEurL={preisEurL} />}
       {seg === "rueck" && <LeitstandRueckzahlungen lt={lt} weeks={weeks} toast={toast}

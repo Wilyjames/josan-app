@@ -1019,7 +1019,7 @@ export function fuelPrognose(data, fuelwk, weekTag) {
 
 // ============================================================
 //  Wortlaut 23.07 (8) — KRAFTSTOFF-RÜCKZAHLUNG
-//  L'argent DÉJÀ ENVOYÉ (ausgezahlt+) doit revenir quand le Schicht est
+//  L'argent DÉJÀ ENVOYÉ (dès « angenommen ») doit revenir quand le Schicht est
 //  STORNIERT / AUSFALLSCHICHT, ou que le MA n'y est PAS ALLÉ (retiré du plan).
 // ============================================================
 export const RUECKZAHLUNG_GRUND = {
@@ -1031,7 +1031,100 @@ export const RUECKZAHLUNG_GRUND = {
   geloescht: "Schicht gelöscht",
   nicht_durchgefuehrt: "Schicht nicht durchgeführt",
 };
-const RZ_AUSGEZAHLT = ["ausgezahlt", "beleg_erhalten", "abgeschlossen"];
+// ------------------------------------------------------------
+//  Test final 10.08 · S-078 — « AUSGEZAHLT » N'EST PAS LE STATUT DE
+//  L'ARGENT QUI PART.
+//
+//  Cette liste s'appelait RZ_AUSGEZAHLT et valait
+//  ["ausgezahlt","beleg_erhalten","abgeschlossen"]. Or `annehmen()` ne
+//  écrit JAMAIS "ausgezahlt" : il pose "angenommen", et c'est LÀ que
+//  l'argent quitte la maison — la transaction est créée, le Beleg naît
+//  « fehlt », le Mitarbeiter reçoit « Gesendet: 42,50 € ». Le statut
+//  "ausgezahlt" existe dans l'enum du serveur et personne ne l'écrit.
+//
+//  Conséquence mesurée : une Schicht passée en Storniert juste après
+//  l'acceptation ne produisait AUCUN cas de remboursement — 0 sur
+//  "angenommen", 1 sur "ausgezahlt". L'écran « GELD MUSS ZURÜCK »
+//  affichait « Kein offener Fall — alles sauber » pendant que 42,50 €
+//  d'avance dormaient chez quelqu'un qui n'irait nulle part. Le cas ne
+//  réapparaissait qu'au dépôt du Tankbeleg, c'est-à-dire quand le
+//  Mitarbeiter voulait bien.
+//
+//  Deux autres listes disent déjà « l'argent est engagé » —
+//  GENEHMIGT_STATUS et la règle ⑦ du score de plausibilité — et TOUTES
+//  LES DEUX contiennent "angenommen". Une même règle écrite à trois
+//  endroits, fausse au seul qui rend l'argent : on lit désormais la
+//  liste qui existe déjà, pour qu'elles ne puissent plus diverger.
+// ------------------------------------------------------------
+
+/** Le `schichtId` d'une Anfrage EST l'id d'un Einsatz : `<weekTag>_<bloc>_<jour>_<pers>`.
+ *  On lit depuis la FIN — un tag de semaine peut contenir des « _ », les trois
+ *  indices jamais. Trois endroits le décomposaient, dont un depuis le début :
+ *  une seule lecture désormais, sinon elles divergent au premier tag exotique. */
+export function schichtKoordinaten(schichtId) {
+  const teile = String(schichtId || "").split("_");
+  if (teile.length < 4) return null;
+  const pi = +teile[teile.length - 1], d = +teile[teile.length - 2], bi = +teile[teile.length - 3];
+  if (!Number.isInteger(d) || d < 0 || d > 6) return null;
+  if (!Number.isInteger(bi) || bi < 0 || !Number.isInteger(pi) || pi < 0) return null;
+  return { tag: teile.slice(0, teile.length - 3).join("_"), bi, d, pi };
+}
+
+// ------------------------------------------------------------
+//  Test final 10.08 · S-078 — LA DEMANDE ENCORE OUVERTE, SUR UNE MISSION
+//  QUI N'EXISTE PLUS.
+//
+//  Wortlaut (grand scénario n°8) : « Kraftstoff → demande ouverte
+//  SIGNALÉE ». Et la notice du module le promet noir sur blanc : « Le
+//  trajet devient sans objet. La demande est signalée, sans suppression
+//  automatique » → file → décision.
+//
+//  L'app ne le faisait pas. La carte de décision affiche la Schicht telle
+//  qu'elle était AU DÉPÔT (`schichtInfo`, un instantané figé) : chantier,
+//  jour, horaire — jamais son état d'aujourd'hui. Le plan était pourtant
+//  dans les props du composant parent, à un étage de là. Le gestionnaire
+//  acceptait donc une avance pour un trajet annulé, et l'app se rattrapait
+//  ensuite en réclamant l'argent : elle avait le remède, pas l'avertissement.
+//
+//  On ne supprime RIEN — la demande garde sa place dans la file et ses deux
+//  boutons. On dit seulement ce qui a changé depuis, et le motif voyage
+//  avec, parce qu'« annulée » et « tu n'es plus planifié dessus » n'appellent
+//  pas la même décision.
+// ------------------------------------------------------------
+/** Les demandes ENCORE À DÉCIDER dont la Schicht n'a plus lieu.
+ *  Même lecture du plan que `rueckzahlungsFaelle` — l'une regarde l'argent
+ *  déjà parti, l'autre celui qu'on s'apprête à envoyer. */
+export function gegenstandsloseAnfragen({ anfragen = [], weeks = [] } = {}) {
+  const wkByTag = new Map((weeks || []).map((w) => [w.tag, w]));
+  const out = [];
+  for (const a of anfragen || []) {
+    if (!a || a.status !== "eingereicht" || !a.schichtId) continue;
+    const k = schichtKoordinaten(a.schichtId);
+    if (!k) continue;
+    const w = wkByTag.get(k.tag);
+    if (!w) continue; // semaine hors fenêtre chargée : on ne juge pas à l'aveugle
+    const b = w.blocks && w.blocks[k.bi];
+    let grund = null;
+    if (!b) grund = "geloescht";
+    else {
+      const status = clean(((b.days || [])[k.d] || {}).status || "");
+      const pd = b.pers && b.pers[k.pi] && b.pers[k.pi].perDay && b.pers[k.pi].perDay[k.d];
+      const nameJetzt = clean((pd && (pd.abgerechnet || pd.gemeldet)) || "");
+      if (status === "Storniert") grund = "storniert";
+      else if (status.startsWith("Ausfallschicht")) grund = "ausfall";
+      else if (!nameJetzt || (clean(a.name) && nameJetzt.toLowerCase() !== clean(a.name).toLowerCase()))
+        grund = "nicht_erschienen";
+    }
+    if (!grund) continue;
+    out.push({ anfrage: a, grund, grundLabel: RUECKZAHLUNG_GRUND[grund] });
+  }
+  return out;
+}
+
+/** Index `anfrageId → {grund, grundLabel}` — ce que la carte de décision lit. */
+export function gegenstandslosIndex(args) {
+  return new Map(gegenstandsloseAnfragen(args).map((x) => [x.anfrage.id, x]));
+}
 
 /** Cas détectés automatiquement (pas encore angefordert).
  *  `durchfuehrungNicht` (Bloc 17, optionnel) : callback ({tag,bi,d,pi,name})
@@ -1043,15 +1136,13 @@ export function rueckzahlungsFaelle({ anfragen = [], weeks = [], rueckzahlungen 
   const out = [];
   for (const a of anfragen || []) {
     if (!a || !a.schichtId || schon.has(a.id)) continue;
-    if (!RZ_AUSGEZAHLT.includes(a.status)) continue; // l'argent est parti
-    const teile = String(a.schichtId).split("_");
-    if (teile.length < 4) continue;
-    const pi = +teile[teile.length - 1], d = +teile[teile.length - 2], bi = +teile[teile.length - 3];
-    const tag = teile.slice(0, teile.length - 3).join("_");
+    if (!istGenehmigt(a.status)) continue; // l'argent est parti (dès « angenommen »)
+    const k = schichtKoordinaten(a.schichtId);
+    if (!k) continue;
+    const { tag, bi, d, pi } = k;
     const w = wkByTag.get(tag);
     if (!w) continue; // semaine hors fenêtre chargée : on ne juge pas à l'aveugle
     const b = w.blocks && w.blocks[bi];
-    if (!Number.isInteger(d) || d < 0 || d > 6) continue;
     let grund = null;
     if (!b) {
       // Bloc 17 : la semaine est là mais le Kasten a disparu — GELÖSCHT.

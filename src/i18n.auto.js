@@ -1,6 +1,12 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Schicht findet nicht statt": "La vacation n'a pas lieu",
+    "Die Anfrage ist gegenstandslos geworden und braucht eine Entscheidung — sie wird nicht automatisch entfernt.": "La demande est devenue sans objet et appelle une décision — elle n'est pas retirée automatiquement.",
+    "ohne Schicht": "sans vacation",
+    "ANFRAGEN OHNE SCHICHT": "DEMANDES SANS VACATION",
+    "die Fahrt findet nicht statt. Entscheiden: ablehnen oder trotzdem freigeben — automatisch entfernt wird nichts.": "le trajet n'a pas lieu. À décider : refuser ou accorder quand même — rien n'est retiré automatiquement.",
+    "nicht zum Schicht erschienen / aus dem Plan entfernt": "non présenté à la vacation / retiré du planning",
     "Aus dem Sakra-Kanal zu dieser Baustelle": "Du canal Sakra, à propos de ce chantier",
     "Kanal": "Canal",
     "Unterkunft dieser Baustelle mit freiem Platz": "Hébergement de ce chantier avec une place libre",
@@ -3863,6 +3869,12 @@ export default {
     "Abschnitt(e) verworfen — km-Stand prüfen": "intervalle(s) écarté(s) — vérifier le compteur"
   },
   "en": {
+    "Schicht findet nicht statt": "Shift does not take place",
+    "Die Anfrage ist gegenstandslos geworden und braucht eine Entscheidung — sie wird nicht automatisch entfernt.": "The request has become moot and needs a decision — it is not removed automatically.",
+    "ohne Schicht": "without shift",
+    "ANFRAGEN OHNE SCHICHT": "REQUESTS WITHOUT A SHIFT",
+    "die Fahrt findet nicht statt. Entscheiden: ablehnen oder trotzdem freigeben — automatisch entfernt wird nichts.": "the trip does not take place. Decide: reject or release anyway — nothing is removed automatically.",
+    "nicht zum Schicht erschienen / aus dem Plan entfernt": "did not show up for the shift / removed from the plan",
     "Aus dem Sakra-Kanal zu dieser Baustelle": "From the Sakra channel about this site",
     "Kanal": "Channel",
     "Unterkunft dieser Baustelle mit freiem Platz": "This site's accommodation with a free place",
@@ -7725,6 +7737,12 @@ export default {
     "Abschnitt(e) verworfen — km-Stand prüfen": "interval(s) discarded — check odometer"
   },
   "tr": {
+    "Schicht findet nicht statt": "Vardiya gerçekleşmiyor",
+    "Die Anfrage ist gegenstandslos geworden und braucht eine Entscheidung — sie wird nicht automatisch entfernt.": "Talep konusuz kaldı ve bir karar gerektiriyor — otomatik olarak kaldırılmaz.",
+    "ohne Schicht": "vardiyasız",
+    "ANFRAGEN OHNE SCHICHT": "VARDİYASIZ TALEPLER",
+    "die Fahrt findet nicht statt. Entscheiden: ablehnen oder trotzdem freigeben — automatisch entfernt wird nichts.": "yolculuk gerçekleşmiyor. Karar ver: reddet veya yine de onayla — hiçbir şey otomatik kaldırılmaz.",
+    "nicht zum Schicht erschienen / aus dem Plan entfernt": "vardiyaya gelmedi / plandan çıkarıldı",
     "Aus dem Sakra-Kanal zu dieser Baustelle": "Bu şantiye hakkında Sakra kanalından",
     "Kanal": "Kanal",
     "Unterkunft dieser Baustelle mit freiem Platz": "Bu şantiyenin boş yeri olan konaklaması",
@@ -11587,6 +11605,12 @@ export default {
     "Abschnitt(e) verworfen — km-Stand prüfen": "aralık iptal edildi — km sayacını kontrol edin"
   },
   "pl": {
+    "Schicht findet nicht statt": "Zmiana się nie odbywa",
+    "Die Anfrage ist gegenstandslos geworden und braucht eine Entscheidung — sie wird nicht automatisch entfernt.": "Wniosek stał się bezprzedmiotowy i wymaga decyzji — nie jest usuwany automatycznie.",
+    "ohne Schicht": "bez zmiany",
+    "ANFRAGEN OHNE SCHICHT": "WNIOSKI BEZ ZMIANY",
+    "die Fahrt findet nicht statt. Entscheiden: ablehnen oder trotzdem freigeben — automatisch entfernt wird nichts.": "przejazd się nie odbywa. Zdecyduj: odrzucić czy mimo to zatwierdzić — nic nie jest usuwane automatycznie.",
+    "nicht zum Schicht erschienen / aus dem Plan entfernt": "nie stawił się na zmianę / usunięty z planu",
     "Aus dem Sakra-Kanal zu dieser Baustelle": "Z kanału Sakra o tej budowie",
     "Kanal": "Kanał",
     "Unterkunft dieser Baustelle mit freiem Platz": "Zakwaterowanie tej budowy z wolnym miejscem",
@@ -15449,6 +15473,12 @@ export default {
     "Abschnitt(e) verworfen — km-Stand prüfen": "odcinek(i) odrzucony(e) — sprawdź licznik"
   },
   "ro": {
+    "Schicht findet nicht statt": "Tura nu are loc",
+    "Die Anfrage ist gegenstandslos geworden und braucht eine Entscheidung — sie wird nicht automatisch entfernt.": "Cererea a rămas fără obiect și necesită o decizie — nu este eliminată automat.",
+    "ohne Schicht": "fără tură",
+    "ANFRAGEN OHNE SCHICHT": "CERERI FĂRĂ TURĂ",
+    "die Fahrt findet nicht statt. Entscheiden: ablehnen oder trotzdem freigeben — automatisch entfernt wird nichts.": "deplasarea nu are loc. Decide: respinge sau aprobă totuși — nimic nu se elimină automat.",
+    "nicht zum Schicht erschienen / aus dem Plan entfernt": "nu s-a prezentat la tură / scos din plan",
     "Aus dem Sakra-Kanal zu dieser Baustelle": "Din canalul Sakra despre acest șantier",
     "Kanal": "Canal",
     "Unterkunft dieser Baustelle mit freiem Platz": "Cazarea acestui șantier cu un loc liber",

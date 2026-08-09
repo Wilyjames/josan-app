@@ -44,7 +44,7 @@ import { stornoNotifikationen, materialGeplantNotif, istStornoStatus, schichtZuw
 import { sicheresZiel } from "../modules/notifications/logic.js";
 import { useBestaetigung, useUnbestaetigt, SchichtBestaetigung, GanzeWocheLeiste, UnbestaetigtBoard, seedeDemoBestaetigung, bestaetigungRepository, sKey as bstKey, schnappschuss as bstSchnappschuss, alleSchichtenVon as bstAlleSchichten, selbstAntwortErlaubt, wochenBilanz } from "../modules/bestaetigung/index.js";
 import { rueckRepository } from "../modules/bestaetigung/repository.js";
-import { MitAutoRecap, useLeitstand, useLeitstandBadge, seedeDemoKraftstoff, wocheDynamisch, besondereFahrten, schichtTag, FUELREQ_KEY, kraftstoffProBaustelle, baustellenkaesten, pauschalKraftstoff, fuelPrognose, KraftstoffWaechter, belegFehlt } from "../modules/kraftstoff/index.js";
+import { MitAutoRecap, useLeitstand, useLeitstandBadge, seedeDemoKraftstoff, wocheDynamisch, besondereFahrten, schichtTag, FUELREQ_KEY, kraftstoffProBaustelle, baustellenkaesten, pauschalKraftstoff, fuelPrognose, KraftstoffWaechter, belegFehlt, schichtKoordinaten } from "../modules/kraftstoff/index.js";
 // n°110 : le gros Warnung du Mitarbeiters — SES LN manquants (Sakra/BÜP).
 import { lnFehltFuerMa } from "../modules/ln/logic.js";
 import { lnAnfrageRepository } from "../modules/ln/anfrageRepository.js";
@@ -3900,9 +3900,13 @@ function KraftstoffFuelView(props){
     const anfragen=(lt.anfragen||[])
       .filter(a=>!["abgelehnt","storniert"].includes(String(a&&a.status||"").toLowerCase()))
       .map(a=>{const si=a.schichtInfo||{};let tag=null;
-        if(a.schichtId){const[wTag,,tIdx]=String(a.schichtId).split("_");
-          const w=(weeksAlle||[]).find(x=>x.tag===wTag);
-          const d=w?dayDate(w.monday,+tIdx):null;tag=d?isoDay(d):null;}
+        // S-078 : un seul décodeur de schichtId dans l'app — celui-ci lisait
+        // depuis le DÉBUT (index 2 = jour), la cascade d'annulation depuis la
+        // fin. Les deux tombent juste tant qu'aucun tag de semaine ne porte
+        // de « _ » ; le premier qui en porte les sépare en silence.
+        const k=a.schichtId?schichtKoordinaten(a.schichtId):null;
+        if(k){const w=(weeksAlle||[]).find(x=>x.tag===k.tag);
+          const d=w?dayDate(w.monday,k.d):null;tag=d?isoDay(d):null;}
         return{maId:a.maId,name:a.name,datum:tag,baustelle:si.baustelle||""};})
       .filter(a=>a.datum&&a.baustelle);
     return kraftstoffKonflikte(fgKfQ.data||[],anfragen);

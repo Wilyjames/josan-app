@@ -94,6 +94,12 @@ export function plausibilitaet(anfrage, umfeld = {}, regeln = null) {
   if (u.belegSchonVerwendet)
     add("hoch", "dieser Beleg wurde bereits für eine andere Anfrage verwendet");
 
+  // ⑨ (S-078) la Schicht n'a plus lieu — annulée, Ausfall, supprimée, ou le
+  // demandeur n'y est plus planifié. Le motif voyage : ils n'appellent pas la
+  // même décision. Le score ne refuse toujours rien, il place le cas en tête.
+  if (clean(u.schichtEntfaellt))
+    add("hoch", `Schicht findet nicht statt — ${clean(u.schichtEntfaellt)}`);
+
   const hoch = punkte.filter((p) => p.schwere === "hoch").length;
   const mittel = punkte.filter((p) => p.schwere === "mittel").length;
   const stufe = hoch >= 2 ? "kritisch" : hoch === 1 ? "ungewoehnlich"
