@@ -55,10 +55,20 @@ Deno.serve(async (req) => {
     // DISPO_ALLOW côté client (roles.js).
     // 06.08 (n°108) : + "projektmanager" — son absence faisait échouer
     // l'attribution du rôle avec « Anfrage fehlgeschlagen » côté Konten.
+    // 09.08 (test final) : + "unterkunft" et "fahrgemeinschaft". Devenus des
+    // profils à part entière le 08.08 côté app, ils étaient restés inconnus
+    // ici — l'écran les proposait, cette liste les refusait par un 400
+    // « Unbekannte Rolle », et le bouton Speichern ne faisait donc rien.
+    // C'est la DEUXIÈME fois que cette liste manque un profil (voir la note
+    // du 06.08 juste au-dessus), et la troisième liste de rôles écrite à la
+    // main qu'on trouve en retard sur `DISPO_ALLOW` le même jour, avec
+    // KOORD_ROLLEN et l'enum `public.rolle`. Quand on ajoute un profil à
+    // roles.js, il faut le poser aux QUATRE endroits — sans quoi l'app promet
+    // ce que le serveur refuse.
     const ALLOWED = [
       "master", "chefin", "teamleiter", "einsatzleiter", "statistiker",
       "lohn", "kraftstoff", "fuhrpark", "verwaltung", "material", "lnb",
-      "projektmanager",
+      "projektmanager", "unterkunft", "fahrgemeinschaft",
     ];
 
     // --- LISTE ---
