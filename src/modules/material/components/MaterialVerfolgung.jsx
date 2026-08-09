@@ -123,6 +123,14 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
   const [druckWert, setDruckWert] = useState("");
   const [busyId, setBusyId] = useState(null);
   const [gepruefteUploads, setGepruefteUploads] = useState(() => new Set());
+  // 09.08 : le refus d'une Rückgabe se motive DANS l'écran, et le motif est
+  // obligatoire. Avant, c'était un window.prompt « (optional) » : fenêtre
+  // système illisible sur un téléphone, annulable d'un geste, et facultative.
+  // Le salarié voyait son retour refusé sans savoir pourquoi — et il gardait
+  // le matériel sur les bras. Trois modules, trois politiques : le Kraftstoff
+  // exige le motif, la Lohnbuchhaltung l'exige, le Material le suggérait.
+  const [ablOffen, setAblOffen] = useState(null);   // id de la Rückgabe
+  const [ablGrund, setAblGrund] = useState("");
   const [vorschau, setVorschau] = useState(null); // { name, type, data } → DateiVorschau
 
   useEffect(() => {
@@ -285,12 +293,13 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
     setSammelBusy(false);
   };
 
-  const pruefen = async (r, status) => {
-    const notiz = status === "abgelehnt" ? (window.prompt(tt("Grund der Ablehnung (optional)")) || "") : "";
+  const pruefen = async (r, status, grund = "") => {
+    const notiz = status === "abgelehnt" ? grund : "";
     setBusyId(r.id);
     try {
       await mat.rueckgabeEntscheiden({ id: r.id, status, wer, notiz });
       toast && toast(status === "akzeptiert" ? tt("Rückgabe freigegeben — Bestand aktualisiert") : tt("Rückgabe abgelehnt"));
+      setAblOffen(null); setAblGrund("");
     } catch (e) { toast && toast(tt(e.message), "err"); }
     setBusyId(null);
   };
@@ -532,8 +541,21 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                   {!gepruefteUploads.has(r.id) && <div className="hint">{tt("Foto wird geladen — Entscheidung erst nach Sichtprüfung möglich.")}</div>}
                   <div className="kf-lt-akt no-print">
                     <button className="btn-mini green" disabled={busyId === r.id || !gepruefteUploads.has(r.id)} onClick={() => pruefen(r, "akzeptiert")}>✓ {tt("Freigeben")}</button>
-                    <button className="btn-mini red" disabled={busyId === r.id || !gepruefteUploads.has(r.id)} onClick={() => pruefen(r, "abgelehnt")}>{tt("×")} {tt("Ablehnen")}</button>
+                    <button className="btn-mini red" disabled={busyId === r.id || !gepruefteUploads.has(r.id)}
+                      onClick={() => { setAblOffen(ablOffen === r.id ? null : r.id); setAblGrund(""); }}>{tt("×")} {tt("Ablehnen")}</button>
                   </div>
+                  {ablOffen === r.id &&
+                    <div className="kf-lt-akt no-print" style={{ flexWrap: "wrap", gap: 6 }}>
+                      <input className="inp" style={{ flex: "1 1 220px" }} value={ablGrund}
+                        onChange={(e) => setAblGrund(e.target.value)}
+                        placeholder={tt("Warum wird die Rückgabe abgelehnt?")} />
+                      <button className="btn-mini red" disabled={busyId === r.id || !clean(ablGrund)}
+                        onClick={() => pruefen(r, "abgelehnt", ablGrund)}>{tt("Ablehnung senden")}</button>
+                      <button className="btn-ghost sm" disabled={busyId === r.id}
+                        onClick={() => { setAblOffen(null); setAblGrund(""); }}>{tt("Abbrechen")}</button>
+                      <div className="hint" style={{ flexBasis: "100%" }}>
+                        {tt("Der Mitarbeiter behält das Material — ohne Grund weiß er nicht, was zu tun ist.")}</div>
+                    </div>}
                 </article>;
               })}</div>}
           </div>
