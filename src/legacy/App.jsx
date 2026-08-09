@@ -40,7 +40,7 @@ import { queryClient } from "../data/queryClient.js";
 import { useQuery } from "@tanstack/react-query";
 import { NotificationBell, PushOptIn } from "../modules/notifications/index.js";
 import { notificationsRepository, seedeDemoNotifications } from "../modules/notifications/repository.js";
-import { stornoNotifikationen, materialGeplantNotif, istStornoStatus, schichtZuweisungNotif, schichtAenderungNotif, baustelleGeloeschtNotif, schichtProblemNotif } from "../modules/notifications/ereignisse.js";
+import { stornoNotifikationen, materialGeplantNotif, istStornoStatus, schichtZuweisungNotif, schichtAenderungNotif, baustelleGeloeschtNotif, schichtProblemNotif, veralteteSchichtNotifs } from "../modules/notifications/ereignisse.js";
 import { sicheresZiel } from "../modules/notifications/logic.js";
 import { useBestaetigung, useUnbestaetigt, SchichtBestaetigung, GanzeWocheLeiste, UnbestaetigtBoard, seedeDemoBestaetigung, bestaetigungRepository, sKey as bstKey, schnappschuss as bstSchnappschuss, alleSchichtenVon as bstAlleSchichten, selbstAntwortErlaubt, wochenBilanz } from "../modules/bestaetigung/index.js";
 import { rueckRepository } from "../modules/bestaetigung/repository.js";
@@ -2046,7 +2046,19 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   // planifié (non abgelehnt) de ce Schicht (block+jour). Jamais de diffusion.
   const meldeStorno=(bi,d,status)=>{
     const eins=weekEinsaetze(week).filter(e=>e.block===bi&&e.tag===d);
-    stornoNotifikationen(eins,status,(name)=>maByName(data.stammdaten,name)?.id,best.statusMap).forEach(melde);};
+    const zielFein={wi,weekTag:week.tag,block:bi,tag:d};
+    stornoNotifikationen(eins,status,(name)=>maByName(data.stammdaten,name)?.id,best.statusMap,zielFein).forEach(melde);
+    // Test final 10.08 · S-077 — ET ON RETIRE CE QUI N'A PLUS D'OBJET.
+    // Annoncer l'annulation ne suffit pas : la demande « bitte bestätigen »
+    // restait dans la cloche du même homme, BOUTONS ACTIFS, sous le message
+    // qui la démentait. Une consigne périmée se retire, elle ne se commente
+    // pas. Le ciblage est exact (semaine + bloc + jour) et le retrait est
+    // best-effort : un échec ici ne doit jamais manger le changement de statut.
+    const maIds=[...new Set(eins.map(e=>maByName(data.stammdaten,e.name)?.id).filter(Boolean))];
+    Promise.all(maIds.map(id=>notificationsRepository.list({art:"ma",id})
+      .then(l=>Promise.all(veralteteSchichtNotifs(l,zielFein).map(nid=>notificationsRepository.zurueckziehen(nid))))))
+      .then(()=>queryClient.invalidateQueries({queryKey:["notifications"]}))
+      .catch(e=>console.warn("[plan] veraltete Schicht-Notifs",e));};
   // A3 : saisie de matériel par l'Einsatzleiter → « Material geplant » au SEUL
   // profil Materialwirtschaft (déclencheur de son travail, Wortlaut 17.07).
   const meldeMaterial=(bi,d)=>{

@@ -122,10 +122,24 @@ export function schichtAenderungNotif(maId, baustelle, ziel = {}) {
  *  filtrés sur ce block+jour ; `maId(name)` résout l'id ; `statusMap`
  *  (wochenStatus) sert à exclure ceux qui ont déjà refusé — rien à annuler
  *  pour eux. Un payload par Mitarbeiter (dédupliqué par id). */
-export function stornoNotifikationen(einsaetze, status, maId, statusMap) {
+export function stornoNotifikationen(einsaetze, status, maId, statusMap, ziel = {}) {
   if (!istStornoStatus(status)) return [];
   const list = einsaetze || [];
   const baustelle = (list[0] && list[0].baustelle) || "—";
+  const z = ziel || {};
+  // Test final 10.08 · S-077 — DEUX MANQUES, MESURÉS SUR LA CLOCHE DE DANIEL.
+  //
+  //  1. AUCUN CIBLAGE. `baustelleStorniertNotif` sait recevoir un `ziel` fin
+  //     depuis toujours (son commentaire le dit) — personne ne le lui passait.
+  //     La notification arrivait avec `{tab:'plan'}` et rien d'autre : le clic
+  //     ouvrait le plan, à charge pour l'homme de retrouver SA Schicht.
+  //  2. AUCUN ID. Sans id, `sende` empile ; avec un id, il REMPLACE. Mesuré :
+  //     trois bascules du même Schicht ont donné trois messages identiques
+  //     dans la même cloche. Un Einsatzleiter qui hésite — annule, remet,
+  //     ré-annule — envoyait trois fois la même nouvelle.
+  //  L'id est déterministe par (Mitarbeiter × semaine × bloc × jour) : la
+  //  même annulation écrase la précédente, une AUTRE Schicht garde la sienne.
+  const fein = z.weekTag != null && z.block != null && z.tag != null;
   const seen = new Set();
   const out = [];
   for (const e of list) {
@@ -134,9 +148,50 @@ export function stornoNotifikationen(einsaetze, status, maId, statusMap) {
     const id = maId ? maId(e.name) : e.maId;
     if (!id || seen.has(id)) continue;
     seen.add(id);
-    out.push(baustelleStorniertNotif(id, baustelle, status));
+    const n = baustelleStorniertNotif(id, baustelle, status, z);
+    if (fein) n.id = `baustelle-storniert:${id}:${z.weekTag}:${z.block}:${z.tag}`;
+    out.push(n);
   }
   return out;
+}
+
+// ============================================================
+//  Test final 10.08 · S-077 — LA CLOCHE DEMANDAIT DE CONFIRMER UNE SCHICHT
+//  DÉJÀ ANNULÉE.
+//
+//  Mesuré sur l'écran de Daniel Hebinger, juste après l'annulation de
+//  FINALTEST-BAU-007. Son plan avait raison : pastille STORNIERT, boutons
+//  retirés. Sa cloche, elle, affichait DEUX lignes sur la même Schicht,
+//  toutes deux dans « ZU ERLEDIGEN » :
+//
+//      Baustelle storniert    · « Dieser Einsatz findet nicht statt. »
+//      Neue Schicht zugewiesen · « bitte bestätigen. »  [✓ Bestätigen] [✕ Ablehnen]
+//
+//  Les boutons étaient ACTIFS. Un homme qui répond depuis sa cloche plutôt
+//  que depuis son plan confirmait une mission qui n'existe plus.
+//
+//  C'est la faute habituelle de ce dépôt prise par l'autre bout : d'ordinaire
+//  une porte en amont annule une règle écrite en aval ; ici l'écran principal
+//  appliquait bien la règle, et un SECOND point de sortie ne la connaissait
+//  pas. Une consigne périmée ne se corrige pas en ajoutant un message : elle
+//  se retire.
+// ============================================================
+export const VERALTET_BEI_STORNO = ["schicht_zuweisung", "schicht_aenderung"];
+
+/** Ids des notifications devenues sans objet parce que LEUR Schicht vient
+ *  d'être annulée. Le ciblage est exact — semaine + bloc + jour : annuler le
+ *  mercredi ne retire pas la demande de confirmation du mardi. */
+export function veralteteSchichtNotifs(liste, ziel) {
+  const z = ziel || {};
+  if (z.weekTag == null || z.block == null || z.tag == null) return [];
+  const gleich = (n) => n && n.ziel
+    && String(n.ziel.weekTag) === String(z.weekTag)
+    && Number(n.ziel.block) === Number(z.block)
+    && Number(n.ziel.tag) === Number(z.tag);
+  return (liste || [])
+    .filter((n) => n && VERALTET_BEI_STORNO.includes(n.typ) && gleich(n))
+    .map((n) => n.id)
+    .filter(Boolean);
 }
 
 /** A3 — payload « Material geplant » pour le SEUL profil Materialwirtschaft.
