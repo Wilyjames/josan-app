@@ -16,7 +16,7 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { abschlussPruefung } from "../modules/abschluss/logic.js";
-import { lohnBlocker, lohnAnomalien, lohnZeilenAus } from "../modules/lohn/pruefassistent.js";
+import { lohnBlocker, lohnAnomalien, lohnZeilenAus, lohnSimulation } from "../modules/lohn/pruefassistent.js";
 import { berechneLohnMonat } from "../modules/lohn/logic.js";
 import { weekEinsaetze } from "../lib/woche.js";
 
@@ -139,5 +139,53 @@ describe("la chaîne complète — du nom mal orthographié au mois qui refuse d
     const b = lohnBlocker(res2, lohnAnomalien(lohnZeilenAus({ res: res2, sd: SD2 })));
     expect(b.ohneSatz).toBe(0);
     expect(res2.rows.every((r) => r.brutto > 0), "les deux sont payées").toBe(true);
+  });
+});
+
+// ============================================================
+//  Test final 09.08 — UN MOIS NE SE CLÔT PAS SUR DES SCHICHTEN À VENIR.
+//
+//  Mesuré sur la production le 09.08 : le mois d'août comptait 21,5 h et se
+//  déclarait « abschlussbereit ». Les trois Schichten comptées étaient les
+//  10 et 11 août. La règle ① était censée l'empêcher — elle teste
+//  `durchgefuehrt === false`, or `lohnZeilenAus` ne pose JAMAIS ce champ :
+//  elle ne pouvait pas se déclencher. Une règle écrite qui n'a aucun moyen
+//  de s'exécuter n'est pas une règle.
+// ============================================================
+describe("une Schicht qui n'a pas encore eu lieu compte déjà des heures", () => {
+  const zeile = (datum) => ({ maId: "m1", name: "Anna", stunden: 8, brutto: 160,
+    schichten: [{ datum, baustelle: "FINALTEST-BAU-001", stunden: 8 }] });
+
+  it("le 09.08, une Schicht du 10.08 est une anomalie GRAVE", () => {
+    const a = lohnAnomalien([zeile("2026-08-10")], null, "2026-08-09");
+    const z = a.find((x) => x.typ === "zukunft_gezaehlt");
+    expect(z, "elle doit être nommée").toBeTruthy();
+    expect(z.schwere, "et bloquer la clôture").toBe("hoch");
+    expect(z.text).toContain("Zukunft");
+  });
+
+  it("le lendemain, la même Schicht ne bloque plus rien", () => {
+    // le 10.08 elle a lieu : la question n'est plus le calendrier mais le
+    // constat de Durchführung, qui est une autre règle.
+    expect(lohnAnomalien([zeile("2026-08-10")], null, "2026-08-10")
+      .some((x) => x.typ === "zukunft_gezaehlt")).toBe(false);
+  });
+
+  it("le passé n'est jamais suspecté par cette règle-ci", () => {
+    expect(lohnAnomalien([zeile("2026-07-15")], null, "2026-08-09")
+      .some((x) => x.typ === "zukunft_gezaehlt")).toBe(false);
+  });
+
+  it("une Schicht future SANS heures ne bloque pas — on ne juge que ce qui est compté", () => {
+    const vide = { maId: "m1", name: "Anna", stunden: 0, brutto: 0,
+      schichten: [{ datum: "2026-08-10", baustelle: "X", stunden: 0 }] };
+    expect(lohnAnomalien([vide], null, "2026-08-09")
+      .some((x) => x.typ === "zukunft_gezaehlt")).toBe(false);
+  });
+
+  it("et le mois cesse d'être « abschlussbereit »", () => {
+    const a = lohnAnomalien([zeile("2026-08-10")], null, "2026-08-09");
+    expect(lohnSimulation({ zeilen: [zeile("2026-08-10")], anomalien: a }).abschlussBereit)
+      .toBe(false);
   });
 });

@@ -74,8 +74,13 @@ export function lohnBlocker(res = {}, anomalien = []) {
       ...(res.rows || []).filter((r) => +r.ohneSatz > 0).map((r) => r.name)])] };
 }
 
-export function lohnAnomalien(zeilen = [], regeln = null) {
+export function lohnAnomalien(zeilen = [], regeln = null, heute = null) {
   const R = lohnPruefRegelnMitStandard(regeln);
+  // `heute` est FOURNI, jamais deviné. Lire l'horloge ici rendrait tout ce
+  // module dépendant du jour où on le fait tourner — et les bancs qui posent
+  // des dates fixes se mettraient à passer ou casser selon la date. Sans
+  // date fournie, la règle ⓪ ne s'exécute pas : on ne juge pas un calendrier
+  // qu'on ne connaît pas.
   const out = [];
   const add = (z, typ, schwere, text) => out.push({
     maId: z.maId || null, name: clean(z.name), typ, schwere, text });
@@ -83,6 +88,22 @@ export function lohnAnomalien(zeilen = [], regeln = null) {
   for (const z of zeilen || []) {
     if (!z) continue;
     const schichten = z.schichten || [];
+
+    // ⓪ Test final 09.08 · UNE SCHICHT QUI N'A PAS ENCORE EU LIEU COMPTE DÉJÀ
+    //    DES HEURES. Mesuré le 09.08 : le mois d'août affichait 21,5 h et se
+    //    déclarait « abschlussbereit » — les trois Schichten comptées étaient
+    //    les 10 et 11. La règle ① était censée l'empêcher, mais elle teste
+    //    `durchgefuehrt === false` et ce champ n'est JAMAIS posé
+    //    (`lohnZeilenAus` ne le construit pas) : elle ne pouvait pas se
+    //    déclencher. Ici on ne juge personne et on ne tranche pas la question
+    //    « le planifié compte-t-il ? » — on constate une impossibilité de
+    //    calendrier : le 10 août n'a pas eu lieu le 9. Un mois qui contient
+    //    cela ne se clôt pas.
+    const zukunft = heute
+      ? schichten.filter((s) => s && +s.stunden > 0 && s.datum && s.datum > heute) : [];
+    if (zukunft.length)
+      add(z, "zukunft_gezaehlt", "hoch",
+        `${zukunft.length} Schicht(en) liegen noch in der Zukunft und zählen bereits Stunden`);
 
     // ① des heures SANS constat de Durchführung
     const ohneDurch = schichten.filter((s) => s && +s.stunden > 0 && s.durchgefuehrt === false);

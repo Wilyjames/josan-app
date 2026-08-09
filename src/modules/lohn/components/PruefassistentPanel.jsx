@@ -32,7 +32,11 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
     () => lohnZeilenAus({ res, vorschuesse, kraftstoff, statusMap, sd }),
     [res, vorschuesse, kraftstoff, statusMap, sd]);
 
-  const anomalien = useMemo(() => lohnAnomalien(zeilen), [zeilen]);
+  // 3ᵉ argument : la date du jour. C'est le composant qui connaît le
+  // calendrier — la logique pure ne lit pas l'horloge. Sans elle, le panneau
+  // annonçait « abschlussbereit » sur un mois contenant des Schichten à venir.
+  const anomalien = useMemo(() => lohnAnomalien(zeilen, null,
+    new Date().toISOString().slice(0, 10)), [zeilen]);
   const sim = useMemo(() => lohnSimulation({ zeilen, anomalien, vormonatBrutto }),
     [zeilen, anomalien, vormonatBrutto]);
   const jeMa = useMemo(() => {

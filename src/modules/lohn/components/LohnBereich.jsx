@@ -161,9 +161,14 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   const kraftstoffOffen = useMemo(() => (az.offen || []), [az.offen]);
   // Les anomalies GRAVES + les vacations payées zéro euro : c'est cela qui
   // doit empêcher de fermer un mois. Mêmes lignes que le panneau §8.2.
+  // Le 3ᵉ argument est la date du jour : c'est ici qu'on connaît le calendrier,
+  // pas dans la logique pure. Sans lui, la règle ⓪ (« une Schicht à venir
+  // compte déjà des heures ») ne s'exécute pas — et le mois se déclarait
+  // clôturable en comptant des Schichten qui n'avaient pas eu lieu.
   const lohnBlocker = useMemo(() => lohnBlockerVon(res, lohnAnomalien(
     lohnZeilenAus({ res, vorschuesse: vorschuesseOffen,
-      kraftstoff: kraftstoffOffen, statusMap, sd }))),
+      kraftstoff: kraftstoffOffen, statusMap, sd }),
+    null, new Date().toISOString().slice(0, 10))),
   [res, vorschuesseOffen, kraftstoffOffen, statusMap, sd]);
 
   const pruefung = useMemo(() => abschlussPruefung({ einsaetze, statusMap, monat: mk,
