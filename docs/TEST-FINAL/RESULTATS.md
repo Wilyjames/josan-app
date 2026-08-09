@@ -307,6 +307,39 @@ classes `bst-nm-*` des champs de nom **et** de l'en-tête chiffré. La cause a �
 lue dans `localStorage` (`spiegel:state:conf` et `spiegel:state:conf2`) — en
 lecture seule, jamais en écriture.
 
+### DÉFAUT 2 de S-005 — la **porte** laissait passer, là où est l'argent
+
+Une fois les couleurs corrigées, le compteur de MA-01 affichait encore **`6:30 h`**
+pour une Schicht qu'il n'avait pas re-confirmée. Ce compteur lit `wirk.zaehlt` —
+la **porte de confirmation**, celle qui gouverne heures, paie, statistique, LN et
+Tank-Anfrage. `torBestaetigt` (`woche.js:89`) avait **la même faille au même
+endroit du raisonnement** : la projection v1 plus récente remplaçait l'entrée
+tri-état par une entrée sans empreinte, et la règle verte de la ligne suivante
+était sautée.
+
+Corriger l'affichage sans corriger la porte n'aurait fait que **rendre le
+désaccord invisible** : l'écran aurait dit orange pendant que la paie comptait.
+
+**Correction** identique, et **banc** : le test « confirmée PUIS déplacée »
+existait déjà et passait — parce qu'il posait `conf: {}`, sans projection v1.
+Dans l'app réelle il y en a toujours une. Le banc ne mentait pas : il ne posait
+pas la question. Il la pose maintenant, avec la projection que l'app écrit
+vraiment ; un second banc vérifie que le LWW reste entier quand les sources
+divergent.
+
+**Vérifié :** MA-01 passe de `6:30 h` à **`0:00 h`**.
+
+### La seconde moitié du §7 — « faire reconfirmer, tout revient au vert »
+
+La carte de MA-01 montrait : badge `NICHT BESTÄTIGT`, bandeau **« Geändert —
+bitte neu bestätigen »** avec l'ancien horaire **barré** — `Uhrzeit: ~~20:00-05:00~~
+→ 22:00-05:00` —, puce `⚠ neu zu bestätigen`, bouton **« ✓ Neu bestätigen »**, et
+en bas « ⚠ Geänderte Schichten bitte neu bestätigen ».
+
+Après le clic : bandeau disparu, `✓ bestätigt`, compteur **`1 Einsätze · 6:30 h`**
+— les heures du **nouvel** horaire (22:00→05:00 = 7 h − 30 min de pause), pas de
+l'ancien. Le cycle complet du §7 est tenu.
+
 **Piège de déploiement rencontré :** après `npm run deploy`, le Service Worker a
 continué de servir l'ancien bundle malgré `registration.update()` et un
 rechargement. Il a fallu `unregister()` + vidage des `caches`. **Conséquence
@@ -322,10 +355,11 @@ au rechargement suivant.** À traiter comme scénario à part (famille F15).
 | S-001 | **PASS** | — | — |
 | S-002 | **PASS** | 2 | 2, déployés et revérifiés en production |
 | S-003 | **PASS** | — | — |
-| S-005 | **PASS** après correction | 1 — **majeur** | 1, déployé et revérifié |
+| S-005 | **PASS** après correction | 2 — **majeurs** | 2, déployés et revérifiés |
 
-**Trois défauts en quatre scénarios**, dont un dormant et un qui neutralisait une
-règle entière du cahier. Aucun des trois n'aurait été trouvé par un test de
+**Quatre défauts en quatre scénarios**, dont un dormant et deux qui neutralisaient
+ensemble une règle entière du cahier — l'un à l'affichage, l'autre à la porte qui
+gouverne la paie. Aucun des trois n'aurait été trouvé par un test de
 module : il a fallu qu'une personne refuse pour qu'un autre profil regarde son
 écran, et qu'une Schicht déjà confirmée soit déplacée pour que l'empreinte serve.
 
