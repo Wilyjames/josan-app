@@ -4132,3 +4132,43 @@ pas — l'exact symétrique du défaut n°46, où l'app mentait et le banc étai
 vert.
 
 **S-126 — PASS.**
+
+---
+
+# S-124 — LE CHAT DE LA SCHICHT (10.08 au soir, prod `t-KNPZp_`)
+
+**Le SOLL :** « le canal existe, chacun voit ce qu'il doit voir ». Comme S-126,
+c'est une question de PÉRIMÈTRE, pas d'affichage — et elle se prouve par trois
+mesures, pas une.
+
+Message écrit depuis `FINALTEST-MA-01` dans le chat de `FINALTEST-BAU-001`
+(lundi 10.08, 22:00-05:00), Schicht qui porte trois personnes :
+
+```
+TEAM-TEST S-124 Treffpunkt 21:45 am Tor
+```
+
+| Contrôle | Écran mesuré | Résultat |
+|---|---|---|
+| **auteur** | `MA-01` · Chat → Schichten → BAU-001 | le message s'affiche |
+| **coéquipier** | `MA-03` · même chemin | **badge rouge `1`**, puis le message avec son auteur nommé : `FINALTEST-MA-01 · Mo., 21:39` |
+| **non planifié** | `MA-04` · Chat → Schichten | **`FINALTEST-BAU-001` n'est pas dans sa liste** |
+
+La liste de `MA-04` contient BAU-002, BAU-007, BAU-006 et BAU-003 — et rien
+d'autre. Il ne voit pas le message parce qu'il **n'a pas le canal** : il ne
+peut pas l'ouvrir, pas seulement pas le lire.
+
+## Ce que l'écran dit de lui-même
+
+L'app énonce sa propre règle, en bas du chat :
+
+> *« Sichtbar für alle, die auf dieser Baustelle geplant sind. Nach Abschluss
+> der Baustelle wird der Chat archiviert. »*
+
+Et elle la tient : chez `MA-03`, le seul chat listé est celui de sa seule
+Baustelle. Chez `MA-01`, `FINALTEST-BAU-005` porte la mention **« Nur du auf
+dieser Baustelle »** — un chat à une personne se nomme au lieu de faire croire
+à un canal d'équipe. Les Baustellen finies passent en `ARCHIVIERT` et restent
+lisibles.
+
+**S-124 — PASS.**
