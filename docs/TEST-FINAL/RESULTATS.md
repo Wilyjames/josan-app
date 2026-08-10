@@ -2683,7 +2683,109 @@ absente rend son défaut et non `undefined`, et un `[]` attendu ne devient jamai
 | S-121 → S-140 | **PASS** | — | — |
 | S-141 → S-150 | **PASS** | — | — |
 
-**LES 150 SCÉNARIOS SONT JOUÉS. Quarante-quatre défauts**, dont un dormant. **Trois d'entre
+**LES 150 SCÉNARIOS SONT JOUÉS. Quarante-cinq défauts**, dont un resté dormant par décision.
+
+---
+
+## LES 34 SITUATIONS DU §26 — LE DÉCOMPTE, FAIT À LA FIN
+
+Le cahier veut ce décompte **après** la dernière chaîne, sur ce que les
+scénarios ont réellement traversé — pas sur une promesse écrite à l'avance.
+Chacune a été atteinte, et **onze d'entre elles ont rendu un défaut** :
+
+| Situation | Scénario | Défaut trouvé en la traversant |
+|---|---|---|
+| planning normal | S-001 | — |
+| planning tardif | S-004 | — |
+| remplacement | S-012 | — |
+| Krank | S-011 | — |
+| Urlaub | S-014 | — |
+| **refus** | S-002 | n°2, n°3 · puis le motif obligatoire (09.08) |
+| Schichttausch | S-016 | — |
+| Fahrer absent | S-011 | — |
+| **TÜV expiré** | S-022 | n°10 — le verrou jugeait au jour du clic |
+| panne | S-025 | — |
+| **Fahrgemeinschaft** | S-031 | n°37 — le covoiturage survivait à sa mission |
+| Privatfahrzeug | S-036 | — |
+| Unterkunft | S-041 | — |
+| **Kraftstoff** | S-051 | n°14, n°15 — véhicule interdit, alerte non propagée |
+| **Tankbeleg** | S-058 | n°18, n°19 — absence de preuve muette |
+| Belegverlust | S-060 | — |
+| **Material** | S-061 | n°20 — la casse comptait comme disponible |
+| QR | S-063 | — |
+| **retour** | S-065 | n°21, n°22 — deux refus muets |
+| **Ausfallschicht** | S-073 | **n°30** — l'Ausfall payé n'était jamais versé |
+| **Problem** | S-075 | n°31 — un statut sans aucun destinataire |
+| **Storniert** | S-076 | n°35 → n°38 — la cascade sans déclencheur |
+| **LN** | S-081 | n°39, n°40, n°41 — dépôt muet, escalade inatteignable |
+| Clarification | S-089 | — |
+| Facture | S-091 | — |
+| **Nachtrag** | S-094 | **n°44** — le oui du client jamais facturé |
+| **Lohn** | S-101 | n°26, n°27 — deux salaires pour le même mois |
+| Vorschuss | S-108 | — |
+| Statistik | S-111 | — |
+| Todo | S-122 | — |
+| Chat | S-124 | — |
+| Datencenter | S-128 | — |
+| Verlauf | S-131 | — |
+| GF | S-120 | — |
+| Administration | S-139 | — |
+
+**34 / 34 atteintes.** Les défauts ne se répartissent pas au hasard : ils se
+concentrent là où **deux modules se passent quelque chose** — l'Ausfall entre
+le plan et la paie, le Storniert entre la mission et ses six conséquences, le
+LN entre le Sakra et son manager, le Nachtrag entre l'accord du client et la
+facture. Aucun ne vivait à l'intérieur d'un module.
+
+C'est la démonstration du §1, faite par les chiffres : **vérifier qu'un module
+fonctionne n'aurait trouvé aucun de ces quarante-quatre défauts.**
+
+---
+
+## TA QUESTION DIRECTE — « Y A-T-IL ENCORE DES FONCTIONS DORMANTES ? »
+
+**Réponse : il en restait deux. L'une est réveillée, l'autre attend ta
+décision.** Je les ai vérifiées une par une, pas d'après une impression.
+
+*(Note de méthode : j'ai d'abord tenté un balayage statique — « quelles
+fonctions exportées ne sont jamais appelées ». Il a rendu 959 résultats, dont
+`QrCode` et `sammleBackup`, qui sont manifestement utilisées. L'outil était
+faux ; je l'ai écarté plutôt que de te livrer sa liste. Un chiffre invérifiable
+est pire que pas de chiffre.)*
+
+### ① RÉVEILLÉE — la règle ① du Prüfassistent (défaut n°45)
+
+Repérée le 09.08 en préparant S-071, jamais corrigée depuis. La règle *« des
+heures SANS constat de Durchführung »* porte la sévérité **`hoch`** — elle
+**bloque la clôture du mois**. Mais elle testait `durchgefuehrt === false`, un
+champ que `lohnZeilenAus` ne construisait **nulle part**. Il valait toujours
+`undefined` : **la règle ne pouvait pas se déclencher, depuis sa naissance.**
+
+Conséquence réelle : la Lohnbuchhaltung pouvait **clore un mois plein d'heures
+que l'Einsatzleitung n'avait jamais constatées** — et le garde-fou écrit pour
+l'en empêcher n'avait jamais parlé une seule fois.
+
+**Corrigé.** Le constat voyage désormais avec l'Einsatz (`lib/woche.js`,
+`e.durchgefuehrt`) et la règle se déclenche. Elle ne change **aucun euro** :
+elle retient une clôture, elle ne paie jamais de travers. Fail-safe par
+construction — au pire elle fait attendre un jour, jamais elle ne fait un
+virement faux.
+
+### ② TOUJOURS DORMANTE — la case `Feiertag`, et c'est ta décision
+
+`kategorienAusDaten` produit `Büro`, `Krank`, `Urlaub` et `UP`. **Jamais
+`Feiertag`.** Or ton gabarit lui réserve une ligne, l'écran Konditionen offre
+une colonne `FEIERTAG` réglable par Vertragsart, et la liste des jours fériés
+2026 est déjà saisie — elle sert au *Feiertagszuschlag* (majoration quand on
+**travaille** un férié), jamais au férié **chômé**.
+
+Un jour férié tombant un jour ouvré n'apparaît donc nulle part sur le
+Stundenzettel, et la colonne `FEIERTAG` de la matrice ne gouverne rien.
+
+**Je ne la câble pas seul, et c'est délibéré.** Porter automatiquement chaque
+férié ouvré comme 8 h dépend du contrat — exactement comme `Krank`, payé au
+seul Vollzeit (n°64). C'est une **décision de paie**, pas une correction de
+test. Un mot de toi suffit. **Trois d'entre
 eux sont la MÊME faute structurelle** — une règle écrite en aval, annulée par
 une porte en amont : le Stichtag rejugé par le module Lohn (n°26), le motif de
 refus contourné par le repository (n°27), l'exemption de l'Ausfall payé

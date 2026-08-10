@@ -63,6 +63,9 @@ export function lohnZeilenAus({ res = {}, vorschuesse = [], kraftstoff = [],
         // ce qui n'est pas SU reste undefined : une absence de constat ne
         // vaut pas un constat négatif (sinon tout le monde serait suspect).
         bestaetigt: statusMap ? (statusMap.get(e.id) || {}).st === "bestaetigt" : undefined,
+        // Le constat de l'Einsatzleitung, porté par l'Einsatz (`lib/woche.js`).
+        // Sans lui, la règle ① ci-dessous était morte depuis sa naissance.
+        durchgefuehrt: typeof e.durchgefuehrt === "boolean" ? e.durchgefuehrt : undefined,
         ausfall: !!(e.L && e.L.ausfallBezahlt),
         art: e.buero ? "buero" : "baustelle",
       })),
@@ -113,7 +116,12 @@ export function lohnAnomalien(zeilen = [], regeln = null, heute = null) {
       add(z, "zukunft_gezaehlt", "hoch",
         `${zukunft.length} Schicht(en) liegen noch in der Zukunft und zählen bereits Stunden`);
 
-    // ① des heures SANS constat de Durchführung
+    // ① des heures SANS constat de Durchführung — RÉVEILLÉE le 10.08.
+    //    Le champ `durchgefuehrt` est désormais construit (voir lohnZeilenAus).
+    //    Elle ne peut RIEN faire perdre : elle n'change aucun euro, elle
+    //    empêche seulement de CLORE un mois dont des heures n'ont été
+    //    constatées par personne. Fail-safe : au pire elle retient une
+    //    clôture d'un jour, jamais elle ne paie de travers.
     const ohneDurch = schichten.filter((s) => s && +s.stunden > 0 && s.durchgefuehrt === false);
     if (ohneDurch.length)
       add(z, "stunden_ohne_durchfuehrung", "hoch",

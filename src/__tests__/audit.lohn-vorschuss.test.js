@@ -18,7 +18,7 @@ import { emptyBlock, allEinsaetze, setDurchfuehrung, setBestaetigungsTor } from 
 import { dayDate } from "../lib/dates.js";
 import { normSd } from "../lib/lohn.js";
 import { berechneLohnMonat, lohnEinsatz } from "../modules/lohn/logic.js";
-import { lohnZeilenAus, lohnSimulation } from "../modules/lohn/pruefassistent.js";
+import { lohnZeilenAus, lohnSimulation, lohnAnomalien, lohnBlocker } from "../modules/lohn/pruefassistent.js";
 import { abzugStand, abzugFaelligkeit, antragFehler } from "../modules/antraege/logic.js";
 import { korrekturPruefen } from "../modules/durchfuehrung/abschluss.js";
 
@@ -244,5 +244,72 @@ describe("S-109 / S-110 · une correction se nomme et se motive", () => {
     const apres = berechneLohnMonat({ einsaetze: E2, sd, konfig: {}, monat: MONAT,
       statusMap: tousConfirmes(E2) });
     expect(apres.summe.brutto, "le constat retire les 150 €").toBe(0);
+  });
+});
+
+// ============================================================
+//  LA RÈGLE ① DU PRÜFASSISTENT — DORMANTE DEPUIS SA NAISSANCE, RÉVEILLÉE.
+//
+//  Repérée le 09.08 en préparant S-071 : la règle « des heures SANS constat de
+//  Durchführung » porte la sévérité `hoch` — donc elle BLOQUE la clôture du
+//  mois. Mais elle testait `durchgefuehrt === false`, un champ que
+//  `lohnZeilenAus` ne construisait NULLE PART. Elle valait toujours
+//  `undefined` : la règle ne pouvait pas se déclencher.
+//
+//  Conséquence réelle : la Lohnbuchhaltung pouvait clore un mois plein
+//  d'heures que l'Einsatzleitung n'avait jamais constatées — et le garde-fou
+//  prévu pour l'en empêcher n'avait jamais parlé.
+//
+//  Elle ne change AUCUN euro : elle retient une clôture, elle ne paie pas de
+//  travers. C'est le sens du réveil.
+// ============================================================
+describe("Fonction dormante · la règle ① se déclenche enfin", () => {
+  const zeilesDe = (statutConstat) => {
+    if (statutConstat) setDurchfuehrung({ [`${TAG}_${MA.name}`]: {
+      schichten: { "b0:t0:p0": { st: statutConstat } } } });
+    const E = eins(woche());
+    const r = berechneLohnMonat({ einsaetze: E, sd, konfig: {}, monat: MONAT,
+      statusMap: tousConfirmes(E) });
+    return lohnZeilenAus({ res: r, sd });
+  };
+
+  it("① le champ existe enfin — il valait `undefined` pour toujours", () => {
+    const z = zeilesDe(null);
+    expect(z[0].schichten[0].durchgefuehrt,
+      "aucun constat posé : pas de Nachweis positif").toBe(false);
+  });
+
+  it("② constatée effectuée : le champ dit vrai, et la règle se tait", () => {
+    const z = zeilesDe("durchgefuehrt");
+    expect(z[0].schichten[0].durchgefuehrt).toBe(true);
+    const a = lohnAnomalien(z);
+    expect(a.find((x) => x.typ === "stunden_ohne_durchfuehrung"),
+      "une Schicht constatée ne doit rien signaler").toBeFalsy();
+  });
+
+  it("③ des heures payées SANS constat : la règle parle, et elle est grave", () => {
+    const z = zeilesDe(null);
+    const a = lohnAnomalien(z);
+    const alerte = a.find((x) => x.typ === "stunden_ohne_durchfuehrung");
+    expect(alerte, "AVANT : elle ne se déclenchait jamais").toBeTruthy();
+    expect(alerte.schwere, "assez grave pour retenir la clôture").toBe("hoch");
+    expect(alerte.text).toContain("ohne Durchführungs-Nachweis");
+  });
+
+  it("④ …et elle BLOQUE la clôture du mois — c'est tout ce qu'elle fait", () => {
+    const z = zeilesDe(null);
+    const E = eins(woche());
+    const r = berechneLohnMonat({ einsaetze: E, sd, konfig: {}, monat: MONAT,
+      statusMap: tousConfirmes(E) });
+    const b = lohnBlocker(r, lohnAnomalien(z));
+    expect(b.anomalienHoch, "un mois non constaté ne se ferme pas").toBeGreaterThan(0);
+    expect(b.namen).toContain(MA.name);
+  });
+
+  it("⑤ elle ne change AUCUN euro — fail-safe, jamais un paiement de travers", () => {
+    const E = eins(woche());
+    const r = berechneLohnMonat({ einsaetze: E, sd, konfig: {}, monat: MONAT,
+      statusMap: tousConfirmes(E) });
+    expect(r.summe.brutto, "les 150 € restent exactement les 150 €").toBe(150);
   });
 });

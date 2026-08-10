@@ -229,7 +229,18 @@ export function weekEinsaetze(week){const out=[];if(!week)return out;
         pnr:clean(D.pnr),shareId:clean(D.shareId),sap:clean(D.sap),
         auto:isX(pd.auto),ln:isX(D.ln),lo:isX(D.lo),re:isX(D.re),
         status:D.status,kritisch:clean(D.kritisch).toUpperCase()==="JA",block:bi,pi,uhrzeit:D.uhrzeit,wirk:null};
-      const nd=durchfuehrungStatus(week.tag,name,bi,d,pi)==="nicht_durchgefuehrt";
+      const dst=durchfuehrungStatus(week.tag,name,bi,d,pi);
+      const nd=dst==="nicht_durchgefuehrt";
+      // Test final 10.08 — LE CONSTAT POSITIF VOYAGE AVEC L'EINSATZ.
+      // Le Prüfassistent du Lohn portait une règle de sévérité « hoch » — donc
+      // BLOQUANTE pour la clôture — qui testait `durchgefuehrt === false`. Ce
+      // champ n'était construit NULLE PART : la règle ne pouvait pas se
+      // déclencher, et un mois plein d'heures que l'Einsatzleitung n'avait
+      // jamais constatées se clôturait sans un mot. Dormante depuis sa
+      // naissance, repérée le 09.08, réveillée ici.
+      // `false` = aucun Nachweis positif (offen OU nicht_durchgefuehrt) — c'est
+      // exactement ce que dit le texte de la règle.
+      e.durchgefuehrt=dst==="durchgefuehrt";
       const basis=nd?NICHT_DURCHGEFUEHRT:statusWirkung(D.status);
       // …et elle voyage avec l'Einsatz, pour que le Lohn n'ait pas à la refaire.
       e.bestandGeschuetzt=istBestandGeschuetzt(week.monday,e);
