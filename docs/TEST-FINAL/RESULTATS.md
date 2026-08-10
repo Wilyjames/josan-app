@@ -2538,6 +2538,100 @@ prochain rouge dira lequel des deux il est.
 
 ---
 
+# F10 → F15 · S-091 → S-150 — LES SIX DERNIÈRES FAMILLES
+
+## F10 — Rechnung, Projekte, Nachtrag (S-091 → S-100)
+
+Le circuit du Nachtrag est **solide** : une seule table de transitions (le
+repository tenait autrefois la sienne, elle avait divergé), `istGf` **fermé par
+défaut** — un verrou qui s'ouvre sur l'étourderie ne garde rien — et la règle
+§9.3 tenue des deux côtés : *« Erlös seulement si genehmigt »*.
+
+Mesuré : 32 h vendues, 70 h faites → **38 h de Mehrleistung**, 950 €, avec la
+phrase qui les explique. Un candidat déjà saisi ne se propose pas deux fois ;
+un Nachtrag **refusé** rouvre le candidat — un non n'efface pas le fait.
+
+Le contraste `PROJEKT-002` est le cœur du §S-100 : 100 h vendues, 80 h faites,
+budget dépassé de 400 €. **Aucun Nachtrag facturable** — on n'a pas dépassé le
+devis, on l'a mal vendu. L'alerte budget est bien là, à **0 €** : un
+avertissement, pas une créance.
+
+### DÉFAUT n°44 — le oui du client ne se facturait pas tout seul
+
+Un Nachtrag `genehmigt` est une somme que le **client a acceptée**. Deux
+silences la laissaient dormir :
+
+1. `nachtragUebersicht` ne signalait que `erfasst` et `pruefung` — des
+   brouillons. Le dossier **accepté-non-facturé** n'était nulle part.
+2. La cloche du `genehmigt` ne partait qu'au **Projektmanager**, celui qui
+   l'avait demandé. Le LN-Management — qui rapproche les Rechnungen des
+   Baustellen — n'en entendait jamais parler.
+
+Une créance acquise et jamais réclamée : le contraire exact du §9.3, qui
+interdit de compter un espoir comme une recette. Ici on oubliait une recette
+**bien réelle**.
+
+**Corrigé** : un `genehmigt` oublié est signalé **deux fois plus tôt** qu'un
+brouillon, avec son montant et le mot qui compte — *« vom Kunden genehmigt,
+seit N Tagen nicht abgerechnet »* — et le côté facturation reçoit sa cloche.
+
+## F11 — Lohn et Vorschuss (S-101 → S-110) · aucun défaut
+
+Les trois conditions se tiennent **ensemble** : confirmée, constatée effectuée,
+et un statut qui la fait compter. Chacune avait déjà produit un défaut majeur
+(n°26, n°30) ; le banc les éprouve désormais en combinaison.
+
+La nuit se paie **à la minute** : 20:00–02:00 donne 3,67 h majorées sur 5,5 h
+nettes — pas la Schicht entière. Le détail et la somme ne peuvent plus
+diverger. Le Vorschuss se coupe le 15 (avant le 15 → ce mois-ci, après → le
+suivant, et l'année tourne), une coupe **partielle** ne se déclare pas soldée,
+et le net versé est bien le brut moins l'avance.
+
+## F12 — Statistik et coûts (S-111 → S-120) · aucun défaut
+
+L'invariant défendu tient en une phrase : **réparti + écarté + en attente = ce
+qui est entré, AU CENTIME**. Éprouvé sur les deux pièges classiques — 100,00 €
+en 33/33/34 % et 10,00 € en trois parts égales (333+333+334). Un coût écarté
+(Gemeinkosten) reste un **chiffre affiché**, jamais une évaporation.
+
+Et la distinction qui fait la valeur de l'écran : sans marge calculable, le
+verdict est **`unvollstaendig`**, jamais **`rot`**. *On ne condamne pas un
+chantier parce que personne n'a saisi sa facture.* La Prognose peut **dégrader**
+un vert, jamais **embellir** un rouge.
+
+## F13 + F14 — Communication et droits (S-121 → S-140) · aucun défaut
+
+**La matrice tient sur les quatorze profils.** `diagnose` n'appartient qu'à
+l'Administrator, vérifié profil par profil ; `gfcockpit` et `berichte` ne
+sortent pas de la direction ; le plan ne s'écrit que par quatre profils.
+
+Le point dur du §23 (S-134) est mesuré dans les **deux sens** : aucune vue
+exclusive au Fuhrpark ne survit en Kraftstoff, et réciproquement. Une
+notification pointant une vue interdite est **repliée** sur un écran autorisé —
+jamais morte, jamais ouverte.
+
+Les canaux ne se mélangent pas : jour et semaine changent l'identité du canal,
+et un échange privé est **le même quel que soit celui qui l'ouvre** — sans quoi
+deux fils parallèles s'ignoreraient. Ce qui est jeté au Datencenter part au
+Papierkorb et **peut en revenir**.
+
+## F15 — Offline, concurrence, limites (S-141 → S-150) · aucun défaut
+
+La famille où une app se juge vraiment : n'importe quel logiciel marche quand
+tout va bien.
+
+Dix écritures concurrentes sur la même clé donnent **dix**, pas
+« quelques-unes ». Un échec ne gèle jamais la file — le maillon suivant passe.
+Re-cliquer ne crée pas une seconde décision, et la **dernière** fait foi quelle
+que soit sa source (app ou WhatsApp), pas la plus « officielle ». Sans décision,
+l'état est `offen` — jamais « confirmé par défaut ».
+
+Le vide se dit : une recherche sur des sources **nulles** ne tombe pas, une clé
+absente rend son défaut et non `undefined`, et un `[]` attendu ne devient jamais
+`{}` — le piège du werksreset.
+
+---
+
 ## Bilan à ce stade
 
 | Scénario | Verdict | Défauts trouvés | Corrigés |
@@ -2582,8 +2676,14 @@ prochain rouge dira lequel des deux il est.
 | S-079 / S-080 | **PASS** | — | — |
 | S-081 → S-085 | **PASS** après correction | 4 — **majeurs** : dépôt sans destinataire ; escalade inatteignable ; escalade en roumain ; consigne remplacée déjà lue | 4, déployés |
 | Icônes de profil | **corrigé** | 1 — deux profils sans métier lisible | 1, déployé |
+| S-086 → S-090 | **PASS** | — | 1 fausse piste écartée (n°55) ; 1 asymétrie consignée |
+| S-091 → S-100 | **PASS** après correction | 1 — **majeur** : le oui du client jamais facturé | 1, déployé |
+| S-101 → S-110 | **PASS** | — | — |
+| S-111 → S-120 | **PASS** | — | — |
+| S-121 → S-140 | **PASS** | — | — |
+| S-141 → S-150 | **PASS** | — | — |
 
-**Quarante-trois défauts en cinquante scénarios**, dont un dormant. **Trois d'entre
+**LES 150 SCÉNARIOS SONT JOUÉS. Quarante-quatre défauts**, dont un dormant. **Trois d'entre
 eux sont la MÊME faute structurelle** — une règle écrite en aval, annulée par
 une porte en amont : le Stichtag rejugé par le module Lohn (n°26), le motif de
 refus contourné par le repository (n°27), l'exemption de l'Ausfall payé
