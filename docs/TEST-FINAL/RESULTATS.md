@@ -3233,3 +3233,43 @@ mais l'état du composant ne suit pas. Le cycle complet d'une tâche
 (assignation → prise en charge → retour au demandeur) reste donc à jouer à la
 main. Ce n'est pas un défaut de l'app : c'est une limite de l'outil de test, et
 elle doit être dite plutôt que masquée par un « PASS ».
+
+---
+
+## S-122 / S-123 — LA TÂCHE TRAVERSE UNE ABTEILUNG ET REVIENT (joués à l'écran)
+
+Wilfrid a assigné la tâche à la main — mon pilotage synthétique n'atteignait
+pas les `<select>` React du formulaire. Le reste du cycle a été joué.
+
+**S-122 · PASS.** La tâche arrive, rangée sous son Abteilung, avec son auteur :
+
+```
+• Kraftstoff (1)   1 OFFEN
+  📌 test · WICHTIG · OFFEN
+  📌 Zugewiesen · von Administrator
+  FINALTEST — Tankbeleg von BAU-007 klaeren
+```
+
+Et elle atteint **le profil destinataire** : `MEINE AUFGABEN — Kraftstoff ·
+Meine Aufgaben (1) · Fristen (1)`, badge de navigation à 8. L'écran lui dit
+quoi faire : *« Dir wurde diese Aufgabe zugewiesen. Bitte schlage eine
+Organisation vor (wie & bis wann) und halte die Frist ein. »*
+
+Bonus non demandé par le scénario : deux **propositions système**
+(`🤖 Tankbeleg fehlt: Daniel Hebinger`), anomalies détectées automatiquement et
+à *reprendre* explicitement — la règle n°34 appliquée aux tâches.
+
+**S-123 · PASS, et mieux que demandé.** Après `✓ Erledigt` côté Kraftstoff
+(`OFFEN 0 · ERLEDIGT 1`), l'état revient au demandeur, **horodaté et tracé** :
+
+```
+GESAMT 1 · OFFEN 0 · ERLEDIGT 1
+Kraftstoff (1) · ERLEDIGT
+🕓 offen → erledigt · 2026-08-10 07:22
+[🔎 Geprüft (Endabnahme)] [↺ Wieder öffnen] [✕ Stornieren]
+```
+
+Le demandeur garde le dernier mot : `Geprüft (Endabnahme)` pour clore, ou
+`Wieder öffnen` s'il n'est pas satisfait. **Celui qui exécute déclare, celui
+qui demande valide** — la boucle ne se ferme pas toute seule. C'est plus que ce
+que le §S-123 réclamait (« l'état revient au demandeur »).
