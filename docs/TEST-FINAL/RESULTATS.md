@@ -2442,6 +2442,102 @@ seule pour cette session). L'id déterministe remplace au lieu d'empiler.
 
 ---
 
+# F09 · S-081 → S-085 — LE LEISTUNGSNACHWEIS N'ARRIVAIT CHEZ PERSONNE
+
+Le Wortlaut donne la chaîne mot pour mot : *Sakra termine sa Schicht → dépose
+son LN → le LN-Management **reçoit la notification** → **ouvre précisément le
+LN** → le refuse → …* **Les deux maillons du milieu manquaient.**
+
+## DÉFAUT n°39 — un dépôt sans destinataire
+
+Mesuré avant correction : sur les cinq notifications du module LN, quatre
+partent au Mitarbeiter (`ln_angefordert`, `ln_akzeptiert`, `ln_abgelehnt`), une
+au Teamleiter (`ln_eskalation`), une à l'Einsatzleitung (`ln_klaerung`).
+**Aucune ne part au LN-Management quand un Nachweis arrive.**
+
+Son travail n'avait pas de déclencheur : il fallait qu'il pense à ouvrir son
+écran et à comparer sa liste d'hier avec celle d'aujourd'hui. C'est la
+**troisième forme** identifiée hier — la règle existe, elle est juste, et
+personne ne l'appelle au moment où le fait se produit.
+
+**S-082 aggravait le cas :** le `ziel` des notifications LN ne portait que
+`view: "ln"`. Même prévenu, le manager arrivait sur une liste et devait y
+retrouver sa ligne. *« Ouvre précisément le LN »* demandait la clé — elle est
+désormais transmise.
+
+Corrigé aussi : **le dépôt passe même si la cloche tombe.** Prévenir est
+important, mais un Nachweis déposé ne doit jamais être perdu parce qu'une
+notification a échoué.
+
+## DÉFAUT n°40 — la correction effaçait le compte des refus qu'elle répondait
+
+Le plus retors des cinq. `ablehnen` compte `anzahlAblehnungen + 1` et escalade
+au Teamleiter **à partir de 2**. Mais `einreichen` reconstruisait le
+`rec` **de zéro** : le compteur repartait à 0 à chaque correction.
+
+Le seuil du §S-085 était donc **inatteignable par construction** — pour être
+refusé deux fois, il faut avoir été redéposé entre les deux, et c'est
+précisément ce geste qui remettait le compte à zéro. Mesuré : deux refus
+successifs sur le même LN, cloche du Teamleiter — **aucune escalade**, ni la
+première fois ni la seconde.
+
+Le nombre de refus est de l'**histoire** : il survit au dépôt suivant. Le motif
+et la note, eux, ne survivent pas — ils décrivaient le fichier d'avant, celui-ci
+n'a pas encore été jugé.
+
+## DÉFAUT n°41 — l'escalade parlait roumain à la coordination allemande
+
+S-083 exige que le motif de refus arrive **dans la langue du Sakra**. Il y
+arrivait. Mais la même traduction partait aussi au **Teamleiter** — un
+destinataire allemand recevait l'escalade en roumain, parce que le texte était
+traduit une fois pour le Mitarbeiter puis réutilisé.
+
+Chaque destinataire reçoit maintenant sa langue.
+
+## DÉFAUT n°42 — une consigne remplacée arrivait déjà lue
+
+Trouvé en vérifiant le n°39. Le statut lu/accusé vit dans un sidecar **indexé
+par id** (`state:notifstatus`). Les ids déterministes — voulus, pour que
+ré-émettre **remplace** au lieu d'empiler — faisaient hériter la nouvelle
+consigne du « déjà lu » de l'ancienne.
+
+Conséquence mesurée : le LN-Management ouvre *« Leistungsnachweis
+eingereicht »*, le Sakra corrige, et la relecture — *« korrigiert — 2.
+Prüfung »*, même id — arrivait dans **INFOS**, déjà marquée lue, au lieu de **ZU
+ERLEDIGEN**. **Le deuxième contrôle que le Wortlaut réclame pouvait ne jamais
+avoir lieu.**
+
+C'est le revers exact du n°39 : là, une notification manquait ; ici, elle
+partait mais arrivait éteinte.
+
+---
+
+# EN MARGE — DEUX CONSTATS HORS CHAÎNE
+
+**DÉFAUT n°43 — deux profils sur quatorze portaient un classeur au lieu de leur
+métier.** Douze profils affichent le symbole de leur travail — la couronne, la
+boussole, la pompe, le fourgon. `verwaltung` et `projektmanager` portaient tous
+deux un dossier gris (`🗂️`, `📁`) : sur la page de choix du profil, les seuls à
+ne rien dire de ce qu'on fait derrière. Désormais 🪪 pour la Verwaltung (elle
+tient les **dossiers des personnes** — Scheine, pièces médicales, Ablaufdaten)
+et 📐 pour le Projektmanager (il tient le **cadre contractuel** — Soll contre
+Ist, et le Nachtrag quand l'un dépasse l'autre). Une icône par profil, jamais
+deux fois la même, avec un garde-fou dans `roles.test.js`.
+
+**Un rouge qui n'était pas un défaut.** `interaktion.backup-portee` rougissait
+une fois sur ~19 suites. Ses entrées sont pourtant fixes et le délai n'était pas
+en cause (112 ms sous charge). Reste ce que Windows fait quand 250 fichiers de
+test tournent en parallèle : `readFileSync` échoue en EBUSY/EPERM/EMFILE, et
+l'erreur remontait **sous le nom de ce test** — se lisant comme *« un magasin
+échappe à la sauvegarde »*, un verdict de structure pour un incident de disque.
+Le pire genre de rouge : il envoie chercher au mauvais endroit. Deux mesures,
+sans relâcher l'assertion : chaque fichier n'est lu **qu'une fois** (il l'était
+deux à trois fois — ~500 lectures par suite, autant d'occasions de tomber), et
+une lecture qui échoue est retentée puis déclarée **pour ce qu'elle est**. Le
+prochain rouge dira lequel des deux il est.
+
+---
+
 ## Bilan à ce stade
 
 | Scénario | Verdict | Défauts trouvés | Corrigés |
@@ -2484,13 +2580,21 @@ seule pour cette session). L'id déterministe remplace au lieu d'empiler.
 | S-076 / S-077 | **PASS** après correction | 2 — **majeurs** : le covoiturage survit à sa mission ; la voiture part quand même | 2, déployés et revérifiés |
 | S-078 | **PASS** après correction | 2 — **majeurs** : l'avance versée invisible au remboursement ; la demande ouverte non signalée | 2, déployés et revérifiés |
 | S-079 / S-080 | **PASS** | — | — |
+| S-081 → S-085 | **PASS** après correction | 4 — **majeurs** : dépôt sans destinataire ; escalade inatteignable ; escalade en roumain ; consigne remplacée déjà lue | 4, déployés |
+| Icônes de profil | **corrigé** | 1 — deux profils sans métier lisible | 1, déployé |
 
-**Trente-huit défauts en quarante-cinq scénarios**, dont un dormant. **Trois d'entre
+**Quarante-trois défauts en cinquante scénarios**, dont un dormant. **Trois d'entre
 eux sont la MÊME faute structurelle** — une règle écrite en aval, annulée par
 une porte en amont : le Stichtag rejugé par le module Lohn (n°26), le motif de
 refus contourné par le repository (n°27), l'exemption de l'Ausfall payé
 inatteignable derrière `NICHT_BESTAETIGT` (n°30). Dans les trois cas les tests
 unitaires passaient, parce qu'ils jouent porte débranchée.
+
+Le n°40 en est une **quatrième variante, la plus retorse** : la règle est juste,
+son déclencheur existe, son destinataire aussi — mais le geste même qui doit y
+mener (redéposer pour être refusé une seconde fois) **efface la condition** qui
+la déclenche. Le seuil n'était pas mal réglé : il était inatteignable par
+construction.
 
 **Compter les portes avant d'écrire une règle métier** n'est plus une leçon :
 c'est le défaut le plus fréquent de ce dépôt.
