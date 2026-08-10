@@ -547,12 +547,25 @@ export const unterkunftRegelnRepository =
 //  §16 — SIGNALER UN PROBLÈME : l'acte est tracé, la Verwaltung et
 //  l'Einsatzleitung sont prévenues — personne d'autre.
 // ------------------------------------------------------------
+// ------------------------------------------------------------
+//  Test final 10.08 · DÉFAUT n°53 — LE PROFIL QUI TIENT L'ÉCRAN N'ÉTAIT PAS
+//  PRÉVENU. La notification ouvre `view: "unterkunft"` — l'écran du profil
+//  Unterkunft — et la liste des destinataires ne le contenait pas. On envoyait
+//  quelqu'un chez lui sans jamais l'avertir chez lui.
+//
+//  La liste est EXPORTÉE : « qui est prévenu » est une règle métier, elle se
+//  lit et s'éprouve, elle ne se devine pas au milieu d'une boucle.
+//  L'Unterkunft vient en premier — c'est son métier ; les deux autres sont
+//  informés parce que le logement touche la paie et la planification.
+// ------------------------------------------------------------
+export const UNTERKUNFT_PROBLEM_EMPFAENGER = ["unterkunft", "verwaltung", "einsatzleiter"];
+
 export async function unterkunftProblemMelden({ unterkunftId, text }, akteur) {
   if (!clean(text)) throw new Error("Beschreibung ist Pflicht.");
   const u = (await _roh.liste()).find((x) => x.id === unterkunftId);
   await logEreignis({ domaene: "unterkunft", aktion: "problem_gemeldet", akteur,
     ref: unterkunftId || null, details: { text: clean(text), haus: u ? u.name : null } });
-  for (const drole of ["verwaltung", "einsatzleiter"])
+  for (const drole of UNTERKUNFT_PROBLEM_EMPFAENGER)
     await melde({ an: "dispo:" + drole, typ: "unterkunft_problem", prioritaet: "warnung",
       titel: `Unterkunft-Problem${u ? ": " + u.name : ""}`,
       text: clean(text), ziel: { view: "unterkunft" } });

@@ -560,6 +560,17 @@ export const fgRegelnRepository =
 //  §23d — LES PROBLEME : chaque cas qui exige une décision humaine,
 //  ouvert → clarifié, jamais perdu (§19.3).
 // ------------------------------------------------------------
+// ------------------------------------------------------------
+//  Test final 10.08 · DÉFAUT n°53 — même faute que pour l'Unterkunft : la
+//  notification ouvre `view: "fahrgemeinschaft"`, l'écran de ce profil, et
+//  seule l'Einsatzleitung était prévenue. Le profil dont c'est le métier
+//  découvrait le problème en ouvrant son écran par hasard.
+//
+//  Il passe en premier ; l'Einsatzleitung reste informée — c'est elle qui
+//  replanifie la Schicht quand un covoiturage tombe.
+// ------------------------------------------------------------
+export const FG_PROBLEM_EMPFAENGER = ["fahrgemeinschaft", "einsatzleiter"];
+
 const _probleme = {
   async liste() {
     const s = await sGet(FAHRG_PROBLEM_KEY, {});
@@ -580,8 +591,9 @@ const _probleme = {
       ref: fgId, details: { typ, text: p.text } });
     invalidiereAlles();
     if (!still)
-      await melde({ an: "dispo:einsatzleiter", typ: "fahrgemeinschaft_" + typ, prioritaet: "warnung",
-        titel: "Fahrgemeinschaft-Problem", text: p.text, ziel: { view: "fahrgemeinschaft" } });
+      for (const drole of FG_PROBLEM_EMPFAENGER)
+        await melde({ an: "dispo:" + drole, typ: "fahrgemeinschaft_" + typ, prioritaet: "warnung",
+          titel: "Fahrgemeinschaft-Problem", text: p.text, ziel: { view: "fahrgemeinschaft" } });
     return p;
   },
 

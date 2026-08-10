@@ -144,9 +144,15 @@ async function melde(n) {
 
 // Montants überwacht (§15 / §3.3) : GF (Chefin) & Statistiker sont informés
 // de chaque Freigabe — routage strict, jamais de diffusion générale.
+//
+// n°53 : la liste est EXPORTÉE. « Qui est prévenu » est une règle métier ;
+// enfouie dans une boucle, elle échappe à toute vérification — c'est
+// précisément ce qui a laissé deux profils sans cloche.
+export const KRAFTSTOFF_FREIGABE_UEBERWACHUNG = ["chefin", "statistiker"];
+
 async function meldeUeberwachung(a, betrag) {
   const text = `${a.name || a.maId} — Vorschlag ${a.betragVorschlag != null ? euro(a.betragVorschlag) : "—"} → freigegeben ${euro(betrag)}.`;
-  for (const drole of ["chefin", "statistiker"])
+  for (const drole of KRAFTSTOFF_FREIGABE_UEBERWACHUNG)
     await melde({ an: "dispo:" + drole, typ: "kraftstoff_freigabe", prioritaet: "info",
       titel: `Kraftstoff-Freigabe: ${euro(betrag)}`, text, ziel: { view: "fuel" } });
 }

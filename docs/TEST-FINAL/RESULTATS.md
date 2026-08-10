@@ -4237,3 +4237,102 @@ viennent de prouver. La langue, non.
 Je le consigne comme **réserve de méthode**, au même titre que la réserve
 serveur de S-135/S-136 : la vue prouve ce qu'une personne voit, pas ce qu'une
 session décide.
+
+---
+
+# LA CLOCHE, CENTRE DE TOUS LES PROFILS (10.08 au soir)
+
+Demande de Wilfrid, au mot : *« la cloche de notification principale doit
+recevoir toutes les notifications relatives au profil… et ça pour tous les
+profils de l'app »*. Elle est née d'une observation juste : le Statistiker
+n'avait reçu **aucune cloche** pour l'Aushang qui le visait.
+
+## DÉFAUT n°51 — une liste de sujets vide voulait dire « tout »
+
+Le catalogue est explicite : `ROLE_TOPICS.statistiker = []` — **aucun sujet de
+Mitarbeiter**. L'écran des Mitteilungen faisait :
+
+```js
+const allowed = (topics && topics.length) ? topics : Object.keys(TOPICS);
+```
+
+`[]` n'a pas de longueur : la liste vide tombait dans le repli et rendait les
+**six** sujets.
+
+**Mesuré à l'écran, en production, profil Statistiker :**
+
+```
+FINALTEST-MA-01 · 3 Nachrichten
+  ✅ Urlaub / Abwesenheit — genehmigt        ALLGEMEIN · 20:25
+  ✅ Krankmeldung (AU) — genehmigt           ALLGEMEIN · 20:25
+  PRIVAT-TEST S-126 nur fuer FINALTEST-MA-01 ALLGEMEIN · 21:27
+```
+
+Un **arrêt maladie approuvé** chez le profil qui analyse la rentabilité — et le
+champ d'envoi actif, donc il pouvait aussi écrire à n'importe qui. L'app a
+pourtant une section « Medizin. Unterlagen » avec ses propres droits : la liste
+des messages la contournait entièrement.
+
+`undefined` (rôle inconnu du catalogue) et `[]` (rôle qui n'a droit à rien) ne
+sont **pas** la même chose. Seul le premier mérite un repli — et il l'a déjà,
+là où `topics` se construit. Et un profil sans sujet ne reçoit plus une liste
+vide en silence : l'écran lui dit pourquoi, et où sont ses canaux.
+
+**Revérifié en production** (`BEKt_GX1`) : la liste des fils a disparu, le
+bandeau affiche `Sichtbare Themen für deine Rolle:` — vide — et le refus est
+écrit.
+
+## DÉFAUT n°52 — un avis exigeait un accusé de lecture sans prévenir personne
+
+Le module des Anschläge ne touchait **pas une seule fois** la cloche. Un avis
+publié vers « Disposition (alle Profile) » n'émettait rien : le destinataire ne
+le découvrait qu'en ouvrant l'écran par hasard.
+
+Or l'annonce est **adressée** (elle a une Zielgruppe) et elle **réclame une
+preuve de lecture**. Demander à quelqu'un de confirmer qu'il a lu une chose
+dont on ne l'a jamais averti, c'est le n°31 sous une autre forme.
+
+`anschlagEmpfaenger()` dit qui est visé — en logique pure : `Alle`,
+`Alle Mitarbeiter`, `Sakras`, `Disposition`, ou un rôle nommé. L'écran ne
+fournit que **qui existe**. Id déterministe par annonce × destinataire :
+republier remplace au lieu d'empiler.
+
+**Et le banc de la maison a attrapé ma première version** : je pointais vers un
+onglet `msgs` qui n'existe pas côté Mitarbeiter — il lit les Aushänge dans son
+onglet **Chat**. `interaktion.notif-ziele-existent` a refusé le correctif, à
+raison : une cloche qui ouvre un écran blanc ne vaut pas mieux qu'une absence
+de cloche.
+
+## DÉFAUT n°53 — deux profils dont la cloche ne pouvait pas sonner
+
+| Événement | Qui était prévenu | Qui ne l'était pas |
+|---|---|---|
+| Problème de logement | `verwaltung`, `einsatzleiter` | **`unterkunft`** |
+| Problème de covoiturage | `einsatzleiter` | **`fahrgemeinschaft`** |
+
+Le plus net : les deux notifications ouvrent `view: "unterkunft"` et
+`view: "fahrgemeinschaft"` — **les écrans de ces profils**. On envoyait
+quelqu'un chez eux sans jamais les avertir chez eux.
+
+Les deux passent désormais **en premier** ; l'Einsatzleitung reste informée
+(c'est elle qui replanifie), la Verwaltung garde le logement (le loyer et la
+paie en dépendent).
+
+### Ce que la correction change vraiment
+
+Pas seulement un destinataire de plus. **Les listes sont exportées** —
+`UNTERKUNFT_PROBLEM_EMPFAENGER`, `FG_PROBLEM_EMPFAENGER`,
+`KRAFTSTOFF_FREIGABE_UEBERWACHUNG`. « Qui est prévenu » est une règle métier :
+enfouie dans une boucle, elle échappe à toute vérification — et c'est
+exactement l'angle mort qui a coûté deux profils.
+
+La preuve par l'exemple : mon propre garde-fou a d'abord accusé le
+**Statistiker** d'être muet. Il ne l'était pas — sa liste vivait dans une
+boucle que le banc ne savait pas lire. Une règle qu'un test ne peut pas lire
+est une règle que personne ne relit.
+
+Le banc `interaktion.cloche-tous-profils` tombe désormais le jour où un profil
+redevient sans cloche. Seul `master` y est admis : l'Administrator n'a pas de
+métier propre et voit tout par ailleurs.
+
+18 + 7 tests, suite **5458/5458**, déployé `rT3GNweF`.
