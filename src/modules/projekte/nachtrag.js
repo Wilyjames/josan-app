@@ -234,12 +234,28 @@ export function nachtragUebersicht(nachtraege = [], { heute = new Date(), altAbT
     const erloes = nachtragErloesCt(n);
     if (erloes) genehmigtCt += erloes;
     else if (n.status !== "abgelehnt") offenCt += Math.round(+n.betragCt || 0);
+    // Test final 10.08 · S-099 — LE OUI DU CLIENT NE SE FACTURAIT PAS TOUT SEUL.
+    //
+    // Ne dormaient officiellement que `erfasst` et `pruefung` — des brouillons.
+    // Or le dossier qui coûte VRAIMENT de l'argent est celui que le client a
+    // déjà accepté et que personne n'a facturé : `genehmigt`. La cloche du
+    // `genehmigt` ne part qu'au Projektmanager, et rien ne la relaie vers qui
+    // établit la facture ; sans cette ligne, un Nachtrag accordé pouvait rester
+    // non facturé indéfiniment, sans qu'aucun écran ne s'en plaigne.
+    //
+    // Un `genehmigt` oublié pèse plus lourd qu'un brouillon oublié : il est
+    // signalé DEUX FOIS plus tôt, et son texte dit ce qui est en jeu.
     const seit = String(n.updatedAt || n.createdAt || "").slice(0, 10);
-    if (seit && (n.status === "erfasst" || n.status === "pruefung")) {
+    const wartend = ["erfasst", "pruefung", "genehmigt"].includes(n.status);
+    if (seit && wartend) {
       const tage = Math.round((new Date(h + "T12:00:00") - new Date(seit + "T12:00:00")) / 86400000);
-      if (tage >= altAbTagen)
+      const schwelle = n.status === "genehmigt" ? Math.max(1, Math.round(altAbTagen / 2)) : altAbTagen;
+      if (tage >= schwelle)
         liegenGeblieben.push({ id: n.id, betragCt: Math.round(+n.betragCt || 0), tage,
-          text: `${NACHTRAG_STATUS_WORT[n.status]} seit ${tage} Tagen` });
+          status: n.status,
+          text: n.status === "genehmigt"
+            ? `Vom Kunden genehmigt, seit ${tage} Tagen nicht abgerechnet`
+            : `${NACHTRAG_STATUS_WORT[n.status]} seit ${tage} Tagen` });
     }
   }
   return { ...zaehler, genehmigtCt, offenCt,

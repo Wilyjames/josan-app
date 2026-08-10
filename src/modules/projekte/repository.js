@@ -152,6 +152,16 @@ export const projekteRepository = {
         prioritaet: status === "genehmigt" ? "wichtig" : "info",
         id: "nt-ent:" + id, titel: `Nachtrag ${n.nr} ${status}`,
         text: `${n.betreff} · ${n.betrag} €`, ziel: { view: "projekte" } });
+    // Test final 10.08 · S-099 — ET LE CÔTÉ FACTURATION DOIT L'APPRENDRE.
+    // Le `genehmigt` ne prévenait que le Projektmanager, celui qui l'a demandé.
+    // Or c'est le LN-Management qui rapproche les Rechnungen des Baustellen :
+    // sans ce mot, une somme que le client a ACCEPTÉE n'avait aucun chemin
+    // vers la facture. Une créance acquise et jamais réclamée.
+    if (status === "genehmigt")
+      melde({ an: "dispo:lnb", typ: "nachtrag_abrechenbar", prioritaet: "wichtig",
+        id: "nt-abr:" + id, titel: `Nachtrag ${n.nr} genehmigt — abrechenbar`,
+        text: `${n.betreff} · ${n.betrag} € · vom Kunden angenommen`,
+        ziel: { view: "ln" } });
     invalidiere();
     return n;
   },
