@@ -3172,3 +3172,32 @@ Balayage systématique de toutes les comparaisons de statut écrites en dur, hor
 **Aucun nouveau défaut.** Premier balayage de la journée qui ne rend rien —
 les comparaisons restantes appliquent toutes le n°55, et deux le disent en
 commentaire. La leçon a été absorbée là où elle comptait.
+
+---
+
+## S-097 (fin) / S-111 → S-113 — LA BOUCLE SE REFERME, MESURÉE À L'ÉCRAN
+
+**S-097 · PASS complet.** Le Nachtrag approuvé arrive bien chez Statistik —
+fin de la chaîne `U-012`, et la seule chose que le banc n'avait pas pu prouver :
+
+```
+⚖ Nachträge (genehmigt): 950,00 € — FINALTEST-PROJEKT-001 (DB Netz): 950,00 € · 1×
+   — zusätzlicher Erlös der Maßnahmen (Modul Projekte)
+```
+
+Le client dit oui → la recette devient acquise → **la rentabilité du
+Statistiker devient vraie**. C'est la promesse affichée sous les Nachträge de
+l'écran Projekte, et elle est tenue.
+
+**S-113 · PASS.** La répartition ne se fait pas en silence : elle annonce son
+montant, le nombre de chantiers touchés, sa ventilation et **sa clé** :
+
+```
+🔁 Pauschal-Umlage: 13633,38 € auf 7 Baustellen verteilt
+   — davon Besondere Fahrten (Kraftstoff) 0,00 € + globale Kosten 13633,38 €
+   (Schlüssel: pro Kopf & Tag)
+```
+
+**S-111 / S-112 · PASS** — le Kosten-Inventar totalise `15570,46 €` sur 9
+catégories, chacune avec son nombre de positions, son montant et les sept
+règles de répartition possibles. La provenance est portée, jamais ressaisie.
