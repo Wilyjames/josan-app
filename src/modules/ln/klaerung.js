@@ -63,9 +63,29 @@ const _roh = {
     await sSet(KLAERUNG_KEY, [...alt, k]);
     await logEreignis({ domaene: "ln", aktion: "klaerung_gefragt", akteur: k.von,
       ref: refKey(k.ref), details: { baustelle: k.baustelle, frage: k.frage } });
+    // ------------------------------------------------------------
+    //  Test final 11.08 · DÉFAUT n°52 — PRÉVENU, MAIS SANS PORTE.
+    //
+    //  Ce `ziel` ne portait que des coordonnées — `{weekTag, bi, tag}` — et
+    //  AUCUNE vue. Or le repli qui garantit « jamais de notif sans action »
+    //  (`aktionenFuer`, notifications/logic.js) exige `ziel.view` ou
+    //  `ziel.tab`. Sans l'un des deux, aucun bouton `Öffnen` n'est rendu.
+    //
+    //  Mesuré en production : la cloche de l'Einsatzleitung affichait
+    //  « Klärung zur Schicht FINALTEST-BAU-001 » avec, pour seule action,
+    //  « ⏰ Erinnerung ». Toutes ses voisines avaient `Öffnen`. On lui disait
+    //  qu'une question l'attend, sans lui donner par où y aller.
+    //
+    //  La vue est `durchfuehrung` et pas `ln` : c'est là que vit le fil de
+    //  réponse (DurchfuehrungBoard → klaerungRepository.antworten), et c'est
+    //  la seule des deux que l'Einsatzleitung ait le droit d'ouvrir — `ln`
+    //  ne figure pas dans son allow, si bien qu'un `view:"ln"` aurait été
+    //  silencieusement dévié vers un écran sans rapport par `sicheresZiel`.
+    // ------------------------------------------------------------
     await melde({ an: "dispo:einsatzleiter", typ: "ln_klaerung", prioritaet: "wichtig",
       titel: "Klärung zur Schicht " + (k.baustelle || refKey(k.ref)),
-      text: k.frage, ziel: { weekTag: k.ref.weekTag, bi: k.ref.bi, tag: k.ref.tag } });
+      text: k.frage,
+      ziel: { view: "durchfuehrung", weekTag: k.ref.weekTag, bi: k.ref.bi, tag: k.ref.tag } });
     invalidiere();
     return k;
   },
@@ -82,9 +102,13 @@ const _roh = {
     await logEreignis({ domaene: "ln", aktion: "klaerung_beantwortet", akteur: neu.antwortVon,
       ref: refKey(k.ref), vorher: "offen", nachher: "beantwortet",
       details: { antwort: neu.antwort } });
+    // n°52, l'autre sens : la réponse revenait tout aussi muette au
+    // LN-Management. Sa vue à lui est `ln` — son propre écran, où le fil est
+    // rattaché à la Schicht.
     await melde({ an: "dispo:lnb", typ: "ln_klaerung", prioritaet: "normal",
       titel: "Antwort der Einsatzleitung — " + (k.baustelle || refKey(k.ref)),
-      text: neu.antwort, ziel: { weekTag: k.ref.weekTag, bi: k.ref.bi, tag: k.ref.tag } });
+      text: neu.antwort,
+      ziel: { view: "ln", weekTag: k.ref.weekTag, bi: k.ref.bi, tag: k.ref.tag } });
     invalidiere();
     return neu;
   },

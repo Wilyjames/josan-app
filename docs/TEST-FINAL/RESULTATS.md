@@ -3554,6 +3554,94 @@ production : le banc a vu ce que l'écran cachait. Suite **5404/5404**.
 
 ---
 
+# F09 · S-089 — LA CLARIFICATION : LE CHEMIN EXISTE ET SE CONCLUT
+
+**SOLL** : une question du LN-Management sur un LN accepté doit atteindre
+l'Einsatzleitung, recevoir une réponse, et se clore.
+
+Joué en entier, deux profils, prod `C47F3YMT` :
+
+| # | Geste | Mesure à l'écran |
+|---|---|---|
+| ① | LN-Management · `❓ Einsatzleitung fragen` sur le LN accepté | `❓ LN-Management: …` · **`WARTET AUF DIE EINSATZLEITUNG`** |
+| ② | Cloche Einsatzleitung | `Klärung zur Schicht FINALTEST-BAU-001` · **`Öffnen`** |
+| ③ | Clic `Öffnen` | écran **`Durchführung`**, la question y est |
+| ④ | `💬 Antworten` + envoi | `KLÄRUNGEN DES LN-MANAGEMENTS (2)` → **`(1)`** |
+| ⑤ | Cloche LN-Management | **`Antwort der Einsatzleitung — FINALTEST-BAU-001`** · *« Ja, die Nacht 22:00-05:00 ist vollständig abgedeckt. Rechnung kann raus. »* · `Öffnen` |
+
+**PASS.** Le fil part, arrive, revient, et la file des questions ouvertes
+décroît — ce dernier point est celui qui distingue un vrai circuit d'un simple
+envoi de messages.
+
+L'étape ② n'a été obtenue **qu'après correction** : voir le n°52 ci-dessous, qui
+a été trouvé en jouant précisément ce scénario.
+
+---
+
+# DÉFAUT n°52 — PRÉVENU, MAIS SANS PORTE
+
+## La mesure
+
+Cloche de l'Einsatzleitung, juste après la question du S-089 :
+
+```
+Klärung zur Schicht FINALTEST-BAU-001
+FINALTEST S-089 — les heures du 10.08 couvrent-elles la nuit ?
+Jetzt                                        [⏰ Erinnerung]
+```
+
+**`⏰ Erinnerung` pour seule action.** Toutes ses voisines portaient `Öffnen`
+(relevé au DOM, bouton par bouton, pas au texte aplati). On disait à
+l'Einsatzleitung qu'une question l'attendait, sans lui donner par où y aller.
+
+## La cause
+
+Le `ziel` de la notification ne portait que des **coordonnées** :
+
+```js
+ziel: { weekTag: k.ref.weekTag, bi: k.ref.bi, tag: k.ref.tag }   // aucune vue
+```
+
+Or le repli qui promet, en toutes lettres dans `notifications/logic.js`,
+*« jamais de notif sans au moins une action tant qu'elle a un ziel »*, exige
+`ziel.view` **ou** `ziel.tab` :
+
+```js
+if (!out.length && n.ziel && (n.ziel.view || n.ziel.tab)) out.push({ key: "open", … });
+```
+
+Une cible qui dit *où dans la semaine* sans dire *quel écran* ne déclenche rien.
+Et `ln_klaerung` n'a pas d'entrée au registre des actions : il ne restait que le
+snooze.
+
+## Pourquoi `durchfuehrung` et pas `ln`
+
+C'est le point qui demandait de vérifier plutôt que de deviner. Le fil de
+réponse vit dans `DurchfuehrungBoard` → `klaerungRepository.antworten`, et
+surtout : **`ln` n'est pas dans l'allow de l'Einsatzleitung**. Un `view: "ln"`
+aurait été *silencieusement dévié* par `sicheresZiel` vers un écran sans
+rapport — on aurait remplacé un bouton absent par un bouton menteur.
+
+La réponse retour souffrait du même mal, dans l'autre sens : elle revient
+désormais au LN-Management avec `view: "ln"` — son écran, celui qu'il a le
+droit d'ouvrir.
+
+## Vérifié en production — `C47F3YMT`
+
+Une notification déjà émise garde son ancien `ziel` en base : la preuve tient
+donc dans **la même cloche, l'avant et l'après côte à côte**.
+
+| Notification | Actions |
+|---|---|
+| Question émise **avant** le correctif | `⏰ Erinnerung` |
+| Question émise **après** | **`✓ Zur Kenntnis genommen` · `Öffnen` · `⏰ Erinnerung`** |
+
+Et le clic sur `Öffnen` ouvre bien **`Durchführung`**, la clarification à
+l'écran. **7 tests**, dont ④ qui grave la raison du choix : l'écran LN n'est
+pas à l'Einsatzleitung, et le test le prouve au lieu de le supposer.
+
+---
+
 # F09 · S-088 — UN JOUR ANNULÉ NE RÉCLAME AUCUN NACHWEIS
 
 **SOLL** : un jour `Storniert` n'exige pas de Leistungsnachweis.
@@ -3679,15 +3767,15 @@ session, sinon on prouve l'écran sans prouver le verrou.
 
 ## 2. Les 33 scénarios sans démonstration à l'écran
 
-Sur les 65 scénarios de S-086 à S-150, **35 ont une démonstration**, **30 n'en
+Sur les 65 scénarios de S-086 à S-150, **36 ont une démonstration**, **29 n'en
 ont pas** — ils sont verts au banc, et le banc ne prouve pas l'écran (c'est la
 leçon du n°46 : *le banc était vert, et l'app mentait*).
 
-*Mis à jour le 11.08 : S-086, S-088 et S-131 sont mesurés à l'écran et passent.*
+*Mis à jour le 11.08 : S-086, S-088, S-089 et S-131 sont mesurés à l'écran et passent.*
 
 | Famille | Scénarios |
 |---|---|
-| LN & Clarification | ~~S-086~~ **PASS** · S-087 · ~~S-088~~ **PASS** · S-089 · S-090 |
+| LN & Clarification | ~~S-086~~ **PASS** · S-087 · ~~S-088~~ **PASS** · ~~S-089~~ **PASS** · S-090 |
 | Projekte & Lohn | S-100 → S-104 · S-106 · S-108 · S-109 · S-110 |
 | Statistik | S-117 |
 | Chat & Mitteilungen | S-124 · S-125 · S-126 · S-127 |
