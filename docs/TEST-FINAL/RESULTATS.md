@@ -2897,3 +2897,80 @@ un `.jsx`. Six n'y étaient pas référencées **directement** — toutes le son
 l'écran, que le bouton est cliquable, que le chiffre s'affiche à la bonne
 place, qu'un état vide ne blanchit pas la page. **Le passage navigateur reste
 dû pour S-091 → S-150.**
+
+---
+
+# PASSAGE NAVIGATEUR — S-091 → S-120 JOUÉS DANS L'APP (10.08, matin)
+
+Après la remarque de Wilfrid, ces scénarios ont été **rejoués dans
+l'application**, profil par profil. Le premier résultat justifie à lui seul la
+reprise : **le banc était vert, et l'app mentait.**
+
+## DÉFAUT n°46 — deux verdicts sur le même fait, et deux portes
+
+Mesuré à l'écran, même instant, mêmes données :
+
+```
+Rentabilität   : BAUSTELLEN-PILOTAGE — 🔴 0 · 🟠 0 · ⚪ 7 · 🟢 0
+même écran     : ⚠️ 5 Baustelle(n) im Minus
+Zahlen-Cockpit : Baustellen −: 3   ·   Digest : 📉 3 Baustelle(n) im Minus
+```
+
+`baustellenStatus` refuse de condamner un chantier dont la marge n'est pas
+calculable — **on ne juge pas faute de facture** (§S-116), et le banc l'avait
+vérifié. Mais `defizit` testait `gewinnCt < 0` sans regarder si la recette
+**manque** ou vaut vraiment zéro, et ce booléen nourrit le compteur, l'alarme
+et le cockpit de la direction. **La direction partait chercher un déficit là où
+il n'y avait qu'une facture non rattachée.**
+
+**Deux portes, une cinquième fois** : corriger `statistik/logic.js` n'a pas
+suffi — `GfCockpit` comptait lui-même, avec sa propre règle.
+
+**Revérifié en production** (build `Bm2iSbWD`) :
+
+| | avant | après |
+|---|---|---|
+| Écran Rentabilität | ⚠️ 5 im Minus | 🧾 5 ohne erfassten Erlös — **kein Defizit, sondern eine fehlende Rechnung** |
+| Tuile Statistiker | `Baustellen −: 3` | `Baustellen −: 0` · `ohne Erlös (Rechnung fehlt): 3` |
+| Morgen-Digest | 📉 3 im Minus | 🧾 3 ohne erfassten Erlös (Rechnung fehlt) |
+
+**Aucun banc ne pouvait voir cela** : chaque fonction était juste isolément.
+C'est la démonstration de ce que Wilfrid reprochait à la méthode.
+
+## Le reste, joué à l'écran
+
+**S-120 · Zahlen-Cockpit** — cohérence vérifiée contre les écrans d'origine :
+`Lohn 412,07 €` et `Netto-Stunden 52` correspondent au `51:30 h / 412,07 €` de
+Lohn-Monat. **PASS.**
+
+**S-116 · PASS** — les 7 Baustellen lisent `UNVOLLSTÄNDIG`, avec le motif
+exact : *« keine Erlöse erfasst — LN/Rechnung fehlt »*.
+
+**S-118 · PASS** — la Defizit-Analyse ouvre chiffrée : Deckungsbeitrag −615,42 €,
+coût par Schicht 1719,96 €, par Einsatztag, par heure, et l'écart à la médiane
+par Kostenart (`Pauschal-Umlage +3408,35 € · strukturell`).
+
+**S-119 · PASS** — les causes nomment leur base et **avouent ce qu'elles
+ignorent** (`ohne Vergleichsbasis · Daten unsicher`). La simulation annonce
+*« ändert NIE die echten Daten »* : la mesure ne se pose pas comme un statut.
+Le centre de décision rappelle *« bei Rot ist eine Pflicht (Regel 13) »*.
+
+**S-092 → S-099 · le Nachtrag, joué de bout en bout** sur
+`FINALTEST-PROJEKT-001` (32 h vendues à 25 €/h, budget 600 €) :
+
+| Étape | Ce que l'écran a montré |
+|---|---|
+| S-092 | cadre posé : budget 600 €, A-4711, grille Soll/Preis par code |
+| S-093 | `Mehrstunden 38 H GEMESSEN · 70 h geleistet, 32 h vereinbart · 950,00 €` + `Budget überschritten: 1750 € von 600 €` |
+| S-094 | `N-001 · ERFASST`, motif inscrit, `0 € genehmigt, 950 € noch offen` |
+| S-095 | `PRUEFUNG` → `EINGEREICHT` — le saut direct n'est pas proposé |
+| **S-098** | **côté Projektmanager : seul `→ zur Prüfung geben`. Aucun `genehmigt`, aucun `abgelehnt`.** |
+| S-096/097 | `GENEHMIGT` → l'en-tête bascule de `950 € noch offen` à `950 € genehmigt` |
+| **S-099** | **cloche du LN-Management : `Nachtrag N-001 genehmigt — abrechenbar · 950 € · vom Kunden angenommen`** |
+
+La dernière ligne est la **preuve vivante du correctif n°44** : avant, cette
+cloche n'existait pas et la créance dormait sans destinataire.
+
+Et la phrase de l'écran des candidats mérite d'être citée — elle dit la règle
+n°34 mieux que le cahier : *« was hier steht, ist noch kein Nachtrag: es ist
+der Hinweis, dass einer fällig sein könnte »*.
