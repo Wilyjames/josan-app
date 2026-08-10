@@ -3273,3 +3273,47 @@ Le demandeur garde le dernier mot : `Geprüft (Endabnahme)` pour clore, ou
 `Wieder öffnen` s'il n'est pas satisfait. **Celui qui exécute déclare, celui
 qui demande valide** — la boucle ne se ferme pas toute seule. C'est plus que ce
 que le §S-123 réclamait (« l'état revient au demandeur »).
+
+---
+
+## S-128 / S-130 — LE DATENCENTER (joués à l'écran)
+
+**S-128 · PASS.** Le document se classe seul, par sa provenance :
+
+```
+📄 LEISTUNGSNACHWEISE · FINALTEST-LN-BAU-001-v3.png
+   Zuordnung: FINALTEST-BAU-001 · 10.08.26 · von FINALTEST-MA-02
+```
+
+Catégorie, chantier, date et auteur — tous **dérivés**, aucun ressaisi. Les
+quatre états (NEU · IN BEARBEITUNG · BEARBEITET · ARCHIVIERT) sont comptés à
+part, et le filtre `● Nur unerledigte` isole ce qui reste à faire.
+
+**S-130 · PASS.** Le cycle complet, mesuré :
+
+```
+Alle (1) → 🗑 → Alle (0) · Papierkorb (1) → ↩ Wiederherstellen → Alle (1) ✓
+```
+
+Ce qui est jeté part au Papierkorb, **en revient intact**, et le compteur de la
+corbeille disparaît avec. Rien ne se perd. La fenêtre de confirmation dit aussi
+ce qu'elle ne fait PAS : *« Die Originaldatei und alle Daten der App bleiben
+unverändert »* — supprimer du Datencenter n'est pas supprimer le fichier.
+
+## OBSERVATION — 27 fenêtres système restent dans l'app
+
+La suppression appelle `window.confirm`. Le défaut n°19 (corrigé) visait
+`window.prompt` pour **saisir un motif** : illisible sur un téléphone,
+annulable d'un geste, et le motif y était facultatif. Une confirmation oui/non
+n'est pas la même chose — elle ne capture aucune donnée.
+
+`legacy/App.jsx` en compte **27** : suppression d'une Baustelle, désactivation
+d'un jour, envoi du plan à N Mitarbeiter, message à TOUS les Mitarbeiter,
+suppression d'une Lohnabrechnung…
+
+**Je n'en fais pas un défaut, et c'est délibéré.** Les refondre en modales de
+l'app est une décision d'ergonomie — elle appartient à Wilfrid, pas au test.
+Ce qui mérite quand même son attention : certaines de ces confirmations gardent
+des actes **lourds et irréversibles** (envoyer un message à tous les
+Mitarbeiter, effacer toutes les semaines importées), et sur un téléphone une
+fenêtre système se valide d'un geste distrait.
