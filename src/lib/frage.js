@@ -52,7 +52,21 @@ export function frageHostSetzen(fn) {
  *  place de quelqu'un. Un test qui n'attend pas la réponse n'en reçoit pas.
  */
 export function frage(optionen = {}) {
-  return new Promise((aufloesen) => {
+  return new Promise((fertig) => {
+    // LA FORME DE LA RÉPONSE SE DÉCIDE ICI, pas dans l'hôte.
+    //
+    // Elle vivait dans `FrageHost.jsx` : le contrat dépendait donc de QUI
+    // rendait la boîte. Un autre hôte — un test, un rendu serveur, une
+    // seconde implémentation — aurait rendu autre chose pour le même appel.
+    // C'est la faute que ce test final a rencontrée une dizaine de fois : la
+    // règle écrite ailleurs que là où elle est lue. `aufloesen(ja, texte)`
+    // est l'interface de l'hôte ; la traduction en réponse appartient au
+    // module qui définit le contrat.
+    const aufloesen = (ja, texte) => fertig(
+      optionen && optionen.eingabe
+        ? { ok: !!ja, text: ja ? String(texte == null ? "" : texte) : "" }
+        : !!ja,
+    );
     const eintrag = { ...optionen, aufloesen };
     if (abonnent) abonnent(eintrag);
     else warteschlange.push(eintrag);

@@ -23,15 +23,13 @@ export default function FrageHost() {
   const aktuelle = liste[0];
   if (!aktuelle) return null;
 
-  // Sans saisie : true / false, comme un confirm(). Avec saisie : { ok, text },
-  // jamais la chaîne nue — un texte facultatif laissé vide vaut "", qui est
-  // faux, et l'appelant y lirait une annulation.
+  // L'hôte dit seulement CE QUI S'EST PASSÉ : oui/non, et le texte tapé.
+  // La forme de la réponse ({ ok, text } ou booléen) est décidée par
+  // `lib/frage.js`, qui définit le contrat — pas par le composant qui rend la
+  // boîte. Sinon le même appel rendrait autre chose selon l'hôte monté.
   const antworten = (ja, freitext) => {
     setListe((l) => l.slice(1));
-    const antwort = aktuelle.eingabe
-      ? { ok: !!ja, text: ja ? String(freitext || "") : "" }
-      : !!ja;
-    try { aktuelle.aufloesen(antwort); } catch { /* l'appelant a disparu — rien à faire */ }
+    try { aktuelle.aufloesen(ja, freitext); } catch { /* l'appelant a disparu — rien à faire */ }
   };
 
   return (
@@ -44,6 +42,7 @@ export default function FrageHost() {
       gefahr={aktuelle.gefahr !== false}
       wort={aktuelle.wort || null}
       eingabe={aktuelle.eingabe || null}
+      geheimnis={aktuelle.geheimnis || null}
       onOk={(freitext) => antworten(true, freitext)}
       onAbbrechen={() => antworten(false)}
     />

@@ -5410,7 +5410,14 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
     const temp="J"+Math.random().toString(36).slice(2,8)+Math.floor(10+Math.random()*89);
     setBusyK(acc.email);
     try{await callAdmin({action:"resetPassword",userId:acc.id,newPassword:temp});
-      alert(`Neues Passwort für ${acc.email}:\n\n   ${temp}\n\nBitte der Person mitteilen. Sie kann es danach unter „Mein Konto → Passwort ändern" selbst ändern.`);}
+      // Le mot de passe est DÉJÀ posé sur le serveur quand cette ligne
+      // s'exécute. L'`alert()` qui l'affichait se refermait d'un doigt, et
+      // rien ne permettait de le retrouver : la personne restait dehors
+      // jusqu'à une nouvelle remise à zéro. La boîte le montre en lecture
+      // seule, copiable, et ne se ferme ni par Échap ni par un clic à côté.
+      await frage({titel:tt("Neues Passwort"),gefahr:false,text:acc.email,
+        geheimnis:{label:"Neues Passwort — jetzt notieren oder kopieren",wert:temp},
+        details:tt("Bitte der Person mitteilen. Sie kann es danach unter „Mein Konto → Passwort ändern“ selbst ändern.")});}
     catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
   const openPw=()=>setPwOpen(true);
   // Multi-profils (Wortlaut 18.07) : un compte peut porter PLUSIEURS rôles.
@@ -5673,7 +5680,9 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
     const temp="J"+Math.random().toString(36).slice(2,8)+Math.floor(10+Math.random()*89);
     setBusyK(acc.email);
     try{await callAdmin({action:"resetPassword",userId:acc.id,newPassword:temp});
-      alert(`Neues Passwort für ${acc.email}:\n\n   ${temp}\n\nBitte der Person mitteilen. Sie kann es danach im Profil unter „Passwort ändern" selbst ändern.`);}
+      await frage({titel:tt("Neues Passwort"),gefahr:false,text:acc.email,
+        geheimnis:{label:"Neues Passwort — jetzt notieren oder kopieren",wert:temp},
+        details:tt("Bitte der Person mitteilen. Sie kann es danach im Profil unter „Passwort ändern“ selbst ändern.")});}
     catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
   const deleteAcc=async(acc)=>{if(!acc||!acc.id)return;
     if(!await frage({titel:tt("Login-Zugang dieser Person löschen?"),text:acc&&acc.email,

@@ -29,12 +29,13 @@ import { wortStimmt } from "../lib/frage.js";
 export default function Bestaetigen({
   titel, text, details = null,
   okLabel = null, abbrechenLabel = null,
-  gefahr = true, wort = null, eingabe = null,
+  gefahr = true, wort = null, eingabe = null, geheimnis = null,
   onOk, onAbbrechen,
 }) {
   const okRef = useRef();
   const [wortEingabe, setWortEingabe] = useState("");
   const [freitext, setFreitext] = useState("");
+  const [kopiert, setKopiert] = useState(false);
   // Un texte OBLIGATOIRE bloque aussi le bouton — c'est la leçon du n°19 :
   // un motif que l'on peut sauter n'est pas un motif.
   const textOk = !eingabe || !eingabe.pflicht || !!freitext.trim();
@@ -42,27 +43,52 @@ export default function Bestaetigen({
 
   // Échap = annuler. Le focus part sur ANNULER, jamais sur le bouton rouge :
   // une pression sur Entrée par réflexe ne doit rien détruire.
+  //
+  // SAUF quand la boîte montre un SECRET (`geheimnis`) : là, se refermer est
+  // le danger. Le mot de passe temporaire vient d'être posé sur le serveur —
+  // s'il disparaît d'un geste, personne ne peut plus le retrouver et la
+  // personne concernée reste dehors. Ni Échap, ni le clic à côté ne ferment.
   useEffect(() => {
+    if (geheimnis) { okRef.current && okRef.current.focus(); return undefined; }
     const onKey = (e) => { if (e.key === "Escape") onAbbrechen && onAbbrechen(); };
     window.addEventListener("keydown", onKey);
     okRef.current && okRef.current.focus();
     return () => window.removeEventListener("keydown", onKey);
-  }, [onAbbrechen]);
+  }, [onAbbrechen, geheimnis]);
+
+  const kopieren = async () => {
+    try { await navigator.clipboard.writeText(geheimnis.wert); setKopiert(true); }
+    catch { setKopiert(false); }
+  };
 
   return (
     <div className="modal-bg" role="dialog" aria-modal="true"
-      onClick={(e) => e.target === e.currentTarget && onAbbrechen && onAbbrechen()}>
+      onClick={(e) => !geheimnis && e.target === e.currentTarget && onAbbrechen && onAbbrechen()}>
       <div className="modal" style={{ maxWidth: 460, width: "92vw" }}>
         <div className="modal-h">
           <span className="antrag-ic" style={{ background: gefahr ? C.red : C.prim }}>
             {gefahr ? "🗑" : "?"}</span>
           <b>{titel || tt("Wirklich löschen?")}</b>
-          <button className="m-x" onClick={onAbbrechen}>{tt("×")}</button>
+          {!geheimnis && <button className="m-x" onClick={onAbbrechen}>{tt("×")}</button>}
         </div>
         <div style={{ padding: "4px 22px 0" }}>
           {text && <p style={{ margin: "6px 0 0", fontSize: "var(--fs-lg)", lineHeight: 1.5 }}>{text}</p>}
           {details && (
             <div className="hint" style={{ marginTop: 10, whiteSpace: "pre-line" }}>{details}</div>
+          )}
+          {geheimnis && (
+            <div style={{ marginTop: 12 }}>
+              <div className="hint" style={{ marginBottom: 6 }}>{tt(geheimnis.label || "Passwort")}</div>
+              <div style={{ display: "flex", gap: 8, alignItems: "stretch" }}>
+                <input className="inp" readOnly value={geheimnis.wert}
+                  aria-label={tt(geheimnis.label || "Passwort")}
+                  onFocus={(e) => e.target.select()}
+                  style={{ flex: 1, fontFamily: "var(--jf-mono)",
+                    fontSize: "var(--fs-lg)", letterSpacing: "0.06em" }} />
+                <button className="btn-ghost" onClick={kopieren}>
+                  {kopiert ? "✓ " + tt("Kopiert") : tt("Kopieren")}</button>
+              </div>
+            </div>
           )}
           {eingabe && (
             <div style={{ marginTop: 12 }}>
@@ -95,13 +121,19 @@ export default function Bestaetigen({
           )}
         </div>
         <div className="m-actions">
-          {/* Annuler d'abord : c'est le choix sans conséquence. */}
-          <button ref={okRef} className="btn-ghost" onClick={onAbbrechen}>
-            {abbrechenLabel || tt("Abbrechen")}</button>
-          <button className="btn-prim" style={gefahr ? { background: C.red } : undefined}
+          {/* Annuler d'abord : c'est le choix sans conséquence.
+              Devant un secret, il n'y a PAS de choix sans conséquence — un
+              seul bouton, et il vaut « j'ai noté ». */}
+          {!geheimnis && (
+            <button ref={okRef} className="btn-ghost" onClick={onAbbrechen}>
+              {abbrechenLabel || tt("Abbrechen")}</button>
+          )}
+          <button ref={geheimnis ? okRef : undefined}
+            className="btn-prim" style={gefahr && !geheimnis ? { background: C.red } : undefined}
             disabled={!frei} aria-disabled={!frei}
             title={frei ? undefined : tt("Zum Bestätigen dieses Wort eingeben:") + " " + wort}
-            onClick={() => frei && onOk && onOk(freitext)}>{okLabel || tt("OK, löschen")}</button>
+            onClick={() => frei && onOk && onOk(freitext)}>
+            {okLabel || (geheimnis ? tt("Notiert") : tt("OK, löschen"))}</button>
         </div>
       </div>
     </div>

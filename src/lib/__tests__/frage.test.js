@@ -115,3 +115,66 @@ describe("wortStimmt — le mot qui débloque un acte irréversible", () => {
     expect(avant).toBe(true);
   });
 });
+
+// ============================================================
+//  Ajout 10.08 — LA SAISIE, ET LE SECRET.
+//
+//  Deux capacités venues des passes suivantes :
+//    · `eingabe` remplace les `window.prompt` de motif. La réponse devient
+//      { ok, text } et JAMAIS la chaîne nue — un texte facultatif laissé
+//      vide vaut "", qui est faux, et `if (!await frage(…))` y aurait lu une
+//      annulation là où la personne avait dit oui.
+//    · `geheimnis` remplace les `alert()` qui affichaient un mot de passe
+//      temporaire. Le mot de passe est DÉJÀ posé sur le serveur : la boîte
+//      qui le montre ne doit pas pouvoir se refermer par accident.
+// ============================================================
+describe("frage — la saisie de texte", () => {
+  it("⑮ sans saisie, la réponse reste un booléen — l'ancien contrat ne bouge pas", async () => {
+    frageHostSetzen((e) => e.aufloesen(true));
+    await expect(frage({ titel: "T" })).resolves.toBe(true);
+  });
+
+  it("⑯ avec saisie, la réponse est { ok, text } — et un texte vide n'est PAS une annulation", async () => {
+    frageHostSetzen((e) => e.aufloesen(true, ""));
+    const a = await frage({ titel: "T", eingabe: { label: "Bemerkung" } });
+    expect(a).toEqual({ ok: true, text: "" });
+    expect(a.ok).toBe(true);
+  });
+
+  it("⑰ annuler rend ok:false, et n'invente aucun texte", async () => {
+    frageHostSetzen((e) => e.aufloesen(false, "tapé puis annulé"));
+    await expect(frage({ titel: "T", eingabe: { label: "Grund" } })).resolves.toEqual({ ok: false, text: "" });
+  });
+
+  it("⑱ le texte saisi revient intact, espaces compris — c'est l'appelant qui décide de le tailler", async () => {
+    frageHostSetzen((e) => e.aufloesen(true, "  Zufahrt gesperrt  "));
+    const a = await frage({ titel: "T", eingabe: { label: "Grund", pflicht: true } });
+    expect(a.text).toBe("  Zufahrt gesperrt  ");
+    expect(a.text.trim()).toBe("Zufahrt gesperrt");
+  });
+
+  it("⑲ l'hôte reçoit la spécification de saisie, obligation comprise", async () => {
+    let recu = null;
+    frageHostSetzen((e) => { recu = e; e.aufloesen(true, "x"); });
+    await frage({ titel: "T", eingabe: { label: "Grund", pflicht: true, mehrzeilig: true } });
+    expect(recu.eingabe).toEqual({ label: "Grund", pflicht: true, mehrzeilig: true });
+  });
+});
+
+describe("frage — le secret qu'on ne doit pas perdre", () => {
+  it("⑳ l'hôte reçoit le secret à montrer", async () => {
+    let recu = null;
+    frageHostSetzen((e) => { recu = e; e.aufloesen(true); });
+    await frage({ titel: "Neues Passwort", geheimnis: { label: "Passwort", wert: "Jab12cd34" } });
+    expect(recu.geheimnis).toEqual({ label: "Passwort", wert: "Jab12cd34" });
+  });
+
+  it("㉑ un secret et une saisie ne se mélangent pas — le mot de passe ne se retape pas", async () => {
+    let recu = null;
+    frageHostSetzen((e) => { recu = e; e.aufloesen(true); });
+    await frage({ titel: "T", geheimnis: { wert: "abc" } });
+    expect(recu.eingabe).toBeUndefined();
+    // …et sans `eingabe`, la réponse reste booléenne : « j'ai noté », rien d'autre.
+    await expect(frage({ titel: "T", geheimnis: { wert: "abc" } })).resolves.toBe(true);
+  });
+});
