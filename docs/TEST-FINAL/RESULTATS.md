@@ -3101,3 +3101,52 @@ examinés un par un :
 
 **Aucun orphelin fautif.** Le seul défaut de tout ce balayage était celui de la
 paie.
+
+---
+
+# S-107 / S-145 / S-146 — LE DÉTAIL, LE POUCE ET L'ŒIL
+
+## S-107 · PASS — le détail somme exactement au total
+
+Ligne dépliée de `FINALTEST-MA-01`, lue à l'écran :
+
+```
+Di 04.08 · BAU-004 · Ausfall · bezahlt   7:30   135,00 €   —                       135,00 €
+Mo 10.08 · BAU-001 · 22:00-05:00         6:30   117,00 €   Nachtzuschlag 25,07 €   142,07 €
+Mo 10.08 · BAU-002 · 08:00-16:00         7:30   135,00 €   —                       135,00 €
+                                        21:30   387,00 €           25,07 €         412,07 €
+```
+
+Trois corrections de ce test final se lisent sur cette seule capture :
+l'Ausfall payé **sans majoration** (n°30, §2.7), la nuit majorée **sur sa
+fenêtre seule** (6:30 net, S-105), et chaque ligne portant sa date, sa
+Baustelle et son horaire — sans quoi rien n'est vérifiable.
+
+## DÉFAUT n°48 — une case de 19 px ne se coche pas avec des gants
+
+Mesuré à **344 px** : la case « abgerechnet » du Lohn fait 13×13 px, et sa zone
+cliquable 88×**19** px. Le minimum tactile est **44 px** (WCAG 2.5.5). Sur un
+chantier en hiver, une cible d'un tiers de la taille se rate — et une case de
+paie ratée se coche **à côté**.
+
+**Corrigé** en agrandissant la ZONE, pas le dessin : la case garde son allure,
+seule la surface qui reçoit le doigt grandit (`@media(pointer:coarse)`).
+**Revérifié en production** (build `CqjwY7Wj`) : `22×22 px`, zone `88×44`,
+aucun débordement horizontal à 344 px.
+
+## DÉFAUT n°49 — le menu se lisait mal en thème sombre
+
+Les titres de section (`STEUERUNG`, `PLANUNG`, `KOMMUNIKATION`, `STATISTIK`…)
+sortaient à **3,9:1** — `#68788C` sur le navy — pour un texte de **11,5 px**.
+Le seuil applicable est **4,5:1** : l'allègement à 3:1 ne vaut qu'à partir de
+18,66 px en gras.
+
+Première tentative ratée, consignée : j'ai corrigé la règle `.side-grp-l` et
+revérifié — **toujours 3,9**. La couleur venait d'ailleurs
+(`button.side-grp-h`, une seconde règle). **Encore deux portes.** Sans la
+revérification en production, j'aurais annoncé une correction qui ne
+s'appliquait pas.
+
+**Corrigé** avec l'or plein `#C29A4B`, qui garde l'identité Atelier.
+**Revérifié** (build `DDDYBx2S`) : **6,7:1** sur les quatre titres. C'est le
+menu — s'il se lit mal, tout le reste devient difficile à atteindre.

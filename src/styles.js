@@ -271,6 +271,16 @@ td.r,th.r{white-space:nowrap}
 .ed-in.t{width:114px}.ed-in.s{width:106px}.st-sel{width:132px}
 .chk{display:flex;align-items:center;gap:4px;font-size:var(--fs-xs);font-weight:800;color:${C.slate}}
 .chk.kr.on{color:${C.red}}
+/* Test final 10.08 · S-145 — UNE CASE DE 19 PX NE SE COCHE PAS AVEC DES GANTS.
+   Mesuré à 344 px : la case native fait 13×13 et son label 88×19. Le minimum
+   tactile est 44 px (WCAG 2.5.5). Sur un chantier, en hiver, une cible d'un
+   tiers de la taille se rate — et une case de paie ratée se coche à côté.
+   On agrandit la ZONE, pas le dessin : la case garde son allure, seule la
+   surface qui reçoit le doigt grandit. */
+@media(pointer:coarse),(max-width:560px){
+  .chk{min-height:44px;padding:0 6px;margin:-6px 0}
+  .chk input[type=checkbox]{width:22px;height:22px;flex:0 0 auto}
+}
 .edpers{padding-left:88px}
 .edp-row{display:flex;gap:8px;align-items:center;margin-bottom:6px;flex-wrap:wrap}
 .edp-row .ed-in{min-width:168px}
@@ -816,7 +826,13 @@ html{scroll-behavior:smooth}
 .tbl tbody tr:hover td{background:rgba(194,154,75,.05)}
 /* — Sidebar — */
 .side{background:var(--navy);box-shadow:inset -1px 0 0 rgba(255,255,255,.05)}
-.side-grp-l{color:rgba(194,154,75,.75);letter-spacing:1.4px;font-size:var(--fs-3xs)}
+/* Test final 10.08 · S-146 — LES TITRES DE SECTION ÉTAIENT SOUS LE SEUIL.
+   Mesuré en thème sombre : rgb(104,120,140) sur rgb(20,25,34) = 3,9:1, pour un
+   texte de 11,5 px — le seuil WCAG applicable est 4,5:1 (le seuil allégé de
+   3:1 ne vaut qu'à partir de 18,66 px en gras). L'or PLEIN garde l'identité
+   Atelier et monte à 6,7:1. C'est le menu : s'il se lit mal, tout le reste
+   devient difficile à atteindre. */
+.side-grp-l,.side .side-grp-l,.side-nav .side-grp-l{color:#C29A4B;letter-spacing:1.4px;font-size:var(--fs-3xs)}
 .side-nav button{border-radius:12px;transition:background .16s,color .16s,transform .16s}
 .side-nav button:hover{transform:translateX(2px)}
 .side-nav button.on{background:linear-gradient(90deg,rgba(194,154,75,.22),rgba(194,154,75,.04));box-shadow:inset 0 0 0 1px rgba(194,154,75,.22)}
@@ -1236,7 +1252,11 @@ img,svg,canvas,video{max-width:100%;height:auto}
  .side-nav{flex-direction:column!important;flex:1 1 auto!important;width:100%;overflow-x:hidden;overflow-y:auto;gap:0;padding:8px 10px 10px;-webkit-overflow-scrolling:touch}
  .side-grp{display:block!important;margin:0 0 4px;border-bottom:none}
  /* En-tête des sections régulières = simple étiquette (non cliquable) */
- .side-nav .side-grp:not(.mvs-grp) button.side-grp-h{flex-direction:row!important;justify-content:flex-start;align-items:center;gap:8px;width:100%;font-size:var(--fs-xxs);font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#68788C;padding:15px 12px 6px;background:none!important;cursor:default;text-align:left}
+ .side-nav .side-grp:not(.mvs-grp) button.side-grp-h{flex-direction:row!important;justify-content:flex-start;align-items:center;gap:8px;width:100%;font-size:var(--fs-xxs);font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#C29A4B;padding:15px 12px 6px;background:none!important;cursor:default;text-align:left}
+ /* S-146 : #68788C donnait 3,9:1 sur le navy — sous le seuil 4,5 exigé à
+    11,5 px. L'or plein monte à 6,7:1 et garde l'identité Atelier. C'est le
+    titre de section du MENU : s'il se lit mal, tout le reste devient difficile
+    à atteindre. */
  .side-nav .side-grp:not(.mvs-grp) button.side-grp-h:before{content:none!important}
  .side-nav .side-grp:not(.mvs-grp) .side-grp-h span{flex:0 0 auto}
  .side-nav .side-grp:not(.mvs-grp) .grp-caret{display:none!important}
