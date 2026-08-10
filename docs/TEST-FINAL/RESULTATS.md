@@ -3687,10 +3687,15 @@ toutes les Schichten de la période, et éteint les alertes correspondantes.
 - `OHNE LN` disparaît de la box, seul `OHNE RE` demeure — l'ordre du §S-090 est
   respecté : le Nachweis d'abord, la facture ensuite.
 
-**La bannière ne tombe que de 1, et c'est juste.** Elle ne compte que les jours
-**passés** (`lnFehltGesamt` écarte `iso >= heute`) : le 11.08 est aujourd'hui,
-il n'a jamais été compté. Sans cette lecture, on aurait crié au défaut sur un
-comportement correct.
+**⚠ CORRECTION — j'avais écrit ici une explication FAUSSE.** J'affirmais que
+la bannière ne tombait que de 1 « parce qu'elle ne compte que les jours passés,
+et que le 11.08 est aujourd'hui ». **Nous sommes le 10.08** (vérifié :
+`new Date()` en production rend `2026-08-10`), et cette bannière ne vient pas
+de `lnFehltGesamt` mais de `bilanz.ohneLn`. L'explication ne tenait pas.
+
+C'était exactement la faute que ce test traque partout ailleurs : un
+raisonnement plausible, présenté comme une mesure. L'écart 4 → 3 était un VRAI
+défaut — voir n°50 ci-dessous.
 
 ## Ce que je n'ai PAS pu mesurer, et pourquoi
 
@@ -3707,3 +3712,58 @@ lui-même le Reset sur un compte de son choix. **Non mesurée reste non mesurée
 (même limite que le formulaire d'assignation de tâche du 10.08 : sélecteur
 contrôlé par React). S-090 est donc établi par son versant LN — `OHNE LN`
 tombe, `OHNE RE` reste — mais pas par le versant facture.
+
+---
+
+# DÉFAUT n°50 — DEUX VUES DU MÊME JOUR, DEUX VERDICTS (non corrigé)
+
+Trouvé en cherchant pourquoi la bannière tombait de 4 à 3 au lieu de 4 à 2
+après l'acceptation d'un Leistungszeitraum de 2 jours.
+
+## La mesure
+
+Après acceptation du Zeitraum de `FINALTEST-BAU-001` (10.08 – 11.08) :
+
+| Vue | Ce qu'elle dit du MÊME jour (Mo 10.08) |
+|---|---|
+| **Par box** (`Ohne LN (Zeitraum)`) | `✓ AKZEPTIERT` · `MO ✓` · `DI ✓` · badge tombé à **1** |
+| **Par jour** (`Nach Tag`) | `✕ ABGELEHNT` · `OHNE LN` · `2× — ESKALATION` |
+| Bannière | `🚨 3 Schicht(en) OHNE Leistungsnachweis` (attendu : 2) |
+
+## La cause, exacte
+
+`mapStatus(rec, planX)` — `modules/ln/logic.js:125` :
+
+```js
+if (!rec || rec.st == null || rec.st === "") return planX ? "akzeptiert" : "angefordert";
+...
+case "abgelehnt": return "abgelehnt";
+```
+
+**La coche du plan (`planX`) n'est consultée QUE s'il n'existe aucun
+enregistrement du jour.** Dès qu'un LN a été refusé ce jour-là, l'acceptation
+d'un Zeitraum — qui pose bien `days[d].ln = "X"` et écrit un `boxRec.bestaetigt`
+— ne peut plus rien y changer : le vieux rec `abgelehnt` gagne pour toujours.
+
+`needsLn: nachweisPflichtig && lnStatus !== "akzeptiert"` reste donc vrai, et
+la bannière compte un jour dont le Nachweis est accepté.
+
+## Ce que ça coûte
+
+Le LN-Management voit `ESKALATION` et `OHNE LN` sur un jour **déjà couvert**. Il
+relance le Sakra pour un Nachweis qu'il vient lui-même d'accepter. Et le
+compteur qui pilote sa file de travail est faux.
+
+## Pourquoi je ne l'ai PAS corrigé à chaud
+
+La correction évidente — « la coche l'emporte sur le rec » — est **dangereuse** :
+la séquence *accepter le Zeitraum, puis refuser ce jour* laisserait la coche en
+place et **masquerait le refus**. On remplacerait un faux positif par un faux
+négatif, du mauvais côté (un LN refusé passerait pour accepté).
+
+**La correction juste** doit comparer les horodatages : un jour est couvert si
+un `boxRec.bestaetigt` le couvre ET que son `ts` est plus récent que celui du
+rec du jour. `boxStatus` connaît déjà le `boxRec` (`boxKey(week.tag, bi)`) ;
+`lnManagementListe` ne le lit pas encore — c'est là que la correction se pose,
+avec des tests sur les deux ordres (accepter puis refuser / refuser puis
+accepter).
