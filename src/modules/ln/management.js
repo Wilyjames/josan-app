@@ -110,7 +110,33 @@ export function lnManagementListe(week, lnState = {}, sd = null) {
       const key = lnKey(week.tag, bi, d);
       const rec = lnState[key] || null;
       const planX = isX(D.ln);
-      const lnStatus = mapStatus(rec, planX);
+      // ------------------------------------------------------------
+      //  Test final 11.08 · DÉFAUT n°50 — DEUX VUES DU MÊME JOUR.
+      //
+      //  `mapStatus` ne consulte la coche du plan (`planX`) QUE s'il n'existe
+      //  aucun rec du jour : dès qu'un LN a été refusé ce jour-là, le vieux
+      //  `abgelehnt` gagnait pour toujours. Accepter ensuite un
+      //  Leistungszeitraum — qui pose pourtant `days[d].ln = "X"` ET écrit un
+      //  `boxRec.bestaetigt` — ne changeait rien ici.
+      //
+      //  Mesuré en production : la vue par box affichait
+      //  `✓ AKZEPTIERT · MO ✓ · DI ✓`, la vue « Nach Tag » affichait au MÊME
+      //  instant `✕ ABGELEHNT · OHNE LN · 2× ESKALATION`, et la bannière
+      //  comptait 3 jours dus au lieu de 2. Le LN-Management relançait le
+      //  Sakra pour un Nachweis qu'il venait lui-même d'accepter.
+      //
+      //  La correction ne dit PAS « la coche l'emporte » : ce serait remplacer
+      //  un faux positif par un faux négatif, du mauvais côté — accepter le
+      //  Zeitraum puis refuser CE jour masquerait le refus. C'est
+      //  l'HORODATAGE qui tranche, comme partout ailleurs dans cette app :
+      //  la dernière décision fait foi, et elle seule.
+      // ------------------------------------------------------------
+      const boxRec = lnState[boxKey(week.tag, bi)] || null;
+      const boxDeckt = !!(boxRec && boxRec.bestaetigt
+        && (!Array.isArray(boxRec.tage) || boxRec.tage.includes(d)));
+      const boxNeuer = boxDeckt
+        && String(boxRec.ts || "") > String((rec && rec.ts) || "");
+      const lnStatus = boxNeuer ? "akzeptiert" : mapStatus(rec, planX);
       const reFlag = isX(D.re);
       const zaehlt = !!wirk.zaehlt;
       // 508/509 : le Nachweis (LN/RE) reste dû pour un Ausfallschicht (payé OU non) ;

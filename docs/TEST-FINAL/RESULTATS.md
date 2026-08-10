@@ -3715,7 +3715,7 @@ tombe, `OHNE RE` reste — mais pas par le versant facture.
 
 ---
 
-# DÉFAUT n°50 — DEUX VUES DU MÊME JOUR, DEUX VERDICTS (non corrigé)
+# DÉFAUT n°50 — DEUX VUES DU MÊME JOUR, DEUX VERDICTS
 
 Trouvé en cherchant pourquoi la bannière tombait de 4 à 3 au lieu de 4 à 2
 après l'acceptation d'un Leistungszeitraum de 2 jours.
@@ -3763,7 +3763,33 @@ négatif, du mauvais côté (un LN refusé passerait pour accepté).
 
 **La correction juste** doit comparer les horodatages : un jour est couvert si
 un `boxRec.bestaetigt` le couvre ET que son `ts` est plus récent que celui du
-rec du jour. `boxStatus` connaît déjà le `boxRec` (`boxKey(week.tag, bi)`) ;
-`lnManagementListe` ne le lit pas encore — c'est là que la correction se pose,
-avec des tests sur les deux ordres (accepter puis refuser / refuser puis
-accepter).
+rec du jour.
+
+## LA CORRECTION (11.08 — `management.js`, `lnManagementListe`)
+
+C'est **l'horodatage qui tranche**, comme partout ailleurs dans cette app : la
+dernière décision fait foi, et elle seule.
+
+```js
+const boxRec  = lnState[boxKey(week.tag, bi)] || null;
+const boxDeckt = !!(boxRec && boxRec.bestaetigt
+  && (!Array.isArray(boxRec.tage) || boxRec.tage.includes(d)));
+const boxNeuer = boxDeckt && String(boxRec.ts || "") > String((rec && rec.ts) || "");
+const lnStatus = boxNeuer ? "akzeptiert" : mapStatus(rec, planX);
+```
+
+**Les trois écrivains de box produisent bien cette forme** — vérifié un par un
+plutôt que supposé : `boxAkzeptieren`, `boxManuellZuordnen` (managementRepository)
+et le chemin multi-Baustelle `zeitraumAlleZuordnen`, dont le hook construit
+`{ bestaetigt:true, tage, ts }`. Un `tage: []` ne couvre rien, ce qui est juste :
+un Zeitraum vide n'accepte aucun jour.
+
+**7 tests** (`ln/__tests__/n50-zeitraum-vs-tag.test.js`), dont le point dur ④ :
+*accepter le Zeitraum PUIS refuser ce jour* → le jour reste `abgelehnt`. C'est
+le test qui interdit la correction facile. Suite complète **5411/5411**,
+déployée en production (`BZS35bO1`).
+
+**Re-vérification à l'écran : EN ATTENTE.** La session Disposition s'est
+déconnectée entre-temps et je ne saisis pas de mot de passe. Le correctif est en
+ligne et prouvé au banc ; **tant qu'il n'est pas revu à l'écran, il n'est pas
+PASS** — un banc vert n'est jamais un PASS.
