@@ -128,10 +128,20 @@ export default function Bestaetigen({
             <button ref={okRef} className="btn-ghost" onClick={onAbbrechen}>
               {abbrechenLabel || tt("Abbrechen")}</button>
           )}
+          {/* Test final 11.08 · DÉFAUT n°55 — LE BOUTON FERMÉ EXPLIQUAIT LA
+              MAUVAISE RAISON. Le titre annonçait TOUJOURS le mot à taper, même
+              quand la boîte n'en demandait aucun : l'arbre d'accessibilité
+              rendait « Zum Bestätigen dieses Wort eingeben: null » sur le
+              bouton « Melden ». Un lecteur d'écran dictait une consigne
+              absurde, et la vraie cause — le champ obligatoire vide — n'était
+              dite nulle part. Le titre nomme désormais CE QUI MANQUE. */}
           <button ref={geheimnis ? okRef : undefined}
             className="btn-prim" style={gefahr && !geheimnis ? { background: C.red } : undefined}
             disabled={!frei} aria-disabled={!frei}
-            title={frei ? undefined : tt("Zum Bestätigen dieses Wort eingeben:") + " " + wort}
+            title={frei ? undefined
+              : (wort && !wortStimmt(wort, wortEingabe)
+                  ? tt("Zum Bestätigen dieses Wort eingeben:") + " " + wort
+                  : tt("Bitte das Pflichtfeld ausfüllen"))}
             onClick={() => frei && onOk && onOk(freitext)}>
             {okLabel || (geheimnis ? tt("Notiert") : tt("OK, löschen"))}</button>
         </div>

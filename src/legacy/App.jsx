@@ -58,7 +58,7 @@ import { seedeDemoVerwaltung, useVerwaltung, maPlanbar, nichtPlanbar, funktionen
 // Cahier §9 (Bloc 3) : les deux modules qui n'existaient pas.
 import { unterkunftRepository, UNTERKUNFT_QK, maUnterkunftAm, maHausStatus,
   unterkunftFuerBaustelle,
-  unterkunftRegelnRepository, unterkunftProblemMelden, REGELN_STANDARD,
+  unterkunftRegelnRepository, unterkunftProblemMelden, UNTERKUNFT_PROBLEM_EMPFAENGER, REGELN_STANDARD,
   unterkunftZuordnungRepository, kapazitaetsBilanz } from "../modules/unterkunft/index.js";
 import { fahrgemeinschaftenRepository, fgProblemRepository, fgVorschlagRepository, maFgStatusAm, kraftstoffKonflikte } from "../modules/fahrgemeinschaft/index.js";
 import { schichtBereitschaft, BEREITSCHAFT_FARBE, BEREITSCHAFT_WORT } from "../lib/bereitschaft.js";
@@ -6078,7 +6078,13 @@ function MaUnterkunftPanel({me,name,toast}){
     const text=a.text;
     try{await unterkunftProblemMelden({unterkunftId:uh?uh.unterkunft.id:null,
       text:`${name}: ${text}`},name);
-      toast&&toast("✓ "+tt("Gemeldet — Verwaltung und Einsatzleitung wurden informiert"));}
+      // n°53 (suite) : la liste des destinataires a changé — le message doit
+      // dire QUI a réellement été prévenu, sinon il ment au Mitarbeiter sur ce
+      // qui vient de se passer. Il se lit désormais DANS la liste, pas à côté :
+      // ajouter un destinataire sans toucher ce texte redeviendrait un
+      // mensonge silencieux.
+      toast&&toast("✓ "+tt("Gemeldet — informiert:")+" "
+        +UNTERKUNFT_PROBLEM_EMPFAENGER.map(d=>tt(DROLE_LABEL[d]||d)).join(", "));}
     catch(e){toast&&toast(tt(e.message),"err");}};
   return(<Sec n="🏠" t={tt("MEINE UNTERKUNFT")}
     sub={tt("Wo du untergebracht bist — Zeitraum und Kontakt. Fragen zur Unterkunft: an die Verwaltung.")}>

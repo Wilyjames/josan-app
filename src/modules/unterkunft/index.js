@@ -5,7 +5,7 @@ export {
   unterkunftVertragRepository, UNTERKUNFT_VERTRAG_KEY,
   unterkunftZahlungRepository, UNTERKUNFT_ZAHLUNG_KEY,
   unterkunftRegelnRepository, UNTERKUNFT_REGELN_KEY,
-  unterkunftProblemMelden,
+  unterkunftProblemMelden, UNTERKUNFT_PROBLEM_EMPFAENGER,
 } from "./repository.js";
 export {
   belegungAm, auslastungAm, maUnterkunftAm, kostenJeKopf,
