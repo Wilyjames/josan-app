@@ -3023,3 +3023,81 @@ In deinem Bereich liegt nichts. 🗄 Ganzes Haus zeigen (1)
 Le profil voit d'abord son propre Bereich ; quand celui-ci est vide, l'app ne
 laisse pas un écran muet — elle dit ce qui existe ailleurs, **avec le compte**,
 et propose le geste.
+
+---
+
+# QUESTION DE WILFRID (10.08) — « UN SCHICHT STORNIERT OU GELÖSCHT EST-IL COMPLÈTEMENT WEG DE TOUTE L'APP ? »
+
+Traitée comme un scénario : balayage de **tous** les écrans à la recherche de
+`FINALTEST-BAU-007` — Schicht `STORNIERT` du mercredi 12.08, montée entière
+(deux confirmations, deux demandes de carburant, une Fahrt).
+
+## Ce qui a DISPARU, comme il faut
+
+| Écran | Résultat |
+|---|---|
+| Wochenbilanz KW33 | **absent** — 5 Schichten · 36:30 h · 3 MA |
+| Wochen-Übersicht | **absent** |
+| Heures par Mitarbeiter | `FINALTEST-MA-04` = 2 Einsätze · 15:00 — sa Schicht du 12.08 exclue |
+| Daniel Hebinger (uniquement sur BAU-007) | **n'apparaît nulle part** |
+| Durchführung | **absent** — rien à constater |
+| Leistungsnachweise | **absent** — aucun LN réclamé |
+
+## Ce qui RESTE, et qui doit rester
+
+**Kraftstoff — exemplaire.** La demande survit, mais elle est **signalée** :
+
+> *« Schicht storniert. Die Anfrage ist gegenstandslos geworden und braucht
+> eine Entscheidung — sie wird nicht automatisch entfernt. »* · `UNGEWÖHNLICH`
+> · `SCHICHT FINDET NICHT STATT — SCHICHT STORNIERT`
+
+C'est le §S-078 mot pour mot : signalée, pas supprimée d'office. Un euro déjà
+avancé ne s'efface pas parce qu'on annule après coup.
+
+**Statistik** — `28,48 €` de coût réel restent sur la Baustelle, avec le
+verdict `UNVOLLSTÄNDIG`. C'est le §S-080 : aucun coût fictif, mais les coûts
+réellement engagés demeurent.
+
+## DÉFAUT n°47 — la seule survivance fautive
+
+La liste `LOHN-FREIGABE (LO)` — *« Kernaufgabe der Lohnbuchhaltung »* —
+proposait :
+
+```
+Mi 12.08.26 · FINALTEST-BAU-007 · InfraGo · [LO setzen ✓]
+```
+
+Elle ne filtrait que sur le **mois** et la coche, **jamais sur le statut**
+(`legacy/App.jsx`). Une journée annulée offerte à la libération de paie : zéro
+heure, zéro euro, et pourtant un geste proposé — qui aurait marqué « paie
+libérée » un jour qui n'a jamais eu lieu.
+
+**Corrigé** par la source unique : `statusWirkung(b.status).lohn`. **Revérifié
+en production** (build `Nf5J_umV`), les trois cas se séparent correctement :
+
+| | dans la liste LO | |
+|---|---|---|
+| `BAU-007` Storniert | **non** | rien à libérer |
+| `BAU-005` Ausfall unbezahlt | **non** | zéro euro |
+| `BAU-004` Ausfall **bezahlt** | **oui** | il se paie, donc il se libère |
+
+Retirer le troisième aurait été le défaut inverse : une paie due, jamais
+libérée.
+
+## Suppression manuelle d'une Baustelle — la cascade est saine
+
+`baustelleCascade.js` traite **35 des 50 magasins** KV. Les 15 restants ont été
+examinés un par un :
+
+- `state:fuelwk` (clé = semaine), `state:verf` (clé = Mitarbeiter + jour) —
+  **aucune référence de chantier**, rien à nettoyer ;
+- `state:lohnkonfig`, `state:lohnabschluss`, `state:abschluss`, `state:qualis`,
+  `state:dispoprofiles` — réglages globaux ;
+- `state:eventlog_archiv` — **doit survivre** : on ne réécrit pas l'histoire ;
+- `state:rechnreg` — le Rechnungsausgang est un document comptable, il ne
+  s'efface pas avec le chantier ;
+- `state:sakrakanal` — porte un `baustelleRef`, mais c'est une **conversation** :
+  le message reste vrai après coup, comme le Verlauf.
+
+**Aucun orphelin fautif.** Le seul défaut de tout ce balayage était celui de la
+paie.

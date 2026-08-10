@@ -4721,7 +4721,17 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
       sub="Baustellen-Tage ohne LO-Haken: hier prüfen und direkt freigeben — Kernaufgabe der Lohnbuchhaltung.">
       {(()=>{const rowsLo=[];
         data.weeks.forEach((w,i)=>{blockDays(w).forEach(b=>{const dd=dayDate(w.monday,b.tag);
-          if(dd&&monthKey(dd)===mk&&!b.lo)rowsLo.push({wi:i,w,b,dd});});});
+          // Test final 10.08 — UNE JOURNÉE ANNULÉE N'A RIEN À LIBÉRER.
+          // Cette liste est la « Kernaufgabe der Lohnbuchhaltung » : les jours
+          // de chantier dont la paie n'est pas encore libérée. Elle ne filtrait
+          // que sur le MOIS et la coche — jamais sur le statut. Mesuré dans
+          // l'app : « Mi 12.08.26 · FINALTEST-BAU-007 · LO setzen ✓ » alors que
+          // cette Schicht est STORNIERT — zéro heure, zéro euro, rien à
+          // libérer. La Lohnbuchhaltung se voyait offrir un geste sans objet,
+          // et pouvait marquer « paie libérée » un jour qui n'a jamais eu lieu.
+          // La source unique tranche : si le statut ne produit pas de salaire,
+          // le jour n'entre pas. Un Ausfall BEZAHLT reste — lui se paie.
+          if(dd&&monthKey(dd)===mk&&!b.lo&&statusWirkung(b.status).lohn)rowsLo.push({wi:i,w,b,dd});});});
         return rowsLo.length?rowsLo.map((r,i)=>(
           <div key={i} className="drow"><span className="mono">{tt(DAYS_S[r.b.tag])} {dateLabel(r.dd)}</span>
             <span className="b w150">{r.b.name}</span><span className="grow fns">{r.b.kunde}</span>

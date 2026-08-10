@@ -16,7 +16,7 @@ import { describe, it, expect, beforeEach } from "vitest";
 import { MEM, setDemo } from "../lib/storage.js";
 import { emptyBlock, allEinsaetze, setDurchfuehrung, setBestaetigungsTor } from "../lib/woche.js";
 import { dayDate } from "../lib/dates.js";
-import { normSd } from "../lib/lohn.js";
+import { normSd, statusWirkung } from "../lib/lohn.js";
 import { berechneLohnMonat, lohnEinsatz } from "../modules/lohn/logic.js";
 import { lohnZeilenAus, lohnSimulation, lohnAnomalien, lohnBlocker } from "../modules/lohn/pruefassistent.js";
 import { abzugStand, abzugFaelligkeit, antragFehler } from "../modules/antraege/logic.js";
@@ -311,5 +311,50 @@ describe("Fonction dormante · la règle ① se déclenche enfin", () => {
     const r = berechneLohnMonat({ einsaetze: E, sd, konfig: {}, monat: MONAT,
       statusMap: tousConfirmes(E) });
     expect(r.summe.brutto, "les 150 € restent exactement les 150 €").toBe(150);
+  });
+});
+
+// ============================================================
+//  DÉFAUT n°47 — UNE JOURNÉE ANNULÉE N'A RIEN À LIBÉRER.
+//
+//  Question de Wilfrid (10.08) : « est-ce qu'un Schicht storniert ou gelöscht
+//  est complètement weg de toute l'app ? »
+//
+//  Le balayage a montré que oui presque partout — Wochenbilanz,
+//  Wochen-Übersicht, heures des Mitarbeiter, Durchführung, Leistungsnachweise :
+//  la Schicht STORNIERT `FINALTEST-BAU-007` n'y figure nulle part. Le
+//  Kraftstoff la garde mais la SIGNALE (« Schicht storniert. Die Anfrage ist
+//  gegenstandslos geworden »), ce qui est la règle du §S-078.
+//
+//  UNE exception : la liste `LOHN-FREIGABE (LO)` — « Kernaufgabe der
+//  Lohnbuchhaltung » — proposait « Mi 12.08.26 · FINALTEST-BAU-007 ·
+//  LO setzen ✓ ». Elle ne filtrait que sur le MOIS et la coche, jamais sur le
+//  statut. Zéro heure, zéro euro, et pourtant un geste offert — qui aurait
+//  marqué « paie libérée » un jour qui n'a jamais eu lieu.
+// ============================================================
+describe("n°47 · ce qui n'a pas eu lieu ne se libère pas", () => {
+  // La règle appliquée par l'écran : `statusWirkung(status).lohn`.
+  const entreDansLaListe = (status) => statusWirkung(status).lohn;
+
+  it("① le Storniert n'entre pas dans la libération de paie", () => {
+    expect(entreDansLaListe("Storniert")).toBe(false);
+  });
+
+  it("② l'Ausfall NON payé non plus — il ne coûte rien", () => {
+    expect(entreDansLaListe("Ausfallschicht unbezahlt")).toBe(false);
+  });
+
+  it("③ un Ausfall dont la décision est OUVERTE attend, il ne se libère pas", () => {
+    expect(entreDansLaListe("Ausfallschicht")).toBe(false);
+  });
+
+  it("④ mais l'Ausfall PAYÉ y reste — lui se paie, donc il se libère", () => {
+    expect(entreDansLaListe("Ausfallschicht bezahlt"),
+      "le retirer aurait été le défaut inverse : une paie due, jamais libérée").toBe(true);
+  });
+
+  it("⑤ une Schicht normale y reste, évidemment", () => {
+    expect(entreDansLaListe("")).toBe(true);
+    expect(entreDansLaListe("Erfolgreich")).toBe(true);
   });
 });
