@@ -14,7 +14,7 @@
 import { describe, it, expect } from "vitest";
 import {
   rentabilitaetJeBaustelle, verteileKostenPositionen, baustellenBasis,
-  ct, eur2, zuordnungStatusInfo,
+  ct, zuordnungStatusInfo,
 } from "../modules/statistik/logic.js";
 import {
   baustellenStatus, prognoseRechnen, ursachenAnalyse, simulation,

@@ -2009,7 +2009,6 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     // Wortlaut 40 (réaffirmé le 04.08) : suppression manuelle = TOUT est
     // exclu, dans toute l'application — la cascade complète, toujours.
     const plan=baustellenLoeschplan(data.weeks,{weekTag:week.tag,bi,baustelle:originalTitel});
-    const details=`${titel}\n\n${plan.refs.length} ${tt("Baustellenkasten")} · Material/QR · Rückgaben · LN · Dateien · Zuordnungen · Benachrichtigungen\n\n${tt("Diese Löschung betrifft die ganze Anwendung und kann nur über ein Backup wiederhergestellt werden.")}`;
     // Cascade sur toute l'application, réparable seulement par un backup.
     if(!await frage({titel:tt("Baustelle wirklich vollständig löschen?"),text:titel,
       details:`${plan.refs.length} ${tt("Baustellenkasten")} · Material/QR · Rückgaben · LN · Dateien · Zuordnungen · Benachrichtigungen\n\n${tt("Diese Löschung betrifft die ganze Anwendung und kann nur über ein Backup wiederhergestellt werden.")}`,
