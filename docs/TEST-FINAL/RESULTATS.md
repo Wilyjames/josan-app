@@ -3519,3 +3519,76 @@ mauvais écran, et je préfère l'écrire que de le supposer. Le mécanisme est 
 même que celui déjà mesuré deux fois (mot de passe du verrou, boîte du
 Datencenter) ; ce qui manque est la vue du champ obligatoire bloquant le
 bouton, en production.
+
+**La cause de ces ratés, trouvée après coup :** le volet navigateur n'était
+pas affiché. Il ne compose alors aucune image et les clics synthétiques
+n'aboutissent pas — le message est explicite : *« the Browser pane is not
+displayed, so the page is not compositing frames »*. Ce n'était pas le hasard,
+et ça vaut pour toute mesure future : **le volet doit rester visible**.
+
+## QUATRIÈME PASSE — LE MOT DE PASSE QU'UNE FENÊTRE POUVAIT EFFACER
+
+Deux `alert()` affichaient le mot de passe temporaire créé par une remise à
+zéro (comptes Disposition et comptes Mitarbeiter). Quand cette ligne s'exécute,
+**le serveur a déjà changé le mot de passe** : si la fenêtre se referme d'un
+doigt, il n'existe plus nulle part et la personne reste dehors jusqu'à une
+autre remise à zéro. Un `alert()` n'offre ni sélection fiable, ni copie, et se
+ferme au moindre geste.
+
+La boîte sait maintenant montrer un **secret** : champ en lecture seule qui se
+sélectionne au focus, bouton `Kopieren`, et surtout elle **ne se ferme ni par
+Échap ni par un clic à côté** — un seul bouton, `Notiert`.
+
+### Une faute de ma part, attrapée par mes propres tests
+
+La forme de la réponse (`{ ok, text }` ou booléen) vivait dans
+`components/FrageHost.jsx` : le contrat dépendait donc de **qui rendait la
+boîte**. Un test, un rendu serveur ou une seconde implémentation auraient
+répondu autre chose au même appel. C'est exactement le défaut que ce test final
+a rencontré une dizaine de fois — **la règle écrite ailleurs que là où elle est
+lue**. Elle vit désormais dans `lib/frage.js`, qui définit le contrat ; l'hôte
+ne dit plus que ce qui s'est passé (oui/non, et le texte tapé).
+
+Trois tests neufs échouaient sur cette forme alors que l'app « marchait » en
+production : le banc a vu ce que l'écran cachait. Suite **5404/5404**.
+
+---
+
+# CE QUI RESTE — ÉTAT AU 10.08 AU SOIR
+
+## 1. La correction de Wilfrid : la vue Mitarbeiter existait déjà
+
+J'ai répété toute la journée que les gestes du Mitarbeiter étaient injouables
+faute de comptes. **C'est faux.** Le profil Administrator porte un groupe de
+navigation `Mitarbeiter-Ansicht` qui liste tous les employés, et
+`App.jsx:907` ne rend pas un aperçu : il monte **le composant `MA` complet**
+avec le nom choisi. Le drapeau `viewAs` ne masque que deux choses de l'onglet
+Profil (réglages de notification, changement de mot de passe). Le plan, les
+confirmations, le chat, le matériel, les Anträge : c'est la vraie interface, et
+les écritures partent sous le nom de la personne.
+
+Cela débloque la moitié MA de **S-075**, classée BLOCKED ce matin, et huit
+scénarios de la liste ci-dessous.
+
+**La seule réserve qui tient :** cette vue ne passe pas par une authentification
+serveur en tant que cette personne. **S-135 et S-136** — « un profil tente un
+Bereich qu'il n'a pas », « le même essai côté serveur » — exigent une vraie
+session, sinon on prouve l'écran sans prouver le verrou.
+
+## 2. Les 33 scénarios sans démonstration à l'écran
+
+Sur les 65 scénarios de S-086 à S-150, **32 ont une démonstration**, **33 n'en
+ont pas** — ils sont verts au banc, et le banc ne prouve pas l'écran (c'est la
+leçon du n°46 : *le banc était vert, et l'app mentait*).
+
+| Famille | Scénarios |
+|---|---|
+| LN & Clarification | S-086 · S-087 · S-088 · S-089 · S-090 |
+| Projekte & Lohn | S-100 → S-104 · S-106 · S-108 · S-109 · S-110 |
+| Statistik | S-117 |
+| Chat & Mitteilungen | S-124 · S-125 · S-126 · S-127 |
+| Verlauf & droits | S-131 → S-136 · S-139 |
+| Offline, concurrence, limites | S-141 → S-144 · S-148 · S-149 · S-150 |
+
+Neuf passent par la vue Mitarbeiter (S-087, S-108, S-124 → S-126,
+S-141 → S-143) ; deux gardent leur réserve serveur (S-135, S-136).
