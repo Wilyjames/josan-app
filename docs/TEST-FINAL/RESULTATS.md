@@ -3670,6 +3670,81 @@ la même règle que celle mesurée en S-079 : `oLN` exclut `Storniert`, et lui s
 
 ---
 
+# F13 · S-132 — AUCUN ACTE SANS AUTEUR
+
+**SOLL** : un acte sans auteur identifiable ne doit pas exister.
+
+**IST**, écran `Verlauf`, filtre `alles`, prod `C47F3YMT` :
+
+| Mesure | Valeur |
+|---|---|
+| Entrées annoncées | **68** |
+| Horodatages comptés | **68** |
+| Marqueurs `👤` comptés | **68** |
+| Auteurs vides | **0** |
+
+**PASS.** Les trois comptes coïncident : aucune entrée n'échappe à son auteur.
+
+## Le bandeau et le bouton — vérifié, pas dénoncé
+
+L'écran affirme *« Nur Lesen: ein Verlauf wird nie korrigiert »* et porte
+pourtant, sous chaque ligne, `✎ Diese Eintragung richtigstellen`. Contradiction
+apparente — j'ai lu le code plutôt que de cliquer sur des données de production :
+
+```
+§12.3 — CORRIGER, C'EST ÉCRIRE UNE ENTRÉE DE PLUS. L'ancienne reste telle
+qu'elle a été écrite : sinon le journal ne prouve plus rien, il raconte la
+dernière version de l'histoire.
+```
+
+Le motif est **obligatoire** (`Was war falsch? (Pflicht)`), la correction crée
+une **nouvelle** entrée marquée `✎ Korrektur einer früheren Eintragung`,
+l'ancienne devient `überholt` et ne peut plus être re-corrigée. C'est de
+l'append-only. **Aucun défaut** : le bandeau dit vrai.
+
+---
+
+# F13 · S-133 / S-134 — LE COMPTE MULTI-PROFILS, ET CE QUI NE SURVIT PAS
+
+**SOLL** : changer de profil change le menu, les droits, les filtres et les
+notifications (S-133) — et **aucune permission du premier ne survit dans le
+second** (S-134, « le point dur du §23 »).
+
+## Le témoin, choisi avant la mesure
+
+Plutôt que de comparer deux menus à l'œil, j'ai calculé d'abord la différence
+exacte entre les deux allow-lists :
+
+```
+fuhrpark   : 23 vues        SEULEMENT fuhrpark   : ["fahrgemeinschaft"]
+kraftstoff : 23 vues        SEULEMENT kraftstoff : ["fuel"]
+```
+
+Deux rôles de même taille qui ne diffèrent que par **une** vue chacun : le test
+porte donc sur un point unique et non ambigu.
+
+## La mesure, compte `wilfried_r` (14 profils)
+
+| | profil **Fuhrpark** | profil **Kraftstoff** |
+|---|---|---|
+| `UNTERKUNFT & FAHRTEN` → `Fahrgemeinschaft` | **présent** | **absent** |
+| `Kraftstoff` | absent | **présent** (badge `2`) |
+| Groupe `FUHRPARK` (11 vues) | présent | présent — *commun aux deux rôles* |
+| Badges | `Mitteilungen 1` | `PLANUNG 2` |
+
+**S-133 — PASS.** Le menu, les badges et les compteurs suivent le profil, pas le
+compte.
+
+**S-134 — PASS.** `Fahrgemeinschaft` **disparaît** au passage à Kraftstoff : la
+permission du premier ne survit pas au second. Le groupe `FUHRPARK` qui demeure
+n'est pas une fuite — les deux rôles le portent, c'est dans leurs allow-lists.
+
+**Ce que ceci NE prouve pas** : que le second profil ne puisse pas *forcer*
+l'accès. C'est S-135 (écran) et S-136 (serveur), qui gardent leur réserve —
+prouver un refus demande la vraie session serveur, pas l'absence d'un lien.
+
+---
+
 # F13 · S-131 — LE VERLAUF, MESURÉ À L'ÉCRAN
 
 *Mesure prise lors de la session du 11.08 sur la production `DmGqk3FF`, et
@@ -3767,11 +3842,12 @@ session, sinon on prouve l'écran sans prouver le verrou.
 
 ## 2. Les 33 scénarios sans démonstration à l'écran
 
-Sur les 65 scénarios de S-086 à S-150, **36 ont une démonstration**, **29 n'en
+Sur les 65 scénarios de S-086 à S-150, **39 ont une démonstration**, **26 n'en
 ont pas** — ils sont verts au banc, et le banc ne prouve pas l'écran (c'est la
 leçon du n°46 : *le banc était vert, et l'app mentait*).
 
-*Mis à jour le 11.08 : S-086, S-088, S-089 et S-131 sont mesurés à l'écran et passent.*
+*Mis à jour le 11.08 : S-086, S-088, S-089, S-131, S-132, S-133 et S-134 sont
+mesurés à l'écran et passent.*
 
 | Famille | Scénarios |
 |---|---|
@@ -3779,7 +3855,7 @@ leçon du n°46 : *le banc était vert, et l'app mentait*).
 | Projekte & Lohn | S-100 → S-104 · S-106 · S-108 · S-109 · S-110 |
 | Statistik | S-117 |
 | Chat & Mitteilungen | S-124 · S-125 · S-126 · S-127 |
-| Verlauf & droits | ~~S-131~~ **PASS** · S-132 → S-136 · S-139 |
+| Verlauf & droits | ~~S-131~~ ~~S-132~~ ~~S-133~~ ~~S-134~~ **PASS** · S-135 · S-136 *(réserve serveur)* · S-139 |
 | Offline, concurrence, limites | S-141 → S-144 · S-148 · S-149 · S-150 |
 
 Neuf passent par la vue Mitarbeiter (S-087, S-108, S-124 → S-126,
