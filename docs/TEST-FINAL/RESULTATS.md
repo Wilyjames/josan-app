@@ -3374,13 +3374,45 @@ lui, garde son sens — **`LOSCHEN` n'ouvre pas**.
 14 tests (`lib/__tests__/frage.test.js`), 12 clés × 5 langues, build propre,
 suite **5397/5397**, déployé (`DJf0CxUT`).
 
-**Ce qui n'est PAS encore mesuré à l'écran :** la session du navigateur était
-perdue au moment du déploiement, et l'extension Chrome ne répondait plus. La
-règle du verrou est tenue par les tests ; **le rendu de la boîte reste à voir
-en production** — c'est la première chose à faire à la prochaine ouverture de
-session. Ce dépôt n'a aucun banc de rendu (toute la suite est en logique pure),
-et je n'en ai pas installé un pour l'occasion : ce serait changer la façon de
-tester de la maison sans qu'on me l'ait demandé.
+**MESURÉ EN PRODUCTION** (build `DJf0CxUT`, bundle `index-DJf0CxUT.js` vérifié
+au nom du chunk, pas au service worker — la leçon du matin), sur l'acte le plus
+lourd de tous : `Stammdaten → 🗑 Einsatzplanung entfernen`.
+
+```
+🗑  Gesamte Einsatzplanung entfernen?                              ×
+
+    Alle importierten Wochen und ALLE damit verbundenen
+    Baustellen-Daten werden entfernt.
+
+    ┌────────────────────────────────────────────────────────┐
+    │ Material/QR, Rückgaben, Prüfungen, Verpflegung/Kosten, │
+    │ Dateien und Benachrichtigungen werden ebenfalls        │
+    │ gelöscht.                                              │
+    │ Mitarbeiter, Löhne und Einstellungen bleiben erhalten. │
+    └────────────────────────────────────────────────────────┘
+
+    Zum Bestätigen dieses Wort eingeben: LÖSCHEN
+    [ LÖSCHEN                                               ]
+
+              [ Abbrechen ]        [ OK, löschen ]  ← GRISÉ
+```
+
+Trois relevés, dans cet ordre :
+
+| Geste | Mesure |
+|---|---|
+| Ouverture | `OK, löschen` → **`disabled: true`** |
+| Saisie de `LOSCHEN` (sans tréma) | **reste `disabled`** — l'accent porte du sens |
+| `Abbrechen` | boîte fermée · **2 semaines toujours là** · KW 33 intacte, 3 blocs |
+
+Le bouton dangereux n'a jamais été armé : le mot juste n'a pas été tapé. C'est
+précisément ce que la fenêtre système ne savait pas faire — elle n'avait qu'un
+« OK » qu'un pouce distrait suffit à toucher.
+
+Ce dépôt n'a aucun banc de rendu (toute la suite est en logique pure), et je
+n'en ai pas installé un pour l'occasion : ce serait changer la façon de tester
+de la maison sans qu'on me l'ait demandé. La preuve est à l'écran, où elle
+compte.
 
 **Reste hors de `App.jsx` :** une vingtaine de `confirm()` dans les modules
 (`DiagnoseView` en compte 12 à elle seule, dont la sortie d'usine et ses deux
