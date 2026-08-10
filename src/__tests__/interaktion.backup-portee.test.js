@@ -30,7 +30,50 @@ import process from "node:process";
 import { STATE_KEYS, BACKUP_KEYS, ZUSATZ_BACKUP_KEYS } from "../lib/backup.js";
 
 const RACINE = path.resolve(process.cwd(), "src");
-const lire = (rel) => fs.readFileSync(path.join(RACINE, rel), "utf8");
+
+// ------------------------------------------------------------
+//  10.08.2026 — CE TEST A ROUGI UNE FOIS SUR ~19 SUITES, SANS RAISON
+//  STRUCTURELLE.
+//
+//  Ses entrées sont pourtant fixes : `BACKUP_KEYS` est un littéral, et les
+//  fichiers scannés ne bougent pas pendant une suite. Mesuré sous charge :
+//  112 ms — le délai d'expiration (5 s) n'était pas en cause non plus.
+//
+//  Reste ce que Windows fait parfois quand 250 fichiers de test tournent en
+//  parallèle et qu'un indexeur, un antivirus ou une synchro tient une
+//  poignée : `readFileSync` échoue en EBUSY / EPERM / EMFILE. L'erreur
+//  remonte alors SOUS LE NOM DE CE TEST, et se lit comme « un magasin
+//  échappe à la sauvegarde » — un verdict de structure, pour un incident de
+//  disque. C'est le pire genre de rouge : il envoie chercher au mauvais
+//  endroit.
+//
+//  Deux mesures, aucune ne relâche l'assertion :
+//   ① chaque fichier n'est lu QU'UNE FOIS (il l'était deux à trois fois —
+//     ~500 lectures par suite, autant d'occasions de tomber) ;
+//   ② une lecture qui échoue est retentée, puis, si elle échoue encore,
+//     déclarée POUR CE QU'ELLE EST : « lecture impossible », pas « défaut
+//     de structure ». Le prochain rouge dira lequel des deux il est.
+// ------------------------------------------------------------
+const TRANSITOIRE = new Set(["EBUSY", "EPERM", "EMFILE", "ENFILE", "EAGAIN"]);
+const cache = new Map();
+const lire = (rel) => {
+  if (cache.has(rel)) return cache.get(rel);
+  let derniere = null;
+  for (let essai = 0; essai < 3; essai++) {
+    try {
+      const txt = fs.readFileSync(path.join(RACINE, rel), "utf8");
+      cache.set(rel, txt);
+      return txt;
+    } catch (e) {
+      derniere = e;
+      if (!TRANSITOIRE.has(e && e.code)) break;
+    }
+  }
+  throw new Error(
+    `LECTURE IMPOSSIBLE de src/${rel} (${(derniere && derniere.code) || derniere}) — `
+    + "ce n'est PAS un défaut de structure : le fichier n'a pas pu être lu. "
+    + "Relancer avant de chercher une clé manquante.");
+};
 
 function fichiers(dir) {
   return fs.readdirSync(path.join(RACINE, dir), { withFileTypes: true }).flatMap((e) => {
