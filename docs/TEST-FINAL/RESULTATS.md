@@ -3592,3 +3592,65 @@ leçon du n°46 : *le banc était vert, et l'app mentait*).
 
 Neuf passent par la vue Mitarbeiter (S-087, S-108, S-124 → S-126,
 S-141 → S-143) ; deux gardent leur réserve serveur (S-135, S-136).
+
+---
+
+# LA BOÎTE — MESURE À L'ÉCRAN (11.08, production `DmGqk3FF`)
+
+## Le champ obligatoire qui ferme le bouton — MESURÉ
+
+Cible : Administrator → System-Health → « Alle Dashboards zurücksetzen ». Elle
+porte les DEUX mécanismes à la fois : un motif obligatoire et le mot
+`ZURÜCKSETZEN`.
+
+**Ce n'est pas une fenêtre système** — `document.querySelector('.modal-bg')`
+répond, la boîte de la maison est bien rendue :
+
+```
+🗑  Alle operativen Tabellen, Protokolle und Verläufe wirklich leeren?
+    Einsatzplanung, Stammdaten, Einstellungen, Fahrzeuge und Material-Inventar
+    bleiben erhalten. Vorher wird automatisch ein Backup erstellt.
+    Grund für die globale Zurücksetzung (Pflicht) *   [textarea]
+    Zum Bestätigen dieses Wort eingeben: ZURÜCKSETZEN [input]
+                                   [Abbrechen] [Zurücksetzen]
+```
+
+| Motif | Mot saisi | `Zurücksetzen` |
+|---|---|---|
+| vide | vide | **disabled** |
+| rempli | vide | **disabled** |
+| **vide** | `ZURÜCKSETZEN` exact | **disabled** |
+| rempli | `ZURUCKSETZEN` (sans tréma) | **disabled** |
+| rempli | `ZURÜCKSETZE` (tronqué) | **disabled** |
+| rempli | `zurücksetzen` | actif |
+| rempli | `ZURÜCKSETZEN ` (espace final) | actif |
+
+**Les deux verrous sont INDÉPENDANTS** : la troisième ligne le prouve — le mot
+exact ne suffit pas, le motif seul suffit à barrer la porte.
+
+**CONSTAT, pas défaut :** la comparaison tolère la casse et l'espace final. Le
+tréma, lui, reste exigé (`ZURUCKSETZEN` refusé). Il faut donc taper les douze
+lettres consciemment : la friction voulue tient. Une exigence stricte au
+caractère près ferait rater le geste à qui a le bon mot — sans rien protéger de
+plus.
+
+**Rien n'a été armé ni effacé.** Le bouton s'est trouvé actif deux fois pendant
+la mesure de tolérance ; il n'a jamais été cliqué, les champs ont été revidés,
+et la boîte a été fermée par `Abbrechen` (`modale fermée ✓`).
+
+## La boîte à secret — NON MESURÉE, et pourquoi
+
+`geheimnis` n'a que deux appelants (`App.jsx:5419` et `:5684`) : les DEUX sont
+des remises à zéro de mot de passe, et la boîte ne s'ouvre qu'**après** que le
+serveur a déjà posé le nouveau mot. Il n'existe aucun chemin pour la voir sans
+mettre quelqu'un dehors.
+
+`frage()` n'est pas exposé sur `window`, et l'importer depuis la console
+créerait une **seconde instance** du module dont l'abonné vaut `null` : la
+question partirait dans une file que rien ne rend. Le piège est connu et
+documenté — le contourner produirait une fausse mesure.
+
+**Reste donc à faire, avec l'accord de Wilfrid :** remettre à zéro le mot de
+passe de `FINALTEST-MA-05` — compte de test, personne n'est gêné — et mesurer
+alors le champ copiable, le bouton unique `Notiert`, et l'insensibilité à Échap
+et au clic extérieur.
