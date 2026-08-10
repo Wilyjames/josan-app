@@ -445,6 +445,10 @@ export function abteilungsKacheln(d = {}) {
     metriken: [
       { label: "Baustellen +", wert: num(st.plus) },
       { label: "Baustellen −", wert: num(st.minus), alarm: num(st.minus) > 0 },
+      // n°46 : ce qui attend sa facture n'est pas une perte — mais il se
+      // compte, sinon il disparaîtrait de la vue de la direction.
+      ...(num(st.ohneErloes) > 0
+        ? [{ label: "ohne Erlös (Rechnung fehlt)", wert: num(st.ohneErloes) }] : []),
     ],
     farbe: st.gewinn < 0 ? "rot" : "gruen",
   });

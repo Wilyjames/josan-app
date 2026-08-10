@@ -66,9 +66,25 @@ function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter })
     const verwaltungKosten = kostenSumme(vw.kostenPositionen);
     const kennzahlen = gfKennzahlen({ erloese, lohn, kraftstoff, kfzKosten: kfz, verwaltungKosten });
 
-    // Statistiker : chantiers dans le plus / dans le moins
-    let plus = 0, minus = 0;
-    for (const b of baustellen.values()) (b.erloes - b.kosten >= 0 ? plus++ : minus++);
+    // Statistiker : chantiers dans le plus / dans le moins.
+    //
+    // Test final 10.08 · S-120 (défaut n°46, DEUXIÈME PORTE) — ce cockpit
+    // comptait lui-même, avec sa propre règle `erloes - kosten >= 0`. Mesuré
+    // dans l'app : l'écran Rentabilität annonçait « 🔴 0 · ⚪ 7 » — aucun
+    // chantier jugeable, faute de factures — et au même instant CE cockpit
+    // criait « 📉 3 Baustelle(n) im Minus ». La direction partait chercher un
+    // déficit là où il n'y avait qu'une facture non rattachée.
+    //
+    // Corriger `defizit` dans `statistik/logic.js` n'a pas suffi : la règle
+    // vivait à DEUX endroits. Encore une fois — compter les portes d'abord.
+    //
+    // Un chantier sans AUCUNE recette saisie n'est ni « + » ni « − » : il
+    // attend sa facture, et il se compte à part.
+    let plus = 0, minus = 0, ohneErloes = 0;
+    for (const b of baustellen.values()) {
+      if (!(b.erloes > 0) && b.kosten > 0) { ohneErloes++; continue; }
+      if (b.erloes - b.kosten >= 0) plus++; else minus++;
+    }
 
     const anfragen = lt.anfragen || [];
     const kraftstoffOffen = anfragen.filter((a) => a.status === "eingereicht").length;
@@ -92,14 +108,14 @@ function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter })
       lohn: { summe: lohn, mitarbeiter: (mitarbeiter || []).length, stunden: lohn ? [...stundenJeName.values()].reduce((s, m) => s + m, 0) / 60 : 0 },
       ln: { offen: lnBil.ohneLn, gesamt: lnBil.gesamt, abgelehnt: lnBil.abgelehnt },
       material: { positionen: matK.positionen, radar: matK.radar, nachbestellen: matK.nachbestellen },
-      statistiker: { gewinn: kennzahlen.gewinn, plus, minus },
+      statistiker: { gewinn: kennzahlen.gewinn, plus, minus, ohneErloes },
     });
 
     return {
       kennzahlen, kacheln, stundenJeName,
       digest: {
         unbestaetigt: ub.badge || 0, belegeFehlen, dokAb: dokAb.length,
-        dokAbgelaufen: npl.length, baustellenMinus: minus, lnOffen: lnBil.ohneLn,
+        dokAbgelaufen: npl.length, baustellenMinus: minus, baustellenOhneErloes: ohneErloes, lnOffen: lnBil.ohneLn,
         matUeberfaellig,
       },
     };
@@ -178,6 +194,9 @@ function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzerVorname
     { n: dg.dokAbgelaufen, ic: "⛔", text: "Mitarbeiter nicht planbar", ziel: "dokumente" },
     { n: dg.lnOffen, ic: "✅", text: "Baustelle(n) ohne LN", ziel: "ln" },
     { n: dg.baustellenMinus, ic: "📉", text: "Baustelle(n) im Minus", ziel: "finanzen" },
+    // n°46 : chercher une facture n'est pas analyser un déficit — deux lignes,
+    // deux gestes. Le digest envoyait la direction au mauvais endroit.
+    { n: dg.baustellenOhneErloes, ic: "🧾", text: "Baustelle(n) ohne erfassten Erlös (Rechnung fehlt)", ziel: "finanzen" },
     { n: dg.matUeberfaellig, ic: "📦", text: "Material überfällig (Rückgabe einfordern)", ziel: "matverfolgung" },
   ].filter((p) => p.n > 0);
 

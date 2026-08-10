@@ -629,7 +629,27 @@ export function rentabilitaetJeBaustelle({
       kosten: eur2(kostenCt), erloes: eur2(r.erloesCt),
       gewinn: eur2(gewinnCt),
       marge: r.erloesCt > 0 ? Math.round((gewinnCt / r.erloesCt) * 1000) / 10 : null,
-      defizit: gewinnCt < 0,
+      // Test final 10.08 · S-116 / S-120 — DEUX VERDICTS SUR LE MÊME FAIT.
+      //
+      // `baustellenStatus` dit « unvollstaendig » dès que la marge n'est pas
+      // calculable : on ne condamne pas un chantier parce que personne n'a
+      // encore saisi sa facture. Mais `defizit` testait `gewinnCt < 0`, sans
+      // regarder si la recette MANQUE ou vaut vraiment zéro — et ce booléen-là
+      // nourrit le compteur « Baustellen im Minus », l'alarme, et le
+      // Zahlen-Cockpit de la direction.
+      //
+      // Mesuré dans l'app : sept Baustellen toutes « UNVOLLSTÄNDIG » sur
+      // l'écran Rentabilität (🔴 0), et au même instant le cockpit de la GF
+      // annonçait « Baustellen −: 3 » et son Morgen-Digest « 📉 3 Baustelle(n)
+      // im Minus ». La direction partait chercher un déficit là où il n'y avait
+      // qu'une facture non rattachée.
+      //
+      // Un chantier sans AUCUNE recette enregistrée n'est pas déficitaire :
+      // il est incomplet. Dès qu'un euro d'Erlös existe, le verdict redevient
+      // arithmétique et un vrai déficit reste un vrai déficit.
+      defizit: r.erloesCt > 0 && gewinnCt < 0,
+      // …et ce qui attend une facture se compte à part, sous son vrai nom.
+      erloesFehlt: r.erloesCt === 0 && kostenCt > 0,
       anzahl: r.anzahl, tage: r.tage,
       _ct: { lohn: r.lohnCt, kraftstoff: r.kraftstoffCt, material: r.materialCt,
         sonstige: r.sonstigeCt, pauschal: r.pauschalCt, kosten: kostenCt,
@@ -656,6 +676,10 @@ export function rentabilitaetJeBaustelle({
       marge: summe.erloes > 0 ? Math.round((summe.gewinn / summe.erloes) * 1000) / 10 : null,
       anzahlBaustellen: zeilen.length,
       defizitaer: zeilen.filter((r) => r.defizit).length,
+      // n°46 : ce qui attend sa facture ne se compte plus comme une perte —
+      // mais il se compte, et sous son nom. Un chiffre écarté qui disparaît
+      // serait le défaut inverse.
+      erloesFehlt: zeilen.filter((r) => r.erloesFehlt).length,
     },
     pauschal: {
       carburant: eur2(carburantPauschalCt),

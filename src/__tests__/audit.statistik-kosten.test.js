@@ -264,3 +264,67 @@ describe("S-111 / S-112 · la provenance est portée, jamais ressaisie", () => {
       expect(z, c).toHaveProperty(c);
   });
 });
+
+// ============================================================
+//  DÉFAUT n°46 — DEUX VERDICTS SUR LE MÊME FAIT.
+//
+//  Trouvé en JOUANT S-116/S-120 dans l'app, pas au banc : le banc testait
+//  `baustellenStatus` isolément, et il avait raison. Le consommateur divergent
+//  était ailleurs.
+//
+//  Mesuré à l'écran : sept Baustellen toutes « UNVOLLSTÄNDIG » sur
+//  Rentabilität (🔴 0 · 🟠 0 · ⚪ 7), et au MÊME instant le Zahlen-Cockpit de
+//  la direction annonçait « Baustellen −: 3 » et son Morgen-Digest
+//  « 📉 3 Baustelle(n) im Minus ».
+//
+//  `baustellenStatus` disait « unvollstaendig » ; `defizit` testait
+//  `gewinnCt < 0` sans regarder si la recette MANQUE ou vaut vraiment zéro.
+//  La direction partait chercher un déficit là où il n'y avait qu'une facture
+//  non rattachée.
+// ============================================================
+describe("n°46 · une facture qui manque n'est pas un déficit", () => {
+  const base = { einsaetze, lohnBy: { e1: 150 }, fuelBy: {}, kostenPositionen: [],
+    periode: "jahr", ankerIso: new Date("2026-08-10") };
+
+  it("① des coûts, aucune recette saisie : incomplet — PAS déficitaire", () => {
+    const res = rentabilitaetJeBaustelle({ ...base, erloes: {} });
+    const a = res.zeilen.find((z) => z.baustelle === "BAU-A");
+    expect(a.kosten, "il y a bien des coûts").toBeGreaterThan(0);
+    expect(a.defizit, "AVANT : `gewinnCt < 0` suffisait à le condamner").toBe(false);
+    expect(a.erloesFehlt, "…et il est compté sous son vrai nom").toBe(true);
+    expect(res.summe.defizitaer, "le compteur de la direction ne crie plus").toBe(0);
+    expect(res.summe.erloesFehlt).toBeGreaterThan(0);
+  });
+
+  it("② le verdict s'accorde enfin avec `baustellenStatus`, sur la MÊME ligne", () => {
+    const res = rentabilitaetJeBaustelle({ ...base, erloes: {} });
+    const a = res.zeilen.find((z) => z.baustelle === "BAU-A");
+    const s = baustellenStatus({ marge: a.marge });
+    expect(s.stufe, "l'écran dit « unvollstaendig »…").toBe("unvollstaendig");
+    expect(a.defizit, "…et le compteur ne doit plus dire l'inverse").toBe(false);
+  });
+
+  it("③ dès qu'un euro de recette existe, un vrai déficit reste un vrai déficit", () => {
+    const res = rentabilitaetJeBaustelle({ ...base, erloes: { e1: 10 } });
+    const a = res.zeilen.find((z) => z.baustelle === "BAU-A");
+    expect(a.erloes).toBe(10);
+    expect(a.gewinn, "10 € encaissés, 150 € de lohn").toBeLessThan(0);
+    expect(a.defizit, "là, c'est une vraie perte").toBe(true);
+    expect(a.erloesFehlt, "…et plus une facture manquante").toBe(false);
+  });
+
+  it("④ un chantier rentable n'est ni l'un ni l'autre", () => {
+    const res = rentabilitaetJeBaustelle({ ...base, erloes: { e1: 5000 } });
+    const a = res.zeilen.find((z) => z.baustelle === "BAU-A");
+    expect(a.defizit).toBe(false);
+    expect(a.erloesFehlt).toBe(false);
+    expect(a.marge, "et sa marge se calcule").toBeGreaterThan(0);
+  });
+
+  it("⑤ un chantier sans coût NI recette n'encombre aucun des deux compteurs", () => {
+    const res = rentabilitaetJeBaustelle({ einsaetze: [], lohnBy: {}, fuelBy: {},
+      erloes: {}, kostenPositionen: [], periode: "jahr", ankerIso: new Date("2026-08-10") });
+    expect(res.summe.defizitaer).toBe(0);
+    expect(res.summe.erloesFehlt).toBe(0);
+  });
+});

@@ -585,6 +585,12 @@ function RentabilitaetTab({ ctx, goto }) {
           {!!res.summe.defizitaer && (
             <div className="hint st-warnhint">⚠️ {res.summe.defizitaer} {tt("Baustelle(n) im Minus — im Reiter Defizit-Analyse prüfen.")}</div>
           )}
+          {/* n°46 : ce qui manque n'est pas ce qui est perdu. Deux phrases
+              distinctes, deux gestes distincts — chercher une facture n'est
+              pas analyser un déficit. */}
+          {!!res.summe.erloesFehlt && (
+            <div className="hint">🧾 {res.summe.erloesFehlt} {tt("Baustelle(n) ohne erfassten Erlös — kein Defizit, sondern eine fehlende Rechnung.")}</div>
+          )}
         </div>
       </section>
     </div>
