@@ -3654,3 +3654,56 @@ documenté — le contourner produirait une fausse mesure.
 passe de `FINALTEST-MA-05` — compte de test, personne n'est gêné — et mesurer
 alors le champ copiable, le bouton unique `Notiert`, et l'insensibilité à Échap
 et au clic extérieur.
+
+---
+
+# F09 · S-086 — L'ACCEPTATION, MESURÉE À L'ÉCRAN (11.08, prod `DmGqk3FF`)
+
+**SOLL** : accepter le Leistungszeitraum pose la coche **à cet instant** sur
+toutes les Schichten de la période, et éteint les alertes correspondantes.
+
+**Avant** — écran Leistungsnachweise, KW 33 :
+
+```
+🚨 4 Schicht(en) OHNE Leistungsnachweis          0/2 Boxen komplett
+🗓 10.08.26 – 11.08.26 · 2 Tage
+🛠 FINALTEST-BAU-001   ✕ ABGELEHNT   OHNE LN   OHNE RE
+```
+
+**Après un clic sur `✓ Vorschlag akzeptieren`** :
+
+```
+🚨 3 Schicht(en) OHNE Leistungsnachweis
+🛠 FINALTEST-BAU-001   ✓ AKZEPTIERT   OHNE RE
+   MO ✓   DI ✓
+```
+
+**PASS.** Trois choses se vérifient d'un coup :
+- le statut bascule `✕ ABGELEHNT` → `✓ AKZEPTIERT` — un refus se retravaille,
+  il ne bloque pas définitivement ;
+- **les DEUX jours** du Zeitraum reçoivent la coche (`MO ✓ · DI ✓`), conforme à
+  la promesse écrite au-dessus : *« Beim Akzeptieren wird der LN auf allen
+  Schichten des Zeitraums gesetzt »* ;
+- `OHNE LN` disparaît de la box, seul `OHNE RE` demeure — l'ordre du §S-090 est
+  respecté : le Nachweis d'abord, la facture ensuite.
+
+**La bannière ne tombe que de 1, et c'est juste.** Elle ne compte que les jours
+**passés** (`lnFehltGesamt` écarte `iso >= heute`) : le 11.08 est aujourd'hui,
+il n'a jamais été compté. Sans cette lecture, on aurait crié au défaut sur un
+comportement correct.
+
+## Ce que je n'ai PAS pu mesurer, et pourquoi
+
+**La boîte à secret — bloquée sur une question de compte.** Wilfrid a donné son
+accord pour `FINALTEST-MA-05`, mais **ce compte n'existe pas** : l'écran des
+accès ne porte que onze comptes Disposition, tous rattachés à des **personnes
+réelles** (`a.begue@josan-gmbh.de`, `kayathie@yahoo.fr`, …). Cliquer un `Reset`
+mettrait un collègue dehors jusqu'à ce qu'on lui transmette le nouveau mot.
+
+Il faut donc soit un compte Disposition jetable, soit que Wilfrid déclenche
+lui-même le Reset sur un compte de son choix. **Non mesurée reste non mesurée.**
+
+**L'onglet `Rechnungen`** de l'écran LN ne répond pas à mon pilotage synthétique
+(même limite que le formulaire d'assignation de tâche du 10.08 : sélecteur
+contrôlé par React). S-090 est donc établi par son versant LN — `OHNE LN`
+tombe, `OHNE RE` reste — mais pas par le versant facture.
