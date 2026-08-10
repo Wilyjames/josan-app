@@ -3747,7 +3747,7 @@ prouver un refus demande la vraie session serveur, pas l'absence d'un lien.
 
 # F13 · S-131 — LE VERLAUF, MESURÉ À L'ÉCRAN
 
-*Mesure prise lors de la session du 11.08 sur la production `DmGqk3FF`, et
+*Mesure prise lors de la session du 10.08 au soir sur la production `DmGqk3FF`, et
 consignée ici après coup — elle n'a pas été refaite aujourd'hui.*
 
 **SOLL** : « qui a fait quoi » — un journal consultable, nominatif, qui montre
@@ -3846,7 +3846,7 @@ Sur les 65 scénarios de S-086 à S-150, **39 ont une démonstration**, **26 n'e
 ont pas** — ils sont verts au banc, et le banc ne prouve pas l'écran (c'est la
 leçon du n°46 : *le banc était vert, et l'app mentait*).
 
-*Mis à jour le 11.08 : S-086, S-088, S-089, S-131, S-132, S-133 et S-134 sont
+*Mis à jour le 10.08 au soir : S-086, S-088, S-089, S-131, S-132, S-133 et S-134 sont
 mesurés à l'écran et passent.*
 
 | Famille | Scénarios |
@@ -3863,7 +3863,7 @@ S-141 → S-143) ; deux gardent leur réserve serveur (S-135, S-136).
 
 ---
 
-# LA BOÎTE — MESURE À L'ÉCRAN (11.08, production `DmGqk3FF`)
+# LA BOÎTE — MESURE À L'ÉCRAN (10.08 au soir, production `DmGqk3FF`)
 
 ## Le champ obligatoire qui ferme le bouton — MESURÉ
 
@@ -3925,7 +3925,7 @@ et au clic extérieur.
 
 ---
 
-# F09 · S-086 — L'ACCEPTATION, MESURÉE À L'ÉCRAN (11.08, prod `DmGqk3FF`)
+# F09 · S-086 — L'ACCEPTATION, MESURÉE À L'ÉCRAN (10.08 au soir, prod `DmGqk3FF`)
 
 **SOLL** : accepter le Leistungszeitraum pose la coche **à cet instant** sur
 toutes les Schichten de la période, et éteint les alertes correspondantes.
@@ -3957,7 +3957,8 @@ toutes les Schichten de la période, et éteint les alertes correspondantes.
 
 **⚠ CORRECTION — j'avais écrit ici une explication FAUSSE.** J'affirmais que
 la bannière ne tombait que de 1 « parce qu'elle ne compte que les jours passés,
-et que le 11.08 est aujourd'hui ». **Nous sommes le 10.08** (vérifié :
+et que le 11.08 est aujourd'hui ». **Nous sommes le 10.08** (revérifié le
+soir même dans le navigateur : `Mon Aug 10 2026 21:13`) (vérifié :
 `new Date()` en production rend `2026-08-10`), et cette bannière ne vient pas
 de `lnFehltGesamt` mais de `bilanz.ohneLn`. L'explication ne tenait pas.
 
@@ -4033,7 +4034,7 @@ négatif, du mauvais côté (un LN refusé passerait pour accepté).
 un `boxRec.bestaetigt` le couvre ET que son `ts` est plus récent que celui du
 rec du jour.
 
-## LA CORRECTION (11.08 — `management.js`, `lnManagementListe`)
+## LA CORRECTION (10.08 — `management.js`, `lnManagementListe`)
 
 C'est **l'horodatage qui tranche**, comme partout ailleurs dans cette app : la
 dernière décision fait foi, et elle seule.
