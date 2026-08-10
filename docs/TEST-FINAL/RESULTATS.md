@@ -3150,3 +3150,25 @@ s'appliquait pas.
 **Corrigé** avec l'or plein `#C29A4B`, qui garde l'identité Atelier.
 **Revérifié** (build `DDDYBx2S`) : **6,7:1** sur les quatre titres. C'est le
 menu — s'il se lit mal, tout le reste devient difficile à atteindre.
+
+---
+
+## BALAYAGE DE CONTRÔLE — LA RÈGLE ÉCRITE DEUX FOIS
+
+Le motif dominant de ce test final est **une règle métier réécrite à la main
+loin de sa source**. Cinq défauts en viennent (n°26, n°27, n°30, n°46, n°49).
+Balayage systématique de toutes les comparaisons de statut écrites en dur, hors
+`statusWirkung` :
+
+| Endroit | Rôle | Verdict |
+|---|---|---|
+| `legacy/App.jsx:1190` | liste « ohne LN » | ✓ applique le n°55 |
+| `legacy/App.jsx:2805` | jours de la Wochenbilanz | ✓ n°55, **commenté** |
+| `lib/impakt.js:55` | impact d'une absence | ✓ une Schicht annulée n'est affectée par personne |
+| `lib/woche.js:309` | compteur `oLN` | ✓ n°55 |
+| `legacy/App.jsx:4615` | filtre « nur Erfolgreich / Ausfall bezahlt » | ✓ c'est le libellé même de la case |
+| 1590 · 2371 · 3024 · 5167 · 6234 | couleurs, lettres, regroupements d'affichage | cosmétique |
+
+**Aucun nouveau défaut.** Premier balayage de la journée qui ne rend rien —
+les comparaisons restantes appliquent toutes le n°55, et deux le disent en
+commentaire. La leçon a été absorbée là où elle comptait.
