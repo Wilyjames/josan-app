@@ -10,14 +10,16 @@ import {
 } from "./repository.js";
 import {
   anschlaegeFuer, alleAnschlaege, leserTokens, leserId as leserIdOf,
-  hatGelesen, lesungenBilanz, ungeleseneAnzahl,
+  hatGelesen, lesungenBilanz, ungeleseneAnzahl, anschlagEmpfaenger,
 } from "./logic.js";
+import { notificationsRepository } from "../notifications/repository.js";
+import { anschlagNotif } from "../notifications/ereignisse.js";
 
 /**
  * @param leser   { istDispo, drole, istSakra, id, name } — descripteur du lecteur.
  * @param opts    { verwalten: bool } — vue gestion (voit TOUTES les annonces).
  */
-export function useAnschlaege(leser = {}, { verwalten = false } = {}) {
+export function useAnschlaege(leser = {}, { verwalten = false, empfaengerQuellen = null } = {}) {
   const storeQ = useQuery({ queryKey: ANSCHLAEGE_QK, queryFn: () => anschlaegeRepository.list() });
   const lesQ = useQuery({ queryKey: LESUNGEN_QK, queryFn: () => anschlaegeRepository.lesungen() });
 
@@ -40,7 +42,7 @@ export function useAnschlaege(leser = {}, { verwalten = false } = {}) {
 
   const ref = useRef({});
   useEffect(() => {
-    ref.current = { leser, mId };
+    ref.current = { leser, mId, empfaengerQuellen };
   }, [leser, mId]);
 
   return useMemo(() => {
@@ -54,10 +56,19 @@ export function useAnschlaege(leser = {}, { verwalten = false } = {}) {
       hatGelesen: (id) => hatGelesen(lesungen, id, mId),
       bilanz: (id, gesamt) => lesungenBilanz(lesungen, id, gesamt),
       erstellen: async (payload) => {
-        const { leser: L } = ref.current;
+        const { leser: L, empfaengerQuellen: Q } = ref.current;
         const r = await anschlaegeRepository.erstellen({
           ...payload, von: payload.von || L.name || "—", vonRolle: payload.vonRolle || L.drole || null,
         });
+        // n°52 : l'annonce PRÉVIENT ceux qu'elle vise. Best-effort — un échec
+        // de cloche ne doit jamais annuler une publication déjà écrite.
+        try {
+          const cible = { ...(r || {}), ...payload, id: (r && r.id) || payload.id };
+          const adressen = anschlagEmpfaenger(cible, Q || {});
+          if (adressen.length) {
+            await notificationsRepository.sendeAlle(adressen.map((an) => anschlagNotif(an, cible)));
+          }
+        } catch (e) { console.warn("[anschlaege] Benachrichtigung", e); }
         refetch();
         return r;
       },

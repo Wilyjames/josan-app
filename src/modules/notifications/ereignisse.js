@@ -194,6 +194,27 @@ export function veralteteSchichtNotifs(liste, ziel) {
     .filter(Boolean);
 }
 
+/** Test final 10.08 · n°52 — un Anschlag du Schwarzes Brett annonce sa
+ *  publication à chaque destinataire visé. L'id est déterministe par
+ *  (annonce × destinataire) : republier ou recharger REMPLACE au lieu
+ *  d'empiler, comme pour l'annulation de Schicht. */
+export function anschlagNotif(an, anschlag = {}) {
+  const titel = clean(anschlag.titel) || "Aushang";
+  // Le Mitarbeiter lit les Aushänge dans son onglet « Chat » ; la Disposition
+  // dans son écran « Mitteilungen ». Une cloche qui ouvre un écran inexistant
+  // ne vaut pas mieux que pas de cloche — le banc de la maison le vérifie.
+  const ziel = String(an).startsWith("ma:") ? { tab: "chat" } : { view: "msgs" };
+  return {
+    id: anschlag.id ? `anschlag:${anschlag.id}:${an}` : undefined,
+    an,
+    typ: "anschlag",
+    prioritaet: "wichtig",
+    titel: "Neuer Aushang am Schwarzen Brett",
+    text: `${titel}${anschlag.von ? " · " + anschlag.von : ""}`,
+    ziel,
+  };
+}
+
 /** A3 — payload « Material geplant » pour le SEUL profil Materialwirtschaft.
  *  ziel ouvre la vue matériel (view:'material'), déclencheur de son travail. */
 export function materialGeplantNotif(baustelle, ziel = {}) {

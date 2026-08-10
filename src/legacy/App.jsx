@@ -3401,7 +3401,17 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
 // ---------- MITTEILUNGEN (Dispo ↔ MA) ----------
 function MsgsView({data,msgs,setMsgs,toast,topics,drole}){
   const[editId,setEditId]=useState(null);const[editTxt,setEditTxt]=useState("");
-  const allowed=(topics&&topics.length)?topics:Object.keys(TOPICS);
+  // Test final 10.08 · S-127 — DÉFAUT n°51 : UNE LISTE VIDE VOULAIT DIRE
+  // « TOUT ». `ROLE_TOPICS.statistiker` vaut `[]` — le cahier dit qu'il ne
+  // reçoit AUCUN sujet de Mitarbeiter. Le repli lisait cette liste vide comme
+  // « pas de restriction » et lui ouvrait les six sujets : mesuré à l'écran, le
+  // Statistiker lisait le fil privé de FINALTEST-MA-01, arrêt maladie compris.
+  //
+  // `undefined` (rôle inconnu du catalogue) et `[]` (rôle qui n'a droit à rien)
+  // ne sont PAS la même chose. Seul le premier mérite un repli — et il l'a
+  // déjà, à l'endroit qui construit `topics` (`ROLE_TOPICS[drole] || tous`).
+  const allowed=Array.isArray(topics)?topics:Object.keys(TOPICS);
+  const ohneThemen=allowed.length===0;
   const vis=(m)=>allowed.includes(msgTopic(m));
   const mas=data.stammdaten.mitarbeiter;
   const[sel,setSel]=useState(mas[0]?.id||"");
@@ -3459,7 +3469,17 @@ function MsgsView({data,msgs,setMsgs,toast,topics,drole}){
     {/* P6 : Schwarzes Brett refondé (Anschläge ciblés + Lesebestätigung).
         La direction (allTopics = Master/GF/Teamleiter) veröffentlicht & löscht. */}
     <SchwarzesBrett leser={{istDispo:true,drole,id:"drole:"+drole,name:DROLE_LABEL[drole]||"Disposition"}}
-      darfVerwalten={allTopics} gesamtMitarbeiter={data.stammdaten.mitarbeiter.length} toast={toast}/>
+      darfVerwalten={allTopics} gesamtMitarbeiter={data.stammdaten.mitarbeiter.length} toast={toast}
+      empfaengerQuellen={{mitarbeiter:data.stammdaten.mitarbeiter,
+        droles:["master",...DROLE_ORDER],istSakra:(m)=>isSakraFn(m&&m.funktion)}}/>
+    {/* n°51 : un profil sans aucun sujet ne reçoit pas une liste vide en
+        silence — on lui DIT pourquoi. Le Schwarzes Brett au-dessus et le
+        Showroom restent ses canaux ; les fils des Mitarbeiter ne le sont pas. */}
+    {ohneThemen
+      ? <div className="sec"><div className="sec-b"><div className="hint">
+          {tt("Für dieses Profil sind keine Mitarbeiter-Themen freigegeben — die Mitteilungen der Mitarbeiter laufen über die zuständigen Profile. Aushänge am Schwarzen Brett und der Showroom stehen dir offen.")}
+        </div></div></div>
+      : <>
     <div className={"msgs-layout m-"+mobV}>
     <div className="msgs-list">
       <input className="inp msearch" placeholder={tt("🔎 Mitarbeiter suchen …")} value={q} onChange={e=>setQ(e.target.value)}/>
@@ -3516,6 +3536,7 @@ function MsgsView({data,msgs,setMsgs,toast,topics,drole}){
       <div className="chat-note">✎ {tt("Eigene Nachrichten kannst du 30 Minuten lang bearbeiten oder löschen.")}</div>
     </div>
     </div>
+    </>}
   </div>);
 }
 

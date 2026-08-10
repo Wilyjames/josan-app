@@ -25,8 +25,11 @@ function revDatum(iso) {
   return d && m ? `${d}.${m}.${y}` : iso;
 }
 
-export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesamtMitarbeiter = 0, toast }) {
-  const an = useAnschlaege(leser, { verwalten: darfVerwalten });
+export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesamtMitarbeiter = 0, toast,
+  empfaengerQuellen = null }) {
+  // n°52 : l'écran qui publie fournit QUI existe (Mitarbeiter, profils de
+  // bureau) — la règle du « qui est visé » reste, elle, dans la logique pure.
+  const an = useAnschlaege(leser, { verwalten: darfVerwalten, empfaengerQuellen });
   const [titel, setTitel] = useState("");
   const [text, setText] = useState("");
   const [zielgruppe, setZielgruppe] = useState("alle");

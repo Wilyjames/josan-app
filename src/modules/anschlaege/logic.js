@@ -41,6 +41,52 @@ export function sichtbarFuer(anschlag, tokens = []) {
   return liste.some((t) => tokens.includes(t));
 }
 
+// ------------------------------------------------------------
+//  Test final 10.08 · DÉFAUT n°52 — UN AVIS QUI EXIGE UN ACCUSÉ SANS
+//  PRÉVENIR PERSONNE.
+//
+//  Mesuré à l'écran : un Anschlag publié vers « Disposition (alle Profile) »
+//  n'émettait AUCUNE notification. Le module n'a jamais touché la cloche —
+//  aucune ligne, nulle part. Le destinataire ne le découvrait qu'en ouvrant
+//  par hasard l'écran des Mitteilungen.
+//
+//  Or l'annonce est ADRESSÉE (elle a une Zielgruppe) et elle RÉCLAME une
+//  preuve de lecture (Lesebestätigung). Demander à quelqu'un de confirmer
+//  qu'il a lu une chose dont on ne l'a jamais averti, c'est la même faute que
+//  le n°31 : un fait écrit sans destinataire.
+//
+//  Cette fonction dit QUI doit être prévenu — en logique pure, pour que la
+//  règle vive à un seul endroit.
+// ------------------------------------------------------------
+/** Adresses de cloche visées par un Anschlag : `ma:<id>` et `dispo:<drole>`.
+ *
+ *  `mitarbeiter` : [{ id, name, funktion }]  ·  `droles` : ["master", …]
+ *  `istSakra(m)` : reconnaît un Sakra (sa fonction), pour la Zielgruppe dédiée.
+ */
+export function anschlagEmpfaenger(anschlag, { mitarbeiter = [], droles = [], istSakra = () => false } = {}) {
+  const z = (anschlag && anschlag.zielgruppe) || ZIELGRUPPE_ALLE;
+  const liste = Array.isArray(z) ? z : [z];
+  const alle = liste.includes(ZIELGRUPPE_ALLE);
+  const out = new Set();
+
+  const willMa = alle || liste.includes("mitarbeiter");
+  const willSakra = liste.includes("sakra");
+  if (willMa || willSakra) {
+    for (const m of mitarbeiter || []) {
+      if (!m || !m.id) continue;
+      if (willMa || istSakra(m)) out.add("ma:" + m.id);
+    }
+  }
+
+  // « dispo » vise tous les profils de bureau ; un rôle nommé ne vise que lui.
+  const willDispo = alle || liste.includes("dispo");
+  for (const d of droles || []) {
+    if (!d) continue;
+    if (willDispo || liste.includes(d)) out.add("dispo:" + d);
+  }
+  return [...out];
+}
+
 /** Encore valide ? (pas de date de fin, ou date de fin ≥ aujourd'hui.) */
 export function istGueltig(anschlag, now = new Date()) {
   const bis = anschlag && anschlag.gueltigBis;
