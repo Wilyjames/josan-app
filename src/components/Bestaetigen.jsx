@@ -16,17 +16,25 @@
 //  donc l'objet, liste ce qui disparaît, et met le bouton dangereux à droite —
 //  jamais sous le pouce par défaut.
 // ============================================================
-import { useEffect, useRef } from "react";
+//  Ajout 10.08 (observation de clôture du test final) : `wort`.
+//  Certaines de ces confirmations gardent des actes IRRÉVERSIBLES et massifs —
+//  écrire à tous les Mitarbeiter, effacer toutes les semaines importées. Là,
+//  un bouton ne suffit pas : sur un téléphone il se touche par réflexe. Le mot
+//  à saisir rend le geste volontaire, et il est le SEUL à débloquer le bouton.
+import { useEffect, useRef, useState } from "react";
 import { tt } from "../i18n.js";
 import { C } from "../styles.js";
+import { wortStimmt } from "../lib/frage.js";
 
 export default function Bestaetigen({
   titel, text, details = null,
   okLabel = null, abbrechenLabel = null,
-  gefahr = true,
+  gefahr = true, wort = null,
   onOk, onAbbrechen,
 }) {
   const okRef = useRef();
+  const [eingabe, setEingabe] = useState("");
+  const frei = wortStimmt(wort, eingabe);
 
   // Échap = annuler. Le focus part sur ANNULER, jamais sur le bouton rouge :
   // une pression sur Entrée par réflexe ne doit rien détruire.
@@ -52,13 +60,27 @@ export default function Bestaetigen({
           {details && (
             <div className="hint" style={{ marginTop: 10, whiteSpace: "pre-line" }}>{details}</div>
           )}
+          {wort && (
+            <div style={{ marginTop: 12 }}>
+              <div className="hint" style={{ marginBottom: 6 }}>
+                {tt("Zum Bestätigen dieses Wort eingeben:")} <b>{wort}</b>
+              </div>
+              <input
+                className="inp" autoComplete="off" autoCapitalize="characters" spellCheck="false"
+                aria-label={tt("Zum Bestätigen dieses Wort eingeben:") + " " + wort}
+                value={eingabe} onChange={(e) => setEingabe(e.target.value)}
+                placeholder={wort} style={{ width: "100%" }} />
+            </div>
+          )}
         </div>
         <div className="m-actions">
           {/* Annuler d'abord : c'est le choix sans conséquence. */}
           <button ref={okRef} className="btn-ghost" onClick={onAbbrechen}>
             {abbrechenLabel || tt("Abbrechen")}</button>
           <button className="btn-prim" style={gefahr ? { background: C.red } : undefined}
-            onClick={onOk}>{okLabel || tt("OK, löschen")}</button>
+            disabled={!frei} aria-disabled={!frei}
+            title={frei ? undefined : tt("Zum Bestätigen dieses Wort eingeben:") + " " + wort}
+            onClick={() => frei && onOk && onOk()}>{okLabel || tt("OK, löschen")}</button>
         </div>
       </div>
     </div>

@@ -22,6 +22,8 @@ import { distanceKm, naehe } from "../lib/geo.js";
 import { demoData } from "../lib/demoData.js";
 import { verwaltungRepository } from "../modules/verwaltung/repository.js";
 import Bestaetigen from "../components/Bestaetigen.jsx";
+import FrageHost from "../components/FrageHost.jsx";
+import { frage } from "../lib/frage.js";
 import OfflineLeiste from "../components/OfflineLeiste.jsx";
 import { expiredCerts, arbzgMap, kandidatenBefund } from "../lib/planungsAssistent.js";
 import GlobalSearch from "../components/GlobalSearch.jsx";
@@ -775,7 +777,13 @@ export default function App({account,onSignOut}={}){
     const buf=await mod.downloadSharePointExcel(url);
     loadFile(new Blob([buf]));
   }catch(e){toast("SharePoint-Fehler: "+(e&&e.message||e),"err");}};
-  const clearWeeks=async()=>{if(!confirm("Alle importierten Wochen und ALLE damit verbundenen Baustellen-Daten wirklich entfernen? Material/QR, Rückgaben, Prüfungen, Verpflegung/Kosten, Dateien und Benachrichtigungen werden ebenfalls gelöscht. Mitarbeiter, Löhne und Einstellungen bleiben erhalten."))return;
+  const clearWeeks=async()=>{
+    // Acte massif ET irréversible : le mot à saisir rend le geste volontaire.
+    if(!await frage({titel:tt("Gesamte Einsatzplanung entfernen?"),
+      text:tt("Alle importierten Wochen und ALLE damit verbundenen Baustellen-Daten werden entfernt."),
+      details:tt("Material/QR, Rückgaben, Prüfungen, Verpflegung/Kosten, Dateien und Benachrichtigungen werden ebenfalls gelöscht.")
+        +"\n"+tt("Mitarbeiter, Löhne und Einstellungen bleiben erhalten."),
+      wort:tt("LÖSCHEN"),okLabel:tt("OK, löschen")}))return;
     const plan=baustellenLoeschplan(data.weeks,{alles:true});
     try{
       await baustelleSidecarsLoeschen(plan,{wer:account?.email||"Administration",grund:"Gesamte Einsatzplanung entfernt"});
@@ -866,6 +874,10 @@ export default function App({account,onSignOut}={}){
     {/* P8 : le bandeau hors ligne, au-dessus de tout — une file d'attente
         invisible est presque aussi mauvaise qu'une perte. */}
     <OfflineLeiste/>
+    {/* 10.08 : la boîte de la maison, montée UNE fois pour toute l'app.
+        Elle remplace les fenêtres système — invisibles en WebView native,
+        incapables de dire ce qu'on perd, et validées d'un geste distrait. */}
+    <FrageHost/>
     {demoOn&&<div className="demo-bar no-print">
       <span className="demo-badge">{tt("🎭 Demo")}</span>
       <DemoRolePicker
@@ -1995,7 +2007,10 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     // exclu, dans toute l'application — la cascade complète, toujours.
     const plan=baustellenLoeschplan(data.weeks,{weekTag:week.tag,bi,baustelle:originalTitel});
     const details=`${titel}\n\n${plan.refs.length} ${tt("Baustellenkasten")} · Material/QR · Rückgaben · LN · Dateien · Zuordnungen · Benachrichtigungen\n\n${tt("Diese Löschung betrifft die ganze Anwendung und kann nur über ein Backup wiederhergestellt werden.")}`;
-    if(!confirm(`${tt("Baustelle wirklich vollständig löschen?")}\n\n${details}`))return;
+    // Cascade sur toute l'application, réparable seulement par un backup.
+    if(!await frage({titel:tt("Baustelle wirklich vollständig löschen?"),text:titel,
+      details:`${plan.refs.length} ${tt("Baustellenkasten")} · Material/QR · Rückgaben · LN · Dateien · Zuordnungen · Benachrichtigungen\n\n${tt("Diese Löschung betrifft die ganze Anwendung und kann nur über ein Backup wiederhergestellt werden.")}`,
+      wort:tt("LÖSCHEN"),okLabel:tt("OK, löschen")}))return;
     const maNamen=new Set();
     plan.refs.forEach((r)=>{const w=data.weeks.find(x=>x.tag===r.weekTag);const b=w&&w.blocks[r.bi];
       (b&&b.pers||[]).forEach(p=>(p.perDay||[]).forEach(pd=>{const n=clean(pd.gemeldet)||clean(pd.abgerechnet);if(n)maNamen.add(n);}));});
@@ -2022,7 +2037,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     for(let d=0;d<7;d++)if(b.titles[d]||b.days[d].uhrzeit||b.days[d].kunde||b.days[d].anr)b.titles[d]=val;
     if(!b.titles.some(Boolean))b.titles[0]=val;});};
   const setAddr=(bi,v)=>mut(w=>{w.blocks[bi].addr=v;});
-  const toggleDay=(bi,d)=>{
+  const toggleDay=async(bi,d)=>{
     const b0=week.blocks[bi];const D0=b0&&b0.days[d];if(!b0)return;
     const aktiv=!!(D0.uhrzeit||D0.kunde||D0.anr);
     if(aktiv&&!nurLesen){
@@ -2030,7 +2045,9 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       // garde-fou + notif « Aus Schicht entfernt » aux confirmés (audit 23.07).
       const betroffen=b0.pers.map((p,pi)=>({pi,nm:clean(p.perDay[d]&&p.perDay[d].gemeldet)})).filter(x=>x.nm);
       if(betroffen.length){
-        if(!confirm(`${tt("Tag deaktivieren?")} ${betroffen.length} ${tt("eingeplante Person(en) werden von diesem Tag entfernt.")}`))return;
+        if(!await frage({titel:tt("Tag deaktivieren?"),
+          text:`${betroffen.length} ${tt("eingeplante Person(en) werden von diesem Tag entfernt.")}`,
+          details:betroffen.map(x=>x.nm).join(", ")}))return;
         betroffen.forEach(x=>meldeEntfernt(bi,x.pi,d,x.nm));}}
     if(!aktiv&&!nurLesen){
       // Réactivation avec 07:00-15:00 par défaut → les anciens confirmés du jour
@@ -3113,9 +3130,12 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
     const ta=document.createElement("textarea");ta.value=msg;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();}
     toast(tt("Kopiert"));};
   const allText=planNachrichtenAlle(week,eins,wi,hinweise,data.stammdaten);
-  const sendAll=()=>{
+  const sendAll=async()=>{
     if(!names.length)return;
-    if(!confirm(`Einsatzplan jetzt als App-Mitteilung an ${names.length} eingeplante Mitarbeiter senden?`))return;
+    // Un envoi ne se reprend pas : la boîte NOMME les destinataires.
+    if(!await frage({titel:tt("Einsatzplan an alle Eingeplanten senden?"),gefahr:false,
+      text:`${names.length} ${tt("eingeplante Mitarbeiter erhalten eine App-Mitteilung.")}`,
+      details:names.join(", "),okLabel:tt("Senden")}))return;
     const now=new Date().toISOString();const add=[];
     names.forEach(n=>{const m=maByName(data.stammdaten,n);if(!m)return;
       add.push({id:uid(),maId:m.id,name:n,from:"dispo",topic:"allgemein",
@@ -3123,8 +3143,10 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
     setMsgs([...(msgs||[]),...add]);
     toast(`Plan an ${add.length} Mitarbeiter gesendet (In-App-Mitteilung)`);};
   const unbest=names.filter(n=>!conf[`${week.tag}_${n}`]);
-  const nachfass=()=>{if(!unbest.length)return;
-    if(!confirm(`${unbest.length} Unbestätigte per In-App-Mitteilung erinnern?`))return;
+  const nachfass=async()=>{if(!unbest.length)return;
+    if(!await frage({titel:tt("Unbestätigte erinnern?"),gefahr:false,
+      text:`${unbest.length} ${tt("Mitarbeiter erhalten eine Erinnerung per App-Mitteilung.")}`,
+      details:unbest.join(", "),okLabel:tt("Erinnern")}))return;
     const now=new Date().toISOString();const add=[];
     unbest.forEach(n=>{const m=maByName(data.stammdaten,n);if(!m)return;
       add.push({id:uid(),maId:m.id,name:n,from:"dispo",topic:"allgemein",
@@ -3399,9 +3421,14 @@ function MsgsView({data,msgs,setMsgs,toast,topics,drole}){
     const ma=mas.find(m=>m.id===sel);
     setMsgs([...msgs,{id:uid(),maId:sel,name:ma?.name||"",from:"dispo",von:DROLE_LABEL[drole]||"Disposition",topic,text:t,ts:new Date().toISOString(),rd:true,rm:false}]);
     setTxt("");};
-  const broadcast=()=>{const t=clean(txt);
+  const broadcast=async()=>{const t=clean(txt);
     if(!t)return toast(tt("Erst unten den Text eingeben — er geht an ALLE Mitarbeiter"),"warn");
-    if(!confirm(`Diese Mitteilung (${TOPICS[topic]}) an ALLE ${mas.length} Mitarbeiter senden?`))return;
+    // Écrire à TOUTE la maison ne se reprend pas : la boîte relit le message
+    // et exige le mot. C'est l'acte que le journal a nommé en premier.
+    if(!await frage({titel:tt("An ALLE Mitarbeiter senden?"),
+      text:`${mas.length} ${tt("Mitarbeiter erhalten diese Mitteilung")} (${tt(TOPICS[topic])}).`,
+      details:`„${t}"\n\n${tt("Eine gesendete Mitteilung kann nicht zurückgenommen werden.")}`,
+      wort:tt("SENDEN"),okLabel:tt("Senden")}))return;
     const now=new Date().toISOString();
     setMsgs([...msgs,...mas.map(m=>({id:uid(),maId:m.id,name:m.name,from:"dispo",von:DROLE_LABEL[drole]||"Disposition",topic,text:t,ts:now,rd:true,rm:false}))]);
     setTxt("");toast(`Broadcast an ${mas.length} Mitarbeiter gesendet`);};
@@ -3462,7 +3489,7 @@ function MsgsView({data,msgs,setMsgs,toast,topics,drole}){
             :<div className="bub-t">{m.text}{m.edit&&<i className="fns" style={{fontSize:"var(--fs-3xs)"}}> ({tt("bearbeitet")})</i>}</div>}
           <div className="bub-m"><i className="topic-chip" style={{background:TOPIC_C[msgTopic(m)]}}>{TOPICS[msgTopic(m)]}</i>{new Date(m.ts).toLocaleTimeString(activeLocale(),{hour:"2-digit",minute:"2-digit"})}
             {frisch&&editId!==m.id&&<span className="msg-editbar"><button className="linkbtn" style={{marginLeft:8,fontSize:"var(--fs-xxs)"}} onClick={()=>{setEditId(m.id);setEditTxt(m.text);}}>✎ {tt("bearbeiten")}</button>
-              <button className="linkbtn del" style={{fontSize:"var(--fs-xxs)"}} onClick={()=>{if(confirm(tt("Diese Nachricht löschen?")))setMsgs(msgs.filter(x=>x.id!==m.id));}}>🗑 {tt("löschen")}</button></span>}</div>
+              <button className="linkbtn del" style={{fontSize:"var(--fs-xxs)"}} onClick={async()=>{if(await frage({titel:tt("Diese Nachricht löschen?"),text:String(m.text||"").slice(0,140)}))setMsgs(msgs.filter(x=>x.id!==m.id));}}>🗑 {tt("löschen")}</button></span>}</div>
           </div></React.Fragment>);}):<Empty>{tt("Noch keine Nachrichten — schreib die erste.")}</Empty>}
         <div ref={endRef}/>
       </div>
@@ -3510,7 +3537,8 @@ function LohnView({data,lohn,setLohn,toast}){
   const down=async(l)=>{const f=await getFile(l.fileId);
     if(!f)return toast(tt("Datei nicht gefunden"),"err");
     downloadDataUrl(f.name||`Lohn_${l.monat}.pdf`,f.data);};
-  const del=async(l)=>{if(!confirm("Diese Lohnabrechnung löschen?"))return;
+  const del=async(l)=>{if(!await frage({titel:tt("Diese Lohnabrechnung löschen?"),
+    text:[l&&l.name,l&&l.monat].filter(Boolean).join(" · ")||undefined}))return;
     setLohn(lohn.filter(x=>x.id!==l.id));await sSet("file:"+l.fileId,null);};
   const grouped={};lohn.forEach(l=>{(grouped[l.name]=grouped[l.name]||[]).push(l);});
   // Bloc 11 (mission 48) : recherche globale par Mitarbeiter — aussi ici.
@@ -3729,9 +3757,12 @@ function LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,d
     const f=await getFile(r.rec.fileId);
     if(!f)return toast(tt("Datei nicht gefunden (evtl. freigegeben)"),"err");
     downloadDataUrl(lnName(r.title,r.dd,f.name),f.data);};
-  const anmahnen=()=>{const off=rows.filter(r=>!r.rec||r.rec.st==="abgelehnt");
+  const anmahnen=async()=>{const off=rows.filter(r=>!r.rec||r.rec.st==="abgelehnt");
     if(!off.length)return toast(tt("Nichts anzumahnen"),"warn");
-    if(!confirm(`${off.length} fehlende LN anmahnen (In-App an Sakra bzw. Team)?`))return;
+    if(!await frage({titel:tt("Fehlende LN anmahnen?"),gefahr:false,
+      text:`${off.length} ${tt("Erinnerung(en) gehen per App-Mitteilung an Sakra bzw. Team.")}`,
+      details:[...new Set(off.map(r=>r.title).filter(Boolean))].join(", ")||undefined,
+      okLabel:tt("Anmahnen")}))return;
     const now=new Date().toISOString();const add=[];
     off.forEach(r=>{const ziele=r.sak?[r.sak]:[...new Set(r.team.map(e=>e.name))];
       ziele.forEach(n=>{const m=maByName(data.stammdaten,n);if(!m)return;
@@ -3841,19 +3872,26 @@ function SpeicherView({lnState,setLnState,antraege,setAntraege,lohn,setLohn,qual
   const fmtB=(b)=>b>1048576?(b/1048576).toFixed(1)+" MB":Math.round(b/1024)+" KB";
   const freigebenWoche=async(tag)=>{const list=wochenLN[tag]||[];
     const off=list.filter(x=>x.rec.st!=="geprueft");
-    if(off.length&&!confirm(`${off.length} LN dieser Woche sind NICHT geprüft — trotzdem freigeben?`))return;
-    if(!confirm(`${list.length} LN-Datei(en) der Woche ${tag} endgültig löschen? (Status & Namen bleiben erhalten)`))return;
+    if(off.length&&!await frage({titel:tt("Nicht geprüfte LN freigeben?"),
+      text:`${off.length} ${tt("LN dieser Woche sind NICHT geprüft.")}`,
+      okLabel:tt("Trotzdem freigeben")}))return;
+    // Les fichiers partent pour de bon : mot exigé.
+    if(!await frage({titel:tt("LN-Dateien endgültig löschen?"),
+      text:`${list.length} ${tt("Datei(en) der Woche")} ${tag}`,
+      details:tt("Status & Namen bleiben erhalten."),wort:tt("LÖSCHEN")}))return;
     const ns={...lnState};
     for(const x of list){await sSet("file:"+x.rec.fileId,null);
       ns[x.k]={...x.rec,fileId:null,freigegeben:true,freiTs:new Date().toISOString()};}
     setLnState(ns);toast(`Woche ${tag}: Speicher freigegeben`);};
   const freigebenAU=async()=>{if(!auAlt.length)return;
-    if(!confirm(`${auAlt.length} AU-Datei(en) löschen? (Anträge & Entscheidungen bleiben)`))return;
+    if(!await frage({titel:tt("AU-Dateien löschen?"),text:`${auAlt.length} ${tt("Datei(en)")}`,
+      details:tt("Anträge & Entscheidungen bleiben."),wort:tt("LÖSCHEN")}))return;
     for(const a of auAlt)await sSet("file:"+a.fileId,null);
     setAntraege(antraege.map(a=>a.fileId?{...a,fileId:null,freigegeben:true}:a));
     toast(tt("AU-Dateien freigegeben"));};
   const freigebenLohn=async()=>{if(!lohnD.length)return;
-    if(!confirm(`${lohnD.length} Lohnabrechnungs-Datei(en) löschen? (Einträge bleiben sichtbar)`))return;
+    if(!await frage({titel:tt("Lohnabrechnungs-Dateien löschen?"),text:`${lohnD.length} ${tt("Datei(en)")}`,
+      details:tt("Einträge bleiben sichtbar."),wort:tt("LÖSCHEN")}))return;
     for(const l of lohnD)await sSet("file:"+l.fileId,null);
     setLohn(lohn.map(l=>l.fileId?{...l,fileId:null,freigegeben:true}:l));
     toast(tt("Lohn-Dateien freigegeben"));};
@@ -3861,13 +3899,15 @@ function SpeicherView({lnState,setLnState,antraege,setAntraege,lohn,setLohn,qual
   const freigebenAlle=async()=>{const lnAll=Object.values(wochenLN).flat();
     const n=lnAll.length+(vollzugriff?auAlt.length+lohnD.length:0);
     if(!n)return toast(tt("Keine Dateien zum Löschen"),"warn");
-    if(!confirm(`ALLE ${n} empfangenen Upload-Dateien löschen? (Status, Namen & Nachweise bleiben erhalten)`))return;
+    if(!await frage({titel:tt("ALLE empfangenen Upload-Dateien löschen?"),text:`${n} ${tt("Datei(en)")}`,
+      details:tt("Status, Namen & Nachweise bleiben erhalten."),wort:tt("LÖSCHEN")}))return;
     const ns={...lnState};for(const x of lnAll){await sSet("file:"+x.rec.fileId,null);ns[x.k]={...x.rec,fileId:null,freigegeben:true,freiTs:new Date().toISOString()};}setLnState(ns);
     if(vollzugriff){for(const a of auAlt)await sSet("file:"+a.fileId,null);setAntraege(antraege.map(a=>a.fileId?{...a,fileId:null,freigegeben:true}:a));
       for(const l of lohnD)await sSet("file:"+l.fileId,null);setLohn(lohn.map(l=>l.fileId?{...l,fileId:null,freigegeben:true}:l));}
     setSizes(null);toast(tt("Alle Upload-Dateien gelöscht"));};
   // Vider le cache local + recharger (les données de la base restent intactes)
-  const clearCache=()=>{if(!confirm(tt("App-Cache leeren und neu laden? Deine Daten in der Datenbank bleiben erhalten.")))return;
+  const clearCache=async()=>{if(!await frage({titel:tt("App-Cache leeren und neu laden?"),gefahr:false,
+    text:tt("Deine Daten in der Datenbank bleiben erhalten."),okLabel:tt("Leeren & neu laden")}))return;
     try{Object.keys(localStorage).forEach(k=>{if(/^(app:|state:|plan:|file:|josan)/i.test(k))localStorage.removeItem(k);});}catch{}
     location.reload();};
   return(<div>
@@ -4220,7 +4260,7 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
   const[invForm,setInvForm]=useState(null); // null | {id?,name,kategorie,gruppe,einheit,bestand,mindest,preis,standort,notiz,lager,qrAnzahl}
   const[invLager,setInvLager]=useState("alle"); // filtre 2-Lager : alle | baustelle | buero
   const invSpeichern=async()=>{try{await mat.inventarSpeichern(invForm);toast("✓ "+tt("Artikel gespeichert"));setInvForm(null);}catch(e){toast(tt(e.message),"err");}};
-  const invLoeschen=async(id)=>{if(!confirm(tt("Artikel wirklich aus dem Inventar entfernen?")))return;await mat.inventarLoeschen(id);toast(tt("Artikel entfernt"));};
+  const invLoeschen=async(id)=>{if(!await frage({titel:tt("Artikel wirklich aus dem Inventar entfernen?")}))return;await mat.inventarLoeschen(id);toast(tt("Artikel entfernt"));};
   // Aperçu intégré (DateiVorschau) — les navigateurs bloquent la navigation
   // vers une data:-URL (onglet blanc) → jamais de window.open ici.
   const[matVorschau,setMatVorschau]=useState(null);
@@ -4460,7 +4500,7 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
                 dehors se reprend là où les mouvements se bookent. */}
             {v.neueLage==="verfuegbar"
               ?<button className="linkbtn no-print" title={tt("Diese Planposition entfernen — der Bedarf besteht nicht mehr")}
-                 onClick={()=>{if(!window.confirm(`${tt("Position entfernen?")}\n\n${v.name} · ${v.baustelle}`))return;
+                 onClick={async()=>{if(!await frage({titel:tt("Position entfernen?"),text:`${v.name} · ${v.baustelle}`}))return;
                    updateWeek(v.wi,w=>{w.blocks[v.bi].mat.splice(v.mi,1);});}}>
                  {tt("Position entfernen")}</button>
               :<button className="linkbtn no-print" title={tt("Rückgabe dort erfassen, wo die Bewegungen gebucht werden")}
@@ -4481,7 +4521,7 @@ function ZuschlagConfig({sd,setStammdaten}){
   const updTage=(i,wd)=>{const r=Z.regeln[i];const t=new Set(r.tage||[]);
     t.has(wd)?t.delete(wd):t.add(wd);upd(i,"tage",[...t].sort());};
   const add=()=>setStammdaten({...sd,zuschlaege:{...Z,regeln:[...Z.regeln,{id:uid(),name:"Neuer Zuschlag",proz:10,typ:"nacht",von:"22:00",bis:"06:00",tage:[],aktiv:false}]}});
-  const del=(i)=>{if(confirm("Zuschlag-Regel löschen?"))setStammdaten({...sd,zuschlaege:{...Z,regeln:Z.regeln.filter((_,x)=>x!==i)}});};
+  const del=async(i)=>{if(await frage({titel:tt("Zuschlag-Regel löschen?"),text:(Z.regeln[i]||{}).name||undefined}))setStammdaten({...sd,zuschlaege:{...Z,regeln:Z.regeln.filter((_,x)=>x!==i)}});};
   const[fTxt,setFTxt]=useState("");
   const addF=()=>{const d=clean(fTxt);if(!/^\d{4}-\d{2}-\d{2}$/.test(d))return;
     if(!(Z.feiertage||[]).includes(d))setStammdaten({...sd,zuschlaege:{...Z,feiertage:[...(Z.feiertage||[]),d].sort()}});
@@ -5186,7 +5226,9 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
       sub={`Nur eine Hilfe, keine Ansicht: Diese Datenbank zeigt nichts von selbst an. Sie antwortet ausschließlich, wenn an einer Baustelle eine gültige Rechnungs-Nr. steht — dann liefert sie automatisch die Beträge (Eingegangenes Brutto × Netto ÷ Brutto). Immer die aktuelle Version hochladen — sie ersetzt die alte.${rechnreg&&rechnreg.stand?` · Stand: ${new Date(rechnreg.stand).toLocaleString(activeLocale())} · ${(rechnreg.rows||[]).length} Zeilen geladen`:" · Noch keine Datenbank geladen."}`}>
       <label className="btn-dark filebtn" style={{maxWidth:360}}>{I.excel}<span>{tt("Rechnungsausgang (.xlsx) wählen")}</span>
         <input type="file" accept=".xlsx" style={{display:"none"}} onChange={upReg}/></label>
-      {((rechnreg&&rechnreg.rows&&rechnreg.rows.length)||(rechnreg&&rechnreg.stand))&&<button className="btn-ghost" style={{marginLeft:10,color:C.red}} onClick={()=>{if(confirm("Rechnungsausgang-Datenbank entfernen? Die Beträge werden dann nicht mehr automatisch geliefert."))setRechnreg({stand:"",rows:[]});}}>{tt("🗑 Entfernen")}</button>}
+      {((rechnreg&&rechnreg.rows&&rechnreg.rows.length)||(rechnreg&&rechnreg.stand))&&<button className="btn-ghost" style={{marginLeft:10,color:C.red}} onClick={async()=>{if(await frage({titel:tt("Rechnungsausgang-Datenbank entfernen?"),
+        text:tt("Die Beträge werden dann nicht mehr automatisch geliefert."),
+        details:`${(rechnreg&&rechnreg.rows&&rechnreg.rows.length)||0} ${tt("Zeile(n)")}`,wort:tt("LÖSCHEN")}))setRechnreg({stand:"",rows:[]});}}>{tt("🗑 Entfernen")}</button>}
     </Sec>
     <Sec n="Σ" t="KOSTENMODELL — PAUSCHALEN JE FUNKTION"
       sub="Ausbildung, PSA/Kleidung, Verpflegung, Fahrzeug (Leasing/Versicherung/Steuer), … als Pauschale. Umlage automatisch auf die Einsätze. Reale Ausgaben derselben Kategorie zählen NICHT doppelt — sie laufen in den Deckungs-Vergleich unten.">
@@ -5340,7 +5382,8 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
       setNrEmail("");await loadKonten();}catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
   const toggleActive=async(p)=>{setBusyK(p.id);try{await callAdmin({action:"setActive",userId:p.id,aktiv:p.aktiv===false});await loadKonten();}catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
   const deleteAcc=async(p)=>{if(!p||!p.id||mine(p))return;
-    if(!confirm(tt("Diesen Zugang endgültig löschen? Die Person kann sich danach nicht mehr anmelden.")))return;
+    if(!await frage({titel:tt("Diesen Zugang endgültig löschen?"),text:p&&p.email,
+      details:tt("Die Person kann sich danach nicht mehr anmelden."),wort:tt("LÖSCHEN")}))return;
     setBusyK(p.id);try{await callAdmin({action:"delete",userId:p.id});toast&&toast(tt("Zugang gelöscht"));await loadKonten();}catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
   const resetPw=async(acc)=>{if(!acc||!acc.id){toast&&toast("Noch kein Konto — zuerst einladen.","warn");return;}
     const temp="J"+Math.random().toString(36).slice(2,8)+Math.floor(10+Math.random()*89);
@@ -5478,10 +5521,13 @@ function ShowroomView({account,drole,toast,dispoProfiles,dispoMsgs,setDispoMsgs,
   const addReply=(pid)=>{const t=replyTxt.trim();if(!t)return;
     setShowroom((showroom||[]).map(p=>p.id===pid?{...p,replies:[...(p.replies||[]),{id:uid(),from:account.email,fromName:meName,text:t,ts:new Date().toISOString()}]}:p));setReplyTxt("");setReplyOpen(null);};
   const togglePin=(pid)=>setShowroom((showroom||[]).map(p=>p.id===pid?{...p,pinned:!p.pinned}:p));
-  const delPost=(pid)=>{if(confirm(tt("Beitrag wirklich löschen?")))setShowroom((showroom||[]).filter(p=>p.id!==pid));};
+  const delPost=async(pid)=>{const p0=(showroom||[]).find(p=>p.id===pid);
+    if(await frage({titel:tt("Beitrag wirklich löschen?"),text:String((p0&&p0.text)||"").slice(0,140)||undefined}))setShowroom((showroom||[]).filter(p=>p.id!==pid));};
   const canManage=(p)=>isAdmin||emLow(p.from)===me;
-  const clearFeed=()=>{if(confirm(tt("Alle nicht angepinnten Beiträge im Team-Feed löschen? Angepinnte Mitteilungen bleiben erhalten.")))
-    setShowroom((showroom||[]).filter(p=>p.pinned));};
+  const clearFeed=async()=>{const weg=(showroom||[]).filter(p=>!p.pinned).length;
+    if(await frage({titel:tt("Team-Feed leeren?"),text:`${weg} ${tt("Beitrag/Beiträge werden gelöscht.")}`,
+      details:tt("Angepinnte Mitteilungen bleiben erhalten."),wort:tt("LÖSCHEN")}))
+      setShowroom((showroom||[]).filter(p=>p.pinned));};
   const feed=[...(showroom||[])].sort((a,b)=>String(b.ts).localeCompare(String(a.ts)));
   const pinned=feed.filter(p=>p.pinned);
   const hasUnpinned=feed.some(p=>!p.pinned);
@@ -5577,7 +5623,10 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
   const upd=(i,f,v)=>{const list=sd.mitarbeiter.slice();list[i]={...list[i],[f]:f==="tel"?normTel(v):v};
     setStammdaten({...sd,mitarbeiter:list});};
   const add=()=>setStammdaten({...sd,mitarbeiter:[...sd.mitarbeiter,{id:uid(),name:"Neuer Mitarbeiter",start:"",tel:"",email:""}]});
-  const del=(i)=>{if(confirm("Mitarbeiter entfernen?"))setStammdaten({...sd,mitarbeiter:sd.mitarbeiter.filter((_,x)=>x!==i)});};
+  const del=async(i)=>{const m=sd.mitarbeiter[i];
+    if(await frage({titel:tt("Mitarbeiter entfernen?"),text:m&&m.name,
+      details:tt("Der Eintrag verschwindet aus den Stammdaten."),wort:tt("LÖSCHEN")}))
+      setStammdaten({...sd,mitarbeiter:sd.mitarbeiter.filter((_,x)=>x!==i)});};
 
   // ---- Gestion des comptes (Master/Chefin) via l'Edge Function "admin-accounts" ----
   const isAdmin=drole==="master"||drole==="chefin";
@@ -5606,7 +5655,8 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
       alert(`Neues Passwort für ${acc.email}:\n\n   ${temp}\n\nBitte der Person mitteilen. Sie kann es danach im Profil unter „Passwort ändern" selbst ändern.`);}
     catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
   const deleteAcc=async(acc)=>{if(!acc||!acc.id)return;
-    if(!confirm(tt("Login-Zugang dieser Person löschen? Der Mitarbeiter bleibt in der Liste, kann sich aber nicht mehr anmelden.")))return;
+    if(!await frage({titel:tt("Login-Zugang dieser Person löschen?"),text:acc&&acc.email,
+      details:tt("Der Mitarbeiter bleibt in der Liste, kann sich aber nicht mehr anmelden."),wort:tt("LÖSCHEN")}))return;
     setBusyK(acc.email);try{await callAdmin({action:"delete",userId:acc.id});toast&&toast(tt("Zugang gelöscht"));await loadKonten();}catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
 
   return(<div>
@@ -5614,7 +5664,8 @@ function Stammdaten({data,setStammdaten,onExport,onImport,drole,hinweise,toast,q
       <div className="rowbtns">
         {demoOn
           ? <button className="btn-prim" onClick={()=>setDemoMode&&setDemoMode(false)}>🎭 {tt("Demo-Modus beenden")}</button>
-          : <button className="btn-ghost" onClick={()=>{if(confirm(tt("Demo-Modus starten? Die App zeigt Beispiel-Daten. Deine echten Daten bleiben unberührt.")))setDemoMode&&setDemoMode(true);}}>🎭 {tt("Demo-Modus starten")}</button>}
+          : <button className="btn-ghost" onClick={async()=>{if(await frage({titel:tt("Demo-Modus starten?"),gefahr:false,
+              text:tt("Die App zeigt Beispiel-Daten. Deine echten Daten bleiben unberührt."),okLabel:tt("Starten")}))setDemoMode&&setDemoMode(true);}}>🎭 {tt("Demo-Modus starten")}</button>}
       </div>
       {demoOn&&<div className="hint" style={{marginTop:8,color:C.prim,fontWeight:700}}>{tt("🎭 Demo-Modus ist aktiv.")}</div>}</Sec>}
     <Sec n="⇄" t="EXCEL · EXPORT / IMPORT · APP-WEITERGABE">
@@ -6506,7 +6557,7 @@ function MaChat({data,name,me,msgs,setMsgs,toast}){
             :<div className="bub-t">{m.text}{m.edit&&<i className="fns" style={{fontSize:"var(--fs-3xs)"}}> ({tt("bearbeitet")})</i>}</div>}
           <div className="bub-m">{m.from==="dispo"?tt("Disposition ·"):""}<i className="topic-chip" style={{background:TOPIC_C[msgTopic(m)]}}>{TOPICS[msgTopic(m)]}</i>{new Date(m.ts).toLocaleString(activeLocale(),{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}
             {frisch&&edD!==m.id&&<span className="msg-editbar"><button className="linkbtn" style={{marginLeft:8,fontSize:"var(--fs-xxs)"}} onClick={()=>{setEdD(m.id);setEdT(m.text);}}>✎</button>
-              <button className="linkbtn del" style={{fontSize:"var(--fs-xxs)"}} onClick={()=>{if(confirm(tt("Diese Nachricht löschen?")))setMsgs(msgs.filter(x=>x.id!==m.id));}}>🗑</button></span>}</div>
+              <button className="linkbtn del" style={{fontSize:"var(--fs-xxs)"}} onClick={async()=>{if(await frage({titel:tt("Diese Nachricht löschen?"),text:String(m.text||"").slice(0,140)}))setMsgs(msgs.filter(x=>x.id!==m.id));}}>🗑</button></span>}</div>
         </div>);}):<Empty>{tt("Noch keine Mitteilungen mit der Disposition.")}</Empty>}
         <div ref={endRef}/></div>
       <div className="chat-input big">

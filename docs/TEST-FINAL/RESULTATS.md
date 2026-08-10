@@ -3317,3 +3317,73 @@ Ce qui mérite quand même son attention : certaines de ces confirmations garden
 des actes **lourds et irréversibles** (envoyer un message à tous les
 Mitarbeiter, effacer toutes les semaines importées), et sur un téléphone une
 fenêtre système se valide d'un geste distrait.
+
+## DÉCISION DE WILFRID (10.08) — « oui corrige »
+
+Les **27 fenêtres système de `legacy/App.jsx` ont disparu.** Il n'en reste
+aucune : `grep -c "confirm(" src/legacy/App.jsx` ne trouve plus que le
+commentaire qui explique pourquoi elles sont parties.
+
+**Ce qui a été construit, et pourquoi ainsi.** La boîte de la maison existait
+depuis le 25.07 (`components/Bestaetigen.jsx`) et ne servait qu'à **un seul**
+endroit — supprimer un jour de Schicht. Le reste de l'app ne pouvait pas
+l'appeler : elle se rendait dans le JSX de son appelant.
+
+`lib/frage.js` renverse cela. `frage({…})` rend une **promesse**, et l'hôte
+(`components/FrageHost.jsx`), monté **une fois** à la racine, l'affiche. Les
+appelants remplacent mot pour mot :
+
+```js
+if (!confirm("…")) return;          →    if (!await frage({…})) return;
+```
+
+Trois choix méritent d'être dits, parce qu'ils viennent de ce qu'on a mesuré
+toute la journée :
+
+1. **Sans hôte monté, la question ATTEND.** Elle ne répond pas « oui » par
+   défaut. Un test qui n'attend pas la réponse n'en reçoit pas — jamais
+   d'action destructrice exécutée parce que personne n'écoutait.
+2. **Deux gestes coup sur coup donnent deux questions**, dans l'ordre. La
+   première ne disparaît pas sans réponse.
+3. **Fermer répond toujours quelque chose** (`false`). Une promesse jamais
+   résolue laisse l'appelant suspendu pour de bon — exactement le genre de
+   blocage silencieux que ce test a passé sa journée à débusquer ailleurs.
+
+**Le mot à saisir.** C'est la réponse au seul danger réel de la fenêtre
+système : sur un téléphone, elle se valide d'un geste distrait. Les actes
+**irréversibles ou massifs** exigent désormais qu'on TAPE le mot —
+`LÖSCHEN`, `SENDEN`, et leurs traductions :
+
+| Acte | Garde |
+|---|---|
+| Effacer toute la planification | mot `LÖSCHEN` |
+| Supprimer une Baustelle (cascade sur toute l'app) | mot `LÖSCHEN` |
+| Écrire à **TOUS** les Mitarbeiter | mot `SENDEN` + **le message est relu dans la boîte** |
+| Supprimer les fichiers LN / AU / paie / tous les uploads | mot `LÖSCHEN` |
+| Supprimer un accès, un login, un Mitarbeiter | mot `LÖSCHEN` |
+| Vider le fil d'équipe, la base des factures | mot `LÖSCHEN` |
+| Envoyer le plan, relancer, démo, vider le cache | pas de mot — **rien ne se perd**, et la boîte NOMME les destinataires |
+
+`wortStimmt` compare avec `toUpperCase()` et **non** `toLocaleUpperCase()` :
+ce dernier dépend de la langue de l'APPAREIL, si bien que la même saisie serait
+acceptée sur un téléphone et refusée sur un autre. Le i turc (`İ`/`ı`) est
+ramené à la main — le mot affiché est `SİL`, un clavier turc produit `sil`, un
+clavier allemand `SIL` : les trois désignent le même mot. L'accent allemand,
+lui, garde son sens — **`LOSCHEN` n'ouvre pas**.
+
+14 tests (`lib/__tests__/frage.test.js`), 12 clés × 5 langues, build propre,
+suite **5397/5397**, déployé (`DJf0CxUT`).
+
+**Ce qui n'est PAS encore mesuré à l'écran :** la session du navigateur était
+perdue au moment du déploiement, et l'extension Chrome ne répondait plus. La
+règle du verrou est tenue par les tests ; **le rendu de la boîte reste à voir
+en production** — c'est la première chose à faire à la prochaine ouverture de
+session. Ce dépôt n'a aucun banc de rendu (toute la suite est en logique pure),
+et je n'en ai pas installé un pour l'occasion : ce serait changer la façon de
+tester de la maison sans qu'on me l'ait demandé.
+
+**Reste hors de `App.jsx` :** une vingtaine de `confirm()` dans les modules
+(`DiagnoseView` en compte 12 à elle seule, dont la sortie d'usine et ses deux
+`window.prompt`). Le mécanisme est là, la conversion est mécanique — mais
+`DiagnoseView` garde les actes les plus lourds de l'app, et je préfère la
+traiter en la mesurant, pas à la chaîne.
