@@ -771,8 +771,11 @@ export default function App({account,onSignOut}={}){
   const importSharePoint=async()=>{try{
     const mod=await import("../sharepoint.js");
     if(!mod.sharepointConfigured()){toast("SharePoint noch nicht konfiguriert (Client-ID in .env fehlt).","warn");return;}
-    const url=window.prompt("SharePoint-Link zur Excel-Datei einfügen:","");
-    if(!url)return;
+    const a=await frage({titel:tt("SharePoint-Import"),gefahr:false,
+      eingabe:{label:"SharePoint-Link zur Excel-Datei einfügen",pflicht:true,
+        platzhalter:"https://…"},okLabel:tt("Laden")});
+    if(!a.ok)return;
+    const url=a.text;
     toast("SharePoint: Datei wird geladen …");
     const buf=await mod.downloadSharePointExcel(url);
     loadFile(new Blob([buf]));
@@ -2155,26 +2158,34 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   // window.prompt annulé empêchait le statut d'être enregistré, sans le
   // moindre message. Désormais : on écrit, PUIS on notifie ; chaque effet
   // de bord est isolé, un échec ne peut plus manger la saisie.
-  const setDay=(bi,d,f,v)=>{
+  const setDay=async(bi,d,f,v)=>{
     const D=week.blocks[bi]&&week.blocks[bi].days[d];
     const altStatus=clean(D&&D.status)||"geplant";
     const neuStatus=clean(v)||"geplant";
     const istStatus=f==="status";
     const wirdStorniert=istStatus&&!istStornoStatus(D&&D.status)&&istStornoStatus(v);
-    // Le motif se demande AVANT l'écriture (il appartient à la même décision),
-    // mais un prompt annulé n'annule PAS le changement de statut.
-    let grund=null;
-    // S-075 : « Problem » rejoint les statuts qui demandent leur motif. Une
-    // escalade sans cause n'est pas exploitable par celui qui la reçoit, et le
-    // motif voyage jusqu'au Verlauf ET jusqu'à la notification.
-    if(!nurLesen&&istStatus&&altStatus!==neuStatus&&(wirdStorniert||neuStatus==="Problem")){
-      try{grund=window.prompt(tt("Grund für diesen Status? (kommt in den Verlauf)"))||null;}
-      catch{grund=null;}
-    }
     // 1) LA SAISIE, toujours et d'abord.
     mut(w=>{w.blocks[bi].days[d][f]=v;});
     if(nurLesen)return;
-    // 2) Les effets de bord — chacun isolé.
+    // 2) LE MOTIF — demandé APRÈS l'écriture, et c'est délibéré. La boîte de la
+    // maison est asynchrone : la demander avant rendrait l'enregistrement du
+    // statut dépendant d'une réponse, et c'est exactement le bug du 06.08
+    // (« on n'arrive pas à changer le statut, ça bugue »). Le motif ne sert
+    // qu'au Verlauf et à la notification, qui viennent après — il peut donc
+    // attendre. Le statut, lui, est déjà posé.
+    let grund=null;
+    // S-075 : « Problem » rejoint les statuts qui demandent leur motif. Une
+    // escalade sans cause n'est pas exploitable par celui qui la reçoit.
+    if(istStatus&&altStatus!==neuStatus&&(wirdStorniert||neuStatus==="Problem")){
+      try{
+        const a=await frage({titel:tt("Grund für diesen Status?"),
+          text:`${(week.blocks[bi]&&(week.blocks[bi].titles[d]||week.blocks[bi].titles.find(Boolean)))||"—"} · ${statusLabel(neuStatus)||neuStatus}`,
+          details:tt("Der Grund kommt in den Verlauf und in die Benachrichtigung."),
+          gefahr:false,eingabe:{label:"Grund (optional)",mehrzeilig:true},okLabel:tt("Speichern")});
+        grund=(a&&a.ok&&a.text.trim())||null;
+      }catch{grund=null;}
+    }
+    // 3) Les effets de bord — chacun isolé.
     if(istStatus&&altStatus!==neuStatus){
       // Bloc 3 (mission 48) : CHAQUE changement de statut entre au Verlauf —
       // ancien statut, nouveau statut, personne responsable, date+heure, motif.
@@ -3747,8 +3758,18 @@ function LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,d
     updateWeek(wi,w=>{w.blocks[r.bi].days[r.d].ln="X";});
     lnNotify(r,true);
     toast(tt("LN geprüft — LN-Haken gesetzt"));};
-  const ablehnen=(r)=>{if(lnMustRead(r))return toast("Bitte zuerst den Nachweis öffnen","warn");const motiv=window.prompt("Grund der Ablehnung (geht an den Uploader):","unleserlich / unvollständig");
-    if(motiv==null)return;
+  const ablehnen=async(r)=>{if(lnMustRead(r))return toast("Bitte zuerst den Nachweis öffnen","warn");
+    // Le prompt proposait « unleserlich / unvollständig » PRÉ-REMPLI : valider
+    // sans lire accusait le déposant d'un défaut qu'on n'avait pas constaté.
+    // C'est la faute du n°27, en plus discret. Le champ part vide, et il est
+    // obligatoire — le motif part chez celui qui a déposé le Nachweis.
+    const a=await frage({titel:tt("Leistungsnachweis ablehnen?"),
+      text:`${r.baustelle||"—"}${r.datum?" · "+r.datum:""}`,
+      eingabe:{label:"Grund der Ablehnung (geht an den Uploader)",pflicht:true,mehrzeilig:true,
+        platzhalter:tt("z. B. unleserlich, unvollständig …")},
+      okLabel:tt("Ablehnen")});
+    if(!a.ok)return;
+    const motiv=a.text;
     setRec(r.bi,r.d,{...(r.rec||{}),st:"abgelehnt",motiv,pruefTs:new Date().toISOString()});
     updateWeek(wi,w=>{w.blocks[r.bi].days[r.d].ln="";});
     lnNotify(r,false,motiv);
@@ -5917,8 +5938,17 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
               // ici pour que le Mitarbeiter ne perde pas son geste.
               let grund=null;
               if(kind==="ablehnen"){
-                grund=(window.prompt(tt("Grund der Ablehnung (Pflicht) — die Einsatzleitung muss Ersatz finden"))||"").trim();
-                if(!grund){toast(tt("Ablehnungsgrund ist Pflicht — ohne Grund kann die Einsatzleitung keinen passenden Ersatz suchen"),"err");return false;}
+                // La boîte de la maison, pas la fenêtre du navigateur : sur un
+                // téléphone de chantier, le prompt système est illisible et se
+                // referme d'un geste. Ici le bouton reste FERMÉ tant que le
+                // motif manque — le refus ne peut plus se perdre en route.
+                const a=await frage({titel:tt("Schicht ablehnen?"),
+                  text:`${e.baustelle||"—"}${e.uhrzeit?" · "+e.uhrzeit:""}`,
+                  details:tt("Ohne Grund kann die Einsatzleitung keinen passenden Ersatz suchen."),
+                  eingabe:{label:"Grund der Ablehnung (Pflicht) — die Einsatzleitung muss Ersatz finden",pflicht:true,mehrzeilig:true},
+                  okLabel:tt("Ablehnen")});
+                if(!a.ok)return false;
+                grund=a.text.trim();
               }
               await bestaetigungRepository.antwort({tag:w.tag,name:e.name,monday:w.monday,
                 schichtKey:bstKey(e),status:kind==="ablehnen"?"abgelehnt":"bestaetigt",grund,
@@ -5993,8 +6023,12 @@ function MaUnterkunftPanel({me,name,toast}){
   const uh=maUnterkunftAm(ukQ.data||[],me?.id||name,heute)
     ||maUnterkunftAm(ukQ.data||[],name,heute);
   const problemMelden=async()=>{
-    const text=window.prompt(tt("Was ist das Problem? (Heizung, Schlüssel, Platz, Sauberkeit …)"));
-    if(text==null||!clean(text))return;
+    const a=await frage({titel:tt("Problem in der Unterkunft melden"),gefahr:false,
+      text:uh?uh.unterkunft.name:undefined,
+      eingabe:{label:"Was ist das Problem? (Heizung, Schlüssel, Platz, Sauberkeit …)",pflicht:true,mehrzeilig:true},
+      okLabel:tt("Melden")});
+    if(!a.ok)return;
+    const text=a.text;
     try{await unterkunftProblemMelden({unterkunftId:uh?uh.unterkunft.id:null,
       text:`${name}: ${text}`},name);
       toast&&toast("✓ "+tt("Gemeldet — Verwaltung und Einsatzleitung wurden informiert"));}
@@ -6037,9 +6071,15 @@ function MaFahrgemeinschaftPanel({me,name,toast}){
       &&(ich(f.fahrer)||(f.mitfahrer||[]).some(ich)))
     .sort((a,b)=>String(a.datum).localeCompare(String(b.datum)))
     .slice(0,4);
-  const melden=async(f,typ,frage)=>{
-    const text=window.prompt(frage);
-    if(text==null||!clean(text))return;
+  // Le paramètre s'appelait `frage` : il masquait la boîte de la maison dans
+  // toute cette portée. Renommé — deux choses différentes ne portent pas le
+  // même nom, surtout quand l'une est une question et l'autre son mécanisme.
+  const melden=async(f,typ,fragetext)=>{
+    const a=await frage({titel:tt("Problem melden"),gefahr:false,
+      text:`${f.baustelle||"—"} · ${f.datum||""}`,
+      eingabe:{label:fragetext,pflicht:true,mehrzeilig:true},okLabel:tt("Melden")});
+    if(!a.ok)return;
+    const text=a.text;
     try{
       await fgProblemRepository.melden({fgId:f.id,typ,
         text:`${name} (${f.baustelle} ${f.datum}): ${text}`},name);
@@ -6071,8 +6111,13 @@ function MaFahrgemeinschaftPanel({me,name,toast}){
           <button className="btn-ghost sm" onClick={()=>melden(f,"sonstiges",
             tt("Was ist das Problem? (Verspätung, Treffpunkt, Fahrzeug …)"))}>⚠ {tt("Problem melden")}</button>
           {!binFahrer&&<button className="btn-ghost sm" onClick={async()=>{
-            const text=window.prompt(tt("Warum kannst du nicht mitfahren? (Pflicht — die Planung organisiert neu)"));
-            if(text==null||!clean(text))return;
+            const a=await frage({titel:tt("Nicht mitfahren?"),
+              text:`${f.baustelle||"—"} · ${f.datum||""}`,
+              details:tt("Die Fahrgemeinschaft geht danach auf „Problem“ — die Schicht selbst bleibt bestehen."),
+              eingabe:{label:"Warum kannst du nicht mitfahren? (Pflicht — die Planung organisiert neu)",pflicht:true,mehrzeilig:true},
+              okLabel:tt("Absagen")});
+            if(!a.ok)return;
+            const text=a.text;
             try{
               await fgProblemRepository.melden({fgId:f.id,typ:"passagier_offen",
                 text:`${name} (${f.baustelle} ${f.datum}): ${text}`},name);
@@ -6099,15 +6144,22 @@ function MaFahrzeugPanel({me,toast,sichtbar,fzDeepId,onFzConsumed}){
   },[fzDeepId,fp.laedt,fp.fahrzeuge]);
   const meins=(fp.fahrzeuge||[]).find(f=>f.mitarbeiterId===me?.id)||null;
   const panneMelden=async(fz)=>{
-    const b=window.prompt(tt("Was ist kaputt / was ist passiert? (Pflicht — der Fuhrpark schätzt danach die Reparaturkosten)"));
-    if(b==null||!clean(b))return;
+    const a=await frage({titel:tt("Panne melden"),gefahr:false,
+      text:`${fz.kennzeichen||""}${fz.modell?" · "+fz.modell:""}`.trim()||undefined,
+      eingabe:{label:"Was ist kaputt / was ist passiert? (Pflicht — der Fuhrpark schätzt danach die Reparaturkosten)",pflicht:true,mehrzeilig:true},
+      okLabel:tt("Melden")});
+    if(!a.ok)return;
+    const b=a.text;
     try{await fp.panneMelden({fahrzeugId:fz.id,maId:me?.id,maName:me?.name,beschreibung:b});
       toast&&toast("✓ "+tt("Panne gemeldet — der Fuhrpark wurde benachrichtigt"));}
     catch(e){toast&&toast(tt(e.message),"err");}};
   // Wortlaut 23.07 (10) : le MA peut DEMANDER un véhicule au Fuhrpark.
   const fahrzeugAnfragen=async()=>{
-    const g=window.prompt(tt("Wofür brauchst du ein Fahrzeug? (Zeitraum, Baustelle, Grund — Pflicht)"));
-    if(g==null||!clean(g))return;
+    const a=await frage({titel:tt("Fahrzeug anfragen"),gefahr:false,
+      eingabe:{label:"Wofür brauchst du ein Fahrzeug? (Zeitraum, Baustelle, Grund — Pflicht)",pflicht:true,mehrzeilig:true},
+      okLabel:tt("Anfrage senden")});
+    if(!a.ok)return;
+    const g=a.text;
     try{await fp.fahrzeugAnfrageStellen({maId:me?.id,maName:me?.name,grund:g});
       toast&&toast("✓ "+tt("Fahrzeug-Anfrage gesendet — der Fuhrpark meldet sich"));}
     catch(e){toast&&toast(tt(e.message),"err");}};
@@ -6350,7 +6402,11 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
                 </div>);})()}
               <button className="btn-problem" onClick={()=>{setProb({baustelle:e.baustelle,tag:d,date:dd});setPtxt("");}}>{tt("⚠ Problem auf dieser Baustelle melden")}</button>
               <button className="btn-problem" style={{background:"#FCF2E7",borderColor:"#EFD8BD",color:C.amber}}
-                onClick={()=>{const g=window.prompt(tt("Warum kannst du nicht? (geht an die Einsatzleitung)"));if(!g)return;
+                onClick={async()=>{const a=await frage({titel:tt("Kann nicht — Einsatzleitung informieren"),
+                    text:`${e.baustelle} · ${tt(DAYS[d])}${dd?" "+dateLabel(dd):""}`,
+                    eingabe:{label:"Warum kannst du nicht? (geht an die Einsatzleitung)",pflicht:true,mehrzeilig:true},
+                    okLabel:tt("Absagen")});
+                  if(!a.ok)return;const g=a.text;
                   setMsgs([...msgs,{id:uid(),maId:me?.id,name,from:"ma",topic:"allgemein",
                     text:`✋ ABSAGE · ${e.baustelle} · ${tt(DAYS[d])}${dd?" "+dateLabel(dd):""}: ${g}`,ts:new Date().toISOString(),rd:false,rm:true}]);
                   toast(tt("Absage gemeldet — die Einsatzleitung plant um"));}}>{tt("✋ Kann nicht — Einsatzleitung informieren")}</button>

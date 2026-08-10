@@ -3464,9 +3464,58 @@ Il est rendu par la même boîte et le même hôte que ce qui précède, et la r
 « motif obligatoire = bouton fermé » est tenue par le code — mais je ne l'ai
 pas mesuré, et je ne l'écris donc pas comme vérifié.
 
-**Reste : 19 `window.prompt` dans `legacy/App.jsx`** — mon inventaire de la
-première passe ne comptait que les `confirm()`. Plusieurs sont **face au
-Mitarbeiter, sur son téléphone, et réclament un motif obligatoire** : refuser
-une Schicht, refuser un covoiturage, signaler un dégât, demander un véhicule.
-Ce sont exactement ceux du défaut n°19. C'est la prochaine passe, et c'est la
-plus utile des trois.
+## TROISIÈME PASSE (10.08) — LES PROMPTS DU TÉLÉPHONE
+
+**`window.prompt` a disparu de `legacy/App.jsx`.** Il n'en reste qu'une trace
+dans un commentaire d'archive. Sept étaient **face au Mitarbeiter, sur son
+téléphone** :
+
+| Geste du Mitarbeiter | Le motif y était |
+|---|---|
+| Refuser une Schicht | obligatoire — mais dans un prompt système |
+| Refuser un covoiturage | obligatoire |
+| Signaler un problème de logement | obligatoire |
+| Signaler un problème de covoiturage | obligatoire |
+| Signaler une panne | obligatoire |
+| Demander un véhicule | obligatoire |
+| « Kann nicht » sur une Schicht | libre |
+
+Chacun exigeait un texte dans une fenêtre système : illisible sur un écran de
+chantier, refermable d'un geste, et **rien ne garantissait qu'elle soit
+remplie** — le code rattrapait après coup, avec un toast. Maintenant le bouton
+reste fermé tant que le motif manque : le geste ne se perd plus.
+
+### Ce que la conversion a corrigé au passage
+
+**Le refus de Leistungsnachweis arrivait PRÉ-REMPLI.** Le prompt proposait
+`« unleserlich / unvollständig »` comme valeur par défaut : valider sans lire
+accusait le déposant d'un défaut que personne n'avait constaté. C'est la faute
+du n°27 — l'accusation par défaut — sous une autre forme. Le champ part vide,
+et il est obligatoire.
+
+**L'ordre a dû être inversé dans `setDay`, et c'est le point délicat.** Le
+correctif du 06.08 (« on n'arrive pas à changer le statut, ça bugue ») impose
+que **l'écriture passe d'abord** : à l'époque, un `prompt` annulé empêchait le
+statut d'être enregistré, sans le moindre message. La boîte de la maison étant
+asynchrone, la demander avant aurait recréé exactement ce bug. Le motif se
+demande donc **après** l'écriture — il ne sert qu'au Verlauf et à la
+notification, qui viennent après ; le statut, lui, est déjà posé.
+
+**Un nom masquait la boîte.** Le paramètre `frage` de la fonction `melden`
+(signalement de covoiturage) cachait `frage` importée dans toute sa portée.
+Renommé : deux choses différentes ne portent pas le même nom, surtout quand
+l'une est une question et l'autre son mécanisme.
+
+14 clés × 5 langues, suite **5397/5397**, déployé `8y0mjSe7`.
+
+**Ce qui reste, et que je n'appelle pas un défaut :** une dizaine d'`alert()`
+dans `App.jsx`. Ce sont des messages, pas des portes — sauf deux, qui affichent
+un **mot de passe temporaire** dans une fenêtre système. Celles-là méritent un
+examen, mais c'est un autre sujet que les confirmations.
+
+**Et ce que je n'ai toujours pas mesuré à l'écran :** le champ de saisie
+lui-même. Deux tentatives de navigation dans le volet ont atterri sur le
+mauvais écran, et je préfère l'écrire que de le supposer. Le mécanisme est le
+même que celui déjà mesuré deux fois (mot de passe du verrou, boîte du
+Datencenter) ; ce qui manque est la vue du champ obligatoire bloquant le
+bouton, en production.
