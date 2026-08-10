@@ -283,6 +283,28 @@ const statusFuer = (raw, ns) => {
   return { ...legacy, ...((raw || {})[ns] || {}) };
 };
 
+/** S-085 : efface l'accusé (lu / pris connaissance) d'UNE notification, dans
+ *  tous les espaces de destinataires. Le statut est indexé par id ; quand le
+ *  contenu de cet id change, l'ancien accusé ne dit plus rien de vrai. */
+async function statusVergessen(id) {
+  try {
+    await sSeriell(KV_STATUS_KEY, async () => {
+      const raw = await sGet(KV_STATUS_KEY, {});
+      if (!raw || typeof raw !== "object") return;
+      let geaendert = false;
+      const neu = {};
+      for (const [k, v] of Object.entries(raw)) {
+        if (istNsKey(k) && v && typeof v === "object" && id in v) {
+          const kopie = { ...v }; delete kopie[id]; neu[k] = kopie; geaendert = true;
+        } else if (!istNsKey(k) && k === id) {
+          geaendert = true; // ancien format global (id → {g,b})
+        } else neu[k] = v;
+      }
+      if (geaendert) await sSet(KV_STATUS_KEY, neu);
+    });
+  } catch (e) { console.warn("[notif] Status-Reset", e); }
+}
+
 const kv = {
   async list(who) {
     const [v2, statusRaw] = await Promise.all([
@@ -399,14 +421,37 @@ const kv = {
         ...n,
       };
       const alt = await sGet(KV_NOTIF_V2_KEY, []);
+      let vorhandenGeaendert = false;
       if (n && n.id) {
         const vorhanden = (alt || []).find((x) => x && x.id === n.id);
         // Réémission à l'identique (le cas normal des Wächter à l'ouverture) :
         // aucune écriture, et la notification garde son âge réel.
         if (meldungUnveraendert(vorhanden, neu)) return vorhanden;
+        vorhandenGeaendert = !!vorhanden;
       }
       const basis = n && n.id ? (alt || []).filter((x) => x.id !== n.id) : (alt || []);
       await sSet(KV_NOTIF_V2_KEY, await kuerzen([...basis, neu]));
+      // ------------------------------------------------------------
+      //  Test final 10.08 · S-085 — UN MESSAGE REMPLACÉ N'EST PAS UN
+      //  MESSAGE DÉJÀ LU.
+      //
+      //  Le statut lu/accusé vit dans un sidecar INDEXÉ PAR ID
+      //  (`state:notifstatus`). Les ids déterministes — voulus, pour que
+      //  ré-émettre remplace au lieu d'empiler — font alors hériter la
+      //  nouvelle consigne du « déjà lu » de l'ancienne.
+      //
+      //  Mesuré en production : le LN-Management ouvre « Leistungsnachweis
+      //  eingereicht », le Sakra corrige, et la relecture — « korrigiert —
+      //  2. Prüfung », même id — arrive dans **INFOS**, marquée lue, au lieu
+      //  de **ZU ERLEDIGEN**. Le deuxième contrôle que le Wortlaut réclame
+      //  pouvait ne jamais avoir lieu.
+      //
+      //  Une réémission À L'IDENTIQUE garde son statut (elle est sortie plus
+      //  haut, sans écriture). Ici le CONTENU a changé : c'est autre chose à
+      //  faire, donc l'accusé de l'ancien ne vaut plus. Best-effort — un
+      //  sidecar récalcitrant ne doit jamais avaler la notification.
+      // ------------------------------------------------------------
+      if (n && n.id && vorhandenGeaendert) await statusVergessen(n.id);
       return neu;
     };
     kvSendeKette = kvSendeKette.then(schreiben, schreiben); // survit à un échec
@@ -578,6 +623,9 @@ const tables = {
 //  Façade
 // ============================================================
 const backends = { demo, kv, tables };
+/** Le backend KV, exposé pour le banc : c'est CE chemin qui tourne en
+ *  production (le mode démo garde ses notifications en mémoire). */
+export const _kvBackend = kv;
 
 /** AUDIT 24.07 — une notification adressée à un destinataire qui n'existe pas
  *  (« dispo:Teamleiter » au lieu de « dispo:teamleiter », un profil supprimé…)
