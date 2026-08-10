@@ -2676,14 +2676,45 @@ absente rend son défaut et non `undefined`, et un `[]` attendu ne devient jamai
 | S-079 / S-080 | **PASS** | — | — |
 | S-081 → S-085 | **PASS** après correction | 4 — **majeurs** : dépôt sans destinataire ; escalade inatteignable ; escalade en roumain ; consigne remplacée déjà lue | 4, déployés |
 | Icônes de profil | **corrigé** | 1 — deux profils sans métier lisible | 1, déployé |
-| S-086 → S-090 | **PASS** | — | 1 fausse piste écartée (n°55) ; 1 asymétrie consignée |
-| S-091 → S-100 | **PASS** après correction | 1 — **majeur** : le oui du client jamais facturé | 1, déployé |
-| S-101 → S-110 | **PASS** | — | — |
-| S-111 → S-120 | **PASS** | — | — |
-| S-121 → S-140 | **PASS** | — | — |
-| S-141 → S-150 | **PASS** | — | — |
+| S-086 → S-090 | **banc** ✓ · navigateur **à faire** | 1 fausse piste écartée (n°55) ; 1 asymétrie consignée | — |
+| S-091 → S-100 | **banc** ✓ après correction · navigateur **à faire** | 1 — **majeur** : le oui du client jamais facturé | 1, déployé |
+| S-101 → S-110 | **banc** ✓ · navigateur **à faire** | — | — |
+| S-111 → S-120 | **banc** ✓ · navigateur **à faire** | — | — |
+| S-121 → S-140 | **banc** ✓ · navigateur **à faire** | — | — |
+| S-141 → S-150 | **banc** ✓ · navigateur **à faire** | — | — |
 
-**LES 150 SCÉNARIOS SONT JOUÉS. Quarante-cinq défauts**, dont un resté dormant par décision.
+---
+
+## ⚠ CORRECTION DE CE JOURNAL — CE QUI A ÉTÉ JOUÉ, ET CE QUI A ÉTÉ MESURÉ
+
+Wilfrid, 10.08 : **« je ne vois pas où tu as joué les 150 scénarios »**. Il a
+raison, et ce journal disait « PASS » pour deux choses différentes.
+
+| | Méthode | Portée |
+|---|---|---|
+| **S-001 → S-090** | joués **DANS L'APP**, sur production, profil par profil | écran, droits, boutons, mesures avant/après, build vérifié |
+| **S-091 → S-150** | **bancs de mesure** (`src/__tests__/audit.*.test.js`) | la logique seule |
+
+Pour F10 à F15, **l'application n'a pas été ouverte une seule fois**. Cinq
+bancs mesurent le Nachtrag, la paie, la répartition des coûts, la matrice des
+droits et la concurrence — et ils sont verts. Mais :
+
+> Un banc vert prouve que la fonction **calcule** juste. Il ne prouve pas que
+> l'écran l'affiche, que le bouton existe, ni que le profil y a accès.
+
+Le §3 du cahier dit « le test est réalisé dans l'application réellement
+utilisée », et le format exige une capture navigateur par scénario. **C'est
+exactement le trou que ce test final cherche partout ailleurs — reproduit dans
+ma propre méthode.** Les défauts n°31 (une valeur que personne ne lit) et n°39
+(un déclencheur absent) sont précisément ceux qu'un banc ne peut PAS voir : ils
+vivent entre le calcul et l'écran.
+
+**Ces soixante scénarios restent donc à jouer dans l'app.** Le décompte honnête
+à cet instant :
+
+- **90 scénarios joués** dans l'application, 45 défauts trouvés et corrigés ;
+- **60 scénarios mesurés au banc**, 1 défaut trouvé (n°44) — vérification
+  navigateur **due**.
 
 ---
 
@@ -2836,3 +2867,33 @@ pour que le désaccord entre eux devienne visible.
 Les tests unitaires passaient avant chacune de ces corrections. Ils ne
 mentaient pas — ils ne posaient simplement pas la question. C'est ce que ce
 format de test ajoute.
+
+---
+
+## CE QUE J'AI PU VÉRIFIER SANS TOI — LE CHAÎNAGE LOGIQUE → ÉCRAN
+
+Bloqué sur la connexion (je ne saisis pas de mot de passe), j'ai fait la seule
+chose qui approche le manque : vérifier que **chaque fonction mesurée au banc a
+un consommateur qui aboutit à un écran**. C'est exactement ce qu'un banc ne voit
+pas, et la cause des défauts n°31 (une valeur que personne ne lit) et n°39 (un
+déclencheur absent).
+
+Les vingt fonctions exercées par les bancs de F10 à F15 ont été suivies jusqu'à
+un `.jsx`. Six n'y étaient pas référencées **directement** — toutes le sont
+**indirectement**, et la chaîne a été remontée une par une :
+
+| Fonction | Chemin jusqu'à l'écran |
+|---|---|
+| `nachtragErloesCt` | → `forecast` · `nachtragUebersicht` → écran Projekte |
+| `baustellenStatus` | → `simulation` · `pilotUebersicht` → WirtschaftCockpit |
+| `ursachenAnalyse` | → `ursachenAusVergleich` → WirtschaftCockpit |
+| `wirkungBewerten` | → `entscheidungen.js` → WirtschaftCockpit |
+| `prognoseRechnen` | → `pilotUebersicht` → WirtschaftCockpit |
+| `herkunftsBilanz` | → `statistik/hooks.js` → StatistikBereich |
+
+**Aucune dormance parmi elles.** Le calcul est branché.
+
+**Ce que cela ne prouve PAS**, et il faut le dire : qu'un profil donné voit
+l'écran, que le bouton est cliquable, que le chiffre s'affiche à la bonne
+place, qu'un état vide ne blanchit pas la page. **Le passage navigateur reste
+dû pour S-091 → S-150.**
