@@ -134,8 +134,13 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
                     <div className="an-item-f">
                       <span className="fns">{a.von}{a.ts ? " · " + new Date(a.ts).toLocaleDateString(activeLocale(), { day: "2-digit", month: "2-digit" }) : ""}</span>
                       <span className="grow" />
+                      {/* n°54 : le ratio ne compte QUE les Mitarbeiter, comme
+                          son total. Les lectures de la Disposition existent
+                          toujours — elles s'affichent à part au lieu de
+                          gonfler un rapport qui ne les mesurait pas. */}
                       {darfVerwalten
-                        ? <span className="fns">{b.gelesen}{gesamt ? "/" + gesamt : ""} {tt("gelesen")}</span>
+                        ? <span className="fns">{b.gelesen}{gesamt ? "/" + gesamt : ""} {tt("gelesen")}
+                            {b.dispo ? " · " + b.dispo + " " + tt("Disposition") : ""}</span>
                         : (gelesen
                             ? <span className="wchip" style={{ background: "var(--c-greenSoft,#EAF2EB)", color: "var(--c-green,#3E7A4C)" }}>{tt("gelesen ✓")}</span>
                             : <button className="linkbtn" onClick={() => an.alsGelesen(a.id)}>{tt("gelesen & verstanden ✓")}</button>)}

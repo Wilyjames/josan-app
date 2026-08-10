@@ -86,8 +86,10 @@ describe("accusés de lecture", () => {
     expect(hatGelesen(lesungen, "a", null)).toBe(false);
   });
   it("lesungenBilanz", () => {
-    expect(lesungenBilanz(lesungen, "a", 5)).toEqual({ gelesen: 2, gesamt: 5 });
-    expect(lesungenBilanz(lesungen, "unbekannt", 5)).toEqual({ gelesen: 0, gesamt: 5 });
+    // n°54 : le bilan porte deux champs de plus — les lectures de la
+    // Disposition, comptees a part au lieu de gonfler le ratio des Mitarbeiter.
+    expect(lesungenBilanz(lesungen, "a", 5)).toMatchObject({ gelesen: 2, gesamt: 5 });
+    expect(lesungenBilanz(lesungen, "unbekannt", 5)).toMatchObject({ gelesen: 0, gesamt: 5 });
   });
   it("ungeleseneAnzahl", () => {
     const liste = [{ id: "a" }, { id: "s" }, { id: "neu" }];

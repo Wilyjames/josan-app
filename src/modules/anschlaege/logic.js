@@ -121,10 +121,28 @@ export function hatGelesen(lesungen, anschlagId, leserId) {
   return !!l[leserId];
 }
 
-/** Bilan de lecture d'une annonce : { gelesen, gesamt }. */
+/** Une clé de lecture appartenant à la DISPOSITION, pas à un Mitarbeiter.
+ *  `d:<email>` est la clé par personne (dpAvatarId) ; `drole:<rôle>` est
+ *  l'ancienne clé par rôle, laissée reconnaissable pour que les lectures
+ *  historiques ne polluent plus le compte. */
+export const istDispoLesung = (k) => /^(d:|drole:)/.test(String(k || ""));
+
+/** Bilan de lecture d'une annonce : { gelesen, gesamt }.
+ *
+ *  Test final 11.08 · DÉFAUT n°54 (2ᵉ moitié) — LE RATIO MÉLANGEAIT DEUX
+ *  POPULATIONS. On comptait TOUTES les clés de lecture — Mitarbeiter ET
+ *  Disposition — contre un `gesamt` qui ne compte QUE les Mitarbeiter. Le
+ *  ratio pouvait donc dépasser son propre total (« 5/3 gelesen ») et ne
+ *  mesurait plus rien : c'est ce qui rendait la Lesebestätigung illisible.
+ *
+ *  On compte désormais dans la MÊME population que `gesamt`. Les lecteurs de
+ *  la Disposition restent visibles à part — un chiffre écarté doit rester un
+ *  chiffre, jamais disparaître. */
 export function lesungenBilanz(lesungen, anschlagId, gesamt = 0) {
   const l = (lesungen || {})[anschlagId] || {};
-  return { gelesen: Object.keys(l).length, gesamt };
+  const alle = Object.keys(l);
+  const dispo = alle.filter(istDispoLesung).length;
+  return { gelesen: alle.length - dispo, gesamt, dispo, alle: alle.length };
 }
 
 /** Nombre d'annonces non lues par ce lecteur, dans une liste déjà filtrée. */

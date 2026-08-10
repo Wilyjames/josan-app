@@ -9,7 +9,7 @@ import { LOGO } from "../lib/logo.js";
 import { LANG, tt, ttFor, LANGS, setActiveLang, activeLocale } from "../i18n.js";
 import { supabase } from "../supabase.js";
 import { DAYS, DAYS_S, isoWeek, dateLabel, isoDay, weekTagFor, weekLabel, dayDate, revDate, today0, tageBis, monthKey, monthLabel } from "../lib/dates.js";
-import { setVerlaufAkteur, logEreignis } from "../lib/verlauf.js";
+import { setVerlaufAkteur, logEreignis, verlaufAkteur } from "../lib/verlauf.js";
 import { schichtStatusSpur } from "../lib/planspur.js";
 import { wochenFenster, inBloecken, ordneNachIndex } from "../lib/ladeplan.js";
 import { letzterTagMitTeam, teamVomVortagAnwenden } from "../lib/vortag.js";
@@ -3468,7 +3468,25 @@ function MsgsView({data,msgs,setMsgs,toast,topics,drole}){
     </div>
     {/* P6 : Schwarzes Brett refondé (Anschläge ciblés + Lesebestätigung).
         La direction (allTopics = Master/GF/Teamleiter) veröffentlicht & löscht. */}
-    <SchwarzesBrett leser={{istDispo:true,drole,id:"drole:"+drole,name:DROLE_LABEL[drole]||"Disposition"}}
+    {/* Test final 11.08 · DÉFAUT n°54 — LA LECTURE ÉTAIT ENREGISTRÉE PAR RÔLE.
+        L'identifiant du lecteur valait `drole:einsatzleiter` : le MÊME pour
+        toute personne portant ce profil. Un avis lu par un seul Einsatzleiter
+        s'affichait donc « gelesen ✓ » chez TOUS les autres — l'observation de
+        Wilfrid : un avis marqué lu sans que personne (de ces personnes-là)
+        n'ait cliqué. Côté Mitarbeiter l'identité était déjà la bonne (`me.id`),
+        d'où l'asymétrie qui a masqué le défaut si longtemps.
+        `dpAvatarId(email)` est la clé PAR PERSONNE déjà employée ailleurs dans
+        l'app. Les anciennes lectures `drole:*` ne correspondent plus : un
+        Dispo qui « avait lu » reverra l'avis comme non lu. C'est le bon sens du
+        risque — on redemande une lecture au lieu d'en inventer une. */}
+    {/* `account` n'existe PAS dans ce composant — ma première version l'a
+        utilisé et a blanchi l'écran en production (ReferenceError). L'acteur
+        de session, lui, est global et déjà la source d'identité du Verlauf :
+        c'est LUI qui nomme chaque acte, donc c'est lui qui doit nommer une
+        lecture. Repli sur le rôle uniquement hors session. */}
+    <SchwarzesBrett leser={(()=>{const a=verlaufAkteur();const n=(a&&a.name)||"";
+      return {istDispo:true,drole,id:n?("d:"+slug(n)):("drole:"+drole),
+        name:n||DROLE_LABEL[drole]||"Disposition"};})()}
       darfVerwalten={allTopics} gesamtMitarbeiter={data.stammdaten.mitarbeiter.length} toast={toast}
       empfaengerQuellen={{mitarbeiter:data.stammdaten.mitarbeiter,
         droles:["master",...DROLE_ORDER],istSakra:(m)=>isSakraFn(m&&m.funktion)}}/>
