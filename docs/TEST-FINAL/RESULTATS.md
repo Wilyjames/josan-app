@@ -4078,3 +4078,57 @@ Et `OHNE RE` demeure sur les deux jours acceptés : l'ordre du §S-090 tient, le
 Nachweis d'abord, la facture ensuite.
 
 **n°50 — PASS après correction.**
+
+---
+
+# S-126 — LA MITTEILUNG PRIVÉE (10.08 au soir, prod `t-KNPZp_`)
+
+**Le SOLL n'est pas un affichage, c'est une confidentialité :** un message
+adressé à un seul Mitarbeiter, et le second ne doit pas le voir.
+
+## Deux mesures de fond, avant d'envoyer quoi que ce soit
+
+Le fil d'un Mitarbeiter est filtré par `m.maId === me?.id`
+(`legacy/App.jsx:6603`), et `me` est résolu **par le nom** :
+`mitarbeiter.find(m => m.name === name)` (`App.jsx:5830`). Deux façons de fuir
+en découlent — un homonyme, ou un message sans destinataire (`maId` absent,
+que `=== undefined` attraperait pour tout `me` non résolu).
+
+Mesuré dans la production, pas supposé :
+
+```
+71 Mitarbeiter · noms en double : AUCUN
+3 messages      · sans destinataire : AUCUN
+```
+
+Les deux chemins existent dans le code ; **aucun n'a d'instance vivante**. Je
+les consigne comme veille, pas comme défaut.
+
+## L'envoi, puis les deux écrans
+
+Message envoyé depuis la Disposition au seul `FINALTEST-MA-01` :
+`PRIVAT-TEST S-126 nur fuer FINALTEST-MA-01`. À la source, **un seul
+exemplaire**, `maId: 22zxqsj`, `from: dispo` — pas de copie, pas de diffusion.
+
+| Écran mesuré | Ce qu'il affiche |
+|---|---|
+| `FINALTEST-MA-01` · Chat → **Disposition** | le message, `Disposition · ALLGEMEIN · 10.08., 21:27`, sous ses deux anciens |
+| `FINALTEST-MA-04` · Chat → **Disposition** | **« Noch keine Mitteilungen mit der Disposition. »** |
+
+Le badge de l'onglet Chat de MA-01 est passé de **2 à 3** ; celui de MA-04 n'a
+pas bougé.
+
+## Le piège que j'ai failli prendre pour une mesure
+
+Ma première vérification a répondu « MA-04 voit le message » — et c'était
+**faux**. J'étais resté sur l'écran Mitteilungen de la **Disposition**, où
+l'Einsatzleitung voit tous les fils par construction. Le contrôle qui m'a
+rattrapé est bête et vaut d'être écrit : **avant de lire un écran, vérifier de
+QUI il est**. Ici, la présence des six onglets `Plan · Stunden · Chat ·
+Material · Anträge · Profil` prouve qu'on est bien dans la vue du Mitarbeiter.
+
+Sans ce contrôle, j'aurais déclaré une fuite de confidentialité qui n'existe
+pas — l'exact symétrique du défaut n°46, où l'app mentait et le banc était
+vert.
+
+**S-126 — PASS.**
