@@ -11,6 +11,7 @@
 // ============================================================
 import { useEffect, useMemo, useState } from "react";
 import { tt, activeLocale } from "../../../i18n.js";
+import { frage } from "../../../lib/frage.js";
 import { C } from "../../../styles.js";
 import { MEM, DEMO, MODE, dualSchreiben } from "../../../lib/storage.js";
 import { useLeitstand } from "../../kraftstoff/hooks.js";
@@ -230,8 +231,8 @@ export default function DiagnoseView(props) {
   const gesamt = schlimmsteStufe([zus.stufe, warnStufe, speicher.stufe, sync.stufe]);
   const gA = ampel(gesamt);
 
-  const journalLeeren = () => {
-    if (!confirm(tt("Fehler-Journal wirklich leeren?"))) return;
+  const journalLeeren = async () => {
+    if (!await frage({ titel: tt("Fehler-Journal wirklich leeren?") })) return;
     clearFehler();
     setBump((b) => b + 1);
     toast && toast(tt("Fehler-Journal geleert"));
@@ -244,7 +245,8 @@ export default function DiagnoseView(props) {
   const [bfErgebnis, setBfErgebnis] = useState(null);
   const backfillStarten = async () => {
     if (DEMO) { toast && toast(tt("Im Demo-Modus nicht verfügbar"), "warn"); return; }
-    if (!confirm(tt("Tables aus dem KV befüllen? (idempotent — kann mehrfach laufen)"))) return;
+    if (!await frage({ titel: tt("Tables aus dem KV befüllen?"), gefahr: false,
+      details: tt("Idempotent — kann mehrfach laufen."), okLabel: tt("Befüllen") })) return;
     setBfBusy(true); setBfErgebnis(null);
     try {
       const { supabase } = await import("../../../supabase.js");
@@ -297,7 +299,8 @@ export default function DiagnoseView(props) {
         setRvPlan(r);
         if (!r.geaendert) toast && toast("✓ " + tt("Alle Konten haben bereits eine v2-Rolle"));
       } else {
-        if (!confirm(tt("v2-Rollen für alle aktiven Konten setzen? (ändert NICHTS an der App, nur Server-Rechte)"))) { setRfBusy(false); return; }
+        if (!await frage({ titel: tt("v2-Rollen für alle aktiven Konten setzen?"), gefahr: false,
+          details: tt("Ändert NICHTS an der App, nur Server-Rechte."), okLabel: tt("Setzen") })) { setRfBusy(false); return; }
         const r = await setzeRollenV2({ trocken: false });
         setRvPlan(r);
         toast && toast("✓ " + r.geaendert + " " + tt("Konten aktualisiert — neu anmelden oder ~1 h bis Token-Refresh"));
@@ -314,8 +317,10 @@ export default function DiagnoseView(props) {
     const nichtBereit = rfPruef && (rfPruef.bereit?.[domain] === false
       || (brauchtRolle && rfPruef.jwt && !rfPruef.jwt.hookAktiv));
     if (wert === "tables" && nichtBereit
-      && !confirm(tt("ACHTUNG — dieser Bereich ist laut Prüfung NICHT bereit: einige Konten würden leere Listen sehen. Trotzdem umstellen?"))) return;
-    if (!confirm(tt("Lesequelle für das GANZE Team umstellen?") + `\n${domain} → ${wert}`)) return;
+      && !await frage({ titel: tt("ACHTUNG — dieser Bereich ist laut Prüfung NICHT bereit"),
+        text: tt("Einige Konten würden leere Listen sehen."), okLabel: tt("Trotzdem umstellen") })) return;
+    if (!await frage({ titel: tt("Lesequelle für das GANZE Team umstellen?"),
+      text: `${domain} → ${wert}`, wort: tt("UMSTELLEN"), okLabel: tt("Umstellen") })) return;
     setRfBusy(true);
     try {
       const { setzeReadFrom } = await import("../../../data/backendFlag.js");
@@ -343,7 +348,10 @@ export default function DiagnoseView(props) {
       try { obj = JSON.parse(reader.result); } catch { toast && toast(tt("Datei ist kein gültiges JSON."), "err"); return; }
       const fehler = backupPruefen(obj);
       if (fehler) { toast && toast(tt(fehler), "err"); return; }
-      if (!confirm(tt("Backup vom") + " " + (obj.erstelltAm ? new Date(obj.erstelltAm).toLocaleString() : "?") + " " + tt("wiederherstellen? Bestehende Daten werden überschrieben."))) return;
+      if (!await frage({ titel: tt("Backup wiederherstellen?"),
+        text: tt("Backup vom") + " " + (obj.erstelltAm ? new Date(obj.erstelltAm).toLocaleString() : "?"),
+        details: tt("Bestehende Daten werden überschrieben."),
+        wort: tt("WIEDERHERSTELLEN"), okLabel: tt("Wiederherstellen") })) return;
       setBkBusy(true);
       try {
         const r = await backupWiederherstellen(obj);
@@ -356,11 +364,18 @@ export default function DiagnoseView(props) {
   };
 
   const alleDashboardsLeeren = async () => {
-    const grund = window.prompt(tt("Grund für die globale Zurücksetzung (Pflicht)"));
-    if (grund == null || !grund.trim()) return;
-    const code = window.prompt(tt("Zum Bestätigen exakt ZURÜCKSETZEN eingeben"));
-    if (code !== "ZURÜCKSETZEN") { toast && toast(tt("Zurücksetzung abgebrochen"), "warn"); return; }
-    if (!window.confirm(tt("Alle operativen Tabellen, Protokolle und Verläufe wirklich leeren? Einsatzplanung, Stammdaten, Einstellungen, Fahrzeuge und Material-Inventar bleiben erhalten. Vorher wird automatisch ein Backup erstellt."))) return;
+    // TROIS fenêtres système s'enchaînaient : le motif, le code, puis une
+    // confirmation. Une seule boîte les remplace — elle porte le motif
+    // OBLIGATOIRE et le mot, et dit ce qui reste debout après le passage.
+    const a = await frage({
+      titel: tt("Alle operativen Tabellen, Protokolle und Verläufe wirklich leeren?"),
+      details: tt("Einsatzplanung, Stammdaten, Einstellungen, Fahrzeuge und Material-Inventar bleiben erhalten.")
+        + "\n" + tt("Vorher wird automatisch ein Backup erstellt."),
+      eingabe: { label: "Grund für die globale Zurücksetzung (Pflicht)", pflicht: true, mehrzeilig: true },
+      wort: tt("ZURÜCKSETZEN"), okLabel: tt("Zurücksetzen"),
+    });
+    if (!a.ok) return;
+    const grund = a.text;
     setBkBusy(true);
     try {
       const meta = props.account?.user_metadata || {};
@@ -375,7 +390,10 @@ export default function DiagnoseView(props) {
   };
 
   const resetBackupLaden = async () => {
-    if (!resetBackup || !window.confirm(tt("Stand vor der letzten Zurücksetzung wiederherstellen? Der aktuelle Stand wird überschrieben."))) return;
+    if (!resetBackup) return;
+    if (!await frage({ titel: tt("Stand vor der letzten Zurücksetzung wiederherstellen?"),
+      details: tt("Der aktuelle Stand wird überschrieben."),
+      wort: tt("WIEDERHERSTELLEN"), okLabel: tt("Wiederherstellen") })) return;
     setBkBusy(true);
     try {
       await letztesResetBackupWiederherstellen();
@@ -386,14 +404,18 @@ export default function DiagnoseView(props) {
   };
 
   const protokolleLeeren = async () => {
-    if (!window.confirm(tt("Alle System- und Materialprotokolle endgültig leeren?"))) return;
+    if (!await frage({ titel: tt("Alle System- und Materialprotokolle endgültig leeren?"),
+      wort: tt("LÖSCHEN") })) return;
     await adminProtokolleLoeschen();
     clearFehler(); setResetAudit([]); setBump((b)=>b+1);
     toast && toast(tt("Alle Protokolle wurden geleert"));
   };
 
   const baustellenWaisenLeeren = async () => {
-    if (!window.confirm(tt("Alle Daten zu Baustellen löschen, die nicht mehr im realen Einsatzplan vorkommen? Fuhrpark, Material/QR, Kosten, Kraftstoff, Dateien und Benachrichtigungen werden bereinigt. Vorher wird automatisch ein Backup erstellt."))) return;
+    if (!await frage({ titel: tt("Alle Daten zu Baustellen löschen, die nicht mehr im realen Einsatzplan vorkommen?"),
+      details: tt("Fuhrpark, Material/QR, Kosten, Kraftstoff, Dateien und Benachrichtigungen werden bereinigt.")
+        + "\n" + tt("Vorher wird automatisch ein Backup erstellt."),
+      wort: tt("LÖSCHEN") })) return;
     setBkBusy(true);
     try {
       const meta = props.account?.user_metadata || {};
@@ -414,7 +436,9 @@ export default function DiagnoseView(props) {
     try {
       if (demoAn) { await globalDemoDeaktivieren("Administrator", "master"); toast && toast(tt("Globale Demo AUS — alle sind zurück im echten Betrieb.")); }
       else {
-        if (!window.confirm(tt("Globale Demo EINSCHALTEN? Alle Benutzer arbeiten dann in einer Kopie — nichts zählt im echten Betrieb."))) { setBusy6(false); return; }
+        if (!await frage({ titel: tt("Globale Demo EINSCHALTEN?"), gefahr: false,
+          details: tt("Alle Benutzer arbeiten dann in einer Kopie — nichts zählt im echten Betrieb."),
+          okLabel: tt("Einschalten") })) { setBusy6(false); return; }
         const r = await globalDemoAktivieren("Administrator", "master");
         toast && toast(tt("Globale Demo AN — Momentaufnahme erstellt") + ` (${r.kopiert})`);
       }
@@ -423,8 +447,17 @@ export default function DiagnoseView(props) {
     setBusy6(false);
   };
   const resetStarten = async () => {
-    if (!window.confirm(tt("SORTIE D'USINE: Alle Test-Eingaben werden gelöscht (Plan, Bestätigungen, LN, Belege, Chats, Protokolle). Stammdaten, Fuhrpark, Lager, Unterkünfte und Konten BLEIBEN. Vorher wird ein vollständiges Backup angelegt. Fortfahren?"))) return;
-    if (!window.confirm(tt("Wirklich sicher? Der Werksreset ist über das Backup umkehrbar, aber die App startet danach leer."))) return;
+    // Deux confirmations d'affilée — « Fortfahren? » puis « Wirklich sicher? » —
+    // c'est l'aveu que la première ne protège rien. Une seule boîte, et un mot
+    // à taper : demander deux fois n'a jamais empêché un pouce distrait.
+    if (!await frage({
+      titel: tt("Werksreset ausführen?"),
+      text: tt("Alle Test-Eingaben werden gelöscht (Plan, Bestätigungen, LN, Belege, Chats, Protokolle)."),
+      details: tt("Stammdaten, Fuhrpark, Lager, Unterkünfte und Konten BLEIBEN.")
+        + "\n" + tt("Vorher wird ein vollständiges Backup angelegt — der Reset ist darüber umkehrbar.")
+        + "\n" + tt("Die App startet danach leer."),
+      wort: tt("WERKSRESET"), okLabel: tt("Werksreset ausführen"),
+    })) return;
     setBusy6(true);
     try {
       const r = await werksReset("Administrator", "master");

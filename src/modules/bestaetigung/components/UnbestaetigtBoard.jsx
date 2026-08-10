@@ -14,6 +14,7 @@
 // ============================================================
 import { useState } from "react";
 import { tt, ttFor, activeLocale } from "../../../i18n.js";
+import { frage } from "../../../lib/frage.js";
 import { waLink, uid } from "../../../lib/format.js";
 import { maByName } from "../../../lib/lohn.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
@@ -112,7 +113,13 @@ export default function UnbestaetigtBoard({ week, data, drole, waState, conf, se
   const zuErinnern = ub.zeilen.filter((z) => z.wartend > 0);
   const alleErinnern = async () => {
     if (!zuErinnern.length || busy) return;
-    if (!confirm(`${zuErinnern.length} Mitarbeiter erinnern (In-App-Mitteilung + WhatsApp)?`)) return;
+    // Un envoi groupé : la boîte NOMME qui va recevoir la relance.
+    if (!await frage({
+      titel: tt("Unbestätigte erinnern?"), gefahr: false,
+      text: `${zuErinnern.length} ${tt("Mitarbeiter erhalten eine Erinnerung per App-Mitteilung.")}`,
+      details: zuErinnern.map((z) => z.name).join(", "),
+      okLabel: tt("Erinnern"),
+    })) return;
     setBusy(true);
     try {
       const now = new Date().toISOString(); const add = [];

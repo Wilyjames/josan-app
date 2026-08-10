@@ -28,6 +28,7 @@ function useFormularSichtbar(offen) {
   return ref;
 }
 import { tt } from "../../../i18n.js";
+import { frage } from "../../../lib/frage.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { herkunftText } from "../../../lib/herkunft.js";
 import { dateLabel, isoDay, dayDate } from "../../../lib/dates.js";
@@ -222,7 +223,12 @@ function FahrzeugFormular({ start, speichern, schliessen, toast }) {
 
 function FahrzeuglisteTab({ fp, mitarbeiter, toast }) {
   const [form, setForm] = useState(null);
-  const loeschen=async(f)=>{if(!confirm(`${tt("Fahrzeug wirklich löschen?")} ${f.kennzeichen} · ${tt("Zuordnungen, Ereignisse, Kosten und Versicherungen werden ebenfalls gelöscht.")}`))return;await fp.loeschen(f.id);toast&&toast(tt("Fahrzeug gelöscht"));};
+  const loeschen=async(f)=>{
+    // Cascade : le véhicule emporte ses affectations, ses événements, ses coûts.
+    if(!await frage({titel:tt("Fahrzeug wirklich löschen?"),text:f.kennzeichen,
+      details:tt("Zuordnungen, Ereignisse, Kosten und Versicherungen werden ebenfalls gelöscht."),
+      wort:tt("LÖSCHEN")}))return;
+    await fp.loeschen(f.id);toast&&toast(tt("Fahrzeug gelöscht"));};
 
   // Konzept Optimierung 08.08 §4.1 — ce qui coûte pour rien dans le parc.
   // Les chiffres viennent des sources OFFICIELLES du Fuhrpark : Ereignisse
@@ -586,7 +592,7 @@ function FahrzeugPostfach({ f, fp, wer, artStart, toast, onClose }) {
     else toast && toast(tt("Datei nicht gefunden"), "err");
   };
   const loeschen = async (d) => {
-    if (!window.confirm(tt("Dokument wirklich aus dem Fahrzeugpostfach entfernen?"))) return;
+    if (!await frage({ titel: tt("Dokument wirklich aus dem Fahrzeugpostfach entfernen?") })) return;
     await fp.fahrzeugDokumentLoeschen(d.id);
     toast && toast(tt("Dokument entfernt"));
   };
@@ -663,7 +669,17 @@ function ProtokollTab({ fp, mitarbeiter, toast }) {
   const maVon = (id) => (mitarbeiter || []).find((m) => m.id === id) || null;
   const offeneAnfragen = (fp.fahrzeugAnfragen || []).filter((a) => a.status === "offen");
   const beantworten = async (a) => {
-    const antwort = window.prompt(tt("Antwort an") + " " + a.maName + " (optional):") || "";
+    // La réponse part chez le Mitarbeiter : annuler la boîte n'envoie RIEN.
+    // Un `window.prompt` annulé rendait `null`, que le `|| ""` transformait en
+    // réponse vide — la demande était close sans qu'un mot lui soit dit.
+    const r = await frage({
+      titel: tt("Anfrage beantworten"), gefahr: false, text: a.maName,
+      details: a.text || undefined,
+      eingabe: { label: "Antwort an den Mitarbeiter", mehrzeilig: true },
+      okLabel: tt("Antworten & erledigen"),
+    });
+    if (!r.ok) return;
+    const antwort = r.text;
     try { await fp.fahrzeugAnfrageErledigen({ id: a.id, antwort });
       toast && toast("✓ " + tt("Anfrage beantwortet — der Mitarbeiter wurde benachrichtigt")); }
     catch (e) { toast && toast(tt(e.message), "err"); }
@@ -949,7 +965,7 @@ function EreignisseTab({ fp, toast }) {
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
   const loeschen = async (id) => {
-    if (!confirm(tt("Ereignis wirklich entfernen?"))) return;
+    if (!await frage({ titel: tt("Ereignis wirklich entfernen?") })) return;
     await fp.ereignisLoeschen(id);
     toast && toast(tt("Ereignis entfernt"));
   };
@@ -1212,7 +1228,7 @@ function VersicherungTab({ fp, toast }) {
   const rows=useMemo(()=>[...(fp.versicherungen||[])].sort((a,b)=>String(a.kennzeichen||"").localeCompare(String(b.kennzeichen||""))),[fp.versicherungen]);
   const summe=rows.reduce((s,v)=>s+(Number(v.beitrag)||0)+(Number(v.beitragBisJanuar)||0),0);
   const speichern=async()=>{try{await fp.versicherungSpeichern({...form,beitrag:zahl(form.beitrag),beitragBisJanuar:zahl(form.beitragBisJanuar)});setForm(null);toast&&toast("✓ "+tt("Versicherung gespeichert"));}catch(e){toast&&toast(tt(e.message),"err");}};
-  const loeschen=async(id)=>{if(!confirm(tt("Versicherungsvertrag wirklich löschen?")))return;await fp.versicherungLoeschen(id);toast&&toast(tt("Versicherung gelöscht"));};
+  const loeschen=async(id)=>{if(!await frage({titel:tt("Versicherungsvertrag wirklich löschen?")}))return;await fp.versicherungLoeschen(id);toast&&toast(tt("Versicherung gelöscht"));};
   return <section className="sec">
     <div className="sec-h"><span className="sec-n">🛡️</span><span className="sec-t">{tt("FAHRZEUGVERSICHERUNG")} ({rows.length})</span><span className="grow"/>
       {!form&&<button className="btn-ghost sm no-print" style={{margin:"0 12px"}} onClick={()=>setForm({fahrzeugId:fp.fahrzeuge[0]?.id||"",kennzeichen:fp.fahrzeuge[0]?.kennzeichen||"",versicherungsnummer:"",von:"",bis:"",beitrag:"",status:"aktiv",beitragBisJanuar:"",statusBisJanuar:""})}>＋ {tt("Versicherung")}</button>}</div>
@@ -1254,7 +1270,7 @@ function KfzKostenTab({ fp, toast }) {
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
   const loeschen = async (id) => {
-    if (!confirm(tt("Kostenposition wirklich entfernen?"))) return;
+    if (!await frage({ titel: tt("Kostenposition wirklich entfernen?") })) return;
     await fp.kfzKostenLoeschen(id);
     toast && toast(tt("Kostenposition entfernt"));
   };

@@ -10,6 +10,7 @@ import { useEffect, useState } from "react";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { C } from "../../../styles.js";
 import { tt, activeLocale } from "../../../i18n.js";
+import { frage } from "../../../lib/frage.js";
 import { getFile, downloadDataUrl } from "../../../lib/files.js";
 import { sGet } from "../../../lib/storage.js";
 import { BAUSTELLE_DELETE_AUDIT_KEY } from "../../../lib/baustelleCascade.js";
@@ -56,7 +57,10 @@ export default function DatencenterView({ data, toast, drole = "" }) {
   /** RETIRER / RESTAURER — n'écrit QUE la couche document du centre : la
    *  pièce d'origine, son dossier et les données métier restent intacts. */
   const entfernen = async (d) => {
-    if (!confirm(tt("Aus dem Datencenter entfernen? Die Originaldatei und alle Daten der App bleiben unverändert."))) return;
+    if (!await frage({
+      titel: tt("Aus dem Datencenter entfernen?"), text: d && d.name,
+      details: tt("Die Originaldatei und alle Daten der App bleiben unverändert."),
+    })) return;
     await dz.dokumentSetzen(d.id, { geloescht: true }, akteur);
     toast && toast(tt("Aus dem Datencenter entfernt — Daten der App unverändert."));
   };

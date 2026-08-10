@@ -10,6 +10,7 @@
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
+import { frage } from "../../../lib/frage.js";
 import { euro } from "../../../lib/format.js";
 import { monthKey, monthLabel, berlinZeit } from "../../../lib/dates.js";
 import { berechneLohnMonat } from "../logic.js";
@@ -229,8 +230,12 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                 catch (err) { toast && toast(err.message, "err"); }
               }}>✓ {tt("Alle Einträge des Monats validieren")}</button>
               <button className="btn-mini" onClick={async () => {
-                if (typeof window !== "undefined" &&
-                  !window.confirm(tt("Büro-Monat schließen? Danach sind keine Änderungen mehr möglich.") + ` (${monthLabel(monat)})`)) return;
+                // Une clôture de mois ne se rouvre pas : le mot est exigé.
+                if (!await frage({
+                  titel: tt("Büro-Monat schließen?"), text: monthLabel(monat),
+                  details: tt("Danach sind keine Änderungen mehr möglich."),
+                  wort: tt("SCHLIESSEN"), okLabel: tt("Monat schließen"),
+                })) return;
                 try { await bueroRepository.monatSchliessen(monat, wer); toast && toast(tt("Monat geschlossen ✓")); }
                 catch (err) { toast && toast(err.message, "err"); }
               }}>🔒 {tt("Monat schließen")}</button>

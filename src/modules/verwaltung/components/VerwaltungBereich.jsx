@@ -11,6 +11,7 @@
 // ============================================================
 import { useEffect, useMemo, useRef, useState } from "react";
 import { tt, activeLocale } from "../../../i18n.js";
+import { frage } from "../../../lib/frage.js";
 import { dateLabel, berlinZeit, isoDay } from "../../../lib/dates.js";
 import { clean, euro } from "../../../lib/format.js";
 import { prepFile, saveFile, getFile, downloadDataUrl } from "../../../lib/files.js";
@@ -248,8 +249,7 @@ function DokumentTypen({ vw, toast }) {
   };
 
   const loeschen = async (t) => {
-    if (typeof window !== "undefined" &&
-      !window.confirm(`${tt("Dokumenttyp löschen?")} — ${t.name}`)) return;
+    if (!await frage({ titel: tt("Dokumenttyp löschen?"), text: t.name })) return;
     try {
       await vw.dokumentTypLoeschen(t.id, tt("Verwaltung"));
       toast && toast("🗑 " + tt("Dokumenttyp gelöscht"));
@@ -337,7 +337,7 @@ function MaDokumente({ vw, maId, mitarbeiter, toast }) {
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
   const loeschen = async (id) => {
-    if (!confirm(tt("Dokument wirklich entfernen?"))) return;
+    if (!await frage({ titel: tt("Dokument wirklich entfernen?") })) return;
     await vw.dokumentLoeschen(id);
     toast && toast(tt("Dokument entfernt"));
   };
@@ -347,10 +347,20 @@ function MaDokumente({ vw, maId, mitarbeiter, toast }) {
   // planification (verrou dans PlanEdit) et la libération du salaire.
   const pruefen = async (d, status) => {
     try {
-      const notiz = status !== "geprueft"
-        ? (window.prompt(tt("Motiv (Pflicht) — warum ist das Dokument") + " " + tt(status === "unklar" ? "unklar" : "ungültig") + "?") || "")
-        : "";
-      if (status !== "geprueft" && !clean(notiz)) return;
+      // Un document déclaré douteux ou invalide BLOQUE la planification et la
+      // paie : le motif est obligatoire, et la boîte le tient — le bouton reste
+      // fermé tant qu'il manque, au lieu de laisser filer un prompt vide.
+      let notiz = "";
+      if (status !== "geprueft") {
+        const a = await frage({
+          titel: status === "unklar" ? tt("Dokument als unklar markieren?") : tt("Dokument als ungültig markieren?"),
+          text: [d.typName, d.maName].filter(Boolean).join(" · ") || undefined,
+          details: tt("Ein nicht kontrolliertes Dokument blockiert Planung und Lohnfreigabe."),
+          eingabe: { label: "Motiv (Pflicht)", pflicht: true, mehrzeilig: true },
+        });
+        if (!a.ok) return;
+        notiz = a.text;
+      }
       await vw.dokumentPruefen({ id: d.id, status,
         akteur: (verlaufAkteur() && verlaufAkteur().name) || "Verwaltung", notiz });
       toast && toast("✓ " + tt("Kontrolle gespeichert — im Verlauf dokumentiert"));
@@ -463,7 +473,7 @@ function SchulungenTab({ vw, mitarbeiter, toast }) {
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
   const loeschen = async (id) => {
-    if (!confirm(tt("Schulung wirklich entfernen?"))) return;
+    if (!await frage({ titel: tt("Schulung wirklich entfernen?") })) return;
     await vw.schulungLoeschen(id);
     toast && toast(tt("Schulung entfernt"));
   };
@@ -791,7 +801,7 @@ function KostenTab({ vw, mitarbeiter, toast, baustellen = [] }) {
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
   const loeschen = async (id) => {
-    if (!confirm(tt("Kostenposition wirklich entfernen?"))) return;
+    if (!await frage({ titel: tt("Kostenposition wirklich entfernen?") })) return;
     await vw.kostenLoeschen(id);
     toast && toast(tt("Kostenposition entfernt"));
   };
@@ -1001,8 +1011,8 @@ function MedizinischTab({ vw, mitarbeiter, toast, akteur }) {
                          pouvoir etre löschbar » — suppression confirmée, tracée. */}
                     <button className="linkbtn del no-print" title={tt("Dokument löschen")}
                       onClick={async () => {
-                        if (typeof window !== "undefined" &&
-                          !window.confirm(`${tt("Medizinisches Dokument löschen?")} — ${d.typName} · ${d.maName}`)) return;
+                        if (!await frage({ titel: tt("Medizinisches Dokument löschen?"),
+                          text: `${d.typName} · ${d.maName}`, wort: tt("LÖSCHEN") })) return;
                         try { await vw.dokumentLoeschen(d.id); toast && toast("🗑 " + tt("Dokument gelöscht")); }
                         catch (e) { toast && toast(tt(e.message), "err"); }
                       }}>🗑</button>
@@ -1060,7 +1070,7 @@ function PsaKleidungTab({ vw, toast }) {
     catch (e) { toast && toast(tt(e.message), "err"); }
   };
   const artLoeschen = async (id) => {
-    if (!confirm(tt("PSA-Artikel wirklich entfernen?"))) return;
+    if (!await frage({ titel: tt("PSA-Artikel wirklich entfernen?") })) return;
     await vw.psaArtikelLoeschen(id); toast && toast(tt("PSA-Artikel entfernt"));
   };
   const bestSpeichern = async () => {
@@ -1068,12 +1078,14 @@ function PsaKleidungTab({ vw, toast }) {
     catch (e) { toast && toast(tt(e.message), "err"); }
   };
   const bestLiefern = async (b) => {
-    if (!confirm(tt("Bestellung als geliefert buchen? Bestand wird erhöht und die Kosten fließen in die Statistik (PSA & Kleidung)."))) return;
+    if (!await frage({ titel: tt("Bestellung als geliefert buchen?"), gefahr: false,
+      details: tt("Bestand wird erhöht und die Kosten fließen in die Statistik (PSA & Kleidung)."),
+      okLabel: tt("Buchen") })) return;
     try { await vw.psaBestellungLiefern(b.id); toast && toast("✓ " + tt("Geliefert — Bestand & Kosten gebucht")); }
     catch (e) { toast && toast(tt(e.message), "err"); }
   };
   const bestLoeschen = async (id) => {
-    if (!confirm(tt("Bestellung wirklich entfernen?"))) return;
+    if (!await frage({ titel: tt("Bestellung wirklich entfernen?") })) return;
     await vw.psaBestellungLoeschen(id); toast && toast(tt("Bestellung entfernt"));
   };
 

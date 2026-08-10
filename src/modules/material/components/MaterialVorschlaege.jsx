@@ -9,6 +9,7 @@
 // ============================================================
 import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
+import { frage } from "../../../lib/frage.js";
 import { clean } from "../../../lib/format.js";
 import ContactActions from "../../../components/ContactActions.jsx";
 import { materialVorschlaege } from "../logic.js";
@@ -35,8 +36,12 @@ export default function MaterialVorschlaege({ mat, weeks = [], mitarbeiter = [],
       onAktion(v); return;
     }
     if (status === "akzeptiert") {
-      const details = `${v.titel}\n\n${v.detail}\n\n${tt("Baustelle")}: ${v.baustelle || "—"}\n${tt("Menge")}: ${v.menge || "—"}\n\n${tt("Erst nach Ihrer Bestätigung werden Bestand, QR-Verfolgung und Einsatzplanung aktualisiert.")}`;
-      if (!window.confirm(details)) return;
+      if (!await frage({
+        titel: v.titel, gefahr: false, text: v.detail,
+        details: `${tt("Baustelle")}: ${v.baustelle || "—"}\n${tt("Menge")}: ${v.menge || "—"}\n\n`
+          + tt("Erst nach Ihrer Bestätigung werden Bestand, QR-Verfolgung und Einsatzplanung aktualisiert."),
+        okLabel: tt("Übernehmen"),
+      })) return;
     }
     setBusy(true);
     try {

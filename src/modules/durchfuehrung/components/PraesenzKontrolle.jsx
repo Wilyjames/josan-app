@@ -13,6 +13,7 @@
 // ============================================================
 import { useMemo, useState, useEffect } from "react";
 import { tt } from "../../../i18n.js";
+import { frage } from "../../../lib/frage.js";
 import { DAYS_S, dayDate, dateLabel, berlinZeit } from "../../../lib/dates.js";
 import { praesenzVergleich, klaerungRepository } from "../../ln/klaerung.js";
 import { kontrolleRepository, kontrollKey, kontrollStatus } from "../kontrolle.js";
@@ -48,8 +49,20 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
 
   const entscheiden = async (g, status) => {
     try {
-      const bemerkung = status === "abgeschlossen"
-        ? (window.prompt(tt("Bemerkung zum Abschluss? (optional — kommt in den Verlauf)")) || null) : null;
+      // Clôturer une Präsenz-Kontrolle : la remarque est facultative, mais elle
+      // entre au Verlauf. La réponse est { ok, text } — un texte vide n'est PAS
+      // une annulation, et une annulation n'écrit rien du tout.
+      let bemerkung = null;
+      if (status === "abgeschlossen") {
+        const a = await frage({
+          titel: tt("Kontrolle abschließen?"), gefahr: false,
+          text: `${g.baustelle || "—"}${g.datum ? " · " + g.datum : ""}`,
+          eingabe: { label: "Bemerkung zum Abschluss? (optional — kommt in den Verlauf)", mehrzeilig: true },
+          okLabel: tt("Abschließen"),
+        });
+        if (!a.ok) return;
+        bemerkung = a.text.trim() || null;
+      }
       await kontrolleRepository.setzen({ tag: week.tag, bi: g.bi, d: g.tag, status,
         wer: akteur || null, bemerkung, baustelle: g.baustelle });
       setNachladen((x) => x + 1);

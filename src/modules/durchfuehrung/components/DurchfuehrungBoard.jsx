@@ -14,6 +14,7 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
+import { frage } from "../../../lib/frage.js";
 import { C } from "../../../styles.js";
 import { DAYS_S, dateLabel, isoDay, monthLabel } from "../../../lib/dates.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
@@ -227,8 +228,14 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
   const alleBestaetigen = async () => {
     const offene = machbareOffene;
     if (!offene.length) return;
-    if (typeof window !== "undefined" &&
-      !window.confirm(tt("Alle noch offenen Schichten als durchgeführt bestätigen?") + ` (${offene.length})`)) return;
+    // Un constat en lot engage la paie de plusieurs personnes : la boîte les
+    // nomme, pour qu'on voie CE QU'ON valide avant de le valider.
+    if (!await frage({
+      titel: tt("Alle noch offenen Schichten als durchgeführt bestätigen?"), gefahr: false,
+      text: `${offene.length} ${tt("Schicht(en)")}`,
+      details: [...new Set(offene.map((o) => o.name).filter(Boolean))].join(", ") || undefined,
+      okLabel: tt("Alle bestätigen"),
+    })) return;
     try {
       const res = await df.alleDurchgefuehrt({ tag: week.tag, eintraege: offene, akteur });
       // §5.2 : ce qui a été LAISSÉ de côté se dit. Un total qui compte les

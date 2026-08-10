@@ -35,11 +35,18 @@ export function frageHostSetzen(fn) {
 
 /** Question ouverte : true si l'utilisateur confirme, false sinon.
  *
- *  { titel, text, details, okLabel, abbrechenLabel, gefahr, wort }
+ *  { titel, text, details, okLabel, abbrechenLabel, gefahr, wort, eingabe }
  *
  *  `wort` — le mot à SAISIR pour débloquer le bouton. Réservé aux actes
  *  irréversibles ou massifs : taper « LÖSCHEN » est un acte volontaire,
  *  toucher un bouton ne l'est pas toujours.
+ *
+ *  `eingabe` — { label, pflicht?, mehrzeilig?, platzhalter? } : la boîte
+ *  capture aussi un TEXTE, et remplace alors un `window.prompt`. La réponse
+ *  devient `{ ok, text }` — jamais la chaîne nue : un texte facultatif laissé
+ *  vide vaut `""`, qui est faux, et `if (!await frage(…))` aurait lu une
+ *  annulation là où la personne avait dit oui. C'est exactement le genre de
+ *  confusion que ce test a passé sa journée à débusquer.
  *
  *  Sans hôte monté, la promesse attend : on ne devine JAMAIS un « oui » à la
  *  place de quelqu'un. Un test qui n'attend pas la réponse n'en reçoit pas.

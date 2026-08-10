@@ -3414,8 +3414,59 @@ n'en ai pas installé un pour l'occasion : ce serait changer la façon de tester
 de la maison sans qu'on me l'ait demandé. La preuve est à l'écran, où elle
 compte.
 
-**Reste hors de `App.jsx` :** une vingtaine de `confirm()` dans les modules
-(`DiagnoseView` en compte 12 à elle seule, dont la sortie d'usine et ses deux
-`window.prompt`). Le mécanisme est là, la conversion est mécanique — mais
-`DiagnoseView` garde les actes les plus lourds de l'app, et je préfère la
-traiter en la mesurant, pas à la chaîne.
+## DEUXIÈME PASSE (10.08) — LES MODULES, ET LA BOÎTE APPREND À ÉCRIRE
+
+**`confirm()` a disparu de toute l'application.** Quatorze fichiers de modules
+convertis, `DiagnoseView` comprise. Le compte : **0** dans `src/`.
+
+**Ce que la conversion a mis au jour, et qui n'était pas qu'un habillage.**
+Trois écrans enchaînaient DEUX ou TROIS fenêtres système pour un seul geste :
+
+| Geste | Avant | Après |
+|---|---|---|
+| Annuler une sortie de matériel | `prompt` (motif) **puis** `confirm` | une boîte, motif obligatoire dedans |
+| Vider tous les tableaux de bord | `prompt` (motif) + `prompt` (code) + `confirm` | une boîte : motif + mot `ZURÜCKSETZEN` |
+| Sortie d'usine | `confirm` (« Fortfahren? ») **puis** `confirm` (« Wirklich sicher? ») | une boîte, mot `WERKSRESET` |
+
+Demander deux fois n'a jamais arrêté un pouce distrait — c'est l'aveu que la
+première question ne protégeait rien.
+
+**La boîte capture maintenant du TEXTE** (`eingabe`). Elle remplace les
+`window.prompt` qui réclamaient un motif, et elle tient ce que le prompt ne
+tenait pas : **un motif obligatoire bloque le bouton**. C'est la leçon du
+défaut n°19 — un motif qu'on peut sauter n'est pas un motif.
+
+Le piège évité au passage : quand la boîte capture du texte, elle rend
+`{ ok, text }` et **jamais la chaîne nue**. Un texte facultatif laissé vide
+vaut `""`, qui est faux ; `if (!await frage(…))` y aurait lu une annulation là
+où la personne avait dit oui. Même chose côté Fuhrpark : un `window.prompt`
+annulé rendait `null`, que le `|| ""` transformait en réponse vide — la demande
+du Mitarbeiter était close **sans qu'un mot lui soit dit**. Maintenant, annuler
+n'envoie rien.
+
+**MESURÉ EN PRODUCTION** (build `CwJArhUl`) :
+
+```
+🗑  Aus dem Datencenter entfernen?                     ×
+    FINALTEST-LN-BAU-001-v3.png
+    Die Originaldatei und alle Daten der App bleiben unverändert.
+              [ Abbrechen ]        [ OK, löschen ]
+```
+
+La boîte **nomme le document** — `confirm()` ne pouvait afficher qu'une ligne.
+Annulé : le document est toujours là. Pas de mot ici, et c'est voulu : le
+retrait est réversible par le Papierkorb.
+
+70 clés × 5 langues, build propre, suite **5397/5397**.
+
+**Ce que je n'ai PAS vu à l'écran :** le champ de saisie (`eingabe`) lui-même.
+Il est rendu par la même boîte et le même hôte que ce qui précède, et la règle
+« motif obligatoire = bouton fermé » est tenue par le code — mais je ne l'ai
+pas mesuré, et je ne l'écris donc pas comme vérifié.
+
+**Reste : 19 `window.prompt` dans `legacy/App.jsx`** — mon inventaire de la
+première passe ne comptait que les `confirm()`. Plusieurs sont **face au
+Mitarbeiter, sur son téléphone, et réclament un motif obligatoire** : refuser
+une Schicht, refuser un covoiturage, signaler un dégât, demander un véhicule.
+Ce sont exactement ceux du défaut n°19. C'est la prochaine passe, et c'est la
+plus utile des trois.

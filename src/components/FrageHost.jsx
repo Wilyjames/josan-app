@@ -23,9 +23,15 @@ export default function FrageHost() {
   const aktuelle = liste[0];
   if (!aktuelle) return null;
 
-  const antworten = (ja) => {
+  // Sans saisie : true / false, comme un confirm(). Avec saisie : { ok, text },
+  // jamais la chaîne nue — un texte facultatif laissé vide vaut "", qui est
+  // faux, et l'appelant y lirait une annulation.
+  const antworten = (ja, freitext) => {
     setListe((l) => l.slice(1));
-    try { aktuelle.aufloesen(ja); } catch { /* l'appelant a disparu — rien à faire */ }
+    const antwort = aktuelle.eingabe
+      ? { ok: !!ja, text: ja ? String(freitext || "") : "" }
+      : !!ja;
+    try { aktuelle.aufloesen(antwort); } catch { /* l'appelant a disparu — rien à faire */ }
   };
 
   return (
@@ -37,7 +43,8 @@ export default function FrageHost() {
       abbrechenLabel={aktuelle.abbrechenLabel}
       gefahr={aktuelle.gefahr !== false}
       wort={aktuelle.wort || null}
-      onOk={() => antworten(true)}
+      eingabe={aktuelle.eingabe || null}
+      onOk={(freitext) => antworten(true, freitext)}
       onAbbrechen={() => antworten(false)}
     />
   );

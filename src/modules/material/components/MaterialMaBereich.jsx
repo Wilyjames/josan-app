@@ -7,6 +7,7 @@
 // ============================================================
 import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
+import { frage } from "../../../lib/frage.js";
 import { clean } from "../../../lib/format.js";
 import { berlinZeit } from "../../../lib/dates.js";
 import { getFile, prepFile, saveFile } from "../../../lib/files.js";
@@ -166,7 +167,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
             <div className="kf-lt-akt no-print" style={{gap:6,flexWrap:"wrap"}}>
               <button className="ma-mat-return" disabled={!!b.fotoId&&!uebergabeDetails[b.id]?.fotoGeprueft} onClick={async()=>{
                 const d=uebergabeDetails[b.id]||{};
-                if(!window.confirm(tt("Material geprüft und ALLES erhalten?")))return;
+                if(!await frage({titel:tt("Material geprüft und ALLES erhalten?"),gefahr:false,okLabel:tt("Ja, alles erhalten")}))return;
                 try{let fotoId=null;if(d.foto){fotoId="matan-"+Date.now();await saveFile(fotoId,d.foto);}
                   await mat.uebergabeBestaetigen(b.id,maName,{zustand:d.zustand||"einsatzbereit",notiz:d.notiz,maengel:d.maengel,fotoId,fotoName:d.foto?d.foto.name:null,annahme:"voll"});
                   toast&&toast(tt("Empfang bestätigt — alles angenommen ✓"));}catch(err){toast&&toast(err.message,"err");}}}>✓ {tt("Alles annehmen")}</button>
@@ -179,7 +180,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
                     toast&&toast(tt("Teilannahme dokumentiert — der Rest geht zurück ✓"));}catch(err){toast&&toast(err.message,"err");}}}>◐ {tt("Teilannahme bestätigen")}</button>}
               <button className="btn-ghost sm" onClick={async()=>{
                 const d=uebergabeDetails[b.id]||{};
-                if(!window.confirm(tt("Material wirklich KOMPLETT ablehnen? Es geht zurück ins Lager.")))return;
+                if(!await frage({titel:tt("Material wirklich KOMPLETT ablehnen?"),details:tt("Es geht zurück ins Lager.")}))return;
                 try{let fotoId=null;if(d.foto){fotoId="matan-"+Date.now();await saveFile(fotoId,d.foto);}
                   await mat.uebergabeBestaetigen(b.id,maName,{zustand:d.zustand||"einsatzbereit",notiz:d.notiz,maengel:d.maengel,fotoId,fotoName:d.foto?d.foto.name:null,annahme:"abgelehnt"});
                   toast&&toast(tt("Ablehnung dokumentiert — Material geht zurück"));}catch(err){toast&&toast(err.message,"err");}}}>✗ {tt("Ablehnen")}</button>

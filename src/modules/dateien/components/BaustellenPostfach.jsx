@@ -14,6 +14,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import DokumentWaehler from "../../datencenter/components/DokumentWaehler.jsx";
 import { tt, activeLocale } from "../../../i18n.js";
+import { frage } from "../../../lib/frage.js";
 import { C } from "../../../styles.js";
 import { DAYS_S, dateLabel, dayDate } from "../../../lib/dates.js";
 import { clean, uid, euro } from "../../../lib/format.js";
@@ -460,7 +461,7 @@ export default function BaustellenPostfach(props) {
 
   const delLn = async () => {
     if (!kannSchreiben || !kasten) return;
-    if (typeof window !== "undefined" && !window.confirm(tt("Leistungsnachweis dieser Baustelle wirklich entfernen?"))) return;
+    if (!await frage({ titel: tt("Leistungsnachweis dieser Baustelle wirklich entfernen?") })) return;
     try {
       const cur = await sGet("state:ln", {});
       const prefix = `${kasten.weekTag}|${kasten.bi}|`;
@@ -476,7 +477,7 @@ export default function BaustellenPostfach(props) {
 
   const delRechnung = async () => {
     if (!kannSchreiben || !kasten) return;
-    if (typeof window !== "undefined" && !window.confirm(tt("Rechnungs-Zuordnung dieser Baustelle wirklich entfernen?"))) return;
+    if (!await frage({ titel: tt("Rechnungs-Zuordnung dieser Baustelle wirklich entfernen?") })) return;
     try {
       await rechnungRepository.aufheben({ key: `${kasten.weekTag}|${kasten.bi}`, akteur, baustelle: kasten.title });
       updateWeek(kasten.wi, (ww) => { const b = ww.blocks[kasten.bi]; if (!b) return; b.rechnr = ""; b.days.forEach((D) => { if (D) D.re = ""; }); });
@@ -486,7 +487,7 @@ export default function BaustellenPostfach(props) {
 
   const delTankbeleg = async (b) => {
     if (!kannSchreiben || !b) return;
-    if (typeof window !== "undefined" && !window.confirm(tt("Diesen Tankbeleg wirklich entfernen?"))) return;
+    if (!await frage({ titel: tt("Diesen Tankbeleg wirklich entfernen?") })) return;
     try {
       const belegObj = ((fuelreq && fuelreq.belege) || []).find((x) => x.id === b.belegId);
       await lnManagementRepository.tankbelegAufheben({ belegId: b.belegId, akteur, baustelle: kasten.title });

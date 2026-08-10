@@ -8,6 +8,7 @@
 // ============================================================
 import { useRef, useState } from "react";
 import { tt, activeLocale } from "../../../i18n.js";
+import { frage } from "../../../lib/frage.js";
 import { prepFile, saveFile, getFile } from "../../../lib/files.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { uid } from "../../../lib/format.js";
@@ -71,7 +72,7 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
   };
 
   const loeschen = async (a) => {
-    if (typeof confirm === "function" && !confirm(tt("Diesen Anschlag löschen?"))) return;
+    if (!await frage({ titel: tt("Diesen Anschlag löschen?"), text: a && a.titel })) return;
     await an.loeschen(a.id);
     toast && toast(tt("Anschlag gelöscht"));
   };

@@ -10,6 +10,7 @@
 // ============================================================
 import { useEffect, useMemo, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
+import { frage } from "../../../lib/frage.js";
 import { C } from "../../../styles.js";
 import { clean } from "../../../lib/format.js";
 import { berlinDatum, berlinZeit } from "../../../lib/dates.js";
@@ -183,9 +184,18 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
   const ausgabeStornieren = async (o) => {
     const offenJetzt = Math.max(0, (o.menge || 0) - (o.inPruefung || 0));
     if (!(offenJetzt > 0)) return toast && toast(tt("Alles bereits in Prüfung — zuerst dort entscheiden."), "warn");
-    const grund = window.prompt(`${tt("Ausgabe stornieren")} — ${o.name} · ${o.baustelle}\n${tt("Grund (Pflicht — z. B. Baustelle storniert, nicht abgeholt)")}`);
-    if (grund == null || !clean(grund)) return;
-    if (!window.confirm(`${tt("Ausgabe stornieren?")}\n\n${o.name} · ${offenJetzt} · ${o.baustelle}\n→ ${tt("zurück ins Lager (sofort, ohne Prüfung)")}`)) return;
+    // Deux fenêtres système pour un seul geste — le motif PUIS la confirmation.
+    // Une seule boîte : le motif y est obligatoire (le bouton reste fermé tant
+    // qu'il manque), et ce qu'on va faire est écrit au-dessus.
+    const a = await frage({
+      titel: tt("Ausgabe stornieren?"),
+      text: `${o.name} · ${offenJetzt} · ${o.baustelle}`,
+      details: "→ " + tt("zurück ins Lager (sofort, ohne Prüfung)"),
+      eingabe: { label: "Grund (Pflicht — z. B. Baustelle storniert, nicht abgeholt)", pflicht: true },
+      okLabel: tt("Stornieren"),
+    });
+    if (!a.ok) return;
+    const grund = a.text;
     try {
       await mat.bewegungBuchen({ artikelId: o.artikelId, typ: "rueckgabe", baustelle: o.baustelle,
         menge: offenJetzt, wer, zustand: "einsatzbereit",
@@ -194,16 +204,24 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
   const journalLoeschen = async (b) => {
-    const grund = window.prompt(tt("Grund der Löschung (wird mit Ihrem Namen protokolliert)"));
-    if (grund == null || !clean(grund)) return;
-    if (!window.confirm(`${tt("Diese Verlaufszeile wirklich löschen?")}\n\n${(artById.get(b.artikelId)||{}).name || b.artikelId} · ${b.menge} · ${b.baustelle || "—"}`)) return;
-    await mat.bewegungLoeschen(b.id, wer, grund); toast && toast(tt("Verlaufszeile gelöscht und protokolliert"));
+    const a = await frage({
+      titel: tt("Diese Verlaufszeile wirklich löschen?"),
+      text: `${(artById.get(b.artikelId) || {}).name || b.artikelId} · ${b.menge} · ${b.baustelle || "—"}`,
+      eingabe: { label: "Grund der Löschung (wird mit Ihrem Namen protokolliert)", pflicht: true },
+    });
+    if (!a.ok) return;
+    await mat.bewegungLoeschen(b.id, wer, a.text); toast && toast(tt("Verlaufszeile gelöscht und protokolliert"));
   };
   const journalLeeren = async () => {
-    const grund = window.prompt(tt("Grund für das Zurücksetzen (Pflicht)"));
-    if (grund == null || !clean(grund)) return;
-    if (!window.confirm(tt("Material-Dashboard wirklich vollständig zurücksetzen? Inventar und QR-Einstellungen bleiben erhalten."))) return;
-    await mat.bewegungenLeeren(wer, grund); toast && toast(tt("Material-Dashboard zurückgesetzt und protokolliert"));
+    // Remise à zéro d'un tableau de bord entier : motif obligatoire ET mot.
+    const a = await frage({
+      titel: tt("Material-Dashboard wirklich vollständig zurücksetzen?"),
+      details: tt("Inventar und QR-Einstellungen bleiben erhalten."),
+      eingabe: { label: "Grund für das Zurücksetzen (Pflicht)", pflicht: true },
+      wort: tt("ZURÜCKSETZEN"), okLabel: tt("Zurücksetzen"),
+    });
+    if (!a.ok) return;
+    await mat.bewegungenLeeren(wer, a.text); toast && toast(tt("Material-Dashboard zurückgesetzt und protokolliert"));
   };
 
   // ============================================================
@@ -529,9 +547,12 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
 
       {tab === "vorschlaege" &&
         <MaterialVorschlaege mat={mat} weeks={weeks} mitarbeiter={mitarbeiter} wer={wer} toast={toast}
-          onAktion={(v)=>{const a=inventar.find((x)=>x.id===v.artikelId);if(!a)return;
-            const details=`${v.titel}\n\n${v.detail}\n\n${tt("Baustelle")}: ${v.baustelle||"—"}\n${tt("Menge")}: ${v.menge||"—"}\n\n${tt("Die Buchung erfolgt erst am Ende der geöffneten QR-Prozedur.")}`;
-            if(!window.confirm(details))return;setVorschlagAktion(v);setAktiv(a);setAktivEinheit(null);}} />}
+          onAktion={async(v)=>{const a=inventar.find((x)=>x.id===v.artikelId);if(!a)return;
+            if(!await frage({titel:v.titel,gefahr:false,text:v.detail,
+              details:`${tt("Baustelle")}: ${v.baustelle||"—"}\n${tt("Menge")}: ${v.menge||"—"}\n\n`
+                +tt("Die Buchung erfolgt erst am Ende der geöffneten QR-Prozedur."),
+              okLabel:tt("Weiter")}))return;
+            setVorschlagAktion(v);setAktiv(a);setAktivEinheit(null);}} />}
 
       {tab === "pruefung" &&
         <section className="sec">

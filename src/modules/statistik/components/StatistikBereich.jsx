@@ -12,6 +12,7 @@
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { tt, activeLocale } from "../../../i18n.js";
+import { frage } from "../../../lib/frage.js";
 import { buildGeld } from "../../../lib/geld.js";
 // n°108 : les Nachträge GENEHMIGT remontent chez le Statistiker — le pont.
 import { projekteRepository, PROJEKTE_QK } from "../../projekte/repository.js";
@@ -151,7 +152,11 @@ function ZuordnungTab({ st, data, toast, drole }) {
   // Affectation EN MASSE (Wortlaut 19.07) : accepter tous les Vorschläge d'un coup.
   const alleAnnehmen = async () => {
     if (!offen.length) return;
-    if (typeof window !== "undefined" && !window.confirm(tt("Alle offenen Vorschläge übernehmen?"))) return;
+    if (!await frage({
+      titel: tt("Alle offenen Vorschläge übernehmen?"), gefahr: false,
+      text: `${offen.length} ${tt("Vorschlag/Vorschläge")}`,
+      okLabel: tt("Übernehmen"),
+    })) return;
     setBusy(true);
     try {
       for (const kp of offen) await kostenZuordnen({ kostenId: kp.id, status: "bestaetigt",

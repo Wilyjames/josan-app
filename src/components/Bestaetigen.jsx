@@ -29,12 +29,16 @@ import { wortStimmt } from "../lib/frage.js";
 export default function Bestaetigen({
   titel, text, details = null,
   okLabel = null, abbrechenLabel = null,
-  gefahr = true, wort = null,
+  gefahr = true, wort = null, eingabe = null,
   onOk, onAbbrechen,
 }) {
   const okRef = useRef();
-  const [eingabe, setEingabe] = useState("");
-  const frei = wortStimmt(wort, eingabe);
+  const [wortEingabe, setWortEingabe] = useState("");
+  const [freitext, setFreitext] = useState("");
+  // Un texte OBLIGATOIRE bloque aussi le bouton — c'est la leçon du n°19 :
+  // un motif que l'on peut sauter n'est pas un motif.
+  const textOk = !eingabe || !eingabe.pflicht || !!freitext.trim();
+  const frei = wortStimmt(wort, wortEingabe) && textOk;
 
   // Échap = annuler. Le focus part sur ANNULER, jamais sur le bouton rouge :
   // une pression sur Entrée par réflexe ne doit rien détruire.
@@ -60,6 +64,23 @@ export default function Bestaetigen({
           {details && (
             <div className="hint" style={{ marginTop: 10, whiteSpace: "pre-line" }}>{details}</div>
           )}
+          {eingabe && (
+            <div style={{ marginTop: 12 }}>
+              <div className="hint" style={{ marginBottom: 6 }}>
+                {tt(eingabe.label || "Bemerkung")}
+                {eingabe.pflicht ? " *" : ` (${tt("optional")})`}
+              </div>
+              {eingabe.mehrzeilig
+                ? <textarea className="inp" rows={3} style={{ width: "100%" }}
+                    aria-label={tt(eingabe.label || "Bemerkung")}
+                    placeholder={eingabe.platzhalter ? tt(eingabe.platzhalter) : ""}
+                    value={freitext} onChange={(e) => setFreitext(e.target.value)} />
+                : <input className="inp" style={{ width: "100%" }}
+                    aria-label={tt(eingabe.label || "Bemerkung")}
+                    placeholder={eingabe.platzhalter ? tt(eingabe.platzhalter) : ""}
+                    value={freitext} onChange={(e) => setFreitext(e.target.value)} />}
+            </div>
+          )}
           {wort && (
             <div style={{ marginTop: 12 }}>
               <div className="hint" style={{ marginBottom: 6 }}>
@@ -68,7 +89,7 @@ export default function Bestaetigen({
               <input
                 className="inp" autoComplete="off" autoCapitalize="characters" spellCheck="false"
                 aria-label={tt("Zum Bestätigen dieses Wort eingeben:") + " " + wort}
-                value={eingabe} onChange={(e) => setEingabe(e.target.value)}
+                value={wortEingabe} onChange={(e) => setWortEingabe(e.target.value)}
                 placeholder={wort} style={{ width: "100%" }} />
             </div>
           )}
@@ -80,7 +101,7 @@ export default function Bestaetigen({
           <button className="btn-prim" style={gefahr ? { background: C.red } : undefined}
             disabled={!frei} aria-disabled={!frei}
             title={frei ? undefined : tt("Zum Bestätigen dieses Wort eingeben:") + " " + wort}
-            onClick={() => frei && onOk && onOk()}>{okLabel || tt("OK, löschen")}</button>
+            onClick={() => frei && onOk && onOk(freitext)}>{okLabel || tt("OK, löschen")}</button>
         </div>
       </div>
     </div>
