@@ -4172,3 +4172,68 @@ dieser Baustelle »** — un chat à une personne se nomme au lieu de faire croi
 lisibles.
 
 **S-124 — PASS.**
+
+---
+
+# S-125 — LE SAKRA ÉCRIT AU BUREAU, ET LE BUREAU RÉPOND
+
+**Le SOLL :** message reçu, **et réponse possible**. Les deux moitiés comptent —
+un canal qui part sans revenir n'est pas un canal.
+
+Écrit depuis `FINALTEST-MA-02`, Sakra de `FINALTEST-BAU-001`, par
+`Chat → Disposition` :
+
+```
+SAKRA-TEST S-125 Zufahrt Tor 3 ist gesperrt, brauchen Anweisung
+```
+
+| Étape | Mesure |
+|---|---|
+| envoi | en base : `from: ma · topic: allgemein · rd: false` |
+| réception | menu de la Disposition : **`Mitteilungen 1 → 2`** ; la liste montre `FINALTEST-MA-02 •` avec l'aperçu et la pastille `1` |
+| réponse | envoyée depuis le fil du bureau |
+| retour | chez le Sakra : onglet **`Chat 1`**, puis les deux messages face à face |
+
+```
+SAKRA-TEST S-125 …                    ALLGEMEIN · 10.08., 21:56   ✎ 🗑
+ANTWORT S-125 Tor 3 gesperrt …        Disposition · ALLGEMEIN · 10.08., 22:02
+```
+
+Le routage est **affiché à l'écran**, sous le champ : *« Das Thema steuert, wer
+antwortet: Lohn → Lohnbüro · Kraftstoff → Kraftstoff-Verantwortlicher ·
+Material → Materialverwaltung · Allgemein/Problem → Einsatzleitung »*. Le sujet
+choisi était `Allgemein` — l'Einsatzleitung, conformément.
+
+Et le message du Sakra porte ✎ 🗑 : *« Eigene Nachrichten kannst du 30 Minuten
+lang bearbeiten oder löschen »* — on peut se corriger, pas réécrire l'histoire.
+
+**S-125 — PASS.**
+
+## ⚠ LA LIMITE DE LA « MITARBEITER-ANSICHT » — J'AI FAILLI ÉCRIRE UN FAUX DÉFAUT
+
+En jouant S-125 j'ai vu, dans la vue Mitarbeiter, le sélecteur de langue passer
+à `FR` **sans que rien ne se traduise** : `<html lang>` restait `de`, la langue
+stockée `de`, et tous les textes allemands. Reproduit proprement avec un vrai
+événement de changement — donc pas un artefact de pilotage.
+
+**Ce n'est pourtant PAS un défaut du produit.** La langue active se décide
+ligne 852 de `legacy/App.jsx` :
+
+```js
+setActiveLang((screen === "ma" && session?.name)
+  ? (mitarbeiter.find(m => m.name === session.name)?.sprache || ui.lang || "de")
+  : (ui.lang || "de"));
+```
+
+La langue du Mitarbeiter ne s'applique que dans une **vraie session ouvrier**
+(`screen === "ma"`). La `Mitarbeiter-Ansicht` de l'Administrator rend avec
+`screen === "dispo"` : la condition est fausse, on retombe sur `ui.lang`.
+
+**Conséquence pour la suite du test :** tout ce qui dépend de la SESSION n'est
+pas fidèlement reproduit par cette vue. Ce qui dépend du NOM (plan,
+confirmations, chat, matériel, messages) l'est — c'est ce que S-124 et S-126
+viennent de prouver. La langue, non.
+
+Je le consigne comme **réserve de méthode**, au même titre que la réserve
+serveur de S-135/S-136 : la vue prouve ce qu'une personne voit, pas ce qu'une
+session décide.
