@@ -4,7 +4,7 @@ export {
   fgVorschlagRepository, FAHRG_VORSCHLAG_KEY,
   fahrgemeinschaftenRepository, FAHRGN_KEY,
   fgRegelnRepository, FAHRG_REGELN_KEY,
-  fgProblemRepository, FAHRG_PROBLEM_KEY,
+  fgProblemRepository, FAHRG_PROBLEM_KEY, FG_PROBLEM_EMPFAENGER,
 } from "./repository.js";
 export {
   freiePlaetze, ueberbelegt, fahrtenNach, maFahrtAm, doppelFahrer,

@@ -60,7 +60,7 @@ import { unterkunftRepository, UNTERKUNFT_QK, maUnterkunftAm, maHausStatus,
   unterkunftFuerBaustelle,
   unterkunftRegelnRepository, unterkunftProblemMelden, UNTERKUNFT_PROBLEM_EMPFAENGER, REGELN_STANDARD,
   unterkunftZuordnungRepository, kapazitaetsBilanz } from "../modules/unterkunft/index.js";
-import { fahrgemeinschaftenRepository, fgProblemRepository, fgVorschlagRepository, maFgStatusAm, kraftstoffKonflikte } from "../modules/fahrgemeinschaft/index.js";
+import { fahrgemeinschaftenRepository, fgProblemRepository, fgVorschlagRepository, maFgStatusAm, kraftstoffKonflikte, FG_PROBLEM_EMPFAENGER } from "../modules/fahrgemeinschaft/index.js";
 import { schichtBereitschaft, BEREITSCHAFT_FARBE, BEREITSCHAFT_WORT } from "../lib/bereitschaft.js";
 // §5.2 : ce qui est PRÊT avant la Schicht, ce qui est COMPLET après.
 import { abschlussAmpel, AMPEL_FARBE, AMPEL_WORT } from "../modules/durchfuehrung/abschluss.js";
@@ -6136,7 +6136,13 @@ function MaFahrgemeinschaftPanel({me,name,toast}){
     try{
       await fgProblemRepository.melden({fgId:f.id,typ,
         text:`${name} (${f.baustelle} ${f.datum}): ${text}`},name);
-      toast&&toast("✓ "+tt("Gemeldet — die Einsatzleitung entscheidet"));
+      // n°53 (suite) — MÊME MENSONGE QUE CÔTÉ UNTERKUNFT, ET JE N'AVAIS
+      // CORRIGÉ QU'UN DES DEUX. Ce texte ne nommait que l'Einsatzleitung alors
+      // que la Fahrgemeinschaft est prévenue depuis le n°53. Il se lit
+      // désormais DANS la liste : les deux messages ont maintenant la même
+      // règle, et aucun ne peut vieillir seul.
+      toast&&toast("✓ "+tt("Gemeldet — informiert:")+" "
+        +FG_PROBLEM_EMPFAENGER.map(d=>tt(DROLE_LABEL[d]||d)).join(", "));
     }catch(e){toast&&toast(tt(e.message),"err");}};
   return(<Sec n="🚗" t={tt("MEINE FAHRGEMEINSCHAFT")}
     sub={tt("Mit wem du fährst, wann und wo ihr euch trefft. Absagen bitte MIT Grund — deine Schicht bleibt davon unberührt.")}>
