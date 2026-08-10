@@ -2974,3 +2974,52 @@ cloche n'existait pas et la créance dormait sans destinataire.
 Et la phrase de l'écran des candidats mérite d'être citée — elle dit la règle
 n°34 mieux que le cahier : *« was hier steht, ist noch kein Nachtrag: es ist
 der Hinweis, dass einer fällig sein könnte »*.
+
+## Suite du passage navigateur — droits et communication (S-121 → S-140)
+
+**S-082 / S-121 · PASS.** Le clic sur la cloche du LN-Management ouvre le bon
+écran **ET la bonne semaine** — `KW 33`, celle du Nachweis visé — avec la
+Baustelle cible en tête, marquée `kf-item rot · 2× abgelehnt`. Ce n'est plus
+une liste générique : c'était le défaut n°39, et il est éteint.
+
+**S-137 / S-138 / S-140 · PASS, mesurés profil par profil à l'écran** (les
+quatorze, un par un) :
+
+```
+System-Health (= diagnose)  →  Administrator SEUL        · 13 autres : —
+MITARBEITER-ANSICHT         →  Administrator + GF        · 12 autres : —
+Zahlen-Cockpit              →  Administrator + GF
+Berichte                    →  Administrator + GF
+```
+
+Note de méthode : la vue `diagnose` s'appelle **« System-Health »** dans le
+menu. Ma première passe cherchait le mot « Diagnose » et concluait « absent
+partout » — y compris chez l'Administrator, ce qui aurait été un faux défaut.
+Vérifier le LIBELLÉ avant de conclure : un test qui cherche le mauvais mot rend
+un verdict faux dans les deux sens.
+
+Menus bornés, contrôlés à l'écran :
+
+| Profil | entrées | ce qu'il n'a PAS |
+|---|---|---|
+| Materialwirtschaft | 17 | Lohn · Statistik · Projekte · System-Health |
+| Unterkunft | 19 | Lohn · Fuhrpark technique · System-Health |
+| Kraftstoff | 28 | Lohn · Projekte · System-Health |
+| Fuhrpark | 29 | Lohn · Projekte · System-Health |
+| Verwaltung | 31 | Lohn · Zahlen-Cockpit · System-Health |
+| Administrator | 147 | — (dont la vue Mitarbeiter de chacun) |
+
+La Verwaltung porte sa propre section `PERSONAL & KOSTEN` — Dokumente &
+Scheine, Schulungen, Urlaub, PSA, Medizin. Unterlagen — conforme au métier que
+son 🪪 annonce désormais (défaut n°43).
+
+**S-129 / S-147 · PASS**, et la même phrase répond aux deux :
+
+```
+📥 Mein Bereich  ·  🗄 Ganzes Haus
+In deinem Bereich liegt nichts. 🗄 Ganzes Haus zeigen (1)
+```
+
+Le profil voit d'abord son propre Bereich ; quand celui-ci est vide, l'app ne
+laisse pas un écran muet — elle dit ce qui existe ailleurs, **avec le compte**,
+et propose le geste.
