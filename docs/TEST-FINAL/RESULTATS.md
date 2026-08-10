@@ -3554,6 +3554,80 @@ production : le banc a vu ce que l'écran cachait. Suite **5404/5404**.
 
 ---
 
+# F13 · S-131 — LE VERLAUF, MESURÉ À L'ÉCRAN
+
+*Mesure prise lors de la session du 11.08 sur la production `DmGqk3FF`, et
+consignée ici après coup — elle n'a pas été refaite aujourd'hui.*
+
+**SOLL** : « qui a fait quoi » — un journal consultable, nominatif, qui montre
+l'état d'avant et celui d'après, et qu'on ne peut pas retoucher.
+
+**IST**, écran `Verlauf (wer hat was getan)` :
+
+```
+65 Einträge · 10 Domänen
+👤 <auteur> · <acte> · avant → après
+Nur Lesen: ein Verlauf wird nie korrigiert
+```
+
+**PASS.** Les trois exigences se lisent d'un coup :
+- **65 entrées sur 10 domaines** — le journal couvre bien toute l'app, pas un
+  module ;
+- **chaque acte porte son auteur** (`👤`) **et son avant → après** — c'est ce
+  qui distingue une trace d'un simple compteur : on peut refaire le chemin ;
+- **« Nur Lesen »** — le journal ne se corrige pas. Un registre qu'on peut
+  réécrire ne prouve rien, et l'écran le dit lui-même au lieu de le sous-entendre.
+
+**S-132 à S-134 restent dus** (filtres, export, portée par rôle), et **S-135 /
+S-136 gardent leur réserve serveur** : prouver qu'un profil ne PEUT pas lire un
+Bereich demande la vraie session serveur, pas l'écran. Ils ne seront jamais
+déclarés PASS depuis le navigateur seul.
+
+---
+
+# DÉFAUT n°51 — CENT TRADUCTIONS CORRIGÉES N'ARRIVAIENT JAMAIS À L'ÉCRAN
+
+Trouvé en regardant pourquoi `npm run lint` rendait **102 erreurs** — un bruit
+qu'on avait cessé de lire.
+
+## La mesure
+
+`src/i18n.auto.js` portait **100 clés dupliquées**, dont **56 avec des valeurs
+différentes**. En JavaScript, dans un littéral d'objet, **c'est la dernière qui
+gagne** — or les corrections de vocabulaire étaient insérées **en tête** de bloc
+par les scripts d'ajout. Chacune était donc morte à l'arrivée.
+
+| Clé | Écrit (mort) | Affiché |
+|---|---|---|
+| `Bemerkung zum Abschluss? (… kommt in den Verlauf)` | « … entre au **journal** » | « … vient dans **le cours** » |
+| `Werksreset ausführen` | « Remettre en **sortie d'usine** » | « Effectuer une réinitialisation d'usine » |
+| `Stornieren` | « Annuler **la sortie** » | « Annuler » |
+| `Monat schließen` | « **Clôturer** le mois » | « Fermer le mois » |
+
+« Verlauf » rendu par « le cours » : le mot juste existait trente lignes plus
+haut et n'était jamais lu.
+
+## Pourquoi il ne se voyait pas
+
+**À l'exécution, l'objet chargé a DÉJÀ perdu ses doublons.** Aucun écran, aucun
+test de rendu ne pouvait le montrer : la clé existe, elle rend une chaîne, elle
+est simplement la mauvaise. Le seul témoin était le lint, et ses 102 lignes
+identiques ne se lisaient plus.
+
+## La correction
+
+On garde **la première** occurrence — la main délibérée — et on supprime les
+suivantes : l'inverse de ce que fait JavaScript. Les cinq langues portent
+désormais exactement **4006 clés** chacune.
+
+**5 tests structurels**, dont celui qui rend le défaut mesurable sans lire une
+seule traduction : *ce qui est **écrit** doit égaler ce qui est **chargé***. Si
+un doublon revient, ces deux comptes divergent.
+
+Lint : **102 → 0**. Suite **5416/5416**, déployé (`D7Li9uo_`).
+
+---
+
 # CE QUI RESTE — ÉTAT AU 10.08 AU SOIR
 
 ## 1. La correction de Wilfrid : la vue Mitarbeiter existait déjà
@@ -3577,9 +3651,11 @@ session, sinon on prouve l'écran sans prouver le verrou.
 
 ## 2. Les 33 scénarios sans démonstration à l'écran
 
-Sur les 65 scénarios de S-086 à S-150, **32 ont une démonstration**, **33 n'en
+Sur les 65 scénarios de S-086 à S-150, **34 ont une démonstration**, **31 n'en
 ont pas** — ils sont verts au banc, et le banc ne prouve pas l'écran (c'est la
 leçon du n°46 : *le banc était vert, et l'app mentait*).
+
+*Mis à jour le 11.08 : S-086 et S-131 sont mesurés à l'écran et passent.*
 
 | Famille | Scénarios |
 |---|---|
@@ -3587,7 +3663,7 @@ leçon du n°46 : *le banc était vert, et l'app mentait*).
 | Projekte & Lohn | S-100 → S-104 · S-106 · S-108 · S-109 · S-110 |
 | Statistik | S-117 |
 | Chat & Mitteilungen | S-124 · S-125 · S-126 · S-127 |
-| Verlauf & droits | S-131 → S-136 · S-139 |
+| Verlauf & droits | ~~S-131~~ **PASS** · S-132 → S-136 · S-139 |
 | Offline, concurrence, limites | S-141 → S-144 · S-148 · S-149 · S-150 |
 
 Neuf passent par la vue Mitarbeiter (S-087, S-108, S-124 → S-126,
