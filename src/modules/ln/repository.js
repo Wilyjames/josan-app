@@ -21,6 +21,7 @@ import { weekEinsaetze } from "../../lib/woche.js";
 import { isSakraFn } from "../../lib/lohn.js";
 import { slug } from "../../lib/format.js";
 import { demoPreviewDataUrl } from "../../lib/files.js";
+import { notificationsRepository } from "../notifications/repository.js";
 import { sakraSchichten } from "./logic.js";
 
 export const LN_KEY = "state:ln"; // clé v1 — lue/écrite à l'identique
@@ -173,10 +174,12 @@ const _lnRepositoryRoh = {
         const lnId = args.lnId || await lnIdFinden(args.key);
         return rpcEinreichen({ lnId, dateiId: args.fileId });
       })().catch((e) => console.error("[ln] RPC", e));
+    const vorher = (await kv.list())[args.key] || null;
     const res = await kv.einreichen(args);
     // Miroir tables : le sidecar v2kv doit refléter le rec v1 fraîchement
     // écrit, sinon la lecture tables rendrait l'état d'AVANT le dépôt.
     if (dualSchreiben()) spiegleLnRec(args.key, res.rec);
+    await meldeEingereicht(args, vorher);
     return res;
   },
 
@@ -186,6 +189,57 @@ const _lnRepositoryRoh = {
     return res;
   },
 };
+// ============================================================
+//  Test final 10.08 · S-081 / S-082 — LE DÉPÔT N'AVERTISSAIT PERSONNE.
+//
+//  Le Wortlaut donne la chaîne mot pour mot : « Sakra termine sa Schicht →
+//  dépose son LN → **LN-Management reçoit la notification** → ouvre
+//  précisément le LN → le refuse → … ». Les deux maillons du milieu
+//  manquaient.
+//
+//  Mesuré : sur les cinq notifications du module, quatre partent au
+//  Mitarbeiter (`ln_angefordert`, `ln_akzeptiert`, `ln_abgelehnt`) ou au
+//  Teamleiter (`ln_eskalation`), une à l'Einsatzleitung (`ln_klaerung`).
+//  AUCUNE ne part au LN-Management quand un Nachweis arrive. Son travail
+//  n'avait pas de déclencheur : il fallait qu'il pense à ouvrir son écran
+//  et à comparer sa liste d'hier avec celle d'aujourd'hui. Le module
+//  Material a le sien depuis le 17.07 (`materialGeplantNotif`, « déclencheur
+//  de son travail ») ; celui-ci l'attendait encore.
+//
+//  Le second dépôt d'une même clé est une CORRECTION après refus — c'est le
+//  deuxième contrôle du §S-085, et il ne se lit pas comme un premier dépôt.
+//  Le message le dit, l'id reste le même : ré-envoyer REMPLACE, jamais
+//  n'empile.
+//
+//  Best-effort : une cloche muette n'annule pas un dépôt (Wortlaut 2018).
+// ============================================================
+async function meldeEingereicht(args, vorher) {
+  try {
+    const key = String((args && args.key) || "");
+    const teile = key.split("|");
+    if (teile.length < 3) return;
+    const d = +teile.pop(), bi = +teile.pop(), weekTag = teile.join("|");
+    const korrektur = !!(vorher && vorher.st === "abgelehnt");
+    const wer = String((args && args.wer) || "").trim();
+    const bau = String((args && args.baustelle) || "").trim();
+    const datum = String((args && args.datumLabel) || "").trim();
+    const anzahl = Array.isArray(args && args.dateien) ? args.dateien.length : (args && args.fileId ? 1 : 0);
+    await notificationsRepository.sende({
+      id: `ln-eingereicht:${key}`,
+      an: "dispo:lnb",
+      typ: korrektur ? "ln_korrigiert" : "ln_eingereicht",
+      prioritaet: "wichtig",
+      titel: korrektur ? "Leistungsnachweis korrigiert — 2. Prüfung"
+        : "Leistungsnachweis eingereicht",
+      text: [bau || "Baustelle", datum, wer, anzahl > 1 ? `${anzahl} Dateien` : ""]
+        .filter(Boolean).join(" · "),
+      // S-082 : le clic doit ouvrir CE Nachweis, pas la liste. `lnKey` porte
+      // la ligne exacte ; `weekTag` la semaine à charger avant de la chercher.
+      ziel: { view: "ln", weekTag, bi, tag: d, lnKey: key },
+    });
+  } catch (e) { console.warn("[ln] Benachrichtigung LN-Management", e); }
+}
+
 // Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin
 // ne se chevauchent plus — la seconde relit ce que la première a écrit.
 // Sans cette file, cinq enregistrements lancés ensemble n'en laissaient

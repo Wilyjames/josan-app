@@ -12,7 +12,7 @@
 //  haken LN/RE du plan). Le LNView v1 reste accessible via l'onglet « Klassisch »
 //  (passé en prop `klassisch`) — rien n'est cassé.
 // ============================================================
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { tt, activeLocale } from "../../../i18n.js";
 import DokumentWaehler from "../../datencenter/components/DokumentWaehler.jsx";
@@ -25,6 +25,7 @@ import {
   wochenTage, boxenImZeitraum, boxenNachAnr, anrDerBoxen,
   kaestenDerWoche, kaestenImZeitraum, kaestenNachAnr, anrDerKaesten,
   tankbelegeProKasten, sakraZiele,
+  dateienVonEintrag, ungeleseneDateien, entscheidungGesperrt,
 } from "../management.js";
 // Cahier §3/§4 (Bloc 4.3) : le fil de clarification rattaché à la Schicht.
 import { klaerungRepository, klaerungenFuer, KLAERUNG_QK } from "../klaerung.js";
@@ -72,8 +73,19 @@ function ContactActions({ tel, mail }) {
 
 export default function LnManagementView(props) {
   const { data, week, wi, updateWeek, lnState = {}, setLnState, msgs, setMsgs, toast,
-    akteur = "LN-Management", klassisch, rechnreg = null, drole } = props;
+    akteur = "LN-Management", klassisch, rechnreg = null, drole, lnZiel = null } = props;
   const [seg, setSeg] = useState("zeitraum");
+  // ------------------------------------------------------------
+  //  Test final 10.08 · S-082 — « OUVRE PRECISEMENT LE LN ».
+  //  La cloche menait a l'ecran, jamais a la ligne : le manager arrivait
+  //  sur l'onglet « Ohne LN (Zeitraum) » et devait retrouver son jour dans
+  //  la liste de la semaine. Le deep-link ouvre l'onglet PAR JOUR, amene la
+  //  carte a l'ecran et la marque — un surlignage qui s'eteint tout seul,
+  //  pour ne pas rester allume sur une decision deja prise.
+  // ------------------------------------------------------------
+  const [fokusKey, setFokusKey] = useState("");
+  const [zielT, setZielT] = useState(null);
+  const fokusRef = useRef(null);
   // AUDIT 06.08 (JOSAN-P1-016) — n°110(b) promet « X Schichten ohne LN » AU
   // LN-MANAGER. `lnFehltGesamt` avait été écrite pour cela… et n'était appelée
   // NULLE PART (seul son test la connaissait). La bannière ne lisait que
@@ -139,18 +151,58 @@ export default function LnManagementView(props) {
   const geoeffnet = useRef(new Set());
   const [, bump] = useState(0);
 
+  // Le clic de cloche est un ÉVÉNEMENT, pas un état : on ajuste pendant le
+  // rendu (motif React « adjusting state when a prop changes »), et l'effet ne
+  // fait plus que le défilement. Le surlignage n'a pas besoin de minuterie —
+  // la carte quitte la file dès que le LN est accepté.
+  if (lnZiel && lnZiel.key && lnZiel.t !== zielT) {
+    setZielT(lnZiel.t);
+    setSeg("offen");
+    setFokusKey(lnZiel.key);
+  }
+  useEffect(() => {
+    if (!fokusKey || !fokusRef.current || !fokusRef.current.scrollIntoView) return;
+    const t = setTimeout(() => fokusRef.current
+      && fokusRef.current.scrollIntoView({ block: "center", behavior: "smooth" }), 80);
+    return () => clearTimeout(t);
+  }, [fokusKey]);
+
   const wTage = week ? wochenTage(week) : [];
 
   if (!week) return <div className="empty">{tt("Keine Woche vorhanden.")}</div>;
 
-  const oeffnen = async (e) => {
-    if (!e.fileId) return;
-    geoeffnet.current.add(e.key); bump((x) => x + 1);
-    const f = await getFile(e.fileId);
+  // ------------------------------------------------------------
+  //  Test final 10.08 · S-083/S-084 — LE CIRCUIT ÉTAIT BLOQUÉ.
+  //
+  //  Mesuré en production : sur un Nachweis reçu, « ✓ Akzeptieren » et
+  //  « ✕ Ablehnen » restaient GRIS après avoir ouvert le fichier, et la
+  //  mention ambre « · zuerst öffnen » continuait de réclamer une lecture
+  //  qui venait d'avoir lieu. Le LN-Management ne pouvait donc NI accepter
+  //  NI refuser : tout le circuit LN s'arrêtait là, en silence.
+  //
+  //  La cause est le Wortlaut 57 (« plusieurs PDF pour un Leistungsnachweis ») :
+  //  le bouton par fichier passe le DESCRIPTEUR `{fileId, fname}`, pas
+  //  l'entrée. `oeffnen` marquait `e.key` — donc `undefined` — et le verrou
+  //  ne s'ouvrait jamais. Une règle juste, un paramètre changé sous elle.
+  //
+  //  On marque désormais le FICHIER lu, pas la ligne. Deux conséquences
+  //  voulues : un Nachweis de trois PDF n'est « lu » qu'une fois les trois
+  //  ouverts — le juger sur la première page n'est pas le juger ; et un
+  //  Nachweis CORRIGÉ porte de nouveaux fileId, donc il se relit. Avec
+  //  l'ancien marquage par ligne, le deuxième contrôle du §S-085 pouvait
+  //  se donner sans rien rouvrir.
+  // ------------------------------------------------------------
+  const dateienVon = (e) => dateienVonEintrag(e);
+  const oeffnen = async (e, d) => {
+    const datei = d || e;
+    if (!datei || !datei.fileId) return;
+    geoeffnet.current.add(datei.fileId); bump((x) => x + 1);
+    const f = await getFile(datei.fileId);
     if (!f) return toast && toast(tt("Datei nicht gefunden (evtl. gelöscht)"), "err");
-    downloadDataUrl(e.fname || "Leistungsnachweis", f.data);
+    downloadDataUrl(datei.fname || "Leistungsnachweis", f.data);
   };
-  const mussOeffnen = (e) => e.fileId && !geoeffnet.current.has(e.key);
+  const ungelesen = (e) => ungeleseneDateien(e, geoeffnet.current);
+  const mussOeffnen = (e) => entscheidungGesperrt(e, geoeffnet.current);
 
   const akzeptieren = async (e) => {
     if (mussOeffnen(e)) return toast && toast(tt("Bitte zuerst den Nachweis öffnen"), "warn");
@@ -244,8 +296,12 @@ export default function LnManagementView(props) {
     const empfLabel = zz.anTeam
       ? `${tt("an ganze Team (kein Sakra)")}: ${zz.ziele.join(", ") || "—"}`
       : `${tt("an Sakra")}: ${zz.ziele.join(", ")}`;
+    const fokus = fokusKey && fokusKey === e.key;
     return (
-      <div key={e.key} className="ln-card">
+      <div key={e.key} className="ln-card" ref={fokus ? fokusRef : null}
+        style={fokus ? { outline: `2px solid ${C.amber}`, outlineOffset: 2, borderRadius: 10 } : undefined}>
+        {fokus && <div className="hint" style={{ color: C.amber, fontWeight: 700 }}>
+          ↳ {tt("Aus der Benachrichtigung geöffnet")}</div>}
         <div className="ln-card-h">
           <span className="ln-card-tag">{tt(DAYS_S[e.d])} {e.dd ? dateLabel(e.dd) : ""}</span>
           <b className="ln-card-t">🛠 {e.title}</b>
@@ -289,10 +345,13 @@ export default function LnManagementView(props) {
         {/* Fichiers reçus — Wortlaut 57 : un LN peut porter PLUSIEURS PDF. */}
         {e.fileId &&
           <div className="ln-card-z">
-            {((e.rec && Array.isArray(e.rec.dateien) && e.rec.dateien.length)
-              ? e.rec.dateien : [{ fileId: e.fileId, fname: e.fname }]).map((d, di) =>
-              <button key={d.fileId || di} className="linkbtn" onClick={() => oeffnen(d)}>📎 {d.fname || tt("Nachweis ansehen")}</button>)}
-            {mussOeffnen(e) && <span className="fns" style={{ color: C.amber }}>· {tt("zuerst öffnen")}</span>}
+            {dateienVon(e).map((d, di) =>
+              <button key={d.fileId || di} className="linkbtn" onClick={() => oeffnen(e, d)}>
+                {geoeffnet.current.has(d.fileId) ? "✓" : "📎"} {d.fname || tt("Nachweis ansehen")}</button>)}
+            {mussOeffnen(e) && <span className="fns" style={{ color: C.amber }}>
+              · {dateienVon(e).length > 1
+                ? `${ungelesen(e).length}/${dateienVon(e).length} ${tt("noch ungelesen")}`
+                : tt("zuerst öffnen")}</span>}
           </div>}
 
         {/* Actions */}

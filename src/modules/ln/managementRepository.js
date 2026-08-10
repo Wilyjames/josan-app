@@ -141,8 +141,24 @@ const _lnManagementRepositoryRoh = {
     // AUDIT 24.07 : le refus était seulement JOURNALISÉ. Celui qui a déposé le
     // LN n'en savait rien — il ne pouvait donc jamais en fournir un corrigé, et
     // le chantier restait non facturable sans que personne ne s'en aperçoive.
-    const motiv = [grundLabel(grundId), String(note || "").trim()].filter(Boolean).join(" — ");
     const L = sprache || "de";
+    // ------------------------------------------------------------
+    //  Test final 10.08 · S-083 — LE MOTIF DOIT PARLER SA LANGUE.
+    //
+    //  Mesuré en production, Sakra en roumain : l'ENVELOPPE arrivait
+    //  traduite — « Dovadă de prestație respinsă · Dovada ta de prestație
+    //  (LN) a fost respinsă » — et le MOTIF, seul contenu actionnable,
+    //  restait en allemand : « Unleserlich / schlechte Qualität ». Sept
+    //  motifs au catalogue, aucun traduit nulle part. Celui qui doit
+    //  corriger lisait donc une phrase polie dans sa langue et une consigne
+    //  dans une autre.
+    //
+    //  Le motif STANDARDISÉ appartient à l'app : il se traduit. La NOTE
+    //  libre, non — un humain l'a écrite dans ses mots, et l'app n'invente
+    //  pas sa traduction. Le Sakra reçoit donc sa consigne dans sa langue,
+    //  et le commentaire tel qu'il a été écrit.
+    // ------------------------------------------------------------
+    const motiv = [ttFor(L, grundLabel(grundId)), String(note || "").trim()].filter(Boolean).join(" — ");
     try {
       if (maId)
         await notificationsRepository.sende({

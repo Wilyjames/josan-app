@@ -73,6 +73,10 @@ export function useSakraLn(data, name, { onSync } = {}) {
         fname: dateien[0] && dateien[0].fname, dateien,
         wer: name, lnId: eintrag.lnId || null,
         zeitraum: zeitraum || eintrag.zeitraum || null,
+        // S-082 : de quoi nommer la ligne dans la cloche du LN-Management —
+        // la clé seule ne dit ni le chantier ni le jour.
+        baustelle: eintrag.baustelle || "",
+        datumLabel: eintrag.dd ? dateLabel(eintrag.dd) : "",
       });
       if (onSyncRef.current) await onSyncRef.current();
       refresh();

@@ -167,6 +167,37 @@ export function lnManagementListe(week, lnState = {}, sd = null) {
  *  si l'équipe ne compte AUCUN Sakra.
  *  @returns { ziele:[names], sakras:[names], anTeam:bool } — `ziele` = les
  *  destinataires effectifs ; `anTeam` = vrai si fallback équipe entière. */
+// ------------------------------------------------------------
+//  Test final 10.08 · S-084 — « IL FAUT L'AVOIR LU ».
+//
+//  La règle vivait dans le composant, en deux lignes, et elle s'est cassée
+//  au moment où un Leistungsnachweis a pu porter PLUSIEURS PDF
+//  (Wortlaut 57) : le bouton par fichier passe le descripteur
+//  `{fileId, fname}`, l'ouverture marquait `e.key` — donc `undefined` — et
+//  les deux boutons de décision restaient gris pour toujours. Le circuit LN
+//  s'arrêtait là, en silence, en production.
+//
+//  Elle vit ici maintenant, pure et testable : on marque le FICHIER lu.
+//  Un Nachweis de trois PDF n'est lu qu'une fois les trois ouverts (le juger
+//  sur la première page n'est pas le juger), et un Nachweis corrigé porte de
+//  nouveaux fileId — il se relit, ce que le marquage par ligne permettait
+//  d'éviter au deuxième contrôle.
+// ------------------------------------------------------------
+/** Tous les fichiers d'un Nachweis — un seul (v1) ou la liste (Wortlaut 57). */
+export function dateienVonEintrag(e) {
+  if (e && e.rec && Array.isArray(e.rec.dateien) && e.rec.dateien.length) return e.rec.dateien;
+  return (e && e.fileId) ? [{ fileId: e.fileId, fname: e.fname || "" }] : [];
+}
+
+/** Ce qui reste à ouvrir avant de pouvoir décider. `gelesen` = Set de fileId. */
+export function ungeleseneDateien(e, gelesen) {
+  const g = gelesen && typeof gelesen.has === "function" ? gelesen : new Set();
+  return dateienVonEintrag(e).filter((d) => d && d.fileId && !g.has(d.fileId));
+}
+
+/** La porte : décider exige d'avoir ouvert TOUT ce qui a été déposé. */
+export const entscheidungGesperrt = (e, gelesen) => ungeleseneDateien(e, gelesen).length > 0;
+
 export function sakraZiele(e) {
   const fns = (e && e.teamFns) || [];
   let sakras = [...new Set(fns.filter((m) => isSakraFn(m.funktion)).map((m) => m.name).filter(Boolean))];

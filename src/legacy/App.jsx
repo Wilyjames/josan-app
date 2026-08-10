@@ -1143,6 +1143,8 @@ function Dispo(props){
   const[view,setView]=useState(allow[0]||"cockpit");
   const[menuOpen,setMenuOpen]=useState(false);
   const[planZiel,setPlanZiel]=useState(null); // deep-link cloche → ouvrir un Kasten « en grand » (Wortlaut 18.07)
+  // Test final 10.08 · S-082 : deep-link cloche → LE Leistungsnachweis, pas la liste.
+  const[lnZiel,setLnZiel]=useState(null);
   // Deep-link QR matériel : ?mat=<id> (scanné par l'appareil photo natif) →
   // ouvre l'écran Material > Verfolgung sur cet article. On nettoie l'URL.
   const[matDeepId,setMatDeepId]=useState(()=>{try{return new URLSearchParams(window.location.search).get("mat")||null;}catch{return null;}});
@@ -1255,7 +1257,10 @@ function Dispo(props){
               if(idx>=0&&data.weeks[idx])setWi(idx);
               if(z.view)go(z.view);
               // Notif dynamique : au clic, ouvrir le Kasten concerné EN GRAND (deep-link PlanEdit)
-              if(z.view==="plan"&&z.bi!=null)setPlanZiel({bi:z.bi,weekTag:z.weekTag||null,t:Date.now()});}}/>
+              if(z.view==="plan"&&z.bi!=null)setPlanZiel({bi:z.bi,weekTag:z.weekTag||null,t:Date.now()});
+              // S-082 : « ouvre PRECISEMENT le LN » — l'ecran seul laissait
+              // le manager chercher sa ligne dans une liste de la semaine.
+              if(z.view==="ln"&&z.lnKey)setLnZiel({key:z.lnKey,weekTag:z.weekTag||null,t:Date.now()});}}/>
           <button className="mbt" title={tt("Suche in der ganzen App")} onClick={()=>setSucheOpen(true)}>🔎</button>
           {/* m-dup : outils déjà présents dans le pied du tiroir ☰ → masqués sur
               petit écran pour que la barre tienne sur UNE ligne (titre lisible). */}
@@ -1332,7 +1337,7 @@ function Dispo(props){
         {["statzuord","rentab","statkosten","defizit"].includes(view)&&
           <StatistikBereich view={view} data={data} fin={props.fin} setFin={props.setFin} fuelwk={props.fuelwk}
             rechnreg={props.rechnreg} ist={props.ist} toast={props.toast} goto={go} drole={drole}/>}
-        {view==="ln"&&<LnManagementView {...props} week={week} wi={wi} drole={drole}
+        {view==="ln"&&<LnManagementView {...props} week={week} wi={wi} drole={drole} lnZiel={lnZiel}
           akteur={DROLE_LABEL[drole]||"LN-Management"}
           klassisch={<LNView {...props} week={week} drole={drole}/>}/>}
         {/* Wortlaut 24.07 (15) : DATENCENTER — tous les documents de l'app en un
