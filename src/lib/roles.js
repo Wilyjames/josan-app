@@ -91,7 +91,7 @@ export const DISPO_ALLOW={
  // Verlauf global). Niveau stats_voll (§3.4). Ses vues propres = koord
  // (Koordinations-Cockpit), todosall (Aufgaben aller Abteilungen + zuweisen),
  // ziele (Tages-/Wochenziele), ueberwachung (Fortschritt zugewiesener Aufgaben).
- teamleiter:["datencenter","unterkunft","fahrgemeinschaft","koord","todosall","ziele","ueberwachung","cockpit",...STATS_BASE,"finanzen","fuel","material","matverfolgung","ln","wa","unbest","durchfuehrung","msgs","antr","abwesenheiten","notation","verlauf","projekte","todos","konto","showroom"],
+ teamleiter:["unterkunft","fahrgemeinschaft","koord","todosall","ziele","ueberwachung","cockpit",...STATS_BASE,"finanzen","fuel","material","matverfolgung","ln","wa","unbest","durchfuehrung","msgs","antr","abwesenheiten","notation","verlauf","projekte","todos","konto","showroom"],
  // Wortlaut 23.07 (11) : l'Einsatzleitung a accès au FUHRPARK (Übersicht
  // voitures, Führerscheine, protocoles) pour planifier entsprechend.
  // Cahier §9 (Bloc 3, 04.08) : Unterkunft (🏠) + Fahrgemeinschaft — la planification
@@ -100,7 +100,7 @@ export const DISPO_ALLOW={
  // Einsatzleiter ; Geschäftsführer ; Admin. » — l'Einsatzleitung reçoit
  // lohnauto en LECTURE : le LohnBereich ne lui montre QUE le suivi Büro/
  // Baustelle (segments réduits), sans saisie ni validation.
- einsatzleiter:["datencenter","cockpit",...STATS_BASE,"matverfolgung","unterkunft","fahrgemeinschaft","fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","wa","unbest","durchfuehrung","msgs","antr","abwesenheiten","lohnauto","notation","todos","konto","showroom"],
+ einsatzleiter:["cockpit",...STATS_BASE,"matverfolgung","unterkunft","fahrgemeinschaft","fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","wa","unbest","durchfuehrung","msgs","antr","abwesenheiten","lohnauto","notation","todos","konto","showroom"],
  // P7 : le Statistiker consolide TOUS les Kosten qui remontent (Lohn/Kraftstoff/
  // Material/kosten_positionen) avec Vorschlag de Zuordnung, calcule la rentabilité
  // par chantier (auto + Pauschal-Umlage carburant), erfasst ses propres Kosten
@@ -110,19 +110,39 @@ export const DISPO_ALLOW={
  // où), les ABSENCES (un absent libère un lit — c'est la donnée qui commande
  // le taux d'occupation) et la Fahrgemeinschaft en LECTURE, puisque le départ
  // d'un covoiturage part de l'hébergement actif avant l'adresse privée.
- unterkunft:["datencenter","unterkunft","fahrgemeinschaft",...STATS_BASE,"abwesenheiten","msgs","todos","konto","showroom"],
+ unterkunft:["unterkunft","fahrgemeinschaft",...STATS_BASE,"abwesenheiten","msgs","todos","konto","showroom"],
  // DÉCISION 08.08 — FAHRGEMEINSCHAFT, profil à part entière. Son module, plus
  // les deux sources dont sa logique dépend : l'UNTERKUNFT (point de départ) et
  // la flotte en lecture (Fahrzeugliste + Auto↔Mitarbeiter : savoir qui a une
  // voiture est la condition d'un covoiturage).
- fahrgemeinschaft:["datencenter","fahrgemeinschaft","unterkunft",...STATS_BASE,"fzliste","fzzuord","abwesenheiten","msgs","todos","konto","showroom"],
+ fahrgemeinschaft:["fahrgemeinschaft","unterkunft",...STATS_BASE,"fzliste","fzzuord","abwesenheiten","msgs","todos","konto","showroom"],
  // AUDIT 08.08 — le Statistiker était le SEUL profil sans « msgs ». Personne
  // ne pouvait lui écrire depuis l'app, et lui ne pouvait répondre à personne :
  // il devait consolider les coûts de toutes les Abteilungen sans messagerie.
- statistiker:["datencenter",...STATS_BASE,"rentab","statzuord","statkosten","defizit","projekte","finanzen","msgs","todos","konto","showroom"],
+ statistiker:[...STATS_BASE,"rentab","statzuord","statkosten","defizit","projekte","finanzen","msgs","todos","konto","showroom"],
  // A4 : + le pack STATS_BASE (dont "plan" en LECTURE SEULE — PlanEdit gèle
  // toute mutation pour ce rôle, sauf la colonne « mit Auto » §3.2).
- kraftstoff:["datencenter","fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","fzversicherung","fzkosten",...STATS_BASE,"fuel","msgs","todos","konto","showroom"],
+ // ------------------------------------------------------------
+ //  LES DEUX CONSIGNES, DANS L'ORDRE — à lire avant de « corriger » ceci.
+ //
+ //  Le Wortlaut dit DEUX choses sur Kraftstoff et Fuhrpark, et la seconde
+ //  révise la première :
+ //
+ //   ① « tout le menu fuhrpark qui est dans kraftstoß doit etre transferer
+ //      au profil fuhrpark et EFFACER de kraftstoff » → transfert net.
+ //   ② plus tard : « le kraftstoß manager doit avoir COMPLETEMENT ACCES au
+ //      fuhrparkt EN MODE LESEN UNIQUEMENT nur ».
+ //
+ //  ② l'emporte : le Kraftstoff garde donc les onze écrans `fz*`, mais EN
+ //  LECTURE. « Ne pas mélanger les profils » (17.07) sépare les MÉTIERS et
+ //  l'écriture — pas le droit de regarder.
+ //
+ //  Le 11.08 j'ai retiré ces onze vues en ne citant que ① ; le test
+ //  `audit.menues` (d) l'a refusé, et il avait raison. La séparation qui
+ //  compte est celle de l'ÉCRITURE : voir SCHREIB_BEREICHE plus bas, où
+ //  `fuhrpark` n'appartient qu'au Fuhrpark.
+ // ------------------------------------------------------------
+ kraftstoff:["fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","fzversicherung","fzkosten",...STATS_BASE,"fuel","msgs","todos","konto","showroom"],
  // Fuhrpark = profil SÉPARÉ de Kraftstoff (Wortlaut 17.07 : « fuhrpark est
  // un profil à lui tout seul … ses menus doivent être ultra détaillés » ;
  // 18.07 : transfert net depuis Kraftstoff). SIX menus détaillés :
@@ -130,7 +150,7 @@ export const DISPO_ALLOW={
  // J-60/J-30 (fzwartung) · Ereignisse (fzereignis) · Fahrten je Fahrzeug
  // reconstituées (fzfahrten) · Kfz-Kosten → Statistiker/Verwaltung (fzkosten).
  // + Wochenplan (Lesen, colonne fahrzeug) & pack stats de base (§3.4).
- fuhrpark:["datencenter","fahrgemeinschaft",...STATS_BASE,"fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","fzversicherung","fzkosten","msgs","todos","konto","showroom"],
+ fuhrpark:["fahrgemeinschaft",...STATS_BASE,"fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","fzversicherung","fzkosten","msgs","todos","konto","showroom"],
  // Verwaltung (P5) : cinq menus DÉTAILLÉS — Dokumente/Scheine (pilote le blocage
  // planbar J-30/J-7), Ausbildung/Schulungen, Urlaub-Verwaltung (Übertrag 31.03),
  // Kosten (remontent au Statistiker P7), medizinische Unterlagen (accès loggé
@@ -140,13 +160,13 @@ export const DISPO_ALLOW={
  // métier — elle tient déjà les Kosten, les assurances et taxes véhicules en
  // font partie ; elles ne remontaient qu'au Kraftstoff et au Fuhrpark.
  // (« Abwesenheiten » y était déjà : rien à ajouter de ce côté.)
- verwaltung:["datencenter","unterkunft",...STATS_BASE,"dokumente","schulungen","urlaubverw","kosten","psakleidung","medizinisch","fzversicherung","fzkosten","stamm","antr","abwesenheiten","msgs","todos","konto","showroom"],
- lohn:["datencenter",...STATS_BASE,"lohnauto","lohnmonat","lohn","loehne","antr","abwesenheiten","msgs","todos","konto","showroom"],
- material:["datencenter",...STATS_BASE,"material","matverfolgung","msgs","todos","konto","showroom"],
- lnb:["datencenter",...STATS_BASE,"ln","speicher","msgs","todos","konto","showroom"],
+ verwaltung:["unterkunft",...STATS_BASE,"dokumente","schulungen","urlaubverw","kosten","psakleidung","medizinisch","fzversicherung","fzkosten","stamm","antr","abwesenheiten","msgs","todos","konto","showroom"],
+ lohn:[...STATS_BASE,"lohnauto","lohnmonat","lohn","loehne","antr","abwesenheiten","msgs","todos","konto","showroom"],
+ material:[...STATS_BASE,"material","matverfolgung","msgs","todos","konto","showroom"],
+ lnb:[...STATS_BASE,"ln","speicher","msgs","todos","konto","showroom"],
  // n°108 : le Projektmanager — Projekte & Nachträge + le socle commun.
  // « projekte » en TÊTE : c'est sa vue d'atterrissage (allow[0]).
- projektmanager:["projekte","datencenter",...STATS_BASE,"rentab","msgs","todos","konto","showroom"]};
+ projektmanager:["projekte",...STATS_BASE,"rentab","msgs","todos","konto","showroom"]};
 // ---------- Multi-profils par compte (un e-mail → plusieurs rôles) ----------
 // Wortlaut 18.07 : « le multiple profil pour un email ». Un compte peut porter
 // plusieurs droles (profiles.droles = tableau). On renvoie la liste dédupliquée
