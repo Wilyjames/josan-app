@@ -3554,6 +3554,34 @@ production : le banc a vu ce que l'écran cachait. Suite **5404/5404**.
 
 ---
 
+# F09 · S-088 — UN JOUR ANNULÉ NE RÉCLAME AUCUN NACHWEIS
+
+**SOLL** : un jour `Storniert` n'exige pas de Leistungsnachweis.
+
+**Le piège de cette mesure** : constater qu'un chantier est *absent* de l'écran
+LN ne prouve rien s'il a simplement disparu du plan. Il fallait donc d'abord
+établir qu'il **existe** et qu'il est **annulé**.
+
+**Au Wochenplan, KW 33** — la journée est bien là, et bien annulée :
+
+```
+FINALTEST-BAU-007   STORNIERT   07:00-15:00   InfraGo
+   Daniel Hebinger · 100 SI      FINALTEST-MA-04 · 100 SI
+```
+
+Deux personnes planifiées dessus. **À l'écran Leistungsnachweise**, sur la même
+semaine, `FINALTEST-BAU-007` n'apparaît **nulle part** :
+
+- pas de Baustellenbox dans `Ohne LN (Zeitraum)` (badge **1** — seule BAU-002) ;
+- pas de carte dans `Nach Tag` (**4** cartes : BAU-001 Mo/Di, BAU-002 Mo/Di) ;
+- pas dans les compteurs (`2 OHNE LN`, `4 OHNE RE`) ni dans la bannière.
+
+**PASS.** L'exclusion est cohérente d'un bout à l'autre de l'écran — et elle est
+la même règle que celle mesurée en S-079 : `oLN` exclut `Storniert`, et lui seul
+(un Ausfall, payé ou non, reste dû — Wortlaut 55).
+
+---
+
 # F13 · S-131 — LE VERLAUF, MESURÉ À L'ÉCRAN
 
 *Mesure prise lors de la session du 11.08 sur la production `DmGqk3FF`, et
@@ -3651,15 +3679,15 @@ session, sinon on prouve l'écran sans prouver le verrou.
 
 ## 2. Les 33 scénarios sans démonstration à l'écran
 
-Sur les 65 scénarios de S-086 à S-150, **34 ont une démonstration**, **31 n'en
+Sur les 65 scénarios de S-086 à S-150, **35 ont une démonstration**, **30 n'en
 ont pas** — ils sont verts au banc, et le banc ne prouve pas l'écran (c'est la
 leçon du n°46 : *le banc était vert, et l'app mentait*).
 
-*Mis à jour le 11.08 : S-086 et S-131 sont mesurés à l'écran et passent.*
+*Mis à jour le 11.08 : S-086, S-088 et S-131 sont mesurés à l'écran et passent.*
 
 | Famille | Scénarios |
 |---|---|
-| LN & Clarification | S-086 · S-087 · S-088 · S-089 · S-090 |
+| LN & Clarification | ~~S-086~~ **PASS** · S-087 · ~~S-088~~ **PASS** · S-089 · S-090 |
 | Projekte & Lohn | S-100 → S-104 · S-106 · S-108 · S-109 · S-110 |
 | Statistik | S-117 |
 | Chat & Mitteilungen | S-124 · S-125 · S-126 · S-127 |
@@ -3865,7 +3893,23 @@ un Zeitraum vide n'accepte aucun jour.
 le test qui interdit la correction facile. Suite complète **5411/5411**,
 déployée en production (`BZS35bO1`).
 
-**Re-vérification à l'écran : EN ATTENTE.** La session Disposition s'est
-déconnectée entre-temps et je ne saisis pas de mot de passe. Le correctif est en
-ligne et prouvé au banc ; **tant qu'il n'est pas revu à l'écran, il n'est pas
-PASS** — un banc vert n'est jamais un PASS.
+## RE-VÉRIFIÉ À L'ÉCRAN — prod `D7Li9uo_`, profil LN-Management
+
+Les deux vues disent enfin la même chose du même jour :
+
+| | avant | après |
+|---|---|---|
+| `Nach Tag` · Mo 10.08 · BAU-001 | `✕ ABGELEHNT · OHNE LN · 2× ESKALATION` | **`✓ AKZEPTIERT · OHNE RE`** |
+| `Nach Tag` · Di 11.08 · BAU-001 | — | **`✓ AKZEPTIERT · OHNE RE`** |
+| Bannière | `🚨 3 Schicht(en) OHNE LN` | **`🚨 2`** |
+| Compteurs | — | **`2 OHNE LN` · `4 OHNE RE` · `0 ZU PRÜFEN`** |
+| Onglet `Ohne LN (Zeitraum)` | — | badge **1** (seule BAU-002 reste) |
+
+Le compte se referme exactement : **4 jours-box dus, moins les 2 couverts par le
+Zeitraum accepté, égale 2**. Bannière, compteurs, vue par box et vue par jour
+concordent — c'est cette concordance qui manquait.
+
+Et `OHNE RE` demeure sur les deux jours acceptés : l'ordre du §S-090 tient, le
+Nachweis d'abord, la facture ensuite.
+
+**n°50 — PASS après correction.**
