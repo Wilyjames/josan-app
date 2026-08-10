@@ -55,10 +55,32 @@ const kv = {
    *  restent le premier (rétrocompat v1 : tous les anciens lecteurs vivent). */
   async einreichen({ key, fileId, fname, wer, quelle, dateien = null, zeitraum = null }) {
     const ln = await sGet(LN_KEY, {});
+    const alt = ln[key] || null;
     const alle = Array.isArray(dateien) && dateien.length
       ? dateien.filter((d) => d && d.fileId).map((d) => ({ fileId: d.fileId, fname: d.fname || "" }))
       : (fileId ? [{ fileId, fname: fname || "" }] : []);
     const rec = {
+      // ------------------------------------------------------------
+      //  Test final 10.08 · S-085 — LA CORRECTION EFFAÇAIT LE COMPTE DES
+      //  REFUS QU'ELLE RÉPONDAIT.
+      //
+      //  `ablehnen` compte : `anzahl = (rec.anzahlAblehnungen || 0) + 1`, et
+      //  escalade au Teamleiter à partir de 2. Mais ce dépôt-ci reconstruit
+      //  le rec DE ZÉRO — le compteur repartait donc à 0 à chaque
+      //  correction, et le deuxième refus se croyait le premier.
+      //
+      //  Mesuré en production : deux refus successifs sur le MÊME
+      //  Leistungsnachweis (FINALTEST-BAU-001, Sakra FINALTEST-MA-02),
+      //  cloche du Teamleiter — aucune escalade, ni la première fois ni la
+      //  seconde. Le seuil du §S-085 était inatteignable par construction :
+      //  pour être refusé deux fois, il faut avoir été redéposé entre les
+      //  deux, et c'est précisément ce geste qui remettait le compte à zéro.
+      //
+      //  Le nombre de refus est de l'HISTOIRE : il survit au dépôt suivant.
+      //  Le motif et la note, eux, ne survivent pas — ils décrivaient le
+      //  fichier d'avant, celui-ci n'a pas encore été jugé.
+      // ------------------------------------------------------------
+      ...(alt && +alt.anzahlAblehnungen > 0 ? { anzahlAblehnungen: +alt.anzahlAblehnungen } : {}),
       st: "hochgeladen",
       quelle: quelle || "sakra",
       fileId: (alle[0] && alle[0].fileId) || null,
@@ -220,6 +242,12 @@ async function meldeEingereicht(args, vorher) {
     if (teile.length < 3) return;
     const d = +teile.pop(), bi = +teile.pop(), weekTag = teile.join("|");
     const korrektur = !!(vorher && vorher.st === "abgelehnt");
+    // S-085 : dire QUEL contrôle c'est. Deux raisons, et la seconde n'est pas
+    // décorative — un message rigoureusement identique au précédent n'est pas
+    // réécrit (règle des sentinelles), donc il garderait son « déjà lu ».
+    // Sans ce numéro, la troisième correction arrivait muette et lue.
+    // Un refus derrière soi = le contrôle qui vient est le deuxième.
+    const runde = (+(vorher && vorher.anzahlAblehnungen) || 0) + 1;
     const wer = String((args && args.wer) || "").trim();
     const bau = String((args && args.baustelle) || "").trim();
     const datum = String((args && args.datumLabel) || "").trim();
@@ -229,7 +257,7 @@ async function meldeEingereicht(args, vorher) {
       an: "dispo:lnb",
       typ: korrektur ? "ln_korrigiert" : "ln_eingereicht",
       prioritaet: "wichtig",
-      titel: korrektur ? "Leistungsnachweis korrigiert — 2. Prüfung"
+      titel: korrektur ? `Leistungsnachweis korrigiert — ${runde}. Prüfung`
         : "Leistungsnachweis eingereicht",
       text: [bau || "Baustelle", datum, wer, anzahl > 1 ? `${anzahl} Dateien` : ""]
         .filter(Boolean).join(" · "),

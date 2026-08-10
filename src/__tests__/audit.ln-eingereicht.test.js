@@ -105,11 +105,23 @@ describe("S-085 · le deuxième dépôt est une CORRECTION, et il ne s'empile pa
     // le LN-Management refuse
     const ln = await sGet(LN_KEY, {});
     const { sSet } = await import("../lib/storage.js");
-    await sSet(LN_KEY, { ...ln, [KEY]: { ...ln[KEY], st: "abgelehnt", motiv: "Dokument unleserlich" } });
+    await sSet(LN_KEY, { ...ln, [KEY]: { ...ln[KEY], st: "abgelehnt", motiv: "Dokument unleserlich", anzahlAblehnungen: 1 } });
     await deponieren({ fileId: "f9", fname: "LN-korr.pdf", dateien: [{ fileId: "f9", fname: "LN-korr.pdf" }] });
     const [n] = await anLnb();
     expect(n.typ, "ce n'est plus un premier dépôt").toBe("ln_korrigiert");
     expect(n.titel).toMatch(/2\. Prüfung/);
+  });
+
+  it("⑧b la TROISIÈME correction ne se fait pas passer pour la deuxième", async () => {
+    const { sSet } = await import("../lib/storage.js");
+    await deponieren();
+    let ln = await sGet(LN_KEY, {});
+    await sSet(LN_KEY, { ...ln, [KEY]: { ...ln[KEY], st: "abgelehnt", anzahlAblehnungen: 2 } });
+    await deponieren({ fileId: "f3", fname: "v3.pdf", dateien: [{ fileId: "f3", fname: "v3.pdf" }] });
+    const [n] = await anLnb();
+    // Sans ce numéro, le message était rigoureusement identique au précédent :
+    // non réécrit (règle des sentinelles), donc reçu « déjà lu ».
+    expect(n.titel).toMatch(/3\. Prüfung/);
   });
 
   it("⑨ un premier dépôt reste un premier dépôt", async () => {
@@ -224,6 +236,93 @@ describe("S-083 · le refus arrive dans la langue du Sakra", () => {
     await refuser("ro");
     const [n] = await anMa();
     expect(n.text, "on ne traduit pas les mots de quelqu'un d'autre").toContain("Foto unscharf");
+  });
+
+  it("⑳b l'escalade parle la langue du BUREAU, pas celle du Sakra", async () => {
+    // Trouvé en vérifiant la correction précédente, en production : la cloche
+    // du Teamleiter recevait « Ilizibil / calitate slabă ». Un texte n'a pas
+    // une langue, il a un lecteur.
+    const { sSet } = await import("../lib/storage.js");
+    await sSet(LN_KEY, { [KEY]: { st: "abgelehnt", anzahlAblehnungen: 1 } });
+    await lnManagementRepository.ablehnen({
+      key: KEY, rec: { st: "abgelehnt", anzahlAblehnungen: 1 }, grundId: "unleserlich",
+      note: "", akteur: "LN-Management", baustelle: "FINALTEST-BAU-001",
+      wer: "FINALTEST-MA-02", maId: "ma-02", sprache: "ro" });
+    const [esk] = (await notificationsRepository.list({ art: "dispo", drole: "teamleiter" }))
+      .filter((n) => n.typ === "ln_eskalation");
+    expect(esk.text).toContain("Unleserlich / schlechte Qualität");
+    expect(esk.text).not.toContain("Ilizibil");
+    // …et le Sakra, lui, garde sa langue.
+    const [ma] = (await notificationsRepository.list({ art: "ma", id: "ma-02" }))
+      .filter((n) => n.typ === "ln_abgelehnt");
+    expect(ma.text).toContain("Ilizibil / calitate slabă");
+  });
+});
+
+// ============================================================
+//  S-085 — « UNE escalade Teamleiter, pas deux » … encore fallait-il UNE.
+//
+//  `ablehnen` compte les refus et escalade au Teamleiter à partir du 2ᵉ.
+//  Mais le dépôt reconstruisait le rec DE ZÉRO : le compteur repartait à 0
+//  à chaque correction, et le deuxième refus se croyait le premier.
+//
+//  Mesuré en production : deux refus successifs sur le même Nachweis
+//  (FINALTEST-BAU-001, Sakra FINALTEST-MA-02) — cloche du Teamleiter,
+//  aucune escalade. Le seuil était inatteignable par construction : pour
+//  être refusé deux fois il faut avoir été redéposé entre les deux, et
+//  c'est ce geste-là qui remettait le compte à zéro.
+// ============================================================
+describe("S-085 · l'escalade au 2ᵉ refus", () => {
+  const refuser = () => lnManagementRepository.ablehnen({
+    key: KEY, rec: (MEM["state:ln"] || {})[KEY] || null, grundId: "unleserlich",
+    note: "", akteur: "LN-Management", baustelle: "FINALTEST-BAU-001",
+    wer: "FINALTEST-MA-02", maId: "ma-02", sprache: "de",
+  });
+  const anTeamleiter = async () =>
+    (await notificationsRepository.list({ art: "dispo", drole: "teamleiter" }))
+      .filter((n) => n.typ === "ln_eskalation");
+
+  it("㉑ le compte des refus survit à la correction", async () => {
+    await deponieren();
+    const r1 = await refuser();
+    expect(r1.anzahl).toBe(1);
+    await deponieren({ fileId: "f2", fname: "korr.pdf", dateien: [{ fileId: "f2", fname: "korr.pdf" }] });
+    const ln = await sGet(LN_KEY, {});
+    expect(ln[KEY].anzahlAblehnungen, "l'histoire ne s'efface pas").toBe(1);
+    expect(ln[KEY].st, "…mais le fichier n'est plus jugé").toBe("hochgeladen");
+    expect(ln[KEY].motiv, "le motif décrivait le fichier d'avant").toBeUndefined();
+  });
+
+  it("㉒ le DEUXIÈME refus escalade — ce qui n'arrivait jamais", async () => {
+    await deponieren();
+    const r1 = await refuser();
+    expect(r1.eskalation, "un premier refus n'escalade pas").toBe(false);
+    expect(await anTeamleiter()).toHaveLength(0);
+    await deponieren({ fileId: "f2", fname: "korr.pdf", dateien: [{ fileId: "f2", fname: "korr.pdf" }] });
+    const r2 = await refuser();
+    expect(r2.anzahl).toBe(2);
+    expect(r2.eskalation).toBe(true);
+    const esk = await anTeamleiter();
+    expect(esk).toHaveLength(1);
+    expect(esk[0].titel).toMatch(/2× abgelehnt/);
+    expect(esk[0].prioritaet).toBe("kritisch");
+  });
+
+  it("㉓ un TROISIÈME refus n'ajoute pas une deuxième escalade", async () => {
+    await deponieren();
+    await refuser();
+    await deponieren({ fileId: "f2", dateien: [{ fileId: "f2", fname: "b.pdf" }] });
+    await refuser();
+    await deponieren({ fileId: "f3", dateien: [{ fileId: "f3", fname: "c.pdf" }] });
+    const r3 = await refuser();
+    expect(r3.anzahl).toBe(3);
+    expect(await anTeamleiter(), "UNE escalade, pas trois").toHaveLength(1);
+  });
+
+  it("㉔ un premier dépôt tout neuf ne porte aucun passif", async () => {
+    await deponieren();
+    const ln = await sGet(LN_KEY, {});
+    expect(ln[KEY].anzahlAblehnungen).toBeUndefined();
   });
 });
 

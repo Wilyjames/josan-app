@@ -157,8 +157,17 @@ const _lnManagementRepositoryRoh = {
     //  libre, non — un humain l'a écrite dans ses mots, et l'app n'invente
     //  pas sa traduction. Le Sakra reçoit donc sa consigne dans sa langue,
     //  et le commentaire tel qu'il a été écrit.
+    //
+    //  UN MOTIF PAR DESTINATAIRE. Trouvé en vérifiant la correction
+    //  ci-dessus, en production : l'escalade partait au Teamleiter avec le
+    //  motif traduit pour le SAKRA — « Ilizibil / calitate slabă » dans la
+    //  cloche allemande de la coordination. Traduire, c'est traduire POUR
+    //  QUELQU'UN ; un texte n'a pas une langue, il a un lecteur.
     // ------------------------------------------------------------
-    const motiv = [ttFor(L, grundLabel(grundId)), String(note || "").trim()].filter(Boolean).join(" — ");
+    const motivFuer = (lang) =>
+      [ttFor(lang, grundLabel(grundId)), String(note || "").trim()].filter(Boolean).join(" — ");
+    const motiv = motivFuer(L);           // pour le Sakra
+    const motivIntern = motivFuer("de");  // pour la coordination (langue du bureau)
     try {
       if (maId)
         await notificationsRepository.sende({
@@ -176,7 +185,7 @@ const _lnManagementRepositoryRoh = {
           an: "dispo:teamleiter", typ: "ln_eskalation", prioritaet: "kritisch",
           id: `ln-eskalation:${key}`,
           titel: `LN ${anzahl}× abgelehnt — Eskalation`,
-          text: `${baustelle || "Baustelle"}${wer ? " · " + wer : ""}${motiv ? " — " + motiv : ""}.`,
+          text: `${baustelle || "Baustelle"}${wer ? " · " + wer : ""}${motivIntern ? " — " + motivIntern : ""}.`,
           ziel: { view: "ln" },
         });
     } catch (e) { console.warn("[ln-mgmt] notification", e); }
