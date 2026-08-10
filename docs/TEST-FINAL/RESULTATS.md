@@ -3201,3 +3201,35 @@ montant, le nombre de chantiers touchés, sa ventilation et **sa clé** :
 **S-111 / S-112 · PASS** — le Kosten-Inventar totalise `15570,46 €` sur 9
 catégories, chacune avec son nombre de positions, son montant et les sept
 règles de répartition possibles. La provenance est portée, jamais ressaisie.
+
+---
+
+## S-114 / S-115 / S-122 — CE QUI EST ÉCARTÉ, ET CE QUI EST ASSIGNÉ
+
+**S-114 · PASS.** L'écran Kosten-Zuordnung porte la phrase exacte que le
+scénario réclame :
+
+> *« Gemeinkosten: der Betrag bleibt sichtbar, belastet aber keine einzige
+> Baustelle. »*
+
+Un montant écarté **reste un chiffre affiché** — jamais une évaporation. Les
+sept règles de répartition sont offertes par catégorie, avec le nombre de
+positions et le montant (`Kosten-Inventar` : 15570,46 € sur 9 catégories).
+
+**S-115 · PASS.** `VORSCHLÄGE (39)` avec la phrase de la règle n°34 :
+*« Vorschlag annehmen, oder ablehnen und manuell zuordnen »*. La machine
+propose, l'homme décide — et il peut refuser puis affecter à la main.
+
+**S-122 · partiellement joué.** L'écran « Alle Aufgaben » est complet : les
+14 Abteilungen comme destinataires, 8 statuts (offen → geprüft → storniert →
+verworfen), 3 priorités, filtres par échéance et par date de création. Cliquer
+`Zuweisen` sans destinataire **laisse le formulaire ouvert sur
+`AN ABTEILUNG * — wählen —`** : le garde-fou refuse, comme le banc l'avait
+mesuré (`todoFehler` → « Empfänger (Rolle) wählen »).
+
+**Limite de méthode, consignée :** mon pilotage synthétique n'atteint pas les
+`<select>` contrôlés par React de ce formulaire — la valeur s'écrit dans le DOM
+mais l'état du composant ne suit pas. Le cycle complet d'une tâche
+(assignation → prise en charge → retour au demandeur) reste donc à jouer à la
+main. Ce n'est pas un défaut de l'app : c'est une limite de l'outil de test, et
+elle doit être dite plutôt que masquée par un « PASS ».
