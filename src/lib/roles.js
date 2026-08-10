@@ -17,7 +17,25 @@ export const DROLE_ORDER=["chefin","teamleiter","einsatzleiter","unterkunft","fa
 // / Fuhrpark ; « Controlling » est renommé « Statistiker » (Wortlaut : « tu vas
 // changer u vs mettre statistiker »). Einsatzleiter = Einsatzplaner (un seul profil).
 export const DROLE_LABEL={master:"Administrator",chefin:"Geschäftsführung",teamleiter:"Teamleiter",einsatzleiter:"Einsatzleitung",statistiker:"Statistiker",kraftstoff:"Kraftstoff",fuhrpark:"Fuhrpark",verwaltung:"Verwaltung",lohn:"Lohnbuchhaltung",material:"Materialwirtschaft",lnb:"LN-Management",projektmanager:"Projektmanager",unterkunft:"Unterkunft",fahrgemeinschaft:"Fahrgemeinschaft"};
-export const DROLE_IC={master:"👑",chefin:"💼",teamleiter:"🎯",einsatzleiter:"🧭",statistiker:"📊",lohn:"💶",kraftstoff:"⛽",fuhrpark:"🚐",verwaltung:"🗂️",material:"📦",lnb:"✅",projektmanager:"📁",unterkunft:"🏠",fahrgemeinschaft:"🚗"};
+// ------------------------------------------------------------
+//  L'ICÔNE D'UN PROFIL DIT SON MÉTIER (10.08.2026).
+//
+//  Douze profils portaient le symbole de leur travail — la couronne, la
+//  boussole, la pompe, le fourgon — et deux portaient un CLASSEUR :
+//  `verwaltung: "🗂️"` et `projektmanager: "📁"`. Sur la page de choix du
+//  profil, ces deux-là étaient donc les seuls à ne rien dire de ce qu'on
+//  fait derrière : deux dossiers gris au milieu d'un jeu de métiers.
+//
+//  🪪 — la Verwaltung tient les DOSSIERS DES PERSONNES : Scheine,
+//       Prüfungsscheine, pièces médicales, formations et leurs Ablaufdaten.
+//       Sa description commence par « Mitarbeiter-Dossiers ».
+//  📐 — le Projektmanager tient le CADRE CONTRACTUEL : le Soll commandé
+//       contre le Ist exécuté, et le Nachtrag quand l'un dépasse l'autre.
+//
+//  Une icône par profil, jamais deux fois la même : c'est ce qui la rend
+//  reconnaissable d'un coup d'œil (garde-fou dans roles.test.js).
+// ------------------------------------------------------------
+export const DROLE_IC={master:"👑",chefin:"💼",teamleiter:"🎯",einsatzleiter:"🧭",statistiker:"📊",lohn:"💶",kraftstoff:"⛽",fuhrpark:"🚐",verwaltung:"🪪",material:"📦",lnb:"✅",projektmanager:"📐",unterkunft:"🏠",fahrgemeinschaft:"🚗"};
 export const DROLE_DESC={chefin:"voller Zugriff (wie Master)",teamleiter:"Koordination · Aufgaben zuweisen & überwachen · Eskalationen · Sakra-Kanal · Verlauf global",
   einsatzleiter:"Cockpit · Planung · Bilanz · WhatsApp · Mitteilungen · Anträge (nur Urlaub/Krank/Tausch)",
   statistiker:"Rentabilität je Baustelle · Kosten-Zuordnung (Vorschläge) · Kostenmodell · Defizit-Analyse · Gewinn-Cockpit",kraftstoff:"Kraftstoff-Anfragen · Belege & Konten · Bericht · Wochenplan (nur Lesen, Spalte „mit Auto“)",
