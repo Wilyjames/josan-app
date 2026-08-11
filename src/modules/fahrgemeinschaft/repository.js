@@ -221,9 +221,13 @@ async function meldeTeilnehmer(fg, typ, titel, extra = "") {
     if (m.maId) await melde({ an: "ma:" + m.maId, typ, prioritaet: "wichtig",
       titel, ziel: { view: "plan" },
       text: `${text} · Fahrer: ${(fg.fahrer && fg.fahrer.name) || "—"}` });
-  await melde({ an: "dispo:einsatzleiter", typ, prioritaet: "info", titel,
-    text: `${text} · ${(fg.fahrer && fg.fahrer.name) || "?"} + ${(fg.mitfahrer || []).length} Mitfahrer`,
-    ziel: { view: "fahrgemeinschaft" } });
+  // n°60 : la confirmation d'un covoiturage ouvre `view: "fahrgemeinschaft"`
+  // et n'allait qu'à l'Einsatzleitung. Le profil qui les propose et les
+  // confirme n'apprenait pas que les siens partaient.
+  for (const drole of FG_BESTAETIGUNG_EMPFAENGER)
+    await melde({ an: "dispo:" + drole, typ, prioritaet: "info", titel,
+      text: `${text} · ${(fg.fahrer && fg.fahrer.name) || "?"} + ${(fg.mitfahrer || []).length} Mitfahrer`,
+      ziel: { view: "fahrgemeinschaft" } });
   if (fg.fahrzeugId && fg.fahrzeugId !== "privat")
     await melde({ an: "dispo:fuhrpark", typ, prioritaet: "info", titel,
       text: `${text} · Fahrzeug ${fg.kennzeichen || fg.fahrzeugId}`,
@@ -259,8 +263,11 @@ const _vorschlaege = {
     await logEreignis({ domaene: "fahrgemeinschaft", aktion: "vorschlaege_berechnet", akteur,
       details: { datum, baustelle: clean(baustelle), anzahl: neu.length } });
     invalidiereAlles();
-    await melde({ id: `fg-vorschlag:${datum}:${slugig(baustelle)}`,
-      an: "dispo:einsatzleiter", typ: "fahrgemeinschaft_vorschlag", prioritaet: "info",
+    // n°60 : « Fahrgemeinschaften vorschlagen & bestätigen » est sa fiche de
+    // poste — et les propositions calculées ne lui étaient pas annoncées.
+    for (const drole of FG_VORSCHLAG_EMPFAENGER)
+    await melde({ id: `fg-vorschlag:${drole}:${datum}:${slugig(baustelle)}`,
+      an: "dispo:" + drole, typ: "fahrgemeinschaft_vorschlag", prioritaet: "info",
       titel: neu.length ? `Fahrgemeinschaft möglich: ${clean(baustelle)}`
         : `Fahrgemeinschaft: ${clean(baustelle)} — nichts mehr offen`,
       text: neu.length
@@ -572,6 +579,12 @@ export const fgRegelnRepository =
 //  replanifie la Schicht quand un covoiturage tombe.
 // ------------------------------------------------------------
 export const FG_PROBLEM_EMPFAENGER = ["fahrgemeinschaft", "einsatzleiter"];
+
+// n°60 — deux autres avis du covoiturage ouvraient `view: "fahrgemeinschaft"`
+// sans jamais atteindre ce profil : la confirmation d'un trajet et le calcul
+// des propositions. Le second est le cœur même de son métier.
+export const FG_BESTAETIGUNG_EMPFAENGER = ["fahrgemeinschaft", "einsatzleiter"];
+export const FG_VORSCHLAG_EMPFAENGER = ["fahrgemeinschaft", "einsatzleiter"];
 
 // n°56 (11.08) — MEME FAUTE QUE LE n°53, SUR D'AUTRES EVENEMENTS.
 // Ces deux avis ouvrent `view: "fahrgemeinschaft"` et n'etaient adresses qu'a

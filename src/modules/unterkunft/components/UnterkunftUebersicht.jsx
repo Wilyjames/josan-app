@@ -13,6 +13,7 @@ import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
 import { monthKey } from "../../../lib/dates.js";
 import { notificationsRepository } from "../../notifications/repository.js";
+import { UNTERKUNFT_ZAHLUNG_EMPFAENGER, UNTERKUNFT_VERTRAG_EMPFAENGER } from "../repository.js";
 import { verschwendung, doppelBelegungen, zahlungsStand, unterkunftImpakt,
   kapazitaetsBilanz, aufteilungJeBaustelle, zahlungStatus, zahlungDifferenz,
   kuendigungsDeadline, unterkunftStatus,
@@ -139,15 +140,20 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
     for (const { z, status } of faelligkeiten) {
       if (status !== "Überfällig" && status !== "Fällig") continue;
       const haus = unterkuenfte.find((u) => u.id === z.unterkunftId);
-      melde({ id: `uk-zahlung:${z.id}`, an: "dispo:verwaltung",
-        typ: status === "Überfällig" ? "unterkunft_zahlung_ueberfaellig" : "unterkunft_zahlung_faellig",
-        prioritaet: status === "Überfällig" ? "wichtig" : "info",
-        titel: `${tt("Miete")} ${tt(status)}: ${haus ? haus.name : z.monat}`,
-        text: `${z.monat || z.faelligAm} · ${euro(zahlungDifferenz(z))} ${tt("offen")}`,
-        ziel: { view: "unterkunft" } });
+      // n°60 : ces deux avis-ci vivaient DANS L'ÉCRAN, pas dans le dépôt — les
+      // listes exportées corrigées au n°56 ne les touchaient donc pas. Ils
+      // ouvrent `view: "unterkunft"` et n'allaient qu'à la Verwaltung.
+      for (const drole of UNTERKUNFT_ZAHLUNG_EMPFAENGER)
+        melde({ id: `uk-zahlung:${drole}:${z.id}`, an: "dispo:" + drole,
+          typ: status === "Überfällig" ? "unterkunft_zahlung_ueberfaellig" : "unterkunft_zahlung_faellig",
+          prioritaet: status === "Überfällig" ? "wichtig" : "info",
+          titel: `${tt("Miete")} ${tt(status)}: ${haus ? haus.name : z.monat}`,
+          text: `${z.monat || z.faelligAm} · ${euro(zahlungDifferenz(z))} ${tt("offen")}`,
+          ziel: { view: "unterkunft" } });
     }
     for (const a of vertragsAlarm) {
-      melde({ id: `uk-vertrag:${a.art}:${a.v.id}`, an: "dispo:verwaltung",
+      for (const drole of UNTERKUNFT_VERTRAG_EMPFAENGER)
+      melde({ id: `uk-vertrag:${drole}:${a.art}:${a.v.id}`, an: "dispo:" + drole,
         typ: a.art === "ablauf" ? "unterkunft_vertrag_ablauf" : "unterkunft_kuendigungsfrist",
         prioritaet: a.tage <= 14 ? "wichtig" : "info",
         titel: a.art === "ablauf"

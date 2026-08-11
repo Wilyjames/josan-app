@@ -18,6 +18,12 @@ import { notificationsRepository } from "../notifications/repository.js";
 import { ENTSCHEIDUNG_STATUS, entscheidungFehler, wirkungBewerten,
   wirtschaftRegelnMitStandard } from "./wirtschaft.js";
 
+// n°60 — les alarmes de rentabilité ouvrent `view: "rentab"`, le premier écran
+// du Statistiker (« Rentabilität je Baustelle » ouvre sa fiche de poste), et
+// ne partaient qu'à la Geschäftsführung. La GF tranche, le Statistiker
+// instruit : les deux doivent l'apprendre.
+export const STATISTIK_ALARM_EMPFAENGER = ["statistiker", "chefin"];
+
 export const ENTSCHEIDUNG_KEY = "state:statistik_entscheidungen";
 export const WIRTSCHAFT_REGELN_KEY = "state:statistik_wirtschaftregeln";
 

@@ -250,3 +250,70 @@ describe("n°59 · l'Administrator voit tout le Dispo — et rien de plus", () =
     expect(istDispoZiel("dispo"), "le tronc commun reste valide").toBe(true);
   });
 });
+
+// ============================================================
+//  n°60 (11.08) — LE SEUIL PAR PROFIL NE SUFFISAIT PAS NON PLUS.
+//
+//  Les bancs ⑦ et n°56 vérifient qu'un profil reçoit « au moins un » puis
+//  « les » événements de son métier. Un inventaire mécanique — pour chaque
+//  notification, quel écran elle ouvre et qui elle prévient — a montré CINQ
+//  points d'appel de plus où le propriétaire de l'écran n'était pas adressé.
+//
+//  Deux d'entre eux vivaient DANS UN ÉCRAN et non dans un dépôt : les listes
+//  exportées du n°56 ne pouvaient pas les atteindre. C'est la leçon : corriger
+//  un module ne corrige pas ses composants.
+// ============================================================
+import {
+  UNTERKUNFT_KAPAZITAET_EMPFAENGER, UNTERKUNFT_ZAHLUNG_EMPFAENGER,
+} from "../modules/unterkunft/repository.js";
+import {
+  FG_BESTAETIGUNG_EMPFAENGER, FG_VORSCHLAG_EMPFAENGER,
+} from "../modules/fahrgemeinschaft/repository.js";
+import { STATISTIK_ALARM_EMPFAENGER } from "../modules/statistik/entscheidungen.js";
+
+describe("n°60 · le propriétaire de l'écran est toujours prévenu", () => {
+  it("① l'Unterkunft apprend qu'une de ses maisons déborde — « Belegung & Kapazität »", () => {
+    expect(UNTERKUNFT_KAPAZITAET_EMPFAENGER[0]).toBe("unterkunft");
+    expect(UNTERKUNFT_KAPAZITAET_EMPFAENGER).toContain("einsatzleiter");
+  });
+
+  it("② …et que le loyer est dû — « Verträge & Zahlungen »", () => {
+    expect(UNTERKUNFT_ZAHLUNG_EMPFAENGER[0]).toBe("unterkunft");
+    expect(UNTERKUNFT_ZAHLUNG_EMPFAENGER, "le loyer reste l'affaire de la Verwaltung")
+      .toContain("verwaltung");
+  });
+
+  it("③ la Fahrgemeinschaft apprend qu'un de ses trajets est confirmé", () => {
+    expect(FG_BESTAETIGUNG_EMPFAENGER[0]).toBe("fahrgemeinschaft");
+    expect(FG_BESTAETIGUNG_EMPFAENGER).toContain("einsatzleiter");
+  });
+
+  it("④ …et les propositions calculées — c'est le cœur de son métier", () => {
+    expect(FG_VORSCHLAG_EMPFAENGER[0]).toBe("fahrgemeinschaft");
+  });
+
+  it("⑤ le Statistiker apprend les alarmes de rentabilité — son premier écran", () => {
+    expect(STATISTIK_ALARM_EMPFAENGER[0]).toBe("statistiker");
+    expect(STATISTIK_ALARM_EMPFAENGER, "la GF tranche, elle reste prévenue")
+      .toContain("chefin");
+  });
+
+  it("⑥ aucune de ces listes ne fait doublon", () => {
+    for (const l of [UNTERKUNFT_KAPAZITAET_EMPFAENGER, UNTERKUNFT_ZAHLUNG_EMPFAENGER,
+      FG_BESTAETIGUNG_EMPFAENGER, FG_VORSCHLAG_EMPFAENGER, STATISTIK_ALARM_EMPFAENGER]) {
+      expect(new Set(l).size).toBe(l.length);
+    }
+  });
+
+  it("⑦ l'id de chaque avis porte son destinataire — sinon le second écrase le premier", () => {
+    // Une notification à id déterministe REMPLACE celle de même id. Un id qui
+    // ne distingue pas le destinataire ferait qu'un seul profil sur deux
+    // recevrait quoi que ce soit — le correctif se serait annulé lui-même.
+    const src = (p) => fs.readFileSync(path.join(SRC, p), "utf8");
+    expect(src("modules/unterkunft/repository.js")).toMatch(/uk-kap:\$\{drole\}/);
+    expect(src("modules/unterkunft/components/UnterkunftUebersicht.jsx")).toMatch(/uk-zahlung:\$\{drole\}/);
+    expect(src("modules/unterkunft/components/UnterkunftUebersicht.jsx")).toMatch(/uk-vertrag:\$\{drole\}/);
+    expect(src("modules/fahrgemeinschaft/repository.js")).toMatch(/fg-vorschlag:\$\{drole\}/);
+    expect(src("modules/statistik/components/WirtschaftCockpit.jsx")).toMatch(/stat-alarm:\$\{drole\}/);
+  });
+});

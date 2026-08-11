@@ -12,6 +12,7 @@ import { tt } from "../../../i18n.js";
 import { euro, clean } from "../../../lib/format.js";
 import { sGet } from "../../../lib/storage.js";
 import { entscheidungUmsetzen } from "../../../lib/befehle.metier.js";
+import { STATISTIK_ALARM_EMPFAENGER } from "../entscheidungen.js";
 import { entscheidungRepository, wirtschaftRegelnRepository } from "../entscheidungen.js";
 import { pilotUebersicht, wirtschaftsAlarme, ursachenAusVergleich, simulation,
   verwaltungsPauschale, doppelVerdacht, WIRTSCHAFT_REGELN_STANDARD } from "../wirtschaft.js";
@@ -160,14 +161,19 @@ export default function WirtschaftCockpit({ ctx }) {
   // §P — chaque alerte part en cloche à id DÉTERMINISTE : elle se
   // remplace au fil des recalculs, elle ne s'empile jamais.
   useEffect(() => {
+    // n°60 : ces alarmes ouvrent `view: "rentab"` — « Rentabilität je
+    // Baustelle », le premier écran du Statistiker — et ne partaient qu'à la
+    // Geschäftsführung. Celui dont c'est le métier ne les recevait pas.
+    // La GF tranche, le Statistiker instruit : les deux comptent.
     for (const a of alarme.slice(0, 12))
-      notificationsRepository.sende({
-        id: `stat-alarm:${a.typ}:${String(a.baustelle || "-").toLowerCase().replace(/[^a-z0-9äöüß]+/g, "-")}`,
-        an: "dispo:chefin", typ: "statistik_" + a.typ,
-        prioritaet: a.prio === "wichtig" ? "wichtig" : "info",
-        titel: tt("Wirtschaftlichkeit") + (a.baustelle ? `: ${a.baustelle}` : ""),
-        text: `[${res.ankerKey}] ` + a.text, ziel: { view: "rentab" },
-      }).catch(() => {});
+      for (const drole of STATISTIK_ALARM_EMPFAENGER)
+        notificationsRepository.sende({
+          id: `stat-alarm:${drole}:${a.typ}:${String(a.baustelle || "-").toLowerCase().replace(/[^a-z0-9äöüß]+/g, "-")}`,
+          an: "dispo:" + drole, typ: "statistik_" + a.typ,
+          prioritaet: a.prio === "wichtig" ? "wichtig" : "info",
+          titel: tt("Wirtschaftlichkeit") + (a.baustelle ? `: ${a.baustelle}` : ""),
+          text: `[${res.ankerKey}] ` + a.text, ziel: { view: "rentab" },
+        }).catch(() => {});
     // eslint-disable-next-line react-hooks/exhaustive-deps -- res.ankerKey suit alarme
   }, [alarme]);
 

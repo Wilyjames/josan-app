@@ -279,11 +279,16 @@ async function pruefeKapazitaet(unterkunftId, zuordnungen) {
   if (!u) return;
   const b = kapazitaetsBilanz(u, zuordnungen, new Date());
   if (b.ueberplant || b.ueberbelegt)
-    await melde({ id: "uk-kap:" + unterkunftId, an: "dispo:einsatzleiter",
-      typ: "unterkunft_kapazitaet_unzureichend", prioritaet: "warnung",
-      titel: `Kapazität überschritten: ${u.name}`,
-      text: `${u.name}: ${b.geplant} geplant, ${b.tatsaechlich} untergebracht — ${b.kapazitaet} Plätze.`,
-      ziel: { view: "unterkunft" } });
+    // n°60 : « Belegung & Kapazität » est la fiche de poste du profil
+    // Unterkunft — et il n'apprenait pas qu'une de ses maisons déborde.
+    // L'id porte le destinataire : sans lui, le second avis écraserait le
+    // premier et un seul profil recevrait quoi que ce soit.
+    for (const drole of UNTERKUNFT_KAPAZITAET_EMPFAENGER)
+      await melde({ id: `uk-kap:${drole}:${unterkunftId}`, an: "dispo:" + drole,
+        typ: "unterkunft_kapazitaet_unzureichend", prioritaet: "warnung",
+        titel: `Kapazität überschritten: ${u.name}`,
+        text: `${u.name}: ${b.geplant} geplant, ${b.tatsaechlich} untergebracht — ${b.kapazitaet} Plätze.`,
+        ziel: { view: "unterkunft" } });
 }
 
 // ------------------------------------------------------------
@@ -561,6 +566,12 @@ export const unterkunftRegelnRepository =
 //  informés parce que le logement touche la paie et la planification.
 // ------------------------------------------------------------
 export const UNTERKUNFT_PROBLEM_EMPFAENGER = ["unterkunft", "verwaltung", "einsatzleiter"];
+
+// n°60 — deux autres avis du logement n'atteignaient pas le profil Unterkunft,
+// alors qu'ils ouvrent SON écran. Sa fiche de poste dit « Belegung & Kapazität ·
+// Verträge & Zahlungen » : les deux sujets exacts qu'on ne lui disait pas.
+export const UNTERKUNFT_KAPAZITAET_EMPFAENGER = ["unterkunft", "einsatzleiter"];
+export const UNTERKUNFT_ZAHLUNG_EMPFAENGER = ["unterkunft", "verwaltung"];
 
 // n°56 (11.08) — MEME FAUTE QUE LE n°53, SUR D'AUTRES EVENEMENTS.
 // Ces deux avis ouvrent `view: "unterkunft"` — l'ecran du profil Unterkunft —
