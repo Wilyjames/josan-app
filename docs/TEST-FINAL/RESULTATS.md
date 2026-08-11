@@ -4989,3 +4989,89 @@ Administrator · 10.08.        1/14 Disposition
 ```
 
 Suite **5511/5511**. La réserve de mesure est levée.
+
+---
+
+# BLOC LOHN — LE SOLL DES HUIT SCÉNARIOS (préparé le 11.08.2026)
+
+Session fermée au moment d'écrire (jeton d'authentification absent) : **rien
+n'est mesuré ici**. Ce qui suit est le SOLL, lu dans le code, pour que la
+mesure à l'écran soit rapide et sans hésitation dès la session rouverte.
+
+## La règle centrale — `zaehltMit` (S-101 · S-102 · S-103)
+
+Deux portes, et elles sont indépendantes :
+
+1. **La porte du statut** — `statusWirkung(e.status).lohn` :
+
+| Statut | Compté ? |
+|---|---|
+| `""` (planifié, aucun statut posé) | **oui**, avec Zuschläge |
+| `Erfolgreich`, `Problem` | oui, avec Zuschläge |
+| `Ausfallschicht bezahlt` | oui, **sans** Zuschläge |
+| `Ausfallschicht` (décision non prise) | non — `pending` |
+| `Ausfallschicht unbezahlt`, `Storniert` | non |
+
+2. **La porte de la confirmation** — `konfig.nurBestaetigt`, **`true` par
+   défaut** (Wortlaut 18.07 : *« s'il ne confirme pas, il reste au rouge et
+   RIEN ne se calcule à son nom »*). Deux dérogations écrites : un
+   `Ausfall bezahlt` reste compté (plus confirmable après un storno), et une
+   Schicht `bestandGeschuetzt` (antérieure au Stichtag) aussi.
+
+**SOLL S-101** — confirmée + réalisée → comptée.
+**SOLL S-102** — non confirmée → **non comptée**. C'est la porte de la
+confirmation ; si elle comptait, le défaut serait grave.
+**SOLL S-103** — confirmée mais **non réalisée** → non comptée, *par le statut*
+(`Storniert` / `Ausfall unbezahlt` / `Ausfall` indécis).
+
+> **Un point à ne pas confondre pendant la mesure.** Une Schicht confirmée dont
+> personne n'a jamais posé le statut (`""`) **compte**, Zuschläge inclus. Ce
+> n'est pas un défaut : le Wortlaut fait de la confirmation la porte, pas de la
+> Durchführung. Le garde-fou de la Durchführung est ailleurs —
+> `abschlussAmpel` met au ROUGE « Durchführung nicht bestätigt » et « kein
+> Status gesetzt », ce qui empêche de **clore**, pas de payer. À mesurer comme
+> tel : ne pas déclarer défaut ce qui est une décision.
+
+## S-104 · Bürostunden — compteur séparé
+
+Stockage distinct (`state:buero`), calcul distinct (`bueroLohnMonat`), Soll
+distinct (`bueroSoll`). Conforme au Wortlaut n°143 : deux Nachweise, deux
+DATEV, deux AZK ; **un jour d'Urlaub ne compte jamais deux fois**.
+SOLL : les heures de bureau de MA-10 n'apparaissent pas dans le compteur
+chantier, et réciproquement.
+
+## S-106 · Urlaub dans le mois — Grundlohn nu
+
+L'Urlaub n'entre **pas** dans `berechneLohnMonat` (calcul par Einsatz) : il
+vit dans le **Nachweis**, en catégorie sans code (`UP | Krank | Urlaub |
+Feiertag`), heures « déjà dans grundlohn ». Source : les Anträge **genehmigt**
+de la Verwaltung, Werktage seulement.
+SOLL : ligne Urlaub présente, heures au Grundlohn, **aucune majoration**.
+
+## S-108 · Vorschuss — module `antraege`
+
+Passe par Administrator → groupe de navigation « Mitarbeiter-Ansicht », qui
+monte le composant MA complet sous le nom choisi ; les écritures partent sous
+ce nom. SOLL : le flux (demande → décision), puis l'effet sur la paie.
+
+## S-109 · Correction après le calcul du Lohn
+
+SOLL : recalcul **et** ancienne valeur traçable (Verlauf).
+
+## S-110 · Correction dans un mois clôturé — `korrekturPruefen`
+
+Règle lue :
+- profil autorisé parmi `einsatzleiter · master · gf · teamleiter`, sinon refus ;
+- **motif obligatoire** — *« ohne ihn ist die Änderung später nicht erklärbar »* ;
+- Schicht dans la période close **et** `betrifftGeld` → art = **`nachtrag`**
+  (« als Nachtrag einreichen, nicht still korrigieren ») ;
+- close mais sans argent → `spaet` ; hors période close → `normal` ;
+- `wirktAuf` annonce AVANT validation ce qui va bouger : Lohn · Statistik · Verlauf.
+
+## Couverture de banc — et pourquoi elle ne suffit pas
+
+Les huit scénarios ont déjà leur banc (`S011.porte-bestaetigung`,
+`buero-getrennt`, `korrektur`, `audit.lohn`, `audit.lohn-vorschuss`,
+`antraege/*`…). **C'est exactement pourquoi ils attendent l'écran** : cette
+campagne a passé son temps à montrer qu'un banc vert et un écran juste sont
+deux faits différents. Rien n'est déclaré tant que ce n'est pas mesuré.
