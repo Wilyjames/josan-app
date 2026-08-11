@@ -34,10 +34,15 @@ describe("l'état qui attend le collègue porte SON nom", () => {
     expect(ANTRAG_STATUS).toContain("kollege");
   });
 
-  it("② tout état de la machine est dans la liste — c'était le trou", () => {
+  // n°68 (11.08) — CE BANC S'EXEMPTAIT DE SA PROPRE RÈGLE.
+  // Il portait « tout état de la machine est dans la liste », puis écartait
+  // `umgesetzt` d'un `if`. C'est-à-dire : le seul état qui manquait encore.
+  // Une exception non motivée dans un garde-fou n'est pas une exception,
+  // c'est le défaut suivant, écrit à l'avance et signé.
+  it("② tout état de la machine est dans la liste — SANS exception", () => {
     const desTransitions = new Set(Object.keys(ANTRAG_UEBERGANG));
     for (const s of desTransitions)
-      if (s !== "umgesetzt") expect(ANTRAG_STATUS, `${s} pilote la machine`).toContain(s);
+      expect(ANTRAG_STATUS, `${s} pilote la machine`).toContain(s);
   });
 
   it("③ il ne se dit plus « beantragt »", () => {

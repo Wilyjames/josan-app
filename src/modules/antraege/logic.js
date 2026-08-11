@@ -26,8 +26,13 @@ export const ANTRAG_TYP = ["tausch", "vorschuss"];
 // pourtant « la seule du module ». Conséquence mesurée à l'écran : la carte
 // du Mitarbeiter affichait BEANTRAGT pour une demande qui attendait en
 // réalité la Zusage de son collègue — deux étapes différentes, un seul mot.
+// n°68 (11.08) — `umgesetzt` manquait, exactement comme `kollege` la veille.
+// C'est l'état TERMINAL du Schichttausch : l'Einsatzleitung a inscrit
+// l'échange dans le plan. `ANTRAG_UEBERGANG` le connaît (`genehmigt →
+// umgesetzt`), `repository.tauschUmsetzen` l'ÉCRIT, la timeline le nomme —
+// seul ce catalogue l'ignorait.
 export const ANTRAG_STATUS = ["beantragt", "kollege", "pruefung", "rueckfrage",
-  "genehmigt", "abgelehnt", "abgezogen"];
+  "genehmigt", "abgelehnt", "abgezogen", "umgesetzt"];
 
 /** n°115 : LE 15 QUI COUPE. Un Vorschuss accordé jusqu'au 15 inclus part
  *  au salaire du 15 de CE mois ; accordé après, au 15 du mois SUIVANT. */
@@ -83,6 +88,13 @@ export function statusInfo(status) {
     // « beantragt ». Le demandeur ne pouvait pas savoir si sa demande
     // attendait son collègue ou la Disposition.
     case "kollege":   return { label: "wartet auf die Zusage des Kollegen", farbe: "orange" };
+    // n°68 : même faute, un état plus loin — et plus laide. `umgesetzt` est la
+    // FIN du circuit : l'échange est écrit dans le plan. Il tombait dans le
+    // `default` et se disait « beantragt », en orange. Les deux cartes qui
+    // l'affichent — celle du Mitarbeiter et celle de la Disposition — juraient
+    // donc qu'une chose FAITE restait à faire. Le mot est celui de la timeline,
+    // pour qu'un seul état ne porte jamais deux noms selon l'écran.
+    case "umgesetzt": return { label: "Im Plan getauscht", farbe: "gruen" };
     case "beantragt":
     default:          return { label: "beantragt", farbe: "orange" };
   }

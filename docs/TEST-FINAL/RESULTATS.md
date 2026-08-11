@@ -5846,3 +5846,96 @@ liste des lecteurs étant elle-même déduite des sources (`lohnauto` dans
 
 **Banc :** 5 mesures neuves. **5573/5573.** Trois messages traduits dans les
 cinq langues.
+
+---
+
+# S-016 · SCHICHT-TAUSCH — L'ÉTAPE EINSATZLEITUNG, ET LE DÉFAUT n°68
+
+## Rattrapage de journal
+
+Quatre commits du 11.08 portaient le Schichttausch de bout en bout sans jamais
+entrer ici. Leur contenu vivait dans les messages de commit — précis, mais le
+journal fait autorité, pas `git log`. Rappel de ce qu'ils font :
+
+| Commit | Ce qu'il ferme |
+|---|---|
+| `1b907d6` | le Schichttausch va jusqu'au bout ; la Mitarbeiter-Ansicht les montre tous |
+| `fbab733` | il levait une erreur au moment d'écrire dans le plan |
+| `138ed49` | cinq erreurs de lint, dont un `ReferenceError` |
+| `3e251dc` | **n°67** — `kollege` se disait « beantragt » |
+
+## DÉFAUT n°68 — le même trou, un état plus loin
+
+Le n°67 (la veille) a donné son mot à `kollege`. **`umgesetzt` ne l'avait
+toujours pas** — et c'est pire, parce que c'est la FIN du circuit : l'échange
+est validé ET inscrit au plan.
+
+Mesuré avant correction, hors navigateur :
+
+```
+statusInfo("umgesetzt")            → { label: "beantragt", farbe: "orange" }
+ANTRAG_STATUS.includes("umgesetzt") → false
+```
+
+Les **deux** cartes qui l'affichent passent par `statusInfo` —
+`MaSonstigeAntraege` (le Mitarbeiter) et `SonstigeAntraegeBereich` (la
+Disposition). Toutes deux juraient qu'une chose **faite** restait à faire, en
+orange, alors que le plan était déjà modifié.
+
+`ANTRAG_UEBERGANG` le connaissait (`genehmigt → umgesetzt`, plus sa propre
+entrée), `repository.tauschUmsetzen` l'ÉCRIT, la timeline le nomme
+« Im Plan getauscht ». Seul le catalogue l'ignorait.
+
+## Le garde-fou s'exemptait de sa propre règle
+
+Le banc du n°67 portait « tout état de la machine est dans la liste », puis :
+
+```js
+if (s !== "umgesetzt") expect(ANTRAG_STATUS).toContain(s);
+```
+
+Il écartait d'un `if` le seul état qui manquait encore. **Une exception non
+motivée dans un garde-fou n'est pas une exception : c'est le défaut suivant,
+écrit à l'avance et signé.** L'exception est retirée.
+
+Deux autres bancs figeaient la liste incomplète — les mêmes qui avaient dû être
+repris la veille pour `kollege`. *Un banc qui grave une liste au lieu de la
+dériver rejoue le trou à chaque fois.*
+
+## La correction
+
+`umgesetzt` entre au catalogue, et prend son mot : **« Im Plan getauscht »**,
+en **vert** — celui de la timeline, pour qu'un état ne porte jamais deux noms
+selon l'écran. Le `default` continue de dire « beantragt » pour un statut
+inconnu : le défaut ne doit pas se déplacer ailleurs.
+
+**Banc :** 9 mesures neuves, dont trois qui tiennent la règle *générale* —
+chaque **clé** de transition au catalogue, chaque **cible** aussi (le trou
+venait d'une cible), et aucun état du catalogue ne tombe dans le `default`.
+
+**5634/5634**, lint 0 erreur.
+
+## Vérifié à l'écran — `index-B_2thJi4.js`
+
+Demande réelle en production : FINALTEST-MA-03 ↔ FINALTEST-MA-05, Schicht du
+11.08, statut `genehmigt`, « ➜ zuständig: Einsatzleitung ».
+
+Clic sur **« 🔄 Tausch jetzt im Plan eintragen »** :
+
+| | Avant | Après |
+|---|---|---|
+| statut en base | `genehmigt` | **`umgesetzt`** (`umgesetztVon: master`) |
+| badge de la carte | `genehmigt` · vert | **« Im Plan getauscht » · `kf-chip gruen`** |
+| dernière étape de timeline | éteinte | **allumée** |
+
+Et la carte voisine — l'autre demande, avec MA-02 — porte
+« WARTET AUF DIE ZUSAGE DES KOLLEGEN » : **les correctifs n°67 et n°68 se
+lisent côte à côte sur la même capture**, chacun avec son mot.
+
+## Ce qui reste ouvert sur S-016
+
+Le compteur du panneau dit **« SCHICHT-TAUSCH (0 offen) »** alors qu'une
+demande `genehmigt` attendait encore l'acte de l'Einsatzleitung — elle était
+rangée sous « ✓ Bearbeitet ». *Décidé ou non ?* À trancher avec Wilfrid : une
+demande qui attend un geste n'est pas « bearbeitet », et le panneau est
+justement l'endroit où l'Einsatzleitung vient voir ce qui lui reste à faire.
