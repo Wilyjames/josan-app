@@ -6596,3 +6596,73 @@ dans les cinq langues, ce que le banc `i18n.logik` a exigé aussitôt.
 
 **Banc :** 5 mesures, dont celle qui tient la règle plutôt que le vocabulaire —
 *toute catégorie qu'on peut choisir doit avoir son mot*. Suite **5701/5701**.
+
+---
+
+# 11.08 · LE COCKPIT ÉCONOMIQUE, JOUÉ AVEC UN SCÉNARIO RÉEL
+
+Wilfrid : *« simule avec des scénarios réels qui mettent tout ça en relation »*,
+puis *« saisis les coûts, après tu effaceras »*.
+
+Huit coûts saisis **à l'écran**, dans Kostenmodell, un par chemin jamais
+vérifié, avec des montants traçables. Puis effacés — l'état de départ est
+restauré et vérifié (pool `16 741,38 €`, BAU-001 à `3 468,70 €`).
+
+## Ce que la mesure a VALIDÉ
+
+| Chemin | SOLL | Mesuré |
+|---|---|---|
+| `pro_kopf_tag` | `22 870,38 / 5 = 4 574,08` ×5 | ✓ |
+| `umsatzanteil` | `900/1800 → 500,00` · `400/1800 → 222,22` · `500/1800 → 277,78` | ✓ à l'euro |
+| `direkt` | 1000 € entièrement sur BAU-001 | ✓ (120 → 1120) |
+| `monatlich` | 500 € dès le 01.06 → **7** occurrences en 2026 = 3500 € | ✓ |
+| `€/Einsatztag` | 15 € × 5 jours comptants = 75 € | ✓ |
+| **`Leistungszeitraum`** | 1000 € du 01.08 au 05.08 → les seuls chantiers ayant un jour comptant dans la fenêtre | ✓ **500 / 500** sur BAU-003 et BAU-004 |
+| résidu du n°76 | à la plus grosse part | ✓ sur BAU-001, données neuves |
+
+**Mon suspect principal est innocent.** J'avais parié sur le
+Leistungszeitraum — même famille que le n°75, et une asymétrie visible dans le
+code (`T00:00:00` ici, `T12:00:00` dix lignes plus bas avec le commentaire
+« pas de décalage UTC »). *Une asymétrie n'est pas un défaut.* Mesuré : la
+fenêtre tient, aux deux bords.
+
+## Deux défauts trouvés
+
+**n°77 — Material entrait dans le total et ne paraissait nulle part.**
+Sur BAU-001 : `0,00 + 0,00 + 0,42 + 5074,06 = 5074,48` pour des Kosten
+affichés à `6194,48 €`. **1120 € introuvables sur la ligne.** Le CSV portait la
+colonne ; l'écran et le PDF/Excel premium l'omettaient. Corrigé dans les trois
+sorties, ligne `Summe` comprise.
+
+**n°78 — la saisie manuelle en double n'était jamais vue.** `doppelVerdacht`
+ne rapproche que des positions venues d'un module : ses trois passes exigent
+`quelle`/`quelleId` et écartent le reste (« identité incomplète : rien à
+jurer »). Le double comptage le plus banal — la même facture saisie deux fois
+à la main — passait donc au travers. Mesuré : deux `fremdleistung` de 777 €,
+même jour, même libellé ; **le cockpit n'a rien dit**, et les 1554 € sont
+partis dans la répartition comme deux charges distinctes.
+
+## Constat sans correction
+
+Le sélecteur **Verteilung** du formulaire n'offre que **4 des 7 modes** du
+moteur. `nach Schichten`, `gleichmäßig` et `nicht umlegen` ne s'atteignent
+qu'en déplaçant **toute une catégorie** dans le Kostenmodell — on ne peut pas
+poser UN coût dessus.
+
+## Une erreur de méthode, la mienne
+
+Ma première sonde des jours reconstruisait les dates depuis `W.monday` avec
+`toISOString()`. Or `monday` vaut `2026-08-02T22:00:00Z`, soit le **03.08
+local** : j'ai décalé tous les jours d'un cran — **le n°75, commis en le
+cherchant**. Aucune conclusion n'en a été tirée, et c'est bien la seule chose
+qui sauve la mesure.
+
+**Banc :** 16 mesures neuves. **5723/5723.**
+
+## Ce qui reste dû sur ce cockpit
+
+`nicht_umlegen` · `aufteilen` (%) · `pauschal_schichten` · `pauschal_gleich` ·
+les coûts `quartalsweise`/`jährlich` · le taux `€/Einsatz` · **`unmatched`**
+(les factures que le calcul ne sait pas rattacher — toujours affichées nulle
+part) · Prognose · Simulation · Defizit-Analyse · Kostenmodell · les bascules
+Tag/Woche/Monat/Jahr · l'export CSV.
