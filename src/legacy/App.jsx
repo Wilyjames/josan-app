@@ -1286,7 +1286,7 @@ function Dispo(props){
   //  « genehmigt » et le travail à faire. Un Antrag marqué fait sur un plan
   //  inchangé serait précisément le mensonge que le test final traque.
   // ============================================================
-  const tauschAnwenden=(a)=>{
+  const tauschAnwenden=async(a)=>{
     const r=(a&&a.schichtRef)||{};
     const i=data.weeks.findIndex(w=>w.tag===r.weekTag);
     if(i<0)throw new Error("Die Woche dieser Schicht ist nicht geladen");
@@ -1319,7 +1319,31 @@ function Dispo(props){
     props.updateWeek(i,w=>{verdikt=tauschImPlan(w,r,ma.name);});
     if(verdikt.grund===TAUSCH_REFUS.abgerechnet)
       throw new Error(`Diese Schicht ist bereits auf ${verdikt.wer} abgerechnet — ein Tausch würde nichts mehr ändern`);
-    if(!verdikt.ok)throw new Error("Diese Schicht steht nicht mehr an ihrer Stelle im Plan");};
+    if(!verdikt.ok)throw new Error("Diese Schicht steht nicht mehr an ihrer Stelle im Plan");
+    // ------------------------------------------------------------
+    //  11.08 · DÉFAUT n°70 — L'HEURE QUI N'ÉTAIT PLUS À PERSONNE.
+    //
+    //  Le nom changeait de main dans le plan, l'aval du repreneur restait
+    //  dans l'Antrag. Or la paie ne lit que `conf2` : la Schicht sortait de
+    //  la paie de l'ancien et n'entrait pas dans celle du nouveau. Mesuré en
+    //  production : total du mois passé de 5 à 4 Einsätze, sans un mot.
+    //
+    //  Et le repreneur ne pouvait pas rattraper : la Schicht étant passée,
+    //  son clic est refusé — « nachträglich bestätigt nur die
+    //  Einsatzleitung ». C'est la règle, et elle est juste ; simplement
+    //  personne ne franchissait la porte à sa place.
+    //
+    //  On ne contourne donc RIEN : c'est l'Einsatzleitung qui inscrit, parce
+    //  que c'est elle qui vient de cliquer. Sa justification n'est pas
+    //  inventée — c'est la Zusage horodatée du repreneur, citée dans le
+    //  motif, et la source `tausch` dit d'où vient cette confirmation.
+    // ------------------------------------------------------------
+    const zusage=a.kollegeAm?` (Zusage ${dateLabel(new Date(a.kollegeAm))})`:"";
+    await bestaetigungRepository.antwort({
+      tag:r.weekTag, name:ma.name, schichtKey:bstKey({block:r.block,tag:r.tag,pi:r.pi}),
+      status:"bestaetigt", snap:verdikt.snap, quelle:"tausch",
+      grund:`Schichttausch: übernommen von ${a.name||"—"}${zusage}`,
+    });};
   return(<div className="shell">
     <aside className={"side no-print"+(menuOpen?" open":"")}>
       <div className="side-brand"><LogoChip h={44}/>

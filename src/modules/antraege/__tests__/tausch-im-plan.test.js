@@ -43,8 +43,21 @@ const REF = { block: 0, pi: 0, tag: 0 };
 describe("l'échange écrit dans le plan — la bonne case, la bonne forme", () => {
   it("① le nom change de main", () => {
     const w = woche();
-    expect(tauschImPlan(w, REF, "Carla Süß")).toEqual({ ok: true });
+    expect(tauschImPlan(w, REF, "Carla Süß")).toMatchObject({ ok: true });
     expect(w.blocks[0].pers[0].perDay[0].gemeldet).toBe("Carla Süß");
+  });
+
+  // n°70 : l'appelant doit reporter la Zusage du repreneur en confirmation.
+  // Sans l'empreinte VUE PAR LE PLAN, cette confirmation naîtrait « geändert »
+  // — présente, et sans effet sur la paie. C'est donc ici qu'elle se prend.
+  it("① bis · il rend l'empreinte de la Schicht, et le nom qu'il remplace", () => {
+    const w = woche();
+    const v = tauschImPlan(w, REF, "Carla Süß");
+    expect(v.vorher, "qui cède la Schicht").toBeTruthy();
+    expect(v.snap, "de quoi bâtir l'empreinte").toBeTruthy();
+    expect(v.snap.f, "la fonction reste celle du poste")
+      .toBe(w.blocks[0].pers[0].perDay[0].funktion || "");
+    expect(v.snap.u).toBe(w.blocks[0].days[0].uhrzeit || "");
   });
 
   it("② la FONCTION reste celle du poste, pas celle de la personne", () => {
@@ -99,7 +112,7 @@ describe("ce qu'il refuse, et pourquoi il le NOMME", () => {
   it("⑨ …sauf si c'est déjà décompté sur LE MÊME collègue — alors il n'y a rien à faire", () => {
     const w = woche();
     w.blocks[0].pers[0].perDay[0].abgerechnet = "Carla Süß";
-    expect(tauschImPlan(w, REF, "Carla Süß")).toEqual({ ok: true });
+    expect(tauschImPlan(w, REF, "Carla Süß")).toMatchObject({ ok: true });
     expect(w.blocks[0].pers[0].perDay[0].gemeldet).toBe("Carla Süß");
   });
 

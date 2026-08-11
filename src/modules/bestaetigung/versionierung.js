@@ -165,9 +165,15 @@ export function bestaetigungDeckt(bestaetigung, schichten = []) {
 // ============================================================
 //  §3.4 APRÈS LA SCHICHT : plus le Mitarbeiter, mais l'Einsatzleiter
 // ============================================================
-export const BESTAETIGUNG_QUELLEN = ["app", "whatsapp", "telefon", "manuell"];
+// n°70 (11.08) — « tausch » rejoint les sources. Ce n'est pas une commodité :
+// quand l'Einsatzleitung inscrit un Schichttausch au plan, le nouveau porteur
+// a DÉJÀ dit oui — sa Zusage est horodatée dans l'Antrag. Sans source pour ce
+// cas, cette confirmation-là devait ou bien se déguiser en « manuell » (et le
+// Verlauf perdait d'où elle vient), ou bien ne pas exister — et c'est ce
+// dernier qui se produisait : l'heure ne comptait chez personne.
+export const BESTAETIGUNG_QUELLEN = ["app", "whatsapp", "telefon", "manuell", "tausch"];
 export const QUELLE_WORT = { app: "App", whatsapp: "WhatsApp", telefon: "Telefon",
-  manuell: "manuell erfasst" };
+  manuell: "manuell erfasst", tausch: "Zusage beim Schichttausch" };
 
 /**
  * §3.4 — « MA ne confirme plus lui-même ; EL rétroactivement avec motif ;

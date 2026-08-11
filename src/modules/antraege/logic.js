@@ -268,6 +268,15 @@ export function tauschImPlan(week, ref, name) {
   if (ab && ab !== name) return { ok: false, grund: TAUSCH_REFUS.abgerechnet, wer: ab };
   // Seul le NOM change de main. La fonction reste celle du poste, pas celle
   // de la personne.
+  const vorher = String(zelle.gemeldet || "").trim();
   zelle.gemeldet = name;
-  return { ok: true };
+  // n°70 : l'appelant doit pouvoir reporter la Zusage du nouveau porteur en
+  // confirmation — il lui faut donc l'EMPREINTE de la Schicht, telle que le
+  // plan la voit. La construire ailleurs, à partir du `schichtRef` figé au
+  // moment de la demande, produirait une empreinte qui ne correspond pas et
+  // une confirmation née « geändert » : présente, et sans effet.
+  const D = ((b.days || [])[r.tag]) || {};
+  return { ok: true, vorher,
+    snap: { d: r.datum || "", u: D.uhrzeit || "", b: (b.titles || [])[r.tag] || (b.titles || []).find(Boolean) || "",
+      t: D.tp || "", f: zelle.funktion || "" } };
 }

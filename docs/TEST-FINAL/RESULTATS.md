@@ -6100,3 +6100,69 @@ l'empreinte**, pas un oubli. Noté plutôt que corrigé.
 
 **S-016 — PASS** sur ses trois volets : l'échange, sa validation en deux temps,
 et la confirmation réclamée au nouveau porteur.
+
+---
+
+# DÉFAUT n°70 — L'HEURE QUI N'ÉTAIT PLUS À PERSONNE
+
+Trouvé en répondant à Wilfrid : *« quand le Einsatzleiter zusagen, qu'est-ce
+qui se passe ? »* — puis affiné par ses deux remarques : *« il a bien été
+interrogé et a déjà donné son aval »*, et *« son nom est en rouge, ça attend
+encore le Bestätigung »*.
+
+## La chaîne, mesurée de bout en bout
+
+| # | Fait | Mesure |
+|---|---|---|
+| ① | MA-03 demande l'échange du 11.08 · BAU-001 · 07:00-15:00 | Antrag |
+| ② | MA-05 donne son aval | `kollegeAntwort: "ja"` · `kollegeAm: 15:21` |
+| ③ | l'Einsatzleitung inscrit au plan | statut → `umgesetzt` |
+| ④ | le plan change bien | carte : `FI FINALTEST-MA-05 · 100 SI · **0/1**` |
+| ⑤ | `conf2` pour MA-05 | **aucune clé** — pas une entrée vide : rien |
+| ⑥ | la paie | mois de **5 → 4 Einsätze** ; MA-03 sorti, MA-05 jamais entré |
+| ⑦ | MA-05 tente de rattraper | **refusé** : *« Die Schicht ist vorbei — nachträglich bestätigt nur die Einsatzleitung »* |
+
+**L'heure quitte une paie sans entrer dans l'autre. Personne ne la porte, et
+rien ne le signale.**
+
+## Le défaut n'est pas la porte — c'est que personne ne la franchissait
+
+La règle du ⑦ est celle de Wilfrid, et elle est juste. `rueckwirkendFehler` la
+formalise déjà : Einsatzleitung + motif + source.
+
+Le trou : `tauschUmsetzen` transportait le **nom** dans le plan, jamais
+l'**aval**. Deux magasins, un seul lu par la paie.
+
+## La correction — par la porte, pas à côté
+
+Quand l'Einsatzleitung inscrit l'échange, elle pose aussi la confirmation du
+repreneur :
+
+- **auteur** : l'Einsatzleitung — c'est elle qui vient de cliquer ;
+- **motif** : `Schichttausch: übernommen von <nom> (Zusage <date>)` — la Zusage
+  réelle, horodatée, citée ;
+- **source** : **`tausch`**, nouvelle entrée de `BESTAETIGUNG_QUELLEN`, mot
+  « Zusage beim Schichttausch ». Elle aurait pu se déguiser en « manuell » —
+  le Verlauf aurait alors perdu d'où venait ce oui.
+
+**Et l'empreinte se prend dans le plan**, pas dans le `schichtRef` figé au
+moment de la demande : `tauschImPlan` la rend désormais (`snap`), parce que
+c'est lui qui tient la cellule. Une empreinte reconstruite ailleurs aurait
+produit une confirmation née **« geändert »** — présente, et sans effet sur la
+paie. Le défaut se serait déplacé au lieu de disparaître.
+
+**Banc :** 11 mesures neuves — la source existe et porte un mot distinct, le
+verrou rétroactif reste entier dans ses trois exigences (`tausch` n'ouvre pas
+la porte à tout), et `tauschImPlan` rend une empreinte conforme au plan.
+**5654/5654**, lint 0 erreur.
+
+## ⚠ CE QUI RESTE DÛ
+
+**Le correctif n'est PAS vérifié à l'écran.** Le bundle servi
+(`index-CUqMSVER.js`) contient bien le motif (`Schichttausch: übernommen von`),
+mais rejouer la chaîne demande un échange complet : Zusage → genehmigt →
+inscription au plan, puis lecture de `conf2` et de la paie. Un second Antrag
+est prêt en état `kollege` (MA-03 ↔ MA-02, même Schicht) pour le faire.
+
+*Tests verts et bundle déployé ne valent pas mesure — c'est la leçon de cette
+campagne, elle s'applique aussi à moi.*
