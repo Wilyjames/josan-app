@@ -69,7 +69,9 @@ export function nachweisVorlageDaten(n) {
   const zeilen = n.zeilen.map((z) => ([
     z.tagKurz, `${z.datum.slice(8)}.${z.datum.slice(5, 7)}.`, z.als,
     z.von || "", z.bis || "", z.pause || 0, z.std,
-    z.uez || 0, z.nz || 0, z.sz || 0, z.fz || 0,
+    // n°65 : les heures Zuschlag sont EXACTES dans la donnée (5,625 h) pour
+    // que l'argent se calcule dessus — le gabarit, lui, peint deux décimales.
+    R2(z.uez || 0), R2(z.nz || 0), R2(z.sz || 0), R2(z.fz || 0),
     z.baustelle || "", z.vma || 0,
   ]));
   const sum = (k) => R2(n.zeilen.reduce((s, z) => s + (+z[k] || 0), 0));

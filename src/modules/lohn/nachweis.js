@@ -85,7 +85,26 @@ const R2 = (x) => Math.round(x * 100) / 100;
 
 /** Les paniers d'heures Zuschlag d'un Einsatz — on réutilise le MÊME moteur
  *  de fenêtres que la paie (zuschlaegeFuer), pour que le Nachweis et le Lohn
- *  ne racontent jamais deux histoires. rate=1 : seuls les h nous servent. */
+ *  ne racontent jamais deux histoires. rate=1 : seuls les h nous servent.
+ *
+ *  Test final 11.08 · DÉFAUT n°65 — LE MOTEUR ÉTAIT COMMUN, LE RÉSULTAT NON.
+ *
+ *  Cette fonction rendait `R2(out.nz)` : les heures étaient ARRONDIES ICI,
+ *  et l'argent calculé ensuite SUR L'ARRONDI (`zuschlagBasis += z.nz * satz`).
+ *  Mesuré à l'écran sur une seule Schicht — So 09.08, 18:00-02:00 :
+ *
+ *      SZ   5,625 h → arrondi 5,63 → 5,63 × 18 × 50 % = 50,67 €
+ *                     exact  5,625 → 5,625 × 18 × 50 % = 50,63 €   (Lohn-Monat)
+ *      NZ   2,8125 h → arrondi 2,81 → 12,65 €   ·   exact → 12,66 €
+ *
+ *  Le Nachweis est le document REMIS au Mitarbeiter ; le Lohn-Monat est ce
+ *  qui est PAYÉ. Les deux ne pouvaient plus se réconcilier, et l'écart
+ *  grandit avec chaque Schicht majorée du mois.
+ *
+ *  L'arrondi n'a rien à faire dans la donnée : il appartient à l'AFFICHAGE.
+ *  On rend donc les heures EXACTES — `fh()` (écran) et le gabarit PDF
+ *  arrondissent chacun au moment de peindre, et l'argent, lui, se calcule
+ *  une seule fois, sur la vraie durée. */
 function zuschlagStunden(sd, e, date) {
   const zu = zuschlaegeFuer(sd, e, date, 1);
   const out = { nz: 0, sz: 0, fz: 0 };
@@ -96,7 +115,7 @@ function zuschlagStunden(sd, e, date) {
     else if (r.name === "Sonntagszuschlag") out.sz += r.h;
     else if (r.name === "Feiertagszuschlag") out.fz += r.h;
   }
-  return { nz: R2(out.nz), sz: R2(out.sz), fz: R2(out.fz) };
+  return out;
 }
 
 const TAGE_KURZ = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];

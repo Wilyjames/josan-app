@@ -5474,3 +5474,146 @@ NACHTRAGEN »**.
 `stellvertretend` de l'Einsatzleitung (motif obligatoire), puis **ÜZ** (exige
 un dépassement du volume contractuel) et **FZ** (aucun jour férié en août 2026 —
 le premier est le 03.10).
+
+---
+
+# S-105 · S-107 — SZ ET NZ, MESURÉS À L'ÉCRAN · **PASS**
+
+Le chemin annoncé était `stellvertretend`. **Il n'existe pas à l'écran.** Le
+drapeau vit dans la commande (`befehle.js:59-60`, branche `rechte`), le droit
+vit dans `roles.js:252` (`bestaetigung`, standard `master · chefin ·
+einsatzleiter`) — et **aucun appelant ne l'arme** : `hooks.js:55` appelle
+`schichtBestaetigen` sans lui. Ce n'est pas un défaut : la maison a tranché
+autrement, en **deux gestes tracés** au lieu d'un seul.
+
+1. `Rückmeldung erfassen` — source (WhatsApp / Anruf), **motif obligatoire**,
+   horodatage et auteur : *« WhatsApp · empfangen vor 0 min · erfasst von
+   Administrator (11.08., 14:24) »*.
+2. `Validieren & übernehmen` par l'Einsatzleitung → *« 1 Schichten
+   übernommen »*, et la trace reste : *« Schicht bestätigt — validiert ·
+   Administrator »*.
+
+Celui qui rapporte n'est pas celui qui décide. Le drapeau `stellvertretend`
+est donc du **code mort** — signalé, pas corrigé : rien ne s'appuie dessus.
+
+## Le SOLL, écrit avant la mesure
+
+So 09.08 · 18:00-02:00 · 480 min brutto − 30 min pause = **7:30 net** ·
+18 €/h · `ratio = 450/480 = 0,9375`.
+
+| Poste | Assiette brutto | Net | Calcul | SOLL |
+|---|---|---|---|---|
+| Grundlohn | — | 7,50 h | `7,5 × 18` | 135,00 € |
+| SZ 50 % — dimanche seul, 18:00→24:00 | 360 min | 5,625 h | `5,625 × 18 × 50 %` | 50,63 € |
+| NZ 25 % — 23:00→02:00 | 180 min | 2,8125 h | `2,8125 × 18 × 25 %` | 12,66 € |
+| | | | **Total** | **198,28 €** |
+
+## La mesure
+
+```
+So 09.08.26 · FINALTEST-BAU-006 · 100 SI · 18:00-02:00 · 7:30
+  Grundlohn                          135,00 €
+  Nachtzuschlag                       12,66 €
+  Sonntagszuschlag                    50,63 €
+                                     198,28 €
+```
+
+Mois de MA-01 : **2 Einsätze · 15:00 · 270,00 € · Zuschläge 63,28 € ·
+Brutto 333,28 €** — ligne par ligne puis le total, c'est **S-107**.
+
+**Les quatre nombres tombent juste.** Et deux d'entre eux prouvent une
+frontière, pas seulement un montant :
+
+- **NZ = 12,66 €** → la fenêtre appliquée est **23:00-06:00** (180 min). Avec
+  le `22:00` livré en dur dans `ZUSCHLAG_DEF` (`lib/lohn.js:18`) on lirait
+  16,88 €. `zuschlaegeFuer` lit `sd.zuschlaege` d'abord : **la configuration
+  l'emporte sur le défaut du code**, et c'est ce qu'on voulait vérifier.
+- **SZ = 50,63 €** → seules les **360 minutes du dimanche** majorent. Si les
+  120 minutes du lundi avaient été happées, on lirait 67,50 €. *La frontière
+  de minuit tient* — c'est le cœur de S-105.
+
+> **Une erreur d'arithmétique, la mienne.** J'avais écrit un SOLL de
+> **63,29 €** au poste Zuschläge ; l'écran affiche **63,28 €**. J'avais
+> additionné deux montants *déjà arrondis* (50,63 + 12,66) là où l'app somme
+> les valeurs exactes puis arrondit une seule fois : `50,625 + 12,65625 =
+> 63,28125`. **L'app a raison, mon SOLL était faux.** Le Brutto, lui, tombait
+> juste des deux façons — l'écart ne se voyait que dans le sous-total.
+
+## Ce que la mesure a établi au passage
+
+- `statusWirkung("Problem")` retombe sur le défaut `{lohn:true, zuschl:true}` :
+  un statut `Problem` **n'empêche pas** la paie. Seule `nurBestaetigt` bloque.
+- Stichtag `BESTAETIGUNG_PFLICHT_AB = 2026-08-04` (`woche.js:31`) : le 09.08
+  n'est **pas** protégé, la confirmation était bien exigée.
+- **Avant** confirmation : MA-01 = 1 Einsatz, 7:30, 135,00 €, Zuschläge `–`.
+  **Après** : 2 Einsätze, 15:00, 333,28 €. L'écart est exactement la Schicht.
+
+---
+
+# DÉFAUT n°65 — LE MOTEUR ÉTAIT COMMUN, LE RÉSULTAT NON
+
+Trouvé en préparant ÜZ : en ouvrant le **Nachweis** de MA-01 pour comparer,
+les mêmes majorations, pour la même Schicht, n'affichaient pas les mêmes
+montants que le Lohn-Monat mesuré dix minutes plus tôt.
+
+| poste | Lohn-Monat | Nachweis | écart |
+|---|---|---|---|
+| SZ 50 % | 50,63 € | **50,67 €** | +0,04 € |
+| NZ 25 % | 12,66 € | **12,65 €** | −0,01 € |
+| Lohnkosten-Gesamt | — | 1341,32 € | −0,03 € au total |
+
+## La cause, et l'ironie
+
+`zuschlagStunden` (`nachweis.js:89`) porte en commentaire l'intention exacte
+que son code défaisait :
+
+> « on réutilise le **MÊME** moteur de fenêtres que la paie (`zuschlaegeFuer`),
+> pour que le Nachweis et le Lohn **ne racontent jamais deux histoires**. »
+
+Le moteur ÉTAIT commun. Mais la fonction rendait `R2(out.nz)` — **les heures
+arrondies** — et l'argent se calculait ENSUITE sur cet arrondi
+(`zuschlagBasis += z.nz * satz`, ligne 247) :
+
+```
+SZ   5,625 h → arrondi 5,63 → 5,63 × 18 × 50 % = 50,67 €
+               exact  5,625 → 5,625 × 18 × 50 % = 50,63 €   ← la paie
+NZ   2,8125 h → arrondi 2,81 → 12,65 €    ·    exact → 12,66 €
+```
+
+**Le Nachweis est le document remis au Mitarbeiter ; le Lohn-Monat est ce qui
+est payé.** Les deux ne pouvaient plus se réconcilier — et l'écart grandit
+avec chaque Schicht majorée du mois.
+
+## La correction
+
+*L'arrondi appartient à l'affichage, jamais à la donnée qui sert à calculer.*
+`zuschlagStunden` rend désormais les heures **exactes**. Les deux seuls
+consommateurs ont été vérifiés un par un :
+
+- `NachweisTab.jsx:280` passe déjà par `fh()` → **l'écran ne bouge pas**.
+- `nachweisVorlage.js:72` injectait la valeur **brute** dans le PDF → enveloppée
+  dans `R2()`, sinon le gabarit aurait écrit `5.625`.
+
+## Mesuré après correction, au même écran
+
+| | avant | après | Lohn-Monat |
+|---|---|---|---|
+| NZ – 25 % | 12,65 € | **12,66 €** | 12,66 € ✓ |
+| SZ – 50 % | 50,67 € | **50,63 €** | 50,63 € ✓ |
+| Lohnkosten-Gesamt | 1341,32 € | **1341,29 €** | |
+
+La ligne du jour affiche toujours `2,81` et `5,63` : aucun `2.8125` ne fuit
+dans le tableau ni dans le PDF.
+
+**Banc :** 9 mesures neuves. **5552/5552.**
+
+> **Ma propre erreur, commise DEUX fois le même jour.** J'ai écrit un SOLL de
+> 63,29 € en additionnant deux montants *déjà arrondis* (50,63 + 12,66), puis
+> j'ai réécrit la même faute dans l'assertion ⑤ du test. La vérité :
+> `50,625 + 12,65625 = 63,28125` → **63,28 €**. Le test ⑤ bis garde
+> maintenant les deux nombres côte à côte, pour que le piège reste visible.
+> *Deux fois la même erreur dans la même heure : c'est qu'elle est naturelle,
+> pas qu'elle est bête — d'où le test.*
+
+**Parenté :** même famille que le n°61 (« un accusé qui ne se rapporte à rien
+ne prouve rien ») — une valeur d'affichage employée comme valeur de calcul.
