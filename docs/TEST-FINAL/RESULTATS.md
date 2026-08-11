@@ -6166,3 +6166,88 @@ est prêt en état `kollege` (MA-03 ↔ MA-02, même Schicht) pour le faire.
 
 *Tests verts et bundle déployé ne valent pas mesure — c'est la leçon de cette
 campagne, elle s'applique aussi à moi.*
+
+---
+
+# n°70 — VÉRIFIÉ À L'ÉCRAN, ET LE n°71 TROUVÉ EN CHEMIN
+
+Le journal devait cette mesure : *« Le correctif n'est PAS vérifié à l'écran. »*
+Elle est faite, sur le second Antrag tenu prêt (MA-03 → MA-02, même Schicht).
+
+## Ce que Wilfrid avait vu juste
+
+> « L'échange de MA-05 a été exécuté avant mon correctif : celui-ci ne vaut que
+> pour les échanges à venir, il ne répare pas celui qui est déjà cassé. »
+
+**Confirmé dans les données** : `conf2` porte des clés pour MA-02 et MA-03,
+**aucune pour MA-05**. Un correctif ne rétroagit pas ; l'échange du 15:56 reste
+à réparer à la main.
+
+## La chaîne, rejouée de bout en bout
+
+| # | Geste | Mesure |
+|---|---|---|
+| ① | MA-02 reçoit la demande | cloche : **« Schichttausch — deine Zusage fehlt »** |
+| ② | MA-02 accepte | `zusage: ja` · **17:12** ; la section disparaît de son écran |
+| ③ | l'Einsatzleitung décide | le bandeau « Wartet auf die Zusage » a disparu → `GENEHMIGT` |
+| ④ | le Vorschlag paraît | **« Tausch jetzt im Plan eintragen »** · *« Erst dieser Klick ändert den Plan »* |
+| ⑤ | l'inscription | statut → `umgesetzt` · **17:27** |
+| ⑥ | le plan | cellule `b0:t1:p3` = **FINALTEST-MA-02** |
+| ⑦ | `conf2` MA-02 | `st: bestaetigt` · **`quelle: "tausch"`** · empreinte conforme au plan |
+| ⑧ | le Verlauf | *« Schichttausch: übernommen von FINALTEST-MA-03 (Zusage 11.08.26) »* |
+| ⑨ | **la paie** | **`Di 11.08.26 · BAU-001 · 100 SI · 07:00-15:00 · 7:30`** chez MA-02 |
+
+Le mois repasse à **5 Einsätze**. *L'heure a retrouvé quelqu'un.*
+
+> **J'ai failli déclarer un défaut de plus.** Mon SOLL exigeait le motif dans
+> `conf2` ; il y vaut `null`. Il est au **Verlauf**, et c'est la bonne place :
+> `conf2` porte l'ÉTAT (statut, source, empreinte), le Verlauf porte le
+> POURQUOI. J'avais supposé le mauvais magasin, pas trouvé un trou.
+
+---
+
+# DÉFAUT n°71 — LE PLAN CHANGEAIT, ET L'APP DISAIT QUE NON
+
+Trouvé en rejouant ⑤ : le clic levait **« Diese Schicht steht nicht mehr an
+ihrer Stelle im Plan »**, et l'Antrag restait `genehmigt`. Or la cellule visée
+portait **déjà le nom du repreneur** — celui de l'Antrag encore en attente.
+Mes clics écrivaient le plan, puis annonçaient n'avoir rien fait.
+
+## La cause — un verdict lu avant d'être écrit
+
+```js
+props.updateWeek(i, w => { verdikt = tauschImPlan(w, r, ma.name); });
+if (!verdikt.ok) throw new Error("… nicht mehr an ihrer Stelle …");
+```
+
+`updateWeek` exécute son mutateur **dans un updater React**. React l'évalue
+parfois sur-le-champ (optimisation « eager state », quand la file d'updates est
+vide), parfois plus tard. Le premier échange — file vide — est tombé sur le cas
+favorable et a réussi ; le second, lancé juste après l'approbation, lisait
+`verdikt` **avant** son écriture.
+
+**Le travail fait, annoncé non fait.** C'est le mensonge que le garde-fou du
+n°70 devait empêcher, exactement retourné — et il était *intermittent*, ce qui
+est pire : il aurait passé n'importe quelle vérification faite au bon moment.
+
+## La correction
+
+On sépare les deux temps : **le verdict se prend sur un DOUBLE du plan** —
+décision pure, aucun effet — et **l'écriture n'a lieu qu'ensuite**, quand il
+n'y a plus rien à décider.
+
+> *Un jugement qui dépend du moment où le cadre se réveille n'est pas un
+> jugement.*
+
+Et le refus cessait de dire lequel : une seule phrase couvrait **trois** causes
+(bloc absent, ligne de personne disparue, jour vidé) — trois situations qu'on
+ne répare pas de la même façon, et qui accusaient le plan d'un défaut de code.
+`TAUSCH_REFUS_TEXT` les nomme. *Un refus exige son motif* (décision du 09.08).
+
+**Mesuré après correction** : `umgesetzt` à 17:27, aucun toast d'erreur, et la
+chaîne ⑥→⑨ ci-dessus vérifiée.
+
+**Banc :** 7 mesures neuves — le verdict ne touche pas au plan, un refus ne
+laisse aucune trace, l'ancien ordre est reproduit pour montrer la faute, et les
+trois motifs sont distincts. **5661/5661**, trois messages traduits en cinq
+langues.

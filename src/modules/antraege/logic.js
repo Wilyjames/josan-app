@@ -244,6 +244,18 @@ export const TAUSCH_REFUS = {
   abgerechnet: "abgerechnet",
 };
 
+/** n°71 — UN REFUS EXIGE SON MOTIF (décision du 09.08), et trois causes
+ *  distinctes se cachaient derrière une seule phrase : « Diese Schicht steht
+ *  nicht mehr an ihrer Stelle im Plan ». Elle accusait le plan d'avoir bougé
+ *  alors que le vrai coupable pouvait être un bloc supprimé, une ligne de
+ *  personne disparue, ou un jour vidé — trois situations qu'on ne répare pas
+ *  de la même façon. Chacune se nomme. */
+export const TAUSCH_REFUS_TEXT = {
+  kein_block: "Diese Baustelle steht nicht mehr im Plan dieser Woche",
+  keine_zeile: "Diese Personalzeile gibt es im Plan nicht mehr",
+  keine_zelle: "An diesem Tag steht die Schicht nicht mehr im Plan",
+};
+
 /**
  * Applique un échange sur la semaine DONNÉE (mutée sur place, comme le
  * brouillon d'`updateWeek`). Ne décide rien d'autre : le droit d'échanger a

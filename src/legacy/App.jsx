@@ -82,7 +82,7 @@ import { StellungnahmeBanner, seedeDemoNotation, useNotation, hinweiseFuerPerson
   // Inventaire 08.08 : ces deux-la existaient sans etre appelees.
   hatOffeneStellungnahme, verursacherFuerBaustelle } from "../modules/notation/index.js";
 import { installFehlerCapture, seedeDemoDiagnose, ladeDiagnose } from "../modules/diagnose/index.js";
-import { seedeDemoSonstigeAntraege, tauschImPlan, TAUSCH_REFUS } from "../modules/antraege/index.js";
+import { seedeDemoSonstigeAntraege, tauschImPlan, TAUSCH_REFUS, TAUSCH_REFUS_TEXT } from "../modules/antraege/index.js";
 import { seedeDemoAnschlaege, anschlaegeRepository } from "../modules/anschlaege/index.js";
 import { materialVerlauf, materialDokumentVerlauf, verlaufFiltern, stornoMaterial, keinMaterialAusgang, periodenLabel as matPeriodenLabel, periodenKey as matPeriodenKey, useMaterial, seedeDemoMaterial, lagerInventar, inventarRadar, inventarKennzahlen, MAT_KATEGORIEN, MAT_LAGER, artikelLager, matLagerIcon, matKategorieLabel, MaterialWaechter, materialEngpass, meinMaterial, materialPlanStatus, artikelStand, offeneRueckgaben, DRAUSSEN_STATUS, normName, mengeZahl } from "../modules/material/index.js";
 import { AUSGABE_TYPEN, FIN_DEF, normFin, KM_EINHEIT, KM_KAT, isRegStorno, buildGeld, calcFuelWeek, kostenmodellRechnen } from "../lib/geld.js";
@@ -1316,10 +1316,36 @@ function Dispo(props){
     //     décomptée produirait un échange INVISIBLE : accordé, écrit, et sans
     //     effet à l'écran. On refuse plutôt, avec le motif.
     // ------------------------------------------------------------
-    props.updateWeek(i,w=>{verdikt=tauschImPlan(w,r,ma.name);});
+    // ------------------------------------------------------------
+    //  11.08 · DÉFAUT n°71 — LE PLAN CHANGEAIT, ET L'APP DISAIT QUE NON.
+    //
+    //  La ligne d'avant écrivait `verdikt` DANS le mutateur d'`updateWeek` —
+    //  lequel s'exécute à l'intérieur d'un updater React, pas dans la foulée
+    //  de l'appel. React l'évalue parfois sur-le-champ (optimisation « eager
+    //  state », quand la file d'updates est vide), parfois plus tard. Le
+    //  verdict était donc lu AVANT d'être écrit, une fois sur deux.
+    //
+    //  Mesuré à l'écran : le premier échange (file vide) a réussi ; le second,
+    //  lancé juste après l'approbation, a levé « Diese Schicht steht nicht
+    //  mehr an ihrer Stelle » — alors que le mutateur, lui, avait bel et bien
+    //  posé le nom. La cellule portait le repreneur, l'Antrag restait
+    //  `genehmigt`, et la Zusage n'était jamais reportée en confirmation.
+    //  **Le travail fait, annoncé non fait** : le mensonge que le garde-fou
+    //  devait empêcher, exactement retourné.
+    //
+    //  On sépare donc les deux temps. Le verdict se prend sur un DOUBLE du
+    //  plan — décision pure, aucun effet — et l'écriture n'a lieu qu'ensuite,
+    //  quand il n'y a plus rien à décider. Un jugement qui dépend du moment
+    //  où React se réveille n'est pas un jugement.
+    // ------------------------------------------------------------
+    verdikt=tauschImPlan(JSON.parse(JSON.stringify(data.weeks[i])),r,ma.name);
     if(verdikt.grund===TAUSCH_REFUS.abgerechnet)
       throw new Error(`Diese Schicht ist bereits auf ${verdikt.wer} abgerechnet — ein Tausch würde nichts mehr ändern`);
-    if(!verdikt.ok)throw new Error("Diese Schicht steht nicht mehr an ihrer Stelle im Plan");
+    // Un refus exige son motif (décision du 09.08) : trois causes distinctes
+    // se cachaient derrière une seule phrase, qui accusait le plan d'un
+    // défaut de code. Chacune se nomme.
+    if(!verdikt.ok)throw new Error(TAUSCH_REFUS_TEXT[verdikt.grund]||"Diese Schicht steht nicht mehr an ihrer Stelle im Plan");
+    props.updateWeek(i,w=>{tauschImPlan(w,r,ma.name);});
     // ------------------------------------------------------------
     //  11.08 · DÉFAUT n°70 — L'HEURE QUI N'ÉTAIT PLUS À PERSONNE.
     //

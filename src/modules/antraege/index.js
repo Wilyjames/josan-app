@@ -13,5 +13,5 @@ export {
   zustaendigFuer, kannBearbeiten, antraegeFuer, antragFehler, antraegeVon, offeneAnzahl,
   schichtStartIso, puenktlichkeit, puenktlichkeitInfo, schonEingecheckt,
   // 11.08 : l'echange qui ECRIT dans le plan — pur, donc testable.
-  tauschImPlan, TAUSCH_REFUS,
+  tauschImPlan, TAUSCH_REFUS, TAUSCH_REFUS_TEXT,
 } from "./logic.js";
