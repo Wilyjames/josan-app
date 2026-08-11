@@ -3852,11 +3852,18 @@ mesurés à l'écran et passent.*
 | Famille | Scénarios |
 |---|---|
 | LN & Clarification | ~~S-086~~ **PASS** · S-087 · ~~S-088~~ **PASS** · ~~S-089~~ **PASS** · S-090 |
-| Projekte & Lohn | S-100 → S-104 · S-106 · S-108 · S-109 · S-110 |
+| Projekte & Lohn | S-100 · ~~S-101~~ ~~S-102~~ ~~S-103~~ ~~S-104~~ ~~S-106~~ ~~S-108~~ ~~S-109~~ **PASS** · S-110 |
 | Statistik | ~~S-111~~ ~~S-112~~ ~~S-113~~ ~~S-114~~ ~~S-115~~ **PASS** · S-117 |
-| Chat & Mitteilungen | ~~S-124~~ ~~S-125~~ ~~S-126~~ **PASS** · S-127 |
-| Verlauf & droits | ~~S-131~~ ~~S-132~~ ~~S-133~~ ~~S-134~~ **PASS** · S-135 · S-136 *(réserve serveur)* · S-139 |
-| Offline, concurrence, limites | S-141 → S-144 · S-148 · S-149 · S-150 |
+| Chat & Mitteilungen | ~~S-124~~ ~~S-125~~ ~~S-126~~ ~~S-127~~ **PASS** — *famille close* |
+| Verlauf & droits | ~~S-131~~ ~~S-132~~ ~~S-133~~ ~~S-134~~ **PASS** · S-135 · S-136 *(réserve serveur)* · S-139 **PARTIEL** *(limite éthique)* |
+| Offline, concurrence, limites | S-141 → S-144 · S-148 · ~~S-149~~ **PASS** · S-150 |
+
+*Recompté le 11.08 au soir, ligne à ligne contre les sections du journal —
+la table listait comme « restants » sept scénarios déjà mesurés (S-101 à
+S-104, S-106, S-108, S-109) et trois autres joués à l'écran le 11.08
+(S-127 et S-149 PASS, S-139 partiel). Une liste de restes qui ment dans ce
+sens-là est la pire : elle fait refaire ce qui est fait, et masque ce qui
+ne l'est pas.*
 
 Neuf passent par la vue Mitarbeiter (S-087, S-108, S-124 → S-126,
 S-141 → S-143) ; deux gardent leur réserve serveur (S-135, S-136).
