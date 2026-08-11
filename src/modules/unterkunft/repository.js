@@ -315,10 +315,11 @@ const _zuordnungen = {
       details: { baustelle: z.baustelle, geplant: z.geplant, von: z.von, bis: z.bis || "offen" } });
     invalidiere();
     await pruefeKapazitaet(z.unterkunftId, neu);
-    await melde({ an: "dispo:einsatzleiter", typ: "unterkunft_zuordnung_geaendert", prioritaet: "info",
-      titel: `Unterkunft zugeordnet: ${z.baustelle}`,
-      text: `${z.geplant} Mitarbeiter geplant, ${z.von} → ${z.bis || "offen"}.`,
-      ziel: { view: "unterkunft" } });
+    for (const drole of UNTERKUNFT_ZUORDNUNG_EMPFAENGER)
+      await melde({ an: "dispo:" + drole, typ: "unterkunft_zuordnung_geaendert", prioritaet: "info",
+        titel: `Unterkunft zugeordnet: ${z.baustelle}`,
+        text: `${z.geplant} Mitarbeiter geplant, ${z.von} → ${z.bis || "offen"}.`,
+        ziel: { view: "unterkunft" } });
     return z;
   },
 
@@ -415,9 +416,10 @@ const _vertraege = {
     await logEreignis({ domaene: "unterkunft", aktion: "vertrag_beendet", akteur,
       grund: grund || null, ref: id, vorher: v.bis || "offen", nachher: ende });
     invalidiere();
-    await melde({ an: "dispo:verwaltung", typ: "unterkunft_vertrag_beendet", prioritaet: "info",
-      titel: "Unterkunft-Vertrag beendet",
-      text: `${v.partner || v.id}: beendet zum ${ende}.`, ziel: { view: "unterkunft" } });
+    for (const drole of UNTERKUNFT_VERTRAG_EMPFAENGER)
+      await melde({ an: "dispo:" + drole, typ: "unterkunft_vertrag_beendet", prioritaet: "info",
+        titel: "Unterkunft-Vertrag beendet",
+        text: `${v.partner || v.id}: beendet zum ${ende}.`, ziel: { view: "unterkunft" } });
     return nv;
   },
 };
@@ -559,6 +561,15 @@ export const unterkunftRegelnRepository =
 //  informés parce que le logement touche la paie et la planification.
 // ------------------------------------------------------------
 export const UNTERKUNFT_PROBLEM_EMPFAENGER = ["unterkunft", "verwaltung", "einsatzleiter"];
+
+// n°56 (11.08) — MEME FAUTE QUE LE n°53, SUR D'AUTRES EVENEMENTS.
+// Ces deux avis ouvrent `view: "unterkunft"` — l'ecran du profil Unterkunft —
+// et ne lui etaient PAS adresses. On envoyait quelqu'un chez lui sans l'avertir
+// chez lui, exactement comme pour le probleme de logement.
+// Exportees pour qu'un test puisse les lire : une regle qu'un test ne peut pas
+// lire est une regle que personne ne relit.
+export const UNTERKUNFT_ZUORDNUNG_EMPFAENGER = ["unterkunft", "einsatzleiter"];
+export const UNTERKUNFT_VERTRAG_EMPFAENGER = ["unterkunft", "verwaltung"];
 
 export async function unterkunftProblemMelden({ unterkunftId, text }, akteur) {
   if (!clean(text)) throw new Error("Beschreibung ist Pflicht.");

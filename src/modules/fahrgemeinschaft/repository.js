@@ -353,10 +353,11 @@ const _fahrgemeinschaften = {
       grund: clean(grund), ref: neu.id, details: { datum: neu.datum, baustelle: neu.baustelle } });
     if (daten.id) await fgVorschlagRepository.entfernen(daten.id, akteur, "abgelehnt");
     invalidiereAlles();
-    await melde({ an: "dispo:einsatzleiter", typ: "fahrgemeinschaft_abgelehnt", prioritaet: "info",
-      titel: `Fahrgemeinschaft abgelehnt: ${neu.baustelle}`,
-      text: `${neu.datum} · Grund: ${neu.ablehnGrund} — neue Analyse möglich.`,
-      ziel: { view: "fahrgemeinschaft" } });
+    for (const drole of FG_ABLEHNUNG_EMPFAENGER)
+      await melde({ an: "dispo:" + drole, typ: "fahrgemeinschaft_abgelehnt", prioritaet: "info",
+        titel: `Fahrgemeinschaft abgelehnt: ${neu.baustelle}`,
+        text: `${neu.datum} · Grund: ${neu.ablehnGrund} — neue Analyse möglich.`,
+        ziel: { view: "fahrgemeinschaft" } });
     return neu;
   },
 
@@ -469,10 +470,11 @@ const _fahrgemeinschaften = {
       if (b.wirkung === "pruefen") {
         await fgProblemRepository.melden({ fgId: fg.id, typ: "sonstiges", text: grund },
           akteur || "System", { still: true }).catch(() => {});
-        await melde({ id: `fg-storno:${fg.id}`, an: "dispo:einsatzleiter",
-          typ: "fahrgemeinschaft_storno", prioritaet: "wichtig",
-          titel: `Fahrgemeinschaft neu ordnen: ${fg.baustelle} am ${fg.datum}`,
-          text: grund, ziel: { view: "fahrgemeinschaft" } });
+        for (const drole of FG_STORNO_EMPFAENGER)
+          await melde({ id: `fg-storno:${drole}:${fg.id}`, an: "dispo:" + drole,
+            typ: "fahrgemeinschaft_storno", prioritaet: "wichtig",
+            titel: `Fahrgemeinschaft neu ordnen: ${fg.baustelle} am ${fg.datum}`,
+            text: grund, ziel: { view: "fahrgemeinschaft" } });
       }
     }
     invalidiereAlles();
@@ -570,6 +572,13 @@ export const fgRegelnRepository =
 //  replanifie la Schicht quand un covoiturage tombe.
 // ------------------------------------------------------------
 export const FG_PROBLEM_EMPFAENGER = ["fahrgemeinschaft", "einsatzleiter"];
+
+// n°56 (11.08) — MEME FAUTE QUE LE n°53, SUR D'AUTRES EVENEMENTS.
+// Ces deux avis ouvrent `view: "fahrgemeinschaft"` et n'etaient adresses qu'a
+// l'Einsatzleitung. Le profil dont c'est le metier apprenait l'annulation de
+// SES covoiturages par personne.
+export const FG_ABLEHNUNG_EMPFAENGER = ["fahrgemeinschaft", "einsatzleiter"];
+export const FG_STORNO_EMPFAENGER = ["fahrgemeinschaft", "einsatzleiter"];
 
 const _probleme = {
   async liste() {

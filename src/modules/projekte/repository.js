@@ -16,6 +16,14 @@ import { nachtragUebergangFehler } from "./nachtrag.js";
 
 export const PROJEKTE_QK = ["projekte"];
 
+// n°56 — les destinataires sont EXPORTES pour qu'un test puisse les lire.
+// Un Nachtrag eingereicht est une recette EN ATTENTE : elle change la
+// prevision du Statistiker (§9.4), qui ne l'apprenait pas. Et un Nachtrag
+// devenu abrechenbar concerne d'abord le Projektmanager, qui suit le cycle de
+// SON Nachtrag — il n'allait qu'au LN-Management.
+export const NACHTRAG_EINGEREICHT_EMPFAENGER = ["chefin", "statistiker"];
+export const NACHTRAG_ABRECHENBAR_EMPFAENGER = ["lnb", "projektmanager"];
+
 const invalidiere = () => { try { queryClient.invalidateQueries({ queryKey: PROJEKTE_QK }); } catch { /* hors app */ } };
 const melde = (n) => notificationsRepository.sende(n).catch(() => {});
 
@@ -143,10 +151,16 @@ export const projekteRepository = {
       vorher: undefined, nachher: status, grund: clean(notiz) || undefined,
       ref: { nachtragId: id, nr: n.nr, projektId: n.projektId, betrag: n.betrag } });
     // La cloche : eingereicht → la GF sait ; la décision → le Projektmanager sait.
+    // n°56 — LA RECETTE EN ATTENTE N'ATTEIGNAIT PAS CELUI QUI LA PROJETTE.
+    // Un Nachtrag eingereicht est un « erloesOffen » : il change la prevision
+    // du Statistiker (§9.4). Il n'allait qu'a la GF. Et `nachtrag_abrechenbar`
+    // n'allait qu'au LN-Management, alors que c'est le Projektmanager qui suit
+    // le cycle de SON Nachtrag jusqu'au bout.
     if (status === "eingereicht")
-      melde({ an: "dispo:chefin", typ: "nachtrag_eingereicht", prioritaet: "wichtig",
-        id: "nt-ein:" + id, titel: "Nachtrag eingereicht: " + n.nr,
-        text: `${n.betreff} · ${n.betrag} €`, ziel: { view: "projekte" } });
+      for (const drole of NACHTRAG_EINGEREICHT_EMPFAENGER)
+        melde({ an: "dispo:" + drole, typ: "nachtrag_eingereicht", prioritaet: "wichtig",
+          id: "nt-ein:" + drole + ":" + id, titel: "Nachtrag eingereicht: " + n.nr,
+          text: `${n.betreff} · ${n.betrag} €`, ziel: { view: "projekte" } });
     if (status === "genehmigt" || status === "abgelehnt")
       melde({ an: "dispo:projektmanager", typ: "nachtrag_entschieden",
         prioritaet: status === "genehmigt" ? "wichtig" : "info",
@@ -158,10 +172,11 @@ export const projekteRepository = {
     // sans ce mot, une somme que le client a ACCEPTÉE n'avait aucun chemin
     // vers la facture. Une créance acquise et jamais réclamée.
     if (status === "genehmigt")
-      melde({ an: "dispo:lnb", typ: "nachtrag_abrechenbar", prioritaet: "wichtig",
-        id: "nt-abr:" + id, titel: `Nachtrag ${n.nr} genehmigt — abrechenbar`,
-        text: `${n.betreff} · ${n.betrag} € · vom Kunden angenommen`,
-        ziel: { view: "ln" } });
+      for (const drole of NACHTRAG_ABRECHENBAR_EMPFAENGER)
+        melde({ an: "dispo:" + drole, typ: "nachtrag_abrechenbar", prioritaet: "wichtig",
+          id: "nt-abr:" + drole + ":" + id, titel: `Nachtrag ${n.nr} genehmigt — abrechenbar`,
+          text: `${n.betreff} · ${n.betrag} € · vom Kunden angenommen`,
+          ziel: { view: drole === "projektmanager" ? "projekte" : "ln" } });
     invalidiere();
     return n;
   },

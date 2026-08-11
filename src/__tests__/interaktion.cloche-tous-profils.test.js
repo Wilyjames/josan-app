@@ -42,8 +42,15 @@ function fichiers(dir) {
   });
 }
 
+// Le balayage relit TOUT `src` : sous la charge de la suite complète il
+// dépassait les 5 s et faisait rougir ce banc sans qu'aucune règle n'ait bougé.
+// Même leçon que `backup-portee` : un test qui rougit sur la charge envoie
+// chercher au mauvais endroit. On le calcule UNE fois.
+let _cache = null;
+
 /** Destinataires `dispo:<rôle>` écrits en clair, plus les listes exportées. */
 function tousLesDestinataires() {
+  if (_cache) return _cache;
   const trouves = new Set([
     ...UNTERKUNFT_PROBLEM_EMPFAENGER,
     ...FG_PROBLEM_EMPFAENGER,
@@ -53,6 +60,7 @@ function tousLesDestinataires() {
     const src = fs.readFileSync(f, "utf8");
     for (const m of src.matchAll(/["']dispo:([a-z]+)["']/g)) trouves.add(m[1]);
   }
+  _cache = trouves;
   return trouves;
 }
 
@@ -101,5 +109,82 @@ describe("n°53 · aucun profil n'a une cloche qui ne sonne jamais", () => {
     // `master` est le seul admis : l'Administrator n'a pas de métier propre et
     // voit tout par ailleurs. Le jour où un autre profil le rejoint dans cette
     // liste, ce banc tombe — et c'est exactement le but.
+  });
+});
+
+// ============================================================
+//  n°56 (11.08) — LE SEUIL NE SUFFISAIT PAS.
+//
+//  Wilfrid : « les autres profils ne recevaient pas toutes les notifications
+//  par la cloche ». Le banc ⑦ ci-dessus ne vérifie qu'un SEUIL — « au moins un
+//  événement métier par profil ». Il a attrapé le n°53 ; il ne dit rien des
+//  événements MANQUANTS à un profil qui en reçoit déjà un.
+//
+//  L'inventaire l'a montré : quatre profils vivaient sur UN SEUL type
+//  d'événement, et cinq avis ouvraient l'écran d'un profil qui n'en était pas
+//  destinataire — exactement la faute du n°53, répétée ailleurs.
+// ============================================================
+import {
+  UNTERKUNFT_ZUORDNUNG_EMPFAENGER, UNTERKUNFT_VERTRAG_EMPFAENGER,
+} from "../modules/unterkunft/repository.js";
+import {
+  FG_ABLEHNUNG_EMPFAENGER, FG_STORNO_EMPFAENGER,
+} from "../modules/fahrgemeinschaft/repository.js";
+import {
+  NACHTRAG_EINGEREICHT_EMPFAENGER, NACHTRAG_ABRECHENBAR_EMPFAENGER,
+} from "../modules/projekte/repository.js";
+
+describe("n°56 · un avis atteint le métier dont il relève", () => {
+  it("① l'Unterkunft apprend ce qui touche SES logements", () => {
+    expect(UNTERKUNFT_ZUORDNUNG_EMPFAENGER,
+      "l'avis ouvre view:unterkunft — il doit lui être adressé").toContain("unterkunft");
+    expect(UNTERKUNFT_VERTRAG_EMPFAENGER).toContain("unterkunft");
+  });
+
+  it("② …sans priver ceux qui l'apprenaient déjà", () => {
+    expect(UNTERKUNFT_ZUORDNUNG_EMPFAENGER, "on ajoute, on ne remplace pas")
+      .toContain("einsatzleiter");
+    expect(UNTERKUNFT_VERTRAG_EMPFAENGER, "le loyer reste l'affaire de la Verwaltung")
+      .toContain("verwaltung");
+  });
+
+  it("③ la Fahrgemeinschaft apprend l'annulation de SES covoiturages", () => {
+    expect(FG_ABLEHNUNG_EMPFAENGER).toContain("fahrgemeinschaft");
+    expect(FG_STORNO_EMPFAENGER).toContain("fahrgemeinschaft");
+    expect(FG_ABLEHNUNG_EMPFAENGER).toContain("einsatzleiter");
+    expect(FG_STORNO_EMPFAENGER).toContain("einsatzleiter");
+  });
+
+  it("④ le Statistiker apprend la recette EN ATTENTE — elle change sa prévision", () => {
+    expect(NACHTRAG_EINGEREICHT_EMPFAENGER,
+      "un Nachtrag eingereicht est un erloesOffen (§9.4)").toContain("statistiker");
+    expect(NACHTRAG_EINGEREICHT_EMPFAENGER, "la GF tranche, elle reste prévenue")
+      .toContain("chefin");
+  });
+
+  it("⑤ le Projektmanager suit SON Nachtrag jusqu'à la facture", () => {
+    expect(NACHTRAG_ABRECHENBAR_EMPFAENGER).toContain("projektmanager");
+    expect(NACHTRAG_ABRECHENBAR_EMPFAENGER, "le LN-Management facture — il reste prévenu")
+      .toContain("lnb");
+  });
+
+  it("⑥ aucune liste ne contient de doublon — personne n'est prévenu deux fois", () => {
+    for (const [nom, l] of [["zuordnung", UNTERKUNFT_ZUORDNUNG_EMPFAENGER],
+      ["vertrag", UNTERKUNFT_VERTRAG_EMPFAENGER], ["fg-ablehnung", FG_ABLEHNUNG_EMPFAENGER],
+      ["fg-storno", FG_STORNO_EMPFAENGER], ["nt-eingereicht", NACHTRAG_EINGEREICHT_EMPFAENGER],
+      ["nt-abrechenbar", NACHTRAG_ABRECHENBAR_EMPFAENGER]])
+      expect(new Set(l).size, nom).toBe(l.length);
+  });
+
+  it("⑦ les quatre profils qui vivaient sur UN SEUL événement en ont maintenant plusieurs", () => {
+    // Mesure du progrès, pas seulement de l'absence de régression.
+    const compte = (r) => [UNTERKUNFT_PROBLEM_EMPFAENGER, UNTERKUNFT_ZUORDNUNG_EMPFAENGER,
+      UNTERKUNFT_VERTRAG_EMPFAENGER, FG_PROBLEM_EMPFAENGER, FG_ABLEHNUNG_EMPFAENGER,
+      FG_STORNO_EMPFAENGER, NACHTRAG_EINGEREICHT_EMPFAENGER, NACHTRAG_ABRECHENBAR_EMPFAENGER,
+      KRAFTSTOFF_FREIGABE_UEBERWACHUNG].filter((l) => l.includes(r)).length;
+    expect(compte("unterkunft"), "unterkunft").toBeGreaterThanOrEqual(3);
+    expect(compte("fahrgemeinschaft"), "fahrgemeinschaft").toBeGreaterThanOrEqual(3);
+    expect(compte("statistiker"), "statistiker").toBeGreaterThanOrEqual(2);
+    expect(compte("projektmanager"), "projektmanager").toBeGreaterThanOrEqual(1);
   });
 });
