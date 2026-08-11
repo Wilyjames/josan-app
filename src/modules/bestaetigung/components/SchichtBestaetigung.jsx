@@ -9,6 +9,24 @@
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { farbeFuer } from "../logic.js";
+import { treffpunktTeile, treffpunktLinkLabel } from "../../../lib/treffpunkt.js";
+
+/** La valeur d'un changement, telle qu'elle se LIT.
+ *
+ *  11.08 — un Treffpunkt porte souvent son lien de carte dans le même champ.
+ *  Imprimé brut, c'est une URL de quarante caractères sans espace : elle sort
+ *  du cadre sur téléphone et se fait couper au bord de l'écran. On garde le
+ *  texte, et le lien devient son étiquette — « Karte », « Google Maps ».
+ *  Une valeur sans texte ne disparaît pas pour autant : elle SE nomme par son
+ *  lien, sinon le bandeau annoncerait un changement vers « — ». */
+const lesbar = (v) => {
+  const s = String(v == null ? "" : v).trim();
+  if (!s) return "—";
+  const t = treffpunktTeile(s);
+  if (!t.url) return s;
+  const marke = `🗺 ${tt(treffpunktLinkLabel(t.host))}`;
+  return t.text ? `${t.text} · ${marke}` : marke;
+};
 
 const LABEL = {
   bestaetigt: ["✓", "bestätigt"],
@@ -38,9 +56,18 @@ export default function SchichtBestaetigung({ e, status, onAntwort, busy }) {
       {st === "geaendert" && (
         <div className="bst-band">
           <b>⚠ {tt("Geändert — bitte neu bestätigen")}</b>
+          {/* 11.08 (Wilfrid) : « le lien google déborde sur la version
+              téléphone — ce n'est pas responsive mobile. »
+              Ce bandeau imprimait la valeur BRUTE. Pour un Treffpunkt, cette
+              valeur contient l'URL complète de la carte : quarante caractères
+              sans espace, sortis du cadre et coupés au bord de l'écran.
+              Le n°64 avait déjà tranché la bonne forme AILLEURS — le texte se
+              lit, le lien devient « 🗺 Karte ». On l'applique ici aussi :
+              `treffpunktTeile` est le seul juge de ce découpage, et le
+              bandeau cesse d'en avoir un second. */}
           {(status.aenderungen || []).map((a, i) => (
             <span key={i} className="bst-diff">
-              {tt(a.feld)}: <s>{a.alt || "—"}</s> → <b>{a.neu || "—"}</b>
+              {tt(a.feld)}: <s>{lesbar(a.alt)}</s> → <b>{lesbar(a.neu)}</b>
             </span>
           ))}
         </div>

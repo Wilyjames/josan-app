@@ -167,3 +167,55 @@ export function puenktlichkeitInfo(stufe) {
 export function schonEingecheckt(checkins, ref) {
   return (checkins || []).some((c) => c.zuweisungRef === ref);
 }
+
+// ============================================================
+//  11.08 — L'ÉCHANGE DE SCHICHT ÉCRIT DANS LE PLAN.
+//
+//  Cette règle vivait dans `App.jsx`, à l'intérieur du composant `Dispo`, et
+//  elle y était FAUSSE de deux façons — invisible au banc, parce qu'aucun test
+//  ne peut monter ce composant :
+//
+//   ① elle appelait `updateWeek` sans l'avoir en portée → ReferenceError ;
+//   ② elle écrivait dans `b.p[pi][tag]` avec `zelle[1]`, la forme SÉRIALISÉE
+//      (woche.js), alors qu'en mémoire un bloc porte
+//      `pers[pi].perDay[tag] = {funktion, gemeldet, abgerechnet, auto}`.
+//
+//  Elle vit ici désormais : pure, elle prend la semaine et rend son verdict.
+//  L'hôte garde ce que lui seul peut faire — trouver la semaine et l'écrire.
+// ============================================================
+
+/** Motifs de refus, nommés — l'appelant les traduit en message. */
+export const TAUSCH_REFUS = {
+  kein_block: "kein_block",
+  keine_zeile: "keine_zeile",
+  keine_zelle: "keine_zelle",
+  abgerechnet: "abgerechnet",
+};
+
+/**
+ * Applique un échange sur la semaine DONNÉE (mutée sur place, comme le
+ * brouillon d'`updateWeek`). Ne décide rien d'autre : le droit d'échanger a
+ * été tranché en amont.
+ *
+ *  `ref`  : { block, pi, tag } — la place exacte dans le plan
+ *  `name` : le collègue qui reprend la Schicht
+ *  → { ok: true } | { ok: false, grund, wer? }
+ */
+export function tauschImPlan(week, ref, name) {
+  const r = ref || {};
+  const b = ((week && week.blocks) || [])[r.block];
+  if (!b) return { ok: false, grund: TAUSCH_REFUS.kein_block };
+  const zeile = (b.pers || [])[r.pi];
+  if (!zeile || !zeile.perDay) return { ok: false, grund: TAUSCH_REFUS.keine_zeile };
+  const zelle = zeile.perDay[r.tag];
+  if (!zelle) return { ok: false, grund: TAUSCH_REFUS.keine_zelle };
+  // `abgerechnet` prime sur `gemeldet` partout (weekEinsaetze : name = ab || gm).
+  // Écrire le seul `gemeldet` sur une Schicht déjà décomptée produirait un
+  // échange INVISIBLE : accordé, écrit, sans effet à l'écran. On refuse.
+  const ab = String(zelle.abgerechnet || "").trim();
+  if (ab && ab !== name) return { ok: false, grund: TAUSCH_REFUS.abgerechnet, wer: ab };
+  // Seul le NOM change de main. La fonction reste celle du poste, pas celle
+  // de la personne.
+  zelle.gemeldet = name;
+  return { ok: true };
+}

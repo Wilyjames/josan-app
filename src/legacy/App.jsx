@@ -82,7 +82,7 @@ import { StellungnahmeBanner, seedeDemoNotation, useNotation, hinweiseFuerPerson
   // Inventaire 08.08 : ces deux-la existaient sans etre appelees.
   hatOffeneStellungnahme, verursacherFuerBaustelle } from "../modules/notation/index.js";
 import { installFehlerCapture, seedeDemoDiagnose, ladeDiagnose } from "../modules/diagnose/index.js";
-import { seedeDemoSonstigeAntraege } from "../modules/antraege/index.js";
+import { seedeDemoSonstigeAntraege, tauschImPlan, TAUSCH_REFUS } from "../modules/antraege/index.js";
 import { seedeDemoAnschlaege, anschlaegeRepository } from "../modules/anschlaege/index.js";
 import { materialVerlauf, materialDokumentVerlauf, verlaufFiltern, stornoMaterial, keinMaterialAusgang, periodenLabel as matPeriodenLabel, periodenKey as matPeriodenKey, useMaterial, seedeDemoMaterial, lagerInventar, inventarRadar, inventarKennzahlen, MAT_KATEGORIEN, MAT_LAGER, artikelLager, matLagerIcon, matKategorieLabel, MaterialWaechter, materialEngpass, meinMaterial, materialPlanStatus, artikelStand, offeneRueckgaben, DRAUSSEN_STATUS, normName, mengeZahl } from "../modules/material/index.js";
 import { AUSGABE_TYPEN, FIN_DEF, normFin, KM_EINHEIT, KM_KAT, isRegStorno, buildGeld, calcFuelWeek, kostenmodellRechnen } from "../lib/geld.js";
@@ -1292,14 +1292,34 @@ function Dispo(props){
     if(i<0)throw new Error("Die Woche dieser Schicht ist nicht geladen");
     const ma=(data.stammdaten.mitarbeiter||[]).find(m=>m.id===a.zielMitarbeiterId);
     if(!ma||!ma.name)throw new Error("Der Kollege steht nicht in den Stammdaten");
-    let ok=false;
-    updateWeek(i,w=>{const b=(w.blocks||[])[r.block];if(!b)return;
-      const zeile=(b.p||[])[r.pi];if(!zeile)return;
-      const zelle=zeile[r.tag];if(!zelle)return;
-      // La case porte [funktion, name, …] : seul le NOM change de main.
-      // La fonction reste celle du poste, pas celle de la personne.
-      zelle[1]=ma.name;ok=true;});
-    if(!ok)throw new Error("Diese Schicht steht nicht mehr an ihrer Stelle im Plan");};
+    let verdikt={ok:false,grund:"keine_zelle"};
+    // ------------------------------------------------------------
+    //  11.08 — CETTE FONCTION NE POUVAIT PAS ABOUTIR. Deux fautes empilées,
+    //  toutes deux sur la dernière ligne du parcours :
+    //
+    //  ① `updateWeek` n'existe pas dans cette portée. `Dispo(props)` ne le
+    //     destructure pas ; la ligne 1440, elle, passe bien `props.updateWeek`.
+    //     Appliquer un échange levait donc un ReferenceError.
+    //  ② la forme visée n'est pas celle de l'état vivant. `b.p[pi][tag]` avec
+    //     `zelle[1]` est la forme SÉRIALISÉE (woche.js:179) ; en mémoire un
+    //     bloc porte `pers[pi].perDay[tag] = {funktion,gemeldet,…}`. Même une
+    //     fois ① réparé, `b.p` valait `undefined` et l'échange sortait par
+    //     « Diese Schicht steht nicht mehr an ihrer Stelle » — un message qui
+    //     accuse le plan d'un défaut de code.
+    //
+    //  Le garde-fou du dessus a bien joué son rôle : rien n'a jamais été
+    //  marqué fait sur un plan inchangé. La fonction cassait franchement au
+    //  lieu de mentir — c'est exactement ce qu'elle promet.
+    //
+    //  ③ `abgerechnet` prime sur `gemeldet` partout (`weekEinsaetze` :
+    //     `name = ab || gm`). Écrire le seul `gemeldet` sur une Schicht déjà
+    //     décomptée produirait un échange INVISIBLE : accordé, écrit, et sans
+    //     effet à l'écran. On refuse plutôt, avec le motif.
+    // ------------------------------------------------------------
+    props.updateWeek(i,w=>{verdikt=tauschImPlan(w,r,ma.name);});
+    if(verdikt.grund===TAUSCH_REFUS.abgerechnet)
+      throw new Error(`Diese Schicht ist bereits auf ${verdikt.wer} abgerechnet — ein Tausch würde nichts mehr ändern`);
+    if(!verdikt.ok)throw new Error("Diese Schicht steht nicht mehr an ihrer Stelle im Plan");};
   return(<div className="shell">
     <aside className={"side no-print"+(menuOpen?" open":"")}>
       <div className="side-brand"><LogoChip h={44}/>

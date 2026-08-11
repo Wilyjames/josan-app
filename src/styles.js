@@ -1894,7 +1894,12 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .bst-hint{flex-basis:100%;font-size:var(--fs-xs);color:${C.slate};line-height:1.35}
 .bst-band{background:${C.amberSoft};border:1px solid #EFD8BD;color:#7C4713;border-radius:10px;padding:8px 10px;font-size:var(--fs-sm);display:flex;flex-direction:column;gap:3px}
 .bst-band b{font-size:var(--fs-sm)}
-.bst-diff{font-size:var(--fs-xs)}
+/* 11.08 : ceinture ET bretelles. Le lien de carte ne s'imprime plus ici
+   (SchichtBestaetigung le remplace par son etiquette), mais une valeur longue
+   sans espace — adresse, nom de Baustelle — sortirait encore du cadre sur
+   telephone. Ce qui deborde doit revenir a la ligne, jamais etre coupe. */
+.bst-diff{font-size:var(--fs-xs);overflow-wrap:anywhere;word-break:break-word;min-width:0}
+.bst-band{min-width:0}
 .bst-diff s{opacity:.55;font-weight:600}
 .bst-diff b{color:#7C4713}
 .mcard.bst-geaendert{border-left-color:${C.amber}}
