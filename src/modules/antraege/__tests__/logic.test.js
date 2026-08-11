@@ -14,7 +14,7 @@ describe("enums & infos", () => {
     // n°115 : le Vorschuss se coupe au salaire du 15 — « abgezogen » clôt le circuit.
     // §7 (08.08.2026) : « In Prüfung » et « Rückfrage » s'insèrent dans le
     // circuit — sans elles, personne ne savait si un Antrag avançait.
-    expect(ANTRAG_STATUS).toEqual(["beantragt", "pruefung", "rueckfrage",
+    expect(ANTRAG_STATUS).toEqual(["beantragt", "kollege", "pruefung", "rueckfrage",
       "genehmigt", "abgelehnt", "abgezogen"]);
     expect(statusInfo("abgezogen").farbe).toBe("blau");
     expect(typInfo("vorschuss").ic).toBe("💶");

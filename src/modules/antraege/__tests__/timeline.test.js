@@ -15,7 +15,7 @@ import { ANTRAG_STATUS } from "../logic.js";
 
 describe("§7 — la timeline d'un Antrag", () => {
   it("les six étapes du concept existent dans LA liste du module", () => {
-    expect(ANTRAG_STATUS).toEqual(["beantragt", "pruefung", "rueckfrage",
+    expect(ANTRAG_STATUS).toEqual(["beantragt", "kollege", "pruefung", "rueckfrage",
       "genehmigt", "abgelehnt", "abgezogen"]);
     expect(ANTRAG_TIMELINE_WORT.beantragt).toBe("Eingereicht");
     expect(ANTRAG_TIMELINE_WORT.abgezogen).toBe("Umgesetzt");

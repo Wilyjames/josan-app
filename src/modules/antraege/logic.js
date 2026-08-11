@@ -20,7 +20,13 @@ export const ANTRAG_TYP = ["tausch", "vorschuss"];
 // manquaient — un Antrag restait « beantragt » pendant deux semaines et
 // personne ne savait s'il dormait ou s'il avançait. Elles entrent ICI,
 // dans la seule liste de statuts du module (voir timeline.js).
-export const ANTRAG_STATUS = ["beantragt", "pruefung", "rueckfrage",
+// 11.08 — `kollege` MANQUAIT à cette liste alors que la machine le produit
+// (repository : un Tausch qui nomme un collègue naît « kollege ») et que
+// `ANTRAG_UEBERGANG` le traite en état à part entière. La liste se disait
+// pourtant « la seule du module ». Conséquence mesurée à l'écran : la carte
+// du Mitarbeiter affichait BEANTRAGT pour une demande qui attendait en
+// réalité la Zusage de son collègue — deux étapes différentes, un seul mot.
+export const ANTRAG_STATUS = ["beantragt", "kollege", "pruefung", "rueckfrage",
   "genehmigt", "abgelehnt", "abgezogen"];
 
 /** n°115 : LE 15 QUI COUPE. Un Vorschuss accordé jusqu'au 15 inclus part
@@ -73,6 +79,10 @@ export function statusInfo(status) {
     case "rueckfrage": return { label: "Rückfrage — wartet auf den Mitarbeiter", farbe: "orange" };
     // n°115 : la coupe au salaire du 15 clôt le circuit du Vorschuss.
     case "abgezogen": return { label: "vom Lohn abgezogen", farbe: "blau" };
+    // 11.08 : sans ce cas, `kollege` tombait dans le `default` et se disait
+    // « beantragt ». Le demandeur ne pouvait pas savoir si sa demande
+    // attendait son collègue ou la Disposition.
+    case "kollege":   return { label: "wartet auf die Zusage des Kollegen", farbe: "orange" };
     case "beantragt":
     default:          return { label: "beantragt", farbe: "orange" };
   }

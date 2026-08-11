@@ -91,8 +91,11 @@ const kv = {
       createdAt: jetzt(), updatedAt: jetzt(),
     };
     await sSet(SONSTIGE_KEY, { ...S, antraege: [...S.antraege, neu] });
+    // 11.08 : le Verlauf ecrivait « beantragt » en dur, meme quand la demande
+    // naissait « kollege ». Un journal qui nomme un autre etat que celui
+    // qu il vient d ecrire ne prouve plus rien — il raconte.
     await spure({ aktion: "antrag_gestellt", akteur: neu.name, rolle: "mitarbeiter",
-      nachher: "beantragt", ref: { antragId: neu.id, typ: neu.typ },
+      nachher: neu.status, ref: { antragId: neu.id, typ: neu.typ },
       grund: neu.grund, dateien: neu.dateiId ? [neu.dateiId] : null });
     // AUDIT 24.07 : un Antrag déposé n'alertait PERSONNE — il attendait qu'un
     // profil ouvre l'écran par hasard. Un Vorschuss ou un Tausch non traité
