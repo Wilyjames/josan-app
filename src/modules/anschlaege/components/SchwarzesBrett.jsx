@@ -169,10 +169,16 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
                           toujours — elles s'affichent à part au lieu de
                           gonfler un rapport qui ne les mesurait pas. */}
                       {darfVerwalten
-                        ? <span className="fns">{b.gelesen}{gesamt ? "/" + gesamt : ""} {tt("gelesen")}
-                            {gesamtDispo
-                              ? " · " + b.dispo + "/" + gesamtDispo + " " + tt("Disposition")
-                              : (b.dispo ? " · " + b.dispo + " " + tt("Disposition") : "")}</span>
+                        ? <span className="fns">
+                            {/* Suite du n°61, vue à la mesure : « 0 gelesen »
+                                s'affichait sur un avis qui ne vise AUCUN
+                                ouvrier. Un compteur qui ne se rapporte à
+                                personne est du bruit — chaque public ne paraît
+                                que s'il est visé. Un avis sans destinataire du
+                                tout le dit en clair, au lieu d'un « 0 » muet. */}
+                            {gesamt ? `${b.gelesen}/${gesamt} ${tt("gelesen")}` : ""}
+                            {gesamtDispo ? `${gesamt ? " · " : ""}${b.dispo}/${gesamtDispo} ${tt("Disposition")}` : ""}
+                            {!gesamt && !gesamtDispo ? tt("Niemand angesprochen") : ""}</span>
                         : (gelesen
                             ? <span className="wchip" style={{ background: "var(--c-greenSoft,#EAF2EB)", color: "var(--c-green,#3E7A4C)" }}>{tt("gelesen ✓")}</span>
                             : <button className="linkbtn" onClick={() => an.alsGelesen(a.id)}>{tt("gelesen & verstanden ✓")}</button>)}

@@ -4962,5 +4962,30 @@ désormais leur propre ratio au lieu d'un nombre nu :
 8 bancs, dont deux qui **reproduisent l'ancien calcul** pour tenir la
 différence : `alterNenner("mitarbeiter")` vaut `0`, le nouveau vaut `3`.
 
-Suite **5511/5511**, déployé `BfCeXKhI`. **Mesure à l'écran DUE** — le volet
-navigateur était masqué et la session fermée au moment du correctif.
+Suite **5511/5511**, déployé `BfCeXKhI`.
+
+## MESURÉ À L'ÉCRAN — et la mesure a montré la queue du même défaut
+
+Première mesure, prod `BfCeXKhI`, sur l'avis `S-127 Test Disposition`
+(Zielgruppe = `Disposition (alle Profile)`) :
+
+```
+Administrator · 10.08.        0 gelesen · 1/14 Disposition
+```
+
+Le dénominateur du bureau est là — **`1/14`**, un profil sur quatorze a lu.
+Avant le correctif, ce nombre n'avait aucun dénominateur.
+
+Mais **`0 gelesen`** s'affichait pour un avis qui ne vise **aucun ouvrier**.
+Un compteur qui ne se rapporte à personne est du bruit — la même faute que
+celle que Wilfrid avait nommée, un cran plus bas. Chaque public ne paraît
+désormais que s'il est visé, et un avis qui ne vise personne le **dit** :
+`Niemand angesprochen`, au lieu d'un « 0 » muet.
+
+**REVÉRIFIÉ**, prod `CROaQtOk`, même avis :
+
+```
+Administrator · 10.08.        1/14 Disposition
+```
+
+Suite **5511/5511**. La réserve de mesure est levée.
