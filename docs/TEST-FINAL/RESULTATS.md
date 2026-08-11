@@ -6037,3 +6037,66 @@ ouvert*). **5646/5646**, lint 0 erreur.
 > défilement de cet écran n'a pas répondu aux sélecteurs, et je n'ai pas pu
 > cadrer la photo. C'est l'état affiché, lu à la source — mais ce n'est pas
 > une photographie, et je ne l'écris pas comme si ça l'était.
+
+---
+
+# S-016 · SCHICHT-TAUSCH — CE QUE FAIT LA ZUSAGE, MESURÉ
+
+Question de Wilfrid : *« et quand le Einsatzleiter zusagen, qu'est-ce qui se
+passe ? Y a-t-il un changement dans le plan ? »*
+
+## La réponse : NON — et c'est délibéré
+
+| Geste | Statut | Le plan ? |
+|---|---|---|
+| le collègue donne sa Zusage | `kollege` → `pruefung` | **intact** |
+| l'Einsatzleitung **genehmigt** | `genehmigt` | **intact** |
+| clic **« 🔄 Tausch jetzt im Plan eintragen »** | `umgesetzt` | **c'est ici que le plan change** |
+
+Deux gestes distincts, et l'ordre interne est écrit noir sur blanc :
+
+> *« `tauschUmsetzen` exécute l'écriture AVANT de marquer l'Antrag : si le plan
+> refuse, l'Antrag reste « genehmigt » et le travail reste à faire. On ne
+> marque jamais fait ce qui ne l'est pas. »*
+
+C'est la bonne forme : un accord n'est pas une exécution, et l'app ne
+prétend pas le contraire.
+
+## Mesuré en production
+
+Échange FINALTEST-MA-03 ↔ FINALTEST-MA-05, Schicht du **11.08, BAU-001,
+07:00-15:00**.
+
+| | Avant | Après le clic |
+|---|---|---|
+| la Schicht au plan | **FINALTEST-MA-03** | **FINALTEST-MA-05** |
+| statut de l'Antrag | `genehmigt` | `umgesetzt` |
+| badge | « genehmigt » | « Im Plan getauscht » |
+
+## La chaîne va jusqu'au bout — le nouveau porteur est réclamé
+
+C'est le point que je voulais vérifier sans qu'on me le demande : **MA-05
+hérite d'une Schicht qu'il n'a jamais confirmée.** Est-il interrogé ?
+
+Oui. Le tableau des Bestätigungen est passé à **« WER HAT NICHT BESTÄTIGT (4) »**
+et contient désormais **FINALTEST-MA-05 · 1 offen**. Et comme la Schicht est
+déjà passée, il porte la bonne mention : *« ⌛ SCHICHT LIEGT IN DER
+VERGANGENHEIT — NUR DER EINSATZLEITER KANN NOCH NACHTRAGEN »*. La règle de
+Wilfrid s'applique aussi à une Schicht reçue par échange.
+
+**MA-03 ne réclame plus rien sur la Schicht cédée** — il n'apparaît que pour
+son refus du lundi.
+
+## Un résidu, examiné et jugé inoffensif
+
+`conf2` garde chez MA-03 l'entrée `b0:t1:p3` en « bestaetigt », pour la Schicht
+qu'il a cédée. Elle est **inerte** : la paie lit `conf2[semaine_NOM][slot]` en
+partant des Einsätze, et plus aucun Einsatz ne porte MA-03 à ce slot.
+
+Le seul cas où elle reparlerait : remettre MA-03 exactement sur ce slot, même
+Baustelle, même horaire, même fonction — et là son empreinte (`v`) correspond,
+donc son « oui » d'origine vaut encore. **C'est le comportement voulu de
+l'empreinte**, pas un oubli. Noté plutôt que corrigé.
+
+**S-016 — PASS** sur ses trois volets : l'échange, sa validation en deux temps,
+et la confirmation réclamée au nouveau porteur.
