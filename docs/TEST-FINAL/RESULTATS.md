@@ -4384,3 +4384,62 @@ Dès que la session est ouverte et le volet affiché :
 Les huit de la famille Lohn (S-100 → S-110) demandent la vue Mitarbeiter pour
 le Vorschuss (S-108) ; les quatre de la famille Limites (S-141 → S-144)
 demandent de couper le réseau, ce qui se fait depuis le volet.
+
+---
+
+# S-127 · S-149 · S-139 — JOUÉS À L'ÉCRAN (11.08, prod `index-hKNJZk5-.js`)
+
+## S-127 — le Statistiker reçoit bien les messages · **PASS**
+
+**SOLL** : le Statistiker a la messagerie, et une annonce ciblée
+« Disposition (alle Profile) » l'atteint.
+
+Mesure, profil Statistiker :
+
+```
+Menu : Mitteilungen · PRÉSENT
+SCHWARZES BRETT                                   1 NEU
+📌 S-127 Test Disposition   DISPOSITION (ALLE PROFILE)
+   « Nachricht an alle Dispositions-Profile — erreicht sie den Statistiker? »
+   Administrator · 10.08.        [gelesen & verstanden ✓]
+```
+
+L'annonce l'atteint, elle est **non lue** (le n°54 rend la lecture personnelle,
+donc elle n'hérite plus de celle d'un autre porteur du profil), et le bouton
+de confirmation lui est offert.
+
+Et la phrase du n°51 est là : *« Für dieses Profil sind keine
+Mitarbeiter-Themen freigegeben — die Mitteilungen der Mitarbeiter laufen über
+die zuständigen Profile »*. Une liste vide **dit pourquoi** au lieu de se taire.
+
+## S-149 — la recherche globale retrouve l'univers de test · **PASS**
+
+Depuis le profil **Statistiker** (donc pas l'Administrator), un seul mot :
+
+```
+👷 FINALTEST-MA-01 … MA-05     Mitarbeiter  →
+🛠 FINALTEST-BAU-001 … BAU-007  Baustelle · InfraGo · Mainzer Straße 100  →
+```
+
+**Douze objets distincts**, chacun **typé** (Mitarbeiter / Baustelle), portant
+son contexte (client, adresse) et **cliquable** — aucun résultat mort.
+
+## S-139 — le compte désactivé · **PARTIEL, et la limite est éthique**
+
+Mesuré :
+
+```
+wilfried_r@yahoo.fr (du)   ✓ Aktiv   [Reset]
+a.begue@josan-gmbh.de      ✓ Aktiv   [Reset] [Deaktivieren] [Löschen]
+berbatov_kanel@yahoo.fr    ⏳ Eingeladen
+```
+
+**Le compte de la personne connectée ne porte NI `Deaktivieren` NI `Löschen`.**
+On ne peut pas s'enfermer dehors — le garde-fou existe et il est visible. Les
+autres comptes portent les trois actions, et la colonne STATUS distingue
+`✓ Aktiv` de `⏳ Eingeladen`.
+
+**Ce qui reste non mesuré, et je ne le forcerai pas :** « il ne peut plus rien,
+et on sait quand » exige de désactiver un compte réel. Les onze comptes
+Disposition appartiennent tous à des personnes de l'entreprise ; en désactiver
+un les met dehors. Il faut un compte jetable, ou que Wilfrid le fasse.
