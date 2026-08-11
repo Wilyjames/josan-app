@@ -68,6 +68,14 @@ export function lohnZeilenAus({ res = {}, vorschuesse = [], kraftstoff = [],
         durchgefuehrt: typeof e.durchgefuehrt === "boolean" ? e.durchgefuehrt : undefined,
         ausfall: !!(e.L && e.L.ausfallBezahlt),
         art: e.buero ? "buero" : "baustelle",
+        // 11.08 — « les cas qui remontent dans le Prüfassistent doivent
+        // pouvoir être cliquables afin d'arriver à l'endroit où le problème
+        // se trouve. » Un constat qui ne mène nulle part oblige à chercher :
+        // l'Einsatz sait déjà d'où il vient (`lib/woche.js:222`), on garde
+        // simplement ses coordonnées au lieu de les jeter.
+        weekTag: e.weekTag || null,
+        block: e.block != null ? e.block : null,
+        tag: e.tag != null ? e.tag : null,
       })),
     };
   });
@@ -93,8 +101,29 @@ export function lohnAnomalien(zeilen = [], regeln = null, heute = null) {
   // date fournie, la règle ⓪ ne s'exécute pas : on ne juge pas un calendrier
   // qu'on ne connaît pas.
   const out = [];
-  const add = (z, typ, schwere, text) => out.push({
-    maId: z.maId || null, name: clean(z.name), typ, schwere, text });
+  // 11.08 — « les cas qui remontent dans le Prüfassistent doivent pouvoir être
+  // cliquables afin d'arriver à l'endroit où le problème se trouve. »
+  //
+  // La destination appartient à la RÈGLE, pas à l'écran : c'est la règle qui
+  // sait pourquoi elle a parlé, donc où il faut aller. Un panneau qui devinerait
+  // « nicht_bestaetigt → sans doute les Bestätigungen » se tromperait le jour
+  // où la règle changerait de sens.
+  //
+  // Deux formes, et une seule convention — celle des notifications :
+  //   { view, weekTag?, bi?, tag? }  → une AUTRE vue de l'app (App.oeffneZiel)
+  //   { lohnSeg, name? }             → un onglet du module Lohn, traité sur place
+  // `name` alimente la recherche globale du module : on n'atterrit pas sur un
+  // écran, on atterrit sur la PERSONNE.
+  const add = (z, typ, schwere, text, ziel = null) => out.push({
+    maId: z.maId || null, name: clean(z.name), typ, schwere, text, ziel });
+
+  /** Les coordonnées d'une Schicht, pour ouvrir SA case du Wochenplan.
+   *  Sans elles on renvoie quand même vers le plan de la semaine : mieux vaut
+   *  la bonne semaine que rien. */
+  const planZiel = (s) => (s && s.weekTag
+    ? { view: "plan", weekTag: s.weekTag, bi: s.block, tag: s.tag }
+    : { view: "plan" });
+  const wochenZiel = (view, s) => (s && s.weekTag ? { view, weekTag: s.weekTag } : { view });
 
   for (const z of zeilen || []) {
     if (!z) continue;
@@ -114,7 +143,8 @@ export function lohnAnomalien(zeilen = [], regeln = null, heute = null) {
       ? schichten.filter((s) => s && +s.stunden > 0 && s.datum && s.datum > heute) : [];
     if (zukunft.length)
       add(z, "zukunft_gezaehlt", "hoch",
-        `${zukunft.length} Schicht(en) liegen noch in der Zukunft und zählen bereits Stunden`);
+        `${zukunft.length} Schicht(en) liegen noch in der Zukunft und zählen bereits Stunden`,
+        planZiel(zukunft[0]));
 
     // ① des heures SANS constat de Durchführung — RÉVEILLÉE le 10.08.
     //    Le champ `durchgefuehrt` est désormais construit (voir lohnZeilenAus).
@@ -125,13 +155,17 @@ export function lohnAnomalien(zeilen = [], regeln = null, heute = null) {
     const ohneDurch = schichten.filter((s) => s && +s.stunden > 0 && s.durchgefuehrt === false);
     if (ohneDurch.length)
       add(z, "stunden_ohne_durchfuehrung", "hoch",
-        `${ohneDurch.length} Schicht(en) mit Stunden, aber ohne Durchführungs-Nachweis`);
+        `${ohneDurch.length} Schicht(en) mit Stunden, aber ohne Durchführungs-Nachweis`,
+        // C'est l'Einsatzleitung qui constate : on ouvre SON écran, à la
+        // semaine concernée — pas le plan, où il n'y a rien à corriger.
+        wochenZiel("durchfuehrung", ohneDurch[0]));
 
     // ② une Schicht payée mais jamais confirmée
     const ohneBest = schichten.filter((s) => s && +s.stunden > 0 && s.bestaetigt === false);
     if (ohneBest.length)
       add(z, "nicht_bestaetigt", "mittel",
-        `${ohneBest.length} Schicht(en) nicht bestätigt`);
+        `${ohneBest.length} Schicht(en) nicht bestätigt`,
+        wochenZiel("unbest", ohneBest[0]));
 
     // ③ deux fois le même jour — la même saisie répétée, ET la journée
     //    impossible. Deux Schichten distinctes le même jour restent
@@ -139,61 +173,87 @@ export function lohnAnomalien(zeilen = [], regeln = null, heute = null) {
     const jeTag = new Map();
     const gesehen = new Map();
     const doppelteSaetze = [];
+    // Le clic doit ouvrir LA case fautive : on garde la Schicht, pas seulement
+    // son libellé. `tagSchicht` retient la première de chaque journée — celle
+    // par laquelle on entrera dans le Kasten du jour.
+    const tagSchicht = new Map();
+    let doppelteSchicht = null;
     for (const s of schichten) {
       const t = String((s && s.datum) || "").slice(0, 10);
       if (!t) continue;
+      if (!tagSchicht.has(t)) tagSchicht.set(t, s);
       jeTag.set(t, R2((jeTag.get(t) || 0) + (+s.stunden || 0)));
       const sig = `${t}|${norm(s.baustelle)}|${R2(s.stunden)}`;
       gesehen.set(sig, (gesehen.get(sig) || 0) + 1);
-      if (gesehen.get(sig) === 2) doppelteSaetze.push(`${t} (${R2(s.stunden)} h)`);
+      if (gesehen.get(sig) === 2) {
+        doppelteSaetze.push(`${t} (${R2(s.stunden)} h)`);
+        if (!doppelteSchicht) doppelteSchicht = s;
+      }
     }
     if (doppelteSaetze.length)
       add(z, "doppelte_stunden", "hoch",
-        `identische Erfassung: ${doppelteSaetze.join(", ")} — Doppelerfassung?`);
+        `identische Erfassung: ${doppelteSaetze.join(", ")} — Doppelerfassung?`,
+        planZiel(doppelteSchicht));
     const zuLang = [...jeTag.entries()].filter(([, h]) => h > R.stundenTagMax);
     if (zuLang.length)
       add(z, "stunden_tag_hoch", "hoch",
         zuLang.map(([t, h]) => `${t}: ${R2(h)} h`).join(", ")
-        + ` — mehr als ${R.stundenTagMax} h an einem Tag`);
+        + ` — mehr als ${R.stundenTagMax} h an einem Tag`,
+        planZiel(tagSchicht.get(zuLang[0][0])));
 
     // ④ des heures pendant une absence
     if (z.abwesend && schichten.some((s) => +s.stunden > 0))
-      add(z, "abwesend_mit_stunden", "hoch", "als abwesend geführt, aber Stunden erfasst");
+      add(z, "abwesend_mit_stunden", "hoch", "als abwesend geführt, aber Stunden erfasst",
+        { view: "abwesenheiten" });
 
     // ⑤ des majorations inhabituelles
     if (+z.brutto > 0 && +z.zuschlaege > 0) {
       const anteil = (+z.zuschlaege) / (+z.brutto);
       if (anteil > R.zuschlagUngewoehnlich)
         add(z, "zuschlag_ungewoehnlich", "mittel",
-          `Zuschläge ${Math.round(anteil * 100)} % vom Brutto (${R2(z.zuschlaege)} €)`);
+          `Zuschläge ${Math.round(anteil * 100)} % vom Brutto (${R2(z.zuschlaege)} €)`,
+          // Le détail des majorations, ligne par ligne, est au Nachweis — et
+          // la recherche du module y amène la PERSONNE, pas juste l'écran.
+          { lohnSeg: "nachweis", name: clean(z.name) });
     }
 
     // ⑥ AZK qui ne colle pas
     if (z.azkSaldo != null && z.azkErwartet != null
       && Math.abs(+z.azkSaldo - +z.azkErwartet) > R.azkAbweichung)
       add(z, "azk_abweichung", "mittel",
-        `AZK ${R2(z.azkSaldo)} h statt ${R2(z.azkErwartet)} h`);
+        `AZK ${R2(z.azkSaldo)} h statt ${R2(z.azkErwartet)} h`,
+        // La chaîne AZK (Vormonat · Aufbau · Abbau · NEU) ne s'affiche qu'au
+        // Nachweis : c'est là qu'on voit d'où vient l'écart.
+        { lohnSeg: "nachweis", name: clean(z.name) });
 
     // ⑦ Vorschuss approuvé non traité
     if (+z.vorschussOffen > 0)
       add(z, "vorschuss_offen", "hoch",
-        `Vorschuss ${R2(z.vorschussOffen)} € genehmigt, aber nicht abgezogen`);
+        `Vorschuss ${R2(z.vorschussOffen)} € genehmigt, aber nicht abgezogen`,
+        { lohnSeg: "abzuege", name: clean(z.name) });
 
     // ⑧ retenue carburant en attente
     if (+z.kraftstoffAbzugOffen > 0)
       add(z, "kraftstoff_abzug_offen", "mittel",
-        `Kraftstoff-Abzug ${R2(z.kraftstoffAbzugOffen)} € steht aus`);
+        `Kraftstoff-Abzug ${R2(z.kraftstoffAbzugOffen)} € steht aus`,
+        // La retenue se décide dans Kraftstoff, pas dans le Lohn : celui-ci ne
+        // fait que constater qu'elle n'est pas arrivée.
+        { view: "fuel" });
 
     // ⑨ dépassement du contrat
     if (+z.vertragStunden > 0 && +z.stunden > +z.vertragStunden)
       add(z, "vertrag_ueberschritten", "mittel",
-        `${R2(z.stunden)} h bei ${R2(z.vertragStunden)} h Vertrag`);
+        `${R2(z.stunden)} h bei ${R2(z.vertragStunden)} h Vertrag`,
+        // Le volume du contrat se règle aux Stundenlöhne (Bloc 12).
+        { view: "loehne" });
 
     // ⑩ fonction sans sa Zulage
     if (z.zulageErwartet != null && z.zulageGezahlt != null
       && R2(z.zulageErwartet) !== R2(z.zulageGezahlt))
       add(z, "zulage_falsch", "hoch",
-        `${clean(z.funktion) || "Funktion"}: ${R2(z.zulageGezahlt)} € statt ${R2(z.zulageErwartet)} €`);
+        `${clean(z.funktion) || "Funktion"}: ${R2(z.zulageGezahlt)} € statt ${R2(z.zulageErwartet)} €`,
+        // Le Zusatz par code ET par Mitarbeiter vit aux Stundenlöhne.
+        { view: "loehne" });
   }
   const rang = { hoch: 0, mittel: 1, niedrig: 2 };
   return out.sort((a, b) => (rang[a.schwere] - rang[b.schwere])

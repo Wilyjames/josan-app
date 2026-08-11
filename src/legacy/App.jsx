@@ -1221,6 +1221,27 @@ function Dispo(props){
   const badge=(id)=>id==="antr"&&openA>0?openA:id==="msgs"&&unread>0?unread:id==="ln"&&lnOffen>0?lnOffen:id==="unbest"&&ubBadge>0?ubBadge:id==="fuel"&&kfBadge>0?kfBadge:0;
   const label=NAVG.flatMap(g=>g[1]).find(n=>n[0]===view)?.[1]||"";
   const go=(v)=>{if(allow.includes(v))setView(v);};
+  // ============================================================
+  //  oeffneZiel — LE SEUL CHEMIN POUR « VA VOIR LÀ-BAS ».
+  //
+  //  Il vivait en ligne dans le `onOpen` de la cloche. Le 11.08, Wilfrid :
+  //  « les cas qui remontent dans le Prüfassistent doivent pouvoir être
+  //  cliquables afin d'arriver à l'endroit où le problème se trouve. » —
+  //  un deuxième appelant. Le recopier aurait donné deux navigations qui
+  //  divergent au premier deep-link ajouté d'un seul côté. On l'extrait :
+  //  la cloche et le Prüfassistent ouvrent EXACTEMENT la même porte, avec
+  //  les mêmes gardes (`go` refuse une vue hors du profil courant).
+  // ============================================================
+  const oeffneZiel=(z)=>{if(!z)return;
+    // résout la semaine par weekTag (clé stable) sinon wi ; ouvre la vue
+    const idx=z.weekTag?data.weeks.findIndex(w=>w.tag===z.weekTag):(z.wi!=null?z.wi:-1);
+    if(idx>=0&&data.weeks[idx])setWi(idx);
+    if(z.view)go(z.view);
+    // Notif dynamique : au clic, ouvrir le Kasten concerné EN GRAND (deep-link PlanEdit)
+    if(z.view==="plan"&&z.bi!=null)setPlanZiel({bi:z.bi,weekTag:z.weekTag||null,t:Date.now()});
+    // S-082 : « ouvre PRECISEMENT le LN » — l'ecran seul laissait
+    // le manager chercher sa ligne dans une liste de la semaine.
+    if(z.view==="ln"&&z.lnKey)setLnZiel({key:z.lnKey,weekTag:z.weekTag||null,t:Date.now()});};
   return(<div className="shell">
     <aside className={"side no-print"+(menuOpen?" open":"")}>
       <div className="side-brand"><LogoChip h={44}/>
@@ -1270,16 +1291,7 @@ function Dispo(props){
           {/* P2 : cloche unifiée (PLAN-V2 §5) — le ziel navigue vers la vue legacy concernée.
               A5 : sicheresZiel garantit une cible ouvrable par le rôle courant (jamais de clic mort). */}
           <NotificationBell who={{art:"dispo",drole}} toast={props.toast}
-            onOpen={(n)=>{const z=sicheresZiel(n,{art:"dispo",drole});if(!z)return;
-              // résout la semaine par weekTag (clé stable) sinon wi ; ouvre la vue
-              const idx=z.weekTag?data.weeks.findIndex(w=>w.tag===z.weekTag):(z.wi!=null?z.wi:-1);
-              if(idx>=0&&data.weeks[idx])setWi(idx);
-              if(z.view)go(z.view);
-              // Notif dynamique : au clic, ouvrir le Kasten concerné EN GRAND (deep-link PlanEdit)
-              if(z.view==="plan"&&z.bi!=null)setPlanZiel({bi:z.bi,weekTag:z.weekTag||null,t:Date.now()});
-              // S-082 : « ouvre PRECISEMENT le LN » — l'ecran seul laissait
-              // le manager chercher sa ligne dans une liste de la semaine.
-              if(z.view==="ln"&&z.lnKey)setLnZiel({key:z.lnKey,weekTag:z.weekTag||null,t:Date.now()});}}/>
+            onOpen={(n)=>oeffneZiel(sicheresZiel(n,{art:"dispo",drole}))}/>
           <button className="mbt" title={tt("Suche in der ganzen App")} onClick={()=>setSucheOpen(true)}>🔎</button>
           {/* m-dup : outils déjà présents dans le pied du tiroir ☰ → masqués sur
               petit écran pour que la barre tienne sur UNE ligne (titre lisible). */}
@@ -1345,7 +1357,7 @@ function Dispo(props){
             (Stundensätze, Zuschläge, Pausenregeln + réglages v2). Réutilise
             lib/lohn.js — mêmes chiffres que Lohn-Monat v1 & buildGeld. */}
         {view==="lohnauto"&&<LohnBereich data={data} ist={props.ist} drole={drole} lnState={props.lnState}
-          setStammdaten={props.setStammdaten} toast={props.toast} goto={go}/>}
+          setStammdaten={props.setStammdaten} toast={props.toast} goto={go} onZiel={oeffneZiel}/>}
         {view==="finanzen"&&<FinanzenView {...props}/>}
         {/* P7 (Wortlaut §20/§64) : profil STATISTIKER — quatre menus détaillés
             (un seul composant routé par `view`) : Rentabilität je Baustelle

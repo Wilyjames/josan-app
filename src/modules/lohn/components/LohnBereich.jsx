@@ -112,7 +112,7 @@ function PeriodSwitch({ periode, setPeriode, anker, setAnker }) {
 // ============================================================
 //  1) LOHN-MONAT AUTOMATISCH
 // ============================================================
-function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, goto, lnState = {} }) {
+function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, goto, onZiel, lnState = {} }) {
   const monate = useMemo(() => monateVerfuegbar(einsaetze), [einsaetze]);
   const [mk, setMk] = useState(() => {
     const c = monthKey(new Date());
@@ -266,7 +266,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
           on déroule le tableau ensuite. C'est l'ordre du travail réel. */}
       <PruefassistentPanel res={res} monat={mk} sd={sd} statusMap={statusMap}
         vorschuesse={vorschuesseOffen} kraftstoff={kraftstoffOffen}
-        vormonatBrutto={vormonatBrutto} />
+        vormonatBrutto={vormonatBrutto} onZiel={onZiel} />
       <section className="sec">
         <div className="sec-h"><span className="sec-n">€</span>
           <span className="sec-t">{tt("LOHN-MONAT — AUTOMATISCH")}</span>
@@ -749,7 +749,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast }) {
 // ============================================================
 //  Écran — onglets internes
 // ============================================================
-export default function LohnBereich({ data, ist = {}, setStammdaten, toast, drole, goto, lnState = {} }) {
+export default function LohnBereich({ data, ist = {}, setStammdaten, toast, drole, goto, onZiel, lnState = {} }) {
   const sd = data.stammdaten;
   const kf = useLohnKonfig();
   // Bloc 15 : l'Einsatzleitung accède au SUIVI Büro/Baustelle — et à rien
@@ -810,8 +810,30 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, toast, drol
   // `kfg` et non `kf.konfig` : la case à cocher des Konditionen et la règle
   // appliquée au calcul doivent lire LA MÊME valeur. C'est leur divergence
   // qui a fait payer une vacation non confirmée.
+  // 11.08 — « les cas qui remontent dans le Prüfassistent doivent pouvoir être
+  // cliquables afin d'arriver à l'endroit où le problème se trouve. »
+  //
+  // Deux formes de destination, et chacune est traitée par celui qui en a le
+  // pouvoir :
+  //   { lohnSeg, name } → un onglet de CE module. On bascule, et on amène la
+  //                       PERSONNE via la recherche globale du Bloc 11 : le
+  //                       Nachweis d'un mois de soixante lignes ne sert à rien
+  //                       si on doit encore y chercher son nom.
+  //   { view, … }       → une autre vue de l'app. On délègue à l'hôte, seul à
+  //                       connaître les semaines et à filtrer sur les droits
+  //                       (`go` refuse une vue hors du profil).
+  const zielOeffnen = (z) => {
+    if (!z) return;
+    if (z.lohnSeg) {
+      setSeg(z.lohnSeg);
+      if (z.name) setSuche(z.name);
+      return;
+    }
+    if (onZiel) onZiel(z);
+  };
+
   const gemein = { einsaetze, sd, konfig: kfg, ist, statusMap, toast, drole, suche,
-    goto, lnState };
+    goto, onZiel: zielOeffnen, lnState };
   return (
     <div>
       <div className="plan-toolbar no-print">

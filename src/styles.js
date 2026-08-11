@@ -2061,6 +2061,18 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .kf-item-d{margin-left:auto;font-size:var(--fs-xxs);color:${C.slate2}}
 .kf-item-g{font-size:var(--fs-sm);color:${C.slate};font-style:italic}
 .kf-item-z{display:flex;gap:12px;flex-wrap:wrap;font-size:var(--fs-sm);color:${C.body}}
+/* 11.08 — un constat du Prüfassistent qui MENE quelque part. Il garde
+   exactement la mine de la ligne de texte (même police, même couleur, même
+   alignement) : ce n'est pas un bouton d'action, c'est un chemin. Seuls le
+   curseur, le chevron et le survol disent qu'on peut cliquer. */
+button.kf-item-z-klick{width:100%;text-align:left;align-items:center;background:transparent;
+  border:0;border-radius:8px;padding:4px 6px;margin:0 -6px;cursor:pointer;font:inherit;
+  color:inherit;transition:background .12s ease}
+button.kf-item-z-klick:hover{background:rgba(0,0,0,.045)}
+button.kf-item-z-klick:focus-visible{outline:2px solid var(--c-gold,#C29A4B);outline-offset:1px}
+[data-theme=dark] button.kf-item-z-klick:hover{background:rgba(255,255,255,.07)}
+.kf-spring{opacity:.45;font-size:1.1em;line-height:1}
+button.kf-item-z-klick:hover .kf-spring{opacity:.9}
 .kf-frei{color:${C.green};font-weight:700}
 .kf-chip{font-size:var(--fs-xxs);font-weight:900;padding:3px 9px;border-radius:999px;text-transform:uppercase;letter-spacing:.3px;white-space:nowrap}
 .kf-chip.orange{background:${C.amberSoft};color:${C.amber}}

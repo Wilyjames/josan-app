@@ -5675,3 +5675,81 @@ Les deux nombres du document s'accordent.
 **Parenté :** même famille que n°63 (un en-tête qui affirme ce que la page
 dément) — et cousine du n°65 : *deux endroits qui parlent du même fait doivent
 le lire à la même source.*
+
+---
+
+# LE PRÜFASSISTENT MÈNE MAINTENANT À L'ENDROIT DU PROBLÈME
+
+Demande de Wilfrid, 11.08 : *« les cas qui remontent dans le Prüfassistent
+doivent pouvoir être cliquables afin d'arriver à l'endroit où le problème se
+trouve. »*
+
+Ils étaient du **texte mort** : les pastilles `prüfen` / `ansehen` ne sont que
+des étiquettes de gravité, pas des boutons. Le panneau nommait la personne et
+le défaut, puis laissait chercher l'écran, la semaine et la ligne à la main.
+
+## Où mène chaque cas
+
+La destination appartient à la **règle**, pas à l'écran : c'est elle qui sait
+pourquoi elle a parlé, donc où il faut aller. Un panneau qui devinerait
+« nicht_bestaetigt → sans doute les Bestätigungen » se tromperait le jour où
+la règle changerait de sens.
+
+| cas | destination |
+|---|---|
+| ⓪ Schicht dans le futur qui compte déjà | Wochenplan — **sa** case (semaine · bloc · jour) |
+| ① heures sans constat de Durchführung | Durchführung, **sa** semaine |
+| ② Schicht non confirmée | Bestätigungen, **sa** semaine |
+| ③ Doppelerfassung · journée > 14 h | Wochenplan — **sa** case |
+| ④ heures pendant une absence | Abwesenheiten |
+| ⑤ majorations inhabituelles | Nachweis, **sur la personne** |
+| ⑥ écart AZK | Nachweis, **sur la personne** |
+| ⑦ Vorschuss non déduit | Abzüge, **sur la personne** |
+| ⑧ retenue carburant en attente | Kraftstoff |
+| ⑨ dépassement du contrat | Stundenlöhne |
+| ⑩ Zulage fausse | Stundenlöhne |
+
+Les cas qui visent une personne emportent son **nom** : il alimente la
+recherche globale du module (Bloc 11). On n'atterrit pas sur un écran, on
+atterrit sur la personne — un Nachweis de soixante lignes ne sert à rien s'il
+faut encore y chercher son nom.
+
+## Une seule porte
+
+La navigation de la cloche vivait **en ligne** dans son `onOpen`. La recopier
+pour le Prüfassistent aurait donné deux navigations qui divergent au premier
+deep-link ajouté d'un seul côté — la maladie exacte des n°65 et n°63. Elle est
+extraite en `oeffneZiel` : la cloche et le Prüfassistent ouvrent la même porte,
+avec les mêmes gardes (`go` refuse une vue hors du profil courant), et la même
+convention de `ziel`.
+
+## Ce que le banc empêche
+
+Deux pièges, deux gardes :
+
+- **un cas sans destination** → la ligne redevient du texte mort ;
+- **une destination qui n'existe pas** → le clic ne fait rien, *pire qu'un
+  texte, parce qu'il a promis*.
+
+Le test relit donc les vues **dans `App.jsx`** et les onglets **dans
+`LohnBereich.jsx`** — jamais une liste recopiée, qui cesserait d'être vraie au
+premier renommage. Même exigence que `interaktion.notif-ziele-existent` pose
+aux notifications.
+
+## Mesuré à l'écran
+
+- **5 lignes cliquables** dans le panneau d'août, chevron compris.
+- Clic sur *« 1 Schicht(en) nicht bestätigt »* → **Bestätigungen · KW 32 ·
+  03.08-09.08.26**, MA-01 et son « 1 offen » sous les yeux. La bonne semaine,
+  pas la semaine courante.
+- Clic sur *« 2 Schicht(en) … ohne Durchführungs-Nachweis »* → **Durchführung**,
+  section *BEENDETE SCHICHTEN* : `Di 04.08 · BAU-004` et `So 09.08 · BAU-006`,
+  avec `Durchgeführt` / `Nicht durchgeführt` à portée immédiate.
+
+Une ligne sans destination reste du texte, sans faux affordance — et le
+bouton garde la mine exacte du texte : même police, même couleur. Seuls le
+curseur, le chevron et le survol disent qu'on peut cliquer. *Ce n'est pas un
+bouton d'action, c'est un chemin.*
+
+**Banc :** 10 mesures neuves. **5568/5568.** « Zur Stelle springen » traduit
+dans les cinq langues.

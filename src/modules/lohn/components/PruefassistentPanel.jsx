@@ -23,7 +23,7 @@ const SCHWERE_FARBE = { hoch: "rot", mittel: "orange", niedrig: "grau" };
  * `statusMap`  : la confirmation par Einsatz (null si l'option est off)
  */
 export default function PruefassistentPanel({ res, monat, vorschuesse = [],
-  kraftstoff = [], vormonatBrutto = null, statusMap = null, sd }) {
+  kraftstoff = [], vormonatBrutto = null, statusMap = null, sd, onZiel = null }) {
   const [erklaertFuer, setErklaertFuer] = useState(null);
 
   // ---- l'adaptateur vit maintenant dans pruefassistent.js : le contrôle de
@@ -97,13 +97,29 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
                     onClick={() => setErklaertFuer(erklaertFuer === name ? null : name)}>
                     {erklaertFuer === name ? tt("weniger") : tt("Wie kommt der Betrag zustande?")}</button>
                 </div>
-                {liste.map((a, i) => (
-                  <div key={i} className="kf-item-z">
+                {/* 11.08 — « les cas qui remontent dans le Prüfassistent
+                    doivent pouvoir être cliquables afin d'arriver à l'endroit
+                    où le problème se trouve. » La ligne devient un bouton
+                    quand la règle a nommé une destination ; sinon elle reste
+                    du texte, sans faux affordance. La destination vient de la
+                    RÈGLE (`a.ziel`) — l'écran ne devine jamais où aller. */}
+                {liste.map((a, i) => {
+                  const inhalt = <>
                     <span className={"kf-chip " + (SCHWERE_FARBE[a.schwere] || "grau")}>
                       {tt(a.schwere === "hoch" ? "prüfen" : "ansehen")}</span>
                     <span>{tt(a.text)}</span>
-                  </div>
-                ))}
+                  </>;
+                  if (!a.ziel || !onZiel) return <div key={i} className="kf-item-z">{inhalt}</div>;
+                  return (
+                    <button key={i} type="button" className="kf-item-z kf-item-z-klick"
+                      title={tt("Zur Stelle springen")}
+                      onClick={() => onZiel(a.ziel)}>
+                      {inhalt}
+                      <span className="grow" />
+                      <span className="kf-spring no-print" aria-hidden="true">›</span>
+                    </button>
+                  );
+                })}
                 {erklaertFuer === name && (() => {
                   const z = zeilen.find((x) => x.name === name) || {};
                   const stundensatz = z.stunden > 0 ? Math.round((z.brutto / z.stunden) * 100) / 100 : 0;
