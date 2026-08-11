@@ -6347,3 +6347,61 @@ phrase ne les invente pas : *un chiffre absent vaut mieux qu'un chiffre faux.*
 
 **Banc :** 6 mesures, dont la ③ qui reproduit l'ancienne trace muette.
 **5674/5674.**
+
+---
+
+# DÉFAUT n°74 — ON COUPAIT PLUS QUE LE MOIS NE PORTE
+
+## La mesure
+
+Mitarbeiter-Verlauf de `FINALTEST-MA-01`, à l'écran :
+
+```
+Brutto        333,28 €
+Abzüge       -450,12 €
+Auszahlung   -116,84 €
+```
+
+Arithmétiquement juste. **Humainement faux** : l'app laissait retenir 450 €
+sur un mois qui en produit 333, et présentait un versement **négatif** comme
+un résultat normal.
+
+## La décision de Wilfrid
+
+*« refuse la coupe qui dépasse, reporte le reste au mois suivant. »*
+
+On ne renonce à rien — **la dette reste entière, elle s'étale** :
+
+| Le mois porte… | Ce qui se passe |
+|---|---|
+| tout | rien ne change |
+| une part | on prend ce qui rentre ; le reste **redevient dû le 15 du mois suivant** |
+| rien | la coupe est **REFUSÉE** — un « 0 € abgezogen » écrit au magasin ferait croire à un remboursement qui n'a pas eu lieu |
+| plafond inconnu | **aucun** plafond |
+
+Ce dernier point est le plus facile à rater : *une ignorance n'est pas une
+limite*. Bloquer sur un chiffre qu'on n'a pas empêcherait de couper là où
+c'était possible.
+
+## Deux détails qui décident de la confiance
+
+**Le motif de l'écrêtage n'est pas demandé à l'utilisateur.** C'est la règle
+qui l'impose, donc c'est elle qui l'écrit. Un motif fourni par le Lohn-Manager
+reste devant : les deux se lisent.
+
+**Le plafond vient de l'écran qui coupe** — Brutto du mois de paie *moins* ce
+qui y est déjà retenu (autres Vorschüsse, coupures carburant) — via la **même
+fonction** que Lohn-Monat. Deux calculs pour un même chiffre finissent
+toujours par ne plus dire pareil.
+
+## Ce qui a suivi, demandé dans la foulée
+
+- le **Mitarbeiter-Verlauf** du module Lohn porte désormais `Abzüge` et
+  `Auszahlung` à côté du `Brutto` — le montant sans retenues, puis avec. Un
+  versement négatif s'y marque en rouge, avec son motif ;
+- le **CSV du Steuerberater** porte les mêmes colonnes, **en-tête comprise** —
+  un banc les compte, parce qu'un en-tête qui ment est pire que pas d'en-tête ;
+- les montants de paie sont **retirés du Protokoll global** : il garde l'acte,
+  son auteur, le mois visé et le montant coupé — **pas le salaire**.
+
+**Banc :** 18 mesures neuves. Suite **5689/5689**.
