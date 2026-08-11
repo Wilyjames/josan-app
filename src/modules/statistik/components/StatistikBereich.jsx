@@ -372,8 +372,14 @@ function RentabilitaetTab({ ctx, goto }) {
 
   // --- Modèle de document commun (PDF + Excel premium, même gabarit) ---
   const untertitel = `${tt(periodeLabel(periode))} — ${res.ankerKey}`;
+  // 11.08 · DÉFAUT n°77 — MATERIAL ENTRAIT DANS LE TOTAL ET NE PARAISSAIT
+  // NULLE PART. Le CSV le portait déjà (ligne « …Kraftstoff;Material;Sonstige… ») ;
+  // l'écran et le PDF premium l'omettaient. Mesuré sur FINALTEST-BAU-001 :
+  // 0,00 + 0,00 + 0,42 + 5074,06 = 5074,48, pour des Kosten affichés à
+  // 6194,48 € — 1120 € introuvables sur la ligne. Un tableau de coûts dont
+  // les colonnes ne font pas le total ne se vérifie pas.
   const kopf = [tt("Baustelle"), tt("Kunde"), tt("Erlös"), tt("Lohn"), tt("Kraftstoff"),
-    tt("Sonstige"), tt("davon Pauschal"), tt("Kosten"), tt("Gewinn"), tt("Marge %")];
+    tt("Material"), tt("Sonstige"), tt("davon Pauschal"), tt("Kosten"), tt("Gewinn"), tt("Marge %")];
   const summeRow = res.summe;
   const kpis = () => [
     { label: tt("Erlös"), wert: exEuro(summeRow.erloes) },
@@ -405,7 +411,7 @@ function RentabilitaetTab({ ctx, goto }) {
             kopf,
             ausrichtung: ["l", "l", "r", "r", "r", "r", "r", "r", "r", "r"],
             zeilen: res.zeilen.map((r) => [r.baustelle, r.kunde || "—", exEuro(r.erloes),
-              exEuro(r.lohn), exEuro(r.kraftstoff), exEuro(r.sonstige), exEuro(r.pauschalUmlage),
+              exEuro(r.lohn), exEuro(r.kraftstoff), exEuro(r.material), exEuro(r.sonstige), exEuro(r.pauschalUmlage),
               exEuro(r.kosten), `${r.gewinn >= 0 ? "▲ " : "▼ "}${exEuro(r.gewinn)}`,
               r.marge == null ? "—" : `${r.marge} %`]),
             summe: [tt("Summe"), "", exEuro(summeRow.erloes), exEuro(summeRow.lohn),
@@ -433,7 +439,7 @@ function RentabilitaetTab({ ctx, goto }) {
           kopf, format: ["text", "text", "euro", "euro", "euro", "euro", "euro", "euro", "euro", "num2"],
           breiten: [26, 20, 14, 14, 14, 14, 14, 14, 14, 10],
           zeilen: res.zeilen.map((r) => [r.baustelle, r.kunde || "", r.erloes, r.lohn, r.kraftstoff,
-            r.sonstige, r.pauschalUmlage, r.kosten, r.gewinn, r.marge ?? null]),
+            r.material, r.sonstige, r.pauschalUmlage, r.kosten, r.gewinn, r.marge ?? null]),
           summe: [tt("Summe"), "", summeRow.erloes, summeRow.lohn, summeRow.kraftstoff,
             summeRow.sonstige, summeRow.pauschalUmlage, summeRow.kosten, summeRow.gewinn, summeRow.marge ?? null],
         }],
@@ -545,7 +551,8 @@ function RentabilitaetTab({ ctx, goto }) {
                 <thead><tr>
                   <th>{tt("Baustelle")}</th><th>{tt("Kunde")}</th>
                   <th className="r">{tt("Erlös")}</th><th className="r">{tt("Lohn")}</th>
-                  <th className="r">{tt("Kraftstoff")}</th><th className="r">{tt("Sonstige")}</th>
+                  <th className="r">{tt("Kraftstoff")}</th><th className="r">{tt("Material")}</th>
+                  <th className="r">{tt("Sonstige")}</th>
                   <th className="r">{tt("davon Pauschal")}</th><th className="r">{tt("Kosten")}</th>
                   <th className="r">{tt("Gewinn")}</th><th className="r">{tt("Marge")}</th><th />
                 </tr></thead>
@@ -557,6 +564,7 @@ function RentabilitaetTab({ ctx, goto }) {
                       <td className="r tnum">{eur(r.erloes)}</td>
                       <td className="r tnum">{eur(r.lohn)}</td>
                       <td className="r tnum">{eur(r.kraftstoff)}</td>
+                      <td className="r tnum">{eur(r.material)}</td>
                       <td className="r tnum">{eur(r.sonstige)}</td>
                       <td className="r tnum muted">{eur(r.pauschalUmlage)}</td>
                       <td className="r tnum">{eur(r.kosten)}</td>
@@ -576,6 +584,11 @@ function RentabilitaetTab({ ctx, goto }) {
                   <td className="r tnum"><b>{eur(res.summe.erloes)}</b></td>
                   <td className="r tnum">{eur(res.summe.lohn)}</td>
                   <td className="r tnum">{eur(res.summe.kraftstoff)}</td>
+                  {/* n°77 : la ligne Summe suit l'en-tête — une colonne ajoutée
+                      au corps sans l'être au pied décale tout le bas du
+                      tableau, et le lecteur additionne des colonnes qui ne
+                      sont plus les siennes. */}
+                  <td className="r tnum">{eur(res.summe.material)}</td>
                   <td className="r tnum">{eur(res.summe.sonstige)}</td>
                   <td className="r tnum muted">{eur(res.summe.pauschalUmlage)}</td>
                   <td className="r tnum"><b>{eur(res.summe.kosten)}</b></td>

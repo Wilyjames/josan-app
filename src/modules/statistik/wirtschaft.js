@@ -80,6 +80,44 @@ export function doppelVerdacht(positionen = []) {
         text: `${arten.join("/")} · ${R2(liste[0].betrag)} € zweimal im selben Monat auf ${liste[0].baustelle} (${[...quellen].join(" + ")}) — doppelt?` });
     }
   }
+
+  // ------------------------------------------------------------
+  //  11.08 · DÉFAUT n°78 — LA SAISIE MANUELLE EN DOUBLE N'ÉTAIT JAMAIS VUE.
+  //
+  //  Les trois passes ci-dessus rapprochent des positions VENUES D'UN MODULE :
+  //  elles s'appuient toutes sur `quelle`/`quelleId`, et écartent d'emblée ce
+  //  qui n'en a pas (« identité incomplète : rien à jurer »). Prudence juste —
+  //  mais elle laissait dehors le double comptage le PLUS banal : quelqu'un
+  //  saisit deux fois la même facture à la main.
+  //
+  //  Mesuré à l'écran le 11.08 : deux coûts `fremdleistung` de 777,00 €, même
+  //  date, même libellé, saisis coup sur coup. Le cockpit n'a rien dit — et
+  //  les 1554 € sont partis dans la répartition comme s'ils étaient deux
+  //  charges distinctes.
+  //
+  //  C'est un SOUPÇON, pas une certitude : une maison peut réellement payer
+  //  deux fois le même montant le même jour. D'où le mot « doppelt? », et
+  //  d'où le fait qu'on ne supprime rien — on montre, l'humain tranche.
+  // ------------------------------------------------------------
+  const jeHand = new Map();
+  for (const p of positionen || []) {
+    if (!p || !p.id || !(+p.betrag > 0)) continue;
+    // Uniquement ce que les passes précédentes ne peuvent pas juger : sans
+    // source, elles passent leur chemin. Avec source, elles ont déjà tranché.
+    if (clean(p.quelle) || clean(p.quelleId || p.quellobjektId)) continue;
+    const k = [clean(p.kategorie).toLowerCase(), R2(p.betrag),
+      String(p.datum || "").slice(0, 10),
+      clean(p.bezeichnung).toLowerCase()].join("|");
+    if (!jeHand.has(k)) jeHand.set(k, []);
+    jeHand.get(k).push(p);
+  }
+  for (const liste of jeHand.values()) {
+    if (liste.length < 2) continue;
+    const p = liste[0];
+    out.push({ typ: "gleiche_handerfassung", positionen: liste.map((x) => x.id),
+      text: `${clean(p.bezeichnung) || clean(p.kategorie)} · ${R2(p.betrag)} € — `
+        + `${liste.length}× von Hand am selben Tag erfasst (${String(p.datum || "").slice(0, 10)}) — doppelt?` });
+  }
   return out;
 }
 
