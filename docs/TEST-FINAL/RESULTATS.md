@@ -4759,3 +4759,59 @@ production.
 **Piège confirmé au passage :** le minificateur a bien transformé les
 guillemets en accents graves dans le bundle (`_(`Keine Verbindung zum Server`)`).
 Chercher une chaîne RÉELLE fonctionne ; en inventer une aurait menti.
+
+---
+
+# DÉFAUT n°58 — LE LIBELLÉ QUI SE RÉPÉTAIT
+
+Corrigé, testé, déployé et **vérifié à l'écran** le 11.08.2026.
+Bundle `index-DgevBmdP.js`.
+
+## Le fait
+
+Vu à l'écran pendant la vérification du n°56, dans la boîte
+« Grund für diesen Status? » :
+
+> Grund (optional) **(optional)**
+
+`Bestaetigen.jsx` ajoutait sa mention sans regarder si le libellé la portait
+déjà :
+
+```js
+{eingabe.pflicht ? " *" : ` (${tt("optional")})`}
+```
+
+Deux appelants embarquaient la mention dans leur libellé — le statut de Schicht
+(`"Grund (optional)"`) et la clôture de présence
+(`"Bemerkung zum Abschluss? (optional — kommt in den Verlauf)"`). Et côté
+obligatoire, la même faute en miroir : `"Grund für das Zurücksetzen (Pflicht)"`
+s'affichait **« (Pflicht) * »**.
+
+Petit défaut, mais il se voit sur chaque annulation de Schicht — et il fait
+douter : *deux mentions, deux champs ?*
+
+## Le correctif
+
+Corrigé **dans la boîte**, pas dans les vingt appelants — la boîte se tait
+quand le libellé a déjà dit ce qu'elle allait dire :
+
+```js
+export function labelZusatz(label, pflicht) { … }
+```
+
+Elle reconnaît la mention **dans les langues de l'app** (`optional`,
+`facultatif`, `optionnel`, `Pflicht`, `obligatoire`, `zorunlu`) — sans quoi le
+doublon serait revenu dès qu'un utilisateur passe en français.
+
+## Le banc — 8 mesures
+
+`src/components/__tests__/bestaetigen-label.test.js`, dont les deux cas réels
+rencontrés et une mesure qui compte les occurrences : *« optional » ne doit
+apparaître qu'UNE fois dans le libellé final*. **5488/5488** verts.
+
+## Vérifié à l'écran, en production
+
+Boîte rouverte sur FINALTEST-BAU-001 · Problem, bundle `index-DgevBmdP.js` :
+le champ affiche **« Grund (optional) »** — une seule fois. Capture prise, à
+comparer avec celle du même écran plus tôt dans la session, qui portait le
+doublon. Le statut a été remis à vide après la mesure : rien n'a bougé au plan.
