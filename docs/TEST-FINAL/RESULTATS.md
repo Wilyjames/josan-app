@@ -4594,3 +4594,80 @@ risque n'est pas théorique — je l'ai rencontré deux fois cette session.
 ## État du n°56
 
 **CLOS.** Six routages, six cloches, six écrans d'arrivée. Rien ne reste dû.
+
+---
+
+# BLOC LIMITES — DÉBUT, 11.08.2026 (session du n°56)
+
+## S-141 · Le MA confirme, réseau coupé — MOITIÉ MESURÉE
+
+**SOLL :** bandeau offline + action conservée.
+
+**Mesuré (PASS) — le bandeau.** `navigator.onLine = false` + événement
+`offline`, dans la vue Mitarbeiter FINALTEST-MA-01. **Deux** indicateurs
+concordants apparaissent :
+
+- en haut : « ● **Kein Netz** — Deine Eingaben werden gespeichert und später gesendet. »
+- en bas : « 📴 Offline — letzter bekannter Stand. Änderungen erst wieder mit Internet speichern. »
+
+Capture prise. La formulation est bonne : elle dit l'état ET la promesse.
+
+**NON MESURÉ — l'action conservée.** Je n'ai **pas** pu obtenir de clic fiable
+sur « ✓ Bestätigen » de la Schicht FINALTEST-BAU-002 07:00-15:00 : ni par clic
+DOM, ni par clic réel (l'outil expire à 30 s sur ce volet), **et pas davantage
+réseau rétabli**. Le contrôle en ligne est justement ce qui m'interdit de
+conclure : puisque le bouton ne répond pas non plus dans des conditions
+normales, **c'est mon instrument qui est en défaut, pas nécessairement l'app**.
+
+> Aucun verdict n'est posé sur cette moitié. Écrire « FAIL » ici serait
+> exactement la faute que cette campagne combat : conclure d'une mesure dont on
+> n'a pas prouvé qu'elle mesurait. À reprendre avec un clic qui porte.
+
+**Piège rencontré, à retenir :** le panneau de notifications du MA (22 avis
+groupés) **couvre tout l'écran** et avalait mes premiers clics. `elementFromPoint`
+sur un bouton hors viewport renvoie `null` — ce qui ressemble à « couvert »
+sans l'être. Vérifier `getBoundingClientRect().y` AVANT de croire l'indicateur.
+
+## S-142, S-143 — non joués (dépendent du clic de S-141)
+
+## Observation incidente — LE RÉSEAU QUI SE FAIT PASSER POUR UN PROBLÈME DE COMPTE
+
+En bloquant les appels réseau **y compris `/auth/v1`**, l'app n'a pas blanchi
+(bon point pour S-148), mais elle a affiché :
+
+> 🔒 **Konto noch nicht freigeschaltet**
+> Dieses Konto ist noch keiner Rolle zugeordnet. Bitte wende dich an die Disposition.
+
+**Une panne réseau se présente comme un problème administratif de compte.** Le
+Mitarbeiter à qui l'on dit « ton compte n'est pas activé, contacte la
+Disposition » va appeler la Disposition — qui ne trouvera rien, parce qu'il n'y
+a rien : son rôle est intact, c'est le chargement qui a échoué. Coût réel : un
+appel pour rien, et un doute sur un compte sain.
+
+C'est la même famille que le n°55 (*le bouton fermé expliquait la mauvaise
+raison*) : **le message est affirmatif, et il est faux.** Un rechargement, une
+fois le réseau revenu, a rendu la session intacte — preuve que le compte n'avait
+rien.
+
+Non corrigé dans cette session : à trancher avec Wilfrid (distinguer
+« rôle absent » de « rôle pas encore chargé » touche au chemin d'authentification).
+
+## ⚠ DONNÉES DE PRODUCTION CRÉÉES OU MODIFIÉES CE JOUR
+
+À connaître avant la prochaine session — tout est dans l'univers FINALTEST :
+
+| Objet | Changement |
+|---|---|
+| FINALTEST-PROJEKT-001 | Nachtrag **N-002** créé, 500 €, porté jusqu'à `genehmigt` |
+| FINALTEST-UK-01 | Zuordnung → FINALTEST-BAU-001 (3 geplant, dès le 11.08) |
+| FINALTEST-UK-01 | Vertrag **FINALTEST-VERMIETER-01** créé puis **beendet** |
+| Plan KW33, lundi 10.08 | **nouveau bloc** FINALTEST-BAU-002 07:00-15:00 avec MA-01 |
+| Plan KW33, lundi 10.08 | bloc FINALTEST-BAU-002 08:00-16:00 passé à **Storniert** |
+| FG du 10.08 (BAU-002) | passée à **Problem** par la cascade |
+| Vorschlag FG du 10.08 | créé par l'analyse puis **abgelehnt** |
+| Stammdaten | **Startpunkt** ajouté à MA-01, MA-02, MA-03 (même adresse) |
+
+Les trois Startpunkt sont le seul changement qui n'était pas strictement
+nécessaire au test : sans eux l'analyse ne produit aucun Vorschlag, donc
+`fahrgemeinschaft_abgelehnt` n'était pas déclenchable. À conserver ou à retirer
+selon ce que Wilfrid veut pour la suite.
