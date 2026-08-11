@@ -4916,3 +4916,51 @@ seulement lui donner quelque chose à grouper.
 ## État de la cloche
 
 **14 profils sur 14 ont désormais une cloche qui sonne.** Mesuré, pas déduit.
+
+---
+
+# DÉFAUT n°61 — L'ACCUSÉ DE LECTURE NE POUVAIT PAS DIRE « SUR COMBIEN »
+
+Wilfrid, à l'écran : **« le Lesebestätigung est obsolète »**. Il l'était, et
+pour une raison qu'on peut montrer du doigt — `SchwarzesBrett.jsx` :
+
+```js
+const gesamt = (a.zielgruppe === "alle"
+  || (Array.isArray(a.zielgruppe) && a.zielgruppe.includes("mitarbeiter")))
+  ? gesamtMitarbeiter : 0;
+```
+
+Le test porte sur un **tableau**. Le sélecteur de l'écran produit une
+**chaîne**. Donc :
+
+| Zielgruppe choisie | Dénominateur calculé | Ce qu'il fallait |
+|---|---|---|
+| `"mitarbeiter"` — le cas le plus courant | **0** | tous les ouvriers |
+| `"sakra"` | **0** | les Sakras |
+| `"dispo"` | **0** | les profils de bureau |
+| `"alle"` | les ouvriers seuls | ouvriers **et** bureau |
+
+Et l'affichage est `{gelesen}{gesamt ? "/" + gesamt : ""}` : un dénominateur
+nul ne se voit pas, **il disparaît**. L'écran montrait donc « 3 gelesen »,
+sans jamais dire sur combien. Un accusé qui ne se rapporte à rien ne prouve
+rien — le mot de Wilfrid était exact.
+
+## La correction : le dénominateur EST la liste des destinataires
+
+Celle qui fait sonner la cloche depuis le n°52 (`anschlagEmpfaenger`).
+« Qui doit lire » et « qui a été prévenu » deviennent **la même règle** : elles
+ne peuvent plus diverger, et elle est déjà éprouvée par dix bancs.
+
+La séparation du n°54 tient : `b.gelesen` ne compte que les Mitarbeiter, donc
+son total ne compte que les **Mitarbeiter visés**. Les profils de bureau ont
+désormais leur propre ratio au lieu d'un nombre nu :
+
+```
+3/12 gelesen · 2/14 Disposition
+```
+
+8 bancs, dont deux qui **reproduisent l'ancien calcul** pour tenir la
+différence : `alterNenner("mitarbeiter")` vaut `0`, le nouveau vaut `3`.
+
+Suite **5511/5511**, déployé `BfCeXKhI`. **Mesure à l'écran DUE** — le volet
+navigateur était masqué et la session fermée au moment du correctif.

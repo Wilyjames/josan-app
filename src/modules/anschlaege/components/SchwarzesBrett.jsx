@@ -13,7 +13,7 @@ import { prepFile, saveFile, getFile } from "../../../lib/files.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { uid } from "../../../lib/format.js";
 import { useAnschlaege } from "../hooks.js";
-import { ZIELGRUPPEN } from "../logic.js";
+import { ZIELGRUPPEN, anschlagEmpfaenger } from "../logic.js";
 
 function zielgruppeLabel(z) {
   if (!z || z === "alle") return tt("Alle");
@@ -116,7 +116,37 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
             ? <div className="empty">{tt("Noch keine Anschläge.")}</div>
             : an.liste.map((a) => {
                 const gelesen = an.hatGelesen(a.id);
-                const gesamt = (a.zielgruppe === "alle" || (Array.isArray(a.zielgruppe) && a.zielgruppe.includes("mitarbeiter"))) ? gesamtMitarbeiter : 0;
+                // Test final 11.08 · DÉFAUT n°61 — L'ACCUSÉ DE LECTURE NE
+                // POUVAIT PAS DIRE « SUR COMBIEN ».
+                //
+                // Wilfrid : « le Lesebestätigung est obsolète ». Il l'était.
+                // L'ancien calcul lisait `zielgruppe.includes("mitarbeiter")`
+                // — un test de TABLEAU — alors que le sélecteur produit une
+                // CHAÎNE. « Alle Mitarbeiter », le cas le plus courant,
+                // tombait donc sur `0`, comme « Sakras » et « Disposition ».
+                // Et « Alle » ne comptait que les ouvriers, en oubliant les
+                // quatorze profils de bureau.
+                //
+                // L'affichage étant `{gelesen}{gesamt ? "/"+gesamt : ""}`, un
+                // dénominateur nul le fait DISPARAÎTRE : « 3 gelesen », sans
+                // jamais dire sur combien. Un accusé qui ne se rapporte à rien
+                // ne prouve rien.
+                //
+                // Le dénominateur, c'est la liste des DESTINATAIRES — la même
+                // que celle qui fait sonner la cloche (n°52). Une seule règle
+                // pour « qui doit lire » et « qui a été prévenu » : elles ne
+                // peuvent plus diverger.
+                //
+                // Et il respecte la séparation du n°54 : `b.gelesen` ne compte
+                // que les Mitarbeiter, donc son total ne compte que les
+                // Mitarbeiter VISÉS. Les profils de bureau ont le leur, à part.
+                const cibles = empfaengerQuellen ? anschlagEmpfaenger(a, empfaengerQuellen) : null;
+                const gesamt = cibles
+                  ? cibles.filter((x) => x.startsWith("ma:")).length
+                  : gesamtMitarbeiter;
+                const gesamtDispo = cibles
+                  ? cibles.filter((x) => x.startsWith("dispo:")).length
+                  : 0;
                 const b = an.bilanz(a.id, gesamt);
                 return (
                   <div key={a.id} className={"an-item" + (gelesen ? "" : " ungelesen")}>
@@ -140,7 +170,9 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
                           gonfler un rapport qui ne les mesurait pas. */}
                       {darfVerwalten
                         ? <span className="fns">{b.gelesen}{gesamt ? "/" + gesamt : ""} {tt("gelesen")}
-                            {b.dispo ? " · " + b.dispo + " " + tt("Disposition") : ""}</span>
+                            {gesamtDispo
+                              ? " · " + b.dispo + "/" + gesamtDispo + " " + tt("Disposition")
+                              : (b.dispo ? " · " + b.dispo + " " + tt("Disposition") : "")}</span>
                         : (gelesen
                             ? <span className="wchip" style={{ background: "var(--c-greenSoft,#EAF2EB)", color: "var(--c-green,#3E7A4C)" }}>{tt("gelesen ✓")}</span>
                             : <button className="linkbtn" onClick={() => an.alsGelesen(a.id)}>{tt("gelesen & verstanden ✓")}</button>)}
