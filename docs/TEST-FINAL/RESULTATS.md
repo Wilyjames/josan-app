@@ -5617,3 +5617,61 @@ dans le tableau ni dans le PDF.
 
 **Parenté :** même famille que le n°61 (« un accusé qui ne se rapporte à rien
 ne prouve rien ») — une valeur d'affichage employée comme valeur de calcul.
+
+---
+
+# ÜZ — MESURÉ À L'ÉCRAN · **PASS**
+
+ÜZ ne vient pas du catalogue de Zuschläge : il naît dans le **Nachweis**
+(`nachweis.js:263`) et exige DEUX conditions à la fois — régime `zuschlag`
+(le défaut est `azk`, où l'excédent part au compte sans majoration) **et**
+heures du mois au-dessus du volume contractuel.
+
+**Les leviers, annoncés avant d'y toucher :** `ueberzeit` de MA-01 passé à
+`zuschlag`, et le volume du contrat `vollzeit_168` ramené de 168 h à **60 h**.
+Rayon d'impact vérifié dans les données AVANT : **MA-01 est le seul des 71
+Mitarbeiter à porter ce contrat** (69 sans contrat, 1 en `teilzeit_80_oz`).
+Aucune Schicht ni heure inventée — on fait descendre le Soll sous les heures
+réellement travaillées.
+
+> **Un piège évité de justesse.** Le select visé était `ref_104` d'après
+> l'ordre du DOM — c'était la **Lohnsteuerklasse**. J'ai relu l'arbre avant de
+> valider : le régime ÜZ est `ref_105`. *Un index n'est pas une identité.*
+
+| | SOLL écrit avant | Mesuré |
+|---|---|---|
+| ÜZ heures | `71 − 60` = 11,00 h | **11** ✓ |
+| ÜZ montant | `11 × 18 × 25 %` = 49,50 € | **49,50 €** ✓ |
+| AZK Soll / Ist | 60 / 60 — plafonné | **60 / 60** ✓ |
+| AZK Aufbau / Abbau / NEU | 0 / 0 / 0 | **— / — / —** ✓ |
+| Lohnkosten-Gesamt | `1341,29 + 49,50` = 1390,79 € | **1390,79 €** ✓ |
+
+Le cœur de la règle est dans l'Ist : **71 h travaillées, 60 h au compte**.
+L'excédent est *payé*, pas *banqué* — les deux régimes ne se cumulent jamais.
+
+---
+
+# DÉFAUT n°66 — L'EN-TÊTE ANNONÇAIT UN CONTRAT QUE LA PAGE CONTREDISAIT
+
+Vu dans la foulée, sur le même document : l'en-tête écrivait
+**« Stand – Arbeitsvertrag: Vollzeit 168 h »** pendant que le panneau AZK,
+**sur la même page**, comptait **« Sollstunden (Vertrag) 60 »**.
+
+La cause : le libellé du catalogue porte un NOMBRE, et `vertragMitVolumen`
+ne remplace que `stunden` — jamais `label`. Bloc 12 dit pourtant que ce nombre
+n'est qu'un défaut (« Tous les volumes doivent rester configurables »).
+
+L'écran Stundenlöhne avait déjà tranché la bonne forme, il écrit
+**« Vollzeit 168 h → 60 h »**. Le Nachweis l'adopte.
+
+Le Soll du bureau garde son libellé nu (« Büro-Soll ») : il ne porte aucun
+nombre, donc n'en contredit aucun — **n°63 tient**, et deux tests le gardent.
+
+**Mesuré après correction :** en-tête `Vollzeit 168 h → 60 h`, AZK Soll `60`.
+Les deux nombres du document s'accordent.
+
+**Banc :** 6 mesures neuves. **5558/5558.**
+
+**Parenté :** même famille que n°63 (un en-tête qui affirme ce que la page
+dément) — et cousine du n°65 : *deux endroits qui parlent du même fait doivent
+le lire à la même source.*

@@ -22,7 +22,7 @@
 import { dayDate, isoDay } from "../../lib/dates.js";
 import { rateFor, zuschlaegeFuer, maByName, zusatzFuer, ZUSCHLAG_DEF } from "../../lib/lohn.js";
 import { funktionsCode, funktionsLabel, FUNKTIONS_KATALOG, ZEIT_KATEGORIEN, zeitKategorie } from "../../lib/funktionen.js";
-import { vertragMitVolumen, zuschlaegeErlaubt, azkMonat, ueberzeitRegel, absenzBezahlt } from "../../lib/vertrag.js";
+import { vertragMitVolumen, vertragsart, zuschlaegeErlaubt, azkMonat, ueberzeitRegel, absenzBezahlt } from "../../lib/vertrag.js";
 
 export const NACHWEIS_SAETZE_STANDARD = { uez: 25, nz: 25, sz: 50, fz: 100 };
 
@@ -82,6 +82,31 @@ export const vmaRegel = (sd) => ({ ...VMA_STANDARD, ...((sd && sd.vma) || {}) })
 
 const H = (min) => Math.round((min / 60) * 100) / 100; // minutes → heures (2 déc.)
 const R2 = (x) => Math.round(x * 100) / 100;
+
+/** Test final 11.08 · DÉFAUT n°66 — L'EN-TÊTE ANNONÇAIT UN CONTRAT QUE LA
+ *  PAGE CONTREDISAIT.
+ *
+ *  Le libellé du catalogue porte un NOMBRE : « Vollzeit 168 h ». Bloc 12 dit
+ *  que ce nombre n'est qu'un défaut (« Tous les volumes doivent rester
+ *  configurables », `sd.vertragStunden`) — mais `vertragMitVolumen` ne
+ *  remplace que `stunden`, jamais le `label`. Mesuré à l'écran le 11.08 avec
+ *  un Vollzeit réglé à 60 h : l'en-tête écrivait **Vollzeit 168 h** pendant
+ *  que le panneau AZK, sur la MÊME page, comptait **Sollstunden 60**.
+ *
+ *  Sur un document remis au Mitarbeiter, deux nombres qui se contredisent
+ *  sous les yeux du lecteur. L'écran Stundenlöhne avait déjà tranché la
+ *  bonne forme : « Vollzeit 168 h → 60 h ». On l'adopte.
+ *
+ *  Le Soll du bureau garde son libellé nu (« Büro-Soll ») : il ne porte aucun
+ *  nombre, donc il n'en contredit aucun — n°63 vaut toujours. */
+const vertragStand = (v) => {
+  const katalog = vertragsart(v && v.id);
+  const soll = +(v && v.stunden);
+  return (katalog && katalog.label === v.label
+    && Number.isFinite(soll) && soll !== katalog.stunden)
+    ? `${v.label} → ${soll} h`
+    : v.label;
+};
 
 /** Les paniers d'heures Zuschlag d'un Einsatz — on réutilise le MÊME moteur
  *  de fenêtres que la paie (zuschlaegeFuer), pour que le Nachweis et le Lohn
@@ -309,7 +334,7 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
     mitarbeiter: ma.name, monat, jahr: monat.slice(0, 4),
     // n°63 : le document Büro imprimait « Vollzeit 168 h » — le contrat de
     // CHANTIER — en tête d'un relevé de bureau. Il dit maintenant ce qui manque.
-    standArbeitsvertrag: vertrag ? `${vertrag.label}` : (ohneEigenenSoll ? "Büro-Soll nicht hinterlegt" : "—"),
+    standArbeitsvertrag: vertrag ? vertragStand(vertrag) : (ohneEigenenSoll ? "Büro-Soll nicht hinterlegt" : "—"),
     grundlohnStunden: grundStunden, zusLohnkStunden: zusatzStunden, gesLohnStunden: grundStunden,
   };
   const summeZeilen = R2(zeilen.reduce((s, z) => s + z.std, 0));
