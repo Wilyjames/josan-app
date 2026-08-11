@@ -4443,3 +4443,69 @@ autres comptes portent les trois actions, et la colonne STATUS distingue
 et on sait quand » exige de désactiver un compte réel. Les onze comptes
 Disposition appartiennent tous à des personnes de l'entreprise ; en désactiver
 un les met dehors. Il faut un compte jetable, ou que Wilfrid le fasse.
+
+---
+
+# DÉFAUT n°56 — LE SEUIL NE SUFFISAIT PAS
+
+Wilfrid, 11.08 : **« les autres profils ne recevaient pas toutes les
+notifications par la cloche »**.
+
+Le garde-fou posé pour le n°53 ne vérifiait qu'un **seuil** : *au moins un
+événement métier par profil*. Il a attrapé les deux profils totalement muets —
+il ne disait **rien** des événements manquants à un profil qui en recevait déjà
+un. Un seuil n'est pas une couverture.
+
+## L'inventaire — 26 événements, et quatre profils sur un seul
+
+En croisant tous les `melde({ an, typ })` de l'app avec les listes exportées :
+
+| Profil | Événements métier avant correction |
+|---|---|
+| projektmanager | `nachtrag_entschieden` — **un seul** |
+| statistiker | freigabe carburant — **un seul** |
+| unterkunft | `unterkunft_problem` — **un seul** |
+| fahrgemeinschaft | `fahrgemeinschaft_*` — **un seul** |
+
+## Cinq avis ouvraient l'écran d'un profil qui n'en était pas destinataire
+
+C'est **la faute exacte du n°53, répétée ailleurs** :
+
+| Événement | Allait à | Manquait |
+|---|---|---|
+| `unterkunft_zuordnung_geaendert` | einsatzleiter | **unterkunft** |
+| `unterkunft_vertrag_beendet` | verwaltung | **unterkunft** |
+| `fahrgemeinschaft_abgelehnt` | einsatzleiter | **fahrgemeinschaft** |
+| `fahrgemeinschaft_storno` | einsatzleiter | **fahrgemeinschaft** |
+| `nachtrag_eingereicht` | chefin | **statistiker** |
+| `nachtrag_abrechenbar` | lnb | **projektmanager** |
+
+**Aucun événement inventé** — les existants sont routés vers le bureau dont
+c'est le métier. Deux méritent leur raison : un Nachtrag `eingereicht` est une
+**recette en attente** qui change la prévision du Statistiker (§9.4), et un
+Nachtrag devenu facturable concerne d'abord le **Projektmanager**, qui suit le
+cycle du sien.
+
+**On ajoute, on ne remplace pas :** chaque destinataire d'avant reste prévenu —
+c'est vérifié test par test.
+
+## Ce qui change dans le garde-fou
+
+Les six listes sont **exportées** (`UNTERKUNFT_ZUORDNUNG_EMPFAENGER`,
+`UNTERKUNFT_VERTRAG_EMPFAENGER`, `FG_ABLEHNUNG_EMPFAENGER`,
+`FG_STORNO_EMPFAENGER`, `NACHTRAG_EINGEREICHT_EMPFAENGER`,
+`NACHTRAG_ABRECHENBAR_EMPFAENGER`). Le banc passe de **7 à 14 mesures** et
+vérifie désormais le **progrès** — les quatre profils qui vivaient sur un seul
+événement en ont trois ou plus — pas seulement l'absence de régression.
+
+**Flakiness corrigée au passage :** le banc relisait tout `src` à chaque appel
+et dépassait 5 s sous la charge de la suite complète. Mémoïsé. Même leçon que
+`backup-portee` — *un test qui rougit sur la charge envoie chercher au mauvais
+endroit.*
+
+## ⚠ CE QUI RESTE DÛ SUR CE DÉFAUT
+
+**Les cinq cloches ne sont PAS encore vérifiées à l'écran.** Le n°53 l'a été
+(Unterkunft et Fahrgemeinschaft, mesurés en production). Le n°56 ne l'est
+qu'au code et au banc — et ce test a passé sa campagne à démontrer que **cela
+ne suffit pas**. À jouer à la prochaine session, en production.
