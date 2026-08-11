@@ -148,10 +148,40 @@ describe("§7 — les demandes qui dorment", () => {
     const l = liegengebliebene([
       { id: "a", status: "beantragt", createdAt: "2026-08-10" },
       { id: "b", status: "pruefung", updatedAt: "2026-08-19" },
-      { id: "c", status: "genehmigt", createdAt: "2026-07-01" }], { heute });
-    expect(l.map((x) => x.id), "une demande tranchée ne dort pas").toEqual(["a"]);
+      { id: "z", status: "umgesetzt", createdAt: "2026-07-01" }], { heute });
+    expect(l.map((x) => x.id), "une demande CLOSE ne dort pas").toEqual(["a"]);
     expect(l[0].tage).toBe(10);
     expect(l[0].text).toContain("Eingereicht seit 10 Tag(en)");
+  });
+
+  // n°69 (11.08) — CE BANC PORTAIT LA CROYANCE QUI A FAIT LE DÉFAUT.
+  // Il affirmait « une demande tranchée ne dort pas » avec un `genehmigt` du
+  // 1er juillet — c'est-à-dire un Schichttausch accordé, jamais inscrit au
+  // plan, oublié depuis cinquante jours. C'est le cas le PLUS coûteux : la
+  // date de la Schicht passe pendant ce temps.
+  // `genehmigt` n'est pas la fin — le Tausch attend son inscription, le
+  // Vorschuss son retrait au 15.
+  it("un accord JAMAIS exécuté dort — c'est même le pire des oublis", () => {
+    const l = liegengebliebene([
+      { id: "t", typ: "tausch", status: "genehmigt", createdAt: "2026-07-01" },
+      { id: "v", typ: "vorschuss", status: "genehmigt", createdAt: "2026-07-01" }], { heute });
+    expect(l.map((x) => x.id).sort()).toEqual(["t", "v"]);
+    expect(l.find((x) => x.id === "t").wartetAuf, "c'est elle qui inscrit au plan").toBe("Einsatzleitung");
+    expect(l.find((x) => x.id === "v").wartetAuf, "c'est lui qui retient au 15").toBe("Lohn");
+  });
+
+  it("une demande qui attend le collègue le dit — la relance ne part pas au décideur", () => {
+    const l = liegengebliebene([{ id: "k", status: "kollege", createdAt: "2026-08-01" }], { heute });
+    expect(l.map((x) => x.id)).toEqual(["k"]);
+    expect(l[0].wartetAuf).toBe("Kollege");
+  });
+
+  it("les trois fins ne dorment jamais", () => {
+    const l = liegengebliebene([
+      { id: "x", status: "abgelehnt", createdAt: "2026-06-01" },
+      { id: "y", status: "abgezogen", createdAt: "2026-06-01" },
+      { id: "z", status: "umgesetzt", createdAt: "2026-06-01" }], { heute });
+    expect(l).toEqual([]);
   });
   it("une Rückfrage attend le MITARBEITER — ce n'est pas au décideur qu'on la reproche", () => {
     const l = liegengebliebene([{ id: "r", status: "rueckfrage", updatedAt: "2026-08-01" }], { heute });

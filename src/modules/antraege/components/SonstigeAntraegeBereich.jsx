@@ -14,6 +14,7 @@ import { DROLE_LABEL } from "../../../lib/roles.js";
 import { useSonstigeAntraege } from "../hooks.js";
 import {
   ANTRAG_TYP, typInfo, statusInfo, zustaendigFuer, antraegeFuer, kannBearbeiten, sichtbarTyp, puenktlichkeitInfo,
+  antragOffen,
 } from "../logic.js";
 // §7 — la timeline et le chemin autorisé : une seule source pour l'écran
 // et pour le repository.
@@ -134,9 +135,13 @@ export default function SonstigeAntraegeBereich({ drole = "einsatzleiter", toast
         const info = typInfo(typ);
         // §7 : « offen » ne veut plus dire « beantragt » seulement — une
         // demande en Prüfung ou en Rückfrage n'est pas réglée non plus.
-        const laufend = ["beantragt", "pruefung", "rueckfrage"];
-        const offen = meine.filter((a) => a.typ === typ && laufend.includes(a.status));
-        const erledigt = meine.filter((a) => a.typ === typ && !laufend.includes(a.status));
+        // n°69 : cette liste vivait ICI, en dur, et oubliait `kollege` puis
+        // `genehmigt`. Or `genehmigt` n'est pas la fin — le Tausch attend son
+        // inscription au plan, le Vorschuss son retrait au 15. La règle vit
+        // maintenant dans le module, et nomme ce qui est CLOS plutôt que ce
+        // qui court : un état ajouté demain reste visible au lieu de tomber.
+        const offen = meine.filter((a) => a.typ === typ && antragOffen(a.status));
+        const erledigt = meine.filter((a) => a.typ === typ && !antragOffen(a.status));
         // §7 : ce qui dort. « Eingereicht depuis dix jours » n'est pas un
         // statut, c'est un oubli — et il ne se cherche pas, il se voit.
         const schlaeft = liegengebliebene(offen);

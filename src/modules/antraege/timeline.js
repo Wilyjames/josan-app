@@ -18,6 +18,8 @@
 //    · JAMAIS de modification silencieuse du montant
 // ============================================================
 import { clean } from "../../lib/format.js";
+// n°69 : une SEULE définition de « ce qui attend encore un geste ».
+import { antragOffen } from "./logic.js";
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 
@@ -220,8 +222,11 @@ export function vorschussRest(antrag, schonAbgezogen = []) {
  */
 export function liegengebliebene(antraege = [], { heute = new Date(), abTagen = 3 } = {}) {
   const h = String(heute instanceof Date ? heute.toISOString() : heute).slice(0, 10);
-  const offen = ["beantragt", "pruefung", "rueckfrage"];
-  return (antraege || []).filter((a) => a && offen.includes(a.status))
+  // n°69 : cette liste aussi vivait en dur, et oubliait les mêmes états. Un
+  // Tausch `genehmigt` laissé dix jours ne pouvait PAS dormir — alors que
+  // c'est le cas le plus coûteux : la date de la Schicht passe pendant ce
+  // temps, et le plan ne l'a jamais su.
+  return (antraege || []).filter((a) => a && antragOffen(a.status))
     .map((a) => {
       const seit = String(a.updatedAt || a.createdAt || "").slice(0, 10);
       const tage = seit
@@ -229,7 +234,13 @@ export function liegengebliebene(antraege = [], { heute = new Date(), abTagen = 
       return { ...a, tage, wort: ANTRAG_TIMELINE_WORT[a.status],
         // une Rückfrage attend le DEMANDEUR : ce n'est pas au décideur
         // qu'on la reproche.
-        wartetAuf: a.status === "rueckfrage" ? "Mitarbeiter" : "Entscheider",
+        // n°69 : et maintenant que `kollege` et `genehmigt` peuvent dormir, il
+        // faut nommer QUI — sinon on reproche à l'Entscheider ce qui attend
+        // ailleurs, et la relance part au mauvais endroit.
+        wartetAuf: a.status === "rueckfrage" ? "Mitarbeiter"
+          : a.status === "kollege" ? "Kollege"
+            : a.status === "genehmigt" ? (a.typ === "tausch" ? "Einsatzleitung" : "Lohn")
+              : "Entscheider",
         text: `${ANTRAG_TIMELINE_WORT[a.status]} seit ${tage} Tag(en)` };
     })
     .filter((a) => a.tage >= abTagen)

@@ -34,6 +34,36 @@ export const ANTRAG_TYP = ["tausch", "vorschuss"];
 export const ANTRAG_STATUS = ["beantragt", "kollege", "pruefung", "rueckfrage",
   "genehmigt", "abgelehnt", "abgezogen", "umgesetzt"];
 
+// ------------------------------------------------------------
+//  n°69 (11.08) — « OFFEN » VOULAIT DIRE « PAS ENCORE DÉCIDÉ ».
+//  Ça devrait vouloir dire « quelqu'un doit encore agir ».
+//
+//  Le panneau de la Disposition portait sa propre liste, en dur :
+//      const laufend = ["beantragt", "pruefung", "rueckfrage"];
+//  Il manquait `kollege` — et surtout `genehmigt`, qui n'est PAS la fin :
+//   · un Tausch genehmigt attend que l'Einsatzleitung l'inscrive au plan
+//     (`tauschUmsetzen`) ;
+//   · un Vorschuss genehmigt attend le clic « am 15. abgezogen »
+//     (`vorschussAbziehen`).
+//  Mesuré en production : « SCHICHT-TAUSCH (0 offen) » alors que DEUX
+//  demandes attendaient un geste — l'une le collègue, l'autre l'Einsatzleitung.
+//  Wilfrid : « c'est une erreur ». Or ce panneau est précisément l'endroit où
+//  l'on vient voir ce qu'il reste à faire : un compteur à zéro y vaut
+//  « rien à faire », et il envoyait tout le monde se coucher.
+//
+//  On renverse la définition. Ce qui est CLOS se nomme — c'est court et
+//  ça se justifie ; tout le reste attend quelqu'un. Ainsi un état ajouté
+//  demain est OUVERT par défaut : il se voit, au lieu de disparaître.
+// ------------------------------------------------------------
+export const ANTRAG_ERLEDIGT = [
+  "abgelehnt",   // décidé — non
+  "abgezogen",   // le Vorschuss est retenu sur le salaire
+  "umgesetzt",   // le Tausch est inscrit dans le plan
+];
+
+/** Une demande attend-elle encore un geste ? */
+export const antragOffen = (status) => !ANTRAG_ERLEDIGT.includes(String(status || ""));
+
 /** n°115 : LE 15 QUI COUPE. Un Vorschuss accordé jusqu'au 15 inclus part
  *  au salaire du 15 de CE mois ; accordé après, au 15 du mois SUIVANT. */
 export function abzugFaelligkeit(datumIso) {

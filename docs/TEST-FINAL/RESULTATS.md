@@ -5939,3 +5939,101 @@ demande `genehmigt` attendait encore l'acte de l'Einsatzleitung — elle était
 rangée sous « ✓ Bearbeitet ». *Décidé ou non ?* À trancher avec Wilfrid : une
 demande qui attend un geste n'est pas « bearbeitet », et le panneau est
 justement l'endroit où l'Einsatzleitung vient voir ce qui lui reste à faire.
+
+---
+
+# DÉFAUT n°69 — « OFFEN » VOULAIT DIRE « PAS ENCORE DÉCIDÉ »
+
+Signalé à la fin du n°68 comme question ouverte. Réponse de Wilfrid :
+**« c'est une erreur »**. Corrigé.
+
+## Le fait
+
+Le panneau de la Disposition annonçait **« SCHICHT-TAUSCH (0 offen) »** alors
+que DEUX demandes attendaient un geste — l'une la réponse du collègue, l'autre
+l'inscription au plan par l'Einsatzleitung. Les deux étaient rangées sous
+« ✓ Bearbeitet ».
+
+Le coût est direct : **ce panneau EST l'endroit où l'Einsatzleitung vient voir
+ce qu'il lui reste à faire.** Un compteur à zéro y signifie « rien à faire ».
+
+## La cause — une liste en dur, et sa jumelle
+
+```js
+const laufend = ["beantragt", "pruefung", "rueckfrage"];   // dans le composant
+```
+
+Il manquait `kollege` — et surtout **`genehmigt`, qui n'est pas la fin** :
+
+- un **Tausch** genehmigt attend que l'Einsatzleitung l'inscrive au plan
+  (`tauschUmsetzen`) ;
+- un **Vorschuss** genehmigt attend le clic « am 15. abgezogen »
+  (`vorschussAbziehen`) — *« Der Klick schließt den Vorgang »*, dit l'écran
+  lui-même.
+
+Et la **même liste, tout aussi incomplète, existait une seconde fois** dans
+`liegengebliebene`. Conséquence : un Schichttausch accordé et jamais exécuté ne
+pouvait **pas** être signalé comme dormant — alors que c'est le pire des
+oublis, la date de la Schicht passant pendant ce temps.
+
+*Deux listes pour une seule question ; elles avaient déjà divergé de la
+réalité, chacune de son côté.*
+
+## Le renversement
+
+On ne nomme plus ce qui court — **on nomme ce qui est CLOS** :
+
+```js
+export const ANTRAG_ERLEDIGT = ["abgelehnt", "abgezogen", "umgesetzt"];
+export const antragOffen = (status) => !ANTRAG_ERLEDIGT.includes(String(status || ""));
+```
+
+Trois états, chacun justifiable en un mot. **Tout le reste attend quelqu'un —
+et un état ajouté demain est OUVERT par défaut : il se voit, au lieu de
+tomber.** C'est l'inverse exact du défaut : le silence n'est plus la valeur
+par défaut.
+
+Une seule définition, lue par le composant ET par `liegengebliebene`.
+
+## Et il fallait nommer QUI attend
+
+`liegengebliebene` reprochait tout à l'« Entscheider ». Maintenant que
+`kollege` et `genehmigt` peuvent dormir, la relance doit partir au bon
+endroit :
+
+| Statut | Qui attend |
+|---|---|
+| `rueckfrage` | **Mitarbeiter** (le demandeur) |
+| `kollege` | **Kollege** |
+| `genehmigt` · tausch | **Einsatzleitung** |
+| `genehmigt` · vorschuss | **Lohn** |
+| autre | Entscheider |
+
+## Le banc qui portait la croyance
+
+Un test affirmait *« une demande tranchée ne dort pas »* — avec un `genehmigt`
+du 1er juillet, c'est-à-dire un échange accordé, jamais inscrit, oublié depuis
+cinquante jours. **Il gravait précisément le défaut.** Repris, en gardant la
+trace du pourquoi ; un cas neuf vérifie que les trois vraies fins, elles, ne
+dorment jamais.
+
+**Banc :** 9 mesures neuves, dont une qui interdit à la règle de se
+désynchroniser (tout état du catalogue est classé, ouvert ou clos, jamais
+entre les deux) et une qui fixe le renversement (*un état inconnu est
+ouvert*). **5646/5646**, lint 0 erreur.
+
+## Mesuré en production — `index-BTgt2y8h.js`
+
+| | Avant | Après |
+|---|---|---|
+| compteur | **SCHICHT-TAUSCH (0 offen)** | **(1 offen)** |
+| demande en attente du collègue | sous « ✓ Bearbeitet » | **dans la liste ouverte** |
+| son texte | — | ⏳ *Wartet auf die Zusage von FINALTEST-MA-02* |
+| « ✓ Bearbeitet » | 2 | **1** — la seule vraiment close (`umgesetzt`) |
+
+> **Sur la forme de cette preuve.** Le « avant » est une capture
+> (les deux cartes sous « Bearbeitet », compteur à 0). L'« après » est une
+> lecture du DOM rendu par le bundle de production : le conteneur de
+> défilement de cet écran n'a pas répondu aux sélecteurs, et je n'ai pas pu
+> cadrer la photo. C'est l'état affiché, lu à la source — mais ce n'est pas
+> une photographie, et je ne l'écris pas comme si ça l'était.
