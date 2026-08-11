@@ -5075,3 +5075,106 @@ Les huit scénarios ont déjà leur banc (`S011.porte-bestaetigung`,
 `antraege/*`…). **C'est exactement pourquoi ils attendent l'écran** : cette
 campagne a passé son temps à montrer qu'un banc vert et un écran juste sont
 deux faits différents. Rien n'est déclaré tant que ce n'est pas mesuré.
+
+---
+
+# BLOC LOHN — CINQ SCÉNARIOS MESURÉS À L'ÉCRAN (11.08.2026)
+
+Production `index-CROaQtOk.js`, session master, volet visible.
+Univers : KW32/KW33, FINALTEST-MA-01…04 + Daniel Hebinger, août 2026.
+Réglage lu avant la mesure : `nurBestaetigt: true`, `ausfallBezahltZuschlaege: true`.
+
+## L'état de départ, relevé avant de juger
+
+| Schicht | Confirmation | Statut |
+|---|---|---|
+| Mo 10.08 · BAU-001 · 22:00-05:00 | MA-01 ✔ · MA-02 **périmée** · MA-03 **abgelehnt** → badge 1/3 | — |
+| Mo 10.08 · BAU-002 · 08:00-16:00 | MA-01 ✔ · MA-04 ✔ | **Storniert** |
+| Mo 10.08 · BAU-002 · 07:00-15:00 | MA-01 **0/1** | — |
+| Di 11.08 · BAU-001 · 07:00-15:00 | MA-03 ✔ 1/1 | — |
+| Di 11.08 · BAU-002 · 07:00-15:00 | MA-04 ✔ 1/1 | — |
+| Mi 12.08 · BAU-007 · 07:00-15:00 | Daniel ✔ · MA-04 ✔ | **Storniert** |
+
+MA-02 avait confirmé un `20:00-05:00` quand le plan dit `22:00-05:00` : la
+Schicht a changé après coup et **le badge affiche 1/3**. L'invalidation d'une
+confirmation périmée fonctionne — mesuré, pas supposé.
+
+## Ce que la paie a retenu — cinq lignes, exactement
+
+| Mitarbeiter | Lignes comptées |
+|---|---|
+| MA-01 | Di 04.08 BAU-004 · **Ausfall bezahlt** 7:30 · Mo 10.08 BAU-001 6:30 |
+| MA-03 | Di 11.08 BAU-001 7:30 |
+| MA-04 | Mo 03.08 BAU-003 7:30 · Di 11.08 BAU-002 7:30 |
+| MA-02 | **absent du tableau** |
+| Daniel Hebinger | **absent du tableau** |
+
+**S-101 · confirmée ET réalisée → comptée — PASS.** MA-03 n'a qu'une ligne :
+Di 11.08 BAU-001, 7:30. Sa Schicht `abgelehnt` du 10.08 n'y est pas.
+
+**S-102 · non confirmée → non comptée — PASS.** La Schicht 0/1 de MA-01
+(Mo 10.08 BAU-002 07:00-15:00) **n'apparaît nulle part**. MA-02, dont la seule
+confirmation est périmée, est absent du tableau entier.
+
+**S-103 · confirmée mais NON réalisée → non comptée — PASS.** Les deux
+Storniert confirmées (MA-01 et MA-04 le 10.08 ; Daniel et MA-04 le 12.08) sont
+toutes absentes. Daniel Hebinger, qui n'avait que celle-là, disparaît du
+tableau.
+
+### Deux exceptions rencontrées — et elles sont écrites, pas subies
+
+Deux Schichten comptent **sans** confirmation. J'ai failli les prendre pour le
+défaut de S-102 ; ce sont les dérogations documentées de `zaehltMit` :
+
+- **Mo 03.08 (MA-04)** — antérieure au Stichtag `BESTAETIGUNG_PFLICHT_AB =
+  "2026-08-04"` : `bestandGeschuetzt`. *« des mois de planification ont été
+  payés sans ce régime ; les re-juger effacerait rétroactivement des salaires
+  versés. »*
+- **Di 04.08 (MA-01)** — `Ausfall bezahlt` : plus confirmable après un storno.
+
+Et le Prüfassistent les **nomme** au lieu de les taire : « 1 Schicht(en) nicht
+bestätigt » chez MA-01 et chez MA-04. L'app paie par dérogation **et** le dit.
+C'est la bonne forme.
+
+## S-106 · Urlaub dans le mois → Grundlohn nu — PASS
+
+Nachweis Baustelle de MA-01, août 2026 :
+
+| Ligne | STD | ÜZ | NZ | SZ | FZ |
+|---|---|---|---|---|---|
+| Mo 17.08 **Urlaub** | 8 | — | — | — | — |
+| Di 18.08 **Urlaub** | 8 | — | — | — | — |
+| Mi 19.08 **Urlaub** | 8 | — | — | — | — |
+
+Récapitulatif : **Urlaub 24 h × 18,00 € = 432,00 €**. Le taux nu, **aucune
+majoration** — les quatre colonnes de Zuschlag sont vides sur les trois jours.
+
+## S-104 · Bürostunden → compteur séparé — PASS
+
+Deux documents pour le même homme, le même mois :
+
+| | Nachweis Baustelle | Nachweis Büro |
+|---|---|---|
+| Grundlohn | **70 Std** | **7,5 Std** |
+| Colonne BÜRO | — | **7,5** |
+| Colonnes chantier | 100 SI = 14 | toutes « — » |
+| Urlaub / Krank / UP | 24 / 16 / 16 | **aucun** |
+| AZK Iststunden | 70 | 7,5 |
+| Lohnkosten-Gesamt | 1285,07 € | 135,00 € |
+
+Le Wortlaut n°143 est tenu : *« ein Urlaubstag ist EIN Tag, er darf nicht in
+beiden Dokumenten zählen »* — les absences ne figurent que dans le Nachweis
+Baustelle.
+
+## Un chiffre vérifié plutôt que soupçonné
+
+Le Nachtzuschlag affichait **25,07 €** sur une Schicht 22:00-05:00 à 18 €/h.
+À 25 % sur toute la nuit j'attendais 29,25 € — j'ai failli ouvrir un défaut.
+La règle de CETTE installation ouvre la fenêtre de nuit à **23:00**, pas 22:00 :
+6 h de nuit sur 7 h brutes, proratisées par le net (6,5/7) → **5,57 h**, valeur
+que le Nachweis affiche noir sur blanc en colonne NZ. `5,57 × 18 × 25 % =
+25,07 €`. Le calcul est juste, et c'est la démonstration de S-105 par la bande :
+**la majoration porte sur la fenêtre, pas sur la Schicht entière.**
+
+*Leçon : lire le réglage avant de comparer à la valeur par défaut. La valeur
+par défaut n'est pas la règle du client.*
