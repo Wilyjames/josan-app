@@ -598,24 +598,54 @@ export function rentabilitaetJeBaustelle({
   const gesamtErloesCt = rows.reduce((s, r) => s + (r.erloesCt || 0), 0);
   const gesamtSchichten = rows.reduce((s, r) => s + (r.anzahl || 0), 0);
 
-  // Répartition traçable : pool pro_kopf_tag par Einsatz-Tage, pool umsatzanteil
-  // par part d'Erlös (repli parts égales). Dernière ligne absorbe l'arrondi.
+  // ============================================================
+  //  Répartition traçable : pool pro_kopf_tag par Einsatz-Tage, pool
+  //  umsatzanteil par part d'Erlös (repli parts égales).
+  //
+  //  11.08 · DÉFAUT n°76 — LE RÉSIDU TOMBAIT SUR LA DERNIÈRE LIGNE, MÊME
+  //  QUAND ELLE N'AVAIT AUCUNE PART.
+  //
+  //  Mesuré à l'écran, Rentabilität 2026 : cinq chantiers à 3348,28 € pour un
+  //  pool de 16741,38 € — et FINALTEST-BAU-007, qui n'a AUCUN jour comptant
+  //  (sa seule Schicht est stornierte), affichait **−0,02 €**.
+  //
+  //      5 × 3348,28 = 16 741,40     pool = 16 741,38     résidu = −0,02
+  //
+  //  L'ancien code écrivait `si dernière ligne → pool − déjà réparti`. Deux
+  //  fautes en une :
+  //    · un chantier SANS part recevait quand même quelque chose ;
+  //    · et ce quelque chose pouvait être NÉGATIF — une charge négative
+  //      améliore le résultat d'un chantier sans que rien ne l'explique.
+  //
+  //  Le résidu d'arrondi est réel et doit aller quelque part : la somme des
+  //  parts doit valoir le pool au centime. Mais il appartient à celui qui
+  //  PORTE la charge — on le donne à la plus grosse part, jamais à un
+  //  spectateur. Un chantier à part nulle reste à zéro, toujours.
+  // ============================================================
   let verteiltCt = 0;
-  rows.forEach((r, i) => {
-    if (i === rows.length - 1) { r.pauschalCt = pauschalGesamtCt - verteiltCt; }
-    else {
-      const tagePart = Math.round(tagePoolCt * schluesselTage(r));
-      const umsatzPart = gesamtErloesCt > 0
-        ? Math.round(umsatzPoolCt * ((r.erloesCt || 0) / gesamtErloesCt))
-        : (rows.length ? Math.round(umsatzPoolCt / rows.length) : 0);
-      const schichtenPart = gesamtSchichten > 0
-        ? Math.round(schichtenPoolCt * ((r.anzahl || 0) / gesamtSchichten))
-        : (rows.length ? Math.round(schichtenPoolCt / rows.length) : 0);
-      const gleichPart = rows.length ? Math.round(gleichPoolCt / rows.length) : 0;
-      r.pauschalCt = tagePart + umsatzPart + schichtenPart + gleichPart;
-    }
+  rows.forEach((r) => {
+    const tagePart = Math.round(tagePoolCt * schluesselTage(r));
+    const umsatzPart = gesamtErloesCt > 0
+      ? Math.round(umsatzPoolCt * ((r.erloesCt || 0) / gesamtErloesCt))
+      : (rows.length ? Math.round(umsatzPoolCt / rows.length) : 0);
+    const schichtenPart = gesamtSchichten > 0
+      ? Math.round(schichtenPoolCt * ((r.anzahl || 0) / gesamtSchichten))
+      : (rows.length ? Math.round(schichtenPoolCt / rows.length) : 0);
+    const gleichPart = rows.length ? Math.round(gleichPoolCt / rows.length) : 0;
+    r.pauschalCt = tagePart + umsatzPart + schichtenPart + gleichPart;
     verteiltCt += r.pauschalCt;
   });
+  // Le résidu va à la plus grosse part — celle qui supporte déjà le plus, donc
+  // celle chez qui un centime de plus ou de moins ne renverse aucune lecture.
+  const restCt = pauschalGesamtCt - verteiltCt;
+  if (restCt !== 0 && rows.length) {
+    let ziel = null;
+    for (const r of rows) if (r.pauschalCt > 0 && (!ziel || r.pauschalCt > ziel.pauschalCt)) ziel = r;
+    // Personne ne porte de part : le pool ne se répartit sur personne. On ne
+    // l'invente pas sur un chantier au hasard — `pauschal.gesamt` continue de
+    // dire ce qui n'a pas trouvé preneur.
+    if (ziel) { ziel.pauschalCt += restCt; verteiltCt += restCt; }
+  }
   if (!rows.length) verteiltCt = 0;
 
   const fertig = rows.map((r) => {
