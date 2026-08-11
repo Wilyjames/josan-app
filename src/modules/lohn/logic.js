@@ -220,7 +220,22 @@ export function berechneLohnMonat({ einsaetze = [], sd, konfig, ist = {}, monat,
 // ============================================================
 //  5) Mitarbeiter-Verlauf — base d'export Tag/Woche/Monat (Wortlaut §24).
 // ============================================================
-export function maVerlauf({ einsaetze = [], sd, konfig, ist = {}, name, periode = "monat", statusMap = null } = {}) {
+/** 11.08 — LES ABZÜGE, DANS LE MODULE LOHN.
+ *
+ *  Wilfrid : « on doit voir les Abzüge concrètement … qu'on voie le montant
+ *  SANS Abzüge, après le montant AVEC Abzüge », puis : « ça ne doit pas être
+ *  dans le protokol global — ça doit être dans Lohn ».
+ *
+ *  Le Verlauf du Mitarbeiter montrait le Brutto par période, et rien d'autre :
+ *  jamais ce qui est retenu, jamais ce qui est versé. Or c'est l'écran où l'on
+ *  suit quelqu'un mois après mois — l'endroit exact où l'écart doit se voir.
+ *
+ *  `abzuegeJeKey` est FOURNI par l'appelant (les Vorschüsse coupés vivent dans
+ *  le module Anträge, les coupures carburant dans le Kraftstoff) : cette
+ *  fonction reste pure et n'invente rien. Rien de fourni → aucune retenue, et
+ *  `auszahlung` vaut le Brutto. */
+export function maVerlauf({ einsaetze = [], sd, konfig, ist = {}, name, periode = "monat",
+  statusMap = null, abzuegeJeKey = null } = {}) {
   const K = normLohnKonfig(konfig);
   const groups = {};
   for (const e of einsaetze) {
@@ -234,11 +249,21 @@ export function maVerlauf({ einsaetze = [], sd, konfig, ist = {}, name, periode 
     });
     g.n += 1; g.netMin += L.netMin; g.grund += L.grund; g.zuschlagSum += L.zuschlaege.sum; g.brutto += L.brutto;
   }
-  const rows = Object.values(groups).sort((a, b) => String(a.key).localeCompare(String(b.key)));
+  const rows = Object.values(groups)
+    .sort((a, b) => String(a.key).localeCompare(String(b.key)))
+    // Le montant retenu sur CETTE période, et ce qu'il reste à verser.
+    // On arrondit au cent : deux montants d'argent affichés côte à côte ne
+    // doivent pas se contredire d'un millième.
+    .map((g) => {
+      const abz = rund2(abzuegeJeKey ? (+abzuegeJeKey(g.key, name) || 0) : 0);
+      return { ...g, abzuege: abz, auszahlung: rund2(g.brutto - abz) };
+    });
   const summe = rows.reduce((s, g) => ({
     n: s.n + g.n, netMin: s.netMin + g.netMin, grund: s.grund + g.grund,
     zuschlagSum: s.zuschlagSum + g.zuschlagSum, brutto: s.brutto + g.brutto,
-  }), { n: 0, netMin: 0, grund: 0, zuschlagSum: 0, brutto: 0 });
+    abzuege: s.abzuege + g.abzuege, auszahlung: s.auszahlung + g.auszahlung,
+  }), { n: 0, netMin: 0, grund: 0, zuschlagSum: 0, brutto: 0, abzuege: 0, auszahlung: 0 });
+  summe.abzuege = rund2(summe.abzuege); summe.auszahlung = rund2(summe.auszahlung);
   return { name, periode, rows, summe, zielStundenWoche: K.zielStundenWoche };
 }
 
@@ -324,13 +349,20 @@ export function csvDatev(res, sd) {
 /** CSV du Verlaufs d'un Mitarbeiter (Tag/Woche/Monat) — base d'export §24. */
 export function csvVerlauf(verlauf) {
   const esc = (x) => '"' + String(x == null ? "" : x).replace(/"/g, '""') + '"';
-  let out = `Mitarbeiter;Zeitraum;Einsaetze;NettoStunden;Grundlohn;Zuschlaege;Brutto\n`;
+  // 11.08 : le CSV porte les MEMES deux montants que l'ecran — le Brutto et
+  // ce qui reste apres retenues. Un export qui s'arrete au Brutto oblige le
+  // Steuerberater a demander le reste par telephone.
+  let out = "Mitarbeiter;Zeitraum;Einsaetze;NettoStunden;Grundlohn;Zuschlaege;Brutto;Abzuege;Auszahlung\n";
   for (const g of verlauf.rows) {
     out += [esc(verlauf.name), esc(g.titel), g.n, h2(g.netMin), rund2(g.grund).toFixed(2),
-      rund2(g.zuschlagSum).toFixed(2), rund2(g.brutto).toFixed(2)].join(";") + "\n";
+      rund2(g.zuschlagSum).toFixed(2), rund2(g.brutto).toFixed(2),
+      rund2(g.abzuege || 0).toFixed(2),
+      rund2(g.auszahlung != null ? g.auszahlung : g.brutto).toFixed(2)].join(";") + "\n";
   }
   out += [esc(verlauf.name), esc("Summe"), verlauf.summe.n, h2(verlauf.summe.netMin),
     rund2(verlauf.summe.grund).toFixed(2), rund2(verlauf.summe.zuschlagSum).toFixed(2),
-    rund2(verlauf.summe.brutto).toFixed(2)].join(";") + "\n";
+    rund2(verlauf.summe.brutto).toFixed(2),
+    rund2(verlauf.summe.abzuege || 0).toFixed(2),
+    rund2(verlauf.summe.auszahlung != null ? verlauf.summe.auszahlung : verlauf.summe.brutto).toFixed(2)].join(";") + "\n";
   return out;
 }

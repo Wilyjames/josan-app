@@ -9,10 +9,10 @@ import { sGet, sSet, DEMO, seriellesRepository } from "../../lib/storage.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { queryClient } from "../../data/queryClient.js";
 import { clean } from "../../lib/format.js";
-import { antragFehler, puenktlichkeit, abzugFaelligkeit } from "./logic.js";
+import { antragFehler, puenktlichkeit, abzugFaelligkeit, naechsteFaelligkeit } from "./logic.js";
 // §7 — les quatre interdits du Vorschuss, et le chemin autorisé des statuts.
 import { vorschussAbzugFehler, antragUebergangFehler, vorschussRest,
-  tauschKollegeFehler, tauschUmsetzbarFehler } from "./timeline.js";
+  tauschKollegeFehler, tauschUmsetzbarFehler, abzugKappung } from "./timeline.js";
 import { notationRepository } from "../notation/repository.js";
 import { logEreignis } from "../../lib/verlauf.js";
 
@@ -304,7 +304,7 @@ const kv = {
    * contourné en appelant le repository autrement.
    */
   async vorschussAbziehen({ id, abgezogenVon, monat = null, betrag = null,
-    aenderungsGrund = "", bruttoVorher = null, auszahlungNachher = null }) {
+    aenderungsGrund = "", verfuegbar = null }) {
     const S = norm(await sGet(SONSTIGE_KEY, null));
     const a = S.antraege.find((x) => x.id === id);
     if (!a) throw new Error("Antrag nicht gefunden");
@@ -324,47 +324,63 @@ const kv = {
     // Le montant réellement coupé : celui demandé s'il a été justifié, sinon
     // TOUT CE QUI RESTE. Jamais une valeur silencieuse.
     const vorher = vorschussRest(a, schonAbgezogen);
-    const abzugBetrag = betrag == null ? vorher.rest : R2(+betrag || 0);
+    const gewuenscht = betrag == null ? vorher.rest : R2(+betrag || 0);
+    // ------------------------------------------------------------
+    //  11.08 — LE PLAFOND DU MOIS.
+    //
+    //  Mesuré à l'écran : 450,12 € retenus sur un mois qui produit 333,28 €,
+    //  et un versement de −116,84 €. Décision de Wilfrid : « refuse la coupe
+    //  qui dépasse, reporte le reste au mois suivant ».
+    //
+    //  On ne renonce à rien : la dette reste entière, elle s'étale. Et si le
+    //  mois ne porte RIEN, on refuse au lieu d'écrire une coupe de 0 € — un
+    //  « 0 € abgezogen » dans le magasin ferait croire à un remboursement.
+    // ------------------------------------------------------------
+    const kappe = abzugKappung({ rest: gewuenscht, verfuegbar });
+    if (kappe.gekappt && kappe.betrag <= 0)
+      throw new Error(kappe.grund);
+    const abzugBetrag = kappe.betrag;
+    // Le motif de l'écrêtage n'est pas demandé à l'utilisateur : c'est la
+    // règle qui l'impose, donc c'est elle qui l'écrit. Un motif fourni par le
+    // Lohn-Manager reste devant — les deux se lisent.
+    const abzugNotiz = [clean(aenderungsGrund), kappe.grund].filter(Boolean).join(" — ");
     // §7 — UNE COUPE PARTIELLE NE SOLDE PAS L'ENGAGEMENT. Le statut passait
     // à « abgezogen » dès la première tranche : les 200 € encore dus
     // disparaissaient de l'écran, et la règle « jamais deux fois » interdisait
     // ensuite de les reprendre. L'argent restait chez le Mitarbeiter et
     // personne ne le voyait plus.
     const abzuege = [...abzuegeVon(a), { monat: lohnMonat, betrag: abzugBetrag,
-      am: jetztIso, von: abgezogenVon || null, grund: clean(aenderungsGrund) || null }];
+      am: jetztIso, von: abgezogenVon || null, grund: abzugNotiz || null,
+      gekappt: kappe.gekappt || undefined }];
     const nachher = vorschussRest(a, abzuege.map((z) => ({ antragId: a.id, betrag: z.betrag })));
     const neu = { ...a, abzuege, status: nachher.vollstaendig ? "abgezogen" : "genehmigt",
       abgezogenAm: jetztIso,
       abgezogenVon: abgezogenVon || null, abzugMonat: lohnMonat,
-      abzugBetrag, abzugGrund: clean(aenderungsGrund) || null,
-      abzugFaellig: faellig, updatedAt: jetztIso };
+      abzugBetrag, abzugGrund: abzugNotiz || null,
+      // Le reste change d'echeance : il redevient du le 15 du mois SUIVANT.
+      // Sans ce deplacement il resterait « ueberfaellig » pour toujours, et
+      // l ecran reclamerait chaque jour une coupe que le mois ne peut pas
+      // porter.
+      abzugFaellig: (kappe.gekappt && !nachher.vollstaendig)
+        ? naechsteFaelligkeit(lohnMonat) : faellig,
+      updatedAt: jetztIso };
     await sSet(SONSTIGE_KEY, { ...S, antraege: S.antraege.map((x) => x.id === id ? neu : x) });
-    // n°73 — LE VERLAUF PORTE LES DEUX MONTANTS.
+    // n°73 — LES MONTANTS DE PAIE NE SONT PAS DANS CE JOURNAL.
     //
-    // Wilfrid : « on doit voir les Abzüge concrètement dans le Verlauf … le
-    // montant SANS Abzüge, après le montant AVEC Abzüge. Sehr sehr wichtig. »
+    // Wilfrid : « enlève ça du protokol global … ça doit être dans Lohn ».
+    // J'avais écrit ici « Lohn ohne Abzüge X €, mit Abzügen Y € ». C'était le
+    // mauvais endroit : le Protokoll dit QUI a fait QUOI, pas ce que quelqu'un
+    // touche. Les deux montants vivent dans le Mitarbeiter-Verlauf du module
+    // Lohn, où ils se lisent à côté des heures qui les produisent.
     //
-    // Une trace qui dit seulement « 300 € abgezogen » oblige à rouvrir la
-    // paie du mois pour savoir ce que la personne touche vraiment — et ce
-    // mois-là aura peut-être bougé entre-temps. Les deux montants sont donc
-    // FIGÉS ici, au moment du geste, dans la phrase elle-même ET dans la
-    // référence exploitable.
-    //
-    // Ils viennent de l'appelant, seul à connaître la paie. Quand il ne peut
-    // pas la calculer, ils valent `null` et la phrase ne les invente pas :
-    // un chiffre absent vaut mieux qu'un chiffre faux.
-    const geld = (x) => `${(Math.round((+x || 0) * 100) / 100).toFixed(2).replace(".", ",")} €`;
-    const betraege = bruttoVorher == null ? ""
-      : ` — Lohn ohne Abzüge ${geld(bruttoVorher)}, mit Abzügen ${geld(auszahlungNachher)}`;
+    // Ce qui reste ici est ce qui appartient à un journal : l'acte, son
+    // auteur, le mois de paie visé, et le montant COUPÉ — pas le salaire.
     await spure({ aktion: "vorschuss_abgezogen", akteur: abgezogenVon || null,
       vorher: "genehmigt", nachher: "abgezogen",
       grund: `Vom Lohn abgezogen (Gehalt ${neu.abzugMonat}-15)`
-        + (clean(aenderungsGrund) ? ` — ${clean(aenderungsGrund)}` : "")
-        + betraege,
+        + (clean(aenderungsGrund) ? ` — ${clean(aenderungsGrund)}` : ""),
       ref: { antragId: id, typ: "vorschuss", name: a.name,
-        betrag: a.betrag, abgezogen: abzugBetrag,
-        bruttoVorher: bruttoVorher == null ? null : Math.round(bruttoVorher * 100) / 100,
-        auszahlungNachher: auszahlungNachher == null ? null : Math.round(auszahlungNachher * 100) / 100 } });
+        betrag: a.betrag, abgezogen: abzugBetrag } });
     if (neu.mitarbeiterId)
       await melde({ an: "ma:" + neu.mitarbeiterId, typ: "vorschuss_abgezogen", prioritaet: "info",
         id: "vorschuss-abzug:" + neu.id,

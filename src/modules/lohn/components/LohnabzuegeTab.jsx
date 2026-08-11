@@ -128,41 +128,46 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
   const [teilFuer, setTeilFuer] = useState(null);
   const [teilBetrag, setTeilBetrag] = useState("");
   const [teilGrund, setTeilGrund] = useState("");
-  // n°73 — LE VERLAUF DOIT MONTRER LES DEUX MONTANTS.
+  // 11.08 — CE QUE LE MOIS PEUT ENCORE PORTER.
   //
-  // Wilfrid : « on doit voir les Abzüge concrètement dans le Verlauf … qu'on
-  // voie le montant SANS Abzüge, après le montant AVEC Abzüge. Sehr sehr
-  // wichtig. » Une trace qui dit seulement « 300 € abgezogen » oblige à
-  // rouvrir la paie du mois pour savoir ce que la personne touche vraiment —
-  // et six mois plus tard, ce mois-là a peut-être bougé.
+  // Mesuré à l'écran : 450,12 € retenus sur un mois qui produit 333,28 €, et
+  // un versement de −116,84 €. Décision de Wilfrid : « refuse la coupe qui
+  // dépasse, reporte le reste au mois suivant ».
   //
-  // Le Brutto vient de `berechneLohnMonat`, la MÊME fonction que l'écran
-  // Lohn-Monat : deux calculs pour un même chiffre finissent toujours par ne
-  // plus dire pareil.
-  const bruttoVon = useMemo(() => {
+  // Le plafond = le Brutto du mois de paie visé, MOINS ce qui y est déjà
+  // retenu (autres Vorschüsse, coupures carburant). `null` si la paie n'est
+  // pas calculable ici : la règle ne plafonne alors rien — une ignorance
+  // n'est pas une limite.
+  const verfuegbarFuer = useMemo(() => {
     if (!sd || !einsaetze.length) return () => null;
-    const monatKey = (iso) => String(iso || "").slice(0, 7);
     const cache = new Map();
-    return (name, monatIso) => {
-      const m = monatKey(monatIso) || monatKey(new Date().toISOString());
+    return (name, lohnMonat) => {
+      const m = String(lohnMonat || "").slice(0, 7);
+      if (!m) return null;
       if (!cache.has(m)) cache.set(m, berechneLohnMonat({ einsaetze, sd, konfig, ist, monat: m, statusMap }));
-      const r = (cache.get(m).rows || []).find((x) => x.name === name);
-      return r ? r.bruttoGerundet ?? r.brutto : null;
+      const r = ((cache.get(m) || {}).rows || []).find((x) => x.name === name);
+      if (!r) return null;
+      const brutto = r.bruttoGerundet != null ? r.bruttoGerundet : r.brutto;
+      let schon = 0;
+      for (const v of (((vq.data || {}).antraege) || [])) {
+        if (!v || v.typ !== "vorschuss" || v.name !== name) continue;
+        for (const z of (Array.isArray(v.abzuege) ? v.abzuege : []))
+          if (String(z.monat || "").slice(0, 7) === m) schon += (+z.betrag || 0);
+      }
+      for (const l of (az.liste || []))
+        if (l && l.status === "bestaetigt" && (l.maName || "") === name
+          && String(l.monat || "").slice(0, 7) === m) schon += (+l.betrag || 0);
+      return Math.max(0, Math.round((brutto - schon) * 100) / 100);
     };
-  }, [einsaetze, sd, konfig, ist, statusMap]);
+  }, [einsaetze, sd, konfig, ist, statusMap, vq.data, az.liste]);
 
   const abziehen = async (a, extra = {}) => {
     setBusyId(a.id);
     try {
-      const betragJetzt = extra.betrag === "" || extra.betrag == null ? +a.betrag : +extra.betrag;
-      const brutto = bruttoVon(a.name, a.abzugFaellig || a.entschiedenAm || a.createdAt);
       await sonstigeAntraegeRepository.vorschussAbziehen({ id: a.id, abgezogenVon: bearbeiter,
         betrag: extra.betrag === "" || extra.betrag == null ? null : +extra.betrag,
         aenderungsGrund: extra.aenderungsGrund || "",
-        // Les deux montants que le Verlauf doit porter. `null` quand la paie
-        // du mois n'est pas calculable ici — on ne fabrique pas un chiffre.
-        bruttoVorher: brutto,
-        auszahlungNachher: brutto == null ? null : Math.round((brutto - betragJetzt) * 100) / 100 });
+        verfuegbar: verfuegbarFuer(a.name, a.abzugFaellig || a.entschiedenAm || a.createdAt) });
       setTeilFuer(null);
       // Même racine que le domaine : la coupe se voit aussi chez le Mitarbeiter
       // et la Verwaltung, pas seulement dans cet onglet.

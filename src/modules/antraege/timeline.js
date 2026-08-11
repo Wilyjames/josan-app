@@ -216,6 +216,40 @@ export function vorschussRest(antrag, schonAbgezogen = []) {
 }
 
 /**
+ * 11.08 — ON NE COUPE PAS PLUS QUE LE MOIS NE PORTE.
+ *
+ * Mesuré à l'écran : 450,12 € retenus sur un mois qui produit 333,28 €, et un
+ * versement de **−116,84 €**. Arithmétiquement juste, pratiquement impossible.
+ *
+ * Décision de Wilfrid : *« refuse la coupe qui dépasse … reporte le reste au
+ * mois suivant. »* On ne renonce donc à rien — on étale. Le Mitarbeiter doit
+ * toujours la somme entière ; simplement, aucun mois ne le met à découvert.
+ *
+ * `verfuegbar` = ce que CE mois de paie peut encore supporter (son Brutto
+ * moins ce qui y est déjà retenu). `null` = l'appelant ne sait pas : on ne
+ * plafonne alors rien, car *une ignorance n'est pas une limite* — bloquer sur
+ * un chiffre qu'on n'a pas empêcherait de couper là où c'était possible.
+ *
+ * @returns {{betrag:number, uebertrag:number, gekappt:boolean, grund:string|null}}
+ */
+export function abzugKappung({ rest = 0, verfuegbar = null } = {}) {
+  const soll = R2(Math.max(0, +rest || 0));
+  if (verfuegbar == null || !Number.isFinite(+verfuegbar))
+    return { betrag: soll, uebertrag: 0, gekappt: false, grund: null };
+  const platz = R2(Math.max(0, +verfuegbar));
+  if (platz >= soll) return { betrag: soll, uebertrag: 0, gekappt: false, grund: null };
+  const betrag = platz;
+  const uebertrag = R2(soll - platz);
+  return { betrag, uebertrag, gekappt: true,
+    grund: platz <= 0
+      // Rien à prendre ce mois-ci : la coupe est refusée en entier, la dette
+      // reste due. Un « 0 € abgezogen » écrit dans le magasin ferait croire à
+      // un remboursement qui n'a pas eu lieu.
+      ? `Lohn dieses Monats reicht nicht — ${uebertrag} € auf den nächsten Monat verschoben`
+      : `Nur ${betrag} € möglich — ${uebertrag} € auf den nächsten Monat verschoben` };
+}
+
+/**
  * §7 — les Anträge qui DORMENT. « Eingereicht » depuis dix jours n'est
  * pas un statut, c'est un oubli. Le décideur doit le voir sans le
  * chercher.

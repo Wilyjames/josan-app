@@ -386,9 +386,58 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche }) {
   const [periode, setPeriode] = useState("monat");
   const [anker, setAnker] = useState(() => new Date());
 
+  // 11.08 — LES ABZÜGE DE CETTE PERSONNE, PÉRIODE PAR PÉRIODE.
+  //
+  // Wilfrid : « ça doit être dans Lohn », et « qu'on voie le montant SANS
+  // Abzüge, après le montant AVEC Abzüge ». Les deux sources sont celles qui
+  // les DÉTIENNENT — les Vorschüsse coupés (module Anträge) et les coupures
+  // carburant confirmées (module Kraftstoff) — et non un compteur recopié
+  // ici : deux calculs pour un même chiffre finissent toujours par diverger.
+  //
+  // Chaque coupe porte son mois de paie (`monat` / `abzugMonat`). On ne la
+  // rattache donc qu'aux périodes qui contiennent ce mois : sur un Verlauf
+  // par jour ou par semaine, une retenue mensuelle n'a pas de place — elle
+  // s'affichera au mois et à l'année, jamais éclatée au hasard.
+  const vq = useQuery({ queryKey: ["sonstige_antraege", "verlauf"],
+    queryFn: () => sonstigeAntraegeRepository.uebersicht() });
+  const kfz = useLohnabzuege({ monat: null, bearbeiter: null });
+  const abzuegeJeKey = useMemo(() => {
+    const proMonat = new Map();
+    const zu = (monat, betrag) => {
+      const m = String(monat || "").slice(0, 7);
+      if (!m || !(+betrag)) return;
+      proMonat.set(m, (proMonat.get(m) || 0) + (+betrag || 0));
+    };
+    for (const a of ((vq.data || {}).antraege) || []) {
+      if (!a || a.typ !== "vorschuss" || a.name !== name) continue;
+      const liste = Array.isArray(a.abzuege) && a.abzuege.length
+        ? a.abzuege
+        : (a.status === "abgezogen"
+          ? [{ monat: a.abzugMonat, betrag: a.abzugBetrag != null ? a.abzugBetrag : a.betrag }] : []);
+      for (const z of liste) zu(z.monat, z.betrag);
+    }
+    for (const l of (kfz.liste || [])) {
+      if (!l || l.status !== "bestaetigt") continue;
+      if ((l.maName || "") !== name) continue;
+      zu(l.monat, l.betrag);
+    }
+    // `key` est la clé de période : "2026-08" au mois, "2026" à l'année,
+    // "2026-08-11" au jour, "2026-W33" à la semaine.
+    return (key) => {
+      const k = String(key || "");
+      if (/^\d{4}-\d{2}$/.test(k)) return proMonat.get(k) || 0;
+      if (/^\d{4}$/.test(k)) {
+        let s = 0;
+        for (const [m, b] of proMonat) if (m.startsWith(k + "-")) s += b;
+        return s;
+      }
+      return 0; // jour / semaine : une retenue mensuelle ne s'y découpe pas
+    };
+  }, [vq.data, kfz.liste, name]);
+
   const verlauf = useMemo(
-    () => maVerlauf({ einsaetze, sd, konfig, ist, name, periode, statusMap }),
-    [einsaetze, sd, konfig, ist, name, periode, statusMap]
+    () => maVerlauf({ einsaetze, sd, konfig, ist, name, periode, statusMap, abzuegeJeKey }),
+    [einsaetze, sd, konfig, ist, name, periode, statusMap, abzuegeJeKey]
   );
   const detail = useMemo(
     () => maMonatDetail({ einsaetze, sd, konfig, ist, name, monat: monthKey(anker), statusMap }),
@@ -456,6 +505,11 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche }) {
                   <th>{tt("Zeitraum")}</th><th className="r">{tt("Einsätze")}</th>
                   <th className="r">{tt("Netto h")}</th><th className="r">{tt("Grundlohn")}</th>
                   <th className="r">{tt("Zuschläge")}</th><th className="r">{tt("Brutto €")}</th>
+                  {/* 11.08 (Wilfrid) : « on doit voir le montant SANS Abzüge,
+                      après le montant AVEC Abzüge » — et « ça doit être dans
+                      Lohn », pas au Protokoll global. Ici, à côté des heures
+                      qui produisent le Brutto. */}
+                  <th className="r">{tt("Abzüge")}</th><th className="r">{tt("Auszahlung €")}</th>
                   {periode === "woche" && <th className="r">{tt("Ziel")}</th>}
                 </tr></thead>
                 <tbody>
@@ -467,6 +521,14 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche }) {
                       <td className="r tnum">{eur(g.grund)}</td>
                       <td className="r tnum">{g.zuschlagSum ? eur(g.zuschlagSum) : "–"}</td>
                       <td className="r tnum b">{eur(g.brutto)}</td>
+                      <td className="r tnum">{g.abzuege ? "−" + eur(g.abzuege) : "–"}</td>
+                      {/* Un versement NÉGATIF est arithmétiquement juste et
+                          pratiquement impossible : on a retenu plus que le
+                          mois ne produit. Il ne se présente donc pas comme un
+                          nombre ordinaire — le reste à devoir se voit. */}
+                      <td className={"r tnum b" + (g.auszahlung < 0 ? " red" : "")}
+                        title={g.auszahlung < 0 ? tt("Die Abzüge übersteigen den Lohn dieses Monats") : ""}>
+                        {eur(g.auszahlung)}</td>
                       {periode === "woche" && (
                         <td className={"r tnum " + (g.netMin >= zielMin ? "st-gruen" : "muted")}>
                           {g.netMin >= zielMin ? "+" : ""}{fmtH(Math.abs(g.netMin - zielMin))}
@@ -481,6 +543,9 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche }) {
                     <td className="r"><b>{eur(verlauf.summe.grund)}</b></td>
                     <td className="r"><b>{verlauf.summe.zuschlagSum ? eur(verlauf.summe.zuschlagSum) : "–"}</b></td>
                     <td className="r"><b>{eur(verlauf.summe.brutto)}</b></td>
+                    <td className="r"><b>{verlauf.summe.abzuege ? "−" + eur(verlauf.summe.abzuege) : "–"}</b></td>
+                    <td className={"r" + (verlauf.summe.auszahlung < 0 ? " red" : "")}>
+                      <b>{eur(verlauf.summe.auszahlung)}</b></td>
                     {periode === "woche" && <td />}
                   </tr>
                 </tbody>
@@ -858,12 +923,11 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, toast, drol
       {seg === "verlauf" && <VerlaufTab {...gemein} />}
       {seg === "nachweis" && <NachweisTab einsaetze={einsaetze} sd={sd} toast={toast} suche={suche} />}
       {seg === "buero" && <BueroTab {...gemein} />}
-      {/* n°73 — Wilfrid : « on doit voir les Abzüge concrètement dans le
-          Verlauf … le montant sans Abzüge, après le montant avec Abzüge ».
-          Pour écrire ces deux montants, celui qui COUPE doit connaître la
-          paie du mois. Elle vivait uniquement dans MonatTab ; on la lui
-          donne, calculée par la MÊME fonction — deux calculs pour un même
-          chiffre finissent toujours par ne plus dire pareil. */}
+      {/* 11.08 — « refuse la coupe qui dépasse, reporte le reste au mois
+          suivant ». Pour connaître le plafond, celui qui coupe doit connaître
+          la paie du mois : il reçoit les mêmes entrées que Lohn-Monat et
+          appelle la MÊME fonction — deux calculs pour un même chiffre
+          finissent toujours par ne plus dire pareil. */}
       {seg === "abzuege" && <LohnabzuegeTab bearbeiter={tt("Lohnbuchhaltung")} toast={toast} suche={suche}
         einsaetze={einsaetze} sd={sd} konfig={kfg} ist={ist} statusMap={statusMap} />}
       {seg === "klaerung" && <KlaerungTab einsaetze={einsaetze} sd={sd} toast={toast} suche={suche} drole={drole} />}

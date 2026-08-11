@@ -75,6 +75,22 @@ export function abzugFaelligkeit(datumIso) {
   return `${jahr}-${String(monat).padStart(2, "0")}-15`;
 }
 
+/** 11.08 — LE 15 DU MOIS SUIVANT.
+ *
+ *  Quand une coupe est écrêtée (le mois ne porte pas tout), le reste ne
+ *  disparaît pas : il redevient dû à la prochaine paie. Sans ce déplacement,
+ *  l'échéance resterait celle du mois passé et l'écran réclamerait chaque
+ *  jour, en rouge, une coupe que le mois ne peut pas porter.
+ *
+ *  @param {string} monat "AAAA-MM" — le mois de paie qu'on vient de servir */
+export function naechsteFaelligkeit(monat) {
+  const m = String(monat || "").match(/^(\d{4})-(\d{2})$/);
+  if (!m) return null;
+  let jahr = +m[1], mon = +m[2] + 1;
+  if (mon > 12) { mon = 1; jahr++; }
+  return `${jahr}-${String(mon).padStart(2, "0")}-15`;
+}
+
 /** L'état de la coupe d'un Vorschuss : à couper, en retard, déjà coupé. */
 export function abzugStand(antrag, heute = new Date()) {
   if (!antrag || antrag.typ !== "vorschuss") return null;
