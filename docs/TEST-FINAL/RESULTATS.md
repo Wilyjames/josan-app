@@ -4671,3 +4671,91 @@ Les trois Startpunkt sont le seul changement qui n'était pas strictement
 nécessaire au test : sans eux l'analyse ne produit aucun Vorschlag, donc
 `fahrgemeinschaft_abgelehnt` n'était pas déclenchable. À conserver ou à retirer
 selon ce que Wilfrid veut pour la suite.
+
+---
+
+# DÉFAUT n°57 — LE RÉSEAU SE FAISAIT PASSER POUR UN COMPTE
+
+Corrigé, testé, déployé le 11.08.2026. Bundle `index-B4SuW0fe.js`.
+
+## Le fait
+
+`src/AuthGate.jsx`, chargement du profil :
+
+```js
+if (error || !data) { setProfile(null); return; }
+```
+
+Une seule ligne, **deux faits opposés** :
+
+| Ce qui s'est passé | Ce que l'app en disait |
+|---|---|
+| La requête RÉUSSIT, aucune ligne → le compte n'a effectivement pas de rôle | « Konto noch nicht freigeschaltet — wende dich an die Disposition » ✔ juste |
+| La requête ÉCHOUE (réseau, base injoignable, délai) → **on ne sait rien** | le même message ✘ **faux** |
+
+Mesuré en production : réseau coupé pendant le chargement, l'app a affirmé que
+le compte n'était pas activé. Le compte était intact — un rechargement, réseau
+revenu, a rendu la session complète. **Le Mitarbeiter appelle la Disposition,
+qui ne trouve rien : il n'y a rien à trouver.**
+
+Même famille que le n°55 : *le message est affirmatif, et il est faux.* Et même
+famille que le n°53/56 sur un autre plan — **un contrôle qui ne distingue pas
+deux cas n'en traite aucun correctement.**
+
+Second trou trouvé au passage : le `.then()` n'avait **pas de `.catch()`**. Un
+rejet de promesse (fetch coupé net, qui jette au lieu de renvoyer `{error}`)
+laissait l'écran figé sur « Profil wird geladen … » **indéfiniment**.
+
+## Le correctif
+
+La règle sort dans `src/lib/profil-laden.js`, **sans aucun import** — pour
+qu'un test la lise sans monter Supabase ni un DOM :
+
+```js
+export function profilLadeErgebnis({ error = null, data = null } = {}) {
+  if (error) return { zustand: "fehler",      profil: null };
+  if (!data)  return { zustand: "kein_profil", profil: null };
+  return      { zustand: "ok", profil: data };
+}
+```
+
+**Trois faits, trois issues.** L'échec prime même si `data` est présent : un
+client qui renvoie `error` ET `data` ne doit pas faire entrer dans l'app.
+
+Nouvel écran quand la lecture échoue — 📡 « Keine Verbindung zum Server ·
+**Dein Konto ist in Ordnung** — nur die Verbindung fehlt », avec **« Erneut
+versuchen »** (qui relance l'effet via `versuch`) à côté de « Abmelden ».
+Il ne renvoie plus vers la Disposition : un test le vérifie littéralement.
+
+`.catch()` ajouté : un rejet sort désormais de l'état « en cours ».
+
+## Le banc — 8 mesures
+
+`src/__tests__/authgate.profil-laden.test.js`. Dont deux qui lisent le fichier :
+l'écran réseau ne doit contenir **ni** « Disposition », **et** doit contenir
+« Erneut versuchen » et « Konto ist in Ordnung » ; et l'effet doit avoir son
+`.catch()`. **5480/5480** verts (5472 + 8).
+
+## Ce qui est prouvé en production — et ce qui ne l'est pas
+
+**Prouvé.** Bundle `index-B4SuW0fe.js` servi. Dans la chaîne de hooks VIVANTE de
+l'AuthGate déployé : `session, profile, ladeFehler=null, versuch=0, mode…` —
+mes deux nouveaux états existent dans l'app qui tourne. J'ai poussé `versuch`
+de 0 à 1 : l'effet s'est relancé, la nouvelle dépendance est donc câblée. Le
+nouvel écran est présent dans le bundle servi, structure complète (📡, les
+trois textes, les deux boutons).
+
+**NON prouvé : l'écran lui-même, affiché.** `supabase-js` **capture `fetch` à la
+construction du client** : un blocage posé après le démarrage n'atteint jamais
+ses requêtes, et je n'ai pas de moyen d'injecter avant le boot depuis ce
+harnais. Je n'ai donc pas pu faire échouer la requête `profiles` initiale en
+production.
+
+> Je le note tel quel. La règle est couverte par le banc, le câblage est mesuré
+> dans l'app vivante, mais **l'écran n'a pas été vu**. Écrire « vérifié à
+> l'écran » ici serait faux — et c'est exactement ce que cette campagne
+> combat. À reprendre avec un moyen de couper le réseau avant le boot.
+
+**Piège confirmé au passage :** le minificateur a bien transformé les
+guillemets en accents graves dans le bundle (`_(`Keine Verbindung zum Server`)`).
+Chercher une chaîne RÉELLE fonctionne ; en inventer une aurait menti.

@@ -2307,6 +2307,11 @@ Object.assign(I18N.fr,{
   "Lädt …":"Chargement …","Profil wird geladen …":"Chargement du profil …",
   "Konto noch nicht freigeschaltet":"Compte pas encore activé",
   "Dieses Konto ist noch keiner Rolle zugeordnet. Bitte wende dich an die Disposition.":"Ce compte n'est rattaché à aucun rôle. Adressez-vous à l'exploitation.",
+  // Test final 11.08 : une panne de reseau ne doit jamais s'annoncer comme un
+  // probleme de compte — sinon on fait appeler l'exploitation pour rien.
+  "Keine Verbindung zum Server":"Pas de connexion au serveur",
+  "Dein Konto ist in Ordnung — nur die Verbindung fehlt. Bitte Internet prüfen und erneut versuchen.":"Ton compte est en ordre — seule la connexion manque. Vérifie Internet et réessaie.",
+  "Erneut versuchen":"Réessayer",
 
   // statuts : même mot en capitale et en bas de casse, sans quoi un écran dit
   // « Réalisé » et le suivant « effectué » pour exactement le même état

@@ -5,6 +5,9 @@ import { supabase } from "./supabase.js";
 import App from "./legacy/App.jsx";
 import { LOGO_GOLD } from "./lib/logo.js";
 import { tt, LANGS, setActiveLang } from "./i18n.js";
+// n°57 — la règle « échec ≠ absence de rôle » vit dans son module, sans import,
+// pour qu'un test la lise sans monter Supabase ni un DOM.
+import { profilLadeErgebnis } from "./lib/profil-laden.js";
 
 // La langue de l'application est rangée dans l'état applicatif, qui n'existe
 // pas encore avant la connexion : cet écran garde donc la sienne à part.
@@ -75,6 +78,8 @@ const CSS = `
 export default function AuthGate() {
   const [session, setSession] = useState(undefined);
   const [profile, setProfile] = useState(undefined);   // undefined = en cours, null = aucun, objet = trouvé
+  const [ladeFehler, setLadeFehler] = useState(null);  // la LECTURE a échoué — on ne sait rien du compte
+  const [versuch, setVersuch] = useState(0);           // « Erneut versuchen » relance l'effet
   const [mode, setMode] = useState("mitarbeiter");       // onglet choisi Disposition / Mitarbeiter (purement cosmétique — les droits viennent du COMPTE)
   const [recovery, setRecovery] = useState(() => {
     const hash = window.location.hash || "";
@@ -104,10 +109,16 @@ export default function AuthGate() {
   useEffect(() => {
     if (!session) return;
     let cancel = false;
+    setLadeFehler(null);
     supabase.from("profiles").select("role,drole,mitarbeiter_id,email,aktiv").eq("id", session.user.id).maybeSingle()
       .then(async ({ data, error }) => {
         if (cancel) return;
-        if (error || !data) { setProfile(null); return; }
+        const erg = profilLadeErgebnis({ error, data });
+        if (erg.zustand !== "ok") {
+          if (erg.zustand === "fehler") setLadeFehler((error && error.message) || "Netzwerk");
+          setProfile(null);
+          return;
+        }
         // Multi-profils (18.07) : la colonne `droles` peut ne pas exister sur une
         // base plus ancienne → lecture SÉPARÉE best-effort, ignorée en cas d'erreur.
         let droles = null;
@@ -116,9 +127,16 @@ export default function AuthGate() {
           if (!r.error && r.data && Array.isArray(r.data.droles) && r.data.droles.length) droles = r.data.droles;
         } catch { /* colonne absente : profil mono-rôle */ }
         if (!cancel) setProfile(droles ? { ...data, droles } : data);
+      })
+      // Un rejet (fetch coupé) ne renvoie PAS `{error}` : il jette. Sans ce
+      // catch l'écran restait bloqué sur « Profil wird geladen … » pour toujours.
+      .catch((e) => {
+        if (cancel) return;
+        setLadeFehler((e && e.message) || "Netzwerk");
+        setProfile(null);
       });
     return () => { cancel = true; };
-  }, [session]);
+  }, [session, versuch]);
 
   const login = async (e) => {
     e.preventDefault();
@@ -194,6 +212,19 @@ export default function AuthGate() {
   // 3) Connecté → router selon le RÔLE DU COMPTE (profiles), jamais selon le bouton choisi
   if (session) {
     if (profile === undefined) return loadingScreen(tt("Profil wird geladen …"));
+    // La LECTURE a échoué : on ne sait rien du compte. Ne jamais accuser le
+    // compte ni envoyer la personne appeler la Disposition pour rien.
+    if (ladeFehler) return (
+      <div style={{ minHeight: "100vh", background: "#0A1523", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 16, padding: 24, textAlign: "center", color: "#D8DFE9", fontFamily: "var(--jf)" }}>
+        <div style={{ fontSize: 44 }}>📡</div>
+        <div style={{ fontWeight: 800, fontSize: "var(--fs-2xl)" }}>{tt("Keine Verbindung zum Server")}</div>
+        <div style={{ color: "#8A97A6", maxWidth: 360, fontSize: "var(--fs-lg)", lineHeight: 1.5 }}>{tt("Dein Konto ist in Ordnung — nur die Verbindung fehlt. Bitte Internet prüfen und erneut versuchen.")}</div>
+        <div style={{ display: "flex", gap: 10, marginTop: 8, flexWrap: "wrap", justifyContent: "center" }}>
+          <button onClick={() => { setProfile(undefined); setLadeFehler(null); setVersuch((n) => n + 1); }} style={{ padding: "11px 22px", border: "1px solid rgba(212,188,133,.5)", borderRadius: 12, background: "linear-gradient(135deg,#D4BC85,#B99A56)", color: "#12253D", fontWeight: 800, cursor: "pointer", fontFamily: "inherit" }}>{tt("Erneut versuchen")}</button>
+          <button onClick={signOut} style={{ padding: "11px 22px", border: "1px solid rgba(255,255,255,.2)", borderRadius: 12, background: "rgba(255,255,255,.08)", color: "#fff", fontWeight: 800, cursor: "pointer", fontFamily: "inherit" }}>{tt("Abmelden")}</button>
+        </div>
+      </div>
+    );
     if (!profile || profile.aktiv === false) return (
       <div style={{ minHeight: "100vh", background: "#0A1523", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 16, padding: 24, textAlign: "center", color: "#D8DFE9", fontFamily: "var(--jf)" }}>
         <div style={{ fontSize: 44 }}>🔒</div>
