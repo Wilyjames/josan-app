@@ -211,6 +211,19 @@ describe("Szenario 13B — entre Mitarbeiter : l'échange de Schicht", () => {
     expect(st.get(E.find((x) => x.name === ANNA.name && x.tag === 0).id).st,
       "③ Anna reste confirmée tant que rien n'est décidé").toBe("bestaetigt");
 
+    // ③ bis — DÉCISION DU 11.08 : BERND ACCEPTE D'ABORD.
+    //
+    // Wilfrid : « il doit accepter d'abord ». Jusqu'à ce jour, le bureau
+    // accordait sans que Bernd — celui qui allait prendre la Schicht — ait
+    // été consulté ni même prévenu. Le scénario le disait pourtant lui-même
+    // (« un échange se valide, il ne se décide pas entre eux ») ; ce qui
+    // manquait, c'est qu'on le lui demande.
+    expect(tausch.status, "il attend chez Bernd").toBe("kollege");
+    const nBernd = await glockeMa(BERND.id);
+    expect(nBernd.some((x) => /Tausch/i.test(txt(x))), "③bis Bernd est prévenu").toBe(true);
+    await sonstigeAntraegeRepository.tauschKollegeAntwort({
+      id: tausch.id, mitarbeiterId: BERND.id, antwort: "ja" });
+
     // ④ le bureau accepte → Anna l'apprend AVEC la décision
     _resetDemo();
     await sonstigeAntraegeRepository.antragBearbeiten({

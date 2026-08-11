@@ -1203,6 +1203,18 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .side-grp.gopen .grp-caret{transform:rotate(-90deg)}
 .side-grp-items{max-height:0;overflow:hidden;transition:max-height .32s ease}
 .side-grp.gopen .side-grp-items{max-height:720px}
+/* 11.08 (Wilfrid) : « à Mitarbeiter-Ansicht on ne voit pas tous les
+   Mitarbeiter ». La liste les contenait TOUS (data.stammdaten.mitarbeiter,
+   71 personnes) — c'est ce bloc qui les coupait : 720 px à ~38 px la ligne,
+   soit 19 visibles, et overflow:hidden rendait les 52 autres inatteignables.
+   Pas hors écran : IMPOSSIBLES à atteindre, sans même un défilement.
+   Les autres groupes de nav y échappaient déjà (:not(.mvs-grp) plus bas) —
+   celui-ci était le seul tronqué, et c'est le seul dont la longueur dépend
+   des données. On lui donne son propre défilement.
+   NB : pas de backtick dans ce fichier — la CSS vit dans un template
+   literal, un accent grave y terminerait la chaîne. Appris à l'écran. */
+.side-grp.gopen.mvs-grp .side-grp-items{max-height:min(52vh,720px);overflow-y:auto;
+  overscroll-behavior:contain}
 /* Desktop premium : sections toujours ouvertes + intitulés dorés discrets (Mitarbeiter-Ansicht reste accordéon) */
 .side-grp:not(.mvs-grp){border-bottom:none;margin-bottom:1px}
 .side-grp:not(.mvs-grp) .side-grp-h{cursor:default;color:${C.prim};opacity:.62;font-size:var(--fs-3xs);letter-spacing:1.4px;padding:15px 14px 5px}

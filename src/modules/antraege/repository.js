@@ -11,7 +11,8 @@ import { queryClient } from "../../data/queryClient.js";
 import { clean } from "../../lib/format.js";
 import { antragFehler, puenktlichkeit, abzugFaelligkeit } from "./logic.js";
 // §7 — les quatre interdits du Vorschuss, et le chemin autorisé des statuts.
-import { vorschussAbzugFehler, antragUebergangFehler, vorschussRest } from "./timeline.js";
+import { vorschussAbzugFehler, antragUebergangFehler, vorschussRest,
+  tauschKollegeFehler, tauschUmsetzbarFehler } from "./timeline.js";
 import { notationRepository } from "../notation/repository.js";
 import { logEreignis } from "../../lib/verlauf.js";
 
@@ -78,7 +79,13 @@ const kv = {
       name: clean(a.name) || null, typ: a.typ,
       betrag: a.typ === "vorschuss" ? +a.betrag : null,
       schichtRef: a.schichtRef || null, zielMitarbeiterId: a.zielMitarbeiterId || null,
-      grund: clean(a.grund) || null, status: "beantragt",
+      grund: clean(a.grund) || null,
+      // 11.08 — un Tausch qui NOMME un collègue commence chez LUI, pas à la
+      // Disposition : on n'échange pas la Schicht de quelqu'un sans son
+      // accord. Un « — egal — » ne vise personne et part directement en
+      // décision, comme avant.
+      status: (a.typ === "tausch" && a.zielMitarbeiterId) ? "kollege" : "beantragt",
+      kollegeAntwort: null, kollegeAm: null, kollegeGrund: null,
       dateiId: a.dateiId || null, fname: a.fname || null,
       bearbeitetVon: null, bearbeitungNotiz: null,
       createdAt: jetzt(), updatedAt: jetzt(),
@@ -102,6 +109,64 @@ const kv = {
     // n°114 : le Vorschuss retombe AUSSI chez le Lohn — il doit le considérer.
     if (neu.typ === "vorschuss")
       await melde({ ...meldung, an: "dispo:lohn", id: "antrag:" + neu.id + ":lohn" });
+    // 11.08 — LE COLLÈGUE NOMMÉ N'APPRENAIT RIEN. `zielMitarbeiterId` était
+    // stocké et affiché à la Disposition, mais celui qu'on voulait faire
+    // travailler à sa place ne recevait aucune notification. Il doit répondre
+    // AVANT l'Einsatzleitung : c'est lui qui prendra la Schicht.
+    if (neu.typ === "tausch" && neu.zielMitarbeiterId)
+      await melde({ an: "ma:" + neu.zielMitarbeiterId, typ: "tausch_anfrage",
+        prioritaet: "wichtig", id: "tausch-anfrage:" + neu.id,
+        titel: "Schichttausch — deine Zusage fehlt",
+        text: `${neu.name || "Ein Kollege"} möchte mit dir tauschen`
+          + (neu.schichtRef && neu.schichtRef.label ? ` · ${neu.schichtRef.label}` : "")
+          + (neu.grund ? ` · ${neu.grund}` : ""),
+        ziel: { tab: "antr" } });
+    return neu;
+  },
+
+  /** 11.08 — LA RÉPONSE DU COLLÈGUE, AVANT TOUTE DÉCISION.
+   *
+   *  Wilfrid a tranché : « il doit accepter d'abord ». Ce n'est pas une
+   *  politesse — c'est SA Schicht qui change. Un refus ferme l'Antrag avec
+   *  son motif (décision du 09.08 : un refus exige son motif) ; un accord le
+   *  remet à l'Einsatzleitung, qui reste seule à décider.
+   *
+   *  La garde vit ici et pas dans l'écran : seul le collègue NOMMÉ répond. */
+  async tauschKollegeAntwort({ id, mitarbeiterId, antwort, grund = null }) {
+    const S = norm(await sGet(SONSTIGE_KEY, null));
+    const a = S.antraege.find((x) => x.id === id);
+    if (!a) throw new Error("Antrag nicht gefunden");
+    if (a.typ !== "tausch") throw new Error("Nur ein Schichttausch braucht die Zusage eines Kollegen");
+    if (!a.zielMitarbeiterId) throw new Error("Dieser Tausch nennt keinen Kollegen");
+    if (a.zielMitarbeiterId !== mitarbeiterId)
+      throw new Error("Nur der angefragte Kollege kann zusagen oder ablehnen");
+    if (a.status !== "kollege") throw new Error("Diese Anfrage wartet nicht mehr auf dich");
+    if (!["ja", "nein"].includes(antwort)) throw new Error("Unbekannte Antwort");
+    if (antwort === "nein" && !clean(grund))
+      throw new Error("Eine Absage braucht einen Grund — sonst weiss niemand, was zu suchen ist");
+    const jetztIso = jetzt();
+    const neu = { ...a, kollegeAntwort: antwort, kollegeAm: jetztIso,
+      kollegeGrund: clean(grund) || null, updatedAt: jetztIso,
+      status: antwort === "ja" ? "beantragt" : "abgelehnt" };
+    await sSet(SONSTIGE_KEY, { ...S, antraege: S.antraege.map((x) => x.id === id ? neu : x) });
+    await spure({ aktion: "tausch_kollege_" + antwort, akteur: mitarbeiterId,
+      rolle: "mitarbeiter", vorher: a.status, nachher: neu.status, grund: neu.kollegeGrund,
+      ref: { antragId: id, typ: "tausch", name: a.name } });
+    // Le demandeur apprend la réponse — sans elle il attend sans savoir quoi.
+    if (neu.mitarbeiterId)
+      await melde({ an: "ma:" + neu.mitarbeiterId, typ: "tausch_kollege",
+        prioritaet: antwort === "nein" ? "wichtig" : "info",
+        id: "tausch-kollege:" + neu.id,
+        titel: antwort === "ja" ? "Dein Kollege sagt zu" : "Dein Kollege sagt ab",
+        text: neu.kollegeGrund ? `Begründung: ${neu.kollegeGrund}` : "",
+        ziel: { tab: "antr" } });
+    // Et l'Einsatzleitung : c'est maintenant à elle de trancher.
+    if (antwort === "ja")
+      await melde({ an: "dispo:einsatzleiter", typ: "tausch_entscheiden", prioritaet: "wichtig",
+        id: "tausch-entscheiden:" + neu.id,
+        titel: "Schichttausch — beide sind einverstanden",
+        text: `${neu.name || "Mitarbeiter"} ↔ Kollege${neu.grund ? ` · ${neu.grund}` : ""}`,
+        ziel: { view: "antr" } });
     return neu;
   },
 
@@ -115,6 +180,10 @@ const kv = {
     // question écrite — sinon le demandeur reçoit une attente sans objet.
     const wegFehler = antragUebergangFehler(a.status, status, { darfEntscheiden });
     if (wegFehler) throw new Error(wegFehler);
+    // 11.08 — on n'accorde pas un échange que le collègue n'a pas accepté.
+    // Le bouton peut se cacher, le magasin doit refuser (leçon de S050).
+    const kollegeFehler = tauschKollegeFehler(a, status);
+    if (kollegeFehler) throw new Error(kollegeFehler);
     if (status === "rueckfrage" && !clean(notiz))
       throw new Error("Eine Rückfrage braucht eine Frage — bitte die Notiz ausfüllen");
     const jetztIso = jetzt();
@@ -150,6 +219,27 @@ const kv = {
         titel: "Rückfrage zu deinem Antrag",
         text: neu.bearbeitungNotiz || "Bitte melde dich — es fehlt eine Angabe.",
         ziel: { tab: "antr" } });
+    // 11.08 — L'ACCORD NE MENAIT NULLE PART.
+    //
+    // Le Vorschuss accordé sonnait chez le Lohn avec « vom Lohn abziehen » et
+    // le lien vers l'écran (dix lignes plus bas). Le Tausch accordé, lui, ne
+    // sonnait NULLE PART : le plan devait être corrigé de mémoire. C'est la
+    // troisième forme de défaut du journal — la règle est juste, mais rien ne
+    // l'appelle quand le fait arrive.
+    //
+    // Désormais l'accord produit un VORSCHLAG : la cloche de l'Einsatzleitung
+    // ouvre la case exacte du Wochenplan, où un clic écrit l'échange. Rien ne
+    // bouge dans son dos ; c'est SON geste qui change le plan.
+    if (neu.typ === "tausch" && status === "genehmigt") {
+      const r = neu.schichtRef || {};
+      await melde({ an: "dispo:einsatzleiter", typ: "tausch_umsetzen", prioritaet: "wichtig",
+        id: "tausch-umsetzen:" + neu.id,
+        titel: "Schichttausch genehmigt — jetzt im Plan eintragen",
+        text: `${neu.name || "Mitarbeiter"}${r.label ? ` · ${r.label}` : ""}`,
+        ziel: r.weekTag
+          ? { view: "plan", weekTag: r.weekTag, bi: r.block, tag: r.tag }
+          : { view: "antr" } });
+    }
     // n°114 : un Vorschuss GENEHMIGT re-sonne chez le Lohn — à déduire.
     if (neu.typ === "vorschuss" && status === "genehmigt")
       await melde({ an: "dispo:lohn", typ: "vorschuss_genehmigt", prioritaet: "wichtig",
@@ -158,6 +248,45 @@ const kv = {
         text: `${neu.name || "Mitarbeiter"}${neu.betrag != null ? ` — ${neu.betrag} €` : ""}`
           + (neu.abzugFaellig ? ` · fällig ${neu.abzugFaellig}` : ""),
         ziel: { view: "lohnauto" } });
+    return neu;
+  },
+
+  /** 11.08 — LE VORSCHLAG DEVIENT UN ÉCHANGE RÉEL.
+   *
+   *  Wilfrid a tranché : « Vorschlag puis confirmation ». L'accord ne touche
+   *  pas le plan ; c'est CE geste-ci qui l'écrit, et il est tracé.
+   *
+   *  `anwenden` est fourni par l'appelant — lui seul tient la semaine et son
+   *  écriture. On l'exécute AVANT de changer le statut : si le plan refuse,
+   *  l'Antrag reste « genehmigt » et le Vorschlag reste à faire. L'inverse
+   *  aurait produit un Antrag marqué « fait » sur un plan inchangé —
+   *  exactement le genre de mensonge que le test final traque.
+   */
+  async tauschUmsetzen({ id, umgesetztVon, anwenden = null }) {
+    const S = norm(await sGet(SONSTIGE_KEY, null));
+    const a = S.antraege.find((x) => x.id === id);
+    if (!a) throw new Error("Antrag nicht gefunden");
+    const fehler = tauschUmsetzbarFehler(a);
+    if (fehler) throw new Error(fehler);
+    if (anwenden) await anwenden(a);
+    const jetztIso = jetzt();
+    const neu = { ...a, status: "umgesetzt", umgesetztVon: umgesetztVon || null,
+      umgesetztAm: jetztIso, updatedAt: jetztIso };
+    await sSet(SONSTIGE_KEY, { ...S, antraege: S.antraege.map((x) => x.id === id ? neu : x) });
+    await spure({ aktion: "tausch_umgesetzt", akteur: umgesetztVon || null,
+      vorher: "genehmigt", nachher: "umgesetzt",
+      ref: { antragId: id, typ: "tausch", name: a.name } });
+    // Les DEUX concernés l'apprennent : leur semaine vient de changer.
+    for (const maId of [neu.mitarbeiterId, neu.zielMitarbeiterId].filter(Boolean))
+      await melde({ an: "ma:" + maId, typ: "tausch_umgesetzt", prioritaet: "wichtig",
+        id: "tausch-fertig:" + neu.id + ":" + maId,
+        titel: "Schichttausch eingetragen — dein Plan hat sich geändert",
+        text: (neu.schichtRef && neu.schichtRef.label) || "",
+        ziel: { tab: "plan" } });
+    // §11.1 : le fait est réglé — la cloche « jetzt im Plan eintragen » n'a
+    // plus d'objet. La laisser sonner ferait chercher un travail déjà fait.
+    try { await notificationsRepository.zurueckziehen("tausch-umsetzen:" + neu.id); }
+    catch (e) { console.warn("[antraege] Meldung zurückziehen", e); }
     return neu;
   },
 
@@ -280,6 +409,11 @@ const _sonstigeAntraegeRepositoryRoh = {
   // levait `is not a function` à chaque clic. La coupe du n°115 était
   // inapplicable — le Vorschuss restait « à déduire » tous les mois.
   async vorschussAbziehen(a) { return kv.vorschussAbziehen(a); },
+  // 11.08 — MÊME PIÈGE QUE CI-DESSUS, ÉVITÉ PARCE QU'IL EST ÉCRIT ICI.
+  // Le banc du Schichttausch a levé `tauschKollegeAntwort is not a function`
+  // avant que l'écran n'existe : la délégation doit nommer chaque geste.
+  async tauschKollegeAntwort(a) { return kv.tauschKollegeAntwort(a); },
+  async tauschUmsetzen(a) { return kv.tauschUmsetzen(a); },
 };
 // Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin
 // ne se chevauchent plus — la seconde relit ce que la première a écrit.

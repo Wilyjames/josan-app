@@ -659,9 +659,24 @@ describe("G · absences & remplacements — la journée qui change", () => {
       kategorien: [{ datum: "2026-08-13", kuerzel: "Krank", stunden: 8 }] });
     expect(n.lohnkosten.grundlohn.stunden).toBe(8);
   });
-  it("G7 · le Tausch entre collègues : demandé, ciblé, tranché", async () => {
+  // DÉCISION DU 11.08 — LE COLLÈGUE ACCEPTE D'ABORD.
+  //
+  // Wilfrid : « il doit accepter d'abord ». Jusqu'à ce jour, l'Einsatzleitung
+  // accordait un Tausch sans que Bernd — celui qui allait prendre la Schicht —
+  // ait été consulté ni même prévenu. Le scénario jouait donc un circuit
+  // incomplet : « demandé, ciblé, tranché », sans l'étape où l'on demande à
+  // l'intéressé. Elle s'ajoute ici, et le reste du contrôle tient.
+  it("G7 · le Tausch entre collègues : demandé, ciblé, ACCEPTÉ par le collègue, tranché", async () => {
     const t = await sonstigeAntraegeRepository.antragStellen({
       mitarbeiterId: ANNA.id, name: ANNA.name, typ: "tausch", grund: "Familienfeier", zielMitarbeiterId: BERND.id });
+    expect(t.status, "il attend chez Bernd, pas à la Disposition").toBe("kollege");
+    // Sans sa zusage, l'accord est refusé — et c'est le MAGASIN qui refuse.
+    await expect(sonstigeAntraegeRepository.antragBearbeiten({
+      id: t.id, status: "genehmigt", bearbeitetVon: "Einsatzleitung" }))
+      .rejects.toThrow(/noch nicht zugestimmt/);
+    const z = await sonstigeAntraegeRepository.tauschKollegeAntwort({
+      id: t.id, mitarbeiterId: BERND.id, antwort: "ja" });
+    expect(z.status).toBe("beantragt");
     const e = await sonstigeAntraegeRepository.antragBearbeiten({
       id: t.id, status: "genehmigt", notiz: "Bernd übernimmt", bearbeitetVon: "Einsatzleitung" });
     expect(e.status).toBe("genehmigt");

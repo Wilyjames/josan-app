@@ -1273,6 +1273,33 @@ function Dispo(props){
     // S-082 : « ouvre PRECISEMENT le LN » — l'ecran seul laissait
     // le manager chercher sa ligne dans une liste de la semaine.
     if(z.view==="ln"&&z.lnKey)setLnZiel({key:z.lnKey,weekTag:z.weekTag||null,t:Date.now()});};
+  // ============================================================
+  //  tauschAnwenden — LE VORSCHLAG DEVIENT UN ÉCHANGE RÉEL.
+  //
+  //  Wilfrid a tranché : « Vorschlag puis confirmation ». L'accord de
+  //  l'Einsatzleitung ne touche pas le plan ; c'est ce geste-ci qui l'écrit.
+  //  Il vit ICI parce que seul l'hôte tient les semaines et leur écriture
+  //  (`updateWeek`) — le dépôt des Anträge n'a pas à connaître le plan.
+  //
+  //  Il lève au lieu d'échouer en silence : `tauschUmsetzen` exécute cette
+  //  fonction AVANT de marquer l'Antrag, donc une exception laisse l'Antrag
+  //  « genehmigt » et le travail à faire. Un Antrag marqué fait sur un plan
+  //  inchangé serait précisément le mensonge que le test final traque.
+  // ============================================================
+  const tauschAnwenden=(a)=>{
+    const r=(a&&a.schichtRef)||{};
+    const i=data.weeks.findIndex(w=>w.tag===r.weekTag);
+    if(i<0)throw new Error("Die Woche dieser Schicht ist nicht geladen");
+    const ma=(data.stammdaten.mitarbeiter||[]).find(m=>m.id===a.zielMitarbeiterId);
+    if(!ma||!ma.name)throw new Error("Der Kollege steht nicht in den Stammdaten");
+    let ok=false;
+    updateWeek(i,w=>{const b=(w.blocks||[])[r.block];if(!b)return;
+      const zeile=(b.p||[])[r.pi];if(!zeile)return;
+      const zelle=zeile[r.tag];if(!zelle)return;
+      // La case porte [funktion, name, …] : seul le NOM change de main.
+      // La fonction reste celle du poste, pas celle de la personne.
+      zelle[1]=ma.name;ok=true;});
+    if(!ok)throw new Error("Diese Schicht steht nicht mehr an ihrer Stelle im Plan");};
   return(<div className="shell">
     <aside className={"side no-print"+(menuOpen?" open":"")}>
       <div className="side-brand"><LogoChip h={44}/>
@@ -1372,7 +1399,7 @@ function Dispo(props){
               (verrouillée dans le composant). */}
           <Antraege {...props}/>
           <SonstigeAntraegeBereich drole={drole} toast={props.toast}
-            mitarbeiter={data.stammdaten.mitarbeiter}/>
+            mitarbeiter={data.stammdaten.mitarbeiter} tauschAnwenden={tauschAnwenden}/>
         </>}
         {/* n°103 : l'Übersicht des absences — qui manque quand (Urlaub, Krank,
             nicht verfügbar), périodes von–bis, « heute abwesend » en tête. */}

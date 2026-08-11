@@ -22,19 +22,44 @@ import { clean } from "../../lib/format.js";
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 
 export const ANTRAG_TIMELINE_WORT = {
-  beantragt: "Eingereicht", pruefung: "In Prüfung", rueckfrage: "Rückfrage",
-  genehmigt: "Genehmigt", abgelehnt: "Abgelehnt", abgezogen: "Umgesetzt",
+  beantragt: "Eingereicht", kollege: "Wartet auf Kollegen", pruefung: "In Prüfung",
+  rueckfrage: "Rückfrage", genehmigt: "Genehmigt", abgelehnt: "Abgelehnt",
+  abgezogen: "Umgesetzt", umgesetzt: "Im Plan getauscht",
 };
 
 /** Le chemin autorisé. « Rückfrage » revient toujours au demandeur, et
- *  seul un décideur peut accorder ou refuser. */
+ *  seul un décideur peut accorder ou refuser.
+ *
+ *  11.08 — LE SCHICHTTAUSCH GAGNE SES DEUX ÉTAPES MANQUANTES.
+ *
+ *  Wilfrid : « lorsque c'est accepté, est-ce que ça se change automatiquement
+ *  dans le tableau ? ou ça émet le Vorschlag et l'Einsatzleiter bestätigt ? »
+ *  La réponse mesurée était : **ni l'un ni l'autre**. L'accord changeait un
+ *  statut, prévenait le demandeur, et s'arrêtait là — le plan devait être
+ *  corrigé de mémoire. Rien ne le rappelait à personne.
+ *
+ *  Deux étapes s'insèrent dans LA liste existante, jamais dans une seconde :
+ *
+ *    `kollege`   — on n'échange pas la Schicht de quelqu'un sans son accord.
+ *                  Le collègue nommé répond AVANT que l'Einsatzleitung
+ *                  tranche. C'est le sens de « les deux confirmations »
+ *                  qu'écrit S-016.
+ *    `umgesetzt` — l'accord produit un VORSCHLAG ; c'est le clic de
+ *                  confirmation qui écrit le plan. Rien ne bouge dans le dos
+ *                  de l'Einsatzleitung, et l'échange reste tracé de bout en
+ *                  bout.
+ *
+ *  `abgezogen` reste le terminus du Vorschuss (la coupe au salaire) :
+ *  deux fins différentes pour deux objets différents, chacune nommée. */
 export const ANTRAG_UEBERGANG = {
-  beantragt: ["pruefung", "genehmigt", "abgelehnt"],
-  pruefung: ["rueckfrage", "genehmigt", "abgelehnt"],
+  beantragt: ["kollege", "pruefung", "genehmigt", "abgelehnt"],
+  kollege: ["beantragt", "pruefung", "genehmigt", "abgelehnt"],
+  pruefung: ["kollege", "rueckfrage", "genehmigt", "abgelehnt"],
   rueckfrage: ["pruefung", "abgelehnt"],   // le demandeur répond → retour en Prüfung
-  genehmigt: ["abgezogen"],
+  genehmigt: ["abgezogen", "umgesetzt"],
   abgelehnt: ["pruefung"],                 // une décision se rouvre, elle ne s'efface pas
   abgezogen: [],
+  umgesetzt: [],
 };
 
 /** null = le pas est permis, sinon le motif du refus. */
@@ -50,6 +75,42 @@ export function antragUebergangFehler(von, nach, { darfEntscheiden = false } = {
   return null;
 }
 
+/** 11.08 — ON N'ÉCHANGE PAS LA SCHICHT DE QUELQU'UN SANS SON ACCORD.
+ *
+ *  Quand un Tausch nomme un collègue (`zielMitarbeiterId`), l'Einsatzleitung
+ *  ne peut pas accorder tant que celui-ci n'a pas dit oui. Un « — egal — »
+ *  ne vise personne : il n'y a alors personne à consulter, et la règle ne
+ *  s'applique pas.
+ *
+ *  La règle vit ICI, pas dans l'écran : le bouton peut se cacher, le magasin
+ *  doit refuser. C'est la leçon de S050. */
+export function tauschKollegeFehler(antrag, nach) {
+  const a = antrag || {};
+  if (a.typ !== "tausch" || nach !== "genehmigt") return null;
+  if (!a.zielMitarbeiterId) return null;
+  if (a.kollegeAntwort === "ja") return null;
+  return a.kollegeAntwort === "nein"
+    ? "Der Kollege hat den Tausch abgelehnt — er kann nicht genehmigt werden"
+    : "Der Kollege hat noch nicht zugestimmt — ohne seine Zusage kein Tausch";
+}
+
+/** 11.08 — LE VORSCHLAG, ET CE QUI LUI MANQUE POUR ÊTRE APPLICABLE.
+ *
+ *  Un échange ne s'écrit dans le plan que si l'on sait QUELLE case toucher.
+ *  Le champ `schichtRef` existait dans le modèle depuis toujours — mais le
+ *  formulaire ne le remplissait jamais, et un accord ne pouvait donc rien
+ *  produire d'exécutable. On le dit au lieu de laisser un bouton mort. */
+export function tauschUmsetzbarFehler(antrag) {
+  const a = antrag || {};
+  if (a.typ !== "tausch") return "nur ein Schichttausch wird im Plan getauscht";
+  if (a.status !== "genehmigt") return "erst genehmigen, dann im Plan tauschen";
+  const r = a.schichtRef;
+  if (!r || !r.weekTag || r.block == null || r.tag == null)
+    return "Ohne benannte Schicht lässt sich der Tausch nicht eintragen";
+  if (!a.zielMitarbeiterId) return "Ohne benannten Kollegen lässt sich der Tausch nicht eintragen";
+  return null;
+}
+
 /**
  * §7 — LA TIMELINE VISIBLE. Chaque étape porte son état : faite, en
  * cours, à venir, ou écartée. Le demandeur doit pouvoir voir OÙ en est sa
@@ -58,12 +119,23 @@ export function antragUebergangFehler(von, nach, { darfEntscheiden = false } = {
 export function antragTimeline(antrag = {}) {
   const status = clean(antrag.status) || "beantragt";
   const abgelehnt = status === "abgelehnt";
-  const schritte = ["beantragt", "pruefung", "rueckfrage", "genehmigt", "abgezogen"];
-  const rang = { beantragt: 0, pruefung: 1, rueckfrage: 1, genehmigt: 2, abgezogen: 3, abgelehnt: 2 };
+  // 11.08 : le Tausch et le Vorschuss ne finissent pas au même endroit —
+  // l'un est écrit dans le PLAN, l'autre coupé du SALAIRE. Chaque timeline
+  // ne montre que les étapes qui la concernent, sinon le demandeur attend
+  // une « Umsetzung » qui ne viendra jamais pour lui.
+  const istTausch = clean(antrag.typ) === "tausch";
+  const schritte = istTausch
+    ? ["beantragt", "kollege", "pruefung", "rueckfrage", "genehmigt", "umgesetzt"]
+    : ["beantragt", "pruefung", "rueckfrage", "genehmigt", "abgezogen"];
+  const rang = { beantragt: 0, kollege: 1, pruefung: 1, rueckfrage: 1,
+    genehmigt: 2, abgezogen: 3, umgesetzt: 3, abgelehnt: 2 };
   const jetzt = rang[status] ?? 0;
   const out = schritte
     // la Rückfrage ne s'affiche que si elle a réellement eu lieu
     .filter((s) => s !== "rueckfrage" || status === "rueckfrage" || antrag.rueckfrageAm)
+    // …et l'étape du collègue seulement si un collègue est nommé : un
+    // « — egal — » ne vise personne, il n'y a personne à attendre.
+    .filter((s) => s !== "kollege" || !!antrag.zielMitarbeiterId)
     .map((s) => ({ schritt: s, wort: ANTRAG_TIMELINE_WORT[s],
       zustand: s === status ? "aktuell"
         : (rang[s] ?? 9) < jetzt ? "erledigt"

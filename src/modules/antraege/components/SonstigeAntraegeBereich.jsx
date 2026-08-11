@@ -17,13 +17,13 @@ import {
 } from "../logic.js";
 // §7 — la timeline et le chemin autorisé : une seule source pour l'écran
 // et pour le repository.
-import { antragTimeline, ANTRAG_UEBERGANG, liegengebliebene } from "../timeline.js";
+import { antragTimeline, ANTRAG_UEBERGANG, liegengebliebene, tauschUmsetzbarFehler } from "../timeline.js";
 
 const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
 const maName = (mitarbeiter, id, fb) => (mitarbeiter.find((m) => m.id === id) || {}).name || fb || id || "—";
 const rolleLabel = (r) => tt(DROLE_LABEL[r] || r);
 
-function AntragKarte({ a, sa, drole, toast, mitarbeiter }) {
+function AntragKarte({ a, sa, drole, toast, mitarbeiter, tauschAnwenden }) {
   const [notiz, setNotiz] = useState("");
   const [datei, setDatei] = useState(null);
   const [dateiGeprueft, setDateiGeprueft] = useState(!a.dateiId);
@@ -32,6 +32,18 @@ function AntragKarte({ a, sa, drole, toast, mitarbeiter }) {
     if (a.dateiId && !dateiGeprueft) return toast && toast(tt("Bitte zuerst das hochgeladene Dokument öffnen"), "warn");
     try { await sa.antragBearbeiten({ id: a.id, status, notiz, bearbeitetVon: drole }); toast && toast("✓ " + tt("Antrag bearbeitet")); }
     catch (e) { toast && toast(tt(e.message), "err"); }
+  };
+  // 11.08 — l'inscription au plan. `tauschUmsetzen` exécute l'écriture AVANT
+  // de marquer l'Antrag : si le plan refuse, l'Antrag reste « genehmigt » et
+  // le travail reste à faire. On ne marque jamais fait ce qui ne l'est pas.
+  const umsetzFehler = a.typ === "tausch" && a.status === "genehmigt"
+    ? tauschUmsetzbarFehler(a) : null;
+  const umsetzen = async () => {
+    try {
+      await sa.tauschUmsetzen({ id: a.id, umgesetztVon: drole,
+        anwenden: tauschAnwenden ? async (x) => tauschAnwenden(x) : null });
+      toast && toast("✓ " + tt("Tausch im Plan eingetragen"));
+    } catch (e) { toast && toast(tt(e.message), "err"); }
   };
   const dateiOeffnen = async () => {
     const f = await getFile(a.dateiId);
@@ -85,11 +97,31 @@ function AntragKarte({ a, sa, drole, toast, mitarbeiter }) {
         // n°96 : visible pour Verwaltung/Einsatzplanung/Lohn — la décision
         // attend la GF ou le Teamleiter.
         : <div className="fns">⏳ {tt("Entscheidung: Geschäftsführung / Teamleiter")}</div>)}
+      {/* 11.08 — ON N'ÉCHANGE PAS SANS L'ACCORD DU COLLÈGUE. Tant qu'il n'a
+          pas répondu, l'écran dit chez QUI l'affaire attend, au lieu d'offrir
+          un bouton que le magasin refuserait. */}
+      {a.status === "kollege" &&
+        <div className="fns">⏳ {tt("Wartet auf die Zusage von")} {maName(mitarbeiter, a.zielMitarbeiterId)}</div>}
+      {/* …et l'accord PRODUIT un Vorschlag : c'est ce clic-ci qui écrit le
+          plan. Avant le 11.08, l'accord ne menait nulle part et le plan
+          devait être corrigé de mémoire. */}
+      {a.typ === "tausch" && a.status === "genehmigt" && kannBearbeiten(drole, a.typ) && (
+        umsetzFehler
+          ? <div className="fns">⚠ {tt(umsetzFehler)}</div>
+          : <div className="kf-lt-akt no-print">
+              <button className="btn-prim" disabled={!tauschAnwenden}
+                title={tauschAnwenden ? "" : tt("Der Plan ist von hier aus nicht erreichbar")}
+                onClick={umsetzen}>
+                🔄 {tt("Tausch jetzt im Plan eintragen")}</button>
+              <span className="fns">{tt("Erst dieser Klick ändert den Plan.")}</span>
+            </div>)}
+      {a.status === "umgesetzt" &&
+        <div className="fns">✓ {tt("Im Plan getauscht")}{a.umgesetztVon ? " — " + rolleLabel(a.umgesetztVon) : ""}</div>}
     </div>
   );
 }
 
-export default function SonstigeAntraegeBereich({ drole = "einsatzleiter", toast, mitarbeiter = [] }) {
+export default function SonstigeAntraegeBereich({ drole = "einsatzleiter", toast, mitarbeiter = [], tauschAnwenden = null }) {
   const sa = useSonstigeAntraege();
   const meine = useMemo(() => antraegeFuer(sa.antraege, drole), [sa.antraege, drole]);
   const typen = ANTRAG_TYP.filter((typ) => sichtbarTyp(drole, typ)); // n°96 : voir ≠ décider
@@ -121,10 +153,10 @@ export default function SonstigeAntraegeBereich({ drole = "einsatzleiter", toast
               : "Eigener Vorschuss-Bereich — die Entscheidung treffen Geschäftsführung oder Teamleiter.")}</div>
             {!offen.length && <div className="hint" style={{ marginTop: 8 }}>{tt(typ === "tausch" ? "Keine offenen Tauschanträge." : "Keine offenen Vorschüsse.")}</div>}
             <div className="kf-liste" style={{ marginTop: 10 }}>
-              {offen.map((a) => <AntragKarte key={a.id} a={a} sa={sa} drole={drole} toast={toast} mitarbeiter={mitarbeiter} />)}
+              {offen.map((a) => <AntragKarte key={a.id} a={a} sa={sa} drole={drole} toast={toast} mitarbeiter={mitarbeiter} tauschAnwenden={tauschAnwenden} />)}
             </div>
             {erledigt.length > 0 && <details className="antrag-archiv"><summary>✓ {tt("Bearbeitet")} ({erledigt.length})</summary>
-              <div className="kf-liste">{erledigt.map((a) => <AntragKarte key={a.id} a={a} sa={sa} drole={drole} toast={toast} mitarbeiter={mitarbeiter} />)}</div>
+              <div className="kf-liste">{erledigt.map((a) => <AntragKarte key={a.id} a={a} sa={sa} drole={drole} toast={toast} mitarbeiter={mitarbeiter} tauschAnwenden={tauschAnwenden} />)}</div>
             </details>}
           </div>
         </section>;

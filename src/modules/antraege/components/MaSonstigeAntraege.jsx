@@ -7,7 +7,8 @@ import { useMemo, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { prepFile, saveFile } from "../../../lib/files.js";
 import { uid } from "../../../lib/format.js";
-import { DAYS, dayDate, dateLabel } from "../../../lib/dates.js";
+import { frage } from "../../../lib/frage.js";
+import { DAYS, dayDate, dateLabel, isoDay } from "../../../lib/dates.js";
 import { weekEinsaetze } from "../../../lib/woche.js";
 import { useSonstigeAntraege } from "../hooks.js";
 import {
@@ -60,21 +61,53 @@ function CheckinBlock({ me, week, sa, toast }) {
 }
 
 // ---------- Antrag : Tausch / Vorschuss ----------
-const LEER = { typ: "tausch", betrag: "", grund: "", zielMitarbeiterId: "" };
+const LEER = { typ: "tausch", betrag: "", grund: "", zielMitarbeiterId: "", schichtKey: "" };
 // fixTyp : rend le formulaire pour UN seul type (Tausch OU Vorschuss) — les deux
 // sont désormais découplés en sections distinctes (Wortlaut 19.07 : « chez les MA
 // Tausch et Vorschuss doivent être décollés »).
-function AntragBlock({ me, mitarbeiter, sa, toast, fixTyp }) {
+function AntragBlock({ me, mitarbeiter, sa, toast, fixTyp, week }) {
   const [f, setF] = useState({ ...LEER, typ: fixTyp || "tausch" });
   const [datei, setDatei] = useState(null);
   const fRef = useRef();
   const patch = (p) => setF((x) => ({ ...x, ...p }));
   const kollegen = (mitarbeiter || []).filter((m) => m.id !== me.id);
+
+  // 11.08 — LA SCHICHT QU'ON VEUT ÉCHANGER, ENFIN NOMMÉE.
+  //
+  // `schichtRef` existait dans le modèle et la validation l'acceptait
+  // (« Grund oder Schicht angeben ») — mais aucun écran ne le remplissait :
+  // le Mitarbeiter décrivait son souhait en prose, et l'accord ne pouvait
+  // produire aucun échange exécutable. On ne sait pas quelle case toucher.
+  //
+  // On réutilise le même relevé que le Check-in (`weekEinsaetze` filtré sur
+  // son nom) : une seule façon de lire « mes Schichten de la semaine ».
+  const meineSchichten = useMemo(() => {
+    if (!week || !me) return [];
+    return weekEinsaetze(week)
+      .filter((e) => e.name === me.name)
+      .map((e) => {
+        const dd = dayDate(week.monday, e.tag);
+        return {
+          key: `${e.block}:${e.tag}:${e.pi}`,
+          weekTag: week.tag, block: e.block, tag: e.tag, pi: e.pi,
+          datum: dd ? isoDay(dd) : null,
+          baustelle: e.baustelle || "",
+          uhrzeit: e.uhrzeit || (e.von ? `${e.von}${e.bis ? "-" + e.bis : ""}` : ""),
+          label: `${tagLbl(dd)} · ${e.baustelle || "—"}${e.von ? ` · ${e.von}` : ""}`,
+        };
+      })
+      .sort((a, b) => a.tag - b.tag);
+  }, [week, me]);
+  const gewaehlt = meineSchichten.find((s) => s.key === f.schichtKey) || null;
   const stellen = async () => {
     try {
       let dateiId = null, fname = null;
       if (datei) { dateiId = uid(); await saveFile(dateiId, datei); fname = datei.name; }
-      await sa.antragStellen({ ...f, dateiId, fname, mitarbeiterId: me.id, name: me.name });
+      // `schichtKey` ne sert qu'au <select> ; ce qui part au magasin est la
+      // référence complète — c'est elle qui permettra d'écrire le plan.
+      const { schichtKey, ...rest } = f;
+      await sa.antragStellen({ ...rest, dateiId, fname, mitarbeiterId: me.id, name: me.name,
+        schichtRef: gewaehlt ? { ...gewaehlt } : null });
       toast && toast("✓ " + tt("Antrag gesendet")); setF({ ...LEER, typ: fixTyp || "tausch" }); setDatei(null);
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
@@ -92,6 +125,15 @@ function AntragBlock({ me, mitarbeiter, sa, toast, fixTyp }) {
         {f.typ === "vorschuss" &&
           <label className="lbl">{tt("Betrag")} *
             <input className="inp" inputMode="decimal" value={f.betrag} onChange={(e) => patch({ betrag: e.target.value })} placeholder="z. B. 300" /></label>}
+        {f.typ === "tausch" &&
+          <label className="lbl">{tt("Welche Schicht")}
+            <select className="inp" value={f.schichtKey} onChange={(e) => patch({ schichtKey: e.target.value })}>
+              <option value="">{tt("— keine bestimmte —")}</option>
+              {meineSchichten.map((s) => <option key={s.key} value={s.key}>{s.label}</option>)}
+            </select>
+            {!meineSchichten.length &&
+              <span className="fns">{tt("Diese Woche keine eingeplanten Schichten.")}</span>}
+          </label>}
         {f.typ === "tausch" &&
           <label className="lbl">{tt("Tausch mit")}
             <select className="inp" value={f.zielMitarbeiterId} onChange={(e) => patch({ zielMitarbeiterId: e.target.value })}>
@@ -118,6 +160,29 @@ export default function MaSonstigeAntraege({ me, mitarbeiter = [], week, toast, 
   const sa = useSonstigeAntraege();
   const meine = useMemo(() => antraegeVon(sa.antraege, me && me.id)
     .filter((a) => ansicht === "tausch" || ansicht === "vorschuss" ? a.typ === ansicht : false), [sa.antraege, me, ansicht]);
+  // 11.08 — les échanges qu'on me DEMANDE, et qui attendent ma réponse.
+  const anMich = useMemo(() => (sa.antraege || []).filter((a) =>
+    a.typ === "tausch" && a.status === "kollege" && a.zielMitarbeiterId === (me && me.id)),
+  [sa.antraege, me]);
+  // Un refus exige son motif (décision du 09.08) : la boîte maison le
+  // réclame, et le magasin refuse sans lui — les deux disent la même chose.
+  const kollegeAntwort = async (a, antwort) => {
+    let grund = null;
+    if (antwort === "nein") {
+      const r = await frage({ titel: tt("Warum geht es nicht?"),
+        text: tt("Dein Kollege muss wissen, was er suchen soll."),
+        eingabe: { platzhalter: tt("z. B. Ich bin an dem Tag selbst eingeplant") },
+        ok: tt("Absage senden") });
+      if (!r || !r.ok || !String(r.text || "").trim()) return;
+      grund = r.text;
+    }
+    try {
+      await sa.tauschKollegeAntwort({ id: a.id, mitarbeiterId: me.id, antwort, grund });
+      toast && toast(antwort === "ja"
+        ? "✓ " + tt("Zusage gesendet — die Einsatzleitung entscheidet jetzt")
+        : tt("Absage gesendet"));
+    } catch (e) { toast && toast(tt(e.message), "err"); }
+  };
   if (!me) return <div className="hint">{tt("Kein Mitarbeiter.")}</div>;
   return (
     <div className="kf-lt">
@@ -134,9 +199,39 @@ export default function MaSonstigeAntraege({ me, mitarbeiter = [], week, toast, 
           <span className="sec-t">{tt("SCHICHT-TAUSCH BEANTRAGEN")}</span>
           {onZurueck && <><span className="grow" /><button className="btn-ghost sm no-print" style={{ margin: "0 12px" }} onClick={onZurueck}>← {tt("Zurück")}</button></>}
         </div>
-        <div className="sec-b"><div className="hint antrag-einzeln-hint">{tt("Nur Schicht-Tausch: Diese Anfrage geht direkt an die Einsatzleitung.")}</div>
-          <AntragBlock me={me} mitarbeiter={mitarbeiter} sa={sa} toast={toast} fixTyp="tausch" /></div>
+        <div className="sec-b"><div className="hint antrag-einzeln-hint">{tt("Nur Schicht-Tausch: Zuerst sagt dein Kollege zu, dann entscheidet die Einsatzleitung.")}</div>
+          <AntragBlock me={me} mitarbeiter={mitarbeiter} sa={sa} toast={toast} fixTyp="tausch" week={week} /></div>
       </section>}
+
+      {/* 11.08 — CE QU'ON DEMANDE À *MOI*. `antraegeVon` ne liste que mes
+          PROPRES demandes : celui qu'on voulait faire travailler à la place
+          d'un autre ne voyait donc rien, et son nom servait seulement à
+          décorer l'écran de la Disposition. Wilfrid : « il doit accepter
+          d'abord ». Sans cette section, il n'a nulle part où le faire. */}
+      {ansicht === "tausch" && anMich.length > 0 &&
+        <section className="sec">
+          <div className="sec-h"><span className="sec-n">🙋</span>
+            <span className="sec-t">{tt("TAUSCH-ANFRAGEN AN MICH")} ({anMich.length})</span></div>
+          <div className="sec-b"><div className="hint">{tt("Es ist deine Schicht, die sich ändern würde — ohne deine Zusage passiert nichts.")}</div>
+            <div className="kf-liste">
+              {anMich.map((a) => (
+                <div key={a.id} className="kf-item orange">
+                  <div className="kf-item-h">
+                    <b className="kf-item-t">🔄 {a.name || tt("Ein Kollege")}</b>
+                    <span className="grow" />
+                    {a.schichtRef && a.schichtRef.label &&
+                      <span className="kf-chip grau">{a.schichtRef.label}</span>}
+                  </div>
+                  {a.grund && <div className="kf-item-z"><span>{a.grund}</span></div>}
+                  <div className="kf-item-z" style={{ gap: 8, marginTop: 6 }}>
+                    <button className="bst-ok" onClick={() => kollegeAntwort(a, "ja")}>
+                      ✓ {tt("Ich tausche mit dir")}</button>
+                    <button className="bst-nein solid" onClick={() => kollegeAntwort(a, "nein")}>
+                      ✕ {tt("Geht bei mir nicht")}</button>
+                  </div>
+                </div>))}
+            </div></div>
+        </section>}
 
       {ansicht === "vorschuss" && <section className="sec antrag-einzeln vorschuss">
         <div className="sec-h"><span className="sec-n">💶</span>

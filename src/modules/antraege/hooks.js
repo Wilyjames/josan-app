@@ -34,6 +34,10 @@ export function useSonstigeAntraege() {
       antragBearbeiten: aktion((a) => sonstigeAntraegeRepository.antragBearbeiten(a)),
       antragLoeschen: aktion((a) => sonstigeAntraegeRepository.antragLoeschen(a)),
       checkinBuchen: aktion((a) => sonstigeAntraegeRepository.checkinBuchen(a)),
+      // 11.08 — les deux gestes du Schichttausch : la zusage du collègue, et
+      // l'inscription au plan par l'Einsatzleitung.
+      tauschKollegeAntwort: aktion((a) => sonstigeAntraegeRepository.tauschKollegeAntwort(a)),
+      tauschUmsetzen: aktion((a) => sonstigeAntraegeRepository.tauschUmsetzen(a)),
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [q.data, q.isLoading]);
