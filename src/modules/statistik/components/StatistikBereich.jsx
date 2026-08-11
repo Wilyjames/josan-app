@@ -22,7 +22,7 @@ import { isoDay, dateLabel } from "../../../lib/dates.js";
 import { allEinsaetze } from "../../../lib/woche.js";
 import { useLeitstand } from "../../kraftstoff/hooks.js";
 import { istGenehmigt, betragDerAnfrage } from "../../kraftstoff/logic.js";
-import { kostenKategorieLabel, verteilungLabel } from "../../verwaltung/logic.js";
+import { kostenKategorieLabel } from "../../verwaltung/logic.js";
 import { useStatistik } from "../hooks.js";
 import {
   PERIODEN, periodeLabel, periodenKey, periodenTitel, inPeriode,
@@ -30,6 +30,9 @@ import {
   rentabilitaetJeBaustelle, SORT_FELDER, defizitAnalyse,
   EIGEN_KATEGORIEN, eigeneKostenFehler, expandRecurring, RHYTHMUS, rhythmusLabel,
   EINHEIT, einheitLabel,
+  // n°79 : le formulaire lit le CATALOGUE du moteur au lieu de recopier ses
+  // modes — quatre sur sept y manquaient.
+  KOSTEN_WIRKUNG, WIRKUNG_META,
 } from "../logic.js";
 import { ausgangNummern } from "../../ln/rechnung.js";
 // Le panneau où l'on règle comment chaque coût agit (Wortlaut 25.07, 26-27).
@@ -59,6 +62,25 @@ const zahl = (s) => (clean(String(s)) === "" ? null : parseFloat(String(s).repla
 const eur = (x) => euro(Math.round((+x || 0) * 100) / 100);
 const tag = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
 const DEFIZIT_SEL = "statistik:defizit:baustelle";
+
+/** n°80 — les clés de répartition RÉELLEMENT à l'oeuvre, avec leur montant.
+ *
+ *  Le moteur sépare déjà les quatre pools (`proKopfTag`, `umsatzanteil`,
+ *  `schichtenanteil`, `gleichverteilung`) ; le bandeau n'en nommait qu'un.
+ *  On ne cite que ce qui porte un montant : nommer une clé à 0 € ferait
+ *  chercher une répartition qui n'a pas eu lieu. */
+function schluesselText(p) {
+  const teile = [
+    [p && p.proKopfTag, "pro Kopf & Tag"],
+    [p && p.umsatzanteil, "nach Umsatzanteil"],
+    [p && p.schichtenanteil, "nach Schichten"],
+    [p && p.gleichverteilung, "gleichmäßig"],
+  ].filter(([betrag]) => +betrag > 0)
+    .map(([betrag, wort]) => `${eur(betrag)} ${tt(wort)}`);
+  // Aucun pool nommé : le tout vient des Besondere Fahrten, réparties par
+  // jours. On le dit plutôt que de laisser une parenthèse vide.
+  return teile.length ? teile.join(" · ") : tt("pro Kopf & Tag");
+}
 
 // Décale l'ancre d'une période (‹ / ›).
 function verschiebe(anker, periode, richtung) {
@@ -393,8 +415,10 @@ function RentabilitaetTab({ ctx, goto }) {
     ? `${tt("Pauschal-Umlage")}: ${exEuro(res.pauschal.gesamt)} ${tt("auf")} ${res.pauschal.anzahlBaustellen} `
       + `${tt("Baustellen verteilt")} — ${tt("davon Besondere Fahrten (Kraftstoff)")} ${exEuro(res.pauschal.carburant)}`
       + `${res.pauschal.kosten > 0 ? ` + ${tt("globale Kosten")} ${exEuro(res.pauschal.kosten)}` : ""} `
-      + `(${tt("Schlüssel: pro Kopf & Tag")}`
-      + `${res.pauschal.umsatzanteil > 0 ? ` + ${exEuro(res.pauschal.umsatzanteil)} ${tt("nach Umsatzanteil")}` : ""})`
+      // n°80 : le PDF nommait lui aussi une seule clé (plus l'Umsatzanteil en
+      // rattrapage). Il lit la même règle que l'écran — deux textes pour un
+      // même fait finissent toujours par ne plus dire pareil.
+      + `(${tt("Schlüssel")}: ${schluesselText(res.pauschal)})`
     : null;
 
   const pdf = async () => {
@@ -534,7 +558,21 @@ function RentabilitaetTab({ ctx, goto }) {
               🔁 <b>{tt("Pauschal-Umlage")}:</b> {eur(res.pauschal.gesamt)} {tt("auf")} {res.pauschal.anzahlBaustellen} {tt("Baustellen verteilt")}
               {" — "}{tt("davon Besondere Fahrten (Kraftstoff)")} {eur(res.pauschal.carburant)}
               {res.pauschal.kosten > 0 ? ` + ${tt("globale Kosten")} ${eur(res.pauschal.kosten)}` : ""}
-              {" ("}{tt("Schlüssel: pro Kopf & Tag")}{")"}
+              {/* 11.08 · DÉFAUT n°80 — LE BANDEAU DE TRAÇABILITÉ NOMMAIT UNE
+                  SEULE CLÉ. Il écrivait « (Schlüssel: pro Kopf & Tag) » quoi
+                  qu'il arrive. Mesuré : 18 741,38 € annoncés sous cette clé
+                  alors que 2 000 € suivaient « nach Schichten » et
+                  « gleichmäßig ». Un bandeau qui porte le mot traçabilité doit
+                  nommer CE qui s'applique — et les montants viennent du
+                  moteur, qui les sépare déjà. */}
+              {" ("}{tt("Schlüssel")}{": "}{schluesselText(res.pauschal)}{")"}
+              {/* n°81 : ce qui est écarté volontairement ne déclenche plus
+                  d'alarme — il se lit ICI. Le montant reste visible (Regel
+                  2/8), mais comme un FAIT, pas comme un travail à faire. */}
+              {res.pauschal.nichtUmgelegt > 0 && <>
+                {" — "}<b>{eur(res.pauschal.nichtUmgelegt)}</b>{" "}
+                {tt("nicht umgelegt (Gemeinkosten, bewusst keiner Baustelle)")}
+              </>}
             </div>
           )}
 
@@ -696,12 +734,27 @@ function KostenTab({ st, data, toast }) {
                 {namen.map((n) => <option key={n} value={n}>{n}</option>)}
               </select>
             </label>
+            {/* 11.08 · DÉFAUT n°79 — LE FORMULAIRE N'OFFRAIT QUE 4 DES 7 MODES.
+                La liste était RECOPIÉE ici, à la main. Le moteur en porte sept
+                (`KOSTEN_WIRKUNG`) et le panneau Kostenmodell les affiche tous ;
+                cet écran-ci en montrait quatre. « nach Schichten »,
+                « gleichmäßig » et « nicht umlegen » existaient donc dans le
+                calcul, se réglaient par CATÉGORIE entière, et restaient
+                impossibles à poser sur UN coût.
+                On ne recopie plus : les options viennent du catalogue. Un
+                huitième mode ajouté au moteur apparaîtra ici sans que
+                personne n'y pense. */}
             <label>{tt("Verteilung")}
               <select className="inp" value={form.verteilungsregel} onChange={(e) => setForm({ ...form, verteilungsregel: e.target.value })}>
-                {form.satzModus !== "satz" && <option value="direkt">{verteilungLabel("direkt")}</option>}
-                <option value="pro_kopf_tag">{verteilungLabel("pro_kopf_tag")}</option>
-                <option value="umsatzanteil">{tt("nach Umsatzanteil")}</option>
-                {form.satzModus !== "satz" && <option value="aufteilen">{tt("Auf mehrere Baustellen aufteilen")}</option>}
+                {KOSTEN_WIRKUNG
+                  // Un TAUX (€/Einsatztag, €/Einsatz) se calcule sur la base de
+                  // la période : le diriger vers UNE Baustelle, ou le découper
+                  // en pourcentages, n'a pas de sens. Ces deux-là s'effacent.
+                  .filter((w) => form.satzModus !== "satz" || !["direkt", "aufteilen"].includes(w))
+                  .map((w) => (
+                    <option key={w} value={WIRKUNG_META[w].regel}>
+                      {WIRKUNG_META[w].ic} {tt(WIRKUNG_META[w].label)}
+                    </option>))}
               </select>
             </label>
             {form.verteilungsregel === "aufteilen" && (

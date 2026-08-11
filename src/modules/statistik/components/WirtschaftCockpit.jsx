@@ -146,7 +146,27 @@ export default function WirtschaftCockpit({ ctx }) {
   [zeilenMitVerwaltung, entscheidungen, regeln, erloesOffenBy, fehlendBy, zeitraumBy]);
 
   const alarme = useMemo(() => {
-    const nichtZugeordnet = R2((res.pauschal.nichtUmgelegt || 0) + (res.pauschal.nichtZugeordnet || 0));
+    // ============================================================
+    //  11.08 · DÉFAUT n°81 — UNE ALARME QUI NE POUVAIT JAMAIS S'ÉTEINDRE.
+    //
+    //  Les deux montants étaient ADDITIONNÉS ici, alors que le moteur les
+    //  sépare :
+    //    · `nichtZugeordnet` — un coût qui ATTEND sa Baustelle. Il faut agir.
+    //    · `nichtUmgelegt`   — un coût que quelqu'un a marqué « nicht umlegen
+    //                          (Gemeinkosten, keine Baustelle) ». C'est une
+    //                          DÉCISION, pas un oubli.
+    //
+    //  Mesuré à l'écran : 1000 € posés en « nicht umlegen » déclenchaient
+    //  « 1000 € Kosten sind keiner Baustelle zugeordnet — sie warten ». Ils
+    //  n'attendaient rien. L'alarme ne pouvait pas s'éteindre : l'assigner
+    //  contredisait la décision, ne pas l'assigner la laissait crier à vie.
+    //
+    //  Une alarme qu'on ne peut pas traiter devient du bruit — et le bruit
+    //  cache celles qui comptent. Seul ce qui attend alarme désormais ; ce
+    //  qui est écarté reste VISIBLE (Regel 2/8) au bandeau de traçabilité,
+    //  où il se lit comme un fait, pas comme un appel à l'action.
+    // ============================================================
+    const nichtZugeordnet = R2(res.pauschal.nichtZugeordnet || 0);
     const ohneErloes = pilot.rows.filter((r) => r.anzahl > 0 && !(r.erloes > 0))
       .reduce((sum, r) => sum + r.anzahl, 0);
     return wirtschaftsAlarme({ rows: pilot.rows, regeln, nichtZugeordnet,
