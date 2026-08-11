@@ -1292,7 +1292,9 @@ function Dispo(props){
     if(i<0)throw new Error("Die Woche dieser Schicht ist nicht geladen");
     const ma=(data.stammdaten.mitarbeiter||[]).find(m=>m.id===a.zielMitarbeiterId);
     if(!ma||!ma.name)throw new Error("Der Kollege steht nicht in den Stammdaten");
-    let verdikt={ok:false,grund:"keine_zelle"};
+    // Sans valeur tant que le brouillon n'a pas ete visite : si updateWeek
+    // ne rappelait pas, on leve au lieu de lire un verdict imaginaire.
+    let verdikt;
     // ------------------------------------------------------------
     //  11.08 — CETTE FONCTION NE POUVAIT PAS ABOUTIR. Deux fautes empilées,
     //  toutes deux sur la dernière ligne du parcours :
@@ -1339,6 +1341,7 @@ function Dispo(props){
     //  où React se réveille n'est pas un jugement.
     // ------------------------------------------------------------
     verdikt=tauschImPlan(JSON.parse(JSON.stringify(data.weeks[i])),r,ma.name);
+    if(!verdikt)throw new Error("Diese Schicht steht nicht mehr an ihrer Stelle im Plan");
     if(verdikt.grund===TAUSCH_REFUS.abgerechnet)
       throw new Error(`Diese Schicht ist bereits auf ${verdikt.wer} abgerechnet — ein Tausch würde nichts mehr ändern`);
     // Un refus exige son motif (décision du 09.08) : trois causes distinctes

@@ -1,5 +1,5 @@
 import { clean, euro } from "./format.js";
-import { revDate, dayDate } from "./dates.js";
+import { revDate, dayDate, tagStart, tagEnde } from "./dates.js";
 import { lohnVoll, maByName } from "./lohn.js";
 import { allEinsaetze, weekEinsaetze } from "./woche.js";
 import { distanceKm } from "./geo.js";
@@ -55,8 +55,17 @@ export function buildGeld(data,fin,opts){
   F.rechnungen.forEach(r=>{
     const nrm=clean(String(r.nr||r.anr||""));
     if(nrm&&usedNr.has(nrm))return;
-    const zv=r.von?revDate(r.von):null,zb=r.bis?revDate(r.bis):null;
-    const inZ=(e)=>{if(zv&&e.date<zv)return false;if(zb&&e.date>new Date(zb.getTime()+86399000))return false;return true;};
+    // 11.08 — LE FUSEAU AVALAIT LA FACTURE. `revDate("2026-08-11")` rend
+    // minuit UTC, soit 02:00 locale en ete ; une Schicht du 11.08 naît a
+    // minuit LOCALE. Comparee brute, elle tombait AVANT sa propre borne de
+    // debut, de deux heures — et le formulaire pre-remplit justement
+    // von = bis = le jour de l'Einsatz. Le cas par defaut etait donc le seul
+    // qui ne pouvait jamais correspondre : trois factures payees, 1800 EUR,
+    // zero Erloes. La boucle du registre, elle, s'en sortait par une
+    // tolerance d'un jour (-86399000) : meme regle, deux ecritures, une
+    // seule protegee.
+    const zv=tagStart(r.von),zb=tagEnde(r.bis);
+    const inZ=(e)=>{if(zv&&e.date<zv)return false;if(zb&&e.date>zb)return false;return true;};
     let base=nrm?valid.filter(e=>rnOf(e)===nrm&&inZ(e)):[];
     const anrSet2=splitAnrs(r.anr);
     if(!base.length&&anrSet2.size)base=valid.filter(e=>e.anr&&anrSet2.has(clean(e.anr))&&inZ(e));

@@ -15,6 +15,37 @@ export function weekLabel(w){const m=revDate(w.monday),e=m?new Date(m.getTime()+
 export function dayDate(mon,tag){const m=revDate(mon);if(!m)return null;const d=new Date(m);d.setDate(d.getDate()+tag);return d;}
 export function revDate(x){if(x instanceof Date)return x;if(typeof x==="string"){const d=new Date(x);return isNaN(d)?null:d;}return null;}
 export const today0=()=>{const t=new Date();t.setHours(0,0,0,0);return t;};
+
+// ------------------------------------------------------------
+//  11.08 — UN LEISTUNGSZEITRAUM DÉSIGNE DES JOURS, PAS DES INSTANTS.
+//
+//  `new Date("2026-08-11")` vaut minuit **UTC** — soit 02:00 locale en été
+//  (CEST). Une Schicht du 11.08, elle, naît de `dayDate()` à minuit
+//  **locale**, c'est-à-dire 22:00 UTC la veille. Comparées brutes, la
+//  Schicht tombe donc AVANT sa propre borne de début, de deux heures.
+//
+//  Mesuré : une facture payée dont la période était le jour même de
+//  l'Einsatz — le cas que le formulaire pré-remplit — ne trouvait jamais
+//  aucune Schicht à créditer.
+//
+//  Ces deux bornes ramènent la période à ce qu'elle veut dire : du premier
+//  instant du jour `von` au dernier instant du jour `bis`, heure locale.
+// ------------------------------------------------------------
+const zuDatum=(x)=>{
+  if(x instanceof Date)return isNaN(x)?null:x;
+  const s=String(x==null?"":x).trim();
+  if(!s)return null;
+  const iso=s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if(iso)return new Date(+iso[1],+iso[2]-1,+iso[3]);   // jour LOCAL, pas UTC
+  const d=new Date(s);return isNaN(d)?null:d;};
+
+/** Premier instant du jour, heure locale. */
+export function tagStart(x){const d=zuDatum(x);if(!d)return null;
+  const r=new Date(d);r.setHours(0,0,0,0);return r;}
+
+/** Dernier instant du jour, heure locale. */
+export function tagEnde(x){const d=zuDatum(x);if(!d)return null;
+  const r=new Date(d);r.setHours(23,59,59,999);return r;}
 // ------------------------------------------------------------
 //  Test final 09.08 · DISTANCE EN JOURS ≠ DURÉE RESTANTE.
 //

@@ -6412,3 +6412,100 @@ toujours par ne plus dire pareil.
   son auteur, le mois visé et le montant coupé — **pas le salaire**.
 
 **Banc :** 18 mesures neuves. Suite **5689/5689**.
+
+---
+
+# DÉFAUT n°75 — LE FUSEAU HORAIRE AVALAIT LA FACTURE
+
+## La mesure
+
+Simulation demandée par Wilfrid : « tous les Kosten possibles, puis l'Erlös ».
+Registre `Rechnungsausgang` chargé (l'écran l'atteste : *« Quelle:
+Einsatzplanung + Rechnungsausgang (Register vom 11.8.2026) »*). Trois factures
+saisies à la main, **toutes marquées BEZAHLT** :
+
+| Baustelle | N° | Montant |
+|---|---|---|
+| FINALTEST-BAU-006 | FT-2026-006 | 500,00 € |
+| FINALTEST-BAU-004 | FT-2026-004 | 400,00 € |
+| FINALTEST-BAU-001 | FT-2026-001 | 900,00 € |
+
+Résultat à l'écran : **`0 MIT ERLÖS` · `0,00 € ERLÖS DER PERIODE` ·
+`0,00 € EINGEGANGEN`**. Les trois persistent après rechargement, chip
+« BEZAHLT » à l'appui. La voie **automatique** (n° au Kasten) échouait aussi.
+**1 800 € entrés, zéro compté.**
+
+## La cause, au chiffre
+
+`revDate("2026-08-11")` rend **minuit UTC** — soit **02:00 locale** en été.
+Une Schicht du 11.08 naît de `dayDate()` à **minuit locale**, c'est-à-dire
+22:00 UTC la veille :
+
+```
+borne von (ISO)  2026-08-11T00:00:00Z   →  11.08 02:00 locale
+date de l'Einsatz 2026-08-10T22:00:00Z  →  11.08 00:00 locale
+e.date < zv  →  EXCLU        écart : 120 minutes
+```
+
+L'Einsatz tombait **avant sa propre borne de début**. Et le formulaire
+pré-remplit `von = bis = le jour de l'Einsatz` : **le cas par défaut était
+précisément le seul qui ne pouvait jamais correspondre.**
+
+## La divergence, dans le même fichier
+
+La boucle du **registre** s'en sortait par une tolérance d'un jour :
+
+```js
+if(von && e.date < new Date(von.getTime()-86399000)) return false;   // registre
+if(zv  && e.date < zv)                               return false;   // manuel
+```
+
+Même règle, deux écritures, **une seule protégée**. La signature de ce dépôt.
+
+## Ce qui l'a rendu silencieux
+
+`buildGeld` range pourtant ces factures dans **`unmatched`** — une liste
+qu'**aucun écran ne lit** (seuls les tests la connaissaient). Une facture payée
+disparaissait **sans un mot**. Même famille que les n°31, n°52 et n°72 : *une
+valeur construite, et personne pour la consommer.*
+
+## La correction
+
+`tagStart()` / `tagEnde()` ramènent la période à ce qu'elle désigne — **des
+jours locaux**, du premier au dernier instant — au lieu d'instants UTC.
+
+## Vérifié à l'écran — prod `BbtR6B2Q`
+
+| | avant | après |
+|---|---|---|
+| MIT ERLÖS | 0 | **3** |
+| ERLÖS DER PERIODE | 0,00 € | **1800,00 €** |
+| BAU-001 · carte | VERLUST | **⬇ 900,00 € · GEWINN 900,00 €** |
+
+Et **ça remonte jusqu'à la Statistik** — `Rentabilität je Baustelle` :
+
+```
+FINALTEST-BAU-001   900,00 €   2847,10 €   -1947,10 €   -216.3 %
+FINALTEST-BAU-006   500,00 €   2924,96 €   -2424,96 €   -485 %
+FINALTEST-BAU-004   400,00 €   2861,68 €   -2461,68 €   -615.4 %
+```
+
+## Ce que la même simulation a CONFIRMÉ comme sain
+
+- **Les coûts remontent** : inventaire de **15 570,46 €** sur 9 catégories,
+  dont les dérivées que personne ne saisit (Kfz-Steuern & Versicherungen
+  14 491,14 € · Material 600 € · Ausbildung 450 € · carburant réel 29,32 €).
+- **Accepter les 39 Vorschläge de Zuordnung ne change aucun chiffre** — et
+  c'est **voulu** : `effektiveZuordnung` rend la même affectation pour un
+  `vorschlag` et un `bestaetigt`. L'acceptation est une *signature*, pas un
+  recalcul. Vérifié dans le code avant de crier au défaut.
+
+## Une hypothèse que j'ai dû jeter
+
+J'ai d'abord cru que les Schichten non confirmées sortaient de la base
+d'allocation (l'alarme disait *« 1 Schichten nicht bestätigt »*). **Testé sur
+`BAU-001` du 11.08, confirmée ✓1/1 : sa facture ne comptait pas davantage.**
+L'hypothèse était fausse, et c'est ce test qui a forcé à chercher la vraie
+cause.
+
+**Banc :** 7 mesures. Suite **5696/5696**.
