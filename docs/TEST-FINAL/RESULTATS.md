@@ -4509,3 +4509,88 @@ endroit.*
 (Unterkunft et Fahrgemeinschaft, mesurés en production). Le n°56 ne l'est
 qu'au code et au banc — et ce test a passé sa campagne à démontrer que **cela
 ne suffit pas**. À jouer à la prochaine session, en production.
+
+---
+
+# n°56 — VÉRIFIÉ À L'ÉCRAN, EN PRODUCTION (11.08.2026)
+
+Bundle `index-zU8E_udM.js`, `josan-cockpit.de`, session authentifiée.
+**Les six routages sont mesurés à la cloche du profil destinataire**, pas
+seulement au banc. La dette ouverte à la section précédente est soldée.
+
+## Le défaut, lisible dans les données avant toute manipulation
+
+Sonde en lecture seule sur `spiegel:state:notifv2` (124 avis) :
+
+| Type | Ce qui existait |
+|---|---|
+| `nachtrag_eingereicht` | **`dispo:chefin` seul** (N-001) |
+| `nachtrag_abrechenbar` | **`dispo:lnb` seul** (N-001) |
+| les quatre autres | jamais émis |
+
+Les avis d'avant le correctif portent l'id ancien (`nt-ein:hw151yc`) ; ceux
+d'après portent le destinataire dans l'id (`nt-ein:statistiker:rx89tej`).
+**Le défaut et son correctif se lisent côte à côte dans la même cloche** :
+le Projektmanager voit N-002 « abrechenbar » et ne voit pas N-001.
+
+## Les six mesures
+
+| Événement | SOLL | Cloche mesurée | Clic mène à |
+|---|---|---|---|
+| `nachtrag_eingereicht` | chefin + **statistiker** | Statistiker « Benachrichtigungen (4) », N-002 en ZU ERLEDIGEN | Projekte & Nachträge ✓ |
+| `nachtrag_abrechenbar` | lnb + **projektmanager** | Projektmanager (3), « N-002 genehmigt — abrechenbar » | Projekte & Nachträge ✓ |
+| `unterkunft_zuordnung_geaendert` | **unterkunft** + einsatzleiter | Unterkunft (3), « Unterkunft zugeordnet: FINALTEST-BAU-001 » | Unterkunft ✓ |
+| `unterkunft_vertrag_beendet` | **unterkunft** + verwaltung | Unterkunft (3), « Unterkunft-Vertrag beendet » | Unterkunft ✓ |
+| `fahrgemeinschaft_storno` | **fahrgemeinschaft** + einsatzleiter | Fahrgemeinschaft (2), « Fahrgemeinschaft neu ordnen » | Fahrgemeinschaft ✓ |
+| `fahrgemeinschaft_abgelehnt` | **fahrgemeinschaft** + einsatzleiter | Fahrgemeinschaft (2), « Fahrgemeinschaft abgelehnt » | Fahrgemeinschaft ✓ |
+
+La cible est bien **différenciée par destinataire** là où elle doit l'être :
+`nachtrag_abrechenbar` ouvre `projekte` pour le Projektmanager et `ln` pour le
+LN-Management. Mesuré, pas déduit.
+
+## Ce qu'il a fallu monter pour y arriver
+
+Les deux avis Fahrgemeinschaft ne s'émettent pas sur commande — et c'est le
+plus instructif de la session.
+
+**`storno`** n'est émis que si la FG **survit partiellement**
+(`wirkung === "pruefen"`). Or `nochGeplantNamen` ne compte que les entrées **du
+même chantier** : annuler le bloc emporte tout le monde → « aufloesen », aucun
+avis. Il a fallu un **second bloc FINALTEST-BAU-002 le 10.08** contenant MA-01,
+pour que l'annulation du premier laisse MA-01 planifié et retire MA-04.
+Résultat mesuré : FG passée en « Problem », texte
+« FINALTEST-MA-04 fährt nicht mehr mit; FINALTEST-MA-01 muss neu organisiert werden ».
+
+**`abgelehnt`** exige un Vorschlag, donc un groupe de deux personnes au moins
+partant du même point. Les FINALTEST-MA n'avaient **aucun Startpunkt** — l'écran
+le disait lui-même (« keine Adresse hinterlegt »). Trois champs renseignés
+(MA-01, MA-02, MA-03, même adresse) et l'analyse a produit
+« SEHR GUT GEEIGNET · Fahrer FINALTEST-MA-01 🚐 FINALTEST-FZ-01 ».
+
+**La leçon de méthode :** ma lecture de `spiegel:plan:week:*` en JavaScript
+disait « aucun jour n'a deux personnes sur un même chantier ». **C'était faux.**
+L'écran montrait trois personnes sur FINALTEST-BAU-001 le 10.08. La structure
+imbriquée des blocs m'avait échappé. *Encore une fois : l'écran dit vrai, la
+lecture indirecte se trompe.*
+
+## Deux observations recueillies au passage — à décider par Wilfrid
+
+Ni l'une ni l'autre n'est un défaut du n°56 ; les deux sont réelles et vues.
+
+**1 · Le libellé doublé.** La boîte « Grund für diesen Status? » affiche
+`Grund (optional) (optional)`. Le suffixe est ajouté à un label qui le contient
+déjà. Cosmétique, sûr à corriger.
+
+**2 · Deux `window.prompt()` survivants.** `UnterkunftVertraege.beenden` et
+`FgVorschlaege.ablehnen` demandent leur motif par un `prompt()` natif, alors que
+la maison possède sa propre boîte asynchrone `frage()` — celle-là même qui
+demande le motif d'un changement de statut, avec champ multiligne et libellés
+traduits. **Mesuré ici :** dans un contexte où `prompt()` est refusé, le clic sur
+« ⏹ Vertrag beenden » et sur « ✗ Ablehnen (mit Grund) » ne produit **rien** :
+pas d'erreur, pas de toast, bouton mort. L'app tourne aussi sur mobile et en
+six langues ; `prompt()` n'est ni traduit dans ses boutons, ni garanti. Le
+risque n'est pas théorique — je l'ai rencontré deux fois cette session.
+
+## État du n°56
+
+**CLOS.** Six routages, six cloches, six écrans d'arrivée. Rien ne reste dû.
