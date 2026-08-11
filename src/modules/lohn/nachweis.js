@@ -119,8 +119,16 @@ const TAGE_KURZ = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
  *  négatif — un compte-temps faux sur un document officiel. Le Soll du bureau
  *  vient de ses propres Konditionen (`bueroSoll().monat`). `null` = le contrat
  *  décide, comme avant. */
+/** `ohneEigenenSoll` — Test final 11.08 · DÉFAUT n°63. Le repli « null = le
+ *  contrat décide » est juste pour le Nachweis Baustelle, et FAUX pour celui du
+ *  bureau : tant que les Konditionen Büro ne sont pas saisies, 7,5 h de bureau
+ *  se jugeaient contre les 168 h du contrat de CHANTIER — Unterdeckung de
+ *  160,5 h et AZK NEU −160,5 sur un document officiel. Mesuré en production.
+ *  Mettre le Soll à 0 ne vaut pas mieux : l'écart deviendrait un Aufbau de
+ *  +7,5 h, un crédit d'heures tout aussi imaginaire.
+ *  Sans Soll propre, il n'y a pas d'AZK — on le DIT au lieu de l'inventer. */
 export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = [],
-  azkVormonat = 0, sollStunden = null }) {
+  azkVormonat = 0, sollStunden = null, ohneEigenenSoll = false }) {
   const ma = maByName(sd, name) || { name };
   // Bloc 12 : le Soll vient du contrat, mais son VOLUME reste réglable
   // (sd.vertragStunden) — le catalogue ne fournit que les défauts.
@@ -129,7 +137,8 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
   // document Büro se juge contre SON propre Soll, sans toucher au reste.
   const vertrag = (+sollStunden > 0)
     ? { ...(vertragRoh || { label: "Büro" }), stunden: +sollStunden, label: "Büro-Soll" }
-    : vertragRoh;
+    // n°63 : un document sans Soll propre n'emprunte PAS celui du chantier.
+    : ohneEigenenSoll ? null : vertragRoh;
   const saetze = nachweisSaetze(sd);
   const vma = vmaRegel(sd);
   const mitZuschlag = zuschlaegeErlaubt(ma);
@@ -267,14 +276,21 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
     ? azkMonat({ soll: vertrag.stunden,
         ist: regel === "zuschlag" ? Math.min(azkIstStunden, vertrag.stunden) : azkIstStunden,
         vormonat: azkVormonat })
-    : { soll: 0, ist: azkIstStunden, vormonat: +azkVormonat || 0, aufbau: 0, abbau: 0, neu: +azkVormonat || 0, unterdeckung: false, ohneVertrag: true };
+    // n°63 : deux silences différents — « aucun contrat » et « pas de Soll
+    // pour CE document ». Le compte ne bouge ni dans un cas ni dans l'autre,
+    // mais l'écran doit pouvoir nommer la bonne cause.
+    : { soll: 0, ist: azkIstStunden, vormonat: +azkVormonat || 0, aufbau: 0, abbau: 0,
+      neu: +azkVormonat || 0, unterdeckung: false,
+      ohneVertrag: !ohneEigenenSoll, ohneBueroSoll: !!ohneEigenenSoll };
 
   // ---------- 5. L'en-tête + les contrôles du template ----------
   const zusatzStunden = R2(Object.values(lohnkosten.funktionen).filter((x) => x.zusatz).reduce((s, x) => s + x.stunden, 0));
   const kopf = {
     firma: "Josan GmbH", titel: "Stundenzettel – Zusammenstellung",
     mitarbeiter: ma.name, monat, jahr: monat.slice(0, 4),
-    standArbeitsvertrag: vertrag ? `${vertrag.label}` : "—",
+    // n°63 : le document Büro imprimait « Vollzeit 168 h » — le contrat de
+    // CHANTIER — en tête d'un relevé de bureau. Il dit maintenant ce qui manque.
+    standArbeitsvertrag: vertrag ? `${vertrag.label}` : (ohneEigenenSoll ? "Büro-Soll nicht hinterlegt" : "—"),
     grundlohnStunden: grundStunden, zusLohnkStunden: zusatzStunden, gesLohnStunden: grundStunden,
   };
   const summeZeilen = R2(zeilen.reduce((s, z) => s + z.std, 0));

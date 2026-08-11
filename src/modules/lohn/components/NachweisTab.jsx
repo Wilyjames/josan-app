@@ -146,10 +146,15 @@ export default function NachweisTab({ einsaetze, sd, toast, suche }) {
     // et se juge contre son propre Soll.
     return nachweisMonat({ monat, name: ma.name, sd, einsaetze: [],
       kategorien: nurBuero ? kategorienAlle : bueroTage, azkVormonat,
-      sollStunden: bueroSollMonat });
+      // n°63 : sans Konditionen Büro, ce document ne se juge contre RIEN — et
+      // surtout pas contre le contrat de chantier.
+      sollStunden: bueroSollMonat, ohneEigenenSoll: !bueroSollMonat });
   }, [ma, monat, sd, kategorienAlle, bueroTage, azkVormonat, nurBuero, bueroSollMonat]);
 
   const n = aktiv === "buero" ? nBuero : nBaustelle;
+  // n°63 : le compte n'a AUCUNE référence — ni contrat, ni Soll propre au
+  // document. Ce qui suit ne se mesure pas ; l'écran ne doit pas le chiffrer.
+  const ohneBezug = !!(n && n.azk && (n.azk.ohneVertrag || n.azk.ohneBueroSoll));
 
   // Bloc 12 : le journal AZK — chaque mouvement (Datum, Aufbau/Abbau/Korrektur,
   // Stunden, Grund, Schicht, Autor, Saldo davor → danach), jusqu'au mois choisi.
@@ -322,10 +327,14 @@ export default function NachweisTab({ einsaetze, sd, toast, suche }) {
                 <div className="ln-panel-t">{tt("AZK")}</div>
                 <div className="table-scroll">
                 <table className="tbl"><tbody>
-                  {/* Bloc 12 : Soll, Ist et Überschreitung stehen ausdrücklich da. */}
-                  <tr><td>{tt("Sollstunden (Vertrag)")}</td><td className="r">{fs(n.azk.soll)}</td></tr>
+                  {/* Bloc 12 : Soll, Ist et Überschreitung stehen ausdrücklich da.
+                      n°63 : sans référence (aucun contrat, ou pas de Soll Büro),
+                      un « Soll 0 » et une « Überschreitung 7,5 » se lisent comme
+                      des mesures — ce sont des vides. On les montre comme tels ;
+                      seules les heures FAITES restent un fait. */}
+                  <tr><td>{tt("Sollstunden (Vertrag)")}</td><td className="r">{ohneBezug ? "—" : fs(n.azk.soll)}</td></tr>
                   <tr><td>{tt("Iststunden")}</td><td className="r">{fs(n.azk.ist)}</td></tr>
-                  <tr><td>{tt("Überschreitung")}</td><td className="r">{fs(Math.max(0, n.azk.ist - n.azk.soll))}</td></tr>
+                  <tr><td>{tt("Überschreitung")}</td><td className="r">{ohneBezug ? "—" : fs(Math.max(0, n.azk.ist - n.azk.soll))}</td></tr>
                   <tr><td>{tt("AZK Vormonat")}</td><td className="r">{fh(n.azk.vormonat)}</td></tr>
                   <tr><td>{tt("AZK Aufbau (−)")}</td><td className="r">{fh(n.azk.aufbau)}</td></tr>
                   <tr><td>{tt("AZK Abbau (+)")}</td><td className="r">{fh(n.azk.abbau)}</td></tr>
@@ -334,6 +343,8 @@ export default function NachweisTab({ einsaetze, sd, toast, suche }) {
                 </div>
                 {n.azk.ohneVertrag &&
                   <div className="hint">{tt("Kein Vertrag hinterlegt — das AZK rechnet erst, wenn die Vertragsart (Konditionen/Stundenlöhne) gesetzt ist.")}</div>}
+                {n.azk.ohneBueroSoll &&
+                  <div className="hint">{tt("Kein Büro-Soll hinterlegt — dieses Konto rechnet erst mit eigenen Büro-Konditionen. Der Baustellen-Vertrag gilt hier NICHT.")}</div>}
                 {n.azk.unterdeckung &&
                   <div className="hint" style={{ color: "#C0392B" }}>{tt("Unterdeckung: das Konto ist im Minus.")}</div>}
               </div>

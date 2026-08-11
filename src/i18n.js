@@ -2345,6 +2345,27 @@ Object.assign(I18N.fr,{
   "Die Analyse gruppiert nach Startpunkt (aktive Unterkunft vor Wohnadresse), Abfahrtszeit und RICHTUNG (Umweg-Rechnung). Sie schlägt vor und erklärt warum — bestätigt oder abgelehnt wird von Hand, mit Grund.":"L'analyse regroupe par point de départ (le logement actif prime sur l'adresse personnelle), heure de départ et DIRECTION (calcul du détour). Elle propose et explique pourquoi — la validation ou le refus se fait à la main, avec motif.",
 });
 
+// n°63 (11.08) — le Nachweis Büro ne se juge pas contre le contrat de chantier.
+// Cinq langues, parce que le banc i18n l'exige et qu'il a raison : ce texte
+// explique pourquoi un compte-temps reste vide sur un document officiel.
+const N63_SOLL = "Kein Büro-Soll hinterlegt — dieses Konto rechnet erst mit eigenen Büro-Konditionen. Der Baustellen-Vertrag gilt hier NICHT.";
+const N63_KOPF = "Büro-Soll nicht hinterlegt";
+Object.assign(I18N.fr, {
+  [N63_SOLL]:"Aucun Soll bureau enregistré — ce compte ne calcule qu'avec ses propres conditions bureau. Le contrat de chantier ne s'applique PAS ici.",
+  [N63_KOPF]:"Soll bureau non enregistré" });
+Object.assign(I18N.en, {
+  [N63_SOLL]:"No office target hours set — this account only calculates with its own office conditions. The site contract does NOT apply here.",
+  [N63_KOPF]:"Office target hours not set" });
+Object.assign(I18N.tr, {
+  [N63_SOLL]:"Ofis hedef saati tanımlı değil — bu hesap yalnızca kendi ofis koşullarıyla hesaplar. Şantiye sözleşmesi burada geçerli DEĞİLDİR.",
+  [N63_KOPF]:"Ofis hedef saati tanımlı değil" });
+Object.assign(I18N.pl, {
+  [N63_SOLL]:"Brak wymiaru godzin biurowych — to konto liczy dopiero z własnymi warunkami biurowymi. Umowa budowlana NIE obowiązuje tutaj.",
+  [N63_KOPF]:"Brak wymiaru godzin biurowych" });
+Object.assign(I18N.ro, {
+  [N63_SOLL]:"Nicio normă de birou înregistrată — acest cont calculează doar cu propriile condiții de birou. Contractul de șantier NU se aplică aici.",
+  [N63_KOPF]:"Normă de birou neînregistrată" });
+
 const LOCALES={de:"de-DE",fr:"fr-FR",en:"en-GB",tr:"tr-TR",pl:"pl-PL",ro:"ro-RO"};
 function activeLocale(){return LOCALES[LANG]||LOCALES.de;}
 

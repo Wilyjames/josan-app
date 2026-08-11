@@ -5266,3 +5266,100 @@ même quand la Durchführung affirme que la Schicht a eu lieu.* S-102 renforcé.
 Tout est revenu à l'identique : MA-01 · 2 Einsätze · 14:00 · **277,07 €**,
 total **5 · 36:30 · 277,07 €**. Les deux entrées de Verlauf restent — un
 Verlauf ne se corrige jamais, et c'est très bien ainsi.
+
+---
+
+# DÉFAUT n°63 — LE NACHWEIS BÜRO EMPRUNTAIT LE CONTRAT DU CHANTIER
+
+Trouvé sur une question de Wilfrid : *« as-tu testé les ÜZ, FZ, AZK etc,
+Lohnsteuer ? »* — non, et l'AZK cachait ceci.
+
+## Le fait, mesuré en production
+
+Nachweis **Büro** de FINALTEST-MA-01, août 2026 :
+
+```
+Stand – Arbeitsvertrag: Vollzeit 168 h      ← le contrat de CHANTIER
+Sollstunden (Vertrag)  168
+Iststunden               7,5
+AZK Abbau (+)          160,5
+AZK NEU               -160,5                ← « Unterdeckung », en rouge
+```
+
+Un compte-temps faux sur un **document officiel** — et précisément ce que le
+n°143 (09.08) existait pour supprimer : *« 32 h de bureau comparées à 168 h
+affichaient une sous-couverture de 136 h et un AZK massivement négatif »*.
+
+## Pourquoi le correctif du n°143 ne suffisait pas
+
+La bascule `sollStunden` était en place et bien branchée. Mais son repli —
+*« `null` = le contrat décide, comme avant »* — renvoyait au contrat de
+**chantier** tant que les Konditionen Büro n'étaient pas saisies. Et la clé
+`state:buerokonfig` **n'existe pas** dans cette installation.
+
+Le mécanisme marchait ; c'est son défaut par omission qui mentait.
+
+**Et mettre le Soll à 0 n'aurait pas mieux valu :** `azkMonat({soll:0, ist:7.5})`
+rend `aufbau: 7,5` — un crédit d'heures tout aussi imaginaire. Un banc le
+démontre plutôt que de l'affirmer.
+
+## La correction
+
+`ohneEigenenSoll` : un document sans Soll propre **n'emprunte pas** celui du
+chantier. Trois choses en dépendaient, toutes fausses sur le document Büro :
+l'AZK, l'ÜZ (`ueberzeitStd`), et l'en-tête `standArbeitsvertrag` qui imprimait
+« Vollzeit 168 h ».
+
+Deux silences distincts, pour que l'écran nomme la bonne cause :
+`ohneVertrag` (aucun contrat) et **`ohneBueroSoll`** (pas de Soll pour CE
+document) — le premier existait, le second manquait.
+
+**La queue du même défaut, trouvée à la revérification :** « Überschreitung
+**7,5** » restait affiché alors que la cible venait de disparaître. Un
+dépassement de rien. Généralisé : sans référence, `Sollstunden` et
+`Überschreitung` valent « — », dans les deux silences.
+
+## Vérifié à l'écran — `index-B_taqXzV.js`
+
+| | Avant | Après |
+|---|---|---|
+| Stand – Arbeitsvertrag | Vollzeit **168 h** | **Büro-Soll nicht hinterlegt** |
+| Sollstunden (Vertrag) | 168 | **—** |
+| Iststunden | 7,5 | 7,5 |
+| Überschreitung | 7,5 | **—** |
+| AZK Abbau (+) | **160,5** | **—** |
+| AZK NEU | **−160,5** rouge | **—** |
+
+Plus une phrase : *« Kein Büro-Soll hinterlegt — dieses Konto rechnet erst mit
+eigenen Büro-Konditionen. Der Baustellen-Vertrag gilt hier NICHT. »*, traduite
+dans les **cinq langues** — le banc i18n l'exige, et il a raison : ce texte
+explique pourquoi un compte officiel reste vide.
+
+**Seules les heures FAITES restent un chiffre.** Tout ce qui ne se mesure pas
+se montre comme tel.
+
+**Banc :** 9 mesures, dont une qui rejoue l'erreur miroir (`soll: 0` → Aufbau
+7,5) et deux qui protègent le Nachweis Baustelle. **5528/5528.**
+
+## RÉPONSE À LA QUESTION — ce qui est mesuré, ce qui ne l'est pas
+
+| | État |
+|---|---|
+| **NZ** Nachtzuschlag | **mesuré** — 5,57 h → 25,07 €, fenêtre 23:00-06:00 proratisée |
+| **AZK** Büro | **mesuré** — c'est le n°63 ci-dessus |
+| **AZK** Baustelle | **non vérifié** — 168 Soll / 70 Ist s'affichent, jamais confrontés |
+| **ÜZ** Überstunden | **JAMAIS EXERCÉ** — « — » partout ; exige un dépassement du volume contractuel avec `ueberzeitRegel: "zuschlag"` |
+| **SZ** Sonntagszuschlag | **JAMAIS EXERCÉ** — aucune Schicht un dimanche dans l'univers de test |
+| **FZ** Feiertagszuschlag | **JAMAIS EXERCÉ** — aucune Schicht un jour férié |
+| **Lohnsteuer** | **hors périmètre, par construction** |
+
+**Sur la Lohnsteuer.** L'app ne la calcule pas et ne doit pas : elle s'arrête au
+**Brutto** et transmet au Steuerberater la **Steuerklasse (§38b EStG)** dans le
+CSV mensuel, plus les **Lohnarten DATEV** stables (1000 = Grundlohn, 8100+ par
+Zuschlag). Ce n'est pas un trou du test, c'est la frontière du produit — mais
+elle méritait d'être dite plutôt que supposée.
+
+**ÜZ, SZ et FZ restent à jouer** : trois majorations qui touchent l'argent et
+qu'aucune mesure n'a encore traversées. Le taux FZ a déjà causé un écart
+documenté (gabarit 100 % contre règle 125 %, 36 € sur une journée) — raison de
+plus.
