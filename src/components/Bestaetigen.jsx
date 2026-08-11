@@ -25,20 +25,8 @@ import { useEffect, useRef, useState } from "react";
 import { tt } from "../i18n.js";
 import { C } from "../styles.js";
 import { wortStimmt } from "../lib/frage.js";
-
-// ------------------------------------------------------------
-//  Test final 11.08 — LE LIBELLÉ QUI SE RÉPÈTE.
-//  Vu à l'écran en production : « Grund (optional) (optional) ». La boîte
-//  ajoutait sa mention à un libellé qui la portait déjà. Même chose côté
-//  obligatoire : « Grund für das Zurücksetzen (Pflicht) * ».
-//  On ne réécrit pas les vingt appelants : la boîte se tait quand le libellé
-//  a déjà dit ce qu'elle allait dire.
-// ------------------------------------------------------------
-export function labelZusatz(label, pflicht) {
-  const l = String(label || "");
-  if (pflicht) return /\*|\bpflicht\b|\bobligatoire\b|\bzorunlu\b/i.test(l) ? "" : " *";
-  return /\boptional\b|\bfacultatif\b|\boptionnel\b/i.test(l) ? "" : ` (${tt("optional")})`;
-}
+// La règle du libellé vit dans son fichier (Fast Refresh + testabilité).
+import { labelZusatz } from "./bestaetigenLabel.js";
 
 export default function Bestaetigen({
   titel, text, details = null,

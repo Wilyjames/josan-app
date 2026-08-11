@@ -97,8 +97,15 @@ export default function AuthGate() {
 
   useEffect(() => {
     // Lien d'invitation ou de réinitialisation → écran "définir mon mot de passe"
-    supabase.auth.getSession().then(({ data }) => setSession(data.session));
+    // 11.08 — l'effacement de `ladeFehler` a MIGRÉ ici, depuis le corps de
+    // l'effet de chargement (où il posait un state de façon synchrone). Le
+    // comportement est identique : une session nouvelle efface l'erreur de
+    // LECTURE de l'ancienne, sinon l'écran « Verbindung fehlt » survivrait à
+    // une reconnexion réussie. Ici c'est un CALLBACK d'événement, pas un corps
+    // d'effet — et le bouton « Erneut versuchen » fait déjà son propre reset.
+    supabase.auth.getSession().then(({ data }) => { setLadeFehler(null); setSession(data.session); });
     const { data: sub } = supabase.auth.onAuthStateChange((event, s) => {
+      setLadeFehler(null);
       setSession(s);
       if (event === "PASSWORD_RECOVERY") setRecovery(true);
     });
@@ -109,7 +116,6 @@ export default function AuthGate() {
   useEffect(() => {
     if (!session) return;
     let cancel = false;
-    setLadeFehler(null);
     supabase.from("profiles").select("role,drole,mitarbeiter_id,email,aktiv").eq("id", session.user.id).maybeSingle()
       .then(async ({ data, error }) => {
         if (cancel) return;

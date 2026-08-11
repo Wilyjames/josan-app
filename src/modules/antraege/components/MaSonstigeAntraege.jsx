@@ -105,7 +105,8 @@ function AntragBlock({ me, mitarbeiter, sa, toast, fixTyp, week }) {
       if (datei) { dateiId = uid(); await saveFile(dateiId, datei); fname = datei.name; }
       // `schichtKey` ne sert qu'au <select> ; ce qui part au magasin est la
       // référence complète — c'est elle qui permettra d'écrire le plan.
-      const { schichtKey, ...rest } = f;
+      const rest = { ...f };
+      delete rest.schichtKey;
       await sa.antragStellen({ ...rest, dateiId, fname, mitarbeiterId: me.id, name: me.name,
         schichtRef: gewaehlt ? { ...gewaehlt } : null });
       toast && toast("✓ " + tt("Antrag gesendet")); setF({ ...LEER, typ: fixTyp || "tausch" }); setDatei(null);

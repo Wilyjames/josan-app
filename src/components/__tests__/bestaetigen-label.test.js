@@ -1,7 +1,7 @@
 // Test final 11.08 — « Grund (optional) (optional) », vu à l'écran.
 // La boîte ajoutait sa mention à un libellé qui la portait déjà.
 import { describe, it, expect } from "vitest";
-import { labelZusatz } from "../Bestaetigen.jsx";
+import { labelZusatz } from "../bestaetigenLabel.js";
 
 describe("labelZusatz · la boîte ne répète pas ce que le libellé a déjà dit", () => {
   it("le libellé porte déjà « (optional) » → rien n'est ajouté", () => {

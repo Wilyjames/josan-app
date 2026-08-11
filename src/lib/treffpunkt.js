@@ -35,7 +35,9 @@ export function treffpunktTeile(tp) {
   let url = m[0].replace(/[),.;]+$/, "");
   const text = (roh.slice(0, m.index) + roh.slice(m.index + m[0].length))
     .replace(/\s{2,}/g, " ").replace(/^[\s,;·-]+|[\s,;·-]+$/g, "").trim();
-  let host = "";
+  // Pas d'initialisation morte : le catch sort, donc `host` est
+  // toujours affecté quand on le lit.
+  let host;
   try { host = new URL(url).hostname.replace(/^www\./i, ""); }
   catch { return { text: roh, url: null, host: "" } // pas une URL exploitable : on n'invente rien
     ; }
