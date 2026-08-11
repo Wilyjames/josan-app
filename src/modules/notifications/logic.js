@@ -22,10 +22,47 @@ export const PRIO_RANG = { kritisch: 0, wichtig: 1, info: 2 };
  *  ce profil — jamais en diffusion générale à tous les Dispo.
  *  `an:'dispo'` reste réservé au tronc commun (planning, urgences).
  *  Côté MA : 'ma:*' = tous les Mitarbeiter, 'ma:<id>' = ciblé. */
+// ------------------------------------------------------------
+//  n°59 (11.08) — L'ADMINISTRATOR AVAIT UNE CLOCHE QUI NE POUVAIT PAS SONNER.
+//
+//  Mesuré en production : 13 profils sur 14 avaient un compteur, l'Administrator
+//  aucun. Cause : `dispo:master` n'existe NULLE PART dans le code applicatif —
+//  0 avis sur 142 lui étaient adressés, et aucune diffusion `an:'dispo'` non
+//  plus. Sa cloche ne pouvait donc rien afficher, jamais.
+//
+//  Décision de Wilfrid (11.08) : l'Administrator VOIT TOUT. C'est cohérent avec
+//  ce qu'il est déjà — le seul profil qui a accès à tous les écrans. On ne
+//  l'adresse pas pour autant : aucun émetteur ne change, aucun autre profil ne
+//  perd quoi que ce soit. C'est une règle de LECTURE, pas d'émission.
+//
+//  Ce qu'elle ne fait PAS : les avis des Mitarbeiter (`ma:*`, `ma:<id>`) restent
+//  hors de sa cloche — ils appartiennent aux personnes, pas à la Disposition.
+//  Et la lecture reste personnelle (n°54) : `nsVon` range l'état lu sous
+//  `dispo:master`, donc lire ici ne marque rien comme lu chez l'Einsatzleitung.
+// ------------------------------------------------------------
+export const SIEHT_ALLE_DISPO = "master";
+
+/** Vrai si `an` vise un profil Dispo QUI EXISTE (tronc commun ou domaine ciblé).
+ *
+ *  Le rôle est vérifié contre `DISPO_ALLOW` — et c'est délibéré : un avis
+ *  adressé à `dispo:GibtEsNicht` est une faute de l'émetteur. Il ne doit
+ *  atterrir chez PERSONNE, pas même chez l'Administrator. Sans ce contrôle,
+ *  la règle du n°59 aurait transformé sa cloche en dépotoir des adresses
+ *  fautives, et le garde-fou « une notification adressée à personne ne prétend
+ *  pas être livrée » (szenario 15F ④) serait tombé. */
+export function istDispoZiel(an) {
+  const a = String(an || "");
+  if (a === "dispo") return true;
+  if (!a.startsWith("dispo:")) return false;
+  return Object.prototype.hasOwnProperty.call(DISPO_ALLOW, a.slice(6));
+}
+
 export function passtZuWho(n, who) {
   if (!n || !who) return false;
-  if (who.art === "dispo")
+  if (who.art === "dispo") {
+    if (who.drole === SIEHT_ALLE_DISPO) return istDispoZiel(n.an);
     return n.an === "dispo" || n.an === "dispo:" + (who.drole || "");
+  }
   return n.an === "ma:*" || n.an === "ma:" + who.id;
 }
 

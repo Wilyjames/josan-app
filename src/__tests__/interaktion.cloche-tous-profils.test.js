@@ -188,3 +188,65 @@ describe("n°56 · un avis atteint le métier dont il relève", () => {
     expect(compte("projektmanager"), "projektmanager").toBeGreaterThanOrEqual(1);
   });
 });
+
+// ============================================================
+//  n°59 (11.08) — LA DERNIÈRE CLOCHE MUETTE : L'ADMINISTRATOR.
+//
+//  Mesuré en production, profil par profil : 13 des 14 cloches portaient un
+//  compteur. L'Administrator, aucun — et pas par hasard : `dispo:master`
+//  n'existe NULLE PART dans le code applicatif. Sur 142 avis en base, zéro lui
+//  était adressé, et aucune diffusion `an:'dispo'` non plus. Sa cloche ne
+//  pouvait rien afficher, jamais.
+//
+//  Décision de Wilfrid : l'Administrator VOIT TOUT le Dispo. C'est une règle
+//  de LECTURE — aucun émetteur ne change, aucun profil ne perd rien.
+//
+//  Le banc ⑦ plus haut reste vrai et INCHANGÉ : master n'est toujours la cible
+//  d'aucun événement métier. Les deux choses sont distinctes, et il fallait
+//  les séparer pour ne pas se mentir : « personne ne lui écrit » n'est pas
+//  « il ne peut rien lire ».
+// ============================================================
+import { passtZuWho, wirdGeliefert, istDispoZiel } from "../modules/notifications/logic.js";
+
+describe("n°59 · l'Administrator voit tout le Dispo — et rien de plus", () => {
+  const admin = { art: "dispo", drole: "master" };
+
+  it("① il reçoit le domaine de CHAQUE profil, sans exception", () => {
+    const muets = PROFILE.filter((d) => !passtZuWho({ an: "dispo:" + d, typ: "t" }, admin));
+    expect(muets, `l'Administrator ne verrait pas : ${muets.join(", ")}`).toEqual([]);
+  });
+
+  it("② un avis de domaine lui est DÉLIVRÉ, cible comprise", () => {
+    expect(wirdGeliefert({ an: "dispo:kraftstoff", typ: "t", ziel: { view: "fuel" } }, admin)).toBe(true);
+    expect(wirdGeliefert({ an: "dispo:unterkunft", typ: "t", ziel: { view: "unterkunft" } }, admin)).toBe(true);
+  });
+
+  it("③ les avis des Mitarbeiter restent chez les personnes", () => {
+    expect(passtZuWho({ an: "ma:*" }, admin)).toBe(false);
+    expect(passtZuWho({ an: "ma:daniel-hebinger" }, admin)).toBe(false);
+  });
+
+  it("④ une adresse FAUTIVE n'atterrit chez personne — pas même chez lui", () => {
+    // Sans ce contrôle, sa cloche deviendrait le dépotoir des fautes de frappe
+    // et le garde-fou « adressée à personne » (szenario 15F ④) tomberait.
+    expect(istDispoZiel("dispo:GibtEsNicht")).toBe(false);
+    expect(passtZuWho({ an: "dispo:GibtEsNicht", typ: "t" }, admin)).toBe(false);
+    expect(istDispoZiel("dispo:")).toBe(false);
+    expect(istDispoZiel("")).toBe(false);
+    expect(istDispoZiel("ma:daniel-hebinger")).toBe(false);
+  });
+
+  it("⑤ l'exception s'arrête à lui : aucun AUTRE profil ne voit le domaine d'autrui", () => {
+    const tank = { an: "dispo:kraftstoff", typ: "t" };
+    const indiscrets = PROFILE
+      .filter((d) => d !== "master" && d !== "kraftstoff")
+      .filter((d) => passtZuWho(tank, { art: "dispo", drole: d }));
+    expect(indiscrets, `ces profils voient le carburant sans y avoir droit : ${indiscrets.join(", ")}`)
+      .toEqual([]);
+  });
+
+  it("⑥ chaque profil réel est un destinataire VALIDE — la liste ne peut pas vieillir", () => {
+    for (const d of PROFILE) expect(istDispoZiel("dispo:" + d), d).toBe(true);
+    expect(istDispoZiel("dispo"), "le tronc commun reste valide").toBe(true);
+  });
+});

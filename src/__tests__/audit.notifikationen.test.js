@@ -39,10 +39,20 @@ describe("A) chaque domaine atteint SON responsable — et lui seul", () => {
       `${DROLE_LABEL[besitzer]} muss seine eigene Domäne bekommen`).toBe(true);
   });
 
+  // n°59 (11.08) — l'Administrator est la SEULE exception, et elle est nommée
+  // ici pour qu'on la voie : il reçoit tout le Dispo parce qu'il ouvre tous les
+  // écrans. Le jour où un AUTRE profil apparaît dans `fremde`, ce banc tombe —
+  // c'est exactement son rôle.
   it.each(DOMAENEN)("$an n'inonde PAS les autres profils", ({ an, besitzer, ziel }) => {
     const n = { an, typ: "test", ziel };
     const fremde = PROFILE.filter((d) => d !== besitzer && wirdGeliefert(n, dispo(d)));
-    expect(fremde, `${an} landet auch bei: ${fremde.join(", ")}`).toEqual([]);
+    expect(fremde, `${an} landet auch bei: ${fremde.join(", ")}`)
+      .toEqual(besitzer === "master" ? [] : ["master"]);
+  });
+
+  it("l'Administrator voit CHAQUE domaine — sa cloche ne peut plus rester muette", () => {
+    for (const { an, ziel } of DOMAENEN)
+      expect(wirdGeliefert({ an, typ: "test", ziel }, dispo("master")), an).toBe(true);
   });
 });
 

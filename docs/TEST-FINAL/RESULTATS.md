@@ -4815,3 +4815,104 @@ Boîte rouverte sur FINALTEST-BAU-001 · Problem, bundle `index-DgevBmdP.js` :
 le champ affiche **« Grund (optional) »** — une seule fois. Capture prise, à
 comparer avec celle du même écran plus tôt dans la session, qui portait le
 doublon. Le statut a été remis à vide après la mesure : rien n'a bougé au plan.
+
+---
+
+# DÉFAUT n°59 — LA DERNIÈRE CLOCHE MUETTE : L'ADMINISTRATOR
+
+Trouvé, corrigé, déployé et **vérifié à l'écran** le 11.08.2026.
+
+## La question de Wilfrid
+
+> « le problème avec la cloche de notification centrale de tous les profils est résolu ? »
+
+Je ne l'ai pas déduit : j'ai fait la tournée des **14 profils** en production,
+cloche par cloche.
+
+| Profil | Cloche | | Profil | Cloche |
+|---|---|---|---|---|
+| Geschäftsführung | 20 | | Materialwirtschaft | 4 |
+| Einsatzleitung | 19 | | Teamleiter | 4 |
+| Fuhrpark | 13 | | Statistiker | 3 |
+| Verwaltung | 7 | | Kraftstoff | 3 |
+| LN-Management | 2 | | Unterkunft | 2 |
+| Lohnbuchhaltung | 2 | | Projektmanager | 2 |
+| Fahrgemeinschaft | 1 | | **Administrator** | **aucun compteur** |
+
+Les n°53 et n°56 sont bien clos — les quatre profils autrefois muets reçoivent.
+**Mais un treizième cas restait**, et c'est celui que Wilfrid utilise.
+
+## Le fait
+
+`"dispo:master"` **n'existe nulle part dans le code applicatif** — uniquement
+dans un fichier de test. En base : **0 avis sur 142** lui étaient adressés, et
+**aucune diffusion générale `an:"dispo"`** non plus. Sa cloche ne pouvait rien
+afficher, jamais.
+
+Ce n'était pas un oubli : le garde-fou ⑦ du n°53 admettait `master` comme seul
+profil muet, motif écrit — *« l'Administrator n'a pas de métier propre et voit
+tout par ailleurs »*.
+
+**Le raisonnement tenait sur l'émission et se trompait sur la lecture.**
+« Personne ne lui écrit » n'est pas « il ne peut rien lire ». Il a accès à tous
+les écrans ; sa cloche, elle, ne lui montrait rien. Décision de Wilfrid :
+l'Administrator **voit tout le Dispo**.
+
+## Le correctif
+
+Dans `passtZuWho` — une règle de **lecture**, pas d'émission. Aucun émetteur ne
+change, aucun profil ne perd quoi que ce soit :
+
+```js
+if (who.drole === SIEHT_ALLE_DISPO) return istDispoZiel(n.an);
+```
+
+Deux bornes, et la seconde vaut d'être dite :
+
+1. **Les avis des Mitarbeiter restent chez les personnes.** `ma:*` et `ma:<id>`
+   n'entrent pas dans sa cloche — ils n'appartiennent pas à la Disposition.
+   Et la lecture reste personnelle (n°54) : `nsVon` range l'état lu sous
+   `dispo:master`, donc lire ici ne marque rien comme lu ailleurs.
+
+2. **Une adresse FAUTIVE n'atterrit chez personne, pas même chez lui.**
+   `istDispoZiel` vérifie le rôle contre `DISPO_ALLOW`. Sans ce contrôle,
+   `dispo:GibtEsNicht` serait tombé dans sa cloche : elle serait devenue le
+   dépotoir des fautes de frappe, et le garde-fou « une notification adressée à
+   personne ne prétend pas être livrée » (szenario 15F ④) serait tombé —
+   **c'est ce banc qui me l'a appris**, en rougissant.
+
+## Les bancs — 12 mesures touchées, aucune affaiblie
+
+12 gardes ont rougi : toutes celles qui vérifient qu'un domaine n'atteint que
+son profil. Elles **nomment** désormais l'exception au lieu de l'ignorer :
+
+- `audit.notifikationen.test.js` — `toEqual(["master"])` au lieu de `[]`, plus
+  une mesure neuve : *l'Administrator voit CHAQUE domaine, sans exception* ;
+- `logic.test.js`, `ereignisse.test.js` — master sort de la liste des exclus et
+  passe en assertion explicite ;
+- `interaktion.cloche-tous-profils.test.js` — six mesures neuves, dont
+  ⑤ *l'exception s'arrête à lui* (aucun autre profil ne voit le domaine
+  d'autrui) et ⑥ *chaque profil réel est un destinataire valide*, dérivé de
+  `PROFILE` pour que la liste ne puisse pas vieillir.
+
+Le banc ⑦ du n°53 reste **inchangé et vrai** : master n'est toujours la cible
+d'aucun événement métier. Les deux faits sont distincts, et il fallait les
+séparer pour ne pas se mentir.
+
+**5496/5496** verts.
+
+## Vérifié à l'écran, en production
+
+Bundle `index-C_ZIe5_H.js`. Profil Administrator :
+**« Benachrichtigungen (96) »** — la cloche portait *aucun compteur* une heure
+plus tôt.
+
+Et le risque que j'avais signalé (une cloche noyée) **n'existe pas** : le
+panneau replie les 96 avis en une douzaine de lignes groupées — `8× fz_tuev`,
+`5× antrag_neu`, `3× nachtrag_eingereicht` … — avec « ➜ ALS NÄCHSTES » en tête
+et « einzeln zeigen » pour déplier. Le groupement était déjà là ; il fallait
+seulement lui donner quelque chose à grouper.
+
+## État de la cloche
+
+**14 profils sur 14 ont désormais une cloche qui sonne.** Mesuré, pas déduit.

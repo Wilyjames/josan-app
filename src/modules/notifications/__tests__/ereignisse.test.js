@@ -96,8 +96,10 @@ describe("A3 — materialGeplantNotif : ciblée Materialwirtschaft", () => {
   it("n'atteint QUE le profil Materialwirtschaft — jamais les autres Dispo ni les MA", () => {
     const n = materialGeplantNotif("Bf Bruchsal");
     expect(passtZuWho(n, { art: "dispo", drole: "material" })).toBe(true);
-    for (const drole of ["master", "chefin", "einsatzleiter", "lohn", "kraftstoff", "lnb", "statistiker"])
+    for (const drole of ["chefin", "einsatzleiter", "lohn", "kraftstoff", "lnb", "statistiker"])
       expect(passtZuWho(n, { art: "dispo", drole })).toBe(false);
+    // n°59 — l'Administrator voit tout le Dispo ; les MA, jamais.
+    expect(passtZuWho(n, { art: "dispo", drole: "master" })).toBe(true);
     expect(passtZuWho(n, { art: "ma", id: "daniel-hebinger" })).toBe(false);
   });
 });

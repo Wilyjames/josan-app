@@ -171,8 +171,18 @@ describe("routage strict par profil (Wortlaut 17.07, commit 4a23046)", () => {
   it("une notification de domaine n'atteint QUE son profil — jamais tous les Dispo", () => {
     const tank = { an: "dispo:kraftstoff", typ: "tankbeleg_fehlt" };
     expect(passtZuWho(tank, { art: "dispo", drole: "kraftstoff" })).toBe(true);
-    for (const drole of ["master", "chefin", "einsatzleiter", "lohn", "lnb", "material", "statistiker"])
+    for (const drole of ["chefin", "einsatzleiter", "lohn", "lnb", "material", "statistiker"])
       expect(passtZuWho(tank, { art: "dispo", drole })).toBe(false);
+    // n°59 — l'Administrator est la seule exception : il ouvre tous les écrans,
+    // il voit tout le Dispo. Aucun autre profil n'a ce droit.
+    expect(passtZuWho(tank, { art: "dispo", drole: "master" })).toBe(true);
+  });
+  it("n°59 · l'exception s'arrête à l'Administrator — et ne touche pas les MA", () => {
+    const tank = { an: "dispo:kraftstoff", typ: "tankbeleg_fehlt" };
+    expect(passtZuWho(tank, { art: "ma", id: "daniel-hebinger" })).toBe(false);
+    // l'inverse aussi : ce qui appartient à une personne ne monte pas chez l'Admin
+    expect(passtZuWho({ an: "ma:*" }, { art: "dispo", drole: "master" })).toBe(false);
+    expect(passtZuWho({ an: "ma:daniel-hebinger" }, { art: "dispo", drole: "master" })).toBe(false);
   });
   it("le tronc commun an:'dispo' reste visible pour chaque profil Dispo", () => {
     const plan = { an: "dispo", typ: "schicht_kritisch" };
