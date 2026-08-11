@@ -6251,3 +6251,99 @@ chaîne ⑥→⑨ ci-dessus vérifiée.
 laisse aucune trace, l'ancien ordre est reproduit pour montrer la faute, et les
 trois motifs sont distincts. **5661/5661**, trois messages traduits en cinq
 langues.
+
+---
+
+# S-108 · LE VORSCHUSS, DE LA DEMANDE À LA COUPE — **PASS**
+
+| # | Geste | Mesure |
+|---|---|---|
+| ① | MA-01 demande 300 € avec motif | `beantragt` |
+| ② | l'écran nomme le décideur | **`➜ zuständig: Geschäftsführung / Teamleiter`** |
+| ③ | la timeline du Vorschuss | `Eingereicht · In Prüfung · Genehmigt · Umgesetzt` — **pas** de « Wartet auf Kollegen » |
+| ④ | accord | `genehmigt` · **`abzugFaellig: 2026-08-15`** — le 15 du mois, accordé le 11 |
+| ⑤ | le Lohn est appelé | Prüfassistent : *« Vorschuss 300 € genehmigt, aber nicht abgezogen »*, **cliquable** |
+| ⑥ | le clic | onglet **Abzüge** + recherche pré-remplie sur **FINALTEST-MA-01** |
+| ⑦ | la coupe | `✂ Vom Lohn abgezogen — 300,00 €` · `abzuege:[{300, 2026-08}]` |
+| ⑧ | l'alerte s'éteint | `4 schwere Punkte` → **3**, la ligne disparaît |
+
+> **Wilfrid : « est-ce que la GF a approuvé ? »** — Non : `bearbeitetVon: master`.
+> L'Administrator a tranché, et la trace le nomme sans prétendre autre chose.
+> `kannBearbeiten` l'autorise ; l'écran, lui, désigne la GF. Dit, et accepté.
+
+## Où va le Abzug — la question de Wilfrid
+
+| Où | Ce qu'on y voit |
+|---|---|
+| l'Antrag | `abzuege[]`, statut `abgezogen`, daté |
+| onglet **Abzüge** | `✂ abgezogen · 2026-08` |
+| **Prüfassistent** | `−300,00 € Vorschüsse offen` · `33,28 € voraussichtliche Auszahlung` |
+| côté **Mitarbeiter** | dans SES Anträge : **« vom Lohn abgezogen »** |
+| **Nachweis** | **rien** — mesuré : le document s'arrête à `Lohnkosten-Gesamt 1341,29 €` |
+
+Le Nachweis totalise le **coût employeur** ; un Vorschuss remboursé n'est pas
+un coût. Décision de Wilfrid : *« ça doit être signalé, pas forcément dans le
+Nachweis — mais on doit voir le montant général et le montant avec les
+Abzüge. »*
+
+---
+
+# DÉFAUT n°72 — LE MONTANT « APRÈS RETENUES » N'EN CONNAISSAIT QU'UNE
+
+Wilfrid : *« que ce soit le carburant ou le Vorschuss ? où est-ce que c'est
+coupé ? »* Les deux sont coupés au **même endroit**, l'onglet Abzüge. Et
+`lohnZeilenAus` construit bien les deux — `vorschussOffen` **et**
+`kraftstoffAbzugOffen`. Mais la simulation ne déduisait que la première :
+
+```js
+auszahlung: R2(brutto - vorschuesse)      // pruefassistent.js:301
+```
+
+Un Mitarbeiter avec une retenue carburant lisait une **« voraussichtliche
+Auszahlung » trop haute** — et c'est le seul chiffre de l'app qui prétend dire
+ce qui sera versé. Même famille que n°31 et n°52 : *une valeur construite, et
+personne pour la consommer.*
+
+**Corrigé** : les deux se déduisent, chacune reste **nommée** à l'écran
+(`Vorschüsse offen`, `Kraftstoff-Abzüge offen`), et le total après retenues
+paraît dès qu'il en existe **une** — plus seulement un Vorschuss.
+
+**Banc :** 7 mesures. La ⑦ garde le Brutto intact : les deux montants
+coexistent, on n'en cache aucun.
+
+---
+
+# n°73 — LE VERLAUF PORTE MAINTENANT LES DEUX MONTANTS
+
+Wilfrid, en toutes lettres : *« on doit voir les Abzüge là concrètement dans
+le Verlauf … qu'on voie le montant SANS Abzüge, après le montant AVEC
+Abzüge … sehr sehr wichtig. »*
+
+La trace disait seulement *« Vom Lohn abgezogen (Gehalt 2026-08-15) »*. Pour
+savoir ce que la personne touche vraiment, il fallait rouvrir la paie du
+mois — et ce mois-là aura peut-être bougé entre-temps. **Les deux montants
+sont désormais figés au moment du geste.**
+
+Celui qui coupe doit donc connaître la paie : l'onglet Abzüge reçoit les mêmes
+entrées que Lohn-Monat et appelle **`berechneLohnMonat`**, la même fonction —
+*deux calculs pour un même chiffre finissent toujours par ne plus dire pareil.*
+
+**Mesuré à l'écran**, les deux traces côte à côte :
+
+```
+17:42  Vom Lohn abgezogen (Gehalt 2026-08-15)
+       ref: { betrag: 300, abgezogen: 300 }
+
+17:56  Vom Lohn abgezogen (Gehalt 2026-08-15)
+       — Lohn ohne Abzüge 333,28 €, mit Abzügen 183,28 €
+       ref: { …, bruttoVorher: 333.28, auszahlungNachher: 183.28 }
+```
+
+`333,28 − 150 = 183,28`. Dans la **phrase** pour qui lit le journal, dans la
+**référence** pour qui l'exploite.
+
+Et quand l'appelant ne peut pas calculer la paie, les deux valent `null` et la
+phrase ne les invente pas : *un chiffre absent vaut mieux qu'un chiffre faux.*
+
+**Banc :** 6 mesures, dont la ③ qui reproduit l'ancienne trace muette.
+**5674/5674.**

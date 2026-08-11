@@ -22,6 +22,7 @@ import { useLohnabzuege } from "../../kraftstoff/hooks.js";
 // n°115 : et la COUPE au salaire du 15.
 import { sonstigeAntraegeRepository } from "../../antraege/repository.js";
 import { abzugStand } from "../../antraege/logic.js";
+import { berechneLohnMonat } from "../logic.js";
 import { queryClient } from "../../../data/queryClient.js";
 
 const STATUS_CHIP = {
@@ -94,7 +95,8 @@ function AbzugZeile({ l, bestaetigen, ablehnen, toast }) {
   );
 }
 
-export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche }) {
+export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
+  einsaetze = [], sd = null, konfig = null, ist = {}, statusMap = null }) {
   const az = useLohnabzuege({ monat, bearbeiter });
   const summeOffen = az.offen.reduce((s, l) => s + (+l.betrag || 0), 0);
   // n°114/115 : les Vorschüsse — l'Übersicht ET la coupe au 15.
@@ -126,12 +128,41 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche 
   const [teilFuer, setTeilFuer] = useState(null);
   const [teilBetrag, setTeilBetrag] = useState("");
   const [teilGrund, setTeilGrund] = useState("");
+  // n°73 — LE VERLAUF DOIT MONTRER LES DEUX MONTANTS.
+  //
+  // Wilfrid : « on doit voir les Abzüge concrètement dans le Verlauf … qu'on
+  // voie le montant SANS Abzüge, après le montant AVEC Abzüge. Sehr sehr
+  // wichtig. » Une trace qui dit seulement « 300 € abgezogen » oblige à
+  // rouvrir la paie du mois pour savoir ce que la personne touche vraiment —
+  // et six mois plus tard, ce mois-là a peut-être bougé.
+  //
+  // Le Brutto vient de `berechneLohnMonat`, la MÊME fonction que l'écran
+  // Lohn-Monat : deux calculs pour un même chiffre finissent toujours par ne
+  // plus dire pareil.
+  const bruttoVon = useMemo(() => {
+    if (!sd || !einsaetze.length) return () => null;
+    const monatKey = (iso) => String(iso || "").slice(0, 7);
+    const cache = new Map();
+    return (name, monatIso) => {
+      const m = monatKey(monatIso) || monatKey(new Date().toISOString());
+      if (!cache.has(m)) cache.set(m, berechneLohnMonat({ einsaetze, sd, konfig, ist, monat: m, statusMap }));
+      const r = (cache.get(m).rows || []).find((x) => x.name === name);
+      return r ? r.bruttoGerundet ?? r.brutto : null;
+    };
+  }, [einsaetze, sd, konfig, ist, statusMap]);
+
   const abziehen = async (a, extra = {}) => {
     setBusyId(a.id);
     try {
+      const betragJetzt = extra.betrag === "" || extra.betrag == null ? +a.betrag : +extra.betrag;
+      const brutto = bruttoVon(a.name, a.abzugFaellig || a.entschiedenAm || a.createdAt);
       await sonstigeAntraegeRepository.vorschussAbziehen({ id: a.id, abgezogenVon: bearbeiter,
         betrag: extra.betrag === "" || extra.betrag == null ? null : +extra.betrag,
-        aenderungsGrund: extra.aenderungsGrund || "" });
+        aenderungsGrund: extra.aenderungsGrund || "",
+        // Les deux montants que le Verlauf doit porter. `null` quand la paie
+        // du mois n'est pas calculable ici — on ne fabrique pas un chiffre.
+        bruttoVorher: brutto,
+        auszahlungNachher: brutto == null ? null : Math.round((brutto - betragJetzt) * 100) / 100 });
       setTeilFuer(null);
       // Même racine que le domaine : la coupe se voit aussi chez le Mitarbeiter
       // et la Verwaltung, pas seulement dans cet onglet.

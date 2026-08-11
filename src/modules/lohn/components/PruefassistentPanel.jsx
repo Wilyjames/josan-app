@@ -67,10 +67,18 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
             <span>{tt("Brutto gesamt")}</span></div>
           <div className="kf-zahl"><b className="tnum">{sim.stunden} h</b>
             <span>{tt("Stunden")}</span></div>
+          {/* n°72 — Wilfrid : « on doit voir le montant général ET le montant
+              avec les Abzüge ». Les deux retenues se coupent au même endroit
+              (onglet Abzüge) : elles se montrent donc ensemble, chacune
+              nommée, et le total après retenues paraît dès qu'il en existe
+              UNE — pas seulement un Vorschuss. */}
           {sim.vorschuesse > 0 &&
             <div className="kf-zahl"><b className="tnum red">−{euro(sim.vorschuesse)}</b>
               <span>{tt("Vorschüsse offen")}</span></div>}
-          {sim.vorschuesse > 0 &&
+          {sim.kraftstoff > 0 &&
+            <div className="kf-zahl"><b className="tnum red">−{euro(sim.kraftstoff)}</b>
+              <span>{tt("Kraftstoff-Abzüge offen")}</span></div>}
+          {sim.abzuege > 0 &&
             <div className="kf-zahl"><b className="tnum">{euro(sim.auszahlung)}</b>
               <span>{tt("voraussichtliche Auszahlung")}</span></div>}
           {sim.veraenderung != null &&

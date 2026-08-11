@@ -293,12 +293,31 @@ export function lohnSimulation({ zeilen = [], anomalien = [], vormonatBrutto = n
   const brutto = summe("brutto");
   const stunden = summe("stunden");
   const vorschuesse = summe("vorschussOffen");
+  // 11.08 · DÉFAUT n°72 — LE MONTANT « APRÈS RETENUES » N'EN CONNAISSAIT
+  // QU'UNE SEULE.
+  //
+  // Wilfrid : « que ce soit le carburant ou le Vorschuss ? où est-ce que
+  // c'est coupé ? » Les deux sont coupés au MÊME endroit — l'onglet Abzüge —
+  // et `lohnZeilenAus` construit bien les deux (`vorschussOffen`,
+  // `kraftstoffAbzugOffen`). Mais la ligne d'à côté ne déduisait que le
+  // Vorschuss :
+  //
+  //     auszahlung: R2(brutto - vorschuesse)
+  //
+  // Un Mitarbeiter avec une retenue carburant lisait donc une
+  // « voraussichtliche Auszahlung » TROP HAUTE — et c'est le seul chiffre de
+  // l'app qui prétend dire ce qui sera réellement versé.
+  //
+  // Même famille que le n°31 et le n°52 : une valeur construite, et personne
+  // pour la consommer.
+  const kraftstoff = summe("kraftstoffAbzugOffen");
+  const abzuege = R2(vorschuesse + kraftstoff);
   const ausfall = R2((zeilen || []).reduce((s, z) => s
     + ((z && z.schichten) || []).filter((x) => x && x.ausfall).reduce((t, x) => t + (+x.stunden || 0), 0), 0));
   const offen = (anomalien || []).filter((a) => a.schwere === "hoch").length;
-  return { brutto, stunden, vorschuesse,
+  return { brutto, stunden, vorschuesse, kraftstoff, abzuege,
     ausfallStunden: ausfall,
-    auszahlung: R2(brutto - vorschuesse),
+    auszahlung: R2(brutto - abzuege),
     offeneKorrekturen: offen,
     vormonatBrutto: vormonatBrutto != null ? R2(vormonatBrutto) : null,
     veraenderung: vormonatBrutto ? R2(brutto - vormonatBrutto) : null,

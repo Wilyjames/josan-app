@@ -304,7 +304,7 @@ const kv = {
    * contourné en appelant le repository autrement.
    */
   async vorschussAbziehen({ id, abgezogenVon, monat = null, betrag = null,
-    aenderungsGrund = "" }) {
+    aenderungsGrund = "", bruttoVorher = null, auszahlungNachher = null }) {
     const S = norm(await sGet(SONSTIGE_KEY, null));
     const a = S.antraege.find((x) => x.id === id);
     if (!a) throw new Error("Antrag nicht gefunden");
@@ -339,12 +339,32 @@ const kv = {
       abzugBetrag, abzugGrund: clean(aenderungsGrund) || null,
       abzugFaellig: faellig, updatedAt: jetztIso };
     await sSet(SONSTIGE_KEY, { ...S, antraege: S.antraege.map((x) => x.id === id ? neu : x) });
+    // n°73 — LE VERLAUF PORTE LES DEUX MONTANTS.
+    //
+    // Wilfrid : « on doit voir les Abzüge concrètement dans le Verlauf … le
+    // montant SANS Abzüge, après le montant AVEC Abzüge. Sehr sehr wichtig. »
+    //
+    // Une trace qui dit seulement « 300 € abgezogen » oblige à rouvrir la
+    // paie du mois pour savoir ce que la personne touche vraiment — et ce
+    // mois-là aura peut-être bougé entre-temps. Les deux montants sont donc
+    // FIGÉS ici, au moment du geste, dans la phrase elle-même ET dans la
+    // référence exploitable.
+    //
+    // Ils viennent de l'appelant, seul à connaître la paie. Quand il ne peut
+    // pas la calculer, ils valent `null` et la phrase ne les invente pas :
+    // un chiffre absent vaut mieux qu'un chiffre faux.
+    const geld = (x) => `${(Math.round((+x || 0) * 100) / 100).toFixed(2).replace(".", ",")} €`;
+    const betraege = bruttoVorher == null ? ""
+      : ` — Lohn ohne Abzüge ${geld(bruttoVorher)}, mit Abzügen ${geld(auszahlungNachher)}`;
     await spure({ aktion: "vorschuss_abgezogen", akteur: abgezogenVon || null,
       vorher: "genehmigt", nachher: "abgezogen",
       grund: `Vom Lohn abgezogen (Gehalt ${neu.abzugMonat}-15)`
-        + (clean(aenderungsGrund) ? ` — ${clean(aenderungsGrund)}` : ""),
+        + (clean(aenderungsGrund) ? ` — ${clean(aenderungsGrund)}` : "")
+        + betraege,
       ref: { antragId: id, typ: "vorschuss", name: a.name,
-        betrag: a.betrag, abgezogen: abzugBetrag } });
+        betrag: a.betrag, abgezogen: abzugBetrag,
+        bruttoVorher: bruttoVorher == null ? null : Math.round(bruttoVorher * 100) / 100,
+        auszahlungNachher: auszahlungNachher == null ? null : Math.round(auszahlungNachher * 100) / 100 } });
     if (neu.mitarbeiterId)
       await melde({ an: "ma:" + neu.mitarbeiterId, typ: "vorschuss_abgezogen", prioritaet: "info",
         id: "vorschuss-abzug:" + neu.id,

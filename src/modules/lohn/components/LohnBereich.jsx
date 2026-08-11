@@ -858,7 +858,14 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, toast, drol
       {seg === "verlauf" && <VerlaufTab {...gemein} />}
       {seg === "nachweis" && <NachweisTab einsaetze={einsaetze} sd={sd} toast={toast} suche={suche} />}
       {seg === "buero" && <BueroTab {...gemein} />}
-      {seg === "abzuege" && <LohnabzuegeTab bearbeiter={tt("Lohnbuchhaltung")} toast={toast} suche={suche} />}
+      {/* n°73 — Wilfrid : « on doit voir les Abzüge concrètement dans le
+          Verlauf … le montant sans Abzüge, après le montant avec Abzüge ».
+          Pour écrire ces deux montants, celui qui COUPE doit connaître la
+          paie du mois. Elle vivait uniquement dans MonatTab ; on la lui
+          donne, calculée par la MÊME fonction — deux calculs pour un même
+          chiffre finissent toujours par ne plus dire pareil. */}
+      {seg === "abzuege" && <LohnabzuegeTab bearbeiter={tt("Lohnbuchhaltung")} toast={toast} suche={suche}
+        einsaetze={einsaetze} sd={sd} konfig={kfg} ist={ist} statusMap={statusMap} />}
       {seg === "klaerung" && <KlaerungTab einsaetze={einsaetze} sd={sd} toast={toast} suche={suche} drole={drole} />}
       {seg === "konditionen" && <KonditionenTab sd={sd} setStammdaten={setStammdaten} kf={kf} toast={toast} />}
     </div>
