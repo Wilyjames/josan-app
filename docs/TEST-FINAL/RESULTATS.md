@@ -6509,3 +6509,90 @@ L'hypothèse était fausse, et c'est ce test qui a forcé à chercher la vraie
 cause.
 
 **Banc :** 7 mesures. Suite **5696/5696**.
+
+---
+
+# TOUS LES KOSTEN REMONTENT — SIMULATION COMPLÈTE (12.08, prod `D4CLMKMa`)
+
+Wilfrid : *« tout les kosten possible tu les simules … ensuite tu vois si ça
+remonte dans les stats … et l'Erlös »*, puis *« doit être calculé bien et
+sûrement »*. Voici la mesure, catégorie par catégorie et au centime.
+
+## Sept coûts créés, un par catégorie saisissable
+
+L'écran Verwaltung → Kosten était **vide (0)**. Sept positions, montants
+distinctifs pour être traçables individuellement, toutes en répartition
+`pro Kopf & Tag` :
+
+| Catégorie | Montant |
+|---|---|
+| Steuern & Versicherung (Kfz) | 111 € |
+| PSA & Kleidung | 222 € |
+| Verpflegung | 333 € |
+| Ausbildung | 444 € |
+| Leasing | 555 € |
+| Unterkunft | 666 € |
+| Freie Kategorie | 777 € |
+| **Total** | **3 108 €** |
+
+## Ce que le Statistiker en voit — les 9 catégories
+
+Inventaire : **15 570,46 € → 18 678,46 €**, soit **+3 108,00 € exactement**.
+
+```
+Steuern & Versicherungen (Kfz)        33 pos · 14602,14 €   (+111)
+Ausbildung & Schulungen                2 pos ·   894,00 €   (+444)
+Freie Kategorien                       1 pos ·   777,00 €
+Unterkunft & Miete                     1 pos ·   666,00 €
+Material                               3 pos ·   600,00 €   (dérivé)
+Leasing & Miete                        1 pos ·   555,00 €
+Verpflegung                            1 pos ·   333,00 €
+PSA & Kleidung                         1 pos ·   222,00 €
+Kraftstoff (tatsächlich ausgezahlt)    3 pos ·    29,32 €   (dérivé)
+```
+
+Les **dérivées** — matériel, carburant réellement versé — y étaient déjà sans
+que personne ne les saisisse.
+
+## Et jusqu'à la rentabilité par chantier
+
+Coûts totaux : **14 595,98 € → 17 703,98 €**, soit **+3 108,00 €**.
+
+La répartition `pro Kopf & Tag` se vérifie ligne à ligne : **+621,60 € sur
+chacune des 5 Baustellen actives** (3 108 ÷ 5), et **0 € sur BAU-005 et
+BAU-007**, qui n'ont aucun jour d'activité.
+
+```
+BAU-004   2861,68 + 621,60 = 3483,28  ✓        BAU-002   3207,10 + 621,60 = 3828,70  ✓
+BAU-006   2924,96 + 621,60 = 3546,56  ✓        BAU-003   2726,68 + 621,60 = 3348,28  ✓
+BAU-001   2847,10 + 621,60 = 3468,70  ✓
+```
+
+Avec les recettes du n°75 : `BAU-001 900,00 € · BAU-006 500,00 € ·
+BAU-004 400,00 €`. **Les deux sens circulent.**
+
+## DÉFAUT n°76 — une catégorie s'affichait par sa clé
+
+Trouvé dans cette même mesure. Au milieu de ses voisines proprement nommées :
+
+```
+Leasing & Miete   — 1 pos · 555,00 €
+unterkunft        — 1 pos · 666,00 €     ← l'identifiant interne, brut
+PSA & Kleidung    — 1 pos · 222,00 €
+```
+
+`KAT_LABEL` ignorait `unterkunft`, et `katLabel` retombe sur la clé. Or le
+formulaire de la Verwaltung **propose** cette catégorie : on pouvait la choisir
+et la voir revenir sous son nom de code. `fremdleistung` et `verwaltung`
+étaient dans le même cas, pas encore employées.
+
+**Corrigé**, les trois entrent. La table quitte le composant pour son propre
+fichier — même remède que pour `labelZusatz`, et même raison : une règle qui se
+teste ne vit pas dans un composant. Ce déplacement l'a fait tomber sous la
+règle *« le vocabulaire né dans la logique se traduit »* — **45 clés ajoutées**
+dans les cinq langues, ce que le banc `i18n.logik` a exigé aussitôt.
+
+**Vérifié à l'écran** : `Unterkunft & Miete — 666,00 €`.
+
+**Banc :** 5 mesures, dont celle qui tient la règle plutôt que le vocabulaire —
+*toute catégorie qu'on peut choisir doit avoir son mot*. Suite **5701/5701**.

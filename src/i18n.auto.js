@@ -1,6 +1,15 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Steuern & Versicherungen (Kfz)": "Taxes & assurances (véhicules)",
+    "PSA & Kleidung": "EPI & vêtements",
+    "Verpflegung": "Restauration",
+    "Ausbildung & Schulungen": "Formation & stages",
+    "Leasing & Miete": "Leasing & location",
+    "Unterkunft & Miete": "Hébergement & loyer",
+    "Fremdleistung": "Sous-traitance",
+    "Kraftstoff (tatsächlich ausgezahlt)": "Carburant (réellement versé)",
+    "Freie Kategorien": "Catégories libres",
     "Unleserlich / schlechte Qualität": "Illisible / mauvaise qualité",
     "Unvollständig (Zeiten fehlen)": "Incomplet (heures manquantes)",
     "Unterschrift fehlt": "Signature manquante",
@@ -4048,6 +4057,15 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "Steuern & Versicherungen (Kfz)": "Taxes & insurance (vehicles)",
+    "PSA & Kleidung": "PPE & clothing",
+    "Verpflegung": "Catering",
+    "Ausbildung & Schulungen": "Training & courses",
+    "Leasing & Miete": "Leasing & rental",
+    "Unterkunft & Miete": "Accommodation & rent",
+    "Fremdleistung": "Subcontracting",
+    "Kraftstoff (tatsächlich ausgezahlt)": "Fuel (actually paid out)",
+    "Freie Kategorien": "Free categories",
     "Unleserlich / schlechte Qualität": "Illegible / poor quality",
     "Unvollständig (Zeiten fehlen)": "Incomplete (times missing)",
     "Unterschrift fehlt": "Signature missing",
@@ -8095,6 +8113,15 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    "Steuern & Versicherungen (Kfz)": "Vergiler & sigortalar (araç)",
+    "PSA & Kleidung": "KKD & kıyafet",
+    "Verpflegung": "Yemek",
+    "Ausbildung & Schulungen": "Eğitim & kurslar",
+    "Leasing & Miete": "Leasing & kira",
+    "Unterkunft & Miete": "Konaklama & kira",
+    "Fremdleistung": "Taşeron hizmeti",
+    "Kraftstoff (tatsächlich ausgezahlt)": "Yakıt (fiilen ödenen)",
+    "Freie Kategorien": "Serbest kategoriler",
     "Unleserlich / schlechte Qualität": "Okunaksız / kötü kalite",
     "Unvollständig (Zeiten fehlen)": "Eksik (saatler yok)",
     "Unterschrift fehlt": "İmza eksik",
@@ -12142,6 +12169,15 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    "Steuern & Versicherungen (Kfz)": "Podatki i ubezpieczenia (pojazdy)",
+    "PSA & Kleidung": "ŚOI i odzież",
+    "Verpflegung": "Wyżywienie",
+    "Ausbildung & Schulungen": "Szkolenia i kursy",
+    "Leasing & Miete": "Leasing i najem",
+    "Unterkunft & Miete": "Zakwaterowanie i czynsz",
+    "Fremdleistung": "Podwykonawstwo",
+    "Kraftstoff (tatsächlich ausgezahlt)": "Paliwo (faktycznie wypłacone)",
+    "Freie Kategorien": "Kategorie wolne",
     "Unleserlich / schlechte Qualität": "Nieczytelne / zła jakość",
     "Unvollständig (Zeiten fehlen)": "Niekompletne (brak godzin)",
     "Unterschrift fehlt": "Brak podpisu",
@@ -16189,6 +16225,15 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    "Steuern & Versicherungen (Kfz)": "Taxe și asigurări (vehicule)",
+    "PSA & Kleidung": "EIP și îmbrăcăminte",
+    "Verpflegung": "Masă",
+    "Ausbildung & Schulungen": "Instruire și cursuri",
+    "Leasing & Miete": "Leasing și chirie",
+    "Unterkunft & Miete": "Cazare și chirie",
+    "Fremdleistung": "Subcontractare",
+    "Kraftstoff (tatsächlich ausgezahlt)": "Combustibil (plătit efectiv)",
+    "Freie Kategorien": "Categorii libere",
     "Unleserlich / schlechte Qualität": "Ilizibil / calitate slabă",
     "Unvollständig (Zeiten fehlen)": "Incomplet (lipsesc orele)",
     "Unterschrift fehlt": "Lipsește semnătura",

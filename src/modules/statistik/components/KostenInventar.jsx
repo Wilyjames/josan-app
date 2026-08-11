@@ -19,20 +19,12 @@ import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
 import { C } from "../../../styles.js";
+// La table des libellés vit dans son fichier (Fast Refresh + testabilité).
+import { KAT_LABEL } from "../kostenKategorien.js";
 import {
   kostenInventar, KOSTEN_WIRKUNG, wirkungMeta, KOSTENMODELL_STANDARD,
 } from "../logic.js";
 
-const KAT_LABEL = {
-  steuern: "Steuern & Versicherungen (Kfz)",
-  psa_kleidung: "PSA & Kleidung",
-  verpflegung: "Verpflegung",
-  ausbildung: "Ausbildung & Schulungen",
-  leasing: "Leasing & Miete",
-  material: "Material",
-  kraftstoff: "Kraftstoff (tatsächlich ausgezahlt)",
-  frei: "Freie Kategorien",
-};
 const katLabel = (k) => KAT_LABEL[k] || k;
 
 function Zeile({ z, setzen, zuruecksetzen, toast }) {
