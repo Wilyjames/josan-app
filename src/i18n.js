@@ -2345,6 +2345,13 @@ Object.assign(I18N.fr,{
   "Die Analyse gruppiert nach Startpunkt (aktive Unterkunft vor Wohnadresse), Abfahrtszeit und RICHTUNG (Umweg-Rechnung). Sie schlägt vor und erklärt warum — bestätigt oder abgelehnt wird von Hand, mit Grund.":"L'analyse regroupe par point de départ (le logement actif prime sur l'adresse personnelle), heure de départ et DIRECTION (calcul du détour). Elle propose et explique pourquoi — la validation ou le refus se fait à la main, avec motif.",
 });
 
+// n°64 (11.08) — le mot qui remplace un lien de carte de 200 caractères.
+Object.assign(I18N.fr, { "Karte":"Carte" });
+Object.assign(I18N.en, { "Karte":"Map" });
+Object.assign(I18N.tr, { "Karte":"Harita" });
+Object.assign(I18N.pl, { "Karte":"Mapa" });
+Object.assign(I18N.ro, { "Karte":"Hartă" });
+
 // n°63 (11.08) — le Nachweis Büro ne se juge pas contre le contrat de chantier.
 // Cinq langues, parce que le banc i18n l'exige et qu'il a raison : ce texte
 // explique pourquoi un compte-temps reste vide sur un document officiel.

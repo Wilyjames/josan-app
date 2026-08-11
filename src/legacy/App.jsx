@@ -37,6 +37,10 @@ import { DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname,
 import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setPausenregel, normSd, isSakraFn, netMinutes, maByName, rateFor } from "../lib/lohn.js";
 import { PSA_BASE, PSA, SAFE_BASE, SAFE, psaFor, safeFor } from "../lib/psa.js";
 import { FUNKTIONEN, STATUS, statusLabel, einsaetzeImZeitraum, MAT_STATUS, packWeek, unpackWeek, emptyBlock, weekEinsaetze, blockDays, problemSchichten, computeWeek, allEinsaetze, weekIndexForDate, sakraOf, buildAbsences, isAbsent, nextShifts, buildICS, weekAuslastung, auslastungStufe, ruheVerstoesse, AUSLASTUNG_SEUIL_H, noteStufe, aktiveBaustellenNamen, setDurchfuehrung, setBestaetigungsTor } from "../lib/woche.js";
+// n°64 : le Treffpunkt est un champ libre — parfois une adresse, parfois un
+// lien de carte très long. Une seule règle décide ce qui s'affiche et où mène
+// le bouton Route, pour les six écrans qui le montrent.
+import { treffpunktTeile, treffpunktRoute, treffpunktLinkLabel } from "../lib/treffpunkt.js";
 import { planungRepository } from "../data/repositories/planung.js";
 import { queryClient } from "../data/queryClient.js";
 import { useQuery } from "@tanstack/react-query";
@@ -4629,7 +4633,11 @@ function printEinsatzplan(week){
     const days=act.map(d=>{const D=b.days[d];
       const team=(b.pers||[]).map(p=>p.perDay[d]).filter(pd=>(pd.gemeldet||pd.abgerechnet||pd.funktion));
       const rows=team.map(pd=>"<tr><td>"+(pd.funktion||"—")+"</td><td>"+(pd.gemeldet||"—")+"</td><td>"+(pd.abgerechnet||"<i style=color:#9AA5B2>wie gemeldet</i>")+"</td><td class=c>"+(isX(pd.auto)?"🚗":"")+"</td></tr>").join("");
-      const logi=[D.tp?"📍 "+D.tp:"",D.ap?"👤 "+D.ap:""].filter(Boolean).join(" &nbsp;·&nbsp; ");
+      // n°64 : dans le plan imprimé/exporté, une URL de carte de 200 caractères
+      // faisait exploser la ligne. Le texte reste, le lien devient un mot.
+      const tpT=treffpunktTeile(D.tp);
+      const tpTxt=[tpT.text,tpT.url?`<a href="${tpT.url}">🗺 ${treffpunktLinkLabel(tpT.host)}</a>`:""].filter(Boolean).join(" ");
+      const logi=[tpTxt?"📍 "+tpTxt:"",D.ap?"👤 "+D.ap:""].filter(Boolean).join(" &nbsp;·&nbsp; ");
       return "<div class=kd><div class=kdh><b>"+tt(DAYS[d])+"</b> <span>"+[D.uhrzeit,D.kunde,D.anr].filter(Boolean).join(" · ")+"</span>"+(D.status?" <span class=stt>"+D.status+"</span>":"")+"</div>"+(logi?"<div class=logi>"+logi+"</div>":"")+(rows?"<table class=tm><thead><tr><th>Funktion</th><th>Gemeldet als</th><th>Abgerechnet als</th><th class=c>🚗</th></tr></thead><tbody>"+rows+"</tbody></table>":"")+"</div>";
     }).join("");
     return "<div class=k><div class=kh><span class=kn>"+title+"</span>"+span+"</div>"+days+"</div>";
@@ -6154,7 +6162,10 @@ function MaFahrgemeinschaftPanel({me,name,toast}){
             {f.status==="Problem"?tt("Problem"):binFahrer?tt("du fährst"):tt("du fährst mit")}</span></div>
         <div className="uk-fakten" style={{marginTop:6}}>
           {(f.abfahrtZeit||f.uhrzeit)&&<span>🕓 {tt("Abfahrt")}: {f.abfahrtZeit||f.uhrzeit}</span>}
-          {f.treffpunkt&&<span>📍 {tt("Treffpunkt")}: {f.treffpunkt}</span>}
+          {f.treffpunkt&&(()=>{const t=treffpunktTeile(f.treffpunkt);return(
+            <span className="tp-zeile">📍 {tt("Treffpunkt")}: {t.text}
+              {t.url&&<a className="tp-link" href={t.url} target="_blank" rel="noreferrer">🗺 {tt(treffpunktLinkLabel(t.host))}</a>}
+            </span>);})()}
           {f.kennzeichen&&<span>🚙 {f.kennzeichen}</span>}
           {binFahrer
             ?<span>🧑‍🤝‍🧑 {tt("Mitfahrer")}: {(f.mitfahrer||[]).map(m=>m.name).join(", ")||"—"}</span>
@@ -6355,7 +6366,10 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
         <div className="next-top"><span className="next-kick">{dLeft<=0?tt("HEUTE"):dLeft===1?tt("MORGEN"):`${tt(DAYS[(next.start.getDay()+6)%7])} ${dateLabel(next.start)}`} {tt("· NÄCHSTE SCHICHT")}</span>
           <span className="next-count">{fmtCountdown(diff)}</span></div>
         <div className="next-main"><b>{next.baustelle}</b><span>{next.uhrzeit} · {next.funktion}</span></div>
-        {next.tp&&<div className="next-psa soft">📍 {next.tp}</div>}
+        {next.tp&&(()=>{const t=treffpunktTeile(next.tp);return(
+          <div className="next-psa soft tp-zeile">📍 {t.text}
+            {t.url&&<a className="tp-link" href={t.url} target="_blank" rel="noreferrer">🗺 {tt(treffpunktLinkLabel(t.host))}</a>}
+          </div>);})()}
         {(u==="d1"||u==="today")&&<div className="next-psa">{tt("⚑ Bereitlegen:")} {psaFor(data.stammdaten,next.funktion).slice(0,3).map(tt).join(" · ")} …</div>}
         {/* Le seau « d3 » couvre 2 ET 3 jours : la phrase annonçait « In 3 Tagen »
             dans les deux cas — un nombre codé en dur, contredit par le titre de
@@ -6395,7 +6409,10 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
               <div className="mc-t"><b>{e.baustelle}</b><span className="mc-time">{e.uhrzeit}</span>
                 {e.wirk.label&&<span className={"wchip "+(e.status==="Ausfallschicht bezahlt"?"amber":"red")}>{tt(e.wirk.label)}</span>}</div>
               <div className="mc-r"><span className="tagfn">{e.funktion}</span><span className="mc-k">{e.kunde}{e.anr?` · ${e.anr}`:""}</span></div>
-              {e.tp&&<div className="mc-line">{tt("📍 Treffpunkt:")} <b>{e.tp}</b></div>}
+              {e.tp&&(()=>{const t=treffpunktTeile(e.tp);return(
+                <div className="mc-line tp-zeile">{tt("📍 Treffpunkt:")} {t.text&&<b>{t.text}</b>}
+                  {t.url&&<a className="tp-link" href={t.url} target="_blank" rel="noreferrer">🗺 {tt(treffpunktLinkLabel(t.host))}</a>}
+                </div>);})()}
               {e.ap&&<div className="mc-line">{tt("👤 Ansprechpartner:")} <b>{e.ap}</b></div>}
               {sak&&(sak.name===name
                 ?<div className="mc-sakra self">{tt("⭐ Du bist Sakra dieser Schicht (")}{sak.funktion})</div>
@@ -6405,7 +6422,7 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
               {e.kritisch&&<div className="ma-warn">{tt("Einsatz als KRITISCH markiert — besondere Vorsicht.")}</div>}
               <SchichtBestaetigung e={e} status={bst} busy={bstBusy} onAntwort={antworte}/>
               <div className="mc-actions no-print">
-                {e.tp&&<a className="linkbtn" href={"https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(e.tp)} target="_blank" rel="noreferrer">{tt("🗺 Route")}</a>}
+                {treffpunktRoute(e.tp)&&<a className="linkbtn" href={treffpunktRoute(e.tp)} target="_blank" rel="noreferrer">{tt("🗺 Route")}</a>}
                 {(()=>{const t=(e.ap||"").replace(/[^0-9+]/g,"");return t.length>=8?<a className="linkbtn" href={"tel:"+t}>{tt("📞 Ansprechpartner")}</a>:null;})()}
                 {isToday&&(()=>{const a=anwesen[e.id];
                   return(<span className="anw-btns">

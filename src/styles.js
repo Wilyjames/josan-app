@@ -704,6 +704,12 @@ td.r,th.r{white-space:nowrap}
 .mahead-l{display:flex;align-items:center;gap:11px}
 .mahead-r{display:flex;align-items:center;gap:10px}
 .mc-line{font-size:var(--fs-sm);color:${C.body};margin-top:5px}
+/* n°64 — LE TREFFPUNKT QUI DÉBORDAIT. Une URL de carte n'a aucune espace :
+   sans césure explicite elle sort de son cadre et pousse tout le reste, sur
+   les six écrans qui l'affichent. Le lien est désormais réduit à un mot
+   (voir lib/treffpunkt.js) ; ceci reste le filet pour un texte libre long. */
+.tp-zeile{overflow-wrap:anywhere;word-break:break-word;min-width:0}
+.tp-link{margin-left:6px;white-space:nowrap;text-decoration:underline;font-weight:700}
 .mc-sakra{margin-top:6px;background:#FFF3CF;color:#7a5f12;font-size:var(--fs-sm);font-weight:700;padding:6px 10px;border-radius:9px}
 .mc-sakra.self{background:linear-gradient(135deg,${C.primDeep},${C.prim});color:#fff}
 .m-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:16px}

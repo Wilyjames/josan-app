@@ -5363,3 +5363,114 @@ elle méritait d'être dite plutôt que supposée.
 qu'aucune mesure n'a encore traversées. Le taux FZ a déjà causé un écart
 documenté (gabarit 100 % contre règle 125 %, 36 € sur une journée) — raison de
 plus.
+
+---
+
+# DÉFAUT n°64 — LE LIEN DE TREFFPUNKT DÉBORDAIT PARTOUT
+
+Signalé par Wilfrid : *« le lien Google Maps pour le Treffpunkt étant très
+long, c'est disharmonieux même lorsqu'on veut donner le message sur WhatsApp,
+même sur le compte Mitarbeiter, même sur le Baustellenkasten — partout où ce
+lien se retrouve. »*
+
+## Deux fautes, et la seconde n'est pas cosmétique
+
+**1 · L'affichage.** Le Treffpunkt est un champ LIBRE, imprimé tel quel à six
+endroits. Une URL n'a aucune espace : elle ne peut pas se couper, donc elle
+sort de son cadre et pousse tout le reste. `.mc-line` et `.next-psa` n'avaient
+**aucune** règle de césure.
+
+**2 · La route, et celle-là était MORTE.** Dans le message WhatsApp :
+
+```js
+if (e.tp) L.push(`📍 Treffpunkt: ${e.tp}`);                    // l'URL en clair
+const ziel = e.tp || blk.addr;
+if (ziel) L.push(`➡️ Route: …destination=${encodeURIComponent(ziel)}`);  // la MÊME URL, encodée
+```
+
+Quand le Treffpunkt est déjà un lien de carte, l'app l'encodait **dans une
+autre URL Maps** : `destination=https%3A%2F%2Fmaps.app.goo.gl%2F…`. Deux lignes
+illisibles pour dire une seule chose — et la seconde **ne marche pas** :
+Google ne sait pas router vers une URL. Le bouton « 🗺 Route » du compte
+Mitarbeiter portait la même faute.
+
+## La correction
+
+Une règle unique et exportée, `src/lib/treffpunkt.js` :
+
+- `treffpunktTeile(tp)` → `{ text, url, host }` — le texte reste du texte,
+  l'adresse devient un lien. La ponctuation collée est rendue à la phrase
+  (`(lien).` ne casse plus le lien).
+- `treffpunktRoute(tp, adresse)` — **un lien de carte se suit tel quel** ; on
+  n'enveloppe que ce qui est une adresse.
+- `treffpunktLinkLabel(host)` — on écrit « Karte », jamais l'URL. Les
+  raccourcisseurs (`maps.app.goo.gl`) ne disent rien d'utile ; un hôte de plus
+  de 24 caractères non plus.
+
+Appliquée aux **six** points d'affichage : carte du Mitarbeiter, prochaine
+Schicht, covoiturage côté MA et côté Dispo, plan exporté en HTML/PDF, message
+WhatsApp. Plus un filet CSS (`.tp-zeile { overflow-wrap:anywhere }`) pour un
+texte libre long qui ne serait pas un lien.
+
+Rien n'est perdu : le lien complet reste dans le `href`.
+
+## Vérifié à l'écran — `index-Cj62OP-_.js`
+
+Treffpunkt posé sur une Schicht FINALTEST : **207 caractères**
+(`Haupteingang Tor 3 https://www.google.com/maps/place/Hauptbahnhof+Nürnberg/@49.4459,…`).
+
+Compte Mitarbeiter FINALTEST-MA-03, carte du lundi :
+
+> 📍 Treffpunkt: **Haupteingang Tor 3** 🗺 Karte
+
+Une ligne, un mot cliquable, carte intacte — capture prise. Le `href` porte
+l'URL complète.
+
+## ⚠ CE QUI N'EST PAS VÉRIFIÉ À L'ÉCRAN
+
+**Le message WhatsApp.** La liste WhatsApp n'affiche que les Schichten
+d'aujourd'hui ou à venir ; celle qui porte mon Treffpunkt est lundi 10.08,
+donc passée, et mes tentatives de poser un Treffpunkt sur une Schicht de MA-04
+n'ont pas persisté (`StabilesFeld` valide au blur selon sa propre logique, que
+mes événements synthétiques ne satisfont pas).
+
+Le chemin WhatsApp emprunte **la même règle** et 15 mesures de banc le
+couvrent, dont une qui rejoue l'ancien montage pour tenir la différence : deux
+lignes portant le lien, dont une avec `destination=https%3A` → **une seule
+ligne**, avec le vrai lien. Mais **l'écran ne l'a pas montré**, et je ne
+l'écris pas comme s'il l'avait fait.
+
+**Banc :** 15 mesures. **5543/5543.** « Karte » traduit dans les cinq langues.
+
+---
+
+# S-105 bis · CE QUI RESTE DÛ SUR LES MAJORATIONS
+
+Découvert en cherchant à jouer SZ : **une Schicht de dimanche existe déjà** —
+So 09.08, FINALTEST-BAU-006, 18:00-02:00, statut `Problem` (donc comptable,
+Zuschläge inclus), MA-01 et MA-04 dessus. Elle n'entre pas dans la paie parce
+qu'elle n'est **pas confirmée**.
+
+Et elle ne peut plus l'être par le Mitarbeiter — **c'est la règle de Wilfrid** :
+
+> « on n'a pas le droit de bestätigen une Schicht dans le passé — seul
+> l'Einsatzleiter doit pouvoir le faire manuellement avec Grund »
+
+**Mesuré, et la règle tient.** Le clic sur « ✓ Bestätigen » depuis le compte
+Mitarbeiter produit un toast :
+
+> *« Die Schicht ist vorbei — nachträglich bestätigt nur die Einsatzleitung. »*
+
+Et l'écran Bestätigungen l'affiche en clair :
+**« ⌛ SCHICHT LIEGT IN DER VERGANGENHEIT — NUR DER EINSATZLEITER KANN NOCH
+NACHTRAGEN »**.
+
+> **J'ai failli déclarer un défaut ici.** Deux mesures successives ont montré
+> « rien ne se passe » — parce que j'attendais 2,6 s et que le toast était déjà
+> parti. Il a fallu poser un `MutationObserver` pour le voir. *Un refus qu'on
+> ne guette pas au bon moment ressemble à un silence.*
+
+**Reste donc à jouer :** SZ et NZ sur cette Schicht via le chemin
+`stellvertretend` de l'Einsatzleitung (motif obligatoire), puis **ÜZ** (exige
+un dépassement du volume contractuel) et **FZ** (aucun jour férié en août 2026 —
+le premier est le 03.10).

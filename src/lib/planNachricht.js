@@ -16,6 +16,10 @@ import { DAYS, dayDate, revDate, isoWeek } from "./dates.js";
 import { fmtH } from "./format.js";
 import { maByName } from "./lohn.js";
 import { sakraOf } from "./woche.js";
+// n°64 : un Treffpunkt peut être une adresse OU un lien de carte. Le message
+// ne doit porter le lien qu'UNE fois, sur sa propre ligne, et jamais encodé
+// dans une autre URL.
+import { treffpunktTeile, treffpunktRoute } from "./treffpunkt.js";
 import { tt } from "../i18n.js";
 
 const telAnhang = (sd, n) => {
@@ -44,9 +48,13 @@ export function planNachricht(name, week, eins, wi, hinweise, sd) {
         `🕒 Arbeitszeit: ${e.uhrzeit || "bitte prüfen"}`];
       if (e.kunde || e.anr) L.push(`🧾 ${e.kunde || ""}${e.kunde && e.anr ? " · " : ""}${e.anr ? `A-Nr. ${e.anr}` : ""}`);
       if (blk.addr) L.push(`🗺 Adresse: ${blk.addr}`);
-      if (e.tp) L.push(`📍 Treffpunkt: ${e.tp}`);
-      const ziel = e.tp || blk.addr;
-      if (ziel) L.push(`➡️ Route: https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(ziel)}`);
+      // n°64 : le texte du Treffpunkt d'un côté, le lien de l'autre — et une
+      // seule fois. Avant : l'URL complète en clair PUIS la même URL encodée
+      // dans un `maps/dir/…`, soit deux lignes illisibles dont une morte.
+      const tpTeile = treffpunktTeile(e.tp);
+      if (tpTeile.text) L.push(`📍 Treffpunkt: ${tpTeile.text}`);
+      const route = treffpunktRoute(e.tp, blk.addr);
+      if (route) L.push(`➡️ Route: ${route}`);
       if (e.ap) L.push(`👤 Ansprechpartner: ${e.ap}`);
       const sak = sakraOf(week, e.block, e.tag, sd, eins);
       if (sak) {

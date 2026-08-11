@@ -15,6 +15,9 @@ import { fgVorschlagRepository, fahrgemeinschaftenRepository, fgProblemRepositor
 import { fgAnalyse, baustellenMitBedarf } from "../logic.js";
 import { notificationsRepository } from "../../notifications/repository.js";
 import { fahrzeugNutzungssperre } from "../../fuhrpark/logic.js";
+// n°64 : un Treffpunkt peut être un lien de carte très long — texte d'un côté,
+// lien court de l'autre, partout où il s'affiche.
+import { treffpunktTeile, treffpunktLinkLabel } from "../../../lib/treffpunkt.js";
 
 const STATUS_FARBE = { Vorschlag: "blue", "Bestätigt": "green", Abgelehnt: "red",
   "Änderung erforderlich": "amber", Problem: "red", Beendet: "slate" };
@@ -246,7 +249,10 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                 </div>
                 <div className="uk-fakten">
                   <span>👤 {f.fahrer.name}{f.kennzeichen ? ` · ${f.kennzeichen}` : ""}</span>
-                  {f.treffpunkt && <span>📍 {tt("Treffpunkt")}: {f.treffpunkt}</span>}
+                  {f.treffpunkt && (() => { const t = treffpunktTeile(f.treffpunkt); return (
+                    <span className="tp-zeile">📍 {tt("Treffpunkt")}: {t.text}
+                      {t.url && <a className="tp-link" href={t.url} target="_blank" rel="noreferrer">🗺 {tt(treffpunktLinkLabel(t.host))}</a>}
+                    </span>); })()}
                   <span>🧑‍🤝‍🧑 {(f.mitfahrer || []).map((m) => m.name).join(", ")}</span>
                 </div>
                 <div className="uk-akt no-print">

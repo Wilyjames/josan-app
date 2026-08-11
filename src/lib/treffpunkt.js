@@ -1,0 +1,72 @@
+// ------------------------------------------------------------
+//  Test final 11.08 · DÉFAUT n°64 — LE LIEN DE TREFFPUNKT DÉBORDAIT PARTOUT.
+//
+//  Wilfrid : « quand le Einsatzleiter met le lien pour le Treffpunkt, comme
+//  c'est très long, ça se montre partout de façon disharmonieuse ».
+//
+//  Le Treffpunkt est un champ LIBRE, affiché tel quel à six endroits (carte du
+//  Mitarbeiter, prochaine Schicht, covoiturage côté MA et côté Dispo, WhatsApp,
+//  PDF). Une URL de carte n'a aucune espace : elle ne peut pas se couper, donc
+//  elle sort de son cadre et pousse tout le reste. Et `.mc-line` / `.next-psa`
+//  n'avaient aucune règle de césure.
+//
+//  Le remède n'est pas de couper l'URL au milieu — un lien tronqué se lit mal
+//  et se copie faux. On SÉPARE : le texte reste du texte, l'adresse devient un
+//  lien court et cliquable. Rien n'est perdu — le lien complet reste dans le
+//  `title` et dans le href.
+//
+//  Règle EXPORTÉE : un test doit pouvoir la lire.
+// ------------------------------------------------------------
+
+/** Première URL http(s) du texte — la ponctuation collée est rendue au texte. */
+const URL_RE = /https?:\/\/[^\s]+/i;
+
+/** Découpe un Treffpunkt libre en { text, url, host }.
+ *  · aucun lien   → { text, url: null }
+ *  · lien seul    → { text: "", url, host }
+ *  · texte + lien → les deux, dans leur ordre d'origine pour le texte.
+ *  @returns {{text:string, url:string|null, host:string}} */
+export function treffpunktTeile(tp) {
+  const roh = String(tp == null ? "" : tp).trim();
+  if (!roh) return { text: "", url: null, host: "" };
+  const m = roh.match(URL_RE);
+  if (!m) return { text: roh, url: null, host: "" };
+  // Une parenthèse ou une ponctuation finale appartient à la phrase, pas au lien.
+  let url = m[0].replace(/[),.;]+$/, "");
+  const text = (roh.slice(0, m.index) + roh.slice(m.index + m[0].length))
+    .replace(/\s{2,}/g, " ").replace(/^[\s,;·-]+|[\s,;·-]+$/g, "").trim();
+  let host = "";
+  try { host = new URL(url).hostname.replace(/^www\./i, ""); }
+  catch { return { text: roh, url: null, host: "" } // pas une URL exploitable : on n'invente rien
+    ; }
+  return { text, url, host };
+}
+
+/** Le lien de navigation à proposer.
+ *
+ *  LE DÉFAUT FONCTIONNEL, pas seulement cosmétique : quand le Treffpunkt est
+ *  DÉJÀ un lien de carte, l'app l'encodait à l'intérieur d'une autre URL —
+ *  `maps/dir/?api=1&destination=https%3A%2F%2Fmaps.app.goo.gl%2F…`. Illisible
+ *  dans le message WhatsApp, et **mort** : Google ne sait pas router vers une
+ *  URL. Le bouton « 🗺 Route » du compte Mitarbeiter avait la même faute.
+ *
+ *  Un lien de carte se suit tel quel. On n'enveloppe que ce qui est une
+ *  ADRESSE. @returns {string|null} */
+export function treffpunktRoute(tp, adresse = "") {
+  const t = treffpunktTeile(tp);
+  if (t.url) return t.url;
+  const ziel = t.text || String(adresse || "").trim();
+  return ziel ? "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(ziel) : null;
+}
+
+/** Ce qu'on ÉCRIT sur le lien — jamais l'URL entière.
+ *  Les raccourcisseurs de cartes ne disent rien d'utile dans leur hostname :
+ *  on nomme alors la chose (« Karte ») plutôt que « maps.app.goo.gl ». */
+export function treffpunktLinkLabel(host) {
+  const h = String(host || "").toLowerCase();
+  if (!h) return "Karte";
+  if (/goo\.gl|google\.|maps\./.test(h)) return "Karte";
+  if (/openstreetmap|osm\./.test(h)) return "Karte";
+  if (/apple\.com/.test(h)) return "Karte";
+  return h.length > 24 ? "Karte" : h;
+}

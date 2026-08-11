@@ -4012,7 +4012,8 @@ export default {
     "km-Stand kleiner als beim vorigen Tanken, oder Sprung über 2 500 km. Der Abschnitt wird NICHT gerechnet — bitte den km-Stand auf dem Beleg prüfen.": "Compteur inférieur au plein précédent, ou saut de plus de 2 500 km. L'intervalle n'est PAS calculé — vérifiez le kilométrage sur le justificatif.",
     "Abschnitt(e) verworfen — km-Stand prüfen": "intervalle(s) écarté(s) — vérifier le compteur",
     "Kein Büro-Soll hinterlegt — dieses Konto rechnet erst mit eigenen Büro-Konditionen. Der Baustellen-Vertrag gilt hier NICHT.": "Aucun Soll bureau enregistré — ce compte ne calcule qu'avec ses propres conditions bureau. Le contrat de chantier ne s'applique PAS ici.",
-    "Büro-Soll nicht hinterlegt": "Soll bureau non enregistré"
+    "Büro-Soll nicht hinterlegt": "Soll bureau non enregistré",
+    "Karte": "Carte"
   },
   "en": {
     "Unleserlich / schlechte Qualität": "Illegible / poor quality",
@@ -8026,7 +8027,8 @@ export default {
     "km-Stand kleiner als beim vorigen Tanken, oder Sprung über 2 500 km. Der Abschnitt wird NICHT gerechnet — bitte den km-Stand auf dem Beleg prüfen.": "Odometer lower than at the previous fill-up, or a jump over 2,500 km. The interval is NOT calculated — please check the mileage on the receipt.",
     "Abschnitt(e) verworfen — km-Stand prüfen": "interval(s) discarded — check odometer",
     "Kein Büro-Soll hinterlegt — dieses Konto rechnet erst mit eigenen Büro-Konditionen. Der Baustellen-Vertrag gilt hier NICHT.": "No office target hours set — this account only calculates with its own office conditions. The site contract does NOT apply here.",
-    "Büro-Soll nicht hinterlegt": "Office target hours not set"
+    "Büro-Soll nicht hinterlegt": "Office target hours not set",
+    "Karte": "Map"
   },
   "tr": {
     "Unleserlich / schlechte Qualität": "Okunaksız / kötü kalite",
@@ -12040,7 +12042,8 @@ export default {
     "km-Stand kleiner als beim vorigen Tanken, oder Sprung über 2 500 km. Der Abschnitt wird NICHT gerechnet — bitte den km-Stand auf dem Beleg prüfen.": "Kilometre sayacı önceki depo dolumundan düşük ya da 2.500 km üzerinde sıçrama var. Bu aralık HESAPLANMAZ — lütfen fişteki kilometreyi kontrol edin.",
     "Abschnitt(e) verworfen — km-Stand prüfen": "aralık iptal edildi — km sayacını kontrol edin",
     "Kein Büro-Soll hinterlegt — dieses Konto rechnet erst mit eigenen Büro-Konditionen. Der Baustellen-Vertrag gilt hier NICHT.": "Ofis hedef saati tanımlı değil — bu hesap yalnızca kendi ofis koşullarıyla hesaplar. Şantiye sözleşmesi burada geçerli DEĞİLDİR.",
-    "Büro-Soll nicht hinterlegt": "Ofis hedef saati tanımlı değil"
+    "Büro-Soll nicht hinterlegt": "Ofis hedef saati tanımlı değil",
+    "Karte": "Harita"
   },
   "pl": {
     "Unleserlich / schlechte Qualität": "Nieczytelne / zła jakość",
@@ -16054,7 +16057,8 @@ export default {
     "km-Stand kleiner als beim vorigen Tanken, oder Sprung über 2 500 km. Der Abschnitt wird NICHT gerechnet — bitte den km-Stand auf dem Beleg prüfen.": "Stan licznika niższy niż przy poprzednim tankowaniu albo skok ponad 2 500 km. Odcinek NIE jest liczony — sprawdź przebieg na paragonie.",
     "Abschnitt(e) verworfen — km-Stand prüfen": "odcinek(i) odrzucony(e) — sprawdź licznik",
     "Kein Büro-Soll hinterlegt — dieses Konto rechnet erst mit eigenen Büro-Konditionen. Der Baustellen-Vertrag gilt hier NICHT.": "Brak wymiaru godzin biurowych — to konto liczy dopiero z własnymi warunkami biurowymi. Umowa budowlana NIE obowiązuje tutaj.",
-    "Büro-Soll nicht hinterlegt": "Brak wymiaru godzin biurowych"
+    "Büro-Soll nicht hinterlegt": "Brak wymiaru godzin biurowych",
+    "Karte": "Mapa"
   },
   "ro": {
     "Unleserlich / schlechte Qualität": "Ilizibil / calitate slabă",
@@ -20068,6 +20072,7 @@ export default {
     "km-Stand kleiner als beim vorigen Tanken, oder Sprung über 2 500 km. Der Abschnitt wird NICHT gerechnet — bitte den km-Stand auf dem Beleg prüfen.": "Kilometraj mai mic decât la alimentarea anterioară sau salt de peste 2 500 km. Intervalul NU este calculat — verificați kilometrajul de pe bon.",
     "Abschnitt(e) verworfen — km-Stand prüfen": "interval(e) respins(e) — verificați kilometrajul",
     "Kein Büro-Soll hinterlegt — dieses Konto rechnet erst mit eigenen Büro-Konditionen. Der Baustellen-Vertrag gilt hier NICHT.": "Nicio normă de birou înregistrată — acest cont calculează doar cu propriile condiții de birou. Contractul de șantier NU se aplică aici.",
-    "Büro-Soll nicht hinterlegt": "Normă de birou neînregistrată"
+    "Büro-Soll nicht hinterlegt": "Normă de birou neînregistrată",
+    "Karte": "Hartă"
   }
 };
