@@ -5753,3 +5753,96 @@ bouton d'action, c'est un chemin.*
 
 **Banc :** 10 mesures neuves. **5568/5568.** « Zur Stelle springen » traduit
 dans les cinq langues.
+
+---
+
+# PLUS AUCUN CLIC EN SILENCE — ET LE LOHN VOIT CE QU'IL DOIT VOIR
+
+Trois demandes de Wilfrid, le 11.08, qui se sont révélées être **une seule
+maladie** :
+
+> « durchfuhrung doit aussi etre vue et bearbeitet par le lohn manager »
+> « oui le lohn doit voir tout ça »
+> « apres tu corriges aussi ca dans tout l app..de tel ensorte qu il y ai
+> plus de clik en silence pour tout les profils »
+
+## Ce que la première demande a révélé
+
+J'avais rendu le Prüfassistent cliquable **et mesuré en `master`**, qui voit
+tout : cinq liens, cinq réussites. Mais le Prüfassistent est l'écran de la
+**Lohnbuchhaltung**, et son profil n'avait ni `durchfuehrung`, ni `unbest`,
+ni `fuel`. `go()` filtre sur les vues du profil et **ignore en silence** ce
+qui n'y est pas : chez le vrai destinataire, les deux règles les plus
+fréquentes — « ohne Durchführungs-Nachweis » et « nicht bestätigt » —
+envoyaient dans le vide.
+
+> **La leçon, et elle est dure.** *Mesurer en `master`, c'est ne pas mesurer.*
+> Le profil qui voit tout ne prouve rien sur les autres. J'ai livré le matin
+> une fonctionnalité vérifiée à l'écran… sur le seul profil pour lequel elle
+> ne pouvait pas échouer.
+
+## Les droits (demandes ① et ②)
+
+| vue | pourquoi le Lohn en a besoin |
+|---|---|
+| `durchfuehrung` | le constat qui **commande la paie** (règle ①) — **+ écriture** |
+| `unbest` | la confirmation, l'autre porte de l'argent (règle ②) |
+| `fuel` | la retenue carburant qui n'est pas arrivée (règle ⑧) |
+
+`plan` venait déjà de `STATS_BASE`. **Voir n'est pas écrire** : seul
+`durchfuehrung` a été ouvert à l'écriture, parce que Wilfrid l'a nommé —
+« vue ET bearbeitet ». Vérifié à l'écran dans le profil Lohnbuchhaltung :
+l'écran Bestätigungen n'offre **plus** le bouton `Rückmeldung erfassen`
+(répondre à la place d'un Mitarbeiter reste à l'Einsatzleitung), tandis que
+Durchführung porte bien `✓ Durchgeführt` / `✗ Nicht durchgeführt` et
+`Alle offenen als durchgeführt bestätigen (3)`.
+
+**Deux bancs existants disaient le contraire** — ce n'étaient pas des bugs
+mais des décisions, désormais changées. Ils sont mis à jour *en gardant la
+trace du pourquoi*, et S050 continue de tester ce qu'il testait (un profil
+sans aucune raison d'écrire : `material`).
+
+## Le silence lui-même (demande ③)
+
+`go(v)` était le point d'étranglement de TOUTE la navigation Disposition :
+
+```js
+const go=(v)=>{if(allow.includes(v))setView(v);};   // …et pas de `else`
+```
+
+Corrigé **une fois, à la source**, plutôt qu'à chaque bouton : un futur
+appelant hérite du bon comportement sans le savoir. Le refus **nomme la vue**
+(« nicht freigegeben » sans dire laquelle est un demi-refus), et le libellé
+vient du menu — pas d'une table parallèle qui divergerait.
+
+C'est la décision du 09.08 appliquée à la navigation : **un refus exige son
+motif**.
+
+Les autres surfaces ont été passées en revue une par une :
+
+- **la cloche** — `sicheresZiel` substituait déjà une vue de repli : aucun
+  clic mort. Rien à faire.
+- **la recherche globale** — déjà juste : `disabled={!r.view}`, opacité
+  réduite, pas de flèche. La ligne *dit* qu'elle ne mène nulle part.
+- **les QR** (`?mat=`, `?fz=`) — ceux-là étaient muets, et c'est le pire des
+  silences : la personne a fait un geste **physique**, et l'app ne bronche
+  pas. Ils disent maintenant pourquoi.
+- **`oeffneZiel`** — sa vérification faisait double emploi avec `go` ; deux
+  juges finissent toujours par diverger. Elle est supprimée : `go` tranche,
+  et son booléen évite de poser un deep-link vers un écran resté fermé.
+
+## Ce que le banc empêche désormais
+
+Un banc neuf tient la règle **générale**, pas le cas d'espèce : *quiconque
+reçoit un constat doit pouvoir aller le voir.* Il croise chaque destination
+du Prüfassistent avec les vues de **chaque profil qui voit ce panneau** — la
+liste des lecteurs étant elle-même déduite des sources (`lohnauto` dans
+`DISPO_ALLOW`, moins les profils `nurSuivi` lus dans `LohnBereich`).
+
+> Il a d'ailleurs immédiatement signalé l'Einsatzleitung. Vérification faite,
+> elle ne voit **jamais** ce panneau (Bloc 15 : `nurSuivi` lui interdit
+> l'onglet Lohn-Monat). *Le banc avait raison de demander ; la réponse était
+> d'affiner la question, pas d'élargir des droits pour rien.*
+
+**Banc :** 5 mesures neuves. **5573/5573.** Trois messages traduits dans les
+cinq langues.

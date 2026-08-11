@@ -114,9 +114,16 @@ describe("(d) les cloisonnements décidés tiennent", () => {
     }
   });
 
-  it("la Durchführung est réservée à ceux qui planifient ou surveillent", () => {
+  // DÉCISION DU 11.08 — la Lohnbuchhaltung rejoint la liste.
+  //
+  // Wilfrid : « durchfuhrung doit aussi etre vue et bearbeitet par le lohn
+  // manager ». Le titre du test disait « ceux qui planifient ou surveillent » ;
+  // la Lohnbuchhaltung ne fait ni l'un ni l'autre — elle PAIE, et le constat
+  // de Durchführung commande la paie. C'est une quatrième raison d'être là,
+  // et le Prüfassistent l'y envoie explicitement (règle ①).
+  it("la Durchführung est réservée à ceux qui planifient, surveillent ou paient", () => {
     const mit = PROFILE.filter((d) => (DISPO_ALLOW[d] || []).includes("durchfuehrung"));
-    expect(mit.sort()).toEqual(["chefin", "einsatzleiter", "master", "teamleiter"]);
+    expect(mit.sort()).toEqual(["chefin", "einsatzleiter", "lohn", "master", "teamleiter"]);
   });
 
   it("chaque profil garde le socle commun (plan + son compte)", () => {

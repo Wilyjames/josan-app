@@ -1169,8 +1169,12 @@ function Dispo(props){
   const[matDeepId,setMatDeepId]=useState(()=>{try{return new URLSearchParams(window.location.search).get("mat")||null;}catch{return null;}});
   const[matDeepUnit,setMatDeepUnit]=useState(()=>{try{const n=+new URLSearchParams(window.location.search).get("unit");return n>0?n:null;}catch{return null;}});
   useEffect(()=>{if(!matDeepId)return;
+    // 11.08 — « plus de clic en silence pour tous les profils ». Un QR scanné
+    // qui n'ouvre rien est le pire des silences : la personne a fait un geste
+    // physique, et l'app ne bronche pas. On dit pourquoi.
     if(allow.includes("matverfolgung"))setView("matverfolgung");
     else if(allow.includes("material"))setView("material");
+    else props.toast&&props.toast(tt("Material — Diese Ansicht ist für dein Profil nicht freigegeben"),"warn");
     try{const u=new URL(window.location.href);u.searchParams.delete("mat");u.searchParams.delete("unit");window.history.replaceState({},"",u.pathname+u.search+u.hash);}catch{/* noop */}
   },[]);
   // Deep-link QR FAHRZEUG (?fz=<id>, Wortlaut 23.07) : côté Dispo → la vue
@@ -1178,6 +1182,7 @@ function Dispo(props){
   useEffect(()=>{try{const fz=new URLSearchParams(window.location.search).get("fz");
     if(!fz)return;
     if(allow.includes("fzzuord"))setView("fzzuord");
+    else props.toast&&props.toast(tt("Fahrzeug-Zuordnung — Diese Ansicht ist für dein Profil nicht freigegeben"),"warn");
     const u=new URL(window.location.href);u.searchParams.delete("fz");window.history.replaceState({},"",u.pathname+u.search+u.hash);
   }catch{/* noop */}},[]);
   const[openGrp,setOpenGrp]=useState(()=>{const v=allow[0]||"cockpit";return (NAVG.find(g=>g[1].some(it=>it[0]===v))||NAVG[0]||["",[]])[0];});
@@ -1220,7 +1225,30 @@ function Dispo(props){
   const kfBadge=useLeitstandBadge(allow.includes("fuel")&&["master","chefin","kraftstoff"].includes(drole||""));
   const badge=(id)=>id==="antr"&&openA>0?openA:id==="msgs"&&unread>0?unread:id==="ln"&&lnOffen>0?lnOffen:id==="unbest"&&ubBadge>0?ubBadge:id==="fuel"&&kfBadge>0?kfBadge:0;
   const label=NAVG.flatMap(g=>g[1]).find(n=>n[0]===view)?.[1]||"";
-  const go=(v)=>{if(allow.includes(v))setView(v);};
+  // ============================================================
+//  go — CHANGER DE VUE, ET DIRE POURQUOI QUAND ON NE PEUT PAS.
+//
+//  Wilfrid, 11.08 : « qu'il n'y ai plus de clic en silence pour tous les
+//  profils ». `go` était le point d'étranglement de TOUTE la navigation
+//  Disposition — et il retournait au néant : `if(allow.includes(v))setView(v)`
+//  sans `else`. Une vue hors du profil produisait un clic qui ne fait rien,
+//  pour n'importe quel appelant, présent ou futur. On croit l'app cassée.
+//
+//  C'est la décision du 09.08 appliquée à la navigation : UN REFUS EXIGE SON
+//  MOTIF. On corrige ICI, une fois, plutôt qu'à chaque bouton — un futur
+//  appelant hérite du bon comportement sans le savoir.
+//
+//  Le retour booléen sert aux appelants qui enchaînent (ouvrir une semaine
+//  PUIS la vue) : inutile de poser un deep-link vers un écran qui ne s'est
+//  pas ouvert.
+  // ============================================================
+  const go=(v)=>{if(allow.includes(v)){setView(v);return true;}
+    // On NOMME la vue refusée : « nicht freigegeben » sans dire laquelle est
+    // un demi-refus. Le libellé vient du menu (NAVG), pas d'une table à part.
+    const nom=NAVG.flatMap(g=>g[1]).find(n=>n[0]===v)?.[1]||v;
+    props.toast&&props.toast(
+      `${tt(nom)} — ${tt("Diese Ansicht ist für dein Profil nicht freigegeben")}`,"warn");
+    return false;};
   // ============================================================
   //  oeffneZiel — LE SEUL CHEMIN POUR « VA VOIR LÀ-BAS ».
   //
@@ -1233,10 +1261,13 @@ function Dispo(props){
   //  les mêmes gardes (`go` refuse une vue hors du profil courant).
   // ============================================================
   const oeffneZiel=(z)=>{if(!z)return;
-    // résout la semaine par weekTag (clé stable) sinon wi ; ouvre la vue
+    // Le refus et son motif vivent dans `go` — un seul juge. Ici on se
+    // contente de ne pas poser de deep-link vers un écran qui ne s'est pas
+    // ouvert : un Kasten agrandi sur une vue restée fermée est un fantôme.
+    if(z.view&&!go(z.view))return;
+    // résout la semaine par weekTag (clé stable) sinon wi
     const idx=z.weekTag?data.weeks.findIndex(w=>w.tag===z.weekTag):(z.wi!=null?z.wi:-1);
     if(idx>=0&&data.weeks[idx])setWi(idx);
-    if(z.view)go(z.view);
     // Notif dynamique : au clic, ouvrir le Kasten concerné EN GRAND (deep-link PlanEdit)
     if(z.view==="plan"&&z.bi!=null)setPlanZiel({bi:z.bi,weekTag:z.weekTag||null,t:Date.now()});
     // S-082 : « ouvre PRECISEMENT le LN » — l'ecran seul laissait

@@ -379,11 +379,25 @@ describe("S049 · la qualification d'un remplaçant expire le même jour", () =>
 describe("S050 · modification faite depuis un profil NON AUTORISÉ", () => {
   // Le contrôle le plus dur de la famille : « bloquée RÉELLEMENT, pas
   // seulement masquée dans l'UI ». Un bouton caché n'est pas une règle.
+  // DÉCISION DU 11.08 — la Lohnbuchhaltung ÉCRIT la Durchführung.
+  //
+  // Wilfrid : « durchfuhrung doit aussi etre vue et bearbeitet par le lohn
+  // manager ». Ce test tenait `lohn` pour un profil non autorisé — c'était
+  // vrai jusqu'à ce jour. Le raisonnement derrière le changement : le constat
+  // de Durchführung COMMANDE la paie, et c'est la Lohnbuchhaltung qui bute
+  // sur le trou au moment de payer. L'envoyer voir sans lui laisser combler
+  // revenait à lui montrer la porte fermée.
+  //
+  // Ce que S050 traque — « bloquée RÉELLEMENT, pas seulement masquée dans
+  // l'UI » — reste entier : on garde le même contrôle, avec un profil qui
+  // n'a toujours aucune raison d'écrire ici.
   it("la matrice des droits refuse, et elle nomme le profil ET le domaine", () => {
-    expect(rechteDienst.darf("durchfuehrung", "lohn")).toBe(false);
-    expect(rechteDienst.fehler("durchfuehrung", "lohn"))
-      .toBe("Lohnbuchhaltung darf im Bereich „durchfuehrung“ nicht schreiben");
+    expect(rechteDienst.darf("durchfuehrung", "material")).toBe(false);
+    expect(rechteDienst.fehler("durchfuehrung", "material"))
+      .toBe("Materialwirtschaft darf im Bereich „durchfuehrung“ nicht schreiben");
     expect(rechteDienst.darf("durchfuehrung", "einsatzleiter")).toBe(true);
+    // Le nouveau droit, nommément — pour qu'un retour en arrière se voie ici.
+    expect(rechteDienst.darf("durchfuehrung", "lohn"), "décision du 11.08").toBe(true);
   });
 
   it("la COMMANDE refuse avant d'écrire — rien n'atteint le magasin", async () => {

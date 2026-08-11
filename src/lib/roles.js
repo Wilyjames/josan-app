@@ -161,7 +161,21 @@ export const DISPO_ALLOW={
  // font partie ; elles ne remontaient qu'au Kraftstoff et au Fuhrpark.
  // (« Abwesenheiten » y était déjà : rien à ajouter de ce côté.)
  verwaltung:["unterkunft",...STATS_BASE,"dokumente","schulungen","urlaubverw","kosten","psakleidung","medizinisch","fzversicherung","fzkosten","stamm","antr","abwesenheiten","msgs","todos","konto","showroom"],
- lohn:[...STATS_BASE,"lohnauto","lohnmonat","lohn","loehne","antr","abwesenheiten","msgs","todos","konto","showroom"],
+ // 11.08 (Wilfrid) : « durchfuhrung doit aussi etre vue et bearbeitet par le
+ // lohn manager », puis « oui le lohn doit voir tout ça ».
+ //
+ // Le Prüfassistent envoie la Lohnbuchhaltung là où le problème se trouve —
+ // mais `go()` filtre sur CETTE liste et ignore en silence ce qui n'y est pas.
+ // Trois destinations manquaient : le clic promettait, puis rien.
+ //   durchfuehrung → le constat qui COMMANDE la paie (règle ①)
+ //   unbest        → la confirmation, l'autre porte de l'argent (règle ②)
+ //   fuel          → la retenue carburant qui n'est pas arrivée (règle ⑧)
+ // (`plan`, visé par les règles ⓪ et ③, venait déjà de STATS_BASE.)
+ //
+ // C'est un droit de VOIR. Le droit d'écrire reste séparé (`rechteDienst`) :
+ // seul `durchfuehrung` a été ouvert à l'écriture, parce que Wilfrid l'a
+ // nommé — « vue ET bearbeitet ».
+ lohn:[...STATS_BASE,"lohnauto","lohnmonat","lohn","loehne","unbest","durchfuehrung","fuel","antr","abwesenheiten","msgs","todos","konto","showroom"],
  material:[...STATS_BASE,"material","matverfolgung","msgs","todos","konto","showroom"],
  lnb:[...STATS_BASE,"ln","speicher","msgs","todos","konto","showroom"],
  // n°108 : le Projektmanager — Projekte & Nachträge + le socle commun.
@@ -251,7 +265,10 @@ export const SCHREIB_BEREICHE = {
   // retours WhatsApp) — le Mitarbeiter, lui, repond toujours pour lui-meme
   bestaetigung: { label: "Bestätigungen (stellvertretend)", standard: ["master", "chefin", "einsatzleiter"] },
   // le constat d apres la Schicht : il commande la paie
-  durchfuehrung: { label: "Durchführung", standard: ["master", "chefin", "einsatzleiter", "teamleiter"] },
+  // 11.08 : « vue ET bearbeitet » — la Lohnbuchhaltung ne se contente pas de
+  // regarder le trou, elle le comble. C'est elle qui bute dessus au moment de
+  // payer, et c'est elle que le Prüfassistent envoie ici.
+  durchfuehrung: { label: "Durchführung", standard: ["master", "chefin", "einsatzleiter", "teamleiter", "lohn"] },
   // §9.3 : « nur die Geschaeftsfuehrung entscheidet ueber einen Nachtrag »
   nachtrag: { label: "Nachträge einreichen", standard: ["master", "chefin", "teamleiter", "projektmanager"] },
   nachtrag_entscheiden: { label: "Nachträge entscheiden", standard: ["master", "chefin"] },
