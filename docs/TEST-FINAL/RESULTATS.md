@@ -5178,3 +5178,91 @@ que le Nachweis affiche noir sur blanc en colonne NZ. `5,57 × 18 × 25 % =
 
 *Leçon : lire le réglage avant de comparer à la valeur par défaut. La valeur
 par défaut n'est pas la règle du client.*
+
+---
+
+# S-109 · CORRIGER APRÈS LE CALCUL DU LOHN — ET LE DÉFAUT n°62
+
+## Le recalcul — PASS, mesuré au centime
+
+Sur `index-CROaQtOk.js`. La Schicht du 10.08 de FINALTEST-MA-01
+(22:00-05:00, confirmée, payée) marquée **« ✗ Nicht durchgeführt »** depuis
+l'écran Durchführung, motif `Nicht erschienen (ohne Abmeldung)` :
+
+| | Avant | Après | SOLL |
+|---|---|---|---|
+| MA-01 · Einsätze | 2 | **1** | 1 ✓ |
+| MA-01 · Netto | 14:00 | **7:30** | 7:30 ✓ |
+| MA-01 · Zuschläge | 25,07 € | **–** | – ✓ |
+| MA-01 · Brutto | 277,07 € | **135,00 €** | 135,00 € ✓ |
+| Total | 5 · 36:30 · 277,07 € | **4 · 30:00 · 135,00 €** | ✓ |
+
+La promesse de l'écran — *« Eine nicht durchgeführte Schicht wird nicht
+vergütet »* — est **vraie**.
+
+**Le formulaire de refus est exemplaire** et mérite d'être noté comme modèle :
+motif `Pflicht` par liste fermée, note libre optionnelle, et le bouton fermé
+**dit pourquoi il l'est** — « ✓ Zuerst einen Grund wählen ». Une fois le motif
+choisi il devient « ✓ Speichern & Mitarbeiter informieren » : il annonce son
+effet de bord. C'est la leçon du n°55 appliquée d'elle-même.
+
+## DÉFAUT n°62 — le journal du constat était sous condition
+
+**Mesuré :** ce geste a retiré **142,07 €** d'une paie. Le Verlauf comptait
+90 entrées avant. **90 après.** Zéro — alors qu'il affirme en tête d'écran :
+*« Jede Entscheidung der App steht hier: wer, wann, was — vorher und nachher,
+mit Grund. »*
+
+La cause, dans `durchfuehrung/repository.js` :
+
+```js
+const korrektur = await korrekturKontext({ … });   // ← null si mois PAS clos
+…
+if (korrektur) {                                    // ← le journal sous condition
+  await logEreignis({ domaene: "durchfuehrung", aktion: "korrektur_" + … });
+}
+```
+
+`korrekturKontext` sort en `null` dès que le mois n'est pas clôturé. L'intention
+était bonne — *« une correction sur un mois clos ne se noie pas dans les constats
+ordinaires »* — mais **les constats ordinaires n'entraient nulle part**. Le cas
+de tous les jours était le seul non journalisé, et c'est celui qui commande la
+paie (`betrifftGeld: true`, dix lignes plus haut dans le même fichier).
+
+Conséquence la plus laide : le motif est **obligatoire**, saisi, affiché sur la
+carte — puis **jeté** du registre global. « Qui a décidé de ne pas payer cette
+nuit ? » n'avait pas de réponse hors de la fiche.
+
+**Correction :** on journalise TOUJOURS. La distinction est conservée — le mois
+clos garde `korrektur_<art>` avec `wirktAuf`, l'ordinaire prend
+`durchfuehrung_<status>` avec la Baustelle et la date.
+
+**Banc :** `verlauf-immer.test.js`, 8 mesures — l'entrée existe pour un mois
+ouvert, `vorher`/`nachher` s'enchaînent, le motif suit, **retirer** un constat
+se journalise aussi, et le cas clos ne régresse pas. **5519/5519.**
+
+## Vérifié à l'écran, en production — `index-C1NYnqCb.js`
+
+| Geste | Verlauf | Entrée écrite |
+|---|---|---|
+| constat ordinaire (mois ouvert) | 90 → **91** | `durchfuehrung_durchgefuehrt` · offen → durchgefuehrt |
+| retour sur un constat | 91 → **92** | `durchfuehrung_durchgefuehrt` · **nicht_durchgefuehrt → durchgefuehrt** |
+
+L'écran Verlauf affiche un **12ᵉ Bereich** qui n'existait pas : « ✓ Durchführung ».
+L'entrée porte l'auteur, l'heure, le vorher → nachher et la Schicht nommée
+(`tag · name · schichtKey · schichtDatum`).
+
+**S-109 — PASS** sur ses deux moitiés : le recalcul ET la traçabilité.
+
+## Un contrôle bonus, tombé tout seul
+
+En restaurant les données j'ai marqué « durchgeführt » une Schicht **non
+confirmée** (MA-01, Mo 10.08 BAU-002 07:00-15:00, badge 0/1). Elle **ne compte
+toujours pas** : MA-01 reste à 2 Einsätze. *La porte de la confirmation tient
+même quand la Durchführung affirme que la Schicht a eu lieu.* S-102 renforcé.
+
+## État des données après mesure
+
+Tout est revenu à l'identique : MA-01 · 2 Einsätze · 14:00 · **277,07 €**,
+total **5 · 36:30 · 277,07 €**. Les deux entrées de Verlauf restent — un
+Verlauf ne se corrige jamais, et c'est très bien ainsi.

@@ -126,18 +126,32 @@ const _durchfuehrungRepositoryRoh = {
     // §5.2 : « nouvelle entrée Verlauf, correction tardive ou Nachtrag
     // IDENTIFIÉE ». Une correction sur un mois clos ne se noie pas dans les
     // constats ordinaires — elle porte son nom et ce qu'elle fait bouger.
-    if (korrektur) {
-      try {
-        await logEreignis({ domaene: "durchfuehrung", aktion: "korrektur_" + korrektur.art,
-          akteur: akteur || "Einsatzplanung",
-          vorher: (alt.schichten && alt.schichten[schichtKey] && alt.schichten[schichtKey].st) || "offen",
-          nachher: status, grund: clean(notiz) || grundLabel(grundId) || null,
-          ref: { tag, name, schichtKey, schichtDatum },
-          details: { art: korrektur.art, wort: korrektur.wort,
-            wirktAuf: korrektur.wirktAuf, hinweis: korrektur.hinweis },
-        });
-      } catch (e) { console.warn("[durchfuehrung] Verlauf", e); }
-    }
+    //
+    // Test final 11.08 · DÉFAUT n°62 — CE JOURNAL ÉTAIT SOUS CONDITION.
+    // L'appel vivait sous `if (korrektur)`. Or `korrekturKontext` renvoie
+    // `null` dès que le mois n'est PAS clos : le cas ordinaire — celui de tous
+    // les jours — n'entrait donc jamais au Verlauf. Mesuré en production :
+    // constater « nicht durchgeführt » sur une Schicht a retiré 142,07 € d'une
+    // paie, motif obligatoire saisi, et le Verlauf n'a pas bougé d'une ligne —
+    // alors qu'il promet « jede Entscheidung der App steht hier ».
+    //
+    // Le constat de Durchführung COMMANDE LA PAIE (`betrifftGeld: true`, dix
+    // lignes plus haut). Il se journalise TOUJOURS. La distinction reste : le
+    // cas clos garde son nom `korrektur_<art>`, l'ordinaire prend le sien.
+    const vorherSt = (alt.schichten && alt.schichten[schichtKey] && alt.schichten[schichtKey].st) || "offen";
+    try {
+      await logEreignis({ domaene: "durchfuehrung",
+        aktion: korrektur ? "korrektur_" + korrektur.art : "durchfuehrung_" + status,
+        akteur: akteur || "Einsatzplanung",
+        vorher: vorherSt, nachher: status,
+        grund: clean(notiz) || grundLabel(grundId) || null,
+        ref: { tag, name, schichtKey, schichtDatum },
+        details: korrektur
+          ? { art: korrektur.art, wort: korrektur.wort,
+            wirktAuf: korrektur.wirktAuf, hinweis: korrektur.hinweis }
+          : { baustelle: baustelle || null, datum: datumLabel || null },
+      });
+    } catch (e) { console.warn("[durchfuehrung] Verlauf", e); }
 
     if (status === "nicht_durchgefuehrt") {
       const wo = baustelle ? ` · ${baustelle}` : "";
