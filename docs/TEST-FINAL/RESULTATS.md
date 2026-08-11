@@ -3853,8 +3853,8 @@ mesurés à l'écran et passent.*
 |---|---|
 | LN & Clarification | ~~S-086~~ **PASS** · S-087 · ~~S-088~~ **PASS** · ~~S-089~~ **PASS** · S-090 |
 | Projekte & Lohn | S-100 → S-104 · S-106 · S-108 · S-109 · S-110 |
-| Statistik | S-117 |
-| Chat & Mitteilungen | S-124 · S-125 · S-126 · S-127 |
+| Statistik | ~~S-111~~ ~~S-112~~ ~~S-113~~ ~~S-114~~ ~~S-115~~ **PASS** · S-117 |
+| Chat & Mitteilungen | ~~S-124~~ ~~S-125~~ ~~S-126~~ **PASS** · S-127 |
 | Verlauf & droits | ~~S-131~~ ~~S-132~~ ~~S-133~~ ~~S-134~~ **PASS** · S-135 · S-136 *(réserve serveur)* · S-139 |
 | Offline, concurrence, limites | S-141 → S-144 · S-148 · S-149 · S-150 |
 
@@ -4336,3 +4336,51 @@ redevient sans cloche. Seul `master` y est admis : l'Administrator n'a pas de
 métier propre et voit tout par ailleurs.
 
 18 + 7 tests, suite **5458/5458**, déployé `rT3GNweF`.
+
+---
+
+# ÉTAT DES 33 SCÉNARIOS — POINT AU 11.08
+
+Le tableau plus haut était **en retard sur la réalité** : S-124, S-125, S-126,
+S-111 → S-115 y figuraient encore comme dus alors qu'ils sont mesurés et
+journalisés plus bas. Corrigé.
+
+## Ce qui reste réellement (≈ 20)
+
+| Famille | Scénarios encore sans preuve à l'écran |
+|---|---|
+| LN | S-087 · S-090 *(versant facture)* |
+| Projekte & Lohn | S-100 → S-104 · S-106 · S-108 · S-109 · S-110 |
+| Statistik | S-117 |
+| Mitteilungen | S-127 |
+| Droits | S-139 · **S-135 · S-136** *(réserve serveur, jamais PASS sans session)* |
+| Limites | S-141 → S-144 · S-148 · S-149 · S-150 |
+
+## Les deux conditions matérielles, et elles ne dépendent pas de moi
+
+Ce passage s'est interrompu sur les deux mêmes obstacles, qui reviennent à
+chaque session :
+
+1. **La session tombe** — l'app repasse sur `Willkommen zurück`. Je ne saisis
+   pas de mot de passe : sans session ouverte, aucun scénario ne se joue.
+2. **Le volet Browser repasse en `hidden`** — `document.visibilityState`
+   le confirme. Les clics DOM passent encore, mais aucune capture n'est
+   possible et les clics par coordonnées ne portent pas.
+
+Mesurer à l'aveugle produirait des « PASS » que je ne pourrais pas défendre —
+c'est exactement ce que le n°46 a coûté. **Je préfère écrire l'arrêt que
+fabriquer une preuve.**
+
+## Trois scénarios sont prêts à être joués en quelques minutes
+
+Dès que la session est ouverte et le volet affiché :
+
+- **S-127** — l'annonce `S-127 Test Disposition` existe déjà au Schwarzes
+  Brett, ciblée « Disposition (alle Profile) » : il suffit d'ouvrir le profil
+  Statistiker et de vérifier qu'il la voit.
+- **S-149** — recherche globale sur `FINALTEST`.
+- **S-139** — un compte désactivé, visible dans `Mein Konto`.
+
+Les huit de la famille Lohn (S-100 → S-110) demandent la vue Mitarbeiter pour
+le Vorschuss (S-108) ; les quatre de la famille Limites (S-141 → S-144)
+demandent de couper le réseau, ce qui se fait depuis le volet.
