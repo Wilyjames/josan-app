@@ -6771,11 +6771,16 @@ développement (`localhost:5174`, mêmes données d'équipe), profil Administrat
 
 ## Le terrain
 
-Le registre `rechnreg` était **vide** après la remise à zéro — donc le chemin
-AUTOMATIQUE (n° au Kasten qui va chercher dans la base Rechnungsausgang)
-n'avait rien à trouver. J'ai pris le chemin **MANUEL**, qui est justement
-« après coup » : `Kosten & Erlöse` → carte de la Baustelle →
-« 2 · Manuell : Betrag für Einsatzzeitraum eintragen ».
+> ⚠ **CORRECTION (même jour).** J'ai d'abord écrit ici que le registre
+> `rechnreg` était **vide**. **C'est faux** : il porte **413 factures**
+> (2025–2026). Ma sonde cherchait `rechnungen | liste | eintraege` ; la clé
+> réelle est `rows`. *Une sonde qui ne trouve pas n'est pas une preuve
+> d'absence* — c'est le n°46 sous une autre forme, et cette fois je me le suis
+> fait à moi-même.
+
+J'ai pris le chemin **MANUEL** : `Kosten & Erlöse` → carte de la Baustelle →
+« 2 · Manuell : Betrag für Einsatzzeitraum eintragen ». Il est légitime et
+c'est bien « après coup » — mais **ce n'est que la moitié du scénario**.
 
 Sujet : **FINALTEST-BAU-002**, le cas S-116 déjà mesuré — des coûts, aucune
 recette. Facture posée : `FINALTEST-RG-002`, **4000,00 € netto**.
@@ -6827,3 +6832,28 @@ cette campagne a passé des jours à obtenir ailleurs.*
 `FINALTEST-RG-002` · 4000,00 € reste rattachée à FINALTEST-BAU-002 — elle rend
 ce chantier bénéficiaire et sert de cas « recette encaissée » pour la suite.
 À retirer par le même chemin si tu veux revenir à l'état d'avant.
+
+## ⚠ S-117 — LA MOITIÉ AUTOMATIQUE RESTE DUE
+
+Le scénario a **deux** chemins, et je n'en ai mesuré qu'un.
+
+| Chemin | Ce qu'il fait | État |
+|---|---|---|
+| **MANUEL** | Nr + Betrag saisis à la main pour la période | **PASS** (ci-dessus) |
+| **AUTOMATIQUE** | Rechnungs-Nr. posé au Kasten → `regByNr[nr]` va chercher les montants dans le registre | **NON MESURÉ** |
+
+C'est pourtant l'automatique qui porte le vrai sens de « sans ressaisie » : on
+tape un **numéro**, les montants viennent seuls.
+
+**Pourquoi il reste dû, et ce n'est pas anodin.** Le mesurer signifie
+rattacher une **vraie facture** (le registre en porte 413, réelles) à une
+Baustelle FINALTEST. Cela donne à un chantier de test une recette qui
+appartient à la comptabilité réelle, et « consomme » un numéro qu'une vraie
+Baustelle pourrait réclamer. **Décision de Wilfrid, pas la mienne.**
+
+Deux mécanismes voisins restent donc eux aussi sans preuve :
+- les **`vorschlaege`** — le registre propose des factures par A-Nummer quand
+  le Kasten n'en porte pas. Les Baustellen FINALTEST sont « ohne A-Nr. », donc
+  ce mécanisme ne peut pas se déclencher sur elles ;
+- le garde-fou **`stornoNr`** — « Rechnung X ist storniert — kann nicht
+  zugeordnet werden ». Lu dans le code, jamais vu à l'écran.
