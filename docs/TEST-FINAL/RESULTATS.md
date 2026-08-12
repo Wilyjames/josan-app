@@ -9635,3 +9635,65 @@ La question méritait d'être posée : le n°94 venait d'établir l'inverse pour
 `teamHatSakra` et gardée par trois bancs (⑩⑪⑫), parce que les deux notions se
 ressemblent assez pour qu'un futur refactor veuille les « unifier » — et cela
 laisserait partir une équipe sans Sakra en croyant l'avoir.
+
+---
+
+# S-051 · LE CONDUCTEUR DEMANDE DU CARBURANT — **PASS**, sans défaut
+
+**SOLL :** la demande entre dans la file du manager.
+
+**Joué de bout en bout à l'écran**, par le chemin réel : vue Mitarbeiter de
+FINALTEST-MA-01 → Anträge → ⛽ Kraftstoff → « + Neue Anfrage ».
+
+## L'assistant en cinq étapes, et ses deux garde-fous
+
+`1 Schicht · 2 Start · 3 Umwege · 4 Fahrzeug · 5 Senden`
+
+**Il m'a refusé le passage à l'étape 2**, et il avait raison :
+
+> **« Ziel-Adresse muss genau sein: Straße + Ort »**
+
+L'adresse du chantier était *« an der modqu 3 »* — sans ville. Le refus est le
+garde-fou n°76, annoncé d'avance dans l'aide de l'écran (« Straße UND Ort sind
+Pflicht … sonst kann die Anfrage nicht gesendet werden »). J'ai complété comme
+l'aurait fait le conducteur — et l'app a **normalisé** au passage :
+« Modqu » → **« An der Modau 3, 66111 Saarbruecken »**.
+
+Second garde-fou, visible dans la liste des véhicules :
+
+> DA-AB 2070 · **⛔ TÜV** — *TÜV abgelaufen — bitte melden*
+
+## Ce que le manager reçoit
+
+| | |
+|---|---|
+| Demandeur | **FINALTEST-MA-01 · EINGEREICHT 01:12** |
+| Schicht | FINALTEST-BAU-006 · Sonntag 09.08.26 · 18:00-02:00 |
+| Trajet | Nuernberger Str. 10, Nuernberg → An der Modau 3, Saarbruecken · ↩ und zurück |
+| Véhicule | Auto · DA-AB 1070 · 8 l/100 km |
+| Distance | **≈ 760,2 km** |
+| Proposition | **121,63 €** |
+| Décisions | ✓ Annehmen · ✕ Ablehnen |
+
+**Le compteur de la file est passé de « 1 offen » à « 2 offen ».**
+
+Le calcul se refait à la main : 760,2 km × 8 l/100 km = **60,8 L**, à ~2,00 €/L
+→ **121,63 €**. Et l'écran ne le fait pas passer pour une facture : *« 💡
+Vorschlag — wird von der Disposition geprüft »*, puis, côté manager, *« der
+Vorschlag ist eine Rechenhilfe, freigegeben wird, was du einträgst »* — le
+champ « Freigegeben » est modifiable, pré-rempli à 121,63.
+
+## Le refus exige son motif, et le dit
+
+Pour rendre le terrain, j'ai refusé la demande. L'app a réclamé :
+
+> **ABLEHNUNGSGRUND (PFLICHT — DER MITARBEITER SIEHT IHN)**
+
+*Non seulement le motif est obligatoire, mais l'écran prévient qu'il sera lu par
+la personne concernée.* C'est la règle « un refus exige son motif » (09.08),
+appliquée ici avec sa conséquence annoncée.
+
+**Terrain rendu** : file revenue à **(1 offen)** — son état d'avant. La demande
+refusée reste lisible avec son motif ; rien ne disparaît.
+
+**Aucun défaut. Aucun code modifié.**
