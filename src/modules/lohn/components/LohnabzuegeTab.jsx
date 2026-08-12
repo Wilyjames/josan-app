@@ -138,28 +138,37 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
   // retenu (autres Vorschüsse, coupures carburant). `null` si la paie n'est
   // pas calculable ici : la règle ne plafonne alors rien — une ignorance
   // n'est pas une limite.
-  const verfuegbarFuer = useMemo(() => {
-    if (!sd || !einsaetze.length) return () => null;
-    const cache = new Map();
-    return (name, lohnMonat) => {
-      const m = String(lohnMonat || "").slice(0, 7);
-      if (!m) return null;
-      if (!cache.has(m)) cache.set(m, berechneLohnMonat({ einsaetze, sd, konfig, ist, monat: m, statusMap }));
-      const r = ((cache.get(m) || {}).rows || []).find((x) => x.name === name);
-      if (!r) return null;
-      const brutto = r.bruttoGerundet != null ? r.bruttoGerundet : r.brutto;
-      let schon = 0;
-      for (const v of (((vq.data || {}).antraege) || [])) {
-        if (!v || v.typ !== "vorschuss" || v.name !== name) continue;
-        for (const z of (Array.isArray(v.abzuege) ? v.abzuege : []))
-          if (String(z.monat || "").slice(0, 7) === m) schon += (+z.betrag || 0);
-      }
-      for (const l of (az.liste || []))
-        if (l && l.status === "bestaetigt" && (l.maName || "") === name
-          && String(l.monat || "").slice(0, 7) === m) schon += (+l.betrag || 0);
-      return Math.max(0, Math.round((brutto - schon) * 100) / 100);
-    };
-  }, [einsaetze, sd, konfig, ist, statusMap, vq.data, az.liste]);
+  // 12.08 — CETTE MÉMOÏSATION N'EN ÉTAIT PAS UNE, et elle coûtait une erreur
+  // de lint (« Existing memoization could not be preserved ») : un `useMemo`
+  // qui rend une FERMETURE portant un `Map` mutable est précisément ce que le
+  // compilateur React ne sait pas préserver.
+  //
+  // En regardant pourquoi ce cache existait, il ne servait rien : il y a UN
+  // seul appelant, `abziehen`, dans un gestionnaire d'événement — donc un
+  // appel, un mois, jamais deux. Le cache mémorisait une valeur qu'on ne
+  // redemandait pas.
+  //
+  // Une fonction simple fait la même chose, se lit d'un coup, et ne promet
+  // plus une optimisation qui n'existait pas.
+  const verfuegbarFuer = (name, lohnMonat) => {
+    if (!sd || !einsaetze.length) return null;
+    const m = String(lohnMonat || "").slice(0, 7);
+    if (!m) return null;
+    const monat = berechneLohnMonat({ einsaetze, sd, konfig, ist, monat: m, statusMap });
+    const r = ((monat || {}).rows || []).find((x) => x.name === name);
+    if (!r) return null;
+    const brutto = r.bruttoGerundet != null ? r.bruttoGerundet : r.brutto;
+    let schon = 0;
+    for (const v of (((vq.data || {}).antraege) || [])) {
+      if (!v || v.typ !== "vorschuss" || v.name !== name) continue;
+      for (const z of (Array.isArray(v.abzuege) ? v.abzuege : []))
+        if (String(z.monat || "").slice(0, 7) === m) schon += (+z.betrag || 0);
+    }
+    for (const l of (az.liste || []))
+      if (l && l.status === "bestaetigt" && (l.maName || "") === name
+        && String(l.monat || "").slice(0, 7) === m) schon += (+l.betrag || 0);
+    return Math.max(0, Math.round((brutto - schon) * 100) / 100);
+  };
 
   const abziehen = async (a, extra = {}) => {
     setBusyId(a.id);

@@ -6666,3 +6666,95 @@ les coûts `quartalsweise`/`jährlich` · le taux `€/Einsatz` · **`unmatched`
 (les factures que le calcul ne sait pas rattacher — toujours affichées nulle
 part) · Prognose · Simulation · Defizit-Analyse · Kostenmodell · les bascules
 Tag/Woche/Monat/Jahr · l'export CSV.
+
+---
+
+# LE LINT NE CRIAIT PLUS — DEUXIÈME PASSAGE (12.08.2026)
+
+Le commit `138ed49` avait remis le lint à zéro ; deux problèmes étaient revenus
+depuis, et le dernier commit annonçait pourtant « lint 0 ». Vérifié sur arbre
+propre au HEAD : **1 erreur, 1 avertissement**. Les deux sont traités, et
+aucun des deux n'était cosmétique.
+
+## L'erreur — une mémoïsation qui n'en était pas une
+
+`LohnabzuegeTab.jsx:141` · *« Compilation Skipped: Existing memoization could
+not be preserved »*.
+
+Un `useMemo` rendait une **fermeture portant un `Map` mutable** — exactement ce
+que le compilateur React ne sait pas préserver. Il aurait été facile de faire
+taire la règle ; en cherchant à quoi ce cache servait, la réponse est : **à
+rien**. `verfuegbarFuer` n'a qu'un seul appelant, `abziehen`, dans un
+gestionnaire d'événement — donc un appel, un mois, jamais deux. Le cache
+mémorisait une valeur qu'on ne redemandait pas.
+
+Remplacé par une fonction simple. Même résultat, une promesse d'optimisation
+en moins.
+
+## L'avertissement — et c'était un vrai défaut
+
+`anschlaege/hooks.js:46` · *« useEffect has a missing dependency:
+'empfaengerQuellen' »*.
+
+```js
+useEffect(() => { ref.current = { leser, mId, empfaengerQuellen }; }, [leser, mId]);
+```
+
+Ce `ref` existe pour qu'`erstellen` lise l'état courant sans se recréer. Il
+mémorise `empfaengerQuellen` — **reconstruit à chaque rendu** dans `App.jsx` à
+partir de `data.stammdaten.mitarbeiter` — mais ne se rafraîchissait que sur
+`[leser, mId]`.
+
+**Conséquence :** publier une annonce au Schwarzes Brett prévenait les
+destinataires tels qu'ils étaient au dernier changement de lecteur. *Un
+Mitarbeiter embauché depuis n'était pas prévenu ; un parti l'était encore.* Et
+rien ne le disait.
+
+C'est la famille des n°53 et n°56 — une liste de destinataires qui cesse d'être
+vraie en silence — sous une forme neuve : la liste est juste, c'est le
+**moment où on la capture** qui ne l'est pas.
+
+Corrigé sans tableau de dépendances : « garder un ref à jour » veut dire à
+CHAQUE rendu. Une liste partielle rouvrirait le même trou au premier champ
+ajouté.
+
+> **Ce que ça apprend :** un avertissement de lint toléré n'est pas une dette
+> de style. Celui-ci décrivait, mot pour mot, un défaut de destinataires — le
+> genre que cette campagne a mis des jours à débusquer autrement.
+
+**Vérifications :** lint **0 erreur, 0 avertissement**. Suite **5740/5740**.
+Écrans des deux fichiers touchés ouverts sur le serveur de développement :
+l'onglet **Abzüge** rend ses deux Vorschüsse, aucune erreur en console.
+
+---
+
+# CE QUE J'AI TENTÉ ET RETIRÉ — LA PORTE CARBURANT AU DÉPÔT
+
+Demande de Wilfrid : *« quand on demande le carburant et qu'une Schicht est là
+et non bestätigt, il doit recevoir un message qui l'invite à bestätigen
+d'abord sa Schicht. »*
+
+**Ce message existe déjà**, et il est complet : `KraftstoffAnfrage` refuse la
+sélection ET l'envoi, affiche « ⛔ nicht bestätigt », et offre le chemin
+« Zur Bestätigung ».
+
+J'ai voulu porter la règle au **dépôt**, au nom de la doctrine du projet
+(S-072 : *« la règle se vérifie au point de passage unique, sinon elle fuit par
+le premier autre appelant venu »*). **21 bancs sont tombés.**
+
+En regardant pourquoi : mon contrôle ne sait pas distinguer « Schicht non
+confirmée » d'un **nom qui ne correspond pas** à la clé `conf2`. Un refus à
+tort bloquerait de l'argent dû au Mitarbeiter — **pire que le trou bouché**,
+d'autant que le seul appelant réel applique déjà la règle.
+
+**Tout retiré.** Le trou théorique reste ouvert et assumé : il faudrait
+d'abord garantir que le nom transmis à `einreichen` est bien celui qui indexe
+`conf2`, ce qui n'est pas établi.
+
+## Non reproduit à l'écran
+
+L'assistant n'a proposé qu'une Schicht — 09.08 · BAU-006 — et elle **est
+confirmée** (`quelle: "whatsapp"`, saisie par l'Einsatzleitung). Le garde-fou
+n'avait rien à refuser. Les données de test ayant été remises à zéro (Anträge
+Schichttausch et Einsätze de MA-05 disparus), **le n°70 reste lui aussi
+invérifiable en l'état**.

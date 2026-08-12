@@ -41,9 +41,25 @@ export function useAnschlaege(leser = {}, { verwalten = false, empfaengerQuellen
   const ungelesen = useMemo(() => ungeleseneAnzahl(liste, lesungen, mId), [liste, lesungen, mId]);
 
   const ref = useRef({});
+  // 12.08 — LA LISTE DE DESTINATAIRES POUVAIT VIEILLIR DANS LE `ref`.
+  //
+  // Ce ref existe pour qu'`erstellen` lise TOUJOURS l'état courant sans se
+  // recréer. Mais il ne se rafraîchissait que sur `[leser, mId]`, alors qu'il
+  // mémorise AUSSI `empfaengerQuellen` — reconstruit à chaque rendu dans
+  // App.jsx à partir de `data.stammdaten.mitarbeiter`.
+  //
+  // Conséquence : publier une annonce prévenait les destinataires tels qu'ils
+  // étaient au dernier changement de lecteur. Un Mitarbeiter embauché depuis
+  // n'était pas prévenu, un parti l'était encore — sans que rien ne le dise.
+  // Même famille que les n°53 et n°56 : une liste de destinataires qui cesse
+  // d'être vraie, en silence.
+  //
+  // Pas de tableau de dépendances : « garder un ref à jour » veut dire à
+  // CHAQUE rendu. Une liste partielle rouvrirait le même trou au premier
+  // champ ajouté — le lint le dit, et il avait raison.
   useEffect(() => {
     ref.current = { leser, mId, empfaengerQuellen };
-  }, [leser, mId]);
+  });
 
   return useMemo(() => {
     const refetch = () => { storeQ.refetch(); lesQ.refetch(); };
