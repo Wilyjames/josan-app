@@ -8587,3 +8587,50 @@ contrediraient à leur tour.
 
 Banc : 6 mesures (`n103-optimierung-zaehler.test.js`), dont la règle générale —
 **un panneau visible n'annonce jamais zéro**. **5975/5975**, lint 0.
+
+## S-045 · LE CHANTIER FORTEMENT RACCOURCI — **PASS après correction** · DÉFAUT n°104
+
+**SOLL :** besoin en baisse, maison sous-occupée, **alerte**.
+
+**Joué à l'écran** : FINALTEST-BAU-001 passe de **3 personnes à 1** — deux
+retirées du Wochenplan, KW 33.
+
+### Ce qui a suivi le raccourcissement — et ce qui ne l'a pas suivi
+
+| Lecteur | Avant | Après le raccourcissement |
+|---|---|---|
+| BEDARF · `geplant` | 3 | **1** ✔ *le besoin suit* |
+| ZUORDNUNGEN | `3 GEPLANT · 3 RESERVIERT, UNGENUTZT` | **inchangé** |
+| OPTIMIERUNG | `UK-01: 12 Plätze · 3 geplant` | **inchangé** |
+| UNTERBELEGT | `UK-01: 3/12 geplant — 1000,00 € je Kopf` | **inchangé** |
+
+**Un lecteur sur quatre a bougé.** Le chantier n'a plus besoin que d'une place,
+la maison en garde trois réservées, et **aucune alerte ne le dit**. Vérifié
+après rechargement complet : ce n'est pas un cache.
+
+### DÉFAUT n°104 — la fonction savait dire ce qui manque, jamais ce qui est en trop
+
+`z.geplant` est saisi à la réservation et **jamais reconfronté au plan**.
+`bedarfJeBaustelle` calculait `fehlt` (le manque) depuis toujours ; **son
+symétrique n'existait pas**. Des lits payés pour personne, en silence.
+
+**Choix de comparaison, délibéré** : on compare la réservation au nombre de
+personnes **planifiées**, pas au sous-ensemble « besoin probable ». Réserver
+3 lits quand le chantier ne compte plus qu'une personne est un excédent
+**certain**, quelle que soit la distance des domiciles. Comparer à `mitBedarf`
+aurait crié au loup dès qu'une adresse reste à vérifier — c'est le cas de tout
+le terrain FINALTEST (banc ⑧).
+
+**Mesuré après correction, build `DqKnuxhm` :**
+
+| Baustelle | geplant | gedeckt | Stand |
+|---|---|---|---|
+| **FINALTEST-BAU-001** | **1** | **3** | **⚠ 2 zu viel gebucht** |
+| FINALTEST-BAU-002 | 2 | 2 | Adressen prüfen |
+
+Banc : 9 mesures (`n104-zu-viel-gebucht.test.js`), dont « le manque et
+l'excédent ne coexistent jamais », « une réservation terminée ne compte plus »
+et la garde contre la fausse alerte. **5984/5984**, lint 0.
+
+**Terrain rendu** : MA-01 et MA-03 sont revenus sur BAU-001 — `geplant 3 ·
+gedeckt 3 · Adressen prüfen`, l'état exact d'avant le scénario.

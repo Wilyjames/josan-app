@@ -530,9 +530,29 @@ export function bedarfJeBaustelle({ baustelle, von, bis, eintraege = [], baustel
     })
     .reduce((s, u) => s + kapazitaetsBilanz(u, zuordnungen, von || new Date()).frei, 0);
   const fehlt = Math.max(0, mitBedarf.length - gedeckt);
+  // ============================================================
+  //  12.08 · DÉFAUT n°104 — LA FONCTION SAVAIT DIRE CE QUI MANQUE,
+  //  JAMAIS CE QUI EST EN TROP.
+  //
+  //  S-045 : « le chantier est fortement raccourci → besoin en baisse, maison
+  //  sous-occupée, ALERTE ». Mesuré en production : BAU-001 passe de 3 à 1
+  //  personne planifiée, et la réservation garde ses **3 places** —
+  //  « 3 GEPLANT · 3 RESERVIERT, UNGENUTZT ». Aucune alerte ne bouge : ni le
+  //  panneau OPTIMIERUNG, ni UNTERBELEGT, ni la Zuordnung elle-même.
+  //
+  //  `z.geplant` est saisi à la réservation et n'est **jamais** reconfronté au
+  //  plan. Des lits payés pour personne, en silence.
+  //
+  //  On compare au nombre de personnes PLANIFIÉES sur le chantier, pas au
+  //  sous-ensemble « besoin probable » : réserver 3 lits quand le chantier ne
+  //  compte plus qu'une personne est un excédent CERTAIN, quelle que soit la
+  //  distance de leurs domiciles. Comparer à `mitBedarf` crierait au loup dès
+  //  qu'une adresse est encore à vérifier.
+  // ============================================================
+  const zuviel = Math.max(0, gedeckt - personen.length);
   return { baustelle, von: tag(von), bis: tag(bis),
     geplant: personen.length, bestaetigt: bestaetigte.length,
-    mitBedarf, pruefen, ohneBedarf, gedeckt, freieKapazitaet: frei, fehlt };
+    mitBedarf, pruefen, ohneBedarf, gedeckt, freieKapazitaet: frei, fehlt, zuviel };
 }
 
 /** §7 — l'état 🏠 d'un Mitarbeiter pour l'Einsatztabelle. Quatre valeurs

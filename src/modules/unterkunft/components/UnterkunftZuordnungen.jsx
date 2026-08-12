@@ -74,11 +74,17 @@ export default function UnterkunftZuordnungen({ unterkuenfte = [], zuordnungen =
                     <td className="r tnum" title={r.pruefen.map((p) => p.name).join(", ")}>{r.pruefen.length}</td>
                     <td className="r tnum">{r.gedeckt}</td>
                     <td className="r tnum">{r.freieKapazitaet}</td>
+                    {/* n°104 : le manque avait sa pastille depuis toujours ;
+                        l'EXCÉDENT n'en avait aucune. Un chantier raccourci
+                        garde ses lits réservés — et les paie. */}
                     <td>{r.fehlt > 0
                       ? <span className="wchip red">{r.fehlt} {tt("nicht gedeckt")}</span>
-                      : r.pruefen.length > 0
-                        ? <span className="wchip amber">{tt("Adressen prüfen")}</span>
-                        : <span className="wchip green">{tt("gedeckt")}</span>}</td>
+                      : r.zuviel > 0
+                        ? <span className="wchip amber" title={tt("Die Baustelle wurde verkürzt oder verkleinert — die Betten bleiben gebucht.")}>
+                            {r.zuviel} {tt("zu viel gebucht")}</span>
+                        : r.pruefen.length > 0
+                          ? <span className="wchip amber">{tt("Adressen prüfen")}</span>
+                          : <span className="wchip green">{tt("gedeckt")}</span>}</td>
                   </tr>))}
               </tbody></table>
             </div>}

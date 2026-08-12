@@ -1,6 +1,8 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "zu viel gebucht": "réservés en trop",
+    "Die Baustelle wurde verkürzt oder verkleinert — die Betten bleiben gebucht.": "Le chantier a été raccourci ou réduit — les lits, eux, restent réservés.",
     "weitere Vorschläge zum Zusammenlegen": "autres propositions de regroupement",
     "bevorstehend": "à venir",
     "Kontrolle abgeschlossen — zum Ändern zuerst wieder öffnen.": "Contrôle clôturé — pour modifier, rouvrir d'abord.",
@@ -4090,6 +4092,8 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "zu viel gebucht": "booked too many",
+    "Die Baustelle wurde verkürzt oder verkleinert — die Betten bleiben gebucht.": "The site was shortened or reduced — the beds stay booked.",
     "weitere Vorschläge zum Zusammenlegen": "further merge suggestions",
     "bevorstehend": "upcoming",
     "Kontrolle abgeschlossen — zum Ändern zuerst wieder öffnen.": "Control closed — reopen it first to make changes.",
@@ -8179,6 +8183,8 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    "zu viel gebucht": "fazla rezerve",
+    "Die Baustelle wurde verkürzt oder verkleinert — die Betten bleiben gebucht.": "Şantiye kısaltıldı veya küçültüldü — yataklar rezerve kalıyor.",
     "weitere Vorschläge zum Zusammenlegen": "birleştirme için diğer öneriler",
     "bevorstehend": "yaklaşan",
     "Kontrolle abgeschlossen — zum Ändern zuerst wieder öffnen.": "Kontrol kapatıldı — değiştirmek için önce yeniden aç.",
@@ -12268,6 +12274,8 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    "zu viel gebucht": "zarezerwowane za dużo",
+    "Die Baustelle wurde verkürzt oder verkleinert — die Betten bleiben gebucht.": "Budowa została skrócona lub zmniejszona — łóżka pozostają zarezerwowane.",
     "weitere Vorschläge zum Zusammenlegen": "kolejne propozycje połączenia",
     "bevorstehend": "nadchodzące",
     "Kontrolle abgeschlossen — zum Ändern zuerst wieder öffnen.": "Kontrola zamknięta — aby zmienić, najpierw otwórz ponownie.",
@@ -16357,6 +16365,8 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    "zu viel gebucht": "rezervate în plus",
+    "Die Baustelle wurde verkürzt oder verkleinert — die Betten bleiben gebucht.": "Șantierul a fost scurtat sau redus — paturile rămân rezervate.",
     "weitere Vorschläge zum Zusammenlegen": "alte propuneri de comasare",
     "bevorstehend": "viitoare",
     "Kontrolle abgeschlossen — zum Ändern zuerst wieder öffnen.": "Control închis — pentru modificări, redeschide-l mai întâi.",
