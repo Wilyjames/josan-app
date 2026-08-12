@@ -1033,7 +1033,8 @@ export default function StatistikBereich({ view, data, fin, setFin, fuelwk, rech
   // L'inventaire vient donc AVANT la file, sur le même écran : on règle, puis
   // on lit ce que l'app propose — dans cet ordre.
   if (view === "statzuord") return (<>
-    <KostenInventar st={st} toast={toast} />
+    <KostenInventar st={st} toast={toast}
+      periode={periode} ankerIso={anker} satzBasis={rentab.res.basis} />
     <ZuordnungTab st={st} data={data} toast={toast} drole={drole} />
   </>);
   // Konzept 07.08 §M : le tableau de pilotage COIFFE la rentabilité —

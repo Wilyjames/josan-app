@@ -7137,3 +7137,63 @@ sept libellés distincts** et **le modèle de la catégorie change le libellé**
 Récurrences `quartalsweise` / `jährlich` · coût au taux €/Einsatz · écrans
 Prognose, Simulation, Defizit-Analyse, Kostenmodell · bascules
 Tag/Woche/Monat/Jahr · export CSV.
+
+---
+
+# LES RÉCURRENCES ET LE TAUX — ET LE DÉFAUT n°85
+
+Deux mécanismes jamais joués à l'écran : le rythme (`quartalsweise`,
+`jährlich`) et le coût au taux (€/Einsatztag, €/Einsatz).
+
+## Le moteur, lui, les tient
+
+| Posé | Attendu | **Mesuré sur la Rentabilität** |
+|---|---|---|
+| 400 € **trimestriel**, 11.08.26, vue *Jahr 2026* | 2 occurrences (11.08 · 11.11) = 800 € | **+800,00 €** — bandeau : *« 800,00 € gleichmäßig »* |
+| **10 €/Einsatztag**, 5 Einsatztage | 50 € | **+50,00 €** — bandeau : *« 850,00 € gleichmäßig »* |
+
+Le dépliage des récurrences part de midi local (jamais d'UTC), et le taux se
+value sur la base de la période. Les deux calculent juste.
+
+### DÉFAUT n°85 — l'inventaire comptait moins que le moteur
+
+Les deux écrans du même module, la même minute, la même période :
+
+| | Inventaire | Rentabilität |
+|---|---|---|
+| Trimestriel 400 € | **+400,00 €** | **+800,00 €** |
+| Taux 10 €/Einsatztag | **+0,00 €** | **+50,00 €** |
+
+`kostenInventar` totalisait `kp.betrag` — **le champ brut** — sans jamais
+déplier une récurrence. Un loyer mensuel y comptait pour un mois ; un coût au
+taux, pour **rien du tout**. Le panneau qui promet de montrer *« ce que chaque
+euro va devenir »* en oubliait la moitié.
+
+Même famille que le n°50 — **deux vues du même fait qui ne disent pas la même
+chose** — mais cette fois sur l'argent, et sur l'écran qui sert à régler tous
+les autres.
+
+**Corrigé** : l'inventaire prend la période, déplie par `expandRecurring` et
+value chaque position par `positionBetragCt` — les trois gestes exacts du
+moteur. La base des taux sort désormais de `rentabilitaetJeBaustelle`
+(`res.basis`), au lieu d'être introuvable côté inventaire. Et comme un total
+sans période ne se compare à rien, **l'écran écrit la sienne**.
+
+**Mesuré après correction, build `DwziSYxj`, en production** — l'inventaire
+porte maintenant le chip `2026`, et on retire les deux positions une à une :
+
+| | Inventaire |
+|---|---|
+| avec les deux | **18 220,70 €** |
+| − FT-QUARTAL | **17 420,70 €** → **−800,00 €** |
+| − FT-SATZ | **17 370,70 €** → **−50,00 €** |
+
+**Au centime les deux montants que la Rentabilität imputait.** Banc : 9 mesures
+(`n85-inventar-zaehlt-wie-motor.test.js`), dont l'**égalité** inventaire /
+moteur sur le même trimestriel. **5774/5774**, lint 0. Positions de test
+retirées.
+
+## Reste dû sur ce cockpit
+
+Écrans Prognose, Simulation, Defizit-Analyse · bascules Tag/Woche/Monat ·
+export CSV.

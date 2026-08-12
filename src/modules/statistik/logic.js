@@ -208,20 +208,44 @@ export function wirkungFuer(kp, modell = null) {
 
 /** L'inventaire des coûts : une ligne par catégorie, avec sa règle, combien de
  *  positions elle porte et pour quel montant. C'est le panneau du Wortlaut —
- *  on voit d'un coup d'œil ce que chaque euro va devenir. */
-export function kostenInventar({ kostenPositionen = [], einstellungen = null } = {}) {
+ *  on voit d'un coup d'œil ce que chaque euro va devenir.
+ *
+ *  12.08 · DÉFAUT n°85 — L'INVENTAIRE COMPTAIT MOINS QUE LE MOTEUR.
+ *
+ *  Mesuré en production, à la minute, sur les deux écrans du même module :
+ *
+ *    · un coût TRIMESTRIEL de 400 € (11.08.26) → Rentabilität **+800,00 €**
+ *      (deux occurrences dans l'année), inventaire **+400,00 €** ;
+ *    · un coût au TAUX de 10 €/Einsatztag  → Rentabilität **+50,00 €**
+ *      (5 Einsatztage), inventaire **+0,00 €**.
+ *
+ *  Deux causes, un même effet : `summe` lisait `kp.betrag` — le champ brut —
+ *  au lieu de `positionBetragCt`, et ne dépliait jamais les récurrences. Un
+ *  loyer mensuel comptait pour un mois, un taux pour rien du tout.
+ *
+ *  Le panneau qui promet de dire « ce que chaque euro va devenir » se doit de
+ *  compter les mêmes euros que celui qui les impute. Il prend donc la période,
+ *  déplie comme le moteur, et vaut les positions par la même fonction.
+ *  Sans `periode`, on garde la lecture brute (tout, sans dépliage) — mais
+ *  l'écran, lui, passe toujours la sienne, et il l'affiche.
+ */
+export function kostenInventar({ kostenPositionen = [], einstellungen = null,
+  periode = null, ankerIso = new Date(), satzBasis = {} } = {}) {
   const modell = kostenmodell(einstellungen);
+  const alle = periode
+    ? expandRecurring(kostenPositionen || []).filter((kp) => !kp || !kp.datum || inPeriode(kp.datum, periode, ankerIso))
+    : (kostenPositionen || []);
   const kats = [...new Set([...Object.keys(KOSTENMODELL_STANDARD), ...Object.keys(modell),
-    ...(kostenPositionen || []).map(modellSchluessel)])];
+    ...alle.map(modellSchluessel)])];
   return kats.map((kat) => {
-    const pos = (kostenPositionen || []).filter((kp) => modellSchluessel(kp) === kat);
+    const pos = alle.filter((kp) => modellSchluessel(kp) === kat);
     const wirkung = modell[kat] || "pauschal_tage";
     return {
       kategorie: kat,
       wirkung,
       istStandard: wirkung === (KOSTENMODELL_STANDARD[kat] || "pauschal_tage"),
       anzahl: pos.length,
-      summe: Math.round(pos.reduce((s, kp) => s + (+kp.betrag || 0), 0) * 100) / 100,
+      summe: eur2(pos.reduce((s, kp) => s + positionBetragCt(kp, satzBasis), 0)),
       // Celles qui portent leur propre règle échappent au modèle : il faut le dire,
       // sinon on croit régler quelque chose qui ne bougera pas.
       eigeneRegel: pos.filter((kp) => kp.wirkung && KOSTEN_WIRKUNG.includes(kp.wirkung)).length,
@@ -728,6 +752,9 @@ export function rentabilitaetJeBaustelle({
       anzahlBaustellen: zeilen.length,
     },
     periode, ankerKey: periodenKey(ankerIso, periode),
+    // n°85 : la base des taux (€/Einsatztag, €/Einsatz) sort du moteur, pour
+    // que l'inventaire vaille ses positions comme lui — et pas à zéro.
+    basis: { einsatztag: basisTage, einsatz: basisEinsatz },
   };
 }
 

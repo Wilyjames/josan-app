@@ -23,6 +23,8 @@ import { C } from "../../../styles.js";
 import { KAT_LABEL } from "../kostenKategorien.js";
 import {
   kostenInventar, KOSTEN_WIRKUNG, wirkungMeta, KOSTENMODELL_STANDARD,
+  // n°85 : l'inventaire compte sur une PÉRIODE, comme le moteur — et il la dit.
+  periodenKey, periodenTitel,
 } from "../logic.js";
 
 const katLabel = (k) => KAT_LABEL[k] || k;
@@ -85,10 +87,14 @@ function Zeile({ z, setzen, zuruecksetzen, toast }) {
   );
 }
 
-export default function KostenInventar({ st, toast }) {
+export default function KostenInventar({ st, toast, periode = null, ankerIso = null, satzBasis = null }) {
+  // n°85 : mêmes euros que la Rentabilität — récurrences dépliées, taux valués
+  // sur la même base. Un inventaire qui compte moins que le moteur ment sur ce
+  // qu'il promet de montrer.
   const inv = kostenInventar({
     kostenPositionen: st.alleKosten || [],
     einstellungen: st.einstellungen,
+    periode, ankerIso: ankerIso || new Date(), satzBasis: satzBasis || {},
   });
   const gesamt = inv.reduce((s, z) => s + z.summe, 0);
   const geregelt = inv.filter((z) => !z.istStandard).length;
@@ -98,6 +104,9 @@ export default function KostenInventar({ st, toast }) {
       <div className="sec-h"><span className="sec-n">🧮</span>
         <span className="sec-t">{tt("KOSTEN-INVENTAR — WIE WIRKEN DIESE KOSTEN?")} ({inv.length})</span>
         <span className="grow" />
+        {/* Un total sans période ne se compare à rien : on écrit laquelle. */}
+        {periode && <span className="wchip" style={{ background: C.lineSoft }}>
+          {periodenTitel(periodenKey(ankerIso || new Date(), periode), periode)}</span>}
         <span className="wchip" style={{ background: C.lineSoft }}>{euro(gesamt)}</span>
         {geregelt > 0 &&
           <span className="wchip" style={{ background: C.lineSoft, color: C.prim }}>
