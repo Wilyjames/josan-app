@@ -6758,3 +6758,72 @@ confirmée** (`quelle: "whatsapp"`, saisie par l'Einsatzleitung). Le garde-fou
 n'avait rien à refuser. Les données de test ayant été remises à zéro (Anträge
 Schichttausch et Einsätze de MA-05 disparus), **le n°70 reste lui aussi
 invérifiable en l'état**.
+
+---
+
+# S-117 · LA FACTURE RATTACHÉE APRÈS COUP — **PASS**
+
+Dernier scénario Statistik sans preuve à l'écran. Joué sur le serveur de
+développement (`localhost:5174`, mêmes données d'équipe), profil Administrator.
+
+**SOLL :** rattacher une facture après coup → la rentabilité se recalcule
+**sans ressaisie**.
+
+## Le terrain
+
+Le registre `rechnreg` était **vide** après la remise à zéro — donc le chemin
+AUTOMATIQUE (n° au Kasten qui va chercher dans la base Rechnungsausgang)
+n'avait rien à trouver. J'ai pris le chemin **MANUEL**, qui est justement
+« après coup » : `Kosten & Erlöse` → carte de la Baustelle →
+« 2 · Manuell : Betrag für Einsatzzeitraum eintragen ».
+
+Sujet : **FINALTEST-BAU-002**, le cas S-116 déjà mesuré — des coûts, aucune
+recette. Facture posée : `FINALTEST-RG-002`, **4000,00 € netto**.
+
+## La mesure
+
+| | Avant | Après |
+|---|---|---|
+| Erlöse | 0,00 € | **4000,00 €** |
+| **Kosten** | **3828,70 €** | **3828,70 € — INCHANGÉS** |
+| Ergebnis | −3828,70 € | **171,30 €** |
+| Marge | — | **4.3 %** |
+| Datenqualität | 65 % | **95 %** |
+| Statut | UNVOLLSTÄNDIG · VORLÄUFIG | Rot |
+
+`4000 − 3828,70 = 171,30` — exact. **Aucun coût n'a été ressaisi** : c'est
+tout le scénario, et il tient.
+
+Le détail suit aussi : « 💰 Erlöse fakturiert 4000,00 € · ✅ davon eingegangen
+4000,00 € · ⏳ offene Forderungen 0,00 € ». Et l'alarme S-116
+(« keine Erlöse erfasst — LN/Rechnung fehlt ») a **cédé la place**.
+
+## Un rouge qui m'a fait vérifier — et qui est juste
+
+Une Baustelle **bénéficiaire** affichée **Rot** mérite qu'on s'arrête. La règle
+(`wirtschaft.js:146`) est `marge < margeOrange → rot`, avec le motif écrit :
+`Marge 4.3 % unter X %`. Une marge de 4,3 % sur un chantier est réellement
+sous l'objectif — le statut est **correct**, pas arbitraire.
+
+Et il n'est pas muet : le panneau « URSACHEN » nomme une cause principale et
+deux secondaires, chacune **avec sa base de comparaison — ou l'aveu qu'elle
+n'en a pas** (« Material 480 € — ohne Vergleichsbasis · Daten unsicher » ;
+« Pauschal-Umlage +0.01 € über Plan — Median vergleichbarer Baustellen:
+3348.27 € »). Puis « bei Rot ist eine Entscheidung Pflicht (Regel 13) ».
+
+*Un statut qui dit sa raison ET l'incertitude de sa raison : c'est ce que
+cette campagne a passé des jours à obtenir ailleurs.*
+
+## ÉTAT DE LA FAMILLE STATISTIK — COMPLÈTE
+
+| S-111 | S-112 | S-113 | S-114 | S-115 | S-116 | **S-117** | S-118 | S-119 | S-120 |
+|---|---|---|---|---|---|---|---|---|---|
+| PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | PASS | PASS | PASS |
+
+**Les dix scénarios Statistik sont joués et mesurés à l'écran.**
+
+## Donnée laissée en place
+
+`FINALTEST-RG-002` · 4000,00 € reste rattachée à FINALTEST-BAU-002 — elle rend
+ce chantier bénéficiaire et sert de cas « recette encaissée » pour la suite.
+À retirer par le même chemin si tu veux revenir à l'état d'avant.
