@@ -8103,3 +8103,120 @@ d'être rouverts un par un.
 **Règle de ce programme :** chaque scénario est joué **dans le navigateur**,
 avec son SOLL écrit AVANT la mesure. Un banc vert ne vaut pas un PASS — c'est
 la leçon de cette campagne, et elle s'applique d'abord à moi.
+
+---
+
+# 12.08 · F05 · UNTERKUNFT — ET LE DÉFAUT n°98, QUI ARRÊTE TOUT
+
+Premier geste du programme : ouvrir la famille F05, la seule des 150 jamais
+touchée. Le module Unterkunft répond `UNTERKÜNFTE (0)`, `KAPAZITÄT 0/0 · 0 frei`,
+*« Noch keine Unterkunft angelegt »*.
+
+Sauf que la base, elle, n'est pas vide.
+
+## Le geste qui a tout ouvert : ne pas croire l'écran vide
+
+J'allais recréer le terrain. Avant de le faire, j'ai lu le magasin — et il
+contenait déjà `FINALTEST-UK-01` (12 places) et sa Zuordnung `3 geplant /
+0 tatsächlich`, écrite le 11.08 à 05:35.
+
+> **Écran vide ≠ base vide.** Recréer le terrain sans regarder aurait produit
+> un doublon, et le doublon aurait « expliqué » les nombres suivants. Le
+> premier réflexe du test doit être de douter de l'écran, pas des données.
+
+Et l'app avoue elle-même, dans son propre écran `System-Health` :
+
+| | |
+|---|---|
+| Modus | **Lokal** |
+| Datenquelle | KV (app_state) |
+| app_state-Einträge | **2** |
+| `spiegel:` dans le localStorage | **0** |
+
+**Le miroir à zéro est la preuve.** Cette branche du code (`spiegel(key, …)`)
+ne s'exécute que dans le chemin « mode équipe » de `sGet`. Zéro entrée =
+**l'app n'a pas parlé au serveur une seule fois** depuis le chargement.
+
+## DÉFAUT n°98 — l'app entière écrivait dans le localStorage
+
+**La cause n'est pas dans Unterkunft.** `window.storage` est installé par
+`supabase.js`, dans le **corps** du chunk d'entrée. Le bundler avait découpé
+`storage.js` dans un chunk **séparé** — donc importé, donc **évalué avant** ce
+corps (ESM évalue toutes les dépendances avant l'importateur). La question
+« le magasin d'équipe est-il là ? » était posée **une seule fois, trop tôt**,
+et sa réponse — non — valait pour toute la vie de la page.
+
+**Vérifié sur l'artefact, pas seulement raisonné :**
+
+| Fichier livré | Constat |
+|---|---|
+| `storage-CIWei2Eq.js` | **premier octet** : `var e=typeof window<"u"&&!!window.storage` |
+| `index-CkM0vqUb.js` | `import … from "./storage-CIWei2Eq.js"` à l'octet **2 498** |
+| `index-CkM0vqUb.js` | `window.storage=` à l'octet **213 270** |
+
+Le commentaire de `main.jsx` — *« supabase.js d'abord (installe
+window.storage) »* — était une précaution d'ordre de **source**. Le découpage
+en chunks la rend inopérante. Quelqu'un avait vu le danger et l'avait traité
+au mauvais étage.
+
+**Correction** : on ne fige plus la réponse, on la **redemande**. `HAS_WS` et
+`MODE` deviennent `istTeamModus()` et `modus()`. Aucun ordre de chargement ne
+peut plus la fausser — et le prochain re-découpage du bundler ne rouvrira pas
+le trou.
+
+## Ce que ça coûtait, et ce que ça n'a pas coûté
+
+Chaque saisie partait sur l'appareil : invisible pour le serveur, invisible
+pour les autres. Un chef de chantier qui aurait rempli un Wochenplan l'aurait
+vu à l'écran, seul au monde, jusqu'au premier vidage de cache.
+
+**Rien n'a été perdu côté serveur** — les écritures locales ne l'ont jamais
+atteint. Elles étaient même **appauvries**, ce qui achève la démonstration :
+
+| Clé | Sur l'appareil | Sur le serveur |
+|---|---|---|
+| `state:dispoprofiles` | **1** profil | **6** profils |
+| `state:material` | inventar 23 · bewegungen **0** · audit **0** | inventar 24 · bewegungen **8** · audit **9** |
+
+Le localStorage contenait le **dégât**, pas des données à sauver.
+
+## Mesuré après déploiement — bundle `index-DGQ4nDdb.js`
+
+| | avant | après |
+|---|---|---|
+| `spiegel:` | **0** | **44** |
+| Datencenter | (0) | **(1)** |
+| Notifications | aucune | **40** |
+| Bandeau | *« Noch keine Woche angelegt »* | **disparu** |
+| Unterkünfte | (0) | **FINALTEST-UK-01** |
+
+Banc : 6 mesures (`n98-team-speicher-nicht-eingefroren.test.js`) qui rejouent
+**l'ordre exact du défaut** — chunk évalué d'abord, `window.storage` installé
+ensuite — et qui ne mesurent pas un libellé mais **où atterrit une écriture**,
+puisque c'est cela qui était perdu. **5934/5934**, lint 0.
+
+## Le numéro repris : n°85 → n°97
+
+Le défaut de ce matin (« niemand untergebracht » sur une maison dont trois
+places sont réservées) portait un numéro **déjà pris** — le n°85 du 11.08
+(*l'inventaire comptait moins que le moteur*). Renuméroté **n°97** : code,
+banc, nom de fichier.
+
+Et il est maintenant vérifié **à l'écran**, sur le bundle d'aujourd'hui :
+
+| Panneau | Mesuré |
+|---|---|
+| KPI | `0/12 · 3 geplant · 9 frei` — **0 + 3 + 9 = 12** |
+| Optimierung | `12 Plätze · 3 geplant, noch niemand eingezogen` |
+| Kostet für nichts | `3/12 geplant` |
+
+## La leçon
+
+Trois campagnes de mesures se sont déroulées **au-dessus** de cette panne sans
+la voir, parce que chacune regardait un module. Le défaut n'habitait aucun
+module : il habitait l'**ordre de chargement**, que rien dans l'app ne montre —
+sauf un écran de diagnostic que personne n'avait ouvert, et un compteur de
+miroir à zéro.
+
+*Un module qui affiche « rien » ne prouve pas qu'il n'y a rien. Il prouve
+qu'il n'a rien reçu.*
