@@ -8763,3 +8763,75 @@ au Verlauf). Retour à **0/16 · 3 geplant · 13 frei**, UK-02 de nouveau
 > fonction sortait. Les deux Zuordnungen n'ont été soldées qu'après avoir
 > neutralisé `window.prompt`. Rien à corriger dans l'app ; c'est mon
 > instrument, et c'est noté pour la prochaine fois.
+
+
+---
+
+# S-048 · UNE PLACE LIBÉRÉE EN COURS DE SEMAINE — **PASS**
+
+**SOLL, écrit avant la mesure.** La chaîne est courte et sa frontière est
+nette : `startpunktVon` prend `manuell > Unterkunft > domicile`, et
+`maUnterkunftAm` cherche une Belegung où `von ≤ jour ≤ bis` — **`bis`
+inclus**. Un `<` au lieu d'un `≤` renverrait le Mitarbeiter chez lui un jour
+trop tôt, et le covoiturage irait le chercher à 400 km de là.
+
+## Le terrain a d'abord dû être rendu mesurable
+
+Premier constat, et il valait le détour : **les Belegungen existantes
+commençaient le 17.08, alors qu'aucune semaine n'est planifiée après le
+16.08.** Les jours où l'on travaille, personne n'est logé ; les jours où l'on
+est logé, personne ne travaille. Le covoiturage n'avait rien à grouper.
+
+Et le seul jour réunissant plusieurs personnes sur un même chantier est le
+**lundi 10.08** (BAU-001 : MA-01, MA-02, MA-03).
+
+## Mesuré à l'écran — deux fins différentes, le même jour
+
+| Personne | Belegung | Attendu le 10.08 | Mesuré |
+|---|---|---|---|
+| **MA-01** | `09.08 → 10.08` | logé — `bis` inclus | **groupé au `Start: FINALTEST-UK-01`** ✓ |
+| **MA-02** | `10.08 → ouvert` | logé | **« ＋ gleiche Unterkunft »** ✓ |
+| **MA-03** | `09.08 → 09.08` | **plus logé** → domicile | **écarté du groupe** ✓ |
+
+```
+🚗 FINALTEST-BAU-001 · Sehr gut geeignet
+🏠 Start: FINALTEST-UK-01
+👤 Fahrer: FINALTEST-MA-01
+👷 FINALTEST-MA-02 (+0 km) 🏠 ＋ gleiche Unterkunft
+
+Nicht vorgeschlagen — und warum
+FINALTEST-MA-03 · « niemand aus derselben Gegend zur selben Zeit »
+```
+
+Les trois partagent le même domicile (Nürnberg) et la maison est à Sarrebruck :
+400 km séparent les deux points de départ, l'écart est indiscutable.
+
+**Et l'app fait mieux que le scénario ne demandait :** elle n'écarte pas
+MA-03 en silence, elle **dit pourquoi**. C'est « un refus exige son motif »
+appliqué à une proposition.
+
+*(L'écran affiche le NOM de la maison, pas son adresse — plus lisible, et ma
+première recherche d'« Bahnhofstrasse » a donc échoué sans que rien ne cloche.)*
+
+## Trois observations, sans correction
+
+**① La libération n'agit qu'« heute ».** Le seul geste offert est
+« ↩ auszieht heute » : ni date passée, ni date future. Un départ prévu pour
+vendredi ne s'inscrit pas — il faudra y penser vendredi. La date de fin ne se
+choisit qu'à la **création** de la Belegung.
+
+**② Un doublon est accepté sans un mot.** `belegen` (repository:92) ne vérifie
+que la présence de `von` : ni personne déjà logée, ni capacité. J'ai créé deux
+fois MA-01 sur la même période sans le vouloir, et rien ne l'a signalé.
+`doppelBelegungen` détecte bien le cas — mais **à la date du jour seulement** :
+un doublon passé reste invisible.
+*Portée réelle du dommage :* `kostenJeKopf` divise le loyer par `koepfeAm`, qui
+lit les **Zuordnungen d'abord**. Le doublon ne fausse donc le coût par tête que
+les jours où **aucune Zuordnung** ne couvre la maison. Étroit, mais réel.
+
+**③ Une Belegung ne se supprime pas.** Seules les ouvertes portent un bouton,
+et il pose une fin. Défendable pour une trace — mais une saisie erronée reste
+là pour toujours.
+
+**Vérifié au passage :** le KPI du n°97 tient sur des données neuves —
+`0/16 · 3 geplant · 13 frei`, et `0 + 3 + 13 = 16`.
