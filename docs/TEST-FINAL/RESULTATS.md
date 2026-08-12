@@ -8554,3 +8554,36 @@ Les deux maisons côte à côte départagent enfin le n°97 **sur le même écra
 du n°97 gardait est ici visible à l'œil, en situation.
 
 **S-044 · PASS.**
+
+---
+
+# S-045 — PREMIER RELEVÉ, ET LE DÉFAUT n°103
+
+En ouvrant l'Unterkunft pour jouer S-045, l'en-tête du premier panneau se
+contredisait lui-même.
+
+## DÉFAUT n°103 — un panneau qui s'ouvre pour trois sources et n'en compte que deux
+
+Le panneau **OPTIMIERUNG** apparaît dès que l'une de ses **trois** sources
+porte quelque chose — `zusammen` (regrouper), `kuendigungen` (résilier),
+`scores` (occupation critique). Son compteur n'ajoutait que les deux premières.
+
+**Mesuré en production**, bundle `BViGudWH` :
+
+> **OPTIMIERUNG (0)**
+> KRITISCH LEER · FINALTEST-UK-01: 12 Plätze · 3 geplant, noch niemand eingezogen
+> KRITISCH LEER · FINALTEST-UK-02: 4 Plätze, niemand untergebracht
+
+**Un zéro n'invite pas à ouvrir : il dit « rien à voir ici ».** Ici, au-dessus
+de deux maisons qui coûtent pour rien — dont une à 900 €/mois. Le panneau
+voisin, lui, fait la somme de ses cinq sources et dit vrai
+(« KOSTET FÜR NICHTS · OFFENE MIETEN · FRISTEN (5) »).
+
+**Corrigé**, et la liste des regroupements — plafonnée à 5 — annonce désormais
+ce qu'elle ne montre pas, sinon le compteur et les lignes visibles se
+contrediraient à leur tour.
+
+**Mesuré après correction, build `Be8QKLCk` : `OPTIMIERUNG (2)`.**
+
+Banc : 6 mesures (`n103-optimierung-zaehler.test.js`), dont la règle générale —
+**un panneau visible n'annonce jamais zéro**. **5975/5975**, lint 0.

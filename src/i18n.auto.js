@@ -1,6 +1,7 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "weitere Vorschläge zum Zusammenlegen": "autres propositions de regroupement",
     "bevorstehend": "à venir",
     "Kontrolle abgeschlossen — zum Ändern zuerst wieder öffnen.": "Contrôle clôturé — pour modifier, rouvrir d'abord.",
     "SAKRA-KANAL — GRUPPE MIT ALLEN SAKRAS UND BÜPS": "CANAL SAKRA — GROUPE AVEC TOUS LES SAKRAS ET BÜP",
@@ -4089,6 +4090,7 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "weitere Vorschläge zum Zusammenlegen": "further merge suggestions",
     "bevorstehend": "upcoming",
     "Kontrolle abgeschlossen — zum Ändern zuerst wieder öffnen.": "Control closed — reopen it first to make changes.",
     "SAKRA-KANAL — GRUPPE MIT ALLEN SAKRAS UND BÜPS": "SAKRA CHANNEL — GROUP WITH ALL SAKRAS AND BÜPS",
@@ -8177,6 +8179,7 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    "weitere Vorschläge zum Zusammenlegen": "birleştirme için diğer öneriler",
     "bevorstehend": "yaklaşan",
     "Kontrolle abgeschlossen — zum Ändern zuerst wieder öffnen.": "Kontrol kapatıldı — değiştirmek için önce yeniden aç.",
     "SAKRA-KANAL — GRUPPE MIT ALLEN SAKRAS UND BÜPS": "SAKRA KANALI — TÜM SAKRA VE BÜP GRUBU",
@@ -12265,6 +12268,7 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    "weitere Vorschläge zum Zusammenlegen": "kolejne propozycje połączenia",
     "bevorstehend": "nadchodzące",
     "Kontrolle abgeschlossen — zum Ändern zuerst wieder öffnen.": "Kontrola zamknięta — aby zmienić, najpierw otwórz ponownie.",
     "SAKRA-KANAL — GRUPPE MIT ALLEN SAKRAS UND BÜPS": "KANAŁ SAKRA — GRUPA ZE WSZYSTKIMI SAKRAMI I BÜP",
@@ -16353,6 +16357,7 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    "weitere Vorschläge zum Zusammenlegen": "alte propuneri de comasare",
     "bevorstehend": "viitoare",
     "Kontrolle abgeschlossen — zum Ändern zuerst wieder öffnen.": "Control închis — pentru modificări, redeschide-l mai întâi.",
     "SAKRA-KANAL — GRUPPE MIT ALLEN SAKRAS UND BÜPS": "CANAL SAKRA — GRUP CU TOȚI SAKRA ȘI BÜP",

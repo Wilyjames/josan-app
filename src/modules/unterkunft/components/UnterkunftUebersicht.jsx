@@ -215,7 +215,21 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
       {(zusammen.length > 0 || kuendigungen.length > 0 || scores.length > 0) &&
         <section className="sec">
           <div className="sec-h"><span className="sec-n">💡</span>
-            <span className="sec-t">{tt("OPTIMIERUNG")} ({zusammen.length + kuendigungen.length})</span>
+            {/* ============================================================
+                12.08 · DÉFAUT n°103 — UN PANNEAU QUI S'OUVRE POUR TROIS
+                SOURCES ET N'EN COMPTE QUE DEUX.
+
+                Le panneau apparaît si `zusammen`, `kuendigungen` OU `scores`
+                portent quelque chose — mais son compteur oubliait `scores`.
+
+                Mesuré en production : « OPTIMIERUNG (0) » écrit juste
+                au-dessus de DEUX lignes « KRITISCH LEER » (UK-01 et UK-02).
+                Un zéro n'invite pas à ouvrir : il dit « rien à voir ici »,
+                au-dessus de deux maisons qui coûtent pour rien.
+
+                Son voisin fait pourtant la somme de ses cinq sources.
+               ============================================================ */}
+            <span className="sec-t">{tt("OPTIMIERUNG")} ({zusammen.length + kuendigungen.length + scores.length})</span>
             <span className="grow" />
             {zusammen.length > 0 && zusammen[0].ersparnisMonat > 0 &&
               <span className="wchip green">{tt("bis zu")} {euro(zusammen[0].ersparnisMonat)}/{tt("Monat")}</span>}
@@ -233,6 +247,10 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
                 <span className="wchip green">{tt("zusammenlegen?")}</span>
                 <span className="grow">{z.text}</span>
               </div>))}
+            {/* n°103 : la liste est plafonnée à 5 — le dire, sinon le compteur
+                et les lignes visibles se contrediraient à leur tour. */}
+            {zusammen.length > 5 &&
+              <div className="hint">… {zusammen.length - 5} {tt("weitere Vorschläge zum Zusammenlegen")}</div>}
             {scores.map(({ u, s }) => (
               <div key={"s" + u.id} className="drow">
                 <span className={"wchip " + (s.stufe === "ueberbelegt" ? "red"
