@@ -8496,3 +8496,61 @@ sans empêcher le logement. **5969/5969**, lint 0.
 > sur l'écran DU Mitarbeiter demande une session Mitarbeiter, que la campagne
 > n'a jamais pu ouvrir. **S-043 n'est donc pas un PASS entier** : c'est
 > l'émission qui est prouvée, pas la réception.
+
+---
+
+# 12.08 · S-044 — LA CAPACITÉ RESTANTE, LUE PAR QUATRE ÉCRANS
+
+Après les n°97, n°99 et n°100, la question de ce scénario n'est plus *le*
+nombre : c'est **la concordance**. Quatre écrans affichent cette capacité.
+Relevés dans la même minute, bundle `index-BViGudWH.js` :
+
+| Lecteur | Mesuré |
+|---|---|
+| KPI Übersicht | `0/12 · 3 geplant · 9 frei` |
+| carte Unterkünfte | `0/12 BELEGT · 3 GEPLANT` · `🛏 9 Plätze frei` |
+| pastille Zuordnungen | `3 GEPLANT · 0 UNTERGEBRACHT · 9/12 FREI` |
+| `FREI GESAMT` du Bedarf | `9` |
+
+**Invariant vérifié partout** : `0 + 3 + 9 = 12`. Quatre lecteurs, un seul
+fait. C'est ce que les trois défauts précédents ont coûté à obtenir.
+
+## La question de Wilfrid : « pourquoi VERTRÄGE: FRIST IM BLICK reste à 0 ? »
+
+Parce qu'il n'y avait rien à rater. Le contrat d'UK-01 est `bis: offen`, et la
+règle exige **les deux** :
+
+```js
+const ende = tag(v && v.bis);
+const frist = +(v && v.kuendigungsfristTage) || 0;
+if (!ende || !frist) return null;      // pas de fin ⇒ pas d'échéance
+```
+
+Un contrat sans terme se résilie n'importe quand avec son préavis : aucune
+date à manquer. **`0` est la vérité, pas une panne.**
+
+**Mais « juste » n'est pas « vivant ».** Preuve à l'écran plutôt qu'assertion :
+`FINALTEST-UK-02` créée (4 places, 900 €/Monat, contrat 01.08 → **15.09**,
+préavis **30 j**) :
+
+| | avant | après |
+|---|---|---|
+| `VERTRÄGE: FRIST IM BLICK` | **0** | **2** |
+| le panneau | — | `KÜNDIGUNGSFRIST · FINALTEST-UK-02 — kündbar bis 2026-08-16` |
+
+Les deux = l'échéance du contrat (15.09, dans 34 j < 60) **et** la date limite
+de résiliation. `15.09 − 30 j = 16.08`, au jour près.
+
+## Et une confirmation qu'on n'attendait pas ici
+
+Les deux maisons côte à côte départagent enfin le n°97 **sur le même écran** :
+
+| Maison | Phrase |
+|---|---|
+| UK-01 (3 places réservées, personne dedans) | `12 Plätze · 3 geplant, noch niemand eingezogen` |
+| UK-02 (rien du tout) | `4 Plätze, niemand untergebracht` |
+
+*Une maison vraiment vide garde sa phrase d'origine* — la clause que le banc
+du n°97 gardait est ici visible à l'œil, en situation.
+
+**S-044 · PASS.**
