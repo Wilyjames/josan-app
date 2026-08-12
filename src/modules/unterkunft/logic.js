@@ -59,6 +59,20 @@ export function koepfeAm(u, datum, zuordnungen = null) {
   return belegungAm(u, heute).length;
 }
 
+/** n°85 — le nombre rendu par `koepfeAm` vient-il des places RÉSERVÉES plutôt
+ *  que des personnes réellement là ? Les deux se disent différemment : on ne
+ *  laisse pas « belegt » nommer une réservation. */
+export function belegtIstGeplant(u, datum, zuordnungen = null) {
+  if (!Array.isArray(zuordnungen) || !zuordnungen.length) return false;
+  const heute = tag(datum);
+  const eigene = zuordnungen.filter((z) => z && z.unterkunftId === (u && u.id)
+    && !z.beendet && zeitraumUeberlappt(z.von, z.bis, heute, heute));
+  if (!eigene.length) return false;
+  const geplant = eigene.reduce((s, z) => s + (+z.geplant || 0), 0);
+  const echt = eigene.reduce((s, z) => s + (+z.tatsaechlich || 0), 0);
+  return geplant > echt;
+}
+
 /** Taux d'occupation (0–1) à une date — null sans capacité renseignée. */
 export function auslastungAm(u, datum, zuordnungen = null) {
   const plaetze = +(u && u.plaetze) || 0;
@@ -109,7 +123,12 @@ export function verschwendung(unterkuenfte, { datum = new Date(), baustellenAkti
     else if (quote != null && quote < 0.5 && belegt > 0)
       funde.push({ typ: "unterbelegt", unterkunftId: u.id, name: u.name,
         belegt, plaetze: +u.plaetze, kostenJeKopf: kostenJeKopf(u, heute, zuordnungen),
-        text: `${u.name}: ${belegt}/${u.plaetze} belegt — ${euro(kostenJeKopf(u, heute, zuordnungen))} je Kopf` });
+        // n°85 : `belegt` vient de `koepfeAm` = max(geplant, tatsächlich).
+        // Écrire « 3/12 belegt » quand les 3 sont seulement RÉSERVÉES faisait
+        // croire à trois personnes sur place — pendant que le panneau voisin
+        // annonçait « niemand untergebracht ». On dit ce qu'on compte.
+        text: `${u.name}: ${belegt}/${u.plaetze} ${belegtIstGeplant(u, heute, zuordnungen) ? "geplant" : "belegt"}`
+          + ` — ${euro(kostenJeKopf(u, heute, zuordnungen))} je Kopf` });
     // ③ SANS BAUSTELLE ACTIVE : son chantier n'existe plus au plan.
     if (aktiv && clean(u.baustelle) && !aktiv.has(clean(u.baustelle).toLowerCase()))
       funde.push({ typ: "unnoetig", unterkunftId: u.id, name: u.name, baustelle: u.baustelle,
@@ -612,9 +631,34 @@ export function auslastungsScore(u, zuordnungen = [], datum = new Date(), regeln
   const stufe = b.ueberbelegt ? "ueberbelegt"
     : koepfe === 0 ? "kritisch_leer"
       : quote < (+R.warnAuslastung || 0.5) ? "unterbelegt" : "optimal";
+  // ============================================================
+  //  12.08 · DÉFAUT n°85 — « NIEMAND UNTERGEBRACHT » SUR UNE MAISON DONT
+  //  TROIS PLACES SONT RÉSERVÉES.
+  //
+  //  `geplant` et `tatsächlich` sont DEUX FAITS DIFFÉRENTS, et le modèle les
+  //  garde exprès (`nichtGenutzt = geplant − tatsächlich`). Mais chaque
+  //  panneau en choisissait un, sans jamais dire lequel. Mesuré à l'écran sur
+  //  FINALTEST-UK-01 (12 places, une Zuordnung de 3 geplant / 0 tatsächlich) :
+  //
+  //      KPI                  « 0/12 · 9 frei »        ← 0 + 9 ≠ 12
+  //      Optimierung          « 12 Plätze, niemand untergebracht »
+  //      Kostet für nichts    « 3/12 belegt »          ← dix lignes plus bas
+  //
+  //  Quatre nombres, un seul écran, et le lecteur ne peut pas savoir ce qui
+  //  est vrai. Le pire est « niemand » : trois places SONT engagées, la
+  //  capacité est prise, et la phrase invite à croire la maison libre.
+  //
+  //  On ne fusionne pas les deux — ce serait perdre la distinction que le
+  //  module mesure. On les NOMME.
+  // ============================================================
   const text = stufe === "ueberbelegt" ? `${koepfe} Personen auf ${b.kapazitaet} Plätzen`
-    : stufe === "kritisch_leer" ? `${b.kapazitaet} Plätze, niemand untergebracht`
-      : `${koepfe}/${b.kapazitaet} belegt (${Math.round(quote * 100)} %)`;
+    : stufe === "kritisch_leer"
+      ? (b.geplant > 0
+        // Réservée mais personne n'a encore emménagé : ce n'est pas « vide ».
+        ? `${b.kapazitaet} Plätze · ${b.geplant} geplant, noch niemand eingezogen`
+        : `${b.kapazitaet} Plätze, niemand untergebracht`)
+      : `${koepfe}/${b.kapazitaet} belegt (${Math.round(quote * 100)} %)`
+        + (b.geplant > koepfe ? ` · ${b.geplant} geplant` : "");
   return { stufe, quote, ...b, text };
 }
 
