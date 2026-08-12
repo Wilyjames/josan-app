@@ -1,6 +1,7 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Cockpit · Planung · Bilanz · Unterkunft & Fahrgemeinschaft · WhatsApp · Mitteilungen · Anträge (nur Urlaub/Krank/Tausch)": "Cockpit · Planification · Bilan · Hébergement & covoiturage · WhatsApp · Messages · Demandes (congé/maladie/échange uniquement)",
     "über Kapazität": "au-delà de la capacité",
     "Überplant": "Sur-réservée",
     "zu viel gebucht": "réservés en trop",
@@ -4094,6 +4095,7 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "Cockpit · Planung · Bilanz · Unterkunft & Fahrgemeinschaft · WhatsApp · Mitteilungen · Anträge (nur Urlaub/Krank/Tausch)": "Cockpit · Planning · Balance · Accommodation & carpooling · WhatsApp · Messages · Requests (leave/sick/swap only)",
     "über Kapazität": "over capacity",
     "Überplant": "Over-booked",
     "zu viel gebucht": "booked too many",
@@ -8187,6 +8189,7 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    "Cockpit · Planung · Bilanz · Unterkunft & Fahrgemeinschaft · WhatsApp · Mitteilungen · Anträge (nur Urlaub/Krank/Tausch)": "Kokpit · Planlama · Bilanço · Konaklama & araç paylaşımı · WhatsApp · Mesajlar · Talepler (yalnızca izin/hastalık/değişim)",
     "über Kapazität": "kapasitenin üzerinde",
     "Überplant": "Fazla rezerve",
     "zu viel gebucht": "fazla rezerve",
@@ -12280,6 +12283,7 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    "Cockpit · Planung · Bilanz · Unterkunft & Fahrgemeinschaft · WhatsApp · Mitteilungen · Anträge (nur Urlaub/Krank/Tausch)": "Kokpit · Planowanie · Bilans · Zakwaterowanie i wspólne przejazdy · WhatsApp · Wiadomości · Wnioski (tylko urlop/choroba/zamiana)",
     "über Kapazität": "ponad pojemność",
     "Überplant": "Nadrezerwacja",
     "zu viel gebucht": "zarezerwowane za dużo",
@@ -16373,6 +16377,7 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    "Cockpit · Planung · Bilanz · Unterkunft & Fahrgemeinschaft · WhatsApp · Mitteilungen · Anträge (nur Urlaub/Krank/Tausch)": "Cockpit · Planificare · Bilanț · Cazare & transport comun · WhatsApp · Mesaje · Cereri (doar concediu/boală/schimb)",
     "über Kapazität": "peste capacitate",
     "Überplant": "Suprarezervat",
     "zu viel gebucht": "rezervate în plus",

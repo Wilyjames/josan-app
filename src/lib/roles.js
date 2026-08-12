@@ -37,7 +37,26 @@ export const DROLE_LABEL={master:"Administrator",chefin:"Geschäftsführung",tea
 // ------------------------------------------------------------
 export const DROLE_IC={master:"👑",chefin:"💼",teamleiter:"🎯",einsatzleiter:"🧭",statistiker:"📊",lohn:"💶",kraftstoff:"⛽",fuhrpark:"🚐",verwaltung:"🪪",material:"📦",lnb:"✅",projektmanager:"📐",unterkunft:"🏠",fahrgemeinschaft:"🚗"};
 export const DROLE_DESC={chefin:"voller Zugriff (wie Master)",teamleiter:"Koordination · Aufgaben zuweisen & überwachen · Eskalationen · Sakra-Kanal · Verlauf global",
-  einsatzleiter:"Cockpit · Planung · Bilanz · WhatsApp · Mitteilungen · Anträge (nur Urlaub/Krank/Tausch)",
+  // ============================================================
+  //  12.08 · DÉFAUT n°107 — LA FICHE ANNONÇAIT MOINS QUE LE PROFIL NE PEUT.
+  //
+  //  S-049 mesuré à l'écran : en Einsatzleitung, la section « UNTERKUNFT &
+  //  FAHRTEN » est bien là, avec Unterkunft ET Fahrgemeinschaft. La décision
+  //  du 08.08 est donc appliquée dans la matrice (`DROLE_VIEWS`).
+  //
+  //  Mais la fiche qu'on lit AVANT de choisir son profil, elle, s'était
+  //  arrêtée à l'état d'avant : « Cockpit · Planung · Bilanz · WhatsApp ·
+  //  Mitteilungen · Anträge ». Ni logements ni covoiturage.
+  //
+  //  Deux conséquences réelles : celui qui choisit son profil ignore qu'il
+  //  aura la main sur les lits et les trajets ; et celui qui cherche « qui
+  //  s'occupe des logements ? » ne pensera pas à l'Einsatzleitung — alors que
+  //  la décision du 08.08 en fait justement « ses deux satellites
+  //  d'exploitation ».
+  //
+  //  Miroir du S-087 : là, le libellé annonçait PLUS que la règle. Ici, moins.
+  // ============================================================
+  einsatzleiter:"Cockpit · Planung · Bilanz · Unterkunft & Fahrgemeinschaft · WhatsApp · Mitteilungen · Anträge (nur Urlaub/Krank/Tausch)",
   statistiker:"Rentabilität je Baustelle · Kosten-Zuordnung (Vorschläge) · Kostenmodell · Defizit-Analyse · Gewinn-Cockpit",kraftstoff:"Kraftstoff-Anfragen · Belege & Konten · Bericht · Wochenplan (nur Lesen, Spalte „mit Auto“)",
   fuhrpark:"Fahrzeugliste · Zuordnung Auto↔MA · TÜV & Wartung · Ereignisse · Fahrten je Fahrzeug · Kfz-Kosten · Wochenplan (Lesen)",
   verwaltung:"Mitarbeiter-Dossiers (inkl. medizinisch) · Schulungen · Urlaub-Verwaltung · Kosten · PSA & Kleidung",

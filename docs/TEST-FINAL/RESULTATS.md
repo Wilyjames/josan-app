@@ -8919,3 +8919,48 @@ pourquoi a changé.
 > (2) Avant cela, j'ai soupçonné un cache d'analyse — à tort. **La règle du
 > S-141 a servi deux fois de suite : prouver que la mesure mesure, avant de lire
 > ce qu'elle dit.**
+
+## S-049 · L'EINSATZLEITUNG VOIT-ELLE LES LOGEMENTS ? — **PASS** · ET LE DÉFAUT n°107
+
+**SOLL :** décision du 08.08 — **oui**.
+
+### La réponse, mesurée à l'écran
+
+Bascule sur le profil **Einsatzleitung** (« Profil wechseln »). Le menu porte la
+section **UNTERKUNFT & FAHRTEN**, avec `Unterkunft` **et** `Fahrgemeinschaft`.
+La décision du 08.08 est appliquée. **PASS.**
+
+### DÉFAUT n°107 — la fiche annonçait moins que le profil ne peut
+
+La fiche qu'on lit **avant** de choisir son profil s'était arrêtée à l'état
+d'avant la décision :
+
+> 🧭 **Einsatzleitung** — Cockpit · Planung · Bilanz · WhatsApp · Mitteilungen ·
+> Anträge (nur Urlaub/Krank/Tausch)
+
+**Ni logements ni covoiturage.** Deux conséquences réelles : celui qui choisit
+son profil ignore qu'il aura la main sur les lits et les trajets ; et celui qui
+cherche *« qui s'occupe des logements ? »* ne pensera pas à l'Einsatzleitung —
+alors que la décision du 08.08 en fait justement ses **« deux satellites
+d'exploitation »**.
+
+**Miroir exact du S-087** : là, le libellé annonçait **plus** que la règle. Ici,
+**moins**. Les deux se corrigent pareil — on écrit ce qui est vrai.
+
+**Mesuré après correction, build `B17zjWOB` :**
+
+> 🧭 **Einsatzleitung** — Cockpit · Planung · Bilanz · **Unterkunft &
+> Fahrgemeinschaft** · WhatsApp · Mitteilungen · Anträge
+
+Et la capture montre les **deux faces** de la décision sur le même écran :
+l'Einsatzleitung qui les porte, et juste en dessous les deux profils **dédiés**
+`Unterkunft` et `Fahrgemeinschaft` — « un profil à part », comme demandé.
+
+Banc : 6 mesures (`n107-fiche-und-matrix.test.js`). Il ne garde pas *une
+phrase* mais la **règle** : ③ **aucune fiche ne promet un domaine que son profil
+n'a pas** — vérifié sur les treize profils —, ④ chaque profil dédié nomme son
+métier, ⑤ aucun ne se présente muet. Traduit dans les cinq langues (la règle
+« le vocabulaire né dans la logique se traduit » a d'ailleurs attrapé la
+nouvelle fiche au vol). **6023/6023**, lint 0.
+
+**Terrain rendu** : retour au profil Administrator.
