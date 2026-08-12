@@ -5265,9 +5265,19 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
         if(e.date<o.von)o.von=e.date;if(e.date>o.bis)o.bis=e.date;
         o.net+=e.net;o.n++;o.ein+=G.erloes[e.id]||0;o.ids.push(e.id);});
       const rowsB=Object.values(kmap).sort((a,b)=>a.wtag.localeCompare(b.wtag)||a.title.localeCompare(b.title));
-      const setKasten=(r,nr)=>{if(!updateWeek)return;
-        if(clean(nr)&&stornoNr(nr)){toast(`Rechnung ${clean(nr)} ist storniert — kann nicht zugeordnet werden`,"err");return;}
-        updateWeek(r.wi,w=>{w.blocks[r.bi].rechnr=clean(nr);});};
+      // 12.08 · DÉFAUT n°82 — L'APP ANNONÇAIT UN ENREGISTREMENT QUI N'AVAIT
+      // PAS EU LIEU. `setKasten` refuse une facture stornierte et sort — c'est
+      // juste. Mais il sortait SANS LE DIRE À SON APPELANT, qui enchaînait un
+      // « am Kasten gespeichert » inconditionnel. Mesuré à l'écran : la n° 2169
+      // produisait DEUX messages qui se contredisent —
+      //   « Rechnung 2169 ist storniert — kann nicht zugeordnet werden »
+      //   « Rechnungs-Nr. 2169 am Kasten gespeichert »
+      // — et le plan, lui, n'avait rien reçu. Le dernier mot était le faux.
+      // Il rend maintenant SI l'écriture a eu lieu ; seul ce booléen autorise
+      // à annoncer un succès.
+      const setKasten=(r,nr)=>{if(!updateWeek)return false;
+        if(clean(nr)&&stornoNr(nr)){toast(`Rechnung ${clean(nr)} ist storniert — kann nicht zugeordnet werden`,"err");return false;}
+        updateWeek(r.wi,w=>{w.blocks[r.bi].rechnr=clean(nr);});return true;};
       const offenB=rowsB.filter(r=>r.ein<=0.005);
       return(<>
       <Sec n="🏗" t={`ERLÖS JE BAUSTELLE · ${label.toUpperCase()}`}
@@ -5323,7 +5333,13 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
               <span className="fns b">{tt("1 · Automatisch:")}</span>
               <span className="fns">{tt("Rechnungs-Nr. (Kasten)")}</span>
               <input className="inp cell" style={{width:130}} defaultValue={kastenNr} placeholder={tt("z. B. 26001")}
-                onBlur={e=>{const v=clean(e.target.value);if(v!==kastenNr){setKasten(r,v);toast(v?`Rechnungs-Nr. ${v} am Kasten gespeichert`:"Rechnungs-Nr. entfernt");}}}/>
+                onBlur={e=>{const v=clean(e.target.value);if(v===kastenNr)return;
+                  // n°82 : on n'annonce le succès que s'il a eu lieu. Et si le
+                  // refus tombe, le champ REVIENT à sa valeur réelle — le
+                  // laisser afficher un numéro non enregistré appuyait le
+                  // mensonge à l'écran, longtemps après le toast.
+                  if(setKasten(r,v))toast(v?`Rechnungs-Nr. ${v} am Kasten gespeichert`:"Rechnungs-Nr. entfernt");
+                  else e.target.value=kastenNr;}}/>
               {kastenStorno?<span className="wchip red">{tt("⚠ Nr.")} {kastenNr} {tt("STORNIERT (")}{kastenStorno.status}{tt(") — bitte ändern")}</span>
                 :reg?<span className="wchip" style={{background:"#E9F3EA",color:C.green}}>
                   {tt("✓ im Register:")} {euro(reg.eingNetto)} {tt("eingegangen")}{reg.offen>0.005?` · ${euro(reg.offen)} offen`:""} · {reg.status||"—"}</span>

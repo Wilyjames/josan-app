@@ -6928,3 +6928,78 @@ conclure, pour ne pas prendre une intention pour un défaut.
 
 `FINALTEST S-BERICHT — Lage KW33` reste dans Berichte, sous Administrator.
 Supprimable par la corbeille de sa carte.
+
+---
+
+# S-117 · LA MOITIÉ AUTOMATIQUE — **PASS** · ET LE DÉFAUT n°82
+
+Wilfrid a autorisé l'essai sur une vraie facture, à charge de défaire après.
+Fait, et la dette de S-117 est soldée — avec un défaut trouvé en chemin.
+
+## Le garde-fou des factures stornierte — et son mensonge
+
+Le registre porte **51 factures stornierte** sur 413. Poser la **n° 2169** sur
+le Kasten de FINALTEST-BAU-003 a produit **deux messages qui se contredisent** :
+
+```
+Rechnung 2169 ist storniert — kann nicht zugeordnet werden     ← vrai
+Rechnungs-Nr. 2169 am Kasten gespeichert                       ← FAUX
+```
+
+Le plan n'avait rien reçu. **Le dernier mot était le mensonge** — et le champ
+continuait d'afficher `2169` bien après le toast, de sorte que l'écran
+appuyait l'erreur en permanence.
+
+### DÉFAUT n°82 — la cause
+
+```js
+const setKasten=(r,nr)=>{ …
+  if(clean(nr)&&stornoNr(nr)){ toast("… ist storniert …","err"); return; }   // ← sort SANS LE DIRE
+  updateWeek(…); };
+…
+onBlur={e=>{ … setKasten(r,v); toast(`… am Kasten gespeichert`); }}          // ← annonce inconditionnelle
+```
+
+Le garde-fou marchait. **C'est le compte rendu qui mentait.** `setKasten` rend
+désormais un booléen ; seul ce booléen autorise à annoncer un succès. Et sur
+refus, **le champ revient à sa valeur réelle** — laisser un numéro non
+enregistré à l'écran, c'était prolonger le mensonge après le toast.
+
+**Mesuré après correction :** un seul message (le refus), champ vide, plan
+intact. **Banc :** 5 mesures qui lisent la source (`App.jsx` fait 500 Ko —
+même procédé que `authgate.profil-laden`), dont l'ordre refus-avant-écriture
+et le retour du champ. **5745/5745**, lint 0.
+
+## Le chemin automatique — **PASS**
+
+Facture valide **n° 2167** posée sur le Kasten de FINALTEST-BAU-003. **Je n'ai
+tapé que quatre chiffres.**
+
+| | Avant | Après |
+|---|---|---|
+| Bandeau du Kasten | — | **« ✓ im Register: 1686,63 € eingegangen · bez. »** |
+| Erlöse du chantier | noch ohne Erlös | **⬇ 1686,63 €** |
+| Gewinn | 0,00 € | **1686,63 €** |
+| Ventilation | — | Mo. 03.08. → 1686,63 € |
+
+**C'est « sans ressaisie » dans sa forme pure** : le numéro suffit, les montants
+viennent du registre — et c'est bien le **eingNetto** (encaissé) qui est repris,
+pas le netto facturé.
+
+## Défait, comme annoncé
+
+Numéro retiré → « Rechnungs-Nr. entfernt », champ vide, chantier revenu à
+« noch ohne Erlös · Gewinn 0,00 € ». **La facture 2167 est relâchée : aucune
+donnée réelle n'est restée engagée sur un chantier de test.**
+
+## S-117 — CLOS sur ses deux chemins
+
+| Chemin | État |
+|---|---|
+| Manuel — Nr + Betrag saisis | **PASS** |
+| **Automatique — n° au Kasten** | **PASS** |
+| Garde-fou facture stornierte | **PASS** (après correction du n°82) |
+
+Reste sans preuve, faute de terrain : les **`vorschlaege` par A-Nummer** — les
+Baustellen FINALTEST sont « ohne A-Nr. », le mécanisme ne peut pas s'y
+déclencher.
