@@ -7984,3 +7984,122 @@ BAU-001 `3 468,70 €`, BAU-002 `171,30 €`.
 **Rien.** Les sept modes de répartition, les quatre rythmes, les deux unités
 de taux, le Leistungszeitraum, `unmatched`, `doppelVerdacht`, la Prognose, la
 Simulation, la Defizit-Analyse et le Kostenmodell sont tous mesurés.
+
+
+---
+
+# 12.08 · CE QUI RESTE VRAIMENT À JOUER — LE PROGRAMME
+
+Wilfrid m'a repris : *« c'est faux, les 150 scénarios ne sont pas tous
+joués »*. Il avait raison, et quatre fois de suite.
+
+## D'abord, l'aveu de méthode
+
+J'ai tenté **quatre classements automatiques** du journal. Ils ont donné
+**quatre réponses différentes** : `150/150`, puis `88 individuels`, puis
+`150 avec preuve navigateur`, puis `29 + 7`. Ce journal mêle tableaux, plages
+(`S-092 → S-099`), prose et corrections successives : **aucun motif de texte
+ne le tranche**. Chaque fois que j'ai annoncé un chiffre issu de là, je me suis
+trompé — et trois fois dans la même journée (`unmatched`, les quatre écrans du
+cockpit, S-145/S-146).
+
+*Un inventaire produit par une regex sur de la prose n'est pas une mesure.*
+C'est la même faute que le test traque partout ailleurs : une explication
+plausible présentée comme un constat.
+
+## Ce qui est CERTAIN — 29 scénarios jamais mentionnés
+
+Un scénario qui n'apparaît **nulle part** dans ces 8 000 lignes n'a jamais été
+joué. C'est incontestable, et ce ne sont pas des cas isolés : **cinq familles
+quasi entières**, précisément les modules que la campagne n'a jamais ouverts.
+
+### F02 · Absences
+
+| ID | Situation | Profils | Ce qu'il traque |
+|---|---|---|---|
+| **S-013** | Le Sakra tombe malade — l'équipe perd son Sakra | MA · EL | alerte « Sakra-fähig » sur les candidats |
+| **S-015** | Urlaub approuvé qui chevauche une Schicht confirmée | Verwaltung · EL · MA | le conflit est nommé, pas silencieux |
+| **S-017** | Krank pendant un Urlaub déjà approuvé | MA · Verwaltung · Lohn | quelle règle de paie l'emporte |
+| **S-018** | Krank sans AU, puis AU déposée en retard | MA · Verwaltung · Lohn | relances, et effet paie au dépôt |
+| **S-019** | L'Abwesenheit est-elle visible côté Lohn et Verwaltung ? | Lohn · Verwaltung | décision du 08.08 : les deux la voient |
+| **S-020** | Un MA absent est quand même planifié | EL | `absenzGrund` bloque, avec sa phrase |
+
+### F03 · Fuhrpark, TÜV, panne
+
+| ID | Situation | Profils | Ce qu'il traque |
+|---|---|---|---|
+| **S-024** | La Fahrgemeinschaft tente de reprendre `FZ-02` | Fahrgemeinschaft | refus, avec motif lisible |
+| **S-026** | Le nouveau TÜV est enregistré, sans recréer le véhicule | Fuhrpark | blocage levé partout à la fois |
+| **S-027** | Übergabe-Protokoll signé à la remise des clés | Fuhrpark · MA | le protocole existe et porte les deux signatures |
+| **S-028** | `MA-04` sans permis est proposé comme conducteur | EL · Fuhrpark | refusé — permis manquant |
+| **S-029** | Un permis expire entre la planification et la Schicht | Fuhrpark · EL | l'alerte tombe avant le jour J |
+
+### F04 · Fahrgemeinschaft
+
+| ID | Situation | Profils | Ce qu'il traque |
+|---|---|---|---|
+| **S-034** | L'horaire du passager change, on relance l'analyse | FG · EL | une proposition **nouvelle** et cohérente |
+| **S-037** | Un passager annule le matin même | MA · FG | le groupe se recompose ou se dissout, avec motif |
+| **S-039** | Le conducteur du groupe tombe Krank | MA · FG · EL | le groupe perd son conducteur — que propose l'app |
+
+### F05 · Unterkunft — la famille ENTIÈRE
+
+| ID | Situation | Profils | Ce qu'il traque |
+|---|---|---|---|
+| **S-042** | L'Unterkunft attribue deux places | Unterkunft · MA | coût **dès la date de début**, une place de moins |
+| **S-043** | Le MA est prévenu de son logement | Unterkunft · MA | la notification arrive, avec l'adresse |
+| **S-044** | Le logement affiche sa capacité restante | Unterkunft | capacité − 2, exactement |
+| **S-045** | Le chantier est fortement raccourci | EL · Unterkunft | besoin en baisse, maison sous-occupée, **alerte** |
+| **S-046** | Le contrat de la maison après le raccourcissement | Unterkunft · Statistik | contrat **non supprimé**, vacance payée visible |
+| **S-047** | Deux chantiers se disputent la même place | Unterkunft · EL×2 | le conflit est visible, pas silencieux |
+| **S-048** | Une place est libérée en cours de semaine | Unterkunft · FG | le point de départ du covoiturage revient au domicile |
+| **S-049** | L'Einsatzleitung voit-elle les logements ? | EL · Unterkunft | décision du 08.08 : oui |
+| **S-050** | Les coûts de nuitée arrivent chez le Statistiker | Unterkunft · Statistik | une seule fois, sur la bonne Baustelle |
+
+### F07 · Kraftstoff — les relances
+
+| ID | Situation | Profils | Ce qu'il traque |
+|---|---|---|---|
+| **S-053** | Le manager accorde un montant **différent**, avec motif | Kraftstoff · MA | le MA voit le montant **et** le motif |
+| **S-054** | 100 € accordés, aucun justificatif déposé | Kraftstoff | rien ne se passe encore — pas de retenue automatique |
+| **S-055** | J+3 : première relance | Kraftstoff · MA | une seule notification, au bon destinataire |
+| **S-056** | J+7 : deuxième relance | Kraftstoff · MA | priorité montée, contenu différent |
+| **S-057** | J+14 : troisième relance | Kraftstoff · MA · TL | escalade, et **aucune transaction dupliquée** |
+
+### F09 · LN
+
+| ID | Situation | Profils | Ce qu'il traque |
+|---|---|---|---|
+| **S-084** | Le manager tente de refuser sans ouvrir le Nachweis | LNB | refusé — il faut l'avoir lu |
+
+## Ce qui porte une RÉSERVE explicite non levée — 4
+
+| ID | État au journal | Nature |
+|---|---|---|
+| **S-075** | `BLOCKED` le matin, « cela débloque la moitié MA » le soir | **une moitié seulement** — le versant MA débloqué, le reste jamais repris |
+| **S-135** · **S-136** | « réserve serveur — jamais PASS sans session » | **structurel** : la vue prouve ce qu'une PERSONNE voit, pas ce que le SERVEUR autorise. Un profil peut ne rien afficher et laisser passer la requête. |
+| **S-139** | **PARTIEL** — « limite éthique » | une moitié jouée, l'autre volontairement écartée |
+
+## Ce qui reste INDÉTERMINÉ — 17
+
+Couverts **uniquement par une plage** : `S-081`, `S-083` → `S-085`,
+`S-091` → `S-099`, `S-120`, `S-141` → `S-144`.
+
+Une plage cochée d'un trait ne prouve pas que chacun a été joué
+individuellement. **Je ne les compte ni faits ni manquants** — ils demandent
+d'être rouverts un par un.
+
+## L'ordre de travail
+
+1. **F05 · Unterkunft** — la seule famille entièrement vierge, et elle touche
+   l'argent (coûts de nuitée → Statistik) autant que les personnes
+   (notification avec adresse).
+2. **F02 · Absences** — six scénarios dont trois touchent la paie.
+3. **F03 · Fuhrpark** — permis, TÜV, protocole de remise.
+4. **F07 · Kraftstoff** — les trois relances et l'escalade Teamleiter.
+5. **F04 · Fahrgemeinschaft** — trois recompositions.
+6. **S-084**, puis les 4 réserves, puis les 17 indéterminés.
+
+**Règle de ce programme :** chaque scénario est joué **dans le navigateur**,
+avec son SOLL écrit AVANT la mesure. Un banc vert ne vaut pas un PASS — c'est
+la leçon de cette campagne, et elle s'applique d'abord à moi.
