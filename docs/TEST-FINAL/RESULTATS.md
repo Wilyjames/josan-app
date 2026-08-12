@@ -9697,3 +9697,56 @@ appliquée ici avec sa conséquence annoncée.
 refusée reste lisible avec son motif ; rien ne disparaît.
 
 **Aucun défaut. Aucun code modifié.**
+
+## QUESTION DE WILFRID · « les Kosten du carburant remontent-elles au Statistik ET au Lohn ? »
+
+**Oui aux deux — et ce sont deux circuits différents, pour deux faits
+différents.** Mesuré à l'écran, pas cité de mémoire.
+
+### 1 · Vers le STATISTIK — le coût du chantier
+
+Écran **Kosten-Zuordnung**, positions dérivées `[kraftstoff_anfrage]` :
+
+| Position | Montant | État |
+|---|---|---|
+| Kraftstoff **FINALTEST-MA-01 — FINALTEST-BAU-002** | 0,42 € | bestätigt |
+| Kraftstoff **FINALTEST-MA-01 — FINALTEST-BAU-001** | 0,42 € | bestätigt |
+| Kraftstoff **Daniel Hebinger — FINALTEST-BAU-007** | 28,48 € | bestätigt |
+
+Chaque demande **libérée** devient une position **nommée** — qui a roulé, pour
+quel chantier — et part dans la Rentabilität par la catégorie `kraftstoff`.
+Le collecteur est `kostenAusKraftstoff` (`sammler.js`), au même titre que
+Material, Schulungen, Ereignisse et Unterkunft.
+
+### 2 · Vers le LOHN — la retenue sur salaire, et seulement la différence
+
+Écran **Lohn (automatisch) → Abzüge → 💶 KRAFTSTOFF-ABZÜGE (1)** :
+
+> **FINALTEST-MA-01 · 0,12 € · 2026-08 · Tankbeleg-Differenz · ✓ ABGEZOGEN**
+> *vorgeschlagen von Administrator · 09.08. 18:57 — ✓ Lohnbuchhaltung 09.08. 18:57*
+
+Et la règle est écrite au-dessus de la liste :
+
+> « Offene Tankbeleg-Differenzen, die der Kraftstoff-Manager **zum Abzug
+> vorschlägt**. **Erst deine Bestätigung** zieht den Betrag ab UND setzt das
+> Kraftstoff-Konto des Mitarbeiters auf 0. Lehnst du ab, bleibt die Differenz
+> offen. »
+
+**Ce n'est donc pas le carburant qui part au Lohn — c'est la DIFFÉRENCE entre
+ce qui a été libéré et ce que le justificatif prouve.** Le Kraftstoff-Manager
+*propose*, la Lohnbuchhaltung *décide*, et la trace porte les deux noms avec
+leurs horodatages. Un refus laisse la différence ouverte — rien ne s'efface.
+
+### Les deux ne se confondent pas
+
+| | Statistik | Lohn |
+|---|---|---|
+| Ce qui remonte | le **coût** libéré | la **différence** non justifiée |
+| Rattaché à | la **Baustelle** | le **Mitarbeiter** |
+| Qui décide | le Kraftstoff-Manager (Freigabe) | la Lohnbuchhaltung (Bestätigung) |
+
+Côté Mitarbeiter, le miroir existe aussi : **« MEIN KRAFTSTOFF-KONTO −0,59 € —
+Offene Differenz, wird mit der nächsten Freigabe verrechnet »**, et l'historique
+*« 0,12 € wurden mit deinem Lohn verrechnet (2026-08) — bestätigt von
+Lohnbuchhaltung »*. **La personne voit ce qu'on lui retient, et par qui c'est
+décidé.**
