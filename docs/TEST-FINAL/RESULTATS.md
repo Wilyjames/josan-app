@@ -8634,3 +8634,62 @@ et la garde contre la fausse alerte. **5984/5984**, lint 0.
 
 **Terrain rendu** : MA-01 et MA-03 sont revenus sur BAU-001 — `geplant 3 ·
 gedeckt 3 · Adressen prüfen`, l'état exact d'avant le scénario.
+
+## S-046 · LE CONTRAT APRÈS LE RACCOURCISSEMENT — **PASS après correction** · DÉFAUT n°105
+
+**SOLL :** contrat **non supprimé**, **vacance payée visible**.
+
+### Premier volet — PASS, et l'écran le dit lui-même
+
+> « Ein Vertrag wird nie gelöscht — er wird beendet und bleibt lesbar. »
+
+Mesuré sur l'onglet **Verträge & Zahlungen** : trois contrats, dont un
+**Beendet** (FINALTEST-UK-01, 1 350,00 €/Monat, 11.08 → 11.08) qui **reste
+lisible** à côté de l'actif (3 000,00 €/Monat, 01.08 → offen). Rien n'a été
+supprimé par le raccourcissement du chantier.
+
+### DÉFAUT n°105 — la vacance n'était chiffrée que si elle était totale
+
+Deux maisons, deux traitements :
+
+| | Ce qui s'affichait |
+|---|---|
+| UK-02 · **entièrement vide** | `leer — **900,00 €/Monat für niemanden**` |
+| UK-01 · **9 lits vides sur 12** | `3/12 geplant — 1000,00 € je Kopf` |
+
+3 000 € pour 12 places, 3 réservées : **2 250 €/mois payés pour rien** — deux
+fois et demie ce que la maison entièrement vide annonce juste à côté. Rien ne
+le disait.
+
+Le « je Kopf » se lit d'ailleurs **à l'envers** : il MONTE quand la maison se
+vide. Il signale l'anomalie sans jamais nommer la perte.
+
+### La capture a livré une confirmation que je n'attendais pas
+
+Dix pixels plus haut, un KPI que je n'avais pas relevé :
+
+> **LEERSTAND (BEZAHLT, UNBEWOHNT) · 3150,00 €**
+
+soit exactement **2 250 (UK-01) + 900 (UK-02)**. Vérifié dans le code :
+`sollIstLeerstand` calcule `kosten × (1 − quote)` **depuis toujours**.
+
+**Le défaut était donc plus précis que je ne l'avais formulé : le total était
+affiché, sa décomposition non.** On lisait 3 150 € sans pouvoir savoir d'où ils
+venaient — et la seule ligne qui nommait une maison n'en expliquait que 900.
+
+**Mesuré après correction, build `MhelsJ4t` :**
+
+> UNTERBELEGT · FINALTEST-UK-01: 3/12 geplant — 1000,00 € je Kopf ·
+> **2250,00 €/Monat für 9 leere Plätze**
+
+Bancs : 13 mesures (`n105-leerkosten-teilbelegt.test.js`), dont la concordance
+ligne ↔ KPI et « sans loyer connu, on n'invente aucune perte ».
+
+**Une erreur de banc, corrigée en la commettant** : j'avais écrit l'invariant
+`leerKosten + kostenJeKopf × têtes = loyer`. Il est **faux** —
+`kostenJeKopf` répartit le loyer ENTIER sur les têtes présentes, c'est pour
+cela qu'il monte quand la maison se vide. Les deux chiffres ne sont pas deux
+parts d'un même gâteau. Le banc ⑨ garde désormais cette nuance, précisément
+parce que je m'y suis trompé.
+
+**5997/5997**, lint 0.

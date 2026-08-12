@@ -148,15 +148,38 @@ export function verschwendung(unterkuenfte, { datum = new Date(), baustellenAkti
       funde.push({ typ: "leer", unterkunftId: u.id, name: u.name, kostenMonat: kosten,
         text: `${u.name}: leer — ${euro(kosten)}/Monat für niemanden` });
     // ② SOUS-OCCUPÉE : moins de la moitié des places.
-    else if (quote != null && quote < 0.5 && belegt > 0)
+    else if (quote != null && quote < 0.5 && belegt > 0) {
+      // ============================================================
+      //  12.08 · DÉFAUT n°105 — LA VACANCE N'ÉTAIT CHIFFRÉE QUE SI ELLE
+      //  ÉTAIT TOTALE.
+      //
+      //  S-046 demande « la vacance payée VISIBLE » après le raccourcissement
+      //  du chantier. Or la branche ① (maison entièrement vide) annonce bien
+      //  « leer — 900,00 €/Monat für niemanden », tandis que celle-ci, la
+      //  sous-occupation, ne donnait qu'un coût PAR TÊTE.
+      //
+      //  Mesuré : FINALTEST-UK-01, 12 places, 3 réservées, 3 000 €/mois —
+      //  « 3/12 geplant — 1000,00 € je Kopf ». Neuf lits vides à 250 € la
+      //  place, soit **2 250 €/mois payés pour rien**, deux fois et demie ce
+      //  que la maison entièrement vide annonce à côté. Rien ne le disait.
+      //
+      //  Le « je Kopf » monte quand la maison se vide — il se lit à l'envers
+      //  et ne nomme jamais la perte. On écrit donc les deux : ce que coûte
+      //  chaque tête, et ce que coûtent les places que personne n'occupe.
+      // ============================================================
+      const plaetze = +u.plaetze || 0;
+      const leerKosten = plaetze > 0 ? Math.round(kosten * (plaetze - belegt) / plaetze * 100) / 100 : 0;
       funde.push({ typ: "unterbelegt", unterkunftId: u.id, name: u.name,
-        belegt, plaetze: +u.plaetze, kostenJeKopf: kostenJeKopf(u, heute, zuordnungen, vertraege),
+        belegt, plaetze, kostenJeKopf: kostenJeKopf(u, heute, zuordnungen, vertraege),
+        leerePlaetze: Math.max(0, plaetze - belegt), leerKostenMonat: leerKosten,
         // n°97 : `belegt` vient de `koepfeAm` = max(geplant, tatsächlich).
         // Écrire « 3/12 belegt » quand les 3 sont seulement RÉSERVÉES faisait
         // croire à trois personnes sur place — pendant que le panneau voisin
         // annonçait « niemand untergebracht ». On dit ce qu'on compte.
-        text: `${u.name}: ${belegt}/${u.plaetze} ${belegtIstGeplant(u, heute, zuordnungen) ? "geplant" : "belegt"}`
-          + ` — ${euro(kostenJeKopf(u, heute, zuordnungen, vertraege))} je Kopf` });
+        text: `${u.name}: ${belegt}/${plaetze} ${belegtIstGeplant(u, heute, zuordnungen) ? "geplant" : "belegt"}`
+          + ` — ${euro(kostenJeKopf(u, heute, zuordnungen, vertraege))} je Kopf`
+          + (leerKosten > 0 ? ` · ${euro(leerKosten)}/Monat für ${Math.max(0, plaetze - belegt)} leere Plätze` : "") });
+    }
     // ③ SANS BAUSTELLE ACTIVE : son chantier n'existe plus au plan.
     if (aktiv && clean(u.baustelle) && !aktiv.has(clean(u.baustelle).toLowerCase()))
       funde.push({ typ: "unnoetig", unterkunftId: u.id, name: u.name, baustelle: u.baustelle,
