@@ -9212,3 +9212,54 @@ Wortlaut. **6044/6044**, lint 0.
 n°109. Réserve d'ensemble, la même qu'en S-043 : tout ceci mesure l'ÉMISSION ;
 l'écran du Mitarbeiter demande une session Mitarbeiter que la campagne n'a
 jamais pu ouvrir.
+
+---
+
+# 12.08 · F02 · ABSENCES — S-020, AVEC SON CONTRÔLE
+
+## D'abord, compter les portes
+
+Avant de mesurer, la leçon du n°53 : *une règle métier vaut ce que vaut le
+nombre de portes qu'elle garde.* Trois chemins écrivent un nom dans le plan :
+
+| Porte | Gardée ? |
+|---|---|
+| saisie manuelle (`setP`) | oui — `planbarGrund` **et** `absenzGrund`, sur `gemeldet` **et** `abgerechnet` |
+| assistant « 1-Klick einplanen » (`einplanen`) | oui — il passe par `setP` |
+| « Team vom Vortag » (`teamVomVortag`) | oui — corrigé en JOSAN-P1-017, qui écrivait par `mut` en contournant `setP` |
+
+## S-020 · un MA absent est quand même planifié — **PASS**
+
+**Terrain** : `FINALTEST-MA-03`, Urlaub **genehmigt 12.08 → 14.08**. Geste :
+l'ouvrir dans le Kasten de FINALTEST-BAU-007 (mercredi 12.08) et l'y saisir.
+
+| SOLL (écrit avant) | Mesuré |
+|---|---|
+| le refus tombe | champ vidé, rien n'entre au plan |
+| il nomme la **raison** | `Urlaub genehmigt` |
+| il nomme **début et fin** | `12.08.26 – 14.08.26` |
+
+```
+⛔ FINALTEST-MA-03 kann nicht eingeplant werden — Urlaub genehmigt · 12.08.26 – 14.08.26
+```
+
+### Le contrôle, sans lequel la mesure ne vaut rien
+
+Un champ resté vide peut aussi vouloir dire *« mes événements n'ont rien
+déclenché »*. Même champ, mêmes événements, un nom **non absent** :
+
+| Saisie | Résultat |
+|---|---|
+| `FINALTEST-MA-03` (Urlaub genehmigt) | refusé, champ vidé |
+| `FINALTEST-MA-05` (libre) | **écrit** — plan mercredi : `Daniel Hebinger, FINALTEST-MA-04, FINALTEST-MA-05` |
+
+*C'est le contrôle qui transforme une absence de réaction en preuve de refus.*
+
+### Et le piège que j'avais nommé d'avance
+
+J'avais écrit : *« si le refus n'agit que sur `gemeldet` et laisse passer
+`abgerechnet`, l'absent est facturé sans avoir jamais été planifiable. »*
+Mesuré sur le champ `wie gemeldet` (= `abgerechnet`) : **même refus, même
+phrase**. La porte est fermée des deux côtés.
+
+**Terrain rendu** : MA-05 retiré du plan, l'Antrag d'essai supprimé.
