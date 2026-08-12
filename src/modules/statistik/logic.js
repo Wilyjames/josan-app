@@ -849,6 +849,52 @@ const POSTEN = [
  *   massnahmen[] { text, betrag, hebel } (leviers chiffrés triés),
  * }.
  */
+// ============================================================
+//  12.08 · DÉFAUT n°88 — LE CSV SORTAIT DES NOMBRES QU'EXCEL NE SAVAIT
+//  PAS LIRE.
+//
+//  Contenu mesuré, tel que l'app le produisait (bouton CSV, vue Jahr 2026) :
+//
+//      Baustelle;Kunde;Erloes;…;Kosten;Gewinn;Marge%
+//      FINALTEST-BAU-001;;900;0;0;120;0.42;3348.28;3468.7;-2568.7;-285.4
+//
+//  Trois fautes, dans un fichier dont le seul but est d'être ouvert ailleurs :
+//
+//   1. **Décimales au point** dans un fichier séparé par `;`. En locale
+//      allemande — celle de l'app, de ses clients et de son Excel — « 3348.28 »
+//      n'est pas un nombre : c'est du texte. Une colonne de comptabilité qui
+//      ne s'additionne pas.
+//   2. **Pas de BOM UTF-8.** Un chantier qui s'appelle Saarbrücken sortait
+//      cassé. `src/lib/export/datev.js` met ce BOM depuis toujours — le même
+//      module exportait donc deux formats différents.
+//   3. **Aucun échappement.** Un nom contenant `;` ou `"` décalait toutes les
+//      colonnes suivantes, en silence.
+//
+//  Et la ligne **Summe**, présente à l'écran, manquait au fichier : on ne
+//  pouvait pas vérifier l'export contre ce qu'on venait de lire.
+// ============================================================
+
+/** Un champ CSV allemand : virgule décimale, guillemets si nécessaire. */
+export function csvFeld(v) {
+  if (v == null || v === "") return "";
+  if (typeof v === "number") return v.toFixed(2).replace(".", ",");
+  const s = String(v);
+  return /[";\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+}
+
+/** Le CSV de la Rentabilität — mêmes colonnes que l'écran, total compris. */
+export function rentabilitaetCsv(res) {
+  const kopf = ["Baustelle", "Kunde", "Erloes", "Lohn", "Kraftstoff", "Material",
+    "Sonstige", "Pauschal-Umlage", "Kosten", "Gewinn", "Marge%"];
+  const zeile = (r, name) => [name, r.kunde || "", r.erloes, r.lohn, r.kraftstoff,
+    r.material, r.sonstige, r.pauschalUmlage, r.kosten, r.gewinn,
+    r.marge == null ? "" : r.marge].map(csvFeld).join(";");
+  const zeilen = (res && res.zeilen ? res.zeilen : []).map((r) => zeile(r, r.baustelle));
+  // La somme du fichier est celle de l'écran — sinon l'export ne se vérifie pas.
+  const summe = res && res.summe ? [zeile({ ...res.summe, kunde: "" }, "Summe")] : [];
+  return [kopf.join(";"), ...zeilen, ...summe].join("\r\n") + "\r\n";
+}
+
 export function defizitAnalyse(row, alle = []) {
   if (!row) return null;
   const vergleich = (alle || []).filter((r) =>

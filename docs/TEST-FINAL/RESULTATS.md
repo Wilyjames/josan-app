@@ -7292,3 +7292,54 @@ lint 0.
 ## Reste dû sur ce cockpit
 
 Écrans Prognose et Simulation · export CSV.
+
+---
+
+# L'EXPORT CSV — DÉFAUT n°88
+
+Fichier produit par le bouton **CSV**, extrait tel quel de l'app (vue Jahr 2026) :
+
+```
+Baustelle;Kunde;Erloes;…;Kosten;Gewinn;Marge%
+FINALTEST-BAU-001;;900;0;0;120;0.42;3348.28;3468.7;-2568.7;-285.4
+```
+
+**Trois fautes dans un fichier dont le seul but est d'être ouvert ailleurs.**
+
+1. **Décimales au point**, dans un fichier séparé par `;`. En locale allemande
+   — celle de l'app, de ses clients, de son Excel — `3348.28` n'est pas un
+   nombre : c'est du texte. **Une colonne de comptabilité qui ne s'additionne
+   pas.**
+2. **Pas de BOM UTF-8.** Un chantier nommé Saarbrücken sortait cassé. Or
+   `src/lib/export/datev.js` met ce BOM depuis toujours, et le composant
+   **importait déjà** sa fonction `csvDownload` : le même module exportait deux
+   formats, le bon chemin à portée de main.
+3. **Aucun échappement.** Un nom contenant `;` décalait toutes les colonnes
+   suivantes, en silence.
+
+Et la ligne **Summe**, lisible à l'écran, manquait au fichier — on ne pouvait
+pas vérifier l'export contre ce qu'on venait de lire. Accessoirement `3468.7`
+et `171.3` : un montant à une décimale n'est pas un montant.
+
+**Corrigé** : le CSV se fabrique désormais dans le moteur (`rentabilitaetCsv`,
+donc mesurable au banc) et se télécharge par le chemin du DATEV.
+
+**Mesuré après correction, build `4wfYpFsl`, fichier extrait du navigateur** —
+BOM `ef bb bf` en tête :
+
+```
+Baustelle;Kunde;Erloes;Lohn;Kraftstoff;Material;Sonstige;Pauschal-Umlage;Kosten;Gewinn;Marge%
+FINALTEST-BAU-001;;900,00;0,00;0,00;120,00;0,42;3348,28;3468,70;-2568,70;-285,40
+…
+Summe;;5800,00;333,28;0,00;600,00;29,32;16741,38;17703,98;-11903,98;-205,20
+```
+
+La ligne Summe reprend l'écran au centime (5 800,00 / 17 703,98 / −11 903,98).
+Banc : 10 mesures (`n88-csv-lesbar.test.js`), dont le nom « Berlin; Nord » qui
+ne décale plus rien. Le banc ⑤ du n°77, qui lisait une chaîne dans le code
+source du composant, mesure maintenant le fichier PRODUIT. **5797/5797**,
+lint 0.
+
+## Reste dû sur ce cockpit
+
+Écrans Prognose et Simulation.

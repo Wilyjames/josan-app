@@ -35,6 +35,9 @@ import {
   KOSTEN_WIRKUNG, WIRKUNG_META,
   // n°84 : la liste doit relire la règle EFFECTIVE, pas le champ brut.
   wirkungFuer, wirkungMeta, kostenmodell,
+  // n°88 : le CSV se fabrique dans le moteur, testable, et se télécharge par
+  // le même chemin que le DATEV (BOM UTF-8).
+  rentabilitaetCsv,
 } from "../logic.js";
 import { ausgangNummern } from "../../ln/rechnung.js";
 // Le panneau où l'on règle comment chaque coût agit (Wortlaut 25.07, 26-27).
@@ -381,16 +384,10 @@ function RentabilitaetTab({ ctx, goto }) {
   const { res } = ctx.rentab;
   const { periode, anker, setPeriode, setAnker, sortBy, setSortBy } = ctx;
 
+  // n°88 : le fichier passe par le MÊME chemin que le DATEV — BOM UTF-8
+  // compris. Deux exports du même module ne peuvent pas avoir deux formats.
   const csv = () => {
-    let out = "Baustelle;Kunde;Erloes;Lohn;Kraftstoff;Material;Sonstige;Pauschal-Umlage;Kosten;Gewinn;Marge%\n";
-    for (const r of res.zeilen)
-      out += [r.baustelle, r.kunde, r.erloes, r.lohn, r.kraftstoff, r.material, r.sonstige,
-        r.pauschalUmlage, r.kosten, r.gewinn, r.marge ?? ""].join(";") + "\n";
-    const blob = new Blob([out], { type: "text/csv;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url; a.download = `Josan_Rentabilitaet_${res.ankerKey}.csv`;
-    a.click(); URL.revokeObjectURL(url);
+    csvDownload(rentabilitaetCsv(res), `Josan_Rentabilitaet_${res.ankerKey}.csv`);
     ctx.toast && ctx.toast(tt("CSV exportiert"));
   };
 

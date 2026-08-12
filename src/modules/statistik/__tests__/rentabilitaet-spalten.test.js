@@ -21,7 +21,7 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { rentabilitaetJeBaustelle } from "../logic.js";
+import { rentabilitaetJeBaustelle, rentabilitaetCsv } from "../logic.js";
 
 const FICHIER = readFileSync(new URL("../components/StatistikBereich.jsx", import.meta.url), "utf8");
 
@@ -82,10 +82,14 @@ describe("n°77 · les colonnes font le total, dans toutes les sorties", () => {
       expect(kopf, `${wort} manque au gabarit premium`).toContain(`tt("${wort}")`);
   });
 
+  // n°88 (12.08) : le CSV a quitté le composant pour le moteur. Ce banc ne lit
+  // donc plus une chaîne dans la source — il mesure le fichier PRODUIT, ce qui
+  // est plus solide : une colonne perdue en chemin se voit, pas seulement une
+  // colonne absente de l'en-tête écrit à la main.
   it("⑤ …et le CSV, qui les portait déjà", () => {
-    const csv = (FICHIER.match(/let out = "Baustelle;[^"]+/) || [""])[0];
+    const kopf = rentabilitaetCsv({ zeilen: [], summe: null }).trim().split("\r\n")[0];
     for (const wort of ["Lohn", "Kraftstoff", "Material", "Sonstige"])
-      expect(csv).toContain(wort);
+      expect(kopf).toContain(wort);
   });
 
   it("⑥ l'en-tête, le corps et le pied comptent le MÊME nombre de colonnes", () => {
