@@ -8424,3 +8424,75 @@ avec 5 tests rouges est parti en production** (`index-BXy0fOd-.js`, quelques
 minutes). La casse était bénigne — deux étiquettes non traduites dans cinq
 langues, rattrapées par le garde-fou i18n de l'app — mais la méthode, elle,
 ne l'est pas. **Le code de sortie des tests se lit sans tube.**
+
+---
+
+# 12.08 · S-043 — ET LE DÉFAUT n°102, LE DEVOIR DÉCLARÉ QUE PERSONNE N'ACCOMPLISSAIT
+
+## D'abord, quel geste ?
+
+La Zuordnung de S-042 **ne nomme personne** : c'est un quota (maison ↔
+chantier ↔ nombre de places). Le seul acte qui nomme un être humain est
+`+ einquartieren`. C'est donc lui, et lui seul, qui peut prévenir quelqu'un.
+
+**Geste** : `einquartieren` FINALTEST-MA-02 sur FINALTEST-UK-01, à partir du
+17.08.
+
+| | |
+|---|---|
+| notifications AVANT | **182** |
+| notifications APRÈS | **182** |
+
+**Zéro.** Et ce n'est pas faute d'avoir su qui prévenir : la Belegung
+enregistrée portait `maId: "p99mdwp"` — l'app connaissait la personne, son
+compte, sa maison et son adresse, et n'a rien envoyé.
+
+## DÉFAUT n°102 — la déclaration était fausse
+
+La commande §14 portait, noir sur blanc :
+
+```js
+meldungen: OHNE("le repository prévient le Mitarbeiter de son logement"),
+```
+
+`unterkunftRepository.belegen` écrivait la Belegung, écrivait le Verlauf,
+invalidait les caches — **et ne prévenait personne**.
+
+> **Une déclaration fausse est pire qu'un oubli : elle rassure le lecteur
+> suivant, qui ne va plus vérifier.** Le formulaire du §14 existe précisément
+> pour que « rien à faire » se DÉCLARE au lieu de se deviner ; rempli avec une
+> phrase inexacte, il a fait traverser ce trou à un audit d'architecture
+> entier sans qu'on s'y arrête.
+
+C'est une quatrième forme de défaut, à côté des trois déjà nommées dans ce
+journal : ni un calcul faux, ni un lecteur oublié, ni un déclencheur manquant
+— **une promesse écrite qui tient lieu de preuve**.
+
+## Ce que l'avis dit maintenant
+
+`ma:<id>` — la personne, elle seule. Titre, **adresse**, **période**, id
+déterministe (règle 19 : rejouer remplace, n'empile pas).
+
+Et le cas qu'on ne pouvait pas ignorer : **un nom écrit à la main n'a pas de
+boîte aux lettres** (Wortlaut 45 : « Namen frei schreibbar »). On n'invente
+pas de destinataire — le profil Unterkunft apprend que *cette place-là n'a
+prévenu personne*, adresse comprise, pour qu'il puisse décrocher son
+téléphone. **Le silence ne doit pas passer pour un envoi.**
+
+## S-043 · mesuré à l'écran — bundle `index-BViGudWH.js`
+
+| SOLL (écrit avant) | Mesuré |
+|---|---|
+| ① l'avis part vers CE MA | `an: ma:fx12lpp` |
+| ② il porte l'ADRESSE | `Bahnhofstrasse 20, 66111 Saarbruecken` |
+| ③ il porte la PÉRIODE | `2026-08-17 → offen` |
+| ④ un seul, pas de doublon | total **182 → 183** |
+| ⑤ rien vers les autres MA | aucun autre `ma:` |
+
+9 mesures (`n102-das-erklaerte-versprechen.test.js`), dont la cloche qui tombe
+sans empêcher le logement. **5969/5969**, lint 0.
+
+> **RÉSERVE, nommée d'avance et non levée.** Ceci mesure l'ÉMISSION. L'arrivée
+> sur l'écran DU Mitarbeiter demande une session Mitarbeiter, que la campagne
+> n'a jamais pu ouvrir. **S-043 n'est donc pas un PASS entier** : c'est
+> l'émission qui est prouvée, pas la réception.

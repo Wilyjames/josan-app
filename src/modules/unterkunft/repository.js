@@ -99,6 +99,46 @@ const _roh = {
     await sSet(UNTERKUNFT_KEY, { unterkuenfte: alt.map((x) => (x.id === id ? neu : x)) });
     await logEreignis({ domaene: "unterkunft", aktion: "belegt", akteur, ref: id,
       details: { wer: name || maId, von, bis: bis || "offen" } });
+    // ============================================================
+    //  12.08 · DÉFAUT n°102 — LE DEVOIR DÉCLARÉ QUE PERSONNE N'ACCOMPLISSAIT.
+    //
+    //  `unterkunftZuordnen` (befehle.metier.js §14) portait, noir sur blanc :
+    //      meldungen: OHNE("le repository prévient le Mitarbeiter de son logement")
+    //  Ce formulaire existe précisément pour que « rien à faire » se DÉCLARE
+    //  au lieu de se deviner. Il avait été rempli avec une phrase qui n'était
+    //  pas vraie : `belegen` écrivait, traçait, invalidait — et ne prévenait
+    //  personne. Mesuré en jouant S-043 : 182 notifications avant le geste,
+    //  182 après.
+    //
+    //  Une déclaration fausse est pire qu'un oubli : elle rassure le lecteur
+    //  suivant, qui ne va plus vérifier.
+    //
+    //  L'ADRESSE fait partie du message (150-SCENARIOS S-043 : « la
+    //  notification arrive, AVEC l'adresse ») — le nom d'une maison ne loge
+    //  personne. Id déterministe (règle 19) : rejouer le geste remplace
+    //  l'avis, ne l'empile pas.
+    //
+    //  Sans `maId`, il n'y a personne à joindre : les noms s'écrivent
+    //  librement (Wortlaut 45) et un texte libre n'a pas de boîte aux
+    //  lettres. On ne l'invente pas — on prévient le profil Unterkunft que
+    //  cette place-là n'a prévenu personne.
+    // ============================================================
+    const wo = [u.name, clean(u.adresse)].filter(Boolean).join(" · ");
+    const zeitraum = `${von} → ${bis || "offen"}`;
+    if (maId) {
+      await melde({ id: `uk-belegt:${maId}:${b.id}`, an: "ma:" + maId,
+        typ: "unterkunft_zugewiesen", prioritaet: "wichtig",
+        titel: "Unterkunft zugewiesen",
+        text: `${wo} — ${zeitraum}.`,
+        ziel: { view: "unterkunft" } });
+    } else {
+      for (const drole of UNTERKUNFT_BELEGUNG_EMPFAENGER)
+        await melde({ id: `uk-belegt-namenlos:${drole}:${b.id}`, an: "dispo:" + drole,
+          typ: "unterkunft_belegung_ohne_konto", prioritaet: "info",
+          titel: "Belegung ohne Mitarbeiter-Konto",
+          text: `${b.name || "—"}: ${wo} — ${zeitraum}. Diese Person wurde NICHT benachrichtigt.`,
+          ziel: { view: "unterkunft" } });
+    }
     invalidiere();
     return b;
   },
@@ -581,6 +621,12 @@ export const UNTERKUNFT_ZAHLUNG_EMPFAENGER = ["unterkunft", "verwaltung"];
 // lire est une regle que personne ne relit.
 export const UNTERKUNFT_ZUORDNUNG_EMPFAENGER = ["unterkunft", "einsatzleiter"];
 export const UNTERKUNFT_VERTRAG_EMPFAENGER = ["unterkunft", "verwaltung"];
+
+// n°102 (12.08) — quand une Belegung ne porte qu'un nom écrit à la main, il
+// n'y a aucune boîte aux lettres à qui écrire. Le silence ne doit pas passer
+// pour un envoi : c'est le profil Unterkunft qui apprend que cette place-là
+// n'a prévenu personne, et qui décidera d'appeler.
+export const UNTERKUNFT_BELEGUNG_EMPFAENGER = ["unterkunft"];
 
 export async function unterkunftProblemMelden({ unterkunftId, text }, akteur) {
   if (!clean(text)) throw new Error("Beschreibung ist Pflicht.");

@@ -179,7 +179,16 @@ export const unterkunftZuordnen = befehlDefinieren("unterkunftZuordnen", {
     { was: "kapazitaet", text: "Ein Platz weniger in dieser Unterkunft" },
   ],
   verlauf: OHNE("écrit par le repository, avec la période et l'occupant"),
-  meldungen: OHNE("le repository prévient le Mitarbeiter de son logement"),
+  // n°102 (12.08) : cette ligne disait déjà cela — et c'était FAUX. Le
+  // repository écrivait, traçait, invalidait, et ne prévenait personne
+  // (mesuré : 182 notifications avant le geste, 182 après). Le formulaire
+  // du §14 existe pour que « rien à faire » se déclare au lieu de se
+  // deviner ; une déclaration fausse est pire qu'un oubli, parce qu'elle
+  // dispense le lecteur suivant d'aller voir. Le devoir est désormais
+  // accompli : avis au Mitarbeiter avec l'ADRESSE et la période, ou —
+  // faute de compte — avis au profil Unterkunft que personne n'a été
+  // prévenu. Banc : n102-das-erklaerte-versprechen.test.js.
+  meldungen: OHNE("le repository prévient le Mitarbeiter de son logement, adresse comprise"),
   invalidieren: () => [["unterkunft"]],
 });
 
