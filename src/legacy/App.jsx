@@ -47,6 +47,7 @@ import { useQuery } from "@tanstack/react-query";
 import { NotificationBell, PushOptIn } from "../modules/notifications/index.js";
 import { notificationsRepository, seedeDemoNotifications } from "../modules/notifications/repository.js";
 import { KRANK_IM_URLAUB_EMPFAENGER, urlaubstageImKrank } from "../modules/abwesenheit/logic.js";
+import AbwesenheitWaechter from "../modules/abwesenheit/components/AbwesenheitWaechter.jsx";
 import { stornoNotifikationen, materialGeplantNotif, istStornoStatus, schichtZuweisungNotif, schichtAenderungNotif, baustelleGeloeschtNotif, schichtProblemNotif, veralteteSchichtNotifs } from "../modules/notifications/ereignisse.js";
 import { sicheresZiel } from "../modules/notifications/logic.js";
 import { useBestaetigung, useUnbestaetigt, SchichtBestaetigung, GanzeWocheLeiste, UnbestaetigtBoard, seedeDemoBestaetigung, bestaetigungRepository, sKey as bstKey, schnappschuss as bstSchnappschuss, alleSchichtenVon as bstAlleSchichten, selbstAntwortErlaubt, wochenBilanz } from "../modules/bestaetigung/index.js";
@@ -1421,6 +1422,10 @@ function Dispo(props){
               exigeait qu'un humain y pense — donc elle n'arrivait jamais quand
               tout le monde est occupé. 3 / 7 / 14 jours, ids déterministes. */}
           <KraftstoffWaechter/>
+          {/* Sentinelle de l AU manquante (n°112) : l app promet « Die AU
+              kannst du auch spaeter nachreichen » — et personne ne la
+              reclamait. 3 / 7 / 14 jours, ids deterministes PORTANT le role. */}
+          <AbwesenheitWaechter antraege={props.antraege} mitarbeiter={data.stammdaten.mitarbeiter}/>
           {/* P2 : cloche unifiée (PLAN-V2 §5) — le ziel navigue vers la vue legacy concernée.
               A5 : sicheresZiel garantit une cible ouvrable par le rôle courant (jamais de clic mort). */}
           <NotificationBell who={{art:"dispo",drole}} toast={props.toast}

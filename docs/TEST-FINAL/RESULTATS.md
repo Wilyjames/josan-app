@@ -9471,3 +9471,73 @@ du double comptage. **6070/6070**, lint 0.
 
 **Terrain rendu** : le Krank d'essai supprimé, les avis de test retirés, les
 deux Anträge d'origine intacts.
+
+---
+
+# 12.08 · S-018 — ET LE DÉFAUT n°112, LA PROMESSE QUE PERSONNE NE TENAIT
+
+L'app dit au Mitarbeiter, mot pour mot, au moment où il déclare sa maladie :
+
+> **« Die AU kannst du auch später nachreichen. »**
+
+La phrase est juste — on ne bloque pas un malade pour un papier. Mais rien ne
+réclamait ce papier.
+
+## La mesure
+
+**Terrain** : `FINALTEST-MA-03`, Krank **genehmigt 03.–05.08**, **sans AU**.
+Neuf jours plus tard :
+
+| | |
+|---|---|
+| notifications | **223 → 223** — aucune |
+| écran Abwesenheiten | **ne l'affiche même pas** |
+
+Le second point est le pire. La vue filtre sur *« nur aktuelle & kommende »* :
+**un Krank passé sortait du champ AVEC son justificatif jamais fourni.** Le
+dossier ne devenait pas urgent, il devenait invisible.
+
+Et pendant ce temps l'argent était parti : en Vollzeit le Krank est payé dès
+l'approbation (n°64), AU ou pas. *On promettait un rattrapage que personne
+n'organisait, et on payait sans pièce.* Famille du n°102 — une phrase à
+l'écran tient lieu de mécanisme.
+
+## Ce qui a été fait, et ce qui a été refusé
+
+**Refusé** : bloquer, ou retenir la paie. Le Wortlaut est constant pour le
+Tankbeleg — *« rappels après délai, PAS de blocage automatique ; le
+gestionnaire décide au cas par cas »* — et il n'y a aucune raison d'être plus
+dur avec un arrêt maladie qu'avec un plein d'essence.
+
+**Fait** : une sentinelle, quatrième du nom, à côté de ses sœurs Kraftstoff,
+Material et Fuhrpark. Trois étages **3 · 7 · 14 jours**, l'étage ATTEINT et
+non tous les étages franchis. Et une liste visible qui **ignore le filtre à
+dessein** : un dossier sans pièce ne disparaît pas parce que la date est
+passée.
+
+## Mesuré à l'écran — bundle `index-fP5REzWB.js`
+
+| Étape | Mesure |
+|---|---|
+| 9 jours | `223 → 224` · `ma:v8y10g5` · `wichtig` · *AU-Bescheinigung seit einer Woche offen* |
+| vieilli à 18 jours | `224 → 227` · `kritisch` au MA **+** escalade `dispo:verwaltung` **et** `dispo:lohn` |
+| la liste | `KRANKMELDUNG OHNE AU-BESCHEINIGUNG (2)` · `🤒 FINALTEST-MA-03 · 03.08 – 05.08 · 9 Tage ohne AU · ERINNERT · 7 TAGE` |
+| **AU déposée** | la section retombe à **(1)**, MA-03 en sort, `227 → 227` — **on cesse de harceler qui a fourni** |
+
+Les ids d'escalade portent le rôle (`…:14:verwaltung`, `…:14:lohn`) : la
+leçon que le n°111 m'a coûtée le matin même, appliquée du premier coup.
+
+## Sur le SOLL ④, et je le dis plutôt que de le glisser
+
+J'attendais *« au dépôt, l'effet paie s'applique rétroactivement »*. **Il n'y a
+rien de rétroactif à déclencher** : le Krank est payé dès l'approbation, AU ou
+non. Le SOLL supposait une retenue qui n'existe pas — et ne doit pas exister.
+Ce qui manquait n'était pas un rattrapage de paie, c'était la réclamation du
+document. C'est ce qui a été livré.
+
+**10 mesures** (`n112-au-nachreichen.test.js`), dont *« trop tôt pour rappeler
+≠ absent de la liste »* — la moitié du défaut tenait dans cette nuance.
+**6080/6080**, lint 0.
+
+**S-018 · PASS.** **Terrain rendu** : le Krank d'essai supprimé, les avis de
+test retirés (223).

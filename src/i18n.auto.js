@@ -1,6 +1,15 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "AU-Bescheinigung fehlt noch": "Le certificat d’arrêt de travail manque encore",
+    "Bitte reiche die Arbeitsunfähigkeitsbescheinigung nach.": "Merci de transmettre le certificat d’arrêt de travail.",
+    "AU-Bescheinigung seit einer Woche offen": "Certificat d’arrêt de travail en attente depuis une semaine",
+    "Ohne AU bleibt die Krankmeldung unbelegt.": "Sans certificat, l’arrêt maladie reste sans justificatif.",
+    "AU-Bescheinigung seit zwei Wochen offen": "Certificat d’arrêt de travail en attente depuis deux semaines",
+    "Bitte umgehend nachreichen oder mit der Verwaltung klären.": "Merci de le transmettre sans délai ou d’en parler à l’administration.",
+    "KRANKMELDUNG OHNE AU-BESCHEINIGUNG": "ARRÊT MALADIE SANS CERTIFICAT",
+    "Die Krankmeldung gilt — die AU darf nachgereicht werden. Nichts wird blockiert und nichts einbehalten; erinnert wird nach 3, 7 und 14 Tagen. Diese Liste zeigt AUCH vergangene Zeiträume: ein Vorgang ohne Beleg verschwindet nicht, weil das Datum vorbei ist.": "L’arrêt maladie vaut — le certificat peut être transmis plus tard. Rien n’est bloqué ni retenu ; les rappels partent à 3, 7 et 14 jours. Cette liste montre AUSSI les périodes passées : un dossier sans pièce ne disparaît pas parce que la date est passée.",
+    "Tage ohne AU": "jours sans certificat",
     "Urlaubstag(e) fallen in eine Krankmeldung": "jour(s) de congé tombent dans un arrêt maladie",
     "Der Nachweis zählt den Tag als Krank — das Urlaubskonto noch nicht.": "Le justificatif compte ce jour comme maladie — le compte de congés pas encore.",
     "Krank im genehmigten Urlaub — Urlaubskonto prüfen": "Maladie pendant un congé accordé — vérifier le compte de congés",
@@ -4101,6 +4110,15 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "AU-Bescheinigung fehlt noch": "Sick note still missing",
+    "Bitte reiche die Arbeitsunfähigkeitsbescheinigung nach.": "Please submit your sick note.",
+    "AU-Bescheinigung seit einer Woche offen": "Sick note outstanding for a week",
+    "Ohne AU bleibt die Krankmeldung unbelegt.": "Without the note, the sick leave stays undocumented.",
+    "AU-Bescheinigung seit zwei Wochen offen": "Sick note outstanding for two weeks",
+    "Bitte umgehend nachreichen oder mit der Verwaltung klären.": "Please submit it promptly or clarify with administration.",
+    "KRANKMELDUNG OHNE AU-BESCHEINIGUNG": "SICK LEAVE WITHOUT A SICK NOTE",
+    "Die Krankmeldung gilt — die AU darf nachgereicht werden. Nichts wird blockiert und nichts einbehalten; erinnert wird nach 3, 7 und 14 Tagen. Diese Liste zeigt AUCH vergangene Zeiträume: ein Vorgang ohne Beleg verschwindet nicht, weil das Datum vorbei ist.": "The sick leave stands — the note may follow later. Nothing is blocked and nothing withheld; reminders go out after 3, 7 and 14 days. This list ALSO shows past periods: a case without a document does not vanish because the date has passed.",
+    "Tage ohne AU": "days without a sick note",
     "Urlaubstag(e) fallen in eine Krankmeldung": "vacation day(s) fall within a sick note",
     "Der Nachweis zählt den Tag als Krank — das Urlaubskonto noch nicht.": "The timesheet counts the day as sick leave — the vacation account does not yet.",
     "Krank im genehmigten Urlaub — Urlaubskonto prüfen": "Sick leave during approved vacation — check the vacation account",
@@ -8201,6 +8219,15 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    "AU-Bescheinigung fehlt noch": "İş göremezlik belgesi hâlâ eksik",
+    "Bitte reiche die Arbeitsunfähigkeitsbescheinigung nach.": "Lütfen iş göremezlik belgeni ilet.",
+    "AU-Bescheinigung seit einer Woche offen": "İş göremezlik belgesi bir haftadır bekliyor",
+    "Ohne AU bleibt die Krankmeldung unbelegt.": "Belge olmadan hastalık bildirimi belgesiz kalır.",
+    "AU-Bescheinigung seit zwei Wochen offen": "İş göremezlik belgesi iki haftadır bekliyor",
+    "Bitte umgehend nachreichen oder mit der Verwaltung klären.": "Lütfen derhal ilet veya idare ile görüş.",
+    "KRANKMELDUNG OHNE AU-BESCHEINIGUNG": "BELGESİZ HASTALIK BİLDİRİMİ",
+    "Die Krankmeldung gilt — die AU darf nachgereicht werden. Nichts wird blockiert und nichts einbehalten; erinnert wird nach 3, 7 und 14 Tagen. Diese Liste zeigt AUCH vergangene Zeiträume: ein Vorgang ohne Beleg verschwindet nicht, weil das Datum vorbei ist.": "Hastalık bildirimi geçerlidir — belge sonradan iletilebilir. Hiçbir şey engellenmez ve kesilmez; hatırlatmalar 3, 7 ve 14 gün sonra gider. Bu liste geçmiş dönemleri DE gösterir: belgesiz bir kayıt, tarihi geçti diye yok olmaz.",
+    "Tage ohne AU": "gün belgesiz",
     "Urlaubstag(e) fallen in eine Krankmeldung": "izin gün(ler)i bir hastalık bildirimine denk geliyor",
     "Der Nachweis zählt den Tag als Krank — das Urlaubskonto noch nicht.": "Puantaj bu günü hastalık olarak sayıyor — izin hesabı henüz değil.",
     "Krank im genehmigten Urlaub — Urlaubskonto prüfen": "Onaylı izin sırasında hastalık — izin hesabını kontrol et",
@@ -12301,6 +12328,15 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    "AU-Bescheinigung fehlt noch": "Brakuje jeszcze zwolnienia lekarskiego",
+    "Bitte reiche die Arbeitsunfähigkeitsbescheinigung nach.": "Prosimy o dostarczenie zwolnienia lekarskiego.",
+    "AU-Bescheinigung seit einer Woche offen": "Zwolnienie lekarskie zaległe od tygodnia",
+    "Ohne AU bleibt die Krankmeldung unbelegt.": "Bez zaświadczenia zwolnienie pozostaje nieudokumentowane.",
+    "AU-Bescheinigung seit zwei Wochen offen": "Zwolnienie lekarskie zaległe od dwóch tygodni",
+    "Bitte umgehend nachreichen oder mit der Verwaltung klären.": "Prosimy niezwłocznie dostarczyć lub wyjaśnić z administracją.",
+    "KRANKMELDUNG OHNE AU-BESCHEINIGUNG": "ZWOLNIENIE BEZ ZAŚWIADCZENIA",
+    "Die Krankmeldung gilt — die AU darf nachgereicht werden. Nichts wird blockiert und nichts einbehalten; erinnert wird nach 3, 7 und 14 Tagen. Diese Liste zeigt AUCH vergangene Zeiträume: ein Vorgang ohne Beleg verschwindet nicht, weil das Datum vorbei ist.": "Zwolnienie obowiązuje — zaświadczenie można dostarczyć później. Nic nie jest blokowane ani potrącane; przypomnienia po 3, 7 i 14 dniach. Ta lista pokazuje TAKŻE okresy minione: sprawa bez dokumentu nie znika, bo data minęła.",
+    "Tage ohne AU": "dni bez zaświadczenia",
     "Urlaubstag(e) fallen in eine Krankmeldung": "dzień/dni urlopu przypadają na zwolnienie chorobowe",
     "Der Nachweis zählt den Tag als Krank — das Urlaubskonto noch nicht.": "Ewidencja liczy ten dzień jako chorobowe — konto urlopowe jeszcze nie.",
     "Krank im genehmigten Urlaub — Urlaubskonto prüfen": "Choroba w trakcie zatwierdzonego urlopu — sprawdź konto urlopowe",
@@ -16401,6 +16437,15 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    "AU-Bescheinigung fehlt noch": "Certificatul medical lipsește încă",
+    "Bitte reiche die Arbeitsunfähigkeitsbescheinigung nach.": "Vă rugăm să transmiteți certificatul medical.",
+    "AU-Bescheinigung seit einer Woche offen": "Certificat medical în așteptare de o săptămână",
+    "Ohne AU bleibt die Krankmeldung unbelegt.": "Fără certificat, concediul medical rămâne nedocumentat.",
+    "AU-Bescheinigung seit zwei Wochen offen": "Certificat medical în așteptare de două săptămâni",
+    "Bitte umgehend nachreichen oder mit der Verwaltung klären.": "Vă rugăm să îl transmiteți imediat sau să clarificați cu administrația.",
+    "KRANKMELDUNG OHNE AU-BESCHEINIGUNG": "CONCEDIU MEDICAL FĂRĂ CERTIFICAT",
+    "Die Krankmeldung gilt — die AU darf nachgereicht werden. Nichts wird blockiert und nichts einbehalten; erinnert wird nach 3, 7 und 14 Tagen. Diese Liste zeigt AUCH vergangene Zeiträume: ein Vorgang ohne Beleg verschwindet nicht, weil das Datum vorbei ist.": "Concediul medical este valabil — certificatul poate fi transmis ulterior. Nimic nu este blocat sau reținut; se reamintește după 3, 7 și 14 zile. Această listă arată ȘI perioadele trecute: un dosar fără document nu dispare pentru că data a trecut.",
+    "Tage ohne AU": "zile fără certificat",
     "Urlaubstag(e) fallen in eine Krankmeldung": "zi(le) de concediu cad într-un concediu medical",
     "Der Nachweis zählt den Tag als Krank — das Urlaubskonto noch nicht.": "Fișa de pontaj contorizează ziua drept concediu medical — contul de concediu încă nu.",
     "Krank im genehmigten Urlaub — Urlaubskonto prüfen": "Concediu medical în timpul concediului aprobat — verificați contul de concediu",

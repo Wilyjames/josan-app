@@ -11,7 +11,7 @@ import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { dateLabel } from "../../../lib/dates.js";
-import { abwesenheitsListe, heuteAbwesend } from "../logic.js";
+import { abwesenheitsListe, heuteAbwesend, krankOhneAU } from "../logic.js";
 import { verwaltungRepository } from "../../verwaltung/repository.js";
 import { queryClient } from "../../../data/queryClient.js";
 
@@ -158,6 +158,39 @@ function EinsatzFreigaben({ darfEntscheiden, akteur }) {
   );
 }
 
+// ============================================================
+//  n°112 — LES KRANKMELDUNGEN SANS AU.
+//
+//  L'app promet au Mitarbeiter « Die AU kannst du auch später nachreichen. »
+//  Personne ne la réclamait, et — pire — l'écran filtre sur « nur aktuelle &
+//  kommende » : un Krank passé SORTAIT DE LA VUE avec son justificatif jamais
+//  fourni. Mesuré : Krank du 03.08 sans AU, invisible le 12.
+//
+//  Cette liste-ci ignore donc le filtre à dessein. Un dossier sans pièce ne
+//  cesse pas d'exister parce que la date est passée — c'est même là qu'il
+//  devient un problème.
+// ============================================================
+function AuFehlt({ antraege }) {
+  const offen = useMemo(() => krankOhneAU(antraege), [antraege]);
+  if (!offen.length) return null;
+  return (
+    <section className="sec">
+      <div className="sec-h"><span className="sec-n">📎</span>
+        <span className="sec-t">{tt("KRANKMELDUNG OHNE AU-BESCHEINIGUNG")} ({offen.length})</span></div>
+      <div className="sec-b">
+        <div className="hint">{tt("Die Krankmeldung gilt — die AU darf nachgereicht werden. Nichts wird blockiert und nichts einbehalten; erinnert wird nach 3, 7 und 14 Tagen. Diese Liste zeigt AUCH vergangene Zeiträume: ein Vorgang ohne Beleg verschwindet nicht, weil das Datum vorbei ist.")}</div>
+        {offen.map((f) => (
+          <div key={f.id} className="kf-item" style={{ marginTop: 6 }}>
+            <b>🤒 {f.name || "—"}</b> · {tagLabel(f.von)} – {tagLabel(f.bis)}
+            {" · "}<b>{f.tage}</b> {tt("Tage ohne AU")}
+            {f.stufe && <span className="wchip" style={{ marginLeft: 6 }}>
+              {tt("erinnert")} · {f.stufe.tage} {tt("Tage")}</span>}
+          </div>))}
+      </div>
+    </section>
+  );
+}
+
 export default function AbwesenheitenView({ antraege, verf, data, drole, akteur }) {
   const [nurAktuelle, setNurAktuelle] = useState(true);
   // Wortlaut n°33 : c'est l'EINSATZLEITUNG qui libère. Admin et GF gardent leur
@@ -192,6 +225,7 @@ export default function AbwesenheitenView({ antraege, verf, data, drole, akteur 
         </div>
       </section>
       <EinsatzFreigaben darfEntscheiden={darfEntscheiden} akteur={akteur} />
+      <AuFehlt antraege={antraege || []} />
       <Familie icon="🏖" titel={tt("URLAUB (GENEHMIGT)")} zeilen={liste.urlaub} mitQuelle nurAktuelle={nurAktuelle} />
       <Familie icon="🤒" titel={tt("KRANK (BESTÄTIGT)")} zeilen={liste.krank} mitQuelle nurAktuelle={nurAktuelle} />
       <Familie icon="⛔" titel={tt("NICHT VERFÜGBAR (SELBST GEMELDET)")} zeilen={liste.nichtVerfuegbar} nurAktuelle={nurAktuelle} />

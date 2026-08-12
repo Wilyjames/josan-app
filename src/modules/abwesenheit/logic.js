@@ -127,3 +127,65 @@ export function urlaubstageImKrank(antraege, krank) {
   }
   return [...tage].sort();
 }
+
+// ============================================================
+//  12.08 · DÉFAUT n°112 — « DIE AU KANNST DU AUCH SPÄTER NACHREICHEN. »
+//
+//  L'app dit cette phrase au Mitarbeiter, mot pour mot, au moment où il
+//  déclare sa maladie. Elle est juste : on ne bloque pas un malade pour un
+//  papier. Mais mesuré en jouant S-018 — un Krank genehmigt le 03.08, sans
+//  AU, sept jours plus tard :
+//
+//      notifications          223 → 223      (aucune)
+//      écran Abwesenheiten    ne l'affiche même plus (« nur aktuelle
+//                             & kommende ») — le Krank passé sort de la vue
+//                             AVEC son justificatif jamais fourni
+//
+//  Et pendant ce temps l'argent part : en Vollzeit le Krank est payé dès
+//  l'approbation (n°64), AU ou pas. **On promet un rattrapage que personne
+//  n'organise, et on paie sans pièce.** Même famille que le n°102 : une
+//  phrase à l'écran tient lieu de mécanisme.
+//
+//  Ce qu'on NE fait PAS : bloquer, ou retenir la paie. Le Wortlaut est
+//  constant là-dessus pour le Tankbeleg (« rappels après délai, PAS de
+//  blocage automatique ; le gestionnaire décide au cas par cas »), et il n'y
+//  a aucune raison d'être plus dur avec un arrêt maladie qu'avec un plein
+//  d'essence. On rappelle, et on rend la liste VISIBLE à qui doit réclamer.
+// ============================================================
+
+/** Les étages du rappel, du poli au dossier à traiter. Ils vivent ici, pas
+ *  dans le composant : une règle de relance est une règle métier — elle doit
+ *  être lisible et testable sans monter d'écran (même choix qu'au Kraftstoff,
+ *  et même raison). */
+export const AU_MAHN_STUFEN = [
+  { tage: 3, prioritaet: "normal", titel: "AU-Bescheinigung fehlt noch",
+    text: "Bitte reiche die Arbeitsunfähigkeitsbescheinigung nach." },
+  { tage: 7, prioritaet: "wichtig", titel: "AU-Bescheinigung seit einer Woche offen",
+    text: "Ohne AU bleibt die Krankmeldung unbelegt." },
+  { tage: 14, prioritaet: "kritisch", titel: "AU-Bescheinigung seit zwei Wochen offen",
+    text: "Bitte umgehend nachreichen oder mit der Verwaltung klären." },
+];
+
+/** Passé deux semaines, ce n'est plus l'oubli du Mitarbeiter : la Verwaltung
+ *  tient le dossier, le Lohn a déjà payé. Les deux l'apprennent. */
+export const AU_ESKALATION_EMPFAENGER = ["verwaltung", "lohn"];
+
+/** Krankmeldungen `genehmigt` SANS justificatif, avec l'ancienneté en jours
+ *  entiers et l'étage de rappel atteint (le plus haut, pas tous — sinon le
+ *  Mitarbeiter reçoit trois messages le quatorzième jour).
+ *
+ *  `null` en `stufe` = trop tôt pour rappeler : la ligne existe quand même,
+ *  parce que la Verwaltung doit VOIR ce qui est en attente avant que ça
+ *  devienne un retard. */
+export function krankOhneAU(antraege, heute = new Date()) {
+  const h = heute instanceof Date ? heute : new Date(heute);
+  return (antraege || [])
+    .filter((a) => a && a.typ === "krank" && a.status === "genehmigt" && !a.fileId && a.von)
+    .map((a) => {
+      const ab = new Date(tag(a.von) + "T00:00:00");
+      const tage = isNaN(ab) ? 0 : Math.max(0, Math.floor((h - ab) / 86400000));
+      const stufe = [...AU_MAHN_STUFEN].reverse().find((s) => tage >= s.tage) || null;
+      return { id: a.id, name: a.name, von: tag(a.von), bis: tag(a.bis || a.von), tage, stufe };
+    })
+    .sort((x, y) => y.tage - x.tage);
+}
