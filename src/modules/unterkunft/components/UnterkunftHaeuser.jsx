@@ -13,7 +13,7 @@ import { unterkunftRepository } from "../repository.js";
 import { unterkunftZuordnen } from "../../../lib/befehle.metier.js";
 import { belegungAm, auslastungAm, kostenJeKopf, zahlungsStand,
   unterkunftStatus, UNTERKUNFT_STATUS, UNTERKUNFT_TYPEN, kapazitaetsBilanz,
-  belegungsAnzeige } from "../logic.js";
+  belegungsAnzeige, monatsKostenAm } from "../logic.js";
 
 const heute = () => new Date().toISOString().slice(0, 10);
 const FORM_LEER = { name: "", typ: "", adresse: "", baustelle: "", entfernungKm: "", plaetze: "",
@@ -22,7 +22,7 @@ const FORM_LEER = { name: "", typ: "", adresse: "", baustelle: "", entfernungKm:
 const STATUS_FARBE = { Aktiv: "green", Voll: "blue", "Nicht verfügbar": "amber", Beendet: "red" };
 
 export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
-  zahlungen = [], mitarbeiter = [], baustellen = [], baustellenAdr = {}, toast,
+  zahlungen = [], vertraege = [], mitarbeiter = [], baustellen = [], baustellenAdr = {}, toast,
   akteur = "Verwaltung", drole = "verwaltung" }) {
   // Wortlaut 47.6 : la distance se CALCULE (géocodage + route) — le champ
   // reste éditable, le calcul est une offre, pas une vérité imposée.
@@ -84,11 +84,12 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
           const belegt = belegungAm(u, heute());
           // AUDIT G05 : meme source de verite que la carte du dessous.
           const quote = auslastungAm(u, heute(), zuordnungen);
-          const stand = zahlungsStand(u, monthKey(new Date()), zahlungen);
+          const stand = zahlungsStand(u, monthKey(new Date()), zahlungen, vertraege);
           const status = unterkunftStatus(u, zuordnungen, heute());
           const bilanz = kapazitaetsBilanz(u, zuordnungen, heute());
           // n°99 : la SEULE source de la façon de dire une occupation.
           const anzeige = belegungsAnzeige(u, zuordnungen, heute(), belegt.length);
+          const miete = monatsKostenAm(u, vertraege, heute());
           return (
             <div key={u.id} className="uk-karte">
               <div className="uk-kopf">
@@ -105,8 +106,12 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                 {quote != null && <span className={"wchip " + (quote >= 0.5 ? "green" : "amber")}>
                   {anzeige.belegt}/{u.plaetze} {tt("belegt")}
                   {anzeige.zeigeGeplant && <> · {anzeige.geplant} {tt("geplant")}</>}</span>}
-                {u.kostenMonat > 0 && <span className="wchip blue">
-                  {euro(u.kostenMonat)}/{tt("Monat")} · {euro(kostenJeKopf(u, heute(), zuordnungen))} {tt("je Kopf")}</span>}
+                {/* n°100 : la pastille lisait `u.kostenMonat` — un champ que
+                    plus aucun écran ne peut renseigner après la création. Une
+                    maison à 3 000 €/Monat par contrat n'affichait donc AUCUN
+                    montant ici, pendant que le KPI en annonçait 3 000. */}
+                {miete > 0 && <span className="wchip blue">
+                  {euro(miete)}/{tt("Monat")} · {euro(kostenJeKopf(u, heute(), zuordnungen, vertraege))} {tt("je Kopf")}</span>}
                 {stand.summeOffen > 0 && <span className="wchip red">
                   {euro(stand.summeOffen)} {tt("Miete offen")}</span>}
               </div>

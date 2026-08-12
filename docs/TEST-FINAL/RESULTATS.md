@@ -8280,3 +8280,69 @@ des gens de l'écran. **5941/5941**, lint 0.
 > bundle annoncé restait `DGQ4nDdb` après déploiement. Mesurer là aurait donné
 > un faux « pas corrigé ». **Le numéro de bundle se vérifie avant chaque
 > mesure d'après-correction** — sans quoi on mesure hier.
+
+---
+
+# 12.08 · DÉFAUT n°100 — LE PANNEAU QUI ARGUMENTE EN EUROS DISAIT ZÉRO
+
+Pour jouer S-042 il fallait un loyer : sans lui, « coût dès la date de début »
+n'a pas d'objet. Et là, **une découverte avant même la mesure** : la carte
+d'une Unterkunft existante n'offre que *statut · km · einquartieren · Zahlung ·
+Löschen*. **`kostenMonat` n'est renseignable qu'à la création.** Le loyer se
+saisit donc par un **Vertrag**.
+
+## La prédiction, écrite avant
+
+> Un Vertrag ACTIF de 3 000 €/Monat doit faire apparaître 3 000 € dans le KPI
+> `MIETE GESAMT / MONAT`. **Si le KPI reste à 0,00 €**, c'est qu'il lit
+> `u.kostenMonat` — et tout le calcul de coût de F05 porterait sur zéro.
+
+**Prédiction juste** : le KPI est passé à `3000,00 €`, le Leerstand s'est
+réveillé à `2 491,94 €`. Le KPI, lui, consulte bien les contrats
+(`sollKostenMonat`).
+
+## Mais le même écran se contredisait dix lignes plus bas
+
+| Panneau, même écran, même instant | Affiché |
+|---|---|
+| `MIETE GESAMT / MONAT` | **3 000,00 €** |
+| `LEERSTAND (BEZAHLT, UNBEWOHNT)` | **2 491,94 €** |
+| **`KOSTET FÜR NICHTS`** | *« 3/12 geplant — **0,00 €** je Kopf »* |
+
+**Une alerte qui chiffre à 0 € ne se lit pas comme une alerte : elle se lit
+comme « ça ne coûte rien ».** C'est l'inverse de ce qu'elle veut dire, et
+c'est le seul panneau dont l'argument EST l'argent.
+
+## Cinq lecteurs vivaient sur un champ mort
+
+`kostenJeKopf` · `verschwendung` · `zahlungsStand` · `unterkunftImpakt` —
+tous lisaient `u.kostenMonat` en direct. Seul `sollKostenMonat` connaissait les
+contrats. Ils passent désormais tous par **`monatsKostenAm`**. Le repli legacy
+reste — aucune base ancienne ne perd son loyer — mais il n'est plus la porte
+d'entrée de personne.
+
+## Ce que j'ai refusé de « corriger »
+
+Mon banc affirmait d'abord qu'une maison sous contrat doit afficher une dette.
+**Il avait tort, et je l'ai laissé me le dire.** L'app exige un ACTE — le
+bouton *« Zahlungsplan bis heute »* — avant de réclamer un loyer. Fabriquer
+une dette que personne n'a planifiée aurait été l'**erreur miroir** du n°100 :
+afficher un chiffre que personne n'a décidé. Le banc garde donc les deux faces
+(⑤ et ⑤bis).
+
+## Mesuré à l'écran — bundle `index-CEfuPc8f.js`
+
+| | avant | après |
+|---|---|---|
+| Kostet für nichts | `3/12 geplant — **0,00 €** je Kopf` | `3/12 geplant — **1000,00 €** je Kopf` |
+| carte Unterkünfte | *aucune pastille de loyer* | `3000,00 €/MONAT · 1000,00 € JE KOPF` |
+
+10 mesures (`n100-der-vertrag-macht-den-preis.test.js`) : Nebenkosten comprises,
+contrat `Beendet` qui ne facture plus, contrat hors période, et le repli legacy
+qui survit. **5952/5952**, lint 0.
+
+## Le compte des quatre derniers défauts
+
+n°97, n°99, n°100 sont **le même défaut à trois adresses** : plusieurs lecteurs
+d'un fait unique, dont un seul reçoit la correction. Le n°98 est d'une autre
+nature — il ne mentait pas, il **ne parlait à personne**.

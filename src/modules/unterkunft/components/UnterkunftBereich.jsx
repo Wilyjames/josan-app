@@ -73,7 +73,7 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
         <UnterkunftUebersicht unterkuenfte={unterkuenfte} zuordnungen={zuordnungen}
           vertraege={vertraege} zahlungen={zahlungen} regeln={regeln} baustellen={baustellen} />}
       {seg === "haeuser" &&
-        <UnterkunftHaeuser unterkuenfte={unterkuenfte} zuordnungen={zuordnungen}
+        <UnterkunftHaeuser unterkuenfte={unterkuenfte} zuordnungen={zuordnungen} vertraege={vertraege}
           zahlungen={zahlungen}
           mitarbeiter={mitarbeiter} baustellen={baustellen} baustellenAdr={baustellenAdr}
           toast={toast} akteur={akteur} drole={drole} />}

@@ -90,11 +90,38 @@ export function maUnterkunftAm(unterkuenfte, maIdOderName, datum) {
   return null;
 }
 
+// ============================================================
+//  12.08 · DÉFAUT n°100 — LE PANNEAU QUI ARGUMENTE EN EUROS DISAIT ZÉRO.
+//
+//  Mesuré à l'écran : un contrat ACTIF de 3 000 €/Monat sur FINALTEST-UK-01.
+//  Le KPI le voyait (`MIETE GESAMT / MONAT : 3000,00 €`, Leerstand 2 491,94 €)
+//  parce qu'il passe par `sollKostenMonat`, qui consulte les contrats. Dix
+//  lignes plus bas, sur le MÊME écran :
+//
+//      KOSTET FÜR NICHTS → « FINALTEST-UK-01: 3/12 geplant — 0,00 € je Kopf »
+//
+//  `kostenJeKopf` et `verschwendung` lisaient `u.kostenMonat` en direct — un
+//  champ que PLUS AUCUN écran ne peut renseigner une fois la maison créée (la
+//  carte n'offre que statut, km, einquartieren, Zahlung, Löschen). Le loyer se
+//  saisit donc par un Vertrag, et le panneau dont l'argument EST l'argent
+//  annonçait zéro.
+//
+//  Une alerte qui chiffre à 0 € ne se lit pas comme une alerte : elle se lit
+//  comme « ça ne coûte rien ». C'est l'inverse de ce qu'elle veut dire.
+//
+//  Le loyer d'une maison à une date a donc UN SEUL point de lecture.
+// ============================================================
+export function monatsKostenAm(u, vertraege = null, datum = new Date()) {
+  const v = vertragAktivAm(vertraege || [], u && u.id, datum);
+  if (v) return R2((+v.betrag || 0) + (+v.nebenkosten || 0));
+  return R2(+(u && u.kostenMonat) || 0);   // repli legacy — compat sans perte
+}
+
 /** Coût par occupant et par mois — l'argument massue du repérage. */
-export function kostenJeKopf(u, datum, zuordnungen = null) {
+export function kostenJeKopf(u, datum, zuordnungen = null, vertraege = null) {
   const n = koepfeAm(u, datum, zuordnungen);
-  const k = +(u && u.kostenMonat) || 0;
-  return n ? Math.round((k / n) * 100) / 100 : k;
+  const k = monatsKostenAm(u, vertraege, datum);
+  return n ? R2(k / n) : k;
 }
 
 // ============================================================
@@ -106,12 +133,13 @@ export function kostenJeKopf(u, datum, zuordnungen = null) {
 export const VERTRAG_WARNUNG_TAGE = 60;
 
 export function verschwendung(unterkuenfte, { datum = new Date(), baustellenAktiv = null,
-  warnTage = VERTRAG_WARNUNG_TAGE, zuordnungen = null } = {}) {
+  warnTage = VERTRAG_WARNUNG_TAGE, zuordnungen = null, vertraege = null } = {}) {
   const heute = tag(datum);
   const aktiv = baustellenAktiv ? new Set([...baustellenAktiv].map((x) => clean(x).toLowerCase())) : null;
   const funde = [];
   for (const u of unterkuenfte || []) {
-    const kosten = +u.kostenMonat || 0;
+    // n°100 : le contrat actif fait foi ; `kostenMonat` n'est plus qu'un repli.
+    const kosten = monatsKostenAm(u, vertraege, heute);
     // AUDIT G05 : les têtes viennent de koepfeAm — Zuordnungen d'abord.
     const belegt = koepfeAm(u, heute, zuordnungen);
     const quote = auslastungAm(u, heute, zuordnungen);
@@ -122,13 +150,13 @@ export function verschwendung(unterkuenfte, { datum = new Date(), baustellenAkti
     // ② SOUS-OCCUPÉE : moins de la moitié des places.
     else if (quote != null && quote < 0.5 && belegt > 0)
       funde.push({ typ: "unterbelegt", unterkunftId: u.id, name: u.name,
-        belegt, plaetze: +u.plaetze, kostenJeKopf: kostenJeKopf(u, heute, zuordnungen),
+        belegt, plaetze: +u.plaetze, kostenJeKopf: kostenJeKopf(u, heute, zuordnungen, vertraege),
         // n°97 : `belegt` vient de `koepfeAm` = max(geplant, tatsächlich).
         // Écrire « 3/12 belegt » quand les 3 sont seulement RÉSERVÉES faisait
         // croire à trois personnes sur place — pendant que le panneau voisin
         // annonçait « niemand untergebracht ». On dit ce qu'on compte.
         text: `${u.name}: ${belegt}/${u.plaetze} ${belegtIstGeplant(u, heute, zuordnungen) ? "geplant" : "belegt"}`
-          + ` — ${euro(kostenJeKopf(u, heute, zuordnungen))} je Kopf` });
+          + ` — ${euro(kostenJeKopf(u, heute, zuordnungen, vertraege))} je Kopf` });
     // ③ SANS BAUSTELLE ACTIVE : son chantier n'existe plus au plan.
     if (aktiv && clean(u.baustelle) && !aktiv.has(clean(u.baustelle).toLowerCase()))
       funde.push({ typ: "unnoetig", unterkunftId: u.id, name: u.name, baustelle: u.baustelle,
@@ -234,10 +262,13 @@ export function monateVon(u, bisMonat) {
   return out;
 }
 
-/** L'état des paiements : par mois, l'attendu (kostenMonat) contre le payé.
- *  `status` : bezahlt · teilweise · offen. */
-export function zahlungsStand(u, bisMonat, zahlungen = null) {
-  const soll = +(u && u.kostenMonat) || 0;
+/** L'état des paiements : par mois, l'attendu contre le payé.
+ *  `status` : bezahlt · teilweise · offen.
+ *  n°100 : l'attendu vient du CONTRAT quand il y en a un — l'aide de l'écran
+ *  le promet mot pour mot (« Sein Betrag macht das Soll des Monats »), et
+ *  `kostenMonat` n'est plus renseignable après la création de la maison. */
+export function zahlungsStand(u, bisMonat, zahlungen = null, vertraege = null) {
+  const soll = monatsKostenAm(u, vertraege, bisMonat ? `${bisMonat}-15` : new Date());
   if (!soll) return { zeilen: [], summeOffen: 0 };
   const je = new Map();
   // AUDIT G05 — LES PAIEMENTS ONT DÉMÉNAGÉ, PAS LE COMPTEUR D'IMPAYÉS.
@@ -282,12 +313,12 @@ export function unterkunftFehler(u) {
 //  Loyer total/mois, coût des logements VIDES (Leer-Kosten), coût moyen
 //  par tête logée, et les contrats qui expirent (auslaufend/abgelaufen).
 // ============================================================
-export function unterkunftImpakt(unterkuenfte = [], datumIso, zuordnungen = null) {
+export function unterkunftImpakt(unterkuenfte = [], datumIso, zuordnungen = null, vertraege = null) {
   const heute = datumIso || new Date().toISOString().slice(0, 10);
   let gesamtMiete = 0, leerKosten = 0, koepfe = 0;
   const auslaufend = [], abgelaufen = [];
   for (const u of unterkuenfte || []) {
-    const miete = +u.kostenMonat || 0;
+    const miete = monatsKostenAm(u, vertraege, heute);   // n°100 : le contrat fait foi
     const abg = u.vertragsEnde && String(u.vertragsEnde).slice(0, 10) < heute;
     if (abg) {
       abgelaufen.push({ id: u.id, name: u.name, ende: u.vertragsEnde, miete });
@@ -507,9 +538,9 @@ export function vertragAktivAm(vertraege = [], unterkunftId, datum = new Date())
 /** Le Soll d'un MOIS : le contrat actif fait foi ; sans contrat, le champ
  *  legacy `kostenMonat` reste lu — compat sans perte. */
 export function sollKostenMonat(u, vertraege = [], monat) {
-  const v = vertragAktivAm(vertraege, u && u.id, monat ? `${monat}-15` : new Date());
-  if (v) return R2((+v.betrag || 0) + (+v.nebenkosten || 0));
-  return R2(+(u && u.kostenMonat) || 0);
+  // n°100 : une seule lecture du loyer — celle de `monatsKostenAm`. Ce qui
+  // était recopié ici l'était aussi ailleurs, et c'est ailleurs que ça a raté.
+  return monatsKostenAm(u, vertraege, monat ? `${monat}-15` : new Date());
 }
 
 /** §13, l'exemple du concept : genutzt/Leerstand par la CAPACITÉ.
