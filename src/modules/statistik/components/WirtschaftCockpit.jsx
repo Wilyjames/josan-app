@@ -9,7 +9,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
-import { euro, clean } from "../../../lib/format.js";
+import { euro, clean, prozent } from "../../../lib/format.js";
 import { sGet } from "../../../lib/storage.js";
 import { entscheidungUmsetzen } from "../../../lib/befehle.metier.js";
 import { STATISTIK_ALARM_EMPFAENGER } from "../entscheidungen.js";
@@ -252,7 +252,7 @@ export default function WirtschaftCockpit({ ctx }) {
                     <span className="fns" title={tt("davon offene Forderungen — kein verfügbares Geld")}> +{euro(r.erloesOffen)}</span>}</td>
                   <td className="r tnum">{euro(r.kosten)}</td>
                   <td className="r tnum" style={{ color: r.gewinn < 0 ? STATUS_FARBE.rot : undefined }}>{euro(r.gewinn)}</td>
-                  <td className="r tnum">{r.marge == null ? "—" : r.marge + " %"}</td>
+                  <td className="r tnum">{prozent(r.marge)}</td>
                   <td className="r tnum" title={r.prognose ? tt("geschätzt — Lauf der Kosten + offene Posten") : ""}>
                     {r.prognose ? euro(r.prognose.ergebnis) : "—"}</td>
                   <td><span className="wchip" style={{ background: STATUS_FARBE[r.status.stufe], color: "#fff" }}
@@ -285,8 +285,8 @@ export default function WirtschaftCockpit({ ctx }) {
         <div className="sec-b">
           {!regelForm
             ? <div className="uk-fakten" style={{ marginTop: 6 }}>
-                <span>🟢 {tt("Grün ab Marge")}: <b>{regeln.margeGruen + " %"}</b></span>
-                <span>🟠 {tt("Orange ab Marge")}: <b>{regeln.margeOrange + " %"}</b></span>
+                <span>🟢 {tt("Grün ab Marge")}: <b>{prozent(regeln.margeGruen)}</b></span>
+                <span>🟠 {tt("Orange ab Marge")}: <b>{prozent(regeln.margeOrange)}</b></span>
                 <span>📊 {tt("Qualitäts-Schwelle")}: <b>{regeln.qualitaetMin + " %"}</b></span>
                 <span>🗂 {tt("Verwaltungskosten")}: <b>{regeln.verwaltungMethode === "keine" ? tt("keine")
                   : regeln.verwaltungMethode === "prozent_erloes" ? regeln.verwaltungWert + " % " + tt("vom Erlös")
@@ -588,14 +588,14 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
           </div>
           {sim && <>
             <div className="uk-fakten" style={{ marginTop: 8 }}>
-              <span>{tt("vorher")}: <b>{euro(sim.vorher.ergebnis)}</b> ({sim.vorher.marge == null ? "—" : sim.vorher.marge + " %"})</span>
-              <span>→ {tt("nachher")}: <b>{euro(sim.nachher.ergebnis)}</b> ({sim.nachher.marge == null ? "—" : sim.nachher.marge + " %"})</span>
+              <span>{tt("vorher")}: <b>{euro(sim.vorher.ergebnis)}</b> ({prozent(sim.vorher.marge)})</span>
+              <span>→ {tt("nachher")}: <b>{euro(sim.nachher.ergebnis)}</b> ({prozent(sim.nachher.marge)})</span>
               <span className="wchip" style={{ background: STATUS_FARBE[sim.nachher.status], color: "#fff" }}>{tt(STATUS_WORT[sim.nachher.status])}</span>
             </div>
             {sim.schritte.map((s, i) => (
               <div key={i} className="drow">
                 <span className="wchip slate">{i + 1}</span>
-                <span className="grow">{s.label} → {euro(s.ergebnis)} · {s.marge == null ? "—" : s.marge + " %"} · {tt(STATUS_WORT[s.status])}</span>
+                <span className="grow">{s.label} → {euro(s.ergebnis)} · {prozent(s.marge)} · {tt(STATUS_WORT[s.status])}</span>
               </div>))}
             <div className="uk-fakten" style={{ marginTop: 6 }}>
               <span>🧩 {tt("betroffene Module")}: <b>{[...new Set(massnahmen.map((m) => m.bereich || "sonstiges"))].join(", ")}</b></span>

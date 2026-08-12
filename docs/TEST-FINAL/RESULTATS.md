@@ -7391,3 +7391,57 @@ et le même en-tête corrigé sur le Verlauf du détail. Banc : 9 mesures
 (`n89-ist-korrigiert-budget.test.js`), dont « une correction VIDE n'est pas une
 correction » et « la barre reste dans son cadre pendant que le chiffre dit la
 vérité ». **5806/5806**, lint 0.
+
+---
+
+# LA SIMULATION — **PASS** · ET LE DÉFAUT n°90
+
+## La simulation calcule juste, et n'écrit rien
+
+Jouée à l'écran sur FINALTEST-BAU-002 (Erlös 4 000 €, Kosten 3 828,70 €).
+Maßnahme « Ein Fahrzeug weniger », **Ersparnis 1 000 €** :
+
+> vorher: **171,30 €** (4,3 %) → nachher: **1 171,30 €** (29,3 %) · **Grün**
+
+Le signe est pris dans le bon sens (`kostenDelta: −Math.abs(betrag)`), le
+statut suit la nouvelle marge, l'étape est listée. Et le panneau tient sa
+promesse — *« SIMULATION — ändert NIE die echten Daten … gespeichert wird
+nichts »* : le formulaire est un état local, rien ne part au KV, aucune
+notification n'est émise. **Vérifié dans le code avant de le jouer**, parce que
+créer une Entscheidung, elle, aurait informé de vraies personnes.
+
+### DÉFAUT n°90 — les pourcentages échappaient au format allemand
+
+Sur le même écran, à la même seconde :
+
+| | |
+|---|---|
+| Kosten | **3.828,70 €** ← virgule |
+| Marge | **4.28 %** ← point |
+
+`euro()` remplace le point par une virgule depuis toujours. Les marges, elles,
+sortaient en `x + " %"` — le **nombre brut de JavaScript**. Une quinzaine
+d'endroits, sur tous les écrans chiffrés du cockpit.
+
+Et la **même** marge se lisait **4,3 %** au tableau de rentabilité et
+**4,28 %** dans la simulation : deux arrondis en amont (`Math.round(x*1000)/10`
+d'un côté, `R2` de l'autre) pour un seul fait. Deux chiffres pour la même
+chose, encore — cette fois à la virgule près.
+
+**Corrigé** : `prozent()` vit à côté de `euro()` dans `lib/format.js`. Virgule,
+une décimale, et pas de « ,0 » — aucun lecteur allemand n'écrit « 12,0 % ».
+
+**Mesuré après correction, build `BOJzDiG_`, en production :**
+
+    BAU-004 -770,8 %   BAU-006 -609,3 %   BAU-001 -285,4 %   BAU-002 4,3 %
+    Summe   -205,2 %   ·   Grün ab Marge: 12 %   Orange ab Marge: 5 %
+    Simulation → vorher 171,30 € (4,3 %) → nachher 1 171,30 € (29,3 %)
+
+**Le tableau et la simulation disent enfin le même 4,3 %.** Banc : 8 mesures
+(`n90-prozent-format.test.js`), dont « les deux écrans cessent de se
+contredire » et « zéro est un chiffre, pas une absence ». **5814/5814**,
+lint 0.
+
+> Reste hors périmètre de cette passe : `App.jsx:5219` compose une phrase de
+> rapport avec le même `${marge} %` brut. Signalé, non corrigé — il n'appartient
+> pas à ce cockpit.

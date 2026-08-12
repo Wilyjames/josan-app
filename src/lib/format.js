@@ -9,6 +9,29 @@ export function tsLabel(ts){try{const d=new Date(ts);const t=new Date();
 export const clean=(x)=>String(x??"").replace(/\s+/g," ").trim();
 export const isX=(x)=>["x","X","1","ja","JA","Ja","✓"].includes(clean(x));
 export const euro=(n)=>`${Number(n||0).toFixed(2).replace(".",",")} €`;
+// ============================================================
+//  12.08 · DÉFAUT n°90 — LES POURCENTAGES ÉCHAPPAIENT AU FORMAT ALLEMAND
+//  QUE TOUS LES MONTANTS RESPECTENT.
+//
+//  Mesuré sur le même écran, à la même seconde :
+//
+//      Kosten 3.828,70 €          ← virgule, comme il se doit
+//      Marge  4.28 %              ← point
+//
+//  `euro()` remplace le point par une virgule depuis toujours ; les marges,
+//  elles, sortaient en `x + " %"` — le nombre brut de JavaScript. Une quinzaine
+//  d'endroits, tous les écrans chiffrés.
+//
+//  Et la même marge se lisait **4,3 %** au tableau et **4,28 %** dans la
+//  simulation : deux arrondis en amont (`Math.round(x*1000)/10` et `R2`) pour
+//  un seul fait. L'affichage tranche à une décimale — et supprime le « ,0 »
+//  qu'aucun lecteur allemand n'écrit.
+// ============================================================
+export const prozent=(n)=>{
+  if(n==null||isNaN(+n))return "—";
+  const r=Math.round(Number(n)*10)/10;
+  return `${(Number.isInteger(r)?String(r):r.toFixed(1).replace(".",","))} %`;
+};
 export const parseHM=(s)=>{const m=/^(\d{1,2})[:.](\d{2})/.exec(clean(s));return m?(+m[1])*60+(+m[2]):null;};
 export function splitUhrzeit(u){const m=/^(\d{1,2}[:.]\d{2})\s*[-–]\s*(\d{1,2}[:.]\d{2})/.exec(clean(u));return m?[m[1].replace(".",":"),m[2].replace(".",":")]:[null,null];}
 export const fmtH=(min)=>`${Math.floor((min||0)/60)}:${String((min||0)%60).padStart(2,"0")}`;

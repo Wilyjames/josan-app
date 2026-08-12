@@ -16,7 +16,7 @@ import { frage } from "../../../lib/frage.js";
 import { buildGeld } from "../../../lib/geld.js";
 // n°108 : les Nachträge GENEHMIGT remontent chez le Statistiker — le pont.
 import { projekteRepository, PROJEKTE_QK } from "../../projekte/repository.js";
-import { clean, euro } from "../../../lib/format.js";
+import { clean, euro, prozent } from "../../../lib/format.js";
 import { kostenZuordnen } from "../../../lib/befehle.metier.js";
 import { isoDay, dateLabel } from "../../../lib/dates.js";
 import { allEinsaetze } from "../../../lib/woche.js";
@@ -406,7 +406,7 @@ function RentabilitaetTab({ ctx, goto }) {
     { label: tt("Erlös"), wert: exEuro(summeRow.erloes) },
     { label: tt("Kosten"), wert: exEuro(summeRow.kosten) },
     { label: tt("Gewinn"), wert: exEuro(summeRow.gewinn), farbe: summeRow.gewinn < 0 ? FARBEN.red : FARBEN.green,
-      sub: summeRow.marge == null ? "" : `${tt("Marge")} ${summeRow.marge} %` },
+      sub: summeRow.marge == null ? "" : `${tt("Marge")} ${prozent(summeRow.marge)}` },
     { label: tt("Baustellen im Minus"), wert: String(summeRow.defizitaer || 0),
       farbe: summeRow.defizitaer ? FARBEN.red : FARBEN.green },
   ];
@@ -436,11 +436,11 @@ function RentabilitaetTab({ ctx, goto }) {
             zeilen: res.zeilen.map((r) => [r.baustelle, r.kunde || "—", exEuro(r.erloes),
               exEuro(r.lohn), exEuro(r.kraftstoff), exEuro(r.material), exEuro(r.sonstige), exEuro(r.pauschalUmlage),
               exEuro(r.kosten), `${r.gewinn >= 0 ? "▲ " : "▼ "}${exEuro(r.gewinn)}`,
-              r.marge == null ? "—" : `${r.marge} %`]),
+              prozent(r.marge)]),
             summe: [tt("Summe"), "", exEuro(summeRow.erloes), exEuro(summeRow.lohn),
               exEuro(summeRow.kraftstoff), exEuro(summeRow.sonstige), exEuro(summeRow.pauschalUmlage),
               exEuro(summeRow.kosten), exEuro(summeRow.gewinn),
-              summeRow.marge == null ? "—" : `${summeRow.marge} %`],
+              prozent(summeRow.marge)],
           }),
           pauschalHinweis ? textBlock(pauschalHinweis, "hinweis") : null,
         ],
@@ -615,7 +615,7 @@ function RentabilitaetTab({ ctx, goto }) {
                       <td className="r tnum">{eur(r.kosten)}</td>
                       <td className={"r tnum " + (r.gewinn < 0 ? "st-rot" : "st-gruen")}>
                         <b>{r.gewinn >= 0 ? "▲ " : "▼ "}{eur(r.gewinn)}</b></td>
-                      <td className="r tnum">{r.marge == null ? "—" : r.marge + " %"}</td>
+                      <td className="r tnum">{prozent(r.marge)}</td>
                       <td className="r">
                         <button className="btn ghost sm" onClick={() => analyse(r)}>
                           {r.defizit ? tt("Analysieren") : tt("Details")}
@@ -639,7 +639,7 @@ function RentabilitaetTab({ ctx, goto }) {
                   <td className="r tnum"><b>{eur(res.summe.kosten)}</b></td>
                   <td className={"r tnum " + (res.summe.gewinn < 0 ? "st-rot" : "st-gruen")}>
                     <b>{eur(res.summe.gewinn)}</b></td>
-                  <td className="r tnum">{res.summe.marge == null ? "—" : res.summe.marge + " %"}</td>
+                  <td className="r tnum">{prozent(res.summe.marge)}</td>
                   <td />
                 </tr></tfoot>
               </table>
@@ -924,7 +924,7 @@ function DefizitTab({ ctx }) {
             <span className="kf-chip rot" style={{ fontSize: "var(--fs-md)" }}>{tt("Gesamt-Fehlbetrag")}: <b>{eur(-totalFehl)}</b></span>
             <span className="kf-chip orange">{tt("defizitär")}: <b>{defizite.length}</b></span>
             <span className="kf-chip gruen">{tt("profitabel")}: <b>{summe.anzahlBaustellen - defizite.length}</b></span>
-            {summe.marge != null && <span className="kf-chip grau">{tt("Ø Marge")}: <b>{summe.marge} %</b></span>}
+            {summe.marge != null && <span className="kf-chip grau">{tt("Ø Marge")}: <b>{prozent(summe.marge)}</b></span>}
           </div>
           {defizite.length > 0 ? <>
             <div className="sec-sub">🔻 {tt("Verlust-Baustellen (größter zuerst) — zum Analysieren klicken")}</div>
@@ -937,7 +937,7 @@ function DefizitTab({ ctx }) {
                       {r.kunde && <span className="kf-chip grau">{r.kunde}</span>}
                       <span className="grow" /><span className="kf-chip rot">{eur(r.gewinn)}</span></div>
                     <div className="kf-item-g">{tt("Größter Kostenposten")}: {tt((top && top.label) || "—")} {eur((top && top.wert) || 0)}
-                      {" · "}{tt("Marge")} {r.marge != null ? r.marge + " %" : "—"}
+                      {" · "}{tt("Marge")} {prozent(r.marge)}
                       {a2.massnahmen[0] ? " · 💡 " + a2.massnahmen[0].text : ""}</div>
                   </button>);
               })}
@@ -992,7 +992,7 @@ function DefizitTab({ ctx }) {
                   ? <>⚠️ {tt("Defizitär")} — {tt("Fehlbetrag")} <b>{eur(an.fehlbetrag)}</b> ({tt("Erlös")} {eur(row.erloes)} − {tt("Kosten")} {eur(row.kosten)})</>
                   : row.erloesFehlt
                     ? <>◻ {tt("Unvollständig")} — {tt("kein Erlös zugeordnet")}, {tt("Kosten")} <b>{eur(row.kosten)}</b>{" — "}{tt("Erst mit einer Rechnung ist dieses Ergebnis lesbar.")}</>
-                    : <>✅ {tt("Profitabel")} — {tt("Gewinn")} <b>{eur(row.gewinn)}</b>{row.marge != null ? ` (${tt("Marge")} ${row.marge} %)` : ""}</>}
+                    : <>✅ {tt("Profitabel")} — {tt("Gewinn")} <b>{eur(row.gewinn)}</b>{row.marge != null ? ` (${tt("Marge")} ${prozent(row.marge)})` : ""}</>}
                 <span className="st-basis">{tt("Vergleich mit")} {an.vergleichsbasis} {an.vergleichKunde ? tt("Baustellen desselben Kunden") : tt("Baustellen")}</span>
               </div>
 
