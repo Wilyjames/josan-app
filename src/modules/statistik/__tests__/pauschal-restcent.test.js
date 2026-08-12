@@ -104,14 +104,40 @@ describe("n°76 · un chantier sans part ne reçoit rien — surtout pas du nég
     expect(parts.A, "la plus grosse part porte le résidu").toBeGreaterThanOrEqual(parts.B);
   });
 
-  it("⑥ quand PERSONNE ne compte, le repli de parts égales s'applique — et c'est voulu", () => {
-    // `pauschalSchluessel` : « repli parts égales si aucune activité mesurée ».
-    // Le coût existe et doit atterrir quelque part ; on ne le fait pas
-    // disparaître sous prétexte que le mois est vide. Ce banc fixe la règle
-    // pour qu'un changement futur soit une DÉCISION, pas un effet de bord.
+  // ============================================================
+  //  ⑥ — LA DÉCISION QUE CE BANC RÉCLAMAIT, PRISE LE 12.08 (DÉFAUT n°86).
+  //
+  //  Ce banc fixait l'inverse : « le coût existe et doit atterrir quelque
+  //  part ; on ne le fait pas disparaître sous prétexte que le mois est vide.
+  //  Ce banc fixe la règle pour qu'un changement futur soit une DÉCISION, pas
+  //  un effet de bord. » La décision est venue de la mesure.
+  //
+  //  Vue Tag du 12.08.26, en production : aucun Einsatz ce jour-là, une seule
+  //  ligne au tableau — FINALTEST-BAU-007, dont l'unique Schicht est
+  //  stornierte. Elle portait **3 570,24 €** de frais généraux, seule, et
+  //  l'écran voisin la déclarait déficitaire de ce montant.
+  //
+  //  Les deux préoccupations sont vraies et ne s'opposent pas : le montant ne
+  //  disparaît pas — il est annoncé NON RÉPARTI, sur le bandeau, en toutes
+  //  lettres. Il cesse seulement d'être imputé à un chantier qui n'a pas
+  //  travaillé. C'est la règle déjà écrite deux fois dans le moteur : « un
+  //  chantier à part nulle reste à zéro, toujours » (n°76).
+  // ============================================================
+  it("⑥ un chantier qui ne porte RIEN ne reçoit rien — et le pool se dit non réparti", () => {
     const r = lauf([storniert("Z", "2026-08-08", "e6")], [pauschal(500, "k1")]);
     const z = r.zeilen.find((x) => x.baustelle === "Z");
-    expect(z.pauschalUmlage).toBe(500);
-    expect(z.pauschalUmlage, "et jamais négatif").not.toBeLessThan(0);
+    expect(z.pauschalUmlage, "sa seule Schicht est stornierte").toBe(0);
+    expect(r.pauschal.gesamt, "le montant ne disparaît pas…").toBe(500);
+    expect(r.pauschal.verteilt, "…il n'est simplement imputé à personne").toBe(0);
+  });
+
+  it("⑦ dès qu'UNE ligne porte une Schicht, elle prend la part — pas les spectateurs", () => {
+    const r = lauf(
+      [einsatz("A", "2026-08-05", "e1"), storniert("Z", "2026-08-08", "e6")],
+      [pauschal(500, "k1")]);
+    const parts = Object.fromEntries(r.zeilen.map((x) => [x.baustelle, x.pauschalUmlage]));
+    expect(parts.A).toBe(500);
+    expect(parts.Z, "présent au tableau, mais il ne porte rien").toBe(0);
+    expect(r.pauschal.verteilt).toBe(500);
   });
 });

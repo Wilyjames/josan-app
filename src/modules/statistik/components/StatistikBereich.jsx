@@ -575,6 +575,14 @@ function RentabilitaetTab({ ctx, goto }) {
                 {" — "}<b>{eur(res.pauschal.nichtUmgelegt)}</b>{" "}
                 {tt("nicht umgelegt (Gemeinkosten, bewusst keiner Baustelle)")}
               </>}
+              {/* n°86 : quand AUCUNE Baustelle ne porte d'activité, le pool ne
+                  tombe plus sur le seul chantier présent. Ce qui n'a pas trouvé
+                  preneur doit alors se LIRE — sinon on remplacerait un chiffre
+                  faux par un silence, ce qui n'est pas mieux. */}
+              {Math.round((res.pauschal.gesamt - res.pauschal.verteilt) * 100) > 0 && <>
+                {" — "}<b>{eur(res.pauschal.gesamt - res.pauschal.verteilt)}</b>{" "}
+                {tt("nicht verteilt: keine Baustelle mit zählender Leistung in diesem Zeitraum")}
+              </>}
             </div>
           )}
 
@@ -947,8 +955,12 @@ function DefizitTab({ ctx }) {
           <span className="grow" />
           <div style={{ padding: "0 12px" }}>
             <select className="inp" value={sel} onChange={(e) => setSel(e.target.value)}>
+              {/* n°87 : le même verdict à deux branches vivait ici. Le
+                  sélecteur affichait « ▲ FINALTEST-BAU-003 (-3348,26 €) » —
+                  une flèche montante devant une perte. Trois états, trois
+                  signes. */}
               {zeilen.map((r) => <option key={r.baustelle} value={r.baustelle}>
-                {(r.defizit ? "▼ " : "▲ ") + r.baustelle} ({eur(r.gewinn)})
+                {(r.defizit ? "▼ " : r.erloesFehlt ? "◻ " : "▲ ") + r.baustelle} ({eur(r.gewinn)})
               </option>)}
             </select>
           </div>
@@ -958,10 +970,32 @@ function DefizitTab({ ctx }) {
 
           {row && an && (
             <>
-              <div className={"st-verdict " + (row.defizit ? "neg" : "pos")}>
+              {/* ============================================================
+                  12.08 · DÉFAUT n°87 — « ✅ PROFITABEL » SUR UNE PERTE.
+
+                  Mesuré en production, vue Tag du 12.08.26, FINALTEST-BAU-007 :
+
+                      ✅ Profitabel — Gewinn -3570,24 €
+
+                  Le verdict n'avait que DEUX branches : `defizit`, sinon
+                  « profitable ». Or le moteur en porte TROIS depuis le n°46 —
+                  un chantier sans aucune recette n'est pas déficitaire, il est
+                  INCOMPLET (`erloesFehlt`). Ce troisième état n'existait pas
+                  ici : il retombait dans le `else`, en vert, avec une perte
+                  écrite juste à côté.
+
+                  Le tableau Rentabilität, lui, affichait « Unvollständig » pour
+                  cette même ligne à la même seconde. Deux écrans du même
+                  module, deux verdicts sur le même fait — la famille du n°50.
+
+                  Un chiffre négatif ne portera plus jamais de coche verte.
+                 ============================================================ */}
+              <div className={"st-verdict " + (row.defizit ? "neg" : row.erloesFehlt ? "warn" : "pos")}>
                 {row.defizit
                   ? <>⚠️ {tt("Defizitär")} — {tt("Fehlbetrag")} <b>{eur(an.fehlbetrag)}</b> ({tt("Erlös")} {eur(row.erloes)} − {tt("Kosten")} {eur(row.kosten)})</>
-                  : <>✅ {tt("Profitabel")} — {tt("Gewinn")} <b>{eur(row.gewinn)}</b>{row.marge != null ? ` (${tt("Marge")} ${row.marge} %)` : ""}</>}
+                  : row.erloesFehlt
+                    ? <>◻ {tt("Unvollständig")} — {tt("kein Erlös zugeordnet")}, {tt("Kosten")} <b>{eur(row.kosten)}</b>{" — "}{tt("Erst mit einer Rechnung ist dieses Ergebnis lesbar.")}</>
+                    : <>✅ {tt("Profitabel")} — {tt("Gewinn")} <b>{eur(row.gewinn)}</b>{row.marge != null ? ` (${tt("Marge")} ${row.marge} %)` : ""}</>}
                 <span className="st-basis">{tt("Vergleich mit")} {an.vergleichsbasis} {an.vergleichKunde ? tt("Baustellen desselben Kunden") : tt("Baustellen")}</span>
               </div>
 

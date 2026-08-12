@@ -564,13 +564,54 @@ export function kostenPositionLabel(kp) {
 /** Verteilungsschlüssel pro_kopf_tag : la part de chaque Baustelle dans
  *  le pauschal = ses Einsatz-Tage / total des Einsatz-Tage (repli :
  *  parts égales si aucune activité mesurée). */
+// ============================================================
+//  12.08 · DÉFAUT n°86 — LE REPLI « PARTS ÉGALES » DÉVERSAIT TOUT
+//  SUR UN CHANTIER QUI NE PORTAIT RIEN.
+//
+//  Mesuré en production, vue **Tag du 12.08.26**. Aucun Einsatz ce jour-là ;
+//  une seule ligne au tableau — FINALTEST-BAU-007, dont l'unique Schicht est
+//  **stornierte**. Elle encaissait **3 570,24 €** de frais généraux, seule.
+//
+//      gesamtTage = 0  →  repli 1/n  →  n = 1  →  100 %
+//
+//  Le repli était une décision consciente (« le coût existe et doit atterrir
+//  quelque part »), et son banc le disait. Mais il contredisait deux règles
+//  déjà écrites dix lignes plus bas :
+//    · n°76 — « un chantier à part nulle reste à zéro, toujours » ;
+//    · le résidu — « personne ne porte de part : le pool ne se répartit sur
+//      personne ; `pauschal.gesamt` continue de dire ce qui n'a pas trouvé
+//      preneur ».
+//
+//  Les deux préoccupations sont vraies et NE S'OPPOSENT PAS : un montant peut
+//  rester visible sans être imputé à un innocent. Ne pas le faire disparaître
+//  n'oblige pas à le mettre sur le dos du seul chantier présent — surtout
+//  celui qui n'a pas travaillé.
+//
+//  La règle vaut pour les trois clés qui suivent une activité (jours, chiffre
+//  d'affaires, Schichten) : **le repli parts-égales ne se partage qu'entre les
+//  lignes qui portent quelque chose.** `gleichverteilung`, lui, garde son sens
+//  littéral — « également sur TOUTES les Baustellen » est ce que l'utilisateur
+//  a explicitement demandé pour ce coût-là.
+// ============================================================
+
+/** Une ligne PORTE-t-elle la charge ? Un chantier sans jour ni Schicht qui
+ *  compte est un spectateur : il ne reçoit aucune part, jamais. */
+export const traegtLast = (r) => !!r && ((+r.tage || 0) > 0 || (+r.anzahl || 0) > 0);
+
+/** Verteilungsschlüssel pro_kopf_tag : la part de chaque Baustelle dans
+ *  le pauschal = ses Einsatz-Tage / total des Einsatz-Tage (repli : parts
+ *  égales entre les seules lignes qui portent une activité). */
 export function pauschalSchluessel(rows) {
   const gesamtTage = rows.reduce((s, r) => s + (r.tage || 0), 0);
-  const n = rows.length;
+  const traeger = rows.filter(traegtLast).length;
   return (r) => {
-    if (!n) return 0;
+    if (!rows.length) return 0;
     if (gesamtTage > 0) return (r.tage || 0) / gesamtTage;
-    return 1 / n;
+    // Aucun jour mesuré : on partage entre ceux qui portent quand même une
+    // Schicht. Si personne ne porte rien, rien ne se répartit — le montant
+    // reste annoncé non réparti plutôt qu'imputé à tort.
+    if (!traeger) return 0;
+    return traegtLast(r) ? 1 / traeger : 0;
   };
 }
 
@@ -646,15 +687,19 @@ export function rentabilitaetJeBaustelle({
   //  PORTE la charge — on le donne à la plus grosse part, jamais à un
   //  spectateur. Un chantier à part nulle reste à zéro, toujours.
   // ============================================================
+  // n°86 : les replis parts-égales ne se partagent qu'entre les lignes qui
+  // PORTENT une activité. Un chantier sans jour ni Schicht qui compte reste à
+  // zéro sur les trois clés d'activité.
+  const traeger = rows.filter(traegtLast).length;
   let verteiltCt = 0;
   rows.forEach((r) => {
     const tagePart = Math.round(tagePoolCt * schluesselTage(r));
     const umsatzPart = gesamtErloesCt > 0
       ? Math.round(umsatzPoolCt * ((r.erloesCt || 0) / gesamtErloesCt))
-      : (rows.length ? Math.round(umsatzPoolCt / rows.length) : 0);
+      : (traeger && traegtLast(r) ? Math.round(umsatzPoolCt / traeger) : 0);
     const schichtenPart = gesamtSchichten > 0
       ? Math.round(schichtenPoolCt * ((r.anzahl || 0) / gesamtSchichten))
-      : (rows.length ? Math.round(schichtenPoolCt / rows.length) : 0);
+      : (traeger && traegtLast(r) ? Math.round(schichtenPoolCt / traeger) : 0);
     const gleichPart = rows.length ? Math.round(gleichPoolCt / rows.length) : 0;
     r.pauschalCt = tagePart + umsatzPart + schichtenPart + gleichPart;
     verteiltCt += r.pauschalCt;
@@ -749,7 +794,10 @@ export function rentabilitaetJeBaustelle({
       nichtUmgelegt: eur2(nichtUmgelegtCt),
       nichtZugeordnet: eur2(offenCt),
       items: pauschalItems,
-      anzahlBaustellen: zeilen.length,
+      // n°86 : « auf N Baustellen verteilt » compte celles qui reçoivent
+      // VRAIMENT une part. Écrire « auf 1 verteilt » puis « nicht verteilt »
+      // dans la même phrase, c'était se contredire en dix mots.
+      anzahlBaustellen: zeilen.filter((z) => (z.pauschalUmlage || 0) > 0).length,
     },
     periode, ankerKey: periodenKey(ankerIso, periode),
     // n°85 : la base des taux (€/Einsatztag, €/Einsatz) sort du moteur, pour

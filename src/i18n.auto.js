@@ -1,6 +1,9 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "kein Erlös zugeordnet": "aucune recette rattachée",
+    "Erst mit einer Rechnung ist dieses Ergebnis lesbar.": "Ce résultat ne se lit qu'une fois la facture enregistrée.",
+    "nicht verteilt: keine Baustelle mit zählender Leistung in diesem Zeitraum": "non réparti : aucun chantier avec prestation comptante sur cette période",
     "Baustelle fehlt": "chantier manquant",
     "bezahlte Rechnung(en) betreffen Zeiträume, für die keine Woche geladen ist — sie werden hier nicht gewertet und nicht als Fehler gezählt.": "facture(s) payée(s) portent sur des périodes dont aucune semaine n'est chargée — elles ne comptent pas ici et ne sont pas comptées comme une faute.",
     "BEZAHLT, ABER KEINER BAUSTELLE ZUGEORDNET": "PAYÉE, MAIS RATTACHÉE À AUCUN CHANTIER",
@@ -4071,6 +4074,9 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "kein Erlös zugeordnet": "no revenue assigned",
+    "Erst mit einer Rechnung ist dieses Ergebnis lesbar.": "This result is only readable once an invoice is recorded.",
+    "nicht verteilt: keine Baustelle mit zählender Leistung in diesem Zeitraum": "not distributed: no site with counting work in this period",
     "Baustelle fehlt": "site missing",
     "bezahlte Rechnung(en) betreffen Zeiträume, für die keine Woche geladen ist — sie werden hier nicht gewertet und nicht als Fehler gezählt.": "paid invoice(s) cover periods for which no week is loaded — they do not count here and are not counted as an error.",
     "BEZAHLT, ABER KEINER BAUSTELLE ZUGEORDNET": "PAID, BUT ASSIGNED TO NO SITE",
@@ -8141,6 +8147,9 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    "kein Erlös zugeordnet": "gelir atanmamış",
+    "Erst mit einer Rechnung ist dieses Ergebnis lesbar.": "Bu sonuç ancak bir fatura kaydedildiğinde okunabilir.",
+    "nicht verteilt: keine Baustelle mit zählender Leistung in diesem Zeitraum": "dağıtılmadı: bu dönemde sayılan işi olan şantiye yok",
     "Baustelle fehlt": "şantiye eksik",
     "bezahlte Rechnung(en) betreffen Zeiträume, für die keine Woche geladen ist — sie werden hier nicht gewertet und nicht als Fehler gezählt.": "ödenmiş fatura(lar), hiçbir haftanın yüklü olmadığı dönemleri kapsıyor — burada sayılmaz ve hata olarak sayılmaz.",
     "BEZAHLT, ABER KEINER BAUSTELLE ZUGEORDNET": "ÖDENDİ, AMA HİÇBİR ŞANTİYEYE ATANMADI",
@@ -12211,6 +12220,9 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    "kein Erlös zugeordnet": "brak przypisanego przychodu",
+    "Erst mit einer Rechnung ist dieses Ergebnis lesbar.": "Ten wynik da się odczytać dopiero po zapisaniu faktury.",
+    "nicht verteilt: keine Baustelle mit zählender Leistung in diesem Zeitraum": "nierozdzielone: brak budowy z liczącą się pracą w tym okresie",
     "Baustelle fehlt": "brak budowy",
     "bezahlte Rechnung(en) betreffen Zeiträume, für die keine Woche geladen ist — sie werden hier nicht gewertet und nicht als Fehler gezählt.": "opłacone faktury dotyczą okresów, dla których nie wczytano żadnego tygodnia — nie liczą się tutaj i nie są liczone jako błąd.",
     "BEZAHLT, ABER KEINER BAUSTELLE ZUGEORDNET": "OPŁACONA, ALE BEZ PRZYPISANIA DO BUDOWY",
@@ -16281,6 +16293,9 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    "kein Erlös zugeordnet": "niciun venit atribuit",
+    "Erst mit einer Rechnung ist dieses Ergebnis lesbar.": "Acest rezultat se poate citi abia după înregistrarea unei facturi.",
+    "nicht verteilt: keine Baustelle mit zählender Leistung in diesem Zeitraum": "nedistribuit: niciun șantier cu prestație care contează în această perioadă",
     "Baustelle fehlt": "șantier lipsă",
     "bezahlte Rechnung(en) betreffen Zeiträume, für die keine Woche geladen ist — sie werden hier nicht gewertet und nicht als Fehler gezählt.": "factură(i) plătită(e) acoperă perioade pentru care nu este încărcată nicio săptămână — nu contează aici și nu sunt numărate ca eroare.",
     "BEZAHLT, ABER KEINER BAUSTELLE ZUGEORDNET": "PLĂTITĂ, DAR FĂRĂ ȘANTIER ATRIBUIT",

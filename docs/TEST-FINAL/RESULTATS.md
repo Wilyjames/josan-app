@@ -7197,3 +7197,98 @@ retirées.
 
 Écrans Prognose, Simulation, Defizit-Analyse · bascules Tag/Woche/Monat ·
 export CSV.
+
+---
+
+# LA BASCULE TAG / WOCHE / MONAT / JAHR — ET LES DÉFAUTS n°86 ET n°87
+
+## Le filtrage de période est juste
+
+| Période | Titre | Erlös | Pauschal |
+|---|---|---|---|
+| Jahr | 2026 | 5 800,00 € | 16 741,38 € |
+| Monat | August 2026 | 5 800,00 € | 4 020,24 € |
+| Woche | KW 33/2026 | **4 900,00 €** | 3 570,24 € |
+| Tag | 12.08.2026 | 0,00 € | 3 570,24 € |
+
+La semaine retire exactement BAU-004 (04.08, 400 €) et BAU-006 (09.08, 500 €) :
+5 800 − 900 = **4 900 €**. Les coûts suivent leur date, les recettes leurs
+jours. Rien à redire sur le découpage.
+
+C'est la vue **Tag** qui a parlé.
+
+### DÉFAUT n°86 — tous les frais généraux sur le seul chantier qui n'avait pas travaillé
+
+**12.08.2026, aucun Einsatz.** Une seule ligne au tableau :
+
+> FINALTEST-BAU-007 · Pauschal **3 570,24 €** · Gewinn **−3 570,24 €**
+
+C'est le chantier dont l'unique Schicht est **stornierte** — celui-là même qui,
+au n°76, recevait −0,02 € sans rien porter.
+
+    gesamtTage = 0  →  repli « parts égales » 1/n  →  n = 1  →  100 %
+
+Le repli était une **décision consciente**, et son banc le disait mot pour mot :
+*« le coût existe et doit atterrir quelque part … ce banc fixe la règle pour
+qu'un changement futur soit une DÉCISION, pas un effet de bord. »* La décision
+est venue de la mesure — parce que la règle contredisait deux autres règles
+écrites dix lignes plus bas dans le même fichier :
+
+* n°76 — *« un chantier à part nulle reste à zéro, toujours »* ;
+* le résidu — *« personne ne porte de part : le pool ne se répartit sur
+  personne ; `pauschal.gesamt` continue de dire ce qui n'a pas trouvé preneur »*.
+
+**Les deux préoccupations sont vraies et ne s'opposent pas.** Un montant peut
+rester visible sans être imputé à un innocent. Le repli parts-égales ne se
+partage plus qu'entre les lignes qui **portent** une activité (jours ou
+Schichten) — sur les trois clés qui suivent l'activité. `gleichverteilung`
+garde son sens littéral : « également sur TOUTES les Baustellen » est ce que
+l'utilisateur a explicitement demandé pour ce coût-là.
+
+**Mesuré après correction, build `Cojw3QMy` :**
+
+> FINALTEST-BAU-007 · Pauschal **0,00 €** · Gewinn **0,00 €**
+> 🔁 Pauschal-Umlage: 3570,24 € auf **0** Baustellen verteilt … — **3570,24 €
+> nicht verteilt: keine Baustelle mit zählender Leistung in diesem Zeitraum**
+
+Le compteur du bandeau a suivi : il disait *« auf 1 Baustellen verteilt »* puis
+*« nicht verteilt »* — la phrase se contredisait en dix mots.
+
+### DÉFAUT n°87 — « ✅ Profitabel — Gewinn −3 570,24 € »
+
+Sur cette même ligne, la Defizit-Analyse annonçait, coche verte à l'appui, un
+**bénéfice de moins trois mille cinq cent soixante-dix euros**.
+
+Le verdict n'avait que **deux branches** — `defizit`, sinon « profitable ». Or
+le moteur en porte **trois** depuis le n°46 : un chantier sans aucune recette
+n'est pas déficitaire, il est **incomplet** (`erloesFehlt`). Ce troisième état
+n'existait pas ici : il tombait dans le `else`, en vert, avec la perte écrite
+juste à côté. Le tableau Rentabilität, lui, affichait « Unvollständig » pour la
+même ligne à la même seconde — **deux écrans, deux verdicts sur le même fait**.
+
+Le sélecteur portait le même trou : **« ▲ FINALTEST-BAU-003 (−3348,26 €) »**,
+une flèche montante devant une perte.
+
+**Mesuré après correction, build `BpK7iUue` :**
+
+> ◻ **Unvollständig** — kein Erlös zugeordnet, Kosten **3348,26 €** — Erst mit
+> einer Rechnung ist dieses Ergebnis lesbar.
+
+et les sept lignes du sélecteur, **trois signes pour trois états** :
+
+    ◻ BAU-003 (-3348,26)  ▼ BAU-004 (-3083,28)  ▼ BAU-006 (-3046,56)
+    ▼ BAU-001 (-2568,70)  ◻ BAU-007 (-28,48)    ▲ BAU-005 (0,00)  ▲ BAU-002 (171,30)
+
+Le neutre a sa couleur propre — ni verte ni rouge : l'incomplet **attend**, il
+ne se juge pas. Banc : 12 mesures (`n86-n87-tagesansicht.test.js`) + le banc ⑥
+de `pauschal-restcent` retourné, avec le motif du changement. **5787/5787**,
+lint 0.
+
+> **À l'attention de Wilfrid** — le n°86 change une règle de calcul qui avait
+> été posée exprès. Aucun euro ne disparaît : ce qui n'est plus imputé est
+> annoncé « nicht verteilt » sur le bandeau. Si vous préférez l'ancienne
+> répartition, elle se rétablit en une ligne.
+
+## Reste dû sur ce cockpit
+
+Écrans Prognose et Simulation · export CSV.

@@ -2495,6 +2495,9 @@ button.kf-item-z-klick:hover .kf-spring{opacity:.9}
 .stk .st-verdict{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;font-size:var(--fs-md);margin-bottom:14px}
 .stk .st-verdict.neg{background:${C.redSoft};border:1px solid #E9C9C6;color:${C.ink}}
 .stk .st-verdict.pos{background:${C.greenSoft};border:1px solid #CBE1CF;color:${C.ink}}
+/* n°87 : l'incomplet n'est ni vert ni rouge — il ATTEND. Le neutre est un
+   verdict, pas une absence de verdict. */
+.stk .st-verdict.warn{background:${C.lineSoft};border:1px solid ${C.line};color:${C.ink}}
 .stk .st-verdict .st-basis{margin-left:auto;font-size:var(--fs-xs);color:${C.slate};font-weight:700}
 .stk table.tbl tbody tr.st-neg td{background:${C.redSoft}}
 [data-theme=dark] .stk .btn{background:#151B24;border-color:#28323F;color:#E6ECF3}
@@ -2505,6 +2508,7 @@ button.kf-item-z-klick:hover .kf-spring{opacity:.9}
 [data-theme=dark] .stk .st-pausch{background:#20182E;border-color:#3A2C50;color:#D9CFE9}
 [data-theme=dark] .stk .st-verdict.neg{background:#2E1616;border-color:#5A2A2A}
 [data-theme=dark] .stk .st-verdict.pos{background:#14261A;border-color:#2C4A34}
+[data-theme=dark] .stk .st-verdict.warn{background:#20242B;border-color:#3A4150}
 [data-theme=dark] .stk .muted{color:#8D99A8}
 
 /* ============================================================
