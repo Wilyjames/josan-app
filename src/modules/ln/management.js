@@ -654,28 +654,44 @@ export function reZuordnungZiele(week, current, lnState = {}, sd = null) {
 //  Qualité par Sakra (taux de rejet) — toutes les semaines. Alimente la
 //  note de fiabilité (P5, ma_bewertung_ereignisse quelle='ln_ablehnung').
 // ------------------------------------------------------------
+// ============================================================
+//  12.08 · DÉFAUT n°96 — LE n°50 N'AVAIT ÉTÉ CORRIGÉ QU'À UN ENDROIT.
+//
+//  Le n°50 (11.08) : `mapStatus` ne consulte la coche du plan que s'il
+//  n'existe aucun rec du jour — dès qu'un LN a été refusé une fois, le vieux
+//  `abgelehnt` gagnait pour toujours. `lnManagementListe` a reçu la
+//  correction : c'est l'HORODATAGE qui tranche, la dernière décision fait foi.
+//
+//  Cette fonction-ci appelait `mapStatus` en direct, sans elle. Mesuré en
+//  production sur l'onglet Sakra-Qualität :
+//
+//      FINALTEST-MA-02 · LN gesamt 1 · akzeptiert 0 · abgelehnt 1 · 100 %
+//
+//  …pour un LN que la box affiche « ✓ AKZEPTIERT » et que l'onglet Dateien
+//  nomme « FINALTEST-LN-BAU-001-v3.png · Akzeptiert », au même instant.
+//
+//  Et cet écran-là n'est pas décoratif : son en-tête dit « Grundlage für die
+//  spätere Zuverlässigkeitsnote ». **Un taux de refus de 100 % sur un
+//  justificatif accepté se paie dans la notation d'une personne.**
+//
+//  La qualité lit désormais la MÊME liste que les autres écrans — une seule
+//  source pour un seul fait. Elle hérite au passage du n°94 : un BÜP qui porte
+//  le Nachweis entre dans la statistique, comme il entre dans le canal.
+// ============================================================
 export function sakraQualitaet(data, lnState = {}) {
   const stat = new Map();
   (data && data.weeks || []).forEach((week) => {
-    const eins = weekEinsaetze(week);
-    (week.blocks || []).forEach((b, bi) => {
-      for (let d = 0; d < 7; d++) {
-        const D = (b.days && b.days[d]) || {};
-        if (!(D.uhrzeit || D.kunde || D.anr)) continue;
-        if (!statusWirkung(D.status).zaehlt) continue;
-        const sak = eins.find((e) => e.block === bi && e.tag === d && isSakraFn(e.funktion));
-        if (!sak) continue;
-        const st = mapStatus(lnState[lnKey(week.tag, bi, d)] || null, isX(D.ln));
-        const s = stat.get(sak.name) ||
-          { name: sak.name, gesamt: 0, akzeptiert: 0, abgelehnt: 0, eingereicht: 0, offen: 0 };
-        s.gesamt++;
-        if (st === "akzeptiert") s.akzeptiert++;
-        else if (st === "abgelehnt") s.abgelehnt++;
-        else if (st === "eingereicht") s.eingereicht++;
-        else s.offen++;
-        stat.set(sak.name, s);
-      }
-    });
+    for (const e of lnManagementListe(week, lnState, (data && data.stammdaten) || null)) {
+      if (!e.zaehlt || !e.sakra) continue;
+      const s = stat.get(e.sakra) ||
+        { name: e.sakra, gesamt: 0, akzeptiert: 0, abgelehnt: 0, eingereicht: 0, offen: 0 };
+      s.gesamt++;
+      if (e.lnStatus === "akzeptiert") s.akzeptiert++;
+      else if (e.lnStatus === "abgelehnt") s.abgelehnt++;
+      else if (e.lnStatus === "eingereicht") s.eingereicht++;
+      else s.offen++;
+      stat.set(e.sakra, s);
+    }
   });
   return [...stat.values()]
     .map((s) => ({

@@ -7861,3 +7861,67 @@ instrument qui a échoué, pas l'app qui aurait refusé.
 
 **Terrain rendu** : la Kontrolle a été rouverte, les quatre cartes sont
 revenues à leur état d'origine.
+
+---
+
+# LES ONGLETS DU LN-MANAGEMENT — ET LE DÉFAUT n°96
+
+Sept onglets parcourus : Ohne LN · Nach Tag · **Präsenz** (n°95) · Rechnungen ·
+**Tankbelege** · Sakra-Kanal · **Sakra-Qualität** · **Dateien** · **Verlauf** ·
+**Klassisch**.
+
+| Onglet | Mesuré |
+|---|---|
+| Tankbelege | *« ✓ Alle Tankbelege sind einem Baustellenkasten zugeordnet »* — rien en attente |
+| Dateien | `FINALTEST-LN-BAU-001-v3.png · **Akzeptiert**` · aucun Tankbeleg avec fichier |
+| Verlauf | 7 actions horodatées, dont *« ✕ LN abgelehnt »* puis *« ✓ LN-Zeitraum akzeptiert (Vorschlag) · 10.8.2026, 17:23:39 »* |
+
+C'est ce Verlauf — indépendant, horodaté — qui a permis de trancher ce qui suit.
+
+## DÉFAUT n°96 — le n°50 n'avait été corrigé qu'à UN endroit
+
+Le n°50 (11.08) : `mapStatus` ne consulte la coche du plan que s'il n'existe
+aucun rec du jour. **Dès qu'un LN a été refusé une fois, le vieux `abgelehnt`
+gagnait pour toujours.** `lnManagementListe` avait reçu la correction —
+l'horodatage tranche, la dernière décision fait foi.
+
+**Deux autres lecteurs ne l'avaient jamais reçue.** Sur le même LN, au même
+instant :
+
+| Lecteur | Ce qu'il disait |
+|---|---|
+| box (Ohne LN) | ✓ **AKZEPTIERT** · MO ✓ DI ✓ |
+| Dateien | … v3.png · **Akzeptiert** |
+| **Sakra-Qualität** | akzeptiert **0** · abgelehnt **1** · **Ablehnquote 100 %** |
+| **Klassisch** | **abgelehnt** (Unleserlich / schlechte Qualität) |
+
+**Et le premier des deux n'est pas décoratif.** Son en-tête l'annonce :
+*« Grundlage für die spätere Zuverlässigkeitsnote (P5) »*. **Un taux de refus
+de 100 % sur un justificatif accepté se paie dans la notation d'une personne.**
+
+**Corrigé** — `sakraQualitaet` lit désormais la MÊME liste que les autres
+écrans (une seule source pour un seul fait), et hérite au passage du n°94 : un
+BÜP qui porte le Nachweis entre dans la statistique comme il entre dans le
+canal. L'écran Klassisch applique la même règle d'horodatage, dans son
+vocabulaire v1 (`st: "geprueft"`).
+
+**Mesuré après correction, builds `CzChzDla` puis `E4lqIKZ2` :**
+
+| | avant | après |
+|---|---|---|
+| Sakra-Qualität | akzeptiert 0 · abgelehnt 1 · **100 %** | akzeptiert **1** · abgelehnt **0** · **0 %** |
+| Klassisch · Mo 10.08 | **abgelehnt** | **✓ GEPRÜFT** |
+
+Bancs : 12 mesures (`n96-sakra-qualitaet-liest-dasselbe.test.js`), dont
+**l'ordre compte** — un refus *postérieur* à l'acceptation reste un refus —,
+un Zeitraum qui ne couvre pas ce jour ne blanchit rien, et **le motif du refus
+survit à l'acceptation** : le passé ne s'efface pas, il cesse seulement de
+faire foi. **5883/5883**, lint 0.
+
+## La leçon, et elle vaut au-delà de ce défaut
+
+Le n°50 a été trouvé, compris, corrigé — **et sa correction n'a pas voyagé**.
+Trois lecteurs du même fait vivaient dans trois fichiers ; un seul a été réparé.
+Ce n'est pas un oubli d'attention : c'est la conséquence d'avoir **trois calculs
+là où il faut une source**. La correction d'aujourd'hui ne rajoute pas la règle
+aux deux retardataires — elle les fait lire celui qui la porte déjà.

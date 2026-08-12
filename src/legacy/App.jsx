@@ -55,7 +55,7 @@ import { MitAutoRecap, useLeitstand, useLeitstandBadge, seedeDemoKraftstoff, woc
 import { lnFehltFuerMa } from "../modules/ln/logic.js";
 import { lnAnfrageRepository } from "../modules/ln/anfrageRepository.js";
 import { seedeDemoLn, seedeDemoLnManagement, seedeDemoSakraKanal, istSakra, istLnPflichtig, tankbelegDateien, lnManagementRepository, TANKBELEG_ZUORDNUNG_QK } from "../modules/ln/index.js";
-import { reTageDesBlocks } from "../modules/ln/management.js";
+import { reTageDesBlocks, boxKey } from "../modules/ln/management.js";
 import { seedeDemoChat, chatRepository } from "../modules/chat/index.js";
 import { seedeDemoDateien } from "../modules/dateien/index.js";
 import { FuhrparkWaechter, FahrzeugProtokollSheet, useFuhrpark, fuehrerscheinStatus } from "../modules/fuhrpark/index.js";
@@ -3903,8 +3903,25 @@ function LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,d
       if(!team.length)continue;
       const sak=team.find(e=>isSakraFn(e.funktion));
       const rec0=lnState[lnKey(week.tag,bi,d)];
+      // ------------------------------------------------------------
+      //  12.08 · DÉFAUT n°96 (suite) — LE n°50 AVAIT UN QUATRIÈME LECTEUR.
+      //
+      //  Cet écran « Klassisch » lisait le rec BRUT du jour, sans jamais
+      //  consulter le Leistungszeitraum accepté ni son horodatage. Mesuré en
+      //  production, au même instant, sur FINALTEST-BAU-001 · Mo 10.08 :
+      //    · box            → « ✓ AKZEPTIERT · MO ✓ DI ✓ »
+      //    · Dateien        → « … v3.png · Akzeptiert »
+      //    · Sakra-Qualität → akzeptiert 1 (après le n°96)
+      //    · **Klassisch**  → « abgelehnt (Unleserlich / schlechte Qualität) »
+      //  Le Verlauf tranche : « LN abgelehnt », puis « LN-Zeitraum akzeptiert
+      //  (Vorschlag) · 10.8.2026, 17:23:39 ». La dernière décision fait foi.
+      // ------------------------------------------------------------
+      const boxRec=lnState[boxKey(week.tag,bi)]||null;
+      const boxDeckt=!!(boxRec&&boxRec.bestaetigt&&(!Array.isArray(boxRec.tage)||boxRec.tage.includes(d)));
+      const boxNeuer=boxDeckt&&String(boxRec.ts||"")>String((rec0&&rec0.ts)||"");
+      const recEff=boxNeuer?{...(rec0||{}),st:"geprueft",ts:boxRec.ts,wer:(rec0&&rec0.wer)||""}:rec0;
       rows.push({bi,d,title,dd:dayDate(week.monday,d),team,sak:sak?sak.name:"",D,
-        rec:rec0||(isX(D.ln)?{st:"excel"}:null)});}});
+        rec:recEff||(isX(D.ln)?{st:"excel"}:null)});}});
   const setRec=(bi,d,rec)=>setLnState({...lnState,[lnKey(week.tag,bi,d)]:rec});
   const lnNotify=(r,ok,motiv)=>{const wer=(r.rec&&r.rec.wer)||r.sak||(r.team[0]&&r.team[0].name);
     const m=wer&&maByName(data.stammdaten,wer);if(!m)return;
