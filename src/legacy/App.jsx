@@ -5288,6 +5288,41 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
           <Kpi l="noch ohne Erlös" v={offenB.length} c={offenB.length?C.amber:C.green}/>
           <Kpi l="Erlös der Periode" v={euro(sum.ein)} c={C.green}/>
         </div>
+        {/* ------------------------------------------------------------
+            12.08 · DEFAUT n°83 — LA FACTURE QUI NE TROUVAIT PAS SON CHANTIER
+            DISPARAISSAIT SANS UN MOT.
+
+            `buildGeld` range depuis toujours ces factures dans `unmatched` —
+            une liste qu'AUCUN ecran ne lisait ; seuls les tests la
+            connaissaient. Mesure du 12.08 : trois factures payees, 1800 EUR,
+            comptees nulle part et signalees nulle part. Le n°75 a supprime UNE
+            cause de non-rattachement ; le SILENCE, lui, restait entier — et il
+            survivra a la prochaine cause.
+
+            Elle parait donc ici, a l'endroit meme ou on l'a saisie, avec le
+            motif : ce n'est pas la meme chose de corriger une periode ou de
+            corriger un nom de chantier.
+            ------------------------------------------------------------ */}
+        {(()=>{const dran=(G.unmatched||[]).filter(u=>u.imBereich);
+          const fern=(G.unmatched||[]).length-dran.length;
+          const dat=(x)=>{const d=x?new Date(x):null;return d&&!isNaN(d)?dateLabel(d):"";};
+          return (<>
+        {dran.length>0&&<div className="warn-gross" role="alert" style={{margin:"0 0 12px"}}>
+          <div>🚫 <b>{tt("BEZAHLT, ABER KEINER BAUSTELLE ZUGEORDNET")} ({dran.length})</b> — {tt("diese Beträge zählen NIRGENDWO. Nr., A-Nummer, Baustelle oder Zeitraum prüfen.")}</div>
+          {dran.slice(0,12).map((u,ui)=><div key={u.id||ui} className="fns" style={{marginTop:4}}>
+            {tt("Nr.")} {u.nr||"—"} · {euro(u.eingNetto)} · {u.baustelle||tt("ohne Baustelle")}
+            {dat(u.von)?` · ${dat(u.von)}${dat(u.bis)&&dat(u.bis)!==dat(u.von)?"–"+dat(u.bis):""}`:""}
+            {" — "}{u.grund==="zeitraum"?tt("kein Einsatztag dieser Baustelle liegt im angegebenen Zeitraum")
+              :u.grund==="baustelle_ohne_schichten"?tt("zu dieser Baustelle zählt keine Schicht in diesem Zeitraum")
+              :u.grund==="kein_ziel"?tt("weder Rechnungs-Nr. am Kasten, noch A-Nummer, noch Baustelle")
+              :tt("keine passende Schicht gefunden")}
+          </div>)}
+          {dran.length>12&&<div className="fns" style={{marginTop:4}}>… {dran.length-12} {tt("weitere")}</div>}
+        </div>}
+        {fern>0&&<div className="hint" style={{margin:"0 0 12px"}}>
+          {fern} {tt("bezahlte Rechnung(en) betreffen Zeiträume, für die keine Woche geladen ist — sie werden hier nicht gewertet und nicht als Fehler gezählt.")}
+        </div>}
+          </>);})()}
         {fuelMissing.length>0&&<div className="hint" style={{display:"flex",alignItems:"center",gap:10,margin:"0 0 12px"}}>
           <span style={{flex:1}}>{tt("⛽ Kraftstoff für")} {fuelMissing.length} {tt("Woche(n) im Zeitraum noch nicht berechnet — bis dahin bleibt die Kraftstoff-Spalte leer und die Marge zu hoch.")}</span>
           <button className="btn-ghost sm" disabled={busyFuel} onClick={computeFuel} style={{flex:"0 0 auto"}}>{busyFuel?tt("berechne …"):tt("Jetzt berechnen")}</button></div>}

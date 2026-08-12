@@ -7003,3 +7003,80 @@ donnée réelle n'est restée engagée sur un chantier de test.**
 Reste sans preuve, faute de terrain : les **`vorschlaege` par A-Nummer** — les
 Baustellen FINALTEST sont « ohne A-Nr. », le mécanisme ne peut pas s'y
 déclencher.
+
+---
+
+# LES STATISTIQUES, COÛT PAR COÛT — ET LE DÉFAUT n°83
+
+Demande : *« tout les kosten possible tu les simules… ensuite tu vois si ça
+remonte dans les stats »*. Sept positions de coût posées en production, quatre
+factures manuelles, un registre Rechnungsausgang déjà importé.
+
+## Ce qui remonte — mesuré à l'écran, pas au banc
+
+| Source de coût | Posé | Inventaire | Rentabilité je Baustelle |
+|---|---|---|---|
+| `verwaltungKosten` | ✓ | ✓ | ✓ |
+| `fuhrparkKosten` | ✓ | ✓ | ✓ |
+| `eigeneKosten` (9 catégories) | ✓ | ✓ | ✓ |
+| `abgeleiteteKosten` (dérivées) | ✓ | ✓ | ✓ |
+| Lohn | ✓ | ✓ | ✓ |
+| Erlös | ✓ | — | ✓ |
+
+Inventaire **15 570,46 € → 18 678,46 €**, soit **+3 108,00 €** — au centime ce
+que j'avais posé. Coûts par chantier **14 595,98 € → 17 703,98 €**, même écart.
+La répartition `pro_kopf_tag` vérifiée ligne à ligne : **+621,60 € sur chacun
+des 5 chantiers actifs, 0 sur les inactifs.** Les recettes 900 / 500 / 400 €
+traversent jusqu'à la Rentabilität.
+
+**Ce qui n'est PAS mesuré et que je ne déclare donc pas :** `nicht_umlegen`,
+`aufteilen` (%), `pauschal_schichten`, `pauschal_gleich` — 4 des 7 modes de
+répartition ; les récurrences trimestrielle et annuelle ; le coût au taux
+€/Einsatz ; les écrans Prognose, Simulation, Defizit-Analyse, Kostenmodell ;
+les bascules Tag/Woche/Monat/Jahr ; l'export CSV.
+
+### DÉFAUT n°83 — la facture qui ne trouvait pas son chantier disparaissait sans un mot
+
+`buildGeld` range depuis toujours ces factures dans `unmatched`. **Aucun écran
+ne lisait cette liste** ; seuls les tests la connaissaient. Mesuré : **une
+facture payée de 1 234 €, comptée nulle part et signalée nulle part.**
+
+Même famille que les n°31, n°52 et n°72 : *une valeur construite, et personne
+pour la consommer.* Le n°75 avait supprimé **une cause** de non-rattachement
+(le fuseau horaire) ; le **silence**, lui, aurait survécu à la cause suivante.
+
+**Corrigé en deux temps — le second imposé par la mesure.**
+
+*Temps 1* — bandeau rouge listant les factures orphelines, chacune avec son
+**motif** (`zeitraum` · `baustelle_ohne_schichten` · `kein_ziel`), parce que
+corriger une période et corriger un nom de chantier ne sont pas le même geste.
+
+*Temps 2* — déployé, l'écran a affiché **324 lignes**. Le registre couvre 2025 ;
+seules deux semaines de 2026 sont chargées. **Ces factures n'ont jamais eu la
+moindre chance de trouver un jour** : ce n'est pas un défaut de rattachement,
+c'est une semaine absente. Une alarme qui crie 324 fois ne dit plus rien.
+`imBereich` sépare les deux — chantier connu du plan, ou période chevauchant
+les semaines chargées.
+
+**Mesuré après correction, build `Bhl4Rjty`, en production :**
+
+> 🚫 **BEZAHLT, ABER KEINER BAUSTELLE ZUGEORDNET (1)**
+> Nr. FT-ORPHELINE · 1234,00 € · FINALTEST-BAU-003 · **01.12.26–31.12.26**
+> — kein Einsatztag dieser Baustelle liegt im angegebenen Zeitraum
+>
+> *323 bezahlte Rechnung(en) betreffen Zeiträume, für die keine Woche geladen
+> ist — sie werden hier nicht gewertet und nicht als Fehler gezählt.*
+
+**324 lignes de bruit → 1 ligne actionnable, motif nommé, dates lisibles, et le
+reste compté à voix basse sans rien cacher.** Banc : 12 mesures
+(`n83-unmatched-sichtbar.test.js`), dont les 4 de la portée. **5757/5757**,
+lint 0.
+
+## Reste dû sur ce cockpit
+
+Les 4 modes de répartition non mesurés, les récurrences, le taux €/Einsatz, les
+4 écrans, les bascules de période, l'export CSV.
+
+**À décider par Wilfrid :** les données FINALTEST posées en production (7
+positions de coût, 4 factures manuelles dont FT-ORPHELINE 1 234 €, 3 demandes
+de Tausch en double) restent en place. Je ne les efface pas sans son mot.

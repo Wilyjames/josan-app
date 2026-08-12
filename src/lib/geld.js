@@ -30,6 +30,29 @@ export function buildGeld(data,fin,opts){
     weekEinsaetze(w).filter(e=>e.block===bi&&e.wirk.zaehlt).forEach(e=>{if(e.anr)rnProp[e.baustelle+"|"+e.anr]=rn;});}));
   const rnOf=(e)=>{const b=data.weeks[e.wi]&&data.weeks[e.wi].blocks[e.block];
     const own=clean((b&&b.rechnr)||"");return own||rnProp[e.baustelle+"|"+e.anr]||"";};
+  // ------------------------------------------------------------
+  //  12.08 — UNE ALARME QUI CRIE 324 NE DIT PLUS RIEN.
+  //
+  //  La liste des factures non rattachees, rendue visible le meme jour,
+  //  a immediatement affiche 324 lignes : le registre couvre 2025 et
+  //  au-dela, alors que seules deux semaines de 2026 sont chargees. Ces
+  //  factures-la n'ont jamais eu la moindre chance de trouver un jour —
+  //  ce n'est pas un defaut de rattachement, c'est une semaine absente.
+  //
+  //  On distingue donc les deux : `imBereich` marque celles qui AURAIENT
+  //  pu correspondre — periode chevauchant les semaines chargees, ou
+  //  chantier present dans le plan. L'ecran alarme sur celles-la, et
+  //  compte les autres a voix basse.
+  // ------------------------------------------------------------
+  const alleTage=all.map(e=>e.date).filter(Boolean).sort((a,b)=>a-b);
+  const spanVon=alleTage[0]||null, spanBis=alleTage[alleTage.length-1]||null;
+  const bekannteBst=new Set(all.map(e=>nrmBst(e.baustelle)).filter(Boolean));
+  const imBereich=(von,bis,baustelle)=>{
+    if(clean(baustelle)&&bekannteBst.has(nrmBst(baustelle)))return true;
+    if(!spanVon||!spanBis)return false;
+    const v=von?revDate(von):null, b=bis?revDate(bis):null;
+    if(!v&&!b)return false;              // sans periode ni chantier connu : hors de portee
+    return (b||v)>=spanVon && (v||b)<=spanBis;};
   const erloes={};const unmatched=[];const forderungen=[];
   const usedNr=new Set();
   const alloc=(betrag,base)=>{const tot=base.reduce((s,e)=>s+e.net,0);if(!tot)return false;
@@ -51,7 +74,7 @@ export function buildGeld(data,fin,opts){
     if(!base.length&&manB)base=valid.filter(e=>e.baustelle===manB&&inZ(e));
     if(!base.length&&r.baustelle){const bn=nrmBst(r.baustelle);if(bn)base=valid.filter(e=>nrmBst(e.baustelle)===bn&&inZ(e));}
     if(r.offen>0.005)forderungen.push({...r,quelle:"register"});
-    if(r.eingNetto>0&&!alloc(r.eingNetto,base))unmatched.push({...r,quelle:"register"});});
+    if(r.eingNetto>0&&!alloc(r.eingNetto,base))unmatched.push({...r,quelle:"register",imBereich:imBereich(r.von,r.bis,r.baustelle)});});
   F.rechnungen.forEach(r=>{
     const nrm=clean(String(r.nr||r.anr||""));
     if(nrm&&usedNr.has(nrm))return;
@@ -70,7 +93,16 @@ export function buildGeld(data,fin,opts){
     const anrSet2=splitAnrs(r.anr);
     if(!base.length&&anrSet2.size)base=valid.filter(e=>e.anr&&anrSet2.has(clean(e.anr))&&inZ(e));
     if(!base.length&&r.baustelle)base=valid.filter(e=>e.baustelle===r.baustelle&&inZ(e));
-    if(r.bezahlt){if((+r.betrag||0)>0&&!alloc(+r.betrag,base))unmatched.push({nr:nrm||"manuell",anr:r.anr||"",baustelle:r.baustelle||"",eingNetto:+r.betrag||0,kunde:"",quelle:"manuell",id:r.id});}
+    if(r.bezahlt){if((+r.betrag||0)>0&&!alloc(+r.betrag,base)){
+      // 12.08 — POURQUOI elle n'a rien trouve. Sans ce motif, la facture non
+      // rattachee ne dit que son absence ; avec lui, elle dit quoi corriger.
+      // On distingue les deux causes qui ne se soignent pas pareil : la
+      // Baustelle existe mais AUCUN de ses jours n'est dans la periode, ou
+      // bien la Baustelle elle-meme reste introuvable.
+      const surBaustelle=r.baustelle?valid.filter(e=>e.baustelle===r.baustelle):[];
+      const grund=surBaustelle.length?"zeitraum":(clean(r.baustelle)?"baustelle_ohne_schichten":"kein_ziel");
+      unmatched.push({nr:nrm||"manuell",anr:r.anr||"",baustelle:r.baustelle||"",eingNetto:+r.betrag||0,kunde:"",quelle:"manuell",id:r.id,grund,
+        von:r.von||null,bis:r.bis||null,imBereich:imBereich(r.von,r.bis,r.baustelle)});}}
     else forderungen.push({nr:nrm||"manuell",anr:r.anr||"",baustelle:r.baustelle||"",offen:+r.betrag||0,eingNetto:0,kunde:"",faellig:null,datum:r.datum||null,status:"offen",quelle:"manuell",id:r.id});});
   const fuelBy={};
   data.weeks.forEach((w,wi)=>{const rec=fuelwk[w.tag];if(!rec)return;

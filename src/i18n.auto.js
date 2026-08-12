@@ -1,6 +1,14 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "bezahlte Rechnung(en) betreffen Zeiträume, für die keine Woche geladen ist — sie werden hier nicht gewertet und nicht als Fehler gezählt.": "facture(s) payée(s) portent sur des périodes dont aucune semaine n'est chargée — elles ne comptent pas ici et ne sont pas comptées comme une faute.",
+    "BEZAHLT, ABER KEINER BAUSTELLE ZUGEORDNET": "PAYÉE, MAIS RATTACHÉE À AUCUN CHANTIER",
+    "diese Beträge zählen NIRGENDWO. Nr., A-Nummer, Baustelle oder Zeitraum prüfen.": "ces montants ne comptent NULLE PART. Vérifier le n°, l'A-Nummer, le chantier ou la période.",
+    "ohne Baustelle": "sans chantier",
+    "kein Einsatztag dieser Baustelle liegt im angegebenen Zeitraum": "aucun jour d'intervention de ce chantier ne tombe dans la période indiquée",
+    "zu dieser Baustelle zählt keine Schicht in diesem Zeitraum": "aucune vacation de ce chantier ne compte sur cette période",
+    "weder Rechnungs-Nr. am Kasten, noch A-Nummer, noch Baustelle": "ni n° de facture au Kasten, ni A-Nummer, ni chantier",
+    "keine passende Schicht gefunden": "aucune vacation correspondante trouvée",
     "Steuern & Versicherungen (Kfz)": "Taxes & assurances (véhicules)",
     "PSA & Kleidung": "EPI & vêtements",
     "Verpflegung": "Restauration",
@@ -4062,6 +4070,14 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "bezahlte Rechnung(en) betreffen Zeiträume, für die keine Woche geladen ist — sie werden hier nicht gewertet und nicht als Fehler gezählt.": "paid invoice(s) cover periods for which no week is loaded — they do not count here and are not counted as an error.",
+    "BEZAHLT, ABER KEINER BAUSTELLE ZUGEORDNET": "PAID, BUT ASSIGNED TO NO SITE",
+    "diese Beträge zählen NIRGENDWO. Nr., A-Nummer, Baustelle oder Zeitraum prüfen.": "these amounts count NOWHERE. Check the number, A-Nummer, site or period.",
+    "ohne Baustelle": "without site",
+    "kein Einsatztag dieser Baustelle liegt im angegebenen Zeitraum": "no working day of this site falls within the given period",
+    "zu dieser Baustelle zählt keine Schicht in diesem Zeitraum": "no shift of this site counts in this period",
+    "weder Rechnungs-Nr. am Kasten, noch A-Nummer, noch Baustelle": "neither invoice no. on the Kasten, nor A-Nummer, nor site",
+    "keine passende Schicht gefunden": "no matching shift found",
     "Steuern & Versicherungen (Kfz)": "Taxes & insurance (vehicles)",
     "PSA & Kleidung": "PPE & clothing",
     "Verpflegung": "Catering",
@@ -8123,6 +8139,14 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    "bezahlte Rechnung(en) betreffen Zeiträume, für die keine Woche geladen ist — sie werden hier nicht gewertet und nicht als Fehler gezählt.": "ödenmiş fatura(lar), hiçbir haftanın yüklü olmadığı dönemleri kapsıyor — burada sayılmaz ve hata olarak sayılmaz.",
+    "BEZAHLT, ABER KEINER BAUSTELLE ZUGEORDNET": "ÖDENDİ, AMA HİÇBİR ŞANTİYEYE ATANMADI",
+    "diese Beträge zählen NIRGENDWO. Nr., A-Nummer, Baustelle oder Zeitraum prüfen.": "bu tutarlar HİÇBİR YERDE sayılmıyor. No, A-Nummer, şantiye veya dönemi kontrol et.",
+    "ohne Baustelle": "şantiyesiz",
+    "kein Einsatztag dieser Baustelle liegt im angegebenen Zeitraum": "bu şantiyenin hiçbir çalışma günü belirtilen döneme düşmüyor",
+    "zu dieser Baustelle zählt keine Schicht in diesem Zeitraum": "bu şantiyenin bu dönemde sayılan vardiyası yok",
+    "weder Rechnungs-Nr. am Kasten, noch A-Nummer, noch Baustelle": "ne Kasten'de fatura no, ne A-Nummer, ne şantiye",
+    "keine passende Schicht gefunden": "eşleşen vardiya bulunamadı",
     "Steuern & Versicherungen (Kfz)": "Vergiler & sigortalar (araç)",
     "PSA & Kleidung": "KKD & kıyafet",
     "Verpflegung": "Yemek",
@@ -12184,6 +12208,14 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    "bezahlte Rechnung(en) betreffen Zeiträume, für die keine Woche geladen ist — sie werden hier nicht gewertet und nicht als Fehler gezählt.": "opłacone faktury dotyczą okresów, dla których nie wczytano żadnego tygodnia — nie liczą się tutaj i nie są liczone jako błąd.",
+    "BEZAHLT, ABER KEINER BAUSTELLE ZUGEORDNET": "OPŁACONA, ALE BEZ PRZYPISANIA DO BUDOWY",
+    "diese Beträge zählen NIRGENDWO. Nr., A-Nummer, Baustelle oder Zeitraum prüfen.": "te kwoty nie liczą się NIGDZIE. Sprawdź nr, A-Nummer, budowę lub okres.",
+    "ohne Baustelle": "bez budowy",
+    "kein Einsatztag dieser Baustelle liegt im angegebenen Zeitraum": "żaden dzień pracy tej budowy nie mieści się w podanym okresie",
+    "zu dieser Baustelle zählt keine Schicht in diesem Zeitraum": "żadna zmiana tej budowy nie liczy się w tym okresie",
+    "weder Rechnungs-Nr. am Kasten, noch A-Nummer, noch Baustelle": "ani nr faktury na Kasten, ani A-Nummer, ani budowa",
+    "keine passende Schicht gefunden": "nie znaleziono pasującej zmiany",
     "Steuern & Versicherungen (Kfz)": "Podatki i ubezpieczenia (pojazdy)",
     "PSA & Kleidung": "ŚOI i odzież",
     "Verpflegung": "Wyżywienie",
@@ -16245,6 +16277,14 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    "bezahlte Rechnung(en) betreffen Zeiträume, für die keine Woche geladen ist — sie werden hier nicht gewertet und nicht als Fehler gezählt.": "factură(i) plătită(e) acoperă perioade pentru care nu este încărcată nicio săptămână — nu contează aici și nu sunt numărate ca eroare.",
+    "BEZAHLT, ABER KEINER BAUSTELLE ZUGEORDNET": "PLĂTITĂ, DAR FĂRĂ ȘANTIER ATRIBUIT",
+    "diese Beträge zählen NIRGENDWO. Nr., A-Nummer, Baustelle oder Zeitraum prüfen.": "aceste sume nu contează NICĂIERI. Verifică nr., A-Nummer, șantierul sau perioada.",
+    "ohne Baustelle": "fără șantier",
+    "kein Einsatztag dieser Baustelle liegt im angegebenen Zeitraum": "nicio zi de lucru a acestui șantier nu cade în perioada indicată",
+    "zu dieser Baustelle zählt keine Schicht in diesem Zeitraum": "nicio tură a acestui șantier nu contează în această perioadă",
+    "weder Rechnungs-Nr. am Kasten, noch A-Nummer, noch Baustelle": "nici nr. de factură pe Kasten, nici A-Nummer, nici șantier",
+    "keine passende Schicht gefunden": "nicio tură corespunzătoare găsită",
     "Steuern & Versicherungen (Kfz)": "Taxe și asigurări (vehicule)",
     "PSA & Kleidung": "EIP și îmbrăcăminte",
     "Verpflegung": "Masă",
