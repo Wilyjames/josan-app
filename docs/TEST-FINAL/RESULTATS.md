@@ -8346,3 +8346,81 @@ qui survit. **5952/5952**, lint 0.
 n°97, n°99, n°100 sont **le même défaut à trois adresses** : plusieurs lecteurs
 d'un fait unique, dont un seul reçoit la correction. Le n°98 est d'une autre
 nature — il ne mentait pas, il **ne parlait à personne**.
+
+---
+
+# 12.08 · S-042 — JOUÉ, ET LE DÉFAUT n°101 QU'IL A FAIT SORTIR
+
+## DÉFAUT n°101 — la réservation qu'on enregistre et qu'on ne revoit jamais
+
+**Geste** : Zuordnung `FINALTEST-UK-01 ↔ FINALTEST-BAU-002`, **du 17.08**,
+2 places. Nous sommes le 12.08. Écran, aussitôt après l'enregistrement :
+
+| Lecteur | Ce qu'il dit de cette réservation |
+|---|---|
+| compteur de section | **(2)** — elle existe |
+| `GEDECKT` de BAU-002 | **0 → 2** — elle est comptée |
+| pastille de capacité | `9/12 frei` — **pas** comptée (juste : elle n'a pas commencé) |
+| **la table** | **absente** — aucune ligne |
+
+Le filtre exigeait un chevauchement avec **aujourd'hui**. La réservation était
+écrite, comptée deux fois, et **introuvable** : ni relisible, ni modifiable,
+ni clôturable. Le seul indice était un compteur qui disait 2 au-dessus d'une
+table qui en montrait 1.
+
+> **Or planifier un logement, c'est par nature écrire une date FUTURE.** Le
+> module cachait exactement ce pour quoi il existe.
+
+`GEDECKT`, lui, est **innocent** : il raisonne sur la période du plan, pas sur
+aujourd'hui — vérifié dans `bedarfJeBaustelle` avant de l'accuser.
+
+**Correction** : la table liste toutes les Zuordnungen vivantes, dans l'ordre
+du temps, et **dit** la position de chacune — `bevorstehend`, `abgelaufen`.
+La pastille de capacité ne bouge pas : elle parle d'aujourd'hui, et c'est son
+droit **à condition de le dire**. 8 mesures, dont l'invariant qui rend le
+compteur et la table inséparables.
+
+## S-042 — le SOLL, écrit avant, et la mesure
+
+| SOLL | Attendu | Mesuré (`index-Y8kL1IVD.js`) | |
+|---|---|---|---|
+| ① capacité inchangée aujourd'hui | `3 geplant · 9 frei` | idem | **✓** |
+| ② `je Kopf` inchangé | 1 000 € | `1000,00 €` | **✓** |
+| ③ Leerstand inchangé | 2 491,94 € | **2 250,00 €** | **SOLL FAUX** |
+| ④ la Zuordnung se voit, avec sa date | `17.08 → offen` | `BEVORSTEHEND · 2026-08-17` | **✓** (après n°101) |
+| ⑤ −2 places au démarrage | `7 frei` | **`5 geplant · 7 frei`** | **✓** |
+| ⑥ le coût suit la date de début | change ce jour-là | `600,00 € je Kopf` | **✓** |
+
+### Le ③ : c'est mon SOLL qui avait tort, pas l'app
+
+Le panneau annonce `MIETE GESAMT / **MONAT**` et le Leerstand **du mois** ; la
+capacité, elle, écrit `(heute)`. **Mon SOLL confondait deux questions.**
+Arithmétique refaite avant tout verdict :
+
+    3 000 € ÷ (12 places × 31 nuits)   =   8,0645 € la place-nuit
+    2 places × 15 nuits (17.→31.08)    =  30 place-nuits =   241,94 €
+    2 491,94 − 241,94                  =           2 250,00 €   ← au centime
+
+Et de l'autre côté : 3 × 21 nuits + 2 × 15 = 93 place-nuits engagées
+× 8,0645 = 750,00 € ; 3 000 − 750 = **2 250,00 €**.
+
+Puis, l'attribution du jour même mesurée à l'écran : `9 frei → 7 frei`,
+`600,00 € je Kopf` (3 000 ÷ 5), Leerstand `1 927,42 €`
+= 2 250 − (2 × 20 nuits × 8,0645). **Au centime une troisième fois.**
+
+> *Le prorata démontre l'exigence de S-042 mieux qu'un test binaire* : les deux
+> places ne coûtent **rien** avant le 17, et **précisément leurs quinze nuits**
+> après. « Coût dès la date de début » n'est pas une case cochée, c'est un
+> montant qui tombe juste.
+
+**S-042 · PASS.** Terrain rendu : la Zuordnung d'essai du 12.08 est clôturée,
+celle du 17.08 reste — elle sert S-043 → S-050.
+
+### Une faute de conduite, et je la note
+
+J'ai enchaîné `vitest && deploy` dans une commande **passée par un tube** :
+`$?` rend alors le code du dernier maillon, pas celui de vitest. **Un build
+avec 5 tests rouges est parti en production** (`index-BXy0fOd-.js`, quelques
+minutes). La casse était bénigne — deux étiquettes non traduites dans cinq
+langues, rattrapées par le garde-fou i18n de l'app — mais la méthode, elle,
+ne l'est pas. **Le code de sortie des tests se lit sans tube.**

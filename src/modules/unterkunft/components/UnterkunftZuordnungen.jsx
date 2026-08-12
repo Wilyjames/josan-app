@@ -10,7 +10,8 @@
 import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { unterkunftZuordnungRepository } from "../repository.js";
-import { bedarfJeBaustelle, kapazitaetsBilanz, zeitraumUeberlappt } from "../logic.js";
+import { bedarfJeBaustelle, kapazitaetsBilanz,
+  zuordnungLage, zuordnungenJeUnterkunft } from "../logic.js";
 
 const heute = () => new Date().toISOString().slice(0, 10);
 const FORM_LEER = { unterkunftId: "", baustelle: "", von: "", bis: "", geplant: "", tatsaechlich: "" };
@@ -90,8 +91,29 @@ export default function UnterkunftZuordnungen({ unterkuenfte = [], zuordnungen =
           <span className="sec-t">{tt("ZUORDNUNGEN BAUSTELLE ↔ UNTERKUNFT")} ({zuordnungen.filter((z) => !z.beendet).length})</span></div>
         <div className="sec-b">
           {unterkuenfte.map((u) => {
-            const eigene = zuordnungen.filter((z) => z.unterkunftId === u.id
-              && !z.beendet && zeitraumUeberlappt(z.von, z.bis, heute(), heute()));
+            // ============================================================
+            //  12.08 · DÉFAUT n°101 — LA RÉSERVATION QU'ON ENREGISTRE ET
+            //  QU'ON NE REVOIT JAMAIS.
+            //
+            //  Ce filtre exigeait un chevauchement avec AUJOURD'HUI. Une
+            //  Zuordnung créée pour le 17.08 disparaissait donc de la table à
+            //  la seconde où on l'enregistrait — pendant que le compteur de
+            //  section, lui, comptait TOUTES les non terminées :
+            //
+            //      « ZUORDNUNGEN BAUSTELLE ↔ UNTERKUNFT (2) »   ← deux
+            //      table                                          ← une ligne
+            //
+            //  Elle était bien écrite, bien comptée, et introuvable : ni
+            //  relisible, ni modifiable, ni clôturable. Or planifier un
+            //  logement, c'est par nature écrire une date FUTURE — le module
+            //  cachait exactement ce pour quoi il existe.
+            //
+            //  On les montre toutes, et on DIT laquelle ne compte pas encore.
+            //  La pastille de capacité, elle, ne bouge pas : elle parle
+            //  d'aujourd'hui, et c'est son droit — à condition de le dire.
+            // ============================================================
+            const eigene = zuordnungenJeUnterkunft(zuordnungen, u.id);
+            const lage = (z) => zuordnungLage(z, heute());
             const b = kapazitaetsBilanz(u, zuordnungen, heute());
             if (!eigene.length && !b.geplant) return null;
             return (
@@ -109,7 +131,11 @@ export default function UnterkunftZuordnungen({ unterkuenfte = [], zuordnungen =
                   </tr></thead><tbody>
                     {eigene.map((z) => (
                       <tr key={z.id}>
-                        <td className="b">{z.baustelle}</td>
+                        <td className="b">{z.baustelle}
+                          {/* n°101 : pourquoi cette ligne ne pèse pas encore
+                              sur la capacité — dit, au lieu d'être caché. */}
+                          {lage(z) === "bevorstehend" && <span className="wchip blue" style={{ marginLeft: 6 }}>{tt("bevorstehend")}</span>}
+                          {lage(z) === "abgelaufen" && <span className="wchip slate" style={{ marginLeft: 6 }}>{tt("abgelaufen")}</span>}</td>
                         <td className="tnum">{z.von}</td><td className="tnum">{z.bis || tt("offen")}</td>
                         <td className="r"><input className="inp cell r" type="number" min="0" style={{ width: 64 }}
                           defaultValue={z.geplant}

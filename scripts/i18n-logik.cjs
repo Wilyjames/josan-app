@@ -19,6 +19,8 @@ const CIBLE = path.resolve(__dirname, "..", "src", "i18n.auto.js");
 
 // de → [fr, en, tr, pl, ro]
 const T = {
+  // ---- n°101 : la position d'une Zuordnung dans le temps ----
+  "bevorstehend": ["à venir", "upcoming", "yaklaşan", "nadchodzące", "viitoare"],
   // ---- lib/befehle.metier.js — les actes métier et leurs conséquences ----
   "Einsatztabelle ändern": ["Modifier le tableau des interventions", "Change the assignment table", "Görev tablosunu değiştir", "Zmień tabelę wdrożeń", "Modifică tabelul misiunilor"],
   "Geänderte Schichten müssen neu bestätigt werden (Datum, Uhrzeit, Ort, Funktion)": ["Les vacations modifiées doivent être reconfirmées (date, heure, lieu, fonction)", "Changed shifts must be confirmed again (date, time, place, function)", "Değiştirilen vardiyalar yeniden onaylanmalıdır (tarih, saat, yer, görev)", "Zmienione zmiany muszą zostać ponownie potwierdzone (data, godzina, miejsce, funkcja)", "Turele modificate trebuie confirmate din nou (dată, oră, loc, funcție)"],

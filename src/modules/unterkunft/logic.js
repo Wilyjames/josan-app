@@ -451,6 +451,30 @@ export function belegungsAnzeige(u, zuordnungen = [], datum = new Date(), belegt
   return belegungSagen(kapazitaetsBilanz(u, zuordnungen, datum), belegtMindestens);
 }
 
+// ============================================================
+//  12.08 · DÉFAUT n°101 — LA RÉSERVATION QU'ON ENREGISTRE ET QU'ON NE REVOIT
+//  JAMAIS. La table des Zuordnungen n'affichait que celles qui chevauchent
+//  AUJOURD'HUI ; une réservation pour le 17.08 disparaissait à la seconde où
+//  on l'enregistrait, pendant que le compteur de section les comptait toutes.
+//  Ce qui suit rend les deux inséparables : on liste, et on DIT la position
+//  de chaque ligne dans le temps.
+// ============================================================
+export function zuordnungLage(z, datum = new Date()) {
+  if (!z) return null;
+  if (z.beendet) return "beendet";
+  const heute = tag(datum);
+  if (zeitraumUeberlappt(z.von, z.bis, heute, heute)) return "laufend";
+  return String(tag(z.von) || "") > heute ? "bevorstehend" : "abgelaufen";
+}
+
+/** Les Zuordnungen VIVANTES d'une maison, dans l'ordre du temps — la liste
+ *  que l'écran doit montrer, et celle que le compteur doit compter. */
+export function zuordnungenJeUnterkunft(zuordnungen, unterkunftId) {
+  return (zuordnungen || [])
+    .filter((z) => z && z.unterkunftId === unterkunftId && !z.beendet)
+    .sort((a, b) => String(a.von || "").localeCompare(String(b.von || "")));
+}
+
 /** Le statut affiché d'une Unterkunft — le champ `status` saisi prime
  *  (« Nicht verfügbar » et « Beendet » se DÉCIDENT) ; sinon dérivé :
  *  Voll quand plus une place, Beendet après `verfuegbarBis`. */

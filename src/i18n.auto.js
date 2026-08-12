@@ -1,6 +1,7 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "bevorstehend": "à venir",
     "Kontrolle abgeschlossen — zum Ändern zuerst wieder öffnen.": "Contrôle clôturé — pour modifier, rouvrir d'abord.",
     "SAKRA-KANAL — GRUPPE MIT ALLEN SAKRAS UND BÜPS": "CANAL SAKRA — GROUPE AVEC TOUS LES SAKRAS ET BÜP",
     "Gemeinsamer Kanal des LN-Managements mit allen, die einen Leistungsnachweis tragen — Sakras UND BÜPs (325/350). Geschäftsführung, Administrator und Teamleitung sind Mitglieder und können mitschreiben.": "Canal commun du LN-Management avec tous ceux qui portent un justificatif de prestation — Sakras ET BÜP (325/350). Direction, administrateur et chefs d'équipe en sont membres et peuvent y écrire.",
@@ -4088,6 +4089,7 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "bevorstehend": "upcoming",
     "Kontrolle abgeschlossen — zum Ändern zuerst wieder öffnen.": "Control closed — reopen it first to make changes.",
     "SAKRA-KANAL — GRUPPE MIT ALLEN SAKRAS UND BÜPS": "SAKRA CHANNEL — GROUP WITH ALL SAKRAS AND BÜPS",
     "Gemeinsamer Kanal des LN-Managements mit allen, die einen Leistungsnachweis tragen — Sakras UND BÜPs (325/350). Geschäftsführung, Administrator und Teamleitung sind Mitglieder und können mitschreiben.": "Shared channel of LN management with everyone who carries a performance record — Sakras AND BÜPs (325/350). Management, administrator and team leads are members and can write here.",
@@ -8175,6 +8177,7 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    "bevorstehend": "yaklaşan",
     "Kontrolle abgeschlossen — zum Ändern zuerst wieder öffnen.": "Kontrol kapatıldı — değiştirmek için önce yeniden aç.",
     "SAKRA-KANAL — GRUPPE MIT ALLEN SAKRAS UND BÜPS": "SAKRA KANALI — TÜM SAKRA VE BÜP GRUBU",
     "Gemeinsamer Kanal des LN-Managements mit allen, die einen Leistungsnachweis tragen — Sakras UND BÜPs (325/350). Geschäftsführung, Administrator und Teamleitung sind Mitglieder und können mitschreiben.": "LN yönetiminin, hizmet belgesi taşıyan herkesle ortak kanalı — Sakralar VE BÜP'ler (325/350). Yönetim, yönetici ve ekip liderleri üyedir ve yazabilir.",
@@ -12262,6 +12265,7 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    "bevorstehend": "nadchodzące",
     "Kontrolle abgeschlossen — zum Ändern zuerst wieder öffnen.": "Kontrola zamknięta — aby zmienić, najpierw otwórz ponownie.",
     "SAKRA-KANAL — GRUPPE MIT ALLEN SAKRAS UND BÜPS": "KANAŁ SAKRA — GRUPA ZE WSZYSTKIMI SAKRAMI I BÜP",
     "Gemeinsamer Kanal des LN-Managements mit allen, die einen Leistungsnachweis tragen — Sakras UND BÜPs (325/350). Geschäftsführung, Administrator und Teamleitung sind Mitglieder und können mitschreiben.": "Wspólny kanał zarządzania LN ze wszystkimi, którzy noszą dowód wykonania — Sakrowie ORAZ BÜP (325/350). Zarząd, administrator i kierownicy zespołów są członkami i mogą pisać.",
@@ -16349,6 +16353,7 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    "bevorstehend": "viitoare",
     "Kontrolle abgeschlossen — zum Ändern zuerst wieder öffnen.": "Control închis — pentru modificări, redeschide-l mai întâi.",
     "SAKRA-KANAL — GRUPPE MIT ALLEN SAKRAS UND BÜPS": "CANAL SAKRA — GRUP CU TOȚI SAKRA ȘI BÜP",
     "Gemeinsamer Kanal des LN-Managements mit allen, die einen Leistungsnachweis tragen — Sakras UND BÜPs (325/350). Geschäftsführung, Administrator und Teamleitung sind Mitglieder und können mitschreiben.": "Canal comun al managementului LN cu toți cei care poartă un document de prestație — Sakra ȘI BÜP (325/350). Conducerea, administratorul și șefii de echipă sunt membri și pot scrie.",
