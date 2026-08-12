@@ -456,7 +456,7 @@ describe("ACTE 7 · Vorschuss partiel — le solde, la cloche et le Prüfassiste
     expect(a.status, "300 pris, 200 dus : l'affaire n'est pas close").toBe("genehmigt");
     const n = await notificationsRepository.list({ art: "ma", id: "m1" });
     expect(n.find((x) => x.typ === "vorschuss_abgezogen").text)
-      .toMatch(/200 € von 500 €/);
+      .toMatch(/200,00 € von 500,00 €/);
   });
   it("la CLOCHE du Lohn reste — le fait n'est pas réglé", async () => {
     const id = await poser();

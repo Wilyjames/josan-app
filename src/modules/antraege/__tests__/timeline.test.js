@@ -124,7 +124,7 @@ describe("§7 — les quatre interdits du Vorschuss", () => {
     // en prendre 400, même en le justifiant
     expect(vorschussAbzugFehler({ antrag: V(), monat: "2026-09", betragJetzt: 400,
       schonAbgezogen: [{ antragId: "v1", monat: "2026-08", betrag: 200 }],
-      aenderungsGrund: "Rest" })).toMatch(/mehr abziehen als offen \(400 € statt 300 €\)/);
+      aenderungsGrund: "Rest" })).toMatch(/mehr abziehen als offen \(400,00 € statt 300,00 €\)/);
   });
 
   it("un Vorschuss coupé en plusieurs fois reste UN engagement", () => {
@@ -135,7 +135,7 @@ describe("§7 — les quatre interdits du Vorschuss", () => {
     expect(r.bereits, "les coupes d'un autre Vorschuss ne comptent pas").toBe(350);
     expect(r.rest).toBe(150);
     expect(r.vollstaendig).toBe(false);
-    expect(r.text).toBe("350 € von 500 € abgezogen");
+    expect(r.text).toBe("350,00 € von 500,00 € abgezogen");
   });
   it("le reste ne devient jamais négatif", () => {
     expect(vorschussRest(V(), [{ antragId: "v1", betrag: 900 }]).rest).toBe(0);

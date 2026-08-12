@@ -7445,3 +7445,54 @@ lint 0.
 > Reste hors périmètre de cette passe : `App.jsx:5219` compose une phrase de
 > rapport avec le même `${marge} %` brut. Signalé, non corrigé — il n'appartient
 > pas à ce cockpit.
+
+---
+
+# DÉFAUT n°91 — LES PHRASES FABRIQUÉES DANS LE MOTEUR PORTAIENT DES NOMBRES BRUTS
+
+Le n°90 a corrigé les pourcentages **affichés par les composants**. Restait la
+moitié qu'on ne voit pas en lisant du JSX : les textes que la **logique**
+compose elle-même — alarmes, causes, timelines, notifications.
+
+**Mesuré en production**, panneau URSACHEN de FINALTEST-BAU-002, à dix
+centimètres d'un « 171,30 € » correctement formaté :
+
+> HAUPTURSACHE · Material: **480 €** — ohne Vergleichsbasis
+> NEBENURSACHE · Sonstige Kosten: **0.42 €** — ohne Vergleichsbasis
+> NEBENURSACHE · Pauschal-Umlage: **+0.01 €** über Plan
+> — Median vergleichbarer Baustellen: **3348.27 €**
+
+Des euros au point décimal, sans les deux décimales, **dans le panneau qui
+explique pourquoi un chantier est rouge**. Et le motif du statut lui-même
+(`Marge 4.28 % unter 5 %`) portait la même faute.
+
+`euro()` existe depuis toujours, et **les quinze fichiers concernés importaient
+déjà `format.js`** — la fonction était à portée de main, ligne du dessus.
+
+**74 occurrences, 22 fichiers** : `wirtschaft.js`, `antraege/timeline.js`,
+`lohn/pruefassistent.js`, `fuhrpark/effizienz.js`, `kraftstoff/plausibilitaet.js`,
+`unterkunft`, `projekte/nachtrag.js`, `material/bestandslage.js`, `ln/pruefscore.js`,
+`lib/diagnose.js`, `lib/konsequenzen.js`, `lib/aktionen.js`… De la paie au
+carburant, tout ce qui se dit en euros hors des composants.
+
+**Mesuré après correction, build `mVOg8YL8`, en production :**
+
+> Material: **480,00 €** · Sonstige Kosten: **0,42 €**
+> Pauschal-Umlage: **+0,01 €** über Plan — Median vergleichbarer Baustellen: **3348,27 €**
+
+**Neuf bancs figeaient l'ancien format** (« 400 € statt 300 € », « 42.5 € »,
+« 248 € verloren »…). Ils ont été mis à jour — l'attente, jamais la chose
+mesurée : le format change volontairement, et un banc qui garde un format
+périmé garde une erreur.
+
+Banc : 6 mesures (`n91-euro-in-den-texten.test.js`), dont **la règle générale**
+— un balayage de tous les `.js` du moteur qui échoue au prochain `${x} €`
+composé à la main. **5820/5820** (305 fichiers), lint 0.
+
+## Ce qui reste, et que je ne masque pas
+
+* **Prognose** — non mesurée : elle exige un projet daté (`von`/`bis`), et le
+  seul projet existant n'en a pas. Ce n'est pas un défaut, c'est sa règle ; ce
+  n'est pas un PASS non plus.
+* **`App.jsx:5219`** — une phrase de rapport compose encore `${marge} %` à la
+  main. Hors du moteur, donc hors du filet du banc ① ; signalé, non corrigé.

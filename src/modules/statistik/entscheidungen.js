@@ -11,7 +11,7 @@
 //  les seuls concernés (le responsable + la GF pour les rouges).
 // ============================================================
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
-import { clean } from "../../lib/format.js";
+import { clean, euro } from "../../lib/format.js";
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { notificationsRepository } from "../notifications/repository.js";
@@ -83,7 +83,7 @@ const _entscheidungen = {
       titel: `Entscheidung nötig: ${e.baustelle}`,
       text: `${e.problem} — Vorschlag: ${e.massnahme}`
         + (e.potenzialKosten || e.potenzialErloes
-          ? ` (Potenzial ${(e.potenzialKosten + e.potenzialErloes).toFixed(0)} €/Monat)` : ""),
+          ? ` (Potenzial ${euro((e.potenzialKosten + e.potenzialErloes).toFixed(0))}/Monat)` : ""),
       ziel: { view: "rentab" } });
     return e;
   },

@@ -24,7 +24,7 @@ import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository } from "../../lib/
 import { herkunftFelder } from "../../lib/herkunft.js";
 import { queryClient } from "../../data/queryClient.js";
 import { isoDay } from "../../lib/dates.js";
-import { clean } from "../../lib/format.js";
+import { clean, euro } from "../../lib/format.js";
 import {
   kennzeichenNorm, fahrzeugFehler, einstellungenFehler,
   zuordnungenAktualisiert, fahrzeugeSortiert, listeFuerAnfrage,
@@ -530,11 +530,11 @@ const kv = {
     const kz = fz ? fz.kennzeichen : alt.fahrzeugId;
     if (status === "geschaetzt" && alt.meldungMaId)
       fpMelden({ an: "ma:" + alt.meldungMaId, typ: "fz_panne", prioritaet: "normal",
-        titel: "Reparatur veranlasst", text: `${kz} — ${"deine Panne-Meldung ist beim Fuhrpark, Kosten geschätzt"}: ${(+neu.kosten).toFixed(2)} €`,
+        titel: "Reparatur veranlasst", text: `${kz} — ${"deine Panne-Meldung ist beim Fuhrpark, Kosten geschätzt"}: ${euro((+neu.kosten).toFixed(2))}`,
         id: `fz-panne-ma:${id}`, ziel: { tab: "profil" } });
     if (status === "an_leitung")
       fpMelden({ an: "dispo:chefin", typ: "fz_panne", prioritaet: "hoch",
-        titel: "Reparatur-Rechnung zur Freigabe", text: `${kz} — ${(+(neu.kosten || 0)).toFixed(2)} € · ${clean(alt.beschreibung).slice(0, 80)}`,
+        titel: "Reparatur-Rechnung zur Freigabe", text: `${kz} — ${euro((+(neu.kosten || 0)).toFixed(2))} · ${clean(alt.beschreibung).slice(0, 80)}`,
         id: `fz-panne-leitung:${id}`, ziel: { view: "fzereignis" } });
     // CORRECTION 25.07 : la chaîne s'arrêtait ici. Celui qui a SIGNALÉ la panne
     // apprenait qu'on estimait les frais, puis plus rien — il ne savait jamais

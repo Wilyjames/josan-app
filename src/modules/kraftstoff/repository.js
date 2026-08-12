@@ -979,7 +979,7 @@ const _kraftstoffRepositoryRoh = {
     if (neu.maId) await melde({ an: "ma:" + neu.maId, typ: "kraftstoff_rueckzahlung",
       prioritaet: "kritisch", id: "ks-rueckzahlung:" + anfrageId,
       titel: "Kraftstoff zurückzahlen",
-      text: `${neu.betrag.toFixed(2)} € — ${neu.grund || "Schicht entfallen"}. Bitte zurückzahlen oder mit dem Kraftstoff-Manager klären.`,
+      text: `${euro(neu.betrag.toFixed(2))} — ${neu.grund || "Schicht entfallen"}. Bitte zurückzahlen oder mit dem Kraftstoff-Manager klären.`,
       ziel: { tab: "antr", bereich: "kraftstoff" } });
     return neu;
   },
@@ -991,7 +991,7 @@ const _kraftstoffRepositoryRoh = {
     await sSet(FUELREQ_KEY, { ...S, rueckzahlungen: S.rueckzahlungen.map((r) => (r.id === id ? neu : r)) });
     if (neu.maId) await melde({ an: "ma:" + neu.maId, typ: "kraftstoff_rueckzahlung",
       prioritaet: "normal", id: "ks-rueckzahlung:" + neu.anfrageId,
-      titel: "Rückzahlung verbucht", text: `${(+neu.betrag).toFixed(2)} € — ${neu.erledigtArt}. Danke!`,
+      titel: "Rückzahlung verbucht", text: `${euro((+neu.betrag).toFixed(2))} — ${neu.erledigtArt}. Danke!`,
       ziel: { tab: "antr", bereich: "kraftstoff" } });
     return neu;
   },

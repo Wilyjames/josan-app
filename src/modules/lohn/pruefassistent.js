@@ -6,7 +6,7 @@
 //  ne montre QUE ceux-là. Chaque trouvaille porte le nom du Mitarbeiter
 //  et de quoi la vérifier — jamais un chiffre corrigé en douce.
 // ============================================================
-import { clean } from "../../lib/format.js";
+import { clean, euro } from "../../lib/format.js";
 import { isoDay } from "../../lib/dates.js";
 
 const norm = (s) => clean(s).toLowerCase();
@@ -211,7 +211,7 @@ export function lohnAnomalien(zeilen = [], regeln = null, heute = null) {
       const anteil = (+z.zuschlaege) / (+z.brutto);
       if (anteil > R.zuschlagUngewoehnlich)
         add(z, "zuschlag_ungewoehnlich", "mittel",
-          `Zuschläge ${Math.round(anteil * 100)} % vom Brutto (${R2(z.zuschlaege)} €)`,
+          `Zuschläge ${Math.round(anteil * 100)} % vom Brutto (${euro(R2(z.zuschlaege))})`,
           // Le détail des majorations, ligne par ligne, est au Nachweis — et
           // la recherche du module y amène la PERSONNE, pas juste l'écran.
           { lohnSeg: "nachweis", name: clean(z.name) });
@@ -229,13 +229,13 @@ export function lohnAnomalien(zeilen = [], regeln = null, heute = null) {
     // ⑦ Vorschuss approuvé non traité
     if (+z.vorschussOffen > 0)
       add(z, "vorschuss_offen", "hoch",
-        `Vorschuss ${R2(z.vorschussOffen)} € genehmigt, aber nicht abgezogen`,
+        `Vorschuss ${euro(R2(z.vorschussOffen))} genehmigt, aber nicht abgezogen`,
         { lohnSeg: "abzuege", name: clean(z.name) });
 
     // ⑧ retenue carburant en attente
     if (+z.kraftstoffAbzugOffen > 0)
       add(z, "kraftstoff_abzug_offen", "mittel",
-        `Kraftstoff-Abzug ${R2(z.kraftstoffAbzugOffen)} € steht aus`,
+        `Kraftstoff-Abzug ${euro(R2(z.kraftstoffAbzugOffen))} steht aus`,
         // La retenue se décide dans Kraftstoff, pas dans le Lohn : celui-ci ne
         // fait que constater qu'elle n'est pas arrivée.
         { view: "fuel" });
@@ -251,7 +251,7 @@ export function lohnAnomalien(zeilen = [], regeln = null, heute = null) {
     if (z.zulageErwartet != null && z.zulageGezahlt != null
       && R2(z.zulageErwartet) !== R2(z.zulageGezahlt))
       add(z, "zulage_falsch", "hoch",
-        `${clean(z.funktion) || "Funktion"}: ${R2(z.zulageGezahlt)} € statt ${R2(z.zulageErwartet)} €`,
+        `${clean(z.funktion) || "Funktion"}: ${euro(R2(z.zulageGezahlt))} statt ${euro(R2(z.zulageErwartet))}`,
         // Le Zusatz par code ET par Mitarbeiter vit aux Stundenlöhne.
         { view: "loehne" });
   }
@@ -329,9 +329,9 @@ export function lohnSimulation({ zeilen = [], anomalien = [], vormonatBrutto = n
  *  clair, ligne par ligne, tel que le concept l'écrit. */
 export function lohnErklaerung({ grundlohn = 0, zulagen = [], zuschlagProzent = 0,
   stunden = 0 } = {}) {
-  const zeilen = [{ label: "Grundlohn", wert: `${R2(grundlohn)} €` }];
+  const zeilen = [{ label: "Grundlohn", wert: `${euro(R2(grundlohn))}` }];
   for (const z of zulagen || [])
-    zeilen.push({ label: clean(z.label) || "Zulage", wert: `+${R2(z.betrag)} €` });
+    zeilen.push({ label: clean(z.label) || "Zulage", wert: `+${euro(R2(z.betrag))}` });
   const basis = R2(+grundlohn + (zulagen || []).reduce((s, z) => s + (+z.betrag || 0), 0));
   if (+zuschlagProzent > 0)
     zeilen.push({ label: "Zuschlag", wert: `+${R2(zuschlagProzent)} %` });

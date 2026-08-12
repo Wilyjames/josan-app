@@ -11,7 +11,7 @@
 //  D'où deux niveaux : « identique » (le hash) et « très probablement le
 //  même document » (l'identité économique).
 // ============================================================
-import { clean } from "../../lib/format.js";
+import { clean, euro } from "../../lib/format.js";
 
 const norm = (s) => clean(s).toLowerCase().replace(/\s+/g, " ");
 const tag = (d) => String(d || "").slice(0, 10);
@@ -59,7 +59,7 @@ export function dubletten(dateien = []) {
     .map((g) => ({ ...g, anzahl: g.dateien.length,
       betragCt: +((g.dateien[0] || {}).betragCt) || 0,
       text: `${g.dateien.length}× ${clean(g.dateien[0].name) || "Dokument"}`
-        + (+g.dateien[0].betragCt ? ` (${R2(g.dateien[0].betragCt / 100)} €)` : "")
+        + (+g.dateien[0].betragCt ? ` (${euro(R2(g.dateien[0].betragCt / 100))})` : "")
         + ` — ${g.grund}` }))
     // le certain d'abord, puis le plus gros montant
     .sort((a, b) => (a.art === DUBLETTE_SICHER ? -1 : 1) - (b.art === DUBLETTE_SICHER ? -1 : 1)

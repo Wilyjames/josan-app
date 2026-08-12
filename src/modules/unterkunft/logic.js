@@ -12,7 +12,7 @@
 //      vertragsEnde,                    — "YYYY-MM-DD" ou "" (sans terme)
 //      belegungen: [{ maId, name, von, bis }] }   — périodes d'occupation
 // ============================================================
-import { clean } from "../../lib/format.js";
+import { clean, euro } from "../../lib/format.js";
 import { isoDay } from "../../lib/dates.js";
 import { naehe } from "../../lib/geo.js";
 
@@ -104,12 +104,12 @@ export function verschwendung(unterkuenfte, { datum = new Date(), baustellenAkti
     // ① VIDE : ça coûte, personne n'y dort.
     if (kosten > 0 && belegt === 0)
       funde.push({ typ: "leer", unterkunftId: u.id, name: u.name, kostenMonat: kosten,
-        text: `${u.name}: leer — ${kosten} €/Monat für niemanden` });
+        text: `${u.name}: leer — ${euro(kosten)}/Monat für niemanden` });
     // ② SOUS-OCCUPÉE : moins de la moitié des places.
     else if (quote != null && quote < 0.5 && belegt > 0)
       funde.push({ typ: "unterbelegt", unterkunftId: u.id, name: u.name,
         belegt, plaetze: +u.plaetze, kostenJeKopf: kostenJeKopf(u, heute, zuordnungen),
-        text: `${u.name}: ${belegt}/${u.plaetze} belegt — ${kostenJeKopf(u, heute, zuordnungen)} € je Kopf` });
+        text: `${u.name}: ${belegt}/${u.plaetze} belegt — ${euro(kostenJeKopf(u, heute, zuordnungen))} je Kopf` });
     // ③ SANS BAUSTELLE ACTIVE : son chantier n'existe plus au plan.
     if (aktiv && clean(u.baustelle) && !aktiv.has(clean(u.baustelle).toLowerCase()))
       funde.push({ typ: "unnoetig", unterkunftId: u.id, name: u.name, baustelle: u.baustelle,
@@ -120,7 +120,7 @@ export function verschwendung(unterkuenfte, { datum = new Date(), baustellenAkti
       && (!clean(u.baustelle) || (aktiv && !aktiv.has(clean(u.baustelle).toLowerCase()))))
       funde.push({ typ: "nutzlos", unterkunftId: u.id, name: u.name,
         kostenMonat: kosten,
-        text: `${u.name}: nutzlos — leer und ohne aktive Baustelle (${kosten} €/Monat)` });
+        text: `${u.name}: nutzlos — leer und ohne aktive Baustelle (${euro(kosten)}/Monat)` });
     // ④ CONTRAT QUI EXPIRE : décider avant l'échéance, pas après.
     if (u.vertragsEnde) {
       const rest = Math.round((new Date(u.vertragsEnde + "T00:00:00") - new Date(heute + "T00:00:00")) / 86400000);
@@ -661,7 +661,7 @@ export function unterkunftZusammenlegung(unterkuenfte = [], zuordnungen = [],
         text: `${a.u.name}: ${a.score.tatsaechlich}/${a.score.kapazitaet} · ${z.u.name}: ${z.score.tatsaechlich}/${z.score.kapazitaet}`
           + (km != null ? ` · ${km} km` : "")
           + ` — ${koepfe} Mitarbeiter passen in ${z.u.name}`
-          + (ersparnis > 0 ? ` (spart ${ersparnis} €/Monat)` : "") });
+          + (ersparnis > 0 ? ` (spart ${euro(ersparnis)}/Monat)` : "") });
     }
   }
   // le plus gros gain d'abord ; à gain égal, le trajet le plus court
@@ -702,6 +702,6 @@ export function kuendigungsEmpfehlung(u, zuordnungen = [], vertraege = [],
     monatsKosten, unnoetigKosten, dringend, verpasst,
     text: `${u.name}: wird nach dem ${bedarfsEnde} voraussichtlich nicht mehr gebraucht`
       + (deadline ? ` · kündbar bis ${deadline}` : "")
-      + (unnoetigKosten > 0 ? ` · sonst ${unnoetigKosten} € unnötig` : "")
+      + (unnoetigKosten > 0 ? ` · sonst ${euro(unnoetigKosten)} unnötig` : "")
       + (verpasst ? " — Frist bereits verstrichen" : "") };
 }

@@ -200,7 +200,7 @@ describe("S242 · fonction réelle différente · S243 · Zuschlag inhabituel", 
     const a = lohnAnomalien([{ maId: "m1", name: "Anna", funktion: "ATWS",
       zulageErwartet: 2, zulageGezahlt: 0 }]);
     expect(a[0]).toMatchObject({ typ: "zulage_falsch", schwere: "hoch" });
-    expect(a[0].text).toMatch(/ATWS: 0 € statt 2 €/);
+    expect(a[0].text).toMatch(/ATWS: 0,00 € statt 2,00 €/);
   });
   it("égales, elles ne disent rien", () => {
     expect(anomalie({ zulageErwartet: 2, zulageGezahlt: 2 })).toEqual([]);
@@ -244,7 +244,7 @@ describe("S237 · Vorschuss approuvé mais NON déduit", () => {
   it("le Prüfassistent le réclame, chiffré", () => {
     const a = lohnAnomalien([{ maId: "m1", name: "Anna", vorschussOffen: 500 }]);
     expect(a[0]).toMatchObject({ typ: "vorschuss_offen", schwere: "hoch" });
-    expect(a[0].text).toMatch(/500 € genehmigt, aber nicht abgezogen/);
+    expect(a[0].text).toMatch(/500,00 € genehmigt, aber nicht abgezogen/);
   });
   it("la simulation dit ce que le mois coûte VRAIMENT avant de fermer", () => {
     const s = lohnSimulation({ zeilen: [{ brutto: 3000 }, { brutto: 2000 }],
@@ -260,7 +260,7 @@ describe("S238 · Vorschuss déduit DEUX FOIS", () => {
   it("deux fois le MÊME MOIS est refusé, avec le montant déjà pris", () => {
     expect(vorschussAbzugFehler({ antrag, monat: "2026-08",
       schonAbgezogen: [{ antragId: "v1", monat: "2026-08", betrag: 500 }] }))
-      .toMatch(/bereits im Lohn 2026-08 abgezogen \(500 €\)/);
+      .toMatch(/bereits im Lohn 2026-08 abgezogen \(500,00 €\)/);
   });
   it("mais une 2e TRANCHE le mois suivant reste permise — c'est un seul engagement", () => {
     expect(vorschussAbzugFehler({ antrag, monat: "2026-09",
@@ -318,7 +318,7 @@ describe("S238 · Vorschuss déduit DEUX FOIS", () => {
     expect(a.abzuege).toHaveLength(1);
     const n = await notificationsRepository.list({ art: "ma", id: "m1" });
     const m = n.find((x) => x.typ === "vorschuss_abgezogen");
-    expect(m.text, "le Mitarbeiter sait ce qu'il doit encore").toMatch(/200 € von 500 €/);
+    expect(m.text, "le Mitarbeiter sait ce qu'il doit encore").toMatch(/200,00 € von 500,00 €/);
   });
   it("la 2e tranche le mois suivant solde, et l'histoire garde les DEUX", async () => {
     await sonstigeAntraegeRepository.antragStellen({ typ: "vorschuss", name: "Anna",
@@ -361,7 +361,7 @@ describe("S239 · Kraftstoffabzug proposé · S240 · confirmé · S241 · confi
   it("une retenue carburant en attente est réclamée par le Prüfassistent", () => {
     const a = lohnAnomalien([{ maId: "m1", name: "Anna", kraftstoffAbzugOffen: 62.4 }]);
     expect(a[0].typ).toBe("kraftstoff_abzug_offen");
-    expect(a[0].text).toMatch(/62.4 €/);
+    expect(a[0].text).toMatch(/62,40 €/);
   });
 });
 

@@ -19,7 +19,7 @@ describe("§12.3 — le Verlauf dit ce que ça a ENTRAÎNÉ", () => {
   it("l'exemple du concept, mot pour mot", () => {
     const k = konsequenzen({ bestaetigungenZurueck: 6, fahrgemeinschaft: true,
       kraftstoffCt: 4250 });
-    expect(k.text).toBe("6 Bestätigung(en) zurückgesetzt, Fahrgemeinschaft muss neu geprüft werden, Kraftstoff neu berechnet (42.5 €)");
+    expect(k.text).toBe("6 Bestätigung(en) zurückgesetzt, Fahrgemeinschaft muss neu geprüft werden, Kraftstoff neu berechnet (42,50 €)");
   });
   it("les gens d'abord — ce sont eux qui appellent le lendemain", () => {
     const k = konsequenzen({ bestaetigungenZurueck: 2, betroffene: ["Anna", "Bernd"] });
@@ -99,7 +99,7 @@ describe("§12.1 — les doublons, et la qualité", () => {
       { id: "2", name: "scan.pdf", lieferant: "SHELL", referenz: "re-2291", betragCt: 8240 }]);
     expect(d).toHaveLength(1);
     expect(d[0].art).toBe(DUBLETTE_WAHRSCHEINLICH);
-    expect(d[0].text).toContain("82.4 €");
+    expect(d[0].text).toContain("82,40 €");
   });
   it("sans référence : fournisseur, montant et jour identiques", () => {
     const d = dubletten([
@@ -196,8 +196,8 @@ describe("§9.4 — le Forecast sépare l'acquis de l'espoir", () => {
     expect(f.kostenGesamtCt).toBe(6000000);
     expect(f.margeSicherCt).toBe(1000000);
     expect(f.margeMoeglichCt).toBe(2500000);
-    expect(f.text).toContain("10000 € Marge gesichert");
-    expect(f.text).toContain("bis 25000 €");
+    expect(f.text).toContain("10000,00 € Marge gesichert");
+    expect(f.text).toContain("bis 25000,00 €");
   });
   it("UN NACHTRAG NON ACCORDÉ N'EST PAS DE LA RECETTE", () => {
     const f = forecast({ erloesGesichertCt: 100000, nachtraege: [
@@ -213,7 +213,7 @@ describe("§9.4 — le Forecast sépare l'acquis de l'espoir", () => {
     const f = forecast({ budgetCt: 500000, istKostenCt: 600000 });
     expect(f.ueberBudget).toBe(true);
     expect(f.budgetQuote).toBe(120);
-    expect(f.text).toContain("Budget um 1000 € überschritten");
+    expect(f.text).toContain("Budget um 1000,00 € überschritten");
   });
   it("sans budget, on ne juge pas d'un dépassement", () => {
     const f = forecast({ istKostenCt: 600000 });

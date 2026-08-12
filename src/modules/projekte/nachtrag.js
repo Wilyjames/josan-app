@@ -14,7 +14,7 @@
 //  → Genehmigt/Abgelehnt. Et le point qui ne se négocie pas :
 //  L'ERLÖS N'EXISTE QUE SI C'EST GENEHMIGT.
 // ============================================================
-import { clean } from "../../lib/format.js";
+import { clean, euro } from "../../lib/format.js";
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 const norm = (s) => clean(s).toLowerCase();
@@ -118,7 +118,7 @@ export function nachtragErkennen({ plan = {}, ist = {}, saetze = {} } = {}, rege
     ohneBetrag: funde.filter((f) => f.betragCt == null).map((f) => f.wort),
     text: funde.length
       ? `${funde.length} Hinweis(e) auf einen Nachtrag`
-        + (summeCt ? `, mindestens ${R2(summeCt / 100)} €` : "")
+        + (summeCt ? `, mindestens ${euro(R2(summeCt / 100))}` : "")
       : "kein Nachtrag erkennbar",
   };
 }
@@ -209,13 +209,13 @@ export function forecast({ budgetCt = 0, istKostenCt = 0, restKostenCt = 0,
     nachtragGenehmigtCt, nachtragOffenCt,
     margeSicherCt, margeMoeglichCt,
     // la phrase qui empêche de confondre les deux
-    text: `${R2(margeSicherCt / 100)} € Marge gesichert`
+    text: `${euro(R2(margeSicherCt / 100))} Marge gesichert`
       + (erloesMoeglichCt
-        ? ` — bis ${R2(margeMoeglichCt / 100)} €, wenn ${R2(erloesMoeglichCt / 100)} € offene Erlöse kommen`
+        ? ` — bis ${euro(R2(margeMoeglichCt / 100))}, wenn ${euro(R2(erloesMoeglichCt / 100))} offene Erlöse kommen`
         : "")
-      + (B > 0 && kostenGesamt > B ? ` · Budget um ${R2((kostenGesamt - B) / 100)} € überschritten` : ""),
+      + (B > 0 && kostenGesamt > B ? ` · Budget um ${euro(R2((kostenGesamt - B) / 100))} überschritten` : ""),
     hinweis: nachtragOffenCt
-      ? `${R2(nachtragOffenCt / 100)} € Nachträge sind noch nicht genehmigt — sie zählen erst mit dem Ja des Kunden.`
+      ? `${euro(R2(nachtragOffenCt / 100))} Nachträge sind noch nicht genehmigt — sie zählen erst mit dem Ja des Kunden.`
       : "",
   };
 }
@@ -260,7 +260,7 @@ export function nachtragUebersicht(nachtraege = [], { heute = new Date(), altAbT
   }
   return { ...zaehler, genehmigtCt, offenCt,
     liegenGeblieben: liegenGeblieben.sort((a, b) => b.tage - a.tage),
-    text: `${R2(genehmigtCt / 100)} € genehmigt`
-      + (offenCt ? `, ${R2(offenCt / 100)} € noch offen` : "")
+    text: `${euro(R2(genehmigtCt / 100))} genehmigt`
+      + (offenCt ? `, ${euro(R2(offenCt / 100))} noch offen` : "")
       + (liegenGeblieben.length ? ` — ${liegenGeblieben.length} liegen seit über ${altAbTagen} Tagen` : "") };
 }

@@ -14,7 +14,7 @@
 //  Et la règle qui protège tout le reste : UN ÉVÉNEMENT NE SE MODIFIE
 //  PAS. Une correction crée un nouvel événement qui pointe l'ancien.
 // ============================================================
-import { clean } from "../lib/format.js";
+import { clean, euro } from "../lib/format.js";
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 
@@ -34,7 +34,7 @@ export function konsequenzen(wirkung = {}) {
     P("bestaetigung", `${w.bestaetigungenZurueck} Bestätigung(en) zurückgesetzt`);
   if (w.fahrgemeinschaft) P("fahrgemeinschaft", "Fahrgemeinschaft muss neu geprüft werden");
   if (w.kraftstoffCt != null && +w.kraftstoffCt !== 0)
-    P("kraftstoff", `Kraftstoff neu berechnet (${R2(+w.kraftstoffCt / 100)} €)`);
+    P("kraftstoff", `Kraftstoff neu berechnet (${euro(R2(+w.kraftstoffCt / 100))})`);
   if (w.unterkunft) P("unterkunft", "Unterkunft betroffen");
   if (+w.material > 0) P("material", `${w.material} Material-Position(en) betroffen`);
   if (w.lohnStunden != null && +w.lohnStunden !== 0)

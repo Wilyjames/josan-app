@@ -5,7 +5,7 @@
 //  quand, qui, ancien → nouveau, motif. Écritures sérialisées.
 // ============================================================
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
-import { clean } from "../../lib/format.js";
+import { clean, euro } from "../../lib/format.js";
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { unterkunftFehler, deckt, tagVorher, kapazitaetsBilanz,
@@ -404,8 +404,8 @@ const _vertraege = {
     if (fehler) throw new Error(fehler);
     await sSet(UNTERKUNFT_VERTRAG_KEY, { vertraege: alt.map((x) => (x.id === id ? nv : x)) });
     await logEreignis({ domaene: "unterkunft", aktion: "vertrag_geaendert", akteur, ref: id,
-      vorher: `${v.betrag} € · ${v.von}→${v.bis || "offen"}`,
-      nachher: `${nv.betrag} € · ${nv.von}→${nv.bis || "offen"}`,
+      vorher: `${euro(v.betrag)} · ${v.von}→${v.bis || "offen"}`,
+      nachher: `${euro(nv.betrag)} · ${nv.von}→${nv.bis || "offen"}`,
       details: { felder: Object.keys(patch || {}) } });
     invalidiere();
     return nv;

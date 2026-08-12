@@ -8,7 +8,7 @@
 import { sGet, sSet, DEMO, seriellesRepository } from "../../lib/storage.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { queryClient } from "../../data/queryClient.js";
-import { clean } from "../../lib/format.js";
+import { clean, euro } from "../../lib/format.js";
 import { antragFehler, puenktlichkeit, abzugFaelligkeit, naechsteFaelligkeit } from "./logic.js";
 // §7 — les quatre interdits du Vorschuss, et le chemin autorisé des statuts.
 import { vorschussAbzugFehler, antragUebergangFehler, vorschussRest,
@@ -104,7 +104,7 @@ const kv = {
       typ: "antrag_neu", prioritaet: "wichtig",
       titel: neu.typ === "vorschuss" ? "Neuer Vorschuss-Antrag" : "Neuer Schichttausch-Antrag",
       text: `${neu.name || "Mitarbeiter"}`
-        + (neu.typ === "vorschuss" && neu.betrag != null ? ` — ${neu.betrag} €` : "")
+        + (neu.typ === "vorschuss" && neu.betrag != null ? ` — ${euro(neu.betrag)}` : "")
         + (neu.grund ? ` · ${neu.grund}` : ""),
       ziel: { view: "antr" },
     };
@@ -248,7 +248,7 @@ const kv = {
       await melde({ an: "dispo:lohn", typ: "vorschuss_genehmigt", prioritaet: "wichtig",
         id: "antrag-lohn:" + neu.id,
         titel: "Vorschuss genehmigt — vom Lohn abziehen",
-        text: `${neu.name || "Mitarbeiter"}${neu.betrag != null ? ` — ${neu.betrag} €` : ""}`
+        text: `${neu.name || "Mitarbeiter"}${neu.betrag != null ? ` — ${euro(neu.betrag)}` : ""}`
           + (neu.abzugFaellig ? ` · fällig ${neu.abzugFaellig}` : ""),
         ziel: { view: "lohnauto" } });
     return neu;
@@ -385,9 +385,9 @@ const kv = {
       await melde({ an: "ma:" + neu.mitarbeiterId, typ: "vorschuss_abgezogen", prioritaet: "info",
         id: "vorschuss-abzug:" + neu.id,
         titel: "Vorschuss vom Lohn abgezogen",
-        text: `${abzugBetrag} € wurde mit dem Gehalt am 15. verrechnet.`
+        text: `${euro(abzugBetrag)} wurde mit dem Gehalt am 15. verrechnet.`
           // ce qu'il RESTE se dit au Mitarbeiter : c'est son argent.
-          + (nachher.vollstaendig ? "" : ` Offen bleiben ${nachher.rest} € von ${nachher.soll} €.`),
+          + (nachher.vollstaendig ? "" : ` Offen bleiben ${euro(nachher.rest)} von ${euro(nachher.soll)}.`),
         ziel: { tab: "antr" } });
     // §11.1 — LE FAIT EST RÉGLÉ : la cloche « Vorschuss genehmigt — vom
     // Lohn abziehen » n'a plus d'objet. Elle se retire, elle n'attend pas

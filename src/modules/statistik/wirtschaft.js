@@ -9,7 +9,7 @@
 //  une deuxième saisie. La SIMULATION (§L) est pure par construction :
 //  elle rend un nouveau calcul, jamais une écriture.
 // ============================================================
-import { clean } from "../../lib/format.js";
+import { clean, euro, prozent } from "../../lib/format.js";
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 
@@ -44,7 +44,7 @@ export function doppelVerdacht(positionen = []) {
     const ids = [...new Set(liste.map((p) => p.id))];
     if (ids.length > 1)
       out.push({ typ: "gleiche_identitaet", quelle: ident, positionen: ids,
-        text: `${liste[0].kategorie} · ${R2(liste[0].betrag)} € — zwei Positionen mit IDENTISCHER Kosten-Identität (${ident}) — sicher doppelt.` });
+        text: `${liste[0].kategorie} · ${euro(liste[0].betrag)} — zwei Positionen mit IDENTISCHER Kosten-Identität (${ident}) — sicher doppelt.` });
   }
   const jeQuelle = new Map();
   for (const p of positionen || []) {
@@ -77,7 +77,7 @@ export function doppelVerdacht(positionen = []) {
     if (liste.length > 1 && quellen.size > 1) {
       const arten = [...new Set(liste.map((p) => clean(p.kategorie)))];
       out.push({ typ: "gleicher_betrag", positionen: liste.map((p) => p.id),
-        text: `${arten.join("/")} · ${R2(liste[0].betrag)} € zweimal im selben Monat auf ${liste[0].baustelle} (${[...quellen].join(" + ")}) — doppelt?` });
+        text: `${arten.join("/")} · ${euro(liste[0].betrag)} zweimal im selben Monat auf ${liste[0].baustelle} (${[...quellen].join(" + ")}) — doppelt?` });
     }
   }
 
@@ -115,7 +115,7 @@ export function doppelVerdacht(positionen = []) {
     if (liste.length < 2) continue;
     const p = liste[0];
     out.push({ typ: "gleiche_handerfassung", positionen: liste.map((x) => x.id),
-      text: `${clean(p.bezeichnung) || clean(p.kategorie)} · ${R2(p.betrag)} € — `
+      text: `${clean(p.bezeichnung) || clean(p.kategorie)} · ${euro(p.betrag)} — `
         + `${liste.length}× von Hand am selben Tag erfasst (${String(p.datum || "").slice(0, 10)}) — doppelt?` });
   }
   return out;
@@ -143,16 +143,16 @@ export function baustellenStatus({ marge = null, prognoseMarge = null,
   const gruende = [];
   let stufe = "gruen";
   if (marge == null) { stufe = "unvollstaendig"; gruende.push("keine Marge berechenbar — Daten fehlen"); }
-  else if (marge < R.margeOrange) { stufe = "rot"; gruende.push(`Marge ${marge} % unter ${R.margeOrange} %`); }
-  else if (marge < R.margeGruen) { stufe = "orange"; gruende.push(`Marge ${marge} % unter ${R.margeGruen} %`); }
+  else if (marge < R.margeOrange) { stufe = "rot"; gruende.push(`Marge ${prozent(marge)} unter ${prozent(R.margeOrange)}`); }
+  else if (marge < R.margeGruen) { stufe = "orange"; gruende.push(`Marge ${prozent(marge)} unter ${prozent(R.margeGruen)}`); }
   // la Prognose peut DÉGRADER, jamais embellir (§H).
   if (prognoseMarge != null && prognoseMarge < R.margeOrange && stufe !== "rot") {
-    stufe = "rot"; gruende.push(`Prognose ${prognoseMarge} % — Verlust absehbar`);
+    stufe = "rot"; gruende.push(`Prognose ${prozent(prognoseMarge)} — Verlust absehbar`);
   } else if (prognoseMarge != null && prognoseMarge < R.margeGruen && stufe === "gruen") {
-    stufe = "orange"; gruende.push(`Prognose ${prognoseMarge} % unter Ziel`);
+    stufe = "orange"; gruende.push(`Prognose ${prozent(prognoseMarge)} unter Ziel`);
   }
   const provisorisch = datenQualitaet != null && datenQualitaet < R.qualitaetMin;
-  if (provisorisch) gruende.push(`Datenqualität ${datenQualitaet} % — Bild unvollständig`);
+  if (provisorisch) gruende.push(`Datenqualität ${prozent(datenQualitaet)} — Bild unvollständig`);
   return { stufe, provisorisch, gruende };
 }
 
@@ -187,14 +187,14 @@ export function ursachenAnalyse({ zeilen = [], erloesOffen = 0, erloesGruende = 
     const ohneBasis = !!z.unsicher && !(+z.soll > 0);
     ursachen.push({ bereich: z.kostenart, abweichung: abw,
       text: ohneBasis
-        ? `${z.kostenart}: ${abw} € — ohne Vergleichsbasis`
-        : `${z.kostenart}: +${abw} € über Plan${z.hinweis ? " — " + z.hinweis : ""}`,
+        ? `${z.kostenart}: ${euro(abw)} — ohne Vergleichsbasis`
+        : `${z.kostenart}: +${euro(abw)} über Plan${z.hinweis ? " — " + z.hinweis : ""}`,
       art: z.strukturell ? "strukturell" : "punktuell",
       unsicher: !!z.unsicher });
   }
   if (erloesOffen > 0)
     ursachen.push({ bereich: "Erlöse", abweichung: R2(erloesOffen),
-      text: `Erlöse: ${R2(erloesOffen)} € nicht gesichert${erloesGruende.length ? " — " + erloesGruende.join(", ") : ""}`,
+      text: `Erlöse: ${euro(erloesOffen)} nicht gesichert${erloesGruende.length ? " — " + erloesGruende.join(", ") : ""}`,
       art: "punktuell", unsicher: false });
   ursachen.sort((a, b) => b.abweichung - a.abweichung);
   return ursachen.map((u, i) => ({ ...u, rang: i === 0 ? "hauptursache" : "nebenursache" }));
@@ -335,7 +335,7 @@ export function ursachenAusVergleich({ posten = [], erloesOffen = 0, erloesGruen
   return ursachenAnalyse({
     zeilen: (posten || []).map((p) => ({ kostenart: p.label,
       soll: +p.median || 0, ist: +p.wert || 0,
-      hinweis: p.median > 0 ? `Median vergleichbarer Baustellen: ${R2(p.median)} €` : "",
+      hinweis: p.median > 0 ? `Median vergleichbarer Baustellen: ${euro(p.median)}` : "",
       strukturell: p.median > 0 && p.wert >= p.median * 1.5,
       unsicher: !(p.median > 0) })),
     erloesOffen, erloesGruende });
@@ -354,20 +354,20 @@ export function wirtschaftsAlarme({ rows = [], nichtZugeordnet = 0,
     if (r.prognose && r.prognose.marge != null && r.prognose.marge < R.margeOrange
       && r.marge != null && r.marge >= R.margeOrange)
       alarme.push({ typ: "prognose_rot", baustelle: r.baustelle, prio: "wichtig",
-        text: `${r.baustelle}: aktuell ${r.marge} % Marge, aber die Prognose fällt auf ${r.prognose.marge} % — Gegensteuern jetzt.` });
+        text: `${r.baustelle}: aktuell ${prozent(r.marge)} Marge, aber die Prognose fällt auf ${prozent(r.prognose.marge)} — Gegensteuern jetzt.` });
     if (r.status && r.status.stufe === "rot" && !r.entscheidungenOffen)
       alarme.push({ typ: "rot_ohne_entscheidung", baustelle: r.baustelle, prio: "wichtig",
         text: `${r.baustelle} ist rot — und ohne offene Entscheidung (Regel 13).` });
     if (r.erloesOffen > 0 && (!(r.erloes > 0) || r.erloesOffen >= r.erloes * 0.1))
       alarme.push({ typ: "erloes_offen", baustelle: r.baustelle, prio: "info",
-        text: `${r.baustelle}: ${R2(r.erloesOffen)} € Erlöse noch nicht gesichert.` });
+        text: `${r.baustelle}: ${euro(r.erloesOffen)} Erlöse noch nicht gesichert.` });
     if (r.qualitaet && r.qualitaet.prozent < R.qualitaetMin)
       alarme.push({ typ: "daten_unvollstaendig", baustelle: r.baustelle, prio: "info",
-        text: `${r.baustelle}: Datenqualität ${r.qualitaet.prozent} % — ${(r.qualitaet.fehlend || []).slice(0, 3).join(", ") || "Angaben fehlen"}.` });
+        text: `${r.baustelle}: Datenqualität ${prozent(r.qualitaet.prozent)} — ${(r.qualitaet.fehlend || []).slice(0, 3).join(", ") || "Angaben fehlen"}.` });
   }
   if (nichtZugeordnet > 0)
     alarme.push({ typ: "nicht_zugeordnet", baustelle: null, prio: "wichtig",
-      text: `${R2(nichtZugeordnet)} € Kosten sind keiner Baustelle zugeordnet — sie verschwinden nicht, sie warten (Regel 8).` });
+      text: `${euro(nichtZugeordnet)} Kosten sind keiner Baustelle zugeordnet — sie verschwinden nicht, sie warten (Regel 8).` });
   if (clean(offeneStundenText))
     alarme.push({ typ: "stunden_ohne_ln", baustelle: null, prio: "info", text: clean(offeneStundenText) });
   const prioRang = { wichtig: 0, info: 1 };
@@ -397,7 +397,7 @@ export function verwaltungsPauschale({ zeilen = [], regeln = null, monat = "",
     out.push({ id: `verwaltung:pauschale:${clean(z.baustelle).toLowerCase()}:${monat || "gesamt"}`,
       kategorie: "verwaltung", baustelle: z.baustelle, betrag: R2(betrag),
       bezeichnung: `Verwaltung (${R.verwaltungMethode === "prozent_erloes" ? wert + " % vom Erlös"
-        : R.verwaltungMethode === "je_schicht" ? wert + " € je Schicht" : wert + " € im Monat"})`,
+        : R.verwaltungMethode === "je_schicht" ? euro(wert) + " je Schicht" : euro(wert) + " im Monat"})`,
       quelle: "statistik_regel", erstelltRolle: "statistiker",
       pauschalisiert: true, abgeleitet: true });
   }

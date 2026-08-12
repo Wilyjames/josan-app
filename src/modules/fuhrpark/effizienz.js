@@ -12,7 +12,7 @@
 //  Rien n'est décidé ici : chaque constat porte une EMPFEHLUNG, et
 //  l'attribution reste validée par le Fuhrpark (§4.1 in fine).
 // ============================================================
-import { clean } from "../../lib/format.js";
+import { clean, euro } from "../../lib/format.js";
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 
@@ -70,10 +70,10 @@ export function fahrzeugEffizienz(fahrzeug, daten = {}, regeln = null, { sitzeFn
   const kostenMonat = +d.kostenMonat || 0;
   const kostenProKm = km > 0 && kostenMonat > 0 ? R2(kostenMonat / km) : null;
   if (kostenProKm != null) {
-    if (kostenProKm > R.kostenProKmHoch) add(-20, `${kostenProKm} € je km — über dem Richtwert`);
-    else add(10, `${kostenProKm} € je km`);
+    if (kostenProKm > R.kostenProKmHoch) add(-20, `${euro(kostenProKm)} je km — über dem Richtwert`);
+    else add(10, `${euro(kostenProKm)} je km`);
   } else if (kostenMonat > 0 && km === 0) {
-    add(-30, `${R2(kostenMonat)} € im Monat ohne einen gefahrenen Kilometer`);
+    add(-30, `${euro(R2(kostenMonat))} im Monat ohne einen gefahrenen Kilometer`);
   }
 
   // La capacité réellement utilisée — le concept le nomme explicitement.
@@ -125,7 +125,7 @@ export function unnoetigeFahrzeuge(fahrzeuge = [], daten = {}, regeln = null, { 
     if (eff.auslastung != null && eff.auslastung <= R.auslastungNiedrig && (+d.kostenMonat || 0) > 0)
       out.push({ typ: "kaum_genutzt", fahrzeugId: f.id, kennzeichen: label,
         ersparnisMonat: R2(+d.kostenMonat || 0),
-        text: `${label}: ${Math.round(eff.auslastung * 100)} % genutzt, ${R2(d.kostenMonat)} €/Monat`,
+        text: `${label}: ${Math.round(eff.auslastung * 100)} % genutzt, ${euro(R2(d.kostenMonat))}/Monat`,
         empfehlung: "abziehen oder einer anderen Baustelle zuordnen" });
 
     // ② une seule personne alors qu'une Fahrgemeinschaft est possible
@@ -145,7 +145,7 @@ export function unnoetigeFahrzeuge(fahrzeuge = [], daten = {}, regeln = null, { 
     if ((+d.kostenMonat || 0) > 0 && (+d.km || 0) === 0)
       out.push({ typ: "kosten_ohne_aktivitaet", fahrzeugId: f.id, kennzeichen: label,
         ersparnisMonat: R2(+d.kostenMonat || 0),
-        text: `${label}: ${R2(d.kostenMonat)} €/Monat ohne gefahrene Kilometer`,
+        text: `${label}: ${euro(R2(d.kostenMonat))}/Monat ohne gefahrene Kilometer`,
         empfehlung: "stilllegen, abgeben oder umsetzen" });
 
     // ③ collecte pour le doublon par Baustelle

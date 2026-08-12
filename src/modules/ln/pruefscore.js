@@ -11,7 +11,7 @@
 //  comparaison manque) ne compte pas comme réussi. Un LN que personne n'a
 //  pu comparer est « ungeprüft », jamais « sauber ».
 // ============================================================
-import { clean } from "../../lib/format.js";
+import { clean, euro } from "../../lib/format.js";
 
 const norm = (s) => clean(s).toLowerCase();
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
@@ -129,8 +129,8 @@ export function lnPriorisieren(faelle = [], { heute = new Date() } = {}) {
     const gruende = [];
     let punkte = 0;
     const betrag = +f.betragOffen || 0;
-    if (betrag > 0) { punkte += Math.min(50, betrag / 200); gruende.push(`${R2(betrag)} € blockiert`); }
-    if (+f.erloes > 0) { punkte += Math.min(20, +f.erloes / 1000); gruende.push(`${R2(f.erloes)} € Erlös`); }
+    if (betrag > 0) { punkte += Math.min(50, betrag / 200); gruende.push(`${euro(R2(betrag))} blockiert`); }
+    if (+f.erloes > 0) { punkte += Math.min(20, +f.erloes / 1000); gruende.push(`${euro(R2(f.erloes))} Erlös`); }
     if (tag(f.zeitraumBis)) {
       const tage = Math.round((new Date(h + "T12:00:00") - new Date(tag(f.zeitraumBis) + "T12:00:00")) / 86400000);
       if (tage > 60) { punkte += 30; gruende.push(`${tage} Tage alt`); }
@@ -193,6 +193,6 @@ export function mehrerloesPotenzial(schichten = [], lns = [], { stundensatz = 0 
       betrag: stundensatz > 0 ? R2(stunden * stundensatz) : null,
       art: "geschaetzt", gruende,
       text: `${g.baustelle}: ${gruende.join(" · ")}`
-        + (stundensatz > 0 ? ` — ca. ${R2(stunden * stundensatz)} € nicht fakturiert` : "") };
+        + (stundensatz > 0 ? ` — ca. ${euro(R2(stunden * stundensatz))} nicht fakturiert` : "") };
   }).sort((a, b) => (b.betrag || b.stunden) - (a.betrag || a.stunden));
 }

@@ -11,7 +11,7 @@
 //  Et la règle qui donne son sens au reste : la notification disparaît
 //  quand le problème est RÉSOLU — pas quand elle a été lue.
 // ============================================================
-import { clean } from "../lib/format.js";
+import { clean, euro } from "../lib/format.js";
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 const norm = (s) => clean(s).toLowerCase();
@@ -44,7 +44,7 @@ export function meldungenGruppieren(meldungen = []) {
     const teile = [];
     if (orte.size) teile.push(`${orte.size} Baustelle(n)`);
     else if (leute.size) teile.push(`${leute.size} Mitarbeiter`);
-    if (betragCt) teile.push(`${R2(betragCt / 100)} €`);
+    if (betragCt) teile.push(`${euro(R2(betragCt / 100))}`);
     return { typ: g.typ, anzahl: g.meldungen.length,
       baustellen: [...orte], mitarbeiter: [...leute], betragCt,
       punkte: spitze.punkte, stufe: spitze.stufe,
@@ -88,7 +88,7 @@ export function meldungPrioritaet(meldung = {}, { heute = new Date() } = {}, reg
   const betrag = (+m.betragCt || 0) / 100;
   if (betrag > 0) {
     const p = Math.min(R.betragMax, (betrag / 100) * R.proHundertEuro);
-    punkte += p; gruende.push(`${R2(betrag)} €`);
+    punkte += p; gruende.push(`${euro(R2(betrag))}`);
   }
   if (m.schichtInStunden != null && +m.schichtInStunden >= 0
     && +m.schichtInStunden <= R.schichtNahStunden) {

@@ -10,7 +10,7 @@
 //  groupé, le Belegverlust (jamais une dette automatique) et la
 //  prévision du mois.
 // ============================================================
-import { clean } from "../../lib/format.js";
+import { clean, euro } from "../../lib/format.js";
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 const norm = (s) => clean(s).toLowerCase();
@@ -49,12 +49,12 @@ export function plausibilitaet(anfrage, umfeld = {}, regeln = null) {
   if (betrag > 0 && km > 0) {
     const proKm = R2(betrag / km);
     if (proKm > R.betragProKmHoch)
-      add("hoch", `${proKm} € je km — über dem Richtwert (${R.betragProKmHoch})`);
+      add("hoch", `${euro(proKm)} je km — über dem Richtwert (${R.betragProKmHoch})`);
     else if (betrag >= R.grossBetrag && km < R.kleineDistanz)
-      add("hoch", `${R2(betrag)} € für nur ${km} km`);
+      add("hoch", `${euro(R2(betrag))} für nur ${km} km`);
   } else if (betrag >= R.grossBetrag) {
     // sans distance calculée, un gros montant reste un gros montant
-    add("mittel", `${R2(betrag)} € ohne berechnete Strecke`);
+    add("mittel", `${euro(R2(betrag))} ohne berechnete Strecke`);
   }
 
   // ② le justificatif : versé contre prouvé
@@ -62,7 +62,7 @@ export function plausibilitaet(anfrage, umfeld = {}, regeln = null) {
     const diff = R2(betrag - +u.belegBetrag);
     if (Math.abs(diff) > betrag * R.toleranzBeleg)
       add(diff > 0 ? "hoch" : "mittel",
-        `ausgezahlt ${R2(betrag)} €, belegt ${R2(u.belegBetrag)} € — Differenz ${R2(Math.abs(diff))} €`);
+        `ausgezahlt ${euro(R2(betrag))}, belegt ${euro(R2(u.belegBetrag))} — Differenz ${euro(R2(Math.abs(diff)))}`);
   }
 
   // ③ la date du ticket contre celle de la Schicht

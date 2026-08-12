@@ -10,7 +10,7 @@
 //  on les LIT à travers les neuf. Le vocabulaire du concept devient la
 //  couche de lecture ; la donnée reste intacte.
 // ============================================================
-import { clean } from "../../lib/format.js";
+import { clean, euro } from "../../lib/format.js";
 import { mengeZahl } from "./logic.js";
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
@@ -361,9 +361,9 @@ export function materialAnalyse(positionen = [], bestand = [], { immobilAbTagen 
     knapp: knapp.sort((a, b) => b.fehlt - a.fehlt),
     ueberbestand: ueberbestand.sort((a, b) => (b.monate ?? 999) - (a.monate ?? 999)),
     text: [
-      verlustCt ? `${R2(verlustCt / 100)} € verloren` : "",
-      defektCt ? `${R2(defektCt / 100)} € defekt` : "",
-      immobilCt ? `${R2(immobilCt / 100)} € liegt seit über ${immobilAbTagen} Tagen draußen` : "",
+      verlustCt ? `${euro(R2(verlustCt / 100))} verloren` : "",
+      defektCt ? `${euro(R2(defektCt / 100))} defekt` : "",
+      immobilCt ? `${euro(R2(immobilCt / 100))} liegt seit über ${immobilAbTagen} Tagen draußen` : "",
       knapp.length ? `${knapp.length} Artikel unter Mindestbestand` : "",
     ].filter(Boolean).join(" · ") || "nichts Auffälliges",
   };

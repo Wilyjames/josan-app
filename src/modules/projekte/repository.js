@@ -7,7 +7,7 @@
 //  eingereicht/entschieden sonnent la cloche.
 // ============================================================
 import { sGet, sSet, sSeriell } from "../../lib/storage.js";
-import { uid, clean } from "../../lib/format.js";
+import { uid, clean, euro } from "../../lib/format.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { queryClient } from "../../data/queryClient.js";
 import { notificationsRepository } from "../notifications/repository.js";
@@ -160,12 +160,12 @@ export const projekteRepository = {
       for (const drole of NACHTRAG_EINGEREICHT_EMPFAENGER)
         melde({ an: "dispo:" + drole, typ: "nachtrag_eingereicht", prioritaet: "wichtig",
           id: "nt-ein:" + drole + ":" + id, titel: "Nachtrag eingereicht: " + n.nr,
-          text: `${n.betreff} · ${n.betrag} €`, ziel: { view: "projekte" } });
+          text: `${n.betreff} · ${euro(n.betrag)}`, ziel: { view: "projekte" } });
     if (status === "genehmigt" || status === "abgelehnt")
       melde({ an: "dispo:projektmanager", typ: "nachtrag_entschieden",
         prioritaet: status === "genehmigt" ? "wichtig" : "info",
         id: "nt-ent:" + id, titel: `Nachtrag ${n.nr} ${status}`,
-        text: `${n.betreff} · ${n.betrag} €`, ziel: { view: "projekte" } });
+        text: `${n.betreff} · ${euro(n.betrag)}`, ziel: { view: "projekte" } });
     // Test final 10.08 · S-099 — ET LE CÔTÉ FACTURATION DOIT L'APPRENDRE.
     // Le `genehmigt` ne prévenait que le Projektmanager, celui qui l'a demandé.
     // Or c'est le LN-Management qui rapproche les Rechnungen des Baustellen :
@@ -175,7 +175,7 @@ export const projekteRepository = {
       for (const drole of NACHTRAG_ABRECHENBAR_EMPFAENGER)
         melde({ an: "dispo:" + drole, typ: "nachtrag_abrechenbar", prioritaet: "wichtig",
           id: "nt-abr:" + drole + ":" + id, titel: `Nachtrag ${n.nr} genehmigt — abrechenbar`,
-          text: `${n.betreff} · ${n.betrag} € · vom Kunden angenommen`,
+          text: `${n.betreff} · ${euro(n.betrag)} · vom Kunden angenommen`,
           ziel: { view: drole === "projektmanager" ? "projekte" : "ln" } });
     invalidiere();
     return n;

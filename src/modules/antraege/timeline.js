@@ -17,7 +17,7 @@
 //    · JAMAIS sur la mauvaise période
 //    · JAMAIS de modification silencieuse du montant
 // ============================================================
-import { clean } from "../../lib/format.js";
+import { clean, euro } from "../../lib/format.js";
 // n°69 : une SEULE définition de « ce qui attend encore un geste ».
 import { antragOffen } from "./logic.js";
 
@@ -179,7 +179,7 @@ export function vorschussAbzugFehler({ antrag, monat, schonAbgezogen = [],
   const imMonat = (schonAbgezogen || [])
     .find((x) => x && x.antragId === a.id && String(x.monat || "").slice(0, 7) === m);
   if (imMonat)
-    return `bereits im Lohn ${imMonat.monat} abgezogen (${R2(imMonat.betrag)} €)`;
+    return `bereits im Lohn ${imMonat.monat} abgezogen (${euro(R2(imMonat.betrag))})`;
 
   // ③ jamais la mauvaise période
   const faellig = String(a.abzugFaellig || "").slice(0, 7);
@@ -189,13 +189,13 @@ export function vorschussAbzugFehler({ antrag, monat, schonAbgezogen = [],
   // ④ jamais un montant modifié en silence — et jamais plus que le RESTE
   const { soll, bereits, rest } = vorschussRest(a, schonAbgezogen);
   if (rest <= 0)
-    return `nichts mehr offen — ${bereits} € von ${soll} € sind bereits abgezogen`;
+    return `nichts mehr offen — ${euro(bereits)} von ${euro(soll)} sind bereits abgezogen`;
   const jetzt = betragJetzt == null ? rest : R2(betragJetzt);
   if (jetzt <= 0) return "Betrag muss größer als 0 sein";
   if (jetzt !== rest && !clean(aenderungsGrund))
-    return `Betrag weicht ab (${jetzt} € statt ${rest} €) — ein Grund ist Pflicht`;
+    return `Betrag weicht ab (${euro(jetzt)} statt ${euro(rest)}) — ein Grund ist Pflicht`;
   if (jetzt > rest)
-    return `mehr abziehen als offen (${jetzt} € statt ${rest} €) geht nicht`;
+    return `mehr abziehen als offen (${euro(jetzt)} statt ${euro(rest)}) geht nicht`;
 
   return null;
 }
@@ -212,7 +212,7 @@ export function vorschussRest(antrag, schonAbgezogen = []) {
     .reduce((s, x) => s + (+x.betrag || 0), 0));
   return { soll, bereits, rest: R2(Math.max(0, soll - bereits)),
     vollstaendig: bereits >= soll,
-    text: bereits ? `${bereits} € von ${soll} € abgezogen` : `${soll} € offen` };
+    text: bereits ? `${euro(bereits)} von ${euro(soll)} abgezogen` : `${euro(soll)} offen` };
 }
 
 /**
@@ -245,8 +245,8 @@ export function abzugKappung({ rest = 0, verfuegbar = null } = {}) {
       // Rien à prendre ce mois-ci : la coupe est refusée en entier, la dette
       // reste due. Un « 0 € abgezogen » écrit dans le magasin ferait croire à
       // un remboursement qui n'a pas eu lieu.
-      ? `Lohn dieses Monats reicht nicht — ${uebertrag} € auf den nächsten Monat verschoben`
-      : `Nur ${betrag} € möglich — ${uebertrag} € auf den nächsten Monat verschoben` };
+      ? `Lohn dieses Monats reicht nicht — ${euro(uebertrag)} auf den nächsten Monat verschoben`
+      : `Nur ${euro(betrag)} möglich — ${euro(uebertrag)} auf den nächsten Monat verschoben` };
 }
 
 /**

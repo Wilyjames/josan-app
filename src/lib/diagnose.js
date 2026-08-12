@@ -13,7 +13,7 @@
 //  heure de travail ou un euro tout seul ne répare rien : il efface la
 //  trace d'un problème que quelqu'un devait voir.
 // ============================================================
-import { clean } from "../lib/format.js";
+import { clean, euro } from "../lib/format.js";
 
 const norm = (s) => clean(s).toLowerCase();
 
@@ -101,7 +101,7 @@ export function diagnose(daten = {}) {
     const summeCt = ohne.reduce((s, k) => s + (+k.betragCt || 0), 0);
     out.push(ohne.length
       ? befund("kosten_ohne_zuordnung", "fehler",
-        `${ohne.length} Kostenposition(en) ohne Baustelle (${Math.round(summeCt / 100)} €)`,
+        `${ohne.length} Kostenposition(en) ohne Baustelle (${euro(Math.round(summeCt / 100))})`,
         { art: "fachlich", betroffen: ohne.map((k) => k.id),
           aktion: "Zuordnung nachtragen — die Statistik ist sonst falsch" })
       : befund("kosten_ohne_zuordnung", "hinweis", "alle Kosten zugeordnet"));

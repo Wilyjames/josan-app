@@ -14,7 +14,7 @@
 // ============================================================
 import { weekEinsaetze } from "../../lib/woche.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
-import { clean } from "../../lib/format.js";
+import { clean, euro } from "../../lib/format.js";
 
 export const PROJEKTE_KEY = "state:projekte";
 export const NACHTRAG_KEY = "state:nachtraege";
@@ -287,9 +287,9 @@ export function nachtragKandidaten({ projekt, ist, katalogKunde = {}, vorhandene
   // 5 · Le budget approche du mur.
   const b = budgetStand(projekt, ist);
   if (b.stufe === "ueber")
-    mach("bd:100", "budget", `Budget überschritten: ${b.verbraucht} € von ${b.gesamt} €`, 0, "", 0);
+    mach("bd:100", "budget", `Budget überschritten: ${euro(b.verbraucht)} von ${euro(b.gesamt)}`, 0, "", 0);
   else if (b.stufe === "warnung")
-    mach("bd:80", "budget", `80 % des Budgets erreicht: ${b.verbraucht} € von ${b.gesamt} €`, 0, "", 0);
+    mach("bd:80", "budget", `80 % des Budgets erreicht: ${euro(b.verbraucht)} von ${euro(b.gesamt)}`, 0, "", 0);
 
   return out.sort((x, y) => y.betrag - x.betrag);
 }

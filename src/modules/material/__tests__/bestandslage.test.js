@@ -218,7 +218,7 @@ describe("§6.6 — ce que le matériel coûte pour rien", () => {
     expect(a.defektCt).toBe(6000);
     expect(a.verlusteJeBaustelle[0].baustelle, "le plus cher d'abord").toBe("Speyer Bf");
     expect(a.verlusteJeBaustelle[0].verloren).toBe(2);
-    expect(a.text).toContain("248 € verloren");
+    expect(a.text).toContain("248,00 € verloren");
   });
   it("le capital qui dort dehors", () => {
     const a = materialAnalyse([

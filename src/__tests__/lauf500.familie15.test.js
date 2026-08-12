@@ -292,7 +292,7 @@ describe("S368 · Nachtrag GENEHMIGT · S369 · ABGELEHNT", () => {
     const f = forecast({ budgetCt: 500000, istKostenCt: 600000, restKostenCt: 50000,
       erloesGesichertCt: 700000 });
     expect(f.ueberBudget).toBe(true);
-    expect(f.text).toMatch(/Budget um 1500 € überschritten/);
+    expect(f.text).toMatch(/Budget um 1500,00 € überschritten/);
   });
 });
 
