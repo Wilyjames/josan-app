@@ -7644,3 +7644,73 @@ Traduit dans les cinq langues. **5843/5843**, lint 0.
 Le statut du lundi est revenu à `geplant`, la box à « 2 Tage · MO ✓ DI ✓ ».
 Aucune vraie personne notifiée : le bloc ne porte que des comptes
 FINALTEST-MA-01/02/03 — vérifié avant d'écrire quoi que ce soit.
+
+---
+
+# S-090 · LA BOX SE COMPLÈTE ET LA RECHNUNG DEVIENT POSSIBLE — **PASS** · ET LE DÉFAUT n°93
+
+## DÉFAUT n°93 — la facture était là, et la box réclamait encore
+
+**Mesuré à la même seconde**, sur FINALTEST-BAU-001 :
+
+| Écran | Ce qu'il disait |
+|---|---|
+| Kosten & Erlöse | **« ✓ im Register: 1686,63 € eingegangen · bez. »** |
+| Leistungsnachweise | **« OHNE RE »** · **« 4 OHNE RE · 0/4 KOMPLETT (LN & RE) »** |
+
+`setKasten` n'écrivait que `blocks[bi].rechnr`. Le drapeau que la box lit —
+`days[d].re` — n'était **jamais** posé. Le chemin symétrique du module LN
+(`rechnungBestaetigen`, `rechnungZeitraumZuordnen`) pose pourtant les **deux**
+depuis toujours.
+
+**Deux portes pour le même acte, une seule referme la boucle.** Le LN-Manager
+voit une facture manquante qui ne manque pas — et son alarme ne peut pas
+s'éteindre par la porte qu'un Statistiker emprunte naturellement. Même famille
+que le n°81.
+
+La **saisie manuelle** (Nr + Betrag) souffrait du même silence. Les deux voies
+portent une période : la couverture devait la respecter, **jour par jour**.
+
+**Corrigé** : `reTageDesBlocks` recalcule le drapeau du bloc à partir des
+factures qui le couvrent — les deux voies, chacune avec sa période, le
+storniert toujours exclu. Un **recalcul**, pas un ajout : retirer le numéro
+rend le « ohne RE », comme le n°82 l'a établi pour le numéro lui-même.
+
+## Les quatre mesures demandées — build `z2BAcd-g`
+
+| Acte | KPI de la file | Box FINALTEST-BAU-001 |
+|---|---|---|
+| *état de départ* | 4 OHNE RE · **0/4** komplett | OHNE RE — **malgré 1686,63 € encaissés** |
+| **manuelle seule**, période 11.08 | 3 OHNE RE · **1/4** | OHNE RE — le lundi reste découvert |
+| **+ registre**, Zeitraum 10.08–11.08 | 2 OHNE RE · **2/4** | **sortie de la file — komplett** |
+| registre **restreint au 11.08** | 3 OHNE RE · **1/4** | **revenue** dans la file |
+
+*Les deux voies ferment la box, chacune sur sa période, et la restriction du
+Zeitraum rouvre exactement ce qu'elle découvre.* La granularité est au **jour**,
+pas au chantier — c'est ce que « répartir la facture sur un Zeitraum » exige.
+
+Banc : 10 mesures (`n93-re-aus-beiden-wegen.test.js`), dont « deux factures se
+complètent : chacune sa moitié », « une borne seule fonctionne » et « le
+storniert du milieu reste découvert, même dans la période ». **5853/5853**,
+lint 0.
+
+## Observation incidente — à vérifier, non corrigée
+
+La facture **2167** porte un Leistungszeitraum **15.12.2025 – 19.12.2025**. Posée
+au Kasten d'un chantier d'**août 2026**, elle y apporte **1 686,63 € d'Erlös** —
+alors qu'aucun jour de sa période ne tombe dans ce bloc.
+
+Le RE, lui, a refusé de se poser : sa période ne recoupe rien. **Les deux
+lectures de la même facture divergent** — l'argent entre, le justificatif non.
+C'est le refus du RE qui a rendu l'écart visible.
+
+Je n'ai pas tranché : décider si une facture doit apporter son montant à un
+chantier hors de sa période de prestation est une règle de facturation, pas un
+détail d'affichage.
+
+## Terrain rendu
+
+La facture réelle **2167 est relâchée** (Kasten vidé) : BAU-001 revient à
+900,00 € — sa seule facture manuelle — et la box à « OHNE RE · 1/4 komplett »,
+le mardi restant couvert par cette manuelle. Aucune donnée réelle n'est engagée
+sur un chantier de test.

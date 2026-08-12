@@ -421,6 +421,57 @@ export function tageImZeitraum(week, bi, vonIso, bisIso) {
   return out;
 }
 
+// ============================================================
+//  12.08 · DÉFAUT n°93 — LA FACTURE ÉTAIT LÀ, ET LA BOX RÉCLAMAIT ENCORE.
+//
+//  Mesuré en production, à la même seconde, sur FINALTEST-BAU-001 :
+//
+//    · Kosten & Erlöse : « ✓ im Register: 1686,63 € eingegangen · bez. »
+//    · Leistungsnachweise : la box porte toujours « OHNE RE »,
+//      et le compteur reste « 4 OHNE RE · 0/4 KOMPLETT (LN & RE) ».
+//
+//  `setKasten` écrivait UNIQUEMENT `blocks[bi].rechnr`. Le drapeau que la box
+//  lit — `days[d].re` — n'était jamais posé. Le chemin symétrique du module LN
+//  (`rechnungBestaetigen`, `rechnungZeitraumZuordnen`) pose pourtant les DEUX
+//  depuis toujours.
+//
+//  **Deux chemins pour le même acte, un seul referme la boucle.** Le
+//  LN-Manager voit une facture manquante qui ne manque pas ; l'alarme ne peut
+//  pas s'éteindre par la porte qu'un Statistiker emprunte naturellement.
+//  Même famille que le n°81 — une alarme qu'aucun geste juste ne fait taire.
+//
+//  La saisie MANUELLE (Nr + Betrag pour la période) souffrait du même silence,
+//  et les deux voies portent une période : la couverture doit la respecter.
+// ============================================================
+
+/** Les jours d'un bloc couverts par une facture, quelle que soit la voie.
+ *  Un jour compte s'il est actif, **non storniert** (une vacation qui n'a pas
+ *  eu lieu ne se facture pas), et s'il tombe dans la période d'au moins une
+ *  facture. Une facture sans période couvre tout le bloc.
+ *  `quellen` : [{ von, bis }] — le n° du Kasten et/ou les saisies manuelles. */
+export function reTageDesBlocks(week, bi, quellen = []) {
+  const b = week && week.blocks && week.blocks[bi];
+  if (!b || !(quellen || []).length) return [];
+  const out = [];
+  for (let d = 0; d < 7; d++) {
+    const D = (b.days && b.days[d]) || {};
+    if (!(D.uhrzeit || D.kunde || D.anr)) continue;
+    if (clean(D.status) === "Storniert") continue;
+    const dd = dayDate(week.monday, d);
+    const t = dd ? isoDay(dd) : null;
+    const gedeckt = quellen.some((q) => {
+      const von = clean(q && q.von), bis = clean(q && q.bis);
+      if (!von && !bis) return true;              // sans période → tout le bloc
+      if (!t) return false;
+      if (von && t < von) return false;
+      if (bis && t > bis) return false;
+      return true;
+    });
+    if (gedeckt) out.push(d);
+  }
+  return out;
+}
+
 /** Baustellenboxen couvertes par un Leistungszeitraum [vonD,bisD] : celles qui
  *  ont au moins un jour zählend dans la période. Chaque box porte `gedeckteTage`
  *  (ses jours zählenden dans la période) et `vollGedeckt` (tous ses jours

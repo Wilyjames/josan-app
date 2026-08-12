@@ -55,6 +55,7 @@ import { MitAutoRecap, useLeitstand, useLeitstandBadge, seedeDemoKraftstoff, woc
 import { lnFehltFuerMa } from "../modules/ln/logic.js";
 import { lnAnfrageRepository } from "../modules/ln/anfrageRepository.js";
 import { seedeDemoLn, seedeDemoLnManagement, seedeDemoSakraKanal, istSakra, istLnPflichtig, tankbelegDateien, lnManagementRepository, TANKBELEG_ZUORDNUNG_QK } from "../modules/ln/index.js";
+import { reTageDesBlocks } from "../modules/ln/management.js";
 import { seedeDemoChat, chatRepository } from "../modules/chat/index.js";
 import { seedeDemoDateien } from "../modules/dateien/index.js";
 import { FuhrparkWaechter, FahrzeugProtokollSheet, useFuhrpark, fuehrerscheinStatus } from "../modules/fuhrpark/index.js";
@@ -5066,13 +5067,16 @@ function StackBars({items,h=130}){
    <div className="chart-legend">{names.map((p,i)=><span key={i} className="cl-item"><i style={{background:p.color}}/>{p.name}</span>)}
      <span className="cl-x">{tt("Balkenhöhe = € der Woche")}</span></div>
   </div>);}
-function BstManuell({r,anrArr,F,setFin,toast,propagateNr,stornoNr}){
+function BstManuell({r,anrArr,F,setFin,toast,propagateNr,stornoNr,reSync,reQuellen,kastenNr}){
   const[openM,setOpenM]=useState(false);
   const[m,setM]=useState({nr:"",betrag:"",von:isoDay(r.von),bis:isoDay(r.bis),bezahlt:true});
   const add=()=>{if(!(+m.betrag))return toast(tt("Betrag angeben"),"warn");
     if(stornoNr&&clean(m.nr)&&stornoNr(m.nr))return toast(`Rechnung ${clean(m.nr)} ist storniert — kann nicht erfasst werden`,"err");
-    setFin({...F,rechnungen:[...F.rechnungen,{id:uid(),nr:clean(m.nr),anr:anrArr[0]||"",baustelle:r.title,
-      betrag:+m.betrag,datum:isoDay(new Date()),von:m.von,bis:m.bis,bezahlt:!!m.bezahlt}]});
+    const neu=[...F.rechnungen,{id:uid(),nr:clean(m.nr),anr:anrArr[0]||"",baustelle:r.title,
+      betrag:+m.betrag,datum:isoDay(new Date()),von:m.von,bis:m.bis,bezahlt:!!m.bezahlt}];
+    setFin({...F,rechnungen:neu});
+    // n°93 : la saisie manuelle ferme la box LN elle aussi, sur SA période.
+    reSync&&reSync(r,reQuellen(r,{nr:kastenNr,rechnungen:neu}));
     const n=clean(m.nr)?propagateNr(m.nr,anrArr[0]||"",m.von,m.bis,r.title):0;
     setOpenM(false);setM({...m,nr:"",betrag:""});
     toast(`${euro(+m.betrag)} für ${r.title} (${m.von} – ${m.bis}) erfasst${n>0?` — Nr. auf ${n} Kasten übertragen`:""}`);};
@@ -5275,9 +5279,48 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
       // — et le plan, lui, n'avait rien reçu. Le dernier mot était le faux.
       // Il rend maintenant SI l'écriture a eu lieu ; seul ce booléen autorise
       // à annoncer un succès.
+      // ------------------------------------------------------------
+      //  12.08 · DÉFAUT n°93 — LA FACTURE ÉTAIT LÀ, ET LA BOX RÉCLAMAIT ENCORE.
+      //
+      //  Mesuré à la même seconde sur FINALTEST-BAU-001 :
+      //    · ici        : « ✓ im Register: 1686,63 € eingegangen · bez. »
+      //    · Leistungsnachweise : « OHNE RE », « 4 OHNE RE · 0/4 KOMPLETT ».
+      //
+      //  `setKasten` n'écrivait que `blocks[bi].rechnr`. Le drapeau que la box
+      //  LN lit — `days[d].re` — n'était jamais posé. Le chemin symétrique du
+      //  module LN pose pourtant les DEUX depuis toujours : deux portes pour le
+      //  même acte, une seule referme la boucle. La saisie MANUELLE avait le
+      //  même silence.
+      //
+      //  `reSync` RECALCULE le drapeau du bloc à partir des factures qui le
+      //  couvrent — les deux voies, chacune avec sa période. Un recalcul, pas
+      //  un ajout : retirer le numéro doit rendre le RE, comme le n°82 l'a
+      //  établi pour le numéro lui-même. Conséquence assumée : une croix RE
+      //  posée à la main sans aucune facture derrière ne survit pas à une
+      //  saisie de facture sur ce bloc — c'est le fait qui commande le drapeau.
+      // ------------------------------------------------------------
+      const reSync=(r,quellen)=>{if(!updateWeek)return;
+        updateWeek(r.wi,w=>{const b=w.blocks[r.bi];if(!b)return;
+          const tage=reTageDesBlocks(w,r.bi,quellen);
+          for(let d=0;d<7;d++){const D=b.days[d];if(!D)continue;
+            const soll=tage.includes(d);
+            if(soll){if(!isX(D.re))D.re="X";}
+            else if(isX(D.re))D.re="";}});};
+      /** Les factures qui couvrent CE Kasten, après l'acte en cours. */
+      const reQuellen=(r,{nr,rechnungen})=>{
+        const anrArr=[...r.anrs];const q=[];
+        const kn=clean(nr);
+        if(kn){const z=(F.regZeit||{})[kn]||{};const rg=regByNr[kn];
+          q.push({von:z.von||(rg&&rg.von?isoDay(new Date(rg.von)):null),
+            bis:z.bis||(rg&&rg.bis?isoDay(new Date(rg.bis)):null)});}
+        for(const m of (rechnungen||F.rechnungen))
+          if((m.baustelle===r.title)||(m.anr&&anrArr.includes(clean(m.anr))))q.push({von:m.von,bis:m.bis});
+        return q;};
       const setKasten=(r,nr)=>{if(!updateWeek)return false;
         if(clean(nr)&&stornoNr(nr)){toast(`Rechnung ${clean(nr)} ist storniert — kann nicht zugeordnet werden`,"err");return false;}
-        updateWeek(r.wi,w=>{w.blocks[r.bi].rechnr=clean(nr);});return true;};
+        updateWeek(r.wi,w=>{w.blocks[r.bi].rechnr=clean(nr);});
+        reSync(r,reQuellen(r,{nr}));
+        return true;};
       const offenB=rowsB.filter(r=>r.ein<=0.005);
       return(<>
       <Sec n="🏗" t={`ERLÖS JE BAUSTELLE · ${label.toUpperCase()}`}
@@ -5396,12 +5439,19 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
                   toast(`Rechnung ${v0.nr} zugeordnet${n>0?` — auf ${n+1} Kasten übertragen`:""}`);}}>
                 {tt("Vorschlag: Nr.")} {v0.nr} ({euro(v0.eingNetto)}{tt(") übernehmen")}</button>))}
             </div>
-            <BstManuell r={r} anrArr={anrArr} F={F} setFin={setFin} toast={toast} propagateNr={propagateNr} stornoNr={stornoNr}/>
+            <BstManuell r={r} anrArr={anrArr} F={F} setFin={setFin} toast={toast} propagateNr={propagateNr} stornoNr={stornoNr}
+              reSync={reSync} reQuellen={reQuellen} kastenNr={kastenNr}/>
             {manuelle.length>0&&<div className="bst-r"><span className="fns">{tt("Manuell erfasst:")}</span>
               {manuelle.map(m=><span key={m.id} className="wchip" style={stornoNr(m.nr)?{background:C.redSoft,color:C.red}:m.bezahlt?{background:"#E9F3EA",color:C.green}:{background:C.amberSoft,color:C.amber}}>
                 {tt("Nr.")} {m.nr||"—"} · {euro(m.betrag)} · {stornoNr(m.nr)?tt("⚠ STORNIERT — ändern"):(m.bezahlt?tt("bezahlt"):tt("offen"))}
                 <button className="linkbtn" style={{marginLeft:6,fontSize:"var(--fs-xxs)"}} onClick={()=>setFin({...F,rechnungen:F.rechnungen.map(x=>x.id===m.id?{...x,bezahlt:!x.bezahlt}:x)})}>{m.bezahlt?tt("→ offen"):tt("→ bezahlt")}</button>
-                <button className="edp-del" style={{fontSize:"var(--fs-sm)"}} onClick={()=>setFin({...F,rechnungen:F.rechnungen.filter(x=>x.id!==m.id)})}>{tt("×")}</button></span>)}</div>}
+                <button className="edp-del" style={{fontSize:"var(--fs-sm)"}} onClick={()=>{
+                  const neu=F.rechnungen.filter(x=>x.id!==m.id);
+                  setFin({...F,rechnungen:neu});
+                  // n°93 : retirer une facture rend le « ohne RE » — sinon la
+                  // box resterait close sur une recette qui n'existe plus.
+                  reSync(r,reQuellen(r,{nr:kastenNr,rechnungen:neu}));
+                }}>{tt("×")}</button></span>)}</div>}
           </div>);})}
         {!rowsB.length&&<Empty>{tt("Keine Baustellen in dieser Periode.")}</Empty>}
       </Sec>
