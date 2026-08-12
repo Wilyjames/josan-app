@@ -1047,10 +1047,36 @@ export const EINHEIT = ["einsatztag", "einsatz"];
 export function einheitLabel(e) {
   return ({ einsatztag: "€ / Einsatztag", einsatz: "€ / Einsatz" })[e] || "€ / Einsatztag";
 }
+/** 12.08 · DÉFAUT n°84 — DES POURCENTAGES QUI NE FONT PAS 100 ÉTAIENT
+ *  NORMALISÉS EN SILENCE.
+ *
+ *  Le moteur écrit `totalPz = somme des % || 100` : saisir 60 + 20 répartit
+ *  donc la TOTALITÉ du coût au prorata (75 % / 25 %). L'argent atterrit bien
+ *  en entier — c'est voulu, un coût ne doit pas s'évaporer — mais l'erreur de
+ *  saisie est absorbée sans un mot, alors que le champ annonce « Summe = 100 ».
+ *
+ *  Celui qui a tapé 60/20 croit avoir réparti 80 % et laissé 20 % ailleurs.
+ *  Il lira 750 € et 250 € sans jamais savoir pourquoi.
+ *
+ *  On refuse donc, et on dit le total obtenu : ce n'est pas à l'app de deviner
+ *  si le troisième chantier a été oublié ou si un chiffre est faux.
+ *  Tolérance de 0,01 — les tiers (33,33 × 3) doivent rester saisissables. */
+export function aufteilungFehler(x) {
+  if (!x || x.verteilungsregel !== "aufteilen") return null;
+  const teile = (Array.isArray(x.aufteilung) ? x.aufteilung : []).filter((a) => clean(a && a.baustelle));
+  if (!teile.length) return "Aufteilung: mindestens eine Baustelle wählen";
+  const summe = Math.round(teile.reduce((s, a) => s + (+a.prozent || 0), 0) * 100) / 100;
+  if (Math.abs(summe - 100) > 0.01)
+    return `Aufteilung: die Prozente ergeben ${summe} % — sie müssen 100 % ergeben`;
+  return null;
+}
+
 export function eigeneKostenFehler(k) {
   const x = k || {};
   if (!EIGEN_KATEGORIEN.includes(x.kategorie)) return "Kategorie wählen";
   if (x.kategorie === "frei" && !clean(x.kategorieFrei)) return "Freie Kategorie: Bezeichnung ist Pflicht";
+  const auf = aufteilungFehler(x);
+  if (auf) return auf;
   if (x.satzModus === "satz") {
     if (x.satz == null || String(x.satz) === "" || isNaN(+x.satz)) return "Satz ist Pflicht";
     if (+x.satz < 0) return "Satz darf nicht negativ sein";

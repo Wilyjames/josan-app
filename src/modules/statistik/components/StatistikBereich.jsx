@@ -791,6 +791,19 @@ function KostenTab({ st, data, toast }) {
                   </div>
                 ))}
                 <button className="btn ghost sm" onClick={() => setForm({ ...form, aufteilung: [...(form.aufteilung || []), { baustelle: "", prozent: "" }] })}>+ {tt("Baustelle")}</button>
+                {/* n°84 : le total PENDANT la saisie, pas au moment du refus.
+                    Sans lui, on découvre l'erreur en butant sur le bouton — et
+                    quand la somme ne fait pas 100, le moteur normalisait en
+                    silence : 60 + 20 devenait 75 % / 25 %. */}
+                {(() => {
+                  const teile = (form.aufteilung || []).filter((a) => clean(a && a.baustelle));
+                  if (!teile.length) return null;
+                  const s = Math.round(teile.reduce((n, a) => n + (+a.prozent || 0), 0) * 100) / 100;
+                  const ok = Math.abs(s - 100) <= 0.01;
+                  return <span className="fns" style={{ color: ok ? "var(--c-green,#3E7A4C)" : "var(--rot,#b3261e)", fontWeight: 700 }}>
+                    {ok ? "✓ " : "⚠ "}{tt("Summe")}: {s} %{ok ? "" : ` — ${tt("muss 100 % ergeben")}`}
+                  </span>;
+                })()}
               </div>
             )}
             {(form.verteilungsregel === "pro_kopf_tag" || form.verteilungsregel === "umsatzanteil") && <>
