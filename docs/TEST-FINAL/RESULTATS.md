@@ -9022,3 +9022,79 @@ d'occupation, les ids déterministes (relancer n'empile pas de doublon) et
 > `betrag + nebenkosten`. Le collecteur rendait un tableau **vide**, et les
 > huit mesures échouaient d'un coup. Un banc qui ne mesure rien échoue
 > bruyamment ; c'est sa qualité. Le commentaire reste dans le fichier.
+
+---
+
+# 12.08 · F07 · KRAFTSTOFF — S-053 ET LE DÉFAUT n°108
+
+## D'abord, une erreur que je n'ai pas commise de justesse
+
+Le terrain portait une transaction du **09.08** sans Beleg, et j'ai d'abord lu
+« 09.08 → 12.08, donc J+3, donc l'étage 1 aurait dû partir ». Zéro `tankbeleg_
+mahnung` au magasin : j'allais écrire un défaut. Le calcul exact :
+
+    gesendetAm  2026-08-09T23:11:24Z
+    maintenant  2026-08-12T~11:30Z
+    écart       2 j 12 h  →  Math.floor = 2      **2 < 3**
+
+L'étage n'était pas atteint. **La sentinelle avait raison, mon arithmétique en
+jours-calendrier était fausse** — la règle compte des journées entières
+écoulées. *Un défaut déduit d'un raisonnement, sans la mesure, est une opinion.*
+
+## S-053 · le manager accorde un montant DIFFÉRENT, avec motif
+
+**Geste** : Anfrage FINALTEST-MA-04, `Vorschlag 11,23 €` → freigegeben
+**8,00 €**.
+
+| SOLL (écrit avant) | Mesuré |
+|---|---|
+| ④ le motif est **obligatoire** | envoi tenté à vide : `status` reste `eingereicht`, `betragFreigegeben` reste `null`, le formulaire ne se ferme pas |
+| ③ les deux montants côte à côte | `Vorschlag 11,23 €` \| `Freigegeben 8,00` — et le pied de page : *« Beide Beträge bleiben dauerhaft gespeichert »* |
+| — | le libellé bascule : `BEGRÜNDUNG DER ABWEICHUNG (PFLICHT …)` |
+| — | bandeau : `⚠ Abweichung zum Vorschlag: -3,23 € — bitte unten begründen (für Teamleitung/GF/Administrator sichtbar)` |
+| ① le MA voit le **montant** | `Kraftstoff freigegeben: 8,00 €` ✓ |
+| ② le MA voit le **motif** | **`Gesendet: 8,00 €. Bitte Tankbeleg einreichen.`** — rien d'autre |
+
+## DÉFAUT n°108 — le refus total s'explique, le refus partiel non
+
+L'app **arrache** le motif au gestionnaire : champ `Pflicht`, formulaire
+bloqué sans lui, écart chiffré à l'écran. Puis elle le garde.
+
+Le contraste tranche :
+
+| Acte | Le motif part-il au MA ? |
+|---|---|
+| `ablehnen` — refus **total** | oui, depuis toujours : `text: "Grund: …"` |
+| `annehmen` avec montant rogné — refus **partiel** | **non** |
+
+Rogner 3,23 € sur une note de frais est un refus partiel. Il partait muet — et
+la liste de ceux à qui l'on montrait le motif, *« Teamleitung/GF/Administrator »*,
+omettait précisément **celui dont c'est l'argent**.
+
+**Corrigé** : l'avis nomme l'écart et sa raison **quand il y a écart**. Sans
+écart, la note reste interne — c'est le libellé même du champ
+(*« dokumentiert die Annahme »*) ; l'envoyer à chaque fois serait du bruit,
+pas de la transparence.
+
+## Mesuré après correction — bundle `index-BjVEOOeJ.js`
+
+Terrain neuf (FINALTEST-MA-05, `Vorschlag 20,00 €`), geste rejoué **à
+l'écran**, freigegeben `14,00 €` :
+
+```
+titel : Kraftstoff freigegeben: 14,00 €
+text  : Gesendet: 14,00 €. Abweichung zum Vorschlag (20,00 €): -6,00 €
+        — Grund: kein Umweg gefahren, Standardroute abgerechnet.
+        Bitte Tankbeleg einreichen.
+```
+
+8 mesures (`n108-der-teilweise-abschlag.test.js`) : l'écart en plus s'annonce
+avec son signe, un centime n'est pas un écart (même seuil 0,005 que l'écran),
+sans Vorschlag on n'invente pas d'écart, et l'Aufrechnung continue de se dire
+en plus. **6039/6039**, lint 0.
+
+> **RÉSERVE, la même qu'en S-043 et pour la même raison.** Ceci mesure
+> l'ÉMISSION. L'affichage sur l'écran DU Mitarbeiter demande une session
+> Mitarbeiter, que la campagne n'a jamais pu ouvrir.
+
+**Terrain rendu** : l'Anfrage d'essai supprimée, MA-04 remise en `eingereicht`.

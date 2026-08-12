@@ -385,9 +385,35 @@ const kv = {
             refId: tx.id, notiz: null, createdAt: jetzt }]
         : S.bewegungen,
     });
+    // ============================================================
+    //  12.08 · DÉFAUT n°108 — LE REFUS TOTAL S'EXPLIQUE, LE REFUS PARTIEL NON.
+    //
+    //  S-053 : « le manager accorde un montant DIFFÉRENT, avec motif — le MA
+    //  voit le montant ET le motif. » Mesuré à l'écran : Vorschlag 11,23 €,
+    //  freigegeben 8,00 €, motif exigé et saisi… et l'avis au Mitarbeiter
+    //  disait seulement « Gesendet: 8,00 €. Bitte Tankbeleg einreichen. »
+    //
+    //  Il apprenait le montant. Pas qu'il avait été rogné de 3,23 €, pas
+    //  pourquoi.
+    //
+    //  Le contraste tranche la question : `ablehnen` — le refus TOTAL —
+    //  envoie `Grund: …` depuis toujours. Rogner un montant est un refus
+    //  PARTIEL, et il partait muet. L'écran allait jusqu'à qualifier ce motif
+    //  de `Pflicht` et le déclarer « für Teamleitung/GF/Administrator
+    //  sichtbar » : tout le monde, sauf la personne dont c'est l'argent.
+    //
+    //  On ne transmet le motif QUE s'il y a écart. Sans écart, la note
+    //  documente l'acceptation pour l'interne (c'est le libellé même du
+    //  champ) — l'envoyer à chaque fois serait du bruit, pas de la
+    //  transparence.
+    // ============================================================
+    const abw = a.betragVorschlag != null ? rund2(betrag - a.betragVorschlag) : 0;
+    const weicht = a.betragVorschlag != null && Math.abs(abw) >= 0.005;
     await melde({ an: "ma:" + a.maId, typ: "kraftstoff_anfrage_angenommen", prioritaet: "wichtig",
       titel: `Kraftstoff freigegeben: ${euro(betrag)}`,
       text: `Gesendet: ${euro(auszahlung)}.`
+        + (weicht ? ` Abweichung zum Vorschlag (${euro(a.betragVorschlag)}): `
+          + `${abw > 0 ? "+" : ""}${euro(abw)} — Grund: ${clean(notiz)}` : "")
         + (aufrechnung > 0 ? ` Aufrechnung offener Differenzen: ${euro(aufrechnung)}.` : "")
         + " Bitte Tankbeleg einreichen.",
       ziel: { tab: "antr" } });
