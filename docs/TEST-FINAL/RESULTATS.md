@@ -6857,3 +6857,74 @@ Deux mécanismes voisins restent donc eux aussi sans preuve :
   ce mécanisme ne peut pas se déclencher sur elles ;
 - le garde-fou **`stornoNr`** — « Rechnung X ist storniert — kann nicht
   zugeordnet werden ». Lu dans le code, jamais vu à l'écran.
+
+---
+
+# LES DEUX ÉCRANS CHIFFRÉS QUE PERSONNE N'AVAIT SCÉNARISÉS (12.08.2026)
+
+Question de Wilfrid : *« as-tu testé tous les modules de statistique, avec des
+scénarios ? »* — la carte honnête a montré deux trous. Les voici comblés.
+
+| Écran | Couverture avant | Maintenant |
+|---|---|---|
+| Rentabilität · Kosten-Zuordnung · Kostenmodell · Defizit-Analyse | S-112 → S-119 | inchangé |
+| Zahlen-Cockpit · Kosten & Erlöse | S-120 · S-111 · S-117 | inchangé |
+| **Monat & Statistik** | **aucun scénario** | **PASS** |
+| **Berichte** | S-138 seulement — *les droits d'ouvrir*, jamais le contenu | **PASS** |
+
+## Monat & Statistik — **PASS**
+
+Un écran de chiffres ne se teste pas seul : il se teste **contre les autres**.
+SOLL retenu : *les deux écrans qui comptent le même mois doivent s'accorder,
+ou dire pourquoi ils diffèrent.*
+
+| | Monat & Statistik | Lohn-Monat |
+|---|---|---|
+| Einsätze | **5** | **5** |
+| Netto-Stunden | **37:30** | **37:30** |
+| Lohnsumme | **333,28 €** | **333,28 €** |
+| MA-01 | 2 · 15:00 · 333,28 € | 2 · 15:00 · 333,28 € |
+| MA-02 | 1 · 7:30 · 0,00 € | 1 · 7:30 · 0,00 € |
+| MA-04 | 2 · 15:00 · 0,00 € | 2 · 15:00 · 0,00 € |
+
+**Identiques, Mitarbeiter par Mitarbeiter.** Et les panneaux internes se
+recoupent : `TOP BAUSTELLEN` 5 × 7:30 = 37:30 ; `FUNKTIONEN` 100 SI = 37:30 ;
+`STATUS` Ausfall bezahlt 1 · Problem 1.
+
+Un doute vérifié plutôt que supposé : le panneau FUNKTIONEN met **tout** sous
+« 100 SI ». Contrôle du détail de MA-02 : sa Schicht EST « 100 SI ». Le
+panneau a raison.
+
+Onglet **Gesamt** — « alle geladenen Wochen » : mêmes chiffres, ce qui est
+juste puisque seules KW32 et KW33 sont chargées, toutes deux en août.
+
+*Le libellé « BRUTTO, GESCHÄTZT · ohne Zuschläge/Abzüge » annonce une
+estimation — et pourtant elle tombe au centime sur le Lohn. L'écran promet
+moins qu'il ne tient : c'est le bon sens de l'erreur.*
+
+## Berichte — **PASS**
+
+L'écran n'avait jamais reçu de rapport (0). Chaîne jouée de bout en bout :
+
+1. `Meine Aufgaben` → **« 📤 BERICHT AN DIE LEITUNG · ＋ Bericht »**
+2. Titre + texte, **Senden**
+3. `Berichte` : compteur **0 → 1**, entrée sous **ADMINISTRATOR**, avec titre,
+   date (12.08.26) et texte intégral.
+
+**Le filtre par Abteilung tient** — c'est la règle `berichteVon` :
+
+| Filtre | Liste |
+|---|---|
+| Statistiker | **« Keine Berichte »** |
+| Administrator | le rapport |
+| alle Abteilungen | le rapport |
+
+Le bandeau du haut reste visible quel que soit le filtre : c'est
+`letzteBerichte` — *le dernier rapport de CHAQUE Abteilung*, une vue d'ensemble
+voulue globale, distincte de la liste filtrée. Vérifié dans le code avant de
+conclure, pour ne pas prendre une intention pour un défaut.
+
+## Donnée laissée en place
+
+`FINALTEST S-BERICHT — Lage KW33` reste dans Berichte, sous Administrator.
+Supprimable par la corbeille de sa carte.
