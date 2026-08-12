@@ -440,6 +440,42 @@ export function buildAbsences(antraege){const map=new Map();
   return map;}
 export const isAbsent=(abs,name,date)=>date?abs.get(`${name}|${isoDay(date)}`):null;
 
+// ============================================================
+//  12.08 · DÉFAUT n°108 — LE SAKRA MALADE COMPTAIT ENCORE.
+//
+//  S-013 : « le Sakra tombe malade — l'équipe PERD son Sakra → alerte
+//  Sakra-fähig sur les candidats ».
+//
+//  L'assistant de planification calculait :
+//
+//      const hatSakra = team.some(p => isSakraFn(p.perDay[d].funktion));
+//
+//  Il ne regardait que la FONCTION PLANIFIÉE. Un Sakra déclaré malade garde
+//  sa ligne au plan et sa fonction « 150 SA » — donc `hatSakra` restait vrai,
+//  l'écran affichait « ⭐ Sakra ok », et **aucun candidat ne recevait la
+//  pastille « Sakra-fähig »**. Précisément la situation où on en a besoin.
+//
+//  L'information manquante était à DIX LIGNES : la même fonction appelle
+//  `isAbsent(abs, n, dd)` pour construire la liste « nicht frei ». La donnée
+//  était là, personne ne l'interrogeait ici.
+//
+//  La personne EFFECTIVE d'une ligne est `abgerechnet || gemeldet` — le
+//  remplaçant prime sur le remplacé (même convention que `weekEinsaetze`).
+//  Un Ersatz déjà saisi rend donc son Sakra à l'équipe, sans rien réclamer.
+// ============================================================
+/** L'équipe d'un jour a-t-elle un Sakra RÉELLEMENT présent ?
+ *  `abs` : la map des absences ; `datum` : le jour concerné (Date|null). */
+export function teamHatSakra(team,d,{abs=null,datum=null}={}){
+  return (team||[]).some(p=>{
+    const pd=(p&&p.perDay&&p.perDay[d])||{};
+    if(!isSakraFn(pd.funktion))return false;
+    // Le remplaçant prime sur le remplacé : c'est LUI qui sera là.
+    const name=clean(pd.abgerechnet)||clean(pd.gemeldet);
+    if(!name||!abs||!datum)return true;      // sans nom ni absences connues, la fonction fait foi
+    return !isAbsent(abs,name,datum);
+  });
+}
+
 // ---------- ICS (mit Treffpunkt & Ansprechpartner) ----------
 export function nextShifts(data,name,now=new Date()){
   // Le MA doit VOIR ses Schichten planifiées même avant de les confirmer —

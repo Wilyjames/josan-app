@@ -9541,3 +9541,74 @@ document. C'est ce qui a été livré.
 
 **S-018 · PASS.** **Terrain rendu** : le Krank d'essai supprimé, les avis de
 test retirés (223).
+
+---
+
+# S-013 · LE SAKRA TOMBE MALADE — DÉFAUT n°108
+
+**SOLL :** l'équipe **perd** son Sakra → alerte « Sakra-fähig » sur les
+candidats.
+
+## Ce que l'app savait déjà du Sakra
+
+La pastille existe, et sa condition est juste :
+
+```js
+!hatSakra && m && isSakraFn(m.funktion)   // ⭐ Sakra-fähig
+```
+
+avec l'infobulle « Dem Team fehlt ein Sakra — dieser Kandidat kann es
+stellen ». **Tout le scénario tient donc à `hatSakra`.**
+
+## DÉFAUT n°108 — le Sakra malade comptait encore
+
+```js
+const hatSakra = team.some(p => isSakraFn(p.perDay[d].funktion));
+```
+
+**Rien que la fonction planifiée.** Un Sakra déclaré malade garde sa ligne au
+plan et sa fonction « 150 SA » — donc `hatSakra` restait **vrai**, l'écran
+affichait **« ⭐ Sakra ok »**, et **aucun candidat ne recevait la pastille**.
+Précisément la situation où elle sert.
+
+**L'information manquante était à dix lignes.** La même fonction appelle
+`isAbsent(abs, n, dd)` pour bâtir la liste « nicht frei ». La donnée était là ;
+personne ne l'interrogeait ici. *Troisième forme de défaut de ce projet : la
+règle est juste, la donnée est présente, mais rien ne l'appelle quand le fait
+arrive.*
+
+**Et la conséquence est en cascade** : l'équipe part sans Sakra, donc **sans
+responsable du Leistungsnachweis** — le circuit LN s'ouvre sur un trou, en
+silence.
+
+**Corrigé** : la règle vit désormais dans `teamHatSakra` (pure, testable) et
+consulte les absences. La personne **effective** d'une ligne est
+`abgerechnet || gemeldet` — le remplaçant prime sur le remplacé, même
+convention que `weekEinsaetze` : **un Ersatz déjà saisi rend son Sakra à
+l'équipe, sans rien réclamer.**
+
+Banc : 9 mesures (`n108-sakra-krank.test.js`), dont ③ l'Ersatz qui rend le
+poste, ④ le remplaçant lui aussi absent, ⑦ deux Sakras dont un malade, et
+⑨ « sans absences connues, la fonction fait foi » — aucune régression sur le
+cas courant. **6089/6089**, lint 0. Déployé (`B3s5cozJ`).
+
+## ⚠ CE SCÉNARIO N'EST PAS ENCORE UN PASS
+
+La session de production s'est refermée pendant ce scénario (nouvel onglet), et
+l'écran redemande e-mail et mot de passe — **que je ne saisis pas**.
+
+> **Reste dû au navigateur**, et c'est court : déclarer FINALTEST-MA-02
+> (150 SA sur BAU-001) malade le 11.08, ouvrir l'assistant de planification de
+> ce jour, et lire les deux choses que le défaut cachait — **« ⚠ kein Sakra »**
+> à la place de « ⭐ Sakra ok », et **« ⭐ Sakra-fähig »** sur les candidats
+> qualifiés.
+
+## Une question pour Wilfrid, que je n'ai pas tranchée
+
+`isSakraFn` retient les codes **150 / 175**. Le n°94 a établi que le **BÜP**
+(325 / 350) porte le Leistungsnachweis *comme* le Sakra — mais porter le
+justificatif et **tenir le poste** ne sont pas la même chose.
+
+J'ai donc laissé la qualification « Sakra-fähig » aux seuls 150/175. **Si un
+BÜP peut remplacer un Sakra au pied levé, il faudrait l'ajouter ici** — un mot
+de toi suffit.
