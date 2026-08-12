@@ -81,6 +81,27 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
       const kl = klaerungenVon(g.bi, g.tag);
       const e = (elk || {})[kontrollKey(week.tag, g.bi, g.tag)] || null;
       const st = kontrollStatus(g, { klaerungen: kl, elk: e });
+      // ============================================================
+      //  12.08 · DÉFAUT n°95 — LE CADENAS N'EN ÉTAIT PAS UN.
+      //
+      //  « 🔒 Kontrolle abschließen » fermait le contrôle et retirait ses deux
+      //  boutons. Mais les champs « Ist von / Ist bis » et les boutons
+      //  🟢 anwesend / 🔴 abwesend ne regardaient QUE `darf` — le droit du
+      //  profil — et jamais le statut du groupe.
+      //
+      //  Mesuré en production : carte « FINALTEST-BAU-001 · Di 11.08.26 ·
+      //  abgeschlossen », champs Ist présents et `disabled === false`.
+      //
+      //  Cette Präsenz est, de l'aveu même de l'écran, « die Grundlage der
+      //  LN-Prüfung » : les heures réellement faites, celles qui justifient le
+      //  Nachweis puis la facture. Un contrôle qu'on déclare clos et qui reste
+      //  ouvert à la saisie ne protège rien — et la trace « X a clôturé le
+      //  12.08 à 09:35 » couvre alors des chiffres modifiés après elle.
+      //
+      //  Rouvrir reste possible, et visible : « ↩ wieder öffnen » existe. Ce
+      //  qui disparaît, c'est la modification SILENCIEUSE sous un cadenas.
+      // ============================================================
+      const zu = st === "abgeschlossen";
       const dd = dayDate(week.monday, g.tag);
       return (<div key={`${g.bi}|${g.tag}`} className="pkx-card">
         <div className="pkx-h">
@@ -105,13 +126,13 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
               {p.ersatz && <span className="wchip amber" title={tt("gemeldet ≠ abgerechnet — Ersatz")}>{tt("Ersatz")}: {p.gemeldet} → {p.abgerechnet}</span>}
               {p.nichtDurchgefuehrt && <span className="wchip red">{tt("nicht durchgeführt")}</span>}</span>
             <span className="pkx-zeit fns">{tt("geplant")} {p.geplant.von || "—"}–{p.geplant.bis || "—"}</span>
-            {darf ? (<span className="pkx-ist">
+            {darf && !zu ? (<span className="pkx-ist">
               <input className="inp mini" placeholder={tt("Ist von")} defaultValue={(p.real && p.real.von) || ""}
                 onBlur={(ev) => istSetzen("von", ev.target.value)}/>
               <input className="inp mini" placeholder={tt("Ist bis")} defaultValue={(p.real && p.real.bis) || ""}
                 onBlur={(ev) => istSetzen("bis", ev.target.value)}/>
             </span>) : (p.real && <span className="pkx-ist fns">{tt("Ist")} {p.real.von}–{p.real.bis}</span>)}
-            {darf && setAnwesen ? (<span className="anw-btns">
+            {darf && !zu && setAnwesen ? (<span className="anw-btns">
               {[["anwesend", "🟢"], ["abwesend", "🔴"]].map(([s, ic]) => (
                 <button key={s} className={"anw" + (p.anwesend === s ? " on" : "")}
                   onClick={() => setAnwesen({ ...anwesen, [pk]: { st: s, ts: new Date().toISOString(), name: akteur || drole } })}>
@@ -119,6 +140,7 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
             </span>) : (p.anwesend && <span className={"wchip " + (p.anwesend === "abwesend" ? "red" : "green")}>{tt(p.anwesend)}</span>)}
           </div>);
         })}
+        {zu && darf && <div className="fns">🔒 {tt("Kontrolle abgeschlossen — zum Ändern zuerst wieder öffnen.")}</div>}
         {kl.length > 0 && <div className="fns">💬 {tt("Klärungen")}: {kl.map((k) => `${k.status === "abgeschlossen" ? "✓" : "…"} ${k.frage}`).join(" · ")}</div>}
         {darf && (<div className="pkx-actions no-print">
           {st !== "abgeschlossen" && <button className="btn-ghost sm" onClick={() => entscheiden(g, "bestaetigt")}>{tt("✓ Situation bestätigen")}</button>}

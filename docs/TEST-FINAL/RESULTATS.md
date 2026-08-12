@@ -7796,3 +7796,68 @@ de diffusion » et « la paie ne bouge pas ». **5863/5863**, lint 0.
 
 **Terrain rendu** : FINALTEST-MA-03 est revenu à `100 SI`, le Kasten de
 BAU-001 est vidé de tout numéro de registre.
+
+---
+
+# LA FAMILLE LN EST CLOSE — ET L'ONGLET PRÄSENZ LIVRE LE DÉFAUT n°95
+
+**S-081 → S-090 : tous PASS.** S-087 et S-090 étaient les deux derniers du
+tableau de bord ; ils viennent d'être mesurés à l'écran.
+
+J'ai donc continué **dans** le module, sur ce qu'aucun scénario numéroté ne
+couvre : ses onglets. Le premier — **Präsenz** — a parlé tout de suite.
+
+## DÉFAUT n°95 — le cadenas n'en était pas un
+
+L'écran l'annonce lui-même : cette Präsenz est **« die Grundlage der
+LN-Prüfung »** — qui était vraiment là, qui a remplacé, et les **heures
+réelles**. Celles qui justifient le Nachweis, puis la facture.
+
+« 🔒 Kontrolle abschließen » fermait bien le contrôle : statut `abgeschlossen`,
+trace horodatée, boutons retirés. Mais les champs **« Ist von / Ist bis »** et
+les boutons 🟢/🔴 ne regardaient que `darf` — le droit du profil — et **jamais
+le statut du groupe**.
+
+**Mesuré en production** sur la carte
+
+> FINALTEST-BAU-001 · Di 11.08.26 · **abgeschlossen** ·
+> wilfried_r@yahoo.fr · 12.08.2026, 09:35
+
+les deux champs Ist étaient présents et **`disabled === false`**.
+
+Une trace qui dit « X a clôturé à 09:35 » couvrirait alors des chiffres
+modifiés après elle.
+
+**Corrigé** : la saisie suit le statut. Rouvrir reste possible et **visible**
+(« ↩ wieder öffnen ») ; ce qui disparaît, c'est la modification **silencieuse**
+sous un cadenas. Et la carte le dit : *« 🔒 Kontrolle abgeschlossen — zum
+Ändern zuerst wieder öffnen. »*
+
+**Mesuré après correction, build `DBqAGeM0` :**
+
+| Carte | Champs Ist | Boutons |
+|---|---|---|
+| BAU-001 · Mo · *in Klärung* | 6 | bestätigen · abschließen |
+| **BAU-001 · Di · abgeschlossen** | **0** | **↩ wieder öffnen** |
+| BAU-002 · Di · *noch nicht gemeldet* | 2 | bestätigen · abschließen |
+| BAU-002 · Mo · *noch nicht gemeldet* | 2 | bestätigen · abschließen |
+
+Une Klärung ouverte ne ferme rien — on corrige justement à ce moment-là ; et
+« vom Einsatzleiter bestätigt » non plus : **confirmer n'est pas clore**. Seul
+le 🔒 verrouille. Banc : 8 mesures
+(`n95-kontrolle-schliesst-wirklich.test.js`). **5871/5871**, lint 0.
+
+## RÉSERVE DE MESURE — et elle est à moi
+
+Je n'ai **pas** réussi à faire aboutir une écriture dans ces champs depuis
+l'outil : ni sur une carte close, **ni sur une carte ouverte**. C'est donc mon
+instrument qui a échoué, pas l'app qui aurait refusé.
+
+> Je n'écris donc pas « la modification passait ». Ce qui est prouvé — et qui
+> suffit à corriger — c'est que **le rendu ne tenait aucun compte du statut** :
+> code lu, et champs actifs constatés à l'écran sur une carte verrouillée.
+> Même prudence qu'au S-141 : ne pas conclure d'une mesure dont on n'a pas
+> prouvé qu'elle mesurait.
+
+**Terrain rendu** : la Kontrolle a été rouverte, les quatre cartes sont
+revenues à leur état d'origine.
