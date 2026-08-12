@@ -46,6 +46,7 @@ import { queryClient } from "../data/queryClient.js";
 import { useQuery } from "@tanstack/react-query";
 import { NotificationBell, PushOptIn } from "../modules/notifications/index.js";
 import { notificationsRepository, seedeDemoNotifications } from "../modules/notifications/repository.js";
+import { KRANK_IM_URLAUB_EMPFAENGER, urlaubstageImKrank } from "../modules/abwesenheit/logic.js";
 import { stornoNotifikationen, materialGeplantNotif, istStornoStatus, schichtZuweisungNotif, schichtAenderungNotif, baustelleGeloeschtNotif, schichtProblemNotif, veralteteSchichtNotifs } from "../modules/notifications/ereignisse.js";
 import { sicheresZiel } from "../modules/notifications/logic.js";
 import { useBestaetigung, useUnbestaetigt, SchichtBestaetigung, GanzeWocheLeiste, UnbestaetigtBoard, seedeDemoBestaetigung, bestaetigungRepository, sKey as bstKey, schnappschuss as bstSchnappschuss, alleSchichtenVon as bstAlleSchichten, selbstAntwortErlaubt, wochenBilanz } from "../modules/bestaetigung/index.js";
@@ -3394,6 +3395,50 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
       toast(`⚠ ${betroffen.length} ${tt("geplante Schicht(en) — Einsatzleitung muss freigeben")}`,"warn");
     }
   };
+  // ============================================================
+  //  12.08 · DÉFAUT n°111, SECONDE MOITIÉ — LE COMPTE ET LE NACHWEIS NE
+  //  DISAIENT PLUS LA MÊME CHOSE.
+  //
+  //  Le Nachweis ne paie plus qu'une fois le jour disputé (`Krank statt
+  //  Urlaub`, mesuré : 79 h → 71 h, −144,00 €). Mais le compte d'Urlaub, lui,
+  //  garde ses 3 jours décomptés : **le document de paie dit 2, le compte dit
+  //  3.** Deux lecteurs, deux réponses — exactement la maladie que ce journal
+  //  traque depuis le n°97.
+  //
+  //  On ne réécrit PAS le compte tout seul. C'est la doctrine du n°33 : le
+  //  congé approuvé ne retire personne du plan de lui-même, l'Einsatzleitung
+  //  tranche. Rendre un jour de congé est de la même eau — la Verwaltung sait
+  //  s'il y avait un Attest, et c'est elle qui décide.
+  //
+  //  Ce qui n'est pas acceptable, c'est qu'elle ne le SACHE pas. Le trou
+  //  n'était pas la règle, c'était le déclencheur : rien n'appelait personne
+  //  quand le fait arrivait.
+  // ============================================================
+  // La RÈGLE (qui prévenir, et combien de jours sont en cause) vit dans
+  // modules/abwesenheit/logic.js — pas ici. Une règle qu'un test ne peut pas
+  // lire est une règle que personne ne relit : c'est le n°53, puis le n°109
+  // où un banc avait gelé une liste incomplète. Ce composant ne fait plus que
+  // l'APPELER au bon moment ; le déclencheur était justement ce qui manquait.
+  const krankImUrlaubWirkung=(a)=>{
+    const jours=urlaubstageImKrank(antraege||[],a);
+    const tage=jours.length;
+    if(!tage)return;
+    const von=String(a.von||"").slice(0,10);
+    const bis=String(a.bis||a.von||"").slice(0,10);
+    const txt=`${a.name}: ${tage} ${tt("Urlaubstag(e) fallen in eine Krankmeldung")} `
+      +`(${von} – ${bis}). ${tt("Der Nachweis zählt den Tag als Krank — das Urlaubskonto noch nicht.")}`;
+    // L'ID PORTE LE DESTINATAIRE. Sans lui, le second avis écrase le premier
+    // et un seul profil reçoit quoi que ce soit — le n°60 l'avait écrit noir
+    // sur blanc dans ce dépôt, et j'ai refait la faute : mesuré à l'écran,
+    // 223 → 224 notifications, seul le Lohn servi, la Verwaltung muette.
+    // Une leçon déjà écrite ne protège personne tant qu'on ne la relit pas.
+    for(const rolle of KRANK_IM_URLAUB_EMPFAENGER)
+      notificationsRepository.sende({an:"dispo:"+rolle,typ:"krank_im_urlaub",
+        prioritaet:"wichtig",id:`krank-im-urlaub:${rolle}:${a.id}`,
+        titel:tt("Krank im genehmigten Urlaub — Urlaubskonto prüfen"),
+        text:txt,ziel:{view:"urlaubverw"}}).catch(()=>{});
+    toast(`⚠ ${tage} ${tt("Urlaubstag(e) fallen in eine Krankmeldung — Urlaubskonto prüfen")}`,"warn");
+  };
   // n°103 : « où est-ce qu'on écrit que X est malade de telle date à telle
   // date ? » — la saisie BUREAU d'une absence signalée par téléphone. Si le
   // rôle a le droit de décider ce type (Krank : aussi l'Einsatzleitung),
@@ -3419,6 +3464,10 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
       ref:{antragId:neu.id,typ:neu.typ,name:neu.name,von:neu.von,bis:neu.bis},
       grund:basis}).catch(e=>console.warn("[antraege] Verlauf",e));
     if(sofort&&teTyp==="urlaub")urlaubGenehmigtWirkung(neu);
+    // n°111 : la saisie téléphonique vaut TOUT DE SUITE quand le rôle a le
+    // droit de décider — c'est donc une seconde porte vers le même fait, et
+    // une règle ne vaut que le nombre de portes qu'elle garde.
+    if(sofort&&teTyp==="krank")krankImUrlaubWirkung(neu);
     // le Mitarbeiter retrouve la saisie dans SES messages, dans SA langue
     if(setMsgs&&data){const m=maByName(data.stammdaten,teName);const L=(m&&m.sprache)||"de";
       const lbl=(ANTRAG_META[teTyp]&&ANTRAG_META[teTyp].label)||"Antrag";
@@ -3456,6 +3505,11 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
     }
     if(a&&a.typ==="urlaub"&&status==="genehmigt"&&a.status!=="genehmigt")
       urlaubGenehmigtWirkung(a);
+    // n°111 : le déclencheur qui manquait — un Krank confirmé PAR-DESSUS un
+    // congé accordé change ce que paie le Nachweis, donc quelqu'un doit
+    // regarder le compte.
+    if(a&&a.typ==="krank"&&status==="genehmigt"&&a.status!=="genehmigt")
+      krankImUrlaubWirkung(a);
     if(a&&setMsgs&&data){const m=maByName(data.stammdaten,a.name);const L=(m&&m.sprache)||"de";
       const lbl=(ANTRAG_META[a.typ]&&ANTRAG_META[a.typ].label)||"Antrag";
       const txt=(status==="genehmigt"?"✅ ":"❌ ")+ttFor(L,lbl)+" \u2014 "+ttFor(L,status==="genehmigt"?"genehmigt":"abgelehnt");

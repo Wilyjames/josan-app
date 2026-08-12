@@ -9364,3 +9364,110 @@ le cas que le banc avait manqué. **6051/6051**, lint 0.
 **Terrain rendu** : trois Anträge d'essai supprimés, leurs conflits retirés,
 les comptes d'Urlaub remis à l'état initial (seul `22zxqsj` conserve ses 3
 jours d'origine).
+
+---
+
+# 12.08 · S-017 — ET LE DÉFAUT n°111, UN JOUR PAYÉ DEUX FOIS
+
+**Terrain** : `FINALTEST-MA-01`, **Vollzeit 168 h** (donc Krank payé, n°64),
+Urlaub genehmigt **17.–19.08**, puis Krank genehmigt le **18.08** — au milieu
+du congé déjà accordé.
+
+## La mesure, sur le document de paie
+
+```
+Di  18.08.  Urlaub  —  —  —  8  …  Urlaub
+Di  18.08.  Krank   —  —  —  8  …  Krank
+
+Grundlohn  79 h × 18,00 €  =  1 422,00 €
+Krank 24 h  ·  Urlaub 24 h
+```
+
+**Seize heures pour une journée de huit — 144,00 € versés en trop**, sur un
+seul jour et un seul Mitarbeiter. Et le Nachweis est le document qui part chez
+le conseiller fiscal.
+
+L'ironie tient en trois lignes d'écart : le même écran énonce
+*« …tag ist EIN Tag, er darf nicht in beiden Dokumenten zählen. »* La règle
+était écrite, affichée — et pas appliquée ici.
+
+`kategorienAusDaten` empilait une entrée par Antrag et par jour ; rien, ensuite,
+ne dédoublonnait. **Cinq lecteurs** puisaient à cette source.
+
+## Quelle catégorie l'emporte ?
+
+Le Wortlaut ne tranche pas ce cas. La priorité est donc **exportée et
+commentée**, pas enfouie dans une comparaison — leçon du n°53, et du n°109 où
+une liste enfouie n'avait jamais été relue :
+
+```js
+export const KATEGORIE_VORRANG = ["Büro", "Krank", "UP", "Urlaub"];
+```
+
+*Büro* — un jour réellement travaillé et validé n'est pas une absence.
+*Krank* — subi, jamais choisi ; et c'est lui qui doit rendre le jour d'Urlaub,
+pas l'inverse : **un arrêt ne se paie pas avec ses congés**.
+*UP* — la Schulung est ordonnée par la maison. *Urlaub* — le plus rendable.
+
+Et l'évincée est **nommée** sur la ligne (`statt Urlaub`) : trancher en
+silence remplacerait un défaut par un autre.
+
+### Mesuré après correction — bundle `index-CyFObHhq.js`
+
+```
+Di  18.08.  Krank STATT URLAUB  —  —  —  8  …  Krank
+```
+
+| | avant | après |
+|---|---|---|
+| lignes le 18.08 | 2 | **1** |
+| Ges. Lohn Stunden | 79 | **71** |
+| Grundlohn | 1 422,00 € | **1 278,00 €** |
+| Urlaub | 24 h | **16 h** |
+| Krank | 24 h | 24 h |
+
+`79 − 71 = 8 h × 18,00 € = 144,00 €`, au centime.
+
+## La seconde moitié : le compte ne suivait pas
+
+Une fois le doublon retiré, **le Nachweis comptait 2 jours d'Urlaub et le
+compte de la Verwaltung toujours 3** (`genommen: 3`). Deux lecteurs, deux
+réponses — la maladie que ce journal traque depuis le n°97.
+
+**On ne réécrit pas un compte de congés tout seul.** C'est la doctrine du
+n°33 : le congé accordé ne retire personne du plan de lui-même, l'homme
+tranche. Rendre un jour est de la même eau — la Verwaltung sait s'il y avait
+un Attest. Ce qui n'était pas acceptable, c'est qu'elle ne le **sache** pas :
+le trou n'était pas la règle, c'était le **déclencheur**.
+
+Deux portes mènent à ce fait, et les deux sont gardées : l'approbation d'un
+Antrag, et la saisie téléphonique qui vaut immédiatement.
+
+### Et la faute que j'ai refaite
+
+Premier envoi, id `krank-im-urlaub:<antragId>` — **le même pour les deux
+profils**. Mesuré : `223 → 224`, seul le Lohn servi, la Verwaltung muette. Le
+n°60 l'avait pourtant écrit dans ce dépôt : *« l'id porte le destinataire ;
+sans lui, le second avis écrase le premier »*.
+
+> **Une leçon déjà écrite ne protège personne tant qu'on ne la relit pas.**
+
+Corrigé, et re-mesuré sur `index-BmlACTei.js` : `224 → 226`, les deux profils
+servis, ids distincts.
+
+### La règle a ensuite quitté le composant
+
+Elle vivait dans `App.jsx` — donc **aucun test ne pouvait la lire**, ce que je
+reprochais au n°109 six heures plus tôt. `KRANK_IM_URLAUB_EMPFAENGER` et
+`urlaubstageImKrank` vivent désormais dans `modules/abwesenheit/logic.js` ; le
+composant ne fait plus que les appeler au bon moment.
+
+**19 mesures neuves** (`n111-ein-tag-zaehlt-einmal` 10 + `n111-krank-im-urlaub`
+9), dont — non sans ironie — *« deux congés qui se recouvrent : le jour ne
+compte qu'une fois »*, pour ne pas rater le double comptage dans le correctif
+du double comptage. **6070/6070**, lint 0.
+
+**S-017 · PASS**, ses quatre SOLL tenus.
+
+**Terrain rendu** : le Krank d'essai supprimé, les avis de test retirés, les
+deux Anträge d'origine intacts.

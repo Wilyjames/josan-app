@@ -1,6 +1,12 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Urlaubstag(e) fallen in eine Krankmeldung": "jour(s) de congé tombent dans un arrêt maladie",
+    "Der Nachweis zählt den Tag als Krank — das Urlaubskonto noch nicht.": "Le justificatif compte ce jour comme maladie — le compte de congés pas encore.",
+    "Krank im genehmigten Urlaub — Urlaubskonto prüfen": "Maladie pendant un congé accordé — vérifier le compte de congés",
+    "Urlaubstag(e) fallen in eine Krankmeldung — Urlaubskonto prüfen": "jour(s) de congé tombent dans un arrêt maladie — vérifier le compte de congés",
+    "statt": "au lieu de",
+    "Ein Tag zählt nur einmal — diese Kategorie hat Vorrang.": "Un jour ne compte qu’une fois — cette catégorie a la priorité.",
     "Cockpit · Planung · Bilanz · Unterkunft & Fahrgemeinschaft · WhatsApp · Mitteilungen · Anträge (nur Urlaub/Krank/Tausch)": "Cockpit · Planification · Bilan · Hébergement & covoiturage · WhatsApp · Messages · Demandes (congé/maladie/échange uniquement)",
     "über Kapazität": "au-delà de la capacité",
     "Überplant": "Sur-réservée",
@@ -4095,6 +4101,12 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "Urlaubstag(e) fallen in eine Krankmeldung": "vacation day(s) fall within a sick note",
+    "Der Nachweis zählt den Tag als Krank — das Urlaubskonto noch nicht.": "The timesheet counts the day as sick leave — the vacation account does not yet.",
+    "Krank im genehmigten Urlaub — Urlaubskonto prüfen": "Sick leave during approved vacation — check the vacation account",
+    "Urlaubstag(e) fallen in eine Krankmeldung — Urlaubskonto prüfen": "vacation day(s) fall within a sick note — check the vacation account",
+    "statt": "instead of",
+    "Ein Tag zählt nur einmal — diese Kategorie hat Vorrang.": "A day counts only once — this category takes precedence.",
     "Cockpit · Planung · Bilanz · Unterkunft & Fahrgemeinschaft · WhatsApp · Mitteilungen · Anträge (nur Urlaub/Krank/Tausch)": "Cockpit · Planning · Balance · Accommodation & carpooling · WhatsApp · Messages · Requests (leave/sick/swap only)",
     "über Kapazität": "over capacity",
     "Überplant": "Over-booked",
@@ -8189,6 +8201,12 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    "Urlaubstag(e) fallen in eine Krankmeldung": "izin gün(ler)i bir hastalık bildirimine denk geliyor",
+    "Der Nachweis zählt den Tag als Krank — das Urlaubskonto noch nicht.": "Puantaj bu günü hastalık olarak sayıyor — izin hesabı henüz değil.",
+    "Krank im genehmigten Urlaub — Urlaubskonto prüfen": "Onaylı izin sırasında hastalık — izin hesabını kontrol et",
+    "Urlaubstag(e) fallen in eine Krankmeldung — Urlaubskonto prüfen": "izin gün(ler)i hastalık bildirimine denk geliyor — izin hesabını kontrol et",
+    "statt": "yerine",
+    "Ein Tag zählt nur einmal — diese Kategorie hat Vorrang.": "Bir gün yalnızca bir kez sayılır — bu kategori önceliklidir.",
     "Cockpit · Planung · Bilanz · Unterkunft & Fahrgemeinschaft · WhatsApp · Mitteilungen · Anträge (nur Urlaub/Krank/Tausch)": "Kokpit · Planlama · Bilanço · Konaklama & araç paylaşımı · WhatsApp · Mesajlar · Talepler (yalnızca izin/hastalık/değişim)",
     "über Kapazität": "kapasitenin üzerinde",
     "Überplant": "Fazla rezerve",
@@ -12283,6 +12301,12 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    "Urlaubstag(e) fallen in eine Krankmeldung": "dzień/dni urlopu przypadają na zwolnienie chorobowe",
+    "Der Nachweis zählt den Tag als Krank — das Urlaubskonto noch nicht.": "Ewidencja liczy ten dzień jako chorobowe — konto urlopowe jeszcze nie.",
+    "Krank im genehmigten Urlaub — Urlaubskonto prüfen": "Choroba w trakcie zatwierdzonego urlopu — sprawdź konto urlopowe",
+    "Urlaubstag(e) fallen in eine Krankmeldung — Urlaubskonto prüfen": "dzień/dni urlopu przypadają na zwolnienie — sprawdź konto urlopowe",
+    "statt": "zamiast",
+    "Ein Tag zählt nur einmal — diese Kategorie hat Vorrang.": "Dzień liczy się tylko raz — ta kategoria ma pierwszeństwo.",
     "Cockpit · Planung · Bilanz · Unterkunft & Fahrgemeinschaft · WhatsApp · Mitteilungen · Anträge (nur Urlaub/Krank/Tausch)": "Kokpit · Planowanie · Bilans · Zakwaterowanie i wspólne przejazdy · WhatsApp · Wiadomości · Wnioski (tylko urlop/choroba/zamiana)",
     "über Kapazität": "ponad pojemność",
     "Überplant": "Nadrezerwacja",
@@ -16377,6 +16401,12 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    "Urlaubstag(e) fallen in eine Krankmeldung": "zi(le) de concediu cad într-un concediu medical",
+    "Der Nachweis zählt den Tag als Krank — das Urlaubskonto noch nicht.": "Fișa de pontaj contorizează ziua drept concediu medical — contul de concediu încă nu.",
+    "Krank im genehmigten Urlaub — Urlaubskonto prüfen": "Concediu medical în timpul concediului aprobat — verificați contul de concediu",
+    "Urlaubstag(e) fallen in eine Krankmeldung — Urlaubskonto prüfen": "zi(le) de concediu cad într-un concediu medical — verificați contul de concediu",
+    "statt": "în loc de",
+    "Ein Tag zählt nur einmal — diese Kategorie hat Vorrang.": "O zi se contorizează o singură dată — această categorie are prioritate.",
     "Cockpit · Planung · Bilanz · Unterkunft & Fahrgemeinschaft · WhatsApp · Mitteilungen · Anträge (nur Urlaub/Krank/Tausch)": "Cockpit · Planificare · Bilanț · Cazare & transport comun · WhatsApp · Mesaje · Cereri (doar concediu/boală/schimb)",
     "über Kapazität": "peste capacitate",
     "Überplant": "Suprarezervat",

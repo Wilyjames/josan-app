@@ -220,6 +220,10 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
       von: k.von || "", bis: k.bis || "", pause: 0,
       std: R2(+k.stunden || 0), uez: 0, nz: 0, sz: 0, fz: 0,
       baustelle: z.name, vma: 0, // une catégorie n'ouvre jamais un VMA
+      // n°111 : quand deux catégories se disputaient le jour, on en payait
+      // DEUX. Une seule compte désormais — et la ligne dit laquelle a cédé,
+      // sinon le lecteur croit que l'autre n'a jamais existé.
+      verdraengt: k.verdraengt || null,
     });
   }
   zeilen.sort((a, b) => a.datum.localeCompare(b.datum));
@@ -515,7 +519,61 @@ export function kategorienAusDaten({ monat, ma, antraege = [], schulungen = [], 
     if (s.mitarbeiterId !== (ma && ma.id)) continue;
     jeTag(s.von, s.bis, (iso) => out.push({ datum: iso, kuerzel: "UP", stunden: +s.stundenProTag || stundenProTag }));
   }
-  return out.sort((a, b) => a.datum.localeCompare(b.datum));
+  return einTagEineKategorie(out).sort((a, b) => a.datum.localeCompare(b.datum));
+}
+
+// ============================================================
+//  12.08 · DÉFAUT n°111 — UN JOUR PAYÉ DEUX FOIS.
+//
+//  S-017 : « Krank pendant un Urlaub déjà approuvé — quelle règle de paie
+//  l'emporte ? » Mesuré sur le Stundenzettel de FINALTEST-MA-01 (Urlaub
+//  genehmigt 17.–19.08, Krank genehmigt le 18.08) :
+//
+//      Di  18.08.  Urlaub  …  8
+//      Di  18.08.  Krank   …  8
+//
+//      Grundlohn  79 h · 18,00 €  =  1 422,00 €
+//      Krank      24 h            ·  Urlaub  24 h
+//
+//  Seize heures pour une journée de huit, et **144,00 € versés en trop** —
+//  sur un seul jour, un seul Mitarbeiter. La boucle empilait une entrée par
+//  Antrag et par jour ; rien, ensuite, ne dédoublonnait.
+//
+//  L'ironie est à trois lignes de là : le même écran énonce
+//  « …tag ist EIN Tag, er darf nicht in beiden Dokumenten zählen ». La règle
+//  était écrite, affichée — et pas appliquée ici.
+//
+//  QUELLE CATÉGORIE L'EMPORTE ? Le Wortlaut ne tranche pas ce cas. La
+//  priorité est donc EXPORTÉE et commentée plutôt qu'enfouie dans une
+//  comparaison — leçon du n°53, et du n°109 qui a montré qu'une liste enfouie
+//  ne se relit jamais. Elle se discute et se change à un seul endroit.
+// ============================================================
+/** Du plus fort au plus faible. Le premier trouvé garde le jour.
+ *
+ *  · `Büro` — le Mitarbeiter a RÉELLEMENT travaillé, et la saisie est validée
+ *    (`geprueft`). Un fait constaté prime sur une absence prévue.
+ *  · `Krank` — subi, jamais choisi ; et c'est lui qui doit rendre le jour
+ *    d'Urlaub, pas l'inverse. Un arrêt ne se paie pas avec ses congés.
+ *  · `UP` — la Schulung est ordonnée par la maison.
+ *  · `Urlaub` — le plus « rendable » des quatre : il retourne au compte.
+ */
+export const KATEGORIE_VORRANG = ["Büro", "Krank", "UP", "Urlaub"];
+
+/** Un jour ne porte qu'une catégorie. L'évincée n'est pas effacée : elle est
+ *  NOMMÉE sur l'entrée gagnante (`verdraengt`), pour que l'écran puisse dire
+ *  laquelle des deux règles l'a emporté. Choisir en silence serait remplacer
+ *  un défaut par un autre. */
+export function einTagEineKategorie(liste) {
+  const rang = (k) => { const i = KATEGORIE_VORRANG.indexOf(k); return i < 0 ? 99 : i; };
+  const proTag = new Map();
+  for (const e of liste) {
+    const alt = proTag.get(e.datum);
+    if (!alt) { proTag.set(e.datum, e); continue; }
+    if (alt.kuerzel === e.kuerzel) continue;       // deux fois la même : un seul jour
+    const [gagne, perd] = rang(e.kuerzel) < rang(alt.kuerzel) ? [e, alt] : [alt, e];
+    proTag.set(e.datum, { ...gagne, verdraengt: perd.kuerzel });
+  }
+  return [...proTag.values()];
 }
 
 // Durée brute (minutes) d'un von–bis, pour afficher la Pause de la ligne.

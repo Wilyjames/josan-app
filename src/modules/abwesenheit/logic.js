@@ -78,3 +78,52 @@ export function heuteAbwesend(liste) {
   return [...proName.entries()].map(([name, art]) => ({ name, art }))
     .sort((a, b) => a.name.localeCompare(b.name));
 }
+
+// ============================================================
+//  12.08 · DÉFAUT n°111, SECONDE MOITIÉ — LE COMPTE ET LE NACHWEIS EN
+//  DÉSACCORD.
+//
+//  Quand un Krank tombe dans un Urlaub déjà accordé, le Nachweis ne compte
+//  plus le jour qu'une fois (`Krank statt Urlaub`) — mais le compte d'Urlaub
+//  garde son jour décompté. Mesuré : le document de paie dit 2 jours, le
+//  compte en dit 3.
+//
+//  On ne réécrit pas le compte tout seul (doctrine du n°33 : la Verwaltung
+//  sait s'il y avait un Attest, c'est elle qui tranche). On la PRÉVIENT.
+//
+//  Ces deux exports vivent ici, et pas dans le composant, pour une raison
+//  que ce journal a payée deux fois : une règle qu'un test ne peut pas lire
+//  est une règle que personne ne relit (n°53, puis n°109 — où un banc avait
+//  gelé une liste incomplète pendant des semaines).
+// ============================================================
+
+/** La Verwaltung tient le compte d'Urlaub ; le Lohn paie sur le Nachweis.
+ *  Les deux doivent voir le même fait, sinon l'un corrigera seul. */
+export const KRANK_IM_URLAUB_EMPFAENGER = ["verwaltung", "lohn"];
+
+/** Jours OUVRÉS d'un Krank qui tombent dans un Urlaub déjà `genehmigt` du
+ *  même Mitarbeiter. Même règle de Werktage que le Nachweis et que
+ *  `urlaubstage()` — un samedi n'a jamais été un jour de congé.
+ *
+ *  Un jour chevauché par DEUX congés ne se compte qu'une fois : c'est tout
+ *  le sujet du n°111, il serait cocasse de le rater ici. */
+export function urlaubstageImKrank(antraege, krank) {
+  const n = String((krank && krank.name) || "").trim().toLowerCase();
+  const von = tag(krank && krank.von);
+  const bis = tag((krank && krank.bis) || (krank && krank.von));
+  if (!n || !von) return [];
+  const tage = new Set();
+  for (const u of antraege || []) {
+    if (!u || u.typ !== "urlaub" || u.status !== "genehmigt") continue;
+    if (String(u.name || "").trim().toLowerCase() !== n || !u.von) continue;
+    const uVon = tag(u.von), uBis = tag(u.bis || u.von);
+    const d0 = von > uVon ? von : uVon;
+    const d1 = bis < uBis ? bis : uBis;
+    if (d0 > d1) continue;
+    for (let d = new Date(d0 + "T00:00:00"); !isNaN(d) && isoDay(d) <= d1; d.setDate(d.getDate() + 1)) {
+      const wd = d.getDay();
+      if (wd !== 0 && wd !== 6) tage.add(isoDay(d));
+    }
+  }
+  return [...tage].sort();
+}

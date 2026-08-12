@@ -274,7 +274,14 @@ export default function NachweisTab({ einsaetze, sd, toast, suche }) {
                 {n.zeilen.map((z, i) => (
                   <tr key={i}>
                     <td>{z.tagKurz}</td><td>{z.datum.slice(8)}.{z.datum.slice(5, 7)}.</td>
-                    <td className="b">{z.als}{z.ausfall && <span className="wchip red" style={{ marginLeft: 4 }}>{tt("Ausfall")}</span>}</td>
+                    {/* n°111 : ce jour portait DEUX catégories et se payait
+                        deux fois. Une seule compte — et on nomme celle qui a
+                        cédé : trancher en silence remplacerait un défaut par
+                        un autre. */}
+                    <td className="b">{z.als}{z.ausfall && <span className="wchip red" style={{ marginLeft: 4 }}>{tt("Ausfall")}</span>}
+                      {z.verdraengt && <span className="wchip" style={{ marginLeft: 4 }}
+                        title={tt("Ein Tag zählt nur einmal — diese Kategorie hat Vorrang.")}>
+                        {tt("statt")} {z.verdraengt}</span>}</td>
                     <td>{z.von || "—"}</td><td>{z.bis || "—"}</td><td className="r">{fh(z.pause)}</td>
                     <td className="r b">{fh(z.std)}</td>
                     <td className="r">{fh(z.uez)}</td><td className="r">{fh(z.nz)}</td>
