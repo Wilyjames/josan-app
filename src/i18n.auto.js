@@ -1,6 +1,7 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Baustelle fehlt": "chantier manquant",
     "bezahlte Rechnung(en) betreffen Zeiträume, für die keine Woche geladen ist — sie werden hier nicht gewertet und nicht als Fehler gezählt.": "facture(s) payée(s) portent sur des périodes dont aucune semaine n'est chargée — elles ne comptent pas ici et ne sont pas comptées comme une faute.",
     "BEZAHLT, ABER KEINER BAUSTELLE ZUGEORDNET": "PAYÉE, MAIS RATTACHÉE À AUCUN CHANTIER",
     "diese Beträge zählen NIRGENDWO. Nr., A-Nummer, Baustelle oder Zeitraum prüfen.": "ces montants ne comptent NULLE PART. Vérifier le n°, l'A-Nummer, le chantier ou la période.",
@@ -4070,6 +4071,7 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "Baustelle fehlt": "site missing",
     "bezahlte Rechnung(en) betreffen Zeiträume, für die keine Woche geladen ist — sie werden hier nicht gewertet und nicht als Fehler gezählt.": "paid invoice(s) cover periods for which no week is loaded — they do not count here and are not counted as an error.",
     "BEZAHLT, ABER KEINER BAUSTELLE ZUGEORDNET": "PAID, BUT ASSIGNED TO NO SITE",
     "diese Beträge zählen NIRGENDWO. Nr., A-Nummer, Baustelle oder Zeitraum prüfen.": "these amounts count NOWHERE. Check the number, A-Nummer, site or period.",
@@ -8139,6 +8141,7 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    "Baustelle fehlt": "şantiye eksik",
     "bezahlte Rechnung(en) betreffen Zeiträume, für die keine Woche geladen ist — sie werden hier nicht gewertet und nicht als Fehler gezählt.": "ödenmiş fatura(lar), hiçbir haftanın yüklü olmadığı dönemleri kapsıyor — burada sayılmaz ve hata olarak sayılmaz.",
     "BEZAHLT, ABER KEINER BAUSTELLE ZUGEORDNET": "ÖDENDİ, AMA HİÇBİR ŞANTİYEYE ATANMADI",
     "diese Beträge zählen NIRGENDWO. Nr., A-Nummer, Baustelle oder Zeitraum prüfen.": "bu tutarlar HİÇBİR YERDE sayılmıyor. No, A-Nummer, şantiye veya dönemi kontrol et.",
@@ -12208,6 +12211,7 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    "Baustelle fehlt": "brak budowy",
     "bezahlte Rechnung(en) betreffen Zeiträume, für die keine Woche geladen ist — sie werden hier nicht gewertet und nicht als Fehler gezählt.": "opłacone faktury dotyczą okresów, dla których nie wczytano żadnego tygodnia — nie liczą się tutaj i nie są liczone jako błąd.",
     "BEZAHLT, ABER KEINER BAUSTELLE ZUGEORDNET": "OPŁACONA, ALE BEZ PRZYPISANIA DO BUDOWY",
     "diese Beträge zählen NIRGENDWO. Nr., A-Nummer, Baustelle oder Zeitraum prüfen.": "te kwoty nie liczą się NIGDZIE. Sprawdź nr, A-Nummer, budowę lub okres.",
@@ -16277,6 +16281,7 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    "Baustelle fehlt": "șantier lipsă",
     "bezahlte Rechnung(en) betreffen Zeiträume, für die keine Woche geladen ist — sie werden hier nicht gewertet und nicht als Fehler gezählt.": "factură(i) plătită(e) acoperă perioade pentru care nu este încărcată nicio săptămână — nu contează aici și nu sunt numărate ca eroare.",
     "BEZAHLT, ABER KEINER BAUSTELLE ZUGEORDNET": "PLĂTITĂ, DAR FĂRĂ ȘANTIER ATRIBUIT",
     "diese Beträge zählen NIRGENDWO. Nr., A-Nummer, Baustelle oder Zeitraum prüfen.": "aceste sume nu contează NICĂIERI. Verifică nr., A-Nummer, șantierul sau perioada.",

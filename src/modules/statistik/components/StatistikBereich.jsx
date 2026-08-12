@@ -33,6 +33,8 @@ import {
   // n°79 : le formulaire lit le CATALOGUE du moteur au lieu de recopier ses
   // modes — quatre sur sept y manquaient.
   KOSTEN_WIRKUNG, WIRKUNG_META,
+  // n°84 : la liste doit relire la règle EFFECTIVE, pas le champ brut.
+  wirkungFuer, wirkungMeta, kostenmodell,
 } from "../logic.js";
 import { ausgangNummern } from "../../ln/rechnung.js";
 // Le panneau où l'on règle comment chaque coût agit (Wortlaut 25.07, 26-27).
@@ -670,6 +672,9 @@ function KostenTab({ st, data, toast }) {
   const leer = { kategorie: "frei", kategorieFrei: "", bezeichnung: "", betrag: "", datum: isoDay(new Date()), baustelle: "", verteilungsregel: "direkt", rhythmus: "einmalig", guelltigBis: "", satzModus: "betrag", satz: "", einheit: "einsatztag", aufteilung: [], von: "", bis: "" };
   const [form, setForm] = useState(leer);
   const namen = useMemo(() => baustellenNamen(data), [data]);
+  // n°84 : la règle affichée est celle qui S'APPLIQUE — donc le modèle réglé
+  // fait partie de la lecture, pas seulement le champ de la position.
+  const modell = useMemo(() => kostenmodell(st.einstellungen), [st.einstellungen]);
 
   const speichern = async () => {
     const fehler = eigeneKostenFehler({ ...form, betrag: zahl(form.betrag) });
@@ -808,11 +813,39 @@ function KostenTab({ st, data, toast }) {
                   <span className="kf-chip blau">{k.satzModus === "satz"
                     ? `${eur(k.satz)} / ${k.einheit === "einsatz" ? tt("Einsatz") : tt("Einsatztag")}`
                     : eur(k.betrag)}</span></div>
+                {/* ============================================================
+                    12.08 · DÉFAUT n°84 — DEUX POSITIONS AUX EFFETS OPPOSÉS
+                    S'AFFICHAIENT À L'IDENTIQUE.
+
+                    Mesuré en production, 1 000 € posés quatre fois de suite :
+                    « ✂ 70 % / 30 % sur deux chantiers nommés » et « ∅ nicht
+                    umlegen » — donc réparti, et volontairement PAS réparti —
+                    donnaient tous deux la même ligne : « 🎯 Pauschal / global ».
+                    Pour `nicht_umlegen` ce n'était pas seulement muet, c'était
+                    le contraire du réglage choisi.
+
+                    Une seule règle sur sept se disait (`umsatzanteil`), et elle
+                    se lisait sur `k.verteilungsregel` — le champ BRUT, pas la
+                    règle qui s'applique. La même faute que JOSAN-P1-024 : le
+                    modèle de la catégorie peut trancher autrement, et l'écran
+                    n'en savait rien.
+
+                    La liste relit donc `wirkungFuer` — ce que l'euro va
+                    VRAIMENT devenir — et montre la ventilation quand il y en a
+                    une. Sans cela, on ne peut pas relire ce qu'on a réglé.
+                   ============================================================ */}
                 <div className="kf-item-z">
-                  <span>{kostenKategorieLabel(k.kategorie)}</span>
+                  <span>{k.kategorie === "frei" && clean(k.kategorieFrei)
+                    ? clean(k.kategorieFrei) : kostenKategorieLabel(k.kategorie)}</span>
                   <span>📅 {tag(k.datum)}</span>
-                  <span>🎯 {k.baustelle || tt("Pauschal / global")}</span>
-                  {k.verteilungsregel === "umsatzanteil" && <span>📊 {tt("nach Umsatzanteil")}</span>}
+                  {(() => {
+                    const w = wirkungFuer(k, modell);
+                    const m = wirkungMeta(w);
+                    if (w === "aufteilen" && Array.isArray(k.aufteilung) && k.aufteilung.length)
+                      return <span>{m.ic} {k.aufteilung.map((a) => `${a.baustelle} ${a.prozent}%`).join(" · ")}</span>;
+                    if (w === "direkt") return <span>🎯 {k.baustelle || k.zielAnr || tt("Baustelle fehlt")}</span>;
+                    return <span>{m.ic} {tt(m.label)}</span>;
+                  })()}
                   {k.rhythmus && k.rhythmus !== "einmalig" &&
                     <span>🔁 {tt(rhythmusLabel(k.rhythmus))}{k.guelltigBis ? ` → ${tag(k.guelltigBis)}` : ""}</span>}
                 </div>

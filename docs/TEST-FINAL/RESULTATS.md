@@ -7080,3 +7080,60 @@ Les 4 modes de répartition non mesurés, les récurrences, le taux €/Einsatz,
 **À décider par Wilfrid :** les données FINALTEST posées en production (7
 positions de coût, 4 factures manuelles dont FT-ORPHELINE 1 234 €, 3 demandes
 de Tausch en double) restent en place. Je ne les efface pas sans son mot.
+
+---
+
+# LES QUATRE MODES DE RÉPARTITION JAMAIS MESURÉS — ET LE DÉFAUT n°84
+
+Quatre des sept clés de répartition n'avaient jamais été jouées à l'écran.
+Chacune posée en production, mesurée sur la Rentabilität, puis retirée.
+
+| Mode | Posé | Attendu | **Mesuré à l'écran** |
+|---|---|---|---|
+| `gleichverteilung` 🟰 | 700,00 € | 100,00 € × 7 chantiers | **100,00 € × 7** — y compris BAU-005 et BAU-007, sans activité. Total 16 741,38 → **17 441,38 €** |
+| `schichtenanteil` 🔢 | 500,00 € | 100,00 € × 5 actifs, 0 sinon | **100,00 € × 5**, 0,00 € sur les deux inactifs. Total **17 241,38 €** |
+| `nicht_umlegen` ∅ | 1 111,00 € | 0 partout, montant annoncé à part | **0,00 € sur les 7**, bandeau : *« — 1111,00 € nicht umgelegt (Gemeinkosten, bewusst keiner Baustelle) »* |
+| `aufteilen` ✂ | 1 000,00 € — 70 % / 30 % | +700 sur BAU-001, +300 sur BAU-002 | **BAU-001 0,42 → 700,42 €**, **BAU-002 0,42 → 300,42 €** |
+
+**Les quatre calculent juste, au centime.** Le montant écarté par
+`nicht_umlegen` ne s'évapore pas : il reste écrit sur le bandeau.
+
+### DÉFAUT n°84 — deux positions aux effets opposés s'affichaient à l'identique
+
+La mesure a fait tomber autre chose. Dans la liste **EIGENE KOSTEN**, ces
+quatre positions donnaient **la même ligne** :
+
+> 💶 FT-AUFTEILEN · 1000,00 € · Freie Kategorie · 📅 11.08.26 · **🎯 Pauschal / global**
+> 💶 FT-NICHT-UMLEGEN · 1111,00 € · Freie Kategorie · 📅 11.08.26 · **🎯 Pauschal / global**
+
+L'une est coupée 70/30 sur deux chantiers nommés, l'autre est **volontairement
+retirée de tous**. Pour celle-là, l'écran n'était pas seulement muet : il
+disait **le contraire** du réglage choisi.
+
+**Trois fautes dans une même ligne.**
+
+1. Une seule règle sur sept se disait (`umsatzanteil`) ; les six autres étaient
+   invisibles — on ne pouvait pas relire ce qu'on avait réglé.
+2. Elle se lisait sur `k.verteilungsregel`, **le champ brut**. La règle qui
+   s'applique se calcule par `wirkungFuer` et le **modèle de la catégorie** peut
+   trancher autrement — l'écran n'en savait rien. *Exactement la faute de
+   JOSAN-P1-024, à un autre étage.*
+3. `kategorieFrei` est un champ **obligatoire** (« Freie Kategorie: Bezeichnung
+   ist Pflicht ») dont la valeur n'était **affichée nulle part**.
+
+**Mesuré après correction, build `BkXEhKuc`, en production :**
+
+> 💶 FT-AUFTEILEN · 1000,00 € · **FT-Test** · 📅 11.08.26 · **✂ FINALTEST-BAU-001 70% · FINALTEST-BAU-002 30%**
+> 💶 FT-NICHT-UMLEGEN · 1111,00 € · FT-Test · **∅ Nicht umlegen (Gemeinkosten, keine Baustelle)**
+> 💶 FT-GLEICH · 700,00 € · FT-Test · **🟰 Pauschal auf alle Baustellen (gleichmäßig)**
+> 💶 FT-SCHICHT · 500,00 € · FT-Test · **🔢 Pauschal auf alle Baustellen (nach Schichten)**
+
+Banc : 8 mesures (`n84-regel-sichtbar.test.js`), dont **les sept règles donnent
+sept libellés distincts** et **le modèle de la catégorie change le libellé**.
+**5765/5765**, lint 0. Les quatre positions de test ont été retirées.
+
+## Reste dû sur ce cockpit
+
+Récurrences `quartalsweise` / `jährlich` · coût au taux €/Einsatz · écrans
+Prognose, Simulation, Defizit-Analyse, Kostenmodell · bascules
+Tag/Woche/Monat/Jahr · export CSV.
