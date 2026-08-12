@@ -729,7 +729,7 @@ export default function LnManagementView(props) {
       {/* ---------- File par Baustellenbox : LN sur Leistungszeitraum (P4-Korr) ---------- */}
       {seg === "zeitraum" &&
         <Sec n="06" t={`BAUSTELLEN­BOXEN OHNE LN · ${week.tag}`}
-          sub="Jede Baustellenbox trägt EINEN Leistungsnachweis über ihren Leistungszeitraum (von→bis) — wie eine Rechnung. Die App schlägt den Zeitraum vor; annehmen oder manuell anpassen. Beim Akzeptieren wird der LN auf allen Schichten des Zeitraums gesetzt.">
+          sub="Jede Baustellenbox trägt EINEN Leistungsnachweis über ihren Leistungszeitraum (von→bis) — wie eine Rechnung. Die App schlägt den Zeitraum vor; annehmen oder manuell anpassen. Beim Akzeptieren wird der LN auf allen Schichten des Zeitraums gesetzt — außer stornierten: eine Schicht, die nie stattgefunden hat, braucht keinen Nachweis. Ausfallschichten dagegen bleiben nachweispflichtig.">
           {boxArbeit.length
             ? boxArbeit.map((box) => BoxCard(box))
             : <div className="okrow">✓ <span>{tt("Alle Baustellenboxen dieser Woche haben ihren LN-Zeitraum zugeordnet.")}</span></div>}

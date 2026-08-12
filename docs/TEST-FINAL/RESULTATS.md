@@ -7592,3 +7592,55 @@ le prorata (`n86 ter`). **5835/5835**, lint 0.
 ## Ce qui reste dû sur ce cockpit
 
 Rien. Les écrans Prognose et Simulation étaient les deux derniers.
+
+---
+
+# S-087 · QUELLES MISSIONS REÇOIVENT LA COCHE DU LN — **PASS**
+
+**SOLL :** un LN couvrant 5 jours travaillés, 1 storniert, 1 Ausfall — la
+frontière doit exclure le storniert et **garder l'Ausfall** : une vacation qui
+n'a jamais eu lieu ne se justifie pas ; une vacation manquée, si — c'est même
+là que le justificatif compte.
+
+## Mesuré à l'écran, sur terrain réel (build `BNFJvXHR`)
+
+Box **FINALTEST-BAU-001**, bloc de deux jours, LN déjà accepté. Un seul jour
+touché à la fois, remis en place ensuite.
+
+| État du lundi | Box LN mesurée |
+|---|---|
+| *(initial — geplant)* | **🗓 10.08.26 – 11.08.26 · 2 Tage · MO ✓ DI ✓** |
+| **Storniert** | **🗓 11.08.26 · DI ✓** — le lundi quitte le Zeitraum **et** perd sa coche |
+| **Ausfallschicht bezahlt** | **🗓 10.08.26 – 11.08.26 · 2 Tage · MO ✓ DI ✓** — il revient |
+| *(remis à geplant)* | **2 Tage · MO ✓ DI ✓** — état initial restauré |
+
+Le même jour, trois statuts, trois verdicts. **La frontière est exactement là
+où elle doit être.**
+
+Banc : 8 mesures (`s087-ln-zeitraum-deckung.test.js`), dont le cas qui ne se
+voit pas sur deux jours — **un storniert AU MILIEU d'une période de sept** :
+il est dans `[von, bis]` et ne reçoit pourtant pas la coche, quel que soit le
+jour où on le place. Plus « une box entièrement stornierte ne fait signer aucun
+jour » et « un Ausfall payé, impayé ou encore ouvert reçoit la coche ».
+
+## Défaut de libellé, corrigé au passage
+
+L'écran annonçait :
+
+> « Beim Akzeptieren wird der LN auf **allen** Schichten des Zeitraums gesetzt. »
+
+**Le texte affirmait une règle plus large que celle appliquée.** Un LN-Manager
+qui le lit croit le storniert couvert. Même famille que les n°55 et n°57 : le
+message est affirmatif, et il est faux. Corrigé et mesuré en production :
+
+> « … auf allen Schichten des Zeitraums gesetzt — **außer stornierten**: eine
+> Schicht, die nie stattgefunden hat, braucht keinen Nachweis.
+> **Ausfallschichten dagegen bleiben nachweispflichtig.** »
+
+Traduit dans les cinq langues. **5843/5843**, lint 0.
+
+## Terrain rendu
+
+Le statut du lundi est revenu à `geplant`, la box à « 2 Tage · MO ✓ DI ✓ ».
+Aucune vraie personne notifiée : le bloc ne porte que des comptes
+FINALTEST-MA-01/02/03 — vérifié avant d'écrire quoi que ce soit.
