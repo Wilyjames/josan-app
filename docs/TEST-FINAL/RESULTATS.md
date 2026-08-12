@@ -9098,3 +9098,117 @@ en plus. **6039/6039**, lint 0.
 > Mitarbeiter, que la campagne n'a jamais pu ouvrir.
 
 **Terrain rendu** : l'Anfrage d'essai supprimée, MA-04 remise en `eingereicht`.
+
+---
+
+# 12.08 · F07 · S-054 → S-057 — LES TROIS ÉTAGES, ET LE DÉFAUT n°109
+
+Terrain unique : Anfrage FINALTEST-MA-05, `Vorschlag 100,00 €`, accordée
+**100,00 €**, sans justificatif — que j'ai ensuite fait **vieillir**. Pas de
+fausse horloge : je date la transaction en arrière et je recharge. Le
+déclencheur reste celui de la production, seule la donnée vieillit.
+
+## S-054 · 100 € accordés, aucun justificatif — **PASS**
+
+| SOLL | Mesuré |
+|---|---|
+| ① rien ne se passe encore | `bewegungen []` · solde **0** · `konto null` |
+| ② aucune retenue créée | Lohnabzüge **1 → 1**, Rückzahlungen **2 → 2** (ceux d'avant) |
+| ④ le badge informe, il ne prélève pas | `🚨 2 Tankbeleg(e) FEHLEN — Geld ist ausgezahlt: …` · `BELEG FEHLT SEIT 0 TAGEN` · `verbuchtDifferenz: 0` |
+
+*« PAS de blocage automatique » (Wortlaut 40) tient au pied de la lettre.*
+
+## S-055 · J+3 — **PASS**
+
+`total 211 → 212`. **Une** notification : `an: ma:0c5fz6o` (lui seul),
+`prio: normal`, `Tankbeleg fehlt noch — … (3 Tage offen)`, id
+`ks-beleg-mahnung:<belegId>:3`. Rechargement de l'écran : **212 → 212**, rien
+ne se duplique.
+
+## S-056 · J+7 — **PASS**
+
+`212 → 213`. Priorité **montée** `normal → wichtig`, et contenu **autre** :
+`Tankbeleg seit einer Woche offen — Ohne Beleg kann die Tankfüllung nicht
+abgerechnet werden.` L'avis du J+3 reste à sa place, avec son propre id : ce
+n'est pas un doublon, c'est l'historique.
+
+## S-057 · J+14 — **PASS**, y compris l'exigence dure
+
+`213 → 215` : deux avis, `kritisch` au Mitarbeiter et l'escalade
+`dispo:kraftstoff` (*« FINALTEST-MA-05: 14 Tage ohne Beleg — bitte klären »*).
+
+**Aucune transaction dupliquée** — relevé avant/après :
+
+| | avant | après |
+|---|---|---|
+| transactions · Belege | 4 · 4 | **4 · 4** |
+| transaction de MA-05 | 1 | **1** |
+| somme des transactions | 129,32 € | **129,32 €** |
+| bewegungen · Lohnabzüge · Rückzahlungen | 0 · 1 · 2 | **0 · 1 · 2** |
+
+*Trois relances n'ont pas déplacé un centime.*
+
+## Le piège du `TL`, et le vrai défaut à un pas de côté
+
+150-SCENARIOS met `TL` dans la colonne profils de S-057. J'ai d'abord cru que
+l'escalade J+14 devait viser le Teamleiter. **Le Wortlaut dit le contraire** —
+*« rappels après délai, PAS de blocage automatique ; LE GESTIONNAIRE décide au
+cas par cas »*. L'escalade vers `dispo:kraftstoff` est donc juste, et j'ai
+failli écrire un faux défaut pour la deuxième fois de la journée.
+
+Le Teamleiter manquait bien. Ailleurs.
+
+### DÉFAUT n°109 — la liste exportée que personne n'a relue
+
+Wortlaut §1, mot pour mot : *« Ce montant est **überwacht** par le
+geschäftfürung, **le chef d equipe** et le statistiquer. »* Trois surveillants.
+La liste en portait deux :
+
+```js
+export const KRAFTSTOFF_FREIGABE_UEBERWACHUNG = ["chefin", "statistiker"];
+```
+
+**L'historique du magasin signe l'omission** : six Freigaben passées, douze
+avis émis, **pas un seul au Teamleiter**.
+
+Deux choses rendent l'oubli grave plutôt que véniel :
+
+**① L'écran le promettait.** Au moment de justifier un écart, le gestionnaire
+lit : *« bitte unten begründen (für **Teamleitung**/GF/Administrator
+sichtbar) »*. On lui disait que la Teamleitung verrait. Elle ne voyait rien.
+Même maladie que le n°102 — une promesse écrite tient lieu de preuve.
+
+**② Un banc gelait l'erreur.** Le n°53 avait exporté cette liste *précisément*
+pour qu'elle soit relisable, et un test l'a verrouillée telle quelle :
+`expect(...).toEqual(["chefin","statistiker"])`. Il recopiait le code au lieu
+de citer la source — il ne prouvait que la **constance** de l'erreur.
+
+> **Rendre une règle visible ne la vérifie pas.** Un banc qui reprend
+> l'implémentation au lieu de l'exigence transforme un oubli en acquis.
+
+## Mesuré après correction — bundle `index-DY7i1R6R.js`
+
+Geste rejoué à l'écran, FINALTEST-MA-03, `Vorschlag 32,00 €` → **25,00 €** :
+
+```
+dispo:chefin       Kraftstoff-Freigabe: 25,00 €  ·  Vorschlag 32,00 € → freigegeben 25,00 €.
+dispo:teamleiter   Kraftstoff-Freigabe: 25,00 €  ·  Vorschlag 32,00 € → freigegeben 25,00 €.
+dispo:statistiker  Kraftstoff-Freigabe: 25,00 €  ·  Vorschlag 32,00 € → freigegeben 25,00 €.
+
+ma:v8y10g5   Gesendet: 25,00 €. Abweichung zum Vorschlag (32,00 €): -7,00 €
+             — Grund: Umweg nicht belegt, Standardroute abgerechnet.
+```
+
+Les n°108 et n°109 tiennent **ensemble**, sur le même geste. 5 mesures neuves
+(`n109-der-dritte-aufseher.test.js`) + le banc du n°53 réaligné sur le
+Wortlaut. **6044/6044**, lint 0.
+
+**Terrain rendu** : les deux Anfragen d'essai supprimées, 3 transactions,
+3 Belege, somme 29,32 €.
+
+## F07 · état
+
+**S-053 · S-054 · S-055 · S-056 · S-057 — les cinq joués.** Défauts n°108 et
+n°109. Réserve d'ensemble, la même qu'en S-043 : tout ceci mesure l'ÉMISSION ;
+l'écran du Mitarbeiter demande une session Mitarbeiter que la campagne n'a
+jamais pu ouvrir.

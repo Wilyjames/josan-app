@@ -142,13 +142,37 @@ async function melde(n) {
   catch (e) { console.warn("[kraftstoff] notification", e); }
 }
 
-// Montants überwacht (§15 / §3.3) : GF (Chefin) & Statistiker sont informés
-// de chaque Freigabe — routage strict, jamais de diffusion générale.
+// Montants überwacht (§15 / §3.3) : GF (Chefin), TEAMLEITER & Statistiker sont
+// informés de chaque Freigabe — routage strict, jamais de diffusion générale.
 //
 // n°53 : la liste est EXPORTÉE. « Qui est prévenu » est une règle métier ;
 // enfouie dans une boucle, elle échappe à toute vérification — c'est
 // précisément ce qui a laissé deux profils sans cloche.
-export const KRAFTSTOFF_FREIGABE_UEBERWACHUNG = ["chefin", "statistiker"];
+//
+// ============================================================
+//  12.08 · DÉFAUT n°109 — LA LISTE EXPORTÉE QUE PERSONNE N'A RELUE.
+//
+//  Le Wortlaut §1 nomme TROIS surveillants, mot pour mot :
+//      « Ce montant est überwacht par le geschäftfürung , LE CHEF D EQUIPE
+//        et le statistiquer. »
+//  Cette liste en portait deux. Le Teamleiter — celui dont la fiche de poste
+//  dit « Koordination · Eskalationen · überwacht tout ce qui se passe » —
+//  n'apprenait aucune Freigabe de carburant.
+//
+//  Deux choses rendent l'omission grave plutôt que vénielle :
+//
+//  ① L'ÉCRAN LE PROMETTAIT. Au moment de justifier un écart, le gestionnaire
+//     lit : « bitte unten begründen (für TEAMLEITUNG/GF/Administrator
+//     sichtbar) ». On lui disait que la Teamleitung verrait. Elle ne voyait
+//     rien. Même maladie que le n°102 : une promesse écrite tient lieu de
+//     preuve.
+//
+//  ② LE n°53 AVAIT DÉJÀ CORRIGÉ CE GENRE DE TROU ICI MÊME, et exporté cette
+//     liste pour qu'elle soit relisable — « enfouie dans une boucle, elle
+//     échappe à toute vérification ». On l'a rendue lisible, et on ne l'a
+//     pas relue. Rendre une règle visible ne la vérifie pas.
+// ============================================================
+export const KRAFTSTOFF_FREIGABE_UEBERWACHUNG = ["chefin", "teamleiter", "statistiker"];
 
 async function meldeUeberwachung(a, betrag) {
   const text = `${a.name || a.maId} — Vorschlag ${a.betragVorschlag != null ? euro(a.betragVorschlag) : "—"} → freigegeben ${euro(betrag)}.`;

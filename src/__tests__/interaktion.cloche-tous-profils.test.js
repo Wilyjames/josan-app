@@ -91,10 +91,20 @@ describe("n°53 · aucun profil n'a une cloche qui ne sonne jamais", () => {
     }
   });
 
-  it("⑥ le Statistiker et la GF suivent chaque Freigabe de carburant", () => {
+  it("⑥ les TROIS surveillants du Wortlaut suivent chaque Freigabe de carburant", () => {
     // Il n'est PAS muet — mais sa liste vivait enfouie dans une boucle, donc
     // invérifiable. C'est exactement l'angle mort qui a coûté deux profils.
-    expect(KRAFTSTOFF_FREIGABE_UEBERWACHUNG).toEqual(["chefin", "statistiker"]);
+    //
+    // n°109 (12.08) : ce banc-ci attendait `["chefin","statistiker"]` — il
+    // GELAIT l'omission. Le Wortlaut §1 nomme trois surveillants : « Ce
+    // montant est überwacht par le geschäftfürung, LE CHEF D EQUIPE et le
+    // statistiquer. » Le n°53 a exporté la liste pour la rendre relisable,
+    // puis un test l'a verrouillée telle quelle — sans jamais la comparer à
+    // l'exigence. **Rendre une règle visible ne la vérifie pas** ; un banc
+    // qui recopie le code au lieu de citer la source ne prouve que la
+    // constance de l'erreur.
+    expect(KRAFTSTOFF_FREIGABE_UEBERWACHUNG)
+      .toEqual(["chefin", "teamleiter", "statistiker"]);
   });
 
   it("⑦ chaque profil de l'app est destinataire d'au moins un événement de son métier", () => {
