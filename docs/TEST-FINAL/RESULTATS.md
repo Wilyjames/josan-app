@@ -7925,3 +7925,62 @@ Trois lecteurs du même fait vivaient dans trois fichiers ; un seul a été rép
 Ce n'est pas un oubli d'attention : c'est la conséquence d'avoir **trois calculs
 là où il faut une source**. La correction d'aujourd'hui ne rajoute pas la règle
 aux deux retardataires — elle les fait lire celui qui la porte déjà.
+
+---
+
+# 12.08 · LES TROIS DERNIERS CHEMINS DE COÛT, MESURÉS À L'ÉCRAN — **PASS**
+
+Dette annoncée la veille : `aufteilen`, les récurrences `quartalsweise` /
+`jährlich` et le taux `€/Einsatz` étaient mesurés **au moteur**, pas dans
+l'app. Plus le n°84, livré sans vérification d'écran. Voici les deux soldées.
+
+## n°84 · le refus des pourcentages ≠ 100 — vu à l'écran
+
+| Geste | Écran |
+|---|---|
+| 60 % + 20 % saisis | compteur **rouge** : *« Summe: 80 % — muss 100 % ergeben »* |
+| clic sur Speichern | *« Aufteilung: die Prozente ergeben 80 % — sie müssen 100 % ergeben »* |
+| état du magasin | **0 → 0** — rien n'est enregistré |
+| corrigé en 70 / 30 | compteur **vert** *« Summe: 100 % »*, enregistrement accepté |
+
+## Chaque contribution ISOLÉE, pas déduite d'une somme
+
+Le total ajouté au pool valait `+3 300 €`, et mes SOLL faisaient
+`2000 + 1200 + 50 + 50`. Une somme peut tomber juste par compensation : on
+supprime donc les coûts **un par un** et on mesure la chute.
+
+| Coût | SOLL | Chute mesurée |
+|---|---|---|
+| `jährlich` 1200 € dès le 01.03 | 1 200 | **1 200** |
+| `quartalsweise` 500 € dès le 15.02 | 4 × 500 = 2 000 | **2 000** |
+| `10 €/Einsatztag` | 5 jours = 50 | **50** |
+| `10 €/Einsatz` | 5 Schichten = 50 | **50** |
+| `aufteilen` 1000 € (70/30) | **0** — direct, jamais au pool | **0** |
+
+Et `aufteilen` atterrit bien où il doit : **700,42 €** sur BAU-001 et
+**300,42 €** sur BAU-002 (les 0,42 € préexistants inclus), en `Sonstige`,
+pool **inchangé**.
+
+> **RÉSERVE, et elle compte.** `€/Einsatztag` et `€/Einsatz` ont donné le
+> MÊME montant ici — ce terrain a 5 jours comptants et 5 Schichten. Cette
+> mesure ne prouve donc pas que les deux unités sont distinctes à l'écran ;
+> c'est le banc qui l'établit (deux personnes le même jour → 2 jours,
+> 3 Schichten). *Un nombre juste obtenu sur un jeu de données où les deux
+> hypothèses coïncident ne départage rien.*
+
+## Une fausse piste, écartée par la lecture
+
+Le bandeau annonçait « auf **5** Baustellen verteilt » là où il disait 7 le
+matin. Vérifié : `anzahlBaustellen` (ligne 827) compte les chantiers qui
+**reçoivent** une part. Le matin, un coût `gleichmäßig` en donnait une aux
+sept ; sans lui, seuls les cinq qui ont des jours en reçoivent. **Le panneau
+est exact** — et plus précis que je ne l'avais lu.
+
+**Base restaurée et vérifiée** : 0 coût propre, pool `16 741,38 €`,
+BAU-001 `3 468,70 €`, BAU-002 `171,30 €`.
+
+## Ce qui reste dû sur ce cockpit
+
+**Rien.** Les sept modes de répartition, les quatre rythmes, les deux unités
+de taux, le Leistungszeitraum, `unmatched`, `doppelVerdacht`, la Prognose, la
+Simulation, la Defizit-Analyse et le Kostenmodell sont tous mesurés.
