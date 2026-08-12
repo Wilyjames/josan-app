@@ -8964,3 +8964,61 @@ métier, ⑤ aucun ne se présente muet. Traduit dans les cinq langues (la règl
 nouvelle fiche au vol). **6023/6023**, lint 0.
 
 **Terrain rendu** : retour au profil Administrator.
+
+## S-050 · LES COÛTS DE NUITÉE CHEZ LE STATISTIKER — **PASS**, sans défaut
+
+**SOLL :** une seule fois, sur la bonne Baustelle.
+
+**Mesuré à l'écran**, Kosten-Zuordnung, FINALTEST-UK-01 (12 places,
+3 000 €/mois, août 2026) :
+
+| Position | Montant |
+|---|---|
+| Unterkunft UK-01 · 2026-08 (**FINALTEST-BAU-001**) | **450,00 €** |
+| Unterkunft UK-01 · 2026-08 (**FINALTEST-BAU-002**) | **300,00 €** |
+| **Leerstand** UK-01 · 2026-08 | **2 250,00 €** |
+| | **= 3 000,00 €** |
+
+**Le loyer exact, pas un centime de plus.** « Une seule fois » ✓, « sur la
+bonne Baustelle » ✓.
+
+### Le calcul se refait à la main, et il est plus fin qu'il n'y paraît
+
+BAU-001 occupe 3 places du 11 au 31 (**63 nuits-places**), BAU-002 en occupe 2
+du 17 au 31 (**30**). Soit 93 sur 12 × 31 = 372 → **25 % du mois réellement
+utilisé**. 3 000 × 25 % = **750 €**, répartis 3:2 entre les deux chantiers →
+**450 / 300**. Le reste, **2 250 €**, est du Leerstand.
+
+*Les nuits décident de la part du loyer qui sert ; les têtes décident du
+partage entre chantiers.* Deux questions distinctes, deux clés distinctes.
+
+### Et le Leerstand ne se répartit pas en douce
+
+Bandeau de la Rentabilität, au même instant :
+
+> — **2250,00 € nicht umgelegt** (Gemeinkosten, bewusst keiner Baustelle)
+
+### Quatre lecteurs, un seul euro
+
+Le même 2 250 € se lit à quatre endroits, tous concordants :
+
+| Lecteur | |
+|---|---|
+| alerte Unterkunft (n°105) | « 2250,00 €/Monat für 9 leere Plätze » |
+| KPI `LEERSTAND (BEZAHLT, UNBEWOHNT)` | inclus dans le total |
+| position dérivée `Leerstand UK-01 · 2026-08` | 2 250,00 € |
+| bandeau Statistik | « 2250,00 € nicht umgelegt » |
+
+*C'est exactement ce que cette campagne cherche à obtenir — et ici, il n'y
+avait rien à corriger.*
+
+Banc : 8 mesures (`s050-unterkunft-kosten.test.js`), dont l'invariant
+**somme des parts + Leerstand = loyer** sur quatre configurations
+d'occupation, les ids déterministes (relancer n'empile pas de doublon) et
+« maison pleine → plus de Leerstand du tout ». **6031/6031**, lint 0.
+
+> **Une erreur de banc, notée dans le fichier.** Mon premier fixture donnait un
+> contrat à `betragMonat` — champ qui n'existe pas : le loyer se lit
+> `betrag + nebenkosten`. Le collecteur rendait un tableau **vide**, et les
+> huit mesures échouaient d'un coup. Un banc qui ne mesure rien échoue
+> bruyamment ; c'est sa qualité. Le commentaire reste dans le fichier.
