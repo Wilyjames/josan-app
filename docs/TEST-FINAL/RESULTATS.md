@@ -8835,3 +8835,53 @@ là pour toujours.
 
 **Vérifié au passage :** le KPI du n°97 tient sur des données neuves —
 `0/16 · 3 geplant · 13 frei`, et `0 + 3 + 13 = 16`.
+
+## S-048 · UNE PLACE LIBÉRÉE EN COURS DE SEMAINE — **MESURÉ AU BANC, DÛ À L'ÉCRAN**
+
+**SOLL :** le point de départ du covoiturage revient au domicile.
+
+### La règle, et elle tient
+
+`startpunktVon` : un départ **manuel** prime sur tout ; sinon le **logement
+actif** ; sinon le **domicile**. « Actif » se juge au JOUR du trajet (`deckt`),
+et c'est là que tout se joue.
+
+Banc : 9 mesures (`s048-platz-frei-startpunkt.test.js`). Séjour du lundi au
+**mercredi** :
+
+| Jour | Point de départ |
+|---|---|
+| 10, 11, **12**.08 | **Herbergsweg 12** (le logement) |
+| **13**.08 | **Wohnstraße 5** (le domicile) — sans aucun geste |
+
+Le dernier jour est **inclus** : partir la veille serait une erreur d'un jour,
+et le banc ③ la garde. Sont tenus aussi : un séjour sans date de fin ne se
+termine pas tout seul, un logement **sans adresse** ne remplace pas le domicile
+par du vide, et sans l'un ni l'autre l'app **l'avoue** plutôt que d'inventer.
+**6017/6017**, lint 0.
+
+### ⚠ CE SCÉNARIO N'EST PAS UN PASS
+
+La session de production s'est fermée pendant ce scénario, et l'écran demande
+e-mail et mot de passe. **Je ne saisis pas d'identifiants** — c'est une limite
+que je ne franchis pas, même pour finir un test.
+
+> Un banc vert n'est jamais un PASS. **S-048 reste DÛ au navigateur** : loger
+> quelqu'un jusqu'au mercredi, ouvrir la Fahrgemeinschaft du jeudi, et lire
+> l'adresse de départ à l'écran. Tout est en place pour le faire en quelques
+> minutes une fois la session rouverte.
+
+### Une limite du modèle, nommée — ce n'est pas un défaut
+
+`startpunktVon` passe par `maUnterkunftAm`, qui ne lit que les **Belegungen**
+(une ligne nominative par personne). Le modèle du concept 07.08 — les
+**Zuordnungen** — ne porte que des **nombres** : « 3 geplant » ne dit pas
+*lesquels*. Le covoiturage ne peut donc pas savoir que MA-01 précisément dort
+sur place, et gardera son domicile comme point de départ.
+
+Ce n'est pas un oubli de câblage : c'est la règle 20, *« pas un système
+hôtelier »*. Mais l'effet pratique mérite d'être écrit — **un covoiturage
+peut partir du domicile pour quelqu'un qui dort au chantier**, si personne n'a
+saisi de Belegung nominative. À trancher par Wilfrid, pas par moi : soit on
+accepte, soit `einquartieren` devient le geste obligatoire dès qu'un
+covoiturage existe.
