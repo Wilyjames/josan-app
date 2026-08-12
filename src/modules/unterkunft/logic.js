@@ -386,6 +386,40 @@ export function kapazitaetsBilanz(u, zuordnungen = [], datum = new Date()) {
     zuordnungen: aktive };
 }
 
+// ============================================================
+//  12.08 · DÉFAUT n°99 — LE QUATRIÈME LECTEUR DU MÊME FAIT.
+//
+//  Le n°97 avait nommé `geplant` dans le KPI, dans `auslastungsScore` et dans
+//  `verschwendung`. La carte de l'onglet « Unterkünfte » ne l'avait pas reçu :
+//  elle affichait « 0/12 belegt » et, dix pixels plus bas, « 9 Plätze frei ».
+//  Sa pastille était même AMBRE à cause d'un `quote` qui compte
+//  max(geplant, tatsächlich) = 3 — la couleur venait d'un nombre que le texte
+//  refusait d'écrire.
+//
+//  C'est la troisième fois que la même correction doit voyager à la main
+//  (n°50 → n°96, puis n°97 → ici). Alors on arrête de la recopier : la façon
+//  de DIRE une occupation devient une fonction, et les écrans l'appellent.
+//  Un écran qui oublie de nommer `geplant` doit désormais être un écran qui
+//  n'appelle pas cette fonction — c'est visible à la lecture.
+//
+//  L'invariant tient en une ligne, et c'est lui que le banc garde :
+//      belegt + (geplant − belegt, si réservé) + frei = kapazität
+// ============================================================
+export function belegungSagen(bilanz, belegtMindestens = 0) {
+  const b = bilanz || {};
+  const kapazitaet = +b.kapazitaet || 0;
+  const geplant = +b.geplant || 0;
+  const belegt = Math.max(+belegtMindestens || 0, +b.tatsaechlich || 0);
+  return { belegt, kapazitaet, geplant, frei: +b.frei || 0,
+    // On ne dit `geplant` que s'il ajoute un fait : sinon c'est du bruit.
+    zeigeGeplant: geplant > belegt };
+}
+
+/** La même chose pour UNE maison, bilan compris. */
+export function belegungsAnzeige(u, zuordnungen = [], datum = new Date(), belegtMindestens = 0) {
+  return belegungSagen(kapazitaetsBilanz(u, zuordnungen, datum), belegtMindestens);
+}
+
 /** Le statut affiché d'une Unterkunft — le champ `status` saisi prime
  *  (« Nicht verfügbar » et « Beendet » se DÉCIDENT) ; sinon dérivé :
  *  Voll quand plus une place, Beendet après `verfuegbarBis`. */

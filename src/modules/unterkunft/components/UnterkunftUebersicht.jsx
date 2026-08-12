@@ -21,7 +21,7 @@ import { verschwendung, doppelBelegungen, zahlungsStand, unterkunftImpakt,
   auslastungsScore, AUSLASTUNG_WORT, unterkunftZusammenlegung,
   kuendigungsEmpfehlung,
   // §13 — l occupation en pourcentage (inventaire 08.08 : jamais appelee).
-  sollIstLeerstand, kostenProNacht } from "../logic.js";
+  sollIstLeerstand, kostenProNacht, belegungSagen } from "../logic.js";
 
 const heute = () => new Date().toISOString().slice(0, 10);
 
@@ -42,6 +42,8 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
     }
     return { kapazitaet, geplant, tatsaechlich, frei };
   }, [unterkuenfte, zuordnungen, tag]);
+  // n°99 : une seule règle pour dire une occupation — voir logic.js.
+  const sagen = useMemo(() => belegungSagen(kap), [kap]);
 
   // §13 — le mois en cours : Soll total et Leerstand VISIBLE.
   const kosten = useMemo(() => {
@@ -174,12 +176,15 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
               `kapazität − max(geplant, tatsächlich)`. Sur 12 places dont 3
               réservées et 0 occupées, cela donnait « 0/12 · 9 frei » — et
               0 + 9 ne fait pas 12. Les places RÉSERVÉES sont prises : elles
-              se disent, au lieu de disparaître entre deux nombres. */}
-          <b style={{ fontSize: "var(--fs-3xl)" }}>{kap.tatsaechlich}/{kap.kapazitaet}
-            {kap.geplant > kap.tatsaechlich && (
-              <span className="dim" style={{ fontSize: "var(--fs-md)" }}> · {kap.geplant} {tt("geplant")}</span>
+              se disent, au lieu de disparaître entre deux nombres.
+              n°99 : la façon de le dire vient maintenant de `belegungSagen`,
+              partagée avec la carte de l'onglet Unterkünfte. Deux écrans, une
+              règle — la correction ne peut plus rester en chemin. */}
+          <b style={{ fontSize: "var(--fs-3xl)" }}>{sagen.belegt}/{sagen.kapazitaet}
+            {sagen.zeigeGeplant && (
+              <span className="dim" style={{ fontSize: "var(--fs-md)" }}> · {sagen.geplant} {tt("geplant")}</span>
             )}
-            <span className="dim" style={{ fontSize: "var(--fs-md)" }}> · {kap.frei} {tt("frei")}</span></b>
+            <span className="dim" style={{ fontSize: "var(--fs-md)" }}> · {sagen.frei} {tt("frei")}</span></b>
           {/* §13 : la même occupation dite en pourcentage — jamais en euros
               ici, le montant reste celui du mois (voir belegungHeute). */}
           {belegungHeute.genutzt != null && (

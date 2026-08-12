@@ -12,7 +12,8 @@ import { monthKey } from "../../../lib/dates.js";
 import { unterkunftRepository } from "../repository.js";
 import { unterkunftZuordnen } from "../../../lib/befehle.metier.js";
 import { belegungAm, auslastungAm, kostenJeKopf, zahlungsStand,
-  unterkunftStatus, UNTERKUNFT_STATUS, UNTERKUNFT_TYPEN, kapazitaetsBilanz } from "../logic.js";
+  unterkunftStatus, UNTERKUNFT_STATUS, UNTERKUNFT_TYPEN, kapazitaetsBilanz,
+  belegungsAnzeige } from "../logic.js";
 
 const heute = () => new Date().toISOString().slice(0, 10);
 const FORM_LEER = { name: "", typ: "", adresse: "", baustelle: "", entfernungKm: "", plaetze: "",
@@ -86,14 +87,24 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
           const stand = zahlungsStand(u, monthKey(new Date()), zahlungen);
           const status = unterkunftStatus(u, zuordnungen, heute());
           const bilanz = kapazitaetsBilanz(u, zuordnungen, heute());
+          // n°99 : la SEULE source de la façon de dire une occupation.
+          const anzeige = belegungsAnzeige(u, zuordnungen, heute(), belegt.length);
           return (
             <div key={u.id} className="uk-karte">
               <div className="uk-kopf">
                 <b className="uk-name">🏠 {u.name}{u.typ ? <span className="dim"> · {tt(u.typ)}</span> : null}</b>
                 {/* Konzept §5A : le statut — dérivé, ou DÉCIDÉ via le select. */}
                 <span className={"wchip " + (STATUS_FARBE[status] || "slate")}>{tt(status)}</span>
+                {/* n°99 : le QUATRIÈME lecteur du même fait. La pastille disait
+                    « 0/12 belegt » et la ligne du dessous « 9 Plätze frei » —
+                    0 + 9 ≠ 12, les trois places RÉSERVÉES disparaissaient entre
+                    les deux. Pire : sa COULEUR vient de `quote`, qui compte
+                    max(geplant, tatsächlich) = 3. Le même chip était donc ambre
+                    à cause d'un nombre qu'il refusait d'écrire. Même remède que
+                    le n°97 — on ne fusionne pas, on nomme. */}
                 {quote != null && <span className={"wchip " + (quote >= 0.5 ? "green" : "amber")}>
-                  {Math.max(belegt.length, bilanz.tatsaechlich)}/{u.plaetze} {tt("belegt")}</span>}
+                  {anzeige.belegt}/{u.plaetze} {tt("belegt")}
+                  {anzeige.zeigeGeplant && <> · {anzeige.geplant} {tt("geplant")}</>}</span>}
                 {u.kostenMonat > 0 && <span className="wchip blue">
                   {euro(u.kostenMonat)}/{tt("Monat")} · {euro(kostenJeKopf(u, heute(), zuordnungen))} {tt("je Kopf")}</span>}
                 {stand.summeOffen > 0 && <span className="wchip red">

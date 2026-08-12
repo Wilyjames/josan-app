@@ -8220,3 +8220,63 @@ miroir à zéro.
 
 *Un module qui affiche « rien » ne prouve pas qu'il n'y a rien. Il prouve
 qu'il n'a rien reçu.*
+
+---
+
+# 12.08 · DÉFAUT n°99 — LE QUATRIÈME LECTEUR, ET LA FIN DES RECOPIES
+
+Le n°98 réparé, l'onglet **Unterkünfte** s'ouvre enfin. Et il dit ceci :
+
+| Élément de la carte | Affiché |
+|---|---|
+| pastille | **`0/12 BELEGT`** — et **ambre** |
+| dix pixels plus bas | **`🛏 9 Plätze frei`** |
+
+**0 + 9 ≠ 12.** C'est mot pour mot le n°97, à un endroit que le n°97 n'avait
+pas touché.
+
+## Le détail qui accuse : la couleur savait
+
+La pastille est ambre parce que sa classe vient de `quote = auslastungAm(…)`,
+qui compte `koepfeAm` = **max(geplant, tatsächlich) = 3**. **La couleur du chip
+était calculée sur un nombre que son propre texte refusait d'écrire.** Le
+composant connaissait les trois places réservées ; il les utilisait pour
+choisir sa teinte et les taisait dans sa phrase.
+
+## Ce que je ne referai pas : recopier la règle
+
+C'est la **troisième** fois que la même correction doit voyager à la main :
+
+| | La règle | Portée à la main vers |
+|---|---|---|
+| n°50 → **n°96** | la dernière décision fait foi | 2 lecteurs sur 3 oubliés |
+| n°97 | `geplant` ≠ `tatsächlich`, on les nomme | 3 panneaux corrigés… |
+| **n°99** | …et le 4ᵉ n'a rien reçu | la carte de l'onglet |
+
+Recopier une règle dans le lecteur suivant, c'est promettre de recommencer.
+**`belegungSagen(bilanz, belegtMindestens)` devient la seule façon de dire une
+occupation** ; le KPI d'ensemble et la carte l'appellent tous deux. Un écran
+qui n'affiche pas `geplant` est désormais un écran qui **n'appelle pas cette
+fonction** — et ça, ça se voit en lisant le code.
+
+## Le banc garde l'invariant, pas les libellés
+
+    belegt + (geplant − belegt, s'il y a réservation) + frei = kapazität
+
+7 mesures (`n99-eine-regel-fuer-alle-schirme.test.js`), dont le KPI **agrégé**
+(deux maisons, 18 places) et le plancher des occupants **nommés à la main** —
+qui ne doit jamais être écrasé par un `tatsächlich` plus petit, sinon on efface
+des gens de l'écran. **5941/5941**, lint 0.
+
+## Mesuré à l'écran — bundle `index-VhogoRu9.js`
+
+| | avant | après |
+|---|---|---|
+| pastille | `0/12 BELEGT` | **`0/12 BELEGT · 3 GEPLANT`** |
+| ligne des faits | `9 Plätze frei` | `9 Plätze frei` (inchangé, et juste) |
+| somme lisible | 0 + 9 = **9** ≠ 12 | 0 + 3 + 9 = **12** |
+
+> **Note de méthode.** Le Service Worker a d'abord servi l'ancienne page : le
+> bundle annoncé restait `DGQ4nDdb` après déploiement. Mesurer là aurait donné
+> un faux « pas corrigé ». **Le numéro de bundle se vérifie avant chaque
+> mesure d'après-correction** — sans quoi on mesure hier.
