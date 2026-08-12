@@ -760,9 +760,31 @@ export function auslastungsScore(u, zuordnungen = [], datum = new Date(), regeln
     return { stufe: "unbekannt", quote: null, ...b, text: "keine Kapazität hinterlegt" };
   const koepfe = Math.max(b.tatsaechlich, 0);
   const quote = Math.round((koepfe / b.kapazitaet) * 100) / 100;
+  // ============================================================
+  //  12.08 · DÉFAUT n°106 — UNE MAISON SUR-RÉSERVÉE ÉTAIT CLASSÉE
+  //  « KRITISCH LEER ».
+  //
+  //  S-047 : « deux chantiers se disputent la même place — le conflit est
+  //  VISIBLE, pas silencieux ». Joué à l'écran : FINALTEST-UK-02, 4 places,
+  //  deux Zuordnungen de 3 → **6 réservées**. Résultat affiché :
+  //
+  //      KRITISCH LEER · FINALTEST-UK-02: 4 Plätze · 6 geplant, …
+  //
+  //  Le n°97 avait obtenu que les NOMBRES soient nommés — « 4 Plätze ·
+  //  6 geplant » est exact. Mais le VERDICT n'avait pas suivi : `stufe` se
+  //  calcule sur `tatsaechlich` (personne n'a encore emménagé → 0) et ignorait
+  //  `ueberplant`. Une maison en conflit atterrissait donc dans le panneau des
+  //  propositions d'optimisation, à côté d'un « kündigen ? » — l'app suggérait
+  //  de RÉSILIER une maison dont on manque de places.
+  //
+  //  `ueberbelegt` = trop de gens SUR PLACE. `ueberplant` = trop de gens
+  //  ATTENDUS. Les deux sont rouges, et ce ne sont pas les mêmes faits : le
+  //  second se règle avant l'arrivée, le premier est déjà un problème.
+  // ============================================================
   const stufe = b.ueberbelegt ? "ueberbelegt"
-    : koepfe === 0 ? "kritisch_leer"
-      : quote < (+R.warnAuslastung || 0.5) ? "unterbelegt" : "optimal";
+    : b.ueberplant ? "ueberplant"
+      : koepfe === 0 ? "kritisch_leer"
+        : quote < (+R.warnAuslastung || 0.5) ? "unterbelegt" : "optimal";
   // ============================================================
   //  12.08 · DÉFAUT n°97 — « NIEMAND UNTERGEBRACHT » SUR UNE MAISON DONT
   //  TROIS PLACES SONT RÉSERVÉES.
@@ -784,6 +806,9 @@ export function auslastungsScore(u, zuordnungen = [], datum = new Date(), regeln
   //  module mesure. On les NOMME.
   // ============================================================
   const text = stufe === "ueberbelegt" ? `${koepfe} Personen auf ${b.kapazitaet} Plätzen`
+    : stufe === "ueberplant"
+      ? `${b.geplant} geplant auf ${b.kapazitaet} Plätzen — ${b.geplant - b.kapazitaet} zu viel`
+      + (b.zuordnungen.length > 1 ? ` (${b.zuordnungen.length} Baustellen)` : "")
     : stufe === "kritisch_leer"
       ? (b.geplant > 0
         // Réservée mais personne n'a encore emménagé : ce n'est pas « vide ».
@@ -796,7 +821,9 @@ export function auslastungsScore(u, zuordnungen = [], datum = new Date(), regeln
 
 export const AUSLASTUNG_WORT = {
   optimal: "Optimal", unterbelegt: "Unterbelegt",
-  kritisch_leer: "Kritisch leer", ueberbelegt: "Überbelegt", unbekannt: "Unbekannt",
+  kritisch_leer: "Kritisch leer", ueberbelegt: "Überbelegt",
+  // n°106 : réservé au-delà de la capacité — le conflit, avant l'arrivée.
+  ueberplant: "Überplant", unbekannt: "Unbekannt",
 };
 
 /** §4.4 — LE REGROUPEMENT : deux maisons proches dont les occupants

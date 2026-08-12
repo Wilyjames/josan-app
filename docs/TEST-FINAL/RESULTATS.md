@@ -8693,3 +8693,73 @@ parts d'un même gâteau. Le banc ⑨ garde désormais cette nuance, préciséme
 parce que je m'y suis trompé.
 
 **5997/5997**, lint 0.
+
+## S-047 · DEUX CHANTIERS SE DISPUTENT LA MÊME PLACE — **PASS après correction** · DÉFAUT n°106
+
+**SOLL :** le conflit est **visible**, pas silencieux.
+
+**Joué à l'écran** : FINALTEST-UK-02, **4 places**, deux Zuordnungen de 3
+(BAU-003 et BAU-004) → **6 réservées pour 4 places**.
+
+### Ce que l'app en a dit
+
+> **KRITISCH LEER** · FINALTEST-UK-02: 4 Plätze · 6 geplant, noch niemand eingezogen
+
+Une maison en conflit de places, classée **« critiquement vide »** — et rangée
+dans le panneau **OPTIMIERUNG**, celui qui propose *« zusammenlegen, kündigen
+oder so lassen »*. **L'app suggérait de résilier une maison dont on manque de
+places.**
+
+Le n°97 avait obtenu que les **nombres** soient nommés : « 4 Plätze ·
+6 geplant » est exact. Le **verdict**, lui, n'avait pas suivi — `stufe` se
+calcule sur les personnes *effectivement* logées (0, personne n'a emménagé) et
+ignorait `ueberplant`, que `kapazitaetsBilanz` calcule pourtant depuis
+toujours.
+
+**Et la notification, elle, partait bien** (`pruefeKapazitaet` teste
+`ueberplant`). Les profils Disposition recevaient donc « Kapazität
+überschritten » pendant que l'écran affichait « kritisch leer ».
+
+**Corrigé** : un niveau propre, `ueberplant` — *trop de gens **attendus***,
+distinct de `ueberbelegt` — *trop de gens **sur place***. Les deux rouges ; le
+second est déjà un problème, le premier se règle avant l'arrivée.
+
+**Mesuré, build `Dnk3XK5F` :**
+
+> **ÜBERPLANT** · FINALTEST-UK-02: **6 geplant auf 4 Plätzen — 2 zu viel
+> (2 Baustellen)**
+
+Le conflit se voit, et il **nomme les deux chantiers qui se disputent la
+place**.
+
+### La capture a livré un second écart
+
+Le KPI, dix pixels plus haut : **« 0/16 · 9 geplant · 9 frei »**. Or
+**0 + 9 + 9 = 18 pour 16 places**.
+
+Aucun des trois n'est faux — `frei` est plafonné à 0 par maison, sinon une
+maison sur-réservée « rendrait » des places aux autres. Mais **l'invariant
+obtenu au S-044** (« 0 + 3 + 9 = 12 », quatre écrans concordants) **ne PEUT pas
+tenir dès qu'une maison déborde**. Le lecteur qui refait l'addition trouve 2 de
+trop sans savoir d'où ils viennent.
+
+**Mesuré après correction, build `CrC0QTUL` :**
+
+> **0/16 · 9 geplant · 9 frei · 2 über Kapazität**
+
+L'identité qui tient toujours, et que le banc ⑩ garde :
+`geplant + frei − über = kapazität`.
+
+Bancs : 11 mesures (`n106-ueberplant.test.js`), dont « des gens DÉJÀ sur place
+en surnombre restent überbelegt », « pile à la capacité, aucun conflit » et
+« sans capacité déclarée, on ne crie pas au conflit ». **6008/6008**, lint 0.
+
+**Terrain rendu** : les deux Zuordnungen sont terminées (`⏹ beenden`, motif
+au Verlauf). Retour à **0/16 · 3 geplant · 13 frei**, UK-02 de nouveau
+« 4 Plätze, niemand untergebracht ».
+
+> **Note d'outillage** : `beenden` passe par un `prompt()` natif. Le premier
+> essai a « cliqué » quatre fois sans effet — la boîte se refermait seule et la
+> fonction sortait. Les deux Zuordnungen n'ont été soldées qu'après avoir
+> neutralisé `window.prompt`. Rien à corriger dans l'app ; c'est mon
+> instrument, et c'est noté pour la prochaine fois.

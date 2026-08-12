@@ -32,15 +32,20 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
 
   // §8 — la capacité GLOBALE : Kapazität − untergebracht = frei.
   const kap = useMemo(() => {
-    let kapazitaet = 0, geplant = 0, tatsaechlich = 0, frei = 0;
+    let kapazitaet = 0, geplant = 0, tatsaechlich = 0, frei = 0, ueber = 0;
     for (const u of unterkuenfte) {
       const s = unterkunftStatus(u, zuordnungen, tag);
       if (s === "Beendet" || s === "Nicht verfügbar") continue;
       const b = kapazitaetsBilanz(u, zuordnungen, tag);
       kapazitaet += b.kapazitaet; geplant += b.geplant;
       tatsaechlich += b.tatsaechlich; frei += b.frei;
+      // n°106 : `frei` est plafonné à 0 par maison — sinon une maison
+      // sur-réservée « rendrait » des places aux autres. L'excédent doit donc
+      // se compter à part, faute de quoi le KPI affiche trois nombres dont la
+      // somme dépasse la capacité, sans jamais dire pourquoi.
+      ueber += Math.max(0, b.geplant - b.kapazitaet);
     }
-    return { kapazitaet, geplant, tatsaechlich, frei };
+    return { kapazitaet, geplant, tatsaechlich, frei, ueber };
   }, [unterkuenfte, zuordnungen, tag]);
   // n°99 : une seule règle pour dire une occupation — voir logic.js.
   const sagen = useMemo(() => belegungSagen(kap), [kap]);
@@ -125,7 +130,10 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
   // résiliations à ne pas rater. Tout est proposé, rien n'est décidé.
   const scores = useMemo(() => unterkuenfte
     .map((u) => ({ u, s: auslastungsScore(u, zuordnungen, tag, regeln) }))
-    .filter((x) => x.s.stufe === "unterbelegt" || x.s.stufe === "kritisch_leer" || x.s.stufe === "ueberbelegt"),
+    // n°106 : sans « ueberplant » dans ce filtre, la maison en conflit
+    // disparaîtrait de l'écran au lieu d'y monter en rouge.
+    .filter((x) => x.s.stufe === "unterbelegt" || x.s.stufe === "kritisch_leer"
+      || x.s.stufe === "ueberbelegt" || x.s.stufe === "ueberplant"),
   [unterkuenfte, zuordnungen, tag, regeln]);
 
   const zusammen = useMemo(() => unterkunftZusammenlegung(unterkuenfte, zuordnungen,
@@ -188,7 +196,22 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
             {sagen.zeigeGeplant && (
               <span className="dim" style={{ fontSize: "var(--fs-md)" }}> · {sagen.geplant} {tt("geplant")}</span>
             )}
-            <span className="dim" style={{ fontSize: "var(--fs-md)" }}> · {sagen.frei} {tt("frei")}</span></b>
+            <span className="dim" style={{ fontSize: "var(--fs-md)" }}> · {sagen.frei} {tt("frei")}</span>
+            {/* ============================================================
+                12.08 · n°106 (suite) — TROIS NOMBRES QUI DÉPASSAIENT LA
+                CAPACITÉ, SANS UN MOT.
+
+                Mesuré après le conflit de S-047 : « 0/16 · 9 geplant ·
+                9 frei ». Or 0 + 9 + 9 = 18 pour 16 places. Aucun des trois
+                n'est faux — `frei` est plafonné à 0 par maison, ce qui est
+                juste — mais l'invariant obtenu au S-044 (« 0 + 3 + 9 = 12 »)
+                ne PEUT pas tenir dès qu'une maison est sur-réservée.
+
+                Le lecteur qui refait l'addition trouve 2 de trop et ne sait
+                pas d'où ils viennent. On les nomme.
+               ============================================================ */}
+            {kap.ueber > 0 && <span className="dim" style={{ fontSize: "var(--fs-md)", color: "#A2332F" }}>
+              {" · "}{kap.ueber} {tt("über Kapazität")}</span>}</b>
           {/* §13 : la même occupation dite en pourcentage — jamais en euros
               ici, le montant reste celui du mois (voir belegungHeute). */}
           {belegungHeute.genutzt != null && (
@@ -253,7 +276,9 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
               <div className="hint">… {zusammen.length - 5} {tt("weitere Vorschläge zum Zusammenlegen")}</div>}
             {scores.map(({ u, s }) => (
               <div key={"s" + u.id} className="drow">
-                <span className={"wchip " + (s.stufe === "ueberbelegt" ? "red"
+                {/* n°106 : « überplant » est rouge comme « überbelegt » —
+                    c'est un conflit de places, pas une proposition d'économie. */}
+                <span className={"wchip " + (s.stufe === "ueberbelegt" || s.stufe === "ueberplant" ? "red"
                   : s.stufe === "kritisch_leer" ? "red" : "amber")}>
                   {tt(AUSLASTUNG_WORT[s.stufe])}</span>
                 <span className="grow">{u.name}: {s.text}</span>
