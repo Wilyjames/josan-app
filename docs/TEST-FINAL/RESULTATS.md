@@ -8836,7 +8836,7 @@ là pour toujours.
 **Vérifié au passage :** le KPI du n°97 tient sur des données neuves —
 `0/16 · 3 geplant · 13 frei`, et `0 + 3 + 13 = 16`.
 
-## S-048 · UNE PLACE LIBÉRÉE EN COURS DE SEMAINE — **MESURÉ AU BANC, DÛ À L'ÉCRAN**
+## S-048 · UNE PLACE LIBÉRÉE EN COURS DE SEMAINE — **PASS** (mesuré à l'écran)
 
 **SOLL :** le point de départ du covoiturage revient au domicile.
 
@@ -8885,3 +8885,37 @@ peut partir du domicile pour quelqu'un qui dort au chantier**, si personne n'a
 saisi de Belegung nominative. À trancher par Wilfrid, pas par moi : soit on
 accepte, soit `einquartieren` devient le geste obligatoire dès qu'un
 covoiturage existe.
+
+### LA MESURE À L'ÉCRAN — la réserve ci-dessus est levée
+
+Session rouverte par Wilfrid. Le terrain portait déjà le cas : FINALTEST-MA-01
+logé à UK-01 (**Bahnhofstrasse 20, Saarbrücken**) du 09 au **10.08**, MA-02 logé
+depuis le 10.08 sans fin, MA-03 rentré chez lui le 09.
+
+**A/B sur le MÊME jour — le 10.08 — et les mêmes personnes.** Une seule chose
+change : la date de fin du séjour de MA-01.
+
+| | Séjour jusqu'au **10.08** | Séjour jusqu'au **09.08** |
+|---|---|---|
+| Point de départ | **🏠 Start: FINALTEST-UK-01** | *(la ligne disparaît)* |
+| Motif du groupe | ＋ **gleiche Unterkunft** | ＋ **gleiche Wohngegend** |
+| Passager | **FINALTEST-MA-02** (+0 km) | **FINALTEST-MA-03** (+0 km) |
+| Écarté, et pourquoi | MA-03 — *niemand aus derselben Gegend* | **MA-02** — *niemand aus derselben Gegend* |
+| Trajet | −1810,8 km · 277,05 € | −1280,2 km · 195,87 € |
+
+**Tout bascule ensemble, et dans le bon sens.** La place libérée ne se contente
+pas de changer une adresse : le covoiturage **se recompose**. MA-02, qui loge
+encore, devient celui qu'on ne peut plus regrouper ; MA-03, rentré chez lui,
+rejoint MA-01 par le domicile. Le motif affiché passe de « même logement » à
+« même quartier d'habitation » — l'app dit *pourquoi* elle regroupe, et le
+pourquoi a changé.
+
+**S-048 · PASS.** Terrain rendu : MA-01 est revenu à `09.08 → 10.08`.
+
+> **Deux pièges d'instrument, tous deux à moi.** (1) Ma première écriture de la
+> date n'a **pas** persisté — le champ écoute `onBlur`, et je n'envoyais que
+> `change`. J'ai bien failli conclure « l'app ne recompose pas » sur une mesure
+> qui ne mesurait rien. Le rechargement l'a démasqué : la valeur était revenue.
+> (2) Avant cela, j'ai soupçonné un cache d'analyse — à tort. **La règle du
+> S-141 a servi deux fois de suite : prouver que la mesure mesure, avant de lire
+> ce qu'elle dit.**
