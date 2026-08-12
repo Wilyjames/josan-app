@@ -32,15 +32,39 @@ const STATUS_FARBE = { erfasst: "slate", pruefung: "amber", eingereicht: "amber"
 const AKTION_LABEL = { eingereicht: "einreichen", genehmigt: "genehmigt (Kunde)", abgelehnt: "abgelehnt (Kunde)", abgerechnet: "abgerechnet", erfasst: "zurück zu erfasst", pruefung: "zur Prüfung geben" };
 
 /** La barre de budget — verte, ambre à 80 %, rouge au-delà de 100 %. */
+// ============================================================
+//  12.08 · DÉFAUT n°89 (b) — LA BARRE PLAFONNAIT LE CHIFFRE, PAS SEULEMENT
+//  LA BARRE.
+//
+//  Mesuré en production sur FINALTEST-PROJEKT-001 : budget 600 €, consommé
+//  1 750 €. L'écran affichait **« 100 % · Rest: −1150,00 € »**.
+//
+//  Le `Math.min(100, …)` est juste pour la LARGEUR — une barre ne déborde pas
+//  de son cadre. Appliqué au TEXTE, il transformait un dépassement de presque
+//  trois fois le budget en « tout juste plein ». Le reste négatif à côté
+//  disait la vérité, mais c'est le pourcentage qu'on lit d'abord.
+// ============================================================
 function BudgetBalken({ stand }) {
   if (!stand.gesamt) return <span className="fns">{tt("Kein Budget gesetzt")}</span>;
-  const pct = Math.min(100, Math.round((stand.quote || 0) * 100));
+  const pct = Math.round((stand.quote || 0) * 100);
+  const breite = Math.min(100, Math.max(0, pct)); // la barre, elle, reste dans son cadre
   return (
     <div className="pj-balken" title={`${euro(stand.verbraucht)} / ${euro(stand.gesamt)}`}>
-      <div className={"pj-fuell " + stand.stufe} style={{ width: pct + "%" }} />
+      <div className={"pj-fuell " + stand.stufe} style={{ width: breite + "%" }} />
       <span className="pj-balken-t">{pct} % · {tt("Rest")}: {euro(stand.rest)}</span>
     </div>
   );
+}
+
+/** n°89 (a) — les heures d'un Ist CORRIGÉ À LA MAIN ne se lisent pas comme
+ *  un décompte du plan. Mesuré : « 0 Schichten · 70.0 h » — un compteur de
+ *  vacations à zéro à côté de soixante-dix heures, sans un mot. Le drapeau
+ *  `korrigiert` existait ; il n'était lu qu'au fond du détail, pas là où la
+ *  contradiction se voit. */
+function IstKopf({ ist }) {
+  return ist.korrigiert
+    ? <>✎ {ist.gesamtStunden.toFixed(1)} h {tt("(von Hand korrigiert)")} · {ist.schichten} {tt("Schichten im Plan")}</>
+    : <>{ist.schichten} {tt("Schichten")} · {ist.gesamtStunden.toFixed(1)} h</>;
 }
 
 export default function ProjekteBereich({ data, drole, toast }) {
@@ -250,7 +274,7 @@ export default function ProjekteBereich({ data, drole, toast }) {
                   {offenN > 0 && <span className="wchip amber">⚖ {offenN} {tt("Nachtrag offen")}</span>}
                   {genehmigtEur > 0 && <span className="wchip green">✓ {euro(genehmigtEur)} {tt("genehmigt")}</span>}
                   <span className="grow" />
-                  <span className="fns tnum">{pIst.schichten} {tt("Schichten")} · {pIst.gesamtStunden.toFixed(1)} h</span>
+                  <span className="fns tnum"><IstKopf ist={pIst} /></span>
                 </div>
                 <BudgetBalken stand={pStand} />
               </div>);
@@ -479,7 +503,8 @@ export default function ProjekteBereich({ data, drole, toast }) {
       {/* ---- ÉTAGE 2/3 : le tableau par période, dépliable ---- */}
       <section className="sec">
         <div className="sec-h"><span className="sec-n">📈</span>
-          <span className="sec-t">{tt("VERLAUF")} — {ist.schichten} {tt("Schichten")} · {ist.gesamtStunden.toFixed(1)} {tt("h ·")} {euro(ist.verbraucht)}</span>
+          {/* n°89 (a) : le même en-tête portait la même contradiction. */}
+          <span className="sec-t">{tt("VERLAUF")} — <IstKopf ist={ist} /> · {euro(ist.verbraucht)}</span>
           <span className="grow" />
           <div className="pj-tabs no-print">
             {[["kw", "KW"], ["monat", tt("Monat")], ["jahr", tt("Jahr")]].map(([k, l]) => (

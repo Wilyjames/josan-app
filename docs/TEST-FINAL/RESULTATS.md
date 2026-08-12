@@ -7343,3 +7343,51 @@ lint 0.
 ## Reste dû sur ce cockpit
 
 Écrans Prognose et Simulation.
+
+---
+
+# PROGNOSE & SIMULATION — ET LE DÉFAUT n°89
+
+## Ce que la Prognose attend
+
+La colonne **Prognose** du tableau de pilotage affiche « — » sur les sept
+lignes. Vérifié dans le moteur plutôt que supposé : `prognoseAktiv` exige une
+base réelle — un temps restant connu (`zeitraumBy`, alimenté par les **Projekte**
+qui portent un `von`/`bis`), ou des Erlöse/Restkosten ouverts renseignés. Le
+seul projet existant n'a pas de période. **Ce n'est donc pas un défaut : c'est
+la règle « la Prognose ne compte comme signal que si elle a une vraie base ».**
+Reste dû : la mesure avec un projet daté, une fois qu'un vrai projet en portera.
+
+En allant chercher cette base, la carte du projet a montré autre chose.
+
+### DÉFAUT n°89 — deux chiffres qui disaient moins que le fait
+
+**Mesuré en production**, carte de FINALTEST-PROJEKT-001 :
+
+> 📁 FINALTEST-PROJEKT-001 · DB Netz · 📋 P-001
+> **0 Schichten · 70.0 h**  ← (a)
+> **100 % · Rest: −1150,00 €**  ← (b)
+
+**(a) Un compteur de vacations à ZÉRO à côté de soixante-dix heures.** Les
+heures venaient d'une correction manuelle (`istKorrektur`), les Schichten du
+plan. `mitIstKorrektur` recalcule `gesamtStunden` et `verbraucht` mais garde
+`schichten` intact — c'est juste, et c'est précisément pour cela qu'il faut le
+dire. Le drapeau `korrigiert` **existait déjà** ; il n'était lu qu'au fond du
+détail, sous le tableau des périodes — jamais aux deux endroits où la
+contradiction se voit. Encore une valeur construite et non consommée.
+
+**(b) Budget 600 €, consommé 1 750 € : 292 %. L'écran affichait 100 %.** Le
+`Math.min(100, …)` est juste pour la **largeur** d'une barre — une barre ne
+déborde pas de son cadre. Appliqué au **texte**, il transformait un dépassement
+de presque trois fois le budget en « tout juste plein ». Le « Rest: −1150,00 € »
+disait la vérité juste à côté, mais c'est le pourcentage qu'on lit d'abord.
+
+**Mesuré après correction, build `WDetkVNC`, en production :**
+
+> ✎ **70.0 h (von Hand korrigiert)** · 0 Schichten im Plan
+> **292 %** · Rest: −1150,00 €
+
+et le même en-tête corrigé sur le Verlauf du détail. Banc : 9 mesures
+(`n89-ist-korrigiert-budget.test.js`), dont « une correction VIDE n'est pas une
+correction » et « la barre reste dans son cadre pendant que le chiffre dit la
+vérité ». **5806/5806**, lint 0.

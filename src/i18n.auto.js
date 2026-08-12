@@ -1,6 +1,8 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "(von Hand korrigiert)": "(corrigé à la main)",
+    "Schichten im Plan": "vacations au plan",
     "kein Erlös zugeordnet": "aucune recette rattachée",
     "Erst mit einer Rechnung ist dieses Ergebnis lesbar.": "Ce résultat ne se lit qu'une fois la facture enregistrée.",
     "nicht verteilt: keine Baustelle mit zählender Leistung in diesem Zeitraum": "non réparti : aucun chantier avec prestation comptante sur cette période",
@@ -4074,6 +4076,8 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "(von Hand korrigiert)": "(corrected by hand)",
+    "Schichten im Plan": "shifts in the plan",
     "kein Erlös zugeordnet": "no revenue assigned",
     "Erst mit einer Rechnung ist dieses Ergebnis lesbar.": "This result is only readable once an invoice is recorded.",
     "nicht verteilt: keine Baustelle mit zählender Leistung in diesem Zeitraum": "not distributed: no site with counting work in this period",
@@ -8147,6 +8151,8 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    "(von Hand korrigiert)": "(elle düzeltildi)",
+    "Schichten im Plan": "plandaki vardiya",
     "kein Erlös zugeordnet": "gelir atanmamış",
     "Erst mit einer Rechnung ist dieses Ergebnis lesbar.": "Bu sonuç ancak bir fatura kaydedildiğinde okunabilir.",
     "nicht verteilt: keine Baustelle mit zählender Leistung in diesem Zeitraum": "dağıtılmadı: bu dönemde sayılan işi olan şantiye yok",
@@ -12220,6 +12226,8 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    "(von Hand korrigiert)": "(poprawione ręcznie)",
+    "Schichten im Plan": "zmiany w planie",
     "kein Erlös zugeordnet": "brak przypisanego przychodu",
     "Erst mit einer Rechnung ist dieses Ergebnis lesbar.": "Ten wynik da się odczytać dopiero po zapisaniu faktury.",
     "nicht verteilt: keine Baustelle mit zählender Leistung in diesem Zeitraum": "nierozdzielone: brak budowy z liczącą się pracą w tym okresie",
@@ -16293,6 +16301,8 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    "(von Hand korrigiert)": "(corectat manual)",
+    "Schichten im Plan": "ture în plan",
     "kein Erlös zugeordnet": "niciun venit atribuit",
     "Erst mit einer Rechnung ist dieses Ergebnis lesbar.": "Acest rezultat se poate citi abia după înregistrarea unei facturi.",
     "nicht verteilt: keine Baustelle mit zählender Leistung in diesem Zeitraum": "nedistribuit: niciun șantier cu prestație care contează în această perioadă",
