@@ -33,6 +33,8 @@ import {
   // n°79 : le formulaire lit le CATALOGUE du moteur au lieu de recopier ses
   // modes — quatre sur sept y manquaient.
   KOSTEN_WIRKUNG, WIRKUNG_META,
+  // n°86 : le bandeau nomme la base qui a SERVI au prorata.
+  BASIS_WORT,
   // n°84 : la liste doit relire la règle EFFECTIVE, pas le champ brut.
   wirkungFuer, wirkungMeta, kostenmodell,
   // n°88 : le CSV se fabrique dans le moteur, testable, et se télécharge par
@@ -75,13 +77,19 @@ const DEFIZIT_SEL = "statistik:defizit:baustelle";
  *  On ne cite que ce qui porte un montant : nommer une clé à 0 € ferait
  *  chercher une répartition qui n'a pas eu lieu. */
 function schluesselText(p) {
+  // n°86 (12.08) : quand la base nominale d'un pool vaut zéro, le prorata se
+  // fait sur la base suivante qui existe. Le bandeau doit nommer celle qui a
+  // SERVI — sinon il annonce une clé qui n'a rien réparti.
+  const b = (p && p.basen) || {};
+  const echt = (nominal, benutzt) => (benutzt && BASIS_WORT[benutzt] && BASIS_WORT[benutzt] !== nominal
+    ? `${tt(nominal)} (${tt("ersatzweise")} ${tt(BASIS_WORT[benutzt])})` : tt(nominal));
   const teile = [
-    [p && p.proKopfTag, "pro Kopf & Tag"],
-    [p && p.umsatzanteil, "nach Umsatzanteil"],
-    [p && p.schichtenanteil, "nach Schichten"],
-    [p && p.gleichverteilung, "gleichmäßig"],
+    [p && p.proKopfTag, echt("pro Kopf & Tag", b.tage)],
+    [p && p.umsatzanteil, echt("nach Umsatzanteil", b.umsatz)],
+    [p && p.schichtenanteil, echt("nach Schichten", b.schichten)],
+    [p && p.gleichverteilung, tt("gleichmäßig")],
   ].filter(([betrag]) => +betrag > 0)
-    .map(([betrag, wort]) => `${eur(betrag)} ${tt(wort)}`);
+    .map(([betrag, wort]) => `${eur(betrag)} ${wort}`);
   // Aucun pool nommé : le tout vient des Besondere Fahrten, réparties par
   // jours. On le dit plutôt que de laisser une parenthèse vide.
   return teile.length ? teile.join(" · ") : tt("pro Kopf & Tag");

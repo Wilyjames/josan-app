@@ -7496,3 +7496,99 @@ composé à la main. **5820/5820** (305 fichiers), lint 0.
   n'est pas un PASS non plus.
 * **`App.jsx:5219`** — une phrase de rapport compose encore `${marge} %` à la
   main. Hors du moteur, donc hors du filet du banc ① ; signalé, non corrigé.
+
+---
+
+# LES TROIS DÉCISIONS DE WILFRID — 12.08
+
+## 1 · Les données de test — FT-ORPHELINE retirée
+
+Supprimée par le chemin de l'app. Effet mesuré immédiatement : **le bandeau
+rouge du n°83 s'éteint** (plus aucune facture en portée) et la ligne discrète
+des 323 hors portée demeure. C'est l'état sain que ce défaut devait produire.
+
+Les quatre autres factures restent (900 · 400 · 500 · 4 000 €) — c'est le seul
+jeu qui rend les écrans chiffrés lisibles.
+
+**Correction d'un point de mon rapport :** j'annonçais « 3 demandes de Tausch en
+double » à supprimer. Vérifié à l'écran : **0 ouverte, 2 traitées**. Elles ont
+été soldées pendant les scénarios. Il n'y avait rien à effacer, et l'historique
+ne se réécrit pas.
+
+## 2 · La répartition — « pas forcément en parts égales, mais proportionnellement »
+
+Ma première correction du n°86 ne répartissait plus rien dès que les Einsatztage
+manquaient. **Trop large.** Une période peut n'avoir aucun jour comptant et
+porter quand même de quoi mesurer une part.
+
+**La règle devient : toujours au prorata, jamais en parts égales.** La clé
+demandée d'abord ; si sa base vaut zéro, la première suivante qui existe
+réellement — **Einsatztage → Schichten → Erlös → coûts déjà portés**. Le pool ne
+reste non réparti que si *aucune* base ne se mesure.
+
+Et le bandeau nomme la base qui a **servi**, pas celle qu'on visait :
+« pro Kopf & Tag (ersatzweise nach den direkten Kosten) ». Un bandeau qui
+annonce une clé morte ment aussi sûrement qu'un chiffre faux.
+
+Mesuré au banc, le cas décisif : deux lignes sans aucun Einsatztag, portant
+1 000 € et 3 000 € de coûts directs, pour un pool de 400 € →
+**100 € et 300 €. Pas 200 / 200.**
+
+`gleichverteilung` garde son sens littéral — « également sur TOUTES les
+Baustellen » est ce que l'utilisateur demande explicitement pour ce coût-là.
+
+## 3 · La Prognose — DÉFAUT n°92, et il était plus grave que je ne l'avais dit
+
+J'avais écrit : *« la colonne Prognose est vide parce qu'aucun projet n'a de
+période — ce n'est pas un défaut, c'est sa règle. »* **C'était une explication
+plausible que je n'avais pas vérifiée.** C'est précisément ce que cette campagne
+s'interdit.
+
+Le câblage lisait `p.baustelle`, `p.von`, `p.bis`. Un projet stocké porte
+`zeitraum: { von, bis }` et **aucun champ `baustelle`** — il rassemble ses
+chantiers par Projekt-Nr et A-Nummern, c'est écrit sur son propre écran.
+
+**Les trois lectures tombaient toujours à vide. Aucune donnée, quelle qu'elle
+soit, n'aurait pu allumer cette colonne.** Troisième forme de défaut de ce
+projet : la règle est juste, elle est lue, mais rien ne l'appelle.
+
+**Et un second trou, découvert en voulant le mesurer :** la période ne se
+saisissait **qu'à la création** du projet. Le détail l'affichait (« 📆 von →
+bis ») sans permettre de la corriger. Réparer le déclencheur sans ouvrir ce
+champ aurait donné un câblage juste et **inutilisable** — la colonne serait
+restée vide sur tout projet déjà créé.
+
+Le rattachement suit désormais les trois voies que le projet revendique :
+**les Baustellen assignées à la main** (« Baustelle von Hand zuordnen » —
+l'oublier aurait refait le n°92 sous une autre forme), ses **A-Nummern**, puis
+son **titre**.
+
+**Mesuré en production, build `RhTmG9kc`** — période 01.08 → 31.08.26 posée sur
+FINALTEST-PROJEKT-001, FINALTEST-BAU-002 assignée :
+
+| Baustelle | Ergebnis | **Prognose** |
+|---|---|---|
+| BAU-004 · BAU-006 · BAU-001 | −3083,28 · −3046,56 · −2568,70 € | — |
+| **BAU-002** | **171,30 €** | **−6789,97 €** |
+| BAU-003 · BAU-007 · BAU-005 | — | — |
+
+Recalculé à la main : coûts 3 828,70 € en 11 jours courus, 20 restants →
+`3828,70 / 11 × 20 = 6961,27` ; fin de projet `10 789,97 €` ; résultat
+`4000 − 10789,97 =` **−6 789,97 €**. Au centime.
+
+*Un chantier aujourd'hui bénéficiaire de 171,30 €, dont la prévision annonce
+−6 790 € à la fin du mois.* C'est exactement ce que l'en-tête de l'écran
+promettait depuis le début — « die Prognose kann eine heute noch rentable
+Baustelle rot färben — besser jetzt als bei Projektende » — et que personne
+n'avait jamais pu voir.
+
+**Période retirée après mesure** : la colonne se rééteint sur les sept lignes.
+Le silence garde son sens.
+
+Bancs : 10 mesures (`n92-prognose-ausloeser.test.js`) dont « l'ANCIENNE lecture
+ne trouvait jamais rien » et « bout en bout : la colonne s'allume ». Plus 5 sur
+le prorata (`n86 ter`). **5835/5835**, lint 0.
+
+## Ce qui reste dû sur ce cockpit
+
+Rien. Les écrans Prognose et Simulation étaient les deux derniers.

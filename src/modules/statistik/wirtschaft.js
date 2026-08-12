@@ -161,6 +161,66 @@ export function baustellenStatus({ marge = null, prognoseMarge = null,
 //  projeté sur ce qui reste — plus les Restkosten connus. Une PROJECTION
 //  assumée, marquée comme telle (§O : Geschätzt), jamais un fait.
 // ------------------------------------------------------------
+// ============================================================
+//  12.08 · DÉFAUT n°92 — LA PROGNOSE LISAIT TROIS CHAMPS QUI N'EXISTENT
+//  SUR AUCUN PROJET.
+//
+//  Le commentaire disait l'intention : « la Prognose vit sur les PROJEKTE
+//  réels : leur période donne le couru et le restant ». Le câblage, lui,
+//  lisait `p.baustelle`, `p.von` et `p.bis`.
+//
+//  Or un projet stocké porte `zeitraum: { von, bis }` — et **aucun champ
+//  `baustelle`** : il rassemble ses chantiers par Projekt-Nr et A-Nummern,
+//  c'est écrit dans son propre écran. Les trois lectures tombaient donc
+//  toujours à vide.
+//
+//  Conséquence mesurée : la colonne Prognose affichait « — » sur les sept
+//  lignes, et j'ai d'abord cru à la règle « pas de prévision sans base
+//  réelle ». La règle est juste ; ce n'est pas elle qui parlait. **Aucune
+//  donnée, quelle qu'elle soit, n'aurait pu allumer cette colonne.**
+//
+//  Troisième forme de défaut du projet : la règle est juste, elle est lue —
+//  mais rien ne l'appelle jamais.
+// ============================================================
+
+/** Les périodes de projet, ramenées à leurs Baustellen. Le rattachement suit
+ *  les trois voies que le projet revendique lui-même, dans cet ordre :
+ *    1. `baustellen[]` — celles qu'un humain lui a assignées à la main
+ *       (« Baustelle von Hand zuordnen ») : le plus explicite gagne ;
+ *    2. ses A-Nummern ;
+ *    3. son titre, quand une Baustelle le porte.
+ *  Oublier la première aurait refait le n°92 sous une autre forme : une
+ *  assignation qu'on saisit et que personne ne lit.
+ *  `heute` est injecté pour qu'un banc puisse se placer dans le temps.
+ *  Retour : { [baustelle-normalisée]: { tageGelaufen, tageRest } }. */
+export function projektZeitraeume({ projekte = [], zeilen = [], heute = new Date() } = {}) {
+  const by = Object.create(null);
+  const norm = (x) => clean(x).toLowerCase();
+  for (const p of projekte || []) {
+    const von = clean(p && p.zeitraum && p.zeitraum.von);
+    const bis = clean(p && p.zeitraum && p.zeitraum.bis);
+    if (!von || !bis) continue;
+    const dVon = new Date(von + "T00:00:00"), dBis = new Date(bis + "T23:59:59");
+    if (isNaN(dVon) || isNaN(dBis)) continue;
+    const gelaufen = Math.max(0, Math.round((heute - dVon) / 86400000));
+    const rest = Math.max(0, Math.round((dBis - heute) / 86400000));
+    // Un projet fini n'a plus de « reste » : sa Prognose serait son Ist.
+    if (!(gelaufen > 0 && rest > 0)) continue;
+    const anrs = new Set((p.anrs || []).map(norm).filter(Boolean));
+    const zugeordnet = new Set((p.baustellen || []).map(norm).filter(Boolean));
+    const titel = norm(p.titel);
+    for (const z of zeilen || []) {
+      const k = norm(z && z.baustelle);
+      if (!k) continue;
+      const trifft = zugeordnet.has(k)
+        || (clean(z.anr) && anrs.has(norm(z.anr)))
+        || (titel && k === titel);
+      if (trifft) by[k] = { tageGelaufen: gelaufen, tageRest: rest };
+    }
+  }
+  return by;
+}
+
 export function prognoseRechnen({ erloesIst = 0, erloesOffen = 0, kostenIst = 0,
   restKosten = 0, tageGelaufen = 0, tageRest = 0 } = {}) {
   const lauf = tageGelaufen > 0 && tageRest > 0 ? (kostenIst / tageGelaufen) * tageRest : 0;

@@ -460,6 +460,26 @@ export default function ProjekteBereich({ data, drole, toast }) {
             <label className="f2">{tt("Anforderungen der Maßnahme (frei)")}
               <input className="inp" defaultValue={projekt.anforderungen || ""} disabled={!darfSchreiben}
                 onBlur={(e) => sollSetzen({ anforderungen: e.target.value })} /></label>
+            {/* ============================================================
+                12.08 · n°92 (suite) — LA PÉRIODE NE SE SAISISSAIT QU'À LA
+                CRÉATION.
+
+                Le détail l'AFFICHAIT (« 📆 von → bis ») sans jamais permettre
+                de la corriger. Un chantier dont les dates glissent — le cas
+                courant — restait figé sur celles du premier jour, et la
+                Prognose, qui vit de cette période, restait hors d'atteinte
+                pour tout projet déjà créé.
+
+                Réparer le déclencheur du n°92 sans ouvrir ce champ aurait
+                laissé la colonne vide malgré tout : le câblage aurait été
+                juste, et inutilisable.
+               ============================================================ */}
+            <label>{tt("Zeitraum von")}
+              <input className="inp" type="date" defaultValue={(projekt.zeitraum || {}).von || ""} disabled={!darfSchreiben}
+                onBlur={(e) => sollSetzen({ zeitraum: { ...(projekt.zeitraum || {}), von: e.target.value } })} /></label>
+            <label>{tt("bis")}
+              <input className="inp" type="date" defaultValue={(projekt.zeitraum || {}).bis || ""} disabled={!darfSchreiben}
+                onBlur={(e) => sollSetzen({ zeitraum: { ...(projekt.zeitraum || {}), bis: e.target.value } })} /></label>
           </div>
           <div className="hint" style={{ marginTop: 8 }}>{tt("Je Funktion: Soll-Stunden und Verkaufspreis. Leerer Preis = Katalog des Kunden.")}</div>
           <div className="table-scroll">

@@ -1,6 +1,8 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "ersatzweise": "à défaut",
+    "nach den direkten Kosten": "au prorata des coûts directs",
     "(von Hand korrigiert)": "(corrigé à la main)",
     "Schichten im Plan": "vacations au plan",
     "kein Erlös zugeordnet": "aucune recette rattachée",
@@ -4076,6 +4078,8 @@ export default {
     "Karte": "Carte"
   },
   "en": {
+    "ersatzweise": "failing that",
+    "nach den direkten Kosten": "by direct costs",
     "(von Hand korrigiert)": "(corrected by hand)",
     "Schichten im Plan": "shifts in the plan",
     "kein Erlös zugeordnet": "no revenue assigned",
@@ -8151,6 +8155,8 @@ export default {
     "Karte": "Map"
   },
   "tr": {
+    "ersatzweise": "onun yerine",
+    "nach den direkten Kosten": "doğrudan maliyetlere göre",
     "(von Hand korrigiert)": "(elle düzeltildi)",
     "Schichten im Plan": "plandaki vardiya",
     "kein Erlös zugeordnet": "gelir atanmamış",
@@ -12226,6 +12232,8 @@ export default {
     "Karte": "Harita"
   },
   "pl": {
+    "ersatzweise": "zamiast tego",
+    "nach den direkten Kosten": "wg kosztów bezpośrednich",
     "(von Hand korrigiert)": "(poprawione ręcznie)",
     "Schichten im Plan": "zmiany w planie",
     "kein Erlös zugeordnet": "brak przypisanego przychodu",
@@ -16301,6 +16309,8 @@ export default {
     "Karte": "Mapa"
   },
   "ro": {
+    "ersatzweise": "în lipsa acesteia",
+    "nach den direkten Kosten": "după costurile directe",
     "(von Hand korrigiert)": "(corectat manual)",
     "Schichten im Plan": "ture în plan",
     "kein Erlös zugeordnet": "niciun venit atribuit",

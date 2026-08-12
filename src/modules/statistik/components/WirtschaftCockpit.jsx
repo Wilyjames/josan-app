@@ -15,7 +15,9 @@ import { entscheidungUmsetzen } from "../../../lib/befehle.metier.js";
 import { STATISTIK_ALARM_EMPFAENGER } from "../entscheidungen.js";
 import { entscheidungRepository, wirtschaftRegelnRepository } from "../entscheidungen.js";
 import { pilotUebersicht, wirtschaftsAlarme, ursachenAusVergleich, simulation,
-  verwaltungsPauschale, doppelVerdacht, WIRTSCHAFT_REGELN_STANDARD } from "../wirtschaft.js";
+  verwaltungsPauschale, doppelVerdacht, WIRTSCHAFT_REGELN_STANDARD,
+  // n°92 : le rattachement projet → Baustellen, testable hors du composant.
+  projektZeitraeume } from "../wirtschaft.js";
 import { defizitAnalyse } from "../logic.js";
 import { notificationsRepository } from "../../notifications/repository.js";
 
@@ -53,21 +55,13 @@ export default function WirtschaftCockpit({ ctx }) {
   // couru et le restant. Sans projet daté, la Prognose se tait (honnête).
   const qPj = useQuery({ queryKey: ["statistik", "projekte"],
     queryFn: async () => (await sGet("state:projekte", [])) || [] });
-  const zeitraumBy = useMemo(() => {
-    const by = Object.create(null);
-    const heute = new Date();
-    for (const p of qPj.data || []) {
-      const k = schluessel(p && p.baustelle);
-      if (!k || !p.von || !p.bis) continue;
-      const von = new Date(p.von + "T00:00:00"), bis = new Date(p.bis + "T23:59:59");
-      if (isNaN(von) || isNaN(bis)) continue;
-      const gelaufen = Math.max(0, Math.round((heute - von) / 86400000));
-      const rest = Math.max(0, Math.round((bis - heute) / 86400000));
-      if (gelaufen > 0 && rest > 0) by[k] = { tageGelaufen: gelaufen, tageRest: rest };
-    }
-    return by;
-     
-  }, [qPj.data]);
+  // n°92 : le rattachement projet → Baustellen vit dans le moteur, mesurable.
+  // Il lisait ici trois champs (`p.baustelle`, `p.von`, `p.bis`) qu'aucun
+  // projet ne porte — la colonne Prognose ne pouvait s'allumer sous AUCUNE
+  // donnée.
+  const zeitraumBy = useMemo(
+    () => projektZeitraeume({ projekte: qPj.data || [], zeilen: res.zeilen }),
+    [qPj.data, res.zeilen]);
 
   // §B.9 — la Verwaltungspauschale par règle s'AJOUTE aux lignes (marquée),
   // puis §O : ce qui manque, nommé par Baustelle.
